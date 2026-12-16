@@ -9,7 +9,7 @@ Started 2026-12-16 by the user's request. Runs for days. NEVER ask the user a qu
 - Keep the manager's context small: view one batch sheet per batch, nothing else.
 
 ## Batch loop
-1. Pick the next 3 types without meta.json (order: medieval/types.json, then japanese, then sci-fi).
+1. Pick the next 3 types without meta.json (order: medieval/types.json, then japanese, then cyberpunk, space_opera, classic_futurism, art_deco, post_apocalypse, space_ships).
 2. Start one Sonnet worker: "Read E:\SdfLibrary\_brief\WORKER.md and do these three types: ..."
 3. When it reports: view its sheet (_scratch/batch_NN.png), send it to the user with SendUserFile (one line caption naming the types and anything weak).
 4. Fix only clear failures (send back to the worker once). Then `git add -A; git commit; git push` in E:\SdfLibrary, log one line in STATE.md, start the next batch.

@@ -9,8 +9,8 @@ Goal: a large library of static, solid SDF kit pieces and props, one culture per
 4. Claim work: one agent owns a type folder at a time, on its own branch, and opens a pull request. Do not edit other type folders.
 
 ## Scope
-- Cultures: Roman, Medieval European, Japanese, Sci-fi first; then open-world fantasy, Middle Eastern, Indian, Chinese, Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Greek, Mesopotamian, Southeast Asian (Khmer, Thai, Balinese), Steppe.
-- 40 to 60 asset types per culture. Architecture pieces (not whole buildings), static props, vehicle parts (not vehicles). Nature may be its own category or biomes.
+- Cultures: Roman, Medieval European, Japanese first; then Sci-fi as six packs of their own (cyberpunk, space opera, classic futurism, art deco, post-apocalypse, space ships as hull and interior pieces); then open-world fantasy, Middle Eastern, Indian, Chinese, Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Greek, Mesopotamian, Southeast Asian (Khmer, Thai, Balinese), Steppe.
+- 40 to 60 asset types per culture or Sci-fi pack. Architecture pieces (not whole buildings), static props, vehicle parts (not vehicles). Nature may be its own category or biomes.
 - No culture-neutral assets, no reskins. Nothing modern-day, animated, thin or delicate (plants, flags, banners). No weapons or armour unless decorative.
 - Native peoples (Native American, Maori, First Nations): generic forms only, no specific symbols or designs. Ancient cultures and major religions: symbols are fine.
 - No textures: material is separated by layer.
@@ -32,5 +32,5 @@ Goal: a large library of static, solid SDF kit pieces and props, one culture per
 
 ## Status
 - Roman: 66 of 66 types have a promoted asset.
-- Medieval European: 56 types listed, the first twelve done; the rest are open.
-- Japanese, Sci-fi and the later cultures (see Cultures above): not started.
+- Medieval European: 56 types listed, the first fifteen done; the rest are open.
+- Japanese, the Sci-fi packs and the later cultures (see Cultures above): not started.
