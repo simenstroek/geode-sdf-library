@@ -1,0 +1,446 @@
+{
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tower-1",
+     "brush": "cube",
+     "at": [
+      -4.0,
+      4.0,
+      0
+     ],
+     "size": [
+      4.0,
+      8.0,
+      4.0
+     ],
+     "color": "#b3a88f",
+     "round": 0.2
+    },
+    {
+     "name": "tower+1",
+     "brush": "cube",
+     "at": [
+      4.0,
+      4.0,
+      0
+     ],
+     "size": [
+      4.0,
+      8.0,
+      4.0
+     ],
+     "color": "#b3a88f",
+     "round": 0.2
+    },
+    {
+     "name": "block",
+     "brush": "cube",
+     "at": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      4.4,
+      6.2,
+      5.0
+     ],
+     "color": "#b3a88f",
+     "round": 0.01
+    },
+    {
+     "name": "parapet+2.25",
+     "brush": "cube",
+     "at": [
+      0,
+      6.45,
+      2.25
+     ],
+     "size": [
+      4.4,
+      0.6,
+      0.5
+     ],
+     "color": "#b3a88f",
+     "round": 0.01
+    },
+    {
+     "name": "parapet-2.25",
+     "brush": "cube",
+     "at": [
+      0,
+      6.45,
+      -2.25
+     ],
+     "size": [
+      4.4,
+      0.6,
+      0.5
+     ],
+     "color": "#b3a88f",
+     "round": 0.01
+    },
+    {
+     "name": "bed_t-1+2.0",
+     "brush": "cube",
+     "at": [
+      -4.0,
+      4.0,
+      2.0
+     ],
+     "size": [
+      3.9,
+      0.025,
+      0.08
+     ],
+     "color": "#b3a88f",
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       25,
+       1
+      ],
+      "steps": [
+       0,
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "bed_t-1-2.0",
+     "brush": "cube",
+     "at": [
+      -4.0,
+      4.0,
+      -2.0
+     ],
+     "size": [
+      3.9,
+      0.025,
+      0.08
+     ],
+     "color": "#b3a88f",
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       25,
+       1
+      ],
+      "steps": [
+       0,
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "bed_t+1+2.0",
+     "brush": "cube",
+     "at": [
+      4.0,
+      4.0,
+      2.0
+     ],
+     "size": [
+      3.9,
+      0.025,
+      0.08
+     ],
+     "color": "#b3a88f",
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       25,
+       1
+      ],
+      "steps": [
+       0,
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "bed_t+1-2.0",
+     "brush": "cube",
+     "at": [
+      4.0,
+      4.0,
+      -2.0
+     ],
+     "size": [
+      3.9,
+      0.025,
+      0.08
+     ],
+     "color": "#b3a88f",
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       25,
+       1
+      ],
+      "steps": [
+       0,
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "bed_b+2.5",
+     "brush": "cube",
+     "at": [
+      0,
+      3.1,
+      2.5
+     ],
+     "size": [
+      3.9,
+      0.025,
+      0.08
+     ],
+     "color": "#b3a88f",
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       19,
+       1
+      ],
+      "steps": [
+       0,
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "bed_b-2.5",
+     "brush": "cube",
+     "at": [
+      0,
+      3.1,
+      -2.5
+     ],
+     "size": [
+      3.9,
+      0.025,
+      0.08
+     ],
+     "color": "#b3a88f",
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       19,
+       1
+      ],
+      "steps": [
+       0,
+       0.3,
+       0
+      ]
+     }
+    },
+    {
+     "name": "passage",
+     "brush": "cube",
+     "at": [
+      0,
+      1.575,
+      0
+     ],
+     "size": [
+      3.5,
+      3.35,
+      6.0
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    },
+    {
+     "name": "arch",
+     "at": [
+      0,
+      3.25,
+      0
+     ],
+     "mode": "sub",
+     "children": [
+      {
+       "name": "arch_bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "axis": "z",
+       "size": [
+        3.5,
+        6.0,
+        3.5
+       ],
+       "round": 0,
+       "color": "#b3a88f"
+      },
+      {
+       "name": "arch_keep",
+       "brush": "cube",
+       "at": [
+        0,
+        2.0,
+        0
+       ],
+       "size": [
+        4,
+        4,
+        8
+       ],
+       "round": 0,
+       "mode": "intersect",
+       "color": "#b3a88f"
+      }
+     ]
+    },
+    {
+     "name": "joint-60",
+     "brush": "cube",
+     "at": [
+      -1.7321,
+      4.25,
+      0
+     ],
+     "size": [
+      0.06,
+      0.5,
+      6.0
+     ],
+     "rotate": [
+      0,
+      0,
+      60
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    },
+    {
+     "name": "joint-40",
+     "brush": "cube",
+     "at": [
+      -1.2856,
+      4.7821,
+      0
+     ],
+     "size": [
+      0.06,
+      0.5,
+      6.0
+     ],
+     "rotate": [
+      0,
+      0,
+      40
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    },
+    {
+     "name": "joint-20",
+     "brush": "cube",
+     "at": [
+      -0.684,
+      5.1294,
+      0
+     ],
+     "size": [
+      0.06,
+      0.5,
+      6.0
+     ],
+     "rotate": [
+      0,
+      0,
+      20
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    },
+    {
+     "name": "joint+20",
+     "brush": "cube",
+     "at": [
+      0.684,
+      5.1294,
+      0
+     ],
+     "size": [
+      0.06,
+      0.5,
+      6.0
+     ],
+     "rotate": [
+      0,
+      0,
+      -20
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    },
+    {
+     "name": "joint+40",
+     "brush": "cube",
+     "at": [
+      1.2856,
+      4.7821,
+      0
+     ],
+     "size": [
+      0.06,
+      0.5,
+      6.0
+     ],
+     "rotate": [
+      0,
+      0,
+      -40
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    },
+    {
+     "name": "joint+60",
+     "brush": "cube",
+     "at": [
+      1.7321,
+      4.25,
+      0
+     ],
+     "size": [
+      0.06,
+      0.5,
+      6.0
+     ],
+     "rotate": [
+      0,
+      0,
+      -60
+     ],
+     "color": "#b3a88f",
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+"""Library pipeline. A type folder is <culture>/<category>/<id>/ with type.json and candidates/cNN.json.
+
+  python tools/lib.py init <culture>/types.json   create the type folders
+  python tools/lib.py build DIR                   build, validate, gate and render every candidate -> status.json
+  python tools/lib.py contact DIR                 one labelled sheet of all candidates -> DIR/contact.png
+  python tools/lib.py promote DIR cNN             make cNN the library asset (asset.sdf, spec.json, thumb.png, meta.json)"""
+import datetime, json, pathlib, re, shutil, subprocess, sys
+from PIL import Image, ImageDraw
+from render import GEODE, ROOT, render
+
+
+def init(types):
+    for t in json.load(open(types)):
+        d = ROOT / t["culture"] / t["category"] / t["id"]
+        (d / "candidates").mkdir(parents=True, exist_ok=True)
+        json.dump(t, open(d / "type.json", "w"), indent=1)
+        print(d.relative_to(ROOT).as_posix())
+
+
+def build(d):
+    d = pathlib.Path(d)
+    t = json.load(open(d / "type.json"))
+    st = {}
+    for spec in sorted((d / "candidates").glob("c*.json")):
+        n, sdf = spec.stem, d / "build" / f"{spec.stem}.sdf"
+        sdf.parent.mkdir(exist_ok=True)
+        b = subprocess.run([str(GEODE), "--build", str(spec), str(sdf)], capture_output=True, text=True)
+        if b.returncode:
+            st[n] = {"ok": False, "why": "build: " + (b.stderr or b.stdout).strip().replace(str(ROOT), ".")[:200]}
+            continue
+        v = subprocess.run([str(GEODE), "--validate", str(sdf)], capture_output=True, text=True)
+        txt = v.stdout + v.stderr
+        why = ["validate failed"] if v.returncode else []
+        if "separate pieces" in txt:
+            why.append("floating parts")
+        m = re.search(r"size ([\d.]+) x ([\d.]+) x ([\d.]+)", txt)
+        dims = [float(x) for x in m.groups()] if m else None
+        lo_hi = t.get("max_dim_m")  # allowed range of the LARGEST dimension
+        if dims and lo_hi and not lo_hi[0] <= max(dims) <= lo_hi[1]:
+            why.append(f"size {max(dims):.2f} m outside {lo_hi}")
+        st[n] = {"ok": not why, "why": "; ".join(why), "dims": dims, "warn": [l for l in txt.splitlines() if l.startswith("warning")]}
+        render(sdf, d / "img")
+    json.dump(st, open(d / "status.json", "w"), indent=1)
+    for n, v in st.items():
+        if not v["ok"]:
+            print(n, v["why"])
+    print(d.name, sum(v["ok"] for v in st.values()), "of", len(st), "pass gates")
+
+
+def contact(d):
+    d = pathlib.Path(d)
+    st = json.load(open(d / "status.json"))
+    names = [n for n in sorted(st) if (d / "img" / f"{n}_color.png").exists()]
+    g = Image.new("RGB", (5 * 300, (len(names) + 4) // 5 * 300), (24, 28, 36))
+    for i, n in enumerate(names):
+        im = Image.open(d / "img" / f"{n}_color.png")
+        tile = im.crop((0, 0, im.width // 4, im.height)).resize((300, 300))
+        ImageDraw.Draw(tile).text((6, 6), n + ("" if st[n]["ok"] else "  GATE FAIL"), fill=(255, 255, 255))
+        g.paste(tile, ((i % 5) * 300, (i // 5) * 300))
+    g.save(d / "contact.png")
+    print(d / "contact.png")
+
+
+def promote(d, best):
+    d = pathlib.Path(d)
+    t, st = json.load(open(d / "type.json")), json.load(open(d / "status.json"))
+    if not st[best]["ok"]:
+        sys.exit(f"{best} fails a gate: {st[best]['why']}")
+    shutil.copy(d / "build" / f"{best}.sdf", d / "asset.sdf")
+    shutil.copy(d / "candidates" / f"{best}.json", d / "spec.json")
+    im = Image.open(d / "img" / f"{best}_color.png")
+    im.crop((0, 0, im.width // 4, im.height)).resize((512, 512)).save(d / "thumb.png")
+    spec = json.load(open(d / "spec.json"))
+    meta = {"id": t["id"], "name": t["name"], "culture": t["culture"], "category": t["category"], "brief": t["brief"],
+            "layers": [l.get("name") for l in spec.get("layers", [])], "dims_m": st[best]["dims"], "candidate": best,
+            "made": datetime.date.today().isoformat(), "human_checked": False}
+    json.dump(meta, open(d / "meta.json", "w"), indent=1)
+    print(d.name, "->", best)
+
+
+if __name__ == "__main__":
+    {"init": init, "build": build, "contact": contact, "promote": promote}[sys.argv[1]](*sys.argv[2:])

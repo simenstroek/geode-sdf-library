@@ -1,0 +1,296 @@
+{
+ "layers": [
+  {
+   "name": "Brick",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wall",
+     "brush": "cube",
+     "at": [
+      0,
+      2,
+      0
+     ],
+     "size": [
+      4,
+      4,
+      0.6
+     ],
+     "color": "#b46a4c",
+     "round": 0.02
+    },
+    {
+     "name": "niche",
+     "brush": "cube",
+     "at": [
+      0,
+      1.45,
+      0.25
+     ],
+     "size": [
+      2.0,
+      1.6999999999999997,
+      0.7
+     ],
+     "color": "#b46a4c",
+     "round": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "niche head",
+     "brush": "cylinder",
+     "from": [
+      0,
+      2.3,
+      -0.1
+     ],
+     "to": [
+      0,
+      2.3,
+      0.6
+     ],
+     "radius": 1.0,
+     "round": 0,
+     "mode": "sub",
+     "color": "#b46a4c"
+    },
+    {
+     "name": "bed joints",
+     "brush": "cube",
+     "at": [
+      0,
+      1.9,
+      0.31
+     ],
+     "size": [
+      4.2,
+      0.025,
+      0.09
+     ],
+     "mode": "sub",
+     "color": "#d9cdb4",
+     "round": 0,
+     "mirror": "z",
+     "repeat": {
+      "linear": [
+       1,
+       18,
+       1
+      ],
+      "steps": [
+       0,
+       0.2,
+       0
+      ]
+     }
+    },
+    {
+     "name": "head joints A",
+     "brush": "cube",
+     "at": [
+      0,
+      1.9,
+      0.31
+     ],
+     "size": [
+      0.025,
+      0.19,
+      0.09
+     ],
+     "mode": "sub",
+     "color": "#d9cdb4",
+     "round": 0,
+     "mirror": "z",
+     "repeat": {
+      "linear": [
+       10,
+       9,
+       1
+      ],
+      "steps": [
+       0.4,
+       0.4,
+       0
+      ]
+     }
+    },
+    {
+     "name": "head joints B",
+     "brush": "cube",
+     "at": [
+      0,
+      2.1,
+      0.31
+     ],
+     "size": [
+      0.025,
+      0.19,
+      0.09
+     ],
+     "mode": "sub",
+     "color": "#d9cdb4",
+     "round": 0,
+     "mirror": "z",
+     "repeat": {
+      "linear": [
+       9,
+       9,
+       1
+      ],
+      "steps": [
+       0.4,
+       0.4,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Marble",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "basin",
+     "brush": "cube",
+     "at": [
+      0,
+      0.22,
+      0.55
+     ],
+     "size": [
+      2.2,
+      0.44,
+      0.7
+     ],
+     "color": "#ece8df",
+     "round": 0.05
+    },
+    {
+     "name": "water",
+     "brush": "cube",
+     "at": [
+      0,
+      0.36,
+      0.6
+     ],
+     "size": [
+      2.0,
+      0.2,
+      0.5
+     ],
+     "color": "#ece8df",
+     "round": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "column",
+     "brush": "lathe",
+     "at": [
+      1.6,
+      1.9,
+      0.45
+     ],
+     "profile": [
+      [
+       0.24,
+       -1.9
+      ],
+      [
+       0.19,
+       -1.7
+      ],
+      [
+       0.15,
+       1.5
+      ],
+      [
+       0.19,
+       1.75
+      ],
+      [
+       0.23,
+       1.9
+      ]
+     ],
+     "color": "#ece8df",
+     "mirror": "x"
+    },
+    {
+     "name": "cornice",
+     "brush": "cube",
+     "at": [
+      0,
+      3.85,
+      0.45
+     ],
+     "size": [
+      4.3,
+      0.25,
+      0.9
+     ],
+     "color": "#ece8df",
+     "round": 0.12
+    },
+    {
+     "name": "niche shell",
+     "color": "#ece8df",
+     "children": [
+      {
+       "brush": "cylinder",
+       "from": [
+        0,
+        2.3,
+        -0.08
+       ],
+       "to": [
+        0,
+        2.3,
+        0.6
+       ],
+       "radius": 1.02,
+       "round": 0,
+       "color": "#ece8df"
+      },
+      {
+       "brush": "cylinder",
+       "from": [
+        0,
+        2.3,
+        -0.2
+       ],
+       "to": [
+        0,
+        2.3,
+        0.7
+       ],
+       "radius": 0.9,
+       "round": 0,
+       "mode": "sub",
+       "color": "#ece8df"
+      },
+      {
+       "brush": "cube",
+       "at": [
+        0,
+        3.3,
+        0.3
+       ],
+       "size": [
+        3,
+        2,
+        1.2
+       ],
+       "round": 0,
+       "mode": "intersect",
+       "color": "#ece8df"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
