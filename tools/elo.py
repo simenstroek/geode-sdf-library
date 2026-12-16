@@ -146,7 +146,7 @@ def report(args):
         live = {c: r for c, r in e["ratings"].items() if c not in e["rejected"] and e["n"][c] >= 3}
         if live and meta.exists():
             best, cur = max(live, key=live.get), json.loads(meta.read_text())["candidate"]
-            if best != cur:
+            if best != cur and live[best] > e["ratings"].get(cur, 1000):
                 print(f"{d.name}: {best} {live[best]:.0f} ({e['n'][best]} matches) over promoted {cur} {e['ratings'].get(cur, 1000):.0f} ({e['n'].get(cur, 0)})")
 
 
