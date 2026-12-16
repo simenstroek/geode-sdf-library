@@ -8,5 +8,6 @@ For each of your three types (folder <culture>/<category>/<id>/ with type.json):
 3. LOOK at img/cNN_color.png. Check it against the judge's rules. At most two revision rounds.
 4. `python tools/lib.py promote <dir> cNN`.
 Then make one sheet: `python tools/sheet.py _scratch/batch_NN.png <dir1>:cNN <dir2>:cNN <dir3>:cNN` (NN is given to you).
+Sharpness: Geode shapes default to a soft blend and round (about 0.02 and 0.1). Set both explicitly: blend 0 between distinct parts, small round (0 to 0.02) on hard edges.
 Do not touch other type folders, do not commit, do not run elo.py, run one render at a time. Be economical: read only what you need.
 Report in at most 5 lines: the three candidates promoted and what is still weak.
