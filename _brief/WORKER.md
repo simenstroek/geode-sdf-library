@@ -1,0 +1,12 @@
+# Worker instructions: build three asset types
+
+Repo E:\SdfLibrary. Read AGENTS.md, _brief/GUIDE.md and _brief/JUDGING.md first. Geode: set GEODE_EXE=E:/_Noiser/target/release/geode.exe.
+
+For each of your three types (folder <culture>/<category>/<id>/ with type.json):
+1. Write ONE strong design as a Python function producing the spec (helpers: tools/med_lib.py, tools/hand_batch4.py; example: tools/hand_med1.py). Put your script in tools/designs/<first_type_id>.py. Write it to candidates/c01.json (or the next free number), plus a second variant c02 only if it is cheap (a parameter change that reads visibly different).
+2. `python tools/lib.py build <dir>`; all gates must pass.
+3. LOOK at img/cNN_color.png. Check it against the judge's rules. At most two revision rounds.
+4. `python tools/lib.py promote <dir> cNN`.
+Then make one sheet: `python tools/sheet.py _scratch/batch_NN.png <dir1>:cNN <dir2>:cNN <dir3>:cNN` (NN is given to you).
+Do not touch other type folders, do not commit, do not run elo.py, run one render at a time. Be economical: read only what you need.
+Report in at most 5 lines: the three candidates promoted and what is still weak.

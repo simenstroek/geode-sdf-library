@@ -1,0 +1,16 @@
+# Unattended run: manager rules (this session manages, workers build)
+
+Started 2026-12-16 by the user's request. Runs for days. NEVER ask the user a question; if something needs permission or fails twice, skip it, note it in STATE.md, go on.
+
+## Usage (check with get_usage before each batch)
+- Do not start a batch if the 5-hour window is above 80% (wait for reset) or the weekly is above 80% (stop the run).
+- Aim for at most 12% of the weekly limit per day.
+- One worker at a time. Sonnet for building, Haiku for simple checks. No Elo runs.
+- Keep the manager's context small: view one batch sheet per batch, nothing else.
+
+## Batch loop
+1. Pick the next 3 types without meta.json (order: medieval/types.json, then japanese, then sci-fi).
+2. Start one Sonnet worker: "Read E:\SdfLibrary\_brief\WORKER.md and do these three types: ..."
+3. When it reports: view its sheet (_scratch/batch_NN.png), send it to the user with SendUserFile (one line caption naming the types and anything weak).
+4. Fix only clear failures (send back to the worker once). Then `git add -A; git commit; git push` in E:\SdfLibrary, log one line in STATE.md, start the next batch.
+5. A new culture needs <culture>/types.json first (40-60 types, see AGENTS.md scope), written by a Sonnet worker.
