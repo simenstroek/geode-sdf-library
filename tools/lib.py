@@ -5,7 +5,7 @@
   python tools/lib.py contact DIR                 one labelled sheet of all candidates -> DIR/contact.png
   python tools/lib.py promote DIR cNN             make cNN the library asset (asset.sdf, spec.json, thumb.png, meta.json)"""
 import datetime, json, pathlib, re, shutil, subprocess, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 from render import GEODE, ROOT, render
 
 
@@ -61,6 +61,24 @@ def contact(d):
     print(d / "contact.png")
 
 
+def clipped(im):
+    bg = Image.new("RGB", im.size, im.getpixel((2, 2)))
+    b = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
+    return bool(b) and (b[0] <= 0 or b[1] <= 0 or b[2] >= im.width or b[3] >= im.height)
+
+
+def thumb(d, im):
+    """thumb.png from the iso panel; an asset that touches the frame is rendered again smaller."""
+    tile = im.crop((0, 0, im.width // 4, im.height)).convert("RGB")
+    for zoom in (0.72, 0.6, 0.48):
+        if not clipped(tile):
+            break
+        out = render(d / "asset.sdf", d / "build" / "thumb", zoom=zoom)[1]
+        im = Image.open(out)
+        tile = im.crop((0, 0, im.width // 4, im.height)).convert("RGB")
+    tile.resize((512, 512)).save(d / "thumb.png")
+
+
 def promote(d, best):
     d = pathlib.Path(d)
     t, st = json.load(open(d / "type.json")), json.load(open(d / "status.json"))
@@ -69,7 +87,7 @@ def promote(d, best):
     shutil.copy(d / "build" / f"{best}.sdf", d / "asset.sdf")
     shutil.copy(d / "candidates" / f"{best}.json", d / "spec.json")
     im = Image.open(d / "img" / f"{best}_color.png")
-    im.crop((0, 0, im.width // 4, im.height)).resize((512, 512)).save(d / "thumb.png")
+    thumb(d, im)
     spec = json.load(open(d / "spec.json"))
     meta = {"id": t["id"], "name": t["name"], "culture": t["culture"], "category": t["category"], "brief": t["brief"],
             "layers": [l.get("name") for l in spec.get("layers", [])], "dims_m": st[best]["dims"], "candidate": best,

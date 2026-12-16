@@ -17,13 +17,13 @@ def find_geode():
 GEODE = find_geode()
 
 
-def render(sdf, outdir, size=768):
+def render(sdf, outdir, size=768, zoom=0.85):
     sdf, outdir = pathlib.Path(sdf), pathlib.Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     outs = []
     for tag, extra in (("clay", []), ("color", ["--color"])):
         out = outdir / f"{sdf.stem}_{tag}.png"
-        subprocess.run([str(GEODE), "--preview", str(sdf), str(out), "--size", str(size), "--view", VIEWS, "--zoom", "0.85", *extra], check=True)
+        subprocess.run([str(GEODE), "--preview", str(sdf), str(out), "--size", str(size), "--view", VIEWS, "--zoom", str(zoom), *extra], check=True)
         outs.append(out)
     return outs
 
