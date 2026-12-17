@@ -18,3 +18,5 @@ Started 2026-12-16 by the user's request. Runs for days. NEVER ask the user a qu
 Daily pacing (set 2026-12-17): the weekly limit resets 2026-12-22T03:00Z, so aim for at most about 8% of weekly per day. Dec 17 ended at weekly 38%: start no batch until Dec 18 00:00 local. Dec 18 line: pause for the day at weekly 46%; Dec 19 at 54%; Dec 20 at 62%; Dec 21 at 70%. Hard stop at 80%.
 
 User override (2026-12-17): the daily pause lines above are void. Run continuously until weekly reaches 70% (stop there); still skip a batch while the 5-hour window is above 80%.
+
+Stop state (2026-12-17 evening): weekly usage reached 69%, so the run is stopped at the user's 70% line. Space Opera, Classic Futurism and Art Deco are all 60/60. Next work when allowed: write post_apocalypse/types.json (Sonnet worker, 60 types, same schema, max_dim_m [min, max] with max-min >= 0.4), run `python tools/lib.py init post_apocalypse/types.json`, then batches as before; after that space_ships. Weekly usage resets 2026-12-22T03:00Z: heartbeats after that time may resume (check get_usage first; start nothing while weekly is at or above 70% or the 5-hour window is above 80%).
