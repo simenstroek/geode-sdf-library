@@ -14,3 +14,5 @@ Started 2026-12-16 by the user's request. Runs for days. NEVER ask the user a qu
 3. When it reports: view its sheet (_scratch/batch_NN.png), send it to the user with SendUserFile (one line caption naming the types and anything weak).
 4. Fix only clear failures (send back to the worker once). Then `git add -A; git commit; git push` in E:\SdfLibrary, log one line in STATE.md, start the next batch.
 5. A new culture needs <culture>/types.json first (40-60 types, see AGENTS.md scope), written by a Sonnet worker.
+
+Daily pacing (set 2026-12-17): the weekly limit resets 2026-12-22T03:00Z, so aim for at most about 8% of weekly per day. Dec 17 ended at weekly 38%: start no batch until Dec 18 00:00 local. Dec 18 line: pause for the day at weekly 46%; Dec 19 at 54%; Dec 20 at 62%; Dec 21 at 70%. Hard stop at 80%.
