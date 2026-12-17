@@ -35,4 +35,4 @@ Goal: a large library of static, solid SDF kit pieces and props, one culture per
 - Medieval European: 56 of 56 types have a promoted asset.
 - Japanese: 56 of 56 types have a promoted asset.
 - Cyberpunk: 56 of 56 types have a promoted asset.
-- Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 6 done. The other two Sci-fi packs (post_apocalypse, space_ships) and the later cultures (see Cultures above): not started.
+- Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 9 done. The other two Sci-fi packs (post_apocalypse, space_ships) and the later cultures (see Cultures above): not started.
