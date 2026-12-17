@@ -33,5 +33,5 @@ Goal: a large library of static, solid SDF kit pieces and props, one culture per
 ## Status
 - Roman: 66 of 66 types have a promoted asset.
 - Medieval European: 56 of 56 types have a promoted asset.
-- Japanese: 56 types listed, 21 done; the rest are open.
+- Japanese: 56 types listed, 24 done; the rest are open.
 - The Sci-fi packs and the later cultures (see Cultures above): not started.
