@@ -1,0 +1,392 @@
+{
+ "about": "Recipe: a plank door in a doorway cut into a wall. Host_Wall is scaffolding. Wall thin along X; +X is outside, the door opens toward -X. See door_wood_medieval.md.",
+ "shapes": [
+  {
+   "name": "Host_Wall",
+   "brush": "cube",
+   "at": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "size": [
+    0.3,
+    3.0,
+    4.0
+   ]
+  },
+  {
+   "name": "Doorway",
+   "at": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "mode": "sub",
+   "chamfer": true,
+   "blend": 0.1,
+   "children": [
+    {
+     "name": "Cutter",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.2,
+      -0.2
+     ],
+     "size": [
+      1.0,
+      3.1,
+      1.5
+     ],
+     "mirror": "z"
+    },
+    {
+     "name": "Door_Frame_Gap",
+     "brush": "cube",
+     "at": [
+      -0.05,
+      0.6,
+      0.0
+     ],
+     "size": [
+      0.2,
+      2.5,
+      1.45
+     ],
+     "mode": "emboss",
+     "blend": 0.01,
+     "blend_strength": 0.025,
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Optional_Doorway_Lintel",
+   "at": [
+    0.0,
+    2.51,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "rotate": [
+    180.0,
+    0.0,
+    0.0
+   ],
+   "mirror": "x",
+   "children": [
+    {
+     "name": "Lintel_Base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.08,
+      0.0
+     ],
+     "size": [
+      0.43,
+      0.23,
+      1.35
+     ],
+     "bevel": 0.07,
+     "cone": 0.07
+    }
+   ]
+  },
+  {
+   "name": "Optional_FootStep",
+   "mirror": "x",
+   "children": [
+    {
+     "name": "Step_Base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "size": [
+      0.5,
+      0.2,
+      1.35
+     ],
+     "bevel": 0.07
+    },
+    {
+     "name": "Step_Chamfer_Top",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.2,
+      0.0
+     ],
+     "size": [
+      0.65,
+      0.2,
+      1.45
+     ],
+     "mode": "sub",
+     "chamfer": true,
+     "blend": 0.065,
+     "bevel": 0.07
+    }
+   ]
+  },
+  {
+   "name": "Door",
+   "children": [
+    {
+     "name": "Door_Planks",
+     "brush": "cube",
+     "at": [
+      0.01,
+      1.21,
+      0.0
+     ],
+     "size": [
+      0.05,
+      2.2,
+      0.28
+     ],
+     "round": 0.52,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       4
+      ],
+      "steps": [
+       0,
+       0,
+       0.28
+      ]
+     }
+    },
+    {
+     "name": "Optional_Iron_Bars",
+     "at": [
+      0.01,
+      1.25,
+      0.0
+     ],
+     "mode": "avoid",
+     "blend": 0.01,
+     "repeat": {
+      "linear": [
+       1,
+       4,
+       1
+      ],
+      "steps": [
+       0,
+       0.5,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "Bar",
+       "brush": "cube",
+       "size": [
+        0.08,
+        0.1,
+        1.14
+       ],
+       "bevel": 0.45,
+       "round": 0.05
+      },
+      {
+       "name": "Nails",
+       "brush": "cube",
+       "at": [
+        0.05,
+        0.0,
+        0.0
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.03
+       ],
+       "rotate": [
+        0.0,
+        0.0,
+        -90.0
+       ],
+       "mode": "push",
+       "blend": 0.01,
+       "mirror": "x",
+       "cone": 1.0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.27
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Door_Hinge",
+     "at": [
+      -0.02,
+      1.25,
+      0.55
+     ],
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       1.0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "Pin",
+       "brush": "cylinder",
+       "size": [
+        0.03,
+        0.66,
+        0.03
+       ],
+       "round": 1.0
+      },
+      {
+       "name": "BarAttachments",
+       "brush": "cylinder",
+       "size": [
+        0.05,
+        0.11,
+        0.05
+       ],
+       "repeat": {
+        "linear": [
+         1,
+         2,
+         1
+        ],
+        "steps": [
+         0,
+         0.5,
+         0
+        ]
+       }
+      },
+      {
+       "name": "WallAttachment",
+       "brush": "cube",
+       "at": [
+        -0.04,
+        0.0,
+        0.01
+       ],
+       "size": [
+        0.07,
+        0.01,
+        0.1
+       ],
+       "rotate": [
+        -90.0,
+        0.0,
+        0.0
+       ],
+       "bevel": 0.49,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         2
+        ],
+        "steps": [
+         0,
+         0,
+         0.5
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "DoorKnob",
+     "at": [
+      0.01,
+      1.25,
+      -0.45
+     ],
+     "children": [
+      {
+       "name": "Lathe",
+       "brush": "lathe",
+       "at": [
+        0.11,
+        0.04,
+        0.0
+       ],
+       "size": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "rotate": [
+        0.0,
+        0.0,
+        -90.0
+       ],
+       "mirror": "x",
+       "profile": [
+        [
+         0.255,
+         -0.342
+        ],
+        [
+         0.241,
+         -0.291
+        ],
+        [
+         0.142,
+         -0.29
+        ],
+        [
+         0.093,
+         -0.164
+        ],
+        [
+         0.194,
+         -0.093
+        ],
+        [
+         0.19,
+         0.021
+        ],
+        [
+         0.14,
+         0.04
+        ],
+        [
+         0.116,
+         0.07
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
