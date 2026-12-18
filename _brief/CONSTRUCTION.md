@@ -16,7 +16,7 @@ Each answer may be "none". An object with no recesses needs no cuts; an asymmetr
 - `mode` (`sub`, `intersect`, ...) applies to **everything before it in the same list**. To cut or clip only one part, put that part and its cutter in a `children` group.
 - A `sub` shape **paints its own colour** on the surface it cuts: give cutters the colour of the thing they cut, or the recess goes grey.
 - `repeat: {"linear": [3,1,1], "steps": [1.2,0,0]}` makes 3 copies **centred on `at`** (at x-1.2, x, x+1.2). `repeat: {"radial": 9, "radius": 0.3, "axis": "z"}` puts 9 around `at`.
-- `repeat` also works on a **group** (needs a Geode built after 2026-12-18): the copies are made as one inner group per copy, linear ones centred on `at`, radial ones `radius` from `at` turned about `axis`. Unlike a shape's linear repeat, odd copies are not flipped. Use it for a pilaster with its capital and base, a bay of a colonnade.
+- `repeat` and `mirror` also work on a **group** (needs a Geode built after 2026-12-18): every copy of the group is evaluated, linear ones centred on `at`, radial ones `radius` from `at` turned about `axis`; a group's mirror is the group united with its reflection, so the group may sit anywhere. Unlike a shape's linear repeat, odd copies are not flipped. Use it for a pilaster with its capital and base, a bay of a colonnade.
 - A repeat steps along the shape's *own* (rotated) axes: for a rotated shape, repeat inside an unrotated group, or rotate the group instead.
 - A radial repeat's `radius` is each copy's distance from `at`; the copies turn with it.
 - `mirror: "x"` (or "z", "xz"): put the shape on the **positive** side only. Works on groups: one group mirrored makes the other half.
