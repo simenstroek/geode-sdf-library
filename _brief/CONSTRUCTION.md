@@ -16,13 +16,22 @@ Each answer may be "none". An object with no recesses needs no cuts; an asymmetr
 - `mode` (`sub`, `intersect`, ...) applies to **everything before it in the same list**. To cut or clip only one part, put that part and its cutter in a `children` group.
 - A `sub` shape **paints its own colour** on the surface it cuts: give cutters the colour of the thing they cut, or the recess goes grey.
 - `repeat: {"linear": [3,1,1], "steps": [1.2,0,0]}` makes 3 copies **centred on `at`** (at x-1.2, x, x+1.2). `repeat: {"radial": 9, "radius": 0.3, "axis": "z"}` puts 9 around `at`.
-- `repeat` and `mirror` also work on a **group** (needs a Geode built after 2026-12-18): every copy of the group is evaluated, linear ones centred on `at`, radial ones `radius` from `at` turned about `axis`; a group's mirror is the group united with its reflection, so the group may sit anywhere. Unlike a shape's linear repeat, odd copies are not flipped. Use it for a pilaster with its capital and base, a bay of a colonnade.
+- `repeat` and `mirror` also work on a **group** (needs a Geode built after 2026-12-18; the clipping mirror after the commit that says so in `git log`): every copy of the group is evaluated, linear ones centred on `at`, radial ones `radius` from `at` turned about `axis`; a group's mirror, like a shape's, keeps the positive side of the plane through the group's parent origin and mirrors that (what lies past the plane is dropped), so build one side. Unlike a shape's linear repeat, odd copies are not flipped. Use it for a pilaster with its capital and base, a bay of a colonnade.
 - A repeat steps along the shape's *own* (rotated) axes: for a rotated shape, repeat inside an unrotated group, or rotate the group instead.
 - A radial repeat's `radius` is each copy's distance from `at`; the copies turn with it.
 - `mirror: "x"` (or "z", "xz"): put the shape on the **positive** side only. Works on groups: one group mirrored makes the other half.
 - `emboss` / `deboss` are shallow reliefs (depth is set by `blend`): subtle, good for plaques and panel lips. For visible grooves and recesses use `sub`; for visible ribs use an added shape.
 - `lathe` turns a profile: use it for anything round (columns, urns, domes) instead of stacked cylinders.
 - Place a shape from a feature of another (the top of the wall is `at.y + size.y/2`), not by guesswork; name every shape.
+
+## 2b. Recipes: reuse techniques, not objects
+`examples/construction/recipes/` holds small worked techniques, each a spec that builds plus a note on when to use it, which numbers to change, which values are linked, and what goes wrong. Read the index below **before writing your construction plan**, and match on the *technique your object needs*, not on its type: a windmill has no arched window, but its sails want a radial repeat and its frame wants a joint. Open every recipe whose "reach for it when" fits any part of your object. **Adapt, do not paste:** recompute the linked values for your sizes, drop `Host_*` (scaffolding for the surface) and `Optional_*` parts you do not need, and keep your own names.
+
+| Recipe | Technique | Think of it for |
+|---|---|---|
+| [window_arch_lancet](../examples/construction/recipes/window_arch_lancet.md) | One `sub` group = the hole; rounded box + off-centre `mirror` = pointed arch; `intersect` inside the group = flat sill; `repeat` on the group = N openings; group `blend`+`chamfer` = bevelled rim | windows, doors, gateways, niches, tunnel mouths, slots, hatches, anything recessed with a clipped end or an arched or pointed top |
+
+(More recipes are added by the author over time; the index grows with them.)
 
 ## 3. Examples (all build: `_scratch`-free copies are in `examples/construction/`)
 Panelled wall: one slab; three recessed panels as ONE repeated cut; a buttress pair as ONE mirrored shape; a sunburst as ONE radial repeat.

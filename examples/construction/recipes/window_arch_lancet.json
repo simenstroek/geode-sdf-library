@@ -1,0 +1,17 @@
+{
+  "about": "Recipe: arched opening cut into a wall. Host_Wall is scaffolding (stands in for the surface); the group Window_Arch_Lancet is the recipe. Wall is thin along X, wide along Z. See window_arch_lancet.md.",
+  "shapes": [
+    {"name": "Host_Wall", "brush": "cube", "at": [0, 1.5, 0], "size": [0.3, 3, 4], "round": 0, "blend": 0},
+    {"name": "Window_Arch_Lancet", "at": [0, 1.5, 0], "mode": "sub", "chamfer": true, "blend": 0.1,
+     "repeat": {"linear": [1, 1, 2], "steps": [0, 0, 1.0]},
+     "children": [
+       {"name": "Cutter", "brush": "cube", "at": [0, 0, -0.2], "size": [2, 2, 1], "round": 1.0, "mirror": "z"},
+       {"name": "Optional_Interior_Profile", "brush": "cube", "at": [0, 0.1, 0], "size": [0.1, 2, 1], "mode": "deboss", "blend": 0.02, "blend_strength": 0.025, "mirror": "z"},
+       {"name": "Bottom_Limit", "brush": "cube", "at": [0, 0.45, 0], "size": [1, 2, 1], "mode": "intersect"}]},
+    {"name": "Optional_WindowSill", "at": [0, 0.9, 0], "mirror": "x",
+     "repeat": {"linear": [1, 1, 2], "steps": [0, 0, 1.0]},
+     "children": [
+       {"name": "WindowSill_Base", "brush": "cube", "size": [0.5, 0.2, 0.8], "bevel": 0.07},
+       {"name": "Optional_WindowSill_Carve", "brush": "cube", "at": [0.35, -0.1, 0], "size": [0.3, 0.2, 1.0], "mode": "sub", "chamfer": true, "blend": 0.045, "round": 0.65}]}
+  ]
+}
