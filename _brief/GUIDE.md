@@ -25,7 +25,7 @@ Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "siz
 - Shapes combine in list order; `sub` and `intersect` act on what came before IN THE SAME LAYER or group. A cut that must pass through two materials is repeated in both layers.
 - A `sub` shape paints its colour on the faces it carves. A group's `color` is not inherited: colour every child.
 - `mirror`: put the shape on the POSITIVE side only. A shape on the negative side vanishes.
-- `repeat`: `{"linear":[nx,ny,nz],"steps":[sx,sy,sz]}` is centred on `at`. Radial repeat has been unreliable: write copies explicitly with computed positions.
+- `repeat`: `{"linear":[nx,ny,nz],"steps":[sx,sy,sz]}` is centred on `at`. Radial repeat works (`{"radial": n, "radius": r, "axis": "z"}`: each copy sits `r` from `at` and turns with it; check the render). On a group it makes one inner group per copy.
 - `lathe` (vases, column shafts, bowls): `{"brush":"lathe","at":[0,mid,0],"profile":[[radius,height],...]}`, 2 to 22 points, heights strictly increasing and relative to `at`. Radius 0 at an end closes it. Make sharp rings and mouldings as separate thin cylinders.
 - `round` is a fraction. A short wide disc with round near 1 becomes a ball: keep discs at 0.05 to 0.2.
 

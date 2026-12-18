@@ -1,0 +1,49 @@
+# How to build an asset (read before WORKER.md's build step)
+
+Goal: a spec that reads like a modeller's, short and editable, not a pile of hundreds of placed boxes. Appearance is judged separately; this is about the *way it is built*.
+
+## 1. Write a construction plan first (5-10 lines, before any JSON)
+Put it in the spec's `about` field. Say, for this object:
+- **Mass:** the one or two solids it starts from (a slab, a drum, a lathe profile).
+- **Cut:** what is *physically recessed, hollow, arched, grooved or notched*, and so a cut (`sub`) from that solid.
+- **Repeats:** what occurs several times in a row or around a circle, and so a `repeat` (once, not N times).
+- **Symmetry:** which plane the object is mirror-symmetric in, and so builds one side and `mirror`s it. If it is not symmetric, say so and build it as it is.
+- **Trim:** what is clipped to a shape (`intersect`), or raised/recessed by a shallow relief (`emboss`/`deboss`).
+- **Added:** what is genuinely a separate part standing on the surface (a handle, a lamp, a knob).
+Each answer may be "none". An object with no recesses needs no cuts; an asymmetric one needs no mirror. Do not add an operation to have used it. Do ask the question for every object, because the usual mistake is stacking many small boxes where one cut or one repeat would do.
+
+## 2. Facts about the operators (all checked against the build)
+- `mode` (`sub`, `intersect`, ...) applies to **everything before it in the same list**. To cut or clip only one part, put that part and its cutter in a `children` group.
+- A `sub` shape **paints its own colour** on the surface it cuts: give cutters the colour of the thing they cut, or the recess goes grey.
+- `repeat: {"linear": [3,1,1], "steps": [1.2,0,0]}` makes 3 copies **centred on `at`** (at x-1.2, x, x+1.2). `repeat: {"radial": 9, "radius": 0.3, "axis": "z"}` puts 9 around `at`.
+- `repeat` also works on a **group** (needs a Geode built after 2026-12-18): the copies are made as one inner group per copy, linear ones centred on `at`, radial ones `radius` from `at` turned about `axis`. Unlike a shape's linear repeat, odd copies are not flipped. Use it for a pilaster with its capital and base, a bay of a colonnade.
+- A repeat steps along the shape's *own* (rotated) axes: for a rotated shape, repeat inside an unrotated group, or rotate the group instead.
+- A radial repeat's `radius` is each copy's distance from `at`; the copies turn with it.
+- `mirror: "x"` (or "z", "xz"): put the shape on the **positive** side only. Works on groups: one group mirrored makes the other half.
+- `emboss` / `deboss` are shallow reliefs (depth is set by `blend`): subtle, good for plaques and panel lips. For visible grooves and recesses use `sub`; for visible ribs use an added shape.
+- `lathe` turns a profile: use it for anything round (columns, urns, domes) instead of stacked cylinders.
+- Place a shape from a feature of another (the top of the wall is `at.y + size.y/2`), not by guesswork; name every shape.
+
+## 3. Examples (all build: `_scratch`-free copies are in `examples/construction/`)
+Panelled wall: one slab; three recessed panels as ONE repeated cut; a buttress pair as ONE mirrored shape; a sunburst as ONE radial repeat.
+```
+{"shapes":[
+ {"name":"wall","brush":"cube","at":[0,1.5,0],"size":[4,3,0.4],"color":"#efe2c0","round":0.01},
+ {"name":"panel_cut","brush":"cube","at":[0,1.5,0.2],"size":[0.8,2.2,0.12],"mode":"sub","color":"#c9b88a","round":0.01,"blend":0,"repeat":{"linear":[3,1,1],"steps":[1.2,0,0]}},
+ {"name":"buttress","brush":"cube","at":[2.1,1.5,0],"size":[0.4,3,0.7],"color":"#efe2c0","round":0.01,"mirror":"x"},
+ {"name":"sunburst","brush":"cube","at":[0,0.05,0.3],"size":[0.08,0.5,0.1],"color":"#c9a227","repeat":{"radial":9,"radius":0.3,"axis":"z"}}]}
+```
+Arched openings, a domed cap clipped flat: the cut group is mirrored; the cap and its clip sit in their own group so the intersect touches only the cap.
+```
+{"shapes":[
+ {"name":"block","brush":"cube","at":[0,1,0],"size":[2.4,2,0.8],"color":"#efe2c0","round":0.01},
+ {"name":"arch","at":[0.8,0,0],"mode":"sub","blend":0,"mirror":"x","children":[
+   {"name":"opening","brush":"cube","at":[0,0.6,0],"size":[0.8,1.2,1.0],"color":"#33445a","round":0},
+   {"name":"arch_top","brush":"cylinder","at":[0,1.2,0],"axis":"z","size":[0.8,1.0,0.8],"color":"#33445a","round":0}]},
+ {"name":"cap","children":[
+   {"name":"dome","brush":"sphere","at":[0,2.1,0],"size":[2.4,0.8,0.8],"color":"#c9a227","round":0},
+   {"name":"flat_bottom","brush":"cube","at":[0,2.2,0],"size":[2.4,0.6,0.8],"mode":"intersect","color":"#c9a227","round":0.01}]}]}
+```
+
+## 4. Check, then look
+`python tools/construct_check.py spec.json` lists shapes that are identical but for position (use `repeat` or `mirror`) and counts cuts. It only advises. If a hint is wrong for this object (the repeats are not evenly spaced, the two sides differ on purpose), leave it. Then look at the render as always: a short spec that looks worse is not better.
