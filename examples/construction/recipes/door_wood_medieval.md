@@ -17,7 +17,7 @@ Doors and gates of planks, shutters, hatches, trapdoors, cellar doors, chest or 
 ## Detail budget (read this before you add anything)
 Level 1, the object: `Host_Wall`, `Doorway` (Cutter), `Door_Planks`. 4 shapes, and it already reads as a door.
 Level 2, what reads from a few metres away: `Optional_Iron_Bars` (rows of bars), `Optional_Door_Hinge`, `Optional_Doorway_Lintel`, `Optional_FootStep`. Pick what fits the building.
-Level 3, a handle: `DoorKnob` (a lathe). One is enough; it is "just an example".
+Level 3, a handle: `Optional_DoorKnob` (a lathe). One is enough; it is "just an example".
 Level 4, not worth it at this scale, so left out of the spec: lock plate, keyhole, bar-to-hinge attachments, per-plank grain. They cost shapes and vanish beyond arm's length. Add them only if the object will be seen close up, and then as one small group.
 A house has several doors and windows: spend detail on the silhouette and the rhythm (planks, bars, a step), not on any one hinge.
 
@@ -32,7 +32,7 @@ A house has several doors and windows: spend detail on the silhouette and the rh
 | `Door_Planks` | One plank, `repeat` linear 4 along z, step 0.28, `round` 0.52 (the rounding makes the joints between planks). 0.05 thick, 2.2 tall, sitting in the opening (x 0.01). |
 | `Optional_Iron_Bars` | Group `avoid` mode: a bar (`Bar`) repeated 4 times up the door (step 0.5), plus a row of `Nails` (`push` mode, repeat 4 across, step 0.27, `mirror` x so they show on both faces). |
 | `Optional_Door_Hinge` | On the hinge side (z +0.55), the knob side is the other (-0.45). A pin (cylinder) and straps, repeated twice up the door (step 1.0). |
-| `DoorKnob` | A lathe on the knob side. |
+| `Optional_DoorKnob` | A lathe on the knob side. |
 | `Optional_Doorway_Lintel` | Beveled slab above the opening, flipped so its taper points down; group `mirror` x puts one on each face. |
 | `Optional_FootStep` | Slab in front of the door with a chamfered top (a `sub` child with `chamfer`); `mirror` x for both faces. |
 
@@ -42,7 +42,7 @@ A house has several doors and windows: spend detail on the silhouette and the rh
 - **Arched top:** the Cutter's `round` (the author's note; 1.0 gives a round top). Remove the lintel with it. The flat-topped leaf stays flat-topped.
 - **Number and spacing of bars:** `Optional_Iron_Bars` repeat count and step (centred on its `at`, y 1.25: bars at 0.5, 1.0, 1.5, 2.0). Bar width (`Bar.size.z` 1.14) should stay a little inside the leaf width.
 - **Nails per bar:** repeat count and step inside the bar group; they follow the bars automatically.
-- **Hinge side:** `Door_Hinge.at.z` and `DoorKnob.at.z` on opposite sides; a door opens toward the side the frame gap is on.
+- **Hinge side:** `Optional_Door_Hinge.at.z` and `Optional_DoorKnob.at.z` on opposite sides; a door opens toward the side the frame gap is on.
 - **Plank rounding:** `round` on `Door_Planks` (0 = hard butt joints, 0.52 = soft seams).
 
 ## Verified behaviour of the less obvious modes

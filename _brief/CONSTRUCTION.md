@@ -30,6 +30,7 @@ Each answer may be "none". An object with no recesses needs no cuts; an asymmetr
 | Recipe | Technique | Think of it for |
 |---|---|---|
 | [window_arch_lancet](../examples/construction/recipes/window_arch_lancet.md) | One `sub` group = the hole; rounded box + off-centre `mirror` = pointed arch; `intersect` inside the group = flat sill; `repeat` on the group = N openings; group `blend`+`chamfer` = bevelled rim | windows, doors, gateways, niches, tunnel mouths, slots, hatches, anything recessed with a clipped end or an arched or pointed top |
+| [door_wood_medieval](../examples/construction/recipes/door_wood_medieval.md) | A leaf of repeated strips filling a cut hole; bands with their fixings repeated inside the band group; two-position repeat for hinges; a detail budget (what reads at a distance and what does not) | plank or slat doors, gates, shutters, hatches, trapdoors, cupboard and chest fronts, anything built from repeated boards or straps |
 
 (More recipes are added by the author over time; the index grows with them.)
 
