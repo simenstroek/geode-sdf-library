@@ -22,6 +22,10 @@ Each answer may be "none". An object with no recesses needs no cuts; an asymmetr
 - `mirror: "x"` (or "z", "xz"): put the shape on the **positive** side only. Works on groups: one group mirrored makes the other half.
 - `emboss` / `deboss` are shallow reliefs (depth is set by `blend`): subtle, good for plaques and panel lips. For visible grooves and recesses use `sub`; for visible ribs use an added shape.
 - `lathe` turns a profile: use it for anything round (columns, urns, domes) instead of stacked cylinders.
+- **A solid building is not a thin wall.** A through-cutter (window, door) bored into a block goes right through it. Clip the cut group's depth with an `intersect` box inside the same group (as the arch recipe clips the sill), sized to the depth you want (e.g. 0.25 m for a recess).
+- **A cut acts only on its own layer.** When material parts are separate layers (stone, plaster, wood), a door or window cut must be repeated in every layer it passes through. Build the cutter once in your script and emit the same group into each layer.
+- **Grooves on a convex block** (mortar courses, tile lines): a ring-shaped cutter, an outer box minus an inner box in a `sub` group, then `repeat` it up the block. A plain slab cutter would split the block in two.
+- **A gable or wedge** from a cube clipped by two rotated `intersect` boxes (each in its own group with the cube), or a `prism`: a prism's triangle lies in the shape's local X-Z plane and it extrudes along the local **Y** axis, as with cylinders (`axis` points that Y elsewhere). `rotate` on a `sub` group works.
 - Place a shape from a feature of another (the top of the wall is `at.y + size.y/2`), not by guesswork; name every shape.
 
 ## 2b. Recipes: reuse techniques, not objects
