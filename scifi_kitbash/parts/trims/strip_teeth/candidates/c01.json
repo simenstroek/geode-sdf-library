@@ -1,0 +1,179 @@
+{
+ "about": "Toothed strip: a rack of sixteen block teeth on a dark bed between two chamfered rails; a drive track, heat sink or grip edge. Back flat on z = 0, tiles along x (teeth on a 0.0625 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "rail",
+     "at": [
+      0,
+      0.135,
+      0
+     ],
+     "blend": 0,
+     "mirror": "y",
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.04
+       ],
+       "size": [
+        1.0,
+        0.06,
+        0.08
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.03,
+        0.08
+       ],
+       "size": [
+        1.02,
+        0.022627416997969524,
+        0.022627416997969524
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "groove",
+     "brush": "cube",
+     "at": [
+      0,
+      0.135,
+      0.08
+     ],
+     "size": [
+      1.02,
+      0.008,
+      0.012
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "y"
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.7,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "bed",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.014
+     ],
+     "size": [
+      1.0,
+      0.24,
+      0.028
+     ],
+     "color": "#62686f",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "tooth",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       16,
+       1,
+       1
+      ],
+      "steps": [
+       0.0625,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "block",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.056
+       ],
+       "size": [
+        0.038,
+        0.214,
+        0.075
+       ],
+       "color": "#bcc1c5",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.107,
+        0.0935
+       ],
+       "size": [
+        0.1,
+        0.045,
+        0.045
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

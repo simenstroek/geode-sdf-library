@@ -1,0 +1,321 @@
+{
+ "about": "Slotted rail: a raised channel with ten upright round-ended slots on two bolted flanges; a vent or lashing rail. Back flat on z = 0, tiles along x (slots on a 0.1 pitch, bolts on 0.25).",
+ "layers": [
+  {
+   "name": "Frame",
+   "roughness": 0.65,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "flange",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.013
+       ],
+       "size": [
+        1.0,
+        0.33,
+        0.026
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.165,
+        0.026
+       ],
+       "size": [
+        1.02,
+        0.011313708498984762,
+        0.011313708498984762
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "channel",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.045
+       ],
+       "size": [
+        1.0,
+        0.22,
+        0.09
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.11,
+        0.09
+       ],
+       "size": [
+        1.02,
+        0.033941125496954286,
+        0.033941125496954286
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      },
+      {
+       "name": "slots",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.1,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "slot",
+         "at": [
+          0,
+          0,
+          0.09
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "mid",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.042,
+            0.098,
+            0.12
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "end",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.049,
+            0
+           ],
+           "size": [
+            0.042,
+            0.12,
+            0.042
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "y"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "y",
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        0,
+        0.098,
+        0.08
+       ],
+       "size": [
+        1.0,
+        0.012,
+        0.03
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       1
+      ],
+      "steps": [
+       0.25,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "washer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.139,
+        0.029
+       ],
+       "size": [
+        0.044,
+        0.008,
+        0.044
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.139,
+          0.03725
+         ],
+         "size": [
+          0.03,
+          0.0165,
+          0.03
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0,
+          0.139,
+          0.047
+         ],
+         "size": [
+          0.0165,
+          0.018,
+          0.0165
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

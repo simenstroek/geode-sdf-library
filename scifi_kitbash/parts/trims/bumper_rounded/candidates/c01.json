@@ -1,0 +1,418 @@
+{
+ "about": "Rounded bumper: a rounded rail on a mounting strip with two rubber-lined grooves and two splice sleeves with screws; guards a hull corner or flank. Back flat on z = 0, tiles along x (sleeves on a 0.5 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "nose",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "core",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.030000000000000002
+       ],
+       "size": [
+        1.0,
+        0.26,
+        0.060000000000000005
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "face",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0575
+       ],
+       "size": [
+        1.0,
+        0.15000000000000002,
+        0.115
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "roll",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.07500000000000001,
+        0.060000000000000005
+       ],
+       "size": [
+        0.11,
+        1.0,
+        0.11
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mirror": "y"
+      },
+      {
+       "name": "groove",
+       "brush": "cube",
+       "at": [
+        0,
+        0.045,
+        0.115
+       ],
+       "size": [
+        1.02,
+        0.022,
+        0.05
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "splice",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.5,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "sleeve",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "core",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.11,
+          0.278,
+          0.06
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "face",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.062
+         ],
+         "size": [
+          0.11,
+          0.15000000000000002,
+          0.124
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "roll",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.07500000000000001,
+          0.06
+         ],
+         "size": [
+          0.128,
+          0.11,
+          0.128
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "axis": "x",
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "line",
+       "brush": "cube",
+       "at": [
+        0.033,
+        0,
+        0.1
+       ],
+       "size": [
+        0.007,
+        0.5,
+        0.2
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.65,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "mount",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.011
+     ],
+     "size": [
+      1.0,
+      0.32,
+      0.022
+     ],
+     "color": "#62686f",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "insert",
+     "brush": "cube",
+     "at": [
+      0,
+      0.045,
+      0.093
+     ],
+     "size": [
+      1.0,
+      0.012,
+      0.016
+     ],
+     "color": "#303338",
+     "round": 0,
+     "blend": 0,
+     "mirror": "y"
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "screw",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.5,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.124
+       ],
+       "size": [
+        0.038,
+        0.012,
+        0.038
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.131
+       ],
+       "size": [
+        0.03,
+        0.006,
+        0.008
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        35
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mount_bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "y",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.145,
+          0.025849999999999998
+         ],
+         "size": [
+          0.022,
+          0.0121,
+          0.022
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0,
+          0.145,
+          0.033
+         ],
+         "size": [
+          0.0121,
+          0.013199999999999998,
+          0.0121
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mark",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.116
+     ],
+     "size": [
+      0.1,
+      0.026,
+      0.006
+     ],
+     "color": "#d98a2b",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

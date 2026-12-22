@@ -1,0 +1,298 @@
+{
+ "about": "Bolted flange joint: two angle flanges back to back over a dark gasket, bolted through each other and down to the hull. Joins two hull sections; back flat on z = 0, tiles along x (bolts on a 0.2 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.6,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "leaf",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "blend": 0,
+     "mirror": "y",
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.015
+       ],
+       "size": [
+        1.0,
+        0.16,
+        0.03
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.08,
+        0.03
+       ],
+       "size": [
+        1.02,
+        0.011313708498984762,
+        0.011313708498984762
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "web",
+     "at": [
+      0,
+      0.024,
+      0
+     ],
+     "blend": 0,
+     "mirror": "y",
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0625
+       ],
+       "size": [
+        1.0,
+        0.036,
+        0.125
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.018,
+        0.125
+       ],
+       "size": [
+        1.02,
+        0.011313708498984762,
+        0.011313708498984762
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.8,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "gasket",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.055
+     ],
+     "size": [
+      1.0,
+      0.014,
+      0.11
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "wall_bolt",
+     "at": [
+      0,
+      0.115,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.2,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "washer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.034
+       ],
+       "size": [
+        0.068,
+        0.01,
+        0.068
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.045399999999999996
+         ],
+         "size": [
+          0.048,
+          0.026400000000000003,
+          0.048
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0.061
+         ],
+         "size": [
+          0.026400000000000003,
+          0.0288,
+          0.026400000000000003
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "web_bolt",
+     "at": [
+      0,
+      0,
+      0.08
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.2,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "washer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.046,
+        0
+       ],
+       "size": [
+        0.054,
+        0.008,
+        0.054
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.059,
+        0
+       ],
+       "size": [
+        0.038,
+        0.022,
+        0.038
+       ],
+       "color": "#c4c8cb",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "about": "Edge cover: caps a hull edge. A C section with broad chamfers, a panel line and bolts in the middle and a three-rib band near each end. Its two lips sit on z = 0; tiles along x (bands and bolts stay inside the ends).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "profile",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.075
+       ],
+       "size": [
+        1.0,
+        0.29,
+        0.15
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.145,
+        0.15
+       ],
+       "size": [
+        1.02,
+        0.09192388155425119,
+        0.09192388155425119
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      },
+      {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        1.02,
+        0.17,
+        0.1
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "panel",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.15
+     ],
+     "size": [
+      0.48,
+      0.12,
+      0.03
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0.007,
+     "mode": "seam"
+    },
+    {
+     "name": "end_line",
+     "brush": "cube",
+     "at": [
+      0.422,
+      0,
+      0.15
+     ],
+     "size": [
+      0.008,
+      0.32,
+      0.03
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0.006,
+     "mode": "seam",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.5,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "band",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "profile",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.082
+         ],
+         "size": [
+          1.0,
+          0.318,
+          0.164
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.159,
+          0.164
+         ],
+         "size": [
+          1.02,
+          0.09192388155425119,
+          0.09192388155425119
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        },
+        {
+         "name": "channel",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          1.02,
+          0.17,
+          0.1
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "ribs",
+       "at": [
+        0.34,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "rib",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.1
+         ],
+         "size": [
+          0.028,
+          0.44,
+          0.24
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           3,
+           1,
+           1
+          ],
+          "steps": [
+           0.042,
+           0,
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "panel_bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.205,
+        0.033,
+        0.15455
+       ],
+       "size": [
+        0.026,
+        0.0143,
+        0.026
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.205,
+        0.033,
+        0.163
+       ],
+       "size": [
+        0.0143,
+        0.0156,
+        0.0143
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "end_bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.458,
+        0.045,
+        0.15525
+       ],
+       "size": [
+        0.03,
+        0.0165,
+        0.03
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.458,
+        0.045,
+        0.16499999999999998
+       ],
+       "size": [
+        0.0165,
+        0.018,
+        0.0165
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mark",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.035,
+      0.151
+     ],
+     "size": [
+      0.09,
+      0.016,
+      0.007
+     ],
+     "color": "#d98a2b",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

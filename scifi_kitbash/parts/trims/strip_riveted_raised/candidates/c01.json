@@ -1,0 +1,246 @@
+{
+ "about": "Raised cover strip: covers the joint between two hull plates. A riveted base flange carries a chamfered crown split by two plate joints; mounts flat on z = 0, tiles along x (flange rivets on a 0.125 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.6,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "flange",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.014
+       ],
+       "size": [
+        1.0,
+        0.36,
+        0.028
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.18,
+        0.028
+       ],
+       "size": [
+        1.02,
+        0.011313708498984762,
+        0.011313708498984762
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "crown",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.052500000000000005
+       ],
+       "size": [
+        1.0,
+        0.23,
+        0.065
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.115,
+        0.085
+       ],
+       "size": [
+        1.02,
+        0.06363961030678927,
+        0.06363961030678927
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "joint",
+     "brush": "cube",
+     "at": [
+      0.27,
+      0,
+      0.05
+     ],
+     "size": [
+      0.008,
+      0.5,
+      0.09
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "flange_rivet",
+     "at": [
+      0,
+      0.148,
+      0.032
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "flange_rivet",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.032,
+        0.0176,
+        0.032
+       ],
+       "color": "#c4c8cb",
+       "round": 0.6,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "crown_rivet_235",
+     "brush": "cylinder",
+     "at": [
+      0.235,
+      0.046,
+      0.08825000000000001
+     ],
+     "size": [
+      0.026,
+      0.0143,
+      0.026
+     ],
+     "color": "#c4c8cb",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "xy"
+    },
+    {
+     "name": "crown_rivet_305",
+     "brush": "cylinder",
+     "at": [
+      0.305,
+      0.046,
+      0.08825000000000001
+     ],
+     "size": [
+      0.026,
+      0.0143,
+      0.026
+     ],
+     "color": "#c4c8cb",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "xy"
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mark",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.087
+     ],
+     "size": [
+      0.11,
+      0.022,
+      0.008
+     ],
+     "color": "#d98a2b",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "about": "Raised cover strip: covers the joint between two hull plates. A riveted base flange carries a chamfered crown split by two plate joints; mounts flat on z = 0, tiles along x (flange rivets on a 0.125 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.6,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "flange",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.014
+       ],
+       "size": [
+        1.0,
+        0.36,
+        0.028
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.18,
+        0.028
+       ],
+       "size": [
+        1.02,
+        0.011313708498984762,
+        0.011313708498984762
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "crown",
+     "at": [
+      0.11499999999999999,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sec",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.052500000000000005
+         ],
+         "size": [
+          0.77,
+          0.23,
+          0.065
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.115,
+          0.085
+         ],
+         "size": [
+          1.02,
+          0.06363961030678927,
+          0.06363961030678927
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crown_end",
+     "at": [
+      -0.385,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sec",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.052500000000000005
+         ],
+         "size": [
+          0.22999999999999998,
+          0.23,
+          0.065
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.115,
+          0.085
+         ],
+         "size": [
+          1.02,
+          0.06363961030678927,
+          0.06363961030678927
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "joint",
+     "brush": "cube",
+     "at": [
+      0.27,
+      0,
+      0.05
+     ],
+     "size": [
+      0.008,
+      0.5,
+      0.09
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    },
+    {
+     "name": "slot",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.085
+     ],
+     "size": [
+      0.3,
+      0.085,
+      0.04
+     ],
+     "color": "#62686f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "vent",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.071
+       ],
+       "size": [
+        0.27,
+        0.062,
+        0.016
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "slit",
+       "brush": "cube",
+       "at": [
+        -0.055,
+        0,
+        0.079
+       ],
+       "size": [
+        0.012,
+        0.04,
+        0.012
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.026,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "flange_rivet",
+     "at": [
+      0,
+      0.148,
+      0.032
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "flange_rivet",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.032,
+        0.0176,
+        0.032
+       ],
+       "color": "#c4c8cb",
+       "round": 0.6,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "crown_rivet_235",
+     "brush": "cylinder",
+     "at": [
+      0.235,
+      0.046,
+      0.08825000000000001
+     ],
+     "size": [
+      0.026,
+      0.0143,
+      0.026
+     ],
+     "color": "#c4c8cb",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "xy"
+    },
+    {
+     "name": "crown_rivet_305",
+     "brush": "cylinder",
+     "at": [
+      0.305,
+      0.046,
+      0.08825000000000001
+     ],
+     "size": [
+      0.026,
+      0.0143,
+      0.026
+     ],
+     "color": "#c4c8cb",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "xy"
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mark",
+     "brush": "cube",
+     "at": [
+      0.09,
+      0,
+      0.08
+     ],
+     "size": [
+      0.045,
+      0.036,
+      0.006
+     ],
+     "color": "#d98a2b",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

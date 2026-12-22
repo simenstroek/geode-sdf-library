@@ -42,3 +42,5 @@ At most 8 lines: per part the directory, candidate number, primitive count, and 
 - A `sub` that comes first in a group cuts nothing and shows as a raised part: put the body before it.
 - The scifi_kit palette was made lighter on 23 dec (greys rendered too dark): always use its names, never copied hex values. The main body is HULL or HULL_L; FRAME and DARK are for what sits behind or between, at most a third of the visible surface.
 - Pipe bends are real elbows (a quarter ring, or a spline with constant radius) with a collar at each end, never a ball.
+- **Never build the same wedge or facetted body twice.** A panel gap is ONE long `seam` box whose face crosses the body along the line; a coloured zone on a flat facet is ONE thin plate lying in that facet, 3 mm proud. Batch 05 rebuilt the whole wing for every line and colour and came to 250 primitives for a part worth 80. Budgets are hard limits: 60 for panels, trims and fittings, 110 for big parts (cockpits 170).
+- Tiling parts have the same colours at both ends too (a darker end section shows as a half-tone at the joint).

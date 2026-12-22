@@ -1,0 +1,623 @@
+{
+ "about": "Patched and seamed radome ball seated on a rubber gasket in a jointed drum with four buttress feet. Bolts down by the feet.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "ring",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "drum",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.21,
+        0
+       ],
+       "size": [
+        1.24,
+        0.24,
+        1.24
+       ],
+       "color": "#9aa0a6",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "well",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.32,
+        0
+       ],
+       "size": [
+        1.0,
+        0.14,
+        1.0
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "joints",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 12,
+        "radius": 0.62,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "joint",
+         "brush": "cube",
+         "at": [
+          0,
+          0.2,
+          0
+         ],
+         "size": [
+          0.012,
+          0.2,
+          0.1
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ball",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "shell",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.98,
+        0
+       ],
+       "size": [
+        1.44,
+        1.44,
+        1.44
+       ],
+       "color": "#e2e4e3",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cap",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "c",
+         "brush": "cylinder",
+         "at": [
+          0,
+          1.7,
+          0
+         ],
+         "size": [
+          0.68,
+          0.5,
+          0.68
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "belt",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "b",
+         "brush": "cube",
+         "at": [
+          0,
+          0.36,
+          0
+         ],
+         "size": [
+          2,
+          0.8,
+          2
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "front_patch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "p",
+         "brush": "cube",
+         "at": [
+          -0.33,
+          0.98,
+          0.6
+         ],
+         "size": [
+          0.42,
+          0.44,
+          0.8
+         ],
+         "color": "#767c83",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "side_hatch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "h",
+         "brush": "cylinder",
+         "at": [
+          0.6,
+          1.04,
+          0.12
+         ],
+         "size": [
+          0.6,
+          0.8,
+          0.6
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        }
+       ]
+      },
+      {
+       "name": "back_patch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "p",
+         "brush": "cube",
+         "at": [
+          0.1,
+          1.1,
+          -0.6
+         ],
+         "size": [
+          0.6,
+          0.42,
+          0.8
+         ],
+         "color": "#767c83",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "left_patch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "p",
+         "brush": "cube",
+         "at": [
+          -0.6,
+          1.18,
+          -0.05
+         ],
+         "size": [
+          0.8,
+          0.4,
+          0.55
+         ],
+         "color": "#767c83",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "meridian",
+       "brush": "cube",
+       "at": [
+        0,
+        1.73,
+        0
+       ],
+       "size": [
+        0.011,
+        1.1,
+        2
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.01,
+       "mode": "seam"
+      },
+      {
+       "name": "parallel",
+       "brush": "cube",
+       "at": [
+        0,
+        1.6,
+        0.5
+       ],
+       "size": [
+        2,
+        0.011,
+        1
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.01,
+       "mode": "seam"
+      },
+      {
+       "name": "lower",
+       "brush": "cube",
+       "at": [
+        0.45,
+        0.63,
+        0
+       ],
+       "size": [
+        0.011,
+        0.5,
+        2
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.01,
+       "mode": "seam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "base_plinth",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "size": [
+      1.36,
+      0.1,
+      1.36
+     ],
+     "color": "#62686f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "feet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 4,
+      "radius": 0,
+      "axis": "y"
+     },
+     "rotate": [
+      0,
+      45,
+      0
+     ],
+     "children": [
+      {
+       "name": "one",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "foot",
+         "brush": "cube",
+         "at": [
+          0,
+          0.17,
+          0.66
+         ],
+         "size": [
+          0.24,
+          0.34,
+          0.22
+         ],
+         "color": "#62686f",
+         "round": 0.08,
+         "blend": 0
+        },
+        {
+         "name": "slope",
+         "brush": "cube",
+         "at": [
+          0,
+          0.36,
+          0.8
+         ],
+         "size": [
+          0.4,
+          0.2,
+          0.2
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mode": "sub"
+        },
+        {
+         "name": "window",
+         "brush": "cube",
+         "at": [
+          0,
+          0.17,
+          0.77
+         ],
+         "size": [
+          0.14,
+          0.17,
+          0.05
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "feet_bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 4,
+      "radius": 0,
+      "axis": "y"
+     },
+     "rotate": [
+      0,
+      45,
+      0
+     ],
+     "children": [
+      {
+       "name": "nut",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.345,
+        0.63
+       ],
+       "size": [
+        0.064,
+        0.03,
+        0.064
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "cap_boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.7049999999999998,
+      0
+     ],
+     "size": [
+      0.14,
+      0.05,
+      0.14
+     ],
+     "color": "#c4c8cb",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "gasket",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.34,
+        0
+       ],
+       "size": [
+        1.13,
+        0.07,
+        1.13
+       ],
+       "color": "#303338",
+       "round": 0.4,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.34,
+        0
+       ],
+       "size": [
+        0.92,
+        0.3,
+        0.92
+       ],
+       "color": "#303338",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "feet_key",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 4,
+      "radius": 0,
+      "axis": "y"
+     },
+     "rotate": [
+      0,
+      45,
+      0
+     ],
+     "children": [
+      {
+       "name": "key",
+       "brush": "cube",
+       "at": [
+        0,
+        0.2,
+        0.748
+       ],
+       "size": [
+        0.08,
+        0.035,
+        0.02
+       ],
+       "color": "#d98a2b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

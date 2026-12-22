@@ -1,0 +1,1630 @@
+{
+ "about": "Strapped hull pod: octagonal-section case (1.2 x 0.84 x 0.46) held by two clamp bands with buckles and lugs, a raised front plate, a bolted access cover on the upper facet and ribbed recesses in both ends. Flat back on z = 0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "block",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.23
+     ],
+     "size": [
+      1.2,
+      0.84,
+      0.46
+     ],
+     "color": "#7d8288",
+     "round": 0.02,
+     "blend": 0
+    },
+    {
+     "name": "fr_top",
+     "at": [
+      0,
+      0.42,
+      0.27
+     ],
+     "blend": 0.018,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "tilt",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          1,
+          0,
+          0
+         ],
+         "size": [
+          2,
+          2,
+          2
+         ],
+         "color": "#7d8288",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ],
+     "mode": "sub",
+     "chamfer": true
+    },
+    {
+     "name": "fr_bot",
+     "at": [
+      0,
+      -0.42,
+      0.27
+     ],
+     "blend": 0.018,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "tilt",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -45
+       ],
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          1,
+          0,
+          0
+         ],
+         "size": [
+          2,
+          2,
+          2
+         ],
+         "color": "#7d8288",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ],
+     "mode": "sub",
+     "chamfer": true
+    },
+    {
+     "name": "end_front_m",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.018,
+     "mirror": "x",
+     "mode": "sub",
+     "chamfer": true,
+     "children": [
+      {
+       "name": "end_front",
+       "at": [
+        0.47,
+        0,
+        0.46
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        -45,
+        0
+       ],
+       "children": [
+        {
+         "name": "tilt",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            1,
+            0,
+            0
+           ],
+           "size": [
+            2,
+            2,
+            2
+           ],
+           "color": "#7d8288",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "end_top_m",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.018,
+     "mirror": "x",
+     "mode": "sub",
+     "chamfer": true,
+     "children": [
+      {
+       "name": "end_top",
+       "at": [
+        0.47,
+        0.42,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "tilt",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            1,
+            0,
+            0
+           ],
+           "size": [
+            2,
+            2,
+            2
+           ],
+           "color": "#7d8288",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "end_bot_m",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.018,
+     "mirror": "x",
+     "mode": "sub",
+     "chamfer": true,
+     "children": [
+      {
+       "name": "end_bot",
+       "at": [
+        0.47,
+        -0.42,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "tilt",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -45
+         ],
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            1,
+            0,
+            0
+           ],
+           "size": [
+            2,
+            2,
+            2
+           ],
+           "color": "#7d8288",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "end_recess",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "r",
+       "brush": "cube",
+       "at": [
+        0.6,
+        0,
+        0.15
+       ],
+       "size": [
+        0.09,
+        0.44,
+        0.2
+       ],
+       "color": "#2e3136",
+       "round": 0,
+       "blend": 0.012,
+       "chamfer": true
+      }
+     ]
+    },
+    {
+     "name": "end_rib",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "r",
+       "brush": "cube",
+       "at": [
+        0.5599999999999999,
+        0,
+        0.15
+       ],
+       "size": [
+        0.035,
+        0.46,
+        0.07
+       ],
+       "color": "#5c6167",
+       "round": 0.15,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "plate",
+     "at": [
+      0,
+      -0.035,
+      0.456
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.016
+       ],
+       "size": [
+        0.66,
+        0.4,
+        0.032
+       ],
+       "color": "#979ca1",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.33,
+        0.2,
+        0.016
+       ],
+       "size": [
+        0.10606601717798213,
+        0.10606601717798213,
+        0.096
+       ],
+       "color": "#979ca1",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mirror": "xy"
+      },
+      {
+       "name": "bev_x",
+       "brush": "cube",
+       "at": [
+        0.33,
+        0,
+        0.032
+       ],
+       "size": [
+        0.016970562748477143,
+        0.8,
+        0.016970562748477143
+       ],
+       "color": "#979ca1",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ],
+       "mirror": "x"
+      },
+      {
+       "name": "bev_y",
+       "brush": "cube",
+       "at": [
+        0,
+        0.2,
+        0.032
+       ],
+       "size": [
+        1.32,
+        0.016970562748477143,
+        0.016970562748477143
+       ],
+       "color": "#979ca1",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "plate_step",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.035,
+      0.49
+     ],
+     "size": [
+      0.34,
+      0.28,
+      0.05
+     ],
+     "color": "#2e3136",
+     "round": 0,
+     "blend": 0.0045,
+     "mode": "seam"
+    },
+    {
+     "name": "top_access",
+     "at": [
+      0,
+      0.32499999999999996,
+      0.365
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "tilt",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "children": [
+        {
+         "name": "p",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "plate",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.026,
+            0.19,
+            0.3
+           ],
+           "color": "#5c6167",
+           "round": 0.06,
+           "blend": 0
+          },
+          {
+           "name": "clip0",
+           "brush": "cube",
+           "at": [
+            0,
+            0.095,
+            0.15
+           ],
+           "size": [
+            0.078,
+            0.03959797974644667,
+            0.03959797974644667
+           ],
+           "color": "#5c6167",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ]
+          },
+          {
+           "name": "clip1",
+           "brush": "cube",
+           "at": [
+            0,
+            0.095,
+            -0.15
+           ],
+           "size": [
+            0.078,
+            0.03959797974644667,
+            0.03959797974644667
+           ],
+           "color": "#5c6167",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ]
+          },
+          {
+           "name": "clip2",
+           "brush": "cube",
+           "at": [
+            0,
+            -0.095,
+            0.15
+           ],
+           "size": [
+            0.078,
+            0.03959797974644667,
+            0.03959797974644667
+           ],
+           "color": "#5c6167",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ]
+          },
+          {
+           "name": "clip3",
+           "brush": "cube",
+           "at": [
+            0,
+            -0.095,
+            -0.15
+           ],
+           "size": [
+            0.078,
+            0.03959797974644667,
+            0.03959797974644667
+           ],
+           "color": "#5c6167",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "name": "s",
+         "brush": "cube",
+         "at": [
+          0.012,
+          0,
+          0
+         ],
+         "size": [
+          0.04,
+          0.12,
+          0.22
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0.0045,
+         "mode": "seam"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "end_joint",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.2
+     ],
+     "size": [
+      0.98,
+      2,
+      1
+     ],
+     "color": "#2e3136",
+     "round": 0,
+     "blend": 0.008,
+     "mode": "seam"
+    },
+    {
+     "name": "waist",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.6,
+      0.2
+     ],
+     "size": [
+      2,
+      0.74,
+      1
+     ],
+     "color": "#2e3136",
+     "round": 0,
+     "blend": 0.0045,
+     "mode": "seam"
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "straps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "strap",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "block",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.24100000000000002
+         ],
+         "size": [
+          1.2,
+          0.884,
+          0.48200000000000004
+         ],
+         "color": "#4a4e54",
+         "round": 0.02,
+         "blend": 0
+        },
+        {
+         "name": "fr_top",
+         "at": [
+          0,
+          0.442,
+          0.27902
+         ],
+         "blend": 0.018,
+         "rotate": [
+          0,
+          -90,
+          0
+         ],
+         "children": [
+          {
+           "name": "tilt",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            45
+           ],
+           "children": [
+            {
+             "name": "half",
+             "brush": "cube",
+             "at": [
+              1,
+              0,
+              0
+             ],
+             "size": [
+              2,
+              2,
+              2
+             ],
+             "color": "#4a4e54",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ],
+         "mode": "sub",
+         "chamfer": true
+        },
+        {
+         "name": "fr_bot",
+         "at": [
+          0,
+          -0.442,
+          0.27902
+         ],
+         "blend": 0.018,
+         "rotate": [
+          0,
+          -90,
+          0
+         ],
+         "children": [
+          {
+           "name": "tilt",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            -45
+           ],
+           "children": [
+            {
+             "name": "half",
+             "brush": "cube",
+             "at": [
+              1,
+              0,
+              0
+             ],
+             "size": [
+              2,
+              2,
+              2
+             ],
+             "color": "#4a4e54",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ],
+         "mode": "sub",
+         "chamfer": true
+        },
+        {
+         "name": "slab",
+         "brush": "cube",
+         "at": [
+          0.39,
+          0,
+          0.23
+         ],
+         "size": [
+          0.095,
+          2,
+          1.3800000000000001
+         ],
+         "color": "#4a4e54",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "buckles",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "b",
+       "brush": "cube",
+       "at": [
+        0.39,
+        0.255,
+        0.48600000000000004
+       ],
+       "size": [
+        0.125,
+        0.07,
+        0.035
+       ],
+       "color": "#4a4e54",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "b2",
+       "brush": "cube",
+       "at": [
+        0.39,
+        -0.255,
+        0.48600000000000004
+       ],
+       "size": [
+        0.125,
+        0.07,
+        0.035
+       ],
+       "color": "#4a4e54",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "top_lug",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "l",
+       "brush": "cube",
+       "at": [
+        0.39,
+        0.44999999999999996,
+        0.13
+       ],
+       "size": [
+        0.125,
+        0.045,
+        0.08
+       ],
+       "color": "#4a4e54",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "buckle_bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.39,
+          0.255,
+          0.51
+         ],
+         "size": [
+          0.04,
+          0.022000000000000002,
+          0.04
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.39,
+          0.255,
+          0.523
+         ],
+         "size": [
+          0.022000000000000002,
+          0.024,
+          0.022000000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.39,
+          -0.255,
+          0.51
+         ],
+         "size": [
+          0.04,
+          0.022000000000000002,
+          0.04
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.39,
+          -0.255,
+          0.523
+         ],
+         "size": [
+          0.022000000000000002,
+          0.024,
+          0.022000000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b2",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          -0.39,
+          0.255,
+          0.51
+         ],
+         "size": [
+          0.04,
+          0.022000000000000002,
+          0.04
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          -0.39,
+          0.255,
+          0.523
+         ],
+         "size": [
+          0.022000000000000002,
+          0.024,
+          0.022000000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b3",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          -0.39,
+          -0.255,
+          0.51
+         ],
+         "size": [
+          0.04,
+          0.022000000000000002,
+          0.04
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          -0.39,
+          -0.255,
+          0.523
+         ],
+         "size": [
+          0.022000000000000002,
+          0.024,
+          0.022000000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "plate_bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.27,
+          0.11499999999999999,
+          0.49190000000000006
+         ],
+         "size": [
+          0.028,
+          0.015400000000000002,
+          0.028
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.27,
+          0.11499999999999999,
+          0.501
+         ],
+         "size": [
+          0.015400000000000002,
+          0.0168,
+          0.015400000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.27,
+          -0.185,
+          0.49190000000000006
+         ],
+         "size": [
+          0.028,
+          0.015400000000000002,
+          0.028
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.27,
+          -0.185,
+          0.501
+         ],
+         "size": [
+          0.015400000000000002,
+          0.0168,
+          0.015400000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b2",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          -0.27,
+          0.11499999999999999,
+          0.49190000000000006
+         ],
+         "size": [
+          0.028,
+          0.015400000000000002,
+          0.028
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          -0.27,
+          0.11499999999999999,
+          0.501
+         ],
+         "size": [
+          0.015400000000000002,
+          0.0168,
+          0.015400000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b3",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          -0.27,
+          -0.185,
+          0.49190000000000006
+         ],
+         "size": [
+          0.028,
+          0.015400000000000002,
+          0.028
+         ],
+         "color": "#a9adb1",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          -0.27,
+          -0.185,
+          0.501
+         ],
+         "size": [
+          0.015400000000000002,
+          0.0168,
+          0.015400000000000002
+         ],
+         "color": "#2e3136",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "top_b",
+     "at": [
+      0,
+      0.32499999999999996,
+      0.365
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "tilt",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "children": [
+        {
+         "name": "b",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "b0",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "head",
+             "brush": "cylinder",
+             "at": [
+              0.014,
+              0.065,
+              0.12
+             ],
+             "size": [
+              0.026,
+              0.018199999999999997,
+              0.026
+             ],
+             "color": "#a9adb1",
+             "round": 0.3,
+             "blend": 0,
+             "axis": "x"
+            },
+            {
+             "name": "socket",
+             "brush": "polygon",
+             "at": [
+              0.0231,
+              0.065,
+              0.12
+             ],
+             "size": [
+              0.013,
+              0.013,
+              0.013
+             ],
+             "color": "#2e3136",
+             "round": 0,
+             "blend": 0,
+             "points": 6,
+             "axis": "x",
+             "mode": "sub"
+            }
+           ]
+          },
+          {
+           "name": "b1",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "head",
+             "brush": "cylinder",
+             "at": [
+              0.014,
+              0.065,
+              -0.12
+             ],
+             "size": [
+              0.026,
+              0.018199999999999997,
+              0.026
+             ],
+             "color": "#a9adb1",
+             "round": 0.3,
+             "blend": 0,
+             "axis": "x"
+            },
+            {
+             "name": "socket",
+             "brush": "polygon",
+             "at": [
+              0.0231,
+              0.065,
+              -0.12
+             ],
+             "size": [
+              0.013,
+              0.013,
+              0.013
+             ],
+             "color": "#2e3136",
+             "round": 0,
+             "blend": 0,
+             "points": 6,
+             "axis": "x",
+             "mode": "sub"
+            }
+           ]
+          },
+          {
+           "name": "b2",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "head",
+             "brush": "cylinder",
+             "at": [
+              0.014,
+              -0.065,
+              0.12
+             ],
+             "size": [
+              0.026,
+              0.018199999999999997,
+              0.026
+             ],
+             "color": "#a9adb1",
+             "round": 0.3,
+             "blend": 0,
+             "axis": "x"
+            },
+            {
+             "name": "socket",
+             "brush": "polygon",
+             "at": [
+              0.0231,
+              -0.065,
+              0.12
+             ],
+             "size": [
+              0.013,
+              0.013,
+              0.013
+             ],
+             "color": "#2e3136",
+             "round": 0,
+             "blend": 0,
+             "points": 6,
+             "axis": "x",
+             "mode": "sub"
+            }
+           ]
+          },
+          {
+           "name": "b3",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "head",
+             "brush": "cylinder",
+             "at": [
+              0.014,
+              -0.065,
+              -0.12
+             ],
+             "size": [
+              0.026,
+              0.018199999999999997,
+              0.026
+             ],
+             "color": "#a9adb1",
+             "round": 0.3,
+             "blend": 0,
+             "axis": "x"
+            },
+            {
+             "name": "socket",
+             "brush": "polygon",
+             "at": [
+              0.0231,
+              -0.065,
+              -0.12
+             ],
+             "size": [
+              0.013,
+              0.013,
+              0.013
+             ],
+             "color": "#2e3136",
+             "round": 0,
+             "blend": 0,
+             "points": 6,
+             "axis": "x",
+             "mode": "sub"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.5,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "tag",
+     "brush": "cube",
+     "at": [
+      -0.19,
+      -0.16,
+      0.48900000000000005
+     ],
+     "size": [
+      0.11,
+      0.035,
+      0.008
+     ],
+     "color": "#d98a2b",
+     "round": 0.15,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
