@@ -106,3 +106,16 @@ def rope(n, half, sag, r, c, tassels=0, **k):
         x = half*(-1+2*(i+1)/(tassels+1)); y = yc-math.sqrt(R*R-x*x)
         kids += [grp(f"tassel{i}", [lathe("straw", [0, -r*3.4, 0], [[r*1.15, -r*2.4], [r*.9, 0], [r*.45, r*1.7], [r*.5, r*2.4]], c), box("cuts", [0, -r*4.6, 0], [r*.12, r*2.6, r*.3], c, mode="sub", repeat=rad(8, r*1.05)), cyl("tie", [0, -r*1.9, 0], r*.7, r*.35, c, round=.4)], at=[x, y, 0])]
     return grp(n, kids, **k)
+
+
+KANJI_STROKES = None
+def brush_char(n, i, s, at, c="#383b36", d=.03, **k):
+    """Brush character i (0 ten, 1 yama, 2 mizu, 3 kokoro) of height about s, flat strokes facing +z. mode="sub" carves it."""
+    global KANJI_STROKES
+    if KANJI_STROKES is None:
+        import json, pathlib
+        spec = json.load(open(pathlib.Path(__file__).parent.parent / "japanese/props/statues/stone_monument_sekihi/candidates/c07.json"))
+        slab = [x for l in spec["layers"] for x in l["shapes"] if x["name"] == "Slab"][0]["children"]
+        KANJI_STROKES = {x["name"]: x["children"] for x in slab if x["name"].startswith("char")}
+    f = s/.31
+    return grp(n, [{**x, "at": [x["at"][0]*f, x["at"][1]*f, 0], "size": [x["size"][0]*f, x["size"][1]*f, d], "color": c} for x in KANJI_STROKES[f"char{i}"]], at=at, **k)

@@ -40,3 +40,4 @@ Stone joints and board lines must show on all faces, the back too: seam cutters 
 
 **Redo of an old type:** a module (wall, roof, floor, bracket) keeps the size and mounting faces its type.json names, so it still tiles with its neighbours. The new design must be plainly better than the old thumb.
 - `slope()` on a small roof can leave the far side of its arc floating above the roof: clip it in y. Never write `mirror=None` (it becomes `"mirror": null` and the build fails); leave the key out.
+- Writing: `brush_char(n, i, s, at, ...)` in sdfkit (i 0 to 3) gives a real brush character; do not invent squiggles, they read as digits. No grass tufts on stone plinths.

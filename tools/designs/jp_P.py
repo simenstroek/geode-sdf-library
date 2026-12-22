@@ -294,13 +294,14 @@ def wall_ishigaki_corner():
                           box("lip_bevel", [0, TOPY+.03, top_o], [6, .14, .14], Q, rotate=[45, 0, 0], mode="sub"),
                           box("lip_bevel_x", [top_o, TOPY+.03, 0], [.14, .14, 6], Q, rotate=[0, 0, 45], mode="sub")])
     MOSS = "#6f8a45"
-    def moss(n, at_, d): return ball(n, at_, d, MOSS, mode="paint", blend=.06)
+    def moss(n, at_, d): return ball(n, at_, d, MOSS)   # added clumps: paint mode does not show in the preview
     about = ("Ishigaki corner, 2.5 x 2.5 m plan, 5 m high; same fan curve as the straight segment, flush at x -1.25 and z -1.25. Mass: dark battered core. Added: faceted "
              "boulders of mixed size on both faces with small wedge stones in the gaps; seven pillowed corner stones alternating long and short (sangi-zumi); overhanging capping course. "
              "Trim: chips, two rows of chisel marks, moss low down and in two joints.")
     return about, [L("Stone", [core, infill, *quoins, cap,
-                               moss("moss_foot", [-.6, .0, face(0)], [1.3, .5, .5]), moss("moss_foot_x", [face(0), .0, -.3], [.5, .62, 1.1]),
-                               moss("moss_joint", [-.45, 1.62, face(1.62)-.1], [.7, .14, .45]), moss("moss_joint_x", [face(.85)-.1, .85, -.5], [.45, .16, .8])], .95)]
+                               moss("moss_foot", [-.6, .09, face(.09)-.04], [1.0, .17, .2]), moss("moss_foot_x", [face(.09)-.04, .09, -.35], [.2, .17, .85]),
+                               moss("moss_quoin", [.75, .08, face(.08)+.04], [.6, .15, .12]),
+                               moss("moss_joint", [-.55, .8, face(.8)-.11], [.6, .13, .18]), moss("moss_joint_x", [face(1.65)-.11, 1.65, -.55], [.18, .13, .65])], .95)]
 
 
 TYPES = {"castle_ishiotoshi": "castle", "castle_loophole_wall": "castle", "castle_window_barred": "castle", "wall_ishigaki_corner": "walls"}
