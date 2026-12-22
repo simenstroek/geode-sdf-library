@@ -128,20 +128,15 @@ def jizo_statue():
     body = [robe("robe", ST),
             ball("shoulders", [0, T+.55, -.005], [.42, .21, .30], ST, blend=.05),
             # front: two crossing lapels in a V, left over right, each with a sharp groove under it
-            fold("lap_under", [(-.15, T+.46), (-.07, T+.33), (.03, T+.22)], (.010, .012, .006), c=ST_L),
-            fold("lap_over", [(.16, T+.46), (.06, T+.31), (-.07, T+.17)], (.012, .014, .006), c=ST_L),
             fold("v_under", [(-.15, T+.42), (-.075, T+.29), (-.02, T+.23)], (.004, .016, .004), mode="sub"),
             fold("v_over", [(.16, T+.42), (.06, T+.27), (-.08, T+.13)], (.004, .019, .004), mode="sub"),
             fold("v_low", [(.14, T+.27), (.05, T+.14), (-.03, T+.045)], (.004, .015, .008), mode="sub"),
             fold("hang", [(.085, T+.18), (.095, T+.10), (.10, T+.02)], (.003, .011, .015), mode="sub", mirror="x"),
-            fold("back_under", [(-.14, T+.55), (-.06, T+.45), (.02, T+.37)], (.008, .013, .006), back=True, c=ST_L),
-            fold("back_over", [(.15, T+.55), (.05, T+.42), (-.05, T+.32)], (.010, .014, .006), back=True, c=ST_L),
             fold("back_v_under", [(-.14, T+.51), (-.065, T+.41), (-.01, T+.36)], (.003, .016, .003), back=True, mode="sub"),
             fold("back_v_over", [(.15, T+.51), (.05, T+.37), (-.07, T+.24)], (.003, .018, .003), back=True, mode="sub"),
             fold("back_long", [(.10, T+.28), (.12, T+.15), (.13, T+.02)], (.003, .014, .014), back=True, mode="sub", mirror="x"),
-            fold("back_mid", [(-.02, T+.19), (-.035, T+.10), (-.045, T+.02)], (.003, .012, .014), back=True, mode="sub"),
             box("hem", [0, T+.045, 0], [.6, .014, .6], ST3, mode="seam", blend=.012),
-            ball("toe", [.06, T+.005, .21], [.085, .055, .09], ST_L, mirror="x"),
+            ball("toe", [.055, T+.008, .195], [.075, .045, .085], ST_L, mirror="x"),
             # arms, with square sleeve ends hanging from the forearms
             grp("Arms", [spl("arm", [(.155, T+.57, -.01, .060), (.205, T+.44, .045, .058), (.155, T+.435, .15, .046), (.11, T+.47, .19, .036)], ST),
                          grp("sleeve", [box("flap", [0, 0, 0], [.075, .23, .14], ST, round=.25), box("mouth", [0, -.115, 0], [.032, .09, .10], ST3, mode="sub"),
@@ -162,8 +157,7 @@ def jizo_statue():
     hands = [grp("Hands", [ball("palm", [.088, T+.47, .20], [.085, .055, .085], ST_L), box("fingers", [.066, T+.47, .23], [.007, .08, .06], ST3, mode="sub", repeat=lin(2, 1, 1, .022))]),
              ball("palm_r", [-.165, T+.47, .195], [.085, .08, .08], ST_L),
              box("fingers_r", [-.19, T+.47, .23], [.08, .007, .05], ST3, mode="sub", repeat=lin(1, 2, 1, 0, .024)),
-             lathe("jewel", [.082, T+.545, .205], [[0, -.055], [.045, -.035], [.052, 0], [.03, .035], [.008, .055], [0, .078]], ST_L),
-             ring("jewel_band", T+.522, T+.534, .058, .035, ST3, at=(.082, 0, .205))]
+             lathe("jewel", [.082, T+.545, .205], [[0, -.055], [.045, -.035], [.052, 0], [.03, .035], [.008, .055], [0, .078]], ST_L),]
     SX, SZ = -.185, .20
     staff = [cyl("rod", [SX, T+.41, SZ], .017, .86, DKST),
              cyl("collar", [SX, T+.81, SZ], .030, .035, ST3, round=.2),
@@ -172,13 +166,17 @@ def jizo_statue():
              ball("finial", [SX, T+.975, SZ], [.035, .045, .035], ST3),
              grp("rings", [grp("r", [cyl("o", [0, 0, 0], .027, .016, DKST, axis="z"), cyl("i", [0, 0, 0], .015, .1, DKST, axis="z", mode="sub")], at=[SX-.062, T+.85, SZ], repeat=lin(1, 2, 1, 0, .045))]),
              grp("rings2", [cyl("o", [0, 0, 0], .027, .016, DKST, axis="z"), cyl("i", [0, 0, 0], .015, .1, DKST, axis="z", mode="sub")], at=[SX+.064, T+.86, SZ])]
-    def petal(n, b, c):
-        return grp(n, [grp("leaf", [almond("blade", [0, 0, 0], .058, b, .045, c), box("ridge", [0, -.008, .024], [.011, 1.55*b, .016], ST_L)], rotate=[13, 0, 0])])
-    low = petal("petals_low", .085, ST); low["repeat"] = rad(14, .268)
-    high = petal("petals_high", .082, ST3); high["repeat"] = rad(14, .246)
-    lotus = [lathe("cushion", [0, .29, 0], [[.20, -.07], [.235, -.03], [.245, .02], [.23, .07]], DKST),
-             grp("row_low", [low], at=[0, .272, 0]),
-             grp("row_high", [high], at=[0, .315, 0], rotate=[0, 180/14, 0]),
+    def crown(n, y0, y1, r0, r1, c, c_in, yaw=0):
+        """A row of pointed petals: a flared ring, V notches cut from its rim, one raised ridge per petal."""
+        h = y1-y0; tilt = math.degrees(math.atan2(r1-r0, h)); w = 2*math.pi*r1/12*.72
+        return grp(n, [lathe("bowl", [0, y0+h/2, 0], [[r0-.02, -h/2], [r0+.012, -h/4], [r1-.008, h/4], [r1, h/2]], c),
+                       cyl("bore", [0, y1, 0], r1-.038, 2*h-.02, c_in, mode="sub"),
+                       grp("notches", [box("v", [0, 0, 0], [w, w, .16], c_in, rotate=[0, 0, 45])], at=[0, y1+.004, 0], repeat=rad(12, r1), mode="sub", rotate=[0, 15, 0]),
+                       grp("ridges", [box("ridge", [0, 0, 0], [.012, h*.45, .012], ST_L, rotate=[tilt, 0, 0])], at=[0, y0+h*.55, 0], repeat=rad(12, (r0+r1)/2+.001))],
+                   rotate=[0, yaw, 0])
+    lotus = [lathe("seat", [0, .29, 0], [[.262, -.068], [.262, -.004], [.222, .004], [.222, .065]], DKST),
+             crown("row_high", .29, .40, .222, .255, ST_L, DKST, yaw=15),
+             crown("row_low", .22, .335, .248, .305, ST, DKST),
              ring("top_disc", .34, T, .235, 0.01, ST)]
     offerings = [ball("pebble", [.255, .248, .255], [.085, .055, .07], ST_L), ball("pebble_top", [.25, .292, .25], [.055, .04, .05], ST),
                  grp("cup", [lathe("body", [-.255, .262, .255], [[.022, -.037], [.034, -.02], [.043, .037]], ST_L), cyl("hollow", [-.255, .292, .255], .033, .05, DKST, mode="sub")])]
@@ -192,8 +190,7 @@ def jizo_statue():
     hem = [(*cloth_pt(.146*math.sin(a), T+.55-.146*math.cos(a)+.006*math.sin(5*a), .022), .0095) for a in [math.radians(d) for d in (-80, -55, -30, -8, 14, 38, 60, 80)]]
     bib = [grp("Bib", [robe("cloth", VM, .02), ball("shoulder_cloth", [0, T+.55, -.005], [.45, .23, .33], VM, blend=.04),
                        grp("cutter", [cyl("round_bottom", [0, T+.55, .2], .15, .5, VM, axis="z"), box("top", [0, T+.66, .2], [.30, .2, .5], VM)], mode="intersect"),
-                       fold("wrinkle", [(.085, T+.54), (.055, T+.49), (.045, T+.43)], (.003, .012, .003), c=VD, mode="sub"),
-                       fold("wrinkle_b", [(-.09, T+.52), (-.045, T+.47), (-.005, T+.455)], (.003, .010, .003), c=VD, mode="sub")]),
+                       fold("wrinkle", [(.085, T+.54), (.055, T+.49), (.045, T+.43)], (.003, .012, .003), c=VD, mode="sub")]),
            spl("hem", hem, VM),
            ring("tie", T+.625, T+.655, .105, .055, VD),
            ball("knot_front", [0, T+.632, .108], [.048, .036, .036], VD),
@@ -224,13 +221,10 @@ def komainu():
                              spl("swirl", [(.30, T+.33, .02, .006), (.345, T+.34, -.13, .020), (.335, T+.20, -.25, .020), (.342, T+.13, -.13, .016), (.345, T+.21, -.09, .005)], ST3, mode="sub")], mirror="x", blend=.012),
             grp("Forelegs", [spl("leg", [(.165, T+.56, .13, .115), (.18, T+.32, .23, .085), (.182, T+.10, .25, .078)], ST),
                              spl("elbow_lock", [(.21, T+.40, .14, .050), (.27, T+.30, .07, .032), (.28, T+.19, .045, .004)], ST_L, blend=.012),
-                             spl("elbow_lock2", [(.20, T+.33, .17, .040), (.245, T+.22, .12, .025), (.24, T+.13, .12, .003)], ST_L, blend=.012),
                              spl("leg_line", [(.182, T+.45, .268, .004), (.19, T+.30, .318, .011), (.185, T+.16, .33, .005)], ST3, mode="sub")], mirror="x", blend=.02)]
-    def paw(n, x, y):
-        return grp(n, [box("pad", [x, y, .29], [.205, .13, .24], ST_L, round=.55),
-                       box("toes", [x, y+.01, .42], [.015, .14, .11], ST3, mode="sub", repeat=lin(3, 1, 1, .052))], blend=.025)
-    body += [paw("paw_left", -.185, T+.065), paw("paw_ball", .185, T+.205),
-             ball("stone_ball", [.185, T+.085, .31], .19, ST_L), ring("ball_band", T+.077, T+.093, .102, .088, ST3, at=[.185, 0, .31])]
+    body += [box(f"pad{i}", [x, y, .29], [.205, .13, .24], ST_L, round=.55, blend=.02) for i, (x, y) in enumerate(((-.185, T+.065), (.185, T+.205)))]
+    body += [box(f"toes{i}", [x, y, .42], [.015, .14, .11], ST3, mode="sub", repeat=lin(3, 1, 1, .052)) for i, (x, y) in enumerate(((-.185, T+.075), (.185, T+.215)))]
+    body += [ball("stone_ball", [.185, T+.085, .31], .19, ST_L), box("ball_line", [.185, T+.085, .31], [.3, .012, .3], ST3, mode="seam", blend=.012)]
     bib = [spl("chest_lock", [(0, T+.60, .24, .06), (0, T+.50, .285, .042), (.0, T+.37, .27, .006)], ST_L, blend=.012),
            spl("chest_lock_side", [(.085, T+.62, .22, .055), (.11, T+.50, .262, .038), (.085, T+.40, .25, .005)], ST_L, blend=.012, mirror="x")]
     mn = [mane("mane_front", hy-.03, hz-.04, .245, 13, .082, ST_L),
@@ -240,11 +234,12 @@ def komainu():
           spl("nape_mid", [(0, hy+.13, hz-.16, .065), (0, hy-.10, hz-.30, .052), (0, T+.55, -.23, .005)], ST, blend=.01)]
     mn += [spl("neck", [(0, T+.56, .03, .18), (0, hy-.10, hz-.04, .15)], ST, blend=.04),
            spl("shoulder_lock", [(.20, hy-.14, hz-.10, .075), (.25, T+.55, -.03, .055), (.22, T+.40, -.13, .006)], ST_L, blend=.012, mirror="x")]
-    def turned(n, at, yaw, r, c, **k): return grp(n, [curl("curl", r, c)], at=list(at), rotate=[0, yaw, 0], **k)
-    mn += [grp("back_curls", [turned("t", [.095, hy-.02, hz-.245], 180, .075, ST_L, repeat=lin(1, 2, 1, 0, .15, 0))], mirror="x"),
-           grp("side_curls", [turned("a", [.235, hy-.10, hz-.12], 90, .085, ST_L), turned("b", [.225, T+.55, -.045], 90, .072, ST)], mirror="x"),
-           spl("side_lock", [(.235, hy-.14, hz-.16, .045), (.265, T+.50, -.14, .032), (.25, T+.36, -.20, .004)], ST_L, mirror="x"),
-           spl("side_lock_b", [(.24, hy+.03, hz-.16, .040), (.25, hy-.08, hz-.25, .030), (.21, T+.52, -.24, .004)], ST, mirror="x")]
+    def spiral(n, at, yaw, r, **k):
+        pts = [(r*f*math.cos(math.radians(d)), r*f*math.sin(math.radians(d)), .048, w) for d, f, w in ((200, .80, .004), (110, .70, .014), (20, .62, .016), (-70, .52, .015), (-170, .36, .012), (-270, .20, .006))]
+        return grp(n, [cyl("disc", [0, 0, 0], r, .09, ST_L, axis="z", round=.35), spl("turn", pts, ST3, mode="sub")], at=list(at), rotate=[0, yaw, 0], **k)
+    mn += [spiral("back_curls", [.095, hy-.02, hz-.245], 180, .078, repeat=lin(1, 2, 1, 0, .15, 0), mirror="x"),
+           spiral("side_curl", [.235, hy-.10, hz-.12], 90, .088, mirror="x"),
+           spl("side_lock", [(.235, hy-.14, hz-.16, .045), (.265, T+.50, -.14, .032), (.25, T+.36, -.20, .004)], ST_L, mirror="x")]
     head = [box("skull", [0, hy+.01, hz+.02], [.40, .32, .32], ST_L, round=.6),
             ball("cheek", [.13, hy-.075, hz+.09], [.19, .17, .20], ST_L, blend=.025, mirror="x"),
             box("muzzle", [0, hy-.025, hz+.19], [.31, .12, .17], ST_L, round=.45, blend=.02),
@@ -277,10 +272,8 @@ def komainu():
                         flame("side", [(.05, T+.34, Z-.07, .11), (.17, T+.55, Z-.09, .085), (.19, T+.72, Z-.04, .050), (.17, T+.87, Z-.09, .003)], ST, mirror="x"),
                         flame("low", [(.07, T+.22, Z-.03, .09), (.22, T+.30, Z-.05, .065), (.27, T+.44, Z-.03, .030), (.25, T+.55, Z-.08, .003)], ST_L, mirror="x"),
                         spl("vein_back", [(0, T+.33, Z-.20, .006), (0, T+.55, Z-.235, .026), (0, T+.75, Z-.20, .018), (0, T+.88, Z-.08, .004)], ST3, mode="sub"),
-                        spl("vein_side", [(.06, T+.34, Z-.17, .006), (.14, T+.52, Z-.165, .020), (.19, T+.70, Z-.085, .012)], ST3, mode="sub", mirror="x"),
                         spl("cut_side", [(.10, T+.40, Z-.08, .004), (.138, T+.62, Z-.10, .022), (.11, T+.80, Z-.05, .014), (.05, T+.92, Z-.04, .003)], ST3, mode="sub", mirror="x"),
                         spl("cut_flame", [(.20, T+.46, Z-.06, .004), (.26, T+.58, Z-.07, .020), (.235, T+.74, Z-.05, .004)], ST3, mode="sub", mirror="x"),
-                        spl("cut_low", [(.17, T+.26, Z-.05, .004), (.285, T+.36, Z-.045, .020), (.27, T+.49, Z-.05, .004)], ST3, mode="sub", mirror="x"),
                         spl("vein_front", [(.03, T+.55, Z+.035, .006), (.035, T+.72, Z+.015, .020), (.01, T+.90, Z+.0, .004)], ST3, mode="sub", mirror="x")])
     base = [box("base", [0, .10, 0], [1.02, .20, 1.24], ST3, round=.04),
             box("base_joints", [0, .10, 0], [.50, .5, 2.0], DKST, mode="seam", blend=.016),

@@ -3,11 +3,11 @@ section on every piece is what makes the set read as one kit. Everything faces +
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
 
 # neutral grey metal, one accent
-HULL, HULL_L, HULL_D = "#7d8288", "#979ca1", "#5c6167"      # plate, raised or worn plate, recessed plate
-FRAME, DARK, RUBBER = "#4a4e54", "#2e3136", "#26282b"       # structure, inside of seams and recesses, rubber and cable
-STEEL, BRONZE, ACCENT = "#a9adb1", "#8a6a4a", "#d98a2b"     # bright rods and pins, heated or old metal, orange marks
+HULL, HULL_L, HULL_D = "#9aa0a6", "#bcc1c5", "#767c83"      # plate, raised or worn plate, recessed plate
+FRAME, DARK, RUBBER = "#62686f", "#3a3e44", "#303338"       # structure, inside of seams and recesses, rubber and cable
+STEEL, BRONZE, ACCENT = "#c4c8cb", "#a27b54", "#d98a2b"     # bright rods and pins, heated or old metal, orange marks
 YELLOW, RED, GLASS, LIGHT = "#d9a521", "#b2322a", "#3d5566", "#ffd9a0"
-WHITE, BLUE = "#d3d6d6", "#4a6285"                          # painted shell and dark-blue tips (the pieces of sheet 10)
+WHITE, BLUE = "#e2e4e3", "#4a6285"                          # painted shell and dark-blue tips (the pieces of sheet 10)
 
 PIPE = (.03, .05, .08, .12)      # outer pipe radii; a collar is 1.25 x, a flange 1.7 x the pipe
 PIN = (.03, .05, .08)            # joint pin radii; a hub is 2 x its pin

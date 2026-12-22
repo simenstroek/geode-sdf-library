@@ -187,12 +187,12 @@ def roof_kayabuki():
             box("undercut", [0, .02, z1+.06], [W+1, .38, .30], CUT, mode="sub", rotate=[38, 0, 0]),
             grp("notch_a", [cyl("n", [0, .3, 0], .085, .9, CUT)], at=[sh-.1, 0, z1+.035], mode="sub", repeat=lin(7, 1, 1, .50)),
             grp("notch_b", [cyl("n", [0, .3, 0], .045, .9, CUT)], at=[.17-sh, 0, z1+.005], mode="sub", repeat=lin(9, 1, 1, .375)),
-            box("lines", [sh, .3, (z0+z1)/2+.1], [.008, .7, ln], CUT, mode="seam", blend=.017, repeat=lin(13, 1, 1, .25))]))
+            box("lines", [sh, .3, (z0+z1)/2+.1], [.008, .7, ln], CUT, mode="seam", blend=.013, repeat=lin(17, 1, 1, .1875))]))
     bed = box("bed", [0, .10, 1.6], [W, .26, 4.0], CUT)
-    eave = grp("Eave", [box("layer_low", [0, .09, 3.49], [W+.4, .25, .96], "#937c47", round=.45), box("layer_mid", [0, .32, 3.51], [W+.4, .25, 1.02], "#b7a267", round=.45),
-                        box("layer_top", [0, .55, 3.40], [W+.4, .26, 1.02], "#a89156", round=.45),
-                        box("ends", [0, .32, 4.02], [.016, .9, .14], CUT, mode="sub", repeat=lin(24, 1, 1, .125)),
-                        box("lines", [.06, .5, 3.4], [.008, .6, 1.3], CUT, mode="seam", blend=.017, repeat=lin(13, 1, 1, .25))])
+    eave = grp("Eave", [box("layer_low", [0, .09, 3.60], [W+.4, .25, 1.10], "#b7a267", round=.45), box("layer_mid", [0, .32, 3.48], [W+.4, .25, 1.02], "#8d7a48", round=.45),
+                        box("layer_top", [0, .55, 3.31], [W+.4, .26, 1.00], "#ad9458", round=.45),
+                        box("ends", [0, .09, 4.15], [.016, .3, .14], CUT, mode="sub", repeat=lin(24, 1, 1, .125)),
+                        box("lines", [.06, .5, 3.5], [.008, .9, 1.4], CUT, mode="seam", blend=.013, repeat=lin(17, 1, 1, .1875))])
     thatch = grp("Thatch", [bed, eave, *courses, box("flat_sides", [0, 0, 2], [W, 3, 6], CUT, mode="intersect")])
     poles = sl("Frame", [cyl("rafter", [0, -.20, 2.12], .085, 4.3, AGW, axis="z", repeat=None) if False else
                          grp("rafters", [cyl("r", [0, 0, 0], .085, 4.36, AGW, axis="z", round=.05)], at=[0, -.20, 2.14], repeat=lin(4, 1, 1, .75)),

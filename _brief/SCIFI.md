@@ -40,3 +40,5 @@ Do not call `advisor`, start no agents of your own, do not edit `sdfkit.py` or `
 At most 8 lines: per part the directory, candidate number, primitive count, and what is still weak.
 - An `intersect` or `sub` box paints its own colour on the face it cuts: give the cutter the colour of what it cuts.
 - A `sub` that comes first in a group cuts nothing and shows as a raised part: put the body before it.
+- The scifi_kit palette was made lighter on 23 dec (greys rendered too dark): always use its names, never copied hex values. The main body is HULL or HULL_L; FRAME and DARK are for what sits behind or between, at most a third of the visible surface.
+- Pipe bends are real elbows (a quarter ring, or a spline with constant radius) with a collar at each end, never a ball.

@@ -24,13 +24,13 @@ def pot_tsubo():
             grp("Lugs", [grp("lug", [cyl("loop", [0, .433, .232], .030, .044, CLAY2, axis="x", round=.6),
                                      cyl("eye", [0, .437, .241], .013, .2, "#3f241a", axis="x", mode="sub")], rotate=[0, 45, 0])], mirror="xz")]
     skin = [[r + .009, y] for r, y in prof[2:8]]
-    runs = [(8, .056, .235), (-33, .074, .325), (60, .036, .285), (140, .048, .215), (210, .066, .30), (300, .04, .25)]
+    runs = [(8, .056, .235), (-33, .074, .265), (60, .036, .285), (140, .048, .215), (210, .066, .30), (300, .04, .25)]
     edge = [box("above", [0, .50, 0], [.8, .22, .8], ASH)]
     beads = []
     for i, (a, w, y) in enumerate(runs):
         sn, cs, yb = math.sin(math.radians(a)), math.cos(math.radians(a)), y + w * .45
         edge.append(box(f"run{i}", [.25 * sn, (y + .42) / 2, .25 * cs], [w, .42 - y, .18], ASH, round=1, rotate=[0, a, 0]))
-        beads.append(ball(f"bead{i}", [(at(yb) + .006) * sn, yb, (at(yb) + .006) * cs], [w * 1.12, w * .9, .03], ASH, rotate=[0, a, 0]))
+        beads.append(ball(f"bead{i}", [(at(yb) + .006) * sn, yb, (at(yb) + .006) * cs], [w, w * .85, .024], ASH, rotate=[0, a, 0]))
     for i, (a, w, y) in enumerate(((-9, .12, .375), (33, .08, .36), (105, .14, .385), (255, .12, .365))):
         edge.append(box(f"sag{i}", [.25 * math.sin(math.radians(a)), .41, .25 * math.cos(math.radians(a))], [w, 2 * (.41 - y), .18], ASH, round=1, rotate=[0, a, 0]))
     glaze = [grp("Glaze", [lathe("skin", [0, 0, 0], skin, ASH), grp("edge", edge, mode="intersect")]), *beads]
@@ -59,13 +59,13 @@ def rice_bales():
         def band(nm, z, r):
             return grp(nm, [ring_z("hoop", z, .046, r + .018, r - .04, ROPE),
                             cuts("twist", [grp("t", [box("cut", [0, 0, z], [.009, .09, .085], ROPE2, rotate=[0, 40, 0])])], repeat=rad(36, r + .018, "z"))])
-        def straw_(nm, a, b): return {"name": nm, "brush": "cylinder", "from": a, "to": b, "radius": .007, "color": STRAW, "round": 1, "blend": 0}
+        def straw_(nm, a, b): return {"name": nm, "brush": "cylinder", "from": a, "to": b, "radius": .01, "color": STRAW, "round": 1, "blend": 0}
         kids = [grp("shell", [lathe("belly", [0, 0, 0], prof, straw)], rotate=[90, 0, 0]),
                 grp("straw_lines", [box("line", [0, 0, 0], [.004, .13, .93], STRAW2)], mode="seam", blend=.007, repeat=rad(30, .355, "z")),
                 grp("gathered", [box("cut", [0, 0, .54], [.008, .2, .09], STRAW2)], mode="sub", mirror="z", repeat=rad(26, .175, "z")),
                 grp("Twist_knot", [ball("core", [0, 0, .562], [.085, .085, .055], ROPE),
                                    grp("petals", [ball("petal", [0, 0, .558], [.032, .09, .04], END, rotate=[0, 0, 48])], repeat=rad(7, .052, "z"))], mirror="z"),
-                grp("Loose_ends", [grp("tuft", [straw_("a", [0, -.02, .485], [.035, .045, .545]), straw_("b", [.02, -.02, .49], [-.015, .025, .575]), straw_("c", [-.04, -.02, .48], [-.06, .062, .50])])],
+                grp("Loose_ends", [grp("tuft", [straw_("a", [0, -.03, .45], [.028, .05, .515]), straw_("b", [.025, -.04, .46], [.008, .012, .55]), straw_("c", [-.03, -.03, .44], [-.075, .038, .482])])],
                                    mirror="z", repeat=rad(13, .305, "z")),
                 band("band_mid", 0, .350), grp("band_ends", [band("band", .29, .336)], mirror="z"),
                 ball("knot", [0, .362, 0], [.075, .05, .062], ROPE, repeat=lin(1, 1, 3, 0, 0, .29)),
@@ -106,13 +106,13 @@ def sake_komodaru():
     ties = grp("Upright_cords", [lathe("skin", [0, 0, 0], [[.296, .05], [.327, .09], [.325, .2], [.328, .34], [.318, .50], [.304, .575]], CORD),
                                  grp("strips", [box("a", [0, .34, 0], [.8, .5, .02], CORD, rotate=[0, 25, 0]), box("b", [0, .34, 0], [.8, .5, .02], CORD, rotate=[0, -25, 0])], mode="intersect")])
     r, sa, ca = at(.525) + .028, math.sin(math.radians(65)), math.cos(math.radians(65))
-    knots = [ball(f"cord_knot{i}", [r * sa, .525, s * r * ca], [.058, .05, .058], CORD, mirror="x") for i, s in enumerate((1, -1))]
+    knots = [ball(f"cord_knot{i}", [r * sa, .525, s * r * ca], [.07, .04, .07], CORD, mirror="x") for i, s in enumerate((1, -1))]
     def patch(n, grow, y, h, w, c):
         return grp(n, [lathe("skin", [0, 0, 0], [[r + grow, yy] for r, yy in prof], c), box("window", [0, y, .3], [w, h, .3], c, mode="intersect", round=.04)])
     skin = lambda grow, c: lathe("skin", [0, 0, 0], [[r + grow, yy] for r, yy in prof], c)
     label = [patch("Label", .014, .3125, .285, .31, PAPER), patch("Stripe_top", .019, .438, .022, .31, RED), patch("Stripe_foot", .019, .187, .022, .31, RED),
              grp("Crest", [skin(.018, RED), grp("shape", [cyl("disc", [0, .312, .3], .109, .3, RED, axis="z"), cyl("hole", [0, .312, .3], .096, .4, RED, axis="z", mode="sub")], mode="intersect")]),
-             grp("Character", [skin(.023, INK), brush_char("yama", 1, .19, [0, .312, .3], INK, d=.3, mode="intersect")])]
+             grp("Character", [skin(.023, INK), brush_char("mizu", 2, .19, [0, .312, .3], INK, d=.3, mode="intersect")])]
     knot = [ball("knot", [0, .525, -.325], [.09, .07, .05], ROPE), grp("tails", [ball("tail", [.025, .46, -.317], [.028, .11, .03], ROPE, rotate=[0, 0, 14])], mirror="x")]
     wood = [cyl("lid", [0, .575, 0], .238, .05, W, round=.05),
             cuts("boards", [box("joint", [0, .601, 0], [.007, .022, .6], W2, repeat=lin(4, 1, 1, .11))]),
@@ -141,8 +141,8 @@ def usu_mortar():
            grp("hand_holds", [box("hold", [0, .525, .325], [.21, .075, .13], W2, mode="sub", round=.35)], mode="sub", mirror="z"),
            grp("grip_ledges", [box("ledge", [0, .578, .31], [.23, .034, .07], W, round=.5)], mirror="z"),
            grp("Split", [cuts("crack", [box("upper", [.004, .66, .315], [.008, .12, .13], W2, rotate=[0, 0, 7]), box("lower", [-.008, .55, .315], [.005, .13, .09], W2, rotate=[0, 0, -9])]),
-                         grp("Butterfly_key", [box("key", [0, .698, .305], [.084, .012, .046], W2),
-                                               grp("waist", [box("nip", [0, .698, .345], [.05, .04, .05], W2, rotate=[0, 45, 0]), box("nip2", [0, .698, .265], [.05, .04, .05], W2, rotate=[0, 45, 0])], mode="sub")])], rotate=[0, 38, 0]),
+                         grp("Butterfly_key", [box("key", [0, .698, .305], [.115, .014, .058], KEND),
+                                               grp("waist", [box("nip", [0, .698, .352], [.062, .04, .062], W2, rotate=[0, 45, 0]), box("nip2", [0, .698, .258], [.062, .04, .062], W2, rotate=[0, 45, 0])], mode="sub")])], rotate=[0, 38, 0]),
            cuts("check", [box("check_foot", [-.02, .04, .31], [.008, .13, .09], W2, rotate=[0, -4, -6])])]
     hx, hy, r = -.262, .783, .085
     slope_ = .098
@@ -155,9 +155,9 @@ def usu_mortar():
             bar("handle", hx, .665, .034, KINE), bar("collar", hx + .07, hx + .11, .047, KEND),
             bar("grip_end", .625, .675, .040, KEND),
             cyl("tenon", [hx - r, hy, 0], .032, .025, KEND, axis="x"), box("wedge", [hx - r - .014, hy, 0], [.008, .066, .012], W2)]
-    mochi = [ball("mound", [.01, .43, 0], [.40, .24, .39], MOCHI), ball("fold_a", [.07, .515, .05], [.2, .11, .18], MOCHI, blend=.04),
-             ball("fold_b", [-.05, .525, -.02], [.17, .12, .19], MOCHI, blend=.035),
-             ball("thumb_dent", [.02, .60, .03], [.07, .045, .07], MOCHI, mode="sub", blend=.02)]
+    mochi = [ball("mound", [.01, .48, 0], [.43, .30, .42], MOCHI), ball("fold_a", [.07, .59, .05], [.2, .11, .18], MOCHI, blend=.04),
+             ball("fold_b", [-.06, .60, -.03], [.17, .12, .19], MOCHI, blend=.035),
+             ball("thumb_dent", [.02, .678, .02], [.07, .045, .07], MOCHI, mode="sub", blend=.02)]
     about = ("Usu and hammer kine, about 1 m overall. Mass: one waisted turned trunk. Cut: deep bowl, broad adze facets on both flares, growth rings on the rim, lip and foot grooves, "
              "deep hand holds under ledges (mirrored), a split held by a butterfly key. Added: mochi mound; pale mallet with mushroomed faces and wedged tenon, resting on both sides of the rim.")
     return about, [L("Wood", usu + kine, .7), L("Accent", mochi, .5)]
