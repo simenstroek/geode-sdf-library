@@ -1,0 +1,748 @@
+{
+ "about": "Engawa module 1.82 x 0.9 x 0.59 m, ends flush to tile (post spacing stays 0.91 across a joint). Stone: four hewn footing boulders. Carried: posts on stones, tie rails through them with wedges, two girders, four cross joists, long boards (one slab, gaps one repeat, two butt seams), a deep chamfered and pegged outer beam at the front and a sill at the wall side.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Deck",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "boards",
+       "brush": "cube",
+       "at": [
+        0,
+        0.565,
+        -0.05
+       ],
+       "size": [
+        1.82,
+        0.05,
+        0.66
+       ],
+       "color": "#b58a5c",
+       "round": 0.0,
+       "blend": 0
+      },
+      {
+       "name": "gap",
+       "brush": "cube",
+       "at": [
+        0,
+        0.59,
+        -0.05
+       ],
+       "size": [
+        1.9200000000000002,
+        0.045,
+        0.012
+       ],
+       "color": "#5b3b28",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.132
+        ]
+       }
+      },
+      {
+       "name": "tone",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5655,
+        -0.116
+       ],
+       "size": [
+        1.82,
+        0.0515,
+        0.119
+       ],
+       "color": "#8a6242",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         2
+        ],
+        "steps": [
+         0,
+         0,
+         0.264
+        ]
+       }
+      },
+      {
+       "name": "butt_a",
+       "brush": "cube",
+       "at": [
+        -0.34,
+        0.59,
+        0.083
+       ],
+       "size": [
+        0.01,
+        0.03,
+        0.132
+       ],
+       "color": "#5b3b28",
+       "round": 0,
+       "blend": 0.008,
+       "mode": "seam"
+      },
+      {
+       "name": "butt_b",
+       "brush": "cube",
+       "at": [
+        0.42,
+        0.59,
+        -0.181
+       ],
+       "size": [
+        0.01,
+        0.03,
+        0.132
+       ],
+       "color": "#5b3b28",
+       "round": 0,
+       "blend": 0.008,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "Edge_beam",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "beam",
+       "brush": "cube",
+       "at": [
+        0,
+        0.53,
+        0.365
+       ],
+       "size": [
+        1.82,
+        0.14,
+        0.17
+       ],
+       "color": "#8a6242",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "chamfer",
+       "brush": "cube",
+       "at": [
+        0,
+        0.46,
+        0.45
+       ],
+       "size": [
+        1.9200000000000002,
+        0.06,
+        0.06
+       ],
+       "color": "#8a6242",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "groove",
+       "brush": "cube",
+       "at": [
+        0,
+        0.515,
+        0.455
+       ],
+       "size": [
+        1.9200000000000002,
+        0.016,
+        0.03
+       ],
+       "color": "#5b3b28",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "peg_hole",
+       "at": [
+        0,
+        0.56,
+        0.45
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         4,
+         1,
+         1
+        ],
+        "steps": [
+         0.455,
+         0,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "peg_hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.044,
+          0.03,
+          0.044
+         ],
+         "color": "#5b3b28",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "peg",
+       "at": [
+        0,
+        0.56,
+        0.439
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         4,
+         1,
+         1
+        ],
+        "steps": [
+         0.455,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "peg",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.032,
+          0.03,
+          0.032
+         ],
+         "color": "#5b3b28",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "wall_sill",
+     "brush": "cube",
+     "at": [
+      0,
+      0.535,
+      -0.415
+     ],
+     "size": [
+      1.82,
+      0.11,
+      0.07
+     ],
+     "color": "#8a6242",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "joist",
+     "brush": "cube",
+     "at": [
+      0,
+      0.5,
+      -0.02
+     ],
+     "size": [
+      0.075,
+      0.085,
+      0.86
+     ],
+     "color": "#5b3b28",
+     "round": 0.04,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       1
+      ],
+      "steps": [
+       0.455,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "name": "girder_back",
+     "brush": "cube",
+     "at": [
+      0,
+      0.43,
+      -0.29
+     ],
+     "size": [
+      1.82,
+      0.07,
+      0.09
+     ],
+     "color": "#8a6242",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "girder_front",
+     "brush": "cube",
+     "at": [
+      0,
+      0.43,
+      0.28
+     ],
+     "size": [
+      1.82,
+      0.07,
+      0.09
+     ],
+     "color": "#8a6242",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "Posts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        0.455,
+        0.26,
+        0.28
+       ],
+       "size": [
+        0.105,
+        0.3,
+        0.105
+       ],
+       "color": "#8a6242",
+       "round": 0.06,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "post_b",
+       "brush": "cube",
+       "at": [
+        0.455,
+        0.26,
+        -0.29
+       ],
+       "size": [
+        0.105,
+        0.3,
+        0.105
+       ],
+       "color": "#8a6242",
+       "round": 0.06,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "nuki",
+     "brush": "cube",
+     "at": [
+      0,
+      0.25,
+      0.28
+     ],
+     "size": [
+      1.82,
+      0.06,
+      0.035
+     ],
+     "color": "#5b3b28",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "nuki_b",
+     "brush": "cube",
+     "at": [
+      0,
+      0.25,
+      -0.29
+     ],
+     "size": [
+      1.82,
+      0.06,
+      0.035
+     ],
+     "color": "#5b3b28",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "wedge",
+     "brush": "cube",
+     "at": [
+      0.53,
+      0.285,
+      0.28
+     ],
+     "size": [
+      0.035,
+      0.045,
+      0.05
+     ],
+     "color": "#b58a5c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x",
+     "rotate": [
+      0,
+      0,
+      -12
+     ]
+    },
+    {
+     "name": "nuki_side",
+     "brush": "cube",
+     "at": [
+      0.455,
+      0.19,
+      -0.005
+     ],
+     "size": [
+      0.035,
+      0.055,
+      0.72
+     ],
+     "color": "#5b3b28",
+     "round": 0.05,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Front_stones",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "s",
+       "at": [
+        0.455,
+        0,
+        0.28
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        8,
+        0
+       ],
+       "children": [
+        {
+         "name": "boulder",
+         "brush": "lathe",
+         "at": [
+          0,
+          0.065,
+          0
+         ],
+         "profile": [
+          [
+           0.1,
+           -0.065
+          ],
+          [
+           0.14,
+           -0.02
+          ],
+          [
+           0.125,
+           0.03
+          ],
+          [
+           0.08,
+           0.065
+          ]
+         ],
+         "color": "#9a9c94",
+         "blend": 0
+        },
+        {
+         "name": "flat_a",
+         "brush": "cube",
+         "at": [
+          0.17,
+          0.07,
+          0
+         ],
+         "size": [
+          0.1,
+          0.18,
+          0.3
+         ],
+         "color": "#9a9c94",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          24
+         ]
+        },
+        {
+         "name": "flat_b",
+         "brush": "cube",
+         "at": [
+          -0.05,
+          0.05,
+          0.17
+         ],
+         "size": [
+          0.3,
+          0.2,
+          0.1
+         ],
+         "color": "#9a9c94",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          22,
+          0,
+          0
+         ]
+        },
+        {
+         "name": "flat_c",
+         "brush": "cube",
+         "at": [
+          -0.17,
+          0.06,
+          -0.05
+         ],
+         "size": [
+          0.1,
+          0.18,
+          0.3
+         ],
+         "color": "#9a9c94",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          30,
+          -20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Back_stones",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "s",
+       "at": [
+        0.455,
+        0,
+        -0.29
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        -40,
+        0
+       ],
+       "children": [
+        {
+         "name": "boulder",
+         "brush": "lathe",
+         "at": [
+          0,
+          0.065,
+          0
+         ],
+         "profile": [
+          [
+           0.1,
+           -0.065
+          ],
+          [
+           0.14,
+           -0.02
+          ],
+          [
+           0.125,
+           0.03
+          ],
+          [
+           0.08,
+           0.065
+          ]
+         ],
+         "color": "#7d8079",
+         "blend": 0
+        },
+        {
+         "name": "flat_a",
+         "brush": "cube",
+         "at": [
+          0.17,
+          0.07,
+          0
+         ],
+         "size": [
+          0.1,
+          0.18,
+          0.3
+         ],
+         "color": "#7d8079",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          24
+         ]
+        },
+        {
+         "name": "flat_b",
+         "brush": "cube",
+         "at": [
+          -0.05,
+          0.05,
+          0.17
+         ],
+         "size": [
+          0.3,
+          0.2,
+          0.1
+         ],
+         "color": "#7d8079",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          22,
+          0,
+          0
+         ]
+        },
+        {
+         "name": "flat_c",
+         "brush": "cube",
+         "at": [
+          -0.17,
+          0.06,
+          -0.05
+         ],
+         "size": [
+          0.1,
+          0.18,
+          0.3
+         ],
+         "color": "#7d8079",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          30,
+          -20
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

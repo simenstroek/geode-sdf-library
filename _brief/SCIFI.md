@@ -38,3 +38,5 @@ Do not call `advisor`, start no agents of your own, do not edit `sdfkit.py` or `
 
 ## Report
 At most 8 lines: per part the directory, candidate number, primitive count, and what is still weak.
+- An `intersect` or `sub` box paints its own colour on the face it cuts: give the cutter the colour of what it cuts.
+- A `sub` that comes first in a group cuts nothing and shows as a raised part: put the body before it.

@@ -1,0 +1,913 @@
+{
+ "about": "Mass: one rounded clay body with two raised pot collars on a stone plinth; one half built, mirrored. Cut: arched fire mouths through a proud arch surround, pot holes, middle plaster joint, plinth joints. Added: two flanged iron hagama, heavy board lids with two battens, split logs, a bamboo blow pipe, flames in their own layer.",
+ "layers": [
+  {
+   "name": "Plaster",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mass",
+     "brush": "cube",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      1.74,
+      0.42,
+      0.8
+     ],
+     "color": "#d8cbb0",
+     "round": 0.16,
+     "blend": 0
+    },
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0.45,
+      0.55,
+      0
+     ],
+     "size": [
+      0.77,
+      0.14,
+      0.77
+     ],
+     "color": "#d8cbb0",
+     "round": 0.35,
+     "blend": 0.03,
+     "mirror": "x"
+    },
+    {
+     "name": "foot_band",
+     "brush": "cube",
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "size": [
+      1.78,
+      0.07,
+      0.84
+     ],
+     "color": "#8a6a4c",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "surround",
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "jamb",
+       "brush": "cube",
+       "at": [
+        0,
+        0.24,
+        0.38
+       ],
+       "size": [
+        0.43,
+        0.2,
+        0.1
+       ],
+       "color": "#8a6a4c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "arch",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.34,
+        0.38
+       ],
+       "size": [
+        0.43,
+        0.1,
+        0.43
+       ],
+       "color": "#8a6a4c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "fire_mouth",
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "jamb",
+       "brush": "cube",
+       "at": [
+        0,
+        0.24,
+        0.34
+       ],
+       "size": [
+        0.31,
+        0.2,
+        0.62
+       ],
+       "color": "#3a2f28",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "arch",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.34,
+        0.34
+       ],
+       "size": [
+        0.31,
+        0.62,
+        0.31
+       ],
+       "color": "#3a2f28",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "pot_hole",
+     "brush": "cylinder",
+     "at": [
+      0.45,
+      0.62,
+      0
+     ],
+     "size": [
+      0.544,
+      0.28,
+      0.544
+     ],
+     "color": "#3a2f28",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    },
+    {
+     "name": "end_panel",
+     "brush": "cube",
+     "at": [
+      0.875,
+      0.34,
+      0
+     ],
+     "size": [
+      0.05,
+      0.22,
+      0.52
+     ],
+     "color": "#8a6a4c",
+     "round": 0.1,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    },
+    {
+     "name": "back_vent",
+     "brush": "cube",
+     "at": [
+      0.45,
+      0.3,
+      -0.4
+     ],
+     "size": [
+      0.14,
+      0.11,
+      0.12
+     ],
+     "color": "#3a2f28",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    },
+    {
+     "name": "vent_sill",
+     "brush": "cube",
+     "at": [
+      0.45,
+      0.235,
+      -0.405
+     ],
+     "size": [
+      0.2,
+      0.03,
+      0.05
+     ],
+     "color": "#8a6a4c",
+     "round": 0.2,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "middle_line",
+     "brush": "cube",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      0.014,
+      0.5,
+      1.2
+     ],
+     "color": "#8a6a4c",
+     "round": 0,
+     "blend": 0.012,
+     "mode": "seam"
+    }
+   ]
+  },
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plinth",
+     "brush": "cube",
+     "at": [
+      0,
+      0.065,
+      0.03
+     ],
+     "size": [
+      1.92,
+      0.13,
+      1.02
+     ],
+     "color": "#8b8e86",
+     "round": 0.06,
+     "blend": 0
+    },
+    {
+     "name": "joints",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "mode": "seam",
+     "children": [
+      {
+       "name": "j",
+       "brush": "cube",
+       "at": [
+        0,
+        0.065,
+        0.03
+       ],
+       "size": [
+        0.012,
+        0.3,
+        1.2
+       ],
+       "color": "#5f635f",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.52,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "name": "je",
+       "brush": "cube",
+       "at": [
+        0,
+        0.065,
+        0.03
+       ],
+       "size": [
+        2.2,
+        0.3,
+        0.012
+       ],
+       "color": "#5f635f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "hearth_slab",
+     "brush": "cube",
+     "at": [
+      0.45,
+      0.135,
+      0.47
+     ],
+     "size": [
+      0.44,
+      0.035,
+      0.16
+     ],
+     "color": "#5f635f",
+     "round": 0.1,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.45,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Pots",
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "belly",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.14,
+         0.5
+        ],
+        [
+         0.235,
+         0.56
+        ],
+        [
+         0.255,
+         0.68
+        ],
+        [
+         0.245,
+         0.76
+        ]
+       ],
+       "color": "#3b3f45",
+       "blend": 0
+      },
+      {
+       "name": "flange",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.685,
+          0
+         ],
+         "size": [
+          0.65,
+          0.039999999999999925,
+          0.65
+         ],
+         "color": "#2c3036",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.685,
+          0
+         ],
+         "size": [
+          0.44,
+          0.23999999999999994,
+          0.44
+         ],
+         "color": "#2c3036",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "lip",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.76,
+          0
+         ],
+         "size": [
+          0.53,
+          0.030000000000000027,
+          0.53
+         ],
+         "color": "#2c3036",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.76,
+          0
+         ],
+         "size": [
+          0.43,
+          0.23000000000000004,
+          0.43
+         ],
+         "color": "#2c3036",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Lid_L",
+     "at": [
+      -0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      14,
+      0
+     ],
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.8,
+        0
+       ],
+       "size": [
+        0.496,
+        0.055,
+        0.496
+       ],
+       "color": "#9a7040",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "board_line",
+       "brush": "cube",
+       "at": [
+        0,
+        0.83,
+        0
+       ],
+       "size": [
+        0.01,
+        0.03,
+        0.6
+       ],
+       "color": "#5b3b28",
+       "round": 0,
+       "blend": 0.008,
+       "mode": "seam",
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.13,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "name": "batten",
+       "brush": "cube",
+       "at": [
+        0,
+        0.852,
+        0.08
+       ],
+       "size": [
+        0.34,
+        0.06,
+        0.055
+       ],
+       "color": "#5b3b28",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "Lid_R",
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -22,
+      0
+     ],
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.8,
+        0
+       ],
+       "size": [
+        0.496,
+        0.055,
+        0.496
+       ],
+       "color": "#9a7040",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "board_line",
+       "brush": "cube",
+       "at": [
+        0,
+        0.83,
+        0
+       ],
+       "size": [
+        0.01,
+        0.03,
+        0.6
+       ],
+       "color": "#5b3b28",
+       "round": 0,
+       "blend": 0.008,
+       "mode": "seam",
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.13,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "name": "batten",
+       "brush": "cube",
+       "at": [
+        0,
+        0.852,
+        0.08
+       ],
+       "size": [
+        0.34,
+        0.06,
+        0.055
+       ],
+       "color": "#5b3b28",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "Logs",
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "log_a",
+       "brush": "cylinder",
+       "from": [
+        -0.05,
+        0.175,
+        0.2
+       ],
+       "to": [
+        -0.09,
+        0.175,
+        0.56
+       ],
+       "radius": 0.034,
+       "color": "#6b4a30",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "log_b",
+       "brush": "cylinder",
+       "from": [
+        0.05,
+        0.175,
+        0.18
+       ],
+       "to": [
+        0.1,
+        0.175,
+        0.53
+       ],
+       "radius": 0.03,
+       "color": "#5b3b28",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "log_c",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.225,
+        0.16
+       ],
+       "to": [
+        -0.01,
+        0.215,
+        0.5
+       ],
+       "radius": 0.028,
+       "color": "#7a5636",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "Blow_pipe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "pipe",
+       "brush": "cylinder",
+       "from": [
+        -0.09,
+        0.15,
+        0.52
+       ],
+       "to": [
+        0.1,
+        0.155,
+        0.5
+       ],
+       "radius": 0.022,
+       "color": "#a8a35a",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "node",
+       "brush": "cube",
+       "at": [
+        0.01,
+        0.153,
+        0.51
+       ],
+       "size": [
+        0.014,
+        0.052,
+        0.052
+       ],
+       "color": "#7d7a3e",
+       "round": 0.5,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Fire",
+     "at": [
+      0.45,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "tongue_a",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.15,
+        0.16
+       ],
+       "profile": [
+        [
+         0.05,
+         0
+        ],
+        [
+         0.062,
+         0.06
+        ],
+        [
+         0.035,
+         0.14
+        ],
+        [
+         0,
+         0.24
+        ]
+       ],
+       "color": "#e8561c",
+       "blend": 0
+      },
+      {
+       "name": "tongue_b",
+       "brush": "lathe",
+       "at": [
+        -0.07,
+        0.15,
+        0.19
+       ],
+       "profile": [
+        [
+         0.035,
+         0
+        ],
+        [
+         0.042,
+         0.04
+        ],
+        [
+         0,
+         0.15
+        ]
+       ],
+       "color": "#ff8a2a",
+       "blend": 0
+      },
+      {
+       "name": "tongue_c",
+       "brush": "lathe",
+       "at": [
+        0.072,
+        0.15,
+        0.19
+       ],
+       "profile": [
+        [
+         0.035,
+         0
+        ],
+        [
+         0.04,
+         0.045
+        ],
+        [
+         0,
+         0.17
+        ]
+       ],
+       "color": "#ff8a2a",
+       "blend": 0
+      },
+      {
+       "name": "core",
+       "brush": "lathe",
+       "at": [
+        0.0,
+        0.15,
+        0.225
+       ],
+       "profile": [
+        [
+         0.032,
+         0
+        ],
+        [
+         0.036,
+         0.035
+        ],
+        [
+         0,
+         0.12
+        ]
+       ],
+       "color": "#ffc24a",
+       "blend": 0
+      },
+      {
+       "name": "embers",
+       "brush": "cube",
+       "at": [
+        0,
+        0.15,
+        0.22
+       ],
+       "size": [
+        0.24,
+        0.03,
+        0.2
+       ],
+       "color": "#e8561c",
+       "round": 0.6,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
