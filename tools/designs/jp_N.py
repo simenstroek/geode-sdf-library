@@ -6,95 +6,111 @@ from sdfkit import *
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DKW, AGW, PALE, VERM, PLASTER = "#5b3b28", "#8a6242", "#b58a5c", "#b8432f", "#e6dfcd"
 ST, DKST, STRAW, BAMBOO, GOLD, BRONZE, IRON, EARTH = "#9a9c94", "#5f635f", "#d9bf7a", "#a8a35a", "#c39a3c", "#6f7f5f", "#3b3f45", "#6b5338"
+THATCH = "#8d7a48"
 
 
 def kiln_noborigama():
-    CLAY, CLAY2, BRICK, BRICK2, SOOT, EMBER = "#c09a72", "#a9835f", "#a85a40", "#8c4935", "#2b2624", "#e0621f"
-    DZ, DY, N = 1.45, .55, 3            # spacing of the chambers up the slope
-    Z0, Y0 = .95, .30                   # floor of the lowest chamber
-    ang = math.degrees(math.atan2(DY, DZ)); step = math.hypot(DY, DZ)
+    CLAY, CLAY2, BRICK, BRICK2, SOOT, EMBER = "#c09a72", "#a47c58", "#a85a40", "#8c4935", "#2b2624", "#e0621f"
+    TURF, EARTH2, STONE = "#6f8a45", "#7a6142", "#8d8f86"
+    Y0, Z0, DZ, DY = .42, .95, 1.45, .55          # floor and centre of the lowest chamber, spacing up the slope
+    K = DY/DZ
+    ground = lambda z: max(.08, Y0-.05+(Z0-z)*K)   # top of the earth bank
 
-    def chambers(n, kids):
-        """One chamber, built upright, repeated up the slope (a tilted repeat of a counter-tilted group)."""
-        return grp(n, [grp("row", [grp("one", kids, rotate=[-ang, 0, 0])], repeat=lin(1, 1, N, 0, 0, step))],
-                   at=[0, Y0+DY, Z0-DZ], rotate=[ang, 0, 0])
+    def blob(n, at, size, c, **k): return ball(n, at, size, c, **k)
+    plaster, brick = [], []
+    # width, crown height, depth, sag offset: no two alike
+    for i, (W, Hh, D, sx) in enumerate([(2.35, .98, 1.66, -.25), (2.12, 1.06, 1.54, .30), (1.94, .92, 1.62, -.05)]):
+        y, z = Y0+i*DY, Z0-i*DZ; X = W/2
+        kids = [blob("dome", [0, 0, 0], [W*1.6, 2*Hh, D], CLAY, blend=0),
+                box("ends", [0, .9, 0], [W, 2.6, D+.4], CLAY, round=.22, mode="intersect"),
+                blob("sag", [sx, Hh+.55, .06], [1.5, 1.30, 2.2], CLAY, mode="sub", blend=.16),
+                blob("patch", [-.34+sx, Hh*.82, D*.30], [.62, .50, .55], CLAY2, mode="paint"),
+                blob("soot", [X, Hh*.80, 0], [.50, .62, .42], "#5a463a", mode="paint", blend=.14),
+                box("crack", [sx*.6+.2, Hh*.8, D*.25], [.018, .8, .9], SOOT, mode="seam", blend=.026, rotate=[0, 24, 33]),
+                grp("port_recess", [box("jambs", [X, .18, 0], [.36, .60, .56], CLAY2), cyl("head", [X, .46, 0], .28, .36, "#4a3428", axis="x")], mode="sub", mirror="x"),
+                cyl("spy_hole", [X-.18, .42, 0], .065, .5, SOOT, axis="x", mode="sub", mirror="x")]
+        plaster.append(grp(f"Chamber_{i+1}", kids, at=[0, y, z]))
+        brick.append(grp(f"Door_arch_{i+1}", [box("jambs", [X-.01, .13, 0], [.17, .66, .78], BRICK), cyl("head", [X-.01, .46, 0], .39, .17, BRICK, axis="x"),
+                                              grp("inner", [box("jambs", [X, .13, 0], [.5, .68, .54], BRICK2), cyl("head", [X, .46, 0], .27, .5, BRICK2, axis="x")], mode="sub")],
+                         at=[0, y, z], mirror="x"))
 
-    R, W = .80, 2.2
-    above = lambda c: box("above_floor", [0, 1.0, 0], [6, 2.0, 4], c, mode="intersect")
-    def arch(n, x, w, h, depth, c, **k):
-        return grp(n, [box("jambs", [x, h/2, 0], [depth, h, w], c), cyl("head", [x, h, 0], w/2, depth, c, axis="x")], **k)
-    hump = [cyl("vault", [0, .10, 0], R, W, CLAY, axis="x", round=.12), above(CLAY),
-            arch("port_recess", W/2, .60, .50, .32, CLAY2, mode="sub"),
-            box("patch_line", [0, .5, 0], [.012, 2, 2], CLAY2, mode="seam", blend=.02, repeat=lin(2, 1, 1, .42))]
-    # brick: end arches, two straps over the hump, port surround and its bricked-up door, spy hole collar
-    def strap(n, x, w, ro, c):
-        return grp(n, [cyl("o", [x, .10, 0], ro, w, c, axis="x", round=.04), cyl("i", [x, .10, 0], R-.05, w+.2, c, axis="x", mode="sub"), above(c),
-                       box("joints", [x, .10, 0], [w+.1, .02, .3], SOOT, mode="seam", blend=.016, repeat=rad(12, R, "x"))], mirror="x")
-    port = grp("Port", [
-        grp("surround", [arch("o", W/2+.02, .76, .50, .16, BRICK), arch("i", W/2+.02, .50, .50, .5, BRICK2, mode="sub"),
-                         box("joints", [W/2+.02, .5, 0], [.4, .018, .2], SOOT, mode="seam", blend=.014, repeat=rad(10, .32, "x"))]),
-        grp("door_fill", [arch("fill", W/2-.10, .50, .50, .12, BRICK2),
-                          box("courses", [W/2-.1, .4, 0], [.3, .012, .8], SOOT, mode="seam", blend=.016, repeat=lin(1, 6, 1, 0, .13, 0)),
-                          cyl("spy_hole", [W/2-.1, .52, 0], .065, .5, SOOT, axis="x", mode="sub")]),
-        grp("spy_collar", [cyl("o", [W/2-.03, .52, 0], .11, .09, BRICK, axis="x", round=.1), cyl("i", [W/2-.03, .52, 0], .065, .4, SOOT, axis="x", mode="sub")]),
-        box("sill", [W/2+.06, .03, 0], [.3, .09, .84], BRICK2, round=.1)], mirror="x")
-    brick = [chambers("Chamber_brick", [strap("end_arch", W/2-.06, .20, R+.06, BRICK), strap("strap", .34, .16, R+.05, BRICK2), port])]
-
-    # fire box at the foot: a low brick vault with the stoking mouth
+    # fire box at the foot with a wide glowing mouth
     fz = 2.3
-    fire = grp("Fire_box", [cyl("vault", [0, .02, 0], .70, 1.4, BRICK, axis="z", round=.08),
-                            box("above", [0, 1.0, 0], [3, 2, 3], BRICK, mode="intersect"),
-                            box("courses", [0, .4, 0], [2, .012, 2], SOOT, mode="seam", blend=.018, repeat=lin(1, 5, 1, 0, .16, 0)),
-                            box("ribs", [0, .4, 0], [2, 2, .012], SOOT, mode="seam", blend=.018, repeat=lin(1, 1, 3, 0, 0, .4)),
-                            grp("mouth", [box("jambs", [0, .15, .65], [.52, .42, .8], SOOT), cyl("head", [0, .36, .65], .26, .8, SOOT, axis="z")], mode="sub")], at=[0, 0, fz])
-    rim = grp("Mouth_arch", [grp("o", [box("jambs", [0, .18, 0], [.80, .36, .16], BRICK2), cyl("head", [0, .36, 0], .40, .16, BRICK2, axis="z")]),
-                             grp("i", [box("jambs", [0, .15, 0], [.52, .42, .5], SOOT), cyl("head", [0, .36, 0], .26, .5, SOOT, axis="z")], mode="sub"),
-                             box("voussoirs", [0, .36, 0], [.018, .2, .4], SOOT, mode="seam", blend=.016, repeat=rad(10, .34, "z")),
-                             box("key", [0, .73, .01], [.16, .18, .19], BRICK, cone=-.0, round=.08),
-                             box("hearth_sill", [0, .03, .1], [1.0, .07, .36], BRICK2, round=.1)], at=[0, 0, fz+.70])
+    fire = grp("Fire_box", [cyl("vault", [0, .06, 0], .86, 1.40, BRICK, axis="z", round=.14),
+                            box("above", [0, 1.1, 0], [3, 2.1, 3], BRICK, mode="intersect"),
+                            box("courses", [0, .45, 0], [2.4, .012, 2], SOOT, mode="seam", blend=.018, repeat=lin(1, 5, 1, 0, .17, 0)),
+                            blob("soot", [0, .92, .72], [.70, .50, .50], "#3f302a", mode="paint", blend=.16),
+                            grp("mouth", [box("jambs", [0, .22, .62], [.74, .50, .9], "#6a2c14"), cyl("head", [0, .45, .62], .37, .9, "#6a2c14", axis="z")], mode="sub")], at=[0, 0, fz])
+    rim = grp("Mouth_arch", [box("jambs", [0, .23, 0], [1.02, .46, .18], BRICK2), cyl("head", [0, .45, 0], .51, .18, BRICK2, axis="z"),
+                             grp("inner", [box("jambs", [0, .22, 0], [.74, .50, .5], SOOT), cyl("head", [0, .45, 0], .37, .5, SOOT, axis="z")], mode="sub"),
+                             box("voussoirs", [0, .45, 0], [.018, .2, .4], SOOT, mode="seam", blend=.018, repeat=rad(11, .45, "z")),
+                             box("hearth_sill", [0, .05, .12], [1.2, .10, .40], BRICK, round=.1)], at=[0, 0, fz+.70])
 
-    # square chimney behind the top chamber
-    cz = Z0-2*DZ-1.05
-    chim = grp("Chimney", [box("shaft", [0, 2.3, cz], [.78, 2.3, .78], BRICK, cone=.10, round=.02),
-                           box("courses", [0, 2.4, cz], [1.2, .012, 1.2], SOOT, mode="seam", blend=.018, repeat=lin(1, 10, 1, 0, .2, 0)),
-                           box("collar", [0, 3.45, cz], [.86, .14, .86], BRICK2, round=.04),
-                           box("cap", [0, 3.59, cz], [.72, .16, .72], BRICK, round=.02),
-                           box("flue", [0, 3.6, cz], [.42, .8, .42], SOOT, mode="sub")])
-    flue_foot = box("flue_foot", [0, 1.6, cz+.35], [1.2, .9, .9], BRICK2, round=.06)
+    cz = Z0-2*DZ-1.02
+    chim = grp("Chimney", [box("shaft", [0, 2.35, cz], [.78, 2.5, .78], BRICK, cone=.10, round=.03),
+                           box("courses", [0, 2.5, cz], [1.2, .012, 1.2], SOOT, mode="seam", blend=.018, repeat=lin(1, 10, 1, 0, .2, 0)),
+                           box("collar", [0, 3.55, cz], [.86, .14, .86], BRICK2, round=.08),
+                           box("cap", [0, 3.69, cz], [.72, .16, .72], BRICK, round=.06),
+                           blob("soot", [0, 3.7, cz], [1.3, .7, 1.3], "#4a342c", mode="paint", blend=.2),
+                           box("flue", [0, 3.7, cz], [.42, .8, .42], SOOT, mode="sub")])
 
-    # the bank: one terrace per chamber
-    bank = []
-    for i, (z1, z0, h) in enumerate([(3.35, 1.65, .08), (1.68, .22, Y0), (.24, -1.23, Y0+DY), (-1.21, -3.55, Y0+2*DY)]):
-        bank.append(box(f"terrace{i}", [0, h/2, (z0+z1)/2], [3.2-.1*i, h, z1-z0], EARTH if i % 2 else "#7a6142", round=.04 if h > .1 else .2))
-    bank += [box("batter", [1.95, .9, 0], [.6, 3, 9], EARTH, mode="sub", rotate=[0, 0, 14], mirror="x"),
-             box("edge_stone", [1.47, .1, 1.0], [.34, .24, .50], "#8a7452", round=.3, repeat=lin(1, 1, 3, 0, 0, .62), mirror="x")]
+    # the earth bank: one slope, turf on its shoulders, a stone retaining wall and a flight of steps on +x
+    tilt = math.degrees(math.atan(K))
+    def under_slope(c, lift=0):     # keep what lies below the slope plane
+        n = (math.sin(math.radians(tilt)), math.cos(math.radians(tilt)))   # (z, y) of the plane normal
+        zc = -.5; yc = Y0-.05+(Z0-zc)*K+lift
+        return box("slope_cut", [0, yc-4*n[1], zc-4*n[0]], [12, 8, 16], c, mode="intersect", rotate=[tilt, 0, 0])
+    bank = [grp("Bank", [box("mass", [0, 1.2, -1.2], [3.5, 2.4, 5.2], EARTH, round=.12), under_slope(EARTH),
+                         box("batter", [2.05, 1.0, -1.2], [.6, 4, 7], EARTH, mode="sub", rotate=[0, 0, 16], mirror="x"),
+                         blob("turf_a", [-1.55, ground(-.4), -.4], [1.1, 1.3, 2.0], TURF, mode="paint"),
+                         blob("turf_b", [-1.4, ground(-2.7), -2.7], [1.3, 1.5, 1.7], "#63793d", mode="paint")]),
+            box("yard", [0, .06, 2.55], [3.5, .14, 2.3], EARTH2, round=.3),
+            blob("tussock_a", [-1.55, ground(.3)-.04, .3], [.55, .34, .75], TURF),
+            blob("tussock_b", [-1.45, ground(-1.7)-.04, -1.7], [.62, .40, .66], "#63793d"),
+            grp("Retaining_wall", [box("mass", [1.72, 1.2, -1.25], [.34, 2.4, 4.6], STONE, round=.1), under_slope(STONE, -.1),
+                                   box("beds", [1.72, 1.0, -1.25], [.6, .02, 5], SOOT, mode="seam", blend=.035, repeat=lin(1, 6, 1, 0, .34, 0)),
+                                   box("heads", [1.72, 1.0, -1.25], [.6, 3, .02], SOOT, mode="seam", blend=.03, rotate=[14, 0, 0], repeat=lin(1, 1, 8, 0, 0, .58))]),
+            grp("Steps", [grp("step", [box("tread", [0, 0, 0], [.40, .20, .34], "#a5a69c", round=.18)], rotate=[-tilt, 0, 0], repeat=lin(1, 1, 12, 0, 0, math.hypot(.36, .36*K)))],
+                at=[1.38, ground(-1.0)-.02, -1.0], rotate=[tilt, 0, 0])]
 
-    # pots by the mouth
+    # lean shed roof on posts over the lowest chamber: open boards so the hump reads through
+    pz0, pz1, h0, h1 = 1.75, .30, 2.02, 2.34
+    pitch = math.degrees(math.atan((h1-h0)/(pz0-pz1)))
+    shed = grp("Shed", [box("post_front", [1.45, h0/2, pz0], [.13, h0, .13], DKW, mirror="x", round=.1),
+                        box("post_back", [1.45, (h1+.3)/2, pz1], [.13, h1-.3, .13], DKW, mirror="x", round=.1),
+                        box("plate_front", [0, h0, pz0], [3.2, .12, .12], DKW, round=.1), box("plate_back", [0, h1, pz1], [3.2, .12, .12], DKW, round=.1),
+                        grp("Boards", [box("rafter", [0, -.05, 0], [.08, .08, 1.80], AGW, repeat=lin(3, 1, 1, 1.4)),
+                                       box("board", [0, .025, 0], [3.3, .05, .25], PALE, repeat=lin(1, 1, 5, 0, 0, .36))],
+                            at=[0, (h0+h1)/2+.11, (pz0+pz1)/2], rotate=[pitch, 0, 0])])
+
+    # pots, a drying board of raw bowls, shards
     def pot(n, at, s, c, c2):
         prof = [[.13*s, 0], [.22*s, .10*s], [.25*s, .28*s], [.18*s, .42*s], [.11*s, .47*s], [.14*s, .53*s]]
         h = .53*s
         return grp(n, [lathe("body", [0, h/2, 0], [[r, y-h/2] for r, y in prof], c),
-                       cyl("mouth", [0, h, 0], .10*s, .22*s, SOOT, mode="sub"),
-                       ring("band", .30*s, .335*s, .262*s, .2*s, c2)], at=at)
-    pots = [pot("pot_tall", [.92, .06, 2.85], 1.25, "#7a5a3c", "#4e3b2a"), pot("pot_mid", [1.3, .06, 2.45], .95, "#5f6e62", "#404a42"),
-            pot("pot_small", [.62, .06, 3.17], .65, "#96603e", "#6a422c"), pot("pot_left", [-1.15, .06, 2.9], .9, "#8b6a48", "#5a432e")]
-    # split firewood stacked left of the fire box, embers in the mouth
-    logs = grp("Firewood", [cyl("log", [0, .12, 0], .075, .72, AGW, axis="x", round=.08, repeat=lin(1, 1, 4, 0, 0, .155)),
-                            cyl("log_mid", [0, .25, 0], .075, .72, PALE, axis="x", round=.08, repeat=lin(1, 1, 3, 0, 0, .155)),
-                            cyl("log_top", [0, .38, 0], .075, .72, AGW, axis="x", round=.08, repeat=lin(1, 1, 2, 0, 0, .155)),
-                            box("stake", [0, .28, .34], [.06, .48, .06], DKW, mirror="z")], at=[-1.0, .02, 2.2])
-    embers = [box("ember_bed", [0, .06, fz+.45], [.46, .07, .4], EMBER, round=.4),
-              box("billet", [.05, .14, fz+.66], [.09, .09, .5], DKW, rotate=[0, 14, 0], round=.2),
-              box("billet2", [-.12, .11, fz+.64], [.08, .08, .46], AGW, rotate=[0, -18, 0], round=.2)]
-    about = ("Noborigama climbing an earth bank from the fire box (+Z) to a square chimney. Mass: four earth terraces, one barrel-vault chamber with its axis across the slope, "
-             "one low fire vault, one tapered chimney. Cut: side ports, spy holes, stoking mouth, flue, pot mouths. Repeats: one chamber (brick arches, straps, port) repeated up a tilted line; "
-             "brick joints as seams. Mirror: chamber ends and straps. Added: pots, split firewood, embers.")
-    return about, [L("Plaster", [chambers("Chambers", hump)], .92), L("Brick", brick+[fire, rim, chim, flue_foot], .9), L("Ground", bank, .97),
-                   L("Ceramic", pots, .35), L("Accent", [logs]+embers, .8)]
+                       cyl("mouth", [0, h, 0], .10*s, .22*s, SOOT, mode="sub")], at=at)
+    pots = [pot("pot_tall", [1.35, .10, 2.35], 1.25, "#7a5a3c", "#4e3b2a"), pot("pot_mid", [1.42, .10, 3.0], .95, "#5f6e62", "#404a42"),
+            grp("Drying_board", [box("bearer", [.32, .05, 0], [.09, .10, .42], DKW, mirror="x"), box("plank", [0, .12, 0], [.90, .05, .40], AGW, round=.1),
+                                 grp("bowls", [lathe("bowl", [0, .05, 0], [[.05, -.05], [.085, -.01], [.095, .05]], "#b59b80"), cyl("hollow", [0, .09, 0], .072, .08, "#8f7864", mode="sub")],
+                                     at=[0, .145, 0], repeat=lin(4, 1, 2, .215, 0, .2))], at=[.72, .12, 3.42]),
+            box("shard_a", [-.45, .15, 3.5], [.16, .03, .11], "#96603e", rotate=[8, 25, 14]), box("shard_b", [-.22, .14, 3.42], [.10, .03, .13], "#7a5a3c", rotate=[-10, 70, 6])]
+    logs = grp("Firewood", [cyl("log", [0, .10, 0], .085, .62, AGW, axis="x", round=.08, repeat=lin(1, 1, 5, 0, 0, .175)),
+                            cyl("log_mid", [0, .25, 0], .085, .62, PALE, axis="x", round=.08, repeat=lin(1, 1, 4, 0, 0, .175)),
+                            cyl("log_top", [0, .40, 0], .085, .62, AGW, axis="x", round=.08, repeat=lin(1, 1, 3, 0, 0, .175)),
+                            ], at=[-1.22, .11, 2.45])
+    flame = lambda n, x, h, c, dz: box(n, [x, .12+h/2, fz+dz], [.16, h, .12], c, cone=.9, round=.3)
+    embers = [box("ember_bed", [0, .14, fz+.50], [.68, .10, .46], EMBER, round=.5),
+              flame("flame_a", -.16, .46, "#f5932a", .52), flame("flame_b", .06, .58, "#ffc23a", .48), flame("flame_c", .22, .34, "#f5932a", .58),
+              box("billet", [.12, .17, fz+.80], [.09, .09, .46], DKW, rotate=[0, 16, 0], round=.3)]
+    about = ("Noborigama climbing an earth bank from the fire box (+Z) to a square chimney. Mass: three hand-built clay domes, each its own width and crown, sagged by a soft cut, on one sloped bank; a low brick fire vault. "
+             "Cut: side doors, spy holes, wide stoking mouth, flue. Paint: patches, soot above doors and mouth, turf. Seams: cracks, voussoirs, brick and wall joints. "
+             "Added: one brick arch per door, lean board shed over the first chamber, retaining wall and steps, firewood, pots, drying board, shards.")
+    return about, [L("Plaster", plaster, .95), L("Brick", brick+[fire, rim, chim], .9), L("Ground", bank, .97), L("Wood", [shed, logs], .85),
+                   L("Ceramic", pots, .4), L("Accent", embers, .7)]
 
 
 def cart_gissha():
-    LAC, LAC2, BLIND, TIE = "#503238", "#8a3b2c", BAMBOO, VERM
+    LAC, LAC2, BLIND, TIE, CANE = "#5a3040", "#7a2f2f", BAMBOO, VERM, "#8a6a50"
     R, WX, AY = 1.0, .93, 1.0           # wheel radius, wheel plane, axle height
     FY, TY = 1.16, 2.42                 # body floor and wall top
     HW, HL = .70, 1.05                  # body half width, half length
@@ -102,14 +118,14 @@ def cart_gissha():
     # wheels (in a radial repeat about x, a copy's local z points outward)
     wheel = grp("Wheel", [
         grp("felloe", [cyl("o", [0, 0, 0], R, .13, DKW, axis="x", round=.06), cyl("i", [0, 0, 0], R-.13, .5, DKW, axis="x", mode="sub"),
-                       box("felloe_joints", [0, 0, 0], [.3, .012, .18], IRON, mode="seam", blend=.018, repeat=rad(12, R-.065, "x"))]),
-        box("spokes", [0, 0, 0], [.07, .055, .76], PALE, round=.2, repeat=rad(20, .50, "x")),
-        cyl("hub", [.02, 0, 0], .19, .28, DKW, axis="x", round=.12),
-        cyl("hub_nose", [.19, 0, 0], .11, .12, LAC2, axis="x", round=.15)], at=[WX, AY, 0], mirror="x")
+                       box("felloe_joints", [0, 0, 0], [.3, .022, .18], "#241c1a", mode="seam", blend=.032, repeat=rad(12, R-.065, "x"))]),
+        box("spokes", [0, 0, 0], [.072, .062, .76], "#d6ab72", round=.2, repeat=rad(20, .50, "x")),
+        cyl("hub", [.05, 0, 0], .23, .36, DKW, axis="x", round=.12),
+        cyl("hub_nose", [.26, 0, 0], .14, .12, LAC2, axis="x", round=.15)], at=[WX, AY, 0], mirror="x")
     wheel_metal = grp("Wheel_metal", [
         grp("tyre_plates", [box("plate", [.075, 0, 0], [.03, .26, .10], IRON, round=.2, repeat=rad(14, R-.055, "x"))]),
-        ring_x("hub_band", .14, .045, .212, .17, BRONZE),
-        cyl("linchpin_cap", [.27, 0, 0], .065, .07, GOLD, axis="x", round=.35),
+        ring_x("hub_band", .17, .06, .252, .2, BRONZE),
+        cyl("hub_cap", [.34, 0, 0], .095, .09, GOLD, axis="x", round=.35),
         ball("tyre_nail", [.092, 0, 0], .045, GOLD, repeat=rad(28, R-.055, "x"))], at=[WX, AY, 0], mirror="x")
 
     # body
@@ -140,10 +156,11 @@ def cart_gissha():
     def flick(n, z, depth, c):    # the karahafu kink: the eave turns up again at its end
         return box(n, [XE+.09, yE-.005, z], [.28, .08, depth], c, rotate=[0, 0, 14], mirror="x", round=.1)
     roof = [vault("roof_shell", RR+.03, RR-.07, RL, LAC), flick("eave_flick", 0, RL, LAC),
-            box("weave", [0, 2.8, 0], [2.4, 1.2, .012], DKW, mode="seam", blend=.016, repeat=lin(1, 1, 13, 0, 0, .2))]
-    boards = grp("Gable_boards", [vault("barge", RR+.08, RR-.11, .09, VERM, xe=XE+.02), flick("barge_tip", 0, .09, VERM)], at=[0, 0, RL/2], mirror="z")
+            grp("Weave_hoops", [vault("band", RR+.055, RR, RL-.12, CANE), box("pick", [0, 2.8, 0], [3, 2, .055], CANE, mode="intersect", repeat=lin(1, 1, 9, 0, 0, .30))]),
+            grp("Weave_runs", [vault("band", RR+.045, RR, RL-.12, CANE, xe=XE-.05), box("pick", [0, 2.8, 0], [.05, 2, 4], CANE, mode="intersect", repeat=lin(5, 1, 1, .29, 0, 0))])]
+    boards = grp("Gable_boards", [vault("barge", RR+.13, RR-.15, .15, VERM, xe=XE+.04), flick("barge_tip", 0, .15, VERM)], at=[0, 0, RL/2], mirror="z")
     tymp = grp("Tympanum", [vault("fill", RR-.05, .2, 2*HL, LAC2), box("low", [0, 1.2, 0], [3, 2.36, 3], LAC2, mode="sub")])
-    ridge = [box("ridge", [0, CY+RR+.05, 0], [.14, .08, RL+.06], DKW, round=.2)]
+    ridge = [box("ridge", [0, CY+RR+.08, 0], [.16, .09, RL+.06], DKW, round=.2)]
 
     # blinds hung in the two openings, rolled a little short so the floor shows
     blinds = grp("Blinds", [
@@ -151,20 +168,33 @@ def cart_gissha():
         box("backing", [0, 1.89, HL-.10], [1.12, .86, .02], "#8f8a45"),
         box("cloth_band", [.34, 1.89, HL-.045], [.075, .88, .02], TIE, mirror="x"),
         cyl("roll", [0, 1.44, HL-.04], .05, 1.14, BLIND, axis="x", round=.2),
-        lathe("tassel", [.34, 1.28, HL+.02], [[.055, -.10], [.04, .04], [.018, .10]], TIE, mirror="x")], mirror="z")
-    crest = grp("Crest", [ring_x("rim", 0, .03, .17, .135, GOLD), cyl("boss", [0, 0, 0], .05, .035, GOLD, axis="x", round=.2),
-                          box("petals", [0, 0, 0], [.025, .06, .06], GOLD, round=.6, repeat=rad(6, .092, "x"))],
-                at=[HW-.02, 1.52, 0], mirror="x", repeat=lin(1, 1, 2, 0, 0, .92))
+        lathe("tassel", [.34, 1.28, HL+.02], [[.055, -.10], [.04, .04], [.018, .10]], TIE, mirror="x")])
+    SILK = "#6b4a8a"
+    curtain = grp("Rear_curtain", [box("cloth", [0, 1.82, -HL+.02], [1.14, .98, .05], SILK),
+                                   cyl("folds", [0, 1.8, -HL-.035], .045, 1.2, SILK, mode="sub", repeat=lin(8, 1, 1, .15, 0, 0)),
+                                   box("hem", [0, 1.40, -HL-.01], [1.16, .10, .05], "#d9bf7a"),
+                                   cyl("cord", [.30, 1.86, -HL-.05], .022, .92, TIE, mirror="x"),
+                                   ball("cord_knot", [.30, 1.66, -HL-.06], .09, TIE, mirror="x"),
+                                   lathe("cord_tassel", [.30, 1.30, -HL-.06], [[.06, -.11], [.045, .04], [.02, .11]], TIE, mirror="x")])
+    side_blind = grp("Side_blind", [box("slats", [HW+.05, 2.20, 0], [.03, .045, .76], BLIND, repeat=lin(1, 4, 1, 0, .05, 0)),
+                                    cyl("roll", [HW+.065, 2.08, 0], .042, .78, BLIND, axis="z", round=.2),
+                                    ball("knot", [HW+.10, 2.06, .24], .075, TIE, mirror="z"),
+                                    lathe("tassel", [HW+.10, 1.90, .24], [[.05, -.11], [.038, .04], [.016, .12]], TIE, mirror="z")], mirror="x")
+    crest = grp("Crest", [ring_x("rim", 0, .045, .235, .185, GOLD), cyl("boss", [0, 0, 0], .075, .05, GOLD, axis="x", round=.2),
+                          box("petals", [0, 0, 0], [.035, .085, .10], GOLD, round=.6, repeat=rad(6, .13, "x"))],
+                at=[HW+.02, 2.02, 0], mirror="x", repeat=lin(1, 1, 2, 0, 0, 1.40))
+    corners = [box("corner_top", [HW+.01, 2.33, HL], [.15, .17, .15], GOLD, mirror="xz", round=.1),
+               box("corner_foot", [HW+.01, FY+.05, HL], [.15, .19, .15], GOLD, mirror="xz", round=.1)]
+    # rear mounting step
+    step = grp("Rear_step", [box("top", [0, 1.06, 0], [.86, .09, .40], LAC2, round=.12), box("leg", [.34, .52, .12], [.09, 1.04, .08], LAC, mirror="xz", rotate=[-4, 0, 4]),
+                             box("low_tread", [0, .52, -.13], [.74, .07, .20], LAC2, round=.12)], at=[0, 0, -1.39])
 
     # shafts: one gentle arc each, from under the body out to the yoke
     SR, SZ = 6.0, .6
     def sh(z):  # height of a shaft's centre line at z
         return FY-.09+SR-math.sqrt(SR*SR-max(0, z-SZ)**2)
-    def seg(n, z0, z1):   # straight lengths along the arc (a clipped disc this large blows up the asset's bounds)
-        y0, y1 = sh(z0), sh(z1)
-        return box(n, [.52, (y0+y1)/2, (z0+z1)/2], [.11, .12, math.hypot(y1-y0, z1-z0)+.04], LAC, rotate=[-math.degrees(math.atan2(y1-y0, z1-z0)), 0, 0], mirror="x", round=.08)
-    zs = [SZ, 1.35, 1.95, 2.5, 3.0, 3.55]
-    shafts = [seg(f"shaft{i}", zs[i], zs[i+1]) for i in range(5)]+[box("shaft_rear", [.52, FY-.09, -.35], [.11, .12, 1.95], LAC, mirror="x", round=.05)]
+    shafts = [{"name": "shaft", "points": [[.52, sh(z), z, .068] for z in (-1.32, -.4, .6, 1.5, 2.2, 2.8, 3.55)],
+               "curvature": 1, "spline_behavior": "smooth", "color": LAC, "blend": 0, "mirror": "x"}]
     zy = 3.36; yy = sh(zy)+.09
     yoke = [cyl("yoke", [0, yy, zy], .062, 1.62, LAC, axis="x", round=.15),
             cyl("yoke_cord", [.52, yy, zy], .085, .05, STRAW, axis="x", round=.3, mirror="x")]
@@ -181,8 +211,8 @@ def cart_gissha():
            box("barge_plate", [XE-.12, CY+math.sqrt((RR-.01)**2-.66**2), RL/2+.04], [.15, .10, .03], GOLD, rotate=[0, 0, -31], mirror="xz")]
     about = ("Gissha court carriage, front +Z. Mass: one lacquered box on an axle, a low arched roof with flicked karahafu eaves. Cut: front and back openings, side windows, lower panels, wheel felloe bores. "
              "Repeats: 20 spokes, blind slats, roof weave seams, nails. Mirror: wheels, shafts, roof tips, blinds. Curved shafts are arcs clipped from discs, resting on a stool; yoke across their ends.")
-    return about, [L("Wood", [wheel, body, *trim, *roof, boards, tymp, *ridge, *shafts, *yoke, stool], .45), L("Accent", [blinds], .8),
-                   L("Metal", [wheel_metal, crest, *fit], .35, 1)]
+    return about, [L("Wood", [wheel, body, *trim, *roof, boards, tymp, *ridge, *shafts, *yoke, stool, step], .45), L("Accent", [blinds, curtain, side_blind], .8),
+                   L("Metal", [wheel_metal, crest, *corners, *fit], .35, 1)]
 
 
 def ring_x(n, x, w, ro, ri, c):
@@ -190,78 +220,105 @@ def ring_x(n, x, w, ro, ri, c):
 
 
 def boat_wasen():
-    OAK, OAK2, DECK, COPPER = "#a9794c", "#8a5f3c", "#caa06c", "#c9794a"
-    Y0 = .52                            # underside of the hull, on the trestles
-    BM, PHI = .66, 23                   # half beam at mid height, flare of the sides
-    T = math.tan(math.radians(PHI)); c_, s_ = math.cos(math.radians(PHI)), math.sin(math.radians(PHI))
-    SX, SR, H = -.3, 15.0, .56          # sheer: lowest at SX, radius, gunwale height there
-    # side facets: (x of pivot, half beam there, yaw)
-    B1 = (.5, BM, 10); B2 = (1.7, BM-1.2*math.tan(math.radians(10)), 23)
+    OAK, OAK2, DECK, COPPER, BLACK = "#a9794c", "#8a5f3c", "#caa06c", "#d08a52", "#2e2320"
+    Y0 = .56                                     # underside of the hull, on the cradle
+    BM, PHI, RP, X0 = .66, 23, 10.6, -.6         # half beam at mid height, flare, plan radius, widest station
+    T = math.tan(math.radians(PHI)); c_ = math.cos(math.radians(PHI))
+    SX, SR, H = -.6, 11.0, .58                   # sheer: lowest point, radius, height there
     sheer = lambda x: H+(x-SX)**2/(2*SR)
+    half = lambda x, y: RP/c_*math.sqrt(1-((x-X0)/RP)**2)-(RP/c_-BM)+(y-.28)*T   # outer half beam
 
-    def sides(off, c):
-        """The planes that shape the plan and flare, shifted inward by -off."""
-        cuts = [grp(n, [box("plane", [0, -s_, c_], [9 if n == "mid" else 7, 5, 2], c, rotate=[PHI, 0, 0])], at=[px, .28, z+off], rotate=[0, yaw, 0])
-                for n, (px, z, yaw) in (("mid", (0, BM, 0)), ("bow_a", B1), ("bow_b", B2))]
-        return grp("Sides", cuts, mode="sub", mirror="z")
-    def sheer_cut(c, dy=0): return cyl("sheer", [SX, H+SR+dy, 0], SR, 4, c, axis="z", mode="sub")
+    def sides(c, g):
+        """Two leaning cylinders: their common part is a smoothly curved plan with flared sides."""
+        off = RP/c_-BM-g
+        return [S("cylinder", n, [X0, .28, -s_*off], [2*RP, 16, 2*RP], c, rotate=[s_*PHI, 0, 0], mode="intersect") for n, s_ in (("side_port", 1), ("side_starboard", -1))]
     def rake(n, x, y, ang, c, d):       # plane through (x, y) leaning ang from vertical; d = +1 bow, -1 stern
         a = math.radians(ang)
-        return box(n, [x+d*math.cos(a), y-math.sin(a), 0], [2, 7, 4], c, mode="sub", rotate=[0, 0, -d*ang])
-    def solid(c, grow=0, top=1.3):
-        return [box("block", [0, top/2, 0], [6.6, top, 2.4], c), sides(grow, c), rake("stem_rake", 2.55, .12, 48, c, 1), rake("stern_rake", -2.92, .12, 24, c, -1)]
+        return box(n, [x+d*math.cos(a), y-math.sin(a), 0], [2, 9, 4], c, mode="sub", rotate=[0, 0, -d*ang])
+    def solid(c, g=0, cut=0):
+        return [box("block", [-.1, .9, 0], [7.6, 1.8, 2.6], c), *sides(c, g), rake("stem_rake", 2.45-cut, .12, 48, c, 1), rake("stern_rake", -2.90+cut, .12, 20, c, -1)]
+    def sheer_cut(c, dy=0): return cyl("sheer", [SX, H+SR+dy, 0], SR, 4, c, axis="z", mode="sub")
+    def cavity(c, g):   # the inside stops short of stem and stern, which stay solid
+        return [box("block", [-.17, .9, 0], [5.45, 1.8, 2.6], c), *sides(c, g)]
+    def strake(n, c, grow, depth, inset, dy=0):
+        return grp(n, solid(c, grow)+[cyl("band", [SX, H+SR, 0], SR+depth, 4, c, axis="z", mode="intersect"), sheer_cut(c, dy),
+                                      grp("inner", cavity(c, -inset), mode="sub")], at=[0, Y0, 0])
 
     hull = grp("Hull", [
         grp("shell", solid(OAK)+[sheer_cut(OAK),
-                                 cyl("lap_low", [SX, H+SR, 0], SR+.40, 3, OAK2, axis="z", mode="seam", blend=.022),
-                                 cyl("lap_high", [SX, H+SR, 0], SR+.22, 3, OAK2, axis="z", mode="seam", blend=.022),
-                                 box("butts", [.2, .3, 0], [.012, .9, 2], OAK2, mode="seam", blend=.014, repeat=lin(3, 1, 1, 1.7, 0, 0))]),
-        grp("hollow", [box("block", [0, .80, 0], [6.6, 1.44, 2.4], DECK), sides(-.075, DECK), rake("stem_rake", 2.45, .12, 48, DECK, 1), rake("stern_rake", -2.82, .12, 24, DECK, -1)], mode="sub"),
-        box("floor_planks", [-.2, .08, 0], [4.6, .08, .012], OAK2, mode="seam", blend=.014, repeat=lin(1, 1, 5, 0, 0, .19))], at=[0, Y0, 0])
+                                 cyl("lap_low", [SX, H+SR, 0], SR+.46, 3, BLACK, axis="z", mode="seam", blend=.04),
+                                 box("stain_bow", [3.55, .6, 0], [1.5, 2, 2], BLACK, mode="paint", rotate=[0, 0, -48])]),
+        grp("hollow", cavity(DECK, -.11), at=[0, .12, 0], mode="sub"),
+        box("floor_planks", [-.2, .12, 0], [4.6, .08, .014], BLACK, mode="seam", blend=.016, repeat=lin(1, 1, 5, 0, 0, .19))], at=[0, Y0, 0])
+    strakes = [strake("Upper_strake", OAK2, .045, .27, .09), strake("Gunwale", BLACK, .10, .085, .14, .0)]
 
-    gunwale = grp("Gunwale", solid(DKW, .05)+[cyl("band", [SX, H+SR, 0], SR+.05, 4, DKW, axis="z", mode="intersect"), sheer_cut(DKW, .045),
-        grp("inner", [box("block", [0, .8, 0], [6.6, 2, 2.4], DKW), sides(-.09, DKW), rake("stem_rake", 2.45, .12, 48, DKW, 1), rake("stern_rake", -2.82, .12, 24, DKW, -1)], mode="sub")], at=[0, Y0, 0])
-    def half(x, y):                     # outer half beam of the hull at (x, height y)
-        if x < B1[0]: z = BM
-        elif x < B2[0]: z = BM-(x-B1[0])*math.tan(math.radians(10))
-        else: z = B2[1]-(x-B2[0])*math.tan(math.radians(23))
-        return z+(y-.28)*T
-    # thwarts: beams let through the planking, their ends standing proud
-    beams = [box(f"thwart{i}", [x, Y0+sheer(x)-.11, 0], [.17, .09, 2*half(x, sheer(x)-.11)+.14], OAK2 if i != 1 else DKW, round=.08)
-             for i, x in enumerate((-1.95, -.35, 1.35))]
-    decks = [box("stern_deck", [-2.55, Y0+sheer(-2.55)-.13, 0], [.62, .07, 2*half(-2.55, sheer(-2.55)-.13)-.06], DECK),
-             box("stern_cross", [-3.04, Y0+sheer(-3.0)-.05, 0], [.14, .13, 2*half(-3.0, H)+.16], DKW, round=.1),
-             box("bow_deck", [2.28, Y0+sheer(2.28)-.12, 0], [.55, .06, 2*half(2.3, sheer(2.3)-.12)-.04], DECK)]
-    stem = grp("Stem_post", [box("post", [0, 0, 0], [.13, 1.06, .12], DKW, round=.06), box("head", [0, .55, 0], [.16, .09, .15], DKW, round=.15)],
-               at=[2.55+.40*math.tan(math.radians(48))-.01, Y0+.52, 0], rotate=[0, 0, -48])
-    # sculling oar lying inside: two-piece loom, broad blade, handle peg
+    beams = [box(f"thwart{i}", [x, Y0+sheer(x)-.16, 0], [.20, .11, 2*half(x, sheer(x)-.16)+.24], c, round=.1)
+             for i, (x, c) in enumerate(((-2.2, BLACK), (-.25, OAK2), (1.55, BLACK)))]
+    decks = [box("stern_deck", [-2.55, Y0+sheer(-2.55)-.19, 0], [.62, .08, 2*half(-2.55, sheer(-2.55)-.19)-.08], DECK),
+             box("bow_deck", [2.45, Y0+sheer(2.45)-.17, 0], [.80, .08, 2*half(2.6, sheer(2.6)-.17)-.06], DECK)]
+
+    # copper nail caps along the lap of the upper strake
+    nails = grp("Nail_caps", [ball(f"cap{i}", [x, Y0+sheer(x)-.18, half(x, sheer(x)-.18)+.045], .10, COPPER)
+                              for i, x in enumerate((-2.3, -1.3, -.3, .7, 1.7, 2.6))], mirror="z")
+
+    # raked stem and the tall stern post, both black, with copper bands
+    a = math.radians(48); ytop = sheer(3.4)+.16; L_ = (ytop-.10)/math.cos(a)
+    stem = grp("Stem_post", [box("post", [0, 0, 0], [.17, L_, .13], BLACK, round=.1)], at=[2.45+(ytop-.12-.10)/2*math.tan(a)+.02, Y0+(ytop+.10)/2, 0], rotate=[0, 0, -48])
+    stem_band = grp("Stem_band", [box("band", [0, L_/2-.12, 0], [.20, .08, .16], COPPER), box("head", [0, L_/2, 0], [.21, .07, .17], COPPER, round=.3)], at=stem["at"], rotate=[0, 0, -48])
+    stern = grp("Stern_post", [box("post", [0, .74, 0], [.17, 1.30, .17], BLACK, round=.1), box("head", [0, 1.43, 0], [.23, .10, .23], BLACK, round=.3)], at=[-2.96, Y0, 0], rotate=[0, 0, 7])
+
+    # sculling oar resting on its pivot at the stern quarter, blade trailing outboard
+    pivot = (-2.72, Y0+sheer(-2.72)+.14, .46)
+    grip = (-1.45, Y0+1.30, .06); tip = (-3.08, Y0+sheer(-2.72)-.10, .76)
+    def rod(n, p, q, r, c): return {"name": n, "brush": "cylinder", "from": list(p), "to": list(q), "radius": r, "color": c, "blend": 0, "round": .1}
+    d = [q-p for p, q in zip(pivot, tip)]; ln = math.sqrt(sum(v*v for v in d))
+    yaw = math.degrees(math.atan2(d[2], -d[0])); dip = math.degrees(math.asin(-d[1]/ln))
     oar = grp("Sculling_oar", [
-        cyl("loom", [.55, 0, 0], .045, 2.3, DECK, axis="x", round=.1),
-        box("blade", [-1.20, 0, 0], [1.35, .05, .17], PALE, round=.3),
-        box("blade_rib", [-1.05, .028, 0], [1.1, .025, .04], AGW),
-        box("scarf", [-.56, 0, 0], [.30, .11, .11], DKW, round=.2),
-        cyl("lashing", [-.56, 0, 0], .075, .05, STRAW, axis="x", repeat=lin(3, 1, 1, .075, 0, 0)),
-        cyl("handle", [1.58, .07, 0], .03, .20, DKW, round=.3),
-        cyl("end_knob", [1.70, 0, 0], .055, .09, DKW, axis="x", round=.3)], at=[-.1, Y0+.50, .08], rotate=[0, -8, 1.5])
+        rod("loom", grip, pivot, .048, DECK), rod("shaft", pivot, tip, .055, DECK),
+        box("blade", [tip[0]-.28*(-d[0]/ln), tip[1]-.28*(-d[1]/ln), tip[2]+.28*d[2]/ln], [.90, .05, .19], PALE, round=.3, rotate=[0, yaw, dip]),
+        rod("handle", (grip[0], grip[1]-.14, grip[2]), (grip[0], grip[1]+.13, grip[2]), .032, BLACK),
+        rod("lashing", grip, (grip[0]+.08, Y0+.16, grip[2]+.12), .022, STRAW),
+        ball("lashing_wrap", [grip[0], grip[1], grip[2]], .13, STRAW),
+        box("pivot_block", [pivot[0], pivot[1]-.12, pivot[2]], [.22, .14, .20], BLACK, round=.2)])
 
-    # trestles: one, repeated
-    zz = half(.0, 0)-.07
-    trestles = [grp("Trestle", [box("bolster", [0, Y0-.07, 0], [.24, .14, 2*zz+.5], AGW, round=.06),
-                    box("chock", [0, Y0+.03, zz+.11], [.20, .12, .16], DKW, rotate=[PHI, 0, 0], mirror="z"),
-                    box("leg", [.13, (Y0-.12)/2, zz+.04], [.11, Y0-.08, .11], OAK2, rotate=[-9, 0, 9], mirror="xz"),
-                    box("stretcher", [0, .17, 0], [.07, .08, 2*zz+.16], DKW)], at=[-.15, 0, 0], repeat=lin(2, 1, 1, 3.2))]
+    FL = Y0+.16
+    # fish net, folded, with its floats
+    net = grp("Net", [box("fold_low", [0, .06, 0], [.66, .12, .56], "#5d6655", round=.5), box("fold_top", [.04, .15, -.02], [.54, .10, .46], "#6e7862", round=.5, rotate=[0, 14, 0]),
+                      box("mesh", [0, .15, 0], [.014, .5, .9], BLACK, mode="seam", blend=.022, rotate=[0, 40, 0], repeat=lin(6, 1, 1, .11)),
+                      cyl("float", [0, .17, .24], .05, .09, PALE, axis="x", round=.5, repeat=lin(4, 1, 1, .15))], at=[.62, FL, -.02])
+    basket = grp("Fish_basket", [lathe("body", [0, .19, 0], [[.15, -.19], [.22, -.05], [.23, .06], [.18, .19]], STRAW),
+                                 cyl("mouth", [0, .38, 0], .145, .24, THATCH, mode="sub"),
+                                 box("weave", [0, .19, 0], [.6, .012, .6], THATCH, mode="seam", blend=.02, repeat=lin(1, 5, 1, 0, .07, 0)),
+                                 ring("rim", .355, .40, .20, .15, THATCH)], at=[1.18, FL, .16])
+    coil = grp("Rope_coil", [ring("turns", 0, .06, .22, .15, STRAW, repeat=lin(1, 3, 1, 0, .055, 0), round=.5)], at=[2.02, FL, 0])
+    bailer = grp("Bailer", [box("scoop", [0, .07, 0], [.26, .14, .24], PALE, round=.15), box("hollow", [.05, .11, 0], [.28, .13, .19], OAK2, mode="sub"),
+                            cyl("grip", [-.21, .12, 0], .025, .18, BLACK, axis="x")], at=[.14, FL, .20], rotate=[0, -25, 0])
+    px0, px1, pz = -.8, 2.4, -.36; y0_, y1_ = 1.00, 1.39     # lies on the two forward thwarts
+    pole = grp("Bamboo_pole", [rod("pole", (px0, y0_, pz), (px1, y1_, pz*.3), .035, BAMBOO)]
+               + [ball(f"node{i}", [px0+(px1-px0)*t, y0_+(y1_-y0_)*t, pz*(1-.7*t)], .095, BAMBOO) for i, t in enumerate((.3, .72))])
 
-    # copper nail caps along the upper strake, one row per facet
-    def nails(n, px, z, yaw, x0, x1, m):
-        x = (x0+x1)/2; dy = .45+(sheer(x)-H)*.8-.28; c = math.cos(math.radians(yaw))
-        return grp(n, [ball("nail", [(x-px)/c, dy, dy*T], .065, COPPER, repeat=lin(m, 1, 1, (x1-x0)/(m-1)/c))], at=[px, Y0+.28, z], rotate=[0, yaw, 0], mirror="z")
-    caps = [nails("Nails_stern", 0, BM, 0, -2.5, -1.45, 4), nails("Nails_mid", 0, BM, 0, -1.05, .35, 5),
-            nails("Nails_bow_a", *B1, .75, 1.45, 3), nails("Nails_bow_b", *B2, 1.95, 2.3, 2)]
-    bands = [grp("Stem_band", [box("band", [0, .40, 0], [.15, .07, .14], COPPER), box("band2", [0, .60, 0], [.18, .05, .17], COPPER)], at=stem["at"], rotate=[0, 0, -48]),
-             box("oar_pin", [-2.55, Y0+sheer(-2.55)+.03, .30], [.07, .16, .07], IRON, round=.2)]
-    about = ("Wasen river boat, bow +X, on two trestles. Mass: one block. Cut: faceted plan and flared sides (planes mirrored in z), raked stem and stern, curved sheer, hollow. "
-             "Joints: plank laps as two curved seams, butts and floor boards as seams. Added: gunwale, stem post, through thwarts, end decks, sculling oar, copper nail caps.")
-    return about, [L("Wood", [hull, gunwale, *beams, *decks, stem, oar, *trestles], .75), L("Metal", caps+bands, .4, .9)]
+    # woven mat canopy on bamboo hoops over the stern half
+    CY_, CR = Y0+.55, .84
+    base = Y0+sheer(-1.3)-.02
+    def arch_(n, ro, ri, ln, c, extra=()):
+        return grp(n, [cyl("o", [0, CY_, 0], ro, ln, c, axis="x"), cyl("i", [0, CY_, 0], ri, ln+.4, c, axis="x", mode="sub"),
+                       box("above", [0, base+1, 0], [ln+.4, 2, 3], c, mode="intersect"), *extra], at=[-1.30, 0, 0])
+    canopy = [arch_("Mat", CR+.035, CR-.015, 1.30, "#b59a5a",
+                    [box("weave", [0, CY_+.6, 0], [.016, 1.4, 2], THATCH, mode="seam", blend=.022, repeat=lin(8, 1, 1, .15))]),
+              arch_("Hoops", CR+.075, CR-.06, 1.42, BAMBOO, [box("pick", [0, base+1, 0], [.07, 3, 3], BAMBOO, mode="intersect", repeat=lin(3, 1, 1, .66))])]
+
+    # heavy cradle: two log skids, two block saddles with wedges
+    zz = half(0, 0)
+    cradle = [cyl("skid", [-.15, .11, zz+.12], .11, 4.4, OAK2, axis="x", round=.2, mirror="z"),
+              grp("Saddle", [box("sleeper", [0, .22, 0], [.34, .16, 2*zz+.56], OAK2, round=.1),
+                             box("bolster", [0, Y0-.055, 0], [.30, .15, 2*zz+.36], AGW, round=.08),
+                             box("wedge", [0, Y0+.07, zz+.05], [.24, .24, .22], DKW, rotate=[PHI+20, 0, 0], mirror="z", round=.08)],
+                  at=[-.15, 0, 0], repeat=lin(2, 1, 1, 3.2))]
+    about = ("Wasen river boat, bow +X, on a log cradle. Mass: one block. Cut: two leaning cylinders give the curved plan and flared sides; raked stem and stern, curved sheer, thick-walled hollow. "
+             "Build: a proud upper strake and gunwale step out over the lower planking, lap and butt seams, copper nail caps, black-stained ends. "
+             "Added: stem and stern posts, sculling oar lashed on its pivot, thwarts, decks, net with floats, fish basket, rope coil, bailer, bamboo pole, mat canopy on hoops.")
+    return about, [L("Wood", [hull, *strakes, *beams, *decks, stem, stern, oar, pole, bailer, *cradle], .75), L("Straw", canopy+[basket, coil], .9),
+                   L("Cloth", [net], .95), L("Metal", [nails, stem_band], .4, .9)]
 
 
 DIRS = {"kiln_noborigama": "japanese/architecture/village/kiln_noborigama", "cart_gissha": "japanese/props/vehicles/cart_gissha",

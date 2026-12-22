@@ -43,10 +43,9 @@ def ledge(n, yaw, y, d, c): # takes the upper part off one side, leaving a shelf
 def chip(n, yaw, y, d, size, c):
     a = math.radians(yaw)
     return box(n, [round(d*math.sin(a), 3), y, round(d*math.cos(a), 3)], [size]*3, c, mode="sub", rotate=[38, yaw, 41])
-def moss(n, at, r, top=(0, 0), h=.14):
-    """Paints an irregular moss patch on the upward face at `at`."""
-    return grp(n, [S("polygon", "a", [0, 0, 0], [2*r, h, 1.5*r], MOSS, points=7, mode="paint"), S("polygon", "b", [r*.7, 0, r*.3], [1.2*r, h, 1.3*r], MOSS, points=5, mode="paint")],
-               at=at, rotate=[top[0], 0, top[1]], mode="paint")
+def moss(n, at, r, top=(0, 0), h=.06):
+    """A thin moss patch lying on the upward face at `at`, standing half proud (its own Ground layer)."""
+    return S("polygon", n, at, [2*r, h, 1.6*r], MOSS, points=7, round=.2, rotate=[top[0], 0, top[1]])
 def boulder(n, at, size, turn, c):
     w, h, d = size
     return grp(n, [box("core", [0, h*.4, 0], [w, h, d], c, round=.35),
@@ -59,10 +58,10 @@ def rope_loop(n, at, R, r, c):
 
 def rocks_meoto_iwa():
     bx, sx = -1.1, 1.55
-    base = [(8, .92, 10), (70, 1.02, 17), (126, .86, 6), (185, .9, 14), (250, 1.12, 24), (318, .96, 8)]
-    peak = [(30, .72, 9), (98, .66, 5), (152, .76, 15), (214, .68, 7), (280, .8, 13), (340, .7, 4)]
-    step = [(-5, .62, 6), (65, .66, 3), (150, .7, 10), (232, .72, 16), (300, .6, 8)]
-    sm = [(-15, .68, 16), (48, .72, 24), (112, .62, 10), (175, .66, 20), (236, .7, 12), (305, .74, 30)]
+    base = [(8, .92, 10), (70, 1.02, 17), (126, .86, 6), (185, .9, 14), (268, 1.05, 22)]
+    peak = [(30, .72, 9), (98, .66, 5), (152, .76, 15), (230, .7, 7), (312, .76, 12)]
+    step = [(-5, .62, 6), (65, .66, 3), (160, .7, 12), (270, .66, 10)]
+    sm = [(-15, .68, 16), (48, .72, 24), (112, .62, 10), (175, .66, 20), (260, .72, 22)]
     lean, y1, y2 = 8, 2.25, 1.1
     R1 = sum(reach_y(peak, a, y1, 2.4) for a in range(0, 360, 30))/12+.04
     R2 = sum(reach_y(sm, a, y2, .85) for a in range(0, 360, 30))/12+.04
@@ -71,21 +70,23 @@ def rocks_meoto_iwa():
     big = grp("Great_rock", [
         grp("Body", [facet("foot", -.1, 2.0, base, ST2, top=(-9, 17), at=[bx, 0, 0]),
                      facet("peak", .8, 4.0, peak, ST2, top=(14, -31), at=[bx, 0, 0], rotate=[0, 0, 0]) ]),
-        facet("ledge", -.1, 1.05, step, ST, at=[bx-.62, 0, .66]),
-        grp("Cuts", [ledge("shelf", 100, 1.45, .72, ST2), chip("chip0", 40, 1.95, 1.0, .42, ST2), chip("chip1", -60, .85, 1.12, .5, ST2), chip("chip2", 110, 2.9, .72, .3, ST2),
-                     crack("crack0", 8, 1.15, .93, 10, -28, 1.9, DKST), crack("crack1", 30, 2.95, .66, 9, 34, 1.3, DKST), crack("crack2", 70, .8, 1.04, 17, 58, 1.1, DKST)], at=[bx, 0, 0], mode="sub"),
+        facet("ledge", -.1, 1.05, step, ST, at=[bx-.35, 0, 1.12]),
+        grp("Cuts", [ledge("shelf", 100, 1.45, .72, ST2), chip("chip0", 40, 1.95, 1.0, .42, ST2), chip("chip1", -60, .85, 1.1, .5, ST2),
+                     crack("crack0", 8, 1.15, .93, 10, -28, 1.9, DKST), crack("crack2", 70, .8, 1.04, 17, 58, 1.1, DKST)], at=[bx, 0, 0], mode="sub"),
         seat("seat", cx, y1, R1, ST2),
-        moss("moss0", [bx+.25, 1.95, .05], .5, (-9, 17)), moss("moss1", [bx-.95, 1.05, .75], .3)])
+])
     # lean the peak about its own foot
     pk = big["children"][0]["children"][1]; pk["at"] = [0, 0, 0]
     big["children"][0]["children"][1] = grp("Leaning", [pk], at=[bx, 0, 0], rotate=[0, 0, lean])
     small = grp("Small_rock", [facet("foot", -.1, 1.65, sm, ST, top=(-10, -16)), facet("hump", .2, 1.95, [(w+31, d*.72, t+14) for w, d, t in sm], ST, top=(12, 8), at=[.14, 0, -.06]),
-                               grp("Cuts", [ledge("shelf", 20, .62, .62, ST), chip("chip", 75, 1.5, .66, .3, ST), crack("crack", -15, .85, .66, 16, 22, 1.3, ST2)], mode="sub"),
-                               seat("seat", 0, y2, R2, ST), moss("moss", [.14, 1.93, -.06], .28, (12, 8))], at=[sx, 0, 0])
-    low = lambda n, at, r, h, turn, c: facet(n, -.1, h, [(turn+i*90+(i % 2)*23, r*(1-.18*(i % 3)), 18+12*(i % 2)) for i in range(4)], c, top=(14 if turn % 2 else -12, 17), at=at)
-    lows = [low("low_front", [.2, 0, .5], .6, .42, 25, DKST), low("low_left", [-2.15, 0, -.05], .55, .7, 7, DKST), low("low_right", [2.25, 0, .35], .4, .32, 50, DKST),
+                               grp("Cuts", [ledge("shelf", 20, .62, .62, ST), crack("crack", -15, .85, .66, 16, 22, 1.3, ST2)], mode="sub"),
+                               seat("seat", 0, y2, R2, ST)], at=[sx, 0, 0])
+    low = lambda n, at, r, h, turn, c: facet(n, -.1, h, [(turn+i*90+(i % 2)*23, r*(1-.18*(i % 3)), 18+12*(i % 2)) for i in range(3 if turn > 49 else 4)], c, top=(14 if turn % 2 else -12, 17), at=at)
+    lows = [low("low_front", [.2, 0, .45], .6, .42, 25, DKST), low("low_left", [-1.9, 0, -.1], .55, .7, 7, DKST), 
             low("low_back", [.3, 0, -.45], .72, .6, 63, ST2)]
     stone = [big, small, *lows, under()]
+    green = [moss("moss0", [bx+.5, 1.93, .2], .36, (-9, 17)), moss("moss1", [bx+.2, 1.05, 1.45], .2), moss("moss2", [-2.2, .68, -.12], .24, (-12, 17)),
+             moss("moss3", [.2, .42, .5], .3, (14, 17))]
 
     r = .17
     p = (cx+R1+.02, y1, .1); q = (sx-R2-.02, y2, .1)
@@ -93,29 +94,28 @@ def rocks_meoto_iwa():
     sag = .42; R = half*half/(2*sag)+sag/2; ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     straw = [rope_loop("Loop_great", [cx, y1, 0], R1, .15, STRAW), rope_loop("Loop_small", [sx, y2, 0], R2, .13, STRAW),
              rope("Shimenawa", half, sag, r, STRAW, at=mid, rotate=[0, 0, ang])]
-    for i, u in enumerate((-.62, -.31, 0, .31, .62)):
-        lx = u*half; ly = (R-sag)-math.sqrt(R*R-lx*lx); at = [round(mid[0]+lx*ca-ly*sa, 3), round(mid[1]+lx*sa+ly*ca-.02, 3), .1+(.08 if i % 2 else 0)]
+    for i, u in enumerate((-.46, -.23, 0, .23, .46)):
+        lx = u*half; ly = (R-sag)-math.sqrt(R*R-lx*lx); at = [round(mid[0]+lx*ca-ly*sa, 3), round(mid[1]+lx*sa+ly*ca-.02, 3), .2+(.06 if i % 2 else 0)]
         if i % 2:   # paper streamer: three stepped leaves
-            straw.append(grp(f"Shide{i}", [box("leaf0", [0, -.22, .06], [.13, .2, .035], PLASTER), box("leaf1", [.07, -.38, .06], [.13, .18, .035], PLASTER),
-                                          box("leaf2", [.0, -.53, .06], [.13, .18, .035], PLASTER)], at=at))
+            straw.append(grp(f"Shide{i}", [box("leaf0", [0, -.22, .06], [.13, .2, .035], PLASTER), box("leaf1", [.07, -.38, .06], [.13, .18, .035], PLASTER)], at=at))
         else:
             straw.append(grp(f"Tassel{i}", [lathe("straw", [0, -.45, 0], [[.14, -.3], [.11, 0], [.055, .2], [.065, .36]], STRAW2),
                                             box("strands", [0, -.64, 0], [.022, .3, .4], STRAW, mode="sub", repeat=rad(6, .11)),
                                             cyl("tie", [0, -.24, 0], .09, .06, STRAW, round=.3)], at=at))
-    tx, tz, ty = bx-.62, .66, 1.04
+    tx, tz, ty = bx-.35, 1.18, 1.04
     torii = [grp("Torii", [box("plinth", [0, .05, 0], [1.0, .14, .36], DKW, round=.05), cyl("post", [.34, .56, 0], .068, .93, VERM, mirror="x"),
                            box("nuki", [0, .78, 0], [.98, .09, .075], VERM), box("strut", [0, .9, 0], [.09, .18, .06], VERM),
                            box("kasagi", [0, 1.04, 0], [1.18, .1, .135], VERM), box("cap", [0, 1.12, 0], [1.28, .07, .18], DKW)], at=[tx, ty, tz])]
     about = ("Wedded rocks. Mass: tall rock of a broad foot, a leaning peak and a low front ledge; small rock of two humped masses, each side a tilted plane. "
              "Cut: V cracks, shelves, broken corners, a seat for each rope. Moss painted on the flats. Rope: twisted lobes round each rock and a deep-sagging twist "
              "with three straw tassels and two paper streamers. Torii on the ledge.")
-    return about, [L("Stone", stone, .9), L("Straw", straw, .9), L("Wood", torii, .7)]
+    return about, [L("Stone", stone, .9), L("Ground", green, .95), L("Straw", straw, .9), L("Wood", torii, .7)]
 
 
 def shrine_islet():
-    lo = [(0, 1.85, 9), (55, 2.0, 17), (118, 1.72, 6), (178, 1.92, 13), (240, 2.02, 22), (305, 1.76, 8)]
-    mid = [(28, 1.66, 7), (92, 1.52, 12), (148, 1.7, 4), (212, 1.46, 15), (268, 1.72, 6), (332, 1.55, 9)]
-    top = [(-8, 1.56, 5), (44, 1.33, 3), (92, 1.5, 7), (150, 1.28, 2), (196, 1.6, 6), (250, 1.42, 4), (312, 1.66, 9)]
+    lo = [(0, 1.85, 9), (55, 2.0, 17), (118, 1.72, 6), (178, 1.92, 13), (272, 1.9, 16)]
+    mid = [(28, 1.66, 7), (92, 1.52, 12), (148, 1.7, 4), (212, 1.46, 15), (295, 1.62, 8)]
+    top = [(-8, 1.78, 5), (44, 1.18, 3), (92, 1.58, 7), (150, 1.3, 2), (196, 1.74, 6), (250, 1.22, 4), (312, 1.72, 9)]
     H = 3.0
     masses = [(lo, -.1, 1.15), (mid, .7, 2.25), (top, 1.9, H)]
     surf = lambda a, y: max(reach_y(f, a, y, (y0+y1)/2) for f, y0, y1 in masses if y0-.05 <= y <= y1+.05)
@@ -133,16 +133,16 @@ def shrine_islet():
         if prev: rail.append(cap(f"cord{i}", [prev[0], prev[1]-.07, prev[2]], [head[0], head[1]-.07, head[2]], .024, STRAW2))
         prev = head
     rock = grp("Islet", [grp("Masses", [facet("base", -.1, 1.15, lo, ST2, top=(-6, 9)), facet("middle", .7, 2.25, mid, ST, top=(8, -7)), facet("cap", 1.9, H, top, ST2)]),
-                         *cuts, crack("crack0", 0, .9, 1.83, 9, 24, 1.7, DKST, .15), crack("crack1", 92, 2.2, 1.5, 7, -33, 1.4, DKST, .13),
-                         chip("chip0", 27, 2.95, 1.6, .4, ST2), chip("chip1", -35, 1.1, 2.05, .55, ST2)])
+                         *cuts, crack("crack0", 0, .9, 1.83, 9, 24, 1.7, DKST, .15), 
+                         chip("chip1", -35, 1.1, 2.05, .55, ST2)])
     big = [boulder("rock0", pol(165, 2.0, -.05), [1.3, 1.25, 1.1], 20, ST2), boulder("rock1", pol(218, 2.1, -.05), [1.0, .75, 1.2], 75, DKST),
-           boulder("rock2", pol(262, 2.0, -.05), [1.4, 1.45, 1.2], 140, ST), boulder("rock3", pol(52, 2.5, -.05), [.8, .5, .7], 33, DKST)]
+           boulder("rock2", pol(262, 2.0, -.05), [1.4, 1.45, 1.2], 140, ST)]
     foot = a0-15; fr = RM[0]+.02; tat = pol(foot, fr, 0)
     stone = [rock, *steps, *big, box("landing", pol(foot, fr, .07), [.72, .16, 1.55], ST, round=.15, rotate=[0, foot, 0]),
              box("shrine_base", [.2, H+.09, -.2], [1.5, .22, 1.25], STL, round=.04), under()]
     turf = [facet("Turf", H-.09, H+.05, top, MOSS, grow=.07),
-            *[ball(f"hang{i}", pol(a, reach_y(top, a, H, 2.45)+.02, H-.08), [.6, .3, .26], MOSS, rotate=[0, a, 0]) for i, a in enumerate((-30, 20, 100, 205, 292))],
-            facet("Ledge_turf", 1.08, 1.2, [(w, d*.96, t) for w, d, t in lo], MOSS, top=(-6, 9))]
+            *[ball(f"hang{i}", pol(a, reach_y(top, a, H, 2.45)+.02, H-.08), [.6, .3, .26], MOSS, rotate=[0, a, 0]) for i, a in enumerate((-20, 105, 292))],
+            moss("ledge_moss0", [-.57, 1.13, 1.55], .26, (-6, 9)), moss("ledge_moss1", [1.58, 1.13, -.42], .28, (-6, 9))]
     pad = lambda nm, at, r: lathe(nm, at, [[0, -.09], [r*.8, -.08], [r, -.02], [r*.62, .1], [0, .17]], MOSS)
     P = [(-.95, H-.05, .3), (-1.12, H+.45, .34), (-1.4, H+.8, .3), (-1.35, H+1.22, .22)]
     pine = [grp("Trunk", [cap(f"trunk{i}", a, b, .12-.028*i, DKW) for i, (a, b) in enumerate(zip(P, P[1:]))] +
@@ -170,7 +170,7 @@ def shrine_islet():
     wood.append(grp("Torii", [cyl("post", [0, .72, .58], .08, 1.44, VERM, mirror="z"), box("nuki", [0, 1.05, 0], [.09, .12, 1.55], VERM),
                               box("strut", [0, 1.21, 0], [.07, .22, .11], VERM), box("kasagi", [0, 1.37, 0], [.16, .13, 1.78], VERM), box("cap", [0, 1.47, 0], [.22, .09, 1.9], DKW)],
                     at=[tat[0], .12, tat[2]], rotate=[0, foot, 0]))
-    tile = [gable_roof("Roof", 1.55, .72, .5, TILE, TILE2, at=(.2, wy+.02, -.24), pitch=.17, roll=.035, course=.2, ridge=.09, t=.055, sag=.05)]
+    tile = [gable_roof("Roof", 1.55, .72, .5, TILE, TILE2, at=(.2, wy+.02, -.24), pitch=.17, roll=.035, course=.2, ridge=.09, t=.055, sag=.05, discs=False)]
     about = ("Rock islet shrine. Mass: three faceted masses with an irregular flat top, boulders banked at the foot. Cut: a walk let into the rock so it rises inside "
              "the stair, two V cracks, broken corners. Stair: 15 thin slabs with a rope rail. Top: turf hanging over the edge, a leaning pine, a small hall; torii at the landing.")
     return about, [L("Stone", stone, .9), L("Ground", turf+pine[1:], .95), L("Wood", wood+[pine[0]], .7), L("Tile", tile, .6)]
@@ -189,9 +189,9 @@ def stairs_ishidan():
         dep = run+[.16, .26, .1, .2][i % 4]; skew = [2.5, -3, 1, -1.5, 3.5][i % 5]
         stone.append(box(f"Tread{i}", [x, y/2, z], [W+[.04, -.03, .08][i % 3], y, dep], [ST, STL, ST][i % 3], round=.07, rotate=[0, a+skew, 0]))
         stone.append(box(f"joint{i}", [polar(a, [-.38, .22, -.05, .4][i % 4])[0], y, polar(a, [-.38, .22, -.05, .4][i % 4])[1]], [.028, .14, .9], DKST, mode="sub", rotate=[0, a+skew+6, 0]))
-        cx, cz = polar(a-1.6, (W/2-.22)*(1 if i % 2 else -1))
-        mossy.append(moss(f"moss{i}", [cx, y, cz], .2+.05*(i % 3), h=.07))
-    stone += mossy
+        if i % 2 == 0:
+            cx, cz = polar(a-1.6, (W/2-.25)*(1 if i % 4 else -1))
+            mossy.append(moss(f"moss{i}", [cx, y, cz], .2+.04*(i % 3), h=.04))
     def cheek(nm, a, side, top, w, ln, c, k):
         x, z = polar(a, side*(W/2+w/2-.14))
         return grp(nm, [box("block", [0, top/2, 0], [w, top, ln], c, round=.42),
@@ -204,12 +204,12 @@ def stairs_ishidan():
         # soft bank: overlapping humps, turf painted over their tops
         humps, paint = [], []
         for i, f in enumerate((.1, .34, .58, .8, .97)):
-            h = rise*(N*f+1)*[.95, 1.1, .92, 1.06, .98][(i+(side < 0)) % 5]; x, z = polar(turn*f, side*(W/2+.6+.08*(i % 2)))
+            h = rise*(N*f+1)*.85*[.95, 1.1, .92, 1.06, .98][(i+(side < 0)) % 5]; x, z = polar(turn*f, side*(W/2+.6+.08*(i % 2)))
             humps.append(ball(f"hump{i}", [x, 0, z], [1.15+.2*(i % 2), 2*h, 1.45], EARTH, blend=.22))
-            paint.append(ball(f"turf{i}", [x+side*.06, h, z], [1.25, h*1.15, 1.35], MOSS, mode="paint"))
-        earth.append(grp(f"{nm}_bank", humps+paint))
+            paint.append(ball(f"turf{i}", [x, h*.86, z], [1.0+.1*(i % 2), h*.36, 1.15], MOSS, blend=.15))
+        earth += [grp(f"{nm}_bank", humps), grp(f"{nm}_turf", paint)]
         for i, f in enumerate((.3, .72) if side > 0 else (.14, .55, .88)):
-            h = rise*(N*f+1)*.8; x, z = polar(turn*f, side*(W/2+.78))
+            h = rise*(N*f+1)*.75; x, z = polar(turn*f, side*(W/2+.78))
             earth.append(grp(f"{nm}_grass{i}", [box("blade", [0, .15, 0], [.07, .42, .03], MOSS if i % 2 else "#86a352", cone=.8, rotate=[24, 0, 0], round=.3)], at=[x, h, z], repeat=rad(9, .09)))
     for side, nm in ((1, "Lantern_outer"), (-1, "Lantern_inner")):
         x, z = polar(-3, side*(W/2+.2))
@@ -222,6 +222,7 @@ def stairs_ishidan():
                                      box("beds", [0, .98, -.3], [W+1, .035, .16], DKST, mode="sub", repeat=lin(1, 3, 1, 0, .5, 0)),
                                      box("heads_a", [0, .73, -.3], [.035, .5, .16], DKST, mode="sub", repeat=lin(3, 2, 1, .72, 1.0, 0)),
                                      box("heads_b", [.34, 1.23, -.3], [.035, .5, .16], DKST, mode="sub", repeat=lin(3, 2, 1, .66, 1.0, 0))], at=[x, 0, z], rotate=[0, turn, 0]))
+    earth += mossy
     stone.append(under()); earth.append(under())
     about = ("Hill stair curving 45 degrees. Mass: 9 worn treads of differing depth and skew, each with one joint and moss in an inner corner. Cheeks: six rounded "
              "boulders a side, each its own size, bedded in soft turfed banks with grass clumps. Foot: two stone lanterns. Back: coursed stone facing.")

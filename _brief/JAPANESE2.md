@@ -39,3 +39,4 @@ Writing on signs, lanterns and stones: abstract brush strokes in vertical column
 Stone joints and board lines must show on all faces, the back too: seam cutters longer than the body, blend .02 to .04 on buildings.
 
 **Redo of an old type:** a module (wall, roof, floor, bracket) keeps the size and mounting faces its type.json names, so it still tiles with its neighbours. The new design must be plainly better than the old thumb.
+- `slope()` on a small roof can leave the far side of its arc floating above the roof: clip it in y. Never write `mirror=None` (it becomes `"mirror": null` and the build fails); leave the key out.
