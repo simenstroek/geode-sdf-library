@@ -53,3 +53,56 @@ def ashlar(n, w, ys, counts, z, c, j=.035, d=.05):
 def plinth(n, w, h, d, c, ch=.12, y=0):
     """Slab with its top edges bevelled front and back."""
     return grp(n, [box("block", [0, y+h/2, 0], [w, h, d], c), box("bevel", [0, y+h, d/2], [w+.2, ch, ch], c, mode="sub", rotate=[45, 0, 0], mirror="z")])
+
+
+# ---- Japanese roofs, rope ----
+def _arc(D, H, sag):
+    """Circle through ridge (z 0, y H) and eave (z D, y 0), sagging: (centre z, centre y, R)."""
+    c = math.hypot(D, H); R = c*c/(8*sag)+sag/2
+    return D/2+H/c*(R-sag), H/2+D/c*(R-sag), R
+def slope(n, W, D, H, c, c2=None, sag=None, t=.07, pitch=.24, roll=.05, course=.30, tiles=True, clip=None, mirror="z", discs=True, **k):
+    """One curved roof slope facing +z (mirrored to -z): ridge along x at height H above `at`, eave D out at y 0.
+    A shell between two cylinders, tile rolls = one ring repeated along x, course joints = one cut repeated round the arc.
+    tiles=False: a plain shell (thatch, shingle, bark; give it t=.2 to .4). clip: extra intersect shapes. `at` is the eave level."""
+    sag = sag or .06*math.hypot(D, H); zc, yc, R = _arc(D, H, sag); c2 = c2 or c; far = D+1
+    nx = max(1, round(W/pitch)); p = W/nx; m = max(3, round(2*math.pi*R/course))
+    ringx = lambda nm, ro, ri, w, col, **q: grp(nm, [cyl("o", [0, yc, zc], ro, w, col, axis="x"), cyl("i", [0, yc, zc], ri, w+1, col, axis="x", mode="sub", **q)])
+    kids = [ringx("shell", R+t, R, W, c)]
+    if tiles:
+        rolls = ringx("roll", R+.01, R-roll, p*.42, c2, blend=roll*.6, chamfer=True); rolls["repeat"] = lin(nx, 1, 1, p, 0, 0); kids += [rolls]
+        kids += [box("courses", [0, yc, zc], [W+1, .018, .05], c2, mode="sub", repeat=rad(m, R, "x")), box("roll_joints", [0, yc, zc], [W+1, .018, .018], c2, mode="sub", repeat=rad(m, R-roll, "x"))]
+    kids += [box("extent", [0, H/2, D/2], [W+.2, H+4, D], c, mode="intersect"), *(clip or [])]
+    if tiles and discs:
+        kids += [grp("eave_discs", [cyl("disc", [0, -.02, D], p*.27, .07, c2, axis="z", round=.1), *[]], repeat=lin(nx, 1, 1, p, 0, 0)), *(clip or [])]
+    return grp(n, kids, mirror=mirror, **k)
+def gable_roof(n, W, D, H, c, c2=None, ridge=.16, **k):
+    """Tiled two-slope roof: W along the ridge (x), D half depth, H rise, eave level at `at`. Ridge of three stacked courses with end tiles."""
+    at = k.pop("at", (0, 0, 0)); c2 = c2 or c
+    return grp(n, [slope("Slopes", W, D, H, c, c2, **k), box("ridge_low", [0, H+ridge*.15, 0], [W, ridge*.9, ridge*1.5], c2, round=.05), box("ridge_mid", [0, H+ridge*.75, 0], [W+.02, ridge*.35, ridge*1.7], c, round=.1),
+                   cyl("ridge_roll", [0, H+ridge*1.1, 0], ridge*.42, W+.06, c2, axis="x", round=.1),
+                   grp("end_tile", [cyl("face", [W/2+.03, H+ridge*.75, 0], ridge*1.15, .10, c2, axis="x", round=.1), cyl("boss", [W/2+.09, H+ridge*.75, 0], ridge*.55, .06, c, axis="x", round=.4)], mirror="x")], at=at)
+def hip_roof(n, A, B, H, c, c2=None, hip=.11, top=0, **k):
+    """Tiled four-slope roof over a rectangle of half sizes A (x) >= B (z), rise H, eave level at `at`. A == B: a pyramid (pagoda tier).
+    top > 0 cuts it flat at that fraction of B (a tier with a storey standing on it). Curved hip ridges with raised ends."""
+    at = k.pop("at", (0, 0, 0)); c2 = c2 or c; e = A-B; S_ = 4*A; q = S_/math.sqrt(2); sag = k.pop("sag", None) or .07*math.hypot(B, H)
+    wz = box("hip_clip", [0, 0, q-e], [S_, 40, S_], c, mode="intersect", rotate=[0, 45, 0]); wx = box("hip_clip", [0, 0, q], [S_, 40, S_], c, mode="intersect", rotate=[0, 45, 0])
+    zc, yc, R = _arc(B, H, sag); r2 = math.sqrt(2)
+    bar = lambda nm, up, w, col: grp(nm, [S("cylinder", "o", [0, yc, zc*r2], [2*(R+.02), w, 2*(R+.02)*r2], col, axis="x"), S("cylinder", "i", [0, yc, zc*r2], [2*(R-up), w+1, 2*(R-up)*r2], col, axis="x", mode="sub"),
+                                          box("extent", [0, H/2, B*r2/2+.03], [1, H+4, B*r2+.06], col, mode="intersect")])
+    hips = grp("Hips", [grp("hip", [bar("bar", hip, hip*1.1, c2), cyl("end", [0, hip*.9, B*r2+.02], hip*.85, .09, c2, axis="z", round=.1)], at=[e, 0, 0], rotate=[0, 45, 0])], mirror="xz")
+    kids = [slope("Front_back", 2*A, B, H, c, c2, sag=sag, clip=[wz], **k), grp("Sides", [slope("side", 2*B, B, H, c, c2, sag=sag, clip=[wx], mirror=None, **k)], at=[0, 0, 0]), hips]
+    kids[0] = grp("FB", [kids[0]]); side = kids[1]["children"][0]; side.pop("mirror", None)
+    kids[1] = grp("Sides", [grp("turned", [side], at=[e, 0, 0], rotate=[0, 90, 0])], mirror="x")
+    if top: kids += [box("flat_top", [0, H*(1-top)-10, 0], [40, 20, 40], c, mode="intersect")]
+    elif e > .05: kids += [box("ridge_low", [0, H+hip*.3, 0], [2*e+.2, hip*1.6, hip*2], c2, round=.05), cyl("ridge_roll", [0, H+hip*1.2, 0], hip*.6, 2*e+.3, c2, axis="x", round=.1),
+                          grp("end_tile", [cyl("face", [e+.14, H+hip*.8, 0], hip*1.4, .10, c2, axis="x", round=.1), cyl("boss", [e+.2, H+hip*.8, 0], hip*.7, .06, c, axis="x", round=.4)], mirror="x")]
+    return grp(n, kids, at=at)
+def rope(n, half, sag, r, c, tassels=0, **k):
+    """Shimenawa: a sagging twisted straw rope from (-half, 0) to (half, 0): one tilted lobe repeated round a circle, clipped. Optional straw tassels."""
+    R = half*half/(2*sag)+sag/2; m = round(2*math.pi*R/(r*.95)); yc = R-sag
+    kids = [grp("Twist", [grp("strands", [ball("lobe", [0, 0, 0], [r*1.5, r*2.7, r*2.1], c, rotate=[0, 0, 38])], at=[0, yc, 0], repeat=rad(m, R, "z")),
+                          box("clip", [0, -R, 0], [2*half, 2*R, 6*r], c, mode="intersect")])]
+    for i in range(tassels):
+        x = half*(-1+2*(i+1)/(tassels+1)); y = yc-math.sqrt(R*R-x*x)
+        kids += [grp(f"tassel{i}", [lathe("straw", [0, -r*3.4, 0], [[r*1.15, -r*2.4], [r*.9, 0], [r*.45, r*1.7], [r*.5, r*2.4]], c), box("cuts", [0, -r*4.6, 0], [r*.12, r*2.6, r*.3], c, mode="sub", repeat=rad(8, r*1.05)), cyl("tie", [0, -r*1.9, 0], r*.7, r*.35, c, round=.4)], at=[x, y, 0])]
+    return grp(n, kids, **k)

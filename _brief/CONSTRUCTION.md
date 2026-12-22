@@ -8,6 +8,7 @@ Put it in the spec's `about` field. Say, for this object:
 - **Cut:** what is *physically recessed, hollow, arched, grooved or notched*, and so a cut (`sub`) from that solid.
 - **Repeats:** what occurs several times in a row or around a circle, and so a `repeat` (once, not N times).
 - **Symmetry:** which plane the object is mirror-symmetric in, and so builds one side and `mirror`s it. If it is not symmetric, say so and build it as it is.
+- **Joints:** where do two plates, boards or stones meet flush? That is a `seam`, not a row of thin `sub` boxes and not separate blocks.
 - **Trim:** what is clipped to a shape (`intersect`), or raised/recessed by a shallow relief (`emboss`/`deboss`).
 - **Added:** what is genuinely a separate part standing on the surface (a handle, a lamp, a knob).
 Each answer may be "none". An object with no recesses needs no cuts; an asymmetric one needs no mirror. Do not add an operation to have used it. Do ask the question for every object, because the usual mistake is stacking many small boxes where one cut or one repeat would do.
@@ -21,6 +22,7 @@ Each answer may be "none". An object with no recesses needs no cuts; an asymmetr
 - A radial repeat's `radius` is each copy's distance from `at`; the copies turn with it.
 - `mirror: "x"` (or "z", "xz"): put the shape on the **positive** side only. Works on groups: one group mirrored makes the other half.
 - `emboss` / `deboss` are shallow reliefs (depth is set by `blend`): subtle, good for plaques and panel lips. For visible grooves and recesses use `sub`; for visible ribs use an added shape.
+- `seam` (Geode 0.43 and later) leaves the body whole and cuts a groove **exactly where the shape's surface crosses it**: panel lines, plank and stone joints, lid and hatch lines, parting lines. `blend` is the groove's depth and about its half width (nothing at blend 0; use 0.5 to 1.5% of the asset's size); `chamfer: true` makes a V. It paints the shape's colour into the groove: a darker tone than the plate reads best. It follows curved and chamfered bodies all the way round, so make the cutter longer than the body, or end it inside the body to stop the line there. A group with `mode: "seam"` draws the outline of its union: two or three boxes give a stepped plate line. See the `panel_seams` recipe.
 - `lathe` turns a profile: use it for anything round (columns, urns, domes) instead of stacked cylinders.
 - **A solid building is not a thin wall.** A through-cutter (window, door) bored into a block goes right through it. Clip the cut group's depth with an `intersect` box inside the same group (as the arch recipe clips the sill), sized to the depth you want (e.g. 0.25 m for a recess).
 - **A cut acts only on its own layer.** When material parts are separate layers (stone, plaster, wood), a door or window cut must be repeated in every layer it passes through. Build the cutter once in your script and emit the same group into each layer.
@@ -35,6 +37,7 @@ Each answer may be "none". An object with no recesses needs no cuts; an asymmetr
 |---|---|---|
 | [window_arch_lancet](../examples/construction/recipes/window_arch_lancet.md) | One `sub` group = the hole; rounded box + off-centre `mirror` = pointed arch; `intersect` inside the group = flat sill; `repeat` on the group = N openings; group `blend`+`chamfer` = bevelled rim | windows, doors, gateways, niches, tunnel mouths, slots, hatches, anything recessed with a clipped end or an arched or pointed top |
 | [door_wood_medieval](../examples/construction/recipes/door_wood_medieval.md) | A leaf of repeated strips filling a cut hole; bands with their fixings repeated inside the band group; two-position repeat for hinges; a detail budget (what reads at a distance and what does not) | plank or slat doors, gates, shutters, hatches, trapdoors, cupboard and chest fronts, anything built from repeated boards or straps |
+| [panel_seams](../examples/construction/recipes/panel_seams.md) | `seam` as panel lines: outline, stepped line from a group, a whole grid from two shapes, rings and long lines on a drum or dome, one side mirrored | sci-fi hulls and armour, hatches, access panels, machine housings, planks, ashlar, lids |
 
 (More recipes are added by the author over time; the index grows with them.)
 

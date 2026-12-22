@@ -1,0 +1,217 @@
+{
+ "about": "Panel lines with seam: a stepped plate line from a mirrored group, a grid from two shapes, a round hatch.",
+ "shapes": [
+  {
+   "name": "block",
+   "brush": "cube",
+   "at": [
+    0,
+    0.5,
+    0
+   ],
+   "size": [
+    2.4,
+    1,
+    0.7
+   ],
+   "color": "#8d949c",
+   "round": 0.03,
+   "blend": 0
+  },
+  {
+   "name": "bevel",
+   "brush": "cube",
+   "at": [
+    1.2,
+    1,
+    0
+   ],
+   "size": [
+    0.5,
+    0.5,
+    2
+   ],
+   "color": "#8d949c",
+   "round": 0,
+   "blend": 0,
+   "mode": "sub",
+   "rotate": [
+    0,
+    0,
+    45
+   ],
+   "mirror": "x"
+  },
+  {
+   "name": "edge_line",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "blend": 0.02,
+   "mode": "seam",
+   "mirror": "x",
+   "children": [
+    {
+     "name": "outer",
+     "brush": "cube",
+     "at": [
+      1.25,
+      0.5,
+      0
+     ],
+     "size": [
+      0.7,
+      2,
+      2
+     ],
+     "color": "#4a5058",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "step",
+     "brush": "cube",
+     "at": [
+      0.85,
+      0.35,
+      0
+     ],
+     "size": [
+      0.4,
+      0.3,
+      2
+     ],
+     "color": "#4a5058",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "frame",
+   "brush": "cube",
+   "at": [
+    0,
+    0.5,
+    0.35
+   ],
+   "size": [
+    1,
+    0.6,
+    0.2
+   ],
+   "color": "#4a5058",
+   "round": 0,
+   "blend": 0.02,
+   "mode": "seam"
+  },
+  {
+   "name": "cols",
+   "brush": "cube",
+   "at": [
+    0,
+    0.5,
+    0.35
+   ],
+   "size": [
+    0.2,
+    0.6,
+    0.2
+   ],
+   "color": "#4a5058",
+   "round": 0,
+   "blend": 0.012,
+   "mode": "seam",
+   "repeat": {
+    "linear": [
+     2,
+     1,
+     1
+    ],
+    "steps": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "rows",
+   "brush": "cube",
+   "at": [
+    0,
+    0.5,
+    0.35
+   ],
+   "size": [
+    1,
+    0.2,
+    0.2
+   ],
+   "color": "#4a5058",
+   "round": 0,
+   "blend": 0.012,
+   "mode": "seam"
+  },
+  {
+   "name": "hatch",
+   "brush": "cylinder",
+   "at": [
+    -1.04,
+    0.5,
+    0.35
+   ],
+   "size": [
+    0.22,
+    0.2,
+    0.22
+   ],
+   "color": "#4a5058",
+   "round": 0,
+   "blend": 0.014,
+   "axis": "z",
+   "mode": "seam"
+  },
+  {
+   "name": "socket",
+   "brush": "polygon",
+   "at": [
+    -1.04,
+    0.5,
+    0.35
+   ],
+   "size": [
+    0.09,
+    0.1,
+    0.09
+   ],
+   "color": "#4a5058",
+   "round": 0,
+   "blend": 0,
+   "axis": "z",
+   "points": 6,
+   "mode": "sub"
+  },
+  {
+   "name": "bolts",
+   "brush": "cylinder",
+   "at": [
+    1.05,
+    0.18,
+    0.35
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.07
+   ],
+   "color": "#c9782f",
+   "round": 0.2,
+   "blend": 0,
+   "axis": "z",
+   "mirror": "x"
+  }
+ ]
+}

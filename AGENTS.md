@@ -5,11 +5,12 @@ Goal: a large library of static, solid SDF kit pieces and props, one culture per
 ## Before you start
 1. Build Geode (https://github.com/simenstroek/Geode, `cargo build --release`) and set `GEODE_EXE`, or clone it next to this repo.
 2. `pip install pillow`. The judge also needs the `claude` command line, signed in.
-3. Read `_brief/GUIDE.md` and `_brief/JUDGING.md`. They are the bar.
+3. Read `_brief/GUIDE.md`, `_brief/CONSTRUCTION.md` (how to build with cuts, seams, repeats and mirrors instead of loose boxes) and `_brief/JUDGING.md`. They are the bar. `tools/sdfkit.py` has the shape helpers.
+   Use Geode 0.44 or later (`seam`, group mirror and repeat).
 4. Claim work: one agent owns a type folder at a time, on its own branch, and opens a pull request. Do not edit other type folders.
 
 ## Scope
-- Cultures: Roman, Medieval European, Japanese first; then Sci-fi as six packs of their own (cyberpunk, space opera, classic futurism, art deco, post-apocalypse, space ships as hull and interior pieces); then open-world fantasy, Middle Eastern, Indian, Chinese, Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Greek, Mesopotamian, Southeast Asian (Khmer, Thai, Balinese), Steppe.
+- Cultures: Roman, Medieval European, Japanese first; then Sci-fi as six packs of their own (cyberpunk, space opera, classic futurism, art deco, post-apocalypse, space ships as hull and interior pieces) and scifi kitbash (hull panels, machine parts and greebles); then open-world fantasy, Middle Eastern, Indian, Chinese, Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Greek, Mesopotamian, Southeast Asian (Khmer, Thai, Balinese), Steppe.
 - 40 to 60 asset types per culture or Sci-fi pack. Architecture pieces (not whole buildings), static props, vehicle parts (not vehicles). Nature may be its own category or biomes.
 - No culture-neutral assets, no reskins. Nothing modern-day, animated, thin or delicate (plants, flags, banners). No weapons or armour unless decorative.
 - Native peoples (Native American, Maori, First Nations): generic forms only, no specific symbols or designs. Ancient cultures and major religions: symbols are fine.
@@ -33,6 +34,6 @@ Goal: a large library of static, solid SDF kit pieces and props, one culture per
 ## Status
 - Roman: 66 of 66 types have a promoted asset.
 - Medieval European: 56 of 56 types have a promoted asset.
-- Japanese: 56 of 56 types have a promoted asset.
+- Japanese: being redone with 45 new types (101 in all), see `_brief/JAPANESE2.md`.
 - Cyberpunk: 56 of 56 types have a promoted asset.
-- Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 60 done. The other two Sci-fi packs (post_apocalypse, space_ships) and the later cultures (see Cultures above): not started.
+- Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 60 done. Post-apocalypse: 3 of 60. Fantasy: 20 done. Scifi kitbash: next after Japanese. Space ships and the later cultures: not started.

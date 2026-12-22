@@ -20,7 +20,7 @@ Fix every build error and validate warning ("separate pieces", "never reaches th
 ## Spec format
     {"layers": [ {"name": "Stone", "roughness": 0.8, "metallic": 0, "shapes": [ <shape>, ... ]} ]}
 
-Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "size", "color": "#rrggbb", "round": 0..1, "blend": metres, "mode": "add|sub|intersect|paint", "rotate", "axis", "mirror": "x|z|xz", "repeat", "children"}`
+Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "size", "color": "#rrggbb", "round": 0..1, "blend": metres, "mode": "add|sub|intersect|seam|emboss|deboss|paint", "rotate", "axis", "mirror": "x|z|xz", "repeat", "children"}`
 
 - Shapes combine in list order; `sub` and `intersect` act on what came before IN THE SAME LAYER or group. A cut that must pass through two materials is repeated in both layers.
 - A `sub` shape paints its colour on the faces it carves. A group's `color` is not inherited: colour every child.
@@ -36,7 +36,7 @@ Textures are added per layer later. Names: Stone, Marble, Brick, Concrete, Plast
 - **Sharp.** `blend` 0 between distinct parts, and small `round`. Soft blends read as melted sausages.
 - **No ornament or metalwork from blended splines.** Build capitals, scrolls, legs, rings and spokes from cut solids with clear grooves and seams. Splines are only for smooth organic things, unblended.
 - **Curved bars are machined:** a ring (cylinder minus cylinder) clipped by an `intersect` cube. Never a chain of short capsules.
-- **Subtract, not only add:** recessed panels, niches, joints, grooves, sockets.
+- **Subtract, not only add:** recessed panels, niches, joints, grooves, sockets. Flush joints and panel lines are one `seam` shape (see CONSTRUCTION.md), not thin boxes.
 - **Show how it is made:** a lid has a seam and hinges, stones have joints, bands have nail heads.
 - **Detail every face**, not only the +Z projection (vaults, plinths, towers).
 - **Detail at edges** and transitions; keep broad faces calm.

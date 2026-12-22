@@ -1,7 +1,7 @@
 """Library pipeline. A type folder is <culture>/<category>/<id>/ with type.json and candidates/cNN.json.
 
   python tools/lib.py init <culture>/types.json   create the type folders
-  python tools/lib.py build DIR                   build, validate, gate and render every candidate -> status.json
+  python tools/lib.py build DIR [cNN ...]         build, validate, gate and render every candidate (or those named, colour only) -> status.json
   python tools/lib.py contact DIR                 one labelled sheet of all candidates -> DIR/contact.png
   python tools/lib.py promote DIR cNN             make cNN the library asset (asset.sdf, spec.json, thumb.png, meta.json)"""
 import datetime, json, pathlib, re, shutil, subprocess, sys
@@ -17,11 +17,13 @@ def init(types):
         print(d.relative_to(ROOT).as_posix())
 
 
-def build(d):
+def build(d, *only):
     d = pathlib.Path(d)
     t = json.load(open(d / "type.json"))
-    st = {}
+    st = json.load(open(d / "status.json")) if only and (d / "status.json").exists() else {}
     for spec in sorted((d / "candidates").glob("c*.json")):
+        if only and spec.stem not in only:
+            continue
         n, sdf = spec.stem, d / "build" / f"{spec.stem}.sdf"
         sdf.parent.mkdir(exist_ok=True)
         b = subprocess.run([str(GEODE), "--build", str(spec), str(sdf)], capture_output=True, text=True)
@@ -39,7 +41,7 @@ def build(d):
         if dims and lo_hi and not lo_hi[0] <= max(dims) <= lo_hi[1]:
             why.append(f"size {max(dims):.2f} m outside {lo_hi}")
         st[n] = {"ok": not why, "why": "; ".join(why), "dims": dims, "warn": [l for l in txt.splitlines() if l.startswith("warning")]}
-        render(sdf, d / "img")
+        render(sdf, d / "img", clay=not only)
     json.dump(st, open(d / "status.json", "w"), indent=1)
     for n, v in st.items():
         if not v["ok"]:
