@@ -1,0 +1,508 @@
+{
+ "about": "Mass: six-sided shaft. Cut: one almond slot repeated round it, opening on a crystal core. Turned capital, bronze collars.",
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Base",
+     "brush": "polygon",
+     "at": [
+      0,
+      0.11,
+      0
+     ],
+     "size": [
+      1.04,
+      0.22,
+      1.04
+     ],
+     "color": "#70756d",
+     "round": 0.06,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "name": "Base_2",
+     "brush": "polygon",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      0.88,
+      0.18,
+      0.88
+     ],
+     "color": "#9da298",
+     "round": 0.06,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "name": "Shaft",
+     "brush": "polygon",
+     "at": [
+      0,
+      1.55,
+      0
+     ],
+     "size": [
+      0.66,
+      2.4,
+      0.66
+     ],
+     "color": "#9da298",
+     "round": 0,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "name": "Mid_joint",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.795,
+        0
+       ],
+       "size": [
+        1.2,
+        0.030000000000000027,
+        1.2
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.795,
+        0
+       ],
+       "size": [
+        0.6,
+        0.23000000000000004,
+        0.6
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "Mid_joint_2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        2.295,
+        0
+       ],
+       "size": [
+        1.2,
+        0.03000000000000025,
+        1.2
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        2.295,
+        0
+       ],
+       "size": [
+        0.6,
+        0.23000000000000026,
+        0.6
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "Slot_frames",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 6,
+      "radius": 0.29,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "f",
+       "at": [
+        0,
+        1.55,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -1.518,
+            0,
+            0
+           ],
+           "size": [
+            3.3160000000000003,
+            0.07,
+            3.3160000000000003
+           ],
+           "color": "#c4c6b9",
+           "round": 0.03,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "i",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "sub",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -1.518,
+            0,
+            0
+           ],
+           "size": [
+            3.236,
+            1.07,
+            3.236
+           ],
+           "color": "#c4c6b9",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Slots",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 6,
+      "radius": 0.29,
+      "axis": "y"
+     },
+     "mode": "sub",
+     "children": [
+      {
+       "name": "s",
+       "at": [
+        0,
+        1.55,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "arc",
+         "brush": "cylinder",
+         "at": [
+          -1.518,
+          0,
+          0
+         ],
+         "size": [
+          3.236,
+          0.34,
+          3.236
+         ],
+         "color": "#70756d",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mirror": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Capital",
+     "brush": "lathe",
+     "at": [
+      0,
+      2.8,
+      0
+     ],
+     "profile": [
+      [
+       0.31,
+       -0.2
+      ],
+      [
+       0.34,
+       -0.06
+      ],
+      [
+       0.57,
+       0.16
+      ]
+     ],
+     "color": "#c4c6b9",
+     "blend": 0
+    },
+    {
+     "name": "Abacus",
+     "brush": "polygon",
+     "at": [
+      0,
+      3.04,
+      0
+     ],
+     "size": [
+      1.2,
+      0.2,
+      1.2
+     ],
+     "color": "#c4c6b9",
+     "round": 0.08,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "name": "Abacus_top",
+     "brush": "polygon",
+     "at": [
+      0,
+      3.17,
+      0
+     ],
+     "size": [
+      1.0,
+      0.08,
+      1.0
+     ],
+     "color": "#9da298",
+     "round": 0.1,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Glass",
+   "roughness": 0.1,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Core",
+     "brush": "polygon",
+     "at": [
+      0,
+      1.55,
+      0
+     ],
+     "size": [
+      0.42,
+      1.7,
+      0.42
+     ],
+     "color": "#55d3e3",
+     "round": 0,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Collar_low",
+     "brush": "polygon",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "size": [
+      0.77,
+      0.14,
+      0.77
+     ],
+     "color": "#b5843c",
+     "round": 0.15,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "name": "Collar_high",
+     "brush": "polygon",
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      0.77,
+      0.14,
+      0.77
+     ],
+     "color": "#b5843c",
+     "round": 0.15,
+     "blend": 0,
+     "points": 6,
+     "rotate": [
+      0,
+      30,
+      0
+     ]
+    },
+    {
+     "name": "Collar_studs",
+     "brush": "cube",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "size": [
+      0.09,
+      0.09,
+      0.05
+     ],
+     "color": "#8a622b",
+     "round": 0.3,
+     "blend": 0,
+     "repeat": {
+      "radial": 6,
+      "radius": 0.335,
+      "axis": "y"
+     }
+    },
+    {
+     "name": "Collar_studs_high",
+     "brush": "cube",
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      0.09,
+      0.09,
+      0.05
+     ],
+     "color": "#8a622b",
+     "round": 0.3,
+     "blend": 0,
+     "repeat": {
+      "radial": 6,
+      "radius": 0.335,
+      "axis": "y"
+     }
+    }
+   ]
+  }
+ ]
+}

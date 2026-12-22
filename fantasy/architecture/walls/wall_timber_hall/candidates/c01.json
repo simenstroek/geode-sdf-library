@@ -1,0 +1,680 @@
+{
+ "about": "Mass: staves (one, repeated) between posts and beams. Horn braces: disc minus off-centre disc, one quarter mirrored x and z. Boss with ring groove.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Staves",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stave",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.235,
+        2.2,
+        0.16
+       ],
+       "color": "#8d5d3a",
+       "round": 0.25,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         12,
+         1,
+         1
+        ],
+        "steps": [
+         0.25,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Core",
+     "brush": "cube",
+     "at": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      3,
+      2.2,
+      0.08
+     ],
+     "color": "#532f20",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "Posts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        1.33,
+        1.62,
+        0
+       ],
+       "size": [
+        0.34,
+        2.5,
+        0.44
+       ],
+       "color": "#6c3f2a",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "chamfer",
+       "brush": "cube",
+       "at": [
+        1.16,
+        1.6,
+        0.22
+       ],
+       "size": [
+        0.09,
+        1.6,
+        0.09
+       ],
+       "color": "#6c3f2a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ],
+       "mirror": "z"
+      },
+      {
+       "name": "foot_block",
+       "brush": "cube",
+       "at": [
+        1.33,
+        0.6,
+        0
+       ],
+       "size": [
+        0.342,
+        0.28,
+        0.54
+       ],
+       "color": "#6c3f2a",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "cap_block",
+       "brush": "cube",
+       "at": [
+        1.33,
+        2.56,
+        0
+       ],
+       "size": [
+        0.342,
+        0.22,
+        0.56
+       ],
+       "color": "#6c3f2a",
+       "round": 0.08,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "Sill_beam",
+     "brush": "cube",
+     "at": [
+      0,
+      0.56,
+      0
+     ],
+     "size": [
+      3,
+      0.22,
+      0.36
+     ],
+     "color": "#6c3f2a",
+     "round": 0.06,
+     "blend": 0
+    },
+    {
+     "name": "Head_beam",
+     "brush": "cube",
+     "at": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      3,
+      0.32,
+      0.48
+     ],
+     "color": "#6c3f2a",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "Head_notches",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "notch",
+       "brush": "cube",
+       "at": [
+        0,
+        2.66,
+        0.25
+       ],
+       "size": [
+        0.12,
+        0.1,
+        0.1
+       ],
+       "color": "#532f20",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z",
+       "repeat": {
+        "linear": [
+         9,
+         1,
+         1
+        ],
+        "steps": [
+         0.3,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Horn_braces",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "brace",
+       "at": [
+        -0.55,
+        0.62,
+        0.14
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          3.72,
+          0.16,
+          3.72
+         ],
+         "color": "#6c3f2a",
+         "round": 0.05,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          -0.09331343597506205,
+          0.09331343597506205,
+          0
+         ],
+         "size": [
+          3.3000000000000003,
+          1.16,
+          3.3000000000000003
+         ],
+         "color": "#6c3f2a",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "from",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          2
+         ],
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            0,
+            3.72,
+            0
+           ],
+           "size": [
+            7.44,
+            7.44,
+            1.16
+           ],
+           "color": "#6c3f2a",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        },
+        {
+         "name": "to",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -92
+         ],
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            0,
+            3.72,
+            0
+           ],
+           "size": [
+            7.44,
+            7.44,
+            1.16
+           ],
+           "color": "#6c3f2a",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plinth",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "block",
+       "brush": "cube",
+       "at": [
+        0,
+        0.23,
+        0
+       ],
+       "size": [
+        3,
+        0.46,
+        0.66
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bevel",
+       "brush": "cube",
+       "at": [
+        0,
+        0.46,
+        0.33
+       ],
+       "size": [
+        3.2,
+        0.12,
+        0.12
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "Joints",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "j",
+       "brush": "cube",
+       "at": [
+        0,
+        0.2,
+        0.33
+       ],
+       "size": [
+        0.035,
+        0.6,
+        0.08
+       ],
+       "color": "#9da298",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z",
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.9,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Boss",
+     "at": [
+      0,
+      1.72,
+      0.125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.6,
+        0.09,
+        0.6
+       ],
+       "color": "#b5843c",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "ring_groove",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.05
+         ],
+         "size": [
+          0.48,
+          0.05,
+          0.48
+         ],
+         "color": "#8a622b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.05
+         ],
+         "size": [
+          0.38,
+          0.2,
+          0.38
+         ],
+         "color": "#8a622b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "umbo",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        0.2,
+        0.2,
+        0.13
+       ],
+       "color": "#b5843c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "rays",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.045
+       ],
+       "size": [
+        0.035,
+        0.1,
+        0.04
+       ],
+       "color": "#b5843c",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0.27,
+        "axis": "z"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Straps",
+     "at": [
+      0,
+      1.62,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "strap",
+       "brush": "cube",
+       "at": [
+        1.33,
+        0,
+        0
+       ],
+       "size": [
+        0.35,
+        0.1,
+        0.47
+       ],
+       "color": "#b5843c",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         2,
+         1
+        ],
+        "steps": [
+         0,
+         1.35,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Strap_nails",
+     "at": [
+      0,
+      1.62,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "nail",
+       "at": [
+        1.33,
+        0,
+        0.24
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         2,
+         2,
+         1
+        ],
+        "steps": [
+         0.18,
+         1.35,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "nail",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.07,
+          0.05,
+          0.07
+         ],
+         "color": "#8a622b",
+         "round": 0.2,
+         "blend": 0,
+         "axis": "z",
+         "points": 6
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
