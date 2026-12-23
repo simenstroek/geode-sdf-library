@@ -77,77 +77,98 @@ def jar_pueblo_painted():
 
 # ---------------------------------------------------------------- blackware bowl
 def bowl_blackware():
-    BLK, MAT, DIM = "#3a3c40", "#777b82", "#2c2e31"
-    P = [(.080, 0), (.108, .012), (.142, .052), (.156, .108), (.150, .152), (.128, .192), (.117, .207), (.122, .219), (.115, .227)]
+    BLK, MAT, DIM = "#333438", "#63666d", "#2a2b2f"
+    P = [(.078, 0), (.104, .009), (.137, .038), (.156, .088), (.155, .118), (.145, .148), (.128, .176), (.123, .187), (.124, .194), (.119, .199)]
     body = lathe("body", [0, 0, 0], [list(p) for p in P], BLK)
-    cav = lathe("cavity", [0, 0, 0], [[0, .024], [.085, .034], [.125, .065], [.140, .108], [.135, .150], [.114, .188], [.102, .208], [.106, .245]], DIM, mode="sub")
-    def carve(n, shapes, depth=.0035, c=MAT, **k):
-        skin = grp("skin", [cyl("all", [0, .12, 0], .3, .4, c), lathe("keep", [0, 0, 0], off(P, -depth), c, mode="sub")], mode="intersect")
-        return grp(n, shapes+[skin])
-    Y, w = .122, .0105
-    lines = [cyl(f"line{i}", [0, y, 0], .3, .0055, MAT) for i, y in enumerate([.060, .074, .171, .185])]
-    wave = [half_ring("a", 0, Y, .032, w, 0, .09, MAT, True), half_ring("b", -.0065, Y, .0255, w, 0, .09, MAT, False), half_ring("c", .001, Y, .018, w, 0, .09, MAT, True),
-            cyl("eye", [-.006, Y, 0], .007, .09, MAT, axis="z"),
-            half_ring("tail", .055, Y+.002, .023, w, 0, .09, MAT, False), half_ring("crest", .083, Y+.004, .018, w*.8, 0, .09, MAT, True)]
-    foam = [box("s1", [-.006, .147, 0], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3), box("s2", [.006, .099, 0], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3)]
+    cav = lathe("cavity", [0, 0, 0], [[0, .022], [.082, .030], [.122, .055], [.142, .095], [.139, .130], [.123, .165], [.109, .188], [.111, .225]], DIM, mode="sub")
+    def carve(n, shapes, depth, c=MAT):
+        return grp(n, shapes+[grp("skin", [cyl("all", [0, .10, 0], .3, .4, c), lathe("keep", [0, 0, 0], off(P, -depth), c, mode="sub")], mode="intersect")])
+    N, R, Y, w = 7, .155, .104, .0125
+    r = R*math.sin(math.pi/N)/2
+    # one period: a crest and a trough that meet upright, each with a smaller curl nested inside
+    wave = [half_ring("crest", -r, Y, r, w, 0, .09, MAT, True), half_ring("trough", r, Y, r, w, 0, .09, MAT, False),
+            half_ring("curl_up", -r, Y, r*.36, w*.62, 0, .09, MAT, True), half_ring("curl_down", r, Y, r*.36, w*.62, 0, .09, MAT, False)]
+    lines = [cyl(f"line{i}", [0, y, 0], .3, .0055, MAT) for i, y in enumerate([.047, .058, .150, .161])]
     cuts = [grp("grooves", [carve("lines", lines, .003)], mode="sub"),
-            grp("waves", [carve("w", [grp("one", wave, repeat=rad(5, .145)), turn("between", 40, [grp("one", foam, repeat=rad(5, .145))])])], mode="sub")]
-    return ("Mass: one lathe bowl, small foot, wide belly, turned-in mouth and lip, hollowed. Cut: four ring lines and a shallow carved band of five "
-            "running waves, matte against the polish. Symmetry: five-fold.",
+            grp("wave", [carve("w", [grp("one", wave, repeat=rad(N, R))], .0035)], mode="sub")]
+    return ("Mass: one low wide lathe bowl, small foot, round belly, rim slightly drawn in, hollowed. Cut: two ring lines above and below and one continuous "
+            "running wave of seven identical S-waves, matt against the polish. Symmetry: seven-fold.",
             {"schema": 1, "is": "bowl", "aka": ["black pottery", "blackware pot", "carved bowl", "clay bowl"], "mount": "ground",
              "layers": {"Terracotta": {"material": "terracotta", "finish": ["polished"]}}},
             [L("Terracotta", [body, cav, *cuts], .28)])
 
-# ---------------------------------------------------------------- flat painted motifs (front face +z)
-def strip(n, x, y, z, w, h, c, r=0, t=.004, **k): return box(n, [x, y, z], [w, h, t], c, **({"rotate": [0, 0, r]} if r else {}), **k)
+# ---------------------------------------------------------------- pillowed hide (round 2)
+def spl(n, pts, c, **k): return {"name": n, "points": [[round(v, 4) for v in p] for p in pts], "curvature": 1, "spline_behavior": "smooth", "color": c, "blend": 0, **k}
 
-def stripe(n, y0, y1, z, w, ys, cream, red, blue):
-    """Beaded panel strip: blue borders, red edges, a column of diamonds. z is its front face."""
+class Pillow:
+    """Front and back bulge: two crossed elliptical cylinders, so the hide is full in the middle and pinched toward every edge."""
+    def __init__(s, wx, hy, yc, d, outline): s.wx, s.hy, s.yc, s.d, s.outline = wx, hy, yc, d, outline
+    def lens(s, grow, c, **k):
+        return grp("lens", [S("cylinder", "across", [0, s.yc, 0], [s.wx+2*grow, 1.0, s.d+2*grow], c),
+                            S("cylinder", "down", [0, s.yc, 0], [s.hy+2*grow, 1.4, s.d+2*grow], c, rotate=[0, 0, 90], mode="intersect")], **k)
+    def body(s, c): return grp("pillow", [s.lens(0, c), grp("outline", s.outline(c, 0), mode="intersect")])
+    def skin(s, n, art, lo, hi, c, clip=(), cut=()):
+        """`art` (extruded along z) laid on the bulge between `lo` and `hi` proud of it: beads, seams, the flap."""
+        return grp(n, [grp("art", art), s.lens(hi, c, mode="intersect"), s.lens(lo, c, mode="sub"), grp("outline", s.outline(c, 0 if hi < .006 else .004), mode="intersect"), *clip, *cut])
+    def z(s, x, y, grow=0):
+        a = s.d/2+grow
+        return min(a*math.sqrt(max(0, 1-(x/(s.wx/2+grow))**2)), a*math.sqrt(max(0, 1-((y-s.yc)/(s.hy/2+grow))**2)))
+
+def plate(n, x, y, w, h, c, r=0, side=1, **k): return box(n, [x, y, side*.1], [w, h, .2], c, **({"rotate": [0, 0, r]} if r else {}), **k)
+
+def tri(n, x, y, w, h, r, c):
+    a = math.degrees(math.atan2(h, w/2)); sn, cs = math.sin(math.radians(a)), math.cos(math.radians(a))
+    cut = lambda nm, s_: box(nm, [s_*(w/4+.1*sn), .1*cs, 0], [.3, .2, .6], c, mode="sub", rotate=[0, 0, -s_*a])
+    return grp(n, [box("plate", [0, 0, 0], [w, h, .2], c), cut("left", -1), cut("right", 1)], at=[x, y, .1], rotate=[0, 0, r])
+
+def beads(pw, n, y0, y1, w, ys, lift, cream, red, blue, clip=(), cut=()):
+    """Beaded band following the bulge: cream ground, blue borders, red edges, a column of diamonds."""
     ym, h = (y0+y1)/2, y1-y0
-    out = [strip("ground", 0, ym, z-.001, w, h, cream), strip("edge", w/2-.005, ym, z, .010, h, blue, mirror="x"), strip("edge2", w/2-.015, ym, z, .007, h, red, mirror="x")]
-    for i, y in enumerate(ys):
-        out += [strip(f"d{i}", 0, y, z+.0012, w*.42, w*.42, red if i % 2 else blue, 45), strip(f"e{i}", 0, y, z+.0024, w*.20, w*.20, cream, 45)]
-    return grp(n, out)
+    def lay(nm, art, up, c): return pw.skin(nm, art, lift-.003, lift+up, c, clip, cut)
+    return grp(n, [lay("ground", [plate("g", 0, ym, w, h, cream)], .0016, cream),
+                   lay("blue", [plate("b", w/2-.005, ym, .010, h, blue, mirror="x"), *[plate(f"d{i}", 0, y, w*.42, w*.42, blue, 45) for i, y in enumerate(ys) if i % 2 == 0]], .0028, blue),
+                   lay("red", [plate("r", w/2-.015, ym, .007, h, red, mirror="x"), *[plate(f"d{i}", 0, y, w*.42, w*.42, red, 45) for i, y in enumerate(ys) if i % 2]], .0029, red),
+                   lay("eyes", [plate(f"e{i}", 0, y, w*.19, w*.19, cream, 45) for i, y in enumerate(ys)], .0040, cream)])
 
 # ---------------------------------------------------------------- handled hide bag
 def bag_parfleche_handled():
-    HIDE, FLAP, EDGE, SEAM = "#e6ce9c", "#efd9a8", "#b4925f", "#8a6a42"
-    RED, BLUE, CREAM, LEA = "#a63a2b", "#2f4f7a", "#e9dcb8", "#8a5a32"
-    a = math.degrees(math.atan2(.022, .30))
-    def side(c): return box("side_cut", [.17+.1, .15, 0], [.2, .6, .4], c, mode="sub", rotate=[0, 0, a], mirror="x")
-    body = [grp("Sack", [box("sack", [0, .15, 0], [.352, .30, .096], HIDE, round=.45), side(HIDE),
-                         box("flat", [0, -.1, 0], [1, .2, 1], HIDE, mode="sub")]),
-            strip("gusset", .143, .15, .047, .006, .34, SEAM, a, .006, mirror="x", mode="seam"),
-            box("base_seam", [0, .022, 0], [.34, .006, .2], SEAM, mode="seam", blend=.004),
-            box("back_seam", [0, .15, -.05], [.27, .25, .012], SEAM, mode="seam", blend=.004, round=.1),
-            stripe("Bead_lower", .012, .175, .051, .066, [.04, .09, .14], CREAM, RED, BLUE)]
-    def tri(n, x, y, z, w, h, r, c):
-        a = math.degrees(math.atan2(h, w/2)); sn, cs = math.sin(math.radians(a)), math.cos(math.radians(a))
-        cut = lambda nm, s_: box(nm, [s_*(w/4+.1*sn), .1*cs, 0], [.3, .2, .05], c, mode="sub", rotate=[0, 0, -s_*a])
-        return grp(n, [box("plate", [0, 0, 0], [w, h, .004], c), cut("left", -1), cut("right", 1)], at=[x, y, z], rotate=[0, 0, r])
-    def motif(n, x, y, z, up):
-        r = -35 if up > 0 else -145
+    HIDE, FLAP, SEAM, WELT = "#e6ce9c", "#f0dcae", "#9a784c", "#c9ab74"
+    RED, BLUE, CREAM, LEA = "#a63a2b", "#2f4f7a", "#efe3c2", "#8a5a32"
+    a = math.degrees(math.atan2(.024, .30))
+    def outline(c, g):
+        return [box("field", [0, .15+g/2, 0], [.344+2*g, .30+g, 1], c),
+                cyl("corners", [0, .128, 0], .212+g, 1, c, axis="z", mode="intersect"),
+                box("taper", [.172+g+.1, .15, 0], [.2, .7, 1.2], c, mode="sub", rotate=[0, 0, a], mirror="x")]
+    pw = Pillow(.372, .46, .11, .136, outline)
+    welt = grp("welt", [grp("o", outline(WELT, .006)), box("thin", [0, .15, 0], [1, 1, .018], WELT, mode="intersect", round=.5)])
+    body = [pw.body(HIDE), welt,
+            beads(pw, "Bead_lower", .012, .19, .070, [.046, .095, .144], 0, CREAM, RED, BLUE)]
+    def motif(n, x, y, r, lift):
         dx, dy = math.sin(math.radians(-r)), math.cos(math.radians(r))
-        return grp(n, [tri("red", x, y, z, .080, .062, r, RED), tri("cream", x-dx*.004, y-dy*.004, z+.0012, .052, .040, r, CREAM), tri("blue", x-dx*.008, y-dy*.008, z+.0024, .033, .026, r, BLUE),
-                       strip("tick", x-.012, y+up*.045, z, .030, .008, LEA, up*-20), strip("dot", x+.028, y-up*.040, z, .018, .008, RED, 35*up)])
-    body.append(grp("Motifs_low", [motif("low", .080, .088, .049, -1)], mirror="x"))
-    flap = [grp("Flap", [box("front", [0, .236, .050], [.34, .142, .020], FLAP, round=.18), box("top", [0, .302, .004], [.336, .018, .106], FLAP, round=.5),
-                         side(FLAP), box("stitch_line", [0, .177, .06], [.318, .006, .02], SEAM, mode="seam", blend=.004),
-                         box("stitch_sides", [.150, .24, .06], [.006, .128, .02], SEAM, mode="seam", blend=.004, rotate=[0, 0, a], mirror="x")]),
-            stripe("Bead_flap", .168, .303, .062, .066, [.20, .265], CREAM, RED, BLUE),
-            grp("Motifs_high", [motif("high", .084, .234, .060, 1)], mirror="x")]
-    def handle(n, z, lean):
-        return grp(n, [grp("legs", [box("leg", [.0505, .042, 0], [.016, .098, .016], LEA, rotate=[0, 0, 24], round=.3)], mirror="x"),
-                       grp("top", [cyl("o", [0, 0, 0], .039, .016, LEA, axis="z"), cyl("i", [0, 0, 0], .023, .05, LEA, axis="z", mode="sub"),
-                                   box("upper", [0, .05, 0], [.1, .1, .1], LEA, mode="intersect")], at=[0, .075, 0])], at=[0, .303, z], rotate=[lean, 0, 0])
-    strap = [handle("front", .026, -6), handle("back", -.026, 6),
-             grp("tabs", [box("tab", [.070, .312, .026], [.024, .024, .018], LEA, round=.3), box("tab_b", [.070, .312, -.026], [.024, .024, .018], LEA, round=.3)], mirror="x"),
-             ball("knot", [0, .176, .064], [.028, .022, .018], LEA),
-             grp("thongs", [box("cord", [.017, .135, .064], [.009, .085, .008], LEA, rotate=[0, 0, 17], round=.5)], mirror="x"),
-             box("loop", [0, .188, .063], [.010, .032, .010], LEA)]
-    hinge = {"flap": {"layers": ["Leather_flap", "Leather_strap"], "joint": "hinge", "pivot": [0, .305, -.045], "axis": [1, 0, 0]}}
-    return ("Mass: a tapered flat sack with rounded hide edges; a front flap folded over the top. Cut: slanted sides, gusset and stitch seams. "
-            "Paint as thin relief: a beaded centre strip with diamonds, four triangle motifs. Added: two arched hide handles, knotted tie. Symmetry: mirror x.",
+        return [pw.skin(n+"_red", [tri("t", x, y, .080, .064, r, RED)], lift-.003, lift+.0016, RED),
+                pw.skin(n+"_cream", [tri("t", x-dx*.004, y-dy*.004, .052, .042, r, CREAM)], lift-.003, lift+.0027, CREAM),
+                pw.skin(n+"_blue", [tri("t", x-dx*.008, y-dy*.008, .032, .027, r, BLUE)], lift-.003, lift+.0038, BLUE)]
+    body.append(grp("Motifs_low", motif("low", .083, .085, -145, 0), mirror="x"))
+    # the flap: a thin sheet over the bulge, its lower edge a curve
+    edge_y, R = .150, .30
+    disc = lambda c, dy, **k: cyl("curve", [0, edge_y+R+dy, .0], R, .6, c, axis="z", **k)
+    front = lambda c: grp("front_and_top", [box("front", [0, .2, .1], [.5, .4, .2], c), box("top", [0, .39, 0], [.5, .2, .4], c)], mode="intersect")
+    clip = [disc(FLAP, 0, mode="intersect"), front(FLAP)]
+    flap = [pw.skin("sheet", [plate("s", 0, .23, .5, .2, FLAP), plate("sb", 0, .34, .5, .12, FLAP, side=-1)], .001, .011, FLAP, clip),
+            grp("top_fold", [pw.lens(.011, FLAP), box("cap", [0, .299, 0], [.5, .016, .4], FLAP, mode="intersect"), grp("o", outline(FLAP, .004), mode="intersect")]),
+            pw.skin("hem", [plate("s", 0, .23, .5, .2, SEAM)], .008, .0122, SEAM, clip, [disc(SEAM, .009, mode="sub")]),
+            beads(pw, "Bead_flap", edge_y, .307, .070, [.188, .236, .280], .011, CREAM, RED, BLUE, clip),
+            grp("Motifs_high", motif("high", .087, .244, -35, .011), mirror="x")]
+    ky = .156; kz = pw.z(0, ky, .012)+.007
+    flap += [ball("knot", [0, ky, kz], [.032, .026, .024], LEA),
+             grp("thongs", [spl("cord", [(.004, ky, kz, .0075), (.018, .124, pw.z(.018, .124)+.012, .007), (.024, .082, pw.z(.024, .082)+.008, .0065)], LEA)], mirror="x")]
+    def handle(n, side):
+        return spl(n, [(x, y, side*z, .0105) for x, y, z in [(-.072, .282, .020), (-.060, .335, .030), (-.038, .388, .035), (0, .406, .036), (.038, .388, .035), (.060, .335, .030), (.072, .282, .020)]], LEA)
+    strap = [handle("front", 1), handle("back", -1),
+             grp("anchors", [ball("a", [.071, .299, .024], [.030, .030, .024], LEA), ball("b", [.071, .299, -.024], [.030, .030, .024], LEA)], mirror="x")]
+    hinge = {"flap": {"layers": ["Leather_flap"], "joint": "hinge", "pivot": [0, .30, -.03], "axis": [1, 0, 0]}}
+    return ("Mass: a pillowed hide sack (crossed elliptical cylinders, full in the middle, pinched to a welt at the edges, corners pulled in). Added: a thin flap "
+            "lying over the bulge with a curved hem, two round cord handles, knot and thongs. Paint as thin relief following the bulge: beaded band, four triangle motifs. Symmetry: mirror x.",
             {"schema": 1, "is": "bag", "aka": ["hide bag", "beaded bag", "satchel", "pouch", "handbag"], "mount": "ground",
              "layers": {"Leather": {"material": "leather", "hollow": True}, "Leather_flap": {"material": "leather"}, "Leather_strap": {"material": "leather"}},
              "parts": hinge},
@@ -155,41 +176,42 @@ def bag_parfleche_handled():
 
 # ---------------------------------------------------------------- parfleche envelope
 def envelope_parfleche():
-    HIDE, FLAP, FOLD, SEAM = "#dcc392", "#f1ddad", "#cfb27c", "#8f7148"
-    RED, BLUE, CREAM, LEA = "#a63a2b", "#35587f", "#ece0bf", "#a07642"
-    body = [box("pack", [0, .2, 0], [.60, .40, .066], HIDE, round=.6)]
-    # the two side folds: hide laid over from each side, its edge running from the bottom corner to the middle
-    ang = math.degrees(math.atan2(.21, .29))
-    fold = grp("fold", [box("sheet", [.15, .2, .035], [.292, .385, .008], FOLD),
-                        box("under", [0, .02, .035], [.8, .30, .05], FOLD, mode="sub", rotate=[0, 0, 0])])
-    def diag(n, z, w, t, c, **k):
-        L_ = math.hypot(.285, .215)
-        return box(n, [.150, .118, z], [L_, w, t], c, rotate=[0, 0, -math.degrees(math.atan2(.215, .285))], **k)
-    body += [grp("folds", [diag("lip", .034, .016, .008, FOLD, round=.3), diag("groove", .040, .005, .012, SEAM, mode="sub"),
-                           box("ties", [.205, .083, .037], [.009, .046, .007], LEA, rotate=[0, 0, 52]), box("tie2", [.096, .162, .037], [.009, .046, .007], LEA, rotate=[0, 0, 52])], mirror="x"),
-             stripe("Bead_lower", .012, .17, .037, .082, [.052, .118], CREAM, RED, BLUE),
-             box("end_folds", [.278, .2, .0], [.006, .5, .2], SEAM, mode="seam", blend=.004, mirror="x"),
-             grp("back_flaps", [box("e", [0, .2, -.035], [.50, .30, .012], SEAM, round=.05)], mode="seam", blend=.005),
-             box("back_lace", [0, .2, -.033], [.11, .009, .008], LEA, repeat=lin(1, 3, 1, 0, .07, 0))]
-    t = math.degrees(math.atan2(.14, .30))
-    def vee(n, drop, c):
-        return box(n, [.3*math.sin(math.radians(t))*0, .165+drop, .04], [1.2, .4, .2], c)
-    def under(sign, c, lift=0):
-        s, co = math.sin(math.radians(t)), math.cos(math.radians(t))
-        return box(f"below{sign}", [sign*.2*s, .165+lift-.2*co, .04], [1.2, .4, .2], c, mode="sub", rotate=[0, 0, sign*t])
-    flap = [grp("Edge", [box("plate", [0, .272, .037], [.604, .256, .012], SEAM), under(1, SEAM, -.012), under(-1, SEAM, -.012)]),
-            grp("Flap", [box("front", [0, .278, .040], [.602, .246, .018], FLAP, round=.45), box("top", [0, .394, .006], [.598, .018, .08], FLAP, round=.5),
-                         under(1, FLAP), under(-1, FLAP)]),
-            grp("Hem", [box("plate", [0, .278, .048], [.574, .222, .006], FLAP), under(1, FLAP, .016), under(-1, FLAP, .016),
-                        box("inner", [0, .29, .048], [.560, .202, .02], FLAP, mode="sub"), ]),
-            stripe("Bead_flap", .178, .398, .0525, .082, [.225, .290, .355], CREAM, RED, BLUE),
-            ball("knot", [0, .165, .054], [.034, .024, .020], LEA),
-            grp("thongs", [box("cord", [.014, .095, .048], [.011, .15, .009], LEA, rotate=[0, 0, 5], round=.5)], mirror="x")]
-    return ("Mass: a flat pillowed rawhide pack. Added: two side folds with slanted lips and thong ties, a V-pointed top flap with a raised hem. Paint as "
-            "thin relief: a beaded centre strip with diamonds. Knot and two hanging thongs. Symmetry: mirror x.",
+    HIDE, FLAP, SEAM, WELT = "#dcc392", "#efdaaa", "#8f7148", "#c5a771"
+    RED, BLUE, CREAM, LEA = "#a63a2b", "#35587f", "#efe3c2", "#9a7240"
+    def outline(c, g):
+        return [box("field", [0, .2, 0], [.60+2*g, .40+2*g, 1], c),
+                cyl("corners", [0, .2, 0], .342+g, 1, c, axis="z", mode="intersect"),
+                cyl("waist_sides", [.30+1.3-.010+g, .2, 0], 1.3, 1.2, c, axis="z", mode="sub", mirror="x"),
+                cyl("waist_top", [0, .40+1.6-.008+g, 0], 1.6, 1.2, c, axis="z", mode="sub"),
+                cyl("waist_foot", [0, -1.6+.008-g, 0], 1.6, 1.2, c, axis="z", mode="sub")]
+    pw = Pillow(.632, .43, .2, .112, outline)
+    welt = grp("welt", [grp("o", outline(WELT, .007)), box("thin", [0, .2, 0], [1, 1, .016], WELT, mode="intersect", round=.5)])
+    # side folds: the edge of the hide laid over from each side, running from the bottom corner to the middle
+    ang = math.degrees(math.atan2(.20, .275)); ln = math.hypot(.275, .20)
+    lip = plate("lip", .1375, .115, ln, .010, SEAM, -ang)
+    ties = [plate(f"tie{i}", .275-.275*t, .015+.20*t, .009, .046, LEA, 90-ang-90+20) for i, t in enumerate([.34, .66])]
+    body = [pw.body(HIDE), welt,
+            grp("folds", [pw.skin("lip", [lip], -.003, .0022, SEAM), pw.skin("ties", ties, -.003, .0045, LEA)], mirror="x"),
+            beads(pw, "Bead_lower", .012, .185, .086, [.052, .116], 0, CREAM, RED, BLUE),
+            pw.skin("back_seam", [plate("s", .17, .2, .009, .5, SEAM, side=-1, mirror="x")], -.003, .002, SEAM)]
+    # flap: a thin sheet over the bulge, pointed, its two edges gently curved
+    R = .62
+    def vee(c, dy, **k): return grp("vee", [cyl("r", [-.108, .758+dy, 0], R, .6, c, axis="z"), cyl("l", [.108, .758+dy, 0], R, .6, c, axis="z", mode="intersect")], **k)
+    front = lambda c: grp("front_and_top", [box("front", [0, .25, .1], [.8, .5, .2], c), box("top", [0, .48, 0], [.8, .18, .4], c)], mode="intersect")
+    clip = [vee(FLAP, 0, mode="intersect"), front(FLAP)]
+    tip = .758-math.sqrt(R*R-.108**2)
+    flap = [pw.skin("sheet", [plate("s", 0, .30, .7, .30, FLAP), plate("sb", 0, .43, .7, .10, FLAP, side=-1)], .001, .010, FLAP, clip),
+            grp("top_fold", [pw.lens(.010, FLAP), box("cap", [0, .395, 0], [.7, .018, .4], FLAP, mode="intersect"), grp("o", outline(FLAP, .004), mode="intersect")]),
+            pw.skin("hem", [plate("s", 0, .30, .7, .30, SEAM)], .007, .0112, SEAM, clip, [vee(SEAM, .011, mode="sub")]),
+            beads(pw, "Bead_flap", tip, .405, .086, [.222, .288, .354], .010, CREAM, RED, BLUE, clip)]
+    ky = tip+.006; kz = pw.z(0, ky, .012)+.006
+    flap += [ball("knot", [0, ky, kz], [.040, .030, .026], LEA),
+             grp("thongs", [spl("cord", [(.004, ky, kz, .008), (.012, .11, pw.z(.012, .11)+.011, .0075), (.018, .045, pw.z(.018, .045)+.008, .007)], LEA)], mirror="x")]
+    return ("Mass: a pillowed rawhide pack (crossed elliptical cylinders, full in the middle, pinched to a thin welt, edges drawn in). Added: a thin pointed flap with "
+            "curved edges lying over the bulge. Paint as thin relief following the bulge: side fold lips and ties, beaded band with diamonds. Knot and two thongs. Symmetry: mirror x.",
             {"schema": 1, "is": "envelope", "aka": ["parfleche", "rawhide case", "hide pouch", "satchel", "packet"], "mount": "ground",
              "layers": {"Leather": {"material": "leather", "hollow": True}, "Leather_flap": {"material": "leather"}},
-             "parts": {"flap": {"layers": ["Leather_flap"], "joint": "hinge", "pivot": [0, .395, -.03], "axis": [1, 0, 0]}}},
+             "parts": {"flap": {"layers": ["Leather_flap"], "joint": "hinge", "pivot": [0, .395, -.02], "axis": [1, 0, 0]}}},
             [L("Leather", body, .85), L("Leather_flap", flap, .85)])
 
 # ---------------------------------------------------------------- birchbark box
@@ -256,10 +278,12 @@ def basket_splint():
 TYPES = {f.__name__: (cat, f) for cat, f in [("containers", basket_coiled), ("ceramics", jar_pueblo_painted), ("ceramics", bowl_blackware), ("containers", bag_parfleche_handled),
                                               ("containers", envelope_parfleche), ("containers", box_birchbark), ("containers", basket_splint)]}
 
+ROUND2 = {"bowl_blackware", "bag_parfleche_handled", "envelope_parfleche"}
+
 if __name__ == "__main__":
     for name in sys.argv[1:] or TYPES:
         cat, f = TYPES[name]
         d = ROOT / "native_american/props" / cat / name / "candidates"
         about, tags, layers = f()
-        (d / "c01.json").write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1), encoding="utf-8")
+        (d / ("c02.json" if name in ROUND2 else "c01.json")).write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1), encoding="utf-8")
         print("wrote", name)

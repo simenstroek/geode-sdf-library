@@ -88,7 +88,7 @@ def scaled(x, f):
 
 
 # ---------------------------------------------------------------- koruru
-W, WD, WM = "#8a4b2b", "#43210f", "#6b3820"
+W, WD, WM = "#93542f", "#43210f", "#6b3820"
 def mask_koruru():
     """0.92 high. Outline prism clipped from a domed ellipsoid; brow, nose, lips, tongue as carved masses; grooves laid on the surface."""
     outline = grp("outline", [box("sides", [0, .5, 0], [.655, 1.2, 1], W),
@@ -112,7 +112,7 @@ def mask_koruru():
         grp("eye", [almond("bed", [0, 0, 0], .056, .112, .12, W, grow=.018, round=.10), almond("lid_cut", [0, 0, .055], .056, .112, .05, WM, mode="sub")],
             at=[.183, .538, .147], rotate=[-6, 20, -62], mirror="x"),
         outline,
-        grp("tongue", [ball("blade", [-.045, 0, 0], [.30, .40, .12], W, mirror="x")], at=[0, .184, .222], rotate=[-15, 0, 0]),
+        grp("tongue", [ball("blade", [-.034, 0, 0], [.316, .39, .11], W, mirror="x")], at=[0, .184, .218], rotate=[-12, 0, 0]),
     ]
     z = front(body)
     def cut(n, pts, r=.0105, off=.002, c=WD, **k): return spl(n, on(z, pts, r, off), c, mode="sub", mirror="x", **k)
@@ -196,7 +196,7 @@ def mask_punu():
                       ball("tragus", [-.012, -.004, .008], [.016, .026, .018], HA, blend=.004), ball("lobe", [-.004, -.038, .006], [.026, .026, .026], HA, blend=.006)],
               at=[.143, .190, .040], rotate=[0, 0, -8], mirror="x")
     crest = grp("crest", [ball("lobe", [.017, .372, .036], [.162, .218, .138], HA)] +
-                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(10)] + [box("hairline", [.227, .791, 0], [1.4, 1, 1], HA, rotate=[0, 0, -27], mode="intersect")], mirror="x")
+                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(10)] + [box("hairline", [.227, .803, 0], [1.4, 1, 1], HA, rotate=[0, 0, -27], mode="intersect")], mirror="x")
     tress = grp("tress", [spl("lobe", [(.080, .322, .030, .038), (.118, .322, .030, .038), (.148, .292, .030, .026), (.166, .250, .030, .010)], HA)] +
                 [cyl(f"comb{i}", [.075, .240, .05], .048+.0125*i, .4, HD, axis="z", mode="seam", blend=.005) for i in range(6)], mirror="x")
     band = spl("band", [(0, .352, .098, .011), (.045, .345, .094, .011), (.085, .320, .080, .011), (.112, .280, .062, .011), (.1215, .235, .050, .011)], HA, mirror="x")
