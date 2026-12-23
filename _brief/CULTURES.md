@@ -40,6 +40,7 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 - **Decoration on a bulge** (beads on a pouch, paint on a mask): one layer per colour, all its patches as straight prisms in ONE group, clipped once by ONE cheap inflated copy of the body (a single ellipsoid or rounded cube, 0.5% larger). Not the whole body again for every patch: two bags got 300 shapes that way.
 
 ## Known traps
+- **Build time:** a piece builds in under 30 seconds. `repeat` on a GROUP copies it for every step (22 x 10 copies of a ring took 4.5 minutes): put big repeats on a single shape, use a few long grooves or seams instead of hundreds of small parts, and never repeat in two directions on groups.
 - `mode: "paint"` shows nothing in the render: do not use it. Make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 - `repeat`ed shapes inside a `sub` group: put the repeat on a group. No `"mirror": null`. A `seam` or `sub` that comes first in its group is added as a solid.
