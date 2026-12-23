@@ -188,34 +188,38 @@ def stairs_spiral():
 
 
 def stairs_curved():
-    N, R = 8, .16; th = 90/N; ri, ro = 1.94, 2.2; px, pz = -1.1, 1.1
-    parts, wall = [], []
+    N, R = 8, .16; th = 90/N; ri, ro = 1.94, 2.2; px, pz = -1.1, 1.1; big = 2*ro+.6
+    steps = []
     for i in range(N):
-        a = i*th; top = (i+1)*R
-        parts.append(wedge(f"step{i}", a, a+th+1.2, top-.09, top, ri+.04, STONE_L if i % 2 else "#a39c85", nose=.035,
-                           cuts=[arcjoint("joint", .95 if i % 2 else 1.32, a+th/2, top-.04, h=.2)]))
-        parts.append(wedge(f"riser{i}", a, a+th+.6, 0, top-.08, ri, STONE))
-        if i % 2: continue
-        top += R; th2 = 2*th
-        wall.append(wedge(f"seg{i}", a-(1 if not i else 0), a+th2+.3, 0, top+.2, ro, STONE, cuts=[cyl("bore", [0, 1, 0], ri, 4, STONE, mode="sub")]))
-        wall.append(wedge(f"cope{i}", a+.35, a+th2-.1, top+.19, top+.31, ro+.04, STONE_L, round=.08, cuts=[cyl("bore", [0, top+.25, 0], ri-.04, 1, STONE_L, mode="sub")]))
-
-    def shell(n, r, y): return grp(n, [cyl("o", [0, y, 0], r+.025, .026, JOINT), cyl("i", [0, y, 0], r-.025, .1, JOINT, mode="sub")], mode="sub")
-    beds = [shell(f"bed{k}", ro, .28*(k+1)) for k in range(4)]
-    heads = []
+        a = i*th; top = (i+1)*R; u = math.radians(a); c = STONE_L if i % 2 else "#a39c85"; y1 = top+.36
+        def turned(nm, r, z, y, size, ang=a, **k):
+            v = math.radians(ang)
+            return box(nm, [r*math.cos(v)+z*math.sin(v), y, -r*math.sin(v)+z*math.cos(v)], size, STONE, rotate=[0, ang, 0], **k)
+        steps.append(grp(f"step{i}", [
+            cyl("cope", [0, top+.3, 0], ro+.04, .1, STONE_L, round=.08),
+            cyl("wall", [0, (top+.26)/2, 0], ro, top+.26, STONE),
+            cyl("bore", [0, 1, 0], ri, 4, STONE, mode="sub"),
+            cyl("riser", [0, (top-.08)/2, 0], ri, top-.08, STONE),
+            cyl("tread", [0, top-.045, 0], ri+.04, .09, c),
+            turned("joint", 1.32 if i % 2 else .95, 0, top-.04, [J, .2, .5], a+th/2, mode="sub"),
+            turned("recess", ri/2, .03, (top-.09)/2, [ri-.04, top-.09, .05], mode="sub"),
+            turned("from", 0, .035-big/2, y1/2, [2*big, y1+.2, big], mode="intersect"),
+            turned("to", 0, big/2, y1/2, [2*big, y1+.2, big], a+th+.6, mode="intersect"),
+            sector_box(a, a+th+.6, 0, y1, ro+.04, STONE)]))
+    H = N*R
+    beds = grp("beds", [cyl("o", [0, 0, 0], ro+.025, .026, JOINT), cyl("i", [0, 0, 0], ro-.025, .1, JOINT, mode="sub")], at=[0, .7, 0], repeat=lin(ny=4, sy=.28), mode="sub")
     heads = [grp(f"heads{k}", [box("h", [ro, 0, 0], [.05, .28, J], JOINT)], at=[0, .14+.28*k, 0], rotate=[0, 8+7*(k % 2), 0], mode="sub",
                  repeat={"radial": 24, "radius": 0, "axis": "y"}) for k in range(5)]
-    H = N*R
-    end = [grp("end_beds", [box("b", [0, .7, -(ri+.02)/2], [.05, .026, ri], JOINT, repeat=lin(ny=4, sy=.28))], mode="sub"),
-           grp("end_heads", [box("h", [0, k, -1.15], [.05, .28, .026], JOINT, repeat=lin(nz=3, sz=.55)) for k in (.42, .98)] +
-                            [box("h2", [0, k, -1.0], [.05, .28, .026], JOINT, repeat=lin(nz=3, sz=.6)) for k in (.14, .7)], mode="sub")]
+    end = [box("end_beds", [0, .7, -(ri+.02)/2], [.05, .026, ri], JOINT, mode="sub", repeat=lin(ny=4, sy=.28)),
+           box("end_heads", [0, .7, -1.0], [.05, .28, .026], JOINT, mode="sub", repeat=lin(ny=2, nz=3, sy=.56, sz=.6))]
     newel = grp("Newel", [cyl("drum", [0, (H+.12)/2, 0], .3, H+.12, STONE, round=.04),
                           grp("beds", [cyl("o", [0, 0, 0], .35, .024, JOINT), cyl("i", [0, 0, 0], .275, .1, JOINT, mode="sub")], at=[0, .7, 0], repeat=lin(ny=4, sy=.3), mode="sub"),
                           cyl("cap", [0, H+.16, 0], .33, .09, STONE_L, round=.2)])
-    worn = [grp(f"worn{i}", [ball("scoop", [r, (i+1)*R+.008, .02], [w, .06, .12], STONE_L)], rotate=[0, i*th, 0], mode="sub", blend=.012) for i, r, w in ((0, 1.1, .5), (2, 1.5, .36), (4, .8, .3), (6, 1.3, .4))]
-    chip = grp("chip", [box("c", [ro+.04, H/4+.31, 0], [.14, .12, .14], STONE_D, rotate=[30, 40, 25])], rotate=[0, th+.5, 0], mode="sub")
-    return "Curved stair: quarter turn of eight fanned steps round a corner newel, inside a solid curved outer wall with stepped coping.", [
-        L("Stone", [grp("Stair", parts+[grp("Wall", [grp("solid", wall[0::2]+beds+heads), grp("coping", wall[1::2])])]+end+[newel]+worn+[chip], at=[px, 0, pz]), bound((-1.5, 0, -1.2), (1.2, 1.7, 1.5), STONE)])]
+    worn = grp("worn", [ball(f"scoop{i}", polar(r, i*th-.9, (i+1)*R+.008), [w, .06, .12], STONE_L, rotate=[0, i*th, 0])
+                        for i, r, w in ((0, 1.1, .5), (2, 1.5, .36), (4, .8, .3), (6, 1.3, .4))], mode="sub", blend=.012)
+    chip = box("chip", polar(ro+.04, th+.5, 2*R+.35), [.14, .12, .14], STONE_D, rotate=[30, 40, 25], mode="sub")
+    return "Curved stair: quarter turn of eight fanned steps round a corner newel, inside a curved outer wall whose coping climbs one riser a tread.", [
+        L("Stone", [grp("Stair", steps+[beds]+heads+end+[newel, worn, chip], at=[px, 0, pz]), bound((-1.5, 0, -1.2), (1.2, 1.7, 1.5), STONE)])]
 
 
 def stairs_timber():
@@ -231,26 +235,30 @@ def stairs_timber():
     deck = grp("Deck", [grp("planks", [box("p", [0, H-.028, 0], [1.03, .055, (zd-zb)/4-.014], PLANK, round=.1)], at=[0, 0, (zd+zb)/2], repeat=lin(nz=4, sz=(zd-zb)/4)),
                         box("bearer", [.53, H-.12, (zd+zb)/2], [.09, .14, zd-zb+.1], OAK_D, round=.08, mirror="x"),
                         box("cross_f", [0, H-.12, zd-.02], [1.2, .14, .09], OAK_D, round=.08), box("cross_b", [0, H-.12, zb+.08], [1.36, .14, .09], OAK_D, round=.08)])
-    zf, zr = zd-.02, zb+.08; hp = H+.46
-    posts = grp("Posts", [box("front", [.63, hp/2, zf], [.12, hp, .12], OAK, round=.1),
-                          box("rear", [.63, (hp+.05)/2, zr], [.12, hp+.05, .12], OAK, round=.1),
-                          box("top_chip", [.7, hp+.04, zr+.07], [.1, .1, .1], OAK_D, mode="sub", rotate=[35, 45, 20]),
+    zf, zr, zs0 = zd-.02, zb+.08, z0-.12; hp = H+1.0; fp = line(zs0)+.98
+    def post(nm, z, h): return box(nm, [.63, h/2, z], [.12, h, .12], OAK, round=.25)
+    posts = grp("Posts", [post("foot", zs0, fp), post("front", zf, hp), post("rear", zr, hp),
                           box("check_f", [.69, .7, zf+.015], [.03, .5, .008], OAK_D, mode="sub")], mirror="x")
+    zr_m = (zs0+zf)/2
+    rails = grp("Rails", [box(f"slope{i}", [.63, line(zr_m)+h, zr_m], [w, w, (zs0-zf)/c_], OAK_L, round=.5, rotate=[a, 0, 0]) for i, (h, w) in enumerate(((.86, .09), (.45, .065)))]
+                + [box(f"level{i}", [.63, H+h, (zf+zr)/2], [w, w, zf-zr], OAK_L, round=.5) for i, (h, w) in enumerate(((.875, .09), (.465, .065)))], mirror="x")
+    back_rails = grp("Back_rails", [box("top", [0, H+.875, zr], [1.26, .085, .085], OAK_L, round=.5), box("mid", [0, H+.465, zr], [1.26, .06, .06], OAK_L, round=.5)])
     dz = zf-zr
     def brace(nm, x, y0, y1, c=OAK_L):
         ang = math.degrees(math.atan2(y1-y0, dz))
-        return box(nm, [x, (y0+y1)/2, (zf+zr)/2], [.06, .09, math.hypot(dz, y1-y0)], c, round=.1, rotate=[ang, 0, 0])
-    trestle = grp("Trestle", [box("rail", [.63, .6, (zf+zr)/2], [.07, .1, dz], OAK_D, round=.1), brace("brace", .63, .66, H-.14)], mirror="x")
+        return box(nm, [x, (y0+y1)/2, (zf+zr)/2], [.05, .09, math.hypot(dz, y1-y0)], c, round=.1, rotate=[ang, 0, 0])
+    trestle = grp("Trestle", [box("rail", [.63, .6, (zf+zr)/2], [.07, .1, dz], OAK_D, round=.1), brace("brace", .645, .66, H-.14), brace("brace2", .615, H-.14, .66, OAK)], mirror="x")
     back = grp("Back_brace", [box("rail", [0, .6, zr], [1.2, .1, .07], OAK_D, round=.1),
                               box("diag", [0, (.66+H-.18)/2, zr], [math.hypot(1.16, H-.84), .09, .055], OAK_L, round=.1, rotate=[0, 0, math.degrees(math.atan2(H-.84, 1.16))])])
     peg = lambda nm, y, z, x=.69: cyl(nm, [x, y, z], .022, .05, OAK_D, axis="x", round=.3)
-    pegs = grp("Pegs", [peg("p1", H-.12, zf), peg("p2", H-.12, zr), peg("p3", .6, zf), peg("p4", .6, zr)]
+    joints = [(line(zs0)+.86, zs0), (line(zs0)+.45, zs0)]+[(y, z) for z in (zf, zr) for y in (H+.875, H+.465, H-.12, .6)]
+    pegs = grp("Pegs", [peg(f"p{k}", y, z) for k, (y, z) in enumerate(joints)]
                + [peg(f"s{k}", line(z)-.07, z, x=.578) for k, z in enumerate((z0-.1, (z0+zd)/2, zd+.2))], mirror="x")
-    return "Timber stair: open plank treads housed in two strings, up to a plank landing on a braced, pegged trestle.", [
-        L("Wood", [strings, tr, deck, posts, trestle, back, pegs,
+    return "Timber stair: open plank treads housed in two strings, with post-and-rail handrails, up to a railed plank landing on a braced, pegged trestle.", [
+        L("Wood", [strings, tr, deck, posts, rails, back_rails, trestle, back, pegs,
                    ball("worn1", [-.1, 3*R+.006, z0-2*T+.015], [.42, .04, .1], OAK_L, mode="sub", blend=.008),
                    ball("worn2", [.12, 7*R+.006, z0-6*T+.015], [.36, .04, .1], OAK_L, mode="sub", blend=.008),
-                   bound((-.73, 0, zb-.08), (.73, H+.56, z0+.25), OAK)])]
+                   bound((-.73, 0, zb-.08), (.73, H+1.05, z0+.25), OAK)])]
 
 
 def bound(lo, hi, c):
@@ -264,4 +272,4 @@ if __name__ == "__main__":
         if len(sys.argv) > 1 and f.__name__ not in sys.argv[1:]: continue
         about, layers = f()
         d = ROOT/"fantasy/architecture/stairs"/f.__name__/"candidates"; d.mkdir(exist_ok=True)
-        json.dump({"about": about, "layers": layers}, open(d/"c01.json", "w"))
+        json.dump({"about": about, "layers": layers}, open(d/("c02.json" if f in (stairs_curved, stairs_timber) else "c01.json"), "w"))
