@@ -38,16 +38,16 @@ def leaf_row_small(n, y, r, count, a0, h, w, out):
 def acanthus(R, w=.22, h=.3, t=.04):
     """Broad leaf shell curved round a bell of radius R-t, facing +z, foot at (0, 0, R): 5 lobes, three grooves, rolled lip."""
     ex = lambda dy: w/2*math.sqrt(max(0, 1-(dy/(h/2))**2))
-    groove = lambda n, pts, **k: spl(n, [[x, y, math.sqrt((R+.004)**2-x*x), .01] for x, y in pts], JOINT, mode="sub", blend=.006, **k)
+    groove = lambda n, pts, **k: spl(n, [[x, y, math.sqrt((R+.006)**2-x*x), .01] for x, y in pts], JOINT, mode="sub", blend=.006, **k)
     return [cyl("outer", [0, h/2, 0], R, h+.1, STONE_L, axis="y"), cyl("inner", [0, h/2, 0], R-t, h+.2, STONE_L, mode="sub"),
             ball("outline", [0, h/2, R], [w, h, .3], STONE_L, mode="intersect"),
-            cyl("notch_lo", [ex(-.03)+.006, h/2-.03, R], .022, .3, STONE_D, axis="z", mode="sub", mirror="x"),
-            cyl("notch_hi", [ex(.06)+.006, h/2+.06, R], .022, .3, STONE_D, axis="z", mode="sub", mirror="x"),
+            cyl("notch_lo", [ex(-.03)+.004, h/2-.03, R], .027, .3, STONE_D, axis="z", mode="sub", mirror="x"),
+            cyl("notch_hi", [ex(.06)+.004, h/2+.06, R], .027, .3, STONE_D, axis="z", mode="sub", mirror="x"),
             groove("mid", [(0, h*.08), (0, h*.45), (0, h*.82)]),
             groove("side_lo", [(.012, h*.1), (.04, h*.28), (.072, h*.36)], mirror="x"),
             groove("side_hi", [(.012, h*.36), (.034, h*.56), (.062, h*.66)], mirror="x"),
             spl("neck", [[0, h*.86, R-t/2, .024], [0, h*1.0, R+.02, .026], [0, h*.98, R+.058, .024]], STONE_L, blend=.02),
-            cyl("lip", [0, h*.95, R+.062], .025, .11, STONE_L, axis="x", round=1, blend=.02)]
+            cyl("lip", [0, h*.95, R+.062], .026, .14, STONE_L, axis="x", round=1, blend=.02)]
 
 
 def acanthus_row(n, y, R, a0, tilt, w=.22, h=.3):

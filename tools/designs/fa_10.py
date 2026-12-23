@@ -56,26 +56,35 @@ def course(n, y, h, zf, proj, W=3.0):
                    grp("joints", [box("j", [.19, y+h/2, zf+proj], [.022, h+.1, .06], JOINT)], repeat=lin(nx=4, sx=.72), mode="sub")])
 
 
-def corbel(y0, step, w, zf, out, c=STONE):
-    """Long three-step corbel on the face zf, its top step reaching zf+out."""
-    k = []
-    for i, f in enumerate((.36, .68, 1.0)):
-        d = out*f+.08
-        k.append(box(f"step{i}", [0, y0+step*(i+.5), zf-.08+d/2], [w-.02*(2-i), step+.02, d], [c, STONE, STONE_L][i], round=.22))
-        k.append(box(f"nose{i}", [0, y0+step*i, zf+out*f], [w+.1, step*.55, step*.55], c, mode="sub", rotate=[45, 0, 0]))
+def corbel(y0, h, w, zf, out, q):
+    """Three stacked stones on the face zf, each out/3 further, quarter-round lower front edge, thin joints."""
+    zb, step, k = zf-.04, out/3, []
+    for i in range(3):
+        a, b, f = y0+h*i, y0+h*(i+1)-.014, zf+step*(i+1); c = [STONE, STONE, STONE_L][i]
+        k += [box(f"back{i}", [0, (a+b)/2, (zb+f-q)/2], [w, b-a, f-q-zb], c),
+              box(f"top{i}", [0, (a+q+b)/2, (zb+f)/2], [w, b-a-q, f-zb], c),
+              cyl(f"quarter{i}", [0, a+q, f-q], q, w, c, axis="x")]
+        if i < 2: k.append(box(f"joint{i}", [0, b+.007, (zb+f-.025)/2], [w-.03, .03, f-.025-zb], JOINT))
     return grp("corbel", k)
 
 
-def arch_row(n, pitch, cw, y0, step, zf, out, band, **k):
-    """Round arches on three-step corbels along 3.0 m: corbels at every pitch (halves at the ends), radial joints."""
-    bays = round(3.0/pitch); ys = y0+3*step; r = (pitch-cw)/2; top = ys+r+band; d = out+.08
-    arch = [cyl("hole", [0, ys, zf], r, 2*d+.2, STONE_D, axis="z")]
-    arch += [box(f"joint{a}", [(r+.04)*math.cos(math.radians(a)), ys+(r+.04)*math.sin(math.radians(a)), zf+out], [.02, .09, .06], JOINT, rotate=[0, 0, a-90]) for a in (38, 90, 142)]
-    kids = [grp("Band", [box("band", [0, (ys+top)/2, zf-.08+d/2], [3.0, top-ys, d], STONE, round=0),
-                         grp("arches", arch, repeat=lin(nx=bays, sx=pitch), mode="sub")]),
-            grp("Corbels", [corbel(y0, step, cw, zf, out)], repeat=lin(nx=bays+1, sx=pitch)),
-            box("ends", [0, (y0+top)/2, zf], [3.0, top-y0+.2, 4*d], STONE, mode="intersect")]
-    return grp(n, kids, **k), top
+def corbels(n, bays, y0, h, w, zf, out, q):
+    """Corbels at every pitch along 3.0 m, halves at the ends so copies tile."""
+    return grp(n, [grp("row", [corbel(y0, h, w, zf, out, q)], repeat=lin(nx=bays+1, sx=3.0/bays)),
+                   box("ends", [0, y0+1.5*h, zf], [3.0, 3*h+.2, 2*out+.4], STONE, mode="intersect")])
+
+
+def arch_row(n, bays, w, y0, h, zf, out, q, rw, thick, band):
+    """Corbels carrying a thin projecting front with a round arch cut through it per bay (open slot behind), 7 wedge stones each."""
+    pitch = 3.0/bays; ys = y0+3*h; r = (pitch-w)/2; top = ys+r+band; f = zf+out
+    front = grp("Front", [box("slab", [0, (ys+top)/2, f-thick/2], [3.0, top-ys, thick], STONE),
+                          grp("arches", [cyl("hole", [0, ys, f-thick/2], r, thick+.2, STONE_D, axis="z")], repeat=lin(nx=bays, sx=pitch), mode="sub")])
+    ring = [cyl("o", [0, 0, 0], r+rw, .08, STONE_L, axis="z"), cyl("i", [0, 0, 0], r, .4, STONE_L, axis="z", mode="sub"),
+            box("upper", [0, .5, 0], [2, 1, 1], STONE_L, mode="intersect")]
+    for i in range(1, 7):
+        a = math.radians(180*i/7)
+        ring.append(box(f"wedge{i}", [(r+rw/2)*math.cos(a), (r+rw/2)*math.sin(a), 0], [.016, rw+.05, .3], JOINT, rotate=[0, 0, 180*i/7-90], mode="seam", blend=.016))
+    return [front, grp("Rings", [grp("ring", ring)], at=[0, ys, f-.01], repeat=lin(nx=bays, sx=pitch)), corbels(n, bays, y0, h, w, zf, out, q)], top
 
 
 def chip(n, at, s, rot=(20, 40, 30)):
@@ -83,47 +92,49 @@ def chip(n, at, s, rot=(20, 40, 30)):
 
 
 def battlement_corbels():
-    zf, step = .12, .17
-    k = [wall("Lower_wall", 0, .74, 3, t=.37, z=-.065)]
-    k.append(grp("Corbels", [corbel(.2, step, .22, zf, .29)], repeat=lin(nx=6, sx=.5)))
-    k.append(course("String", .71, .13, zf, .36))
-    k.append(wall("Parapet", .83, 1.47, 8, z=.15))
-    k += merlons(1.47, .15, .5, 4, .75, .46, .36)
-    k += [chip("chip_a", [-1.37, 1.98, .44], .13), chip("chip_b", [.61, 1.97, .43], .1, (35, 20, 45)), chip("chip_c", [.75, .84, .5], .1)]
-    return ("Mass: kit wall below, parapet brought forward on six stepped block corbels and a string course; four capped merlons, half crenels at the ends so copies tile. A few chipped corners.",
+    zf, yb, h, zp, t = .1, .22, .18, .25, .6
+    top = yb+3*h
+    k = [wall("Base", 0, yb, 3, t=.35, z=-.075, proud=3),
+         box("plain", [0, (yb+top)/2, -.075], [3.0, top-yb, .35], STONE),
+         grp("Corbels", [corbel(yb, h, .26, zf, .45, .13)], repeat=lin(nx=5, sx=.6)),
+         grp("Lintel", [box("lintel", [0, top+.06, .19], [3.0, .12, .78], STONE_L, round=.05),
+                        grp("j", [box("j", [0, top+.06, .58], [.018, .2, .08], JOINT)], repeat=lin(nx=4, sx=.6), mode="sub")]),
+         wall("Parapet", top+.12, top+.76, 8, t=t, z=zp)]
+    k += merlons(top+.76, zp, t, 4, .75, .46, .36)
+    k += [chip("chip_a", [-1.37, top+1.27, .59], .13), chip("chip_b", [.61, top+1.26, .59], .1, (35, 20, 45)), chip("chip_c", [.9, top+.11, .59], .09)]
+    return ("Mass: thin plain wall, five three-stone corbels (quarter-round noses) carrying a flat lintel and the parapet; four capped merlons, half crenels at the ends so copies tile.",
             [L("Stone", k, .9)])
 
 
 def battlement_machicolated():
-    zf = .12
-    arches, top = arch_row("Machicolations", .5, .17, 0, .2, zf, .3, .1)
-    k = [wall("Lower_wall", 0, top, 5, t=.37, z=-.065), arches, course("String", top-.01, .12, zf, .36)]
-    y = top+.1; ym = y+.56
-    k.append(wall("Parapet", y, ym, 12, z=.17, extra=[slit("slits", [0, ym-.13, 0], .3, .8, repeat=lin(nx=3, sx=1.0))]))
-    k += merlons(ym, .17, .5, 3, 1.0, .62, .42, slot=True)
-    k += [chip("chip_a", [1.33, ym+.55, .46], .13), chip("chip_b", [-.31, ym+.54, .45], .1, (35, 20, 45))]
-    return ("Mass: kit wall, a row of six round arches on long three-step corbels with radial joints, string course, parapet; three wide capped merlons with through arrow slits running down into the wall.",
+    zf, yb, zp, t = .1, .22, .25, .6
+    arches, top = arch_row("Corbels", 4, .26, yb, .7/3, zf, .45, .14, .11, .16, .14)
+    k = [wall("Base", 0, yb, 5, t=.35, z=-.075, proud=3),
+         box("plain", [0, (yb+top)/2, -.075], [3.0, top-yb, .35], STONE)]+arches+[course("String", top-.005, .12, zf, .49)]
+    y = top+.11; ym = y+.56
+    k.append(wall("Parapet", y, ym, 12, t=t, z=zp, extra=[slit("slits", [0, ym-.13, 0], .3, .9, repeat=lin(nx=3, sx=1.0))]))
+    k += merlons(ym, zp, t, 3, 1.0, .62, .42, slot=True)
+    k += [chip("chip_a", [1.33, ym+.55, .59], .13), chip("chip_b", [-.31, ym+.54, .59], .1, (35, 20, 45))]
+    return ("Mass: plain wall, four bays of tall three-stone corbels carrying a thin front with round arches cut through (open machicolation slot behind), seven wedge stones each; string course, parapet, three slit merlons.",
             [L("Stone", k, .9)])
 
 
 def parapet_corbelled():
-    zc, step = .4, .1
-    core = [wall("Core", 0, .7, 21, t=.8, proud=4)]
-    arches, top = arch_row("Arches", .375, .13, .05, step, zc, .24, .07)
-    zp = .55
-    side = [arches, course("String", top-.01, .1, zc, .31),
-            wall("Parapet", top+.08, top+.42, 23, t=.24, z=zp, proud=3)]
-    side += merlons(top+.42, zp, .24, 5, .6, .34, .27)
+    zc, yb, h, zp = .4, .2, .14, .58
+    arches, top = arch_row("Corbels", 6, .18, yb, h, zc, .3, .08, .08, .12, .09)
+    core = [wall("Core", 0, yb, 21, t=2*zc, proud=3), box("plain", [0, (yb+top)/2, 0], [3.0, top-yb, 2*zc], STONE)]
+    side = arches+[course("String", top-.005, .1, zc, .34),
+                   wall("Parapet", top+.09, top+.43, 23, t=.24, z=zp, proud=3)]
+    side += merlons(top+.43, zp, .24, 5, .6, .34, .27)
     k = core+[grp("Sides", side, mirror="z")]
-    # walk: flagstones between the parapets
-    y = top+.09
-    deck = [box("deck", [0, (.6+y)/2, 0], [3.0, y-.6, .98], STONE_D),
-            grp("long", [box("j", [0, y, .15], [3.2, .05, .018], JOINT, mirror="z")], mode="sub"),
-            grp("cross", [box("j", [0, y, 0], [.018, .05, .3], JOINT)], repeat=lin(nx=5, sx=.6), mode="sub"),
-            grp("cross_side", [box("j", [.27, y, .31], [.018, .05, .31], JOINT, mirror="z")], repeat=lin(nx=5, sx=.6), mode="sub")]
-    k.append(grp("Walk", deck))
-    k += [chip("chip_a", [-1.03, top+.83, .69], .09), chip("chip_b", [.77, top+.82, -.69], .09, (35, 20, 45))]
-    return ("Mass: walk-top core with flagstone deck; one side (small arches on short corbels, string course, parapet with five merlons) mirrored to the other. Tiles along x.",
+    # walk: flagstones, just above the string course so their joints stay open
+    y = top+.13
+    cross = lambda n, x, z, d: grp(n, [box("j", [x, y, z], [.024, .07, d], JOINT)], repeat=lin(nx=5, sx=.6), mode="sub")
+    k.append(grp("Walk", [box("deck", [0, y-.07, 0], [3.0, .14, .96], STONE),
+                          grp("long", [box("j", [0, y, z], [3.2, .07, .024], JOINT) for z in (-.16, .16)], mode="sub"),
+                          cross("cross", 0, 0, .32), cross("cross_f", .3, .32, .34), cross("cross_b", .17, -.32, .34)]))
+    k += [chip("chip_a", [-1.03, top+.84, .72], .09), chip("chip_b", [.77, top+.83, -.72], .09, (35, 20, 45))]
+    return ("Mass: walk-top core with flagstone deck; one side (six arches on three-stone corbels, string course, parapet with five merlons) mirrored to the other. Tiles along x.",
             [L("Stone", k, .9)])
 
 
