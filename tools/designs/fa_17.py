@@ -149,25 +149,12 @@ def bed_straw():
             grp("slats_a", [box("slat", [0, 0, 0], [1.22, .05, .15], OAK, round=.12)], at=[.008, .235, 0], repeat=lin(nz=5, sz=.414)),
             grp("slats_b", [box("slat", [0, 0, 0], [1.18, .05, .15], OAK_L, round=.12, rotate=[0, 1.2, 0])], at=[-.012, .237, 0], repeat=lin(nz=4, sz=.414))]
 
-    def bundle(n, at, length, yaw, c, tilt=0, pair=0):
-        """A flat bound sheaf along z: grooved pill with three stalks fanning out of each end. pair > 0: a second one that far along x."""
-        w = r.uniform(.14, .18); e = length/2
-        k = [box("sheaf", [0, 0, 0], [w, .056, length], c, round=1),
-             grp("grooves", [box("g", [0, .028, 0], [.008, .022, length*.92], "#8c7238")], repeat=lin(nx=4, sx=w*.2), mode="sub")]
-        for j, (x, a) in enumerate(((-.3, -.32), (0, .04), (.3, .3))):
-            d = r.uniform(.06, .11); q = a+r.uniform(-.08, .08)
-            k.append(rod(f"end{j}", [round(x*w, 3), 0, round(e-.07, 3)], [round(x*w+d*math.sin(q), 3), round(r.uniform(-.008, .012), 3), round(e-.02+d*math.cos(q), 3)], .011, STRAWS[(j+int(at[2]*10)) % 3]))
-        k += [{**x, "name": "tail"+x["name"], "from": [x["from"][0], x["from"][1], -x["from"][2]], "to": [-x["to"][0]*.9, x["to"][1], -x["to"][2]]} for x in k[2:]]
-        g = grp("one", k)
-        return grp(n, [g], at=at, rotate=[tilt, yaw, 0], **({"repeat": lin(nx=2, sx=pair)} if pair else {}))
-    # (x, y, z, length, yaw, pair spacing, tilt): three layers, highest in the middle
-    heap = []
-    for i, (x, y, z, l, yaw, pr, tilt) in enumerate((
-            (0, .285, -.6, .52, 5, .5, 0), (-.02, .283, -.14, .56, -9, .62, 0), (.02, .287, .3, .55, 11, .56, 0), (0, .284, .68, .48, -6, .48, 0),
-            (.01, .29, .02, .58, 3, .3, 0), (-.04, .322, -.42, .5, -24, .36, 0), (.05, .326, .06, .57, 20, .38, 0), (-.02, .318, .5, .46, -17, .32, 3),
-            (0, .34, -.62, .44, 62, 0, 0), (-.2, .326, .16, .42, -64, 0, 0), (.02, .357, -.2, .52, 13, .2, 0), (.01, .358, .27, .5, -12, .18, 0),
-            (.03, .383, .03, .46, 38, 0, 0), (.24, .325, .62, .36, 55, 0, 0), (-.27, .325, -.2, .4, 4, 0, -4))):
-        heap.append(bundle(f"bundle{i}", [x, y, z], l, yaw, STRAWS[i % 3], tilt, pr))
+    # loose straw: whole-bed layers of thin stalks, each layer one repeated shape at its own angle (cheap), smaller towards the top
+    heap = [box("bed_of_straw", [0, .275, 0], [.7, .06, 1.7], "#8c7238", round=.6)]
+    for i, (y, yaw, nx, nz, h, sx) in enumerate(((.305, 7, 18, 4, .25, .041), (.312, -19, 15, 4, .22, .045), (.322, 33, 12, 4, .2, .052), (.33, -8, 16, 4, .23, .04),
+                                                 (.342, -47, 9, 3, .19, .061), (.35, 17, 12, 3, .22, .043), (.36, 64, 7, 3, .17, .071), (.37, -26, 9, 3, .2, .044), (.382, 5, 8, 2, .21, .037))):
+        heap.append(grp(f"layer{i}", [box("stalks", [0, 0, 0], [.026, .026, 2*h], STRAWS[i % 3], round=1, repeat=lin(nx=nx, nz=nz, sx=sx, sz=h*1.9))],
+                        at=[(-.02, .02, 0)[i % 3], y, (.03, -.05, .01, -.02)[i % 4]], rotate=[(0, .6, -.6)[i % 3], yaw, 0]))
     loose = []
     for i in range(12):       # stalks working out from under the edges
         s_ = 1 if i % 2 else -1; z = -.75+i*.14+r.uniform(-.04, .04); y = .27
@@ -175,14 +162,15 @@ def bed_straw():
     for i, (s_, z) in enumerate(((1, .86), (-1, 0), (-1, -.86))):
         loose.append(rod(f"floor{i}", [s_*.565, .011, z], [s_*.73, .011, round(z+r.uniform(-.14, .14), 3)], .01, STRAWS[i]))
     C, C2 = "#76644c", "#8a775a"
-    cover = grp("Thrown", [box("body", [0, .31, .65], [1.14, .22, .6], C, round=.3),
-                           ball("fold_a", [.2, .395, .62], [.16, .07, .55], C2, blend=.05, rotate=[0, 28, 0]),
-                           ball("fold_b", [-.22, .39, .7], [.14, .065, .5], C, blend=.05, rotate=[0, -38, 0]),
-                           ball("fold_c", [.02, .4, .42], [.7, .06, .1], C2, blend=.04, rotate=[0, 8, 0]),
-                           box("inner", [0, .185, .65], [1.075, .39, .8], C, round=.2, mode="sub"),
-                           ball("crease", [-.02, .435, .72], [.1, .06, .5], C, mode="sub", blend=.04, rotate=[0, 47, 0]),
-                           *[ball(f"hem{i}", [x, .2, z], [sx, sy, sz], C, mode="sub", blend=.02) for i, (x, z, sx, sy, sz) in
-                             enumerate(((.57, .45, .3, .14, .2), (.57, .77, .3, .09, .22), (-.57, .6, .3, .16, .24), (-.57, .88, .3, .08, .16)))]],
+    cover = grp("Thrown", [box("body", [0, .335, .62], [1.1, .14, .5], C, round=.9),
+                           ball("fold_a", [.2, .385, .6], [.13, .075, .5], C2, blend=.06, rotate=[0, 32, 0]),
+                           ball("fold_b", [-.2, .385, .68], [.12, .07, .44], C, blend=.06, rotate=[0, -40, 0]),
+                           ball("fold_c", [.02, .39, .42], [.66, .065, .11], C2, blend=.05, rotate=[0, 9, 0]),
+                           ball("fold_d", [-.44, .34, .52], [.14, .1, .28], C, blend=.06, rotate=[0, 20, 0]),
+                           box("inner", [0, .2, .62], [1.0, .33, .8], C, round=.5, mode="sub", blend=.02),
+                           ball("crease", [-.02, .425, .66], [.09, .06, .44], C, mode="sub", blend=.04, rotate=[0, 47, 0]),
+                           *[cyl(f"hem{i}", [x, .33, z], q, .3, C, mode="sub", blend=.025) for i, (x, z, q) in
+                             enumerate(((.3, .34, .09), (-.12, .33, .06), (-.45, .36, .08), (.56, .55, .07), (-.57, .72, .1), (.4, .9, .08), (-.18, .9, .11)))]],
                  rotate=[0, 0, 0])
     ticking = [pillow("Pillow", [-.02, .43, -.7], .66, .19, .4, turn=-7)]
     return ("Straw bed: low slatted pallet on two beams and six blocks, a thatched heap of grooved straw sheaves with splayed ends and loose stalks, a rough blanket thrown over the foot, a pinched pillow.",
@@ -206,7 +194,7 @@ def cot_hide():
     canvas = sag("Canvas", R0+.02, R0, 1.56, CANVAS, .31)
     lace = [grp(f"lace{j}", [rod("zig", [-.06 if j else .06, .473, .298], [0, .478, .378], .01, ROPE)], at=[0, 0, 0], repeat=lin(nx=12, sx=.125), mirror="z") for j in (0, 1)]
 
-    r = random.Random(8); H, H2 = "#a98a62", "#5d432d"
+    r = random.Random(8); H, H2 = "#a98a62", "#85643f"
     def blob(n, x, z, sx, sz, a=0, **k): return S("cylinder", n, [x, .45, z], [sx, .5, sz], H, rotate=[0, a, 0], **k)
     outline = [blob("belly", -.06, 0, .98, .74), blob("rump", -.45, 0, .46, .56, blend=.09), blob("shoulder", .3, 0, .42, .66, blend=.09),
                blob("neck", .52, .01, .36, .3, 6, blend=.08), blob("head", .68, .03, .2, .19, blend=.05), blob("tail", -.71, -.02, .24, .08, -8, blend=.04),
@@ -220,8 +208,8 @@ def cot_hide():
     back = grp("Back", [sag("skin", R0+.003, R0-.025, 1.7, H, .385), grp("outline", outline, mode="intersect"), *notches])
     def legs(sign):
         # wraps the pole in a quarter ellipse and hangs down outside it
-        wrap = [cyl("o", [0, .32, sign*.37], 1, 1.7, H, axis="x") | {"size": [.2, 1.7, .41]},
-                cyl("i", [0, .32, sign*.37], 1, 2, H, axis="x", mode="sub") | {"size": [.15, 2, .36]},
+        wrap = [cyl("o", [0, .32, sign*.37], 1, 1.7, H, axis="x") | {"size": [.41, 1.7, .2]},
+                cyl("i", [0, .32, sign*.37], 1, 2, H, axis="x", mode="sub") | {"size": [.36, 2, .15]},
                 box("quarter", [0, .45, sign*.47], [2, .3, .2], H, mode="intersect")]
         tongues, cuts = [], []
         for i, (x, a) in enumerate(((.42, 16), (-.45, -14))):
@@ -230,8 +218,8 @@ def cot_hide():
             for j, (dx, y, q) in enumerate(((-.1, .37, .025), (.08, .31, .018), (.11, .42, .018), (-.02, .29, .014))):
                 cuts.append(cyl(f"nick{i}{j}", [x+dx+r.uniform(-.015, .015), y, sign*.45], q, .4, H, axis="z", mode="sub", blend=.008))
         return grp(f"Legs{'f' if sign > 0 else 'b'}", [*wrap, grp("shape", tongues, mode="intersect"), *cuts])
-    ridge = ball("ridge", [-.06, .449, 0], [1.16, .044, .085], H2, blend=.022)
-    hide = grp("Hide", [back, legs(1), legs(-1), ridge])
+    ridge = ball("ridge", [-.06, .457, 0], [1.15, .05, .24], H2, blend=.07)
+    hide = grp("Hide", [back, legs(1), legs(-1), ridge, box("extent", [0, .42, 0], [1.7, .5, 1.3], H, mode="intersect")])
     return ("Camp cot: two long poles on crossed legs, a canvas sagging between them and laced to the poles, one ragged animal hide with a raised dark spine and leg flaps hanging over the sides.",
             [L("Wood", wood), L("Cloth", [canvas], .95), L("Leather", [hide], .9), L("Accent", lace, .9)])
 
@@ -338,4 +326,4 @@ if __name__ == "__main__":
         if len(sys.argv) > 1 and i not in sys.argv[1:]: continue
         about, layers = globals()[i]()
         d = ROOT/"fantasy/props"/cat/i/"candidates"; d.mkdir(exist_ok=True)
-        json.dump({"about": about, "layers": layers}, open(d/("c02.json" if i in ("bed_straw", "cot_hide") else "c01.json"), "w"))
+        json.dump({"about": about, "layers": layers}, open(d/("c03.json" if i in ("bed_straw", "cot_hide") else "c01.json"), "w"))

@@ -255,8 +255,9 @@ def wall_timber_frame():
         ch = math.hypot(qx-px, qy-py); R = (ch*ch/4+sag*sag)/(2*sag); nx, ny = (qy-py)/ch, -(qx-px)/ch
         cx, cy = (px+qx)/2-nx*(R-sag), (py+qy)/2-ny*(R-sag)
         d = .36 if not g else .6
-        return grp(n, [grp("ring", [cyl("o", [r4(cx), r4(cy), 0], r4(R+.08+g), d, c, axis="z"), cyl("i", [r4(cx), r4(cy), 0], r4(R-.08-g), 1, c, axis="z", mode="sub"),
-                                    box("clip", [.94, 1.25, 0], [.9, 1.7, 1], c, mode="intersect")])], mirror="x")
+        # the box comes first so the validator's bounds stay tight round the arc
+        return grp(n, [grp("ring", [box("clip", [.94, 1.25, 0], [.9, 1.7, d], c), cyl("o", [r4(cx), r4(cy), 0], r4(R+.08+g), 1, c, axis="z", mode="intersect"),
+                                    cyl("i", [r4(cx), r4(cy), 0], r4(R-.08-g), 1.4, c, axis="z", mode="sub")])], mirror="x")
     def frame(g, c):
         d = lambda v: v if not g else .6
         return [box("sill_beam", [0, .35, 0], [3.0, .2+2*g, d(.42)], c or OAK_D, round=0 if g else .08),
@@ -268,13 +269,13 @@ def wall_timber_frame():
     wood = frame(0, None)
     # hewn edges: long shallow scoops (x, y, along x?, outward sign)
     def scoop(n, x, y, horiz, side, ln, dp):
-        off = .03-dp
-        return ball(n, [x, r4(y+side*off), 0] if horiz else [r4(x+side*off), y, 0], [ln, .06, .9] if horiz else [.06, ln, .9], OAK_D)
+        dp *= 1.6; off = .03-dp
+        return ball(n, [x, r4(y+side*off), 0] if horiz else [r4(x+side*off), y, 0], [ln, .06, .5] if horiz else [.06, ln, .5], OAK_D)
     sc = [(-.95, .45, True, 1, .5, .018), (.05, .45, True, 1, .4, .014), (1.0, .45, True, 1, .45, .016),
           (-.9, 2.8, True, -1, .45, .016), (.2, 2.8, True, -1, .5, .018), (1.05, 2.8, True, -1, .35, .013),
           (-1.3, .75, False, 1, .4, .016), (-1.3, 1.75, False, 1, .55, .018), (-.58, 1.55, False, -1, .5, .017), (-.38, 2.45, False, 1, .35, .014), (-.38, .72, False, 1, .3, .014),
           (.38, 1.7, False, -1, .45, .018), (.58, 2.5, False, 1, .3, .014), (1.3, 2.4, False, -1, .35, .015), (.38, .7, False, -1, .3, .013),
-          (-.95, 1.145, True, 1, .35, .014), (.08, 2.005, True, -1, .45, .017), (-.1, 1.145, True, 1, .3, .012), (.95, 2.195, True, 1, .35, .014), (.1, .955, True, -1, .4, .014)]
+          (-.68, 1.145, True, 1, .25, .014), (.08, 2.005, True, -1, .45, .017), (-.1, 1.145, True, 1, .3, .012), (.95, 2.195, True, 1, .35, .014), (.1, .955, True, -1, .4, .014)]
     wood.append(grp("hewn", [scoop(f"s{i}", *v) for i, v in enumerate(sc)], mode="sub"))
     checks = [(-.7, 2.91, .55, 1.5), (.75, .345, .5, -2), (-1.42, 1.5, .5, 88), (.5, 1.55, .42, 92), (-.46, .75, .3, 87), (.15, 2.1, .4, 2), (1.41, .85, .35, 91), (.9, 2.9, .3, -3)]
     wood.append(grp("cracks", [box(f"k{i}", [x, y, .21 if y in (2.91, .345, 2.9) else .19], [ln, .009, .07], CK, rotate=[0, 0, t], mirror="z") for i, (x, y, ln, t) in enumerate(checks)], mode="sub"))
