@@ -1,0 +1,274 @@
+{
+ "about": "Railing, base on y=0, 1.00 m long on x and tiling end to end: a chamfered bolted base strip, two posts .50 apart with welded foot collars and cast tees, constant tube top rail at 1.0 and mid rail.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "welded",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "strip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.025,
+        0
+       ],
+       "size": [
+        1.0,
+        0.05,
+        0.12
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bevel",
+       "brush": "cube",
+       "at": [
+        0,
+        0.05,
+        0.06
+       ],
+       "size": [
+        1.2,
+        0.022,
+        0.022
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "z"
+      },
+      {
+       "name": "top",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.0,
+        0
+       ],
+       "size": [
+        0.06,
+        1.0,
+        0.06
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "mid",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.55,
+        0
+       ],
+       "size": [
+        0.038,
+        1.0,
+        0.038
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "posts",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.01,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "post",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.52,
+          0
+         ],
+         "size": [
+          0.048,
+          0.96,
+          0.048
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "foot",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.065,
+          0
+         ],
+         "size": [
+          0.084,
+          0.04,
+          0.084
+         ],
+         "color": "#bcc1c5",
+         "round": 0.25,
+         "blend": 0.012
+        },
+        {
+         "name": "tee_down",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.955,
+          0
+         ],
+         "size": [
+          0.066,
+          0.07,
+          0.066
+         ],
+         "color": "#bcc1c5",
+         "round": 0.2,
+         "blend": 0.012
+        },
+        {
+         "name": "tee_along",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          1.0,
+          0
+         ],
+         "size": [
+          0.076,
+          0.085,
+          0.076
+         ],
+         "color": "#bcc1c5",
+         "round": 0.2,
+         "blend": 0.012,
+         "axis": "x"
+        },
+        {
+         "name": "cross",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.55,
+          0
+         ],
+         "size": [
+          0.064,
+          0.07,
+          0.064
+         ],
+         "color": "#bcc1c5",
+         "round": 0.25,
+         "blend": 0.01
+        },
+        {
+         "name": "cross_along",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.55,
+          0
+         ],
+         "size": [
+          0.054,
+          0.072,
+          0.054
+         ],
+         "color": "#bcc1c5",
+         "round": 0.25,
+         "blend": 0.008,
+         "axis": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "nut0",
+     "brush": "cylinder",
+     "at": [
+      -0.405,
+      0.054,
+      0
+     ],
+     "size": [
+      0.022,
+      0.014,
+      0.022
+     ],
+     "color": "#c4c8cb",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "nut1",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "size": [
+      0.022,
+      0.014,
+      0.022
+     ],
+     "color": "#c4c8cb",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "nut2",
+     "brush": "cylinder",
+     "at": [
+      0.405,
+      0.054,
+      0
+     ],
+     "size": [
+      0.022,
+      0.014,
+      0.022
+     ],
+     "color": "#c4c8cb",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

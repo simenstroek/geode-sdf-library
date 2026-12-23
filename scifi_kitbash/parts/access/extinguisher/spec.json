@@ -1,0 +1,775 @@
+{
+ "about": "Fire extinguisher on a wall bracket (back flat on z=0). One drawn red bottle with foot and neck rings, two clamp straps with buckles and latches on a one-piece bracket plate with saddles and a foot ledge, valve with gauge, carry and squeeze levers, pull pin, and a hose clipped down the side.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "bracket",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.07,
+        0.011
+       ],
+       "size": [
+        0.16,
+        0.66,
+        0.022
+       ],
+       "color": "#9aa0a6",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.08,
+        0.26,
+        0.011
+       ],
+       "size": [
+        0.06,
+        0.06,
+        0.1
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mirror": "x"
+      },
+      {
+       "name": "saddle_low",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.235,
+        0.033
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.05
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.012
+      },
+      {
+       "name": "saddle_high",
+       "brush": "cube",
+       "at": [
+        0,
+        0.085,
+        0.033
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.05
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.012
+      },
+      {
+       "name": "ledge",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.372,
+        0.075
+       ],
+       "size": [
+        0.13,
+        0.026,
+        0.14
+       ],
+       "color": "#9aa0a6",
+       "round": 0.2,
+       "blend": 0.014
+      }
+     ]
+    },
+    {
+     "name": "bottle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "shell",
+       "brush": "lathe",
+       "at": [
+        0,
+        -0.06,
+        0.145
+       ],
+       "profile": [
+        [
+         0,
+         -0.3
+        ],
+        [
+         0.085,
+         -0.297
+        ],
+        [
+         0.11,
+         -0.27
+        ],
+        [
+         0.11,
+         0.0
+        ],
+        [
+         0.11,
+         0.19
+        ],
+        [
+         0.095,
+         0.245
+        ],
+        [
+         0.055,
+         0.28
+        ],
+        [
+         0.036,
+         0.295
+        ],
+        [
+         0.035,
+         0.33
+        ]
+       ],
+       "color": "#b2322a",
+       "blend": 0
+      },
+      {
+       "name": "foot_ring",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.34,
+        0.145
+       ],
+       "size": [
+        0.228,
+        0.025,
+        0.228
+       ],
+       "color": "#b2322a",
+       "round": 0.2,
+       "blend": 0.006
+      },
+      {
+       "name": "neck_ring",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.235,
+        0.145
+       ],
+       "size": [
+        0.096,
+        0.022,
+        0.096
+       ],
+       "color": "#b2322a",
+       "round": 0.3,
+       "blend": 0.012
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "strap_low",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.235,
+        0.145
+       ],
+       "size": [
+        0.248,
+        0.042,
+        0.248
+       ],
+       "color": "#62686f",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "buckle",
+       "brush": "cube",
+       "at": [
+        0.035,
+        -0.235,
+        0.267
+       ],
+       "size": [
+        0.07,
+        0.056,
+        0.03
+       ],
+       "color": "#62686f",
+       "round": 0.25,
+       "blend": 0.008
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.235,
+        0.145
+       ],
+       "size": [
+        0.216,
+        0.2,
+        0.216
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "strap_high",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.085,
+        0.145
+       ],
+       "size": [
+        0.248,
+        0.042,
+        0.248
+       ],
+       "color": "#62686f",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "buckle",
+       "brush": "cube",
+       "at": [
+        0.035,
+        0.085,
+        0.267
+       ],
+       "size": [
+        0.07,
+        0.056,
+        0.03
+       ],
+       "color": "#62686f",
+       "round": 0.25,
+       "blend": 0.008
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.085,
+        0.145
+       ],
+       "size": [
+        0.216,
+        0.2,
+        0.216
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.285,
+      0.145
+     ],
+     "size": [
+      0.084,
+      0.04,
+      0.084
+     ],
+     "color": "#c4c8cb",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "body",
+     "brush": "cube",
+     "at": [
+      0,
+      0.325,
+      0.145
+     ],
+     "size": [
+      0.085,
+      0.065,
+      0.07
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0.006
+    },
+    {
+     "name": "outlet",
+     "brush": "cylinder",
+     "at": [
+      -0.055,
+      0.325,
+      0.145
+     ],
+     "size": [
+      0.048,
+      0.04,
+      0.048
+     ],
+     "color": "#c4c8cb",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "post",
+     "brush": "cube",
+     "at": [
+      0,
+      0.365,
+      0.145
+     ],
+     "size": [
+      0.035,
+      0.03,
+      0.045
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0.006
+    },
+    {
+     "name": "gauge",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.322,
+      0.19
+     ],
+     "size": [
+      0.06,
+      0.022,
+      0.06
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "gauge_face",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.322,
+      0.20199999999999999
+     ],
+     "size": [
+      0.044,
+      0.01,
+      0.044
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "plate_bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.222,
+        0.0269
+       ],
+       "size": [
+        0.028,
+        0.015400000000000002,
+        0.028
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0,
+        0.222,
+        0.036
+       ],
+       "size": [
+        0.015400000000000002,
+        0.0168,
+        0.015400000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "plate_bolts_low",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.055,
+        -0.315,
+        0.0269
+       ],
+       "size": [
+        0.028,
+        0.015400000000000002,
+        0.028
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.055,
+        -0.315,
+        0.036
+       ],
+       "size": [
+        0.015400000000000002,
+        0.0168,
+        0.015400000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "carry",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.335,
+      0.145
+     ],
+     "to": [
+      0,
+      0.352,
+      0.28
+     ],
+     "radius": 0.013,
+     "color": "#c4c8cb",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "press",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.372,
+      0.13499999999999998
+     ],
+     "to": [
+      0,
+      0.418,
+      0.275
+     ],
+     "radius": 0.014,
+     "color": "#c4c8cb",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "latch_low",
+     "brush": "cube",
+     "at": [
+      0.045,
+      -0.235,
+      0.28600000000000003
+     ],
+     "size": [
+      0.05,
+      0.024,
+      0.014
+     ],
+     "color": "#c4c8cb",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "latch_high",
+     "brush": "cube",
+     "at": [
+      0.045,
+      0.085,
+      0.28600000000000003
+     ],
+     "size": [
+      0.05,
+      0.024,
+      0.014
+     ],
+     "color": "#c4c8cb",
+     "round": 0.4,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "hose",
+     "points": [
+      [
+       -0.07,
+       0.325,
+       0.145,
+       0.019
+      ],
+      [
+       -0.135,
+       0.315,
+       0.145,
+       0.019
+      ],
+      [
+       -0.158,
+       0.22,
+       0.145,
+       0.019
+      ],
+      [
+       -0.152,
+       0.02,
+       0.155,
+       0.019
+      ],
+      [
+       -0.15,
+       -0.14,
+       0.16499999999999998,
+       0.019
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#303338",
+     "blend": 0
+    },
+    {
+     "name": "ferrule",
+     "brush": "cylinder",
+     "at": [
+      -0.079,
+      0.325,
+      0.145
+     ],
+     "size": [
+      0.048,
+      0.025,
+      0.048
+     ],
+     "color": "#303338",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "nozzle",
+     "brush": "lathe",
+     "at": [
+      -0.15,
+      -0.205,
+      0.16499999999999998
+     ],
+     "profile": [
+      [
+       0.03,
+       -0.075
+      ],
+      [
+       0.027,
+       -0.05
+      ],
+      [
+       0.021,
+       0.03
+      ],
+      [
+       0.025,
+       0.045
+      ],
+      [
+       0.025,
+       0.07
+      ]
+     ],
+     "color": "#303338",
+     "blend": 0
+    },
+    {
+     "name": "hose_clip",
+     "brush": "cube",
+     "at": [
+      -0.13,
+      -0.235,
+      0.157
+     ],
+     "size": [
+      0.05,
+      0.03,
+      0.036
+     ],
+     "color": "#62686f",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "safety_pin",
+     "brush": "cylinder",
+     "at": [
+      0.0,
+      0.368,
+      0.145
+     ],
+     "size": [
+      0.016,
+      0.09,
+      0.016
+     ],
+     "color": "#d98a2b",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "preset": "torus",
+     "name": "pull_ring",
+     "at": [
+      0.058,
+      0.368,
+      0.145
+     ],
+     "major": 0.018,
+     "minor": 0.005,
+     "axis": "z",
+     "color": "#d98a2b"
+    }
+   ]
+  }
+ ]
+}
