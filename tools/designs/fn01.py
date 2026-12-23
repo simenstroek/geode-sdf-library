@@ -388,7 +388,7 @@ def hat_painted():
     shapes = [grp("hat", [*body, coils, inner]), grp("paint", parts+[{**inner, "name": "keep_inside_clear"}]),
               cyl("top_knot", [0, .262, 0], .034, .010, DK_, round=.4)]
     return ("Mass: one woven cone with a wide flared brim and flat crown, turned as a lathe. Cut: the hollow underside and the coil rows round it. Painted: flat formline face on the front, green eye fields, black ovoids, red lips. Symmetric in x.",
-            tags("hat", ["basket hat", "woven hat", "painted hat", "rain hat", "spruce root hat"], "surface", {"Wicker": {"material": "wicker", "finish": ["painted"]}}),
+            tags("hat", ["basket hat", "woven hat", "painted hat", "rain hat", "spruce root hat"], "surface", {"Wicker": {"material": "spruce_root", "finish": ["painted"]}}),
             [L("Wicker", shapes, .75)])
 
 

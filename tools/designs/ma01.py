@@ -63,8 +63,8 @@ def patu_whalebone():
     carve = cut("carving", [spiral("s1", .024, .345, .006, .0105, 4, .0055, z, .012, BONED), spiral("s2", -.012, .262, .005, .0095, 4, .005, z, .012, BONED, True),
                             arc("sweep_a", .050, .250, .045, .0055, z, .012, BONED), arc("sweep_b", -.028, .322, .036, .0055, z, .012, BONED, False),
                             arc("sweep_c", .004, .185, .022, .0050, z, .012, BONED), arc("sweep_d", -.006, .215, .030, .005, z, .012, BONED, False), spiral("s3", .046, .298, .004, .008, 3, .0046, z, .012, BONED), arc("edge_a", .014, .335, .062, .0045, z, .012, BONED)])
-    back = grp("carving_back", carve["children"], mode="sub", at=[0, 0, -2*z])
-    body += [carve, back, cyl("hole", [0, .030, 0], .0095, .2, BONED, axis="z", mode="sub"), cyl("butt_groove", [0, .060, 0], .05, .005, BONED, mode="seam", blend=.004)]
+    carve["mirror"] = "z"
+    body += [carve, cyl("hole", [0, .030, 0], .0095, .2, BONED, axis="z", mode="sub"), cyl("butt_groove", [0, .060, 0], .05, .005, BONED, mode="seam", blend=.004)]
     return ("Mass: lathe grip and two discs for the off-centre head, clipped to a flat slab. Cut: notch on one side, edge nicks, spiral grooves on both faces, cord hole. Added: cord. Not symmetric.",
             {"is": "club", "aka": ["patu", "patu paraoa", "bone club", "whalebone club"], "mount": "held", "layers": {"Bone": {"material": "bone"}, "Rope": {"material": "rope"}}},
             [L("Bone", [grp("Patu", body)], .45)]+cord_loop(.030))
@@ -143,9 +143,9 @@ def staff_tokotoko():
              lathe("knob", [0, 0, 0], [[.050, 1.165], [.072, 1.19], [.075, 1.215], [.055, 1.245], [0, 1.258]], WOOD)]
     faces = []
     for j, (y, fl) in enumerate([(.888, False), (1.062, True)]):
-        for k, turn in enumerate((0, 90, 180, 270)):
-            faces.append(grp(f"carve{j}_{k}", [spiral("s", 0, y+(.014 if k % 2 else -.014), .010, .016, 3, .010, .064, .024, WOODD, fl ^ bool(k % 2)),
-                                               arc("sweep", 0, y+(-.072 if k % 2 else .072), .046, .010, .064, .024, WOODD, bool(k % 2))], rotate=[0, turn+(45 if j else 0), 0], mode="sub"))
+        for k, turn in enumerate((0, 90)):
+            faces.append(grp(f"carve{j}_{k}", [grp("face", [spiral("s", 0, y+(.014 if k % 2 else -.014), .010, .016, 3, .010, .064, .024, WOODD, fl ^ bool(k % 2)),
+                                               arc("sweep", 0, y+(-.072 if k % 2 else .072), .046, .010, .064, .024, WOODD, bool(k % 2))], rotate=[0, turn, 0])], mode="sub", mirror="x" if turn else "z"))
     grooves = [cyl("g", [0, y, 0], .11, .008, WOODD, mode="seam", blend=.006) for y in (.035, .30, .55, 1.19)]
     return ("Mass: turned staff, thin foot, thick carved upper third. Cut: spirals and curved grooves round two drums, ring grooves. Added: turned collars and knob. Rotationally built.",
             {"is": "staff", "aka": ["tokotoko", "walking stick", "orator's staff", "carved staff"], "mount": "held", "layers": {"Wood": {"material": "lumber"}}},
@@ -170,7 +170,7 @@ def pendant_hei_matau():
              disc("eye", 0, .254, .0095, BONED, .2, mode="sub")]
     z = .018
     for i, (px, py, fl) in enumerate([(-.064, .070, False), (-.036, .030, True), (.040, .032, False), (.068, .072, True)]):
-        parts.append(cut(f"carve{i}", [spiral("s", px, py, .0035, .0065, 3, .0036, z, .008, BONED, fl), spiral("sb", px, py, .0035, .0065, 3, .0036, -z, .008, BONED, fl)]))
+        parts.append(cut(f"carve{i}", [spiral("s", px, py, .0035, .0065, 3, .0036, z, .008, BONED, fl)], mirror="z"))
     return ("Mass: a flat plate: ring-shaped bend, curved shank, tapering point, barb and spur, all cut from discs. Added: eye boss, flax cord. Cut: eye hole, foot notch, small spiral grooves on both faces. Not symmetric.",
             {"is": "pendant", "aka": ["hei matau", "fish hook necklace", "bone hook", "amulet"], "mount": "held", "scale": 3, "layers": {"Bone": {"material": "bone"}, "Rope": {"material": "rope"}}},
             [L("Bone", [grp("Hook", parts)], .35), neck_cord(0, .256, .36, .032)])
@@ -181,12 +181,11 @@ def comb_heru():
              box("crest", [0, .282, 0], [.108, .050, .03], BONE), disc("lobe", .054, .282, .025, BONE, .03, mirror="x"),
              disc("crown", 0, .284, .037, BONE, .03), disc("curl_cut", .064, .250, .013, BONE, .2, mode="sub", mirror="x")]
     teeth = grp("Teeth", [lathe(f"tooth{i}", [rnd((i-3.5)*.02214), 0, 0], [[0, 0], [.0030, .004], [.0054, .045], [.0068, .11], [.0068, .158]], BONE) for i in range(8)])
-    carve = []
-    for side, nm in ((z+.0025, "f"), (-z-.0025, "b")):
-        carve.append(cut(f"carve_{nm}", [spiral("sl", -.042, .172, .0055, .0085, 3, .0045, side, .008, BONED), spiral("sr", .034, .172, .0055, .0085, 3, .0045, side, .008, BONED, True),
+    side = z+.0025
+    carve = [cut("carve", [spiral("sl", -.042, .172, .0055, .0085, 3, .0045, side, .008, BONED), spiral("sr", .034, .172, .0055, .0085, 3, .0045, side, .008, BONED, True),
                                         box("rule", [0, .149, side], [.14, .0045, .008], BONED), box("rule_top", [0, .202, side], [.075, .0045, .008], BONED),
                                         arc("horn_l", -.030, .268, .018, .0045, side, .008, BONED), arc("horn_r", .030, .268, .018, .0045, side, .008, BONED),
-                                        arc("throat", 0, .232, .020, .0045, side, .008, BONED, False), box("stem", [0, .232, side], [.0045, .045, .008], BONED)]))
+                                        arc("throat", 0, .232, .020, .0045, side, .008, BONED, False), box("stem", [0, .232, side], [.0045, .045, .008], BONED)], mirror="z")]
     body = grp("Comb", plate+[box("faces", [0, .2, 0], [.4, .4, .025], BONE, mode="intersect", round=.3), *carve, disc("hole", 0, .296, .0095, BONED, .2, mode="sub")])
     return ("Mass: one flat plate with a waisted neck and a curled crest, eight long teeth. Cut: hole, curl notches, spiral and line carving on both faces. Symmetric but for the spirals' turn.",
             {"is": "comb", "aka": ["heru", "hair comb", "bone comb", "hair ornament"], "mount": "held", "scale": 2, "layers": {"Bone": {"material": "bone"}}},

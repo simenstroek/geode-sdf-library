@@ -265,7 +265,7 @@ def mortar_stone():
             ring("rim_roll", .245, .287, .187, .13, G, round=.6, blend=.008),
             lathe("cavity", [0, 0, 0], cr([(0, .12), (.075, .13), (.12, .17), (.138, .22), (.142, .31)], 16), GD, mode="sub"), *chips]
     body = [scale(x, .9) for x in body]
-    a, b = (-.035, .135, .01), (.15, .395, -.01)
+    a, b = (-.035, .135, .01), (.138, .362, -.01)
     pt = lambda t: [a[i]+(b[i]-a[i])*t for i in range(3)]
     pestle = [rod("shaft", pt(0), pt(1), .04, GL, round=.25), rod("butt", pt(0), pt(.4), .05, GL, round=.6, blend=.02)]
     return spec("Heavy granite mortar: thick-walled round bowl with a flat rim band, hollowed, on a splayed foot, a few spalled chips; a thick stone pestle leaning in it.",

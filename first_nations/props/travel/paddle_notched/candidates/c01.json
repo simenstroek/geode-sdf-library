@@ -1,0 +1,293 @@
+{
+ "about": "Mass: a long pointed blade with a lens section and a raised midrib on a round shaft, flared grip. Cut: three square notches in each edge, leaving teeth. Symmetric in x and z.",
+ "tags": {
+  "schema": 1,
+  "is": "paddle",
+  "aka": [
+   "notched paddle",
+   "war paddle",
+   "canoe paddle",
+   "oar",
+   "toothed paddle"
+  ],
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "cedar"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shaft",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.415,
+      0
+     ],
+     "size": [
+      0.047,
+      0.65,
+      0.047
+     ],
+     "color": "#bc8a55",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "grip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outline",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.036300000000000006,
+         0
+        ],
+        [
+         0.066,
+         0.014
+        ],
+        [
+         0.061380000000000004,
+         0.034
+        ],
+        [
+         0.03696000000000001,
+         0.062
+        ],
+        [
+         0.029,
+         0.1
+        ],
+        [
+         0.021,
+         0.15
+        ]
+       ],
+       "color": "#bc8a55",
+       "blend": 0
+      },
+      {
+       "name": "lens",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.075,
+        -0.4091608000000001
+       ],
+       "size": [
+        0.8683216000000002,
+        0.25,
+        0.8683216000000002
+       ],
+       "color": "#bc8a55",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "blade",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outline",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.02,
+           0.6
+          ],
+          [
+           0.03,
+           0.72
+          ],
+          [
+           0.062,
+           0.79
+          ],
+          [
+           0.118,
+           0.87
+          ],
+          [
+           0.132,
+           0.95
+          ],
+          [
+           0.13,
+           1.2
+          ],
+          [
+           0.11,
+           1.38
+          ],
+          [
+           0.072,
+           1.5
+          ],
+          [
+           0.03,
+           1.6
+          ],
+          [
+           0.004,
+           1.645
+          ]
+         ],
+         "color": "#bc8a55",
+         "blend": 0
+        },
+        {
+         "name": "lens",
+         "brush": "cylinder",
+         "at": [
+          0,
+          1.1225,
+          -0.36392307692307696
+         ],
+         "size": [
+          0.779846153846154,
+          1.145,
+          0.779846153846154
+         ],
+         "color": "#bc8a55",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect",
+         "mirror": "z"
+        }
+       ]
+      },
+      {
+       "name": "cut",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "notches",
+         "at": [
+          0,
+          1.12,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "repeat": {
+          "linear": [
+           1,
+           3,
+           1
+          ],
+          "steps": [
+           0,
+           0.135,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "notch",
+           "brush": "cube",
+           "at": [
+            0.13,
+            0,
+            0
+           ],
+           "size": [
+            0.13,
+            0.058,
+            0.2
+           ],
+           "color": "#bc8a55",
+           "round": 0.12,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "midrib",
+       "points": [
+        [
+         0.0,
+         0.7,
+         0.016,
+         0.014
+        ],
+        [
+         0.0,
+         1.0,
+         0.019,
+         0.016
+        ],
+        [
+         0.0,
+         1.35,
+         0.015,
+         0.014
+        ],
+        [
+         0.0,
+         1.56,
+         0.006,
+         0.008
+        ]
+       ],
+       "color": "#bc8a55",
+       "blend": 0,
+       "curvature": 1,
+       "mirror": "z"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
