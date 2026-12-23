@@ -20,6 +20,7 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 
 ## Modules (so pieces fit)
 - Wall 3.0 wide, 3.0 high, .5 thick, centred on z = 0, ends flush. Battlement pieces: 3.0 wide, .5 thick wall part. Floors 2.0 x 2.0 x .15 (top at y = .15). Fences 3.0 post centre to post centre. Docks 2.0 long, deck top at y = 1.0.
+- How walls, corner posts, doors and windows meet, and their `sockets` and `cut`: `_brief/TAGS.md`, section 2. A door does not have to fill a 3.0 wall: it cuts its own hole. Check with `python tools/joint.py <dir> cNN`.
 - Roof sections: 3.0 along x (the ridge), eave at z = +-1.6, rise 1.9 (`tiled_slope(n, 3, 1.6, 1.9)`), eave line at y = 0.
 - Doors clear 1.1 x 2.1 (single), 1.8 x 2.4 (double); steps rise .15 to .18; tables .75 high, seats .45, desks .78; a person is 1.8 m.
 

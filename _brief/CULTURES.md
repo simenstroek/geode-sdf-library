@@ -24,6 +24,7 @@ Read once, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/J
 - **Faces and figures:** big smooth masses blended within the head or body, then crisp cuts for eyelids, nostrils, lips and hair. Mirror them in x. A flat board with holes is a failed mask. Give a face real planes: brow over eye socket, nose bridge, cheeks, lips with volume. The back of a mask is hollowed.
 - No real writing, runes or glyphs. No nudity: figures wear a cloth.
 - No reskins: the same kind of object in another culture (a quern, a spoon, an axe) must differ in shape, not just in colour. Check `contact_sheets/`.
+- Walls, corner posts, doors and windows need `sockets` or a `cut` (`_brief/TAGS.md`, section 2), or the build fails. Look with `python tools/joint.py <dir> cNN`. Each culture with walls needs a corner post.
 - No liquids, flames, smoke: a socket (`_brief/TAGS.md`). Glass is "Glass".
 
 ## Colours to start from

@@ -45,7 +45,8 @@ In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
 | `aka` | should | 2 to 6 other things a player might type to get this, in plain English |
 | `style`, `setting` | if clear | From `vocab.json`. Not the culture or category again: those are in `type.json` |
 | `contents` | if hidden | Material inside a closed thing that cannot be seen: `gunpowder` in a powder keg, `helium` in a balloon, `oil` in a lamp. A liquid you would see (an open pot, a glass bottle) is a socket instead, never both. Unknown or empty: leave it out |
-| `sockets` | if it has any | Where a flame, liquid or gas goes (see below) |
+| `sockets` | if it has any | Where a flame, liquid or gas goes, and where walls and corner posts meet (see below) |
+| `cut` | with mount `opening` | The hole a door or window makes in the wall it is placed in (see below) |
 | `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5` |
 | `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres |
 
@@ -59,7 +60,7 @@ The layer name is for people, `material` is what counts: a `Tile` layer of woode
 
 Leave out every key that does not apply. No empty lists.
 
-**Sockets.** A named place on the asset where something else goes. For now only flames, liquids and gases; other kinds (wheels, wall ends, mounts) are still being designed, so do not invent them.
+**Sockets.** A named place on the asset where something else goes. Two kinds so far: effects (flames, liquids, gases) and wall joints. Others (wheels, pipes, mounts) are still being designed, so do not invent them.
 
     "sockets": {
      "flame": {"for": "fire", "at": [0, 0.62, 0], "size": 0.05},
@@ -73,6 +74,30 @@ Leave out every key that does not apply. No empty lists.
 - `size`: how wide it is there, in metres: the flame's foot, the liquid's surface, the opening.
 
 One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`. A lamp with a glass chimney gets its socket on the wick, inside the glass. Only place one where the real thing would have it: a chimney smokes, a chair does not burn.
+
+**Walls and corner posts.** Walls meet at a **point**: the end of the wall, on its centre line, at the level of its own foot. A wall piece has one socket per end, a corner post one without `dir`:
+
+    "sockets": {
+     "left":  {"joins": "wall", "at": [-1.5, 0, 0], "dir": [-1, 0, 0]},
+     "right": {"joins": "wall", "at": [ 1.5, 0, 0], "dir": [ 1, 0, 0]}
+    }
+    "sockets": {"post": {"joins": "wall", "at": [0, 0, 0]}}
+
+- `dir` points out of the wall, along it. Any number of ends can share a point, at any angle, whatever kit they are from. Only the points have to match: every kit keeps its own length, height and thickness.
+- End a wall flush and square at that point, over its full thickness. Never mitre it: it also has to work in a straight row.
+- Two square ends leave a notch on the outside of a corner. **The game puts a post there by itself**: the piece named under `corner_posts` for that pack in `vocab.json`. The player can swap or remove it. So a pack with walls needs at least one post: as high as the walls or a little higher, and wide enough to hide the notch (for walls .5 thick, about .85 square). The manager enters it in `vocab.json`; a pack without one uses fantasy's.
+- A wall that ends against the side of another needs nothing. Fences, roofs and floors have no sockets yet.
+
+**Doors and windows** bring their own hole. `mount` is `opening`, and `cut` is what the game takes out of the wall, right through, however thick it is:
+
+    "cut": {"shape": "arch", "at": [0, 0, 0], "size": [1.6, 2.58]}
+
+- `shape`: `rect`, `arch` (round top), `pointed` or `circle`. `at`: the bottom middle of the hole. `size`: width and full height. `pointed` also needs `rise`, the height of its curved part.
+- The edge of the hole runs **behind the frame** all the way round, about the middle of the frame's width, so that the cut never shows. A door's hole starts at y = 0, and the game carries it on through the foot of the wall.
+- Build the door or window with its frame and nothing else: no piece of wall around it. Centre it on z = 0, about as deep as the kit's walls.
+- A door may be taller than a wall, or stand across the joint of two.
+
+Look at it before you hand it in: `python tools/joint.py <dir> [cNN]` writes `<dir>/img/joint.png` with the wall in a row and round a corner, the post on a corner, or the door cut into a wall. `--wall <dir>` uses another wall as the neighbour.
 
 ## 3. Checking
 `python tools/lib.py build` says what is missing or wrong in a candidate's tags, and `promote` refuses it until that is fixed. `promote` then copies the block into `meta.json` and leaves it out of `spec.json`, because Geode refuses unknown keys. For the same reason, build a tagged candidate through `lib.py`, not with `geode --build` directly. That includes `run()` in `tools/med_lib.py` and the old `tools/hand_*.py` scripts: they call Geode themselves and only take specs without tags.
@@ -102,4 +127,4 @@ Assets made before 23 Dec 2026 may break section 1. In `meta.json` only, two key
 
 Some also have modelled flames, stew or water, in layers such as `Flame`. All three are refused in new work. When you redo such an asset, split it and write a fresh `tags` block.
 
-Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf), `fantasy/props/camp/campfire_cauldron` (`sockets`, `embers`, a loose part), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).
+Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf, `cut`), `fantasy/architecture/walls/wall_stone` (wall ends), `fantasy/architecture/columns/pier_clustered` (a post), `fantasy/props/camp/campfire_cauldron` (`sockets`, `embers`, a loose part), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).

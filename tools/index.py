@@ -75,7 +75,9 @@ def entry(d, meta, m):
     e["behaviours"] = sorted({b for x in used for b in T.behaviours(x)})
     e["parts"] = sorted(t.get("parts", {}))
     k = t.get("scale", 1)
-    e["sockets"] = {n: {**s, "at": [round(x / k, 4) for x in s["at"]], "size": round(s["size"] / k, 4)} for n, s in t.get("sockets", {}).items()}  # life size, like the rest
+    e["sockets"] = {n: {**s, "at": [round(x / k, 4) for x in s["at"]], **({"size": round(s["size"] / k, 4)} if "size" in s else {})} for n, s in t.get("sockets", {}).items()}  # life size, like the rest
+    if "cut" in t:
+        e["cut"] = {a: [round(x / k, 4) for x in v] if isinstance(v, list) else round(v / k, 4) if a == "rise" else v for a, v in t["cut"].items()}
     e["size_m"] = [round((b - a) / t.get("scale", 1), 4) for a, b in zip(lo, hi)]
     e["symmetry"] = m["symmetry"]  # mirror planes through the origin, as Geode's Remesh and Quad Mesh name them
     r, s = m["roll"], t.get("scale", 1)  # as a wheel; smoothness is 1 for a circle, 0.71 for a square

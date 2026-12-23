@@ -9,10 +9,12 @@ import html, json, os, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VOCAB = json.loads((ROOT / "vocab.json").read_text(encoding="utf-8"))
 WORD = re.compile(r"[a-z][a-z0-9_]*$")
-KEYS = {"schema", "is", "depicts", "aka", "style", "setting", "mount", "contents", "scale", "layers", "parts", "sockets", "fused"}
+KEYS = {"schema", "is", "depicts", "aka", "style", "setting", "mount", "contents", "scale", "layers", "parts", "sockets", "cut", "fused"}
 LAYER_KEYS = {"material", "finish", "condition", "hollow", "mixed"}
 PART_KEYS = {"layers", "joint", "pivot", "axis"}
-SOCKET_KEYS = {"for", "at", "dir", "size"}
+EFFECT_KEYS, JOINT_KEYS = {"for", "at", "dir", "size"}, {"joins", "at", "dir"}
+CUT_KEYS = {"shape", "at", "size", "rise"}
+CUT_SHAPES = ("rect", "arch", "pointed", "circle")
 
 
 def load(p):
@@ -108,17 +110,54 @@ def check(tags, layers, legacy=False):
         if not isinstance(s, dict):
             bad.append(f"socket {n}: needs an object")
             continue
-        keys(f"socket {n}", s, SOCKET_KEYS)
+        joint = "joins" in s
+        keys(f"socket {n}", s, JOINT_KEYS if joint else EFFECT_KEYS)
         if not WORD.match(n):
             bad.append(f"socket {n}: name it in lower_snake_case")
-        if not isinstance(s.get("for"), str) or s["for"] not in VOCAB["materials"] or not effect(s["for"]):
+        if joint:
+            if not isinstance(s["joins"], str) or s["joins"] not in VOCAB["joins"]:
+                bad.append(f"socket {n}: joins is one of {', '.join(VOCAB['joins'])}")
+        elif not isinstance(s.get("for"), str) or s["for"] not in VOCAB["materials"] or not effect(s["for"]):
             bad.append(f"socket {n}: for is a liquid, gas or energy from vocab.json")
         if not xyz(s.get("at")):
             bad.append(f"socket {n}: at is a point [x, y, z]")
         if "dir" in s and not (xyz(s["dir"]) and any(s["dir"])):
             bad.append(f"socket {n}: dir is a direction [x, y, z]")
-        if isinstance(s.get("size"), bool) or not isinstance(s.get("size"), (int, float)) or s["size"] <= 0:
+        if not joint and not positive(s.get("size")):
             bad.append(f"socket {n}: size is a width above 0")
+    if "cut" in tags:
+        bad += check_cut(tags["cut"])
+        if tags.get("mount") != "opening":
+            bad.append("cut: only for mount opening")
+    elif tags.get("mount") == "opening" and not legacy:
+        bad.append("cut: mount opening needs the hole it makes in the wall")
+    return bad
+
+
+def positive(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x > 0
+
+
+def check_cut(c):
+    if not isinstance(c, dict):
+        return ["cut: needs an object"]
+    bad = [f"cut: unknown key {k}" for k in c if k not in CUT_KEYS]
+    if not xyz(c.get("at")):
+        bad.append("cut: at is a point [x, y, z], the bottom middle of the hole")
+    size, shape = c.get("size"), c.get("shape")
+    if shape not in CUT_SHAPES:
+        bad.append(f"cut: shape is one of {', '.join(CUT_SHAPES)}")
+    if not (isinstance(size, list) and len(size) == 2 and all(map(positive, size))):
+        return bad + ["cut: size is [width, height]"]
+    w, h = size
+    if shape == "circle" and w != h:
+        bad.append("cut: a circle is as wide as it is high")
+    if shape == "arch" and h < w / 2:
+        bad.append("cut: a round arch is at least half as high as it is wide")
+    if shape == "pointed" and not (positive(c.get("rise")) and w / 2 < c["rise"] <= h):
+        bad.append("cut: pointed needs rise, the height of its curved top: more than half the width, at most the height")
+    if shape != "pointed" and "rise" in c:
+        bad.append("cut: rise is for pointed")
     return bad
 
 
@@ -137,8 +176,8 @@ def resolve(d, n, spec):
         return None, ["no tags block, see _brief/TAGS.md"]
     if meta["candidate"] == n:
         return old, check(old, layer_names(spec), legacy=True)
-    if "parts" in old or "sockets" in old:  # pivots and sockets belong to the shape they were measured on
-        return None, ["no tags block, and the pivots or sockets in meta.json belong to " + meta["candidate"]]
+    if {"parts", "sockets", "cut"} & set(old):  # these belong to the shape they were measured on
+        return None, ["no tags block, and the parts, sockets or cut in meta.json belong to " + meta["candidate"]]
     return old, check(old, layer_names(spec))
 
 
@@ -180,14 +219,16 @@ def page():
         if t is None or check(t, m["layers"], legacy=True):
             continue
         rows = [row(k, ", ".join(map(str, v)) if isinstance(v, list) else str(v), "debt" if k == "fused" else "")
-                for k, v in t.items() if k not in ("schema", "layers", "parts", "sockets")]
+                for k, v in t.items() if k not in ("schema", "layers", "parts", "sockets", "cut")]
         for n, l in t["layers"].items():
             extra = l.get("finish", []) + l.get("condition", []) + (["hollow"] if l.get("hollow") else [])
             rows.append(row(f"layer {n}", ", ".join([l["material"], *extra]) + "  \u2192 " + (" ".join(behaviours(l["material"])) or "-")))
             if "mixed" in l:
                 rows.append(row("mixed with", ", ".join(l["mixed"]), "debt"))
         rows += [row(f"part {n}", f"{q['joint']}: {', '.join(q['layers'])}") for n, q in t.get("parts", {}).items()]
-        rows += [row(f"socket {n}", f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
+        rows += [row(f"socket {n}", f"joins {s['joins']}" + ("" if "dir" in s else " (post)") if "joins" in s else f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
+        if "cut" in t:
+            rows.append(row("cuts a hole", f"{t['cut']['shape']}, {t['cut']['size'][0]} x {t['cut']['size'][1]} m"))
         a = index.get(p.parent.relative_to(ROOT).as_posix())
         if a:
             rows.append(row("weight", f"{a['mass_kg']:,.{0 if a['mass_kg'] >= 10 else 2}f} kg"))
@@ -246,6 +287,7 @@ def test():
     assert behaviours("oak") == ["flammable"] and nearest("oak", "density") == 720 and nearest("oak", "wall") == nearest("wood", "wall")
     ok = {"schema": 1, "is": "door", "mount": "opening", "layers": {"Stone": {"material": "marble"}, "Wood_leaf": {"material": "oak"}},
           "parts": {"leaf": {"layers": ["Wood_leaf"], "joint": "hinge", "pivot": [-0.5, 0, 0], "axis": [0, 1, 0]}}}
+    ok["cut"] = {"shape": "arch", "at": [0, 0, 0], "size": [1.6, 2.58]}
     names = ["Stone", "Wood_leaf"]
     assert check(ok, names) == []
 
@@ -262,6 +304,19 @@ def test():
     assert not fails(sockets={"flame": flame, "spout": {**flame, "for": "water", "dir": [0, 0, 1]}})
     for wrong in ({"for": "oak"}, {"for": "embers"}, {"for": []}, {"at": [0, 1]}, {"dir": [0, 0, 0]}, {"size": 0}, {"color": "red"}):
         assert fails(sockets={"flame": {**flame, **wrong}}), wrong
+    end = {"joins": "wall", "at": [1.5, 0, 0], "dir": [1, 0, 0]}
+    assert not fails(sockets={"right": end, "post": {"joins": "wall", "at": [0, 0, 0]}})
+    for wrong in ({"joins": "sky"}, {"joins": []}, {"at": 1}, {"dir": [0, 0, 0]}, {"size": 1}, {"for": "fire"}):
+        assert fails(sockets={"right": {**end, **wrong}}), wrong
+    bare = {k: v for k, v in ok.items() if k != "cut"}
+    assert check(bare, names) and not check(bare, names, legacy=True) and fails(mount="wall") and not check({**bare, "mount": "wall"}, names)
+    assert not fails(cut={"shape": "pointed", "at": [0, 0.1, 0], "size": [1.36, 2.58], "rise": 1.0}) and not fails(cut={"shape": "circle", "at": [0, 0, 0], "size": [1, 1]})
+    for wrong in ({"shape": "star"}, {"shape": []}, {"at": None}, {"size": 2}, {"size": [1, -1]}, {"size": [1.6, 0.5]}, {"shape": "circle"}, {"shape": "pointed"}, {"rise": 1}, {"deep": 1}):
+        assert fails(cut={**ok["cut"], **wrong}), wrong
+    assert fails(cut=[])
+    for pack, post in VOCAB["corner_posts"].items():
+        t = load(ROOT / post / "meta.json")["tags"]
+        assert any("joins" in s and "dir" not in s for s in t["sockets"].values()), f"{pack}: {post} has no post socket"
     assert fails(sockets=[]) and fails(sockets={"flame": 1}) and fails(sockets={"Flame 1": flame})
     debt = {**ok, "fused": ["knob"]}
     assert check(debt, names) and not check(debt, names, legacy=True)
