@@ -129,13 +129,13 @@ def log(n, form, R, c, at, turn, length, bark, yaw=0):
     d = {"round": (0, 0), "half": (0, .34*R), "quarter": (.3*R, .3*R)}[form]      # ring centre stays the pith
     k.append(cyl("ring", [-cx, -cy, 0], R*.56, length+.2, RING, axis="z", mode="seam", blend=.004))
     a = {"round": 70, "half": 105, "quarter": 45}[form]
-    r0 = R*.42
-    k.append(box("crack", [-cx+r0*math.cos(math.radians(a)), -cy+r0*math.sin(math.radians(a)), 0], [R*.75, .006, length+.1], BARK, mode="sub", rotate=[0, 0, a]))
+    r0 = R*.62
+    k.append(box("crack", [-cx+r0*math.cos(math.radians(a)), -cy+r0*math.sin(math.radians(a)), 0], [R*.55, .0045, length+.1], BARK, mode="sub", rotate=[0, 0, a]))
     g = grp("turn", k, rotate=[0, 0, turn])
     return grp(n, [g], at=list(at), **({"rotate": [0, yaw, 0]} if yaw else {}))
 
 def rack_firewood():
-    X, Z = .46, .2
+    X, Z = .43, .2
     post = [box("post", [0, .43, 0], [.04, .86, .04], IRON, round=.1),
             box("foot", [0, .014, 0], [.075, .028, .075], IRON, round=.2),
             grp("curl", [cyl("o", [.033, .855, 0], .048, .032, IRON, axis="z"), cyl("i", [.033, .855, 0], .022, .1, IRON, axis="z", mode="sub"),
