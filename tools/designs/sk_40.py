@@ -70,11 +70,12 @@ def control_unit_rugged():
         *[cut(f"vent{i}", [w/2, -.035, -.25+i*.055], [.07, .17, .024], HULL_D) for i in range(6)],
         *[cut(f"vent_l{i}", [-w/2, -.035, -.25+i*.055], [.07, .17, .024], HULL_D) for i in range(6)],
         cut("hatch_well", [0, h/2, .13], [.17, .036, .17]),
-        seams("lines", [follow("top", topf(h/2, w/2-.055, .0+.33)[:], [.03, .03, .03, .03], inside=(0, 0, 0), corner=.02, c=LINE, t=.05) | {"at": [0, h/2, -.13], "rotate": [-90, 0, 0]}])
         ], at=[0, cy, 0])
-    main["children"].pop()   # the top carries the spine instead of a line
-    main["children"].append(seams("side_lines", [box("cover", [w/2, .10, .12], [.1, .09, .28], LINE, round=.2, mirror="x"),
-                                                  box("step", [w/2, .10, -.16], [.1, .045, .34], LINE, round=.2, mirror="x")]))
+    # one cover outline out of the collar: along the top edge, over the vent slots, 45 degree step down ahead of them
+    main["children"].append(seams("side_cover", [
+        box("band", [w/2, .09, -.005], [.1, .03, .61], DARK, mirror="x"),
+        grp("front", [box("plate", [w/2, .0375, .195], [.1, .135, .21], DARK),
+                      box("step45", [w/2, -.1189, .0011], [.2, .4, .4], DARK, mode="sub", rotate=[45, 0, 0])], mirror="x")], .014) | {"chamfer": False})
     head = grp("head", [cbox("collar", [0, 0, .35], .39, .41, .16, .035, FRAME),
                         cut("face_well", [0, 0, .43], [.27, .29, .07], DARK)], at=[0, cy, 0])
     tail = grp("tail", [cbox("cap", [0, 0, -.39], .37, .39, .09, .035, FRAME), cut("rear_bay", [0, 0, -.435], [.24, .22, .07], DARK)], at=[0, cy, 0])
@@ -211,7 +212,7 @@ def server_rack():
                         cut("rear_bay", [0, .10, -f+.03], [.44, .36, .08], DARK)])
     roof_lid = grp("lid", [box("plate", [0, h/2+.006, -.01], [w-.22, .024, d-.18], HULL_L, round=.25),
                            box("clip", [(w-.22)/2, h/2+.006, (d-.18)/2-.01], [.08, .1, .08], HULL_L, mode="sub", rotate=[0, 45, 0], mirror="x")])
-    posts = grp("posts", [box("post", [w/2-.035, 0, f-.035], [.085, h-.02, .085], FRAME, round=.2, mirror="xz"),
+    posts = grp("posts", [box("post", [w/2-.035, 0, f-.035], [.085, h-.02, .085], FRAME, round=.45, mirror="xz"),
                           box("post_notch", [w/2, 0, f], [.035, h-.24, .035], FRAME, mode="sub", rotate=[0, 45, 0], mirror="xz")])
     drawers, fins, metal, lamps = [], [], [], []
     pitch = (h-.18)/6
@@ -223,8 +224,9 @@ def server_rack():
         metal.append(box(f"latch{i}", [.175, y, f+.004], [.07, .044, .024], STEEL, round=.25))
         lamps.append(disc(f"lamp{i}", [.232, y, f+.002], .009, .012, LIGHT))
     for i, y in enumerate((.18, -.17)):
-        drawers.append(grp(f"tray{i}", [box("tray", [w/2-.068, y, -.02], [.03, .17 if i == 0 else .22, .30], HULL, round=.2, mirror="x"),
-                                        cut("tray_slot", [w/2-.052, y+.03, -.02], [.03, .03, .20], HULL, mirror="x")]))
+        yh = .17 if i == 0 else .22
+        drawers.append(grp(f"tray{i}", [cbox("tray", [w/2-.072, y, -.02], .044, yh, .30, .01, HULL, .003),
+                                        cut("pull", [w/2-.05, y+yh/2-.055, -.02], [.044, .042, .16], DARK, round=.95)], mirror="x"))
     psu = [box("psu", [-.09, .10, -f+.07], [.20, .30, .06], HULL, round=.1), box("psu_fin", [.10, .10, -f+.06], [.018, .30, .07], HULL, round=.3, repeat=lin(nx=5, sx=.04))]
     metal += [box("handle", [w/2-.035, .19, f+.045], [.028, .27, .026], STEEL, round=.6, mirror="x"),
               box("handle_lo", [w/2-.035, -.19, f+.045], [.028, .27, .026], STEEL, round=.6, mirror="x"),
