@@ -154,22 +154,23 @@ def mask_dan():
         i = max(1, next((i for i, q in enumerate(dist) if q >= d), len(path)-1)); p0, p1 = path[i-1], path[i]
         t = (d-dist[i-1])/max(1e-9, dist[i]-dist[i-1]); l = math.dist(p0, p1); u = ((p1[0]-p0[0])/l, (p1[1]-p0[1])/l)
         return (p0[0]+u[0]*t*l, p0[1]+u[1]*t*l), u, (-u[1], u[0])
-    ruff = [spl("core", [(x*1.05, y, .002, .0145) for x, y in edge], RC, mirror="x")]
+    ruff = [spl("core", [(x*1.03, y, .002, .012) for x, y in edge], RC, mirror="x")]
     low = [.030-.012]
+    ruff.append(spl("crown", [(0, .357, .016, .0118), (.022, .354, .013, .0108), (.042, .343, .008, .010)], RA, .0045, mirror="x"))
     def tuft(n, d, out, zr, ze_, length, col):
         p, u, nr = along(d)
         if nr[0]*p[0]+nr[1]*(p[1]-.18) < 0: nr = (-nr[0], -nr[1])
         down = max(0., (.14-p[1])/.11)      # by the chin the tufts hang straight
-        v = (u[0]*(1-down*.7)+nr[0]*.55, u[1]*(1-down*.7)+nr[1]*.55-down*.9); l = math.hypot(*v); v = (v[0]/l, v[1]/l)
+        v = (u[0]*(1-down*.7)+nr[0]*.34, u[1]*(1-down*.7)+nr[1]*.34-down*.9); l = math.hypot(*v); v = (v[0]/l, v[1]/l)
         a = (max(.006, p[0]+nr[0]*out), p[1]+nr[1]*out)
         m = (max(.006, a[0]+v[0]*length*.5+nr[0]*.008), a[1]+v[1]*length*.5+nr[1]*.008)
         e = (max(.006, a[0]+v[0]*length), a[1]+v[1]*length)
         low.append(e[1]-.010)
-        ruff.append(spl(n, [(*a, zr, .012), (*m, (zr+ze_)/2+.003, .0108), (*e, ze_, .010)], col, .0015, mirror="x"))
+        ruff.append(spl(n, [(*a, zr, .0118), (*m, (zr+ze_)/2+.003, .0108), (*e, ze_, .010)], col, .0045, mirror="x"))
     for i in range(21):
-        tuft(f"inner{i}", dist[-1]*(i+.3)/21, .013, .022, .006, .040+.014*((i*5) % 4)/3, RA if i % 3 else RB)
+        tuft(f"inner{i}", dist[-1]*(i+.3)/21, .008, .022, .006, .040+.018*((i*5) % 4)/3, RA if i % 3 else RB)
     for i in range(21):
-        tuft(f"outer{i}", dist[-1]*(i+.8)/21, .025, .008, -.012, .042+.020*((i*3) % 5)/4, RB if i % 3 else RA)
+        tuft(f"outer{i}", dist[-1]*(i+.8)/21, .017, .008, -.012, .042+.024*((i*3) % 5)/4, RB if i % 3 else RA)
     about = "Mass: egg face with a high domed forehead, cut by two flat jaw planes to a pointed chin. Cut: eye sockets that leave a clean brow edge, cheek hollows, lid slits, nostrils, the parted mouth, hollow back. Added: lid almonds, arched brow edges, a faint central forehead ridge, a straight wedge nose, two sharp-edged lips. A thick raffia ring with two rows of tapered tufts lying back and down, uneven lengths. Mirror x."
     t = tags("mask", ["dan mask", "raffia mask", "face mask", "tribal mask", "african mask"], "wall",
              {"Wood": {"material": "lumber"}, "Raffia": {"material": "raffia"}}, depicts="face")

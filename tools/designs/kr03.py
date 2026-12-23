@@ -250,7 +250,7 @@ def hat_gat():
     return spec("Gat: a wide thin brim with a rolled edge, a tall slightly tapered flat-topped crown with a band, and two chin ribbons hanging to a bow (lowest point). Mirror x.",
                 "hat", ["gat", "scholar hat", "horsehair hat"], "held",
                 [L("Horsehair", crown+brim, .55), L("Silk", ties, .7)],
-                {"Horsehair": {"material": "fibre", "finish": ["lacquered"]}, "Silk": {"material": "silk"}})
+                {"Horsehair": {"material": "horsehair", "finish": ["lacquered"]}, "Silk": {"material": "silk"}})
 
 
 # ---------------------------------------------------------------- winter hood

@@ -6,7 +6,24 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, grp, lin, lathe, almond, almond_ring, L
-from he04 import paint, ovoid, inflate, BLACK, RED, GREEN, CREAM
+from he04 import ovoid, BLACK, RED, GREEN, CREAM
+
+def inflate(shapes, d, c):
+    """he04's inflate, lathes too."""
+    out = []
+    for x in shapes:
+        y = json.loads(json.dumps(x, default=float)); e = -d if y.get("mode") == "sub" else d
+        if "children" in y: y["children"] = inflate(y["children"], e, c)
+        else:
+            y["color"] = c
+            if "profile" in y: y["profile"] = [[round(max(0, r+e), 4), h] for r, h in y["profile"]]
+            elif "points" in y: y["points"] = [[*p[:3], round(max(.01, p[3]+e), 4)] for p in y["points"]]
+            else: y["size"] = [round(max(.001, s+2*e), 4) for s in y["size"]]
+        out.append(y)
+    return out
+def paint(n, skin, outline, c, rise):
+    return grp(n, [grp("outline", [{**x, **({} if "children" in x else {"color": c})} for x in outline]), grp("skin", inflate(skin, rise, c), mode="intersect")])
+
 
 PALE, TAN, BROWN, DARK = "#c9a06a", "#b07f4b", "#8a5a34", "#4f321f"
 
@@ -381,5 +398,4 @@ if __name__ == "__main__":
             nums[t] = f"c{i:02d}"
         about, tg, layers = globals()[t]()
         json.dump({"about": about, "tags": tg, "layers": layers}, open(d / f"{nums[t]}.json", "w"), indent=1, default=float)
-        print(t, nums[t])
-    json.dump(nums, open(memo, "w"))
+        print(t, nums[t]); json.dump(nums, open(memo, "w"))

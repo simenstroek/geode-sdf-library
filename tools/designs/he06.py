@@ -23,40 +23,39 @@ def recolor(x, m):
 def mask_bear():
     W, D, TOOTH, AMBER = "#7b4c31", "#38221a", "#e2cd9c", "#c2803f"
     fr = view([0, 0, 0]); sd = view([0, 0, 0], 50)
-    skin = [ball("face", [0, .220, 0], [.42, .40, .32], W), ball("jaw", [0, .115, .05], [.34, .21, .27], W, blend=.06), ball("chin", [0, .062, .125], [.22, .115, .16], W, blend=.05),
-            spl("brow_ridge", [(0, .296, .128, .030), (.07, .322, .138, .036), (.145, .314, .100, .034), (.190, .270, .050, .022)], W, .03, mirror="x"),
-            ball("socket", [.118, .248, .205], [.185, .135, .165], W, mode="sub", blend=.018, mirror="x"),
-            spl("bridge", [(0, .30, .13, .036), (0, .255, .175, .042), (0, .215, .215, .050)], W, .035),
-            ball("muzzle", [.048, .150, .155], [.19, .15, .20], W, blend=.04, mirror="x"),
+    skin = [ball("face", [0, .220, 0], [.42, .40, .32], W), ball("jaw", [0, .112, .06], [.33, .21, .29], W, blend=.06), ball("chin", [0, .062, .150], [.21, .115, .19], W, blend=.05),
+            spl("brow_ridge", [(0, .306, .128, .028), (.07, .334, .134, .030), (.145, .326, .098, .028), (.190, .280, .050, .020)], W, .03, mirror="x"),
+            ball("socket", [.116, .250, .205], [.190, .160, .175], W, mode="sub", blend=.018, mirror="x"),
+            spl("bridge", [(0, .31, .125, .032), (0, .262, .175, .040), (0, .218, .240, .050)], W, .035),
+            ball("muzzle", [.046, .152, .172], [.18, .15, .23], W, blend=.04, mirror="x"),
             ball("cheek", [.138, .178, .085], [.11, .10, .12], W, blend=.04, mirror="x")]
     F = Field(skin); z = lambda x, y: float(F.hit(*fr(x, y))[0][2])
-    black = paint("brows", skin, [brow(F, fr, [(-.01, .284, .020), (.03, .297, .024), (.085, .325, .029), (.145, .318, .026), (.188, .268, .013)], .013)], BLACK, .0045)
-    crest = [drape(F, "crest_mid", fr, [(0, .335), (0, .365), (0, .398)], [.007, .011, .006], BLACK, sink=.007, mirror=None),
-             drape(F, "crest_leaf", fr, [(.012, .330), (.026, .362), (.052, .388), (.082, .394)], [.006, .010, .011, .006], BLACK, sink=.007),
-             drape(F, "crest_leaf2", fr, [(.046, .352), (.074, .368), (.108, .366), (.134, .350)], [.005, .009, .009, .005], BLACK, sink=.007)]
-    p, nn = F.hit(*fr(.112, .246))
-    e = eye(p, aim(nn, [.24, .02, .95], .35), .052, .035, 5, W, iris=1.0, sink=-.006, lid=False, cream=AMBER)
+    black = paint("brows", skin, [brow(F, fr, [(-.01, .302, .016), (.03, .314, .020), (.085, .341, .0235), (.145, .334, .021), (.188, .284, .010)], .013)], BLACK, .0045)
+    crest = [drape(F, "crest_mid", fr, [(0, .350), (0, .374), (0, .402)], [.006, .010, .006], BLACK, sink=.007, mirror=None),
+             drape(F, "crest_leaf", fr, [(.012, .348), (.028, .374), (.054, .394), (.084, .396)], [.006, .010, .010, .006], BLACK, sink=.007)]
+    p, nn = F.hit(*fr(.110, .246))
+    e = eye(p, aim(nn, [.24, .02, .95], .35), .048, .031, 5, W, iris=1.0, sink=-.006, lid=False, cream=AMBER)
     cav = [(0, .100, .041), (.050, .102, .041), (.092, .119, .031), (.124, .144, .013)]
     mouth = spl("mouth", [(x, y, z(x, y)-.004, r) for x, y, r in cav], "#2e0f0d", 0, mode="sub", mirror="x")
     lp = lips(F, fr, [(0, .151), (.035, .146), (.072, .156), (.108, .174), (.138, .176), (.149, .152), (.132, .108), (.096, .068), (.050, .049), (0, .045)],
               [.014, .014, .0145, .015, .015, .015, .016, .017, .017, .017], .012)
     def tooth(n, x, y0, y1, r0, r1, out=0):
         zz = z(x, .10)-.014+out; return spl(n, [(x, y0, zz, r0), (x, (y0+y1)/2, zz+.004, r0*.95), (x, y1, zz+.002, r1)], TOOTH, 0, mirror="x")
-    teeth = [tooth("fang_up", .056, .152, .078, .0170, .010, .009), tooth("fang_low", .083, .070, .124, .0150, .010, .004),
+    teeth = [tooth("fang_up", .056, .152, .078, .0170, .010, .009), tooth("fang_low", .087, .082, .126, .0140, .009, .004),
              box("incisor_up", [.0165, .124, z(.0165, .11)-.012], [.030, .034, .024], TOOTH, round=.4, mirror="x"),
              box("incisor_low", [.0145, .068, z(.0145, .08)-.012], [.026, .030, .024], TOOTH, round=.4, mirror="x"),
              box("incisor_low2", [.043, .069, z(.043, .08)-.013], [.026, .030, .024], TOOTH, round=.4, mirror="x", rotate=[0, 14, 0]),
              ball("molar_up", [.097, .151, z(.097, .14)-.012], [.026, .042, .028], TOOTH, mirror="x"), ball("molar_up2", [.118, .160, z(.118, .152)-.012], [.021, .028, .026], TOOTH, mirror="x"),
              ball("molar_low", [.108, .108, z(.108, .115)-.013], [.024, .038, .028], TOOTH, mirror="x")]
     zn = z(0, .214)
-    nose = grp("nose", [ball("pad", [0, .226, zn-.010], [.118, .070, .080], BLACK), ball("wing", [.038, .206, zn-.008], [.062, .066, .072], BLACK, blend=.014, mirror="x"),
+    nose = grp("nose", [ball("pad", [0, .226, zn-.010], [.108, .064, .080], BLACK), ball("wing", [.035, .206, zn-.008], [.058, .062, .072], BLACK, blend=.014, mirror="x"),
                         spl("septum", [(0, .200, zn+.010, .013), (0, .180, z(0, .18)+.001, .012), (0, .158, z(0, .158)+.002, .011)], BLACK, .008),
-                        ball("nostril_red", [.034, .205, zn+.026], [.042, .040, .036], RED, mode="sub", mirror="x", blend=.003), ball("nostril", [.035, .204, zn+.012], [.027, .026, .046], "#140d0a", mode="sub", mirror="x")])
-    lines = [drape(F, "eye_ring", fr, [(.060, .196), (.095, .180), (.140, .184), (.174, .208), (.190, .245)], .0085, D, sink=.005),
+                        ball("nostril_red", [.034, .205, zn+.026], [.042, .040, .036], RED, mode="sub", mirror="x", blend=.003), ball("nostril", [.035, .204, zn+.018], [.028, .027, .034], "#140d0a", mode="sub", mirror="x")])
+    lines = [drape(F, "eye_ring", fr, [(.060, .196), (.095, .180), (.140, .184), (.172, .206)], .0085, D, sink=.005),
              drape(F, "snarl", fr, [(.066, .216), (.092, .202), (.112, .194), (.140, .198), (.164, .180), (.170, .145), (.152, .100)], .0095, D, sink=.006),
              drape(F, "temple", sd, [(.105, .270), (.120, .220), (.112, .160), (.085, .105)], .009, D, sink=.0055)]
-    ear = grp("ear", [ball("shell", [0, 0, 0], [.138, .140, .070], W), ball("rim", [0, .002, .052], [.128, .130, .062], BLACK, mode="sub"), ball("bowl", [0, -.006, .046], [.088, .092, .090], RED, mode="sub"),
-                      spl("tongue", [(0, -.06, .016, .022), (0, -.028, .014, .015), (0, -.002, .008, .010)], W)], at=[.156, .388, .010], rotate=[-4, 16, -24], mirror="x")
+    ear = grp("ear", [ball("shell", [0, 0, 0], [.138, .140, .070], W), ball("rim", [0, .002, .052], [.122, .124, .066], BLACK, mode="sub"), ball("bowl", [0, -.006, .046], [.090, .094, .096], RED, mode="sub"),
+                      spl("tongue", [(0, -.075, .010, .026), (0, -.045, .010, .018), (0, -.022, .006, .010)], W)], at=[.156, .388, .010], rotate=[-4, 16, -24], mirror="x")
     hollow = [ball("hollow", [0, .22, -.04], [.35, .33, .28], D, mode="sub"), box("rim_plane", [0, .3, -.535], [2, 2, 1], D, mode="sub")]
     return ("Mass: one broad dome with jaw, short wide muzzle, bridge and brow ridge blended. Cut: eye sockets, a grinning mouth cavity that follows the muzzle, nostrils, ear bowls in two steps, crest leaves, socket and cheek lines, hollow back. "
             "Added: lip ring, fangs, incisors and molars set in the jaws, black nose, terraced round eyes, round ears. Black brows: formline strokes clipped by a slightly larger copy of the face. Mirror x.",
@@ -83,9 +82,8 @@ def mask_sun():
     black = paint("black_forms", base, [
         brow(B, fr, [(-.01, .052, .018), (.03, .066, .022), (.085, .092, .025), (.150, .084, .023), (.206, .030, .012)], .015),
         stroke(B, "crown_u", fr, [(.060, .138, .007), (.066, .176, .015), (.096, .188, .017), (.128, .168, .016), (.150, .132, .007)]),
-        stroke(B, "cheek_u", fr, [(.092, -.082, .007), (.125, -.088, .014), (.165, -.078, .016), (.200, -.092, .014), (.212, -.066, .006)]),
-        stroke(B, "cheek_u2", fr, [(.122, -.128, .006), (.150, -.124, .012), (.176, -.140, .013), (.160, -.172, .007)])], BLACK, .005)
-    red = paint("red_forms", base, [stroke(B, "crown_red", fr, [(0, .130, .012), (0, .160, .026), (0, .190, .018)], mirror=None), stroke(B, "crown_heart", fr, [(.090, .146, .006), (.104, .154, .011), (.120, .138, .006)])], RED, .006)
+        stroke(B, "cheek_u", fr, [(.108, -.086, .006), (.140, -.084, .013), (.176, -.088, .017), (.196, -.116, .015), (.180, -.156, .012), (.150, -.186, .006)])], BLACK, .005)
+    red = paint("red_forms", base, [stroke(B, "crown_red", fr, [(0, .130, .012), (0, .160, .026), (0, .190, .018)], mirror=None), stroke(B, "crown_heart", fr, [(.090, .146, .006), (.104, .154, .011), (.120, .138, .006)]), stroke(B, "cheek_red", fr, [(.136, -.116, .005), (.158, -.120, .012), (.156, -.146, .010), (.140, -.162, .005)])], RED, .006)
     frame_u = drape(B, "crown_line", fr, [(.040, .122), (.044, .165), (.030, .205), (0, .222)], .0095, D, sink=.006)
     p, nn = B.hit(*fr(.106, .012))
     e = eye(p, aim(nn, [.20, .0, .97], .35), .054, .033, -3, W, iris=.92, sink=-.008, lid=False)
@@ -97,14 +95,12 @@ def mask_sun():
     teeth = grp("teeth", [box("row", [0, C-.130, zt], [.112, .034, .034], CREAM, round=.4), box("gap", [0, C-.130, zt+.02], [.007, .05, .02], "#5a3a20", mode="sub", repeat=lin(3, 1, 1, .029, 0, 0))])
     # one ray along +y: a plank that widens towards the face, round-cornered; formline sunk and raised on its front
     def leaf(n, c, d, y0, y1, z0, z1, **k):
-        return grp(n, [spl("taper", [(0, .14, 0, .088-d), (0, .30, 0, .070-d), (0, .56, 0, .046-d)], c), box("ends", [0, (y0+y1)/2, (z0+z1)/2], [.3, y1-y0, z1-z0], c, mode="intersect", blend=.012 if d == 0 else .006)], **k)
+        return grp(n, [spl("taper", [(0, .14, 0, .088-d), (0, .30, 0, .070-d), (0, .56, 0, .046-d)], c), box("ends", [0, (y0+y1)/2, (z0+z1)/2], [.3, y1-y0, z1-z0], c, mode="intersect", blend=.030 if d == 0 else .016)], **k)
     arc = lambda n, y, w: grp(n, [cyl("o", [0, y-.09, .03], .09+w, .03, W, axis="z"), cyl("i", [0, y-.09, .03], .09, .05, W, axis="z", mode="sub")], mode="sub")
     ray = grp("ray", [leaf("plank", W, 0, .15, .52, -.030, .022), leaf("black_field", BLACK, .014, .16, .492, .0, .029), arc("arc1", .385, .013), arc("arc2", .440, .013),
                       grp("tongue_bed", [spl("bed", [(0, .22, .04, .058), (0, .28, .04, .050), (0, .345, .04, .016)], W), box("flat", [0, .3, .074], [.3, .4, .1], W, mode="intersect")], mode="sub"),
-                      grp("tongue", [spl("tongue", [(0, .22, .02, .044), (0, .275, .02, .037), (0, .328, .02, .010)], RED), box("flat", [0, .3, .0], [.3, .4, .064], RED, mode="intersect")]),
-                      spl("quill", [(0, .24, .034, .011), (0, .29, .034, .010)], W)])
-    rays = grp("rays", [grp(f"turn{i}", [ray], rotate=[0, 0, 45*i]) for i in range(8)], at=[0, C, 0])
-    rays = grp("rays", [grp("up", [ray]), grp("diag", [ray], rotate=[0, 0, -45]), grp("side", [ray], rotate=[0, 0, -90])], at=[0, C, 0]) if False else rays
+                      grp("tongue", [spl("tongue", [(0, .22, .02, .044), (0, .275, .02, .037), (0, .328, .02, .010)], RED), box("flat", [0, .3, .0], [.3, .4, .064], RED, mode="intersect")])])
+    rays = grp("rays", [{**ray, "at": [0, -.30, 0]}], at=[0, C, 0], repeat=rad(8, .30, "z"))
     hollow = [ball("hollow", [0, C, -.05], [.43, .44, .36], D, mode="sub"), box("rim_plane", [0, C, -.530], [2, 2, 1], D, mode="sub")]
     return ("Mass: a shallow round dome of a face, jaw, cheeks, brow ridge and nose blended. Repeat: one plank ray turned eight times. Cut: eye sockets, mouth, nostrils, smile folds, arcs and tongue bed in the rays, hollow back. "
             "Added: lip ring, teeth, terraced eyes. Painted fields: formline strokes clipped by a slightly larger copy of the face.",
@@ -121,7 +117,7 @@ def totem_ravens():
         """Head with eye level at y = o; s scales widths of the beak. Views are (azimuth, height above o)."""
         v = lambda a, b: ry(a, o+b)
         up = lambda pts: [(x, y+o, *q) for x, y, *q in pts]
-        body = [cyl("drum", [0, o+drum[0], 0], .73, drum[1], W, round=.12), ball("jaw", [0, o-.42, .30], [1.02, 1.10, 1.02], W, blend=.12),
+        body = [cyl("trunk", [0, 2.25, 0], .655, 4.5, W, round=.05), cyl("drum", [0, o+drum[0], 0], .73, drum[1], W, round=.12), ball("jaw", [0, o-.42, .30], [1.02, 1.10, 1.02], W, blend=.12),
                 spl("brow_ridge", up([(0, .24, .68, .13), (.28, .34, .64, .15), (.54, .27, .46, .14), (.72, .05, .18, .09)]), W, .10, mirror="x"),
                 ball("socket", [.42, o+.01, .78], [.76, .50, .62], W, mode="sub", blend=.05, mirror="x")]
         H = Field(body); st = lambda nm, pts, c=BLACK, **k: stroke(H, nm, v, pts, c, **k)
@@ -138,7 +134,6 @@ def totem_ravens():
                             ball("cere", [.17*s, o-.27, .74], [.24, .36, .40], BEAK, blend=.05, mirror="x"), ball("nostril", [.225*s, o-.29, .91], [.09, .16, .18], RED, mode="sub", blend=.015, mirror="x", rotate=[0, 0, -24])])
         return body, [mouth], [green, black, lipu, lipl, e, beak], H
     A = bird("upper", 3.74, 1.0, 0, (-.02, 1.52)); Bd = bird("lower", 1.44, 1.12, 0, (-.36, 2.10))
-    trunk = [cyl("trunk", [0, 2.25, 0], .655, 4.5, W, round=.05)]
     wingskin = inflate([cyl("trunk", [0, 2.25, 0], .655, 4.5, W)], .055, W); V = Field(wingskin)
     wing = grp("wing", [spl("outline", [(.62, 2.98, -.05, .32), (.62, 2.70, -.05, .36), (.62, 2.45, -.05, .26)], W), {**grp("skin", wingskin), "mode": "intersect", "blend": .04}], mirror="x")
     wb = paint("wing_black", wingskin, [stroke(V, "lead", ry, [(63, 3.02, .04), (58, 2.80, .065), (62, 2.55, .07), (76, 2.40, .06), (96, 2.38, .03)]),
@@ -147,7 +142,7 @@ def totem_ravens():
     foot = [cyl("base_ring", [0, .10, 0], .73, .20, W, round=.05)]
     checks = [box("check", [0, 0, .70], [.022, .34, .16], D, mode="sub"), ]
     back = [box("back_hollow", [0, 2.2, -.80], [.62, 3.9, .62], D, mode="sub", round=.45)]
-    shapes = [grp("log", [grp("wood", trunk+[wing, grp("upper_head", A[0]+A[1]), grp("lower_head", Bd[0]+Bd[1])]), *back, wb, wr]), grp("upper_bird", A[2]), grp("lower_bird", Bd[2])]
+    shapes = [grp("log", [grp("wood", [grp("upper_head", A[0]+A[1]), grp("lower_head", Bd[0][1:]+Bd[1]), wing]), *back, wb, wr]), grp("upper_bird", A[2]), grp("lower_bird", Bd[2])]
     return ("Mass: one cedar log, two head drums a little wider than it, brow ridges and jaws blended. Cut: eye sockets, mouth lines that sweep down along the beaks, nostrils, the hollowed back as on real poles. "
             "Added: long closed beaks with a crest line, lip ridges draped on the jaws, terraced eyes, folded wings as a thick skin over the log. Painted fields: formline strokes clipped by a slightly larger copy of the log. Mirror x.",
             {"schema": 1, "is": "totem_pole", "depicts": "raven", "aka": ["totem", "raven pole", "carved pole", "bird totem", "crest pole"], "mount": "ground", "layers": {"Wood": dict(CEDAR)}},

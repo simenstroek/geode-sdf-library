@@ -418,11 +418,10 @@ def pendant2():
     D, z = .052, .026
     def head(n, hw, y_tip, y_end, y_top, d, c, **k):
         return poly(n, [(-hw, y_end), (0, y_tip), (hw, y_end), (hw, y_top), (-hw, y_top)], d, c, **k)
-    body = [head("head", .142, 0, .026, .108, D, SIL),
-            box("shaft", [0, .170, 0], [.084, .134, D], SIL),
-            disc("waist", .2, .170, 0, .163, .163, .2, SIL, mode="sub", mirror="x")]
+    body = [grp("haft", [box("shaft", [0, .170, 0], [.086, .134, D], SIL), disc("waist", .380, .170, 0, .344, .344, .2, SIL, mode="sub", mirror="x")]),
+            head("head", .142, 0, .026, .108, D, SIL)]
     field = grp("field", [head("head_field", .127, .016, .037, .093, .03, DARK),
-                          grp("shaft_field", [box("s", [0, .153, 0], [.058, .132, .03], DARK), disc("w", .192, .170, 0, .166, .166, .2, DARK, mode="sub", mirror="x")])],
+                          grp("shaft_field", [box("s", [0, .153, 0], [.058, .132, .03], DARK), disc("w", .4745, .170, 0, .45, .45, .2, DARK, mode="sub", mirror="x")])],
                 at=[0, 0, z], mode="sub")
     back = grp("field_back", field["children"], at=[0, 0, -z], mode="sub")
     def path_(n, pts, w=.0095):

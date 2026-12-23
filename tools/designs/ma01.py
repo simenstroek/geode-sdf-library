@@ -3,6 +3,7 @@ import json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, L, horn
+import sdfkit
 
 GS, GSD = "#3f7a55", "#2c5a3e"
 BONE, BONED = "#dccfae", "#a98f62"
@@ -12,6 +13,10 @@ STONE, STONED = "#7d7f7c", "#5c5f5e"
 WHITE, DARK = "#e6dfcc", "#3a2c22"
 
 def rnd(v): return round(v, 4)
+def lathe(n, at, prof, c, **k):
+    """Profile heights are absolute over `at`; the shape is centred on its own middle, as Geode wants."""
+    m = (prof[0][1]+prof[-1][1])/2
+    return sdfkit.lathe(n, [at[0], rnd(at[1]+m), at[2]], [[r, rnd(y-m)] for r, y in prof], c, **k)
 def tube(n, pts, r, c):
     return grp(n, [{"name": f"{n}_{i}", "brush": "cylinder", "from": [rnd(v) for v in a], "to": [rnd(v) for v in b], "radius": r, "color": c, "round": 1, "blend": 0}
                    for i, (a, b) in enumerate(zip(pts, pts[1:]))])
@@ -104,7 +109,7 @@ def tewhatewha():
                          disc("top_hollow", .20, Y+.33, .21, WOOD, .3, mode="sub"), disc("low_hollow", .15, Y-.33, .22, WOOD, .3, mode="sub"),
                          slab(.036, WOOD, y=Y), disc("feather_hole", .15, Y-.075, .022, WOODD, .3, mode="sub"),
                          cut("carving", [spiral("s1", .10, Y+.05, .012, .018, 4, .009, z, .014, WOODD), spiral("s1b", .10, Y+.05, .012, .018, 4, .009, -z, .014, WOODD),
-                                         grp("edge", [disc("o", 0, Y, .246, WOODD, .012), disc("i", 0, Y, .234, WOODD, .1, mode="sub"), box("half", [.3, Y, 0], [.3, .6, .1], WOODD, mode="intersect")], at=[0, 0, z], mirror=None),
+                                         grp("edge", [disc("o", 0, Y, .246, WOODD, .012), disc("i", 0, Y, .234, WOODD, .1, mode="sub"), box("half", [.3, Y, 0], [.3, .6, .1], WOODD, mode="intersect")], at=[0, 0, z]),
                                          grp("edge_b", [disc("o", 0, Y, .246, WOODD, .012), disc("i", 0, Y, .234, WOODD, .1, mode="sub"), box("half", [.3, Y, 0], [.3, .6, .1], WOODD, mode="intersect")], at=[0, 0, -z])])])
     shaft = lathe("shaft", [0, 0, 0], [[0, 0], [.014, .04], [.025, .14], [.026, .6], [.030, 1.0], [.032, 1.36], [.022, 1.40], [0, 1.42]], WOOD)
     spur = grp("Spur", [horn("spur", [-.125, 1.245, 0], .165, .065, .008, 10, 105, .034, WOOD, round=.2)])
