@@ -1,0 +1,432 @@
+{
+ "about": "Honeycomb armour wall panel, exactly 1 x 1 m, back flat on z = 0, tiles on all four sides. One pressing: bevelled hexagon cells rising from the plate, clipped to the square, with a sunk cell, a lit cell and a bolted access hatch with a handle in place of three cells.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "pressing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0225
+       ],
+       "size": [
+        1,
+        1,
+        0.045
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "even",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.009,
+       "repeat": {
+        "linear": [
+         6,
+         4,
+         1
+        ],
+        "steps": [
+         0.2,
+         0.3333333333333333,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "cell",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0.055
+         ],
+         "size": [
+          0.20784609690826528,
+          0.046,
+          0.2
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z"
+        },
+        {
+         "name": "bevel",
+         "at": [
+          0,
+          0,
+          0.09145584412271571
+         ],
+         "blend": 0.007,
+         "repeat": {
+          "radial": 6,
+          "radius": 0.10345584412271572,
+          "axis": "z"
+         },
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          30
+         ],
+         "children": [
+          {
+           "name": "b",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.135,
+            0.07200000000000001,
+            0.07200000000000001
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0,
+           "rotate": [
+            45,
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "odd",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.009,
+       "repeat": {
+        "linear": [
+         5,
+         3,
+         1
+        ],
+        "steps": [
+         0.2,
+         0.3333333333333333,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "cell",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0.055
+         ],
+         "size": [
+          0.20784609690826528,
+          0.046,
+          0.2
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z"
+        },
+        {
+         "name": "bevel",
+         "at": [
+          0,
+          0,
+          0.09145584412271571
+         ],
+         "blend": 0.007,
+         "repeat": {
+          "radial": 6,
+          "radius": 0.10345584412271572,
+          "axis": "z"
+         },
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          30
+         ],
+         "children": [
+          {
+           "name": "b",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.135,
+            0.07200000000000001,
+            0.07200000000000001
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0,
+           "rotate": [
+            45,
+            0,
+            0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "sunk",
+       "brush": "polygon",
+       "at": [
+        0.2,
+        0,
+        0.079
+       ],
+       "size": [
+        0.1524204710660612,
+        0.062,
+        0.1524204710660612
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.008,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        -0.1,
+        0.16666666666666666,
+        0.084
+       ],
+       "size": [
+        0.12008885599144216,
+        0.052,
+        0.12008885599144216
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.008,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "bridges",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.004,
+       "children": [
+        {
+         "name": "bridge",
+         "brush": "cube",
+         "at": [
+          -0.1,
+          -0.3333333333333333,
+          0.055
+         ],
+         "size": [
+          0.2,
+          0.1,
+          0.046
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bridge",
+         "brush": "cube",
+         "at": [
+          0.1,
+          -0.3333333333333333,
+          0.055
+         ],
+         "size": [
+          0.2,
+          0.1,
+          0.046
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.05
+       ],
+       "size": [
+        1,
+        1,
+        0.2
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "bolts",
+     "at": [
+      0,
+      -0.3333333333333333,
+      0.083
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "cylinder",
+       "at": [
+        0.232,
+        0.032,
+        0
+       ],
+       "size": [
+        0.024,
+        0.012,
+        0.024
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "xy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Light",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lamp",
+     "brush": "polygon",
+     "at": [
+      -0.1,
+      0.16666666666666666,
+      0.06
+     ],
+     "size": [
+      0.08775724091682312,
+      0.016000000000000007,
+      0.08775724091682312
+     ],
+     "color": "#ffd9a0",
+     "round": 0,
+     "blend": 0,
+     "points": 6,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.6,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "handle",
+     "brush": "cylinder",
+     "at": [
+      -0.02,
+      -0.3333333333333333,
+      0.1
+     ],
+     "size": [
+      0.022,
+      0.13,
+      0.022
+     ],
+     "color": "#d98a2b",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "handle_posts",
+     "at": [
+      -0.02,
+      -0.3333333333333333,
+      0.088
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        0.052,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.022,
+        0.026
+       ],
+       "color": "#d98a2b",
+       "round": 0.2,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

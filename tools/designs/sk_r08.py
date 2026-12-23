@@ -38,11 +38,11 @@ def hexa(n, apo, z0, z1, c, flat_top=True, sy=1, **k):
     return S("polygon", n, k.pop("at", [0, 0]) + [(z0+z1)/2], [d, z1-z0, d*sy], c, points=6, **turn, **k)
 
 
-def hex_bevel(apo, z1, b, c, turn=0, **k):
+def hex_bevel(apo, z1, b, c, turn=0, n=6, **k):
     w = 3*b; o = w/(2*2**.5)
     if turn:
         k["rotate"] = [0, 0, turn]
-    return grp("bevel", [box("b", [0, 0, 0], [apo*1.5, w, w], c, rotate=[45, 0, 0])], at=[0, 0, z1-b/2+o], repeat=rad(6, apo-b/2+o, "z"), mode="sub", **k)
+    return grp("bevel", [box("b", [0, 0, 0], [apo*1.5, w, w], c, rotate=[45, 0, 0])], at=[0, 0, z1-b/2+o], repeat=rad(n, apo-b/2+o, "z"), mode="sub", **k)
 
 
 def trap(n, H, z0, z1, b, c, sides, **k):
@@ -101,7 +101,7 @@ def panel_nine_tiles():
                   grp(f"posts{i}", [box("post", [.052, 0, 0], [.022, .022, .02], STEEL, mirror="x")], at=[x, y, .073])]
     # the wide tile carries the access hatch; a stepped skin joint runs off the two upper right tiles
     cast.append(hatch("hatch_line", -P/2, -P, .46, .2, .04, (-P/2+.1, -P+.105, .12, .05), z=(.06, .12)))
-    cast.append(grp("joint_line", [box("a", [P-.11, P+.1, .075], [.22, .32, .05], DARK),
+    cast.append(grp("joint_line", [box("a", [P-.06, P+.1, .075], [.16, .32, .05], DARK),
                                    box("b", [P+.04, P+.16, .075], [.14, .28, .05], DARK, round=.2)], mode="seam", blend=.006))
     handle = [cyl("handle", [-P/2, -P-.035, .097], .011, .12, ACCENT, axis="x", round=.4),
               box("handle_posts", [.048, 0, .0], [.018, .022, .034], ACCENT, mirror="x", round=.2)]
@@ -133,7 +133,8 @@ def wall_ribbed_kick():
     cast = grp("casting", [box("back", [0, 0, .0175], [1, 1, .035], HULL_D),
                            box("rails", [0, .466, .036], [1, .068, .07], HULL, mirror="y", blend=.012),
                            box("posts", [.48, 0, .042], [.04, .87, .08], HULL, mirror="x", blend=.012),
-                           rib, kick("kick_mid", 0, .25, True), grp("kick_side", [kick("k", .335, .21, True)], mirror="x", blend=.012), feet])
+                           rib, kick("kick_mid", 0, .25, True), grp("kick_side", [kick("k", .335, .21, True)], mirror="x", blend=.012), feet,
+                           box("clip", [0, 0, .1], [1, 1, .4], HULL, mode="intersect")])
     slats = grp("slats", [box("slat", [0, 0, 0], [.94, .092, .016], HULL_L, rotate=[-32, 0, 0])], at=[0, .085, .056], repeat=lin(ny=5, sy=.128))
     handle = cyl("lever", [0, -.358, .112], .009, .075, ACCENT, axis="x", round=.4)
     bolts = [bolt("rail_bolts", [.42, .466, .069], .014, mirror="xy"), bolt("mid_bolts", [.085, .466, .069], .014, mirror="xy"),
@@ -153,27 +154,22 @@ def wall_window_octagon():
     lip = soft(trimmed(clip_plate("inner_lip", .515, .775, .034, .14, HULL_L, at=(0, 0, .064), bevel=.014, blend=.006)), .016, "clip")
     ring = grp("casting", [
         box("slab", [0, 0, .035], [1, 1, .07], HULL),
-        grp("bays", [box("bay", [.401, 0, .07], [.13, .262, .08], DARK, round=.2)], repeat=lin(ny=3, sy=.296), mirror="x", mode="sub", blend=.01),
-        grp("bay_bars", [box("r", [.401, 0, .06], [.15, .032, .018], HULL, round=.3)], repeat=lin(ny=3, sy=.296), mirror="x", blend=.01),
-        box("caps", [.13, .464, .075], [.23, .036, .05], HULL_D, mirror="xy", mode="sub", round=.4, blend=.008),
+        grp("bays", [box("bay", [.428, 0, .07], [.086, .262, .08], DARK, round=.2)], repeat=lin(ny=3, sy=.296), mirror="x", mode="sub", blend=.01),
+        grp("bay_bars", [box("r", [.428, 0, .06], [.104, .032, .018], HULL, round=.3)], repeat=lin(ny=3, sy=.296), mirror="x", blend=.01),
         moulding,
         soft(clip_plate("channel_out", .554, .814, .1, .155, HULL_D, at=(0, 0, .082), mode="sub", blend=.008), .016, "clip"),
         lip,
-        box("gusset", [.262, .385, .068], [.16, .046, .028], HULL, rotate=[0, 0, -45], mirror="xy", round=.3, blend=.012),
         soft(clip_plate("opening", .44, .70, .17, .115, HULL_D, at=(0, 0, -.03), mode="sub", blend=.014), .035, "clip"),
-        # two cast halves of the moulding: a jogged joint top and bottom, another each side
-        grp("joint_ends", [box("a", [-.2, .42, .11], [.4, .16, .08], DARK), box("b", [.01, .456, .11], [.06, .088, .08], DARK, round=.2)],
-            mirror="y", mode="seam", blend=.006),
-        grp("joint_sides", [box("a", [.29, -.2, .11], [.16, .4, .08], DARK), box("b", [.318, .01, .11], [.1, .06, .08], DARK, round=.2)],
-            mirror="x", mode="seam", blend=.006)])
+        grp("skin_joint", [clip_plate("round", .72, .95, .18, .214, DARK, at=(0, 0, -.02)),
+                           box("run", [0, 0, .07], [.14, 1.3, .18], DARK)], mode="seam", blend=.007)])
     bolts = [bolt("corner", [.465, .465, .069], .014, mirror="xy"), bolt("side", [.297, .2, .106], .011, mirror="xy"),
              bolt("topb", [.09, .428, .106], .011, mirror="xy")]
     write("wall_window_octagon", "Wall module with an octagonal window opening, 1 x 1 m, back flat on z = 0, tiles on all four sides. "
-          "One casting: slab with three side bays a side behind cast bars, a stepped octagon moulding with rounded opening, corner gussets and "
-          "jogged casting joints; pipe and cable in the bays, lamps in the reveal.",
+          "One casting: slab with three side bays a side behind cast bars, a stepped octagon moulding with rounded opening, one stepped skin "
+          "joint round the frame; pipe and cable in the bays, lamps in the reveal.",
           [L("Hull", [ring], .55, .7),
-           L("Metal", [cyl(f"pipe{i}", [.377, y, .046], .018, .27, STEEL, mirror="x") for i, y in enumerate((-.296, 0, .296))]+bolts, .35, 1),
-           L("Rubber", [cyl(f"cable{i}", [.428, y, .044], .012, .27, RUBBER, mirror="x") for i, y in enumerate((-.296, 0, .296))], .8, 0),
+           L("Metal", [cyl(f"pipe{i}", [.41, y, .046], .018, .27, STEEL, mirror="x") for i, y in enumerate((-.296, 0, .296))]+bolts, .35, 1),
+           L("Rubber", [cyl(f"cable{i}", [.45, y, .044], .011, .27, RUBBER, mirror="x") for i, y in enumerate((-.296, 0, .296))], .8, 0),
            L("Light", [box("strip_side", [.219, 0, .04], [.012, .4, .014], LIGHT, mirror="x", round=.4),
                        box("strip_end", [0, .349, .04], [.18, .012, .014], LIGHT, mirror="y", round=.4)], .4, 0)])
 
@@ -231,21 +227,24 @@ def panel_honeycomb():
     cell = lambda: [hexa("cell", apo, .032, .078, HULL, flat_top=False, sy=sy), hex_bevel(apo, .078, .024, HULL, turn=30, blend=.007)]
     dark, lit = [.2, 0], [-.1, q]
     hy = -2*q                            # the hatch takes the place of three cells in the lower row
-    field = grp("pressing", [box("plate", [0, 0, .035], [1, 1, .02], HULL_D),
+    field = grp("pressing", [box("plate", [0, 0, .0225], [1, 1, .045], HULL_D),
                              grp("even", cell(), repeat=lin(6, 4, 1, p, 2*q), blend=.009), grp("odd", cell(), repeat=lin(5, 3, 1, p, 2*q), blend=.009),
                              hexa("sunk", .066, .048, .11, DARK, flat_top=False, at=list(dark), mode="sub", blend=.008),
                              hexa("socket", .052, .058, .11, DARK, flat_top=False, at=list(lit), mode="sub", blend=.008),
-                             soft(clip_plate("moat", .58, .21, .08, .075, HULL_D, at=(0, hy, .045), mode="sub", blend=.008), .02, "clip"),
-                             soft(clip_plate("pad", .54, .174, .05, .06, HULL, at=(0, hy, .032), bevel=.022, blend=.009), .008, "clip", "bev"),
-                             hatch("hatch_line", -.02, hy, .38, .104, .03, (.19, hy, .06, .05), z=(.06, .12)),
+                             # the three lower cells as one stretched hexagon: bevelled on its outline only, so the cell gap bounds it
+                             grp("hatch", [grp("cells", [hexa("c", apo, .032, .078, HULL, flat_top=False, sy=sy)], repeat=lin(3, sx=p)),
+                                           box("bridges", [.1, 0, .055], [.2, .088, .046], HULL, mirror="x"),
+                                           grp("slants", [hex_bevel(apo, .078, .024, HULL, turn=a, n=2) for a in (30, -30)], repeat=lin(3, sx=p), mode="sub", blend=.007),
+                                           box("ends", [p+apo+.0135, 0, .0915], [.072, .12, .072], HULL, rotate=[0, 45, 0], mirror="x", mode="sub", blend=.007)],
+                                 at=[0, hy, 0], blend=.004),
                              box("clip", [0, 0, .05], [1, 1, .2], HULL, mode="intersect")])
     handle = [cyl("handle", [-.02, hy, .1], .011, .13, ACCENT, axis="x", round=.4),
               grp("handle_posts", [box("post", [.052, 0, 0], [.018, .022, .026], ACCENT, mirror="x", round=.2)], at=[-.02, hy, .088])]
     write("panel_honeycomb", "Honeycomb armour wall panel, exactly 1 x 1 m, back flat on z = 0, tiles on all four sides. "
           "One pressing: bevelled hexagon cells rising from the plate, clipped to the square, with a sunk cell, a lit cell and a bolted "
           "access hatch with a handle in place of three cells.",
-          [L("Frame", [box("backing", [0, 0, .0125], [1, 1, .025], FRAME)], .5, .8), L("Hull", [field], .55, .7),
-           L("Metal", [grp("bolts", [head("b", [.215, .045, 0], .012, mirror="xy")], at=[0, hy, .083])], .35, 1),
+          [L("Hull", [field], .55, .7),
+           L("Metal", [grp("bolts", [head("b", [.232, .032, 0], .012, mirror="xy")], at=[0, hy, .083])], .35, 1),
            L("Light", [hexa("lamp", .038, .052, .068, LIGHT, flat_top=False, at=list(lit))], .4, 0),
            L("Accent", handle, .6, .2)])
 

@@ -1,5 +1,5 @@
 {
- "about": "Plain damper: eye, chromed rod, wiper and gland, smooth riveted barrel with end caps, eye. Stands on the lower eye; pins along x.",
+ "about": "Plain damper: eye, chromed rod, wiper and gland, bolted gland cap, barrel welded to its head and upper eye. Stands on the lower eye; pins along x.",
  "layers": [
   {
    "name": "Hull",
@@ -10,72 +10,7 @@
      "name": "eye_low",
      "at": [
       0,
-      0.1,
-      0
-     ],
-     "blend": 0,
-     "children": [
-      {
-       "name": "drum",
-       "brush": "cylinder",
-       "at": [
-        0,
-        0,
-        0
-       ],
-       "size": [
-        0.2,
-        0.11,
-        0.2
-       ],
-       "color": "#9aa0a6",
-       "round": 0.12,
-       "blend": 0,
-       "axis": "x"
-      },
-      {
-       "name": "cap",
-       "brush": "cylinder",
-       "at": [
-        0,
-        0,
-        0
-       ],
-       "size": [
-        0.145,
-        0.12100000000000001,
-        0.145
-       ],
-       "color": "#62686f",
-       "round": 0.1,
-       "blend": 0,
-       "axis": "x"
-      },
-      {
-       "name": "pin",
-       "brush": "cylinder",
-       "at": [
-        0,
-        0,
-        0
-       ],
-       "size": [
-        0.08000000000000002,
-        0.1298,
-        0.08000000000000002
-       ],
-       "color": "#c4c8cb",
-       "round": 0.2,
-       "blend": 0,
-       "axis": "x"
-      }
-     ]
-    },
-    {
-     "name": "eye_high",
-     "at": [
       0,
-      0.78,
       0
      ],
      "blend": 0,
@@ -85,7 +20,7 @@
        "brush": "cylinder",
        "at": [
         0,
-        0,
+        0.1,
         0
        ],
        "size": [
@@ -94,63 +29,61 @@
         0.2
        ],
        "color": "#9aa0a6",
-       "round": 0.12,
+       "round": 0.14,
        "blend": 0,
        "axis": "x"
       },
       {
-       "name": "cap",
+       "name": "neck",
        "brush": "cylinder",
        "at": [
         0,
-        0,
+        0.2,
         0
        ],
        "size": [
-        0.145,
-        0.12100000000000001,
-        0.145
+        0.116,
+        0.07,
+        0.116
        ],
-       "color": "#62686f",
-       "round": 0.1,
-       "blend": 0,
-       "axis": "x"
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0.022
       },
       {
-       "name": "pin",
+       "name": "rod_boss",
        "brush": "cylinder",
        "at": [
         0,
-        0,
+        0.2,
         0
        ],
        "size": [
-        0.08000000000000002,
-        0.1298,
-        0.08000000000000002
+        0.144,
+        0.04,
+        0.144
        ],
-       "color": "#c4c8cb",
-       "round": 0.2,
-       "blend": 0,
-       "axis": "x"
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.016
       }
      ]
     },
     {
-     "name": "wiper",
+     "name": "cap_low",
      "brush": "cylinder",
      "at": [
       0,
-      0.22,
+      0.41,
       0
      ],
      "size": [
-      0.15,
+      0.244,
       0.045,
-      0.15
+      0.244
      ],
-     "color": "#9aa0a6",
-     "round": 0.25,
+     "color": "#bcc1c5",
+     "round": 0.15,
      "blend": 0
     },
     {
@@ -163,93 +96,122 @@
      "blend": 0,
      "children": [
       {
+       "name": "drum",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.78,
+        0
+       ],
+       "size": [
+        0.2,
+        0.11,
+        0.2
+       ],
+       "color": "#9aa0a6",
+       "round": 0.14,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "neck",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.68,
+        0
+       ],
+       "size": [
+        0.116,
+        0.07,
+        0.116
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0.022
+      },
+      {
        "name": "tube",
        "brush": "cylinder",
        "at": [
         0,
-        0.52,
+        0.53,
         0
        ],
        "size": [
-        0.224,
-        0.24,
-        0.224
+        0.212,
+        0.22,
+        0.212
        ],
        "color": "#9aa0a6",
-       "round": 0.04,
+       "round": 0.03,
        "blend": 0
       },
       {
-       "name": "split",
-       "brush": "cube",
+       "name": "shoulder",
+       "brush": "cylinder",
        "at": [
         0,
-        0.767,
+        0.628,
         0
        ],
        "size": [
-        0.5,
-        0.5,
-        0.5
+        0.244,
+        0.042,
+        0.244
        ],
-       "color": "#3a3e44",
-       "round": 0,
-       "blend": 0.006,
-       "mode": "seam"
+       "color": "#9aa0a6",
+       "round": 0.1,
+       "blend": 0.004
+      },
+      {
+       "name": "dome",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.675,
+        0
+       ],
+       "profile": [
+        [
+         0.112,
+         -0.03
+        ],
+        [
+         0.102,
+         -0.008
+        ],
+        [
+         0.078,
+         0.014
+        ],
+        [
+         0.06,
+         0.035
+        ]
+       ],
+       "color": "#9aa0a6",
+       "blend": 0.012
+      },
+      {
+       "name": "valve_boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.485,
+        0.105
+       ],
+       "size": [
+        0.068,
+        0.034,
+        0.068
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.012,
+       "axis": "z"
       }
      ]
-    },
-    {
-     "name": "cap_low",
-     "brush": "cylinder",
-     "at": [
-      0,
-      0.405,
-      0
-     ],
-     "size": [
-      0.244,
-      0.045,
-      0.244
-     ],
-     "color": "#bcc1c5",
-     "round": 0.2,
-     "blend": 0
-    },
-    {
-     "name": "cap_high",
-     "brush": "cylinder",
-     "at": [
-      0,
-      0.638,
-      0
-     ],
-     "size": [
-      0.244,
-      0.045,
-      0.244
-     ],
-     "color": "#bcc1c5",
-     "round": 0.2,
-     "blend": 0
-    },
-    {
-     "name": "valve_boss",
-     "brush": "cylinder",
-     "at": [
-      0,
-      0.485,
-      0.112
-     ],
-     "size": [
-      0.064,
-      0.028,
-      0.064
-     ],
-     "color": "#bcc1c5",
-     "round": 0.2,
-     "blend": 0,
-     "axis": "z"
     }
    ]
   },
@@ -259,37 +221,56 @@
    "metallic": 0.7,
    "shapes": [
     {
-     "name": "neck_low",
+     "name": "eye_cap",
      "brush": "cylinder",
      "at": [
       0,
-      0.2,
+      0.1,
       0
      ],
      "size": [
-      0.128,
-      0.06,
-      0.128
+      0.144,
+      0.12,
+      0.144
      ],
      "color": "#62686f",
-     "round": 0.15,
-     "blend": 0
+     "round": 0.1,
+     "blend": 0,
+     "axis": "x"
     },
     {
-     "name": "neck_high",
+     "name": "eye_cap",
      "brush": "cylinder",
      "at": [
       0,
-      0.68,
+      0.78,
       0
      ],
      "size": [
-      0.128,
-      0.06,
-      0.128
+      0.144,
+      0.12,
+      0.144
      ],
      "color": "#62686f",
-     "round": 0.15,
+     "round": 0.1,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "wiper",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.228,
+      0
+     ],
+     "size": [
+      0.14,
+      0.034,
+      0.14
+     ],
+     "color": "#62686f",
+     "round": 0.25,
      "blend": 0
     },
     {
@@ -297,30 +278,13 @@
      "brush": "cylinder",
      "at": [
       0,
-      0.37,
+      0.375,
       0
      ],
      "size": [
-      0.172,
-      0.03,
-      0.172
-     ],
-     "color": "#62686f",
-     "round": 0.15,
-     "blend": 0
-    },
-    {
-     "name": "head",
-     "brush": "cylinder",
-     "at": [
-      0,
-      0.675,
-      0
-     ],
-     "size": [
-      0.19,
-      0.045,
-      0.19
+      0.18,
+      0.035,
+      0.18
      ],
      "color": "#62686f",
      "round": 0.15,
@@ -333,6 +297,42 @@
    "roughness": 0.3,
    "metallic": 1,
    "shapes": [
+    {
+     "name": "eye_pin",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      0.08,
+      0.13,
+      0.08
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "eye_pin",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.78,
+      0
+     ],
+     "size": [
+      0.08,
+      0.13,
+      0.08
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x"
+    },
     {
      "name": "rod",
      "brush": "cylinder",
@@ -351,59 +351,35 @@
      "blend": 0
     },
     {
-     "name": "rivets",
+     "name": "bolts",
      "at": [
       0,
-      0.522,
+      0.435,
       0
      ],
      "blend": 0,
      "repeat": {
-      "linear": [
-       1,
-       2,
-       1
-      ],
-      "steps": [
-       0,
-       0.145,
-       0
-      ]
+      "radial": 6,
+      "radius": 0.109,
+      "axis": "y"
      },
      "children": [
       {
-       "name": "ring",
+       "name": "bolt",
+       "brush": "cylinder",
        "at": [
         0,
         0,
         0
        ],
-       "blend": 0,
-       "repeat": {
-        "radial": 6,
-        "radius": 0.11,
-        "axis": "y"
-       },
-       "children": [
-        {
-         "name": "rivet",
-         "brush": "cylinder",
-         "at": [
-          0,
-          0,
-          0
-         ],
-         "size": [
-          0.026,
-          0.016,
-          0.026
-         ],
-         "color": "#c4c8cb",
-         "round": 0.4,
-         "blend": 0,
-         "axis": "z"
-        }
-       ]
+       "size": [
+        0.024,
+        0.016,
+        0.024
+       ],
+       "color": "#c4c8cb",
+       "round": 0.4,
+       "blend": 0
       }
      ]
     },
@@ -413,7 +389,7 @@
      "at": [
       0,
       0.485,
-      0.135
+      0.133
      ],
      "size": [
       0.042,
@@ -432,7 +408,7 @@
      "at": [
       0,
       0.485,
-      0.155
+      0.153
      ],
      "size": [
       0.022,
@@ -443,30 +419,6 @@
      "round": 0.3,
      "blend": 0,
      "axis": "z"
-    }
-   ]
-  },
-  {
-   "name": "Accent",
-   "roughness": 0.5,
-   "metallic": 0,
-   "shapes": [
-    {
-     "name": "mark",
-     "brush": "cylinder",
-     "at": [
-      0,
-      0.576,
-      0
-     ],
-     "size": [
-      0.228,
-      0.022,
-      0.228
-     ],
-     "color": "#d98a2b",
-     "round": 0,
-     "blend": 0
     }
    ]
   }

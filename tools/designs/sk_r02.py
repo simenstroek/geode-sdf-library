@@ -266,4 +266,8 @@ def quad():
 if __name__ == "__main__":
     types = {"engine_rocket_piped": rocket, "engine_nozzle_petal": petal, "pod_winged_jet": pod, "thrusters_quad": quad}
     for t in sys.argv[1:] or types:
-        d = ENG / t / 
+        d = ENG / t / "candidates"
+        num = max([int(p.stem[1:]) for p in d.glob("c*.json")], default=0) + 1
+        about, layers = types[t]()
+        json.dump({"about": about, "layers": layers}, open(d / f"c{num:02}.json", "w"), indent=1)
+        print(t, f"c{num:02}")

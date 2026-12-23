@@ -89,7 +89,7 @@ def sensor_head_wide():
     M.append(grp("cover_bolts", [cyl("nut", [px+.12, y+.222, .01], .016, .022, STEEL, round=.3)], mirror="x"))
     F.append(grp("neck_joint", [cyl("bearing", [.325, y, -.02], .13, .03, FRAME, axis="x", round=.1), cyl("axle", [.33, y, -.02], .09, .1, STEEL, axis="x")], mirror="x"))
     pivot("pod_pin", [.89, y, -.1], .045, .025, F, M)
-    Li.append(box("lamp", [.21, y+.155, .39], [.06, .032, .05], LIGHT, round=.6, mirror="x"))
+    Li.append(box("lamp", [.14, y+.232, .27], [.07, .03, .05], LIGHT, round=.6, mirror="x"))
     return H, F, M, G, Ru, A, Li
 
 
@@ -113,13 +113,13 @@ def sensor_winged():
         shell("camera", [0, y, 0], [.42, .42, .5], .08, HULL_L, top=.06, soft=.022),
         pad("hump", .19, .09, -.17, .07, .03, HULL_L, at=(0, y+.22), blend=.022),
         pad("face_boss", .33, .33, .2, .278, .06, HULL_L, at=(0, y), blend=.012),
-        cyl("shaft_boss", [.205, y+.11, -.06], .08, .04, HULL_L, axis="x", round=.2, mirror="x", blend=.012),
+        cyl("shaft_boss", [.205, y+.135, -.06], .066, .04, HULL_L, axis="x", round=.2, mirror="x", blend=.012),
         pad("back_recess", .25, .25, -.4, -.228, .05, HULL_D, at=(0, y), mode="sub", blend=.012),
         eye, bore]))
     M.append(grp("face_bolts", [bolt("b", [.122, .122, .278], .02, mirror="xy")], at=[0, y, 0]))
-    wy, wx, w, h = y+.11, .62, .42, .56
+    wy, wx, w, h = y+.145, .62, .42, .56
     M.append(grp("shaft", [cyl("rod", [.32, wy, -.06], .032, .24, STEEL, axis="x")], mirror="x"))
-    F.append(grp("gland", [cyl("nut", [.232, wy, -.06], .055, .035, FRAME, axis="x", round=.15)], mirror="x"))
+    F.append(grp("gland", [cyl("nut", [.232, wy, -.06], .042, .035, FRAME, axis="x", round=.15)], mirror="x"))
     def corners(d, c):
         return [box(f"clip{i}", [sx*w/2, sy*h/2, 0], [d, d, 1], c, rotate=[0, 0, 45], mode="sub", blend=.012) for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
     H.append(grp("wing", [grp("frame", [box("plate", [0, 0, 0], [w, h, .06], HULL, round=.3), *corners(.17, HULL),
@@ -161,7 +161,7 @@ def dish_antenna():
     bowl = grp("bowl", [ball("outer", [0, 0, v+R], 2*R, WHITE), ball("inner", [0, 0, v+R+.045], 2*R, WHITE, mode="sub"),
                         box("trim", [0, 0, v+dp-1.5], [3, 3, 3], WHITE, mode="intersect")])
     ribs = grp("ribs", [ball("o", [0, 0, v+R], 2*R+.06, WHITE), ball("i", [0, 0, v+R], 2*R-.02, WHITE, mode="sub"),
-                        grp("keep", [box("spoke", [0, .39, v+.14], [.04, .66, .5], WHITE, repeat=rad(8, 0, "z"))], mode="intersect")], blend=.012)
+                        grp("keep", [grp("spokes", [box("spoke", [0, .39, v+.14], [.04, .66, .5], WHITE)], repeat=rad(8, 0, "z"))], mode="intersect")], blend=.012)
     rim = grp("rim", [cyl("o", [0, 0, v+dp], a+.028, .064, WHITE, axis="z", round=1), cyl("i", [0, 0, v+dp], a-.04, .3, WHITE, axis="z", mode="sub", blend=.022)], blend=.012)
     H.append(T("dish", [bowl, ribs, rim,
                         cyl("back_boss", [0, 0, v-.01], .15, .07, WHITE, axis="z", round=.3, blend=.03),
@@ -177,7 +177,7 @@ def dish_antenna():
     for i, ang in enumerate((90, 210, 330)):
         c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         struts.append({"name": f"strut{i}", "brush": "cylinder", "from": [c*(a-.02), s*(a-.02), v+dp+.015], "to": [c*.07, s*.07, v+.47], "radius": .018, "color": STEEL, "blend": 0, "round": 0})
-        M.append(T(f"strut_foot{i}", [cyl("pin", [c*(a-.012), s*(a-.012), v+dp+.022], .032, .03, STEEL, axis="z", round=.3)]))
+        M.append(T(f"strut_foot{i}", [cyl("pin", [c*(a-.012), s*(a-.012), v+dp+.022], .022, .03, STEEL, axis="z", round=.3)]))
     M.append(T("struts", struts))
     # cable: gland on the dish hub to gland on the saddle back
     F.append(T("hub_gland", [cyl("nut", [.08, -.03, -.085], .04, .045, FRAME, axis="z", round=.15)]))
@@ -213,8 +213,8 @@ def radome():
                            pad("notch", .1, .16, .3, 1.0, .03, HULL_D, at=(-.08, cy), blend=.025)], mode="seam", blend=.016),
         grp("joint", [box("lower", [0, cy-1.4, 0], [2, 2, 2], HULL_D)], mode="seam", blend=.016)]))
     M.append(grp("top_bolts", [cyl("nut", [0, cy+.722, 0], .02, .03, STEEL, round=.3)], repeat=rad(6, .145, "y")))
-    M.append(grp("side_bolts", [cyl("n1", [.713, cy+.185, .1], .019, .03, STEEL, axis="x", round=.3), cyl("n2", [.713, cy-.065, .1], .019, .03, STEEL, axis="x", round=.3),
-                                cyl("n3", [.705, cy+.06, .225], .019, .03, STEEL, axis="x", round=.3), cyl("n4", [.723, cy+.06, -.025], .019, .03, STEEL, axis="x", round=.3)]))
+    M.append(grp("side_bolts", [cyl("n1", [.717, cy+.185, .1], .019, .03, STEEL, axis="x", round=.3), cyl("n2", [.728, cy-.065, .1], .019, .03, STEEL, axis="x", round=.3),
+                                cyl("n3", [.698, cy+.06, .225], .019, .03, STEEL, axis="x", round=.3), cyl("n4", [.732, cy+.06, -.025], .019, .03, STEEL, axis="x", round=.3)]))
     M.append(cyl("cap_boss", [0, cy+r+.02, 0], .06, .04, STEEL, round=.3))
     M.append(grp("hinges", [cyl("knuckle", [0, 0, 0], .022, .08, STEEL, round=.2), box("leaf", [-.02, 0, -.012], [.05, .06, .016], STEEL, round=.3)],
                  at=[-.458, cy+.1, .558], rotate=[0, -39, 0]))
@@ -245,7 +245,7 @@ def sensor_turret_multi():
     F.append(box("conn_panel", [0, y-.02, -.342], [.27, .21, .024], FRAME, round=.3))
     M.append(grp("back_plugs", [cyl("collar", [.06, y-.02, -.36], .042, .035, STEEL, axis="z", round=.2),
                                 cyl("socket", [.06, y-.02, -.38], .023, .04, DARK, axis="z", mode="sub")], mirror="x"))
-    M.append(grp("panel_bolts", [cyl("nut", [.11, .075, -.356], .014, .016, STEEL, axis="z", round=.3)], at=[0, y-.02, 0], mirror="xy"))
+    M.append(grp("panel_bolts", [cyl("nut", [.11, .075, -.356], .014, .016, STEEL, axis="z", round=.3, mirror="xy")], at=[0, y-.02, 0]))
     A.append(cyl("handle_bar", [0, y+.17, -.418], .022, .25, ACCENT, axis="x", round=.4))
     H.append(box("hatch", [0, y+.262, -.07], [.26, .035, .28], HULL_L, round=.4))
     F.append(cyl("hinge", [0, y+.275, -.215], .022, .2, FRAME, axis="x", round=.2))
