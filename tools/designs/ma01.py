@@ -161,9 +161,9 @@ def pendant_hei_matau():
     bend = grp("Bend", [disc("o", 0, .095, .095, BONE, .05), disc("i", .012, .118, .050, BONE, .2, mode="sub"), box("below", [0, .02, 0], [.3, .2, .2], BONE, mode="intersect"),
                         disc("notch", .022, -.006, .017, BONE, .2, mode="sub")])
     parts = [bend,
-             horn("shank", [.05, .12, 0], .145, .030, .056, 113, 182, .05, BONE),
-             horn("point", [-.03, .12, 0], .125, .056, .003, -2, 45, .05, BONE),
-             horn("barb", [.047, .134, 0], .034, .020, .002, 30, 188, .05, BONE),
+             grp("Shank", [disc("o", .05, .12, .145, BONE, .05), disc("i", .091, .1366, .130, BONE, .2, mode="sub"), box("clip", [-.045, .191, 0], [.11, .142, .2], BONE, mode="intersect")]),
+             grp("Point", [disc("o", -.03, .12, .125, BONE, .05), disc("i", -.0414, .1575, .110, BONE, .2, mode="sub"), box("clip", [.07, .162, 0], [.09, .085, .2], BONE, mode="intersect")]),
+             horn("barb", [.047, .134, 0], .035, .024, .002, 30, 188, .05, BONE),
              horn("spur", [-.022, .236, 0], .030, .018, .002, 80, 205, .05, BONE),
              disc("eye_boss", 0, .252, .024, BONE, .05),
              box("faces", [0, .14, 0], [.24, .28, .034], BONE, mode="intersect", round=.55),
@@ -173,7 +173,7 @@ def pendant_hei_matau():
         parts.append(cut(f"carve{i}", [spiral("s", px, py, .0035, .0065, 3, .0036, z, .008, BONED, fl), spiral("sb", px, py, .0035, .0065, 3, .0036, -z, .008, BONED, fl)]))
     return ("Mass: a flat plate: ring-shaped bend, curved shank, tapering point, barb and spur, all cut from discs. Added: eye boss, flax cord. Cut: eye hole, foot notch, small spiral grooves on both faces. Not symmetric.",
             {"is": "pendant", "aka": ["hei matau", "fish hook necklace", "bone hook", "amulet"], "mount": "held", "scale": 3, "layers": {"Bone": {"material": "bone"}, "Rope": {"material": "rope"}}},
-            [L("Bone", [grp("Hook", parts)], .35), neck_cord(0, .256, .375, .034)])
+            [L("Bone", [grp("Hook", parts)], .35), neck_cord(0, .256, .36, .032)])
 
 def comb_heru():
     z = .0125

@@ -51,7 +51,7 @@ def rattle_gourd():
     handle = [lat("handle", [(.012, 0), (.022, .006), (.024, .022), (.0175, .040), (.018, .12), (.020, .17), (.021, .22)], WOOD)]
     tie = [wrap("neck_wrap", .167, .191, .028, .008, SINEW, tilt=3), wrap("stem_wrap", .362, .376, .0145, .007, SINEW)]
     return ("Mass: one turned gourd (bulb and short neck) on a turned wooden handle. Cut: none. Added: stem nub, sinew windings. Symmetry: radial.",
-            T("rattle", ["gourd rattle", "shaker", "maraca", "instrument"], {"Gourd": {"material": "plant", "hollow": True}, "Wood": {"material": "lumber"}, "Sinew": {"material": "sinew"}}),
+            T("rattle", ["gourd rattle", "shaker", "maraca", "instrument"], {"Gourd": {"material": "gourd", "hollow": True}, "Wood": {"material": "lumber"}, "Sinew": {"material": "sinew"}}),
             [L("Gourd", gourd, .3), L("Wood", handle, .45), L("Sinew", tie, .8)])
 
 # ---------------------------------------------------------------- dreamcatcher
@@ -62,12 +62,9 @@ def dreamcatcher():
     n = 9; radii = (r-.012, .122, .078, .040)
     def p(k, j):
         a = math.radians(j*360/n+(k % 2)*180/n)
-        return [radii[k]*math.sin(a), cy+radii[k]*math.cos(a), 0]
-    web = []
-    for k in range(3):
-        for j in range(n):
-            for s, jj in enumerate((j, j-1 if k % 2 == 0 else j+1)):
-                web.append(rod(f"web{k}_{j}_{s}", p(k, j), p(k+1, jj), .0058, SINEW))
+        return [radii[k]*math.sin(a), radii[k]*math.cos(a), 0]
+    sector = [rod(f"web{k}_{s}", p(k, 0), p(k+1, jj), .0058, SINEW) for k in range(3) for s, jj in enumerate((0, -1 if k % 2 == 0 else 1))]
+    web = [grp("web", [grp("sector", sector)], at=[0, cy, 0], repeat=rad(n, 0, "z"))]
     web += [hoop("eye", [0, cy, 0], .044, .031, .013, SINEW)]
     beads = [ball("centre", [.022, cy-.030, .004], .030, TEAL)]
     loop = [rod("loop_l", [-.006, cy+r, 0], [-.014, cy+r+.085, 0], .008, LEA), rod("loop_r", [.006, cy+r, 0], [.016, cy+r+.090, 0], .008, LEA)]
@@ -155,14 +152,15 @@ def belt_pouch():
     bead = [pw.skin("trim", [box("s", [0, .2, .05], [.34, .3, .2], CREAM)], .018, CREAM, [disc(CREAM, mode="intersect"), disc(CREAM, .024, mode="sub"), box("sides", [0, .25, 0], [.280, .4, .6], CREAM, mode="intersect")]),
             pw.skin("trim_up", [front("l", -.128, .235, .022, .09, CREAM, 0), front("r", .128, .235, .022, .09, CREAM, 0)], .018, CREAM)]
     bead.append(pw.skin("shade", [box("s", [0, .2, .05], [.34, .3, .2], LEA_D)], .015, LEA_D, [disc(LEA_D, -.009, mode="intersect"), disc(LEA_D, mode="sub"), box("sides", [0, .25, 0], [.284, .4, .6], LEA_D, mode="intersect")]))
+    teal, red = [], []
     for i in range(13):
         a = math.radians(-33+i*5.5); x, y = (Rr-.012)*math.sin(a), edge_y+Rr-(Rr-.012)*math.cos(a)
         if abs(x) > .132: continue
-        col = TEAL if i % 2 == 0 else RED
-        bead.append(pw.skin(f"tooth{i}", [front("d", x, y, .016, .016, col, 45)], .021, col))
-    for s in (-1, 1):
-        for j, y in enumerate((.215, .245)):
-            bead.append(pw.skin(f"side{s}{j}", [front("d", s*.128, y, .014, .014, RED if j else TEAL, 45)], .021, RED))
+        col, to = (TEAL, teal) if i % 2 == 0 else (RED, red)
+        to.append(front(f"tooth{i}", x, y, .016, .016, col, 45))
+    for side in (-1, 1):
+        teal.append(front(f"side{side}a", side*.128, .215, .014, .014, TEAL, 45)); red.append(front(f"side{side}b", side*.128, .245, .014, .014, RED, 45))
+    bead += [pw.skin("teeth_teal", teal, .021, TEAL), pw.skin("teeth_red", red, .021, RED)]
     ry = .185; rz = pw.z(0, ry, .012)+.002
     bead += rosette("medal", [0, ry, rz], .030, n_=9)
     ky = .128; kz = pw.z(0, ky, .012)+.006
@@ -197,17 +195,18 @@ def bag_shoulder_quilled():
             pw.skin("flap", [box("s", [0, .25, .05], [.34, .30, .2], FL)], .012, FL, [vcut(FL, mode="sub")]),
             box("top_fold", [0, .288, -.004], [.262, .036, .062], FL, round=.7)]
     holes = []
-    for s in (-1, 1):
+    for side in (-1, 1):
         for i in range(6):
-            holes.append(pw.skin(f"stitch{s}{i}", [front("d", s*.130, .08+i*.035, .009, .014, LEA_D)], .016, LEA_D))
+            holes.append(front(f"stitch{side}{i}", side*.130, .08+i*.035, .009, .014, LEA_D))
         for i in range(5):
-            x = s*(.022+i*.025)
-            holes.append(pw.skin(f"stitch_v{s}{i}", [front("d", x, .108+abs(x)*math.tan(math.radians(ang))+.013, .014, .009, LEA_D, s*ang)], .016, LEA_D))
-    q = []
+            x = side*(.022+i*.025)
+            holes.append(front(f"stitch_v{side}{i}", x, .108+abs(x)*math.tan(math.radians(ang))+.013, .014, .009, LEA_D, side*ang))
+    holes = [pw.skin("Stitches", holes, .016, LEA_D)]
+    cream, tips = [], []
     for i in range(-7, 8):
         x = i*.0172; y = .178+abs(x)*.42
-        q.append(pw.skin(f"quill{i+7}", [front("c", x, y+.022, .0105, .048, CREAM)], .019, CREAM))
-        q.append(pw.skin(f"tip{i+7}", [front("r", x, y-.018, .0105, .034, RED)], .019, RED))
+        cream.append(front(f"quill{i+7}", x, y+.022, .0105, .048, CREAM)); tips.append(front(f"tip{i+7}", x, y-.018, .0105, .034, RED))
+    q = [pw.skin("Cream", cream, .019, CREAM), pw.skin("Red", tips, .019, RED)]
     ky = .108; kz = pw.z(0, ky, .012)+.006
     cord = [ball("knot", [0, ky+.006, kz], [.032, .030, .024], LEA_D)]
     for i, (dx, end) in enumerate(((-.028, .030), (-.009, .012), (.011, .020), (.028, .040))):
@@ -219,7 +218,7 @@ def bag_shoulder_quilled():
     strap = [spl("strap", [[-.146, .255, 0, .014], [-.128, .350, -.004, .014], [-.070, .428, -.006, .014], [.010, .455, -.006, .014], [.085, .420, -.006, .014], [.098, .360, -.004, .014], [.128, .300, 0, .014], [.146, .255, 0, .014]], LEA)]
     return ("Mass: a pillowed hide bag (ellipsoid cut to a rounded-bottom outline). Trim: V-pointed flap over the bulge, stitch holes, a chevron of cream quills with red tips clipped to the flap. "
             "Added: arched shoulder strap on two lugs, hanging side thongs, tassel at the flap point. Symmetry: mirrored except the strap's arch.",
-            T("bag", ["shoulder bag", "satchel", "quillwork bag", "pouch"], {"Leather": {"material": "leather", "hollow": True}, "Leather_strap": {"material": "leather"}, "Quill": {"material": "horn", "finish": ["painted"]}}, mount="surface"),
+            T("bag", ["shoulder bag", "satchel", "quillwork bag", "pouch"], {"Leather": {"material": "leather", "hollow": True}, "Leather_strap": {"material": "leather"}, "Quill": {"material": "quill", "finish": ["painted"]}}, mount="surface"),
             [L("Leather", body+holes, .85), L("Leather_strap", strap+cord, .7), L("Quill", q, .35)])
 
 # ---------------------------------------------------------------- snowshoes
@@ -327,7 +326,7 @@ def tool_antler():
             grp("pearls_hi", [ball("pearl", [0, 0, 0], .016, AB)], at=[.002, .218, 0], rotate=[0, 17, 0], repeat=rad(10, .029))]
     tip = [spl("point", [[.002, .212, 0, .026], [.004, .260, 0, .0225], [.014, .305, 0, .018], [.030, .340, 0, .0135], [.048, .364, 0, .0105]], AP)]
     return ("Mass: a forked antler: the pearled burr ring between a two-tine grip and a single curved ground point. Cut: gutters down the grip. Symmetry: none.",
-            T("flaker", ["antler tool", "punch", "knapping tool", "antler pick", "tool"], {"Antler": {"material": "horn"}}),
+            T("flaker", ["antler tool", "punch", "knapping tool", "antler pick", "tool"], {"Antler": {"material": "antler"}}),
             [L("Antler", beam+burr+tip, .55)])
 
 TYPES = {f.__name__: (c, f) for c, f in [("instruments", drum_beater), ("instruments", rattle_gourd), ("decor", dreamcatcher), ("clothing", pouch_medicine), ("clothing", belt_pouch),

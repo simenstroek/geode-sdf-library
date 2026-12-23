@@ -45,11 +45,11 @@ def pouch_silk():
             folds.append(spl(f"fold{i}_{side}", [(x*.3, .30, side*.053, .014), (x*.68, .268, side*(front(x*.68, .262)+.0), .012), (x, y1, side*(front(x, y1)-.012), .01)], C, blend=.012))
     leaves = []
     for side in (1, -1):
-        xs = (-1, -.6, -.2, .2, .6, 1) if side > 0 else (-.8, -.4, 0, .4, .8)
-        for i, u in enumerate(xs):
-            h = .392 + (.012 if i % 2 else -.006) - .012*u*u
-            leaves.append(spl(f"leaf{side}_{i}", [(u*.030, .312, side*.028, .014), (u*.060, .345, side*.030, .016), (u*.092, h-.012, side*.040, .021), (u*.104, h, side*.052, .019)], C if i % 2 else "#e2cfa4", blend=.014))
-    top = grp("ruffle", leaves + [ball("mouth", [0, .41, 0], [.15, .075, .045], CD, mode="sub")])
+        angs = (-40, -20, 0, 20, 40) if side > 0 else (-30, -10, 10, 30)
+        for i, g in enumerate(angs):
+            u = math.radians(g); l = .056
+            leaves.append(grp(f"flute{side}_{i}", [ball("petal", [0, l, 0], [.05, .112, .026], C if i % 2 else "#e0cb9c")], at=[math.sin(u)*.03, .315, side*(.022+.006*(i % 2))], rotate=[side*17, 0, -g], blend=.008))
+    top = grp("ruffle", leaves + [ball("mouth", [0, .425, 0], [.13, .06, .04], CD, mode="sub")])
     tie = [ring("tie", .298, .318, .068, .045, RD),
            grp("beads", [ball("wrap", [0, 0, 0], [.022, .03, .022], C)], at=[0, .325, 0], repeat=rad(14, .058))]
     # embroidery: flat patches clipped once per colour by an inflated belly
@@ -61,11 +61,12 @@ def pouch_silk():
     pink = flower(-.052, .165, .0135) + flower(.056, .162, .0135) + flower(0, .065, .014)
     gold = [(0, .135, .014), (-.085, .09, .009), (.085, .09, .009), (-.052, .165, .008), (.056, .162, .008), (0, .065, .009)]
     greens = [(-.045, .10, .014), (-.03, .089, .010), (.045, .10, .014), (.03, .089, .010), (-.11, .125, .012), (.11, .125, .012), (-.035, .195, .009), (.035, .195, .009), (0, .188, .011)]
-    emb = [patch("leaves", "#4f8a58", greens), patch("red", "#b8382c", red), patch("pink", "#d4707a", pink), patch("hearts", "#d9a834", gold)]
+    blue = flower(-.112, .155, .0095) + flower(.112, .155, .0095) + flower(0, .20, .010)
+    emb = [patch("blue", "#3d6ea8", blue), patch("leaves", "#4f8a58", greens), patch("red", "#b8382c", red), patch("pink", "#d4707a", pink), patch("hearts", "#d9a834", gold)]
     cords = [spl("cord", [(.05, .308, .045, .0115), (.115, .282, .055, .011), (.165, .22, .05, .011), (.198, .16, .03, .011), (.205, .135, .025, .011)], RD, mirror="x")]
     tas = grp("tassel", [cyl("knot", [0, .128, 0], .018, .026, RDD, round=.3), cyl("band_blue", [0, .108, 0], .021, .017, "#2f5d9a"), cyl("band_gold", [0, .092, 0], .0225, .017, "#d9a834"),
                          grp("brush", [lathe("fringe", [0, .042, 0], [[.039, -.042], [.033, -.02], [.022, .02], [.018, .044]], RD),
-                                       grp("strands", [box("cut", [0, 0, 0], [.016, .12, .006], RDD, mode="sub")], at=[0, .02, 0], repeat=rad(11, .036))])], at=[.208, 0, .025], mirror="x")
+                                       grp("strands", [box("cut", [0, 0, 0], [.014, .12, .006], RDD)], at=[0, -.015, 0], mode="sub", repeat=rad(11, .037))])], at=[.208, 0, .025], mirror="x")
     return spec("Soft lucky pouch: flattened ellipsoid belly blended into a narrow neck, gathered folds as tapering ridges, a flared pleated and scalloped mouth, red tie with cream wraps. "
                 "Raised embroidery flowers clipped to the belly. Two cords to banded tassels, mirrored.",
                 "pouch", ["lucky pouch", "silk bag", "bokjumeoni", "purse", "coin pouch"], "surface",
@@ -75,7 +76,7 @@ def pouch_silk():
 
 # ---------------------------------------------------------------- norigae
 def pendant_norigae():
-    CO, COD, J, JD, G = "#c96a5c", "#9a3f36", "#9cccae", "#5e9274", "#c39a3c"
+    CO, COD, J, JD, G = "#d4786a", "#a4473c", "#9cccae", "#5e9274", "#c39a3c"
     loop = grp("loop", [S("cylinder", "out", [0, 0, 0], [.044, .012, .072], CO, rotate=[90, 0, 0]), S("cylinder", "in", [0, 0, 0], [.022, .05, .05], CO, rotate=[90, 0, 0], mode="sub")], at=[0, .443, 0])
     eye = lambda n, x, y, ro: grp(n, [cyl("o", [0, 0, 0], ro, .014, CO, axis="z", round=.3), cyl("i", [0, 0, 0], ro*.42, .05, COD, axis="z", mode="sub")], at=[x, y, 0])
     knot = [cyl("stem", [0, .40, 0], .008, .055, CO), eye("top", 0, .404, .019), eye("left", -.026, .382, .022), eye("right", .026, .382, .022), eye("low", 0, .362, .019),
@@ -88,8 +89,8 @@ def pendant_norigae():
               cyl("eye", [0, .285, .013], .012, .012, G, axis="z", round=.4)]
     def tassel(x, z, i):
         return grp(f"tassel{i}", [ball("head", [0, .213, 0], [.028, .030, .028], COD), cyl("wrap", [0, .196, 0], .015, .014, G), cyl("wrap2", [0, .183, 0], .0165, .014, CO, round=.2),
-                                  grp("brush", [lathe("fringe", [0, .089, 0], [[.021, -.089], [.021, -.04], [.018, .02], [.014, .09]], CO),
-                                                grp("strands", [box("cut", [0, 0, 0], [.009, .34, .0042], COD, mode="sub")], at=[0, 0, 0], repeat=rad(9, .0205))])], at=[x, 0, z])
+                                  grp("brush", [lathe("fringe", [0, .089, 0], [[.026, -.089], [.022, -.04], [.017, .02], [.012, .09]], CO),
+                                                grp("strands", [box("cut", [0, 0, 0], [.009, .15, .004], COD)], at=[0, .05, 0], mode="sub", repeat=rad(9, .0215))])], at=[x, 0, z])
     split = [rod("branch", (0, .235, 0), (.034, .212, 0), .007, CO, mirror="x")]
     return spec("Norigae hanging upright: a long hanging loop, a knot of five cord eyes around a square heart, a jade disc with a turned groove and a raised coral flower, three fringed tassels with wrapped heads.",
                 "pendant", ["norigae", "tassel pendant", "charm", "tassel ornament"], "held",
@@ -169,12 +170,11 @@ def spoon_chopsticks():
     spoon = [grp("bowl", [oval("shell", [0, 0, 0], .11, .15, .03, BR, 0, round=.4),
                           ball("hollow", [0, .002, .038], [.09, .128, .06], BRD, mode="sub")], at=[sx, .475, 0]),
              spl("neck", [(sx, .41, -.002, .012), (sx, .37, -.004, .0105), (sx, .31, 0, .0115)], BR, blend=.012),
-             grp("handle", [oval("end", [0, .028, 0], .044, .056, .016, BR), box("shank", [0, .09, 0], [.026, .12, .015], BR, round=.3),
-                            box("shank2", [0, .22, 0], [.022, .2, .015], BR, round=.3)], at=[sx, 0, 0])]
+             spl("handle", [(sx, .31, 0, .0115), (sx, .20, 0, .012), (sx, .10, 0, .016), (sx, .045, 0, .0205), (sx, .022, 0, .018)], BR, blend=.008)]
     sticks = grp("sticks", [grp("stick", [box("taper", [0, .128, 0], [.017, .256, .017], BR, round=.25), box("upper", [0, .392, 0], [.021, .28, .019], BR, round=.2),
                                           box("band", [0, .50, 0], [.024, .008, .022], BRL), box("band2", [0, .48, 0], [.024, .008, .022], BRL)], at=[.02, 0, 0], mirror="x")], at=[cx, 0, 0])
     rest = [box("bar", [0, .34, -.022], [.27, .082, .032], BRL, round=.45),
-            *[cyl(f"wave{i}", [x, .34+side*(.041+.075-.017), -.022], .075, .06, BRD, axis="z", mode="sub") for i, (x, side) in enumerate(((sx, 1), (cx, 1), (sx, -1), (cx, -1)))]]
+            *[cyl(f"wave{i}", [x, .34+side*(.041+.075-.012), -.022], .075, .06, BRD, axis="z", mode="sub") for i, (x, side) in enumerate(((sx, 1), (cx, 1), (sx, -1), (cx, -1)))]]
     return spec("Table set standing upright, broad face forward: a long-handled round-bowled spoon and a pair of flat tapering chopsticks lying across a waved rest behind them.",
                 "cutlery", ["spoon", "chopsticks", "sujeo", "spoon and chopsticks"], "held",
                 [L("Metal", spoon+[sticks], .35, 1), L("Metal_rest", rest, .4, 1)],
@@ -193,7 +193,7 @@ def cauldron_gamasot():
            ring("edge", .294, .316, .328, .26, IRON_L, round=.2),
            ring("step1", .35, .372, .256, .225, IRON_L, round=.2), ring("step2", .385, .402, .16, .14, IRON_L, round=.2),
            cyl("boss", [0, .41, 0], .07, .016, IRON_L, round=.2),
-           lathe("knob", [0, .452, 0], [[.04, -.042], [.029, -.02], [.031, .012], [.043, .026], [.043, .038], [.036, .044]], IRON_L)]
+           lathe("knob", [0, .452, 0], [[.038, -.042], [.027, -.02], [.029, .022], [.043, .04], [.043, .056], [.035, .062]], IRON_L)]
     return spec("Cast-iron rice cauldron: round-bottomed hollow lathe belly with a broad hearth flange and two cast ribs, a heavy loose domed lid with stepped rings and a flared stub knob.",
                 "cauldron", ["gamasot", "rice pot", "iron pot", "cooking pot"], "surface",
                 [L("Iron", body, .55, 1), L("Iron_lid", lid, .5, 1)],
@@ -228,6 +228,15 @@ def quern_hand():
 
 
 # ---------------------------------------------------------------- mortars
+def scale(x, k):
+    y = dict(x)
+    for key in ("at", "size"):
+        if key in y: y[key] = R([v*k for v in y[key]])
+    if "profile" in y: y["profile"] = R2(y["profile"], k)
+    if "children" in y: y["children"] = [scale(c, k) for c in y["children"]]
+    if "blend" in y: y["blend"] = y["blend"]*k
+    return y
+def R2(pr, k): return [R([a*k, b*k]) for a, b in pr]
 def mortar_wood():
     W, WD, WL, P = "#75422a", "#4d2818", "#8a5434", "#9c6440"
     body = [lathe("bowl", [0, 0, 0], cr([(.135, .05), (.15, .09), (.205, .15), (.245, .23), (.255, .30), (.25, .385)], 20), W),
@@ -253,9 +262,10 @@ def mortar_stone():
         ((.195, 1.9, .282, .03, 30, 20), (.19, .2, .29, .022, 15, 50), (.135, 4.0, .008, .034, 40, 10), (.14, .9, .006, .028, 20, 35), (.194, 3.2, .185, .022, 45, 45)))]
     body = [lathe("foot", [0, 0, 0], [[.128, 0], [.132, .025], [.108, .06], [.098, .085]], G),
             lathe("bowl", [0, 0, 0], cr([(.092, .072), (.142, .10), (.176, .15), (.187, .21), (.184, .28)], 18), G),
-            ring("rim_roll", .245, .287, .193, .13, G, round=.6, blend=.012),
+            ring("rim_roll", .245, .287, .187, .13, G, round=.6, blend=.008),
             lathe("cavity", [0, 0, 0], cr([(0, .12), (.075, .13), (.12, .17), (.138, .22), (.142, .31)], 16), GD, mode="sub"), *chips]
-    a, b = (-.035, .148, .01), (.138, .35, -.01)
+    body = [scale(x, .9) for x in body]
+    a, b = (-.035, .135, .01), (.15, .395, -.01)
     pt = lambda t: [a[i]+(b[i]-a[i])*t for i in range(3)]
     pestle = [rod("shaft", pt(0), pt(1), .04, GL, round=.25), rod("butt", pt(0), pt(.4), .05, GL, round=.6, blend=.02)]
     return spec("Heavy granite mortar: thick-walled round bowl with a flat rim band, hollowed, on a splayed foot, a few spalled chips; a thick stone pestle leaning in it.",

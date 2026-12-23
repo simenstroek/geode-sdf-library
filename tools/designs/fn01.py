@@ -260,16 +260,16 @@ def canoe_plain():
         plan = math.sqrt(max(0, Rp*Rp-x*x))-(Rp-HB)
         sec = Rz*math.sqrt(max(0, 1-((y-yc)/Ry)**2)) if y < yc else Rz
         return max(0, min(plan, sec))
-    C, IN, RAIL = "#96512f", "#b5774a", "#5d5348"
+    C, IN, RAIL = "#a75d38", "#c4895a", "#5d5348"
     def body(c): return [cyl("keel", [0, R1, 0], R1, 2.0, c, axis="z"),
                          grp("plan", [almond("a", [0, 0, 0], HB, HL, 4.0, c, rotate=[0, 0, 90])], rotate=[90, 0, 0], mode="intersect"),
                          S("cylinder", "bilge", [0, yc, 0], [2*Ry, 7, 2*Rz], c, axis="x", mode="intersect")]
     bil = [box("top_room", [0, yc+1, 0], [7, 2, 2*Rz], C)]
     # the bilge clip is an upright-sided U: ellipse below, straight above
-    hullclip = lambda c: [cyl("keel", [0, R1, 0], R1, 2.0, c, axis="z"),
+    hullclip = lambda c: [S("cylinder", "keel", [0, 1.46, 0], [6.04, 2.4, 2.92], c, axis="z"),
                           grp("plan", [almond("a", [0, 0, 0], HB, HL, 4.0, c, rotate=[0, 0, 90])], rotate=[90, 0, 0], mode="intersect"),
                           grp("u_section", [{"name": "bilge", "brush": "cylinder", "at": [0, yc, 0], "rotate": [0, 0, 90], "size": [2*Ry, 7, 2*Rz], "color": c, "blend": 0},
-                                            box("upper", [0, yc+1, 0], [7, 2, 2*Rz], c)], mode="intersect")]
+                                            box("upper", [0, yc+1, 0], [7, 2, 2*Rz], c)], mode="intersect", blend=.14)]
     sheer_cut = cyl("sheer", [0, ys+R2, 0], R2, 3.0, C, axis="z", mode="sub")
     cavity = grp("cavity", inflate(hullclip(IN), -.065, IN), mode="sub")
     xs = [0, .5, 1.0, 1.5, 2.0, 2.35, 2.62, 2.80]
@@ -307,7 +307,7 @@ def bands(path, spans, c, grow, name="band", **k):
 
 def spoon_horn():
     DK, LT, TN = "#40352b", "#c2a06c", "#856c4e"
-    path = [(0, .255, -.022, .022), (.000, .215, -.020, .0165), (.004, .165, -.016, .0180), (.016, .115, -.012, .0165), (.040, .070, -.010, .0130), (.072, .042, -.008, .0090), (.108, .050, -.006, .0045)]
+    path = [(0, .255, -.022, .022), (.000, .215, -.020, .0165), (.004, .165, -.016, .0180), (.016, .115, -.012, .0165), (.040, .070, -.010, .0130), (.072, .040, -.008, .0080), (.114, .037, -.006, .0022)]
     path = np.array(path); path[:, 1] -= path[-3:, 1].min()-path[-2, 3]
     y_off = float((path[:, 1]-path[:, 3]).min()); path[:, 1] -= y_off
     p = samp(path, 60)
@@ -380,6 +380,9 @@ def hat_painted():
     iris = [cyl(f"iris{s}", [s*ex, ey-.004, 0], .0095, Z, BLACK, axis="z") for s in (1, -1)]
     red = [ov("nose", 0, .092, .026, .052, RED), ov("lips", 0, .052, .144, .030, RED), ov("chin", 0, .022, .075, .016, RED, ang=180)]
     red += [ov(f"cheek{s}", s*.083, .072, .018, .040, RED) for s in (1, -1)] + [ov(f"wing_in{s}", s*.112, .078, .017, .044, RED) for s in (1, -1)]
+    black += [ring_(f"low{s}", s*.128, .050, .052, .040, .030, .022, BLACK) for s in (1, -1)]
+    black += [box("bridge", [s*.020, .091, 0], [.006, .050, Z], BLACK) for s in (1, -1)]
+    red += [ov(f"low_in{s}", s*.128, .049, .028, .020, RED) for s in (1, -1)]
     parts = [paint("black_forms", body, at_(black), BLACK, .0034), paint("green_forms", body, at_(green), GREEN, .0022), paint("red_forms", body, at_(red), RED, .0027),
              paint("whites", body, at_(white), CREAM, .0045), paint("irises", body, at_(iris), BLACK, .0056)]
     shapes = [grp("hat", [*body, coils, inner]), grp("paint", parts+[{**inner, "name": "keep_inside_clear"}]),

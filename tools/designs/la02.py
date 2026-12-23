@@ -207,9 +207,9 @@ def poncho():
         return box(n, R([m[0], m[1], 0]), R([l+.12, .5, .6]), DRED, mode="sub", rotate=[0, 0, round(math.degrees(math.atan2(d[1], d[0])), 2)])
     cuts = []
     for s in (1, -1):
-        cuts += [cut(f"shoulder{s}", (s*.17, 1.02), (s*.62, .50), -s),
-                 cut(f"side{s}", (s*.62, .50), (s*.40, -.0), -s),
-                 cut(f"hem{s}", (0, .14), (s*.40, .0), s)]
+        cuts += [cut(f"shoulder{s}", (s*.17, 1.02), (s*.62, .50), s),
+                 cut(f"side{s}", (s*.62, .50), (s*.40, -.0), s),
+                 cut(f"hem{s}", (0, .14), (s*.40, .0), -s)]
     shoulders = box("shoulder_seam", [.145, .99, 0], [.085, .045, .030], DRED, mirror="x", round=.3)
     cuts.append(box("top", [0, 1.27, 0], [1.6, .5, .6], DRED, mode="sub"))
     neck = box("neck", [0, 1.02, .2], [.165, .165, .4], "#3d1512", rotate=[0, 0, 45], mode="sub")
@@ -292,13 +292,14 @@ def hat_chullo():
         clip = box("clip", [0, y0+y, 0], [.4, h, .4], c, mode="intersect")
         return grp(n, [shell("s", c, e), clip])
     body = [shell("dome", RED, 0),
-            band("b0", -.078, .020, CREAM), band("b1", -.050, .024, TEAL), band("b2", .000, .066, CREAM), band("b3", .050, .018, TEAL),
+            band("b1", -.040, .016, TEAL), band("b2", .000, .066, CREAM), band("b3", .050, .018, TEAL),
             band("b4", .090, .046, MUSTARD), band("b5", .124, .012, CREAM),
             around("motif", 14, [box("d", [0, y0+.000, .116], [.032, .032, .014], RED, rotate=[0, 0, 45]), box("c", [0, y0+.000, .122], [.012, .012, .008], CREAM, rotate=[0, 0, 45])]),
             around("teeth", 12, [box("d", [0, y0+.090, .112], [.026, .026, .016], DRED, rotate=[0, 0, 45])], start=15),
+            grp("flap_mark", [box("d", [.110, y0-.070, 0], [.008, .034, .034], CREAM, rotate=[45, 0, 0]), box("c", [.114, y0-.070, 0], [.006, .014, .014], TEAL, rotate=[45, 0, 0])], mirror="x"),
             around("dots", 14, [box("d", [0, y0-.050, .1175], [.014, .014, .008], CREAM, rotate=[0, 0, 45])], start=13)]
     hollow = lathe("inside", [0, y0, 0], [[.093, -.16], [.099, -.085], [.103, -.02], [.105, .03], [.101, .075], [.088, .112], [.064, .142], [.030, .162], [0, .168]], DRED, mode="sub")
-    front = S("cylinder", "face", [0, y0-.090, .13], [.140, .24, .210], DRED, axis="z", mode="sub")
+    front = S("cylinder", "face", [0, y0-.090, .13], [.140, .27, .210], DRED, axis="z", mode="sub")
     back = S("cylinder", "nape", [0, y0-.100, -.13], [.150, .24, .140], DRED, axis="z", mode="sub")
     low = []
     for s in (1, -1):                        # the flaps come to a point: cut below two sloping lines
@@ -329,10 +330,10 @@ def hat_chullo():
 
 
 # ---------------------------------------------------------------- skeins of wool
-def skein(n, centre, yaw, length, fat, c, groove, turns=1.5, phase=0):
+def skein(n, centre, yaw, length, fat, c, groove, turns=1.7, phase=0):
     """A twisted hank: two thick plies wound round each other, each scored with the yarn it is made of."""
     out = []; m = 15
-    env = lambda t: max(.10, math.sin(math.pi*(.09+.82*t)))**.55
+    env = lambda t: max(.10, math.sin(math.pi*(.13+.74*t)))**.35
     for k in (0, 1):
         pts = []
         for i in range(m):
@@ -352,8 +353,8 @@ def skein(n, centre, yaw, length, fat, c, groove, turns=1.5, phase=0):
 
 def wool_skeins():
     f = .064
-    s = [skein("red", (-.100, .056, -.062), (0, 24, 0), .34, f, "#a4503f", "#b25e4b", phase=.6),
-         skein("brown", (.120, .056, -.066), (0, -34, 0), .32, f, "#7d4f33", "#8e5e3e", phase=2.0),
+    s = [skein("red", (-.100, .056, -.062), (0, 52, 0), .33, f, "#a4503f", "#b25e4b", phase=.6),
+         skein("brown", (.120, .056, -.066), (0, -58, 0), .32, f, "#7d4f33", "#8e5e3e", phase=2.0),
          skein("mustard", (.020, .058, .055), (0, 13, 3), .40, f*1.06, "#c08c34", "#d09d45", phase=1.0),
          skein("cream", (-.020, .146, -.006), (0, -14, 8), .38, f*1.03, "#e2d7bb", "#ede4cc", phase=.2)]
     s.append(box("floor", [0, -.1, 0], [2, .2, 2], "#8e621f", mode="sub"))
@@ -397,7 +398,7 @@ def guitar():
     def outline(n, c, e, z, d):
         return grp(n, [grp("bouts", [cyl("lower", [0, .185, 0], .185+e, d, c, axis="z"), cyl("upper", [0, .415, 0], .138+e, d, c, axis="z"),
                                      box("mid", [0, .31, 0], [.21+2*e, .18, d], c)], blend=0),
-                       cyl("waist", [.205, .320, 0], .100-e, d+.1, c, axis="z", mode="sub", mirror="x", blend=.012)], at=[0, 0, z])
+                       cyl("waist", [.215, .320, 0], .100-e, d+.1, c, axis="z", mode="sub", mirror="x", blend=.035)], at=[0, 0, z])
     body = [outline("sides", SIDE, 0, 0, .100),
             outline("binding", CREAM, -.001, .0505, .006),
             outline("purfling", TRIM, -.009, .053, .006),
