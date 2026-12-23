@@ -34,7 +34,7 @@ def drum_beater():
     P = [(.022, .305), (.040, .322), (.054, .350), (.060, .378), (.058, .405), (.048, .428), (.028, .444), (0, .450)]
     head = [lat("pad", P, HIDE_P)]
     head += [lat("neck", [(.028, .275), (.022, .296), (.026, .315)], HIDE_P),
-             grp("skirt", [lat("flare", [(.047, .236), (.036, .272), (.024, .296)], HIDE), box("slit", [0, .242, 0], [.12, .052, .013], HIDE, mode="sub", repeat=rad(5, 0))])]
+             grp("skirt", [grp("tab", [rod("strip", [0, .298, .022], [0, .240, .047], .0085, HIDE)], repeat=rad(11, 0))])]
     paint = grp("petals", [grp("petal", [ball("leaf", [0, 0, 0], [.032, .120, .075], RED)], at=[0, .345, .050], rotate=[10, 0, 0])], repeat=rad(5, 0))
     head.append(grp("Paint", [paint, band("skin", P, .305, .40, .0022, RED, mode="intersect")]))
     tie = [wrap("tie", .286, .310, .0285, .009, LEA, tilt=4), ball("knot", [0, .298, .030], .022, LEA)]
@@ -45,13 +45,12 @@ def drum_beater():
 
 # ---------------------------------------------------------------- gourd rattle
 def rattle_gourd():
-    cy, r = .262, .090
-    P = [(.026, .150), (.025, .168), (.034, .182)] + [(r*math.sin(a), cy-r*.96*math.cos(a)) for a in [math.radians(d) for d in (30, 45, 62, 80, 95, 112, 130, 148, 164)]] + [(.016, .3495), (0, .351)]
-    gourd = [lat("gourd", P, "#bd7a2c"), lat("stem", [(.020, .340), (.012, .356), (.014, .372), (.018, .378), (0, .381)], "#7a5424")]
-    gourd += [cyl(f"ring{i}", [0, y, 0], .12, .005, "#6e3f16", mode="seam", blend=.004) for i, y in enumerate((.212, .318))]
-    handle = [lat("handle", [(.012, 0), (.022, .006), (.024, .022), (.0175, .040), (.018, .10), (.020, .145), (.021, .20)], WOOD)]
-    tie = [wrap("neck_wrap", .146, .170, .028, .008, SINEW, tilt=3), wrap("stem_wrap", .354, .368, .0145, .007, SINEW)]
-    return ("Mass: one turned gourd (bulb and short neck) on a turned wooden handle. Cut: two incised rings. Added: stem nub, sinew windings. Symmetry: radial.",
+    cy, r = .278, .082
+    P = [(.026, .171), (.025, .187), (.033, .200)] + [(r*math.sin(a), cy-r*.96*math.cos(a)) for a in [math.radians(d) for d in (30, 45, 62, 80, 95, 112, 130, 148, 164)]] + [(.015, .3575), (0, .359)]
+    gourd = [lat("gourd", P, "#cc8a32"), lat("stem", [(.020, .348), (.012, .364), (.014, .378), (.018, .384), (0, .387)], "#7a5424")]
+    handle = [lat("handle", [(.012, 0), (.022, .006), (.024, .022), (.0175, .040), (.018, .12), (.020, .17), (.021, .22)], WOOD)]
+    tie = [wrap("neck_wrap", .167, .191, .028, .008, SINEW, tilt=3), wrap("stem_wrap", .362, .376, .0145, .007, SINEW)]
+    return ("Mass: one turned gourd (bulb and short neck) on a turned wooden handle. Cut: none. Added: stem nub, sinew windings. Symmetry: radial.",
             T("rattle", ["gourd rattle", "shaker", "maraca", "instrument"], {"Gourd": {"material": "plant", "hollow": True}, "Wood": {"material": "lumber"}, "Sinew": {"material": "sinew"}}),
             [L("Gourd", gourd, .3), L("Wood", handle, .45), L("Sinew", tie, .8)])
 
@@ -280,7 +279,7 @@ def metate_mano():
     body = [*legs, slab]
     # union of legs and slab blended as one carved block
     body[-1]["blend"] = .02
-    mano = [grp("mano", [cyl("roll", [0, 0, 0], .044, .300, "#aaa290", axis="z", round=.75), box("flat", [0, -.072, 0], [.3, .1, .4], "#a39a88", mode="sub")], at=[.070, .196, -.002], rotate=[0, 55, 0])]
+    mano = [grp("mano", [cyl("roll", [0, 0, 0], .044, .300, "#aaa290", axis="z", round=.75), box("flat", [0, -.072, 0], [.3, .1, .4], "#a39a88", mode="sub")], at=[.068, .213, .004], rotate=[0, 100, 0])]
     hand = [grp("handstone", [ball("loaf", [0, .024, 0], [.225, .095, .125], "#97907f"), box("floor", [0, -.05, 0], [.4, .1, .3], "#97907f", mode="sub")], at=[.205, 0, .140], rotate=[0, 28, 0])]
     return ("Mass: a thick rounded-oval granite slab hewn by tilted planes, on four short stub legs. Cut: a broad oval grinding basin leaving a raised rim. "
             "Added: the mano lying across one end of the basin, a second hand stone on the ground leaning against a leg. Symmetry: none.",

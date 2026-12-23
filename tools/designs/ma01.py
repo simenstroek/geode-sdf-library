@@ -162,18 +162,18 @@ def pendant_hei_matau():
                         disc("notch", .022, -.006, .017, BONE, .2, mode="sub")])
     parts = [bend,
              horn("shank", [.05, .12, 0], .145, .030, .056, 113, 182, .05, BONE),
-             horn("point", [-.03, .12, 0], .125, .056, .003, -2, 56, .05, BONE),
+             horn("point", [-.03, .12, 0], .125, .056, .003, -2, 45, .05, BONE),
              horn("barb", [.047, .134, 0], .034, .020, .002, 30, 188, .05, BONE),
              horn("spur", [-.022, .236, 0], .030, .018, .002, 80, 205, .05, BONE),
              disc("eye_boss", 0, .252, .024, BONE, .05),
-             box("faces", [0, .15, 0], [.4, .5, .034], BONE, mode="intersect", round=.55),
+             box("faces", [0, .14, 0], [.24, .28, .034], BONE, mode="intersect", round=.55),
              disc("eye", 0, .254, .0095, BONED, .2, mode="sub")]
     z = .018
     for i, (px, py, fl) in enumerate([(-.064, .070, False), (-.036, .030, True), (.040, .032, False), (.068, .072, True)]):
         parts.append(cut(f"carve{i}", [spiral("s", px, py, .0035, .0065, 3, .0036, z, .008, BONED, fl), spiral("sb", px, py, .0035, .0065, 3, .0036, -z, .008, BONED, fl)]))
     return ("Mass: a flat plate: ring-shaped bend, curved shank, tapering point, barb and spur, all cut from discs. Added: eye boss, flax cord. Cut: eye hole, foot notch, small spiral grooves on both faces. Not symmetric.",
             {"is": "pendant", "aka": ["hei matau", "fish hook necklace", "bone hook", "amulet"], "mount": "held", "scale": 3, "layers": {"Bone": {"material": "bone"}, "Rope": {"material": "rope"}}},
-            [L("Bone", [grp("Hook", parts)], .35), neck_cord(0, .256, .385, .034)])
+            [L("Bone", [grp("Hook", parts)], .35), neck_cord(0, .256, .375, .034)])
 
 def comb_heru():
     z = .0125
