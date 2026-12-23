@@ -1,0 +1,518 @@
+{
+ "about": "Mass: a sector of a cheese drum (rind cylinder, paste cylinder a touch proud, two clipping planes) on an oak board with a neck and round grip. Cut: eight round holes on the cut face, its edges and the top; hanging hole in the grip. Added: one broken-off piece.",
+ "tags": {
+  "schema": 1,
+  "is": "cheese",
+  "aka": [
+   "cheese wedge",
+   "cheese board",
+   "swiss cheese",
+   "food"
+  ],
+  "setting": [
+   "kitchen",
+   "tavern"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "oak"
+   },
+   "Cheese": {
+    "material": "cheese"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "board",
+     "brush": "cube",
+     "at": [
+      -0.02,
+      0.014,
+      0
+     ],
+     "size": [
+      0.28,
+      0.028,
+      0.26
+     ],
+     "color": "#86603f",
+     "round": 0.18,
+     "blend": 0,
+     "bevel": 0.25
+    },
+    {
+     "name": "neck",
+     "brush": "cube",
+     "at": [
+      0.15,
+      0.014,
+      -0.03
+     ],
+     "size": [
+      0.08,
+      0.028,
+      0.06
+     ],
+     "color": "#86603f",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "grip",
+     "brush": "cylinder",
+     "at": [
+      0.198,
+      0.014,
+      -0.03
+     ],
+     "size": [
+      0.09,
+      0.028,
+      0.09
+     ],
+     "color": "#86603f",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      0.206,
+      0.014,
+      -0.03
+     ],
+     "size": [
+      0.032,
+      0.1,
+      0.032
+     ],
+     "color": "#4c3423",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "grain",
+     "brush": "cube",
+     "at": [
+      -0.05,
+      0.028,
+      0.045
+     ],
+     "size": [
+      0.38,
+      0.02,
+      0.09
+     ],
+     "color": "#4c3423",
+     "round": 0,
+     "blend": 0.003,
+     "mode": "seam"
+    },
+    {
+     "name": "nick",
+     "brush": "cube",
+     "at": [
+      -0.165,
+      0.028,
+      0.115
+     ],
+     "size": [
+      0.05,
+      0.012,
+      0.006
+     ],
+     "color": "#4c3423",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      35,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cheese",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "turned",
+     "at": [
+      -0.055,
+      0,
+      -0.015
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      36,
+      0
+     ],
+     "children": [
+      {
+       "name": "back",
+       "at": [
+        0.05,
+        0,
+        -0.005
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "wedge",
+         "at": [
+          0.11,
+          0.0845,
+          0.045
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "rind",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.456,
+            0.115,
+            0.456
+           ],
+           "color": "#c98f2e",
+           "round": 0.05,
+           "blend": 0
+          },
+          {
+           "name": "paste",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.434,
+            0.11900000000000001,
+            0.434
+           ],
+           "color": "#ffe58a",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "front_face",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            -0.5
+           ],
+           "size": [
+            1,
+            1,
+            1
+           ],
+           "color": "#ffd45a",
+           "round": 0,
+           "blend": 0,
+           "mode": "intersect"
+          },
+          {
+           "name": "back_face",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "rotate": [
+            0,
+            -40,
+            0
+           ],
+           "mode": "intersect",
+           "children": [
+            {
+             "name": "half",
+             "brush": "cube",
+             "at": [
+              0,
+              0,
+              0.5
+             ],
+             "size": [
+              1,
+              1,
+              1
+             ],
+             "color": "#ffd45a",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "hole0",
+         "brush": "sphere",
+         "at": [
+          0.055,
+          0.066,
+          0.048
+         ],
+         "size": [
+          0.03,
+          0.03,
+          0.03
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole1",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.11,
+          0.046
+         ],
+         "size": [
+          0.042,
+          0.042,
+          0.042
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole2",
+         "brush": "sphere",
+         "at": [
+          -0.039999999999999994,
+          0.054,
+          0.047
+         ],
+         "size": [
+          0.022,
+          0.022,
+          0.022
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole3",
+         "brush": "sphere",
+         "at": [
+          -0.09000000000000001,
+          0.085,
+          0.05
+         ],
+         "size": [
+          0.034,
+          0.034,
+          0.034
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole4",
+         "brush": "sphere",
+         "at": [
+          0.024999999999999994,
+          0.033,
+          0.046
+         ],
+         "size": [
+          0.016,
+          0.016,
+          0.016
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole5",
+         "brush": "sphere",
+         "at": [
+          -0.020000000000000004,
+          0.14600000000000002,
+          0.0
+         ],
+         "size": [
+          0.034,
+          0.034,
+          0.034
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole6",
+         "brush": "sphere",
+         "at": [
+          -0.08,
+          0.14400000000000002,
+          0.045
+         ],
+         "size": [
+          0.03,
+          0.03,
+          0.03
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        },
+        {
+         "name": "hole7",
+         "brush": "sphere",
+         "at": [
+          0.098,
+          0.085,
+          0.045
+         ],
+         "size": [
+          0.026,
+          0.026,
+          0.026
+         ],
+         "color": "#d9a73c",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crumb",
+     "at": [
+      0.08,
+      0.025,
+      0.085
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      25,
+      0
+     ],
+     "children": [
+      {
+       "name": "lump",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.052,
+        0.034,
+        0.042
+       ],
+       "color": "#ffe58a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "break",
+       "brush": "cube",
+       "at": [
+        0.03,
+        0.02,
+        0
+       ],
+       "size": [
+        0.025,
+        0.05,
+        0.06
+       ],
+       "color": "#ffd45a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        20,
+        22
+       ]
+      },
+      {
+       "name": "break2",
+       "brush": "cube",
+       "at": [
+        -0.005,
+        0.042,
+        0
+       ],
+       "size": [
+        0.07,
+        0.03,
+        0.06
+       ],
+       "color": "#ffd45a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        8,
+        0,
+        -14
+       ]
+      },
+      {
+       "name": "pit",
+       "brush": "sphere",
+       "at": [
+        -0.014,
+        0.022,
+        0.016
+       ],
+       "size": [
+        0.014,
+        0.014,
+        0.014
+       ],
+       "color": "#d9a73c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
