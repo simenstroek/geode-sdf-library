@@ -1,0 +1,215 @@
+{
+ "about": "Braced square frame 0.96 x 0.96, stands on y=0, facing +z, one welded piece: pocketed rails and posts, bored soft corner blocks, four diagonal braces with weld fillets that make the opening octagonal.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "weldment",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "rail",
+         "brush": "cube",
+         "at": [
+          0,
+          0.42,
+          0
+         ],
+         "size": [
+          0.82,
+          0.12,
+          0.09
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "y"
+        },
+        {
+         "name": "post",
+         "brush": "cube",
+         "at": [
+          0.42,
+          0,
+          0
+         ],
+         "size": [
+          0.12,
+          0.82,
+          0.09
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0.018,
+         "mirror": "x"
+        },
+        {
+         "name": "block",
+         "brush": "cube",
+         "at": [
+          0.41,
+          0.41,
+          0
+         ],
+         "size": [
+          0.14,
+          0.14,
+          0.13
+         ],
+         "color": "#9aa0a6",
+         "round": 0.15,
+         "blend": 0.018,
+         "mirror": "xy"
+        },
+        {
+         "name": "brace",
+         "brush": "cube",
+         "at": [
+          0.233,
+          0.233,
+          0
+         ],
+         "size": [
+          0.42,
+          0.055,
+          0.055
+         ],
+         "color": "#9aa0a6",
+         "round": 0.6,
+         "blend": 0.02,
+         "rotate": [
+          0,
+          0,
+          -45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "rail_pockets",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.012,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           3,
+           1,
+           1
+          ],
+          "steps": [
+           0.233,
+           0,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "p",
+           "brush": "cube",
+           "at": [
+            0,
+            0.42,
+            0.048
+           ],
+           "size": [
+            0.2,
+            0.056,
+            0.05
+           ],
+           "color": "#767c83",
+           "round": 0.5,
+           "blend": 0,
+           "mirror": "yz"
+          }
+         ]
+        },
+        {
+         "name": "post_pockets",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.012,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           1,
+           3,
+           1
+          ],
+          "steps": [
+           0,
+           0.233,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "p",
+           "brush": "cube",
+           "at": [
+            0.42,
+            0,
+            0.048
+           ],
+           "size": [
+            0.056,
+            0.2,
+            0.05
+           ],
+           "color": "#767c83",
+           "round": 0.5,
+           "blend": 0,
+           "mirror": "xz"
+          }
+         ]
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0.41,
+          0.41,
+          0
+         ],
+         "size": [
+          0.07,
+          0.3,
+          0.07
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0.012,
+         "axis": "z",
+         "mode": "sub",
+         "mirror": "xy"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

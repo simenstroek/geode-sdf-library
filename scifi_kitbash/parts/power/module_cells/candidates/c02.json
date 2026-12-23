@@ -1,0 +1,422 @@
+{
+ "about": "Cell bank module: nine round cells with swaged caps held between two cast X-ribbed end plates (the module family plate) with four tie rods. Stands on a deck or slots into a bay, base y=0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "end_plates",
+     "at": [
+      0.44,
+      0.32,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "turn",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        90,
+        0
+       ],
+       "children": [
+        {
+         "name": "plate",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "slab",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.64,
+            0.64,
+            0.11
+           ],
+           "color": "#9aa0a6",
+           "round": 0.55,
+           "blend": 0
+          },
+          {
+           "name": "clip",
+           "brush": "cube",
+           "at": [
+            0.32,
+            0.32,
+            0
+           ],
+           "size": [
+            0.15,
+            0.15,
+            0.4
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0.035,
+           "mode": "sub",
+           "rotate": [
+            0,
+            0,
+            45
+           ],
+           "mirror": "xy"
+          },
+          {
+           "name": "hollow",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.055
+           ],
+           "size": [
+            0.45,
+            0.45,
+            0.08
+           ],
+           "color": "#9aa0a6",
+           "round": 0.6,
+           "blend": 0.025,
+           "mode": "sub"
+          },
+          {
+           "name": "x1",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.033
+           ],
+           "size": [
+            0.08,
+            0.62,
+            0.05
+           ],
+           "color": "#bcc1c5",
+           "round": 0.6,
+           "blend": 0.025,
+           "rotate": [
+            0,
+            0,
+            45
+           ]
+          },
+          {
+           "name": "x2",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.033
+           ],
+           "size": [
+            0.08,
+            0.62,
+            0.05
+           ],
+           "color": "#bcc1c5",
+           "round": 0.6,
+           "blend": 0.025,
+           "rotate": [
+            0,
+            0,
+            -45
+           ]
+          },
+          {
+           "name": "hub",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.043
+           ],
+           "size": [
+            0.22,
+            0.05,
+            0.22
+           ],
+           "color": "#bcc1c5",
+           "round": 0.4,
+           "blend": 0.022,
+           "axis": "z"
+          },
+          {
+           "name": "eye",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.075
+           ],
+           "size": [
+            0.1,
+            0.04,
+            0.1
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0.012,
+           "axis": "z",
+           "mode": "sub"
+          },
+          {
+           "name": "nodes",
+           "at": [
+            0.212,
+            0.212,
+            0
+           ],
+           "blend": 0,
+           "mirror": "xy",
+           "children": [
+            {
+             "name": "node",
+             "brush": "cylinder",
+             "at": [
+              0,
+              0,
+              0.039999999999999994
+             ],
+             "size": [
+              0.12,
+              0.07,
+              0.12
+             ],
+             "color": "#bcc1c5",
+             "round": 0.35,
+             "blend": 0.02,
+             "axis": "z"
+            },
+            {
+             "name": "socket",
+             "brush": "cylinder",
+             "at": [
+              0,
+              0,
+              0.08249999999999999
+             ],
+             "size": [
+              0.048,
+              0.06499999999999999,
+              0.048
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0.006,
+             "axis": "z",
+             "mode": "sub"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "cells",
+     "at": [
+      0,
+      0.32,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       3,
+       3
+      ],
+      "steps": [
+       0,
+       0.195,
+       0.195
+      ]
+     },
+     "children": [
+      {
+       "name": "cell",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "tube",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.164,
+          0.8,
+          0.164
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "sleeve",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.184,
+          0.46,
+          0.184
+         ],
+         "color": "#767c83",
+         "round": 0.25,
+         "blend": 0.012,
+         "axis": "x"
+        },
+        {
+         "name": "cap",
+         "brush": "cylinder",
+         "at": [
+          0.33,
+          0,
+          0
+         ],
+         "size": [
+          0.19,
+          0.085,
+          0.19
+         ],
+         "color": "#bcc1c5",
+         "round": 0.35,
+         "blend": 0.012,
+         "axis": "x",
+         "mirror": "x"
+        },
+        {
+         "name": "rib",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.192,
+          0.05,
+          0.192
+         ],
+         "color": "#767c83",
+         "round": 0.45,
+         "blend": 0.012,
+         "axis": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "ties",
+     "at": [
+      0,
+      0.32,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "tie",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.293,
+        0.293
+       ],
+       "size": [
+        0.052,
+        0.8,
+        0.052
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mirror": "z"
+      },
+      {
+       "name": "tie_low",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.293,
+        0.293
+       ],
+       "size": [
+        0.052,
+        0.8,
+        0.052
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mirror": "z"
+      },
+      {
+       "name": "nut",
+       "brush": "cylinder",
+       "at": [
+        0.335,
+        0.293,
+        0.293
+       ],
+       "size": [
+        0.076,
+        0.04,
+        0.076
+       ],
+       "color": "#c4c8cb",
+       "round": 0.35,
+       "blend": 0.008,
+       "axis": "x",
+       "mirror": "xz"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

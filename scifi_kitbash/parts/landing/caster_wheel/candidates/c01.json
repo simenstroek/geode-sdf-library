@@ -1,0 +1,511 @@
+{
+ "about": "Swivel caster: square top plate with four fixing holes, ball race, fork with trailing axle, rubber tyre on a holed rim, toe brake. Stands on y = 0; the plate on top bolts under the vehicle.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plate",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0,
+        0.485,
+        0
+       ],
+       "size": [
+        0.28,
+        0.03,
+        0.28
+       ],
+       "color": "#bcc1c5",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.14,
+        0.485,
+        0.14
+       ],
+       "size": [
+        0.06,
+        0.2,
+        0.06
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ],
+       "mirror": "xz"
+      },
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        0.095,
+        0.485,
+        0.095
+       ],
+       "size": [
+        0.044,
+        0.1,
+        0.044
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "xz"
+      },
+      {
+       "name": "boss_line",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        0.15,
+        0.04,
+        0.15
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.005,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "cheek",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "arm",
+       "brush": "cube",
+       "at": [
+        0.081,
+        0.262,
+        -0.024
+       ],
+       "size": [
+        0.026,
+        0.26,
+        0.085
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0,
+       "rotate": [
+        11.8,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0.081,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.096,
+        0.027,
+        0.096
+       ],
+       "color": "#9aa0a6",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    },
+    {
+     "name": "crown",
+     "brush": "cube",
+     "at": [
+      0,
+      0.386,
+      0
+     ],
+     "size": [
+      0.19,
+      0.042,
+      0.16
+     ],
+     "color": "#9aa0a6",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "rim",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.19,
+        0.088,
+        0.19
+       ],
+       "color": "#9aa0a6",
+       "round": 0.08,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "dish",
+       "brush": "cylinder",
+       "at": [
+        0.052,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.146,
+        0.03,
+        0.146
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      },
+      {
+       "name": "dish2",
+       "brush": "cylinder",
+       "at": [
+        -0.052,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.146,
+        0.03,
+        0.146
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      },
+      {
+       "name": "holes",
+       "at": [
+        0,
+        0.14,
+        -0.05
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 6,
+        "radius": 0.052,
+        "axis": "x"
+       },
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.036,
+          0.3,
+          0.036
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        }
+       ]
+      },
+      {
+       "name": "hub",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.066,
+        0.1,
+        0.066
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.5,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "race_low",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.421,
+      0
+     ],
+     "size": [
+      0.196,
+      0.032,
+      0.196
+     ],
+     "color": "#62686f",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "balls",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.443,
+      0
+     ],
+     "size": [
+      0.16,
+      0.02,
+      0.16
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "race_top",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.461,
+      0
+     ],
+     "size": [
+      0.21,
+      0.024,
+      0.21
+     ],
+     "color": "#62686f",
+     "round": 0.15,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "axle",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.14,
+      -0.05
+     ],
+     "size": [
+      0.028,
+      0.23,
+      0.028
+     ],
+     "color": "#c4c8cb",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "nut",
+     "brush": "cylinder",
+     "at": [
+      0.103,
+      0.14,
+      -0.05
+     ],
+     "size": [
+      0.052,
+      0.022,
+      0.052
+     ],
+     "color": "#c4c8cb",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "kingpin",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.505,
+      0
+     ],
+     "size": [
+      0.06,
+      0.016,
+      0.06
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tyre",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "tread",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.28,
+        0.11,
+        0.28
+       ],
+       "color": "#303338",
+       "round": 0.28,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.184,
+        0.3,
+        0.184
+       ],
+       "color": "#303338",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      },
+      {
+       "name": "grooves",
+       "brush": "cube",
+       "at": [
+        0,
+        0.14,
+        -0.05
+       ],
+       "size": [
+        0.04,
+        0.5,
+        0.5
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.007,
+       "mode": "seam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "brake",
+     "brush": "cube",
+     "at": [
+      0,
+      0.37,
+      -0.112
+     ],
+     "size": [
+      0.09,
+      0.022,
+      0.09
+     ],
+     "color": "#d98a2b",
+     "round": 0.25,
+     "blend": 0,
+     "rotate": [
+      -14,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

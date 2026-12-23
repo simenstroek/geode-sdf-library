@@ -1,0 +1,246 @@
+{
+ "about": "Square node frame: a one-piece cast connector ring for the box truss (same .64 chord spacing, .10 tube, .16 corner nodes), standing on y=0, facing +z. Four soft socketed cube nodes, slotted rails and posts, filleted inner haunches.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "casting",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "rail",
+         "brush": "cube",
+         "at": [
+          0,
+          0.32,
+          0
+         ],
+         "size": [
+          0.52,
+          0.1,
+          0.1
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "y"
+        },
+        {
+         "name": "post",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0,
+          0
+         ],
+         "size": [
+          0.1,
+          0.52,
+          0.1
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0.02,
+         "mirror": "x"
+        },
+        {
+         "name": "node",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.32,
+          0
+         ],
+         "size": [
+          0.16,
+          0.16,
+          0.16
+         ],
+         "color": "#9aa0a6",
+         "round": 0.08,
+         "blend": 0.03,
+         "mirror": "xy"
+        },
+        {
+         "name": "haunches",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.035,
+         "mirror": "xy",
+         "children": [
+          {
+           "name": "h",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "web",
+             "brush": "cube",
+             "at": [
+              0.22,
+              0.22,
+              0
+             ],
+             "size": [
+              0.11,
+              0.11,
+              0.07
+             ],
+             "color": "#9aa0a6",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "slope",
+             "brush": "cube",
+             "at": [
+              0.165,
+              0.165,
+              0
+             ],
+             "size": [
+              0.156,
+              0.156,
+              0.2
+             ],
+             "color": "#9aa0a6",
+             "round": 0,
+             "blend": 0.02,
+             "mode": "sub",
+             "rotate": [
+              0,
+              0,
+              45
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "rail_slot",
+         "brush": "cube",
+         "at": [
+          0,
+          0.32,
+          0.05
+         ],
+         "size": [
+          0.28,
+          0.036,
+          0.04
+         ],
+         "color": "#767c83",
+         "round": 0.8,
+         "blend": 0.01,
+         "mode": "sub",
+         "mirror": "yz"
+        },
+        {
+         "name": "post_slot",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0,
+          0.05
+         ],
+         "size": [
+          0.036,
+          0.28,
+          0.04
+         ],
+         "color": "#767c83",
+         "round": 0.8,
+         "blend": 0.01,
+         "mode": "sub",
+         "mirror": "xz"
+        },
+        {
+         "name": "socket",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.32,
+          0.08
+         ],
+         "size": [
+          0.07,
+          0.07,
+          0.05
+         ],
+         "color": "#3a3e44",
+         "round": 0.15,
+         "blend": 0.006,
+         "mode": "sub",
+         "mirror": "xyz"
+        },
+        {
+         "name": "side_pocket",
+         "brush": "cube",
+         "at": [
+          0.4,
+          0.32,
+          0
+         ],
+         "size": [
+          0.04,
+          0.08,
+          0.08
+         ],
+         "color": "#767c83",
+         "round": 0.2,
+         "blend": 0.008,
+         "mode": "sub",
+         "mirror": "xy"
+        },
+        {
+         "name": "top_pocket",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.4,
+          0
+         ],
+         "size": [
+          0.08,
+          0.04,
+          0.08
+         ],
+         "color": "#767c83",
+         "round": 0.2,
+         "blend": 0.008,
+         "mode": "sub",
+         "mirror": "xy"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

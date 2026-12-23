@@ -1,0 +1,370 @@
+{
+ "about": "Tread plate floor 1.00 x 1.00 x .08, lies flat, tiles in both directions with floor_grate. One rolled plate: four round-cornered bolted panels, each with a basket pattern of filleted bars; foot notches on every side.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "plate",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0.036,
+        0
+       ],
+       "size": [
+        1,
+        0.072,
+        1
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "tread",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.007,
+       "mirror": "xz",
+       "children": [
+        {
+         "name": "a",
+         "at": [
+          0.25,
+          0.072,
+          0.25
+         ],
+         "blend": 0.007,
+         "children": [
+          {
+           "name": "bar",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             4,
+             1,
+             4
+            ],
+            "steps": [
+             0.095,
+             0,
+             0.095
+            ]
+           },
+           "children": [
+            {
+             "name": "b",
+             "brush": "cube",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "size": [
+              0.066,
+              0.016,
+              0.02
+             ],
+             "color": "#9aa0a6",
+             "round": 0.6,
+             "blend": 0,
+             "rotate": [
+              0,
+              45,
+              0
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "b",
+         "at": [
+          0.25,
+          0.072,
+          0.25
+         ],
+         "blend": 0.007,
+         "children": [
+          {
+           "name": "bar",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             3,
+             1,
+             3
+            ],
+            "steps": [
+             0.095,
+             0,
+             0.095
+            ]
+           },
+           "children": [
+            {
+             "name": "b",
+             "brush": "cube",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "size": [
+              0.066,
+              0.016,
+              0.02
+             ],
+             "color": "#9aa0a6",
+             "round": 0.6,
+             "blend": 0,
+             "rotate": [
+              0,
+              -45,
+              0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "panels",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.008,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "p",
+         "brush": "cube",
+         "at": [
+          0.25,
+          0.072,
+          0.25
+         ],
+         "size": [
+          0.47,
+          0.03,
+          0.47
+         ],
+         "color": "#3a3e44",
+         "round": 0.12,
+         "blend": 0,
+         "mirror": "xz"
+        }
+       ]
+      },
+      {
+       "name": "notch_x",
+       "brush": "cube",
+       "at": [
+        0.5,
+        0,
+        0.25
+       ],
+       "size": [
+        0.05,
+        0.056,
+        0.16
+       ],
+       "color": "#767c83",
+       "round": 0.2,
+       "blend": 0.008,
+       "mode": "sub",
+       "mirror": "xz"
+      },
+      {
+       "name": "notch_z",
+       "brush": "cube",
+       "at": [
+        0.25,
+        0,
+        0.5
+       ],
+       "size": [
+        0.16,
+        0.056,
+        0.05
+       ],
+       "color": "#767c83",
+       "round": 0.2,
+       "blend": 0.008,
+       "mode": "sub",
+       "mirror": "xz"
+      },
+      {
+       "name": "chamfer_x",
+       "brush": "cube",
+       "at": [
+        0.5,
+        0.072,
+        0
+       ],
+       "size": [
+        0.0113,
+        0.0113,
+        1.2
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mirror": "x"
+      },
+      {
+       "name": "chamfer_z",
+       "brush": "cube",
+       "at": [
+        0,
+        0.072,
+        0.5
+       ],
+       "size": [
+        1.2,
+        0.0113,
+        0.0113
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.055,
+        0.074,
+        0.055
+       ],
+       "size": [
+        0.036,
+        0.012,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "xz"
+      },
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.055,
+        0.074,
+        0.445
+       ],
+       "size": [
+        0.036,
+        0.012,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "xz"
+      },
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.445,
+        0.074,
+        0.055
+       ],
+       "size": [
+        0.036,
+        0.012,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "xz"
+      },
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.445,
+        0.074,
+        0.445
+       ],
+       "size": [
+        0.036,
+        0.012,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "xz"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

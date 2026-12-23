@@ -1,0 +1,627 @@
+{
+ "about": "Rail pair, 2.00 m along z, tiles end to end. Two rolled I rails (filleted section, flat mating ends) on .60 centres over four cross ties (.50 pitch, half a pitch at each end), each rail foot held by bolted clips on base plates, half fish plates with two bolts at every end (four across a joint), an open cable trough between the rails. Base on y=0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "rail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       2
+      ],
+      "steps": [
+       0,
+       0,
+       1.0
+      ]
+     },
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.066,
+        0
+       ],
+       "size": [
+        0.17,
+        0.036,
+        1.02
+       ],
+       "color": "#9aa0a6",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "web",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.13,
+        0
+       ],
+       "size": [
+        0.042,
+        0.11,
+        1.02
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0.006
+      },
+      {
+       "name": "head",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.198,
+        0
+       ],
+       "size": [
+        0.11,
+        0.056,
+        1.02
+       ],
+       "color": "#9aa0a6",
+       "round": 0.35,
+       "blend": 0.006
+      },
+      {
+       "name": "flat_ends",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        3,
+        3,
+        1.0
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.55,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "ties",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       4
+      ],
+      "steps": [
+       0,
+       0,
+       0.5
+      ]
+     },
+     "children": [
+      {
+       "name": "tie",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0.025,
+          0
+         ],
+         "size": [
+          0.9,
+          0.05,
+          0.14
+         ],
+         "color": "#62686f",
+         "round": 0.2,
+         "blend": 0
+        },
+        {
+         "name": "end_bevel",
+         "brush": "cube",
+         "at": [
+          0.45,
+          0.05,
+          0
+         ],
+         "size": [
+          0.04,
+          0.04,
+          0.2
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0.002,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "relief",
+         "brush": "cube",
+         "at": [
+          0,
+          0.05,
+          0
+         ],
+         "size": [
+          0.26,
+          0.024,
+          0.07
+         ],
+         "color": "#3a3e44",
+         "round": 0.5,
+         "blend": 0.003,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "base_plates",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "bp",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.052,
+        0
+       ],
+       "size": [
+        0.3,
+        0.014,
+        0.11
+       ],
+       "color": "#767c83",
+       "round": 0.3,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.5
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "trough",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       2
+      ],
+      "steps": [
+       0,
+       0,
+       1.0
+      ]
+     },
+     "children": [
+      {
+       "name": "tray",
+       "brush": "cube",
+       "at": [
+        0,
+        0.074,
+        0
+       ],
+       "size": [
+        0.17,
+        0.056,
+        1.0
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0.1,
+        0
+       ],
+       "size": [
+        0.13,
+        0.07,
+        1.04
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "clamps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "out",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       "children": [
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.4,
+          0.083,
+          0
+         ],
+         "size": [
+          0.06,
+          0.03,
+          0.09
+         ],
+         "color": "#767c83",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "nut",
+         "brush": "cylinder",
+         "at": [
+          0.40800000000000003,
+          0.108,
+          0
+         ],
+         "size": [
+          0.034,
+          0.026,
+          0.034
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "in",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       "children": [
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.19999999999999998,
+          0.083,
+          0
+         ],
+         "size": [
+          0.06,
+          0.03,
+          0.09
+         ],
+         "color": "#767c83",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "nut",
+         "brush": "cylinder",
+         "at": [
+          0.19199999999999998,
+          0.108,
+          0
+         ],
+         "size": [
+          0.034,
+          0.026,
+          0.034
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "joints",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "plate_out",
+       "brush": "cube",
+       "at": [
+        0.328,
+        0.128,
+        0.9
+       ],
+       "size": [
+        0.018,
+        0.074,
+        0.2
+       ],
+       "color": "#767c83",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "plate_in",
+       "brush": "cube",
+       "at": [
+        0.27199999999999996,
+        0.128,
+        0.9
+       ],
+       "size": [
+        0.018,
+        0.074,
+        0.2
+       ],
+       "color": "#767c83",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "bolts",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "children": [
+        {
+         "name": "b",
+         "at": [
+          0.3,
+          0.128,
+          0.9
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           1,
+           1,
+           2
+          ],
+          "steps": [
+           0,
+           0,
+           0.1
+          ]
+         },
+         "children": [
+          {
+           "name": "b",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.034,
+            0.1,
+            0.034
+           ],
+           "color": "#c4c8cb",
+           "round": 0.15,
+           "blend": 0,
+           "axis": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cables",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "runs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         2
+        ],
+        "steps": [
+         0,
+         0,
+         1.0
+        ]
+       },
+       "children": [
+        {
+         "name": "cable",
+         "brush": "cylinder",
+         "at": [
+          0.028,
+          0.082,
+          0
+         ],
+         "size": [
+          0.036,
+          1.0,
+          0.036
+         ],
+         "color": "#303338",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "strap",
+       "brush": "cube",
+       "at": [
+        0,
+        0.1,
+        0
+       ],
+       "size": [
+        0.18,
+        0.014,
+        0.045
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         2
+        ],
+        "steps": [
+         0,
+         0,
+         1.0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

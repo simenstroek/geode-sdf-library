@@ -1,0 +1,549 @@
+{
+ "about": "Straight pipe, one casting with its sockets, gauge boss and the set's flange on each end. One heavy octagon union nut with a parting groove, a screwed-in pressure gauge. Axis x, resting on the flanges (y=0).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "casting",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "main",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.136,
+        0
+       ],
+       "size": [
+        0.16,
+        0.86,
+        0.16
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "union_socket",
+       "brush": "cylinder",
+       "at": [
+        -0.07,
+        0.136,
+        0
+       ],
+       "size": [
+        0.22,
+        0.17,
+        0.22
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.005,
+       "axis": "x"
+      },
+      {
+       "name": "gauge_socket",
+       "brush": "cylinder",
+       "at": [
+        0.2,
+        0.136,
+        0
+       ],
+       "size": [
+        0.206,
+        0.11,
+        0.206
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.005,
+       "axis": "x"
+      },
+      {
+       "name": "hub",
+       "brush": "cylinder",
+       "at": [
+        0.365,
+        0.136,
+        0
+       ],
+       "size": [
+        0.196,
+        0.05,
+        0.196
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0.004,
+       "axis": "x",
+       "mirror": "x"
+      },
+      {
+       "name": "gauge_boss",
+       "brush": "cylinder",
+       "at": [
+        0.2,
+        0.23600000000000002,
+        0
+       ],
+       "size": [
+        0.072,
+        0.05,
+        0.072
+       ],
+       "color": "#9aa0a6",
+       "round": 0.1,
+       "blend": 0.008
+      },
+      {
+       "name": "flange0",
+       "at": [
+        0.41,
+        0.136,
+        0
+       ],
+       "blend": 0.012,
+       "rotate": [
+        0,
+        90,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#bcc1c5",
+         "round": 0.12,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "flange1",
+       "at": [
+        -0.41,
+        0.136,
+        0
+       ],
+       "blend": 0.012,
+       "rotate": [
+        0,
+        -90,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#bcc1c5",
+         "round": 0.12,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "bore0",
+       "at": [
+        0.41,
+        0.136,
+        0
+       ],
+       "blend": 0.004,
+       "mode": "sub",
+       "rotate": [
+        0,
+        90,
+        0
+       ],
+       "children": [
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.128,
+          0.09,
+          0.128
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "holes",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.109,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "hole",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.03,
+            0.05,
+            0.03
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bore1",
+       "at": [
+        -0.41,
+        0.136,
+        0
+       ],
+       "blend": 0.004,
+       "mode": "sub",
+       "rotate": [
+        0,
+        -90,
+        0
+       ],
+       "children": [
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.128,
+          0.09,
+          0.128
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "holes",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.109,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "hole",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.03,
+            0.05,
+            0.03
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0.2,
+      0.276,
+      0
+     ],
+     "size": [
+      0.044,
+      0.07,
+      0.044
+     ],
+     "color": "#c4c8cb",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "case",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "can",
+       "brush": "cylinder",
+       "at": [
+        0.2,
+        0.336,
+        0
+       ],
+       "size": [
+        0.128,
+        0.056,
+        0.128
+       ],
+       "color": "#bcc1c5",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "dial",
+       "brush": "cylinder",
+       "at": [
+        0.2,
+        0.336,
+        0.03
+       ],
+       "size": [
+        0.092,
+        0.024,
+        0.092
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.006,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "union",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "hex",
+       "brush": "polygon",
+       "at": [
+        -0.07,
+        0.136,
+        0
+       ],
+       "size": [
+        0.256,
+        0.11,
+        0.256
+       ],
+       "color": "#bcc1c5",
+       "round": 0.1,
+       "blend": 0,
+       "points": 8,
+       "axis": "x"
+      },
+      {
+       "name": "parting",
+       "brush": "cube",
+       "at": [
+        -0.07,
+        0.136,
+        0
+       ],
+       "size": [
+        0.01,
+        0.5,
+        0.5
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.008,
+       "mode": "seam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "nuts0",
+     "at": [
+      0.41,
+      0.136,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 8,
+      "radius": 0.109,
+      "axis": "z"
+     },
+     "rotate": [
+      0,
+      90,
+      0
+     ],
+     "children": [
+      {
+       "name": "nut",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -0.006
+       ],
+       "size": [
+        0.0272,
+        0.02,
+        0.0272
+       ],
+       "color": "#c4c8cb",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "nuts1",
+     "at": [
+      -0.41,
+      0.136,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 8,
+      "radius": 0.109,
+      "axis": "z"
+     },
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "nut",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -0.006
+       ],
+       "size": [
+        0.0272,
+        0.02,
+        0.0272
+       ],
+       "color": "#c4c8cb",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Glass",
+   "roughness": 0.1,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lens",
+     "brush": "cylinder",
+     "at": [
+      0.2,
+      0.336,
+      0.018
+     ],
+     "size": [
+      0.096,
+      0.01,
+      0.096
+     ],
+     "color": "#3d5566",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

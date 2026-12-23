@@ -1,0 +1,505 @@
+{
+ "about": "Hazard bumper: mounts flat on a wall or hull (back z=0), 1.00 wide. A U-shaped guard with softened 45 degree corners and returning ends on foot pads; two steel rails hold a moulded rubber buffer with deep slanted grooves, tied by two bolted straps.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.65,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "rail_top",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "slab",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.10500000000000001,
+          0.10300000000000001
+         ],
+         "size": [
+          0.972,
+          0.07,
+          0.306
+         ],
+         "color": "#9aa0a6",
+         "round": 0.14,
+         "blend": 0
+        },
+        {
+         "name": "corner",
+         "brush": "cube",
+         "at": [
+          0.486,
+          0,
+          0.256
+         ],
+         "size": [
+          0.15556349186104046,
+          0.34,
+          0.15556349186104046
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "cavity",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.0,
+          0.049999999999999996
+         ],
+         "size": [
+          0.68,
+          0.4,
+          0.2
+         ],
+         "color": "#9aa0a6",
+         "round": 0.08,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "rail_low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "slab",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.10500000000000001,
+          0.10300000000000001
+         ],
+         "size": [
+          0.972,
+          0.07,
+          0.306
+         ],
+         "color": "#9aa0a6",
+         "round": 0.14,
+         "blend": 0
+        },
+        {
+         "name": "corner",
+         "brush": "cube",
+         "at": [
+          0.486,
+          0,
+          0.256
+         ],
+         "size": [
+          0.15556349186104046,
+          0.34,
+          0.15556349186104046
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "cavity",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.0,
+          0.049999999999999996
+         ],
+         "size": [
+          0.68,
+          0.4,
+          0.2
+         ],
+         "color": "#9aa0a6",
+         "round": 0.08,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "foot",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.003,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "pad",
+         "brush": "cube",
+         "at": [
+          0.42000000000000004,
+          0.0,
+          -0.005000000000000001
+         ],
+         "size": [
+          0.15999999999999998,
+          0.28,
+          0.09
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "trim",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.16
+       ],
+       "size": [
+        1.0,
+        0.4,
+        0.32
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "clamps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "strap",
+       "brush": "cube",
+       "at": [
+        0.235,
+        0.0,
+        0.24050000000000002
+       ],
+       "size": [
+        0.060000000000000026,
+        0.304,
+        0.09100000000000003
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rubber",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.11000000000000001
+       ],
+       "size": [
+        1.0,
+        0.17,
+        0.32
+       ],
+       "color": "#303338",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "corner",
+       "brush": "cube",
+       "at": [
+        0.5,
+        0,
+        0.27
+       ],
+       "size": [
+        0.15556349186104046,
+        0.34,
+        0.15556349186104046
+       ],
+       "color": "#303338",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ],
+       "mirror": "x"
+      },
+      {
+       "name": "cavity",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.049999999999999996
+       ],
+       "size": [
+        0.68,
+        0.4,
+        0.2
+       ],
+       "color": "#303338",
+       "round": 0.08,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slants",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.003,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "mid",
+         "at": [
+          0,
+          0,
+          0.28200000000000003
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           4,
+           1,
+           1
+          ],
+          "steps": [
+           0.094,
+           0,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "groove",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.042,
+            0.34,
+            0.09
+           ],
+           "color": "#303338",
+           "round": 0,
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            -35
+           ]
+          }
+         ]
+        },
+        {
+         "name": "sides",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "side",
+           "at": [
+            0.34,
+            0,
+            0.28200000000000003
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             1,
+             1,
+             1
+            ],
+            "steps": [
+             0.094,
+             0,
+             0
+            ]
+           },
+           "children": [
+            {
+             "name": "groove",
+             "brush": "cube",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "size": [
+              0.042,
+              0.34,
+              0.09
+             ],
+             "color": "#303338",
+             "round": 0,
+             "blend": 0,
+             "rotate": [
+              0,
+              0,
+              -35
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "trim",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.16
+       ],
+       "size": [
+        1.0,
+        0.4,
+        0.32
+       ],
+       "color": "#303338",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "t",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.235,
+        0.108,
+        0.29265
+       ],
+       "size": [
+        0.038,
+        0.020900000000000002,
+        0.038
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.235,
+        0.108,
+        0.30500000000000005
+       ],
+       "size": [
+        0.020900000000000002,
+        0.022799999999999997,
+        0.020900000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

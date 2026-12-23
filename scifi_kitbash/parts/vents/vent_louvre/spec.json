@@ -1,5 +1,5 @@
 {
- "about": "Louvre vent: a thick bevelled frame with four corner bolts, eight angled blades over a deep dark bay, and a shallow box with a bolted duct flange behind, ribbed side and top recesses. Back flat on z = 0 on a hull or wall, facing +z. 0.84 x 0.76 m.",
+ "about": "Louvre vent: a one-piece pressed frame with a rolled lip and rounded opening, eight angled blades over a deep dark bay, and a shallow box with a bolted duct flange behind, ribbed side and top recesses. Back flat on z = 0 on a hull or wall, facing +z. 0.84 x 0.76 m.",
  "layers": [
   {
    "name": "Hull",
@@ -7,7 +7,7 @@
    "metallic": 0.45,
    "shapes": [
     {
-     "name": "box",
+     "name": "pressing",
      "at": [
       0,
       0,
@@ -16,113 +16,57 @@
      "blend": 0,
      "children": [
       {
-       "name": "shell",
-       "brush": "cube",
+       "name": "box",
        "at": [
         0,
         0,
-        0.12
+        0
        ],
-       "size": [
-        0.66,
-        0.6,
-        0.24
-       ],
-       "color": "#767c83",
-       "round": 0,
-       "blend": 0
-      },
-      {
-       "name": "edge_r",
-       "brush": "cube",
-       "at": [
-        0.33,
-        0.3,
-        0.12
-       ],
-       "size": [
-        0.1,
-        0.1,
-        1
-       ],
-       "color": "#767c83",
-       "round": 0,
        "blend": 0,
-       "mode": "sub",
-       "rotate": [
-        0,
-        0,
-        45
-       ],
-       "mirror": "xy"
+       "children": [
+        {
+         "name": "shell",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.12
+         ],
+         "size": [
+          0.66,
+          0.6,
+          0.24
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge_r",
+         "brush": "cube",
+         "at": [
+          0.33,
+          0.3,
+          0.12
+         ],
+         "size": [
+          0.1,
+          0.1,
+          1
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0.035,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        }
+       ]
       },
-      {
-       "name": "side_bay",
-       "brush": "cube",
-       "at": [
-        0.33,
-        0,
-        0.11
-       ],
-       "size": [
-        0.06,
-        0.42,
-        0.13
-       ],
-       "color": "#3a3e44",
-       "round": 0,
-       "blend": 0,
-       "mode": "sub",
-       "mirror": "x"
-      },
-      {
-       "name": "top_bay",
-       "brush": "cube",
-       "at": [
-        0,
-        0.3,
-        0.11
-       ],
-       "size": [
-        0.46,
-        0.06,
-        0.13
-       ],
-       "color": "#3a3e44",
-       "round": 0,
-       "blend": 0,
-       "mode": "sub",
-       "mirror": "y"
-      },
-      {
-       "name": "deep_bay",
-       "brush": "cube",
-       "at": [
-        0,
-        0,
-        0.34
-       ],
-       "size": [
-        0.62,
-        0.56,
-        0.3
-       ],
-       "color": "#3a3e44",
-       "round": 0,
-       "blend": 0,
-       "mode": "sub"
-      }
-     ]
-    },
-    {
-     "name": "face",
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "blend": 0,
-     "children": [
       {
        "name": "flange",
        "at": [
@@ -130,7 +74,7 @@
         0,
         0.22999999999999998
        ],
-       "blend": 0,
+       "blend": 0.016,
        "children": [
         {
          "name": "plate",
@@ -234,11 +178,11 @@
        "size": [
         0.7,
         0.62,
-        0.05
+        0.06
        ],
        "color": "#bcc1c5",
-       "round": 0.12,
-       "blend": 0
+       "round": 0.3,
+       "blend": 0.012
       },
       {
        "name": "bay",
@@ -251,12 +195,96 @@
        "size": [
         0.62,
         0.56,
-        0.44
+        0.46
        ],
        "color": "#3a3e44",
-       "round": 0,
-       "blend": 0,
+       "round": 0.22,
+       "blend": 0.016,
        "mode": "sub"
+      },
+      {
+       "name": "side_bay",
+       "brush": "cube",
+       "at": [
+        0.33,
+        0,
+        0.11
+       ],
+       "size": [
+        0.06,
+        0.42,
+        0.13
+       ],
+       "color": "#3a3e44",
+       "round": 0.4,
+       "blend": 0.008,
+       "mode": "sub",
+       "mirror": "x"
+      },
+      {
+       "name": "top_bay",
+       "brush": "cube",
+       "at": [
+        0,
+        0.3,
+        0.11
+       ],
+       "size": [
+        0.46,
+        0.06,
+        0.13
+       ],
+       "color": "#3a3e44",
+       "round": 0.4,
+       "blend": 0.008,
+       "mode": "sub",
+       "mirror": "y"
+      },
+      {
+       "name": "rail_breaks",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.007,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "mid",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.32999999999999996
+         ],
+         "size": [
+          1.2,
+          0.3,
+          0.2
+         ],
+         "color": "#3a3e44",
+         "round": 0.12,
+         "blend": 0
+        },
+        {
+         "name": "tab",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.11,
+          0.32999999999999996
+         ],
+         "size": [
+          0.77,
+          0.16,
+          0.2
+         ],
+         "color": "#3a3e44",
+         "round": 0.12,
+         "blend": 0.03
+        }
+       ]
       }
      ]
     },

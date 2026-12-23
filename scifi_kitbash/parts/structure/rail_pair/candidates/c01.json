@@ -1,0 +1,388 @@
+{
+ "about": "Rail pair, 2.00 m along z, tiles end to end. Two I-section rails on .60 centres over four cross ties (.50 pitch, half a pitch at each end), each rail foot held by bolted clips on both sides. Base on y=0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "rails",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.066,
+        0
+       ],
+       "size": [
+        0.17,
+        0.036,
+        2.0
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "web",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.13,
+        0
+       ],
+       "size": [
+        0.042,
+        0.11,
+        2.0
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "head",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0.198,
+        0
+       ],
+       "size": [
+        0.11,
+        0.056,
+        2.0
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "head_chamfer",
+       "brush": "cube",
+       "at": [
+        0.355,
+        0.226,
+        0
+       ],
+       "size": [
+        0.018,
+        0.018,
+        2.04
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      },
+      {
+       "name": "head_chamfer2",
+       "brush": "cube",
+       "at": [
+        0.245,
+        0.226,
+        0
+       ],
+       "size": [
+        0.018,
+        0.018,
+        2.04
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.55,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "ties",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       4
+      ],
+      "steps": [
+       0,
+       0,
+       0.5
+      ]
+     },
+     "children": [
+      {
+       "name": "tie",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0.025,
+          0
+         ],
+         "size": [
+          0.9,
+          0.05,
+          0.14
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "end_bevel",
+         "brush": "cube",
+         "at": [
+          0.45,
+          0.05,
+          0
+         ],
+         "size": [
+          0.04,
+          0.04,
+          0.2
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "relief",
+         "brush": "cube",
+         "at": [
+          0,
+          0.05,
+          0
+         ],
+         "size": [
+          0.26,
+          0.024,
+          0.07
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "clamps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "out",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       "children": [
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.4,
+          0.083,
+          0
+         ],
+         "size": [
+          0.06,
+          0.03,
+          0.09
+         ],
+         "color": "#767c83",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "washer",
+         "brush": "cylinder",
+         "at": [
+          0.40800000000000003,
+          0.101,
+          0
+         ],
+         "size": [
+          0.048,
+          0.01,
+          0.048
+         ],
+         "color": "#c4c8cb",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "nut",
+         "brush": "cylinder",
+         "at": [
+          0.40800000000000003,
+          0.114,
+          0
+         ],
+         "size": [
+          0.03,
+          0.022,
+          0.03
+         ],
+         "color": "#c4c8cb",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "in",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         4
+        ],
+        "steps": [
+         0,
+         0,
+         0.5
+        ]
+       },
+       "children": [
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.19999999999999998,
+          0.083,
+          0
+         ],
+         "size": [
+          0.06,
+          0.03,
+          0.09
+         ],
+         "color": "#767c83",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "washer",
+         "brush": "cylinder",
+         "at": [
+          0.19199999999999998,
+          0.101,
+          0
+         ],
+         "size": [
+          0.048,
+          0.01,
+          0.048
+         ],
+         "color": "#c4c8cb",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "nut",
+         "brush": "cylinder",
+         "at": [
+          0.19199999999999998,
+          0.114,
+          0
+         ],
+         "size": [
+          0.03,
+          0.022,
+          0.03
+         ],
+         "color": "#c4c8cb",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
