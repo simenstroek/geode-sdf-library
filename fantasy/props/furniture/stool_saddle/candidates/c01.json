@@ -1,0 +1,370 @@
+{
+ "about": "Saddle stool: plank seat hollowed along its length by one big cylinder cut (and lightly underneath), four splayed square legs wedged through the seat, end rails, a long stretcher through them locked with pegs.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "seat",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0,
+        0.47,
+        0
+       ],
+       "size": [
+        0.64,
+        0.11,
+        0.33
+       ],
+       "color": "#86603f",
+       "round": 0.07,
+       "blend": 0
+      },
+      {
+       "name": "saddle",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.6349999999999998,
+        0
+       ],
+       "size": [
+        2.3,
+        0.6,
+        2.3
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "belly",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.13500000000000006,
+        0
+       ],
+       "size": [
+        1.1,
+        0.6,
+        1.1
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "plank_joint",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0.035
+       ],
+       "size": [
+        0.8,
+        0.1,
+        0.008
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0.005,
+       "mode": "seam"
+      },
+      {
+       "name": "check",
+       "brush": "cube",
+       "at": [
+        -0.31,
+        0.51,
+        -0.07
+       ],
+       "size": [
+        0.11,
+        0.08,
+        0.009
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        -6,
+        0
+       ]
+      },
+      {
+       "name": "chip",
+       "brush": "cube",
+       "at": [
+        0.31,
+        0.535,
+        0.16
+       ],
+       "size": [
+        0.06,
+        0.05,
+        0.06
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        30,
+        40,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "name": "legs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "lean",
+       "at": [
+        0.2375,
+        0.225,
+        0.1225
+       ],
+       "blend": 0,
+       "rotate": [
+        -6.968256741378543,
+        0,
+        8.219209248899066
+       ],
+       "children": [
+        {
+         "name": "leg",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.07,
+          0.5179847159021794,
+          0.065
+         ],
+         "color": "#6b4a30",
+         "round": 0.12,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "floor_cut",
+       "brush": "cube",
+       "at": [
+        0.2375,
+        0.225,
+        0.1225
+       ],
+       "size": [
+        0.5,
+        0.45,
+        0.5
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "end_rails",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "rail",
+       "brush": "cube",
+       "at": [
+        0.24255555555555558,
+        0.19,
+        0
+       ],
+       "size": [
+        0.045,
+        0.07,
+        0.25355555555555553
+       ],
+       "color": "#86603f",
+       "round": 0.1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stretcher",
+     "brush": "cube",
+     "at": [
+      0,
+      0.19,
+      0
+     ],
+     "size": [
+      0.6151111111111112,
+      0.045,
+      0.05
+     ],
+     "color": "#6b4a30",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "pegs",
+     "at": [
+      0.28755555555555556,
+      0.192,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "peg",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.022,
+        0.1,
+        0.022
+       ],
+       "color": "#94714c",
+       "round": 0.2,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tenons",
+     "at": [
+      0.208,
+      0.5023913043478261,
+      0.096
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        9.865806943084369
+       ],
+       "children": [
+        {
+         "name": "socket",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.012,
+          0
+         ],
+         "size": [
+          0.05376,
+          0.028,
+          0.05376
+         ],
+         "color": "#4c3423",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "end",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.008,
+          0
+         ],
+         "size": [
+          0.042,
+          0.028,
+          0.042
+         ],
+         "color": "#94714c",
+         "round": 0.08,
+         "blend": 0
+        },
+        {
+         "name": "wedge",
+         "brush": "cube",
+         "at": [
+          0,
+          0.008,
+          0
+         ],
+         "size": [
+          0.007140000000000001,
+          0.02,
+          0.046200000000000005
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          35,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

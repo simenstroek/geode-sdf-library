@@ -1,0 +1,342 @@
+{
+ "about": "Round stool: thick disc seat with a worn dish, four turned legs splayed, their wedged tenons through the seat; rungs at two heights. One leg mirrored.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "seat",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.52,
+        0
+       ],
+       "size": [
+        0.41,
+        0.08,
+        0.41
+       ],
+       "color": "#86603f",
+       "round": 0.22,
+       "blend": 0
+      },
+      {
+       "name": "dish",
+       "brush": "sphere",
+       "at": [
+        0,
+        1.546,
+        0
+       ],
+       "size": [
+        2.0,
+        2.0,
+        2.0
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "check",
+       "brush": "cube",
+       "at": [
+        -0.19,
+        0.56,
+        0.03
+       ],
+       "size": [
+        0.1,
+        0.07,
+        0.009
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        8,
+        0
+       ]
+      },
+      {
+       "name": "chip",
+       "brush": "cube",
+       "at": [
+        0.11,
+        0.56,
+        0.178
+       ],
+       "size": [
+        0.06,
+        0.04,
+        0.05
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        30,
+        32,
+        20
+       ]
+      },
+      {
+       "name": "chip2",
+       "brush": "cube",
+       "at": [
+        -0.13,
+        0.48000000000000004,
+        -0.165
+       ],
+       "size": [
+        0.07,
+        0.045,
+        0.05
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        35,
+        -38,
+        10
+       ]
+      },
+      {
+       "name": "plank_line",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.56,
+        0.945
+       ],
+       "size": [
+        2.0,
+        0.2,
+        2.0
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0.005,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "legs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "lean",
+       "at": [
+        0.143,
+        0.25,
+        0.143
+       ],
+       "blend": 0,
+       "rotate": [
+        -7.969610394321358,
+        0,
+        7.969610394321358
+       ],
+       "children": [
+        {
+         "name": "leg",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.028,
+           -0.2848528987474932
+          ],
+          [
+           0.031,
+           -0.17091173924849593
+          ],
+          [
+           0.029,
+           0.056970579749498644
+          ],
+          [
+           0.024,
+           0.21648820304809482
+          ],
+          [
+           0.024,
+           0.2848528987474932
+          ]
+         ],
+         "color": "#6b4a30",
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "floor_cut",
+       "brush": "cube",
+       "at": [
+        0.143,
+        0.25,
+        0.143
+       ],
+       "size": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "rung_fb",
+     "brush": "cylinder",
+     "from": [
+      -0.14579999999999999,
+      0.23,
+      0.14579999999999999
+     ],
+     "to": [
+      0.14579999999999999,
+      0.23,
+      0.14579999999999999
+     ],
+     "radius": 0.017,
+     "color": "#86603f",
+     "blend": 0,
+     "round": 0.1,
+     "mirror": "z"
+    },
+    {
+     "name": "rung_side",
+     "brush": "cylinder",
+     "from": [
+      0.1563,
+      0.155,
+      -0.1563
+     ],
+     "to": [
+      0.1563,
+      0.155,
+      0.1563
+     ],
+     "radius": 0.017,
+     "color": "#86603f",
+     "blend": 0,
+     "round": 0.1,
+     "mirror": "x"
+    },
+    {
+     "name": "tenons",
+     "at": [
+      0.107,
+      0.559,
+      0.107
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "socket",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.012,
+          0
+         ],
+         "size": [
+          0.04864,
+          0.028,
+          0.04864
+         ],
+         "color": "#4c3423",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "end",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.008,
+          0
+         ],
+         "size": [
+          0.038,
+          0.028,
+          0.038
+         ],
+         "color": "#94714c",
+         "round": 0.08,
+         "blend": 0
+        },
+        {
+         "name": "wedge",
+         "brush": "cube",
+         "at": [
+          0,
+          0.008,
+          0
+         ],
+         "size": [
+          0.0064600000000000005,
+          0.02,
+          0.041800000000000004
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          35,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

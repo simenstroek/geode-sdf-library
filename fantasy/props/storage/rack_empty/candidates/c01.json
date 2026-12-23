@@ -1,0 +1,380 @@
+{
+ "about": "Standing rack: two posts on sledge feet with two braces each, a top rail with seven seats cut in its upper edge and scallops below, two low rails, draw pegs through the joints.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "posts",
+     "at": [
+      0.62,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        0,
+        0.7000000000000001,
+        0
+       ],
+       "size": [
+        0.09,
+        1.28,
+        0.09
+       ],
+       "color": "#6b4a30",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "cap",
+       "brush": "cube",
+       "at": [
+        0,
+        1.355,
+        0
+       ],
+       "size": [
+        0.09,
+        0.05,
+        0.09
+       ],
+       "color": "#86603f",
+       "round": 0,
+       "blend": 0,
+       "cone": 0.5
+      },
+      {
+       "name": "sledge",
+       "brush": "cube",
+       "at": [
+        0,
+        0.045,
+        0
+       ],
+       "size": [
+        0.11,
+        0.09,
+        0.62
+       ],
+       "color": "#4c3423",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "relief",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.2,
+        0.06,
+        0.34
+       ],
+       "color": "#4c3423",
+       "round": 0.3,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "braces",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "children": [
+        {
+         "name": "brace",
+         "brush": "cylinder",
+         "from": [
+          0,
+          0.075,
+          0.255
+         ],
+         "to": [
+          0,
+          0.43,
+          0.03
+         ],
+         "radius": 0.03,
+         "color": "#86603f",
+         "blend": 0,
+         "round": 0.1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "top_rail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "board",
+       "brush": "cube",
+       "at": [
+        0,
+        1.14,
+        0
+       ],
+       "size": [
+        1.52,
+        0.14,
+        0.06
+       ],
+       "color": "#86603f",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "notch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         7,
+         1,
+         1
+        ],
+        "steps": [
+         0.145,
+         0,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "seat",
+         "brush": "cylinder",
+         "at": [
+          0,
+          1.185,
+          0
+         ],
+         "size": [
+          0.066,
+          0.2,
+          0.066
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "mouth",
+         "brush": "cube",
+         "at": [
+          0,
+          1.225,
+          0
+         ],
+         "size": [
+          0.066,
+          0.08,
+          0.2
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "scallop",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         6,
+         1,
+         1
+        ],
+        "steps": [
+         0.145,
+         0,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "arc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          1.058,
+          0
+         ],
+         "size": [
+          0.072,
+          0.2,
+          0.072
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "worn",
+       "brush": "cube",
+       "at": [
+        0.77,
+        1.21,
+        0.03
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        20,
+        30,
+        40
+       ]
+      }
+     ]
+    },
+    {
+     "name": "low_rail",
+     "brush": "cube",
+     "at": [
+      0,
+      0.24,
+      0
+     ],
+     "size": [
+      1.42,
+      0.085,
+      0.045
+     ],
+     "color": "#6b4a30",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "low_board",
+     "brush": "cube",
+     "at": [
+      0,
+      0.085,
+      0
+     ],
+     "size": [
+      1.24,
+      0.05,
+      0.09
+     ],
+     "color": "#86603f",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "pegs",
+     "at": [
+      0.62,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "peg_top",
+       "brush": "cylinder",
+       "from": [
+        0,
+        1.14,
+        -0.072
+       ],
+       "to": [
+        0,
+        1.14,
+        0.072
+       ],
+       "radius": 0.018,
+       "color": "#94714c",
+       "blend": 0,
+       "round": 0.1
+      },
+      {
+       "name": "peg_low",
+       "brush": "cylinder",
+       "from": [
+        0,
+        0.24,
+        -0.066
+       ],
+       "to": [
+        0,
+        0.24,
+        0.066
+       ],
+       "radius": 0.016,
+       "color": "#94714c",
+       "blend": 0,
+       "round": 0.1
+      },
+      {
+       "name": "wedge",
+       "brush": "cube",
+       "at": [
+        0.085,
+        0.242,
+        0
+       ],
+       "size": [
+        0.022,
+        0.13,
+        0.022
+       ],
+       "color": "#94714c",
+       "round": 0.2,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -8
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
