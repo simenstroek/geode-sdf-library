@@ -1,0 +1,356 @@
+{
+ "about": "Door pull: a brass scalloped round plate with a turned groove, eight domed nails and a centre boss, an iron staple holding a heavy iron ring that hangs below.",
+ "tags": {
+  "schema": 1,
+  "is": "door_ring",
+  "aka": [
+   "door knocker",
+   "door pull",
+   "ring handle",
+   "munkori"
+  ],
+  "mount": "wall",
+  "layers": {
+   "Metal": {
+    "material": "brass"
+   },
+   "Iron": {
+    "material": "iron"
+   },
+   "Iron_ring": {
+    "material": "iron"
+   }
+  },
+  "scale": 2,
+  "parts": {
+   "ring": {
+    "layers": [
+     "Iron_ring"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.278,
+     0.046
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "disc",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "d",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.274,
+        0.022,
+        0.274
+       ],
+       "color": "#a8863f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "scallops",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 12,
+      "radius": 0.13,
+      "axis": "z"
+     },
+     "children": [
+      {
+       "name": "s",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.076,
+        0.022,
+        0.076
+       ],
+       "color": "#a8863f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "notch_dots",
+     "at": [
+      0,
+      0.3,
+      0.011
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 12,
+      "radius": 0.108,
+      "axis": "z"
+     },
+     "children": [
+      {
+       "name": "d",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.012,
+        0.012,
+        0.008
+       ],
+       "color": "#7c6230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "field",
+     "at": [
+      0,
+      0.3,
+      0.012
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.18,
+        0.012,
+        0.18
+       ],
+       "color": "#7c6230",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.162,
+        0.1,
+        0.162
+       ],
+       "color": "#7c6230",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "studs",
+     "at": [
+      0,
+      0.3,
+      0.012
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 8,
+      "radius": 0.126,
+      "axis": "z"
+     },
+     "children": [
+      {
+       "name": "n",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.028,
+        0.028,
+        0.022
+       ],
+       "color": "#c9a755",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "boss",
+     "at": [
+      0,
+      0.29,
+      0.014
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.1,
+        0.016,
+        0.1
+       ],
+       "color": "#c9a755",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      0,
+      0.278,
+      0.038
+     ],
+     "size": [
+      0.04,
+      0.082,
+      0.056
+     ],
+     "color": "#54504e",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cube",
+     "at": [
+      0,
+      0.278,
+      0.068
+     ],
+     "size": [
+      0.048,
+      0.06,
+      0.018
+     ],
+     "color": "#6c6663",
+     "round": 0.4,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron_ring",
+   "roughness": 0.5,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "ring",
+     "at": [
+      0,
+      0.14,
+      0.046
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.28,
+        0.032,
+        0.28
+       ],
+       "color": "#54504e",
+       "round": 0.45,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.216,
+        0.2,
+        0.216
+       ],
+       "color": "#54504e",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
