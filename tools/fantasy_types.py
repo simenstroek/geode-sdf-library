@@ -110,7 +110,7 @@ T = """
 2.68 | washstand | props/furniture | 1.0 1.5 | Washstand | cupboard with a sunk white basin, small pump tap and shaped backboard
 2.71 | rack_empty | props/storage | 1.3 1.9 | Standing rack | two braced posts with a notched top rail and a low rail, empty
 2.72,2.73 | armour_stand | props/decor | 1.5 2.1 | Armour stand | decorative suit of plate (helm, breastplate, shoulders, skirt) on a cross-foot post with a kite shield beside it
-2.74 | lectern_gothic | props/religious | 1.0 1.5 | Gothic lectern | sloped book top on a panelled eight-sided body with pointed niches
+2.74 | lectern_gothic | props/religious | 1.0 1.5 | Gothic lectern | sloped book top on a panelled square body with pointed niches
 2.76 | screen_confessional | props/religious | 1.9 2.7 | Confessional screen | three pointed bays with pierced lattice, panels below, crocketed gables
 2.77 | clock_longcase | props/decor | 1.8 2.4 | Longcase clock | arched hood, dial with hands, glazed waist with pendulum, stepped foot
 2.78 | mirror_cheval | props/decor | 1.4 2.0 | Standing mirror | arched mirror swinging between turned posts, carved crest, scroll feet
