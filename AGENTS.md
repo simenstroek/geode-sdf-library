@@ -16,7 +16,7 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Creatures are static figures in a natural pose: no rig, no animation.
 - Thin things (leaves, flags, cables) are fine as subjects, but build them chunky: nothing thinner than about 2% of the longest side.
 - No reskins: an asset is not a recoloured copy of another.
-- Native peoples (Native American, Maori, First Nations): generic forms only, no specific symbols or designs. Ancient cultures and major religions: symbols are fine.
+- Native peoples (Native American, Maori, First Nations): carved figures, masks and crest-style designs are fine, after the reference sheets (user, 23 Dec 2026). Do not copy one particular real work. Ancient cultures and major religions: symbols are fine.
 - No liquids, flames, smoke or other gases: the game draws them. Build the thing empty and unlit, and mark the place with a socket (`_brief/TAGS.md`).
 - No textures: one material per layer, and moving parts in layers of their own (`_brief/TAGS.md`).
 
@@ -42,3 +42,4 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Japanese: being redone with 45 new types (101 in all), see `_brief/JAPANESE2.md`.
 - Cyberpunk: 56 of 56 types have a promoted asset.
 - Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 60 done. Post-apocalypse: 3 of 60. Fantasy: 20 done. Scifi kitbash: next after Japanese. Space ships and the later cultures: not started.
+- Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic: started 23 Dec 2026 from reference sheets, see `_brief/CULTURES.md` and `python tools/culture_types.py left`. First the sheet items, then 12 to 15 architecture pieces each. Indian and Chinese: skipped until there are references.
