@@ -130,36 +130,51 @@ def skeleton_beast():
 
 # ---------------------------------------------------------------- human skull on a footed board
 def skull_stand():
-    top = .098                                           # board top
-    wood = [box("board", [0, .078, 0], [.30, .04, .30], OAK, round=.12),
-            box("foot", [.112, .031, .112], [.048, .062, .048], OAK_D, round=.1, mirror="xz"),
-            box("grain", [.052, top, 0], [.003, .007, .32], OAK_D, mode="sub", mirror="x"),
-            box("moulding", [0, .078, .152], [.33, .007, .012], OAK_D, mode="sub", mirror="z"),
-            box("moulding_side", [.152, .078, 0], [.012, .007, .33], OAK_D, mode="sub", mirror="x"),
-            box("chip", [.15, top, .15], [.03, .03, .03], OAK_L, mode="sub", rotate=[35, 45, 0])]
-    y = top                                              # the teeth and skull base rest here
-    def b(n, at, size, blend=.012, c=BONE, **k): return ball(n, [at[0], at[1]+y, at[2]], size, c, blend=blend, **k)
-    def sp(n, pts, blend=.008, **k): return spl(n, [(p[0], p[1]+y, p[2], p[3]) for p in pts], BONE, blend, **k)
+    top = .07                                            # base top: the teeth and the back of the skull rest here
+    wood = [lathe("base", [0, top/2, -.005], [[.118, -.035], [.126, -.022], [.098, -.012], [.090, .004], [.114, .018], [.124, .027], [.116, .035]], OAK),
+            grp("flutes", [ball("flute", [0, 0, 0], [.018, .05, .018], OAK_D, mode="sub", blend=.003)], at=[0, top*.42, -.005], repeat=rad(18, .096), mode="sub"),
+            cyl("top_groove", [0, top, -.005], .108, .006, OAK_D, mode="seam", blend=.003)]
+    y = top
+    def b(n, at, size, blend=.012, c=BONE, **k): return ball(n, [at[0], round(at[1]+y, 4), at[2]], size, c, blend=blend, **k)
+    def sp(n, pts, blend=.006, c=BONE, **k): return spl(n, [(p[0], p[1]+y, p[2], p[3]) for p in pts], c, blend, **k)
     def cut(n, at, size, blend=.006, **k): return b(n, at, size, blend, SOCKET, mode="sub", **k)
-    bone = [b("cranium", (0, .122, -.025), [.152, .140, .178], 0),
-            b("forehead", (0, .128, .022), [.132, .11, .10], .02),
-            b("occiput", (0, .10, -.06), [.12, .10, .10], .02),
-            b("face", (0, .070, .045), [.098, .10, .078], .018),
-            b("maxilla", (0, .040, .052), [.084, .052, .072], .012),
-            b("base", (0, .045, -.035), [.075, .09, .08], .02),
-            sp("brow", [(.004, .112, .072, .011), (.033, .121, .070, .012), (.062, .110, .048, .010)], mirror="x"),
-            sp("cheekbone", [(.043, .068, .064, .015), (.062, .066, .040, .011), (.071, .070, .004, .010), (.065, .074, -.030, .012)], mirror="x"),
-            cut("temple", (.106, .100, .012), [.066, .085, .095], .03, mirror="x"),
-            cut("under_arch", (.050, .045, -.002), [.034, .050, .056], .008, mirror="x"),
-            cut("eye", (.031, .090, .080), [.043, .040, .070], .006, mirror="x"),
-            cut("nose", (.0065, .058, .092), [.015, .032, .040], .004, mirror="x", ),
-            cut("nose_tip", (0, .066, .090), [.011, .026, .034], .004)]
-    for i, (x, z, r, h) in enumerate([(.0055, .0850, .0056, .023), (.0165, .0825, .0054, .023), (.0262, .0760, .0056, .025), (.0340, .0660, .0058, .022), (.0385, .0545, .0060, .020), (.0405, .0420, .0062, .019)]):
-        bone.append(lathe(f"tooth{i}", [x, y+h/2, z], R4([[r*.45, -h/2], [r, -h*.1], [r*.9, h/2]]), TOOTH, mirror="x"))
-    bone += [b("gum", (0, .030, .052), [.090, .024, .070], .006),
-             cyl("suture", [0, y+.16, -.055], .12, .03, SOCKET, axis="z", mode="seam", blend=.0022),
-             box("suture_mid", [0, y+.19, -.07], [.0012, .06, .09], SOCKET, mode="seam", blend=.0022)]
-    return "Mass: cranium, face and cheek arches blended into one skull. Cut: sockets, nose, temple hollows, suture seams. Repeats: teeth, feet. Mirror x.", [
+    bone = [b("cranium", (0, .122, -.025), [.150, .140, .178], 0),
+            b("forehead", (0, .128, .022), [.128, .11, .10], .02),
+            b("occiput", (0, .092, -.062), [.115, .11, .095], .022),
+            b("face", (0, .072, .045), [.092, .09, .074], .016),
+            b("base", (0, .050, -.035), [.066, .082, .07], .02),
+            b("rest", (0, .022, -.052), [.052, .044, .046], .018),
+            b("temple", (.094, .084, .006), [.060, .086, .104], .028, BONE, mode="sub", mirror="x"),
+            cut("eye", (.030, .092, .078), [.042, .038, .072], .005, mirror="x"),
+            cut("eye_outer", (.037, .087, .080), [.032, .034, .064], .006, mirror="x"),
+            sp("brow", [(.004, .114, .070, .008), (.032, .121, .069, .0095), (.058, .110, .048, .009)], .012, mirror="x"),
+            b("cheek", (.045, .064, .056), [.026, .022, .030], .008, mirror="x"),
+            sp("arch", [(.050, .066, .054, .0065), (.066, .067, .022, .0047), (.067, .072, -.012, .0045), (.060, .078, -.040, .0065)], .004, mirror="x"),
+            sp("mastoid", [(.048, .062, -.034, .010), (.046, .050, -.032, .005)], .009, mirror="x"),
+            b("maxilla", (0, .039, .055), [.066, .044, .052], .012),
+            cut("nose", (.0062, .060, .094), [.014, .032, .042], .004, mirror="x"),
+            cut("nose_tip", (0, .069, .092), [.010, .024, .036], .004),
+            cut("cheek_hollow", (.040, .030, .080), [.026, .030, .036], .012, mirror="x"),
+            cut("palate", (0, .014, .046), [.052, .034, .064], .006),
+            # the dental arch: a horseshoe of bone the teeth are set in
+            sp("alveolar", [(.0, .0205, .0835, .0058), (.018, .0205, .0800, .0058), (.029, .021, .0695, .0058), (.034, .022, .0540, .006), (.035, .027, .0360, .007)], .012, mirror="x")]
+    # x, z, yaw, width, depth, crown height (from the base top), kind
+    for i, (x, z, yaw, w, d, h, kind) in enumerate([(.0052, .0862, 5, .0098, .0062, .0190, "cut"), (.0140, .0838, 20, .0068, .0058, .0170, "cut"),
+                                                    (.0219, .0788, 38, .0074, .0070, .0200, "canine"), (.0286, .0717, 52, .0072, .0080, .0170, "cheek"),
+                                                    (.0330, .0636, 68, .0074, .0084, .0164, "cheek"), (.0355, .0533, 82, .0112, .0100, .0158, "molar"), (.0362, .0418, 88, .0108, .0100, .0150, "molar")]):
+        low = 0 if kind in ("cut", "canine", "molar") else .0015      # the premolars just clear the wood
+        g = .0165                                             # gum line
+        if kind == "canine":
+            bone.append(lathe(f"tooth{i}", [x, round(y+(g+.001)/2, 4), z], R4([[.0006, -(g+.001)/2], [.0029, -.0042], [.0038, .0022], [.0028, (g+.001)/2]]), TOOTH, mirror="x"))
+        else:
+            tooth = [box("crown", [0, round(y+low+(g-low)/2, 4), 0], [round(w*.9, 4), round(g-low+.002, 4), d], "#eee6cc", round=.85, mirror=None)]
+            tooth[0].pop("mirror")
+            if kind == "molar": tooth.append(box("fissure", [0, y, 0], [.0016, .006, d*1.2], SOCKET, mode="sub", blend=.001))
+            bone.append(grp(f"tooth{i}", [grp("t", tooth, at=[x, 0, z], rotate=[0, yaw, 0])], mirror="x"))
+        a = math.radians(yaw)                                  # the root shows as a low swelling above the gum
+        o = .0030; rx, rz = x+math.sin(a)*o, z+math.cos(a)*o
+        bone.append(rod(f"root{i}", (rx, y+g+.001, rz), (rx-math.sin(a)*.0022, y+g+(.015 if kind == "canine" else .010), rz-math.cos(a)*.0012), .0022 if w < .009 else .0028, BONE, round=1, blend=.0045, mirror="x"))
+    return "Mass: cranium, face and dental arch blended into one skull. Cut: sockets, nose, temple hollows behind the cheek arches, palate. Teeth of four kinds set in the arch with root swellings. Turned, fluted base.", [
         L("Bone", [grp("skull", bone, rotate=[0, 14, 0])], .7), L("Wood", wood, .7)]
 
 
@@ -269,46 +284,37 @@ def clip_wave(n, w, col, shapes, raise_=0.0, span=None, **k):
 
 
 def banner_heraldic():
-    RED, BLUE, GOLD, CREAM = VELVET, "#2f4a6e", "#c9a44a", "#d5c49c"
-    w = dict(x0=-.405, x1=.405, y0=.40, y1=2.06, A=.026, c=.135, t=.026)
-    def part(n, col, shapes, raise_, span=None): return clip_wave(n, w, col, shapes, raise_, span)
-    hem = [poly("body", [(-.37, .78), (.37, .78), (.37, 2.04), (-.37, 2.04)], CREAM),
-           poly("tail_l", [(-.37, .80), (-.27, .50), (-.13, .80)], CREAM), poly("tail_ml", [(-.17, .80), (-.07, .64), (.02, .80)], CREAM),
-           poly("tail_mr", [(-.01, .80), (.12, .57), (.20, .80)], CREAM), poly("tail_r", [(.17, .80), (.33, .44), (.37, .80)], CREAM)]
-    cloth = [part("sheet", CREAM, hem, 0)]
-    cloth[0]["children"].append(grp("holes", [poly("h1", [(-.27, .96), (-.22, .90), (-.19, 1.02), (-.24, 1.06)], CREAM), poly("h2", [(.22, .86), (.26, .82), (.28, .93)], CREAM)], mode="sub"))
-    # red swags at the top corners, a red hem line
-    cloth.append(part("swags", RED, [poly("swag_l", [(-.37, 1.55), (-.33, 1.72), (-.17, 2.04), (-.37, 2.04)], RED), poly("swag_r", [(.37, 1.55), (.37, 2.04), (.17, 2.04), (.33, 1.72)], RED),
-                                     poly("top_band", [(-.37, 1.97), (.37, 1.97), (.37, 2.04), (-.37, 2.04)], RED)], .006))
-    # quartered shield: brass field edge, four quarters, towers and suns
-    def shield(n, hw, top, mid, tip, col): return [poly(n, [(0, tip), (hw*.62, tip+.10), (hw, mid), (hw, top), (-hw, top), (-hw, mid), (-hw*.62, tip+.10)], col)]
-    cy, cx = 1.36, 0
-    cloth.append(part("shield_rim", GOLD, shield("rim", .265, 1.68, 1.28, .965, GOLD), .007, (-.265, .265)))
-    low = [(.008, 1.0), (.147, 1.10), (.237, 1.29), (.237, 1.346), (.008, 1.346)]
-    tl, tr = [(-.237, 1.362), (-.008, 1.362), (-.008, 1.652), (-.237, 1.652)], [(.008, 1.362), (.237, 1.362), (.237, 1.652), (.008, 1.652)]
-    cloth += [part("blue", BLUE, [poly("q1", tl, BLUE), poly("q4", low, BLUE)], .011, (-.237, .237)),
-              part("red", RED, [poly("q2", tr, RED), poly("q3", [(-x, y) for x, y in low[::-1]], RED)], .011, (-.237, .237))]
-    def tower(n, x, y):
-        p = lambda m, x0, x1, y0, y1: poly(n+m, [(x+x0, y+y0), (x+x1, y+y0), (x+x1, y+y1), (x+x0, y+y1)], GOLD)
-        return [p("shaft", -.046, .046, -.11, .06), p("head", -.07, .07, .045, .075), p("m1", -.07, -.038, .07, .11), p("m2", -.016, .016, .07, .11), p("m3", .038, .07, .07, .11)]
-    def sun(n, x, y):
-        rays = []
-        for i in range(6):
-            a = math.radians(i*60+30); u = (math.cos(a), math.sin(a)); v = (-u[1], u[0])
-            rays.append(poly(f"{n}ray{i}", [(x+u[0]*.045+v[0]*-.03, y+u[1]*.045+v[1]*-.03), (x+u[0]*.108, y+u[1]*.108), (x+u[0]*.045+v[0]*.03, y+u[1]*.045+v[1]*.03)], GOLD))
-        return [cyl(n+"disc", [x, y, 0], .058, 1, GOLD, axis="z"), *rays]
-    charges = tower("tower1", -.118, 1.515) + sun("sun1", .118, 1.515) + sun("sun2", -.11, 1.225) + tower("tower2", .11, 1.215)
-    doors = [box("door1", [-.118, 1.43, 0], [.032, .06, 1.1], GOLD, mode="sub"), box("door2", [.11, 1.13, 0], [.032, .06, 1.1], GOLD, mode="sub")]
-    cloth.append(part("charges", GOLD, charges + doors, .017, (-.23, .23)))
-    cloth.append(cyl("sleeve", [0, 2.05, -.012], .043, .76, RED, axis="x", round=.25))
+    RED, CREAM, GOLD = VELVET, "#d5c49c", "#c9a44a"
+    c, A, t, x0, y0, y1 = .8/12, .024, .026, -.40, .38, 2.06
+    def sheet(col, front=0.0):
+        """Six vertical folds: a bulging-forward arc and a bulging-back arc, each repeated three times."""
+        Rr = (c*c+A*A)/(2*A); out = []
+        for n, sg in (("out", 1), ("in", -1)):
+            x = x0+(5 if sg > 0 else 7)*c; zc = -sg*(Rr-A); ym = (y0+y1)/2
+            ro = Rr+t/2+(front if sg > 0 else 0); ri = Rr-t/2-(0 if sg > 0 else front)
+            out.append(grp(n, [cyl("o", [0, ym, zc], round(ro, 4), y1-y0, col), cyl("i", [0, ym, zc], round(ri, 4), y1-y0+.1, col, mode="sub"),
+                               box("half", [0, ym, sg*(.1-t/2-.012)], [2*c+.001, y1-y0+.1, .2], col, mode="intersect")], at=[round(x, 4), 0, 0], repeat=lin(nx=3, sx=round(4*c, 4))))
+        return out
+    hem = [box("body", [0, 1.40, 0], [.78, 1.28, 1], CREAM),
+           poly("tail_l", [(-.39, .80), (-.27, .44), (-.13, .80)], CREAM), poly("tail_m", [(-.13, .80), (0, .40), (.13, .80)], CREAM), poly("tail_r", [(.13, .80), (.27, .44), (.39, .80)], CREAM)]
+    cloth = [grp("sheet", [grp("waves", sheet(CREAM)), grp("outline", hem, mode="intersect")])]
+    def q(n, x, y, w, h): return box(n, [x, y, 0], [w, h, 1], RED)
+    charge = [q("plinth", 0, 1.115, .34, .07), q("shaft", 0, 1.29, .23, .30), q("corbel", 0, 1.455, .31, .06),
+              q("merlon_mid", 0, 1.525, .07, .09), grp("merlon_sides", [q("m", .12, 1.525, .07, .09)], mirror="x"),
+              box("door", [0, 1.17, 0], [.075, .11, 1.1], RED, mode="sub"), cyl("door_arch", [0, 1.225, 0], .0375, 1.1, RED, axis="z", mode="sub"),
+              box("window", [0, 1.36, 0], [.034, .085, 1.1], RED, mode="sub", round=0),
+              poly("swag_l", [(-.39, 1.62), (-.34, 1.76), (-.18, 2.04), (-.39, 2.04)], RED), poly("swag_r", [(.39, 1.62), (.39, 2.04), (.18, 2.04), (.34, 1.76)], RED),
+              q("top_band", 0, 2.005, .78, .07), q("hem_band", 0, .86, .78, .045)]
+    cloth.append(grp("charge", [grp("waves", sheet(RED, .007)), grp("outline", charge, mode="intersect")]))
+    cloth.append(cyl("sleeve", [0, 2.05, -.012], .043, .82, RED, axis="x", round=.25))
     wood = [rod("pole", (0, .02, -.075), (0, 2.42, -.075), .030, OAK, round=.3),
-            rod("bar", (-.50, 2.05, -.030), (.50, 2.05, -.030), .023, OAK_D),
-            grp("bar_ends", [cyl("collar", [.45, 2.05, -.03], .038, .03, OAK, axis="x", round=.3), lathe("knob", [.515, 2.05, -.03], [[.022, -.035], [.042, -.005], [.02, .022], [0, .045]], OAK, rotate=[0, 0, -90])], mirror="x"),
+            rod("bar", (-.53, 2.05, -.030), (.53, 2.05, -.030), .023, OAK_D),
+            grp("bar_ends", [cyl("collar", [.47, 2.05, -.03], .038, .03, OAK, axis="x", round=.3), lathe("knob", [.535, 2.05, -.03], [[.022, -.035], [.042, -.005], [.02, .022], [0, .045]], OAK, rotate=[0, 0, -90])], mirror="x"),
             lathe("finial", [0, 2.49, -.075], [[.03, -.09], [.05, -.06], [.028, -.035], [.048, -.005], [.02, .025], [.033, .05], [0, .11]], OAK_D),
             lathe("foot", [0, .06, -.075], [[0, -.06], [.028, -.01], [.042, .025], [.030, .06]], OAK_D)]
     iron = [cyl("band", [0, 2.05, -.075], .040, .075, IRON, round=.2), cyl("band2", [0, 2.34, -.075], .038, .03, IRON, round=.3), cyl("shoe", [0, .16, -.075], .037, .035, IRON, round=.3)]
-    cords = [rod("cord", (.012, 2.35, -.06), (.43, 2.06, -.03), .011, ROPE, round=1, mirror="x"), cyl("knot", [0, 2.35, -.075], .045, .035, ROPE, round=.8)]
-    return "Mass: a waving sheet (tangent arcs, vertical folds) with torn tails. Trim: invented quartered shield (towers and suns) as relief on the same waves. Pole, crossbar, cords.", [
+    cords = [rod("cord", (.012, 2.35, -.06), (.45, 2.06, -.03), .011, ROPE, round=1, mirror="x"), cyl("knot", [0, 2.35, -.075], .045, .035, ROPE, round=.8)]
+    return "Mass: one waving sheet (two arc groups repeated, six vertical folds) with three pointed tails. Trim: one large tower, swags and bands as flat relief on the same waves. Pole, crossbar, cords.", [
         L("Cloth", cloth + cords, .9), L("Wood", wood, .7), L("Metal", iron, .45, .8)]
 
 
