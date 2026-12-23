@@ -9,9 +9,10 @@ import html, json, os, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VOCAB = json.loads((ROOT / "vocab.json").read_text(encoding="utf-8"))
 WORD = re.compile(r"[a-z][a-z0-9_]*$")
-KEYS = {"schema", "is", "depicts", "aka", "style", "setting", "mount", "contents", "scale", "layers", "parts", "fused"}
+KEYS = {"schema", "is", "depicts", "aka", "style", "setting", "mount", "contents", "scale", "layers", "parts", "sockets", "fused"}
 LAYER_KEYS = {"material", "finish", "condition", "hollow", "mixed"}
 PART_KEYS = {"layers", "joint", "pivot", "axis"}
+SOCKET_KEYS = {"for", "at", "dir", "size"}
 
 
 def load(p):
@@ -23,7 +24,7 @@ def xyz(v):
 
 
 def check(tags, layers, legacy=False):
-    """Problems in a tags block for an asset with these layer names. legacy allows `mixed` and `fused`."""
+    """Problems in a tags block for an asset with these layer names. legacy allows `mixed`, `fused` and layers of liquid, gas or flame."""
     if not isinstance(tags, dict):
         return ["no tags block"]
     bad = []
@@ -67,6 +68,8 @@ def check(tags, layers, legacy=False):
         keys(f"layer {n}", l, LAYER_KEYS)
         if not isinstance(l.get("material"), str) or l["material"] not in VOCAB["materials"]:
             bad.append(f"layer {n}: material {l.get('material')!r} is not in vocab.json")
+        elif effect(l["material"]) and not legacy:
+            bad.append(f"layer {n}: {l['material']} is not modelled; leave it out and add a socket")
         for k in ("finish", "condition"):
             if k in l:
                 words(f"layer {n} {k}", l[k], VOCAB[k])
@@ -98,6 +101,24 @@ def check(tags, layers, legacy=False):
             bad.append(f"part {n}: joint is one of {', '.join(VOCAB['joint'])}")
         elif p["joint"] != "loose" and not (xyz(p.get("pivot")) and xyz(p.get("axis")) and any(p["axis"])):
             bad.append(f"part {n}: a {p['joint']} needs pivot and axis, each [x, y, z]")
+    sockets = tags.get("sockets", {})
+    if not isinstance(sockets, dict):
+        return bad + ["sockets: needs an object"]
+    for n, s in sockets.items():
+        if not isinstance(s, dict):
+            bad.append(f"socket {n}: needs an object")
+            continue
+        keys(f"socket {n}", s, SOCKET_KEYS)
+        if not WORD.match(n):
+            bad.append(f"socket {n}: name it in lower_snake_case")
+        if not isinstance(s.get("for"), str) or s["for"] not in VOCAB["materials"] or not effect(s["for"]):
+            bad.append(f"socket {n}: for is a liquid, gas or energy from vocab.json")
+        if not xyz(s.get("at")):
+            bad.append(f"socket {n}: at is a point [x, y, z]")
+        if "dir" in s and not (xyz(s["dir"]) and any(s["dir"])):
+            bad.append(f"socket {n}: dir is a direction [x, y, z]")
+        if isinstance(s.get("size"), bool) or not isinstance(s.get("size"), (int, float)) or s["size"] <= 0:
+            bad.append(f"socket {n}: size is a width above 0")
     return bad
 
 
@@ -116,9 +137,19 @@ def resolve(d, n, spec):
         return None, ["no tags block, see _brief/TAGS.md"]
     if meta["candidate"] == n:
         return old, check(old, layer_names(spec), legacy=True)
-    if "parts" in old:  # pivots belong to the shape they were measured on
-        return None, ["no tags block, and the pivots in meta.json belong to " + meta["candidate"]]
+    if "parts" in old or "sockets" in old:  # pivots and sockets belong to the shape they were measured on
+        return None, ["no tags block, and the pivots or sockets in meta.json belong to " + meta["candidate"]]
     return old, check(old, layer_names(spec))
+
+
+def effect(material):
+    """Whether the game draws this (liquid, gas, flame) instead of the asset having it as a layer."""
+    while material not in ("liquid", "gas", "energy"):
+        m = VOCAB["materials"][material]
+        if m.get("solid") or m["parent"] is None:
+            return False
+        material = m["parent"]
+    return True
 
 
 def behaviours(material):
@@ -148,13 +179,14 @@ def page():
         if t is None or check(t, m["layers"], legacy=True):
             continue
         rows = [row(k, ", ".join(map(str, v)) if isinstance(v, list) else str(v), "debt" if k == "fused" else "")
-                for k, v in t.items() if k not in ("schema", "layers", "parts")]
+                for k, v in t.items() if k not in ("schema", "layers", "parts", "sockets")]
         for n, l in t["layers"].items():
             extra = l.get("finish", []) + l.get("condition", []) + (["hollow"] if l.get("hollow") else [])
             rows.append(row(f"layer {n}", ", ".join([l["material"], *extra]) + "  \u2192 " + (" ".join(behaviours(l["material"])) or "-")))
             if "mixed" in l:
                 rows.append(row("mixed with", ", ".join(l["mixed"]), "debt"))
         rows += [row(f"part {n}", f"{q['joint']}: {', '.join(q['layers'])}") for n, q in t.get("parts", {}).items()]
+        rows += [row(f"socket {n}", f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
         a = index.get(p.parent.relative_to(ROOT).as_posix())
         if a:
             rows.append(row("weight", f"{a['mass_kg']:,.{0 if a['mass_kg'] >= 10 else 2}f} kg"))
@@ -222,6 +254,14 @@ def test():
     assert check(ok, ["Stone"]) and check(None, names)
     assert fails(layers={**ok["layers"], "Stone": {"material": "marbel"}})
     assert fails(parts={"leaf": {"layers": ["Wood_leaf"], "joint": "hinge"}}) and fails(parts={"leaf": {"layers": ["Nope"], "joint": "loose"}})
+    assert [m for m in ("fire", "water", "steam", "magic", "gas", "embers", "lamp", "oak", "ice") if m in mats and effect(m)] == ["fire", "water", "steam", "magic", "gas"]
+    wet = {**ok["layers"], "Stone": {"material": "water"}}
+    assert fails(layers=wet) and not check({**ok, "layers": wet}, names, legacy=True)
+    flame = {"for": "fire", "at": [0, 1, 0], "size": 0.1}
+    assert not fails(sockets={"flame": flame, "spout": {**flame, "for": "water", "dir": [0, 0, 1]}})
+    for wrong in ({"for": "oak"}, {"for": "embers"}, {"for": []}, {"at": [0, 1]}, {"dir": [0, 0, 0]}, {"size": 0}, {"color": "red"}):
+        assert fails(sockets={"flame": {**flame, **wrong}}), wrong
+    assert fails(sockets=[]) and fails(sockets={"flame": 1}) and fails(sockets={"Flame 1": flame})
     debt = {**ok, "fused": ["knob"]}
     assert check(debt, names) and not check(debt, names, legacy=True)
     for junk in ([], "x", {"layers": []}, {"layers": {"Stone": 3}, "parts": []}, {"mount": [], "layers": {"Stone": {"material": []}}, "parts": {"a": 1}}):

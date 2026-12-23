@@ -5,12 +5,13 @@ The library feeds a game where a player types a word, gets the closest asset, an
 **The rule: store only what you know and the shape cannot tell.** Size, weight, centre of mass and mirror symmetry are computed from the shape. Flammable, conducts, melts, density come from the material's entry in `vocab.json`. A chair being a seat, or a buttress being architecture, follows from the noun. Never tag any of these.
 
 ## 1. Layers (geometry: expensive to change later, so get it right first)
-1. **One material per layer.** Paper, rope, gilt and water are four layers, not one "Accent". Liquid is never in the same layer as its glass. Fire, embers and lamps have their own layers.
+1. **One material per layer.** Paper, rope and gilt are three layers, not one "Accent". Glowing coals (`embers`) and lit bulbs, tubes and panels (`lamp`) have their own layers.
    Exception: bits too small to act on their own (a wick, stitches, a painted mark) may stay with what they sit on.
 2. **A part that opens, turns or slides has its own layers**: door and hatch leaves, lids, drawers, wheels, buckets on a rope. Not handles, buttons or clock hands. So a chest is `Wood`, `Metal`, `Wood_lid`, `Metal_lid`. Its hinge straps move with it, so they are in `Metal_lid`.
 3. **Names:** `<Material>` or `<Material>_<part>`, each used once per asset. No `Accent`, `Trim` or `Ground` in new work: name the material. The kitbash names `Hull` and `Frame` stay, for one metal each.
 4. Blends and cuts act within one layer only. Whatever is one piece of material stays one layer, and a cut through two layers is repeated in both. A moving part still has to touch or overlap its neighbour by a few mm, or the build calls it floating.
 5. **Modelled solid but really hollow** (barrel, chest, house, bottle, engine casing, steel door, lamp post, metal trim that is really a slab through the body): do not carve the inside for this, put `"hollow": true` on the layer.
+6. **No liquids, flames or gases in the shape.** No water, potion, stew, fire, sparks, smoke, steam, plasma or magic glow: the game draws those, moving. Build the thing empty and unlit (the bowl, the wick, the chimney) and put a **socket** where the effect goes. Leave real room for it: a basin or a pot is hollowed out, a brazier has its coals. Solid stays solid: coals, ice, wax, crystal, a flame carved in stone.
 
 ## 2. The `tags` block
 In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
@@ -43,7 +44,8 @@ In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
 | `depicts` | if so | What a statue, skull, mask or model shows. A fox statue `is` a `statue` and `depicts` a `fox` |
 | `aka` | should | 2 to 6 other things a player might type to get this, in plain English |
 | `style`, `setting` | if clear | From `vocab.json`. Not the culture or category again: those are in `type.json` |
-| `contents` | if hidden | Material inside a closed thing that cannot be seen: `gunpowder` in a powder keg, `helium` in a balloon, `oil` in a lamp. Contents you can see are a layer. Unknown or empty: leave it out |
+| `contents` | if hidden | Material inside a closed thing that cannot be seen: `gunpowder` in a powder keg, `helium` in a balloon, `oil` in a lamp. A liquid you would see (an open pot, a glass bottle) is a socket instead, never both. Unknown or empty: leave it out |
+| `sockets` | if it has any | Where a flame, liquid or gas goes (see below) |
 | `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5` |
 | `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres |
 
@@ -56,6 +58,21 @@ Per layer:
 The layer name is for people, `material` is what counts: a `Tile` layer of wooden shingles has material `lumber`.
 
 Leave out every key that does not apply. No empty lists.
+
+**Sockets.** A named place on the asset where something else goes. For now only flames, liquids and gases; other kinds (wheels, wall ends, mounts) are still being designed, so do not invent them.
+
+    "sockets": {
+     "flame": {"for": "fire", "at": [0, 0.62, 0], "size": 0.05},
+     "stew":  {"for": "water", "at": [0, 0.40, 0], "size": 0.50},
+     "spout": {"for": "water", "at": [0, 0.90, 0.30], "dir": [0, 0, 1], "size": 0.06}
+    }
+
+- `for`: a liquid, gas or energy from `vocab.json` (`fire`, `water`, `potion`, `smoke`, `steam`, `plasma`, `magic`, ...).
+- `at`: a point in the asset's own metres. Flame: its foot, on the wick or the coals. Standing liquid: the middle of its surface when normally full. Gas or running liquid: the middle of the opening it comes out of.
+- `dir`: which way it goes, out of the asset. Leave it out for straight up, which also means a standing liquid.
+- `size`: how wide it is there, in metres: the flame's foot, the liquid's surface, the opening.
+
+One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`. A lamp with a glass chimney gets its socket on the wick, inside the glass. Only place one where the real thing would have it: a chimney smokes, a chair does not burn.
 
 ## 3. Checking
 `python tools/lib.py build` says what is missing or wrong in a candidate's tags, and `promote` refuses it until that is fixed. `promote` then copies the block into `meta.json` and leaves it out of `spec.json`, because Geode refuses unknown keys. For the same reason, build a tagged candidate through `lib.py`, not with `geode --build` directly. That includes `run()` in `tools/med_lib.py` and the old `tools/hand_*.py` scripts: they call Geode themselves and only take specs without tags.
@@ -83,6 +100,6 @@ Assets made before 23 Dec 2026 may break section 1. In `meta.json` only, two key
 - `"mixed": ["paper", "water"]` on a layer: other materials in it besides `material`.
 - `"fused": ["lid"]` on the asset: moving parts that share a layer with the rest.
 
-Both are refused in new work. When you redo such an asset, split it and write a fresh `tags` block.
+Some also have modelled flames, stew or water, in layers such as `Flame`. All three are refused in new work. When you redo such an asset, split it and write a fresh `tags` block.
 
-Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf), `fantasy/props/camp/campfire_cauldron` (nine materials), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).
+Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).

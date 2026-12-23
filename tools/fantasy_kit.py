@@ -52,7 +52,7 @@ def tiled_slope(n, W, D, H, c=SLATE, c2=SLATE_D, row=.27, tile=.3, t=.045, seed=
 
 
 def flame(n, at, h, **k):
-    """Flame of height h standing on `at` (its own layer "Flame"): three tongues melted together, a bright core in front."""
+    """Only for rebuilding older pieces: new work has no flames but a socket (_brief/TAGS.md). Flame of height h standing on `at`: three tongues melted together, a bright core in front."""
     def tongue(m, x, z, s, tilt, c): return lathe(m, [x, h*s/2, z], [[h*.05*s, -h*s*.5], [h*.17*s, -h*s*.28], [h*.12*s, h*s*.08], [h*.04*s, h*s*.34], [0, h*s*.5]], c, rotate=[0, 0, tilt])
     a, b, d = tongue("mid", 0, 0, 1, 4, FLAME), tongue("left", -h*.12, .02*h, .68, 14, FLAME), tongue("right", h*.13, -.02*h, .56, -16, FLAME)
     b["blend"] = d["blend"] = h*.05
@@ -60,7 +60,7 @@ def flame(n, at, h, **k):
 
 
 def candle(n, at, r, h, drip=True, c=WAX):
-    """Candle standing on `at`: a shaft with a sunk melted top, a wick and two wax runs. Put flame(...) at y + h + r*.5."""
+    """Candle standing on `at`: a shaft with a sunk melted top, a wick and two wax runs. Its flame socket goes at y + h + r*.5."""
     s = [cyl("shaft", [0, h/2, 0], r, h, c, round=.15), ball("pool", [0, h+r*.25, 0], [r*1.5, r*.9, r*1.5], c, mode="sub", blend=r*.1),
          cyl("wick", [0, h+r*.1, 0], r*.12, r*.9, IRON)]
     if drip: s += [cyl("run", [r*.72, h*.72, r*.5], r*.24, h*.5, c, round=1, blend=r*.2), cyl("run2", [-r*.5, h*.82, r*.72], r*.2, h*.3, c, round=1, blend=r*.2)]

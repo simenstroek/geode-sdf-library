@@ -17,6 +17,7 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Thin things (leaves, flags, cables) are fine as subjects, but build them chunky: nothing thinner than about 2% of the longest side.
 - No reskins: an asset is not a recoloured copy of another.
 - Native peoples (Native American, Maori, First Nations): generic forms only, no specific symbols or designs. Ancient cultures and major religions: symbols are fine.
+- No liquids, flames, smoke or other gases: the game draws them. Build the thing empty and unlit, and mark the place with a socket (`_brief/TAGS.md`).
 - No textures: one material per layer, and moving parts in layers of their own (`_brief/TAGS.md`).
 
 ## The loop for one type

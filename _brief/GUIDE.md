@@ -32,7 +32,8 @@ Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "siz
 
 ## Layers: one per material, moving parts apart
 Read `_brief/TAGS.md`: it has the layer rules and the `tags` block that every new spec needs.
-Textures are added per layer later. Names: Stone, Marble, Brick, Concrete, Plaster, Terracotta, Wood, Metal, Tile, Glass, Water, Cloth, Rope, Paper and so on: the material, never "Accent". A moving part: `Wood_lid`. Faces of two layers must never coincide (the render speckles): let trim stand 1 cm proud.
+Textures are added per layer later. Names: Stone, Marble, Brick, Concrete, Plaster, Terracotta, Wood, Metal, Tile, Glass, Cloth, Rope, Paper and so on: the material, never "Accent". A moving part: `Wood_lid`. Faces of two layers must never coincide (the render speckles): let trim stand 1 cm proud.
+No liquids, flames or gases: build it empty and unlit and give it a socket (`_brief/TAGS.md`).
 
 ## Rules from the human judge (rejections come from breaking these)
 - **Sharp.** `blend` 0 between distinct parts, and small `round`. Soft blends read as melted sausages.

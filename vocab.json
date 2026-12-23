@@ -1,5 +1,5 @@
 {
- "about": "Fixed words for asset tags (see _brief/TAGS.md). A material inherits every tag of its parents, and the nearest density (kg per cubic metre) and wall (metres, how thick a hollow layer's shell is). melts: in any fire. melts_hot: only in a forge or lava. Never rename or remove an id: add a new one, and put other words for it in aka.",
+ "about": "Fixed words for asset tags (see _brief/TAGS.md). A material inherits every tag of its parents, and the nearest density (kg per cubic metre) and wall (metres, how thick a hollow layer's shell is). melts: in any fire. melts_hot: only in a forge or lava. solid: an energy that may be a layer; other liquids, gases and energies are sockets. Never rename or remove an id: add a new one, and put other words for it in aka.",
  "behaviours": ["bouncy", "brittle", "conducts", "edible", "emits_light", "explosive", "extinguishes", "flammable", "gas", "hot", "ignites", "insulates", "liquid", "magnetic", "melts", "melts_hot", "needs_power", "slippery", "soft", "transparent"],
  "materials": {
   "stone": {"parent": null, "density": 2600, "wall": 0.2},
@@ -138,10 +138,10 @@
   "gunpowder": {"parent": "explosive", "density": 1000},
   "dynamite": {"parent": "explosive"},
   "fire": {"parent": "energy", "tags": ["hot", "ignites"]},
-  "lamp": {"parent": "energy", "tags": ["needs_power"], "density": 500},
+  "lamp": {"parent": "energy", "tags": ["needs_power"], "density": 500, "solid": true},
   "plasma": {"parent": "energy", "tags": ["hot", "ignites"]},
   "magic": {"parent": "energy"},
-  "embers": {"parent": "fire", "density": 400},
+  "embers": {"parent": "fire", "density": 400, "solid": true},
   "gemstone": {"parent": "crystal"},
   "magic_crystal": {"parent": "crystal", "tags": ["emits_light"]},
   "quartz": {"parent": "crystal"},

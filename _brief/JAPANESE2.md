@@ -24,7 +24,7 @@ Repo E:\SdfLibrary (work from there; `export GEODE_EXE=E:/_Noiser/target/release
 - Big, medium, small: one clear silhouette, then real joints and trim at edges, then a few small accents. Broad faces stay calm but never empty.
 - Rocks: a few big blocks cut by large tilted planes (`intersect`/`sub` boxes), never blobs, never piles of tiny cubes. A fitted-stone wall: one battered mass with cut joints, not separate stones.
 - Animals and figures: a few large smooth masses, blended only within the body (blend .03 to .1 of its size), then crisp cuts for eyes, mouth, folds, plates. Splines are fine for tails, necks, limbs and manes.
-- Everything stands on the ground on something believable. Chunky, never spindly. No water unless it is a flat surface inside a basin.
+- Everything stands on the ground on something believable. Chunky, never spindly. No water: leave the basin empty and give it a socket (`_brief/TAGS.md`).
 
 - `mode: "seam"` for flush joints (boards, ashlar, lids): see CONSTRUCTION.md. A few seams beat many thin `sub` boxes.
 

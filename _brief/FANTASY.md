@@ -2,7 +2,7 @@
 
 A library of weathered gothic high-fantasy pieces (towns, castles, taverns, graveyards, docks, dungeons) after four reference sheets. Each type's `type.json` names its `cells`; look at `_scratch/fantasy_refs/cells/<cell>.jpg` (for example `1.18.jpg`). Take its shape, proportions and construction. When several cells are merged, take the best of them.
 
-Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tools/fantasy_kit.py` (use its palette, stone_wall, tiled_slope, wheel, chain, candle, flame, studs: they are what ties the set together). Level to beat: `contact_sheets/medieval.png`, and for economy `contact_sheets/fantasy.png`.
+Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tools/fantasy_kit.py` (use its palette, stone_wall, tiled_slope, wheel, chain, candle, studs: they are what ties the set together). Level to beat: `contact_sheets/medieval.png`, and for economy `contact_sheets/fantasy.png`.
 
 ## Form rules
 1. **One strong silhouette first**, with the reference's real proportions, then real joints and trim at edges, then a few small accents. Broad faces calm, never empty.
@@ -15,7 +15,7 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 8. Trees, roots: tapered splines blended at the forks, thick at the base, ends bare and broken; never a bundle of equal tubes. Rocks: big blocks cut by tilted planes.
 9. Cloth: a sheet with real folds and thickness (a sagging arc from cut cylinders, or overlapping tapered folds), hem and ties. Leather pleats: repeated wedges.
 10. Everything stands on y = 0 (wall pieces: back flat on z = 0, hung at a sensible height above it is fine if y = 0 is the lowest point). All pieces of one asset touch: loose coins, dice, chips or oars rest into something. Chunky, never thinner than 2% of the longest side.
-11. Glass and liquid cannot be seen through here: show the liquid as the lower, stronger coloured part in a layer of its own ("Potion", "Water"), and the glass as a paler part above it, layer "Glass". Fire is a layer "Flame" of its own (kit `flame`), so it can be switched off. Glow parts: layer "Glow".
+11. **No liquids, flames or gases**: build it empty and unlit, with a socket where they go (`_brief/TAGS.md`, layer rule 6 and Sockets). Finished pieces with a "Flame", "Stew" or "Water" layer are older than this rule: do not copy that. Glass is one layer, "Glass". Solid parts that glow (coals, lamps): a layer of their own.
 12. Lettering is only simple even lines; runes come from sdfkit `rune`, never real symbols. No real religious figure or emblem beyond a plain cross.
 
 ## Modules (so pieces fit)
@@ -34,7 +34,7 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 On a fresh clone run `python tools/lib.py init fantasy/types.json` first: it makes the folders and `type.json` files of these. The reference pictures (`_scratch/fantasy_refs/`) are not in git: ask the user for them, or work from the `brief` in `type.json` and match the finished pieces in `contact_sheets/fantasy.png`.
 
 ## Working
-- One script per batch, `tools/designs/fa_NN.py`: one function per type, writing `{"about", "tags", "layers"}` to `candidates/cNN.json` (first free number). Layers and tags: `_brief/TAGS.md`, which wins. Layers one per material, moving parts apart (Stone, Wood, Metal, Tile, Plaster, Cloth, Leather, Glass, Flame ...); faces of two layers never coincide (1 cm proud).
+- One script per batch, `tools/designs/fa_NN.py`: one function per type, writing `{"about", "tags", "layers"}` to `candidates/cNN.json` (first free number). Layers and tags: `_brief/TAGS.md`, which wins. Layers one per material, moving parts apart (Stone, Wood, Metal, Tile, Plaster, Cloth, Leather, Glass ...); faces of two layers never coincide (1 cm proud).
 - `export GEODE_EXE=<your Geode>/target/release/geode.exe` (build it from the latest main); `python tools/lib.py build <dir> cNN` (at most 3 at a time; gates must pass). LOOK at `img/cNN_color.png` (iso, front, side, back). At most 3 looks a piece per round; join several pieces in one picture to look at once.
 - Not inside a `sub` group: `repeat`ed **shapes** (a known bug risk: put the repeat on a group, and look at the hole). No `"mirror": null`.
 - Never run geode.exe without arguments. Do not promote, commit, push, delete others' files, start agents, call advisor, or change shared tools. Own temp folder `_scratch/<batch>/`.
