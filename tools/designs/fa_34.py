@@ -77,8 +77,8 @@ def coin_purse():
     # uneven ribs: fade out into the belly behind the tie, and fan out to the lip in front of it
     for i, (a, z1, r) in enumerate(((2, -.085, .011), (33, -.04, .008), (64, -.07, .0095), (99, -.03, .007), (134, -.055, .009),
                                      (203, -.035, .0075), (236, -.075, .0105), (270, -.045, .008), (303, -.065, .01), (334, -.03, .007))):
-        z0 = .05; zm = (z0+z1)/2; d = surf(zm)+.0035-r-(surf(z0)+surf(z1))/2
-        body.append(spindle(f"rib{i}", at_(a, surf(z0)+d, z0), at_(a+9, surf(z1)+d, z1), r, CL, blend=.012))
+        z0 = .05; zm = (z0+z1)/2; d = surf(zm)+.0055-r-(surf(z0)+surf(z1))/2
+        body.append(spindle(f"rib{i}", at_(a, surf(z0)+d, z0), at_(a+9, surf(z1)+d-.006, z1), r, CL, blend=.012))
         e = int(round((a-6)/15.0)) % 24
         body.append(spindle(f"frill{i}", at_(a, .034, .036), [v*1.0 for v in lip(e)], r*.78, CL, blend=.007))
     body += [turned("mouth", [[0, .004], [.026, .022], [.029, .048], [.05, .083], [.066, .118]], D, at=[0, ax, 0], axis="z", mode="sub", blend=.004),
