@@ -137,10 +137,10 @@ def rail_pair():
     ties = grp("ties", [grp("tie", [box("plate", [0, .025, 0], [.90, .05, .14], FRAME, round=.2),
                                     box("end_bevel", [.45, .05, 0], [.04, .04, .2], FRAME, mode="sub", rotate=[0, 0, 45], mirror="x", blend=.002),
                                     cut("relief", [0, .05, 0], [.26, .024, .07], .003, DARK, round=.5)])], repeat=lin(nz=4, sz=.5))
-    rails = grp("rail", [box("foot", [X, .066, 0], [.17, .036, 1.02], HULL, round=.3),
-                         add("web", [X, .13, 0], [.042, .11, 1.02], .006),
-                         add("head", [X, .198, 0], [.11, .056, 1.02], .006, round=.35),
-                         flat_ends(1.0)], mirror="x", repeat=lin(nz=2, sz=1.0))
+    rails = grp("rail", [box("foot", [X, .066, 0], [.17, .036, 1.0], HULL, round=.3),
+                         add("web", [X, .13, 0], [.042, .11, 1.0], .006),
+                         add("head", [X, .198, 0], [.11, .056, 1.0], .006, round=.35),
+                         ], mirror="x", repeat=lin(nz=2, sz=1.0))
     def clips(n, dx):
         return grp(n, [box("clip", [X+dx, .083, 0], [.06, .03, .09], HULL_D, round=.35),
                        cyl("nut", [X+dx*1.08, .108, 0], .017, .026, STEEL, round=.3)], repeat=lin(nz=4, sz=.5))
@@ -149,7 +149,7 @@ def rail_pair():
                             box("plate_in", [X-.028, .128, .90], [.018, .074, .20], HULL_D, mirror="z", round=.3),
                             grp("bolts", [cyl("b", [X, .128, .90], .017, .10, STEEL, axis="x", round=.15, repeat=lin(nz=2, sz=.10))], mirror="z")], mirror="x")
     plates = grp("base_plates", [box("bp", [X, .052, 0], [.30, .014, .11], HULL_D, repeat=lin(nz=4, sz=.5), round=.3)], mirror="x")
-    trough = grp("trough", [box("tray", [0, .074, 0], [.17, .056, 1.0], FRAME), box("channel", [0, .10, 0], [.13, .07, 1.04], DARK, mode="sub")], repeat=lin(nz=2, sz=1.0))
+    trough = grp("trough", [box("tray", [0, .074, 0], [.17, .056, 1.0], FRAME), box("channel", [0, .10, 0], [.13, .07, 1.02], DARK, mode="sub")], repeat=lin(nz=2, sz=1.0))
     cables = grp("cables", [grp("runs", [cyl("cable", [.028, .082, 0], .018, 1.0, RUBBER, axis="z", mirror="x")], repeat=lin(nz=2, sz=1.0)),
                             box("strap", [0, .10, 0], [.18, .014, .045], STEEL, repeat=lin(nz=2, sz=1.0))])
     return ("Rail pair, 2.00 m along z, tiles end to end. Two rolled I rails (filleted section, flat mating ends) on .60 centres over four cross ties "
@@ -189,19 +189,19 @@ def truss_box():
 
 
 def edges(y, c=HULL):
-    return [box("chamfer_x", [.5, y, 0], [.0113, .0113, 1.2], c, mode="sub", rotate=[0, 0, 45], mirror="x"),
-            box("chamfer_z", [0, y, .5], [1.2, .0113, .0113], c, mode="sub", rotate=[45, 0, 0], mirror="z")]
+    return [box("chamfer_x", [.5, y, 0], [.0113, .0113, 1.02], c, mode="sub", rotate=[0, 0, 45], mirror="x"),
+            box("chamfer_z", [0, y, .5], [1.02, .0113, .0113], c, mode="sub", rotate=[45, 0, 0], mirror="z")]
 
 
 def notches():
-    return [cut("notch_x", [.5, 0, .25], [.05, .056, .16], .002, mirror="xz", round=.2),
-            cut("notch_z", [.25, 0, .5], [.16, .056, .05], .002, mirror="xz", round=.2)]
+    return [cut("notch_x", [.5, 0, .25], [.04, .056, .16], .002, mirror="xz", round=.2),
+            cut("notch_z", [.25, 0, .5], [.16, .056, .04], .002, mirror="xz", round=.2)]
 
 
 def floor_grate():
     slab = grp("casting", [box("body", [0, .04, 0], [1, .08, 1], HULL),
                            box("slots", [.245, .06, 0], [.40, .2, .058], HULL_D, mode="sub", blend=.004, mirror="x", repeat=lin(nz=8, sz=.102), round=.9),
-                           box("split", [0, .08, 0], [.012, .024, 1.2], DARK, mode="seam", blend=.006),
+                           box("split", [0, .08, 0], [.012, .024, 1.02], DARK, mode="seam", blend=.006),
                            cut("lift", [0, .08, .455], [.07, .06, .032], .003, DARK, mirror="z", round=.6),
                            cyl("lock_seat", [.45, .08, .45], .04, .032, HULL_D, mode="sub", blend=.002, mirror="xz"),
                            *notches(), *edges(.08)])
@@ -220,7 +220,7 @@ def floor_tread_plate():
     slab = grp("plate", [box("body", [0, .036, 0], [1, .072, 1], HULL),
                          grp("tread", [bars("a", 45, 11, .083), bars("b", -45, 10, .083),
                                        box("clear_hatch", [hx, .072, hz], [.45, .1, .45], HULL, mode="sub"),
-                                       box("clear_joint", [0, .072, 0], [1.2, .1, .06], HULL, mode="sub")], blend=.004),
+                                       box("clear_joint", [0, .072, 0], [1.02, .1, .06], HULL, mode="sub")], blend=.004),
                          grp("joint", [box("south", [0, .072, -.26], [1.01, .04, .52], DARK), box("round_hatch", [hx, .072, hz], [.40, .04, .40], DARK, round=.2)], mode="seam", blend=.008),
                          box("hatch", [hx, .072, hz], [.40, .04, .40], DARK, mode="seam", blend=.008, round=.2),
                          cyl("ring_seat", [hx, .072, hz+.07], .07, .036, HULL_D, mode="sub", blend=.002),

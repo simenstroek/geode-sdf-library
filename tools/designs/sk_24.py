@@ -102,22 +102,22 @@ def corner_armoured_three():
     plate = grp("plate", [span("main", (-Lg+.05, x1), (y0, y1), (z0, z1), HULL),
                           span("lap", (t-.008, x1), (y0, y1), (-.09, z1), HULL, blend=.012),
                           soft(cham("edge", "y", [x1, 0, z1], .065, HULL), .006),
-                          soft(cham("low", "z", [-Lg+.05, y0, z1], .15, HULL), .004), soft(cham("low2", "z", [x1, y0, z1], .11, HULL), .004),
+                          soft(cham("low", "z", [-Lg+.05, y0, z1], .15, HULL), .004),
                           soft(cham("top_l", "z", [-Lg+.05, y1, z1], .06, HULL), .004),
-                          box("pocket", [-.27, -.22, z1], [.20, .24, .036], HULL_D, mode="sub", round=.1, blend=.003),
-                          box("rib", [-.27, -.22, z1-.014], [.05, .17, .026], HULL_L, round=.15, rotate=[0, 0, -45], blend=.006),
-                          outline("panel", [box("a", [-.30, -.02, z1], [.5, .09, .1], DARK, round=.3),
-                                            box("b", [-.02, -.05, z1], [.16, .15, .1], DARK, round=.2, blend=.04),
-                                            box("c", [-.02, -.30, z1], [.085, .40, .1], DARK, blend=.04)])])
-    bolts = [bolt("b1", [-.38, -.02, z1], .02), bolt("b2", [-.18, -.40, z1], .02), bolt("b3", [-.05, -.41, z1], .02)]
+                          outline("panel", [box("a", [.035, -.35, z1], [.61, .50, .1], DARK, round=.2),
+                                            box("step", [.11, -.075, z1], [.38, .19, .1], DARK, mode="sub", blend=.03)]),
+                          box("pocket", [-.27, -.22, z1+.078], [.20, .24, .2], HULL_D, mode="sub", round=.4)])
+    floor = z1-.022
+    tie = grp("tiedown", [grp("ring", [cyl("o", [0, 0, 0], .068, .018, STEEL, axis="z", round=.4), cyl("i", [0, 0, 0], .044, .1, STEEL, axis="z", mode="sub")], at=[-.27, -.235, floor+.007]),
+                          cyl("pin", [-.27, -.172, floor+.012], .017, .11, FRAME, axis="x", round=.3)])
+    bolts = [bolt("b1", [-.38, -.02, z1], .02), bolt("b2", [-.13, -.40, z1], .02)]
     boss = on_point("boss", t+.04, .2, [S("polygon", "hex", [0, 0, .025], [.30, .08, .30], HULL_L, points=6, axis="z", round=.15),
                                         S("polygon", "dish", [0, 0, .08], [.21, .06, .21], HULL_D, points=6, axis="z", mode="sub", blend=.002),
                                         S("polygon", "cap", [0, 0, .045], [.13, .045, .13], HULL, points=6, axis="z", round=.1, blend=.002)])
-    hb = on_point("boss_bolts", t+.04, .2, [bolt("hb", [0, .118, .063], .012), bolt("hb2", [.102, -.059, .063], .012), bolt("hb3", [-.102, -.059, .063], .012)])
     off = [(Lg-t)/2, Lg, (Lg-t)/2]
     return ("Armoured cube corner: caps a box corner. A cast corner shell with three thick pressed plates lapped like a pinwheel, each over one edge onto "
-            "the next face, with a rounded ribbed pocket, a designed panel line and bolts, and a bolted hexagon boss on the point. Inner faces flat at 90 degrees, 0.52 legs.",
-            host([L("Hull", [three("armour", [plate]), corner_cut(t+.04, .2, HULL), boss], .5, .65), L("Frame", [core, corner_cut(t+.04, .2, FRAME)], .55, .7), L("Metal", [three("bolts", bolts), hb], .35, 1)], off, octant()))
+            "the next face, with a rounded pocket holding a tie-down ring on its pin, a stepped panel line and bolts, and a hexagon boss on the point. Inner faces flat at 90 degrees, 0.52 legs.",
+            host([L("Hull", [three("armour", [plate]), corner_cut(t+.04, .2, HULL), boss], .5, .65), L("Frame", [core, corner_cut(t+.04, .2, FRAME)], .55, .7), L("Metal", [three("bolts", bolts), three("ties", [tie])], .35, 1)], off, octant()))
 
 
 def faces_trim(t, w, b, c):
@@ -134,24 +134,30 @@ def stepped_joint(n, x, y_mid, step):
 
 
 def corner_channel_l():
-    Lg, w, t = .58, .15, .09
+    Lg, w, t, k, d = .58, .15, .09, .12, .03
     q = (t-w)/2
+    inner_long = Lg+.1-w+.025
+    mid = -Lg-.1+inner_long/2
+    # groove on the top, turn facet and side: a slab less the outline inset by the groove depth (leg shrinks by d(2-sqrt2))
+    wrap = grp("wrap", [span("slab", (-.8, .3), (-.8, .3), (q-.025, q+.025), HULL_D),
+                        grp("core", [span("box", (-1, t-d), (-1, t-d), (-.3, .3), HULL_D), cham("turn", "z", [t-d, t-d, 0], k-d*(2-2**.5), HULL_D)], mode="sub")], mode="sub")
     body = grp("angle", [span("top", (-Lg, t), (-w, t), (-w, t), HULL), span("side", (-w, t), (-Lg, t), (-w, t), HULL, blend=.004),
                          *faces_trim(t, w, .004, HULL),
-                         soft(cham("turn", "z", [t, t, 0], .14, HULL), .006),
-                         soft(cham("front_top", "x", [0, t, t], .03, HULL), .004), soft(cham("front_side", "y", [t, 0, t], .03, HULL), .004),
-                         soft(cham("front_in_t", "x", [0, -w, t], .025, HULL), .004), soft(cham("front_in_s", "y", [-w, 0, t], .025, HULL), .004),
-                         span("ch_t", (-2, q+.028), (q-.028, q+.028), (t-.045, t+.1), HULL_D, mode="sub", blend=.003),
-                         span("ch_s", (q-.028, q+.028), (-2, q+.028), (t-.045, t+.1), HULL_D, mode="sub", blend=.003),
-                         span("ch_top", (-2, q+.025), (t-.03, t+.1), (q-.025, q+.025), HULL_D, mode="sub", blend=.002),
-                         span("ch_right", (t-.03, t+.1), (-2, q+.025), (q-.025, q+.025), HULL_D, mode="sub", blend=.002),
-                         *stepped_joint("joint", -.19, q, .055)])
+                         cham("turn", "z", [t, t, 0], k, HULL),
+                         cham("front_top", "x", [0, t, t], .025, HULL), cham("front_side", "y", [t, 0, t], .025, HULL),
+                         grp("front_turn", [box("cut", [0, 0, 0], [k*2**.5+.03, .025*2**.5, .025*2**.5], HULL, rotate=[45, 0, 0])], at=[t-k/2, t-k/2, t], rotate=[0, 0, -45], mode="sub"),
+                         cham("front_in_t", "x", [mid, -w, t], .025, HULL, long=inner_long), cham("front_in_s", "y", [-w, mid, t], .025, HULL, long=inner_long),
+                         span("ch_t", (-.8, q+.028), (q-.028, q+.028), (t-.045, t+.1), HULL_D, mode="sub"),
+                         span("ch_s", (q-.028, q+.028), (-.8, q+.028), (t-.045, t+.1), HULL_D, mode="sub"),
+                         wrap,
+                         span("joint_t", (-.8, -.19), (-.3, .3), (-.3, .3), DARK, mode="seam", blend=.008),
+                         span("joint_s", (-.3, .3), (-.8, -.19), (-.3, .3), DARK, mode="seam", blend=.008)])
     b = [bolt("t1", [-Lg+.07, q+.068, t], .018), bolt("t2", [-Lg+.07, q-.068, t], .018), bolt("s1", [q+.068, -Lg+.07, t], .018), bolt("s2", [q-.068, -Lg+.07, t], .018),
-         bolt("c1", [-.12, q+.068, t], .018), bolt("c2", [q+.068, -.12, t], .018)]
+         bolt("c1", [-.13, q+.068, t], .018), bolt("c2", [q+.068, -.13, t], .018)]
     off = [(Lg-t)/2, Lg, (w-t)/2]
     return ("L channel corner: turns a trim 90 degrees on a box corner. One machined angle section wraps the two edges (inner faces flat at 90 degrees on "
-            "the box's front, top and side), with an open double-lip channel on the front, top and side, a clipped outer turn, stepped parting lines and "
-            "clean cut arm ends. Arms 0.58 from the corner, section 0.24 square.",
+            "the box's front, top and side). An open channel of one width and depth runs round the corner, mitred on the front face and following a 45 "
+            "degree facet over the top and side; the corner is one faceted cap jointed off from the arms. Arms 0.58 from the corner, section 0.24 square.",
             host([L("Hull", [body], .5, .65), L("Metal", [grp("bolts", b)], .35, 1)], off, octant()))
 
 
@@ -248,18 +254,17 @@ def back_face(c): return span("trim", (-.492, .492), (-.2, .2), (0, .32), c, mod
 
 
 def bumper_hazard():
-    rails = grp("frame", [plan("rail_top", .07, .14, .014, HULL), plan("rail_low", -.14, -.07, .014, HULL),
-                          grp("foot", [span("pad", (.34, .5), (-.14, .14), (-.05, .04), HULL, round=.2)], mirror="x", blend=.003),
-                          back_face(HULL)])
-    # the moulded rubber: one colour, slanted grooves 3 cm deep across the front
-    slant = lambda n, nx, x: grp(n, [box("groove", [0, 0, 0], [.042, .34, .09], RUBBER, rotate=[0, 0, -35])], at=[x, 0, D+.012], repeat=lin(nx=nx, sx=.094))
-    rubber = plan("rubber", -.085, .085, 0, RUBBER, soften=0, rnd=.12,
-                  extra=[grp("slants", [slant("mid", 4, 0), grp("sides", [slant("side", 1, .34)], mirror="x")], mode="sub", blend=.003), back_face(RUBBER)])
-    clamps = grp("clamps", [span("strap", (.205, .265), (-.152, .152), (D-.075, D+.016), HULL_L, round=.15)], mirror="x")
-    b = [bolt("t", [.235, .108, D+.016], .019, mirror="xy")]
-    return ("Hazard bumper: mounts flat on a wall or hull (back z=0), 1.00 wide. A U-shaped guard with softened 45 degree corners and returning ends on "
-            "foot pads; two steel rails hold a moulded rubber buffer with deep slanted grooves, tied by two bolted straps.",
-            [L("Hull", [rails, clamps], .5, .65), L("Rubber", [rubber], .9, 0), L("Metal", b, .35, 1)])
+    steel = grp("channel", [plan("u", -.135, .135, .045, HULL, rnd=.1),
+                            grp("foot", [span("pad", (.34, .48), (-.12, .12), (-.05, .04), HULL, round=.2)], mirror="x"),
+                            back_face(HULL)])
+    grooves = grp("slants", [box("groove", [0, 0, 0], [.042, .36, .08], RUBBER, rotate=[0, 0, -35], round=.4)], at=[0, 0, .272], repeat=lin(nx=6, sx=.11), mode="sub", blend=.01)
+    buffer = plan("buffer", -.095, .095, .008, RUBBER, soften=.02, rnd=.45, extra=[grooves])
+    caps = plan("caps", -.148, .148, .008, RUBBER, soften=.02, rnd=.3, extra=[span("only", (.37, .52), (-.2, .2), (.02, .3), RUBBER, mode="intersect", mirror="x", round=.2)], blend=.012)
+    rubber = grp("moulding", [buffer, caps, back_face(RUBBER)])
+    b = [bolt("a", [.11, .116, .225], .016, mirror="xy"), bolt("b", [.30, .116, .225], .016, mirror="xy")]
+    return ("Hazard bumper: mounts flat on a wall or hull (back z=0), 1.00 wide. A steel U channel with foot pads carries a full rounded rubber buffer "
+            "standing 4 cm proud, with slanted ribs moulded in it and end caps wrapping the corners as one piece; bolts along both channel flanges.",
+            [L("Hull", [steel], .5, .65), L("Rubber", [rubber], .9, 0), L("Metal", b, .35, 1)])
 
 
 def bumper_segmented():

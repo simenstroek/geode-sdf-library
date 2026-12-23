@@ -28,9 +28,9 @@ def cover(n, y, z, wd, ln):
     return grp(n, [box("main", [0, y, z], [wd, .2, ln], DARK, round=.3),
                    box("tab", [0, y, z-ln*.55], [wd*.5, .2, ln*.45], DARK, round=.3, blend=.035)], mode="seam", blend=.011)
 
-def mouth(n, at, w_, h, d, c, lip=.035):
+def mouth(n, at, w_, h, d, c, lip=.035, fair=.015):
     """Opening facing z with a rolled lip: (lip to add, hole to cut)."""
-    return (box(n+"_lip", at, [w_+2*lip, h+2*lip, d], c, round=.4, blend=.015),
+    return (box(n+"_lip", at, [w_+2*lip, h+2*lip, d], c, round=.4, blend=fair),
             box(n+"_hole", at, [w_, h, d*2.6], DARK, mode="sub", round=.4, blend=.018))
 
 def tip_pod(n, x, w_, h, z0, z1, c, nose, tail):
@@ -50,13 +50,13 @@ def wing_swept_canted():
                           cut("ramp", plane([0, .43, .02], [1, .43, .02], [0, .34, .32], [0, 1, 1]), FLAT, HULL) | {"blend": .035}], blend=.035)
     core = grp("Body", [body("core", HULL, 1.35, -1.12, .4, .36, .13), spine,
                         cover("nose_cover", .34, 1.0, .26, .26), step("nose_line", .17, .7, .58), step("aft_line", .17, -.5, -.66, -1)])
-    il, ih = mouth("intake", [.3, .31, .34], .12, .11, .36, HULL)
+    il, ih = mouth("intake", [.3, .28, .34], .12, .1, .36, HULL, .03, .05)
     nl, nh = mouth("nozzle", [.19, .16, -1.1], .19, .11, .14, HULL)
     openings = grp("Openings", [il, ih, nl, nh], mirror="x")
     vent = box("vent_bay", [0, .44, -.55], [.24, .08, .4], DARK, mode="sub", round=.3, blend=.014)
     metal = [cyl("jet", [.19, .16, -1.06], .045, .07, STEEL, axis="z", mirror="x", round=.3),
              box("vent_slats", [0, .41, -.55], [.26, .02, .035], STEEL, round=.4, repeat=lin(1, 1, 4, 0, 0, .095)),
-             box("intake_vane", [.3, .31, .4], [.15, .016, .07], STEEL, mirror="x", round=.4)]
+             box("intake_vane", [.3, .28, .4], [.15, .016, .07], STEEL, mirror="x", round=.4)]
     return ("Swept wing pair on a low fairing: the main lifting part of a fighter or shuttle. A moulded soft-faceted centre body "
             "with rolled-lip intakes and twin nozzles, a louvred vent and a nose cover; one wing per side faired into it, with slat, "
             "flap and aileron gaps and a stepped panel; canted tip fins with rudders on stout rails. Flat underside on y = 0 mounts "
@@ -127,12 +127,12 @@ def wing_straight_body():
                           cut("aft", plane([0, .65, -.62], [1, .65, -.62], [0, .5, -.87], [0, 1, -1]), FLAT, HULL) | {"blend": .04}], blend=.045)
     core = grp("Body", [body("core", HULL, 1.25, -1.0, .42, .53, .18, .2, .14), spine,
                         cover("nose_cover", .5, .78, .34, .3), step("nose_line", .24, .58, .44), step("aft_line", .24, -.42, -.6, -1)])
-    il, ih = mouth("intake", [.38, .36, .2], .15, .15, .46, HULL, .045)
+    il, ih = mouth("intake", [.38, .33, .2], .14, .13, .46, HULL, .04, .06)
     nl, nh = mouth("nozzle", [.2, .2, -.98], .2, .15, .16, HULL)
     openings = grp("Openings", [il, ih, nl, nh], mirror="x")
     recess = box("spine_recess", [0, .66, -.18], [.18, .07, .4], DARK, mode="sub", round=.35, blend=.016)
     metal = [cyl("jet", [.2, .2, -.93], .06, .09, STEEL, axis="z", mirror="x", round=.3),
-             box("intake_vanes", [.38, .33, .36], [.19, .018, .1], STEEL, mirror="x", round=.4, repeat=lin(1, 2, 1, 0, .06)),
+             box("intake_vanes", [.38, .3, .36], [.19, .018, .1], STEEL, mirror="x", round=.4, repeat=lin(1, 2, 1, 0, .06)),
              box("spine_latches", [0, .632, -.18], [.07, .03, .05], STEEL, round=.3, repeat=lin(1, 1, 2, 0, 0, .2))]
     light = [box("nav", [2.27, .09, .29], [.05, .05, .05], LIGHT, mirror="x", round=.4),
              box("beacon", [0, .65, -.55], [.08, .04, .1], LIGHT, round=.4)]
