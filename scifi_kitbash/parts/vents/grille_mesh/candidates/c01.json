@@ -1,0 +1,383 @@
+{
+ "about": "Slot grille: a 1.00 x 0.75 m clipped-corner frame holding a recessed sheet with six columns of twelve short slots over a dark cavity, column ribs and four bolts. Back flat on z = 0 on a hull or wall, facing +z.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.35,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.05
+         ],
+         "size": [
+          1.0,
+          0.75,
+          0.1
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.5,
+          0.375,
+          0.05
+         ],
+         "size": [
+          0.08485281374238571,
+          0.08485281374238571,
+          0.30000000000000004
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.5,
+          0,
+          0.1
+         ],
+         "size": [
+          0.02545584412271571,
+          1.5,
+          0.02545584412271571
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.375,
+          0.1
+         ],
+         "size": [
+          2.0,
+          0.02545584412271571,
+          0.02545584412271571
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "well",
+       "at": [
+        0,
+        0,
+        0.015
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.1
+         ],
+         "size": [
+          0.86,
+          0.62,
+          0.2
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.43,
+          0.31,
+          0.1
+         ],
+         "size": [
+          0.05656854249492381,
+          0.05656854249492381,
+          0.6000000000000001
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mesh",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sheet",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.06
+       ],
+       "size": [
+        0.87,
+        0.63,
+        0.034
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "slot",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         6,
+         12,
+         1
+        ],
+        "steps": [
+         0.137,
+         0.047,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "s",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          90
+         ],
+         "children": [
+          {
+           "name": "mid",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.05
+           ],
+           "size": [
+            0.03,
+            0.08,
+            0.30000000000000004
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "top",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.04,
+            0.05
+           ],
+           "size": [
+            0.03,
+            0.30000000000000004,
+            0.03
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          },
+          {
+           "name": "bottom",
+           "brush": "cylinder",
+           "at": [
+            0,
+            -0.04,
+            0.05
+           ],
+           "size": [
+            0.03,
+            0.30000000000000004,
+            0.03
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ribs",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.078
+     ],
+     "size": [
+      0.014,
+      0.6,
+      0.012
+     ],
+     "color": "#9aa0a6",
+     "round": 0.2,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.137,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.55,
+   "metallic": 0.35,
+   "shapes": [
+    {
+     "name": "corner",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.462,
+        0.337,
+        0.101
+       ],
+       "size": [
+        0.04,
+        0.022000000000000002,
+        0.04
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.462,
+        0.337,
+        0.114
+       ],
+       "size": [
+        0.022000000000000002,
+        0.024,
+        0.022000000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
