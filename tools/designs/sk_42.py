@@ -3,7 +3,7 @@ python tools/designs/sk_42.py [type ...]   writes the next free candidates/cNN.j
 import json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from sdfkit import box, cyl, grp, rad, L
+from sdfkit import S, box, cyl, grp, rad, L
 from scifi_kit import *
 from panel_lines import follow
 
@@ -126,24 +126,31 @@ def turret_twin():
     neck = grp("pedestal", turntable()+[box("neck", [0, .33, -.01], [.25, .27, .28], HULL, round=.1, blend=.03),
                                         box("rake", [0, .33, .24], [.5, .5, .16], HULL, mode="sub", rotate=[-20, 0, 0], blend=.012),
                                         cyl("bearing", [0, ty, 0], .12, .27, HULL, axis="x", round=.06, blend=.025),
-                                        box("door", [0, .31, .14], [.14, .12, .05], HULL_D, mode="sub", round=.2, blend=.005),
-                                        box("door_lid", [0, .31, .11], [.10, .085, .03], HULL_L, round=.2)])
+                                        box("door", [0, .31, .14], [.14, .12, .05], HULL_D, mode="sub", round=.2, blend=.005)])
     head = housing("head", .24, .48, .75, -.26, .19, .055, .11, .09, .08, .08, cross=(-.12, -.02), side=False)
-    pods = [housing(f"pod_{s}", .21, .39, .66, -.34, .27, .055, .10, .08, .075, .10, x=sg*px, top=False, cross=(-.20, -.09) if sg > 0 else (-.02, .08))
+    pods = [housing(f"pod_{s}", .21, .39, .66, -.34, .27, .055, .10, .08, .075, .10, x=sg*px, top=False, side=False, cross=(-.20, -.09) if sg > 0 else (-.02, .08))
             for s, sg in (("r", 1), ("l", -1))]
+    for pod, sg in zip(pods, (1, -1)):
+        # outer side face of the pod, edges as housing() leaves them; added after the lines so they stop at the plate
+        e, y0, y1, z0, z1, fb, ft, rt, rb, h = .055, .39, .66, -.34, .27, .075, .10, .08, .10, sg*.105
+        a, b = y0+e, y1-e
+        yz = [(a, z1), (y1-ft, z1), (b, z1-ft+e), (b, z0+rt-e), (y1-rt, z0), (y0+rb, z0), (a, z0+rb-e)]
+        pts = [(h, y, z) for y, z in yz]
+        pod["children"].append(follow("armour", pts, .028, inside=(0, (y0+y1)/2, (z0+z1)/2), corner=.022, cut=range(len(pts)), t=.04, c=HULL_L, blend=.004))
+    neck["children"] += [box("side_pocket", [.125, .30, -.035], [.034, .12, .17], HULL_D, mode="sub", mirror="x", round=.1, blend=.005),
+                         box("back_pocket", [0, .30, -.15], [.16, .12, .034], HULL_D, mode="sub", round=.1, blend=.005)]
     hubs = grp("pod_hubs", [cyl("flange", [.165, ty, 0], .095, .04, HULL_L, axis="x", round=.12),
                             cyl("collar", [.14, ty, 0], .075, .03, HULL_L, axis="x", round=.15, blend=.01)], mirror="x")
     frame = [barrel(f"barrel_{i}{j}", sg*px, y, .25, 1.12, .036, ports=(.09,), groove=False) for i, sg in enumerate((1, -1)) for j, y in enumerate((.575, .475))]
     frame.append(grp("clamps", [box("yoke", [px, ty, .52], [.075, .165, .055], FRAME, round=.25)], mirror="x"))
     metal = [cyl("trunnion", [0, ty, 0], .055, .40, STEEL, axis="x"),
-             grp("hub_nuts", [grp("ring", [cyl("nut", [0, 0, 0], .01, .018, STEEL, axis="x", round=.2)], at=[.188, ty, 0], repeat=rad(8, .072, "x"))], mirror="x"),
-             cyl("cap_pin", [0, .752, .02], .04, .025, STEEL, round=.2)]
+             grp("hub_nuts", [grp("ring", [cyl("nut", [0, 0, 0], .01, .018, STEEL, axis="x", round=.2)], at=[.188, ty, 0], repeat=rad(8, .072, "x"))], mirror="x")]
     return finish("Twin turret. A cast central pedestal carries the trunnion shaft and a faceted head; a gun pod with two stacked barrels hangs "
                   "outboard on each side on a bolted hub.", [neck, head, hubs]+pods, frame, metal)
 
 
 def turret_dual_dome():
-    ty, px = .50, .34
+    ty, px = .34, .34
     neck = grp("pedestal", turntable()+[cyl("neck", [0, .245, 0], .17, .09, HULL, round=.1, blend=.02),
                                         cyl("swivel", [0, .285, 0], .25, .03, HULL_D, round=.2, blend=.005)])
     prof = [[.245, -.24], [.27, -.13], [.27, .03], [.225, .15], [.13, .22], [0, .245]]
@@ -151,7 +158,7 @@ def turret_dual_dome():
     s, c = .5, math.cos(math.radians(30))
     P = (0, .60, .205)
     on = lambda d: [0, P[1]+s*d, P[2]+c*d]
-    front = box("panel", [0, P[1]-c*.02, P[2]+s*.02], [.27, .25, .16], DARK, round=.12)
+    front = box("panel", [0, P[1]-c*.02, P[2]+s*.02], [.25, .20, .16], DARK, round=.12)
     front["rotate"] = [-30, 0, 0]
     dome = grp("dome", [{"name": "shell", "brush": "lathe", "at": [0, .54, 0], "profile": prof, "color": HULL_L, "blend": 0},
                         box("flats", [.36, .55, 0], [.28, .8, .8], HULL_L, mode="sub", mirror="x", blend=.022),
@@ -159,12 +166,11 @@ def turret_dual_dome():
                         box("front", on(.15), [.8, .8, .3], HULL_L, mode="sub", rotate=[-30, 0, 0], blend=.02),
                         box("recess", on(0), [.17, .13, .07], HULL_D, mode="sub", rotate=[-30, 0, 0], round=.15, blend=.008),
                         grp("lines", [front], mode="seam", blend=.009, chamfer=True),
-                        grp("skirt", [box("low", [0, .24, 0], [1, .34, 1], DARK),
-                                      box("rear_step", [0, .41, -.3], [.20, .08, .4], DARK, blend=.025)], mode="seam", blend=.009, chamfer=True),
-                        grp("crown", [box("strip", [0, .80, -.13], [.19, .3, .20], DARK, round=.15)], mode="seam", blend=.009, chamfer=True)])
+                        grp("split_ring", [box("upper", [0, .985, 0], [1, 1, 1], DARK)], mode="seam", blend=.02),
+                        grp("hatch", [box("lid", [0, .72, -.22], [.19, .56, .36], DARK, round=.12)], mode="seam", blend=.016)])
     bezel = grp("sensor", [box("frame", [0, 0, -.022], [.15, .11, .03], HULL_D, round=.25),
                            box("window", [0, 0, -.008], [.11, .075, .02], DARK, mode="sub", blend=.004)], at=on(0), rotate=[-30, 0, 0])
-    pods = [housing(f"pod_{n}", .17, .405, .63, -.30, .20, .045, .085, .07, .06, .09, x=sg*px, c=HULL, top=False,
+    pods = [housing(f"pod_{n}", .17, .245, .47, -.30, .20, .045, .085, .07, .06, .09, x=sg*px, c=HULL, top=False,
                     cross=(-.17, -.08)) for n, sg in (("r", 1), ("l", -1))]
     hubs = grp("pod_hubs", [cyl("flange", [.235, ty, 0], .10, .045, HULL_D, axis="x", round=.12),
                             cyl("collar", [.215, ty, 0], .12, .016, HULL_D, axis="x", round=.2, blend=.006)], mirror="x")
@@ -184,34 +190,35 @@ def link(n, x, p, q, tx, w, c=HULL, **k):
 
 
 def turret_arm_gun():
-    ax, A, B, C, gx = .22, (.02, .20), (-.24, .40), (0, .64), -.10
-    lower = lambda n, **k: link(n, ax, A, B, .11, .15, round=.12, **k)
-    arm = grp("arm", [box("foot", [ax-.02, .235, .0], [.16, .07, .26], HULL, round=.12),
-                      cyl("knee_foot", [ax, .26, .0], .085, .11, HULL, axis="x", round=.1, blend=.02),
-                      lower("lower", blend=.025),
-                      cyl("elbow", [ax, B[1], B[0]], .10, .125, HULL, axis="x", round=.1, blend=.022),
-                      link("upper", ax, B, C, .10, .14, round=.12, blend=.025),
-                      cyl("shoulder", [ax, C[1], C[0]], .14, .12, HULL, axis="x", round=.08, blend=.022),
-                      cyl("boss", [ax+.065, C[1], C[0]], .095, .03, HULL_L, axis="x", round=.12, blend=.012),
-                      cyl("elbow_boss", [ax+.065, B[1], B[0]], .062, .03, HULL_L, axis="x", round=.15, blend=.01),
-                      link("flute_up", ax+.07, (-.17, .47), (-.075, .565), .06, .055, HULL_D, mode="sub", round=.3, blend=.006),
-                      link("flute_low", ax+.075, (-.16, .34), (-.07, .27), .06, .055, HULL_D, mode="sub", round=.3, blend=.006)], blend=.028)
-    mount = grp("turntable", turntable()+[arm])
+    ax, A, B, C, gx = .17, (.03, .29), (-.27, .45), (0, .64), -.12
+    def pocket(n, p, q, side):
+        at = lambda t: (p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t)
+        return link(n, ax+side*.078, at(.12), at(.88), .09, .085, HULL_D, mode="sub", round=.2, blend=.008)
+    arm = grp("arm", [link("lower", ax, A, B, .15, .17, round=.1),
+                      link("upper", ax, B, C, .15, .17, round=.1, blend=.025),
+                      pocket("low_out", A, B, 1), pocket("low_in", A, B, -1), pocket("up_out", B, C, 1), pocket("up_in", B, C, -1),
+                      cyl("knee_foot", [ax, A[1], A[0]], .095, .17, HULL, axis="x", round=.1, blend=.018),
+                      cyl("elbow", [ax, B[1], B[0]], .095, .175, HULL, axis="x", round=.1, blend=.018),
+                      cyl("shoulder", [ax, C[1], C[0]], .13, .17, HULL, axis="x", round=.08, blend=.018),
+                      cyl("boss", [ax+.09, C[1], C[0]], .092, .03, HULL_L, axis="x", round=.12, blend=.012),
+                      cyl("elbow_boss", [ax+.09, B[1], B[0]], .06, .03, HULL_L, axis="x", round=.15, blend=.01)], blend=.03)
+    seat = S("polygon", "shoulder_seat", [.03, .265, 0], [.42, .13, .42], HULL, points=8, round=.08, blend=.028)
+    mount = grp("turntable", turntable()+[seat, arm])
     gun = housing("receiver", .24, .50, .78, -.34, .28, .065, .12, .09, .09, .11, x=gx, cross=(-.19, -.08),
                   extra=[box("vent", [0, .78, .07], [.11, .06, .045], DARK, mode="sub", round=.2, blend=.005)])
-    drum = grp("shoulder_drum", [cyl("shaft_case", [.09, C[1], 0], .085, .18, HULL_L, axis="x", round=.05),
-                                 cyl("ring_in", [.045, C[1], 0], .112, .05, HULL_L, axis="x", round=.1, blend=.012),
-                                 cyl("ring_out", [.145, C[1], 0], .10, .03, HULL_L, axis="x", round=.12, blend=.008)])
+    drum = grp("shoulder_drum", [cyl("shaft_case", [.04, C[1], 0], .085, .14, HULL_L, axis="x", round=.05),
+                                 cyl("ring_in", [.015, C[1], 0], .112, .045, HULL_L, axis="x", round=.1, blend=.012),
+                                 cyl("ring_out", [.078, C[1], 0], .10, .028, HULL_L, axis="x", round=.12, blend=.008)])
     back = grp("back_pack", [box("case", [gx, .63, -.385], [.17, .17, .11], HULL_D, round=.1),
                              box("slot_a", [gx, .66, -.45], [.11, .022, .04], DARK, mode="sub", round=.2),
                              box("slot_b", [gx, .61, -.45], [.11, .022, .04], DARK, mode="sub", round=.2)])
     frame = [barrel("barrel_top", gx, .695, .26, 1.14, .042), barrel("barrel_low", gx, .575, .26, 1.14, .042),
              box("clamp", [gx, .635, .57], [.09, .20, .06], FRAME, round=.25)]
-    metal = [cyl("pin_c", [ax+.085, C[1], C[0]], .045, .03, STEEL, axis="x", round=.25),
-             cyl("pin_b", [ax+.085, B[1], B[0]], .032, .03, STEEL, axis="x", round=.25),
-             cyl("pin_b_in", [ax-.065, B[1], B[0]], .045, .02, STEEL, axis="x", round=.25),
-             grp("shoulder_nuts", [cyl("nut", [0, 0, 0], .011, .02, STEEL, axis="x", round=.2)], at=[ax+.082, C[1], C[0]], repeat=rad(6, .072, "x")),
-             nuts("foot_nuts", [[ax+.035, .275, .10], [ax+.035, .275, -.10]], "y")]
+    metal = [cyl("pin_c", [ax+.11, C[1], C[0]], .045, .03, STEEL, axis="x", round=.25),
+             cyl("pin_b", [ax+.11, B[1], B[0]], .032, .03, STEEL, axis="x", round=.25),
+             cyl("pin_b_in", [ax-.09, B[1], B[0]], .045, .02, STEEL, axis="x", round=.25),
+             grp("shoulder_nuts", [cyl("nut", [0, 0, 0], .011, .02, STEEL, axis="x", round=.2)], at=[ax+.107, C[1], C[0]], repeat=rad(6, .072, "x")),
+             nuts("seat_nuts", [[-.11, .335, .09], [-.11, .335, -.09]], "y")]
     return finish("Arm-mounted gun. A cranked cast arm rises from the turntable and holds a twin-barrelled gun pod out to one side on a heavy "
                   "shoulder drum.", [mount, drum, gun, back], frame, metal)
 
