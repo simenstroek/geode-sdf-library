@@ -1,0 +1,31 @@
+# Fantasy set: how to build a piece
+
+A library of weathered gothic high-fantasy pieces (towns, castles, taverns, graveyards, docks, dungeons) after four reference sheets. Each type's `type.json` names its `cells`; look at `_scratch/fantasy_refs/cells/<cell>.jpg` (for example `1.18.jpg`). Take its shape, proportions and construction. When several cells are merged, take the best of them.
+
+Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tools/fantasy_kit.py` (use its palette, stone_wall, tiled_slope, wheel, chain, candle, flame, studs: they are what ties the set together). Level to beat: `contact_sheets/medieval.png`, and for economy `contact_sheets/fantasy.png`.
+
+## Form rules
+1. **One strong silhouette first**, with the reference's real proportions, then real joints and trim at edges, then a few small accents. Broad faces calm, never empty.
+2. **Model like CSG:** a few masses, cuts, one repeat instead of N copies, one side and a mirror. Budget 30 to 90 primitives (`python tools/construct_check.py spec.json`), up to 130 for a building, wagon or big furniture; 15 to 50 for hand-sized props.
+3. **Blend where the real thing is one piece** (cast iron, clay, carved stone, leather, turned wood, bodies, roots, bone) with a real, visible blend or fillet; **crisp edges** where parts are sawn, bolted or laid. Not soap, not a pile of boxes.
+4. **Age by shape, not colour:** chipped corners, a slipped slate, uneven boards, worn step noses, a sagging ridge. A few deliberate ones. **No texturing, no moss, no noise, no decals** (a sign is blank; a map or relief is really raised or cut).
+5. **Joints follow the shape** they sit on: parallel to its edges or square to them; they run round corners and on all faces, the back and top too.
+6. Carving is a few clear raised or sunk forms (a scroll is a cut ring, a leaf is a blended lathe or almond), never thin squiggles.
+7. Figures and beasts: a few big smooth masses with real anatomy, blended only within the body, then crisp cuts for folds, eyes, mouth. Hoods hide faces. Robes: a lathe or tapered mass with long cut folds that differ in depth.
+8. Trees, roots: tapered splines blended at the forks, thick at the base, ends bare and broken; never a bundle of equal tubes. Rocks: big blocks cut by tilted planes.
+9. Cloth: a sheet with real folds and thickness (a sagging arc from cut cylinders, or overlapping tapered folds), hem and ties. Leather pleats: repeated wedges.
+10. Everything stands on y = 0 (wall pieces: back flat on z = 0, hung at a sensible height above it is fine if y = 0 is the lowest point). All pieces of one asset touch: loose coins, dice, chips or oars rest into something. Chunky, never thinner than 2% of the longest side.
+11. Glass and liquid cannot be seen through here: show the liquid as the lower, stronger coloured part and the glass as a paler part above it, layer "Glass". Fire is a layer "Flame" of its own (kit `flame`), so it can be switched off. Glow parts: layer "Glow".
+12. Lettering is only simple even lines; runes come from sdfkit `rune`, never real symbols. No real religious figure or emblem beyond a plain cross.
+
+## Modules (so pieces fit)
+- Wall 3.0 wide, 3.0 high, .5 thick, centred on z = 0, ends flush. Battlement pieces: 3.0 wide, .5 thick wall part. Floors 2.0 x 2.0 x .15 (top at y = .15). Fences 3.0 post centre to post centre. Docks 2.0 long, deck top at y = 1.0.
+- Roof sections: 3.0 along x (the ridge), eave at z = +-1.6, rise 1.9 (`tiled_slope(n, 3, 1.6, 1.9)`), eave line at y = 0.
+- Doors clear 1.1 x 2.1 (single), 1.8 x 2.4 (double); steps rise .15 to .18; tables .75 high, seats .45, desks .78; a person is 1.8 m.
+
+## Working
+- One script per batch, `tools/designs/fa_NN.py`: one function per type, writing `{"about", "layers"}` to `candidates/cNN.json` (first free number). Layers one per material (Stone, Wood, Metal, Tile, Plaster, Cloth, Leather, Glass, Flame ...); faces of two layers never coincide (1 cm proud).
+- `export GEODE_EXE=E:/_Noiser/target/release/geode.exe`; `python tools/lib.py build <dir> cNN` (at most 3 at a time; gates must pass). LOOK at `img/cNN_color.png` (iso, front, side, back). At most 3 looks a piece per round; join several pieces in one picture to look at once.
+- Not inside a `sub` group: `repeat`ed **shapes** (a known bug risk: put the repeat on a group, and look at the hole). No `"mirror": null`.
+- Never run geode.exe without arguments. Do not promote, commit, push, delete others' files, start agents, call advisor, or change shared tools. Own temp folder `_scratch/<batch>/`.
+- Report in at most 10 lines: type, candidate, primitive count, what you are unsure of.
