@@ -1,0 +1,399 @@
+{
+ "about": "Mass: wide tapered staved drum. Cut: hollow, stave seams, worn rim, hand holes. Two tall handle staves mirrored, two riveted hoops.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "vessel",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "wall",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.21,
+        0
+       ],
+       "profile": [
+        [
+         0.42,
+         -0.21
+        ],
+        [
+         0.48,
+         0.21
+        ]
+       ],
+       "color": "#86603f",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.27,
+        0
+       ],
+       "profile": [
+        [
+         0.375,
+         -0.21
+        ],
+        [
+         0.441,
+         0.21
+        ]
+       ],
+       "color": "#6b4a30",
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "staves",
+       "at": [
+        0,
+        0.21,
+        0
+       ],
+       "blend": 0.0108,
+       "repeat": {
+        "radial": 26,
+        "radius": 0.44999999999999996,
+        "axis": "y"
+       },
+       "mode": "seam",
+       "children": [
+        {
+         "name": "j",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.012,
+          0.62,
+          0.12
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "worn",
+       "brush": "cube",
+       "at": [
+        0.144,
+        0.42,
+        0.4464
+       ],
+       "size": [
+        0.07,
+        0.035,
+        0.1
+       ],
+       "color": "#94714c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        18,
+        8
+       ]
+      },
+      {
+       "name": "worn2",
+       "brush": "cube",
+       "at": [
+        -0.384,
+        0.42,
+        -0.264
+       ],
+       "size": [
+        0.09,
+        0.03,
+        0.1
+       ],
+       "color": "#94714c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        -55,
+        -10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "handles",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "stave",
+       "brush": "cube",
+       "at": [
+        0.45199999999999996,
+        0.44,
+        0
+       ],
+       "size": [
+        0.056,
+        0.26,
+        0.14
+       ],
+       "color": "#86603f",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        0.45199999999999996,
+        0.5,
+        0
+       ],
+       "size": [
+        0.066,
+        0.2,
+        0.066
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.45,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "hoop0",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.085,
+        0
+       ],
+       "profile": [
+        [
+         0.43684285714285714,
+         -0.0231
+        ],
+        [
+         0.44344285714285714,
+         0.0231
+        ]
+       ],
+       "color": "#3c3e41",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.085,
+        0
+       ],
+       "size": [
+        0.8102857142857142,
+        0.0662,
+        0.8102857142857142
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "rivets0_turn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      14,
+      0
+     ],
+     "children": [
+      {
+       "name": "rivets0",
+       "at": [
+        0,
+        0.085,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0.4401428571428571,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "rivet",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.015708,
+          0.015708,
+          0.015708
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hoop1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.31,
+        0
+       ],
+       "profile": [
+        [
+         0.4689857142857143,
+         -0.0231
+        ],
+        [
+         0.4755857142857143,
+         0.0231
+        ]
+       ],
+       "color": "#3c3e41",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.31,
+        0
+       ],
+       "size": [
+        0.8745714285714284,
+        0.0662,
+        0.8745714285714284
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "rivets1_turn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      23,
+      0
+     ],
+     "children": [
+      {
+       "name": "rivets1",
+       "at": [
+        0,
+        0.31,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0.47228571428571425,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "rivet",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.015708,
+          0.015708,
+          0.015708
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

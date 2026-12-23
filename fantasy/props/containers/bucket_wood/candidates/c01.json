@@ -1,0 +1,557 @@
+{
+ "about": "Mass: tapered staved drum. Cut: hollow, stave seams, worn rim notches, ear holes. Mirrored ears and pins. Added: bent iron bail with turned grip, two riveted hoops.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "vessel",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "wall",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.18,
+        0
+       ],
+       "profile": [
+        [
+         0.165,
+         -0.18
+        ],
+        [
+         0.215,
+         0.18
+        ]
+       ],
+       "color": "#86603f",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.24,
+        0
+       ],
+       "profile": [
+        [
+         0.137,
+         -0.18
+        ],
+        [
+         0.193,
+         0.18
+        ]
+       ],
+       "color": "#6b4a30",
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "staves",
+       "at": [
+        0,
+        0.18,
+        0
+       ],
+       "blend": 0.007200000000000001,
+       "repeat": {
+        "radial": 16,
+        "radius": 0.19,
+        "axis": "y"
+       },
+       "mode": "seam",
+       "children": [
+        {
+         "name": "j",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.008,
+          0.56,
+          0.12
+         ],
+         "color": "#4c3423",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "worn",
+       "brush": "cube",
+       "at": [
+        0.0645,
+        0.36,
+        0.19995000000000002
+       ],
+       "size": [
+        0.07,
+        0.035,
+        0.1
+       ],
+       "color": "#94714c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        18,
+        8
+       ]
+      },
+      {
+       "name": "worn2",
+       "brush": "cube",
+       "at": [
+        -0.17200000000000001,
+        0.36,
+        -0.11825000000000001
+       ],
+       "size": [
+        0.09,
+        0.03,
+        0.1
+       ],
+       "color": "#94714c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        -55,
+        -10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ears",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "ear",
+       "brush": "cube",
+       "at": [
+        0.20099999999999998,
+        0.385,
+        0
+       ],
+       "size": [
+        0.032,
+        0.13,
+        0.085
+       ],
+       "color": "#86603f",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "eye",
+       "brush": "cylinder",
+       "at": [
+        0.20099999999999998,
+        0.415,
+        0
+       ],
+       "size": [
+        0.032,
+        0.1,
+        0.032
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "grip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "turned",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.642,
+        0
+       ],
+       "profile": [
+        [
+         0.022,
+         -0.07
+        ],
+        [
+         0.031,
+         -0.04
+        ],
+        [
+         0.027,
+         0
+        ],
+        [
+         0.031,
+         0.04
+        ],
+        [
+         0.022,
+         0.07
+        ]
+       ],
+       "color": "#86603f",
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.45,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "hoop0",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.075,
+        0
+       ],
+       "profile": [
+        [
+         0.18066666666666667,
+         -0.019799999999999998
+        ],
+        [
+         0.18616666666666667,
+         0.019799999999999998
+        ]
+       ],
+       "color": "#3c3e41",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.075,
+        0
+       ],
+       "size": [
+        0.3172333333333333,
+        0.0596,
+        0.3172333333333333
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "rivets0_turn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      14,
+      0
+     ],
+     "children": [
+      {
+       "name": "rivets0",
+       "at": [
+        0,
+        0.075,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0.18341666666666667,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "rivet",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.013464,
+          0.013464,
+          0.013464
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hoop1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.27,
+        0
+       ],
+       "profile": [
+        [
+         0.20775000000000002,
+         -0.019799999999999998
+        ],
+        [
+         0.21325,
+         0.019799999999999998
+        ]
+       ],
+       "color": "#3c3e41",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.27,
+        0
+       ],
+       "size": [
+        0.3714,
+        0.0596,
+        0.3714
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "rivets1_turn",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      23,
+      0
+     ],
+     "children": [
+      {
+       "name": "rivets1",
+       "at": [
+        0,
+        0.27,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0.21050000000000002,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "rivet",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.013464,
+          0.013464,
+          0.013464
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.415,
+        0
+       ],
+       "size": [
+        0.47200000000000003,
+        0.018,
+        0.47200000000000003
+       ],
+       "color": "#5b5e62",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.415,
+        0
+       ],
+       "size": [
+        0.436,
+        0.1,
+        0.436
+       ],
+       "color": "#5b5e62",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "upper",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5485,
+        0
+       ],
+       "size": [
+        0.554,
+        0.267,
+        0.1
+       ],
+       "color": "#5b5e62",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "hooks",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "pin",
+       "brush": "cylinder",
+       "at": [
+        0.21200000000000002,
+        0.415,
+        0
+       ],
+       "size": [
+        0.022,
+        0.06,
+        0.022
+       ],
+       "color": "#5b5e62",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0.24100000000000002,
+        0.415,
+        0
+       ],
+       "size": [
+        0.028,
+        0.028,
+        0.028
+       ],
+       "color": "#5b5e62",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
