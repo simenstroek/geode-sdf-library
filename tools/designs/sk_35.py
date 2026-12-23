@@ -277,7 +277,7 @@ def shear_jaws():
     upper = grp("upper_jaw", [prism("shank", up_shank, W, HULL_L), prism("hook", up_hook, W, HULL_L, blend=.008), prism("tip", up_tip, W, HULL_L, blend=.006),
                               chamfer("back_b", (.98, .26), (1.18, .20)), chamfer("back_c", (1.18, .20), (1.36, .02)),
                               taper_cuts(),
-                              pocket("side_pocket", ([(.78, .125), (1.06, .12), (1.17, .165), (.78, .215)], 0))])
+                              pocket("side_pocket", ([(.78, .125), (1.01, .13), (1.01, .215), (.78, .207)], 0), ([(.99, .13), (1.23, .04), (1.165, .165), (.99, .217)], 0))])
     lp = [(.57, -.24), (1.30, -.31), (1.34, -.25), (.95, -.158), (.57, -.07)]
     lower = grp("lower_jaw", [prism("jaw", lp, W, HULL_L), chamfer("belly", (.57, -.24), (1.30, -.31)), taper_cuts(),
                               pocket("side_pocket", ([(.76, -.228), (1.25, -.275), (.95, -.192), (.76, -.15)], 0))])
