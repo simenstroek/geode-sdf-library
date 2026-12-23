@@ -35,7 +35,7 @@ def chips(n, pts, t, c=STONE_D):
     return [box(f"{n}{i}", [x, y, s*(t/2+.035)], [.09, .09, .09], c, rotate=[35, 30, 45], mode="sub") for i, (x, y, s) in enumerate(pts)]
 
 
-def block_arch(W, spring, t, ringw, n=11, seed=1, jambs=True, key=.11, ncourse=6):
+def block_arch(W, spring, t, ringw, n=11, seed=1, jambs=True, key=.11, ncourse=6, wedge=False):
     """The set's round arch of rough blocks: opening half width W, centre at y = spring, wall depth t.
     A recessed joint core, wedge stones of differing length with a bigger keystone, and toothed jambs."""
     r = random.Random(seed); step = 180/n; R = W+ringw
@@ -50,6 +50,11 @@ def block_arch(W, spring, t, ringw, n=11, seed=1, jambs=True, key=.11, ncourse=6
         elif i == n//2-1: a1 -= 1.6
         elif i == n//2+1: a0 += 1.6
         Ri = R+key if k else R+r.uniform(-.035, .035)
+        if wedge:   # one shape a stone: a triangle with its point at the centre, the bore cuts the point off
+            m, h = math.radians((a0+a1)/2), math.radians((a1-a0)/2-.22)
+            stones.append(S("prism", "key" if k else f"v{i}", [Ri/2*math.cos(m), spring+Ri/2*math.sin(m), 0], [2*Ri*math.tan(h), Ri, t+(.09 if k else r.choice([0, 0, .025, .05]))],
+                            STONE_L if k else rock(r), rotate=[0, 0, rot((a0+a1)/2+90)], round=.04))
+            continue
         stones.append(sector(f"key" if k else f"v{i}", 0, spring, Ri, a0+.22, a1-.22, t+(.09 if k else r.choice([0, 0, .025, .05])), STONE_L if k else rock(r)))
     ringg = grp("voussoirs", stones+[cyl("soffit", [0, spring, 0], W, t+.3, STONE_D, axis="z", mode="sub")])
     out = [core, ringg]
@@ -132,37 +137,45 @@ def arch_pointed():
 
 
 # ---- doors ----
-def leaf(n, x0, x1, W, spring, board, zt=.09, y0=.03):
-    """Plank leaf between x0 and x1 inside a round head (radius W at spring): board seams cut in both faces."""
-    g = .008
-    shape = grp("outline", [box("body", [(x0+x1)/2, (y0+spring)/2, 0], [x1-x0, spring-y0, zt], OAK),
-                            grp("head", [cyl("d", [0, spring, 0], W-g, zt, OAK, axis="z"),
-                                         box("cut", [(x0+x1)/2, spring+W/2, 0], [x1-x0, W+.01, 1], OAK, mode="intersect")])])
-    m = round((x1-x0)/board); s = (x1-x0)/m
-    seams = grp("seams", [box("s", [0, (spring+W)/2, zt/2], [.016, spring+W+.2, .032], OAK_D, mirror="z")],
-                at=[(x0+x1)/2, 0, 0], repeat=lin(m-1, 1, 1, s, 0, 0), mode="sub")
-    return grp(n, [shape, seams]), m, s
+BOARDS = (PLANK, OAK_L, "#7c5a3a")
 
 
-def strap(n, x, y, length, d, z):
-    """Forged strap hinge from the hanging edge at x, running d (+1/-1) for `length`, its end a fleur with a spear point."""
-    tip = x+d*length
-    k = [box("bar", [x+d*(length-.06)/2, 0, 0], [length-.06, .075, .022], IRON, round=.1),
-         almond("spear", [tip, 0, 0], .042, .11, .022, IRON, rotate=[0, 0, 90]),
-         almond("leaf_up", [tip-d*.1, .06, 0], .025, .08, .02, IRON, rotate=[0, 0, -45*d]),
-         almond("leaf_dn", [tip-d*.1, -.06, 0], .025, .08, .02, IRON, rotate=[0, 0, 45*d]),
-         box("collar", [tip-d*.13, 0, .004], [.035, .11, .026], IRON_L, round=.2),
-         cyl("knuckle", [x, 0, .005], .032, .17, IRON, round=.2),
-         grp("nails", [ball("nail", [0, 0, .012], [.038, .038, .028], IRON_L)], at=[x+d*(length-.2)/2, 0, 0], repeat=lin(4, 1, 1, (length-.24)/3, 0, 0))]
-    return grp(n, k, at=[0, y, z])
+def rebate(W, spring):
+    """Inner stone order the leaf closes against: a shadowed step round the opening."""
+    return [grp("rebate", [cyl("o", [0, spring, 0], W+.02, .13, STONE_D, axis="z"), cyl("i", [0, spring, 0], W-.055, 1, STONE_D, axis="z", mode="sub"),
+                           box("upper", [0, spring+W/2, 0], [2*W+.2, W, 1], STONE_D, mode="intersect")], at=[0, 0, .065]),
+            box("rebate_jamb", [W-.0175, spring/2, .065], [.075, spring, .13], STONE_D, mirror="x")]
+
+
+def leaf(n, x0, x1, W, spring, board, zf, seed=1, y0=.02):
+    """Planks between x0 and x1, front at zf, each a little proud or shy, V grooves .02 deep, clipped to the round head."""
+    r = random.Random(seed); m = round((x1-x0)/board); p = (x1-x0)/m; top = spring+W
+    boards = [box(f"plank{i}", [x0+p*(i+.5), (y0+top)/2, zf-.045+r.uniform(-.006, .006)], [p+.001, top-y0, .09], BOARDS[(i+seed) % 3], round=0) for i in range(m)]
+    v = lambda nm, z: grp(nm, [box("v", [0, 0, 0], [.028, top+.2, .028], OAK_D, rotate=[0, 45, 0])], at=[(x0+x1)/2, top/2, z], repeat=lin(m-1, 1, 1, p, 0, 0), mode="sub")
+    head = grp("outline", [box("body", [(x0+x1)/2, (y0+spring)/2, 0], [x1-x0, spring-y0, 1], OAK),
+                           grp("head", [cyl("d", [0, spring, 0], W-.008, 1, OAK, axis="z"),
+                                        box("cut", [(x0+x1)/2, spring+W/2, 0], [x1-x0, W+.01, 2], OAK, mode="intersect")])], mode="intersect")
+    return grp(n, boards+[v("grooves_front", zf), v("grooves_back", zf-.09), head])
+
+
+def strap(n, x, ys, length, d, z):
+    """Strap hinges from the hanging edge at x running d (+1/-1): a tapering bar ending in two split curls and a point; len(ys) evenly spaced."""
+    tip = d*(length-.17)
+    curl = grp("curls", [cyl("o", [tip, .058, 0], .072, .02, IRON, axis="z"), cyl("i", [tip, .058, 0], .043, .1, IRON, axis="z", mode="sub"),
+                         box("open", [tip-d*.055, .003, 0], [.11, .11, .1], IRON, mode="sub")], mirror="y")
+    k = [box("bar", [tip/2, 0, 0], [.09, abs(tip), .022], IRON, rotate=[0, 0, -90*d], cone=.3),
+         curl,
+         almond("point", [d*(length-.08), 0, 0], .032, .09, .022, IRON, rotate=[0, 0, 90]),
+         cyl("knuckle", [0, 0, .004], .034, .17, IRON, round=.2),
+         grp("nails", [ball("nail", [0, 0, 0], [.036, .036, .03], IRON_L)], at=[tip*.47, 0, .012], repeat=lin(4, 1, 1, abs(tip)*.24, 0, 0))]
+    step = ys[1]-ys[0]
+    return grp(n, [grp("strap", k)], at=[x, (ys[0]+ys[-1])/2, z], repeat=lin(1, len(ys), 1, 0, step, 0))
 
 
 def ring_handle(n, x, y, z):
-    return grp(n, [cyl("plate", [0, 0, .008], .085, .018, IRON, axis="z", round=.2),
-                   box("diamond", [0, 0, .006], [.15, .15, .014], IRON, rotate=[0, 0, 45]),
-                   ball("boss", [0, .02, .025], [.065, .065, .05], IRON_L),
-                   grp("ring", [cyl("o", [0, -.065, .034], .09, .028, IRON, axis="z", round=.5), cyl("i", [0, -.065, .034], .062, .1, IRON, axis="z", mode="sub")]),
-                   ball("eye", [0, .022, .042], [.04, .055, .032], IRON)], at=[x, y, z])
+    return grp(n, [cyl("plate", [0, 0, .008], .09, .018, IRON, axis="z", round=.2),
+                   grp("ring", [cyl("o", [0, -.07, .036], .095, .03, IRON_L, axis="z", round=.5), cyl("i", [0, -.07, .036], .065, .1, IRON_L, axis="z", mode="sub")]),
+                   ball("eye", [0, .022, .032], [.055, .065, .055], IRON)], at=[x, y, z])
 
 
 def ledges(n, x0, x1, ys, z):
@@ -173,40 +186,37 @@ def ledges(n, x0, x1, ys, z):
     for i, (p, q) in enumerate(zip(ys, ys[1:])):
         dx, dy = w-.1, q-p-.13
         k.append(box(f"brace{i}", [cx, (p+q)/2, z+.004], [math.hypot(dx, dy), .1, .028], OAK, rotate=[0, 0, rot(math.degrees(math.atan2(dy, dx)))], round=.05))
-    for i, y in enumerate(ys):
-        nails.append(grp(f"nails{i}", [ball("nail", [0, 0, 0], [.035, .035, .024], IRON_L)], at=[cx, y, z-.018], repeat=lin(5, 1, 1, (w-.08)/4, 0, 0)))
+    nails.append(grp("nails", [ball("nail", [0, 0, 0], [.035, .035, .024], IRON_L)], at=[cx, ys[1], z-.018], repeat=lin(5, len(ys), 1, (w-.08)/4, ys[1]-ys[0], 0)))
     return grp(n, k), grp(n+"_nails", nails)
 
 
 def door_single_arch():
     W, sp, t = .63, 1.78, .4
-    stone = block_arch(W, sp, t, .32, n=11, seed=7, key=.1, ncourse=6)
-    lf, m, s = leaf("Leaf", -W+.008, W-.008, W, sp, .21)
-    wood = [lf, box("proud_board", [-.5*s, 1.0, .042], [s-.022, 1.9, .012], OAK, round=.1),
-            box("worn", [.2, .03, .05], [.16, .05, .06], OAK_D, rotate=[0, 0, 12], mode="sub")]
-    back, bn = ledges("Ledges", -W, W, [.28, 1.02, 1.76], -.058)
+    stone = block_arch(W, sp, t, .32, n=11, seed=7, key=.1, ncourse=6, wedge=True)+rebate(W, sp)
+    zf = .08; x = W-.06
+    wood = [leaf("Leaf", -W+.008, W-.008, W, sp, .21, zf, seed=3)]
+    back, bn = ledges("Ledges", -W, W, [.28, 1.02, 1.76], zf-.108)
     wood.append(back)
-    iron = [strap(f"strap{i}", -W+.04, y, .92, 1, .052) for i, y in enumerate((.3, 1.05, 1.78))]
-    iron += [ring_handle("handle", W-.2, 1.43, .045), bn]
-    return "Mass: block_arch doorway, one plank leaf with board seams. Three strap hinges with spear fleurs, ring on a plate, ledges and braces on the back.", [L("Stone", stone), L("Wood", wood), L("Metal", iron, .45, .8)]
+    iron = [strap("straps", -x, [.34, 1.06, 1.78], .93, 1, zf+.012), ring_handle("handle", x-.14, 1.45, zf), bn]
+    return "Mass: block_arch doorway with a stone rebate; the leaf sits back behind it: planks in three tones, V grooves. Strap hinges with split curls, ring pull, ledges behind.", [L("Stone", stone), L("Wood", wood), L("Metal", iron, .45, .8)]
 
 
 def door_double_arch():
     W, sp, t = .93, 1.88, .44
-    stone = block_arch(W, sp, t, .35, n=13, seed=11, key=.12, ncourse=6)
-    right, m, s = leaf("Right_leaf", .006, W-.008, W, sp, .185)
-    left, _, _ = leaf("Left_leaf", -W+.008, -.006, W, sp, .185)
-    wood = [right, left, box("meeting_stile", [.03, (sp+W)/2, .046], [.075, sp+W-.05, .026], OAK_D, round=.15)]
-    back_r, nr = ledges("Ledges_right", .006, W, [.3, 1.08, 1.86], -.058)
-    back_l, nl = ledges("Ledges_left", -W, -.006, [.3, 1.08, 1.86], -.058)
+    stone = block_arch(W, sp, t, .35, n=13, seed=11, key=.12, ncourse=6, wedge=True)+rebate(W, sp)
+    x = W-.06; zr, zl = .085, .06
+    wood = [leaf("Right_leaf", .004, W-.008, W, sp, .185, zr, seed=1), leaf("Left_leaf", -W+.008, -.004, W, sp, .185, zl, seed=2),
+            box("cover_strip", [.035, (sp+W-.04)/2, zr+.006], [.085, sp+W-.04, .035], OAK_D, round=.12)]
+    back_r, nr = ledges("Ledges_right", .006, W, [.3, 1.08, 1.86], zr-.108)
+    back_l, nl = ledges("Ledges_left", -W, -.006, [.3, 1.08, 1.86], zl-.108)
     wood += [back_r, back_l]
-    iron = [nr, nl]
-    for side, d, nm in ((1, -1, "right"), (-1, 1, "left")):
-        iron += [strap(f"{nm}_strap{i}", side*(W-.035), y, .66, d, .052) for i, y in enumerate((.62, 1.72))]
-    iron += [ring_handle("handle_r", .2, 1.22, .045), ring_handle("handle_l", -.14, 1.22, .045),
-             grp("kick_plates", [box("plate", [W/2, .17, .048], [W-.07, .24, .016], IRON, round=.05),
-                                 grp("nails", [ball("nail", [0, 0, 0], [.038, .038, .028], IRON_L)], at=[W/2, .17, .058], repeat=lin(5, 2, 1, (W-.2)/4, .15, 0))], mirror="x")]
-    return "Mass: block_arch doorway, two plank leaves with board seams and a cover stile. Strap hinges with spear fleurs, two ring handles, studded kick plates, ledges behind.", [L("Stone", stone), L("Wood", wood), L("Metal", iron, .45, .8)]
+    iron = [nr, nl, strap("straps_right", x, [.66, 1.72], .69, -1, zr+.012), strap("straps_left", -x, [.66, 1.72], .69, 1, zl+.012),
+            ring_handle("handle_r", .2, 1.24, zr), ring_handle("handle_l", -.16, 1.24, zl)]
+    for side, z, nm in ((1, zr, "right"), (-1, zl, "left")):
+        cx = side*(x+.08)/2
+        iron += [box(f"kick_{nm}", [cx, .16, z+.008], [x-.09, .22, .016], IRON, round=.05),
+                 grp(f"kick_nails_{nm}", [ball("nail", [0, 0, 0], [.038, .038, .03], IRON_L)], at=[cx, .16, z+.017], repeat=lin(5, 2, 1, (x-.2)/4, .13, 0))]
+    return "Mass: block_arch doorway with a stone rebate; two plank leaves one step apart in depth with a centre cover strip. Split-curl strap hinges, ring pulls, studded kick plates, ledges behind.", [L("Stone", stone), L("Wood", wood), L("Metal", iron, .45, .8)]
 
 
 def gate_portcullis():
@@ -256,33 +266,41 @@ def door_barred():
 
 
 def window_barred():
-    W, H, t, b = .6, .82, .36, .25          # opening half width and height, depth, block size
-    r = random.Random(31)
-    stone = []
-    for y, nm in ((b/2, "sill"), (b+H+b/2, "head")):
-        x = -W-b
-        for i, w in enumerate([.26, .23, .27, .22, .25, .23, .24]):
-            w *= (2*W+2*b)/1.70
-            stone.append(box(f"{nm}{i}", [x+w/2, y+r.uniform(-.008, .008), r.uniform(-.008, .008)], [w-.018, b-.012, t+r.choice([0, .02, .05])], rock(r), round=.2))
-            x += w
-    for side, nm in ((1, "right"), (-1, "left")):
-        stone += courses(nm, side, W, b, b+H, [b, b+.05, b] if side > 0 else [b+.04, b, b+.03], t, r)
-    stone.append(grp("core", [box("o", [0, b+H/2, 0], [2*W+b*1.3, H+b*1.3, t-.1], JOINT), box("i", [0, b+H/2, 0], [2*W+.04, H+.04, 1], JOINT, mode="sub")]))
-    stone.append(grp("chips", chips("c", [(W+.02, b+H, 1), (-W-b, b, 1), (.3, 2*b+H, -1), (-.2, 0.0, 1)], t), mode="sub"))
-    cy = b+H/2
-    iron = [grp("uprights", [cyl("bar", [0, cy, 0], .024, H+.1, IRON)], repeat=lin(5, 1, 1, 2*W/6, 0, 0)),
+    W, H, t, b, c = .6, .82, .36, .24, .26          # opening half width and height, depth, sill and lintel height, jamb block
+    r = random.Random(31); top = b+H; a = math.radians(12)
+    stone = [grp("sill", [box("stone", [0, (b+.05)/2, .01], [2*W+2*c+.06, b+.05, t+.1], STONE_L, round=.05),
+                          box("slope", [0, b+.3*math.cos(a), .3*math.sin(a)], [3, .6, 1.4], STONE_L, rotate=[12, 0, 0], mode="sub"),
+                          box("joint", [.21, b/2, 0], [.01, .7, 1], JOINT, mode="seam", blend=.012)])]
+    for side, nm, ws in ((1, "right", [c, c+.05, c]), (-1, "left", [c+.05, c, c+.04])):
+        h = (top-b+.05)/3
+        stone += [box(f"{nm}{i}", [side*(W+w/2), b-.05+h*(i+.5), 0], [w, h-.012, t+r.choice([0, .025, .04])], rock(r), round=.06) for i, w in enumerate(ws)]
+    L_, lh, j = W+c+.02, b+.03, .223                 # lintel half length, height, where the two slanted joints sit
+    ly = top+lh/2; lean = 14
+    ends = grp("ends", [box("stone", [(L_+.1)/2, ly, 0], [L_-.1, lh, t+.03], STONE, round=.05),
+                        box("cut", [j-.5*math.cos(math.radians(lean))+.006, ly+.5*math.sin(math.radians(lean)), 0], [1, 1.2, 1], STONE, rotate=[0, 0, -lean], mode="sub")], mirror="x")
+    mid = grp("keystone", [S("prism", "wedge", [0, ly+lh/2+.03-1.05/2-.0, 0], [2*1.05*math.tan(math.radians(lean)), 1.05, t+.08], STONE_L, rotate=[0, 0, 180], round=.02),
+                           box("trim", [0, ly+.015, 0], [1, lh+.03, 1], STONE_L, mode="intersect")])
+    stone += [ends, mid, box("lintel_core", [0, ly, 0], [.9, lh-.08, t-.12], JOINT)]
+    stone.append(grp("core", [box("o", [0, b+H/2, 0], [2*W+.2, H+.1, t-.12], JOINT), box("i", [0, b+H/2, 0], [2*W+.04, H+.14, 1], JOINT, mode="sub")]))
+    stone.append(grp("chips", chips("c", [(W+.02, top, 1), (-W-c, b+.02, 1), (-.2, 0.0, 1)], t), mode="sub"))
+    y0, y1 = b-.07, top+.07; cy = b+H/2; lead = PEWTER
+    iron = [grp("uprights", [cyl("bar", [0, (y0+y1)/2, 0], .024, y1-y0, IRON)], repeat=lin(5, 1, 1, 2*W/6, 0, 0)),
             grp("rails", [box("rail", [0, 0, 0], [2*W+.1, .036, .036], IRON, round=.2)], at=[0, cy, 0], repeat=lin(1, 3, 1, 0, H/4, 0)),
-            grp("collars", [ball("c", [0, 0, 0], [.072, .064, .072], IRON_L)], at=[0, cy, 0], repeat=lin(5, 3, 1, 2*W/6, H/4, 0))]
-    return "Mass: square frame of rough blocks all round; iron grid let into the stone, a collar at every crossing.", [L("Stone", stone), L("Metal", iron, .45, .8)]
+            grp("crossings", [ball("c", [0, 0, 0], [.066, .06, .066], IRON)], at=[0, cy, 0], repeat=lin(5, 3, 1, 2*W/6, H/4, 0)),
+            grp("lead_sill", [cyl("c", [0, 0, 0], .042, .024, lead, round=.3)], at=[0, b+.006, 0], repeat=lin(5, 1, 1, 2*W/6, 0, 0)),
+            grp("lead_head", [cyl("c", [0, 0, 0], .042, .024, lead, round=.3)], at=[0, top-.006, 0], repeat=lin(5, 1, 1, 2*W/6, 0, 0))]
+    return "Mass: sloped one-piece sill, block jambs, lintel of three wedge stones (the keystone proud); iron bars run into sill and lintel through lead collars.", [L("Stone", stone), L("Metal", iron, .45, .8)]
 
 
 TYPES = {arch_pointed: "arches", arch_round: "arches", door_double_arch: "doors", door_single_arch: "doors",
          gate_portcullis: "doors", door_barred: "doors", window_barred: "windows"}
+
+CAND = dict.fromkeys(["door_single_arch", "door_double_arch", "window_barred"], "c02")   # accepted pieces stay c01
 
 if __name__ == "__main__":
     for f, cat in TYPES.items():
         if sys.argv[1:] and f.__name__ not in sys.argv[1:]: continue
         d = ROOT/"fantasy/architecture"/cat/f.__name__/"candidates"
         about, layers = f()
-        (d/"c01.json").write_text(json.dumps({"about": about, "layers": layers}, indent=1))
+        (d/f"{CAND.get(f.__name__, 'c01')}.json").write_text(json.dumps({"about": about, "layers": layers}, indent=1))
         print(f.__name__)
