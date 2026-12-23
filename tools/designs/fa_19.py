@@ -140,93 +140,112 @@ def root_tangle():
 
 
 def log_hollow():
-    r = random.Random(7); R = .34; H = 1.8; y = R+.03
-    k = [cyl("shell", [0, y, 0], R, H, BARK, axis="x")]
-    for j, (n, off, rr, ln) in enumerate(((11, 0, .042, .98), (11, 14, .030, .86), (7, 27, .026, .7))):
-        for i in range(n):
-            a = math.radians(i*360/n+off+r.uniform(-6, 6)); w = rr*r.uniform(.8, 1.2)
-            x = r.uniform(-.5, .5)*H*(1-ln); d = R-.008
-            k.append(box(f"ridge{j}_{i}", [x, y+d*math.cos(a), d*math.sin(a)], [H*ln, w*1.3, w*1.9], [BARK_L, BARK, BARK_D][(i+j) % 3],
-                         rotate=[round(math.degrees(a), 1), 0, 0], round=.45, blend=.008))
-    k.append(spl("stub", [[.18, y+.2, -.10, .15], [.40, y+.47, -.17, .095], [.50, y+.74, -.14, .065]], BARK, .09))
-    k.append(spl("stub_fork", [[.40, y+.47, -.17, .07], [.62, y+.60, -.20, .042]], BARK, .04))
-    k.append(spl("side_root", [[.55, y-.1, .27, .09], [.82, y-.22, .42, .06], [1.02, .03, .52, .02]], BARK, .07))
-    k.append(cyl("bore", [0, y, 0], R*.70, H+1, HOLE, axis="x", mode="sub"))
-    # jagged ends: tilted wedge cuts round each rim, leaving long splinters between them
+    r = random.Random(21); H = 1.7; h = H/2
+    bend = lambda x: .06*(1-(x/h)**2)                 # sideways, so the log still lies flat
+    rad_ = lambda x: .315-.04*x/h                     # -x end thicker
+    ay = lambda x: rad_(x)+.035
+    xs = [-h-.06, -h*.5, 0, h*.5, h+.06]
+    k = [spl("shell", [(x, ay(x), bend(x), rad_(x)-.012) for x in xs], BARK_D)]
+    a = 0
+    widths = [1.3, .7, 1.1, .8, 1.45, .9, .65, 1.25, .85]
+    for i, w in enumerate(widths):
+        a += (w+widths[i-1])/2*360/sum(widths); rr = .066*w; ph = r.uniform(0, 6.3); tw = r.uniform(8, 18)
+        pts = []
+        for x in xs:
+            t = math.radians(a+tw*x/h+5*math.sin(3.5*x+ph)); d = rad_(x)-rr*.5
+            pts.append((x, ay(x)+d*math.cos(t), bend(x)+d*math.sin(t), rr*(1.08-.14*x/h)))
+        k.append(spl(f"strand{i}", pts, [BARK, BARK_L, BARK_D][i % 3], .012))
+    k.append(spl("stub", [[.12, ay(.12)+.2, -.08, .14], [.34, ay(.3)+.44, -.15, .085], [.43, ay(.4)+.66, -.13, .055]], BARK, .08))
+    k.append(spl("stub_fork", [[.34, ay(.3)+.44, -.15, .062], [.56, ay(.5)+.54, -.19, .03]], BARK, .035))
+    k.append(spl("side_root", [[.42, .24, .24, .085], [.68, .14, .40, .055], [.90, .025, .50, .016]], BARK, .06))
+    k.append(spl("bore", [(x*1.15, ay(x)-.018*x/h-.012, bend(x)+.022-.015*x/h, rad_(x)*(.70+.05*math.sin(4*x))) for x in xs], HOLE, mode="sub"))
+    top = lambda x, z: [x, ay(x)+rad_(x)+.012, bend(x)+z]
+    k.append(spl("crack", [top(x, z)+[w] for x, z, w in ((-h-.02, .03, .04), (-.58, -.025, .03), (-.40, .03, .027), (-.18, -.01, .02), (.02, .035, .012))], HOLE, mode="sub"))
     for side in (-1, 1):
-        k.append(plane(f"end{side}", [side, .14, .10*side], H/2-.07, PALE, at=(0, y, 0)))
-        for i in range(5):
-            a = math.radians(i*72+(20 if side > 0 else 55)+r.uniform(-12, 12)); depth = r.uniform(.10, .26)
-            c = (side*(H/2), y+.33*math.cos(a), .33*math.sin(a))
-            s = r.uniform(.15, .21)
-            k.append(box(f"notch{side}_{i}", c, [2*depth, s, s], PALE, rotate=[round(math.degrees(a)+45, 1), 0, 0], mode="sub"))
-    k += snap("stubcut", [.50, y+.74, -.14], [.40, y+.47, -.17], .068)
-    k.append(ball("knot", [-.15, y+.02, R+.03], [.17, .13, .12], HOLE, mode="sub", blend=.02))
+        k.append(plane(f"end{side}", [side, .16, .12*side], h-.09, PALE, at=(0, ay(0), 0)))
+    k += snap("stubcut", [.43, ay(.4)+.66, -.13], [.34, ay(.3)+.44, -.15], .058)
     k.append(box("ground", [0, -.5, 0], [4, 1, 3], BARK_D, mode="sub"))
-    def shelf(n, at, d, tilt):
-        return grp(n, [lathe("cap", [0, 0, 0], [[d*.30, -d*.10], [d*.5, -d*.03], [d*.42, d*.04], [d*.22, d*.10], [0, d*.13]], FUNGUS),
-                       lathe("lip", [0, -d*.10, 0], [[0, -d*.07], [d*.32, 0], [d*.33, d*.02]], PALE)], at=at, rotate=[tilt, 0, 0])
-    fungi = [shelf("shelf0", [.10, y+.10, R+.04], .27, 8), shelf("shelf1", [.17, y-.03, R+.05], .34, 4), shelf("shelf2", [-.55, y+.27, .25], .20, 14)]
-    moss = [ball(f"moss{i}", p, s, MOSS, rotate=[t, 0, 0]) for i, (p, s, t) in enumerate((
-        ((-.35, y+R+.005, .02), [.42, .08, .26], 0), ((-.14, y+R-.02, .12), [.22, .08, .18], 20), ((.30, y+R-.04, .17), [.34, .07, .20], 30), ((-.58, y+R-.10, -.24), [.24, .08, .20], -45)))]
-    return ("Hollow log. Mass: a cylinder with raised bark ridges, stub and side root blended in. Cut: real bore, jagged rim of wedge notches, knot hole, flat underside. Shelf fungi and moss domes. Not symmetric.",
-            [L("Wood", k, .9), L("Fungus", fungi, .8), L("Moss", moss, 1)])
+    # torn ends: long tapering wedges standing on the wall
+    for side, spec in ((-1, ((15, .30), (80, .14), (150, .20), (225, .10), (300, .24), (338, .12))), (1, ((40, .16), (105, .27), (190, .11), (262, .21), (325, .13)))):
+        for i, (ang, ln) in enumerate(spec):
+            x0 = side*(h-.2); ln2 = ln*.85+.15; d = rad_(side*h)*.84
+            k.append(grp(f"splinter{side}_{i}", [box("wedge", [x0+side*ln2/2, d, 0], [.085, ln2, r.uniform(.17, .27)], [BARK_L, PALE, BARK][i % 3],
+                         cone=.9, rotate=[0, 0, -90*side])], at=[0, ay(side*h), bend(side*h)], rotate=[ang, 0, 0]))
+    def shelf(n, x, ang, d):
+        """Half of the disc is inside the bark: flat top, curved underside."""
+        t = math.radians(ang); R = rad_(x)+.012
+        return lathe(n, [x, ay(x)+R*math.cos(t), bend(x)+R*math.sin(t)], [[0, -d*.34], [d*.55, -d*.27], [d*.90, -d*.12], [d, 0], [d*.97, d*.05]], FUNGUS)
+    fungi = [shelf("shelf0", -.30, 74, .19), shelf("shelf1", -.16, 98, .155), shelf("shelf2", -.42, 108, .12), shelf("shelf3", -.22, 62, .10)]
+    return ("Hollow log. Mass: nine wavy strands of different width on a bent tube, one end thicker; stub and side root. Cut: uneven bore, torn ends with long splinters, crack along the top. Four shelf fungi in one group. Not symmetric.",
+            [L("Wood", k, .9), L("Fungus", fungi, .8)])
 
 
 def rocks_roots():
-    r = random.Random(12); rocks, solids = [], []
-    def boulder(n, c, e, col, ncut, groove):
-        kids = [box("mass", [0, 0, 0], [2.7*v for v in e], col)]; planes = []
-        corners = [(1, 1, 1), (-1, 1, 1), (1, 1, -1), (-1, 1, -1), (1, 0, 1), (-1, 0, 1), (0, 1, 1), (-1, 0, -1), (1, 1, 0)]
-        r.shuffle(corners)
-        faces = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
-        for i, d in enumerate(faces+corners[:ncut-6]):
-            j = 0 if d == (0, -1, 0) else .36 if i < 6 else .35
-            nv = [v+r.uniform(-j, j) for v in d]; l = math.sqrt(sum(v*v for v in nv)); nv = [v/l for v in nv]
-            dist = e[i//2]*r.uniform(.94, 1.06) if i < 6 else sum(abs(v)*h for v, h in zip(nv, e))*r.uniform(.66, .76)
-            kids.append(plane(f"cut{i}", nv, dist, [col, ROCK_L, ROCK_D][i % 3], s=2.2, blend=.012)); planes.append((nv, dist))
-        planes += [(tuple(s*(a == j) for j in range(3)), 1.35*e[a]) for a in range(3) for s in (-1, 1)]     # the mass box limits it too
-        if groove:
-            kids.append(box("strata", [0, -e[1]*.2, 0], [3, e[1]*.55, 3], ROCK_D, rotate=[7, 0, 9], mode="seam", blend=.018))
+    r = random.Random(31); rocks, solids = [], []
+    ico = [v for a in (-1, 1) for b in (-1.618, 1.618) for v in ((0, a, b), (a, b, 0), (b, 0, a))]
+    def spin(v, ang):
+        for i, t in enumerate(ang):
+            j, k = (i+1) % 3, (i+2) % 3; v = list(v); c, s_ = math.cos(t), math.sin(t)
+            v[j], v[k] = c*v[j]-s_*v[k], s_*v[j]+c*v[k]
+        return v
+    def boulder(n, c, e, col, strata=False):
+        kids = [box("mass", [0, 0, 0], [2.8*v for v in e], col)]; planes = []
+        ang = [r.uniform(0, 6.3) for _ in range(3)]
+        for i, d in enumerate(ico):
+            v = [x+r.uniform(-.35, .35) for x in spin(d, ang)]; l = math.sqrt(sum(x*x for x in v)); nv = [x/l for x in v]
+            if nv[1] < -.75: continue                 # underground anyway
+            dist_ = math.sqrt(sum((x*h)**2 for x, h in zip(nv, e)))*r.uniform(.84, 1.03)
+            kids.append(plane(f"cut{i}", nv, dist_, [col, ROCK_L, col, ROCK_D][i % 4], s=2.2, blend=.014)); planes.append((nv, dist_))
+        if strata:
+            kids.append(box("strata", [0, -e[1]*.15, 0], [3, e[1]*.6, 3], ROCK_D, rotate=[9, 0, -12], mode="seam", blend=.022))
+        planes += [(tuple(s_*(a == j) for j in range(3)), 1.4*e[a]) for a in range(3) for s_ in (-1, 1)]
         solids.append((c, planes)); rocks.append(grp(n, kids, at=c))
-    boulder("top", [-.08, .72, -.10], [.38, .36, .33], ROCK, 9, True)
-    boulder("left", [-.55, .27, .18], [.33, .28, .30], ROCK_L, 9, False)
-    boulder("right", [.52, .28, .08], [.31, .29, .33], ROCK, 9, False)
-    boulder("under", [0, .22, -.08], [.34, .25, .34], ROCK_D, 7, False)
-    for i, (x, z, s) in enumerate(((-.20, .56, .12), (.52, .55, .09), (.82, .34, .07), (-.82, -.14, .10))):
-        boulder(f"pebble{i}", [x, s*.6, z], [s, s*.7, s*.85], [ROCK, ROCK_L][i % 2], 6, False)
+    boulder("top", [-.06, .62, -.12], [.45, .52, .40], ROCK, True)
+    boulder("left", [-.58, .26, .16], [.36, .33, .33], ROCK_L)
+    boulder("right", [.55, .22, .06], [.34, .27, .37], ROCK)
+    boulder("front", [-.10, .11, .48], [.21, .17, .19], ROCK_L)
+    boulder("small", [.50, .08, .52], [.12, .11, .13], ROCK_D)
     def dist(p):
         return min(max(sum(n[i]*(p[i]-c[i]) for i in range(3))-d for n, d in pl) for c, pl in solids)
-    def drape(pts):
-        """Subdivide the path and push every point to sit on the rocks (or the ground), sunk a little."""
-        fine = []
-        for a, b in zip(pts, pts[1:]):
-            fine += [[a[i]+(b[i]-a[i])*t for i in range(4)] for t in (0, .5)]
-        fine.append(list(pts[-1]))
-        for p in fine:
-            for _ in range(60):
-                d = dist(p[:3]); want = p[3]*.55
-                if abs(d-want) < .004: break
-                g = [dist([p[j]+(.004 if j == i else 0) for j in range(3)])-d for i in range(3)]; l = math.sqrt(sum(v*v for v in g)) or 1
-                for i in range(3): p[i] += g[i]/l*(want-d)*.6
-                p[1] = max(p[1], p[3]*.6)
-        return fine
-    paths = [  # over the top rock and down between the others
-        [(.16, 1.22, -.28, .02), (.22, 1.04, .00, .05), (.27, .82, .20, .085), (.16, .54, .28, .085), (.02, .34, .36, .07), (-.12, .14, .50, .05), (-.34, .04, .70, .018)],
-        [(.27, .82, .20, .06), (.42, .60, .24, .055), (.56, .56, .34, .045), (.70, .28, .46, .035), (.84, .03, .60, .014)],
-        [(.02, .34, .36, .05), (.12, .16, .52, .04), (.28, .03, .72, .014)],
-        [(-.10, 1.10, -.40, .05), (-.36, .86, -.20, .06), (-.46, .56, .02, .06), (-.30, .34, .34, .05), (-.55, .12, .56, .035), (-.80, .02, .62, .014)],
-        [(.14, 1.05, -.34, .07), (.30, .62, -.34, .075), (.40, .34, -.40, .06), (.62, .10, -.44, .04), (.88, .02, -.42, .014)],
-        [(-.02, .60, .28, .035), (-.16, .42, .34, .03), (-.36, .50, .42, .025), (-.58, .40, .46, .013)]]
-    roots = [spl(f"root{i}", drape(p), [BARK, BARK_D, BARK_L][i % 3], .025) for i, p in enumerate(paths)]
-    tip = spl("root_up", [[.22, 1.0, .02, .045], [.40, 1.10, .10, .03], [.46, 1.28, .10, .013]], BARK, .03)
     def top(x, z):
-        y = 1.6
+        y = 1.8
         while y > 0 and dist([x, y, z]) > 0: y -= .004
         return y
-    moss = [ball(f"moss{i}", [x, top(x, z)-.012, z], s, MOSS) for i, (x, z, s) in enumerate(((-.22, -.08, [.34, .09, .28]), (-.60, .14, [.28, .08, .24]), (.60, .04, [.26, .08, .26])))]
-    return ("Rocks gripped by roots. Mass: three big boulders on a low one, pebbles. Cut: 6 to 9 planes each, strata grooves. Roots: splines draped on the computed rock surfaces. Moss domes. Not symmetric.",
-            [L("Stone", rocks+[box("ground", [0, -.5, 0], [4, 1, 3], ROCK_D, mode="sub")], .85), L("Wood", roots+[tip], .9), L("Moss", moss, 1)])
+    def drape(pts, into_ground=True):
+        """Subdivide the path and put every point on the rocks or the ground, sunk by a third of its radius."""
+        fine = []
+        for a, b in zip(pts, pts[1:]):
+            fine += [[a[i]+(b[i]-a[i])*t/3 for i in range(4)] for t in range(3)]
+        fine.append(list(pts[-1]))
+        for p in fine:
+            want = p[3]*.67
+            for _ in range(80):
+                d = dist(p[:3])
+                if p[1] < want: p[1] = want; d = dist(p[:3])
+                if d >= want-.004 and (d <= want+.004 or p[1] <= want+.004): break
+                g = [dist([p[j]+(.004 if j == i else 0) for j in range(3)])-d for i in range(3)]; l = math.sqrt(sum(v*v for v in g)) or 1
+                for i in range(3): p[i] += g[i]/l*(want-d)*.6
+        if into_ground: fine[-1][1] = 0
+        return fine
+    kx, kz = -.02, -.12; knot = [kx, top(kx, kz)+.05, kz, .095]
+    def path(*xz):                                    # from the knot down; x, z, radius
+        return [knot[:3]+[.08]]+[[x, top(x, z), z, w*.84 if w > .02 else w] for x, z, w in xz]
+    mains = [drape(p) for p in (
+        path((.14, .08, .085), (.22, .26, .072), (.18, .46, .052), (.26, .66, .030), (.22, .84, .013)),
+        path((-.22, .02, .080), (-.40, .20, .064), (-.48, .42, .048), (-.66, .56, .030), (-.88, .60, .013)),
+        path((.24, -.12, .082), (.44, -.02, .064), (.66, .16, .046), (.84, .30, .028), (.98, .44, .013)),
+        path((.02, -.34, .075), (.20, -.50, .058), (.42, -.52, .036), (.66, -.60, .013)),
+        path((-.24, -.24, .075), (-.46, -.20, .056), (-.74, -.16, .036), (-1.02, -.20, .013)))]
+    roots = [spl(f"root{i}", p, [BARK, BARK_D, BARK_L][i % 3], .025) for i, p in enumerate(mains)]
+    for i, (m, k, rest) in enumerate(((0, 2, ((.40, .40, .034), (.42, .64, .013))), (1, 2, ((-.30, .48, .030), (-.34, .74, .013))),
+                                      (2, 3, ((.66, -.08, .024), (.90, -.14, .013))))):
+        a = mains[m][3*k]
+        p = drape([[*a[:3], a[3]*.7]]+[[x, top(x, z), z, w] for x, z, w in rest])
+        roots.append(spl(f"fork{i}", p, BARK, .022))
+    roots.append(spl("crown", [knot, [kx+.10, knot[1]+.09, kz-.02, .055], [kx+.14, knot[1]+.22, kz+.01, .013]], BARK, .04))
+    ground = box("ground", [0, -.5, 0], [4, 1, 3], ROCK_D, mode="sub")
+    return ("Rocks gripped by roots. Mass: five boulders of different size. Cut: about ten tilted facets each, two strata grooves. Roots: from a knot on top, draped on the computed rock faces into the ground, tapering to tips. Not symmetric.",
+            [L("Stone", rocks+[ground], .85), L("Wood", roots+[ground | {"color": BARK_D}], .9)])
 
 
 def crystal_cluster():
@@ -267,6 +286,8 @@ if __name__ == "__main__":
         about, layers = globals()[t]()
         d = ROOT/"fantasy/props/nature"/t/"candidates"
         mine = [p for p in d.glob("c*.json") if '[fa19]' in p.read_text()]
+        if t in ("log_hollow", "rocks_roots"):   # round 2 keeps c01 as it was
+            mine = [d/"c02.json"]
         out = mine[0] if mine else next(d/f"c{i:02d}.json" for i in range(1, 99) if not (d/f"c{i:02d}.json").exists())
         out.write_text(json.dumps({"about": about+" [fa19]", "layers": layers}, indent=1))
         print(t, out.name)
