@@ -29,3 +29,5 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 - Not inside a `sub` group: `repeat`ed **shapes** (a known bug risk: put the repeat on a group, and look at the hole). No `"mirror": null`.
 - Never run geode.exe without arguments. Do not promote, commit, push, delete others' files, start agents, call advisor, or change shared tools. Own temp folder `_scratch/<batch>/`.
 - Report in at most 10 lines: type, candidate, primitive count, what you are unsure of.
+- Splines never get thinner than radius .01 m (a Geode limit). For thinner cords and stems on small props use arcs (ring sectors, `horn`), lathes, or cylinders with `from`/`to`, `round` 1 and a small blend at each bend, enough of them that no kink shows.
+- Radial folds on cloth and leather: raised rounded ribs that fade out plus shallow soft cuts (blend about half their width), of uneven length and spacing; never equal dark slots.
