@@ -77,19 +77,19 @@ def floodlight_flat():
     H.append(grp("bezel", [clip_box("frame", [0, 0, .11], [w, h, .07], .045, HULL_L),
                            box("window", [0, 0, .14], [w-.09, h-.09, .07], HULL_L, mode="sub", round=.08)], at=[0, y, 0]))
     F.append(box("reflector", [0, y, .1], [w-.085, h-.085, .03], DARK))
-    Li.append(grp("strip_rings", [box("ring", [0, 0, 0], [.42, .052, .016], HOT, round=.2)], at=[0, y, .12], repeat=lin(ny=3, sy=.072)))
-    Li.append(grp("strips", [box("led", [0, 0, 0], [.39, .028, .012], CORE, round=.3)], at=[0, y, .128], repeat=lin(ny=3, sy=.072)))
+    Li.append(box("strip_rings", [0, y, .12], [.42, .052, .016], HOT, round=.2, repeat=lin(ny=3, sy=.072)))
+    Li.append(box("strips", [0, y, .128], [.39, .028, .012], CORE, round=.3, repeat=lin(ny=3, sy=.072)))
     M.append(grp("bezel_screws", [bolt("s", [w/2-.028, h/2-.075, .145], .012, mirror="xy")], at=[0, y, 0]))
     H.append(grp("fins", [box("fin", [0, y, -.125], [.022, .2, .1], HULL, round=.1, repeat=lin(nx=8, sx=.056))]))
-    F.append(grp("pin_boss", [cyl("boss", [w/2-.01, y, -.03], .06, .05, FRAME, axis="x", round=.15)], mirror="x"))
+    F.append(cyl("pin_boss", [w/2-.01, y, -.03], .06, .05, FRAME, axis="x", round=.15, mirror="x"))
     # U bracket: side arms from the pins down and back to a bar on a bolted foot
     H.append(grp("bracket", [box("arm", [.305, .235, -.09], [.035, .32, .06], HULL, round=.15, rotate=[26, 0, 0]),
                              cyl("eye", [.305, y, -.03], .048, .035, HULL, axis="x", round=.15),
                              grp("tilt_arc", [cyl("disc", [.305, y, -.03], .095, .03, HULL, axis="x", round=.1),
                                               box("sector", [.305, y-.05, -.09], [.2, .19, .12], HULL, mode="intersect")]),
-                             grp("slot", [grp("band", [cyl("o", [.305, y, -.03], .075, .2, FRAME, axis="x"), cyl("i", [.305, y, -.03], .057, .3, FRAME, axis="x", mode="sub")]),
+                             grp("slot", [cyl("o", [.305, y, -.03], .075, .2, FRAME, axis="x"), cyl("i", [.305, y, -.03], .057, .3, FRAME, axis="x", mode="sub"),
                                           box("span", [.305, y, -.11], [.3, .07, .11], FRAME, mode="intersect")], mode="sub")], mirror="x"))
-    M.append(grp("lock_knob", [cyl("knob", [.322, y-.008, -.096], .012, .03, STEEL, axis="x", round=.3)], mirror="x"))
+    M.append(cyl("lock_knob", [.322, y-.008, -.096], .012, .03, STEEL, axis="x", round=.3, mirror="x"))
     H.append(box("crossbar", [0, .1, -.155], [.645, .055, .055], HULL, round=.2))
     H.append(box("stem", [0, .06, -.155], [.12, .07, .07], HULL, round=.15))
     H.append(box("foot", [0, .02, -.13], [.3, .04, .2], HULL_D, round=.15))
@@ -117,10 +117,7 @@ def floodlight_led():
     F.append(grp("yoke", [box("cheek", [.29, .29, -.02], [.035, .27, .07], FRAME, round=.15),
                           cyl("eye", [.29, y, -.02], .055, .037, FRAME, axis="x", round=.15),
                           box("knee", [.25, .165, -.02], [.11, .035, .07], FRAME, round=.15, rotate=[0, 0, 40])], mirror="x"))
-    def corner(x, y0, c): return box("mitre", [x, y0, -.02], [c*2**.5, c*2**.5, .3], FRAME, rotate=[0, 0, 45], mode="sub", mirror="x")
-    F.append(grp("yoke", [box("outer", [0, .32, -.02], [.515, .3, .07], FRAME, round=.08), corner(.2575, .17, .075),
-                          grp("inside", [box("gap", [0, .415, -.02], [.445, .4, .2], FRAME), corner(.2225, .215, .058)], mode="sub")]))
-    F.append(grp("yoke_eyes", [cyl("eye", [.24, y, -.02], .055, .037, FRAME, axis="x", round=.15)], mirror="x"))
+    F.append(box("yoke_bar", [0, .135, -.02], [.45, .04, .07], FRAME, round=.15))
     F.append(grp("pin_boss", [cyl("boss", [.262, y, -.02], .045, .03, FRAME, axis="x", round=.1)], mirror="x"))
     pivot("tilt_pin", [.306, y, -.02], .032, .02, F, M)
     H.append(box("block", [0, .085, -.02], [.11, .07, .1], HULL, round=.15))
@@ -160,10 +157,10 @@ def spotlight_round():
     y = .45
     foot(.17, H, F, M, h=.05)
     F.append(cyl("stem", [0, .16, 0], .055, .08, FRAME, round=.15))
-    F.append(box("yoke_bar", [0, .19, -.02], [.4, .05, .09], FRAME, round=.15))
-    F.append(grp("yoke", [box("cheek", [.24, .33, -.02], [.035, .25, .07], FRAME, round=.15),
-                          box("knee", [.21, .21, -.02], [.1, .045, .09], FRAME, round=.15, rotate=[0, 0, 40]),
-                          cyl("eye", [.24, y, -.02], .055, .037, FRAME, axis="x", round=.15)], mirror="x"))
+    def corner(x, y0, c): return box("mitre", [x, y0, -.02], [c*2**.5, c*2**.5, .3], FRAME, rotate=[0, 0, 45], mode="sub", mirror="x")
+    F.append(grp("yoke", [box("outer", [0, .32, -.02], [.515, .3, .07], FRAME, round=.08), corner(.2575, .17, .075),
+                          grp("inside", [box("gap", [0, .415, -.02], [.445, .4, .2], FRAME), corner(.2225, .215, .058)], mode="sub")]))
+    F.append(grp("yoke_eyes", [cyl("eye", [.24, y, -.02], .055, .037, FRAME, axis="x", round=.15)], mirror="x"))
     F.append(grp("pin_boss", [cyl("boss", [.21, y, -.02], .05, .04, FRAME, axis="x", round=.1)], mirror="x"))
     pivot("tilt_pin", [.256, y, -.02], .032, .02, F, M)
     H.append(grp("drum", [cyl("can", [0, y, -.02], .2, .24, HULL, axis="z", round=.12),
@@ -178,7 +175,7 @@ def spotlight_round():
     H.append(grp("fins", [cyl("fin", [0, y, -.175], .185, .016, HULL, axis="z", round=.3, repeat=lin(nz=3, sz=.034))]))
     F.append(cyl("back_cap", [0, y, -.23], .09, .05, FRAME, axis="z", round=.25))
     F.append(cyl("hinge", [0, y+.222, .145], .014, .3, FRAME, axis="x", round=.2))
-    H.append(box("visor", [0, y+.246, .205], [.3, .016, .13], HULL, round=.2, rotate=[-18, 0, 0]))
+    H.append(box("visor", [0, y+.233, .205], [.3, .016, .13], HULL, round=.2, rotate=[-10, 0, 0]))
     H.append(box("top_box", [0, y+.2, -.01], [.13, .06, .15], HULL_L, round=.2))
     P["Accent"].append(box("tag", [0, y+.227, -.01], [.05, .012, .09], ACCENT))
     gland(P, "gland", [0, y-.04, -.252], "-z")

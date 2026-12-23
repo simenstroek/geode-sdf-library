@@ -1,0 +1,586 @@
+{
+ "about": "Four-way flanged cross in the x-y plane: a calm round hub with a plain boss front and back, four swelled arms with neck bands, the set's flange on each (the lower one is the base, y=0).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "across",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      0.16,
+      0.6,
+      0.16
+     ],
+     "color": "#9aa0a6",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "up",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      0.16,
+      0.6,
+      0.16
+     ],
+     "color": "#9aa0a6",
+     "round": 0,
+     "blend": 0,
+     "axis": "y"
+    },
+    {
+     "name": "swell_x",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      0.206,
+      0.28,
+      0.206
+     ],
+     "color": "#9aa0a6",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "swell_y",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      0.206,
+      0.28,
+      0.206
+     ],
+     "color": "#9aa0a6",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "y"
+    },
+    {
+     "name": "hub",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      0.27,
+      0.19,
+      0.27
+     ],
+     "color": "#9aa0a6",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0.1
+     ],
+     "size": [
+      0.15,
+      0.03,
+      0.15
+     ],
+     "color": "#bcc1c5",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "z"
+    },
+    {
+     "name": "neck_x",
+     "brush": "cylinder",
+     "at": [
+      0.245,
+      0.34,
+      0
+     ],
+     "size": [
+      0.206,
+      0.04,
+      0.206
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "neck_up",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.585,
+      0
+     ],
+     "size": [
+      0.206,
+      0.04,
+      0.206
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "y"
+    },
+    {
+     "name": "neck_dn",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.09500000000000003,
+      0
+     ],
+     "size": [
+      0.206,
+      0.04,
+      0.206
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "y"
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "side_flanges",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "e",
+       "at": [
+        0.3,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        90,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#c4c8cb",
+         "round": 0.08,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.04
+         ],
+         "size": [
+          0.128,
+          0.06,
+          0.128
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "holes",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "radial": 8,
+          "radius": 0.109,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "hole",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.032,
+            0.024,
+            0.032
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        },
+        {
+         "name": "heads",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.109,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "head",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            -0.007
+           ],
+           "size": [
+            0.0272,
+            0.018,
+            0.0272
+           ],
+           "color": "#767c83",
+           "round": 0.2,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      0.64,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.02
+       ],
+       "size": [
+        0.272,
+        0.04,
+        0.272
+       ],
+       "color": "#c4c8cb",
+       "round": 0.08,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.04
+       ],
+       "size": [
+        0.128,
+        0.06,
+        0.128
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "holes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 8,
+        "radius": 0.109,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.04
+         ],
+         "size": [
+          0.032,
+          0.024,
+          0.032
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "heads",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0.109,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          -0.007
+         ],
+         "size": [
+          0.0272,
+          0.018,
+          0.0272
+         ],
+         "color": "#767c83",
+         "round": 0.2,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      0.04,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.02
+       ],
+       "size": [
+        0.272,
+        0.04,
+        0.272
+       ],
+       "color": "#c4c8cb",
+       "round": 0.08,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.04
+       ],
+       "size": [
+        0.128,
+        0.06,
+        0.128
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "holes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 8,
+        "radius": 0.109,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.04
+         ],
+         "size": [
+          0.032,
+          0.024,
+          0.032
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "heads",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0.109,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          -0.007
+         ],
+         "size": [
+          0.0272,
+          0.018,
+          0.0272
+         ],
+         "color": "#767c83",
+         "round": 0.2,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.34,
+      0.12
+     ],
+     "size": [
+      0.056,
+      0.014,
+      0.056
+     ],
+     "color": "#d98a2b",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

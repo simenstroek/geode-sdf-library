@@ -1,0 +1,436 @@
+{
+ "about": "Two parallel pipes (0.304 apart) with the set's flange on all four ends, held by one split clamp: two straps, a web, a plain clamp block with one big bolt each side, a lifting tab on top and a foot under. Base y=0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "tubes",
+     "at": [
+      0,
+      0.28800000000000003,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.304,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "tubes",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.16,
+        0.84,
+        0.16
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    },
+    {
+     "name": "sleeves",
+     "at": [
+      0,
+      0.28800000000000003,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       2,
+       1
+      ],
+      "steps": [
+       0.54,
+       0.304,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "sleeves",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.196,
+        0.05,
+        0.196
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    },
+    {
+     "name": "straps",
+     "at": [
+      0,
+      0.28800000000000003,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.304,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "straps",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.244,
+        0.15,
+        0.244
+       ],
+       "color": "#767c83",
+       "round": 0.15,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    },
+    {
+     "name": "web",
+     "brush": "cube",
+     "at": [
+      0,
+      0.28800000000000003,
+      0
+     ],
+     "size": [
+      0.15,
+      0.304,
+      0.17
+     ],
+     "color": "#767c83",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "blocks",
+     "brush": "cube",
+     "at": [
+      0,
+      0.28800000000000003,
+      0
+     ],
+     "size": [
+      0.13,
+      0.1,
+      0.34
+     ],
+     "color": "#bcc1c5",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "foot",
+     "brush": "cube",
+     "at": [
+      0,
+      0.012,
+      0
+     ],
+     "size": [
+      0.16,
+      0.024,
+      0.22
+     ],
+     "color": "#767c83",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "tab",
+     "brush": "cube",
+     "at": [
+      0,
+      0.5800000000000001,
+      0
+     ],
+     "size": [
+      0.09,
+      0.09,
+      0.09
+     ],
+     "color": "#767c83",
+     "round": 0.12,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "flanges",
+     "at": [
+      0,
+      0.28800000000000003,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.304,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "pair",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "e",
+         "at": [
+          0.42,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          90,
+          0
+         ],
+         "children": [
+          {
+           "name": "disc",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.02
+           ],
+           "size": [
+            0.272,
+            0.04,
+            0.272
+           ],
+           "color": "#c4c8cb",
+           "round": 0.08,
+           "blend": 0,
+           "axis": "z"
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.128,
+            0.06,
+            0.128
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mode": "sub"
+          },
+          {
+           "name": "holes",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "mode": "sub",
+           "repeat": {
+            "radial": 8,
+            "radius": 0.109,
+            "axis": "z"
+           },
+           "children": [
+            {
+             "name": "hole",
+             "brush": "cylinder",
+             "at": [
+              0,
+              0,
+              0.04
+             ],
+             "size": [
+              0.032,
+              0.024,
+              0.032
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0,
+             "axis": "z"
+            }
+           ]
+          },
+          {
+           "name": "heads",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "radial": 8,
+            "radius": 0.109,
+            "axis": "z"
+           },
+           "children": [
+            {
+             "name": "head",
+             "brush": "cylinder",
+             "at": [
+              0,
+              0,
+              -0.007
+             ],
+             "size": [
+              0.0272,
+              0.018,
+              0.0272
+             ],
+             "color": "#767c83",
+             "round": 0.2,
+             "blend": 0,
+             "axis": "z"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "bolt",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.28800000000000003,
+      0.175
+     ],
+     "size": [
+      0.066,
+      0.03,
+      0.066
+     ],
+     "color": "#c4c8cb",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "z"
+    },
+    {
+     "name": "tab_pin",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.59,
+      0
+     ],
+     "size": [
+      0.044,
+      0.12,
+      0.044
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tag",
+     "brush": "cube",
+     "at": [
+      0,
+      0.5700000000000001,
+      0.046
+     ],
+     "size": [
+      0.06,
+      0.04,
+      0.012
+     ],
+     "color": "#d98a2b",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  }
+ ]
+}

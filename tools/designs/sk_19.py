@@ -61,21 +61,22 @@ def telescoping():
     y = .25
     def tube(n, x0, x1, r, c=HULL):
         return [xc(n, x0, x1, r, c, y=y, round=.04), xc(n+"_lip", x0, x0+.05, r+.018, HULL_L, y=y, round=.15)]
-    hull = [*tube("stage_1", -.53, -.34, .12), *tube("stage_2", -.37, -.12, .165),
+    hull = [*tube("stage_2", -.30, -.12, .165),
             xc("drum", -.15, .33, .215, HULL, y=y, round=.05),
             xc("drum_band_a", -.15, -.07, .25, HULL_L, y=y, round=.12), xc("drum_band_b", .19, .28, .25, HULL_L, y=y, round=.12),
-            xc("tail", .31, .48, .17, HULL, y=y, round=.06), xc("tail_band", .40, .46, .19, HULL_L, y=y, round=.12),
-            xc("seam_drum", .055, .065, .3, DARK, y=y, mode="seam", blend=.008),
-            ring_x("pads", 6, .215, .06, HULL_L, [.2, .03, .11], y=y, round=.15)]
+            xc("tail", .31, .48, .17, HULL, y=y, round=.06), xc("tail_band", .40, .46, .19, HULL_L, y=y, round=.12)]
     frame = [xc("neck_a", -.583, -.52, R*1.1, FRAME, y=y), xc("neck_b", .47, .56, R*1.1, FRAME, y=y),
-             grp("keys", [box("key", [0, 0, 0], [.2, .022, .035], FRAME, round=.1)], at=[-.24, y, 0], repeat=rad(4, .172, "x")),
-             ring_x("clamps", 8, .255, .235, FRAME, [.06, .035, .07], y=y, round=.15),
-             ring_x("lugs", 4, .265, -.11, FRAME, [.11, .05, .06], y=y, phase=45, round=.15),
-             grp("rams", [grp("r", [cyl("barrel", [.02, 0, 0], .022, .18, STEEL, axis="x", round=.15), cyl("rod", [-.14, 0, 0], .012, .16, STEEL, axis="x"),
-                                    box("eye", [-.22, -.025, 0], [.04, .06, .03], FRAME, round=.15)], repeat=rad(2, .208, "x"))], at=[-.14, y, 0], rotate=[90, 0, 0])]
-    metal = [port("port_a", [-.62, y, 0], "-x"), port("port_b", [.6, y, 0], "+x")]
+             xc("slide_collar", -.53, -.47, .15, HULL_L, y=y, round=.15),
+             grp("ram", [xc("barrel", -.31, -.17, .032, HULL_D, y=0, z=.23, round=.12), xc("gland", -.325, -.295, .04, FRAME, y=0, z=.23, round=.15),
+                         box("clevis_drum", [-.163, .03, .207], [.05, .018, .08], FRAME, round=.15, mirror="y"),
+                         cyl("pin_drum", [-.17, 0, .23], .014, .1, STEEL, round=.2),
+                         box("clevis_slide", [-.495, .03, .19], [.05, .018, .12], FRAME, round=.15, mirror="y"),
+                         cyl("pin_slide", [-.495, 0, .23], .014, .1, STEEL, round=.2)], at=[0, y, 0], mirror="z")]
+    sleeve = [xc("sleeve", -.53, -.28, .115, STEEL, y=y),
+              grp("rod", [xc("rod", -.48, -.31, .017, STEEL, y=0, z=.23), box("eye", [-.495, 0, .23], [.045, .042, .045], STEEL, round=.4)], at=[0, y, 0], mirror="z")]
+    metal = sleeve + [port("port_a", [-.62, y, 0], "-x"), port("port_b", [.6, y, 0], "+x")]
     acc = [xc("mark", .10, .135, .222, ACCENT, y=y)]
-    return ("Telescoping coupling. Two sliding stages step up into a wide locking drum with two clamp bands, held by two small rams, and a short tail; "
+    return ("Telescoping coupling. Two sliding stages step up into a wide locking drum with two clamp bands; a bright inner sleeve slides between two side rams, and a short tail; "
             "both ends are the kit's main pipe flange with open bore. Runs along x, rests on y=0.",
             [L("Hull", hull, .5, .7), L("Frame", frame, .6, .7), L("Metal", metal, .35, 1), L("Accent", acc, .6, 0)])
 
@@ -98,8 +99,8 @@ def coupling_valve():
            box("lever", [.11, y+.247, 0], [.22, .022, .04], ACCENT, round=.2, rotate=[0, 0, 7]),
            box("grip", [.245, y+.265, 0], [.11, .036, .052], ACCENT, round=.6, rotate=[0, 0, 7])]
     pts = [[-.19, y-.09, .03], [-.19, .08, .08], [-.1, .025, .1], [.05, .025, .1], [.17, .07, .09], [.19, y-.09, .03]]
-    bronze = [{"name": "bypass", "points": [p+[.02] for p in pts], "color": BRONZE, "blend": 0},
-              cyl("gland", [.19, y-.095, .037], .032, .05, BRONZE, round=.15, mirror="x")]
+    bronze = [{"name": "bypass", "points": [p+[.01] for p in pts], "color": BRONZE, "blend": 0},
+              S("polygon", "fitting", [.19, y-.102, .037], [.048, .045, .048], BRONZE, points=6, mirror="x")]
     metal = [port("port_a", [-.33, y, 0], "-x"), port("port_b", [.33, y, 0], "+x")]
     return ("Coupling with ball valve. Ribbed grip sleeves either side of a ball case with bolted rings, lever on the stem above, a small bypass "
             "pipe in two glands below; main pipe flange at both ends. Runs along x, rests on y=0.",
@@ -146,8 +147,11 @@ def braided():
     for i in range(n):
         x = -Lx + 2*Lx*(i+.5)/n
         for t in (1, -1):
-            hose.append(grp(f"braid{i}{'ab'[t < 0]}", [cyl("cut", [0, 0, 0], .095, .022, DARK, rotate=[0, 0, 90+40*t])],
-                            at=[x, y, z(x)], rotate=[0, yaw(x), 0], mode="seam", blend=.006))
+            f, w = math.radians(90+40*t), math.radians(yaw(x))
+            d = [-math.sin(f)*math.cos(w), math.cos(f), math.sin(f)*math.sin(w)]
+            c = [x, y, z(x)]
+            hose.append({"name": f"braid{i}{'ab'[t < 0]}", "brush": "cylinder", "from": [round(a-.011*b, 5) for a, b in zip(c, d)],
+                         "to": [round(a+.011*b, 5) for a, b in zip(c, d)], "radius": .095, "color": DARK, "mode": "seam", "blend": .006})
     metal = []
     for s, nm in ((-1, "a"), (1, "b")):
         piece = lambda n, d, w, r, c: cyl(f"{n}_{nm}", [s*(Lx+d), y, s*A], r, w, c, axis="x", round=.1)
@@ -204,9 +208,11 @@ def manifold():
              S("polygon", "gland_mid", [0, y+.255, 0], [.095, .04, .095], FRAME, points=6),
              grp("union_lugs", [box("lug", [0, 0, 0], [.028, .03, .04], FRAME, round=.15)], at=[.407, y, 0], repeat=rad(6, .118, "x"), mirror="x")]
     metal = [port("port_a", [-.5, y, 0], "-x"), port("port_b", [.5, y, 0], "+x"),
-             port("port_front", [-.17, y, .235], "+z"), port("port_back", [.17, y, -.235], "-z")]
-    acc = [wheel("wheel_a", [-.31, y+.265, 0], .1), wheel("wheel_b", [0, y+.36, 0], .12), wheel("wheel_c", [.31, y+.265, 0], .1)]
-    return ("Valve manifold. A header pipe with four main pipe flanges (both ends, one front, one back), three bonnets with hex glands and spoked "
+             port("port_front", [-.17, y, .235], "+z"), port("port_back", [.17, y, -.235], "-z"),
+             cyl("blind", [.17, y, -.249], FR, .03, HULL, axis="z", round=.1), cyl("blind_boss", [.17, y, -.27], .045, .02, HULL_L, axis="z", round=.2),
+             grp("blind_bolts", [cyl("head", [0, 0, 0], .016, .022, STEEL, axis="z", round=.2)], at=[.17, y, -.27], repeat=rad(8, .109, "z"))]
+    acc = [wheel("wheel_a", [-.31, y+.265, 0], .1), wheel("wheel_b", [0, y+.36, 0], .12), wheel("wheel_c", [.31, y+.265, 0], .1, c=RED)]
+    return ("Valve manifold. A header pipe with four main pipe flanges (both ends, one front, one back with a bolted blind cover), three bonnets with hex glands and spoked "
             "handwheels, the middle one taller. Runs along x, rests on y=0.",
             [L("Hull", hull, .5, .7), L("Frame", frame, .5, .9), L("Metal", metal, .35, 1), L("Accent", acc, .6, 0)])
 
