@@ -326,7 +326,7 @@ def hat_chullo():
         flaps.append(spl(f"trim{s}", [(s*.098, y0-.046, .082, .010), (s*.106, y0-.084, .042, .010), (s*.104, y0-.120, 0, .010), (s*.106, y0-.084, -.042, .010), (s*.098, y0-.046, -.082, .010)], CREAM, 0))
     return ("Mass: a knitted dome as a hollow lathe that runs down into two ear flaps. Cut: the face opening and the nape, leaving the flaps. Added: colour bands with diamond rows (radial repeats), cream edging on the flaps, the long crown curling to one side with its tassel, a plaited cord and tassel under each flap.",
             tags("hat", ["chullo", "knit cap", "beanie", "earflap hat", "andean hat"], {"Cloth": mat("wool")}, mount="surface", setting=["mountain", "home"]),
-            [L("Cloth", [grp("turned", [cap]+flaps+tip+cords, rotate=[0, -32, 0])], .93)])
+            [L("Cloth", [grp("turned", [cap]+flaps+tip+cords, rotate=[0, 6, 0])], .93)])
 
 
 # ---------------------------------------------------------------- skeins of wool

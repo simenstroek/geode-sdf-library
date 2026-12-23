@@ -36,7 +36,7 @@ def pouch_silk():
     a, b, c, cy = .165, .145, .105, .145
     front = lambda x, y, s=1: c*math.sqrt(max(.02, 1-(x/a)**2-((y-cy)/b)**2))*s
     body = [ball("belly", [0, cy, 0], [2*a, 2*b, 2*c], C),
-            ball("base", [0, .075, 0], [.27, .15, .18], C, blend=.04),
+            ball("base", [0, .062, 0], [.25, .12, .15], C, blend=.012),
             cyl("neck", [0, .30, 0], .055, .07, C, blend=.05)]
     folds = []
     for i, x in enumerate((-.10, -.05, 0, .05, .10)):
@@ -53,16 +53,16 @@ def pouch_silk():
     tie = [ring("tie", .298, .318, .068, .045, RD),
            grp("beads", [ball("wrap", [0, 0, 0], [.022, .03, .022], C)], at=[0, .325, 0], repeat=rad(14, .058))]
     # embroidery: flat patches clipped once per colour by an inflated belly
-    def patch(n, col, discs):
-        return grp(n, [cyl(f"{n}{i}", [x, y, .08], r, .12, col, axis="z") for i, (x, y, r) in enumerate(discs)]
+    def patch(n, col, discs, extra=()):
+        return grp(n, [cyl(f"{n}{i}", [x, y, .08], r, .12, col, axis="z", **({"mirror": "x"} if x else {})) for i, (x, y, r) in enumerate(discs)] + list(extra)
                    + [ball("clip", [0, cy, 0], [2*a+.008, 2*b+.008, 2*c+.008], col, mode="intersect")])
-    def flower(x, y, s): return [(x+s*math.cos(math.radians(90+72*k)), y+s*math.sin(math.radians(90+72*k)), s*.68) for k in range(5)]
-    red = flower(0, .135, .023) + flower(-.085, .09, .015) + flower(.085, .09, .015)
-    pink = flower(-.052, .165, .0135) + flower(.056, .162, .0135) + flower(0, .065, .014)
-    gold = [(0, .135, .014), (-.085, .09, .009), (.085, .09, .009), (-.052, .165, .008), (.056, .162, .008), (0, .065, .009)]
-    greens = [(-.045, .10, .014), (-.03, .089, .010), (.045, .10, .014), (.03, .089, .010), (-.11, .125, .012), (.11, .125, .012), (-.035, .195, .009), (.035, .195, .009), (0, .188, .011)]
-    blue = flower(-.112, .155, .0095) + flower(.112, .155, .0095) + flower(0, .20, .010)
-    emb = [patch("blue", "#3d6ea8", blue), patch("leaves", "#4f8a58", greens), patch("red", "#b8382c", red), patch("pink", "#d4707a", pink), patch("hearts", "#d9a834", gold)]
+    def flowers(n, col, at):
+        return patch(n, col, [], [grp(f"{n}{i}{side}", [cyl("petal", [0, 0, 0], s*.68, .12, col, axis="z")], at=[side*x, y, .08], repeat=rad(5, s, "z"))
+                                  for i, (x, y, s) in enumerate(at) for side in ((1, -1) if x else (1,))])
+    gold = [(0, .135, .014), (.085, .09, .009), (.052, .165, .008), (0, .065, .009)]
+    greens = [(.045, .10, .014), (.03, .089, .010), (.11, .125, .012), (.035, .195, .009), (0, .188, .011)]
+    emb = [flowers("blue", "#3d6ea8", [(.112, .155, .0095), (0, .20, .010)]), patch("leaves", "#4f8a58", greens),
+           flowers("red", "#b8382c", [(0, .135, .023), (.085, .09, .015)]), flowers("pink", "#d4707a", [(.054, .163, .0135), (0, .065, .014)]), patch("hearts", "#d9a834", gold)]
     cords = [spl("cord", [(.05, .308, .045, .0115), (.115, .282, .055, .011), (.165, .22, .05, .011), (.198, .16, .03, .011), (.205, .135, .025, .011)], RD, mirror="x")]
     tas = grp("tassel", [cyl("knot", [0, .128, 0], .018, .026, RDD, round=.3), cyl("band_blue", [0, .108, 0], .021, .017, "#2f5d9a"), cyl("band_gold", [0, .092, 0], .0225, .017, "#d9a834"),
                          grp("brush", [lathe("fringe", [0, .042, 0], [[.039, -.042], [.033, -.02], [.022, .02], [.018, .044]], RD),
