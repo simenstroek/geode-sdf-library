@@ -58,10 +58,11 @@ def cable_drum():
             lines("back_line", follow("cover", [(-.35, -.27, .0925), (.35, -.27, .0925), (.35, .25, .0925), (-.35, .25, .0925)], margin=.06, corner=.05, cut=[2], inside=(0, 0, .05), t=.02), d=.008)]
     disc, heads = tool_disc()
     frames = grp("frames", side, mirror="x")
-    flange_ = grp("flanges", [xc("disc", .262, 0, Z, R, .05, HULL_L, round=.3),
-                              xc("dish", .295, 0, Z, R-.055, .045, HULL_L, mode="sub", blend=.006),
-                              xc("hub", .275, 0, Z, .10, .05, HULL_L, round=.2, blend=.012),
-                              grp("spokes", [box("spoke", [.272, .18, 0], [.022, .19, .032], HULL_L, round=.3, blend=.01)], at=[0, 0, Z], repeat=rad(6, 0, "x"))], mirror="x")
+    flange_ = grp("flanges", [xc("disc", .27, 0, Z, R, .10, HULL_L, round=0),
+                              box("rim_faces", [.27, 0, Z], [.07, 1, 1], HULL_L, mode="intersect", blend=.016, chamfer=True),
+                              xc("recess", .312, 0, Z, R-.048, .066, HULL_D, mode="sub", blend=.006),
+                              xc("hub", .272, 0, Z, .10, .06, HULL_L, round=.1, blend=.026),
+                              grp("spokes", [box("spoke", [.272, .185, 0], [.058, .22, .05], HULL_L, blend=.044)], at=[0, 0, Z], repeat=rad(6, 0, "x"), blend=.044)], mirror="x")
 
     def winding(n, x0, x1, ro):
         k = max(2, round((x1-x0)/.05)); p = (x1-x0)/k
@@ -104,22 +105,24 @@ def motor():
 def drill_auger():
     body, bolts, hose = motor()
     disc, heads = tool_disc(*body)
-    z0, z1, pitch, turns = .55, 1.30, .30, 2.5
-    n = int(turns*12)
-    blades = []
-    for i in range(n):
-        f = i/(n-1); z = z0+pitch*i/12; r = .36-.25*f
-        tilt = math.degrees(math.atan(pitch/(2*math.pi*r*.7)))
-        blades.append(grp(f"blade{i}", [box("leaf", [0, r*.5, 0], [r*.58+.012, r, .046-.018*f], HULL_L, rotate=[0, tilt, 0], cone=-.0, blend=0)],
-                          at=[0, 0, z], rotate=[0, 0, i*360/12], blend=.014))
-    core = [zc("socket", .50, .62, .105, HULL_D, round=.1),
-            zl("shaft", [[.085, .55], [.07, .9], [.055, 1.15], [.045, 1.33]], HULL_D, blend=.01)]
-    flight = grp("screw", [*core, *blades])
+    z0, z1, pitch, turns, per = .58, 1.30, .27, 2.5, 9
+    n = int(turns*per)
+    core_r = lambda z: .12-.07*min(1, max(0, (z-z0)/(z1-z0)))
+    def helix(name, off, tube, c):
+        pts = []
+        for i in range(n+1):
+            a = 2*math.pi*i/per; z = z0+pitch*i/per; f = i/n
+            r = core_r(z)+off*(1-.45*f)
+            pts.append([round(-r*math.sin(a), 4), round(r*math.cos(a), 4), round(z, 4), round(tube*(1-.3*f), 4)])
+        return {"name": name, "points": pts, "curvature": 1, "spline_behavior": "smooth", "color": c, "blend": .034}
+    core = [zc("socket", .50, .62, .13, HULL_D, round=.1),
+            zl("shaft", [[.12, .56], [.10, .75], [.08, 1.0], [.05, 1.30], [.045, 1.34]], HULL_D, blend=.01)]
+    flight = grp("screw", [*core, *[helix(f"web{i}", off, .019, HULL_L) for i, off in enumerate((.016, .044, .072))],
+                           helix("edge", .100, .021, HULL_D)])
     tip = [zl("pilot", [[.075, 1.30], [.07, 1.36], [0, 1.56]], STEEL),
            ]
-    teeth = grp("teeth", [box("tooth", [0, .37, z0+.005], [.05, .07, .03], STEEL, cone=.8, rotate=[0, 18, 0], round=.05)])
     return ("Auger drill on the standard tool disc (back z=0). A one-piece drum motor with collar, saddle cover and side covers, a hose into its side; "
-            "a tapering screw flight on a stepped core with a hardened pilot point.",
+            "a tapering twisted screw flight grown out of a conical shaft with a hardened pilot point.",
             layers([disc], [flight], [heads, *bolts, grp("tip", tip)], hose))
 
 
@@ -249,19 +252,45 @@ def shear_jaws():
              cut("edge_y", [.18, .21, .4], [.07, .07, .8], HULL, rotate=[0, 0, 45], mirror="x", blend=.012),
              box("top_cap", [0, .22, .31], [.22, .08, .17], HULL_L, round=.2, blend=.02)]
     cp = [(.40, -.22), (.68, -.24), (.78, -.14), (.78, .13), (.66, .23), (.40, .16)]
-    cheeks = grp("cheeks", [prism("cheek", cp, .075, HULL_L, x=.14), lines("cheek_line", face("rim", .1775, cp, margin=.032, corner=.03, open=[5], t=.03), d=.008)], mirror="x")
+    cheeks = grp("cheeks", [box("cheek", [.14, -.005, .59], [.075, .44, .38], HULL_L, round=.12), cut("nose", [.14, .24, .78], [.2, .17, .17], HULL_L, rotate=[45, 0, 0])], mirror="x")
     disc, heads = tool_disc(*base)
+
+    from panel_lines import inset
+    W = .17
+
+    def taper_cuts():       # both side faces close in toward the tip: half width .085 at z .9, .045 at 1.42
+        t = math.atan(.04/.52); nx, nz = math.cos(t), math.sin(t)
+        return cut("side_taper", [.065+.1*nx, 0, 1.16+.1*nz], [.2, 1.2, .9], HULL_L, rotate=[0, -math.degrees(t), 0], mirror="x", blend=.006)
+
+    def pocket(n, *polys):  # a sunk side panel each face: the jaw's own outline moved in
+        return grp(n, [prism(f"p{i}", inset(q, [m]*len(q) if not isinstance(m, list) else m), .2, HULL_D, x=.145) for i, (q, m) in enumerate(polys)],
+                   mode="sub", mirror="x", blend=.008)
+
+    def chamfer(n, a, b, c=HULL_L):  # 45 degrees off both corners of the back edge a -> b
+        l = math.dist(a, b)
+        return grp(n, [box("bevel", [W/2, 0, 0], [.05, .05, l+.02], c, rotate=[0, 0, 45], mirror="x")],
+                   at=[0, (a[1]+b[1])/2, (a[0]+b[0])/2], rotate=[ang(a, b), 0, 0], mode="sub", blend=.004)
 
     up_shank = [(.57, .05), (1.02, .09), (1.02, .26), (.60, .24), (.55, .17)]
     up_hook = [(.98, .09), (1.28, -.02), (1.18, .20), (.98, .26)]
     up_tip = [(1.28, -.02), (1.42, -.17), (1.36, .02), (1.18, .20)]
-    upper = grp("upper_jaw", [prism("shank", up_shank, .14, HULL_L), prism("hook", up_hook, .14, HULL_L, blend=.008), prism("tip", up_tip, .14, HULL_L, blend=.006),
-                              grp("teeth", [box("notch", [0, .082, .80], [.3, .045, .045], HULL_L, rotate=[45, 0, 0])], repeat=lin(nz=4, sz=.075), mode="sub", blend=.006),
-                              lines("jaw_line", face("flat", .07, [(.62, .11), (.98, .13), (.98, .23), (.62, .215)], margin=.012, corner=.012, open=[1], t=.03), d=.008)])
+    upper = grp("upper_jaw", [prism("shank", up_shank, W, HULL_L), prism("hook", up_hook, W, HULL_L, blend=.008), prism("tip", up_tip, W, HULL_L, blend=.006),
+                              chamfer("back_b", (.98, .26), (1.18, .20)), chamfer("back_c", (1.18, .20), (1.36, .02)),
+                              taper_cuts(),
+                              pocket("side_pocket", ([(.78, .125), (1.06, .12), (1.17, .165), (.78, .215)], 0))])
     lp = [(.57, -.24), (1.30, -.31), (1.34, -.25), (.95, -.158), (.57, -.07)]
-    lower = grp("lower_jaw", [prism("jaw", lp, .14, HULL_L),
-                              grp("teeth", [box("tooth", [0, -.165, .97], [.09, .05, .05], HULL_L, rotate=[45+11, 0, 0])], blend=0),
-                              *[grp(f"tooth{i}", [box("tooth", [0, -.175-.02*i, 1.04+.075*i], [.085, .042, .042], HULL_L, rotate=[56, 0, 0], round=.1)], blend=.004) for i in range(3)]])
+    lower = grp("lower_jaw", [prism("jaw", lp, W, HULL_L), chamfer("belly", (.57, -.24), (1.30, -.31)), taper_cuts(),
+                              pocket("side_pocket", ([(.76, -.228), (1.25, -.275), (.95, -.192), (.76, -.15)], 0))])
+
+    # bolted cutter strips along the biting edges, their teeth pointing across the gap
+    def strip(n, a, b, w, up):  # a -> b is the jaw's edge (z, y); up = +1: the strip's teeth point up
+        l = math.dist(a, b); d = ang(a, b)
+        kids = [box("strip", [0, -up*.014, 0], [w, .046, l], FRAME, round=.08),
+                grp("teeth", [box("tooth", [0, up*.01, 0], [w-.03, .036, .036], FRAME, rotate=[45, 0, 0])], repeat=lin(nz=int(l/.085), sz=.075))]
+        kids.append(grp("bolts", [xc("nut", w/2, -up*.016, 0, .012, .016, STEEL)], mirror="x", repeat=lin(nz=max(2, int(l/.12)), sz=.11)))
+        at = [0, (a[1]+b[1])/2, (a[0]+b[0])/2]
+        return grp(n, kids, at=at, rotate=[d, 0, 0])
+    strips = [strip("cut_low", (.80, -.122), (1.27, -.233), .13, 1), strip("cut_up", (.76, .067), (1.00, .088), .165, -1)]
     hubs = grp("discs", [xc("disc_up", .205, P1[1], P1[0], .12, .07, HULL, round=.15), xc("disc_low", .205, P2[1], P2[0], .12, .07, HULL, round=.15),
                          xc("ring_up", .245, P1[1], P1[0], .075, .03, HULL_L, round=.15), xc("ring_low", .245, P2[1], P2[0], .075, .03, HULL_L, round=.15)], mirror="x")
     f, s = ram("ram", (.32, .32), (.76, .28), .05)
@@ -270,11 +299,10 @@ def shear_jaws():
     hose = grp("hoses", [cable("hose", [[.10, .25, .28], [.17, .34, .30], [.22, .28, .40], [.24, .15, .43], [.215, .02, .42], [.17, -.02, .43]], .026),
                          ], mirror="x")
     glands = [grp("glands", [xc("g", .185, -.02, .43, .04, .03, STEEL), cyl("h", [.095, .25, .28], .04, .04, STEEL, round=.25)], mirror="x"),
-              grp("pins", [xc("pa", .255, P1[1], P1[0], .033, .045, STEEL), xc("pb", .255, P2[1], P2[0], .033, .045, STEEL)], mirror="x"),
-              grp("slew_bolts", [zc("nut", .18, .2, .018, STEEL)], repeat=rad(10, .218, "z"))]
-    return ("Hydraulic shears on the standard tool disc (back z=0). A rotary base carries a block with two cheek plates; a hooked upper jaw and a "
-            "serrated lower jaw on two big pivot discs, a ram over the top and a hose down each side.",
-            layers([disc, grp("body", block), cheeks, upper, lower, hubs], [grp("ram", [f, *lugs])], [heads, *s, *glands], [hose]))
+              grp("pins", [xc("pa", .255, P1[1], P1[0], .033, .045, STEEL), xc("pb", .255, P2[1], P2[0], .033, .045, STEEL)], mirror="x")]
+    return ("Hydraulic shears on the standard tool disc (back z=0). A rotary base carries a block with two cheek plates; tapered, pocketed hooked upper and "
+            "lower jaws with bolted toothed cutter strips on two big pivot discs, a ram over the top and a hose down each side.",
+            layers([disc, grp("body", block), cheeks, upper, lower, hubs], [grp("ram", [f, *lugs]), *strips], [heads, *s, *glands], [hose]))
 
 
 # ---- suction foot ----
