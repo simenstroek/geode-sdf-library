@@ -1,0 +1,495 @@
+{
+ "about": "Edge cover: caps a hull edge. A cast C section with broad chamfers and three filleted ribs near each end, a latched hatch with 45 degree corners in a pocket, and a joint square across at each end. Its two lips sit on z = 0; tiles along x (ribs and bolts stay inside the ends).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "cover",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "section",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.075
+         ],
+         "size": [
+          1.0,
+          0.29,
+          0.15
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.145,
+          0.15
+         ],
+         "size": [
+          1.02,
+          0.09192388155425119,
+          0.09192388155425119
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "band",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.009,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "section",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "body",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.082
+           ],
+           "size": [
+            1.0,
+            0.318,
+            0.164
+           ],
+           "color": "#bcc1c5",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "cham",
+           "brush": "cube",
+           "at": [
+            0,
+            0.159,
+            0.164
+           ],
+           "size": [
+            1.02,
+            0.09192388155425119,
+            0.09192388155425119
+           ],
+           "color": "#bcc1c5",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ],
+           "mirror": "y"
+          }
+         ]
+        },
+        {
+         "name": "ribs",
+         "at": [
+          0.34,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "rib",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.1
+           ],
+           "size": [
+            0.024,
+            0.44,
+            0.24
+           ],
+           "color": "#bcc1c5",
+           "round": 0.3,
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             3,
+             1,
+             1
+            ],
+            "steps": [
+             0.044,
+             0,
+             0
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        1.04,
+        0.17,
+        0.1
+       ],
+       "color": "#62686f",
+       "round": 0.24,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "pocket",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "cut",
+         "at": [
+          0,
+          0,
+          0.141
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "plate",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.015
+           ],
+           "size": [
+            0.49,
+            0.13,
+            0.03
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "clip",
+           "brush": "cube",
+           "at": [
+            0.245,
+            0.065,
+            0.015
+           ],
+           "size": [
+            0.03959797974644667,
+            0.03959797974644667,
+            0.09
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            0,
+            0,
+            45
+           ],
+           "mirror": "xy"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "trim",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "end_line",
+       "brush": "cube",
+       "at": [
+        0.427,
+        0,
+        0.1
+       ],
+       "size": [
+        0.008,
+        0.5,
+        0.3
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.007,
+       "mode": "seam",
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "hatch",
+     "at": [
+      0,
+      0,
+      0.139
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0085
+       ],
+       "size": [
+        0.466,
+        0.108,
+        0.017
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.233,
+        0.054,
+        0.0085
+       ],
+       "size": [
+        0.031112698372208092,
+        0.031112698372208092,
+        0.051000000000000004
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mirror": "xy"
+      }
+     ]
+    },
+    {
+     "name": "latch",
+     "brush": "cube",
+     "at": [
+      0.11,
+      0.05,
+      0.159
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.018
+     ],
+     "color": "#767c83",
+     "round": 0.15,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "latch_bar",
+     "brush": "cylinder",
+     "at": [
+      0.11,
+      0.062,
+      0.17
+     ],
+     "size": [
+      0.018,
+      0.062,
+      0.018
+     ],
+     "color": "#c4c8cb",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "hatch_bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.198,
+        0.026,
+        0.16055
+       ],
+       "size": [
+        0.026,
+        0.0143,
+        0.026
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.198,
+        0.026,
+        0.169
+       ],
+       "size": [
+        0.0143,
+        0.0156,
+        0.0143
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "end_bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.464,
+        0.045,
+        0.15489999999999998
+       ],
+       "size": [
+        0.028,
+        0.015400000000000002,
+        0.028
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.464,
+        0.045,
+        0.164
+       ],
+       "size": [
+        0.015400000000000002,
+        0.0168,
+        0.015400000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

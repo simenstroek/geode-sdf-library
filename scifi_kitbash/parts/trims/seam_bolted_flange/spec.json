@@ -1,5 +1,5 @@
 {
- "about": "Bolted flange joint: two angle flanges back to back over a dark gasket, bolted through each other and down to the hull. Joins two hull sections; back flat on z = 0, tiles along x (bolts on a 0.25 pitch, gussets on 0.5).",
+ "about": "Bolted flange joint: two welded angle flanges with gussets, back to back over a gasket, bolted through each other and down to the hull. Joins two hull sections; back flat on z = 0, tiles along x (bolts on a 0.25 pitch, gussets on 0.5).",
  "layers": [
   {
    "name": "Hull",
@@ -7,172 +7,199 @@
    "metallic": 0.4,
    "shapes": [
     {
-     "name": "leaf",
-     "at": [
-      0,
-      0.1,
-      0
-     ],
-     "blend": 0,
-     "mirror": "y",
-     "children": [
-      {
-       "name": "body",
-       "brush": "cube",
-       "at": [
-        0,
-        0,
-        0.015
-       ],
-       "size": [
-        1.0,
-        0.16,
-        0.03
-       ],
-       "color": "#62686f",
-       "round": 0,
-       "blend": 0
-      },
-      {
-       "name": "cham",
-       "brush": "cube",
-       "at": [
-        0,
-        0.08,
-        0.03
-       ],
-       "size": [
-        1.02,
-        0.011313708498984762,
-        0.011313708498984762
-       ],
-       "color": "#62686f",
-       "round": 0,
-       "blend": 0,
-       "mode": "sub",
-       "rotate": [
-        45,
-        0,
-        0
-       ],
-       "mirror": "y"
-      }
-     ]
-    },
-    {
-     "name": "web",
-     "at": [
-      0,
-      0.024,
-      0
-     ],
-     "blend": 0,
-     "mirror": "y",
-     "children": [
-      {
-       "name": "body",
-       "brush": "cube",
-       "at": [
-        0,
-        0,
-        0.0625
-       ],
-       "size": [
-        1.0,
-        0.036,
-        0.125
-       ],
-       "color": "#9aa0a6",
-       "round": 0,
-       "blend": 0
-      },
-      {
-       "name": "cham",
-       "brush": "cube",
-       "at": [
-        0,
-        0.018,
-        0.125
-       ],
-       "size": [
-        1.02,
-        0.011313708498984762,
-        0.011313708498984762
-       ],
-       "color": "#9aa0a6",
-       "round": 0,
-       "blend": 0,
-       "mode": "sub",
-       "rotate": [
-        45,
-        0,
-        0
-       ],
-       "mirror": "y"
-      }
-     ]
-    },
-    {
-     "name": "gusset",
+     "name": "angle",
      "at": [
       0,
       0,
       0
      ],
      "blend": 0,
-     "repeat": {
-      "linear": [
-       2,
-       1,
-       1
-      ],
-      "steps": [
-       0.5,
-       0,
-       0
-      ]
-     },
      "mirror": "y",
      "children": [
       {
-       "name": "rib",
-       "brush": "cube",
+       "name": "leaf",
        "at": [
         0,
-        0.072,
-        0.065
-       ],
-       "size": [
-        0.022,
-        0.066,
-        0.09
-       ],
-       "color": "#bcc1c5",
-       "round": 0,
-       "blend": 0
-      },
-      {
-       "name": "slope",
-       "brush": "cube",
-       "at": [
-        0,
-        0.155,
-        0.13
-       ],
-       "size": [
         0.1,
-        0.2,
-        0.2
+        0
        ],
-       "color": "#bcc1c5",
-       "round": 0,
        "blend": 0,
-       "mode": "sub",
-       "rotate": [
-        36.87,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.015
+         ],
+         "size": [
+          1.0,
+          0.16,
+          0.03
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.08,
+          0.03
+         ],
+         "size": [
+          1.02,
+          0.011313708498984762,
+          0.011313708498984762
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "web",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "blend": 0.012,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.0625
+         ],
+         "size": [
+          1.0,
+          0.036,
+          0.125
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.018,
+          0.125
+         ],
+         "size": [
+          1.02,
+          0.011313708498984762,
+          0.011313708498984762
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "gusset",
+       "at": [
+        0,
         0,
         0
+       ],
+       "blend": 0.009,
+       "repeat": {
+        "linear": [
+         2,
+         1,
+         1
+        ],
+        "steps": [
+         0.5,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "rib",
+         "brush": "cube",
+         "at": [
+          0,
+          0.072,
+          0.065
+         ],
+         "size": [
+          0.022,
+          0.066,
+          0.09
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "slope",
+         "brush": "cube",
+         "at": [
+          0,
+          0.155,
+          0.13
+         ],
+         "size": [
+          0.1,
+          0.2,
+          0.2
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          36.87,
+          0,
+          0
+         ]
+        }
        ]
+      },
+      {
+       "name": "trim",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
       }
      ]
     }

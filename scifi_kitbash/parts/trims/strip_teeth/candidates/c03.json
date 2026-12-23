@@ -1,0 +1,342 @@
+{
+ "about": "Toothed strip: sixteen block teeth cast in one piece with their bed, between two machined rails held by countersunk screws; a drive track, heat sink or grip edge. Back flat on z = 0, tiles along x (teeth on a 0.0625 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.6,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "rack",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bed",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.014
+       ],
+       "size": [
+        1.0,
+        0.24,
+        0.028
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "recess",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.028
+       ],
+       "size": [
+        1.02,
+        0.2,
+        0.024
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "tooth",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.009,
+       "repeat": {
+        "linear": [
+         16,
+         1,
+         1
+        ],
+        "steps": [
+         0.0625,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "block",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.052
+         ],
+         "size": [
+          0.038,
+          0.214,
+          0.083
+         ],
+         "color": "#bcc1c5",
+         "round": 0.08,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.107,
+          0.0935
+         ],
+         "size": [
+          0.1,
+          0.045,
+          0.045
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        },
+        {
+         "name": "lead",
+         "brush": "cube",
+         "at": [
+          0.019,
+          0,
+          0.0935
+         ],
+         "size": [
+          0.017,
+          0.3,
+          0.017
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "name": "rails",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "rail",
+         "at": [
+          0,
+          0.135,
+          0
+         ],
+         "blend": 0,
+         "mirror": "y",
+         "children": [
+          {
+           "name": "body",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            1.0,
+            0.06,
+            0.08
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "cham",
+           "brush": "cube",
+           "at": [
+            0,
+            0.03,
+            0.08
+           ],
+           "size": [
+            1.02,
+            0.022627416997969524,
+            0.022627416997969524
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ],
+           "mirror": "y"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "sink",
+       "at": [
+        0,
+        0.135,
+        0.08
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         4,
+         1,
+         1
+        ],
+        "steps": [
+         0.25,
+         0,
+         0
+        ]
+       },
+       "mirror": "y",
+       "mode": "sub",
+       "children": [
+        {
+         "name": "sink",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.034,
+          0.018,
+          0.034
+         ],
+         "color": "#62686f",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "trim",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "screw",
+     "at": [
+      0,
+      0.135,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       1
+      ],
+      "steps": [
+       0.25,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.074
+       ],
+       "size": [
+        0.027,
+        0.008,
+        0.027
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.079
+       ],
+       "size": [
+        0.02,
+        0.005,
+        0.006
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        30
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

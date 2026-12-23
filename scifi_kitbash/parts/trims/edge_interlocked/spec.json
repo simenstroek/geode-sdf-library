@@ -1,5 +1,5 @@
 {
- "about": "Interlocked edge trim: a chamfered C-section edge whose raised upper caps hang as tongues into the lower plate, joined by a stepped seam. Lips on z = 0; tiles along x (tongues on a 0.5 pitch).",
+ "about": "Interlocked edge trim: a cast C-section edge with two bolted caps hanging as tongues into the lower face, the joint stepping round them at 45 degrees. Lips on z = 0; tiles along x (tongues on a 0.5 pitch).",
  "layers": [
   {
    "name": "Hull",
@@ -7,7 +7,7 @@
    "metallic": 0.45,
    "shapes": [
     {
-     "name": "profile",
+     "name": "cover",
      "at": [
       0,
       0,
@@ -16,45 +16,56 @@
      "blend": 0,
      "children": [
       {
-       "name": "body",
-       "brush": "cube",
+       "name": "section",
        "at": [
         0,
-        0,
-        0.075
-       ],
-       "size": [
-        1.0,
-        0.29,
-        0.15
-       ],
-       "color": "#9aa0a6",
-       "round": 0,
-       "blend": 0
-      },
-      {
-       "name": "cham",
-       "brush": "cube",
-       "at": [
-        0,
-        0.145,
-        0.15
-       ],
-       "size": [
-        1.02,
-        0.09192388155425119,
-        0.09192388155425119
-       ],
-       "color": "#9aa0a6",
-       "round": 0,
-       "blend": 0,
-       "mode": "sub",
-       "rotate": [
-        45,
         0,
         0
        ],
-       "mirror": "y"
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.075
+         ],
+         "size": [
+          1.0,
+          0.29,
+          0.15
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.145,
+          0.15
+         ],
+         "size": [
+          1.02,
+          0.09192388155425119,
+          0.09192388155425119
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
       },
       {
        "name": "channel",
@@ -65,189 +76,117 @@
         0.03
        ],
        "size": [
-        1.02,
+        1.04,
         0.17,
         0.1
        ],
        "color": "#62686f",
-       "round": 0,
+       "round": 0.24,
        "blend": 0,
        "mode": "sub"
-      }
-     ]
-    },
-    {
-     "name": "step_line",
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "blend": 0.007,
-     "mode": "seam",
-     "children": [
+      },
       {
-       "name": "upper",
+       "name": "step_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.008,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "upper",
+         "brush": "cube",
+         "at": [
+          0,
+          0.15,
+          0.1
+         ],
+         "size": [
+          1.02,
+          0.26,
+          0.2
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tongue",
+         "at": [
+          0.25,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "tongue",
+           "brush": "cube",
+           "at": [
+            0,
+            0.025,
+            0.12
+           ],
+           "size": [
+            0.23,
+            0.15000000000000002,
+            0.3
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "clip",
+           "brush": "cube",
+           "at": [
+            0.115,
+            -0.05,
+            0.12
+           ],
+           "size": [
+            0.06363961030678927,
+            0.06363961030678927,
+            0.5
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            0,
+            0,
+            45
+           ],
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "lower_joint",
        "brush": "cube",
        "at": [
         0,
-        0.15,
-        0.1
+        -0.1,
+        0.12
        ],
        "size": [
-        1.02,
-        0.26,
+        0.008,
+        0.244,
         0.2
        ],
        "color": "#3a3e44",
        "round": 0,
-       "blend": 0
-      },
-      {
-       "name": "tongue",
-       "at": [
-        0.25,
-        0,
-        0
-       ],
-       "blend": 0,
-       "mirror": "x",
-       "children": [
-        {
-         "name": "tongue",
-         "brush": "cube",
-         "at": [
-          0,
-          0.025,
-          0.12
-         ],
-         "size": [
-          0.23,
-          0.15000000000000002,
-          0.3
-         ],
-         "color": "#3a3e44",
-         "round": 0,
-         "blend": 0
-        },
-        {
-         "name": "clip",
-         "brush": "cube",
-         "at": [
-          0.115,
-          -0.05,
-          0.12
-         ],
-         "size": [
-          0.06363961030678927,
-          0.06363961030678927,
-          0.5
-         ],
-         "color": "#3a3e44",
-         "round": 0,
-         "blend": 0,
-         "mode": "sub",
-         "rotate": [
-          0,
-          0,
-          45
-         ],
-         "mirror": "x"
-        }
-       ]
+       "blend": 0.008,
+       "mode": "seam"
       }
      ]
     },
-    {
-     "name": "cap_gap",
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "blend": 0.009,
-     "mode": "seam",
-     "children": [
-      {
-       "name": "side",
-       "at": [
-        0.25,
-        0,
-        0
-       ],
-       "blend": 0,
-       "mirror": "x",
-       "children": [
-        {
-         "name": "tongue",
-         "brush": "cube",
-         "at": [
-          0,
-          0.1,
-          0.12
-         ],
-         "size": [
-          0.23,
-          0.3,
-          0.3
-         ],
-         "color": "#3a3e44",
-         "round": 0,
-         "blend": 0
-        },
-        {
-         "name": "clip",
-         "brush": "cube",
-         "at": [
-          0.115,
-          -0.05,
-          0.12
-         ],
-         "size": [
-          0.06363961030678927,
-          0.06363961030678927,
-          0.5
-         ],
-         "color": "#3a3e44",
-         "round": 0,
-         "blend": 0,
-         "mode": "sub",
-         "rotate": [
-          0,
-          0,
-          45
-         ],
-         "mirror": "x"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "name": "lower_joint",
-     "brush": "cube",
-     "at": [
-      0,
-      -0.12,
-      0.12
-     ],
-     "size": [
-      0.008,
-      0.2,
-      0.2
-     ],
-     "color": "#3a3e44",
-     "round": 0,
-     "blend": 0,
-     "mode": "sub"
-    }
-   ]
-  },
-  {
-   "name": "Frame",
-   "roughness": 0.5,
-   "metallic": 0.5,
-   "shapes": [
     {
      "name": "caps",
      "at": [
@@ -258,7 +197,7 @@
      "blend": 0,
      "children": [
       {
-       "name": "profile",
+       "name": "section",
        "at": [
         0,
         0,
@@ -306,24 +245,6 @@
           0
          ],
          "mirror": "y"
-        },
-        {
-         "name": "channel",
-         "brush": "cube",
-         "at": [
-          0,
-          0,
-          0.03
-         ],
-         "size": [
-          1.02,
-          0.17,
-          0.1
-         ],
-         "color": "#62686f",
-         "round": 0,
-         "blend": 0,
-         "mode": "sub"
         }
        ]
       },
@@ -382,6 +303,24 @@
        ]
       },
       {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        1.04,
+        0.17,
+        0.1
+       ],
+       "color": "#62686f",
+       "round": 0.24,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
        "name": "step",
        "brush": "cube",
        "at": [
@@ -394,9 +333,9 @@
         0.1,
         0.022
        ],
-       "color": "#9aa0a6",
+       "color": "#bcc1c5",
        "round": 0,
-       "blend": 0,
+       "blend": 0.004,
        "mode": "sub"
       }
      ]

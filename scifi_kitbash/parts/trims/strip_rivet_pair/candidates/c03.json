@@ -1,0 +1,290 @@
+{
+ "about": "Twin rivet strips: two chamfered bars with washered rivets rolled in one piece with a thin web, carrying a conduit under three pressed saddle clamps; for stiffening a hull plate or framing a panel. Back flat on z = 0, tiles along x (0.125 pitch).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.6,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "rails",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "web",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        1.0,
+        0.15,
+        0.012
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "pair",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.008,
+       "children": [
+        {
+         "name": "rail",
+         "at": [
+          0,
+          0.085,
+          0
+         ],
+         "blend": 0,
+         "mirror": "y",
+         "children": [
+          {
+           "name": "body",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.021
+           ],
+           "size": [
+            1.0,
+            0.09,
+            0.042
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "cham",
+           "brush": "cube",
+           "at": [
+            0,
+            0.045,
+            0.042
+           ],
+           "size": [
+            1.02,
+            0.019798989873223333,
+            0.019798989873223333
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub",
+           "rotate": [
+            45,
+            0,
+            0
+           ],
+           "mirror": "y"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "trim",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.5
+       ],
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "color": "#62686f",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "clamp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       3,
+       1,
+       1
+      ],
+      "steps": [
+       0.3333333333333333,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "saddle",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.035
+       ],
+       "size": [
+        0.068,
+        0.04,
+        0.068
+       ],
+       "color": "#bcc1c5",
+       "round": 0.08,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.045
+       ],
+       "size": [
+        0.04,
+        0.112,
+        0.014
+       ],
+       "color": "#bcc1c5",
+       "round": 0.2,
+       "blend": 0.01
+      },
+      {
+       "name": "bore_floor",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        -0.05
+       ],
+       "size": [
+        0.1,
+        0.2,
+        0.1
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "conduit",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0,
+      0.035
+     ],
+     "size": [
+      0.05,
+      1.0,
+      0.05
+     ],
+     "color": "#303338",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "rivet",
+     "at": [
+      0,
+      0.085,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "washer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.045
+       ],
+       "size": [
+        0.054,
+        0.008,
+        0.054
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.052
+       ],
+       "size": [
+        0.034,
+        0.016,
+        0.034
+       ],
+       "color": "#c4c8cb",
+       "round": 0.5,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
