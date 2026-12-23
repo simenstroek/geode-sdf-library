@@ -137,8 +137,7 @@ def bag_parfleche_handled():
         return grp(n, [tri("red", x, y, z, .080, .062, r, RED), tri("cream", x-dx*.004, y-dy*.004, z+.0012, .052, .040, r, CREAM), tri("blue", x-dx*.008, y-dy*.008, z+.0024, .033, .026, r, BLUE),
                        strip("tick", x-.012, y+up*.045, z, .030, .008, LEA, up*-20), strip("dot", x+.028, y-up*.040, z, .018, .008, RED, 35*up)])
     body.append(grp("Motifs_low", [motif("low", .080, .088, .049, -1)], mirror="x"))
-    flap = [grp("Edge", [box("plate", [0, .272, .037], [.604, .256, .012], SEAM), under(1, SEAM, -.012), under(-1, SEAM, -.012)]),
-            grp("Flap", [box("front", [0, .236, .050], [.34, .142, .020], FLAP, round=.18), box("top", [0, .302, .004], [.336, .018, .106], FLAP, round=.5),
+    flap = [grp("Flap", [box("front", [0, .236, .050], [.34, .142, .020], FLAP, round=.18), box("top", [0, .302, .004], [.336, .018, .106], FLAP, round=.5),
                          side(FLAP), box("stitch_line", [0, .177, .06], [.318, .006, .02], SEAM, mode="seam", blend=.004),
                          box("stitch_sides", [.150, .24, .06], [.006, .128, .02], SEAM, mode="seam", blend=.004, rotate=[0, 0, a], mirror="x")]),
             stripe("Bead_flap", .168, .303, .062, .066, [.20, .265], CREAM, RED, BLUE),

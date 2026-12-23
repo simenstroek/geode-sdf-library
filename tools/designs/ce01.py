@@ -263,12 +263,15 @@ def sword():
     hilt = [crescent("Guard", gx, gR, .026, 1, .036), knobs("Guard_knobs", gx+.028, .074),
             box("Guard_boss", [x0-.022, Y, 0], [.032, .042, .060], BRZ, round=.3),
             crescent("Pommel", px, pR, .024, -1, .036), knobs("Pommel_knobs", px-.028, .056),
-            ball("Pommel_button", [px+pR+.006, Y, 0], [.038, .038, .038], BRZ),
+            ball("Pommel_button", [px+.018, Y, 0], [.038, .038, .038], BRZ),
             grp("Rings", [cyl("ring", [0, 0, 0], .025, .011, BRZ, axis="x", round=.2)], at=[x0-.091, Y, 0], repeat=lin(3, 1, 1, .034, 0, 0))]
     grip = [lathe("Grip", [x0-.092, Y, 0], [[.020, -.066], [.017, -.035], [.022, 0], [.017, .035], [.020, .066]], LEA, axis="x")]
-    lay = [L("Steel", steel, .35, 1), L("Bronze", hilt, .4, 1), L("Leather", grip, .8)]
+    def stand(n, shapes):
+        # built flat along x, then stood upright: tip up, broad face to +z, pommel on the ground
+        return [grp(n+"_upright", [grp(n+"_turn", shapes, rotate=[90, 0, 0])], at=[0, -(px-.043), -Y], rotate=[0, 0, 90])]
+    lay = [L(n, stand(n, sh), r, m) for n, sh, r, m in (("Steel", steel, .35, 1), ("Bronze", hilt, .4, 1), ("Leather", grip, .8, 0))]
     about = ("Mass: leaf blade as a turned outline flattened, a raised midrib with a fuller line. Horned hilt: two machined crescents with knobbed horns, mirrored in z. "
-             "Grip with three rings. Lies flat along x.")
+             "Grip with three rings. Stands upright, blade up.")
     t = {"schema": 1, "is": "sword", "aka": ["short sword", "celtic sword", "leaf blade sword", "blade"], "mount": "held", "setting": ["battlefield"],
          "layers": {"Steel": {"material": "steel"}, "Bronze": {"material": "bronze"}, "Leather": {"material": "leather"}}}
     return about, t, lay

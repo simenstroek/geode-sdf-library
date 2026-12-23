@@ -1,0 +1,307 @@
+{
+ "about": "Mass: a thick curved pan (ring of two cylinders, clipped) with a half-round roll along each side. Cut: pan bore, lap joint seam across. Added: thickened lap band on the rolls. Mirrored in x.",
+ "tags": {
+  "schema": 1,
+  "is": "roof_tile",
+  "mount": "roof",
+  "layers": {
+   "Tile": {
+    "material": "roof_tile"
+   }
+  },
+  "aka": [
+   "amkiwa",
+   "giwa",
+   "pan tile",
+   "concave tile"
+  ],
+  "setting": [
+   "home",
+   "palace"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Tile",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "trough",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.44,
+        0.44,
+        0.44
+       ],
+       "color": "#686d72",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.376,
+        1,
+        0.376
+       ],
+       "color": "#4e5256",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.06,
+        0
+       ],
+       "size": [
+        0.28,
+        0.14,
+        1
+       ],
+       "color": "#686d72",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "edge_rolls",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "roll",
+       "at": [
+        0.172,
+        0.06,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.104,
+          0.44,
+          0.104
+         ],
+         "color": "#686d72",
+         "round": 0.02,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0,
+          0.035,
+          0
+         ],
+         "size": [
+          0.2,
+          0.09,
+          1
+         ],
+         "color": "#686d72",
+         "round": 0.08,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "lap_joint",
+     "brush": "cube",
+     "at": [
+      0,
+      0.08,
+      0.07
+     ],
+     "size": [
+      0.5,
+      0.2,
+      0.006
+     ],
+     "color": "#45494d",
+     "round": 0,
+     "blend": 0.007,
+     "mode": "seam"
+    },
+    {
+     "name": "lap_step",
+     "at": [
+      0.172,
+      0.06,
+      0.147
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.116,
+        0.14,
+        0.116
+       ],
+       "color": "#848a8f",
+       "round": 0.06,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        1,
+        0.08
+       ],
+       "color": "#45494d",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.04,
+        0
+       ],
+       "size": [
+        0.2,
+        0.08,
+        1
+       ],
+       "color": "#686d72",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "lap_step_l",
+     "at": [
+      -0.172,
+      0.06,
+      0.147
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.116,
+        0.14,
+        0.116
+       ],
+       "color": "#848a8f",
+       "round": 0.06,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        1,
+        0.08
+       ],
+       "color": "#45494d",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.04,
+        0
+       ],
+       "size": [
+        0.2,
+        0.08,
+        1
+       ],
+       "color": "#686d72",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

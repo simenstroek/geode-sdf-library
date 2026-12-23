@@ -29,6 +29,9 @@ Read once, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/J
 ## Colours to start from
 Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, straw #cdb06a, wicker #b08347, rope #b0905c, hide #c9a876, leather #7a4527, bone #dccfae, horn #6b5a48, iron #565a5f, bright steel #9a9fa5, brass #b08d3f, bronze #8a6d3a, copper #b0683e, silver #b4b8bc, gold #c39a3c, grey stone #8f8d84, dark stone #5f635f, terracotta #a95f3c, black ware #2e2f31, celadon #8fb59d, greenstone #3f7a55, turquoise #3fa7a0, red #a63a2b, cream #e2d6b8, black #2b2b2b.
 
+- **Round things** (jars, bowls, bells): the lathe profile is a real smooth curve, 12 to 20 points computed from a formula or a spline, not 6 typed by hand: corners show as bands. Compare the outline with the reference's: where is it widest, how does the foot start?
+- **Glaze and polish:** low roughness (.2 to .35) on glazed, lacquered and polished layers.
+
 ## Known traps
 - `mode: "paint"` may show nothing in the render: check it. Otherwise make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
