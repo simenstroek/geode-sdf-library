@@ -1,0 +1,462 @@
+{
+ "about": "Latch cover, mounts flat on a hull or machine (back z=0). Clipped bolted base plate with a shallow seat carrying a lidded box with chamfered ends, two barred sight slots, a rod hinge in two clamps on the left, a keeper with its pin and an orange pull tongue on the right.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "plate",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "base",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.34,
+          0.56,
+          0.04
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.17,
+          0.28,
+          0.02
+         ],
+         "size": [
+          0.07778174593052023,
+          0.07778174593052023,
+          0.12
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.17,
+          0,
+          0.04
+         ],
+         "size": [
+          0.014142135623730952,
+          1.12,
+          0.014142135623730952
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.28,
+          0.04
+         ],
+         "size": [
+          0.68,
+          0.014142135623730952,
+          0.014142135623730952
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "seat",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.25,
+          0.44,
+          0.04
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.125,
+          0.22,
+          0.02
+         ],
+         "size": [
+          0.06363961030678927,
+          0.06363961030678927,
+          0.12
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.07
+       ],
+       "size": [
+        0.2,
+        0.4,
+        0.08
+       ],
+       "color": "#bcc1c5",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "chamfer_ends",
+       "brush": "cube",
+       "at": [
+        0,
+        0.2,
+        0.11
+       ],
+       "size": [
+        0.3,
+        0.075,
+        0.075
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      },
+      {
+       "name": "lid_line",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.075
+       ],
+       "size": [
+        0.3,
+        0.6,
+        0.012
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.007,
+       "mode": "seam"
+      },
+      {
+       "name": "window",
+       "brush": "cube",
+       "at": [
+        0,
+        0.11,
+        0.11
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.03
+       ],
+       "color": "#3a3e44",
+       "round": 0.1,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "y"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.55,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "hinge",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "rod",
+       "brush": "cylinder",
+       "at": [
+        -0.122,
+        0,
+        0.07
+       ],
+       "size": [
+        0.028,
+        0.33,
+        0.028
+       ],
+       "color": "#c4c8cb",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "clamp",
+       "brush": "cube",
+       "at": [
+        -0.11,
+        0.115,
+        0.062
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.065
+       ],
+       "color": "#62686f",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "y"
+      }
+     ]
+    },
+    {
+     "name": "latch",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "keeper",
+       "brush": "cube",
+       "at": [
+        0.118,
+        0,
+        0.052
+       ],
+       "size": [
+        0.04,
+        0.14,
+        0.045
+       ],
+       "color": "#62686f",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "latch_pin",
+       "brush": "cylinder",
+       "at": [
+        0.125,
+        0,
+        0.082
+       ],
+       "size": [
+        0.024,
+        0.16,
+        0.024
+       ],
+       "color": "#c4c8cb",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "window_bar",
+     "brush": "cube",
+     "at": [
+      0,
+      0.11,
+      0.094
+     ],
+     "size": [
+      0.11,
+      0.016,
+      0.012
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0,
+     "mirror": "y"
+    },
+    {
+     "name": "bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.12,
+        0.235,
+        0.04665
+       ],
+       "size": [
+        0.038,
+        0.020900000000000002,
+        0.038
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.12,
+        0.235,
+        0.059
+       ],
+       "size": [
+        0.020900000000000002,
+        0.022799999999999997,
+        0.020900000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.55,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "tongue",
+     "brush": "cube",
+     "at": [
+      0.082,
+      0,
+      0.117
+     ],
+     "size": [
+      0.085,
+      0.075,
+      0.018
+     ],
+     "color": "#d98a2b",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

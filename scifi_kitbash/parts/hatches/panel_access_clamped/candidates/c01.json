@@ -1,0 +1,558 @@
+{
+ "about": "Clamped access panel, mounts flat on a hull (back z=0). Family frame with a thick clipped cover held down by four over-centre clamps (two top, two bottom) on pivots, and a sunk grip bar at each side to lift it off.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          1.0,
+          0.75,
+          0.06
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.5,
+          0.375,
+          0.03
+         ],
+         "size": [
+          0.08485281374238571,
+          0.08485281374238571,
+          0.18
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.5,
+          0,
+          0.06
+         ],
+         "size": [
+          0.016970562748477143,
+          1.5,
+          0.016970562748477143
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.375,
+          0.06
+         ],
+         "size": [
+          2.0,
+          0.016970562748477143,
+          0.016970562748477143
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "opening",
+       "at": [
+        0,
+        0,
+        0.028
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.82,
+          0.53,
+          0.06
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.41,
+          0.265,
+          0.03
+         ],
+         "size": [
+          0.15273506473629428,
+          0.15273506473629428,
+          0.18
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "cover",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.0375
+         ],
+         "size": [
+          0.8,
+          0.51,
+          0.075
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.4,
+          0.255,
+          0.0375
+         ],
+         "size": [
+          0.14142135623730953,
+          0.14142135623730953,
+          0.22499999999999998
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.4,
+          0,
+          0.075
+         ],
+         "size": [
+          0.031112698372208092,
+          1.02,
+          0.031112698372208092
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.255,
+          0.075
+         ],
+         "size": [
+          1.6,
+          0.031112698372208092,
+          0.031112698372208092
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "grip_pocket",
+       "brush": "cube",
+       "at": [
+        0.345,
+        0,
+        0.1
+       ],
+       "size": [
+        0.09,
+        0.24,
+        0.08
+       ],
+       "color": "#3a3e44",
+       "round": 0.08,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.55,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "clamps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "y",
+     "children": [
+      {
+       "name": "pair",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "clamp",
+         "at": [
+          0.22,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "base",
+           "brush": "cube",
+           "at": [
+            0,
+            0.325,
+            0.072
+           ],
+           "size": [
+            0.11,
+            0.065,
+            0.03
+           ],
+           "color": "#767c83",
+           "round": 0.12,
+           "blend": 0
+          },
+          {
+           "name": "pivot",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.305,
+            0.1
+           ],
+           "size": [
+            0.044,
+            0.125,
+            0.044
+           ],
+           "color": "#c4c8cb",
+           "round": 0.2,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "arm",
+           "brush": "cube",
+           "at": [
+            0,
+            0.255,
+            0.114
+           ],
+           "size": [
+            0.085,
+            0.12,
+            0.03
+           ],
+           "color": "#62686f",
+           "round": 0.15,
+           "blend": 0
+          },
+          {
+           "name": "hook",
+           "brush": "cube",
+           "at": [
+            0,
+            0.19,
+            0.104
+           ],
+           "size": [
+            0.085,
+            0.035,
+            0.038
+           ],
+           "color": "#62686f",
+           "round": 0.15,
+           "blend": 0
+          },
+          {
+           "name": "rivet",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.255,
+            0.13
+           ],
+           "size": [
+            0.032,
+            0.020000000000000018,
+            0.032
+           ],
+           "color": "#c4c8cb",
+           "round": 0.2,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "grips",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "grip_bar",
+       "brush": "cylinder",
+       "at": [
+        0.345,
+        0,
+        0.09
+       ],
+       "size": [
+        0.034,
+        0.26,
+        0.034
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "corner_bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.447,
+        0.322,
+        0.06665
+       ],
+       "size": [
+        0.038,
+        0.020900000000000002,
+        0.038
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.447,
+        0.322,
+        0.079
+       ],
+       "size": [
+        0.020900000000000002,
+        0.022799999999999997,
+        0.020900000000000002
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.55,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "tips",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "y",
+     "children": [
+      {
+       "name": "tip",
+       "brush": "cube",
+       "at": [
+        0.22,
+        0.288,
+        0.131
+       ],
+       "size": [
+        0.075,
+        0.022,
+        0.012
+       ],
+       "color": "#d98a2b",
+       "round": 0.2,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
