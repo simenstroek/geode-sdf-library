@@ -54,8 +54,8 @@ def bow_wood():
              wrap("nock_wrap_top", H+.655, H+.700, .021, .015, LEATHER_D, x=-.066, tilt=-10), wrap("nock_wrap_bottom", H-.700, H-.655, .021, .015, LEATHER_D, x=-.066, tilt=10)]
     string = [rod("string", [-.052, H-.69, 0], [-.052, H+.69, 0], .0105, SINEW)]
     return ("Mass: one tapering spline, double-curved, recurved tips. Added: wound grip, nock wraps, nock knobs, straight sinew string. Symmetry: mirrored top and bottom.",
-            T("bow", ["hunting bow", "wooden bow", "recurve bow", "archery"], {"Wood": {"material": "lumber"}, "Leather": {"material": "leather"}, "Rawhide": {"material": "rawhide"}}),
-            [L("Wood", wood, .45), L("Leather", wraps, .7), L("Rawhide", string, .7)])
+            T("bow", ["hunting bow", "wooden bow", "recurve bow", "archery"], {"Wood": {"material": "lumber"}, "Leather": {"material": "leather"}, "Sinew": {"material": "sinew"}}),
+            [L("Wood", wood, .45), L("Leather", wraps, .7), L("Sinew", string, .7)])
 
 # ---------------------------------------------------------------- quiver
 def quiver_arrows():
@@ -119,8 +119,8 @@ def tomahawk():
             spl("loop", [[.012, .045, .012, .0085], [.052, .030, .016, .0085], [.058, .002+.0085, .012, .0085], [.030, .012, .008, .0085], [.010, .036, .006, .0085]], THONG)]
     return ("Mass: turned haft with a knob butt; ground stone axe head (flared blade cut from a slab, hollow under-curve, bevelled edge, rounded poll). "
             "Added: crossed rawhide lashing, wound grip, wrist loop. Symmetry: none.",
-            T("tomahawk", ["axe", "hatchet", "war axe", "stone axe"], {"Wood": {"material": "lumber"}, "Stone": {"material": "stone"}, "Rawhide": {"material": "rawhide"}, "Leather": {"material": "leather"}}),
-            [L("Wood", [haft, pommel_seam], .45), L("Stone", stone, .6), L("Rawhide", lash, .8), L("Leather", grip, .7)])
+            T("tomahawk", ["axe", "hatchet", "war axe", "stone axe"], {"Wood": {"material": "lumber"}, "Stone": {"material": "stone"}, "Sinew": {"material": "sinew"}, "Leather": {"material": "leather"}}),
+            [L("Wood", [haft, pommel_seam], .45), L("Stone", stone, .6), L("Sinew", lash, .8), L("Leather", grip, .7)])
 
 # ---------------------------------------------------------------- courting flute
 def flute_courting():
@@ -190,8 +190,8 @@ def spear_feathered():
     fl = [feather("feather_a", [.078, Y-.17, .035], .50, .140, .028, tilt=178, quill=SINEW), feather("feather_b", [.200, Y-.14, .018], .46, .132, .028, tilt=-167, turn=8, quill=SINEW)]
     return ("Mass: a long straight shaft; a broad knapped leaf head (outline cut from a slab, lens section, flake scars, scalloped edges, barbed base). "
             "Added: wound lashing, red painted grip with wraps, two cords with beads carrying two notched feathers. Symmetry: none.",
-            T("spear", ["lance", "feathered spear", "stone spear", "ceremonial spear"], {"Wood": {"material": "lumber"}, "Stone": {"material": "stone"}, "Rawhide": {"material": "rawhide"}, "Leather": {"material": "leather"}, "Feather": {"material": "feather"}}),
-            [L("Wood", [shaft], .45), L("Stone", [tang, head], .45), L("Rawhide", lash, .8), L("Leather", grip+cords+beads, .7), L("Feather", fl, .85)])
+            T("spear", ["lance", "feathered spear", "stone spear", "ceremonial spear"], {"Wood": {"material": "lumber"}, "Flint": {"material": "flint"}, "Sinew": {"material": "sinew"}, "Leather": {"material": "leather"}, "Feather": {"material": "feather"}}),
+            [L("Wood", [shaft], .45), L("Flint", [tang, head], .45), L("Sinew", lash, .8), L("Leather", grip+cords+beads, .7), L("Feather", fl, .85)])
 
 # ---------------------------------------------------------------- flint knife
 def knife_flint():
@@ -283,6 +283,91 @@ def drum_frame():
             T("drum", ["hand drum", "hide drum", "frame drum", "tom", "instrument"], {"Wood": {"material": "cedar", "hollow": True}, "Rawhide": {"material": "rawhide", "finish": ["painted"], "hollow": True}, "Leather": {"material": "leather"}}, mount="ground"),
             [L("Wood", frame, .45), L("Rawhide", head+head_edge+paint, .85), L("Leather", lace, .75)])
 
+# ---------------------------------------------------------------- round 2
+def circle_cut(n, p, q, r, c, **k):
+    """Cylinder (axis z) through three points: a concave edge."""
+    (ax, ay), (bx, by), (cx, cy) = p, q, r
+    d = 2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by))
+    ux = ((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d
+    uy = ((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d
+    return cyl(n, R([ux, uy, 0]), round(math.hypot(ax-ux, ay-uy), 4), .2, c, axis="z", mode="sub", **k)
+
+def club_round2():
+    W, WD = "#a05c36", "#6e3a22"
+    k = .00074
+    def v(px, py): return (round((px-197)*k, 4), round((885-py)*k, 4))
+    e = .006     # rounding of every edge of the board
+    board = poly("board", [v(*p) for p in ((165, 800), (235, 800), (346, 196), (312, 100), (205, 14), (180, 14), (100, 176), (100, 196))], .046, W)
+    for x in board["children"][1:]: x["blend"] = e
+    def oval(n, px, py, a, b): return S("cylinder", n, [*v(px, py), 0], [2*a*k, .2, 2*b*k], W, axis="z", mode="sub", blend=e)
+    board["children"] += [oval("back_of_haft", 18, 520, 150, 405), oval("front_of_haft", 421, 470, 200, 520), oval("throat", 336, 340, 120, 148),
+                          circle_cut("crest_back", v(178, 16), v(153, 108), v(101, 175), W, blend=e),
+                          circle_cut("crest_front", v(206, 15), v(235, 72), v(311, 99), W, blend=e)]
+    bx, by = v(351, 139)
+    orb = ball("ball", [bx, by, 0], 120*k, "#8c4526")
+    seat = cyl("ball_seat", [round(bx-52*k, 4), by, 0], 40*k, 16*k, WD, axis="x", round=.5)
+    rivet = grp("rivet", [cyl("seat", [*v(186, 184), 0], .019, .052, WD, axis="z", round=.3),
+                          ball("dome", [*v(186, 184), .027], [.024, .024, .014], "#c07a48"), ball("dome_back", [*v(186, 184), -.027], [.024, .024, .014], "#c07a48")])
+    knob = lathe("butt", [0, 0, 0], [[.008, .022], [.026, .030], [.033, .050], [.028, .068], [.022, .078]], WD)
+    grip = [wrap("grip", .080, .212, .033, .012, THONG, tilt=5), wrap("butt_tie", .066, .080, .029, .008, LEATHER),
+            rod("thong_a", [.022, .068, .022], [.062, .030, .024], .0075, LEATHER), rod("thong_a2", [.062, .030, .024], [.090, .018, .024], .0075, LEATHER),
+            rod("thong_b", [.012, .064, .028], [.036, .024, .034], .0075, LEATHER), rod("thong_b2", [.036, .024, .034], [.056, .0075, .034], .0075, LEATHER)]
+    return ("Mass: one flat board of even thickness (an outline cut from a slab: two short stout corner points, hollow crest edges, a haft sweeping forward into a throat "
+            "that cups the ball), every edge slightly rounded. Added: ball on a visible seat collar, rivet, turned butt knob, wound grip, thongs. Symmetry: front and back.",
+            T("club", ["war club", "ball headed club", "mace", "cudgel"], {"Wood": {"material": "lumber"}, "Rawhide": {"material": "rawhide"}}),
+            [L("Wood", [knob, board, seat, orb, rivet], .3), L("Rawhide", grip, .75)])
+
+def knife_round2():
+    F, FL, FD = "#8b9096", "#adb2b7", "#70757c"
+    k = .00041
+    def v(px, py): return (round((px-1052)*k, 4), round((890-py)*k, 4))
+    t = .026
+    pts = [v(*p) for p in ((968, 420), (1122, 420), (1119, 228), (1064, -50), (984, 130), (963, 252))]
+    def flake(n, x, y, down, ry, h, side, col):
+        """A tilted plane: starts at the ridge point (x, y) and cuts ever deeper toward one edge."""
+        rz = -down if down >= 0 and side[0] > 0 else 180+down
+        zf = side[1]; a, b = math.radians(rz), math.radians(ry)
+        ex = (math.cos(a)*math.cos(b), math.sin(a)*math.cos(b), -zf*math.sin(b))
+        ez = (zf*math.cos(a)*math.sin(b), zf*math.sin(a)*math.sin(b), math.cos(b))
+        P = (x, y, zf*(t/2-.0004)); Lx, D = .085, .04
+        at = [P[i]+ex[i]*Lx/2+zf*ez[i]*D/2 for i in range(3)]
+        return box(n, R(at), [Lx, h, D], col, mode="sub", rotate=[0, zf*ry, round(rz, 1)])
+    cuts = []
+    for i in range(7):
+        y = v(1052, 345-i*55)[1]; rx = (.000, .003, -.001, .002, -.001, .001, .000)[i]
+        for zf in (1, -1):
+            tag = "f" if zf > 0 else "b"
+            cuts.append(flake(f"r{tag}{i}", rx+.001, y, 32, (15, 20)[i % 2], .027, (1, zf), (F, FL)[i % 2]))
+            cuts.append(flake(f"l{tag}{i}", rx-.001, y+.011, 32, (20, 15)[i % 2], .027, (-1, zf), (FL, FD)[i % 2]))
+    nib = [ball(f"nib{i}", [x, y, 0], [d, d*1.6, .1], F, mode="sub") for i, (x, y, d) in enumerate(nibs(pts, 1, 6, .026, .008)) if y < v(1052, 30)[1]]
+    blade = poly("blade", pts, t, F, extra=cuts+nib)
+    handle = lathe("handle", [0, 0, 0], [[.012, 0], [.024, .004], [.027, .016], [.022, .040], [.023, .085], [.025, .140], [.022, .175]], "#a8713f")
+    butt = ball("butt_flare", [-.013, .014, 0], [.044, .028, .040], "#a8713f", blend=.008)
+    hole = cyl("thong_hole", [0, .022, 0], .0062, .12, "#3b2614", axis="z", mode="sub")
+    carve = []
+    for i, y in enumerate((.069, .083, .097)):
+        carve.append(grp(f"chevron{i}", [box("arm", [.0075, y, .024], [.021, .0042, .011], "#4a2a14", rotate=[0, 0, 36], mirror="x")], mode="sub"))
+        carve.append(grp(f"chevron_back{i}", [box("arm", [.0075, y, -.024], [.021, .0042, .011], "#4a2a14", rotate=[0, 0, 36], mirror="x")], mode="sub"))
+    bands = []
+    for n, y0 in (("a", .042), ("b", .108)):
+        r = .0255
+        bands.append(cyl(f"{n}_ground", [0, y0+.009, 0], r, .018, CREAM, round=.1))
+        bands += [cyl(f"{n}_edge{j}", [0, y0+y, 0], r+.001, .0045, BLUE, round=.2) for j, y in enumerate((.0005, .0175))]
+        bands.append(grp(f"{n}_beads", [grp("one", [ball("bead", [0, 0, 0], [.008, .009, .008], BLUE)], repeat=rad(10, r-.0008))], at=[0, y0+.009, 0]))
+    collar = [box("collar", [0, .175, 0], [.074, .070, .046], LEATHER, round=.4),
+              box("rim_low", [0, .141, 0], [.084, .013, .052], LEATHER_D, round=.5), box("rim_top", [0, .210, 0], [.084, .013, .052], LEATHER_D, round=.5),
+              box("side_lacing", [-.038, .1755, 0], [.012, .013, .050], LEATHER_D, round=.4, repeat=lin(1, 3, 1, 0, .018, 0))]
+    for i, (x0, x1, y1, z) in enumerate(((-.052, -.056, .052, .012), (-.062, -.070, .074, -.004))):
+        y0 = .172-i*.010
+        collar += [rod(f"thong{i}_out", [-.038, y0+.012, z], [x0, y0-.012, z], .0036, THONG), rod(f"thong{i}", [x0, y0-.012, z], [x1, y1, z], .0036, THONG)]
+    tacks = [grp(f"tacks{i}", [box("tack", [0, y, .026], [.006, .011, .004], BLUE)], repeat=lin(3, 1, 1, .026, 0, 0)) for i, y in enumerate((.141, .210))]
+    return ("Mass: turned handle with a flared butt and lanyard hole; a long flint blade with straight tapers to a sharp point, its faces knapped by tilted planes running "
+            "from both edges to a central ridge. Cut: carved chevrons on the grip. Added: two beaded bands, leather sheath collar with rims and lacing, two thin thongs hanging straight.",
+            T("knife", ["dagger", "flint knife", "stone knife", "blade", "sheath"], {"Wood": {"material": "lumber"}, "Flint": {"material": "flint"}, "Leather": {"material": "leather"}, "Glass": {"material": "clear_glass"}}),
+            [L("Wood", [handle, butt, hole, *carve], .4), L("Flint", [blade], .35), L("Leather", collar, .7), L("Glass", bands+tacks, .35)])
+
+ROUND2 = {"club_ball_head": club_round2, "knife_flint": knife_round2}
+
 TYPES = {f.__name__: (c, f) for c, f in [("weapons", bow_wood), ("weapons", quiver_arrows), ("weapons", tomahawk), ("instruments", flute_courting),
                                          ("weapons", spear_feathered), ("weapons", knife_flint), ("weapons", club_ball_head), ("instruments", drum_frame)]}
 
@@ -290,6 +375,6 @@ if __name__ == "__main__":
     for name in sys.argv[1:] or TYPES:
         cat, f = TYPES[name]
         d = ROOT / "native_american/props" / cat / name / "candidates"
-        about, tags, layers = f()
-        (d / "c01.json").write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1), encoding="utf-8")
+        about, tags, layers = ROUND2.get(name, f)()
+        (d / ("c02.json" if name in ROUND2 else "c01.json")).write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1), encoding="utf-8")
         print("wrote", name)
