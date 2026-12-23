@@ -244,7 +244,7 @@ def plan(n, y0, y1, inset, c, leg=.11, soften=0, rnd=.14, extra=(), **k):
     return grp(n, kids, **k)
 
 
-def back_face(c): return span("trim", (-.5, .5), (-.2, .2), (0, .32), c, mode="intersect")     # flat mounting face, exactly 1.00 wide
+def back_face(c): return span("trim", (-.492, .492), (-.2, .2), (0, .32), c, mode="intersect")     # flat mounting face, exactly 1.00 wide
 
 
 def bumper_hazard():

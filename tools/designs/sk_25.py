@@ -141,14 +141,13 @@ def bracket_gusset():
         poly("web", [(.03, -.31), (.09, -.31), (.55, .24), (.55, .29), (.03, .29)], .06, HULL),
         poly("strut", [(.035, -.335), (.09, -.335), (.57, .235), (.535, .265), (.035, -.30)], .12, HULL),
         box("shelf", [0, .30, .29], [.18, .05, .58], HULL, round=.15),
-        grp("rib", [rod("bead", [.03, -.145, .125], [.03, .16, .375], .022)], mirror="x"),
-        grp("roll", [rod("edge", [.055, -.325, .065], [.055, .235, .55], .024)], mirror="x")],
+        grp("roll", [rod("edge", [.055, -.40, 0], [.055, .316, .62], .024), box("ends", [.055, -.0225, .36], [.1, .625, .68], HULL, mode="intersect")], mirror="x")],
         [hole, cyl("ha", [0, -.21, .085], .022, .4, HULL_D, axis="x"), cyl("hb", [0, .22, .10], .022, .4, HULL_D, axis="x"),
          cyl("hc", [0, .22, .43], .022, .4, HULL_D, axis="x")], hard=[rounded("rim", [(.085, -.135), (.345, .185), (.085, .185)], .05, .09, HULL), box("lip", [0, .325, .565], [.18, .055, .035], HULL, round=.15), cyl("a", [0, -.21, .085], .042, .09, HULL, axis="x", round=.15), cyl("b", [0, .22, .10], .042, .09, HULL, axis="x", round=.15), cyl("c", [0, .22, .43], .042, .09, HULL, axis="x", round=.15)])
     bl = [grp("wall", [bolts("a", [.08, .24, .05], "z", .022), bolts("b", [.08, -.29, .05], "z", .022), bolts("c", [.08, -.02, .05], "z", .022)], mirror="x"),
           grp("top", [bolts("a", [.048, .325, .14], "y"), bolts("b", [.048, .325, .46], "y")], mirror="x")]
     return ("Gusset bracket, mounts on a wall or hull (back z=0), carries a load on its shelf. One casting: wall flange, shelf with end lip, triangular web with "
-            "a rimmed rounded-triangle lightening hole and three through bosses, wider diagonal flange with rolled edges as the compression strut, a pressed rib on each face following it. Ten bolts.",
+            "a rimmed rounded-triangle lightening hole and three through bosses, wider diagonal flange with rolled edges as the compression strut. Ten bolts.",
             [L("Hull", [body], .45, .7), L("Metal", bl, .35, 1)])
 
 
@@ -160,12 +159,12 @@ def bracket_shelf():
         box("head", [0, .355, .025], [.20, .12, .05], HULL, round=.3),
         box("arm", [0, .355, .39], [.13, .11, .78], HULL, round=.3),
         box("brace", mid, [.09, .08, ln], HULL, rotate=[ang, 0, 0], round=.2),
-        poly("low", [(.07, -.40), (.11, -.40), (.31, -.17), (.07, -.06)], .03, HULL),
-        poly("high", [(.49, .22), (.63, .22), (.76, .32), (.42, .32)], .035, HULL),
+        poly("low", [(.07, -.31), (.19, -.20), (.07, -.06)], .03, HULL),
+        poly("high", [(.49, .22), (.58, .24), (.76, .32), (.42, .32)], .035, HULL),
         poly("corner", [(.07, .10), (.33, .32), (.07, .32)], .035, HULL)],
         [cyl("lighten", [0, .258, .15], .03, .3, HULL_D, axis="x"),
-         grp("flute", [box("channel", mid, [.06, .044, ln-.24], HULL_D, rotate=[ang, 0, 0], round=.3)], at=[.045, 0, 0]),
-         grp("flute_in", [box("channel", mid, [.06, .044, ln-.24], HULL_D, rotate=[ang, 0, 0], round=.3)], at=[-.045, 0, 0]),
+         grp("flute", [box("channel", mid, [.06, .044, ln-.36], HULL_D, rotate=[ang, 0, 0], round=.3)], at=[.045, 0, 0]),
+         grp("flute_in", [box("channel", mid, [.06, .044, ln-.36], HULL_D, rotate=[ang, 0, 0], round=.3)], at=[-.045, 0, 0]),
          pocket_x("arm_pocket", .068, .355, .35, .05, .22, .02, .03, mirror="x"),
          pocket_x("post_pocket", .068, -.03, .05, .22, .045, .02, .03, mirror="x")],
         hard=[box("cap", [0, .355, .775], [.15, .13, .04], HULL, round=.15), box("pad", [0, .41, .60], [.16, .03, .22], HULL, round=.15)])
@@ -195,7 +194,7 @@ def pylon():
         poly("body", [(-.82, .03), (.82, .03), (.82, .08), (.70, .15), (-.74, .15), (-.82, .11)], .27, HULL),
         # aerofoil section: round nose, full forebody, thinner aft, fine trailing edge
         poly("main", [(-.25, .10), (.19, .10), (.49, .72), (.12, .72)], .15, HULL),
-        rod("nose", [0, .09, .19], [0, .73, .50], .078),
+        rod("nose", [0, .09, .19], [0, .65, .461], .078),
         poly("aft", [(-.50, .10), (-.18, .10), (.17, .72), (-.01, .72)], .085, HULL),
         rod("tail", [0, .09, -.53], [0, .73, .0], .022),
         box("saddle", [0, .725, .24], [.48, .075, .60], HULL, round=.4),
@@ -208,12 +207,12 @@ def pylon():
     wide = {"main": .035, "nose": .045, "aft": .045, "tail": .035, "neck": .05}
     for c in body["children"]:
         if c["name"] in wide: c["blend"] = wide[c["name"]]
-    body["children"].append(grp("cover_line", [box("cover", [0, .36, .06], [.4, .15, .19], DARK, round=.4),
-                                               box("step", [0, .46, .13], [.4, .10, .13], DARK, round=.4)], mode="seam", blend=.008))
+    body["children"].append(grp("cover_line", [box("cover", [0, .35, .09], [.4, .16, .26], DARK, round=.1),
+                                               box("step", [0, .48, .155], [.4, .14, .21], DARK, round=.1)], mode="seam", blend=.008))
     bl = [grp("sole", [bolts("s", [.155, .05, 0], "y", .018, repeat=lin(nz=2, sz=1.30))], mirror="x"),
           grp("mid", [bolts("m", [.155, .05, .26], "y", .018), bolts("n", [.155, .05, -.26], "y", .018)], mirror="x"),
           grp("rail_b", [bolts("a", [.27, .86, .25], "y"), bolts("b", [.27, .86, .42], "y")], mirror="x"),
-          grp("cover_screws", [bolts("a", [.074, .32, .0], "x", .014), bolts("b", [.074, .47, .15], "x", .014)], mirror="x"),
+          grp("cover_screws", [bolts("a", [.074, .30, -.005], "x", .014), bolts("b", [.074, .515, .22], "x", .014)], mirror="x"),
           grp("lugs", [box("lug", [.27, .852, .60], [.04, .03, .065], STEEL, round=.4), box("lug_b", [.27, .852, -.08], [.04, .03, .065], STEEL, round=.4)], mirror="x")]
     return ("Raked wing pylon, stands on y=0 (long bolted foot on the wing or hull, nose +z), twin rail head carries stores or a pod on two sway lugs per rail. "
             "One casting: a swept aerofoil blade (round leading edge, fine trailing edge) faired into the foot and through the saddle into both rails; "

@@ -41,10 +41,10 @@ def bar(n, a, b, w, t, c, x=0, over=0, **k):
     return box(n, [x, (a[1]+b[1])/2, (a[0]+b[0])/2], [w, t, l], c, rotate=[ang(a, b), 0, 0], round=k.pop("round", .25), **k)
 
 
-def taper(n, a, b, w, t, cone, c, **k):
+def taper(n, a, b, w, t, cone, c, x=0, **k):
     """Bar from a to b (z, y) that narrows toward b."""
     l = math.hypot(b[0]-a[0], b[1]-a[1])
-    return box(n, [0, (a[1]+b[1])/2, (a[0]+b[0])/2], [w, l, t], c, cone=cone, rotate=[ang(a, b)+90, 0, 0], round=k.pop("round", .3), **k)
+    return box(n, [x, (a[1]+b[1])/2, (a[0]+b[0])/2], [w, l, t], c, cone=cone, rotate=[ang(a, b)+90, 0, 0], round=k.pop("round", .3), **k)
 
 
 def mix(a, b, f): return (a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f)
@@ -72,42 +72,41 @@ def firm(sh):
     return sh
 
 
-def layers(hull, frame=(), metal=(), rubber=()):
+def layers(hull, frame=(), metal=(), rubber=(), accent=()):
     return [L(n, [firm(x) for x in s], r, m) for n, s, r, m in (("Hull", hull, .45, .7), ("Frame", frame, .55, .7), ("Metal", metal, .35, 1),
-                                                   ("Rubber", rubber, .9, 0)) if s]
+                                                   ("Rubber", rubber, .9, 0), ("Accent", accent, .55, .2)) if s]
 
 
 # ---- breaker ----
 def breaker_hammer():
-    cuts = [box("taper_y", [0, .245, .80], [.6, .15, .62], HULL, mode="sub", rotate=[14, 0, 0], mirror="y", blend=.035),
-            box("taper_x", [.215, 0, .80], [.12, .6, .62], HULL, mode="sub", rotate=[0, -10, 0], mirror="x", blend=.035)]
-    # one forging: top cap, body, nose bush and hose bosses
+    # one forging: wide rear cap, waisted barrel, wide lower head, nose bush and accumulator boss
     body = [zc("neck", .03, .09, .12, HULL_L, blend=.02),
-            box("cap", [0, 0, .12], [.38, .44, .13], HULL_L, round=.18, blend=.02),
-            box("shell", [0, 0, .46], [.34, .40, .64], HULL, round=.14, blend=.025), *cuts,
+            box("cap", [0, 0, .15], [.38, .44, .17], HULL_L, round=.18, blend=.02),
+            box("waist", [0, 0, .45], [.26, .30, .46], HULL, round=.3, blend=.05),
+            box("head", [0, 0, .73], [.36, .40, .19], HULL_L, round=.18, blend=.05),
+            cyl("acc_seat", [.14, 0, .43], .10, .07, HULL, axis="x", round=.1, blend=.03),
             box("boss_rear", [0, .21, .19], [.20, .07, .11], HULL, round=.3, blend=.03),
-            box("boss_front", [0, .165, .62], [.19, .09, .10], HULL, round=.3, blend=.03),
-            box("collar", [0, 0, .815], [.26, .29, .10], HULL_L, round=.2, blend=.025),
-            zc("bush", .85, .93, .095, HULL_L, round=.15, blend=.025),
-            zc("bush_bore", .9, .96, .062, DARK, mode="sub", blend=.008),
-            grp("joint", [box("rear", [0, 0, .12], [.7, .7, .30], DARK), box("tongue", [0, 0, .30], [.7, .13, .10], DARK, blend=.025)],
-                mode="seam", blend=.008)]
+            box("boss_front", [0, .19, .70], [.19, .08, .10], HULL, round=.3, blend=.03),
+            zc("bush", .80, .94, .095, HULL_L, round=.15, blend=.025),
+            zc("bush_bore", .9, .98, .062, DARK, mode="sub", blend=.008)]
     disc, heads = tool_disc(*body)
-    side = grp("wear_plate", [box("plate", [.172, 0, .46], [.04, .27, .28], HULL_D, round=.2),
-                              box("window", [.20, 0, .46], [.04, .11, .15], DARK, mode="sub", round=.3, blend=.008)], mirror="x")
-    chisel = grp("chisel", [zl("steel", [[.056, .88], [.056, 1.13], [.046, 1.18], [0, 1.30]], STEEL)])
-    pins = [cyl("screw_a", [.193, .10, .36], .018, .025, STEEL, axis="x", mirror="x"), cyl("screw_b", [.193, -.10, .36], .018, .025, STEEL, axis="x", mirror="x"),
-            cyl("screw_c", [.19, .10, .56], .018, .025, STEEL, axis="x", mirror="x"), cyl("screw_d", [.19, -.10, .56], .018, .025, STEEL, axis="x", mirror="x"),
-            xc("retainer", 0, 0, .815, .024, .30, STEEL)]
+    acc = grp("accumulator", [cyl("can", [.20, 0, .43], .115, .09, HULL_D, axis="x", round=.45),
+                              cyl("lid", [.25, 0, .43], .06, .04, HULL_D, axis="x", round=.3, blend=.01)])
+    chisel = grp("chisel", [zl("steel", [[.056, .91], [.056, 1.13], [.046, 1.18], [0, 1.30]], STEEL)])
+    ties = [cyl("tie", [.158, .178, .50], .022, .66, STEEL, axis="z", mirror="xy"),
+            cyl("nut_front", [.158, .178, .84], .036, .036, STEEL, axis="z", round=.15, mirror="xy"),
+            cyl("nut_rear", [.158, .178, .25], .036, .036, STEEL, axis="z", round=.15, mirror="xy")]
+    pin = [xc("retainer", 0, 0, .885, .024, .25, STEEL), xc("retainer_head", .13, 0, .885, .037, .025, STEEL),
+           cyl("valve", [.28, 0, .43], .025, .04, STEEL, axis="x")]
     hose = grp("hoses", [grp("hose", [rod("up_a", (.19, .23), (.19, .29), .026, RUBBER),
                                       bend("bend_a", .06, .026, "x", [0, .29, .25], [-.05, 0, -.09], [.05, .09, 0], RUBBER),
-                                      rod("run", (.25, .35), (.56, .35), .026, RUBBER),
-                                      bend("bend_b", .06, .026, "x", [0, .29, .56], [-.05, 0, 0], [.05, .09, .09], RUBBER),
-                                      rod("down_b", (.62, .29), (.62, .21), .026, RUBBER)], at=[.052, 0, 0])], mirror="x")
-    nuts = [cyl("nut_a", [.052, .255, .19], .037, .04, STEEL, mirror="x", round=.25), cyl("nut_b", [.052, .23, .62], .037, .04, STEEL, mirror="x", round=.25)]
-    return ("Hydraulic breaker on the standard tool disc (back z=0), reaching along +z. One forged body with the top cap, soft chamfers to the "
-            "nose and hose bosses; bolted windowed wear plates, two hose loops with glands, a bushed nose with a retaining pin and a chisel.",
-            layers([disc], [side], [heads, chisel, *pins, *nuts], [hose]))
+                                      rod("run", (.25, .35), (.64, .35), .026, RUBBER),
+                                      bend("bend_b", .06, .026, "x", [0, .29, .64], [-.05, 0, 0], [.05, .09, .09], RUBBER),
+                                      rod("down_b", (.70, .29), (.70, .22), .026, RUBBER)], at=[.052, 0, 0])], mirror="x")
+    nuts = [cyl("nut_a", [.052, .255, .19], .037, .04, STEEL, mirror="x", round=.25), cyl("nut_b", [.052, .24, .70], .037, .04, STEEL, mirror="x", round=.25)]
+    return ("Hydraulic breaker on the standard tool disc (back z=0), reaching along +z. One forged housing with a wide rear cap, a waist and a "
+            "wide lower head, held by four long tie bolts; a gas accumulator on one side, two hose loops, a tool bush with a retaining pin, a chisel.",
+            layers([disc, acc], (), [heads, chisel, *ties, *pin, *nuts], [hose]))
 
 
 # ---- buckets ----
@@ -164,9 +163,10 @@ def bucket_clamshell():
                         box("quarter", [0, R/2+.01, R/2], [1, R-.02, R], HULL_L, mode="intersect", blend=.012),
                         box("open_back", [0, R/2, 0], [W-2*T, R*.9, .24], HULL_D, mode="sub", round=.1, blend=.012),
                         xc("boss", W/2-.01, .05, .04, .085, .08, HULL_L, blend=.025, mirror="x"),
-                        bar("rib", (.05, .06), (.31, .33), .06, .075, HULL_L, x=W/2-.012, blend=.022),
-                        bar("rib_l", (.05, .06), (.31, .33), .06, .075, HULL_L, x=-(W/2-.012), blend=.022),
-                        box("lip", [0, .045, R-.04], [W+.012, .07, .085], HULL_L, round=.2, blend=.014),
+                        taper("rib_lip", (0, .02), (.45, .085), .055, .095, .45, HULL_L, x=W/2-.008, blend=.03, mirror="x"),
+                        taper("rib_arc", (0, .02), (.30, .35), .055, .095, .45, HULL_L, x=W/2-.008, blend=.03, mirror="x"),
+                        cyl("roll_side", [W/2-.022, .03, R/2], .037, R-.03, HULL_L, axis="z", round=.5, blend=.02, mirror="x"),
+                        cyl("roll_lip", [0, .042, R-.04], .046, W+.03, HULL_L, axis="x", round=.35, blend=.02),
                         box("ear", [.05, R+.005, .14], [.035, .10, .11], HULL_L, round=.3, blend=.022, mirror="x")], at=[0, 0, P], rotate=[-a, 0, 0])
     teeth = grp("teeth_half", [grp("row", [box("tooth", [0, -.035, R-.05], [.065, .12, .05], STEEL, cone=.75, rotate=[180, 0, 0], round=.06)],
                                    repeat=lin(nx=4, sx=.17))], at=[0, 0, P], rotate=[-a, 0, 0])
@@ -231,21 +231,31 @@ def tine(n, zc0, yc, R, t_tip, t_root, a0, a1, width, c, soft=.018):
 
 
 def claw_orange_peel():
-    n, pv = 5, (.42, .19)
-    finger = [tine("tine", .76, .07, .42, .03, .13, 17, 166, .11, HULL_L),
-              tine("spine", .76, .07, .435, .018, .04, 25, 150, .045, HULL_L),
-              xc("root", 0, pv[1], pv[0], .065, .11, HULL_L, blend=.03),
-              box("ram_lug", [0, .465, .66], [.055, .08, .10], HULL_L, round=.3, blend=.025)]
-    f, s = ram("ram", (.23, .30), (.65, .49), .034)
-    ears = [box("ear", [.072, .17, .41], [.03, .11, .12], HULL, round=.35, mirror="x"),
+    n, pv, op = 5, (.42, .19), 7
+    ca, sa = math.cos(math.radians(op)), math.sin(math.radians(op))
+    turn = lambda z, y: (pv[0]+(z-pv[0])*ca-(y-pv[1])*sa, pv[1]+(z-pv[0])*sa+(y-pv[1])*ca)   # about the root pin, opening
+    wedge = lambda nm, a: grp(nm, [box("half", [0, 1.5, .9], [3, 3, 1.4], HULL_L)], rotate=[0, 0, a], mode="intersect", blend=.008)
+    def shell(c, out, z0, z1):
+        return [zl("out", out, c), zl("in", [[.13, .37], [.29, .52], [.40, .72], [.38, .88], [.27, 1.01], [.11, 1.10], [0, 1.14]], DARK if c == STEEL else HULL_D, mode="sub"),
+                wedge("side_a", 58), wedge("side_b", -58),
+                box("band", [0, 0, (z0+z1)/2], [2, 2, z1-z0], c, mode="intersect")]
+    out = [[.20, .40], [.36, .52], [.47, .72], [.45, .88], [.34, 1.02], [.18, 1.13], [0, 1.23]]
+    hinge = lambda nm, kids: grp(nm, [grp("swing", kids, at=[0, -pv[1], -pv[0]])], at=[0, pv[1], pv[0]], rotate=[-op, 0, 0])
+    lug = (.65, .485)
+    peel = [hinge("peel", shell(HULL_L, out, .38, 1.07)),
+            xc("root", 0, pv[1], pv[0], .065, .15, HULL_L, blend=.03),
+            box("ram_lug", [0, turn(*lug)[1]-.02, turn(*lug)[0]], [.055, .09, .10], HULL_L, round=.3, blend=.025)]
+    point = hinge("point", shell(STEEL, out, 1.065, 1.30))
+    f, s = ram("ram", (.23, .30), turn(*lug), .034)
+    ears = [box("ear", [.09, .17, .41], [.03, .11, .12], HULL, round=.35, mirror="x"),
             box("ram_ear", [.05, .245, .235], [.027, .11, .09], HULL, round=.35, mirror="x")]
     hub = [*stem(.21, .49), fan("ears", n, ears, blend=.022), zc("boss", .47, .60, .08, HULL, round=.3, blend=.035),
            zc("groove", .275, .29, .5, DARK, mode="seam", blend=.008)]
     disc, heads = tool_disc(*hub)
-    return ("Orange-peel grab on the standard tool disc (back z=0). One cast hub with swivel neck, five soft tapering curved tines on root "
-            "pins, each with a hydraulic cylinder from the hub to a lug on the back of the tine. Shown part open.",
-            layers([disc, fan("tines", n, finger)], [fan("rams", n, [f])],
-                   [heads, fan("pins", n, [xc("a", 0, pv[1], pv[0], .027, .18, STEEL), *s])]))
+    return ("Orange-peel grab on the standard tool disc (back z=0). One cast hub with swivel neck; five curved shell tines on root pins, broad "
+            "through the middle and drawn to hardened steel points, so they nearly close into a shell; each with its own hydraulic cylinder.",
+            layers([disc, fan("tines", n, peel)], [fan("rams", n, [f])],
+                   [heads, fan("points", n, [point]), fan("pins", n, [xc("a", 0, pv[1], pv[0], .027, .19, STEEL), *s])]))
 
 
 def claw_three():
@@ -256,8 +266,16 @@ def claw_three():
     f, s = ram("ram", (.21, .23), knee, .034)
     ears = [box("ear", [.054, .145, .43], [.03, .10, .11], HULL, round=.35, mirror="x"),
             box("ram_ear", [.05, .19, .21], [.027, .11, .09], HULL, round=.35, mirror="x")]
-    link = [bar("link", (.56, .09), (.76, .36), .022, .045, HULL_D, x=.05, over=.03, round=.5),
-            bar("link_l", (.56, .09), (.76, .36), .022, .045, HULL_D, x=-.05, over=.03, round=.5)]
+    la, lb = (.56, .09), (.76, .36)
+    link = [grp("link", [taper("shank", la, mix(la, lb, .55), .02, .045, .25, HULL_D), taper("shank_b", lb, mix(la, lb, .45), .02, .045, .25, HULL_D, blend=.008),
+                         xc("eye_low", 0, la[1], la[0], .036, .03, HULL_D, blend=.016), xc("eye_high", 0, lb[1], lb[0], .036, .03, HULL_D, blend=.016)],
+                at=[.052, 0, 0], mirror="x")]
+    # pad on the inner face of the tip: the inner circle of tine() for these numbers
+    u = lambda a: (math.cos(math.radians(a)), math.sin(math.radians(a)))
+    d = [q-p for p, q in zip(u(14), u(168))]; m = (.025-.09)/(d[0]**2+d[1]**2); o = [m*x for x in d]
+    ri = .355-(.025+o[0]*u(14)[0]+o[1]*u(14)[1])
+    on = lambda a: (.74+o[0]+(ri-.006)*u(a)[0], .055+o[1]+(ri-.006)*u(a)[1])
+    pad = [bar("pad", on(17), on(34), .062, .024, RUBBER, round=.4)]
     collar = [zc("neck", .03, .12, .095, HULL_L, blend=.02), zc("collar", .11, .17, .15, HULL_L, round=.3, blend=.015),
               zc("drum", .165, .40, .115, HULL, round=.1, blend=.03), zc("lower", .39, .50, .14, HULL, round=.3, blend=.025),
               fan("ears", n, ears, blend=.022), zc("probe_tube", .48, .66, .056, HULL, round=.1, blend=.025),
@@ -265,10 +283,10 @@ def claw_three():
     disc, heads = tool_disc(*collar)
     point = grp("point", [zl("probe", [[.04, .68], [.035, .82], [.018, .86], [.012, .93], [0, .97]], STEEL)])
     return ("Three-finger claw on the standard tool disc (back z=0), a one-piece collar and drum with a centre probe. Three slim soft curved "
-            "fingers on root pins, each with a cylinder to its knuckle and a twin link from the hub foot.",
+            "fingers on root pins with rubber grip pads, each with a cylinder to its knuckle and a twin forged link from the hub foot.",
             layers([disc, fan("fingers", n, finger)], [fan("rams", n, [f, *link])],
-                   [heads, point, fan("pins", n, [xc("a", 0, pv[1], pv[0], .022, .15, STEEL), xc("b", 0, knee[1], knee[0], .02, .135, STEEL),
-                                                  xc("c", 0, .09, .56, .02, .13, STEEL), *s])]))
+                   [heads, point, fan("pins", n, [xc("a", 0, pv[1], pv[0], .022, .15, STEEL), xc("b", 0, knee[1], knee[0], .02, .135, STEEL), xc("d", 0, lb[1], lb[0], .016, .15, STEEL),
+                                                  xc("c", 0, .09, .56, .02, .13, STEEL), *s])], [fan("pads", n, pad)]))
 
 
 # ---- clamp ----
@@ -317,9 +335,10 @@ def magnet_lift():
              zc("boss", z0-.12, z0-.01, .15, HULL_L, round=.3, blend=.045),
              fan("lugs", 4, [box("foot", [0, .265, z0-.04], [.085, .12, .08], HULL_L, round=.35),
                              box("lug", [.0, .265, z0-.055], [.065, .07, .09], HULL_L, round=.35, blend=.015)], 45, blend=.03),
-             grp("parting", [box("low", [0, 0, z0-.04], [2, 2, .20], DARK), box("step_x", [0, 0, z0+.07], [.28, 2, .07], DARK, blend=.03),
-                             box("step_y", [0, 0, z0+.07], [2, .28, .07], DARK, blend=.03)], mode="seam", blend=.009)]
-    face = [clip_plate("pole", .59, .59, .045, .09, HULL_D, at=(0, 0, z1-.01)), zc("core", z1, z1+.055, .14, HULL_D, round=.3, blend=.02)]
+             box("fin_y", [0, .272, z0-.018], [.022, .085, .05], HULL_L, round=.3, blend=.012, mirror="y", repeat=lin(nx=7, sx=.058)),
+             box("fin_x", [.272, 0, z0-.018], [.085, .022, .05], HULL_L, round=.3, blend=.012, mirror="x", repeat=lin(ny=7, sy=.058))]
+    face = [grp("pole_face", [clip_plate("pole", .59, .59, .045, .09, HULL_D, at=(0, 0, z1-.01)), zc("core", z1, z1+.055, .12, HULL_D, round=.15, blend=.008),
+                              zring("ring_a", z1+.02, z1+.09, .185, .165, DARK, mode="sub"), zring("ring_b", z1+.02, z1+.09, .255, .235, DARK, mode="sub")])]
     hub = [zc("neck", .03, .16, .09, HULL_L, blend=.02), zc("slew", .14, .22, .135, HULL_L, round=.3, blend=.025),
            zc("post", .21, z0-.09, .085, HULL_L, round=.1, blend=.025),
            fan("ears", 4, [box("ear", [0, .125, .19], [.075, .09, .075], HULL_L, round=.4)], 45, blend=.02)]
@@ -327,13 +346,14 @@ def magnet_lift():
     a, b = (.19, .14), (z0-.055, .265)
     stay = grp("stay", [rod("stay", a, b, .030, HULL_D), rod("sleeve", mix(a, b, .28), mix(a, b, .72), .045, HULL_D, blend=.012),
                         xc("eye_a", 0, a[1], a[0], .042, .05, HULL_D, blend=.012), xc("eye_b", 0, b[1], b[0], .046, .05, HULL_D, blend=.012)])
-    cable = grp("cable", [rod("cable_a", (.18, .12), (.45, .26), .024, RUBBER, round=1), rod("cable_b", (.45, .26), (z0-.04, .17), .024, RUBBER, round=1, blend=.02)])
+    cable = {"name": "cable", "points": [[0, y, z, .024] for y, z in ((.12, .18), (.24, .28), (.29, .45), (.25, .57), (.17, z0-.05))],
+             "curvature": 1, "spline_behavior": "smooth", "color": RUBBER, "blend": 0}
     nuts = [rod("gland_a", (.17, .10), (.20, .15), .037, STEEL), cyl("gland_b", [0, .17, z0-.055], .037, .06, STEEL, axis="z", round=.3),
             grp("deck_bolts", [cyl("nut", [.18, 0, z0-.045], .024, .025, STEEL, axis="z", mirror="x"), cyl("nut2", [0, -.18, z0-.045], .024, .025, STEEL, axis="z")])]
     pins = fan("stay_pins", 4, [xc("a", 0, a[1], a[0], .02, .10, STEEL), xc("b", 0, b[1], b[0], .022, .10, STEEL)], 45)
     return ("Lifting magnet on the standard tool disc (back z=0). Cast swivel hub and post, four pinned stays to lugs on a thick soft-chamfered "
-            "square magnet with a raised deck, a stepped pole face and a power cable between two glands.",
-            layers([disc, grp("magnet", plate), *face], [fan("stays", 4, [stay], 45)], [heads, pins, *nuts], [cable]))
+            "square magnet with cooling ribs round its raised back deck, a bolted pole face with ring grooves and a curved power cable.",
+            layers([disc, grp("magnet", plate), *face], [fan("stays", 4, [stay], 45)], [heads, pins, *nuts, grp("pole_bolts", [cyl("bolt", [.215, .215, z1+.04], .03, .03, STEEL, axis="z", round=.15, mirror="xy")])], [cable]))
 
 
 # ---- hopper ----
@@ -347,9 +367,11 @@ def hopper_scoop():
     # one welded pressing: scoop, rims, blade, funnel and its mouth frame
     shell = grp("hopper", [box("outer", [0, (y0+y1)/2, .60], [W, y1-y0, .80], HULL, round=.09),
                            box("chamfer", [0, y0, .20], [1.2, .20, .20], HULL, mode="sub", rotate=[45, 0, 0], blend=.04),
-                           box("cavity", [0, (y0+y1)/2, .68], [W-2*T, y1-y0-2*T, .88], HULL_D, mode="sub", round=.08, blend=.018),
+                           grp("cavity", [box("core", [0, (y0+y1)/2, .68], [W-2*T, y1-y0-2*T, .88], HULL_D, round=.08),
+                                                  box("fold", [0, y0, .20], [1.2, .29, .29], HULL_D, mode="sub", rotate=[45, 0, 0])], mode="sub", blend=.018),
                            mouth_cut(a, b, HULL_L, blend=.015),
                            bar("rim", a, b, .065, .055, HULL_L, x=W/2-.028, over=.02, blend=.015), bar("rim_l", a, b, .065, .055, HULL_L, x=-(W/2-.028), over=.02, blend=.015),
+                           *[g for i, (z, top) in enumerate(((.36, .03), (.51, .0), (.66, -.13))) for g in [box(f"press{i}", [W/2, (top-.34)/2, z], [.036, top+.34, .06], HULL_L, round=.9, blend=.016, mirror="x")]],
                            box("top_lip", [0, y1-.025, .515], [W+.015, .055, .065], HULL_L, round=.3, blend=.015),
                            box("blade", [0, y0+.027, .975], [W+.02, .055, .11], HULL_L, round=.15, blend=.012),
                            box("neck", [0, .14, .37], [.33, .09, .26], HULL, round=.2, blend=.045),
@@ -360,14 +382,16 @@ def hopper_scoop():
     mount = [zc("neck", .03, .13, .10, HULL_L, blend=.02), box("plate", [0, -.06, .15], [.44, .29, .07], HULL_L, round=.25, blend=.02),
              box("brace", [.17, -.06, .19], [.07, .22, .08], HULL_L, round=.3, blend=.02, mirror="x")]
     disc, heads = tool_disc(*mount)
-    sides = grp("side_gear", [bar("strap", (.28, -.04), (.66, -.26), .03, .075, HULL_D, x=W/2+.008, over=.02),
-                              xc("boss_a", W/2+.012, -.04, .28, .062, .04, HULL_D, blend=.02), xc("boss_b", W/2+.012, -.26, .66, .062, .04, HULL_D, blend=.02)], mirror="x")
-    pins = [grp("side_pins", [xc("p", W/2+.038, -.04, .28, .028, .03, STEEL), xc("p2", W/2+.038, -.26, .66, .028, .03, STEEL)], mirror="x"),
-            grp("lip_bolts", [cyl("nut", [0, y0+.056, .99], .018, .02, STEEL)], repeat=lin(nx=6, sx=.13)),
+    gate = [box("guide", [0, .15, .37], [.42, .045, .32], FRAME, round=.2),
+            box("slot", [0, .15, .37], [.50, .022, .25], DARK, mode="sub")]
+    slide = [box("blade", [.09, .15, .37], [.32, .016, .235], STEEL, round=.3), rod("stem", (.37, .15), (.37, .15), .001, STEEL)]
+    slide = [slide[0], box("yoke", [.265, .15, .37], [.05, .03, .14], STEEL, round=.3)]
+    handle = [cyl("grip", [.305, .15, .37], .024, .17, ACCENT, axis="z", round=.6)]
+    pins = [grp("lip_bolts", [cyl("nut", [0, y0+.056, .99], .018, .02, STEEL)], repeat=lin(nx=6, sx=.13)),
             grp("mount_bolts", [cyl("nut", [.17, .045, .11], .022, .03, STEEL, axis="z"), cyl("nut2", [.17, -.165, .11], .022, .03, STEEL, axis="z")], mirror="x")]
     return ("Hopper scoop on the standard tool disc (back z=0). A braced back plate carries a one-piece welded hollow scoop with rounded folds, "
-            "slanted mouth, rimmed cheeks and thick blade, with a flared feed funnel on top dropping into it; bolted side straps.",
-            layers([disc, shell], [sides], [heads, *pins]))
+            "slanted mouth, rimmed cheeks and thick blade, three ribs pressed into each cheek, a flared feed funnel on top with a slide gate and handle at its neck.",
+            layers([disc, shell], [grp("collar", gate)], [heads, *slide, *pins], (), handle))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,576 @@
+{
+ "about": "Control module: cast box with a rolled top edge, rubber-padded feet, a removable cover round the vent slots and rocker switch, a capped connector row, a recessed bay of three cartridge fuses and recessed carry handles in both sides. Base y=0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "case",
+       "brush": "cube",
+       "at": [
+        0,
+        0.32999999999999996,
+        0
+       ],
+       "size": [
+        0.82,
+        0.57,
+        0.52
+       ],
+       "color": "#9aa0a6",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "roll",
+       "brush": "cube",
+       "at": [
+        0,
+        0.605,
+        0
+       ],
+       "size": [
+        0.82,
+        0.12,
+        0.52
+       ],
+       "color": "#9aa0a6",
+       "round": 0.8,
+       "blend": 0.006
+      },
+      {
+       "name": "lid",
+       "brush": "cube",
+       "at": [
+        0,
+        0.665,
+        0
+       ],
+       "size": [
+        0.56,
+        0.04,
+        0.3
+       ],
+       "color": "#bcc1c5",
+       "round": 0.4,
+       "blend": 0
+      },
+      {
+       "name": "face",
+       "brush": "cube",
+       "at": [
+        0,
+        0.33499999999999996,
+        0.26
+       ],
+       "size": [
+        0.62,
+        0.44,
+        0.035
+       ],
+       "color": "#bcc1c5",
+       "round": 0.24,
+       "blend": 0.006
+      },
+      {
+       "name": "feet",
+       "brush": "cube",
+       "at": [
+        0.29,
+        0.065,
+        0.17
+       ],
+       "size": [
+        0.14,
+        0.08,
+        0.11
+       ],
+       "color": "#767c83",
+       "round": 0.2,
+       "blend": 0.01,
+       "mirror": "xz"
+      },
+      {
+       "name": "bay",
+       "brush": "cube",
+       "at": [
+        0.17,
+        0.22499999999999998,
+        0.28
+       ],
+       "size": [
+        0.23,
+        0.2,
+        0.14
+       ],
+       "color": "#767c83",
+       "round": 0.14,
+       "blend": 0.007,
+       "mode": "sub"
+      },
+      {
+       "name": "grip_pocket",
+       "brush": "cube",
+       "at": [
+        0.41,
+        0.375,
+        0
+       ],
+       "size": [
+        0.1,
+        0.13,
+        0.27
+       ],
+       "color": "#767c83",
+       "round": 0.45,
+       "blend": 0.012,
+       "mode": "sub",
+       "mirror": "x"
+      },
+      {
+       "name": "slots",
+       "at": [
+        -0.16,
+        0.44,
+        0.28800000000000003
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "slot",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.024,
+          0.1,
+          0.06
+         ],
+         "color": "#767c83",
+         "round": 0.36,
+         "blend": 0.003,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           5,
+           1,
+           1
+          ],
+          "steps": [
+           0.05,
+           0,
+           0
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "name": "line",
+       "at": [
+        0,
+        0.355,
+        0.278
+       ],
+       "blend": 0.007,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "upper",
+         "brush": "cube",
+         "at": [
+          -0.2,
+          0.085,
+          0
+         ],
+         "size": [
+          0.4,
+          0.15,
+          0.16
+         ],
+         "color": "#3a3e44",
+         "round": 0.25,
+         "blend": 0
+        },
+        {
+         "name": "lower",
+         "brush": "cube",
+         "at": [
+          -0.22,
+          -0.08,
+          0
+         ],
+         "size": [
+          0.36,
+          0.22,
+          0.16
+         ],
+         "color": "#3a3e44",
+         "round": 0.18181818181818182,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "switch_plate",
+     "brush": "cube",
+     "at": [
+      -0.15,
+      0.255,
+      0.28200000000000003
+     ],
+     "size": [
+      0.15,
+      0.17,
+      0.035
+     ],
+     "color": "#767c83",
+     "round": 0.24,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "fuses",
+     "at": [
+      0.17,
+      0.22499999999999998,
+      0.24000000000000002
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "fuse",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.068,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "body",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.052,
+          0.125,
+          0.052
+         ],
+         "color": "#767c83",
+         "round": 0.08,
+         "blend": 0
+        },
+        {
+         "name": "cap",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.06,
+          0
+         ],
+         "size": [
+          0.062,
+          0.034,
+          0.062
+         ],
+         "color": "#a27b54",
+         "round": 0.14,
+         "blend": 0.0024
+        },
+        {
+         "name": "cap2",
+         "brush": "cylinder",
+         "at": [
+          0,
+          -0.06,
+          0
+         ],
+         "size": [
+          0.062,
+          0.034,
+          0.062
+         ],
+         "color": "#a27b54",
+         "round": 0.14,
+         "blend": 0.0024
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "screws",
+     "at": [
+      0,
+      0.355,
+      0.252
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "s",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "xy",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.355,
+          0.25,
+          0.007699999999999999
+         ],
+         "size": [
+          0.044,
+          0.0242,
+          0.044
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.355,
+          0.25,
+          0.022
+         ],
+         "size": [
+          0.0242,
+          0.026399999999999996,
+          0.0242
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "connectors",
+     "at": [
+      0.17,
+      0.435,
+      0.276
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       3,
+       1,
+       1
+      ],
+      "steps": [
+       0.082,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "conn",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "flange",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.005999999999999999
+         ],
+         "size": [
+          0.068,
+          0.032,
+          0.068
+         ],
+         "color": "#c4c8cb",
+         "round": 0.2,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "cap",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.0375
+         ],
+         "size": [
+          0.054,
+          0.045,
+          0.054
+         ],
+         "color": "#303338",
+         "round": 0.35,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "tip",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.0635
+         ],
+         "size": [
+          0.026,
+          0.016999999999999994,
+          0.026
+         ],
+         "color": "#303338",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rocker",
+     "at": [
+      -0.15,
+      0.255,
+      0.308
+     ],
+     "blend": 0,
+     "rotate": [
+      16,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "paddle",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.06,
+        0.085,
+        0.045
+       ],
+       "color": "#303338",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "pad",
+     "brush": "cube",
+     "at": [
+      0.29,
+      0.017,
+      0.17
+     ],
+     "size": [
+      0.13,
+      0.034,
+      0.1
+     ],
+     "color": "#303338",
+     "round": 0.4,
+     "blend": 0,
+     "mirror": "xz"
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.5,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "carry",
+     "brush": "cylinder",
+     "at": [
+      0.38799999999999996,
+      0.39,
+      0
+     ],
+     "size": [
+      0.03,
+      0.29,
+      0.03
+     ],
+     "color": "#d98a2b",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}
