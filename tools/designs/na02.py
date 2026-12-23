@@ -297,15 +297,15 @@ def club_round2():
     k = .00074
     def v(px, py): return (round((px-197)*k, 4), round((885-py)*k, 4))
     e = .006     # rounding of every edge of the board
-    board = poly("board", [v(*p) for p in ((165, 800), (235, 800), (346, 196), (312, 100), (205, 14), (180, 14), (100, 176), (100, 196))], .046, W)
+    board = poly("board", [v(*p) for p in ((165, 800), (235, 800), (374, 198), (320, 96), (205, 14), (180, 14), (100, 176), (100, 196))], .046, W)
     for x in board["children"][1:]: x["blend"] = e
     def oval(n, px, py, a, b): return S("cylinder", n, [*v(px, py), 0], [2*a*k, .2, 2*b*k], W, axis="z", mode="sub", blend=e)
-    board["children"] += [oval("back_of_haft", 18, 520, 150, 405), oval("front_of_haft", 421, 470, 200, 520), oval("throat", 336, 340, 120, 148),
+    board["children"] += [oval("back_of_haft", 18, 520, 150, 405), oval("front_of_haft", 414, 520, 200, 330), box("front_of_grip", [*v(335, 710), 0], [round(200*k, 4), round(300*k, 4), .2], W, mode="sub", blend=e), oval("throat", 336, 392, 120, 200),
                           circle_cut("crest_back", v(178, 16), v(153, 108), v(101, 175), W, blend=e),
                           circle_cut("crest_front", v(206, 15), v(235, 72), v(311, 99), W, blend=e)]
     bx, by = v(351, 139)
-    orb = ball("ball", [bx, by, 0], 120*k, "#8c4526")
-    seat = cyl("ball_seat", [round(bx-52*k, 4), by, 0], 40*k, 16*k, WD, axis="x", round=.5)
+    orb = ball("ball", [bx, by, 0], 124*k, "#8c4526")
+    seat = cyl("ball_seat", [round(bx-53*k, 4), by, 0], 37*k, 22*k, "#98552f", axis="x", round=.5)
     rivet = grp("rivet", [cyl("seat", [*v(186, 184), 0], .019, .052, WD, axis="z", round=.3),
                           ball("dome", [*v(186, 184), .027], [.024, .024, .014], "#c07a48"), ball("dome_back", [*v(186, 184), -.027], [.024, .024, .014], "#c07a48")])
     knob = lathe("butt", [0, 0, 0], [[.008, .022], [.026, .030], [.033, .050], [.028, .068], [.022, .078]], WD)
@@ -325,20 +325,22 @@ def knife_round2():
     pts = [v(*p) for p in ((968, 420), (1122, 420), (1119, 228), (1064, -50), (984, 130), (963, 252))]
     def flake(n, x, y, down, ry, h, side, col):
         """A tilted plane: starts at the ridge point (x, y) and cuts ever deeper toward one edge."""
-        rz = -down if down >= 0 and side[0] > 0 else 180+down
+        rz = -down if side[0] > 0 else 180+down
         zf = side[1]; a, b = math.radians(rz), math.radians(ry)
         ex = (math.cos(a)*math.cos(b), math.sin(a)*math.cos(b), -zf*math.sin(b))
         ez = (zf*math.cos(a)*math.sin(b), zf*math.sin(a)*math.sin(b), math.cos(b))
-        P = (x, y, zf*(t/2-.0004)); Lx, D = .085, .04
+        P = (x, y, zf*(t/2-.0004)); Lx, D = .085 if h < .1 else .06, .04
         at = [P[i]+ex[i]*Lx/2+zf*ez[i]*D/2 for i in range(3)]
         return box(n, R(at), [Lx, h, D], col, mode="sub", rotate=[0, zf*ry, round(rz, 1)])
     cuts = []
-    for i in range(7):
-        y = v(1052, 345-i*55)[1]; rx = (.000, .003, -.001, .002, -.001, .001, .000)[i]
+    for zf in (1, -1):
+        for side, col in ((1, FL), (-1, F)):
+            cuts.append(flake(f"bevel{side}_{zf}", .001, .25, 0, 11, .30, (side, zf), col))
+    for i in range(4):
+        y = v(1052, 330-i*88)[1]
         for zf in (1, -1):
-            tag = "f" if zf > 0 else "b"
-            cuts.append(flake(f"r{tag}{i}", rx+.001, y, 32, (15, 20)[i % 2], .027, (1, zf), (F, FL)[i % 2]))
-            cuts.append(flake(f"l{tag}{i}", rx-.001, y+.011, 32, (20, 15)[i % 2], .027, (-1, zf), (FL, FD)[i % 2]))
+            cuts.append(flake(f"r{zf}_{i}", .002, y, 26, 15, .024, (1, zf), "#a2a7ac"))
+            cuts.append(flake(f"l{zf}_{i}", -.002, y+.018, 26, 15, .024, (-1, zf), "#81868d"))
     nib = [ball(f"nib{i}", [x, y, 0], [d, d*1.6, .1], F, mode="sub") for i, (x, y, d) in enumerate(nibs(pts, 1, 6, .026, .008)) if y < v(1052, 30)[1]]
     blade = poly("blade", pts, t, F, extra=cuts+nib)
     handle = lathe("handle", [0, 0, 0], [[.012, 0], [.024, .004], [.027, .016], [.022, .040], [.023, .085], [.025, .140], [.022, .175]], "#a8713f")

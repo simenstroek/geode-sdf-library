@@ -357,7 +357,120 @@ def fire_steel():
             [M("Metal", [bar_, arms], .4)])
 
 
+# ---------------------------------------------------------------- round 2 (c02)
+def mail2():
+    IRON, RING, DARK, LEA, LEA_D = "#4d5156", "#656b72", "#292c30", "#8a4f2c", "#5a321c"
+    P, Q = .026, .019
+    def ring_(n, at, axis, nx, ny, nz, sx, sy, sz):
+        """A repeated row of small rings (a hollowed round bar) standing along `axis`."""
+        o = {"y": [.0235, .5, .0235], "z": [.0235, .5, .0235], "x": [.0235, .5, .0235]}[axis]
+        h = S("cube", n, [0, 0, 0], o, RING, bevel=1, thickness=.5, repeat=None)
+        h.pop("repeat")
+        rot = {"y": [0, 0, 0], "z": [90, 0, 0], "x": [0, 0, 90]}[axis]
+        return grp(n, [{**h, "rotate": rot} if axis != "y" else h], at=R4(at), repeat=lin(nx, ny, nz, sx, sy, sz))
+    def layer(n, W, D, h, at, yaw, sag, extra=()):
+        R = h/2; yc = h/2
+        def solid(g, c):
+            fw = W-.30
+            out = [box("middle", [0, yc, -.008], [W-.18, h+g, D-.016+g], c, round=.75)]
+            for k, side in ((0, -1), (1, 1)):
+                out.append(box(f"end{k}", [side*(W/2-.085), yc-sag[k]*.45, -.008], [.17+g, h*.94+g, D-.03+g], c, round=.8, rotate=[0, 0, -side*math.degrees(math.atan(sag[k]/.11))], blend=.028))
+            out.append(S("cylinder", "fold", [0, yc-.002, D/2-.040], [h*1.14+g, W-.075+g, h*1.14+g], c, axis="x", round=.7, blend=.016))
+            return out
+        T = yc+h/2
+        zf = D/2-.040
+        nx = int(W/P)+2
+        def rows(tag, axis, n1, n2):
+            return []
+        top = [ring_("a", [0, T, -.02], "y", nx, 1, int((D-.06)/(2*Q))+1, P, 0, 2*Q), ring_("b", [P/2, T, -.02+Q], "y", nx, 1, int((D-.06)/(2*Q))+1, P, 0, 2*Q),
+               box("only", [0, yc+.25, (zf-.012-D/2)/2+.005], [1, .5, zf-.012+D/2-.01], RING, mode="intersect")]
+        front = [ring_("a", [0, yc-.004, D/2], "z", nx, 4, 1, P, 2*Q, 0), ring_("b", [P/2, yc-.004+Q, D/2], "z", nx, 4, 1, P, 2*Q, 0),
+                 box("only", [0, yc, zf-.012+.25], [1, .5, .5], RING, mode="intersect")]
+        back = [ring_("a", [0, yc-.004, -D/2], "z", nx, 4, 1, P, 2*Q, 0), ring_("b", [P/2, yc-.004+Q, -D/2], "z", nx, 4, 1, P, 2*Q, 0),
+                box("only", [0, yc, -D/2+.02-.25], [1, .5, .5], RING, mode="intersect")]
+        nz = int(D/P)+1
+        ends_ = [grp(f"ends{k}", [ring_("a", [side*W/2, yc-.014, -.004], "x", 1, 4, nz, 0, 2*Q, P), ring_("b", [side*W/2, yc-.014+Q, -.004+P/2], "x", 1, 4, nz, 0, 2*Q, P),
+                                  box("only", [side*(W/2-.028+.25), yc, 0], [.5, .5, 1], RING, mode="intersect")]) for k, side in ((0, -1), (1, 1))]
+        rings = grp("rings", [grp("top", top), grp("front", front), grp("back", back), *ends_, grp("shell", solid(.011, RING), mode="intersect")])
+        return grp(n, [grp("cloth", solid(0, IRON)), rings, *extra], at=at, rotate=[0, yaw, 0])
+    h1, h2, h3 = .082, .072, .064
+    y2 = h1-.010; y3 = y2+h2-.010; top = y3+h3
+    zn = -.115
+    neck = [cyl("neck_hole", [0, h3+.01, zn], .070, .034, DARK, mode="sub", round=.2)]
+    corner = [box("slipped_corner", [-.175, h3*.30, .105], [.12, .034, .12], IRON, round=.85, rotate=[14, 0, 24]),
+              ]
+    low = layer("lower", .52, .41, h1, [0, .008, 0], 0, (.010, .006))
+    mid = layer("middle", .49, .385, h2, [.012, y2+.008, -.008], 3.5, (.018, .024))
+    up = layer("upper", .45, .345, h3, [-.008, y3+.008, -.022], -5, (.016, .022), corner+neck)
+    def band(n, ro, ri, y, h, c):
+        return grp(n, [cyl("o", [0, y, zn], ro, h, c, round=.4), cyl("i", [0, y, zn], ri, h+.1, c, mode="sub"), box("front", [0, y, zn+.25], [.6, 1, .5], c, mode="intersect")])
+    ty = h3+.006
+    lea = grp("neckband", [band("band", .100, .068, ty, .018, LEA), band("stitch", .0865, .0815, ty+.010, .006, LEA_D),
+                           grp("ends", [cyl("cap", [.084, ty, zn], .016, .018, LEA, round=.4)], mirror="x")], at=[-.008, y3+.008, -.022], rotate=[0, -5, 0])
+    t = tags("mail_shirt", "surface", {"Metal": mat("wrought_iron"), "Leather": mat("leather")}, aka=["chainmail", "mail armour", "hauberk", "byrnie"], setting=["battlefield", "home"])
+    return ("Mass: three uneven folded layers, ends sagging, the front fold bulging, one corner slipped. Raised: rows of small rings, every second row shifted, clipped to a shell of each layer on top, front, back and ends. "
+            "Cut: the neck opening. Added: a flat leather neck band.", t, [M("Metal", [low, mid, up], .5), L("Leather", [lea], .65)])
+
+
+def pendant2():
+    SIL, SIL_L, DARK = "#a9aeb4", "#d8dbdf", "#44484e"
+    CORD, CORD_D = "#8a5a36", "#6a4128"
+    D, z = .052, .026
+    def head(n, hw, y_tip, y_end, y_top, d, c, **k):
+        return poly(n, [(-hw, y_end), (0, y_tip), (hw, y_end), (hw, y_top), (-hw, y_top)], d, c, **k)
+    body = [head("head", .142, 0, .026, .108, D, SIL),
+            box("shaft", [0, .170, 0], [.084, .134, D], SIL),
+            disc("waist", .2, .170, 0, .163, .163, .2, SIL, mode="sub", mirror="x")]
+    field = grp("field", [head("head_field", .127, .016, .037, .093, .03, DARK),
+                          grp("shaft_field", [box("s", [0, .153, 0], [.058, .132, .03], DARK), disc("w", .192, .170, 0, .166, .166, .2, DARK, mode="sub", mirror="x")])],
+                at=[0, 0, z], mode="sub")
+    back = grp("field_back", field["children"], at=[0, 0, -z], mode="sub")
+    def path_(n, pts, w=.0095):
+        return grp(n, [bar(f"s{i}", a, b, w, .016, SIL_L) for i, (a, b) in enumerate(zip(pts, pts[1:]))])
+    # scroll: a spiral running in from the bottom centre
+    cx, cy = .078, .062
+    sp = [(0, .030), (.040, .033)]
+    for i in range(22):
+        a = math.radians(-100+i*25); r = .030-.0009*i
+        sp.append((round(cx+r*math.cos(a), 4), round(cy+r*math.sin(a)*.93, 4)))
+    def oval(n, x, y, a, b, t=.009):
+        return grp(n, [disc("o", x, y, 0, a, b, .016, SIL_L), disc("i", x, y, 0, a-t, b-t, .1, SIL_L, mode="sub")])
+    orn = [grp("scrolls", [path_("scroll", sp)], mirror="x"), ball("centre", [0, .060, 0], [.026, .034, .016], SIL_L),
+           oval("knot_tall", 0, .155, .0165, .046), oval("knot_wide", 0, .155, .030, .0165), ball("knot_top", [0, .210, 0], [.016, .016, .014], SIL_L)]
+    ornf = grp("ornament", orn, at=[0, 0, z-.012], mirror=None); ornf.pop("mirror")
+    ornb = grp("ornament_back", orn, at=[0, 0, -z+.012])
+    y = .260
+    collar = [cyl("sleeve", [0, y, 0], .032, .096, SIL, axis="x", round=.15),
+              grp("rims", [cyl("rim", [.046, y, 0], .037, .012, SIL_L, axis="x", round=.5), cyl("rib", [.016, y, 0], .0345, .008, SIL_L, axis="x", round=.5)], mirror="x"),
+              grp("cuts", [box("x1", [0, y, .032], [.006, .044, .01], DARK, rotate=[0, 0, 35]), box("x2", [0, y, .032], [.006, .044, .01], DARK, rotate=[0, 0, -35])], mode="sub"),
+              box("neck", [0, .232, 0], [.05, .016, .044], SIL_L, round=.3)]
+    cord = []
+    from no02 import catmull
+    half = catmull([(.040, .260), (.066, .278), (.096, .335), (.120, .398), (.103, .440), (.058, .461), (0, .467)], 4)
+    Ls = [0]
+    for a, b in zip(half, half[1:]): Ls.append(Ls[-1]+math.dist(a, b))
+    n = int(Ls[-1]/.0145)+1
+    for i in range(n+1):
+        t_ = Ls[-1]*i/n; j = next((k for k in range(len(Ls)-1) if Ls[k+1] >= t_), len(Ls)-2)
+        f = (t_-Ls[j])/(Ls[j+1]-Ls[j]); a, b = half[j], half[j+1]
+        ang = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0]))
+        cord.append(ball(f"c{i}", R4([a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, 0]), [.025, .017, .020], CORD if i % 2 else CORD_D, rotate=[0, 0, round(ang+38, 1)]))
+    t = tags("amulet", "held", {"Metal": mat("silver"), "Leather": mat("leather")}, aka=["hammer pendant", "mjolnir", "thors hammer", "necklace", "talisman"], setting=["home"], scale=5)
+    return ("Mass: Thor's hammer hanging head down: a narrow waisted shaft meeting a wide low head with upright ends and a shallow point. Cut: a deep field inside a raised border, both faces. "
+            "Raised in the field: one knot on the shaft, two mirrored scrolls in the head. Added: a ribbed sleeve with the two cord strands rising in a V to a loop.", t,
+            [M("Metal", body+[field, back, ornf, ornb]+collar, .35), L("Leather", [grp("cord", cord, mirror="x")], .7)])
+
+
+ROUND2 = {"mail_folded": ("armour/mail_folded", mail2), "pendant_hammer": ("jewellery/pendant_hammer", pendant2)}
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["c02"]:
+        for k in sys.argv[2:] or ROUND2:
+            path, fn = ROUND2[k]; about, t, layers = fn()
+            (ROOT / "norse/props" / path / "candidates/c02.json").write_text(json.dumps({"about": about, "tags": t, "layers": layers}, indent=1), encoding="utf-8")
+            print(path, "c02 written")
+        sys.exit()
     for k in sys.argv[1:] or TYPES:
         path, fn = TYPES[k]; about, t, layers = fn()
         d = ROOT / "norse/props" / path / "candidates"; d.mkdir(exist_ok=True)

@@ -109,50 +109,72 @@ def stool_four_legs():
 
 # ---------------------------------------------------------------- masks
 def mask_dan():
-    """Smooth egg face, high forehead, slit eyes, pouting mouth, in a raffia fringe."""
-    F, FD, FB = "#7a4628", "#2c160b", "#552a19"
-    face = [ball("forehead", [0, .232, .018], [.196, .212, .152], F),
-            ball("jaw", [0, .165, .018], [.180, .258, .132], F, blend=.05),
-            ball("chin", [0, .062, .050], [.064, .062, .058], F, blend=.03),
-            ball("cheek", [.046, .150, .062], [.072, .082, .054], F, blend=.03, mirror="x"),
-            ball("socket", [.044, .196, .104], [.078, .046, .052], F, mode="sub", blend=.02, mirror="x"),
-            ball("lid", [.043, .191, .060], [.064, .033, .048], F, blend=.005, mirror="x"),
-            spl("nose", [(0, .222, .078, .010), (0, .185, .091, .0105), (0, .152, .104, .013), (0, .139, .104, .0145)], F, .014),
-            ball("wing", [.015, .137, .092], [.026, .024, .032], F, blend=.007, mirror="x")]
-    z = front(face)
-    features = [grp("slit", [almond("eye", [0, 0, 0], .0046, .029, .06, FD)], at=[.043, .1885, .09], rotate=[0, 0, 88], mode="sub", mirror="x"),
-                ball("nostril", [.0115, .1255, .099], [.012, .010, .022], FD, mode="sub", mirror="x")]
-    zm = z(0, .097)
-    lips = grp("lips", [lens("upper", [0, .1045, zm-.007], .033, .0145, .022, FB), lens("lower", [0, .0855, zm-.008], .029, .0165, .023, FB),
-                        ball("cupid", [0, .121, zm+.014], [.017, .016, .07], FB, mode="sub", blend=.004)])
-    brow = spl("brow", on(z, smooth([(.006, .212), (.022, .229), (.048, .234), (.073, .224), (.088, .204)], 2), .010, -.0058), F, .006, mirror="x")
-    ridge = spl("forehead_ridge", on(z, [(0, .235), (0, .265), (0, .295), (0, .318)], .010, -.0085), F, .006)
-    hollow = [ball("hollow", [0, .185, -.012], [.152, .256, .11], FD, mode="sub"), box("back", [0, .2, .5], [1, 1, 1], F, mode="intersect")]
-    # fringe: a plaited roll round the face with strands combed outwards
-    RA, RB = "#b39258", "#97763f"
-    edge = [(0, .333), (.040, .326), (.072, .305), (.092, .268), (.099, .222), (.094, .175), (.083, .130), (.064, .087), (.040, .052), (0, .033)]
+    """Polished near-black egg face, high ridged forehead, slit eyes in cut lids, parted lips, pointed chin, raffia ruff."""
+    F, FD, FH = "#47291a", "#100805", "#63402a"
+    mass = [ball("forehead", [0, .232, .016], [.190, .222, .160], F),
+            ball("jaw", [0, .168, .016], [.176, .232, .138], F, blend=.035),
+            ball("chin", [0, .058, .046], [.046, .064, .056], F, blend=.035),
+            # flat planes from the cheekbones down to a pointed chin
+            box("jaw_plane", [.0935, .057, 0], [.10, .24, .4], F, rotate=[0, 0, -33], mode="sub", blend=.012, mirror="x"),
+            ball("socket", [.043, .193, .103], [.078, .048, .056], F, mode="sub", blend=.006, mirror="x"),
+            ball("cheek_hollow", [.066, .105, .098], [.050, .070, .030], F, mode="sub", blend=.018, mirror="x"),
+            box("philtrum", [0, .126, .107], [.007, .020, .016], F, mode="sub", blend=.004)]
+    z = front(mass)
+    # nose: a straight wedge, two flat sides meeting in a narrow ridge
+    top, bot = z(0, .220)+.002, z(0, .138)+.024
+    tilt = math.degrees(math.atan2(bot-top, .082))
+    nose = grp("nose", [box("stock", [0, 0, 0], [.032, .086, .052], F, round=.02),
+                        box("side", [.0262, 0, .0235], [.04, .2, .09], F, rotate=[0, -28, 0], mode="sub", mirror="x")],
+               at=[0, .178, (top+bot)/2-.024], rotate=[-tilt, 0, 0], blend=.004)
+    zt = bot
+    tip = [ball("tip", [0, .140, zt-.010], [.019, .016, .020], F, blend=.005),
+           ball("wing", [.0135, .1385, zt-.018], [.021, .017, .026], F, blend=.003, mirror="x"),
+           ball("nostril", [.0095, .1305, zt-.010], [.010, .008, .018], FD, mode="sub", mirror="x")]
+    # lids: two domed almonds under each brow, parted by a slit
+    ze = z(.043, .187, 1)
+    lids = [grp("eye", [lens("lid", [0, 0, 0], .0335, .0165, .017, FH),
+                        lens("slit", [0, -.0025, .010], .029, .0036, .03, FD, mode="sub")],
+                at=[.043, .187, ze-.003], rotate=[0, 0, 3], mirror="x")]
+    brow = spl("brow", on(z, smooth([(.007, .208), (.020, .227), (.045, .235), (.072, .226), (.089, .200)], 3), .010, -.0062), FH, .0015, mirror="x")
+    ridge = spl("forehead_ridge", on(z, [(0, .240), (0, .265), (0, .290), (0, .315)], .010, -.0088), F, .006)
+    zm = z(0, .095)
+    lips = [grp("lips", [lens("upper", [0, .1075, zm-.008], .033, .0135, .024, FH), lens("lower", [0, .0800, zm-.010], .029, .0150, .025, FH),
+                         ball("cupid", [0, .1235, zm+.015], [.015, .017, .07], F, mode="sub", blend=.003)]),
+            lens("mouth", [0, .0942, zm+.006], .026, .0055, .03, FD, mode="sub")]
+    hollow = [ball("hollow", [0, .185, -.012], [.150, .250, .11], FD, mode="sub"), box("back", [0, .2, .5], [1, 1, 1], F, mode="intersect")]
+    face = mass+[nose, *tip, *lids, brow, ridge, *lips, *hollow]
+
+    # raffia: a thick ring, then two rows of tapered tufts combed back and down over it
+    RA, RB, RC = "#c2a064", "#a3824a", "#8a6b38"
+    edge = [(0, .337), (.040, .330), (.072, .309), (.092, .270), (.098, .222), (.092, .175), (.079, .132), (.056, .085), (.030, .048), (0, .030)]
     path = smooth(edge, 6)
     dist = [0.]
-    for a, b in zip(path, path[1:]): dist.append(dist[-1]+math.dist(a, b))
-    def at(d):
-        i = max(1, next((i for i, q in enumerate(dist) if q >= d), len(path)-1)); a, b = path[i-1], path[i]
-        t = (d-dist[i-1])/max(1e-9, dist[i]-dist[i-1]); l = math.dist(a, b)
-        return (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t), (-(b[1]-a[1])/l, (b[0]-a[0])/l)
-    fr = [spl("roll", [(x, y, .014, .012) for x, y in edge], RB, mirror="x")]
-    m = 46
-    for i in range(m):
-        d = dist[-1]*(i+.5)/m; p, nr = at(d)
+    for p0, p1 in zip(path, path[1:]): dist.append(dist[-1]+math.dist(p0, p1))
+    def along(d):
+        i = max(1, next((i for i, q in enumerate(dist) if q >= d), len(path)-1)); p0, p1 = path[i-1], path[i]
+        t = (d-dist[i-1])/max(1e-9, dist[i]-dist[i-1]); l = math.dist(p0, p1); u = ((p1[0]-p0[0])/l, (p1[1]-p0[1])/l)
+        return (p0[0]+u[0]*t*l, p0[1]+u[1]*t*l), u, (-u[1], u[0])
+    ruff = [spl("core", [(x*1.05, y, .002, .0145) for x, y in edge], RC, mirror="x")]
+    low = [.030-.012]
+    def tuft(n, d, out, zr, ze_, length, col):
+        p, u, nr = along(d)
         if nr[0]*p[0]+nr[1]*(p[1]-.18) < 0: nr = (-nr[0], -nr[1])
-        # combed out of the roll and hanging: short over the crown, long below
-        length = .020+.006*((i*7) % 3)/2; drop = .008+.022*min(1, max(0, (.28-p[1])/.16))
-        a = (p[0]+nr[0]*.006, p[1]+nr[1]*.006)
-        q = (max(.004, p[0]+nr[0]*length+(.003 if i % 2 else -.003)), p[1]+nr[1]*length-drop)
-        fr.append(rod(f"strand{i}", (*a, .012+(i % 2)*.010), (*q, .006+(i % 2)*.012), .0055, RA if i % 2 else RB, mirror="x"))
-    about = "Mass: egg-shaped face of blended forehead, jaw, cheek and chin masses, high domed brow. Cut: eye sockets, horizontal slit eyes, nostrils, hollow back. Added: heavy lids, long straight nose, two pouting lips, arched brows, forehead ridge. A rolled raffia band round the face with short strands combed out from it. Mirror x."
+        down = max(0., (.14-p[1])/.11)      # by the chin the tufts hang straight
+        v = (u[0]*(1-down*.7)+nr[0]*.55, u[1]*(1-down*.7)+nr[1]*.55-down*.9); l = math.hypot(*v); v = (v[0]/l, v[1]/l)
+        a = (max(.006, p[0]+nr[0]*out), p[1]+nr[1]*out)
+        m = (max(.006, a[0]+v[0]*length*.5+nr[0]*.008), a[1]+v[1]*length*.5+nr[1]*.008)
+        e = (max(.006, a[0]+v[0]*length), a[1]+v[1]*length)
+        low.append(e[1]-.010)
+        ruff.append(spl(n, [(*a, zr, .012), (*m, (zr+ze_)/2+.003, .0108), (*e, ze_, .010)], col, .0015, mirror="x"))
+    for i in range(21):
+        tuft(f"inner{i}", dist[-1]*(i+.3)/21, .013, .022, .006, .040+.014*((i*5) % 4)/3, RA if i % 3 else RB)
+    for i in range(21):
+        tuft(f"outer{i}", dist[-1]*(i+.8)/21, .025, .008, -.012, .042+.020*((i*3) % 5)/4, RB if i % 3 else RA)
+    about = "Mass: egg face with a high domed forehead, cut by two flat jaw planes to a pointed chin. Cut: eye sockets that leave a clean brow edge, cheek hollows, lid slits, nostrils, the parted mouth, hollow back. Added: lid almonds, arched brow edges, a faint central forehead ridge, a straight wedge nose, two sharp-edged lips. A thick raffia ring with two rows of tapered tufts lying back and down, uneven lengths. Mirror x."
     t = tags("mask", ["dan mask", "raffia mask", "face mask", "tribal mask", "african mask"], "wall",
-             {"Wood": {"material": "lumber"}, "Fibre": {"material": "straw"}}, depicts="face")
-    lift = [0, 0.0219, 0]
-    return about, t, [L("Wood", [grp("face", face+features+[lips, brow, ridge]+hollow, at=lift)], .3), L("Fibre", [grp("fringe", fr, at=lift)], .95)]
+             {"Wood": {"material": "lumber"}, "Raffia": {"material": "raffia"}}, depicts="face")
+    lift = [0, round(-min(low), 4), 0]
+    return about, t, [L("Wood", [grp("face", face, at=lift)], .28), L("Raffia", [grp("fringe", ruff, at=lift)], .95)]
 
 def mask_plank():
     """Tall curved board with a U notch: painted zigzags, goggle eyes, ridge nose, round mouth."""
