@@ -112,41 +112,43 @@ def roof_dormer():
 
 
 def roof_cresting():
-    tiles, wood = roof(SLATE, SLATE_D, .27, .3, .045, slips=[(0, 7, -.5), (1, 5, .6)], gaps=[(0, 4, 1.0)], seed=13)
-    y0, y1 = H+.14, H+.66; yc = (y0+y1)/2; n = 6; s = 2.84/n
-    iron = [box("base", [0, H+.05, 0], [3.0, .12, .2], IRON), box("rail_low", [0, y0, 0], [2.92, .07, .08], IRON), box("rail_top", [0, y1, 0], [2.92, .07, .08], IRON),
-            grp("posts", [box("post", [0, yc+.04, 0], [.065, y1-y0+.14, .065], IRON), lathe("spear", [0, y1+.22, 0], [[.03, -.12], [.075, -.05], [.04, .03], [0, .14]], IRON_L),
-                          box("barb", [0, y1+.12, 0], [.19, .045, .05], IRON_L)], repeat=lin(nx=n-1, sx=s)),
-            grp("rings", [cyl("o", [0, yc, 0], .235, .06, IRON, axis="z"), cyl("i", [0, yc, 0], .17, .2, IRON, axis="z", mode="sub")], repeat=lin(nx=n, sx=s)),
-            grp("curls", [cyl("o", [.02, yc-.02, 0], .11, .05, IRON_L, axis="z"), cyl("i", [.02, yc-.02, 0], .055, .2, IRON_L, axis="z", mode="sub"),
-                          box("gap", [.11, yc+.05, 0], [.09, .09, .2], IRON_L, mode="sub"), box("stem", [-.12, yc-.02, 0], [.11, .045, .045], IRON_L)], repeat=lin(nx=n, sx=s)),
-            grp("ends", [box("post", [1.42, H+.55, 0], [.1, 1.0, .1], IRON), ball("knop", [1.42, H+1.07, 0], .15, IRON_L), box("cross", [1.42, H+.94, 0], [.26, .055, .06], IRON_L),
-                         lathe("spike", [1.42, H+1.28, 0], [[.045, -.18], [.06, -.08], [.025, .02], [0, .2]], IRON_L)], mirror="x")]
-    return "Slate module with an iron cresting on the ridge: rails, speared posts and cut rings (one repeat each), two taller end finials.", [L("Tile", tiles), L("Wood", wood), L("Metal", iron, .4, 1)]
+    tiles, wood = roof(SLATE, SLATE_D, .27, .3, .045, slips=[(0, 3, .15), (1, 7, -.2)], gaps=[(0, 7, -1.1), (1, 2, .45)], seed=13)
+    y0, y1 = H+.2, H+.72; yc = (y0+y1)/2                 # six bays of .5; the tall finial only at -x, the next piece brings the one at +x
+    arc = grp("scroll", [cyl("o", [0, 0, 0], .22, .045, IRON_L, axis="z"), cyl("i", [0, 0, 0], .175, .2, IRON_L, axis="z", mode="sub"),
+                         box("sector", [-.3, 0, 0], [.41, .6, .2], IRON_L, mode="intersect")], at=[.25, 0, 0])
+    ends = grp("ball_ends", [ball("end", [.155, 0, 0], .072, IRON_L)], repeat=lin(ny=2, sy=.36))
+    bay = grp("bay", [grp("half", [arc, ends], mirror="x"), box("tie", [0, 0, 0], [.085, .055, .06], IRON)])
+    iron = [box("rail_low", [0, y0, 0], [3.0, .055, .07], IRON), box("rail_top", [0, y1, 0], [3.0, .055, .07], IRON),
+            grp("bays", [bay], at=[0, yc, 0], repeat=lin(nx=6, sx=.5)),
+            grp("posts", [box("post", [0, (H+.1+y1)/2, 0], [.05, y1-H-.1, .055], IRON), lathe("spear", [0, y1+.15, 0], [[.025, -.14], [.065, -.05], [.032, .03], [0, .14]], IRON),
+                          ball("bead", [0, y1+.04, 0], .085, IRON_L)], at=[0, 0, 0], repeat=lin(nx=5, sx=.5)),
+            box("end_post", [-1.45, H+.6, 0], [.1, 1.05, .1], IRON), ball("end_knop", [-1.45, H+1.15, 0], .15, IRON_L), box("end_cross", [-1.45, H+1.01, 0], [.24, .055, .06], IRON_L),
+            lathe("end_spike", [-1.45, H+1.36, 0], [[.045, -.18], [.06, -.08], [.025, .02], [0, .2]], IRON_L)]
+    return "Slate module, ridge tile row, iron cresting: per bay a pair of back-to-back C-scrolls with ball ends, speared posts between; tall finial at -x only so it tiles.", [L("Tile", tiles+ridge_tiles(SLATE_D, SLATE)), L("Wood", wood), L("Metal", iron, .4, 1)]
 
 
 def roof_cone():
-    r = random.Random(3)
-    def rr(y): return 1.5-.95*y if y < .4 else 1.12*(3.3-y)/2.9          # flared foot, then straight to the apex
+    lead = "#72787e"
+    def rr(y): return 1.12*(3.3-y)/2.9 + .42*max(0, 1-y/.9)**2          # straight cone, flaring out at the eave
     def cone(n, y0, y1, r0, r1, c): return lathe(n, [0, (y0+y1)/2, 0], [[r0, (y0-y1)/2], [r1, (y1-y0)/2]], c)
-    tiles = [cone("core_foot", .1, .4, rr(.1)-.05, rr(.4)-.04, SLATE_D), cone("core", .4, 3.1, rr(.4)-.04, .03, SLATE_D)]
-    y, i = .09, 0
-    while y < 2.85:
-        h = .21 if y < 2.2 else .19; top = y+h*1.25; R = rr(y)+.05
-        d = max(3, round(math.pi*R/.25))           # d diameters -> 2d slates in the ring
-        kids = [cone("ring", y, top, R, rr(top)-.005, SLATE if i % 2 else SLATE_D),
-                grp("gaps", [box("gap", [0, (y+top)/2, 0], [3.6, h*1.4, .018], "#3f464c")], repeat=rad(d, 0), rotate=[0, (i % 2)*90/d+r.uniform(-4, 4), 0], mode="sub")]
-        if i in (3, 7):   # one missing slate, one hanging low
-            a = 25 if i == 3 else -55
-            kids.append(grp("missing", [box("m", [0, y+h*.45, R], [.24, h*1.1, .2], SLATE_D, mode="sub")], rotate=[0, a, 0], mode="sub"))
-        tiles.append(grp(f"ring{i}", kids)); y += h; i += 1
-    tiles.append(cone("cap", y, 3.3, rr(y)+.045, .03, SLATE_D))
-    slipped = grp("slipped", [box("s", [0, 1.3, rr(1.35)+.05], [.24, .25, .045], SLATE, rotate=[-math.degrees(math.atan(1.12/2.9)), 0, 9])], rotate=[0, -55, 0])
-    tiles.append(slipped)
-    wood = [cyl("eave_board", [0, .085, 0], 1.44, .09, OAK), grp("tails", [box("t", [0, .045, 0], [3.2, .09, .1], OAK_L)], repeat=rad(10, 0), rotate=[0, 9, 0])]
-    iron = [lathe("cap_iron", [0, 3.3, 0], [[.2, -.22], [.12, -.02], [.075, .14], [.06, .2]], IRON), ball("knop", [0, 3.55, 0], [.21, .18, .21], IRON_L),
-            cyl("collar", [0, 3.67, 0], .085, .05, IRON), lathe("spike", [0, 3.98, 0], [[.045, -.34], [.035, 0], [0, .38]], IRON)]
-    return "Mass: flared cone. 14 slate rings (lathe frustum, gap cutter repeated round the axis, phase staggered), eave board with rafter tails, iron finial.", [L("Tile", tiles), L("Wood", wood), L("Metal", iron, .4, 1)]
+    tiles = [cone(f"core{i}", a, b, rr(a)-.05, max(.03, rr(b)-.05), "#4a5258") for i, (a, b) in enumerate([(.1, .4), (.4, .8), (.8, 3.1)])]
+    y, h, rings = .09, .276, []
+    for i in range(10):
+        top = y+h*1.2; R = rr(y)+.085; Rt = rr(top)-.012; d = max(3, round(math.pi*R/.4)); c = SLATE if i % 2 else "#59626b"
+        kids = [cone("ring", y, top, R, Rt, c),
+                grp("gaps", [box("gap", [0, (y+top)/2, 0], [3.9, h*1.5, .038], "#353c42")], repeat=rad(d, 0), rotate=[0, (i % 2)*90/d, 0], mode="sub")]
+        if i == 4: kids.append(grp("missing", [box("m", [0, y+h*.4, R], [.34, h*.9, .24], "#353c42", mode="sub")], rotate=[0, 38, 0], mode="sub"))
+        tiles.append(grp(f"ring{i}", kids)); rings.append((y, top, R, Rt, d)); y += h
+    for j, (i, a) in enumerate([(1, -20), (3, 14), (5, -52), (6, 75)]):          # slates standing proud
+        y0, y1, R, Rt, d = rings[i]
+        tiles.append(grp(f"proud{j}", [box("s", [0, y0+h*.45, R-(R-Rt)*.37+.035], [min(.33, math.pi*R/d*.85), h*1.05, .05], SLATE,
+                                           rotate=[-math.degrees(math.atan((R-Rt)/(y1-y0)))-7, 0, (-1)**j*5])], rotate=[0, a, 0]))
+    R = rr(.09)+.02
+    wood = [cyl("eave_board", [0, .085, 0], R, .09, OAK), grp("tails", [box("t", [0, .045, 0], [2*R+.3, .09, .1], OAK_L)], repeat=rad(10, 0), rotate=[0, 9, 0])]
+    metal = [lathe("lead_cap", [0, 3.06, 0], [[rr(2.76)+.12, -.3], [rr(2.9)+.05, -.16], [.1, .06], [.065, .24], [.055, .34]], lead),
+             cyl("lead_lip", [0, 2.77, 0], rr(2.76)+.135, .05, lead, round=.4), ball("knop", [0, 3.46, 0], [.21, .18, .21], lead),
+             cyl("collar", [0, 3.6, 0], .085, .05, IRON), lathe("spike", [0, 3.94, 0], [[.05, -.38], [.035, 0], [0, .38]], IRON)]
+    return "Mass: cone flaring at the eave. 10 slate rings (frustum with a proud lower edge, half-slate staggered gap cutter repeated round the axis), proud slates, lead cap filleting into the finial.", [L("Tile", tiles), L("Wood", wood), L("Metal", metal, .4, 1)]
 
 
 def chimney_stone():
@@ -193,6 +195,6 @@ ALL = [roof_slate, roof_slate_gable, roof_shingle, roof_dormer, roof_cresting, r
 for f in ALL:
     if sys.argv[1:] and f.__name__ not in sys.argv[1:]: continue
     d = ROOT/"fantasy/architecture/roofs"/f.__name__/"candidates"
-    n = sorted(d.glob("c*.json")); p = n[-1] if n else d/"c01.json"       # this batch owns these folders: rewrite its own candidate
+    n = sorted(d.glob("c*.json")); p = d/"c02.json" if f in (roof_cresting, roof_cone) else d/"c01.json"       # round 2 of these two is c02
     about, layers = f(); json.dump({"about": about, "layers": layers}, open(p, "w"), indent=1)
     print(f.__name__, p.stem)

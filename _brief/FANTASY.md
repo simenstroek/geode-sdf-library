@@ -32,3 +32,4 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 - Splines never get thinner than radius .01 m (a Geode limit). For thinner cords and stems on small props use arcs (ring sectors, `horn`), lathes, or cylinders with `from`/`to`, `round` 1 and a small blend at each bend, enough of them that no kink shows.
 - Radial folds on cloth and leather: raised rounded ribs that fade out plus shallow soft cuts (blend about half their width), of uneven length and spacing; never equal dark slots.
 - A `seam` or `sub` that comes first in its group is added as a solid: put it after the body, as its sibling.
+- Cutters that only abut inside a `sub` group leave a thin skin across the hole: overlap them by 1 cm.

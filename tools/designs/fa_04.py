@@ -158,8 +158,10 @@ def c_basket_lidded():
                 wick if i % 4 else pale, (i % 2)*180/n) for i in range(m)]
     # a repeat on a shape costs two copies per sample, a group repeat costs every copy: so no groups here (stakes in steps up the taper)
     stakes = [row(f"stake{i}", .02+seg*(i+.5), R(.02+seg*(i+.5))-.009, [.017, seg+.02, .017], n, "#8a6a3c", 180/n) for seg in [(H-.04)/5] for i in range(5)]
-    def braid(nm, y, r, t, count, c, c2):     # two staggered rings of fat lobes read as a plait
-        return [row(f"{nm}{i}", y+(i-.5)*t*.9, r, [2*math.pi*r/count*1.2, t*1.5, t*2], count, (c, c2)[i], i*180/count) for i in (0, 1)]
+    def braid(nm, y, r, t, count, c, c2):     # long strands leaning into each other, up then down: a plait
+        l = 2*math.pi*r/count
+        return [grp(f"{nm}{i}", [ball("strand", [0, 0, 0], [l*2.0, t*1.05, t*1.0], (c, c2)[i], rotate=[0, 0, (24, -24)[i]])], at=[0, y, 0],
+                    rotate=[0, i*180/count, 0], repeat=rad(count, r+(i-.5)*t*.25)) for i in (0, 1)]
     foot = braid("foot_braid", .034, r0-.006, .032, 22, wick, dark)
     rim = braid("rim_braid", H-.008, r1-.004, .038, 24, pale, wick)
     top = H+.058
