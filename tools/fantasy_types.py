@@ -209,7 +209,7 @@ T = """
 4.44 | pillory | props/dungeon | 1.5 2.3 | Pillory | two braced posts with a hinged board of one large and two small holes
 4.45 | chopping_block | props/workshop | .8 1.4 | Chopping block | split-topped log with a wood axe stuck in it, a few chips
 4.46 | watchtower_wood | architecture/buildings | 3.4 5.4 | Wooden watchtower | braced four-post tower with a railed platform and a ladder
-4.47 | palisade_spikes | architecture/fences | 1.9 3.0 | Spiked palisade | row of sharpened stakes tied to rails with slanted spikes in front, tiles
+4.47 | palisade_spikes | architecture/fences | 1.9 3.3 | Spiked palisade | row of sharpened stakes tied to rails with slanted spikes in front, tiles
 4.48,4.81 | gibbet_cage | props/dungeon | 2.2 3.4 | Hanging cage | round-topped iron strap cage on a chain from a braced post arm
 4.51 | dock_end_roped | architecture/docks | 1.9 2.8 | Dock end | plank deck on four round piles with rope wrapped round their tops, barnacled feet
 4.52 | dock_section | architecture/docks | 1.9 2.8 | Dock section | plank deck on posts and beams, 2 m long, tiles

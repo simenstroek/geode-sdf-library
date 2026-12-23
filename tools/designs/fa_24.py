@@ -154,16 +154,13 @@ def lug(n, x, y, c=IRON_L, s=1.0):
 
 def cauldron_legs():
     R = .3; body, rim, lx = pot("Pot", R, .13)
-    foot = [cyl("thigh", [0, 0, 0], .05, 0, IRON), cyl("shin", [0, 0, 0], .034, 0, IRON)]
-    for s, a, b in ((foot[0], [.14, .19, 0], [.245, .1, 0]), (foot[1], [.243, .105, 0], [.224, .03, 0])):
-        del s["at"], s["size"]; s.update({"from": a, "to": b, "radius": .05 if s["name"] == "thigh" else .032, "round": 1})
-    foot += [ball("knee", [.242, .1, 0], .09, IRON), ball("paw", [.248, .026, 0], [.12, .052, .085], IRON_L), ring("collar", .06, .08, .045, .01, IRON_L, at=[.231, 0, 0])]
-    foot[2]["blend"] = foot[3]["blend"] = .012
+    foot = [{"name": "leg", "points": [[.15, .21, 0, .07], [.225, .125, 0, .05], [.232, .06, 0, .034], [.265, .03, 0, .03]], "color": IRON, "blend": 0},
+            box("sole", [.24, -.05, 0], [.3, .1, .3], IRON, mode="sub")]
     ex = lx+.03; ey = rim-.05
     bail = grp("Bail", [arc("loop", 0, 0, ex, .024, 0, 180, .024, IRON_L),
                         cyl("grip", [0, ex, 0], .022, .14, IRON, axis="x", round=.4)], at=[0, ey, 0], rotate=[112, 0, 0])
-    iron = [body, around("Feet", foot, 3, turn=-90, blend=.02), lug("Lugs", lx, ey), bail]
-    return ("Mass: one turned cast-iron belly with a neck and rolled rim. Cut: hollow. Added: three cabriole feet with collars (radial, blended in), two ring lugs (mirrored), bail resting on the front. Stew below the rim.",
+    iron = [body, around("Feet", foot, 3, turn=-90, blend=.035), lug("Lugs", lx, ey), bail]
+    return ("Mass: one turned cast-iron belly with a neck and rolled rim. Cut: hollow. Added: three one-piece cabriole feet (radial, blended in), two ring lugs (mirrored), bail resting on the front. Stew below the rim.",
             [M(iron), stew(R, .13, 2)])
 
 def pot_hanging():
@@ -220,6 +217,6 @@ if __name__ == "__main__":
     for f, cat in ALL:
         if sys.argv[1:] and f.__name__ not in sys.argv[1:]: continue
         about, layers = f()
-        p = ROOT/"fantasy"/cat/f.__name__/"candidates/c01.json"
+        p = ROOT/"fantasy"/cat/f.__name__/"candidates"/("c02.json" if f.__name__ in ("chopping_block", "cauldron_legs") else "c01.json")
         p.write_text(json.dumps({"about": about, "layers": layers}, indent=1))
         print(f.__name__)
