@@ -2,6 +2,7 @@
 import json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 from fantasy_kit import *
+from sdfkit import almond
 
 ROOT = pathlib.Path(__file__).parents[2] / "fantasy/props/furniture"
 SEAM = OAK_D
@@ -92,23 +93,44 @@ def pedestal(scroll):
         rotate=[0, 45, 0])
 
 
+def disc(n, x, z, r, y0, y1, c, **k): return cyl(n, [x, (y0+y1)/2, z], r, y1-y0, c, **k)
+
+
+def continent(n, discs, bays):
+    """Land of blended discs with bays bitten out, on a lower shelf of shallow water following the same coast."""
+    land = [disc(f"land{i}", x, z, r, .66, .84, PARCH, blend=.03) for i, (x, z, r) in enumerate(discs)]
+    land += [disc(f"bay{i}", x, z, r, .70, .80, PARCH, mode="sub") for i, (x, z, r) in enumerate(bays)]
+    land.append(box("level", [0, .7455, 0], [2, .019, 2], PARCH, mode="intersect"))
+    shelf = [disc(f"shelf{i}", x, z, r+.028, .66, .84, "#8f9a8a", blend=.03) for i, (x, z, r) in enumerate(discs)]
+    shelf += [disc(f"cove{i}", x, z, r-.022, .70, .80, "#8f9a8a", mode="sub") for i, (x, z, r) in enumerate(bays)]
+    shelf.append(box("level", [0, .741, 0], [2, .01, 2], "#8f9a8a", mode="intersect"))
+    return grp(n+"_shelf", shelf), grp(n, land)
+
+
 def table_round_map():
     R = .77
     wood = [grp("Top", [lathe("drum", [0, .68, 0], [[R-.08, -.06], [R-.035, -.045], [R-.03, .025], [R, .04], [R, .065], [R-.02, .075]], OAK),
                         cyl("well", [0, .775, 0], R-.085, .08, OAK_D, mode="sub"),
-                        grp("flutes", [ball("gouge", [0, 0, 0], [.05, .055, .06], OAK_D, rotate=[0, 0, 35])], at=[0, .668, 0], repeat=rad(48, R-.026, "y"), mode="sub"),
-                        ]),
+                        grp("channel", [cyl("o", [0, .67, 0], R+.05, .062, OAK_D), cyl("i", [0, .67, 0], R-.054, .2, OAK_D, mode="sub")], mode="sub")]),
+            grp("eggs", [ball("egg", [0, 0, 0], [.048, .058, .048], OAK_L)], at=[0, .67, 0], repeat=rad(56, R-.043, "y")),
+            grp("darts", [grp("d", [cyl("dart", [0, 0, 0], .008, .064, OAK)], repeat=rad(56, R-.043, "y"))], at=[0, .67, 0], rotate=[0, 180/56, 0]),
             grp("rim_bead", [cyl("o", [0, .75, 0], R-.035, .018, OAK_L, round=.3), cyl("i", [0, .75, 0], R-.062, .2, OAK_L, mode="sub")]),
             pedestal(False)]
-    def land(n, x, z, sx, sz, a): return cyl(n, [0, 0, 0], .5, 1, PARCH) | {"at": [x, .744, z], "size": [sx, .02, sz], "rotate": [0, a, 0], "round": .3}
-    lands = grp("lands", [land("west", -.30, -.08, .42, .30, 20), land("west_s", -.22, .12, .18, .30, -25), land("west_n", -.38, -.28, .22, .16, 0),
-                          land("east", .22, -.22, .48, .26, -12), land("east_s", .34, 0, .22, .24, 30), land("isle", .20, .34, .20, .14, 40), land("islet", -.06, .42, .10, .09, 0),
-                          cut("river", [-.30, .752, -.07], [.012, .02, .3], EARTH, rotate=[0, 35, 0]), cut("river2", [.26, .752, -.2], [.3, .02, .012], EARTH, rotate=[0, 20, 0])])
-    peaks = grp("peaks", [lathe(f"peak{i}", [x, .762, z], [[s, -.012], [s*.55, .008], [0, .034]], EARTH) for i, (x, z, s) in enumerate(
-        [(-.36, -.14, .05), (-.29, -.19, .042), (-.22, -.16, .032), (.14, -.27, .045), (.22, -.24, .055), (.31, -.27, .036)])])
-    mp = [cyl("sea", [0, .735, 0], R-.082, .012, "#b9a578"), lands, peaks,
-          grp("compass", [box("n", [0, 0, 0], [.022, .012, .17], VELVET), box("e", [0, 0, 0], [.13, .012, .022], VELVET), cyl("hub", [0, .002, 0], .028, .014, VELVET)], at=[.40, .745, .34])]
-    return "Mass: lathed round top with a rim and a gouged band, four-footed pedestal (one arm, mirrored). Map is raised lands and peaks on a parchment disc.", [L("Wood", wood, .7), L("Accent", mp, .9)]
+    wshelf, west = continent("west", [(-.30, -.10, .17), (-.22, -.28, .12), (-.40, .06, .12), (-.27, .14, .11), (-.14, -.05, .10), (-.43, -.24, .09), (-.20, .27, .065)],
+                             [(-.52, -.08, .085), (-.06, -.19, .085), (-.37, .23, .075), (-.30, -.39, .055)])
+    eshelf, east = continent("east", [(.27, -.22, .15), (.40, -.08, .12), (.16, -.34, .10), (.20, -.07, .10), (.33, .07, .09), (.46, -.28, .08), (.12, .12, .055)],
+                             [(.11, -.19, .07), (.50, .04, .09), (.33, -.38, .07), (.25, .16, .045)])
+    path = [(-.34, -.18), (-.28, -.11), (-.31, -.02), (-.23, .05), (-.25, .17), (-.29, .30)]
+    west["children"] += [{"name": f"river{i}", "brush": "cylinder", "from": [p[0], .756, p[1]], "to": [q[0], .756, q[1]], "radius": .009, "round": 1, "color": "#4f6468", "mode": "sub", "blend": 0}
+                         for i, (p, q) in enumerate(zip(path, path[1:]))]
+    ridge = grp("ridge", [lathe(f"peak{i}", [x, .752+h/2, z], [[h*1.15, -h/2], [h*.55, -h*.05], [0, h/2]], "#8a7150", blend=.018) for i, (x, z, h) in enumerate(
+        [(-.45, -.21, .026), (-.415, -.225, .036), (-.375, -.215, .048), (-.335, -.232, .040), (-.29, -.232, .052), (-.25, -.258, .034), (-.215, -.285, .026)])])
+    star = [almond("ns", [0, 0, 0], .02, .11, .02, BRASS, rotate=[90, 0, 0]), almond("ew", [0, 0, 0], .018, .085, .018, BRASS, rotate=[90, 90, 0]),
+            grp("diag", [almond("a", [0, 0, 0], .016, .068, .016, EARTH, rotate=[90, 0, 0]), almond("b", [0, 0, 0], .016, .068, .016, EARTH, rotate=[90, 90, 0])], rotate=[0, 45, 0]),
+            cyl("hub", [0, .008, 0], .022, .012, EARTH, round=.3)]
+    rose = grp("compass", [grp("ring", [cyl("o", [0, -.004, 0], .078, .014, EARTH), cyl("i", [0, 0, 0], .064, .1, EARTH, mode="sub")]), *star], at=[.37, .746, .39])
+    mp = [cyl("sea", [0, .735, 0], R-.082, .012, "#b9a578"), wshelf, eshelf, west, east, ridge, rose]
+    return "Mass: lathed round top with a closed egg-and-dart row in a channel, four-footed pedestal. Map: two continents on shallow shelves, a ridge, a river, a compass star.", [L("Wood", wood, .7), L("Accent", mp, .9)]
 
 
 def table_x_legs():
@@ -160,17 +182,28 @@ def table_turned_legs():
 def table_octagon():
     d = 1.66
     def octa(n, y, size, h, c, **k): return S("polygon", n, [0, y, 0], [size, h, size], c, points=8, rotate=[0, 22.5, 0], **k)
+    A = math.cos(math.radians(22.5))          # polygon size is corner to corner
+    def tri(n, pts, c, inset=.004):
+        """Flat triangular inlay wedge (x, z points), its sides drawn in so a crisp joint shows round it."""
+        kids = [box("stock", [0, .7505, 0], [1.4, .007, 1.4], c)]
+        for i in range(3):
+            p, q, r = pts[i], pts[(i+1) % 3], pts[(i+2) % 3]
+            ex, ez = q[0]-p[0], q[1]-p[1]; l = math.hypot(ex, ez); nx, nz = ez/l, -ex/l
+            if nx*(r[0]-p[0])+nz*(r[1]-p[1]) > 0: nx, nz = -nx, -nz
+            kids.append(box(f"side{i}", [(p[0]+q[0])/2-nx*(1+inset), .7505, (p[1]+q[1])/2-nz*(1+inset)], [2, .1, 4], c, mode="intersect",
+                            rotate=[0, math.degrees(math.atan2(-nz, nx)), 0]))
+        return grp(n, kids)
+    tip, v = .535, .23
+    vx, vz = v*math.cos(math.radians(22.5)), v*math.sin(math.radians(22.5))
+    star = grp("star", [grp("ray", [tri("light", [(0, 0), (tip, 0), (vx, vz)], OAK_L), tri("dark", [(0, 0), (vx, -vz), (tip, 0)], OAK_D)], repeat=rad(8, 0, "y"))])
+    band = grp("band", [octa("o", .7505, 1.29/A, .007, OAK_L), octa("i", .7505, 1.13/A, .1, OAK_L, mode="sub"),
+                        grp("mitres", [box("mitre", [0, 0, 0], [.008, .1, .2], OAK_D)], at=[0, .75, 0], rotate=[0, 22.5, 0], repeat=rad(8, .62/A, "y"), mode="sub")])
     tp = grp("Top", [octa("slab", .722, d, .065, OAK_L, round=.03),
                      octa("field", .755, d-.20, .016, OAK, mode="sub"),
-                     octa("panel", .7445, d-.232, .007, OAK),
-                     seam("diamond", [0, .75, 0], [.74, .06, .74], rotate=[0, 45, 0]),
-                     seam("square", [0, .75, 0], [.50, .06, .50]),
-                     seam("heart", [0, .75, 0], [.22, .06, .22], rotate=[0, 45, 0]),
-                     seam("cross_x", [.53, .75, 0], [.27, .06, .17], mirror="x"),
-                     seam("cross_z", [0, .75, .53], [.17, .06, .27], mirror="z")])
+                     octa("panel", .7445, d-.19, .007, OAK), band, star])
     apron = grp("apron", [octa("drum", .655, d-.12, .075, OAK),
                           grp("groove", [octa("o", .653, d, .018, OAK_D), octa("i", .653, d-.165, .1, OAK_D, mode="sub")], mode="sub")])
-    wood = [tp, apron, octa("bed", .625, d-.62, .03, OAK_D), pedestal(True)]
+    wood = [tp, apron, octa("mould", .681, d-.045, .022, OAK_L, round=.2), octa("mould_low", .663, d-.085, .016, OAK_D), octa("bed", .625, d-.62, .03, OAK_D), pedestal(True)]
     return "Mass: eight-sided top with raised rim and inlay cut as seams, grooved apron, pedestal on four scroll feet (one arm, mirrored).", [L("Wood", wood, .65)]
 
 
@@ -298,4 +331,4 @@ if __name__ == "__main__":
         if len(sys.argv) > 1 and f.__name__ not in sys.argv[1:]: continue
         d = ROOT / f.__name__ / "candidates"; d.mkdir(exist_ok=True)
         about, layers = f()
-        json.dump({"about": about, "layers": layers}, open(d / "c01.json", "w"), indent=1)
+        json.dump({"about": about, "layers": layers}, open(d / ("c02.json" if f in (table_round_map, table_octagon) else "c01.json"), "w"), indent=1)

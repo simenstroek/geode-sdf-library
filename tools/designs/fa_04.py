@@ -156,25 +156,26 @@ def c_basket_lidded():
     core = lathe("core", [0, H/2, 0], [[r0-.03, -H/2], [r1-.03, H/2]], dark)
     rows = [row(f"row{i}", y0+step*(i+.5), R(y0+step*(i+.5))-.011, [2*math.pi*R(y0+step*(i+.5))/n*1.04, step*1.08, .022], n,
                 wick if i % 4 else pale, (i % 2)*180/n) for i in range(m)]
-    stakes = spin("stakes", [cyl("stake", [0, 0, 0], .0085, H-.04, "#8a6a3c", rotate=[math.degrees(math.atan((r1-r0)/H)), 0, 0])], H/2, n, R(H/2)-.01, turn=180/n)
-    def braid(nm, y, r, t, count, c):
-        return spin(nm, [ball("lobe", [0, 0, 0], [t*1.3, t*2.7, t*1.9], c, rotate=[0, 0, 52])], y, count, r)
-    foot = braid("foot_braid", .034, r0-.004, .032, 24, wick)
-    rim = braid("rim_braid", H-.008, r1-.002, .037, 28, pale)
+    # a repeat on a shape costs two copies per sample, a group repeat costs every copy: so no groups here (stakes in steps up the taper)
+    stakes = [row(f"stake{i}", .02+seg*(i+.5), R(.02+seg*(i+.5))-.009, [.017, seg+.02, .017], n, "#8a6a3c", 180/n) for seg in [(H-.04)/5] for i in range(5)]
+    def braid(nm, y, r, t, count, c, c2):     # two staggered rings of fat lobes read as a plait
+        return [row(f"{nm}{i}", y+(i-.5)*t*.9, r, [2*math.pi*r/count*1.2, t*1.5, t*2], count, (c, c2)[i], i*180/count) for i in (0, 1)]
+    foot = braid("foot_braid", .034, r0-.006, .032, 22, wick, dark)
+    rim = braid("rim_braid", H-.008, r1-.004, .038, 24, pale, wick)
     top = H+.058
     lid = [lathe("lid_disc", [0, H+.04, 0], [[r1-.01, -.03], [r1-.03, .012], [.12, .02], [0, .022]], dark),
-           braid("lid_edge", H+.047, r1-.008, .030, 30, wick),
-           cyl("spoke", [0, top+.001, 0], .007, .23, "#8a6a3c", axis="z", repeat=rad(13, .135))]
+           *braid("lid_edge", H+.047, r1-.008, .028, 30, wick, pale),
+           box("spoke", [0, top+.005, 0], [.014, .014, .23], "#8a6a3c", repeat=rad(13, .135))]
     for i, r in enumerate((.228, .184, .140, .096, .052)):
         k = 26 if r > .12 else 13
         lid.append(row(f"ring{i}", top, r, [2*math.pi*r/k*1.02, .022, .043], k, wick if i % 2 else pale, (i % 2)*180/k))
     lid.append(ball("button", [0, top+.006, 0], [.06, .024, .06], pale))
     a = .085
-    loop = grp("loop", [spin("twist", [ball("lobe", [0, 0, 0], [.034, .05, .042], pale, rotate=[0, 0, 40])], 0, 26, a, axis="z"),
+    loop = grp("loop", [spin("twist", [ball("lobe", [0, 0, 0], [.034, .05, .042], pale, rotate=[0, 0, 40])], 0, 20, a, axis="z"),
                         box("upper", [0, .1, 0], [.3, .2, .2], pale, mode="intersect")], at=[0, top, 0])
     return ("Mass: dark tapered drum. Repeats: fifteen rows of thin flat strands (radial repeats), shifted half a step so they pass over and under the stakes; "
             "thick braided foot, rim and lid edge; flat woven lid on radial stakes; twisted loop.",
-            [L("Wood", [core, stakes, *rows, foot, rim, *lid, loop], .85)])
+            [L("Wood", [core, *stakes, *rows, *foot, *rim, *lid, loop], .85)])
 
 
 def c_sack_tied():
