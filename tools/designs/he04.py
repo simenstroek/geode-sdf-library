@@ -225,9 +225,11 @@ def totem_eagle():
             ball("socket", [.42, 3.17, .72], [.74, .50, .62], W, mode="sub", blend=.06, mirror="x")]
     trunk = [cyl("trunk", [0, 1.32, 0], .62, 2.5, W), ball("breast", [0, 1.75, .20], [1.06, 1.5, 1.04], W, blend=.12)]
     H, T = Field(head), Field(trunk)
+    HS = [(-.10, 3.40, .025), (.02, 3.47, .060), (.24, 3.46, .085), (.40, 3.28, .085), (.41, 3.00, .070), (.28, 2.76, .055), (.08, 2.68, .025)]
     green = paint("eye_field", head, [stroke(H, "field_top", fr, [(.13, 3.22, .09), (.30, 3.24, .13), (.48, 3.23, .14), (.60, 3.16, .10)]),
                                       stroke(H, "field_low", fr, [(.22, 3.08, .09), (.36, 3.02, .12), (.50, 3.02, .12), (.60, 3.07, .10)])], GREEN, .012)
-    brows = paint("brows", head, [brow(H, fr, [(-.04, 3.42, .085), (.12, 3.47, .095), (.32, 3.53, .10), (.50, 3.47, .09), (.64, 3.28, .05)], .05)], BLACK, .022)
+    brows = paint("brows", head, [brow(H, fr, [(-.04, 3.42, .085), (.12, 3.47, .095), (.32, 3.53, .10), (.50, 3.47, .09), (.64, 3.28, .05)], .05), stroke(H, "temple", sd, HS)], BLACK, .022)
+    temple_red = paint("temple_red", head, [stroke(H, "temple_red", sd, [(.10, 3.30, .025), (.21, 3.30, .058), (.27, 3.14, .062), (.22, 2.93, .045), (.12, 2.86, .020)])], RED, .030)
     p, nn = H.hit(*fr(.40, 3.14)); nn = nn*.3+np.array([.34, .02, .92])*.7; nn /= np.linalg.norm(nn)
     e = eye(p, nn, .200, .130, -5, W, iris=.95, sink=-.03, lid=False)
     x = -.035
@@ -237,12 +239,12 @@ def totem_eagle():
     mouth = grp("mouth", [box("slot", [0, 2.665, .70], [.98, .10, .90], "#17110d", round=.9)], mode="sub", blend=.01)
     neck = cyl("neck_line", [0, 2.44, 0], .9, .05, D, mode="seam", blend=.03)
     # breast feathers: three staggered rows of U-forms, black with a red heart
-    def u(i, cx, y, w=.115, h=.17):
-        if cx == 0: return stroke(T, f"u{i}", fr, [(0, y-h, .040), (w*.75, y-h*.68, .036), (w, y+.02, .018)])
-        return stroke(T, f"u{i}", fr, [(cx-w, y+.02, .018), (cx-w*.75, y-h*.68, .036), (cx, y-h, .040), (cx+w*.75, y-h*.68, .036), (cx+w, y+.02, .018)])
-    us = [(0, 2.12), (.29, 2.12), (.145, 1.80), (0, 1.48), (.29, 1.48)]
+    def u(i, cx, y, w=.140, h=.23):
+        if cx == 0: return stroke(T, f"u{i}", fr, [(0, y-h, .052), (w*.75, y-h*.68, .046), (w, y+.02, .022)])
+        return stroke(T, f"u{i}", fr, [(cx-w, y+.02, .022), (cx-w*.75, y-h*.68, .046), (cx, y-h, .052), (cx+w*.75, y-h*.68, .046), (cx+w, y+.02, .022)])
+    us = [(.165, 2.16), (0, 1.80), (.32, 1.80), (.165, 1.43)]
     chest_black = paint("breast_feathers", trunk, [u(i, a, b) for i, (a, b) in enumerate(us)], BLACK, .020)
-    chest_red = paint("breast_hearts", trunk, [stroke(T, f"heart{i}", fr, [(a, b+.01, .022), (a, b-.07, .042)]) for i, (a, b) in enumerate(us)], RED, .020)
+    chest_red = paint("breast_hearts", trunk, [stroke(T, f"heart{i}", fr, [(a, b+.03, .022), (a, b-.09, .052)]) for i, (a, b) in enumerate(us)], RED, .020)
     # wings: a thick skin over the trunk, folded round the sides, its feather tips free above the feet
     slim = [trunk[0]]
     wing = grp("wing", [spl("outline", [(.62, 1.93, -.08, .50), (.62, 1.45, -.06, .52), (.62, .98, -.10, .44), (.62, .62, -.18, .26)], W), {**grp("skin", inflate(slim, .13, W)), "mode": "intersect", "blend": .05}], mirror="x")
@@ -254,17 +256,16 @@ def totem_eagle():
     wr = paint("wing_red", shell, [stroke(V, "shoulder_heart", sd, [(-.02, 2.03, .060), (.12, 2.04, .078)]),
                                    *[stroke(V, f"quill{i}", sd, [(a+.005, 1.50, .020), (a+.015, 1.32, .042), (a+.02, b+.26, .036), (a+.027, b+.12, .016)]) for i, (a, b) in enumerate([(-.12, .86), (.12, .68), (.34, .84)])]], RED, .034)
     # legs and feet: feathered thighs, three toes with black talons
-    legs = [spl("thigh", [(.30, 1.06, .44, .15), (.31, .82, .53, .175), (.31, .52, .56, .150)], W, 0, mirror="x"), ball("foot", [.32, .36, .62], [.40, .27, .42], W, blend=.05, mirror="x")]
+    legs = [spl("thigh", [(.29, 1.06, .42, .15), (.30, .82, .50, .180), (.31, .52, .50, .155)], W, 0, mirror="x"), ball("foot", [.32, .36, .54], [.40, .27, .42], W, blend=.05, mirror="x")]
     for i, (dx, dz) in enumerate([(-.125, -.02), (0, .03), (.125, -.02)]):
-        legs += [spl(f"toe{i}", [(.32+dx*.7, .43, .66, .060), (.32+dx, .40, .80+dz, .068), (.32+dx*1.05, .29, .88+dz, .055)], W, .015, mirror="x"),
-                 spl(f"talon{i}", [(.32+dx*1.05, .30, .90+dz, .048), (.32+dx*1.08, .22, .955+dz, .034), (.32+dx*1.08, .165, .955+dz, .014)], BLACK, 0, mirror="x")]
-    cuff = [drape(Field(legs[:1]), "cuff", view([.31, 0, .5], 20), [(-.10, .80), (0, .70), (.10, .80)], .024, D, sink=.022, taper=True)]
+        legs += [spl(f"toe{i}", [(.32+dx*.7, .43, .57, .060), (.32+dx, .40, .71+dz, .068), (.32+dx*1.05, .29, .79+dz, .055)], W, .015, mirror="x"),
+                 spl(f"talon{i}", [(.32+dx*1.05, .30, .81+dz, .048), (.32+dx*1.08, .22, .865+dz, .034), (.32+dx*1.08, .165, .865+dz, .014)], BLACK, 0, mirror="x")]
     tail = grp("tail", [box("fan", [0, .62, .52], [.24, .86, .30], W, round=.15), box("tail_lines", [0, .62, .67], [.026, .9, .05], D, mode="sub", repeat=lin(2, 1, 1, .08, 0, 0)),
-                        box("tail_band", [0, .42, .535], [.25, .17, .30], BLACK, round=.1)])
-    base = grp("base", [cyl("log_base", [0, .11, .10], .84, .22, W, round=.12), cyl("base_line", [0, .11, .10], .90, .022, D, mode="seam", blend=.012)])
+                        box("tail_tips", [0, .34, .532], [.25, .26, .30], BLACK, round=.15), box("tip_lines", [0, .34, .68], [.026, .3, .05], D, mode="sub", repeat=lin(2, 1, 1, .08, 0, 0))])
+    base = grp("base", [cyl("log_base", [0, .11, .10], .80, .22, W, round=.12)])
     back = [box("back_hollow", [0, 1.75, -.80], [.46, 2.7, .50], D, mode="sub", round=.5)]
-    ears = pricked_ear([.40, 3.50, .02], [-4, 10, -10], 3.9, W, thick=.062)
-    shapes = [grp("bird", [grp("head", head+[mouth, neck]), grp("body", trunk), wing, *back, chest_black, chest_red, wb, wr, green, brows]), e, lp, bill, *legs, *cuff, tail, base, ears]
+    ears = pricked_ear([.40, 3.63, .14], [-4, 10, -9], 4.3, W, thick=.066)
+    shapes = [grp("bird", [grp("head", head+[mouth, neck]), grp("body", trunk), wing, *back, chest_black, chest_red, wb, wr, green, brows, temple_red]), e, lp, bill, *legs, tail, base, ears]
     return ("Mass: one cedar log: head drum with brow ridge and cheeks blended, slimmer trunk with a full breast, log base. Cut: eye sockets, mouth, nostrils, ear bowls, neck line, tail lines, hollowed back as on real poles. "
             "Added: hooked beak with a crest, terraced eyes, lip ring, wings as a thick skin over the trunk clipped to a folded-wing outline, thighs, toes and talons. Painted fields: formline strokes clipped by a slightly larger copy of the log. Mirror x.",
             {"schema": 1, "is": "totem_pole", "depicts": "eagle", "aka": ["totem", "eagle pole", "carved pole", "house post", "eagle statue"], "mount": "ground",

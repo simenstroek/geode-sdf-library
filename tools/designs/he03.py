@@ -142,7 +142,7 @@ def prow_dragon():
     teeth = []
     for i, z in enumerate((.985, 1.075, 1.165, 1.25)):
         teeth.append(spl(f"tooth_up{i}", [(.135-.012*i, 2.66, z, .037), (.133-.012*i, 2.565, z+.014, .012)], E, 0, mirror="x"))
-        teeth.append(spl(f"tooth_low{i}", [(.140-.014*i, 2.425-.032*i, z-.02, .036), (.138-.014*i, 2.515-.032*i, z-.003, .012)], E, 0, mirror="x"))
+        if i < 3: teeth.append(spl(f"tooth_low{i}", [(.140-.014*i, 2.425-.032*i, z-.02, .036), (.138-.014*i, 2.515-.032*i, z-.003, .012)], E, 0, mirror="x"))
     teeth += [spl("fang_up", [(.095, 2.68, 1.375, .040), (.098, 2.58, 1.40, .030), (.095, 2.49, 1.39, .010)], E, 0, mirror="x"), spl("incisor", [(.030, 2.65, 1.505, .028), (.030, 2.585, 1.52, .013)], E, 0, mirror="x"),
               spl("fang_low", [(.072, 2.29, 1.275, .038), (.075, 2.39, 1.305, .027), (.070, 2.47, 1.29, .010)], E, 0, mirror="x")]
     tongue = [spl("tongue", [(0, 2.52, .74, .13), (0, 2.46, .98, .085), (0, 2.42, 1.16, .055), (0, 2.47, 1.30, .042), (0, 2.55, 1.37, .018)], "#8a3b28")]
@@ -155,11 +155,11 @@ def prow_dragon():
     def nail(n, z, y, col="#5a5d61"):
         p, nn = body.hit(*side(-z, y)); return ball(n, R(p), [.055, .055, .035], col, mirror="x", rotate=frame(nn, [0, 1, 0]))
     nails = []
-    for i in range(1, 5):
+    for i in range(1, 4):
         for j, th in enumerate(np.linspace(9+3*i, 45-3*i, 3)):
             r = g0+gs*i-.055; z, y = gz+r*math.sin(math.radians(th)), gy-r*math.cos(math.radians(th))
             if y > .06: nails.append(nail(f"nail{i}{j}", z, y))
-    nails += [nail(f"stem_nail{j}", a(y)+.02, y) for j, y in enumerate((.25, .62, .98))]
+    nails += [nail(f"stem_nail{j}", a(y)+.02, y) for j, y in enumerate((.32, .85))]
     turn = lambda n, sh: grp(n, [grp("t", sh, rotate=[0, 90, 0])], at=[-.32, 0, 0], size=.95)
     return ("Mass: hull = a lens of two big spheres, cut at the sheer line, hollowed, sawn flat at the back; stem = a curved plank; neck = a fat curved sweep between two leaning flat faces; head = blended masses. "
             "Cut: sunk panel on the neck, mouth as one wedge, sockets, nostrils, folds. Strakes: the same lens a little thicker for each higher strake, so they lap. "
@@ -236,7 +236,7 @@ def runestone():
             cut("top_left", [-.42, 2.17, 0], [-64, -78, 0]), cut("top_right", [.42, 2.17, 0], [-52, 74, 0]),
             cut("edge_low_left", [-.80, .5, .36], [6, -48, 0]), cut("edge_low_right", [.81, .62, .36], [10, 52, 0]), cut("edge_left", [-.76, 1.35, .34], [-16, -50, 0]), cut("edge_right", [.745, 1.45, .34], [-20, 46, 0]),
             cut("brow", [.12, 2.18, .34], [-52, 8, 0]), cut("side_right_back", [.90, 1.1, -.10], [-12, 108, 0]), cut("side_left_back", [-.90, .9, -.12], [-4, -110, 0]), cut("foot", [.1, .10, .40], [32, -6, 0]),
-            cut("back_low", [.25, .6, -.40], [4, 171, 0]), cut("back_left", [-.42, .9, -.36], [-6, 214, 0]), cut("back_right", [.52, 1.2, -.34], [-13, 146, 0]), cut("back_top", [0, 1.8, -.30], [-34, 186, 0])]
+            cut("back_low", [.2, .45, -.44], [16, 168, 0]), cut("back_left", [-.30, 1.0, -.41], [-8, 222, 0]), cut("back_right", [.34, 1.2, -.40], [-14, 140, 0]), cut("back_top", [-.1, 1.55, -.38], [-32, 190, 0])]
     well = grp("field", [S("cylinder", "top", [0, 1.17, ZF], [1.36, .11, 1.74], G, axis="z"), box("low", [0, .72, ZF], [1.36, 1.02, .11], G, round=0)], mode="sub", blend=.01)
     well["children"][1:] = [box("low", [0, .87, ZF], [1.36, .64, .11], G), box("foot", [0, .42, ZF], [.80, .27, .11], G), cyl("corner", [.40, .565, ZF], .28, .11, G, axis="z", mirror="x")]
     put = lambda u, v, h: (u, v, ZF-.052+h)

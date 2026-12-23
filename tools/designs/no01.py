@@ -316,7 +316,7 @@ def shield_plain():
     iron = rim(16) + straps + boss(.098)
     about = ("Mass: round board of eight planks. Cut: gaps between planks. Added: iron rim, cross straps with nails, domed boss with flange and rivets, wooden grip across the back. "
              "Symmetry: mirrored front detail; stands upright facing +z.")
-    t = tags("shield", ["round shield", "viking shield", "wooden shield", "buckler"], "held", {"Wood": "lumber", "Iron": "iron"})
+    t = tags("shield", ["round shield", "viking shield", "wooden shield", "buckler"], "held", {"Wood": "lumber", "Iron": {"material": "iron", "hollow": True}})
     return about, t, [L("Wood", wood, .8), L("Iron", iron, .45, 1)]
 
 def shield_painted():
@@ -361,7 +361,7 @@ def shield_painted():
     about = ("Mass: round board of six red planks. Cut: plank gaps. Added: a mirrored pair of painted S serpents, barely raised, cream with dark edges, each with a head and curled tail, crossing itself over and under. Added: iron rim with rivets, thin cross irons, boss, grip on the back. "
              "Symmetry: knot mirrored in x; stands upright facing +z.")
     t = tags("shield", ["painted shield", "viking shield", "round shield", "war shield"], "held",
-             {"Wood": {"material": "lumber", "finish": ["painted"]}, "Iron": "iron"})
+             {"Wood": {"material": "lumber", "finish": ["painted"]}, "Iron": {"material": "iron", "hollow": True}})
     return about, t, [L("Wood", wood, .7), L("Iron", iron, .45, 1)]
 
 PIECES = {"sword": "weapons/sword", "axe_bearded": "weapons/axe_bearded", "axe_broad": "weapons/axe_broad", "spearhead": "weapons/spearhead", "spear": "weapons/spear",

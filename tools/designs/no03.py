@@ -38,28 +38,32 @@ def mail_folded():
     MAIL, HOLE, EDGE = "#8b929a", "#40454b", "#666d74"
     LEA, LEA_D = "#8a4f2c", "#5f341d"
     P = .0215
-    def dim(n, at, nx, ny, nz, face):
-        """Rows of slanted link holes over one face, the slant alternating row by row."""
+    H, K = .108, .9
+    R = H/2*K
+    def links(n, W, D, yc, zc):
+        """Rows of slanted link holes running along x, laid round the whole fold: up the back roll, over the top, down the front roll."""
+        flat = D-2*R; arc = R*math.radians(115); total = flat+2*arc; m = int(total/P)
         out = []
-        for o in (0, 1):
-            a = list(at); ang = 36 if o else -36
-            if face == "xz": a[0] += o*P/2; a[2] += (o-.5)*P; reps = lin(nx, 1, nz, P, 0, 2*P); size = [.019, .014, .0105]; rot = [0, ang, 0]
-            elif face == "xy": a[0] += o*P/2; a[1] += (o-.5)*P; reps = lin(nx, ny, 1, P, 2*P, 0); size = [.019, .0105, .014]; rot = [0, 0, ang]
-            else: a[2] += o*P/2; a[1] += (o-.5)*P; reps = lin(1, ny, nz, 0, 2*P, P); size = [.014, .0105, .019]; rot = [ang, 0, 0]
-            out.append(S("sphere", f"{n}{o}", R4(a), size, HOLE, rotate=rot, mode="sub", repeat=reps))
+        for i in range(m+1):
+            t = (total-m*P)/2+i*P
+            if t < arc: th = -115+math.degrees(t/R); base = -flat/2
+            elif t <= arc+flat: th = 0; base = -flat/2+(t-arc)
+            else: th = math.degrees((t-arc-flat)/R); base = flat/2
+            a = math.radians(th); o = i % 2
+            nx = int((W-2*R)/P)+1
+            hole = S("sphere", "h", [0, 0, 0], [.019, .013, .0105], HOLE, rotate=[0, 36 if o else -36, 0], repeat=lin(nx, 1, 1, P, 0, 0))
+            out.append(grp(f"{n}{i}", [hole], at=R4([(o-.5)*P*.5, yc+(R+.001)*math.cos(a), zc+base+(R+.001)*math.sin(a)]), rotate=[round(th, 2), 0, 0], mode="sub"))
         return out
-    H = .108
-    low = [box("lower", [0, H/2, .0], [.50, H, .40], MAIL, round=.85)]
-    low += dim("low_top", [0, H+.001, .158], 20, 1, 2, "xz")
-    low += dim("low_front", [0, H/2, .2005], 20, 2, 1, "xy") + dim("low_back", [0, H/2, -.2005], 20, 2, 1, "xy")
-    low += dim("low_side_r", [.2505, H/2, 0], 1, 2, 15, "yz") + dim("low_side_l", [-.2505, H/2, 0], 1, 2, 15, "yz")
-    low += [box("sheet_gap", [.25, H*.5, -.02], [.05, .012, .36], HOLE, mode="sub", mirror="x", round=.5)]
+    def ends(n, W, D, yc, zc):
+        nz = int((D-2*R)/P)+1
+        return [grp(f"{n}{o}", [S("sphere", "h", [0, 0, 0], [.012, .0105, .019], HOLE, rotate=[36 if o else -36, 0, 0], repeat=lin(1, 1, nz, 0, 0, P))],
+                    at=R4([W/2+.001, yc+(o-.5)*P, zc+(o-.5)*P*.5]), mode="sub") for o in (0, 1)]
+    def fold(n, W, D, yc, zc):
+        return ([box(n, [0, yc, zc], [W, H, D], MAIL, round=K)] + links(n+"_row", W, D, yc, zc) + ends(n+"_end", W, D, yc, zc)
+                + [box(n+"_sheets_r", [W/2, yc, zc], [.04, .011, D-.07], HOLE, mode="sub", round=.5), box(n+"_sheets_l", [-W/2, yc, zc], [.04, .011, D-.07], HOLE, mode="sub", round=.5)])
+    low = fold("lower", .50, .40, H/2, 0)
     y0 = H-.006
-    up = [box("upper", [0, y0+H/2, -.025], [.47, H, .34], MAIL, round=.85)]
-    up += dim("up_top", [0, y0+H+.001, -.025], 19, 1, 7, "xz")
-    up += dim("up_front", [0, y0+H/2, .1455], 19, 2, 1, "xy") + dim("up_back", [0, y0+H/2, -.1955], 19, 2, 1, "xy")
-    up += dim("up_side_r", [.2355, y0+H/2, -.025], 1, 2, 13, "yz") + dim("up_side_l", [-.2355, y0+H/2, -.025], 1, 2, 13, "yz")
-    up += [box("sheet_gap", [.235, y0+H*.5, -.045], [.05, .012, .30], HOLE, mode="sub", mirror="x", round=.5)]
+    up = fold("upper", .47, .34, y0+H/2, -.025)
     top = y0+H
     zn = -.165
     up += [disc_y("neck_floor", 0, top, zn, .082, .03, HOLE, mode="sub")]
@@ -100,22 +104,25 @@ def knife_sheath():
     knife_m = grp("knife_blade", blade, at=[kx, 0, 0]); knife_w = grp("knife_grip", grip, at=[kx, 0, 0]); knife_b = grp("knife_pins", pins, at=[kx, 0, 0])
     # sheath: tip at y 0, mouth at y m
     m = .262
-    body = [poly("sheath", [(-.006, .004), (.012, .012), (.029, .075), (.031, m), (-.031, m), (-.028, .07)], .034, LEA),
-            poly("welt", [(-.003, .06), (.003, .06), (.004, m-.09), (-.004, m-.09)], .039, LEA_D),
-            box("mouth_hole", [0, m+.01, 0], [.042, .05, .016], LEA_D, mode="sub")]
-    wy0, wy1 = m-.090, m-.022
-    wrap = [box("wrap", [0, (wy0+wy1)/2, 0], [.069, wy1-wy0, .041], LEA_L, round=.25),
-            grp("braid", [box("g", [0, 0, .021], [.115, .006, .012], LEA_D, rotate=[0, 0, 38])], at=[0, (wy0+wy1)/2, 0], repeat=lin(1, 4, 1, 0, .022, 0), mode="sub"),
-            grp("braid2", [box("g", [0, 0, .021], [.115, .006, .012], LEA_D, rotate=[0, 0, -38])], at=[0, (wy0+wy1)/2, 0], repeat=lin(1, 4, 1, 0, .022, 0), mode="sub"),
-            box("turn_top", [0, wy1, 0], [.074, .012, .046], LEA_D, round=.6), box("turn_bot", [0, wy0, 0], [.072, .012, .044], LEA_D, round=.6),
-            tube("thong_a", [.030, wy0+.014, .014], [.047, wy0-.040, .014], .0055, LEA_L), tube("thong_a2", [.047, wy0-.040, .014], [.049, wy0-.098, .014], .0055, LEA_L),
-            tube("thong_b", [.028, wy0+.006, .02], [.035, wy0-.045, .022], .0055, LEA_D), tube("thong_b2", [.035, wy0-.045, .022], [.031, wy0-.080, .022], .0055, LEA_D),
-            ball("knot", [.029, wy0+.012, .018], .019, LEA_L)]
-    fit = [grp("chape", [poly("tip", [(-.006, -.0), (.0145, .011), (.028, .052), (-.029, .062), (-.022, .025)], .040, IRON),
-                         disc("eye", 0, .033, .020, .008, .008, .008, ST_D), box("line", [0, .052, .02], [.08, .005, .008], ST_D, rotate=[0, 0, -10], mode="sub")]),
-           grp("mount", [box("band", [0, m-.006, 0], [.069, .030, .042], IRON, round=.12), box("lip", [0, m+.008, 0], [.073, .008, .046], ST_L, round=.4),
-                         box("hole", [0, m+.01, 0], [.042, .05, .018], "#33363a", mode="sub"),
-                         grp("r", [ball("r", [.018, m-.006, .021], .012, ST_L)], mirror="x")])]
+    body = [poly("sheath", [(.004, 0), (.018, .014), (.028, .052), (.031, .13), (.031, m), (-.031, m), (-.029, .11), (-.021, .048), (-.009, .014)], .036, LEA),
+            cyl("round_section", [0, .15, 0], .5, .4, LEA, mode="intersect") if False else S("cylinder", "round_section", [0, .15, 0], [.072, .4, .042], LEA, mode="intersect")]
+    body = [grp("shell", body), box("welt", [0, .12, .017], [.006, .13, .006], LEA_D, round=1),
+            S("cylinder", "mouth_hole", [0, m+.01, 0], [.042, .05, .016], LEA_D, mode="sub")]
+    wy0, wy1 = m-.082, m-.022
+    wrap = [S("cylinder", "wrap", [0, (wy0+wy1)/2, 0], [.069, wy1-wy0, .042], LEA_L, round=.08),
+            grp("braid", [box("g", [0, 0, .02], [.115, .006, .012], LEA_D, rotate=[0, 0, 38])], at=[0, (wy0+wy1)/2, 0], repeat=lin(1, 3, 1, 0, .021, 0), mode="sub"),
+            grp("braid2", [box("g", [0, 0, .02], [.115, .006, .012], LEA_D, rotate=[0, 0, -38])], at=[0, (wy0+wy1)/2, 0], repeat=lin(1, 3, 1, 0, .021, 0), mode="sub"),
+            S("cylinder", "turn_top", [0, wy1, 0], [.074, .011, .047], LEA_D, round=.5), S("cylinder", "turn_bot", [0, wy0, 0], [.072, .011, .046], LEA_D, round=.5),
+            tube("thong_a", [.029, wy0+.012, .016], [.045, wy0-.040, .014], .0055, LEA_L), tube("thong_a2", [.045, wy0-.040, .014], [.046, wy0-.104, .014], .0055, LEA_L),
+            tube("thong_b", [.026, wy0+.004, .022], [.034, wy0-.046, .024], .0055, LEA_D), tube("thong_b2", [.034, wy0-.046, .024], [.029, wy0-.084, .024], .0055, LEA_D),
+            ball("knot", [.027, wy0+.01, .021], .019, LEA_L)]
+    fit = [grp("chape", [grp("cap", [poly("tip", [(.004, -.001), (.020, .013), (.029, .046), (-.022, .046), (-.010, .012)], .040, IRON),
+                                      S("cylinder", "round_section", [0, .03, 0], [.072, .2, .043], IRON, mode="intersect")]),
+                         S("cylinder", "lip", [.002, .046, 0], [.056, .008, .043], ST_L, rotate=[0, 0, -8], round=.4),
+                         disc("eye", .002, .027, .02, .007, .007, .008, ST_D)]),
+           grp("mount", [S("cylinder", "band", [0, m-.006, 0], [.070, .030, .043], IRON, round=.12), S("cylinder", "lip", [0, m+.008, 0], [.074, .008, .047], ST_L, round=.4),
+                         S("cylinder", "hole", [0, m+.01, 0], [.042, .05, .018], "#33363a", mode="sub"),
+                         grp("r", [ball("r", [.016, m-.006, .0205], .012, ST_L)], mirror="x")])]
     lower = .0
     sh = grp("sheath_leather", body+wrap, at=[sx, lower, 0]); sf = grp("sheath_fit", fit, at=[sx, lower, 0])
     bridge = tube("loop", [sx*K-.033, m-.035, 0], [kx*K+.019, g+.025, 0], .008, LEA_D)
@@ -249,7 +256,7 @@ def brooches_oval():
         return grp(n, [floor, dome, rim, relief]+bosses)
     t = tags("brooch", "held", {"Bronze": mat("bronze", finish=["gilded"])}, aka=["tortoise brooch", "oval brooches", "clasp", "jewellery"], setting=["home"], scale=3)
     return ("Mass: two domed oval shells with a flat rim, overlapping at the rims. Cut: rim bed. Raised on each dome, clipped by one inflated copy of it: crossing bands, an oval border, rings in the four fields and round the centre. "
-            "Added: centre boss and four rim knobs.", t, [M("Bronze", [one("left", -cx), one("right", cx)], .35)])
+            "Added: centre boss and four rim knobs.", t, [M("Bronze", [grp("pair", [one("brooch", cx)], mirror="x")], .35)])
 
 
 # ---------------------------------------------------------------- hammer pendant
@@ -260,18 +267,18 @@ def pendant_hammer():
     D = .046
     # head and flaring neck: a block with a round bite out of each side, its underside a shallow arc
     body = [box("blank", [0, .11, 0], [.27, .22, D], SIL, round=.06),
-            disc("flank", .172, .185, 0, .134, .117, .2, SIL, mode="sub", mirror="x"),
-            disc("belly", 0, .29, 0, .29, .29, .2, SIL, mode="intersect"),
-            box("corner", [.15, .012, 0], [.07, .024, .2], SIL, rotate=[0, 0, 22], mode="sub", mirror="x")]
+            disc("flank", .175, .195, 0, .137, .137, .2, SIL, mode="sub", mirror="x"),
+            poly("belly", [(-.135, .022), (0, 0), (.135, .022), (.135, .3), (-.135, .3)], .2, SIL, mode="intersect"),
+]
     z = D/2
     def ring_(n, x, y, r, t=.0065, **k):
         return grp(n, [disc("o", x, y, z, r, r, .012, DARK), disc("i", x, y, z, r-t, r-t, .1, DARK, mode="sub")], mode="sub", **k)
-    def stroke(n, a, b, w=.0075, **k): return bar(n, a, b, w, .012, DARK, z=z, mode="sub", **k)
+    def stroke(n, a, b, w=.009): return bar(n, a, b, w, .012, DARK, z=z)
     def path_(n, pts, **k): return grp(n, [stroke(f"s{i}", a, b) for i, (a, b) in enumerate(zip(pts, pts[1:]))], mode="sub", **k)
-    cuts = [ring_("scroll", .058, .045, .027, mirror="x"), ring_("scroll_in", .052, .045, .012, .006, mirror="x"),
-            path_("tail", [(.058, .072), (.030, .066), (0, .040), (-.030, .020)]), path_("tail2", [(-.058, .072), (-.030, .066), (0, .040), (.030, .020)]),
+    cuts = [ring_("scroll", .074, .043, .023, mirror="x"), ring_("scroll_in", .068, .043, .010, .0055, mirror="x"),
+            path_("tail", [(.070, .066), (.040, .064), (.012, .044), (-.014, .026)]), path_("tail2", [(-.070, .066), (-.040, .064), (-.012, .044), (.014, .026)]),
             path_("braid", [(-.016, .074), (.016, .100), (-.016, .128), (0, .150)]), path_("braid2", [(.016, .074), (-.016, .100), (.016, .128), (0, .150)]),
-            path_("edge", [(0, .008), (.108, .022), (.110, .068)], mirror="x"),
+            path_("edge", [(0, .012), (.122, .031), (.122, .056)], mirror="x"),
             ball("tip_dot", [0, .022, z], [.014, .014, .012], DARK, mode="sub")]
     face = body+cuts
     collar = [cyl("bail", [0, .232, 0], .037, .062, SIL, round=.2),
@@ -293,7 +300,7 @@ def pendant_hammer():
     from no02 import catmull
     half = catmull([(.028, .232), (.062, .262), (.105, .325), (.108, .380), (.070, .420), (0, .436)], 4)
     chain_("r", half)
-    chain_("l", [(-x, y) for x, y in half])
+    cord[:] = [grp("cord", list(cord), mirror="x")]
     t = tags("amulet", "held", {"Metal": mat("silver"), "Leather": mat("leather")}, aka=["hammer pendant", "mjolnir", "thors hammer", "necklace", "talisman"], setting=["home"], scale=5)
     return ("Mass: a flat hammer head with a flaring short haft, hanging head down. Cut: round bites for the haft flanks, curved underside, engraved rings, lozenge and border lines. "
             "Added: a banded suspension collar and a twisted leather cord loop.", t, [M("Metal", face+collar, .35), L("Leather", cord, .7)])

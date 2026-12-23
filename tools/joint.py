@@ -75,7 +75,7 @@ def ends(tags):
 def main(d, n=None, wall=WALL):
     d = pathlib.Path(d)
     if n:
-        _, t, bad = T.resolve(d, n, T.load(d / "candidates" / f"{n}.json"))
+        t, bad = T.resolve(d, n, T.load(d / "candidates" / f"{n}.json"))
         if bad:
             sys.exit("; ".join(bad))
         me = T.load(d / "build" / f"{n}.sdf")

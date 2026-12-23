@@ -46,7 +46,7 @@ def headrest():
     cuts = [box("rib", [0, .022, 0], [.0045, .034, .17], WD, mode="seam", blend=.004, rotate=[0, a, 0]) for a in (0, 45, 90, 135)]
     band = cyl("band", [0, .041, 0], .075, .005, WD, mode="seam", blend=.004)
     legs = spl("leg", [(.034, .040, 0, .013), (.030, .085, 0, .0105), (.037, .135, 0, .0105), (.054, .175, 0, .0115), (.078, .207, 0, .014)], W, .004, mirror="x")
-    strap = chain("strap", [(x, y, 0) for x, y in smooth([(-.138, .238), (-.143, .19), (-.137, .13), (-.115, .072), (-.085, .045), (-.053, .036)], 3)], .0065, "#6e3f27", blend=.006)
+    strap = chain("strap", [(x, y, 0) for x, y in smooth([(-.138, .238), (-.143, .19), (-.137, .13), (-.115, .072), (-.085, .045), (-.053, .036)], 3)], .0065, "#6e3f27", blend=0)
     lug = cyl("lug", [-.137, .236, 0], .010, .095, "#5a3320", axis="z", round=.4)
     about = "Mass: crescent neck rest (ring about z clipped), a turned conical foot with a knob. Added: two bowed legs, a leather carrying loop from one end of the rest to the foot. Seams: facets and a ring round the foot. Legs mirror x; the strap is on one side."
     return about, tags("headrest", ["neck rest", "wooden pillow", "african headrest"], "ground", {"Wood": {"material": "lumber"}, "Leather": {"material": "leather"}}), [
@@ -100,7 +100,7 @@ def stool_lattice():
 
 def stool_four_legs():
     seat = saddle("seat", .232, .292, .062, .047, .25, WL)
-    legs = grp("legs", [spl("leg", [(.128, .272, .058, .029), (.135, .21, .070, .0285), (.150, .12, .082, .027), (.168, .05, .095, .029), (.190, -.012, .108, .036)], W, .006, mirror="xz"),
+    legs = grp("legs", [spl("leg", [(.128, .266, .058, .035), (.135, .21, .070, .034), (.150, .12, .082, .032), (.168, .05, .095, .034), (.188, -.012, .106, .042)], W, .006, mirror="xz"),
                         box("floor", [0, .25, 0], [.8, .5, .6], W, mode="intersect")])
     lines = [box("end_line", [.196, .34, 0], [.007, .2, .4], WD, mode="seam", blend=.006, mirror="x")]
     about = "Mass: a saddle seat curved up to its ends (ring about z, clipped). Added: four round legs that splay and flare at the foot, cut flat on the floor. Seams: one line near each end. Mirror x and z."
@@ -126,7 +126,7 @@ def mask_dan():
     lips = grp("lips", [lens("upper", [0, .1045, zm-.007], .033, .0145, .022, FB), lens("lower", [0, .0855, zm-.008], .029, .0165, .023, FB),
                         ball("cupid", [0, .121, zm+.014], [.017, .016, .07], FB, mode="sub", blend=.004)])
     brow = spl("brow", on(z, smooth([(.006, .212), (.022, .229), (.048, .234), (.073, .224), (.088, .204)], 2), .010, -.0058), F, .006, mirror="x")
-    ridge = spl("forehead_ridge", on(z, [(0, .235), (0, .265), (0, .295), (0, .318)], .010, -.0072), F, .006)
+    ridge = spl("forehead_ridge", on(z, [(0, .235), (0, .265), (0, .295), (0, .318)], .010, -.0085), F, .006)
     hollow = [ball("hollow", [0, .185, -.012], [.152, .256, .11], FD, mode="sub"), box("back", [0, .2, .5], [1, 1, 1], F, mode="intersect")]
     # fringe: a plaited roll round the face with strands combed outwards
     RA, RB = "#b39258", "#97763f"
@@ -139,18 +139,19 @@ def mask_dan():
         t = (d-dist[i-1])/max(1e-9, dist[i]-dist[i-1]); l = math.dist(a, b)
         return (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t), (-(b[1]-a[1])/l, (b[0]-a[0])/l)
     fr = [spl("roll", [(x, y, .014, .012) for x, y in edge], RB, mirror="x")]
-    m = 34
+    m = 46
     for i in range(m):
         d = dist[-1]*(i+.5)/m; p, nr = at(d)
         if nr[0]*p[0]+nr[1]*(p[1]-.18) < 0: nr = (-nr[0], -nr[1])
-        length = .030+.009*((i*7) % 3)/2+(.008 if p[1] < .11 else 0)
-        sag = -.010
-        q = (p[0]+nr[0]*length, p[1]+nr[1]*length+sag)
-        fr.append(rod(f"strand{i}", (p[0], p[1], .014+(i % 2)*.008), (max(.004, q[0]), q[1], .006+(i % 2)*.01), .0052, RA if i % 2 else RB, mirror="x"))
+        # combed out of the roll and hanging: short over the crown, long below
+        length = .020+.006*((i*7) % 3)/2; drop = .008+.022*min(1, max(0, (.28-p[1])/.16))
+        a = (p[0]+nr[0]*.006, p[1]+nr[1]*.006)
+        q = (max(.004, p[0]+nr[0]*length+(.003 if i % 2 else -.003)), p[1]+nr[1]*length-drop)
+        fr.append(rod(f"strand{i}", (*a, .012+(i % 2)*.010), (*q, .006+(i % 2)*.012), .0055, RA if i % 2 else RB, mirror="x"))
     about = "Mass: egg-shaped face of blended forehead, jaw, cheek and chin masses, high domed brow. Cut: eye sockets, horizontal slit eyes, nostrils, hollow back. Added: heavy lids, long straight nose, two pouting lips, arched brows, forehead ridge. A rolled raffia band round the face with short strands combed out from it. Mirror x."
     t = tags("mask", ["dan mask", "raffia mask", "face mask", "tribal mask", "african mask"], "wall",
              {"Wood": {"material": "lumber"}, "Fibre": {"material": "straw"}}, depicts="face")
-    lift = [0, .02, 0]
+    lift = [0, 0.0219, 0]
     return about, t, [L("Wood", [grp("face", face+features+[lips, brow, ridge]+hollow, at=lift)], .3), L("Fibre", [grp("fringe", fr, at=lift)], .95)]
 
 def mask_plank():

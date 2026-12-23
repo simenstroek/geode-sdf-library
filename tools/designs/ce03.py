@@ -45,10 +45,10 @@ def brooch_ring():
     a = 40; h = u(a); tip = [-.135, cy - .122, .028]
     d = [tip[0]-h[0], tip[1]-h[1]]; l = math.hypot(*d); ux, uy = d[0]/l, d[1]/l
     rz = math.degrees(math.atan2(-ux, uy)) + 180
-    head = grp("Head", [box("cuff", [0, 0, 0], [.058, .06, .052], SIL, round=.18),
-                        box("lip", [0, .028, 0], [.07, .012, .06], SIL_L, round=.3, repeat=lin(1, 2, 1, 0, .007, 0)),
-                        torus("eye_ring", .015, .0045, SIL_D, at=[0, .002, .027]), ball("eye_dot", [0, .002, .027], .012, SIL_D),
-                        ball("dot", [.019, -.018, .027], .009, SIL_D, mirror="x")], at=[h[0], h[1], .004], rotate=[0, 0, rz])
+    head = grp("Head", [lathe("cuff", [0, 0, 0], [[.026, -.034], [.0265, -.02], [.030, .01], [.035, .03], [.033, .034]], SIL),
+                        torus("lip", .033, .0055, SIL_L, at=[0, .032, 0], face="y"), torus("lip_low", .0265, .0048, SIL_L, at=[0, -.031, 0], face="y"),
+                        torus("eye_ring", .015, .0045, SIL_D, at=[0, .002, .0295]), ball("eye_dot", [0, .002, .029], .012, SIL_D),
+                        ball("dot", [.015, -.019, .0255], .009, SIL_D, mirror="x")], at=[h[0], h[1], .004], rotate=[0, 0, rz])
     s = [h[0] + ux*.02, h[1] + uy*.02, .022]; m = [h[0] + ux*.075, h[1] + uy*.075, .030]
     pin = [rod("neck", s, m, .0135, SIL), spl("shaft", [[*m, .0125], [(m[0]+tip[0])/2, (m[1]+tip[1])/2, .030, .0115], [*tip, .0101]], .012, SIL),
            torus("shaft_band", .0135, .0045, SIL_L, at=m, face="y", rotate=[0, 0, rz])]
@@ -60,7 +60,7 @@ def brooch_ring():
 # ---------------------------------------------------------------- necklace
 def necklace_amber():
     R = .215; cols = ["#c8661c", "#e2a02a", "#a8481a", "#d98422", "#edc04e", "#8e3614"]
-    gap = 17; half = math.radians(180 - gap)*R
+    gap = 25; half = math.radians(180 - gap)*R
     n = 11; w = [1.0 - .5*(i/n) for i in range(n + 1)]   # bead 0 bottom centre, then each side
     span = w[0]/2 + sum(w[1:n]) + w[n]; unit = half/span*1.03
     bot = .058; cy = R + bot
@@ -75,15 +75,15 @@ def necklace_amber():
             a = -90 + side*math.degrees(s/R)
             c = cols[(i*5 + (side > 0)*2 + 2) % len(cols)]
             x, y = R*cos(a), cy + R*sin(a)
-            beads.append(cyl(f"bead{i}_{side+1}", [x, y, 0], dia/2, L_*1.03, c, round=.72, rotate=[0, 0, a]))
+            beads.append(ball(f"bead{i}_{side+1}", [x, y, 0], [dia, L_*1.22, dia], c, rotate=[0, 0, a]))
     top = lambda a, rr=R: [rr*cos(a), cy + rr*sin(a), 0]
-    e = 90 - gap + 3
-    clasp = [spl("tail_r", [top(e - 5), top(e + 3), top(95, R + .006)], .0105, BRZ_L),
-             spl("tail_l", [top(180 - e + 5), top(180 - e - 3), top(90, R + .006)], .0105, BRZ_L),
-             torus("loop_r", .019, .0102, BRZ_L, at=top(99, R + .004)),
-             torus("loop_l", .019, .0102, BRZ_L, at=top(83, R + .004)),
-             torus("wrap_r", .0095, .0065, BRZ, at=top(e + 1), face="y", rotate=[0, 0, e + 1]),
-             torus("wrap_l", .0095, .0065, BRZ, at=top(179 - e), face="y", rotate=[0, 0, 179 - e])]
+    e = 90 - gap + 2
+    clasp = [spl("tail_r", [top(e - 4), top(e + 5), top(84, R + .012)], .0102, BRZ_L),
+             spl("tail_l", [top(184 - e), top(175 - e), top(100, R + .012)], .0102, BRZ_L),
+             spl("hook", [top(84, R + .012), top(89, R + .036), top(96, R + .024), top(93, R - .006)], .0102, BRZ_L),
+             torus("eye", .017, .0102, BRZ_L, at=top(97, R + .006)),
+             torus("wrap_r", .0095, .0065, BRZ, at=top(e + 3), face="y", rotate=[0, 0, e + 3]),
+             torus("wrap_l", .0095, .0065, BRZ, at=top(177 - e), face="y", rotate=[0, 0, 177 - e])]
     about = ("Graded string of polished amber beads, hung upright in a circle: barrel beads turned along the string, largest at the bottom, colours from honey to dark cherry, "
              "closed at the top by a bronze wire hook and eye. Symmetric in shape, not in colour.")
     t = tags("necklace", ["amber necklace", "beads", "bead string", "jewellery"], "surface", {"Amber": "amber", "Bronze": "bronze"}, 2)
@@ -147,15 +147,15 @@ def armband_spiral():
         coil.append([R*sin(a), y0 + 2.0*pitch*t + 0*t, R*cos(a)])
     helix = spl("coil", coil, r, BRZ_L)
     Z = R + .004
-    s = .050
+    s = .054
     # lower spiral hangs below the start of the coil, upper spiral stands above its end; both face the front
-    lo_c = [.030, y0 - s - .002]; hi_c = [-.030, y0 + 2*pitch + s + .002]
-    lo = spiral(lo_c[0], lo_c[1], 90, -610, s, .011, Z)
-    hi = spiral(hi_c[0], hi_c[1], -90, -610, s, .011, Z)
+    lo_c = [.030, y0 - s + .012]; hi_c = [-.030, y0 + 2*pitch + s - .020]
+    lo = spiral(lo_c[0], lo_c[1], 90, -760, s, .009, Z, 30)
+    hi = spiral(hi_c[0], hi_c[1], -90, -760, s, .009, Z, 30)
     start, end = coil[0], coil[-1]
-    lo_s = spl("spiral_low", [[*start[:3]], [lo_c[0] + .006, y0 - .004, Z]] + lo[1:], r, BRZ_L)
-    hi_s = spl("spiral_high", [[*end[:3]], [hi_c[0] - .006, y0 + 2*pitch + .004, Z]] + hi[1:], r, BRZ_L)
-    eyes = [ball("eye_lo", lo[-1], .032, BRZ_L), ball("eye_hi", hi[-1], .032, BRZ_L)]
+    lo_s = spl("spiral_low", [[*start[:3]], [lo_c[0] + .006, y0 - .002, Z]] + lo[1:], .0102, BRZ_L)
+    hi_s = spl("spiral_high", [[*end[:3]], [hi_c[0] - .006, y0 + 2*pitch + .002, Z]] + hi[1:], .0102, BRZ_L)
+    eyes = [ball("eye_lo", lo[-1], .026, BRZ_L), ball("eye_hi", hi[-1], .026, BRZ_L)]
     about = ("Spiral armband: one bronze rod coiled two and three quarter times round the arm, each end running out into a flat spiral disc on the front, one below, one above. "
              "A single bent wire with two knob ends. Stands on the lower spiral.")
     t = tags("armband", ["arm ring", "bracelet", "spiral bracelet", "torc"], "surface", {"Bronze": "bronze"}, 3)
@@ -352,25 +352,28 @@ def cauldron():
         return pts[-1][1]
     outer = [[.0, 0], [.085, .012], [.145, .035], [.188, .065], [.222, .105], [.235, .150], [.228, .195], [.207, .235], [.192, .262], [.196, .30]]
     inner = [[.0, .016], [.080, .028], [.135, .048], [.176, .076], [.207, .112], [.219, .150], [.212, .192], [.192, .228], [.176, .262], [.180, .33]]
+    K = 1.22
+    outer = [[a, rd(b*K)] for a, b in outer]; inner = [[a, rd(b*K)] for a, b in inner]
     brz = [lathe("bowl", [0, 0, 0], outer, BRZ)]
-    brz += [grp("plate_joints", [grp("j", [cyl("o", [0, .105, 0], .4, .006, BRZ_D), cyl("i", [0, .105, 0], arc_r(.105) - .005, .2, BRZ_D, mode="sub")])], mode="sub")]
-    brz += [torus("girth_strap", arc_r(.195) - .001, .007, BRZ_L, at=[0, .195, 0], face="y")]
-    brz += [grp("rivets_low", [ball("r", [0, 0, 0], .019, BRZ_L)], at=[0, .118, 0], repeat=rad(22, arc_r(.118) - .002, "y")),
-            grp("rivets_high", [ball("r", [0, 0, 0], .019, BRZ_L)], at=[0, .172, 0], repeat=rad(22, arc_r(.172) - .002, "y")),
+    brz += [grp("plate_joints", [grp("j", [cyl("o", [0, .105*K, 0], .4, .006, BRZ_D), cyl("i", [0, .105*K, 0], arc_r(.105) - .005, .2, BRZ_D, mode="sub")])], mode="sub")]
+    brz += [torus("girth_strap", arc_r(.195) - .001, .007, BRZ_L, at=[0, .195*K, 0], face="y")]
+    brz += [grp("rivets_low", [ball("r", [0, 0, 0], .019, BRZ_L)], at=[0, .118*K, 0], repeat=rad(22, arc_r(.118) - .002, "y")),
+            grp("rivets_high", [ball("r", [0, 0, 0], .019, BRZ_L)], at=[0, .172*K, 0], repeat=rad(22, arc_r(.172) - .002, "y")),
             lathe("inside", [0, 0, 0], inner, BRZ_D, mode="sub")]
-    iron = [grp("rim", [cyl("o", [0, .295, 0], .212, .034, IRON, round=.3), cyl("i", [0, .295, 0], .181, .1, IRON_D, mode="sub")]),
-            grp("rim_studs", [ball("s", [0, 0, 0], .018, IRON_L)], at=[0, .295, 0], repeat=rad(18, .212, "y"))]
+    iron = [grp("rim", [cyl("o", [0, .295+0.066, 0], .212, .034, IRON, round=.3), cyl("i", [0, .295+0.066, 0], .181, .1, IRON_D, mode="sub")]),
+            grp("rim_studs", [ball("s", [0, 0, 0], .018, IRON_L)], at=[0, .295+0.066, 0], repeat=rad(18, .212, "y"))]
     # two lugs with ring handles, a forged bail and a chain
     lug = grp("lugs", [box("plate", [.212, .288, 0], [.028, .08, .07], IRON, round=.3),
                        torus("eye", .026, .0105, IRON_L, at=[.228, .335, 0], face="z"),
                        torus("ring", .040, .0105, IRON, at=[.238, .292, 0], face="x"),
-                       ball("pin", [.230, .268, .022], .018, IRON_L)], mirror="x")
+                       ball("pin", [.230, .268, .022], .018, IRON_L)], mirror="x", at=[0, 0.066, 0])
     top = .545
     bail = [spl("bail", [[-.228, .340, 0], [-.222, .41, 0], [-.170, .49, 0], [-.085, .535, 0], [0, top, 0], [.085, .535, 0], [.170, .49, 0], [.222, .41, 0], [.228, .340, 0]], .0115, IRON),
             torus("bail_eye", .017, .0105, IRON_L, at=[0, top + .012, 0], face="x")]
+    bail = [grp("bail_up", bail, at=[0, 0.066, 0])]
     links = []
-    y = top + .050
-    for i in range(3):
+    y = top + 0.066 + .050
+    for i in range(2):
         face = "z" if i % 2 == 0 else "x"
         s = [.020, .0, .0]
         kids = [box("o", [0, 0, 0], [.050, .078, .021] if face == "z" else [.021, .078, .050], IRON, round=.9),
@@ -381,7 +384,7 @@ def cauldron():
     about = ("Iron Age sheet-metal cauldron on its chain: a round-bottomed globe of riveted bronze plates with a forged iron rim. Cut: hollow bowl, plate joint. "
              "Added: two rows of rivets, girth strap, studded rim, two lugs with drop rings, an arched iron bail, three chain links and a hanging ring. Empty, socket for the stew.")
     t = tags("cauldron", ["cooking pot", "kettle", "hanging pot", "stew pot"], "ceiling", {"Bronze": "bronze", "Iron": "iron"},
-             sockets={"stew": {"for": "stew", "at": [0, .23, 0], "size": .38}})
+             sockets={"stew": {"for": "stew", "at": [0, .29, 0], "size": .38}})
     return about, t, [L("Bronze", brz, .38, 1), L("Iron", iron + [lug] + bail + links + hook, .5, 1)]
 
 ALL = {"brooch_ring": ("jewellery", brooch_ring), "necklace_amber": ("jewellery", necklace_amber), "mirror_bronze": ("household", mirror_bronze),
