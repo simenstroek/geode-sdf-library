@@ -97,7 +97,7 @@ def bowl_blackware():
              cyl("eye", [-.006, Y, Z], .007, .09, MAT, axis="z"),
              half_ring("tail", .055, Y+.002, .023, w, Z, .09, MAT, False), half_ring("crest", .083, Y+.004, .018, w*.8, Z, .09, MAT, True)]
         cuts.append(turn(f"wave{k}", k*72, [carve("w", g)], mode="sub"))
-        cuts.append(turn(f"foam{k}", k*72+40, [carve("f", [box("s1", [-.006, .147, Z], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3), box("s2", [.006, .099, Z], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3), box("s3", [.014, .155, Z], [.026, .007, .09], MAT, rotate=[0, 0, -30], round=.3)])], mode="sub"))
+        cuts.append(turn(f"foam{k}", k*72+40, [carve("f", [box("s1", [-.006, .147, Z], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3), box("s2", [.006, .099, Z], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3)])], mode="sub"))
     return ("Mass: one lathe bowl, small foot, wide belly, turned-in mouth and lip, hollowed. Cut: four ring lines and a shallow carved band of five "
             "running waves, matte against the polish. Symmetry: five-fold.",
             {"schema": 1, "is": "bowl", "aka": ["black pottery", "blackware pot", "carved bowl", "clay bowl"], "mount": "ground",
@@ -121,7 +121,7 @@ def bag_parfleche_handled():
     RED, BLUE, CREAM, LEA = "#a63a2b", "#2f4f7a", "#e9dcb8", "#8a5a32"
     a = math.degrees(math.atan2(.022, .30))
     def side(c): return box("side_cut", [.17+.1, .15, 0], [.2, .6, .4], c, mode="sub", rotate=[0, 0, a], mirror="x")
-    body = [grp("Sack", [box("sack", [0, .15, 0], [.352, .30, .096], HIDE, round=.22), side(HIDE),
+    body = [grp("Sack", [box("sack", [0, .15, 0], [.352, .30, .096], HIDE, round=.45), side(HIDE),
                          box("flat", [0, -.1, 0], [1, .2, 1], HIDE, mode="sub")]),
             strip("gusset", .143, .15, .047, .006, .34, SEAM, a, .006, mirror="x", mode="seam"),
             box("base_seam", [0, .022, 0], [.34, .006, .2], SEAM, mode="seam", blend=.004),
@@ -163,7 +163,7 @@ def bag_parfleche_handled():
 def envelope_parfleche():
     HIDE, FLAP, FOLD, SEAM = "#dcc392", "#f1ddad", "#cfb27c", "#8f7148"
     RED, BLUE, CREAM, LEA = "#a63a2b", "#35587f", "#ece0bf", "#a07642"
-    body = [box("pack", [0, .2, 0], [.60, .40, .066], HIDE, round=.14)]
+    body = [box("pack", [0, .2, 0], [.60, .40, .066], HIDE, round=.6)]
     # the two side folds: hide laid over from each side, its edge running from the bottom corner to the middle
     ang = math.degrees(math.atan2(.21, .29))
     fold = grp("fold", [box("sheet", [.15, .2, .035], [.292, .385, .008], FOLD),
@@ -184,7 +184,7 @@ def envelope_parfleche():
         s, co = math.sin(math.radians(t)), math.cos(math.radians(t))
         return box(f"below{sign}", [sign*.2*s, .165+lift-.2*co, .04], [1.2, .4, .2], c, mode="sub", rotate=[0, 0, sign*t])
     flap = [grp("Edge", [box("plate", [0, .272, .037], [.604, .256, .012], SEAM), under(1, SEAM, -.012), under(-1, SEAM, -.012)]),
-            grp("Flap", [box("front", [0, .278, .040], [.602, .246, .018], FLAP, round=.1), box("top", [0, .394, .006], [.598, .018, .08], FLAP, round=.5),
+            grp("Flap", [box("front", [0, .278, .040], [.602, .246, .018], FLAP, round=.45), box("top", [0, .394, .006], [.598, .018, .08], FLAP, round=.5),
                          under(1, FLAP), under(-1, FLAP)]),
             grp("Hem", [box("plate", [0, .278, .048], [.574, .222, .006], FLAP), under(1, FLAP, .016), under(-1, FLAP, .016),
                         box("inner", [0, .29, .048], [.560, .202, .02], FLAP, mode="sub"), ]),

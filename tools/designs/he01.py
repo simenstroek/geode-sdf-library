@@ -109,8 +109,9 @@ def jaguar_head():
     ]
     F = Field(mass); cy = round_y(.12)
     nose = [ball("nose", [0, .645, .535], [.22, .085, .12], C, blend=.02), ball("nose_wing", [.065, .625, .53], [.10, .10, .11], C, blend=.02, mirror="x")]
-    lipline = [(0, .435), (25, .44), (50, .45), (75, .445), (97, .425), (113, .37), (119, .285), (113, .20), (97, .165), (75, .15), (50, .145), (25, .14), (0, .14)]
-    lip = drape(F, "lip", cy, lipline, .036, C, rise=.034, taper=False, blend=.006)
+    back = view([0, 0, 0], 90); both = lambda p, q, side=0: back(p, q) if side else cy(p, q)      # front points by azimuth, the mouth corner from the side
+    lipline = [(0, .435), (25, .44), (50, .45), (-.20, .447, 1), (-.10, .437, 1), (-.01, .415, 1), (.052, .36, 1), (.072, .285, 1), (.052, .212, 1), (-.01, .160, 1), (-.10, .145, 1), (-.20, .143, 1), (50, .142), (25, .14), (0, .14)]
+    lip = drape(F, "lip", both, lipline, .034, C, rise=.030, taper=False, blend=.006)
     # the open mouth: one wedge through the whole muzzle, round at its corner
     mouth = grp("mouth", [cyl("corner", [0, .285, .055], .095, 1.2, G, axis="x"), box("upper", [0, .285, .42], [1.2, .15, .76], G, rotate=[-5, 0, 0]),
                           box("lower", [0, .285, .42], [1.2, .15, .76], G, rotate=[4, 0, 0])], mode="sub", blend=.012)
@@ -126,7 +127,7 @@ def jaguar_head():
     cuts = [ball("nostril", [.072, .612, .578], [.078, .038, .09], G, mode="sub", blend=.008, mirror="x", rotate=[0, 0, 38]),
             drape(Field(mass+nose), "philtrum", vf, [(0, .585), (0, .53), (0, .47)], .016, G, sink=.016, blend=.008, taper=False, mirror=None)]
     pads = Field(mass+nose)
-    for i, (y0, a) in enumerate([(.045, .025), (.005, .012), (-.035, .0)]):
+    for i, (y0, a) in enumerate([(.055, .025), (.021, .012), (-.012, .0)]):
         cuts.append(drape(pads, f"whisker{i}", vm, [(-.075, y0-.02), (-.01, y0+.012), (.06, y0+.018), (.13, y0+a)], .013, G, sink=.012, blend=.006))
     # brow furrows and the rosettes: plate lines sunk in the forehead
     top = view([0, .72, .05], 0, 52); tp = Field(mass)
@@ -137,7 +138,7 @@ def jaguar_head():
         cuts += [grp(f"rosette{i}", [cyl("ring", [0, 0, 0], r, .07, G, axis="z")], at=R(p), rotate=ang, mode="seam", blend=.013, mirror="x"),
                  ball(f"rosette_eye{i}", R(p), [.045, .045, .03], G, mode="sub", blend=.008, mirror="x", rotate=ang)]
     cuts += [drape(F, "cheek_fold", vs, [(-.27, .495), (-.14, .515), (-.01, .51), (.10, .475)], .015, G, sink=.014, blend=.006), drape(F, "cheek_fold2", vs, [(-.16, .555), (-.05, .572), (.05, .56), (.125, .525)], .015, G, sink=.014, blend=.006),
-             drape(F, "chin_scroll", view([0, 0, 0], 40), [(-.11, .08), (-.06, .125), (0, .11), (-.005, .06), (-.045, .06), (-.045, .09)], .012, G, sink=.012, blend=.005),
+             drape(F, "chin_scroll", view([0, 0, 0], 40), [(-.13, .035), (-.075, .088), (-.005, .078), (-.005, .032), (-.047, .030), (-.050, .056)], .011, G, sink=.011, blend=.005),
              drape(F, "jaw_line", vs, [(-.36, .06), (-.2, .055), (-.04, .07), (.10, .10)], .014, G, sink=.012, blend=.006)]
     ear = grp("ear", [ball("shell", [0, 0, 0], [.235, .285, .14], C), ball("hollow", [0, -.012, .08], [.145, .19, .14], G, mode="sub", blend=.015),
                       spl("inner_fold", [(-.045, -.08, .03, .020), (-.028, -.01, .025, .016), (-.004, .04, .02, .010)], C, .01)], at=[.275, .865, -.13], rotate=[-10, 30, -32], mirror="x", blend=.03)
@@ -197,9 +198,9 @@ def mask_hahoe():
              cut("wrinkle2", [(0, .505), (.045, .533), (.09, .553), (.13, .545), (.162, .510)], .011, .007),
              cut("under_eye", [(.046, .333), (.085, .349), (.135, .337), (.182, .298)], .011, .009),
              cut("laugh1", [(.054, .310), (.09, .325), (.135, .311), (.180, .270)], .011, .009),
-             cut("laugh2", [(.078, .291), (.105, .295), (.138, .282), (.178, .240)], .010, .008),
+             drape(F, "flap_line", view([0, 0, 0], 45), [(.080, .245), (.100, .212), (.104, .175), (.092, .145)], .011, G, sink=.009, blend=.004),
              drape(F, "crow", view([0, 0, 0], 62), [(-.03, .372), (.02, .362), (.07, .335)], .011, G, sink=.009, blend=.004), drape(F, "crow2", view([0, 0, 0], 62), [(-.025, .340), (.02, .325), (.06, .295)], .011, G, sink=.009, blend=.004),
-             cut("nasolabial", [(.066, .272), (.090, .254), (.125, .234), (.153, .204), (.163, .172), (.158, .135)], [.014, .020, .021, .018, .014, .011], .015, blend=.006),
+             drape(F0, "nasolabial", fr, [(.075, .262), (.100, .250), (.128, .230), (.146, .200), (.152, .168), (.146, .135)], [.018, .021, .021, .018, .014, .011], G, sink=.014, blend=.006, taper=False),
              ball("nostril", [.027, .240, z(.027, .24)+.035], [.028, .022, .05], G, mode="sub", blend=.004, mirror="x")]
     # the jaw opening: flaps of the cheeks run down both sides of it; its top is the smiling upper lip
     opening = grp("jaw_opening", [S("cylinder", "oval", [0, .09, .1], [.284, 1, .40], G, axis="z"), cyl("lip_arc", [0, .49, .1], .287, 1.2, G, axis="z", mode="sub"), box("below", [0, -.088, .1], [1, .4, 1], G)], mode="sub", blend=.006)

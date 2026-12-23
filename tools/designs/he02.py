@@ -72,13 +72,28 @@ def offset(path, d):
     return out
 
 
+def scaled(x, f):
+    """The same shapes at f times the size."""
+    if isinstance(x, list): return [scaled(q, f) for q in x]
+    y = dict(x)
+    for k in ("at", "size", "from", "to"):
+        if k in y: y[k] = [round(v*f, 5) for v in y[k]]
+    for k in ("radius", "blend"):
+        if k in y: y[k] = round(y[k]*f, 5)
+    for k in ("points", "profile"):
+        if k in y: y[k] = [[round(v*f, 5) for v in p] for p in y[k]]
+    if "repeat" in y: y["repeat"] = {k: [v*f for v in q] if k == "steps" else q*f if k == "radius" else q for k, q in y["repeat"].items()}
+    if "children" in y: y["children"] = scaled(y["children"], f)
+    return y
+
+
 # ---------------------------------------------------------------- koruru
 W, WD, WM = "#8a4b2b", "#43210f", "#6b3820"
 def mask_koruru():
     """0.92 high. Outline prism clipped from a domed ellipsoid; brow, nose, lips, tongue as carved masses; grooves laid on the surface."""
     outline = grp("outline", [box("sides", [0, .5, 0], [.655, 1.2, 1], W),
                               S("cylinder", "crown", [0, .30, 0], [1.18, 1, 1.24], W, axis="z", mode="intersect", blend=.05),
-                              S("cylinder", "jaw", [0, .62, 0], [.78, 1, 1.12], W, axis="z", mode="intersect", blend=.03)], mode="intersect", blend=.012)
+                              S("cylinder", "jaw", [0, .62, 0], [.84, 1, 1.12], W, axis="z", mode="intersect", blend=.03)], mode="intersect", blend=.012)
     brow = smooth([(0, .628), (.09, .690), (.20, .735), (.345, .705)], 3)
     browr = [.050+.0*i for i in range(len(brow))]
     lip = smooth([(0, .298), (.068, .345), (.140, .330), (.196, .268), (.194, .190), (.145, .132), (.07, .105), (0, .098)], 2)
@@ -94,8 +109,8 @@ def mask_koruru():
         ball("nostril", [.050, .388, .272], [.050, .046, .07], WD, mode="sub", blend=.006, mirror="x"),
         spl("lips", [(x, y, dome(x, y)+.008+.016*(1-x/.23), .034 if y > .25 else .029) for x, y in lip], W, .008, mirror="x"),
         # eye: lid rim round a sunk almond, tilted up to the temple
-        grp("eye", [almond("bed", [0, 0, 0], .056, .112, .10, W, grow=.016, round=.12), almond("lid_cut", [0, 0, .055], .056, .112, .05, WM, mode="sub")],
-            at=[.183, .540, .142], rotate=[-6, 14, -62], mirror="x"),
+        grp("eye", [almond("bed", [0, 0, 0], .056, .112, .12, W, grow=.018, round=.10), almond("lid_cut", [0, 0, .055], .056, .112, .05, WM, mode="sub")],
+            at=[.183, .538, .154], rotate=[-6, 14, -62], mirror="x"),
         outline,
         grp("tongue", [ball("blade", [-.045, 0, 0], [.30, .40, .12], W, mirror="x")], at=[0, .184, .222], rotate=[-15, 0, 0]),
     ]
@@ -104,25 +119,25 @@ def mask_koruru():
     carve = []
     # forehead: nested U in the middle, a scroll on each side, a line following the brow
     carve += [cyl(f"crest{i}", [0, .905, .35], r, .5, WD, axis="z", mode="seam", blend=.011) for i, r in enumerate((.035, .068, .101, .134))]
-    b2 = smooth([(.020, .708), (.09, .756), (.19, .797), (.312, .772)], 2)
+    b2 = smooth([(.020, .708), (.09, .756), (.19, .797), (.300, .776)], 2)
     carve += [cut("brow_line", b2, .011)]
     carve += [cut("scroll_brow", spiral(.215, .838, .027, .006, 1.2, 250, -1))]
     # brow: two lines and slanting notches between them (rauponga)
-    lo, hi = offset(brow, -.027)[1:], offset(brow, .027)[1:]
+    lo, hi = offset(brow, -.027)[1:-1], offset(brow, .027)[1:-1]
     carve += [cut("brow_low", lo[::1], .010, .003), cut("brow_high", hi[::1], .010, .003)]
     def notch(n, a, b, r=.0085):
         return rod(n, (*a, z(*a)+.002), (*b, z(*b)+.002), r, WD, mode="sub", mirror="x")
     P = smooth(brow, 3); lo2, hi2 = offset(P, -.014), offset(P, .014)
-    idx = [round(3+i*(len(P)-6)/9) for i in range(10)]
+    idx = [round(3+i*(len(P)*.86-3)/9) for i in range(10)]
     carve += [notch(f"notch{i}", lo2[j], hi2[min(j+2, len(P)-1)]) for i, j in enumerate(idx)]
     # upper lip the same, plain lower lip with one line
-    Q = smooth(lip, 3); top = [i for i, p in enumerate(Q) if p[1] > .20 and i < len(Q)*.62]
+    Q = smooth(lip, 3); top = [i for i, p in enumerate(Q) if p[1] > .20 or p[0] > .125]
     a2, b3 = offset(Q, .012), offset(Q, -.012)
-    li = [top[1]+round(i*(len(top)-3)/9) for i in range(10)]
+    li = [top[1]+round(i*(len(top)-3)/14) for i in range(15)]
     carve += [notch(f"lipcut{i}", a2[min(j+2, len(Q)-1)], b3[j]) for i, j in enumerate(li)]
     # cheekbone, cheek and jaw: spirals
-    carve += [cut("cheek", spiral(.268, .305, .050, .007, 1.9, 120, -1)), cut("temple", spiral(.283, .422, .036, .006, 1.4, 170, -1)), cut("jaw", spiral(.200, .098, .030, .006, 1.2, 60, -1)),
-              cut("lip_line", [p for p in smooth(lip, 2) if p[1] < .20], .010, .003)]
+    carve += [cut("cheek", spiral(.268, .305, .050, .007, 1.9, 120, -1)), cut("temple", spiral(.283, .422, .036, .006, 1.4, 170, -1)), 
+              cut("lip_line", [p for p in offset(smooth(lip, 2), .040) if p[1] < .30 and p[0] > .11], .010, .002)]
     carve += [cut("wing_line", [(.030, .455), (.055, .474), (.088, .462), (.103, .43), (.094, .395)], .010, .003)]
     carve += [cut("cheek_fold", smooth([(.118, .455), (.165, .448), (.215, .463), (.265, .474), (.322, .484)], 1), .0105)]
     carve += [cut("cheek_fold2", smooth([(.122, .424), (.165, .412), (.200, .380)], 1), .0105)]
@@ -131,11 +146,11 @@ def mask_koruru():
     hollow = [ball("hollow", [0, .50, -.02], [.50, .76, .20], WM, mode="sub"), box("wall_side", [0, .5, .5], [2, 2, 1], W, mode="intersect")]
     C1, C2, C3 = "#2f7f93", "#7fc4cc", "#eef1ea"
     eye = grp("eye", [S("cylinder", "ring", [0, 0, 0], [.100, .040, .100], C1, axis="z", round=.25), cyl("cut", [0, 0, .02], .036, .012, C1, axis="z", mode="sub"),
-                      cyl("iris", [0, 0, 0], .029, .044, C2, axis="z", round=.2), ball("pupil", [0, 0, .018], [.032, .032, .026], C3)], at=[.186, .538, .180], rotate=[-6, 14, 0], mirror="x")
+                      cyl("iris", [0, 0, 0], .029, .044, C2, axis="z", round=.2), ball("pupil", [0, 0, .018], [.032, .032, .026], C3)], at=[.186, .536, .190], rotate=[-6, 14, 0], mirror="x")
     about = "Mass: a domed ellipsoid clipped by the shield outline. Cut: eye sockets, mouth, nostrils, hollow back. Added and blended: overhanging brow, bridge and nose wings, lip ring, tongue. Carving: grooves laid on the surface, spirals on cheek and jaw, notched bands (rauponga) on brow and lip, nested arcs on the crown as seams. Mirror x. Shell eyes set into carved almond lids."
     tags = {"schema": 1, "is": "mask", "depicts": "ancestor_face", "aka": ["koruru", "gable mask", "carved face", "tiki mask", "meeting house carving"], "mount": "wall",
             "layers": {"Wood": {"material": "lumber"}, "Shell": {"material": "shell"}}}
-    return about, tags, [L("Wood", [grp("mask", body+carve+hollow)], .6), L("Shell", [eye], .25)]
+    return about, tags, [L("Wood", scaled([grp("mask", body+carve+hollow)], .94), .6), L("Shell", scaled([eye], .94), .25)]
 
 
 # ---------------------------------------------------------------- white-faced mask
@@ -159,17 +174,17 @@ def mask_punu():
     ]
     z = front(face)
     white = grp("face", face+[
-        grp("slit", [almond("eye", [0, 0, 0], .0052, .033, .05, HD)], at=[.053, .2005, .125], rotate=[0, 0, 86], mode="sub", mirror="x"),
+        grp("slit", [almond("eye", [0, 0, 0], .0044, .034, .05, HD)], at=[.053, .2005, .125], rotate=[0, 0, 86], mode="sub", mirror="x"),
         ball("nostril", [.0125, .1315, .136], [.013, .012, .02], HD, mode="sub", mirror="x")])
     zm = z(0, .092)
     lips = [lens("upper", [0, .0975, zm-.006], .042, .0165, .024, LI), lens("lower", [0, .0815, zm-.006], .040, .0185, .027, LI),
-            ball("cupid", [0, .118, zm+.012], [.020, .016, .04], CH, mode="sub", blend=.004)]
+            ball("cupid", [0, .118, zm+.012], [.022, .017, .07], CH, mode="sub", blend=.004)]
     lips = [grp("lips", lips)]
     brow = [spl("brow", on(z, smooth([(.006, .236), (.024, .258), (.055, .268), (.086, .254), (.104, .228)], 1), .010, -.0055), HA, mirror="x")]
     def scale(n, x, y, s, c="#9a6a45"):
         return box(n, [x, y, z(x, y)], [s, s, .012], c, rotate=[0, 0, 45], cone=0, round=.35, **({"mirror": "x"} if x else {}))
     p = .0135
-    marks = [scale(f"scale{i}", x*p, .305+y*p, .0155) for i, (x, y) in enumerate([(0, 2), (0, 0), (0, -2), (1, 1), (1, -1), (2, 0)])]
+    marks = [scale(f"scale{i}", x*p, .299+y*p, .0155) for i, (x, y) in enumerate([(0, 2), (0, 0), (0, -2), (1, 1), (1, -1), (2, 0)])]
     marks += [scale(f"cheek{i}", .078+x*.0105, .150+y*.0105, .0125) for i, (x, y) in enumerate([(0, 1), (0, -1), (1, 0), (-1, 0)])]
     # hair frame behind the face
     frame = [ball("cap", [0, .250, .010], [.274, .236, .190], HA), ball("beard", [0, .160, .010], [.232, .320, .170], HA, blend=.05)]
@@ -180,8 +195,8 @@ def mask_punu():
     ear = grp("ear", [ball("shell", [0, 0, 0], [.050, .088, .040], HA), ball("bowl", [-.002, .004, .020], [.030, .058, .030], HD, mode="sub", blend=.003),
                       ball("tragus", [-.012, -.004, .008], [.016, .026, .018], HA, blend=.004), ball("lobe", [-.004, -.038, .006], [.026, .026, .026], HA, blend=.006)],
               at=[.143, .190, .040], rotate=[0, 0, -8], mirror="x")
-    crest = grp("crest", [ball("lobe", [.026, .372, .040], [.144, .214, .150], HA)] +
-                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(10)], mirror="x")
+    crest = grp("crest", [ball("lobe", [.017, .372, .036], [.162, .218, .138], HA)] +
+                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(12)], mirror="x")
     tress = grp("tress", [spl("lobe", [(.080, .322, .030, .038), (.118, .322, .030, .038), (.148, .292, .030, .026), (.166, .250, .030, .010)], HA)] +
                 [cyl(f"comb{i}", [.075, .240, .05], .048+.0125*i, .4, HD, axis="z", mode="seam", blend=.005) for i in range(6)], mirror="x")
     band = spl("band", [(0, .352, .098, .011), (.045, .345, .094, .011), (.085, .320, .080, .011), (.112, .280, .062, .011), (.1215, .235, .050, .011)], HA, mirror="x")
@@ -190,7 +205,7 @@ def mask_punu():
     about = "Mass: heart-shaped face of blended brow, cheek, jaw and chin masses in a dark hair frame. Cut: eye sockets, slit eyes, nostrils, philtrum, ear bowls, hollow back. Added: lids, long nose, two cushion lips, arched brows, raised scar lozenges on brow and cheeks, two-lobed crest and side tresses with combed grooves (seams of nested cylinders). Mirror x."
     tags = {"schema": 1, "is": "mask", "depicts": "woman_face", "aka": ["punu mask", "white mask", "okuyi mask", "face mask", "tribal mask"], "mount": "wall",
             "layers": {"Wood": {"material": "lumber", "finish": ["painted"]}}}
-    return about, tags, [L("Wood", whole, .7)]
+    return about, tags, [L("Wood", scaled(whole, .96), .7)]
 
 
 # ---------------------------------------------------------------- Asante stool
@@ -199,7 +214,7 @@ def stool_asante():
     """0.62 wide, 0.44 high: curved seat on a pierced post between two notched rings, on a flat base."""
     base_t, y0, y1 = .045, .035, .315
     seat = grp("seat", [cyl("under", [0, .722, 0], .455, .30, AL, axis="z", round=.02), cyl("scoop", [0, .782, 0], .470, 1, AL, axis="z", mode="sub", blend=.006, chamfer=True),
-                        box("ends", [0, .40, 0], [.62, .6, .32], AL, mode="intersect", blend=.006, round=.02), cyl("roll", [.300, .404, 0], .023, .33, AL, axis="z", round=.25, blend=.012, mirror="x")])
+                        box("ends", [0, .40, 0], [.584, .6, .32], AL, mode="intersect", blend=.006, round=.02), cyl("roll", [.292, .402, 0], .0235, .32, AL, axis="z", round=.12, blend=.010, mirror="x")])
     line = [box("end_line", [.262, .42, 0], [.018, .3, .236], AD, mode="seam", blend=.005, mirror="x")]
     motif = [grp("motif", [S("cylinder", "ring", [0, 0, 0], [.040, .2, .040], AD), S("cylinder", "eye", [0, 0, 0], [.016, .3, .016], AD)], at=[.205, .43, 0], repeat=lin(1, 1, 3, 0, 0, .066), mode="seam", blend=.006, mirror="x")]
     ring = grp("rings", [cyl("disc", [0, .175, .098], .185, .050, A, axis="z", round=.12),
