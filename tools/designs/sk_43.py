@@ -143,8 +143,8 @@ def launcher_pod():
         *[octo(.09)(n, W, H, a, b, HULL, grow=.018, blend=.004) for n, a, b in (("nose_band", .47, .62), ("tail_band", -.62, -.47))],
         *[zc(f"tube{i}", .46, .8, .072, DARK, dx, dy, mode="sub", blend=.006) for i, (dx, dy) in enumerate(cells)],
         *[zc(f"vent{i}", -.8, -.55, .055, DARK, dx, dy, mode="sub", blend=.006) for i, (dx, dy) in enumerate(cells)],
-        slab("side_panel", W/2-.015, W/2+.05, -.14, .14, -.39, .39, (.055,)*4, HULL, mode="sub", blend=.005),
-        grp("joint", [box("over", [.17, .23, -.20], [.20, .19, .002], FRAME)], mode="seam", blend=.018),
+        grp("outline", [slab("side_panel", W/2-.05, W/2+.05, -.14, .14, -.39, .39, (.055,)*4, DARK),
+                        box("over", [.17, .23, -.20], [.20, .19, .002], DARK)], mode="seam", blend=.02),
         lines("top", [box("hatch", [0, H/2, 0], [.14, .08, .42], FRAME)]),
     ], at=[x0, y, 0])
     collars = grp("collars", [grp(f"c{i}", [zc("o", .60, .645, .083, FRAME, dx, dy, round=.2), zc("i", .5, .7, .066, DARK, dx, dy, mode="sub")]) for i, (dx, dy) in enumerate(cells)], at=[x0, y, 0])
