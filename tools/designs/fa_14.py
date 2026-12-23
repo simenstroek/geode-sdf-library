@@ -140,33 +140,31 @@ def trunk_leather():
                box("front_pad", [0, .225, D/2-.02], [.42, .27, .065], pad, round=.45, mirror="z"),
                box("side_pad_f", [.415, .225, D/2-.02], [.085, .27, .065], pad, round=.45, mirror="xz"),
                box("top_pad", [0, H-.02, 0], [.42, .06, .36], pad, round=.45),
-               box("end_pad", [W/2-.02, .225, 0], [.065, .27, .34], pad, round=.45, mirror="x"),
-               box("lid_piping", [0, yg+.028, 0], [W+.014, .022, D+.014], LEATHER_D, round=.9),
-               box("base_piping", [0, yg-.028, 0], [W+.014, .022, D+.014], LEATHER_D, round=.9),
+               box("end_pad", [W/2-.019, .225, 0], [.065, .27, .36], pad, round=.6, blend=.035, mirror="x"),
                grp("stitch_h", [box("s", [0, 0, 0], [.022, .007, .012], thread, round=.5, mirror="z")], at=[0, yg+.056, D/2], repeat=lin(nx=24, sx=.038)),
                grp("stitch_low", [box("s", [0, 0, 0], [.022, .007, .012], thread, round=.5, mirror="z")], at=[0, .072, D/2], repeat=lin(nx=24, sx=.038)),
                grp("stitch_top", [box("s", [0, 0, 0], [.022, .012, .007], thread, round=.5, mirror="z")], at=[0, H, .205], repeat=lin(nx=24, sx=.038))]
     bx = .28
-    def belt(m, x):
-        return grp(m, [box("o", [0, yc, 0], [.07, H-y0+.028, D+.028], LEATHER_D, round=.34),
-                       box("i", [0, yc, 0], [.3, H-y0-.07, D-.07], LEATHER_D, round=.3, mode="sub")], at=[x, 0, 0])
+    def belt(m, x):     # the shell itself grown 1 cm and sliced, so the strap lies flat and turns the rounded edges
+        return grp(m, [body("o", W, .01, LEATHER_D), box("slice", [x, yc, 0], [.07, 2, 2], LEATHER_D, mode="intersect")])
     leather += [belt("Belt_r", bx), belt("Belt_l", -bx),
-                grp("Tails", [box("tail", [bx, .235, D/2+.02], [.058, .12, .016], LEATHER_D, round=.3),
-                              box("keeper", [bx, .215, D/2+.022], [.085, .03, .028], "#3d2216", round=.3),
-                              grp("holes", [ball("h", [bx, 0, D/2+.03], .014, HOLE)], at=[0, .205, 0], repeat=lin(ny=2, sy=.05), mode="sub")], mirror="x"),
+                grp("Tails", [box("tail", [bx, .235, D/2+.013], [.058, .12, .016], LEATHER_D, round=.3),
+                              box("keeper", [bx, .215, D/2+.016], [.085, .03, .028], "#3d2216", round=.3),
+                              grp("holes", [ball("h", [bx, 0, D/2+.022], .014, HOLE)], at=[0, .205, 0], repeat=lin(ny=2, sy=.05), mode="sub")], mirror="x"),
                 grp("Handles", [box("tab", [W/2+.012, .34, .11], [.03, .08, .055], LEATHER_D, round=.4, mirror="z"),
                                 box("grip", [W/2+.048, .31, 0], [.034, .034, .2], LEATHER_D, round=.8),
                                 box("turn", [W/2+.03, .325, .095], [.062, .034, .038], LEATHER_D, round=.6, mirror="z")], mirror="x")]
-    s = .11
-    def cap(m, y, up):
-        return grp(m, [box("cap", [0, yc, 0], [W+.022, H-y0+.022, D+.022], IRON_D, round=.34),
-                       box("keep", [W/2, y, D/2], [2*s, 2*s, 2*s], IRON_D, mode="intersect", round=.5),
-                       ball("r1", [W/2-.072, y+up*.082, D/2+.008], .022, BRASS), ball("r2", [W/2+.008, y+up*.082, D/2-.072], .022, BRASS)])
+    def cap(m, y, up):  # a thin skin of the shell (6 mm proud) trimmed by a ball at the corner
+        a = .083
+        return grp(m, [body("skin", W, .006, IRON_D), ball("trim", [W/2, y, D/2], .27, IRON_D, mode="intersect"),
+                       ball("r_front", [W/2-a, y+up*a, D/2+.006], .02, BRASS), ball("r_end", [W/2+.006, y+up*a, D/2-a], .02, BRASS),
+                       ball("r_flat", [W/2-a, y-up*.006, D/2-a], .02, BRASS)])
     metal = [grp("Caps", [cap("low", y0, 1), cap("high", H, -1)], mirror="xz"),
-             grp("Buckles", [grp("frame", [box("o", [bx, .325, D/2+.028], [.105, .085, .02], BRASS, round=.3),
-                                           box("i", [bx, .325, D/2+.028], [.068, .05, .1], BRASS, round=.2, mode="sub")]),
-                             box("tongue", [bx, .33, D/2+.036], [.012, .075, .014], BRASS, round=.6),
-                             ball("rivet", [bx, .47, D/2+.016], .026, BRASS), ball("rivet2", [bx, .14, D/2+.016], .026, BRASS)], mirror="x"),
+             grp("Lip", [body("band", W, .008, BRASS), box("slice", [0, yg, 0], [2, .032, 2], BRASS, mode="intersect"), slot("gap", yg, .012, .034, W, D)]),
+             grp("Buckles", [grp("frame", [box("o", [bx, .325, D/2+.018], [.105, .085, .02], BRASS, round=.3),
+                                           box("i", [bx, .325, D/2+.018], [.068, .05, .1], BRASS, round=.2, mode="sub")]),
+                             box("tongue", [bx, .33, D/2+.026], [.012, .075, .014], BRASS, round=.6),
+                             ball("rivet", [bx, .47, D/2+.01], .026, BRASS), ball("rivet2", [bx, .14, D/2+.01], .026, BRASS)], mirror="x"),
              *lock(D/2+.002, yg, IRON_D, BRASS, w=.12, h=.1, hasp_top=.06),
              grp("Feet", [cyl("foot", [.42, .022, D/2-.09], .032, .044, IRON_D, round=.5)], mirror="xz")]
     return "Leather trunk: rounded red-brown shell with padded stitched panels, piped lid seam, two buckled belts, metal corner caps, leather handles.", [L("Leather", leather, .65), L("Metal", metal, .45, .7)]
@@ -249,25 +247,27 @@ def casket_carved():
     W, D = .7, .42; wd, hi, gr = "#6a4130", "#8d5d43", "#45291e"
     yb, yt = .11, .33            # body
     def cscroll(m, x, y, r, a):
-        """C-scroll: a ring with a gap turned to angle a, a bud at its heart."""
+        """C-scroll: a fine ring with a gap turned to angle a, a smaller curl and a bud inside."""
         ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-        return grp(m, [cyl("o", [x, y, 0], r, .026, hi, axis="z", round=.3), cyl("i", [x, y, 0], r-.012, .1, hi, axis="z", mode="sub"),
-                       box("gap", [x+ca*r, y+sa*r, 0], [r*.95, r*.95, .1], hi, mode="sub", rotate=[0, 0, a+45]),
-                       ball("bud", [x, y, .002], [r*.7, r*.7, .024], hi)])
+        def c(n, rr, w, turn):
+            g = math.radians(a+turn)
+            return grp(n, [cyl("o", [0, 0, 0], rr, .012, hi, axis="z"), cyl("i", [0, 0, 0], rr-w, .1, hi, axis="z", mode="sub"),
+                           box("gap", [math.cos(g)*rr, math.sin(g)*rr, 0], [rr*.95, rr*.95, .1], hi, mode="sub", rotate=[0, 0, a+turn+45])], at=[x, y, 0])
+        return grp(m, [c("outer", r, .0075, 0), c("curl", r*.56, .0065, 180), ball("bud", [x, y, 0], [r*.34, r*.34, .012], hi)])
     def ornament(m, at, **k):
-        """The one ornament: four C-scrolls round a diamond boss, a leaf above and below."""
-        return grp(m, [grp("scrolls", [cscroll("s", .046, .033, .033, 215)], mirror="x"),
-                       grp("scrolls_low", [cscroll("s", .046, -.033, .033, 145)], mirror="x"),
-                       box("boss", [0, 0, 0], [.034, .034, .03], hi, rotate=[0, 0, 45], round=.15),
-                       almond("leaf_up", [0, .052, 0], .013, .027, .024, hi), almond("leaf_dn", [0, -.052, 0], .013, .027, .024, hi),
-                       box("tip", [.093, 0, 0], [.024, .024, .022], hi, rotate=[0, 0, 45], mirror="x")], at=at, **k)
+        """The one ornament: four C-scrolls round a diamond boss, a leaf above and below, a long leaf to each side."""
+        return grp(m, [grp("scrolls", [cscroll("s", .054, .04, .037, 215)], mirror="x"),
+                       grp("scrolls_low", [cscroll("s", .054, -.04, .037, 145)], mirror="x"),
+                       box("boss", [0, 0, 0], [.026, .026, .012], hi, rotate=[0, 0, 45]),
+                       almond("leaf_up", [0, .048, 0], .012, .03, .012, hi), almond("leaf_dn", [0, -.048, 0], .012, .03, .012, hi),
+                       grp("leaf_side", [almond("l", [0, 0, 0], .009, .026, .012, hi, rotate=[0, 0, 90])], at=[.104, 0, 0], mirror="x")], at=at, **k)
     cy = (yb+yt)/2
     body = [box("block", [0, cy, 0], [W, yt-yb, D], wd),
-            box("front_field", [.17, cy, D/2], [.27, .16, .03], gr, mode="sub", mirror="xz"),
-            box("end_field", [W/2, cy, 0], [.03, .16, .32], gr, mode="sub", mirror="x"),
+            box("front_field", [.17, cy, D/2], [.27, .16, .04], gr, mode="sub", mirror="xz"),
+            box("end_field", [W/2, cy, 0], [.04, .16, .32], gr, mode="sub", mirror="x"),
             box("lid_gap", [0, yt-.006, D/2], [W+.1, .008, .016], HOLE, mode="sub", mirror="z")]
-    orn = [grp("Front_back", [ornament("o", [.17, cy, D/2-.009])], mirror="xz"),
-           grp("Ends", [grp("turn", [ornament("o", [0, 0, 0])], at=[W/2-.009, cy, 0], rotate=[0, 90, 0])], mirror="x"),
+    orn = [grp("Front_back", [ornament("o", [.17, cy, D/2-.016])], mirror="xz"),
+           grp("Ends", [grp("turn", [ornament("o", [0, 0, 0])], at=[W/2-.016, cy, 0], rotate=[0, 90, 0])], mirror="x"),
            box("stile", [0, cy, D/2-.002], [.05, .18, .016], wd, round=.2, mirror="z")]
     foot = [box("base", [0, .082, 0], [W+.07, .03, D+.07], wd, round=.25), box("base_step", [0, .103, 0], [W+.035, .022, D+.035], hi, round=.4),
             grp("bracket_feet", [box("foot", [W/2-.035, .04, D/2-.035], [.14, .072, .14], wd, round=.12),
@@ -284,21 +284,34 @@ def casket_carved():
     lid = grp("Lid", [box("hip", [0, ct+lh/2, 0], [w2, lh, d2], wd),
                       box("slope_f", [0, ct+lh/2+ny, d2/2-inset/2+nh], [w2+.4, .3, .6], wd, mode="sub", rotate=[ang, 0, 0], mirror="z"),
                       box("slope_e", [w2/2-inset/2+nh, ct+lh/2+ny, 0], [.6, .3, d2+.4], wd, mode="sub", rotate=[0, 0, -ang], mirror="x")])
-    def teeth(m, n, step):
-        return grp(m, [almond("tooth", [step*.27, 0, 0], .012, .04, .018, hi, rotate=[0, 0, 24]),
-                       almond("tooth2", [-step*.27, 0, 0], .012, .04, .018, hi, rotate=[0, 0, -24])], repeat=lin(nx=n, sx=step))
-    fz = d2/2-inset/2; ex = w2/2-inset/2
-    carve = [grp("Lid_front", [grp("tilt", [teeth("row", 8, .065)], at=[0, ct+lh/2, fz], rotate=[-(90-ang), 0, 0])], mirror="z"),
-             grp("Lid_ends", [grp("turn", [grp("tilt", [teeth("row", 4, .066)], rotate=[-(90-ang), 0, 0])], at=[ex, ct+lh/2, 0], rotate=[0, 90, 0])], mirror="x")]
+    fz = d2/2-inset/2; ex = w2/2-inset/2; ph = .098
+    def on_slopes(m, front, end, **k):
+        """`front` / `end` shapes drawn flat (x along the edge, y up the slope, z out) laid on all four lid slopes."""
+        tilt = [-(90-ang), 0, 0]
+        return [grp(m+"_front", [grp("tilt", front, at=[0, ct+lh/2, fz], rotate=tilt)], mirror="z", **k),
+                grp(m+"_ends", [grp("turn", [grp("tilt", end, rotate=tilt)], at=[ex, ct+lh/2, 0], rotate=[0, 90, 0])], mirror="x", **k)]
+    pw_f, pw_e = .54, .28
+    lid["children"] += on_slopes("Sunk", [box("panel", [0, 0, 0], [pw_f, ph, .018], gr)], [box("panel", [0, 0, 0], [pw_e, ph, .018], gr)], mode="sub")
+    def border(pw): return grp("border", [box("o", [0, 0, -.002], [pw+.014, ph+.012, .014], hi), box("i", [0, 0, 0], [pw-.014, ph-.016, .1], hi, mode="sub")])
+    def leaves(n, step):
+        return grp("leaves", [almond("leaf", [0, 0, -.004], .017, .035, .012, hi), box("vein", [0, 0, .003], [.005, .046, .01], gr, mode="sub")], at=[0, 0, -.001], repeat=lin(nx=n, sx=step))
+    carve = on_slopes("Relief", [border(pw_f), leaves(12, .043)], [border(pw_e), leaves(6, .042)])
     tw, td = w2-2*inset, d2-2*inset; ty = ct+lh
-    top = [grp("Top_panel", [box("slab", [0, ty+.008, 0], [tw-.03, .024, td-.03], hi, round=.25),
-                             box("field", [0, ty+.022, 0], [tw-.09, .012, td-.09], gr, mode="sub"),
-                             grp("lattice", [box("bar", [0, ty+.014, 0], [.013, .012, td-.085], hi, rotate=[0, 45, 0]),
-                                             box("bar2", [0, ty+.014, 0], [.013, .012, td-.085], hi, rotate=[0, -45, 0])], repeat=lin(nx=5, sx=(tw-.25)/4))])]
+    fl = ty+.012                                   # floor of the sunk top panel
+    def flat(n, kids, at): return grp(n, kids, at=at, rotate=[-90, 0, 0])
+    petal = lambda i: grp(f"petal{i}", [almond("leaf", [0, .054, 0], .019, .037, .012, hi), box("vein", [0, .056, .006], [.005, .046, .008], gr, mode="sub")], rotate=[0, 0, 45*i])
+    fx, fz_ = (tw-.07)/2, (td-.07)/2
+    top = [grp("Top_panel", [box("slab", [0, ty+.009, 0], [tw-.012, .026, td-.012], hi, round=.2),
+                             box("field", [0, fl+.02, 0], [tw-.07, .04, td-.07], gr, mode="sub")]),
+           flat("Rosette", [*[petal(i) for i in range(8)], cyl("hub", [0, 0, 0], .021, .014, hi, axis="z", round=.3), ball("eye", [0, 0, .007], [.018, .018, .01], hi)], [0, fl+.004, 0]),
+           grp("Fans", [grp("fan", [cyl("disc", [fx, fl+.003, fz_], .06, .01, hi),
+                                    cyl("groove_o", [fx, fl+.008, fz_], .046, .008, gr, mode="sub"), cyl("inner", [fx, fl+.003, fz_], .04, .01, hi),
+                                    *[box(f"ray{j}", [fx-math.cos(math.radians(a))*.042, fl+.008, fz_-math.sin(math.radians(a))*.042], [.05, .008, .005], gr, mode="sub", rotate=[0, -a, 0]) for j, a in enumerate((22.5, 45, 67.5))],
+                                    box("quarter", [fx-.1, fl, fz_-.1], [.2, .1, .2], hi, mode="intersect")])], mirror="xz")]
     lockm = [grp("Escutcheon", [cyl("plate", [0, cy, D/2+.012], .038, .016, IRON_D, axis="z", round=.3), box("point", [0, cy-.032, D/2+.01], [.038, .038, .012], IRON_D, rotate=[0, 0, 45]),
                                 cyl("eye", [0, cy+.008, D/2+.02], .009, .03, HOLE, axis="z", mode="sub"), box("ward", [0, cy-.008, D/2+.02], [.007, .026, .03], HOLE, mode="sub")]),
              grp("Catch", [box("catch", [0, yt+.012, D/2+.022], [.05, .05, .018], IRON, round=.25), ball("pin", [0, yt+.02, D/2+.032], .018, IRON_L)])]
-    return "Carved casket: bracket feet and moulded foot, recessed fields with one raised four-scroll ornament, cornice, hipped lid with carved leaf rows and a lattice top.", [
+    return "Carved casket: bracket feet and moulded foot, recessed fields with one raised four-scroll ornament, cornice, hipped lid with leaf rows in moulded panels and a rosette top.", [
         L("Wood", [*body, *orn, *foot, *cornice, lid, *carve, *top], .6), L("Metal", lockm, .5, .7)]
 
 
@@ -350,4 +363,4 @@ if __name__ == "__main__":
         if len(sys.argv) > 1 and i not in sys.argv[1:]: continue
         about, layers = globals()[i]()
         d = ROOT/"fantasy/props"/cat/i/"candidates"; d.mkdir(exist_ok=True)
-        json.dump({"about": about, "layers": layers}, open(d/"c01.json", "w"))
+        json.dump({"about": about, "layers": layers}, open(d/(("c02" if i in ("trunk_leather", "casket_carved") else "c01")+".json"), "w"))
