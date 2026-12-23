@@ -43,10 +43,13 @@ def follow(name, pts, margin=.1, open=(), corner=.06, cut=(), tabs=(), inside=(0
     cen, size = [(min(xs)+max(xs))/2, (min(ys)+max(ys))/2, 0], [max(xs)-min(xs)+.4, max(ys)-min(ys)+.4, t]
     kids = [{"name": "face", "brush": "cube", "at": cen, "size": size, "color": c}]
     R = 2*max(size[:2])
-    for i, a in enumerate(q):
-        b = q[(i+1) % len(q)]; l = math.hypot(b[0]-a[0], b[1]-a[1]); nx, ny = (b[1]-a[1])/l, (a[0]-b[0])/l
+    N = len(q); sharp = {x % N for i in cut for x in (i, i+1)}       # corner x lies between edges x-1 and x
+    # each cut shapes the corner with the edge before it; the last one also closes on the first, so those two corners must be alike
+    first = next((x for x in range(N) if (x in sharp) == ((x-1) % N in sharp)), 0)
+    for i in ((first+x) % N for x in range(N)):
+        a, b = q[i], q[(i+1) % N]; l = math.hypot(b[0]-a[0], b[1]-a[1]); nx, ny = (b[1]-a[1])/l, (a[0]-b[0])/l
         kids.append({"name": f"edge{i}", "brush": "cube", "at": [(a[0]+b[0])/2+nx*R, (a[1]+b[1])/2+ny*R, 0], "size": [2*R, 2*R, t+.4], "color": c,
-                     "mode": "sub", "blend": corner, **({"chamfer": True} if i in cut else {}), "rotate": [0, 0, math.degrees(math.atan2(ny, nx))]})
+                     "mode": "sub", "blend": corner, **({"chamfer": True} if i in sharp else {}), "rotate": [0, 0, math.degrees(math.atan2(ny, nx))]})
     for j, (i, s, L, D) in enumerate(tabs):
         a, b = q[i], q[(i+1) % len(q)]; l = math.hypot(b[0]-a[0], b[1]-a[1]); nx, ny = (b[1]-a[1])/l, (a[0]-b[0])/l
         kids.append({"name": f"tab{j}", "brush": "cube", "at": [a[0]+(b[0]-a[0])*s, a[1]+(b[1]-a[1])*s, 0], "size": [2*D, L, t+.4], "color": c,
@@ -60,4 +63,7 @@ if __name__ == "__main__":
     for pts in ([(1, 0, 0), (1, 0, 2), (1, 1, 2), (1, 1, 0)], [(1, 1, 0), (1, 1, 2), (1, 0, 2), (1, 0, 0)]):    # either winding
         g = follow("t", pts, open=[1], tabs=[(0, .25, .2, .03)])
         assert g["rotate"][1] == 90 and len(g["children"]) == 6
+    g = follow("t", [(0, 0, 1), (2, 0, 1), (2, 1, 1), (0, 1, 1)], cut=[2])
+    e = [k for k in g["children"] if k["name"].startswith("edge")]
+    assert [k["name"] for k in e if k.get("chamfer")] == ["edge2", "edge3"] and e[-1]["name"] == "edge0", e
     print("ok")

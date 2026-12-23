@@ -210,55 +210,207 @@
          "children": [
           {
            "name": "field",
-           "brush": "cube",
            "at": [
-            -0.16,
-            -0.16,
-            0.14
+            0,
+            0,
+            0
            ],
-           "size": [
-            0.23,
-            0.23,
-            0.1
-           ],
-           "color": "#3a3e44",
-           "round": 0.3,
-           "blend": 0
+           "blend": 0,
+           "children": [
+            {
+             "name": "sq",
+             "brush": "cube",
+             "at": [
+              -0.16,
+              -0.16,
+              0.14
+             ],
+             "size": [
+              0.21,
+              0.21,
+              0.1
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "clip",
+             "brush": "cube",
+             "at": [
+              -0.16,
+              -0.16,
+              0.14
+             ],
+             "size": [
+              0.198,
+              0.198,
+              0.2
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0.015,
+             "mode": "intersect",
+             "rotate": [
+              0,
+              0,
+              45
+             ]
+            }
+           ]
           },
           {
-           "name": "notch",
+           "name": "field_t",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "sq_t",
+             "brush": "cube",
+             "at": [
+              0.14,
+              -0.16,
+              -0.16
+             ],
+             "size": [
+              0.1,
+              0.21,
+              0.21
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "clip_t",
+             "brush": "cube",
+             "at": [
+              0.14,
+              -0.16,
+              -0.16
+             ],
+             "size": [
+              0.2,
+              0.198,
+              0.198
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0.015,
+             "mode": "intersect",
+             "rotate": [
+              45,
+              0,
+              0
+             ]
+            }
+           ]
+          },
+          {
+           "name": "field_t_t",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "sq_t_t",
+             "brush": "cube",
+             "at": [
+              -0.16,
+              0.14,
+              -0.16
+             ],
+             "size": [
+              0.21,
+              0.1,
+              0.21
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "clip_t_t",
+             "brush": "cube",
+             "at": [
+              -0.16,
+              0.14,
+              -0.16
+             ],
+             "size": [
+              0.198,
+              0.2,
+              0.198
+             ],
+             "color": "#3a3e44",
+             "round": 0,
+             "blend": 0.015,
+             "mode": "intersect",
+             "rotate": [
+              0,
+              45,
+              0
+             ]
+            }
+           ]
+          },
+          {
+           "name": "band",
            "brush": "cube",
            "at": [
-            -0.045,
+            0.42,
             -0.16,
-            0.14
+            0.42
            ],
            "size": [
-            0.07,
-            0.09,
-            0.2
+            1.16,
+            0.08400000000000002,
+            1.16
            ],
            "color": "#3a3e44",
            "round": 0,
-           "blend": 0.025,
-           "mode": "sub"
+           "blend": 0.022
           },
           {
-           "name": "tab",
+           "name": "band_t",
            "brush": "cube",
            "at": [
-            -0.16,
-            -0.275,
-            0.14
+            0.42,
+            0.42,
+            -0.16
            ],
            "size": [
-            0.09,
-            0.06,
-            0.1
+            1.16,
+            1.16,
+            0.08400000000000002
            ],
            "color": "#3a3e44",
            "round": 0,
-           "blend": 0.025
+           "blend": 0.022
+          },
+          {
+           "name": "band_t_t",
+           "brush": "cube",
+           "at": [
+            -0.16,
+            0.42,
+            0.42
+           ],
+           "size": [
+            0.08400000000000002,
+            1.16,
+            1.16
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0.022
           }
          ]
         },
@@ -301,70 +453,6 @@
          "mode": "sub"
         },
         {
-         "name": "panel_t",
-         "at": [
-          0,
-          0,
-          0
-         ],
-         "blend": 0.008,
-         "mode": "seam",
-         "children": [
-          {
-           "name": "field_t",
-           "brush": "cube",
-           "at": [
-            0.14,
-            -0.16,
-            -0.16
-           ],
-           "size": [
-            0.1,
-            0.23,
-            0.23
-           ],
-           "color": "#3a3e44",
-           "round": 0.3,
-           "blend": 0
-          },
-          {
-           "name": "notch_t",
-           "brush": "cube",
-           "at": [
-            0.14,
-            -0.045,
-            -0.16
-           ],
-           "size": [
-            0.2,
-            0.07,
-            0.09
-           ],
-           "color": "#3a3e44",
-           "round": 0,
-           "blend": 0.025,
-           "mode": "sub"
-          },
-          {
-           "name": "tab_t",
-           "brush": "cube",
-           "at": [
-            0.14,
-            -0.16,
-            -0.275
-           ],
-           "size": [
-            0.1,
-            0.09,
-            0.06
-           ],
-           "color": "#3a3e44",
-           "round": 0,
-           "blend": 0.025
-          }
-         ]
-        },
-        {
          "name": "boss_t_t",
          "brush": "cylinder",
          "at": [
@@ -401,70 +489,6 @@
          "points": 6,
          "axis": "y",
          "mode": "sub"
-        },
-        {
-         "name": "panel_t_t",
-         "at": [
-          0,
-          0,
-          0
-         ],
-         "blend": 0.008,
-         "mode": "seam",
-         "children": [
-          {
-           "name": "field_t_t",
-           "brush": "cube",
-           "at": [
-            -0.16,
-            0.14,
-            -0.16
-           ],
-           "size": [
-            0.23,
-            0.1,
-            0.23
-           ],
-           "color": "#3a3e44",
-           "round": 0.3,
-           "blend": 0
-          },
-          {
-           "name": "notch_t_t",
-           "brush": "cube",
-           "at": [
-            -0.16,
-            0.14,
-            -0.045
-           ],
-           "size": [
-            0.09,
-            0.2,
-            0.07
-           ],
-           "color": "#3a3e44",
-           "round": 0,
-           "blend": 0.025,
-           "mode": "sub"
-          },
-          {
-           "name": "tab_t_t",
-           "brush": "cube",
-           "at": [
-            -0.275,
-            0.14,
-            -0.16
-           ],
-           "size": [
-            0.06,
-            0.1,
-            0.09
-           ],
-           "color": "#3a3e44",
-           "round": 0,
-           "blend": 0.025
-          }
-         ]
         },
         {
          "name": "tiedown",
