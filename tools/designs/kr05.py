@@ -281,8 +281,8 @@ def abacus():
              box("top", [0, .21, 0], [.39, .02, .04], W, round=.12), box("bottom", [0, .01, 0], [.39, .02, .04], W, round=.12),
              box("beam", [0, .146, 0], [.39, .016, .036], W, round=.12),
              box("corner", [.195, .012, .0215], [.012, .012, .004], "#c09a45", mirror="x"), box("corner2", [.195, .208, .0215], [.012, .012, .004], "#c09a45", mirror="x")]
-    rods = [cyl("rod", [0, .11, 0], .0042, .2, WD, repeat=lin(10, 1, 1, .036, 0, 0))]
-    def bead(n, y, c): return cyl(n, [0, y, 0], .0158, .0176, c, round=.85, repeat=lin(10, 1, 1, .036, 0, 0))
+    rods = [box("rod", [0, .11, 0], [.0085, .2, .0085], WD, round=.6, repeat=lin(10, 1, 1, .036, 0, 0))]
+    def bead(n, y, c): return box(n, [0, y, 0], [.0315, .0176, .03], c, round=.85, repeat=lin(10, 1, 1, .036, 0, 0))
     beads = [bead(f"low{i}", .029+i*.0183, BD if i % 2 else BD2) for i in range(5)] + [bead("high0", .163, BD), bead("high1", .1815, BD2)]
     return spec("Abacus standing on its long edge: a dovetailed frame with a reckoning beam, ten rods, rounded beads (five below, two above) repeated along the rods, small brass corner plates.",
                 "abacus", ["counting frame", "jupan", "calculator", "beads"], "surface",

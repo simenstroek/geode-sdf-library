@@ -172,7 +172,7 @@ def cuff_turquoise():
         beads.append(ball(f"bead_low{i}", [rnd(A*math.sin(a)), y-.028, rnd(B*math.cos(a))], .024, SIL, mirror="x"))
     return ("Mass: an open oval silver band, taller at the front (clipped by an ellipsoid). Cut: the back gap, a dark recessed channel. "
             "Added: raised bezels with domed veined turquoise, bead pairs between them. Symmetry: about x.",
-            T("bracelet", ["turquoise cuff", "cuff bracelet", "jewellery", "silver bracelet", "bangle"], {"Silver": M("silver"), "Turquoise": M("gemstone")}, mount="surface", scale=5),
+            T("bracelet", ["turquoise cuff", "cuff bracelet", "jewellery", "silver bracelet", "bangle"], {"Silver": M("silver"), "Turquoise": M("turquoise")}, mount="surface", scale=5),
             [L("Silver", [band]+bez+beads, .35, .8), L("Turquoise", stones, .2)])
 
 # ------------------------------------------------------------ 5 concho
@@ -258,7 +258,7 @@ def bundle_sage():
         cord.append(grp(f"turn{i}", [S("cylinder", "o", [0, 0, 0], [2*r, .020, 2*r], THONG, round=.5), cyl("i", [0, 0, 0], r-.018, .2, THONG, mode="sub")] , at=[0, y, 0], rotate=[0, 0, tilt]))
     return ("Mass: a tapering sheaf of stems (core plus three rings of stems, waisted where tied, uneven cut ends). Added: dried leafy tips, seven turns of cord crossing each other. "
             "Symmetry: none.",
-            T("sage_bundle", ["sage", "smudge stick", "herbs", "herb bundle", "dried herbs"], {"Herb": M("herb"), "Cord": M("sinew")}, mount="surface", scale=2),
+            T("sage_bundle", ["sage", "smudge stick", "herbs", "herb bundle", "dried herbs"], {"Herb": M("sage"), "Cord": M("sinew")}, mount="surface", scale=2),
             [L("Herb", herb+tips, .95), L("Cord", cord, .85)])
 
 # ------------------------------------------------------------ 8 sweetgrass braid
@@ -284,7 +284,7 @@ def braid_sweetgrass():
     tie = [wrap("tie", .105, .140, .033, .012, THONG), wrap("tie_top", .508, .524, .042, .012, GL)]
     return ("Mass: a three-strand braid as alternating slanted lobes that widen upward, grooved along their grass. Added: fanned cut ends below and above, wound ties. "
             "Symmetry: none (a braid alternates).",
-            T("sweetgrass", ["braid", "sweetgrass braid", "grass braid", "herbs", "smudge"], {"Grass": M("grass"), "Cord": M("sinew")}),
+            T("sweetgrass", ["braid", "sweetgrass braid", "grass braid", "herbs", "smudge"], {"Grass": M("sweetgrass"), "Cord": M("sinew")}),
             [L("Grass", lobes+ends, .9), L("Cord", tie, .85)])
 
 # ------------------------------------------------------------ 9 lashed pole frame
@@ -408,8 +408,10 @@ def stakes_tent():
     for i, (x, z, y0, tilt, lean) in enumerate(((-.050, 0, .014, 6, 0), (-.018, .022, .0, 2, 2), (.020, -.012, .036, -2, -1), (.052, .012, .002, -6, 1))):
         wood.append(stake(i, x, z, y0, tilt, lean, cols[i]))
     cord = []
-    for i, y in enumerate((.185, .207, .229, .292, .312)):
-        cord.append(grp(f"turn{i}", [box("o", [0, 0, 0], [.196 if y < .25 else .226, .021, .116], THONG, round=.75)], at=[0, y, .004], rotate=[0, 0, 4 if i % 2 else -3]))
+    for i, y in enumerate((.188, .208, .228, .288, .308)):
+        x, z = (.082 if y < .25 else .098), .056
+        pts = [(-x, 0), (-x*.8, z), (0, z+.004), (x*.8, z), (x, 0), (x*.8, -z), (0, -z-.004), (-x*.8, -z), (-x, 0), (-x*.8, z)]
+        cord.append(spl(f"turn{i}", [[px, y+px*.07, pz, .0102] for px, pz in pts], ("#c2a070", "#d2b482")[i % 2]))
     cord.append(ball("knot", [.02, .212, .054], .036, THONG))
     cord.append(spl("end_a", [[.02, .212, .058, .008], [.055, .17, .06, .008], [.06, .13, .052, .008]], THONG))
     return ("Mass: four eight-sided stakes side by side, each with a cone point, a waisted neck and a struck head. Cut: a flat chopped face. Added: two lashings of cord "
@@ -660,8 +662,12 @@ def metate_mano():
                                          ((.175, top-.05, -.29), (.14, .3, .09), (0, -40, 4)), ((-.17, top-.05, -.29), (.14, .3, .09), (0, 45, -7)), ((0, .265, .29), (.5, .09, .09), (38, 0, 3)),
                                          ((0, .13, -.285), (.5, .09, .09), (40, 0, -4)), ((0, .13, .285), (.5, .09, .09), (-36, 0, 2)))):
         stone.append(box(f"facet{i}", list(at), list(size), ST, mode="sub", rotate=list(rot)))
-    for i, (x, y, z, d) in enumerate(((.182, .17, .17, .05), (-.182, .13, -.14, .06), (.10, .115, .262, .045), (-.08, .19, .262, .04), (.182, .19, -.13, .035), (-.182, .20, .12, .04), (.17, .213, .06, .026), (-.165, .213, -.2, .03))):
-        stone.append(ball(f"chip{i}", [x, y, z], [d, d*.75, d], SD, mode="sub"))
+    # broad shallow hammer scars on the flanks and ends, and two unequal knocked-off corners
+    for i, (at, size) in enumerate((((.245, .165, .12), (.16, .11, .20)), ((.248, .19, -.11), (.17, .09, .17)), ((-.247, .17, .02), (.16, .12, .22)), ((-.245, .2, -.18), (.15, .09, .14)),
+                                    ((.06, .15, .325), (.2, .11, .15)), ((-.11, .19, .322), (.16, .09, .14)), ((-.03, .15, -.323), (.24, .12, .15)))):
+        stone.append(ball(f"scar{i}", list(at), list(size), ST, mode="sub"))
+    stone.append(box("corner_a", [.19, top-.05, .27], [.085, .3, .085], ST, mode="sub", rotate=[0, 38, 8]))
+    stone.append(box("corner_b", [-.19, top-.05, -.27], [.11, .3, .11], ST, mode="sub", rotate=[0, 50, -9]))
     stone.append(cyl("trough", [0, top+.205, 0], .252, .8, SL, axis="z", mode="sub"))
     for i, (x, z, ry) in enumerate(((.115, .17, 8), (-.115, .17, -10), (.11, -.17, -6), (-.112, -.172, 12))):
         stone.append(grp(f"leg{i}", [box("leg", [0, 0, 0], [.102, .145, .116], SD, cone=.38, rotate=[180, 0, 0], round=.02)], at=[x, .0725, z], rotate=[0, ry, 0]))
