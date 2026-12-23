@@ -1,0 +1,607 @@
+{
+ "about": "Mass: a flared lathed bell, hollowed by a second lathe. Added: moulded bands, crown, ferrule, turned wooden handle with cap and ring, a swinging clapper inside.",
+ "tags": {
+  "schema": 1,
+  "is": "hand_bell",
+  "aka": [
+   "bell",
+   "school bell",
+   "town crier bell",
+   "service bell"
+  ],
+  "setting": [
+   "school",
+   "town",
+   "tavern"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Metal": {
+    "material": "brass",
+    "condition": [
+     "tarnished"
+    ]
+   },
+   "Wood": {
+    "material": "wood",
+    "finish": [
+     "varnished"
+    ]
+   },
+   "Metal_clapper": {
+    "material": "iron"
+   }
+  },
+  "parts": {
+   "clapper": {
+    "layers": [
+     "Metal_clapper"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.118,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "bell",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.069,
+      0
+     ],
+     "profile": [
+      [
+       0.087,
+       -0.069
+      ],
+      [
+       0.09,
+       -0.061000000000000006
+      ],
+      [
+       0.078,
+       -0.049
+      ],
+      [
+       0.064,
+       -0.024000000000000007
+      ],
+      [
+       0.055,
+       0.010999999999999996
+      ],
+      [
+       0.049,
+       0.040999999999999995
+      ],
+      [
+       0.04,
+       0.059
+      ],
+      [
+       0.022,
+       0.067
+      ],
+      [
+       0,
+       0.069
+      ]
+     ],
+     "color": "#a8843f",
+     "blend": 0
+    },
+    {
+     "name": "inside",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.063,
+      0
+     ],
+     "profile": [
+      [
+       0.078,
+       -0.075
+      ],
+      [
+       0.075,
+       -0.06
+      ],
+      [
+       0.064,
+       -0.04
+      ],
+      [
+       0.052,
+       -0.015
+      ],
+      [
+       0.045,
+       0.02
+      ],
+      [
+       0.038,
+       0.045
+      ],
+      [
+       0.02,
+       0.056
+      ],
+      [
+       0,
+       0.058
+      ]
+     ],
+     "color": "#7d612c",
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0.011,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.18300000000000002,
+        0.012,
+        0.18300000000000002
+       ],
+       "color": "#a8843f",
+       "round": 1,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.159,
+        0.036000000000000004,
+        0.159
+       ],
+       "color": "#a8843f",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "band",
+     "at": [
+      0,
+      0.036,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.14400000000000002,
+        0.009,
+        0.14400000000000002
+       ],
+       "color": "#7d612c",
+       "round": 1,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.126,
+        0.026999999999999996,
+        0.126
+       ],
+       "color": "#7d612c",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "band2",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.10900000000000001,
+        0.008,
+        0.10900000000000001
+       ],
+       "color": "#7d612c",
+       "round": 1,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.093,
+        0.024,
+        0.093
+       ],
+       "color": "#7d612c",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "crown",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "size": [
+      0.054,
+      0.016,
+      0.054
+     ],
+     "color": "#a8843f",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "ferrule",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.158,
+      0
+     ],
+     "size": [
+      0.038,
+      0.026,
+      0.038
+     ],
+     "color": "#a8843f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "ferrule_bead",
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.047,
+        0.009,
+        0.047
+       ],
+       "color": "#7d612c",
+       "round": 1,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.028999999999999998,
+        0.026999999999999996,
+        0.028999999999999998
+       ],
+       "color": "#7d612c",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.294,
+      0
+     ],
+     "size": [
+      0.026,
+      0.016,
+      0.026
+     ],
+     "color": "#a8843f",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "ring",
+     "at": [
+      0,
+      0.315,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.040999999999999995,
+        0.011,
+        0.040999999999999995
+       ],
+       "color": "#a8843f",
+       "round": 1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.019,
+        0.033,
+        0.019
+       ],
+       "color": "#a8843f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "staple",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.122,
+      0
+     ],
+     "size": [
+      0.014,
+      0.022,
+      0.014
+     ],
+     "color": "#7d612c",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.229,
+      0
+     ],
+     "profile": [
+      [
+       0.014,
+       -0.062
+      ],
+      [
+       0.016,
+       -0.048
+      ],
+      [
+       0.0115,
+       -0.035
+      ],
+      [
+       0.0135,
+       -0.012
+      ],
+      [
+       0.021,
+       0.025
+      ],
+      [
+       0.022,
+       0.042
+      ],
+      [
+       0.017,
+       0.056
+      ],
+      [
+       0.01,
+       0.064
+      ]
+     ],
+     "color": "#6b4a30",
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal_clapper",
+   "roughness": 0.5,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "rod",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.072,
+      0
+     ],
+     "size": [
+      0.011,
+      0.094,
+      0.011
+     ],
+     "color": "#565a5f",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "knob",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.024,
+      0
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.036
+     ],
+     "color": "#565a5f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "eye",
+     "at": [
+      0,
+      0.116,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.02,
+        0.006,
+        0.02
+       ],
+       "color": "#565a5f",
+       "round": 1,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.008,
+        0.018000000000000002,
+        0.008
+       ],
+       "color": "#565a5f",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
