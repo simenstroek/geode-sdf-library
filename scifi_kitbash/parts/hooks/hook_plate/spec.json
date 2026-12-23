@@ -1,0 +1,460 @@
+{
+ "about": "Hook on a wall plate. Bolted plate (back flat on z = 0) cast with a two-cheek clevis, a pin, and a forged lifting hook with spring catch swinging on it.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "bracket",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.017
+         ],
+         "size": [
+          0.23,
+          0.28,
+          0.034
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.115,
+          0.14,
+          0.017
+         ],
+         "size": [
+          0.04525483399593905,
+          0.04525483399593905,
+          0.10200000000000001
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.115,
+          0,
+          0.034
+         ],
+         "size": [
+          0.011313708498984762,
+          0.56,
+          0.011313708498984762
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.14,
+          0.034
+         ],
+         "size": [
+          0.46,
+          0.011313708498984762,
+          0.011313708498984762
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "lugs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.018,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "lug",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "eye",
+           "brush": "cylinder",
+           "at": [
+            0.047,
+            0.045,
+            0.125
+           ],
+           "size": [
+            0.092,
+            0.032,
+            0.092
+           ],
+           "color": "#9aa0a6",
+           "round": 0.12,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "web",
+           "brush": "cube",
+           "at": [
+            0.047,
+            0.045,
+            0.07
+           ],
+           "size": [
+            0.032,
+            0.092,
+            0.11
+           ],
+           "color": "#9aa0a6",
+           "round": 0.1,
+           "blend": 0.004
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.045,
+        0.125
+       ],
+       "size": [
+        0.044,
+        0.2,
+        0.044
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "hook",
+     "at": [
+      0,
+      0.033,
+      0.125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "eye_boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.072,
+        0.052,
+        0.072
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "forging",
+       "points": [
+        [
+         0,
+         0,
+         0,
+         0.026
+        ],
+        [
+         0,
+         -0.05,
+         0,
+         0.027
+        ],
+        [
+         0.035,
+         -0.095,
+         0,
+         0.031
+        ],
+        [
+         0.072,
+         -0.14,
+         0,
+         0.035
+        ],
+        [
+         0.082,
+         -0.19,
+         0,
+         0.04
+        ],
+        [
+         0.058,
+         -0.245,
+         0,
+         0.044
+        ],
+        [
+         0.005,
+         -0.268,
+         0,
+         0.045
+        ],
+        [
+         -0.05,
+         -0.248,
+         0,
+         0.04
+        ],
+        [
+         -0.08,
+         -0.2,
+         0,
+         0.032
+        ],
+        [
+         -0.084,
+         -0.16,
+         0,
+         0.023
+        ],
+        [
+         -0.078,
+         -0.125,
+         0,
+         0.012
+        ]
+       ],
+       "color": "#bcc1c5",
+       "blend": 0.014
+      },
+      {
+       "name": "collar",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.035,
+        0
+       ],
+       "size": [
+        0.074,
+        0.036,
+        0.074
+       ],
+       "color": "#bcc1c5",
+       "round": 0.2,
+       "blend": 0.012
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "pin",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.045,
+      0.125
+     ],
+     "size": [
+      0.044,
+      0.15,
+      0.044
+     ],
+     "color": "#c4c8cb",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "head",
+     "brush": "cylinder",
+     "at": [
+      0.068,
+      0.045,
+      0.125
+     ],
+     "size": [
+      0.064,
+      0.016,
+      0.064
+     ],
+     "color": "#c4c8cb",
+     "round": 0.25,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "corners",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.082,
+        0.106,
+        0.0403
+       ],
+       "size": [
+        0.036,
+        0.0198,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.082,
+        0.106,
+        0.052000000000000005
+       ],
+       "size": [
+        0.0198,
+        0.021599999999999998,
+        0.0198
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "safety_catch",
+     "at": [
+      0,
+      0.033,
+      0.125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "catch",
+       "brush": "cylinder",
+       "from": [
+        0.028,
+        -0.085,
+        0
+       ],
+       "to": [
+        -0.074,
+        -0.128,
+        0
+       ],
+       "radius": 0.009,
+       "color": "#c4c8cb",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "catch_pin",
+       "brush": "cylinder",
+       "at": [
+        0.026,
+        -0.085,
+        0
+       ],
+       "size": [
+        0.028,
+        0.068,
+        0.028
+       ],
+       "color": "#c4c8cb",
+       "round": 0.2,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "about": "Mooring cleat. One forging: two tapered horns on two legs that swell into a clipped foot plate, four foot bolts and two screws through the legs. Stands on its foot (y = 0).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "standing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "foot",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.0175
+         ],
+         "size": [
+          0.32,
+          0.16,
+          0.035
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.16,
+          0.08,
+          0.0175
+         ],
+         "size": [
+          0.04949747468305833,
+          0.04949747468305833,
+          0.10500000000000001
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        }
+       ]
+      },
+      {
+       "name": "leg",
+       "brush": "cube",
+       "at": [
+        0.07,
+        0,
+        0.075
+       ],
+       "size": [
+        0.06,
+        0.055,
+        0.11
+       ],
+       "color": "#9aa0a6",
+       "round": 0.8,
+       "blend": 0.028,
+       "mirror": "x"
+      },
+      {
+       "name": "horns",
+       "points": [
+        [
+         -0.27,
+         0,
+         0.172,
+         0.016
+        ],
+        [
+         -0.19,
+         0,
+         0.143,
+         0.024
+        ],
+        [
+         -0.1,
+         0,
+         0.13,
+         0.032
+        ],
+        [
+         0,
+         0,
+         0.128,
+         0.033
+        ],
+        [
+         0.1,
+         0,
+         0.13,
+         0.032
+        ],
+        [
+         0.19,
+         0,
+         0.143,
+         0.024
+        ],
+        [
+         0.27,
+         0,
+         0.172,
+         0.016
+        ]
+       ],
+       "color": "#9aa0a6",
+       "blend": 0.022
+      },
+      {
+       "name": "seat",
+       "brush": "cylinder",
+       "at": [
+        0.07,
+        0,
+        0.17
+       ],
+       "size": [
+        0.048,
+        0.024,
+        0.048
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0.003,
+       "axis": "z",
+       "mode": "sub",
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "standing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "foot_bolts",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "xy",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.122,
+          0.048,
+          0.04095
+         ],
+         "size": [
+          0.034,
+          0.0187,
+          0.034
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.122,
+          0.048,
+          0.052000000000000005
+         ],
+         "size": [
+          0.0187,
+          0.0204,
+          0.0187
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "horn_screws",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.07,
+          0,
+          0.1536
+         ],
+         "size": [
+          0.032,
+          0.0176,
+          0.032
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.07,
+          0,
+          0.16399999999999998
+         ],
+         "size": [
+          0.0176,
+          0.0192,
+          0.0176
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

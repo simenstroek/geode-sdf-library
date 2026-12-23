@@ -1,0 +1,423 @@
+{
+ "about": "Grab handle. One bent bar forged into two square foot plates (back flat on z = 0, four bolts each), real elbows, a collar each side of a ribbed rubber sleeve.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.75,
+   "shapes": [
+    {
+     "name": "bar",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "foot",
+       "at": [
+        0.25,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.011
+         ],
+         "size": [
+          0.11,
+          0.11,
+          0.022
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.055,
+          0.055,
+          0.011
+         ],
+         "size": [
+          0.031112698372208092,
+          0.031112698372208092,
+          0.066
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        }
+       ]
+      },
+      {
+       "name": "top",
+       "brush": "cylinder",
+       "at": [
+        0.09,
+        0,
+        0.15
+       ],
+       "size": [
+        0.056,
+        0.18,
+        0.056
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "elbow",
+       "at": [
+        0.18,
+        0,
+        0.07999999999999999
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "preset": "torus",
+         "name": "ring",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "major": 0.07,
+         "minor": 0.028,
+         "axis": "y",
+         "color": "#bcc1c5"
+        },
+        {
+         "name": "keep",
+         "brush": "cube",
+         "at": [
+          0.1,
+          0.0,
+          0.1
+         ],
+         "size": [
+          0.2,
+          0.2,
+          0.2
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "leg",
+       "brush": "cylinder",
+       "at": [
+        0.25,
+        0,
+        0.04499999999999999
+       ],
+       "size": [
+        0.056,
+        0.06999999999999999,
+        0.056
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "root",
+       "brush": "lathe",
+       "at": [
+        0.25,
+        0,
+        0.045
+       ],
+       "profile": [
+        [
+         0.05,
+         -0.028
+        ],
+        [
+         0.04,
+         -0.012
+        ],
+        [
+         0.03,
+         0.018
+        ],
+        [
+         0.022,
+         0.028
+        ]
+       ],
+       "color": "#bcc1c5",
+       "blend": 0.01,
+       "rotate": [
+        90,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "collar",
+       "brush": "cylinder",
+       "at": [
+        0.16,
+        0,
+        0.15
+       ],
+       "size": [
+        0.078,
+        0.024,
+        0.078
+       ],
+       "color": "#bcc1c5",
+       "round": 0.2,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sleeve",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0.15
+       ],
+       "profile": [
+        [
+         0.043,
+         -0.147
+        ],
+        [
+         0.043,
+         -0.125
+        ],
+        [
+         0.036,
+         -0.115
+        ],
+        [
+         0.04,
+         -0.085
+        ],
+        [
+         0.036,
+         -0.055
+        ],
+        [
+         0.04,
+         -0.025
+        ],
+        [
+         0.036,
+         0
+        ],
+        [
+         0.04,
+         0.025
+        ],
+        [
+         0.036,
+         0.055
+        ],
+        [
+         0.04,
+         0.085
+        ],
+        [
+         0.036,
+         0.115
+        ],
+        [
+         0.043,
+         0.125
+        ],
+        [
+         0.043,
+         0.147
+        ]
+       ],
+       "color": "#303338",
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        90
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "b",
+     "at": [
+      0.25,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "n",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "xy",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.036,
+          0.036,
+          0.025849999999999998
+         ],
+         "size": [
+          0.022,
+          0.0121,
+          0.022
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.036,
+          0.036,
+          0.033
+         ],
+         "size": [
+          0.0121,
+          0.013199999999999998,
+          0.0121
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "b2",
+     "at": [
+      -0.25,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "n",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "xy",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0.036,
+          0.036,
+          0.025849999999999998
+         ],
+         "size": [
+          0.022,
+          0.0121,
+          0.022
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0.036,
+          0.036,
+          0.033
+         ],
+         "size": [
+          0.0121,
+          0.013199999999999998,
+          0.0121
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
