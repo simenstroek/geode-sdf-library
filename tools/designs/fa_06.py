@@ -86,14 +86,19 @@ def inside(shapes, p):
     return False
 
 
+def surface(shapes, th, y):
+    """Distance from the y axis to the outside of `shapes` at angle th, height y."""
+    q = math.radians(th); R = .7
+    while R > 0 and not inside(shapes, (R*math.sin(q), y, R*math.cos(q))): R -= .004
+    return R
+
+
 def drape(n, shapes, path, rad, depth, **k):
     """Groove through (angle, height) points on the surface of `shapes`, thin at the top, `depth` deep at the foot."""
     keys = [V((*a, 0), (*b, 0), t/3) for a, b in zip(path, path[1:]) for t in range(3)]+[[*path[-1], 0]]
     pts = []
     for i, (th, y, _) in enumerate(keys):
-        t = i/(len(keys)-1); rr = rad*(.35+.65*min(1, t*1.6)); d = depth*(.2+.8*min(1, t*1.6)); q = math.radians(th); R = .6
-        while R > 0 and not inside(shapes, (R*math.sin(q), y, R*math.cos(q))): R -= .004
-        R += rr-d
+        t = i/(len(keys)-1); rr = rad*(.35+.65*min(1, t*1.6)); d = depth*(.2+.8*min(1, t*1.6)); q = math.radians(th); R = surface(shapes, th, y)+rr-d+.008          # .008: the blends stand a little proud
         pts.append([R*math.sin(q), y, R*math.cos(q), rr])
     return sp(n, pts, DARK, .012, mode="sub", **k)
 
@@ -218,47 +223,67 @@ def statue_angel():
         [L("Stone", base + [grp("Figure", body, at=[0, y, 0]), grp("Wings", [angel_wing()], at=[0, y, 0], mirror="x")], .88)]
 
 
-MONK = [[.34, 0], [.30, .07], [.215, .2], [.18, .34], [.15, .48], [.14, .66]]
+MONK = [[.385, 0], [.34, .045], [.245, .13], [.185, .27], [.16, .42], [.14, .66]]
+
+
+def rope(n, shapes, pts, r, **k):
+    """Rope laid on the surface of `shapes` through (angle, height) points."""
+    out = []
+    for th, y in pts:
+        q = math.radians(th); R = surface(shapes, th, y)+r*.75
+        out.append([R*math.sin(q), y, R*math.cos(q), r])
+    return sp(n, out, CD, .004, **k)
 
 
 def statue_monk():
     y = .17
-    low = [skirt("Habit", MONK, .33, .34),
-           sp("thigh", [[.12, .17, .24, .125], [.115, .32, .1, .115], [.1, .5, -.06, .115]], C, .05, mirror="x"),
-           ball("knee", [.12, .132, .255], [.215, .235, .23], C, blend=.04, mirror="x"),
-           ball("seat", [0, .34, -.16], [.36, .34, .34], C, blend=.08),
-           sp("shin", [[.13, .1, .2, .09], [.13, .08, -.25, .07]], C, .05, mirror="x"),
-           sp("hem_pool", [[.0, .02, .34, .028], [.2, .028, .33, .038], [.31, .022, .18, .03], [.33, .03, -.05, .042], [.27, .02, -.25, .028]], C, .03, mirror="x")]
-    # folds: grooves laid on the real surface, so none dips in and out into holes
-    low += [drape("lap", low, [(0, .46), (2, .3), (0, .04)], .032, .028),
-            drape("side", low, [(30, .5), (44, .28), (50, .05)], .03, .024, mirror="x"),
-            drape("flank", low, [(88, .5), (96, .28), (104, .05)], .032, .024, mirror="x"),
-            drape("back", low, [(152, .56), (156, .3), (154, .04)], .036, .028, mirror="x"),
-            drape("back_mid", low, [(180, .5), (180, .26), (182, .04)], .03, .022)]
-    up = [ball("chest", [0, .8, -.015], [.39, .46, .27], C),
-          sp("shoulders", [[-.19, .875, -.04, .082], [-.08, .955, -.045, .09], [.08, .955, -.045, .09], [.19, .875, -.04, .082]], C, .06),
-          ball("back", [0, .84, -.09], [.34, .36, .22], C, blend=.06),
-          sp("waist", [[0, .46, -.07, .15], [0, .68, -.035, .135]], C, .08),
-          sp("neck", [[0, .95, -.02, .068], [0, 1.08, .045, .056]], C, .03),
-          sp("chest_fold", [[.085, .93, .1, .008], [.05, .76, .135, .02], [.02, .6, .13, .014]], DARK, .007, mode="sub", mirror="x")]
-    arms = [sp("arm", [[.21, .89, -.04, .082], [.268, .62, .03, .08], [.075, .755, .2, .048]], C, .022, mirror="x"),
-            grp("Sleeves", [sp("fall", [[.255, .65, .04, .074], [.21, .52, .095, .078], [.175, .34, .11, .032]], C),
-                            sp("cuff", [[.09, .745, .185, .058], [.15, .56, .155, .072], [.155, .4, .14, .03]], C, .04),
-                            sp("crease", [[.14, .68, .185, .008], [.205, .52, .175, .022], [.18, .36, .14, .015]], DARK, .005, mode="sub"),
-                            lathe("cuff_band", [.085, .742, .187], [[.054, -.018], [.064, 0], [.054, .018]], CD, rotate=[20, 0, 52])], mirror="x"),
-            joined_hands("Prayer", [0, .74, .205], 20)]
-    cowl = [sp("collar", [[.0, .9, .125, .018], [.07, .97, .095, .028], [.11, 1.02, -.01, .036], [.08, 1.045, -.1, .045], [.0, 1.05, -.125, .045]], CL, .03, mirror="x"),
-            sp("bib", [[.11, .96, .07, .03], [.05, .88, .12, .022], [0, .82, .135, .006]], CL, .02, mirror="x"),
-            sp("hood_down", [[0, 1.03, -.14, .09], [0, .9, -.2, .095], [0, .7, -.19, .03]], CL, .03),
-            sp("hood_crease", [[0, 1.09, -.22, .026], [0, .93, -.3, .022], [0, .78, -.27, .012]], DARK, .008, mode="sub"),
-            sp("cord", [[-.155, .56, .06, .018], [0, .56, .12, .02], [.155, .56, .06, .018]], CD, .004),
-            sp("cord_end", [[.05, .56, .125, .017], [.065, .4, .19, .013], [.075, .26, .245, .019]], CD, .004)]
-    base = [box("base", [0, .06, 0], [.92, .12, .92], STONE, round=.04), box("base_top", [0, .145, 0], [.84, .055, .84], C, round=.04),
+    # one mass of cloth: flattened thighs sloping to the knees, the hem spread on the floor and drawn back over the feet
+    low = [skirt("Habit", MONK, .33, .42),
+           sp("thigh", [[.085, .46, -.06, .11], [.1, .29, .09, .09], [.115, .11, .25, .098]], C, .11, mirror="x"),
+           sp("lap", [[0, .46, -.04, .11], [0, .24, .09, .085], [0, .07, .2, .07]], C, .11),
+           sp("shin", [[.12, .08, .23, .08], [.12, .075, -.08, .085], [.11, .07, -.3, .07]], C, .09, mirror="x"),
+           sp("seat", [[0, .48, -.08, .13], [0, .26, -.17, .13], [0, .09, -.27, .09]], C, .1),
+           sp("hem", [[0, .022, .36, .03], [.2, .025, .33, .04], [.3, .02, .14, .034], [.31, .025, -.12, .042], [.22, .02, -.33, .034], [0, .022, -.41, .032]], C, .05, mirror="x")]
+    low += [drape("fold_front", low, [(0, .52), (0, .28), (0, .02)], .046, .036),
+            drape("fold_knee", low, [(14, .5), (28, .27), (34, .03)], .045, .034, mirror="x"),
+            drape("fold_side", low, [(56, .52), (70, .26), (66, .03)], .042, .032, mirror="x"),
+            drape("fold_back", low, [(112, .52), (120, .25), (138, .03)], .046, .036, mirror="x"),
+            drape("fold_heel", low, [(156, .54), (162, .28), (168, .03)], .042, .034, mirror="x")]
+    up = [ball("chest", [0, .8, -.015], [.38, .46, .26], C, blend=.06),
+          sp("shoulders", [[-.19, .875, -.04, .08], [-.08, .955, -.045, .086], [.08, .955, -.045, .086], [.19, .875, -.04, .08]], C, .06),
+          sp("waist", [[0, .44, -.07, .145], [0, .68, -.035, .13]], C, .08),
+          sp("neck", [[0, .95, -.02, .068], [0, 1.08, .06, .055]], C, .03),
+          sp("chest_fold", [[.085, .9, .1, .008], [.055, .76, .135, .022], [.03, .62, .13, .016]], DARK, .007, mode="sub", mirror="x"),
+          sp("back_fold", [[.09, .84, -.15, .008], [.06, .7, -.17, .022], [.05, .58, -.19, .016]], DARK, .008, mode="sub", mirror="x")]
+    mass = low + up
+    arms = [sp("arm", [[.21, .89, -.04, .08], [.262, .63, .03, .072], [.1, .73, .17, .05]], C, .022, mirror="x"),
+            # sleeves open wide at the wrist, the slack hanging below
+            grp("Sleeves", [sp("bell", [[.25, .65, .04, .066], [.175, .675, .12, .064], [.105, .728, .172, .072]], C),
+                            sp("slack", [[.23, .63, .06, .06], [.19, .5, .11, .065], [.15, .36, .15, .022]], C, .05),
+                            sp("web", [[.13, .68, .16, .05], [.165, .48, .135, .035]], C, .04),
+                            sp("crease", [[.19, .68, .19, .006], [.215, .54, .19, .02], [.175, .4, .18, .01]], DARK, .005, mode="sub"),
+                            sp("mouth", [[.125, .712, .155, .012], [.092, .737, .184, .052], [.05, .77, .22, .07]], DARK, .006, mode="sub")], mirror="x"),
+            sp("wrist", [[.12, .715, .155, .036], [.034, .75, .207, .028]], C, .008, mirror="x"),
+            joined_hands("Prayer", [0, .735, .212], 20)]
+    belt = [rope("belt", mass, [(0, .575), (35, .58), (70, .59), (110, .6), (145, .605), (180, .605)], .02, mirror="x"),
+            ball("knot", [0, .573, surface(mass, 0, .575)+.022], [.07, .055, .05], CD),
+            rope("end_long", mass, [(3, .56), (7, .43), (8, .3), (10, .19)], .017),
+            rope("end_short", mass, [(-4, .56), (-11, .47), (-13, .37)], .017),
+            ]
+    for n, th, yy in (("knot_long", 10, .18), ("knot_short", -13, .36)):
+        q = math.radians(th); R = surface(mass, th, yy)+.014
+        belt.append(ball(n, [R*math.sin(q), yy, R*math.cos(q)], [.048, .065, .048], CD))
+    cowl = [# the hood thrown back: a thick folded collar and a flat pointed fall on the back
+            sp("collar", [[0, .925, .122, .022], [.075, .975, .09, .036], [.112, 1.025, -.01, .046], [.08, 1.055, -.095, .048], [0, 1.062, -.118, .048]], CL, .02, mirror="x"),
+            sp("point_edge", [[.15, .995, -.085, .024], [.085, .875, -.165, .028], [0, .73, -.178, .008]], CL, .02, mirror="x"),
+            sp("point", [[0, 1.0, -.11, .055], [0, .88, -.135, .05], [0, .76, -.165, .012]], CL, .05),
+            sp("collar_fold", [[0, .955, .135, .007], [.082, 1.0, .09, .012], [.135, 1.05, -.02, .012], [.095, 1.09, -.11, .012], [0, 1.095, -.145, .012]], DARK, .006, mode="sub", mirror="x")]
+    base = [box("base", [0, .06, 0], [.92, .12, .96], STONE, round=.04), box("base_top", [0, .145, 0], [.84, .055, .9], C, round=.04),
             box("base_joint", [0, .06, 0], [.02, .14, 1.0], JOINT, mode="seam", blend=.016),
-            box("base_chip", [.46, .13, .46], [.14, .14, .14], STONE_D, mode="sub", rotate=[30, 45, 20])]
-    body = low + up + arms + cowl + [head("Head", [0, 1.14, .075], (24, 0, 0), bald=True)]
-    return "Mass: kneeling habit, knees, torso, bowed bare head. Cut: folds, hood crease, face. Hood down as a collar and fall; hands joined.", \
-        [L("Stone", base + [grp("Figure", body, at=[0, y-.005, -.02])], .88)]
+            box("base_chip", [.46, .13, .48], [.14, .14, .14], STONE_D, mode="sub", rotate=[30, 45, 20])]
+    body = mass + arms + belt + cowl + [head("Head", [0, 1.122, .092], (34, 0, 0), bald=True)]
+    return "Mass: one habit, flattened thighs and spread hem drawn back over the feet, torso, bowed bare head. Cut: broad folds, wide sleeve mouths, face. Rope belt, folded hood collar with a pointed back.", \
+        [L("Stone", base + [grp("Figure", body, at=[0, y-.005, 0])], .88)]
 
 
 # ---------------------------------------------------------------- beasts
@@ -461,24 +486,70 @@ def tomb_effigy():
           box("lid_joint", [.33, .91, 0], [.016, .2, 1.3], JOINT, mode="seam", blend=.012),
           box("lid_chip", [-1.14, .955, .52], [.1, .1, .1], STONE_D, mode="sub", rotate=[30, 45, 20])]
     # the sleeper: the standing figure laid on its back, head toward -x, built feet at 0 and turned
-    a, b = .26, .15
-    gown = [[.17, 0], [.165, .12], [.135, .4], [.16, .68], [.185, .9], [.14, 1.1], [.12, 1.2]]
+    a, b = .3, .15
+    gown = [[.255, 0], [.2, .12], [.14, .4], [.16, .68], [.185, .9], [.14, 1.1], [.12, 1.2]]
     body = [skirt("Gown", gown, a, b)] + trunk()
-    for i, (th, th1, rr, d, top) in enumerate(((-6, -16, .022, .022, 1.0), (16, 30, .016, .012, .62), (-36, -50, .022, .018, .8), (44, 58, .024, .022, .96), (-70, -74, .02, .016, .55), (72, 78, .02, .018, .9))):
-        body.append(fold(f"fold{i}", gown, a, b, th, th1, .04, top, rr, d))
-    body += [sp("arm", [[.19, 1.4, -.02, .065], [.23, 1.12, 0, .056], [.05, 1.2, .14, .038]], C, .02, mirror="x"),
-             sp("sleeve", [[.22, 1.14, .0, .06], [.19, .98, .0, .055], [.17, .84, -.02, .02]], C, .03, mirror="x"),
-             lathe("belt", [0, 1.06, 0], [[.146, -.03], [.158, 0], [.146, .03]], CD),
-             sp("belt_end", [[.03, 1.05, .14, .015], [.04, .8, .15, .013], [.045, .55, .135, .018]], CD, .004),
-             joined_hands("Prayer", [0, 1.18, .148], 16),
-             hood("Hood", [0, 1.68, -.025], hem=False), head("Head", [0, 1.675, .015]),
-             sp("foot", [[.062, .03, -.02, .055], [.062, -.035, .07, .045]], C, .008, mirror="x")]
+    # broad V valleys of varied length that fan out toward the feet, low ridges between them
+    for i, (th, th1, rr, d, top) in enumerate(((0, 0, .05, .036, .74), (15, 30, .045, .032, 1.02), (-18, -38, .048, .034, .9), (36, 66, .042, .03, .6),
+                                               (-44, -72, .04, .03, .5), (56, 84, .036, .026, .96), (-62, -86, .036, .026, 1.04))):
+        body.append(fold(f"fold{i}", gown, a, b, th, th1, -.02, top, rr, d))
+    for i, (th, th1, top) in enumerate(((7, 14, .66), (-9, -19, .78), (27, 49, .5), (-31, -55, .42))):
+        body.append(fold(f"ridge{i}", gown, a, b, th, th1, .07, top, .026, .014, ridge=True))
+    body += [sp("arm", [[.19, 1.4, -.02, .065], [.232, 1.12, .0, .056], [.045, 1.17, .135, .034]], C, .02, mirror="x"),
+             sp("sleeve", [[.05, 1.168, .135, .048], [.15, 1.13, .07, .066], [.215, 1.02, .0, .05], [.2, .88, -.03, .014]], C, .03, mirror="x"),
+             lathe("belt", [0, 1.04, 0], [[.15, -.03], [.164, 0], [.15, .03]], CD),
+             sp("belt_end", [[.03, 1.03, .15, .016], [.04, .8, .152, .014], [.05, .56, .14, .02]], CD, .004),
+             joined_hands("Prayer", [0, 1.17, .145], -4),
+             sleeper_head("Head", [0, 1.675, .03]),
+             sp("hem", [[0, .025, .14, .028], [.13, .025, .132, .03], [.225, .025, .085, .03], [.258, .025, 0, .026]], C, .025, mirror="x"),
+             # pointed shoes, toes up
+             sp("foot", [[.062, .04, .01, .055], [.064, -.04, .06, .048], [.068, -.045, .17, .016]], C, .008, mirror="x")]
     lay = grp("Effigy", [grp("turned", body, rotate=[-90, 90, 0])], at=[.84, 1.15, 0])
-    rest = [box("pillow", [-.86, 1.025, 0], [.34, .08, .52], STONE, round=.5),
-            box("cushion", [-.9, 1.085, 0], [.25, .075, .4], CL, round=.6, rotate=[0, 0, -8]),
-            box("foot_rest", [.93, 1.055, 0], [.1, .15, .36], STONE, round=.3)]
-    return "Mass: stepped plinth, chest, moulded lid. Cut: eight pointed panels with raised rosettes. Repeats: colonnettes, rosettes. Effigy: the standing robed figure laid on its back, hands joined, on a cushion.", \
-        [L("Stone", w + rest + [lay], .88)]
+    cushion = [box("cushion", [-.875, 1.035, 0], [.36, .085, .54], CL, round=.7),
+               box("cushion_seam", [-.875, 1.035, 0], [.4, .014, .58], JOINT, mode="seam", blend=.01),
+               grp("tassel", [ball("knot", [-1.045, 1.035, .265], [.05, .048, .05], C),
+                              sp("strands", [[-1.05, 1.025, .27, .014], [-1.075, 1.0, .305, .032], [-1.09, .99, .33, .012]], CD)], mirror="z"),
+               grp("tassel_in", [ball("knot", [-.71, 1.035, .265], [.05, .048, .05], C),
+                                 sp("strands", [[-.705, 1.025, .27, .014], [-.68, 1.0, .305, .032], [-.665, .99, .33, .012]], CD)], mirror="z")]
+    return "Mass: stepped plinth, chest, moulded lid. Cut: eight pointed panels with raised rosettes. Repeats: colonnettes, rosettes. Effigy: the standing robed figure laid on its back, fanning folds, hands pressed together, hair on a tasselled cushion, a dog at the feet.", \
+        [L("Stone", w + cushion + [lay, lap_dog()], .88)]
+
+
+def sleeper_head(n, at):
+    """A calm face in strong relief (it is seen from above): brow, straight nose, closed lids, lips; waved hair and a fillet."""
+    k = [ball("skull", [0, .012, -.015], [.178, .225, .2], C),
+         box("jaw", [0, -.058, .022], [.116, .095, .122], C, round=.75, blend=.035),
+         ball("chin", [0, -.105, .078], [.055, .042, .044], C, blend=.02),
+         sp("brow", [[-.066, .018, .068, .013], [-.03, .034, .09, .016], [0, .028, .09, .014], [.03, .034, .09, .016], [.066, .018, .068, .013]], C, .016),
+         ball("socket", [.036, .004, .1], [.052, .034, .036], C, mode="sub", blend=.012, mirror="x"),
+         ball("lid", [.035, -.001, .079], [.042, .025, .027], CL, blend=.005, mirror="x"),
+         sp("lashes", [[.015, -.006, .093, .0035], [.035, -.011, .096, .0035], [.055, -.005, .088, .0035]], DARK, .002, mode="sub", mirror="x"),
+         sp("nose", [[0, .026, .09, .01], [0, -.022, .109, .013], [0, -.035, .11, .016]], C, .014),
+         ball("nostrils", [.014, -.038, .105], [.022, .018, .022], C, blend=.008, mirror="x"),
+         ball("upper_lip", [0, -.058, .092], [.05, .018, .028], CL, blend=.006),
+         ball("lower_lip", [0, -.075, .087], [.042, .019, .026], CL, blend=.006),
+         box("mouth", [0, -.066, .11], [.048, .005, .04], DARK, mode="sub", round=.3),
+         sp("hair", [[0, .1, .062, .028], [.07, .068, .05, .032], [.098, .0, .032, .034], [.092, -.075, .025, .036], [.13, -.14, .005, .042], [.13, -.23, .0, .016]], C, .012, mirror="x"),
+         sp("locks", [[.012, .128, .03, .007], [.082, .082, .068, .009], [.116, .0, .058, .009], [.112, -.08, .056, .009], [.158, -.15, .03, .009]], DARK, .004, mode="sub", mirror="x"),
+         sp("fillet", [[0, .085, .086, .009], [.055, .072, .072, .009], [.095, .048, .04, .009]], CD, .003, mirror="x")]
+    return grp(n, k, at=at)
+
+
+def lap_dog():
+    """A small dog lying across the feet, its head up toward the front."""
+    x = .985
+    k = [sp("body", [[x, 1.06, -.16, .058], [x, 1.058, -.04, .05], [x, 1.065, .07, .058]], C),
+         ball("haunch", [x-.005, 1.055, -.14], [.135, .12, .13], C, blend=.02),
+         sp("neck", [[x, 1.07, .075, .045], [x-.01, 1.13, .12, .032]], C, .02),
+         ball("head", [x-.012, 1.152, .135], [.108, .1, .105], C, blend=.012),
+         sp("muzzle", [[x-.014, 1.14, .16, .028], [x-.016, 1.132, .215, .018]], C, .012),
+         ball("eye", [x-.045, 1.162, .172], [.017, .014, .017], DARK, mode="sub"),
+         ball("eye2", [x+.018, 1.162, .172], [.017, .014, .017], DARK, mode="sub"),
+         sp("ear", [[x-.045, 1.185, .125, .022], [x-.07, 1.13, .12, .009]], CD, .004),
+         sp("ear2", [[x+.022, 1.185, .125, .022], [x+.047, 1.13, .12, .009]], CD, .004),
+         sp("fore", [[x-.045, 1.015, .06, .026], [x-.05, 1.01, .17, .021]], C, .008),
+         sp("tail", [[x, 1.04, -.19, .024], [x-.055, 1.015, -.17, .017], [x-.075, 1.012, -.08, .009]], CD, .006)]
+    return grp("Dog", k)
 
 
 WHERE = {"statue_veiled": "props/statues", "statue_monk": "props/statues", "statue_angel": "props/statues", "statue_gargoyle": "props/statues",
@@ -493,6 +564,6 @@ if __name__ == "__main__":
         mine = [p for p in sorted(d.glob("c*.json")) if "[fa06]" in p.read_text()]
         n = 1
         while (d/f"c{n:02}.json").exists(): n += 1
-        out = mine[-1] if mine else d/f"c{n:02}.json"
+        out = d/"c02.json" if i in ("statue_monk", "tomb_effigy") else mine[-1] if mine else d/f"c{n:02}.json"
         out.write_text(json.dumps({"about": "[fa06] "+about, "layers": layers}, indent=1))
         print(i, out.stem)
