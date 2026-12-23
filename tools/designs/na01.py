@@ -87,7 +87,8 @@ def bowl_blackware():
     r = R*math.sin(math.pi/N)/2
     # one period: a crest and a trough that meet upright, each with a smaller curl nested inside
     wave = [half_ring("crest", -r, Y, r, w, 0, .09, MAT, True), half_ring("trough", r, Y, r, w, 0, .09, MAT, False),
-            half_ring("curl_up", -r, Y, r*.36, w*.62, 0, .09, MAT, True), half_ring("curl_down", r, Y, r*.36, w*.62, 0, .09, MAT, False)]
+            half_ring("curl_a", -r, Y, r*.52, w*.6, 0, .09, MAT, True), half_ring("curl_b", -r*1.17, Y, r*.35, w*.6, 0, .09, MAT, False),
+            half_ring("curl_c", r, Y, r*.52, w*.6, 0, .09, MAT, False), half_ring("curl_d", r*1.17, Y, r*.35, w*.6, 0, .09, MAT, True)]
     lines = [cyl(f"line{i}", [0, y, 0], .3, .0055, MAT) for i, y in enumerate([.047, .058, .150, .161])]
     cuts = [grp("grooves", [carve("lines", lines, .003)], mode="sub"),
             grp("wave", [carve("w", [grp("one", wave, repeat=rad(N, R))], .0035)], mode="sub")]
@@ -105,13 +106,13 @@ class Pillow:
     def __init__(s, wx, hy, yc, d, outline): s.wx, s.hy, s.yc, s.d, s.outline = wx, hy, yc, d, outline
     def lens(s, grow, c, **k):
         return grp("lens", [S("cylinder", "across", [0, s.yc, 0], [s.wx+2*grow, 1.0, s.d+2*grow], c),
-                            S("cylinder", "down", [0, s.yc, 0], [s.hy+2*grow, 1.4, s.d+2*grow], c, rotate=[0, 0, 90], mode="intersect")], **k)
+                            S("cylinder", "down", [0, s.yc, 0], [s.hy+2*grow, 1.4, s.d+2*grow], c, rotate=[0, 0, 90], mode="intersect", blend=.05)], **k)
     def body(s, c): return grp("pillow", [s.lens(0, c), grp("outline", s.outline(c, 0), mode="intersect")])
     def skin(s, n, art, lo, hi, c, clip=(), cut=()):
         """`art` (extruded along z) laid on the bulge between `lo` and `hi` proud of it: beads, seams, the flap."""
         return grp(n, [grp("art", art), s.lens(hi, c, mode="intersect"), s.lens(lo, c, mode="sub"), grp("outline", s.outline(c, 0 if hi < .006 else .004), mode="intersect"), *clip, *cut])
     def z(s, x, y, grow=0):
-        a = s.d/2+grow
+        a = s.d/2+grow-.008
         return min(a*math.sqrt(max(0, 1-(x/(s.wx/2+grow))**2)), a*math.sqrt(max(0, 1-((y-s.yc)/(s.hy/2+grow))**2)))
 
 def plate(n, x, y, w, h, c, r=0, side=1, **k): return box(n, [x, y, side*.1], [w, h, .2], c, **({"rotate": [0, 0, r]} if r else {}), **k)
@@ -132,12 +133,12 @@ def beads(pw, n, y0, y1, w, ys, lift, cream, red, blue, clip=(), cut=()):
 
 # ---------------------------------------------------------------- handled hide bag
 def bag_parfleche_handled():
-    HIDE, FLAP, SEAM, WELT = "#e6ce9c", "#f0dcae", "#9a784c", "#c9ab74"
+    HIDE, FLAP, SEAM, WELT = "#e6ce9c", "#f8e7bd", "#9a784c", "#c9ab74"
     RED, BLUE, CREAM, LEA = "#a63a2b", "#2f4f7a", "#efe3c2", "#8a5a32"
     a = math.degrees(math.atan2(.024, .30))
     def outline(c, g):
         return [box("field", [0, .15+g/2, 0], [.344+2*g, .30+g, 1], c),
-                cyl("corners", [0, .128, 0], .212+g, 1, c, axis="z", mode="intersect"),
+                cyl("corners", [0, .128, 0], .212+g, 1, c, axis="z", mode="intersect", blend=.035),
                 box("taper", [.172+g+.1, .15, 0], [.2, .7, 1.2], c, mode="sub", rotate=[0, 0, a], mirror="x")]
     pw = Pillow(.372, .46, .11, .136, outline)
     welt = grp("welt", [grp("o", outline(WELT, .006)), box("thin", [0, .15, 0], [1, 1, .018], WELT, mode="intersect", round=.5)])
@@ -150,16 +151,16 @@ def bag_parfleche_handled():
                 pw.skin(n+"_blue", [tri("t", x-dx*.008, y-dy*.008, .032, .027, r, BLUE)], lift-.003, lift+.0038, BLUE)]
     body.append(grp("Motifs_low", motif("low", .083, .085, -145, 0), mirror="x"))
     # the flap: a thin sheet over the bulge, its lower edge a curve
-    edge_y, R = .150, .30
+    edge_y, R = .150, .62
     disc = lambda c, dy, **k: cyl("curve", [0, edge_y+R+dy, .0], R, .6, c, axis="z", **k)
     front = lambda c: grp("front_and_top", [box("front", [0, .2, .1], [.5, .4, .2], c), box("top", [0, .39, 0], [.5, .2, .4], c)], mode="intersect")
-    clip = [disc(FLAP, 0, mode="intersect"), front(FLAP)]
-    flap = [pw.skin("sheet", [plate("s", 0, .23, .5, .2, FLAP), plate("sb", 0, .34, .5, .12, FLAP, side=-1)], .001, .011, FLAP, clip),
-            grp("top_fold", [pw.lens(.011, FLAP), box("cap", [0, .299, 0], [.5, .016, .4], FLAP, mode="intersect"), grp("o", outline(FLAP, .004), mode="intersect")]),
-            pw.skin("hem", [plate("s", 0, .23, .5, .2, SEAM)], .008, .0122, SEAM, clip, [disc(SEAM, .009, mode="sub")]),
-            beads(pw, "Bead_flap", edge_y, .307, .070, [.188, .236, .280], .011, CREAM, RED, BLUE, clip),
-            grp("Motifs_high", motif("high", .087, .244, -35, .011), mirror="x")]
-    ky = .156; kz = pw.z(0, ky, .012)+.007
+    clip = [disc(FLAP, 0, mode="intersect", blend=.025), box("sides", [0, .25, 0], [.306, .4, .6], FLAP, mode="intersect", blend=.025), front(FLAP)]
+    flap = [pw.skin("sheet", [plate("s", 0, .23, .5, .2, FLAP), plate("sb", 0, .34, .5, .12, FLAP, side=-1)], .001, .017, FLAP, clip),
+            grp("top_fold", [pw.lens(.017, FLAP), box("cap", [0, .299, 0], [.3, .016, .4], FLAP, mode="intersect"), grp("o", outline(FLAP, .004), mode="intersect")]),
+            pw.skin("hem", [plate("s", 0, .23, .5, .2, SEAM)], .012, .0182, SEAM, clip, [disc(SEAM, .008, mode="sub")]),
+            beads(pw, "Bead_flap", edge_y, .307, .070, [.188, .236, .280], .017, CREAM, RED, BLUE, clip),
+            grp("Motifs_high", motif("high", .087, .238, -35, .017), mirror="x")]
+    ky = .156; kz = pw.z(0, ky, .018)+.007
     flap += [ball("knot", [0, ky, kz], [.032, .026, .024], LEA),
              grp("thongs", [spl("cord", [(.004, ky, kz, .0075), (.018, .124, pw.z(.018, .124)+.012, .007), (.024, .082, pw.z(.024, .082)+.008, .0065)], LEA)], mirror="x")]
     def handle(n, side):
@@ -176,14 +177,14 @@ def bag_parfleche_handled():
 
 # ---------------------------------------------------------------- parfleche envelope
 def envelope_parfleche():
-    HIDE, FLAP, SEAM, WELT = "#dcc392", "#efdaaa", "#8f7148", "#c5a771"
+    HIDE, FLAP, SEAM, WELT = "#dcc392", "#f7e6bc", "#8f7148", "#c5a771"
     RED, BLUE, CREAM, LEA = "#a63a2b", "#35587f", "#efe3c2", "#9a7240"
     def outline(c, g):
         return [box("field", [0, .2, 0], [.60+2*g, .40+2*g, 1], c),
-                cyl("corners", [0, .2, 0], .342+g, 1, c, axis="z", mode="intersect"),
-                cyl("waist_sides", [.30+1.3-.010+g, .2, 0], 1.3, 1.2, c, axis="z", mode="sub", mirror="x"),
-                cyl("waist_top", [0, .40+1.6-.008+g, 0], 1.6, 1.2, c, axis="z", mode="sub"),
-                cyl("waist_foot", [0, -1.6+.008-g, 0], 1.6, 1.2, c, axis="z", mode="sub")]
+                cyl("corners", [0, .2, 0], .350+g, 1, c, axis="z", mode="intersect", blend=.05),
+                cyl("waist_sides", [.30+1.3-.006+g, .2, 0], 1.3, 1.2, c, axis="z", mode="sub", mirror="x"),
+                cyl("waist_top", [0, .40+1.6-.005+g, 0], 1.6, 1.2, c, axis="z", mode="sub"),
+                cyl("waist_foot", [0, -1.6+.005-g, 0], 1.6, 1.2, c, axis="z", mode="sub")]
     pw = Pillow(.632, .43, .2, .112, outline)
     welt = grp("welt", [grp("o", outline(WELT, .007)), box("thin", [0, .2, 0], [1, 1, .016], WELT, mode="intersect", round=.5)])
     # side folds: the edge of the hide laid over from each side, running from the bottom corner to the middle
@@ -200,11 +201,11 @@ def envelope_parfleche():
     front = lambda c: grp("front_and_top", [box("front", [0, .25, .1], [.8, .5, .2], c), box("top", [0, .48, 0], [.8, .18, .4], c)], mode="intersect")
     clip = [vee(FLAP, 0, mode="intersect"), front(FLAP)]
     tip = .758-math.sqrt(R*R-.108**2)
-    flap = [pw.skin("sheet", [plate("s", 0, .30, .7, .30, FLAP), plate("sb", 0, .43, .7, .10, FLAP, side=-1)], .001, .010, FLAP, clip),
-            grp("top_fold", [pw.lens(.010, FLAP), box("cap", [0, .395, 0], [.7, .018, .4], FLAP, mode="intersect"), grp("o", outline(FLAP, .004), mode="intersect")]),
-            pw.skin("hem", [plate("s", 0, .30, .7, .30, SEAM)], .007, .0112, SEAM, clip, [vee(SEAM, .011, mode="sub")]),
-            beads(pw, "Bead_flap", tip, .405, .086, [.222, .288, .354], .010, CREAM, RED, BLUE, clip)]
-    ky = tip+.006; kz = pw.z(0, ky, .012)+.006
+    flap = [pw.skin("sheet", [plate("s", 0, .30, .7, .30, FLAP), plate("sb", 0, .43, .7, .10, FLAP, side=-1)], .001, .015, FLAP, clip),
+            grp("top_fold", [pw.lens(.015, FLAP), box("cap", [0, .395, 0], [.7, .018, .4], FLAP, mode="intersect"), grp("o", outline(FLAP, .004), mode="intersect")]),
+            pw.skin("hem", [plate("s", 0, .30, .7, .30, SEAM)], .010, .0162, SEAM, clip, [vee(SEAM, .010, mode="sub")]),
+            beads(pw, "Bead_flap", tip, .405, .086, [.222, .288, .354], .015, CREAM, RED, BLUE, clip)]
+    ky = tip+.006; kz = pw.z(0, ky, .016)+.006
     flap += [ball("knot", [0, ky, kz], [.040, .030, .026], LEA),
              grp("thongs", [spl("cord", [(.004, ky, kz, .008), (.012, .11, pw.z(.012, .11)+.011, .0075), (.018, .045, pw.z(.018, .045)+.008, .007)], LEA)], mirror="x")]
     return ("Mass: a pillowed rawhide pack (crossed elliptical cylinders, full in the middle, pinched to a thin welt, edges drawn in). Added: a thin pointed flap with "

@@ -36,6 +36,8 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 
 - **Level to beat for figures and beasts:** `korean/props/statues/statue_haetae` and `latin_american/architecture/carvings/jaguar_head` (`thumb.png`). Their script `tools/designs/he01.py` has `Field`, `view` and `drape`: they place grooves, ridges and scales on a blended surface. Import them.
 
+- **Decoration on a bulge** (beads on a pouch, paint on a mask): one layer per colour, all its patches as straight prisms in ONE group, clipped once by ONE cheap inflated copy of the body (a single ellipsoid or rounded cube, 0.5% larger). Not the whole body again for every patch: two bags got 300 shapes that way.
+
 ## Known traps
 - `mode: "paint"` shows nothing in the render: do not use it. Make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
