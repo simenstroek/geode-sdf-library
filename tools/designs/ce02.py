@@ -334,7 +334,7 @@ def brooch_gold():
            cyl("hinge", [along(.92)[0], along(.92)[1], .014], .017, .030, GOLD, axis="z", round=.2)]
     about = ("Mass: penannular ring with raised lips, gap at the bottom between two round terminals holding amber cabochons, a square crest on top, a long pin across with a flared head. "
              "Cut: the gap, bezels, crest eye, head panel. Repeat: zigzag relief round the band. Symmetry: ring mirrored, pin diagonal. Stands on the pin point and terminals.")
-    t = tags("brooch", ["penannular brooch", "cloak pin", "gold brooch", "amber brooch"], "surface", {"Gold": "gold", "Amber": "gemstone"}, scale=3)
+    t = tags("brooch", ["penannular brooch", "cloak pin", "gold brooch", "amber brooch"], "surface", {"Gold": "gold", "Amber": "amber"}, scale=3)
     lift = p0[1]-.004
     layers = [L("Gold", body + term + crest + pin, .3, 1), L("Amber", amber, .15)]
     return about, t, [{**x, "shapes": [grp("Lift", x["shapes"], at=[0, -lift, 0])]} for x in layers]

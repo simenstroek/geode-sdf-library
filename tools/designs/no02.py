@@ -204,7 +204,7 @@ def tankard():
                        grp("nails", [ball("r", [0, 0, 0], .019, IRON_L)], at=[0, y, 0], rotate=[0, 18, 0], repeat=rad(7, r(y)+.009, "y"))])
     metal = [hoop("hoop_up", .292, .04), hoop("hoop_low", .068, .042)]
     t = tags("tankard", "surface", {"Wood": mat("oak"), "Metal": mat("wrought_iron")}, aka=["mug", "drinking cup", "ale mug", "stein"], setting=["tavern", "home"], scale=2,
-             sockets={"drink": {"for": "wine", "at": [0, .34, 0], "size": .2}})
+             sockets={"drink": {"for": "ale", "at": [0, .34, 0], "size": .2}})
     return ("Mass: a staved cup, wider at the foot. Cut: hollow inside, fourteen stave joints. Added: two riveted hoops and a sawn wooden D handle with a thumb rest, one piece.",
             t, [L("Wood", wood, .7), M("Metal", metal)])
 
