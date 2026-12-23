@@ -67,8 +67,8 @@ def armour_bipyramid():
 
 def armour_lapped_column():
     P = 1/3
-    mid = [(-.19, -.205), (.19, -.205), (.27, -.125), (.27, .17), (-.27, .17), (-.27, -.125)]
-    ear = [(.25, -.175), (.4, -.175), (.45, -.125), (.45, .11), (.4, .16), (.25, .16)]
+    mid = [(-.19, -.205), (.19, -.205), (.27, -.125), (.27, .16), (-.27, .16), (-.27, -.125)]
+    ear = [(.25, -.205), (.4, -.205), (.45, -.155), (.45, .11), (.4, .16), (.25, .16)]
     ang = math.degrees(math.atan2(.05, .395))                      # face falls back towards the top, so each plate laps the one below
     ny, nz = math.sin(math.radians(ang)), math.cos(math.radians(ang))
     def face(q, z): return [(x, y, z - y*ny/nz) for x, y in q]
@@ -77,15 +77,13 @@ def armour_lapped_column():
         return grp(n, [xy("body", q, 0, z+.06, c, .008), cut("lap", [0, 0, z], [0, ny, nz], c)])
     plate = grp("plate", [
         tilted("centre", mid, .12, HULL), grp("ears", [tilted("ear", ear, .09, HULL)], mirror="x"),
-        seam("lines", [fol("face", face(mid, .12), [.035, .035, .035, .045, .035, .035], corner=.015),
-                       span("run_down", -.06, .06, -.4, -.08, .0, .3, blend=.015),
-                       grp("ear_l", [fol("ear_face", face(ear, .09), [.03, .03, .03, .03, .03, 0], corner=.012, open=[5])], mirror="x")], .007),
+        grp("pocket", [xy("outline", inset(mid, [.055]*6), .02, .4, HULL, .012), cut("floor", [0, 0, .1], [0, -ny, -nz], HULL)], mode="sub", blend=.004),
         grp("bolts", [bolt("b", [sx, -.12, .09+.12*ny/nz-.002], .016) for sx in (.385,)], mirror="x")])
     col = grp("column", [grp("stack", [plate], at=[0, -.5+.205+P, 0], repeat=lin(ny=3, sy=P)),
                          span("tile_top", -.6, .6, .5, .8, -.1, .4, HULL, mode="sub")])
-    back = [span("backer", -.36, .36, -.45, .5, 0, .06, FRAME, round=.05)]
-    return ("Lapped plate column, 0.9 x 1.0 m, tiles upward: three plates with chamfered tongues, each lapping the one below, clipped side ears, "
-            "outlines parallel to each plate's edges with one joint running square over the tongue's lip. Back flat on z = 0.",
+    back = [span("backer", -.36, .36, -.5, .5, 0, .06, FRAME, round=.05)]
+    return ("Lapped plate column, 0.9 x 1.00 m, tiles upward at a 1.00 m pitch: three plates with chamfered tongues, each lapping the one below, clipped side ears, "
+            "a sunk panel following each chamfered outline. Back flat on z = 0.",
             [L("Hull", [col], .55, .5), L("Frame", back, .5, .5)])
 
 
@@ -115,51 +113,55 @@ def armour_octagon_framed():
 
 def armour_triangle():
     R = .55
-    v = [(R*math.cos(math.radians(a)), R*math.sin(math.radians(a))) for a in (-30, 90, 210)]
+    def tri(r): return [(r*math.cos(math.radians(a)), r*math.sin(math.radians(a))) for a in (-30, 90, 210)]
+    v = tri(R)
     q = []
     for i in range(3):
         p, a, b = v[i], v[i-1], v[(i+1) % 3]
         for o in (a, b):
             l = math.dist(p, o); q.append((p[0]+(o[0]-p[0])*.1/l, p[1]+(o[1]-p[1])*.1/l))
-    # edges: even = corner tips, odd = long sides
-    d = [.075, .135]*3; z0, z1 = .045, .13
-    side, topf = facets(q, d, z0, z1)
+    d = [.075, .11]*3; z0, z1 = .045, .13                      # edges: even = corner tips, odd = long sides
+    side, _ = facets(q, d, z0, z1)
+    # corner cap: a wedge from the gap's corner whose two faces are square to the two bars
+    cap = xy("cap", [(0, .28), (.52, .58), (-.52, .58)], -.1, .3, DARK, .002)
     hull = [boss("boss", q, d, z0, z1),
-            fol("plate", topf, .022, HULL_L, .03, corner=.015),
-            grp("inlays", [fol(f"slot{i}", side[i], [.035, .06, .028, .06], FRAME, .04, corner=.008) for i in (1, 3, 5)], mode="sub"),
-            # one joint from the raised plate square over each corner tip
-            seam("lines", [grp("tips", [grp("one", [span("j", -.032, .032, .262, .8, -.1, .3, blend=.012)], repeat=rad(3, 0, "z"))], rotate=[0, 0, 0])])]
+            xy("gap", tri(.28), .098, .3, DARK, .006, mode="sub"),
+            xy("plate", tri(.232), .08, z1+.012, HULL_L, .006),
+            grp("inlays", [fol(f"slot{i}", side[i], [.038, .15, .032, .15], FRAME, .04, corner=.008) for i in (1, 3, 5)], mode="sub"),
+            seam("lines", [grp("caps", [grp("one", [cap], repeat=rad(3, 0, "z"))])])]
     u = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in (90, 210, 330)]
-    metal = bolts("plate", [(x*.17, y*.17) for x, y in u], z1+.015, .016)
-    return ("Triangle armour plate, 0.87 m: a clipped triangle with deep bevels, a raised centre plate parallel to the edges, a sunk inlay in each long "
-            "bevel and a joint running square from the centre plate over each clipped corner. Back flat on z = 0.",
+    metal = [cyl(f"bolt{i}", [x*.14, y*.14, z1+.016], .016, .016, STEEL, axis="z", round=.3) for i, (x, y) in enumerate(u)]
+    return ("Triangle armour plate, 0.87 m: three bevelled edge bars, each with a sunk inlay, meet in three plain chamfered corner caps jointed square to "
+            "the bars; a raised centre plate with an even gap all round. Back flat on z = 0.",
             [L("Hull", hull, .55, .5), L("Metal", metal, .35, .9)])
 
 
 def armour_spine():
-    R, cz = 1.0, -.89
+    R, cz, T = 1.0, -.89, 35                                  # skin radius and centre; rib slope below level
     def skin(n, g, c=HULL, **k): return cyl(n, [0, 0, cz], R+g, 1.0, c, **k)
     def zs(x, g=0): return cz + math.sqrt((R+g)**2 - x*x)
-    wings = grp("wings", [skin("skin", 0), span("front", -.45, .45, -.47, .47, .0, .4, HULL, mode="intersect", round=.03),
-                          # row joints square to the long edges, with 45 degree root
-                          grp("rows", [span("g", .15, .6, -.008, .008, .02, .3, DARK, mode="sub")], at=[0, -.235, 0], mirror="x", mode="sub"),
-                          span("row_m", -.6, .6, -.008, .008, .02, .3, DARK, mode="sub"),
-                          span("row_t", -.6, .6, .227, .243, .02, .3, DARK, mode="sub")])
-    outline = grp("cut", [span("p", .23, .395, .03, .205, .02, .4, HULL_L, round=.1),
-                          box("c", [.395, .205, .2], [.05, .05, 1], HULL_L, mode="sub", rotate=[0, 0, 45])], mode="intersect")
-    raised = grp("pads", [skin("s", .016, HULL_L), outline], mirror="xy", blend=.004)
-    lines = seam("lines", [grp("side", [span("a", .23, .395, .275, .435, -.1, .4, round=.1), span("b", .23, .395, -.435, -.275, -.1, .4, round=.1)], mirror="x")])
-    seg = grp("vertebra", [boss("cap", [(-.165, -.14), (.165, -.14), (.165, .14), (-.165, .14)], [.0, .055, .03, .055], .13, .2, HULL, .008, sym="x"),
-                           seam("v", [span("face", -.085, .085, -.085, .085, .12, .4, round=.1), span("tongue", -.04, .04, -.3, -.05, .12, .4)], .007)])
-    spine = grp("spine", [grp("stack", [seg], at=[0, -.09, 0], repeat=lin(ny=3, sy=.24))])
-    head = grp("head", [boss("block", [(-.19, .25), (.19, .25), (.19, .5), (-.19, .5)], [.04, .05, .04, .05], .15, .235, HULL, .008, sym="x"),
-                        span("channel", -.085, .085, .2, .6, .205, .4, FRAME, mode="sub", round=.1)])
-    frame = [span("keel", -.18, .18, -.48, .48, 0, .135, FRAME, round=.05)]
-    metal = [grp("b", [grp("col", [bolt("h", [.415, 0, zs(.415)-.006], .014)], repeat=lin(ny=4, sy=.233))], mirror="x"),
-             grp("hb", [bolt("h", [.12, .3, .235], .015), bolt("i", [.12, .45, .235], .015)], mirror="x")]
-    return ("Spine armour, 0.9 x 0.97 m: curved side skins in four rows with raised pads that bend with them, a keel carrying three lapping vertebra plates "
-            "and a channelled head block. Lines square or parallel to the edges; each vertebra's joint runs on over its lower facet. Back flat on z = 0.",
-            [L("Hull", [wings, raised, lines, spine, head], .55, .5), L("Frame", frame, .5, .5), L("Metal", metal, .35, .9)])
+    wings = grp("wings", [skin("skin", 0), span("front", -.45, .45, -.47, .47, .0, .4, HULL, mode="intersect", round=.03)])
+    t = math.tan(math.radians(T))
+    def on_skin(n, g, kids, x0, x1):
+        return grp(n, [skin("grown", g, HULL_L), grp("shape", kids, mode="intersect", blend=.012, chamfer=True),
+                       span("clip", x0, x1, -.47, .47, .02, .4, HULL_L, mode="intersect")])
+    # ribs leave each block at T degrees down; the pads between them are parallelograms on the same slope
+    ribs_ = grp("ribs", [on_skin("rib", .026, [grp("row", [box("bar", [0, 0, .15], [.6, .036, .5], HULL_L, rotate=[0, 0, -T])],
+                                                  at=[.3, .0375-.15*t, 0], repeat=lin(ny=4, sy=.245))], .13, .45)], mirror="x")
+    pads = grp("pads", [on_skin("pad", .016, [grp("row", [box("para", [0, 0, .15], [.6, .158*math.cos(math.radians(T)), .5], HULL_L, rotate=[0, 0, -T])],
+                                                  at=[.3, .0375-.15*t+.1225, 0], repeat=lin(ny=4, sy=.245))], .205, .39)], mirror="x")
+    ang = math.atan2(.03, .22)
+    seg = grp("vertebra", [boss("wedge", [(-.13, -.11), (.13, -.11), (.18, .11), (-.18, .11)], [.02, .075, .015, .075], .145, .22, HULL, .006, sym="x"),
+                           cut("lap", [0, 0, .202], [0, math.sin(ang), math.cos(ang)], HULL)])
+    spine = grp("spine", [grp("stack", [seg], at=[0, -.115, 0], repeat=lin(ny=3, sy=.245))])
+    head = grp("head", [boss("block", [(-.19, .265), (.19, .265), (.19, .49), (-.19, .49)], [.03, .075, .03, .075], .145, .235, HULL, .006, sym="x"),
+                        span("channel", -.075, .075, .2, .6, .205, .4, FRAME, mode="sub", round=.1)])
+    frame = [span("keel", -.14, .14, -.48, .48, 0, .14, FRAME, round=.05)]
+    metal = [grp("b", [grp("col", [bolt("h", [.418, 0, zs(.418)-.006], .014)], repeat=lin(ny=4, sy=.233))], mirror="x"),
+             grp("hb", [bolt("h", [.105, .31, .235], .015), bolt("i", [.105, .445, .235], .015)], mirror="x")]
+    return ("Spine armour, 0.9 x 0.97 m: three separate wedge vertebrae with 45 degree sides, each lapping the gap to the next, and a channelled head block "
+            "on a keel; curved side skins with ribs running out and down from each block and chamfered parallelogram pads between them. Back flat on z = 0.",
+            [L("Hull", [wings, ribs_, pads, spine, head], .55, .5), L("Frame", frame, .5, .5), L("Metal", metal, .35, .9)])
 
 
 # ---------------------------------------------------------------- half shells (axis along x, open at z = 0)
@@ -210,35 +212,36 @@ def shell_half_banded():
 def shell_half_plated():
     skin = grp("skin", [tube("t", RI, RO, -LEN/2, LEN/2, HULL), half()])
     lips = grp("lips", [tube("lip", RI+.02, RO+.018, .415, LEN/2, HULL_L), half(HULL_L)], mirror="x")
-    # two circumferential joints that jog at 45 degrees, and axial joints that change height from plate to plate
-    centre = [(-.17, -.7), (.17, -.7), (.17, .02), (.13, .06), (-.17, .06)]
-    lines = seam("lines", [xy("centre", centre, -.1, .7), span("upper", -.17, .13, 0, .7, -.1, .7),
-                           span("ax_l", -.7, -.17, -.7, -.17, -.1, .7, round=.05),
-                           span("ax_r", .17, .7, -.7, .19, -.1, .7, round=.05)], .01)
-    hatch = on_shell("hatch", [span("a", -.12, .09, -.2, .2, -.1, .7, HULL_L, round=.08),
-                              box("c", [.09, -.2, .3], [.07, .07, 1], HULL_L, mode="sub", rotate=[0, 0, 45]),
-                              box("d", [-.12, .2, .3], [.07, .07, 1], HULL_L, mode="sub", rotate=[0, 0, 45])], .014)
-    metal = [rows("j0", -.205, RO, 4, 18), rows("j1", .215, RO, 4, 18), grp("hb", [rows("e", .44, RO+.018, 4, 18)], mirror="x")]
+    # joints round the ring (one side jogs at 45 degrees) and along the axis at a different height on each plate
+    centre = [(-.17, -.7), (.17, -.7), (.17, .09), (.085, .175), (-.17, .175)]
+    lines = seam("lines", [xy("centre", centre, -.1, .7), span("upper", -.17, .085, 0, .7, -.1, .7),
+                           span("ax_l", -.7, -.17, -.7, .24, -.1, .7, round=.05),
+                           span("ax_r", .17, .7, -.7, .15, -.1, .7, round=.05)], .02)
+    pads = on_shell("pads", [grp("hatch", [span("a", -.125, .06, .045, .255, -.1, .7, HULL_L, round=.08),
+                                           box("c", [.06, .045, .3], [.07, .07, 1], HULL_L, mode="sub", rotate=[0, 0, 45]),
+                                           box("d", [-.125, .255, .3], [.07, .07, 1], HULL_L, mode="sub", rotate=[0, 0, 45])]),
+                             span("crown", -.125, .045, .31, .7, .05, .7, HULL_L, round=.04)], .016)
+    metal = [rows("j0", -.205, RO, 3, 24), rows("j1", .215, RO, 3, 24), grp("hb", [rows("e", .44, RO+.018, 3, 24)], mirror="x")]
     return ("Half-pipe shell, plated, 0.93 m long, 0.42 m radius, open on z = 0: skin plates with joints round the cylinder (one stepped at 45 degrees) and along its axis, "
-            "offset from plate to plate, a raised hatch bending with the skin, rolled end lips, bolt rows. Inside: ribs under the joints and holed mounting strips.",
-            [L("Hull", [skin, lips, lines, hatch], .55, .5), L("Frame", ribs((-.17, .17)) + [lugs()], .5, .5), L("Metal", metal, .35, .9)])
+            "offset from plate to plate, a raised hatch and a crown plate bending with the skin, rolled end lips, bolt rows. Inside: ribs under the joints and holed mounting strips.",
+            [L("Hull", [skin, lips, lines, pads], .55, .5), L("Frame", ribs((-.17, .17)) + [lugs()], .5, .5), L("Metal", metal, .35, .9)])
 
 
 def shell_segmented():
     skin = grp("skin", [tube("t", RI, RO-.012, -LEN/2, LEN/2, HULL), half()])
-    w = .07
-    def tongue(n, x, y, g, **k):                                    # 45 degree nose
-        return grp(n, [span("t", x-.03, x+.075+g, y-.085-g, y+.085+g, -.1, .7, HULL_L),
-                       box("c", [x+.075+g, y+.085+g, .3], [.07, .07, 1], HULL_L, mode="sub", rotate=[0, 0, 45]),
-                       box("d", [x+.075+g, y-.085-g, .3], [.07, .07, 1], HULL_L, mode="sub", rotate=[0, 0, 45])], **k)
-    one = grp("band_o", [span("b", -w, w, -.7, .7, -.1, .7, HULL_L), grp("tongues", [tongue("t", w, .17, 0)], mirror="y"),
-                         grp("notches", [tongue("n", -w, .17, .016)], mirror="y", mode="sub")])
+    P, w, D, y, b, g = .21, .09, .06, .25, .115, .018            # pitch, half width, tab depth, tab height, half base, gap
+    def tab(n, x0, x1, b, **k):                                   # trapezoid, 45 degree sides, flat end along the ring
+        return grp(n, [span("t", x0, x1, y-b, y+b, -.1, .7, HULL_L),
+                       box("c", [x1, y+b, .3], [D*2**.5, D*2**.5, 1], HULL_L, mode="sub", rotate=[0, 0, 45]),
+                       box("d", [x1, y-b, .3], [D*2**.5, D*2**.5, 1], HULL_L, mode="sub", rotate=[0, 0, 45])], **k)
+    one = grp("band_o", [span("b", -w, w, -.7, .7, -.1, .7, HULL_L), tab("tab", w-.03, w+D, b),
+                         tab("notch", w-P-.03, w+D+g-P, b+g*(2**.5-1), mode="sub")])
     bands = grp("bands", [tube("ring", RI+.02, RO+.03, -.6, .6, HULL_L),
-                          grp("outlines", [grp("row", [one], repeat=lin(nx=4, sx=.215))], mode="intersect"), half(HULL_L)])
-    lines = seam("lines", [span("crown", -.7, .7, -.06, .06, -.1, .7, round=.1)], .009)
-    metal = [grp("rv", [grp("row", [rows("b", 0, RO+.03, 6, 14)], at=[.035, 0, 0], repeat=lin(nx=4, sx=.215))])]
-    return ("Segmented sleeve, 0.93 m long, 0.43 m radius, open on z = 0: four raised bands that interlock by 45 degree tongues and notches over a half sleeve, "
-            "one joint along the crown crossing every band. Inside: ribs and holed mounting strips.",
+                          grp("outlines", [grp("row", [one], repeat=lin(nx=4, sx=P))], mode="intersect", blend=.01, chamfer=True), half(HULL_L)])
+    lines = seam("lines", [span("joint", -.7, .7, -.7, .06, -.1, .7, round=.02)], .012)
+    metal = [grp("rv", [grp("row", [rows("b", 0, RO+.03, 6, 14)], at=[.035, 0, 0], repeat=lin(nx=4, sx=P))])]
+    return ("Segmented sleeve, 0.93 m long, 0.43 m radius, open on z = 0: four bevelled bands over a half sleeve, each locking into the next with one 45 degree trapezoid tab, "
+            "one joint along the axis crossing every band. Inside: ribs and holed mounting strips.",
             [L("Hull", [skin, bands, lines], .55, .5), L("Frame", ribs((-.23, 0, .23)) + [lugs()], .5, .5), L("Metal", metal, .35, .9)])
 
 
