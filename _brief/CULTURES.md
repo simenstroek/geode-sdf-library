@@ -34,6 +34,8 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 - **Soft things** (hide, leather, cloth bags, pouches, cushions): pillowy, never a box. Start from a flattened ellipsoid or a strongly rounded cube with real blends, faces bulging, edges pinched thin at the seams, corners pulled in, flap lying over the bulge with its own curve, a sag or two. Straps and cords bend.
 - **Glaze and polish:** low roughness (.2 to .35) on glazed, lacquered and polished layers.
 
+- **Level to beat for figures and beasts:** `korean/props/statues/statue_haetae` and `latin_american/architecture/carvings/jaguar_head` (`thumb.png`). Their script `tools/designs/he01.py` has `Field`, `view` and `drape`: they place grooves, ridges and scales on a blended surface. Import them.
+
 ## Known traps
 - `mode: "paint"` shows nothing in the render: do not use it. Make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
