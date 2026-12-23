@@ -14,93 +14,78 @@ def beam(n, a, b, w, h, c, **k):
     return box(n, [a[0], (a[1]+b[1])/2, (a[2]+b[2])/2], [w, h, math.hypot(dy, dz)], c, rotate=[-math.degrees(math.atan2(dy, dz)), 0, 0], **k)
 def spline(n, pts, c, **k): return {"name": n, "color": c, "blend": 0, "points": [list(p) for p in pts], **k}
 
-# ---- the boat hull: bow +x, transom -x. Plan = two big leaning arcs, strakes = concentric rings in side view ----
-A, B, X0, FL = 1.4, .45, -.15, 20          # half length and half beam of the plan arcs at y 0, their centre, flare
-PR = (A*A+B*B)/(2*B); CZ = PR-B; YC = 6.6    # arc radius, its centre offset, radius of the rocker / sheer
-STERN, H = -1.5, .55
-BANDS = [(0, .11, -.15), (.11, .22, -.07), (.22, .33, -.025), (.33, .44, .012), (.44, .55, .045)]
+# ---- the boat hull: bow +x. One smooth solid = plan arcs ^ round section ^ rocker ^ raked transom, sheer cut from above ----
+PB, PA, X0, FL = .72, 1.78, -.1, 8          # plan arcs: half beam, half length, centre, lean (rakes the stem)
+PR = (PA*PA+PB*PB)/(2*PB); CZ = PR-PB
+SR = .70                                   # section: a circle of this radius resting on y 0 (rounded bilge)
+RK, H = 5.4, .55                           # rocker radius; gunwale height amidships
+STERN = -1.45
 
-def lens(g, c): 
-    one = lambda n, s, **k: cyl(n, [X0, 0, -s*CZ], PR+g, 4, c, rotate=[s*FL, 0, 0], **k)
-    return [one("side_a", 1), one("side_b", -1, mode="intersect"), box("bounds", [.15, .4, 0], [3.7, 1.8, 1.8], c, mode="intersect")]
-def band(lo, hi, c):
-    """Clip everything before to the curved layer lo..hi (heights at mid length)."""
-    out = [cyl("under", [0, YC, 0], YC-lo, 4, c, axis="z", mode="intersect")]
-    if hi is not None: out.append(cyl("over", [0, YC, 0], YC-hi, 5, c, axis="z", mode="sub"))
-    return out
-def aft(off, c): return grp("transom", [box("fwd", [3+off, 0, 0], [6, 5, 4], c)], at=[STERN, 0, 0], rotate=[0, 0, 8], mode="intersect")
-def half(x, y, g): return math.sqrt((PR+g)**2-(x-X0)**2)-CZ+y*tan(FL)
-def sheer(x): return YC-math.sqrt((YC-H)**2-x*x)
-def bowx(y, g): return X0+math.sqrt((PR+g)**2-(CZ-y*tan(FL))**2)
-def floor(x): return YC-math.sqrt((YC-.09)**2-x*x)
+def shell(g, c, aft=0):
+    """The hull solid grown by g (negative: the inside). aft moves the transom forward."""
+    one = lambda n, k, **q: cyl(n, [X0, 0, -k*CZ], PR+g, 3, c, rotate=[k*FL, 0, 0], **q)
+    return [one("port", 1), one("starboard", -1, mode="intersect"), cyl("bilge", [0, SR, 0], SR+g, 4.4, c, axis="x", mode="intersect", blend=.12),
+            cyl("rocker", [0, RK, 0], RK+g, 2, c, axis="z", mode="intersect", blend=.12),
+            grp("transom", [box("fwd", [2.2, .5, 0], [4.4, 2.4, 2], c)], at=[STERN+aft, 0, 0], rotate=[0, 0, 9], mode="intersect")]
+def sheer(x, rs): return H+rs-math.sqrt(rs*rs-x*x)
+def over(rs, d, c, mode="sub"):
+    """Circle of the sheer line, lowered d below it: sub removes what is above, intersect keeps it."""
+    return cyl("sheer", [0, H+rs, 0], rs+d, 3, c, axis="z", mode=mode)
 
-def hull(flat=None):
-    """Strakes, keel, stem and gunwale. flat: cut the gunwale level at that height (the upturned boat lies on it)."""
-    strakes = [grp(f"strake{i}", lens(g, c)+band(lo-.004, hi, c)+[aft(0, c)]) for i, ((lo, hi, g), c) in enumerate(zip(BANDS, [OAK_D, OAK, OAK_L, OAK, OAK_L]))]
-    if flat: strakes[-1] = grp("strake4", lens(.045, OAK_L)+band(.44, None, OAK_L)+[aft(0, OAK_L)])
-    keel = grp("keel", [box("web", [-.05, .4, 0], [3.0, 1.1, .08], OAK_D)]+band(-.04, .08, OAK_D)+[aft(-.03, OAK_D)])
+def hull(rs, inside=True):
+    k = shell(0, OAK)+[over(rs, 0, OAK)]
+    k += [cyl(f"plank{i}", [0, H+rs, 0], rs+d, 3, OAK_D, axis="z", mode="seam", blend=.024, chamfer=True) for i, d in enumerate((.11, .21, .31, .41))]
+    if inside: k.append(grp("inside", shell(-.045, OAK_L, .06), mode="sub"))
+    keel = grp("keel", [cyl("under", [0, RK, 0], RK+.045, .075, OAK_D, axis="z"), box("ends", [-.02, .4, 0], [2.9, 1.2, .2], OAK_D, mode="intersect"),
+                        cyl("over", [0, RK, 0], RK-.04, 1, OAK_D, axis="z", mode="sub")])
     pts = []
-    for y in (.0, .12, .27, .42, H+.02, H+.13):          # stem post up the meeting line of the two sides
-        x = bowx(y, .02)
-        for _ in range(3): x = bowx(min(y+sheer(x)-H, .9), .02)
-        pts.append([x, y+sheer(x)-H, 0, .045])
-    pts[0] = [1.15, .1, 0, .045]
-    return [grp("strakes", strakes), keel, spline("stem", pts, OAK_D, curvature=.6, spline_behavior="smooth")]
+    for y in (None, .3, .45, "top", "cap"):
+        if y is None: pts.append([1.32, RK-math.sqrt(RK*RK-1.32**2), 0, .045]); continue
+        x = 1.65
+        for _ in range(8):
+            yy = y if not isinstance(y, str) else sheer(x, rs)+(.11 if y == "cap" else 0)
+            x = X0+math.sqrt(PR**2-(CZ-yy*tan(FL))**2)
+        pts.append([x, yy, 0, .042])
+    rail = grp("gunwale", shell(.028, OAK_D, -.015)[:3]+[shell(0, OAK_D, -.015)[4], over(rs, .045, OAK_D, "intersect"), over(rs, -.022, OAK_D),
+                                                          grp("open", shell(-.07, OAK_D, .08), mode="sub")])
+    return [grp("shell", k), keel, spline("stem", pts, OAK_D, curvature=.6, spline_behavior="smooth"), rail]
 
-def rail(flat=None):
-    clip = [box("level", [0, flat-.03, 0], [5, .07, 3], OAK_D, mode="intersect")] if flat else band(H-.045, H+.025, OAK_D)
-    return grp("gunwale", lens(.085, OAK_D)+clip+[aft(-.02, OAK_D), grp("inside", lens(-.075, OAK_D)+[aft(.09, OAK_D)], mode="sub")])
-
-def core(n, shrink, c, **k):
-    """The hull's inside, stepping with the strakes: each layer is its strake's outline pulled in by shrink."""
-    return grp(n, [grp(f"layer{i}", lens(g-shrink, c)+band(max(lo-.012, .09), None if hi == H else hi, c)) for i, (lo, hi, g) in enumerate(BANDS)]
-               + [aft(.04+shrink/2, c)], **k)
-
+RS = 6.0
 def rowboat():
-    hollow = core("hollow", .055, OAK, mode="sub")
-    ribs = grp("ribs", [core("outer", .045, OAK_D), core("inner", .095, OAK_D, mode="sub"), box("below_rail", [0, 0, 0], [5, 2*(H+.2), 3], OAK_D, mode="intersect"),
-        band(H-.02, None, OAK_D)[0] | {"name": "not_above", "mode": "sub"},
-        grp("slabs", [box("slab", [0, .5, 0], [.07, 1.4, 2], OAK_D)], at=[.04, 0, 0], repeat=lin(nx=7, sx=.42), mode="intersect")])
-    seats = []
-    for i, (x, w, y) in enumerate(((-1.24, .34, .36), (-.55, .2, .37), (.3, .2, .37), (1.1, .18, .42))):
-        seats.append(grp(f"seat{i}", [box("plank", [x, y, 0], [w, .055, 1.5], PLANK, round=.15)]+[grp("fit", lens(-.01, OAK_L), mode="intersect")]))
-    keel_fl = box("floorboard", [-.1, .1, 0], [1.6, .025, .3], OAK_L, round=.2)
-    stern_knee = box("transom_cap", [STERN-.075, sheer(1.5)-.005, 0], [.1, .05, 2*half(STERN, sheer(1.5), .07)], OAK_D, round=.2)
-    def oar(n, grip, tip, roll):
-        d = [b-a for a, b in zip(grip, tip)]; l = math.sqrt(sum(v*v for v in d)); u = [v/l for v in d]
-        at = lambda t: [a+v*t for a, v in zip(grip, u)]
-        return grp(n, [cyl("shaft", [0, 0, 0], 0, 0, OAK_L) | {"from": at(0), "to": at(l-.42), "radius": .028, "at": None},
-                       cyl("handle", [0, 0, 0], 0, 0, PLANK) | {"from": at(0), "to": at(.3), "radius": .036, "at": None},
-                       spline("blade_neck", [at(l-.6)+[.028], at(l-.38)+[.035]], OAK_L),
-                       box("blade", at(l-.23), [.5, .032, .17], PLANK, round=.4, rotate=[roll, -math.degrees(math.atan2(u[2], u[0])), math.degrees(math.asin(u[1]))])])
-    def clean(g):
-        for s in g["children"]:
-            if s.get("at", 0) is None: del s["at"], s["size"]
-        return g
-    # oar 1: grip over the middle seat, rests on the near gunwale, blade on the ground
-    zg = half(.62, sheer(.62), .05); p = [.62, sheer(.62)+.05, zg]; t = [1.12, .04, zg+.72]
-    g1 = [a-(b-a)*.95 for a, b in zip(p, t)]
-    # oar 2: grip on the aft seat, over the far gunwale, blade out past the side
-    g2 = [-.62, .425, -.02]; p2 = [.05, sheer(.05)+.048, -half(.05, sheer(.05), .04)]
-    t2 = [a+(b-a)*2.3 for a, b in zip(g2, p2)]
-    body = hull()+[hollow, ribs, rail(), keel_fl, stern_knee]+seats
-    oars = [clean(oar("oar_near", g1, t, 0)), clean(oar("oar_far", g2, t2, 0))]
-    pins = grp("tholes", [cyl("pin", [-.3, sheer(.3)+.06, half(-.3, sheer(.3), .0)], .018, .1, OAK_D, round=.5)], mirror="z")
-    return "Clinker rowboat: two leaning big arcs for the plan, five concentric strakes each proud of the one below, hollowed, ribs, four seats, gunwale, stem and keel, two oars.", [
-        wood([grp("boat", body+[pins]+oars, at=[0, .04, 0])])]
+    ribs = grp("ribs", shell(-.038, OAK_D, .05)+[over(RS, -.0, OAK_D), grp("inner", shell(-.085, OAK_D, .0), mode="sub"),
+                        grp("slabs", [box("slab", [0, .5, 0], [.06, 1.4, 2], OAK_D)], at=[.1, 0, 0], repeat=lin(nx=5, sx=.5), mode="intersect")])
+    boards = grp("floorboards", [grp("strips", [box("board", [0, .2, 0], [1.9, .4, .12], OAK)], repeat=lin(nz=3, sz=.15)),
+                                 cyl("lay", [0, RK, 0], RK-.07, 1, OAK, axis="z", mode="intersect"), cyl("top", [0, RK, 0], RK-.105, 2, OAK, axis="z", mode="sub")])
+    xs, sy = (-.8, -.05, .72), .35
+    seats = grp("thwarts", [box(f"seat{i}", [x, sy, 0], [.2, .045, 1.5], PLANK, round=.15) for i, x in enumerate(xs)]
+                + [box(f"knee{i}", [x, sy-.075, z], [.09, .045, .22], OAK_D, rotate=[-42, 0, 0], mirror="z")
+                   for i, x in enumerate(xs) for z in [math.sqrt(SR**2-(SR-sy+.07)**2)-.1]]
+                + [grp("fit", shell(-.022, PLANK, .02), mode="intersect")])
+    oy = sy+.022+.026
+    def oar(n, z, x0, x1, way):
+        grip, blade = (x0, x1) if way > 0 else (x1, x0)
+        return grp(n, [cyl("shaft", [(x0+x1)/2, oy, z], .028, x1-x0-.1, OAK_L, axis="x", round=.5),
+                       cyl("grip", [grip+way*.14, oy, z], .037, .28, PLANK, axis="x", round=.6),
+                       box("blade", [blade-way*.2, oy-.004, z], [.46, .034, .15], PLANK, round=.45)])
+    lx = -.3; lz = math.sqrt(SR**2-(SR-sheer(lx, RS))**2)-.01
+    locks = grp("oarlocks", [box("horns", [lx, sheer(lx, RS)+.065, lz], [.1, .11, .032], IRON_L, round=.4),
+                             cyl("crook", [lx, sheer(lx, RS)+.125, lz], .03, .1, IRON_L, axis="z", mode="sub")], mirror="z")
+    return "Clinker rowboat: one smooth hull of intersected arcs, hollowed, plank seams following the sheer, keel, stem, gunwale, curved ribs, floorboards, three thwarts on knees, two oars lying inside.", [
+        wood([grp("boat", hull(RS)+[ribs, boards, seats, oar("oar_port", .2, -1.02, 1.12, 1), oar("oar_starboard", -.2, -1.12, 1.02, -1)], at=[0, .045, 0])]),
+        iron([grp("fittings", [locks], at=[0, .045, 0])])]
 
 def rowboat_upturned():
-    top = .52
-    boat = grp("boat", hull(top)+[rail(top)], at=[0, top, 0], rotate=[180, 0, 0])
-    boat["children"][0]["children"]  # strakes
-    # level cut at the gunwale, in the boat's own frame
-    boat["children"] = [grp("body", boat["children"][:3]+[box("ground", [0, top-1, 0], [6, 2, 4], OAK_D, mode="intersect")]), boat["children"][3]]
-    rings, straps = [], []
-    for i, x in enumerate((-.85, -.15, .55)):
-        z = half(x, top, .085)
-        straps.append(box(f"eye{i}", [x, .13, z], [.07, .09, .09], IRON, round=.2))
-        rings.append(grp(f"ring{i}", [cyl("o", [0, 0, 0], .09, .035, IRON_L, axis="z", round=.8), cyl("i", [0, 0, 0], .056, .1, IRON_L, axis="z", mode="sub")], at=[x, .09, z+.06]))
-    return "The rowboat hull turned over, lying on its level gunwale: clinker strakes, keel and stem, three iron mooring rings.", [wood([boat]), iron(straps+rings)]
+    rs, roll = 18, 6
+    under = [(x, sheer(x, rs), z) for x in (-1.2, -.8, -.4, 0, .4, .8, 1.2) for z in (-(math.sqrt(PR**2-(x-X0)**2)-CZ),) if abs(z) > 0]
+    top = max(y*cos(roll)-z*sin(roll) for x, y, z in ((x, y, max(z, -SR)) for x, y, z in under))+.02
+    boat = grp("boat", hull(rs, inside=False), at=[0, top, 0], rotate=[180+roll, 0, 0])
+    loops = []
+    for i, x in enumerate((-.55, .5)):
+        half = math.sqrt(PR**2-(x-X0)**2)-CZ+sheer(x, rs)*tan(FL); half = min(half, math.sqrt(SR**2-(SR-H)**2))+.028
+        y, z = H, -half                                        # boat frame: this side ends up at +z
+        a = math.radians(180+roll); wy, wz = top+y*math.cos(a)-z*math.sin(a), y*math.sin(a)+z*math.cos(a)
+        loops.append(grp(f"loop{i}", [cyl("o", [0, 0, 0], .11, .035, ROPE, axis="z", round=.8), cyl("i", [0, 0, 0], .075, .1, ROPE, axis="z", mode="sub")], at=[x, .11, wz+.018]))
+    return "The rowboat hull turned over, rolled a little onto one gunwale: plank seams, keel and stem, two rope loops.", [wood([boat]), L("Rope", loops, .9)]
 
 def cart_two_wheel():
     R, X, tilt = .55, .76, 5
