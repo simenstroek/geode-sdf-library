@@ -282,9 +282,9 @@ def abacus():
              box("beam", [0, .146, 0], [.39, .016, .036], W, round=.12),
              box("corner", [.195, .012, .0215], [.012, .012, .004], "#c09a45", mirror="x"), box("corner2", [.195, .208, .0215], [.012, .012, .004], "#c09a45", mirror="x")]
     rods = [cyl("rod", [0, .11, 0], .0042, .2, WD, repeat=lin(10, 1, 1, .036, 0, 0))]
-    def bead(n, y, c): return lathe(n, [0, y, 0], [[.006, -.0088], [.0158, -.0022], [.0158, .0022], [.006, .0088]], c, repeat=lin(10, 1, 1, .036, 0, 0))
+    def bead(n, y, c): return cyl(n, [0, y, 0], .0158, .0176, c, round=.85, repeat=lin(10, 1, 1, .036, 0, 0))
     beads = [bead(f"low{i}", .029+i*.0183, BD if i % 2 else BD2) for i in range(5)] + [bead("high0", .163, BD), bead("high1", .1815, BD2)]
-    return spec("Abacus standing on its long edge: a dovetailed frame with a reckoning beam, ten rods, double-cone beads (five below, two above) repeated along the rods, small brass corner plates.",
+    return spec("Abacus standing on its long edge: a dovetailed frame with a reckoning beam, ten rods, rounded beads (five below, two above) repeated along the rods, small brass corner plates.",
                 "abacus", ["counting frame", "jupan", "calculator", "beads"], "surface",
                 [L("Wood", frame+rods, .4), L("Wood_beads", beads, .3)], {"Wood": {"material": "lumber"}, "Wood_beads": {"material": "lumber", "finish": ["lacquered"]}},
                 parts={"beads": {"layers": ["Wood_beads"], "joint": "slide", "pivot": [0, .11, 0], "axis": [0, 1, 0]}})
@@ -292,12 +292,12 @@ def abacus():
 
 def sickle_homi():
     IR, ED, W, WD = "#66605e", "#a9adb0", "#8a5a36", "#5a3822"
-    ctr, Rr, t0, t1, a0, a1 = (-.078, .315, 0), .125, .058, .004, 12, 188
+    ctr, Rr, t0, t1, a0, a1 = (-.082, .315, 0), .128, .064, .004, 18, 180
     u = lambda a: (cos(a), sin(a)); d = [q-p for p, q in zip(u(a0), u(a1))]; m = (t0-t1)/(d[0]**2+d[1]**2); o = [m*x for x in d]
     ri = Rr-(t0+o[0]*u(a0)[0]+o[1]*u(a0)[1])
     blade = [horn("blade", list(ctr), Rr, t0, t1, a0, a1, .014, IR),
              grp("edge", [horn("e", [0, 0, 0], Rr, t0, t1, a0, a1, .017, ED), cyl("back", [o[0], o[1], 0], ri+.013, .1, ED, axis="z", mode="sub")], at=list(ctr)),
-             spl("tang", [(.022, .348, 0, .014), (.046, .31, 0, .013), (.035, .265, 0, .012), (.008, .225, 0, .012), (0, .19, 0, .012)], IR),
+             spl("tang", [(.022, .35, 0, .015), (.046, .31, 0, .014), (.035, .265, 0, .012), (.008, .225, 0, .012), (0, .19, 0, .012)], IR),
              box("heel", [.036, .337, 0], [.035, .032, .014], IR, rotate=[0, 0, -40], round=.2)]
     handle = [lathe("grip", [0, 0, 0], [[.02, 0], [.027, .006], [.027, .02], [.021, .045], [.019, .12], [.022, .18]], W), ring("butt_groove", .022, .028, .04, .0215, WD, mode="sub")]
     ferrule = [cyl("ferrule", [0, .187, 0], .0245, .028, "#4b4d50", round=.15), ring("bead", .196, .203, .027, .018, "#74777a", round=.4)]
@@ -319,8 +319,8 @@ def fan_folding():
         paper.append(grp(f"pleat{i}", [sheet, *clips], rotate=[0, 0, -a]))
     paper = grp("leaf", [grp("pleats", paper), cyl("outer", [0, 0, 0], Ro, .2, P1, axis="z", mode="intersect"), cyl("inner", [0, 0, 0], Ri, .2, P2, axis="z", mode="sub")], at=[0, py, 0])
     def pt(r, a, z=.0075): return (r*sin(a), py+r*cos(a), z)
-    branch = [spl("twig", [(*pt(.14, 32), .0042), (*pt(.172, 18), .0036), (*pt(.183, 2), .0032), (*pt(.196, -10), .003)], "#6b4a38"),
-              spl("twig2", [(*pt(.172, 18), .0032), (*pt(.2, 9), .003)], "#6b4a38")]
+    tw = [(.14, 32), (.172, 18), (.183, 2), (.196, -10)]
+    branch = [rod(f"twig{i}", pt(*tw[i]), pt(*tw[i+1]), .0028, "#7a5844") for i in range(3)] + [rod("twig_side", pt(.172, 18), pt(.2, 9), .0025, "#7a5844")]
     for i, (r, a) in enumerate(((.2, 9), (.19, -13), (.172, -2), (.163, 24), (.196, 25), (.2, -2), (.15, 38))):
         branch.append(ball(f"blossom{i}", list(pt(r, a, .006)), [.017, .017, .009], RD if i % 3 else "#d8887a"))
     ribs = []
@@ -330,7 +330,7 @@ def fan_folding():
     for sgn, nm in ((-1, "guard_l"), (1, "guard_r")):
         ribs.append(grp(nm, [box("g", [0, .098, 0], [.016, .26, .016], W, round=.25)], at=[0, py, 0], rotate=[0, 0, -sgn*(span/2)]))
     pin = [cyl("pin", [0, py, 0], .011, .03, "#c09a45", axis="z", round=.3)]
-    cord = [spl("cord", [(0, py, .012, .01), (-.004, py-.03, .014, .01), (.008, .07, .012, .01)], RD),
+    cord = [rod("cord", (0, py, .012), (.008, .066, .012), .0052, RD),
             ball("knot", [.008, .068, .012], .026, "#8e3022"), lathe("tassel", [.011, .033, .012], [[.021, -.033], [.017, -.01], [.01, .02], [.007, .032]], RD),
             grp("strands", [box("cut", [0, 0, 0], [.004, .05, .004], "#8e3022")], at=[.011, .015, .012], mode="sub", repeat=rad(9, .019))]
     return spec("Folding fan held open: twenty pleats of paper folded to and fro and clipped to an arc band, a painted blossom branch, thin ribs between two heavier guard sticks, a brass rivet and a red tassel.",
@@ -351,16 +351,17 @@ def cushion_silk():
         A, B = corner(*p), corner(*q); M = [(x+y)/2 for x, y in zip(A, B)]
         M = [M[0]*.97, M[1], M[2]*.97]
         pipe.append(spl(f"pipe{i}", [(*A, .013), (*[(x+y)/2 for x, y in zip(A, M)], .013), (*M, .013), (*[(x+y)/2 for x, y in zip(B, M)], .013), (*B, .013)], S2))
-    seams = [box("diag", [0, .15, 0], [.008, .12, .84], S2, rotate=[0, 45, 0], mode="seam", blend=.008), box("diag2", [0, .15, 0], [.008, .12, .84], S2, rotate=[0, -45, 0], mode="seam", blend=.008)]
+    seams = [grp(f"diag{i}", [box("d", [0, .15, .31], [.008, .14, .2], S2, mode="seam", blend=.008)], rotate=[0, t, 0], mode="seam", blend=.008) for i, t in enumerate((45, 135, 225, 315))]
+    seams = [box(f"diag{i}", [.215*sin(t), .15, .215*cos(t)], [.008, .14, .2], S2, rotate=[0, t, 0], mode="seam", blend=.008) for i, t in enumerate((45, 135, 225, 315))]
     body = [grp("cover", body+seams)]
     def patch(n, col, kids, grow): return grp(n, [*kids, puff("clip", col, grow, mode="intersect")])
-    panel = patch("panel", CR, [box("p", [0, .2, 0], [.3, .2, .3], CR, round=.03)], .012)
-    frame = patch("panel_edge", S2, [box("p", [0, .2, 0], [.33, .2, .33], S2, round=.03), box("h", [0, .2, 0], [.3, .4, .3], S2, mode="sub")], .016)
+    panel = patch("panel", CR, [box("p", [0, .2, 0], [.3, .2, .3], CR, round=.03)], .024)
+    frame = patch("panel_edge", S2, [box("p", [0, .2, 0], [.33, .2, .33], S2, round=.03), box("h", [0, .2, 0], [.3, .4, .3], S2, mode="sub")], .028)
     def spot(n, x, z, r, col): return cyl(n, [x, .2, z], r, .2, col)
-    reds = patch("red", RD, [spot("c", 0, 0, .026, RD)]+[spot(f"r{i}", .085*cos(t), .085*sin(t), .018, RD) for i, t in enumerate((30, 150, 270))], .02)
-    pinks = patch("pink", "#d98a7c", [spot(f"p{i}", .085*cos(t), .085*sin(t), .015, "#d98a7c") for i, t in enumerate((90, 210, 330))], .02)
-    greens = patch("green", GR, [grp("l", [S("sphere", "leaf", [.052, .2, 0], [.04, .3, .02], GR)], rotate=[0, t, 0]) for t in (0, 60, 120, 180, 240, 300)], .02)
-    heart = patch("heart", G, [spot("h", 0, 0, .012, G)], .026)
+    reds = patch("red", RD, [spot("c", 0, 0, .026, RD)]+[spot(f"r{i}", .085*cos(t), .085*sin(t), .018, RD) for i, t in enumerate((30, 150, 270))], .032)
+    pinks = patch("pink", "#d98a7c", [spot(f"p{i}", .085*cos(t), .085*sin(t), .015, "#d98a7c") for i, t in enumerate((90, 210, 330))], .032)
+    greens = patch("green", GR, [grp("l", [S("sphere", "leaf", [.052, .2, 0], [.04, .3, .02], GR)], rotate=[0, t, 0]) for t in (0, 60, 120, 180, 240, 300)], .032)
+    heart = patch("heart", G, [spot("h", 0, 0, .012, G)], .038)
     def tassel(n, sx, sz):
         x, z = sx*a*1.0, sz*a*1.0
         return grp(n, [ball("knot", [x, cy-.006, z], .036, S2), lathe("brush", [x+sx*.012, .034, z+sz*.012], [[.028, -.034], [.022, -.01], [.012, .022], [.009, .04]], S1)])
@@ -372,7 +373,7 @@ def cushion_silk():
 
 def pipe_gombangdae():
     W, WD, B, BD = "#7a3524", "#4f2016", "#c09a45", "#8a6c2e"
-    stem = [cyl("stem", [0, .34, 0], .0135, .52, W), ring("node", .235, .25, .0168, .006, WD, round=.4), ring("node2", .40, .415, .0168, .006, WD, round=.4)]
+    stem = [cyl("stem", [0, .34, 0], .0158, .52, W), ring("node", .235, .25, .019, .006, WD, round=.4), ring("node2", .40, .415, .019, .006, WD, round=.4)]
     mouth = [lathe("mouth", [0, 0, 0], [[.011, 0], [.015, .006], [.015, .018], [.008, .032], [.011, .07], [.016, .078], [.016, .1]], B),
              ring("mouth_band", .086, .092, .0185, .008, BD, round=.3)]
     head = [cyl("socket", [0, .605, 0], .0175, .055, B, round=.12), ring("band", .575, .59, .021, .01, BD, round=.3), ring("band2", .625, .636, .02, .01, BD, round=.3),
@@ -461,17 +462,17 @@ def handbell_brass():
 
 def mat_rolled():
     S1, S2, SD, RP, RD = "#cdb06a", "#bb9a55", "#8a6e38", "#e0cfa0", "#b0905c"
-    R0, ln, cy = .13, .82, .132
+    R0, ln, cy = .152, .68, .154
     pts = []
     for j in range(22):
-        t = j/21; a = 360*2.6*t-90; r = .115-.10*t
+        t = j/21; a = 360*2.6*t-90; r = .134-.118*t
         pts.append((0, cy+r*sin(a), r*cos(a), .0085))
     def groove(n, x): return spl(n, [(x, y, z, w) for _, y, z, w in pts], SD, mode="sub")
     roll = [cyl("roll", [0, cy, 0], R0, ln, S1, axis="x", round=.05),
-            grp("flap", [box("f", [0, 0, 0], [ln, .028, .09], S2, round=.3)], at=[0, cy+.098, .075], rotate=[38, 0, 0]),
+            grp("flap", [box("f", [0, 0, 0], [ln, .028, .09], S2, round=.3)], at=[0, cy+.115, .087], rotate=[38, 0, 0]),
             grp("warp", [box("slat", [0, 0, 0], [ln+.1, .008, .008], SD)], at=[0, cy, 0], mode="sub", repeat=rad(34, R0, "x")),
-            box("weft", [0, cy, 0], [.006, .4, .4], SD, mode="seam", blend=.006, repeat=lin(24, 1, 1, .034, 0, 0)),
-            groove("spiral", .41), groove("spiral_back", -.41)]
+            box("weft", [0, cy, 0], [.006, .5, .5], SD, mode="seam", blend=.006, repeat=lin(20, 1, 1, .034, 0, 0)),
+            groove("spiral", .34), groove("spiral_back", -.34)]
     def tie(n, x):
         return grp(n, [grp("band", [cyl("o", [0, cy, 0], R0+.014, .022, RP, axis="x", round=.4), cyl("i", [0, cy, 0], R0-.012, .1, RP, axis="x", mode="sub")]),
                        ball("knot", [0, cy+R0*.82, R0*.63], [.05, .045, .045], RD),
@@ -479,7 +480,7 @@ def mat_rolled():
                        spl("tail2", [(0, cy+R0*.82, R0*.66, .01), (-.03, cy+R0*.95, R0*.45, .01), (-.062, cy+R0*.97, R0*.3, .01)], RP)], at=[x, 0, 0])
     return spec("Rolled straw mat lying down: a thick roll with the spiral of its layers cut into both ends, warp grooves and weft stitch lines, the loose edge lapping over, two cord ties knotted on top.",
                 "mat", ["rolled mat", "straw mat", "bedroll", "dotjari", "rug"], "ground",
-                [L("Straw", roll, .9), L("Rope", [tie("tie_l", -.2), tie("tie_r", .2)], .9)], {"Straw": {"material": "straw"}, "Rope": {"material": "rope"}})
+                [L("Straw", roll, .9), L("Rope", [tie("tie_l", -.17), tie("tie_r", .17)], .9)], {"Straw": {"material": "straw"}, "Rope": {"material": "rope"}})
 
 
 DIRS2 = {"abacus": "writing", "sickle_homi": "tools", "fan_folding": "clothing", "cushion_silk": "furniture", "pipe_gombangdae": "household", "door_ring": "hardware",

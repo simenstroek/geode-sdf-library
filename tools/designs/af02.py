@@ -270,14 +270,14 @@ def surfline(n, P, p, q, r, c, k=3, d=0.0, **kw):
     return [rod(f"{n}_{i}", pts[i], pts[i+1], r, c, round=.6, **kw) for i in range(k)]
 
 def mortar_tall():
-    C, D, Lc = "#8b5a2e", "#4c2d18", "#b07c48"
+    C, D, Lc = "#a06a36", "#5a361c", "#bd8a52"
     P = [[.165, 0], [.168, .035], [.13, .085], [.095, .125], [.11, .16], [.145, .20], [.172, .27], [.185, .36], [.188, .45], [.19, .53]]
     body = [lat("body", P, C), *[hoop(f"g{i}", y, interp(P, y)-.001, .007, D, mode="sub") for i, y in enumerate((.04, .13, .49))],
             lat("cavity", [[0, .20], [.08, .22], [.132, .29], [.152, .40], [.157, .55]], D, mode="sub")]
     for j, (y, n, off_) in enumerate(((.255, 11, 0), (.325, 12, .5), (.40, 13, 0))):
         rr = interp(P, y)
-        body.append(grp(f"adze{j}", [grp("one", [ball("dimple", [0, 0, .0], [.07, .062, .02], "#7a4c26")], repeat=rad(n, rr+.003))], at=[0, y, 0], rotate=[0, off_*360/n, 0], mode="sub"))
-    a, b = [-.03, .235, .02], [.215, .86, -.015]
+        body.append(grp(f"adze{j}", [grp("one", [ball("dimple", [0, 0, .0], [.07, .062, .02], "#8c5a2c")], repeat=rad(n, rr+.003))], at=[0, y, 0], rotate=[0, off_*360/n, 0], mode="sub"))
+    a, b = [-.045, .21, .02], [.215, .86, -.015]
     u = [q-p for p, q in zip(a, b)]; l = math.sqrt(sum(v*v for v in u)); u = [v/l for v in u]
     at = lambda t: [p+v*t for p, v in zip(a, u)]
     pestle = [rod("shaft", at(.06), at(l-.05), .029, Lc), rod("head", at(0), at(.15), .048, Lc, round=.8), rod("swell", at(.11), at(.2), .037, Lc, round=1, blend=.02),
@@ -288,16 +288,18 @@ def mortar_tall():
          [L("Wood", body, .55), L("Wood_pestle", pestle, .45)])
 
 def grindstone():
-    C, D, M = "#8a857a", "#6f6b62", "#aaa394"
-    slab = [box("slab", [0, .13, 0], [.66, .12, .40], C, round=.25)]
-    for i, (p, rot) in enumerate((([.37, .19, .14], [0, 40, -25]), ([-.37, .19, .12], [0, -30, 22]), ([-.36, .17, -.18], [0, 35, 18]), ([.35, .16, -.21], [0, -45, -15]),
-                                   ([.05, .04, .25], [32, 0, 0]), ([-.1, .03, -.24], [-35, 8, 0]), ([.38, .05, 0], [0, 6, 38]), ([-.38, .06, 0], [0, -8, -40]))):
-        slab.append(box(f"chip{i}", p, [.14, .14, .3] if abs(rot[2]) else [.34, .12, .14], D, mode="sub", rotate=rot))
-    feet = [lathe(f"foot{i}", [x, .048, z], [[.032, -.048], [.045, -.03], [.052, .02], [.06, .05]], D) for i, (x, z) in enumerate(((.22, .12), (-.22, .12), (.22, -.11), (-.22, -.11)))]
+    C, D, M = "#a8a294", "#948e80", "#cbc4b2"
+    slab = [box("slab", [0, .128, 0], [.68, .14, .43], C, round=.22)]
+    # tilted planes all round: each cutter's inner face stands d from the centre, turned phi about y
+    for i, (phi, k, tilt, y) in enumerate(((3, .93, 16, .15), (38, .84, -24, .12), (78, .95, 20, .13), (125, .83, -14, .14), (168, .9, -22, .11),
+                                           (212, .85, 26, .13), (262, .94, -18, .12), (318, .82, 18, .15), (20, .97, -35, .08), (195, .97, 34, .17))):
+        a = math.radians(phi); d = (.34*abs(math.sin(a))+.215*abs(math.cos(a)))*k
+        slab.append(box(f"plane{i}", [(d+.15)*math.sin(a), y, (d+.15)*math.cos(a)], [.9, .5, .3], D, mode="sub", rotate=[tilt, phi, 0]))
+    feet = [lathe(f"foot{i}", [x, .05, z], [[.035, -.05], [.052, -.03], [.06, .02], [.072, .055]], D) for i, (x, z) in enumerate(((.2, .1), (-.21, .11), (.21, -.1), (-.2, -.09)))]
     dish = ball("dish", [-.04, .262, .01], [.52, .16, .30], M, mode="sub")
     rub = [ball("rubber", [-.07, .222, 0], [.15, .11, .30], "#77706a"), box("worn", [-.07, .14, 0], [.4, .06, .5], "#77706a", mode="sub")]
-    rub = grp("hand", [grp("h", [ball("rubber", [0, 0, 0], [.34, .11, .145], "#726a60"), box("flat", [0, -.07, 0], [.5, .06, .3], "#726a60", mode="sub"),
-                                  box("p1", [.19, .03, .05], [.08, .1, .12], "#726a60", mode="sub", rotate=[0, 30, 20])], rotate=[0, 0, 4])], at=[-.06, .228, .0], rotate=[0, 24, 0])
+    rub = grp("hand", [grp("h", [ball("rubber", [0, 0, 0], [.36, .13, .165], "#8d8374"), box("flat", [0, -.07, 0], [.5, .06, .3], "#8d8374", mode="sub"),
+                                  box("p1", [.19, .03, .05], [.08, .1, .12], "#8d8374", mode="sub", rotate=[0, 30, 20])], rotate=[0, 0, 4])], at=[-.06, .232, .0], rotate=[0, 24, 0])
     save("kitchen/grindstone", "Mass: rough slab on four stubby feet. Cut: tilted planes all round and a worn dish in the top. Added: the oval rubbing stone lying in the dish.",
          T("quern", ["grindstone", "saddle quern", "millstone", "grain grinder", "metate"], {"Stone": "stone", "Stone_hand": "stone"},
            parts={"rubbing_stone": {"layers": ["Stone_hand"], "joint": "loose"}}),
@@ -325,19 +327,18 @@ def gourd_carved():
          [L("Gourd", body, .35)])
 
 def jar_incised():
-    C, D, B = "#b5603a", "#7a3a22", "#c57a50"
+    C, D, B = "#c4714a", "#83422a", "#c57a50"
     P = [[.10, 0], [.125, .03], [.165, .10], [.185, .18], [.18, .25], [.152, .315], [.11, .355], [.092, .385], [.095, .41], [.122, .44], [.125, .455]]
     body = [lat("jar", P, C), lat("cavity", [[0, .04], [.10, .06], [.16, .15], [.162, .25], [.12, .32], [.072, .375], [.076, .41], [.104, .45], [.112, .48]], D, mode="sub"),
             hoop("lip", .45, .118, .012, C)]
     cuts = [hoop(f"b{i}", y, interp(P, y), .0048, D) for i, y in enumerate((.185, .298, .322))]
-    m = 14
+    m = 16
     for i in range(m):
         a = 2*math.pi*i/m; w = 2*math.pi/m
-        for k in range(3):
-            o = (k+.5)/3
-            if i % 2: p, q = (a+w*max(0, o-.45), .197), (a+w*min(1, o+.45), .286)
-            else: p, q = (a+w*.08, .208+k*.033), (a+w*.92, .222+k*.033)
-            cuts += surfline(f"h{i}_{k}", P, p, q, .0048, D, k=3)
+        for k in range(4):
+            if i % 2: p, q = (a+w*(k*.25), .199), (a+w*(k*.25+.3), .286)
+            else: p, q = (a+w*.06, .206+k*.024), (a+w*.94, .212+k*.024)
+            cuts += surfline(f"h{i}_{k}", P, p, q, .0042, D, k=2)
     body.append(grp("incised", cuts, mode="sub"))
     save("ceramics/jar_incised", "Mass: one round water jar with a flared neck and rolled lip, hollow. Cut: a broad band of incised basket hatching between grooves.",
          T("jar", ["water jar", "clay pot", "pottery", "vase", "amphora"], {"Terracotta": "terracotta"}, sockets={"water": {"for": "water", "at": [0, .34, 0], "size": .18}}),
@@ -362,11 +363,11 @@ def pot_three_legged():
          [L("Terracotta", body, .6), L("Terracotta_lid", lid, .6)])
 
 def ladle_carved():
-    C, D = "#8a4a26", "#45220f"
+    C, D = "#a25a2e", "#55290f"
     y = .335
     bowl = grp("cup", [ball("out", [0, y, 0], [.15, .165, .11], C), box("half", [0, y, -.2], [.4, .4, .41], C, mode="intersect"),
-                       ball("in", [0, y, .012], [.124, .138, .085], "#6a3418", mode="sub")])
-    handle = [spl("neck", [[0, .285, -.035, .024], [0, .24, -.022, .018], [0, .19, -.012, .017]], C, blend=.012),
+                       ball("in", [0, y, .012], [.124, .138, .085], "#7c3f1c", mode="sub")])
+    handle = [spl("neck", [[0, .268, -.034, .022], [0, .235, -.022, .018], [0, .19, -.012, .017]], C, blend=.012),
               box("grip", [0, .112, -.012], [.046, .19, .03], C, round=.15),
               box("hook_back", [0, .018, .006], [.046, .036, .066], C, round=.15), box("hook_tip", [0, .038, .033], [.046, .046, .018], C, round=.2)]
     cuts = [*[box(f"bar{i}", [0, yy, .003], [.08, .007, .012], D, mode="sub") for i, yy in enumerate((.045, .058, .175, .188))],
@@ -454,7 +455,7 @@ def basket_lidded():
     h = .021; n = 12; H = n*h
     P = [[.105, 0], [.128, .025], [.14, .08], [.152, .17], [.162, H]]
     body = [lat("core", off(P, -.007), STRAW), *coils(P, 0, n, h)]
-    pat = zig(P, 0, n, h, 5, [None, 0, .2, .4, .2, 0, None, 1, .8, .6, .8, 1], .30, BROWN)+zig(P, 0, n, h, 5, [None, None, 0, .2, 0, None, None, None, 1, .8, 1], .16, RUST)
+    pat = zig(P, 0, n, h, 5, [None, 0, .2, .4, .2, 0, None, 1, .8, .6, .8, 1], .23, BROWN)+zig(P, 0, n, h, 5, [None, None, 0, .2, 0, None, None, None, 1, .8, 1], .16, RUST)
     body += pat+[lat("cavity", [[0, .025], [.09, .032], [.125, .08], [.138, .17], [.146, H+.05]], IN, mode="sub"), stitches(P, 0, H, 40)]
     LP = [[.172, H-.004], [.16, H+.022], [.115, H+.06], [.07, H+.09], [.038, H+.125], [.028, H+.16], [.026, H+.185]]
     lid = [lat("core", off(LP, -.006), STRAW)]
