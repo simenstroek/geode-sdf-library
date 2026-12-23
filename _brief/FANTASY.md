@@ -24,13 +24,8 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 - Roof sections: 3.0 along x (the ridge), eave at z = +-1.6, rise 1.9 (`tiled_slope(n, 3, 1.6, 1.9)`), eave line at y = 0.
 - Doors clear 1.1 x 2.1 (single), 1.8 x 2.4 (double); steps rise .15 to .18; tables .75 high, seats .45, desks .78; a person is 1.8 m.
 
-## Still to build (39 pieces, free to start since 23 Dec 2026)
-- FA29: props/workshop/anvil_stump props/workshop/bellows_forge props/workshop/spinning_wheel props/workshop/loom props/workshop/tongs_smith props/workshop/hammer_smith props/workshop/bellows_hand
-- FA30: props/writing/book_closed props/writing/book_open props/writing/scrolls_tied props/writing/map_scroll props/writing/quill_inkwell props/writing/letter_sealed props/decor/armillary props/treasure/key_ring
-- FA31: props/tableware/tankard props/tableware/plate_carved props/tableware/jug_glazed props/tableware/goblet_pewter props/tableware/bowl_spoon props/treasure/chalice_jewelled props/containers/amphora props/containers/crock_lidded
-- FA32: props/food/ham_platter props/food/bread_loaf props/food/cheese_board props/food/garlic_string props/food/herb_bundle props/food/sausage_links
-- FA33: props/travel/backpack_leather props/travel/rope_coil props/travel/waterskin props/travel/bedroll props/household/watering_can props/decor/hand_bell
-- FA34: props/treasure/coin_stacks props/treasure/coin_purse props/decor/dice_cup props/treasure/scales_balance
+## Status
+All 255 types are built (24 Dec 2026). Pieces made before the tags rule still need a `tags` block (`python tools/tags.py` lists what is missing).
 
 On a fresh clone run `python tools/lib.py init fantasy/types.json` first: it makes the folders and `type.json` files of these. The reference pictures (`_scratch/fantasy_refs/`) are not in git: ask the user for them, or work from the `brief` in `type.json` and match the finished pieces in `contact_sheets/fantasy.png`.
 

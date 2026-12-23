@@ -41,5 +41,5 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Medieval European: 56 of 56 types have a promoted asset.
 - Japanese: being redone with 45 new types (101 in all), see `_brief/JAPANESE2.md`.
 - Cyberpunk: 56 of 56 types have a promoted asset.
-- Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 60 done. Post-apocalypse: 3 of 60. Fantasy: 20 done. Scifi kitbash: next after Japanese. Space ships and the later cultures: not started.
+- Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 60 done. Post-apocalypse: 3 of 60. Fantasy: 255 types listed, 255 done. Scifi kitbash: next after Japanese. Space ships and the later cultures: not started.
 - Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic: started 23 Dec 2026 from reference sheets, see `_brief/CULTURES.md` and `python tools/culture_types.py left`. First the sheet items, then 12 to 15 architecture pieces each. Indian and Chinese: skipped until there are references.
