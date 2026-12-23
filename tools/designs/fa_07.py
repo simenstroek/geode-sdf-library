@@ -11,6 +11,30 @@ def spline(n, pts, c, **k): return {"name": n, "points": pts, "curvature": 1, "s
 def cord(n, pts, r, c):
     """Hanging cord as long capsules from point to point (splines cannot go this thin: they stop near radius .01)."""
     return grp(n, [{"name": f"run{i}", "brush": "cylinder", "from": a, "to": b, "radius": r, "round": 1, "color": c, "blend": 0} for i, (a, b) in enumerate(zip(pts, pts[1:]))])
+def along(a, b):
+    """rotate [..] that turns local +Y from a toward b, plus midpoint and length."""
+    d = [q-p for p, q in zip(a, b)]; l = math.hypot(*d); x, y, z = (v/l for v in d)
+    return ([round(math.degrees(math.asin(z)), 2), 0, round(math.degrees(math.atan2(-x, y)), 2)], [round((p+q)/2, 4) for p, q in zip(a, b)], l)
+def polar(t, r, y): return [round(math.sin(math.radians(t))*r, 4), round(y, 4), round(math.cos(math.radians(t))*r, 4)]
+def spindle(n, a, b, r, c, **k):
+    rot, m, l = along(a, b)
+    return lathe(n, m, [[0, -l/2], [r*.75, -l/4], [r, 0], [r*.65, l/4], [0, l/2]], c, rotate=rot, **k)
+def capsule(n, a, b, r, c, **k): return {"name": n, "brush": "cylinder", "from": a, "to": b, "radius": r, "round": 1, "color": c, "blend": 0, **k}
+def cord_end(n, pts, c, c2, r=.0045):
+    """Cord through pts (blended capsules) with a frayed, flared cut end."""
+    rot, _, _ = along(pts[-2], pts[-1]); u = [q-p for p, q in zip(pts[-2], pts[-1])]; l = math.hypot(*u)
+    m = [round(q+v/l*.007, 4) for q, v in zip(pts[-1], u)]
+    return grp(n, [capsule(f"run{i}", a, b, r, c, blend=.001) for i, (a, b) in enumerate(zip(pts, pts[1:]))]
+               + [lathe("fray", m, [[r*.9, -.009], [r*1.15, -.002], [r*1.9, .009]], c2, rotate=rot),
+                  box("split", [m[0], m[1]-.008, m[2]], [.0022, .012, .03], c2, mode="sub", rotate=rot)])
+def bow(t, r, y):
+    """Bow knot on the front of a neck at azimuth t: two loops and the knot."""
+    loop = lambda n, x, a: grp(n, [cyl("o", [0, 0, 0], .0115, .0075, ROPE, axis="z", round=.6), cyl("i", [0, 0, 0], .0055, .03, ROPE, axis="z", mode="sub")], at=[x, .001, 0], rotate=[0, 0, a])
+    return grp("bow", [loop("loop_r", .0135, 18), loop("loop_l", -.0135, -24), ball("knot", [0, 0, .002], [.017, .015, .013], ROPE_D)], at=polar(t, r, y), rotate=[0, t, 0])
+def filled(prof, c, liquid, band, level):
+    """Glass and liquid on one outer surface: the same lathe three times, each clipped to its own height range."""
+    part = lambda n, y0, y1, col: grp(n, [turned("wall", prof, col), box("clip", [0, (y0+y1)/2, 0], [.4, y1-y0, .4], col, mode="intersect")])
+    return [part("liquid", -.01, level-.007, liquid), part("surface", level-.0071, level, band), part("glass", level-.0001, .4, c)]
 def turned(n, prof, c, at=(0, 0, 0), **k):
     """Lathe with its profile given in absolute heights over `at`."""
     m = (prof[0][1]+prof[-1][1])/2
@@ -24,11 +48,8 @@ def lip(y, r, c, h=.014):
 
 
 def flask_conical():
-    A, AL, G = "#c9821c", "#e8a83a", "#bfd0cc"
-    glass = [turned("upper", [[.0495, .092], [.038, .125], [.029, .150], [.026, .163], [.026, .236]], G),
-             turned("liquid", [[.066, 0], [.078, .006], [.080, .014], [.077, .028], [.0636, .060], [.0505, .095]], A),
-             turned("surface", [[.0512, .093], [.0505, .096]], AL),
-             turned("foot_glint", [[.0795, .008], [.0815, .014], [.079, .022]], AL),
+    A, AL, G = "#c9821c", "#e8a83a", "#cfe4e0"
+    glass = [*filled([[.066, 0], [.078, .006], [.080, .014], [.077, .028], [.0636, .060], [.0505, .095], [.038, .125], [.029, .150], [.026, .163], [.026, .236]], G, A, AL, .095),
              lip(.232, .038, G), lip(.214, .030, G, .007)]
     return [L("Glass", glass, .15), L("Wood", [cork(.228, .272, .023, .030)], .85)]
 
@@ -37,29 +58,23 @@ def potion_round():
     A, AL, G = "#96131f", "#c8303a", "#cbb4ba"
     R, cy = .084, .086
     def arc(y): return math.sqrt(max(R*R-(y-cy)**2, 0))
-    glass = [turned("upper", [[arc(.108)-.001, .106], [arc(.128)-.001, .128], [arc(.147)-.001, .147], [.033, .165], [.029, .180], [.029, .238]], G),
-             turned("liquid", [[.047, .006]]+[[arc(y), y] for y in (.022, .040, .062, .086, .108)], A),
-             turned("surface", [[arc(.106)+.0006, .105], [arc(.109)+.0004, .109]], AL),
-             turned("foot", [[.052, 0], [.056, .004], [.055, .011], [.047, .016]], AL),
+    glass = [*filled([[.047, .006]]+[[arc(y), y] for y in (.022, .040, .062, .086, .108, .128, .147)]+[[.033, .165], [.029, .180], [.029, .238]], G, A, AL, .108),
+             turned("foot", [[.052, 0], [.056, .004], [.055, .011], [.047, .016]], A),
              lip(.236, .042, G, .016)]
     coil = [turned(f"turn{i}", [[.028, y-.0065], [.0385, y-.002], [.0385, y+.002], [.028, y+.0065]], ROPE if i != 1 else ROPE_D) for i, y in enumerate((.170, .181, .192))]
-    tail = [ball("knot", [.035, .178, .025], [.022, .022, .022], ROPE_D),
-            cord("tail_a", [[0.031, 0.178, 0.022], [0.064, 0.166, 0.04], [0.087, 0.13, 0.045], [0.095, 0.082, 0.043]], .0045, ROPE),
-            cord("tail_b", [[0.031, 0.178, 0.022], [0.052, 0.156, 0.052], [0.064, 0.118, 0.066]], .0045, ROPE_D),
-            ball("end_a", [.095, .082, .043], [.017, .020, .017], ROPE_D), ball("end_b", [.064, .118, .066], [.015, .018, .015], ROPE)]
+    on = lambda y: max(arc(y)+.0036, .040 if y > .168 else .034)
+    end = lambda n, ts, ys, c: cord_end(n, [polar(t, on(y), y) for t, y in zip(ts, ys)], c, ROPE_D)
+    tail = [bow(24, .040, .180), end("tail_a", [28, 36, 45, 52, 56, 55], [.178, .162, .146, .128, .108, .088], ROPE),
+            end("tail_b", [18, 10, 5, 4, 8], [.178, .163, .149, .134, .120], ROPE)]
     return [L("Glass", glass, .15), L("Cloth", coil+tail, .9), L("Wood", [cork(.232, .276, .025, .032)], .85)]
 
 
 def bottle_square():
     A, AL, G = "#2f6b2c", "#4f9440", "#8fb58c"
-    def body(n, y0, y1, w, c, **k): return box(n, [0, (y0+y1)/2, 0], [w, y1-y0, w], c, round=k.pop("round", .18), **k)
-    glass = [body("shoulder", .115, .186, .120, G, round=.34),
-             turned("neck", [[.033, .178], [.029, .192], [.029, .238]], G),
-             body("liquid", 0, .137, .123, A, round=.14),
-             body("surface", .134, .139, .1245, AL, round=.02),
-             body("foot_ring", .012, .022, .127, AL, round=.14),
-             lip(.200, .034, G, .008),
-             lip(.236, .042, G, .016)]
+    glass = [*filled([[.056, 0], [.062, .006], [.062, .030], [.062, .110], [.062, .143], [.058, .164], [.046, .181], [.032, .192], [.0285, .202], [.0285, .238]], G, A, AL, .128),
+             turned("foot_ring", [[.062, .006], [.0655, .010], [.0655, .018], [.062, .023]], A),
+             grp("plate", [cyl("skin", [0, .075, 0], .0648, .10, "#6fa862"), ball("oval", [0, .075, .062], [.062, .078, .09], "#6fa862", mode="intersect")]),
+             lip(.200, .034, G, .008), lip(.236, .042, G, .016)]
     return [L("Glass", glass, .15), L("Wood", [cork(.232, .276, .025, .032)], .85)]
 
 
@@ -78,27 +93,42 @@ def mortar_pestle():
 
 
 def pouch_herbs():
-    D, C = LEATHER_D, "#83502f"
-    folds = [spline(f"fold{i}", [[math.cos(t)*.030, .170, math.sin(t)*.030, .006], [math.cos(t)*r, y1+.04, math.sin(t)*r, .008], [math.cos(t+.1)*(r+.012), y1, math.sin(t+.1)*(r+.012), .002]], D, mode="sub", blend=.009)
-             for i, (t, r, y1) in enumerate([(1.25, .060, .075), (2.0, .056, .095), (.35, .064, .08), (-.6, .06, .09), (2.9, .066, .07), (4.1, .058, .085), (5.0, .062, .075)])]
+    D, C, CL = LEATHER_D, "#83502f", "#8c5835"
+    P = [(0, .062), (.010, .084), (.040, .090), (.080, .082), (.120, .062), (.150, .040), (.170, .028), (.190, .032)]
+    def surf(y): return next(r0+(r1-r0)*(y-y0)/(y1-y0) for (y0, r0), (y1, r1) in zip(P, P[1:]) if y <= y1)
+    def fold(n, t0, t1, y0, y1, r, out, c, **k):       # a spindle lying `out` proud of (or sunk into) the sack at mid length
+        ym = (y0+y1)/2; d = surf(ym)+out-r-(surf(y0)+surf(y1))/2
+        return spindle(n, polar(t0, surf(y0)+d, y0), polar(t1, surf(y1)+d, y1), r, c, **k)
+    ribs = [fold(f"rib{i}", t, t+w, .178, y1, r, .0045, CL, blend=.012) for i, (t, w, y1, r) in
+            enumerate([(8, -9, .055, .013), (52, 7, .085, .010), (103, -4, .045, .014), (150, 10, .075, .011), (205, -8, .060, .012), (262, 6, .090, .010), (338, -12, .070, .012)])]
+    valleys = [fold(f"valley{i}", t, t+w, .174, y1, .009, -.0045, "#6e3f27", mode="sub", blend=.009) for i, (t, w, y1) in
+               enumerate([(30, 3, .075), (78, -6, .100), (128, 5, .065), (180, -3, .095), (235, 8, .080), (290, -5, .105)])]
+    st = 312
+    stitches = [capsule(f"stitch{i}", polar(st-6, surf(y)+.001, y-.002), polar(st+6, surf(y)+.001, y+.002), .0029, ROPE) for i, y in enumerate((.030, .047, .064, .081, .098, .115))]
     body = grp("body", [turned("sack", [[.062, 0], [.084, .010], [.090, .040], [.082, .080], [.062, .120], [.040, .150], [.028, .170], [.030, .180]], C),
-                        ball("slump", [.040, .034, .022], [.110, .068, .100], C, blend=.022),
-                        ball("slump2", [-.046, .028, -.012], [.100, .056, .112], C, blend=.022),
-                        ball("sag", [-.018, .040, .046], [.096, .076, .086], C, blend=.022),
-                        *folds,
+                        ball("slump", [.046, .032, .022], [.116, .064, .104], C, blend=.024),
+                        ball("slump2", [-.040, .022, -.026], [.092, .044, .100], C, blend=.022),
+                        ball("sag", [-.010, .036, .058], [.100, .068, .082], C, blend=.026),
+                        *ribs, *valleys,
+                        box("seam", polar(st, .085, .075), [.002, .15, .075], D, mode="seam", blend=.003, rotate=[0, st, 0]),
                         box("flat", [0, -.05, 0], [.4, .1, .4], D, mode="sub")])
-    ruffle = [turned("frill", [[.027, .168], [.032, .190], [.050, .220], [.062, .240], [.060, .247]], C),
-              turned("mouth", [[0, .196], [.022, .200], [.042, .224], [.053, .250], [.055, .27]], D, mode="sub", blend=.003),
-              grp("pleats", [cyl("p", [0, .235, 0], .013, .10, D)], repeat=rad(9, .064), mode="sub", blend=.008)]
+    def rim(i):
+        a = math.radians(i*20)
+        return polar(i*20, .0515+.004*math.sin(3*a+1), .240+.006*math.sin(4*a)+.002*math.sin(a))
+    ruffle = [turned("frill", [[.027, .168], [.032, .190], [.047, .218], [.055, .240]], C),
+              turned("mouth", [[0, .196], [.022, .200], [.040, .224], [.050, .250], [.052, .27]], D, mode="sub", blend=.003),
+              grp("lip", [capsule(f"lip{i}", rim(i), rim(i+1), .0056, CL, blend=.004) for i in range(18)], blend=.004),
+              *[spindle(f"gather{i}", polar(t, .029, .180), polar(t+4, .0505, .236), .0055, CL, blend=.005) for i, t in enumerate((15, 70, 118, 180, 232, 300))]]
+    on = lambda y: max(surf(y)+.0055, .0395 if y > .165 else .034)
+    end = lambda n, ts, ys: cord_end(n, [polar(t, on(y), y) for t, y in zip(ts, ys)], ROPE, ROPE_D)
     coil = [turned(f"turn{i}", [[.026, y-.006], [.0375, y-.002], [.0375, y+.002], [.026, y+.006]], ROPE if i else ROPE_D) for i, y in enumerate((.171, .182))]
-    coil += [ball("knot", [.025, .177, .034], [.022, .020, .022], ROPE_D),
-             cord("tail_a", [[0.022, 0.177, 0.03], [0.046, 0.16, 0.052], [0.06, 0.122, 0.072], [0.062, 0.082, 0.084]], .0045, ROPE),
-             cord("tail_b", [[0.022, 0.177, 0.03], [0.052, 0.165, 0.03], [0.072, 0.132, 0.04], [0.086, 0.1, 0.044]], .0045, ROPE),
-             ball("end_a", [.062, .080, .084], [.015, .020, .015], ROPE_D), ball("end_b", [.086, .098, .044], [.015, .020, .015], ROPE_D)]
+    coil += [bow(30, .040, .177), end("tail_a", [34, 40, 46, 50, 50, 47], [.174, .156, .137, .117, .097, .078]),
+             end("tail_b", [27, 18, 14, 15, 19], [.174, .157, .140, .123, .106])]
+    stitched = grp("stitches", stitches)
     leaves = [lathe(f"leaf{i}", [round(.04*math.sin(math.radians(-rz)), 4), round(.19+.04*math.cos(math.radians(rz)), 4), round(.04*math.sin(math.radians(rx)), 4)],
                     [[0, -.042], [.009, -.022], [.0125, .0], [.008, .022], [0, .044]], LEAF if i % 2 else "#7b9646", rotate=[rx, 0, rz])
               for i, (rx, rz) in enumerate([(4, -26), (22, 18), (-24, -16), (-6, 30), (26, -6), (0, 2)])]
-    return [L("Leather", [body, grp("top", ruffle)], .75), L("Cloth", coil, .9), L("Accent", leaves, .8)]
+    return [L("Leather", [body, grp("top", ruffle)], .75), L("Cloth", coil+[stitched], .9), L("Accent", leaves, .8)]
 
 
 def retort_stand():
