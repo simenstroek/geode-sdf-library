@@ -57,7 +57,7 @@ def prism(n, q, t, c, r=.03, **k):
     kids = [box("core", [(min(xs)+max(xs))/2, (min(ys)+max(ys))/2, 0], [max(xs)-min(xs)+.3, max(ys)-min(ys)+.3, t], c)]
     for i in range(len(q)):
         a, b = q[i], q[(i+1) % len(q)]; l = math.hypot(b[0]-a[0], b[1]-a[1]); nx, ny = (b[1]-a[1])/l, -(b[0]-a[0])/l
-        kids.append(box(f"e{i}", [(a[0]+b[0])/2+nx*2, (a[1]+b[1])/2+ny*2, 0], [4, 4, t+.2], c, mode="sub", blend=r, rotate=[0, 0, round(math.degrees(math.atan2(ny, nx)), 3)]))
+        kids.append(box(f"e{i}", [(a[0]+b[0])/2+nx*2, (a[1]+b[1])/2+ny*2, 0], [4, 4, t+.6], c, mode="sub", blend=r, rotate=[0, 0, round(math.degrees(math.atan2(ny, nx)), 3)]))
     return grp(n, kids, **k)
 
 def wrap(n, g, mirror, **k):
@@ -153,7 +153,7 @@ def cockpit_interceptor():
     Hull = shell(lo, hi, body, WHITE, .065, .07, [screen, top(3.05, -.12, 3.25, -.24), nose_side, front(3.25)]) + [
             hole("screen", w_screen, mirror=True), hole("deck", w_deck), hole("side", w_side, mirror=True),
             mating(),
-            grp("rear_door", [box("o", [0, -.02, .12], [.8, .86, .3], DARK, mode="sub", round=.06)]),
+            grp("rear_door", [box("o", [0, -.02, .12], [.8, .86, .3], DARK, round=.3)], mode="sub"),
             sconv("Spine", [-.24, .6, 0], [.24, .89, 1.0], [lean(.24, .76, .15, .89), top(0, .81, .2, .89), rear(0), front(1.0)], WHITE, .05, blend=.08),
             span("rear_flat", -1, 1, -1, 1, -.3, 0, WHITE, mode="sub"),
             span("intake_mouth", -.15, .15, .737, .84, .84, 1.2, DARK, mode="sub", round=.8),
@@ -214,7 +214,7 @@ def nose_section_drone():
              ball("turret", [0, -.69, 2.78], .3, HULL_D),
              grp("blade", [prism("fin", [(-.13, -.02), (.11, -.02), (.19, .27), (.08, .27)], .028, FRAME)], at=[.42, .7, .36], rotate=[0, 90, 0], mirror="x"),
              grp("racks", [span("rack", .2, .52, -.46, .02, .5, 1.3, FRAME, round=.05), span("core", .1, .4, -.46, -.14, 1.6, 2.4, HULL_D, round=.08),
-                           span("fin", .2, .52, .02, .08, .58, .66, HULL_D, repeat=lin(nz=4, sz=.18))], mirror="x"),
+                           span("fin", .2, .52, .02, .08, .86, .94, HULL_D, repeat=lin(nz=4, sz=.18))], mirror="x"),
              cyl("optic_drum", [0, -.12, 2.0], .15, .46, HULL_D, axis="z", round=.1),
              span("optic_mount", -.08, .08, -.46, -.2, 1.85, 2.15, FRAME, round=.05),
              span("keel_pod", -.2, .2, -.72, -.62, .62, 1.58, FRAME, round=.3)]

@@ -1,5 +1,5 @@
 {
- "about": "Removable filter grille: a 0.97 x 0.74 m frame holding a darker slotted sheet over a dark cavity, a mid rail with a pull handle and four quarter-turn locks. Back flat on z = 0 on a hull or wall, facing +z.",
+ "about": "Removable filter grille: a one-piece pressed frame with a stepped rounded opening and filleted mid rail, holding a ribbed slotted sheet over a dark cavity, a pull handle and four quarter-turn locks. 0.97 x 0.74 m, back flat on z = 0, facing +z.",
  "layers": [
   {
    "name": "Hull",
@@ -7,7 +7,7 @@
    "metallic": 0.35,
    "shapes": [
     {
-     "name": "frame",
+     "name": "pressing",
      "at": [
       0,
       0,
@@ -50,8 +50,8 @@
           0.05
          ],
          "size": [
-          0.08485281374238571,
-          0.08485281374238571,
+          0.07071067811865477,
+          0.07071067811865477,
           0.30000000000000004
          ],
          "color": "#bcc1c5",
@@ -116,57 +116,169 @@
        ]
       },
       {
-       "name": "well",
+       "name": "step",
        "at": [
         0,
         0,
-        0.015
+        0
        ],
-       "blend": 0,
+       "blend": 0.006,
        "mode": "sub",
        "children": [
         {
-         "name": "plate",
+         "name": "wide",
          "brush": "cube",
          "at": [
           0,
           0,
-          0.1
+          0.193
          ],
          "size": [
-          0.84,
-          0.6,
-          0.2
+          0.865,
+          0.495,
+          0.21399999999999997
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tall",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.193
+         ],
+         "size": [
+          0.735,
+          0.625,
+          0.21399999999999997
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "corner",
+         "brush": "cylinder",
+         "at": [
+          0.3675,
+          0.2475,
+          0.193
+         ],
+         "size": [
+          0.13,
+          0.21399999999999997,
+          0.13
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mirror": "xy"
+        }
+       ]
+      },
+      {
+       "name": "well",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.014,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "wide",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.1575
+         ],
+         "size": [
+          0.83,
+          0.49,
+          0.285
          ],
          "color": "#3a3e44",
          "round": 0,
          "blend": 0
         },
         {
-         "name": "clip",
+         "name": "tall",
          "brush": "cube",
          "at": [
-          0.42,
-          0.3,
-          0.1
+          0,
+          0,
+          0.1575
          ],
          "size": [
-          0.05656854249492381,
-          0.05656854249492381,
-          0.6000000000000001
+          0.73,
+          0.59,
+          0.285
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "corner",
+         "brush": "cylinder",
+         "at": [
+          0.365,
+          0.245,
+          0.1575
+         ],
+         "size": [
+          0.1,
+          0.285,
+          0.1
          ],
          "color": "#3a3e44",
          "round": 0,
          "blend": 0,
-         "mode": "sub",
-         "rotate": [
-          0,
-          0,
-          45
-         ],
+         "axis": "z",
          "mirror": "xy"
         }
        ]
+      },
+      {
+       "name": "mid_rail",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.075
+       ],
+       "size": [
+        0.86,
+        0.085,
+        0.05
+       ],
+       "color": "#bcc1c5",
+       "round": 0.08,
+       "blend": 0.014
+      },
+      {
+       "name": "posts",
+       "brush": "cube",
+       "at": [
+        0.11,
+        0,
+        0.113
+       ],
+       "size": [
+        0.032,
+        0.045,
+        0.04
+       ],
+       "color": "#bcc1c5",
+       "round": 0.15,
+       "blend": 0.007,
+       "mirror": "x"
       }
      ]
     },
@@ -197,13 +309,42 @@
        "blend": 0
       },
       {
+       "name": "ribs",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.075
+       ],
+       "size": [
+        0.016,
+        0.59,
+        0.016
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.006,
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.137,
+         0,
+         0
+        ]
+       }
+      },
+      {
        "name": "slot",
        "at": [
         0,
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.004,
        "mode": "sub",
        "repeat": {
         "linear": [
@@ -290,77 +431,6 @@
        ]
       }
      ]
-    },
-    {
-     "name": "ribs",
-     "brush": "cube",
-     "at": [
-      0,
-      0,
-      0.078
-     ],
-     "size": [
-      0.014,
-      0.59,
-      0.012
-     ],
-     "color": "#767c83",
-     "round": 0.2,
-     "blend": 0,
-     "repeat": {
-      "linear": [
-       5,
-       1,
-       1
-      ],
-      "steps": [
-       0.137,
-       0,
-       0
-      ]
-     }
-    },
-    {
-     "name": "mid_rail",
-     "brush": "cube",
-     "at": [
-      0,
-      0,
-      0.08
-     ],
-     "size": [
-      0.86,
-      0.08,
-      0.04
-     ],
-     "color": "#bcc1c5",
-     "round": 0.08,
-     "blend": 0
-    }
-   ]
-  },
-  {
-   "name": "Frame",
-   "roughness": 0.55,
-   "metallic": 0.35,
-   "shapes": [
-    {
-     "name": "posts",
-     "brush": "cube",
-     "at": [
-      0.11,
-      0,
-      0.115
-     ],
-     "size": [
-      0.03,
-      0.035,
-      0.04
-     ],
-     "color": "#62686f",
-     "round": 0.15,
-     "blend": 0,
-     "mirror": "x"
     }
    ]
   },
@@ -383,8 +453,8 @@
        "name": "disc",
        "brush": "cylinder",
        "at": [
-        0.44,
-        0.322,
+        0.447,
+        0.332,
         0.10500000000000001
        ],
        "size": [
@@ -401,8 +471,8 @@
        "name": "key_slot",
        "brush": "cube",
        "at": [
-        0.44,
-        0.322,
+        0.447,
+        0.332,
         0.113
        ],
        "size": [

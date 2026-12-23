@@ -60,7 +60,7 @@ def rocket():
             B(zc("core", .6, 1.22, .34, FRAME), .03),
             B(zc("band_a", .73, .81, .40, HULL_L, round=.12), .008), B(zc("band_b", 1.00, 1.08, .40, HULL_L, round=.12), .008),
             B(zc("chamber", 1.16, 1.40, .525, HULL, round=.04), .03),
-            B(zc("chamber_rim_a", 1.16, 1.20, .56, HULL_L, round=.15), .006), B(zc("chamber_rim_b", 1.36, 1.40, .56, HULL_L, round=.15), .006),
+            B(zc("chamber_rim_b", 1.36, 1.40, .56, HULL_L, round=.15), .006),
             B(grp("lugs", [box("lug", [0, 0, 0], [.1, .08, .14], HULL, round=.15)], at=[0, 0, 1.28], repeat=rad(8, .545, "z")), .012),
             B(box("pump_saddle", [0, .39, .89], [.19, .16, .30], HULL, round=.15), .03),
             B(cyl("pump_drum", [0, .52, .89], .165, .46, HULL, axis="z", round=.06), .018),
@@ -69,8 +69,7 @@ def rocket():
             cyl("pump_cap", [0, .52, 1.14], .11, .10, HULL, axis="z", round=.2),
             boss("boss_feed_a", .072, .40, 45, 4, .53), boss("boss_feed_b", .072, 1.29, 45, 4, .55),
             boss("boss_fuel_a", .042, .28, 90, 2, .53), boss("boss_fuel_b", .042, 1.20, 90, 2, .55),
-            B(box("pockets", [0, 0, .43], [.09, .08, .24], DARK, round=.3, mode="sub", repeat=rad(2, .52, "z")), .012),
-            cover("cover_l", 67.5), cover("cover_r", -67.5),
+            cover("cover_l", 67.5),
             zc("collar_joint", 1.27, 1.285, .7, DARK, mode="seam", blend=.008)]
     bell = [zl("throat_shell", [[.38, 1.34], [.44, 1.45], [.54, 1.60], [.585, 1.73]], HULL),
             zl("shell", [[.575, 1.70], [.66, 1.95], [.70, 2.24]], HULL),
@@ -79,9 +78,7 @@ def rocket():
             B(zring("stiffener", 1.76, 1.84, .665, .57, HULL_L), .008),
             B(zring("lip", 2.14, 2.27, .735, .62, HULL_L), .006),
             zl("bore", [[.20, 1.36], [.36, 1.45], [.49, 1.68], [.585, 1.95], [.62, 2.20], [.63, 2.34]], DARK, mode="sub")]
-    hull = [grp("casting", body), grp("bell", bell), None]
-    hull[-1] = grp("cover_bolts", [grp(f"at{i}", [cyl("a", [.06, .503, .35], .017, .02, STEEL, round=.3), cyl("b", [-.06, .503, .50], .017, .02, STEEL, round=.3)],
-                                       rotate=[0, 0, a]) for i, a in enumerate((67.5, -67.5))])
+    hull = [grp("casting", body), grp("bell", bell)]
     frame = [zring("heat_edge", 1.66, 1.70, .60, .50, FRAME),
              grp("channels_a", [box("rib", [0, 0, 0], [.022, .03, .28], FRAME, rotate=[-29, 0, 0])], at=[0, 0, 1.575], repeat=rad(24, .425, "z")),
              grp("channels_b", [box("rib", [0, 0, 0], [.024, .035, .50], FRAME, rotate=[-13.5, 0, 0])], at=[0, 0, 1.93], repeat=rad(24, .552, "z"))]
@@ -109,7 +106,7 @@ def petal():
         r = w*.36
         return grp(n, [box("plate", [0, 0, (end-r-.42)/2], [w, .045, end-r+.42], c),
                        cut("taper", [w/2+.085, 0, -.04], [.2, .2, 1.1], c, rotate=[0, -2.6, 0], mirror="x"),
-                       B(ycyl("tip", [0, 0, end-r], r, .045, c), .01)])
+                       ycyl("tip", [0, 0, end-r], r, .045, c)])
     def cover(n, a):
         o = [box("main", [0, .6, .33], [.31, .14, .28], DARK, round=.18),
              B(box("tab", [.0, .6, .17], [.17, .14, .1], DARK, round=.2), .025),
@@ -184,7 +181,7 @@ def pod():
                                           B(box("horn", [0, .84, .60], [.4, .18, .1], DARK, round=.15, rotate=[-10, 0, 0]), .02)], mode="seam", blend=.01),
                       B(box("cap", [0, 1.33, .72], [.15, .09, .50], C, round=.4), .025)])
     shell = [zl("body", [[.40, .46], [.53, .60], [.59, .9], [.60, 1.5], [.565, 1.92], [.55, 2.06]], HULL),
-             B(box("facets", [0, 0, 1.2], [2, 1, 2.4], HULL, mode="sub", repeat=rad(8, 1.055, "z")), .055),
+             B(box("facets", [0, 0, 1.2], [2, 1, 2.4], HULL, mode="sub", repeat=rad(8, 1.032, "z")), .055),
              B(box("spine", [0, .545, 1.14], [.34, .16, 1.42], HULL, round=.3), .05),
              B(grp("keel", [box("block", [0, -.555, 1.14], [.40, .20, 1.20], HULL, round=.1),
                             B(cut("nose", [0, -.68, 1.76], [.6, .2, .3], HULL, rotate=[-40, 0, 0]), .03),

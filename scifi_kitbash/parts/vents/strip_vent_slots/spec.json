@@ -1,5 +1,5 @@
 {
- "about": "Slotted vent strip: a 1 m bevelled strip, ten deep round-ended slots (0.1 m pitch) under angled deflector lips, studs every 0.2 m, two light rails. Constant section at both ends, so copies tile end to end along x with the slot pitch unbroken. Back flat on z = 0 on a hull or wall, facing +z.",
+ "about": "Slotted vent strip: a 1 m one-piece bevelled pressing with rolled rims and ten deep round-ended slots (0.1 m pitch), each under a pressed hood, studs every 0.2 m. Constant section at both ends, tiles along x. Back flat on z = 0, facing +z.",
  "layers": [
   {
    "name": "Hull",
@@ -7,7 +7,7 @@
    "metallic": 0.35,
    "shapes": [
     {
-     "name": "plate",
+     "name": "pressing",
      "at": [
       0,
       0,
@@ -71,8 +71,26 @@
        ],
        "color": "#9aa0a6",
        "round": 0,
-       "blend": 0,
+       "blend": 0.006,
        "mode": "sub"
+      },
+      {
+       "name": "rim",
+       "brush": "cube",
+       "at": [
+        0,
+        0.102,
+        0.086
+       ],
+       "size": [
+        1,
+        0.024,
+        0.026
+       ],
+       "color": "#9aa0a6",
+       "round": 0.6,
+       "blend": 0.008,
+       "mirror": "y"
       },
       {
        "name": "ledge",
@@ -81,7 +99,7 @@
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.006,
        "mode": "sub",
        "repeat": {
         "linear": [
@@ -102,14 +120,14 @@
          "at": [
           0,
           0,
-          0.13
+          0.131
          ],
          "size": [
-          0.066,
-          0.12,
-          0.14
+          0.068,
+          0.10200000000000001,
+          0.138
          ],
-         "color": "#767c83",
+         "color": "#9aa0a6",
          "round": 0,
          "blend": 0
         },
@@ -118,15 +136,15 @@
          "brush": "cylinder",
          "at": [
           0,
-          0.06,
-          0.13
+          0.051000000000000004,
+          0.131
          ],
          "size": [
-          0.066,
-          0.14,
-          0.066
+          0.068,
+          0.138,
+          0.068
          ],
-         "color": "#767c83",
+         "color": "#9aa0a6",
          "round": 0,
          "blend": 0,
          "axis": "z"
@@ -136,15 +154,15 @@
          "brush": "cylinder",
          "at": [
           0,
-          -0.06,
-          0.13
+          -0.051000000000000004,
+          0.131
          ],
          "size": [
-          0.066,
-          0.14,
-          0.066
+          0.068,
+          0.138,
+          0.068
          ],
-         "color": "#767c83",
+         "color": "#9aa0a6",
          "round": 0,
          "blend": 0,
          "axis": "z"
@@ -158,7 +176,7 @@
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.006,
        "mode": "sub",
        "repeat": {
         "linear": [
@@ -183,7 +201,7 @@
          ],
          "size": [
           0.046,
-          0.12000000000000001,
+          0.102,
           0.185
          ],
          "color": "#3a3e44",
@@ -195,7 +213,7 @@
          "brush": "cylinder",
          "at": [
           0,
-          0.060000000000000005,
+          0.051,
           0.10750000000000001
          ],
          "size": [
@@ -213,7 +231,7 @@
          "brush": "cylinder",
          "at": [
           0,
-          -0.060000000000000005,
+          -0.051,
           0.10750000000000001
          ],
          "size": [
@@ -227,68 +245,50 @@
          "axis": "z"
         }
        ]
-      }
-     ]
-    },
-    {
-     "name": "lip",
-     "brush": "cube",
-     "at": [
-      0,
-      0.1,
-      0.092
-     ],
-     "size": [
-      1,
-      0.022,
-      0.016
-     ],
-     "color": "#bcc1c5",
-     "round": 0,
-     "blend": 0,
-     "mirror": "y"
-    },
-    {
-     "name": "deflector",
-     "at": [
-      0,
-      0.076,
-      0.092
-     ],
-     "blend": 0,
-     "repeat": {
-      "linear": [
-       10,
-       1,
-       1
-      ],
-      "steps": [
-       0.1,
-       0,
-       0
-      ]
-     },
-     "children": [
+      },
       {
-       "name": "deflector",
-       "brush": "cube",
+       "name": "hoods",
        "at": [
         0,
-        0,
-        0
+        0.072,
+        0.087
        ],
-       "size": [
-        0.074,
-        0.012,
-        0.045
-       ],
-       "color": "#bcc1c5",
-       "round": 0,
-       "blend": 0,
-       "rotate": [
-        30,
-        0,
-        0
+       "blend": 0.008,
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.1,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "hoods",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.07,
+          0.018,
+          0.046
+         ],
+         "color": "#9aa0a6",
+         "round": 0.25,
+         "blend": 0,
+         "rotate": [
+          32,
+          0,
+          0
+         ]
+        }
        ]
       }
      ]

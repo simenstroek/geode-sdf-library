@@ -1,5 +1,5 @@
 {
- "about": "Fan plate: a 0.98 x 0.74 m clipped-corner plate with a dished centre cut through to a five-blade fan with a raised hub, and a staggered column pair of round holes each side. Back flat on z = 0 on a hull or wall, facing +z.",
+ "about": "Fan plate: a one-piece pressed 0.98 x 0.74 m plate with a rolled collar stepping down into a deep five-blade fan well and a staggered column pair of round holes each side. Back flat on z = 0 on a hull or wall, facing +z.",
  "layers": [
   {
    "name": "Hull",
@@ -7,7 +7,7 @@
    "metallic": 0.35,
    "shapes": [
     {
-     "name": "plate",
+     "name": "pressing",
      "at": [
       0,
       0,
@@ -116,21 +116,39 @@
        ]
       },
       {
-       "name": "dish",
+       "name": "collar",
        "brush": "cylinder",
        "at": [
         0,
         0,
-        0.12
+        0.093
        ],
        "size": [
-        0.64,
-        0.1,
-        0.64
+        0.66,
+        0.034,
+        0.66
        ],
-       "color": "#767c83",
+       "color": "#bcc1c5",
+       "round": 0.3,
+       "blend": 0.016,
+       "axis": "z"
+      },
+      {
+       "name": "seat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "size": [
+        0.6,
+        0.21,
+        0.6
+       ],
+       "color": "#bcc1c5",
        "round": 0,
-       "blend": 0,
+       "blend": 0.006,
        "axis": "z",
        "mode": "sub"
       },
@@ -149,7 +167,7 @@
        ],
        "color": "#3a3e44",
        "round": 0,
-       "blend": 0,
+       "blend": 0.014,
        "axis": "z",
        "mode": "sub"
       },
@@ -160,7 +178,7 @@
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.006,
        "mode": "sub",
        "mirror": "x",
        "repeat": {
@@ -203,7 +221,7 @@
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.006,
        "mode": "sub",
        "mirror": "x",
        "repeat": {
@@ -280,40 +298,51 @@
      ]
     },
     {
-     "name": "boss",
-     "brush": "cylinder",
+     "name": "hub",
      "at": [
       0,
       0,
-      0.045
+      0
      ],
-     "size": [
-      0.17,
-      0.08,
-      0.17
-     ],
-     "color": "#bcc1c5",
-     "round": 0.25,
      "blend": 0,
-     "axis": "z"
-    },
-    {
-     "name": "boss_cap",
-     "brush": "cylinder",
-     "at": [
-      0,
-      0,
-      0.09
-     ],
-     "size": [
-      0.08,
-      0.02,
-      0.08
-     ],
-     "color": "#62686f",
-     "round": 0.4,
-     "blend": 0,
-     "axis": "z"
+     "children": [
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.048
+       ],
+       "size": [
+        0.17,
+        0.078,
+        0.17
+       ],
+       "color": "#bcc1c5",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "cap",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.092
+       ],
+       "size": [
+        0.08,
+        0.024,
+        0.08
+       ],
+       "color": "#bcc1c5",
+       "round": 0.4,
+       "blend": 0.007,
+       "axis": "z"
+      }
+     ]
     }
    ]
   },

@@ -88,12 +88,12 @@ def turbofan():
                         B(zc("aft_flange", 1.20, 1.28, .722, HULL_L, round=.2), .004),
                         zc("duct", 1.15, 2.1, .575, DARK, mode="sub", blend=.006),
                         lip(.632, .063, 1.908),
-                        sline("joint", [zc("aft", 1.0, 1.42, .9, DARK), pb("tongue", [0, -.7, 1.45], [.46, .5, .18], .25, blend=.05)], .01),
-                        sline("covers", [turned("turn", 45, [pb("main", [0, .72, 1.63], [.34, .3, .24], .2), pb("step", [.08, .72, 1.76], [.18, .3, .12], .25, blend=.035)])], .009) | {"mirror": "x"}])
+                        sline("joint", [zc("aft", 1.0, 1.42, .9, DARK), pb("tongue", [0, -.7, 1.45], [.46, .5, .18], .25, blend=.05)], .018),
+                        sline("covers", [turned("turn", -45, [pb("main", [0, .72, 1.63], [.34, .3, .24], .2), pb("step", [.08, .72, 1.76], [.18, .3, .12], .25, blend=.035)])], .018) | {"mirror": "x"}])
     rear = grp("rear_cowl", [zl("skin", [[.60, .14], [.685, .28], [.70, .62]], HULL),
                              B(zc("front_flange", .57, .66, .722, HULL_L, round=.2), .004),
                              box("notch", [0, 0, .15], [.14, .2, .5], DARK, mode="sub", round=.35, blend=.022, repeat=rad(8, .72, "z")),
-                             sline("joint", [zc("aft", 0, .46, .9, DARK), pb("tongue", [0, .7, .47], [.3, .4, .14], .3, blend=.04)], .01)])
+                             sline("joint", [zc("aft", 0, .46, .9, DARK), pb("tongue", [0, .7, .47], [.3, .4, .14], .3, blend=.04)], .018)])
     top = grp("top_box", [box("body", [0, .70, .96], [.42, .18, .68], HULL, round=.35),
                           box("neck", [0, .50, .96], [.24, .30, .46], HULL, round=.25, blend=.035)])
     lids = grp("top_lid", [box("lid", [0, .80, .96], [.30, .05, .46], HULL_L, round=.3),
@@ -103,7 +103,7 @@ def turbofan():
                              box("pod_lid", [.785, 0, .98], [.04, .27, .42], HULL_L, round=.4),
                              cyl("hinge", [.79, .145, .98], .024, .30, STEEL, axis="z", round=.2),
                              box("clasp", [.80, -.12, 1.10], [.04, .07, .06], STEEL, round=.3, repeat=lin(nz=2, sz=-.24))], mirror="x")
-    latches = grp("cowl_latches", [turned("turn", 45, [box("latch", [-.09, .722, 1.54], [.05, .03, .08], STEEL, round=.35, repeat=lin(nx=2, sx=.14))])], mirror="x")
+    latches = grp("cowl_latches", [turned("turn", -45, [box("latch", [-.09, .722, 1.54], [.05, .03, .08], STEEL, round=.35, repeat=lin(nx=2, sx=.14))])], mirror="x")
     def drum(n, z, rr, c):
         return grp(n, [zc("body", z-.11, z+.11, rr, c, round=.12), zc("groove", z-.008, z+.008, .8, DARK, mode="seam", blend=.012),
                        cut("teeth", [0, 0, z+.075], [.04, .07, .09], c, repeat=rad(24, rr, "z"))], blend=.012)
@@ -142,12 +142,12 @@ def jet():
                             B(zc("aft_flange", 1.78, 1.87, .59, HULL_L, round=.2), .006),
                             zc("duct", 1.70, 2.6, .47, DARK, mode="sub", blend=.006),
                             lip(.518, .055, 2.375),
-                            sline("joint", [zc("aft", 1.6, 1.98, .8, DARK), pb("tongue", [0, -.6, 2.01], [.36, .4, .16], .25, blend=.04)], .01),
-                            sline("covers", [turned("turn", 45, [pb("main", [0, .6, 2.14], [.28, .26, .2], .2), pb("step", [-.07, .6, 2.25], [.14, .26, .1], .25, blend=.03)])], .009) | {"mirror": "x"}])
+                            sline("joint", [zc("aft", 1.6, 1.98, .8, DARK), pb("tongue", [0, -.6, 2.01], [.36, .4, .16], .25, blend=.04)], .018),
+                            sline("covers", [turned("turn", -45, [pb("main", [0, .6, 2.14], [.28, .26, .2], .2), pb("step", [-.07, .6, 2.25], [.14, .26, .1], .25, blend=.03)])], .018) | {"mirror": "x"}])
     compressor = grp("compressor", [zc("drum", 1.34, 1.80, .44, HULL, round=.08), B(zc("flange_a", 1.28, 1.37, .49, HULL_L, round=.2), .012),
-                                    sline("joint", [zc("aft", 1.0, 1.56, .7, DARK), pb("tongue", [.4, .2, 1.59], [.3, .24, .14], .3, blend=.04)], .01)])
+                                    sline("joint", [zc("aft", 1.0, 1.56, .7, DARK), pb("tongue", [.4, .2, 1.59], [.3, .24, .14], .3, blend=.04)], .018)])
     turbine = grp("turbine", [zc("drum", .46, .90, .41, HULL, round=.08), B(zc("flange_b", .86, .94, .46, HULL_L, round=.2), .012),
-                              B(zc("nozzle_ring", .43, .53, .46, HULL_L, round=.2), .012), zc("seam", .66, .68, .7, DARK, mode="seam", blend=.012)])
+                              B(zc("nozzle_ring", .43, .53, .46, HULL_L, round=.2), .012), zc("seam", .66, .68, .7, DARK, mode="seam", blend=.018)])
     gear = grp("gearbox", [grp("casting", [box("body", [.52, 0, 1.30], [.24, .34, .52], HULL_L, round=.35),
                                            box("neck", [.39, 0, 1.30], [.20, .22, .34], HULL_L, round=.25, blend=.035)]),
                            box("lid", [.645, 0, 1.30], [.04, .24, .36], HULL, round=.4),

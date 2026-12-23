@@ -259,28 +259,25 @@ def nose_wedge():
             lean(.8, .35, .45, .7), ((.8, -.35, 0), (1, -1, 0), True), plan(.8, .75, .52, 2.4),
             ((.8, .05, .55), (.9, 1.1, .45), True), rear(0), front(2.4)]
     bay = lambda nm, kids, **k: grp(nm, [grp("yawed", kids, at=[.757, -.2, 1.0], rotate=[0, -9.65, 0])], mirror="x", **k)   # on the tapering flank
-    B = .065
+    B = .056
     Hull = [conv("Body", lo, hi, body, HULL, b_=B),
-            grp("chin_intake", [span("pod", -.39, .39, -.735, -.45, 1.45, 2.47, HULL, round=.4),
-                                cut("ramp", *bot(1.45, -.66, 2.25, -.735)[:2], HULL, blend=.04),
-                                box("corner", [.39, -.6, 2.47], [.12, .8, .12], HULL, mode="sub", rotate=[0, 45, 0], mirror="x", blend=.03)], blend=.06),
+            bay("grille_frame", [box("ring", [-.04, 0, 0], [.48, .11, .96], FRAME, rotate=[0, 0, 90], bevel=.35, round=.25)], blend=.018),
             mating(),
-            bay("grille_bay", [box("hollow", [0, 0, 0], [.36, .36, .82], DARK, round=.3)], mode="sub", blend=.015),
-            grp("duct", [span("mouth", -.345, .345, -.695, -.565, 2.0, 2.7, DARK, round=.7, blend=.012),
-                         span("splitter", -.4, .4, -.54, -.515, 2.26, 2.7, DARK, round=.3)], mode="sub"),
+            bay("grille_bay", [box("hollow", [0, 0, 0], [.36, .36, .82], DARK, rotate=[0, 0, 90], bevel=.4)], mode="sub", blend=.012),
             panel("top_cover", [pb("a", -.29, .29, -.1, 1.2, .62, 1.5), pb("b", -.19, .19, -.1, 1.2, 1.4, 1.88, blend=.07)]),
             panel("shoulder_skin", [pb("a", .39, 1.3, .1, 1.2, .3, 1.88), pb("aft", .39, 1.3, -.08, 1.2, .14, .46, blend=.05)], mirror="x"),
             panel("nose_cap", [pb("cap", -1.5, 1.5, -1.2, 1.2, 2.1, 3.2, r=0), pb("tongue", -1.5, 1.5, -.32, -.16, 1.82, 2.2, blend=.06)]),
             panel("belly", [pb("a", -.45, .45, -1, -.45, .3, 1.35), pb("b", -.27, .27, -1, -.45, 1.25, 1.42, blend=.06)]),
-            grp("top_slot", [span("s", -.14, .14, .24, .9, 1.55, 1.64, DARK, round=.8, blend=.012)], mode="sub")]
-    Frame = [bay("grille_frame", [box("ring", [-.01, 0, 0], [.11, .48, .96], FRAME, round=.8),
-                                  box("opening", [0, 0, 0], [.4, .36, .82], FRAME, mode="sub", round=.3, blend=.012),
-                                  grp("louvres", [box("blade", [-.035, 0, 0], [.14, .034, .84], HULL_L, rotate=[0, 0, -35])], repeat=lin(ny=4, sy=.088))]),
+            grp("top_slot", [span("s", -.14, .14, .24, .9, 1.55, 1.64, DARK, round=.8, blend=.012)], mode="sub"),
+            grp("chin_intake", [box("pod", [0, -.6275, 1.88], [.72, 1.16, .245], HULL, rotate=[90, 0, 0], bevel=.5, round=.04),
+                                cut("belly_run", *bot(1.45, -.695, 2.46, -.725)[:2], HULL)], blend=.012),
+            grp("duct", [box("mouth", [0, -.617, 2.49], [.684, .44, .18], DARK, rotate=[90, 0, 0], bevel=.47, blend=.004)], mode="sub")]
+    Frame = [bay("grille_blades", [grp("louvres", [box("blade", [-.075, 0, 0], [.12, .034, .84], HULL_L, rotate=[0, 0, -35])], repeat=lin(ny=4, sy=.088))]),
              span("hatch", -.24, .24, .64, .75, .1, .46, FRAME, round=.4)] + collar()
     Metal = rear_fit() + [grp("hatch_bolts", [cyl("h", [.19, .75, .15], .022, .03, STEEL, round=.3), cyl("h2", [.19, .75, .41], .022, .03, STEEL, round=.3)], mirror="x"),
-                          grp("struts", [span("s", .1, .14, -.71, -.55, 2.3, 2.4, STEEL, round=.2)], mirror="x")]
+                          grp("struts", [span("s", .1, .13, -.715, -.52, 2.32, 2.4, STEEL, round=.2)], mirror="x")]
     write("nose_wedge", "Wedge nose cover: a broad faceted wedge from the 1.6 x 1.4 mating octagon (z=0) down to a blunt lip 2.4 m forward, one moulded shell with panelled shoulders, "
-          "a deep framed grille bay with four slanted louvres in each flank, a service hatch on top and a strutted chin scoop. Mounts by its flat rear face on a hull front.",
+          "a deep framed grille bay with four slanted louvres in each flank, a service hatch on top and a strutted chin intake. Mounts by its flat rear face on a hull front.",
           [L("Hull", Hull, .6, .4), L("Frame", Frame, .5, .5), L("Metal", Metal, .35, .9)])
 
 
