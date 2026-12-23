@@ -1,0 +1,570 @@
+{
+ "about": "Kit bag, base on y=0. Swollen canvas body with a lid zip line, two straps pressed into it that carry the handle, buckles, a front pocket and a pocket on each end.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "fabric",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "core",
+       "brush": "cube",
+       "at": [
+        0,
+        0.17,
+        0
+       ],
+       "size": [
+        0.68,
+        0.3,
+        0.29
+       ],
+       "color": "#767c83",
+       "round": 0.5862068965517242,
+       "blend": 0
+      },
+      {
+       "name": "belly",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.185,
+        0
+       ],
+       "size": [
+        0.4,
+        0.32,
+        0.37
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.05
+      },
+      {
+       "name": "end",
+       "brush": "sphere",
+       "at": [
+        0.285,
+        0.165,
+        0
+       ],
+       "size": [
+        0.17,
+        0.27,
+        0.32
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.045,
+       "mirror": "x"
+      },
+      {
+       "name": "channel",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "w",
+         "brush": "cube",
+         "at": [
+          0.175,
+          0.2,
+          0
+         ],
+         "size": [
+          0.062,
+          0.6,
+          0.6
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0,
+         "mirror": "x"
+        },
+        {
+         "name": "keep",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "sub",
+         "children": [
+          {
+           "name": "core",
+           "brush": "cube",
+           "at": [
+            0,
+            0.17,
+            0
+           ],
+           "size": [
+            0.684,
+            0.304,
+            0.294
+           ],
+           "color": "#767c83",
+           "round": 0.5918367346938777,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "zip",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "mode": "seam",
+       "chamfer": true,
+       "blend": 0.009,
+       "color": "#3a3e44",
+       "children": [
+        {
+         "name": "lid",
+         "brush": "cube",
+         "at": [
+          0,
+          0.42,
+          0
+         ],
+         "size": [
+          1.2,
+          0.34,
+          1
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        0.4,
+        0
+       ],
+       "size": [
+        2,
+        0.8,
+        2
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "pocket",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bag",
+       "brush": "cube",
+       "at": [
+        0,
+        0.12,
+        0.165
+       ],
+       "size": [
+        0.25,
+        0.17,
+        0.085
+       ],
+       "color": "#9aa0a6",
+       "round": 0.7529411764705882,
+       "blend": 0
+      },
+      {
+       "name": "swell",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.105,
+        0.175
+       ],
+       "size": [
+        0.22,
+        0.14,
+        0.09
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0.03
+      },
+      {
+       "name": "flap",
+       "brush": "cube",
+       "at": [
+        0,
+        0.18,
+        0.17
+       ],
+       "size": [
+        0.27,
+        0.075,
+        0.095
+       ],
+       "color": "#bcc1c5",
+       "round": 0.64,
+       "blend": 0.004
+      },
+      {
+       "name": "tab",
+       "brush": "cube",
+       "at": [
+        0,
+        0.137,
+        0.217
+       ],
+       "size": [
+        0.045,
+        0.07,
+        0.016
+       ],
+       "color": "#303338",
+       "round": 0.4,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "end_pockets",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "bag",
+       "brush": "cube",
+       "at": [
+        0.358,
+        0.13,
+        0
+       ],
+       "size": [
+        0.075,
+        0.17,
+        0.21
+       ],
+       "color": "#9aa0a6",
+       "round": 0.8,
+       "blend": 0
+      },
+      {
+       "name": "flap",
+       "brush": "cube",
+       "at": [
+        0.362,
+        0.19,
+        0
+       ],
+       "size": [
+        0.085,
+        0.065,
+        0.225
+       ],
+       "color": "#bcc1c5",
+       "round": 0.6769230769230768,
+       "blend": 0.004
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "straps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "core",
+       "brush": "cube",
+       "at": [
+        0,
+        0.17,
+        0
+       ],
+       "size": [
+        0.7040000000000001,
+        0.324,
+        0.314
+       ],
+       "color": "#303338",
+       "round": 0.6178343949044586,
+       "blend": 0
+      },
+      {
+       "name": "s",
+       "brush": "cube",
+       "at": [
+        0.175,
+        0.2,
+        0
+       ],
+       "size": [
+        0.046,
+        0.6,
+        0.6
+       ],
+       "color": "#303338",
+       "round": 0,
+       "blend": 0.004,
+       "mirror": "x",
+       "mode": "intersect"
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        0.4,
+        0
+       ],
+       "size": [
+        2,
+        0.8,
+        2
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "grip",
+     "points": [
+      [
+       -0.175,
+       0.315,
+       0,
+       0.022
+      ],
+      [
+       -0.12,
+       0.385,
+       0,
+       0.022
+      ],
+      [
+       0,
+       0.4,
+       0,
+       0.022
+      ],
+      [
+       0.12,
+       0.385,
+       0,
+       0.022
+      ],
+      [
+       0.175,
+       0.315,
+       0,
+       0.022
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#303338",
+     "blend": 0
+    },
+    {
+     "name": "sleeve",
+     "brush": "cube",
+     "at": [
+      0,
+      0.398,
+      0
+     ],
+     "size": [
+      0.15,
+      0.052,
+      0.062
+     ],
+     "color": "#303338",
+     "round": 0.9230769230769231,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "buckle",
+     "at": [
+      0.175,
+      0.2,
+      0.165
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "frame",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.075,
+        0.055,
+        0.022
+       ],
+       "color": "#c4c8cb",
+       "round": 0.35,
+       "blend": 0
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0.006,
+        0.012
+       ],
+       "size": [
+        0.045,
+        0.0165,
+        0.016
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "tongue",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.0176,
+        0.008
+       ],
+       "size": [
+        0.0225,
+        0.02475,
+        0.018
+       ],
+       "color": "#62686f",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "tab_clip",
+     "at": [
+      0,
+      0.125,
+      0.226
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "frame",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.05,
+        0.035,
+        0.022
+       ],
+       "color": "#c4c8cb",
+       "round": 0.35,
+       "blend": 0
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0.006,
+        0.012
+       ],
+       "size": [
+        0.03,
+        0.0105,
+        0.016
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "tongue",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.011200000000000002,
+        0.008
+       ],
+       "size": [
+        0.015,
+        0.015750000000000004,
+        0.018
+       ],
+       "color": "#62686f",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
