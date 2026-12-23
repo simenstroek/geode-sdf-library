@@ -34,8 +34,8 @@ def drum_beater():
     P = [(.022, .305), (.040, .322), (.054, .350), (.060, .378), (.058, .405), (.048, .428), (.028, .444), (0, .450)]
     head = [lat("pad", P, HIDE_P)]
     head += [lat("neck", [(.028, .275), (.022, .296), (.026, .315)], HIDE_P),
-             grp("skirt", [lat("flare", [(.040, .250), (.032, .275), (.024, .296)], HIDE), box("slit", [0, .253, 0], [.10, .036, .007], HIDE, mode="sub", repeat=rad(5, 0))])]
-    paint = grp("petals", [grp("petal", [ball("leaf", [0, 0, 0], [.030, .085, .022], RED)], at=[0, .338, .046], rotate=[-14, 0, 0])], repeat=rad(5, 0))
+             grp("skirt", [lat("flare", [(.047, .236), (.036, .272), (.024, .296)], HIDE), box("slit", [0, .242, 0], [.12, .052, .013], HIDE, mode="sub", repeat=rad(5, 0))])]
+    paint = grp("petals", [grp("petal", [ball("leaf", [0, 0, 0], [.032, .120, .075], RED)], at=[0, .345, .050], rotate=[10, 0, 0])], repeat=rad(5, 0))
     head.append(grp("Paint", [paint, band("skin", P, .305, .40, .0022, RED, mode="intersect")]))
     tie = [wrap("tie", .286, .310, .0285, .009, LEA, tilt=4), ball("knot", [0, .298, .030], .022, LEA)]
     return ("Mass: turned stick with a knob grip, egg-shaped stuffed hide head (lathe). Trim: painted bands on the grip, red leaf petals clipped to the head. "
@@ -49,11 +49,9 @@ def rattle_gourd():
     P = [(.026, .150), (.025, .168), (.034, .182)] + [(r*math.sin(a), cy-r*.96*math.cos(a)) for a in [math.radians(d) for d in (30, 45, 62, 80, 95, 112, 130, 148, 164)]] + [(.016, .3495), (0, .351)]
     gourd = [lat("gourd", P, "#bd7a2c"), lat("stem", [(.020, .340), (.012, .356), (.014, .372), (.018, .378), (0, .381)], "#7a5424")]
     gourd += [cyl(f"ring{i}", [0, y, 0], .12, .005, "#6e3f16", mode="seam", blend=.004) for i, y in enumerate((.212, .318))]
-    dots = grp("dots", [ball("dot", [0, 0, 0], .018, "#5f3512")], at=[0, cy, 0], repeat=rad(12, r*1.005))
-    gourd.append(grp("Dots", [dots], mode="sub"))
     handle = [lat("handle", [(.012, 0), (.022, .006), (.024, .022), (.0175, .040), (.018, .10), (.020, .145), (.021, .20)], WOOD)]
     tie = [wrap("neck_wrap", .146, .170, .028, .008, SINEW, tilt=3), wrap("stem_wrap", .354, .368, .0145, .007, SINEW)]
-    return ("Mass: one turned gourd (bulb and short neck) on a turned wooden handle. Cut: two incised rings and a ring of drilled dots. Added: stem nub, sinew windings. Symmetry: radial.",
+    return ("Mass: one turned gourd (bulb and short neck) on a turned wooden handle. Cut: two incised rings. Added: stem nub, sinew windings. Symmetry: radial.",
             T("rattle", ["gourd rattle", "shaker", "maraca", "instrument"], {"Gourd": {"material": "plant", "hollow": True}, "Wood": {"material": "lumber"}, "Sinew": {"material": "sinew"}}),
             [L("Gourd", gourd, .3), L("Wood", handle, .45), L("Sinew", tie, .8)])
 
@@ -154,9 +152,10 @@ def belt_pouch():
     pts = [(-.142, .19), (-.143, .15), (-.141, .11), (-.130, .075), (-.110, .044), (-.080, .022), (-.046, .011), (-.010, .008), (.026, .009), (.062, .015), (.094, .031), (.120, .057), (.136, .090), (.143, .130), (.142, .170)]
     for i, (x, y) in enumerate(pts):
         a = math.degrees(math.atan2(y-.15, x))+28
-        lace.append(box(f"stitch{i}", [x*.985, y*.99+.002, .006], [.030, .011, .030], LEA, rotate=[0, 0, round(a, 1)], round=.5))
+        lace.append(box(f"stitch{i}", [x*.985, y*.99+.002, .006], [.038, .013, .044], LEA_D, rotate=[0, 0, round(a, 1)], round=.5))
     bead = [pw.skin("trim", [box("s", [0, .2, .05], [.34, .3, .2], CREAM)], .018, CREAM, [disc(CREAM, mode="intersect"), disc(CREAM, .024, mode="sub"), box("sides", [0, .25, 0], [.280, .4, .6], CREAM, mode="intersect")]),
             pw.skin("trim_up", [front("l", -.128, .235, .022, .09, CREAM, 0), front("r", .128, .235, .022, .09, CREAM, 0)], .018, CREAM)]
+    bead.append(pw.skin("shade", [box("s", [0, .2, .05], [.34, .3, .2], LEA_D)], .015, LEA_D, [disc(LEA_D, -.009, mode="intersect"), disc(LEA_D, mode="sub"), box("sides", [0, .25, 0], [.284, .4, .6], LEA_D, mode="intersect")]))
     for i in range(13):
         a = math.radians(-33+i*5.5); x, y = (Rr-.012)*math.sin(a), edge_y+Rr-(Rr-.012)*math.cos(a)
         if abs(x) > .132: continue
@@ -184,7 +183,7 @@ def belt_pouch():
 
 # ---------------------------------------------------------------- quilled shoulder bag
 def bag_shoulder_quilled():
-    H, FL = "#a8682f", "#bd7c3e"
+    H, FL = "#b9814a", "#cc955a"
     def outline(c, g):
         return [box("field", [0, .15+g/2, 0], [.300+2*g, .30+g, 1], c, round=.0),
                 cyl("round_bottom", [0, .22, 0], .242+g, 1, c, axis="z", mode="intersect", blend=.025)]
@@ -256,41 +255,33 @@ def snowshoes_pair():
 
 # ---------------------------------------------------------------- wooden ladle
 def ladle_wood():
-    C, CD = "#a35e30", "#7d4320"
+    C, CD = "#b06a36", "#6d3616"
     cy = .295
     bowl = grp("bowl", [ball("out", [0, cy, 0], [.152, .170, .134], C), box("front", [0, cy, .1], [.3, .3, .2], C, mode="sub"),
-                        ball("in", [0, cy, .004], [.126, .144, .106], "#c07a42", mode="sub")])
-    h = [spl("neck", [[0, .222, -.012, .022], [.000, .185, -.028, .018], [.006, .130, -.022, .0165], [.010, .075, -.004, .0185], [-.004, .040, .010, .022]], C),
-         grp("end", [ball("tab", [0, 0, 0], [.066, .072, .030], C), cyl("eye", [0, -.006, 0], .0125, .1, CD, axis="z", mode="sub")], at=[-.010, .036, .012]),
-         ball("root", [0, .220, -.016], [.050, .050, .032], C, blend=.02)]
+                        ball("in", [0, cy, .004], [.126, .144, .106], "#c99154", mode="sub")])
+    z = -.015
+    h = [grp("handle", [spl("neck", [[-.004, .228, z, .030], [.000, .190, z, .022], [.014, .140, z, .020], [.014, .095, z, .022], [-.006, .068, z, .024], [-.014, .056, z, .024]], C),
+                        box("flat", [0, .13, z], [.3, .3, .024], C, mode="intersect", round=.5)]),
+         grp("end", [cyl("tab", [0, 0, 0], .036, .024, C, axis="z", round=.45), cyl("eye", [0, -.004, 0], .0125, .1, CD, axis="z", mode="sub")], at=[-.017, .036, z])]
+    h.append(ball("hollow", [0, cy, .004], [.126, .144, .106], "#c99154", mode="sub"))
     return ("Mass: a deep hemispherical bowl (hollow shell, open to the front) and one curved handle flowing out of its rim. Cut: hollow, hanging hole in the hooked end. Symmetry: nearly mirrored, handle sweeps.",
             T("ladle", ["wooden spoon", "dipper", "scoop", "serving spoon"], {"Wood": {"material": "lumber"}}),
             [L("Wood", [*h, bowl], .35)])
 
 # ---------------------------------------------------------------- metate and mano
 def metate_mano():
-    G, GD, GL = "#8b867a", "#6f6b61", "#a29d90"
-    def facets(n, at, rx, ry, rz, c, k, seed):
-        import random
-        r = random.Random(seed); out = []
-        for i in range(k):
-            a = 2*math.pi*(i+r.random()*.5)/k; e = r.uniform(-.55, .75)
-            d = (math.cos(a)*math.cos(e), math.sin(e), math.sin(a)*math.cos(e))
-            q = 1/math.sqrt((d[0]/rx)**2+(d[1]/ry)**2+(d[2]/rz)**2)
-            yaw = math.degrees(math.atan2(-d[2], d[0])); pitch = math.degrees(math.asin(d[1]))
-            p = [at[j]+d[j]*(q*1.02+.1) for j in range(3)]
-            out.append(box(f"{n}{i}", R(p), [.2, .7, .7], c, mode="sub", rotate=[0, round(yaw, 1), round(pitch, 1)], blend=.012))
-        return out
-    slab = grp("slab", [box("rough", [0, .150, 0], [.500, .105, .315], G, round=.45),
-                        cyl("ends", [0, .150, 0], .262, .3, G, mode="intersect", blend=.03),
-                        ball("basin", [-.030, .232, .004], [.350, .100, .222], GL, mode="sub", blend=.014),
-                        *facets("f", (0, .150, 0), .262, .10, .170, G, 9, 4)])
+    G, GD, GL = "#9a9588", "#817c71", "#b3aea1"
+    slab = grp("slab", [box("rough", [0, .150, 0], [.500, .110, .320], G, round=.5),
+                        box("plan", [0, .150, 0], [.505, .30, .318], G, bevel=.7, mode="intersect", blend=.02),
+                        ball("lump_l", [-.205, .140, -.03], [.12, .085, .20], G, blend=.03), ball("lump_r", [.19, .135, .04], [.13, .09, .17], G, blend=.03),
+                        ball("basin", [-.030, .230, .004], [.372, .130, .244], GL, mode="sub", blend=.014),
+                        box("chip_a", [.262, .21, .15], [.09, .09, .09], G, mode="sub", rotate=[35, 40, 30], blend=.012), box("chip_b", [-.262, .10, .16], [.09, .09, .09], G, mode="sub", rotate=[30, 45, 20], blend=.012)])
     legs = [grp(f"leg{i}", [lat("stub", [(.030, 0), (.040, .012), (.046, .06), (.058, .12)], GD)], at=[x, 0, z], rotate=[0, rot, 0]) for i, (x, z, rot) in enumerate(((-.170, .085, 0), (-.165, -.088, 30), (.165, .080, 10), (.170, -.085, 50)))]
     body = [*legs, slab]
     # union of legs and slab blended as one carved block
     body[-1]["blend"] = .02
-    mano = [grp("mano", [box("roll", [0, 0, 0], [.092, .060, .275], "#a39a88", round=.95), box("flat", [0, -.075, 0], [.3, .1, .4], "#a39a88", mode="sub")], at=[.075, .218, -.002], rotate=[0, 24, 0])]
-    hand = [grp("handstone", [box("loaf", [0, .030, 0], [.210, .062, .110], "#97907f", round=.9), box("floor", [0, -.05, 0], [.4, .1, .3], "#97907f", mode="sub")], at=[.215, 0, .180], rotate=[0, 28, 0])]
+    mano = [grp("mano", [cyl("roll", [0, 0, 0], .044, .300, "#aaa290", axis="z", round=.75), box("flat", [0, -.072, 0], [.3, .1, .4], "#a39a88", mode="sub")], at=[.070, .196, -.002], rotate=[0, 55, 0])]
+    hand = [grp("handstone", [ball("loaf", [0, .024, 0], [.225, .095, .125], "#97907f"), box("floor", [0, -.05, 0], [.4, .1, .3], "#97907f", mode="sub")], at=[.205, 0, .140], rotate=[0, 28, 0])]
     return ("Mass: a thick rounded-oval granite slab hewn by tilted planes, on four short stub legs. Cut: a broad oval grinding basin leaving a raised rim. "
             "Added: the mano lying across one end of the basin, a second hand stone on the ground leaning against a leg. Symmetry: none.",
             T("metate", ["grinding stone", "quern", "mano", "corn grinder"], {"Granite": {"material": "granite"}, "Granite_mano": {"material": "granite"}, "Granite_handstone": {"material": "granite"}}, mount="ground"),
@@ -318,12 +309,12 @@ def spoon_horn():
                         ball("in", [0, cy-.002, .016], [.106, .152, .076], "#b08a4c", mode="sub")])
     spline = lambda n, pts, c: spl(n, pts, c)
     handle = [spline("throat", [[0, .140, -.030, .030], [.000, .180, -.034, .024], [.008, .215, -.030, .0215]], "#b89759"),
-              spline("mid", [[.004, .198, -.033, .0222], [.020, .248, -.022, .0195], [.040, .290, -.014, .0175]], "#76593a"),
-              spline("top", [[.031, .272, -.017, .0184], [.058, .320, -.012, .016], [.090, .350, -.010, .0135], [.122, .354, -.008, .012], [.142, .334, -.006, .0105]], "#2f261f")]
+              spline("mid", [[.008, .215, -.030, .0215], [.022, .252, -.022, .019], [.040, .290, -.014, .017]], "#76593a"),
+              spline("top", [[.040, .290, -.014, .017], [.058, .320, -.012, .016], [.090, .350, -.010, .0135], [.122, .354, -.008, .012], [.142, .334, -.006, .0105]], "#2f261f")]
     ring = [grp("band", [cyl("b", [0, 0, 0], .0185, .016, "#b08d3f", round=.3)], at=[.086, .347, -.010], rotate=[0, 0, -48])]
     return ("Mass: a steamed and cut horn: a shallow oval bowl open to the front, one handle tapering up and curling over, pale at the bowl to black at the tip. Cut: the hollow. Added: a brass band near the tip. Symmetry: none.",
             T("spoon", ["horn spoon", "ladle", "scoop", "dipper"], {"Horn": {"material": "horn"}, "Brass": {"material": "brass"}}),
-            [L("Horn", [*handle, bowl], .25), L("Brass", ring, .35, .8)])
+            [L("Horn", [*handle, bowl, ball("hollow", [0, cy-.002, .016], [.106, .152, .076], "#b08a4c", mode="sub")], .25), L("Brass", ring, .35, .8)])
 
 # ---------------------------------------------------------------- antler tool
 def tool_antler():

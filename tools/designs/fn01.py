@@ -124,7 +124,7 @@ def box_bentwood_painted():
 
 
 def box_bentwood_full():
-    W, Dp, y0, y1, u = .74, .38, .035, .355, .0042
+    W, Dp, y0, y1, u = .70, .38, .035, .355, .0042
     body = carcass(W, Dp, y0, y1, PALE, rnd=.10)+on_faces(face_B(W*.92, (y1-y0)*.95, u), side_B(Dp*.82, (y1-y0)*.95, u), W, Dp, (y0+y1)/2)+pegs(W+.004, Dp+2*u, y0, y1, 3)
     ly, lh, lw, ld = y1+.040, .092, W+.055, Dp+.055
     top = ly+lh/2
@@ -147,9 +147,9 @@ def box_bentwood_plain():
     W, Dp, y0, y1 = .54, .36, .045, .305
     n, s = 5, (y1-y0)/5
     fingers = grp("fingers", [box("end", [W/2-.020, 0, Dp/2-.020], [.046, s/2, .046], DARK, round=.06)], at=[0, (y0+y1)/2-s/4, 0], mirror="xz", repeat=lin(1, n, 1, 0, s, 0))
-    body = [box("walls", [0, (y0+y1)/2, 0], [W, y1-y0, Dp], BROWN, round=.02), box("base", [0, y0/2+.003, 0], [W+.044, y0+.006, Dp+.044], BROWN, round=.14),
+    body = [box("walls", [0, (y0+y1)/2, 0], [W, y1-y0, Dp], "#9c6c40", round=.02), box("base", [0, y0/2+.003, 0], [W+.044, y0+.006, Dp+.044], "#9c6c40", round=.14),
             fingers, box("board_joint", [0, y0+(y1-y0)*.52, 0], [W+.2, .006, Dp+.2], DARK, mode="seam", blend=.0045)]
-    lid = [box("lid", [0, y1+.028, 0], [W+.085, .062, Dp+.085], TAN, round=.16),
+    lid = [box("lid", [0, y1+.028, 0], [W+.085, .062, Dp+.085], "#bd905c", round=.16),
            box("lid_boards", [0, y1+.059, 0], [W+.2, .012, .006], DARK, mode="seam", blend=.0045, repeat=lin(1, 1, 2, 0, 0, .13))]
     return ("Mass: a small low plank box with box-jointed corners on a base plank, under a flat loose lid. Repeats: corner finger ends. Cut: board joints. Symmetric in x and z.",
             tags("box", ["wooden box", "bentwood box", "storage box", "small chest", "plain box"], "ground",
@@ -228,10 +228,11 @@ def paddle_painted():
 
 def paddle_notched():
     prof = [(.020, .60), (.030, .72), (.062, .79), (.118, .87), (.132, .95), (.130, 1.20), (.110, 1.38), (.072, 1.50), (.030, 1.60), (.004, 1.645)]
-    blade = flat("blade", prof, .052, TAN, .14)
-    notch = grp("notches", [box("notch", [.130, 0, 0], [.130, .058, .2], TAN, round=.12)], at=[0, 1.12, 0], mirror="x", repeat=lin(1, 3, 1, 0, .135, 0))
-    ridge = [spl("midrib", [(0, .70, .016, .014), (0, 1.0, .019, .016), (0, 1.35, .015, .014), (0, 1.56, .006, .008)], TAN, mirror="z")]
-    shapes = [shaft(.74, TAN), grip(TAN), grp("head", [blade, grp("cut", [notch], mode="sub"), *ridge])]
+    C = "#bc8a55"
+    blade = flat("blade", prof, .052, C, .14)
+    notch = grp("notches", [box("notch", [.130, 0, 0], [.130, .058, .2], C, round=.12)], at=[0, 1.12, 0], mirror="x", repeat=lin(1, 3, 1, 0, .135, 0))
+    ridge = [spl("midrib", [(0, .70, .016, .014), (0, 1.0, .019, .016), (0, 1.35, .015, .014), (0, 1.56, .006, .008)], C, mirror="z")]
+    shapes = [shaft(.74, C), grip(C), grp("head", [blade, grp("cut", [notch], mode="sub"), *ridge])]
     return ("Mass: a long pointed blade with a lens section and a raised midrib on a round shaft, flared grip. Cut: three square notches in each edge, leaving teeth. Symmetric in x and z.",
             tags("paddle", ["notched paddle", "war paddle", "canoe paddle", "oar", "toothed paddle"], "held", {"Wood": wood()}),
             [L("Wood", shapes, .55)])
@@ -239,10 +240,10 @@ def paddle_notched():
 
 def paddle_plain():
     prof = [(.020, .66), (.028, .76), (.055, .84), (.098, .91), (.112, .98), (.118, 1.15), (.126, 1.38), (.122, 1.46), (.100, 1.51), (.060, 1.535), (.004, 1.545)]
-    blade = flat("blade", prof, .042, BROWN, .20)
-    shapes = [shaft(.80, BROWN), grip(BROWN, .060), blade,
+    blade = flat("blade", prof, .042, "#aa7446", .20)
+    shapes = [shaft(.80, "#aa7446"), grip("#aa7446", .060), blade,
               box("laminate", [.040, 1.2, 0], [.005, .9, .3], DARK, mode="seam", blend=.0028, mirror="x"),
-              spl("spine", [(0, .72, .008, .018), (0, .90, .012, .017), (0, 1.12, .012, .010)], BROWN, mirror="z")]
+              spl("spine", [(0, .72, .008, .018), (0, .90, .012, .017), (0, 1.12, .012, .010)], "#aa7446", mirror="z")]
     return ("Mass: a broad straight-sided blade with rounded end and sloping shoulders on a round shaft, flared grip. Cut: two grain joints. Added: a short spine running from the shaft into the blade. Symmetric in x and z.",
             tags("paddle", ["plain paddle", "canoe paddle", "oar", "wooden paddle"], "held", {"Wood": wood()}),
             [L("Wood", shapes, .55)])
@@ -250,10 +251,10 @@ def paddle_plain():
 
 # ---------------------------------------------------------------- canoe (along x)
 def canoe_plain():
-    HL, HB = 3.05, .54
-    R1 = 8.0; yk = lambda x: R1-math.sqrt(R1*R1-x*x)
-    R2, ys = 8.0, .56; sheer = lambda x: ys+R2-math.sqrt(R2*R2-x*x)
-    Ry, Rz, yc = .78, .58, .76
+    HL, HB = 2.92, .54
+    R1 = 10.0; yk = lambda x: R1-math.sqrt(R1*R1-x*x)
+    R2, ys = 5.8, .66; sheer = lambda x: ys+R2-math.sqrt(R2*R2-x*x)
+    Ry, Rz, yc = .86, .57, .84
     Rp = (HB*HB+HL*HL)/(2*HB)
     def half(x, y):
         plan = math.sqrt(max(0, Rp*Rp-x*x))-(Rp-HB)
@@ -271,12 +272,13 @@ def canoe_plain():
                                             box("upper", [0, yc+1, 0], [7, 2, 2*Rz], c)], mode="intersect")]
     sheer_cut = cyl("sheer", [0, ys+R2, 0], R2, 3.0, C, axis="z", mode="sub")
     cavity = grp("cavity", inflate(hullclip(IN), -.065, IN), mode="sub")
-    xs = [0, .5, 1.0, 1.5, 2.0, 2.45, 2.75, 2.93]
+    xs = [0, .5, 1.0, 1.5, 2.0, 2.35, 2.62, 2.80]
     rail = spl("gunwale", [(x, sheer(x)-.005, max(.0, half(x, sheer(x))-.018), .046 if x < 2.5 else .040) for x in xs], RAIL, mirror="xz")
-    stem = spl("stem", [(2.60, sheer(2.6)-.10, 0, .075), (2.90, sheer(2.9)-.05, 0, .066), (3.08, sheer(3.0)+.10, 0, .055), (3.13, sheer(3.0)+.27, 0, .040)], C, mirror="x")
-    cap = spl("stem_cap", [(2.88, sheer(2.88)+.02, 0, .045), (3.06, sheer(3.0)+.14, 0, .040), (3.13, sheer(3.0)+.30, 0, .030)], RAIL, mirror="x")
+    e = sheer(2.80)
+    stem = spl("stem", [(2.45, sheer(2.45)-.13, 0, .085), (2.76, e-.10, 0, .080), (2.97, e+.08, 0, .066), (3.02, e+.27, 0, .046), (2.94, e+.38, 0, .032)], C, mirror="x")
+    cap = spl("stem_cap", [(2.72, sheer(2.72)+.01, 0, .048), (2.95, e+.11, 0, .044), (3.03, e+.28, 0, .040), (2.94, e+.39, 0, .036)], RAIL, mirror="x")
     thwarts = [cyl(f"thwart{i}", [x, sheer(x)-.075, 0], .045, 2*half(x, sheer(x)-.075)-.05, PALE, axis="z") for i, x in enumerate((-1.55, -.5, .55, 1.6))]
-    wale = spl("strake", [(x, sheer(x)-.14, half(x, sheer(x)-.14)-.008, .016) for x in xs[:-1]]+[(2.85, sheer(2.85)-.12, half(2.85, sheer(2.85)-.12)-.008, .012)], DARK, mirror="xz")
+    wale = spl("strake", [(x, sheer(x)-.14, half(x, sheer(x)-.14)-.008, .016) for x in xs[:-1]]+[(2.72, sheer(2.72)-.12, half(2.72, sheer(2.72)-.12)-.008, .012)], DARK, mirror="xz")
     shapes = [grp("hull", hullclip(C)+[sheer_cut, cavity]), stem, cap, rail, wale, *thwarts]
     return ("Mass: one log shaped by a rocker arc below, a pointed plan and a round bilge. Cut: the sheer arc and the dug-out hull. Added: gunwale rails, raised stems, four thwarts, a low strake. Symmetric in x and z.",
             tags("canoe", ["dugout canoe", "boat", "log canoe", "war canoe", "cedar canoe"], "water", {"Wood": wood()}),
@@ -288,6 +290,9 @@ def bowl(y, w, h, d, c, ci, t=.009, tilt=0):
     """Half an ellipsoid shell, its mouth at z = 0 facing +z."""
     return grp("bowl", [ball("outer", [0, 0, .002], [w, h, 2*d], c), box("face", [0, 0, d], [2*w, 2*h, 2*d-.012], c, mode="sub"),
                         ball("hollow", [0, .002, .014], [w-2*t, h-2.2*t, 2*(d-t)+.012], ci, mode="sub")], at=[0, y, 0], rotate=[tilt, 0, 0])
+def scoop(y, w, h, d, c, t=.009):
+    """Clears the bowl again after the handle has joined it."""
+    return ball("scoop", [0, y+.002, .014], [w-2*t, h-2.2*t, 2*(d-t)+.012], c, mode="sub")
 def samp(pts, m=40):
     from he01 import curve
     c = curve(pts, 30); return c[np.linspace(0, len(c)-1, m).astype(int)]
@@ -301,7 +306,7 @@ def bands(path, spans, c, grow, name="band", **k):
 
 
 def spoon_horn():
-    DK, LT, TN = "#332b24", "#b29262", "#7d654a"
+    DK, LT, TN = "#40352b", "#c2a06c", "#856c4e"
     path = [(0, .255, -.022, .022), (.000, .215, -.020, .0165), (.004, .165, -.016, .0180), (.016, .115, -.012, .0165), (.040, .070, -.010, .0130), (.072, .042, -.008, .0090), (.108, .050, -.006, .0045)]
     path = np.array(path); path[:, 1] -= path[-3:, 1].min()-path[-2, 3]
     y_off = float((path[:, 1]-path[:, 3]).min()); path[:, 1] -= y_off
@@ -310,7 +315,7 @@ def spoon_horn():
     horn_ = [spl("handle", path, TN), *bands(p, [(.24, .31), (.38, .42), (.50, .58), (.66, .70), (.79, .84)], LT, .0007),
              *bands(p, [(.33, .36), (.61, .63), (.74, .76), (.89, 1.0)], DK, .0009, "dark"),
              *bands(p, [(.0, .20)], DK, .0012, "neck"),
-             bowl(top+.055, .122, .165, .052, DK, "#4a3b2c")]
+             bowl(top+.055, .122, .165, .052, DK, "#5a4834"), scoop(top+.055, .122, .165, .052, "#5a4834")]
     return ("Mass: a bowl opened out of black horn, the horn's tip left as a long curving handle. Cut: the hollow of the bowl. Added: coloured bands of the horn's layers. Not symmetric: the handle curls to one side.",
             tags("spoon", ["horn spoon", "black spoon", "ladle", "feast spoon"], "held", {"Horn": {"material": "horn", "finish": ["polished"]}}),
             [L("Horn", horn_, .3)])
@@ -322,10 +327,10 @@ def spoon_ram_horn():
         out = []
         for i in range(n):
             t = i/(n-1); a = math.radians(a0+(a1-a0)*t); r = r0+(r1-r0)*t
-            out.append((cx+r*math.cos(a), cy+r*math.sin(a), z-.02*math.sin(math.pi*t), th0+(th1-th0)*t))
+            out.append((cx+r*math.cos(a), cy+r*math.sin(a), z-.050*math.sin(math.pi*t*.85)+.045*t*t, th0+(th1-th0)*t**1.2))
         return out
     cx, cy = .052, .076
-    path = np.array(spiral(cx, cy, .058, .030, 160, -175, .019, .0055, 18))
+    path = np.array(spiral(cx, cy, .060, .036, 165, -105, .022, .0028, 18))
     y_off = float((path[:, 1]-path[:, 3]).min())
     path[:, 1] -= y_off
     root = path[0]
@@ -333,9 +338,10 @@ def spoon_ram_horn():
     horns = [spl("horn", path, HORN), *bands(p, [(a, a+.018) for a in np.arange(.03, .72, .07)], RIDGE, .0022, "ridge")]
     ytop = float(root[1])
     neck = spl("neck", [(0, ytop-.012, -.014, .022), (0, ytop+.040, -.016, .017), (0, ytop+.085, -.026, .021)], BONE)
-    head = [ball("boss", [0, ytop-.004, -.008], [.060, .052, .044], HORN), spl("muzzle", [(0, ytop-.004, .006, .017), (0, ytop-.045, .014, .011)], BONE)]
-    shapes = [grp("horns", horns, mirror=None), grp("horns_l", [grp("m", [{**x, "points": [[-q[0], q[1], q[2], q[3]] for q in x["points"]]} for x in horns])]),
-              neck, *head, bowl(ytop+.150, .125, .160, .055, BONE, "#cdb684")]
+    head = [ball("skull", [0, ytop-.004, -.006], [.058, .062, .048], BONE), spl("muzzle", [(0, ytop-.004, .008, .022), (0, ytop-.034, .026, .017), (0, ytop-.056, .034, .012)], BONE, blend=.008),
+            ball("eye", [.021, ytop-.006, .015], [.013, .011, .011], DARK, mirror="x"), ball("nostril", [.007, ytop-.059, .045], [.007, .006, .008], DARK, mirror="x")]
+    shapes = [grp("horns", horns), grp("horns_l", [grp("m", [{**x, "points": [[-q[0], q[1], q[2], q[3]] for q in x["points"]]} for x in horns])]),
+              neck, *head, bowl(ytop+.150, .125, .160, .055, BONE, "#cdb684"), scoop(ytop+.150, .125, .160, .055, "#cdb684")]
     return ("Mass: a wide pale bowl steamed out of mountain sheep horn, its handle carved into a ram's head with two big curled ridged horns. Cut: the bowl hollow. Repeats: ridges round each horn. Mirror x.",
             tags("ladle", ["ram horn ladle", "horn spoon", "sheep horn spoon", "feast ladle", "spoon"], "held", {"Horn": {"material": "horn", "finish": ["carved"]}}, depicts="ram"),
             [L("Horn", shapes, .45)])
@@ -346,7 +352,7 @@ def spoon_wood():
     hy = .030
     path = [(0, .048, -.004, .0125), (.000, .100, -.012, .0115), (-.004, .150, -.022, .0110), (-.002, .190, -.028, .0130), (0, .222, -.026, .0180)]
     tab = grp("tab", [cyl("disc", [0, hy, -.004], .029, .016, W_, axis="z", round=.6), cyl("hole", [0, hy-.002, -.004], .0115, .05, DARK, axis="z", mode="sub")])
-    shapes = [tab, spl("handle", path, W_, blend=.008), bowl(.285, .128, .142, .054, W_, IN, t=.008)]
+    shapes = [tab, spl("handle", path, W_, blend=.008), bowl(.285, .128, .142, .054, W_, IN, t=.008), scoop(.285, .128, .142, .054, IN, t=.008)]
     return ("Mass: one piece of wood, a round deep bowl and a slim gently bent handle ending in a round tab. Cut: the bowl hollow and a hanging hole. Symmetric in x.",
             tags("spoon", ["wooden spoon", "ladle", "kitchen spoon", "serving spoon"], "held", {"Wood": wood("wood")}),
             [L("Wood", shapes, .45)])
@@ -364,16 +370,16 @@ def hat_painted():
     def at_(shapes): return [grp("front", shapes, at=[0, 0, Z/2+.012])]
     def ov(n, x, y, w, h, c, ang=0, **k): return ovoid(n, [x, y, 0], w, h, c, depth=Z, ang=(0, 0, ang), **k)
     def ring_(n, x, y, w, h, wi, hi, c): return grp(n, [ov("o", 0, 0, w, h, c), ovoid("i", [0, -h*.05, 0], wi, hi, c, depth=1, mode="sub")], at=[x, y, 0])
-    ex, ey = .060, .117
-    black = [ring_(f"eye{s}", s*ex, ey, .108, .076, .082, .048, BLACK) for s in (1, -1)]
-    black += [almond(f"lid{s}", [s*ex, ey-.004, 0], .016, .031, Z, BLACK, rotate=[0, 0, 90]) for s in (1, -1)]
-    black += [ring_("mouth", 0, .049, .175, .044, .153, .024, BLACK), box("parting", [0, .049, 0], [.14, .0065, Z], BLACK)]
-    black += [ring_(f"wing{s}", s*.132, .082, .040, .074, .018, .046, BLACK) for s in (1, -1)]
-    green = [ov(f"field{s}", s*ex, ey-.004, .086, .052, GREEN) for s in (1, -1)]
-    white = [almond(f"white{s}", [s*ex, ey-.004, 0], .011, .023, Z, CREAM, rotate=[0, 0, 90]) for s in (1, -1)]
+    ex, ey = .050, .119
+    black = [ring_(f"eye{s}", s*ex, ey, .096, .074, .072, .046, BLACK) for s in (1, -1)]
+    black += [almond(f"lid{s}", [s*ex, ey-.004, 0], .015, .028, Z, BLACK, rotate=[0, 0, 90]) for s in (1, -1)]
+    black += [ring_("mouth", 0, .052, .160, .044, .140, .026, BLACK), box("parting", [0, .052, 0], [.13, .006, Z], BLACK), box("fangs", [0, .052, 0], [.006, .024, Z], BLACK, repeat=lin(5, 1, 1, .025, 0, 0))]
+    black += [ring_(f"wing{s}", s*.112, .078, .036, .072, .016, .044, BLACK) for s in (1, -1)]
+    green = [ov(f"field{s}", s*ex, ey-.004, .076, .050, GREEN) for s in (1, -1)]
+    white = [almond(f"white{s}", [s*ex, ey-.004, 0], .0105, .021, Z, CREAM, rotate=[0, 0, 90]) for s in (1, -1)]
     iris = [cyl(f"iris{s}", [s*ex, ey-.004, 0], .0095, Z, BLACK, axis="z") for s in (1, -1)]
-    red = [ov("nose", 0, .092, .030, .050, RED), ov("lips", 0, .049, .158, .030, RED), ov("chin", 0, .022, .075, .016, RED, ang=180)]
-    red += [ov(f"cheek{s}", s*.102, .078, .020, .050, RED) for s in (1, -1)] + [ov(f"wing_in{s}", s*.132, .082, .019, .046, RED) for s in (1, -1)]
+    red = [ov("nose", 0, .092, .026, .052, RED), ov("lips", 0, .052, .144, .030, RED), ov("chin", 0, .022, .075, .016, RED, ang=180)]
+    red += [ov(f"cheek{s}", s*.083, .072, .018, .040, RED) for s in (1, -1)] + [ov(f"wing_in{s}", s*.112, .078, .017, .044, RED) for s in (1, -1)]
     parts = [paint("black_forms", body, at_(black), BLACK, .0034), paint("green_forms", body, at_(green), GREEN, .0022), paint("red_forms", body, at_(red), RED, .0027),
              paint("whites", body, at_(white), CREAM, .0045), paint("irises", body, at_(iris), BLACK, .0056)]
     shapes = [grp("hat", [*body, coils, inner]), grp("paint", parts+[{**inner, "name": "keep_inside_clear"}]),

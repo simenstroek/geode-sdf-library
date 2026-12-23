@@ -40,8 +40,8 @@ def around(n, count, kids, at=(0, 0, 0), axis="y", start=0):
 def ocarina_animal():
     C, D, K, M = "#a96f49", "#6a3b25", "#1f1612", "#b9825a"
     mass = [
-        ball("body", [-.035, .150, 0], [.300, .170, .170], C),
-        ball("chest", [.055, .158, 0], [.150, .175, .160], C, blend=.035),
+        ball("body", [-.035, .155, 0], [.300, .190, .200], C),
+        ball("chest", [.055, .160, 0], [.160, .185, .180], C, blend=.035),
         spl("neck", [(.070, .185, 0, .058), (.108, .250, 0, .044), (.122, .312, 0, .040)], C, .03),
         ball("head", [.130, .322, 0], [.104, .090, .092], C, blend=.015),
         spl("muzzle", [(.150, .315, 0, .036), (.190, .304, 0, .029), (.214, .300, 0, .025)], C, .018),
@@ -69,14 +69,12 @@ def ocarina_animal():
     face = [box("mouth", [.212, .290, 0], [.060, .0065, .09], K, mode="sub", rotate=[0, 0, 6]),
             ball("nostril", [.231, .312, .012], [.012, .012, .012], K, mode="sub", mirror="z"),
             cyl("mouthpiece", [-.234, .226, 0], .017, .02, K, mode="sub", rotate=[0, 0, 42])]
-    saddle = [box("collar", [.098, .235, 0], [.018, .2, .2], D, rotate=[0, 0, -30], mode="seam", blend=.006),
-              box("collar2", [.108, .256, 0], [.012, .2, .2], D, rotate=[0, 0, -30], mode="seam", blend=.006)]
     foot = box("floor", [0, -.05, 0], [1, .1, 1], D, mode="sub")
     return ("Mass: a llama blended from a loaf body, chest, tall neck, head, muzzle, raised tail and four stubby legs, one piece of clay, soles cut flat. Added: upright leaf ears with hollows, eyes in rings. "
-            "Cut: eight finger holes through each flank (one large), mouth line, nostrils, mouthpiece in the tail, two incised collar lines. Twice life size.",
+            "Cut: eight finger holes through each flank (one large), mouth line, nostrils, mouthpiece in the tail. Twice life size.",
             tags("ocarina", ["llama whistle", "clay flute", "whistle", "llama", "clay animal"], {"Terracotta": mat("terracotta", finish=["polished"], hollow=True)},
                  mount="surface", scale=2, depicts="llama", setting=["home"]),
-            [L("Terracotta", [grp("llama", mass+ears+saddle+eyes+holes+face+[foot])], .42)])
+            [L("Terracotta", [grp("llama", mass+ears+eyes+holes+face+[foot])], .42)])
 
 
 # ---------------------------------------------------------------- rolled blanket
@@ -174,7 +172,11 @@ def spindle_wool():
     pts = [(.040, .205, .012), (.030, .262, .012), (.009, .306, .004), (.000, .312, -.009), (-.010, .306, .000), (.006, .300, .010),
            (.042, .285, .012), (.082, .242, .012), (.096, .185, .012), (.084, .128, .012), (.090, .074, .012), (.114, .036, .012), (.140, .040, .012),
            (.148, .072, .012), (.134, .108, .012), (.108, .112, .012), (.090, .074, .012)]
-    thread = cord("thread", pts, .0055, Y)
+    P = np.array([pts[0]]+pts+[pts[-1]]); sm = []
+    for i in range(1, len(P)-2):
+        a, b, c, d = P[i-1:i+3]
+        sm += [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3) for t in (0, 1/3, 2/3)]
+    thread = cord("thread", sm+[P[-2]], .0048, Y)
     return ("Mass: a turned shaft, pointed at the foot, with a knob to catch the thread. Added: a disc whorl with a dotted rim and rings, a spindle-shaped cop of wound yarn, the loose thread hitched at the top and falling in a loop. "
             "Seam: two sets of tilted winding lines on the cop. Stands upright.",
             tags("spindle", ["drop spindle", "spinning", "yarn", "wool spindle", "thread"], {"Wood": mat("wood", finish=["carved"]), "Rope": mat("wool")}, mount="held", setting=["workshop", "home"]),
@@ -191,12 +193,12 @@ def poncho():
     for i in range(N):
         u = -1+2*i/(N-1); k = int(round(abs(u)*(N-1)/2))
         c = cols[k % len(cols)]
-        wave = .032*math.cos(u*math.pi*4.2)
-        p = (u*T, H, .013)
+        wave = .032*math.cos(u*math.pi*3.2)
+        p = (u*T, H, .009)
         q = (u*B, -.04, .070+wave)
         mid = (u*(T+B)/2*1.06, H*.56, .032+wave*.7)
         w = (T+B)/N*1.34
-        strips += [strip(f"u{i}", p, mid, w*.80, .022, c, over=.03), strip(f"l{i}", mid, q, w*1.12, .022, c, over=.03)]
+        strips += [strip(f"u{i}", p, mid, w*.85, .032, c, over=.03), strip(f"l{i}", mid, q, w*1.12, .032, c, over=.03)]
     front = grp("sheets", [grp("sheet", strips)], mirror="z")
     def cut(n, p0, p1, side):
         """Cuts everything on `side` of the line p0-p1 in the front view."""
@@ -208,6 +210,7 @@ def poncho():
         cuts += [cut(f"shoulder{s}", (s*.17, 1.02), (s*.62, .50), -s),
                  cut(f"side{s}", (s*.62, .50), (s*.40, -.0), -s),
                  cut(f"hem{s}", (0, .14), (s*.40, .0), s)]
+    shoulders = box("shoulder_seam", [.145, .99, 0], [.085, .045, .030], DRED, mirror="x", round=.3)
     cuts.append(box("top", [0, 1.27, 0], [1.6, .5, .6], DRED, mode="sub"))
     neck = box("neck", [0, 1.02, .2], [.165, .165, .4], "#3d1512", rotate=[0, 0, 45], mode="sub")
     collar = [strip("collar", (.010, .893, .030), (.135, 1.018, .020), .034, .022, MUSTARD, mirror="x"),
@@ -217,10 +220,11 @@ def poncho():
         for i in range(10):
             f = (i+.5)/10; x = s*.40*f; y = .14-.14*f
             u = x/B
-            z = .066+.032*math.cos(u*math.pi*4.2)
+            w_ = .032*math.cos(u*math.pi*3.2); ym = H*.56; zm = .032+w_*.7; zb = .070+w_
+            z = zb+(zm-zb)*(y+.04)/(ym+.04)
             fringe.append(rod(f"fringe{i}_{s}", (x, y+.015, z), (x+s*.004, y-.055, z), .012, [CREAM, RED, MUSTARD][i % 3], round=.7))
     fr = grp("fringes", [grp("front", fringe)], mirror="z")
-    shapes = [front, fr]+cuts+[neck]+collar
+    shapes = [front, fr]+cuts+[neck, shoulders]+collar
     lo = min(y for y in (-.055,)); shapes = [grp("poncho", shapes, at=[0, -lo, 0])]
     return ("Mass: two woven sheets (front and back) built of striped panels that fan from the shoulders and ripple into folds, meeting at the top. Cut: the outline (sloped shoulders, sides, pointed hem) and the V neck. Added: collar band, front placket, fringe on the hem. Stripes are the panels themselves.",
             tags("poncho", ["cape", "shawl", "cloak", "andean clothing", "serape"], {"Cloth": mat("wool")}, mount="wall", setting=["home", "market"]),
@@ -249,7 +253,7 @@ def belt_woven():
                                         box("core", [0, 0, Ro+.002], [.013, .013, .008], DRED, rotate=[0, 0, 45]),
                                         box("tick", [.0335, 0, Ro-.001], [.010, .034, .007], CREAM)], at=(0, h/2, 0)))
     # the free end comes off the coil and runs forward, leaning back
-    p = np.array([.146, .056, -.01]); m = np.array([.178, .034, .12]); q = np.array([.130, .016, .235])
+    p = np.array([.146, .056, -.01]); m = np.array([.200, .026, .14]); q = np.array([.120, .016, .305])
     face = (.55, .75, .15); face2 = (.12, 1, .12)
     tail = []
     def seg(n_, a, b, fc):
@@ -280,8 +284,8 @@ def belt_woven():
 
 # ---------------------------------------------------------------- chullo
 def hat_chullo():
-    y0 = .200                                    # brim over the brow
-    outer = [[.110, -.085], [.114, -.02], [.117, .03], [.114, .075], [.102, .115], [.080, .148], [.052, .170], [.022, .182], [0, .186]]
+    y0 = .235                                    # brim over the brow
+    outer = [[.104, -.130], [.110, -.085], [.114, -.02], [.117, .03], [.114, .075], [.102, .115], [.080, .148], [.052, .170], [.022, .182], [0, .186]]
     def shell(n, c, e, lo=-.2, hi=.2):
         return lathe(n, [0, y0, 0], [[r+e, y] for r, y in outer], c)
     def band(n, y, h, c, e=.0025):
@@ -293,11 +297,15 @@ def hat_chullo():
             around("motif", 14, [box("d", [0, y0+.000, .116], [.032, .032, .014], RED, rotate=[0, 0, 45]), box("c", [0, y0+.000, .122], [.012, .012, .008], CREAM, rotate=[0, 0, 45])]),
             around("teeth", 12, [box("d", [0, y0+.090, .112], [.026, .026, .016], DRED, rotate=[0, 0, 45])], start=15),
             around("dots", 14, [box("d", [0, y0-.050, .1175], [.014, .014, .008], CREAM, rotate=[0, 0, 45])], start=13)]
-    hollow = lathe("inside", [0, y0, 0], [[.099, -.12], [.103, -.02], [.105, .03], [.101, .075], [.088, .112], [.064, .142], [.030, .162], [0, .168]], DRED, mode="sub")
-    front = S("cylinder", "face", [0, y0-.090, .13], [.174, .24, .210], DRED, axis="z", mode="sub")
-    back = S("cylinder", "nape", [0, y0-.100, -.13], [.186, .24, .150], DRED, axis="z", mode="sub")
-    low = [box(f"taper{s}", [0, y0-.085, s*.10], [.5, .2, .06], DRED, rotate=[0, 0, 0], mode="sub") for s in ()]
-    cap = grp("cap", body+[hollow, front, back])
+    hollow = lathe("inside", [0, y0, 0], [[.093, -.16], [.099, -.085], [.103, -.02], [.105, .03], [.101, .075], [.088, .112], [.064, .142], [.030, .162], [0, .168]], DRED, mode="sub")
+    front = S("cylinder", "face", [0, y0-.090, .13], [.140, .24, .210], DRED, axis="z", mode="sub")
+    back = S("cylinder", "nape", [0, y0-.100, -.13], [.150, .24, .140], DRED, axis="z", mode="sub")
+    low = []
+    for s in (1, -1):                        # the flaps come to a point: cut below two sloping lines
+        p0, p1 = np.array([0, -.128]), np.array([s*.105, -.035]); d = (p1-p0)/np.linalg.norm(p1-p0); nn = np.array([d[1], -d[0]])*s
+        mid = (p0+p1)/2+nn*.10; a = math.degrees(math.atan2(d[1], d[0]*1))
+        low.append(box(f"taper{s}", R([0, y0+mid[1], mid[0]]), [.5, .2, .40], DRED, rotate=[round(-math.degrees(math.atan(d[1]/d[0])), 2), 0, 0], mode="sub"))
+    cap = grp("cap", body+[hollow, front, back]+low)
     # the long crown falling to one side, ringed in colours
     tip_pts = [(.000, y0+.145, 0, .046), (.045, y0+.195, 0, .036), (.098, y0+.192, 0, .028), (.134, y0+.150, 0, .022), (.146, y0+.098, 0, .017)]
     tip = [spl("tail", tip_pts, RED, .006)]
@@ -308,13 +316,13 @@ def hat_chullo():
     # ear flap cords, plaits and tassels
     cords = []
     for s in (1, -1):
-        a = (s*.108, y0-.078, 0); b = (s*.118, .082, .004)
-        cords += [cord(f"cord{s}", [a, (s*.117, .100, .004), b], .0085, CREAM),
-                  grp(f"plait{s}", [ball("bead", [0, 0, 0], .024, RED)], at=[s*.114, .104, .003], repeat=lin(1, 2, 1, 0, .024, 0)),
-                  tassel(f"tassel{s}", (s*.118, .078, .004), .027, .080, RED, MUSTARD)]
+        a = (s*.104, y0-.112, 0); b = (s*.112, .082, .002)
+        cords += [cord(f"cord{s}", [a, (s*.110, .100, .002), b], .0085, CREAM),
+                  grp(f"plait{s}", [ball("bead", [0, 0, 0], .024, RED)], at=[s*.109, .100, .002], repeat=lin(1, 2, 1, 0, .024, 0)),
+                  tassel(f"tassel{s}", (s*.112, .082, .002), .027, .080, RED, MUSTARD)]
     flaps = []
     for s in (1, -1):
-        flaps.append(spl(f"trim{s}", [(s*.096, y0-.012, .060, .010), (s*.107, y0-.060, .030, .010), (s*.108, y0-.084, 0, .010), (s*.107, y0-.060, -.035, .010), (s*.095, y0-.020, -.070, .010)], CREAM, 0))
+        flaps.append(spl(f"trim{s}", [(s*.098, y0-.020, .082, .010), (s*.106, y0-.075, .042, .010), (s*.104, y0-.118, 0, .010), (s*.106, y0-.075, -.042, .010), (s*.098, y0-.020, -.082, .010)], CREAM, 0))
     return ("Mass: a knitted dome as a hollow lathe that runs down into two ear flaps. Cut: the face opening and the nape, leaving the flaps. Added: colour bands with diamond rows (radial repeats), cream edging on the flaps, the long crown curling to one side with its tassel, a plaited cord and tassel under each flap.",
             tags("hat", ["chullo", "knit cap", "beanie", "earflap hat", "andean hat"], {"Cloth": mat("wool")}, mount="surface", setting=["mountain", "home"]),
             [L("Cloth", [cap]+flaps+tip+cords, .93)])
@@ -331,23 +339,23 @@ def skein(n, centre, yaw, length, fat, c, groove, turns=1.5, phase=0):
             t = i/(m-1); a = 2*math.pi*turns*t+phase+math.pi*k; e = env(t)
             pts.append((length*(t-.5), fat*.47*e*math.sin(a), fat*.47*e*math.cos(a), fat*.55*e))
         out.append(spl(f"ply{k}", pts, c, 0))
-    for k in range(6):
+    for k in range(6):                      # yarns lying on each ply, proud of it
         pts = []
         for i in range(m):
-            t = .04+.92*i/(m-1); a = 2*math.pi*turns*t+phase+math.pi*(k % 2); e = env(t)
-            b = a+(k//2-1)*.85
-            y = fat*.47*e*math.sin(a)+fat*.55*e*math.sin(b); z = fat*.47*e*math.cos(a)+fat*.55*e*math.cos(b)
-            pts.append((length*(t-.5), y*1.01, z*1.01, .0101))
-        out.append(spl(f"score{k}", pts, groove, 0, mode="sub"))
+            t = .03+.94*i/(m-1); a = 2*math.pi*turns*t+phase+math.pi*(k % 2); e = env(t)
+            b = a+(k//2-1)*.95; rr = fat*.55*e-.0065
+            y = fat*.47*e*math.sin(a)+rr*math.sin(b); z = fat*.47*e*math.cos(a)+rr*math.cos(b)
+            pts.append((length*(t-.5), y, z, .0101))
+        out.append(spl(f"yarn{k}", pts, groove, .004))
     return grp(n, out, at=list(centre), rotate=list(yaw))
 
 
 def wool_skeins():
-    f = .056
-    s = [skein("red", (-.075, .058, -.070), (0, 24, 0), .34, f, "#a4503f", "#7a3529", phase=.6),
-         skein("brown", (.095, .058, -.075), (0, -34, 0), .32, f, "#7d4f33", "#57331f", phase=2.0),
-         skein("mustard", (.020, .060, .062), (0, 13, 3), .40, f*1.06, "#c08c34", "#8e621f", phase=1.0),
-         skein("cream", (-.020, .148, -.012), (0, -14, 8), .38, f*1.03, "#e2d7bb", "#b4a484", phase=.2)]
+    f = .064
+    s = [skein("red", (-.100, .056, -.062), (0, 24, 0), .34, f, "#a4503f", "#b25e4b", phase=.6),
+         skein("brown", (.120, .056, -.066), (0, -34, 0), .32, f, "#7d4f33", "#8e5e3e", phase=2.0),
+         skein("mustard", (.020, .058, .055), (0, 13, 3), .40, f*1.06, "#c08c34", "#d09d45", phase=1.0),
+         skein("cream", (-.020, .146, -.006), (0, -14, 8), .38, f*1.03, "#e2d7bb", "#ede4cc", phase=.2)]
     s.append(box("floor", [0, -.1, 0], [2, .2, 2], "#8e621f", mode="sub"))
     return ("Mass: four hanks piled three below and one on top. Each is two thick plies twisted round each other (splines), scored with winding grooves for the yarns. Flat where they rest on the table.",
             tags("yarn", ["wool", "skeins", "hanks of yarn", "thread", "knitting wool"], {"Wool": mat("wool")}, mount="surface", setting=["workshop", "market", "home"]),
@@ -385,11 +393,11 @@ def panpipes():
 
 # ---------------------------------------------------------------- guitar
 def guitar():
-    TOP, SIDE, NECK, DARK, TRIM, BONE = "#d29c55", "#7a4524", "#8d5730", "#3a2216", "#4a2a18", "#e6dcc0"
+    TOP, SIDE, NECK, DARK, TRIM, BONE = "#e2b470", "#7a4524", "#8d5730", "#3a2216", "#4a2a18", "#e6dcc0"
     def outline(n, c, e, z, d):
         return grp(n, [grp("bouts", [cyl("lower", [0, .185, 0], .185+e, d, c, axis="z"), cyl("upper", [0, .415, 0], .138+e, d, c, axis="z"),
-                                     box("mid", [0, .31, 0], [.25+2*e, .18, d], c, blend=.03)], blend=0),
-                       cyl("waist", [.228-e*0, .330, 0], .100-e, d+.1, c, axis="z", mode="sub", mirror="x", blend=.012)], at=[0, 0, z])
+                                     box("mid", [0, .31, 0], [.21+2*e, .18, d], c)], blend=0),
+                       cyl("waist", [.205, .320, 0], .100-e, d+.1, c, axis="z", mode="sub", mirror="x", blend=.012)], at=[0, 0, z])
     body = [outline("sides", SIDE, 0, 0, .100),
             outline("binding", CREAM, -.001, .0505, .006),
             outline("purfling", TRIM, -.009, .053, .006),
@@ -469,8 +477,8 @@ def cajon():
             box("tapa_line", [0, y0+h/2, d/2-.014], [.6, h*2, .006], SEAM, mode="seam", blend=.004),
             box("back_line", [0, y0+h/2, -d/2+.02], [.6, h*2, .006], SEAM, mode="seam", blend=.004),
             box("room", [0, y0+h/2, -.01], [w-.04, h-.04, d-.05], INSIDE, mode="sub"),
-            cyl("port", [w/2, y0+h*.50, -.01], .066, .10, INSIDE, axis="x", mode="sub"),
-            grp("port_ring", [cyl("o", [w/2+.001, y0+h*.50, -.01], .078, .006, WD, axis="x"), cyl("i", [w/2, y0+h*.50, -.01], .066, .1, WD, axis="x", mode="sub")]),
+            cyl("port", [w/2, y0+h*.50, -.01], .078, .10, INSIDE, axis="x", mode="sub"),
+            grp("port_ring", [cyl("o", [w/2+.001, y0+h*.50, -.01], .092, .007, "#b98050", axis="x"), cyl("i", [w/2, y0+h*.50, -.01], .078, .1, "#b98050", axis="x", mode="sub")]),
             box("feet", [.108, .012, .105], [.048, .026, .048], INK, round=.3, mirror="xz")]
     def screw(n, at, axis="z"): return S("cylinder", n, at, [.015, .008, .015], "#b4a68a", axis=axis, round=.4)
     screws = [grp("front_sides", [screw("s", [.130, 0, d/2+.0015])], at=[0, y0+h/2, 0], mirror="x", repeat=None) if False else
