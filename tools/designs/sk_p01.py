@@ -116,8 +116,10 @@ def housing_faceted():
     xr = lambda y0, y1, z0, z1: [(.3, y0, z0), (.3, y0, z1), (.3, y1, z1), (.3, y1, z0)]
     Hull = [sconv("Body", lo, hi, body, HULL, .022, [front_t, front_b, front(.65)]),
             lines("side_panel", [follow("skin", onx(X(.3), [(0, -.45), (0, .45), (.2, .65), (.58, .65), (.78, .431), (.78, -.431), (.58, -.65), (.2, -.65)]),
-                                       [.1, .075, .07, .07, .06, .07, .07, .075], corner=.03, inside=(0, .45, 0), mirror="x")], depth=.02),
-            lines("rear_hatch", [follow("skin", [(-.3, .2, -.65), (.3, .2, -.65), (.3, .58, -.65), (-.3, .58, -.65)], .065, corner=.05, cut=[2], inside=(0, .45, 0))], depth=.02),
+                                       [.1, .075, .07, .07, .06, .07, .07, .075], corner=.03, inside=(0, .45, 0), mirror="x"),
+                                 span("over_shoulder", -1, 1, .55, 1.5, -.2, .2, DARK, blend=.05)], depth=.02),
+            lines("rear_hatch", [follow("skin", [(-.3, .2, -.65), (.3, .2, -.65), (.3, .58, -.65), (-.3, .58, -.65)], .065, corner=.05, inside=(0, .45, 0)),
+                                 span("over_edge", -.12, .12, .4, .8, -1, -.5, DARK, blend=.04)], depth=.02),
             *[plate(f"{n}{i}", ony(pl, q), HULL, up, margin=m, r=.004) for n, pl, q in (
                 ("Lid", top(0, .9, 1, .9), [(-.16, -.24), (.16, -.24), (.16, .24), (-.16, .24)]),
                 ("Lid_front", front_t, [(-.19, .35), (.19, .35), (.19, .57), (.13, .6), (-.13, .6), (-.19, .57)]),
@@ -210,7 +212,8 @@ def nose_section_drone():
             hole("aft_w", w_aft, mirror=True), hole("top_w", w_top),
             mating(),
             lines("side_panel", [follow("aft", onx(side, [(-.36, 0), (.28, 0), (.28, 1.35), (-.36, 1.35)]), [.98, .1, 0, .1], open=[2], mirror="x"),
-                                 follow("fore", onx(nose_side, [(-.36, 1.35), (.28, 1.35), (.475, 2.05), (.275, 2.75), (-.63, 2.75)]), [0, .1, .1, .06, .1], open=[0], mirror="x")], LINE_W),
+                                 follow("fore", onx(nose_side, [(-.36, 1.35), (.28, 1.35), (.475, 2.05), (.275, 2.75), (-.63, 2.75)]), [0, .1, .1, .06, .1], open=[0], mirror="x"),
+                                 span("over_shoulder", -1, 1, 0, 1, .98, 1.2, DARK, blend=.05)], LINE_W),
             lines("slope_cover", [follow("cover", ony(slope_, [(-.5, 1.25), (.5, 1.25), (.66, 2.05), (.515, 2.75), (-.515, 2.75), (-.66, 2.05)]), [.05, .12, .12, .06, .12, .12], cut=[3])], LINE_W),
             lines("nose_cap", [span("c", -1, 1, -1, 1, 2.86, 4, DARK)], LINE_W),
             grp("keel", [span("s", -.25, .25, -.8, -.64, .5, 1.7, DARK)], mode="sub")]
