@@ -1,0 +1,303 @@
+{
+ "about": "Curved sheet with a pressed-on diagonal lattice, 1 x 1 m, tiles: ribs at 45 degrees to the edges, a quarter metre apart, running into a narrow rim parallel to the edges. Gently curved about the x axis (sag 0.065 m); the top and bottom edges sit on z = 0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.45,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "sheet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -1.890576923076923
+       ],
+       "size": [
+        3.959153846153846,
+        1.2,
+        3.959153846153846
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -1.890576923076923
+       ],
+       "size": [
+        3.9111538461538458,
+        1.4,
+        3.9111538461538458
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      },
+      {
+       "name": "tile",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "size": [
+        1,
+        1,
+        0.6
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "lattice",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.007,
+     "children": [
+      {
+       "name": "field",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          -1.890576923076923
+         ],
+         "size": [
+          4.003153846153846,
+          1.2,
+          4.003153846153846
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          -1.890576923076923
+         ],
+         "size": [
+          3.947153846153846,
+          1.4,
+          3.947153846153846
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "axis": "x",
+         "mode": "sub"
+        },
+        {
+         "name": "tile",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.2
+         ],
+         "size": [
+          1,
+          1,
+          0.6
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "diagonals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "up",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           9,
+           1,
+           1
+          ],
+          "steps": [
+           0.25,
+           0,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "rib",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.1
+           ],
+           "size": [
+            1.9,
+            0.03,
+            0.5
+           ],
+           "color": "#bcc1c5",
+           "round": 0,
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            45
+           ]
+          }
+         ]
+        },
+        {
+         "name": "down",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           9,
+           1,
+           1
+          ],
+          "steps": [
+           0.25,
+           0,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "rib",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.1
+           ],
+           "size": [
+            1.9,
+            0.03,
+            0.5
+           ],
+           "color": "#bcc1c5",
+           "round": 0,
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            -45
+           ]
+          }
+         ]
+        },
+        {
+         "name": "rim",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "all",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.1
+           ],
+           "size": [
+            1.2,
+            1.2,
+            0.5
+           ],
+           "color": "#bcc1c5",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "in",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0.1
+           ],
+           "size": [
+            0.958,
+            0.958,
+            0.7
+           ],
+           "color": "#bcc1c5",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
