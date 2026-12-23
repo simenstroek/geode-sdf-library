@@ -83,8 +83,10 @@ def shell(lo, hi, planes, c, wall, r, big=(), back=.16):
 def area(n, x0, x1, y0, y1, z0, z1, cr=.05, **k):
     """One child of a panel-line group: a box with its edges rounded."""
     return span(n, x0, x1, y0, y1, z0, z1, DARK, round=round(min(.9, 2*cr/min(x1-x0, y1-y0, z1-z0)), 3), **k)
-def lines(n, kids, depth=.01, **k):
+LINE_W, LINE_B = "#5d636b", "#1d273c"      # groove: a darker tone of the white and of the blue shell
+def lines(n, kids, c=DARK, depth=.023, **k):
     """Panel line: the outline of the union of `kids` where it crosses the body."""
+    for kid in kids: kid["color"] = c
     return grp(n, kids, mode="seam", blend=depth, **k)
 
 def seat(x, floor, z, c=HULL_L):
@@ -108,14 +110,14 @@ def housing_faceted():
     front_b, side = bot(.45, 0, .65, .2), lean(.3, .78, .2, .9)
     body = [X(.3), front_t, rear_t, front_b, bot(-.65, .2, -.45, 0), side, top(0, .9, 1, .9), bot(0, 0, 1, 0), rear(-.65), front(.65)]
     xr = lambda y0, y1, z0, z1: [(.3, y0, z0), (.3, y0, z1), (.3, y1, z1), (.3, y1, z0)]
-    Hull = [sconv("Body", lo, hi, body, HULL, .045, [front_t, front_b, front(.65)]),
-            plate("Lid", ony(top(0, .9, 1, .9), [(-.16, -.24), (.16, -.24), (.16, .24), (-.16, .24)]), HULL, .028),
-            plate("Lid_front", ony(front_t, [(-.19, .35), (.19, .35), (.19, .57), (.13, .6), (-.13, .6), (-.19, .57)]), HULL, .02),
-            plate("Lid_rear", ony(rear_t, [(-.19, -.35), (.19, -.35), (.19, -.57), (-.19, -.57)]), HULL, .02),
-            plate("Nose_door", [(-.19, .28, .65), (.19, .28, .65), (.19, .52, .65), (-.19, .52, .65)], HULL, .018),
-            lines("waist", [area("low", -1, 1, -.5, .19, -1, 1), area("mid", -1, 1, -.5, .24, -.3, .26, .03),
-                            area("end_f", .2, 1, .1, .7, .42, .54, .04, mirror="x"), area("end_f2", .2, 1, .1, .44, .38, .59, .04, mirror="x"),
-                            area("end_r", .2, 1, .1, .68, -.54, -.42, .04, mirror="x"), area("end_r2", .2, 1, .1, .34, -.59, -.4, .04, mirror="x")], .007),
+    Hull = [sconv("Body", lo, hi, body, HULL, .022, [front_t, front_b, front(.65)]),
+            lines("side_panel", [area("a", .2, 1, .19, .74, -.52, .48, .06, mirror="x"), area("b", .2, 1, .19, .56, .4, .58, .04, mirror="x")], depth=.02),
+            lines("rear_hatch", [area("a", -.2, .2, .24, .5, -1, -.5, .04), area("b", -.13, .13, .4, .57, -1, -.5, .03)], depth=.02),
+            *[plate(f"{n}{i}", ony(pl, q), HULL, up, margin=m, r=.004) for n, pl, q in (
+                ("Lid", top(0, .9, 1, .9), [(-.16, -.24), (.16, -.24), (.16, .24), (-.16, .24)]),
+                ("Lid_front", front_t, [(-.19, .35), (.19, .35), (.19, .57), (.13, .6), (-.13, .6), (-.19, .57)]),
+                ("Lid_rear", rear_t, [(-.19, -.35), (.19, -.35), (.19, -.57), (-.19, -.57)])) for i, (up, m) in enumerate(((.018, 0), (.028, -.012)))],
+            plate("Nose_door", [(-.19, .28, .65), (.19, .28, .65), (.19, .52, .65), (-.19, .52, .65)], HULL, .018, r=.004),
             grp("side_vent", [box("slot", [-.3, .5, 0], [.1, .26, .46], DARK, mode="sub")])]
     Frame = [grp("Cover", [clip_plate("cover", .7, .44, .1, .06, HULL_L, bevel=.025),
                            box("vent_cut", [0, 0, .1], [.44, .25, .1], DARK, mode="sub"),
@@ -123,9 +125,13 @@ def housing_faceted():
              grp("skid", [span("rail", .2, .33, -.03, .08, -.44, .44, FRAME, round=.15), span("foot", .18, .33, -.05, .03, .26, .4, FRAME, round=.1),
                           span("foot_r", .18, .33, -.05, .03, -.4, -.26, FRAME, round=.1)], mirror="x"),
              grp("vent_blades", [louvres("blades", .42, .24, 4, c=FRAME)], at=[-.28, .5, 0], rotate=[0, -90, 0]),
-             grp("strap", [span("s", .12, .17, .12, .56, .645, .68, FRAME, round=.2), span("claw", .11, .18, .54, .62, .6, .69, FRAME, round=.2),
-                           span("shoe", .11, .18, .08, .15, .6, .69, FRAME, round=.2)], mirror="x"),
-             grp("buckle", [box("frame", [.145, .31, .69], [.084, .1, .022], STEEL, round=.2), box("eye", [.145, .31, .7], [.05, .058, .04], DARK, mode="sub"),
+             *[plate(f"strap{i}", q, FRAME, up, mirror=True, r=.004, sink=.02) for i, (q, up) in enumerate((
+                 ([(.12, .19, .65), (.17, .19, .65), (.17, .59, .65), (.12, .59, .65)], .028),
+                 (ony(front_t, [(.12, .53), (.17, .53), (.17, .655), (.12, .655)]), .028),
+                 (ony(front_b, [(.12, .53), (.17, .53), (.17, .655), (.12, .655)]), .028),
+                 (ony(front_t, [(.11, .5), (.18, .5), (.18, .55), (.11, .55)]), .045),
+                 (ony(front_b, [(.11, .5), (.18, .5), (.18, .55), (.11, .55)]), .045)))],
+             grp("buckle", [box("frame", [.145, .31, .688], [.084, .1, .022], STEEL, round=.2), box("eye", [.145, .31, .7], [.05, .058, .04], DARK, mode="sub"),
                             box("tongue", [.145, .325, .695], [.016, .075, .016], STEEL, round=.3)], mirror="x"),
              span("socket", .29, .315, .1, .18, -.34, -.1, FRAME, round=.1)]
     Metal = [grp("hinge", [grp("knuckles", [cyl("k", [0, 0, 0], .022, .034, STEEL, axis="x", round=.15)], at=[.09, .934, .272], repeat=lin(nx=3, sx=.041)),
@@ -154,25 +160,28 @@ def cockpit_interceptor():
             hole("screen", w_screen, mirror=True), hole("deck", w_deck), hole("side", w_side, mirror=True),
             mating(),
             grp("rear_door", [box("o", [0, -.02, .12], [.8, .86, .3], DARK, round=.3)], mode="sub"),
-            sconv("Spine", [-.24, .6, 0], [.24, .89, 1.0], [lean(.24, .76, .15, .89), top(0, .81, .2, .89), rear(0), front(1.0)], WHITE, .05, blend=.08),
+            sconv("Spine", [-.31, .6, 0], [.31, .93, 1.06], [lean(.31, .76, .21, .93), top(0, .69, .62, .93), rear(0), front(1.06)], WHITE, .05, blend=.08),
             span("rear_flat", -1, 1, -1, 1, -.3, 0, WHITE, mode="sub"),
-            span("intake_mouth", -.15, .15, .737, .84, .84, 1.2, DARK, mode="sub", round=.8),
-            span("intake_splitter", -.19, .19, .695, .718, .88, 1.2, DARK, mode="sub"),
-            grp("cheek", [grp("yawed", [box("scoop", [0, 0, 0], [.18, .25, .84], WHITE, round=.55),
-                                        cut("ramp", [.02, 0, -.12], [.3, 0, -1], WHITE)], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x", blend=.06),
-            grp("cheek_duct", [grp("yawed", [box("mouth", [.022, 0, .42], [.096, .19, .36], DARK, round=.7),
-                                             box("splitter", [-.075, 0, .42], [.024, .3, .3], DARK)], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x", mode="sub"),
-            lines("lower", [area("belly", .2, 1.3, -1.2, -.4, -.5, 2.5, mirror="x"), area("aft", .5, 1.3, -1.2, -.14, .34, 1.02, mirror="x"),
-                            area("aft2", .5, 1.3, -1.2, -.26, .9, 1.22, mirror="x")], .011),
-            lines("upper_door", [area("a", .5, 1.3, .24, .52, .24, .9, mirror="x"), area("b", .5, 1.3, .36, .52, .8, 1.1, mirror="x")], .011),
-            lines("nose_cap", [area("c", -1, 1, -1, 1, 2.94, 3.8), area("d", -1, 1, -1, -.3, 2.68, 3.0)], .011)]
-    Frame = [rim("screen_f", w_screen, mirror=True), rim("deck_f", w_deck), rim("side_f", w_side, mirror=True),
+            span("intake_mouth", -.215, .215, .745, .908, .86, 1.3, DARK, mode="sub", round=.8),
+            span("intake_splitter", -.25, .25, .695, .722, .9, 1.3, DARK, mode="sub"),
+            grp("cheek", [grp("yawed", [box("scoop", [0, 0, 0], [.24, .33, 1.12], WHITE, round=.55),
+                                        dict(cut("ramp", [0, 0, -.55], [1, 0, -.19], WHITE), blend=.03)], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x", blend=.06),
+            grp("cheek_duct", [grp("yawed", [box("mouth", [.066, 0, .56], [.08, .28, .46], DARK, round=.75),
+                                             box("splitter", [.004, 0, .56], [.022, .42, .4], DARK)], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x", mode="sub"),
+            lines("belly", [area("a", .2, 1.3, -1.2, -.48, -.5, 2.3, .08, mirror="x")], LINE_W),
+            lines("access", [area("a", .45, 1.3, -.34, .52, .14, 1.02, .09, mirror="x"), area("b", .45, 1.3, -.02, .26, .9, 1.18, .05, mirror="x")], LINE_W),
+            lines("nose_cap", [area("c", -1, 1, -1, 1, 2.94, 3.8), area("d", -1, 1, -1, -.3, 2.62, 3.0)], LINE_W),
+            hole("ports", onx(side, [(-.2, .3), (-.2, .52), (-.02, .52), (-.02, .3)]), mirror=True, depth=.12, r=.05),
+            hole("ports2", onx(side, [(-.2, .64), (-.2, .86), (-.02, .86), (-.02, .64)]), mirror=True, depth=.12, r=.05)]
+    Frame = [rim("screen_f", w_screen, mirror=True, r=.05), rim("deck_f", w_deck), rim("side_f", w_side, mirror=True),
+             rim("port_f", onx(side, [(-.2, .3), (-.2, .52), (-.02, .52), (-.02, .3)]), w=.03, mirror=True, r=.05),
+             rim("port2_f", onx(side, [(-.2, .64), (-.2, .86), (-.02, .86), (-.02, .64)]), w=.03, mirror=True, r=.05),
              span("floor", -.55, .55, -.52, -.45, .2, 2.5, FRAME), *seat(0, -.46, 1.15),
              grp("dash", [span("block", -.36, .36, -.46, -.08, 2.3, 2.55, FRAME, round=.06), box("top", [0, -.06, 2.34], [.62, .05, .26], FRAME, rotate=[-24, 0, 0], round=.1)]),
              grp("console", [span("c", .3, .48, -.46, -.18, 1.0, 2.0, FRAME, round=.08)], mirror="x"),
-             grp("pods", [span("p", .76, .86, .02, .2, .2, .44, FRAME, round=.1), span("p2", .76, .86, .02, .2, .54, .78, FRAME, round=.1)], mirror="x")]
+]
     Rubber = [cyl("stick", [0, -.2, 1.95], .028, .4, RUBBER), cyl("grip", [0, .02, 1.95], .042, .11, RUBBER, round=.5)]
-    Metal = [cyl("pod_lens", [.855, .11, .32], .055, .03, STEEL, axis="x", round=.2, mirror="x"),
+    Metal = [cyl("pod_lens", [.752, -.11, .41], .055, .04, STEEL, axis="x", round=.2, mirror="x"),
              grp("tip_bolts", [cyl("h", [.19, -.36, 3.25], .022, .03, STEEL, axis="z", round=.3)], mirror="x"),
              cyl("sensor_ring", [0, -.38, 3.26], .08, .05, STEEL, axis="z", round=.2),
              cyl("sensor", [0, -.38, 3.285], .048, .03, DARK, axis="z", round=.4)]
@@ -195,12 +204,11 @@ def nose_section_drone():
             hole("sensor_w", w_side, mirror=True, r=.05),
             hole("aft_w", w_aft, mirror=True), hole("top_w", w_top),
             mating(),
-            lines("aft_joint", [area("a", -1, 1, -1, 1, -.5, .16), area("b", -1, 1, -1, -.2, -.5, .34)], .01),
-            lines("side_door", [area("a", .5, 1.3, -.34, .14, .98, 1.46, mirror="x"), area("b", .5, 1.3, -.34, -.14, 1.3, 2.2, mirror="x")], .01),
-            lines("nose_hatch", [area("a", -.22, .22, 0, 1.2, 2.22, 2.6), area("b", -.12, .12, 0, 1.2, 2.45, 2.7)], .01),
-            lines("nose_cap", [area("c", -1, 1, -1, 1, 2.88, 4), area("d", -1, 1, -1, -.2, 2.55, 3.0)], .01),
+            lines("side_panel", [area("a", .5, 1.3, -.36, .36, .24, 1.36, .09, mirror="x"), area("b", .5, 1.3, -.36, -.15, 1.25, 2.34, .06, mirror="x")], LINE_W),
+            lines("roof_cover", [area("a", -.42, .42, .2, 1.2, 1.24, 2.24, .07), area("b", -.28, .28, .2, 1.2, 2.1, 2.54, .06)], LINE_W),
+            lines("nose_cap", [area("c", -1, 1, -1, 1, 2.86, 4), area("d", -1, 1, -1, -.2, 2.56, 3.0)], LINE_W),
             grp("keel", [span("s", -.25, .25, -.8, -.64, .5, 1.7, DARK)], mode="sub")]
-    Frame = [rim("aft_f", w_aft, mirror=True), rim("top_f", w_top), rim("sensor_f", w_side, mirror=True, w=.035, r=.05),
+    Frame = [rim("aft_f", w_aft, mirror=True, r=.05), rim("top_f", w_top, r=.05), rim("sensor_f", w_side, mirror=True, w=.035, r=.05),
              plate("sensor_back", onx(plan(.73, 1.35, .29, 3.5), [(-.1, 1.6), (-.1, 2.36), (.18, 2.36), (.18, 1.6)]), DARK, .0, mirror=True),
              plate("Hatch_seat", ony(roof, [(-.34, .22), (.34, .22), (.34, 1.02), (.24, 1.12), (-.24, 1.12), (-.34, 1.02)]), FRAME, .035),
              span("hatch", -.26, .26, .7, .775, .3, .98, HULL_L, round=.12),
@@ -248,9 +256,9 @@ def cab_truck():
     Hull = shell(lo, hi, body, CAB_BLUE, .08, .075, [screen, nose, corner, front(2.45)]) + [
             hole("screen", w_screen), hole("door_w", w_door, mirror=True), hole("aft_w", w_aft, mirror=True), hole("corner_w", w_corner, mirror=True),
             mating(),
-            lines("door_line", [area("leaf", .7, 1.3, -.5, .48, .96, 1.73, .08, mirror="x"), area("sill", .7, 1.3, -.5, -.14, .8, 1.1, .05, mirror="x")], .008),
-            lines("rear_joint", [area("a", -2, 2, -2, 2, -.5, .2), area("b", -2, 2, .8, 2, -.5, .42)], .01),
-            lines("bonnet", [area("a", -.46, .46, -.14, 0, 2.0, 3.0, .04), area("b", -.34, .34, -.18, -.08, 2.0, 3.0, .03)], .008),
+            lines("door_line", [area("leaf", .7, 1.3, -.5, .57, .96, 1.77, .09, mirror="x"), area("sill", .7, 1.3, -.5, -.14, .8, 1.1, .06, mirror="x")], LINE_B),
+            lines("bonnet", [area("a", -.5, .5, -.19, .035, 2.0, 3.0, .05), area("b", -.6, .6, -.11, .035, 2.0, 3.0, .04)], LINE_B),
+            lines("roof_hatch", [area("a", -.4, .4, .7, 1.3, .2, 1.3, .08), area("b", -.29, .29, .7, 1.3, 1.2, 1.46, .05)], LINE_B),
             grp("grille", [span("g", -.3, .3, -.42, -.22, 2.36, 2.6, DARK, round=.03)], mode="sub")]
     Frame = [conv("Collar", [-.8, -.7, -.0], [.8, .7, .14], collar, FRAME), mating("collar_socket"),
              rim("screen_f", w_screen, HULL_L, .055, .03), rim("door_f", w_door, FRAME, .045, mirror=True), rim("aft_f", w_aft, FRAME, .045, mirror=True),
@@ -303,10 +311,9 @@ def cockpit_bubble():
             grp("Dome", [egg("shell", 0, WHITE), egg("hollow", .055, FRAME, mode="sub"),
                          span("above", -1, 1, -.05, 1, 0, 3.1, WHITE, mode="intersect"), grp("cage", ribs, mode="intersect")]),
             mating(),
-            lines("aft_joint", [area("a", -1, 1, -1, 1, -.5, .2), area("b", -1, 1, .5, 1.5, -.5, .4)], .009),
-            lines("flank", [area("a", .5, 1.3, -.34, -.02, .56, 1.2, mirror="x"), area("b", .5, 1.3, -.34, -.14, 1.0, 1.52, mirror="x")], .009),
-            lines("chin", [area("a", .3, 1.3, -.4, -.2, 1.72, 2.3, .04, mirror="x"), area("b", .3, 1.3, -.4, -.28, 2.2, 2.45, .03, mirror="x")], .009),
-            lines("nose_cap", [area("c", -1, 1, -1, 1, 2.76, 3.8), area("d", -1, 1, -1, -.44, 2.6, 2.9)], .009)]
+            lines("aft_cover", [area("a", .45, 1.3, .2, .62, -.5, .34, .08, mirror="x"), area("b", .45, 1.3, .2, .44, .26, .45, .05, mirror="x")], LINE_W),
+            lines("flank", [area("a", .5, 1.3, -.32, -.01, .66, 1.9, .08, mirror="x"), area("b", .5, 1.3, -.32, -.13, 1.8, 2.3, .05, mirror="x")], LINE_W),
+            lines("nose_cap", [area("c", -1, 1, -1, 1, 2.74, 3.8), area("d", -1, 1, -1, -.44, 2.52, 2.9)], LINE_W)]
     Frame = [grp("sill_band", [egg("o", -.02, FRAME), egg("i", .03, FRAME, mode="sub"), span("band", -1, 1, .09, .15, 0, 3.0, FRAME, mode="intersect")]),
              span("floor", -.55, .55, -.5, -.43, .2, 2.5, FRAME), *seat(0, -.44, 1.0),
              grp("dash", [span("block", -.34, .34, -.46, -.14, 2.25, 2.5, FRAME, round=.06), box("top", [0, -.12, 2.3], [.6, .05, .26], FRAME, rotate=[-24, 0, 0], round=.1)]),

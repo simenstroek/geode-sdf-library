@@ -3,7 +3,7 @@ scifi_kitbash actuators, batch 13. Arms and hand: flange on z = 0, reaching +z, 
 Dampers stand on the lower eye; the rail lies along x on y = 0. Run: python tools/designs/sk_r13.py [id ...]"""
 import json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from sdfkit import S, box, cyl, grp, lin, rad
+from sdfkit import S, box, cyl, grp, lin, rad, lathe
 from scifi_kit import HULL, HULL_L, HULL_D, FRAME, DARK, RUBBER, STEEL, BRONZE, ACCENT, WHITE, bolt, clip_plate, eye
 from sk_06 import ang, dist, lerp, lug, pin, piston as _piston, hose, layers
 
@@ -73,7 +73,7 @@ def arm(E, W, upper, welder=False):
         cyl("boss_elbow", [0, 0, l], .085, .154, upper, axis="x", round=.08, blend=.022)])
     H.append(grp("upper", [up, {**ears("ear_low", a0, a), "children": [grp("pair", [lug("ear", a0, a, .032, .07, upper, x=.04)], mirror="x")]}]))
     l = dist(E, W)/2
-    fore = link("link", E, W, .17, .16, .095, HULL_L, ends=[
+    fore = link("link", E, W, .17, .16, .095, HULL_L, pocket=not welder, ends=[
         box("elbow_slot", [0, 0, -l], [.152, .3, .2], HULL_L, mode="sub"),
         cyl("cheek_eye", [.101, 0, -l], .094, .05, HULL_L, axis="x", round=.08, mirror="x", blend=.018),
         box("cheek_arm", [.101, 0, -l+.09], [.05, .14, .18], HULL_L, round=.3, mirror="x", blend=.018),
@@ -137,9 +137,7 @@ def arm_welder():
     d = tool_disc("tool_disc", .115, HULL, M)
     M[-1].update(place)
     H.append(grp("torch", [d, box("body", [0, 0, .22], [.14, .15, .14], HULL, round=.18, blend=.016),
-                           cyl("nose", [0, 0, .29], .058, .03, HULL, axis="z", round=.1, blend=.014),
-                           cyl("shroud", [0, 0, .32], .052, .045, HULL, axis="z", round=.1),
-                           box("panel", [.072, 0, .22], [.02, .08, .08], HULL, mode="sub", round=.4)], **place))
+                           cyl("shroud", [0, 0, .32], .052, .045, HULL, axis="z", round=.1)], **place))
     F.append(grp("torch_collar", [cyl("collar", [0, 0, .353], .046, .026, FRAME, axis="z", round=.15)], **place))
     M.append(grp("nozzle", [cyl("cup", [0, 0, .40], .044, .08, STEEL, axis="z", round=.1),
                             cyl("bore", [0, 0, .44], .03, .08, DARK, axis="z", mode="sub"),
@@ -148,8 +146,7 @@ def arm_welder():
     # wire feeder box on top of the forearm; the turret cable ends in it, the torch lead leaves it
     H.append(grp("feeder", [box("case", [0, .105, -.05], [.17, .11, .2], HULL, round=.2),
                             box("lid", [0, .185, -.05], [.3, .09, .15], DARK, mode="seam", blend=.006, round=.3),
-                            cyl("spool", [.09, .11, -.05], .056, .03, FRAME, axis="x", round=.2),
-                            cyl("spool_hub", [.108, .11, -.05], .022, .02, STEEL, axis="x", round=.2)],
+                            cyl("spool", [.09, .11, -.05], .056, .03, FRAME, axis="x", round=.2)],
                  at=[0, *lerp(E, W, .5)], rotate=[ang(E, W), 0, 0]))
     f = tool_frame(W, T)
     pts = [side(E, W, .7, .1), side(E, W, .86, .09), f(.19, -.05), f(.235, .08), f(.19, .2), f(.065, .23)]
@@ -195,10 +192,10 @@ def hand_robot():
         for i, (a, ln) in enumerate(zip(angles, lens)):
             p, q = q, (q[0]-ln*math.sin(math.radians(a)), q[1]+ln*math.cos(math.radians(a)))
             h = .054-.006*i
-            c = HULL_L if i == 1 else HULL; u = ((q[0]-p[0])/ln, (q[1]-p[1])/ln); at = lambda t: (p[0]+u[0]*t, p[1]+u[1]*t)
-            seg += [grp(f"seg{i}", [box("web", [0, *lerp(p, q, .5)], [w*.84, h*.66, ln-.02], c, rotate=[a, 0, 0], round=.25),
-                                    cyl("end_p", [0, *at(.02)], h*.47, w, c, axis="x", round=.1, blend=.01),
-                                    cyl("end_q", [0, *at(ln-.02)], h*.44, w, c, axis="x", round=.1, blend=.01)]),
+            c = HULL_L if i == 1 else HULL
+            seg += [grp(f"seg{i}", [box("web", [0, 0, 0], [w*.9, h*.74, ln-.02], c, round=.35),
+                                    cyl("ends", [0, 0, ln/2-.022], h*.43, w, c, axis="x", round=.15, mirror="z", blend=.01)],
+                        at=[0, *lerp(p, q, .5)], rotate=[a, 0, 0]),
                     cyl(f"knuckle{i}", [0, *p], h*.6, w+.006, FRAME, axis="x", round=.15)]
         return grp(n, seg, at=list(base), rotate=[0, yaw, 0])
 
@@ -277,9 +274,9 @@ def linear_rail():
                            box("foot", [.545, .12, 0], [.05, .22, .22], HULL_L, round=.15, blend=.02),
                            cyl("cap_boss", [.695, .14, 0], .1, .035, HULL_L, axis="x", round=.1, blend=.016),
                            box("fin", [.63, .28, 0], [.022, .05, .4], HULL_L, mode="sub", repeat=lin(nx=3, sx=.043)),
-                           cyl("gland_boss", [.62, .09, .128], .03, .03, HULL_L, axis="z", round=.15, blend=.01)]))
+                           cyl("gland_boss", [.62, .09, -.128], .03, .03, HULL_L, axis="z", round=.15, blend=.01)]))
     F.append(cyl("motor_cap", [.722, .14, 0], .075, .026, FRAME, axis="x", round=.2))
-    hose("motor_lead", [(.62, .09, .14), (.62, .09, .185), (.57, .14, .2), (.49, .165, .19)], Ru, M, .013)
+    hose("motor_lead", [(.62, .09, -.14), (.62, .09, -.185), (.55, .11, -.175), (.49, .12, -.085)], Ru, M, .013)
     x = .3
     block = grp("block", [box("body", [x, .15, 0], [.23, .3, .3], HULL, round=.14),
                           box("chamfer", [x, .3, .15], [.4, .09, .09], HULL, mode="sub", rotate=[45, 0, 0], mirror="z"),

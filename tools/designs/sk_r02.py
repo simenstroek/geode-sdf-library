@@ -52,7 +52,7 @@ def rocket():
         o = [box("main", [0, .5, .43], [.21, .12, .26], DARK, round=.2),
              B(box("step", [.05, .5, .55], [.11, .12, .08], DARK, round=.2), .02),
              B(box("notch", [-.11, .5, .33], [.08, .14, .08], DARK, round=.2, mode="sub"), .02)]
-        return grp(n, [grp("line", o, mode="seam", blend=.008)], rotate=[0, 0, a])
+        return grp(n, [grp("turn", o, rotate=[0, 0, a])], mode="seam", blend=.008)
 
     body = [zc("neck", .08, .22, .33, FRAME),
             B(zc("drum", .18, .66, .50, HULL, round=.04), .022),
@@ -111,7 +111,7 @@ def petal():
         o = [box("main", [0, .6, .33], [.31, .14, .28], DARK, round=.18),
              B(box("tab", [.0, .6, .17], [.17, .14, .1], DARK, round=.2), .025),
              B(box("notch", [.155, .6, .45], [.09, .16, .09], DARK, round=.2, mode="sub"), .025)]
-        return grp(n, [grp("line", o, mode="seam", blend=.009)], rotate=[0, 0, a])
+        return grp(n, [grp("turn", o, rotate=[0, 0, a])], mode="seam", blend=.009)
     def lid(n, a):
         return grp(n, [grp("lid", [box("plate", [-.015, .59, .32], [.2, .05, .19], HULL_L, round=.2)]),
                        latch("latch", [.05, .618, .36]), latch("latch2", [-.08, .618, .36])], rotate=[0, 0, a])
@@ -121,9 +121,9 @@ def petal():
                           box("sides", [0, 0, .33], [1.6, .46, 1], DARK, mode="intersect")], mode="sub", blend=.008),
             B(zc("core", .5, 1.34, .42, FRAME), .02),
             B(grp("ring", [zc("o", .56, .86, .76, HULL_L, round=.06), zc("i", .5, .95, .55, HULL, mode="sub"),
-                           cut("notch", [0, 0, .71], [.16, .08, .4], repeat=rad(5, .77, "z"))]), .025),
+                           box("notch", [0, 0, .86], [.19, .22, .06], HULL_L, round=.6, mode="sub", repeat=rad(5, .70, "z"))]), .025),
             B(zc("ring_web", .57, .70, .57, HULL), .02),
-            B(grp("ram_bosses", [box("boss", [0, 0, 0], [.16, .12, .06], HULL, round=.25)], at=[0, 0, .86], repeat=rad(5, .66, "z")), .016),
+            B(grp("ram_bosses", [box("boss", [0, 0, 0], [.16, .12, .06], HULL, round=.25)], at=[0, 0, .85], repeat=rad(5, .66, "z")), .016),
             B(grp("core_ribs", [cyl("rib", [0, 0, 1.08], .47, .05, FRAME, axis="z", round=.15, repeat=lin(nz=3, sz=.11))]), .008),
             B(zc("nozzle_collar", 1.30, 1.44, .56, HULL, round=.06), .022),
             B(zc("collar_rim", 1.38, 1.44, .575, HULL_L, round=.15), .006),
@@ -244,7 +244,8 @@ def quad():
     hull = [grp("block", block),
             cans("lids", [box("lid", [0, .297, .74], [.14, .04, .25], HULL_L, round=.2), latch("latch", [0, .32, .66]), latch("latch2", [0, .32, .82])]),
             cans("bells", [grp("bell", bell, at=[0, 0, e])])]
-    frame = [cans("injectors", [zc("injector", .94+e, 1.0+e, .10, FRAME)])]
+    frame = [cans("liners", [zc("injector_plate", 1.03+e, 1.08+e, .178, DARK), zring("throat_ring", 1.075+e, 1.105+e, .195, .125, HULL_L),
+                             grp("liner_ribs", [box("rib", [0, 0, 0], [.014, .03, .30], HULL, rotate=[-15, 0, 0])], at=[0, 0, 1.235+e], repeat=rad(12, .228, "z"))])]
     y1 = a+.16; r = .05
     feed = [cyl("out", [0, (.21+y1-R)/2, zm], r, y1-R-.21+.01, STEEL), cyl("flange_hub", [0, .225, zm], 1.7*r, .04, FRAME, round=.15),
             bend("elbow_a", R, r, "x", [0, y1-R, zm-R], [-.1, 0, 0], [.1, .2, .2], STEEL),
@@ -265,8 +266,4 @@ def quad():
 if __name__ == "__main__":
     types = {"engine_rocket_piped": rocket, "engine_nozzle_petal": petal, "pod_winged_jet": pod, "thrusters_quad": quad}
     for t in sys.argv[1:] or types:
-        d = ENG / t / "candidates"
-        num = max([int(p.stem[1:]) for p in d.glob("c*.json")], default=0) + 1
-        about, layers = types[t]()
-        json.dump({"about": about, "layers": layers}, open(d / f"c{num:02}.json", "w"), indent=1)
-        print(t, f"c{num:02}")
+        d = ENG / t / 

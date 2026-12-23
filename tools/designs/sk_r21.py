@@ -330,7 +330,7 @@ def ring_docking_slim():
                             zring("tube", .06, D-.06, .66, .53, HULL), zring("step", .11, .17, .55, .515, HULL_D) | {"blend": .006},
                             grp("slots", [box("slot", [0, 0, .14], [.16, .06, .09], DARK, round=.3)], mode="sub", repeat=rad(18, .53, "z"), blend=.008),
                             lugs, vents], .012)
-    strikers = grp("strikers", [grp("turn", [cyl("striker", [0, .05, .14], .022, .10, STEEL, axis="x", round=.2, repeat=rad(6, .745, "z"))], rotate=[0, 0, 30])])
+    strikers = grp("strikers", [grp("turn", [grp("six", [cyl("striker", [0, .05, .14], .022, .10, STEEL, axis="x", round=.2)], repeat=rad(6, .745, "z"))], rotate=[0, 0, 30])])
     gask = [dock_gasket("gasket_back", 0, -1), dock_gasket("gasket_front", D, 1)]
     return ("Slim docking ring, back face on z=0. The docking standard flange on both ends (OD 1.50, bore 1.00, 12 holes on 1.36, flat face, sunk "
             "gasket). One casting: flanges, short slotted core with an inner step, six chamfered latch lugs and a louvred vent boss between each pair; "

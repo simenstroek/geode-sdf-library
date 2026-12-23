@@ -44,7 +44,7 @@ def taper(n, x, w, z, y0, y1, d0, d1, c, **k):
     """Plate w (x) from y0 to y1, depth d0 at y0 to d1 at y1."""
     ln = y1-y0; f = math.degrees(math.atan((d0-d1)/2/ln))
     return grp(n, [box("stock", [0, 0, 0], [w, ln, max(d0, d1)], c),
-                   box("side", [0, 0, (d0+d1)/4+.2], [w+.2, ln*1.6, .4], c, mode="sub", rotate=[-f, 0, 0], mirror="z")],
+                   box("side", [0, 0, (d0+d1)/4+.2], [w+.2, ln+.6, .4], c, mode="sub", rotate=[-f, 0, 0], mirror="z")],
                at=[x, (y0+y1)/2, z], **k)
 
 def ear(n, p, base_y, x, t, R, base_d, c=HULL, **k):
@@ -57,8 +57,8 @@ def arm(n, p, q, w, rp, rq, waist, c=HULL, extra=(), **k):
     """Forged link p -> q in one piece: a waisted shank that swells into a boss at each joint."""
     ln = dist(p, q); h = ln/2
     return grp(n, [box("shank", [0, 0, 0], [w*.8, ln, waist], c, round=.25),
-                   taper("root_p", 0, w*.86, 0, -h, -h+ln*.36, rp*1.84, waist, c, blend=.014),
-                   taper("root_q", 0, w*.86, 0, h-ln*.36, h, waist, rq*1.84, c, blend=.014),
+                   taper("root_p", 0, w*.8, 0, -h, -h+ln*.36, rp*1.84, waist, c, blend=.014),
+                   taper("root_q", 0, w*.8, 0, h-ln*.36, h, waist, rq*1.84, c, blend=.014),
                    cyl("boss_p", [0, -h, 0], rp, w, c, axis="x", round=.08, blend=.012),
                    cyl("boss_q", [0, h, 0], rq, w, c, axis="x", round=.08, blend=.012), *extra],
                at=[0, *lerp(p, q, .5)], rotate=[math.degrees(math.atan2(q[1]-p[1], q[0]-p[0])), 0, 0], **k)
