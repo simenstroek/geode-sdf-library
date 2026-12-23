@@ -179,7 +179,8 @@ def generator_module():
                             box("keel", [0, cy-.29, 0], [.82, .06, .36], HULL, round=.1, blend=.018),
                             seams("deck_line", [follow("top", [(-.385, cy+.32, -.2), (-.385, cy+.32, .2), (.385, cy+.32, .2), (.385, cy+.32, -.2)], [.05, .06, .05, .06],
                                                        corner=.03, cut=[1], inside=(0, cy, 0), c=DARK, t=.05)], .012),
-                            grp("slots", [box("s", [.06, cy+.32, 0], [.035, .035, .22], DARK, round=.4, repeat=lin(nx=4, sx=.065))], mode="sub", blend=.004)])
+                            # one box per slot: a repeated cutter in a sub group broke the field away from it (round hole in the march)
+                            *[box(f"slot{i}", [.06+(i-1.5)*.065, cy+.32, 0], [.035, .035, .22], DARK, round=.4, mode="sub", blend=.004) for i in range(4)]])
     core = grp("core", [cyl("drum", [0, cy, 0], .19, .80, FRAME, axis="x"),
                         cyl("fin", [-.19, cy, 0], .235, .028, FRAME, axis="x", round=.2, blend=.008, repeat=lin(nx=5, sx=.055)),
                         cyl("band", [.17, cy, 0], .225, .13, FRAME, axis="x", round=.1, blend=.006),
