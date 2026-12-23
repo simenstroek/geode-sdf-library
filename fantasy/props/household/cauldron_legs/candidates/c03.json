@@ -1,0 +1,541 @@
+{
+ "about": "Mass: one turned cast-iron belly with a neck and rolled rim. Cut: hollow. Added: three one-piece cabriole feet (radial, blended in), two ring lugs (mirrored), bail resting on the front. Stew below the rim. Unlit and empty: flames and liquids are sockets.",
+ "tags": {
+  "schema": 1,
+  "is": "cauldron",
+  "aka": [
+   "pot",
+   "cooking pot",
+   "witch cauldron",
+   "kettle"
+  ],
+  "setting": [
+   "kitchen",
+   "tavern"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Metal": {
+    "material": "cast_iron"
+   }
+  },
+  "sockets": {
+   "stew": {
+    "for": "stew",
+    "at": [
+     0,
+     0.43,
+     0
+    ],
+    "size": 0.44
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Metal",
+   "roughness": 0.45,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Pot",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "belly",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.13,
+        0
+       ],
+       "profile": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.186,
+         0.009
+        ],
+        [
+         0.276,
+         0.072
+        ],
+        [
+         0.3,
+         0.168
+        ],
+        [
+         0.276,
+         0.273
+        ],
+        [
+         0.22799999999999998,
+         0.333
+        ],
+        [
+         0.23249999999999998,
+         0.36
+        ],
+        [
+         0.261,
+         0.375
+        ],
+        [
+         0.0,
+         0.381
+        ]
+       ],
+       "color": "#565a5f",
+       "blend": 0
+      },
+      {
+       "name": "rolled_rim",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.52,
+          0
+         ],
+         "size": [
+          0.564,
+          0.04800000000000004,
+          0.564
+         ],
+         "color": "#7b8086",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.52,
+          0
+         ],
+         "size": [
+          0.3,
+          0.24800000000000005,
+          0.3
+         ],
+         "color": "#7b8086",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "band",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.379,
+          0
+         ],
+         "size": [
+          0.585,
+          0.018000000000000016,
+          0.585
+         ],
+         "color": "#7b8086",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.379,
+          0
+         ],
+         "size": [
+          0.3,
+          0.21800000000000003,
+          0.3
+         ],
+         "color": "#7b8086",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.13,
+        0
+       ],
+       "profile": [
+        [
+         0.0,
+         0.039
+        ],
+        [
+         0.186,
+         0.056999999999999995
+        ],
+        [
+         0.261,
+         0.174
+        ],
+        [
+         0.20400000000000001,
+         0.33
+        ],
+        [
+         0.22799999999999998,
+         0.426
+        ],
+        [
+         0.22799999999999998,
+         0.51
+        ]
+       ],
+       "color": "#565a5f",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "Feet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.035,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "Feet_ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 3,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "leg",
+         "points": [
+          [
+           0.15,
+           0.21,
+           0,
+           0.07
+          ],
+          [
+           0.225,
+           0.125,
+           0,
+           0.05
+          ],
+          [
+           0.232,
+           0.06,
+           0,
+           0.034
+          ],
+          [
+           0.265,
+           0.03,
+           0,
+           0.03
+          ]
+         ],
+         "color": "#565a5f",
+         "blend": 0
+        },
+        {
+         "name": "sole",
+         "brush": "cube",
+         "at": [
+          0.24,
+          -0.05,
+          0
+         ],
+         "size": [
+          0.3,
+          0.1,
+          0.3
+         ],
+         "color": "#565a5f",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Lugs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "root",
+       "brush": "cube",
+       "at": [
+        0.269,
+        0.47400000000000003,
+        0
+       ],
+       "size": [
+        0.04,
+        0.08,
+        0.07
+       ],
+       "color": "#7b8086",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "eye",
+       "at": [
+        0.30100000000000005,
+        0.49400000000000005,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.104,
+          0.036,
+          0.104
+         ],
+         "color": "#7b8086",
+         "round": 0.4,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.05,
+          0.2,
+          0.05
+         ],
+         "color": "#7b8086",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Bail",
+     "at": [
+      0,
+      0.49400000000000005,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      112,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "loop",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.6420000000000001,
+          0.024,
+          0.6420000000000001
+         ],
+         "color": "#7b8086",
+         "round": 0.1,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.5940000000000001,
+          0.124,
+          0.5940000000000001
+         ],
+         "color": "#7b8086",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "from",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          0
+         ],
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            0,
+            0.33100000000000007,
+            0
+           ],
+           "size": [
+            0.6820000000000002,
+            0.6620000000000001,
+            1.024
+           ],
+           "color": "#7b8086",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        },
+        {
+         "name": "to",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          0
+         ],
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "half",
+           "brush": "cube",
+           "at": [
+            0,
+            0.33100000000000007,
+            0
+           ],
+           "size": [
+            0.6820000000000002,
+            0.6620000000000001,
+            1.024
+           ],
+           "color": "#7b8086",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "grip",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.30900000000000005,
+        0
+       ],
+       "size": [
+        0.044,
+        0.14,
+        0.044
+       ],
+       "color": "#565a5f",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -63,7 +63,7 @@ Leave out every key that does not apply. No empty lists.
 
     "sockets": {
      "flame": {"for": "fire", "at": [0, 0.62, 0], "size": 0.05},
-     "stew":  {"for": "water", "at": [0, 0.40, 0], "size": 0.50},
+     "stew":  {"for": "stew", "at": [0, 0.40, 0], "size": 0.50},
      "spout": {"for": "water", "at": [0, 0.90, 0.30], "dir": [0, 0, 1], "size": 0.06}
     }
 
@@ -102,4 +102,4 @@ Assets made before 23 Dec 2026 may break section 1. In `meta.json` only, two key
 
 Some also have modelled flames, stew or water, in layers such as `Flame`. All three are refused in new work. When you redo such an asset, split it and write a fresh `tags` block.
 
-Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).
+Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf), `fantasy/props/camp/campfire_cauldron` (`sockets`, `embers`, a loose part), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).

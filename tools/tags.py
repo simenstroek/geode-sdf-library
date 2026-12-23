@@ -144,12 +144,13 @@ def resolve(d, n, spec):
 
 def effect(material):
     """Whether the game draws this (liquid, gas, flame) instead of the asset having it as a layer."""
-    while material not in ("liquid", "gas", "energy"):
-        m = VOCAB["materials"][material]
-        if m.get("solid") or m["parent"] is None:
+    if {"liquid", "gas"} & set(behaviours(material)):  # stew is food, and a liquid
+        return True
+    while material not in (None, "energy"):
+        if VOCAB["materials"][material].get("solid"):
             return False
-        material = m["parent"]
-    return True
+        material = VOCAB["materials"][material]["parent"]
+    return material == "energy"
 
 
 def behaviours(material):
@@ -254,7 +255,7 @@ def test():
     assert check(ok, ["Stone"]) and check(None, names)
     assert fails(layers={**ok["layers"], "Stone": {"material": "marbel"}})
     assert fails(parts={"leaf": {"layers": ["Wood_leaf"], "joint": "hinge"}}) and fails(parts={"leaf": {"layers": ["Nope"], "joint": "loose"}})
-    assert [m for m in ("fire", "water", "steam", "magic", "gas", "embers", "lamp", "oak", "ice") if m in mats and effect(m)] == ["fire", "water", "steam", "magic", "gas"]
+    assert [m for m in ("fire", "water", "steam", "magic", "gas", "stew", "embers", "lamp", "oak", "ice") if m in mats and effect(m)] == ["fire", "water", "steam", "magic", "gas", "stew"]
     wet = {**ok["layers"], "Stone": {"material": "water"}}
     assert fails(layers=wet) and not check({**ok, "layers": wet}, names, legacy=True)
     flame = {"for": "fire", "at": [0, 1, 0], "size": 0.1}
