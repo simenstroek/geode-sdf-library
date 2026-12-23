@@ -5,7 +5,7 @@ from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, L
 
 STONE, STONE_L, STONE_D, JOINT = "#9a937f", "#aea78f", "#7f7967", "#5f5b4e"     # wall, coping and trim, plinth and weathered, joints
 OAK, OAK_L, OAK_D, PLANK = "#6b4a30", "#86603f", "#4c3423", "#94714c"           # beams, tops and worn edges, recesses, plain boards
-IRON, IRON_L, BRASS, PEWTER = "#3c3e41", "#5b5e62", "#a8843f", "#8d9195"
+IRON, IRON_L, BRASS, PEWTER = "#565a5f", "#7b8086", "#a8843f", "#8d9195"
 SLATE, SLATE_D, SHINGLE, BRICK = "#667078", "#5e6870", "#7a5f49", "#97553f"
 PLASTER, CANVAS, LEATHER, LEATHER_D = "#d3c8ac", "#cdbf9d", "#6d3f2a", "#4e2c1e"
 VELVET, PARCH, WAX, STRAW, ROPE, CLAY = "#7a1f2b", "#d9c79c", "#eadfc0", "#c9a95c", "#b0905c", "#a8653f"
