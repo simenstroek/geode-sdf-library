@@ -67,19 +67,47 @@ def ham_platter():
 
 # ---- bread ----
 def bread_loaf():
-    def dome(d, c):
-        return grp("dome", [lathe("crown", [0, .07, 0], [[.128+d, -.07], [.158+d, -.052], [.165+d, -.028], [.152+d, .004], [.118+d, .03+d], [.064+d, .052+d], [0, .065+d]], c),
-                            ball("swell", [.03, .06, -.015], [.25+2*d, .13+2*d, .26+2*d], c, blend=.03)])
-    bands = lambda w, c: [grp(f"dir{i}", [grp("row", [box("band", [0, .165, 0], [w, .2, l], c)], repeat=lin(2, 1, 1, .1))], rotate=[0, t, 0])
-                          for i, (t, l) in enumerate(((4, .29), (-86, .29)))]
-    crust = [dome(0, CRUST),
-             grp("lips", [dome(.0035, "#c58538"), grp("along", bands(.046, "#c58538"), mode="intersect")], blend=.022),
-             grp("scores", [grp("lines", bands(.019, CRUMB)), {**dome(-.017, CRUMB), "mode": "sub"}], mode="sub", blend=.012),
-             cyl("base_cut", [0, -.05, 0], .3, .1, CRUST_D, mode="sub"),
-             cyl("base_edge", [0, 0, 0], .17, .024, CRUST_D, mode="seam", blend=.006)]
-    about = ("Mass: a slightly uneven domed loaf (lathe with a blended swell), flat base. Cut: a crossed lattice of deep scores following the dome (bands minus a shrunk dome), "
-             "their lips lifted by a swelled copy of the dome kept along the lines.")
-    return about, tags("bread", ["loaf", "bread loaf", "bun", "food"], "surface", {"Bread": "bread"}), [L("Bread", crust, .85)]
+    K = .035
+    E = [((0, .042, 0), (.17, .106, .158)), ((.028, .052, -.016), (.128, .098, .122)),          # dome, lopsided to one side
+         ((-.075, .082, .058), (.068, .048, .064)), ((.078, .08, .062), (.058, .046, .062)), ((-.022, .1, -.082), (.078, .044, .054))]   # swells
+    def h(x, z):                                   # top surface: the ellipsoids under the same smooth union
+        top = None
+        for (cx, cy, cz), (a, b, c) in E:
+            q = 1-((x-cx)/a)**2-((z-cz)/c)**2
+            if q <= 0: continue
+            v = cy+b*math.sqrt(q)
+            top = v if top is None else max(top, v)+max(K-abs(top-v), 0)**2/(4*K)
+        return .02 if top is None else top
+    crust = [ball(f"dome{i}", list(c), [2*v for v in r], CRUST, blend=K if i else 0) for i, (c, r) in enumerate(E)]
+    ears, cuts, floors = [], [], []
+    # (start, bend, end, deepest radius, depth, side of the ear): a curved cross and two short side cuts
+    for n, (p0, pc, p1, R, D, side) in enumerate([((-.112, .048), (-.004, -.028), (.11, -.05), .025, .024, -1),
+                                                  ((-.03, -.112), (.042, .0), (-.012, .11), .023, .022, 1),
+                                                  ((-.118, -.012), (-.09, -.066), (-.046, -.092), .016, .014, -1),
+                                                  ((.114, .012), (.096, .066), (.05, .096), .016, .014, -1)]):
+        def at(t):
+            q = [(1-t)**2*a+2*t*(1-t)*b+t*t*c for a, b, c in zip(p0, pc, p1)]
+            d = [2*(1-t)*(b-a)+2*t*(c-b) for a, b, c in zip(p0, pc, p1)]
+            l = math.hypot(*d)
+            return q, (-d[1]/l*side, d[0]/l*side), max(0, math.sin(math.pi*t))**.9
+        cut, ear, floor = [], [], []
+        for k in range(9):
+            (x, z), (nx, nz), w = at(k/8)
+            r = .01+(R-.01)*w
+            cut.append([x, h(x, z)+r+.003*(1-w)-D*w, z, r])
+            ex, ez = x+nx*(.004+R*.72*w), z+nz*(.004+R*.72*w); er = .01+.004*w
+            ear.append([ex, h(ex, ez)-er+.019*w-.003, ez, er])
+            (x, z), _, w = at(.1+.8*k/8)
+            r = .01+.6*(R-.01)*w
+            floor.append([x, h(x, z)-D*w+.012*w-.003-r, z, r])
+        ears.append(spline(f"ear{n}", ear, "#c98a40", blend=.012))
+        cuts.append(spline(f"slash{n}", cut, CRUMB, mode="sub", blend=.004))
+        floors.append(spline(f"crumb{n}", floor, "#ecd09a", blend=.009))
+    foot = [box("foot", [0, 0, 0], [.5, .058, .5], "#6a3812", mode="paint", blend=.016),
+            box("base_cut", [0, -.06, 0], [.5, .12, .5], CRUST_D, mode="sub", blend=.006)]
+    about = ("Mass: one lopsided dome of blended ellipsoids with soft swells between the cuts. Cut: a curved cross and two short side slashes as tapering splines "
+             "(deepest in the middle, running out at both ends), flat darker foot. Added: a thin ear along one lip and a bulging crumb floor.")
+    return about, tags("bread", ["loaf", "bread loaf", "bun", "food"], "surface", {"Bread": "bread"}), [L("Bread", crust+ears+cuts+floors+foot, .85)]
 
 # ---- cheese ----
 def cheese_board():

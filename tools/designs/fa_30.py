@@ -42,11 +42,14 @@ def book_closed():
              cyl("fore_hollow", [.108+.135, (y0+t)/2, 0], .14, 1, PAGE_D, axis="z", mode="sub"),
              grp("lines_fore", [box("g", [.104, 0, 0], [.012, .003, 2*pz-.012], PAGE_D)], at=[0, (y0+t)/2, 0], repeat=lin(ny=6, sy=.0095), mode="sub"),
              grp("lines_ends", [box("g", [0, 0, pz], [.21, .003, .006], PAGE_D, mirror="z")], at=[0, (y0+t)/2, 0], repeat=lin(ny=6, sy=.0095), mode="sub")]
-    def corner(n, y):
-        return grp(n, [box("plate", [hx-.022, y, hz-.022], [.052, bt+.006, .052], BR, round=.15),
-                       box("diag", [hx+.004-.05, y, hz+.004-.05], [.075, .2, .2], BR, rotate=[0, 45, 0], mode="sub"),
-                       ball("rivet", [hx-.012, y+(.01 if y > .05 else -.007), hz-.012], [.012, .006, .012], BR_L)], mirror="z")
-    brass = [corner("corners_top", t-bt/2), corner("corners_bottom", y0+bt/2),
+    def corner(n, y, sy):
+        L = .05                                                          # leg of the triangle; the diagonal cut keeps the outer half
+        m = math.sqrt(.5)*.05
+        return grp(n, [box("plate", [hx+.004-L/2, y, hz+.004-L/2], [L, bt+.006, L], BR, round=.08),
+                       box("diag", [hx+.004-L/2-m, y, hz+.004-L/2-m], [.2, .2, .1], BR, rotate=[0, 45, 0], mode="sub"),
+                       ball("stud", [hx-.01, y+sy*(bt/2+.003), hz-.01], [.012, .007, .012], BR_L)], mirror="z")
+    brass = [corner("corners_top", t-bt/2, 1), corner("corners_bottom", y0+bt/2, -1),
+             grp("boss", [box("diamond", [.004, t+.001, 0], [.044, .006, .044], BR, rotate=[0, 45, 0], round=.15), ball("knob", [.004, t+.004, 0], [.022, .01, .022], BR_L)]),
              grp("clasp", [box("plate", [.085, t+.006, 0], [.036, .007, .046], BR, round=.3), cyl("tip", [.064, t+.006, 0], .017, .007, BR, round=.3),
                            ball("pin", [.072, t+.01, 0], [.016, .012, .016], BR_L), box("catch", [.127, .03, 0], [.007, .024, .046], BR, round=.3)])]
     def strip(n, a, b):
@@ -143,46 +146,76 @@ def map_scroll():
                 [tear(i, x, z, s, a) for i, (x, z, s, a) in enumerate((
                     (-.19, hz, .03, 45), (-.07, hz+.004, .018, 30), (.05, hz, .026, 52), (.17, hz+.006, .022, 38),
                     (-.15, -hz-.004, .022, 40), (-.02, -hz, .032, 55), (.12, -hz, .016, 45), (.2, -hz-.004, .024, 35)))])
-    disc = lambda n, x, z, r, h=.008, b=.012: cyl(n, [x, .011, z], r, h, "#b89a62", blend=b)
-    land = grp("land", [disc("a", -.07, -.03, .07), disc("b", .0, -.06, .055), disc("c", .045, -.01, .05), disc("d", -.11, .045, .04), disc("e", -.04, .035, .036),
-                        cyl("bay", [-.02, .011, .005], .026, .05, "#b89a62", mode="sub", blend=.008), cyl("bay2", [-.11, -.015, 0], .024, .05, "#b89a62", mode="sub")])
-    isles = [grp("isles", [disc("a", .11, .09, .022), disc("b", .15, .07, .012), disc("c", .08, .115, .01)])]
-    peaks = [grp("peaks", [lathe("peak", [0, 0, 0], [[.016, -.008], [.007, .004], [0, .012]], "#7c6740")], at=[-.06, .019, -.055], repeat=lin(nx=3, sx=.034))]
-    star = grp("compass", [almond("ns", [0, 0, 0], .009, .048, .007, INK), almond("ew", [0, 0, 0], .009, .048, .007, INK, rotate=[0, 0, 90]),
-                           almond("d1", [0, 0, 0], .006, .028, .006, INK, rotate=[0, 0, 45]), almond("d2", [0, 0, 0], .006, .028, .006, INK, rotate=[0, 0, -45])],
-               at=[.17, .0105, -.11], rotate=[-90, 0, 0])
+    LAND, PEAK = "#b08f55", "#7c6440"
+    slab = lambda n, x, z, w, d, a, brush="cube": S(brush, n, [x, .012, z], [w, .008, d], LAND, rotate=[0, a, 0])
+    def bite(n, x, z, w, a, d=None): return box(n, [x, .012, z], [w, .05, d or w], LAND, rotate=[0, a, 0], mode="sub")
+    # one plate, its coast cut out of it, then the headlands
+    land = grp("land", [slab("core", -.072, -.02, .205, .15, 4),
+                        bite("corner_nw", -.178, -.098, .085, 38), bite("corner_ne", .035, -.096, .08, 52), bite("corner_se", .037, .052, .082, 30),
+                        bite("corner_sw", -.176, .062, .062, 55), bite("bay_n", -.078, -.104, .046, 28), bite("bay_e", .034, -.022, .036, 45),
+                        bite("fjord_w", -.175, -.012, .06, 14, .02), bite("bay_s", -.105, .063, .044, 62),
+                        slab("cape", .022, -.048, .048, .048, 28), slab("spit", .002, .05, .085, .024, -34), slab("head_n", -.118, -.09, .042, .042, 38)])
+    course = [(-.072, -.03), (-.085, -.008), (-.07, .012), (-.08, .034), (-.066, .08)]
+    for i, (a, b) in enumerate(zip(course, course[1:])):
+        dx, dz = b[0]-a[0], b[1]-a[1]
+        land["children"].append(box(f"river{i}", [(a[0]+b[0])/2, .017, (a[1]+b[1])/2], [math.hypot(dx, dz)+.004, .008, .0055], INK,
+                                    rotate=[0, math.degrees(math.atan2(-dz, dx)), 0], mode="sub"))
+    isles = [grp("isle_a", [slab("a", .095, .085, .045, .032, 25), slab("b", .118, .1, .032, .02, -30), bite("c", .1, .066, .018, 45)]),
+             grp("isle_b", [slab("a", .165, .04, .028, .022, -35), slab("b", .156, .056, .016, .026, 15)])]
+    peaks = [lathe(f"peak{i}", [x, .02, z], [[r, -.006], [r*.45, h*.45], [0, h]], PEAK) for i, (x, z, r, h) in enumerate(
+        ((-.135, -.012, .014, .012), (-.108, -.038, .018, .018), (-.078, -.058, .021, .022), (-.045, -.062, .016, .015), (-.018, -.048, .012, .011)))]
+    def dash(i, x, z, a): return box(f"dash{i}", [x, .011, z], [.018, .004, .007], "#8c2b2b", rotate=[0, a, 0])
+    route = [dash(i, x, z, a) for i, (x, z, a) in enumerate(((-.21, .09, -35), (-.186, .11, -28), (-.158, .125, -12), (-.128, .128, 5), (-.098, .122, 18), (-.068, .116, 0),
+                                                             (-.038, .122, -22), (-.01, .134, -20)))]
+    route += [box("cross_a", [.028, .011, .142], [.038, .005, .009], "#8c2b2b", rotate=[0, 45, 0]), box("cross_b", [.028, .011, .142], [.038, .005, .009], "#8c2b2b", rotate=[0, -45, 0])]
+    star = grp("compass", [almond("ns", [0, 0, 0], .0135, .072, .007, INK), almond("ew", [0, 0, 0], .0135, .072, .007, INK, rotate=[0, 0, 90]),
+                           almond("d1", [0, 0, 0], .009, .042, .006, INK, rotate=[0, 0, 45]), almond("d2", [0, 0, 0], .009, .042, .006, INK, rotate=[0, 0, -45]),
+                           torus("ring", [0, 0, 0], .044, .0035, INK, "z")], at=[.155, .0105, -.095], rotate=[-90, 0, 0])
     tags = {"is": "map", "aka": ["treasure map", "chart", "map scroll"], "setting": ["library", "ship"], "mount": "surface",
             "layers": {"Paper": {"material": "parchment"}}}
-    return ("Mass: a thin sheet with both ends curled into rolls (mirrored). Cut: spiral seam roll ends, torn notches in the long edges. Added: raised land with bays and islands, peaks, a compass star.",
-            tags, [L("Paper", [sheet, roll, land, *isles, *peaks, star], .9)])
+    return ("Mass: a thin sheet with both ends curled into rolls (mirrored). Cut: spiral seam roll ends, torn notches in the long edges. Added: one raised coastline with bays, a sunk river, a mountain ridge, two islands, a dotted route to a cross, a ringed compass star.",
+            tags, [L("Paper", [sheet, roll, land, *isles, *peaks, *route, star], .9)])
 
 
 # ---- quill and inkwell ----
 def quill_inkwell():
-    pot = [lathe("pot", [0, .05, 0], [[.052, -.05], [.063, -.042], [.062, -.012], [.055, .008], [.032, .022], [.026, .034], [.028, .05]], BR),
-           cyl("foot_ring", [0, .008, 0], .066, .016, BR_D, round=.3), torus("shoulder", [0, .052, 0], .056, .005, BR_L), torus("lip", [0, .099, 0], .028, .007, BR_L),
-           cyl("well", [0, .048, 0], .04, .064, BR_D, mode="sub", round=.3), cyl("mouth", [0, .1, 0], .019, .08, BR_D, mode="sub")]
-    C, R = (.42, .03), .42
-    P = lambda a, r=R, z=0: (C[0]+r*math.cos(math.radians(a)), C[1]+r*math.sin(math.radians(a)), z)
-    angs = [182.4, 176, 169, 162, 155, 148, 141, 134]
-    shaft = [cap(f"s{i}", P(a), P(b), .0065-.0004*i, "#d8d0bc", blend=.003) for i, (a, b) in enumerate(zip(angs, angs[1:]))]
-    a0, a1, w = 166, 133, .066
-    h, am = math.radians((a0-a1)/2), (a0+a1)/2
-    d = (2*R*w+w*w)/(2*(R+w-R*math.cos(h))); c2 = P(am, d)
-    cut = lambda n, a, r, l: box(n, P(a, r), [l, .006, .05], "#8b7d68", rotate=[0, 0, a-180+38], mode="sub")
-    vane = grp("vane", [cyl("outer", [c2[0], c2[1], 0], R+w-d, .007, "#e8e2d2", axis="z"), cyl("inner", [C[0], C[1], 0], R-.001, .1, "#e8e2d2", axis="z", mode="sub"),
-                        cut("n1", 158, R+.036, .06), cut("n2", 150, R+.055, .055), cut("n3", 143, R+.052, .05), cut("n4", 139, R+.044, .036)])
-    a2 = 146; h2 = math.radians(9); w2 = .016
-    d2 = (2*R*w2+w2*w2)/(2*(R-R*math.cos(h2)+w2))
-    inner = grp("vane_in", [cyl("o", [C[0], C[1], 0], R+.001, .007, "#cfc6b2", axis="z"),
-                            cyl("i", [P(a2, -d2)[0]-0, P(a2, -d2)[1], 0], R-w2+d2, .1, "#cfc6b2", axis="z", mode="sub"),
-                            box("clip", P(a2, R-.01), [.08, .13, .05], "#cfc6b2", rotate=[0, 0, a2-180], mode="intersect")])
+    k = .72                                                              # pot scale: the tall feather must stay inside 0.4 m
+    def turned(n, prof, c, **kw):
+        ys = [y*k for y, _ in prof]; mid = (ys[0]+ys[-1])/2
+        return lathe(n, [0, mid, 0], [[r*k, y*k-mid] for y, r in prof], c, **kw)
+    pot = [turned("body", [(0, .056), (.008, .065), (.03, .069), (.05, .06), (.063, .04), (.072, .027), (.083, .025), (.089, .033), (.096, .034), (.103, .028)], BR),
+           turned("well", [(.012, .012), (.02, .046), (.034, .052), (.048, .043), (.062, .022), (.074, .016), (.115, .016)], BR_D, mode="sub")]
+    top = .372
+    def P(u):
+        v = min(max((u-.16)/.84, 0), 1)
+        return (.07*u*u-.022*math.sin(2*math.pi*v), .008+(top-.008)*u, .06*v*v)
+    us = [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, .98]
+    shaft = [cap(f"s{i}", P(a), P(b), .0049-.0002*i, "#cbbf9f", blend=.003) for i, (a, b) in enumerate(zip(us, us[1:]))]
+    u0, u1, n = .36, 1.0, 13
+    step = (u1-u0)/n
+    vane, slits = [], []
+    def frame(nm, u, kids, **kw):
+        """Group whose local +y runs along the shaft at u."""
+        d = [q-p for p, q in zip(P(u-.02), P(u+.02))]
+        rz = math.degrees(math.atan2(-d[0], d[1])); rx = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
+        return grp(nm, [grp("in_plane", kids, rotate=[0, 0, rz])], at=P(u), rotate=[rx, 0, 0], **kw)
+    half = lambda t: .033*math.sin(math.pi*min(max(t, .04), .97)**.85)**.9
+    length = (top-.008)*(u1-u0)
+    for i in range(n):
+        t = (i+.5)/n; w = half(t)
+        for side, nm in ((1, "r"), (-1, "l")):
+            # each half is a lens turned about the shaft, so the vane is cupped, thick at the shaft and thin at the edge
+            vane.append(frame(f"{nm}{i}", u0+(u1-u0)*t, [grp("cup", [ball("web", [side*w*.46, 0, 0], [w*1.15, length/n*3, .0085], "#e8e2d2")],
+                                                              rotate=[0, -side*20, 0])], blend=.004))
+    for i, (t, side) in enumerate(((.24, 1), (.5, 1), (.72, 1), (.38, -1), (.64, -1))):
+        w = half(t)
+        slits.append(frame(f"slit{i}", u0+(u1-u0)*t, [box("cut", [side*w*.86, .004, 0], [.0048, w*1.15, .07], "#8b7d68", rotate=[0, 0, -side*42])], mode="sub"))
     tags = {"is": "inkwell", "aka": ["quill", "quill and ink", "feather pen"], "setting": ["library", "office"], "mount": "surface",
             "layers": {"Metal": {"material": "brass"}, "Feather": {"material": "feather"}},
-            "sockets": {"ink": {"for": "liquid", "at": [0, .06, 0], "size": .075}},
+            "sockets": {"ink": {"for": "ink", "at": [0, round(.05*k, 3), 0], "size": round(.09*k, 3)}},
             "parts": {"quill": {"layers": ["Feather"], "joint": "loose"}}}
-    return ("Mass: a turned brass pot (lathe) with foot ring, shoulder and lip. Cut: the empty well and mouth. Added: a quill with curved shaft and one crescent vane with slanted notches.",
-            tags, [L("Metal", pot, .35, 1), L("Feather", shaft+[vane, inner], .8)])
+    return ("Mass: one turned brass pot (belly, shoulder, neck, rolled lip). Cut: the well, through the neck only. Added: a long S-curved quill leaning out of plane, cupped vane with slits along the barbs, bare shaft.",
+            tags, [L("Metal", pot, .35, 1), L("Feather", [grp("vane", vane+slits)]+shaft, .8)])
 
 
 # ---- letter ----
@@ -270,9 +303,10 @@ def key_ring():
 
 DIRS = {"book_closed": "writing", "book_open": "writing", "scrolls_tied": "writing", "map_scroll": "writing", "quill_inkwell": "writing", "letter_sealed": "writing",
         "armillary": "decor", "key_ring": "treasure"}
+ROUND2 = ("book_closed", "map_scroll", "quill_inkwell")
 if __name__ == "__main__":
     for i in sys.argv[1:] or DIRS:
         about, tags, layers = globals()[i]()
-        p = ROOT/"fantasy/props"/DIRS[i]/i/"candidates/c01.json"
+        p = ROOT/"fantasy/props"/DIRS[i]/i/f"candidates/c0{2 if i in ROUND2 else 1}.json"
         p.write_text(json.dumps({"about": about, "tags": {"schema": 1, **tags}, "layers": layers}, indent=1))
         print(i, p.relative_to(ROOT).as_posix())

@@ -1,0 +1,546 @@
+{
+ "about": "Mass: a slightly uneven domed loaf (lathe with a blended swell), flat base. Cut: a crossed lattice of deep scores following the dome (bands minus a shrunk dome), their lips lifted by a swelled copy of the dome kept along the lines.",
+ "tags": {
+  "schema": 1,
+  "is": "bread",
+  "aka": [
+   "loaf",
+   "bread loaf",
+   "bun",
+   "food"
+  ],
+  "setting": [
+   "kitchen",
+   "tavern"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Bread": {
+    "material": "bread"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Bread",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "dome",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "crown",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.07,
+        0
+       ],
+       "profile": [
+        [
+         0.128,
+         -0.07
+        ],
+        [
+         0.158,
+         -0.052
+        ],
+        [
+         0.165,
+         -0.028
+        ],
+        [
+         0.152,
+         0.004
+        ],
+        [
+         0.118,
+         0.03
+        ],
+        [
+         0.064,
+         0.052
+        ],
+        [
+         0,
+         0.065
+        ]
+       ],
+       "color": "#b0702f",
+       "blend": 0
+      },
+      {
+       "name": "swell",
+       "brush": "sphere",
+       "at": [
+        0.03,
+        0.06,
+        -0.015
+       ],
+       "size": [
+        0.25,
+        0.13,
+        0.26
+       ],
+       "color": "#b0702f",
+       "round": 0,
+       "blend": 0.03
+      }
+     ]
+    },
+    {
+     "name": "lips",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.022,
+     "children": [
+      {
+       "name": "dome",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "crown",
+         "brush": "lathe",
+         "at": [
+          0,
+          0.07,
+          0
+         ],
+         "profile": [
+          [
+           0.1315,
+           -0.07
+          ],
+          [
+           0.1615,
+           -0.052
+          ],
+          [
+           0.1685,
+           -0.028
+          ],
+          [
+           0.1555,
+           0.004
+          ],
+          [
+           0.1215,
+           0.0335
+          ],
+          [
+           0.0675,
+           0.0555
+          ],
+          [
+           0,
+           0.0685
+          ]
+         ],
+         "color": "#c58538",
+         "blend": 0
+        },
+        {
+         "name": "swell",
+         "brush": "sphere",
+         "at": [
+          0.03,
+          0.06,
+          -0.015
+         ],
+         "size": [
+          0.257,
+          0.137,
+          0.267
+         ],
+         "color": "#c58538",
+         "round": 0,
+         "blend": 0.03
+        }
+       ]
+      },
+      {
+       "name": "along",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "dir0",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          4,
+          0
+         ],
+         "children": [
+          {
+           "name": "row",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             2,
+             1,
+             1
+            ],
+            "steps": [
+             0.1,
+             0,
+             0
+            ]
+           },
+           "children": [
+            {
+             "name": "band",
+             "brush": "cube",
+             "at": [
+              0,
+              0.165,
+              0
+             ],
+             "size": [
+              0.046,
+              0.2,
+              0.29
+             ],
+             "color": "#c58538",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "dir1",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          -86,
+          0
+         ],
+         "children": [
+          {
+           "name": "row",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             2,
+             1,
+             1
+            ],
+            "steps": [
+             0.1,
+             0,
+             0
+            ]
+           },
+           "children": [
+            {
+             "name": "band",
+             "brush": "cube",
+             "at": [
+              0,
+              0.165,
+              0
+             ],
+             "size": [
+              0.046,
+              0.2,
+              0.29
+             ],
+             "color": "#c58538",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "scores",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "lines",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "dir0",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          4,
+          0
+         ],
+         "children": [
+          {
+           "name": "row",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             2,
+             1,
+             1
+            ],
+            "steps": [
+             0.1,
+             0,
+             0
+            ]
+           },
+           "children": [
+            {
+             "name": "band",
+             "brush": "cube",
+             "at": [
+              0,
+              0.165,
+              0
+             ],
+             "size": [
+              0.019,
+              0.2,
+              0.29
+             ],
+             "color": "#e3c28a",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "dir1",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          -86,
+          0
+         ],
+         "children": [
+          {
+           "name": "row",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "linear": [
+             2,
+             1,
+             1
+            ],
+            "steps": [
+             0.1,
+             0,
+             0
+            ]
+           },
+           "children": [
+            {
+             "name": "band",
+             "brush": "cube",
+             "at": [
+              0,
+              0.165,
+              0
+             ],
+             "size": [
+              0.019,
+              0.2,
+              0.29
+             ],
+             "color": "#e3c28a",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "dome",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "crown",
+         "brush": "lathe",
+         "at": [
+          0,
+          0.07,
+          0
+         ],
+         "profile": [
+          [
+           0.111,
+           -0.07
+          ],
+          [
+           0.14100000000000001,
+           -0.052
+          ],
+          [
+           0.14800000000000002,
+           -0.028
+          ],
+          [
+           0.135,
+           0.004
+          ],
+          [
+           0.10099999999999999,
+           0.012999999999999998
+          ],
+          [
+           0.047,
+           0.034999999999999996
+          ],
+          [
+           0,
+           0.048
+          ]
+         ],
+         "color": "#e3c28a",
+         "blend": 0
+        },
+        {
+         "name": "swell",
+         "brush": "sphere",
+         "at": [
+          0.03,
+          0.06,
+          -0.015
+         ],
+         "size": [
+          0.216,
+          0.096,
+          0.226
+         ],
+         "color": "#e3c28a",
+         "round": 0,
+         "blend": 0.03
+        }
+       ],
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "base_cut",
+     "brush": "cylinder",
+     "at": [
+      0,
+      -0.05,
+      0
+     ],
+     "size": [
+      0.6,
+      0.1,
+      0.6
+     ],
+     "color": "#8a5222",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "base_edge",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      0.34,
+      0.024,
+      0.34
+     ],
+     "color": "#8a5222",
+     "round": 0,
+     "blend": 0.006,
+     "mode": "seam"
+    }
+   ]
+  }
+ ]
+}
