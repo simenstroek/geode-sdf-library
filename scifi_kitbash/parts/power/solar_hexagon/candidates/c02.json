@@ -1,0 +1,529 @@
+{
+ "about": "Hexagonal energy panel: six trapezoid cells round a hexagonal one in a cast frame, each cell a honeycomb of raised blue glass tiles. Back: a flat ribbed hub with six holes on z = 0; six corner lugs for struts.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "polygon",
+       "at": [
+        0,
+        0,
+        0.075
+       ],
+       "size": [
+        1.7884615384615385,
+        0.09,
+        1.7884615384615385
+       ],
+       "color": "#9aa0a6",
+       "round": 0.04,
+       "blend": 0,
+       "points": 6,
+       "axis": "z"
+      },
+      {
+       "name": "well",
+       "brush": "polygon",
+       "at": [
+        0,
+        0,
+        0.185
+       ],
+       "size": [
+        1.596153846153846,
+        0.22999999999999998,
+        1.596153846153846
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.006,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "spokes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.02,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "spoke",
+         "brush": "cube",
+         "at": [
+          0,
+          0.59,
+          0.085
+         ],
+         "size": [
+          0.065,
+          0.56,
+          0.055
+         ],
+         "color": "#9aa0a6",
+         "round": 0.25,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hub",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.02,
+       "children": [
+        {
+         "name": "o",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0.08625
+         ],
+         "size": [
+          0.7115384615384615,
+          0.052500000000000005,
+          0.7115384615384615
+         ],
+         "color": "#9aa0a6",
+         "round": 0.06,
+         "blend": 0,
+         "points": 6,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0.1
+         ],
+         "size": [
+          0.5865384615384615,
+          0.2,
+          0.5865384615384615
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0.004,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "lugs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.025,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "lug",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.9,
+          0.075
+         ],
+         "size": [
+          0.17,
+          0.09,
+          0.17
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "lug_holes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.004,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "z"
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.925,
+          0.08
+         ],
+         "size": [
+          0.052,
+          0.2,
+          0.052
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.02
+       ],
+       "size": [
+        0.48,
+        0.04,
+        0.48
+       ],
+       "color": "#9aa0a6",
+       "round": 0.08,
+       "blend": 0.015,
+       "axis": "z"
+      },
+      {
+       "name": "ribs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.02,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "z"
+       },
+       "children": [
+        {
+         "name": "rib",
+         "brush": "cube",
+         "at": [
+          0,
+          0.5,
+          0.025
+         ],
+         "size": [
+          0.07,
+          0.66,
+          0.03
+         ],
+         "color": "#9aa0a6",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "boss_holes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "z"
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "h",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.18,
+          0
+         ],
+         "size": [
+          0.044,
+          0.08,
+          0.044
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "back_pocket",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.2,
+        0.04,
+        0.2
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.004,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "cap",
+     "at": [
+      0,
+      0,
+      0.016
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "c",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.0
+       ],
+       "size": [
+        0.14,
+        0.03,
+        0.14
+       ],
+       "color": "#62686f",
+       "round": 0.2,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "nuts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 6,
+      "radius": 0,
+      "axis": "z"
+     },
+     "children": [
+      {
+       "name": "nut",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.855,
+        0.128
+       ],
+       "size": [
+        0.044,
+        0.02,
+        0.044
+       ],
+       "color": "#c4c8cb",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Glass",
+   "roughness": 0.12,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "cells",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "a",
+       "at": [
+        0,
+        0,
+        0.079
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         11,
+         7,
+         1
+        ],
+        "steps": [
+         0.1680089283341811,
+         0.29100000000000004,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "a",
+         "brush": "polygon",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.17307692307692307,
+          0.017999999999999988,
+          0.17307692307692307
+         ],
+         "color": "#4a6285",
+         "round": 0.12,
+         "blend": 0,
+         "points": 6,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "b1",
+         "at": [
+          0,
+          0,
+          0.079
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           10,
+           6,
+           1
+          ],
+          "steps": [
+           0.1680089283341811,
+           0.29100000000000004,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "b1",
+           "brush": "polygon",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.17307692307692307,
+            0.017999999999999988,
+            0.17307692307692307
+           ],
+           "color": "#4a6285",
+           "round": 0.12,
+           "blend": 0,
+           "points": 6,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "clip",
+       "brush": "polygon",
+       "at": [
+        0,
+        0,
+        0.1
+       ],
+       "size": [
+        1.567307692307692,
+        0.2,
+        1.567307692307692
+       ],
+       "color": "#4a6285",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
