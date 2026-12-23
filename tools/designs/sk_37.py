@@ -223,8 +223,15 @@ def seat_pilot():
         ch("back_edge", [.27, .38, -.12], [.05, 1.2, .05], [0, 45, 0], mirror="x"),
         ch("crown", [0, .84, -.12], [.8, .055, .055], [45, 0, 0]),
         ch("hip", [.27, -.07, -.075], [.11, .11, .3], [0, 0, 45], mirror="x"),
-        ch("slot", [.085, .59, -.07], [.064, .024, .2], [0, 0, 0], mirror="x"),
-        lines("joint", [box("upper", [0, .99, -.07], [1, 1, .5], DARK)], .007)], blend=.02)
+        ch("slot", [.085, .59, -.02], [.064, .024, .09], [0, 0, 0], mirror="x"),      # blind: the straps end inside the shell
+        grp("edge_shoulder", [ch("e", [0, 0, 0], [.05, .34, .05], [0, 45, 0])], at=[.21, .70, -.12], rotate=[0, 0, shoulder], mode="sub", mirror="x"),
+        ch("edge_bottom", [0, -.07, -.12], [.8, .05, .05], [45, 0, 0]),
+        grp("edge_hip", [ch("e", [0, 0, 0], [.05, .2, .05], [0, 45, 0])], at=[.231, -.031, -.12], rotate=[0, 0, -45], mode="sub", mirror="x"),
+        follow("recess", [(x, y, -.12) for x, y in ((-.235, .04), (.235, .04), (.235, .553), (.129, .80), (-.129, .80), (-.235, .553))],
+               .042, inside=(0, .4, 0), corner=.012, t=.03, c=HULL_D, mode="sub", blend=.003),
+        grp("spine_block", [box("b", [0, .41, -.11], [.11, .56, .034], HULL), ch("end_lo", [0, .13, -.127], [.2, .034, .034], [45, 0, 0]),
+                            ch("end_hi", [0, .69, -.127], [.2, .034, .034], [45, 0, 0])]),
+        lines("joint", [box("upper", [0, .83, -.07], [1, 1, .5], DARK)], .018) | {"chamfer": False}], blend=.02)
     def seat_shapes(h, c): return [rb("base", [0, .418, .045], [.42+2*h, .06+2*h, .42+2*h], .028+h, c), ball("swell", [0, .42, .07], [.40+2*h, .085+2*h, .36+2*h], c, blend=.03),
                                    rb("thigh", [.115, .43, .12], [.17+2*h, .055+2*h, .26+2*h], .027+h, c, mirror="x", blend=.018)]
     def back_shapes(h, c): return [rb("base", [0, .295, -.015], [.33+2*h, .54+2*h, .06+2*h], .028+h, c), ball("lumbar", [0, .17, -.01], [.34+2*h, .26+2*h, .10+2*h], c, blend=.035),
@@ -236,7 +243,7 @@ def seat_pilot():
     straps = back("harness", [grp("skin", [grp("grown", back_shapes(.007, c)),
                                            grp("cut", [box("shoulder", [.085, .405, .1], [.048, .35, .2], c, mirror="x"),
                                                        box("down", [.052, .14, .1], [.046, .20, .2], c, mirror="x", rotate=[0, 0, -20])], mode="intersect")]),
-                              box("over", [.085, .578, -.02], [.048, .014, .09], c, mirror="x", rotate=[21, 0, 0])])
+                              box("over", [.085, .576, -.01], [.048, .014, .07], c, mirror="x", rotate=[21, 0, 0])])
     lap = [grp("lap", [grp("grown", seat_shapes(.007, c)),
                        grp("cut", [box("across", [0, .53, -.045], [.44, .2, .05], c), box("crotch", [0, .53, .03], [.046, .2, .15], c)], mode="intersect")])]
     buckle = [cyl("buckle", [0, .468, -.045], .042, .026, STEEL, round=.25), cyl("release", [0, .483, -.045], .022, .014, ACCENT, round=.4)]
