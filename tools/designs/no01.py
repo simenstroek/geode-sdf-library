@@ -247,8 +247,8 @@ def helmet_cheek():
     loop = lambda n, w, h, col=STEEL, **k: S("cylinder", n, [.049, Y0-.042, .12], [w, .2, h], col, axis="z", **k)
     spect = shell_cut("Spectacles", R+.013, R-.004, [loop("loop", .108, .090, mirror="x"), box("bridge", [0, Y0-.028, .12], [.06, .03, .2], STEEL)])
     spect["children"].append(loop("eye_hole", .068, .054, IRON_D, mirror="x", mode="sub"))
-    lips = shell_cut("Eye_lips", R+.019, R+.006, [loop("o", .086, .072, STEEL_L), loop("i", .068, .054, STEEL_L, mode="sub")], STEEL_L, mirror="x")
-    brows = shell_cut("Brows", R+.025, R+.006, [S("cylinder", "o", [.048, Y0-.056, .12], [.140, .2, .110], STEEL_L, axis="z"), S("cylinder", "i", [.048, Y0-.064, .12], [.130, .2, .096], STEEL_L, axis="z", mode="sub"),
+    lips = shell_cut("Eye_lips", R+.019, R+.006, [loop("o", .084, .070, STEEL), loop("i", .068, .054, STEEL, mode="sub")], STEEL, mirror="x")
+    brows = shell_cut("Brows", R+.027, R+.006, [S("cylinder", "o", [.048, Y0-.056, .12], [.144, .2, .126], STEEL_L, axis="z"), S("cylinder", "i", [.048, Y0-.066, .12], [.134, .2, .094], STEEL_L, axis="z", mode="sub"),
                                                box("upper", [.055, Y0+.016, .12], [.11, .085, .3], STEEL_L, mode="intersect")], STEEL_L, mirror="x")
     # nose guard: a flat tapering tongue ending in a point
     def nose(n, z, d, w, top, waist, tip, col):

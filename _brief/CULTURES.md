@@ -31,6 +31,7 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 
 - **Round things** (jars, bowls, bells): the lathe profile is a real smooth curve, 12 to 20 points computed from a formula or a spline, not 6 typed by hand: corners show as bands. Compare the outline with the reference's: where is it widest, how does the foot start?
 - **Rough stone** (standing stones, boulders, sinkers): a thick mass, depth at least 60% of the width, cut by 8 to 14 big tilted planes on ALL sides so that no face is flat or parallel to another, edges rounded a little (.02 to .05). Not a slab with nicks along its edge. Look at the back.
+- **Soft things** (hide, leather, cloth bags, pouches, cushions): pillowy, never a box. Start from a flattened ellipsoid or a strongly rounded cube with real blends, faces bulging, edges pinched thin at the seams, corners pulled in, flap lying over the bulge with its own curve, a sag or two. Straps and cords bend.
 - **Glaze and polish:** low roughness (.2 to .35) on glazed, lacquered and polished layers.
 
 ## Known traps
