@@ -37,35 +37,45 @@ def ripples(at, r0, r1):
 
 # ---------------------------------------------------------------- fountains
 def lion_head():
-    """About .66 across, facing +z, origin mid skull: brow, muzzle, open mouth, and three rows of pointed mane locks."""
-    k = [ball("core", [0, -.01, -.06], [.36, .38, .28], CD)]
-    def lock(n, a, r0, r1, z0, z1, w, c, twist):
-        q, q1, q2 = math.radians(a), math.radians(a+twist*.5), math.radians(a+twist*1.6); rm = (r0+r1)/2
-        return sp(n, [[r0*math.sin(q), r0*math.cos(q)-.01, z0, w*.8], [rm*math.sin(q1), rm*math.cos(q1)-.01, z0+.015, w], [r1*math.sin(q2), r1*math.cos(q2)-.01, z1, .016]], c, .016)
-    r = random.Random(3)
-    for row, (n, r0, r1, z0, z1, w, c) in enumerate(((14, .12, .26, .045, .0, .048, C), (15, .12, .305, -.05, -.08, .058, CD), (11, .09, .25, -.15, -.21, .058, C), (8, .015, .17, -.215, -.19, .055, CD))):
-        for i in range(n):
-            a = (i+.5*(row % 2))*360/n
-            k.append(lock(f"lock{row}_{i}", a, r0, r1*r.uniform(.9, 1.08), z0, z1, w, c, 16 if math.sin(math.radians(a)) > 0 else -16))
-    face = [ball("skull", [0, .015, .035], [.27, .27, .23], C),
+    """Facing +z, origin mid skull: fifteen long S locks swept back and down the neck into one mane, a broad face in front."""
+    def lock(n, pts, c=C, **k):
+        return sp(n, [[x, y, z, r] for (x, y, z), r in zip(pts, (.036, .058, .056, .042, .014))], c, .03, **k)
+    paths = [[(.035, .14, .09), (.062, .235, -.01), (.085, .17, -.16), (.045, .02, -.225), (.07, -.15, -.19)],
+             [(.095, .12, .085), (.19, .185, -.01), (.175, .08, -.14), (.115, -.07, -.2), (.13, -.24, -.16)],
+             [(.14, .065, .08), (.255, .075, -.01), (.215, -.04, -.12), (.15, -.18, -.165), (.16, -.33, -.11)],
+             [(.15, -.01, .075), (.265, -.055, .0), (.215, -.15, -.085), (.145, -.27, -.11), (.165, -.41, -.07)],
+             [(.14, -.085, .075), (.225, -.16, .03), (.175, -.25, -.025), (.115, -.35, -.02), (.14, -.46, .0)],
+             [(.11, -.14, .07), (.14, -.235, .06), (.095, -.31, .025), (.06, -.39, .045), (.095, -.475, .055)],
+             [(.035, -.21, .07), (.055, -.28, .065), (.02, -.34, .045), (.03, -.41, .05), (.02, -.49, .08)]]
+    mane = [lathe("neck", [0, -.37, -.06], [[.25, -.21], [.19, -.16], [.125, -.05], [.12, .08], [.15, .2]], CD),
+            ball("core", [0, -.02, -.07], [.37, .39, .28], CD, blend=.05)]
+    mane += [lock(f"lock{i}", pts, C, mirror="x") for i, pts in enumerate(paths)]
+    mane.append(lock("lock_back", [(0, .19, -.02), (.02, .17, -.18), (-.015, .01, -.235), (.015, -.17, -.21), (0, -.36, -.16)]))
+    def strand(n, pts, **k):                 # a parting sunk along the outer side of a lock
+        out = []
+        for (x, y, z), r in list(zip(pts, (.036, .058, .056, .042, .014)))[1:]:
+            d = (x, y+.02, z+.06); q = math.hypot(*d)
+            out.append([x+d[0]/q*r, y+d[1]/q*r, z+d[2]/q*r, .012])
+        return sp(n, out, "#7a7563", .01, mode="sub", **k)
+    mane += [strand(f"strand{i}", pts, mirror="x") for i, pts in enumerate(paths)]
+    face = [ball("skull", [0, .012, .035], [.26, .26, .22], C),
             ball("cheek", [.085, -.045, .085], [.11, .12, .12], C, blend=.03, mirror="x"),
-            sp("bridge", [[0, .06, .135, .038], [0, -.015, .195, .036]], C, .022),
-            sp("brow", [[0, .05, .15, .022], [.055, .082, .152, .033], [.118, .058, .105, .02]], C, .018, mirror="x"),
-            ball("nose", [0, -.028, .212], [.092, .052, .06], C, blend=.014),
-            ball("pad", [.043, -.078, .175], [.1, .08, .105], C, blend=.012, mirror="x"),
-            ball("socket", [.058, .022, .155], [.07, .042, .075], DARK, mode="sub", blend=.008, mirror="x"),
-            ball("eye", [.057, .02, .127], [.042, .034, .034], C, mirror="x"),
-            ball("pupil", [.057, .02, .145], [.014, .018, .012], DARK, mode="sub", mirror="x"),
-            ball("nostril", [.025, -.035, .245], [.022, .018, .035], DARK, mode="sub", mirror="x"),
-            box("philtrum", [0, -.085, .225], [.008, .065, .05], DARK, mode="sub"),
-            ball("mouth", [0, -.135, .17], [.125, .085, .17], DARK, mode="sub", blend=.006),
-            sp("jaw", [[.075, -.09, .06, .035], [.055, -.17, .14, .026], [0, -.178, .17, .03]], C, .015, mirror="x"),
-            ball("throat", [0, -.14, .075], [.11, .09, .09], DARK),
-            sp("tongue", [[0, -.155, .09, .03], [0, -.152, .17, .022]], CD, .008),
-            sp("fang_up", [[.043, -.095, .2, .016], [.045, -.135, .203, .002]], FRESH, mirror="x"),
-            sp("fang_low", [[.035, -.163, .178, .012], [.036, -.13, .185, .002]], FRESH, mirror="x"),
-            grp("Ears", [ball("ear", [.14, .15, .02], [.095, .1, .06], C, blend=.012), ball("hollow", [.143, .152, .055], [.05, .055, .045], DARK, mode="sub")], mirror="x")]
-    return grp("Lion", [grp("Mane", k), grp("Face", face, at=[0, 0, .015])])
+            box("bridge", [0, .012, .175], [.068, .11, .07], C, round=.6, blend=.022),
+            sp("brow", [[0, .05, .155, .028], [.055, .078, .158, .036], [.115, .052, .11, .022]], C, .018, mirror="x"),
+            box("nose", [0, -.035, .218], [.108, .052, .055], C, round=.85, blend=.018),
+            ball("pad", [.052, -.088, .18], [.122, .1, .112], C, blend=.008, mirror="x"),
+            ball("socket", [.057, .022, .158], [.064, .036, .07], DARK, mode="sub", blend=.008, mirror="x"),
+            ball("eye", [.056, .02, .13], [.04, .032, .032], C, mirror="x"),
+            ball("pupil", [.056, .02, .147], [.014, .018, .012], DARK, mode="sub", mirror="x"),
+            ball("nostril", [.032, -.04, .247], [.028, .018, .03], DARK, mode="sub", mirror="x"),
+            box("philtrum", [0, -.09, .235], [.008, .075, .05], DARK, mode="sub"),
+            ball("mouth", [0, -.152, .17], [.115, .075, .17], DARK, mode="sub", blend=.006),
+            sp("jaw", [[.078, -.1, .06, .035], [.055, -.185, .13, .027], [0, -.195, .162, .033]], C, .015, mirror="x"),
+            ball("throat", [0, -.15, .07], [.11, .09, .09], DARK),
+            sp("tongue", [[0, -.17, .09, .03], [0, -.168, .165, .022]], CD, .008),
+            sp("fang_up", [[.042, -.11, .2, .015], [.044, -.148, .2, .003]], FRESH, mirror="x"),
+            grp("Ears", [ball("ear", [.162, .122, .082], [.094, .11, .055], C, blend=.035), ball("hollow", [.153, .11, .116], [.064, .08, .046], CD, mode="sub", blend=.02)], mirror="x")]
+    return grp("Lion", [grp("Mane", mane), grp("Face", [scale(x, 1.12) for x in face], at=[0, .0, .01])])
 
 
 def fountain_lion():
@@ -83,18 +93,17 @@ def fountain_lion():
                         cyl("rim", [0, 1.375, 0], .68, .075, C, round=.3),
                         lathe("hollow", [0, 1.41, 0], [[0, -.18], [.35, -.15], [.52, -.06], [.57, .06]], CD, mode="sub"),
                         grp("rim_joints", [box("j", [0, 1.375, 0], [.016, .1, .16], JOINT, repeat=rad(10, .62))], mode="seam", blend=.012)])
-    post = grp("Post", [lathe("stem", [0, 1.46, 0], [[.19, -.24], [.12, -.16], [.1, .0], [.13, .14], [.1, .2]], C)])
     hy, hz = 1.87, 0
     lion = scale(lion_head(), 1.1); lion["at"] = [0, hy, hz]
     water = [cyl("pool", [0, .36, 0], 1.02, .24, WATER),           # top at .48
              cyl("upper", [0, 1.325, 0], .545, .09, WATER),        # top at 1.37
-             sp("spout", [[0, hy-.15, .17, .028], [0, hy-.19, .29, .025], [0, hy-.3, .37, .023], [0, 1.36, .42, .026]], FOAM)]
-    water += ripples((0, 1.372, .42), .06, .11)
+             sp("spout", [[0, hy-.18, .2, .028], [0, hy-.21, .31, .025], [0, hy-.32, .39, .023], [0, 1.36, .43, .026]], FOAM)]
+    water += ripples((0, 1.372, .43), .06, .11)
     for side, nm in ((1, "r"), (-1, "l")):
         water += [sp(f"fall_{nm}", [[side*.55, 1.385, 0, .024], [side*.67, 1.41, 0, .025], [side*.715, 1.32, 0, .025], [side*.745, 1.0, 0, .025], [side*.76, .47, 0, .028]], FOAM)]
         water += [grp(f"rip_{nm}", ripples((side*.76, .482, 0), .08, .155))]
     return "Lion fountain, round plan. Mass: ringed basin of coping blocks, fluted baluster, bowl, one lion mask with pointed mane locks. Repeats: joints and flutes round y. Water: spout from the mouth, two falls, ripples.", \
-        [L("Stone", basin + [ped, bowl, post, lion], .85), L("Water", water, .08)]
+        [L("Stone", basin + [ped, bowl, lion], .85), L("Water", water, .08)]
 
 
 def fountain_gargoyle():
