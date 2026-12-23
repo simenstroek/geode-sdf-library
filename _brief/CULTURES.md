@@ -39,6 +39,8 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 
 - **Decoration on a bulge** (beads on a pouch, paint on a mask): one layer per colour, all its patches as straight prisms in ONE group, clipped once by ONE cheap inflated copy of the body (a single ellipsoid or rounded cube, 0.5% larger). Not the whole body again for every patch: two bags got 300 shapes that way.
 
+- **Weight:** the game weighs every layer. Sheet metal, pots, bags, drums, boxes, mail, helmets and metal fittings are built thicker than real: give those layers `"hollow": true` (only what is truly solid goes without: a stone, a blade, a club, an anchor).
+
 ## Known traps
 - **Build time:** a piece builds in under 30 seconds. `repeat` on a GROUP copies it for every step (22 x 10 copies of a ring took 4.5 minutes): put big repeats on a single shape, use a few long grooves or seams instead of hundreds of small parts, and never repeat in two directions on groups.
 - `mode: "paint"` shows nothing in the render: do not use it. Make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
