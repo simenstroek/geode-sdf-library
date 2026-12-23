@@ -253,10 +253,9 @@ def screen_folding():
         else:
             half = [(0, 0, x2, 0), (x2, 0, x2, .11), (x1, .08, x1, .24), (0, .16, x1, .16), (x1, .24, iw/2, .24), (x2, .17, iw/2, .17), (0, .16, 0, .34), (0, .30, x2, .30),
                     (x2, .30, x2, .43), (x1, .38, x1, h), (x1, .38, x2, .38), (0, .46, x1, .46), (x2, .11, iw/2, .11)]
-        for i, (xa, va, xb, vb) in enumerate(half):
-            for s in (1, -1):
-                out.append(bar(f"f{i}{'u' if s > 0 else 'd'}", xa, my+s*va, xb, my+s*vb, "x" if (xa+xb) > 0 else None))
-        return out
+        for i, (xa, va, xb, vb) in enumerate(half):      # upper half only: turned 180 degrees it is the lower half
+            out.append(bar(f"f{i}", xa, va, xb, vb, "x" if (xa+xb) > 0 else None))
+        return [grp("fret", out, at=[0, my, 0], repeat=rad(2, 0, "z"))]
     layers, tl, parts, hinges = [], {}, {}, []
     for i in range(4):
         turn = a if i % 2 == 0 else -a

@@ -12,6 +12,7 @@ TYPES = {}
 def design(path):
     def f(fn): TYPES[path.split("/")[-1]] = (path, fn); return fn
     return f
+OAK, OAK_L, OAK_D = "#976a44", "#b58558", "#6a4730"
 def tags(is_, mount, layers, **k): return {"schema": 1, "is": is_, "mount": mount, "setting": k.pop("setting", ["home"]), "layers": layers, **k}
 def mat(m, **k): return {"material": m, **k}
 def M(n, shapes, rough=.45, metal=.8): return L(n, shapes, rough, metal)
@@ -39,7 +40,11 @@ def chest_domed():
     metal, lidm = [], []
     for i, x in enumerate(XS):
         w = .056 if i == 0 else .06
-        metal += [box(f"strap{i}", [x, (y0+Y)/2-.004, 0], [w, Y-y0-.006, D+.022], IRON, round=.04, mirror="x"),
+        strap = box(f"strap{i}", [x, (y0+Y)/2-.004, 0], [w, Y-y0-.006, D+.022], IRON, round=.04, mirror="x")
+        if i == 1:
+            strap = grp("end_strap", [box("s", [x, (y0+Y)/2-.004, 0], [w, Y-y0-.006, D+.022], IRON, round=.04),
+                                      box("open", [x, (y0+Y)/2, 0], [w+.1, Y, D-.09], IRON, mode="sub")], mirror="x")
+        metal += [strap,
                   grp(f"rivets{i}", [ball("r", [0, 0, D/2+.011], .024, IRON_L, mirror="z")], at=[x, .19, 0], repeat=lin(1, 3, 1, 0, .115, 0), mirror="x")]
         band = grp(f"arch{i}", [cyl("o", [0, yc, 0], R+.013, w, IRON, axis="x", round=.06), cyl("i", [0, yc, 0], R-.04, w+.1, IRON, axis="x", mode="sub"), above(IRON)], at=[x, 0, 0])
         lidm.append(grp(f"band{i}", [band], mirror="x"))
@@ -140,13 +145,13 @@ def barrel():
     def hoop(n, y, h):
         return grp(n, [lathe("band", [0, 0, 0], prof(y-h/2, y+h/2, .012, 4), IRON), cyl("bore", [0, y, 0], r(y)-.035, h+.1, IRON, mode="sub"),
                        grp("nails", [ball("r", [0, 0, 0], .028, IRON_L)], at=[0, y, 0], repeat=rad(8, r(y)+.012, "y"))])
-    wood = [lathe("staves", [0, 0, 0], prof(0, H, 0, 18), WOOD),
-            cyl("head_top", [0, H, 0], .232, .11, WOOD_L, mode="sub"),
-            cyl("head_bottom", [0, 0, 0], .232, .05, WOOD_D, mode="sub"),
+    wood = [lathe("staves", [0, 0, 0], prof(0, H, 0, 18), OAK),
+            cyl("head_top", [0, H, 0], .232, .11, OAK_L, mode="sub"),
+            cyl("head_bottom", [0, 0, 0], .232, .05, OAK_D, mode="sub"),
             grp("head_boards", [box("g", [0, 0, 0], [.009, .03, .5], GROOVE)], at=[0, H-.055, 0], repeat=lin(nx=4, sx=.115), mode="sub")]
     for i in range(20):
         wood.append(grp(f"joint{i}", [box("g", [0, H/2, .36], [.007, H+.1, .24], GROOVE)], rotate=[0, i*18+9, 0], mode="seam", blend=.009))
-    wood += [cyl("bung", [0, .45, r(.45)], .032, .03, WOOD_D, axis="z", round=.2)]
+    wood += [cyl("bung", [0, .45, r(.45)], .032, .03, OAK_D, axis="z", round=.2)]
     metal = [hoop("hoop_top", .835, .055), hoop("hoop_upper", .665, .05), hoop("hoop_lower", .235, .05), hoop("hoop_bottom", .062, .06)]
     t = tags("barrel", "ground", {"Wood": mat("oak", hollow=True), "Metal": mat("wrought_iron")}, aka=["cask", "keg", "tun"], setting=["harbour", "ship", "home"])
     return ("Mass: a bellied lathe. Cut: both heads sunk inside the chime, head boards, twenty stave joints as seams. Added: four nailed iron hoops that follow the belly, a bung.",
@@ -158,19 +163,19 @@ def barrel():
 def bucket():
     H, rb, rt = .285, .128, .165
     r = lambda y: rb+(rt-rb)*y/H
-    wood = [lathe("body", [0, 0, 0], [[rb, 0], [rt, H]], WOOD),
-            grp("ears", [box("ear", [rt-.014, H+.018, 0], [.032, .10, .072], WOOD_L, round=.45)], mirror="x"),
-            lathe("inside", [0, 0, 0], [[rb-.026, .045], [rt-.024, H+.001], [rt-.024, H+.2]], WOOD_D, mode="sub")]
+    wood = [lathe("body", [0, 0, 0], [[rb, 0], [rt, H]], OAK),
+            grp("ears", [box("ear", [rt-.014, H+.018, 0], [.032, .10, .072], OAK_L, round=.45)], mirror="x"),
+            lathe("inside", [0, 0, 0], [[rb-.026, .045], [rt-.024, H+.001], [rt-.024, H+.2]], OAK_D, mode="sub")]
     for i in range(16):
-        wood.append(grp(f"joint{i}", [box("g", [0, H/2, .17], [.004, H+.015, .12], GROOVE)], rotate=[0, i*22.5+11.25, 0], mode="seam", blend=.006))
+        wood.append(grp(f"joint{i}", [box("g", [0, H/2, .17], [.004, H+.015, .12], GROOVE)], rotate=[0, i*22.5+11.25, 0], mode="seam", blend=.005))
     wood += [grp("rim_nicks", [box("n", [0, H, 0], [.006, .016, .4], GROOVE)], rotate=[0, a, 0], mode="sub") for a in (11.25, 56.25, 123.75, 168.75)]
     def hoop(n, y, h):
         return grp(n, [lathe("band", [0, 0, 0], [[r(y-h/2)+.008, y-h/2], [r(y+h/2)+.008, y+h/2]], IRON), cyl("bore", [0, y, 0], r(y)-.02, h+.1, IRON, mode="sub"),
                        grp("nails", [ball("r", [0, 0, 0], .016, IRON_L)], at=[0, y, 0], repeat=rad(6, r(y)+.008, "y"))])
     cy, R = H+.035, rt+.012
     metal = [hoop("hoop_up", .212, .034), hoop("hoop_low", .048, .036),
-             grp("bail", [cyl("o", [0, cy, 0], R+.009, .018, IRON_D, axis="z", round=.3), cyl("i", [0, cy, 0], R-.009, .1, IRON_D, axis="z", mode="sub"),
-                          box("upper", [0, cy+.25, 0], [.6, .5, .1], IRON_D, mode="intersect")]),
+             grp("bail", [cyl("o", [0, cy, 0], R+.009, .018, IRON, axis="z", round=.3), cyl("i", [0, cy, 0], R-.009, .1, IRON_D, axis="z", mode="sub"),
+                          box("upper", [0, cy+.25, 0], [.6, .5, .1], IRON, mode="intersect")]),
              grp("pins", [tube("pin", [rt-.035, cy, 0], [R+.022, cy, 0], .011, IRON_D), torus("eye", [R+.022, cy-.004, 0], .014, .007, IRON_D, axis="z")], mirror="x")]
     t = tags("bucket", "ground", {"Wood": mat("oak", hollow=False), "Metal": mat("wrought_iron")}, aka=["pail", "water bucket"], setting=["farm", "home", "ship"],
              sockets={"water": {"for": "water", "at": [0, .24, 0], "size": .26}})
@@ -185,15 +190,15 @@ def tankard():
     H, rb, rt = .39, .15, .126
     r = lambda y: rb+(rt-rb)*y/H
     def ell(n, x, y, a, b, t, c, **k): return S("cylinder", n, [x, y, 0], [2*a, t, 2*b], c, axis="z", **k)
-    wood = [lathe("body", [0, 0, 0], [[rb, 0], [rt, H]], WOOD),
-            lathe("inside", [0, 0, 0], [[rt-.032, .06], [rt-.022, H+.001], [rt-.022, H+.2]], WOOD_D, mode="sub")]
+    wood = [lathe("body", [0, 0, 0], [[rb, 0], [rt, H]], OAK),
+            lathe("inside", [0, 0, 0], [[rt-.032, .06], [rt-.022, H+.001], [rt-.022, H+.2]], OAK_D, mode="sub")]
     for i in range(14):
         wood.append(grp(f"joint{i}", [box("g", [0, H/2, .16], [.005, H+.02, .11], GROOVE)], rotate=[0, i*360/14+12, 0], mode="seam", blend=.008))
-    wood.append(grp("handle", [ell("outer", .128, .212, .11, .135, .056, WOOD_L, round=.2),
-                               box("thumb", [.168, .334, 0], [.075, .05, .056], WOOD_L, round=.6, rotate=[0, 0, 24], blend=.022),
-                               box("foot", [.15, .10, 0], [.07, .045, .056], WOOD_L, round=.5, blend=.02),
-                               ell("eye", .132, .212, .066, .092, .2, WOOD_D, mode="sub", blend=.008),
-                               lathe("keep_out", [0, 0, 0], [[rb-.006, 0], [rt-.006, H]], WOOD_L, mode="sub")]))
+    wood.append(grp("handle", [ell("outer", .128, .212, .11, .135, .056, OAK_L, round=.2),
+                               box("thumb", [.168, .334, 0], [.075, .05, .056], OAK_L, round=.6, rotate=[0, 0, 24], blend=.022),
+                               box("foot", [.15, .10, 0], [.07, .045, .056], OAK_L, round=.5, blend=.02),
+                               ell("eye", .132, .212, .066, .092, .2, OAK_D, mode="sub", blend=.008),
+                               lathe("keep_out", [0, 0, 0], [[rb-.006, 0], [rt-.006, H]], OAK_L, mode="sub")]))
     def hoop(n, y, h):
         return grp(n, [lathe("band", [0, 0, 0], [[r(y-h/2)+.009, y-h/2], [r(y+h/2)+.009, y+h/2]], IRON), cyl("bore", [0, y, 0], r(y)-.018, h+.1, IRON, mode="sub"),
                        grp("nails", [ball("r", [0, 0, 0], .019, IRON_L)], at=[0, y, 0], rotate=[0, 18, 0], repeat=rad(7, r(y)+.009, "y"))])
@@ -210,9 +215,8 @@ def horn_blowing():
     path = [(-.150, .355, .066), (-.135, .285, .058), (-.098, .200, .049), (-.040, .128, .039), (.030, .078, .030), (.105, .046, .024), (.165, .035, .020), (.235, .035, .016)]
     P = [(x, y, 0, r) for x, y, r in path]
     body = spline("bone", P[:6], "#ddd2b4")
-    tip = spline("tip", P[4:], "#5b4a39")
-    mid = spline("mid", [(x, y, 0, r*1.004) for x, y, r in path[3:6]], "#b3a184")
-    horn = [body, mid, tip]
+    tip = spline("tip", [(x, y, 0, r*1.01) for x, y, r in path[5:]], "#5b4a39")
+    horn = [body, tip]
     # the brass mouth follows the horn's line at its wide end
     ax, ay = -.150, .355; ux, uy = -.19, .982
     ang = math.degrees(math.atan2(-ux, uy))
@@ -268,28 +272,28 @@ def pot_clay():
 # ---------------------------------------------------------------- cauldron on a tripod
 @design("kitchen/cauldron_tripod")
 def cauldron_tripod():
-    A, B, C = "#5d6065", "#4b4e53", "#7b7f85"
+    A, B, C = "#72767c", "#5f6369", "#90959b"
     top = 1.44; stand = []
-    for i, az in enumerate((60, 180, 300)):
+    for i, az in enumerate((80, 200, 320)):
         u = (math.sin(math.radians(az)), math.cos(math.radians(az)))
         P = lambda rr, y: (u[0]*rr, y, u[1]*rr)
-        stand += [tube(f"leg{i}", P(.045, top+.02), P(.56, .045), .022, A),
-                  tube(f"toe{i}", P(.553, .055), P(.605, .020), .022, A, round=1),
-                  tube(f"toe_tip{i}", P(.60, .022), P(.66, .022), .022, A, round=1),
-                  tube(f"collar{i}", P(.066, top-.02), P(.09, top-.068), .034, C, round=.3)]
+        stand += [tube(f"leg{i}", P(.045, top+.02), P(.62, .045), .028, A),
+                  tube(f"toe{i}", P(.613, .055), P(.665, .020), .028, A, round=1),
+                  tube(f"toe_tip{i}", P(.66, .022), P(.72, .022), .028, A, round=1),
+                  tube(f"collar{i}", P(.066, top-.02), P(.09, top-.068), .04, C, round=.3)]
     stand += [cyl("hub", [0, top+.01, 0], .07, .075, B, round=.2), cyl("hub_band", [0, top+.01, 0], .08, .025, C, round=.3),
               torus("top_ring", [0, top+.115, 0], .058, .018, C, axis="z"), tube("ring_neck", (0, top+.03, 0), (0, top+.07, 0), .022, B),
               torus("hang_eye", [0, top-.05, 0], .03, .012, B, axis="x")]
-    n = 11; y_hi, y_lo = top-.085, .915
+    K = 1.15; hang = .222+K*(.876-.222); n = 9; y_hi, y_lo = top-.085, hang+.043
     for i in range(n):
         stand.append(torus(f"link{i}", [0, y_hi-(y_hi-y_lo)*i/(n-1), 0], .03, .0115, C if i % 2 else A, axis="x" if i % 2 else "z"))
-    stand.append(torus("hook", [0, .872, 0], .033, .014, B, axis="x"))
+    stand.append(torus("hook", [0, hang-.004, 0], .033, .014, B, axis="x"))
     keys = [(0, .30), (.11, .315), (.19, .365), (.228, .44), (.217, .52), (.19, .565), (.196, .595), (.212, .615)]
     pts = catmull(keys, 2)
-    pot = [lathe("bowl", [0, 0, 0], [[round(x, 4), round(y, 4)] for x, y in pts], "#44464a"),
+    pot = [lathe("bowl", [0, 0, 0], [[round(x, 4), round(y, 4)] for x, y in pts], "#62656a"),
            torus("lip", [0, .615, 0], .215, .019, A, blend=.006),
            torus("waist", [0, .55, 0], .206, .009, A),
-           lathe("inside", [0, 0, 0], [[0, .345], [.12, .36], [.19, .42], [.203, .47], [.19, .54], [.17, .57], [.19, .62], [.2, .7]], "#2c2d30", mode="sub")]
+           lathe("inside", [0, 0, 0], [[0, .345], [.12, .36], [.19, .42], [.203, .47], [.19, .54], [.17, .57], [.19, .62], [.2, .7]], "#3a3b3f", mode="sub")]
     for i, az in enumerate((0, 120, 240)):
         u = (math.sin(math.radians(az)), math.cos(math.radians(az)))
         pot += [tube(f"foot{i}", (u[0]*.12, .35, u[1]*.12), (u[0]*.155, .225, u[1]*.155), .028, B, blend=.015), ball(f"pad{i}", [u[0]*.158, .222, u[1]*.158], .062, B, blend=.01)]
@@ -298,8 +302,21 @@ def cauldron_tripod():
             grp("bail", [S("cylinder", "o", [0, cy, 0], [2*(R+.014), .03, 2*(.262+.014)], C, axis="z", round=.3), S("cylinder", "i", [0, cy, 0], [2*(R-.012), .1, 2*(.262-.012)], C, axis="z", mode="sub"),
                          box("upper", [0, cy+.305, 0], [.8, .6, .1], C, mode="intersect")])]
     t = tags("cauldron", "ground", {"Metal": mat("wrought_iron"), "Metal_pot": mat("cast_iron")}, aka=["cooking pot", "tripod cauldron", "stew pot", "kettle"], setting=["camp", "kitchen", "home"],
-             sockets={"stew": {"for": "stew", "at": [0, .53, 0], "size": .39}, "flame": {"for": "fire", "at": [0, 0, 0], "size": .3}},
+             sockets={"stew": {"for": "stew", "at": [0, .58, 0], "size": .45}, "flame": {"for": "fire", "at": [0, 0, 0], "size": .3}},
              parts={"pot": {"layers": ["Metal_pot"], "joint": "loose"}})
+    def grow(x, o):
+        y = dict(x)
+        if "at" in y: y["at"] = [y["at"][0]*K, o+K*(y["at"][1]-o), y["at"][2]*K]
+        for k in ("from", "to"):
+            if k in y: y[k] = [y[k][0]*K, o+K*(y[k][1]-o), y[k][2]*K]
+        for k in ("radius", "major", "minor"):
+            if k in y: y[k] = y[k]*K
+        if "size" in y: y["size"] = [v*K for v in y["size"]]
+        if "profile" in y: y["profile"] = [[a*K, b*K] for a, b in y["profile"]]
+        if "children" in y: y["children"] = [grow(c, 0) for c in y["children"]]
+        if y.get("blend"): y["blend"] = y["blend"]*K
+        return y
+    pot = [grow(x, .222) for x in pot]
     return ("Mass: three forged legs meeting in a banded hub with a ring, a chain, and a hollow round cauldron on three stubby feet hung by an arched bail. Repeats: legs round the axis, chain links turned in turn.",
             t, [M("Metal", stand, .5), M("Metal_pot", pot, .45, .7)])
 

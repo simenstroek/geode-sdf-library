@@ -46,9 +46,9 @@ def V(n, prof, c, **k):
 # ---------------------------------------------------------------- spear heads
 def spearhead_iron():
     pts_low = [(.011, .138), (.056, .194), (.031, .272)]
-    pts_up = [(.031, .272), (.028, .355), (0, .488)]
+    pts_up = [(.031, .272), (.028, .340), (0, .452)]
     bl = blade("Blade", [pts_low, pts_up], .020, 19, IRON_L, STEEL)
-    mid = [V("midrib", [[.0145, .12], [.0138, .19], [.0105, .30], [.0062, .40], [0, .480]], IRON_L)]
+    mid = [V("midrib", [[.0145, .12], [.0138, .19], [.0105, .29], [.0062, .38], [0, .445]], IRON_L)]
     sock = [V("socket", [[.031, .004], [.0285, .03], [.0235, .075], [.0178, .125], [.0148, .165]], IRON),
             cyl("mouth_ring", [0, .011, 0], .0345, .022, IRON_L, round=.25),
             cyl("collar", [0, .106, 0], .0272, .016, IRON_L, round=.5),
@@ -142,19 +142,19 @@ def dagger_scabbard():
              cyl("grip_collar_high", [0, .130, 0], .027, .012, BRZ, round=.3),
              box("guard", [0, .147, 0], [.140, .028, .048], BRZ_L, round=.25),
              # mouth mount of the scabbard
-             lens("mouth", .162, .232, .047, .044, .046, BRZ),
-             lens("mouth_band_a", .162, .176, .051, .050, .052, BRZ_L),
-             lens("mouth_band_b", .220, .232, .048, .047, .050, BRZ_L),
+             lens("mouth", .162, .232, .055, .052, .048, BRZ),
+             lens("mouth_band_a", .162, .176, .059, .058, .054, BRZ_L),
+             lens("mouth_band_b", .220, .232, .056, .055, .052, BRZ_L),
              cyl("mouth_boss", [0, .198, .019], .019, .012, BRZ_L, axis="z", round=.3, mirror="z"),
              cyl("boss_eye", [0, .198, .026], .008, .008, BRZ_D, axis="z", round=.5, mirror="z"),
-             grp("hanging_ring", [cyl("o", [.056, .205, 0], .021, .012, BRZ_L, axis="z", round=.3), cyl("i", [.059, .205, 0], .0105, .1, BRZ_D, axis="z", mode="sub")]),
+             grp("hanging_ring", [cyl("o", [.064, .205, 0], .021, .012, BRZ_L, axis="z", round=.3), cyl("i", [.067, .205, 0], .0105, .1, BRZ_D, axis="z", mode="sub")]),
              # chape
-             lens("chape", .395, .482, .033, .011, .044, BRZ),
-             lens("chape_lip", .390, .404, .0355, .033, .048, BRZ_L),
+             lens("chape", .395, .482, .039, .012, .046, BRZ),
+             lens("chape_lip", .390, .404, .0415, .039, .050, BRZ_L),
              box("chape_point_rib", [0, .442, .017], [.008, .07, .010], BRZ_L, round=.2, mirror="z"),
              ball("chape_knob", [0, .490, 0], [.030, .026, .030], BRZ_L)]
     collar = [lens("steel_neck", .158, .166, .030, .030, .022, IRON)]
-    leather = [lens("sheath", .164, .405, .042, .029, .036, LEA),
+    leather = [lens("sheath", .164, .405, .051, .034, .038, LEA),
                box("seam_rib", [0, .312, .018], [.007, .158, .006], LEA_D, round=.3, mirror="z")]
     about = ("Mass: flat tapering scabbard of pointed-oval section with the dagger in it. Cut: section from two arcs, grip grooves, ring eye. Added: dished pommel, turned wooden grip with collars, "
              "bar guard, riveted bronze mouth mount with hanging ring, chape with end knob. Symmetry: mirrored in x except the ring. Stands on the pommel, chape up.")
@@ -218,14 +218,15 @@ def axe_battle():
             if "children" in o: o["children"] = [sc(c) for c in o["children"]]
             return o
         return [grp("Head", [sc(o) for o in kids], at=[0, .737*(1-f), 0])]
-    return about, t, [L("Iron", big([web, *socket]), .45, 1), L("Steel", big([edge]), .3, 1), L("Wood", haft, .75)]
+    layers = [L("Iron", big([web, *socket]), .45, 1), L("Steel", big([edge]), .3, 1), L("Wood", haft, .75)]
+    return about, t, [{**x, "shapes": [grp("Lift", x["shapes"], at=[0, .009, 0])]} for x in layers]
 
 def axe_wood():
     yc = .635
-    T, H, M = (.245, .712), (.232, .512), (.272, .618)
+    T, H, M = (.232, .690), (.205, .488), (.258, .590)
     edge_c = circ(T, M, H)
-    nt, nb = (.030, .678), (.030, .592)
-    top = circ(nt, (.130, .668), T); bot = circ(nb, (.135, .590), H)
+    nt, nb = (.030, .684), (.030, .592)
+    top = circ(nt, (.130, .677), T); bot = circ(nb, (.135, .570), H)
     def wedge(n, col, band):
         kids = [box("slab", [.15, (T[1]+H[1])/2, 0], [.29, T[1]-H[1], .076], col),
                 disc("edge_curve", edge_c, .2, col, grow=-.035 if band == "web" else 0, mode="intersect")]
@@ -239,8 +240,7 @@ def axe_wood():
     web, edge = wedge("Web", IRON, "web"), wedge("Edge", STEEL, "edge")
     socket = [box("eye_block", [0, yc, 0], [.086, .104, .074], IRON, round=.18),
               box("poll", [-.050, yc, 0], [.030, .078, .062], IRON, round=.12),
-              box("lug", [0, yc-.052, 0], [.050, .040, .070], IRON, round=.3),
-              box("lug_top", [0, yc+.052, 0], [.050, .022, .070], IRON, round=.3)]
+              box("lug", [0, yc-.052, 0], [.050, .040, .070], IRON, round=.3)]
     haft = [spline("haft", [[0, .715, 0, .026], [0, .63, 0, .028], [.004, .48, 0, .023], [-.006, .32, 0, .022], [-.016, .18, 0, .023], [-.012, .075, 0, .028], [-.006, .040, 0, .033]], WOOD),
             cyl("butt", [-.006, .024, 0], .036, .048, WOOD_D, round=.45),
             cyl("top_end", [0, .708, 0], .027, .040, WOOD, round=.15)]
