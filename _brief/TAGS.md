@@ -1,0 +1,88 @@
+# Tags and layers: what every asset must say about itself
+
+The library feeds a game where a player types a word, gets the closest asset, and can burn, melt, carve or blow it up. So an asset needs to say what it is and what each layer is made of. This file wins over a `type.json` brief or another guide that names layers differently.
+
+**The rule: store only what you know and the shape cannot tell.** Size, weight, centre of mass and mirror symmetry are computed from the shape. Flammable, conducts, melts, density come from the material's entry in `vocab.json`. A chair being a seat, or a buttress being architecture, follows from the noun. Never tag any of these.
+
+## 1. Layers (geometry: expensive to change later, so get it right first)
+1. **One material per layer.** Paper, rope, gilt and water are four layers, not one "Accent". Liquid is never in the same layer as its glass. Fire, embers and lamps have their own layers.
+   Exception: bits too small to act on their own (a wick, stitches, a painted mark) may stay with what they sit on.
+2. **A part that opens, turns or slides has its own layers**: door and hatch leaves, lids, drawers, wheels, buckets on a rope. Not handles, buttons or clock hands. So a chest is `Wood`, `Metal`, `Wood_lid`, `Metal_lid`. Its hinge straps move with it, so they are in `Metal_lid`.
+3. **Names:** `<Material>` or `<Material>_<part>`, each used once per asset. No `Accent`, `Trim` or `Ground` in new work: name the material. The kitbash names `Hull` and `Frame` stay, for one metal each.
+4. Blends and cuts act within one layer only. Whatever is one piece of material stays one layer, and a cut through two layers is repeated in both. A moving part still has to touch or overlap its neighbour by a few mm, or the build calls it floating.
+5. **Modelled solid but really hollow** (barrel, chest, house, bottle, engine casing, steel door, lamp post, metal trim that is really a slab through the body): do not carve the inside for this, put `"hollow": true` on the layer.
+
+## 2. The `tags` block
+In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
+
+    {"about": "...",
+     "tags": {
+      "schema": 1,
+      "is": "chest",
+      "aka": ["treasure chest", "loot"],
+      "setting": ["dungeon"],
+      "mount": "ground",
+      "layers": {
+       "Wood":      {"material": "oak", "hollow": true},
+       "Metal":     {"material": "iron", "condition": ["rusted"]},
+       "Wood_lid":  {"material": "oak"},
+       "Metal_lid": {"material": "iron"}
+      },
+      "parts": {
+       "lid": {"layers": ["Wood_lid", "Metal_lid"], "joint": "hinge", "pivot": [0, 0.5, -0.35], "axis": [1, 0, 0]}
+      }
+     },
+     "layers": [ ... ]}
+
+| Key | | What goes in it |
+|---|---|---|
+| `schema` | must | `1` |
+| `is` | must | One plain noun, `lower_snake_case`, any word: what a player would call the thing. `door`, not `door_single_arch` |
+| `mount` | must | From `vocab.json`: `ground`, `surface`, `wall`, `ceiling`, `opening`, `roof`, `water`, `flange`, `held` |
+| `layers` | must | Every layer of the spec, by its exact name (see below) |
+| `depicts` | if so | What a statue, skull, mask or model shows. A fox statue `is` a `statue` and `depicts` a `fox` |
+| `aka` | should | 2 to 6 other things a player might type to get this, in plain English |
+| `style`, `setting` | if clear | From `vocab.json`. Not the culture or category again: those are in `type.json` |
+| `contents` | if hidden | Material inside a closed thing that cannot be seen: `gunpowder` in a powder keg, `helium` in a balloon, `oil` in a lamp. Contents you can see are a layer. Unknown or empty: leave it out |
+| `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5` |
+| `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres |
+
+Per layer:
+- `material` (must): one id from `vocab.json`, **the most specific one you are sure of**. `oak` if the design says oak, else `lumber`, else `wood`. A made-up detail is worse than a general word.
+- `finish`: what was done to the surface (`painted`, `gilded`, `lacquered`). A red torii is `lumber` + `painted`.
+- `condition`: its state (`chipped`, `rusted`, `mossy`).
+- `hollow`: `true`, or leave it out.
+
+The layer name is for people, `material` is what counts: a `Tile` layer of wooden shingles has material `lumber`.
+
+Leave out every key that does not apply. No empty lists.
+
+## 3. Checking
+`python tools/lib.py build` says what is missing or wrong in a candidate's tags, and `promote` refuses it until that is fixed. `promote` then copies the block into `meta.json` and leaves it out of `spec.json`, because Geode refuses unknown keys. For the same reason, build a tagged candidate through `lib.py`, not with `geode --build` directly. That includes `run()` in `tools/med_lib.py` and the old `tools/hand_*.py` scripts: they call Geode themselves and only take specs without tags.
+
+- A new candidate without a `tags` block takes over the ones in the asset's `meta.json`, if its layers have the same names and those tags have no `parts`, `mixed` or `fused`. Otherwise write a fresh block.
+- To change the tags of a finished asset without touching its shape, edit `tags` in its `meta.json`, then run `python tools/tags.py <its folder>`. If its candidate file has a `tags` block, change that too, or the next `promote` puts the old one back.
+- `python tools/tags.py` checks the whole library; `python tools/tags.py page` writes `_scratch/tags.html`, every tagged asset with its picture.
+
+## 4. Missing words
+Builders do not edit `vocab.json`. Use the nearest more general word and report: `missing word: <word> (material, under <parent>)`. The manager adds it, then runs `python tools/tags.py test`.
+- A new material needs a `parent`; it inherits all of that parent's behaviour tags, its `density` (kg per cubic metre) and its `wall` (metres: how thick the shell of a `hollow` layer is). Give it `tags` only for what its parents lack, and its own `density` or `wall` where it clearly differs.
+- **Never rename, move out from under its root, or delete an id.** Another word for the same thing goes in that entry's `aka`.
+
+## 5. The index
+`python tools/index.py` writes `index.json`: one entry per tagged asset with its words, materials (with all their parents), behaviours, real size, weight, density, centre of mass, mirror planes, how well it rolls as a wheel (never tag that something can be one) and whether it floats. The game searches that file and never has to open an `.sdf` for it. Geode measures each new shape once (`measures.json`, by the hash of the `.sdf`), so after a change to a tag or a density the index takes seconds. `symmetry` (`None`, `X`, `XZ`, ...) is about the planes through the origin and goes straight into the mirror setting of Geode's Remesh and Quad Mesh nodes, which then mesh a half or a quarter. It is lost to one odd rivet, so build one side and `mirror` it wherever the real thing is symmetric.
+
+Both files are generated and not in git: never edit them, run the tool again.
+
+A weight that comes out absurd nearly always means a missing `hollow`, a wrong material or a missing `scale`. `python tools/tags.py page` shows it beside the picture once the index exists.
+
+**Value** (in dollars and in sentiment) is not a builder's tag. It is a comparison between assets, so one agent will rate them all against fixed anchors later, in a file of its own that the index reads. Leave it out; the check refuses it.
+
+## 6. Old assets
+Assets made before 23 Dec 2026 may break section 1. In `meta.json` only, two keys own up to that:
+- `"mixed": ["paper", "water"]` on a layer: other materials in it besides `material`.
+- `"fused": ["lid"]` on the asset: moving parts that share a layer with the rest.
+
+Both are refused in new work. When you redo such an asset, split it and write a fresh `tags` block.
+
+Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf), `fantasy/props/camp/campfire_cauldron` (nine materials), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).

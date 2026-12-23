@@ -7,7 +7,7 @@ Repo E:\SdfLibrary (work from there; `export GEODE_EXE=E:/_Noiser/target/release
 ## Each part
 1. Read `<dir>/type.json`, and look at its reference pictures: `_scratch/kitbash_refs/cells/<cell>.jpg` for every entry in `cells`. Take the function, the proportions and the main shapes from them; design the part yourself, do not trace it. The brief wins over the picture. Where the picture is cut off, end the part in a clean mounting face.
 2. Write the plan into `about`: what it does, how it is built, where it mounts.
-3. Write one function per part in YOUR script `tools/designs/sk_<batch>.py`. It writes `{"about", "layers"}` as `candidates/cNN.json`, next free number.
+3. Write one function per part in YOUR script `tools/designs/sk_<batch>.py`. It writes `{"about", "tags", "layers"}` as `candidates/cNN.json`, next free number.
 4. `python tools/lib.py build <dir> cNN` (always name the candidate). Gates: no floating parts, size in range.
 5. LOOK at `img/cNN_color.png`. Fix, rebuild; at most 3 looks per part in a round. Close-up: `$GEODE_EXE --preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 6. Do NOT promote or commit. The manager judges and sends notes for round 2.
@@ -17,7 +17,7 @@ Repo E:\SdfLibrary (work from there; `export GEODE_EXE=E:/_Noiser/target/release
 - **Origin = where it mounts.** Things on a wall or hull: back flat on z = 0, facing +z, centred on x = 0, y = 0. Things standing: base on y = 0, centred. Engines, tools and arms on a flange: flange on z = 0, the part reaching out along +z. Cockpits and noses: nose to +z, flat rear mating face on z = 0, that face an octagon 1.6 wide x 1.4 high with 0.35 clipped corners (scale it with the part when the type is smaller, and say so). Wings and tails: span along x, nose to +z, a flat underside or root face to sit on a hull.
 - **Same standards everywhere** (in scifi_kit): bolts, pipe radii, pin and hub sizes, flanges, palette. Free pipe ends get a collar or flange, never a bare cut.
 - **Palette:** HULL greys, FRAME for structure, DARK in seams and recesses, ACCENT only on a real handle, lever or knob (see FORM RULES 6). White and blue shells only for parts from sheet 10.
-- **Layers by material:** Hull, Frame, Metal, Rubber, Glass, Light, Accent (only those you use).
+- **Layers by material** (`_brief/TAGS.md`, which wins): Hull, Frame, Metal, Rubber, Glass, Light, Plastic, Cloth (only those you use), one material each. No Accent layer: the ACCENT colour goes on a shape in the layer of its real material. Leaves, lids and wheels get their own: `Hull_leaf`, `Metal_leaf`. Every candidate has a `tags` block.
 
 ## Look
 - Big shapes first: one clear silhouette with chamfers and clipped corners (cuts by large planes, `clip_plate`, polygons), then panel lines and recesses, then bolts, latches, pipes. About 60/30/10. Calm areas are good; an even spread of tiny bits is not.

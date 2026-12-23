@@ -2,7 +2,8 @@
 
 A spec is JSON that Geode turns into a signed-distance-field shape. `geode` below means the built executable.
 
-    geode --build SPEC.json OUT.sdf
+    python tools/lib.py build DIR cNN   # the normal way: builds, checks and renders candidates/cNN.json
+    geode --build SPEC.json OUT.sdf     # only for a spec without a `tags` block, Geode refuses that key
     geode --validate OUT.sdf
     geode --schema            # every brush, setting and preset
 
@@ -18,7 +19,7 @@ Fix every build error and validate warning ("separate pieces", "never reaches th
 - Do not draw details thinner than about 2% of the longest side.
 
 ## Spec format
-    {"layers": [ {"name": "Stone", "roughness": 0.8, "metallic": 0, "shapes": [ <shape>, ... ]} ]}
+    {"tags": {...see _brief/TAGS.md...}, "layers": [ {"name": "Stone", "roughness": 0.8, "metallic": 0, "shapes": [ <shape>, ... ]} ]}
 
 Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "size", "color": "#rrggbb", "round": 0..1, "blend": metres, "mode": "add|sub|intersect|seam|emboss|deboss|paint", "rotate", "axis", "mirror": "x|z|xz", "repeat", "children"}`
 
@@ -29,8 +30,9 @@ Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "siz
 - `lathe` (vases, column shafts, bowls): `{"brush":"lathe","at":[0,mid,0],"profile":[[radius,height],...]}`, 2 to 22 points, heights strictly increasing and relative to `at`. Radius 0 at an end closes it. Make sharp rings and mouldings as separate thin cylinders.
 - `round` is a fraction. A short wide disc with round near 1 becomes a ball: keep discs at 0.05 to 0.2.
 
-## Layers: one per material
-Textures are added per layer later. Names: Stone, Marble, Brick, Concrete, Plaster, Terracotta, Wood, Metal, Tile, Glass, Ground, Accent. Faces of two layers must never coincide (the render speckles): let trim stand 1 cm proud.
+## Layers: one per material, moving parts apart
+Read `_brief/TAGS.md`: it has the layer rules and the `tags` block that every new spec needs.
+Textures are added per layer later. Names: Stone, Marble, Brick, Concrete, Plaster, Terracotta, Wood, Metal, Tile, Glass, Water, Cloth, Rope, Paper and so on: the material, never "Accent". A moving part: `Wood_lid`. Faces of two layers must never coincide (the render speckles): let trim stand 1 cm proud.
 
 ## Rules from the human judge (rejections come from breaking these)
 - **Sharp.** `blend` 0 between distinct parts, and small `round`. Soft blends read as melted sausages.

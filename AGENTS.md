@@ -1,28 +1,32 @@
 # Instructions for agents adding assets
 
-Goal: a large library of static, solid SDF kit pieces and props, one culture per asset, with a thumbnail for browsing, small enough for GitHub.
+Goal: a large library of static, solid SDF assets covering anything a player might type into a game, with a thumbnail for browsing, small enough for GitHub.
 
 ## Before you start
 1. Build Geode (https://github.com/simenstroek/Geode, `cargo build --release`) and set `GEODE_EXE`, or clone it next to this repo.
 2. `pip install pillow`. The judge also needs the `claude` command line, signed in.
-3. Read `_brief/GUIDE.md`, `_brief/CONSTRUCTION.md` (how to build with cuts, seams, repeats and mirrors instead of loose boxes) and `_brief/JUDGING.md`. They are the bar. `tools/sdfkit.py` has the shape helpers.
+3. Read `_brief/GUIDE.md`, `_brief/CONSTRUCTION.md` (how to build with cuts, seams, repeats and mirrors instead of loose boxes) and `_brief/JUDGING.md`. They are the bar. Then `_brief/TAGS.md`: how to split layers, and the `tags` block every new asset must have. `tools/sdfkit.py` has the shape helpers.
    Use Geode 0.44 or later (`seam`, group mirror and repeat).
 4. Claim work: one agent owns a type folder at a time, on its own branch, and opens a pull request. Do not edit other type folders.
 
 ## Scope
 - Cultures: Roman, Medieval European, Japanese first; then Sci-fi as six packs of their own (cyberpunk, space opera, classic futurism, art deco, post-apocalypse, space ships as hull and interior pieces) and scifi kitbash (hull panels, machine parts and greebles); then open-world fantasy, Middle Eastern, Indian, Chinese, Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Greek, Mesopotamian, Southeast Asian (Khmer, Thai, Balinese), Steppe.
-- 40 to 60 asset types per culture or Sci-fi pack. Architecture pieces (not whole buildings), static props, vehicle parts (not vehicles). Nature may be its own category or biomes.
-- No culture-neutral assets, no reskins. Nothing modern-day, animated, thin or delicate (plants, flags, banners). No weapons or armour unless decorative.
+- Anything goes: modern-day and everyday objects, food, animals and people, plants, whole vehicles and whole buildings, weapons and armour, as well as kit pieces and parts.
+- An asset that belongs to no culture goes in a themed pack of its own (such as `everyday`, `food`, `animals`, `vehicles`, `nature`). The pack name is what goes in `culture` in `types.json`.
+- Creatures are static figures in a natural pose: no rig, no animation.
+- Thin things (leaves, flags, cables) are fine as subjects, but build them chunky: nothing thinner than about 2% of the longest side.
+- No reskins: an asset is not a recoloured copy of another.
 - Native peoples (Native American, Maori, First Nations): generic forms only, no specific symbols or designs. Ancient cultures and major religions: symbols are fine.
-- No textures: material is separated by layer.
+- No textures: one material per layer, and moving parts in layers of their own (`_brief/TAGS.md`).
 
 ## The loop for one type
 1. New pack: write `<culture>/types.json` (see `roman/types.json`), then `python tools/lib.py init <culture>/types.json`.
-2. Write about 10 candidates, `candidates/c01.json` upward, using the next free numbers. Cheap models can do this from the brief.
-3. `python tools/lib.py build <type dir>` (gates: builds, validates, one piece, size) then `python tools/lib.py contact <type dir>`.
+2. Write about 10 candidates, `candidates/c01.json` upward, using the next free numbers. Cheap models can do this from the brief. Each has a `tags` block (`_brief/TAGS.md`).
+3. `python tools/lib.py build <type dir>` (gates: builds, validates, one piece, size, tags) then `python tools/lib.py contact <type dir>`.
 4. **Look at the sheet.** If every candidate is weak, which is common for anything with structure, design one yourself in code (see `tools/hand_*.py`) and add it as a candidate.
 5. `python tools/lib.py promote <type dir> cNN`. Look at `thumb.png`.
-6. Judge: `python tools/elo.py run --type <id> --pairs 20`.
+6. Add any missing words the builders reported to `vocab.json`, then `python tools/tags.py test`. Run `python tools/index.py` (needs a Geode with `--measure`) and look for absurd weights.
+7. Judge: `python tools/elo.py run --type <id> --pairs 20`.
 
 ## Judging and ratings
 - `tools/elo.py` rates candidates against each other **within one type** (Haiku, blind, sides randomised). Ratings are in `elo.json`. It does not rank one type against another.

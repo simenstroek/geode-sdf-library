@@ -15,7 +15,7 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 8. Trees, roots: tapered splines blended at the forks, thick at the base, ends bare and broken; never a bundle of equal tubes. Rocks: big blocks cut by tilted planes.
 9. Cloth: a sheet with real folds and thickness (a sagging arc from cut cylinders, or overlapping tapered folds), hem and ties. Leather pleats: repeated wedges.
 10. Everything stands on y = 0 (wall pieces: back flat on z = 0, hung at a sensible height above it is fine if y = 0 is the lowest point). All pieces of one asset touch: loose coins, dice, chips or oars rest into something. Chunky, never thinner than 2% of the longest side.
-11. Glass and liquid cannot be seen through here: show the liquid as the lower, stronger coloured part and the glass as a paler part above it, layer "Glass". Fire is a layer "Flame" of its own (kit `flame`), so it can be switched off. Glow parts: layer "Glow".
+11. Glass and liquid cannot be seen through here: show the liquid as the lower, stronger coloured part in a layer of its own ("Potion", "Water"), and the glass as a paler part above it, layer "Glass". Fire is a layer "Flame" of its own (kit `flame`), so it can be switched off. Glow parts: layer "Glow".
 12. Lettering is only simple even lines; runes come from sdfkit `rune`, never real symbols. No real religious figure or emblem beyond a plain cross.
 
 ## Modules (so pieces fit)
@@ -23,9 +23,19 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 - Roof sections: 3.0 along x (the ridge), eave at z = +-1.6, rise 1.9 (`tiled_slope(n, 3, 1.6, 1.9)`), eave line at y = 0.
 - Doors clear 1.1 x 2.1 (single), 1.8 x 2.4 (double); steps rise .15 to .18; tables .75 high, seats .45, desks .78; a person is 1.8 m.
 
+## Still to build (39 pieces, free to start since 23 Dec 2026)
+- FA29: props/workshop/anvil_stump props/workshop/bellows_forge props/workshop/spinning_wheel props/workshop/loom props/workshop/tongs_smith props/workshop/hammer_smith props/workshop/bellows_hand
+- FA30: props/writing/book_closed props/writing/book_open props/writing/scrolls_tied props/writing/map_scroll props/writing/quill_inkwell props/writing/letter_sealed props/decor/armillary props/treasure/key_ring
+- FA31: props/tableware/tankard props/tableware/plate_carved props/tableware/jug_glazed props/tableware/goblet_pewter props/tableware/bowl_spoon props/treasure/chalice_jewelled props/containers/amphora props/containers/crock_lidded
+- FA32: props/food/ham_platter props/food/bread_loaf props/food/cheese_board props/food/garlic_string props/food/herb_bundle props/food/sausage_links
+- FA33: props/travel/backpack_leather props/travel/rope_coil props/travel/waterskin props/travel/bedroll props/household/watering_can props/decor/hand_bell
+- FA34: props/treasure/coin_stacks props/treasure/coin_purse props/decor/dice_cup props/treasure/scales_balance
+
+On a fresh clone run `python tools/lib.py init fantasy/types.json` first: it makes the folders and `type.json` files of these. The reference pictures (`_scratch/fantasy_refs/`) are not in git: ask the user for them, or work from the `brief` in `type.json` and match the finished pieces in `contact_sheets/fantasy.png`.
+
 ## Working
-- One script per batch, `tools/designs/fa_NN.py`: one function per type, writing `{"about", "layers"}` to `candidates/cNN.json` (first free number). Layers one per material (Stone, Wood, Metal, Tile, Plaster, Cloth, Leather, Glass, Flame ...); faces of two layers never coincide (1 cm proud).
-- `export GEODE_EXE=E:/_Noiser/target/release/geode.exe`; `python tools/lib.py build <dir> cNN` (at most 3 at a time; gates must pass). LOOK at `img/cNN_color.png` (iso, front, side, back). At most 3 looks a piece per round; join several pieces in one picture to look at once.
+- One script per batch, `tools/designs/fa_NN.py`: one function per type, writing `{"about", "tags", "layers"}` to `candidates/cNN.json` (first free number). Layers and tags: `_brief/TAGS.md`, which wins. Layers one per material, moving parts apart (Stone, Wood, Metal, Tile, Plaster, Cloth, Leather, Glass, Flame ...); faces of two layers never coincide (1 cm proud).
+- `export GEODE_EXE=<your Geode>/target/release/geode.exe` (build it from the latest main); `python tools/lib.py build <dir> cNN` (at most 3 at a time; gates must pass). LOOK at `img/cNN_color.png` (iso, front, side, back). At most 3 looks a piece per round; join several pieces in one picture to look at once.
 - Not inside a `sub` group: `repeat`ed **shapes** (a known bug risk: put the repeat on a group, and look at the hole). No `"mirror": null`.
 - Never run geode.exe without arguments. Do not promote, commit, push, delete others' files, start agents, call advisor, or change shared tools. Own temp folder `_scratch/<batch>/`.
 - Report in at most 10 lines: type, candidate, primitive count, what you are unsure of.

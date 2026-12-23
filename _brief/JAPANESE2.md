@@ -1,13 +1,13 @@
 # Japanese set, second pass (Sonnet builders, two rounds, manager judges)
 
-Repo E:\SdfLibrary (work from there; `export GEODE_EXE=E:/_Noiser/target/release/geode.exe`). Read, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/JUDGING.md`, `tools/sdfkit.py` (all of it), and as the bar for style and economy one function of `tools/designs/fantasy_architecture.py` and one of `tools/designs/fantasy_props.py` (their results: `contact_sheets/fantasy.png`).
+Repo E:\SdfLibrary (work from there; `export GEODE_EXE=E:/_Noiser/target/release/geode.exe`). Read, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/JUDGING.md`, `_brief/TAGS.md` (layers and the `tags` block; it wins over briefs that say "Accent"), `tools/sdfkit.py` (all of it), and as the bar for style and economy one function of `tools/designs/fantasy_architecture.py` and one of `tools/designs/fantasy_props.py` (their results: `contact_sheets/fantasy.png`).
 
 **What is wrong with the old assets:** hundreds of loose placed boxes (the old stone wall has 836). The new ones read like a modeller's CSG: a few masses, cuts, one repeat instead of N copies, one side and a mirror. **Budget: 30 to 90 primitives** (up to 130 for a whole building). The count includes groups; it comes from `python tools/construct_check.py spec.json`.
 
 ## Each asset
 1. Read `<dir>/type.json`. For an OLD type look at `<dir>/thumb.png` to know what it was; design it afresh from the brief, do not copy its spec (do not open spec.json, it is huge).
 2. Think about the real thing: how is it built, what carries what, what are its telling proportions? Write the construction plan into `about`.
-3. Write a function in YOUR script `tools/designs/jp_<batch>.py` (name given to you). It writes the spec `{"about", "layers"}` as `candidates/cNN.json` with the next free number (old types already have c01...).
+3. Write a function in YOUR script `tools/designs/jp_<batch>.py` (name given to you). It writes the spec `{"about", "tags", "layers"}` as `candidates/cNN.json` with the next free number (old types already have c01...).
 4. `python tools/lib.py build <dir> cNN` (always name the candidate: it renders only that one). Gates must pass: no floating parts, size in range.
 5. LOOK at `img/cNN_color.png` (panels iso, front, side, back). Fix, rebuild. At most 4 looks per asset in a round. For a small detail: `$GEODE_EXE --preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 6. Do NOT promote and do not commit. The manager judges, sends notes, and you do a second round of detailing.
