@@ -91,80 +91,58 @@ def wall_crenel_buttress():
     return "Mass: stone_wall. Added: corbel row (one repeat), ledge, parapet with 4 merlons (tiles: half gaps at the ends), two buttresses (one mirrored) with sloped caps.", [L("Stone", w, .9)]
 
 
-def breaks(n, wall, H, keep, t=.5, top=None):
-    """Ragged break: course by course, cut between head joints. keep(y_mid) -> removed (x0, x1) or None.
-    Returns (cutter group, list of (course top y, x0, x1))."""
-    beds, heads = courses(wall)
-    ys = [.32] + beds + [top or H]
-    cuts, spans = [], []
-    for i in range(len(ys)-1):
-        iv = keep((ys[i]+ys[i+1])/2)
-        if not iv: continue
-        h = heads[i] if i < len(heads) else []
-        snap = lambda x: min(h, key=lambda q: abs(q-x)) if h and abs(x) < 1.3 else x
-        x0, x1 = snap(iv[0]), snap(iv[1])
-        hi = ys[i+1]+.03 if i < len(ys)-2 else H+.5     # overlap: cuts that only meet leave a paper-thin sheet
-        cuts.append(box(f"cut{i}", [(x0+x1)/2, (ys[i]+hi)/2, 0], [x1-x0, hi-ys[i], t+.5], STONE_D))
-        spans.append((ys[i], x0, x1))
-    # head joints carried across the broken tops
-    for i, (y, x0, x1) in enumerate(spans):
-        nx0, nx1 = (spans[i+1][1], spans[i+1][2]) if i+1 < len(spans) else (x0, x1)
-        for k, x in enumerate([(nx0+x0)/2, (nx1+x1)/2]):
-            if abs(x) < 1.35: cuts.append(box(f"topj{i}_{k}", [x, y, 0], [.026, .05, t+.3], JOINT))
-    return grp(n, cuts, mode="sub"), spans
-
-
 def wall_ruin_gap():
     w = stone_wall(seed=5, proud=14)
-    # half-widths of the gap at height y; the left shoulder ends lower than the right
-    prof = [(1.0, None), (1.35, (-.3, .15)), (1.65, (-.55, .3)), (1.95, (-.75, .55)), (2.25, (-.9, .65)), (2.55, (-1.6, .8)), (2.85, (-1.6, 1.0)), (9, (-1.6, 1.15))]
-    g, spans = breaks("break", w, 3.0, lambda y: next(iv for lim, iv in prof if y < lim), top=2.82)
-    w.append(g)
-    y = {i: s[0] for i, s in enumerate(spans)}
-    lo = spans[0]
-    loose = lambda n, x, yy, sx, sy, sz, yaw, z=0, c=STONE: box(n, [x, yy+sy/2-.012, z], [sx, sy, sz], c, rotate=[0, yaw, 0], round=.25)
-    w += [loose("on_floor", -.06, lo[0], .34, .2, .36, 24, .02, STONE_L),
-          loose("on_left", spans[1][1]-.14, spans[1][0], .26, .17, .3, -18, .05),
-          loose("on_right", spans[2][2]+.11, spans[2][0], .24, .16, .28, 15, -.04, STONE_D),
-          loose("fallen1", -.25, 0, .42, .24, .3, 22, .43, STONE_D), loose("fallen2", .28, 0, .28, .17, .24, -35, .42),
+    beds, heads = courses(w)
+    ys = [.32]+beds+[2.82, 3.0]
+    E = 1.13                                    # both ends keep full height and coping, so the piece tiles
+    # removed (x0, x1) per course from the bottom; uneven steps, some courses stay put, some jump
+    gap = [None, None, None, (-.26, .1), (-.34, .46), (-.8, .52), (-.86, .55), (-1.0, 1.02), (-E, E)]
+    cuts, spans = [], []
+    for i, iv in enumerate(gap[:len(ys)-1]):
+        if not iv: continue
+        snap = lambda x: min([q for q in (heads[i] if i < len(heads) else []) if abs(q) <= E], key=lambda q: abs(q-x), default=x)
+        x0, x1 = snap(iv[0]), snap(iv[1])
+        hi = ys[i+1]+.03 if i < len(ys)-2 else 3.5
+        cuts.append(box(f"cut{i}", [(x0+x1)/2, (ys[i]+hi)/2, 0], [x1-x0, hi-ys[i], 1], STONE_D))
+        spans.append((i, x0, x1))
+    w.append(grp("break", cuts, mode="sub"))
+    sp = {i: (x0, x1) for i, x0, x1 in spans}
+    at = lambda n, x, y, size, c=STONE, rot=(0, 0, 0), z=0: box(n, [x, y, z], size, c, rotate=list(rot), round=.25)
+    mid = lambda i: (ys[i]+ys[i+1])/2
+    w += [at("jut_left", sp[5][0]+.04, mid(5), [.46, ys[6]-ys[5]-.03, .52], STONE_L),
+          at("jut_right", sp[4][1]-.06, mid(4), [.42, ys[5]-ys[4]-.03, .54]),
+          at("tilted", sp[5][0]+.12, ys[6]+.075, [.3, .19, .36], STONE_D, (0, 18, -17)),
+          at("on_floor", -.05, ys[3]+.085, [.34, .19, .36], STONE_L, (0, 24, 0), .02),
+          at("fallen1", -.25, .11, [.42, .24, .3], STONE_D, (0, 22, 0), .43), at("fallen2", .28, .075, [.28, .17, .24], STONE, (0, -35, 0), .42),
           chips("chips", [[1.5, 3.0, .31], [-1.2, .32, .32]], .1)]
-    return "Mass: stone_wall. Cut: a gap stepped course by course along the head joints. Added: loose blocks on the ledges and two fallen at the foot. Right end keeps full height and coping.", [L("Stone", w, .9)]
+    return "Mass: stone_wall. Cut: an uneven gap along the head joints, both ends left at full height with coping. Added: two blocks jutting into the gap, a tilted one, fallen ones.", [L("Stone", w, .9)]
 
 
 def wall_corner_ruin():
     W, H, t = 2.4, 3.0, .5
-    MORTAR = "#8b7d6a"
+    MORTAR, rh = "#8b7d6a", .1
     stone, brick = [], []
-    for name, seed, yaw, at, sgn, lim in (("back", 6, 0, [0, 0, -.95], 1, [(.65, 9), (.95, 2.25), (1.3, 1.95), (1.65, 1.65), (1.95, 1.3), (2.3, 1.05), (2.65, .8), (9, .55)]),
-                                          ("side", 8, 90, [-.95, 0, 0], -1, [(.65, 9), (.95, 2.1), (1.3, 1.75), (1.65, 1.5), (1.95, 1.2), (2.3, .9), (2.65, .7), (9, .5)])):
-        w = stone_wall(W, H, t, seed=seed, coping=0, proud=5)
-        # sgn: which local end is the corner (-W/2 for the back wall, +W/2 for the side wall). s is the distance from it.
-        def keep(y, extra=0, lim=lim, sgn=sgn):
-            s = next(s for l, s in lim if y < l)+extra
-            if s >= W: return None
-            return sorted([sgn*(s-W/2), sgn*(W/2+.3)])
-        g, _ = breaks("break", w, H, keep, t)
+    # (name, seed, yaw, at, sgn: which local end is the corner, broken edge as (y_from, y_to, distance from the corner))
+    for name, seed, yaw, at, sgn, edge, up in (("back", 6, 0, [0, 0, -.95], 1, [(.65, .95, 2.25), (.95, 1.3, 1.95), (1.3, 1.65, 1.65), (1.65, 2.3, 1.15), (2.3, 2.65, .8), (2.65, 3.5, .55)], .28),
+                                               ("side", 8, 90, [-.95, 0, 0], -1, [(.65, .95, 2.1), (.95, 1.3, 1.75), (1.3, 1.65, 1.5), (1.65, 2.3, 1.0), (2.3, 2.65, .7), (2.65, 3.5, .5)], .3)):
+        w = stone_wall(W, H, t, seed=seed, coping=0, proud=0)
+        w = [x for x in w if x["name"] not in ("plinth_bevel", "plinth_joints")]
+        span = lambda n, s0, y0, y1, z, d, c: box(n, [sgn*((s0+W+.3)/2-W/2), (y0+y1)/2, z], [W+.3-s0, y1-y0, d], c)
+        g = grp("break", [span(f"cut{i}", s0, y0, y1+.03, 0, t+.5, BRICK) for i, (y0, y1, s0) in enumerate(edge)], mode="sub")
         # facing fallen off the inner face above the base courses, down to the brick
-        ys = [.32]+courses(w)[0]+[H]
-        patch = grp("patch", [box(f"p{i}", [sgn*((a+W+.3)/2-W/2), (ys[i]+ys[i+1]+.03)/2, .25], [W+.3-a, ys[i+1]-ys[i]+.03, .3], STONE_D)
-                              for i, a in enumerate([W, 1.55, 1.0, .6, .6, .5, .5, .5, .5][:len(ys)-1]) if a < W], mode="sub")
+        patch = grp("patch", [span(f"p{i}", s0, y0, H+.5, .25, .3, BRICK) for i, (s0, y0) in enumerate([(1.3, .62), (.6, 1.22)])], mode="sub")
         stone.append(grp(name, w+[g, patch], at=at, rotate=[0, yaw, 0]))
-        rows = 30; rh = .1
         core = [box("core", [0, H/2-.04, .045], [W-.04, H-.08, .35], BRICK),
-                grp("beds", [box("bed", [0, 0, .22], [W+.2, .016, .04], MORTAR)], at=[0, H/2, 0], repeat=lin(ny=rows-1, sy=rh), mode="sub")]
-        core += [grp(f"heads{odd}", [box("head", [0, 0, .22], [.016, rh, .04], MORTAR)], at=[odd*.125-.06, H/2-rh/2+odd*rh, 0], repeat=lin(nx=10, ny=14, sx=.25, sy=2*rh), mode="sub") for odd in (0, 1)]
+                box("beds", [0, H/2, .22], [W+.2, .016, .04], MORTAR, mode="sub", repeat=lin(ny=29, sy=rh))]
+        core += [box(f"heads{o}", [o*.125-.06, H/2-rh/2+o*rh, .22], [.016, rh, .04], MORTAR, mode="sub", repeat=lin(nx=10, ny=14, sx=.25, sy=2*rh)) for o in (0, 1)]
         # the brick core stands a few courses higher than the stone facing
-        bc = []
-        for i in range(rows):
-            y = (i+.5)*rh
-            iv = keep(y-.28, .1+(.12 if i % 2 else 0))
-            if iv: bc.append(box(f"cut{i}", [(iv[0]+iv[1])/2, y+.01, 0], [iv[1]-iv[0], rh+.02, 1], MORTAR))
-        core.append(grp("break", bc, mode="sub"))
+        core.append(grp("break", [span(f"cut{i}", s0+.1, round((y0+up)/rh)*rh, round((y1+up)/rh)*rh+.02, 0, 1, BRICK) for i, (y0, y1, s0) in enumerate(edge) if y0+up < H], mode="sub"))
         brick.append(grp(name, core, at=at, rotate=[0, yaw, 0]))
-    loose = lambda n, x, y, z, s, yaw, c: box(n, [x, y+s[1]/2-.01, z], s, c, rotate=[0, yaw, 0], round=.2)
-    stone += [loose("fallen1", -.35, 0, -.45, [.4, .22, .3], 28, STONE), loose("fallen2", -.55, 0, .05, [.3, .18, .26], -20, STONE_D), loose("fallen3", .1, 0, -.55, [.22, .14, .2], 50, STONE_L)]
-    brick += [loose("brick1", -.2, 0, -.2, [.22, .09, .11], 35, BRICK), loose("brick2", -.4, .0, -.3, [.22, .09, .11], -15, BRICK), loose("brick3", .45, 0, -.6, [.22, .09, .11], 70, BRICK)]
-    return "Mass: two stone_walls (one turned 90) round a brick core. Cut: stepped breaks along the joints toward both ends, fallen facing on the inner faces showing brick. Added: rubble.", [L("Stone", stone, .9), L("Brick", brick, .9)]
+    loose = lambda n, x, z, s, yaw, c: box(n, [x, s[1]/2-.01, z], s, c, rotate=[0, yaw, 0], round=.2)
+    stone += [loose("fallen1", -.35, -.45, [.4, .22, .3], 28, STONE)]
+    brick += [loose("brick1", -.3, -.3, [.22, .09, .11], 35, BRICK)]
+    return "Mass: two stone_walls (one turned 90) round a brick core. Cut: stepped breaks toward both ends, fallen facing on the inner faces showing brick. Added: rubble.", [L("Stone", stone, .9), L("Brick", brick, .9)]
 
 
 def foundation_block():
@@ -193,6 +171,6 @@ if __name__ == "__main__":
     for i in sys.argv[1:] or DIRS:
         about, layers = globals()[i]()
         d = ROOT/"fantasy/architecture"/DIRS[i]/i/"candidates"
-        p = d/"c01.json"
+        p = d/("c02.json" if DIRS[i] == "ruins" else "c01.json")
         p.write_text(json.dumps({"about": about, "layers": layers}, indent=1))
         print(i, p.relative_to(ROOT).as_posix())
