@@ -175,7 +175,7 @@ def spindle_wool():
     P = np.array([pts[0]]+pts+[pts[-1]]); sm = []
     for i in range(1, len(P)-2):
         a, b, c, d = P[i-1:i+3]
-        sm += [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3) for t in (0, 1/3, 2/3)]
+        sm += [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3) for t in (0, .5)]
     thread = cord("thread", sm+[P[-2]], .0048, Y)
     return ("Mass: a turned shaft, pointed at the foot, with a knob to catch the thread. Added: a disc whorl with a dotted rim and rings, a spindle-shaped cop of wound yarn, the loose thread hitched at the top and falling in a loop. "
             "Seam: two sets of tilted winding lines on the cop. Stands upright.",
