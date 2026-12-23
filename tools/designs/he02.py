@@ -138,7 +138,7 @@ def mask_koruru():
     # cheekbone, cheek and jaw: spirals
     carve += [cut("cheek", spiral(.268, .305, .050, .007, 1.9, 120, -1)), cut("temple", spiral(.283, .422, .036, .006, 1.4, 170, -1)), 
               cut("lip_line", [p for p in offset(smooth(lip, 2), .040) if .15 < p[1] < .30 and p[0] > .11], .010, .002)]
-    carve += [cut("wing_line", [(.030, .455), (.055, .474), (.088, .462), (.103, .43), (.094, .395)], .010, .003)]
+    carve += [cut("wing_line", [(.048, .462), (.064, .474), (.088, .462), (.103, .43), (.094, .395)], .010, .003)]
     carve += [cut("cheek_fold", smooth([(.118, .455), (.165, .448), (.215, .463), (.265, .474), (.322, .484)], 1), .0105)]
     carve += [cut("cheek_fold2", smooth([(.122, .424), (.165, .412), (.200, .380)], 1), .0105)]
     tz = [(0, y, z(0, y)+.002, .010) for y in (.25, .20, .15, .10, .05, .012)]
@@ -177,8 +177,8 @@ def mask_punu():
         grp("slit", [almond("eye", [0, 0, 0], .0044, .034, .05, HD)], at=[.053, .2005, .125], rotate=[0, 0, 86], mode="sub", mirror="x"),
         ball("nostril", [.0125, .1315, .136], [.013, .012, .02], HD, mode="sub", mirror="x")])
     zm = z(0, .092)
-    lips = [lens("upper", [0, .0975, zm-.006], .042, .0165, .024, LI), lens("lower", [0, .0815, zm-.006], .040, .0185, .027, LI),
-            ball("cupid", [0, .118, zm+.012], [.022, .017, .07], CH, mode="sub", blend=.004)]
+    lips = [lens("upper", [0, .0975, zm-.006], .042, .0165, .020, LI), lens("lower", [0, .0815, zm-.006], .040, .0185, .022, LI),
+            ball("cupid", [0, .118, zm+.012], [.022, .017, .07], LI, mode="sub", blend=.004)]
     lips = [grp("lips", lips)]
     brow = [spl("brow", on(z, smooth([(.006, .236), (.024, .258), (.055, .268), (.086, .254), (.104, .228)], 1), .010, -.0055), HA, mirror="x")]
     def scale(n, x, y, s, c="#9a6a45"):
@@ -196,7 +196,7 @@ def mask_punu():
                       ball("tragus", [-.012, -.004, .008], [.016, .026, .018], HA, blend=.004), ball("lobe", [-.004, -.038, .006], [.026, .026, .026], HA, blend=.006)],
               at=[.143, .190, .040], rotate=[0, 0, -8], mirror="x")
     crest = grp("crest", [ball("lobe", [.017, .372, .036], [.162, .218, .138], HA)] +
-                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(11)] + [box("hairline", [0, .845, 0], [1, 1, 1], HA, mode="intersect")], mirror="x")
+                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(10)] + [box("hairline", [.227, .791, 0], [1.4, 1, 1], HA, rotate=[0, 0, -27], mode="intersect")], mirror="x")
     tress = grp("tress", [spl("lobe", [(.080, .322, .030, .038), (.118, .322, .030, .038), (.148, .292, .030, .026), (.166, .250, .030, .010)], HA)] +
                 [cyl(f"comb{i}", [.075, .240, .05], .048+.0125*i, .4, HD, axis="z", mode="seam", blend=.005) for i in range(6)], mirror="x")
     band = spl("band", [(0, .352, .098, .011), (.045, .345, .094, .011), (.085, .320, .080, .011), (.112, .280, .062, .011), (.1215, .235, .050, .011)], HA, mirror="x")
@@ -214,7 +214,7 @@ def stool_asante():
     """0.62 wide, 0.44 high: curved seat on a pierced post between two notched rings, on a flat base."""
     base_t, y0, y1 = .045, .035, .315
     seat = grp("seat", [cyl("under", [0, .722, 0], .455, .33, AL, axis="z", round=.02), cyl("scoop", [0, .782, 0], .470, 1, AL, axis="z", mode="sub", blend=.006, chamfer=True),
-                        box("ends", [0, .40, 0], [.584, .6, .32], AL, mode="intersect", blend=.006, round=.02), cyl("roll", [.288, .391, 0], .0225, .32, AL, axis="z", round=.12, blend=.010, mirror="x")])
+                        box("ends", [0, .40, 0], [.584, .6, .32], AL, mode="intersect", blend=.006, round=.02), cyl("roll", [.288, .391, 0], .0225, .311, AL, axis="z", round=.12, blend=.010, mirror="x")])
     line = [box("end_line", [.262, .42, 0], [.018, .3, .236], AD, mode="seam", blend=.005, mirror="x")]
     motif = [grp("motif", [S("cylinder", "ring", [0, 0, 0], [.040, .2, .040], AD), S("cylinder", "eye", [0, 0, 0], [.016, .3, .016], AD)], at=[.205, .43, 0], repeat=lin(1, 1, 3, 0, 0, .066), mode="seam", blend=.006, mirror="x")]
     ring = grp("rings", [cyl("disc", [0, .175, .098], .185, .050, A, axis="z", round=.12),
