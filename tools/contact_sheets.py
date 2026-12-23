@@ -1,11 +1,14 @@
-"""Write contact_sheets/<culture>.png: every promoted asset's thumbnail, labelled by id. Run from the repo root."""
-import glob, math, os
+"""Write contact_sheets/<culture>.png: every promoted asset's thumbnail, labelled by id. Run from the repo root.
+Usage: python tools/contact_sheets.py [culture ...]   (none named: all)"""
+import glob, math, os, sys
 from PIL import Image, ImageDraw
 
 S, COLS, LABEL = 256, 10, 18
 os.makedirs("contact_sheets", exist_ok=True)
 for types in sorted(glob.glob("*/types.json")):
     cul = os.path.dirname(types)
+    if sys.argv[1:] and cul not in sys.argv[1:]:
+        continue
     thumbs = sorted(glob.glob(f"{cul}/*/*/*/thumb.png"))
     if not thumbs:
         continue
