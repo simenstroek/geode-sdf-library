@@ -25,7 +25,7 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 - Doors clear 1.1 x 2.1 (single), 1.8 x 2.4 (double); steps rise .15 to .18; tables .75 high, seats .45, desks .78; a person is 1.8 m.
 
 ## Status
-All 255 types are built (24 Dec 2026). Pieces made before the tags rule still need a `tags` block (`python tools/tags.py` lists what is missing).
+All 255 types are built (24 Dec 2026). All of them are tagged.
 
 On a fresh clone run `python tools/lib.py init fantasy/types.json` first: it makes the folders and `type.json` files of these. The reference pictures (`_scratch/fantasy_refs/`) are not in git: ask the user for them, or work from the `brief` in `type.json` and match the finished pieces in `contact_sheets/fantasy.png`.
 
