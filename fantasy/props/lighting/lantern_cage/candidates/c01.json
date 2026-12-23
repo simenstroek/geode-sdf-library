@@ -1,0 +1,508 @@
+{
+ "about": "Mass: square cage, empty. Repeats: one face (bars, bands, rails) and one post, four times round. Cap: a cloister vault with studs, neck and ring.",
+ "layers": [
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Posts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Posts_ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "post",
+         "brush": "cube",
+         "at": [
+          0.1,
+          0.2,
+          0.1
+         ],
+         "size": [
+          0.026,
+          0.33,
+          0.026
+         ],
+         "color": "#3c3e41",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "foot",
+         "brush": "cube",
+         "at": [
+          0.1,
+          0.018,
+          0.1
+         ],
+         "size": [
+          0.034,
+          0.036,
+          0.034
+         ],
+         "color": "#5b5e62",
+         "round": 0.2,
+         "blend": 0,
+         "cone": -0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Faces",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Faces_ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "band_mid",
+         "brush": "cube",
+         "at": [
+          0,
+          0.165,
+          0.1
+         ],
+         "size": [
+          0.2,
+          0.02,
+          0.018
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "band_up",
+         "brush": "cube",
+         "at": [
+          0,
+          0.255,
+          0.1
+         ],
+         "size": [
+          0.2,
+          0.02,
+          0.018
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0.033,
+          0.2,
+          0.096
+         ],
+         "size": [
+          0.013,
+          0.33,
+          0.012
+         ],
+         "color": "#3c3e41",
+         "round": 0,
+         "blend": 0,
+         "mirror": "x"
+        },
+        {
+         "name": "rivet",
+         "brush": "sphere",
+         "at": [
+          0.1,
+          0.165,
+          0.114
+         ],
+         "size": [
+          0.016,
+          0.016,
+          0.016
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "rivet2",
+         "brush": "sphere",
+         "at": [
+          0.1,
+          0.255,
+          0.114
+         ],
+         "size": [
+          0.016,
+          0.016,
+          0.016
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "sill",
+         "brush": "cube",
+         "at": [
+          0,
+          0.048,
+          0.1
+         ],
+         "size": [
+          0.25,
+          0.034,
+          0.036
+         ],
+         "color": "#3c3e41",
+         "round": 0.08,
+         "blend": 0
+        },
+        {
+         "name": "lintel",
+         "brush": "cube",
+         "at": [
+          0,
+          0.355,
+          0.1
+         ],
+         "size": [
+          0.25,
+          0.03,
+          0.036
+         ],
+         "color": "#3c3e41",
+         "round": 0.08,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "floor",
+     "brush": "cube",
+     "at": [
+      0,
+      0.045,
+      0
+     ],
+     "size": [
+      0.2,
+      0.018,
+      0.2
+     ],
+     "color": "#3c3e41",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "eave",
+     "brush": "cube",
+     "at": [
+      0,
+      0.37,
+      0
+     ],
+     "size": [
+      0.262,
+      0.016,
+      0.262
+     ],
+     "color": "#5b5e62",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "Dome",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "vault_x",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.365,
+        0
+       ],
+       "size": [
+        0.224,
+        0.224,
+        0.224
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "vault_z",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.365,
+        0
+       ],
+       "size": [
+        0.224,
+        0.224,
+        0.224
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "intersect"
+      },
+      {
+       "name": "upper",
+       "brush": "cube",
+       "at": [
+        0,
+        0.465,
+        0
+       ],
+       "size": [
+        0.4,
+        0.2,
+        0.4
+       ],
+       "color": "#3c3e41",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "Dome_studs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Dome_studs_ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "s",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.41,
+          0.1
+         ],
+         "size": [
+          0.022,
+          0.022,
+          0.022
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "s2",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.455,
+          0.068
+         ],
+         "size": [
+          0.019,
+          0.019,
+          0.019
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "s3",
+         "brush": "sphere",
+         "at": [
+          0.1,
+          0.376,
+          0.1
+         ],
+         "size": [
+          0.03,
+          0.03,
+          0.03
+         ],
+         "color": "#5b5e62",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.482,
+      0
+     ],
+     "size": [
+      0.076,
+      0.022,
+      0.076
+     ],
+     "color": "#5b5e62",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "neck",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.505,
+      0
+     ],
+     "profile": [
+      [
+       0.02,
+       -0.018
+      ],
+      [
+       0.012,
+       -0.004
+      ],
+      [
+       0.022,
+       0.012
+      ],
+      [
+       0.012,
+       0.022
+      ]
+     ],
+     "color": "#3c3e41",
+     "blend": 0
+    },
+    {
+     "name": "Ring",
+     "at": [
+      0,
+      0.565,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.096,
+        0.017,
+        0.096
+       ],
+       "color": "#5b5e62",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.064,
+        0.067,
+        0.064
+       ],
+       "color": "#5b5e62",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

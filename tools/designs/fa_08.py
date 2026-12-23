@@ -61,8 +61,8 @@ def lamp_oil():
                           box("trim", [-.23, .189, 0], [.12, .1, .08], BRASS, mode="sub")], blend=.018)
     handle = [spline("s_grip", [[.06, .126, 0, .016], [.089, .148, 0, .01], [.107, .186, 0, .009], [.132, .213, 0, .0095], [.161, .213, 0, .0105], [.176, .188, 0, .0105],
                                 [.168, .154, 0, .0095], [.144, .117, 0, .009], [.114, .095, 0, .009], [.078, .094, 0, .012]], BRASS, blend=.012),
-              spline("top_curl", [[.133, .213, 0, .0085], [.113, .225, 0, .007], [.099, .214, 0, .0065], [.108, .204, 0, .0065]], BRASS, blend=.004),
-              spline("low_curl", [[.122, .099, 0, .0085], [.137, .084, 0, .007], [.13, .069, 0, .0065], [.117, .073, 0, .0065]], BRASS, blend=.004),
+              spline("top_curl", [[.133, .213, 0, .008], [.111, .23, 0, .006], [.092, .219, 0, .0047], [.096, .202, 0, .0045], [.109, .203, 0, .0045]], BRASS, blend=.002),
+              spline("low_curl", [[.122, .099, 0, .008], [.141, .084, 0, .006], [.137, .064, 0, .0047], [.119, .062, 0, .0045], [.114, .076, 0, .0045]], BRASS, blend=.002),
               ball("thumb_rest", [.146, .226, 0], [.036, .014, .028], BR2, blend=.005)]
     vessel = grp("Vessel", [body, spout, *handle, cyl("wick_hole", [-.226, .137, 0], .0095, .04, PITCH, mode="sub"), ball("air_hole", [-.045, .133, 0], [.014, .02, .014], PITCH, mode="sub")])
     lid = [cyl("lid_band", [0, .138, 0], .048, .01, BR2, round=.3), lathe("lid", [0, .158, 0], [[.043, -.018], [.036, -.002], [.016, .012], [.008, .018]], BRASS),
@@ -143,11 +143,11 @@ def torch_sconce():
                     T([loop("clamp", [0, 0, 0], .044, .024, .036, IRON_L, axis="y"), box("lugs", [.053, 0, 0], [.032, .03, .03], IRON_L, round=.15),
                        cyl("bolt", [.055, 0, 0], .007, .052, IRON, axis="z"), S("polygon", "head", [.055, 0, .024], [.022, .01, .022], IRON_L, axis="z", points=6), S("polygon", "nut", [.055, 0, -.024], [.022, .01, .022], IRON_L, axis="z", points=6), lathe("pommel", [0, -.275, 0], [[0, -.035], [.024, -.012], [.015, .006], [.03, .022], [.024, .035]], IRON_L),
                        lathe("cup", [0, .205, 0], [[.03, -.035], [.05, -.012], [.075, .02], [.078, .035]], IRON),
-                       around("Staves", [box("stave", [0, .295, .08], [.017, .15, .014], IRON, rotate=[7, 0, 0]), S("cube", "prong", [0, .388, .092], [.022, .05, .014], IRON, cone=.9, rotate=[12, 0, 0])], 8),
+                       around("Staves", [box("stave", [0, .295, .08], [.017, .15, .014], IRON, rotate=[7, 0, 0]), S("cube", "prong", [0, .388, .092], [.022, .05, .018], IRON, cone=.7, rotate=[12, 0, 0])], 8),
                        loop("hoop_mid", [0, .29, 0], .089, .072, .017, IRON_L, axis="y"), loop("hoop_top", [0, .362, 0], .099, .082, .019, IRON_L, axis="y")])]
     wood = [T([lathe("shaft", [0, -.03, 0], [[.019, -.22], [.024, -.05], [.029, .12], [.034, .21]], OAK), lathe("wrap", [0, .14, 0], [[.033, -.025], [.036, .025]], LEATHER_D),
                cyl("fuel", [0, .27, 0], .056, .08, PITCH, round=.3)])]
-    fl = [T([flame("Flame", [0, .295, 0], .3)])]
+    fl = [T([flame("Flame", [0, .295, 0], .26)])]
     low = y0 + (-.31)*math.cos(math.radians(lean))
     def up(s): return grp("Sconce", s, at=[0, -min(low, .075), 0])
     return "Mass: pointed back plate and arm. Added: leaning torch through a collar, turned pommel, slatted basket with hoops and prongs, pitch and flame.", [M([up(iron)]), L("Wood", [up(wood)], .8), F([up(fl)])]
