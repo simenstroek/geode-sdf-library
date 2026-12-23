@@ -2,7 +2,7 @@
 import itertools, json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from sdfkit import S, box, cyl, grp, lin, L
+from sdfkit import S, box, cyl, grp, lin, rad, L
 from scifi_kit import *
 
 def write(ident, about, layers):
@@ -11,79 +11,87 @@ def write(ident, about, layers):
     (d / f"c{n:02d}.json").write_text(json.dumps({"about": about, "layers": layers}, indent=1))
     print(ident, f"c{n:02d}")
 
-def poly(n, edges, z0, z1, b, c, **k):
-    """Convex plate z0..z1, its front edge bevelled b. edges: (normal angle, distance from centre, mirror or None)."""
-    zm, h = (z0+z1)/2, z1-z0
-    # core = the polygon's own bounding box: Geode's bounds ignore cuts, so a big core fails the size gate
-    hp = []
-    for a, apo, m in edges:
-        for sx in ((1, -1) if m and "x" in m else (1,)):
-            for sy in ((1, -1) if m and "y" in m else (1,)):
-                hp.append((sx*math.cos(math.radians(a)), sy*math.sin(math.radians(a)), apo))
-    pts = []
-    for (a1, b1, d1), (a2, b2, d2) in itertools.combinations(hp, 2):
-        det = a1*b2-a2*b1
-        if abs(det) > 1e-6:
-            x, y = (d1*b2-d2*b1)/det, (a1*d2-a2*d1)/det
-            if all(u*x+v*y <= d+1e-6 for u, v, d in hp):
-                pts.append((x, y))
-    lo = [min(q[i] for q in pts) for i in (0, 1)]; hi = [max(q[i] for q in pts) for i in (0, 1)]
-    kids = [box("core", [(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, zm], [hi[0]-lo[0], hi[1]-lo[1], h], c)]
-    for i, (a, apo, m) in enumerate(edges):
-        # cutters no larger than needed: the size gate's sampling cell grows with the largest shape
-        d = max(hi[0]-lo[0], hi[1]-lo[1])
-        cuts = [box("side", [apo+d*.25, 0, zm], [d*.5, d*1.1, h+.1], c)]
-        if b:
-            w = 3*b
-            o = w/(2*2**.5)
-            cuts.append(box("bev", [apo-b/2+o, 0, z1-b/2+o], [w, d*1.1, w], c, rotate=[0, 45, 0]))
-        kids.append(grp(f"edge{i}", [grp("turn", cuts, rotate=[0, 0, a])], mode="sub", **({"mirror": m} if m else {})))
-    return grp(n, kids, **k)
-
+# Round 2. A seam lives in one group with only its own plate. Counts are construct_check's (groups included).
 def at(a, r, z=0):
     return [round(r*math.cos(math.radians(a)), 4), round(r*math.sin(math.radians(a)), 4), z]
 
+def hexa(n, apo, z0, z1, c, flat_top=True, sy=1, **k):
+    d = 4*apo/3**.5
+    turn = {"rotate": [90, 0, 30]} if flat_top else {"axis": "z"}
+    return S("polygon", n, k.pop("at", [0, 0]) + [(z0+z1)/2], [d, z1-z0, d*sy], c, points=6, **turn, **k)
+
+def hex_bevel(apo, z1, b, c, turn=0):
+    """45 degree bevel round a hexagon: one rotated cutter repeated six times (first copy on top)."""
+    w = 3*b; o = w/(2*2**.5)
+    k = {"rotate": [0, 0, turn]} if turn else {}
+    return grp("bevel", [box("b", [0, 0, 0], [apo*1.5, w, w], c, rotate=[45, 0, 0])], at=[0, 0, z1-b/2+o], repeat=rad(6, apo-b/2+o, "z"), mode="sub", **k)
+
+def trap(n, H, z0, z1, b, c, sides, extra=(), **k):
+    """Plate with flat top and bottom at +-H, cut by mirrored side lines (normal angle, distance, width of box), front edge bevelled b."""
+    h, zm = z1-z0, (z0+z1)/2
+    wx = max(x for _, _, x in sides)
+    kids = [box("core", [0, 0, zm], [2*wx, 2*H, h], c)]
+    w = 3*b; o = w/(2*2**.5)
+    if b:
+        kids.append(box("bev_tb", [0, H-b/2+o, z1-b/2+o], [2*wx, w, w], c, rotate=[45, 0, 0], mirror="y", mode="sub"))
+    for i, (a, apo, _) in enumerate(sides):
+        # the slanted side (i 0) is centred where it crosses y = 0, so its cutter reaches both corners; i 1 clips a corner
+        length = .35 if i else 2.4*H
+        mid = lambda d, z: at(a, d, z) if i else [round(d/math.cos(math.radians(a)), 4), 0, z]
+        kids.append(box(f"side{i}", mid(apo+.12, zm), [.24, length, h+.1], c, rotate=[0, 0, a], mirror="x", mode="sub"))
+        if b:
+            kids.append(box(f"bev{i}", mid(apo-b/2+o, z1-b/2+o), [w, length, w], c, rotate=[0, 45, a], mirror="x", mode="sub"))
+    return grp(n, kids+list(extra), **k)
+
 def inlay(n, a, r, l, w, z, mirror=None):
-    """Bronze strip in a dark pocket, lying along the edge whose normal is at angle a. Returns (pocket, strip)."""
-    k = {"mirror": mirror} if mirror else {}
-    def bar(nm, l, w, d, z, c):     # trapezoid, the short side outward
+    """Bronze trapezoid (short side outward) in a dark pocket. Returns (pocket, strip)."""
+    def bar(nm, l, w, d, z, c, **k):
         q = w*2**.5
         return grp(nm, [box("s", [0, 0, 0], [w, l, d], c),
-                        box("end", [w/2, l/2, 0], [q, q, .1], c, rotate=[0, 0, 45], mode="sub"),
-                        box("end2", [w/2, -l/2, 0], [q, q, .1], c, rotate=[0, 0, 45], mode="sub")], at=at(a, r, z), rotate=[0, 0, a])
-    pocket = grp(n+"_pocket", [bar("p", l+.024, w+.012, .022, z, DARK)], mode="sub", **k)
-    strip = grp(n, [bar("t", l, w, .016, z-.008, BRONZE)], **k)
-    return pocket, strip
+                        box("end", [w/2, l/2, 0], [q, q, .1], c, rotate=[0, 0, 45], mirror="y", mode="sub")], at=at(a, r, z), rotate=[0, 0, a], **k)
+    k = {"mirror": mirror} if mirror else {}
+    return bar(n+"_pocket", l+.024, w+.012, .022, z, DARK, mode="sub", **k), bar(n, l, w, .016, z-.008, BRONZE, **k)
+
+def step_line(x, y0, y1, c=DARK):
+    """One stepped line right across a plate: the outline of two boxes reaching far past it."""
+    return grp("step_line", [box("left", [x-.4, y0-.3, .11], [.8, .6, .05], c), box("right", [x+.4, y1-.3, .11], [.8, .6, .05], c)], mode="seam", blend=.006)
+
+def head(n, p, r=.014, **k):
+    return cyl(n, p, r, r, STEEL, axis="z", round=.3, **k)
 
 
 def panel_nine_tiles():
     P = 1/3
-    back = [box("back", [0, 0, .02], [1, 1, .04], HULL_D),
-            grp("seat", [box("s", [0, 0, .04], [.318, .318, .016], DARK, mode="add")], repeat=lin(3, 3, 1, P, P), mode="sub")]
-    tile = grp("tiles", [clip_plate("tile", .298, .298, .062, .038, HULL, at=(0, 0, .025), bevel=.026)], repeat=lin(3, 3, 1, P, P))
-    crown = grp("faces", [clip_plate("face", .214, .214, .018, .022, HULL_L, at=(0, 0, .08), bevel=.008)], repeat=lin(3, 3, 1, P, P))
-    lines = [seam("step_a", [-P-.1, P+.1, .09], [.22, .16, .06], .007), seam("step_b", [-P+.02, P-.13, .09], [.12, .2, .06], .007),
-             seam("hatch", [0, 0, .095], [.15, .12, .06], .007),
-             seam("split", [P, -P-.04, .09], [.4, .2, .06], .004),
-             seam("short", [-P-.035, -P, .09], [.07, .3, .06], .004),
-             grp("slots", [box("slot", [0, 0, .098], [.14, .018, .03], DARK, round=.3)], at=[P, P, 0], repeat=lin(ny=4, sy=.038), mode="sub"),
-             box("latch_cut", [0, -.037, .098], [.08, .022, .02], DARK, mode="sub", round=.2)]
-    bolts = grp("bolts", [grp("four", [bolt("b", [.114, .114, .086], .012)], mirror="xy")], repeat=lin(3, 3, 1, P, P))
-    write("panel_nine_tiles", "Nine-tile wall panel, 1 x 1 m, back flat on z = 0, mounts on a hull or bulkhead and tiles on all four sides (half gap at every edge). "
-          "Built: backing slab with nine shallow seats; one clipped, bevelled tile and one raised face repeated 3x3; corner bolts; a few broken panel lines, one vent and a latch.",
-          [L("Hull", back+[tile, crown]+lines, .55, .7), L("Metal", [bolts], .35, 1),
-           L("Accent", [box("tag", [0, -.037, .09], [.064, .012, .012], ACCENT), box("mark", [-P+.06, -P-.075, .098], [.05, .018, .008], ACCENT)], .6, .2)])
+    tile = lambda n, x, y, w, c: clip_plate(n, w, .298, .062, .038, c, at=(x, y, .025), bevel=.026)
+    hull = [box("back", [0, 0, .02], [1, 1, .04], DARK),
+            grp("upper", [tile("tile", 0, 0, .298, HULL)], at=[0, P/2, 0], repeat=lin(3, 2, 1, P, P)),
+            tile("double", -P/2, -P, .298+P, HULL_L), tile("single", P, -P, .298, HULL)]
+    # louvred tiles: a dark opening with tilted blades
+    for i, (x, y) in enumerate(((-P, P), (P, 0))):
+        hull += [box(f"vent{i}", [x, y, .087], [.19, .18, .05], DARK, mode="sub"),
+                 grp(f"blades{i}", [box("blade", [0, 0, 0], [.2, .036, .012], HULL_L, rotate=[-35, 0, 0])], at=[x, y, .074], repeat=lin(ny=4, sy=.046))]
+    metal = []
+    # recessed tiles with a bar handle
+    for i, (x, y) in enumerate(((0, 0), (P, -P))):
+        hull.append(box(f"recess{i}", [x, y, .087], [.17, .12, .044], HULL_D, mode="sub", round=.08))
+        metal += [box(f"grip{i}", [x, y, .083], [.13, .024, .014], STEEL, round=.3),
+                  grp(f"posts{i}", [box("post", [.052, 0, 0], [.022, .024, .02], STEEL, mirror="x")], at=[x, y, .073])]
+    metal += [grp("bolts", [head("b", [.112, .112, .089], .012, mirror="xy")], at=[0, P/2, 0], repeat=lin(3, 2, 1, P, P)),
+              grp("bolts_double", [head("b", [.278, .112, .089], .012, mirror="xy")], at=[-P/2, -P, 0]),
+              grp("bolts_single", [head("b", [.112, .112, .089], .012, mirror="xy")], at=[P, -P, 0])]
+    write("panel_nine_tiles", "Nine-tile wall panel, 1 x 1 m, back flat on z = 0, mounts on a hull or bulkhead and tiles on all four sides. "
+          "Dark frame slab; clipped bevelled tiles in three kinds (plain, louvred, recessed with a bar handle) and one double-width tile; corner bolts.",
+          [L("Hull", hull, .55, .7), L("Metal", metal, .35, 1),
+           L("Accent", [box("tag", [-P/2, -P, .088], [.1, .022, .008], ACCENT)], .6, .2)])
 
 
 def wall_ribbed_kick():
-    hull = [box("back", [0, 0, .0175], [1, 1, .035], HULL_D),
-            grp("slats", [box("slat", [0, 0, .042], [1, .085, .03], HULL)], at=[0, .085, 0], repeat=lin(ny=5, sy=.128)),
-            box("rails", [0, .466, .036], [1, .068, .07], HULL_L, mirror="y"),
-            box("posts", [.478, 0, .033], [.044, .87, .064], HULL, mirror="x"),
-            grp("rib", [box("web", [.175, 0, .05], [.09, .87, .08], HULL), box("cap", [.175, 0, .09], [.05, .87, .024], HULL_L, round=.12),
-                        box("boss", [.175, .37, .064], [.116, .1, .1], HULL_L), box("chamf", [.175, .32, .118], [.14, .045, .045], HULL_L, mode="sub", rotate=[45, 0, 0])], mirror="x"),
-            seam("rib_line", [.175, -.02, .1], [.3, .3, .06], .006, mirror="x"),
-            grp("rail_line", [box("g", [.335, .466, .07], [.012, .1, .04], DARK)], mirror="xy", mode="seam", blend=.006)]
+    hull = [box("back", [0, 0, .0175], [1, 1, .035], DARK),
+            grp("slats", [box("slat", [0, 0, 0], [1, .092, .016], HULL, rotate=[-32, 0, 0])], at=[0, .085, .056], repeat=lin(ny=5, sy=.128)),
+            box("rails", [0, .466, .036], [1, .068, .07], HULL, mirror="y"),
+            box("posts", [.48, 0, .042], [.04, .87, .08], HULL, mirror="x"),
+            grp("rib", [box("web", [.175, 0, .055], [.09, .87, .09], HULL_L), box("cap", [.175, 0, .098], [.05, .87, .022], HULL_L, round=.12),
+                        box("boss", [.175, .37, .064], [.116, .1, .1], HULL_L), box("chamf", [.175, .32, .118], [.14, .045, .045], HULL_L, mode="sub", rotate=[45, 0, 0])], mirror="x")]
     def kick(n, x, w):
         return grp(n, [box("body", [x, -.351, .058], [w, .168, .116], HULL),
                        box("slope", [x, -.267, .118], [w+.05, .09, .09], HULL, mode="sub", rotate=[45, 0, 0]),
@@ -95,104 +103,102 @@ def wall_ribbed_kick():
     bolts = [bolt("rail_bolts", [.42, .466, .069], .014, mirror="xy"), bolt("mid_bolts", [.085, .466, .069], .014, mirror="xy"),
              bolt("rib_bolts", [.175, .385, .112], .016, mirror="x"), bolt("foot_bolts", [.175, -.385, .118], .014, mirror="x")]
     write("wall_ribbed_kick", "Ribbed wall module, 1 x 1 m, back flat on z = 0; tiles on all four sides (same rail top and bottom, half posts at the sides). "
-          "Built: backing, five horizontal slats (one repeat), two vertical ribs with head blocks (mirrored), three sloped kick boxes with service lids at the foot.",
+          "Dark backing, five tilted louvre slats, two light ribs with head blocks, three sloped kick boxes with service lids.",
           [L("Hull", hull, .55, .7), L("Metal", bolts, .35, 1),
            L("Accent", [box("tag", [.052, -.405, .116], [.05, .016, .008], ACCENT)], .6, .2)])
 
 
 def wall_window_octagon():
-    hole = lambda n, w, h, ch: clip_plate(n, w, h, .4, ch, HULL_D, at=(0, 0, -.2), mode="sub")
+    def trimmed(g):     # clip_plate's bevel cutters are twice the plate long, which coarsens the size gate's grid
+        for c in g["children"]:
+            if c["name"] in ("bev_x", "bev_y"):
+                i = 1 if c["name"] == "bev_x" else 0
+                c["size"][i] *= .55
+        return g
+    ring = grp("ring", [trimmed(clip_plate("moulding", .64, .9, .045, .19, HULL_L, at=(0, 0, .06), bevel=.022)),
+                        clip_plate("channel_out", .554, .814, .1, .155, HULL_D, at=(0, 0, .08), mode="sub"),
+                        trimmed(clip_plate("inner_lip", .515, .775, .032, .14, HULL, at=(0, 0, .065), bevel=.012)),
+                        seam("joint_top", [0, .42, .1], [.008, .14, .09], .006, mirror="y"),
+                        seam("joint_side", [.29, 0, .1], [.14, .008, .09], .006, mirror="x")])
     hull = [box("slab", [0, 0, .035], [1, 1, .07], HULL),
-            grp("bays", [box("bay", [.401, 0, .075], [.13, .262, .08], HULL_D)], repeat=lin(ny=3, sy=.296), mirror="x", mode="sub"),
-            grp("bay_ribs", [box("r", [.401, 0, .037], [.15, .034, .026], HULL_L, round=.15)], repeat=lin(ny=3, sy=.296), mirror="x"),
-            grp("caps", [box("c", [.13, .464, .075], [.23, .036, .05], HULL_D)], mirror="xy", mode="sub"),
-            clip_plate("moulding", .64, .9, .045, .19, HULL_L, at=(0, 0, .06), bevel=.022),
-            clip_plate("channel_out", .554, .814, .1, .155, HULL_D, at=(0, 0, .08), mode="sub"),
-            clip_plate("inner_lip", .515, .775, .032, .14, HULL, at=(0, 0, .065), bevel=.012),
-            hole("opening", .44, .70, .115),
-            grp("moulding_joints", [box("h", [.29, .13, .1], [.12, .012, .06], DARK), box("v", [0, .42, .1], [.012, .12, .06], DARK)], mirror="xy", mode="seam", blend=.006),
-            seam("edge_line", [0, 0, .07], [.95, .95, .03], .004)]
-    frame = [box("strut", [.323, .148, .068], [.07, .036, .024], FRAME, mirror="xy"),
-             box("gusset", [.262, .385, .068], [.16, .042, .026], HULL_L, rotate=[0, 0, -45], mirror="xy")]
+            grp("bays", [box("bay", [.401, 0, .07], [.13, .262, .08], DARK)], repeat=lin(ny=3, sy=.296), mirror="x", mode="sub"),
+            grp("bay_bars", [box("r", [.401, 0, .063], [.15, .03, .014], HULL_L, round=.15)], repeat=lin(ny=3, sy=.296), mirror="x"),
+            box("caps", [.13, .464, .075], [.23, .036, .05], HULL_D, mirror="xy", mode="sub"),
+            ring,
+            clip_plate("opening", .44, .70, .17, .115, HULL_D, at=(0, 0, -.03), mode="sub")]
+    frame = [box("gusset", [.262, .385, .068], [.16, .042, .026], HULL_L, rotate=[0, 0, -45], mirror="xy")]
     bolts = [bolt("corner", [.465, .465, .069], .014, mirror="xy"), bolt("side", [.297, .2, .104], .011, mirror="xy"),
              bolt("topb", [.09, .428, .104], .011, mirror="xy")]
-    write("wall_window_octagon", "Wall module with an octagonal window opening, 1 x 1 m, back flat on z = 0, tiles on all four sides; glass or a hatch can be set behind the hole. "
-          "Built: slab; three recessed bays each side (one repeat, mirrored) with a rib; stepped octagon moulding (clipped plates) with a dark channel and inner lip; through cut.",
-          [L("Hull", hull, .55, .7), L("Frame", frame, .5, .8), L("Metal", bolts, .35, 1),
+    write("wall_window_octagon", "Wall module with an octagonal window opening, 1 x 1 m, back flat on z = 0, tiles on all four sides. "
+          "Slab with three side bays a side holding a pipe and a cable behind bars; stepped octagon moulding with radial joints; light strips in the reveal.",
+          [L("Hull", hull+frame, .55, .7),
+           # short lengths, not one long cylinder: the size gate pads a long shape far past itself
+           L("Metal", [cyl(f"pipe{i}", [.377, y, .046], .018, .27, STEEL, mirror="x") for i, y in enumerate((-.296, 0, .296))]+bolts, .35, 1),
+           L("Rubber", [cyl(f"cable{i}", [.428, y, .044], .012, .27, RUBBER, mirror="x") for i, y in enumerate((-.296, 0, .296))], .8, 0),
+           L("Light", [box("strip_side", [.219, 0, .04], [.01, .42, .014], LIGHT, mirror="x"),
+                       box("strip_end", [0, .349, .04], [.19, .01, .014], LIGHT, mirror="y")], .4, 0),
            L("Accent", [box("tag", [0, -.425, .105], [.07, .016, .008], ACCENT)], .6, .2)])
 
 
 def armour_hex():
-    R = .48; A = R*math.cos(math.radians(30))
-    E = lambda d: [(90, d, "y"), (30, d, "xy")]
+    A = .48*math.cos(math.radians(30))
     p1, s1 = inlay("in_top", 90, .322, .2, .048, .09, "y")
     p2, s2 = inlay("in_diag", 30, .322, .2, .048, .09, "xy")
-    hull = [poly("rim", E(A), .022, .092, .052, HULL),
-            poly("well", E(.272), .07, .14, 0, DARK, mode="sub"),
-            grp("corner_joints", [box("j", at(60, .4, .08), [.2, .011, .08], DARK, rotate=[0, 0, 60])], mirror="xy", mode="seam", blend=.008),
-            box("side_joint", [.4, 0, .08], [.2, .011, .08], DARK, mode="seam", blend=.008, mirror="x"),
-            p1, p2,
-            poly("face", E(.26), .065, .106, .012, HULL_L),
-            grp("face_step", [box("a", [-.1, .17, .11], [.3, .2, .05], DARK), box("b", [.12, .12, .11], [.16, .14, .05], DARK)], mode="seam", blend=.005),
-            seam("low_line", [0, -.25, .11], [.2, .2, .05], .004)]
+    rim = grp("rim", [hexa("plate", A, .022, .092, HULL), hex_bevel(A, .092, .052, HULL),
+                      grp("corner_joints", [box("j", [0, 0, 0], [.011, .2, .08], DARK)], at=[0, 0, .08], rotate=[0, 0, 30], repeat=rad(6, .4, "z"), mode="seam", blend=.008)])
+    face = grp("face", [hexa("plate", .26, .065, .106, HULL_L), hex_bevel(.26, .106, .012, HULL_L), step_line(.02, -.07, .025)])
     bolts = [bolt("side", [.232, 0, .105], .017, mirror="x"), bolt("diag", [.116, .2, .105], .017, mirror="xy")]
-    write("armour_hex", "Hexagon armour plate, 0.96 m across the points, back flat on z = 0: bolts onto a hull, alone or in a honeycomb cluster. "
-          "Built: frame backing, bevelled hex rim split at the corners, dark groove, raised inner plate with six bolts, six bronze inlays in pockets (mirrored).",
-          [L("Frame", [poly("backing", E(A-.012), 0, .03, 0, FRAME)], .5, .8), L("Hull", hull, .55, .7),
+    write("armour_hex", "Hexagon armour plate, 0.96 m across the points, back flat on z = 0: bolts onto a hull, alone or in a cluster. "
+          "Frame backing, bevelled rim split at the corners, dark groove, raised centre plate with one stepped line and six bolts, six bronze inlays.",
+          [L("Frame", [hexa("backing", A-.012, 0, .03, FRAME)], .5, .8),
+           L("Hull", [rim, hexa("well", .272, .07, .14, DARK, mode="sub"), p1, p2, face], .55, .7),
            L("Metal", [s1, s2]+bolts, .4, 1),
-           L("Accent", [box("tag", [0, -.175, .108], [.08, .02, .008], ACCENT)], .6, .2)])
+           L("Accent", [box("tag", [0, -.15, .108], [.08, .02, .008], ACCENT)], .6, .2)])
 
 
 def panel_honeycomb():
-    p = .212; q = p*3**.5/2
-    E = lambda d: [(0, d, "x"), (60, d, "xy")]
-    def rows(n, sub):
-        return grp(n, [grp("even", [sub("a")], at=[-p/4, 0, 0], repeat=lin(4, 3, 1, p, 2*q)),
-                       grp("odd", [sub("b")], at=[p/4, 0, 0], repeat=lin(4, 2, 1, p, 2*q))])
-    back = rows("backing", lambda n: poly(n, E(p/2+.005), 0, .042, 0, FRAME))
-    tiles = rows("tiles", lambda n: poly(n, E(p/2-.007), .032, .075, .022, HULL))
-    c = lambda i, j: [(i-1.5)*p+(p/4 if j % 2 else -p/4), j*q, .08]
-    lines = [None,
-             grp("lid2", [poly("h", E(.066), .06, .11, 0, DARK)], at=c(3, -1)[:2]+[0], mode="seam", blend=.006),
-             seam("cut_a", [c(2, 1)[0], c(2, 1)[1]+.06, .08], [.09, .06, .05], .004),
-             seam("cut_b", [c(0, -2)[0]-.06, c(0, -2)[1], .08], [.12, .3, .05], .004),
-             grp("sunk", [poly("h", E(.07), .065, .11, 0, HULL_D)], at=c(1, 1)[:2]+[0], mode="sub")]
-    lines[0] = grp("lid", [poly("h", E(.066), .06, .11, 0, DARK)], at=c(1, 0)[:2]+[0], mode="seam", blend=.006)
-    x, y, _ = c(1, 1)
-    plug = poly("plug", E(.052), .055, .08, .008, HULL_L, at=[x, y, 0])
-    bx, by, _ = c(1, 0); cx, cy, _ = c(3, -1)
-    bolts = [bolt("b1", [bx, by+.04, .074], .011), bolt("b2", [bx, by-.04, .074], .011), bolt("b3", [cx+.04, cy, .074], .011), bolt("b4", [cx-.04, cy, .074], .011)]
-    write("panel_honeycomb", "Honeycomb armour panel, about 1 x 1 m with a stepped hexagon outline, back flat on z = 0, mounts as cladding on a hull. "
-          "Built: one hex backing and one bevelled hex tile, each repeated in offset rows (4 wide, 5 high); a sunk tile with a plug, two bolted lids and a few short cuts.",
-          [L("Frame", [back], .5, .8), L("Hull", [tiles]+lines+[plug], .55, .7), L("Metal", bolts, .35, 1),
-           L("Accent", [box("tag", [x, y, .08], [.05, .014, .01], ACCENT)], .6, .2)])
+    p, q = .2, 1/6                       # 5 cells across, 6 rows up: 2% off a regular hexagon, so it tiles 1 x 1
+    apo, sy = .094, q/(p*3**.5/2)
+    cell = lambda: [hexa("cell", apo, .032, .078, HULL_L, flat_top=False, sy=sy), hex_bevel(apo, .078, .022, HULL_L, turn=30)]
+    dark, lit, bolted = [.2, 0], [-.1, q], [-.2, -2*q]
+    tiles = grp("cells", [grp("even", cell(), repeat=lin(6, 4, 1, p, 2*q)), grp("odd", cell(), repeat=lin(5, 3, 1, p, 2*q)),
+                          hexa("sunk", .068, .048, .11, DARK, flat_top=False, at=list(dark), mode="sub"),
+                          hexa("socket", .05, .058, .11, DARK, flat_top=False, at=list(lit), mode="sub"),
+                          box("clip", [0, 0, .05], [1, 1, .2], HULL, mode="intersect")])
+    write("panel_honeycomb", "Honeycomb armour wall panel, exactly 1 x 1 m, back flat on z = 0, tiles on all four sides. "
+          "Square backing; one bevelled hexagon in two offset grids clipped to the square; a sunk dark cell, a bolted cell and a lit cell.",
+          [L("Frame", [box("backing", [0, 0, .02], [1, 1, .04], FRAME)], .5, .8), L("Hull", [tiles], .55, .7),
+           L("Metal", [grp("bolts", [cyl("b", [0, 0, 0], .011, .012, STEEL, axis="z", round=.3)], at=bolted+[.08], repeat=rad(6, .052, "z"))], .35, 1),
+           L("Light", [hexa("lamp", .038, .052, .068, LIGHT, flat_top=False, at=list(lit))], .4, 0),
+           L("Accent", [box("tag", bolted+[.08], [.04, .016, .008], ACCENT)], .6, .2)])
 
 
 def armour_trapezoid():
     H, wb, wt = .35, .48, .25
     t = math.atan2(wb-wt, 2*H); a = math.degrees(t)
     A = wb*math.cos(t) - H*math.sin(t)
-    E = lambda i, clip=True: [(90, H-i, None), (270, H-i, None), (a, A-i, "x")] + ([(-36, .545-i, "x")] if clip else [])
+    I = .128
+    sides = lambda i: [(a, A-i, wb), (-36, .545-i, wb)]
     p1, s1 = inlay("in_top", 90, H-.092, .17, .042, .09)
     p2, s2 = inlay("in_bot", 270, H-.092, .3, .042, .09)
     p3, s3 = inlay("in_side", a, A-.092, .24, .042, .09, "x")
-    I = .128
-    corner = lambda y: (A-I - y*math.sin(t))/math.cos(t)     # x of the inner plate's side edge at height y
-    hull = [poly("rim", E(0), .022, .092, .05, HULL),
-            poly("well", E(I-.012, False), .07, .14, 0, DARK, mode="sub"),
-            grp("corner_joints", [box("top_j", [wt-.04, H-.05, .08], [.18, .011, .08], DARK, rotate=[0, 0, 52]),
-                                  box("bot_j", [wb-.11, -H+.08, .08], [.2, .011, .08], DARK, rotate=[0, 0, -36])], mirror="x", mode="seam", blend=.008),
-            p1, p2, p3,
-            poly("face", E(I, False), .065, .106, .012, HULL_L),
-            grp("face_step", [box("a", [-.1, -.17, .11], [.26, .14, .05], DARK), box("b", [.05, -.2, .11], [.14, .14, .05], DARK)], mode="seam", blend=.005),
-            seam("top_line", [.06, .17, .11], [.012, .14, .05], .004)]
-    yt, yb = H-I-.035, -H+I+.035
-    bolts = [bolt("top", [corner(yt)-.035, yt, .105], .016, mirror="x"), bolt("bot", [corner(yb)-.042, yb, .105], .016, mirror="x")]
-    write("armour_trapezoid", "Trapezoid armour plate, 0.95 m wide at the foot, 0.5 at the head, 0.7 high, back flat on z = 0: bolts onto a hull or a shoulder, pairs head to foot into a band. "
-          "Built: frame backing, bevelled rim with clipped lower corners split by joints, dark groove, raised inner plate with four bolts, bronze inlays in pockets.",
-          [L("Frame", [poly("backing", E(.012), 0, .03, 0, FRAME)], .5, .8), L("Hull", hull, .55, .7),
+    corner = lambda y: (A-I - y*math.sin(t))/math.cos(t)
+    joints = grp("corner_joints", [box("top_j", [wt-.04, H-.05, .08], [.18, .011, .08], DARK, rotate=[0, 0, 52], mirror="x"),
+                                   box("bot_j", [wb-.11, -H+.08, .08], [.2, .011, .08], DARK, rotate=[0, 0, -36], mirror="x")], mode="seam", blend=.008)
+    rim = trap("rim", H, .022, .092, .05, HULL, sides(0), [joints])
+    well = trap("well", H-I+.012, .07, .14, 0, DARK, [(a, A-I+.012, .4)], mode="sub")
+    fh = H-I
+    face = trap("face", fh, .065, .106, .012, HULL_L, [(a, A-I, .3)], [step_line(-.03, -.11, -.055)])
+    yt, yb = fh-.035, -fh+.035
+    slots = grp("vents", [box("slot", [0, 0, 0], [.026, .09, .04], DARK, round=.3, mode="add")], at=[0, .055, .108], repeat=lin(5, 1, 1, .048, 0, 0), mode="sub")
+    face["children"].append(slots)
+    bolts = [head("top", [corner(yt)-.038, yt, .108], .016, mirror="x"), head("bot", [corner(yb)-.042, yb, .108], .016, mirror="x")]
+    write("armour_trapezoid", "Trapezoid armour plate, 0.95 m wide at the foot, 0.5 at the head, 0.7 high, back flat on z = 0: bolts onto a hull or shoulder. "
+          "Frame backing, bevelled rim with clipped lower corners, dark groove, raised centre plate with a vent row and one stepped line, bronze inlays.",
+          [L("Frame", [trap("backing", H-.012, 0, .03, 0, FRAME, [(a, A-.012, wb), (-36, .533, wb)])], .5, .8),
+           L("Hull", [rim, well, p1, p2, p3, face], .55, .7),
            L("Metal", [s1, s2, s3]+bolts, .4, 1),
-           L("Accent", [box("tag", [0, .1, .108], [.08, .02, .008], ACCENT)], .6, .2)])
+           L("Accent", [box("tag", [0, .15, .108], [.08, .02, .008], ACCENT)], .6, .2)])
 
 
 ALL = [panel_nine_tiles, wall_ribbed_kick, wall_window_octagon, armour_hex, panel_honeycomb, armour_trapezoid]

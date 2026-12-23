@@ -196,21 +196,22 @@ def panel_six_plates():
         # clip_plate with short bevel cutters: the validator pads the size by cutter length
         q = ch * 2 ** .5
         return grp(n, [box("plate", [0, 0, d / 2], [w, h, d], c), box("clip", [w / 2, h / 2, d / 2], [q, q, d * 3], c, mode="sub", rotate=[0, 0, 45], mirror="xy"),
-                       box("bev_x", [w / 2, 0, d], [b, h + .04, b], c, mode="sub", rotate=[0, 45, 0], mirror="x"),
+                       box("bev_x", [w / 2, 0, d], [b, h / 2 + .03 if h > .6 else h + .04, b], c, mode="sub", rotate=[0, 45, 0], mirror="x", **({"repeat": lin(1, 2, 1, 0, h / 2, 0)} if h > .6 else {})),
                        box("bev_y", [0, h / 2, d], [w + .04, b, b], c, mode="sub", rotate=[45, 0, 0], mirror="y")], at=at)
     g = .008                                     # half gap: joints are 16 mm, half at the tile edges
-    cells = [("tall", -.5, -1 / 6, -.5, .5, .08), ("wide", -1 / 6, .5, 0, .5, .095), ("low_mid", -1 / 6, 1 / 6, -.5, 0, .08), ("low_right", 1 / 6, .5, -.5, 0, .08)]
+    # a plate over about 2:1 throws the validator's size off, so the tall one is half the tile wide
+    cells = [("tall", -.5, 0, -.5, .5, .08), ("wide", 0, .5, 0, .5, .095), ("low_mid", 0, .3, -.5, 0, .08), ("low_right", .3, .5, -.5, 0, .08)]
     hull = [box("back", [0, 0, .02], [1.0, 1.0, .04], DARK)]
     metal = []
     for n, x0, x1, y0, y1, z in cells:
         cx, cy, w, h = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0 - 2 * g, y1 - y0 - 2 * g
         hull.append(plate(n, w, h, z - .035, HULL_L if n == "wide" else HULL, [cx, cy, .035]))
         metal.append(b4(n + "_bolts", [cx, cy, z], w / 2 - .045, h / 2 - .045, .015))
-    hull += [seam("hatch", [-.333, -.14, .08], [.18, .34, .05], M),
-             grp("step", [box("a", [-.04, .39, .095], [.42, .54, .05], DARK), box("b", [.37, .43, .095], [.46, .54, .05], DARK)], mode="seam", blend=M),
-             box("vents", [.333, -.25, .08], [.16, .024, .05], DARK, mode="sub", blend=.006, chamfer=True, repeat=lin(1, 3, 1, 0, .06, 0))]
-    accent = [box("tag", [-.333, .25, .081], [.09, .026, .008], ACCENT, round=.15)]
-    about = ("1 x 1 m wall panel: four bevelled plates of different size (one tall, one wide and 15 mm higher, two square), each on four bolts, over a dark backing with "
+    hull += [seam("hatch", [-.25, -.14, .08], [.3, .36, .05], M),
+             grp("step", [box("a", [.11, .32, .095], [.24, .4, .05], DARK), box("b", [.37, .34, .095], [.3, .36, .05], DARK)], mode="seam", blend=M),
+             box("vents", [.4, -.25, .08], [.1, .024, .05], DARK, mode="sub", blend=.006, chamfer=True, repeat=lin(1, 3, 1, 0, .06, 0))]
+    accent = [box("tag", [-.25, .25, .081], [.12, .03, .008], ACCENT, round=.15)]
+    about = ("1 x 1 m wall panel: four bevelled plates of different size (one tall half-width, one square and 15 mm higher, two narrow ones below it), each on four bolts, over a dark backing with "
              "16 mm joints (half at the edges, so it tiles). Hatch line, stepped line and vent slots. Flat back on z = 0.")
     return about, [L("Hull", hull, .55, .6), L("Metal", metal, .35, 1), L("Accent", accent, .5, .2)]
 

@@ -1,0 +1,490 @@
+{
+ "about": "Warning beacon. Bolted ribbed base; red dome built as cap, lower ring and four mullions so the lit lamp inside shows against its dark well. Cable gland on the side. Stands on its flange.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "flange",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.025,
+      0
+     ],
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "color": "#9aa0a6",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "base",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.085,
+      0
+     ],
+     "size": [
+      0.33,
+      0.08,
+      0.33
+     ],
+     "color": "#9aa0a6",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "ribs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 8,
+      "radius": 0,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "rib",
+       "brush": "cube",
+       "at": [
+        0.175,
+        0.065,
+        0
+       ],
+       "size": [
+        0.04,
+        0.08,
+        0.034
+       ],
+       "color": "#9aa0a6",
+       "round": 0.15,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "seat",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "size": [
+      0.3,
+      0.04,
+      0.3
+     ],
+     "color": "#62686f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "well",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      0.24,
+      0.02,
+      0.24
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "spindle",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.265,
+      0
+     ],
+     "size": [
+      0.06,
+      0.15,
+      0.06
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "lamp_foot",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.208,
+      0
+     ],
+     "size": [
+      0.17,
+      0.02,
+      0.17
+     ],
+     "color": "#3a3e44",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "gland_nut",
+     "brush": "polygon",
+     "at": [
+      -0.198,
+      0.085,
+      0
+     ],
+     "size": [
+      0.044,
+      0.03,
+      0.044
+     ],
+     "color": "#62686f",
+     "round": 0,
+     "blend": 0,
+     "points": 6,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "flange_bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 8,
+      "radius": 0.18,
+      "axis": "y"
+     },
+     "rotate": [
+      0,
+      22.5,
+      0
+     ],
+     "children": [
+      {
+       "name": "nut",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.056,
+        0
+       ],
+       "size": [
+        0.03,
+        0.022,
+        0.03
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "top_screw",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.452,
+      0
+     ],
+     "size": [
+      0.044,
+      0.018,
+      0.044
+     ],
+     "color": "#c4c8cb",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "gland_collar",
+     "brush": "cylinder",
+     "at": [
+      -0.17500000000000002,
+      0.085,
+      0
+     ],
+     "size": [
+      0.05499999999999999,
+      0.026,
+      0.05499999999999999
+     ],
+     "color": "#c4c8cb",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lead",
+     "points": [
+      [
+       -0.185,
+       0.085,
+       0,
+       0.016
+      ],
+      [
+       -0.23,
+       0.07,
+       0.02,
+       0.016
+      ],
+      [
+       -0.225,
+       0.016,
+       0.05,
+       0.016
+      ]
+     ],
+     "color": "#303338",
+     "blend": 0,
+     "curvature": 0.7
+    }
+   ]
+  },
+  {
+   "name": "Glass",
+   "roughness": 0.1,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "lower_ring",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.175,
+      0
+     ],
+     "size": [
+      0.276,
+      0.04,
+      0.276
+     ],
+     "color": "#c23a2c",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "dome_cap",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.375,
+      0
+     ],
+     "profile": [
+      [
+       0.13,
+       -0.04
+      ],
+      [
+       0.125,
+       0.005
+      ],
+      [
+       0.1,
+       0.045
+      ],
+      [
+       0.055,
+       0.07
+      ],
+      [
+       0,
+       0.078
+      ]
+     ],
+     "color": "#c23a2c",
+     "blend": 0
+    },
+    {
+     "name": "mullions",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 4,
+      "radius": 0,
+      "axis": "y"
+     },
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "mullion",
+       "brush": "cube",
+       "at": [
+        0.118,
+        0.265,
+        0
+       ],
+       "size": [
+        0.024,
+        0.16,
+        0.03
+       ],
+       "color": "#c23a2c",
+       "round": 0.25,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "cap_lip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.34,
+        0
+       ],
+       "size": [
+        0.274,
+        0.022,
+        0.274
+       ],
+       "color": "#8a2a24",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Light",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lamp",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.262,
+      0
+     ],
+     "size": [
+      0.144,
+      0.11,
+      0.144
+     ],
+     "color": "#ffc9a8",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "lamp_bars",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 10,
+      "radius": 0,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        0.072,
+        0.262,
+        0
+       ],
+       "size": [
+        0.012,
+        0.085,
+        0.014
+       ],
+       "color": "#fff6dc",
+       "round": 0.4,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      0,
+      0.085,
+      0.165
+     ],
+     "size": [
+      0.07,
+      0.03,
+      0.012
+     ],
+     "color": "#d98a2b",
+     "round": 0.1,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

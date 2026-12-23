@@ -1,0 +1,1021 @@
+{
+ "about": "Pipe harp: two headers (y=0.136 and 0.50) joined by two risers through forged tees; the headers sweep back and the risers goose-neck back, so there are two flanged inlets facing -x and four flanged outlets facing -z. Base y=0.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "header0",
+     "brush": "cylinder",
+     "at": [
+      -0.03,
+      0.136,
+      0
+     ],
+     "size": [
+      0.16,
+      0.8,
+      0.16
+     ],
+     "color": "#9aa0a6",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "sweep0",
+     "at": [
+      0.37,
+      0.136,
+      -0.18
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "preset": "torus",
+       "name": "ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "major": 0.18,
+       "minor": 0.08,
+       "axis": "y",
+       "color": "#9aa0a6"
+      },
+      {
+       "name": "part",
+       "brush": "cube",
+       "at": [
+        0.15,
+        0.0,
+        0.15
+       ],
+       "size": [
+        0.3,
+        0.4,
+        0.3
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "header1",
+     "brush": "cylinder",
+     "at": [
+      -0.03,
+      0.5,
+      0
+     ],
+     "size": [
+      0.16,
+      0.8,
+      0.16
+     ],
+     "color": "#9aa0a6",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "sweep1",
+     "at": [
+      0.37,
+      0.5,
+      -0.18
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "preset": "torus",
+       "name": "ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "major": 0.18,
+       "minor": 0.08,
+       "axis": "y",
+       "color": "#9aa0a6"
+      },
+      {
+       "name": "part",
+       "brush": "cube",
+       "at": [
+        0.15,
+        0.0,
+        0.15
+       ],
+       "size": [
+        0.3,
+        0.4,
+        0.3
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "riser",
+     "brush": "cylinder",
+     "at": [
+      0.18,
+      0.398,
+      0
+     ],
+     "size": [
+      0.16,
+      0.524,
+      0.16
+     ],
+     "color": "#9aa0a6",
+     "round": 0,
+     "blend": 0,
+     "axis": "y",
+     "mirror": "x"
+    },
+    {
+     "name": "goose",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "gooseneck",
+       "at": [
+        0.18,
+        0.66,
+        -0.16
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "preset": "torus",
+         "name": "ring",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "major": 0.16,
+         "minor": 0.08,
+         "axis": "x",
+         "color": "#9aa0a6"
+        },
+        {
+         "name": "part",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.15,
+          0.15
+         ],
+         "size": [
+          0.4,
+          0.3,
+          0.3
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tee_low",
+     "brush": "cylinder",
+     "at": [
+      0.18,
+      0.136,
+      0
+     ],
+     "size": [
+      0.21,
+      0.2,
+      0.21
+     ],
+     "color": "#9aa0a6",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "tee_high",
+     "brush": "cylinder",
+     "at": [
+      0.18,
+      0.5,
+      0
+     ],
+     "size": [
+      0.21,
+      0.2,
+      0.21
+     ],
+     "color": "#9aa0a6",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "joint0",
+     "brush": "cylinder",
+     "at": [
+      0.37,
+      0.136,
+      0
+     ],
+     "size": [
+      0.2,
+      0.04,
+      0.2
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "joint1",
+     "brush": "cylinder",
+     "at": [
+      0.37,
+      0.5,
+      0
+     ],
+     "size": [
+      0.2,
+      0.04,
+      0.2
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0.18,
+      0.66,
+      0
+     ],
+     "size": [
+      0.2,
+      0.04,
+      0.2
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "y",
+     "mirror": "x"
+    },
+    {
+     "name": "mid",
+     "brush": "cylinder",
+     "at": [
+      0.18,
+      0.318,
+      0
+     ],
+     "size": [
+      0.2,
+      0.04,
+      0.2
+     ],
+     "color": "#bcc1c5",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "y",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.6,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "inlet0",
+     "at": [
+      -0.43,
+      0.136,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "fl",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        -90,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#767c83",
+         "round": 0.15,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.128,
+          0.12,
+          0.128
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "bolts",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.10880000000000001,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "nut",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.027200000000000002,
+            0.038,
+            0.027200000000000002
+           ],
+           "color": "#c4c8cb",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mouth",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        -90,
+        0
+       ],
+       "children": [
+        {
+         "name": "dark",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.005
+         ],
+         "size": [
+          0.136,
+          0.01,
+          0.136
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "outlet0",
+     "at": [
+      0.55,
+      0.136,
+      -0.18
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "fl",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        180,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#767c83",
+         "round": 0.15,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.128,
+          0.12,
+          0.128
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "bolts",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.10880000000000001,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "nut",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.027200000000000002,
+            0.038,
+            0.027200000000000002
+           ],
+           "color": "#c4c8cb",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mouth",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        180,
+        0
+       ],
+       "children": [
+        {
+         "name": "dark",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.005
+         ],
+         "size": [
+          0.136,
+          0.01,
+          0.136
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "inlet1",
+     "at": [
+      -0.43,
+      0.5,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "fl",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        -90,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#767c83",
+         "round": 0.15,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.128,
+          0.12,
+          0.128
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "bolts",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.10880000000000001,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "nut",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.027200000000000002,
+            0.038,
+            0.027200000000000002
+           ],
+           "color": "#c4c8cb",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mouth",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        -90,
+        0
+       ],
+       "children": [
+        {
+         "name": "dark",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.005
+         ],
+         "size": [
+          0.136,
+          0.01,
+          0.136
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "outlet1",
+     "at": [
+      0.55,
+      0.5,
+      -0.18
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "fl",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        180,
+        0
+       ],
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.272,
+          0.04,
+          0.272
+         ],
+         "color": "#767c83",
+         "round": 0.15,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.02
+         ],
+         "size": [
+          0.128,
+          0.12,
+          0.128
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "bolts",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0.10880000000000001,
+          "axis": "z"
+         },
+         "children": [
+          {
+           "name": "nut",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.04
+           ],
+           "size": [
+            0.027200000000000002,
+            0.038,
+            0.027200000000000002
+           ],
+           "color": "#c4c8cb",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mouth",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        180,
+        0
+       ],
+       "children": [
+        {
+         "name": "dark",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.005
+         ],
+         "size": [
+          0.136,
+          0.01,
+          0.136
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "riser_end",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "e",
+       "at": [
+        0.18,
+        0.8200000000000001,
+        -0.16
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "fl",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          180,
+          0
+         ],
+         "children": [
+          {
+           "name": "disc",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.02
+           ],
+           "size": [
+            0.272,
+            0.04,
+            0.272
+           ],
+           "color": "#767c83",
+           "round": 0.15,
+           "blend": 0,
+           "axis": "z"
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.02
+           ],
+           "size": [
+            0.128,
+            0.12,
+            0.128
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mode": "sub"
+          },
+          {
+           "name": "bolts",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "radial": 8,
+            "radius": 0.10880000000000001,
+            "axis": "z"
+           },
+           "children": [
+            {
+             "name": "nut",
+             "brush": "cylinder",
+             "at": [
+              0,
+              0,
+              0.04
+             ],
+             "size": [
+              0.027200000000000002,
+              0.038,
+              0.027200000000000002
+             ],
+             "color": "#c4c8cb",
+             "round": 0,
+             "blend": 0,
+             "axis": "z"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "mouth",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          180,
+          0
+         ],
+         "children": [
+          {
+           "name": "dark",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0.005
+           ],
+           "size": [
+            0.136,
+            0.01,
+            0.136
+           ],
+           "color": "#3a3e44",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mark",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      0.184,
+      0.05,
+      0.184
+     ],
+     "color": "#d98a2b",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  }
+ ]
+}

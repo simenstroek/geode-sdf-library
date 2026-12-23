@@ -47,3 +47,6 @@ At most 8 lines: per part the directory, candidate number, primitive count, and 
 - Extra pictures you render yourself: put your batch number in the file name; other builders use the same scratch folder.
 - A tilted (`rotate`) shape with its own radial `repeat` may not tilt with each copy: put the tilted shape inside a group and give the GROUP the radial repeat.
 - A seam starts and ends at an edge, a groove or another seam, and sits in one group with only the plate it belongs to; at most two per panel. Wandering lines look like scratches.
+- Accent colour only as a band, latch, handle or flush plate: an orange block sitting on the hull looks like a sticker.
+- PIPE STANDARD (all pipe-like parts): pipe dia 0.16; flange dia 0.272 x 0.04, 8 holes on a 0.218 circle, outer face FLAT, bolts and nuts on the pipe side only, so any two pieces meet flush. Helper in tools/designs/sk_17.py.
+- Lit surfaces: emitter #fffbe6, ring round it #fff0c0 (these two hex values are allowed); pale blue glow #bfe3f2 for plasma only.

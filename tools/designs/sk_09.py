@@ -31,7 +31,6 @@ def six():
     e = .0; cx, cy = .54, .59
     def six_of(n, kids, **k): return grp(n, [grp("cell", kids, repeat=lin(3, 2, 1, cx, cy, 0))], **k)
     hull = [six_of("cans", [zc("can", .16, .86, .235, HULL, round=.04),
-                            zc("can_seam", .40, .415, .4, DARK, mode="seam", blend=.008),
                             zring("band_rear", .22, .30, .258, .2, HULL_L), zring("band_front", .76, .86, .258, .2, HULL_L),
                             zring("throat_collar", .90, .97, .19, .1, HULL_L),
                             bell("bell", .95, 1.40, .10, .215, .035, HULL, 12)]),
@@ -65,8 +64,6 @@ def six():
              cyl("top_flange", [0, .535, z], 1.7*r, .04, BRONZE, repeat=lin(nx=3, sx=cx)),
              grp("rear_bolts", [cyl("nut", [0, 0, 0], .022, .035, STEEL, axis="z")], at=[0, 0, .065], repeat=rad(12, .44, "z")),
              cyl("connector", [.64, 0, .045], .075, .07, BRONZE, axis="z", round=.15, mirror="x"),
-             cyl("connector_pin", [.64, 0, .03], .04, .06, STEEL, axis="z", round=.2, mirror="x"),
-             zc("header_hub", z-.08, z+.08, .085, HULL_L, round=.2),
              six_of("lip_bolts", [grp("n", [cyl("nut", [0, 0, 0], .013, .025, STEEL, axis="z")], at=[0, 0, 1.425], repeat=rad(10, .232, "z"))])]
     acc = [six_of("marks", [zring("mark", .66, .70, .242, .22, ACCENT)])]
     return ("Six-thruster cluster, 3 x 2. Bolted flange and clipped backplate on z=0, cross beams and posts holding six banded cans, each with a ribbed "
@@ -106,8 +103,8 @@ def turbofan():
         return grp(n, [zc("body", z-.11, z+.11, rr, c, round=.05), zc("groove", z-.008, z+.008, .8, DARK, mode="seam", blend=.012),
                        cut("teeth", [0, 0, z+.075], [.04, .07, .09], c, repeat=rad(24, rr, "z"))])
     frame = [zc("core", .2, 1.42, .34, HULL_L),
-             drum("drum_low", .76, .50, HULL_L), drum("drum_high", 1.07, .46, BRONZE),
-             grp("rails", [grp("four", [box("rail", [0, 0, .92], [.10, .10, .72], FRAME, round=.1)], repeat=rad(4, .63, "z"))], rotate=[0, 0, 45]),
+             drum("drum_low", .76, .55, HULL_L), drum("drum_high", 1.07, .52, BRONZE),
+             grp("rails", [grp("four", [box("rail", [0, 0, .92], [.07, .06, .72], HULL_L, round=.1)], repeat=rad(4, .65, "z"))], rotate=[0, 0, 45]),
              zc("fan_back", 1.30, 1.40, .59, DARK),
              cyl("tail_cone_plate", [0, 0, .16], .50, .08, FRAME, axis="z", round=.2)]
     metal = [mount(.42),
@@ -206,14 +203,12 @@ def twin():
                            box("step", [.3, .3, .72], [.4, .4, .34], DARK, mode="seam", blend=.01),
                            zring("actuator_ring", 1.16, 1.28, .465, .36, HULL_L)]),
             grp("access_drum", [grp("armour", [box("plate", [.44, 0, .71], [.09, .40, .46], HULL_L, round=.1),
-                                               box("line", [.49, 0, .71], [.06, .28, .34], DARK, mode="seam", blend=.008),
                                                latch("latch", [.49, -.10, .71], rotate=[0, 90, 0])]),
                                 grp("top_hatch", [box("lid", [0, .435, .72], [.32, .08, .44], HULL_L, round=.1),
                                                   box("slot", [0, .48, .66], [.18, .05, .03], DARK, mode="sub", repeat=lin(nz=4, sz=.06))])], at=[X, 0, 0]),
             grp("saddle", [box("bridge", [0, .02, .66], [.36, .50, .72], HULL, round=.08),
                            box("spine", [0, .29, .66], [.24, .09, .60], HULL_L, round=.2),
-                           box("hatch_line", [0, .33, .66], [.15, .08, .36], DARK, mode="seam", blend=.01),
-                           box("front_slot", [0, .02, 1.02], [.20, .045, .1], DARK, mode="sub", repeat=lin(ny=4, sy=.09))])]
+                           box("hatch_line", [0, .33, .66], [.15, .08, .36], DARK, mode="seam", blend=.01)])]
     frame = [box("backplate", [0, 0, .12], [1.0, .42, .12], FRAME, round=.08),
              box("cross", [0, -.28, .66], [.5, .1, .5], FRAME, round=.1),
              pair("necks", [zc("rear_cap", .08, .2, .30, FRAME, round=.15), zc("core", 1.06, 1.30, .36, FRAME),
@@ -238,9 +233,7 @@ def twin():
     run = [cyl("run", [0, y2, .64], .055, .68-2*R+.02, STEEL, axis="z"),
            bend("elbow_a", R, .055, "x", [0, y2-R, .30+R], [-.1, 0, -.2], [.1, .2, 0], STEEL),
            bend("elbow_b", R, .055, "x", [0, y2-R, .98-R], [-.1, 0, 0], [.1, .2, .2], STEEL),
-           cyl("stub_a", [0, (y2-R+.42)/2, .30], .055, y2-R-.42+.03, STEEL), cyl("stub_b", [0, (y2-R+.42)/2, .98], .055, y2-R-.42+.03, STEEL),
-           cyl("flange_a", [0, .45, .30], .09, .05, FRAME), cyl("flange_b", [0, .45, .98], .09, .05, FRAME),
-           cyl("coupling", [0, y2, .64], .075, .10, HULL_L, axis="z", round=.15)]
+           cyl("stub_a", [0, (y2-R+.42)/2, .30], .055, y2-R-.42+.03, STEEL), cyl("stub_b", [0, (y2-R+.42)/2, .98], .055, y2-R-.42+.03, STEEL)]
     metal.append(grp("pipe_drum", [grp("turn", run, rotate=[0, 0, 32])], at=[-X, 0, 0]))
     metal.append(grp("saddle_pipes", [grp("one", pipe, at=[.13, 0, 0])], mirror="x"))
     acc = [zring("mark", .86, .91, .448, .41, ACCENT, at=[X, 0, 0])]
@@ -273,8 +266,7 @@ def fans():
                            cut("deck", [0, .29, .56], [.36, .08, .5], HULL_D),
                            grp("steps", [box("a", [.33, .2, .80], [.3, .3, .3], DARK), box("b", [.33, .0, .94], [.2, .3, .3], DARK)], mode="seam", blend=.012, mirror="x")]),
             grp("deck_gear", [box("console", [0, .26, .56], [.30, .07, .42], HULL, round=.1),
-                              box("vent", [0, .30, .48], [.2, .04, .03], DARK, mode="sub", repeat=lin(nz=3, sz=.06)),
-                              box("cap", [0, .30, .68], [.14, .05, .09], HULL_L, round=.2)]),
+                              box("vent", [0, .30, .48], [.2, .04, .03], DARK, mode="sub", repeat=lin(nz=3, sz=.06))]),
             grp("front_hatch", [box("lid", [0, .03, .96], [.34, .30, .05], HULL, round=.15),
                                 box("lid_line", [0, .03, .99], [.26, .22, .04], DARK, mode="seam", blend=.008),
                                 latch("latch", [.09, .03, .995], rotate=[0, 0, 90])])]
