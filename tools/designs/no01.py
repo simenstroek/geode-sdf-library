@@ -30,47 +30,55 @@ def tags(is_, aka, mount, layers, **k):
     return {"schema": 1, "is": is_, "aka": aka, "mount": mount, "setting": ["camp", "battlefield"], **k,
             "layers": {a: ({"material": b} if isinstance(b, str) else b) for a, b in layers.items()}}
 
+def upright(layers, low, Y):
+    """Stand a piece modelled flat (length x, edge +z, face +y) up: length +y, edge +x, face +z. low: its least x, Y: its mid height."""
+    return [{**l, "shapes": [grp("Upright", l["shapes"], at=[0, -low, -Y], rotate=[90, 0, 90])]} for l in layers]
+
 # ---------------------------------------------------------------- sword
 def sword():
     Y = .022
     # outline: hilt at -x, point at +x
     x0, x1, xt = -.27, .34, .52
-    w0, w1 = .048, .037
-    body = [box("bar", [(x0+xt)/2, Y, 0], [xt-x0, .022, .11], STEEL, mode="add")]
+    w0, w1 = .058, .045
+    body = [box("bar", [(x0+xt)/2, Y, 0], [xt-x0, .022, .13], STEEL, mode="add")]
     half = []
     half.append(edge("taper", (x0, w0), (x1, w1), (0, .5), STEEL, y=Y))
     # point: an ogive made of two straight bites
-    pts = [(x1, w1), (.43, .023), (xt, .0)]
-    half += [edge("tip_a", pts[0], pts[1], (.43, .5), STEEL, y=Y), edge("tip_b", pts[1], pts[2], (.5, .5), STEEL, y=Y)]
+    pts = [(x1, w1), (.44, .029), (xt, .0)]
+    half += [edge("tip_a", pts[0], pts[1], (.44, .5), STEEL, y=Y), edge("tip_b", pts[1], pts[2], (.5, .5), STEEL, y=Y)]
     bev = []
     for i, (p, q) in enumerate([((x0, w0), (x1, w1)), (pts[0], pts[1]), (pts[1], pts[2])]):
         for up in (True, False):
             bev.append(bevel(f"bevel{i}{'t' if up else 'b'}", p, q, (p[0], 1), Y+(.003 if up else -.003), 24, STEEL_L, up=up, B=.08))
-    blade_half = grp("half", [box("bar", [(x0+xt)/2, Y, .04], [xt-x0, .022, .08], STEEL), *half, *bev,
+    blade_half = grp("half", [box("bar", [(x0+xt)/2, Y, .04], [xt-x0, .022, .09], STEEL), *half, *bev,
                               box("clip_mid", [(x0+xt)/2, Y, -.5], [2, 1, 1], STEEL, mode="sub")], mirror="z")
-    fuller = [box("fuller_top", [.04, Y+.012, 0], [.66, .012, .030], IRON_L, round=1, mode="sub"),
-              box("fuller_bottom", [.04, Y-.012, 0], [.66, .012, .030], IRON_L, round=1, mode="sub")]
+    fuller = [box("fuller_top", [.035, Y+.0125, 0], [.67, .014, .038], "#585d63", round=.6, mode="sub"),
+              box("fuller_bottom", [.035, Y-.0125, 0], [.67, .014, .038], "#585d63", round=.6, mode="sub")]
     blade = [grp("Blade", [blade_half, *fuller])]
 
     # curved lower guard (ends turned to the blade) and upper guard, lobed pommel
     def curved(n, x, R, t, halfspan, h):
-        return grp(n, [cyl("o", [x+R, Y, 0], R, h, IRON, round=.08), cyl("i", [x+R+.0, Y, 0], R-t, h+.1, IRON, mode="sub"),
+        return grp(n, [cyl("o", [x+R, Y, 0], R, h, IRON, round=.04), cyl("i", [x+R+.0, Y, 0], R-t, h+.1, IRON, mode="sub"),
                        box("span", [x+.05, Y, 0], [.2, h+.05, 2*halfspan], IRON, mode="intersect", round=.0)])
-    iron = [curved("Guard", x0-.022, .17, .030, .104, .044),
+    iron = [curved("Guard", x0-.022, .34, .030, .140, .046),
             box("guard_rib", [x0-.008, Y, 0], [.012, .048, .030], IRON_L, round=.3),
-            curved("Upper_guard", -.425, .20, .026, .055, .044),
-            grp("Pommel", [cyl("lobe_mid", [-.432, Y, 0], .028, .040, IRON_L, round=.45),
-                           box("mid_base", [-.425, Y, 0], [.02, .040, .056], IRON_L, round=.1),
-                           cyl("lobe_side", [-.423, Y, .034], .019, .036, IRON_L, round=.45, mirror="z"),
-                           box("lobe_slot", [-.445, Y, .021], [.05, .1, .0055], IRON_D, mode="sub", mirror="z")]),
-            cyl("rivet", [-.412, Y+.021, .032], .008, .008, STEEL, round=.5, mirror="z")]
+            curved("Upper_guard", -.425, .30, .028, .074, .048),
+            grp("Pommel", [cyl("lobe_1", [-.458, Y, 0], .024, .046, IRON_L, round=.35),
+                           box("base", [-.430, Y, 0], [.028, .044, .120], IRON_L, round=.15),
+                           cyl("lobe_2", [-.446, Y, .033], .0185, .042, IRON_L, round=.35, mirror="z"),
+                           cyl("lobe_3", [-.432, Y, .059], .0145, .038, IRON_L, round=.35, mirror="z"),
+                           box("slot_a", [-.464, Y, .0205], [.050, .1, .006], IRON_D, mode="sub", rotate=[0, 14, 0]),
+                           box("slot_b", [-.464, Y, -.0205], [.050, .1, .006], IRON_D, mode="sub", rotate=[0, -14, 0]),
+                           box("slot_c", [-.452, Y, .0475], [.040, .1, .006], IRON_D, mode="sub", rotate=[0, 28, 0]),
+                           box("slot_d", [-.452, Y, -.0475], [.040, .1, .006], IRON_D, mode="sub", rotate=[0, -28, 0])]),
+            cyl("rivet", [-.412, Y+.023, .042], .008, .008, STEEL, round=.5, mirror="z")]
     # grip: swelling leather core with a wrap of raised turns
     grip = [grp("Core", [S("cylinder", "core", [-.335, Y, 0], [.040, .14, .048], LEA_D, axis="x")]),
             grp("Turns", [S("cylinder", "turn", [0, 0, 0], [.044, .0125, .054], LEA, axis="x", round=.7)], at=[-.335, Y, 0], repeat=lin(7, 1, 1, .0182, 0, 0))]
-    about = ("Mass: flat blade bar, curved lower and upper guards, grip, three-lobed pommel. Cut: straight taper and two-bite point, lenticular bevels on both faces, wide fuller both faces, slots parting the lobes. "
-             "Repeat: leather turns on the grip, rivets. Symmetry: mirrored in z (lies flat along x). Joints: grip runs into both guards.")
+    about = ("Mass: flat blade bar, curved lower and upper guards, grip, five-lobed pommel. Cut: straight taper and two-bite point, lenticular bevels on both faces, wide fuller both faces, slots parting the lobes. "
+             "Repeat: leather turns on the grip, rivets. Symmetry: mirrored in z (stands point up). Joints: grip runs into both guards.")
     t = tags("sword", ["viking sword", "blade", "norse sword", "broadsword"], "held", {"Steel": "steel", "Iron": "iron", "Leather": "leather"})
-    return about, t, [L("Steel", blade, .3, 1), L("Iron", iron, .45, 1), L("Leather", grip, .85)]
+    return about, t, upright([L("Steel", blade, .3, 1), L("Iron", iron, .45, 1), L("Leather", grip, .85)], -.482, Y)
 
 # ---------------------------------------------------------------- axes
 def axe_head(Y, xe, T, H, nt, nb, cz, sag_t, sag_h, thick):
@@ -86,7 +94,7 @@ def axe_head(Y, xe, T, H, nt, nb, cz, sag_t, sag_h, thick):
         out = (mx+nx*(c*1.1), mz+nz*(c*1.1))
         return [edge(n+"_line", p, q, out, col, y=Y), cyl(n+"_hollow", [mx+nx*(r-sag), Y, mz+nz*(r-sag)], r, .2, col, mode="sub")]
     def plate(n, th, col, band):
-        kids = [box("slab", [xe, Y, .22], [.7, th, .44], col),
+        kids = [box("slab", [xe, Y, .26], [.8, th, .52], col),
                 cyl("edge_curve", [cx, Y, cz], R-.028 if band == "iron" else R, .2, col, mode="intersect")]
         if band == "steel": kids.append(cyl("inner", [cx, Y, cz], R-.032, .3, col, mode="sub"))
         kids += side("toe", nt, T, sag_t, col) + side("heel", nb, H, sag_h, col)
@@ -104,10 +112,10 @@ def spline(n, pts, c, **k):
 def axe_bearded():
     Y = .036
     xe = .29   # head station along the haft
-    web, steel, arc = axe_head(Y, xe, (.115, .265), (-.190, .180), (.038, .028), (-.036, .045), -.06, .030, .068, .022)
+    web, steel, arc = axe_head(Y, xe, (.095, .255), (-.255, .170), (.038, .028), (-.036, .046), -.06, .028, .086, .022)
     for pl, col in ((web, IRON), (steel, STEEL_L)):
-        pl["children"].append(box("tip_trim", [xe+.02, Y, .17], [.40, .2, .5], col, mode="intersect"))
-    web["children"] += [cyl("pierce", [xe-.006, Y, .085], .013, .2, IRON_D, mode="sub"), engraving(Y, .022, arc, xe-.02, .12)]
+        pl["children"].append(box("tip_trim", [xe-.045, Y, .17], [.40, .2, .5], col, mode="intersect"))
+    web["children"] += [cyl("pierce", [xe-.006, Y, .085], .013, .2, IRON_D, mode="sub"), engraving(Y, .022, arc, xe-.04, .14)]
     socket = grp("Socket", [cyl("sleeve", [0, 0, 0], .036, .082, IRON_L, axis="x", round=.08),
                             cyl("rim", [.037, 0, 0], .0385, .012, STEEL, axis="x", round=.3, mirror="x"),
                             box("poll", [0, 0, -.032], [.055, .050, .024], IRON_L, round=.15)], at=[xe, Y, 0])
@@ -122,29 +130,29 @@ def axe_bearded():
         return grp(n, [cyl("turn", [0, 0, 0], r, l/m*.74, LEA, axis="x", round=.5, repeat=lin(m, 1, 1, l/m, 0, 0))], at=[(p[0]+q[0])/2, Y, (p[1]+q[1])/2], rotate=[0, yaw, 0])
     wrap = [turns("Wrap_a", (-.185, .0140), (-.29, -.004), 5, .0275), turns("Wrap_b", (-.292, -.005), (-.348, -.026), 3, .029)]
     about = ("Mass: flat bearded head, socket sleeve, curved haft. Cut: beard and toe bitten out as arcs, convex cutting edge, engraved arc line, pierced hole. Welded steel edge is its own band. "
-             "Repeat: leather turns on the grip. Symmetry: none (one-sided head); lies flat, haft along x, edge toward +z.")
+             "Repeat: leather turns on the grip. Symmetry: none (one-sided head); stands haft down, head up, edge toward +x.")
     t = tags("axe", ["bearded axe", "viking axe", "hatchet", "war axe"], "held", {"Iron": "iron", "Steel": "steel", "Wood": "lumber", "Leather": "leather"})
-    return about, t, [L("Iron", [web, socket], .5, 1), L("Steel", [steel], .3, 1), L("Wood", haft, .75), L("Leather", wrap, .85)]
+    return about, t, upright([L("Iron", [web, socket], .5, 1), L("Steel", [steel], .3, 1), L("Wood", haft, .75), L("Leather", wrap, .85)], -.388, Y)
 
 def axe_broad():
     Y = .046
-    xe = .42
-    web, steel, arc = axe_head(Y, xe, (.200, .350), (-.240, .290), (.050, .028), (-.050, .028), -.09, .060, .078, .026)
-    web["children"] += [engraving(Y, .026, arc, xe, .20),
-                        grp("tri", [cyl("h", [0, 0, 0], .014, .2, IRON_D), cyl("h2", [-.026, 0, -.032], .010, .2, IRON_D), cyl("h3", [.026, 0, -.032], .010, .2, IRON_D)], at=[xe, Y, .18], mode="sub")]
+    xe = .55
+    web, steel, arc = axe_head(Y, xe, (.290, .375), (-.290, .375), (.050, .028), (-.050, .028), -.09, .085, .085, .028)
+    web["children"] += [engraving(Y, .028, arc, xe, .32),
+                        grp("tri", [cyl("h", [0, 0, 0], .014, .2, IRON_D), cyl("h2", [-.026, 0, -.032], .010, .2, IRON_D), cyl("h3", [.026, 0, -.032], .010, .2, IRON_D)], at=[xe, Y, .22], mode="sub")]
     socket = grp("Socket", [cyl("sleeve", [0, 0, 0], .046, .11, IRON_L, axis="x", round=.08),
                             cyl("rim", [.052, 0, 0], .049, .014, STEEL, axis="x", round=.3, mirror="x"),
                             box("poll", [0, 0, -.042], [.066, .064, .03], IRON_L, round=.15),
                             box("lang", [-.09, .028, 0], [.09, .012, .018], IRON_L, round=.2),
                             cyl("nail", [-.115, .032, 0], .010, .012, STEEL, round=.4)], at=[xe, Y, 0])
-    haft = [spline("haft", [[xe+.092, Y, 0, .028], [xe, Y, 0, .030], [.20, Y, -.008, .027], [0, Y, -.004, .026], [-.22, Y, .012, .027], [-.44, Y, .010, .029], [-.55, Y, .006, .032]], WOOD),
+    haft = [spline("haft", [[xe+.092, Y, 0, .028], [xe, Y, 0, .030], [.30, Y, -.008, .027], [.06, Y, -.004, .026], [-.20, Y, .012, .027], [-.45, Y, .010, .029], [-.55, Y, .006, .032]], WOOD),
             box("butt_cut", [-.60, Y, 0], [.07, .1, .1], WOOD_D, mode="sub")]
     collar = [cyl("butt_collar", [-.548, Y, .0062], .034, .028, IRON_D, axis="x", round=.15),
-              cyl("mid_collar", [-.30, Y, .0135], .030, .012, IRON_D, axis="x", round=.3, repeat=lin(2, 1, 1, .045, 0, 0))]
+              cyl("mid_collar", [-.30, Y, .0130], .030, .012, IRON_D, axis="x", round=.3, repeat=lin(2, 1, 1, .045, 0, 0))]
     about = ("Mass: wide fan head on a long haft. Cut: heel and toe bitten as matching arcs, long convex edge, engraved arc and three pierced holes, haft end sawn flat. Steel edge welded on as its own band; iron collars. "
-             "Symmetry: head nearly symmetric about the haft station, haft not; lies flat along x, edge toward +z.")
+             "Symmetry: head nearly symmetric about the haft station, haft not; stands head up, edge toward +x.")
     t = tags("axe", ["broad axe", "dane axe", "battle axe", "great axe"], "held", {"Iron": "iron", "Steel": "steel", "Wood": "lumber"})
-    return about, t, [L("Iron", [web, socket, *collar], .5, 1), L("Steel", [steel], .3, 1), L("Wood", haft, .75)]
+    return about, t, upright([L("Iron", [web, socket, *collar], .5, 1), L("Steel", [steel], .3, 1), L("Wood", haft, .75)], -.566, Y)
 
 # ---------------------------------------------------------------- spear heads
 def leaf(Y, pts, th, deg, col, col_b):
@@ -164,39 +172,53 @@ def spearhead():
     Y = .034
     pts = [(-.02, .014), (.045, .058), (.235, .0)]
     pts = [(-.035, .012), (.008, .050), (.075, .048), (.155, .030), (.245, 0)]
-    blade = [leaf(Y, pts, .024, 20, IRON_L, STEEL_L),
-             S("cylinder", "midrib", [.055, Y, 0], [.028, .25, .020], STEEL, axis="x"),
-             grp("rib_point", [lathe("point", [0, 0, 0], [[.010, -.04], [.006, .02], [.0, .055]], STEEL)], at=[.18, Y, 0], rotate=[0, 0, -90])]
-    sock = [grp("Socket", [lathe("tube", [0, 0, 0], [[.034, -.090], [.030, -.070], [.026, .0], [.019, .065], [.012, .10]], IRON),
+    def midrib(at, h, r):
+        return grp("midrib", [lathe("rib", [0, 0, 0], [[r, -h], [r*.85, 0], [r*.45, h*.65], [0, h]], STEEL)], at=at, rotate=[0, 0, -90])
+    blade = [leaf(Y, pts, .024, 20, IRON_L, STEEL_L), midrib([.055, Y, 0], .14, .0135)]
+    sock = [grp("Socket_body", [grp("Socket", [lathe("tube", [0, 0, 0], [[.034, -.090], [.030, -.070], [.026, .0], [.019, .065], [.012, .10]], IRON),
                            cyl("mouth_ring", [0, -.090, 0], .0345, .016, STEEL, round=.3),
                            cyl("mouth_bead", [0, -.070, 0], .033, .007, IRON_L, round=.5),
                            cyl("band_low", [0, -.005, 0], .030, .008, STEEL, round=.4),
                            cyl("band_high", [0, .012, 0], .029, .008, STEEL, round=.4),
                            cyl("bore", [0, -.10, 0], .025, .09, "#232528", mode="sub")], at=[-.115, Y, 0], rotate=[0, 0, -90]),
-            grp("Studs", [cyl("stud", [0, 0, 0], .0085, .008, STEEL_L, round=.5, repeat=lin(3, 1, 1, .022, 0, 0))], at=[-.150, Y+.028, 0]),
+            *[grp(f"groove{i}", [cyl("o", [0, 0, 0], .05, .0075, IRON_D), cyl("i", [0, 0, 0], r, .1, IRON_D, mode="sub")], at=[x, Y, 0], rotate=[0, 0, -90], mode="sub")
+              for i, (x, r) in enumerate([(-.170, .0255), (-.147, .0245), (-.124, .0235)])],
+        ]),
             cyl("peg", [-.165, Y, .029], .007, .012, IRON_D, axis="z", round=.3, mirror="z")]
-    about = ("Mass: angular leaf blade on a flaring socket tube. Cut: diamond-section bevels both faces, hollow socket mouth. Added: midrib, collars, studs and peg heads. "
-             "Symmetry: blade mirrored in z, socket turned about its axis (lathe). Lies flat along x.")
+    about = ("Mass: angular leaf blade on a flaring socket tube. Cut: diamond-section bevels both faces, hollow socket mouth. Added: midrib, collars, engraved grooves and peg heads. "
+             "Symmetry: blade mirrored in z, socket turned about its axis (lathe). Stands point up.")
     t = tags("spearhead", ["spear point", "lance head", "spear tip", "viking spearhead"], "surface", {"Iron": "iron"})
-    return about, t, [L("Iron", sock + blade, .4, 1)]
+    return about, t, upright([L("Iron", sock + blade, .4, 1)], -.206, Y)
 
 def spear():
     Y = .030
-    pts = [(.80, .016), (.905, .066), (1.135, 0)]
-    blade = [leaf(Y, pts, .024, 16, IRON_L, STEEL_L), S("cylinder", "midrib", [.905, Y, 0], [.030, .27, .022], STEEL, axis="x")]
-    sock = [grp("Socket", [lathe("tube", [0, 0, 0], [[.030, -.09], [.028, -.04], [.022, .04], [.015, .09]], IRON),
-                           cyl("mouth_ring", [0, -.088, 0], .034, .020, STEEL, round=.3),
-                           cyl("neck_ring", [0, .035, 0], .027, .012, STEEL, round=.4)], at=[.72, Y, 0], rotate=[0, 0, -90]),
-            cyl("peg", [.66, Y, .029], .008, .012, IRON_D, axis="z", round=.3, mirror="z"),
-            grp("Butt", [cyl("shoe", [0, 0, 0], .028, .07, IRON, axis="x", round=.15), cyl("shoe_ring", [.035, 0, 0], .030, .012, STEEL, axis="x", round=.4)], at=[-.94, Y, 0])]
-    wood = [cyl("shaft", [-.145, Y, 0], .0235, 1.56, WOOD, axis="x", round=.05),
-            cyl("grain_ring", [-.22, Y, 0], .0245, .012, WOOD_D, axis="x", round=.4, repeat=lin(2, 1, 1, .24, 0, 0))]
-    about = ("Mass: long round ash shaft, narrow leaf blade on a socket, iron butt shoe. Cut: blade outline and diamond bevels. Added: midrib, collars, pegs, two grip rings. "
-             "Symmetry: blade mirrored in z. Lies flat along x.")
-    t = tags("spear", ["lance", "pike", "viking spear", "polearm"], "held", {"Iron": "iron", "Wood": "lumber"})
-    return about, t, [L("Iron", sock + blade, .4, 1), L("Wood", wood, .75)]
+    k, x0 = 1.2, .72
+    X = lambda x: x0+(x-x0)*k
+    pts = [(X(.80), .016*k), (X(.905), .066*k), (X(1.135), 0)]
+    blade = [leaf(Y, pts, .026, 18, IRON_L, STEEL_L),
+             grp("midrib", [lathe("rib", [0, 0, 0], [[.0145, -.17], [.012, 0], [.0065, .10], [0, .16]], STEEL)], at=[X(.905), Y, 0], rotate=[0, 0, -90])]
+    sock = [grp("Socket", [lathe("tube", [0, 0, 0], [[.030*k, -.09*k], [.028*k, -.04*k], [.022*k, .04*k], [.015*k, .09*k]], IRON),
+                           cyl("mouth_ring", [0, -.088*k, 0], .034*k, .020*k, STEEL, round=.3),
+                           cyl("neck_ring", [0, .035*k, 0], .027*k, .012*k, STEEL, round=.4)], at=[x0, Y, 0], rotate=[0, 0, -90]),
+            cyl("peg", [.66, Y, .034], .009, .012, IRON_D, axis="z", round=.3, mirror="z"),
+            grp("Butt", [cyl("shoe", [0, 0, 0], .030, .08, IRON, axis="x", round=.15), cyl("shoe_ring", [.04, 0, 0], .033, .014, STEEL, axis="x", round=.4)], at=[-.94, Y, 0])]
+    wood = [cyl("shaft", [-.145, Y, 0], .025, 1.56, WOOD, axis="x", round=.05)]
+    def binding(n, x, m):
+        return grp(n, [cyl("core", [0, 0, 0], .029, m*.024, LEA_D, axis="x", round=.1),
+                       grp("turns", [cyl("turn", [0, 0, 0], .033, .018, LEA, axis="x", round=.6)], repeat=lin(m, 1, 1, .024, 0, 0))], at=[x, Y, 0])
+    leather = [binding("Binding_head", .50, 6), binding("Binding_grip", -.20, 9)]
+    about = ("Mass: long round ash shaft, narrow leaf blade on a socket, iron butt shoe. Cut: blade outline and diamond bevels. Added: midrib, collars, pegs, two leather bindings. "
+             "Symmetry: blade mirrored in z. Stands point up.")
+    t = tags("spear", ["lance", "pike", "viking spear", "polearm"], "held", {"Iron": "iron", "Wood": "lumber", "Leather": "leather"})
+    return about, t, upright([L("Iron", sock + blade, .4, 1), L("Wood", wood, .75), L("Leather", leather, .85)], -.98, Y)
 
 # ---------------------------------------------------------------- helmet
+def keep_xy(n, p, q, c):
+    """Cutter removing what lies to the +x side of the line p -> q seen from the front (x, y)."""
+    dx, dy = q[0]-p[0], q[1]-p[1]; l = math.hypot(dx, dy); nx, ny = -dy/l, dx/l
+    if nx < 0: nx, ny = -nx, -ny
+    return box(n, [(p[0]+q[0])/2+nx*.1, (p[1]+q[1])/2+ny*.1, .13], [.2, l+.03, .2], c, rotate=[0, 0, math.degrees(math.atan2(ny, nx))], mode="sub")
+
 def helmet_cheek():
     Y0 = .170      # brow band centre
     R = .122
@@ -219,18 +241,24 @@ def helmet_cheek():
     for i, (h, rr) in enumerate([(.045, R+.001), (.092, R-.020), (.130, R-.057)]):
         iron += [on_dome(f"crest_rivet{i}", h, rr, "z"), on_dome(f"side_rivet{i}", h, rr, "x")]
     # spectacle guard: the front of a ring, cut to two eye loops and a nose bar
-    eye = dict(axis="z")
-    spect = grp("Spectacles", [
-        cyl("o", [0, Y0-.06, 0], R+.012, .2, STEEL), cyl("i", [0, Y0-.06, 0], R-.004, .3, STEEL, mode="sub"),
-        grp("outline", [S("cylinder", "loop", [.049, Y0-.040, .12], [.106, .2, .092], STEEL, axis="z", mirror="x"),
-                        box("bridge", [0, Y0-.02, .12], [.06, .03, .2], STEEL),
-                        box("nose", [0, Y0-.072, .12], [.040, .115, .2], STEEL, round=0),
-                        ], mode="intersect"),
-        S("cylinder", "eye_hole", [.048, Y0-.040, .12], [.068, .2, .054], IRON_D, axis="z", mirror="x", mode="sub"),
-        box("nose_flare", [.042, Y0-.125, .12], [.04, .08, .2], STEEL, rotate=[0, 0, -12], mirror="x", mode="sub")])
-    nose = box("nose_ridge", [0, Y0-.062, R+.011], [.012, .10, .012], STEEL_L, round=.3)
-    iron += [spect, nose,
-             grp("Eye_rivets", [ball("rivet", [.089, Y0-.040, math.sqrt((R+.012)**2-.089**2)], .011, STEEL_L), ball("rivet2", [.018, Y0-.012, R+.012], .011, STEEL_L)], mirror="x")]
+    def shell_cut(n, ro, ri, kids, col=STEEL, **k):
+        """A piece of the upright ring between radii ro and ri, cut to the front outline given by kids."""
+        return grp(n, [cyl("o", [0, Y0-.07, 0], ro, .22, col), cyl("i", [0, Y0-.07, 0], ri, .3, col, mode="sub"), grp("outline", kids, mode="intersect")], **k)
+    loop = lambda n, w, h, col=STEEL, **k: S("cylinder", n, [.049, Y0-.042, .12], [w, .2, h], col, axis="z", **k)
+    spect = shell_cut("Spectacles", R+.013, R-.004, [loop("loop", .108, .090, mirror="x"), box("bridge", [0, Y0-.028, .12], [.06, .03, .2], STEEL)])
+    spect["children"].append(loop("eye_hole", .068, .054, IRON_D, mirror="x", mode="sub"))
+    lips = shell_cut("Eye_lips", R+.019, R+.006, [loop("o", .086, .072, STEEL_L), loop("i", .068, .054, STEEL_L, mode="sub")], STEEL_L, mirror="x")
+    brows = shell_cut("Brows", R+.025, R+.006, [S("cylinder", "o", [.048, Y0-.056, .12], [.140, .2, .110], STEEL_L, axis="z"), S("cylinder", "i", [.048, Y0-.064, .12], [.130, .2, .096], STEEL_L, axis="z", mode="sub"),
+                                               box("upper", [.055, Y0+.016, .12], [.11, .085, .3], STEEL_L, mode="intersect")], STEEL_L, mirror="x")
+    # nose guard: a flat tapering tongue ending in a point
+    def nose(n, z, d, w, top, waist, tip, col):
+        half = grp("half", [box("bar", [w/2+.01, (top+tip)/2, z], [w+.02, top-tip, d], col),
+                            keep_xy("side", (w, top), (w*.62, waist), col), keep_xy("point", (w*.62, waist), (0, tip), col),
+                            box("mid", [-.1, (top+tip)/2, z], [.2, .4, .2], col, mode="sub")], mirror="x")
+        return half
+    nose_g = [nose("Nose", R+.014, .016, .025, Y0-.012, Y0-.102, Y0-.140, STEEL), nose("Nose_ridge", R+.022, .010, .010, Y0-.012, Y0-.096, Y0-.128, STEEL_L)]
+    iron += [spect, lips, brows, *nose_g,
+             grp("Eye_rivets", [ball("rivet", [.099, Y0-.042, math.sqrt((R+.012)**2-.099**2)], .012, STEEL_L)], mirror="x")]
     # cheek plates: a side slice of a slightly smaller ring, tapering down to a rounded tip that sweeps forward
     cheek = grp("Cheeks", [grp("side", [
         cyl("o", [0, Y0-.08, 0], R+.008, .2, IRON_L), cyl("i", [0, Y0-.08, 0], R-.008, .3, IRON_L, mode="sub"),
@@ -238,14 +266,19 @@ def helmet_cheek():
         box("under_brow", [.1, Y0-.11, 0], [.2, .2, .3], IRON_L, mode="intersect"),
         cyl("front_scoop", [.1, Y0-.108, .172], .122, .2, IRON_L, axis="x", mode="sub"),
     ])], mirror="x")
+    def cheek_lip(n, centre_z, centre_y, ro, ri, other):
+        return grp(n, [cyl("o", [0, Y0-.08, 0], R+.014, .2, STEEL_L), cyl("i", [0, Y0-.08, 0], R+.002, .3, STEEL_L, mode="sub"),
+                       grp("rim", [cyl("outer", [.1, centre_y, centre_z], ro, .2, STEEL_L, axis="x"), cyl("inner", [.1, centre_y, centre_z], ri, .3, STEEL_L, axis="x", mode="sub")], mode="intersect"),
+                       box("side", [.1, Y0-.11, 0], [.2, .2, .3], STEEL_L, mode="intersect"), other], mirror="x")
+    iron += [cheek_lip("Lip_back", .074, Y0-.012, .158, .146, cyl("front_scoop", [.1, Y0-.108, .172], .122, .2, STEEL_L, axis="x", mode="sub")),
+             cheek_lip("Lip_front", .172, Y0-.108, .135, .122, cyl("sweep", [.1, Y0-.012, .074], .158, .2, STEEL_L, axis="x", mode="intersect"))]
     cheek_riv = grp("Cheek_rivets", [ball("r", [R+.006, Y0-.042, .030], .012, STEEL_L), ball("r2", [R+.006, Y0-.042, -.020], .012, STEEL_L)], mirror="x")
     # neck guard: the back of a flaring cone
     neck = grp("Neck_guard", [lathe("o", [0, Y0-.075, 0], [[R+.040, -.060], [R+.018, -.025], [R+.006, .025], [R+.004, .068]], IRON),
                               lathe("i", [0, Y0-.075, 0], [[R+.025, -.080], [R+.003, -.025], [R-.009, .025], [R-.012, .09]], IRON, mode="sub"),
-                              box("back", [0, Y0-.08, -.135], [.4, .3, .20], IRON, mode="intersect"),
-                              box("centre_cut", [0, Y0-.16, -.15], [.012, .06, .1], IRON, mode="sub")])
+                              box("back", [0, Y0-.08, -.135], [.4, .3, .20], IRON, mode="intersect")])
     iron += [cheek, cheek_riv, neck]
-    about = ("Mass: rounded conical dome, hollow. Cut: eye holes and nose taper in the spectacle guard, scooped cheek plates, notched flaring neck guard. Added: brow, crest and side bands, rivets, knob. "
+    about = ("Mass: rounded conical dome, hollow. Cut: eye holes in the spectacle guard with raised lips, arched brow ridges, a pointed tapering nose guard, scooped cheek plates, notched flaring neck guard. Added: brow, crest and side bands, rivets, knob. "
              "Symmetry: mirrored in x. Joints: bands lie over the dome, guards hang from the brow band. Stands on the cheek tips and neck guard.")
     t = tags("helmet", ["viking helmet", "spectacle helm", "helm", "armour"], "surface", {"Iron": "iron"})
     low = Y0-.165
@@ -288,44 +321,44 @@ def shield_plain():
 
 def shield_painted():
     RED, CREAM, DARK = "#b4503a", "#e2cf9e", "#3a1f18"
-    W, O = .030, .045
-    strands = [(x, y, a, b) for x, y, a, b in [(.235, .165, .105, .085), (.235, -.165, .105, .085), (.235, 0, .100, .110), (.235, 0, .045, .270)]]
-    def ring_paint(n, s, w, col, clip=None, top=0.0):
-        x, y, a, b = s
-        top = top or (.0215 if col == CREAM else .020)
-        z, d = (top+.010)/2, top-.010
-        kids = [S("cylinder", "o", [x, CY+y, z], [2*a+w, d, 2*b+w], col, axis="z"), S("cylinder", "i", [x, CY+y, z], [2*a-w, .2, 2*b-w], col, axis="z", mode="sub")]
-        if clip: kids.append(box("clip", [clip[0], CY+clip[1], z], [.052, .052, .1], col, mode="intersect"))
-        return grp(n, kids)
-    paint = []
-    for i, s in enumerate(strands):
-        paint += [ring_paint(f"edge{i}", s, O, DARK), ring_paint(f"band{i}", s, W, CREAM)]
-    # crossings: walk each strand, give it the top at every other one
-    pts = lambda s, n=1440: [(s[0]+s[2]*math.cos(2*math.pi*k/n), s[1]+s[3]*math.sin(2*math.pi*k/n)) for k in range(n)]
-    crosses = []
-    for i in range(len(strands)):
-        for j in range(i+1, len(strands)):
-            x, y, a, b = strands[j]; P = pts(strands[i])
-            f = [((px-x)/a)**2+((py-y)/b)**2-1 for px, py in P]
-            for k in range(len(P)):
-                if (f[k] < 0) != (f[k-1] < 0): crosses.append((i, j, P[k], k))
-    over = {}
-    for i in range(len(strands)):
-        x, y, a, b = strands[i]
-        mine = sorted([(math.atan2((c[2][1]-y)/b, (c[2][0]-x)/a), n) for n, c in enumerate(crosses) if i in c[:2]])
-        for m, (_, n) in enumerate(mine):
-            over.setdefault(n, i if m % 2 == 0 else (crosses[n][0]+crosses[n][1]-i))
-    for n, (i, j, p, _) in enumerate(crosses):
-        top = over[n]
-        if top == i:  # j was painted later: put i back on top here
-            paint += [ring_paint(f"over_edge{n}", strands[i], O, DARK, p, .0225), ring_paint(f"over{n}", strands[i], W, CREAM, p, .0235)]
+    mid = .215
+    top = [(mid, 0), (.170, .065), (.140, .145), (.165, .250), (.232, .278), (.298, .225), (.292, .138), (.222, .105), (.150, .128), (.100, .172)]
+    ctrl = [(.292, -.212), (.325, -.222), (.343, -.185), (.318, -.143)] + [(2*mid-x, -y) for x, y in reversed(top[1:])] + top
+    def catmull(P, m=4):
+        out = []
+        for i in range(len(P)-1):
+            a, b, c, d = P[max(i-1, 0)], P[i], P[i+1], P[min(i+2, len(P)-1)]
+            for j in range(m):
+                t = j/m
+                out.append(tuple(.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t**3) for k in (0, 1)))
+        return out+[P[-1]]
+    path = catmull(ctrl)
+    n = len(path)
+    width = lambda i: min(1, .35+.65*i/(n*.22))
+    def band(nm, i0, i1, r, col, zt):
+        pts = [[round(path[i][0], 4), round(CY+path[i][1], 4), zt, round(r*width(i), 4)] for i in range(max(i0, 0), min(i1, n))]
+        return grp(nm, [spline("path", pts, col, curvature=0) if False else {"name": "path", "points": pts, "color": col, "blend": 0, "curvature": 0},
+                        box("flat", [.2, CY, (zt+.012)/2], [.5, 1, zt-.012], col, mode="intersect")])
+    W, O = .030, .040
+    paint = [band("edge", 0, n, O, DARK, .0208), band("body", 0, n, W, CREAM, .0220)]
+    near = lambda p: min(range(n), key=lambda i: math.dist(path[i], p))
+    # over at the neck crossing, and its opposite on the body at the tail crossing
+    c1 = near((.150, .128)); c2 = min(range(near((2*mid-.140, -.145))-3, near((2*mid-.140, -.145))+4), key=lambda i: math.dist(path[i], (2*mid-.140, -.145)))
+    for nm, c in (("over_head", c1), ("over_tail", c2)):
+        paint += [band(nm+"_edge", c-4, c+5, O, DARK, .0232), band(nm, c-5, c+6, W, CREAM, .0244)]
+    hx, hy = .088, CY+.182
+    def dab(nm, x, y, w, h, ang, col, zt):
+        return grp(nm, [S("cylinder", "d", [0, 0, 0], [w, zt-.012, h], col, rotate=[90, 0, 0])], at=[x, y, (zt+.012)/2], rotate=[0, 0, ang])
+    paint += [dab("head_edge", hx, hy, .118, .092, -35, DARK, .0226), dab("head", hx, hy, .100, .074, -35, CREAM, .0250),
+              box("mouth", [hx-.040, hy+.030, .024], [.060, .012, .006], DARK, rotate=[0, 0, -35]),
+              dab("eye", hx+.006, hy-.004, .020, .020, 0, DARK, .0262)]
     knot = [{**g, "mirror": "x"} for g in paint]
     wood = planks([RED, "#aa4a34", "#bc583d", "#a34531"], n=6) + handle() + knot
-    straps = [box("strap_h", [0, CY, .0225], [2*RS-.06, .016, .008], IRON_D),
-              box("strap_v", [0, CY, .0228], [.016, 2*RS-.06, .008], IRON_D),
+    straps = [box("strap_h", [0, CY, .0185], [2*RS-.06, .012, .004], IRON_D),
+              box("strap_v", [0, CY, .0186], [.012, 2*RS-.06, .004], IRON_D),
               grp("Back_nails", [ball("nail", [.19, CY, -.069], .022, STEEL)], mirror="x")]
     iron = rim(14) + straps + boss(.084)
-    about = ("Mass: round board of six red planks. Cut: plank gaps. Added: two mirrored painted interlace knots, barely raised, of cream rings with dark edges, over and under at each crossing. Added: iron rim with rivets, thin cross irons, boss, grip on the back. "
+    about = ("Mass: round board of six red planks. Cut: plank gaps. Added: a mirrored pair of painted S serpents, barely raised, cream with dark edges, each with a head and curled tail, crossing itself over and under. Added: iron rim with rivets, thin cross irons, boss, grip on the back. "
              "Symmetry: knot mirrored in x; stands upright facing +z.")
     t = tags("shield", ["painted shield", "viking shield", "round shield", "war shield"], "held",
              {"Wood": {"material": "lumber", "finish": ["painted"]}, "Iron": "iron"})
@@ -334,6 +367,6 @@ def shield_painted():
 PIECES = {"sword": "weapons/sword", "axe_bearded": "weapons/axe_bearded", "axe_broad": "weapons/axe_broad", "spearhead": "weapons/spearhead", "spear": "weapons/spear",
           "helmet_cheek": "armour/helmet_cheek", "shield_plain": "weapons/shield_plain", "shield_painted": "weapons/shield_painted"}
 if __name__ == "__main__":
-    for i in sys.argv[1:] or PIECES:
+    for i in sys.argv[1:] or [p for p in PIECES if p != "shield_plain"]:
         about, t, layers = globals()[i]()
-        (ROOT/"norse/props"/PIECES[i]/"candidates/c01.json").write_text(json.dumps({"about": about, "tags": t, "layers": layers}, indent=1))
+        (ROOT/"norse/props"/PIECES[i]/"candidates/c02.json").write_text(json.dumps({"about": about, "tags": t, "layers": layers}, indent=1))

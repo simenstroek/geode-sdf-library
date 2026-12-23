@@ -13,31 +13,6 @@ def spl(n, pts, r, c, **k):
             "color": c, "blend": 0, "curvature": 1, **k}
 
 
-def cutxy(n, x, y, ang, c=STONE, d=3, **k):
-    """Plane cut in the front view: removes what lies beyond (x, y) in direction ang (degrees from +x)."""
-    return box(n, [x+cos(ang)*d/2, y+sin(ang)*d/2, 0], [d, d*1.6, d], c, rotate=[0, 0, ang], **k)
-
-
-def cutxz(n, x, z, ang, c=STONE, y=1.0, d=3, **k):
-    """Plane cut seen from above: removes beyond (x, z) along (sin ang, cos ang)."""
-    return box(n, [x+sin(ang)*d/2, y, z+cos(ang)*d/2], [d, 6, d], c, rotate=[0, ang, 0], **k)
-
-
-def chunks(items):
-    """Knocked-out corners: (x, y, z, size x, y, z, turn x, y, z)."""
-    return [box(f"chunk{i}", [x, y, z], [a, b, c], STONE, rotate=[rx, ry, rz]) for i, (x, y, z, a, b, c, rx, ry, rz) in enumerate(items)]
-
-
-def lumps(items):
-    """Bulges that break a straight edge: (x, y, width, height, depth, turn) added rounded blocks."""
-    return [box(f"lump{i}", [x, y, -.02], [w, h, d], STONE, rotate=[0, 0, r], round=.22, blend=.03, chamfer=True) for i, (x, y, w, h, d, r) in enumerate(items)]
-
-
-def bites(items):
-    """Nicks in the outline, right through: (x, y, size, turn)."""
-    return [box(f"bite{i}", [x, y, 0], [a, a*1.5, 1.2], STONE, rotate=[0, 0, r]) for i, (x, y, a, r) in enumerate(items)]
-
-
 def spiral(cx, cy, z, r0, r1, turns, end, hand=1, per=8):
     """Points of an Archimedean spiral from r0 (inside) to r1, finishing at angle `end` (degrees). hand 1: anticlockwise outward."""
     m = max(6, round(turns*per)); out = []
@@ -101,63 +76,46 @@ def cross_ringed():
     return about, tags("cross", ["celtic cross", "high cross", "grave cross", "gravestone", "memorial"]), [layer(stone)]
 
 
-# ---------------------------------------------------------------- notched stone
+# ---------------------------------------------------------------- boulders (round 2)
+def planes(items, c=STONE):
+    """Big tilted cuts: (point, outward normal). The flat cap of a fat cylinder is the plane, so any tilt is exact."""
+    out = []
+    for i, (p, n) in enumerate(items):
+        l = math.sqrt(sum(v*v for v in n)); q = [round(a+3*v/l, 4) for a, v in zip(p, n)]
+        out.append({"name": f"facet{i}", "brush": "cylinder", "from": list(p), "to": q, "radius": 2.2, "color": c, "round": 0})
+    return grp("Facets", out, mode="sub", blend=.035)
+
+
 def stone_ogham():
-    zf = .21
-    cuts = [cutxy("base_l", -.42, .25, 172), cutxy("waist_l", -.43, .72, 178), cutxy("sh_l", -.36, 1.38, 159), cutxy("top_l", -.20, 1.72, 128), cutxy("top_m", .02, 1.80, 98),
-            cutxy("top_r", .20, 1.70, 55), cutxy("sh_r", .33, 1.35, 15), cutxy("waist_r", .40, .75, 6), cutxy("base_r", .43, .2, -5),
-            cutxz("fl", -.27, zf, -48), cutxz("fr", .25, zf, 52), cutxz("bl", -.25, -.19, -130), cutxz("br", .30, -.17, 138),
-            box("top_front", [0, 1.95, .38], [2, .5, .4], STONE, rotate=[-32, 0, 0]), box("top_back", [0, 1.93, -.36], [2, .5, .4], STONE, rotate=[36, 0, 0]),
-            box("scar_a", [-.46, 1.05, .22], [.24, .34, .2], STONE_D, rotate=[15, -40, 24]), box("scar_b", [.40, .42, .25], [.2, .24, .18], STONE_D, rotate=[20, 45, -30]),
-            box("scar_c", [.28, 1.52, .24], [.2, .18, .16], STONE_D, rotate=[30, 30, 45]), box("scar_d", [-.3, .12, .24], [.3, .16, .14], STONE_D, rotate=[35, -20, 12]),
-            box("ground", [0, -1, 0], [4, 2, 4], STONE)]
-    cuts[-1:-1] = chunks([(-.46, .55, .26, .26, .5, .2, 6, -42, -6), (-.45, 1.12, .24, .2, .42, .18, -8, -38, 14), (-.30, 1.55, .27, .24, .34, .16, 18, -30, 32), (.42, 1.05, .26, .22, .6, .18, 4, 40, 4),
-                          (.45, .5, .25, .24, .36, .2, -10, 44, -10), (.22, 1.66, .25, .3, .22, .18, 30, 25, -40), (-.08, 1.86, .2, .4, .2, .2, 40, 8, 12), (.36, .06, .24, .3, .2, .16, 34, 30, -15),
-                          (-.42, .9, -.25, .3, .6, .2, 0, 40, 8), (.4, 1.3, -.24, .3, .7, .2, 0, -40, -12), (.0, .5, -.27, .5, .3, .14, 25, 10, 30)])
-    cuts.insert(-1, box("sliver", [.08, 1.80, .23], [.14, .1, .12], STONE, rotate=[0, 0, 20]))
+    zf = .29
+    facets = [((-.45, .45, 0), (-1, -.14, .09)), ((-.40, 1.05, 0), (-1, .36, -.14)), ((-.20, 1.66, .02), (-.66, .74, .12)),
+              ((.02, 1.80, 0), (-.12, 1, -.06)), ((.19, 1.70, 0), (.60, .72, -.16)), ((.37, 1.20, 0), (1, .34, .13)), ((.43, .60, 0), (1, -.06, -.11)),
+              ((0, .9, -.27), (.10, .16, -1)), ((-.25, .5, -.22), (-.56, -.02, -.82)), ((.24, 1.25, -.19), (.60, .30, -.74)), ((0, 1.56, -.18), (-.14, .72, -.68)),
+              ((-.33, 1.3, .25), (-.70, .22, .68)), ((.33, .7, .26), (.66, .10, .74)), ((.05, 1.70, .24), (.14, .68, .72))]
     INK = "#55493a"
-    cuts[-1:-1] = bites([(-.50, .80, .17, 40), (-.43, 1.52, .13, 25), (.50, .50, .15, 52), (.42, 1.48, .14, 36), (-.14, 1.89, .1, 55)])
-    notch = [box("stem", [.0, .94, zf], [.026, 1.28, .07], INK)]
-    for i, (y, side, m) in enumerate([(1.36, -1, 2), (1.22, -1, 3), (1.07, 1, 4), (.82, -1, 1), (.70, -1, 5), (.50, 1, 2), (.385, 1, 3)]):
-        x = {-1: -.075, 1: .075}[side]
-        step = .056
-        notch.append(box(f"n{i}", [x, y, zf], [.15, .024, .07], INK, repeat=lin(1, m, 1, 0, step, 0)) if m > 1 else box(f"n{i}", [x, y, zf], [.15, .024, .07], INK))
-    stone = [box("mass", [0, .93, 0], [.98, 1.9, 2*zf], STONE, round=.08), *lumps([(-.33, .36, .3, .52, .38, -9), (-.29, 1.14, .28, .48, .36, 12), (.29, .98, .3, .62, .37, -7), (.30, .28, .3, .4, .35, 14)]),
-             grp("Rock", cuts, mode="sub", blend=.03, chamfer=True), grp("Notches", notch, mode="sub"),
-             grp("Cracks", [spl("c1", [(.40, .98, zf), (.27, .9, zf), (.25, .78, zf)], .011, GROOVE), spl("c2", [(-.34, .30, zf), (-.2, .2, zf), (-.19, .08, zf)], .012, GROOVE)], mode="sub")]
-    about = "Mass: one upright slab. Cut: tilted planes for the irregular silhouette and facets, a few scars, a stem line with groups of short notches (no real word)."
+    notch = [box("stem", [0, .875, zf], [.036, 1.23, .09], INK)]
+    for i, (y, side, m) in enumerate([(1.40, -1, 2), (1.23, -1, 3), (1.05, 1, 4), (.87, -1, 1), (.69, -1, 4), (.50, 1, 2), (.34, 1, 3)]):
+        k = {"repeat": lin(1, m, 1, 0, .063, 0)} if m > 1 else {}
+        notch.append(box(f"n{i}", [side*.095, y, zf], [.195, .033, .09], INK, **k))
+    stone = [box("mass", [0, .98, 0], [1.0, 1.96, 2*zf], STONE, round=.05), planes(facets), box("ground", [0, -1, 0], [4, 2, 4], STONE, mode="sub"), grp("Notches", notch, mode="sub")]
+    about = "Mass: one thick boulder, wider at the base. Cut: fourteen big tilted planes on every side, a lopsided top, a bold stem line with groups of strokes (no real word) in the flat front."
     return about, tags("standing_stone", ["ogham stone", "menhir", "notched stone", "marker stone", "monolith"]), [layer([grp("Stone_body", stone)])]
 
 
-# ---------------------------------------------------------------- spiral stone
 def stone_spiral():
-    zf = .23
-    cuts = [cutxy("base_l", -.66, .3, 178), cutxy("waist_l", -.63, .9, 169), cutxy("sh_l", -.44, 1.57, 141), cutxy("top_l", -.05, 1.86, 118), cutxy("peak", .24, 2.0, 92),
-            cutxy("top_r", .38, 1.90, 40), cutxy("sh_r", .52, 1.45, 13), cutxy("waist_r", .62, .8, 6), cutxy("base_r", .6, .1, -8),
-            cutxz("fl", -.42, zf, -44), cutxz("fr", .40, zf, 50), cutxz("bl", -.4, -.2, -133), cutxz("br", .42, -.19, 136),
-            box("top_front", [0, 2.18, .42], [2, .55, .45], STONE, rotate=[-30, 0, 0]), box("top_back", [0, 2.12, -.40], [2, .55, .45], STONE, rotate=[36, 0, 0]),
-            box("scar_a", [.60, .50, .24], [.3, .5, .22], STONE_D, rotate=[10, 40, -32]), box("scar_b", [-.55, 1.30, .24], [.22, .3, .18], STONE_D, rotate=[20, -40, 30]),
-            box("scar_c", [-.45, .1, .27], [.35, .22, .16], STONE_D, rotate=[35, -15, 18]),
-            box("ground", [0, -1, 0], [4, 2, 4], STONE)]
-    cuts[-1:-1] = chunks([(-.64, .55, .27, .26, .55, .22, 6, -42, -8), (-.54, 1.14, .29, .2, .4, .16, -8, -36, 20), (-.30, 1.74, .28, .34, .26, .18, 22, -20, 45), (.56, 1.12, .27, .24, .7, .2, 4, 40, 8),
-                          (.62, .42, .24, .3, .4, .24, -12, 46, -14), (.42, 1.76, .27, .26, .34, .18, 28, 30, -35), (.06, 2.02, .2, .36, .18, .22, 40, 6, 14), (.44, .08, .28, .46, .24, .2, 36, 24, -18),
-                          (-.58, 1.0, -.27, .34, .7, .22, 0, 40, 8), (.55, 1.4, -.26, .34, .8, .22, 0, -40, -10), (.0, .55, -.29, .7, .34, .14, 25, 10, 30)])
+    zf = .39
+    facets = [((-.66, .50, 0), (-1, -.12, .08)), ((-.56, 1.20, 0), (-1, .42, -.12)), ((-.20, 1.78, 0), (-.55, .84, .08)),
+              ((.27, 2.02, 0), (-.34, .94, -.05)), ((.36, 1.95, 0), (.72, .68, -.12)), ((.54, 1.40, 0), (1, .34, .10)), ((.68, .70, 0), (1, -.05, -.12)),
+              ((0, 1.0, -.37), (-.08, .17, -1)), ((-.35, .55, -.30), (-.58, -.01, -.81)), ((.36, 1.35, -.26), (.62, .28, -.73)), ((0, 1.75, -.24), (.12, .72, -.68)),
+              ((-.50, 1.45, .33), (-.66, .30, .69)), ((.55, .75, .34), (.66, .08, .75)), ((.14, 1.95, .31), (.18, .70, .70))]
     big = spiral(-.02, 1.07, zf, .045, .39, 3.25, 62, hand=-1, per=10)
-    top = spiral(.20, 1.66, zf, .03, .14, 1.9, 205, hand=1, per=8)   # reversed: from its outside in
-    tail1 = [(.245, 1.375, zf), (.17, 1.45, zf)]
-    s1 = big+tail1+top[::-1]
+    top = spiral(.20, 1.66, zf, .03, .14, 1.9, 205, hand=1, per=8)
+    s1 = big+[(.245, 1.375, zf), (.17, 1.45, zf)]+top[::-1]
     low = spiral(-.24, .46, zf, .03, .14, 1.9, 40, hand=1, per=8)
-    a0 = 232
-    s2 = [(-.02+.345*cos(a), 1.07+.345*sin(a), zf) for a in (200,)]
-    s2 = [(-.02+.39*cos(a0-360+360), 1.07+.39*sin(a0), zf)]
-    s2 = [(-.40, .99, zf), (-.385, .80, zf), (-.27, .66, zf)]+[low[-1]]+low[::-1][1:]
-    carve = grp("Spirals", [spl("big_and_top", s1, .024, GROOVE), spl("low", s2, .024, GROOVE)], mode="sub")
-    cuts[-1:-1] = bites([(-.70, .82, .2, 38), (-.54, 1.52, .15, 20), (.70, 1.02, .16, 50), (.53, 1.66, .15, 30), (.02, 2.10, .11, 58)])
-    cracks = grp("Cracks", [spl("c1", [(.62, .80, zf), (.45, .66, zf), (.33, .42, zf), (.34, .24, zf)], .013, GROOVE), spl("c2", [(.45, .66, zf), (.55, .50, zf)], .012, GROOVE),
-                            spl("c3", [(-.48, 1.42, zf), (-.34, 1.33, zf), (-.32, 1.24, zf)], .011, GROOVE)], mode="sub")
-    stone = [box("mass", [0, 1.05, 0], [1.46, 2.2, 2*zf], STONE, round=.08), *lumps([(.47, .42, .38, .74, .42, 10), (-.47, .42, .36, .5, .4, -13), (-.42, 1.18, .3, .56, .39, 9), (.38, 1.34, .34, .5, .38, -15), (.10, 1.82, .34, .26, .36, -28)]),
-             grp("Rock", cuts, mode="sub", blend=.035, chamfer=True), carve, cracks]
-    about = "Mass: one broad leaning-shouldered slab. Cut: tilted planes for the peaked silhouette and facets, scars, three linked spirals as two tapering-free grooves."
+    s2 = [(-.40, .99, zf), (-.385, .80, zf), (-.27, .66, zf)]+low[::-1]
+    carve = grp("Spirals", [spl("big_and_top", s1, .025, GROOVE), spl("low", s2, .025, GROOVE)], mode="sub")
+    stone = [box("mass", [0, 1.1, 0], [1.46, 2.2, 2*zf], STONE, round=.05), planes(facets), box("ground", [0, -1, 0], [4, 2, 4], STONE, mode="sub"), carve]
+    about = "Mass: one thick boulder, broad at the foot. Cut: fourteen big tilted planes on every side, a lopsided peak, three linked spirals grooved into the flat front."
     return about, tags("standing_stone", ["spiral stone", "menhir", "carved stone", "monolith", "megalith"]), [layer([grp("Stone_body", stone)])]
 
 
@@ -189,34 +147,29 @@ def dolmen_carved():
     return about, tags("trilithon", ["dolmen", "stone gate", "megalith", "standing stones", "portal"]), [layer(stone)]
 
 
-# ---------------------------------------------------------------- pillar
+# ---------------------------------------------------------------- pillar (round 2)
 def pillar_carved():
-    W = .46; h = W/2
-    base = [box("base", [0, .12, 0], [.82, .24, .82], STONE_D, round=.08), box("step", [0, .29, 0], [.66, .12, .66], STONE, round=.1),
-            box("chip", [.42, .22, .40], [.16, .14, .16], STONE_D, rotate=[30, 45, 30], mode="sub"), box("chip2", [-.43, .0, .38], [.2, .14, .14], STONE_D, rotate=[20, 30, 15], mode="sub"),
-            box("crack", [-.2, .12, .41], [.02, .26, .05], GROOVE, rotate=[0, 0, 35], mode="sub")]
-    shaft = [box("lower", [0, .65, 0], [.485, .72, .485], STONE, round=.06, cone=.03), box("upper", [0, 1.43, 0], [W, 1.14, W], STONE, round=.03),
-             grp("Cap", [box("block", [0, 2.08, 0], [W, .18, W], STONE),
-                         grp("slopes", [box("cx", [h, 2.09, 0], [1, .5, 1.2], STONE, rotate=[0, 0, 0], mode="add")], mode="add") if False else
-                         box("px", [h+.19, 2.24, 0], [.5, .34, 1], STONE, rotate=[0, 0, -30], mode="sub"), box("mx", [-h-.19, 2.24, 0], [.5, .34, 1], STONE, rotate=[0, 0, 30], mode="sub"),
-                         box("pz", [0, 2.24, h+.19], [1, .34, .5], STONE, rotate=[30, 0, 0], mode="sub"), box("mz", [0, 2.24, -h-.19], [1, .34, .5], STONE, rotate=[-30, 0, 0], mode="sub")]),
-             box("scar", [.27, .7, .27], [.14, .3, .14], STONE_D, rotate=[8, 45, 10], mode="sub"), box("scar2", [-.26, .45, .26], [.12, .2, .12], STONE_D, rotate=[-10, 45, -15], mode="sub")]
+    W0, W1, Y0, Y1 = .66, .57, .32, 1.86          # shaft width at the foot and under the cap
+    lean = math.degrees(math.atan2((W0-W1)/2, Y1-Y0))
+    base = [box("base", [0, .17, 0], [.98, .34, .98], STONE_D, round=.04),
+            box("bevel_x", [.49, .34, 0], [.13, .13, 1.2], STONE_D, rotate=[0, 0, 45], mode="sub"), box("bevel_mx", [-.49, .34, 0], [.13, .13, 1.2], STONE_D, rotate=[0, 0, 45], mode="sub"),
+            box("bevel_z", [0, .34, .49], [1.2, .13, .13], STONE_D, rotate=[45, 0, 0], mode="sub"), box("bevel_mz", [0, .34, -.49], [1.2, .13, .13], STONE_D, rotate=[45, 0, 0], mode="sub")]
+    sides = lambda k: grp(f"taper{k}", [box("cut", [W0/2+.3, Y0, 0], [.6, 5, 1.4], STONE, rotate=[0, 0, lean])], rotate=[0, 90*k, 0], mode="sub")
+    shaft = [box("block", [0, (Y0+Y1+.2)/2-.01, 0], [W0, Y1+.2-Y0+.02, W0], STONE, round=.03), *[sides(k) for k in range(4)], planes([((W1/2, Y1, 0), (1, 1.9, 0)), ((-W1/2, Y1, 0), (-1, 1.9, 0)), ((0, Y1, W1/2), (0, 1.9, 1)), ((0, Y1, -W1/2), (0, 1.9, -1))])]
+    # one face: a border groove and a chain of three scrolls, built upright on z = 0 and laid onto the leaning face
+    R, cy = .162, (.79, 1.15, 1.51)
+    top = spiral(0, cy[2], 0, .02, R, 1.75, 180, hand=1, per=10)
+    mid = spiral(0, cy[1], 0, .02, R, 1.75, 0, hand=1, per=10)
+    bot = [(-x, 2*cy[1]-y, z) for x, y, z in top]
+    s1 = top+[(-.12, 1.375, 0), (.02, 1.335, 0), (.135, 1.265, 0)]+mid[::-1]
+    s2 = bot+[(.12, .925, 0), (-.02, .965, 0), (-.125, 1.06, 0)]
     def face(k):
-        z = h-.028; y0, y1 = 1.05, 1.90
-        out = [grp("frame", [box("o", [0, 1.475, h], [.36, .95, .07], STONE_D, round=.0), grp("i", [box("b", [0, 1.475, h], [.29, .88, .3], STONE_D)], mode="sub")])]
-        field = box("field", [0, 1.475, h], [.33, .92, .06], STONE_D, mode="sub")
-        a = []
-        for s_ in (1, -1):
-            n = 8
-            a.append(spl(f"s{s_}", [(s_*.085*sin(180*i/4), 1.29+.37*i/n, z+s_*.013*cos(180*i/4)) for i in range(n+1)], .021, STONE_L))
-        a.append(spl("curl_t", [(0, 1.66, z)]+spiral(.012, 1.765, z, .014, .092, 1.6, 255, hand=-1, per=10)[::-1], .019, STONE_L))
-        a.append(spl("curl_b", [(0, 1.29, z)]+spiral(-.012, 1.185, z, .014, .092, 1.6, 75, hand=-1, per=10)[::-1], .019, STONE_L))
-        return field, grp("weave", a)
-    f, w = face(0)
-    turned = [grp(f"Panel_{k}", [f], rotate=[0, 90*k, 0], mode="sub") for k in range(4)]
-    weave = [grp(f"Weave_{k}", [w], rotate=[0, 90*k, 0]) for k in range(4)]
-    stone = [grp("Base", base), grp("Shaft", shaft+turned+weave)]
-    about = "Mass: stepped base, square shaft, low pyramid cap cut by four planes. Cut: chips, a sunk panel on all four faces. Added: two woven strands and end curls in each panel."
+        o = [box("o", [0, 1.15, 0], [.47, 1.17, .05], GROOVE), box("i", [0, 1.15, 0], [.43, 1.13, .3], GROOVE, mode="sub")]
+        # the face leans back from z = W0/2 at Y0
+        lay = grp("lay", [grp("carve", [grp("border", o), spl("chain_a", s1, .026, GROOVE), spl("chain_b", s2, .026, GROOVE)], at=[0, -Y0, 0])], at=[0, Y0, W0/2], rotate=[-lean, 0, 0])
+        return grp(f"Face{k}", [lay], rotate=[0, 90*k, 0], mode="sub")
+    stone = [grp("Base", base), grp("Shaft", shaft+[face(k) for k in range(4)])]
+    about = "Mass: one bevelled base block, a broad square shaft with a slight taper, low pyramid top. Cut: on all four faces a border and a chain of three linked scrolls, 2.6 cm deep."
     return about, tags("standing_stone", ["pillar stone", "carved pillar", "cross shaft", "monument", "obelisk"]), [layer(stone)]
 
 

@@ -150,11 +150,90 @@ def roof_eave_giwa():
             tags("roof", "roof", {"Tile": {"material": "roof_tile"}, "Plaster": {"material": "plaster"}}, aka=["giwa roof", "tiled eave", "wall coping", "roof ridge"], setting=["home", "palace", "town"]),
             [L("Tile", [slope]+ridge, .75), L("Plaster", plaster, .9)])
 
+# ---- round 2 of the four pots (c02): profiles from a natural cubic spline, so the shading has no bands or corners ----
+def nspline(ctrl):
+    """Natural cubic spline r(y) through [(y, r), ...]."""
+    x = [a for a, _ in ctrl]; a = [b for _, b in ctrl]; n = len(x)-1; h = [x[i+1]-x[i] for i in range(n)]
+    l, mu, z, c = [1]*(n+1), [0]*(n+1), [0]*(n+1), [0]*(n+1)
+    for i in range(1, n):
+        al = 3*(a[i+1]-a[i])/h[i]-3*(a[i]-a[i-1])/h[i-1]
+        l[i] = 2*(x[i+1]-x[i-1])-h[i-1]*mu[i-1]; mu[i] = h[i]/l[i]; z[i] = (al-h[i-1]*z[i-1])/l[i]
+    for j in range(n-1, -1, -1): c[j] = z[j]-mu[j]*c[j+1]
+    def f(y):
+        i = max(0, min(n-1, sum(y >= v for v in x)-1)); t = y-x[i]
+        b = (a[i+1]-a[i])/h[i]-h[i]*(c[i+1]+2*c[i])/3
+        return a[i]+b*t+c[i]*t*t+(c[i+1]-c[i])/(3*h[i])*t**3
+    return f
+def turned(n, f, y0, y1, c, off=0, k=21, **kw):
+    ys = [y0+(y1-y0)*i/(k-1) for i in range(k)]
+    return lathe(n, [0, 0, 0], [[round(f(y)+off, 5), round(y, 5)] for y in ys], c, **kw)
+def groove(n, f, y, c, d=.0045, w=.008): return ring(n, y-w/2, y+w/2, f(y)+.012, f(y)-d, c, mode="sub")
+
+DARK, DARK_L, DARK_D = "#412d22", "#573c2d", "#1c110b"
+def small_lugs(f, lo, hi):
+    pt = lambda y, out: [round(f(y)+out, 4), y, 0]
+    m = (lo+hi)/2
+    return grp("Lugs", [spl("lug", [pt(hi, -.006)+[.017], pt(hi-.006, .027)+[.012], pt(m, .039)+[.012], pt(lo+.006, .027)+[.012], pt(lo, -.006)+[.017]], DARK_L, blend=.012)], mirror="x", blend=.012)
+
+def onggi_lidded_2():
+    f = nspline([(0, .188), (.07, .232), (.18, .285), (.31, .325), (.43, .338), (.52, .318), (.59, .272), (.665, .230)])
+    body = [turned("belly", f, 0, .665, DARK), small_lugs(f, .472, .548),
+            ring("raised_band", .418, .442, f(.43)+.009, f(.43)-.03, DARK_L, round=.8), groove("line_a", f, .375, DARK_D), groove("line_b", f, .352, DARK_D)]
+    lid = [lathe("skirt", [0, 0, 0], [[.296, .655], [.262, .695], [.228, .735]], DARK),
+           cyl("lip", [0, .652, 0], .304, .036, DARK_L, round=.55), cyl("cap", [0, .742, 0], .232, .028, DARK, round=.3)]
+    _, tg, _ = onggi_lidded()
+    return ("Mass: one turned belly (spline profile), fullest in the upper third, and a loose lid: flat-topped cap on a sloping skirt with a rolled lip. Cut: two fine grooves. Added: one raised band, two small lug loops blended into the shoulder, mirrored in x.",
+            tg, [L("Stoneware", body, .25), L("Stoneware_lid", lid, .25)])
+
+def onggi_open_2():
+    f = nspline([(0, .162), (.06, .212), (.14, .255), (.23, .275), (.30, .274), (.36, .250), (.41, .205), (.44, .187), (.47, .183), (.505, .193)])
+    inner = nspline([(.042, .10), (.07, .178), (.14, .225), (.23, .246), (.30, .245), (.36, .220), (.41, .177), (.45, .156), (.50, .160), (.58, .166)])
+    s = [turned("belly", f, 0, .505, DARK), small_lugs(f, .305, .38),
+         ring("raised_band", .265, .289, f(.277)+.009, f(.277)-.03, DARK_L, round=.8), groove("line_a", f, .222, DARK_D), groove("line_b", f, .2, DARK_D),
+         ring("rim", .482, .532, .214, .158, DARK_L, round=.75),
+         turned("cavity", inner, .042, .58, DARK_D, mode="sub")]
+    _, tg, _ = onggi_open()
+    return ("Mass: one squat turned belly (spline profile) flowing into a short neck. Cut: the whole inside, two fine grooves. Added: rolled rim, one raised band, two small lug loops blended into the shoulder, mirrored in x.",
+            tg, [L("Stoneware", s, .25)])
+
+def vase_maebyeong_2():
+    f = nspline([(0, .0905), (.02, .084), (.05, .079), (.09, .084), (.14, .103), (.20, .129), (.25, .143), (.29, .143), (.325, .131), (.352, .108), (.372, .075), (.385, .050), (.398, .044)])
+    R = .08
+    flute = spl("flute", [[0, y, round(f(y)+o-R, 4), r] for y, o, r in ((.022, .0075, .0125), (.045, .008, .0125), (.07, .0085, .012), (.095, .0095, .011), (.118, .0125, .01))], CEL_D)
+    s = [turned("body", f, 0, .398, CEL, k=22),
+         grp("flutes", [flute], repeat=rad(16, R), mode="sub", blend=.004),
+         band("foot_clay", .007, f(.007)+.0012, .014, FOOT, t=.02),
+         band("lip", .398, .064, .024, CEL, t=.03, round=.8), band("neck_ring", .378, .058, .007, CEL_D, t=.014, round=.5),
+         cyl("mouth", [0, .39, 0], .034, .09, CEL_D, mode="sub")]
+    _, tg, _ = vase_maebyeong()
+    return ("Mass: one turned body (spline profile): round high shoulder running in one S-curve to the flared foot. Cut: mouth, sixteen soft flutes on the lowest quarter fading upward (one radial repeat). Added: rolled lip, unglazed clay foot.",
+            tg, [L("Stoneware", s, .2)])
+
+def ewer_celadon_2():
+    f = nspline([(.012, .060), (.032, .084), (.058, .098), (.082, .099), (.108, .089), (.134, .068), (.160, .048), (.19, .035), (.23, .030), (.27, .031), (.298, .036)])
+    a = math.radians(33); tip = [-.133, .200]
+    spout = grp("spout", [spl("tube", [[-.068, .078, 0, .030], [-.104, .096, 0, .0205], [-.112, .133, 0, .0135], [-.117, .172, 0, .012], [tip[0], tip[1], 0, .0115]], CEL),
+                          box("tip_cut", [tip[0]-.018*math.sin(a), tip[1]+.018*math.cos(a), 0], [.06, .032, .06], CEL, mode="sub", rotate=[0, 0, 33])], blend=.012)
+    oval = lambda n, w, h, d, **k: S("cylinder", n, [0, 0, 0], [w, d, h], CEL, rotate=[90, 0, 0], **k)
+    handle = grp("handle", [oval("outer", .138, .160, .03, round=.25), oval("inner", .116, .137, .1, mode="sub"),
+                            box("outside", [.05, 0, 0], [.14, .2, .1], CEL, mode="intersect")], at=[.043, .190, 0], blend=.006)
+    s = [turned("body", f, .012, .298, CEL, k=22), cyl("foot", [0, .009, 0], .060, .018, CEL, round=.25), spout, handle,
+         band("lip", .299, .043, .013, CEL, t=.02, round=.8), ball("thumb_stud", [.076, .268, 0], [.015, .015, .022], CEL_D),
+         cyl("mouth", [0, .29, 0], .022, .08, CEL_D, mode="sub"),
+         cyl("spout_mouth", [tip[0], tip[1], 0], .0062, .045, CEL_D, mode="sub", rotate=[0, 0, 33])]
+    _, tg, _ = ewer_celadon()
+    tg["sockets"] = {"spout": {"for": "water", "at": [-.134, .202, 0], "dir": [-.55, .84, 0], "size": .012}}
+    return ("Mass: one turned pear body whose belly and neck are one spline curve. Cut: mouth, spout tip cut off square and bored. Added: short S-curved spout thick at the root, flat strap handle (an oval ring, clipped), foot ring, lip, thumb stud.",
+            tg, [L("Stoneware", s, .2)])
+
+ROUND2 = {"onggi_lidded", "onggi_open", "vase_maebyeong", "ewer_celadon"}
+
 DIRS = {"onggi_lidded": "props/containers", "onggi_open": "props/containers", "vase_maebyeong": "props/ceramics", "ewer_celadon": "props/ceramics",
         "tile_giwa_flat": "architecture/roofs", "tile_giwa_round": "architecture/roofs", "roof_eave_giwa": "architecture/roofs"}
 
 if __name__ == "__main__":
     for i in sys.argv[1:] or DIRS:
-        about, tg, layers = globals()[i]()
-        p = ROOT/"korean"/DIRS[i]/i/"candidates"/"c01.json"; p.parent.mkdir(exist_ok=True)
+        n = "c02" if i in ROUND2 else "c01"
+        about, tg, layers = globals()[i+"_2" if i in ROUND2 else i]()
+        p = ROOT/"korean"/DIRS[i]/i/"candidates"/f"{n}.json"; p.parent.mkdir(exist_ok=True)
         p.write_text(json.dumps({"about": about, "tags": tg, "layers": layers}, indent=1))

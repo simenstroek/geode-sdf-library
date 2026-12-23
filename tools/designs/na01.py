@@ -50,31 +50,25 @@ def jar_pueblo_painted():
     RED, CREAM, BLK = "#bd6143", "#eaddba", "#37302b"
     P = [(.074, 0), (.104, .018), (.142, .065), (.162, .125), (.158, .17), (.132, .22), (.100, .258), (.086, .283), (.085, .305), (.096, .332), (.104, .346)]
     body = lathe("body", [0, 0, 0], [list(p) for p in P], RED, round=0)
+    Z = .15
     cav = lathe("cavity", [0, 0, 0], [[0, .02], [.085, .032], [.128, .07], [.146, .125], [.142, .17], [.117, .218], [.082, .258], [.072, .285], [.071, .305], [.082, .335], [.091, .36]], "#8a3f2e", mode="sub")
-    pat = [band("cream", .078, .304, P, .001, CREAM)]
-    for i, (a, b) in enumerate([(.075, .084), (.090, .095), (.210, .219), (.225, .230), (.288, .294), (.301, .307)]):
-        pat.append(band(f"line{i}", a, b, P, .0022, BLK))
-    pat.append(band("red_line", .282, .288, P, .0022, RED))
-    # shoulder: eight pointed tongues, red with a black edge; black ticks between them
-    def tongue(n, w, y0, y1, c): return box(n, [0, (y0+y1)/2, .12], [w, y1-y0, .12], c, cone=.72)
-    for k in range(8):
-        a = k*45+22.5
-        pat.append(turn(f"tongue_edge{k}", a, [paint("e", [tongue("t", .074, .228, .288, BLK)], P, .0018, BLK)]))
-        pat.append(turn(f"tongue{k}", a, [paint("t", [tongue("t", .056, .228, .276, RED)], P, .003, RED)]))
-        pat.append(turn(f"tick{k}", a+22.5, [paint("k", [box("t", [0, .262, .12], [.013, .055, .12], BLK)], P, .0026, BLK)]))
-    # belly: four running scrolls (two-centre spirals), a sweep and black stair steps between them
-    Y, Z = .152, .15
-    def spiral(nm, w, c):
-        return [half_ring(nm+"a", 0, Y, .047, w, Z, .09, c, True), half_ring(nm+"b", -.008, Y, .039, w, Z, .09, c, False),
-                half_ring(nm+"c", .001, Y, .030, w, Z, .09, c, True), half_ring(nm+"d", -.006, Y, .023, w, Z, .09, c, False),
-                half_ring(nm+"tail", .078, Y, .031, w, Z, .09, c, False)]
-    for k in range(4):
-        a = k*90
-        pat.append(turn(f"scroll_edge{k}", a, [paint("e", spiral("e", .021, BLK), P, .0018, BLK)]))
-        pat.append(turn(f"scroll{k}", a, [paint("s", spiral("s", .0125, RED)+[cyl("eye", [-.001, Y, Z], .009, .09, RED, axis="z")], P, .0032, RED)]))
-        steps = [box(f"st{i}", [-.026+i*.017, .206-i*.0125, .12], [.018, .025, .12], BLK) for i in range(4)]
-        low = [box(f"sl{i}", [-.022+i*.017, .122-i*.0125, .12], [.018, .025, .12], BLK) for i in range(4)]
-        pat.append(turn(f"steps{k}", a+45, [paint("s", steps+low, P, .0026, BLK)]))
+    # one clipped group per colour (black under red), every motif once and repeated round the jar
+    def round_(n, count, R, shapes, a=0): return turn(n, a, [grp("one", shapes, repeat=rad(count, R))])
+    def tongue(w, y0, y1, c): return box("tongue", [0, (y0+y1)/2, 0], [w, y1-y0, .12], c, cone=.72)
+    Y = .152
+    def spiral(w, c):
+        return [half_ring("a", 0, Y, .047, w, 0, .09, c, True), half_ring("b", -.008, Y, .039, w, 0, .09, c, False),
+                half_ring("c", .001, Y, .030, w, 0, .09, c, True), half_ring("d", -.006, Y, .023, w, 0, .09, c, False),
+                half_ring("tail", .078, Y, .031, w, 0, .09, c, False)]
+    lines = [cyl(f"line{i}", [0, (p+q)/2, 0], .4, q-p, BLK) for i, (p, q) in enumerate([(.075, .084), (.090, .095), (.210, .219), (.225, .230), (.288, .294), (.301, .307)])]
+    stairs = lambda n, x, y: [box(f"{n}{i}", [x+i*.017, y-i*.0125, -.03], [.018, .025, .12], BLK) for i in range(4)]
+    black = lines + [round_("tongue_edges", 8, .12, [tongue(.074, .228, .288, BLK)]),
+                     round_("ticks", 8, .12, [box("tick", [0, .262, 0], [.013, .055, .12], BLK)], 22.5),
+                     round_("scroll_edges", 4, Z, spiral(.021, BLK)),
+                     round_("steps", 4, Z, stairs("up", -.026, .206)+stairs("low", -.022, .122), 45)]
+    red = [cyl("red_line", [0, .285, 0], .4, .006, RED), round_("tongues", 8, .12, [tongue(.056, .228, .276, RED)]),
+           round_("scrolls", 4, Z, spiral(.0125, RED)+[cyl("eye", [-.001, Y, 0], .009, .09, RED, axis="z")])]
+    pat = [band("cream", .078, .304, P, .001, CREAM), paint("black_paint", black, P, .002, BLK), paint("red_paint", red, P, .0034, RED)]
     return ("Mass: one lathe jar, narrow foot, round belly, flared neck, hollowed. Paint as thin raised relief: cream ground, black lines, eight shoulder "
             "tongues, four running two-centre scrolls with stair steps between them. Symmetry: four- and eight-fold.",
             {"schema": 1, "is": "jar", "aka": ["pueblo pot", "painted pot", "pottery", "water jar", "olla"], "mount": "ground",
@@ -90,14 +84,14 @@ def bowl_blackware():
     def carve(n, shapes, depth=.0035, c=MAT, **k):
         skin = grp("skin", [cyl("all", [0, .12, 0], .3, .4, c), lathe("keep", [0, 0, 0], off(P, -depth), c, mode="sub")], mode="intersect")
         return grp(n, shapes+[skin])
-    cuts = [grp(f"groove{i}", [carve(f"line{i}", [cyl("b", [0, y, 0], .3, .0055, MAT)], .003)], mode="sub") for i, y in enumerate([.060, .074, .171, .185])]
-    Y, Z, w = .122, .145, .0105
-    for k in range(5):
-        g = [half_ring("a", 0, Y, .032, w, Z, .09, MAT, True), half_ring("b", -.0065, Y, .0255, w, Z, .09, MAT, False), half_ring("c", .001, Y, .018, w, Z, .09, MAT, True),
-             cyl("eye", [-.006, Y, Z], .007, .09, MAT, axis="z"),
-             half_ring("tail", .055, Y+.002, .023, w, Z, .09, MAT, False), half_ring("crest", .083, Y+.004, .018, w*.8, Z, .09, MAT, True)]
-        cuts.append(turn(f"wave{k}", k*72, [carve("w", g)], mode="sub"))
-        cuts.append(turn(f"foam{k}", k*72+40, [carve("f", [box("s1", [-.006, .147, Z], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3), box("s2", [.006, .099, Z], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3)])], mode="sub"))
+    Y, w = .122, .0105
+    lines = [cyl(f"line{i}", [0, y, 0], .3, .0055, MAT) for i, y in enumerate([.060, .074, .171, .185])]
+    wave = [half_ring("a", 0, Y, .032, w, 0, .09, MAT, True), half_ring("b", -.0065, Y, .0255, w, 0, .09, MAT, False), half_ring("c", .001, Y, .018, w, 0, .09, MAT, True),
+            cyl("eye", [-.006, Y, 0], .007, .09, MAT, axis="z"),
+            half_ring("tail", .055, Y+.002, .023, w, 0, .09, MAT, False), half_ring("crest", .083, Y+.004, .018, w*.8, 0, .09, MAT, True)]
+    foam = [box("s1", [-.006, .147, 0], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3), box("s2", [.006, .099, 0], [.052, .008, .09], MAT, rotate=[0, 0, 34], round=.3)]
+    cuts = [grp("grooves", [carve("lines", lines, .003)], mode="sub"),
+            grp("waves", [carve("w", [grp("one", wave, repeat=rad(5, .145)), turn("between", 40, [grp("one", foam, repeat=rad(5, .145))])])], mode="sub")]
     return ("Mass: one lathe bowl, small foot, wide belly, turned-in mouth and lip, hollowed. Cut: four ring lines and a shallow carved band of five "
             "running waves, matte against the polish. Symmetry: five-fold.",
             {"schema": 1, "is": "bowl", "aka": ["black pottery", "blackware pot", "carved bowl", "clay bowl"], "mount": "ground",

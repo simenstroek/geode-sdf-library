@@ -110,7 +110,7 @@ def mask_koruru():
         spl("lips", [(x, y, dome(x, y)+.008+.016*(1-x/.23), .034 if y > .25 else .029) for x, y in lip], W, .008, mirror="x"),
         # eye: lid rim round a sunk almond, tilted up to the temple
         grp("eye", [almond("bed", [0, 0, 0], .056, .112, .12, W, grow=.018, round=.10), almond("lid_cut", [0, 0, .055], .056, .112, .05, WM, mode="sub")],
-            at=[.183, .538, .154], rotate=[-6, 14, -62], mirror="x"),
+            at=[.183, .538, .147], rotate=[-6, 20, -62], mirror="x"),
         outline,
         grp("tongue", [ball("blade", [-.045, 0, 0], [.30, .40, .12], W, mirror="x")], at=[0, .184, .222], rotate=[-15, 0, 0]),
     ]
@@ -123,12 +123,12 @@ def mask_koruru():
     carve += [cut("brow_line", b2, .011)]
     carve += [cut("scroll_brow", spiral(.215, .838, .027, .006, 1.2, 250, -1))]
     # brow: two lines and slanting notches between them (rauponga)
-    lo, hi = offset(brow, -.027)[1:-1], offset(brow, .027)[1:-1]
+    lo, hi = [[p for p in offset(brow, d)[1:] if p[0] < .305] for d in (-.027, .027)]
     carve += [cut("brow_low", lo[::1], .010, .003), cut("brow_high", hi[::1], .010, .003)]
     def notch(n, a, b, r=.0085):
         return rod(n, (*a, z(*a)+.002), (*b, z(*b)+.002), r, WD, mode="sub", mirror="x")
     P = smooth(brow, 3); lo2, hi2 = offset(P, -.014), offset(P, .014)
-    idx = [round(3+i*(len(P)*.86-3)/9) for i in range(10)]
+    idx = [round(3+i*(len(P)*.82-3)/9) for i in range(10)]
     carve += [notch(f"notch{i}", lo2[j], hi2[min(j+2, len(P)-1)]) for i, j in enumerate(idx)]
     # upper lip the same, plain lower lip with one line
     Q = smooth(lip, 3); top = [i for i, p in enumerate(Q) if p[1] > .20 or p[0] > .125]
@@ -137,7 +137,7 @@ def mask_koruru():
     carve += [notch(f"lipcut{i}", a2[min(j+2, len(Q)-1)], b3[j]) for i, j in enumerate(li)]
     # cheekbone, cheek and jaw: spirals
     carve += [cut("cheek", spiral(.268, .305, .050, .007, 1.9, 120, -1)), cut("temple", spiral(.283, .422, .036, .006, 1.4, 170, -1)), 
-              cut("lip_line", [p for p in offset(smooth(lip, 2), .040) if p[1] < .30 and p[0] > .11], .010, .002)]
+              cut("lip_line", [p for p in offset(smooth(lip, 2), .040) if .15 < p[1] < .30 and p[0] > .11], .010, .002)]
     carve += [cut("wing_line", [(.030, .455), (.055, .474), (.088, .462), (.103, .43), (.094, .395)], .010, .003)]
     carve += [cut("cheek_fold", smooth([(.118, .455), (.165, .448), (.215, .463), (.265, .474), (.322, .484)], 1), .0105)]
     carve += [cut("cheek_fold2", smooth([(.122, .424), (.165, .412), (.200, .380)], 1), .0105)]
@@ -146,7 +146,7 @@ def mask_koruru():
     hollow = [ball("hollow", [0, .50, -.02], [.50, .76, .20], WM, mode="sub"), box("wall_side", [0, .5, .5], [2, 2, 1], W, mode="intersect")]
     C1, C2, C3 = "#2f7f93", "#7fc4cc", "#eef1ea"
     eye = grp("eye", [S("cylinder", "ring", [0, 0, 0], [.100, .040, .100], C1, axis="z", round=.25), cyl("cut", [0, 0, .02], .036, .012, C1, axis="z", mode="sub"),
-                      cyl("iris", [0, 0, 0], .029, .044, C2, axis="z", round=.2), ball("pupil", [0, 0, .018], [.032, .032, .026], C3)], at=[.186, .536, .190], rotate=[-6, 14, 0], mirror="x")
+                      cyl("iris", [0, 0, 0], .029, .044, C2, axis="z", round=.2), ball("pupil", [0, 0, .018], [.032, .032, .026], C3)], at=[.186, .536, .184], rotate=[-6, 20, 0], mirror="x")
     about = "Mass: a domed ellipsoid clipped by the shield outline. Cut: eye sockets, mouth, nostrils, hollow back. Added and blended: overhanging brow, bridge and nose wings, lip ring, tongue. Carving: grooves laid on the surface, spirals on cheek and jaw, notched bands (rauponga) on brow and lip, nested arcs on the crown as seams. Mirror x. Shell eyes set into carved almond lids."
     tags = {"schema": 1, "is": "mask", "depicts": "ancestor_face", "aka": ["koruru", "gable mask", "carved face", "tiki mask", "meeting house carving"], "mount": "wall",
             "layers": {"Wood": {"material": "lumber"}, "Shell": {"material": "shell"}}}
@@ -196,7 +196,7 @@ def mask_punu():
                       ball("tragus", [-.012, -.004, .008], [.016, .026, .018], HA, blend=.004), ball("lobe", [-.004, -.038, .006], [.026, .026, .026], HA, blend=.006)],
               at=[.143, .190, .040], rotate=[0, 0, -8], mirror="x")
     crest = grp("crest", [ball("lobe", [.017, .372, .036], [.162, .218, .138], HA)] +
-                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(12)], mirror="x")
+                [cyl(f"comb{i}", [-.055, .285, .05], .078+.0135*i, .4, HD, axis="z", mode="seam", blend=.0055) for i in range(11)] + [box("hairline", [0, .845, 0], [1, 1, 1], HA, mode="intersect")], mirror="x")
     tress = grp("tress", [spl("lobe", [(.080, .322, .030, .038), (.118, .322, .030, .038), (.148, .292, .030, .026), (.166, .250, .030, .010)], HA)] +
                 [cyl(f"comb{i}", [.075, .240, .05], .048+.0125*i, .4, HD, axis="z", mode="seam", blend=.005) for i in range(6)], mirror="x")
     band = spl("band", [(0, .352, .098, .011), (.045, .345, .094, .011), (.085, .320, .080, .011), (.112, .280, .062, .011), (.1215, .235, .050, .011)], HA, mirror="x")
@@ -213,8 +213,8 @@ A, AD, AL = "#a06a38", "#5c3617", "#b27a45"
 def stool_asante():
     """0.62 wide, 0.44 high: curved seat on a pierced post between two notched rings, on a flat base."""
     base_t, y0, y1 = .045, .035, .315
-    seat = grp("seat", [cyl("under", [0, .722, 0], .455, .30, AL, axis="z", round=.02), cyl("scoop", [0, .782, 0], .470, 1, AL, axis="z", mode="sub", blend=.006, chamfer=True),
-                        box("ends", [0, .40, 0], [.584, .6, .32], AL, mode="intersect", blend=.006, round=.02), cyl("roll", [.292, .402, 0], .0235, .32, AL, axis="z", round=.12, blend=.010, mirror="x")])
+    seat = grp("seat", [cyl("under", [0, .722, 0], .455, .33, AL, axis="z", round=.02), cyl("scoop", [0, .782, 0], .470, 1, AL, axis="z", mode="sub", blend=.006, chamfer=True),
+                        box("ends", [0, .40, 0], [.584, .6, .32], AL, mode="intersect", blend=.006, round=.02), cyl("roll", [.288, .391, 0], .0225, .32, AL, axis="z", round=.12, blend=.010, mirror="x")])
     line = [box("end_line", [.262, .42, 0], [.018, .3, .236], AD, mode="seam", blend=.005, mirror="x")]
     motif = [grp("motif", [S("cylinder", "ring", [0, 0, 0], [.040, .2, .040], AD), S("cylinder", "eye", [0, 0, 0], [.016, .3, .016], AD)], at=[.205, .43, 0], repeat=lin(1, 1, 3, 0, 0, .066), mode="seam", blend=.006, mirror="x")]
     ring = grp("rings", [cyl("disc", [0, .175, .098], .185, .050, A, axis="z", round=.12),

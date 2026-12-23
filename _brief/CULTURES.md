@@ -19,7 +19,7 @@ Read once, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/J
 - **Nothing loose.** All parts of one asset touch, or the build fails. A pair of shoes, a mortar with its pestle and a drum with its stick overlap a little where they rest on each other.
 - **Thin things chunky:** cord, strings, straps, fringe and lattice at least 2% of the longest side, and fewer of them than in the picture (5 strings read as 12).
 - **Weave:** coiled baskets are stacked rings (one repeated, with a lathe body behind them). Woven ones are a lathe or box body with a repeated raised pattern of staves and bands: never hundreds of separate strands.
-- **Pattern** (paint, beads, embroidery, inlay) is a few bold shapes in clear colours: a `paint` shape, or a raised or sunk form if it is one in the real thing. Leave it out before it becomes noise.
+- **Pattern** (paint, beads, embroidery, inlay) is a few bold shapes in clear colours: thin raised relief, or a deeper form if it is one in the real thing. Leave it out before it becomes noise.
 - **Carving** is deep, clear cuts: spirals as concentric ring cuts or a tapering groove, interlace as crossing bands with an over and an under. It must read at thumbnail size.
 - **Faces and figures:** big smooth masses blended within the head or body, then crisp cuts for eyelids, nostrils, lips and hair. Mirror them in x. A flat board with holes is a failed mask. Give a face real planes: brow over eye socket, nose bridge, cheeks, lips with volume. The back of a mask is hollowed.
 - No real writing, runes or glyphs. No nudity: figures wear a cloth.
@@ -34,7 +34,7 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 - **Glaze and polish:** low roughness (.2 to .35) on glazed, lacquered and polished layers.
 
 ## Known traps
-- `mode: "paint"` may show nothing in the render: check it. Otherwise make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
+- `mode: "paint"` shows nothing in the render: do not use it. Make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 - `repeat`ed shapes inside a `sub` group: put the repeat on a group. No `"mirror": null`. A `seam` or `sub` that comes first in its group is added as a solid.
 - A shape on the negative side of its own `mirror` vanishes.
