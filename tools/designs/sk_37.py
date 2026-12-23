@@ -40,10 +40,16 @@ def console_desk():
     well = face("kbd_well", a_d, [0, .151, .132], [rb("w", [-.07, -.005, 0], [.40, .17, .016], .006, DARK)], mode="sub", blend=.003)
     back = [cut("service", [0, .22, -.27], [.46, .26, .03], HULL_D, round=.1, blend=.006),
             box("vent", [0, .17, -.262], [.30, .014, .05], DARK, mode="sub", repeat=lin(ny=4, sy=.035))]
-    sides = lines("side_line", [follow("s", side(.34, -.25, -.05, .03, .36), .035, inside=(0, .2, 0), t=.05, c=DARK, corner=.04, cut=[2])], .007)
-    sides2 = lines("side_line_l", [follow("s", side(-.34, -.25, -.05, .03, .36), .035, inside=(0, .2, 0), t=.05, c=DARK, corner=.04, cut=[2])], .007)
+    m = .035      # margin of the sunk side panel: its outline is the desk's profile moved in
+    def inner(n, a, p): return half(n, a, (p[0]-m*math.sin(math.radians(a)), p[1]-m*math.cos(math.radians(a))), HULL_D)
+    def nick(n, y, z, d): return box(n, [0, y, z], [1.2, d, d], HULL, mode="sub", rotate=[45, 0, 0])
+    low = grp("low", [box("t", [0, (m+.21)/2, (-.27+m+.21)/2], [1.2, .21-m, .48-m], HULL_D), inner("deck", a_d, (.10, .27)), nick("toe", m, .21, .034)])
+    up = grp("up", [box("h", [0, (m+.53-m)/2, (-.27+m+.04)/2], [1.2, .53-2*m, .31-m], HULL_D), inner("front", a_s, (.20, .0)), inner("crown", 90-22, (.53, -.19)),
+                    nick("top", .53-m, -.27+m, .05)])
+    sides = grp("side_panel", [grp("outline", [low, up, nick("heel", m, -.27+m, .05)]), box("depth", [.378, .3, 0], [.1, 1, 1], HULL, mode="intersect")],
+                mode="sub", mirror="x", blend=.004)
     nose = panel("lip", quad(.27, -.34, .34, 0, .10), (0, .05, 0), .022, .005, corner=.012)
-    body = grp("shell", [tray, head, well, *back, sides, sides2, nose])
+    body = grp("shell", [tray, head, well, *back, sides, nose])
     fs = [0, .365, -.062]
     bez, glass = screen(.44, .27, .034, x=-.065)
     scr = face("screen", a_s, fs, [bez])
@@ -70,17 +76,20 @@ def emergency_box():
                         cut("brow", [0, .21, .18], [.4, .11, .11], HULL, rotate=[45, 0, 0], blend=.012),
                         cut("cheek", [.13, 0, .18], [.07, .6, .07], HULL, rotate=[0, 45, 0], mirror="x", blend=.012),
                         cut("bay", [0, -.135, .19], [.17, .14, .14], FRAME, round=.12, blend=.01),
+                        grp("cheeks", [grp("c", [box("k", [.108, -.122, .168], [.034, .116, .064], HULL, round=.1),
+                                                 box("chamfer", [.108, -.064, .20], [.1, .042, .042], HULL, mode="sub", rotate=[45, 0, 0]),
+                                                 box("chamfer_low", [.108, -.18, .20], [.1, .042, .042], HULL, mode="sub", rotate=[45, 0, 0])])],
+                            mirror="x", blend=.012),
                         lines("lid", [follow("l", quad(.18, -.095, .095, -.04, .122), .012, inside=(0, 0, 0), t=.05, c=DARK, corner=.025, cut=[2])], .006)], blend=.012)
     lip = box("drip_lip", [0, -.055, .178], [.21, .028, .034], HULL_L, round=.3, blend=.006)
-    guards = grp("guards", [grp("g", [rb("rail", [.112, -.135, .172], [.03, .15, .065], .01, FRAME), nut("n", [.112, -.085, .206]), nut("n2", [.112, -.185, .206])])], mirror="x")
     lock = [cyl("escutcheon", [0, -.135, .125], .056, .024, STEEL, axis="z", round=.15), cyl("boss", [0, -.135, .14], .034, .022, FRAME, axis="z", round=.2)]
     handle = [box("t_bar", [0, -.135, .165], [.105, .032, .032], ACCENT, round=.8, rotate=[0, 0, 28]), cyl("stem", [0, -.135, .152], .014, .03, ACCENT, axis="z")]
     lamp = [cyl("lamp_seat", [0, .215, .075], .036, .02, FRAME, round=.2), ball("lens", [0, .222, .075], [.05, .045, .05], RED)]
     bolts = [bolt("plate_bolts", [.135, .215, .026], .012, mirror="xy"), nut("hood_bolts", [.07, .095, .182], .009, mirror="x")]
     hinge = grp("hinge", [cyl("knuckle", [.06, .128, .182], .009, .036, STEEL, axis="x", mirror="x")])
     return ("Emergency release box, flat back on z=0. Clipped backing plate, a one-piece cast hood with a chamfered brow and a removable lid, "
-            "a deep bay with a turn handle on a steel escutcheon between two bolted guard rails, a red lamp on top.",
-            [L("Hull", [plate, grp("hood_all", [hood, lip])], .55, .5), L("Frame", [guards, lock[1]], .6, .5), L("Metal", [lock[0], *bolts, hinge], .4, .8),
+            "a deep bay with a turn handle on a steel escutcheon between two low guard cheeks cast onto the hood, a red lamp on top.",
+            [L("Hull", [plate, grp("hood_all", [hood, lip])], .55, .5), L("Frame", [lock[1]], .6, .5), L("Metal", [lock[0], *bolts, hinge], .4, .8),
              L("Accent", handle, .5), L("Glass", lamp[1:], .15), L("Rubber", lamp[:1], .8)])
 
 
@@ -196,34 +205,49 @@ def clip_floor(w, d):
 def seat_pilot():
     B = [0, .46, -.17]; tilt = 13      # back pivot and recline
     def back(n, kids, **k): return grp(n, kids, at=B, rotate=[-tilt, 0, 0], **k)
-    pan = grp("pan_shell", [rb("floor", [0, .37, .03], [.54, .07, .47], .03, HULL),
-                            rb("bolster", [.245, .42, .02], [.07, .11, .44], .032, HULL, mirror="x", blend=.02),
-                            rb("nose", [0, .385, .245], [.48, .085, .06], .028, HULL, blend=.02),
-                            cyl("hip", [.262, .43, -.15], .085, .065, HULL, axis="x", mirror="x", round=.2, blend=.015),
-                            lines("flank", [box("o", [0, .385, .08], [.8, .035, .20], DARK, round=1)], .006)])
-    shell = back("back_shell", [grp("s", [rb("spine", [0, .34, -.075], [.46, .70, .085], .04, HULL),
-                                          rb("wing", [.215, .27, -.02], [.07, .47, .13], .032, HULL, mirror="x", blend=.022),
-                                          rb("neck", [0, .70, -.075], [.24, .16, .085], .035, HULL, blend=.04),
-                                          cut("shoulder", [.25, .71, -.08], [.19, .19, .3], HULL, rotate=[0, 0, 45], mirror="x", blend=.025),
-                                          cut("slot", [.085, .59, -.06], [.07, .026, .2], DARK, round=.6, mirror="x", blend=.006),
-                                          lines("cover", [follow("c", quad(-.1175, -.20, .20, .06, .56), .045, inside=(0, .3, 0), t=.06, c=DARK, corner=.05, cut=[2])], .008)])])
-    cush = [grp("seat_pad", [rb("base", [0, .418, .045], [.42, .06, .42], .028, RUBBER), ball("swell", [0, .42, .07], [.40, .085, .36], RUBBER, blend=.03),
-                             rb("thigh", [.115, .43, .12], [.17, .055, .26], .027, RUBBER, mirror="x", blend=.018),
-                             lines("stitch", [box("s", [0, .45, .5], [.012, .2, .9], DARK)], .006)]),
-            back("back_pad", [grp("p", [rb("base", [0, .295, -.015], [.33, .54, .06], .028, RUBBER), ball("lumbar", [0, .17, -.01], [.34, .26, .10], RUBBER, blend=.035),
-                                        ball("upper", [0, .42, -.012], [.32, .24, .085], RUBBER, blend=.035)])]),
+    def ch(n, at, size, rot, **k): return box(n, at, size, HULL, mode="sub", rotate=rot, blend=.003, **k)
+    pan = grp("pan_shell", [box("floor", [0, .37, .03], [.54, .07, .47], HULL),
+                            grp("wing", [box("w", [.24, .43, .02], [.06, .09, .45], HULL), ch("front", [.24, .475, .245], [.2, .09, .09], [45, 0, 0]),
+                                         ch("edge", [.27, .475, 0], [.03, .03, .8], [0, 0, 45])], mirror="x"),
+                            ch("nose", [0, .405, .265], [.7, .05, .05], [45, 0, 0]), ch("chin", [0, .335, .265], [.7, .075, .075], [45, 0, 0]),
+                            ch("keel", [.27, .335, 0], [.06, .06, .8], [0, 0, 45], mirror="x")])
+    shoulder = 23.2                # the side of the shell turns in above the shoulders
+    n_ = (math.cos(math.radians(shoulder)), math.sin(math.radians(shoulder)))
+    shell = back("back_shell", [
+        box("spine", [0, .385, -.075], [.54, .91, .09], HULL),
+        grp("wing", [box("w", [.24, .29, .0], [.06, .48, .14], HULL),
+                     ch("top", [.24, .475+.2*.62, .015+.2*.785], [.2, .4, .6], [51.7, 0, 0]),
+                     ch("low", [.24, .10-.2*.59, .015+.2*.81], [.2, .4, .6], [-54, 0, 0]),
+                     ch("lip", [.27, .29, .07], [.04, .8, .04], [0, 45, 0])], mirror="x"),
+        ch("shoulder", [.21+.2*n_[0], .70+.2*n_[1], -.03], [.4, .8, .6], [0, 0, shoulder], mirror="x"),
+        ch("back_edge", [.27, .38, -.12], [.05, 1.2, .05], [0, 45, 0], mirror="x"),
+        ch("crown", [0, .84, -.12], [.8, .055, .055], [45, 0, 0]),
+        ch("hip", [.27, -.07, -.075], [.11, .11, .3], [0, 0, 45], mirror="x"),
+        ch("slot", [.085, .59, -.07], [.064, .024, .2], [0, 0, 0], mirror="x"),
+        lines("joint", [box("upper", [0, .99, -.07], [1, 1, .5], DARK)], .007)], blend=.02)
+    def seat_shapes(h, c): return [rb("base", [0, .418, .045], [.42+2*h, .06+2*h, .42+2*h], .028+h, c), ball("swell", [0, .42, .07], [.40+2*h, .085+2*h, .36+2*h], c, blend=.03),
+                                   rb("thigh", [.115, .43, .12], [.17+2*h, .055+2*h, .26+2*h], .027+h, c, mirror="x", blend=.018)]
+    def back_shapes(h, c): return [rb("base", [0, .295, -.015], [.33+2*h, .54+2*h, .06+2*h], .028+h, c), ball("lumbar", [0, .17, -.01], [.34+2*h, .26+2*h, .10+2*h], c, blend=.035),
+                                   ball("upper", [0, .42, -.012], [.32+2*h, .24+2*h, .085+2*h], c, blend=.035)]
+    cush = [grp("seat_pad", [*seat_shapes(0, RUBBER), lines("stitch", [box("s", [0, .45, .5], [.012, .2, .9], DARK)], .006)]),
+            back("back_pad", [grp("p", back_shapes(0, RUBBER))]),
             back("head_pad", [grp("p", [rb("base", [0, .715, -.02], [.24, .15, .07], .033, RUBBER), ball("swell", [0, .715, -.005], [.22, .13, .08], RUBBER, blend=.025)])])]
-    straps = back("harness", [box("shoulder", [.085, .40, .031], [.048, .37, .012], HULL_D, round=.3, mirror="x"),
-                              box("over", [.085, .583, .0], [.048, .016, .075], HULL_D, round=.3, mirror="x", rotate=[24, 0, 0]),
-                              box("down", [.052, .15, .044], [.046, .17, .012], HULL_D, round=.3, mirror="x", rotate=[0, 0, -20])])
-    lap = [box("lap", [.12, .463, -.045], [.20, .016, .05], HULL_D, round=.3, mirror="x", rotate=[0, 0, -4]), box("crotch", [0, .464, .03], [.046, .016, .15], HULL_D, round=.3)]
-    buckle = [cyl("buckle", [0, .478, -.045], .042, .026, STEEL, round=.25), cyl("release", [0, .493, -.045], .022, .014, ACCENT, round=.4)]
+    c = HULL_D
+    straps = back("harness", [grp("skin", [grp("grown", back_shapes(.007, c)),
+                                           grp("cut", [box("shoulder", [.085, .405, .1], [.048, .35, .2], c, mirror="x"),
+                                                       box("down", [.052, .14, .1], [.046, .20, .2], c, mirror="x", rotate=[0, 0, -20])], mode="intersect")]),
+                              box("over", [.085, .578, -.02], [.048, .014, .09], c, mirror="x", rotate=[21, 0, 0])])
+    lap = [grp("lap", [grp("grown", seat_shapes(.007, c)),
+                       grp("cut", [box("across", [0, .53, -.045], [.44, .2, .05], c), box("crotch", [0, .53, .03], [.046, .2, .15], c)], mode="intersect")])]
+    buckle = [cyl("buckle", [0, .468, -.045], .042, .026, STEEL, round=.25), cyl("release", [0, .483, -.045], .022, .014, ACCENT, round=.4)]
     pivot = grp("pivots", [cyl("cap", [.298, .43, -.15], .058, .024, FRAME, axis="x", round=.2), cyl("pin", [.314, .43, -.15], .022, .014, STEEL, axis="x", round=.3),
                            grp("n", [cyl("nut", [.311, 0, .0], .007, .008, STEEL, axis="x")], at=[0, .43, -.15], repeat=rad(6, .04, "x"))], mirror="x")
-    arms = grp("arms", [rb("post", [.305, .54, -.15], [.04, .22, .065], .014, FRAME), rb("beam", [.315, .645, .0], [.062, .045, .38], .016, FRAME, blend=.016),
-                        cyl("elbow", [.305, .645, -.15], .042, .05, FRAME, axis="x", round=.15, blend=.012)], mirror="x")
-    armpad = grp("arm_pads", [rb("pad", [.315, .678, -.01], [.072, .034, .29], .016, RUBBER), ball("swell", [.315, .68, -.01], [.068, .042, .27], RUBBER, blend=.012)], mirror="x")
-    grip = [cyl("grip_stem", [.315, .675, .165], .013, .03, STEEL), rb("grip", [.315, .725, .17], [.036, .09, .038], .017, RUBBER), cyl("grip_cap", [.315, .772, .17], .012, .012, RED, round=.5)]
+    arms = grp("arms", [rb("post", [.31, .54, -.15], [.05, .23, .085], .008, FRAME),
+                        {"name": "gusset", "brush": "cube", "at": [.31, .585, -.095], "size": [.032, .13, .045], "rotate": [42, 0, 0], "color": FRAME, "round": .1, "blend": .02},
+                        cyl("boss", [.31, .43, -.15], .05, .055, FRAME, axis="x", round=.1, blend=.015),
+                        rb("beam", [.315, .645, .0], [.082, .068, .39], .012, FRAME, blend=.02)], mirror="x")
+    armpad = grp("arm_pads", [rb("pad", [.315, .69, -.01], [.09, .036, .29], .017, RUBBER), ball("swell", [.315, .692, -.01], [.086, .046, .27], RUBBER, blend=.012)], mirror="x")
+    grip = [cyl("grip_stem", [.315, .69, .17], .013, .03, STEEL), rb("grip", [.315, .742, .17], [.036, .09, .038], .017, RUBBER), cyl("grip_cap", [.315, .789, .17], .012, .012, RED, round=.5)]
     lever = [cyl("lever_rod", [.30, .34, .12], .009, .10, STEEL, axis="x"), cyl("lever_grip", [.355, .34, .12], .017, .075, ACCENT, axis="x", round=.45)]
     ped = grp("pedestal", [rb("column", [0, .21, -.01], [.30, .27, .28], .02, FRAME), rb("saddle", [0, .325, .0], [.38, .05, .36], .016, FRAME, blend=.018),
                            cut("waist", [.18, .19, -.01], [.09, .15, .18], FRAME, round=.3, mirror="x", blend=.008),
