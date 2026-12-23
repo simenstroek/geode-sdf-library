@@ -30,10 +30,13 @@ def poly(n, edges, z0, z1, b, c, **k):
     lo = [min(q[i] for q in pts) for i in (0, 1)]; hi = [max(q[i] for q in pts) for i in (0, 1)]
     kids = [box("core", [(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, zm], [hi[0]-lo[0], hi[1]-lo[1], h], c)]
     for i, (a, apo, m) in enumerate(edges):
-        cuts = [box("side", [apo+.5, 0, zm], [1, 2, h+.1], c)]
+        # cutters no larger than needed: the size gate's sampling cell grows with the largest shape
+        d = max(hi[0]-lo[0], hi[1]-lo[1])
+        cuts = [box("side", [apo+d*.25, 0, zm], [d*.5, d*1.1, h+.1], c)]
         if b:
-            o = .3/(2*2**.5)
-            cuts.append(box("bev", [apo-b/2+o, 0, z1-b/2+o], [.3, 2, .3], c, rotate=[0, 45, 0]))
+            w = 3*b
+            o = w/(2*2**.5)
+            cuts.append(box("bev", [apo-b/2+o, 0, z1-b/2+o], [w, d*1.1, w], c, rotate=[0, 45, 0]))
         kids.append(grp(f"edge{i}", [grp("turn", cuts, rotate=[0, 0, a])], mode="sub", **({"mirror": m} if m else {})))
     return grp(n, kids, **k)
 
@@ -110,7 +113,7 @@ def wall_window_octagon():
             grp("moulding_joints", [box("h", [.29, .13, .1], [.12, .012, .06], DARK), box("v", [0, .42, .1], [.012, .12, .06], DARK)], mirror="xy", mode="seam", blend=.006),
             seam("edge_line", [0, 0, .07], [.95, .95, .03], .004)]
     frame = [box("strut", [.323, .148, .068], [.07, .036, .024], FRAME, mirror="xy"),
-             box("gusset", [.262, .385, .068], [.11, .042, .024], FRAME, rotate=[0, 0, -45], mirror="xy")]
+             box("gusset", [.262, .385, .068], [.16, .042, .026], HULL_L, rotate=[0, 0, -45], mirror="xy")]
     bolts = [bolt("corner", [.465, .465, .069], .014, mirror="xy"), bolt("side", [.297, .2, .104], .011, mirror="xy"),
              bolt("topb", [.09, .428, .104], .011, mirror="xy")]
     write("wall_window_octagon", "Wall module with an octagonal window opening, 1 x 1 m, back flat on z = 0, tiles on all four sides; glass or a hatch can be set behind the hole. "
@@ -141,17 +144,17 @@ def armour_hex():
 
 
 def panel_honeycomb():
-    p = .218; q = p*3**.5/2
+    p = .212; q = p*3**.5/2
     E = lambda d: [(0, d, "x"), (60, d, "xy")]
     def rows(n, sub):
         return grp(n, [grp("even", [sub("a")], at=[-p/4, 0, 0], repeat=lin(4, 3, 1, p, 2*q)),
                        grp("odd", [sub("b")], at=[p/4, 0, 0], repeat=lin(4, 2, 1, p, 2*q))])
-    back = rows("backing", lambda n: poly(n, E(p/2+.003), 0, .04, 0, FRAME))
+    back = rows("backing", lambda n: poly(n, E(p/2+.005), 0, .042, 0, FRAME))
     tiles = rows("tiles", lambda n: poly(n, E(p/2-.007), .032, .075, .022, HULL))
     c = lambda i, j: [(i-1.5)*p+(p/4 if j % 2 else -p/4), j*q, .08]
     lines = [None,
              grp("lid2", [poly("h", E(.066), .06, .11, 0, DARK)], at=c(3, -1)[:2]+[0], mode="seam", blend=.006),
-             seam("cut_a", [c(2, 1)[0], c(2, 1)[1]+.09, .08], [.3, .13, .05], .004),
+             seam("cut_a", [c(2, 1)[0], c(2, 1)[1]+.06, .08], [.09, .06, .05], .004),
              seam("cut_b", [c(0, -2)[0]-.06, c(0, -2)[1], .08], [.12, .3, .05], .004),
              grp("sunk", [poly("h", E(.07), .065, .11, 0, HULL_D)], at=c(1, 1)[:2]+[0], mode="sub")]
     lines[0] = grp("lid", [poly("h", E(.066), .06, .11, 0, DARK)], at=c(1, 0)[:2]+[0], mode="seam", blend=.006)
@@ -181,7 +184,7 @@ def armour_trapezoid():
                                   box("bot_j", [wb-.11, -H+.08, .08], [.2, .011, .08], DARK, rotate=[0, 0, -36])], mirror="x", mode="seam", blend=.008),
             p1, p2, p3,
             poly("face", E(I, False), .065, .106, .012, HULL_L),
-            grp("face_step", [box("a", [-.14, -.17, .11], [.34, .14, .05], DARK), box("b", [.05, -.2, .11], [.14, .14, .05], DARK)], mode="seam", blend=.005),
+            grp("face_step", [box("a", [-.1, -.17, .11], [.26, .14, .05], DARK), box("b", [.05, -.2, .11], [.14, .14, .05], DARK)], mode="seam", blend=.005),
             seam("top_line", [.06, .17, .11], [.012, .14, .05], .004)]
     yt, yb = H-I-.035, -H+I+.035
     bolts = [bolt("top", [corner(yt)-.035, yt, .105], .016, mirror="x"), bolt("bot", [corner(yb)-.042, yb, .105], .016, mirror="x")]

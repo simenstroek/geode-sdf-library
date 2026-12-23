@@ -133,7 +133,7 @@ def leg_landing_skid():
         ty, tz = math.sin(a), sz*math.cos(a)
         bend = grp(n+"_bend", [cyl("outer", [0, cy, z0], R+t, w, HULL, axis="x"), cyl("inner", [0, cy, z0], R, w+.2, HULL, axis="x", mode="sub"),
                                box("from", [0, cy-.5, z0+sz*.5], [w+.2, 1, 1], HULL, mode="intersect"),
-                               box("to", [0, cy-ty, z0-tz], [w+.2, 2, 1], HULL, mode="intersect", rotate=[-sz*th, 0, 0])])
+                               box("to", [0, cy-ty, z0-tz], [w+.2, 2, 2], HULL, mode="intersect", rotate=[-sz*th, 0, 0])])
         tip = box(n+"_tip", [0, ey+ty*length/2, ez+tz*length/2], [w, t, length], HULL, rotate=[-sz*th, 0, 0])
         cut = box(n+"_clip", [w/2, ey+ty*length, ez+tz*length], [.14, .5, .14], HULL, mode="sub", rotate=[0, 45, 0], mirror="x")
         return [bend, tip, cut]

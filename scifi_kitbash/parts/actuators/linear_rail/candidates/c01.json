@@ -1,0 +1,462 @@
+{
+ "about": "Linear rail: grooved beam along x with end stops and two clamped sliding blocks carrying top mounting screws. Sits on y = 0; mounts by the beam underside.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "beam",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stock",
+       "brush": "cube",
+       "at": [
+        0,
+        0.125,
+        0
+       ],
+       "size": [
+        1.3,
+        0.19,
+        0.2
+       ],
+       "color": "#9aa0a6",
+       "round": 0.03,
+       "blend": 0
+      },
+      {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0.12,
+        0.1
+       ],
+       "size": [
+        1.5,
+        0.09,
+        0.1
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "z"
+      },
+      {
+       "name": "top_groove",
+       "brush": "cube",
+       "at": [
+        0,
+        0.22,
+        0.045
+       ],
+       "size": [
+        1.5,
+        0.03,
+        0.025
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "end_stop",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "cap",
+       "brush": "cube",
+       "at": [
+        0.65,
+        0.125,
+        0
+       ],
+       "size": [
+        0.04,
+        0.21,
+        0.22
+       ],
+       "color": "#bcc1c5",
+       "round": 0.12,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "carriages",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "block",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.15,
+          0
+         ],
+         "size": [
+          0.23,
+          0.3,
+          0.3
+         ],
+         "color": "#9aa0a6",
+         "round": 0.05,
+         "blend": 0
+        },
+        {
+         "name": "chamfer",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.3,
+          0.15
+         ],
+         "size": [
+          0.4,
+          0.09,
+          0.09
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "z"
+        },
+        {
+         "name": "edge",
+         "brush": "cube",
+         "at": [
+          0.435,
+          0.15,
+          0.15
+         ],
+         "size": [
+          0.035,
+          0.5,
+          0.035
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "z"
+        },
+        {
+         "name": "edge_in",
+         "brush": "cube",
+         "at": [
+          0.20500000000000002,
+          0.15,
+          0.15
+         ],
+         "size": [
+          0.035,
+          0.5,
+          0.035
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "z"
+        },
+        {
+         "name": "panel",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.14,
+          0.15
+         ],
+         "size": [
+          0.14,
+          0.19,
+          0.024
+         ],
+         "color": "#767c83",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "mirror": "z"
+        },
+        {
+         "name": "parting",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.225,
+          0
+         ],
+         "size": [
+          0.4,
+          0.008,
+          0.5
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0.006,
+         "mode": "seam"
+        }
+       ]
+      },
+      {
+       "name": "face",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "children": [
+        {
+         "name": "boss",
+         "brush": "cylinder",
+         "at": [
+          0.32,
+          0.11,
+          0.14
+         ],
+         "size": [
+          0.084,
+          0.024,
+          0.084
+         ],
+         "color": "#bcc1c5",
+         "round": 0.2,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "latch",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.195,
+          0.14
+         ],
+         "size": [
+          0.09,
+          0.03,
+          0.022
+         ],
+         "color": "#62686f",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "caps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "cap",
+       "brush": "cylinder",
+       "at": [
+        0.32,
+        0.302,
+        0
+       ],
+       "size": [
+        0.11,
+        0.02,
+        0.11
+       ],
+       "color": "#bcc1c5",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "end_bolts",
+     "brush": "cylinder",
+     "at": [
+      0.672,
+      0.19,
+      0.065
+     ],
+     "size": [
+      0.036,
+      0.016,
+      0.036
+     ],
+     "color": "#c4c8cb",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "xz"
+    },
+    {
+     "name": "hardware",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "screw",
+       "brush": "polygon",
+       "at": [
+        0.32,
+        0.11,
+        0.155
+       ],
+       "size": [
+        0.045,
+        0.02,
+        0.045
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mirror": "z"
+      },
+      {
+       "name": "top_screw",
+       "brush": "polygon",
+       "at": [
+        0.32,
+        0.318,
+        0
+       ],
+       "size": [
+        0.05,
+        0.016,
+        0.05
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "points": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "strip",
+     "brush": "cube",
+     "at": [
+      0,
+      0.12,
+      0.052
+     ],
+     "size": [
+      1.28,
+      0.02,
+      0.012
+     ],
+     "color": "#a27b54",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "marks",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "mark",
+       "brush": "cube",
+       "at": [
+        0.32,
+        0.306,
+        0.085
+       ],
+       "size": [
+        0.14,
+        0.016,
+        0.022
+       ],
+       "color": "#d98a2b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

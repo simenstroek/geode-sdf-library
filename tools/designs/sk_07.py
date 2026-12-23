@@ -51,14 +51,14 @@ def sensor_head_wide():
     Ru.append(cyl("boot_rib", [0, .22, 0], .19, .03, RUBBER, round=.4))
     F.append(box("saddle", [0, .31, 0], [.42, .08, .4], FRAME, round=.1))
     y = .57
-    nose = clip_box("centre", [0, y, .02], [.58, .46, .84], .1, HULL, top=.08)
-    nose["children"] += [box("taper", [.36, 0, .42], [.14, 1, .42], HULL, rotate=[0, -28, 0], mode="sub", mirror="x"),
-                         box("chin", [0, -.25, .42], [1, .14, .14], HULL, rotate=[45, 0, 0], mode="sub"),
+    nose = clip_box("centre", [0, y, .02], [.58, .46, .84], .1, HULL_L, top=.08)
+    nose["children"] += [box("taper", [.36, 0, .42], [.14, 1, .42], HULL_L, rotate=[0, -28, 0], mode="sub", mirror="x"),
+                         box("chin", [0, -.25, .42], [1, .14, .14], HULL_L, rotate=[45, 0, 0], mode="sub"),
                          box("lid", [0, .24, -.04], [.3, .2, .5], DARK, mode="seam", blend=.01),
                          box("belt", [0, 0, -.2], [1, 1, .012], DARK, mode="seam", blend=.009),
                          box("flank", [.3, -.02, .06], [.1, .2, .36], HULL_D, mode="seam", blend=.009, mirror="x")]
     H.append(nose)
-    H.append(clip_box("hatch", [0, y+.25, -.12], [.24, .07, .28], .025, HULL_L, top=.02))
+    H.append(box("hatch", [0, y+.25, -.12], [.24, .07, .28], HULL_L, round=.2))
     F.append(box("hinge", [0, y+.25, -.27], [.18, .05, .05], FRAME, round=.3))
     F.append(box("face_plate", [0, y-.015, .44], [.34, .3, .03], FRAME, round=.1))
     lens("eye", [.082, y-.015, .455], .057, .09, F, M, G, mirror="x")
@@ -69,8 +69,9 @@ def sensor_head_wide():
                         box("top_line", [0, .22, -.02], [.34, .2, .3], DARK, mode="seam", blend=.01),
                         box("end_line", [.26, 0, -.05], [.2, .22, .26], DARK, mode="seam", blend=.01)]
     H.append(grp("pods", [pod], mirror="x"))
-    for i, x in enumerate((.52, .72)):
-        lens(f"pod_eye{i}", [x, y, .2], .068, .09, F, M, G, mirror="x")
+    for i, (x, r) in enumerate(((.5, .048), (.695, .086))):
+        lens(f"pod_eye{i}", [x, y, .2], r, .09, F, M, G, mirror="x")
+    H.append(grp("fins", [box("fin", [px, y, -.235], [.026, .3, .06], HULL, repeat=lin(nx=5, sx=.07))], mirror="x"))
     F.append(grp("neck", [cyl("hub", [.325, y, -.02], .15, .09, FRAME, axis="x", round=.15), cyl("groove", [.325, y, -.02], .165, .02, DARK, axis="x", mode="sub"),
                           cyl("axle", [.33, y, -.02], .09, .14, FRAME, axis="x")], mirror="x"))
     pivot("pod_pin", [.88, y, -.1], .045, .025, F, M)
@@ -94,8 +95,7 @@ def sensor_winged():
     H.append(body)
     F.append(box("front_plate", [0, y, .26], [.34, .34, .04], HULL_D, round=.08))
     lens("eye", [0, y, .275], .1, .13, F, M, G)
-    M.append(grp("face_bolts", [bolt("b", [.13, .13, .28], .022)], at=[0, y, 0], mirror="x"))
-    M.append(grp("face_bolts_b", [bolt("b", [.13, -.13, .28], .022)], at=[0, y, 0], mirror="x"))
+    M.append(grp("face_bolts", [bolt("b", [.13, .13, .28], .022, mirror="xy")], at=[0, y, 0]))
     H.append(clip_box("top_box", [0, y+.23, -.05], [.18, .07, .22], .02, HULL, top=.02))
     # wings on stub shafts above the yoke pins, faces toward +z
     wy, wx, w, h = y+.11, .62, .42, .56
@@ -106,7 +106,8 @@ def sensor_winged():
         return [box(f"clip{i}", [sx*w/2, sy*h/2, 0], [d, d, 1], c, rotate=[0, 0, 45], mode="sub") for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
     H.append(grp("wing", [grp("frame", [box("plate", [0, 0, 0], [w, h, .06], HULL, round=.05), *corners(.17, HULL),
                                         box("window", [0, 0, .04], [w-.08, h-.1, .05], HULL_D, mode="sub", round=.1),
-                                        box("back_rib", [0, 0, -.04], [.3, .4, .03], HULL_D, mode="seam", blend=.008)])], at=[wx, wy, -.06], mirror="x"))
+                                        box("rib", [.02, 0, -.04], [w-.1, .04, .035], HULL_L, repeat=lin(ny=2, sy=.28)),
+                                        box("hinge", [-w/2+.055, 0, -.05], [.11, .17, .06], FRAME, round=.2)])], at=[wx, wy, -.06], mirror="x"))
     G.append(grp("cells", [grp("panel", [box("sheet", [0, 0, .014], [w-.07, h-.09, .016], "#4a6285"), *corners(.21, "#4a6285"),
                                          box("col", [0, 0, .03], [.012, 1, .03], DARK, mode="seam", blend=.006, repeat=lin(nx=3, sx=.092)),
                                          box("row", [0, 0, .03], [1, .012, .03], DARK, mode="seam", blend=.006, repeat=lin(ny=4, sy=.1))])], at=[wx, wy, -.06], mirror="x"))
@@ -119,7 +120,7 @@ def sensor_winged():
 def dish_antenna():
     H, F, M, G, Ru, A, Li = [], [], [], [], [], [], []
     foot(.42, H, F, M)
-    H.append(clip_box("pedestal", [0, .34, -.14], [.36, .36, .38], .08, HULL, top=.05))
+    H.append(clip_box("pedestal", [0, .34, -.14], [.36, .36, .38], .08, HULL))
     y, z, tilt = .92, -.14, -22
     H.append(grp("yoke", [box("cheek", [.2, .68, z], [.09, .46, .22], HULL, round=.15), cyl("boss", [.2, y, z], .13, .09, HULL, axis="x", round=.1)], mirror="x"))
     F.append(box("yoke_tie", [0, .53, z], [.34, .08, .18], FRAME, round=.15))
@@ -129,8 +130,8 @@ def dish_antenna():
                           grp("teeth", [box("tooth", [0, 0, 0], [.05, .045, .045], FRAME)], repeat=rad(18, .195, "x")),
                           cyl("hub", [-.01, 0, 0], .075, .08, FRAME, axis="x", round=.2)], at=[-.27, y, z]))
     M.append(cyl("gear_cap", [-.33, y, z], .04, .03, STEEL, axis="x", round=.3))
-    H.append(grp("motor", [cyl("can", [-.29, .64, z], .085, .14, HULL_D, axis="x", round=.15), cyl("pinion", [-.27, .71, z], .045, .06, STEEL, axis="x"),
-                           box("bracket", [-.21, .64, z], [.06, .1, .12], HULL_D)]))
+    H.append(grp("motor", [cyl("can", [-.29, .64, z], .085, .14, HULL, axis="x", round=.15), cyl("pinion", [-.27, .71, z], .045, .06, STEEL, axis="x"),
+                           box("bracket", [-.21, .64, z], [.06, .1, .12], HULL)]))
     A.append(cyl("motor_band", [-.33, .64, z], .09, .025, ACCENT, axis="x"))
     # dish in its own tilted frame: pivot at the origin, axis +z
     a, dp, v = .72, .24, .2
@@ -140,6 +141,10 @@ def dish_antenna():
                         box("trim", [0, 0, v+dp-1.5], [3, 3, 3], WHITE, mode="intersect"),
                         grp("petal_lines", [box("v", [0, 0, v], [.01, 2, .8], DARK), box("d1", [0, 0, v], [.01, 2, .8], DARK, rotate=[0, 0, 45]),
                                             box("h", [0, 0, v], [2, .01, .8], DARK), box("d2", [0, 0, v], [.01, 2, .8], DARK, rotate=[0, 0, -45])], mode="seam", blend=.008)]))
+    spokes = grp("spokes", [box("spoke", [0, .41, v+.15], [.035, .58, .5], HULL)], repeat=rad(10, 0, "z"))
+    hoop = grp("hoop", [cyl("o", [0, 0, v+.15], .5, .5, HULL, axis="z"), cyl("i", [0, 0, v+.15], .455, 1, HULL, axis="z", mode="sub")])
+    H.append(T("back_ribs", [ball("o", [0, 0, v+R], 2*R+.056, HULL), ball("i", [0, 0, v+R], 2*R-.02, HULL, mode="sub"),
+                             grp("keep", [hoop, spokes], mode="intersect")]))
     F.append(T("rim", [cyl("o", [0, 0, v+dp], a+.012, .05, HULL, axis="z", round=.3), cyl("i", [0, 0, v+dp], a-.04, .2, HULL, axis="z", mode="sub")]))
     F.append(T("back_hub", [box("block", [0, 0, .03], [.31, .2, .2], FRAME, round=.15), cyl("boss", [0, 0, .15], .2, .12, FRAME, axis="z", round=.15),
                             cyl("axle", [0, 0, 0], .07, .46, FRAME, axis="x")]))
@@ -151,14 +156,13 @@ def dish_antenna():
         c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         struts.append({"name": f"strut{i}", "brush": "cylinder", "from": [c*(a-.03), s*(a-.03), v+dp], "to": [c*.07, s*.07, v+.47], "radius": .018, "color": STEEL, "blend": 0, "round": 0})
     M.append(T("struts", struts))
-    A.append(T("feed_band", [cyl("band", [0, 0, v+.22], .062, .04, ACCENT, axis="z")]))
     Ru.append({"name": "cable", "points": [[.08, y-.05, z-.1, .028], [.1, .66, z-.3, .028], [.08, .42, z-.24, .028], [.07, .4, z-.17, .028]], "color": RUBBER, "blend": 0, "curvature": .7})
     return H, F, M, G, Ru, A, Li
 
 
 def radome():
     H, F, M, G, Ru, A, Li = [], [], [], [], [], [], []
-    F.append(cyl("base_plinth", [0, .05, 0], .68, .1, FRAME, round=.2))
+    H.append(cyl("base_plinth", [0, .05, 0], .68, .1, HULL, round=.2))
     H.append(grp("ring", [cyl("drum", [0, .21, 0], .62, .24, HULL, round=.1), cyl("well", [0, .32, 0], .5, .14, DARK, mode="sub"),
                           grp("joints", [box("joint", [0, .2, 0], [.012, .2, .1], DARK, mode="seam", blend=.009)], mode="seam", blend=.012, repeat=rad(12, .62, "y"))]))
     Ru.append(grp("gasket", [cyl("o", [0, .34, 0], .565, .07, RUBBER, round=.4), cyl("i", [0, .34, 0], .46, .3, RUBBER, mode="sub")]))
@@ -180,6 +184,9 @@ def radome():
                           box("meridian", [0, cy+.75, 0], [.011, 1.1, 2], HULL_D, mode="seam", blend=.018),
                           box("parallel", [0, cy+.62, .5], [2, .011, 1], HULL_D, mode="seam", blend=.018),
                           box("lower", [.45, cy-.35, 0], [.011, .5, 2], HULL_D, mode="seam", blend=.018)]))
+    M.append(grp("latch", [box("bar", [0, 0, 0], [.05, .14, .05], STEEL, round=.3), cyl("knob", [0, -.04, .02], .022, .05, FRAME, axis="z", round=.3)],
+                 at=[-.19, cy, .693], rotate=[0, -15, 0]))
+    A.append(grp("band", [ball("shell", [0, cy, 0], 2*r+.012, "#4a6285"), box("slice", [0, cy-.3, 0], [2, .05, 2], "#4a6285", mode="intersect")]))
     M.append(cyl("cap_boss", [0, cy+r+.005, 0], .07, .05, STEEL, round=.3))
     return H, F, M, G, Ru, A, Li
 
@@ -199,7 +206,7 @@ def sensor_turret_multi():
     H.append(body)
     M.append(grp("back_plugs", [cyl("collar", [.07, y-.02, -.355], .045, .06, STEEL, axis="z", round=.2),
                                 cyl("socket", [.07, y-.02, -.38], .025, .06, DARK, axis="z", mode="sub")], mirror="x"))
-    H.append(clip_box("top_plate", [0, y+.28, -.08], [.24, .06, .3], .02, HULL_L, top=.02))
+    H.append(box("top_plate", [0, y+.28, -.08], [.24, .06, .3], HULL_L, round=.2))
     F.append(box("face_plate", [0, y, .37], [.4, .4, .04], FRAME, round=.1))
     lens("main", [0, y, .385], .135, .16, F, M, G, c=HULL_D)
     pod = clip_box("pod", [.415, y-.01, -.02], [.25, .5, .66], .07, WHITE, top=.09)
@@ -212,7 +219,11 @@ def sensor_turret_multi():
     F.append(grp("gap", [cyl("hub", [.285, y, -.04], .14, .05, FRAME, axis="x", round=.2)], mirror="x"))
     pivot("pod_pin", [.54, y, -.04], .05, .025, F, M)
     A.append(box("tag", [.541, y+.12, .14], [.012, .04, .13], ACCENT, mirror="x"))
-    Li.append(cyl("lamp", [.16, y+.265, .2], .03, .04, LIGHT, round=.4))
+    F.append(cyl("beacon_base", [.16, y+.27, .2], .055, .04, FRAME, round=.2))
+    Li.append(cyl("beacon", [.16, y+.315, .2], .034, .08, LIGHT, round=.8))
+    F.append(box("conn_panel", [0, y-.02, -.345], [.26, .2, .03], FRAME, round=.1))
+    M.append(cyl("handle_bar", [0, y+.17, -.41], .018, .24, STEEL, axis="x", round=.4))
+    F.append(box("handle_post", [.1, y+.17, -.375], [.035, .045, .08], FRAME, mirror="x"))
     return H, F, M, G, Ru, A, Li
 
 

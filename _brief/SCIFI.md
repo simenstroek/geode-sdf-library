@@ -44,3 +44,6 @@ At most 8 lines: per part the directory, candidate number, primitive count, and 
 - Pipe bends are real elbows (a quarter ring, or a spline with constant radius) with a collar at each end, never a ball.
 - **Never build the same wedge or facetted body twice.** A panel gap is ONE long `seam` box whose face crosses the body along the line; a coloured zone on a flat facet is ONE thin plate lying in that facet, 3 mm proud. Batch 05 rebuilt the whole wing for every line and colour and came to 250 primitives for a part worth 80. Budgets are hard limits: 60 for panels, trims and fittings, 110 for big parts (cockpits 170).
 - Tiling parts have the same colours at both ends too (a darker end section shows as a half-tone at the joint).
+- Extra pictures you render yourself: put your batch number in the file name; other builders use the same scratch folder.
+- A tilted (`rotate`) shape with its own radial `repeat` may not tilt with each copy: put the tilted shape inside a group and give the GROUP the radial repeat.
+- A seam starts and ends at an edge, a groove or another seam, and sits in one group with only the plate it belongs to; at most two per panel. Wandering lines look like scratches.

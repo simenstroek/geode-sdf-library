@@ -77,10 +77,10 @@ def conduit_clamped():
 
 def strip_segmented():
     def plate(n, c, x):
-        return grp(n, [box("leaf", [0, 0, .022], [.115, .36, .02], c, round=.04),
+        return grp(n, [box("leaf", [0, 0, .022], [.115, .37, .02], c, round=.04),
                        grp("fold", [box("ridge", [0, 0, .05], [.115, .15, .06], c, round=.03),
-                                    box("bend", [0, .075, .08], [.2, .06, .06], c, mode="sub", rotate=[45, 0, 0], mirror="y")]),
-                       box("crease", [0, .024, .08], [.2, .007, .012], DARK, mode="sub", mirror="y")],
+                                    box("bend", [0, .075, .08], [.13, .06, .06], c, mode="sub", rotate=[45, 0, 0], mirror="y")]),
+                       box("crease", [0, .024, .08], [.13, .007, .012], DARK, mode="sub", mirror="y")],
                    at=[x, 0, 0], repeat=lin(4, sx=.25))
     hull = [plate("plate_a", HULL, -.0625), plate("plate_b", HULL_L, .0625)]
     frame = [box("backing", [0, 0, .008], [1.0, .3, .016], DARK)]
@@ -95,9 +95,9 @@ def seam_gusseted():
     ys, z0, z1, hg = -.055, .028, .15, .19
     ang = math.degrees(math.atan2(hg, z1-z0))  # turn of the cutter about x
     s = .4; cy = ys+hg/2+math.cos(math.radians(ang))*s/2; cz = (z0+z1)/2+math.sin(math.radians(ang))*s/2
-    wall = [grp("wall", [box("leaf", [0, .02, .014], [1.0, .38, z0], FRAME),
-                         box("cham_top", [0, .21, z0], [X, .014, .014], FRAME, mode="sub", rotate=[45, 0, 0]),
-                         box("cham_low", [0, -.17, z0], [X, .014, .014], FRAME, mode="sub", rotate=[45, 0, 0])])]
+    wall = [grp("wall", [box("leaf", [0, .02, .014], [1.0, .36, z0], HULL_D),
+                         box("cham_top", [0, .2, z0], [X, .014, .014], HULL_D, mode="sub", rotate=[45, 0, 0]),
+                         box("cham_low", [0, -.16, z0], [X, .014, .014], HULL_D, mode="sub", rotate=[45, 0, 0])])]
     shelf = [grp(f"shelf{i}", [box("plate", [0, 0, z1/2+.008], [1.0, .03, z1+.016], c), chamfers(.015, z1+.016, c, .006)], at=[0, y, 0])
              for i, (y, c) in enumerate(((ys-.015, HULL), (ys-.053, HULL_D)))]
     rubber = [box("gasket", [0, ys-.034, .074], [1.0, .012, .148], RUBBER)]
@@ -105,7 +105,7 @@ def seam_gusseted():
                                          box("slope", [0, cy, cz], [.1, s, s], HULL_L, mode="sub", rotate=[ang, 0, 0])],
                               at=[.072, 0, 0], mirror="x")], repeat=lin(3, sx=1/3))
     metal = [grp("wall_bolt", [cyl("washer", [0, .065, .033], .036, .01, HULL_L, axis="z", round=.15), bolt("b", [0, .065, .037], .025)], repeat=lin(3, sx=1/3)),
-             grp("low_bolt", [bolt("b", [0, -.145, z0], .017)], repeat=lin(6, sx=1/6)),
+             grp("low_bolt", [bolt("b", [0, -.138, z0], .016)], repeat=lin(6, sx=1/6)),
              grp("shelf_bolt", [cyl("washer", [0, ys+.004, .095], .028, .008, HULL_L), cyl("head", [0, ys+.015, .095], .019, .018, STEEL, round=.2),
                                 cyl("nut", [0, ys-.076, .095], .019, .018, STEEL, round=.2)], repeat=lin(3, sx=1/3))]
     return ("Gusseted flange: a wall leaf with a deep flange pair and gasket along it, stiffened by paired triangular gussets "
@@ -139,8 +139,8 @@ def rail_notched():
                            grp("notch", [box("cut", [0, .1, .09], [.085, .072, .07], DARK)], mode="sub", repeat=lin(5, sx=.25), mirror="y")])
     pads = grp("eye", [stadium("rim", [0, 0, .035], .15, .09, .016, HULL_L), stadium("hole", [0, 0, .045], .11, .05, .08, DARK, mode="sub")],
                repeat=lin(4, sx=.25))
-    metal = [grp("web_bolt", [bolt("b", [0, 0, .032], .018)], repeat=lin(3, sx=.25)),
-             grp("floor_pin", [cyl("pin", [0, .12, .058], .011, .014, STEEL, axis="z", round=.3, mirror="y")], repeat=lin(3, sx=.25))]
+    metal = [grp("web_bolt", [bolt("b", [0, 0, .032], .018)], repeat=lin(2, sx=.5)),
+             grp("floor_pin", [cyl("pin", [0, .12, .058], .011, .014, STEEL, axis="z", round=.3, mirror="y")], repeat=lin(2, sx=.5))]
     return ("Notched rail: a channel with two castellated lips and a web pierced by four rimmed oval slots; a tie-down or "
             "mounting track. Back flat on z = 0, tiles along x (0.25 pitch).",
             [L("Hull", [body, pads], .55, .45), L("Metal", metal, .4, .8)])
