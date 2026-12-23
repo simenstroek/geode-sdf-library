@@ -1,0 +1,520 @@
+{
+ "about": "Mass: a flat curved wooden board (haft widening into a head with a top spur and back point, hollows cut with cylinders) holding a big ball. Added: turned butt knob, rivet both sides, wound grip, wrist thongs. Symmetry: front and back.",
+ "tags": {
+  "schema": 1,
+  "is": "club",
+  "aka": [
+   "war club",
+   "ball headed club",
+   "mace",
+   "cudgel"
+  ],
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Rawhide": {
+    "material": "rawhide"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "butt",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.008,
+       0
+      ],
+      [
+       0.028,
+       0.01
+      ],
+      [
+       0.034,
+       0.028
+      ],
+      [
+       0.028,
+       0.046
+      ],
+      [
+       0.02,
+       0.056
+      ]
+     ],
+     "color": "#6e3a22",
+     "blend": 0
+    },
+    {
+     "name": "board",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "haft",
+       "points": [
+        [
+         0.008,
+         0.045,
+         0.0,
+         0.022
+        ],
+        [
+         0.006,
+         0.2,
+         0.0,
+         0.026
+        ],
+        [
+         -0.012,
+         0.36,
+         0.0,
+         0.034
+        ],
+        [
+         -0.016,
+         0.46,
+         0.0,
+         0.05
+        ],
+        [
+         0.02,
+         0.515,
+         0.0,
+         0.052
+        ],
+        [
+         0.085,
+         0.51,
+         0.0,
+         0.036
+        ]
+       ],
+       "color": "#a86238",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "spur",
+       "points": [
+        [
+         -0.01,
+         0.485,
+         0.0,
+         0.046
+        ],
+        [
+         -0.008,
+         0.56,
+         0.0,
+         0.03
+        ],
+        [
+         -0.03,
+         0.648,
+         0.0,
+         0.01
+        ]
+       ],
+       "color": "#a86238",
+       "blend": 0.022,
+       "curvature": 1
+      },
+      {
+       "name": "point",
+       "points": [
+        [
+         -0.02,
+         0.47,
+         0.0,
+         0.038
+        ],
+        [
+         -0.065,
+         0.478,
+         0.0,
+         0.022
+        ],
+        [
+         -0.108,
+         0.515,
+         0.0,
+         0.01
+        ]
+       ],
+       "color": "#a86238",
+       "blend": 0.018,
+       "curvature": 1
+      },
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0,
+        0.35,
+        0
+       ],
+       "size": [
+        0.6,
+        0.8,
+        0.046
+       ],
+       "color": "#a86238",
+       "round": 0.2,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "ball_seat",
+     "brush": "cylinder",
+     "at": [
+      0.072,
+      0.505,
+      0
+     ],
+     "size": [
+      0.076,
+      0.03,
+      0.076
+     ],
+     "color": "#6e3a22",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "ball",
+     "brush": "sphere",
+     "at": [
+      0.13,
+      0.505,
+      0
+     ],
+     "size": [
+      0.14,
+      0.14,
+      0.14
+     ],
+     "color": "#8c4526",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "seat",
+       "brush": "cylinder",
+       "at": [
+        0.012,
+        0.502,
+        0
+       ],
+       "size": [
+        0.038,
+        0.056,
+        0.038
+       ],
+       "color": "#6e3a22",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "domes",
+       "at": [
+        0.012,
+        0.502,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "dome",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0.029
+         ],
+         "size": [
+          0.022,
+          0.022,
+          0.014
+         ],
+         "color": "#c07a48",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "domes_back",
+       "at": [
+        0.012,
+        0.502,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "dome",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          -0.029
+         ],
+         "size": [
+          0.022,
+          0.022,
+          0.014
+         ],
+         "color": "#c07a48",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rawhide",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sleeve",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.1385,
+        0
+       ],
+       "size": [
+        0.057,
+        0.153,
+        0.057
+       ],
+       "color": "#b98d5a",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "turns",
+       "at": [
+        0,
+        0.1385,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         12,
+         1
+        ],
+        "steps": [
+         0,
+         0.01275,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "turn",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.06465,
+          0.010454999999999999,
+          0.06465
+         ],
+         "color": "#b98d5a",
+         "round": 0.9,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "butt_tie",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sleeve",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.055,
+        0
+       ],
+       "size": [
+        0.048,
+        0.013999999999999999,
+        0.048
+       ],
+       "color": "#8a4f2a",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "turns",
+       "at": [
+        0,
+        0.055,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         2,
+         1
+        ],
+        "steps": [
+         0,
+         0.006999999999999999,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "turn",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.0522,
+          0.0057399999999999994,
+          0.0522
+         ],
+         "color": "#8a4f2a",
+         "round": 0.9,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "thong_a",
+     "points": [
+      [
+       0.018,
+       0.055,
+       0.016,
+       0.0085
+      ],
+      [
+       0.052,
+       0.045,
+       0.02,
+       0.0085
+      ],
+      [
+       0.052,
+       0.02,
+       0.018,
+       0.0085
+      ],
+      [
+       0.064,
+       0.0085,
+       0.016,
+       0.0085
+      ]
+     ],
+     "color": "#8a4f2a",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "thong_b",
+     "points": [
+      [
+       0.014,
+       0.052,
+       0.02,
+       0.0085
+      ],
+      [
+       0.03,
+       0.034,
+       0.032,
+       0.0085
+      ],
+      [
+       0.03,
+       0.0085,
+       0.03,
+       0.0085
+      ]
+     ],
+     "color": "#8a4f2a",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  }
+ ]
+}

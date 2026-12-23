@@ -35,11 +35,12 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 - **Soft things** (hide, leather, cloth bags, pouches, cushions): pillowy, never a box. Start from a flattened ellipsoid or a strongly rounded cube with real blends, faces bulging, edges pinched thin at the seams, corners pulled in, flap lying over the bulge with its own curve, a sag or two. Straps and cords bend.
 - **Glaze and polish:** low roughness (.2 to .35) on glazed, lacquered and polished layers.
 
-- **Level to beat for figures and beasts:** `korean/props/statues/statue_haetae` and `latin_american/architecture/carvings/jaguar_head` (`thumb.png`). Their script `tools/designs/he01.py` has `Field`, `view` and `drape`: they place grooves, ridges and scales on a blended surface. Import them.
+- **Level to beat for figures and beasts:** `korean/props/statues/statue_haetae` and `latin_american/architecture/carvings/jaguar_head` (`thumb.png`). Coloured masks: `first_nations/props/masks/mask_eagle`, script `tools/designs/he04.py` (`paint`, `eye`, `brow`, `lips`). Interlace: `weave` in `tools/designs/he03.py`. Script `tools/designs/he01.py` has `Field`, `view` and `drape`: they place grooves, ridges and scales on a blended surface. Import them.
 
 - **Decoration on a bulge** (beads on a pouch, paint on a mask): one layer per colour, all its patches as straight prisms in ONE group, clipped once by ONE cheap inflated copy of the body (a single ellipsoid or rounded cube, 0.5% larger). Not the whole body again for every patch: two bags got 300 shapes that way.
 
 ## Known traps
+- **Build time:** a piece builds in under 30 seconds. `repeat` on a GROUP copies it for every step (22 x 10 copies of a ring took 4.5 minutes): put big repeats on a single shape, use a few long grooves or seams instead of hundreds of small parts, and never repeat in two directions on groups.
 - `mode: "paint"` shows nothing in the render: do not use it. Make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 - `repeat`ed shapes inside a `sub` group: put the repeat on a group. No `"mirror": null`. A `seam` or `sub` that comes first in its group is added as a solid.

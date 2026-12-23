@@ -232,7 +232,8 @@ def box_birchbark():
             k.append(grp(f"c{i}", h))
         return grp(n, k)
     wraps = grp("wraps", [box("turn", [W/2-.022, .075, D/2-.022], [.050, .009, .050], CORD, round=.2)], repeat=lin(1, 3, 1, 0, .013, 0))
-    base += [chevrons("front", D/2+.001, 1), chevrons("back", -D/2-.001, -1), grp("corner_wraps", [wraps], mirror="xz")]
+    base += [chevrons("front", D/2+.001, 1), chevrons("back", -D/2-.001, -1)]
+    corner = [grp("corner_wraps", [wraps], mirror="xz")]
     y0 = .150
     lid = [grp("Lid", [box("slab", [0, y0+.029, 0], [.384, .058, .254], LID, round=.13),
                        box("hem_line", [0, y0+.017, 0], [.5, .006, .4], DARK, mode="seam", blend=.005),
@@ -243,17 +244,17 @@ def box_birchbark():
     top = y0+.058
     def arm(n, c, grow, h): return grp(n, [box("a", [.055, top+h, .032], [.11+grow, .006, .016+grow], c, rotate=[0, -30, 0]),
                                            box("b", [.055, top+h, -.032], [.11+grow, .006, .016+grow], c, rotate=[0, 30, 0])], mirror="x")
-    lid += [arm("cross_edge", BLK, .010, .0), arm("cross", WHITE, 0, .0018),
-            grp("knot", [box("k", [0, top+.005, 0], [.034, .010, .008], CORD, rotate=[0, 35, 0], round=.3), box("k2", [0, top+.006, 0], [.034, .010, .008], CORD, rotate=[0, -35, 0], round=.3)])]
+    lid += [arm("cross_edge", BLK, .010, .0), arm("cross", WHITE, 0, .0018)]
+    knot = [grp("knot", [box("k", [0, top+.005, 0], [.034, .010, .008], CORD, rotate=[0, 35, 0], round=.3), box("k2", [0, top+.006, 0], [.034, .010, .008], CORD, rotate=[0, -35, 0], round=.3)])]
     ties = [grp("latch", [box("cord", [.075, y0+.028, .129], [.010, .062, .008], CORD, round=.4, repeat=lin(3, 1, 1, .013, 0, 0)),
                           box("over", [.075, top+.001, .112], [.010, .008, .036], CORD, repeat=lin(3, 1, 1, .013, 0, 0)),
                           box("band", [.075, y0+.010, .132], [.044, .009, .008], CORD, round=.4)])]
     return ("Mass: a rounded bark box and an overhanging slab lid. Cut: slanted gusset seams at the corners, seams round the lid. Added: slanted stitches round "
             "the lid rim, cord wraps at the four corners, cord latch. Paint as thin relief: white chevrons front and back, crossed bars on the lid. Symmetry: mirror x.",
             {"schema": 1, "is": "box", "aka": ["birchbark box", "bark container", "lidded box", "trinket box"], "mount": "ground",
-             "layers": {"Bark": {"material": "bark", "hollow": True}, "Bark_lid": {"material": "bark", "hollow": True}, "Rope_lid": {"material": "rope"}},
+             "layers": {"Bark": {"material": "birchbark", "hollow": True}, "Rope": {"material": "rope"}, "Bark_lid": {"material": "birchbark", "hollow": True}, "Rope_lid": {"material": "rope"}},
              "parts": {"lid": {"layers": ["Bark_lid", "Rope_lid"], "joint": "loose"}}},
-            [L("Bark", base, .85), L("Bark_lid", lid, .85), L("Rope_lid", ties, .9)])
+            [L("Bark", base, .85), L("Rope", corner, .9), L("Bark_lid", lid, .85), L("Rope_lid", ties+knot, .9)])
 
 # ---------------------------------------------------------------- open splint basket
 def basket_splint():

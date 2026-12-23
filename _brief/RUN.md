@@ -3,7 +3,7 @@
 Goal: every type of the eight packs in `tools/culture_types.py`, then 12 to 15 architecture pieces per culture. The user is away: do not ask, note problems in STATE.md and go on.
 
 - **Usage:** pause at 90% of the 5-hour window (stop builders, resume them after the reset). Start no new batch above 80%, so running ones can finish. The weekly limit does not matter.
-- **Workers:** 4 Sonnet builders (6 to 8 types each) and 2 Opus builders on hero types (3 or 4 each; `hero` in types.json). Brief: `_brief/CULTURES.md`.
+- **Workers (user, 23 Dec):** fewer agents, larger batches: about 3 Sonnet builders with 16 to 20 types each and 1 or 2 Opus builders with 5 or 6 hero types each (`hero` in types.json). The 5-hour window runs out anyway and reading the briefs is a big fixed cost per agent, so save tokens per asset. Second rounds go to the same agent, in one message. Brief: `_brief/CULTURES.md`.
 - **Geode:** `GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never start it without arguments.
 - **Judging:** the manager looks at every piece on a `tools/review.py` sheet (reference beside render). Approve and promote, or send it back once with notes. Still weak after that: leave it unpromoted and list it in STATE.md under "Redo".
 - **After each batch:** add missing words to `vocab.json`, `python tools/tags.py test`, promote, `python tools/contact_sheets.py`, commit and push to main.

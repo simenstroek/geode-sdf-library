@@ -1,0 +1,254 @@
+{
+ "about": "Mass: a saddle-curved slab (shell between two cylinders, rounded plan) on three tapered legs, two at one end and one at the other, blended into the slab as one carved basalt block. Added: the mano, a thick tapered roller lying slantwise across the hollow, its own loose layer. Legs cut flat on the floor.",
+ "tags": {
+  "schema": 1,
+  "is": "metate",
+  "aka": [
+   "grinding stone",
+   "quern",
+   "millstone",
+   "mano and metate",
+   "corn grinder"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stone": {
+    "material": "basalt",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Stone_mano": {
+    "material": "basalt"
+   }
+  },
+  "setting": [
+   "kitchen",
+   "home"
+  ],
+  "parts": {
+   "mano": {
+    "layers": [
+     "Stone_mano"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.92,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "under",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.945,
+          0
+         ],
+         "size": [
+          1.5799999999999998,
+          0.6,
+          1.5799999999999998
+         ],
+         "color": "#77746d",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "over",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.945,
+          0
+         ],
+         "size": [
+          1.4,
+          0.8,
+          1.4
+         ],
+         "color": "#8d897f",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "outline",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3,
+          0
+         ],
+         "size": [
+          0.54,
+          0.5,
+          0.34
+         ],
+         "color": "#77746d",
+         "round": 0.12,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "leg_pair",
+       "brush": "lathe",
+       "at": [
+        0.165,
+        0,
+        0.095
+       ],
+       "profile": [
+        [
+         0.033,
+         -0.03
+        ],
+        [
+         0.038,
+         0.02
+        ],
+        [
+         0.049,
+         0.08
+        ],
+        [
+         0.058,
+         0.13
+        ],
+        [
+         0.062,
+         0.21972432058760177
+        ]
+       ],
+       "color": "#77746d",
+       "blend": 0.018,
+       "mirror": "z"
+      },
+      {
+       "name": "leg_back",
+       "brush": "lathe",
+       "at": [
+        -0.165,
+        0,
+        0.0
+       ],
+       "profile": [
+        [
+         0.033,
+         -0.03
+        ],
+        [
+         0.038,
+         0.02
+        ],
+        [
+         0.049,
+         0.08
+        ],
+        [
+         0.058,
+         0.13
+        ],
+        [
+         0.062,
+         0.21972432058760177
+        ]
+       ],
+       "color": "#77746d",
+       "blend": 0.018
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.1,
+        0
+       ],
+       "size": [
+        1,
+        0.2,
+        1
+       ],
+       "color": "#57554f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stone_mano",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "mano",
+     "points": [
+      [
+       -0.07,
+       0.2801,
+       -0.175,
+       0.034
+      ],
+      [
+       -0.05,
+       0.2914,
+       -0.1,
+       0.048
+      ],
+      [
+       -0.02,
+       0.2964,
+       0.0,
+       0.055
+      ],
+      [
+       0.008,
+       0.2897,
+       0.1,
+       0.048
+      ],
+      [
+       0.028,
+       0.2772,
+       0.175,
+       0.034
+      ]
+     ],
+     "color": "#86827a",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  }
+ ]
+}

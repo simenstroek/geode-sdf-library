@@ -1,0 +1,512 @@
+{
+ "about": "Mass: a thick plank with two prongs above and two below. Cut: joint lines, rows of notches. Added: two keeper bridges with round ends and iron pegs, each with a channel the bolt runs in; the sliding bolt with its knob on a neck. Mirror x for body and keepers.",
+ "tags": {
+  "schema": 1,
+  "is": "lock",
+  "aka": [
+   "door lock",
+   "wooden bolt",
+   "dogon lock",
+   "latch",
+   "door bolt"
+  ],
+  "mount": "wall",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Metal": {
+    "material": "iron"
+   },
+   "Wood_bolt": {
+    "material": "lumber"
+   }
+  },
+  "parts": {
+   "bolt": {
+    "layers": [
+     "Wood_bolt"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0,
+     0.252,
+     0.056
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plank",
+     "brush": "cube",
+     "at": [
+      0,
+      0.244,
+      0
+     ],
+     "size": [
+      0.28,
+      0.345,
+      0.064
+     ],
+     "color": "#8a5732",
+     "round": 0.03,
+     "blend": 0
+    },
+    {
+     "name": "prong_up",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.44,
+      0
+     ],
+     "size": [
+      0.062,
+      0.1,
+      0.064
+     ],
+     "color": "#8a5732",
+     "round": 0.07,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "prong_down",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.047,
+      0
+     ],
+     "size": [
+      0.062,
+      0.094,
+      0.064
+     ],
+     "color": "#8a5732",
+     "round": 0.07,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "centre_joint",
+     "brush": "cube",
+     "at": [
+      0,
+      0.244,
+      0
+     ],
+     "size": [
+      0.009,
+      0.36,
+      0.2
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.007,
+     "mode": "seam"
+    },
+    {
+     "name": "rail_top",
+     "brush": "cube",
+     "at": [
+      0,
+      0.386,
+      0
+     ],
+     "size": [
+      0.32,
+      0.009,
+      0.2
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.007,
+     "mode": "seam"
+    },
+    {
+     "name": "rail_low",
+     "brush": "cube",
+     "at": [
+      0,
+      0.102,
+      0
+     ],
+     "size": [
+      0.32,
+      0.009,
+      0.2
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.007,
+     "mode": "seam"
+    },
+    {
+     "name": "zig_top",
+     "at": [
+      0,
+      0.4165,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       6,
+       1,
+       1
+      ],
+      "steps": [
+       0.03,
+       0,
+       0
+      ]
+     },
+     "mode": "sub",
+     "children": [
+      {
+       "name": "tooth",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.032
+       ],
+       "size": [
+        0.019,
+        0.019,
+        0.016
+       ],
+       "color": "#4a2e1b",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      }
+     ]
+    },
+    {
+     "name": "zig_low",
+     "at": [
+      0,
+      0.0715,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       6,
+       1,
+       1
+      ],
+      "steps": [
+       0.03,
+       0,
+       0
+      ]
+     },
+     "mode": "sub",
+     "children": [
+      {
+       "name": "tooth",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.032
+       ],
+       "size": [
+        0.019,
+        0.019,
+        0.016
+       ],
+       "color": "#4a2e1b",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ear_line",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.462,
+      0
+     ],
+     "size": [
+      0.09,
+      0.008,
+      0.2
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.006,
+     "mode": "seam",
+     "mirror": "x"
+    },
+    {
+     "name": "leg_line",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.03,
+      0
+     ],
+     "size": [
+      0.09,
+      0.008,
+      0.2
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.006,
+     "mode": "seam",
+     "mirror": "x"
+    },
+    {
+     "name": "keeper",
+     "at": [
+      0.078,
+      0.252,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "bridge",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.06
+       ],
+       "size": [
+        0.046,
+        0.185,
+        0.09
+       ],
+       "color": "#a56e43",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "end",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.092,
+        0.06
+       ],
+       "size": [
+        0.046,
+        0.09,
+        0.046
+       ],
+       "color": "#a56e43",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "end_low",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.092,
+        0.06
+       ],
+       "size": [
+        0.046,
+        0.09,
+        0.046
+       ],
+       "color": "#a56e43",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.056
+       ],
+       "size": [
+        0.2,
+        0.058,
+        0.056
+       ],
+       "color": "#4a2e1b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "peg_up",
+     "brush": "cylinder",
+     "at": [
+      0.078,
+      0.34199999999999997,
+      0.102
+     ],
+     "size": [
+      0.029,
+      0.022,
+      0.029
+     ],
+     "color": "#4a4540",
+     "round": 0.45,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "peg_dn",
+     "brush": "cylinder",
+     "at": [
+      0.078,
+      0.162,
+      0.102
+     ],
+     "size": [
+      0.029,
+      0.022,
+      0.029
+     ],
+     "color": "#4a4540",
+     "round": 0.45,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_bolt",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bar",
+     "brush": "cube",
+     "at": [
+      -0.033,
+      0.252,
+      0.0565
+     ],
+     "size": [
+      0.437,
+      0.062,
+      0.059
+     ],
+     "color": "#a56e43",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "neck",
+     "brush": "cube",
+     "at": [
+      0.19,
+      0.252,
+      0.0565
+     ],
+     "size": [
+      0.02,
+      0.034,
+      0.034
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "knob",
+     "brush": "cube",
+     "at": [
+      0.225,
+      0.252,
+      0.0565
+     ],
+     "size": [
+      0.052,
+      0.066,
+      0.062
+     ],
+     "color": "#a56e43",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "tooth",
+     "brush": "cube",
+     "at": [
+      -0.215,
+      0.252,
+      0.0565
+     ],
+     "size": [
+      0.008,
+      0.2,
+      0.2
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.006,
+     "mode": "seam"
+    },
+    {
+     "name": "line",
+     "brush": "cube",
+     "at": [
+      -0.05,
+      0.252,
+      0.086
+     ],
+     "size": [
+      0.29,
+      0.007,
+      0.012
+     ],
+     "color": "#4a2e1b",
+     "round": 0,
+     "blend": 0.005,
+     "mode": "seam"
+    }
+   ]
+  }
+ ]
+}
