@@ -15,10 +15,10 @@ def cut(n, y, z, ny, nz, c, blend):
     d = math.hypot(ny, nz)
     return box(n, [0, y+ny/d, z+nz/d], [4, 4, 2], c, mode="sub", blend=blend, rotate=[-math.degrees(math.atan2(ny, nz)), 0, 0])
 
-def edges(n, x, y, ch, c, blend, **k):
+def edges(n, x, y, ch, c, blend, d=.8, **k):
     """Chamfer the four long (z) edges of a body with half sizes x, y."""
     s = ch*2**.5
-    return grp(n, [box("edge", [x, y, 0], [s, s, 3], c, rotate=[0, 0, 45])], mode="sub", blend=blend, mirror="xy", **k)
+    return grp(n, [box("edge", [x, y, 0], [s, s, d], c, rotate=[0, 0, 45])], mode="sub", blend=blend, mirror="xy", **k)
 
 def stepped(n, size, at, tab, tabat, depth=.007, **k):
     """Panel line round one cover with a tab: two rounded boxes combined into one seam outline."""
@@ -147,7 +147,7 @@ def camera_block():
     H, F, M, G, Ru, A, Li = [], [], [], [], [], [], []
     y = 0
     cast = [clip_plate("flange", .65, .61, .05, .15, HULL, bevel=.01),
-            grp("housing", [box("block", [0, 0, .215], [.52, .48, .35], HULL), edges("corners", .26, .24, .12, HULL, .025, at=[0, 0, .215]),
+            grp("housing", [box("block", [0, 0, .215], [.52, .48, .35], HULL), edges("corners", .26, .24, .12, HULL, .025, .4, at=[0, 0, .215]),
                             cut("brow", .24, .25, 1, .9, HULL, .025), cut("chin", -.24, .27, -1, .9, HULL, .025),
                             box("plan", [.26, 0, .39], [.15, 1, .15], HULL, rotate=[0, 45, 0], mode="sub", mirror="x", blend=.025),
                             box("plan_back", [.26, 0, .05], [.05, 1, .05], HULL, rotate=[0, 45, 0], mode="sub", mirror="x", blend=.02)], blend=.018),

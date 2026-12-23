@@ -38,11 +38,11 @@ def hexa(n, apo, z0, z1, c, flat_top=True, sy=1, **k):
     return S("polygon", n, k.pop("at", [0, 0]) + [(z0+z1)/2], [d, z1-z0, d*sy], c, points=6, **turn, **k)
 
 
-def hex_bevel(apo, z1, b, c, turn=0, n=6, **k):
+def hex_bevel(apo, z1, b, c, turn=0, **k):
     w = 3*b; o = w/(2*2**.5)
     if turn:
         k["rotate"] = [0, 0, turn]
-    return grp("bevel", [box("b", [0, 0, 0], [apo*1.5, w, w], c, rotate=[45, 0, 0])], at=[0, 0, z1-b/2+o], repeat=rad(n, apo-b/2+o, "z"), mode="sub", **k)
+    return grp("bevel", [box("b", [0, 0, 0], [apo*1.5, w, w], c, rotate=[45, 0, 0])], at=[0, 0, z1-b/2+o], repeat=rad(6, apo-b/2+o, "z"), mode="sub", **k)
 
 
 def trap(n, H, z0, z1, b, c, sides, **k):
@@ -231,20 +231,17 @@ def panel_honeycomb():
                              grp("even", cell(), repeat=lin(6, 4, 1, p, 2*q), blend=.009), grp("odd", cell(), repeat=lin(5, 3, 1, p, 2*q), blend=.009),
                              hexa("sunk", .066, .048, .11, DARK, flat_top=False, at=list(dark), mode="sub", blend=.008),
                              hexa("socket", .052, .058, .11, DARK, flat_top=False, at=list(lit), mode="sub", blend=.008),
-                             # the three lower cells as one stretched hexagon: bevelled on its outline only, so the cell gap bounds it
-                             grp("hatch", [grp("cells", [hexa("c", apo, .032, .078, HULL, flat_top=False, sy=sy)], repeat=lin(3, sx=p)),
-                                           box("bridges", [.1, 0, .055], [.2, .088, .046], HULL, mirror="x"),
-                                           grp("slants", [hex_bevel(apo, .078, .024, HULL, turn=a, n=2) for a in (30, -30)], repeat=lin(3, sx=p), mode="sub", blend=.007),
-                                           box("ends", [p+apo+.0135, 0, .0915], [.072, .12, .072], HULL, rotate=[0, 45, 0], mirror="x", mode="sub", blend=.007)],
-                                 at=[0, hy, 0], blend=.004),
+                             # one lid over the three lower cells, following their flat tops: a stretched zigzag hexagon
+                             grp("hatch", [grp("tops", [hexa("t", .068, .07, .087, HULL, flat_top=False, sy=sy)], repeat=lin(3, sx=p)),
+                                           box("bridges", [.1, 0, .06], [.2, .078, .054], HULL, mirror="x")], at=[0, hy, 0], blend=.003),
                              box("clip", [0, 0, .05], [1, 1, .2], HULL, mode="intersect")])
-    handle = [cyl("handle", [-.02, hy, .1], .011, .13, ACCENT, axis="x", round=.4),
-              grp("handle_posts", [box("post", [.052, 0, 0], [.018, .022, .026], ACCENT, mirror="x", round=.2)], at=[-.02, hy, .088])]
+    handle = [cyl("handle", [-.02, hy, .107], .011, .13, ACCENT, axis="x", round=.4),
+              grp("handle_posts", [box("post", [.052, 0, 0], [.018, .022, .026], ACCENT, mirror="x", round=.2)], at=[-.02, hy, .095])]
     write("panel_honeycomb", "Honeycomb armour wall panel, exactly 1 x 1 m, back flat on z = 0, tiles on all four sides. "
           "One pressing: bevelled hexagon cells rising from the plate, clipped to the square, with a sunk cell, a lit cell and a bolted "
           "access hatch with a handle in place of three cells.",
           [L("Hull", [field], .55, .7),
-           L("Metal", [grp("bolts", [head("b", [.232, .032, 0], .012, mirror="xy")], at=[0, hy, .083])], .35, 1),
+           L("Metal", [grp("bolts", [head("b", [.232, .032, 0], .012, mirror="xy")], at=[0, hy, .089])], .35, 1),
            L("Light", [hexa("lamp", .038, .052, .068, LIGHT, flat_top=False, at=list(lit))], .4, 0),
            L("Accent", handle, .6, .2)])
 

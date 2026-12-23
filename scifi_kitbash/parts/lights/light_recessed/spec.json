@@ -1,5 +1,5 @@
 {
- "about": "Recessed lamp. Square clipped plate, back flat on z=0, four corner bolts, deep stepped dark reflector with a lit lamp at the bottom.",
+ "about": "Recessed lamp. Cast plate, back flat on z=0, webbed to four bolt bosses, stepped bolted bezel, deep dished reflector with a domed lamp.",
  "layers": [
   {
    "name": "Hull",
@@ -21,15 +21,15 @@
        "at": [
         0,
         0,
-        0.03
+        0.025
        ],
        "size": [
         0.56,
         0.56,
-        0.06
+        0.05
        ],
        "color": "#9aa0a6",
-       "round": 0.03,
+       "round": 0.04,
        "blend": 0
       },
       {
@@ -57,6 +57,81 @@
        "mirror": "xy"
       },
       {
+       "name": "collar",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.06
+       ],
+       "size": [
+        0.504,
+        0.03,
+        0.504
+       ],
+       "color": "#9aa0a6",
+       "round": 0.3,
+       "blend": 0.012,
+       "axis": "z"
+      },
+      {
+       "name": "webs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.008,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "z"
+       },
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "children": [
+        {
+         "name": "web",
+         "brush": "cube",
+         "at": [
+          0,
+          0.27,
+          0.056
+         ],
+         "size": [
+          0.04,
+          0.12,
+          0.022
+         ],
+         "color": "#9aa0a6",
+         "round": 0.4,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "bolt_boss",
+       "brush": "cylinder",
+       "at": [
+        0.215,
+        0.215,
+        0.056
+       ],
+       "size": [
+        0.084,
+        0.022,
+        0.084
+       ],
+       "color": "#9aa0a6",
+       "round": 0.2,
+       "blend": 0.008,
+       "axis": "z",
+       "mirror": "xy"
+      },
+      {
        "name": "bore",
        "brush": "cylinder",
        "at": [
@@ -65,9 +140,9 @@
         0.12
        ],
        "size": [
-        0.4,
-        0.2,
-        0.4
+        0.38,
+        0.22,
+        0.38
        ],
        "color": "#3a3e44",
        "round": 0,
@@ -87,17 +162,35 @@
      "blend": 0,
      "children": [
       {
-       "name": "drum",
+       "name": "flange",
        "brush": "cylinder",
        "at": [
         0,
         0,
-        0.075
+        0.085
        ],
        "size": [
-        0.47,
-        0.05,
-        0.47
+        0.464,
+        0.026,
+        0.464
+       ],
+       "color": "#bcc1c5",
+       "round": 0.2,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "lip",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.106
+       ],
+       "size": [
+        0.412,
+        0.024,
+        0.412
        ],
        "color": "#bcc1c5",
        "round": 0.25,
@@ -105,22 +198,30 @@
        "axis": "z"
       },
       {
-       "name": "hole",
-       "brush": "cylinder",
+       "name": "mouth",
+       "brush": "lathe",
        "at": [
         0,
         0,
-        0.08
+        0.1
        ],
-       "size": [
-        0.39,
-        0.2,
-        0.39
+       "profile": [
+        [
+         0.168,
+         -0.035
+        ],
+        [
+         0.188,
+         0.022
+        ]
        ],
        "color": "#bcc1c5",
-       "round": 0,
        "blend": 0,
-       "axis": "z",
+       "rotate": [
+        90,
+        0,
+        0
+       ],
        "mode": "sub"
       }
      ]
@@ -147,12 +248,12 @@
        "at": [
         0,
         0,
-        0.056
+        0.048
        ],
        "size": [
-        0.394,
+        0.384,
         0.08,
-        0.394
+        0.384
        ],
        "color": "#62686f",
        "round": 0,
@@ -160,24 +261,32 @@
        "axis": "z"
       },
       {
-       "name": "hollow",
+       "name": "dish",
        "brush": "lathe",
        "at": [
         0,
         0,
-        0.075
+        0.06
        ],
        "profile": [
         [
-         0.158,
-         -0.045
+         0.09,
+         -0.038
         ],
         [
-         0.194,
-         0.045
+         0.135,
+         -0.022
+        ],
+        [
+         0.162,
+         0.004
+        ],
+        [
+         0.176,
+         0.042
         ]
        ],
-       "color": "#62686f",
+       "color": "#c4c8cb",
        "blend": 0,
        "rotate": [
         90,
@@ -189,42 +298,12 @@
      ]
     },
     {
-     "name": "corner_washers",
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "blend": 0,
-     "mirror": "xy",
-     "children": [
-      {
-       "name": "w",
-       "brush": "cylinder",
-       "at": [
-        0.22,
-        0.22,
-        0.064
-       ],
-       "size": [
-        0.072,
-        0.012,
-        0.072
-       ],
-       "color": "#62686f",
-       "round": 0.2,
-       "blend": 0,
-       "axis": "z"
-      }
-     ]
-    },
-    {
      "name": "gland_nut",
      "brush": "polygon",
      "at": [
       0.1,
       -0.31300000000000006,
-      0.03
+      0.028
      ],
      "size": [
       0.036,
@@ -254,7 +333,7 @@
      "blend": 0,
      "repeat": {
       "radial": 8,
-      "radius": 0.215,
+      "radius": 0.219,
       "axis": "z"
      },
      "children": [
@@ -268,7 +347,7 @@
        ],
        "size": [
         0.02,
-        0.014,
+        0.012,
         0.02
        ],
        "color": "#c4c8cb",
@@ -293,12 +372,12 @@
        "at": [
         0,
         0,
-        0.036
+        0.03
        ],
        "size": [
-        0.324,
+        0.24,
         0.022,
-        0.324
+        0.24
        ],
        "color": "#c4c8cb",
        "round": 0.2,
@@ -311,12 +390,12 @@
        "at": [
         0,
         0,
-        0.036
+        0.03
        ],
        "size": [
-        0.294,
+        0.206,
         0.1,
-        0.294
+        0.206
        ],
        "color": "#c4c8cb",
        "round": 0,
@@ -349,14 +428,14 @@
          "name": "head",
          "brush": "cylinder",
          "at": [
-          0.22,
-          0.22,
-          0.0684
+          0.215,
+          0.215,
+          0.0747
          ],
          "size": [
-          0.048,
-          0.026400000000000003,
-          0.048
+          0.044,
+          0.0242,
+          0.044
          ],
          "color": "#c4c8cb",
          "round": 0.3,
@@ -367,14 +446,14 @@
          "name": "socket",
          "brush": "polygon",
          "at": [
-          0.22,
-          0.22,
-          0.08399999999999999
+          0.215,
+          0.215,
+          0.089
          ],
          "size": [
-          0.026400000000000003,
-          0.0288,
-          0.026400000000000003
+          0.0242,
+          0.026399999999999996,
+          0.0242
          ],
          "color": "#3a3e44",
          "round": 0,
@@ -393,7 +472,7 @@
      "at": [
       0.1,
       -0.29000000000000004,
-      0.03
+      0.028
      ],
      "size": [
       0.045,
@@ -418,19 +497,19 @@
       [
        0.1,
        -0.3,
-       0.03,
+       0.028,
        0.012
       ],
       [
        0.11,
        -0.34,
-       0.03,
+       0.028,
        0.012
       ],
       [
        0.15,
        -0.34,
-       0.014,
+       0.012,
        0.012
       ]
      ],
@@ -451,57 +530,32 @@
      "at": [
       0,
       0,
-      0.025
+      0.024
      ],
      "size": [
-      0.3,
-      0.034,
-      0.3
+      0.21,
+      0.02,
+      0.21
      ],
      "color": "#fff0c0",
-     "round": 0.1,
+     "round": 0.2,
      "blend": 0,
      "axis": "z"
     },
     {
      "name": "lamp",
-     "brush": "cylinder",
+     "brush": "sphere",
      "at": [
       0,
       0,
-      0.044
+      0.03
      ],
      "size": [
-      0.224,
-      0.016,
-      0.224
+      0.15,
+      0.15,
+      0.05
      ],
      "color": "#fffbe6",
-     "round": 0.4,
-     "blend": 0,
-     "axis": "z"
-    }
-   ]
-  },
-  {
-   "name": "Accent",
-   "roughness": 0.5,
-   "metallic": 0,
-   "shapes": [
-    {
-     "name": "tag",
-     "brush": "cube",
-     "at": [
-      0,
-      0.258,
-      0.058
-     ],
-     "size": [
-      0.09,
-      0.018,
-      0.01
-     ],
-     "color": "#d98a2b",
      "round": 0,
      "blend": 0
     }

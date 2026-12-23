@@ -1,37 +1,13 @@
 {
- "about": "Honeycomb armour wall panel, exactly 1 x 1 m, back flat on z = 0, tiles on all four sides. Square backing; one bevelled hexagon in two offset grids clipped to the square; a sunk dark cell, a bolted cell and a lit cell.",
+ "about": "Honeycomb armour wall panel, exactly 1 x 1 m, back flat on z = 0, tiles on all four sides. One pressing: bevelled hexagon cells rising from the plate, clipped to the square, with a sunk cell, a lit cell and a bolted access hatch with a handle in place of three cells.",
  "layers": [
-  {
-   "name": "Frame",
-   "roughness": 0.5,
-   "metallic": 0.8,
-   "shapes": [
-    {
-     "name": "backing",
-     "brush": "cube",
-     "at": [
-      0,
-      0,
-      0.02
-     ],
-     "size": [
-      1,
-      1,
-      0.04
-     ],
-     "color": "#62686f",
-     "round": 0,
-     "blend": 0
-    }
-   ]
-  },
   {
    "name": "Hull",
    "roughness": 0.55,
    "metallic": 0.7,
    "shapes": [
     {
-     "name": "cells",
+     "name": "pressing",
      "at": [
       0,
       0,
@@ -40,13 +16,30 @@
      "blend": 0,
      "children": [
       {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0225
+       ],
+       "size": [
+        1,
+        1,
+        0.045
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0
+      },
+      {
        "name": "even",
        "at": [
         0,
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.009,
        "repeat": {
         "linear": [
          6,
@@ -69,11 +62,11 @@
           0.055
          ],
          "size": [
-          0.2170837012152993,
+          0.20784609690826528,
           0.046,
-          0.2088888888888889
+          0.2
          ],
-         "color": "#bcc1c5",
+         "color": "#9aa0a6",
          "round": 0,
          "blend": 0,
          "points": 6,
@@ -84,12 +77,12 @@
          "at": [
           0,
           0,
-          0.09033452377915607
+          0.09145584412271571
          ],
-         "blend": 0,
+         "blend": 0.007,
          "repeat": {
           "radial": 6,
-          "radius": 0.10633452377915607,
+          "radius": 0.10345584412271572,
           "axis": "z"
          },
          "mode": "sub",
@@ -108,11 +101,11 @@
             0
            ],
            "size": [
-            0.14100000000000001,
-            0.066,
-            0.066
+            0.135,
+            0.07200000000000001,
+            0.07200000000000001
            ],
-           "color": "#bcc1c5",
+           "color": "#9aa0a6",
            "round": 0,
            "blend": 0,
            "rotate": [
@@ -132,7 +125,7 @@
         0,
         0
        ],
-       "blend": 0,
+       "blend": 0.009,
        "repeat": {
         "linear": [
          5,
@@ -155,11 +148,11 @@
           0.055
          ],
          "size": [
-          0.2170837012152993,
+          0.20784609690826528,
           0.046,
-          0.2088888888888889
+          0.2
          ],
-         "color": "#bcc1c5",
+         "color": "#9aa0a6",
          "round": 0,
          "blend": 0,
          "points": 6,
@@ -170,12 +163,12 @@
          "at": [
           0,
           0,
-          0.09033452377915607
+          0.09145584412271571
          ],
-         "blend": 0,
+         "blend": 0.007,
          "repeat": {
           "radial": 6,
-          "radius": 0.10633452377915607,
+          "radius": 0.10345584412271572,
           "axis": "z"
          },
          "mode": "sub",
@@ -194,11 +187,11 @@
             0
            ],
            "size": [
-            0.14100000000000001,
-            0.066,
-            0.066
+            0.135,
+            0.07200000000000001,
+            0.07200000000000001
            ],
-           "color": "#bcc1c5",
+           "color": "#9aa0a6",
            "round": 0,
            "blend": 0,
            "rotate": [
@@ -220,13 +213,13 @@
         0.079
        ],
        "size": [
-        0.15703927321957822,
+        0.1524204710660612,
         0.062,
-        0.15703927321957822
+        0.1524204710660612
        ],
        "color": "#3a3e44",
        "round": 0,
-       "blend": 0,
+       "blend": 0.008,
        "points": 6,
        "axis": "z",
        "mode": "sub"
@@ -240,16 +233,87 @@
         0.084
        ],
        "size": [
-        0.11547005383792516,
+        0.12008885599144216,
         0.052,
-        0.11547005383792516
+        0.12008885599144216
        ],
        "color": "#3a3e44",
        "round": 0,
-       "blend": 0,
+       "blend": 0.008,
        "points": 6,
        "axis": "z",
        "mode": "sub"
+      },
+      {
+       "name": "hatch",
+       "at": [
+        0,
+        -0.3333333333333333,
+        0
+       ],
+       "blend": 0.003,
+       "children": [
+        {
+         "name": "tops",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           3,
+           1,
+           1
+          ],
+          "steps": [
+           0.2,
+           0,
+           0
+          ]
+         },
+         "children": [
+          {
+           "name": "t",
+           "brush": "polygon",
+           "at": [
+            0,
+            0,
+            0.0785
+           ],
+           "size": [
+            0.15703927321957822,
+            0.016999999999999987,
+            0.1511111111111111
+           ],
+           "color": "#9aa0a6",
+           "round": 0,
+           "blend": 0,
+           "points": 6,
+           "axis": "z"
+          }
+         ]
+        },
+        {
+         "name": "bridges",
+         "brush": "cube",
+         "at": [
+          0.1,
+          0,
+          0.06
+         ],
+         "size": [
+          0.2,
+          0.078,
+          0.054
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
       },
       {
        "name": "clip",
@@ -281,34 +345,30 @@
     {
      "name": "bolts",
      "at": [
-      -0.2,
+      0,
       -0.3333333333333333,
-      0.08
+      0.089
      ],
      "blend": 0,
-     "repeat": {
-      "radial": 6,
-      "radius": 0.052,
-      "axis": "z"
-     },
      "children": [
       {
        "name": "b",
        "brush": "cylinder",
        "at": [
-        0,
-        0,
+        0.232,
+        0.032,
         0
        ],
        "size": [
-        0.022,
+        0.024,
         0.012,
-        0.022
+        0.024
        ],
        "color": "#c4c8cb",
        "round": 0.3,
        "blend": 0,
-       "axis": "z"
+       "axis": "z",
+       "mirror": "xy"
       }
      ]
     }
@@ -346,21 +406,51 @@
    "metallic": 0.2,
    "shapes": [
     {
-     "name": "tag",
-     "brush": "cube",
+     "name": "handle",
+     "brush": "cylinder",
      "at": [
-      -0.2,
+      -0.02,
       -0.3333333333333333,
-      0.08
+      0.107
      ],
      "size": [
-      0.04,
-      0.016,
-      0.008
+      0.022,
+      0.13,
+      0.022
      ],
      "color": "#d98a2b",
-     "round": 0,
-     "blend": 0
+     "round": 0.4,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "handle_posts",
+     "at": [
+      -0.02,
+      -0.3333333333333333,
+      0.095
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        0.052,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.022,
+        0.026
+       ],
+       "color": "#d98a2b",
+       "round": 0.2,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
     }
    ]
   }
