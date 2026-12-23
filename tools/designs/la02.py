@@ -207,9 +207,9 @@ def poncho():
         return box(n, R([m[0], m[1], 0]), R([l+.12, .5, .6]), DRED, mode="sub", rotate=[0, 0, round(math.degrees(math.atan2(d[1], d[0])), 2)])
     cuts = []
     for s in (1, -1):
-        cuts += [cut(f"shoulder{s}", (s*.17, 1.02), (s*.62, .50), s),
-                 cut(f"side{s}", (s*.62, .50), (s*.40, -.0), s),
-                 cut(f"hem{s}", (0, .14), (s*.40, .0), -s)]
+        cuts += [cut(f"shoulder{s}", (s*.17, 1.02), (s*.63, .44), s),
+                 cut(f"side{s}", (s*.63, .44), (s*.36, -.0), s),
+                 cut(f"hem{s}", (0, .15), (s*.36, .0), -s)]
     shoulders = box("shoulder_seam", [.145, .99, 0], [.085, .045, .030], DRED, mirror="x", round=.3)
     cuts.append(box("top", [0, 1.27, 0], [1.6, .5, .6], DRED, mode="sub"))
     neck = box("neck", [0, 1.02, .2], [.165, .165, .4], "#3d1512", rotate=[0, 0, 45], mode="sub")
@@ -218,13 +218,13 @@ def poncho():
     fringe = []
     for s in (1, -1):
         for i in range(10):
-            f = (i+.5)/10; x = s*.40*f; y = .14-.14*f
+            f = (i+.5)/10; x = s*.36*f; y = .15-.15*f
             u = x/B
             w_ = .032*math.cos(u*math.pi*3.2); ym = H*.56; zm = .032+w_*.7; zb = .070+w_
             z = zb+(zm-zb)*(y+.04)/(ym+.04)
             fringe.append(rod(f"fringe{i}_{s}", (x, y+.015, z), (x+s*.004, y-.055, z), .012, [CREAM, RED, MUSTARD][i % 3], round=.7))
     fr = grp("fringes", [grp("front", fringe)], mirror="z")
-    shapes = [front, fr]+cuts+[neck, shoulders]+collar
+    shapes = [front]+cuts+[neck, shoulders, fr]+collar
     lo = min(y for y in (-.055,)); shapes = [grp("poncho", shapes, at=[0, -lo, 0])]
     return ("Mass: two woven sheets (front and back) built of striped panels that fan from the shoulders and ripple into folds, meeting at the top. Cut: the outline (sloped shoulders, sides, pointed hem) and the V neck. Added: collar band, front placket, fringe on the hem. Stripes are the panels themselves.",
             tags("poncho", ["cape", "shawl", "cloak", "andean clothing", "serape"], {"Cloth": mat("wool")}, mount="wall", setting=["home", "market"]),
@@ -323,10 +323,10 @@ def hat_chullo():
                   tassel(f"tassel{s}", (s*.112, .082, .002), .027, .080, RED, MUSTARD)]
     flaps = []
     for s in (1, -1):
-        flaps.append(spl(f"trim{s}", [(s*.098, y0-.020, .082, .010), (s*.106, y0-.075, .042, .010), (s*.104, y0-.118, 0, .010), (s*.106, y0-.075, -.042, .010), (s*.098, y0-.020, -.082, .010)], CREAM, 0))
+        flaps.append(spl(f"trim{s}", [(s*.098, y0-.046, .082, .010), (s*.106, y0-.084, .042, .010), (s*.104, y0-.120, 0, .010), (s*.106, y0-.084, -.042, .010), (s*.098, y0-.046, -.082, .010)], CREAM, 0))
     return ("Mass: a knitted dome as a hollow lathe that runs down into two ear flaps. Cut: the face opening and the nape, leaving the flaps. Added: colour bands with diamond rows (radial repeats), cream edging on the flaps, the long crown curling to one side with its tassel, a plaited cord and tassel under each flap.",
             tags("hat", ["chullo", "knit cap", "beanie", "earflap hat", "andean hat"], {"Cloth": mat("wool")}, mount="surface", setting=["mountain", "home"]),
-            [L("Cloth", [cap]+flaps+tip+cords, .93)])
+            [L("Cloth", [grp("turned", [cap]+flaps+tip+cords, rotate=[0, -32, 0])], .93)])
 
 
 # ---------------------------------------------------------------- skeins of wool

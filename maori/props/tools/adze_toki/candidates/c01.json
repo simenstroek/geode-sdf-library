@@ -1,0 +1,665 @@
+{
+ "about": "Mass: a crooked haft with a forward foot; a heavy ground stone blade lashed along the foot, its wide edge across the swing as on a real adze. Cut: edge bevel, butt facet. Added: flax lashing in bands and crossed turns, haft wrap.",
+ "tags": {
+  "schema": 1,
+  "is": "adze",
+  "aka": [
+   "toki",
+   "stone adze",
+   "lashed adze",
+   "woodworking tool"
+  ],
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Stone": {
+    "material": "basalt"
+   },
+   "Rope": {
+    "material": "rope"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "haft",
+     "points": [
+      [
+       -0.085,
+       0.03,
+       0,
+       0.033
+      ],
+      [
+       -0.1,
+       0.11,
+       0,
+       0.024
+      ],
+      [
+       -0.078,
+       0.28,
+       0,
+       0.027
+      ],
+      [
+       -0.04,
+       0.43,
+       0,
+       0.031
+      ],
+      [
+       -0.018,
+       0.52,
+       0,
+       0.04
+      ],
+      [
+       -0.022,
+       0.575,
+       0,
+       0.042
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#b98d5a",
+     "blend": 0
+    },
+    {
+     "name": "butt",
+     "brush": "sphere",
+     "at": [
+      -0.085,
+      0.034,
+      0
+     ],
+     "size": [
+      0.082,
+      0.062,
+      0.07
+     ],
+     "color": "#b98d5a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "Foot",
+     "at": [
+      -0.025,
+      0.555,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -38
+     ],
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.075,
+        -0.012,
+        0
+       ],
+       "size": [
+        0.19,
+        0.056,
+        0.062
+       ],
+       "color": "#b98d5a",
+       "round": 0.45,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stone",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Blade",
+     "at": [
+      -0.025,
+      0.555,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -38
+     ],
+     "children": [
+      {
+       "name": "Toki",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stone",
+         "brush": "cube",
+         "at": [
+          0.17,
+          0.048,
+          0
+         ],
+         "size": [
+          0.29,
+          0.072,
+          0.15
+         ],
+         "color": "#979a94",
+         "round": 0.14,
+         "blend": 0
+        },
+        {
+         "name": "flare_side",
+         "brush": "cube",
+         "at": [
+          0.2,
+          0.04,
+          0.145
+         ],
+         "size": [
+          0.6,
+          0.3,
+          0.14
+         ],
+         "color": "#979a94",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          10,
+          0
+         ],
+         "mirror": "z"
+        },
+        {
+         "name": "flare_under",
+         "brush": "cube",
+         "at": [
+          0.05,
+          -0.033,
+          0
+         ],
+         "size": [
+          0.36,
+          0.08,
+          0.3
+         ],
+         "color": "#979a94",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          -7
+         ]
+        },
+        {
+         "name": "edge_curve",
+         "brush": "cylinder",
+         "at": [
+          0.13,
+          0.048,
+          0
+         ],
+         "size": [
+          0.37,
+          0.3,
+          0.37
+         ],
+         "color": "#979a94",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "bevel_top",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.122,
+          0
+         ],
+         "size": [
+          0.2,
+          0.09,
+          0.3
+         ],
+         "color": "#6c706d",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          -24
+         ]
+        },
+        {
+         "name": "butt_facet",
+         "brush": "cube",
+         "at": [
+          0.02,
+          0.1,
+          0
+         ],
+         "size": [
+          0.09,
+          0.05,
+          0.3
+         ],
+         "color": "#979a94",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rope",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Lashing",
+     "at": [
+      -0.025,
+      0.555,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -38
+     ],
+     "children": [
+      {
+       "name": "b0",
+       "at": [
+        0.035,
+        0.02,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.019,
+          0.14800000000000002,
+          0.14400000000000002
+         ],
+         "color": "#cdab6e",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.2,
+          0.12000000000000001,
+          0.116
+         ],
+         "color": "#cdab6e",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b1",
+       "at": [
+        0.056,
+        0.02,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.019,
+          0.14800000000000002,
+          0.14400000000000002
+         ],
+         "color": "#cdab6e",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.2,
+          0.12000000000000001,
+          0.116
+         ],
+         "color": "#cdab6e",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b2",
+       "at": [
+        0.077,
+        0.02,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.019,
+          0.14800000000000002,
+          0.14400000000000002
+         ],
+         "color": "#cdab6e",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.2,
+          0.12000000000000001,
+          0.116
+         ],
+         "color": "#cdab6e",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "b3",
+       "at": [
+        0.098,
+        0.02,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.019,
+          0.14800000000000002,
+          0.14400000000000002
+         ],
+         "color": "#cdab6e",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.2,
+          0.12000000000000001,
+          0.116
+         ],
+         "color": "#cdab6e",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "x1",
+       "at": [
+        0.066,
+        0.02,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        34
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.019,
+          0.16799999999999998,
+          0.15200000000000002
+         ],
+         "color": "#9a7a46",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.2,
+          0.13999999999999999,
+          0.12400000000000001
+         ],
+         "color": "#9a7a46",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "x2",
+       "at": [
+        0.066,
+        0.02,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -34
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.019,
+          0.16799999999999998,
+          0.15200000000000002
+         ],
+         "color": "#9a7a46",
+         "round": 0.6,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.2,
+          0.13999999999999999,
+          0.12400000000000001
+         ],
+         "color": "#9a7a46",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Haft_wrap",
+     "at": [
+      -0.029,
+      0.475,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -12
+     ],
+     "children": [
+      {
+       "name": "turn",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.092,
+        0.02,
+        0.092
+       ],
+       "color": "#cdab6e",
+       "round": 0.85,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         4,
+         1
+        ],
+        "steps": [
+         0,
+         0.0195,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
