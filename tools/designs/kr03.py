@@ -238,8 +238,8 @@ def hat_gat():
     crown = [lathe("crown", [0, 0, 0], [[.118, by], [.112, by+.04], [.096, by+.175], [.091, by+.196], [.080, by+.204], [0, by+.206]], K),
              cyl("crown_band", [0, by+.018, 0], .122, .024, KL, round=.3),
              cyl("top_edge", [0, by+.19, 0], .096, .010, KL, round=.5)]
-    brim = [cyl("brim", [0, by, 0], .262, .016, K),
-            grp("rim", [cyl("o", [0, by, 0], .272, .022, KL, round=.4), cyl("i", [0, by, 0], .254, .1, KL, mode="sub")]),
+    brim = [cyl("brim", [0, by, 0], .252, .016, K),
+            grp("rim", [cyl("o", [0, by, 0], .262, .022, KL, round=.4), cyl("i", [0, by, 0], .244, .1, KL, mode="sub")]),
             cyl("bore", [0, by, 0], .10, .1, KD, mode="sub")]
     ties = [spl("tie", [(.155, by-.006, .02, .0115), (.148, .165, .06, .011), (.095, .085, .11, .011), (.012, .040, .125, .013)], SK, mirror="x"),
             ball("knot", [0, .038, .126], [.050, .042, .042], SK),
