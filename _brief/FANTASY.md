@@ -33,3 +33,4 @@ Read once: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `tools/sdfkit.py`, `tool
 - Radial folds on cloth and leather: raised rounded ribs that fade out plus shallow soft cuts (blend about half their width), of uneven length and spacing; never equal dark slots.
 - A `seam` or `sub` that comes first in its group is added as a solid: put it after the body, as its sibling.
 - Cutters that only abut inside a `sub` group leave a thin skin across the hole: overlap them by 1 cm.
+- Glyphs and magic signs: never real runes or letters (no arrow, R, fork, diamond, S or lightning, hooked cross); build them from arcs, dots and bars. No moss ovals.

@@ -11,7 +11,7 @@ def rod(n, a, b, r, c, **k): return {"name": n, "brush": "cylinder", "from": lis
 def side(n, kids, at, **k): return grp(n, kids, at=at, rotate=[0, -90, 0], **k)   # local x = world z (front positive)
 
 
-def pad(n, at, w, h, d, c, c2, rows=3, cols=4, mx=.09, my=.09, bulge=.018, rot=(0, 0, 0), pipe=True):
+def pad(n, at, w, h, d, c, c2, rows=3, cols=4, mx=.09, my=.09, bulge=.018, rot=(0, 0, 0), pipe=True, plump=False, crisp=False):
     """Upholstered pad facing local +z: rounded box swollen by a clipped ellipsoid, piping, and a diamond grid of
     dents with a button in each and creases between neighbours. rows 0: plain."""
     ex, ey, ez = w*1.7, h*1.7, d+2*bulge
@@ -23,17 +23,22 @@ def pad(n, at, w, h, d, c, c2, rows=3, cols=4, mx=.09, my=.09, bulge=.018, rot=(
         P = {(i, j): (-w/2+mx+i*sx/1, -h/2+my+j*sy) for j in range(rows) for i in range(cols) if not (j % 2 and i == cols-1)}
         P = {q: (x+(sx/2 if q[1] % 2 else 0), y) for q, (x, y) in P.items()}
         cr, de, bu = [], [], []                  # one half built, mirrored in x
+        if plump:                               # a raised puff in every diamond
+            for (i, j), (x, y) in P.items():
+                m = x+sx/2
+                if (i+1, j) in P and m > -.001:
+                    k.append(ball(f"puff{i}_{j}", [m, y, z(m, y)-.014], [sx*.72, min(sy*1.15, 2*(h/2-abs(y))), .05], c, blend=.006 if crisp else .022, **({"mirror": "x"} if m > .001 else {})))
         for (i, j), (x, y) in P.items():       # creases to the next row
             for q in ((i, j+1), (i+(1 if j % 2 else -1), j+1)):
                 if q in P:
                     u, v = P[q]
-                    if x+u > 0: cr.append(rod(f"crease{i}_{j}_{q[0]}", [x, y, z(x, y)+.006], [u, v, z(u, v)+.006], .007, c))
+                    if x+u > 0: cr.append(rod(f"crease{i}_{j}_{q[0]}", [x, y, z(x, y)+.006], [u, v, z(u, v)+.006], .008 if crisp else .01 if plump else .007, c))
         for (i, j), (x, y) in P.items():
             if x > -.001:
                 m = {"mirror": "x"} if x > .001 else {}
-                de.append(ball(f"dent{i}_{j}", [x, y, z(x, y)+.008], [.055, .055, .045], c, mode="sub", blend=.024, **m))
-                bu.append(ball(f"button{i}_{j}", [x, y, z(x, y)-.017], [.024, .024, .018], c2, **m))
-        k += [grp("creases", cr, mirror="x", mode="sub", blend=.02)]+de+bu
+                de.append(ball(f"dent{i}_{j}", [x, y, z(x, y)+.008], [.085, .085, .062] if plump and not crisp else [.055, .055, .045], c, mode="sub", blend=.03 if plump and not crisp else .024, **m))
+                bu.append(ball(f"button{i}_{j}", [x, y, z(x, y)-(.022 if plump else .017)], [.024, .024, .018], c2, **m))
+        k += [grp("creases", cr, mirror="x", mode="sub", blend=.008 if crisp else .03 if plump else .02)]+de+bu
     if pipe:
         a, b, f, r = w/2-.012, h/2-.012, d/2-.012, .009
         k += [grp("pipe_h", [rod("p", [-a, b, f], [a, b, f], r, c2), rod("q", [-a, -b, f], [a, -b, f], r, c2)]),
@@ -63,76 +68,108 @@ def rosettes(n, at, count, step, r, c=OAK_D):
     return grp(n, [grp("one", [cyl("o", [0, 0, 0], r, .03, c, axis="z"), cyl("i", [0, 0, 0], r*.55, .1, c, axis="z", mode="sub")])], at=at, repeat=lin(count, sx=step), mode="sub")
 
 
+def arc(n, x, y, R, t, d, gap, c, open_=110):
+    """C-scroll in the x-y plane: a ring with a wedge-shaped gap facing `gap` degrees, a ball on each end."""
+    u = lambda a, q: (q*math.cos(math.radians(a)), q*math.sin(math.radians(a)))
+    h = 1.6*R*math.tan(math.radians(open_/2))
+    k = [cyl("o", [0, 0, 0], R, d, c, axis="z", round=.2), cyl("i", [0, 0, 0], R-t, d+.1, c, axis="z", mode="sub"),
+         S("prism", "gap", [*u(gap, .8*R), 0], [2*h, d+.1, 1.6*R], c, mode="sub", rotate=[0, 0, 0])]
+    k[-1] = grp("wedge", [box("w", [R, 0, 0], [2*R, 2*R*math.sin(math.radians(open_/2)), d+.1], c)], rotate=[0, 0, gap], mode="sub")
+    for i, a in enumerate((gap-open_/2-4, gap+open_/2+4)):
+        k.append(ball(f"end{i}", [*u(a, R-t/2), 0], [t*1.5, t*1.5, d+.012], c))
+    return grp(n, k, at=[x, y, 0])
+
+
+def leaf(n, at, a, b, c, rot, **k):
+    return S("sphere", n, at, [a, b, .03], c, rotate=[0, 0, rot], **k)
+
+
 def throne():
-    W, D = .40, .30        # half sizes to post centres
-    post = [box("front_post", [W, .43, D], [.10, .58, .10], OAK, round=.08, mirror="x"),
-            box("rear_post", [W-.06, .86, -D], [.095, 1.44, .095], OAK, round=.08, mirror="x"),
-            grp("post_grooves", [box("g", [0, 0, .05], [.022, .2, .025], OAK_D, round=.6), box("g2", [0, .27, .05], [.05, .025, .025], OAK_D, mirror="x")], at=[W-.06, 1.0, -D], mode="sub", mirror="x")]
+    W, D, B = .40, .30, .33        # front post x, half depth, rear post x
+    post = [box("front_post", [W, .42, D], [.10, .60, .10], OAK, round=.08, mirror="x"),
+            box("rear_post", [B, .82, -D], [.095, 1.56, .095], OAK, round=.08, mirror="x"),
+            box("post_panel", [B, 1.12, -D+.05], [.052, .74, .034], OAK_D, mode="sub", mirror="x")]
+    drop = grp("LeafDrop", [leaf("l1", [0, 1.38, 0], .046, .12, OAK_L, 0), leaf("l2", [0, 1.25, 0], .046, .11, OAK_L, 0), 
+                             rod("stem", [0, .80, 0], [0, 1.40, 0], .008, OAK_L)], at=[B, 0, -D+.04], mirror="x")
     paw = grp("paw", [ball("pad", [0, .055, .02], [.13, .11, .15], OAK), grp("toes", [ball("toe", [0, .03, .085], [.042, .06, .05], OAK, blend=.008)], repeat=lin(3, sx=.042), blend=.008),
                       lathe("ankle", [0, .13, 0], [[.04, -.05], [.036, -.01], [.062, .02], [.052, .05]], OAK)], at=[W, 0, D], mirror="x")
-    rear_foot = box("rear_foot", [W-.06, .08, -D], [.12, .16, .13], OAK_D, round=.2, mirror="x")
+    rear_foot = box("rear_foot", [B, .08, -D], [.12, .16, .13], OAK_D, round=.2, mirror="x")
     apron = grp("Apron", [box("front", [0, .34, D], [2*W-.08, .22, .06], OAK),
                           cyl("scoop", [.2, .19, D], .09, .2, OAK_D, axis="z", mode="sub", mirror="x"),
-                          box("field", [0, .37, D+.04], [.62, .11, .04], OAK_D, mode="sub"),
+                          box("field", [0, .37, D+.04], [.64, .13, .04], OAK_D, mode="sub"),
                           ball("drop", [0, .235, D], [.14, .11, .055], OAK)])
-    carve = grp("Carving", [ring_z("eye", [0, .37, D+.02], .05, .028), grp("curl", [ring_z("c1", [.105, .375, D+.02], .045, .025), ring_z("c2", [.2, .362, D+.02], .034, .016), ring_z("c3", [.272, .375, D+.02], .027, .012)], mirror="x")])
-    sides = [box("side_rail", [W-.03, .35, 0], [.055, .2, 2*D], OAK, mirror="x"), box("back_low", [0, .35, -D], [2*W-.14, .2, .05], OAK),
-             box("seat_board", [0, .455, .01], [2*W+.02, .05, 2*D+.08], OAK_L, round=.12)]
-    arms = grp("Arm", [box("bar", [W-.02, .72, -.01], [.085, .065, 2*D], OAK_L, round=.3),
-                       scroll("roll", [W-.02, .705, D+.02], .068, .10, OAK_L),
-                       lathe("support", [W-.02, .585, D-.03], [[.045, -.11], [.025, -.08], [.042, -.01], [.024, .07], [.036, .11]], OAK)], mirror="x")
-    frame = [box("back_board", [0, 1.04, -D-.005], [2*W-.18, 1.0, .045], OAK_D),
-             box("rail_low", [0, .60, -D+.01], [2*W-.16, .09, .075], OAK),
-             grp("crest_arch", [cyl("disc", [0, 1.33, 0], .40, .07, OAK, axis="z"), box("keep", [0, 1.65, 0], [2*W-.16, .34, .2], OAK, mode="intersect")], at=[0, 0, -D]),
-             cyl("arch_cut", [0, 1.14, -D+.05], .27, .06, OAK_D, axis="z", mode="sub"),
-             grp("gable", [box("g", [0, 0, 0], [.24, .24, .064], OAK, rotate=[0, 0, 45]), box("keep", [0, .2, 0], [.6, .4, .2], OAK, mode="intersect")], at=[0, 1.60, -D]),
-             grp("crown", [cyl("disc", [0, 1.69, 0], .075, .08, OAK_L, axis="z", round=.2), ring_z("r", [0, 1.69, .042], .056, .036),
-                           cyl("eye", [0, 1.69, .042], .02, .03, OAK_L, axis="z", round=.6),
-                           ball("tip", [0, 1.805, 0], [.05, .09, .05], OAK_L),
-                           grp("wing", [ring_z("w1", [.13, 1.665, 0], .055, .026, d=.075, c=OAK_L), ring_z("w2", [.205, 1.645, 0], .034, .014, d=.07, c=OAK_L),
-                                        rod("rake", [.01, 1.775, 0], [.19, 1.63, 0], .018, OAK_L)], mirror="x")], at=[0, 0, -D]),
-             grp("stiles", [box("s", [.285, 1.03, -D+.03], [.045, .80, .045], OAK_L, round=.4)], mirror="x"),
-             grp("back_carve", [box("field", [0, 1.04, -D-.03], [.46, .74, .03], OAK_D, mode="sub")]),
-             grp("back_relief", [box("d", [0, 0, 0], [.2, .2, .03], OAK, rotate=[0, 0, 45]), ring_z("r", [0, 0, -.014], .075, .045, c=OAK)], at=[0, 1.04, -D-.018]),
-             grp("finial", [box("cap", [0, 1.585, 0], [.12, .03, .12], OAK_L), lathe("spire", [0, 1.68, 0], [[.035, -.085], [.022, -.06], [.048, -.025], [.02, .01], [.028, .025], [0, .10]], OAK_L)], at=[W-.06, 0, -D], mirror="x")]
-    leather = [pad("Seat", [0, .502, .035], 2*W-.12, 2*D-.02, .06, LEATHER, LEATHER_D, rows=0, bulge=.012, rot=(-90, 0, 0)),
-               pad("Back", [0, 1.02, -D+.04], .50, .72, .065, LEATHER, LEATHER_D, rows=4, cols=3, mx=.11, my=.11)]
-    nails = [studs("nails_seat", [0, .468, D+.05], 13, .058, r=.011, c=BRASS), studs("nails_back", [0, .638, -D+.052], 9, .06, r=.01, c=BRASS)]
-    return ("High-backed throne. Mass: four posts, arched back, seat box. Cut: arch field, scalloped apron, post grooves. Mirror x; leather pads buttoned in a diamond grid.",
-            [L("Wood", post+[paw, rear_foot, apron, carve]+sides+[arms]+frame), L("Leather", leather, .6), L("Metal", nails, .4, 1)])
-
+    swag = grp("Swag", [leaf(f"l{i}", [x, y, D+.022], .085, .046, OAK_L, a, mirror="x") for i, (x, y, a) in enumerate(((.05, .343, 6), (.115, .355, 18), (.175, .377, 30), (.228, .405, 42)))]
+               + [ring_z("knot", [0, .345, D+.025], .038, .018, d=.035)])
+    sides = [box("side_rail", [.36, .35, 0], [.06, .2, 2*D], OAK, mirror="x"), box("back_low", [0, .35, -D], [2*B, .2, .05], OAK),
+             box("seat_board", [0, .455, .01], [2*W+.04, .05, 2*D+.08], OAK_L, round=.12)]
+    arms = grp("Arm", [spl("bar", [(B, .82, -.28, .036), (.385, .70, -.13, .03), (.41, .675, .04, .032), (.415, .715, .18, .038), (.415, .70, .26, .036)], OAK_L),
+                       spl("support", [(W, .46, .19, .042), (.44, .53, .23, .03), (.40, .61, .17, .028), (.415, .70, .20, .036)], OAK),
+                       scroll("ram", [.418, .675, .285], .075, .095, OAK_L)], mirror="x")
+    frame = [box("back_board", [0, 1.02, -D-.005], [2*B, 1.02, .045], OAK_D),
+             box("rail_low", [0, .60, -D+.01], [2*B, .09, .08], OAK),
+             box("rail_top", [0, 1.50, -D+.005], [2*B, .12, .085], OAK_L, round=.25),
+             grp("stiles", [box("s", [.265, 1.03, -D+.04], [.035, .82, .05], OAK_L, round=.4)], mirror="x"),
+             grp("back_carve", [box("field", [0, 1.02, -D-.03], [.46, .78, .03], OAK_D, mode="sub")]),
+             grp("finial", [box("cap", [0, 1.605, 0], [.115, .035, .115], OAK_L),
+                            lathe("spire", [0, 1.71, 0], [[.03, -.105], [.022, -.08], [.052, -.045], [.048, -.02], [.018, .01], [.032, .035], [.014, .065], [.022, .085], [0, .095]], OAK_L)], at=[B, 0, -D], mirror="x")]
+    shell = [rod(f"rib{i}", [0, 1.585, .012], [l*math.sin(math.radians(a)), 1.585+l*math.cos(math.radians(a)), 0], .03, OAK_L, blend=.006, **({"mirror": "x"} if a else {}))
+             for i, (a, l) in enumerate(((0, .19), (28, .175), (56, .148), (84, .115)))]
+    crest = grp("Crest", shell + [ball("hinge", [0, 1.57, .025], [.10, .085, .07], OAK), 
+                                  grp("scrolls", [arc("big", .175, 1.615, .09, .036, .065, -55, OAK_L), arc("small", .268, 1.575, .052, .024, .058, 120, OAK_L)], mirror="x")], at=[0, 0, -D])
+    leather = [pad("Seat", [0, .505, .035], .68, 2*D-.02, .065, LEATHER, LEATHER_D, rows=0, bulge=.035, rot=(-90, 0, 0)),
+               pad("Back", [0, 1.03, -D+.05], .47, .78, .09, LEATHER, LEATHER_D, rows=4, cols=3, mx=.09, my=.12, bulge=.022, pipe=False, plump=True, crisp=True)]
+    nails = [studs("nails_seat", [0, .468, D+.05], 13, .058, r=.011, c=BRASS), studs("nails_back", [0, .618, -D+.055], 9, .056, r=.01, c=BRASS)]
+    return ("Grand high-backed throne. Mass: four posts, tall back, seat box. Cut: post panels, scalloped apron. Crest: shell between C-scrolls; leaf drops and swag; S arms with ram scrolls; plump buttoned leather. Mirror x.",
+            [L("Wood", post+[drop, paw, rear_foot, apron, swag]+sides+[arms]+frame+[crest]), L("Leather", leather, .6), L("Metal", nails, .4, 1)])
 
 def ring_z(n, at, ro, ri, d=.03, c=OAK_L):
     return grp(n, [cyl("o", [0, 0, 0], ro, d, c, axis="z", round=.2), cyl("i", [0, 0, 0], ri, d+.1, c, axis="z", mode="sub")], at=at)
 
 
+def arch_cut(n, w, y0, ys, depth, c, **k):
+    """Round-headed opening: width w, sill y0, springing ys."""
+    return grp(n, [cyl("head", [0, ys, 0], w/2, depth, c, axis="z"), box("jamb", [0, (y0+ys)/2, 0], [w, ys-y0, depth], c)], **k)
+
+
 def armchair_carved():
     W, D = .34, .27
-    posts = [box("front_post", [W, .335, D], [.085, .67, .085], OAK, round=.06, mirror="x"),
+    posts = [turned("front_leg", [W, 0, D], .44, .05, OAK, mirror="x"),
+             lathe("arm_post", [W, .56, D-.01], [[.042, -.11], [.024, -.085], [.045, -.02], [.022, .065], [.036, .11]], OAK, mirror="x"),
              box("rear_post", [W-.02, .68, -D], [.085, 1.36, .085], OAK, round=.06, mirror="x"),
              grp("post_cap", [box("cap", [0, 1.375, 0], [.115, .035, .115], OAK_L, round=.3), box("neck", [0, 1.345, 0], [.092, .03, .092], OAK_D)], at=[W-.02, 0, -D], mirror="x"),
-             grp("studded", [grp("sq", [box("d", [0, 0, 0], [.03, .03, .02], OAK_D, rotate=[0, 0, 45])], at=[0, .98, -D+.047], repeat=lin(ny=6, sy=.105))], at=[W-.02, 0, 0], mirror="x", mode="sub"),
-             grp("studded_front", [grp("sq", [box("d", [0, 0, 0], [.028, .028, .02], OAK_D, rotate=[0, 0, 45])], at=[0, .26, D+.047], repeat=lin(ny=4, sy=.09))], at=[W, 0, 0], mirror="x", mode="sub")]
+             grp("studded", [grp("sq", [box("d", [0, 0, 0], [.03, .03, .02], OAK_D, rotate=[0, 0, 45])], at=[0, .98, -D+.047], repeat=lin(ny=6, sy=.105))], at=[W-.02, 0, 0], mirror="x", mode="sub")]
+    chip = lambda n, y, z, m, sx: grp(n, [box("d", [0, 0, 0], [.038, .038, .022], OAK_D, rotate=[0, 0, 45])], at=[0, y, z], repeat=lin(m, sx=sx), mode="sub")
     rails = [box("apron_f", [0, .385, D], [2*W-.05, .10, .05], OAK_L), box("apron_b", [0, .385, -D], [2*W-.07, .10, .045], OAK),
              box("apron_s", [W-.01, .385, 0], [.045, .10, 2*D], OAK, mirror="x"),
              rosettes("apron_rings", [0, .385, D+.025], 7, .08, .024),
-             box("stretch_s", [W-.01, .13, 0], [.045, .06, 2*D], OAK_D, mirror="x"), box("stretch_f", [0, .13, D], [2*W-.05, .055, .04], OAK),
+             box("stretch_s", [W-.01, .13, 0], [.045, .06, 2*D], OAK_D, mirror="x"), box("stretch_f", [0, .13, D], [2*W-.05, .075, .045], OAK_L, round=.15),
+             chip("chips", .13, D+.024, 9, .062),
              box("stretch_b", [0, .13, -D], [2*W-.07, .055, .04], OAK_D),
              box("seat_board", [0, .448, .01], [2*W+.06, .035, 2*D+.07], OAK_L, round=.2)]
-    back = [box("panel", [0, .93, -D-.005], [2*W-.09, .66, .03], OAK_D),
-            grp("planks", [box("p", [0, 0, 0], [.012, .7, .08], JOINT)], at=[0, .9, -D], repeat=lin(2, sx=.19), mode="seam", blend=.01),
-            box("rail_mid", [0, .66, -D], [2*W-.09, .08, .055], OAK), box("rail_high", [0, 1.17, -D], [2*W-.09, .08, .06], OAK),
+    zf = .022     # panel face
+    arcade = grp("Panel", [box("board", [0, .915, 0], [2*W-.09, .45, 2*zf], OAK),
+                           arch_cut("mid", .23, .73, .995, .032, OAK_D, at=[0, 0, zf], mode="sub"),
+                           arch_cut("side", .105, .73, 1.01, .032, OAK_D, at=[.20, 0, zf], mode="sub", mirror="x"),
+                           grp("colonnettes", [rod("shaft", [0, .74, 0], [0, 1.0, 0], .017, OAK_L), box("cap", [0, 1.005, 0], [.048, .026, .03], OAK_L), box("base", [0, .735, 0], [.048, .026, .03], OAK_L)],
+                               at=[.131, 0, zf], mirror="x"),
+                           grp("rosette", [grp("petals", [S("sphere", "p", [0, 0, 0], [.036, .066, .026], OAK_L)], repeat=rad(8, .045, "z")),
+                                           ball("boss", [0, 0, .006], [.04, .04, .026], OAK_L)], at=[0, .99, zf-.012]),
+                           grp("leaves", [rod("stem", [0, .74, 0], [0, .91, 0], .008, OAK_L), leaf("a", [.04, .80, 0], .085, .04, OAK_L, 35, mirror="x"),
+                                          leaf("b", [.035, .87, 0], .07, .034, OAK_L, 45, mirror="x")], at=[0, 0, zf-.012]),
+                           grp("side_leaves", [rod("stem", [0, .74, 0], [0, .98, 0], .007, OAK_L), leaf("a", [0, 1.0, 0], .038, .08, OAK_L, 0),
+                                               leaf("b", [.022, .89, 0], .03, .065, OAK_L, -35), leaf("c", [-.022, .82, 0], .03, .065, OAK_L, 35)], at=[.20, 0, zf-.012], mirror="x")],
+                 at=[0, 0, -D])
+    back = [arcade, box("rail_mid", [0, .66, -D], [2*W-.09, .08, .055], OAK), box("rail_high", [0, 1.17, -D], [2*W-.09, .08, .06], OAK),
             grp("fan", [cyl("disc", [0, 1.13, 0], .26, .055, OAK_L, axis="z", round=.1), box("keep", [0, 1.36, 0], [.6, .32, .2], OAK_L, mode="intersect"),
                         cyl("inner", [0, 1.21, .03], .175, .03, OAK_D, axis="z", mode="sub")], at=[0, 0, -D]),
             grp("flutes", [grp(f"f{i}", [rod("r", [.045, 0, 0], [.17, 0, 0], .016, OAK_L)], at=[0, 1.215, -D+.014], rotate=[0, 0, a]) for i, a in enumerate((8, 35, 62, 90, 118, 145, 172))]),
             grp("hub", [cyl("h", [0, 1.215, 0], .05, .05, OAK, axis="z", round=.3), ball("b", [0, 1.215, .025], [.035, .035, .025], OAK_L)], at=[0, 0, -D])]
-    arms = grp("Arm", [box("bar", [W, .69, -.01], [.09, .055, 2*D+.02], OAK_L, round=.4),
-                       scroll("roll", [W, .668, D+.03], .056, .095, OAK_L)], mirror="x")
+    arms = grp("Arm", [spl("bar", [(W-.02, .75, -D, .036), (W, .668, -.11, .028), (W, .662, .08, .03), (W, .705, D, .038)], OAK_L),
+                       scroll("roll", [W, .678, D+.035], .058, .09, OAK_L)], mirror="x")
     seat = pad("Seat", [0, .488, .03], 2*W-.11, 2*D-.04, .055, LEATHER, LEATHER_D, rows=0, bulge=.016, rot=(-90, 0, 0))
     nails = [studs("nails_f", [0, .448, D+.048], 11, .06, r=.012, c=BRASS)]
-    return ("Square oak armchair. Mass: square posts and rails. Cut: stud diamonds, apron rings, fan field. Repeats: studs, rosettes. Mirror x.",
+    return ("Square oak armchair. Mass: posts and rails. Turned front legs and arm supports, curved arms. Back: one carved arcade panel with rosette and leaves under a fan crest. Cut: arches, chip carving. Mirror x.",
             [L("Wood", posts+rails+back+[arms]), L("Leather", [seat], .6), L("Metal", nails, .4, 1)])
-
 
 def armchair_velvet():
     GILT, GILT_D = "#a8843f", "#7d612c"
@@ -265,31 +302,24 @@ def daybed():
             box("lip", [0, .37, D+.015], [2*X+.1, .03, .065], OAK_L, round=.5, mirror="z"),
             grp("lozenge", [box("o", [0, 0, 0], [.062, .062, .03], OAK_D, rotate=[0, 0, 45]), box("i", [0, 0, 0], [.028, .028, .1], OAK_D, mode="sub", rotate=[0, 0, 45])], at=[0, .285, D+.035], repeat=lin(11, sx=.128), mode="sub"),
             cyl("drop", [0, .23, D+.005], .105, .065, OAK, axis="z", round=.2), ring_z("drop_ring", [0, .235, D+.04], .055, .032), ball("drop_eye", [0, .235, D+.04], [.035, .035, .03], OAK_L)]
-    def end(n, x, top, lean, R):
-        """Scrolled end at world x = +-: a board leaning outward with a roll across the depth."""
-        s = 1 if x > 0 else -1; a = math.radians(lean); h = top-.30
-        tx = x+s*h*math.tan(a)
-        return grp(n, [box("board", [(x+tx)/2, .30+h/2, 0], [.08, h/math.cos(a), 2*D+.04], OAK, rotate=[0, 0, -s*lean]),
-                       box("post", [(x+tx)/2, .30+h/2, D+.01], [.10, h/math.cos(a)+.02, .065], OAK_L, round=.2, rotate=[0, 0, -s*lean], mirror="z"),
-                       scroll("volute", [tx+s*.04, top, D+.012], R, .07, OAK_L, turn=False),
-                       scroll("volute_b", [tx+s*.04, top, -D-.012], R, .07, OAK_L, turn=False),
-                       box("field", [(x+tx)/2+s*.045, .30+h*.45, 0], [.03, h*.5, 2*D-.16], OAK_D, mode="sub", rotate=[0, 0, -s*lean]),
-                       cyl("roll", [tx+s*.04, top, 0], R*.9, 2*D, OAK, axis="z")]), tx+s*.04
-    low, _ = end("LowEnd", -X, .64, 12, .08)
-    high, hx = end("HighEnd", X, .86, 11, .095)
-    # sweeping half back along the rear, from the high end down to a curl near the middle
-    sweep = grp("Back", [box("board", [.46, .61, 0], [.82, .48, .055], OAK), cyl("swoop", [-.02, .98, 0], .5, .2, OAK_D, axis="z", mode="sub") | {"size": [1.56, .2, .9]},
-                         spl("rail", [(-.04, .525, 0, .032), (.2, .545, 0, .03), (.45, .63, 0, .032), (.65, .78, 0, .034), (.9, .85, 0, .036)], OAK_L),
-                         scroll("curl", [-.03, .50, 0], .07, .075, OAK_L, turn=False),
-                         grp("carve", [ring_z("c1", [.5, .5, .03], .06, .035, c=OAK_L), ring_z("c2", [.64, .54, .03], .045, .025, c=OAK_L), rod("vine", [.14, .46, .03], [.44, .49, .03], .014, OAK_L)])],
-                at=[0, 0, -D-.005])
-    cushion = pad("Mattress", [-.02, .435, .005], 2*X-.08, 2*D-.05, .12, LINEN, LINEN_D, rows=2, cols=5, mx=.17, my=.17, bulge=.028, rot=(-90, 0, 0))
-    bx, by = .60, .605
-    bolster = grp("Bolster", [cyl("body", [0, 0, 0], .12, 2*D-.09, LINEN, axis="z", round=.3),
-                              grp("end", [ring_z("piping", [0, 0, D-.055], .11, .09, d=.022, c=LINEN_D), ball("button", [0, 0, D-.045], [.04, .04, .03], LINEN_D)]),
-                              grp("end_b", [ring_z("piping", [0, 0, -D+.055], .11, .09, d=.022, c=LINEN_D), ball("button", [0, 0, -D+.045], [.04, .04, .03], LINEN_D)])], at=[bx, by, 0])
-    return ("Daybed. Mass: low couch frame on turned feet, two leaning ends of different height with rolled volutes, swept half back. Cut: lozenge band, back swoop, spiral grooves. Buttoned mattress and bolster.",
-            [L("Wood", wood+[low, high, sweep]), L("Cloth", [cushion, bolster], .9)])
+    def end(n, top, R, **k):
+        """S-curved end at +x: a board swept by a big cylinder on each face, a roll with a volute on top."""
+        y0 = .34; h = top-y0; Ri = (h*h+.0144)/.24; Ro = (.5625*h*h+.0049)/.14
+        kids = [box("board", [X+.04, y0+h/2, 0], [.26, h, 2*D+.03], OAK),
+                cyl("in", [X+.05-Ri, top, 0], Ri, 1, OAK_D, axis="z", mode="sub"),
+                cyl("out", [X+.10+Ro, y0+.25*h, 0], Ro, 1, OAK_D, axis="z", mode="sub")]
+        return grp(n, [grp("swept", kids), cyl("roll", [X+.10, top, 0], R*.9, 2*D+.03, OAK_L, axis="z"),
+                       scroll("volute", [X+.10, top, D+.02], R, .06, OAK_L, turn=False),
+                       scroll("volute_b", [X+.10, top, -D-.02], R, .06, OAK_L, turn=False)], **k)
+    low = end("LowEnd", .66, .085, rotate=[0, 180, 0]); high = end("HighEnd", .90, .105)
+    sweep = grp("Back", [box("board", [.36, .62, 0], [.92, .52, .05], OAK), cyl("swoop", [-.15, 1.50, 0], 1.108, .2, OAK_D, axis="z", mode="sub")], at=[0, 0, -D-.005])
+    rail = spl("back_rail", [(x, 1.5-math.sqrt(1.108**2-(x+.15)**2)+.006, -D-.005, .034) for x in (-.1, .12, .34, .54, .70, .82)], OAK_L)
+    cushion = pad("Mattress", [-.01, .455, .005], 2*X-.13, 2*D-.04, .15, LINEN, LINEN_D, rows=3, cols=5, mx=.14, my=.13, bulge=.028, rot=(-90, 0, 0), plump=True)
+    bolster = grp("Bolster", [cyl("body", [0, 0, 0], .115, 2*D-.07, LINEN, axis="z", round=.3),
+                              grp("end", [ring_z("piping", [0, 0, D-.045], .106, .086, d=.022, c=LINEN_D), ball("button", [0, 0, D-.035], [.042, .042, .03], LINEN_D)]),
+                              grp("end_b", [ring_z("piping", [0, 0, -D+.045], .106, .086, d=.022, c=LINEN_D), ball("button", [0, 0, -D+.035], [.042, .042, .03], LINEN_D)])], at=[.66, .645, 0])
+    return ("Daybed. Mass: low couch frame on turned feet, two S-swept ends with rolled volutes (one taller), one sweeping back curve. Cut: lozenge band, end sweeps. Full buttoned mattress and bolster.",
+            [L("Wood", wood+[low, high, sweep, rail]), L("Cloth", [cushion, bolster], .9)])
 
 
 TYPES = {"throne_tufted": throne, "armchair_carved": armchair_carved, "armchair_velvet": armchair_velvet, "settle_gothic": settle_gothic,
