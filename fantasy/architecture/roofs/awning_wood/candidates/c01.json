@@ -1,0 +1,455 @@
+{
+ "about": "Wall piece, back on z=0: two posts, sloped rafters and curved braces (one side mirrored), front beam, four uneven planks.",
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Brackets",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        0.76,
+        0.82,
+        0.055
+       ],
+       "size": [
+        0.13,
+        1.64,
+        0.11
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "post_cap",
+       "brush": "cube",
+       "at": [
+        0.76,
+        1.66,
+        0.06
+       ],
+       "size": [
+        0.16,
+        0.06,
+        0.13
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "rafter",
+       "brush": "cube",
+       "at": [
+        0.76,
+        1.3103571428571428,
+        0.61
+       ],
+       "size": [
+        0.12,
+        0.13,
+        1.2677927549042687
+       ],
+       "color": "#6b4a30",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        21.44773632710536,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "brace",
+       "at": [
+        0.76,
+        0.3,
+        0.9
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        90,
+        0
+       ],
+       "children": [
+        {
+         "name": "arc",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            1.8,
+            0.085,
+            1.8
+           ],
+           "color": "#86603f",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          },
+          {
+           "name": "inner",
+           "brush": "cylinder",
+           "at": [
+            -0.0,
+            0.0,
+            0
+           ],
+           "size": [
+            1.58,
+            1.085,
+            1.58
+           ],
+           "color": "#86603f",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mode": "sub"
+          },
+          {
+           "name": "from",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            1
+           ],
+           "mode": "intersect",
+           "children": [
+            {
+             "name": "half",
+             "brush": "cube",
+             "at": [
+              0,
+              1.8,
+              0
+             ],
+             "size": [
+              3.6,
+              3.6,
+              1.085
+             ],
+             "color": "#86603f",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "to",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            -98
+           ],
+           "mode": "intersect",
+           "children": [
+            {
+             "name": "half",
+             "brush": "cube",
+             "at": [
+              0,
+              1.8,
+              0
+             ],
+             "size": [
+              3.6,
+              3.6,
+              1.085
+             ],
+             "color": "#86603f",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "front_beam",
+     "brush": "cube",
+     "at": [
+      0,
+      1.1449999999999998,
+      0.98
+     ],
+     "size": [
+      1.8,
+      0.1,
+      0.1
+     ],
+     "color": "#4c3423",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "wall_rail",
+     "brush": "cube",
+     "at": [
+      0,
+      1.5,
+      0.04
+     ],
+     "size": [
+      1.52,
+      0.14,
+      0.08
+     ],
+     "color": "#4c3423",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "Planks",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plank0",
+       "brush": "cube",
+       "at": [
+        0,
+        1.58,
+        0.14400000000000002
+       ],
+       "size": [
+        1.68,
+        0.05,
+        0.2868321791298265
+       ],
+       "color": "#94714c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        21.447736327105357,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "plank1",
+       "brush": "cube",
+       "at": [
+        0.02,
+        1.476,
+        0.42400000000000004
+       ],
+       "size": [
+        1.66,
+        0.05,
+        0.2868321791298265
+       ],
+       "color": "#86603f",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        21.447736327105357,
+        0.5,
+        0
+       ]
+      },
+      {
+       "name": "plank2",
+       "brush": "cube",
+       "at": [
+        -0.01,
+        1.3719999999999999,
+        0.7040000000000001
+       ],
+       "size": [
+        1.69,
+        0.05,
+        0.2868321791298265
+       ],
+       "color": "#94714c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        21.447736327105357,
+        -0.4,
+        0
+       ]
+      },
+      {
+       "name": "plank3",
+       "brush": "cube",
+       "at": [
+        -0.03,
+        1.2679999999999998,
+        0.9840000000000002
+       ],
+       "size": [
+        1.62,
+        0.05,
+        0.2868321791298265
+       ],
+       "color": "#86603f",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        21.447736327105357,
+        1.3,
+        0
+       ]
+      },
+      {
+       "name": "split",
+       "brush": "cube",
+       "at": [
+        -0.62,
+        1.2349999999999999,
+        1.0
+       ],
+       "size": [
+        0.5,
+        0.2,
+        0.016
+       ],
+       "color": "#4c3423",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        21.447736327105357,
+        4,
+        0
+       ],
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "pegs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "rafter_nail",
+       "brush": "sphere",
+       "at": [
+        0.76,
+        1.5650000000000002,
+        0.14
+       ],
+       "size": [
+        0.06,
+        0.05,
+        0.06
+       ],
+       "color": "#565a5f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "rafter_nail",
+       "brush": "sphere",
+       "at": [
+        0.76,
+        1.1603571428571429,
+        1.17
+       ],
+       "size": [
+        0.06,
+        0.05,
+        0.06
+       ],
+       "color": "#565a5f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "post_bolt",
+       "brush": "sphere",
+       "at": [
+        0.76,
+        0.28,
+        0.11
+       ],
+       "size": [
+        0.07,
+        0.07,
+        0.05
+       ],
+       "color": "#565a5f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "post_bolt",
+       "brush": "sphere",
+       "at": [
+        0.76,
+        1.3,
+        0.11
+       ],
+       "size": [
+        0.07,
+        0.07,
+        0.05
+       ],
+       "color": "#565a5f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
