@@ -1,0 +1,711 @@
+{
+ "about": "Mass: one sphere. Cut: cavity, mouth plane, seam, back vents. Added: rolled lip, turned pedestal. Cushions are clipped to the cavity by intersect. Whole shell is one tilted group.",
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.15,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Shell",
+     "at": [
+      0,
+      0.67,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -22,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "body",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          1.1,
+          1.1,
+          1.1
+         ],
+         "color": "#f4f1ea",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cavity",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.93,
+          0.93,
+          0.93
+         ],
+         "color": "#2fb3b0",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "mouth",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.67
+         ],
+         "size": [
+          2,
+          2,
+          1
+         ],
+         "color": "#f4f1ea",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "rolled_lip",
+       "preset": "torus",
+       "at": [
+        0,
+        0,
+        0.17
+       ],
+       "major": 0.492,
+       "minor": 0.052,
+       "axis": "z",
+       "color": "#f4f1ea"
+      },
+      {
+       "name": "shell_seam",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          -0.02
+         ],
+         "size": [
+          1.4,
+          0.02,
+          1.4
+         ],
+         "color": "#f4f1ea",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          -0.02
+         ],
+         "size": [
+          1.052,
+          0.1,
+          1.052
+         ],
+         "color": "#f4f1ea",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "back_dish",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -0.62
+       ],
+       "size": [
+        0.3,
+        0.2,
+        0.3
+       ],
+       "color": "#2fb3b0",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "back_vents",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        -0.55
+       ],
+       "size": [
+        0.03,
+        0.07,
+        0.12
+       ],
+       "color": "#2fb3b0",
+       "round": 1,
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 10,
+        "radius": 0.098,
+        "axis": "z"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.1,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Pedestal",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.13,
+      0
+     ],
+     "profile": [
+      [
+       0.4,
+       -0.13
+      ],
+      [
+       0.405,
+       -0.1
+      ],
+      [
+       0.385,
+       -0.075
+      ],
+      [
+       0.31,
+       -0.03
+      ],
+      [
+       0.285,
+       0.03
+      ],
+      [
+       0.3,
+       0.11
+      ]
+     ],
+     "color": "#c9ced4",
+     "blend": 0
+    },
+    {
+     "name": "Base_ring",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ring",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.055,
+        0
+       ],
+       "size": [
+        0.88,
+        0.11,
+        0.88
+       ],
+       "color": "#c9ced4",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "plate",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.1,
+        0
+       ],
+       "size": [
+        0.72,
+        0.05,
+        0.72
+       ],
+       "color": "#c9ced4",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "Base_grooves",
+     "at": [
+      0,
+      0.165,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.04,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "g",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "size": [
+          1.0,
+          0.016,
+          1.0
+         ],
+         "color": "#c9ced4",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "size": [
+          0.57,
+          0.21600000000000003,
+          0.57
+         ],
+         "color": "#c9ced4",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Shell_socket",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "s",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.67,
+        0
+       ],
+       "size": [
+        1.07,
+        1.07,
+        1.07
+       ],
+       "color": "#c9ced4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "Lip_bead",
+     "at": [
+      0,
+      0.67,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -22,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "bead",
+       "preset": "torus",
+       "at": [
+        0,
+        0,
+        0.11800000000000002
+       ],
+       "major": 0.545,
+       "minor": 0.022,
+       "axis": "z",
+       "color": "#c9ced4"
+      }
+     ]
+    },
+    {
+     "name": "Back_boss",
+     "at": [
+      0,
+      0.67,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -22,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -0.5
+       ],
+       "size": [
+        0.1,
+        0.14,
+        0.1
+       ],
+       "color": "#c9ced4",
+       "round": 0.2,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "cap",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        -0.565
+       ],
+       "size": [
+        0.09,
+        0.09,
+        0.05
+       ],
+       "color": "#c9ced4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accent",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Seat_cushion",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "pad",
+       "brush": "cube",
+       "at": [
+        0,
+        0.375,
+        -0.02
+       ],
+       "size": [
+        0.94,
+        0.22,
+        0.66
+       ],
+       "color": "#f0705a",
+       "round": 0.6,
+       "blend": 0
+      },
+      {
+       "name": "sat_in_dish",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.5,
+        0.0
+       ],
+       "size": [
+        0.62,
+        0.11,
+        0.52
+       ],
+       "color": "#f0705a",
+       "round": 0,
+       "blend": 0.05,
+       "mode": "sub"
+      },
+      {
+       "name": "piping",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0,
+          0.385,
+          0
+         ],
+         "size": [
+          2,
+          0.016,
+          2
+         ],
+         "color": "#f0705a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0,
+          0.385,
+          -0.02
+         ],
+         "size": [
+          0.9,
+          0.1,
+          0.62
+         ],
+         "color": "#f0705a",
+         "round": 0.3,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "fit",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.67,
+        0
+       ],
+       "size": [
+        0.9420000000000001,
+        0.9420000000000001,
+        0.9420000000000001
+       ],
+       "color": "#f0705a",
+       "round": 0,
+       "blend": 0.07,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "Back_cushion",
+     "at": [
+      0,
+      0.67,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -22,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "pad",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.9420000000000001,
+        0.9420000000000001,
+        0.9420000000000001
+       ],
+       "color": "#f0705a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "face",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        0.8,
+        0.8,
+        0.8
+       ],
+       "color": "#f0705a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "outline",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.06,
+        -0.4
+       ],
+       "size": [
+        0.67,
+        0.7,
+        0.67
+       ],
+       "color": "#f0705a",
+       "round": 0.1,
+       "blend": 0.06,
+       "axis": "z",
+       "mode": "intersect"
+      },
+      {
+       "name": "channels",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "depth",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.8400000000000001,
+          0.8400000000000001,
+          0.8400000000000001
+         ],
+         "color": "#f0705a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "lines",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          -0.3
+         ],
+         "size": [
+          0.018,
+          1,
+          1
+         ],
+         "color": "#f0705a",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect",
+         "repeat": {
+          "linear": [
+           5,
+           1,
+           1
+          ],
+          "steps": [
+           0.115,
+           0,
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
