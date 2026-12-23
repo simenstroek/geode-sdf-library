@@ -1,0 +1,271 @@
+{
+ "about": "Riveted strap: a flat 0.32 strap with a sunk middle channel, a row of big domed rivets on each land and two clipped splice plates sitting in the channel. Back flat on z = 0, tiles along x (rivets on a 0.1 pitch, plates on 0.5).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.6,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "strap",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.02
+       ],
+       "size": [
+        1.0,
+        0.32,
+        0.04
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "cham",
+       "brush": "cube",
+       "at": [
+        0,
+        0.16,
+        0.04
+       ],
+       "size": [
+        1.02,
+        0.016970562748477143,
+        0.016970562748477143
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "y"
+      },
+      {
+       "name": "channel",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.044
+       ],
+       "size": [
+        1.02,
+        0.144,
+        0.04
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.006,
+       "mode": "sub"
+      },
+      {
+       "name": "joint",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0,
+        0.03
+       ],
+       "size": [
+        0.6,
+        0.6,
+        0.2
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.006,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "splice",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.5,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "pad",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        0.26,
+        0.128,
+        0.024
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.13,
+        0.064,
+        0.03
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.1
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mirror": "xy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "seat",
+     "at": [
+      0,
+      0.115,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       10,
+       1,
+       1
+      ],
+      "steps": [
+       0.1,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "washer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.042
+       ],
+       "size": [
+        0.066,
+        0.006,
+        0.066
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "dome",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.043
+       ],
+       "size": [
+        0.05,
+        0.05,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "small",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.5,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "dome",
+       "brush": "sphere",
+       "at": [
+        0.09,
+        0.036,
+        0.042
+       ],
+       "size": [
+        0.022,
+        0.022,
+        0.018
+       ],
+       "color": "#c4c8cb",
+       "round": 0,
+       "blend": 0,
+       "mirror": "xy"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

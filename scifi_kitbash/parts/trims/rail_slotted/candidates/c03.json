@@ -1,0 +1,355 @@
+{
+ "about": "Slotted rail: a raised channel with ten upright round-ended slots cut through to a dark back, a raised lip along its top edge, on two bolted flanges; a vent or lashing rail. Back flat on z = 0, tiles along x (slots on 0.1, bolts on 0.25).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "rail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "flange",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.013
+         ],
+         "size": [
+          1.0,
+          0.33,
+          0.026
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.165,
+          0.026
+         ],
+         "size": [
+          1.02,
+          0.011313708498984762,
+          0.011313708498984762
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "channel",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.009,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.045
+         ],
+         "size": [
+          1.0,
+          0.22,
+          0.09
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cham",
+         "brush": "cube",
+         "at": [
+          0,
+          0.11,
+          0.09
+         ],
+         "size": [
+          1.02,
+          0.033941125496954286,
+          0.033941125496954286
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "lip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.094,
+        0.09
+       ],
+       "size": [
+        1.0,
+        0.026,
+        0.056
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0.005
+      },
+      {
+       "name": "slots",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.1,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "slot",
+         "at": [
+          0,
+          0,
+          0.06
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "mid",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.046,
+            0.09400000000000001,
+            0.2
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "end",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.04700000000000001,
+            0
+           ],
+           "size": [
+            0.046,
+            0.2,
+            0.046
+           ],
+           "color": "#767c83",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "y"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "joint",
+       "brush": "cube",
+       "at": [
+        0.3,
+        0,
+        0.05
+       ],
+       "size": [
+        0.6,
+        0.6,
+        0.4
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.006,
+       "mode": "seam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.65,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "back",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.006
+     ],
+     "size": [
+      1.0,
+      0.18,
+      0.01
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       1
+      ],
+      "steps": [
+       0.25,
+       0,
+       0
+      ]
+     },
+     "mirror": "y",
+     "children": [
+      {
+       "name": "washer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.139,
+        0.029
+       ],
+       "size": [
+        0.044,
+        0.008,
+        0.044
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.139,
+          0.03725
+         ],
+         "size": [
+          0.03,
+          0.0165,
+          0.03
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0,
+          0.139,
+          0.047
+         ],
+         "size": [
+          0.0165,
+          0.018,
+          0.0165
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

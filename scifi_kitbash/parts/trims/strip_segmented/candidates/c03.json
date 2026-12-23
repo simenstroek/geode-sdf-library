@@ -1,0 +1,439 @@
+{
+ "about": "Segmented folded strip: eight pressed plates side by side, each folded up into a raised middle, every fourth one standing higher, bolted and pinned over a dark backing. Back flat on z = 0, tiles along x (0.125 pitch, raised on 0.5).",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.45,
+   "shapes": [
+    {
+     "name": "plates",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "leaf",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.022
+       ],
+       "size": [
+        0.115,
+        0.37,
+        0.02
+       ],
+       "color": "#9aa0a6",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "fold",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.008,
+       "children": [
+        {
+         "name": "ridge",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.05
+         ],
+         "size": [
+          0.115,
+          0.15,
+          0.06
+         ],
+         "color": "#9aa0a6",
+         "round": 0.03,
+         "blend": 0
+        },
+        {
+         "name": "bend",
+         "brush": "cube",
+         "at": [
+          0,
+          0.075,
+          0.08
+         ],
+         "size": [
+          0.118,
+          0.06,
+          0.06
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "line",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        0.3,
+        0.22,
+        0.2
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.005,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "raised",
+     "at": [
+      0.0625,
+      0,
+      0.018
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.5,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "leaf",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.022
+       ],
+       "size": [
+        0.115,
+        0.37,
+        0.02
+       ],
+       "color": "#9aa0a6",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "fold",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.008,
+       "children": [
+        {
+         "name": "ridge",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.05
+         ],
+         "size": [
+          0.115,
+          0.15,
+          0.06
+         ],
+         "color": "#9aa0a6",
+         "round": 0.03,
+         "blend": 0
+        },
+        {
+         "name": "bend",
+         "brush": "cube",
+         "at": [
+          0,
+          0.075,
+          0.08
+         ],
+         "size": [
+          0.118,
+          0.06,
+          0.06
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "line",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "size": [
+        0.3,
+        0.22,
+        0.2
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.005,
+       "mode": "seam"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Frame",
+   "roughness": 0.7,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "backing",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0.008
+     ],
+     "size": [
+      1.0,
+      0.3,
+      0.016
+     ],
+     "color": "#3a3e44",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "leaf_bolt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "y",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.143,
+          0.03725
+         ],
+         "size": [
+          0.03,
+          0.0165,
+          0.03
+         ],
+         "color": "#c4c8cb",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "socket",
+         "brush": "polygon",
+         "at": [
+          0,
+          0.143,
+          0.047
+         ],
+         "size": [
+          0.0165,
+          0.018,
+          0.0165
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "points": 6,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "fold_pin",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       8,
+       1,
+       1
+      ],
+      "steps": [
+       0.125,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "pin",
+       "brush": "cylinder",
+       "at": [
+        0.03,
+        0,
+        0.082
+       ],
+       "size": [
+        0.034,
+        0.014,
+        0.034
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "top",
+     "at": [
+      0.0625,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.5,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "b",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.143,
+        0.05
+       ],
+       "size": [
+        0.036,
+        0.016,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "y"
+      },
+      {
+       "name": "pin",
+       "brush": "cylinder",
+       "at": [
+        0.03,
+        0,
+        0.1
+       ],
+       "size": [
+        0.034,
+        0.014,
+        0.034
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
