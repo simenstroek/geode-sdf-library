@@ -15,7 +15,7 @@ Read once, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/J
 - The rules in `_brief/FANTASY.md`, "Form rules", hold here too (one strong silhouette, CSG, blends only where the real thing is one piece, joints that follow the shape).
 - Budget 15 to 60 primitives for a prop, 30 to 90 for furniture and architecture, up to 130 for a building, vehicle or figure. `python tools/construct_check.py spec.json` counts them.
 - **Scale.** Small things are modelled enlarged by `scale` in type.json, so that nothing gets too thin: put that same number in the tags as `"scale"` (leave it out when it is 1). `max_dim_m` is already the enlarged size.
-- **Pose.** Things that stand, stand on y = 0. Long things (spears, paddles, flutes, swords) lie flat along x, or lean at a natural angle only if they can rest that way: the lowest point is on y = 0. Masks, shields, panels and plaques stand upright facing +z. Pendants and hanging things hang upright, lowest point on y = 0.
+- **Pose.** Things that stand, stand on y = 0. Long and hand-held things (weapons, tools, paddles, flutes, spoons, staffs) stand upright along y, business end up, broad face to +z, lowest point on y = 0: lying flat they vanish in the thumbnail. A mount of `held` allows that. Make heads, blades and grips generous (10 to 20% over real size) on anything longer than 1 m. Masks, shields, panels and plaques stand upright facing +z. Pendants and hanging things hang upright, lowest point on y = 0.
 - **Nothing loose.** All parts of one asset touch, or the build fails. A pair of shoes, a mortar with its pestle and a drum with its stick overlap a little where they rest on each other.
 - **Thin things chunky:** cord, strings, straps, fringe and lattice at least 2% of the longest side, and fewer of them than in the picture (5 strings read as 12).
 - **Weave:** coiled baskets are stacked rings (one repeated, with a lathe body behind them). Woven ones are a lathe or box body with a repeated raised pattern of staves and bands: never hundreds of separate strands.
@@ -30,6 +30,7 @@ Read once, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/J
 Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, straw #cdb06a, wicker #b08347, rope #b0905c, hide #c9a876, leather #7a4527, bone #dccfae, horn #6b5a48, iron #565a5f, bright steel #9a9fa5, brass #b08d3f, bronze #8a6d3a, copper #b0683e, silver #b4b8bc, gold #c39a3c, grey stone #8f8d84, dark stone #5f635f, terracotta #a95f3c, black ware #2e2f31, celadon #8fb59d, greenstone #3f7a55, turquoise #3fa7a0, red #a63a2b, cream #e2d6b8, black #2b2b2b.
 
 ## Known traps
+- `mode: "paint"` may show nothing in the render: check it. Otherwise make the pattern a shape raised by about 0.5% of the object's size, clipped to the surface with `intersect`.
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 - `repeat`ed shapes inside a `sub` group: put the repeat on a group. No `"mirror": null`. A `seam` or `sub` that comes first in its group is added as a solid.
 - A shape on the negative side of its own `mirror` vanishes.
