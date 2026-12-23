@@ -18,6 +18,13 @@ def side(n, x, y0, y1, z0, z1, margin, cy=0, **k):
     """Outline following a side face x = const; mirrored to both sides."""
     return follow(n, [(x, y0, z0), (x, y0, z1), (x, y1, z1), (x, y1, z0)], margin, t=.05, c=FRAME, inside=(0, cy, (z0+z1)/2), mirror="x", **k)
 
+def slab(n, x0, x1, y0, y1, z0, z1, corners, c, **k):
+    """Box whose side outline (y, z) has 45 degree corners; corners = legs for (bottom rear, bottom front, top rear, top front)."""
+    x = (x0+x1)/2
+    cuts = [box(f"c{i}", [x, yy, zz], [x1-x0+.1, l*2**.5, l*2**.5], c, mode="sub", rotate=[45, 0, 0])
+            for i, (l, (yy, zz)) in enumerate(zip(corners, [(y0, z0), (y0, z1), (y1, z0), (y1, z1)]))]
+    return grp(n, [box("plate", [x, (y0+y1)/2, (z0+z1)/2], [x1-x0, y1-y0, z1-z0], c), *cuts], **k)
+
 def mount(at, rot=(0, 0, 0)):
     """Kit tool disc (back face at `at`, reaching along local +z) and its eight nuts."""
     pts = [(.145*math.sin(i*math.pi/4), .145*math.cos(i*math.pi/4)) for i in range(8)]
@@ -38,11 +45,13 @@ def cannon_beam():
     W, H = .34, .36
     rear = grp("receiver", [
         octo(.08)("shell", W, H, -1.0, .22, WHITE, at=[0, y, 0]),
+        {**saddle(-.30, y-H/2+.02, HULL, w=.16), "blend": .025},
         box("tail_rake", [0, y+H/2, -1.0], [1, .2, .2], WHITE, mode="sub", rotate=[45, 0, 0], blend=.012),
         box("neck_rake", [0, y+H/2, .22], [1, .14, .14], WHITE, mode="sub", rotate=[45, 0, 0], blend=.012),
         *[zb(f"vent{i}", .06, .13, z, z+.04, FRAME, x=W/2, y=y, mode="sub", mirror="x", blend=.006) for i, z in enumerate((-.86, -.78, -.70))],
         lines("girth", [girth("rear", -2, -.62), girth("front", .08, 2)]),
-        lines("cheek", [side("cheek_l", W/2, y-.10, y+.10, -.60, .06, [.035, .05, .035, .035], cy=y, tabs=[(2, .5, .16, .028)])]),
+        grp("cheek", [slab("outline", W/2-.05, W/2+.05, y-.078, y+.072, -.58, .16, (.035, .035, .07, .095), DARK, mirror="x"),
+                      box("over", [.155, y+.165, -.33], [.20, .19, .002], DARK, mirror="x")], mode="seam", blend=.018),
         lines("spine", [box("cover", [0, y+H/2, -.20], [.11, .08, .66], FRAME)]),
     ])
     shroud = grp("shroud", [
@@ -78,7 +87,7 @@ def cannon_beam():
     bolts = [grp("cheek_bolts", [cyl("nut", [W/2, y+.10, -.90], .014, .016, STEEL, axis="x", round=.25)], mirror="x"), nuts]
     return ("Beam cannon. A long white faceted receiver and barrel shroud with an open side channel showing the ringed core, a finned top slot, a muzzle "
             "crown with a pale emitter, an underslung capacitor tube and a hooded top sight. Mounts underneath by the kit tool disc (base y=0).",
-            [L("Hull", [rear, shroud], .4, .4), L("Frame", [saddle(-.30, y-H/2+.02), disc, muzzle, under, sight, cap, fins], .55, .7),
+            [L("Hull", [rear, shroud], .4, .4), L("Frame", [disc, muzzle, under, sight, cap, fins], .55, .7),
              L("Metal", [core, *bolts], .35, 1), lens, glass])
 
 
@@ -134,8 +143,8 @@ def launcher_pod():
         *[octo(.09)(n, W, H, a, b, HULL, grow=.018, blend=.004) for n, a, b in (("nose_band", .47, .62), ("tail_band", -.62, -.47))],
         *[zc(f"tube{i}", .46, .8, .072, DARK, dx, dy, mode="sub", blend=.006) for i, (dx, dy) in enumerate(cells)],
         *[zc(f"vent{i}", -.8, -.55, .055, DARK, dx, dy, mode="sub", blend=.006) for i, (dx, dy) in enumerate(cells)],
-        lines("girth", [girth("j", -.30, .30)]),
-        lines("flank", [follow("f", [(W/2, -.19, -.30), (W/2, -.19, .30), (W/2, .19, .30), (W/2, .19, -.30)], .05, t=.05, c=FRAME, inside=(0, 0, 0), cut=[1], tabs=[(2, .5, .18, .03)])]),
+        slab("side_panel", W/2-.015, W/2+.05, -.14, .14, -.39, .39, (.055,)*4, HULL, mode="sub", blend=.005),
+        grp("joint", [box("over", [.17, .23, -.20], [.20, .19, .002], FRAME)], mode="seam", blend=.018),
         lines("top", [box("hatch", [0, H/2, 0], [.14, .08, .42], FRAME)]),
     ], at=[x0, y, 0])
     collars = grp("collars", [grp(f"c{i}", [zc("o", .60, .645, .083, FRAME, dx, dy, round=.2), zc("i", .5, .7, .066, DARK, dx, dy, mode="sub")]) for i, (dx, dy) in enumerate(cells)], at=[x0, y, 0])
@@ -206,7 +215,8 @@ def railgun():
         *[zb(f"vent{i}", .14, .06, z, z+.04, FRAME, y=y+H/2, mode="sub", blend=.006) for i, z in enumerate((-.99, -.91, -.83))],
         lines("girth", [girth("a", -.93, -.34)]),
         lines("top", [box("cover", [0, y+H/2, -.55], [.17, .08, .32], FRAME)]),
-        lines("flank", [side("flank_l", W/2, y-.11, y+.11, -.91, -.36, .03, cy=y, cut=[2], tabs=[(0, .5, .16, .03)])]),
+        grp("armour", [octo(.11)("skin", W, H, -1.15, -.15, HULL_L, grow=.018, at=[0, y, 0]),
+                       slab("outline", -1, 1, y-.17, y+.17, -1.07, -.22, (.11, .05, .12, .13), HULL_L, mode="intersect")], blend=.004),
     ])
     yu, yl = y+.125, y-.125
     def rail(n, yy, s):
