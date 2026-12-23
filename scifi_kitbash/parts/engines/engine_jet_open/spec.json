@@ -111,64 +111,18 @@
        ]
       },
       {
-       "name": "joint",
+       "name": "hatches",
        "at": [
         0,
         0,
         0
        ],
-       "blend": 0.018,
+       "blend": 0.024,
        "mode": "seam",
+       "mirror": "x",
        "children": [
         {
-         "name": "aft",
-         "brush": "cylinder",
-         "at": [
-          0,
-          0,
-          1.79
-         ],
-         "size": [
-          1.6,
-          0.3799999999999999,
-          1.6
-         ],
-         "color": "#3a3e44",
-         "round": 0,
-         "blend": 0,
-         "axis": "z"
-        },
-        {
-         "name": "tongue",
-         "brush": "cube",
-         "at": [
-          0,
-          -0.6,
-          2.01
-         ],
-         "size": [
-          0.36,
-          0.4,
-          0.16
-         ],
-         "color": "#3a3e44",
-         "round": 0.25,
-         "blend": 0.04
-        }
-       ]
-      },
-      {
-       "name": "covers",
-       "at": [
-        0,
-        0,
-        0
-       ],
-       "blend": 0.018,
-       "mode": "seam",
-       "children": [
-        {
-         "name": "turn",
+         "name": "hatch",
          "at": [
           0,
           0,
@@ -182,43 +136,103 @@
          ],
          "children": [
           {
-           "name": "main",
+           "name": "face",
            "brush": "cube",
            "at": [
-            0,
-            0.6,
-            2.14
+            0.0,
+            0.7,
+            2.15
            ],
            "size": [
-            0.28,
-            0.26,
-            0.2
+            0.32,
+            0.4,
+            0.2400000000000002
            ],
            "color": "#3a3e44",
-           "round": 0.2,
+           "round": 0.3,
            "blend": 0
-          },
-          {
-           "name": "step",
-           "brush": "cube",
-           "at": [
-            -0.07,
-            0.6,
-            2.25
-           ],
-           "size": [
-            0.14,
-            0.26,
-            0.1
-           ],
-           "color": "#3a3e44",
-           "round": 0.25,
-           "blend": 0.03
           }
          ]
         }
+       ]
+      },
+      {
+       "name": "joint",
+       "at": [
+        0,
+        0,
+        0
        ],
-       "mirror": "x"
+       "blend": 0.024,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "aft",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.98
+         ],
+         "size": [
+          1.6,
+          2,
+          1.6
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "belly_lines",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.024,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "run",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.625,
+          1.905
+         ],
+         "size": [
+          0.56,
+          0.75,
+          0.81
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          1.6
+         ],
+         "size": [
+          1.03,
+          4,
+          1.03
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
       }
      ]
     },
@@ -266,53 +280,6 @@
        "round": 0.2,
        "blend": 0.012,
        "axis": "z"
-      },
-      {
-       "name": "joint",
-       "at": [
-        0,
-        0,
-        0
-       ],
-       "blend": 0.018,
-       "mode": "seam",
-       "children": [
-        {
-         "name": "aft",
-         "brush": "cylinder",
-         "at": [
-          0,
-          0,
-          1.28
-         ],
-         "size": [
-          1.4,
-          0.56,
-          1.4
-         ],
-         "color": "#3a3e44",
-         "round": 0,
-         "blend": 0,
-         "axis": "z"
-        },
-        {
-         "name": "tongue",
-         "brush": "cube",
-         "at": [
-          0.4,
-          0.2,
-          1.59
-         ],
-         "size": [
-          0.3,
-          0.24,
-          0.14
-         ],
-         "color": "#3a3e44",
-         "round": 0.3,
-         "blend": 0.04
-        }
-       ]
       }
      ]
     },
