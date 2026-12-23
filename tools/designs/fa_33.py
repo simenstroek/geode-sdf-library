@@ -129,32 +129,41 @@ def rope_coil():
 
 
 # ---- waterskin ----
+SKIN = [(.263, .212, -.006), (.205, .166, -.046)]          # belly, heavy bottom: width, height, centre y
+
 def skin(g, c=LEATHER):
-    return [ball("belly", [0, 0, 0], [.23+2*g, .23+2*g, .105+2*g], c), ball("shoulder", [0, .1, 0], [.12+2*g, .15+2*g, .07+2*g], c, blend=.07),
-            cyl("neck", [0, .18, 0], .027+g, .08, c, round=.4, blend=.035)]
+    (w, h, y), (w2, h2, y2) = SKIN
+    return [ball("belly", [0, y, 0], [w+2*g, h+2*g, .108+2*g], c), ball("heavy", [0, y2, 0], [w2+2*g, h2+2*g, .104+2*g], c, blend=.03),
+            ball("shoulder", [0, .09, 0], [.082+2*g, .16+2*g, .062+2*g], c, blend=.08),
+            cyl("neck", [0, .18, 0], .026+g, .08, c, round=.4, blend=.035)]
 
 def waterskin():
-    lean, cy = -32, .123
+    lean, th, thread = -32, math.radians(32), "#966b42"
+    # lowest point of the two leaning lower ellipses (with the ridge) goes to y 0
+    cy = max(math.hypot((w/2+.009)*math.sin(th), (h/2+.009)*math.cos(th))-y*math.cos(th) for w, h, y in SKIN)
     seam_ridge = grp("ridge", skin(.009, LEATHER_D)+[box("slab", [0, .05, 0], [.5, .5, .014], LEATHER_D, mode="intersect"),
                                                      box("under_neck", [0, .41, 0], [.5, .4, .1], LEATHER_D, mode="sub")])
-    a = math.radians
-    stitches = [cyl(f"st{i}", [.1085*math.sin(a(t)), -.1085*math.cos(a(t)), 0], .0055, 2*z, STITCH, axis="z", round=.6)
-                for i, (t, z) in enumerate((t, .0235) for t in range(-116, 117, 14))]
+    # thread bars: a shell 2.5 mm over the ridge, kept only where slanted radial slivers cross it
+    stitches = grp("stitches", skin(.0113, thread)+[box("slab", [0, .05, 0], [.5, .5, .019], thread, mode="intersect"),
+                   grp("bars", [box("bar", [0, 0, 0], [.006, .12, .06], thread, rotate=[0, 40, 0])], repeat=rad(30, .125, "z"), mode="intersect"),
+                   box("under_neck", [0, .34, 0], [.5, .4, .1], thread, mode="sub")])
+    fold = lambda n, x, y, z, ln, a: ball(n, [x, y, z], [.02, ln, .028], LEATHER, rotate=[0, 0, a], mode="sub", blend=.017)
+    cord = "#a08358"
     leather = skin(0) + [
-        ball("fold1", [-.055, .085, .056], [.022, .11, .03], LEATHER, rotate=[0, 0, -35], mode="sub", blend=.02),
-        ball("fold2", [.056, .075, .056], [.018, .09, .028], LEATHER, rotate=[0, 0, 28], mode="sub", blend=.018),
-        ball("fold3", [.015, .09, -.053], [.02, .12, .028], LEATHER, rotate=[0, 0, 12], mode="sub", blend=.02),
-        seam_ridge, grp("stitches", stitches),
-        torus("collar", [0, .197, 0], .028, .007, LEATHER_D, "y"), torus("collar2", [0, .179, 0], .03, .006, LEATHER_D, "y"),
-        cyl("mouth", [0, .222, 0], .033, .014, LEATHER_D, round=.4),
-        grp("lug", [torus("loop", [0, 0, 0], .016, .0065, LEATHER_D)], at=[.114, -.025, 0]),
-        grp("strap", [S("cylinder", "o", [0, 0, 0], [.138, .02, .236], LEATHER_D, axis="z", round=.2), S("cylinder", "i", [0, 0, 0], [.11, .08, .208], LEATHER_D, axis="z", mode="sub"),
-                      box("right_half", [.075, 0, 0], [.15, .4, .1], LEATHER_D, mode="intersect")], at=[.086, .074, 0], rotate=[0, 0, 12]),
+        fold("fold1", -.036, .065, .054, .15, -27), fold("fold2", .034, .08, .05, .11, 24), fold("fold3", .006, .06, -.057, .13, 7),
+        seam_ridge, stitches,
+        *[torus(f"wrap{i}", [0, .172+i*.0088, 0], .0275, .0048, cord, "y") for i in range(5)],
+        *[{"name": f"tail{i}", "brush": "cylinder", "from": [.004, .185, .03], "to": to, "radius": .0042, "color": cord, "round": 1, "blend": 0}
+          for i, to in enumerate(([-.012, .13, .042], [.022, .138, .042]))],
+        cyl("mouth", [0, .22, 0], .032, .016, LEATHER_D, round=.4),
+        grp("lug", [torus("loop", [0, 0, 0], .016, .0065, LEATHER_D)], at=[.124, -.03, 0]),
+        grp("strap", [S("cylinder", "o", [0, 0, 0], [.15, .02, .24], LEATHER_D, axis="z", round=.2), S("cylinder", "i", [0, 0, 0], [.122, .08, .212], LEATHER_D, axis="z", mode="sub"),
+                      box("right_half", [.078, 0, 0], [.156, .4, .1], LEATHER_D, mode="intersect")], at=[.09, .072, 0], rotate=[0, 0, 13]),
         box("strap_neck", [.056, .186, 0], [.075, .012, .02], LEATHER_D, round=.4, rotate=[0, 0, -8]),
     ]
     stopper = [lathe("plug", [0, .243, 0], [[0, -.025], [.019, -.022], [.022, .0], [.027, .006], [.027, .02], [.02, .026], [0, .028]], OAK_L)]
-    place = lambda n, kids: [grp(n, kids, at=[0, cy, 0], rotate=[0, 0, lean])]
-    about = "Mass: a flattened round belly drawn up into a neck (pear). Trim: stitched edge ridge is a grown copy of the body clipped to a thin slab. Cut: soft folds. Added: collar cords, strap and lug, loose wooden stopper. Leans on its rounded edge."
+    place = lambda n, kids: [grp(n, kids, at=[0, round(cy, 4), 0], rotate=[0, 0, lean])]
+    about = "Mass: a slumped pear, heavy round bottom drawn up through a narrow shoulder into the neck. Trim: seam ridge and its slanted thread bars are grown copies of the body clipped to it. Cut: soft folds from the neck. Added: wrapped cord, strap and lug, loose wooden stopper."
     tags = {"schema": 1, "is": "waterskin", "aka": ["water flask", "canteen", "wineskin", "leather bottle"], "setting": ["camp", "road"], "mount": "surface",
             "contents": ["water"],
             "layers": {"Leather": {"material": "leather", "condition": ["worn"], "hollow": True}, "Wood": {"material": "wood"}},
@@ -164,29 +173,54 @@ def waterskin():
 
 # ---- bedroll ----
 def bedroll():
-    R, cy, W = .116, .11, .62
-    half = lambda nm, up: box(nm, [0, up*.2, 0], [1, .4, .5], BLANKET_D, mode="intersect")
+    cy, W = .11, .62
+    half = [(.104, -.31), (.118, -.292), (.124, -.245), (.11, -.195), (.101, -.17), (.101, -.155), (.112, -.13), (.125, -.08), (.129, 0)]
+    prof = half+[(r, -x) for r, x in half[-2::-1]]
+    roll = lambda n, g, dy, dz, c: lathe(n, [0, cy+dy, dz], [[r+g, x] for r, x in prof], c, axis="x")
+    fg, fy, fz, hem_c = .018, -.004, .008, "#96896c"
+    flap = grp("outer_edge", [roll("skin", fg, fy, fz, BLANKET), box("above", [0, cy+.2-.022, 0], [.8, .4, .5], BLANKET, mode="intersect", round=.02)])
+    hem = grp("hem", [roll("skin", fg+.005, fy, fz, hem_c), box("band", [0, cy-.016, .1], [.8, .022, .2], hem_c, mode="intersect", round=.5)])
+    # folds: long shallow creases running out from each strap along the surface, deepest at the strap, fading out
+    def at_x(x): 
+        x = -abs(x)
+        for (r0_, x0), (r1, x1) in zip(prof, prof[1:]):
+            if x0 <= x <= x1: return r0_+(r1-r0_)*(x-x0)/(x1-x0)
+        return prof[0][0]
+    def point(x, a, lift):
+        t = math.radians(a); r = at_x(x); on = math.sin(t)*(r+fg)+fy > -.02
+        r, dy, dz = (r+fg, fy, fz) if on else (r, 0, 0)
+        return [round(x, 4), round(cy+dy+(r+lift)*math.sin(t), 4), round(dz+(r+lift)*math.cos(t), 4)]
+    def fold(n, sx, side, a0, a1, ln):
+        x0, x1 = .165+side*.022, .165+side*(.022+ln)
+        return {"name": n, "brush": "cylinder", "from": point(sx*x0, a0, .0035), "to": point(sx*x1, a1, .0095), "radius": .0095, "round": 1,
+                "color": BLANKET, "mode": "sub", "blend": .014}
+    folds = [(1, 56, 72, .11), (-1, 100, 82, .095), (1, 20, 4, .085), (-1, 46, 58, .12), (-1, 135, 120, .07), (1, -38, -46, .075), (-1, -28, -14, .08)]
+    # spiral end: half rings with shifted centres; outer turns slightly oval and looser
+    p, r0 = .028, .013
+    turn = lambda i: (r0+i*p/2, 1 if i % 2 == 0 else -1, -p*1.08/4 if i % 2 == 0 else p*1.08/4)
+    clip = lambda up: box("h", [0, up*.1985, 0], [1, .4, .5], BLANKET_D, mode="intersect")
+    disc = lambda n, rr, k, d: S("cylinder", n, [0, 0, 0], [2*rr, d, 2*rr*k], BLANKET_D, axis="x")
     spiral = []
-    p, r0 = .027, .014
-    for i in range(8):                      # half rings of growing radius with shifted centres = a spiral; grooves deepen inward
-        rr = r0+i*p/2; up = 1 if i % 2 == 0 else -1; z = 0 if i % 2 == 0 else p/2; d = .056-.004*i
-        spiral.append(grp(f"turn{i}", [cyl("o", [0, 0, 0], rr+.0045, d, BLANKET_D, axis="x"), cyl("i", [0, 0, 0], rr-.0045, d+.1, BLANKET_D, axis="x", mode="sub"), half("h", up)],
-                          at=[W/2, cy, z-p/4]))
+    for i in range(7):
+        rr, up, z = turn(i); k = 1.08; w = .0042+.0002*i*i/2; d = .072-.004*i
+        spiral.append(grp(f"turn{i}", [disc("o", rr+w, k, d), disc("i", rr-w, k, d+.1) | {"mode": "sub"}, clip(up)], at=[W/2, cy, z]))
+    # inner layers sit 1 and 2 cm deeper, the step following the spiral
+    for lv in (2, 4):
+        for i in (lv, lv+1):
+            rr, up, z = turn(i)
+            spiral.append(grp(f"step{lv}_{i}", [disc("d", rr, 1.08, .02 if lv == 4 else .022), clip(up)], at=[W/2-(.01 if lv == 4 else 0), cy, z]))
     ground = box("ground", [0, -.2, 0], [1, .4, .6], BLANKET, mode="sub")
-    flap = grp("outer_edge", [horn("turn", [0, 0, 0], R+.017, .026, .019, -12, 116, W-.012, BLANKET, round=.02)], at=[0, cy, 0], rotate=[0, -90, 0])
-    cloth = [cyl("roll", [0, cy, 0], R, W, BLANKET, axis="x", round=.14), flap,
-             grp("press", [grp("ring", [cyl("o", [0, 0, 0], .2, .046, BLANKET, axis="x"), cyl("i", [0, 0, 0], .117, .2, BLANKET, axis="x", mode="sub")], at=[.165, cy, 0])], mirror="x", mode="sub", blend=.012),
-             ball("slump", [.02, cy+.21, .02], [.3, .2, .3], BLANKET, mode="sub", blend=.06),
-             grp("spiral", spiral, mode="sub", mirror="x"),
-             ground]
-    ro = .129
-    a = math.radians(32); bz, by = ro*math.cos(a), cy+ro*math.sin(a)
-    straps = grp("strap", [grp("band", [cyl("o", [0, cy, 0], ro, .038, LEATHER, axis="x", round=.2), cyl("i", [0, cy, 0], .114, .1, LEATHER, axis="x", mode="sub"),
+    cloth = [roll("roll", 0, 0, 0, BLANKET), flap, hem,
+             *[fold(f"fold{i}_{int(sx > 0)}", sx, *f) for sx in (1, -1) for i, f in enumerate(folds) if not (sx < 0 and i in (4, 5))],
+             grp("spiral", spiral, mode="sub", mirror="x"), ground]
+    ro, oy, oz = .122, -.004, .01
+    a = math.radians(32); bz, by = oz+ro*math.cos(a), cy+oy+ro*math.sin(a)
+    straps = grp("strap", [grp("band", [cyl("o", [0, cy+oy, oz], ro, .04, LEATHER, axis="x", round=.2), cyl("i", [0, cy+oy, oz], .098, .1, LEATHER, axis="x", mode="sub"),
                                          box("ground", [0, -.2, 0], [.2, .4, .5], LEATHER, mode="sub")]),
-                           box("tail", [0, cy-.004, .137], [.028, .085, .012], LEATHER_D, round=.3, rotate=[-4, 0, 0]),
-                           box("keeper", [0, by-.05, bz+.008], [.05, .016, .016], LEATHER_D, round=.4, rotate=[-22, 0, 0])], at=[.165, 0, 0], mirror="x")
+                           box("tail", [0, cy-.008, oz+ro+.002], [.028, .085, .012], LEATHER_D, round=.3, rotate=[-4, 0, 0]),
+                           box("keeper", [0, by-.05, bz+.007], [.05, .016, .016], LEATHER_D, round=.4, rotate=[-22, 0, 0])], at=[.165, 0, 0], mirror="x")
     metal = grp("buckles", [buckle("b", [0, 0, 0], .06, .05)], at=[.165, by, bz+.004], rotate=[-32, 0, 0], mirror="x")
-    about = "Mass: a rolled blanket along x, flat where it rests. Cut: a spiral groove in one end (half rings, mirrored to the other), grooves where the straps press in. Added: the outer blanket edge as a tapering turn along the roll, two buckled leather straps."
+    about = "Mass: a rolled blanket along x, one lathe swelling three times and pinched at the straps, flat where it rests. Added: the thick outer blanket edge along the whole length, two buckled straps. Cut: soft uneven folds from the straps; a stepped, loosening spiral in both ends."
     tags = {"schema": 1, "is": "bedroll", "aka": ["blanket roll", "sleeping roll", "rolled blanket", "sleeping bag"], "setting": ["camp", "road"], "mount": "ground",
             "layers": {"Cloth": {"material": "wool", "condition": ["worn"]}, "Leather": {"material": "leather"}, "Metal": {"material": "brass", "condition": ["tarnished"]}}}
     return about, tags, [L("Cloth", cloth, .95), L("Leather", [straps], .65), L("Metal", [metal], .4, 1)]
@@ -259,5 +293,5 @@ if __name__ == "__main__":
         if sys.argv[1:] and f.__name__ not in sys.argv[1:]: continue
         about, tags, layers = f()
         d = ROOT/"fantasy/props"/cat/f.__name__/"candidates"; d.mkdir(exist_ok=True)
-        (d/"c01.json").write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1))
+        (d/("c02.json" if f in (bedroll, waterskin) else "c01.json")).write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1))
         print(f.__name__)

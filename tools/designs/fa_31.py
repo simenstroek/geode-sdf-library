@@ -57,15 +57,15 @@ def tankard():
          torus("foot_bead", [0, .014, 0], .062, .006, PEW), torus("foot_bead2", [0, .033, 0], .054, .004, PEW),
          torus("band", [0, .132, 0], .047, .0045, PEW),
          torus("lip", [0, .1785, 0], .047, .0048, PEW),
-         grp("engraved", [cyl("o", [0, .103, 0], .058, .014, PEW_D), cyl("i", [0, .103, 0], .0478, .03, PEW_D, mode="sub")], mode="sub"),
+         grp("engraved", [cyl("o", [0, .1, 0], .058, .009, PEW_D), cyl("i", [0, .1, 0], .0488, .03, PEW_D, mode="sub")], mode="sub"),
          # S handle: a convex arc over, a counter arc back to the wall (tangent at -65 degrees), then a curl
-         grp("handle", [arc("over", .064, .124, .029, T, -68, 100, W, PEW), arc("root", .064, .124, .029, T, 90, 134, W, PEW),
+         grp("handle", [arc("over", .064, .124, .029, T, -68, 98, W, PEW),
                         arc("back", .089, .0705, .030, T, 112, 182, W, PEW),
-                        ball("top_swell", [.047, .145, 0], [.016, .022, .024], PEW, blend=.012),
-                        ball("low_swell", [.054, .072, 0], [.013, .022, .023], PEW, blend=.012)], blend=.013),
-         grp("curl", [arc("under", .071, .0705, .012, .0085, 178, 358, W, PEW), arc("turn_in", .071, .0705, .012, .0085, -4, 95, W, PEW),
-                      ball("eye", [.0705, .0828, 0], [.010, .010, W], PEW)], blend=.002),
-         ball("thumb", [.069, .157, 0], [.022, .012, .023], PEW, blend=.007),
+                        {"name": "top_swell", "brush": "cylinder", "from": [.044, .144, 0], "to": [.063, .1525, 0], "radius": .0078, "color": PEW, "round": 1, "blend": .01},
+                        ball("low_swell", [.054, .072, 0], [.013, .022, .023], PEW, blend=.012)], blend=.012),
+         grp("curl", [arc("under", .071, .0705, .012, .0085, 178, 358, W, PEW), arc("turn_in", .071, .0705, .012, .0085, -4, 62, W, PEW),
+                      ball("eye", [.0758, .0795, 0], [.010, .010, W], PEW)], blend=.002),
+         ball("thumb", [.068, .1615, 0], [.023, .012, .025], PEW, blend=.004),
          turned("cavity", [[0, .02], [.043, .024], [.046, .07], [.042, .13], [.041, .165], [.044, .195]], PEW_D, mode="sub")]
     return doc("Mass: one turned tapered mug, hollow to a thick floor, with foot beads, a band and a slight lip. Cut: one shallow engraved band. Added: one S-scroll strap handle of tangent ring sectors, swelling into the wall, thumb rest on top, curled scroll below.",
                "tankard", ["mug", "beer mug", "pewter mug"], "surface", [L("Metal", s, .4, 1)], {"Metal": {"material": "pewter", "condition": ["worn"]}}, sock("ale", .15, .082))
@@ -119,6 +119,7 @@ def goblet_pewter():
          turned("stem", [[.0145, .03], [.013, .05], [.015, .068]], PEW),
          ball("knop", [0, .047, 0], [.043, .026, .043], PEW, blend=.003),
          turned("cup", cup, PEW),
+         grp("ground", [cyl("band", [0, .1505, 0], .08, .046, "#55595d"), turned("keep", [[r-.0022, h] for r, h in cup], "#55595d", mode="sub")], mode="sub"),
          ring_("ring_lo", .126), ring_("ring_hi", .175),
          grp("relief", [heart(.1505), turned("skin", [[r+.0058, h] for r, h in cup], PEW, mode="intersect")]),
          grp("studs", [grp("stud", [ball("b", [0, 0, 0], .01, PEW)], repeat=rad(6, radius(cup, .1505)))], at=[0, .1505, 0], rotate=[0, 30, 0]),
@@ -215,6 +216,6 @@ ALL = [(tankard, "props/tableware"), (plate_carved, "props/tableware"), (jug_gla
 if __name__ == "__main__":
     for f, cat in ALL:
         if sys.argv[1:] and f.__name__ not in sys.argv[1:]: continue
-        p = ROOT/"fantasy"/cat/f.__name__/"candidates"/("c02.json" if f in (tankard, goblet_pewter) else "c01.json")
+        p = ROOT/"fantasy"/cat/f.__name__/"candidates"/({"tankard": "c02.json", "goblet_pewter": "c03.json"}.get(f.__name__, "c01.json"))
         p.write_text(json.dumps(f(), indent=1))
         print(f.__name__)
