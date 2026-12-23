@@ -37,7 +37,7 @@ def grow(q, d):
     return out
 
 def sconv(name, lo, hi, planes, c, r, big=(), d=0.0, clip=None, **k):
-    """sk_01.conv as a moulded shell: every face is a plane cut with blend r (1.4 r for `big`); the rear face is cut last, crisp and flat."""
+    """sk_01.conv as a moulded shell: every face is a plane cut with blend r (1.15 r for `big`; r is 4 to 6 % of the body height); the rear face is cut last, crisp and flat."""
     pad = .15; key = lambda pl: tuple(round(v, 4) for v in unit(pl[1])+[dot(unit(pl[1]), pl[0])])
     have = {key(p) for p in planes}
     full = list(planes)+[p for p in (X(hi[0]), top(0, hi[1], 1, hi[1]), bot(0, lo[1], 1, lo[1]), front(hi[2])) if key(p) not in have]
@@ -46,7 +46,7 @@ def sconv(name, lo, hi, planes, c, r, big=(), d=0.0, clip=None, **k):
     for i, pl in enumerate(full):
         p, n, m = pl; u = unit(n)
         if u[2] < -.999: continue
-        kids.append(dict(cut(f"f{i}", [p[j]-u[j]*d for j in range(3)], n, c, m), blend=round(r*(1.4 if pl in big else 1), 3)))
+        kids.append(dict(cut(f"f{i}", [p[j]-u[j]*d for j in range(3)], n, c, m), blend=round(r*(1.15 if pl in big else 1), 3)))
     z = max(lo[2]+d, clip[0][2]) if clip else lo[2]+d
     kids.append(cut("rear", [0, 0, z], [0, 0, -1], c))
     return grp(name, kids, **k)
@@ -108,7 +108,7 @@ def housing_faceted():
     front_b, side = bot(.45, 0, .65, .2), lean(.3, .78, .2, .9)
     body = [X(.3), front_t, rear_t, front_b, bot(-.65, .2, -.45, 0), side, top(0, .9, 1, .9), bot(0, 0, 1, 0), rear(-.65), front(.65)]
     xr = lambda y0, y1, z0, z1: [(.3, y0, z0), (.3, y0, z1), (.3, y1, z1), (.3, y1, z0)]
-    Hull = [sconv("Body", lo, hi, body, HULL, .06, [front_t, front_b, front(.65)]),
+    Hull = [sconv("Body", lo, hi, body, HULL, .045, [front_t, front_b, front(.65)]),
             plate("Lid", ony(top(0, .9, 1, .9), [(-.16, -.24), (.16, -.24), (.16, .24), (-.16, .24)]), HULL, .028),
             plate("Lid_front", ony(front_t, [(-.19, .35), (.19, .35), (.19, .57), (.13, .6), (-.13, .6), (-.19, .57)]), HULL, .02),
             plate("Lid_rear", ony(rear_t, [(-.19, -.35), (.19, -.35), (.19, -.57), (-.19, -.57)]), HULL, .02),
@@ -150,21 +150,23 @@ def cockpit_interceptor():
     w_screen = ony(screen, [(.035, 1.8), (.38, 1.8), (.24, 2.8), (.035, 2.8)])
     w_deck = ony(deck, [(-.27, 1.02), (.27, 1.02), (.27, 1.6), (-.27, 1.6)])
     w_side = onx(nose_side, [(.02, 1.32), (0, 2.38), (.37, 1.86), (.39, 1.4)])
-    Hull = shell(lo, hi, body, WHITE, .065, .095, [screen, top(3.05, -.12, 3.25, -.24), nose_side, front(3.25)]) + [
+    Hull = shell(lo, hi, body, WHITE, .065, .07, [screen, top(3.05, -.12, 3.25, -.24), nose_side, front(3.25)]) + [
             hole("screen", w_screen, mirror=True), hole("deck", w_deck), hole("side", w_side, mirror=True),
             mating(),
             grp("rear_door", [box("o", [0, -.02, .12], [.8, .86, .3], DARK, mode="sub", round=.06)]),
             sconv("Spine", [-.24, .6, 0], [.24, .89, 1.0], [lean(.24, .76, .15, .89), top(0, .81, .2, .89), rear(0), front(1.0)], WHITE, .05, blend=.08),
             span("rear_flat", -1, 1, -1, 1, -.3, 0, WHITE, mode="sub"),
-            span("intake_mouth", -.15, .15, .73, .835, .84, 1.2, DARK, mode="sub"),
+            span("intake_mouth", -.15, .15, .737, .84, .84, 1.2, DARK, mode="sub", round=.8),
+            span("intake_splitter", -.19, .19, .695, .718, .88, 1.2, DARK, mode="sub"),
+            grp("cheek", [grp("yawed", [box("scoop", [0, 0, 0], [.18, .25, .84], WHITE, round=.55),
+                                        cut("ramp", [.02, 0, -.12], [.3, 0, -1], WHITE)], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x", blend=.06),
+            grp("cheek_duct", [grp("yawed", [box("mouth", [.022, 0, .42], [.096, .19, .36], DARK, round=.7),
+                                             box("splitter", [-.075, 0, .42], [.024, .3, .3], DARK)], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x", mode="sub"),
             lines("lower", [area("belly", .2, 1.3, -1.2, -.4, -.5, 2.5, mirror="x"), area("aft", .5, 1.3, -1.2, -.14, .34, 1.02, mirror="x"),
                             area("aft2", .5, 1.3, -1.2, -.26, .9, 1.22, mirror="x")], .011),
             lines("upper_door", [area("a", .5, 1.3, .24, .52, .24, .9, mirror="x"), area("b", .5, 1.3, .36, .52, .8, 1.1, mirror="x")], .011),
             lines("nose_cap", [area("c", -1, 1, -1, 1, 2.94, 3.8), area("d", -1, 1, -1, -.3, 2.68, 3.0)], .011)]
     Frame = [rim("screen_f", w_screen, mirror=True), rim("deck_f", w_deck), rim("side_f", w_side, mirror=True),
-             grp("cheek", [grp("yawed", [box("pod", [0, 0, 0], [.17, .25, .8], FRAME, round=.06),
-                                         box("rear_slope", [.085, 0, -.4], [.14, .4, .3], FRAME, mode="sub", rotate=[0, 45, 0]),
-                                         box("mouth", [.012, 0, .4], [.11, .18, .2], DARK, mode="sub")], at=[.668, -.21, 1.72], rotate=[0, -13.4, 0])], mirror="x"),
              span("floor", -.55, .55, -.52, -.45, .2, 2.5, FRAME), *seat(0, -.46, 1.15),
              grp("dash", [span("block", -.36, .36, -.46, -.08, 2.3, 2.55, FRAME, round=.06), box("top", [0, -.06, 2.34], [.62, .05, .26], FRAME, rotate=[-24, 0, 0], round=.1)]),
              grp("console", [span("c", .3, .48, -.46, -.18, 1.0, 2.0, FRAME, round=.08)], mirror="x"),
@@ -189,7 +191,7 @@ def nose_section_drone():
     w_side = onx(nose_side, [(-.07, 1.62), (-.07, 2.34), (.15, 2.34), (.15, 1.62)])
     w_aft = onx(side, [(-.02, .42), (-.02, .86), (.22, .86), (.22, .42)])
     w_top = ony(slope_, [(-.3, 1.4), (.3, 1.4), (.27, 2.1), (-.27, 2.1)])
-    Hull = shell(lo, hi, body, WHITE, .07, .095, [slope_, nose_side, front(3.5)]) + [
+    Hull = shell(lo, hi, body, WHITE, .07, .07, [slope_, nose_side, front(3.5)]) + [
             hole("sensor_w", w_side, mirror=True, r=.05),
             hole("aft_w", w_aft, mirror=True), hole("top_w", w_top),
             mating(),
@@ -243,7 +245,7 @@ def cab_truck():
     w_door = onx(side, [(.02, 1.02), (.02, 1.68), (.36, 1.46), (.36, 1.02)])
     w_aft = onx(side, [(.08, .4), (.08, .78), (.34, .78), (.34, .4)])
     w_corner = onx(corner, [(-.02, 1.92), (-.04, 2.22), (.3, 1.9)])
-    Hull = shell(lo, hi, body, CAB_BLUE, .08, .1, [screen, nose, corner, front(2.45)]) + [
+    Hull = shell(lo, hi, body, CAB_BLUE, .08, .075, [screen, nose, corner, front(2.45)]) + [
             hole("screen", w_screen), hole("door_w", w_door, mirror=True), hole("aft_w", w_aft, mirror=True), hole("corner_w", w_corner, mirror=True),
             mating(),
             lines("door_line", [area("leaf", .7, 1.3, -.5, .48, .96, 1.73, .08, mirror="x"), area("sill", .7, 1.3, -.5, -.14, .8, 1.1, .05, mirror="x")], .008),
@@ -293,10 +295,10 @@ def cockpit_bubble():
     a = math.radians(40)
     ribs = [span("sill", -1, 1, -.1, .14, 0, 3.0, WHITE), *[span(f"ring{i}", -1, 1, -.2, 1, z-.035, z+.035, WHITE) for i, z in enumerate((.6, 1.3, 2.05, 2.55))],
             box("rib", [math.sin(a), C[1]+math.cos(a), C[2]], [.065, 2, 3.2], WHITE, rotate=[0, 0, -40], mirror="x")]
-    Hull = [sconv("Lower", lo, [.8, .12, 3.0], tub, WHITE, .09, [nose_side, front(3.0)]),
-            sconv("inside", lo, [.8, .12, 3.0], tub, DARK, .09, [nose_side, front(3.0)], d=.06, clip=([-9, -9, .5], [9, 9, 9]), mode="sub"),
+    Hull = [sconv("Lower", lo, [.8, .12, 3.0], tub, WHITE, .065, [nose_side, front(3.0)]),
+            sconv("inside", lo, [.8, .12, 3.0], tub, DARK, .065, [nose_side, front(3.0)], d=.06, clip=([-9, -9, .5], [9, 9, 9]), mode="sub"),
             egg("opening", .055, DARK, mode="sub"),
-            sconv("Housing", lo, [.8, .82, .56], aft, WHITE, .09, blend=.07),
+            sconv("Housing", lo, [.8, .82, .56], aft, WHITE, .065, blend=.07),
             span("rear_flat", -1, 1, -1, 1, -.3, 0, WHITE, mode="sub"),
             grp("Dome", [egg("shell", 0, WHITE), egg("hollow", .055, FRAME, mode="sub"),
                          span("above", -1, 1, -.05, 1, 0, 3.1, WHITE, mode="intersect"), grp("cage", ribs, mode="intersect")]),

@@ -259,7 +259,7 @@ def intake():
              flange("mount_flange", .17, t=.08, bolts=8, at=(0, -.20, 0)),
              cyl("drum_cap", [0, .24, .11], .10, .05, STEEL, axis="z", round=.3),
              cyl("rail_bolts", [.815, -.08, .66], .03, .04, STEEL, axis="x", mirror="x", round=.2),
-             box("latches", [.703, .07, .54], [.025, .08, .06], STEEL, round=.3, repeat=lin(nz=2, sz=.34), mirror="x")]
+             box("latches", [.703, .05, .54], [.025, .08, .06], STEEL, round=.3, repeat=lin(nz=2, sz=.34), mirror="x")]
     return ("Intake fairing. One moulded soft-square shell with a rolled intake lip, a centre spike on a cross of struts and a fan deep in the duct, facing "
             "+z; open on top aft between two raked walls, with a cast drum and feed pipes in the bay; a faired side rail, latched flank cover and vent on each "
             "side, stepped panel lines. Mounting flange on the rear face at z=0.",

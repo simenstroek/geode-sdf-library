@@ -1,0 +1,313 @@
+{
+ "about": "Floor grate 1.00 x 1.00 x .08, lies flat, tiles in both directions with floor_tread_plate. Two halves of eight deep rounded slots with three round bearing bars seen below in each, sunk quarter-turn locks at the corners, lift slots, foot notches on every side.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "casting",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "cube",
+       "at": [
+        0,
+        0.04,
+        0
+       ],
+       "size": [
+        1,
+        0.08,
+        1
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "slots",
+       "brush": "cube",
+       "at": [
+        0.245,
+        0.06,
+        0
+       ],
+       "size": [
+        0.4,
+        0.2,
+        0.058
+       ],
+       "color": "#767c83",
+       "round": 0.9,
+       "blend": 0.004,
+       "mode": "sub",
+       "mirror": "x",
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         8
+        ],
+        "steps": [
+         0,
+         0,
+         0.102
+        ]
+       }
+      },
+      {
+       "name": "split",
+       "brush": "cube",
+       "at": [
+        0,
+        0.08,
+        0
+       ],
+       "size": [
+        0.012,
+        0.024,
+        1.02
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.006,
+       "mode": "seam"
+      },
+      {
+       "name": "lift",
+       "brush": "cube",
+       "at": [
+        0,
+        0.08,
+        0.455
+       ],
+       "size": [
+        0.07,
+        0.06,
+        0.032
+       ],
+       "color": "#3a3e44",
+       "round": 0.6,
+       "blend": 0.003,
+       "mode": "sub",
+       "mirror": "z"
+      },
+      {
+       "name": "lock_seat",
+       "brush": "cylinder",
+       "at": [
+        0.45,
+        0.08,
+        0.45
+       ],
+       "size": [
+        0.08,
+        0.032,
+        0.08
+       ],
+       "color": "#767c83",
+       "round": 0,
+       "blend": 0.002,
+       "mode": "sub",
+       "mirror": "xz"
+      },
+      {
+       "name": "notch_x",
+       "brush": "cube",
+       "at": [
+        0.5,
+        0,
+        0.25
+       ],
+       "size": [
+        0.04,
+        0.056,
+        0.16
+       ],
+       "color": "#767c83",
+       "round": 0.2,
+       "blend": 0.002,
+       "mode": "sub",
+       "mirror": "xz"
+      },
+      {
+       "name": "notch_z",
+       "brush": "cube",
+       "at": [
+        0.25,
+        0,
+        0.5
+       ],
+       "size": [
+        0.16,
+        0.056,
+        0.04
+       ],
+       "color": "#767c83",
+       "round": 0.2,
+       "blend": 0.002,
+       "mode": "sub",
+       "mirror": "xz"
+      },
+      {
+       "name": "chamfer_x",
+       "brush": "cube",
+       "at": [
+        0.5,
+        0.08,
+        0
+       ],
+       "size": [
+        0.0113,
+        0.0113,
+        1.02
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mirror": "x"
+      },
+      {
+       "name": "chamfer_z",
+       "brush": "cube",
+       "at": [
+        0,
+        0.08,
+        0.5
+       ],
+       "size": [
+        1.02,
+        0.0113,
+        0.0113
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mirror": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "bearing_bars",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        0.245,
+        0.024,
+        0
+       ],
+       "size": [
+        0.034,
+        0.034,
+        0.86
+       ],
+       "color": "#c4c8cb",
+       "round": 0.9,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.115,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "locks",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0.45,
+        0.068,
+        0.45
+       ],
+       "size": [
+        0.064,
+        0.016,
+        0.064
+       ],
+       "color": "#c4c8cb",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0.45,
+        0.08,
+        0.45
+       ],
+       "size": [
+        0.052,
+        0.016,
+        0.011
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

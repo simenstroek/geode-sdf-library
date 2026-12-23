@@ -1,0 +1,407 @@
+{
+ "about": "Fan plate: a one-piece pressed 0.98 x 0.74 m plate with a rolled collar stepping down into a deep five-blade fan well and a staggered column pair of round holes each side. Back flat on z = 0 on a hull or wall, facing +z.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.55,
+   "metallic": 0.35,
+   "shapes": [
+    {
+     "name": "pressing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.045
+         ],
+         "size": [
+          0.98,
+          0.74,
+          0.09
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.49,
+          0.37,
+          0.045
+         ],
+         "size": [
+          0.07071067811865477,
+          0.07071067811865477,
+          0.27
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.49,
+          0,
+          0.09
+         ],
+         "size": [
+          0.019798989873223333,
+          1.48,
+          0.019798989873223333
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.37,
+          0.09
+         ],
+         "size": [
+          1.96,
+          0.019798989873223333,
+          0.019798989873223333
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "collar",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.093
+       ],
+       "size": [
+        0.66,
+        0.034,
+        0.66
+       ],
+       "color": "#bcc1c5",
+       "round": 0.3,
+       "blend": 0.016,
+       "axis": "z"
+      },
+      {
+       "name": "seat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "size": [
+        0.6,
+        0.21,
+        0.6
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0.006,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "fan_well",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.12
+       ],
+       "size": [
+        0.54,
+        0.21,
+        0.54
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0.014,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "holes_a",
+       "at": [
+        0.374,
+        0,
+        0
+       ],
+       "blend": 0.006,
+       "mode": "sub",
+       "mirror": "x",
+       "repeat": {
+        "linear": [
+         1,
+         7,
+         1
+        ],
+        "steps": [
+         0,
+         0.08,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.12
+         ],
+         "size": [
+          0.048,
+          0.21,
+          0.048
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "holes_b",
+       "at": [
+        0.43,
+        0,
+        0
+       ],
+       "blend": 0.006,
+       "mode": "sub",
+       "mirror": "x",
+       "repeat": {
+        "linear": [
+         1,
+         6,
+         1
+        ],
+        "steps": [
+         0,
+         0.08,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0.12
+         ],
+         "size": [
+          0.048,
+          0.21,
+          0.048
+         ],
+         "color": "#3a3e44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blades",
+     "at": [
+      0,
+      0,
+      0.046
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 5,
+      "radius": 0,
+      "axis": "z"
+     },
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        0.155,
+        0,
+        0
+       ],
+       "size": [
+        0.19,
+        0.11,
+        0.012
+       ],
+       "color": "#9aa0a6",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        32,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hub",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.048
+       ],
+       "size": [
+        0.17,
+        0.078,
+        0.17
+       ],
+       "color": "#bcc1c5",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "cap",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.092
+       ],
+       "size": [
+        0.08,
+        0.024,
+        0.08
+       ],
+       "color": "#bcc1c5",
+       "round": 0.4,
+       "blend": 0.007,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.55,
+   "metallic": 0.35,
+   "shapes": [
+    {
+     "name": "corner",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.443,
+        0.32,
+        0.0977
+       ],
+       "size": [
+        0.044,
+        0.0242,
+        0.044
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.443,
+        0.32,
+        0.11199999999999999
+       ],
+       "size": [
+        0.0242,
+        0.026399999999999996,
+        0.0242
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
