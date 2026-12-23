@@ -1,6 +1,6 @@
 """Batch SK38: scifi_kitbash/parts/hooks. Forged and cast parts: one group per casting, fillets at the feet, flat crisp
 mounting faces, bolts apart. Run: python tools/designs/sk_38.py [type ...]"""
-import json, pathlib, sys
+import json, math, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from sdfkit import S, box, cyl, lathe, grp, rad, L
 from scifi_kit import *
@@ -27,6 +27,16 @@ def hook(at, c=HULL_L):
     catch = [{"name": "catch", "brush": "cylinder", "from": [.028, -.085, 0], "to": [-.074, -.128, 0], "radius": .009, "color": STEEL, "round": 1, "blend": 0},
              cyl("catch_pin", [.026, -.085, 0], .014, .068, STEEL, axis="z", round=.2)]
     return grp("hook", body, at=at), grp("safety_catch", catch, at=at)
+
+
+def d_ring(n, z, x0, w, R, py, low, rt, rs, rb, c):
+    """One spline from eye to eye: out of (-x0, py), round the D (bow centre at y = low) and back to (x0, py); radius rt, rs, rb."""
+    half = [(x0, py, rt), ((x0+w-R)/2, py, rt), (w-R, py, rt)]
+    half += [(w-R+R*math.sin(a), py-R+R*math.cos(a), rt) for a in map(math.radians, (30, 60, 90))]
+    half += [(w, py-R+(low-py+R)*f, rs) for f in (.33, .67, 1)]
+    half += [(w*math.cos(a), low-w*math.sin(a), rs+(rb-rs)*min(1, a/1.2)) for a in map(math.radians, (22.5, 45, 67.5))]
+    pts = [(-x, y, r) for x, y, r in half] + [(0, low-w, rb)] + half[::-1]
+    return spline(n, [[x, y, z, r] for x, y, r in pts], c)
 
 
 def cleat_mooring():
@@ -108,15 +118,16 @@ def handle_lever():
         box(f"flap_{n}", [0, y-.003, .0355], [.062, .048, .011], HULL_D, round=.2),
         cyl(f"hinge_{n}", [0, y+.024, .0385], .007, .056, STEEL, axis="x", round=.3),
         box(f"tab_{n}", [0, y-.024, .041], [.026, .01, .008], STEEL, round=.3))]
-    lever = [cyl("neck", [0, 0, .085], .027, .07, ACCENT, axis="z"),
-             cyl("knuckle", [0, 0, .124], .032, .046, ACCENT, axis="z", round=.25, blend=.006),
-             spline("arm", [[.01, 0, .120, .022], [.05, 0, .120, .020], [.12, 0, .120, .018], [.19, 0, .120, .021]], ACCENT, blend=.014),
-             cyl("socket", [0, 0, .150], .018, .02, ACCENT, axis="z", mode="sub", blend=.003)]
+    lever = [cyl("neck", [0, 0, .085], .027, .07, HULL_L, axis="z"),
+             cyl("knuckle", [0, 0, .124], .032, .046, HULL_L, axis="z", round=.25, blend=.006),
+             spline("arm", [[.01, 0, .120, .022], [.05, 0, .120, .019], [.12, 0, .120, .017], [.19, 0, .120, .017]], HULL_L, blend=.014),
+             cyl("socket", [0, 0, .150], .018, .02, HULL_L, axis="z", mode="sub", blend=.003)]
+    sleeve = lathe("sleeve", [.155, 0, .12], [[.025, -.055], [.025, -.04], [.023, -.03], [.023, .04], [.026, .055]], ACCENT, rotate=[0, 0, 90])
     bolts = [bolt("corners", [.062, .162, .024], r=.012, mirror="xy"), cyl("spindle", [0, 0, .139], .012, .012, STEEL, axis="z", round=.25),
              cyl("washer", [0, 0, .060], .038, .01, STEEL, axis="z", round=.2)]
     return ("Door lever. A bolted wall plate (back flat on z = 0) with a raised escutcheon and hub boss, two hinged key covers in "
             "wells, and a forged lever that swells into its neck.",
-            [L("Hull", [grp("plate", body)], .5, .7), L("Accent", [grp("lever", lever)], .5, .4), metal(covers + bolts)])
+            [L("Hull", [grp("plate", body)], .5, .7), L("Frame", [grp("lever", lever)], .45, .75), L("Accent", [sleeve], .5, .4), metal(covers + bolts)])
 
 
 def hook_block():
@@ -168,37 +179,37 @@ def ring_shackle():
            box("web", [.038, py, .052], [.03, .08, .07], HULL, round=.1, blend=.004)]
     cast = [clip_plate("plate", .22, .25, .034, .032, HULL, bevel=.008),
             grp("lugs", [grp("lug", lug)], mirror="x", blend=.016)]
-    R = .028
-    ring = [cyl("bar", [0, py, pz], .018, 2*(w-R), HULL_L, axis="x"),
-            quad("shoulder", [w-R, py-R, pz], R, .018, "z", [0, 0, -.1], [.1, .1, .1], HULL_L),
-            lathe("side", [w, (py-R+low)/2-.002, pz], [[.023, -(py-R-low)/2-.002], [.0205, 0], [.018, (py-R-low)/2+.002]], HULL_L),
-            quad("bow", [0, low, pz], w, .023, "z", [0, -.2, -.1], [.2, 0, .1], HULL_L)]
+    ring = [cyl("bar", [0, py, pz], .018, .08, HULL_L, axis="x"), d_ring("d", pz, .04, w, .028, py, low, .018, .019, .023, HULL_L)]
     bolts = [bolt("corners", [.077, .092, .034], r=.018, mirror="xy"), cyl("keeper", [.056, py, pz], .025, .012, STEEL, axis="x", round=.25, mirror="x")]
     return ("Shackle ring on a plate. Bolted plate (back flat on z = 0) cast with two lugs; a forged D ring hangs with its straight bar "
             "through them, thicker in the bow where the load sits.",
-            [L("Hull", [grp("bracket", cast), grp("d_ring", ring, mirror="x")], .5, .7), metal(bolts)])
+            [L("Hull", [grp("bracket", cast), grp("d_ring", ring)], .5, .7), metal(bolts)])
+
+
+def pocket(floor, face, d, ch, c, slope=.02):
+    """Cutter: square pocket, half width d at the floor, corners clipped `ch` at 45 degrees, all eight walls sloped outward."""
+    t = math.atan(slope/(face-floor)); S_ = .4
+    kids = [box("core", [0, 0, floor+.05], [.4, .4, .1], c)]
+    for i in range(8):
+        a = math.radians(45*i); e = d if i % 2 == 0 else (2*d-ch)/2**.5
+        k = e+math.cos(t)*S_/2
+        kids.append(box(f"wall{i}", [k*math.cos(a), k*math.sin(a), floor-math.sin(t)*S_/2], [S_, S_, S_], c, mode="sub", rotate=[0, math.degrees(t), 45*i]))
+    return kids
 
 
 def tiedown_flush():
-    py = .055
+    py = .07
     body = [clip_plate("plate", .36, .36, .046, .05, HULL, bevel=.014),
-            grp("recess", [box("well", [0, -.012, .056], [.256, .25, .082], HULL_D),
-                           box("c1", [.128, .113, .056], [.07, .07, .2], HULL_D, mode="sub", rotate=[0, 0, 45]),
-                           box("c2", [-.128, .113, .056], [.07, .07, .2], HULL_D, mode="sub", rotate=[0, 0, 45]),
-                           box("c3", [.128, -.137, .056], [.11, .11, .2], HULL_D, mode="sub", rotate=[0, 0, 45]),
-                           box("c4", [-.128, -.137, .056], [.11, .11, .2], HULL_D, mode="sub", rotate=[0, 0, 45])], mode="sub", blend=.005)]
-    w, R, low, z, r = .088, .024, -.035, .031, .016
-    ring = [cyl("bar", [0, py, z], r, 2*(w-R), STEEL, axis="x"),
-            quad("shoulder", [w-R, py-R, z], R, r, "z", [0, 0, -.1], [.1, .1, .1], STEEL),
-            cyl("side", [w, (py-R+low)/2-.002, z], r, py-R-low+.006, STEEL),
-            quad("bow", [0, low, z], w, r, "z", [0, -.2, -.1], [.2, 0, .1], STEEL)]
+            grp("recess", pocket(.015, .046, .128, .05, HULL_D), mode="sub", blend=.003)]
+    w, low, z, r = .088, -.02, .031, .016
+    ring = [cyl("bar", [0, py, z], r, .066, STEEL, axis="x"), d_ring("d", z, .033, w, .024, py, low, r, r, r, STEEL)]
     clamp = [box("saddle", [0, py, .027], [.092, .066, .028], HULL_L, round=.1),
              cyl("barrel", [0, py, .031], .026, .092, HULL_L, axis="x", round=.1, blend=.008),
              box("floor_cut", [0, py, -.035], [.3, .2, .1], HULL_L, mode="sub")]
     bolts = [bolt("corners", [.135, .135, .046], r=.017, mirror="xy"), bolt("clamp_bolts", [.026, py+.022, .052], r=.009, mirror="x")]
-    return ("Flush tie-down. Square plate with clipped, bevelled edges (back flat on z = 0), an eight-sided recess, a folded D ring lying "
+    return ("Flush tie-down. Square plate with clipped, bevelled edges (back flat on z = 0), a clipped-square recess with sloped walls, a folded D ring lying "
             "in it under a bolted hinge saddle, four bolts.",
-            [L("Hull", [grp("plate", body), grp("saddle", clamp)], .5, .7), metal([grp("d_ring", ring, mirror="x")] + bolts)])
+            [L("Hull", [grp("plate", body), grp("saddle", clamp)], .5, .7), metal([grp("d_ring", ring)] + bolts)])
 
 
 def tow_bar():

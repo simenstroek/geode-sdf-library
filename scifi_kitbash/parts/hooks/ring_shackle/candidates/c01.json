@@ -1,0 +1,396 @@
+{
+ "about": "Shackle ring on a plate. Bolted plate (back flat on z = 0) cast with two lugs; a forged D ring hangs with its straight bar through them, thicker in the bow where the load sits.",
+ "layers": [
+  {
+   "name": "Hull",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "bracket",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.017
+         ],
+         "size": [
+          0.22,
+          0.25,
+          0.034
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.11,
+          0.125,
+          0.017
+         ],
+         "size": [
+          0.04525483399593905,
+          0.04525483399593905,
+          0.10200000000000001
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mirror": "xy"
+        },
+        {
+         "name": "bev_x",
+         "brush": "cube",
+         "at": [
+          0.11,
+          0,
+          0.034
+         ],
+         "size": [
+          0.011313708498984762,
+          0.5,
+          0.011313708498984762
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ],
+         "mirror": "x"
+        },
+        {
+         "name": "bev_y",
+         "brush": "cube",
+         "at": [
+          0,
+          0.125,
+          0.034
+         ],
+         "size": [
+          0.44,
+          0.011313708498984762,
+          0.011313708498984762
+         ],
+         "color": "#9aa0a6",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          45,
+          0,
+          0
+         ],
+         "mirror": "y"
+        }
+       ]
+      },
+      {
+       "name": "lugs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.016,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "lug",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "eye",
+           "brush": "cylinder",
+           "at": [
+            0.038,
+            0.05,
+            0.085
+           ],
+           "size": [
+            0.08,
+            0.03,
+            0.08
+           ],
+           "color": "#9aa0a6",
+           "round": 0.12,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "web",
+           "brush": "cube",
+           "at": [
+            0.038,
+            0.05,
+            0.052
+           ],
+           "size": [
+            0.03,
+            0.08,
+            0.07
+           ],
+           "color": "#9aa0a6",
+           "round": 0.1,
+           "blend": 0.004
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "d_ring",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.05,
+        0.085
+       ],
+       "size": [
+        0.036,
+        0.12,
+        0.036
+       ],
+       "color": "#bcc1c5",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "shoulder",
+       "at": [
+        0.06,
+        0.022000000000000002,
+        0.085
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "preset": "torus",
+         "name": "ring",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "major": 0.028,
+         "minor": 0.018,
+         "axis": "z",
+         "color": "#bcc1c5"
+        },
+        {
+         "name": "keep",
+         "brush": "cube",
+         "at": [
+          0.05,
+          0.05,
+          0.0
+         ],
+         "size": [
+          0.1,
+          0.1,
+          0.2
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "side",
+       "brush": "lathe",
+       "at": [
+        0.088,
+        -0.0335,
+        0.085
+       ],
+       "profile": [
+        [
+         0.023,
+         -0.05550000000000001
+        ],
+        [
+         0.0205,
+         0
+        ],
+        [
+         0.018,
+         0.05550000000000001
+        ]
+       ],
+       "color": "#bcc1c5",
+       "blend": 0
+      },
+      {
+       "name": "bow",
+       "at": [
+        0,
+        -0.085,
+        0.085
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "preset": "torus",
+         "name": "ring",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "major": 0.088,
+         "minor": 0.023,
+         "axis": "z",
+         "color": "#bcc1c5"
+        },
+        {
+         "name": "keep",
+         "brush": "cube",
+         "at": [
+          0.1,
+          -0.1,
+          0.0
+         ],
+         "size": [
+          0.2,
+          0.2,
+          0.2
+         ],
+         "color": "#bcc1c5",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "corners",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xy",
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0.077,
+        0.092,
+        0.0403
+       ],
+       "size": [
+        0.036,
+        0.0198,
+        0.036
+       ],
+       "color": "#c4c8cb",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "socket",
+       "brush": "polygon",
+       "at": [
+        0.077,
+        0.092,
+        0.052000000000000005
+       ],
+       "size": [
+        0.0198,
+        0.021599999999999998,
+        0.0198
+       ],
+       "color": "#3a3e44",
+       "round": 0,
+       "blend": 0,
+       "points": 6,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "keeper",
+     "brush": "cylinder",
+     "at": [
+      0.056,
+      0.05,
+      0.085
+     ],
+     "size": [
+      0.05,
+      0.012,
+      0.05
+     ],
+     "color": "#c4c8cb",
+     "round": 0.25,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}
