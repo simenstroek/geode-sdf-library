@@ -1,7 +1,7 @@
 """Type lists of the culture packs that were made from reference sheets (see _brief/CULTURES.md).
 
   python tools/culture_types.py            write <culture>/types.json for every pack below and create the type folders
-  python tools/culture_types.py refs DIR   cut the 8 x 8 reference sheets in DIR into _scratch/refs/<culture>/<row>.<col>.jpg
+  python tools/refs.py DIR                 cut the reference sheets (the `refs` command here only knows the first, old file names)
   python tools/culture_types.py left       per culture: the types without a promoted asset
 
 One line per type: cells | id | category | name | real size in metres (largest side) | note. A * before the id marks a hero asset.
