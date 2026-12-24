@@ -159,12 +159,12 @@ def leg3(n, pts, aim, nrm, P, r=.105, cl=.17, tuft=None):
     """Leg in the round: hip, knee, ankle, palm in space; the claws fan out in the plane through aim, square to nrm (the back of the foot)."""
     C, D, E = P["C"], P["D"], P["E"]; h, kn, an, pa = [V(*p) for p in pts]; aim = unit(aim); nrm = unit(V(*nrm)-aim*(V(*nrm)@aim)); w = np.cross(nrm, aim)
     k = [spl(n, [(*h, r*1.30), (*((h+kn)/2), r*1.10), (*kn, r*.82), (*((kn+an)/2), r*.66), (*an, r*.56), (*pa, r*.62)], C, .03), ball(n+"_palm", R(pa), [r*1.8, r*1.8, r*1.25], C, blend=.02, rotate=frame(nrm, aim))]
-    for j, a in enumerate((-58, -20, 20, 58, 172)):
+    for j, a in enumerate((-58, -20, 20, 58, 128)):
         l = cl*(.75 if j == 4 else 1); u = aim*cos(a)+w*sin(a); g = lambda q, z: (*(pa+u*q+nrm*z),)
         k.append(spl(f"{n}_toe{j}", [(*g(r*.4, .0), r*.42), (*g(l*.65, .040), r*.42), (*g(l*1.0, .012), r*.33)], C, .006)); k.append(spl(f"{n}_claw{j}", [(*g(l*.98, .016), r*.27), (*g(l*1.25, -.012), r*.20), (*g(l*1.42, -.055), .010)], E))
     for j, q in enumerate((.10, .45, .80)):
         d = unit(kn-h); m = h+(kn-h)*q; rr = r*(1.28-.45*q); o = V(0, 1, 0)-d*d[1]; o = unit(o) if np.linalg.norm(o) > .2 else unit(np.cross(d, V(1, 0, 0))); sd = np.cross(d, o); sd = sd*np.sign(sd@V(h[0], 0, h[2]+.3) or 1)
-        for i, nn in enumerate((o, unit(sd+.15*o))): k.append(ball(f"{n}_scale{j}{i}", R(m+nn*rr*.90), R([rr*1.3, rr*1.4, rr*.36]), D, rotate=frame(nn, -d, 16)))
+        for i, nn in enumerate((unit(sd+.7*o),)): k.append(ball(f"{n}_scale{j}{i}", R(m+nn*rr*.90), R([rr*1.3, rr*1.4, rr*.36]), D, rotate=frame(nn, -d, 16)))
     if tuft is not None: v = unit(tuft); k += lock(n+"_flame", [kn-v*r*.3, kn+v*r*1.4+V(0, .02, 0), kn+v*r*2.0+V(0, .13, 0)], r*.50, P, line=False)
     return k
 def statue_dragon():
@@ -183,7 +183,7 @@ def statue_dragon():
             *leg3("hind", [(-.42, .56, -.22), (-.76, .66, -.10), (-.80, .42, .04), (-.80, .29, .12)], (-.1, -.1, 1), (0, 1, .1), P, r=.105, cl=.14, tuft=(-.4, .5, -1)),
             *leg3("hind2", [(.24, .62, -.44), (.52, .74, -.60), (.66, .46, -.58), (.72, .29, -.52)], (1, -.1, .35), (.1, 1, 0), P, r=.105, cl=.14, tuft=(-.1, .5, -1))]
     pl = V(-.60, 1.545, .46); prl = [ball("pearl", R(pl), .20, E), *[q for j, (a, l) in enumerate(((95, .25), (40, .19), (150, .19))) for q in lock(f"flame{j}", [pl+V(cos(a)*.07, sin(a)*.07, -.03), pl+V(cos(a-14)*l*.72, sin(a-14)*l*.72, -.06), pl+V(cos(a+12)*l*1.15, sin(a+12)*l*1.15, -.05)], .042, P, line=False)]]
-    head = grp("Head", whisk(dhead(P), 1.15, .018), at=[.045, 1.665, .20], rotate=[7, 14, 0], size=.70)
+    head = grp("Head", drop([{**q, "points": [[a, b, c, max(t, .021)] for a, b, c, t in q["points"]]} if "points" in q and q.get("mode") != "sub" else q for q in dhead(P)], "molar", "incisor", "tine_front"), at=[.045, 1.665, .20], rotate=[7, 14, 0], size=.70)
     # base: a turned drum with cut cartouches, on it a heap of clouds
     base = [cyl("foot", [0, .035, 0], .90, .07, C, round=.15), cyl("waist", [0, .11, 0], .84, .10, P["F"]), cyl("top", [0, .175, 0], .89, .06, D, round=.3), grp("cartouches", [box("c", [0, .11, 0], [.28, .055, .05], E, round=.5)], repeat=rad(12, .835)),
             ball("mound", [0, .19, 0], [1.50, .42, 1.50], C), lathe("core", [0, .50, 0], [[.52, -.32], [.44, -.10], [.38, .10], [.24, .28], [.02, .36]], C)]
@@ -267,26 +267,30 @@ def drumstone():
     # cradle: big scrolls on both sides carry the drum
     cr = [bx("saddle", -.20, .20, H-.02, H+.10, -.125, .125, C, .1), grp("scrolls", [cyl("roll", [.208, H+.066, 0], .070, .27, D, axis="z", round=.08), *[spl(f"spiral{s}", [(.208+.064*(1-.082*i)*cos(120-52*i), H+.066+.064*(1-.082*i)*sin(120-52*i), s*.137, .0105) for i in range(10)], G, 0, mode="sub") for s in (1, -1)],
                                                                                         ], mirror="x"), grp("leaf", [ball("leaf", [.150, H+.040, .125], [.10, .07, .05], E, rotate=[0, 0, 25])], mirror="xz")]
-    cub = grp("Lion_on_top", beast("lion", P), at=[0, cy+Rd+.004, -.02], size=.34)
+    s_ = lambda n, pts, c=C, b=.04, **k: spl(n, pts, c, b, **k)       # a crouching lion, its head from the big one
+    cub = grp("Lion_on_top", [ball("rump", [0, .20, -.30], [.62, .54, .54], C), s_("torso", [(0, .22, -.26, .24), (0, .30, .05, .25), (0, .46, .16, .21)]), ball("haunch", [.29, .13, -.24], [.28, .50, .54], C, blend=.02, **X), s_("foreleg", [(.23, .28, .06, .14), (.31, .10, .16, .11), (.30, .02, .34, .095)], b=.02, **X),
+                              *[grp("paws", paw("p", .30, -.08, .38, P, w=.25, claw=False)["children"], at=[.30, -.08, .38], mirror="x")], *[ball(f"spine{i}", [0, y, z], [.15, .13, .16], D) for i, (y, z) in enumerate(((.50, -.12), (.465, -.28), (.37, -.43)))],
+                              *lock("tail", [(0, .10, -.54), (0, .28, -.66), (0, .50, -.62), (0, .72, -.54)], .10, P, side=(0, 0, -1)), *lock("tail_b", [(.08, .08, -.50), (.18, .22, -.58), (.20, .40, -.54), (.16, .54, -.50)], .07, P, line=False, **X),
+                              grp("Head", drop(lion_head(P), "pit", "wrinkle", "tooth_low"), at=[0, .68, .22], rotate=[6, 0, 0], size=.95)], at=[0, cy+Rd+.018, -.005], size=.27)
     out = [pedestal(W, Dp, H, P, fw=.78, petals=5), *cr, grp("Drum", drum+[face, back]+rim, at=[0, cy, 0]), cub, floor(C, 4)]
     about = ("Carved from one block of pale stone, 1.2 m high; it stands beside a door, one on each side (build one, place it twice). Base: a small sumeru pedestal with cut cloud legs, lotus petals round a waist and a carved cloth that hangs a corner over each side. On it a drum on its edge, bulging like a barrel, held between two rolled scrolls: a row of studs along each skin (one, repeated), clouds on the rim, "
-             "a lion face in high relief on the front (+z), a whirl of six clouds on the back, and a small seated lion on top.")
+             "a lion face in high relief on the front (+z), a whirl of six clouds on the back, and a small crouching lion on top.")
     return about, tags("drum_stone", ["door stone", "menzhen", "stone drum", "gate pier stone", "door guardian", "stone lion"], "ground", {"Stone": M("limestone", finish=["carved"])}, setting=["home", "town"], depicts="lion"), [L("Stone", out, .8)]
 
 # ================================================================ moon gate
 def moon_gate():
     XE, W, H0, HU = 2.25, 1.90, 2.64, .66; ph = 2*math.degrees(math.atan(HU/W)); Rc = W/(2*sin(ph)); yc = H0+HU-Rc            # the wave: a convex arc and two hollow ones, equal radius, tangent at W/2
     xm = W/2; cy, ri, ro = 1.02, 1.12, 1.30; GS, GD, GL_ = "#8b8d89", "#5f625f", "#9a9c97"
-    def under(n, off, d, c, y0=2.0, **k):       # everything under the wave line moved out by off, d thick
+    def under(n, off, d, c, y0=2.0, xe=XE, **k):       # everything under the wave line moved out by off, d thick
         s = Rc-off
-        return grp(n, [grp("mid", [bx("b", -xm-.0, xm+.0, y0, H0+HU+.4, -d/2, d/2, c), cyl("arc", [0, yc, 0], Rc+off, d+1, c, axis="z", mode="intersect")]), grp("side", [bx("b", xm-.03, XE, y0, H0+HU/2+off+.05, -d/2, d/2, c), cyl("hollow", [W, H0+Rc, 0], s, d+1, c, axis="z", mode="sub"), bx("flat", W, 4, H0+off, 6, -2, 2, c, mode="sub")], mirror="x")], **k)
+        return grp(n, [grp("mid", [bx("b", -xm-.0, xm+.0, y0, H0+HU+.4, -d/2, d/2, c), cyl("arc", [0, yc, 0], Rc+off, d+1, c, axis="z", mode="intersect")]), grp("side", [bx("b", xm-.03, xe, y0, H0+HU/2+off+.05, -d/2, d/2, c), cyl("hollow", [W, H0+Rc, 0], s, d+1, c, axis="z", mode="sub"), bx("flat", W, 4, H0+off, 6, -2, 2, c, mode="sub")], mirror="x")], **k)
     hole = lambda c, r=ro-.03: grp("moon", [cyl("moon", [0, cy, 0], r, 3, c, axis="z"), bx("low", -.80, .80, -.2, .6, -1.5, 1.5, c)], mode="sub")
-    wx, wy = 1.785, 1.50
+    wx, wy = 1.675, 1.50
     def win(n, g, d, c, **k): return grp(n, [box("a", [0, 0, 0], [2*(.285+g), 2*(.185+g), d], c), box("b", [0, 0, 0], [2*(.185+g), 2*(.285+g), d], c)], at=[wx, wy, 0], mirror="x", **k)
     def holes(c): return [hole(c), win("windows", .02, 3, c, mode="sub")]
     plaster = [bx("panel", -XE, XE, .60, 2.10, -.19, .19, PLAST), under("hump", -.10, .38, PLAST), *holes(PLAST)]
     brick = [grp("laid", [n3.brickwork("plinth", -XE, XE, .30, .66, .42, tone=False, ch=.12), bx("sill", -XE, XE, .66, .72, -.225, .225, "#626564", .1), hole(BRICK)]),
-             grp("frieze", [under("f", -.07, .44, BRICK, 2.3), under("low", -.19, 1, BRICK, 1, mode="sub")]), grp("corbel", [under("f", 0, .50, "#7b7d7a", 2.3), under("low", -.072, 1.2, "#7b7d7a", 1, mode="sub")])]
+             grp("frieze", [under("f", -.07, .44, BRICK, 2.3), under("low", -.19, 1, BRICK, 1, 3, mode="sub")]), grp("corbel", [under("f", 0, .50, "#7b7d7a", 2.3), under("low", -.072, 1.2, "#7b7d7a", 1, 3, mode="sub")])]
     foot = [grp("foot", [n3.blocks("foot", -XE, XE, 0, .30, .48, lens=(.75, .6, .9, .9, .6, .75)), hole(GRAN)])]
     # moon ring of grey stone with fret feet
     k = [cyl("ring", [0, cy, 0], ro, .50, GS, axis="z"), cyl("bead", [0, cy, 0], ro-.045, .54, GL_, axis="z", round=.02), cyl("face", [0, cy, 0], ri+.055, .60, GS, axis="z", mode="sub"), cyl("face2", [0, cy, 0], ri+.06, .50, GS, axis="z"), bx("above", -3, 3, 0, 4, -1, 1, GS, mode="intersect")]
@@ -343,8 +347,7 @@ def ceiling_caisson():
     wood += [octa("back", .42, yt+.09, yt+.13, RW), cyl("dome", [0, yt+.05, 0], .37, .11, RD_), cyl("dome_cut", [0, yt+.0, 0], .325, .15, RD_, mode="sub")]
     gilt += [grp("rose_ring", [cyl("o", [0, yt+.02, 0], .335, .05, GI), cyl("i", [0, yt+.02, 0], .300, .1, GI, mode="sub")]), ball("petal", [0, yt+.075, 0], [.125, .075, .17], GI, repeat=rad(8, .205)), ball("petal_in", [0, yt+.058, 0], [.085, .070, .12], "#d3ad52", repeat=rad(8, .115)), ball("pearl", [0, yt+.035, 0], .15, "#dcbc6a"), cyl("pearl_ring", [0, yt+.075, 0], .095, .035, GI, round=.4)]
     # battens on the back, seen from above only
-    wood += [grp("ribs", [bx("rib", -.03, .03, .19, .245, -1.13, -.0, TIMB), bx("rib2", -.03, .03, .19, .40, -.95, -.80, TIMB), bx("rib3", -.03, .03, .40, .64, -.69, -.56, TIMB)], repeat=None)]
-    wood[-1].pop("repeat"); rb = wood.pop()["children"][1:]
+    rb = [bx("rib", -.03, .03, .335, .41, -1.085, -.86, TIMB, .06, repeat=lin(3, 1, 1, .27, 0, 0)), bx("rib2", -.03, .03, .62, .69, -.825, -.62, TIMB, .06, repeat=lin(2, 1, 1, .30, 0, 0)), bx("cross", -.03, .03, yt+.12, yt+.175, -.40, 0, TIMB, .06)]
     wood += [grp(f"ribs{j}", rb, rotate=[0, 45*j, 0]) for j in range(8)]
     about = ("Hangs in a ceiling, opening down (-y), lowest edge at y 0; look up into it. 2.4 m from flat to flat, a well of three eight-sided steps, each smaller and higher than the last. Mass: eight-sided frames, every one a plate minus a smaller plate. Repeats: each step has a wall with a row of painted bracket sets under its cornice, one set repeated along a side and the side repeated eight times (40, 32 and 24 sets). "
              "Thin gilt beads mark every edge; at the top a round sunk panel with a gilt lotus and pearl. The back is plain stepped timber with ribs.")
