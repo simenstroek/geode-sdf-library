@@ -11,7 +11,7 @@ VOCAB = json.loads((ROOT / "vocab.json").read_text(encoding="utf-8"))
 WORD = re.compile(r"[a-z][a-z0-9_]*$")
 KEYS = {"schema", "is", "depicts", "aka", "style", "setting", "mount", "contents", "scale", "layers", "parts", "sockets", "cut", "fused"}
 LAYER_KEYS = {"material", "finish", "condition", "hollow", "mixed"}
-PART_KEYS = {"layers", "joint", "pivot", "axis"}
+PART_KEYS = {"layers", "joint", "pivot", "axis", "on"}
 EFFECT_KEYS, JOINT_KEYS = {"for", "at", "dir", "size"}, {"joins", "at", "dir"}
 CUT_KEYS = {"shape", "at", "size", "rise"}
 CUT_SHAPES = ("rect", "arch", "pointed", "circle")
@@ -101,8 +101,19 @@ def check(tags, layers, legacy=False):
                 bad.append(f"layer {l}: in two parts, {used[str(l)]} and {n}")
         if not isinstance(p.get("joint"), str) or p["joint"] not in VOCAB["joint"]:
             bad.append(f"part {n}: joint is one of {', '.join(VOCAB['joint'])}")
+        elif p["joint"] == "ball":
+            if not xyz(p.get("pivot")) or "axis" in p:
+                bad.append(f"part {n}: a ball needs a pivot [x, y, z] and no axis")
         elif p["joint"] != "loose" and not (xyz(p.get("pivot")) and xyz(p.get("axis")) and any(p["axis"])):
             bad.append(f"part {n}: a {p['joint']} needs pivot and axis, each [x, y, z]")
+        chain, at = {n}, p
+        while "on" in at:
+            o = at["on"]
+            if not isinstance(o, str) or o in chain or not isinstance(parts.get(o), dict):
+                bad.append(f"part {n}: on names another part, and never leads back to itself")
+                break
+            chain.add(o)
+            at = parts[o]
     sockets = tags.get("sockets", {})
     if not isinstance(sockets, dict):
         return bad + ["sockets: needs an object"]
@@ -225,7 +236,7 @@ def page():
             rows.append(row(f"layer {n}", ", ".join([l["material"], *extra]) + "  \u2192 " + (" ".join(behaviours(l["material"])) or "-")))
             if "mixed" in l:
                 rows.append(row("mixed with", ", ".join(l["mixed"]), "debt"))
-        rows += [row(f"part {n}", f"{q['joint']}: {', '.join(q['layers'])}") for n, q in t.get("parts", {}).items()]
+        rows += [row(f"part {n}", f"{q['joint']}" + (f" on {q['on']}" if "on" in q else "") + f": {', '.join(q['layers'])}") for n, q in t.get("parts", {}).items()]
         rows += [row(f"socket {n}", f"joins {s['joins']}" + ("" if "dir" in s else " (post)") if "joins" in s else f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
         if "cut" in t:
             rows.append(row("cuts a hole", f"{t['cut']['shape']}, {t['cut']['size'][0]} x {t['cut']['size'][1]} m"))
@@ -297,6 +308,11 @@ def test():
     assert check(ok, ["Stone"]) and check(None, names)
     assert fails(layers={**ok["layers"], "Stone": {"material": "marbel"}})
     assert fails(parts={"leaf": {"layers": ["Wood_leaf"], "joint": "hinge"}}) and fails(parts={"leaf": {"layers": ["Nope"], "joint": "loose"}})
+    leaf, knob = ok["parts"]["leaf"], {"layers": ["Stone"], "joint": "ball", "pivot": [0, 1, 0], "on": "leaf"}
+    assert not fails(parts={"leaf": leaf, "knob": knob})
+    for wrong in ({"on": "nope"}, {"on": "knob"}, {"on": []}, {"axis": [0, 1, 0]}, {"pivot": None}):
+        assert fails(parts={"leaf": leaf, "knob": {**knob, **wrong}}), wrong
+    assert fails(parts={"leaf": {**leaf, "on": "knob"}, "knob": knob})
     assert [m for m in ("fire", "water", "steam", "magic", "gas", "stew", "embers", "lamp", "oak", "ice") if m in mats and effect(m)] == ["fire", "water", "steam", "magic", "gas", "stew"]
     wet = {**ok["layers"], "Stone": {"material": "water"}}
     assert fails(layers=wet) and not check({**ok, "layers": wet}, names, legacy=True)
