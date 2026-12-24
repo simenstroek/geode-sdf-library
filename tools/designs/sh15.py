@@ -450,7 +450,7 @@ def house_balcony_swahili():
     base = [B("step1", -.75, .75, 0, .22, D-.1, D+.62, "#c4b495", .12), B("step2", -.65, .65, .2, .43, D-.1, D+.34, "#cfc0a2", .12),
             grp("plinth", [B("p", .72, X+.05, 0, .4, -D-.05, D+.05, "#c4b495", .1)], mirror="x"), B("plinth_back", -.8, .8, 0, .4, -D-.05, D-.3, "#c4b495", .1)]
     about = ("Mass: a plain white two-storey town house with a parapet of pointed merlons. Cut: three pointed doorways above, two windows and the door below, a sunk panel, patches of broken plaster. Added: a wooden balcony on brackets with posts, rails and balusters under a tiled pent roof, shutters, window grilles, a carved plank door on two steps.")
-    return about, tags("house", ["swahili house", "town house", "balcony house", "stone town house", "coastal house"], "ground", {"Plaster": H_("plaster", condition=["cracked"]), "Wood": M("oak"), "Tile": M("roof_tile"), "Stone": M("limestone"), "Wood_door": M("oak", finish=["carved"])}, parts=hinge(["Wood_door"], -.49, D-.11), setting=["home", "town"]), \
+    return about, tags("house", ["swahili house", "town house", "balcony house", "stone town house", "coastal house"], "ground", {"Plaster": H_("plaster", condition=["cracked"]), "Wood": M("teak"), "Tile": M("roof_tile"), "Stone": M("limestone"), "Wood_door": M("teak", finish=["carved"])}, parts=hinge(["Wood_door"], -.49, D-.11), setting=["home", "town"]), \
         [L("Plaster", [grp("house", pl), *merl], .92), L("Wood", wood, .75), L("Tile", tile, .7), L("Stone", base, .9), L("Wood_door", door, .7)]
 
 
@@ -744,7 +744,7 @@ def wall_kasbah():
     plinth = [plinth_rocks("pw", -X+1.1, X-1.1, 0, .5, -.38, .38, 3, "#b87d54"), grp("pt", [plinth_rocks("p", X-TW-.08, X, 0, .56, -.7, .7, 5, "#b87d54")], mirror="x")]
     ends = lambda c: B("ends", -X, X, -1, 8, -2, 2, c, mode="intersect")
     about = ("Mass: a high curtain wall .6 thick between two half-square towers battered on their inner, front and back faces, flat and square at x +-3 so that copies in a row make whole towers. Cut: arrow slits, a row of little diamond holes, tower windows. Added: string courses, parapets, square merlons, a rough stone footing.")
-    return about, tags("wall", ["kasbah wall", "city wall", "fortress wall", "earth wall with towers", "ramparts"], "ground", {"Mud": H_("adobe"), "Stone": M("adobe")}, sockets=walls(X), setting=["town", "castle"]), \
+    return about, tags("wall", ["kasbah wall", "city wall", "fortress wall", "earth wall with towers", "ramparts"], "ground", {"Mud": H_("adobe"), "Stone": M("adobe")}, sockets=walls(X), setting=["town", "fortress"]), \
         [L("Mud", [grp("all", [body, *towers, mer, caps, ends(E)])], .96), L("Stone", [grp("s", [*plinth, ends("#b87d54")])], .95)]
 
 
