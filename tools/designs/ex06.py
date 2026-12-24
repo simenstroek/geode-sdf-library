@@ -294,7 +294,7 @@ def sotdae():
                 spl("tail", [(-.22, .23, 0, .085), (-.37, .30, 0, .045), (-.47, .38, 0, .018)], c, .03),
                 spl("neck", [(.17, .25, 0, .085), (.26, .38, 0, .050), (.23, .50, 0, .045), (.28, .57, 0, .050)], W3, .025),
                 ball("head", [.31, .585, 0], [.15, .11, .11], W3, blend=.02),
-                spl("beak", [(.36, .575, 0, .034), (.45, .555, 0, .022), (.52, .535, 0, .013)], BEAK),
+                spl("beak", [(.36, .575, 0, .034), (.45, .555, 0, .025), (.51, .538, 0, .019)], BEAK),
                 ball("eye", [.33, .605, .052], [.032, .032, .022], "#1c140e", mirror="z"),
                 spl("wing_cut", [(.08, .29, .135, .014), (-.08, .24, .142, .014), (-.26, .26, .09, .012)], W3, mode="sub", mirror="z"),
                 spl("wing_cut2", [(.02, .22, .140, .012), (-.12, .18, .132, .012), (-.24, .22, .09, .011)], W3, mode="sub", mirror="z"),
@@ -302,11 +302,12 @@ def sotdae():
         ducks.append(grp(f"duck{i}", body, at=R(top+V(0, -.03, 0)), rotate=[0, yaw, 0]))
         ties.append(grp(f"rope{i}", [cyl("turn", [0, 0, 0], .080, .05, ROPE, round=.5)], at=R(V(x, 0, z)*.2+top*.8+V(.008, 0, 0)), repeat=lin(1, 3, 1, 0, .052, 0)))
     rn = random.Random(8); stones = []
-    for i, (x, z, s) in enumerate(((0, .20, .30), (.24, -.08, .28), (-.22, .14, .26), (-.16, -.16, .28), (-.62, .02, .30), (-.80, -.30, .25), (-.48, -.34, .24), (.62, .30, .27), (.78, .0, .25), (.46, -.06, .23), (.05, -.24, .24), (-.40, -.05, .22), (.30, .20, .22))):
+    for i, (x, z, s) in enumerate(((0, .20, .30), (.24, -.08, .28), (-.22, .14, .26), (-.16, -.16, .28), (-.62, .02, .30), (-.80, -.30, .25), (-.48, -.34, .24), (.62, .30, .27), (.72, .02, .27), (.46, -.06, .23), (.05, -.24, .24), (-.40, -.05, .22), (.30, .20, .22))):
         stones.append(chunk(f"stone{i}", (x, s*.32, z), (s*1.15, s*.8, s), rn.choice([GRAN, GRAN2, GRAN3]), rn, cuts=6, rot=rn.uniform(0, 180)))
-    t = K("totem", ["sotdae", "bird pole", "duck pole", "village guardian poles", "spirit poles", "wooden ducks"], {"Wood": M("log"), "Wood_birds": M("wood", finish=["carved"]), "Rope": M("straw"), "Stone": M("stone")}, depicts="duck", setting=["village"])
+    mound = [ball("mound", [0, 0, -.02], [1.85, .22, .90], "#66543a"), floor("#66543a")]
+    t = K("totem", ["sotdae", "bird pole", "duck pole", "village guardian poles", "spirit poles", "wooden ducks"], {"Wood": M("log"), "Wood_birds": M("wood", finish=["carved"]), "Rope": M("straw"), "Stone": M("stone"), "Earth": M("earth")}, depicts="duck", setting=["village"])
     return ("Three slim, slightly crooked poles of different heights, each topped by a carved wooden duck with S-neck and grooved wings facing its own way, bound with straw rope, footed in a heap of field stones.", t,
-            [L("Wood", poles, .85), L("Wood_birds", ducks, .75), L("Rope", ties, .95), L("Stone", stones, .92)])
+            [L("Wood", poles, .85), L("Wood_birds", ducks, .75), L("Rope", ties, .95), L("Stone", stones, .92), L("Earth", mound, .98)])
 
 
 @design(KO+"workshop/shop_potter_kiln")
@@ -375,8 +376,8 @@ def needle_pad(n, at, rx, rz, c, c2, rn):
     for j, (x, y, z, s) in enumerate(spots):
         r = min(rx, rz)*.60*s; col = (c, c2)[j % 2]
         out.append(grp(f"{n}_{j}", [ball("heart", [0, 0, 0], [r*1.55, r*.66, r*1.55], col),
-                                    ball("needles", [0, 0, 0], [r*.20, r*.17, r*.92], col, rotate=[-6, 0, 0], repeat=rad(9, r*.70)),
-                                    ball("top", [0, r*.24, 0], [r*.20, r*.18, r*.75], "#6f9440" if j % 3 == 0 else c2, rotate=[-22, 14, 0], repeat=rad(5, r*.40))],
+                                    ball("needles", [0, 0, 0], [r*.32, r*.34, r*.80], col, rotate=[-6, 0, 0], repeat=rad(9, r*.70)),
+                                    ball("top", [0, r*.24, 0], [r*.32, r*.32, r*.68], "#6f9440" if j % 3 == 0 else c2, rotate=[-22, 14, 0], repeat=rad(5, r*.40))],
                        at=R(V(*at)+V(x, y, z)), rotate=[round(rn.uniform(-7, 7), 1), round(rn.uniform(0, 90), 1), round(rn.uniform(-7, 7), 1)]))
     return out
 
@@ -401,7 +402,7 @@ def pine():
         [(-.04, .35, .02, .05, .20), (-.38, .95, .05, -.02, .175), (-.20, 1.60, -.02, .08, .15)],
         [(-.38, .95, .05, -.175, -.03), (-.20, 1.60, -.02, -.15, .06), (.42, 2.10, -.05, -.07, .12)],
         [(.42, 2.10, -.05, .14, .04), (.48, 2.75, .05, .12, .05), (-.05, 3.20, .05, .03, .10)]))]
-    pads = [((-1.58, 1.68, .22), .55, .45), ((1.62, 2.64, .16), .58, .48), ((-.60, 3.17, -.93), .55, .45), ((-1.24, 3.68, .46), .52, .42), ((1.02, 3.90, .36), .55, .45), ((.38, 2.12, 1.00), .45, .38), ((.10, 4.20, -.02), .72, .60)]
+    pads = [((-1.57, 1.61, .21), .55, .45), ((1.57, 2.56, .16), .58, .48), ((-.57, 3.11, -.91), .55, .45), ((-1.21, 3.61, .41), .52, .42), ((.96, 3.81, .35), .55, .45), ((.36, 2.06, .96), .45, .38), ((.12, 4.10, .0), .72, .60)]
     crown = []
     for i, (p, rx, rz) in enumerate(pads): crown += needle_pad(f"pad{i}", p, rx, rz, G1, G2, rn)
     t = K("tree", ["pine tree", "twisted pine", "red pine", "korean pine", "bonsai pine", "sonamu"], {"Bark": M("pine"), "Leaf": M("leaf")}, setting=["forest", "garden"])
@@ -434,13 +435,13 @@ def plum():
     k = 0
     for i, p in enumerate(tips):
         for j in range(2 if i % 2 else 1):
-            q = p+(V(rn.uniform(-.06, .06), rn.uniform(-.02, .08), rn.uniform(.0, .06)) if j else V(rn.uniform(-.11, .11), rn.uniform(-.06, .11), rn.uniform(-.09, .0)))
+            q = p+(V(rn.uniform(-.04, .04), rn.uniform(.0, .045), rn.uniform(.0, .04)) if j else V(rn.uniform(-.03, .03), rn.uniform(-.015, .035), rn.uniform(-.035, .0)))
             az = rn.uniform(-55, 55)+(180 if q[2] < -.2 else 0); el = rn.uniform(20, 70); s = rn.uniform(.85, 1.15)
             s *= 1.12
             flowers.append(grp(f"fl{k}", [ball("petal", [0, 0, 0], [.082*s, .030*s, .082*s], (P1, P2, P1, P3)[k % 4], repeat=rad(5, .050*s)), ball("c", [0, .016, 0], [.044*s, .034*s, .044*s], HEART)], at=R(q), rotate=[el, az, 0])); k += 1
         for j in range(1):
             q = p+V(rn.uniform(-.13, .13), rn.uniform(-.10, .10), rn.uniform(-.10, .10))
-            stems.append(spl(f"stem{i}_{j}", [(*p, .014), (*q, .011)], BKD)); buds.append(ball(f"bud{i}_{j}", R(q), [.060, .066, .060], P3 if j else P1))
+            stems.append(spl(f"stem{i}_{j}", [(*p, .017), (*q, .016)], BKD)); buds.append(ball(f"bud{i}_{j}", R(q), [.060, .066, .060], P3 if j else P1))
     roots = [spl(f"root{i}", [(0, .22, 0, .12), (x*.6, .06, z*.6, .075), (x, .015, z, .035)], BK, .06) for i, (x, z) in enumerate(((.45, .18), (-.42, .25), (-.05, -.48)))]
     t = K("tree", ["plum tree", "plum blossom", "blossom tree", "maehwa", "apricot blossom", "flowering tree"], {"Bark": M("bark"), "Flower": M("flower"), "Flower_bud": M("flower")}, setting=["garden", "forest"])
     return ("A flowering plum: a short kinked dark trunk on three roots splitting into angular zigzag limbs and twigs, scattered with five-petalled pink blossoms with yellow hearts and small round buds.", t,
@@ -466,7 +467,7 @@ def swing():
                        spl("fall2", [(.045, H-.02, .10, .026), (.06+sw*.5, H-ln*.4, .125, .034), (.07+sw*1.3, H-ln*.78, .11, .030)], c, .02)], at=[x, 0, 0])
     cloth = [strip(f"cloth{i}", x, c, ln, sw) for i, (x, c, ln, sw) in enumerate(((-.90, RD, 1.25, -.07), (-.68, YE, .95, .03), (.66, BL, 1.10, -.03), (.90, RD, 1.40, .08), (-.08, CR, .50, -.05), (.10, BL, .62, .05)))]
     t = K("swing", ["geune", "rope swing", "tall swing", "village swing", "festival swing", "playground swing"], {"Wood": M("lumber"), "Rope": M("rope"), "Wood_board": M("lumber"), "Cloth": M("silk")},
-          parts={"swing": {"layers": ["Wood_board", "Rope"], "joint": "hinge", "pivot": [0, H, 0], "axis": [1, 0, 0]}}, setting=["village", "festival"])
+          parts={"swing": {"layers": ["Wood_board", "Rope"], "joint": "hinge", "pivot": [0, H, 0], "axis": [1, 0, 0]}}, setting=["village"])
     return ("A tall festival swing: two tapered poles braced front and back on ground sills, a crossbar with tie beam and knees, two thick ropes down to a wide footboard, and coloured silk streamers tied over the crossbar.", t,
             [L("Wood", poles+[floor(W)], .8), L("Rope", ropes, .92), L("Wood_board", board, .7), L("Cloth", cloth, .6)])
 
@@ -487,11 +488,11 @@ def yut():
     corners = [(-S_, -S_), (-S_, S_), (S_, -S_), (S_, S_), (0, 0)]
     for i, (x, z) in enumerate(pts+diag+[(0, 0)]):
         big = any(abs(x-a) < 1e-6 and abs(z-b) < 1e-6 for a, b in corners)
-        ink.append(cyl(f"dot{i}", [x, .0185, z], .024 if big else .0130, .006, (BL if (x, z) == (0, 0) else RD) if big else INK, round=.2))
-        if big: ink += [cyl(f"ring{i}", [x, .0215, z], .0155, .005, CL), cyl(f"core{i}", [x, .0230, z], .0085, .005, BL if (x, z) == (0, 0) else RD)]
-    ink += [box("path_h", [0, .0167, S_], [2*S_, .003, .006], INK, mirror="z"), box("path_v", [S_, .0167, 0], [.006, .003, 2*S_], INK, mirror="x"),
-            box("path_d", [0, .0166, 0], [2.83*S_, .003, .006], INK, rotate=[0, 45, 0]), box("path_d2", [0, .0166, 0], [2.83*S_, .003, .006], INK, rotate=[0, -45, 0])]
-    t = K("game_board", ["yutnori", "yut board", "board game", "korean game", "game mat", "new year game"], {"Cloth": M("cloth"), "Cloth_paint": M("cloth", finish=["painted"])}, mount="surface", setting=["home", "festival"])
+        ink.append(cyl(f"dot{i}", [x, .0232, z], .024 if big else .0130, .006, (BL if (x, z) == (0, 0) else RD) if big else INK, round=.2))
+        if big: ink += [cyl(f"ring{i}", [x, .0262, z], .0155, .005, CL), cyl(f"core{i}", [x, .0277, z], .0085, .005, BL if (x, z) == (0, 0) else RD)]
+    ink += [box("path_h", [0, .0230, S_], [2*S_, .003, .006], INK, mirror="z"), box("path_v", [S_, .0230, 0], [.006, .003, 2*S_], INK, mirror="x"),
+            box("path_d", [0, .0229, 0], [2.83*S_, .003, .006], INK, rotate=[0, 45, 0]), box("path_d2", [0, .0229, 0], [2.83*S_, .003, .006], INK, rotate=[0, -45, 0])]
+    t = K("game_board", ["yutnori", "yut board", "board game", "korean game", "game mat", "new year game"], {"Cloth": M("cloth"), "Cloth_paint": M("cloth", finish=["painted"])}, mount="surface", setting=["home"])
     return ("The yutnori board alone: a square cloth with a red border and the ring and two diagonals of stations painted on it, large ringed ones at the corners and centre. Sticks and pieces are assets of their own.", t,
             [L("Cloth", mat, .9), L("Cloth_paint", ink, .85)])
 
@@ -510,9 +511,9 @@ def drum():
     def disc_(n, r, c, z): return zd(n, 0, cy, D/2+z, r, .02, c)
     def comma(n, a, c):
         def P(r, t): t = math.radians(t+a); return (r*math.cos(t), cy+r*math.sin(t), D/2+.045)
-        return spl(n, [(*P(.035, -20), .030), (*P(.11, 0), .095), (*P(.155, 55), .068), (*P(.19, 110), .038), (*P(.215, 150), .014)], c)
-    def face(): return [disc_("ring_green", .40, GR, .026), disc_("ring_cream", .335, CR, .029), disc_("field", .295, RD, .032),
-                        grp("swirl", [comma("c0", 90, YE), comma("c1", 210, BL), comma("c2", 330, CR), box("flat", [0, cy, D/2+.04], [.8, .8, .035], CR, mode="intersect")])]
+        return grp(n, [spl("tail", [(*P(.035, -20), .030), (*P(.11, 0), .095), (*P(.155, 55), .068), (*P(.19, 110), .038), (*P(.215, 150), .014)], c), box("flat", [0, cy, D/2+.04], [.8, .8, .035], c, mode="intersect")])
+    def face(): return [disc_("ring_green", .40, GR, .026), disc_("ring_cream", .335, CR, .029), disc_("field", .295, CR, .032),
+                        grp("swirl", [comma("c0", 90, YE), comma("c1", 210, BL), comma("c2", 330, RD)])]
     X = .98
     side = [box("post", [X, 1.22, 0], [.15, 2.14, .17], RD, round=.12), box("post_line", [X, 1.22, .09], [.035, 1.7, .03], GO), box("cap", [X, 2.31, 0], [.23, .07, .25], GO, round=.2),
             box("foot", [X, .11, 0], [.26, .22, 1.00], RD, round=.18), box("toe", [X, .09, .52], [.30, .18, .14], GO, round=.35), box("heel", [X, .09, -.52], [.30, .18, .14], GO, round=.35),
@@ -534,7 +535,7 @@ def drum():
     tass = [spl("cord", [(1.55, 2.36, 0, .022), (1.56, 2.05, 0, .022)], BL, mirror="x"), ball("bead", [1.56, 2.02, 0], [.10, .08, .10], GO, mirror="x"),
             lathe("tassel", [1.56, 1.72, 0], [[.085, 0], [.065, .18], [.035, .28], [0, .29]], RD, mirror="x")]
     t = K("drum", ["great drum", "court drum", "temple drum", "festival drum", "geongo", "war drum"], {"Wood": M("lumber", finish=["painted"], hollow=True), "Wood_frame": M("lumber", finish=["painted"]), "Leather": M("leather", hollow=True), "Leather_paint": M("leather", finish=["painted"]), "Brass": M("brass", hollow=True), "Silk": M("silk")},
-          setting=["palace", "temple"])
+          setting=["palace", "shrine"])
     return ("A great court drum: a swelling red barrel painted with flame leaves, gilt hoops with studs, skin heads with a three-colour swirl in painted rings, hung in a red and gold frame on long feet with dragon heads at the beam ends, tassels and a lotus finial. No beaters.", t,
             [L("Wood", barrel, .3), L("Wood_frame", frame_+dragons, .35), L("Leather", heads, .8), L("Leather_paint", [grp("front", face()), grp("back", [grp("turn", face(), rotate=[0, 180, 0])])], .7), L("Brass", hoops+studs, .3, .85), L("Silk", tass, .6)])
 
@@ -573,7 +574,7 @@ def bells():
                                              cyl("strike", [0, .105, .110], .036, .022, GO, axis="z", round=.4)], at=[x, by, 0]))
             bronze.append(grp(f"loop{i}{k}", [cyl("o", [0, 0, 0], .048, .045, BZD, axis="z"), cyl("i", [0, 0, 0], .022, .2, BZD, axis="z", mode="sub")], at=[x, by+.395, 0]))
             cords.append(cyl(f"cord{i}{k}", [x, y-.055, 0], .020, .05, "#a8341f"))
-    t = K("bells", ["pyeonjong", "bell rack", "bronze bells", "court bells", "chime bells", "musical instrument"], {"Wood": M("lumber", finish=["painted"]), "Wood_carved": M("lumber", finish=["painted", "carved"]), "Bronze": M("bronze", hollow=True), "Rope": M("silk")}, setting=["palace", "temple"])
+    t = K("bells", ["pyeonjong", "bell rack", "bronze bells", "court bells", "chime bells", "musical instrument"], {"Wood": M("lumber", finish=["painted"]), "Wood_carved": M("lumber", finish=["painted", "carved"]), "Bronze": M("bronze", hollow=True), "Rope": M("silk")}, setting=["palace", "shrine"])
     return ("A Korean bell chime: sixteen bronze bells with bands, bosses and a striking disc hung by loops in two rows of eight from a red frame with gilt lines and a scalloped crest, white ducks on the post tops and squatting lions carrying the posts. No mallet.", t,
             [L("Wood", frame_, .35), L("Wood_carved", lions+ducks, .45), L("Bronze", bronze, .35, .85), L("Rope", cords, .7)])
 
@@ -604,7 +605,7 @@ def cart():
             [L("Wood", bed+shafts+[zd("axle", ax, R_, 0, .075, 1.62, WD)], .8), L("Wood_wheels", wheels+hubs, .75), L("Iron_wheels", tyres, .5, .8)])
 
 
-@design(KO+"tableware/tea_set")
+@design(KO+"tableware/tray_tea")
 def tea():
     W, WL, WD, BR = "#7a4a2c", "#96603a", "#4a2f20", "#c09a45"
     tray = [box("base", [0, .026, 0], [.52, .026, .34], W, round=.1), box("rim", [0, .052, 0], [.55, .036, .37], W, round=.2), box("well", [0, .072, 0], [.49, .064, .31], WD, mode="sub"),
@@ -622,7 +623,7 @@ def bibimbap():
     bowl = [lathe("pot", [0, 0, 0], [[.0, .030], [.135, .031], [.150, .040], [.190, .080], [.213, .130], [.222, .185], [.218, .196]], STN),
             lathe("inside", [0, 0, 0], [[0, .062], [.12, .068], [.165, .098], [.188, .14], [.196, .186], [.20, .24]], STD, mode="sub"),
             ring("lip", .176, .202, .230, .192, STN, round=.6), cyl("line", [0, .155, 0], .25, .006, STD, mode="seam", blend=.006)]
-    base = [cyl("board", [0, .018, 0], .262, .036, W, round=.25), cyl("seat", [0, .040, 0], .150, .020, STD, mode="sub"), box("ear", [.268, .018, 0], [.07, .030, .11], W, round=.4, mirror="x")]
+    base = [cyl("board", [0, .018, 0], .262, .036, W, round=.25), cyl("seat", [0, .040, 0], .150, .020, STD, mode="sub")]
     rice = [ball("mound", [0, .150, 0], [.385, .10, .385], RICE)]
     rn = random.Random(3)
     def P(a, r, y=0): a = math.radians(a); return V(r*math.sin(a), .197-.45*r*r+y, r*math.cos(a))

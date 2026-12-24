@@ -18,13 +18,13 @@ def design(path):
 NA, NAA, FN, FNA = "native_american/props/", "native_american/architecture/buildings/", "first_nations/props/", "first_nations/architecture/buildings/"
 def sp(n, pts, c, blend=0, **k): return spl(n, pts, c, blend, **k)
 def polar(r, a, y=0): return V(r*math.sin(a), y, r*math.cos(a))
-def stone(n, p, s, c, seed, **k): return chunk(n, R(p), s, c, random.Random(seed), cuts=8, round_=.3, rot=seed*37 % 180)
+def stone(n, p, s, c, seed, **k): return chunk(n, R(p), s, c, random.Random(seed), cuts=5, round_=.42, rot=seed*37 % 180)
 
 
 # ================================================================ Part 1
 @design(NAA+"hogan_log")
 def hogan():
-    W, W2, END, MUD, MUD2, GR, GR2, DK = "#83603f", "#6f4e33", "#b08a5e", "#8d6a48", "#7d5c3f", "#7d8a45", "#98a056", "#3a2718"
+    W, W2, END, MUD, MUD2, GR, GR2, DK = "#83603f", "#6f4e33", "#b08a5e", "#8d6a48", "#7d5c3f", "#787043", "#857b48", "#3a2718"
     rng = random.Random(4); r = .108; Rw = 2.25
     V8 = [polar(Rw, math.pi/8+s*math.pi/4) for s in range(8)]
     logs = []
@@ -55,12 +55,12 @@ def hogan():
     mud = [grp("mud", [dome, *lumps, cyl("hole", [0, 2.5, 0], .25, .9, DK, mode="sub", blend=.03), box("under", [0, .1, 0], [6, 2.2, 6], MUD, mode="sub"), door(DK)]),
            grp("lip", [cyl("o", [0, 2.47, 0], .37, .17, "#a9744c", round=.45), cyl("i", [0, 2.47, 0], .24, .4, DK, mode="sub")])]
     grass = []
-    for i in range(46):
-        a = i*2.39996+.7; t = (i+.5)/46; rr = 2.10-1.55*t**.8; y = float(np.interp(rr, [p[0] for p in prof][::-1], [p[1] for p in prof][::-1]))
+    for i in range(80):
+        a = i*2.39996+.7; t = (i+.5)/80; rr = 2.10-1.55*t**.8; y = float(np.interp(rr, [p[0] for p in prof][::-1], [p[1] for p in prof][::-1]))
         if abs(math.sin(a/2)) < .12 and rr > 1.7: continue
         p = polar(rr, a, y); d = (polar(rr+.1, a, float(np.interp(rr+.1, [p_[0] for p_ in prof][::-1], [p_[1] for p_ in prof][::-1])))-p); el = math.degrees(math.atan2(-d[1], .1))
-        sz = rng.uniform(.28, .52)
-        k = [ball("mat", [0, 0, 0], [sz, .09, sz*.8], (GR, GR2)[i % 4 == 0])]+[ball(f"tuft{j}", [rng.uniform(-.35, .35)*sz, .055, rng.uniform(-.3, .3)*sz], [.07, .13, .07], (GR2, GR)[j % 2], rotate=[rng.uniform(-30, 30), 0, rng.uniform(-30, 30)]) for j in range(3)]
+        sz = rng.uniform(.45, .78)
+        k = [ball("mat", [0, -.012, 0], [sz, .075, sz*.8], (GR, GR, GR2, "#7d6a42")[i % 4])]+[ball(f"tuft{j}", [rng.uniform(-.3, .3)*sz, .035, rng.uniform(-.3, .3)*sz], [.07, .12, .07], (GR2, GR)[j % 2], rotate=[rng.uniform(-30, 30), 0, rng.uniform(-30, 30)]) for j in range(3)]
         grass.append(grp(f"turf{i}", [grp("tilt", k, rotate=[round(el, 1), 0, 0])], at=R(p+V(0, .015, 0)), rotate=[0, round(math.degrees(a), 1), 0]))
     CRM, RD, BK = "#e2d6b8", "#a63a2b", "#2b2b2b"
     folds = []
@@ -107,7 +107,7 @@ def sweat():
     for i in range(16):
         a = .50+i*(2*math.pi-1.0)/15; s = rng.uniform(.16, .25)
         stones.append(stone(f"rock{i}", polar(A+.10, a, s*.28)+V(0, 0, ZC), [s*1.2, s*.75, s], (ST, ST2)[i % 2], i+3))
-    pz = 1.48
+    pz = 1.39
     for i in range(10):
         a = i*math.pi/5; s = rng.uniform(.17, .23)
         stones.append(stone(f"pit{i}", V(0, s*.32, pz)+polar(.42, a), [s*1.2, s*.8, s], (ST2, ST)[i % 2], i+31))
@@ -333,6 +333,7 @@ def saguaro():
             for m, i in enumerate(range(2+(j % 2)*2, len(c)-1, 5)):
                 u = V(0, 0, 1)-T[i]*T[i][2]; u /= np.linalg.norm(u); v = np.cross(T[i], u); d = u*math.cos(a)+v*math.sin(a)
                 k.append(ball(f"areole{j}_{m}", R(c[i, :3]+d*c[i, 3]*1.10), .045, SPN))
+        if pts[0][1] == 0: k.append(box("ground", [0, -1, 0], [3, 2, 3], G, mode="sub"))
         return grp(n, k), c[-1], T[-1]
     stems = [("trunk", [(0, 0, 0, .29), (.02, .9, 0, .31), (-.02, 2.0, 0, .32), (.01, 3.1, 0, .31), (.0, 3.9, 0, .27), (0, 4.30, 0, .21)], 13),
              ("armr", [(.12, 1.75, 0, .17), (.55, 1.80, .03, .19), (.82, 2.15, .05, .20), (.86, 2.75, .05, .20), (.84, 3.40, .04, .16)], 9),
@@ -397,6 +398,7 @@ def cottonwood():
 
 @design(NA+"plants/tumbleweed")
 def tumble():
+    def thin(sh): return [{**x, "points": [[*p[:3], round(p[3]*.68, 4)] for p in x["points"]]} if "points" in x else x for x in sh]
     C = ("#a98a5c", "#8d6e45", "#c2a674", "#7a5c39")
     rng = random.Random(6); k = [ball("heart", [0, .30, 0], .10, C[3])]
     O = V(0, .31, 0); RR = V(.335, .30, .335)
@@ -419,7 +421,333 @@ def tumble():
     k.append(box("floor", [0, -1.0, 0], [3, 2, 3], C[1], mode="sub"))
     return ("Tumbleweed. Mass: a squashed ball of dry branches all springing from one heart. Repeats: bent stems each forking three twigs, with loose arcs tangled round the outside. Gaps left open to see through.",
             tags("tumbleweed", ["tumble weed", "dry bush", "rolling bush", "brush", "desert weed", "wild west"], {"Twig": M("plant", condition=["weathered"])}, setting=["desert"]),
-            [L("Twig", [grp("weed", k)], .9)])
+            [L("Twig", [fine("weed", thin(k), 2)], .9)])
+
+
+# ================================================================ Part 2
+def rough(n, at, size, c, seed, cuts=9, round_=.3, rot=0, **k): return grp(n, [chunk("s", [0, 0, 0], size, c, random.Random(seed), cuts=cuts, round_=round_)], at=R(at), rotate=[0, rot, 0], **k)
+
+
+@design(NA+"kitchen/corn_grinding_bin")
+def bins():
+    SL, SL2, SL3, MT, MTW, CL, CL2 = "#a89a82", "#97896f", "#b3a58c", "#4f4b48", "#77726b", "#a9754f", "#94633f"
+    rng = random.Random(13); slabs = []; metate = []
+    clay = [box("bed", [0, .05, 0], [2.04, .10, .86], CL, round=.3), box("lip", [0, .09, .40], [2.04, .10, .12], CL2, round=.5)]
+    def slab(n, at, size, c, seed, rot=(0, 0, 0)):
+        w, h, d = size; k = [box("s", [0, 0, 0], size, c, round=.14)]; rg = random.Random(seed)
+        if w > d: k += [box(f"c{sg}", [sg*(w/2+rg.uniform(0, .02)), h/2+.01, 0], [.14, .10, d*3], c, mode="sub", rotate=[0, 0, sg*rg.uniform(20, 45)]) for sg in (-1, 1)]
+        else: k += [box(f"c{sg}", [0, h/2+.01, sg*(d/2+rg.uniform(0, .02))], [w*3, .10, .14], c, mode="sub", rotate=[-sg*rg.uniform(20, 45), 0, 0]) for sg in (-1, 1)]
+        return grp(n, k, at=R(at), rotate=list(rot))
+    slabs.append(slab("back", (0, .24, -.42), (2.10, .44, .085), SL, 1, (-6, 0, 0)))
+    for i, x in enumerate((-1.02, -.34, .34, 1.02)):
+        slabs.append(slab(f"side{i}", (x, .19+.01*(i % 2), -.01), (.085, .34+.02*(i % 2), .86), (SL2, SL3)[i % 2], 5+i, (0, rng.uniform(-2.5, 2.5), rng.uniform(-3, 3))))
+    for i, x in enumerate((-.68, 0, .68)):
+        slabs.append(slab(f"front{i}", (x, .085, .41), (.64, .13, .085), (SL3, SL, SL2)[i], 11+i, (5, 0, 0)))
+        stone_ = [box("body", [0, 0, 0], [.46, .17, .64], MT if i != 1 else "#6a625a", round=.42),
+                  ball("worn", [0, .14, 0], [.32, .17, .70], MTW, mode="sub", blend=.02),
+                  *[box(f"nick{j}", [s*.24, .05, z], [.08, .1, .1], MT, mode="sub", blend=.015, rotate=[0, 45, 30]) for j, (s, z) in enumerate(((1, .2-i*.1), (-1, -.14+i*.08)))]]
+        metate.append(grp(f"metate{i}", stone_, at=[x, .235, -.03], rotate=[20+i, rng.uniform(-3, 3), 0]))
+        clay.append(box(f"prop{i}", [x, .17, -.19], [.36, .18, .24], CL2, round=.4))
+        clay.append(ball(f"catch{i}", [x, .10, .27], [.42, .07, .20], CL2, mode="sub", blend=.02))
+    return ("Corn grinding bins. Mass: a row of three bins of thin upright stone slabs set in a clay bed. Added: in each a fixed, tilted metate worn into a trough, propped at its high end, with a hollow catch place below. No manos, meal or baskets: they are assets of their own.",
+            tags("grinding_bin", ["corn grinding bins", "metate bins", "grinding station", "mealing bins", "metate", "corn mill"], {"Stone": M("sandstone"), "Stone_metate": M("basalt"), "Clay": M("clay")}, setting=["home", "workshop"]),
+            [L("Stone", slabs, .9), L("Stone_metate", metate, .7), L("Clay", clay, .95)])
+
+
+@design(NA+"food/fry_bread_plate")
+def frybread():
+    PL, PLD, PR, BK, G1, G2, G3, BL, JAM, BER, BER2 = "#e2d6b8", "#c9bb98", "#a5472e", "#2b231f", "#d9a04a", "#c4842f", "#e8bc68", "#9a5a22", "#6e1f3d", "#3b2a5c", "#8c2440"
+    rng = random.Random(3)
+    plate = [grp("dish", [lathe("o", [0, 0, 0], [[0, 0], [.085, .001], [.095, .006], [.135, .018], [.150, .030], [.147, .036]], PL),
+                          lathe("i", [0, 0, 0], [[0, .013], [.090, .014], [.115, .020], [.138, .033], [.148, .06]], PL, mode="sub")]),
+             grp("rim_paint", [box("t", [0, 0, 0], [.012, .006, .012], PR, rotate=[0, 45, 0])], at=[0, .0342, 0], repeat=rad(22, .140)),
+             grp("ring", [cyl("o", [0, .028, 0], .129, .010, BK), cyl("i", [0, .028, 0], .124, .05, BK, mode="sub")])]
+    def bread(n, at, w, d, h, tilt, yaw, seed):
+        rg = random.Random(seed)
+        k = [ball("puff", [0, 0, 0], [w, h, d], G1), ball("edge", [0, -h*.12, 0], [w*1.08, h*.52, d*1.08], G2, blend=.008)]
+        for i in range(9):
+            a = i*2.39996; t = math.sqrt((i+.5)/9)*.40; x, z = math.cos(a)*w*t, math.sin(a)*d*t; y = h/2*math.sqrt(max(0, 1-(2*x/w)**2-(2*z/d)**2))
+            s = rg.uniform(.028, .050); k.append(ball(f"blister{i}", [x, y-s*.14, z], [s, s*.52, s*.9], (G3, G1, BL, G3)[i % 4], blend=.004))
+        for i in range(8):
+            a = i*math.pi/4+rg.uniform(-.3, .3); k.append(ball(f"crimp{i}", [math.cos(a)*w*.545, -h*.12, math.sin(a)*d*.545], [.028, .04, .028], G2, mode="sub", blend=.006))
+        return grp(n, k, at=R(at), rotate=[tilt, yaw, 0])
+    breads = [bread("b1", (-.045, .034, -.035), .155, .140, .044, 0, 15, 1), bread("b2", (.052, .036, .000), .140, .150, .042, -4, 70, 2), bread("b3", (-.006, .066, .014), .150, .132, .046, 9, -20, 3)]
+    jam = [grp("spread", [ball("j", [.005, .086, .020], [.078, .030, .066], JAM), ball("j2", [.038, .080, .036], [.044, .026, .038], JAM, blend=.012), ball("j3", [-.026, .084, .002], [.040, .026, .040], JAM, blend=.012),
+                          sp("drip", [(.030, .082, .046, .010), (.038, .068, .066, .011)], JAM, .008), ball("swirl", [.004, .103, .020], [.044, .012, .030], "#8c2440", blend=.008)])]
+    for i, (x, y, z) in enumerate(((.000, .104, .014), (.022, .098, .030), (-.018, .099, .026), (.010, .096, .000), (.030, .092, .016), (-.006, .097, .042), (.060, .022, .085), (.078, .021, .070), (-.090, .022, .062), (-.072, .021, .080), (-.085, .023, .082))):
+        jam.append(ball(f"berry{i}", [x, y, z], .020+.002*(i % 3), (BER, BER2)[i % 2]))
+    return ("Fry bread and berries on a plate: one dish. Mass: painted shallow clay plate. Added: three puffed, blistered golden breads with crimped edges, a thick spread of berry preserve on the top one and loose berries.",
+            tags("fry_bread", ["frybread", "fried bread", "bannock", "indian taco bread", "bread plate", "berry bread"], {"Clay": M("terracotta", finish=["glazed"]), "Bread": M("bread"), "Berry": M("fruit")}, setting=["home", "kitchen"]),
+            [L("Clay", plate, .35), L("Bread", breads, .6), L("Berry", jam, .25)])
+
+
+@design(FN+"statues/statue_orca_carved")
+def orca():
+    BK, WH, RD, TQ, CD, CD2, CDD = "#242220", "#e2d6b8", "#a63a2b", "#3fa7a0", "#8a5230", "#a5663c", "#4a2a18"
+    body = [sp("trunk", [(-.30, .66, 0, .060), (-.25, .82, 0, .105), (-.08, 1.02, 0, .185), (.20, 1.17, 0, .215), (.46, 1.18, 0, .170), (.63, 1.11, 0, .085)], BK, 0),
+            ball("melon", [.38, 1.215, 0], [.36, .29, .33], BK, blend=.06), ball("jaw", [.46, 1.075, 0], [.30, .13, .22], BK, blend=.025)]
+    flat = box("flat", [0, 1.0, 0], [3, 2, .34], BK, mode="intersect", blend=.11)
+    skin = body+[flat]
+    hull = [grp("body", skin)]
+    fin = grp("fin", [grp("blade", [prism("p", [(-.14, 1.22), (.19, 1.28), (-.02, 1.60), (-.22, 1.76), (-.14, 1.55)], .075, BK)]),
+                      ball("pierce", [-.065, 1.47, 0], [.085, .13, .4], BK, mode="sub")])
+    fin_paint = [grp("fin_ring", [grp("o", [ovoid("a", [-.065, 1.47, 0], .14, .19, RD, .092)]), ovoid("i", [-.065, 1.47, 0], .10, .15, RD, .3, mode="sub")])]
+    flukes = grp("tail", [prism("lobe_a", [(-.33, .70), (-.27, .66), (-.40, .49), (-.58, .47), (-.48, .60)], .085, BK), prism("lobe_b", [(-.30, .70), (-.23, .68), (-.06, .57), (.04, .42), (-.20, .52)], .085, BK)])
+    pect = grp("flipper", [sp("f", [(.14, 1.02, .12, .062), (.11, .88, .23, .070), (.02, .74, .30, .040)], BK, 0)], mirror="z")
+    flip_paint = grp("flip_dot", [ball("r", [.115, .875, .285], [.085, .115, .05], RD), ball("t", [.115, .875, .307], [.040, .056, .034], WH)], mirror="z")
+    P = lambda n, outline, c, rise: paint(n, skin, outline, c, rise)
+    A_ = lambda n, x, y, w, h, c, a=0, d=.6: ovoid(n, [x, y, 0], w, h, c, d, (0, 0, a))
+    paints = [P("belly", [prism("b", [(-.24, .66), (-.05, .78), (.30, .94), (.60, 1.04), (.72, 1.03), (.55, .84), (.10, .72)], .6, WH)], WH, .004),
+              P("mouth", [sp("m", [(.36, 1.06, .0, .02), (.50, 1.075, 0, .02), (.70, 1.11, 0, .02)], RD)] if False else [box("m", [.55, 1.085, 0], [.30, .045, .6], RD, rotate=[0, 0, 9], round=.6)], RD, .007),
+              P("teeth", [box(f"t{i}", [.47+i*.05, 1.075+i*.008, 0], [.022, .026, .6], WH, rotate=[0, 0, 45]) for i in range(4)], WH, .010),
+              P("eye_white", [A_("w", .38, 1.19, .17, .11, WH, 8)], WH, .008), P("eye_line", [A_("l", .385, 1.185, .105, .072, BK, 8)], BK, .011),
+              P("eye_field", [A_("f", .385, 1.182, .078, .048, TQ, 8)], TQ, .014), P("iris", [cyl("i", [.385, 1.18, 0], .020, .6, BK, axis="z")], BK, .017),
+              P("brow", [box("b", [.37, 1.27, 0], [.18, .035, .6], RD, rotate=[0, 0, 4], round=.7)], RD, .008),
+              P("ovoid_ring", [A_("r", .08, 1.09, .23, .18, RD, 28)], RD, .006), P("ovoid_white", [A_("w", .08, 1.09, .165, .12, WH, 28)], WH, .009),
+              P("ovoid_core", [A_("c", .085, 1.085, .095, .068, BK, 28)], BK, .012), P("ovoid_dot", [A_("d", .09, 1.08, .045, .033, TQ, 28)], TQ, .015),
+              P("u_back", [grp("u", [A_("o", -.13, .93, .16, .19, RD, 142), box("s", [-.11, .955, 0], [.065, .16, 1], RD, mode="sub", rotate=[0, 0, -38], round=.9)])], RD, .007),
+              P("u_tail", [grp("u", [A_("o", -.23, .79, .09, .12, WH, 150), box("s", [-.215, .81, 0], [.035, .09, 1], WH, mode="sub", rotate=[0, 0, -30], round=.9)])], WH, .007)]
+    tail_paint = [grp("tp", [ovoid("a", [-.45, .54, 0], .10, .065, RD, .10, (0, 0, 25)), ovoid("b", [-.09, .56, 0], .10, .065, RD, .10, (0, 0, -38))])]
+    # post
+    post = [lathe("shaft", [0, 0, 0], [[.20, .10], [.165, .16], [.14, .30], [.125, .62], [.145, .66], [.13, .76]], CD),
+            cyl("base", [0, .055, 0], .29, .11, CDD, round=.25), cyl("collar", [0, .60, 0], .155, .05, RD, round=.3), cyl("collar2", [0, .17, 0], .178, .045, BK, round=.3)]
+    post += [grp(f"gouge{j}", [ball("g", [0, 0, 0], [.035, .085, .03], CD2, mode="sub")], at=[0, .25+j*.12, 0], rotate=[0, j*25, 0], mode="sub", repeat=None) for j in range(0)]
+    post += [ball(f"gouge{i}", R(polar(.150-.02*(i % 3)*.5, i*2.39996, .23+(i % 7)*.05)), [.04, .085, .04], CD2, mode="sub", blend=.004) for i in range(20)]
+    post += [grp("face", [ovoid("eo", [.050, .47, .120], .078, .058, BK, .05), ovoid("ew", [.050, .47, .132], .052, .036, WH, .04), ball("ir", [.050, .47, .150], .024, BK)], mirror="x"),
+             ovoid("mo", [0, .34, .128], .16, .07, RD, .06), box("mp", [0, .34, .16], [.12, .012, .03], BK)]
+    wood = [grp("post", post), grp("whale", [*hull, fin, *fin_paint, flukes, *tail_paint, pect, flip_paint, *paints]), sp("support", [(0, .66, 0, .085), (-.02, .80, 0, .075), (-.04, .96, 0, .070)], CD)]
+    return ("Carved cedar orca leaping from a post. Mass: one arched whale body flattened from the side. Cut: the pierced dorsal fin, gouge scoops round the post. Added: flukes, side flippers. Paint: crest forms (ovoid joint, eye, U forms, toothed mouth, white belly) in black, red, white and blue-green. A small face on the post.",
+            tags("statue", ["orca carving", "killer whale", "whale statue", "carved orca", "crest carving"], {"Wood": M("cedar", finish=["carved", "painted"])}, depicts="orca"),
+            [L("Wood", wood, .55)])
+
+
+@design(FN+"statues/statue_watchmen")
+def watchmen():
+    CD, CD2, CDD, BK, RD, WH, TQ = "#9a5f36", "#ad7246", "#5a331d", "#27211d", "#a63a2b", "#e2d6b8", "#3f9a92"
+    beam = [cyl("log", [0, .24, 0], .14, 1.30, CD, axis="x", round=.08), cyl("ring", [.65, .24, 0], .085, .04, CDD, axis="x", mode="seam", blend=.012, mirror="x"),
+            box("seat_flat", [0, .43, 0], [1.6, .14, .5], CD, mode="sub"),
+            grp("block", [box("b", [.45, .07, 0], [.18, .15, .32], CDD, round=.12)], mirror="x")]
+    beam += [ball(f"adze{i}", [-.58+i*.105, .24+.075*((i % 3)-1), .138-.022*abs((i % 3)-1)], [.11, .030, .022], CD2, mode="sub", blend=.006) for i in range(12)]
+    def man(n, x, yaw, mid):
+        c = CD2 if mid else CD
+        body = [ball("hips", [0, .395, -.03], [.23, .14, .20], c), sp("torso", [(0, .41, -.035, .095), (0, .52, -.03, .10), (0, .59, -.025, .085)], c, .02),
+                sp("thigh", [(.060, .40, -.02, .058), (.082, .53, .115, .044)], c, .012, mirror="x"),
+                sp("shin", [(.082, .53, .118, .042), (.074, .40, .135, .030), (.072, .31, .145, .028)], c, .008, mirror="x"),
+                ball("foot", [.072, .295, .165], [.060, .046, .095], c, mirror="x"),
+                sp("arm", [(.095, .60, -.025, .040), (.145, .50, .040, .034), (.088, .545, .130, .026)], c, .008, mirror="x"),
+                ball("hand", [.084, .548, .146], [.052, .046, .048], c, mirror="x")]
+        cuts = [box(f"finger{i}", [.070+i*.014, .548, .17], [.004, .05, .03], CDD, mode="sub", mirror="x") for i in range(3)]
+        cuts += [box("toes", [.072, .295, .212], [.004, .05, .02], CDD, mode="sub", mirror="x")]
+        cuff = [grp("cuff", [cyl("c", [0, 0, 0], .034, .028, RD, round=.3)], at=[.104, .535, .108], rotate=[68, -32, 0], mirror="x")]
+        ov = lambda n, x, y, z, w, h, col, d=.03, a=0: ovoid(n, [x, y, z], w, h, col, d, (0, 0, a), **({"mirror": "x"} if x else {}))
+        head = [ball("skull", [0, .715, -.01], [.185, .20, .17], c), box("face_block", [0, .69, .040], [.165, .155, .09], c, round=.45, blend=.02),
+                sp("brow", [(.006, .740, .090, .015), (.040, .752, .088, .017), (.074, .736, .066, .012)], BK, 0, mirror="x"),
+                ov("eye_line", .038, .714, .075, .056, .036, BK), ov("eye_white", .038, .714, .083, .044, .026, WH), ball("iris", [.036, .714, .097], [.018, .018, .014], BK, mirror="x"),
+                sp("nose", [(0, .725, .086, .010), (0, .680, .110, .018)], c, .006), ball("wing", [.017, .678, .095], [.022, .020, .022], c, blend=.004, mirror="x"),
+                ov("cheek_u", .064, .668, .068, .030, .036, TQ if mid else RD),
+                ov("lips", 0, .645, .078, .082, .040, RD, .035), box("part", [0, .645, .096], [.060, .008, .02], BK),
+                ball("ear", [.092, .705, -.005], [.028, .062, .045], c, mirror="x"), ball("ear_in", [.107, .705, -.005], [.012, .028, .022], RD, mirror="x")]
+        hat = [cyl("brim", [0, .795, -.01], .115, .030, BK, round=.3), cyl("crown", [0, .835, -.01], .072, .07, c)]
+        for i in range(4):
+            y = .875+i*.055; rr = .060-i*.004
+            hat += [cyl(f"ring{i}", [0, y, -.01], rr, .040, (RD, c, BK, c)[i] if mid else (c, c, c, c)[i], round=.35), cyl(f"neck{i}", [0, y+.027, -.01], rr*.66, .03, CDD)]
+        hat.append(cyl("top", [0, 1.095, -.01], .040, .025, BK, round=.4))
+        return grp(n, [grp("body", body+cuts), *cuff, grp("head", head+hat, at=[0, -.004, 0])], at=[x, 0, 0], rotate=[0, yaw, 0])
+    men = [man("left", -.41, -24, False), man("mid", 0, 0, True), man("right", .41, 24, False)]
+    return ("Three watchmen carved in cedar. Mass: three crouching men side by side on an adzed beam, knees up, hands on knees, heads turned outward. Cut: fingers, adze scoops, the flat seat. Added: tall hats of stacked rings. Paint: black brows and eyes, red lips and cuffs.",
+            tags("statue", ["watchmen", "watchman figures", "three watchmen", "totem figures", "carved men", "guardian statues"], {"Wood": M("cedar", finish=["carved", "painted"])}, depicts="watchman"),
+            [L("Wood", [grp("beam", beam), *men], .6)])
+
+
+@design(FN+"fishing/weir_fish")
+def weir():
+    ST, ST2, WI, WI2, TIP, TIE, LOG = "#7a5434", "#65452b", "#a88452", "#8f6e42", "#c9a876", "#d8c29a", "#8a6540"
+    rng = random.Random(17); stakes, weave, ties = [], [], []
+    apex_x, apex_z = .34, -.95
+    def stake(n, x, z, h, r, lean=(0, 0)):
+        stakes.append(sp(n, [(x, 0, z, r*1.05), (x+lean[0]*.5, h*.55, z+lean[1]*.5, r), (x+lean[0], h, z+lean[1], r*.82)], (ST, ST2)[len(stakes) % 2]))
+        stakes.append(ball(n+"t", [x+lean[0], h+.02, z+lean[1]], [r*1.7, r*2.6, r*1.7], TIP))
+    for sg in (-1, 1):
+        a = V(sg*1.75, 0, 1.55); b = V(sg*apex_x, 0, apex_z); d = b-a; Ln = np.linalg.norm(d); d /= Ln; nn = V(d[2], 0, -d[0]); m = 10
+        for i in range(m):
+            p = a+d*Ln*i/(m-1); stake(f"s{sg}_{i}", float(p[0]), float(p[2]), 1.05+rng.uniform(-.08, .17), .05, (rng.uniform(-.03, .03), rng.uniform(-.03, .03)))
+            if i % 3 == 1: ties.append(rod(f"tie{sg}_{i}", (p[0], .815, p[2]), (p[0], .885, p[2]), .082, TIE, round=.3))
+        for row in range(7):
+            pts = []
+            for i in range(2*m-1):
+                p = a+d*Ln*i/(2*m-2); off = 0 if i % 2 else .058*(1 if (i//2+row) % 2 else -1)
+                q = p+nn*off; pts.append((float(q[0]), .11+row*.125+rng.uniform(-.012, .012), float(q[2]), .036))
+            weave.append(sp(f"w{sg}_{row}", pts, (WI, WI2)[row % 2]))
+    # trap box at the point
+    cz = -1.50; W_, D_, H = .84, 1.02, .78; trap = []
+    for x in (-W_/2, W_/2):
+        for j, z in enumerate((cz-D_/2, cz, cz+D_/2)): stake(f"box{x}{j}", x, z, H+.14, .052)
+        for y in (.12, .31, .50, .69): trap.append(rod(f"side{x}{y}", (x*1.04, y, cz-D_/2-.06), (x*1.04, y, cz+D_/2+.06), .040, WI if y in (.12, .50) else WI2))
+    for y in (.12, .31, .50, .69): trap.append(rod(f"back{y}", (-W_/2-.06, y, cz-D_/2-.03), (W_/2+.06, y, cz-D_/2-.03), .040, WI2 if y in (.12, .50) else WI))
+    for i in range(6): trap.append(rod(f"floor{i}", (-W_/2+.07+i*.14, .09, cz-D_/2), (-W_/2+.07+i*.14, .09, cz+D_/2), .038, LOG))
+    for x in (.29, .37):
+        trap.append(rod(f"throat{x}", (x, .10, cz+D_/2), (x*.5, .10, cz+.20), .030, ST, mirror="x") if False else rod(f"throat{x}", (x, .42+(x-.29)*3, cz+D_/2+.04), (.12, .42+(x-.29)*3, cz+.12), .028, TIP))
+    trap += [rod("throat_l", (-.36, .50, cz+D_/2+.04), (-.12, .50, cz+.12), .028, TIP), rod("throat_l2", (-.29, .42, cz+D_/2+.04), (-.12, .42, cz+.12), .028, TIP)]
+    lid = [rod(f"lid_{i}", (-W_/2+.02+i*.133, H+.035, cz-D_/2+.02), (-W_/2+.02+i*.133, H+.035, cz+D_/2-.02), .048, (LOG, WI)[i % 2]) for i in range(7)]
+    lid += [rod(f"lid_bar{z}", (-W_/2-.01, H+.09, cz+z), (W_/2+.01, H+.09, cz+z), .034, ST2) for z in (-.3, .3)]
+    return ("Fish weir. Mass: two fences of driven stakes making a V that opens to the front, closing on a slatted trap box. Repeats: stakes with pointed tops, withies woven alternately round them, lashings. Added: throat sticks inside the trap and a loose slatted lid.",
+            tags("weir", ["fish weir", "fish trap", "salmon weir", "fish fence", "stake trap"], {"Wood": M("cedar"), "Wicker": M("wicker"), "Rope": M("spruce_root"), "Wood_lid": M("cedar")},
+                 parts={"lid": {"layers": ["Wood_lid"], "joint": "loose"}}, setting=["harbour"]),
+            [L(n_, [grp("turn", [grp("all", sh+([box("ground", [0, -1, 0], [9, 2, 9], ST, mode="sub")] if n_ == "Wood" else []))], rotate=[0, 40, 0])], r_) for n_, sh, r_ in (("Wood", stakes, .9), ("Wicker", weave+trap, .9), ("Rope", ties, .95), ("Wood_lid", lid, .9))])
+
+
+@design(FN+"fishing/rake_eulachon")
+def rake():
+    CD, CD2, CDD, BONE, BONE2, BK, RD = "#a26a3e", "#8a5530", "#4a2a18", "#e6dcc0", "#cdbf9c", "#27211d", "#a63a2b"
+    shaft = [sp("shaft", [(0, .05, 0, .027), (0, .45, 0, .024), (0, .60, 0, .029)], CD), ball("knob", [0, .052, 0], [.095, .10, .075], CD2), box("knob_floor", [0, -.5, 0], [1, 1.004, 1], CD, mode="sub")]
+    blade = grp("blade", [prism("p", [(-.030, .56), (.030, .56), (.062, .76), (.062, 1.74), (.026, 1.84), (-.026, 1.84), (-.074, 1.68), (-.074, .82)], .056, CD),
+                          box("ridge_l", [-.018, 1.22, .036], [.008, 1.06, .03], CDD, mode="sub"), box("ridge_b", [-.018, 1.22, -.036], [.008, 1.06, .03], CDD, mode="sub"),
+                          box("bevel", [-.102, 1.25, .045], [.07, 1.4, .05], CD2, mode="sub", rotate=[0, -35, 0], mirror="z")])
+    carve = []
+    for s in (1, -1):
+        carve += [ovoid(f"o{s}", [-.004, .80, s*.022], .072, .098, BK, .016), ovoid(f"w{s}", [-.004, .80, s*.028], .050, .068, RD, .014), ovoid(f"c{s}", [-.004, .805, s*.033], .028, .038, BK, .012),
+                  box(f"band{s}", [0, .68, s*.024], [.072, .022, .014], RD), box(f"band2{s}", [0, .645, s*.022], [.062, .014, .014], BK)]
+    wraps = [cyl(f"grip{i}", [0, .28+i*.036, 0], .033, .022, CDD, round=.4) for i in range(5)]
+    teeth = []
+    for i in range(20):
+        y = .95+i*.043
+        teeth.append(sp(f"tooth{i}", [(.040, y, 0, .0180), (.115, y+.004, 0, .0150), (.175, y+.028, 0, .0075)], (BONE, BONE2)[i % 2]))
+    return ("Herring rake. Mass: a long flat paddle-like blade on a round grip with a knob, standing on end. Repeats: a close row of pointed bone teeth up one edge. Cut: a groove along the blade and bevelled edges. Added: painted crest eye and bands, carved grip rings.",
+            tags("fish_rake", ["herring rake", "eulachon rake", "fishing rake", "rake", "fishing tool", "paddle"], {"Wood": M("cedar", finish=["carved", "painted"]), "Bone": M("bone")}, mount="held", setting=["harbour"]),
+            [L("Wood", [*shaft, blade, *carve, *wraps], .6), L("Bone", [fine("teeth", teeth, 3)], .4)])
+
+
+@design(FNA+"house_pit_interior")
+def pithouse():
+    SO, SO2, SO3, LG, LG2, END, ST, ST2, DK, GR, GR2 = "#6e5138", "#5f4530", "#7d5f42", "#8a6040", "#75502f", "#bd9466", "#8f8d84", "#76736b", "#231a12", "#6f7a3c", "#86904a"
+    rng = random.Random(23)
+    prof = [[3.00, 0], [2.82, .22], [2.30, .80], [1.62, 1.38], [1.00, 1.78], [.62, 1.94], [.45, 1.97]]
+    rr_ = [p[0] for p in prof][::-1]; yy_ = [p[1] for p in prof][::-1]
+    front = lambda c: grp("porch_cut", [box("door", [0, .66, 2.6], [.96, 1.32, 2.4], DK), box("face", [0, 1.5, 3.47], [4.4, 4, 2.4], c)], mode="sub")
+    soil = [lathe("mound", [0, 0, 0], prof, SO)]
+    for i in range(34):
+        a = i*2.39996; t = (i+.5)/34; r = 2.7-2.0*t; y = float(np.interp(r, rr_, yy_)); s = rng.uniform(.55, .95)
+        soil.append(ball(f"clod{i}", R(polar(r-.16, a, y-.10)), [s, s*.34, s], (SO, SO2, SO3)[i % 3], blend=.14))
+    soil += [front(SO2), cyl("hole", [0, 2.0, 0], .42, 1.4, DK, mode="sub", blend=.03), box("floor", [0, -1, 0], [9, 2, 9], SO, mode="sub")]
+    wood = []
+    for s in (-1, 1):
+        wood += [rod(f"post{s}", (s*.58, 0, 2.38), (s*.57, 1.52, 2.38), .115, LG2, round=.1), rod(f"post_cap{s}", (s*.57, 1.51, 2.38), (s*.57, 1.54, 2.38), .08, END),
+                 rod(f"slant{s}", (s*1.95, .08, 2.34), (s*.66, 1.42, 2.34), .10, LG)]
+        for i in range(5):
+            y = .14+i*.24; x1 = .66+1.28*(1-(y-.08)/1.34)
+            wood += [rod(f"crib{s}{i}", (s*.52, y, 2.27), (s*(x1+.06), y+rng.uniform(-.015, .015), 2.26), .11*rng.uniform(.92, 1.06), (LG, LG2)[i % 2], round=.1),
+                     rod(f"cribend{s}{i}", (s*(x1+.05), y, 2.26), (s*(x1+.085), y, 2.26), .072, END)]
+    wood += [rod("lintel", (-.86, 1.45, 2.40), (.86, 1.47, 2.40), .12, LG), rod("lintel_end", (.85, 1.47, 2.40), (.89, 1.47, 2.40), .08, END, mirror="x"),
+             *[rod(f"roof{i}", (x, 1.56, 2.50), (x, 1.62, 1.5), .09, (LG2, LG)[i % 2]) for i, x in enumerate((-.45, -.27, -.09, .09, .27, .45))]]
+    for i in range(10):
+        a = i*math.pi/5; p, q = polar(.56, a-.42, 1.98+.05*(i % 2)), polar(.56, a+.42, 1.98+.05*(i % 2))
+        wood.append(rod(f"collar{i}", p, q, .075, (LG, LG2)[i % 2], round=.2))
+    stones = []
+    for s in (-1, 1):
+        for i in range(7):
+            t = i/6; x = s*(2.12-1.30*t); y = .12+1.34*t; z = 2.34-.02*t
+            stones.append(rough(f"stone{s}{i}", (x+s*.01, y, z-.02), [.36, .28, .36], (ST, ST2)[i % 2], 40+i+(s > 0)*9, rot=rng.uniform(0, 90)))
+        stones.append(rough(f"foot{s}", (s*2.30, .12, 2.12), [.42, .30, .40], ST2, 61+(s > 0), rot=30))
+        stones.append(rough(f"foot_in{s}", (s*1.55, .09, 2.46), [.30, .22, .28], ST, 71+(s > 0), rot=70))
+    grass = []
+    for i in range(34):
+        a = i*2.39996+.5; t = (i+.5)/34; r = 2.98-1.0*t; y = float(np.interp(r, rr_, yy_))
+        if math.cos(a) > .55: continue
+        p = polar(r-.04, a, y+.01)
+        grass.append(grp(f"tuft{i}", [ball(f"b{j}", [rng.uniform(-.12, .12), .045, rng.uniform(-.14, .14)], [.085, .20, .085], (GR, GR2)[j % 2], rotate=[rng.uniform(-35, 35), 0, rng.uniform(-35, 35)]) for j in range(4)]+[ball("mat", [0, -.01, 0], [.46, .13, .46], GR)], at=R(p)))
+    ladder = [grp("notched", [cyl("log", [0, 1.45, 0], .115, 2.9, LG, round=.15), *[box(f"notch{i}", [0, .42+i*.34, .15], [.4, .13, .13], END, mode="sub", rotate=[45, 0, 0]) for i in range(8)],
+                              box("fork", [0, 2.92, 0], [.07, .34, .4], LG2, mode="sub", rotate=[0, 0, 0])], at=[0, .03, .30], rotate=[-10, 0, 0])]
+    return ("Pit house (reference first_nations_large 2.5, with the brief's notched log ladder). Mass: low earth-covered cone over a pit, hollow. Cut: entrance face and doorway, smoke hole. Added: log-cribbed front between posts and slanting beams edged with field stones, lintel and roof poles, a log collar at the smoke hole, grass tufts; the notched ladder log stands up through the hole.",
+            tags("pit_house", ["pit house", "pithouse", "quiggly", "earth lodge", "earth covered house", "underground house"], {"Soil": M("soil", hollow=True), "Wood": M("log"), "Stone": M("stone"), "Grass": M("grass"), "Wood_ladder": M("log")},
+                 sockets={"smoke": {"for": "smoke", "at": [0, 2.1, -.15], "size": .6}}, parts={"ladder": {"layers": ["Wood_ladder"], "joint": "loose"}}, setting=["home", "camp"]),
+            [L("Soil", soil, .98), L("Wood", wood, .9), L("Stone", stones, .9), L("Grass", grass, .97), L("Wood_ladder", ladder, .85)])
+
+
+@design(FN+"monuments/inukshuk_stone")
+def inukshuk():
+    C = ("#8f8d84", "#7c7a72", "#9b968a", "#6f6e68"); k = []
+    def st(n, at, size, seed, ci, rz=0, ry=0): k.append(grp(n, [chunk("s", [0, 0, 0], size, C[ci], random.Random(seed), cuts=9, round_=.22)], at=list(at), rotate=[0, ry, rz]))
+    st("leg_l1", (-.31, .17, 0), [.40, .36, .46], 2, 0, 0, 8); st("leg_l2", (-.30, .46, .0), [.34, .28, .40], 3, 2, 3, -10); st("leg_l3", (-.28, .68, 0), [.36, .22, .42], 4, 1, -2, 6)
+    st("leg_r1", (.31, .14, .01), [.44, .30, .48], 5, 1, 0, -14); st("leg_r2", (.29, .39, 0), [.34, .26, .42], 6, 3, -4, 12); st("leg_r3", (.28, .64, 0), [.33, .30, .40], 7, 0, 3, -5)
+    st("hip", (0, .86, 0), [1.08, .22, .50], 8, 2, 1.5, 3)
+    st("waist", (.02, 1.06, 0), [.52, .24, .42], 9, 0, -3, -8); st("chest", (-.01, 1.29, 0), [.62, .28, .44], 10, 1, 2, 10)
+    st("arms", (0, 1.50, 0), [1.52, .19, .42], 12, 3, -2.5, -3)
+    st("neck", (.01, 1.66, 0), [.36, .18, .34], 13, 0, 3, 15); st("head", (0, 1.86, .0), [.46, .28, .40], 14, 2, -4, -12)
+    k.append(box("floor", [0, -1, 0], [4, 2, 4], C[0], mode="sub"))
+    return ("Inukshuk. Mass: flat field stones stacked without mortar into a person: two legs of three, a long hip slab, two body stones, one long arm slab, neck and head. Each stone cut by tilted planes, none square to the next.",
+            tags("inukshuk", ["stone marker", "cairn", "stone man", "inuksuk", "trail marker", "stacked stones"], {"Stone": M("granite")}, setting=["road"]),
+            [L("Stone", k, .92)])
+
+
+@design(FNA+"igloo_snow")
+def igloo():
+    SN, SN2, SN3, GAP, DK, ICE, ICE2 = "#e4ebf0", "#d6e0e9", "#eef2f4", "#b4c3d2", "#3d4d60", "#8fc4d8", "#aad6e4"
+    rng = random.Random(31); A, H = 1.55, 1.70
+    def E(az, el, r=1.0): return V(math.sin(az)*math.cos(el)*A*r, math.sin(el)*H*r, math.cos(az)*math.cos(el)*A*r)
+    tun = lambda c: box("tun_in", [0, .30, 1.6], [.70, .64, 1.5], c)
+    core = [ball("in_o", [0, 0, 0], [2*A-.10, 2*H-.10, 2*A-.10], GAP), ball("hollow", [0, 0, 0], [2*A-.46, 2*H-.46, 2*A-.46], DK, mode="sub"),
+            grp("door", [tun(DK), cyl("top", [0, .60, 1.6], .35, 1.5, DK, axis="z")], mode="sub"), box("floor", [0, -2, 0], [8, 4, 8], GAP, mode="sub")]
+    blocks = []
+    az, el, i = .5, .11, 0
+    while el < 1.36:
+        h = .40-.07*el; rad_ = math.cos(el)*A; w = min(.72, max(.36, rad_*.62))*rng.uniform(.85, 1.15); step = w/max(.2, rad_)
+        a = az+step/2; e = el
+        n = E(a, e)/V(A*A, H*H, A*A); n /= np.linalg.norm(n); p = E(a, e)*.99
+        front_gap = abs((a+math.pi) % (2*math.pi)-math.pi)*rad_ < .46+w/2-.12 and math.sin(e)*H-h/2 < .80
+        if not front_gap:
+            blocks.append(box(f"block{i}", R(p), [w-.035, h*1.02, .22], (SN, SN2, SN3)[i % 3], round=.22, rotate=frame(n, (0, 1, 0), 0)))
+        az += step; el += (h/H)*1.02*step/(2*math.pi)/math.sqrt(max(.25, 1-.4*math.sin(el)**2)); i += 1
+    cap = [ball("cap", [0, H-.055, 0], [.74, .22, .74], SN3), ball("vent", [.13, H+.05, -.08], .13, DK, mode="sub")]
+    for i in range(14):
+        a = i*2*math.pi/14; p = E(a, .015)
+        if abs((a+math.pi) % (2*math.pi)-math.pi) > .5: blocks.append(box(f"foot{i}", R(V(p[0], .10, p[2])*V(1.0, 1, 1.0)), [.66, .24, .26], (SN2, SN)[i % 2], round=.3, rotate=[0, round(math.degrees(a), 1), 0]))
+    body = [grp("shell", core), grp("blocks", blocks+[ball("inside", [0, 0, 0], [2*A-.46, 2*H-.46, 2*A-.46], DK, mode="sub"), grp("door2", [tun(DK), cyl("top", [0, .60, 1.6], .35, 1.5, DK, axis="z")], mode="sub"), box("floor", [0, -2, 0], [8, 4, 8], GAP, mode="sub")]), grp("cap", cap)]
+    tunnel = []
+    for j, (z, rr) in enumerate(((1.55, .55), (1.93, .53), (2.31, .52))):
+        for i in range(7):
+            a = -math.pi/2+i*math.pi/6
+            x, y = math.sin(a)*(rr-.04), .50+math.cos(a)*(rr-.04)
+            if i in (0, 6):
+                tunnel.append(box(f"jamb{j}_{i}", [math.copysign(rr-.04, a), .26, z], [.21, .52, .36], (SN, SN2)[j % 2], round=.22))
+                if i == 0: continue
+                continue
+            tunnel.append(box(f"arch{j}_{i}", [x, y, z+rng.uniform(-.012, .012)], [.285, .21, .36], (SN, SN3, SN2)[(i+j) % 3], round=.22, rotate=[0, 0, round(-math.degrees(a), 1)]))
+    tunnel.append(box("tfloor", [0, -1, 0], [8, 2.002, 8], GAP, mode="sub"))
+    body.append(grp("tunnel", tunnel))
+    wa, we = 0.0, .72; wn = E(wa, we)/V(A*A, H*H, A*A); wn /= np.linalg.norm(wn); wp = E(wa, we)+wn*.085
+    body.append(grp("win_recess", [box("r", [0, 0, 0], [.52, .42, .16], GAP, round=.2)], at=R(wp+wn*.05), rotate=frame(wn, (0, 1, 0), 0), mode="sub"))
+    ice = [grp("window", [box("pane", [0, 0, 0], [.55, .45, .09], ICE, round=.2), box("facet", [0, 0, .05], [.40, .30, .02], ICE2, round=.2)], at=R(wp-wn*.045), rotate=frame(wn, (0, 1, 0), 0))]
+    return ("Snow house. Mass: a hollow dome of snow. Repeats: uneven blocks laid in one rising spiral up to the key block, a ring of foot blocks, three arch rings of blocks for the entrance tunnel. Cut: doorway, vent hole, window recess. Added: a clear ice window over the tunnel.",
+            tags("igloo", ["snow house", "igloo", "iglu", "snow hut", "arctic house", "ice house"], {"Snow": M("snow", hollow=True), "Ice": M("ice")}, setting=["home", "camp"]),
+            [L("Snow", body, .85), L("Ice", ice, .15)])
+
+
+@design(FN+"vehicles/sled_dog_loaded")
+def sled():
+    W, W2, W3, IR, HI, HI2 = "#b08252", "#96683c", "#7a5230", "#5c6064", "#d8c29a", "#8a5a34"
+    wood, shoe, lash = [], [], []
+    X = .30
+    runner = [(X, .075, -1.40, .034), (X, .058, -1.1, .040), (X, .058, .55, .040), (X, .085, .90, .040), (X, .19, 1.16, .036), (X, .37, 1.27, .032), (X, .50, 1.20, .028)]
+    wood.append(sp("runner", runner, W3, mirror="x"))
+    shoe.append(sp("shoe", [(x, y-.030, z+(.012 if z > 1 else 0), r*.62) for x, y, z, r in runner[:-1]], IR, mirror="x"))
+    for i, z in enumerate((-.78, -.30, .18, .66)):
+        wood += [rod(f"stan{i}", (X, .07, z), (X*.93, .33, z), .032, W2, mirror="x"), rod(f"cross{i}", (-X-.02, .31, z), (X+.02, .31, z), .032, W2)]
+        lash += [rod(f"wrap{i}a", (X*.93, .285, z), (X*.93, .345, z), .048, HI, round=.3, mirror="x"), rod(f"wrap{i}b", (X, .075, z-.035), (X, .075, z+.035), .050, HI, round=.3, mirror="x")]
+    wood.append(sp("bed_rail", [(X*.93, .335, -.95, .030), (X*.93, .335, .66, .030), (X*.9, .36, .95, .028), (X*.86, .44, 1.22, .026)], W, mirror="x"))
+    for i, x in enumerate((-.19, -.095, 0, .095, .19)):
+        wood.append(box(f"slat{i}", [x, .357, -.08], [.080, .028, 1.82], (W, W2)[i % 2], round=.3))
+    wood += [sp("handle_post", [(X, .07, -.82, .034), (X*.98, .55, -.95, .030), (X*.95, .98, -1.08, .028)], W, mirror="x"),
+             sp("handle_brace", [(X*.93, .33, -.40, .026), (X*.96, .70, -.99, .024)], W2, mirror="x"),
+             sp("handlebar", [(-X*.95, .96, -1.08, .028), (-X*.62, 1.085, -1.11, .030), (0, 1.12, -1.12, .030), (X*.62, 1.085, -1.11, .030), (X*.95, .96, -1.08, .028)], W),
+             rod("handle_cross", (-X, .66, -.98), (X, .66, -.98), .028, W2),
+             sp("brush_bow", [(-X*.86, .44, 1.22, .026), (-X*.55, .34, 1.38, .028), (0, .30, 1.43, .028), (X*.55, .34, 1.38, .028), (X*.86, .44, 1.22, .026)], W),
+             rod("front_cross", (-X, .46, 1.215), (X, .46, 1.215), .028, W2)]
+    lash += [sp("grip_wrap", [(-X*.45, 1.102, -1.115, .040), (0, 1.12, -1.12, .040), (X*.45, 1.102, -1.115, .040)], HI2),
+             sp("bridle", [(-X, .14, 1.12, .016), (-.14, .13, 1.45, .016), (0, .13, 1.58, .016), (.14, .13, 1.45, .016), (X, .14, 1.12, .016)], HI2),
+             grp("eye_ring", [cyl("o", [0, .13, 1.585], .045, .022, IR), cyl("i", [0, .13, 1.585], .020, .1, IR, mode="sub")])]
+    return ("Dog sled, empty. Mass: two long runners turned up at the front, shod with iron. Repeats: four stanchions with cross pieces, bed slats, rawhide lashings. Added: handlebar on raked posts with braces and a wrapped grip, brush bow, tow bridle. No load or dogs: they are assets of their own.",
+            tags("sled", ["dog sled", "dogsled", "sledge", "sleigh", "musher sled", "komatik"], {"Wood": M("lumber"), "Metal": M("iron"), "Hide": M("rawhide")}, setting=["camp", "road"]),
+            [L("Wood", wood, .7), L("Metal", shoe+[lash.pop()], .4, .9), L("Hide", lash, .8)])
 
 
 def main(names):

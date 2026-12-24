@@ -140,10 +140,14 @@ def storage_pit_kumara():
     soil.append(box("path", [0, .015, 1.28], [1.05, .05, .72], SOIL_D, round=.6))
     soil.append(box("ground", [0, -1, 0], [8, 2, 8], SOIL_D, mode="sub"))
     grass = []
-    for s in (1, -1):
-        for i in range(14):
-            z = -1.30+i*.19+rn.uniform(-.05, .05); x = s*(1.68+rn.uniform(-.14, .18)); y = .60-abs(x*s-1.60)*.6-(.14 if z > .8 or z < -1.2 else 0)
-            grass.append(grp(f"tuft{s}{i}", [spl("blade", [(0, -.14, 0, .040), (.05, .07, 0, .028), (.14, .15, 0, .010)], [LEAF, LEAF_L, "#8a9a45"][i % 3], repeat=rad(6, .015))], at=[round(x, 3), round(y, 3), round(z, 3)], rotate=[0, rn.randrange(70), 0]))
+    from he01 import Field
+    F = Field([x for x in soil if x.get("mode") != "sub" and x["name"] != "path"])
+    for sd in (1, -1):
+        for i in range(17):
+            z = -1.30+i*.155+rn.uniform(-.05, .05); x = sd*(1.66+rn.uniform(-.18, .22))
+            try: q, nn = F.hit(V(x, 2.0, z), V(0, -1, 0))
+            except ValueError: continue
+            grass.append(grp(f"tuft{sd}{i}", [spl("blade", [(0, -.04, 0, .042), (.06, .13, 0, .030), (.18, .22, 0, .010)], [LEAF_L, "#8a9a45", "#a09a4c"][i % 3], repeat=rad(6, .02))], at=R(q), rotate=[0, rn.randrange(70), 0]))
     zf = z1-.20
     under = lambda s: grp(f"under{s}", [box("u", [0, -1.5, 0], [6, 3, 3], W, rotate=[0, 0, s*A])], at=[0, yr+.02, zf], mode="intersect")
     def gable(n, z, door):
@@ -311,7 +315,7 @@ def gong_war_pahu():
 # ================================================================ 8 anchor
 def drum_canoe_anchor():
     rn = random.Random(31); C = "#66695f"; CD = "#4a4c45"
-    cx, cz = -.17, 0; cy = .235; a, b, c = .21, .245, .175
+    cx, cz = -.17, 0; cy = .215; a, b, c = .235, .225, .185
     rock = [ball("core", [cx, cy, cz], [2*a, 2*b, 2*c], C), box("sit", [cx, .08, cz], [.30, .16, .25], C, round=.7, blend=.05)]
     dirs = [(1, .35, .3), (-.9, .55, .2), (.3, 1, -.2), (-.35, .9, .5), (.45, .25, 1), (-.55, -.05, 1), (.2, .4, -1), (-.8, -.2, -.6), (.85, -.25, -.55), (.7, .8, .35), (-.2, .15, -1), (.9, -.3, .4)]
     for i, d in enumerate(dirs):
@@ -348,10 +352,10 @@ def drum_canoe_anchor():
 
 # ================================================================ 9 rewena bread
 def bread_rewena():
-    CR, CR2, CRUMB, HOLE = "#b06f2f", "#c98a40", "#f1ddb0", "#d9bd84"
+    CR, CR2, CRUMB, HOLE = "#b06f2f", "#c98a40", "#fff0b4", "#e0b060"
     lx, lz = -.065, -.030; top = 0.0; G = 72.0
     ux, uz = math.cos(math.radians(G)), math.sin(math.radians(G))
-    holes = [ball(f"hole{i}", [lx+ux*.195-ux*.170-uz*u, top+y, lz+uz*.195+ux*u-uz*.170], [r, r, r], HOLE, mode="sub") for i, (u, y, r) in enumerate(((-.05, .045, .016), (.0, .075, .012), (.03, .032, .011), (-.02, .022, .009), (-.085, .030, .010), (.01, .050, .008)))]
+    holes = [ball(f"hole{i}", [lx+ux*.046-uz*u, top+y, lz+uz*.046+ux*u], [r*1.3, r*1.3, r*1.3], HOLE, mode="sub") for i, (u, y, r) in enumerate(((-.05, .045, .016), (.0, .075, .012), (.03, .032, .011), (-.02, .022, .009), (-.085, .030, .010), (.01, .050, .008)))]
     loaf = [grp("loaf", [ball("dome", [lx, top+.030, lz], [.230, .175, .225], CR), ball("crown", [lx-.01, top+.085, lz], [.14, .07, .13], CR2, blend=.025),
                          box("floor", [lx, top-.2, lz], [.6, .4, .6], CR, mode="sub", blend=.008),
                          rod("score_a", (lx-.08, top+.118, lz-.035), (lx+.05, top+.118, lz+.03), .011, CRUMB, mode="sub", blend=.006), rod("score_b", (lx-.05, top+.116, lz+.05), (lx+.03, top+.117, lz-.055), .011, CRUMB, mode="sub", blend=.006),
@@ -366,8 +370,275 @@ def bread_rewena():
     return about, tg, [L("Bread", loaf+slices, .7)]
 
 
+# ================================================================ PART 2
+def limb(n, pts, c, blend=.06): return spl(n, pts, c, blend)
+def clump(n, at, r, c, c2, rn, flat=1.0, n1=8):
+    """A spray of leaves: a small heart, a ring of pointed leaves round it and a ring over it."""
+    k = [ball("heart", [0, 0, 0], [r*1.1, r*.55*flat, r*1.1], c),
+         ball("leaf", [0, 0, 0], [r*.42, r*.24*flat, r*.85], c, rotate=[14, 0, 18], repeat=rad(n1, r*.70)),
+         ball("leaf_top", [0, r*.28*flat, 0], [r*.44, r*.26*flat, r*.80], c2, rotate=[-14, 20, -14], repeat=rad(5, r*.40))]
+    return grp(n, k, at=R(at), rotate=[round(rn.uniform(-13, 13), 1), round(rn.uniform(0, 90), 1), round(rn.uniform(-13, 13), 1)])
+def polar(a, r, y): return V(r*math.sin(a), y, r*math.cos(a))
+
+
+def tree_kauri():
+    BK, BK2, BKD, G1, G2 = "#b3a793", "#a19480", "#7d705d", "#5c7a3a", "#799449"
+    rn = random.Random(7)
+    bole = [lathe("bole", [0, 3.0, 0], [[.95, -3.0], [.72, -2.72], [.63, -2.2], [.59, -.8], [.56, .9], [.54, 2.0], [.50, 2.55], [.34, 2.95], [0, 3.1]], BK)]
+    for i in range(7):
+        a = i*.898+.3; bole.append(limb(f"root{i}", [polar(a, .50, .62).tolist()+[.24], polar(a+.05, .86, .17).tolist()+[.16], polar(a+.12, 1.25+.2*(i % 2), .0).tolist()+[.07]], BK2, .12))
+    scales = []
+    for i in range(46):
+        a = i*2.399; y = .7+(i*.0697) % 4.4; rr = float(np.interp(y, [.3, .8, 2.2, 3.9, 5.0, 5.5], [.72, .63, .59, .56, .54, .50]))
+        scales.append(ball(f"flake{i}", R(polar(a, rr+.045, y)), [rn.uniform(.22, .38), rn.uniform(.34, .60), .13], [BK, BK2][i % 4 == 0], mode="sub", rotate=[0, round(math.degrees(a), 1), 0], blend=.02))
+    wood, leaf = [], []
+    ends = []
+    for i in range(7):
+        a = i*.897+rn.uniform(-.2, .2); y0 = 4.95+.35*(i % 3)/2; L_ = rn.uniform(2.1, 2.8); h = rn.uniform(1.25, 2.1)
+        p0 = polar(a, .15, y0-.25); p1 = polar(a, .95, y0+.35); p2 = polar(a+.12, L_*.68, y0+h*.62); p3 = polar(a+.08, L_, y0+h)
+        wood.append(limb(f"branch{i}", [(*p0, .28), (*p1, .20), (*p2, .14), (*p3, .08)], BK, .08))
+        f = polar(a-.45, L_*.82, y0+h*.95)
+        wood.append(limb(f"fork{i}", [(*p2, .11), (*f, .06)], BK, .05))
+        ends += [p3+V(0, .12, 0), f+V(0, .1, 0)]
+    for i, (a, rr, y) in enumerate(((0, .0, 8.1), (1.3, .95, 7.75), (3.5, 1.0, 7.9), (5.2, .9, 7.6))):
+        q = polar(a, rr, y); wood.append(limb(f"leader{i}", [(*V(0, 5.3, 0), .26), (*(q*V(.6, 1, .6)-V(0, .9, 0)), .14), (*q, .07)], BK, .08)); ends.append(q+V(0, .1, 0))
+    for i, e in enumerate(ends):
+        leaf.append(clump(f"clump{i}", e, rn.uniform(.55, .72), G1, G2, rn, 1.15))
+        if i % 2 == 0:
+            d = unit([e[0], 0, e[2]+.01]); leaf.append(clump(f"side{i}", e+d*.42+V(0, -.22, 0), .42, G2, G1, rn, 1.1, 7))
+    bark = [grp("Trunk", bole+scales+wood+[box("ground", [0, -1, 0], [8, 2, 8], BKD, mode="sub")])]
+    return ("Mass: a huge straight pale column of a trunk, hardly tapering, on short spreading roots, its bark shed in shallow scalloped flakes. Added: thick branches that leave only at the top, fork and turn upward, and separate clumps of small leaves at their ends with sky between.",
+            tags("tree", ["kauri", "kauri tree", "giant tree", "forest tree", "agathis"], {"Bark": M("bark"), "Leaf": M("leaf")}, setting=["forest"]),
+            [L("Bark", bark, .95), L("Leaf", leaf, .7)])
+
+
+def tree_pohutukawa():
+    BK, BK2, G1, G2, G3, RED_, RED2 = "#6e5b4b", "#574639", "#2f5034", "#44683c", "#8a9a80", "#c3202c", "#e2434a"
+    rn = random.Random(19)
+    wood = [limb("trunk_a", [(-.15, 0, 0, .46), (.05, .55, .05, .34), (.45, 1.05, .0, .30), (.62, 1.70, -.05, .24), (.95, 2.25, .0, .17)], BK, .1),
+            limb("trunk_b", [(-.35, .0, -.1, .34), (-.45, .65, -.15, .24), (-.20, 1.15, -.20, .22), (-.55, 1.85, -.30, .16)], BK, .12),
+            limb("trunk_c", [(.0, .1, .25, .25), (-.35, .80, .35, .17), (.05, 1.45, .40, .14), (.0, 2.2, .55, .11)], BK2, .1)]
+    for i in range(7):
+        a = i*.9+.2; wood.append(limb(f"root{i}", [(*polar(a, .25, .42), .17), (*(polar(a+.1, .72, .10)+V(-.15, 0, 0)), .11), (*(polar(a-.1, 1.15, .0)+V(-.15, 0, 0)), .05)], BK2, .08))
+    for i, (x, z, y) in enumerate(((.75, .18, 1.55), (-.72, .08, 1.45), (.30, -.30, 1.30), (-.05, .62, 1.55))):
+        wood.append(limb(f"aerial{i}", [(x*.7, y+.15, z*.7, .045), (x, y*.55, z, .035), (x*1.12, -.02, z*1.1, .05)], BK2, .02))
+    leaf, under, bloom = [], [], []
+    tips = []
+    frm = {"a": V(.95, 2.25, 0), "b": V(-.55, 1.85, -.30), "c": V(0, 2.2, .55), "m": V(.55, 1.6, -.05)}
+    spec = (("a", (2.45, 2.55, .2)), ("a", (1.9, 3.25, -.8)), ("a", (1.55, 3.0, 1.15)), ("a", (.85, 3.95, -.1)), ("b", (-2.15, 2.35, -.35)), ("b", (-1.45, 3.15, -1.0)), ("b", (-1.35, 3.25, .55)), ("b", (-.35, 3.85, -.55)),
+            ("c", (.55, 3.05, 1.55)), ("c", (-.85, 2.55, 1.45)), ("c", (.0, 3.95, .55)), ("m", (.55, 2.95, -1.45)), ("m", (-.4, 2.6, -1.55)), ("m", (1.8, 2.45, -1.25)))
+    for i, (f, t) in enumerate(spec):
+        a, b = frm[f], V(*t); mid = (a+b)/2+V(rn.uniform(-.2, .2), rn.uniform(.1, .3), rn.uniform(-.2, .2))
+        wood.append(limb(f"branch{i}", [(*a, .14), (*mid, .09), (*b, .05)], BK, .05)); tips.append(b)
+    for i, e in enumerate(tips):
+        e = e+V(0, .08, 0); r = rn.uniform(.56, .70)
+        leaf.append(clump(f"clump{i}", e, r, G1, G2, rn, .95))
+        d = unit([e[0], 0, e[2]+.01]); s2 = V(-d[2], 0, d[0])
+        for j in range(4):
+            aa = j*2.09+i; q = e+V(math.sin(aa)*r*.62, r*(.34 if j < 3 else .55), math.cos(aa)*r*.62)
+            if j == 3: q = e+V(0, r*.52, 0)
+            bloom.append(grp(f"bloom{i}_{j}", [ball("heart", [0, 0, 0], [.15, .11, .15], RED_), ball("stamen", [0, .03, 0], [.05, .055, .19], RED2, rotate=[-28, 0, 0], repeat=rad(7, .09))], at=R(q), rotate=[round(rn.uniform(-20, 20)), rn.randrange(45), round(rn.uniform(-20, 20))]))
+    bark = [grp("Trunk", wood+[box("ground", [0, -1, 0], [9, 2, 9], BK2, mode="sub")])]
+    return ("Mass: several twisted trunks that lean and fuse, spreading low roots and aerial roots hanging to the ground. Added: crooked limbs that fork into a wide low crown of separate clumps of small dark leaves, each topped with red brush flowers of spreading stamens.",
+            tags("tree", ["pohutukawa", "new zealand christmas tree", "flowering tree", "red flower tree", "coastal tree"], {"Bark": M("bark"), "Leaf": M("leaf"), "Flower": M("flower")}, setting=["forest", "garden", "harbour"]),
+            [L("Bark", bark, .95), L("Leaf", leaf, .6), L("Flower", bloom, .55)])
+
+
+def bush_flax_harakeke():
+    G = ("#4f7a38", "#628c3c", "#3f6832", "#7a9a48"); RIB = "#b08a3e"; STEM, POD = "#5a3a2c", "#33241c"
+    rn = random.Random(23); leaves = []
+    def blade(i, lean, h, droop, z, col, w):
+        sg = 1 if lean >= 0 else -1; a = math.radians(abs(lean))
+        P = [(0, 0, 0), (sg*h*.34*math.sin(a), h*.36*math.cos(a)+.04, 0), (sg*h*.70*math.sin(a*1.1), h*.72*math.cos(a*1.1), 0), (sg*(h*.98*math.sin(a*1.2)+droop*.6), h*.98*math.cos(a*1.2)-droop*.55, 0)]
+        pts = [(x, max(y, .03), 0, r) for (x, y, _), r in zip(P, (w*.55, w, w*.82, .012))]
+        cz = lambda: box("flat", [0, 1.2, 0], [4, 2.6, .045], col, mode="intersect")
+        rib = [(x, y, .040, .012) for x, y, _, _ in pts[:3]]
+        return grp(f"blade{i}", [spl("b", pts, col), cz(), spl("rib", rib, RIB, mode="sub")], at=[0, 0, z])
+    fans = []
+    k = 0
+    for f, (yaw, off) in enumerate(((5, (0, .10)), (65, (.16, -.02)), (-55, (-.17, -.03)), (100, (-.02, -.16)), (-12, (.04, -.12)))):
+        bl = []
+        for j, lean in enumerate((-54, -36, -19, -3, 13, 30, 50)):
+            h = rn.uniform(1.45, 1.85)-abs(lean)*.004+(.0 if f else .05); droop = rn.uniform(.25, .55) if abs(lean) > 28 or j % 3 == 0 else rn.uniform(0, .1)
+            bl.append(blade(k, lean+rn.uniform(-5, 5), h, droop, (j-3)*.035, G[(j+f) % 4], rn.uniform(.085, .11))); k += 1
+        fans.append(grp(f"fan{f}", bl, at=[off[0], 0, off[1]], rotate=[0, yaw, 0]))
+    stems, pods = [], []
+    for i, (x, z, tx, tz, h) in enumerate(((.02, .0, .28, .10, 2.55), (-.08, -.05, -.42, -.18, 2.35), (.06, -.10, .05, -.42, 2.15))):
+        top = V(tx, h, tz); base = V(x, .05, z)
+        stems.append(spl(f"stalk{i}", [(*base, .045), (*(base*.4+top*.6+V(0, .1, 0)), .032), (*top, .022)], STEM))
+        for j in range(8):
+            t = .70+j*.042; q = base*(1-t)+top*t+V(0, .1*math.sin(math.pi*t)*.6, 0); a = j*2.4+i
+            d = V(math.sin(a)*.14, .09, math.cos(a)*.14)
+            stems.append(spl(f"twig{i}_{j}", [(*q, .018), (*(q+d*.75), .014)], STEM))
+            pods.append(spl(f"pod{i}_{j}", [(*(q+d*.7), .020), (*(q+d*1.0+V(0, .06, 0)), .032), (*(q+d*1.1+V(0, .15, 0)), .010)], POD if j % 3 else "#8a3a26"))
+    base = [ball("crown", [0, .03, 0], [.66, .24, .62], "#6a5a34"), box("ground", [0, -1, 0], [6, 2, 6], "#6a5a34", mode="sub")]
+    return ("Mass: five flat fans of long sword leaves from one crown, each leaf a tapering blade with an orange midrib, the outer ones bent over at the tip. Added: three tall dark flower stalks with upturned seed pods.",
+            tags("bush", ["flax", "harakeke", "new zealand flax", "flax plant", "phormium", "shrub"], {"Leaf": M("flax"), "Stem": M("wood"), "Flower": M("flower")}, setting=["garden", "village", "farm"]),
+            [L("Leaf", fans+[grp("Base", base)], .55), L("Stem", stems, .8), L("Flower", pods, .6)])
+
+
+def driftwood_log():
+    C, CD, CL, SH = "#c2b7a2", "#8d8270", "#d6cdba", "#e6dfd0"
+    rn = random.Random(29)
+    trunk = [spl("trunk", [(-.80, .30, 0, .26), (-.45, .27, .06, .22), (.0, .25, -.06, .215), (.45, .22, .03, .175), (.90, .19, .12, .145), (1.30, .22, .08, .105), (1.55, .26, .02, .075)], C),
+             ball("butt", [-.86, .33, 0], [.46, .60, .56], C, blend=.10)]
+    roots = []
+    for i, (dy, dz, ln) in enumerate(((.55, .05, .62), (.36, .46, .64), (-.02, .66, .68), (-.30, .34, .50), (-.32, -.30, .52), (.05, -.62, .70), (.40, -.40, .58), (.20, .16, .42))):
+        a = V(-.86, .33, 0); b = V(-.86-ln*.55, max(.04, .33+dy*.85), dz*.85); m = (a+b)/2+V(-.10, rn.uniform(-.08, .08), rn.uniform(-.09, .09)); t = b+V(-.14, rn.uniform(-.10, .06), rn.uniform(-.16, .16)); t[1] = max(.03, t[1])
+        roots.append(spl(f"root{i}", [(*a, .17), (*m, .10), (*b, .062), (*t, .026)], C if i % 2 else CL, .06))
+    stubs = [spl("stub0", [(.05, .30, -.05, .12), (.22, .56, -.12, .075), (.30, .78, -.08, .045)], C, .06), spl("stub1", [(.72, .22, .10, .09), (.90, .26, .36, .055), (1.04, .20, .55, .035)], C, .05),
+             spl("stub2", [(-.35, .34, .08, .11), (-.30, .52, .24, .07)], CL, .05)]
+    s = Skin(trunk, view([0, 0, 0]))
+    from he01 import Field
+    F = Field(trunk)
+    def twist_line(n, a0, turns, x0, x1, w, d=.004):
+        pts = []
+        for i in range(15):
+            u = i/14; x = x0+(x1-x0)*u; a = a0+turns*2*math.pi*u
+            yc = float(np.interp(x, [-.80, -.45, 0, .45, .90, 1.30, 1.55], [.30, .27, .25, .22, .19, .22, .26])); zc = float(np.interp(x, [-.80, -.45, 0, .45, .90, 1.30, 1.55], [0, .06, -.06, .03, .12, .08, .02]))
+            o = V(x, yc, zc); dv = V(0, math.cos(a), math.sin(a)); q, nn = F.hit(o+dv*.9, -dv)
+            pts.append((*(q+nn*(d if 0 < i < 14 else w)), w))
+        return spl(n, pts, CD, mode="sub")
+    cracks = [twist_line(f"grain{i}", i*.9, .42, -.70+(i % 3)*.2, .75+(i % 4)*.22, .020 if i % 2 else .015) for i in range(7)]
+    holes = [ball("knot", [.45, .36, .12], [.13, .09, .10], CD, mode="sub"), ball("knot2", [-.15, .27, .17], [.09, .11, .10], CD, mode="sub"), ball("hollow", [1.60, .27, .02], [.12, .09, .09], CD, mode="sub"),
+             ball("root_hollow", [-1.14, .40, .05], [.20, .24, .22], CD, mode="sub", blend=.03)]
+    shells = []
+    for k, (x, a) in enumerate(((-.30, .75), (-.22, .95), (-.36, 1.05), (.62, -.2), (.70, .02), (-.74, .5), (1.12, .8))):
+        yc = float(np.interp(x, [-.80, -.45, 0, .45, .90, 1.30], [.30, .27, .25, .22, .19, .22])); zc = float(np.interp(x, [-.80, -.45, 0, .45, .90, 1.30], [0, .06, -.06, .03, .12, .08]))
+        dv = V(0, math.cos(a), math.sin(a)); q, nn = F.hit(V(x, yc, zc)+dv*.9, -dv); r = rn.uniform(.038, .056)
+        shells.append(grp(f"barnacle{k}", [lathe("cone", [0, 0, 0], [[r*1.05, -.025], [r*.9, .005], [r*.55, .035], [0, .040]], SH), ball("mouth", [0, .048, 0], [r*.7, .035, r*.6], "#6d6457", mode="sub")], at=R(q), rotate=fr_y(nn)))
+    wood = [grp("Log", trunk+roots+stubs+cracks+holes+[box("ground", [0, -1, 0], [8, 2, 8], CD, mode="sub")])]
+    return ("Mass: one bleached trunk, bent and tapering, ending in a torn-up root plate of splayed roots on one end. Cut: long grain cracks that twist round the trunk, knot holes, a hollow in the roots, a flat where it lies. Added: broken branch stubs and a few barnacles grown on.",
+            tags("log", ["driftwood", "drift log", "dead tree", "beach wood", "fallen tree", "bleached wood"], {"Wood": M("driftwood"), "Shell": M("shell")}, setting=["harbour", "camp"]),
+            [L("Wood", wood, .9), L("Shell", shells, .6)])
+
+
+def fr_y(n):
+    """Rotation with local y along n."""
+    from he01 import euler
+    y = unit(n); z = V(0, 0, 1)-y*y[2]
+    if np.linalg.norm(z) < 1e-4: z = V(1, 0, 0)-y*y[0]
+    z = unit(z); return euler(np.column_stack([np.cross(y, z), y, z]))
+
+
+def kayak_skin():
+    HIDE, HIDE2, SEAM, WOOD_, DARK_, LINE = "#c9a876", "#b08d5c", "#6e5030", "#7a4a2c", "#2c2018", "#5a3c24"
+    A, B = 2.30, .31
+    Rp = (A*A+B*B)/(2*B)
+    plan = lambda c, d=0: [cyl("pa", [0, 0, -(Rp-B)], Rp+d, 3, c, mode="intersect"), cyl("pb", [0, 0, Rp-B], Rp+d, 3, c, mode="intersect")]
+    Rk = 9.0   # keel rocker
+    def hull(n, c, d=0):
+        return grp(n, [cyl("belly", [0, .33, 0], .37+d, 4.7+d*2, c, axis="x"), *plan(c, d),
+                       cyl("rocker", [0, Rk, 0], Rk+d, 3, c, axis="z", mode="intersect", blend=.05),
+                       cyl("deck", [0, -.26, 0], .62+d, 6, c, axis="x", mode="intersect", blend=.015)])
+    def keel_top(x): return .36
+    def deck_y(z): return -.26+math.sqrt(.62**2-z*z)
+    ends = []
+    for sg in (1, -1):
+        ends.append(spl(f"horn{sg}", [(sg*1.95, .29, 0, .068), (sg*2.24, .345, 0, .045), (sg*2.46, .50 if sg > 0 else .43, 0, .024)], HIDE, .06))
+    body = [hull("hull", HIDE), *ends,
+            box("seam_keel", [0, 0, 0], [4.6, .5, .014], SEAM, mode="seam", blend=.016),
+            box("seam_deck", [0, .20, 0], [6, .014, 1], SEAM, mode="seam", blend=.016),
+            box("seam_cross", [.80, .2, 0], [.014, 1, 1], SEAM, mode="seam", blend=.016), box("seam_cross2", [-.95, .2, 0], [.014, 1, 1], SEAM, mode="seam", blend=.016), box("seam_cross3", [1.55, .2, 0], [.014, 1, 1], SEAM, mode="seam", blend=.016),
+            cyl("hole", [-.15, .42, 0], .215, .40, DARK_, mode="sub")]
+    top = keel_top(.15)
+    coam = [grp("coaming", [cyl("o", [-.15, top+.015, 0], .265, .085, WOOD_, round=.5), cyl("i", [-.15, top+.015, 0], .212, .3, DARK_, mode="sub")]),
+            grp("lacing", [ball("st", [0, 0, 0], [.04, .05, .055], LINE, repeat=rad(16, .282))], at=[-.15, top-.012, 0])]
+    lines = []
+    for x in (.55, .95, -.75, -1.15):
+        w = math.sqrt(max(0, Rp*Rp-x*x))-(Rp-B); y = keel_top(x)
+        lines += [spl(f"strap{int(x*100)}", [(x, deck_y(w*.93)+.004, w*.93, .016), (x, deck_y(w*.52)+.008, w*.52, .016), (x, y+.010, 0, .016), (x, deck_y(w*.52)+.008, -w*.52, .016), (x, deck_y(w*.93)+.004, -w*.93, .016)], LINE),
+                  cyl(f"toggle{int(x*100)}", [x, y+.022, .07], .022, .09, "#dccfae", axis="x", round=.6)]
+    lines += [spl(f"line{sg}", [(.55, keel_top(.55)+.012, sg*.09, .012), (.95, keel_top(.95)+.012, sg*.07, .012)], LINE) for sg in (1, -1)]
+    return ("Mass: a long slim hull, pointed both ends, round bilge, a little rocker and a low crowned deck, the ends drawn out into upturned tips. Cut: the cockpit hole, stitched seams along deck and keel and across the skins. Added: a wooden coaming ring laced to the deck, hide deck straps with bone toggles fore and aft.",
+            tags("kayak", ["skin boat", "canoe", "baidarka", "boat", "seal skin boat", "paddle boat"], {"Hide": M("rawhide", hollow=True), "Wood": M("lumber"), "Leather": M("leather"), "Bone": M("bone")}, "water", setting=["harbour", "village"]),
+            [L("Hide", body, .6), L("Wood", coam[:1], .55), L("Leather", coam[1:]+[x for x in lines if x.get("color") != "#dccfae"], .7), L("Bone", [x for x in lines if x.get("color") == "#dccfae"], .4)])
+
+
+def lamp_stone_oil():
+    ST, STD, STL, OIL_, MOSS, MOSS2 = "#6c7672", "#444c49", "#8a938e", "#3a3d34", "#8a9a48", "#b0a860"
+    def half(n, rx, rz, y, h, c, z0=0, **k):
+        """Half-moon plate: round at the back, straight (slightly bowed) wick edge to the front."""
+        return grp(n, [S("cylinder", "d", [0, y, z0], [2*rx, h, 2*rz], c, round=k.pop("round", 0)), box("cut", [0, y, z0-rz+.0], [2*rx+.1, h+.1, 2*rz], c, mode="intersect", round=.0)], **k)
+    body = [grp("bowl", [S("cylinder", "d", [0, .070, -.085], [.56, .10, .46], ST, round=.35), box("front", [0, .070, -.11], [.60, .2, .35], ST, mode="intersect", round=.2)], blend=0)]
+    body += [grp("foot", [S("cylinder", "d", [0, .025, -.085], [.42, .05, .34], ST, round=.3), box("front", [0, .025, -.12], [.5, .1, .29], ST, mode="intersect", round=.2)], blend=.02),
+             grp("hollow", [S("cylinder", "d", [0, .125, -.085], [.47, .085, .37], STD, round=.7), box("lip", [0, .125, -.16], [.6, .2, .34], STD, mode="intersect", round=.3)], mode="sub", blend=.012),
+             box("ledge", [0, .122, .040], [.40, .030, .070], STD, mode="sub", round=.6, blend=.008)]
+    for i in range(9):
+        a = math.radians(108+i*18); q = V(.28*math.sin(a), .070, -.085+.23*math.cos(a))
+        if q[2] < .02: body.append(box(f"notch{i}", R(q), [.014, .045, .04], STD, mode="sub", rotate=[0, round(math.degrees(a)), 0]))
+    body.append(spl("band", [(.268*math.sin(a), .045, -.085+.218*math.cos(a), .011) for a in np.linspace(math.radians(105), math.radians(255), 12)], STD, mode="sub"))
+    moss = [spl("wick", [(-.19, .108, .025, .012), (-.12, .116, .034, .022), (0, .114, .036, .019), (.12, .117, .033, .023), (.19, .108, .025, .012)], MOSS)]
+    moss += [ball(f"tuft{i}", [x, .126+(i % 2)*.008, .034+(i % 3-1)*.006], [.040, .030, .036], MOSS2 if i % 2 else MOSS) for i, x in enumerate((-.15, -.10, -.045, .015, .07, .125, .16))]
+    pool = []
+    about = "Mass: a half-moon bowl hewn from soapstone on a low foot, round behind and straight along the wick edge. Cut: a shallow oil hollow, a ledge for the wick, notches round the rim, a pecked line below. Added: a ridge of moss wick along the front edge. Unlit and empty; flame sockets on the wick."
+    tg = tags("lamp", ["oil lamp", "qulliq", "stone lamp", "seal oil lamp", "soapstone lamp", "light"], {"Stone": M("stone"), "Moss": M("moss")}, "surface", setting=["home", "camp"],
+              sockets={f"flame_{i+1}": {"for": "fire", "at": [x, .145, .036], "size": .05} for i, x in enumerate((-.11, 0, .11))})
+    return about, tg, [L("Stone", body, .5), L("Moss", moss, .95)]
+
+
+def tree_cedar_giant():
+    BK, BK2, BKD, G1, G2 = "#8a4f34", "#744027", "#53301f", "#38663a", "#4f8044"
+    rn = random.Random(41)
+    bole = [lathe("bole", [0, 3.3, 0], [[.95, -3.3], [.74, -2.9], [.57, -2.2], [.50, -1.0], [.43, .5], [.34, 1.9], [.24, 3.0], [.09, 4.4], [0, 4.8]], BK)]
+    for i in range(8):
+        a = i*.785+.2
+        bole.append(limb(f"buttress{i}", [(*polar(a, .34, 1.55), .16), (*polar(a, .70, .55), .17), (*polar(a+.06, 1.05, .12), .13), (*polar(a+.14, 1.45+.25*(i % 3 == 0), .0), .06)], BK if i % 2 else BK2, .13))
+    for i in range(16):
+        a = i*.393+.02
+        y1 = rn.uniform(3.0, 4.8)
+        bole.append(spl(f"flute{i}", [(*polar(a, float(np.interp(y, [0, .4, 1.1, 2.3, 3.8, 5.2], [1.0, .76, .57, .50, .43, .34]))+.012, y), .040) for y in np.linspace(.35, y1, 7)], BKD, mode="sub"))
+    wood, leaf = [], []
+    def spray(n, base, a, ln, drop, col, col2):
+        d = V(math.sin(a), 0, math.cos(a)); s = V(math.cos(a), 0, -math.sin(a))
+        p = [base, base+d*ln*.40+V(0, .05, 0), base+d*ln*.75-V(0, drop*.55, 0), base+d*ln-V(0, drop*.75, 0)+V(0, .18, 0)]
+        wood.append(limb(n, [(*p[0], .12), (*p[1], .085), (*p[2], .055), (*p[3], .03)], BK2, .03))
+        parts = []
+        for j, (t, w) in enumerate(((.42, .70), (.72, .86), (.98, .48))):
+            i0 = min(2, int(t*3)); u = t*3-i0; q = p[i0]*(1-u)+p[i0+1]*u
+            w *= ln/2.4
+            parts.append(grp(f"pad{j}", [ball("core", [0, .02, 0], [w*1.15, .20, w*1.15], col),
+                                         ball("frond", [w*.46, -.075, 0], [w*.64, .09, w*.38], col2, rotate=[0, 0, -26], repeat=rad(7, .001))], at=R(q), rotate=[0, rn.randrange(40), 0]))
+        leaf.extend(parts)
+    tiers = ((3.1, 2.75, .75, 5, .0), (4.15, 2.55, .70, 5, .63), (5.15, 2.15, .62, 5, .1), (6.05, 1.70, .52, 4, .8), (6.85, 1.25, .42, 4, .2))
+    for t, (y, ln, drop, m, ph) in enumerate(tiers):
+        for i in range(m):
+            a = ph+i*2*math.pi/m+rn.uniform(-.18, .18)
+            spray(f"limb{t}_{i}", V(0, y+rn.uniform(-.22, .22), 0), a, ln*rn.uniform(.86, 1.08), drop, G1 if (i+t) % 2 else G2, G2 if (i+t) % 2 else G1)
+    wood.append(limb("leader", [(0, 6.2, 0, .14), (.04, 7.3, 0, .08), (-.02, 8.0, 0, .04), (.22, 8.25, 0, .02)], BK, .04))
+    for j, (y, r) in enumerate(((7.35, .62), (7.72, .45), (8.02, .30))):
+        leaf.append(grp(f"top{j}", [ball("core", [0, 0, 0], [r*.9, .24, r*.9], G2), ball("frond", [r*.55, -.09, 0], [r*.85, .09, r*.34], G1, rotate=[0, 0, -32], repeat=rad(8, .001))], at=[.0, y, 0], rotate=[0, j*23, 0]))
+    bark = [grp("Trunk", bole+wood+[box("ground", [0, -1, 0], [9, 2, 9], BKD, mode="sub")])]
+    return ("Mass: a great red-brown trunk that flares into buttress roots, fluted by deep vertical furrows and tapering to a bent leader. Added: tiers of long limbs that droop and turn up at the tips, carrying flat hanging sprays with gaps between the tiers.",
+            tags("tree", ["cedar", "red cedar", "giant cedar", "old growth tree", "conifer", "forest tree"], {"Bark": M("bark"), "Leaf": M("cedar") if False else M("leaf")}, setting=["forest"]),
+            [L("Bark", bark, .95), L("Leaf", leaf, .7)])
+
+
+def bannock_pan():
+    IR, IRD, CR, CR2, CRUMB, DK = "#44474b", "#2c2e31", "#c88a3a", "#dca850", "#f3d594", "#8a5524"
+    iron = [lathe("pan", [0, .025, 0], [[.118, -.025], [.132, -.020], [.150, .025], [.140, .028]], IR),
+            cyl("well", [0, .050, 0], .132, .060, IRD, mode="sub", round=.2),
+            box("handle", [0, .036, .205], [.042, .020, .130], IR, round=.4), box("neck", [0, .030, .150], [.070, .022, .040], IR, round=.4, blend=.012),
+            cyl("hang", [0, .036, .245], .010, .1, IRD, mode="sub"), ball("spout", [0, .052, -.146], [.040, .020, .034], IR)]
+    def cuts(c):
+        return [box(f"cut{i}", [0, .09, 0], [.011, .10, .30], DK, mode="sub", rotate=[0, i*45+12, 0]) for i in range(4)]
+    def loaf(n, **k):
+        return grp(n, [ball("dome", [0, .040, 0], [.228, .086, .228], CR), ball("crown", [.01, .059, -.005], [.16, .060, .16], CR2, blend=.022),
+                       box("floor", [0, -.082, 0], [.4, .2, .4], CR, mode="sub", blend=.006), *cuts(DK),
+                       ball("b1", [.05, .088, -.05], [.052, .022, .046], DK, mode="emboss", blend=.004), ball("b2", [-.055, .082, .02], [.044, .022, .050], DK, mode="emboss", blend=.004), ball("b3", [.02, .086, .062], [.040, .022, .036], DK, mode="emboss", blend=.004)], **k)
+    def sector(mode_):
+        return grp("sector", [grp("p", [box("h", [.2, .08, 0], [.4, .4, .4], CRUMB)], rotate=[0, 12, 0]), grp("q", [box("h", [-.2, .08, 0], [.4, .4, .4], CRUMB)], rotate=[0, 57, 0], mode="intersect")], mode=mode_)
+    t = math.radians(-55.5); push = .030
+    bread = [grp("Round", [loaf("loaf"), sector("sub")]), grp("Wedge", [loaf("loaf"), sector("intersect")], at=[round(push*math.cos(t), 4), 0, round(-push*math.sin(t), 4)])]
+    return ("Mass: a small cast-iron skillet with a flat handle, and in it a round golden pan bread. Cut: the loaf scored into eight wedges, one drawn out so the pale crumb shows, browned blisters on top, pouring lip and hanging hole in the pan.",
+            tags("bread", ["bannock", "frybread", "pan bread", "skillet bread", "flatbread"], {"Iron": M("cast_iron"), "Bread": M("bread")}, "surface", setting=["camp", "kitchen"]),
+            [L("Iron", iron, .45, .8), L("Bread", bread, .75)])
+
+
 TYPES = {"statue_whale_rider": "maori/props/statues", "carving_manaia_door": "maori/props/statues", "storage_pit_kumara": "maori/architecture/buildings", "cooking_house": "maori/architecture/buildings",
-         "stone_mauri_garden": "maori/props/garden", "garden_kumara_mounds": "maori/props/farming", "gong_war_pahu": "maori/props/instruments", "drum_canoe_anchor": "maori/props/fishing", "bread_rewena": "maori/props/food"}
+         "stone_mauri_garden": "maori/props/garden", "garden_kumara_mounds": "maori/props/farming", "gong_war_pahu": "maori/props/instruments", "drum_canoe_anchor": "maori/props/fishing", "bread_rewena": "maori/props/food",
+         "tree_kauri": "maori/props/plants", "tree_pohutukawa": "maori/props/plants", "bush_flax_harakeke": "maori/props/plants", "driftwood_log": "maori/props/nature",
+         "kayak_skin": "first_nations/props/vehicles", "lamp_stone_oil": "first_nations/props/lighting", "tree_cedar_giant": "first_nations/props/plants", "bannock_pan": "first_nations/props/food"}
 
 
 def main(names):

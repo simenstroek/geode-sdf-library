@@ -157,7 +157,7 @@ board_yutnori|toys|Yut sticks and board|.5|four half-round sticks, cloth board w
 drum_big_stand|instruments|Great court drum on a stand|2.6|painted barrel in a red and gold frame with dragon heads
 bells_pyeonjong|instruments|Rack of bronze bells|2.8|two rows of eight bells, carved stand with ducks and lions
 cart_ox_korean|vehicles|Ox cart|3.2|two solid wheels, plank bed, load of rice sacks, no ox
-tea_set|tableware|Celadon tea set|.5|teapot, cooling bowl and four cups on a wooden tray
+tray_tea|tableware|Tea tray|.5|wooden, brass corners; the bare tray only
 bibimbap_stone|food|Stone bowl of bibimbap|.22|rice topped with sorted vegetables, beef and a fried egg
 """,
 "native_american": """
