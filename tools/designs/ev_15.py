@@ -232,7 +232,7 @@ def dragon_statue():
                        rod("rib", [.30, .66, 0], [.34, -.10, 0], .032, g), rod("rib2", [.30, .66, 0], [.66, -.06, 0], .032, g)],
               at=[.15, 1.08, -.13], rotate=[0, 28, 0], mirror="x")]
     ey = [ball("white", [.155, 2.00, .655], [.16, .19, .10], WHITE, mirror="x"), ball("pupil", [.15, 1.995, .70], [.08, .105, .05], INK, mirror="x"), ball("glint", [.135, 2.025, .722], .028, WHITE, mirror="x")]
-    a, t, l = fig("statue", ["dragon"], "Friendly sitting green dragon statue: orange wings, golden spines and horns, curled tail.",
+    a, t, l = fig("dragon", ["dragon statue"], "Friendly sitting green dragon statue: orange wings, golden spines and horns, curled tail.",
                   [("Stone", "stone", b), ("Stone_wings", "stone", wg), ("Stone_eyes", "stone", ey)], depicts="dragon")
     return a, t, l
 
