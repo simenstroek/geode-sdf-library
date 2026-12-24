@@ -272,9 +272,18 @@ def house_two_storey():
     def win(n, x, y, z, w, h, ang=0, at=(0, 0, 0)):
         a, b = lattice(n, x, y, z, w, h, bars=(3, 3))
         wood.extend([turn(n+"_t", a, ang, at=at)] if ang else a); paper.extend([turn(n+"_tp", b, ang, at=at)] if ang else b)
-    for i, x in enumerate((-1.67, 1.67)):
-        win(f"lf{i}", x, 1.82, 1.66, 1.1, 1.15); win(f"uf{i}", x, 4.0, 1.66, 1.15, 1.45); win(f"ub{i}", x, 4.0, 1.66, 1.1, 1.3, 180); win(f"lb{i}", x, 1.82, 1.66, 1.0, 1.0, 180)
-    win("um", 0, 4.0, 1.66, 1.2, 1.6); win("s1", 0, 4.0, 2.51, 1.2, 1.3, 90); win("s2", 0, 4.0, 2.51, 1.2, 1.3, -90); win("s3", 0, 1.82, 2.51, 1.0, 1.0, 90); win("s4", 0, 1.82, 2.51, 1.0, 1.0, -90)
+    def pair(n, x, y, z, w, h, zside=False):
+        a, b = lattice(n, x, y, z, w, h, bars=(3, 3))
+        if zside: a, b = [turn(n+"_t", a, 90)], [turn(n+"_tp", b, 90)]
+        wood.append(grp(n+"_m", a, mirror="x")); paper.append(grp(n+"_mp", b, mirror="x"))
+    pair("lf", 1.67, 1.82, 1.66, 1.1, 1.15); pair("uf", 1.67, 4.0, 1.66, 1.15, 1.45)
+    for n, x, y, w, h, m in (("ub", 1.67, 4.0, 1.1, 1.3, "xz"), ("lb", 1.67, 1.82, 1.0, 1.0, "xz")):
+        a, b = lattice(n, x, y, 1.66, w, h, bars=(3, 3))
+        wood.append(grp(n+"_m", [turn(n+"_t", a, 180)], mirror="x")); paper.append(grp(n+"_mp", [turn(n+"_tp", b, 180)], mirror="x"))
+    a, b = lattice("um", 0, 4.0, 1.66, 1.2, 1.6, bars=(3, 3)); wood += a; paper += b
+    for n, y, w, h in (("s1", 4.0, 1.2, 1.3), ("s3", 1.82, 1.0, 1.0)):
+        a, b = lattice(n, 0, y, 2.51, w, h, bars=(3, 3))
+        wood.append(grp(n+"_m", [turn(n+"_t", a, 90)], mirror="x")); paper.append(grp(n+"_mp", [turn(n+"_tp", b, 90)], mirror="x"))
     layers, parts, mats = [], {}, {}
     for j, s in enumerate((-1, 1)): leaf(f"door_{'ab'[j]}", s*.345, .60, 1.64, .69, 1.84, s, layers, parts, mats)
     # hip-and-gable roof
@@ -283,9 +292,7 @@ def house_two_storey():
     cut_y = ye+H*(1-top)
     gt, gw, gp = hanok_roof(2.05, 1.45, .95, cut_y-.06, gx=1.75, pitch=.34, nwave=.7)
     gw = [s for s in gw if s["name"] != "rafters" and s["name"] != "eave_beam"]
-    for sx in (-1, 1):
-        for sz in (-1, 1):
-            tile.append(spl(f"tip{sx}{sz}", [(sx*(A-.55), ye+.30, sz*(B-.55), .12), (sx*(A-.12), ye+.14, sz*(B-.12), .115), (sx*(A+.20), ye+.36, sz*(B+.20), .07)], T))
+    tile.append(grp("tips", [spl("tip", [(A-.55, ye+.30, B-.55, .12), (A-.12, ye+.14, B-.12, .115), (A+.20, ye+.36, B+.20, .07)], T)], mirror="xz"))
     tile += gt; wood += gw; plaster += gp
     wood += [box("soffit", [0, 5.34, 0], [6.3, .08, 4.6], W_D), box("rafter", [0, 5.25, 2.2], [.12, .12, .9], W_L, mirror="z", repeat=lin(15, 1, 1, .43)),
              box("rafter_s", [2.95, 5.25, 0], [.9, .12, .12], W_L, mirror="x", repeat=lin(1, 1, 10, 0, 0, .43))]
@@ -491,9 +498,233 @@ def pagoda_stone():
             [L("Stone", st, .9)])
 
 
+# ================================================================ Norse roof pieces
+from he14 import braid
+NW, NL, ND, NG = "#8a5a36", "#a9764a", "#5e3c24", "#3a2517"
+
+
+def pine(*n): return {k: {"material": "pine", "finish": ["carved"]} for k in n}
+def norse(about, is_, aka, layers, mount="roof", **k):
+    k.setdefault("setting", ["town", "home"])
+    return about, tags(is_, aka, pine(*[l["name"] for l in layers]), mount=mount, **k), layers
+def strip(n, a, b, w, t, c, z=0, **k):
+    """Flat board in the xy plane from a to b, width w, thickness t."""
+    dx, dy = b[0]-a[0], b[1]-a[1]
+    return box(n, [(a[0]+b[0])/2, (a[1]+b[1])/2, z], [math.hypot(dx, dy), w, t], c, rotate=[0, 0, round(math.degrees(math.atan2(dy, dx)), 3)], **k)
+
+
+def gable_foot():
+    """Two bargeboards meeting in an inverted V, a ridge log running back and a little shingled roof behind."""
+    top = (0, .66)
+    half = [strip("board", (0, .60), (.66, -.06), .16, .10, NW), strip("field", (.06, .54), (.60, .0), .035, .04, ND, z=.055, mode="sub")]
+    wood = [grp("boards", half, mirror="x"),
+            grp("gable", [box("planks", [0, .26, -.08], [1.0, .56, .06], ND), seam("s", [.06, .26, -.08], [.01, 2, 1], NG, .016, repeat=lin(7, 1, 1, .14)),
+                          strip("l", (-.64, -.06), (.02, .60), 2, 1, ND, mode="sub", z=0) if False else box("cl", [-.55, .66, 0], [1.6, .9, 1], ND, mode="sub", rotate=[0, 0, 45]),
+                          box("cr", [.55, .66, 0], [1.6, .9, 1], ND, mode="sub", rotate=[0, 0, -45])]),
+            box("ridge", [0, .60, -.29], [.13, .12, .46], NL, round=.25),
+            grp("slopes", [box("under", [.30, .30, -.30], [.86, .06, .40], ND, rotate=[0, 0, -45]),
+                           grp("rows", [cyl("sh", [0, 0, 0], .075, .035, NW, repeat=lin(1, 1, 4, 0, 0, .10))], at=[.14, .50, -.30], rotate=[0, 0, -45]),
+                           grp("rows2", [cyl("sh", [0, 0, 0], .075, .035, NL, repeat=lin(1, 1, 3, 0, 0, .10))], at=[.27, .37, -.30], rotate=[0, 0, -45]),
+                           grp("rows3", [cyl("sh", [0, 0, 0], .075, .035, NW, repeat=lin(1, 1, 4, 0, 0, .10))], at=[.40, .24, -.30], rotate=[0, 0, -45]),
+                           grp("rows4", [cyl("sh", [0, 0, 0], .075, .035, NL, repeat=lin(1, 1, 3, 0, 0, .10))], at=[.52, .12, -.30], rotate=[0, 0, -45])], mirror="x")]
+    return wood
+
+
+def finial_spiral():
+    wood = gable_foot()
+    neck = [(.02, .50, 0, .115), (-.01, .72, 0, .10), (-.14, .92, 0, .085), (-.17, 1.12, 0, .09), (-.07, 1.29, 0, .11), (.10, 1.36, 0, .12)]
+    def flat(n, shapes, t, c): return grp(n, shapes+[box("slab", [0, 1, 0], [3, 3, t], c, mode="intersect")])
+    head = [spl("neck", neck, NW), spl("snout", [(.08, 1.37, 0, .12), (.22, 1.32, 0, .085), (.31, 1.23, 0, .07), (.31, 1.12, 0, .06), (.23, 1.09, 0, .048), (.19, 1.15, 0, .035)], NW, .04),
+            spl("crest", [(.05, 1.43, 0, .08), (.20, 1.52, 0, .065), (.32, 1.50, 0, .055), (.33, 1.41, 0, .045), (.25, 1.40, 0, .032)], NW, .02),
+            spl("jaw", [(-.02, 1.24, 0, .08), (.10, 1.14, 0, .05), (.16, 1.03, 0, .04), (.11, .97, 0, .032)], NW, .02)]
+    wood.append(flat("dragon", head, .13, NW))
+    wood.append(grp("carving", [spl("line_a", [(.02, .56, .066, .016), (.03, .72, .066, .016), (-.11, .86, .066, .016), (-.12, 1.00, .066, .016), (-.20, 1.14, .066, .016), (-.08, 1.24, .066, .016), (-.02, 1.33, .066, .016)], NL),
+                                 spl("line_b", [(.01, .56, .072, .016), (-.08, .72, .072, .016), (.0, .86, .072, .016), (-.20, 1.00, .072, .016), (-.11, 1.14, .072, .016), (-.14, 1.26, .072, .016), (.02, 1.33, .072, .016)], NL),
+                                 spl("brow", [(.0, 1.39, .07, .022), (.09, 1.45, .075, .022), (.18, 1.40, .07, .014)], NL),
+                                 cyl("eyering", [.09, 1.36, .062], .055, .03, ND, axis="z", round=.3), ball("eye", [.09, 1.36, .085], .06, NL),
+                                 spl("lip", [(.15, 1.30, .066, .014), (.25, 1.24, .066, .014), (.28, 1.15, .066, .012), (.24, 1.13, .066, .01)], NL)], mirror="z"))
+    return norse("Mass: a small gable end (crossed bargeboards, ridge log, shingles) carrying a slim S-necked serpent head, flat cut from a plank, its snout, crest and jaw coiled. Carving: two crossing strands up the neck, eye ring, brow and lip ridges. Symmetry: z and boards in x.",
+                 "finial", ["gable finial", "serpent finial", "dragon finial", "roof ornament", "viking finial"], [L("Wood", wood, .72)], style=["dragon"])
+
+
+def finial_cross():
+    wood = gable_foot()
+    cy = 1.18
+    wood.append(box("stem", [0, .66, .03], [.17, .42, .10], NW, round=.08))
+    wood.append(grp("ring", [cyl("o", [0, cy, .0], .34, .09, NW, axis="z", round=.1), cyl("i", [0, cy, 0], .245, 1, ND, axis="z", mode="sub"), cyl("g", [0, cy, .05], .30, .03, ND, axis="z", mode="sub") if False else grp("groove", [cyl("go", [0, cy, .05], .302, .04, ND, axis="z"), cyl("gi", [0, cy, .05], .283, .1, ND, axis="z", mode="sub")], mode="sub")]))
+    arm = [(.0, .065), (.46, .105)]
+    for i, (ang, ln) in enumerate(((0, .45), (90, .45), (180, .45), (270, .52))):
+        def put(u, v, h, a=ang): c_, s_ = math.cos(math.radians(a)), math.sin(math.radians(a)); return (u*c_-v*s_, cy+u*s_+v*c_, .072+h)
+        kids = [poly("a", [(0, -.065), (ln, -.115), (ln, .115), (0, .065)], .13, NW, soft=.01),
+                poly("f", [(.11, -.040), (ln-.04, -.075), (ln-.04, .075), (.11, .040)], .05, ND, soft=.004, at=[0, 0, .07], mode="sub")]
+        wood.append(grp(f"arm{i}", kids, at=[0, cy, 0], rotate=[0, 0, ang]))
+        wood.extend(braid(f"knot{i}", put, .13, ln-.06, .034, .016, 2, NL))
+    wood += [cyl("boss", [0, cy, .03], .12, .13, NW, axis="z", round=.2), grp("boss_ring", [cyl("o", [0, cy, .10], .095, .03, NL, axis="z", round=.3), cyl("i", [0, cy, .10], .068, 1, NL, axis="z", mode="sub")]),
+             box("gem", [0, cy, .10], [.065, .065, .05], NL, rotate=[0, 0, 45], round=.2)]
+    return norse("Mass: a ring-headed cross standing on the crossed bargeboards of a small gable end. Cut: the ring's inside and groove, a sunk field in each flaring arm. Added: a two-strand plait in each arm, a ringed boss.",
+                 "finial", ["gable cross", "ringed cross", "celtic cross finial", "church roof cross", "roof ornament"], [L("Wood", wood, .72)], setting=["church", "town"])
+
+
+def bargeboard(carve):
+    """A board 2.6 long rising at 42 degrees; carve(length, width) gives shapes in board coordinates (u along, v up, z face)."""
+    A, ln, w = 42, 2.5, .34
+    c, s = math.cos(math.radians(A)), math.sin(math.radians(A))
+    y0 = ln/2*s+w/2*c+.02
+    return grp("board", carve(ln, w), at=[0, y0, 0], rotate=[0, 0, A])
+
+
+def bargeboard_stepped():
+    def carve(ln, w):
+        st = .36; m = 6
+        kids = [box("plank", [0, -.02, 0], [ln, w, .09], NW),
+                grp("steps", [box("tooth", [0, 0, 0], [st*.73, st*.73, .09], NL, rotate=[0, 0, 48])], at=[0, w/2-.06, 0], repeat=lin(m, 1, 1, st*1.09)),
+                box("ends", [0, 0, 0], [ln, 2, 1], NW, mode="intersect")]
+        kids = [grp("body", kids)]
+        rails = [box("rail_t", [0, w/2-.075, .05], [ln-.02, .045, .035], NL, round=.2), box("rail_b", [0, -w/2+.015, .05], [ln-.02, .055, .035], NL, round=.2)]
+        zz = []
+        p = .30; k = int(ln/p)
+        for j, (v, sz) in enumerate(((-.02, .17), (-.075, .09))):
+            zz.append(grp(f"zig{j}", [box("up", [-p/4, v, 0], [p*.70*(1 if j == 0 else .6), .030, .035], NL, rotate=[0, 0, 45]), box("dn", [p/4, v, 0], [p*.70*(1 if j == 0 else .6), .030, .035], NL, rotate=[0, 0, -45])], at=[0, 0, .048], repeat=lin(k, 1, 1, p)))
+        zz.append(box("diamond", [p/2, -.10, .048], [.055, .055, .035], NL, rotate=[0, 0, 45], repeat=None) if False else grp("dots", [box("d", [0, 0, 0], [.06, .06, .035], NL, rotate=[0, 0, 45])], at=[0, .075, .048], repeat=lin(k-1, 1, 1, p)))
+        return kids+[grp("face", rails+zz, mirror="z")]
+    return norse("Mass: a sloping plank whose upper edge is cut into level steps. Added: raised edge rails and a carved band of nested zigzags and diamonds on both faces. Repeats: steps, zigzags. Ends cut square.",
+                 "bargeboard", ["stepped bargeboard", "gable board", "crow step board", "roof trim"], [L("Wood", [bargeboard(carve)], .75)])
+
+
+def bargeboard_interlace():
+    def carve(ln, w):
+        kids = [grp("plank", [box("b", [0, 0, 0], [ln, w, .09], ND), box("sunk", [0, 0, .07], [ln-.14, w-.11, .08], ND, mode="sub", mirror=None), box("sunk2", [0, 0, -.07], [ln-.14, w-.11, .08], ND, mode="sub")]),
+                box("rim", [0, w/2-.028, 0], [ln, .056, .11], NW, mirror="y", round=.15) if False else box("rim_t", [0, w/2-.028, 0], [ln, .056, .112], NW, round=.15),
+                box("rim_b", [0, -w/2+.028, 0], [ln, .056, .112], NW, round=.15), box("rim_e", [ln/2-.035, 0, 0], [.07, w-.02, .108], NW, mirror="x")]
+        for side, sg in (("f", 1), ("k", -1)):
+            kids += braid(f"plait_{side}", lambda u, v, h, sg=sg: (u, v, sg*(.043+h)), -ln/2+.09, ln/2-.09, .072, .027, 7, NL)
+        return kids
+    return norse("Mass: a sloping plank with a raised rim and a sunk field on both faces. Added: an unbroken two-strand plait, over and under, running the length. Ends square.",
+                 "bargeboard", ["interlace bargeboard", "knotwork board", "gable board", "roof trim", "carved plank"], [L("Wood", [bargeboard(carve)], .75)])
+
+
+def shingle_panel(kind):
+    Wd, n, p = 1.2, 6, .2
+    rows = []
+    ys = [1.10-.19*i for i in range(6)]
+    for i, y in enumerate(ys):
+        c = NW if i % 2 == 0 else NL; off = 0 if i % 2 == 0 else p/2; m = n if i % 2 == 0 else n+1
+        body = [box("up", [0, .09, 0], [p-.012, .18 if i else .14, .034], c)]
+        if kind == "diamond": body.append(grp("pt", [box("d", [0, 0, 0], [(p-.012)*.707, (p-.012)*.707, .034], c, rotate=[0, 0, 45])], at=[0, .002, 0]))
+        else: body.append(cyl("pt", [0, .004, 0], (p-.012)/2, .034, c, axis="z"))
+        rows.append(grp(f"row{i}", [grp("tilt", [grp("sh", body, repeat=lin(m, 1, 1, p))], rotate=[-4.5, 0, 0])], at=[0, y, .012]))
+    rows.append(box("clip", [0, .65, 0], [Wd, 1.6, 1], NW, mode="intersect"))
+    bottom = ys[-1]
+    wood = [grp("courses", rows), box("backing", [0, (bottom+1.24)/2+.0, -.035], [Wd, 1.24-bottom+.0, .045], NG)]
+    return wood
+
+
+def shingles_diamond():
+    return norse("Mass: a backing board hung with six courses of pointed shingles, each course half a shingle over from the last and tilted so its points stand proud. Repeats: shingles. Sides cut square so panels set side by side.",
+                 "shingles", ["diamond shingles", "wooden shingles", "roof panel", "roof tiles", "pointed shingles"], [L("Wood", shingle_panel("diamond"), .8)])
+
+
+def shingles_round():
+    return norse("Mass: a backing board hung with six courses of round-tailed shingles, half a shingle over each course, tails proud. Repeats: shingles. Sides cut square so panels set side by side.",
+                 "shingles", ["round shingles", "fish scale shingles", "wooden shingles", "roof panel", "scalloped shingles"], [L("Wood", shingle_panel("round"), .8)])
+
+
+def hatch_smoke():
+    A = 42; sl = 1.30; c_, s_ = math.cos(math.radians(A)), math.sin(math.radians(A))
+    zf, zb = .50, .50-sl*c_; H = sl*s_
+    P0 = lambda u, h=0: (0, u*s_+h*c_, zf-u*c_+h*s_)          # point u up the slope, h out from it
+    def on(n, x, u, h, size, c, **k): q = P0(u, h); return box(n, [x, q[1], q[2]], size, c, rotate=[A, 0, 0], **k)
+    hole_u, hole_l = .58, .46
+    roof = grp("roof", [on("deck", 0, sl/2, -.03, [1.20, .06, sl], NW), on("hole", 0, hole_u, 0, [.54, .5, hole_l], NG, mode="sub"),
+                        on("planks", 0, sl/2, -.02, [.01, .2, 3], NG, mode="seam", blend=.024, repeat=lin(7, 1, 1, .165))])
+    frame = [on("fr_side", .30, hole_u, .025, [.07, .06, hole_l+.14], NL, mirror="x"), on("fr_low", 0, hole_u-hole_l/2-.035, .027, [.66, .064, .07], NL), on("fr_up", 0, hole_u+hole_l/2+.035, .027, [.66, .064, .07], NL),
+             on("edge", .60, sl/2, -.02, [.09, .10, sl], ND, mirror="x"), on("ridge", 0, sl-.02, .03, [1.32, .09, .13], NL),
+             box("back", [0, H/2-.03, zb+.02], [1.20, H-.04, .06], ND), seam("bs", [0, H/2, zb+.02], [.01, 2, 1], NG, .018, repeat=lin(7, 1, 1, .165))]
+    side = [box("s", [.56, H/2, (zf+zb)/2], [.06, H, zf-zb], ND), seam("ss", [.56, H/2, (zf+zb)/2], [1, 2, .01], NG, .018, repeat=lin(1, 1, 6, 0, 0, .165)),
+            box("cut", [.56, H/2, zf], [.5, 3, 2*math.hypot(zf, H)], ND, mode="sub") if False else on("cut", .56, sl/2, .5, [.5, 1.0, 3], ND, mode="sub")]
+    frame.append(grp("sides", side, mirror="x"))
+    # flap hinged on the upper frame, standing open
+    B = 14                                                     # slope of the open flap: from the hinge down toward the front
+    hu = hole_u+hole_l/2+.02; q = P0(hu, .08); fl = .58; cb, sb = math.cos(math.radians(B)), math.sin(math.radians(B))
+    fp = lambda d, h=0: (q[1]-d*sb+h*cb, q[2]+d*cb+h*sb)
+    def fbox(n, x, d, h, size, c, **k): y, z = fp(d, h); return box(n, [x, y, z], size, c, rotate=[B, 0, 0], **k)
+    flap = [fbox("boards", 0, fl/2, 0, [.66, .045, fl], NL), fbox("fs", 0, fl/2, 0, [.009, .2, 1], ND, mode="seam", blend=.022, repeat=lin(5, 1, 1, .132)),
+            fbox("batten_a", 0, .09, .035, [.66, .03, .07], NW), fbox("batten_b", 0, fl-.09, .035, [.66, .03, .07], NW)]
+    y, z = fp(fl-.09, -.01); low = P0(hole_u-hole_l/2-.02, .0)
+    flap.append(rod("prop", (.22, low[1], low[2]), (.22, y, z), .024, ND))
+    wood = [roof, *frame]
+    return norse("Mass: a plank roof slope on a back wall and two wedge sides. Cut: a square smoke hole and plank seams. Added: a frame, ridge board, and a plank flap hinged at the top of the hole, propped open with a stick (a part of its own). Smoke socket in the hole.",
+                 "hatch", ["smoke hatch", "roof hatch", "skylight", "roof vent", "trapdoor"], [L("Wood", wood, .78), L("Wood_flap", flap, .78)],
+                 sockets={"smoke": {"for": "smoke", "at": R(P0(hole_u, -.02)), "size": .4}},
+                 parts={"flap": {"layers": ["Wood_flap"], "joint": "hinge", "pivot": R((0, q[1], q[2])), "axis": [1, 0, 0]}})
+
+
+def pyramid_face(n, X1, X0, y0, y1, c, t=.05, plank=.14):
+    """One plank face of a pyramid roof, facing +z: eave half width X1 at y0, rising to half width X0 at y1 (both square)."""
+    run, rise = X1-X0, y1-y0; A = math.degrees(math.atan2(rise, run)); sl = math.hypot(run, rise)
+    mid = [0, (y0+y1)/2, (X1+X0)/2]
+    return grp(n, [box("slab", mid, [2*X1+.1, t, sl], c, rotate=[A, 0, 0]),
+                   box("planks", [plank/2, mid[1], mid[2]], [.009, 2*rise+1, 2*X1], NG, mode="seam", blend=.024, repeat=lin(int(2*X1/plank), 1, 1, plank)),
+                   box("mitre", [0, mid[1], 0], [3, 3, 3], c, mode="intersect", rotate=[0, 45, 0]) if False else grp("mitre", [box("m", [0, 0, 1.5*math.sqrt(2)], [3, 4, 3], c, rotate=[0, 45, 0])], at=[0, mid[1], 0], mode="intersect")])
+
+
+def louvre_roof():
+    wood = []
+    X1, X0, y0, y1 = .88, .36, .06, .56
+    cap_y0, cap_y1, C1 = 1.13, 1.72, .57
+    for i, ang in enumerate((0, 90, 180, 270)):
+        wood.append(turn(f"skirt{i}", [pyramid_face("f", X1, X0, y0, y1, NW if i % 2 == 0 else ND)], ang))
+        wood.append(turn(f"cap{i}", [pyramid_face("f", C1, .0, cap_y0, cap_y1, NW if i % 2 == 0 else ND, t=.05, plank=.12)], ang))
+    wood += [grp("hips", [rod("h", (X1+.0, y0+.015, X1+.0), (X0, y1+.02, X0), .037, NL), rod("h2", (C1, cap_y0+.012, C1), (0, cap_y1+.02, 0), .032, NL)], mirror="xz"),
+             grp("eave", [box("e", [0, y0-.0, X1-.02], [2*X1, .055, .05], NL)], mirror="z"), grp("eave_s", [box("e", [X1-.02, y0, 0], [.05, .054, 2*X1], NL)], mirror="x"),
+             box("sill", [0, y1+.01, 0], [.86, .08, .86], NL), box("head", [0, 1.10, 0], [.82, .09, .82], NL),
+             box("corner", [.33, .84, .33], [.10, .52, .10], NW, mirror="xz"), box("core", [0, .83, 0], [.46, .52, .46], NG),
+             box("slat_f", [0, .84, .32], [.58, .028, .13], NL, rotate=[32, 0, 0], mirror="z") if False else grp("slats_f", [box("s", [0, 0, 0], [.58, .028, .14], NL, rotate=[35, 0, 0])], at=[0, .835, .31], repeat=lin(1, 4, 1, 0, .115)),
+             grp("slats_b", [box("s", [0, 0, 0], [.58, .028, .14], NL, rotate=[-35, 0, 0])], at=[0, .835, -.31], repeat=lin(1, 4, 1, 0, .115)),
+             grp("slats_r", [box("s", [0, 0, 0], [.14, .028, .58], NL, rotate=[0, 0, -35])], at=[.31, .835, 0], repeat=lin(1, 4, 1, 0, .115)),
+             grp("slats_l", [box("s", [0, 0, 0], [.14, .028, .58], NL, rotate=[0, 0, 35])], at=[-.31, .835, 0], repeat=lin(1, 4, 1, 0, .115)),
+             box("point", [0, cap_y1+.04, 0], [.09, .14, .09], NL, cone=.8)]
+    return norse("Mass: a square plank skirt roof, a turret of corner posts and sloping louvre slats on it, and a plank pyramid cap. Joints: plank seams, mitred faces with hip battens. Repeats: slats, planks. Smoke socket between the slats.",
+                 "louvre", ["smoke louvre", "roof louvre", "roof turret", "smoke vent", "cupola"], [L("Wood", wood, .78)], sockets={"smoke": {"for": "smoke", "at": [0, .9, 0], "size": .5}})
+
+
+def beam_head_dragon():
+    def flat(n, shapes, t, c, **k): return grp(n, shapes+[box("slab", [0, .3, 0], [4, 3, t], c, mode="intersect")], **k)
+    # drawn in profile: x forward, y up; turned at the end so that the head points to +z
+    beam = [box("butt", [-.56, .22, 0], [.24, .40, .22], NW), spl("neck", [(-.52, .20, 0, .21), (-.30, .28, 0, .17), (-.10, .40, 0, .145), (.08, .50, 0, .16)], NW)]
+    body = [flat("neck_flat", beam, .22, NW),
+            box("back_face", [-.70, .22, 0], [.08, .48, .28], NL),
+            ball("skull", [.09, .53, 0], [.36, .33, .27], NW, blend=.06),
+            spl("upper", [(.14, .55, 0, .125), (.30, .53, 0, .085), (.44, .52, 0, .068), (.52, .53, 0, .072)], NW, .05),
+            spl("lower", [(.06, .42, 0, .09), (.18, .32, 0, .058), (.32, .27, 0, .042), (.45, .29, 0, .036)], NW, .04),
+            box("mouth", [.33, .405, 0], [.44, .085, .4], ND, mode="sub", rotate=[0, 0, 6])]
+    paired = [spl("brow", [(.02, .66, .10, .040), (.14, .69, .125, .038), (.23, .62, .115, .022)], NL),
+              ball("socket", [.13, .595, .122], [.11, .095, .05], ND), ball("eye", [.135, .595, .135], .062, NL), ball("pupil", [.15, .597, .163], .026, NG),
+              spl("ear", [(.02, .65, .085, .055), (-.06, .73, .11, .048), (-.14, .80, .12, .012)], NW),
+              spl("ear_in", [(.0, .68, .128, .018), (-.08, .755, .145, .008)], ND),
+              spl("nostril", [(.52, .57, .045, .030), (.47, .60, .055, .030), (.43, .565, .06, .022), (.47, .545, .065, .014)], NL),
+              spl("lip_up", [(.52, .475, .05, .020), (.36, .465, .07, .022), (.20, .465, .10, .024), (.10, .43, .115, .018), (.09, .37, .11, .010)], NL),
+              spl("lip_low", [(.46, .305, .03, .016), (.30, .29, .048, .018), (.17, .345, .07, .02)], NL),
+              spl("cheek_curl", [(.10, .50, .135, .018), (.01, .48, .14, .018), (-.02, .55, .135, .018), (.04, .575, .135, .015), (.055, .535, .14, .012)], NL),
+              box("fang_up", [.47, .435, .045], [.045, .095, .040], "#e2d6b8", cone=.85, rotate=[180, 0, 0]),
+              box("tooth_up", [.37, .445, .055], [.036, .058, .034], "#e2d6b8", cone=.85, rotate=[180, 0, 0]), box("tooth_up2", [.28, .448, .065], [.036, .055, .034], "#e2d6b8", cone=.85, rotate=[180, 0, 0]),
+              box("fang_low", [.42, .345, .025], [.038, .07, .034], "#e2d6b8", cone=.85), box("tooth_low", [.32, .33, .035], [.03, .048, .03], "#e2d6b8", cone=.85),
+              # carved scrolls on the neck: two strands crossing, ending in curls
+              spl("vine_a", [(-.62, .16, .115, .022), (-.48, .28, .122, .022), (-.34, .20, .122, .022), (-.20, .30, .122, .022), (-.08, .44, .122, .022), (-.02, .38, .12, .018), (-.07, .34, .12, .012)], NL),
+              spl("vine_b", [(-.62, .30, .122, .022), (-.48, .16, .116, .022), (-.36, .30, .116, .022), (-.22, .42, .126, .022), (-.12, .32, .116, .022), (-.18, .26, .12, .018), (-.23, .30, .12, .012)], NL)]
+    teeth = [x for x in paired if x["name"].startswith(("fang", "tooth"))]; carved = [x for x in paired if x not in teeth]
+    k = 1.18
+    wood = [grp("turned", [grp("head", [grp("body", body), grp("detail", carved, mirror="z")])], rotate=[0, -90, 0])]
+    bone = [grp("turned", [grp("teeth", teeth, mirror="z")], rotate=[0, -90, 0])]
+    return norse("Mass: a squared beam end curving up into a flat-sided neck and a long-jawed head. Cut: the open mouth. Added: brow, eyes, ears, curled nostrils, lips, cheek curl, teeth, and crossing carved scrolls on the neck. Symmetry: left and right.",
+                 "beam_end", ["dragon head", "carved beam end", "dragon carving", "viking dragon head", "corbel"], [L("Wood", wood+bone, .72)], mount="wall", style=["dragon"], depicts="dragon")
+
+
 P = "korean/architecture/"
 TYPES = {**{t: P+"buildings" for t in "house_two_storey bastion_square bastion_round terrace_stone storehouse_hanok granary_plank kitchen_house pagoda_stone".split()},
-         "terrace_flower": P+"garden", "pond_square": P+"garden", "bridge_beam_stone": P+"bridges"}
+         "terrace_flower": P+"garden", "pond_square": P+"garden", "bridge_beam_stone": P+"bridges",
+         **{t: "norse/architecture/roofs" for t in "finial_spiral finial_cross bargeboard_stepped bargeboard_interlace shingles_diamond shingles_round hatch_smoke louvre_roof".split()},
+         "beam_head_dragon": "norse/architecture/carvings"}
 
 
 def clean(x):

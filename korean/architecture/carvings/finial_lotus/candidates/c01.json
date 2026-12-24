@@ -1,0 +1,3121 @@
+{
+ "about": "Mass: a square block with a sloped shoulder, a round collar, a lotus bud of three rings of pointed petals round a solid core. Cut: petal outlines and midribs, a notch in the block faces. Repeats: petals round the axis.",
+ "tags": {
+  "schema": 1,
+  "is": "finial",
+  "aka": [
+   "lotus finial",
+   "post cap",
+   "lotus bud",
+   "newel cap"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "pine",
+    "finish": [
+     "carved"
+    ]
+   }
+  },
+  "setting": [
+   "temple",
+   "palace"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "all",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "block",
+       "brush": "cube",
+       "at": [
+        0,
+        0.07,
+        0
+       ],
+       "size": [
+        0.3,
+        0.14,
+        0.3
+       ],
+       "color": "#94654a",
+       "round": 0,
+       "blend": 0,
+       "bevel": 0.05
+      },
+      {
+       "name": "slope",
+       "brush": "cube",
+       "at": [
+        0,
+        0.172,
+        0
+       ],
+       "size": [
+        0.3,
+        0.065,
+        0.3
+       ],
+       "color": "#ab7d5c",
+       "round": 0,
+       "blend": 0,
+       "cone": 0.38
+      },
+      {
+       "name": "v_cut",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0,
+        0.15
+       ],
+       "size": [
+        0.07,
+        0.07,
+        0.04
+       ],
+       "color": "#5f3b26",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mode": "sub",
+       "mirror": "z"
+      },
+      {
+       "name": "seat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.212,
+        0
+       ],
+       "size": [
+        0.21,
+        0.03,
+        0.21
+       ],
+       "color": "#5f3b26",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "torus",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.242,
+        0
+       ],
+       "size": [
+        0.27,
+        0.048,
+        0.27
+       ],
+       "color": "#ab7d5c",
+       "round": 0.9,
+       "blend": 0
+      },
+      {
+       "name": "core",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.39,
+        0
+       ],
+       "profile": [
+        [
+         0.075,
+         -0.14
+        ],
+        [
+         0.108,
+         -0.07
+        ],
+        [
+         0.105,
+         0
+        ],
+        [
+         0.078,
+         0.08
+        ],
+        [
+         0.04,
+         0.13
+        ],
+        [
+         0,
+         0.18
+        ]
+       ],
+       "color": "#5f3b26",
+       "blend": 0
+      },
+      {
+       "name": "low0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        45.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low2",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        90.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low3",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        135.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low4",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        180.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low5",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        225.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low6",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        270.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "low7",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        315.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0819,
+           0.243
+          ],
+          [
+           0.12922,
+           0.2683
+          ],
+          [
+           0.16016,
+           0.312
+          ],
+          [
+           0.16744,
+           0.3695
+          ],
+          [
+           0.16198,
+           0.427
+          ],
+          [
+           0.1092,
+           0.4615
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06365,
+            0.3235,
+            0.15
+           ],
+           "size": [
+            0.25288,
+            0.3,
+            0.25288
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.3235,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.12018,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06589,
+            0.3155,
+            0.15
+           ],
+           "size": [
+            0.21467,
+            0.3,
+            0.21467
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        22.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        67.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid2",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        112.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid3",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        157.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid4",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        202.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid5",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        247.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid6",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        292.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "mid7",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        337.5,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.2545
+          ],
+          [
+           0.11375,
+           0.312
+          ],
+          [
+           0.1365,
+           0.3925
+          ],
+          [
+           0.13468,
+           0.4615
+          ],
+          [
+           0.11375,
+           0.5075
+          ],
+          [
+           0.0455,
+           0.542
+          ]
+         ],
+         "color": "#94654a",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.14266,
+            0.38675,
+            0.15
+           ],
+           "size": [
+            0.38906,
+            0.3,
+            0.38906
+           ],
+           "color": "#94654a",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.38675,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.14548,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.13632,
+            0.37875,
+            0.15
+           ],
+           "size": [
+            0.34112,
+            0.3,
+            0.34112
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "top0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.358
+          ],
+          [
+           0.1092,
+           0.4155
+          ],
+          [
+           0.10738,
+           0.473
+          ],
+          [
+           0.07462,
+           0.53625
+          ],
+          [
+           0.03185,
+           0.58225
+          ],
+          [
+           0.00546,
+           0.611
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.19418,
+            0.47012,
+            0.15
+           ],
+           "size": [
+            0.48664,
+            0.3,
+            0.48664
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.47012,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.16129,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.18281,
+            0.46212,
+            0.15
+           ],
+           "size": [
+            0.43049,
+            0.3,
+            0.43049
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "top1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        60.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.358
+          ],
+          [
+           0.1092,
+           0.4155
+          ],
+          [
+           0.10738,
+           0.473
+          ],
+          [
+           0.07462,
+           0.53625
+          ],
+          [
+           0.03185,
+           0.58225
+          ],
+          [
+           0.00546,
+           0.611
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.19418,
+            0.47012,
+            0.15
+           ],
+           "size": [
+            0.48664,
+            0.3,
+            0.48664
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.47012,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.16129,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.18281,
+            0.46212,
+            0.15
+           ],
+           "size": [
+            0.43049,
+            0.3,
+            0.43049
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "top2",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        120.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.358
+          ],
+          [
+           0.1092,
+           0.4155
+          ],
+          [
+           0.10738,
+           0.473
+          ],
+          [
+           0.07462,
+           0.53625
+          ],
+          [
+           0.03185,
+           0.58225
+          ],
+          [
+           0.00546,
+           0.611
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.19418,
+            0.47012,
+            0.15
+           ],
+           "size": [
+            0.48664,
+            0.3,
+            0.48664
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.47012,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.16129,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.18281,
+            0.46212,
+            0.15
+           ],
+           "size": [
+            0.43049,
+            0.3,
+            0.43049
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "top3",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        180.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.358
+          ],
+          [
+           0.1092,
+           0.4155
+          ],
+          [
+           0.10738,
+           0.473
+          ],
+          [
+           0.07462,
+           0.53625
+          ],
+          [
+           0.03185,
+           0.58225
+          ],
+          [
+           0.00546,
+           0.611
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.19418,
+            0.47012,
+            0.15
+           ],
+           "size": [
+            0.48664,
+            0.3,
+            0.48664
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.47012,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.16129,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.18281,
+            0.46212,
+            0.15
+           ],
+           "size": [
+            0.43049,
+            0.3,
+            0.43049
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "top4",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        240.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.358
+          ],
+          [
+           0.1092,
+           0.4155
+          ],
+          [
+           0.10738,
+           0.473
+          ],
+          [
+           0.07462,
+           0.53625
+          ],
+          [
+           0.03185,
+           0.58225
+          ],
+          [
+           0.00546,
+           0.611
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.19418,
+            0.47012,
+            0.15
+           ],
+           "size": [
+            0.48664,
+            0.3,
+            0.48664
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.47012,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.16129,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.18281,
+            0.46212,
+            0.15
+           ],
+           "size": [
+            0.43049,
+            0.3,
+            0.43049
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "top5",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        300.0,
+        0
+       ],
+       "children": [
+        {
+         "name": "skin",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0728,
+           0.358
+          ],
+          [
+           0.1092,
+           0.4155
+          ],
+          [
+           0.10738,
+           0.473
+          ],
+          [
+           0.07462,
+           0.53625
+          ],
+          [
+           0.03185,
+           0.58225
+          ],
+          [
+           0.00546,
+           0.611
+          ]
+         ],
+         "color": "#ab7d5c",
+         "blend": 0
+        },
+        {
+         "name": "point",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.19418,
+            0.47012,
+            0.15
+           ],
+           "size": [
+            0.48664,
+            0.3,
+            0.48664
+           ],
+           "color": "#ab7d5c",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "vein",
+         "brush": "cube",
+         "at": [
+          0,
+          0.47012,
+          0.17
+         ],
+         "size": [
+          0.009,
+          0.16129,
+          0.12
+         ],
+         "color": "#5f3b26",
+         "round": 0,
+         "blend": 0.009,
+         "mode": "seam"
+        },
+        {
+         "name": "inner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.01,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.18281,
+            0.46212,
+            0.15
+           ],
+           "size": [
+            0.43049,
+            0.3,
+            0.43049
+           ],
+           "color": "#5f3b26",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "limits",
+     "brush": "cube",
+     "at": [
+      0,
+      0.32,
+      0
+     ],
+     "size": [
+      0.4,
+      0.64,
+      0.4
+     ],
+     "color": "#94654a",
+     "round": 0,
+     "blend": 0,
+     "mode": "intersect"
+    }
+   ]
+  }
+ ]
+}

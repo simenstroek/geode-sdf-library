@@ -255,7 +255,7 @@ def finial_lotus():
          cyl("torus", [0, .242, 0], .135, .048, WL, round=.9),
          lathe("core", [0, .39, 0], [[.075, -.14], [.108, -.07], [.105, 0], [.078, .08], [.04, .13], [0, .18]], WD)]
     def tier(n, prof, yb, yt, a, m, turn, col, line):
-        up_ = lambda y: .22+(y-.22)*1.2
+        up_ = lambda y: .22+(y-.22)*1.15
         prof, yb, yt, a = [[r*.91, up_(y)] for r, y in prof], up_(yb), up_(yt), a*.91
         cy, b = (yb+yt)/2, (yt-yb)/2
         def petal(ang, i):
@@ -269,7 +269,7 @@ def finial_lotus():
     s += tier("mid", [[.08, .25], [.125, .30], [.150, .37], [.148, .43], [.125, .47], [.05, .50]], .25, .48, .057, 8, 22.5, WM, WD)
     s += tier("top", [[.08, .34], [.120, .39], [.118, .44], [.082, .495], [.035, .535], [.006, .560]], .31, .565, .054, 6, 0, WL, WD)
     about = ("Mass: a square block with a sloped shoulder, a round collar, a lotus bud of three rings of pointed petals round a solid core. Cut: petal outlines and midribs, a notch in the block faces. Repeats: petals round the axis.")
-    return about, tags("finial", ["lotus finial", "post cap", "lotus bud", "newel cap"], "surface", {"Wood": {"material": "pine", "finish": ["carved"]}}, setting=["temple", "palace"]), [L("Wood", s, .7)]
+    return about, tags("finial", ["lotus finial", "post cap", "lotus bud", "newel cap"], "surface", {"Wood": {"material": "pine", "finish": ["carved"]}}, setting=["temple", "palace"]), [L("Wood", [grp("all", s), box("limits", [0, .32, 0], [.40, .64, .40], WM, mode="intersect")], .7)]
 
 
 def bell_wind():
@@ -305,7 +305,7 @@ def lantern_housing_stone():
     def shields(n, y, z, tilt, w, h, up=1):            # tongue petals: round tip, a raised heart inside a cut line
         def tongue(nm, k, d, zz, c, **q): return grp(nm, [cyl("tip", [0, -up*h*.18*k, zz], w*.5*k, d, c, axis="z"), box("butt", [0, up*h*.14*k, zz], [w*k, h*.64*k, d], c)], **q)
         return grp(n, [grp(f"p{i}", [grp("tilted", [tongue("leaf", 1, .03, 0, ST_L), tongue("cup", .66, .02, .018, ST_D, mode="sub"), tongue("heart", .38, .024, .009, ST_L)], at=[0, y, z], rotate=[tilt, 0, 0])], rotate=[0, a, 0])
-                       for i, a in enumerate(11.25+22.5*j for j in range(16))])
+                       for i, a in enumerate(11.25+22.5*j for j in range(4))], mirror="xz")
     s = base+[shields("low", .19, .318, -38, .118, .15), turn("neck", [oc("n", .272, .25, .035, ST_L)])]
     body = [turn("b", [oc("chamber", .45, .225, .325, ST)])]
     def opening(a):
@@ -376,19 +376,19 @@ class Roof:
         s.ax = s.R*Wd/math.sqrt(k0-(math.sqrt(k0)-max(lift, .03))**2)
     def y(s, x, z): return s.YE+s.yc-math.sqrt(max(0, s.R**2*(1-(x/s.ax)**2)-(z-s.zc)**2))
     def ell(s, n, g, c, **k): return ball(n, [0, s.YE+s.yc, s.zc], [2*(s.ax+g), 2*(s.R+g), 2*(s.R+g)], c, **k)
-    def span(s, n, z0, z1, c): return box(n, [0, s.YE+s.H/2, (z0+z1)/2], [2*s.Wd, s.H+2, z1-z0], c, mode="intersect")
+    def span(s, n, z0, z1, c): return box(n, [0, s.YE+s.H/2, (z0+z1)/2], [2*s.Wd, s.H+.9, z1-z0], c, mode="intersect")
     def parts(s, n, clips=(), pitch=.27, rafters=True):
         Wd, B, YE, H = s.Wd, s.B, s.YE, s.H
         nr = max(1, round(2*Wd/pitch)); p = 2*Wd/nr
-        slabs = lambda nm, w, c: box(nm, [0, YE+H/2, B/2], [w, H+2.4, B+.3], c, repeat=lin(nr, 1, 1, p))
+        slabs = lambda nm, w, c: box(nm, [0, YE+H/2, B/2], [w, H+.9, B+.1], c, repeat=lin(nr, 1, 1, p))
         tile = [grp(n+"_shell", [s.ell("low", .10, GT_D), s.ell("up", 0, GT_D, mode="sub"), s.span("x", 0, B, GT_D), *clips]),
                 grp(n+"_rolls", [slabs("slabs", p*.50, GT), s.ell("top", .045, GT, mode="intersect"), s.ell("under", -.07, GT, mode="sub"),
-                                 box("courses", [0, YE+H/2, B*.5], [2*Wd+.1, H+2, .008], GT_D, mode="seam", blend=.022, repeat=lin(1, 1, int(B/.34), 0, 0, .33)), s.span("x", 0, B, GT), *clips]),
+                                 box("courses", [0, YE+H/2, B*.5], [2*Wd+.05, H+.9, .008], GT_D, mode="seam", blend=.022, repeat=lin(1, 1, int(B/.34), 0, 0, .33)), s.span("x", 0, B, GT), *clips]),
                 grp(n+"_ends", [slabs("slabs", p*.62, GT_L), s.ell("top", .075, GT_L, mode="intersect"), s.ell("under", -.08, GT_L, mode="sub"), s.span("x", B-.035, B+.035, GT_L), *clips])]
         nf = max(1, round(2*Wd/.30))
         wood = [grp(n+"_boards", [s.ell("low", .15, GR_D), s.ell("up", .09, GR_D, mode="sub"), s.span("x", 0, B-.06, GR_D), *clips])]
         if rafters:
-            wood.append(grp(n+"_rafters", [box("poles", [0, YE+H/2, B/2], [.085, H+2.4, B+.3], RD, repeat=lin(nf, 1, 1, 2*Wd/nf)), s.ell("top", .23, RD, mode="intersect"), s.ell("under", .12, RD, mode="sub"), s.span("x", max(0, B-.75), B-.13, RD), *clips]))
+            wood.append(grp(n+"_rafters", [box("poles", [0, YE+H/2, B/2], [.085, H+.9, B+.1], RD, repeat=lin(nf, 1, 1, 2*Wd/nf)), s.ell("top", .23, RD, mode="intersect"), s.ell("under", .12, RD, mode="sub"), s.span("x", max(0, B-.75), B-.13, RD), *clips]))
         return tile, wood
     def ridge(s, n, r=.13, up=.18):
         xs = [s.Wd*(i/4-1) for i in range(9)]; y = lambda x: s.y(x, 0)+.08+up*(x/s.Wd)**4
@@ -454,12 +454,13 @@ def pavilion_hexagonal():
     B, H, YE = 2.55, 1.75, 4.05; t30 = math.tan(math.radians(30)); r = Roof(B*t30+.02, B, H, YE, .34)
     rc = 1.72; ap = rc*math.cos(math.radians(30))
     at6 = lambda rr, y, i: [rr*math.sin(math.radians(30+60*i)), y, rr*math.cos(math.radians(30+60*i))]
-    stone = [grp("stilts", [grp("stilt", [box("foot", [0, .06, 0], [.56, .12, .56], ST, bevel=.2), box("shaft", [0, .79, 0], [.46, 1.40, .46], ST_L, cone=.28, bevel=.06), box("cap", [0, 1.52, 0], [.40, .10, .40], ST, bevel=.15)],
-                             at=at6(rc+.03, 0, 0), rotate=[0, 30, 0])], repeat=rad(6, 0, "y"))]
+    stilt = lambda a: grp("stilt", [box("foot", [0, .06, 0], [.56, .12, .56], ST, bevel=.2), box("shaft", [0, .79, 0], [.46, 1.40, .46], ST_L, cone=.28, bevel=.06), box("cap", [0, 1.52, 0], [.40, .10, .40], ST, bevel=.15)],
+                           at=at6(rc+.03, 0, 0 if a == 30 else 1), rotate=[0, a, 0])
+    stone = [grp("stilts_a", [stilt(30)], mirror="xz"), grp("stilts_b", [stilt(90)], mirror="x")]
     wood = [hexa_prism("sill", 1.68, ap+.22, .24, RD_D), hexa_prism("deck", 1.85, ap+.33, .12, "#6e4128"),
             hexa_prism("ceiling", 4.10, ap-.04, .66, GR_D)]
-    clips = [grp("wl", [box("h", [-math.cos(math.radians(30))*10, YE, 5], [20, 20, 20], GT, rotate=[0, 30, 0])], mode="intersect"),
-             grp("wr", [box("h", [math.cos(math.radians(30))*10, YE, 5], [20, 20, 20], GT, rotate=[0, -30, 0])], mode="intersect")]
+    clips = [grp("wl", [box("h", [-math.cos(math.radians(30))*2.5, YE+H/2, 1.45], [5, H+1, 5], GT, rotate=[0, 30, 0])], mode="intersect"),
+             grp("wr", [box("h", [math.cos(math.radians(30))*2.5, YE+H/2, 1.45], [5, H+1, 5], GT, rotate=[0, -30, 0])], mode="intersect")]
     tl, wd = r.parts("face", clips, pitch=.25)
     side = 2*(ap+.30)*t30
     rail = [box("top", [0, 2.50, ap+.36], [side+.10, .09, .11], RD, bevel=.25), box("mid", [0, 2.22, ap+.31], [side+.02, .06, .07], RD), box("low", [0, 1.98, ap+.28], [side-.03, .08, .08], RD_D),
@@ -469,20 +470,22 @@ def pavilion_hexagonal():
     pts = [(x*.5, r.y(x*.5, x*math.cos(math.radians(30)))+.10+(.12 if k == 5 else 0), x*math.cos(math.radians(30)), .10) for k, x in enumerate(rr)]
     x, y, z, _ = pts[-1]
     hip = [spl("ridge", pts, GT_D), spl("cap", [(a, b+.09, c, .052) for a, b, c, _ in pts], GT_L), ball("end", [x, y+.09, z], [.19, .24, .19], GT_L)]
-    six = lambda n, kids: grp(n, kids, repeat=rad(6, 0, "y"))
-    tile = [six("slopes", tl), six("hips", hip)]
+    turn = lambda n, kids, a, m: grp(n, [grp("t", kids, rotate=[0, a, 0])], mirror=m)
+    def six(n, kids, corner=False):                 # faces at 0 and 60 (corners at 30 and 90), the rest by mirroring
+        return grp(n, [turn("first", kids, 0, "xz" if corner else "z"), turn("second", kids, 60, "x" if corner else "xz")])
+    tile = [six("slopes", tl), six("hips", hip, True)]
     wood += [six("unders", wd), six("rails", rail), six("bands", [brackets("b", rc/2, ap, 3.42, 3)]),
-             six("columns", [cyl("column", at6(rc, 2.72, 0), .125, 1.66, RD, round=.02), ball("post_head", at6(rc+.40, 2.56, 0), [.15, .13, .15], RD_D)])]
-    stone.append(six("collars", [cyl("collar", at6(rc, 1.93, 0), .17, .09, ST, round=.3)]))
+             six("columns", [cyl("column", at6(rc, 2.72, 0), .125, 1.66, RD, round=.02), ball("post_head", at6(rc+.40, 2.56, 0), [.15, .13, .15], RD_D)], True)]
+    stone.append(six("collars", [cyl("collar", at6(rc, 1.93, 0), .17, .09, ST, round=.3)], True))
     top = YE+H
     tile += [cyl("boss", [0, top+.04, 0], .30, .26, GT_D, round=.2), lathe("finial", [0, top+.52, 0], [[.22, -.36], [.25, -.28], [.13, -.20], [.21, -.08], [.20, .0], [.10, .08], [.15, .17], [.12, .24], [.05, .30], [0, .44]], GT)]
     about = ("Mass: six tapered granite stilts carry a six-sided timber floor with a flared railing, six red columns, painted beams with brackets and a six-faced curved tile roof with a stacked finial. "
              "Each roof face is a shell of a huge ellipsoid clipped to its wedge, so the corners lift; tile rolls, end tiles and rafters are rows cut from it. Repeats: six sides.")
-    return about, tags("pavilion", ["hexagonal pavilion", "gazebo", "jeongja", "raised pavilion", "summer house"], "ground", {"Stone": {"material": "granite"}, "Wood": {"material": "pine", "finish": ["painted"], "hollow": True}, "Tile": {"material": "roof_tile", "hollow": True}}, setting=["garden", "palace"]), [L("Stone", stone, .9), L("Wood", bounded(wood, [6.1, 7, 5.4], [0, 3.5, 0], W), .7), L("Tile", bounded(tile, [6.1, 7, 5.4], [0, 3.5, 0], GT), .7)]
+    return about, tags("pavilion", ["hexagonal pavilion", "gazebo", "jeongja", "raised pavilion", "summer house"], "ground", {"Stone": {"material": "granite"}, "Wood": {"material": "pine", "finish": ["painted"], "hollow": True}, "Tile": {"material": "roof_tile", "hollow": True}}, setting=["garden", "palace"]), [L(n, [grp("Pavilion", x, size=.89)], q) for n, x, q in (("Stone", stone, .9), ("Wood", wood, .7), ("Tile", tile, .7))]
 
 
 def hall_shrine():
-    r = Roof(3.85, 2.35, 1.65, 3.50, .42); XS = (2.75, .98); Z = 1.35; F = .55
+    r = Roof(3.79, 2.35, 1.65, 3.50, .42); XS = (2.75, .98); Z = 1.35; F = .55
     stone = [box("platform", [0, .23, 0], [7.0, .46, 4.3], "#a49f93"), courses("joints", [0.02, .25], .875, lambda i: .44*i, ST_D, half=3.5, z=2.15, j=.022, d=.025, beds=False),
              box("bed", [0, .24, 0], [7.2, .016, 4.5], ST_D, mode="seam", blend=.022), box("coping", [0, .505, 0], [7.12, .10, 4.42], ST_L, bevel=.2),
              *[box(f"step{i}", [0, (.55-.14*(i+1))/2, 2.32+.27*i], [1.9, .55-.14*(i+1), .30], ST_L if i % 2 == 0 else ST, bevel=.06) for i in range(3)],
@@ -512,7 +515,7 @@ def hall_shrine():
                                  box("board", [3.55, 4.82, 0], [.07, .42, .10], RD_D)], mirror="x")]
     wood[-1]["children"].pop(-1)
     tl, wd = r.parts("slope", pitch=.29)
-    tile = [grp("slopes", tl, mirror="z"), *r.ridge("ridge", .15, .16), grp("rakes", r.rake("rake", 3.28, .11), mirror="xz")]
+    tile = [grp("slopes", tl, mirror="z"), *r.ridge("ridge", .15, .16), grp("rakes", r.rake("rake", 3.23, .11), mirror="xz")]
     wood += [grp("eaves", wd, mirror="z")]
     leaves = {}
     for nm, s in (("left", -1), ("right", 1)):
@@ -526,7 +529,7 @@ def hall_shrine():
              "The middle door stands open into a bare room; its two leaves hinge on the jambs. Symmetry: x, roof also z.")
     return about, tags("shrine", ["shrine hall", "temple hall", "ancestral hall", "sadang", "temple"], "ground", mats,
                        parts={f"{n}_leaf": {"layers": [f"Wood_{n}"], "joint": "hinge", "pivot": [s*.615, 0, Z-.06], "axis": [0, 1, 0]} for n, s in (("left", -1), ("right", 1))}, setting=["temple"]), [
-        L("Stone", stone, .9), L("Wood", bounded(wood, [8.0, 7, 5.6], [0, 3.5, 0], W), .7), L("Plaster", bounded(plaster, [8.0, 7, 5.6], [0, 3.5, 0], PL), .9), L("Tile", bounded(tile, [8.0, 7, 5.6], [0, 3.5, 0], GT), .7), L("Wood_left", leaves["left"], .7), L("Wood_right", leaves["right"], .7)]
+        L("Stone", bounded(stone, [8.0, 7, 5.6], [0, 3.5, 0], ST), .9), L("Wood", bounded(wood, [8.0, 7, 5.6], [0, 3.5, 0], W), .7), L("Plaster", bounded(plaster, [8.0, 7, 5.6], [0, 3.5, 0], PL), .9), L("Tile", bounded(tile, [8.0, 7, 5.6], [0, 3.5, 0], GT), .7), L("Wood_left", leaves["left"], .7), L("Wood_right", leaves["right"], .7)]
 
 
 def house_courtyard():
