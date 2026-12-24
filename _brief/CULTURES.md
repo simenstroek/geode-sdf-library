@@ -62,6 +62,13 @@ The types with an empty `cells` in their `type.json` have no reference: the brie
 - Stone, mud and thatch need uneven edges and a few larger irregular shapes, never a smooth box or a perfect cone.
 - Empty and unlit: hearths, ovens, lanterns, chimneys and fountains get sockets instead of fire, smoke or water.
 
+## People and animals (no reference picture)
+- Static figures in a natural pose with weight in it: hips and shoulders tilted against each other, one leg carrying, head turned a little. Never a stiff T or a symmetric doll: build the body without the mirror, or mirror it first and then bend and turn the parts.
+- Adult people are 7 to 7.5 heads tall. Order: ribcage, pelvis, limbs as tapered blended masses, then hands with separate fingers that really grip what they hold, then clothes as their own thicker shells with folds and hems, then belts, jewellery and weapons.
+- Faces are small, so keep them simple and firm: brow, eye sockets with lids, nose, lips, chin, hair as a mass with grooves. Dignified people, no caricature. Skin, cloth, hair, metal and leather are layers of their own. Figures stand on their own feet; a thin base only where one is needed.
+- Animals: look for the real skeleton: shoulder blade, elbow, the backward hock, the belly line, the neck coming out of the chest. Fur is a few large tufts and grooves, not spikes.
+- Tag `depicts` only on statues, masks and models: a living person or animal `is` one (`is`: `warrior`, `bear`).
+
 ## Last check before the report
 Run `python tools/gates.py <type dir>:cNN ...` over ALL your final candidates (it reads the build results). Fix every FAIL (floating bits, size outside the limits, changed after its last build) and run it again until it says all pass. Never write "passes gates" without this.
 
