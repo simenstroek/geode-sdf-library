@@ -1,6 +1,6 @@
 # Handoff of the culture run (24 Dec 2026, 15:15 local)
 
-The run was stopped by the user so that another machine can take over. No builders are running and nothing is waiting to land. Read this first, then `RUN.md` (how the manager works), `CULTURES.md` (the builders' brief), `REFERENCE_PACKS.md` and `TAGS.md`.
+Written when the run was going to move to another machine; the user then let it go on at the first one (24 Dec, 17:40). Do not run it on two machines at once. The table and batches below are as of 15:15. Read this first, then `RUN.md` (how the manager works), `CULTURES.md` (the builders' brief), `REFERENCE_PACKS.md` and `TAGS.md`.
 
 ## Set up a new machine
 1. Clone this repo and `https://github.com/simenstroek/Geode` next to it, then `cargo build --release` in Geode (the run used commit 50d5c5a). Or set `GEODE_EXE` to a build. If the user works in Geode on the same machine, use a copy of the exe, so a rebuild does not get in the way. **Never start geode.exe without arguments or with `--version`: it opens the app.**
