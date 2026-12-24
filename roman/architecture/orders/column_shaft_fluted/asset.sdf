@@ -20,12 +20,12 @@
 			"resolution": 6,
 			"shapes": [
 				{
-					"name": "drum",
+					"name": "Shaft",
 					"hidden": false,
-					"type": "shape",
+					"type": "group",
 					"position": [
 						0.0,
-						2.8,
+						0.0,
 						0.0
 					],
 					"rotation": [
@@ -39,25 +39,18 @@
 						1.0
 					],
 					"color": [
-						0.8627450980392157,
-						0.8470588235294118,
-						0.803921568627451
+						0.8,
+						0.8,
+						0.8
 					],
 					"mode": "add",
 					"chamfer": false,
-					"blend": 0.02,
+					"blend": 0,
 					"blend_strength": 0.0,
+					"tint": false,
 					"mirror_x": false,
 					"mirror_y": false,
 					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "lathe",
-					"bevel": 0.0,
-					"round": 0.1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
 					"repeat_mode": "linear",
 					"linear_repeats": [
 						1,
@@ -72,1374 +65,353 @@
 					"radial_repeats": 1,
 					"radius": 1.5,
 					"repeat_axis": "x",
-					"profile": [
-						[
-							0.4,
-							-2.8
-						],
-						[
-							0.3833,
-							-0.933
-						],
-						[
-							0.3667,
-							0.933
-						],
-						[
-							0.35,
-							2.8
-						]
+					"children": [
+						{
+							"name": "shaft",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								1.4,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.8627450980392157,
+								0.8470588235294118,
+								0.8117647058823529
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.235,
+									-1.4
+								],
+								[
+									0.23471,
+									-1.08889
+								],
+								[
+									0.234,
+									-0.77778
+								],
+								[
+									0.23292,
+									-0.46667
+								],
+								[
+									0.23152,
+									-0.15556
+								],
+								[
+									0.22979,
+									0.15556
+								],
+								[
+									0.22777,
+									0.46667
+								],
+								[
+									0.22546,
+									0.77778
+								],
+								[
+									0.22287,
+									1.08889
+								],
+								[
+									0.22,
+									1.4
+								]
+							]
+						},
+						{
+							"name": "flutes",
+							"hidden": false,
+							"type": "group",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.8,
+								0.8,
+								0.8
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"tint": false,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"repeat_mode": "radial",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 24,
+							"radius": 0,
+							"repeat_axis": "y",
+							"children": [
+								{
+									"name": "flute",
+									"hidden": false,
+									"type": "spline",
+									"position": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.0,
+										1.0,
+										1.0
+									],
+									"color": [
+										0.8627450980392157,
+										0.8470588235294118,
+										0.8117647058823529
+									],
+									"mode": "add",
+									"chamfer": false,
+									"blend": 0,
+									"blend_strength": 0.0,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "sphere",
+									"curvature": 1,
+									"spline_behavior": "precise",
+									"children": [
+										{
+											"name": "",
+											"hidden": false,
+											"type": "control_point",
+											"position": [
+												0.0,
+												-0.07669,
+												0.23782
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												0.04662,
+												0.04662,
+												0.04662
+											],
+											"color": [
+												0.8,
+												0.8,
+												0.8
+											],
+											"smooth": false,
+											"tint": false
+										},
+										{
+											"name": "",
+											"hidden": false,
+											"type": "control_point",
+											"position": [
+												0.0,
+												0.5,
+												0.23714
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												0.0465,
+												0.0465,
+												0.0465
+											],
+											"color": [
+												0.8,
+												0.8,
+												0.8
+											],
+											"smooth": false,
+											"tint": false
+										},
+										{
+											"name": "",
+											"hidden": false,
+											"type": "control_point",
+											"position": [
+												0.0,
+												1.1,
+												0.235
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												0.04608,
+												0.04608,
+												0.04608
+											],
+											"color": [
+												0.8,
+												0.8,
+												0.8
+											],
+											"smooth": false,
+											"tint": false
+										},
+										{
+											"name": "",
+											"hidden": false,
+											"type": "control_point",
+											"position": [
+												0.0,
+												1.7,
+												0.23164
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												0.04542,
+												0.04542,
+												0.04542
+											],
+											"color": [
+												0.8,
+												0.8,
+												0.8
+											],
+											"smooth": false,
+											"tint": false
+										},
+										{
+											"name": "",
+											"hidden": false,
+											"type": "control_point",
+											"position": [
+												0.0,
+												2.3,
+												0.22717
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												0.04454,
+												0.04454,
+												0.04454
+											],
+											"color": [
+												0.8,
+												0.8,
+												0.8
+											],
+											"smooth": false,
+											"tint": false
+										},
+										{
+											"name": "",
+											"hidden": false,
+											"type": "control_point",
+											"position": [
+												0.0,
+												2.87818,
+												0.22264
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												0.04364,
+												0.04364,
+												0.04364
+											],
+											"color": [
+												0.8,
+												0.8,
+												0.8
+											],
+											"smooth": false,
+											"tint": false
+										}
+									]
+								}
+							]
+						}
 					]
-				},
-				{
-					"name": "flute0",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.391,
-						2.75,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						0.010276318090924719
-					],
-					"scale": [
-						0.096,
-						5.156267186621672,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute1",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.37185,
-						2.75,
-						0.12084999999999999
-					],
-					"rotation": [
-						-0.003181655207712831,
-						0.0,
-						0.00978229665020139
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute2",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.31635,
-						2.75,
-						0.2298
-					],
-					"rotation": [
-						-0.006047147812341597,
-						0.0,
-						0.008319966123006818
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute3",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.2298,
-						2.75,
-						0.31635
-					],
-					"rotation": [
-						-0.008319813997713615,
-						0.0,
-						0.006047357110613585
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute4",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.12084999999999999,
-						2.75,
-						0.37185
-					],
-					"rotation": [
-						-0.009782247135912333,
-						0.0,
-						0.0031818074443427063
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute5",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						2.75,
-						0.391
-					],
-					"rotation": [
-						-0.010276318090924719,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.096,
-						5.156267186621672,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute6",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.12084999999999999,
-						2.75,
-						0.37185
-					],
-					"rotation": [
-						-0.009782247135912333,
-						0.0,
-						-0.0031818074443427063
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute7",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.2298,
-						2.75,
-						0.31635
-					],
-					"rotation": [
-						-0.008319813997713615,
-						0.0,
-						-0.006047357110613585
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute8",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.31635,
-						2.75,
-						0.2298
-					],
-					"rotation": [
-						-0.006047147812341597,
-						0.0,
-						-0.008319966123006818
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute9",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.37185,
-						2.75,
-						0.12084999999999999
-					],
-					"rotation": [
-						-0.003181655207712831,
-						0.0,
-						-0.00978229665020139
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute10",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.391,
-						2.75,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						-0.010276318090924719
-					],
-					"scale": [
-						0.096,
-						5.156267186621672,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute11",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.37185,
-						2.75,
-						-0.12084999999999999
-					],
-					"rotation": [
-						0.003181655207712831,
-						0.0,
-						-0.00978229665020139
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute12",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.31635,
-						2.75,
-						-0.2298
-					],
-					"rotation": [
-						0.006047147812341597,
-						0.0,
-						-0.008319966123006818
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute13",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.2298,
-						2.75,
-						-0.31635
-					],
-					"rotation": [
-						0.008319813997713615,
-						0.0,
-						-0.006047357110613585
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute14",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.12084999999999999,
-						2.75,
-						-0.37185
-					],
-					"rotation": [
-						0.009782247135912333,
-						0.0,
-						-0.0031818074443427063
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute15",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						-0.0,
-						2.75,
-						-0.391
-					],
-					"rotation": [
-						0.010276318090924719,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.096,
-						5.156267186621672,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute16",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.12084999999999999,
-						2.75,
-						-0.37185
-					],
-					"rotation": [
-						0.009782247135912333,
-						0.0,
-						0.0031818074443427063
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute17",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.2298,
-						2.75,
-						-0.31635
-					],
-					"rotation": [
-						0.008319813997713615,
-						0.0,
-						0.006047357110613585
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute18",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.31635,
-						2.75,
-						-0.2298
-					],
-					"rotation": [
-						0.006047147812341597,
-						0.0,
-						0.008319966123006818
-					],
-					"scale": [
-						0.096,
-						5.156267657940636,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "flute19",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.37185,
-						2.75,
-						-0.12084999999999999
-					],
-					"rotation": [
-						0.003181655207712831,
-						0.0,
-						0.00978229665020139
-					],
-					"scale": [
-						0.096,
-						5.1562677261188465,
-						0.096
-					],
-					"color": [
-						0.8117647058823529,
-						0.792156862745098,
-						0.7450980392156863
-					],
-					"mode": "sub",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "foot",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						0.035,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.86,
-						0.07,
-						0.86
-					],
-					"color": [
-						0.8627450980392157,
-						0.8470588235294118,
-						0.803921568627451
-					],
-					"mode": "add",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 0.3,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "fillet",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						0.09,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.82,
-						0.039999999999999994,
-						0.82
-					],
-					"color": [
-						0.8627450980392157,
-						0.8470588235294118,
-						0.803921568627451
-					],
-					"mode": "add",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 0.2,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "neck_fillet",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						5.470000000000001,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.744,
-						0.040000000000000036,
-						0.744
-					],
-					"color": [
-						0.8627450980392157,
-						0.8470588235294118,
-						0.803921568627451
-					],
-					"mode": "add",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 0.2,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "astragal",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						5.53,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.79,
-						0.08000000000000007,
-						0.79
-					],
-					"color": [
-						0.8627450980392157,
-						0.8470588235294118,
-						0.803921568627451
-					],
-					"mode": "add",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 0.6,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
-				},
-				{
-					"name": "top",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						5.574999999999999,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						-0.0
-					],
-					"scale": [
-						0.72,
-						0.04999999999999982,
-						0.72
-					],
-					"color": [
-						0.8627450980392157,
-						0.8470588235294118,
-						0.803921568627451
-					],
-					"mode": "add",
-					"chamfer": false,
-					"blend": 0.02,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "cylinder",
-					"bevel": 0.0,
-					"round": 0.1,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
 				}
 			]
 		}
@@ -1464,7 +436,7 @@
 				1.0,
 				1.0
 			],
-			"roughness": 0.4,
+			"roughness": 0.45,
 			"metallic": 0,
 			"emissive": 0,
 			"ior": 1,

@@ -23,6 +23,9 @@ R0, R1 = .235, .22                                                # shaft radius
 def dark(c):
     """The joint tone of a kit colour (any other colour comes back unchanged)."""
     return DARK.get(c, c)
+def deep(c):
+    """A tone between a colour and its joint tone: sunk grounds behind carving."""
+    f = lambda x: [int(x[i:i+2], 16) for i in (1, 3, 5)]; return "#"+"".join(f"{round(.55*a+.45*b):02x}" for a, b in zip(f(c), f(dark(c))))
 def spl(n, pts, c, **k):
     """Spline through (x, y, z, radius) points, unblended."""
     return {"name": n, "points": [[round(float(v), 5) for v in p] for p in pts], "color": c, "blend": k.pop("blend", 0), "curvature": 1, **k}
@@ -101,16 +104,16 @@ def rosette(n, R, d, c, at=(0, 0, 0), petals=8, **k):
     ring_ = lambda nm, r, s, z, t: [ball(nm, [0, 0, z], [w*s, R*.72*s, t], c, repeat=rad(petals, r, "z")), ball(nm+"_dish", [0, 0, z+t*.62], [w*s*.62, R*.56*s, t*.8], c, mode="sub", repeat=rad(petals, r, "z"))]
     return grp(n, [grp("outer", ring_("petal", R*.64, 1, d*.30, d*.62)+[box("back", [0, 0, d], [3*R, 3*R, 2*d], c, mode="intersect")]),
                    grp("inner", ring_("leaf", R*.36, .62, d*.52, d*.56), rotate=[0, 0, 180/petals]), ball("button", [0, 0, d*.68], [R*.34, R*.34, d*.62], c)], at=at, **k)
-def palmette(n, w, h, d, c, at=(0, 0, 0), pairs=3, **k):
-    """Standing palmette (antefix, akroterion) facing +z, foot on `at`, back flat on z = 0: fanned lobes with a groove each, two scrolls, a foot."""
+def palmette(n, w, h, d, c, at=(0, 0, 0), pairs=3, scrolls=True, **k):
+    """Standing palmette (antefix, akroterion) facing +z, foot on `at`, back flat on z = 0: fanned lobes with a groove each, two scrolls (scrolls=False: none, for small ones in rows), a foot."""
     kids = []; y0 = h*.26
     for i in range(pairs+1):
-        a = math.radians(i*78/pairs); l = (h-y0)*(1-.36*(i/pairs)**1.3); wd = w*.235*(1-.08*i)
-        q = dict(rotate=[0, 0, -math.degrees(a)], **({"mirror": "x"} if i else {})); m = l*.58
+        a = math.radians(i*78/pairs); l = (h-y0)*(1-.36*(i/pairs)**1.3); wd = w*1.02/(pairs+1)*(1-.07*i)
+        q = dict(rotate=[0, 0, -math.degrees(a)], **({"mirror": "x"} if i else {})); m = l*.76
         kids.append(grp(f"lobe{i}", [ball("lobe", [0, l-m*.62, d*.30], [wd, 1.24*m, d*(1.15-.08*i)], c), ball("dish", [0, l-m*.62, d*.92], [wd*.55, 1.0*m, d*.62], c, mode="sub")], at=[0, y0, 0], **q))
     if pairs: kids = [kids[0]]+[grp("sides", [x], mirror=x.pop("mirror")) for x in kids[1:]]
-    kids += [ball("heart", [0, y0*1.05, d*.45], [w*.20, h*.17, d*.95], c),
-             scroll("scroll", w*.17, d*.8, c, at=[w*.25, h*.15, d*.4], turns=1.6, back=False, mirror="x"),
+    kids += [cyl("ground", [0, y0, d*.18], h*.16, d*.36, c, axis="z"), ball("heart", [0, y0, d*.50], [w*.26, h*.20, d], c), cyl("stem", [0, y0*.5, d*.3], w*.09, y0, c),
+             *([scroll("scroll", w*.17, d*.8, c, at=[w*.25, h*.15, d*.4], turns=1.6, back=False, mirror="x")] if scrolls else []),
              box("foot", [0, h*.035, d*.45], [w*.86, h*.07, d*.9], c, round=.15)]
     return grp(n, [grp("body", kids), box("back", [0, h/2, 2*d], [3*w, 3*h, 4*d], c, mode="intersect")], at=at, **k)
 
@@ -126,11 +129,11 @@ def scroll(n, R, t, c, at=(0, 0, 0), turns=2.4, eye=.17, rim=.092, lead=(), back
     pts = spiral(R*(1-rim), R*(eye+.07), turns); w = lambda i: R*rim*(1-.5*i/len(pts)); f = t/2
     a, b = pts[0], pts[round(len(pts)/turns/2)]; e, g = pts[round(len(pts)/turns/4)], pts[round(len(pts)/turns*.75)]
     cx, cy, r = (e[0]+g[0])/2, (a[1]+b[1])/2, ((e[0]-g[0])+(a[1]-b[1]))/4
-    line = [(x, y, f-R*rim*.35, R*rim) for x, y in lead]+[(x, y, f-w(i)*.35, w(i)) for i, (x, y) in enumerate(pts)]
+    line = [(x, y, f-R*rim*.6, R*rim) for x, y in lead]+[(x, y, f-w(i)*.4-R*rim*.2, w(i)+R*rim*.12) for i, (x, y) in enumerate(pts)]
     line = [(hand*x, *q) for x, *q in line]
-    return grp(n, [cyl("disc", [hand*cx, cy, 0], r, t-2*R*.24, c, axis="z"),
+    return grp(n, [cyl("disc", [hand*cx, cy, 0], r, t-2*R*.12, deep(c), axis="z"),
                    grp("rim", [spl("spiral", line, c, **({"mirror": "z"} if back else {})), box("faces", [0, 0, 0], [40*R, 40*R, t], c, mode="intersect")]),
-                   ball("eye", [0, 0, f-R*.24], [2*R*eye, 2*R*eye, R*.56], c, **({"mirror": "z"} if back else {}))], at=at, **k)
+                   ball("eye", [0, 0, f-R*.12], [2*R*eye, 2*R*eye, R*.34], c, **({"mirror": "z"} if back else {}))], at=at, **k)
 
 
 # ---- shafts and bases
@@ -186,7 +189,7 @@ def ionic_capital(n, r, c, w=None, h=None, eggs=22, at=(0, 0, 0), **k):
     w: half width over the scrolls (default 1.85 r), h: from the astragal's foot to the top (default 1.45 r). The scrolls hang below the ring."""
     w = w or 1.85*r; h = h or 1.45*r; V = w*.38; zf = r*1.20; t = r*.40; ab = h*.23; top = h-ab; X = w-V*.94; Y = top-V
     rm = .092; pts = spiral(V*(1-rm), V*.24, 2.4); inner = pts[round(len(pts)/2.4*.75)]            # the rim's inner side after 3/4 turn
-    band = grp("band", [box("web", [0, top-V*.42, 0], [2*X, V*.84, 2*zf-2*V*.24], c), S("cylinder", "sag", [0, top-V*2.02, 0], [3.0*X, 4*zf, 2*V*1.36], c, axis="z", mode="sub")])
+    band = grp("band", [box("web", [0, top-V*.42, 0], [2*X, V*.84, 2*zf-2*V*.12], deep(c)), S("cylinder", "sag", [0, top-V*2.02, 0], [3.0*X, 4*zf, 2*V*1.36], c, axis="z", mode="sub")])
     lines = grp("band_rims", [spl("low_rim", [(0, top-V*.76, zf-.004, V*.062), (X*.38, top-V*.80, zf-.004, V*.064), (X+inner[0]*1.02, Y+inner[1]+V*.18, zf-.004, V*.066), (X+inner[0], Y+inner[1], zf-.004, V*.07)], c, mirror="xz"),
                               box("faces", [0, 0, 0], [9, 9, 2*zf], c, mode="intersect")])
     vol = grp("scrolls", [grp("front", [scroll("scroll", V, t, c, lead=[(-X-.01, V*(1-rm)), (-X*.5, V*(1-rm))], back=False)], at=[X, Y, zf-t/2])], mirror="xz")
@@ -197,7 +200,7 @@ def ionic_capital(n, r, c, w=None, h=None, eggs=22, at=(0, 0, 0), **k):
     ye = top-V*.80-r*.30
     ech = [turned("astragal", [("r", r*.15, r*1.13), ("f", ye-r*.15+.01, r*1.04)], c), egg_ring("echinus", r*1.05, r*1.30, r*.36, eggs, c, at=[0, ye, 0]), cyl("core", [0, (ye+top)/2, 0], r*1.0, top-ye, c)]
     return grp(n, [*ech, band, lines, bol, vol, square("abacus", X*1.0, [("f", ab*.20, 0), ("o", ab*.45, .006, V*.17), ("f", ab*.35, V*.24)], c, b=zf*.95, at=[0, top, 0])], at=at, **k)
-def horned(n, a, prof, c, dip=.17, chop=.20, at=(0, 0, 0), **k):
+def horned(n, a, prof, c, dip=.19, chop=.22, at=(0, 0, 0), **k):
     """Four-horned abacus of half width a over its horns, sides curved in by dip*a, horns chopped by chop*a. prof: plain members (height, how far it is set back)."""
     y, kids = 0, []; s = a*dip; q = a*.92; R = (q*q+s*s)/(2*s)
     for i, (h, back) in enumerate(prof):
@@ -212,7 +215,7 @@ def corner_scrolls(n, D, V, t, c, top, stem=None, turns=2.1, at=(0, 0, 0), **k):
     lead = [(stem[0], stem[1]), (stem[0]+(X-stem[0])*.14, stem[1]+(Y+e-stem[1])*.58), (stem[0]+(X-stem[0])*.52, stem[1]+(Y+e-stem[1])*.93)] if stem else [(X*.30, Y+e), (X*.65, Y+e)]
     pts = spiral(e, V*.25, turns, step=40); m = len(pts); a, b, g = pts[round(m/turns/2)], pts[round(m/turns/4)], pts[round(m/turns*.75)]
     rim = lambda nm, s: spl(nm, [p3(u, y, s*f, rm) for u, y in lead]+[p3(X+x, Y+y, s*f, rm*(1-.45*i/m)) for i, (x, y) in enumerate(pts)], c, mirror="xz")
-    kids = [cyl("disc", [q*(X+(b[0]+g[0])/2), Y+(e+a[1])/2, q*(X+(b[0]+g[0])/2)], (b[0]-g[0]+e-a[1])/4, t-3.2*rm, c), rim("rim_front", 1), rim("rim_back", -1), ball("eye", [q*X, Y, q*X], [V*.36, V*.36, t*1.1], c, rotate=[0, -45, 0], mirror="xz")]
+    kids = [cyl("disc", [q*(X+(b[0]+g[0])/2), Y+(e+a[1])/2, q*(X+(b[0]+g[0])/2)], (b[0]-g[0]+e-a[1])/4, t-2.2*rm, deep(c)), rim("rim_front", 1), rim("rim_back", -1), ball("eye", [q*X, Y, q*X], [V*.36, V*.36, t*1.1], c, rotate=[0, -45, 0], mirror="xz")]
     d = kids[0]; kids[0] = grp("discs", [{**d, "at": [X+(b[0]+g[0])/2, d["at"][1], 0], "axis": "z", "mirror": "x"}, {**d, "name": "disc2", "at": [0, d["at"][1], X+(b[0]+g[0])/2], "axis": "x", "mirror": "z"}], rotate=[0, 45, 0])
     if stem: kids.append(spl("ribbon", [p3(u, y-rm*1.2, 0, t*.42) for u, y in lead]+[p3(X, Y+e-V*.30, 0, t*.40)], c, mirror="xz"))
     return grp(n, kids, at=at, **k)
@@ -224,12 +227,12 @@ def inner_scrolls(n, D, V, t, c, top, foot, at=(0, 0, 0), **k):
                           spl(nm+"_rim", [(*f(x, y, z), rm*(1.25 if i < 2 else 1-.4*i/(m+3))) for i, (x, y, z) in enumerate(line)], c, mirror="xz")]
     return grp(n, side("front", lambda x, y, z: [x, y, z])+side("side", lambda x, y, z: [z, y, x]), at=at, **k)
 def ionic_capital_diagonal(n, r, c, w=None, h=None, eggs=22, at=(0, 0, 0), **k):
-    """Four-sided Ionic capital: scrolls on the diagonals, curved-in faces with egg-and-dart, horned abacus of half width w (default 1.8 r), height h (default 1.45 r)."""
-    w = w or 1.8*r; h = h or 1.45*r; ab = h*.26; top = h-ab; V = h*.36
+    """Four-sided Ionic capital: scrolls on the diagonals, curved-in faces with egg-and-dart, horned abacus of half width w (default 1.62 r), height h (default 1.45 r)."""
+    w = w or 1.62*r; h = h or 1.45*r; ab = h*.22; top = h-ab; V = h*.42
     ye = top-r*.52
     return grp(n, [turned("astragal", [("r", r*.15, r*1.13), ("f", ye-r*.15+.01, r*1.04)], c), egg_ring("echinus", r*1.05, r*1.40, r*.36, eggs, c, at=[0, ye, 0]),
                    horned("web", w*.93, [(r*.20, .0)], c, dip=.22, chop=.24, at=[0, top-r*.17, 0]), cyl("core", [0, (ye+top)/2, 0], r, top-ye, c),
-                   corner_scrolls("scrolls", w*1.30, V, r*.34, c, top), horned("abacus", w, [(ab*.30, w*.10), (ab*.25, w*.06), (ab*.45, 0)], c, at=[0, top, 0])], at=at, **k)
+                   corner_scrolls("scrolls", w*1.44, V, r*.36, c, top), horned("abacus", w, [(ab*.30, w*.10), (ab*.25, w*.06), (ab*.45, 0)], c, at=[0, top, 0])], at=at, **k)
 
 
 # ---- acanthus
@@ -251,7 +254,7 @@ def acanthus(n, w, h, c, curl=.34, lean=.12, lobes=4, at=(0, 0, 0), **k):
     for i in reversed(range(lobes)):                # from the top down: each pair lies over the one above it
         t = .70*i/max(1, lobes-1); kids += lobe(f"lobe{i}", t+.02, w*.09, h*(.42-.02*i), w*.30, 46-5*i, 15)
     kids += lobe("tip_a", 1.02, w*.05, h*.28, w*.30, 62, 44, T*1.1)+lobe("tip_b", 1.15, w*.05, h*.32, w*.28, 28, 62, T*1.1)+lobe("tip", 1.25, 0, h*.32, w*.25, 0, 66, T*1.1)[:1]
-    rib = [(0, path(t)[0], path(t)[1]+w*.05, w*r) for t, r in ((0, .075), (.45, .07), (.85, .062), (1.2, .05))]
+    rib = [(0, path(t)[0], path(t)[1]+w*u, w*r) for t, u, r in ((0, .05, .078), (.45, .07, .075), (.85, .09, .070), (1.2, .06, .055))]
     return grp(n, [*kids, spl("midrib", rib, c)], at=at, **k)
 def leaf_rows(n, r, H, c, bell, count=8, at=(0, 0, 0), low=.50, high=.80, **k):
     """Two rings of `count` acanthus leaves round a bell: the lower ones low*H high, the upper ones up to high*H, standing between them. bell(y) gives its radius."""
@@ -264,8 +267,8 @@ def corinthian_capital(n, r, c, a=None, h=None, at=(0, 0, 0), composite=False, *
     a = a or 1.85*r; h = h or 2.5*r; ar = r*.17; ab = h*.13; top = h-ab; B = top-ar
     bell = lambda y: r*(1.0+.34*(max(0, y)/B)**2.6)
     kids = [cyl("astragal", [0, ar/2, 0], r*1.14, ar, c, round=1), lathe("bell", [0, ar+B/2, 0], [[round(bell(B*i/8), 5), round(B*i/8-B/2, 5)] for i in range(9)], c),
-            leaf_rows("leaves", r*1.0, B, c, bell, at=[0, ar, 0], **(dict(low=.40, high=.62) if composite else {}))]
-    flower = lambda s, d: grp("flowers", [grp("f", [rosette("flower", s, r*.22, c, petals=8)], repeat=rad(4, d))], at=[0, top+ab*.42, 0])
+            leaf_rows("leaves", r*1.0, B, c, bell, at=[0, ar, 0], **(dict(low=.45, high=.72) if composite else {}))]
+    flower = lambda s, d: grp("flowers", [grp("f", [rosette("flower", s, r*.22, c, petals=8)], repeat=rad(4, d))], at=[0, top+ab*.30, 0])
     if composite:
         V = h*.185; ye = top-r*.50
         kids += [egg_ring("echinus", r*1.12, r*1.46, r*.34, 22, c, at=[0, ye, 0]), cyl("echinus_roll", [0, ye-r*.02, 0], r*1.20, r*.11, c, round=1), horned("web", a*.93, [(r*.20, 0)], c, dip=.22, chop=.24, at=[0, top-r*.17, 0]),
@@ -273,7 +276,7 @@ def corinthian_capital(n, r, c, a=None, h=None, at=(0, 0, 0), composite=False, *
     else:
         V = h*.150
         kids += [corner_scrolls("scrolls", a*1.27, V, r*.30, c, top, stem=(r*1.05, ar+B*.50)), inner_scrolls("inner_scrolls", r*1.34, V*.74, r*.20, c, top-V*.08, ar+B*.55)]
-    kids += [horned("abacus", a, [(ab*.42, a*.10), (ab*.16, a*.06), (ab*.42, 0)], c, at=[0, top, 0]), flower(ab*.62, a*.80)]
+    kids += [horned("abacus", a, [(ab*.42, a*.10), (ab*.16, a*.06), (ab*.42, 0)], c, at=[0, top, 0]), flower(ab*.68, a*.795)]
     return grp(n, kids, at=at, **k)
 
 
@@ -337,7 +340,7 @@ def arch_ring(n, ri, ro, depth, c, stones=11, key=1.0, steps=2, at=(0, 0, 0), **
         roll = w*.12; zr = depth/2+g*.5*(steps-1)
         kids += [grp("roll", [{"name": "ring", "preset": "torus", "at": [0, 0, zr], "major": ri+w*.76, "minor": roll/2, "axis": "z", "color": c, "mirror": "z"}]), grp("lip", [tube("o", ro, depth+lip), tube("i", ro-w*.18, 9, mode="sub")])]
     else: kids.append(tube("ring", ro, depth))
-    kids += [tube("opening", ri, 9, mode="sub"), box("joints", [0, 0, 0], [w*3, .014, depth+2], dark(c), mode="seam", blend=.010, repeat=rad(2*stones, (ri+ro)/2, "z")),
+    kids += [tube("opening", ri, 9, mode="sub"), grp("joints", [box("joint", [0, 0, 0], [.012, w*3, 9], dark(c), repeat=rad(2*stones, (ri+ro)/2, "z"))], rotate=[0, 0, 90/stones], mode="seam", blend=.012),
              box("upper_half", [0, 2*ro, 0], [5*ro, 4*ro, 9], c, mode="intersect")]
     if key:
         a = math.pi/stones; hk = w*(1.16+.10*key); y = ri-w*.05+hk/2; wt = 2*(ri+w*1.1)*math.tan(a/2)*1.12; wb = 2*(ri-w*.05)*math.tan(a/2)*1.12
@@ -357,7 +360,7 @@ def tile_roof(n, W, D, H, c=TERRA, c2=TERRA_L, pitch=.5, row=.44, t=.045, antefi
     kids = [grp("rows", [tile], at=[0, l/2, 0], repeat=lin(1, m, 1, 0, s, 0)), box("under", [0, l/2, -.5], [W+1, 2*l, 1.0], c, mode="sub"), box("ends", [0, l/2, 0], [W, l, 2], c, mode="intersect")]
     slope_ = grp("slope", kids, at=[0, 0, D], rotate=[a-90, 0, 0])
     out = [slope_]
-    if antefix: out.append(grp("antefixes", [palmette("antefix", p*.50, p*.62, .07, c2, pairs=2)], at=[0, -t*.4, D-.035], repeat=lin(nx, sx=p)))
+    if antefix: out.append(grp("antefixes", [palmette("antefix", p*.56, p*.66, .08, c2, pairs=2, scrolls=False)], at=[0, 0, D-.012], repeat=lin(nx, sx=p)))
     return grp(n, out, at=at, **k)
 def ridge_tiles(n, W, r, c=TERRA_L, pitch=.5, at=(0, 0, 0), **k):
     """Row of half round ridge tiles along x with overlapping collars, `at` the middle of the ridge line."""
@@ -370,7 +373,7 @@ def baluster(n, h, r, c, at=(0, 0, 0), **k):
     """Turned baluster h high, belly radius r, with a square block at foot and head."""
     b = h*.10; H = h-2*b; pts = [(.62, 0), (.95, .05), (.60, .12), (.72, .17), (1, .30), (.92, .42), (.60, .62), (.42, .80), (.44, .86), (.78, .92), (.60, 1)]
     return grp(n, [lathe("body", [0, h/2, 0], [[round(r*x, 5), round(H*(y-.5), 5)] for x, y in pts], c), box("foot", [0, b/2, 0], [2*r, b, 2*r], c, round=.06), box("head", [0, h-b/2, 0], [2*r, b, 2*r], c, round=.06)], at=at, **k)
-def coffer(n, a, d, c, steps=((.80, .45), (.52, .85)), eggs=8, flower=True, at=(0, 0, 0), **k):
+def coffer(n, a, d, c, steps=((.80, .45), (.52, .85)), eggs=11, flower=True, at=(0, 0, 0), **k):
     """Square coffer of side a facing +z, its front frame at z = d, its back flat on z = 0: stepped square recesses (side as a share of a, depth as a share of d),
     egg-and-dart round the first step, a rosette in the middle. Turn it with rotate=[90, 0, 0] to face down from a ceiling (then its frame is at y = -d)."""
     kids = [box("slab", [0, 0, d/2], [a, a, d], c)]; z = d
@@ -378,7 +381,8 @@ def coffer(n, a, d, c, steps=((.80, .45), (.52, .85)), eggs=8, flower=True, at=(
         z = d*(1-q); kids.append(box(f"recess{i}", [0, 0, z+d/2], [a*s, a*s, d], c, mode="sub"))
         kids.append(box(f"bead{i}", [0, 0, (d*(1-steps[i-1][1]) if i else d)], [a*(s+.05), a*(s+.05), 1], dark(c), mode="seam", blend=a*.006))
     s, q = steps[0]; h = a*.075
-    if eggs:                                        # four mitred runs, the band's foot against the recess floor, its top towards the frame
-        w = a*s; kids.append(grp("eggs", [grp("side", [egg_dart("run", w, eggs, h, d*q*.55, c, at=[0, -w/2, 0]), box("mitre", [0, 0, 0], [w*.7071, w*.7071, 9], c, mode="intersect", rotate=[0, 0, 45], )], rotate=[0, 0, 0])], at=[0, 0, d*(1-q)-.004], repeat=rad(4, 0, "z")))
+    if eggs:                                        # four mitred runs, each band's top against the frame
+        w = a*s; kids.append(grp("eggs", [grp("side", [egg_dart("run", w, eggs, h, d*q*.55, c, at=[0, w/2-h, 0]), box("mitre", [0, w*.7071, 0], [w, w, 9], c, mode="intersect", rotate=[0, 0, 45])], rotate=[0, 0, 0])], at=[0, 0, d*(1-q)-.004], repeat=rad(4, 0, "z")))
+        kids.append(box("corner", [w/2-h*.6, w/2-h*.6, d*(1-q)+d*q*.30], [h*1.2, h*1.2, d*q*.62], c, round=.1, mirror="xy")); kids.append(ball("corner_boss", [w/2-h*.6, w/2-h*.6, d*(1-q)+d*q*.62], [h*.7, h*.7, d*q*.3], c, mirror="xy"))
     if flower: kids.append(rosette("rosette", a*steps[-1][0]*.38, d*.42, c, at=[0, 0, d*(1-steps[-1][1])-.004], petals=8))
     return grp(n, kids, at=at, **k)
