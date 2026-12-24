@@ -1,25 +1,77 @@
 {
  "id": "aqueduct_arch_tier",
- "name": "Aqueduct arch tier",
+ "name": "Aqueduct bay, two tiers",
  "culture": "roman",
  "category": "architecture/arches",
- "brief": "One modular bay of a Roman aqueduct arcade (like the Pont du Gard lower tier): two piers and the semicircular arch between them, with a flat top course (impost and cornice band) ready to take the next tier. Span (clear opening) about 4.5 m, pier width about 2.2 m, total height about 8 m, depth (through the wall) about 3 m. Voussoir arch ring slightly proud of the wall face, projecting impost mouldings where the arch springs, a plain cornice band on top. Make the bay symmetric and centred on x=0 so bays can be placed side by side at 4.5+2.2 = 6.7 m centres (the pier is split: each side of the bay includes half a pier). Layers: Stone (use Stone only; optionally a separate Concrete layer for a rubble core visible nowhere).",
+ "brief": "Roman: aqueduct bay, two tiers, about 10 m at its largest in real life. One big arch below, three small ones above, water channel on top; repeats sideways. Kit: walls 3 m long, 3 m high, .5 m thick, corner post 3.1 m; column bays 3 m from axis to axis, columns 3.6 m high and .45 m thick; warm travertine #c8b896, white marble #dcd8cf, red-brown brick #a4553a, terracotta tiles #b5603c.",
  "layers": [
-  "Stone"
+  "Travertine"
  ],
  "dims_m": [
-  7.208,
-  8.48,
-  4.876
+  6.673,
+  10.144,
+  2.402
  ],
- "elo": null,
- "picked_by": "reviewer",
- "elo_note": "within-type Swiss rating, 1000 = start; noisy, a quality floor not a fine ranking",
- "candidate": "c17",
- "candidates_passed": 17,
- "judge_model": "qwen3-vl:8b",
- "made": "2026-12-16",
+ "candidate": "c18",
+ "made": "2026-12-24",
  "human_checked": false,
- "previous_candidate": "c11",
- "fixed_for": "Keystone is too small"
+ "tags": {
+  "schema": 1,
+  "is": "aqueduct",
+  "aka": [
+   "aqueduct arch",
+   "arches",
+   "water bridge",
+   "viaduct"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Travertine": {
+    "material": "travertine"
+   }
+  },
+  "sockets": {
+   "left": {
+    "joins": "wall",
+    "at": [
+     -3.0,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "right": {
+    "joins": "wall",
+    "at": [
+     3.0,
+     0,
+     0
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "water": {
+    "for": "water",
+    "at": [
+     0,
+     9.25,
+     0
+    ],
+    "size": 0.7
+   }
+  }
+ }
 }
