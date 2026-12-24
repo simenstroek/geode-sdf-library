@@ -198,8 +198,8 @@ def bell_temple_indian():
     def link(n, y, turn_, w=.068, h=.082, c=BR):
         return grp(n, [box("o", [0, 0, 0], [w, h, .018], c, round=.9), box("i", [0, 0, 0], [w-.03, h-.032, .06], c, mode="sub", round=.9)], at=[0, y, 0], rotate=[0, turn_, 0])
     s += [link("yoke", .405, 15, .088, .072, BR_L), ball("curl", [.046, .392, 0], .032, BR_L, mirror="x")]
-    s += [link(f"link{i}", r4(.462+.052*i), 105 if i % 2 == 0 else 15) for i in range(3)]
-    s += [link("hook", .622, 15, .05, .07, BR_L), box("plate", [0, .662, 0], [.036, .026, .036], BR_L, round=.4)]
+    s += [link(f"link{i}", r4(.462+.052*i), 105 if i % 2 == 0 else 15) for i in range(2)]
+    s += [link("hook", .57, 15, .05, .07, BR_L), box("plate", [0, .61, 0], [.036, .026, .036], BR_L, round=.4)]
     clap = [rod("shank", (0, .29, 0), (0, .06, 0), .012, BR_D, .5), ball("knob", [0, .05, 0], [.064, .06, .064], BR), turn("point", [(0, 0), (.012, .012), (.016, .026), (.01, .035)], BR), hoop("eye", .292, .014, .012, BR_D)]
     about = "Mass: a turned brass bell with flaring lip, hollow. Added: lip and shoulder rolls, a ring of beads, a crown with a curled yoke, a short chain of links to a ceiling hook, a loose clapper hanging below the mouth."
     return about, tags("bell", ["temple bell", "ghanta", "hanging bell", "brass bell", "prayer bell"], "ceiling", {"Brass": M("brass", "polished", hollow=True), "Brass_clapper": M("brass")},
@@ -210,8 +210,8 @@ def incense_pierced():
     s = [turn("foot", [(.128, 0), (.134, .016), (.122, .030), (.096, .040), (.092, .052), (.058, .072), (.036, .105), (.032, .135), (.040, .158), (.062, .172)], BR),
          hoop("foot_bead", .016, .13, .02, BR_L), hoop("foot_step", .045, .092, .014, BR_L), hoop("knop", .145, .034, .022, BR_L),
          turn("bowl", [(.055, .165), (.11, .182), (.148, .208), (.166, .245), (.176, .288), (.184, .297)], BR), hoop("lip", .298, .176, .022, BR_L), hoop("chase", .245, .166, .008, BR_D),
-         turn("hollow", [(0, .20), (.09, .208), (.135, .235), (.155, .27), (.164, .35)], BR_IN, mode="sub")]
-    out = nspline([(.232, .112), (.27, .122), (.32, .113), (.37, .085), (.42, .048), (.455, .024)])
+         turn("hollow", [(0, .20), (.08, .208), (.108, .232), (.113, .25), (.15, .268), (.165, .35)], BR_IN, mode="sub")]
+    out = nspline([(.232, .114), (.27, .122), (.32, .113), (.37, .085), (.42, .048), (.455, .024)])
     lid = [turned("dome", out, .232, .455, BR, k=18), hoop("skirt", .296, out(.296), .018, BR_L),
            turn("inner", [(.098, .20), (.107, .27), (.097, .32), (.068, .37), (.03, .42), (0, .435)], BR_D, mode="sub")]
     for k, (y, n, d, off) in enumerate(((.335, 11, .036, 0), (.374, 9, .030, 20), (.408, 7, .022, 0))):

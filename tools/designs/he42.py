@@ -18,6 +18,9 @@ GL = lambda: M("roof_tile", finish=["glazed"])
 JT = "#7d5015"                       # joints in the ochre glaze
 def drop(k, *names): return [q for q in k if not any(q["name"].startswith(n) for n in names)]
 def lift(k, dz): return [{**q, "points": [[a, b, c+dz, r] for a, b, c, r in q["points"]]} if "points" in q else {**q, "at": [q["at"][0], q["at"][1], q["at"][2]+dz]} for q in k]
+def whisk(k, f=1.25, m=.019):
+    """Thicker whiskers: their ends came loose at small sizes."""
+    return [{**q, "points": [[a, b, c, max(r*f, m)] for a, b, c, r in q["points"]]} if q["name"] == "whisker" else q for q in k]
 def disc(n, at, r):
     """Round eave tile end facing +z without a radial repeat (quick to build inside repeated groups): rim, sunk field, four petals, boss."""
     return grp(n, [cyl("disc", [0, 0, 0], r, .05, OCH, axis="z", round=.08), cyl("field", [0, 0, .028], r*.76, .024, OCH_D, axis="z", mode="sub"), ball("petals", [0, 0, .010], [r*1.36, r*.40, .030], OCH_L), ball("petals2", [0, 0, .010], [r*.40, r*1.36, .030], OCH_L), cyl("boss", [0, 0, .016], r*.24, .028, OCH, axis="z", round=.4)], at=R(at))
@@ -61,10 +64,10 @@ def beam_dragon():
     for i, (y, l, dy) in enumerate(((.165, .62, .055), (.075, .80, .02), (-.02, .66, -.025), (-.115, .78, -.03), (-.205, .56, -.055))):
         k += lock(f"mane{i}", [(.175, y, -.02), (.215, y+.035+dy*.4, -.16), (.212, y-.030+dy*.8, -.02-l*.50), (.200, y+.028+dy, -.02-l*.78), (.180, y-.012+dy*1.1, -.02-l)], .046, P, side=(.8, .25, 0), **X)
     k += [q for i, l in enumerate((((.13, -.29, .10), (.150, -.37, .03), (.145, -.44, -.08)), ((.115, -.32, .23), (.130, -.41, .17), (.120, -.48, .06)), ((.080, -.32, .36), (.085, -.42, .31), (.075, -.50, .21)), ((.028, -.30, .48), (.030, -.40, .45), (.022, -.49, .36)))) for q in lock(f"beard{i}", l, .038, P, line=False, **X)]
-    k += [H("whisker", [(.120, .055, .60, .030), (.205, .055, .58, .026), (.265, .0, .48, .024), (.250, -.06, .36, .021), (.285, -.09, .26, .012)], P["E"], .004, **X)]
+    k += [H("whisker", [(.120, .055, .60, .032), (.200, .090, .57, .030), (.255, .050, .48, .027), (.262, -.045, .38, .025), (.262, -.060, .24, .023), (.262, .0, .14, .014)], P["D"], .004, **X)]
     yb = y0-.215; out = [bx("beam", -w/2, w/2, yb, yb+h, -.80, z0+.02, P["C"], .04), box("scarf", [0, yb+h/2, -.47], [1, 1, .010], P["G"], mode="seam", blend=.007),
                          bx("band", -w/2-.014, w/2+.014, yb-.014, yb+h+.014, -.60, -.545, P["D"], .1), grp("Head", k, at=[0, y0, z0], size=s)]
-    about = (f"Mass: a squared beam .28 x .40 (the section of beam_painted_chinese), its back end flat and square at z -.80 so that a beam goes on; underside at y {yb:.3f}, top at {yb+h:.3f}. The front end is carved: a dragon head in the round, a little larger than the timber, jaws apart round a dark throat, fangs, tongue, "
+    about = (f"Mass: a squared beam .28 x .40 (the section of beam_painted_chinese), its back end flat and square at z -.80 so that a beam goes on; underside at y {yb-.032:.3f}, top at {yb-.032+h:.3f}. The front end is carved: a dragon head in the round, a little larger than the timber, jaws apart round a dark throat, fangs, tongue, "
              "eyes under a lumpy brow, horns laid back on the beam's top, five long flame locks in waves along each side, beard and whiskers. A raised band and a joint behind the carving. One side built and mirrored.")
     return about, tags("beam", ["dragon beam", "dragon head", "beam end", "carved beam", "rafter end", "temple beam"], "surface", {"Wood": M("lumber", finish=["carved"])}, setting=["temple", "palace"], depicts="dragon"), [L("Wood", [grp("All", out, at=[0, -.032, 0])], .65)]
 
@@ -76,17 +79,17 @@ def relief_dragons():
     slab.append(grp("bead", [bx("o", -W+.196, W-.196, .196, 2*H-.196, -.02, .040, P["D"], .2), bx("i", -W+.222, W-.222, .222, 2*H-.222, -.5, .5, P["D"], mode="sub")]))
     zf = .012; k = []
     # the left dragon climbs: head high, body in an S, tail along the foot of the panel
-    a = [(-.84, .40, .120), (-1.10, .62, .130), (-1.46, .60, .142), (-1.66, .28, .148), (-1.48, -.06, .148), (-1.12, -.20, .146), (-.84, -.44, .140), (-.60, -.74, .126), (-.22, -.90, .100), (.16, -.86, .070), (.40, -.70, .036)]
+    a = [(-.84, .40, .120), (-1.10, .62, .130), (-1.46, .60, .142), (-1.66, .28, .148), (-1.48, -.06, .148), (-1.12, -.20, .146), (-.84, -.44, .140), (-.60, -.74, .126), (-.22, -.90, .100), (.14, -.92, .070), (.40, -.86, .036)]
     k += [grp("Body_l", dbody(a, P, -1, .015, step=1.38, t0=.22, fin=2.1, belly=1.5, fl=-.03)), *dleg("l_fore", [(-1.30, .60), (-1.42, .88), (-1.18, .98), (-1.04, .96)], -10, P, r=.092, cl=.13), *dleg("l_fore2", [(-1.36, -.10), (-1.02, .10), (-.80, .0), (-.64, -.06)], -15, P, r=.092, cl=.14, elbow=110),
           *dleg("l_hind", [(-.78, -.60), (-1.12, -.80), (-1.36, -.70), (-1.48, -.62)], 150, P, r=.092, cl=.13), *dleg("l_hind2", [(-.40, -.86), (-.32, -.56), (-.12, -.46), (-.01, -.45)], 0, P, r=.080, cl=.12)]
-    k += [grp("Head_l", [grp("h", drop(dhead(P), "incisor", "bridge2", "molar", "tine_front", "beard3"), rotate=[0, 90, 0])], at=[-.62, .42, .0], rotate=[0, 0, -8], size=.64)]
+    k += [grp("Head_l", [grp("h", [*drop(dhead(P), "incisor", "bridge2", "molar", "tine_front", "beard3", "whisker"), spl("whisker", [(.120, .055, .60, .034), (.150, .100, .72, .030), (.100, .060, .84, .026), (.060, .100, .96, .018)], P["E"], .004, mirror="x")], rotate=[0, 90, 0])], at=[-.62, .42, .0], rotate=[0, 0, -8], size=.64)]
     # the right dragon dives: head low and tilted up, tail along the top
     b = [(.94, -.14, .120), (1.14, -.44, .130), (1.46, -.52, .142), (1.68, -.24, .148), (1.56, .10, .148), (1.30, .28, .146), (1.26, .58, .140), (1.06, .84, .126), (.70, .92, .100), (.36, .84, .070), (.10, .90, .034)]
-    k += [grp("Body_r", dbody(b, P, 1, .015, step=1.38, t0=.22, fin=2.1, belly=1.5, fl=-.03)), *dleg("r_fore", [(1.20, -.50), (.98, -.78), (.76, -.74), (.62, -.70)], 165, P, r=.092, cl=.13), *dleg("r_fore2", [(1.56, -.42), (1.44, -.78), (1.22, -.92), (1.08, -.95)], 185, P, r=.088, cl=.12, elbow=-20),
+    k += [grp("Body_r", dbody(b, P, 1, .015, step=1.38, t0=.22, fin=2.1, belly=1.5, fl=-.03)), *dleg("r_fore", [(1.20, -.50), (.98, -.74), (.80, -.64), (.70, -.56)], 135, P, r=.092, cl=.13), *dleg("r_fore2", [(1.56, -.42), (1.44, -.78), (1.22, -.92), (1.08, -.95)], 185, P, r=.088, cl=.12, elbow=-20),
           *dleg("r_hind", [(1.28, .46), (1.60, .52), (1.74, .34), (1.80, .22)], -70, P, r=.090, cl=.11), *dleg("r_hind2", [(.80, .90), (.70, .60), (.50, .52), (.38, .52)], 190, P, r=.082, cl=.12, elbow=20)]
-    k += [grp("Head_r", [grp("h", drop(dhead(P), "incisor", "bridge2", "molar", "tine_front", "beard3"), rotate=[0, -90, 0])], at=[.74, -.02, .0], rotate=[0, 0, -16], size=.64)]
-    k += [*pearl("pearl", .02, .16, .135, P, (95, 150, 215, 30)), cloud("cloud1", -.42, 1.0, .62, P, 8), cloud("cloud2", .26, -.38, .50, P, 190, tail=False)]
-    cr = [cloud("c0", 0, .0, 1.15, P, 180, tail=False), *scroll("arm_a", .36, .10, .085, -1, 150, [(.33, .175), (.17, .15), (.0, .10)], P), *scroll("arm_b", -.36, .10, .085, 1, 30, [(-.33, .175), (-.17, .15), (.0, .10)], P)]
+    k += [grp("Head_r", [grp("h", [*drop(dhead(P), "incisor", "bridge2", "molar", "tine_front", "beard3", "whisker"), spl("whisker", [(.120, .055, .60, .034), (.150, .100, .72, .030), (.100, .060, .84, .026), (.060, .100, .96, .018)], P["E"], .004, mirror="x")], rotate=[0, -90, 0])], at=[.74, -.02, .0], rotate=[0, 0, -16], size=.64)]
+    k += [*pearl("pearl", .02, .16, .135, P, (95, 150, 215, 30)), cloud("cloud1", -.44, .98, .85, P, 8), cloud("cloud2", .30, -.44, .72, P, 175)]
+    cr = [cloud("c0", 0, .0, 1.15, P, 180, tail=False), *[q for sx, h, a0 in ((1, -1, 60), (-1, 1, 120)) for q in scroll(f"arm{sx}", sx*.285, -.185, .095, h, a0, None, P)+scroll(f"tip{sx}", sx*.430, -.330, .070, h, a0, None, P)]]
     cx, cy = (W-.222)/sc-.21, (H-.222)/sc-.21
     top = grp("ct", [grp("c", cr, at=[cx, cy, 0], rotate=[0, 0, -45])], mirror="x")
     k += [top, grp("bottom", [top], rotate=[0, 0, 180])]
@@ -108,15 +111,16 @@ def column_dragon():
     for i in range(1, n+1):
         q = i/n; path.append((x+L_*q, y+(y1-y)*q, float(np.interp(q, (0, .15, .65, .85, 1), (.126, .134, .130, .095, .036)))))
     slope = (y1-y)/L_; Y = lambda xx: y+(xx-x)*slope; c = 2*math.pi*rm
-    b = dbody(path, P, 1, .070, step=1.22, t0=.20, fin=2.0, belly=1.4, fl=.0)
+    b = dbody(path, P, 1, .070, step=1.34, t0=.20, fin=2.1, belly=1.55, fl=.0)
     b[0]["points"][0][2] += .16; b[0]["points"][1][2] += .06
     def leg(n, x0, pts, aim, **q): return dleg(n, [(x0+a, Y(x0)+d) for a, d in pts], aim, P, z=.03, **q)
     k = [*b, *leg("fore", .62, [(0, -.02), (.10, -.36), (.36, -.44), (.50, -.38)], 40, r=.088, cl=.13), *leg("fore2", 2.35, [(0, .05), (.22, .34), (.50, .30), (.62, .20)], -40, r=.088, cl=.13, elbow=140),
          *leg("hind", 3.35, [(0, -.04), (-.16, -.34), (.06, -.52), (.20, -.52)], 5, r=.088, cl=.13), *leg("hind2", 4.05, [(0, .05), (.24, .32), (.50, .28), (.62, .18)], -40, r=.080, cl=.12, elbow=130)]
     for i, (xx, dy, s, t) in enumerate(((1.45, .62, .62, 10), (1.95, -.62, .58, -15), (3.0, .60, .60, 12), (4.75, .62, .60, 5), (5.25, -.42, .62, 0))): k.append(cloud(f"cloud{i}", xx, Y(xx)+dy, s, P, t, tail=i % 2 == 0))
+    for i, (xx, yy, s, t) in enumerate(((x+L_-1.35, .78, .70, 0), (x+L_+.95, .80, .66, 0), (2.1, yh-.12, .66, 0))): k.append(cloud(f"low{i}", xx, yy, s, P, t))
     k.append(grp("Pearl", pearl("pearl", 0, 0, .10, P, (70, 130, 10)), at=[-.45, yh-.75, .02]))
     k = wrap(k, r0, rm)
-    k.append(grp("Head", dhead(P), at=R([.05, yh, r0+.30]), rotate=[10, 24, 0], size=.60))
+    k.append(grp("Head", whisk(dhead(P)), at=R([.05, yh, r0+.30]), rotate=[10, 24, 0], size=.60))
     drg = grp("Dragon", k, size=sc)
     about = ("Mass: a white marble column 3.4 m high on the axis (bays of 3 m), square plinth and abacus, a turned drum with twelve lotus petals (one, repeated), shaft .225 radius. High relief: one dragon winds round it in an even coil, two turns, tail at the foot, head in the round at the top turned out to the front. "
              "Its body keeps its thickness and tapers only at the tail; rows of tilted scales, belly plates on the lower edge, fin on the upper, four legs with five claws that grip the shaft, clouds and a flaming pearl between the coils. The relief is drawn flat and bent round the shaft.")
@@ -176,7 +180,7 @@ def ridge_beasts():
     out = [tiles]
     for i, (kd, s) in enumerate((("bird", .31), ("dragon", .315), ("lion", .325), ("horse", .315), ("fish", .315), ("bull", .32))): out.append(grp(kd.capitalize(), beast(kd), at=[.605-.248*i, .413, 0], rotate=[0, 90, 0], size=s))
     ymin = y0-(.39*sin(th))-.19*cos(th)
-    about = ("Glazed clay. Mass: 1.5 m of roof ridge, ends flat at x +-.75 so that copies and the roof run on: the same ridge as on roof_glazed_yellow (base .21 wide, band, roll of radius .10; its foot at y 1.14 there), with a strip of the slope on both sides, 39 degrees, five round tiles at the .30 pitch, petal end discs and pointed drips (one strip mirrored, tiles repeated). "
+    about = (f"Glazed clay. Mass: 1.5 m of roof ridge, ends flat at x +-.75 so that copies and the roof run on: the same ridge as on roof_glazed_yellow (base .21 wide, band, roll of radius .10; its foot is at y 1.14 there and at y {-ymin:.3f} here), with a strip of the slope on both sides, 39 degrees, five round tiles at the .30 pitch, petal end discs and pointed drips (one strip mirrored, tiles repeated). "
              "On the roll a file of six fired figures looks along +x: a crested bird leads, then a horned dragon, a curly lion, a winged horse, a dragon fish with its tail up and a bull; each modelled once, eyes, manes and scales in the same glaze.")
     return about, tags("roof_ridge", ["ridge beasts", "roof figures", "roof guardians", "glazed ridge", "roof charms", "chinese roof"], "roof", {"Tile": GL()}, setting=["temple", "palace"], depicts="animal"), [L("Tile", [grp("All", out, at=[0, round(-ymin, 3), 0])], .3)]
 
@@ -186,16 +190,16 @@ def ridge_end_dragon():
     flat = lambda n, pts, w, c=C: band(n, [(x, y, 0) for x, y, r in pts], w, .1, c, ax=2)
     def fl(n, pts, w, c=C):       # a tapering sweep with two flat faces, w thick
         p = np.array(pts); lo, hi = p[:, :2].min(0)-.4, p[:, :2].max(0)+.4; m = (lo+hi)/2; return grp(n, [spl("sweep", [(x, y, 0, r) for x, y, r in pts], c), box("faces", [*m, 0], [*(hi-lo), w], c, mode="intersect", round=.06)])
-    def rim(n, pts, z, r, c, side):   # a raised rim along one edge of a sweep, on both faces
+    def rim(n, pts, z, r, c, side):   # a raised rim along one edge of a sweep whose faces lie at +-z
         cv = curve([(x, y, 0, q) for x, y, q in pts]); out = []; I = np.linspace(2, len(cv)-3, 9).round().astype(int)
-        for i in I: d = cv[i+2, :2]-cv[i-2, :2]; d /= np.linalg.norm(d); o = np.array([-d[1], d[0]])*side; out.append((*(cv[i, :2]+o*(cv[i, 3]-r*.9)), z, r))
+        for i in I: d = cv[i+2, :2]-cv[i-2, :2]; d /= np.linalg.norm(d); o = np.array([-d[1], d[0]])*side; out.append((*(cv[i, :2]+o*(math.sqrt(max(0, cv[i, 3]**2-z*z))-r*.75)), z, r))
         return spl(n, out, c, **Z)
     body = [bx("foot", -.52, .50, 0, .085, -T-.045, T+.045, C, .05), bx("foot_step", -.495, .475, .08, .125, -T-.022, T+.022, D, .1), bx("block", -.46, .16, .10, .74, -T, T, C, .05), cyl("shoulder", [-.20, .70, 0], .26, 2*T, C, axis="z", round=.04), bx("back_edge", -.500, -.44, .125, .60, -T*.62, T*.62, D, .1)]
     tail = [(-.20, .62, .26), (-.36, .84, .175), (-.445, 1.03, .130), (-.41, 1.20, .118), (-.28, 1.265, .112)]
-    body += [fl("Tail", tail, .27), rim("rim_out", tail, .133, .019, D, 1), rim("rim_in", tail, .133, .019, D, -1), grp("curl_end", [cyl("boss", [0, 0, 0], .118, .33, C, axis="z", round=.08), spl("spiral", [(.112*(1-.075*i)*cos(20-50*i), .112*(1-.075*i)*sin(20-50*i), .168, .015) for i in range(11)], G, 0, mode="sub", **Z)], at=[-.265, 1.245, 0])]
-    for i, (x, y) in enumerate(((-.41, .79), (-.29, .79), (-.45, .89), (-.35, .89), (-.445, .985), (-.445, 1.08), (-.42, 1.165))): body.append(ball(f"bead{i}", [x, y, .135], [.072, .072, .05], E, **Z))
+    body += [fl("Tail", tail, .20), rim("rim_out", tail, .10, .017, D, 1), rim("rim_in", tail, .10, .017, D, -1), grp("curl_end", [cyl("boss", [0, 0, 0], .118, .27, C, axis="z", round=.08), spl("spiral", [(.112*(1-.075*i)*cos(20-50*i), .112*(1-.075*i)*sin(20-50*i), .138, .015) for i in range(11)], G, 0, mode="sub", **Z)], at=[-.265, 1.245, 0])]
+    for i, (x, y) in enumerate(((-.41, .79), (-.29, .79), (-.45, .89), (-.35, .89), (-.445, .985), (-.445, 1.08), (-.42, 1.165))): body.append(ball(f"bead{i}", [x, y, .10], [.072, .072, .05], E, **Z))
     horn = [(.06, .78, .120), (.115, .93, .100), (.115, 1.07, .075), (.06, 1.18, .042), (.00, 1.235, .013)]
-    body += [fl("Fin", horn, .20, C), rim("fin_rim", horn[:4], .098, .016, D, -1), rim("fin_rim2", horn[:4], .098, .016, D, 1)]
+    body += [fl("Fin", horn, .12, C), rim("fin_rim", horn[:3]+[(.085, 1.13, .062)], .06, .015, D, -1), rim("fin_rim2", horn[:3]+[(.085, 1.13, .062)], .06, .015, D, 1)]
     # the upper head from the kit, in the round, looks along +x over the ridge; lower jaw apart, one flank on each side of the ridge
     s = .80; yh = .655; xh = .06; up_ = drop(dhead(P), "jaw", "lip", "fang", "molar", "tongue", "beard", "throat", "whisker", "horn", "tine", "cheek", "crest", "mane3", "mane4")
     B_ = lambda n, pts, c=C, b=.004, **k: spl(n, pts, c, b, **k); X = dict(mirror="x")
@@ -208,17 +212,18 @@ def ridge_end_dragon():
     for i, (a, b, c) in enumerate((((.34, .175, .185), (.24, .105, .205), (.12, .150, .205)),)): jaw += lock(f"beard{i}", [a, b, c], .040, P, line=False, side=(0, 0, 1), **Z)
     # scrolls over both faces
     sp = lambda *a, **k: scroll(*a, P, z=T-.02, th=.09, **k)
-    curls = [*sp("s0", -.235, .44, .125, 1, 200, [(-.13, .37), (-.09, .30), (-.16, .20), (-.30, .16)]), *sp("s1", -.375, .255, .085, -1, 60, [(-.30, .30), (-.22, .27), (-.10, .36)]), *sp("s2", -.20, .215, .070, 1, 120, None), *sp("s3", -.40, .60, .080, 1, 20, [(-.33, .56), (-.30, .66), (-.20, .74)]), *sp("s4", -.06, .175, .055, -1, 90, None)]
+    curls = [*sp("s0", -.215, .42, .130, 1, 200, None), *sp("s1", -.375, .275, .085, -1, 60, None), *sp("s2", -.215, .215, .075, 1, 120, None), *sp("s3", -.385, .585, .080, 1, 20, None), *sp("s4", -.03, .205, .062, -1, 90, None)]
+    for i, l in enumerate((((-.12, .17), (-.075, .30), (-.05, .40), (-.09, .52)), ((.04, .17), (.03, .30), (.06, .40), (.05, .50)), ((-.44, .17), (-.36, .16), (-.29, .165), (-.27, .30)), ((-.35, .36), (-.375, .43), (-.40, .47), (-.345, .52)))): curls += lock(f"wisp{i}", [(*q, T) for q in l], .030, P, line=i < 2, side=(0, 0, 1))
     relief = grp("Curls", curls, mirror="z")
     slot = bx("ridge_slot", -.02, 1, -.1, .445, -.130, .130, G, mode="sub")
-    nub = [spl("back_curl", [(-.44, .50, 0, .10), (-.53, .60, 0, .085), (-.54, .70, 0, .055), (-.48, .74, 0, .03)], D, .01)]
+    nub = [fl("Back_curl", [(-.42, .40, .10), (-.49, .49, .085), (-.525, .60, .060), (-.505, .70, .028)], .16, D), cyl("back_boss", [-.505, .345, 0], .060, .20, D, axis="z", round=.1)]
     about = ("Glazed clay, a flat body .38 thick standing on a stepped foot, 1.05 wide and 1.35 high; both faces alike (built once, mirrored in z). It bites the ridge: the mouth opens to +x and is cut out .26 wide and .445 high, .30 deep, so that the ridge of roof_glazed_yellow (.24 wide, .425 high from its foot at y 1.14) runs in between the two flanks of the lower jaw, "
              "under the upper jaw with its fangs. Head in the round with brow, eyes, horns and flame locks; behind it the back rises into a tail that curls forward, with raised rims, bosses and a spiral end; a pointed fin stands over the brow; spiral clouds on both faces. Turn it half round for the other end.")
     return about, tags("ridge_end", ["chiwen", "dragon ridge end", "roof dragon", "ridge ornament", "roof finial", "owl tail"], "roof", {"Tile": GL()}, setting=["temple", "palace"], depicts="dragon"), [L("Tile", [grp("All", [*body, *nub, relief, head, *jaw, slot, floor(OCH_D)])], .3)]
 
 # ================================================================ roof corner
 def roof_corner_upturned():
-    """Built with the hip along local +z: one slope, folded by the mirror in x; the whole then turned so that the corner looks to +x +z."""
+    """Built with the hip along local +z: one slope, folded by the mirror in x; the whole then turned so that the corner looks to -x +z."""
     P = DR; A0 = -.95; ZE, YR, YE = .98, 1.22, .30; LIFT, OUT = .46, .30; W = ZE+OUT-A0
     B = ZE-A0; hh = YR-YE; ch = math.hypot(B, hh); sg = .150; RS = ch*ch/(8*sg)+sg/2
     zc, yc = (A0+ZE)/2+hh/ch*(RS-sg), (YR+YE)/2+B/ch*(RS-sg)              # centre of the slope's arc
@@ -251,15 +256,15 @@ def roof_corner_upturned():
     top = [(x, y+.245, z) for x, y, z in base]; end = [(0, yt+.36, dc+.16), (0, yt+.56, dc+.32), (0, yt+.80, dc+.40), (0, yt+.98, dc+.38)]
     hip += [spl("hip_roll", [(*p, .085) for p in top]+[(*p, r) for p, r in zip(end, (.082, .070, .052, .030))], OCH), ball("tip", [0, yt+1.0, dc+.36], [.085, .085, .11], OCH_L)]
     for i, d in enumerate((-.95, -.50, -.05, .40, .85, 1.30)): sl = math.degrees(math.atan2(yh(d+.05)-yh(d-.05), .1)); hip.append(cyl(f"collar{i}", R([0, yh(d)+.245, d]), .097, .045, OCH_L, round=.2, rotate=R([90-sl, 0, 0])))
-    hip.append(grp("corner_tile", [disc("disc", [0, 0, 0], .115)], at=R([0, yt+.03, dc+.14]), rotate=[-12, 0, 0]))
+    zd = dc+.225; hip += [cyl("corner_disc", R([0, yt+.10, zd]), .115, .06, OCH, axis="z", round=.08), cyl("corner_ring", R([0, yt+.10, zd]), .085, .068, OCH_D, axis="z"), cyl("corner_ring2", R([0, yt+.10, zd]), .070, .076, OCH_L, axis="z", round=.1), ball("corner_boss", R([0, yt+.10, zd+.03]), [.07, .07, .05], OCH_D)]
     figs = []
     for kd, d, s in (("bird", 1.52, .30), ("lion", 1.20, .30), ("horse", .88, .30)): sl = math.degrees(math.atan2(yh(d-.1)-yh(d+.1), .2)); figs.append(grp(kd.capitalize(), beast(kd), at=R([0, yh(d)+.312, d]), rotate=R([sl*.8, 0, 0]), size=s))
-    dg = .42; yb = yh(dg)+.30; hd = drop(dhead(P), "incisor", "molar", "beard0", "beard2", "tine_front")
+    dg = .42; yb = yh(dg)+.30; hd = drop([{**q, "points": [[a, b, c, max(t, .024)] for a, b, c, t in q["points"]]} if "points" in q and q.get("mode") != "sub" else q for q in whisk(dhead(P))], "incisor", "molar", "beard0", "beard2", "tine_front")
     figs += [grp("Guardian", [bx("block", -.115, .115, -.16, .06, -.16, .15, OCH, .05), bx("block_band", -.135, .135, .05, .085, -.18, .17, OCH_L, .2), spl("neck", [(0, .05, -.02, .125), (0, .19, -.05, .110), (0, .33, -.02, .10)], OCH), *[ball(f"plate{i}", [0, .12+.075*i, .095-.008*i], [.15, .095, .045], P["E"], rotate=[-10, 0, 0]) for i in range(3)], grp("Head", hd, at=[0, .40, .03], rotate=[2, 0, 0], size=.42)], at=R([0, yb, dg]))]
     beam_ = [rod("hip_beam", (0, yh(-.9)-.22, -.9), (0, yh(1.0)-.24, 1.0), .085, TIMB, .06), grp("hip_nose", [box("bar", [0, 0, 0], [.15, .17, .95], TIMB, round=.05), box("slant", [0, -.14, .47], [.5, .16, .5], "#a97c54", mode="sub", rotate=[-28, 0, 0])], at=R([0, yh(1.32)-.23, 1.28]), rotate=R([-math.degrees(math.atan2(yh(1.6)-yh(1.0), .6)), 0, 0]))]
     cut = lambda c: grp("ends", [bx("e", A0, 4, -2, 5, A0, 4, c)], rotate=[0, -45, 0], mode="intersect")
-    T_ = grp("All", [fold("Slopes", tile, OCH), grp("Hip", hip+[cut(OCH)]), *figs], rotate=[0, 45, 0]); W_ = grp("All", [fold("Eaves", wood, TIMB), grp("HipBeam", beam_+[cut(TIMB)])], rotate=[0, 45, 0])
-    about = ("Corner of a hip roof, the corner to +x +z; same frame as roof_glazed_yellow (ridge line at y 1.22, eave at y .30, z .98, tiles at the .30 pitch, plate at .10 to .26). Cut flat at x -.95 and z -.95: a roof section goes on at each side (its end at x -.95, or turned 90 degrees at z -.95), or four corners make a pavilion roof. "
+    T_ = grp("All", [fold("Slopes", tile, OCH), grp("Hip", hip+[cut(OCH)]), *figs], rotate=[0, -45, 0]); W_ = grp("All", [fold("Eaves", wood, TIMB), grp("HipBeam", beam_+[cut(TIMB)])], rotate=[0, -45, 0])
+    about = ("Corner of a hip roof, the corner to -x +z; same frame as roof_glazed_yellow (ridge line at y 1.22, eave at y .30, z .98, tiles at the .30 pitch, plate at .10 to .26). Cut flat at x .95 and z -.95: a roof section goes on at each side (its end at x .95, or turned 90 degrees at z -.95), or four corners make a pavilion roof. "
              "Mass: each slope is the shell between two big ellipsoids, hollow in section and lifted .46 at the corner, its eave swinging out .30; one slope built and folded over the diagonal. On it round tiles with petal discs and drips; a hip ridge in three courses that sweeps up into a horn; on it a dragon guardian and three glazed figures: horse, lion, lead bird. Below: boards, rafters that fan to the corner, plates that cross, a hip beam.")
     return about, tags("roof_corner", ["upturned eaves", "flying eaves", "roof corner", "pagoda roof corner", "hip roof corner", "chinese roof"], "roof", {"Tile": GL(), "Wood": M("lumber")}, setting=["temple", "palace"]), [L("Tile", [T_], .3), L("Wood", [W_], .75)]
 
