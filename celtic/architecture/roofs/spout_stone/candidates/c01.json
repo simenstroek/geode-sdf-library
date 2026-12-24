@@ -1,0 +1,499 @@
+{
+ "about": "Mass: a squared wall stone carrying a long open trough with a rounded belly, its channel cut along the top and through the lip. Chipped corners, moss. Water socket at the lip.",
+ "tags": {
+  "schema": 1,
+  "is": "spout",
+  "aka": [
+   "water spout",
+   "gargoyle spout",
+   "stone spout",
+   "drain spout",
+   "fountain spout"
+  ],
+  "mount": "wall",
+  "layers": {
+   "Stone": {
+    "material": "stone",
+    "condition": [
+     "mossy"
+    ]
+   }
+  },
+  "setting": [
+   "castle",
+   "temple",
+   "town"
+  ],
+  "sockets": {
+   "water": {
+    "for": "water",
+    "at": [
+     0,
+     0.2,
+     0.68
+    ],
+    "dir": [
+     0,
+     -0.3,
+     1
+    ],
+    "size": 0.12
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "block",
+     "brush": "cube",
+     "at": [
+      0,
+      0.25,
+      -0.02
+     ],
+     "size": [
+      0.52,
+      0.5,
+      0.22
+     ],
+     "color": "#8f8d84",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "chip0",
+     "brush": "cube",
+     "at": [
+      -0.27,
+      0.51,
+      0
+     ],
+     "size": [
+      0.09,
+      0.09,
+      0.5
+     ],
+     "color": "#6f6e66",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "name": "chip1",
+     "brush": "cube",
+     "at": [
+      0.27,
+      0.01,
+      0
+     ],
+     "size": [
+      0.07,
+      0.07,
+      0.5
+     ],
+     "color": "#6f6e66",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "name": "chip2",
+     "brush": "cube",
+     "at": [
+      0.265,
+      0.5,
+      0
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.5
+     ],
+     "color": "#6f6e66",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "name": "crack",
+     "brush": "cube",
+     "at": [
+      -0.14,
+      0.42,
+      0.09
+     ],
+     "size": [
+      0.008,
+      0.18,
+      0.03
+     ],
+     "color": "#6f6e66",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      0,
+      35
+     ]
+    },
+    {
+     "name": "haunch",
+     "brush": "cube",
+     "at": [
+      0,
+      0.11,
+      0.12
+     ],
+     "size": [
+      0.2,
+      0.14,
+      0.2
+     ],
+     "color": "#8f8d84",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "spout",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "belly",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.21,
+        0.35000000000000003
+       ],
+       "size": [
+        0.3,
+        0.66,
+        0.3
+       ],
+       "color": "#99978d",
+       "round": 0.08,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "sides",
+       "brush": "cube",
+       "at": [
+        0,
+        0.275,
+        0.35000000000000003
+       ],
+       "size": [
+        0.3,
+        0.14,
+        0.66
+       ],
+       "color": "#99978d",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.235,
+        0.42
+       ],
+       "size": [
+        0.164,
+        0.66,
+        0.164
+       ],
+       "color": "#6f6e66",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "open",
+       "brush": "cube",
+       "at": [
+        0,
+        0.33,
+        0.42
+       ],
+       "size": [
+        0.164,
+        0.19,
+        0.66
+       ],
+       "color": "#6f6e66",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "moss0",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "m0",
+       "brush": "sphere",
+       "at": [
+        0.1154,
+        0.0466,
+        0.09
+       ],
+       "size": [
+        0.0494,
+        0.0348,
+        0.0149
+       ],
+       "color": "#6c7452",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m1",
+       "brush": "sphere",
+       "at": [
+        0.1544,
+        0.0589,
+        0.09
+       ],
+       "size": [
+        0.0455,
+        0.0321,
+        0.0138
+       ],
+       "color": "#6c7452",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m2",
+       "brush": "sphere",
+       "at": [
+        0.196,
+        0.0634,
+        0.09
+       ],
+       "size": [
+        0.0515,
+        0.0363,
+        0.0156
+       ],
+       "color": "#6c7452",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m3",
+       "brush": "sphere",
+       "at": [
+        0.2285,
+        0.0522,
+        0.09
+       ],
+       "size": [
+        0.0625,
+        0.0441,
+        0.0189
+       ],
+       "color": "#6c7452",
+       "round": 0,
+       "blend": 0.012
+      }
+     ]
+    },
+    {
+     "name": "moss1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "m0",
+       "brush": "sphere",
+       "at": [
+        -0.0161,
+        0.156,
+        0.2276
+       ],
+       "size": [
+        0.0304,
+        0.0108,
+        0.0728
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m1",
+       "brush": "sphere",
+       "at": [
+        -0.0163,
+        0.156,
+        0.2936
+       ],
+       "size": [
+        0.0354,
+        0.0126,
+        0.085
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m2",
+       "brush": "sphere",
+       "at": [
+        -0.0132,
+        0.156,
+        0.364
+       ],
+       "size": [
+        0.0288,
+        0.0103,
+        0.0691
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m3",
+       "brush": "sphere",
+       "at": [
+        -0.0067,
+        0.156,
+        0.419
+       ],
+       "size": [
+        0.0347,
+        0.0124,
+        0.0832
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      }
+     ]
+    },
+    {
+     "name": "moss2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "m0",
+       "brush": "sphere",
+       "at": [
+        0.1389,
+        0.17,
+        0.1244
+       ],
+       "size": [
+        0.0141,
+        0.0451,
+        0.0775
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m1",
+       "brush": "sphere",
+       "at": [
+        0.1501,
+        0.17,
+        0.1784
+       ],
+       "size": [
+        0.0147,
+        0.0469,
+        0.0806
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m2",
+       "brush": "sphere",
+       "at": [
+        0.1408,
+        0.17,
+        0.236
+       ],
+       "size": [
+        0.0107,
+        0.0342,
+        0.0587
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "m3",
+       "brush": "sphere",
+       "at": [
+        0.1434,
+        0.17,
+        0.281
+       ],
+       "size": [
+        0.0097,
+        0.0309,
+        0.0532
+       ],
+       "color": "#727b4c",
+       "round": 0,
+       "blend": 0.012
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

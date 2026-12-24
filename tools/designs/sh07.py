@@ -23,9 +23,9 @@ BL = ("#879a4a", "#96a654", "#788c40")
 def clump(n, at, rng, s=1.0, m=5):
     kids = []
     for i in range(m):
-        a = i*2*math.pi/m+rng.uniform(-.4, .4); h = rng.uniform(.19, .31)*s*(1.25 if i == 0 else 1); t = 0 if i == 0 else rng.uniform(14, 30)
+        a = i*2*math.pi/m+rng.uniform(-.4, .4); h = rng.uniform(.22, .36)*s*(1.25 if i == 0 else 1); t = 0 if i == 0 else rng.uniform(14, 30)
         r = 0 if i == 0 else .055*s
-        kids.append(box(f"blade{i}", R([r*math.cos(a), h*.42, r*math.sin(a)]), R([.085*s, h, .06*s]), BL[i % 3], cone=.82, rotate=R([t*math.sin(a), 0, -t*math.cos(a)])))
+        kids.append(box(f"blade{i}", R([r*math.cos(a), h*.42, r*math.sin(a)]), R([.1*s, h, .075*s]), BL[i % 3], cone=.66, rotate=R([t*math.sin(a), 0, -t*math.cos(a)])))
     return grp(n, kids, at=R(at))
 def sod_mass(n, x0, x1, z0, z1, rng, edges=("front", "left", "right"), th=.20, hang=.06, step=.62, clip=None):
     """One thick soft mat over x0..x1, z0..z1 lying on y = 0, with swelling lumps and a ragged hanging edge."""
@@ -60,13 +60,13 @@ def sod_roof(ln, hw, H, ey, rng, lift=.0, th=.22):
     def put(x, z, s=1.0):
         nonlocal k
         p = world(x, th*.85+lift, z); g.append(clump(f"tuft{k}", p, rng, s)); k += 1
-    for x in np.arange(-ln/2+.22, ln/2-.15, .46): put(x+rng.uniform(-.1, .1), sl-.08+rng.uniform(-.06, .04), rng.uniform(.8, 1.05))
-    n = int(ln/1.1)
+    for x in np.arange(-ln/2+.2, ln/2-.15, .38): put(x+rng.uniform(-.1, .1), sl-.08+rng.uniform(-.06, .04), rng.uniform(.8, 1.05))
+    n = int(ln/.75)
     for i in range(n):
         cx = -ln/2+(i+.5)*ln/n+rng.uniform(-.25, .25); cz = sl*(.3 if i % 2 else .62)+rng.uniform(-.12, .12)
         for dx, dz in ((0, 0), (.19, .11), (-.14, .17)): put(cx+dx, cz+dz, rng.uniform(.75, 1.1))
     grass = [grp("slopes", g, mirror="z")]
-    for i, x in enumerate(np.arange(-ln/2+.3, ln/2-.2, .48)): grass.append(clump(f"crown{i}", [x+rng.uniform(-.08, .08), top+th*1.75, rng.uniform(-.05, .05)], rng, rng.uniform(.8, 1.1)))
+    for i, x in enumerate(np.arange(-ln/2+.3, ln/2-.2, .48)): grass.append(clump(f"crown{i}", [x+rng.uniform(-.08, .08), top+th*1.5, rng.uniform(-.05, .05)], rng, rng.uniform(.8, 1.1)))
     return turf, grass
 def TM(**k): return {"Turf": M("turf", hollow=True), "Grass": M("grass"), **k}
 
@@ -83,7 +83,7 @@ def cabin_sod():
 
 @design("norse/architecture/fences/rampart_earth")
 def rampart_earth():
-    rng = random.Random(62); EA, EA_D, EA_L = "#7d5c40", "#634630", "#91704e"
+    rng = random.Random(62); EA, EA_D, EA_L = "#7d5c40", "#715238", "#886749"
     def prism(n, pts, c, ln=3.0, **k): return turn(n, [poly("p", [(-z, y) for z, y in pts], ln, c, soft=.01)], 90, **k)
     clip = lambda: box("ends", [0, 1, 0], [3.0, 4, 6], EA, mode="intersect")
     clods = []
@@ -155,7 +155,7 @@ def tower_watch_thatch():
                 box("girt_lo", [0, .5, a], [2*a+.3, .14, .13], WL, round=.2), box("girt_hi", [0, 2.58, b], [2*b+.34, .14, .13], WL, round=.2),
                 box("rim", [0, 2.98, 1.14], [2.42, .2, .16], W, round=.15),
                 box("rail", [0, 3.95, .93], [1.9, .12, .13], WL, round=.3), box("rail_lo", [0, 3.2, .93], [1.9, .09, .1], WD),
-                box("baluster", [-.66, 3.56, .93], [.11, .78, .07], W, repeat=lin(7, 1, 1, .22)),
+                box("baluster", [0, 3.56, .93], [.11, .78, .07], W, repeat=lin(7, 1, 1, .22)),
                 box("eave_beam", [0, 4.78, .9], [2.06, .13, .13], WD)]
         if ang == 180: face = [s for s in face if s["name"] not in ("x1", "x2")]+[]
         wood.append(turn(f"face{k}", face, ang))
@@ -164,12 +164,12 @@ def tower_watch_thatch():
     for i in range(9):
         t = (i+1)/10; wood.append(rod(f"rung{i}", (-.3, 3.1*t, -2.0+.86*t), (.3, 3.1*t, -2.0+.86*t), .045, WD))
     def tier(n, y, ro, ri, h, c, teeth):
-        return grp(n, [lathe("cone", [0, 0, 0], [[0, y-.02], [ro*.9, y], [ro, y+.04], [ro*.93, y+.17], [ri, y+h], [0, y+h+.12]], c),
-                       grp("notches", [box("n", [0, y, 0], [.09, .26, .2], TH_D, rotate=[0, 0, 45])], repeat=rad(teeth, ro*.99), mode="sub"),
+        return grp(n, [lathe("cone", [0, 0, 0], [[ro*.9, y], [ro, y+.05], [ro*.93, y+.14], [ri, y+h], [.02, y+h+.08]], c),
+                       grp("notches", [box("n", [0, y, 0], [.17, .3, .24], TH_D, rotate=[0, 0, 45])], repeat=rad(teeth, ro*.99), mode="sub"),
                        box("straw", [0, y+h*.45, 0], [.022, h*1.3, .05], TH_D, mode="sub", repeat=rad(teeth*2, ro*.9*.62+ri*.38))])
-    roofs = [tier("t0", 4.72, 1.66, .98, .5, TH, 30), tier("t1", 5.14, 1.24, .6, .46, TH_L, 24), tier("t2", 5.52, .84, .06, .7, TH, 18),
-             cyl("knot", [0, 6.3, 0], .13, .2, TH_D, round=.5)]
-    cap = [cyl("finial", [0, 6.46, 0], .06, .24, WD, round=.3)]
+    roofs = [tier("t0", 4.72, 1.68, .9, .6, TH, 22), tier("t1", 5.18, 1.22, .5, .62, TH_L, 17), tier("t2", 5.68, .74, .05, .72, TH, 11),
+             cyl("knot", [0, 6.38, 0], .11, .18, TH_D, round=.5)]
+    cap = [cyl("finial", [0, 6.55, 0], .06, .26, WD, round=.3)]
     stone = [ball(f"pad{i}", [sx*1.24, .02, sz*1.24], [.5, .24, .48], ST_D if i % 2 else ST) for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
     stone.append(box("ground", [0, -1, 0], [6, 2, 6], ST, mode="sub"))
     return ("Mass: a lookout on four splayed log legs with crossed braces, a railed platform with four roof posts, a round thatch roof in three ragged tiers, a ladder at the back.",
@@ -289,17 +289,17 @@ def block(n, x0, x1, y0, y1, d, rng, c=None, gap=.014):
 
 @design("celtic/architecture/windows/window_lancet")
 def window_lancet():
-    rng = random.Random(3); a = .28; sp = 1.17; t = .22; Ra = 2*a; D = .5
+    rng = random.Random(3); a = .28; sp = 1.07; t = .22; Ra = 2*a; D = .5
     stone = [block("sill", -.52, .52, 0, .27, D+.06, rng, CS[2])]
-    hs = [(.27, .58), (.58, .87), (.87, sp)]
+    hs = [(.27, .54), (.54, .80), (.80, sp)]
     for s in (-1, 1):
         for j, (y0, y1) in enumerate(hs):
             out = a+(.34 if j % 2 == 0 else .22)
             x0, x1 = sorted((s*a, s*out)); stone.append(block(f"j{s}{j}", x0, x1, y0, y1, D, rng))
-    arch = voussoirs("vr", (-a, sp), Ra, t, 0, 60, 3, D, rng)+voussoirs("vl", (a, sp), Ra, t, 120, 180, 3, D, rng)
+    arch = voussoirs("vr", (-a, sp), Ra, t, 0, 72, 4, D, rng)+voussoirs("vl", (a, sp), Ra, t, 108, 180, 4, D, rng)
     point = math.sqrt(Ra*Ra-a*a)
     # the two top stones meet on the centre line
-    arch = [grp("right", arch[:3]+[box("keep", [1.0, 1.6, 0], [2.0, 2.4, 2], CS[0], mode="intersect")]), grp("left", arch[3:]+[box("keep", [-1.003, 1.6, 0], [2.0, 2.4, 2], CS[0], mode="intersect")])]
+    arch = [grp("right", arch[:4]+[box("keep", [1.0, 1.6, 0], [2.0, 2.4, 2], CS[0], mode="intersect")]), grp("left", arch[4:]+[box("keep", [-1.003, 1.6, 0], [2.0, 2.4, 2], CS[0], mode="intersect")])]
     def splay(z):
         e = .065
         return grp(f"cham{int(z*10)}", [box("low", [0, (.27+sp)/2, z], [2*a+2*e, sp-.27+.001, .16], CS[3]),
@@ -324,7 +324,7 @@ def arch_stone_door():
             x0, x1 = sorted((s*a, s*out)); stone.append(block(f"j{s}{j}", x0, x1, y0, y1, D, rng))
     stone += voussoirs("v", (0, sp), a, .29, 0, 180, 11, D, rng, gap=1.0)
     stone.append(horn("key", [0, sp, 0], a+.37, .37, .37, 82.5, 97.5, D+.035, CS[2]))
-    moss = [box(f"moss{i}", [x, y, z], [w, .055, .06], MOSS, round=.9) for i, (x, y, z, w) in enumerate(((-.9, .02, .245, .34), (.86, .02, .245, .3), (.92, .34, .24, .22), (-.82, .6, .235, .18)))]
+    moss = [box(f"moss{i}", [x, y, z], [w, .055, .06], MOSS, round=.9) for i, (x, y, z, w) in enumerate(((-.9, .02, .245, .34), (.86, .02, .245, .3), (.92, .34, .24, .22), (-.82, .6, .235, .18), (-.86, .93, .235, .24), (.84, 1.2, .235, .2), (-.8, 0.05, -.245, .3), (.9, .93, -.235, .24)))]
     return ("Mass: two jambs of five stones, long and short in turn, carrying a round arch of eleven voussoirs with a proud keystone. Moss in the joints. Open.",
             tags("doorway", ["stone arch", "round arch door", "archway", "stone doorway", "chapel door"], "opening", {"Stone": M("stone", condition=["mossy"])}, setting=["home", "castle", "temple"],
                  cut={"shape": "arch", "at": [0, 0, 0], "size": [1.62, r4(sp+.81)]}),
@@ -338,7 +338,7 @@ def gate_plank_small():
     for i in range(4):
         x = -.375+i*w; h = 1.40+(.0, -.012, -.004, .012)[i]
         wood.append(box(f"plank{i}", R([x, h/2, 0]), R([w-.014, h, .085]), WD_[i], round=.06))
-        wood.append(box(f"crack{i}", R([x+rng.uniform(-.06, .06), (1.36 if i % 2 else .05), .045]), [.014, .2, .02], "#3a2415", mode="sub"))
+        wood.append(box(f"crack{i}", R([x+rng.uniform(-.06, .06), .05, .045]), [.014, .2, .02], "#3a2415", mode="sub"))
     wood.append(box("core", [0, .7, -.015], [.95, 1.28, .05], "#4a2f1e"))
     wood += [box(f"ledge{j}", [0, y, .067], [.99, .14, .055], "#946340", round=.12) for j, y in enumerate((.27, 1.12))]
     z = .1
@@ -400,4 +400,5 @@ def main(args):
 
 
 if __name__ == "__main__":
+    sys.modules["sh07"] = sys.modules["__main__"]
     main(sys.argv[1:])
