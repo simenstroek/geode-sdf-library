@@ -133,10 +133,10 @@ def storage_pit_kumara():
     cross = [grp("cross", [rod("a", (-.20, -.14, 0), (.17, .24, 0), .032, "#6e4a2c", round=.3), rod("b", (.20, -.14, 0), (-.17, .24, 0), .032, "#6e4a2c", round=.3)], at=[0, top+.12, z]) for z in (z1-.08, z0+.08)]
     soil = []
     for s in (1, -1):
-        soil.append(spl(f"bank{s}", [(s*1.46, .05, -1.40, .32), (s*1.56, .16, -.6, .46), (s*1.54, .18, .35, .48), (s*1.38, .10, .98, .36), (s*1.10, .0, 1.34, .18)], SOIL, 0))
+        soil.append(spl(f"bank{s}", [(s*1.34, .05, -1.40, .30), (s*1.43, .16, -.6, .42), (s*1.41, .18, .35, .44), (s*1.28, .10, .98, .34), (s*1.06, .0, 1.34, .18)], SOIL, 0))
         for i in range(9):
             z = -1.35+i*.30+rn.uniform(-.08, .08); d = rn.uniform(.28, .46)
-            soil.append(ball(f"clod{s}{i}", [round(s*(1.62+rn.uniform(-.10, .14)), 3), round(rn.uniform(.10, .30), 3), round(z, 3)], [d, d*.7, d*1.1], [SOIL, SOIL_L, SOIL_D][i % 3], blend=.08))
+            soil.append(ball(f"clod{s}{i}", [round(s*(1.47+rn.uniform(-.10, .12)), 3), round(rn.uniform(.10, .30), 3), round(z, 3)], [d, d*.7, d*1.1], [SOIL, SOIL_L, SOIL_D][i % 3], blend=.08))
     soil.append(box("path", [0, .015, 1.28], [1.05, .05, .72], SOIL_D, round=.6))
     soil.append(box("ground", [0, -1, 0], [8, 2, 8], SOIL_D, mode="sub"))
     grass = []
@@ -144,10 +144,10 @@ def storage_pit_kumara():
     F = Field([x for x in soil if x.get("mode") != "sub" and x["name"] != "path"])
     for sd in (1, -1):
         for i in range(17):
-            z = -1.30+i*.155+rn.uniform(-.05, .05); x = sd*(1.66+rn.uniform(-.18, .22))
+            z = -1.30+i*.155+rn.uniform(-.05, .05); x = sd*(1.52+rn.uniform(-.18, .20))
             try: q, nn = F.hit(V(x, 2.0, z), V(0, -1, 0))
             except ValueError: continue
-            grass.append(grp(f"tuft{sd}{i}", [spl("blade", [(0, -.04, 0, .042), (.06, .13, 0, .030), (.18, .22, 0, .010)], [LEAF_L, "#8a9a45", "#a09a4c"][i % 3], repeat=rad(6, .02))], at=R(q), rotate=[0, rn.randrange(70), 0]))
+            grass.append(grp(f"tuft{sd}{i}", [spl("blade", [(0, -.04, 0, .042), (.06, .13, 0, .030), (.16, .20, 0, .022)], [LEAF_L, "#8a9a45", "#a09a4c"][i % 3], repeat=rad(6, .02))], at=R(q), rotate=[0, rn.randrange(70), 0]))
     zf = z1-.20
     under = lambda s: grp(f"under{s}", [box("u", [0, -1.5, 0], [6, 3, 3], W, rotate=[0, 0, s*A])], at=[0, yr+.02, zf], mode="intersect")
     def gable(n, z, door):
@@ -364,7 +364,7 @@ def bread_rewena():
         k = [cyl("face", [0, 0, 0], .070, .030, CR, round=.25), cyl("crumb", [0, .012, 0], .061, .012, CRUMB), box("flat", [0, 0, .11], [.2, .1, .13], CR, mode="sub"),
              ball("h1", [-.02, .022, -.01], [.016, .012, .016], HOLE, mode="sub"), ball("h2", [.025, .022, .012], [.012, .012, .012], HOLE, mode="sub"), ball("h3", [.008, .022, -.034], [.010, .012, .010], HOLE, mode="sub")]
         return grp(n, k, at=at, rotate=[tip, yaw, 0])
-    slices = [slab("slice_a", [.040, .015, .070], -20, 0), slab("slice_b", [.085, .038, .068], 25, 4)]
+    slices = [slab("slice_a", [.032, .015, .048], -20, 0), slab("slice_b", [.074, .037, .044], 25, 4)]
     about = "Mass: a round domed potato loaf, one side sliced away to show the pale crumb. Cut: cross score on the crust, holes in the crumb. Added: two cut slices leaning on each other against it."
     tg = tags("bread", ["rewena", "potato bread", "maori bread", "loaf", "round loaf", "sourdough"], {"Bread": M("bread")}, "surface", setting=["kitchen", "home"])
     return about, tg, [L("Bread", loaf+slices, .7)]
@@ -426,7 +426,7 @@ def tree_pohutukawa():
     tips = []
     frm = {"a": V(.95, 2.25, 0), "b": V(-.55, 1.85, -.30), "c": V(0, 2.2, .55), "m": V(.55, 1.6, -.05)}
     spec = (("a", (2.45, 2.55, .2)), ("a", (1.9, 3.25, -.8)), ("a", (1.55, 3.0, 1.15)), ("a", (.85, 3.95, -.1)), ("b", (-2.15, 2.35, -.35)), ("b", (-1.45, 3.15, -1.0)), ("b", (-1.35, 3.25, .55)), ("b", (-.35, 3.85, -.55)),
-            ("c", (.55, 3.05, 1.55)), ("c", (-.85, 2.55, 1.45)), ("c", (.0, 3.95, .55)), ("m", (.55, 2.95, -1.45)), ("m", (-.4, 2.6, -1.55)), ("m", (1.8, 2.45, -1.25)))
+            ("c", (.55, 3.05, 1.55)), ("c", (-.85, 2.55, 1.45)), ("c", (.0, 3.95, .55)), ("m", (.55, 2.95, -1.45)), ("m", (-.4, 2.6, -1.55)))
     for i, (f, t) in enumerate(spec):
         a, b = frm[f], V(*t); mid = (a+b)/2+V(rn.uniform(-.2, .2), rn.uniform(.1, .3), rn.uniform(-.2, .2))
         wood.append(limb(f"branch{i}", [(*a, .14), (*mid, .09), (*b, .05)], BK, .05)); tips.append(b)
@@ -434,10 +434,10 @@ def tree_pohutukawa():
         e = e+V(0, .08, 0); r = rn.uniform(.56, .70)
         leaf.append(clump(f"clump{i}", e, r, G1, G2, rn, .95))
         d = unit([e[0], 0, e[2]+.01]); s2 = V(-d[2], 0, d[0])
-        for j in range(4):
-            aa = j*2.09+i; q = e+V(math.sin(aa)*r*.62, r*(.34 if j < 3 else .55), math.cos(aa)*r*.62)
-            if j == 3: q = e+V(0, r*.52, 0)
-            bloom.append(grp(f"bloom{i}_{j}", [ball("heart", [0, 0, 0], [.15, .11, .15], RED_), ball("stamen", [0, .03, 0], [.05, .055, .19], RED2, rotate=[-28, 0, 0], repeat=rad(7, .09))], at=R(q), rotate=[round(rn.uniform(-20, 20)), rn.randrange(45), round(rn.uniform(-20, 20))]))
+        for j in range(3):
+            aa = j*3.14+i; q = e+V(math.sin(aa)*r*.60, r*(.34 if j < 2 else .55), math.cos(aa)*r*.60)
+            if j == 2: q = e+V(0, r*.52, 0)
+            bloom.append(grp(f"bloom{i}_{j}", [ball("heart", [0, 0, 0], [.15, .11, .15], RED_), ball("stamen", [0, .03, 0], [.065, .065, .20], RED2, rotate=[-28, 0, 0], repeat=rad(6, .085))], at=R(q), rotate=[round(rn.uniform(-20, 20)), rn.randrange(45), round(rn.uniform(-20, 20))]))
     bark = [grp("Trunk", wood+[box("ground", [0, -1, 0], [9, 2, 9], BK2, mode="sub")])]
     return ("Mass: several twisted trunks that lean and fuse, spreading low roots and aerial roots hanging to the ground. Added: crooked limbs that fork into a wide low crown of separate clumps of small dark leaves, each topped with red brush flowers of spreading stamens.",
             tags("tree", ["pohutukawa", "new zealand christmas tree", "flowering tree", "red flower tree", "coastal tree"], {"Bark": M("bark"), "Leaf": M("leaf"), "Flower": M("flower")}, setting=["forest", "garden", "harbour"]),
@@ -459,7 +459,7 @@ def bush_flax_harakeke():
     for f, (yaw, off) in enumerate(((5, (0, .10)), (65, (.16, -.02)), (-55, (-.17, -.03)), (100, (-.02, -.16)), (-12, (.04, -.12)))):
         bl = []
         for j, lean in enumerate((-54, -36, -19, -3, 13, 30, 50)):
-            h = rn.uniform(1.45, 1.85)-abs(lean)*.004+(.0 if f else .05); droop = rn.uniform(.25, .55) if abs(lean) > 28 or j % 3 == 0 else rn.uniform(0, .1)
+            h = (rn.uniform(1.45, 1.85)-abs(lean)*.004+(.0 if f else .05))*.80; droop = .75*rn.uniform(.25, .55) if abs(lean) > 28 or j % 3 == 0 else rn.uniform(0, .1)
             bl.append(blade(k, lean+rn.uniform(-5, 5), h, droop, (j-3)*.035, G[(j+f) % 4], rn.uniform(.085, .11))); k += 1
         fans.append(grp(f"fan{f}", bl, at=[off[0], 0, off[1]], rotate=[0, yaw, 0]))
     stems, pods = [], []
@@ -598,7 +598,7 @@ def tree_cedar_giant():
             i0 = min(2, int(t*3)); u = t*3-i0; q = p[i0]*(1-u)+p[i0+1]*u
             w *= ln/2.4
             parts.append(grp(f"pad{j}", [ball("core", [0, .02, 0], [w*1.15, .20, w*1.15], col),
-                                         ball("frond", [w*.46, -.075, 0], [w*.64, .09, w*.38], col2, rotate=[0, 0, -26], repeat=rad(7, .001))], at=R(q), rotate=[0, rn.randrange(40), 0]))
+                                         ball("frond", [w*.46, -.075, 0], [w*.64, .115, w*.40], col2, rotate=[0, 0, -26], repeat=rad(7, .001))], at=R(q), rotate=[0, rn.randrange(40), 0]))
         leaf.extend(parts)
     tiers = ((3.1, 2.75, .75, 5, .0), (4.15, 2.55, .70, 5, .63), (5.15, 2.15, .62, 5, .1), (6.05, 1.70, .52, 4, .8), (6.85, 1.25, .42, 4, .2))
     for t, (y, ln, drop, m, ph) in enumerate(tiers):

@@ -425,7 +425,7 @@ def tumble():
 
 
 # ================================================================ Part 2
-def rough(n, at, size, c, seed, cuts=9, round_=.3, rot=0, **k): return grp(n, [chunk("s", [0, 0, 0], size, c, random.Random(seed), cuts=cuts, round_=round_)], at=R(at), rotate=[0, rot, 0], **k)
+def rough(n, at, size, c, seed, cuts=4, round_=.45, rot=0, **k): return grp(n, [chunk("s", [0, 0, 0], size, c, random.Random(seed), cuts=cuts, round_=round_)], at=R(at), rotate=[0, rot, 0], **k)
 
 
 @design(NA+"kitchen/corn_grinding_bin")
