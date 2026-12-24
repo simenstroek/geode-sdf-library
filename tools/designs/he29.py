@@ -77,12 +77,12 @@ def gabled(n, Wd, B, H, YE, LIFT, step, x0=None, xw=None, k=1., ridge=PL, **o):
     clip = (lambda c: [rect("start", x0, 20, YE-9, YE+9, -5, 20, c, mode="intersect")]) if one else (lambda c: [])
     s, r, u, yf, ell = slope(Wd, B, H, YE, LIFT, step, clip, **o); fb = lambda q: grp("fb", q, mirror="z"); X = Wd-.06
     out = dict(shell=[fb(s)], rolls=[fb(r)], wood=[fb(u)], plaster=[], tile=[], ys=yf)
-    xs = np.linspace(x0 if one else -X, X, 9); rp = [(x, yf(x, 0)+(.13+.12*(x/X)**2)*k, 0) for x in xs]; y = rp[-1][1]; wall = out["plaster"]
+    xs = np.linspace(x0 if one else -X, X, 9); rp = [(x, yf(x, 0)+(.13+.06*(x/X)**2)*k, 0) for x in xs]; y = rp[-1][1]; wall = out["plaster"]
     wall.append(band("main_ridge", rp, .22*k, .24*k, ridge, 2)); dp = [(Wd-.10, yf(Wd-.10, z)+.05, z) for z in np.linspace(.06, B-.10, 7)]; wall.append(grp("descending", [band("w", up_(dp, .05*k), .17*k, .15*k, ridge)], **mxz)); yd, zd = dp[-1][1:]
     out["tile"] += [spl("ridge_cap", [(*p, .10*k) for p in up_(rp, .235*k)], T1), grp("chwidu", [box("block", [X, y+.12*k, 0], [.20*k, .56*k, .30*k], T1, bevel=.2), spl("horn", [(X-.02, y+.36*k, 0, .10*k), (X+.06*k, y+.52*k, 0, .070*k), (X+.18*k, y+.62*k, 0, .035*k)], T1)], **mx),
                     grp("descending_cap", [spl("cap", [(*p, .080*k) for p in up_(dp, .20*k)], T1), cyl("end", [Wd-.10, yd+.07*k, zd+.05], .16*k, .12, T1, axis="z", round=.15), box("horn", [Wd-.10, yd+.31*k, zd-.02], [.14*k, .24*k, .18*k], T1, rotate=[24, 0, 0], round=.2)], **mxz)]
     back = lambda nn, g, c, **q: grp(nn, [ell("b", g, c)], rotate=[0, 180, 0], **q)
-    out["wood"] += [grp("gable", [rect("board", xw-.05, xw+.05, yf(0, B*.55)-.35, YE+H+LIFT, -B*.55, B*.55, CRM), rect("post", xw-.08, xw+.08, YE-.46, YE+H+.1, -.08, .08, W), ell("under_f", .10, W, mode="sub"), back("under_b", .10, W, mode="sub")], **mx),
+    out["wood"] += [grp("gable", [rect("board", xw-.05, xw+.05, yf(0, B*.55)-.35, YE+H+LIFT, -B*.55, B*.55, CRM), rect("post", xw-.08, xw+.08, beam_y(yf, .78, .95*k), YE+H+.1, -.08, .08, W), ell("under_f", .10, W, mode="sub"), back("under_b", .10, W, mode="sub")], **mx),
                     grp("barge", [ell("low", .32, W), ell("up", .09, W, mode="sub"), rect("strip", Wd-.12, Wd-.03, YE-1, YE+H+LIFT+.2, 0, B-.10, W, mode="intersect")], **mxz)]
     return out
 def tiles(*rs): return [grp(f"roof{i}", [*r["shell"], *r["rolls"], *r["tile"]]) for i, r in enumerate(rs)]
@@ -114,9 +114,9 @@ PINE = {"material": "pine", "finish": ["painted"]}; ROOFT = {"material": "roof_t
 
 # ================================================================ three-bay gate
 def gate_three_bay():
-    X1, X2, Z, F, r = 1.42, 3.0, .78, .22, .165
-    mid = gabled("mid", 2.22, 1.80, 1.42, 4.10, .34, .225, xw=X1, k=.82); XS = 1.30
-    sd = gabled("side", 3.72-XS, 1.56, 1.18, 2.92, .34, .225, x0=.0, xw=X2-XS, k=.74)
+    X1, X2, Z, F, r = 1.42, 3.0, .78, .22, .165; GS = .95
+    mid = gabled("mid", 2.22, 1.80, 1.42, 4.10, .22, .225, xw=X1, k=.82); XS = 1.30
+    sd = gabled("side", 3.72-XS, 1.56, 1.18, 2.92, .26, .225, x0=.0, xw=X2-XS, k=.74)
     k1, k2 = .80, .68; y1, y2 = beam_y(mid["ys"], Z, k1), beam_y(sd["ys"], Z, k2); s_ = lambda q: grp("side", [grp("bay", q, at=[XS, 0, 0])], mirror="x"); wx = X2-X1
     p1, f1 = pillar("tall", X1, Z, F+.26, y1+.05, r, base=.26, mirror="xz"); p2, f2 = pillar("short", X2, Z, F+.26, y2+.05, r*.92, base=.26, mirror="xz")
     wood = [*mid["wood"], s_(sd["wood"]), *p1, *p2, grp("beams_mid", beams(X1, Z, y1, 3, k1, mid["ys"](0, Z)-.22), mirror="z"),
@@ -131,8 +131,8 @@ def gate_three_bay():
     about = ("Mass: a granite slab, eight swelling red pillars in two rows of four, a high gabled roof over the middle bay and two lower ones that die against its pillars. Slopes are shells of huge ellipsoids, so the eaves and ridges lift to the ends. Repeats: tile rolls, eave discs, rafters, brackets, slats. "
              "Joints: slab stones and tile courses are seams. Symmetry: x and z. Added: white plastered ridges with tile caps and horned ends, barge boards, blank name board, knee brackets. All three passages are open.")
     return about, tags("gate", ["shrine gate", "three bay gate", "korean gate", "temple gate", "palace gate", "archway"], "ground", {"Stone": {"material": "granite"}, "Wood": PINE, "Tile": ROOFT, "Plaster": SH}, setting=["shrine", "palace"],
-                       sockets={"left": {"joins": "wall", "at": [-X2-.15, 0, 0], "dir": [-1, 0, 0]}, "right": {"joins": "wall", "at": [X2+.15, 0, 0], "dir": [1, 0, 0]}}), \
-        [L("Stone", stone, .9), L("Wood", wood, .7), L("Tile", [*tiles(mid), s_(tiles(sd))], .7), L("Plaster", [*mid["plaster"], s_(sd["plaster"])], .9)]
+                       sockets={"left": {"joins": "wall", "at": R([(-X2-.15)*GS, 0, 0]), "dir": [-1, 0, 0]}, "right": {"joins": "wall", "at": R([(X2+.15)*GS, 0, 0]), "dir": [1, 0, 0]}}), \
+        [L(n, [grp("Gate", x, size=GS)], q) for n, x, q in (("Stone", stone, .9), ("Wood", wood, .7), ("Tile", [*tiles(mid), s_(tiles(sd))], .7), ("Plaster", [*mid["plaster"], s_(sd["plaster"])], .9))]
 
 
 # ================================================================ two-storey pavilion

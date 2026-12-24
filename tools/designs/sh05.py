@@ -124,8 +124,8 @@ def kitchen_house():
     plaster.append(grp("walls", [box("body", [0, r4(fy+wh/2), 0], [4.14, wh, 2.42], PL), box("door", [dx, r4(fy+.9), 1.2], [1.04, 1.84, .34], PL, mode="sub")]))
     skip = ((dx-.64, dx+.64, 9),)
     for s, sk in ((1, skip), (-1, ())):
-        stone += stones(f"fs{s}", -2.12, 2.12, s*(bz-.02), fy, 3, dado/3, rng, depth=.17, w=(.45, .66), skip=sk)
-        stone += stones(f"ss{s}", -1.2, 1.2, s*(bx-.02), fy, 3, dado/3, rng, depth=.17, w=(.45, .66), face="x")
+        stone += stones(f"fs{s}", -2.12, 2.12, s*(bz-.02), fy, 3, dado/3, rng, depth=.17, w=(.52, .74), skip=sk)
+        stone += stones(f"ss{s}", -1.2, 1.2, s*(bx-.02), fy, 3, dado/3, rng, depth=.17, w=(.52, .74), face="x")
     # one rail all round on top of the stones, broken only by the door
     wood += [box("rail_b", [0, r4(fy+dado+.06), -bz], [4.2, .13, .2], W_), box("rail_f", [.665, r4(fy+dado+.06), bz], [2.87, .13, .2], W_), box("rail_fl", [-2.0, r4(fy+dado+.06), bz], [.3, .13, .2], W_),
              box("rail_s", [bx, r4(fy+dado+.06), 0], [.2, .125, 2.4], W_, mirror="x"), box("stud_b", [0, r4(fy+wh/2), -bz], [.13, wh, .15], W_, repeat=lin(2, 1, 1, 1.34)), box("stud_s", [bx, r4(fy+wh/2), -.02], [.15, wh, .13], W_, mirror="x")]
@@ -166,7 +166,7 @@ def railing_interlace():
             wood.append({"name": f"strand{i}_{k}", "points": pts, "curvature": 1, "spline_behavior": "smooth", "color": WL if k else W, "blend": 0})
         wood += [box(f"foot{i}", [x, .285, 0], [.21, .08, .075], W), box(f"head{i}", [x, .915, 0], [.21, .08, .075], W)]
     return ("Mass: two square posts with bevelled caps, a top and a foot rail, four pierced uprights each a two-strand plait of flat ribbons between small blocks. Repeats along x.",
-            tags("railing", ["viking railing", "balustrade", "carved fence", "banister", "wooden rail"], "ground", {"Wood": M("oak", finish=["carved"])}, style=["knotwork"], setting=NS), [L("Wood", wood, .75)])
+            tags("railing", ["viking railing", "balustrade", "carved fence", "banister", "wooden rail"], "ground", {"Wood": M("oak", finish=["carved"])}, setting=NS), [L("Wood", wood, .75)])
 NS = ["home", "town"]
 
 
@@ -183,7 +183,7 @@ def platform_low():
         z = -.48+.24*i
         wood.append(box(f"plank{i}", R([rng.uniform(-.02, .02), .775, z]), R([1.82+rng.uniform(-.03, .03), .08, .218]), (WL, W, WL, W, WL)[i], bevel=.12, rotate=R([0, rng.uniform(-.5, .5), 0])))
     return ("Mass: five thick planks on three joists whose ends stick out, carried by two girts between four round legs.",
-            tags("platform", ["plank platform", "wooden deck", "low stage", "dais", "staging"], "ground", {"Wood": M("oak")}, setting=["town", "farm", "harbor"]), [L("Wood", wood, .8)])
+            tags("platform", ["plank platform", "wooden deck", "low stage", "dais", "staging"], "ground", {"Wood": M("oak")}, setting=["town", "farm", "harbour"]), [L("Wood", wood, .8)])
 
 
 @design("norse/architecture/roofs/gutter_log")
@@ -201,7 +201,7 @@ def gutter_log():
         for i, th in enumerate((8, 47)):
             wood.append({"name": f"edge{s}{i}", "points": [on(x, math.radians(th), -.004) for x in (-.74, 0, .74)], "curvature": 0, "color": WL, "blend": 0})
     return ("Mass: half a log hollowed into a U trough; the middle of both walls is cut lower so the ends stand up as lips. Carving: a two-strand twist between two beads along each side.",
-            tags("gutter", ["log gutter", "wooden trough", "water channel", "eaves trough", "chute"], "surface", {"Wood": M("oak", finish=["carved"])}, style=["knotwork"], setting=["home", "town", "farm"],
+            tags("gutter", ["log gutter", "wooden trough", "water channel", "eaves trough", "chute"], "surface", {"Wood": M("oak", finish=["carved"])}, setting=["home", "town", "farm"],
                  sockets={"water": {"for": "water", "at": [.8, r4(Rr-Ri+.04), 0], "dir": [1, 0, 0], "size": .2}}), [L("Wood", wood, .75)])
 
 
@@ -434,6 +434,14 @@ def tufts(n, nx, nz, sx, sz, at, rng=None):
     for k, (ox, oz, rz, c) in enumerate(((0, 0, 14, TU_L), (sx*.5, sz*.45, -17, TU))):
         out.append(box(f"{n}{k}", R([at[0]+ox-sx*.25, at[1], at[2]+oz-sz*.22]), [.1, .2, .07], c, cone=.85, repeat=lin(nx, 1, nz, r4(sx), 0, r4(sz))))
     return out
+def blades(n, m, x0, x1, z0, z1, y, rng):
+    """m grass blades leaning every way, scattered on a face at height y."""
+    cols = max(1, round(math.sqrt(m*(x1-x0)/max(z1-z0, .1)))); rows = max(1, math.ceil(m/cols)); out = []
+    for i in range(cols):
+        for j in range(rows):
+            at = [x0+(x1-x0)*(i+.5+rng.uniform(-.35, .35))/cols, y+rng.uniform(-.03, .02), z0+(z1-z0)*(j+.5+rng.uniform(-.35, .35))/rows]
+            out.append(box(f"{n}{i}_{j}", R(at), R([.11, rng.uniform(.17, .28), .08]), rng.choice((TU_L, TU_L, TU)), cone=.6, rotate=R([rng.uniform(-24, 24), rng.uniform(0, 90), rng.uniform(-24, 24)])))
+    return out
 def plank_slope(n, ln, hw, H, ey, w=.26):
     """A roof slope of long boards running down it, in two overlapping lengths."""
     a = math.degrees(math.atan2(H, hw)); sl = math.hypot(hw, H); nx = int(ln/w); w = ln/nx
@@ -459,7 +467,7 @@ def root_cellar():
     for i in range(70):
         u = (i+.5)/70; b = math.acos(1-u*.8); a = i*2.39996
         x, y, z = 1.66*math.sin(b)*math.cos(a), -.1+1.56*math.cos(b), -.35+1.51*math.sin(b)*math.sin(a)
-        if z < zf-.12 and y > .25: mound.append(box(f"blade{i}", R([x, y, z]), [.09, .24, .07], TU_L if i % 3 else TU, cone=.9, rotate=R([rng.uniform(-25, 25), 0, -x*22+rng.uniform(-15, 15)])))
+        if z < zf-.12 and y > .25: mound.append(box(f"blade{i}", R([x, y, z]), [.13, .3, .1], TU_L if i % 3 else TU, cone=.75, rotate=R([rng.uniform(-25, 25), 0, -x*22+rng.uniform(-15, 15)])))
     pts = []
     for s in (-1, 1):
         for j, (n_, y) in enumerate(((4, .15), (4, .42), (3, .68), (1, .92))):
@@ -539,7 +547,7 @@ def crane_dock():
             grp("hook", [cyl("o", [0, 0, 0], .15, .055, IR, axis="z", round=.3), cyl("i", [0, 0, 0], .085, .3, IR, axis="z", mode="sub"), box("gap", [.13, .06, 0], [.2, .16, .3], IR, mode="sub")], at=R([tip[0], 1.68, tip[1]]))]
     jl = {"layers": ["Wood_jib", "Rope_jib", "Metal_jib"], "joint": "hinge", "pivot": [cx, 3.2, cz], "axis": [0, 1, 0]}
     return ("Mass: an L-shaped plank jetty on round piles with girts and braces, a timber crane standing on a cross foot: the jib with its strut turns on the mast, a rope and hook hanging from its end.",
-            tags("crane", ["dock crane", "jetty with crane", "harbour crane", "pier", "loading dock"], "ground", {"Wood": M("oak"), "Wood_jib": M("oak"), "Rope_jib": M("rope"), "Metal_jib": M("iron")}, setting=["harbor"], parts={"jib": jl}),
+            tags("crane", ["dock crane", "jetty with crane", "harbour crane", "pier", "loading dock"], "ground", {"Wood": M("oak"), "Wood_jib": M("oak"), "Rope_jib": M("rope"), "Metal_jib": M("iron")}, setting=["harbour"], parts={"jib": jl}),
             [L("Wood", wood, .8), L("Wood_jib", jib, .75), L("Rope_jib", rope, .9), L("Metal_jib", iron, .5, 1)])
 
 
@@ -559,7 +567,7 @@ def steps_harbour():
         wood.append(beam(f"string{int(z*10)}", (.25, y-.1, z), (.35+g*n-.05, .09, z), .15, WD))
         wood.append(box(f"foot{int(z*10)}", [r4(.35+g*(n-.6)), .08, z], [.2, .16, .17], WD))
     return ("Mass: a plank landing on four tall mooring piles with crossed braces, five broad board steps on three strings running down from it.",
-            tags("stairs", ["harbour steps", "dock steps", "jetty stairs", "landing stage", "wooden steps"], "ground", {"Wood": M("oak")}, setting=["harbor"]), [L("Wood", wood, .8)])
+            tags("stairs", ["harbour steps", "dock steps", "jetty stairs", "landing stage", "wooden steps"], "ground", {"Wood": M("oak")}, setting=["harbour"]), [L("Wood", wood, .8)])
 
 
 @design("norse/architecture/buildings/tower_watch_stone")
@@ -594,7 +602,7 @@ def tower_watch_stone():
         for sz in (-1, 1): wood.append(rod(f"hip{sx}{sz}", (sx*R0, top0+.03, sz*R0), (0, top0+H+.04, 0), .07, WL))
     wood.append(cyl("finial", [0, top0+H+.14, 0], .08, .3, WL, round=.4))
     return ("Mass: a watch post in three storeys: a battered base of uneven stones, an open braced timber frame, a boarded gallery under a pyramid roof of shingle courses.",
-            tags("watchtower", ["lookout tower", "guard tower", "viking tower", "signal tower", "watch post"], "ground", {"Stone": STONE(), "Wood": M("oak"), "Shingle": SHN()}, setting=["castle", "town", "harbor"]),
+            tags("watchtower", ["lookout tower", "guard tower", "viking tower", "signal tower", "watch post"], "ground", {"Stone": STONE(), "Wood": M("oak"), "Shingle": SHN()}, setting=["castle", "town", "harbour"]),
             [L("Stone", stone, .9), L("Wood", wood, .75), L("Shingle", sh, .85)])
 
 
@@ -608,9 +616,9 @@ def rampart_earth():
                          box("ends", [0, 1, 0], [3.0, 3, 4], EA, mode="intersect")])
     turf = [grp("sod", [prism("cap", [(.56, 1.17), (-.76, 1.17), (-.7, 1.34), (.46, 1.34)], TU),
                         prism("slope", [(.5, 1.24), (.44, 1.14), (.82, .48), (.93, .55)], TU_D),
-                        *tufts("t", 8, 3, .34, .34, [0, 1.36, -.1]), box("ends", [0, 1, 0], [3.0, 3, 4], TU, mode="intersect")])]
+                        *blades("t", 33, -1.4, 1.4, -.45, .35, 1.355, rng), box("ends", [0, 1, 0], [3.0, 3, 4], TU, mode="intersect")])]
     zf = 1.08
-    wood = [cyl("post", [0, .75, zf], .075, 1.05, W, round=.2, repeat=lin(4, 1, 1, .9))]
+    wood = [cyl(f"post{i}", [-1.35+.9*i, .75, zf], .075, 1.05, W, round=.2) for i in range(4)]
     wood += [box(f"rail{i}", [0, y, zf-.04], [3.0, .1, .08], (W, WL)[i % 2], bevel=.15) for i, y in enumerate((.5, .72, .94, 1.14))]
     for i in range(12):
         x = -1.375+.25*i; h = rng.uniform(.6, .82); lean = rng.uniform(-5, 5)
@@ -701,6 +709,8 @@ def house_thatched():
 def oven_shelter():
     rng = random.Random(91); X, Z = 1.5, .95; CL, CLD = "#b9a78a", "#93826a"
     wood, stone = [], []
+    stone.append(box("flags", [.0, .03, 0], [3.4, .06, 2.3], ST_D, round=.1))
+    stone += [box("fj", [.1, .05, 0], [.022, .3, 3], G, mode="seam", blend=.025, repeat=lin(7, 1, 1, .5)), box("fk", [0, .05, .08], [4, .3, .022], G, mode="seam", blend=.025, repeat=lin(1, 1, 4, 0, 0, .55))]
     # posts: higher at the back, the roof falls forward
     for i, (x, z, h) in enumerate(((-X, Z, 2.05), (X, Z, 2.05), (-X, -Z, 2.45), (X, -Z, 2.45))):
         wood.append(box(f"post{i}", [x, h/2, z], [.18, h, .18], W, bevel=.1))
@@ -744,9 +754,8 @@ def cabin_sod():
     wood.append(gable("gab", 1.55, 1.08, y1-.03, LX/2-.1, t=.14, pitch=.24))
     a = math.degrees(math.atan2(H, hw)); sl = math.hypot(hw, H); ln = LX+.7
     def sod(n):
-        return grp(n, [box("mat", [0, .1, r4(sl/2)], R([ln-.08, .2, sl]), TU, round=.3),
-                       ball("lumps", [0, .17, r4(sl/2)], [.75, .12, .6], TU_D, blend=.1, repeat=lin(5, 1, 3, .9, 0, .72)),
-                       *tufts("g", int(ln/.34)-2, int(sl/.34)-1, .34, .34, [0, .24, sl/2])], at=[0, r4(ey+H), 0], rotate=[r4(a), 0, 0])
+        lumps = [ball(f"lump{i}", R([rng.uniform(-ln/2+.4, ln/2-.4), .16, rng.uniform(.3, sl-.35)]), R([rng.uniform(.4, .9), .14, rng.uniform(.35, .65)]), rng.choice((TU_D, TU, TU_L)), blend=.08) for i in range(12)]
+        return grp(n, [box("mat", [0, .1, r4(sl/2)], R([ln-.08, .2, sl]), TU, round=.3), *lumps, *blades("g", 48, -ln/2+.2, ln/2-.2, .18, sl-.18, .24, rng)], at=[0, r4(ey+H), 0], rotate=[r4(a), 0, 0])
     turf = [grp("slopes", [sod("front")], mirror="z"), cyl("ridge", [0, ey+H+.17, 0], .17, ln-.1, TU, axis="x", round=.5)]
     _, rw = roof("roof", ln, hw, H, ey, cross=.4, ridge=False)
     wood += rw+[box("eave_log", [0, ey+.05, hw+.02], [ln, .17, .17], W, round=.6, mirror="z"), box("roof_bed", [0, ey+H/2-.02, hw/2], [ln-.1, .09, sl], WD, rotate=[r4(a), 0, 0], mirror="z")]
