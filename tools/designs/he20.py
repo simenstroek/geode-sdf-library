@@ -8,6 +8,7 @@ from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
 from he01 import R, spl, curl, frame
 from he04 import inflate
 from he12 import tags, clean
+from he17 import resize
 from he13 import tri
 from he18 import thatch, THA, THD
 from kr03 import cr
@@ -15,6 +16,11 @@ TYPES = {"pyramid_step": "latin_american/architecture/buildings", "bell_gable": 
          "roundhouse": "celtic/architecture/buildings", "broch": "celtic/architecture/buildings", "dolmen": "celtic/architecture/monuments"}
 sind, cosd = (lambda a: math.sin(math.radians(a))), (lambda a: math.cos(math.radians(a)))
 def rod(n, a, b, r, c, **k): return {"name": n, "brush": "cylinder", "from": R(a), "to": R(b), "radius": r, "color": c, "blend": 0, "round": k.pop("round", 0), **k}
+def scaled_all(f, tg, layers):
+    """The whole asset at f times the size: shapes, sockets and pivots."""
+    for s in tg.get("sockets", {}).values(): s["at"] = R([v*f for v in s["at"]]); s["size"] = round(s["size"]*f, 3)
+    for q in tg.get("parts", {}).values(): q["pivot"] = R([v*f for v in q["pivot"]])
+    return tg, [{**l, "shapes": [resize(x, f) for x in l["shapes"]]} for l in layers]
 def turn(n, kids, a, at=(0, 0, 0), **k): return grp(n, kids, at=at, rotate=[0, a, 0], **k)
 def cut(n, p, nn, c, big=8, soft=.02):
     """Break away everything beyond the plane through p with normal nn, the arris a little worn."""
@@ -67,12 +73,12 @@ def pyramid_step():
             grp("feathers2", [grp("tilt", [ball("vane", [0, 0, 0], [.17, .34, .11], C)], rotate=[24, 0, 0])], at=[0, .08, .04], repeat=rad(11, .37, "z"))]
     serpents = grp("serpents", [grp("one", [grp("head", ruff+head, at=[0, .56, .10]), box("foot", [0, .10, .16], [.84, .22, .96], C2, round=.08), box("below", [0, -1, 0], [4, 2, 6], C, mode="sub")], at=[hw+.30, 0, zf-.06])], mirror="x")
     # temple
-    zc, tw, td = -.28, 1.42, 1.10; y1 = Y+.16; y2 = y1+1.98; F = zc+td; K = "#3f3a30"
+    zc, tw, td = -.28, 1.42, 1.10; y1 = Y+.16; y2 = y1+2.12; F = zc+td; K = "#3f3a30"
     masonry = lambda y0, h, r: [grp("beds", [box("b", [0, 0, 0], [30, h, 30], J, repeat=lin(1, r, 1, 0, 2*h, 0))], at=[0, y0+h/2, 0], mode="seam", blend=.014), grp("heads", [box("b", [0, 0, 0], [.47, h, 30], J, repeat=lin(5, r, 1, .94, 2*h, 0))], at=[0, y0+h/2, 0], mode="seam", blend=.014), grp("heads2", [box("b", [.2, h, 0], [.47, h, 30], J, repeat=lin(5, r, 1, .94, 2*h, 0))], at=[0, y0+h/2, 0], mode="seam", blend=.014), grp("side", [box("b", [0, 0, .2], [30, h, .5], J, repeat=lin(1, r, 3, 0, 2*h, 1.0))], at=[0, y0+h/2, zc], mode="seam", blend=.014)]
-    door = lambda c=K: grp("doors", [box("mid", [0, y1+.93, F], [1.0, 1.86, 1.2], c)], mode="sub")
+    door = lambda c=K: grp("doors", [box("mid", [0, y1+1.0, F], [1.0, 2.0, 1.2], c)], mode="sub")
     temple = [box("plinth", [0, Y+.08, zc], [2*tw+.34, .18, 2*td+.34], C2, round=.08),
               grp("walls", [box("w", [0, (y1+y2)/2, zc], [2*tw, y2-y1+.04, 2*td], C, cone=.02), *masonry(y1, .33, 5), door(), box("niche", [tw, y1+1.05, zc], [.24, .95, .80], DK, mode="sub", mirror="x"), box("niche_back", [0, y1+1.05, zc-td], [1.1, .95, .24], DK, mode="sub")]),
-              grp("jamb", [box("pier", [.66, y1+.93, F+.06], [.30, 1.90, .30], C2, round=.06), box("pier_foot", [.66, y1+.10, F+.08], [.40, .20, .36], C2, round=.1), box("sunk", [.66, y1+1.05, F+.22], [.14, 1.30, .08], DK, mode="sub")], mirror="x"), box("lintel", [0, y1+1.98, F+.06], [1.86, .26, .34], C2, round=.06),
+              grp("jamb", [box("pier", [.66, y1+1.0, F+.06], [.30, 2.04, .30], C2, round=.06), box("pier_foot", [.66, y1+.10, F+.08], [.40, .20, .36], C2, round=.1), box("sunk", [.66, y1+1.05, F+.22], [.14, 1.44, .08], DK, mode="sub")], mirror="x"), box("lintel", [0, y1+2.12, F+.06], [1.86, .26, .34], C2, round=.06),
               box("cornice", [0, y2+.12, zc], [2*tw+.36, .20, 2*td+.36], C2, round=.14)]
     y3 = y2+.22; hf = .74
     temple += [box("cornice_top", [0, y3+hf+.08, zc], [2*tw+.22, .18, 2*td+.22], C2, round=.14), box("roof", [0, y3+hf+.22, zc], [2*tw-.35, .16, 2*td-.35], C, round=.1)]
@@ -91,26 +97,27 @@ def pyramid_step():
     st = [grp("Terraces", body), grp("Stair", stair), rail, serpents, *temple, *fr, *mask, comb]
     fire = [grp("brazier", [lathe("bowl", [0, .22, 0], cr([(.13, -.22), (.10, -.10), (.20, .08), (.25, .24)], 12), "#a95f3c"), lathe("hollow", [0, .40, 0], [[0, -.16], [.14, -.10], [.19, .10]], "#6b3320", mode="sub")], at=[.92, Y, F+.44], mirror="x")]
     fire = [grp("braziers", [grp("b", fire[0]["children"], at=fire[0]["at"])], mirror="x")]
-    return ("Mass: nine battered terraces, each a cross of two blocks so that the corners step in, a temple block and a pierced roof comb. Cut: panels sunk in every terrace, doorway, niches, comb windows, broken corners. Repeats: panels, one stair step down the slope, serpent scales, frets. "
+    out = ("Mass: nine battered terraces, each a cross of two blocks so that the corners step in, a temple block and a pierced roof comb. Cut: panels sunk in every terrace, doorway, niches, comb windows, broken corners. Repeats: panels, one stair step down the slope, serpent scales, frets. "
             "Joints: masonry and paving seams. Added: balustrades as serpent bodies ending in feathered heads, rain-god mask over the door, two clay braziers. Mirror x.",
             tags("pyramid", ["stepped pyramid", "maya pyramid", "aztec pyramid", "temple", "serpent temple", "ziggurat"], "ground", {"Stone": {"material": "limestone", "finish": ["carved"], "condition": ["weathered", "chipped"]}, "Plaster": {"material": "plaster", "finish": ["painted"]}, "Terracotta": {"material": "terracotta"}}, setting=["ruins", "shrine"],
                  sockets={f"fire_{i}": {"for": "fire", "at": R([s*.92, Y+.34, F+.44]), "size": .28} for i, s in ((1, 1), (2, -1))}), [L("Stone", st, .88), L("Plaster", frieze, .85), L("Terracotta", fire, .75)])
+    return out[0], *scaled_all(.93, out[1], out[2])
 
 
 # ---------------------------------------------------------------- mission bell gable
 def bell_gable():
     P, PD, ST, ST2, SD, BR, BRD, TE, TED = "#ddd2b8", "#a99d84", "#b98a6c", "#c89b7c", "#73513d", "#a4583c", "#7c4a38", "#b0623c", "#8a4a2e"
     WO, WL, WD, BZ, BZD, IR = "#6e4429", "#8a5836", "#3f281a", "#8a6d3a", "#4c3b20", "#4b4e52"; T = .80; h = T/2
-    y1, y2, y3 = 2.62, 4.98, 5.98                                    # tops of the two storeys, springing of the pediment
-    A2, A3 = (.98, 3.10, 1.06, 1.64), (0, 5.36, .92, 1.30)               # arches: x, sill, width, height to the crown
+    y1, y2, y3 = 2.80, 5.16, 6.16                                    # tops of the two storeys, springing of the pediment
+    A2, A3 = (.98, 3.28, 1.06, 1.64), (0, 5.54, .92, 1.30)               # arches: x, sill, width, height to the crown
     def arch(n, x, y0, w, hh, c, g=0, d=3, z=0, **k): r = w/2+g; return grp(n, [box("leg", [x, y0+(hh-w/2)/2-(.1 if g else 0), z], [2*r, hh-w/2+.02+(.2 if g else 0), d], c), cyl("top", [x, y0+hh-w/2, z], r, d, c, axis="z")], **k)
     def shoulder(n, x, y, a, b, c, g=0, d=T, **k): return grp(n, [box("block", [x+a/2-.1, y+b/2-.05, 0], [a+.2, b+.1, d], c), S("cylinder", "sweep", [x+a+.12, y+b+.10, 0], [2*(a+.02-g), 4, 2*(b-.12-g)], c, axis="z", mode="sub")], mirror="x", **k)
-    holes = [arch("bell_arches", *A2, PD, mode="sub", mirror="x"), arch("top_arch", *A3, PD, mode="sub"), arch("doorway", 0, -.1, 1.16, 2.22, PD, mode="sub")]
+    holes = [arch("bell_arches", *A2, PD, mode="sub", mirror="x"), arch("top_arch", *A3, PD, mode="sub"), arch("doorway", 0, -.1, 1.16, 2.42, PD, mode="sub")]
     holes = [grp("bell_arches", [arch("a", *A2, PD)], mode="sub", mirror="x"), *holes[1:]]
     pats = [((-2.05, .55, h), (.95, .75, .22), 20), ((-1.72, .30, h), (.7, .55, .22), -15), ((2.32, 2.05, h), (.55, .8, .22), 30), ((1.98, 1.95, h), (.45, .42, .2), 0), ((1.6, .35, -h), (1.1, .7, .22), 10), ((-1.2, 5.0, h), (.0, .0, 0), 0)][:5]
     plaster = grp("Gable", [box("storey1", [0, y1/2+.05, 0], [5.30, y1, T], P, round=.02), box("storey2", [0, (y1+y2)/2, 0], [3.96, y2-y1+.2, T], P), box("storey3", [0, (y2+y3)/2+.1, 0], [2.0, y3-y2+.3, T], P), cyl("pediment", [0, y3+.08, 0], 1.0, T, P, axis="z"),
                             shoulder("sweep2", 1.98, y1+.2, .72, 1.45, P), shoulder("sweep3", 1.0, y2+.2, .68, .82, P), *holes, *[ball(f"fallen{i}", p, s, PD, rotate=[0, 0, r], mode="sub") for i, (p, s, r) in enumerate(pats)]])
-    brick = [grp("core", [box("wall", [0, y1/2, 0], [5.16, y1-.1, T-.13], BR), grp("beds", [box("b", [0, 0, 0], [30, .105, 30], BRD, repeat=lin(1, 12, 1, 0, .21, 0))], at=[0, 1.3, 0], mode="seam", blend=.016), grp("heads", [box("b", [0, 0, 0], [.26, .105, 30], BRD, repeat=lin(11, 12, 1, .52, .21, 0))], at=[0, 1.3, 0], mode="seam", blend=.016), grp("heads2", [box("b", [.13, .105, 0], [.26, .105, 30], BRD, repeat=lin(11, 12, 1, .52, .21, 0))], at=[0, 1.3, 0], mode="seam", blend=.016), arch("doorway", 0, -.1, 1.2, 2.24, BR, mode="sub")])]
+    brick = [grp("core", [box("wall", [0, y1/2, 0], [5.16, y1-.1, T-.13], BR), grp("beds", [box("b", [0, 0, 0], [30, .105, 30], BRD, repeat=lin(1, 12, 1, 0, .21, 0))], at=[0, 1.3, 0], mode="seam", blend=.016), grp("heads", [box("b", [0, 0, 0], [.26, .105, 30], BRD, repeat=lin(11, 12, 1, .52, .21, 0))], at=[0, 1.3, 0], mode="seam", blend=.016), grp("heads2", [box("b", [.13, .105, 0], [.26, .105, 30], BRD, repeat=lin(11, 12, 1, .52, .21, 0))], at=[0, 1.3, 0], mode="seam", blend=.016), arch("doorway", 0, -.1, 1.2, 2.44, BR, mode="sub")])]
     # stone trim
     slab = lambda n, x, y, hh, o, c=ST: [box(n, [0, y, 0], [2*x, hh, T+2*o], c, round=.06), box(n+"_bed", [0, y-hh/2-.05, 0], [2*x-.14, .12, T+2*o-.14], ST2, round=.3)]
     def surround(n, x, y0, w, hh, g, o, m, key=.16, **k):
@@ -119,10 +126,10 @@ def bell_gable():
         return grp(n, [grp("ring", [arch("o", x, y0, w, hh, ST, g, T+2*o), arch("i", x, y0-.3, w, hh+.3, SD, 0, 4, mode="sub"), arch("groove", x, y0-.3, w, hh+.3, SD, g*.55, 4, mode="seam", blend=.018), box("sole", [x, y0-1, 0], [4, 2, 4], ST, mode="sub"), grp("joints", [box("j", [0, 0, 0], [.016, 2*g+w, 4], SD)], at=[x, ys, 0], repeat=rad(m, .3, "z"), mode="seam", blend=.016)]),
                        box("impost", [x+w/2+g/2, ys, 0], [g+.10, .13, T+2*o+.10], ST2, round=.1), box("impost_l", [x-w/2-g/2, ys, 0], [g+.10, .13, T+2*o+.10], ST2, round=.1), box("key", [x, y0+hh+g/2, 0], [key, g+.12, T+2*o+.10], ST2, round=.08)], **k)
     stone = [*slab("cornice1", 2.80, y1+.06, .16, .17), *slab("cornice2", 2.14, y2+.06, .16, .16), box("base", [0, .17, 0], [5.46, .36, T+.20], ST, round=.05), box("base_cap", [0, .38, 0], [5.40, .08, T+.13], ST2, round=.3),
-             surround("arch_low", *A2, .15, .06, 14, mirror=None), surround("arch_low2", -A2[0], *A2[1:], .15, .06, 14), surround("arch_top", *A3, .15, .06, 14), surround("door_case", 0, 0, 1.16, 2.12, .22, .10, 16, .24)]
+             surround("arch_low", *A2, .15, .06, 14, mirror=None), surround("arch_low2", -A2[0], *A2[1:], .15, .06, 14), surround("arch_top", *A3, .15, .06, 14), surround("door_case", 0, 0, 1.16, 2.32, .22, .10, 16, .24)]
     stone[4:4] = []
     stone += [box("sill", [0, A2[1]-.06, 0], [3.5, .13, T+.26], ST2, round=.15), box("sill_top", [0, A3[1]-.06, 0], [1.5, .13, T+.26], ST2, round=.15)]
-    stone += [grp("door_gap", [arch("d", 0, -.1, 1.16, 2.22, SD)], mode="sub")] if 0 else []
+    stone += [grp("door_gap", [arch("d", 0, -.1, 1.16, 2.42, SD)], mode="sub")] if 0 else []
     def coping(n, x, y, a, b): return grp(n, [shoulder("band", x, y, a, b, ST, 0, T+.14), shoulder("in", x, y, a, b, ST, 0, T+.14)][:1], mirror=None)
     def band(n, x, y, a, b, w=.13):
         e = lambda nm, g, c, **k: S("cylinder", nm, [x+a+.12, y+b+.10, 0], [2*(a+.02+g), T+.15 if not k else 4, 2*(b-.12+g)], c, axis="z", **k)
@@ -154,17 +161,18 @@ def bell_gable():
         wd = [box("yoke", [x, yk, 0], [w+.12, .15, .17], WL, bevel=.15), grp("yoke_top", [box("b", [x, yk+.11, 0], [.52*s, .15, .15], WL, bevel=.15)]), *[box(f"strap{i}", [x+d*s, yk+.04, 0], [.05, .32, .20], IR) for i, d in enumerate((-.17, .17))]]
         return m+[{**q, "color": BZD} for q in wd[2:]], wd[:2], 0, [x, round(yk, 3), 0]
     ly, tg, parts = [], {}, {}
-    for i, (x, yb, s, w) in enumerate(((-A2[0], 3.36, .84, A2[2]), (A2[0], 3.36, .84, A2[2]), (0, 5.54, .68, A3[2])), 1):
+    for i, (x, yb, s, w) in enumerate(((-A2[0], 3.54, .84, A2[2]), (A2[0], 3.54, .84, A2[2]), (0, 5.72, .68, A3[2])), 1):
         m, wd, straps, pv = bell(x, yb, s, w); ly += [L(f"Metal_bell_{i}", m, .4, 1), L(f"Wood_bell_{i}", wd, .75)]; tg[f"Metal_bell_{i}"] = {"material": "bronze", "condition": ["tarnished"]}; tg[f"Wood_bell_{i}"] = {"material": "oak"}
         parts[f"bell_{i}"] = {"layers": [f"Metal_bell_{i}", f"Wood_bell_{i}"], "joint": "hinge", "pivot": pv, "axis": [1, 0, 0]}
-    door = [grp("leaf", [arch("o", 0, .03, 1.17, 2.085, WO, 0, .12), box("planks", [0, 1, 0], [.008, 5, 5], WD, mode="seam", blend=.016, repeat=lin(5, 1, 1, .22))]), box("rail", [0, 1.02, 0], [1.08, .14, .18], WL, round=.1, repeat=lin(1, 3, 1, 0, .72, 0))]
-    iron = [ball("stud", [0, 1.02, 0], [.065, .065, .23], IR, repeat=lin(5, 3, 1, .22, .72, 0)), cyl("ring", [.40, 1.22, 0], .085, .20, IR, axis="z"), cyl("ring_in", [.40, 1.22, 0], .05, 1, IR, axis="z", mode="sub"), box("plate", [.40, 1.32, 0], [.09, .10, .19], IR)]
+    door = [grp("leaf", [arch("o", 0, .03, 1.17, 2.285, WO, 0, .12), box("planks", [0, 1, 0], [.008, 5, 5], WD, mode="seam", blend=.016, repeat=lin(5, 1, 1, .22))]), box("rail", [0, 1.08, 0], [1.08, .14, .18], WL, round=.1, repeat=lin(1, 3, 1, 0, .78, 0))]
+    iron = [ball("stud", [0, 1.08, 0], [.065, .065, .23], IR, repeat=lin(5, 3, 1, .22, .78, 0)), cyl("ring", [.40, 1.22, 0], .085, .20, IR, axis="z"), cyl("ring_in", [.40, 1.22, 0], .05, 1, IR, axis="z", mode="sub"), box("plate", [.40, 1.32, 0], [.09, .10, .19], IR)]
     cross = [box("upright", [0, y3+1.58, 0], [.075, .54, .075], IR, bevel=.2), box("arm", [0, y3+1.66, 0], [.42, .075, .075], IR, bevel=.2), ball("tip", [.22, y3+1.66, 0], .11, IR, mirror="x"), ball("tip_top", [0, y3+1.86, 0], .11, IR)]
-    return ("Mass: one thick wall in three narrowing storeys. Cut: three bell arches and the doorway go right through; quatrefoils, joints, fallen plaster over a brick core. Curves: shoulders are blocks swept by an elliptical cylinder, coping bands follow the same ellipse and end in scrolls, round pediment. "
+    out = ("Mass: one thick wall in three narrowing storeys. Cut: three bell arches and the doorway go right through; quatrefoils, joints, fallen plaster over a brick core. Curves: shoulders are blocks swept by an elliptical cylinder, coping bands follow the same ellipse and end in scrolls, round pediment. "
             "Repeats: tiles on cornices and buttresses, voussoir joints. Added: turned bells on headstocks, urns, plank door, iron cross. Front and back alike.",
             tags("bell_gable", ["bell tower", "mission", "church", "belfry", "campanario", "bells"], "ground", {"Plaster": {"material": "plaster", "finish": ["whitewashed"], "condition": ["chipped"]}, "Brick": {"material": "brick"}, "Stone": {"material": "sandstone", "finish": ["carved"]}, "Tile": {"material": "roof_tile"}, "Metal": {"material": "wrought_iron"}, "Wood_door": {"material": "oak"}, "Metal_door": {"material": "iron"}, **tg}, style=["baroque"], setting=["church", "town"],
                  parts={**parts, "door": {"layers": ["Wood_door", "Metal_door"], "joint": "hinge", "pivot": [-.58, 0, 0], "axis": [0, 1, 0]}}),
             [L("Plaster", [plaster], .9), L("Brick", brick, .9), L("Stone", stone, .85), L("Tile", tile, .8), L("Metal", cross, .5, 1), L("Wood_door", door, .75), L("Metal_door", iron, .5, 1), *ly])
+    return out[0], *scaled_all(.86, out[1], out[2])
 
 
 # ---------------------------------------------------------------- roundhouse
@@ -187,13 +195,13 @@ def roundhouse():
     PA, PX, ZP, AP = 2.86, .86, 4.02, 44
     porch, ptop = thatch("PorchThatch", PA, AP, 1.72, 2.0, ZP+.18, .30, 4, .17)
     th = [grp("Cone", th+[grp("porch_gap", [box("g", [0, 1.0, 3.6], [2.0, 2.0, 1.6], THD), tri("t", 1.02, .98, 1.6, THD, z=3.6, y=1.96)], mode="sub")]), *porch,
-          lathe("cap", [0, YA-.52, 0], cr([(.60, 0), (.54, .10), (.40, .26), (.27, .42), (.19, .58), (.20, .74), (.23, .90), (.17, 1.02), (.05, 1.06)], 18), THA), box("cap_cuts", [0, YA+.40, 0], [.04, .34, .09], THD, mode="sub", repeat=rad(9, .235))]
+          lathe("cap", [0, YA-.52, 0], cr([(.66, 0), (.50, .20), (.35, .40), (.23, .58), (.19, .70), (.25, .88), (.24, .98), (.06, 1.05)], 18), THA), box("cap_cuts", [0, YA+.40, 0], [.04, .34, .09], THD, mode="sub", repeat=rad(9, .235))]
     # ropes with stones, hazel hoops
     rope, wood, stone = [], [], []
     hoop = lambda y, o=.115, r=.045: cyl(f"hoop{y:.1f}", [0, y, 0], r_(y)+o+r*.6, 2*r, RO, round=.9)
     y_ = [2.55, 3.55, 4.55]; rope += [grp(f"ring{i}", [hoop(y), cyl("in", [0, y, 0], r_(y)-.1, 1, RO, mode="sub")]) for i, y in enumerate(y_)]
     ends = (0, YE-.02, r_(YE)+.17); rope += [turn("nets", [grp("net", [rod("rope", (0, YA-.38, r_(YA-.38)+.13), ends, .042, RO), rod("fall", ends, (0, YE-.36, ends[2]+.01), .042, RO, round=.5)], repeat=rad(12, 0))], 15)]
-    rope += [cyl("tie", [0, YA+.10, 0], .215, .13, RO, round=.5), cyl("tie2", [0, YA-.13, 0], .37, .10, RO, round=.6), grp("porch_gap", [box("g", [0, 1.4, 3.9], [2.7, 1.9, 2.4], RO), tri("t", 1.42, 1.38, 2.4, RO, z=3.9, y=2.1)], mode="sub")]
+    rope += [cyl("tie", [0, YA+.17, 0], .225, .10, RO, round=.5), cyl("tie2", [0, YA-.11, 0], .375, .07, RO, round=.6), grp("porch_gap", [box("g", [0, 1.4, 3.9], [2.7, 1.9, 2.4], RO), tri("t", 1.42, 1.38, 2.4, RO, z=3.9, y=2.1)], mode="sub")]
     stone_hang = [turn("weights", [grp("w", [box("stone", [0, YE-.46, ends[2]+.01], [.30, .25, .22], SD, round=.5, rotate=[8, 12, 10])], repeat=rad(12, 0))], 15), box("w_gap", [0, 1.2, 4], [2.9, 2, 2], SD, mode="sub")]
     # wattle wall
     RW = 2.88; q = 9; YT = 2.0; p = .112
@@ -222,8 +230,8 @@ def roundhouse():
     wood += [grp("rafters", [turn("ph", [grp("r", [rod("pole", (0, YE-.20, RE-.02), (0, 2.6, r_(2.6)-.44), .062, W, round=.2)], repeat=rad(24, 0))], 7.5), box("gap", [0, 1.6, 3.6], [2.0, 2, 2], W, mode="sub")]), cyl("finial", [0, YA+.30, 0], .055, .70, W, round=.4)]
     from he15 import double
     from he01 import curve
-    sp = double(0, 0, .155, 1.6, 90, 1, .026); zz = zq+.05
-    wood += [spl("spiral", [(x*1.0, 2.40+y, zz, r) for x, y, r in sp], WL)]
+    sp = double(0, 0, .215, 1.5, 90, 1, .034); zz = zq+.05
+    wood += [spl("spiral", [(x*1.0, 2.37+y, zz, r) for x, y, r in sp], WL)]
     wood += [grp("porch_walls", [grp("w", [cyl("strand", [0, 0, 0], .060, 1.0, WI, axis="z", repeat=lin(1, 17, 1, 0, .108, 0)), box("core", [0, 0, 0], [.05, 1.85, 1.0], WI2), cyl("stake", [0, 0, 0], .085, 1.88, W, repeat=lin(1, 1, 2, 0, 0, .46))], at=[PX, 1.0, 3.32])], mirror="x")]
     zd = 3.20; yd = 1.92
     wood += [box("jamb", [.60, 1.02, zd], [.18, 1.92, .24], WL, mirror="x", bevel=.12), box("lintel", [0, 1.99, zd+.02], [1.50, .16, .30], WL, bevel=.12)]
@@ -257,8 +265,9 @@ def broch():
     st = []
     for j, (w, yv, a, d) in enumerate(((5.0, 7.3, 0, 0), (4.3, 6.75, 5, .5), (3.7, 6.2, -5, .7), (3.1, 5.65, 4, .9), (2.5, 5.0, -4, 1.1), (1.6, 4.4, 3, 1.2))): b = near(yv); st.append(box(f"step{j}", [.12*(-1)**j, b+5, 5+d*.3], [w, 10, 10], CD, rotate=[0, a, 0]))
     fall = turn("fallen_side", st, 52, mode="sub")
-    rim = [turn(f"rim{j}", [box("gone", [0, near(v)+3, z+5], [14, 6, 10], CD)], a, mode="sub") for j, (a, z, v) in enumerate(((66, -1.75, 7.65), (30, -.35, 7.25), (74, .75, 6.9), (22, 1.75, 6.5)))]
-    rim += [turn(f"bite{j}", [box("bite", [0, near(v)+2, 3], [w, 4, 2.2], CD, rotate=[0, 12, 0])], a, mode="sub") for j, (a, w, v) in enumerate(((198, .8, 7.65), (255, 1.1, 7.6), (-52, 1.3, 6.9)))]
+    top = [t for t in tops if t > 6.0][:-1]; rim = []
+    for j, t in enumerate(reversed(top)): rim.append(turn(f"rim{j}", [box("gone", [0, t+3, 5-2.1+3.9*j/(len(top)-1)], [14, 6, 10], CD)], 52+(26, -20, 12, -28, 18, -8)[j % 6], mode="sub"))
+    rim.append(turn("bite", [box("bite", [0, near(7.6)+2, 3], [.8, 4, 2.2], CD, rotate=[0, 12, 0])], 216, mode="sub"))
     # stacked openings in the court wall, opposite the gap
     voids = turn("voids", [box("v", [0, 4.7, -1.9], [.55, .56, .7], J, repeat=lin(1, 4, 1, 0, .92, 0))], 52, mode="sub")
     inner = [grp("inner_beds", [box("b", [0, 0, 0], [3.9, .36, 3.9], J, repeat=lin(1, 11, 1, 0, .72, 0))], at=[0, 4.2, 0], mode="seam", blend=.02)]
@@ -294,13 +303,13 @@ def dolmen():
     # capstone, in its own tilted frame; its front face is z = zf + .16 y
     zf, sl = 1.16, .16; nn = np.array([0, -sl, 1.]); m = lambda x, y: (x, y, zf+sl*y)
     cap = rock("cap", [3.72, 1.02, 2.62], B, 3, 11, [((0, 0, zf), nn), ((1.62, 0, .9), (1, -.15, .75)), ((-1.60, 0, .85), (-1, .2, .7)), ((0, .47, .9), (.05, 1, .45)), ((0, -.42, .8), (0, -1, .35)), ((-1.0, .40, 0), (-.38, 1, .05)), ((1.1, .43, -.3), (.22, 1, -.25))], keep=(0, 0, 1), tight=.84, soft=.035)
-    cap += [box("ledge", [1.72, .36, -.55], [.8, .22, 1.3], C, rotate=[4, 12, -14], mode="sub", blend=.02), box("ledge2", [.95, .50, 1.12], [.8, .16, .34], C, rotate=[24, 8, -12], mode="sub", blend=.02), box("chip", [-1.75, -.32, .95], [.6, .3, .5], C, rotate=[10, 38, 20], mode="sub", blend=.02), box("chip_back", [-.6, .42, -1.32], [1.1, .3, .4], C, rotate=[-20, 10, 8], mode="sub", blend=.02)]
+    cap += [box("ledge", [1.72, .36, -.55], [.8, .22, 1.3], C, rotate=[4, 12, -14], mode="sub", blend=.02), box("ledge2", [.95, .50, 1.12], [.8, .16, .34], C, rotate=[24, 8, -12], mode="sub", blend=.02), box("chip", [-1.75, -.32, .95], [.6, .3, .5], C, rotate=[10, 38, 20], mode="sub", blend=.02)]
     r = .036; put = lambda n, pts: spl(n, [(*m(x, y), q) for x, y, q in pts], G, .006, mode="sub")
     sp = lambda cx, cy, r0, t, a0, h: [(x, y, r) for x, y in spiral(cx, cy, r0, .03, t, a0, h, 10)]
     carv = [put("spiral_mid", sp(0, .0, .32, 2.7, 200, 1)), put("spiral_l", sp(-.74, .02, .27, 2.3, -20, -1)), put("spiral_r", sp(.76, -.02, .28, 2.3, 200, 1))]
     capg = lambda extra=(), kids=None, **k: grp("Capstone", [*(kids or cap), *extra], at=[0, 2.08, 0], rotate=[4, -3, -6], **k)
     # uprights
-    def up(n, x, z, yaw, lean, size, seed, c, planes=(), keep=None, extra=()): return grp(n, [*rock(n, size, c, seed, 10, planes, keep, .84, .03), *extra], at=[x, size[1]/2-.12, z], rotate=[lean[0], yaw, lean[1]])
+    def up(n, x, z, yaw, lean, size, seed, c, planes=(), keep=None, extra=()): return grp(n, [*rock(n, size, c, seed, 8, planes, keep, .84, .03), *extra], at=[x, size[1]/2-.12, z], rotate=[lean[0], yaw, lean[1]])
     fz = .30; um = lambda x, y: (x, y, fz)
     tri_ = []
     for i, a in enumerate((90, 210, 330)):
@@ -309,8 +318,8 @@ def dolmen():
     for x in ch: x["curvature"] = 0
     ups = [up("Upright_l", -1.02, .52, 6, (3, 3), [.86, 1.96, .78], 8, A, [((0, 0, fz), (0, 0, 1))], (0, 0, 1), tri_+ch), up("Upright_r", 1.08, .42, -14, (2, -4), [.80, 1.80, .82], 21, D), up("Upright_back", .06, -.78, 4, (-5, 1), [1.10, 1.90, .72], 33, C)]
     small = []
-    for i, (x, z, s, yaw) in enumerate(((-1.62, .72, .46, 20), (-1.36, -.02, .55, 70), (1.62, .10, .52, 10), (1.50, .82, .34, 50), (.85, -1.02, .50, 30), (-.62, -1.06, .42, 80), (-.45, .86, .30, 15), (.42, .55, .26, 60))):
-        small.append(grp(f"stone{i}", rock("s", [s, s*.66, s*.80], (A, C, D, B)[i % 4], 40+i, 6, tight=.82, soft=.012), at=[x, s*.22, z], rotate=[8*(-1)**i, yaw, 6]))
+    for i, (x, z, s, yaw) in enumerate(((-1.62, .72, .46, 20), (-1.36, -.02, .55, 70), (1.62, .10, .52, 10), (1.50, .82, .34, 50), (.85, -1.02, .50, 30), (-.45, .86, .30, 15))):
+        small.append(grp(f"stone{i}", rock("s", [s, s*.66, s*.80], (A, C, D, B)[i % 4], 40+i, 5, tight=.82, soft=.012), at=[x, s*.22, z], rotate=[8*(-1)**i, yaw, 6]))
     stone = [capg(carv), *ups, *small, box("ground", [0, -1, 0], [20, 2, 20], A, mode="sub")]
     # moss: swollen copies of the stones, only where pads of moss lie
     def pads(seed, spots, c):
@@ -318,13 +327,13 @@ def dolmen():
         rn = random.Random(seed); big, lump, bite = [], [], []
         for i, (p, s) in enumerate(spots):
             big.append(ball(f"pad{i}", p, s, c, blend=.03))
-            for j in range(5):
-                a = 72*j+rn.uniform(-25, 25); q = (.5*s[0]*cosd(a), .5*s[2]*sind(a)); w = rn.uniform(.16, .34)
+            for j in range(4):
+                a = 90*j+rn.uniform(-25, 25); q = (.5*s[0]*cosd(a), .5*s[2]*sind(a)); w = rn.uniform(.16, .34)
                 (bite if j % 5 == 1 else big).append(ball(f"edge{i}_{j}", R([p[0]+q[0], p[1], p[2]+q[1]]), R([w*rn.uniform(.8, 1.5), s[1], w]), c, blend=.03, **({"mode": "sub"} if j % 5 == 1 else {})))
         return big+bite
     def lumps(F, seed, spots, c):
         rn = random.Random(seed); out = []
-        for i in range(len(spots)*3):
+        for i in range(len(spots)*2):
             p, s = spots[i % len(spots)]; x, z = p[0]+rn.uniform(-.3, .3)*s[0], p[2]+rn.uniform(-.3, .3)*s[2]
             h, _ = F.hit(np.array([x, 1.5, z]), np.array([0, -1., 0])); w = rn.uniform(.16, .30); out.append(ball(f"cushion{i}", R(h+[0, .0, 0]), R([w, w*.42, w*.9]), c, blend=.05))
         return out

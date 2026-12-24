@@ -1,0 +1,504 @@
+{
+ "about": "Mass: a battered square mud buttress on a swollen foot, a collar, one tall pointed cone and four small ones at the corners. Added: a rounded rib up each face. Repeats: palm beam ends in three tiers on all four sides. Symmetric in x and z.",
+ "tags": {
+  "schema": 1,
+  "is": "post",
+  "aka": [
+   "corner post",
+   "mud pinnacle",
+   "buttress",
+   "earth pillar",
+   "djenne pinnacle"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Mud": {
+    "material": "mud"
+   },
+   "Wood": {
+    "material": "log"
+   }
+  },
+  "sockets": {
+   "post": {
+    "joins": "wall",
+    "at": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "setting": [
+   "home",
+   "town"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Mud",
+   "roughness": 0.97,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "foot",
+     "brush": "cube",
+     "at": [
+      0,
+      0.18,
+      0
+     ],
+     "size": [
+      1.02,
+      0.36,
+      1.02
+     ],
+     "color": "#94602f",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "shaft",
+     "brush": "cube",
+     "at": [
+      0,
+      1.52,
+      0
+     ],
+     "size": [
+      0.9,
+      2.88,
+      0.9
+     ],
+     "color": "#b98046",
+     "round": 0.22,
+     "blend": 0.08,
+     "cone": 0.2
+    },
+    {
+     "name": "collar",
+     "brush": "cube",
+     "at": [
+      0,
+      2.95,
+      0
+     ],
+     "size": [
+      0.86,
+      0.16,
+      0.86
+     ],
+     "color": "#c8955a",
+     "round": 0.4,
+     "blend": 0.03
+    },
+    {
+     "name": "tip",
+     "brush": "lathe",
+     "at": [
+      0,
+      3.375,
+      0
+     ],
+     "profile": [
+      [
+       0.324,
+       -0.44499999999999984
+      ],
+      [
+       0.36,
+       -0.3025999999999999
+      ],
+      [
+       0.3096,
+       -0.05339999999999998
+      ],
+      [
+       0.20879999999999999,
+       0.17799999999999994
+      ],
+      [
+       0.12240000000000001,
+       0.3381999999999999
+      ],
+      [
+       0.0576,
+       0.41829999999999984
+      ],
+      [
+       0,
+       0.44499999999999984
+      ]
+     ],
+     "color": "#b98046",
+     "blend": 0.05
+    },
+    {
+     "name": "nub",
+     "brush": "lathe",
+     "at": [
+      0.3,
+      3.13,
+      0.3
+     ],
+     "profile": [
+      [
+       0.099,
+       -0.20999999999999996
+      ],
+      [
+       0.11,
+       -0.14279999999999998
+      ],
+      [
+       0.0946,
+       -0.025199999999999993
+      ],
+      [
+       0.0638,
+       0.08399999999999999
+      ],
+      [
+       0.0374,
+       0.15959999999999996
+      ],
+      [
+       0.0176,
+       0.19739999999999996
+      ],
+      [
+       0,
+       0.20999999999999996
+      ]
+     ],
+     "color": "#b98046",
+     "blend": 0.03,
+     "mirror": "xz"
+    },
+    {
+     "name": "rib_x1",
+     "brush": "cube",
+     "at": [
+      0.385,
+      1.25,
+      0
+     ],
+     "size": [
+      0.18,
+      2.3,
+      0.26
+     ],
+     "color": "#b98046",
+     "round": 0.5,
+     "blend": 0.05,
+     "rotate": [
+      0,
+      0,
+      2.3
+     ]
+    },
+    {
+     "name": "rib_x-1",
+     "brush": "cube",
+     "at": [
+      -0.385,
+      1.25,
+      0
+     ],
+     "size": [
+      0.18,
+      2.3,
+      0.26
+     ],
+     "color": "#b98046",
+     "round": 0.5,
+     "blend": 0.05,
+     "rotate": [
+      0,
+      0,
+      -2.3
+     ]
+    },
+    {
+     "name": "rib_z1",
+     "brush": "cube",
+     "at": [
+      0,
+      1.25,
+      0.385
+     ],
+     "size": [
+      0.26,
+      2.3,
+      0.18
+     ],
+     "color": "#b98046",
+     "round": 0.5,
+     "blend": 0.05,
+     "rotate": [
+      -2.3,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "rib_z-1",
+     "brush": "cube",
+     "at": [
+      0,
+      1.25,
+      -0.385
+     ],
+     "size": [
+      0.26,
+      2.3,
+      0.18
+     ],
+     "color": "#b98046",
+     "round": 0.5,
+     "blend": 0.05,
+     "rotate": [
+      2.3,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bx0",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.55,
+      0.17
+     ],
+     "size": [
+      0.12,
+      1.12,
+      0.12
+     ],
+     "color": "#6e4a2c",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "z"
+    },
+    {
+     "name": "bz0",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      2.38,
+      0
+     ],
+     "size": [
+      0.12,
+      1.12,
+      0.12
+     ],
+     "color": "#6e4a2c",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "cx0",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.55,
+      0.17
+     ],
+     "size": [
+      0.052,
+      1.1360000000000001,
+      0.052
+     ],
+     "color": "#94693f",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "z"
+    },
+    {
+     "name": "cz0",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      2.38,
+      0
+     ],
+     "size": [
+      0.052,
+      1.1360000000000001,
+      0.052
+     ],
+     "color": "#94693f",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "bx1",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.9,
+      0.17
+     ],
+     "size": [
+      0.12,
+      1.2,
+      0.12
+     ],
+     "color": "#6e4a2c",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "z"
+    },
+    {
+     "name": "bz1",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      1.73,
+      0
+     ],
+     "size": [
+      0.12,
+      1.2,
+      0.12
+     ],
+     "color": "#6e4a2c",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "cx1",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.9,
+      0.17
+     ],
+     "size": [
+      0.052,
+      1.216,
+      0.052
+     ],
+     "color": "#94693f",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "z"
+    },
+    {
+     "name": "cz1",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      1.73,
+      0
+     ],
+     "size": [
+      0.052,
+      1.216,
+      0.052
+     ],
+     "color": "#94693f",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "bx2",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.25,
+      0.17
+     ],
+     "size": [
+      0.12,
+      1.26,
+      0.12
+     ],
+     "color": "#6e4a2c",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "z"
+    },
+    {
+     "name": "bz2",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      1.08,
+      0
+     ],
+     "size": [
+      0.12,
+      1.26,
+      0.12
+     ],
+     "color": "#6e4a2c",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "cx2",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.25,
+      0.17
+     ],
+     "size": [
+      0.052,
+      1.276,
+      0.052
+     ],
+     "color": "#94693f",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "z"
+    },
+    {
+     "name": "cz2",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      1.08,
+      0
+     ],
+     "size": [
+      0.052,
+      1.276,
+      0.052
+     ],
+     "color": "#94693f",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

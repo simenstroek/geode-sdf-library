@@ -1,0 +1,595 @@
+{
+ "about": "Mass: a thick mud slab with a soft parapet round a sunk deck. Cut: worn dips in the parapet, a scupper hole, a row of diamond sinkings on the front. Added: five palm beams running through and out front and back, pinnacles on corners and mid sides, a clay rain spout.",
+ "tags": {
+  "schema": 1,
+  "is": "roof",
+  "aka": [
+   "flat roof",
+   "mud roof",
+   "parapet roof",
+   "terrace roof",
+   "earth roof"
+  ],
+  "mount": "roof",
+  "layers": {
+   "Mud": {
+    "material": "mud"
+   },
+   "Wood": {
+    "material": "log"
+   },
+   "Terracotta": {
+    "material": "terracotta",
+    "hollow": true
+   }
+  },
+  "sockets": {
+   "spout": {
+    "for": "water",
+    "at": [
+     0.65,
+     0.42,
+     2.0
+    ],
+    "dir": [
+     0,
+     0,
+     1
+    ],
+    "size": 0.12
+   }
+  },
+  "setting": [
+   "home",
+   "town"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Mud",
+   "roughness": 0.97,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "slab",
+     "brush": "cube",
+     "at": [
+      0,
+      0.28,
+      0
+     ],
+     "size": [
+      3.0,
+      0.28,
+      3.0
+     ],
+     "color": "#b98046",
+     "round": 0.22,
+     "blend": 0
+    },
+    {
+     "name": "wall",
+     "brush": "cube",
+     "at": [
+      0,
+      0.56,
+      0
+     ],
+     "size": [
+      3.04,
+      0.42,
+      3.04
+     ],
+     "color": "#b98046",
+     "round": 0.3,
+     "blend": 0.05
+    },
+    {
+     "name": "deck",
+     "brush": "cube",
+     "at": [
+      0,
+      0.92,
+      0
+     ],
+     "size": [
+      2.46,
+      1.0,
+      2.46
+     ],
+     "color": "#94602f",
+     "round": 0.14,
+     "blend": 0.03,
+     "mode": "sub"
+    },
+    {
+     "name": "dip0",
+     "brush": "sphere",
+     "at": [
+      -0.7,
+      0.86,
+      1.4
+     ],
+     "size": [
+      0.8,
+      0.2,
+      0.5
+     ],
+     "color": "#b98046",
+     "round": 0,
+     "blend": 0.07,
+     "mode": "sub"
+    },
+    {
+     "name": "dip1",
+     "brush": "sphere",
+     "at": [
+      0.8,
+      0.86,
+      -1.4
+     ],
+     "size": [
+      0.9,
+      0.2,
+      0.5
+     ],
+     "color": "#b98046",
+     "round": 0,
+     "blend": 0.07,
+     "mode": "sub"
+    },
+    {
+     "name": "dip2",
+     "brush": "sphere",
+     "at": [
+      -1.4,
+      0.86,
+      -0.6
+     ],
+     "size": [
+      0.6,
+      0.2,
+      0.6
+     ],
+     "color": "#b98046",
+     "round": 0,
+     "blend": 0.07,
+     "mode": "sub"
+    },
+    {
+     "name": "dip3",
+     "brush": "sphere",
+     "at": [
+      1.4,
+      0.86,
+      0.5
+     ],
+     "size": [
+      0.7,
+      0.2,
+      0.7
+     ],
+     "color": "#b98046",
+     "round": 0,
+     "blend": 0.07,
+     "mode": "sub"
+    },
+    {
+     "name": "corner",
+     "brush": "lathe",
+     "at": [
+      1.33,
+      0.96,
+      1.33
+     ],
+     "profile": [
+      [
+       0.18000000000000002,
+       -0.34
+      ],
+      [
+       0.2,
+       -0.23120000000000004
+      ],
+      [
+       0.17200000000000001,
+       -0.0408
+      ],
+      [
+       0.11599999999999999,
+       0.136
+      ],
+      [
+       0.068,
+       0.2584
+      ],
+      [
+       0.032,
+       0.3196
+      ],
+      [
+       0,
+       0.34
+      ]
+     ],
+     "color": "#b98046",
+     "blend": 0.06,
+     "mirror": "xz"
+    },
+    {
+     "name": "mid_back",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.8900000000000001,
+      -1.37
+     ],
+     "profile": [
+      [
+       0.117,
+       -0.23000000000000004
+      ],
+      [
+       0.13,
+       -0.15640000000000004
+      ],
+      [
+       0.1118,
+       -0.027600000000000003
+      ],
+      [
+       0.0754,
+       0.09200000000000003
+      ],
+      [
+       0.0442,
+       0.17480000000000004
+      ],
+      [
+       0.020800000000000003,
+       0.21620000000000003
+      ],
+      [
+       0,
+       0.23000000000000004
+      ]
+     ],
+     "color": "#b98046",
+     "blend": 0.05
+    },
+    {
+     "name": "mid_front",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.8900000000000001,
+      1.37
+     ],
+     "profile": [
+      [
+       0.117,
+       -0.23000000000000004
+      ],
+      [
+       0.13,
+       -0.15640000000000004
+      ],
+      [
+       0.1118,
+       -0.027600000000000003
+      ],
+      [
+       0.0754,
+       0.09200000000000003
+      ],
+      [
+       0.0442,
+       0.17480000000000004
+      ],
+      [
+       0.020800000000000003,
+       0.21620000000000003
+      ],
+      [
+       0,
+       0.23000000000000004
+      ]
+     ],
+     "color": "#b98046",
+     "blend": 0.05
+    },
+    {
+     "name": "mid_side",
+     "brush": "lathe",
+     "at": [
+      1.37,
+      0.8900000000000001,
+      0
+     ],
+     "profile": [
+      [
+       0.117,
+       -0.23000000000000004
+      ],
+      [
+       0.13,
+       -0.15640000000000004
+      ],
+      [
+       0.1118,
+       -0.027600000000000003
+      ],
+      [
+       0.0754,
+       0.09200000000000003
+      ],
+      [
+       0.0442,
+       0.17480000000000004
+      ],
+      [
+       0.020800000000000003,
+       0.21620000000000003
+      ],
+      [
+       0,
+       0.23000000000000004
+      ]
+     ],
+     "color": "#b98046",
+     "blend": 0.05,
+     "mirror": "x"
+    },
+    {
+     "name": "scupper_cut",
+     "brush": "cube",
+     "at": [
+      0.65,
+      0.5,
+      1.4
+     ],
+     "size": [
+      0.24,
+      0.18,
+      0.5
+     ],
+     "color": "#3a2416",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "teeth",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       9,
+       1,
+       1
+      ],
+      "steps": [
+       0.27,
+       0,
+       0
+      ]
+     },
+     "mode": "sub",
+     "children": [
+      {
+       "name": "t",
+       "brush": "cube",
+       "at": [
+        0,
+        0.45,
+        1.53
+       ],
+       "size": [
+        0.11,
+        0.11,
+        0.08
+       ],
+       "color": "#94602f",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "beam",
+     "at": [
+      0,
+      0.12,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.62,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "beam",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.18,
+        3.44,
+        0.18
+       ],
+       "color": "#6e4a2c",
+       "round": 0.12,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "core",
+     "at": [
+      0,
+      0.12,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.62,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "core",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        3.46,
+        0.08
+       ],
+       "color": "#94693f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Terracotta",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "spout",
+     "at": [
+      0.65,
+      0.5,
+      1.62
+     ],
+     "blend": 0,
+     "rotate": [
+      10,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "pipe",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.22,
+        0.78,
+        0.22
+       ],
+       "color": "#a2402c",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "lip",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.37
+       ],
+       "size": [
+        0.28,
+        0.09,
+        0.28
+       ],
+       "color": "#a2402c",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.2
+       ],
+       "size": [
+        0.14,
+        1.2,
+        0.14
+       ],
+       "color": "#3a2416",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "open",
+       "brush": "cube",
+       "at": [
+        0,
+        0.11,
+        0.24
+       ],
+       "size": [
+        0.13,
+        0.16,
+        0.5
+       ],
+       "color": "#3a2416",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
