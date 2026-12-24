@@ -63,7 +63,7 @@ def canoe_birchbark():
                                grp("gore", [box("g", [0, .33, 0], [.034, .15, 3], ROOT_C, repeat=lin(5, 1, 1, .15, 0, 0))], at=[1.07, 0, 0], mirror="x"), box("gore_mid", [0, .27, 0], [.034, .15, 3], ROOT_C, repeat=lin(7, 1, 1, .16, 0, 0))]+clip(.020, ROOT_C))]
     return ("Mass: one hull solid (pointed plan, rounded bilge, round stems) used at several offsets: bark skin, cedar sheathing, ribs. Cut: the hollow and the curved sheer. "
             "Repeats: ribs as one slab repeated and clipped between two hulls, root stitches. Added: rails lashed with root, thwarts, stem pieces, gummed seams. Symmetry: x and z.",
-            tags("canoe", ["birchbark canoe", "boat", "bark canoe", "paddle boat"], "water", {"Bark": {"material": "birchbark"}, "Wood": {"material": "cedar"}, "Root": {"material": "spruce_root"}, "Pitch": {"material": "wax"}}, setting=["forest"]),
+            tags("canoe", ["birchbark canoe", "boat", "bark canoe", "paddle boat"], "water", {"Bark": {"material": "birchbark"}, "Wood": {"material": "cedar"}, "Root": {"material": "spruce_root"}, "Pitch": {"material": "pitch"}}, setting=["forest"]),
             [L("Bark", bark, .8), L("Wood", [grp("lining", lining), grp("ribs", ribs)]+rails+stem+thw, .75), L("Root", lash+stitch, .85), L("Pitch", pitch, .5)])
 
 
@@ -75,7 +75,7 @@ def pipe_stone():
     shank = lat("shank", cr([(.030, .462), (.033, .50), (.034, .56), (.036, .62), (.036, .67), (.030, .73), (.021, .785), (.013, .815)], 16), ST)
     bowl = grp("bowl_out", [lathe("bowl", [0, 0, 0], cr([(.030, .0), (.031, .035), (.036, .07), (.045, .115), (.053, .155), (.055, .170), (.052, .178)], 14), ST)], at=[0, by, 0], rotate=[0, 0, -78], blend=.028)
     a = math.radians(12); ax = np.array([math.cos(a), math.sin(a), 0]); P = lambda t: R(np.array([0, by, 0])+ax*t)
-    stone = [shank, bowl, rod("hollow", P(.075), P(.25), .036, ST_D, mode="sub", blend=.006), rod("draft", P(.02), P(.12), .012, ST_D, mode="sub"),
+    stone = [shank, bowl, rod("hollow", P(.088), P(.25), .034, ST_D, mode="sub", blend=.006), rod("draft", P(.02), P(.12), .012, ST_D, mode="sub"),
              grp("rim_line", [rod("r", P(.140), P(.150), .2, ST_D)], mode="seam", blend=.005), box("shank_line", [0, .497, 0], [.1, .012, .1], ST_D, mode="seam", blend=.005),
              cyl("collar", [0, .472, 0], .042, .030, ST, round=.35)]
     # carved steps on the prow
@@ -96,7 +96,7 @@ def pipe_stone():
     beads = [ball(f"bead{i}", [x, y, z], [.030, .026, .030], c) for i, (x, y, z, c) in enumerate(((.082, .305, .028, BLUE), (.032, .305, .068, RED), (-.074, .315, .028, BLUE)))]
     return ("Mass: a turned prow and shank with a flaring bowl blended into it (one stone), on a turned wooden stem. Cut: bowl hollow, rim line, a double spiral groove in the stem. "
             "Repeats: binding turns. Added: collar, quilled bands, thongs with beads and three hanging feathers. Not symmetric.",
-            tags("pipe", ["peace pipe", "ceremonial pipe", "tobacco pipe", "calumet", "smoking pipe"], "held", {"Stone": {"material": "stone", "finish": ["carved", "polished"]}, "Wood": {"material": "wood", "finish": ["carved"]}, "Quill": {"material": "quill"},
+            tags("pipe", ["peace pipe", "ceremonial pipe", "tobacco pipe", "calumet", "smoking pipe"], "held", {"Stone": {"material": "pipestone", "finish": ["carved", "polished"]}, "Wood": {"material": "wood", "finish": ["carved"]}, "Quill": {"material": "quill"},
                  "Leather": {"material": "leather"}, "Feather": {"material": "feather"}, "Glass": {"material": "clear_glass"}},
                  sockets={"smoke": {"for": "smoke", "at": P(.172), "dir": R(ax), "size": .07}}),
             [L("Stone", stone, .4), L("Wood", stem, .7), L("Quill", quill, .6), L("Leather", lea, .85), L("Feather", fe, .8), L("Glass", beads, .3)])
@@ -116,15 +116,15 @@ def duck_wedding():
     bill_edge = box("bill_edge", [0, .335, .262], [.2, .11, .20], G, rotate=[-14, 0, 0], mode="seam", blend=.005)
     np_, nn_ = F.hit(*view([0, .3, .2], 35, 40)(.0, .030)); nostril = ball("nostril", R(np_), [.009, .008, .022], G, mode="sub", mirror="x", blend=.002)
     p, n = F.hit(*side(-.128, .368))
-    eye = [ball("eye_socket", R(p), [.042, .042, .014], G, rotate=frame(n, [0, 1, 0]), mode="sub", mirror="x", blend=.004)]
-    ring = [ball("eyeball", R(p-n*.001), [.032, .032, .026], D, rotate=frame(n, [0, 1, 0]), mirror="x")]
+    eye = [ball("eye_socket", R(p), [.037, .037, .014], G, rotate=frame(n, [0, 1, 0]), mode="sub", mirror="x", blend=.004)]
+    ring = [ball("eyeball", R(p-n*.001), [.027, .027, .026], D, rotate=frame(n, [0, 1, 0]), mirror="x")]
     lids = [drape(F, "lid", side, [(-.100, .366), (-.112, .388), (-.130, .393), (-.150, .382), (-.156, .366)], .010, C, rise=.006, blend=.003)]
     collar = [grp("neck_ring", [box("cut", [0, .1875, .11], [.4, .014, .4], C, rotate=[-8, 0, 0])], mode="seam", blend=.008), ]
     # the wing: fanned feathers, a covert row and a lotus boss, each clipped a little prouder of the body than the last
     FW = Field(body); skin = body[:3]
     def leaf(n, z, y, l, w, ang): return S("cylinder", n, [.1, y, z], [w, .24, l], C, rotate=[0, 0, 90]) if not ang else grp(n, [grp("t", [S("cylinder", "blade", [0, 0, 0], [w, .24, l], C, rotate=[0, 0, 90])], rotate=[ang, 0, 0])], at=[.1, y, z])
     wing = []
-    fan = ((-.075, .052, .24, .042, 12, .011), (-.092, .090, .27, .044, 18, .016), (-.098, .128, .28, .044, 24, .012), (-.088, .165, .25, .042, 29, .017))
+    fan = ((-.088, .060, .22, .042, 12, .011), (-.092, .090, .27, .044, 18, .016), (-.098, .128, .28, .044, 24, .012), (-.088, .165, .25, .042, 29, .017))
     for i, (z, y, l, w, ang, rise) in enumerate(fan): wing.append(paint(f"primary{i}", skin, [leaf("f", z, y, l, w, ang)], C, rise, mirror="x", blend=.002))
     quills = [grp(f"quill{i}", [box("line", [.1, 0, -.012], [.24, .003, l*.62], G)], at=[0, y, z], rotate=[ang, 0, 0], mode="seam", blend=.0045, mirror="x") for i, (z, y, l, w, ang, rise) in enumerate(fan)]
     lotus = paint("boss", skin, [cyl("disc", [.1, .122, .030], .068, .24, C, axis="x")], C, .019, mirror="x", blend=.004)
@@ -184,7 +184,7 @@ def cradleboard():
     for i, (px, py, c) in enumerate(((.182, .46, BLUE), (.182, .435, WHITE), (.182, .41, RED))): drops.append(ball(f"drop{i}", [px-.012*0, py, .022], [.032, .030, .032], c, mirror="x"))
     return ("Mass: a board of two long slats and an arched middle panel; a pillowy hide cover of three blended ovals. Cut: the face opening with its collar, the front slit, folds, slat holes. "
             "Repeats: bead triangles round the hood. Trim: beaded bands clipped by swollen copies of the cover. Added: rolled rim, fur lining, lacing, bent head bow, carrying strap. Mirror x.",
-            tags("cradleboard", ["baby carrier", "papoose board", "cradle", "baby board"], "held", {"Wood": {"material": "wood"}, "Leather": {"material": "leather", "hollow": True}, "Leather_cord": {"material": "leather"}, "Fur": {"material": "fur"}, "Glass": {"material": "clear_glass"}}, setting=["camp"]),
+            tags("cradleboard", ["baby carrier", "cradle", "baby board"], "held", {"Wood": {"material": "wood"}, "Leather": {"material": "leather", "hollow": True}, "Leather_cord": {"material": "leather"}, "Fur": {"material": "fur"}, "Glass": {"material": "clear_glass"}}, setting=["camp"]),
             [L("Wood", [slat, mid]+bow, .7), L("Leather", [cover], .85), L("Leather_cord", lace, .8), L("Fur", [fur], .95), L("Glass", beads+drops, .35)])
 
 
@@ -217,7 +217,7 @@ def bell_temple():
     clip = lambda d, c=C: lat("skin", [(r+d, y) for r, y in P], c, mode="intersect")
     fw, y0, y1 = .50, .845, 1.185; ym = (y0+y1)/2
     trap = lambda n, g, c, **k: box(n, [0, ym, .6], [fw-2*g, y1-y0-2*g, .7], c, cone=.10, **k) if False else box(n, [0, ym, .6], [fw-2*g, y1-y0-2*g, .7], c, **k)
-    field = grp("field", [trap("o", .046, G), lat("core", [(r-.018, y) for r, y in P], G, mode="sub")], mode="sub")
+    field = grp("field", [trap("o", .046, G), lat("core", [(r-.018, y) for r, y in P if y < 1.4], G, mode="sub")], mode="sub")
     panel = [grp("frame", [trap("outer", 0, C), trap("inner", .042, C, mode="sub"), clip(.030), trap("line", .020, G, mode="seam", blend=.009)])]
     for i, az in enumerate((-15.5, 0, 15.5)):
         for j, y in enumerate((ym+.093, ym, ym-.093)):
@@ -258,8 +258,8 @@ def bell_temple():
     at = lambda s: [np.interp(s, seg, cv[:, i]) for i in (0, 1, 3)]
     for i in range(9):
         s = seg[-1]*(.12+.76*i/8); x, y, r = at(s); xa, ya, _ = at(s+.01); t = np.array([xa-x, ya-y]); t /= np.linalg.norm(t); nn = np.array([-t[1], t[0]]); nn = nn if nn@(np.array([x, y])-cen) > 0 else -nn
-        a = math.degrees(math.atan2(t[1], t[0])); q = np.array([x, y])+nn*(r+.004)
-        fins.append(box(f"fin{i}", [q[0], q[1], 0], [.055, .055, .032], C, rotate=[0, 0, round(a+45, 1)]))
+        a = math.degrees(math.atan2(t[1], t[0])); q = np.array([x, y])+nn*(r-.012)
+        fins.append(box(f"fin{i}", [q[0], q[1], 0], [.082, .082, .030], C, rotate=[0, 0, round(a+45, 1)]))
         if i < 8:
             x, y, r = at(s+seg[-1]*.0475); scales.append(box(f"scale{i}", R([x, y, 0]), [.028, .18, .18], G, rotate=[0, 0, round(a-6, 1)], mode="seam", blend=.009))
     tube = [cyl("flute", [-.262, 1.70, 0], .068, .50, C, round=.1), *[cyl(f"node{i}", [-.262, y, 0], .080, .030, C, round=.5) for i, y in enumerate((1.60, 1.76, 1.925))], cyl("node_foot", [-.262, 1.49, 0], .098, .06, C, round=.3), cyl("bore", [-.262, 1.86, 0], .040, .3, G, mode="sub")]

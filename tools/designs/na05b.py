@@ -38,27 +38,26 @@ def earrings_beaded():
 
 # ---------------------------------------------------------------- leather bag with bone drops
 def bag_bone_trim():
-    LE, LE2, LE3, ST, BONE, BD, BRASS, CORD = "#a26432", "#8d5229", "#5b3018", "#d0a86c", "#eadcb8", "#b59a6c", "#b08d3f", "#80492a"
+    LE, LE2, LE3, ST, BONE, BD, BRASS, CORD = "#985c2e", "#ad6d38", "#5b3018", "#c08f58", "#eadcb8", "#b59a6c", "#b08d3f", "#80492a"
     def body(g, c):
         return [box("upper", [0, .170, 0], [.212+g, .150+g, .064+g], c, round=.4),
                 grp("lower", [cyl("o", [0, .133, 0], .118, .060+g, c, axis="z", round=.5)], blend=.03),
                 ball("belly", [0, .128, 0], [.19+g, .17+g, .092+g], c, blend=.04)]
     def flap(g, c):
-        return grp("shape", [box("top", [0, .228, 0], [.222+g, .060+g, .3], c), grp("round", [S("cylinder", "o", [0, 0, 0], [.222+g, .3, .120+g], c, rotate=[90, 0, 0])], at=[0, .202, 0], blend=.01)], mode="intersect")
+        return grp("shape", [box("top", [0, .228, 0], [.222+g, .060+g, .3], c), grp("round", [S("cylinder", "o", [0, 0, 0], [.222+g, .3, .092+g], c, rotate=[90, 0, 0])], at=[0, .205, 0], blend=.01)], mode="intersect")
     def flap_(n, g, c, extra=()): return grp(n, body(g, c)+[flap(0, c), box("front", [0, .2, .1], [.4, .3, .2], c, mode="intersect"), *extra])
     fl = flap_("flap", .016, LE2)
     stitches = clipped("stitch", [box("t", [x, y, .05], [.0065, .016, .12], ST, rotate=[0, 0, a]) for x, y, a in
                                    [(.097*math.sin(t), .135-.083*math.cos(t), math.degrees(t)) for t in np.linspace(-1.55, 1.55, 17)]+[(s*.097, y, 90) for s in (-1, 1) for y in (.155, .18)]], body(.004, ST), ST)
     fstitch = clipped("flap_stitch", [box("t", [x, y, .06], [.0065, .015, .12], ST, rotate=[0, 0, a]) for x, y, a in
-                                      [(.096*math.sin(t), .203-.047*math.cos(t), math.degrees(math.atan2(.047*math.sin(t), .096*math.cos(t)))) for t in np.linspace(-1.45, 1.45, 17)]], body(.021, ST), ST)
-    button = [cyl("button", [0, .176, .052], .019, .014, BRASS, axis="z", round=.35), cyl("btn_ring", [0, .176, .06], .0115, .02, LE3, axis="z", mode="seam", blend=.0045)]
+                                      [(.096*math.sin(t), .206-.033*math.cos(t), math.degrees(math.atan2(.033*math.sin(t), .096*math.cos(t)))) for t in np.linspace(-1.45, 1.45, 17)]], body(.021, ST), ST)
+    button = [cyl("button", [0, .188, .052], .019, .014, BRASS, axis="z", round=.35), cyl("btn_ring", [0, .188, .06], .0115, .02, LE3, axis="z", mode="seam", blend=.0045)]
     drops = []
     for i in range(9):
-        t = (i-4)/4; x = .080*t; y0 = .158+.010*t*t; ln = .086-.018*t*t
-        x1 = x*1.14
-        drops.append(tube(f"drop{i}", [(x, y0, .050), (x*1.04, y0-ln*.28, .057), (x*1.09, y0-ln*.65, .057), (x1, y0-ln, .052)], [.0100, .0105, .0105, .0100], BONE))
-        drops.append(lathe(f"tip{i}", [round(x1, 4), round(y0-ln, 4), .052], [[.0005, -.022], [.0065, -.012], [.0103, 0], [.0090, .006]], BONE))
-        drops.append(cyl(f"wrap{i}", [round(x*1.02, 4), round(y0-ln*.16, 4), .055], .0122, .008, BD, round=.3))
+        t = (i-4)/4; x = .066*t; y0 = .168+.008*t*t; ln = .082-.018*t*t
+        a = round(math.degrees(math.atan2(.012*t, ln)), 2)
+        drops.append(grp(f"drop{i}", [lathe("fang", [0, 0, 0], [[.0004, -ln], [.0050, -ln*.82], [.0074, -ln*.45], [.0070, -ln*.12], [.0045, 0]], BONE),
+                                      cyl("wrap", [0, -.009, 0], .0068, .008, BD, round=.3)], at=[round(x, 4), round(y0, 4), .054], rotate=[0, 0, a]))
     strap = [(-.103, .218, 0), (-.128, .190, .006), (-.136, .12, .012), (-.140, .060, .018), (-.122, .022, .026), (-.06, .011, .038), (.0, .010, .040), (.06, .011, .038), (.122, .022, .026), (.140, .060, .018), (.136, .12, .012), (.128, .190, .006), (.103, .218, 0)]
     cord = [tube("strap", path(strap, .025), .0100, CORD), ball("knot", [.0, .012, .040], [.040, .028, .028], CORD), tube("end", [(0, .012, .042), (.026, .004, .062), (.045, .006, .066)], .0100, CORD),
             grp("loops", [cyl("o", [0, 0, 0], .019, .018, LE3, axis="x", round=.3)], at=[.103, .218, 0]), grp("loops2", [cyl("o", [0, 0, 0], .019, .018, LE3, axis="x", round=.3)], at=[-.103, .218, 0])]
@@ -70,17 +69,17 @@ def bag_bone_trim():
 
 # ---------------------------------------------------------------- trade axe
 def axe_trade():
-    WD, WD2, IR, IRD, ST = "#8f5a33", "#5e3a20", "#63686e", "#3f4247", "#b9bfc5"
+    WD, WD2, IR, IRD, ST = "#8f5a33", "#5e3a20", "#7a8087", "#4f5359", "#c9ced3"
     haft = [tube("haft", path([(-.020, .026, 0), (-.012, .09, 0), (.006, .20, 0), (.008, .32, 0), (0, .42, 0), (0, .485, 0)], .03), .0225, WD),
             tube("swell", [(-.021, .028, 0), (-.012, .09, 0)], [.028, .0225], WD, blend=.012), box("butt_cut", [0, -.01, 0], [.2, .04, .2], WD2, mode="sub"),
             cyl("top", [0, .497, 0], .021, .03, WD, round=.2)]
     Y = .430
     def blade(n, g, d, c):
-        return grp(n, [box("plate", [.095, Y, 0], [.150, .24, d], c),
-                       cyl("top_curve", [.075, Y+.180, 0], .150, .2, c, axis="z", mode="sub"), cyl("low_curve", [.070, Y-.205, 0], .170, .2, c, axis="z", mode="sub"),
-                       cyl("edge_curve", [.000, Y-.012, 0], .158+g, .2, c, axis="z", mode="intersect"),
+        return grp(n, [box("plate", [.105, Y, 0], [.170, .26, d], c),
+                       cyl("top_curve", [.080, Y+.185, 0], .152, .2, c, axis="z", mode="sub"), cyl("low_curve", [.075, Y-.208, 0], .170, .2, c, axis="z", mode="sub"),
+                       cyl("edge_curve", [.000, Y-.012, 0], .175+g, .2, c, axis="z", mode="intersect"),
                        box("cheek", [.06, Y, .072], [.3, .3, .12], c, mode="sub", rotate=[0, 6, 0], mirror="z")])
-    edge = grp("edge", [blade("b", .001, .040, ST), cyl("inner", [-.010, Y-.012, 0], .143, .3, ST, axis="z", mode="sub")])
+    edge = grp("edge", [blade("b", .001, .040, ST), cyl("inner", [-.010, Y-.012, 0], .158, .3, ST, axis="z", mode="sub")])
     head = [blade("blade", 0, .036, IR), cyl("eye", [0, Y, 0], .034, .082, IR, round=.18), box("poll", [-.040, Y, 0], [.032, .054, .042], IR, round=.12),
             cyl("band_hi", [0, Y+.036, 0], .0375, .010, IRD, round=.4), cyl("band_lo", [0, Y-.036, 0], .0375, .010, IRD, round=.4),
             cyl("socket", [0, Y+.05, 0], .0200, .08, IRD, mode="sub")]
@@ -92,7 +91,7 @@ def axe_trade():
 
 # ---------------------------------------------------------------- brush pot
 def brush_pot():
-    WD, WD2, IN, SH, SH2, BK, BONE, HAIR, TIP = "#7d3f22", "#5c2c17", "#3e1d0f", "#96592f", "#6d3f22", "#24201d", "#d9cfae", "#cbbd9a", "#54382a"
+    WD, WD2, IN, SH, SH2, BK, BONE, HAIR, TIP = "#7d3f22", "#5c2c17", "#3e1d0f", "#96592f", "#6d3f22", "#24201d", "#d9cfae", "#8f7458", "#54382a"
     H, RO, RI = .165, .067, .054
     pot = [lathe("pot", [0, 0, 0], [[.062, 0], [.0665, .004], [.0665, .03], [.065, .085], [.0665, .14], [.0675, H-.003], [.064, H]], WD),
            cyl("bore", [0, .115, 0], RI, .20, IN, mode="sub"), grp("foot_line", [cyl("o", [0, .018, 0], .09, .006, WD2), cyl("i", [0, .018, 0], RO-.0035, .05, WD2, mode="sub")], mode="sub")]
@@ -104,8 +103,8 @@ def brush_pot():
         d = rim-p0; d /= np.linalg.norm(d)
         rot = [round(math.degrees(math.asin(d[2])), 2), 0, round(math.degrees(math.atan2(-d[0], d[1])), 2)]
         at = lambda n, kids: grp(n, kids, at=R(p0), rotate=rot)
-        shafts.append(at(f"brush{i}", [cyl("shaft", [0, ln*.36, 0], .0075, ln*.72, c, round=.2), cyl("neck", [0, ln*.73, 0], .0098, .036, sc, round=.15), cyl("ferrule", [0, ln*.805, 0], .0112, .030, BONE, round=.15)]))
-        tips.append(at(f"hair{i}", [lathe("tuft", [0, ln*.815, 0], [[.0090, 0], [.0132, .016], [.0122, .030], [.0075, .046]], HAIR), lathe("point", [0, ln*.815, 0], [[.0085, .040], [.0068, .052], [.0006, .072]], TIP)]))
+        shafts.append(at(f"brush{i}", [cyl("shaft", [0, ln*.37, 0], .0072, ln*.74, c, round=.2), cyl("neck", [0, ln*.715, 0], .0082, .028, sc, round=.15), cyl("ferrule", [0, ln*.775, 0], .0086, .024, BONE, round=.15)]))
+        tips.append(at(f"hair{i}", [lathe("tuft", [0, ln*.815, 0], [[.0080, -.006], [.0118, .012], [.0126, .024], [.0100, .044]], HAIR), lathe("point", [0, ln*.815, 0], [[.0104, .040], [.0070, .056], [.0006, .076]], TIP)]))
     about = ("Mass: a plain turned hardwood cylinder, bored deep, with one turned line above the foot. Added: four brushes standing inside on the floor, crossing and leaning out over the rim, "
              "each a shaft, a neck, a bone ferrule and a pointed tuft.")
     return about, tags("brush_pot", ["brushes", "calligraphy brushes", "brush holder", "pilstong"], {"Wood": {"material": "lumber", "finish": ["lacquered"], "hollow": True}, "Bamboo_brushes": {"material": "bamboo"}, "Fur_brushes": {"material": "horsehair"}},
@@ -169,7 +168,7 @@ def rope_hank():
         pts = [(-L_, y+.014, z0), (-L_*.88, y+.008, z0+w*.92), (-L_*.55, y, z0+w), (-L_*.12, y+.008, z0*.3+.016), (L_*.12, y+.008, z0*.3+.016), (L_*.55, y, z0+w+skew), (L_*.88, y+.008, z0+w*.92+skew), (L_, y+.014, z0+skew),
                (L_*.88, y+.008, z0-w*.92+skew), (L_*.55, y, z0-w+skew), (L_*.12, y+.008, z0*.3-.016), (-L_*.12, y+.008, z0*.3-.016), (-L_*.55, y, z0-w), (-L_*.88, y+.008, z0-w*.92), (-L_, y+.014, z0)]
         return twist(n, pts, r, R1, R2, pitch=.085)
-    loops = [loop("a", .295, .118, -.012, .020), loop("b", .27, .078, .014, .030, .008), loop("c", .26, .115, .016, .056, -.008), loop("d", .285, .082, -.010, .070), loop("e", .235, .055, .002, .090, .006)]
+    loops = [loop("a", .30, .122, -.008, .020), loop("b", .275, .104, .010, .040, .008), loop("c", .29, .118, .010, .058, -.008), loop("d", .265, .100, -.008, .074), loop("e", .28, .112, .002, .090, .006)]
     def turn(i, x):
         pts = [(x+.024*(k/8-.5), .060+.064*math.sin(k*math.pi/4), .060*math.cos(k*math.pi/4)) for k in range(9)]
         return tube(f"turn{i}", path(pts, .012), .0170, R1 if i % 2 else R2)
@@ -209,13 +208,13 @@ def sickle():
 # ---------------------------------------------------------------- billhook
 def billhook():
     ST, STL, IRD, WD, DK = "#7c828a", "#c6ccd2", "#4c5056", "#86522e", "#4d2e19"
-    cx, cy, Ro, W = -.042, .335, .082, .040
-    t0, t1, A = .082, .012, 186
+    cx, cy, Ro, W = -.075, .335, .115, .040
+    t0, t1, A = .076, .010, 150
     # horn: outer disc minus an off-centre disc (thickness t0 at 0 degrees, t1 at A)
     u = lambda a: (math.cos(math.radians(a)), math.sin(math.radians(a)))
-    dv = [q-p for p, q in zip(u(0), u(178))]; k = (t0-t1)/(dv[0]**2+dv[1]**2); o = [k*x for x in dv]; r = Ro-(t0+o[0])
+    dv = [q-p for p, q in zip(u(0), u(A))]; k = (t0-t1)/(dv[0]**2+dv[1]**2); o = [k*x for x in dv]; r = Ro-(t0+o[0])
     def hook(n, depth, c, g=0):
-        return grp(n, [cyl("outer", [0, 0, 0], Ro, depth, c, axis="z"), cyl("inner", [o[0], o[1], 0], r+g, depth+.2, c, axis="z", mode="sub"), box("upper", [0, .2, 0], [.5, .4, .3], c, mode="intersect")], at=[cx, cy, 0])
+        return grp(n, [cyl("outer", [0, 0, 0], Ro, depth, c, axis="z"), cyl("inner", [o[0], o[1], 0], r+g, depth+.2, c, axis="z", mode="sub"), box("upper", [0, .2, 0], [.5, .4, .3], c, mode="intersect"), grp("end", [box("half", [0, .5, 0], [2, 1, .4], c)], rotate=[0, 0, A-180], mode="intersect")], at=[cx, cy, 0])
     xo = cx+Ro; xi = xo-t0
     def stem(n, depth, c, dx=0):
         h = cy-.190
@@ -241,11 +240,11 @@ def scoop():
         a = math.atan((z0-z1)/(y1-y0)); n = np.array([0, math.sin(a), math.cos(a)]); p = np.array([0, (y0+y1)/2, (z0+z1)/2])
         return box("front", R(p-n*.3), [.5, .8, .6], c, rotate=[round(-math.degrees(a), 2), 0, 0], mode="intersect", blend=.006)
     body = grp("bowl", [shell("outer", ro, .150, .315, WD), shell("inner", ri, .150, .40, IN, mode="sub"), clip(LIP)])
-    handle = [tube("handle", path([(0, .122, -.020), (0, .085, -.036), (0, .040, -.038)], .02), [.024]+[.0195]*len(path([(0, .122, -.020), (0, .085, -.036), (0, .040, -.038)], .02)[1:]), WD, blend=.018),
+    handle = [tube("handle", path([(0, .172, -.020), (0, .115, -.036), (0, .040, -.038)], .02), [.024]+[.0195]*len(path([(0, .172, -.020), (0, .115, -.036), (0, .040, -.038)], .02)[1:]), WD, blend=.018),
               cyl("eye_end", [0, .033, -.038], .033, .032, WD, axis="z", round=.6, blend=.015), cyl("hole", [0, .030, -.038], .012, .2, DK, axis="z", mode="sub", blend=.003)]
     about = ("Mass: a deep half-round trough with a domed heel, standing on end with its hollow to the front, on a short neck and round-ended handle. Cut: the hollow, the side walls sloping down to the mouth, a hanging hole.")
     return about, tags("scoop", ["wooden scoop", "flour scoop", "grain scoop", "ladle"], {"Wood": {"material": "lumber"}}, mount="held", setting=["home", "kitchen"]), [
-        L("Wood", [body]+handle, .5)]
+        L("Wood", [grp("lifted", [body], at=[0, .050, 0])]+handle, .5)]
 
 
 TYPES = {"earrings_beaded": "native_american/props/jewellery", "bag_bone_trim": "native_american/props/clothing", "axe_trade": "native_american/props/tools",

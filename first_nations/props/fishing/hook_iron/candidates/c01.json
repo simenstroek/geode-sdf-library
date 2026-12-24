@@ -1,0 +1,337 @@
+{
+ "about": "Mass: one bent iron rod, round in section, tapering to the point. Added: the barb, a forged eye ring, a cord lashing and a leader through the eye. Not symmetric.",
+ "tags": {
+  "schema": 1,
+  "is": "fishhook",
+  "aka": [
+   "iron hook",
+   "fishing hook",
+   "fish hook",
+   "trade hook"
+  ],
+  "mount": "held",
+  "layers": {
+   "Metal": {
+    "material": "iron"
+   },
+   "Rope": {
+    "material": "rope"
+   }
+  },
+  "scale": 2
+ },
+ "layers": [
+  {
+   "name": "Metal",
+   "roughness": 0.4,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "hook",
+     "points": [
+      [
+       0.06,
+       0.35,
+       0.0,
+       0.0175
+      ],
+      [
+       0.066,
+       0.28,
+       0.0,
+       0.018
+      ],
+      [
+       0.084,
+       0.2,
+       0.0,
+       0.019
+      ],
+      [
+       0.086,
+       0.13,
+       0.0,
+       0.02
+      ],
+      [
+       0.06,
+       0.06,
+       0.0,
+       0.0205
+      ],
+      [
+       0.01,
+       0.024,
+       0.0,
+       0.021
+      ],
+      [
+       -0.044,
+       0.034,
+       0.0,
+       0.021
+      ],
+      [
+       -0.08,
+       0.075,
+       0.0,
+       0.02
+      ],
+      [
+       -0.091,
+       0.13,
+       0.0,
+       0.019
+      ],
+      [
+       -0.084,
+       0.185,
+       0.0,
+       0.015
+      ],
+      [
+       -0.068,
+       0.235,
+       0.0,
+       0.0095
+      ]
+     ],
+     "color": "#8d857b",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "barb",
+     "points": [
+      [
+       -0.086,
+       0.175,
+       0.0,
+       0.014
+      ],
+      [
+       -0.064,
+       0.148,
+       0.0,
+       0.011
+      ],
+      [
+       -0.05,
+       0.12,
+       0.0,
+       0.008
+      ]
+     ],
+     "color": "#8d857b",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "eye",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0.056,
+        0.382,
+        0
+       ],
+       "size": [
+        0.08,
+        0.034,
+        0.08
+       ],
+       "color": "#9b9288",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0.056,
+        0.382,
+        0
+       ],
+       "size": [
+        0.036,
+        0.1,
+        0.036
+       ],
+       "color": "#9b9288",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rope",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tie",
+     "at": [
+      0.0615,
+      0.316,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      5.492324557127438
+     ],
+     "children": [
+      {
+       "name": "turn",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.056,
+        0.012798758728876808,
+        0.056
+       ],
+       "color": "#b99860",
+       "round": 0.7,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         4,
+         1
+        ],
+        "steps": [
+         0,
+         0.013059957886608988,
+         0
+        ]
+       }
+      },
+      {
+       "name": "core",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04816402526803461,
+        0.04832184418045326,
+        0.04816402526803461
+       ],
+       "color": "#b99860",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "leader",
+     "points": [
+      [
+       0.056,
+       0.378,
+       0.0,
+       0.0095
+      ],
+      [
+       0.05,
+       0.415,
+       0.0,
+       0.0095
+      ],
+      [
+       0.052,
+       0.48,
+       0.0,
+       0.0095
+      ]
+     ],
+     "color": "#b99860",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "knot",
+     "at": [
+      0.0505,
+      0.424,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -1.789910608246057
+     ],
+     "children": [
+      {
+       "name": "turn",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.034,
+        0.010458436254473662,
+        0.034
+       ],
+       "color": "#b99860",
+       "round": 0.7,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         3,
+         1
+        ],
+        "steps": [
+         0,
+         0.010671873729054758,
+         0
+        ]
+       }
+      },
+      {
+       "name": "core",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.027596875762567148,
+        0.028814059068447844,
+        0.027596875762567148
+       ],
+       "color": "#b99860",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,456 @@
+{
+ "about": "Mass: a long bone with its knuckle ends as the haft, a rawhide-bound elbow and a curved ground-stone blade hooking down to a point. Cut: the knuckle notch, binding lines. Not symmetric in profile.",
+ "tags": {
+  "schema": 1,
+  "is": "adze",
+  "aka": [
+   "bone adze",
+   "bone handled adze",
+   "stone bladed adze",
+   "carving tool"
+  ],
+  "mount": "held",
+  "layers": {
+   "Bone": {
+    "material": "bone"
+   },
+   "Leather": {
+    "material": "rawhide"
+   },
+   "Stone": {
+    "material": "slate"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Bone",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shaft",
+     "points": [
+      [
+       -0.07,
+       0.04,
+       0.0,
+       0.025
+      ],
+      [
+       -0.05,
+       0.095,
+       0.0,
+       0.0195
+      ],
+      [
+       -0.022,
+       0.17,
+       0.0,
+       0.0185
+      ],
+      [
+       -0.004,
+       0.25,
+       0.0,
+       0.022
+      ],
+      [
+       0.0,
+       0.33,
+       0.0,
+       0.03
+      ],
+      [
+       0.002,
+       0.385,
+       0.0,
+       0.032
+      ]
+     ],
+     "color": "#eee0bd",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "foot",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "neck",
+       "points": [
+        [
+         -0.07,
+         0.04,
+         0.0,
+         0.025
+        ],
+        [
+         -0.062,
+         0.062,
+         0.0,
+         0.022
+        ]
+       ],
+       "color": "#eee0bd",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "knob_a",
+       "brush": "sphere",
+       "at": [
+        -0.096,
+        0.03,
+        0
+       ],
+       "size": [
+        0.06,
+        0.058,
+        0.052
+       ],
+       "color": "#eee0bd",
+       "round": 0,
+       "blend": 0.014
+      },
+      {
+       "name": "knob_b",
+       "brush": "sphere",
+       "at": [
+        -0.052,
+        0.022,
+        0
+       ],
+       "size": [
+        0.05,
+        0.046,
+        0.044
+       ],
+       "color": "#eee0bd",
+       "round": 0,
+       "blend": 0.014
+      },
+      {
+       "name": "pit",
+       "brush": "sphere",
+       "at": [
+        -0.076,
+        -0.004,
+        0
+       ],
+       "size": [
+        0.022,
+        0.032,
+        0.2
+       ],
+       "color": "#d3c29b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "brush": "sphere",
+     "at": [
+      -0.012,
+      0.408,
+      0
+     ],
+     "size": [
+      0.066,
+      0.06,
+      0.056
+     ],
+     "color": "#eee0bd",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "head_b",
+     "brush": "sphere",
+     "at": [
+      0.028,
+      0.398,
+      0
+     ],
+     "size": [
+      0.052,
+      0.048,
+      0.048
+     ],
+     "color": "#eee0bd",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Leather",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "binding",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "pad",
+       "brush": "cube",
+       "at": [
+        0.012,
+        0.352,
+        0
+       ],
+       "size": [
+        0.098,
+        0.078,
+        0.08
+       ],
+       "color": "#9a6b3e",
+       "round": 0.55,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -20
+       ]
+      },
+      {
+       "name": "g",
+       "brush": "cube",
+       "at": [
+        0.012,
+        0.352,
+        0
+       ],
+       "size": [
+        0.2,
+        0.006,
+        0.2
+       ],
+       "color": "#6d4826",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "name": "shaft_tie",
+     "at": [
+      -0.0005,
+      0.29700000000000004,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -3.4336303624505233
+     ],
+     "children": [
+      {
+       "name": "turn",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.074,
+        0.012272030190640826,
+        0.074
+       ],
+       "color": "#b6884f",
+       "round": 0.7,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         4,
+         1
+        ],
+        "steps": [
+         0,
+         0.01252247978636819,
+         0
+        ]
+       }
+      },
+      {
+       "name": "core",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.06648651212817908,
+        0.0463331752095623,
+        0.06648651212817908
+       ],
+       "color": "#b6884f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "blade_tie",
+     "at": [
+      0.063,
+      0.33099999999999996,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -124.38034472384484
+     ],
+     "children": [
+      {
+       "name": "turn",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.066,
+        0.011280647144556908,
+        0.066
+       ],
+       "color": "#b6884f",
+       "round": 0.7,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         4,
+         1
+        ],
+        "steps": [
+         0,
+         0.011510864433221335,
+         0
+        ]
+       }
+      },
+      {
+       "name": "core",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0590934813400672,
+        0.04259019840291894,
+        0.0590934813400672
+       ],
+       "color": "#b6884f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stone",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "blade",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stone",
+       "points": [
+        [
+         0.048,
+         0.345,
+         0.0,
+         0.027
+        ],
+        [
+         0.1,
+         0.312,
+         0.0,
+         0.028
+        ],
+        [
+         0.138,
+         0.262,
+         0.0,
+         0.025
+        ],
+        [
+         0.16,
+         0.205,
+         0.0,
+         0.017
+        ],
+        [
+         0.17,
+         0.15,
+         0.0,
+         0.0095
+        ]
+       ],
+       "color": "#7d8086",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0.1,
+        0.25,
+        0
+       ],
+       "size": [
+        0.4,
+        0.4,
+        0.032
+       ],
+       "color": "#7d8086",
+       "round": 0,
+       "blend": 0.006,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -147,7 +147,7 @@ def blanket_woven():
                     oring("mouth", 0, -.045, .15, .052, .115, .024, K, .05), box("teeth", [0, -.045, 0], [.010, .03, .1], K, repeat=lin(4, 1, 1, .026, 0, 0)),
                     box("brow", [.055, .074, 0], [.095, .016, .1], K, rotate=[0, 0, -8], mirror="x", round=.5),
                     box("frame", [.112, 0, 0], [.012, .18, .1], K, mirror="x")])]
-    motifs = [motif("face", 48, face()), motif("back", -115, face())]
+    motifs = [motif("face", 48, face())]
     spiral = []
     for i in range(40):
         t = i/39; a = -math.pi/2+t*2*math.pi*2.35; q = .133*(1-.83*t)
