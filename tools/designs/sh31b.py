@@ -195,8 +195,8 @@ def stool_mooda():
     m = 20
     for i in range(m):
         a, b = 360*i/m, 360*(i+1)/m
-        band += [rod(f"za{i}", sq(a, .168, .205), sq(b, .168, .243), .0095, RO, 1), rod(f"zb{i}", sq(a, .168, .243), sq(b, .168, .205), .0095, "#b99a66", 1)]
-    band += loop("edge_lo", .165, .201, .011, RO, 20)+loop("edge_hi", .165, .247, .011, RO, 20)
+        band += [rod(f"za{i}", sq(a, .176, .205), sq(b, .176, .243), .0095, RO, 1), rod(f"zb{i}", sq(a, .176, .243), sq(b, .176, .205), .0095, "#b99a66", 1)]
+    band += loop("edge_lo", .173, .201, .011, RO, 20)+loop("edge_hi", .173, .247, .011, RO, 20)
     top = [box("deck", [0, .40, 0], [.27, .03, .27], CAD, round=.05)]
     for i in range(7):
         for j in range(7):
@@ -204,7 +204,7 @@ def stool_mooda():
             sz = [.046, .02, .026] if (i+j) % 2 else [.026, .02, .046]
             top.append(box(f"w{i}{j}", [x, .42, z], sz, CA if (i+j) % 2 else CAL, round=.5))
     about = "Mass: a rounded-square waisted cane stool. Added: 36 slanting canes that draw in at the waist round a dark core, thick wrapped rims at foot and seat, a braided rope band at the waist, a basket-woven seat."
-    return about, tags("stool", ["mooda", "cane stool", "wicker stool", "muda", "seat"], "ground", {"Wicker": M("wicker", hollow=True), "Rope": M("rope")}, setting=["home", "village"]), [L("Wicker", core+canes+rims+top, .75), L("Rope", band, .9)]
+    return about, tags("stool", ["mooda", "cane stool", "wicker stool", "muda", "seat"], "ground", {"Wicker": M("cane", hollow=True), "Rope": M("rope")}, setting=["home", "village"]), [L("Wicker", core+canes+rims+top, .75), L("Rope", band, .9)]
 
 @design("furniture/pouf_embroidered")
 def pouf_embroidered():

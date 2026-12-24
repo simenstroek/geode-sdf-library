@@ -1,0 +1,432 @@
+{
+ "about": "Mass: a khanjar standing hilt down: swelling wooden grip hooked into a brass beak pommel, short brass crossguard, a strongly curved two-edged blade with bevelled edges and a raised midrib. Added: brass blade sleeve and grip studs.",
+ "tags": {
+  "schema": 1,
+  "is": "dagger",
+  "aka": [
+   "khanjar",
+   "curved dagger",
+   "knife",
+   "jambiya",
+   "kard"
+  ],
+  "mount": "held",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "polished"
+    ]
+   },
+   "Brass": {
+    "material": "brass"
+   },
+   "Wood": {
+    "material": "teak",
+    "finish": [
+     "polished"
+    ]
+   }
+  },
+  "setting": [
+   "palace",
+   "battlefield"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.25,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "outer",
+     "at": [
+      0.2535,
+      0.2164,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "outer_l",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.2559,
+         -0.024
+        ],
+        [
+         0.2999,
+         -0.0014
+        ],
+        [
+         0.2999,
+         0.0014
+        ],
+        [
+         0.2559,
+         0.024
+        ]
+       ],
+       "color": "#d3d8dc",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "inner",
+     "at": [
+      0.4305,
+      0.23,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      90,
+      0,
+      0
+     ],
+     "mode": "sub",
+     "children": [
+      {
+       "name": "inner_l",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.4458,
+         -0.024
+        ],
+        [
+         0.4018,
+         -0.0014
+        ],
+        [
+         0.4018,
+         0.0014
+        ],
+        [
+         0.4458,
+         0.024
+        ]
+       ],
+       "color": "#d3d8dc",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "slab",
+     "brush": "cube",
+     "at": [
+      0.05,
+      0.32,
+      0
+     ],
+     "size": [
+      0.3,
+      0.30999999999999994,
+      0.019200000000000002
+     ],
+     "color": "#d3d8dc",
+     "round": 0,
+     "blend": 0,
+     "mode": "intersect"
+    },
+    {
+     "name": "rib",
+     "points": [
+      [
+       -0.004,
+       0.175,
+       0.0,
+       0.012
+      ],
+      [
+       0.004,
+       0.285,
+       0.0,
+       0.0115
+      ],
+      [
+       0.035,
+       0.385,
+       0.0,
+       0.01
+      ],
+      [
+       0.085,
+       0.455,
+       0.0,
+       0.0065
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#a9afb5",
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "guard",
+     "brush": "cube",
+     "at": [
+      0,
+      0.161,
+      0
+     ],
+     "size": [
+      0.112,
+      0.026,
+      0.042
+     ],
+     "color": "#c29f52",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "quillon",
+     "brush": "sphere",
+     "at": [
+      0.056,
+      0.161,
+      0
+     ],
+     "size": [
+      0.03,
+      0.034,
+      0.034
+     ],
+     "color": "#a8823c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "sleeve",
+     "brush": "cube",
+     "at": [
+      -0.003,
+      0.197,
+      0
+     ],
+     "size": [
+      0.072,
+      0.05,
+      0.03
+     ],
+     "color": "#a8823c",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "tongue",
+     "brush": "sphere",
+     "at": [
+      -0.003,
+      0.221,
+      0
+     ],
+     "size": [
+      0.038,
+      0.05,
+      0.028
+     ],
+     "color": "#a8823c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "gem",
+     "brush": "sphere",
+     "at": [
+      -0.003,
+      0.193,
+      0.015
+     ],
+     "size": [
+      0.022,
+      0.03,
+      0.012
+     ],
+     "color": "#735628",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "points": [
+      [
+       -0.004,
+       0.028,
+       0.0,
+       0.03
+      ],
+      [
+       0.022,
+       0.014,
+       0.0,
+       0.019
+      ],
+      [
+       0.052,
+       0.022,
+       0.0,
+       0.014
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#a8823c",
+     "blend": 0
+    },
+    {
+     "name": "cap_ring",
+     "brush": "cylinder",
+     "at": [
+      -0.003,
+      0.037,
+      0
+     ],
+     "size": [
+      0.062,
+      0.022,
+      0.062
+     ],
+     "color": "#c29f52",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "grip_ring",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.14100000000000001,
+      0
+     ],
+     "size": [
+      0.054,
+      0.014,
+      0.054
+     ],
+     "color": "#c29f52",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "stud0",
+     "brush": "sphere",
+     "at": [
+      -0.002,
+      0.07,
+      0.0215
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.012
+     ],
+     "color": "#c29f52",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stud1",
+     "brush": "sphere",
+     "at": [
+      -0.001,
+      0.1,
+      0.0215
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.012
+     ],
+     "color": "#c29f52",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stud2",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.13,
+      0.0215
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.012
+     ],
+     "color": "#c29f52",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "points": [
+      [
+       -0.004,
+       0.036,
+       0.0,
+       0.027
+      ],
+      [
+       -0.003,
+       0.07,
+       0.0,
+       0.021
+      ],
+      [
+       0.0,
+       0.11,
+       0.0,
+       0.025
+      ],
+      [
+       0.0,
+       0.16,
+       0.0,
+       0.023
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#6a2c1a",
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

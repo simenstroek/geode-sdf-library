@@ -1,0 +1,1190 @@
+{
+ "about": "Mass: a wooden box organ on a plinth, keyboard shelf in front, raised sound board behind with cut slots. Added: 22 white and 15 black keys, seven stop knobs, carrying handles, a pleated cloth bellows and its hinged back board.",
+ "tags": {
+  "schema": 1,
+  "is": "harmonium",
+  "aka": [
+   "organ",
+   "pump organ",
+   "keyboard instrument",
+   "reed organ",
+   "melodeon"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "teak",
+    "hollow": true,
+    "finish": [
+     "polished"
+    ]
+   },
+   "Ivory": {
+    "material": "plastic"
+   },
+   "Ebony": {
+    "material": "ebony"
+   },
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "polished"
+    ]
+   },
+   "Cloth_bellows": {
+    "material": "cloth",
+    "hollow": true
+   },
+   "Wood_bellows": {
+    "material": "teak",
+    "finish": [
+     "polished"
+    ]
+   }
+  },
+  "parts": {
+   "bellows": {
+    "layers": [
+     "Cloth_bellows",
+     "Wood_bellows"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.04,
+     -0.17
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "setting": [
+   "home",
+   "temple"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plinth",
+     "brush": "cube",
+     "at": [
+      0,
+      0.022,
+      0
+     ],
+     "size": [
+      0.66,
+      0.044,
+      0.34
+     ],
+     "color": "#6a3d1e",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "body",
+     "brush": "cube",
+     "at": [
+      0,
+      0.12,
+      0
+     ],
+     "size": [
+      0.62,
+      0.17,
+      0.3
+     ],
+     "color": "#a0622f",
+     "round": 0.02,
+     "blend": 0
+    },
+    {
+     "name": "panel",
+     "brush": "cube",
+     "at": [
+      0,
+      0.115,
+      0.152
+     ],
+     "size": [
+      0.54,
+      0.09,
+      0.018
+     ],
+     "color": "#6a3d1e",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "panel_in",
+     "brush": "cube",
+     "at": [
+      0,
+      0.115,
+      0.142
+     ],
+     "size": [
+      0.52,
+      0.072,
+      0.012
+     ],
+     "color": "#b5773c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "sill",
+     "brush": "cube",
+     "at": [
+      0,
+      0.208,
+      0.03
+     ],
+     "size": [
+      0.64,
+      0.018,
+      0.25
+     ],
+     "color": "#b5773c",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "cheek",
+     "brush": "cube",
+     "at": [
+      0.288,
+      0.235,
+      0.08
+     ],
+     "size": [
+      0.056,
+      0.056,
+      0.15
+     ],
+     "color": "#a0622f",
+     "round": 0.12,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "deck",
+     "brush": "cube",
+     "at": [
+      0,
+      0.25,
+      -0.075
+     ],
+     "size": [
+      0.62,
+      0.085,
+      0.145
+     ],
+     "color": "#a0622f",
+     "round": 0.03,
+     "blend": 0
+    },
+    {
+     "name": "deck_lip",
+     "brush": "cube",
+     "at": [
+      0,
+      0.298,
+      -0.075
+     ],
+     "size": [
+      0.64,
+      0.018,
+      0.165
+     ],
+     "color": "#b5773c",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "sound",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0.308,
+        -0.055
+       ],
+       "size": [
+        0.036,
+        0.03,
+        0.018
+       ],
+       "color": "#2a1a10",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         7,
+         1,
+         1
+        ],
+        "steps": [
+         0.066,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "name": "slot2",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.308,
+        -0.105
+       ],
+       "size": [
+        0.036,
+        0.03,
+        0.018
+       ],
+       "color": "#2a1a10",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         6,
+         1,
+         1
+        ],
+        "steps": [
+         0.066,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ivory",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "white",
+     "brush": "cube",
+     "at": [
+      0,
+      0.226,
+      0.098
+     ],
+     "size": [
+      0.0212,
+      0.022,
+      0.095
+     ],
+     "color": "#ece5d3",
+     "round": 0.12,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       22,
+       1,
+       1
+      ],
+      "steps": [
+       0.0235,
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ebony",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "black0",
+     "brush": "cube",
+     "at": [
+      -0.235,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black1",
+     "brush": "cube",
+     "at": [
+      -0.2115,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black3",
+     "brush": "cube",
+     "at": [
+      -0.1645,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black4",
+     "brush": "cube",
+     "at": [
+      -0.141,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black5",
+     "brush": "cube",
+     "at": [
+      -0.1175,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black7",
+     "brush": "cube",
+     "at": [
+      -0.0705,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black8",
+     "brush": "cube",
+     "at": [
+      -0.047,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black10",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black11",
+     "brush": "cube",
+     "at": [
+      0.0235,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black12",
+     "brush": "cube",
+     "at": [
+      0.047,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black14",
+     "brush": "cube",
+     "at": [
+      0.094,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black15",
+     "brush": "cube",
+     "at": [
+      0.1175,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black17",
+     "brush": "cube",
+     "at": [
+      0.1645,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black18",
+     "brush": "cube",
+     "at": [
+      0.188,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "black19",
+     "brush": "cube",
+     "at": [
+      0.2115,
+      0.241,
+      0.074
+     ],
+     "size": [
+      0.0135,
+      0.02,
+      0.056
+     ],
+     "color": "#221e1c",
+     "round": 0.12,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "stops",
+     "at": [
+      -0.21,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stops",
+     "at": [
+      -0.14,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stops",
+     "at": [
+      -0.07,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stops",
+     "at": [
+      0.0,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stops",
+     "at": [
+      0.07,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stops",
+     "at": [
+      0.14,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stops",
+     "at": [
+      0.21,
+      0.115,
+      0.148
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.006
+       ],
+       "size": [
+        0.018,
+        0.03,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.025
+       ],
+       "size": [
+        0.032,
+        0.032,
+        0.026
+       ],
+       "color": "#d5d7d4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "handle",
+     "at": [
+      0.312,
+      0.15,
+      -0.02
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        0.026,
+        0,
+        0
+       ],
+       "size": [
+        0.016,
+        0.016,
+        0.12
+       ],
+       "color": "#b4b8bc",
+       "round": 0.6,
+       "blend": 0
+      },
+      {
+       "name": "end",
+       "brush": "cube",
+       "at": [
+        0.012,
+        0,
+        0.05
+       ],
+       "size": [
+        0.04,
+        0.018,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0.4,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.05
+       ],
+       "size": [
+        0.01,
+        0.04,
+        0.035
+       ],
+       "color": "#9a9fa5",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "handle_l",
+     "at": [
+      -0.312,
+      0.15,
+      -0.02
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        -0.026,
+        0,
+        0
+       ],
+       "size": [
+        0.016,
+        0.016,
+        0.12
+       ],
+       "color": "#b4b8bc",
+       "round": 0.6,
+       "blend": 0
+      },
+      {
+       "name": "end",
+       "brush": "cube",
+       "at": [
+        -0.012,
+        0,
+        0.05
+       ],
+       "size": [
+        0.04,
+        0.018,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0.4,
+       "blend": 0
+      },
+      {
+       "name": "end2",
+       "brush": "cube",
+       "at": [
+        -0.012,
+        0,
+        -0.05
+       ],
+       "size": [
+        0.04,
+        0.018,
+        0.018
+       ],
+       "color": "#b4b8bc",
+       "round": 0.4,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "corner",
+     "brush": "cube",
+     "at": [
+      0.308,
+      0.075,
+      0.15
+     ],
+     "size": [
+      0.014,
+      0.06,
+      0.014
+     ],
+     "color": "#9a9fa5",
+     "round": 0.2,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Cloth_bellows",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "fold_core",
+     "brush": "cube",
+     "at": [
+      0,
+      0.175,
+      -0.175
+     ],
+     "size": [
+      0.55,
+      0.23,
+      0.07
+     ],
+     "color": "#39326a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "pleat0",
+     "brush": "cube",
+     "at": [
+      0,
+      0.175,
+      -0.158
+     ],
+     "size": [
+      0.6,
+      0.27,
+      0.013
+     ],
+     "color": "#4d4488",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "pleat1",
+     "brush": "cube",
+     "at": [
+      0,
+      0.175,
+      -0.182
+     ],
+     "size": [
+      0.6,
+      0.27,
+      0.013
+     ],
+     "color": "#4d4488",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "pleat2",
+     "brush": "cube",
+     "at": [
+      0,
+      0.175,
+      -0.206
+     ],
+     "size": [
+      0.6,
+      0.27,
+      0.013
+     ],
+     "color": "#4d4488",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_bellows",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "board",
+     "brush": "cube",
+     "at": [
+      0,
+      0.175,
+      -0.225
+     ],
+     "size": [
+      0.62,
+      0.29,
+      0.022
+     ],
+     "color": "#a0622f",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "inlay",
+     "brush": "cube",
+     "at": [
+      0,
+      0.175,
+      -0.238
+     ],
+     "size": [
+      0.54,
+      0.21,
+      0.012
+     ],
+     "color": "#6a3d1e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "catch",
+     "brush": "cube",
+     "at": [
+      0,
+      0.305,
+      -0.222
+     ],
+     "size": [
+      0.07,
+      0.03,
+      0.034
+     ],
+     "color": "#b5773c",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
