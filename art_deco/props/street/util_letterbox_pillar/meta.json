@@ -1,20 +1,61 @@
 {
  "id": "util_letterbox_pillar",
- "name": "Lobby mail chute pillar",
+ "name": "Post box",
  "culture": "art_deco",
- "category": "architecture/utilities",
- "brief": "Art Deco, grand symmetrical luxurious 1920s-30s streamline moderne, stepped setbacks and sunburst motifs in black marble, cream stone, brass and gold, jade green, lacquer red and chrome. A 0.6 m wide, 2.2 m high, 0.4 m deep brass mail pillar with a stepped cap, a deep slot hood, a vertical fluted panel and a black marble base. Layers: Metal, Marble.",
+ "category": "props/street",
+ "brief": "Art Deco (1925 to 1939): post box, about 1.7 m at its largest in real life. Bronze, stepped top, slot, small door as a part.",
  "layers": [
-  "Marble",
-  "Metal",
-  "Accent"
+  "Bronze",
+  "Bronze_door"
  ],
  "dims_m": [
-  0.868,
-  2.485,
-  0.749
+  0.728,
+  1.773,
+  0.665
  ],
- "candidate": "c01",
- "made": "2026-12-17",
- "human_checked": false
+ "candidate": "c02",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "post_box",
+  "aka": [
+   "letterbox",
+   "mailbox",
+   "pillar box",
+   "letter box"
+  ],
+  "setting": [
+   "street",
+   "town"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Bronze": {
+    "material": "bronze",
+    "hollow": true
+   },
+   "Bronze_door": {
+    "material": "bronze"
+   }
+  },
+  "parts": {
+   "door": {
+    "layers": [
+     "Bronze_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.168,
+     0.63,
+     0.228
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ }
 }

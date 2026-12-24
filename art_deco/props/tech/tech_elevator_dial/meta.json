@@ -1,19 +1,85 @@
 {
  "id": "tech_elevator_dial",
- "name": "Elevator floor dial",
+ "name": "Lift floor dial",
  "culture": "art_deco",
  "category": "props/tech",
- "brief": "Art Deco, grand symmetrical luxurious 1920s-30s streamline moderne, stepped setbacks and sunburst motifs in black marble, cream stone, brass and gold, jade green, lacquer red and chrome. A 1.2 m diameter, 0.3 m deep wall-mounted semi-circular brass floor indicator with a thick stepped bezel and a solid pointer boss. Layers: Metal, Glass.",
+ "brief": "Art Deco (1925 to 1939): lift floor dial, about 0.9 m at its largest in real life. Half round, pointer over a fan; plain ticks instead of numbers; mount wall.",
  "layers": [
-  "Metal",
-  "Glass"
+  "Brass",
+  "Porcelain",
+  "Steel",
+  "Bronze_pointer"
  ],
  "dims_m": [
-  1.288,
-  0.858,
-  0.365
+  0.975,
+  0.557,
+  0.139
  ],
- "candidate": "c01",
- "made": "2026-12-17",
- "human_checked": false
+ "candidate": "c02",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "floor_indicator",
+  "aka": [
+   "lift dial",
+   "elevator dial",
+   "floor dial",
+   "floor indicator",
+   "half round gauge"
+  ],
+  "setting": [
+   "office",
+   "theatre"
+  ],
+  "mount": "wall",
+  "layers": {
+   "Brass": {
+    "material": "brass",
+    "finish": [
+     "polished"
+    ],
+    "hollow": true
+   },
+   "Porcelain": {
+    "material": "porcelain",
+    "finish": [
+     "enamelled"
+    ]
+   },
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Bronze_pointer": {
+    "material": "bronze",
+    "finish": [
+     "polished"
+    ]
+   }
+  },
+  "style": [
+   "streamline"
+  ],
+  "parts": {
+   "pointer": {
+    "layers": [
+     "Bronze_pointer"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.095,
+     0.085
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ }
 }
