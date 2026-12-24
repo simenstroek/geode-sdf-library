@@ -39,14 +39,14 @@ def seam(n, at, size, c, e=.012, **k): return box(n, at, size, c, mode="seam", b
 
 
 # ---------------------------------------------------------------- stone helpers
-def joints(n, w, d, y0, y1, h, brick, c=ST_D, e=.02, cx=0, cz=0):
+def joints(n, w, d, y0, y1, h, brick, c=ST_D, e=.02, cx=0, cz=0, pad=1):
     """Ashlar joints on all four faces of a block w x d from y0 to y1: beds as one repeated seam, heads per course."""
     m = max(1, round((y1-y0)/h)); h = (y1-y0)/m; out = []
-    if m > 1: out.append(seam(n+"_beds", [cx, (y0+y1)/2, cz], [w+1, .012, d+1], c, e, repeat=lin(1, m-1, 1, 0, h, 0)))
+    if m > 1: out.append(seam(n+"_beds", [cx, (y0+y1)/2, cz], [w+pad, .012, d+pad], c, e, repeat=lin(1, m-1, 1, 0, h, 0)))
     for i in range(m):
         y = y0+h*(i+.5); off = brick/4 if i % 2 else -brick/4
-        out += [seam(f"{n}_hx{i}", [cx+off, y, cz], [.012, h, d+1], c, e, repeat=lin(max(1, int(w/brick)), 1, 1, brick)),
-                seam(f"{n}_hz{i}", [cx, y, cz+off], [w+1, h, .012], c, e, repeat=lin(1, 1, max(1, int(d/brick)), 0, 0, brick))]
+        out += [seam(f"{n}_hx{i}", [cx+off, y, cz], [.012, h, d+pad], c, e, repeat=lin(max(1, int(w/brick)), 1, 1, brick)),
+                seam(f"{n}_hz{i}", [cx, y, cz+off], [w+pad, h, .012], c, e, repeat=lin(1, 1, max(1, int(d/brick)), 0, 0, brick))]
     return out
 
 
@@ -230,10 +230,10 @@ def kitchen_house():
     layers, parts, mats = [], {}, {}
     leaf("door", -1.33, fy+.06, bz+.02, .88, 1.72, -1, layers, parts, mats)
     # stone chimney standing against the right gable, rising over the ridge
-    cx, cz = 2.95, .25
+    cx, cz = 2.56, .25
     stone += [grp("chimney", [box("foot", [cx, .55, cz], [.95, 1.1, .95], ST, cone=.16), box("shaft", [cx, 2.55, cz], [.62, 3.1, .62], ST),
-                              box("bore", [cx, 4.2, cz], [.28, .7, .28], DARK, mode="sub"), *joints("chj", .66, .66, 1.1, 4.1, .22, .32, cx=cx, cz=cz), *joints("chf", .9, .9, 0, 1.1, .25, .34, cx=cx, cz=cz)]),
-              box("flue", [2.35, .55, cz], [.5, .5, .5], ST_D, round=.1),
+                              box("bore", [cx, 4.2, cz], [.28, .7, .28], DARK, mode="sub"), *joints("chj", .66, .66, 1.1, 4.1, .22, .32, cx=cx, cz=cz, pad=.12), *joints("chf", .9, .9, 0, 1.1, .25, .34, cx=cx, cz=cz, pad=.06)]),
+              box("flue", [2.22, .55, cz], [.5, .5, .5], ST_D, round=.1),
               box("lip", [cx, 4.14, cz], [.78, .12, .78], ST_L, round=.1),
               grp("vent", [box("o", [cx, 4.32, cz], [.54, .26, .54], ST_D), box("a", [cx, 4.32, cz], [.24, .2, 1], DARK, mode="sub"), box("b", [cx, 4.32, cz], [1, .2, .24], DARK, mode="sub")])]
     tile += [box("chim_cap", [cx, 4.52, cz], [.84, .14, .84], T, cone=.35, round=.08), box("chim_knob", [cx, 4.66, cz], [.30, .14, .30], T_L, round=.3)]
@@ -481,7 +481,7 @@ def pagoda_stone():
                 st.append(spl(f"{n}_tip{sx}{sz}", [(sx*(w/2-.34), y+.04, sz*(w/2-.34), .045), (sx*(w/2-.12), y+.02, sz*(w/2-.12), .06), (sx*(w/2+.02), y+.11, sz*(w/2+.02), .035)], ST_L))
         y += .27
         return block(n+"_seat", y, .08, w*.46, ST_D)
-    for i, (bw, bh, ew) in enumerate(((1.30, .95, 2.30), (1.05, .52, 1.95), (.88, .46, 1.65))):
+    for i, (bw, bh, ew) in enumerate(((1.30, .84, 2.30), (1.05, .46, 1.95), (.88, .42, 1.65))):
         y = body(f"body{i}", y, bh, bw, panels=False)
         y = eave(f"eave{i}", y, ew)
     y = block("base_dew", y, .18, .48, ST_L, round=.08)
@@ -522,11 +522,9 @@ def gable_foot():
                           strip("l", (-.64, -.06), (.02, .60), 2, 1, ND, mode="sub", z=0) if False else box("cl", [-.55, .66, 0], [1.6, .9, 1], ND, mode="sub", rotate=[0, 0, 45]),
                           box("cr", [.55, .66, 0], [1.6, .9, 1], ND, mode="sub", rotate=[0, 0, -45])]),
             box("ridge", [0, .60, -.29], [.13, .12, .46], NL, round=.25),
-            grp("slopes", [box("under", [.30, .30, -.30], [.86, .06, .40], ND, rotate=[0, 0, -45]),
-                           grp("rows", [cyl("sh", [0, 0, 0], .075, .035, NW, repeat=lin(1, 1, 4, 0, 0, .10))], at=[.14, .50, -.30], rotate=[0, 0, -45]),
-                           grp("rows2", [cyl("sh", [0, 0, 0], .075, .035, NL, repeat=lin(1, 1, 3, 0, 0, .10))], at=[.27, .37, -.30], rotate=[0, 0, -45]),
-                           grp("rows3", [cyl("sh", [0, 0, 0], .075, .035, NW, repeat=lin(1, 1, 4, 0, 0, .10))], at=[.40, .24, -.30], rotate=[0, 0, -45]),
-                           grp("rows4", [cyl("sh", [0, 0, 0], .075, .035, NL, repeat=lin(1, 1, 3, 0, 0, .10))], at=[.52, .12, -.30], rotate=[0, 0, -45])], mirror="x")]
+            grp("slopes", [box("under", [.33, .32, -.30], [.94, .05, .40], ND, rotate=[0, 0, -45])]+
+                [grp(f"row{i}", [grp("t", [cyl("sh", [0, 0, 0], .068, .022, NL if i % 2 else NW, repeat=lin(1, 1, 3 if i % 2 else 4, 0, 0, .105))], rotate=[0, 0, -38])],
+                     at=[.13+.082*i, .575-.082*i, -.30]) for i in range(7)], mirror="x")]
     return wood
 
 
@@ -597,7 +595,7 @@ def bargeboard_interlace():
                 box("rim", [0, w/2-.028, 0], [ln, .056, .11], NW, mirror="y", round=.15) if False else box("rim_t", [0, w/2-.028, 0], [ln, .056, .112], NW, round=.15),
                 box("rim_b", [0, -w/2+.028, 0], [ln, .056, .112], NW, round=.15), box("rim_e", [ln/2-.035, 0, 0], [.07, w-.02, .108], NW, mirror="x")]
         for side, sg in (("f", 1), ("k", -1)):
-            kids += braid(f"plait_{side}", lambda u, v, h, sg=sg: (u, v, sg*(.043+h)), -ln/2+.09, ln/2-.09, .072, .027, 7, NL)
+            kids += braid(f"plait_{side}", lambda u, v, h, sg=sg: (u, v, sg*(.043+h)), -ln/2+.09, ln/2-.09, .072, .025, 7, NL, rings=True)
         return kids
     return norse("Mass: a sloping plank with a raised rim and a sunk field on both faces. Added: an unbroken two-strand plait, over and under, running the length. Ends square.",
                  "bargeboard", ["interlace bargeboard", "knotwork board", "gable board", "roof trim", "carved plank"], [L("Wood", [bargeboard(carve)], .75)])
@@ -606,16 +604,18 @@ def bargeboard_interlace():
 def shingle_panel(kind):
     Wd, n, p = 1.2, 6, .2
     rows = []
-    ys = [1.10-.19*i for i in range(6)]
+    d, step, nr = (.14, .14, 8) if kind == "diamond" else (.097, .16, 7)
+    ys = [1.14-step*i for i in range(nr)]
     for i, y in enumerate(ys):
         c = NW if i % 2 == 0 else NL; off = 0 if i % 2 == 0 else p/2; m = n if i % 2 == 0 else n+1
-        body = [box("up", [0, .09, 0], [p-.012, .18 if i else .14, .034], c)]
-        if kind == "diamond": body.append(grp("pt", [box("d", [0, 0, 0], [(p-.012)*.707, (p-.012)*.707, .034], c, rotate=[0, 0, 45])], at=[0, .002, 0]))
-        else: body.append(cyl("pt", [0, .004, 0], (p-.012)/2, .034, c, axis="z"))
-        rows.append(grp(f"row{i}", [grp("tilt", [grp("sh", body, repeat=lin(m, 1, 1, p))], rotate=[-4.5, 0, 0])], at=[0, y, .012]))
+        h = .10 if i == 0 else step+.02
+        body = [box("up", [0, h/2, 0], [p-.012, h, .03], c)]
+        if kind == "diamond": body.append(poly("pt", [(-(p-.012)/2, .002), (0, -d), ((p-.012)/2, .002)], .03, c, soft=.006))
+        else: body.append(cyl("pt", [0, .004, 0], (p-.012)/2, .03, c, axis="z"))
+        rows.append(grp(f"row{i}", [grp("tilt", [grp("sh", body, repeat=lin(m, 1, 1, p))], rotate=[-6.5, 0, 0])], at=[0, y, .012]))
     rows.append(box("clip", [0, .65, 0], [Wd, 1.6, 1], NW, mode="intersect"))
     bottom = ys[-1]
-    wood = [grp("courses", rows), box("backing", [0, (bottom+1.24)/2+.0, -.035], [Wd, 1.24-bottom+.0, .045], NG)]
+    wood = [grp("courses", rows), box("backing", [0, (bottom+1.23)/2, -.035], [Wd, 1.23-bottom, .045], NG)]
     return wood
 
 
@@ -678,7 +678,7 @@ def louvre_roof():
     wood += [grp("hips", [rod("h", (X1+.0, y0+.015, X1+.0), (X0, y1+.02, X0), .037, NL), rod("h2", (C1, cap_y0+.012, C1), (0, cap_y1+.02, 0), .032, NL)], mirror="xz"),
              grp("eave", [box("e", [0, y0-.0, X1-.02], [2*X1, .055, .05], NL)], mirror="z"), grp("eave_s", [box("e", [X1-.02, y0, 0], [.05, .054, 2*X1], NL)], mirror="x"),
              box("sill", [0, y1+.01, 0], [.86, .08, .86], NL), box("head", [0, 1.10, 0], [.82, .09, .82], NL),
-             box("corner", [.33, .84, .33], [.10, .52, .10], NW, mirror="xz"), box("core", [0, .83, 0], [.46, .52, .46], NG),
+             box("corner", [.33, .84, .33], [.10, .52, .10], NW, mirror="xz"), box("core", [0, .83, 0], [.46, .56, .46], NG), box("soffit", [0, 1.165, 0], [1.04, .05, 1.04], ND),
              box("slat_f", [0, .84, .32], [.58, .028, .13], NL, rotate=[32, 0, 0], mirror="z") if False else grp("slats_f", [box("s", [0, 0, 0], [.58, .028, .14], NL, rotate=[35, 0, 0])], at=[0, .835, .31], repeat=lin(1, 4, 1, 0, .115)),
              grp("slats_b", [box("s", [0, 0, 0], [.58, .028, .14], NL, rotate=[-35, 0, 0])], at=[0, .835, -.31], repeat=lin(1, 4, 1, 0, .115)),
              grp("slats_r", [box("s", [0, 0, 0], [.14, .028, .58], NL, rotate=[0, 0, -35])], at=[.31, .835, 0], repeat=lin(1, 4, 1, 0, .115)),
