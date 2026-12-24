@@ -375,8 +375,8 @@ def limb(n, pts, c, blend=.06): return spl(n, pts, c, blend)
 def clump(n, at, r, c, c2, rn, flat=1.0, n1=8):
     """A spray of leaves: a small heart, a ring of pointed leaves round it and a ring over it."""
     k = [ball("heart", [0, 0, 0], [r*1.1, r*.55*flat, r*1.1], c),
-         ball("leaf", [0, 0, 0], [r*.42, r*.24*flat, r*.85], c, rotate=[14, 0, 18], repeat=rad(n1, r*.70)),
-         ball("leaf_top", [0, r*.28*flat, 0], [r*.44, r*.26*flat, r*.80], c2, rotate=[-14, 20, -14], repeat=rad(5, r*.40))]
+         ball("leaf", [0, 0, 0], [r*.46, r*.30*flat, r*.82], c, rotate=[14, 0, 18], repeat=rad(n1, r*.66)),
+         ball("leaf_top", [0, r*.28*flat, 0], [r*.46, r*.30*flat, r*.78], c2, rotate=[-14, 20, -14], repeat=rad(5, r*.40))]
     return grp(n, k, at=R(at), rotate=[round(rn.uniform(-13, 13), 1), round(rn.uniform(0, 90), 1), round(rn.uniform(-13, 13), 1)])
 def polar(a, r, y): return V(r*math.sin(a), y, r*math.cos(a))
 
@@ -437,7 +437,7 @@ def tree_pohutukawa():
         for j in range(3):
             aa = j*3.14+i; q = e+V(math.sin(aa)*r*.60, r*(.34 if j < 2 else .55), math.cos(aa)*r*.60)
             if j == 2: q = e+V(0, r*.52, 0)
-            bloom.append(grp(f"bloom{i}_{j}", [ball("heart", [0, 0, 0], [.15, .11, .15], RED_), ball("stamen", [0, .03, 0], [.065, .065, .20], RED2, rotate=[-28, 0, 0], repeat=rad(6, .085))], at=R(q), rotate=[round(rn.uniform(-20, 20)), rn.randrange(45), round(rn.uniform(-20, 20))]))
+            bloom.append(grp(f"bloom{i}_{j}", [ball("heart", [0, 0, 0], [.15, .11, .15], RED_), ball("stamen", [0, .03, 0], [.085, .085, .17], RED2, rotate=[-28, 0, 0], repeat=rad(6, .075))], at=R(q), rotate=[round(rn.uniform(-20, 20)), rn.randrange(45), round(rn.uniform(-20, 20))]))
     bark = [grp("Trunk", wood+[box("ground", [0, -1, 0], [9, 2, 9], BK2, mode="sub")])]
     return ("Mass: several twisted trunks that lean and fuse, spreading low roots and aerial roots hanging to the ground. Added: crooked limbs that fork into a wide low crown of separate clumps of small dark leaves, each topped with red brush flowers of spreading stamens.",
             tags("tree", ["pohutukawa", "new zealand christmas tree", "flowering tree", "red flower tree", "coastal tree"], {"Bark": M("bark"), "Leaf": M("leaf"), "Flower": M("flower")}, setting=["forest", "garden", "harbour"]),
@@ -459,11 +459,11 @@ def bush_flax_harakeke():
     for f, (yaw, off) in enumerate(((5, (0, .10)), (65, (.16, -.02)), (-55, (-.17, -.03)), (100, (-.02, -.16)), (-12, (.04, -.12)))):
         bl = []
         for j, lean in enumerate((-54, -36, -19, -3, 13, 30, 50)):
-            h = (rn.uniform(1.45, 1.85)-abs(lean)*.004+(.0 if f else .05))*.80; droop = .75*rn.uniform(.25, .55) if abs(lean) > 28 or j % 3 == 0 else rn.uniform(0, .1)
+            h = (rn.uniform(1.45, 1.85)-abs(lean)*.004+(.0 if f else .05))*.74; droop = .70*rn.uniform(.25, .55) if abs(lean) > 28 or j % 3 == 0 else rn.uniform(0, .1)
             bl.append(blade(k, lean+rn.uniform(-5, 5), h, droop, (j-3)*.035, G[(j+f) % 4], rn.uniform(.085, .11))); k += 1
         fans.append(grp(f"fan{f}", bl, at=[off[0], 0, off[1]], rotate=[0, yaw, 0]))
     stems, pods = [], []
-    for i, (x, z, tx, tz, h) in enumerate(((.02, .0, .28, .10, 2.55), (-.08, -.05, -.42, -.18, 2.35), (.06, -.10, .05, -.42, 2.15))):
+    for i, (x, z, tx, tz, h) in enumerate(((.02, .0, .28, .10, 2.40), (-.08, -.05, -.42, -.18, 2.20), (.06, -.10, .05, -.42, 2.00))):
         top = V(tx, h, tz); base = V(x, .05, z)
         stems.append(spl(f"stalk{i}", [(*base, .045), (*(base*.4+top*.6+V(0, .1, 0)), .032), (*top, .022)], STEM))
         for j in range(8):
@@ -474,7 +474,7 @@ def bush_flax_harakeke():
     base = [ball("crown", [0, .03, 0], [.66, .24, .62], "#6a5a34"), box("ground", [0, -1, 0], [6, 2, 6], "#6a5a34", mode="sub")]
     return ("Mass: five flat fans of long sword leaves from one crown, each leaf a tapering blade with an orange midrib, the outer ones bent over at the tip. Added: three tall dark flower stalks with upturned seed pods.",
             tags("bush", ["flax", "harakeke", "new zealand flax", "flax plant", "phormium", "shrub"], {"Leaf": M("flax"), "Stem": M("wood"), "Flower": M("flower")}, setting=["garden", "village", "farm"]),
-            [L("Leaf", fans+[grp("Base", base)], .55), L("Stem", stems, .8), L("Flower", pods, .6)])
+            [L("Leaf", fans+[grp("Base", base), box("soil", [0, -1, 0], [6, 2, 6], "#6a5a34", mode="sub")], .55), L("Stem", stems, .8), L("Flower", pods, .6)])
 
 
 def driftwood_log():
@@ -598,7 +598,7 @@ def tree_cedar_giant():
             i0 = min(2, int(t*3)); u = t*3-i0; q = p[i0]*(1-u)+p[i0+1]*u
             w *= ln/2.4
             parts.append(grp(f"pad{j}", [ball("core", [0, .02, 0], [w*1.15, .20, w*1.15], col),
-                                         ball("frond", [w*.46, -.075, 0], [w*.64, .115, w*.40], col2, rotate=[0, 0, -26], repeat=rad(7, .001))], at=R(q), rotate=[0, rn.randrange(40), 0]))
+                                         ball("frond", [w*.46, -.075, 0], [w*.62, .13, w*.42], col2, rotate=[0, 0, -26], repeat=rad(7, .001))], at=R(q), rotate=[0, rn.randrange(40), 0]))
         leaf.extend(parts)
     tiers = ((3.1, 2.75, .75, 5, .0), (4.15, 2.55, .70, 5, .63), (5.15, 2.15, .62, 5, .1), (6.05, 1.70, .52, 4, .8), (6.85, 1.25, .42, 4, .2))
     for t, (y, ln, drop, m, ph) in enumerate(tiers):
