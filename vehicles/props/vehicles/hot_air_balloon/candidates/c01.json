@@ -1,0 +1,641 @@
+{
+ "about": "Red and yellow striped hot air balloon with ropes, burner and wicker basket.",
+ "tags": {
+  "schema": 1,
+  "is": "hot_air_balloon",
+  "aka": [
+   "balloon",
+   "air balloon"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Synthetic": {
+    "material": "synthetic",
+    "hollow": true
+   },
+   "Wicker": {
+    "material": "wicker"
+   },
+   "Rope": {
+    "material": "rope"
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "town"
+  ],
+  "sockets": {
+   "flame": {
+    "for": "fire",
+    "at": [
+     0,
+     3.02,
+     0
+    ],
+    "size": 0.4
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Synthetic",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "envelope",
+     "brush": "lathe",
+     "at": [
+      0,
+      6.9,
+      0
+     ],
+     "profile": [
+      [
+       0.75,
+       -3.3
+      ],
+      [
+       1.5,
+       -2.45
+      ],
+      [
+       2.8,
+       -0.8
+      ],
+      [
+       3.3,
+       0.8
+      ],
+      [
+       3.05,
+       2.0
+      ],
+      [
+       2.1,
+       2.95
+      ],
+      [
+       1.0,
+       3.35
+      ],
+      [
+       0,
+       3.45
+      ]
+     ],
+     "color": "#ffd23f",
+     "blend": 0
+    },
+    {
+     "name": "red",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "skin",
+       "brush": "lathe",
+       "at": [
+        0,
+        6.9,
+        0
+       ],
+       "profile": [
+        [
+         0.79,
+         -3.3
+        ],
+        [
+         1.54,
+         -2.45
+        ],
+        [
+         2.84,
+         -0.8
+        ],
+        [
+         3.34,
+         0.8
+        ],
+        [
+         3.09,
+         2.0
+        ],
+        [
+         2.14,
+         2.95
+        ],
+        [
+         1.04,
+         3.35
+        ],
+        [
+         0,
+         3.45
+        ]
+       ],
+       "color": "#e8423a",
+       "blend": 0
+      },
+      {
+       "name": "wedges",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "w",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 6,
+          "radius": 2.2,
+          "axis": "y"
+         },
+         "children": [
+          {
+           "name": "b",
+           "brush": "cube",
+           "at": [
+            0,
+            6.9,
+            0
+           ],
+           "size": [
+            0.95,
+            8,
+            4.4
+           ],
+           "color": "#e8423a",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "skirt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        3.625,
+        0
+       ],
+       "size": [
+        1.72,
+        0.4500000000000002,
+        1.72
+       ],
+       "color": "#2f7fd0",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        3.625,
+        0
+       ],
+       "size": [
+        1.32,
+        0.6500000000000001,
+        1.32
+       ],
+       "color": "#2f7fd0",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "belt",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        7.725,
+        0
+       ],
+       "size": [
+        6.76,
+        0.35000000000000053,
+        6.76
+       ],
+       "color": "#2f7fd0",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        7.725,
+        0
+       ],
+       "size": [
+        5.2,
+        0.5500000000000005,
+        5.2
+       ],
+       "color": "#2f7fd0",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "cap",
+     "brush": "sphere",
+     "at": [
+      0,
+      10.3,
+      0
+     ],
+     "size": [
+      1.3,
+      0.4,
+      1.3
+     ],
+     "color": "#2f7fd0",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mouth",
+     "brush": "cylinder",
+     "at": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      1.24,
+      1.2,
+      1.24
+     ],
+     "color": "#5a1f1a",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Wicker",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tub",
+     "brush": "cube",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      1.6,
+      1.2,
+      1.6
+     ],
+     "color": "#b9813f",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "inside",
+     "brush": "cube",
+     "at": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      1.3,
+      1.3,
+      1.3
+     ],
+     "color": "#7d5326",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "weave",
+     "brush": "cube",
+     "at": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      2,
+      0.06,
+      2
+     ],
+     "color": "#7d5326",
+     "round": 0,
+     "blend": 0.05,
+     "mode": "seam",
+     "repeat": {
+      "linear": [
+       1,
+       4,
+       1
+      ],
+      "steps": [
+       0,
+       0.22,
+       0
+      ]
+     }
+    },
+    {
+     "name": "rim",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0,
+        1.18,
+        0
+       ],
+       "size": [
+        1.76,
+        0.22,
+        1.76
+       ],
+       "color": "#7d5326",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0,
+        1.18,
+        0
+       ],
+       "size": [
+        1.3,
+        1,
+        1.3
+       ],
+       "color": "#7d5326",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "posts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "p",
+       "brush": "cube",
+       "at": [
+        0.77,
+        0.6,
+        0.77
+       ],
+       "size": [
+        0.2,
+        1.2,
+        0.2
+       ],
+       "color": "#7d5326",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rope",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "ropes",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "r",
+       "brush": "cylinder",
+       "from": [
+        0.74,
+        1.2,
+        0.74
+       ],
+       "to": [
+        0.55,
+        3.6,
+        0.55
+       ],
+       "radius": 0.1,
+       "color": "#e8d9b0",
+       "blend": 0,
+       "round": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "bars",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "b",
+       "brush": "cylinder",
+       "from": [
+        0.64,
+        2.45,
+        0.64
+       ],
+       "to": [
+        0,
+        2.45,
+        0
+       ],
+       "radius": 0.1,
+       "color": "#aab4bd",
+       "blend": 0,
+       "round": 0.2
+      }
+     ]
+    },
+    {
+     "name": "burner",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.62,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.6
+     ],
+     "color": "#aab4bd",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "nozzle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        2.91,
+        0
+       ],
+       "size": [
+        0.48,
+        0.2200000000000002,
+        0.48
+       ],
+       "color": "#4a525a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        2.91,
+        0
+       ],
+       "size": [
+        0.28,
+        0.4200000000000002,
+        0.28
+       ],
+       "color": "#4a525a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "tank",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "t",
+       "brush": "cylinder",
+       "at": [
+        0.45,
+        0.72,
+        0.45
+       ],
+       "size": [
+        0.4,
+        0.9,
+        0.4
+       ],
+       "color": "#d8dde2",
+       "round": 0.6,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

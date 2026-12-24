@@ -85,9 +85,8 @@ def camera():
          z("bore", .023, .045, .08, "#0c0e12", mode="sub"), cyl("shutter", [.044, .089, -.004], .012, .012, "#e8453c", round=.3), cyl("dial", [-.045, .088, -.004], .014, .008, "#8d959d"),
          box("flash", [.042, .058, .018], [.022, .014, .006], "#fff8d8"), span("lug", .060, .068, .055, .067, -.008, .002, silver, mirror="x")]
     lens = [z("glass", .0238, .044, .052, "#4a8fd0", round=.4), box("shine", [-.016, .05, .0525], [.006, .016, .002], "#d5ecff", rotate=[0, 0, -40])]
-    s = [rod("side", [.064, .061, -.004], [.068, .004, -.02], .004, strap), rod("back", [.068, .004, -.02], [.05, .004, -.065], .004, strap), rod("end", [.05, .004, -.065], [-.05, .004, -.065], .004, strap),
-         rod("back2", [-.05, .004, -.065], [-.068, .004, -.02], .004, strap), rod("side2", [-.068, .004, -.02], [-.064, .061, -.004], .004, strap), span("pad", -.035, .035, 0, .009, -.074, -.056, strap, round=.3)]
-    return thing("camera", ["photo camera"], "Compact camera: silver top, fat lens barrel, red shutter button and a red strap lying behind.",
+    s = [ring("loop", 0, .007, .037, .030, strap, at=[0, 0, -.052])]
+    return thing("camera", ["photo camera"], "Compact camera: silver top, fat lens barrel, red shutter button and a red strap loop lying behind.",
                  [("Plastic", "plastic", p), ("Clear_glass_lens", "clear_glass", lens), ("Leather_strap", "leather", s)], mount="held")
 
 def piano():
