@@ -1,0 +1,661 @@
+{
+ "about": "A round bread board with a handle; a domed soda loaf deeply cut with a cross showing pale crumb, floured patches; a glazed butter dish with a cut block of butter and a pat; a butter knife.",
+ "tags": {
+  "schema": 1,
+  "is": "bread",
+  "aka": [
+   "soda bread",
+   "bread and butter",
+   "loaf",
+   "irish bread",
+   "food"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Bread": {
+    "material": "bread"
+   },
+   "Ceramic": {
+    "material": "ceramic"
+   },
+   "Butter": {
+    "material": "butter"
+   },
+   "Metal": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home",
+   "tavern"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "disc",
+     "brush": "cylinder",
+     "at": [
+      -0.02,
+      0.009,
+      0
+     ],
+     "size": [
+      0.3,
+      0.018,
+      0.3
+     ],
+     "color": "#9a6a3c",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "handle",
+     "brush": "cube",
+     "at": [
+      -0.175,
+      0.009,
+      0
+     ],
+     "size": [
+      0.07,
+      0.018,
+      0.05
+     ],
+     "color": "#9a6a3c",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      -0.185,
+      0.009,
+      0
+     ],
+     "size": [
+      0.022,
+      0.05,
+      0.022
+     ],
+     "color": "#6b4525",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "grain",
+     "brush": "cube",
+     "at": [
+      0,
+      0.012,
+      0.045
+     ],
+     "size": [
+      1,
+      0.02,
+      0.004
+     ],
+     "color": "#6b4525",
+     "round": 0,
+     "blend": 0.0025,
+     "mode": "seam"
+    },
+    {
+     "name": "grain2",
+     "brush": "cube",
+     "at": [
+      0,
+      0.012,
+      -0.05
+     ],
+     "size": [
+      1,
+      0.02,
+      0.004
+     ],
+     "color": "#6b4525",
+     "round": 0,
+     "blend": 0.0025,
+     "mode": "seam"
+    },
+    {
+     "name": "handle",
+     "points": [
+      [
+       -0.01,
+       0.026,
+       0.128,
+       0.0095
+      ],
+      [
+       0.055,
+       0.026,
+       0.132,
+       0.0085
+      ]
+     ],
+     "color": "#7a5230",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Bread",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "loaf",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "dome",
+       "brush": "lathe",
+       "at": [
+        -0.055,
+        0,
+        -0.012
+       ],
+       "profile": [
+        [
+         0.072,
+         0.018
+        ],
+        [
+         0.094,
+         0.026
+        ],
+        [
+         0.103,
+         0.044
+        ],
+        [
+         0.099,
+         0.066
+        ],
+        [
+         0.084,
+         0.087
+        ],
+        [
+         0.058,
+         0.102
+        ],
+        [
+         0.03,
+         0.109
+        ],
+        [
+         0,
+         0.111
+        ]
+       ],
+       "color": "#bd7a38",
+       "blend": 0
+      },
+      {
+       "name": "cross_a",
+       "at": [
+        -0.055,
+        0.112,
+        -0.012
+       ],
+       "blend": 0.006,
+       "rotate": [
+        0,
+        25,
+        0
+       ],
+       "mode": "sub",
+       "children": [
+        {
+         "name": "v",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.34,
+          0.042,
+          0.042
+         ],
+         "color": "#eed9a4",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          45,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "name": "cross_b",
+       "at": [
+        -0.055,
+        0.112,
+        -0.012
+       ],
+       "blend": 0.006,
+       "rotate": [
+        0,
+        115,
+        0
+       ],
+       "mode": "sub",
+       "children": [
+        {
+         "name": "v",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.34,
+          0.042,
+          0.042
+         ],
+         "color": "#eed9a4",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          45,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "flour2",
+     "brush": "sphere",
+     "at": [
+      -0.022,
+      0.0971,
+      -0.0678
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#d29548",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      120.55147225923976,
+      0
+     ]
+    },
+    {
+     "name": "flour3",
+     "brush": "sphere",
+     "at": [
+      -0.0758,
+      0.1008,
+      0.0425
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#f6ead0",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      109.22431205535082,
+      0
+     ]
+    },
+    {
+     "name": "flour12",
+     "brush": "sphere",
+     "at": [
+      -0.1103,
+      0.1015,
+      -0.0209
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#f6ead0",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      42.502213280711175,
+      0
+     ]
+    },
+    {
+     "name": "flour17",
+     "brush": "sphere",
+     "at": [
+      -0.0364,
+      0.0971,
+      -0.074
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#d29548",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      163.18685698156096,
+      0
+     ]
+    },
+    {
+     "name": "flour18",
+     "brush": "sphere",
+     "at": [
+      -0.0497,
+      0.0955,
+      -0.0793
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#f6ead0",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      63.681656011488634,
+      0
+     ]
+    },
+    {
+     "name": "flour22",
+     "brush": "sphere",
+     "at": [
+      -0.1066,
+      0.1024,
+      -0.0219
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#f6ead0",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      166.46977297702264,
+      0
+     ]
+    },
+    {
+     "name": "flour24",
+     "brush": "sphere",
+     "at": [
+      -0.0988,
+      0.0928,
+      0.0454
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#f6ead0",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      161.94610597619263,
+      0
+     ]
+    },
+    {
+     "name": "flour28",
+     "brush": "sphere",
+     "at": [
+      -0.0834,
+      0.0981,
+      0.0442
+     ],
+     "size": [
+      0.016,
+      0.006,
+      0.012
+     ],
+     "color": "#f6ead0",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      29.892543388942705,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ceramic",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.03,
+      0.06
+     ],
+     "size": [
+      0.115,
+      0.024,
+      0.082
+     ],
+     "color": "#e9e2cf",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "well",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.044,
+      0.06
+     ],
+     "size": [
+      0.092,
+      0.012,
+      0.06
+     ],
+     "color": "#e9e2cf",
+     "round": 0.3,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "foot",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.02,
+      0.06
+     ],
+     "size": [
+      0.095,
+      0.008,
+      0.062
+     ],
+     "color": "#2f5f9e",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Butter",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "block",
+     "brush": "cube",
+     "at": [
+      0.096,
+      0.056,
+      0.06
+     ],
+     "size": [
+      0.06,
+      0.038,
+      0.042
+     ],
+     "color": "#f8d44a",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "slice_cut",
+     "brush": "cube",
+     "at": [
+      0.135,
+      0.056,
+      0.06
+     ],
+     "size": [
+      0.01,
+      0.06,
+      0.06
+     ],
+     "color": "#f8d44a",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "pat",
+     "brush": "cube",
+     "at": [
+      0.14,
+      0.047,
+      0.06
+     ],
+     "size": [
+      0.01,
+      0.034,
+      0.04
+     ],
+     "color": "#f8d44a",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -28
+     ]
+    },
+    {
+     "name": "curl",
+     "points": [
+      [
+       0.078,
+       0.077,
+       0.048,
+       0.006
+      ],
+      [
+       0.094,
+       0.078,
+       0.07,
+       0.006
+      ],
+      [
+       0.112,
+       0.077,
+       0.056,
+       0.006
+      ]
+     ],
+     "color": "#fbe27c",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "blade",
+     "brush": "cube",
+     "at": [
+      0.103,
+      0.023,
+      0.134
+     ],
+     "size": [
+      0.105,
+      0.008,
+      0.022
+     ],
+     "color": "#b9bfc4",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0.056,
+      0.026,
+      0.132
+     ],
+     "size": [
+      0.022,
+      0.012,
+      0.022
+     ],
+     "color": "#b08d3f",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  }
+ ]
+}

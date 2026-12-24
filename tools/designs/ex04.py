@@ -79,15 +79,15 @@ def throne_bear_hide():
     for i, x in enumerate((.49, .535, .58)):
         claws.append(sp(f"hc{i}", [(x, .235+i*.012, ZF+.012, .016), (x+.006, .200+i*.012, ZF+.030, .011), (x+.008, .178+i*.012, ZF+.022, .006)], BONE, mirror="x"))
     # ---- the head: flattened, lying on top of the back rail, chin down, muzzle over the front
-    k = [ball("skull", [0, 0, 0], [.32, .15, .24], F), ball("cheek", [.11, -.025, .03], [.16, .09, .17], F, mirror="x", blend=.03),
-         ball("brow", [.065, .045, .075], [.10, .055, .09], F, mirror="x", blend=.025),
-         ball("ear", [.14, .065, -.06], [.11, .10, .040], F, mirror="x", rotate=[-20, 0, -18]),
-         ball("ear_in", [.142, .070, -.036], [.062, .056, .030], FD, mode="sub", mirror="x"),
+    k = [ball("skull", [0, -.012, 0], [.33, .12, .25], F), ball("cheek", [.11, -.025, .03], [.16, .09, .17], F, mirror="x", blend=.03),
+         ball("brow", [.065, .022, .075], [.10, .045, .09], F, mirror="x", blend=.025),
+         ball("ear", [.14, .040, -.07], [.085, .075, .035], F, mirror="x", rotate=[-20, 0, -18]),
+         ball("ear_in", [.142, .044, -.050], [.048, .042, .026], FD, mode="sub", mirror="x"),
          box("eye", [.070, .022, .118], [.062, .012, .05], NOSE, mode="sub", mirror="x", rotate=[0, 0, 14])]
     muz = [ball("snout", [0, -.025, .155], [.15, .095, .22], SK, blend=.02), ball("lip", [0, -.052, .150], [.165, .045, .20], SK, blend=.01),
            box("mouth", [0, -.050, .23], [.2, .010, .14], NOSE, mode="sub")]
     nose = [ball("nose", [0, -.002, .258], [.085, .058, .048], NOSE), ball("eyelid", [.070, .020, .112], [.045, .018, .024], NOSE, mirror="x", rotate=[0, 0, 14])]
-    head = dict(at=[0, 1.145, -.235], rotate=[14, 0, 0])
+    head = dict(at=[0, 1.145, -.235], rotate=[24, 0, 0])
     hide.append(grp("head", k, **head))
     hide.append(sp("neck", [(0, 1.085, -.205, .06), (0, 1.12, -.235, .065)], F, .03))
     return ("A broad carved oak bench; a whole bear pelt, flat and empty, is spread over back and seat with a pale leather edge all round: forelegs out flat across the backrest, hind legs to the front corners, tail hanging, the flattened head with shut eyes resting on the top rail.",
@@ -221,25 +221,25 @@ def cloak_feather():
         back.append(sp(f"strip{i}", [(*p, .032) for p in pts], "#8f7348"))
     cols = {"b": ("Feather", "#80522f"), "d": ("Feather_dark", "#59371f"), "w": ("Feather_white", "#ece4d0"), "t": ("Feather_blue", "#2f8f96"), "o": ("Feather_orange", "#d8752a")}
     lay = {k: [] for k in cols}
-    rows = 13; dy = (YT-.06-(YB+.20))/(rows-1)
+    rows = 11; dy = (YT-.06-(YB+.20))/(rows-1)
     for j in range(rows):
         y = YB+.205+j*dy
-        step = 2*half(y)/int(round(2*half(y)/.070))
-        for i in range(12):
+        step = 2*half(y)/int(round(2*half(y)/.084))
+        for i in range(10):
             x = i*step if j % 2 else (i+.5)*step
             if x > half(y)-.015: break
             key = "b" if j % 2 else "d"
             # diamonds of colour, three across, staggered in three bands
-            for bj, br, offs, ck in ((10, 2, (-.19, .19), "w"), (6, 2, (-.34, 0, .34), "t"), (2, 2, (-.22, .22), "o")):
+            for bj, br, offs, ck in ((8, 2, (-.34, .34), "w"), (5, 2, (-.44, 0, .44), "t"), (2, 2, (-.30, .30), "o")):
                 for cx in offs:
-                    if abs(x-cx*half(y)*2.1/1.0*.62)/.068+abs(j-bj)/1.15 <= 1.55: key = ck
+                    if abs(x-cx*half(y)*1.55)/.070+abs(j-bj)/1.1 <= 1.15: key = ck
             nn = nrm(x, y); nn /= np.linalg.norm(nn); p = V(x, y, zf(x, y))+nn*(.014+.004*(j % 2))
-            lay[key].append(S("sphere", "f", R(p), [.092, .17, .032], cols[key][1], rotate=frame(nn, (0, 1, 0), -7)))
+            lay[key].append(S("sphere", "f", R(p), [.110, .20, .032], cols[key][1], rotate=frame(nn, (0, 1, 0), -7)))
     # taniko borders that follow the folds: a black ground with white and red triangles
     black, white, red = [], [], []
     def on(x, y, d=0): nn = nrm(x, y); nn /= np.linalg.norm(nn); return V(x, y, zf(x, y))+nn*d, nn
     def band(y0, h, d, c, name, out, th=.03):
-        pts = [on(x, y0, d)[0] for x in np.linspace(-half(y0), half(y0), 40)]
+        pts = [on(x, y0, d)[0] for x in np.linspace(-half(y0), half(y0), 19)]
         for i in range(len(pts)-1):
             a, b = pts[i], pts[i+1]; mid = (a+b)/2; dv = b-a
             out.append(box(f"{name}{i}", R(mid), [float(np.linalg.norm(dv))+.012, h, th], c, rotate=[0, math.degrees(-math.atan2(dv[2], dv[0])), 0]))
@@ -268,7 +268,8 @@ def cloak_feather():
             tags("cloak", ["kahu huruhuru", "feather cloak", "kiwi cloak", "cape", "chief's cloak"], mats, setting=["home", "palace"]),
             [L("Flax", back, .9)]+[L(cols[k][0], [grp("half", lay[k], mirror="x")], .75) for k in cols]+[L("Flax_black", black, .8), L("Flax_white", white, .8), L("Flax_red", red, .8), L("Flax_fringe", fringe+ties, .85), L("Wood", wood, .65)])
 
-exec((ROOT / "tools/designs/ex04_korea.py").read_text(encoding="utf8")) if (ROOT / "tools/designs/ex04_korea.py").exists() else None
+from ex03 import chunk
+exec((ROOT / "tools/designs/ex04_korea.py").read_text(encoding="utf8"))
 
 def main(names):
     memo = ROOT / "_scratch/ex04/numbers.json"
