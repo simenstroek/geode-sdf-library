@@ -32,10 +32,12 @@ def kimchi():
                  ball("wrinkle", [a*.05, .040, b*.46], [ln*.62, .018, .024], CHD, mode="sub", blend=.006, mirror="z"),
                  ball("base", [-a*.70, 0, 0], [ln*.34, .042, wd*.60], PALE, blend=.016)]
         edge = [ball("sheet", [.020, .004, 0], [ln*1.06, .024, wd*1.17], GR), box("tip_half", [a*.55+.02, 0, 0], [ln*.75, .2, wd*1.5], GR, mode="intersect", blend=.012)]
-        for j in range(13):
-            t = -1.9+3.8*j/12
-            edge.append(ball(f"bite{j}", [.020+a*1.09*math.cos(t), .004, b*1.20*math.sin(t)], [.022, .06, .022], GR, mode="sub", blend=.004))
-        edge += [ball(f"ruffle{j}", [.012+a*.95*math.cos(t), .010, b*1.0*math.sin(t)], [.030, .024, .030], "#8a9a34", blend=.012) for j, t in enumerate((-1.25, -.62, 0, .62, 1.25))]
+        def side(n, t, r, k, y, d, c, **q): return ball(n, [(.020 if k > 1 else .012)+a*k*math.cos(t), y, b*(1.20 if k > 1 else 1.0)*math.sin(t)], d, c, **q)
+        for j, t in enumerate((.32, .80, 1.35, 1.88)):
+            edge.append(side(f"bite{j}", t, 0, 1.09, .004, [.022, .06, .022], GR, mode="sub", blend=.004, mirror="z"))
+        edge.append(side("tip_bite", 0, 0, 1.09, .004, [.018, .06, .018], GR, mode="sub", blend=.004))
+        edge += [side(f"ruffle{j}", t, 0, .95, .010, [.032, .024, .032], "#8a9a34", blend=.012, mirror="z") for j, t in enumerate((.55, 1.15))]
+        edge.append(side("ruffle_tip", .0, 0, .95, .010, [.030, .024, .030], "#8a9a34", blend=.012))
         frill = [grp("frill", edge)]
         rib = [ball("rib_base", [-a*.56, .015, 0], [ln*.55, .030, wd*.36], RIB), ball("rib_mid", [-a*.02, .027, 0], [ln*.58, .022, wd*.17], RIB, blend=.02),
                spl("rib_tip", [(a*.1, .030, 0, .0085), (a*.6, .032, -.006, .0062)], RIB, .006)]
@@ -44,7 +46,7 @@ def kimchi():
     ls = [leaf(0, (-.028, .110, -.048), 20, 8, -20, .235, .140), leaf(1, (.024, .114, .048), 200, 10, 24, .230, .135),
           leaf(2, (.036, .140, -.028), 128, 18, 14, .195, .120), leaf(3, (-.022, .162, .012), -38, 13, 10, .220, .128)]
     heart = [ball("bed", [0, .086, 0], [.255, .085, .255], CHD)]
-    flakes = [ball(f"flake{i}", [x, y, z], [.015, .010, .015], "#e8d9a8") for i, (x, y, z) in enumerate(((-.040, .198, .020), (.012, .196, -.006), (-.010, .192, .046), (.040, .172, .036), (-.070, .180, -.002)))]
+    flakes = [ball(f"flake{i}", [x, y, z], [.015, .010, .015], "#e8d9a8") for i, (x, y, z) in enumerate(((-.040, .198, .020), (.012, .196, -.006), (-.010, .192, .046)))]
     onions = []
     for i, p in enumerate(([(-.150, .158, .040), (-.07, .176, .058), (.03, .172, .062), (.085, .152, .062)], [(-.118, .138, .092), (-.05, .158, .085), (.04, .154, .088), (.090, .134, .082)])):
         onions += [spl(f"green{i}", [(*p[0], .0075), (*p[1], .0095), (*p[2], .0095)], "#4f7f2a", 0), spl(f"white{i}", [(*p[2], .0098), (*p[3], .0105)], ON, .006),
@@ -333,12 +335,12 @@ def feast_bowl():
         ink += [joint(f"shoulder{sgn}", .38, .36, sgn*.318, yaw+sgn*6, 1), joint(f"hip{sgn}", -.46, .37, sgn*.336, yaw-sgn*7, 1.05)]
         ink += [grp(f"ribs{sgn}", [uform("a", sgn*-.155, .00, .13, .19, .012, RED, k=1.6), uform("b", sgn*.015, .00, .13, .19, .012, BLACK, k=1.6), uform("c", sgn*.185, .00, .13, .19, .012, RED, k=1.6)], at=[0, .36, sgn*.318], rotate=[0, yaw, 0])]
         ink += [spl(f"line{sgn}", [(.52, .475, sgn*.285, .017), (.2, .485, sgn*.33, .020), (-.2, .488, sgn*.33, .020), (-.62, .478, sgn*.235, .016)], BLACK)]
-    def ladle(n, a, c, yaw):
+    def ladle(n, a, c, yaw, tip):
         a, c = V(*a), V(*c); d = (c-a)/np.linalg.norm(c-a)
-        return [spl(f"{n}_handle", [(*R(a), .028), (*R((a+c)/2+V(0, .030, 0)), .027), (*R(c-d*.09-V(0, .02, 0)), .034)], WL),
-                grp(f"{n}_cup", [ball("o", [0, 0, 0], [.29, .15, .22], WL), ball("i", [0, .050, 0], [.23, .14, .165], IN, mode="sub"), box("lid", [0, .11, 0], [.4, .14, .3], IN, mode="sub")], at=R(c), rotate=[0, yaw, 20]),
-                ball(f"{n}_knob", R(a), [.075, .075, .075], WL)]
-    lad = ladle("ladle1", (-.02, .43, -.02), (-.30, .70, .33), 130)+ladle("ladle2", (-.22, .43, .04), (.10, .72, -.34), 50)
+        return [spl(f"{n}_handle", [(*R(a), .030), (*R((a+c)/2+V(0, .022, 0)), .026), (*R(c-d*.09), .036)], WL),
+                grp(f"{n}_cup", [ball("o", [0, 0, 0], [.30, .16, .23], WL), ball("i", [0, .050, 0], [.24, .15, .175], IN, mode="sub"), box("lid", [0, .11, 0], [.4, .14, .3], IN, mode="sub")], at=R(c), rotate=[tip, yaw, 0]),
+                ball(f"{n}_knob", R(a), [.085, .085, .085], WL)]
+    lad = ladle("ladle1", (.10, .600, -.34), (-.22, .625, .33), 62, 24)+ladle("ladle2", (-.50, .600, .30), (-.40, .625, -.34), -82, -18)
     lay = layers_paint(); lay["Wood_ladles"] = M("cedar", finish=["carved"]); lay["Ivory"] = M("bone")
     return ("A great feast trough carved as a wolf: a deep hollowed belly with a rounded rim, head with pricked ears, socketed eyes, long jaws with teeth, four crouched legs with paws, a curled tail; shoulder and hip joint ovoids, rib U forms and a form line painted on the flanks. Two long ladles rest in it.",
             tags("trough", ["feast dish", "wolf bowl", "serving trough", "feast bowl", "potlatch dish", "carved wolf"], lay, "ground", depicts="wolf", setting=["village", "home"]),
@@ -423,11 +425,11 @@ def berries():
             d = rn.uniform(.027, .032)
             salal.append(ball(f"salal{i}", [x, y+rn.uniform(-.003, .006), z], [d]*3, rn.choice(["#34264f", "#452c5e", "#2b2a55"])))
     leaves = []
-    for i, (ang, tl) in enumerate(((-55, 30), (65, 34), (195, 40))):
+    for i, (ang, tl) in enumerate(((-55, 8), (65, 10), (195, 14))):
         a = math.radians(ang)
-        leaves.append(grp(f"leaf{i}", [grp("b", [almond("a", [0, 0, 0], .037, .064, .010, "#4f7a32", rotate=[0, 0, 90])], rotate=[90, 0, 0]),
-                                       spl("vein", [(-.060, .006, 0, .0045), (.050, .006, 0, .0045)], "#8fb04e"), spl("vein2", [(-.010, .006, 0, .0035), (.018, .006, .022, .0035)], "#8fb04e", mirror="z")],
-                           at=R([.128*math.sin(a), .156, .128*math.cos(a)]), rotate=[0, ang-90, tl]))
+        leaves.append(grp(f"leaf{i}", [grp("b", [almond("a", [0, 0, 0], .045, .062, .012, "#4f7a32", rotate=[0, 0, 90])], rotate=[90, 0, 0]),
+                                       box("vein", [-.006, .005, 0], [.11, .004, .006], "#8fb04e"), box("vein2", [.008, .005, .013], [.038, .004, .005], "#8fb04e", rotate=[0, -42, 0], mirror="z")],
+                           at=R([.118*math.sin(a), .150, .118*math.cos(a)]), rotate=[0, ang-90, tl]))
     t = tags("berries", ["basket of berries", "berry basket", "salmonberries", "salal berries", "fruit basket", "foraged food"], {"Wood": M("cedar"), "Food": M("fruit"), "Food_red": M("fruit"), "Plant": M("leaf")}, "surface", setting=["kitchen", "market", "forest"])
     return ("A flared cedar basket with staves, two dark woven bands and a braided rim, heaped with separate dark salal berries and clusters of orange and red salmonberries, three salal leaves.", t,
             [L("Wood", bask+rim, .75), L("Food", bed+salal, .3), L("Food_red", salmon, .3), L("Plant", leaves, .55)])
@@ -443,24 +445,23 @@ def cape():
     def shell(n, grow, inner, c, y0=.385, y1=.965):
         ys = [y0+(y1-y0)*i/8 for i in range(9)]
         return grp(n, [lathe("o", [0, 0, 0], [[r_at(y)+grow, y] for y in ys], c), lathe("i", [0, 0, 0], [[max(.02, r_at(y)-inner), y+(-.02 if i == 0 else .02 if i == 8 else 0)] for i, y in enumerate(ys)], c, mode="sub")])
-    flat = lambda: box("depth", [0, .65, 0], [1, 1.2, .46], C, mode="intersect", blend=.06)
     fringe = grp("fringe_cuts", [box("slot", [0, 0, 0], [.012, .17, .16], CD, mode="sub")], at=[0, .40, 0], repeat=rad(46, .33), mode="sub")
     ragged = grp("ragged", [box("notch", [0, 0, 0], [.055, .055, .16], CD, mode="sub", rotate=[0, 0, 45])], at=[0, .375, 0], repeat=rad(13, .34), mode="sub")
-    def vee(c): return prism("opening", [(-.11, .36), (.11, .36), (.030, .95), (-.030, .95)], .5, c, at=[0, 0, .30], mode="sub")
-    cloth = [grp("cape", [shell("shell", 0, .034, C), fringe, ragged, flat(), vee(CD)])]
-    rows = [grp(f"row{i}", [shell("band", .007, .02, CD if i % 2 == 0 else CL, y-.013, y+.013), flat(), vee(CD)]) for i, y in enumerate((.56, .65, .74, .82))]
-    twine = [grp(f"warp{i}", [grp("ring", [box("w", [0, 0, 0], [.011, .030, .03], CD)], at=[0, y, 0], repeat=rad(34, r_at(y)+.003)), flat(), vee(CD)]) for i, y in enumerate((.605, .695, .78))]
+    def vee(c): return grp("v", [prism("opening", [(-.072, .36), (.072, .36), (.018, .95), (-.018, .95)], .5, c, at=[0, 0, .30]), box("front_only", [0, .65, .50], [1, 1.2, .80], c, mode="intersect")], mode="sub")
+    cloth = [grp("cape", [shell("shell", 0, .034, C), fringe, ragged, vee(CD)])]
+    rows = [grp(f"row{i}", [shell("band", .007, .02, CD if i % 2 == 0 else CL, y-.013, y+.013), vee(CD)]) for i, y in enumerate((.56, .65, .74, .82))]
+    twine = [grp(f"warp{i}", [grp("ring", [box("w", [0, 0, 0], [.011, .030, .03], CD)], at=[0, y, 0], repeat=rad(34, r_at(y)+.003)), vee(CD)]) for i, y in enumerate((.605, .695, .78))]
     rn = random.Random(2); fur = []
     for i in range(20):
         a = 2*math.pi*(i+.5)/20; y = .925; rr = r_at(y)+.012
         fur.append(ball(f"collar{i}", R((rr*math.sin(a), y+rn.uniform(-.012, .012), rr*math.cos(a))), [rn.uniform(.085, .105), .065, rn.uniform(.085, .105)], FUR if i % 3 else "#634330", blend=.014))
-    def zf(x, y): return min(.232, math.sqrt(max(0, r_at(y)**2-x*x)))
-    edge = [(x, y, zf(x, y)) for x, y in ((.038, .90), (.052, .80), (.070, .68), (.088, .55), (.105, .42))]
+    def zf(x, y): return math.sqrt(max(0, r_at(y)**2-x*x))
+    edge = [(x, y, zf(x, y)) for x, y in ((.028, .90), (.038, .80), (.050, .68), (.062, .55), (.074, .42))]
     fur.append(spl("trim", [(x, y, z, .023) for x, y, z in edge], FUR, mirror="x"))
     fur.append(grp("trim_tufts", [ball(f"t{i}", [x+.012, y, z], [.052, .060, .040], "#634330") for i, (x, y, z) in enumerate(edge)], mirror="x"))
-    ties = [spl("tie", [(.052, .80, .236, .012), (0, .77, .250, .012)], ST, mirror="x"), ball("knot", [0, .77, .248], [.04, .036, .034], ST),
-            spl("tail", [(0, .77, .246, .011), (.030, .70, .258, .010), (.028, .63, .255, .009)], ST), ball("bead", [.028, .625, .254], [.034, .046, .034], ST),
-            spl("neckbar", [(-.05, .80, .236, .011), (-.04, .88, .15, .011), (0, .935, .03, .012)], ST, mirror=None) if False else box("strap", [0, .80, .225], [.11, .022, .022], ST, round=.5)]
+    ties = [spl("tie", [(.042, .80, zf(.042, .80), .012), (0, .77, .262, .012)], ST, mirror="x"), ball("knot", [0, .77, .260], [.04, .036, .034], ST),
+            spl("tail", [(0, .77, .260, .011), (.030, .70, .285, .010), (.028, .63, .300, .009)], ST), ball("bead", [.028, .625, .299], [.034, .046, .034], ST),
+            spl("neckbar", [(-.05, .80, .236, .011), (-.04, .88, .15, .011), (0, .935, .03, .012)], ST, mirror=None) if False else box("strap", [0, .80, .240], [.10, .022, .022], ST, round=.5)]
     t = tags("cloak", ["cedar bark cape", "cape", "cloak", "bark clothing", "woven cape", "mannequin"], {"Wood": M("wood"), "Cloth": M("bark"), "Fur": M("fur"), "Rope": M("rope")}, "ground", setting=["village", "home"])
     return ("A flared cape of twined cedar bark on a cross-footed wooden stand: raised twined rows with warp stitches between, a slit front, a long cut fringe at the hem, a fur collar and fur-edged opening, tied with two cords.", t,
             [L("Wood", stand, .7), L("Cloth", cloth+rows+twine, .9), L("Fur", fur, .95), L("Rope", ties, .85)])
@@ -560,14 +561,15 @@ def canoe_log():
     blade = [prism("blade", [(0, 0), (.20, -.025), (.25, -.19), (.17, -.20), (.0, -.075)], .075, "#565a5f", at=[ax+.08, .775, .575])]
     lash = [rod("lash", (ax+.085, .742, .578), (ax+.17, .748, .575), .056, "#cdb06a", round=.25)]
     rn = random.Random(4); chips = []
-    for i, (x, z) in enumerate(((.35, .74), (.55, .93), (1.05, .72), (1.25, .90), (1.45, .55), (.15, .68), (1.65, .72), (.95, 1.02), (-.35, .70), (1.30, -.66), (.55, -.72), (1.75, -.42), (.0, -.82))):
+    for i, (x, z) in enumerate(((.35, .74), (.55, .93), (1.05, .72), (1.25, .90), (1.45, .55), (.15, .68), (1.65, .72), (.95, .88), (-.35, .70), (1.30, -.66), (.55, -.72), (1.60, -.34), (.0, -.66))):
         chips.append(box(f"chip{i}", [x, .022, z], [rn.uniform(.13, .22), .042, rn.uniform(.07, .12)], CH if i % 3 else PALE, round=.3, rotate=[0, rn.uniform(-80, 80), 0]))
         if i % 3 == 0: chips.append(box(f"curl{i}", [x+.04, .052, z+.01], [.12, .035, .07], PALE, round=.4, rotate=[0, rn.uniform(-80, 80), 12]))
-    chips += [cyl(f"litter{i}", [x, .008, z], rr, .016, "#6e5036", round=.3) for i, (x, z, rr) in enumerate(((-1.45, .25, .30), (-1.0, .45, .28), (-.6, .60, .30), (-.15, .70, .30), (.35, .74, .34), (.85, .80, .32), (1.35, .70, .34), (1.70, .40, .26), (1.65, -.05, .24), (1.45, -.45, .30), (1.0, -.62, .28), (.55, -.62, .30), (.05, -.72, .26), (.55, .30, .30), (.55, -.25, .30)))]
+    soil = [box("ground", [-.05, .012, .10], [3.7, .024, 1.75], "#4a3a2a", round=.3),
+            *[cyl(f"bite{i}", [x, .012, z], rr, .2, "#4a3a2a", mode="sub") for i, (x, z, rr) in enumerate(((-1.95, .95, .42), (-.55, 1.30, .34), (1.75, 1.20, .36), (2.05, -.80, .42), (-1.25, -.90, .40), (.25, -1.05, .26)))]]
     t = tags("canoe", ["half-carved canoe", "canoe log", "dugout in progress", "carving workshop", "log", "unfinished boat"],
-             {"Bark": M("bark"), "Wood": M("cedar"), "Wood_supports": M("log"), "Wood_tools": M("wood"), "Metal": M("iron"), "Rope": M("sinew"), "Wood_chips": M("cedar")}, "ground", setting=["workshop", "forest", "village"])
+             {"Bark": M("bark"), "Wood": M("cedar"), "Wood_supports": M("log"), "Wood_tools": M("wood"), "Metal": M("iron"), "Rope": M("sinew"), "Wood_chips": M("cedar"), "Soil": M("soil")}, "ground", setting=["workshop", "forest", "village"])
     return ("A cedar log on two saddle chocks being made into a canoe: the butt half still in furrowed bark with a split opened by two wooden wedges and ringed end grain; the bow half already shaped to a swept high prow, hollowed, faceted by the adze, with a finished gunwale. An elbow adze leans on it, a maul lies by it, chips all round.", t,
-            [L("Bark", bark, .95), L("Wood", [shaped]+gunwale+endg+wedges, .65), L("Wood_supports", chocks, .85), L("Wood_tools", handle, .6), L("Metal", blade, .45, 1), L("Rope", lash, .85), L("Wood_chips", chips, .8)])
+            [L("Bark", bark, .95), L("Wood", [shaped]+gunwale+endg+wedges, .65), L("Wood_supports", chocks, .85), L("Wood_tools", handle, .6), L("Metal", blade, .45, 1), L("Rope", lash, .85), L("Wood_chips", chips, .8), L("Soil", soil, .95)])
 
 
 @design(FN+"workshop/loom_chilkat")

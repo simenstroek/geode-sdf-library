@@ -5,7 +5,7 @@ import json, math, pathlib, sys
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, _arc
+from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, almond, L, _arc
 from he01 import spl, frame, R
 from he02 import spiral
 from he12 import tags, rod, clean
@@ -23,23 +23,23 @@ def ringz(n, ro, ri, t, c, at=(0, 0, 0), **k): return grp(n, [cyl("o", [0, 0, 0]
 
 # ---------------------------------------------------------------- longship
 def ship_longship():
-    W1, W2, WD, WI, RIB, PINE, OAR = "#7d5230", "#8d6039", "#4f321d", "#a47a4c", "#6a4428", "#a07a4a", "#b08c5c"
+    W1, W2, WD, WI, RIB, PINE, OAR = "#744a2b", "#95683f", "#4f321d", "#a47a4c", "#6a4428", "#a07a4a", "#b08c5c"
     RED, CRM, BLUE, OCH, ROPE, GOLD, IRON = "#a5372a", "#e2d6b8", "#2f4a5e", "#cf9c3a", "#b89a66", "#c39a3c", "#5f646a"
-    UP = .17; A, B, C, D, CY = 6.0, 1.99, 2.0, .60, 1.90; k = sq(1-(D/C)**2); AK, BK = A*k, B*k
+    UP = .185; A, B, C, D, CY = 6.0, 1.99, 2.0, .60, 1.90; k = sq(1-(D/C)**2); AK, BK = A*k, B*k
     half = lambda x, y, g=0: -D+(C+g)*sq(1-(x/(A+g))**2-((y-CY)/(B+g))**2)
     hull = lambda n, g, c, **q: grp(n, [ball("side", [0, CY, -D], [2*(A+g), 2*(B+g), 2*(C+g)], c)], mirror="z", **q)
     ls = [Line(a, b, 5.5) for a, b in ((1.12, 2.15), (.90, 1.95), (.70, 1.76), (.51, 1.58), (.33, 1.41))]; sh = ls[0]
-    G = [.20-.045*i for i in range(5)]
+    G = [.24-.055*i for i in range(5)]
     st = [grp(f"strake{i}", [hull("side", G[i], [W1, W2][i % 2])]+([ls[i+1].above(0, WD)] if i < 4 else [])) for i in range(5)]
     body = [*st, grp("hollow", [hull("inside", -.03, WI), box("floor", [0, 2.40, 0], [14, 4, 6], WI)], mode="sub"), sh.above(0, W1, "sub", "sheer")]
     body[5]["children"][1]["mode"] = "intersect"
     body.append(box("floor_boards", [0, .40, 0], [5.4, .10, .010], WD, mode="seam", blend=.022, repeat=lin(1, 1, 5, 0, 0, .21)))
-    rail = grp("rail", [hull("o", .28, W2), hull("i", .0, W2, mode="sub"), sh.above(.09, W2, "intersect"), sh.above(-.07, W2, "sub")])
+    rail = grp("rail", [hull("o", .32, W2), hull("i", .0, W2, mode="sub"), sh.above(.09, W2, "intersect"), sh.above(-.07, W2, "sub")])
     rail["children"][2:] = [grp("band", [sh.above(.09, W2, "add"), sh.above(-.07, W2, "sub")], mode="intersect")]
     ribs = grp("ribs", [hull("o", .02, RIB), hull("i", -.13, RIB, mode="sub"), box("rib", [0, 1, 0], [.12, 3, 4], RIB, mode="intersect", repeat=lin(13, 1, 1, .74)), sh.above(.05, RIB, "sub"), box("keep", [0, 2.35, 0], [14, 4, 6], RIB, mode="intersect")])
     thw = grp("thwarts", [box("bench", [0, .70, 0], [.27, .09, 4], WI, repeat=lin(8, 1, 1, .8)), hull("fit", .02, WI, mode="intersect")])
     ell = lambda a, d=0: ((AK+d)*math.sin(math.radians(a)), CY-(BK+d)*math.cos(math.radians(a)))
-    keel = he03.flat("keel", [(0, ell(a, .02)[1], ell(a, .02)[0], .165) for a in np.linspace(-90, 90, 25)], .10, W1)
+    keel = he03.flat("keel", [(0, ell(a, .02)[1], ell(a, .02)[0], .165) for a in np.linspace(-90, 90, 25)], .10, W1, rotate=[0, 90, 0])
     # dragon: neck and head of the prow piece, standing on the stem
     P = {x["name"]: x for x in he03.prow_dragon()[2][0]["shapes"][0]["children"][0]["children"]}
     dragon = grp("Dragon", [grp("t", [P["Neck"], P["panel"], *[x for n, x in P.items() if n.startswith("strand")], P["Crest"], P["Head"], P["Tongue"]], rotate=[0, 90, 0])], at=[AK-.79, .82, 0])
@@ -65,17 +65,16 @@ def ship_longship():
         ports.append(cyl(f"port{i}", R([x, yp, zp]), .12, .26, WD, axis="z", mirror="x", round=.2))
     oars = grp("Oars", oars, mirror="z")
     # mast, yard, the furled sail: one swelling bay per stripe, tied up
-    YY = 5.35; XM = .0; XY = .20
+    YY = 5.45; XM = .0; XY = .20
     mast = [lathe("mast", [XM, 3.55, 0], [[.15, -3.15], [.155, -2], [.135, 0], [.10, 2.4], [.085, 2.95]], PINE), ball("truck", [XM, 6.52, 0], [.27, .20, .27], PINE), box("mast_partner", [0, .55, 0], [1.5, .34, .46], RIB, round=.35),
-            spl("yard", [(XY, YY, z, r) for z, r in ((-2.75, .065), (-1.4, .085), (0, .095), (1.4, .085), (2.75, .065))], PINE)]
-    bay = lambda n, z, w, h, c, **q: ball(n, [XY, YY-.10-h*.32, z], [h*.92, h, w], c, blend=.03, **q)
-    sail = grp("Sail", [bay("bay0", 0, .90, .84, RED), bay("bay1", .72, .90, .82, CRM, mirror="z"), bay("bay2", 1.42, .88, .74, RED, mirror="z"), bay("bay3", 2.06, .80, .60, CRM, mirror="z"),
-                        *[grp(f"fold{j}", [cyl("arc", [0, YY+dy, 0], r, 3, "#7f6a55", axis="x")], mode="seam", blend=.022) for j, (dy, r) in enumerate(())],
-                        box("folds", [XY, YY-.30, 0], [3, .012, 9], "#8b4a3a", mode="seam", blend=.022, repeat=lin(1, 3, 1, 0, .17, 0))])
-    ties = [ball("tie", [XY, YY-.13, z], [.52*f, .60*f, .13], ROPE, mirror="z") for z, f in ((.36, 1.0), (1.08, .94), (1.76, .84), (2.42, .66))]
-    rp = lambda n, a, b, **q: rod(n, a, b, .042, ROPE, **q)
+            spl("yard", [(XY, YY, z, r) for z, r in ((-3.1, .075), (-1.5, .10), (0, .11), (1.5, .10), (3.1, .075))], PINE)]
+    bay = lambda n, z, w, h, c, **q: ball(n, [XY, YY-.08-h*.34, z], [h*.80, h, w], c, blend=.03, **q)
+    sail = grp("Sail", [bay("bay0", 0, 1.02, 1.16, RED), bay("bay1", .82, 1.02, 1.12, CRM, mirror="z"), bay("bay2", 1.62, 1.0, 1.0, RED, mirror="z"), bay("bay3", 2.36, .92, .80, CRM, mirror="z"),
+                        box("folds", [XY, YY-.30, 0], [3, .012, 9], "#86483a", mode="seam", blend=.026, repeat=lin(1, 4, 1, 0, .20, 0))])
+    ties = [ball("tie", [XY, YY-.13, z], [.62*f, .78*f, .15], ROPE, mirror="z") for z, f in ((.41, 1.0), (1.22, .95), (2.00, .84), (2.76, .60))]
+    rp = lambda n, a, b, **q: rod(n, a, b, .055, ROPE, **q)
     rope = ties+[rp("forestay", (XM, 6.38, 0), (AK-.25, 2.0, 0)), rp("backstay", (XM, 6.38, 0), (-AK+.10, 2.0, 0)), rp("shroud1", (XM, 6.30, 0), (-.80, sh.y(.8)-.0, half(.8, 1.15)+.06), mirror="z"), rp("shroud2", (XM, 6.30, 0), (-1.65, sh.y(1.65), half(1.65, 1.25)+.06), mirror="z"),
-                 rp("brace", (XY, YY, 2.66), (-3.9, sh.y(3.9), half(3.9, 1.6)+.08), mirror="z"), cyl("mast_lash", [XM, YY, 0], .165, .30, ROPE, round=.3)]
+                 rp("brace", (XY, YY, 3.0), (-3.9, sh.y(3.9), half(3.9, 1.6)+.08), mirror="z"), cyl("mast_lash", [XM, YY, 0], .165, .30, ROPE, round=.3)]
     vane = grp("vane", [cyl("quarter", [0, 0, 0], .62, .07, GOLD, axis="z"), box("corner", [-.31, -.31, 0], [.62, .62, 1], GOLD, mode="intersect"), cyl("hole", [-.20, -.20, 0], .10, 1, GOLD, axis="z", mode="sub")], at=[XM, 7.22, 0])
     vane = [vane, cyl("spindle", [XM, 6.88, 0], .045, .80, GOLD)]
     sx = -4.35; sz = half(sx, 1.55, .28)
@@ -87,7 +86,7 @@ def ship_longship():
     tg = tags("ship", ["longship", "viking ship", "dragon ship", "drakkar", "longboat", "sailing ship"], "water", {"Wood": {"material": "oak"}, "Wood_shields": {"material": "lumber", "finish": ["painted"]}, "Metal_shields": {"material": "iron"}, "Wood_oars": {"material": "pine"}, "Wood_rudder": {"material": "oak"},
               "Cloth": {"material": "wool"}, "Rope": {"material": "rope"}, "Gold": {"material": "bronze", "finish": ["gilded"]}}, style=["dragon"], setting=["harbour", "ship"],
               parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}, "shields": {"layers": ["Wood_shields", "Metal_shields"], "joint": "loose"}, "rudder": {"layers": ["Wood_rudder"], "joint": "hinge", "pivot": R([sx, 1.42+UP, sz+.13]), "axis": R([.172, .985, 0])}})
-    return about, tg, [L("Wood", [up("Ship", [grp("Hull", body), keel, rail, ribs, thw, *mast, grp("Ports", ports, mirror="z"), *steer, dragon, tail])], .7), L("Wood_shields", [up("Shields", [grp("s", shw, mirror="z")])], .6), L("Metal_shields", [up("Bosses", [grp("s", shm, mirror="z")])], .4, .9),
+    return about, tg, [L("Wood", [up("Ship", [grp("Hull", [grp("planking", body), rail, ribs, thw, box("fit", [0, 1.2, 0], [11.9, 3.2, 3.6], W1, mode="intersect")]), keel, *mast, grp("Ports", ports, mirror="z"), *steer, dragon, tail])], .7), L("Wood_shields", [up("Shields", [grp("s", shw, mirror="z")])], .6), L("Metal_shields", [up("Bosses", [grp("s", shm, mirror="z")])], .4, .9),
                        L("Wood_oars", [up("O", [oars])], .7), L("Wood_rudder", [up("Rudder", rud)], .7), L("Cloth", [up("Sail", [sail])], .9), L("Rope", [up("Rigging", rope)], .9), L("Gold", [up("Vane", vane)], .3, 1)]
 
 
@@ -114,7 +113,7 @@ def dragon_korean():
     return neck[:2]+mane+crest+[grp("Head", [*head, mouth])]+face+teeth
 def ship_turtle():
     W1, W2, WD, WI, RIB, DECK = "#8a5e39", "#9a6c43", "#4d3220", "#6b4529", "#7a4a2c", "#a87a4c"; PR, PG, PGD, CRM = "#92392b", "#3d7560", "#284f41", "#e2d3ac"
-    ROOF, ROOF2, RL, IRON, BZ, SAIL, BAM = "#5b4636", "#6d5542", "#2d221a", "#777c82", "#8c6d38", "#d9c597", "#9a7a45"
+    ROOF, ROOF2, RL, IRON, BZ, SAIL, BAM = "#7a5f45", "#6d5542", "#2f231a", "#777c82", "#8c6d38", "#d9c597", "#9a7a45"
     A, B, FL, YR = 5.6, 1.75, 12, 1.5; q = (A*A+B*B)/(2*B); t = math.radians(FL); XB, XS = 4.35, -4.25
     plan = lambda x, d=0: sq((q+d)**2-x*x)-(q-B)
     sh = Line(1.55, 1.95, 4.3)
@@ -128,11 +127,11 @@ def ship_turtle():
     hull = grp("Hull", st+[cyl("rocker", [0, 21, 0], 21, 9, W1, axis="z", mode="intersect"), sh.above(0, W1, "sub", "sheer"), *ends,
                            box("bow_boards", [4.1, 1.1, 0], [1.6, 2.4, .012], WD, mode="seam", blend=.026, repeat=lin(1, 1, 5, 0, 0, .30)), box("stern_boards", [-4.1, 1.1, 0], [1.4, 2.4, .012], WD, mode="seam", blend=.026, repeat=lin(1, 1, 5, 0, 0, .30))])
     chine = grp("rail", [sides("s", .23, PR), span(-.13, .06, PR), *ends])
-    wings = grp("stern_wings", [walls("o", .24, W2), walls("i", .08, W2, mode="sub"), span(-.45, .22, W2), box("x", [-4.55, 2, 0], [1.3, 5, 6], W2, mode="intersect")])
+    wings = grp("stern_wings", [walls("o", .24, W2), walls("i", .08, W2, mode="sub"), span(-.45, .22, W2), box("x", [-4.45, 2, 0], [1.1, 5, 3.6], W2, mode="intersect"), grp("rake", [box("r", [-2, 0, 0], [4, 5, 6], W2)], at=[-4.72, 1.7, 0], rotate=[0, 0, 32], mode="sub")])
     # fighting deck
     X1 = 3.92; ext = lambda c, x=X1: box("ends", [0, 2, 0], [2*x, 8, 8], c, mode="intersect")
     beams = grp("beams", [box("beam", [0, 1.75, 0], [.17, 1.2, 6], RIB, repeat=lin(13, 1, 1, .62)), walls("w", .50, RIB, mode="intersect"), span(-.10, .10, RIB)])
-    PX = (.62, 1.86, 3.10)
+    F = .83; PX = (.62, 1.86, 3.10)
     port = lambda w, h, c, y=.50, **k: grp("port", [box(f"p{i}", [x, sh.y(x)+y, 0], [w, h, 8], c, mirror="x") for i, x in enumerate(PX)], **k)
     deck = [grp("Bulwark", [walls("w", .40, PG), ext(PG), span(.08, 1.0, PG), port(.42, .42, WD, mode="sub"), box("panel_lines", [0, 2.3, 0], [.012, 3, 8], PGD, mode="seam", blend=.024, repeat=lin(25, 1, 1, .31))]),
             grp("core", [walls("w", .14, WD), ext(WD, X1-.2), span(.05, 1.0, WD)]),
@@ -140,7 +139,7 @@ def ship_turtle():
             grp("port_frames", [walls("w", .46, CRM), port(.58, .58, CRM, mode="intersect"), port(.40, .40, CRM, mode="sub")]),
             grp("sill", [walls("w", .56, PR), ext(PR, X1+.10), span(.06, .20, PR)]), grp("end_posts", [box("p", [X1, 2.35, z], [.16, 1.5, .16], PR, mirror="x" if z == 0 else "xz") for z in (.55, 1.22)]+[span(.08, 1.2, PR)])]
     # turtle back
-    AX, RR, YC = 7.32, 2.82, 1.0; X2 = 4.12
+    AX, RR, YC = 6.24, 2.56, 1.5; X2 = 4.12
     back = lambda n, g, c, **k: ball(n, [0, YC, 0], [2*(AX+g), 2*(RR+g), 2*(RR+g)], c, **k)
     rx = lambda x: RR*sq(1-(x/AX)**2)
     roof = [grp("Back", [back("shell", 0, ROOF), walls("plan", .60, ROOF, mode="intersect"), ext(ROOF, X2), sh.above(-.88, ROOF, "sub") if 0 else span(.88, 9, ROOF),
@@ -156,27 +155,27 @@ def ship_turtle():
         for j, a in enumerate(np.arange(10 if i % 2 else 15, lim, 10)):
             if a > lim-2.5: continue
             sl = math.degrees(math.atan2(x*RR*RR/AX**2, r)); u = math.radians(a)
-            spikes.append(grp(f"sp{i}{j}", [box("spike", [0, .13, 0], [.15, .36, .15], IRON, cone=.92)], at=R([x, YC+r*math.cos(u), r*math.sin(u)]), rotate=R([a, 0, -sl])))
+            spikes.append(grp(f"sp{i}{j}", [box("spike", [0, .13, 0], [.18, .36, .18], IRON, cone=.92)], at=R([x, YC+r*math.cos(u), r*math.sin(u)]), rotate=R([a, 0, -sl])))
     spikes = grp("Spikes", spikes, mirror="xz")
     guns = []
     for i, x in enumerate(PX):
         z = plan(x)+.40; sl = math.degrees(math.atan2(x, sq(q*q-x*x)))
-        guns.append(grp(f"gun{i}", [grp("t", [lathe("barrel", [0, .05, 0], [[.10, -.5], [.115, -.1], [.10, .15], [.10, .27], [.145, .31], [.145, .40], [.12, .43]], BZ), cyl("bore", [0, .45, 0], .062, .3, "#33291a", mode="sub")], rotate=[90, 0, 0])], at=R([x, sh.y(x)+.50, z+.10]), rotate=[0, sl*.4, 0]))
+        guns.append(grp(f"gun{i}", [grp("t", [lathe("barrel", [0, .16, 0], [[.10, -.5], [.115, -.1], [.10, .15], [.10, .27], [.145, .31], [.145, .40], [.12, .43]], BZ), cyl("bore", [0, .56, 0], .062, .3, "#33291a", mode="sub")], rotate=[90, 0, 0])], at=R([x, sh.y(x)+.50, z+.10]), rotate=[0, sl*.4, 0]))
     guns = grp("Guns", guns, mirror="xz")
     # oars: one group repeated
     a0, a1 = np.array([0, 1.62, 1.2]), np.array([0, .22, 3.75]); d = (a1-a0)/np.linalg.norm(a1-a0); an = math.degrees(math.atan2(-d[1], d[2]))
-    oars = grp("Oars", [grp("oar", [rod("shaft", a0, a1-d*.5, .06, DECK), box("blade", R(a1-d*.45), [.28, .08, 1.0], DECK, rotate=[an, 0, 0], round=.7)], repeat=lin(10, 1, 1, .62))], mirror="z")
+    oars = grp("Oars", [grp("oar", [rod("shaft", a0, a1-d*.4, .075, DECK), box("blade", R(a1-d*.45), [.28, .08, 1.0], DECK, rotate=[an, 0, 0], round=.7)], repeat=lin(10, 1, 1, .62))], mirror="z")
     masts, cloth, bam, rope = [], [], [], []
-    for i, (x, h, w, y0) in enumerate(((1.55, 7.55, 2.3, 4.45), (-1.75, 7.95, 2.6, 4.45))):
+    for i, (x, h, w, y0) in enumerate(((1.55, 7.6, 2.3, 4.65), (-1.75, 8.0, 2.6, 4.65))):
         masts += [lathe(f"mast{i}", [x, h/2+1, 0], [[.13, 2.2-h/2], [.13, 0], [.095, h/2-1.3], [.08, h/2-1]], PR), box(f"mast_step{i}", [x, YC+rx(x)+.05, 0], [.50, .30, .50], PR, bevel=.2)]
-        H = h-.35-y0; yaw = 24; sheet = lambda n, g, c, **k: grp(n, [cyl("o", [-9, 0, 0], 9.0+g, w+2*g, c, axis="z"), cyl("i", [-9, 0, 0], 8.93-g, w+3, c, axis="z", mode="sub"), box("cut", [0, 0, 0], [3, H+2*g, 5], c, mode="intersect")], **k)
+        H = h-.35-y0; yaw = -38; sheet = lambda n, g, c, **k: grp(n, [cyl("o", [-9, 0, 0], 9.0+g, w+2*g, c, axis="z"), cyl("i", [-9, 0, 0], 8.93-g, w+3, c, axis="z", mode="sub"), box("cut", [0, 0, 0], [3, H+2*g, 5], c, mode="intersect")], **k)
         pl = dict(at=[x+.20, y0+H/2, 0], rotate=[0, yaw, 0])
         cloth.append(grp(f"sail{i}", [sheet("sheet", 0, SAIL), box("taper", [0, 0, w/2+.02], [3, H+1, .2], SAIL, mode="sub", rotate=[-4, 0, 0], mirror="z")], **pl))
         bam.append(grp(f"battens{i}", [grp("bars", [sheet("s", .045, BAM), box("slab", [0, 0, 0], [3, .10, 6], BAM, mode="intersect", repeat=lin(1, 5, 1, 0, H/5.2, 0))]), *[cyl(m, [-.14, s*H/2, 0], .075, w+.34, BAM, axis="z", round=.3) for m, s in (("yard", 1), ("boom", -1))]], **pl))
         c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         for m, zz in (("a", 1), ("b", -1)):
-            z = zz*(w/2+.05); rope.append(rod(f"sheet{i}{m}", (x+.20+z*s-.14*c, y0, z*c+.14*s), (x+.2-1.1, YC+rx(x-.9)-.12, zz*.55), .04, "#b89a66"))
-    rope.append(rod("stay", (1.55, 7.45, 0), (-1.75, 7.85, 0), .04, "#b89a66"))
+            z = zz*(w/2+.05); rope.append(rod(f"sheet{i}{m}", (x+.20+z*s*.8-.14*c, y0, z*c*.8+.14*s), (x+.20+z*s*.8-.5, YC+sq(rx(x)**2-.7**2)-.12, zz*.7), .05, "#b89a66"))
+    rope.append(rod("stay", (1.55, 7.45, 0), (-1.75, 7.85, 0), .05, "#b89a66"))
     bowx = 4.05; dr = grp("Dragon", [grp("t", dragon_korean(), rotate=[0, 90, 0])], at=[bowx+.05, 2.50, 0], size=.98)
     # guardian face on the bow boards
     fa = [cyl("disc", [0, 0, 0], .44, .16, PR, axis="z", round=.6), ball("snout", [0, -.08, .08], [.36, .26, .26], "#c0543a"), ball("eye", [.16, .12, .08], [.17, .17, .16], CRM, mirror="x"), ball("pupil", [.16, .12, .155], [.07, .07, .05], "#22201e", mirror="x"),
@@ -188,14 +187,15 @@ def ship_turtle():
              "Strakes: the same sides thicker for each higher strake, lapped along the sheer. Cut: gun ports to a dark core, boards of roof, bow and walls as seams. Repeats: oars, deck beams, posts, panel lines. "
              "Added: iron spikes square to the back in staggered rows, a boarded walk along the ridge, bronze cannon in the ports, a painted dragon head at the bow, a guardian face below it, two masts with battened sails turned a little, rudder. Mirror x and z for deck and roof.")
     tg = tags("ship", ["turtle ship", "geobukseon", "warship", "ironclad", "korean ship", "battleship"], "water", {"Wood": {"material": "pine", "finish": ["painted"], "hollow": True}, "Wood_oars": {"material": "lumber"}, "Wood_rudder": {"material": "pine"}, "Metal": {"material": "iron"}, "Bronze": {"material": "bronze"}, "Cloth": {"material": "canvas"}, "Bamboo": {"material": "bamboo"}, "Rope": {"material": "rope"}},
-              style=["dragon", "military"], setting=["harbour", "battlefield"], parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}, "rudder": {"layers": ["Wood_rudder"], "joint": "hinge", "pivot": [rx_+.12, 1.7, 0], "axis": [0, 1, 0]}})
-    return about, tg, [L("Wood", [hull, chine, wings, beams, *deck, *roof, *masts, dr, guard, *stern], .7), L("Wood_oars", [oars], .7), L("Wood_rudder", rud, .7), L("Metal", [spikes], .4, .9), L("Bronze", [guns], .35, .9), L("Cloth", cloth, .9), L("Bamboo", bam, .7), L("Rope", rope, .9)]
+              style=["dragon", "military"], setting=["harbour", "battlefield"], parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}, "rudder": {"layers": ["Wood_rudder"], "joint": "hinge", "pivot": R([F*(rx_+.12), F*1.7, 0]), "axis": [0, 1, 0]}})
+    sc = lambda n, x, *a: L(n, [grp(n, x, size=F)], *a)
+    return about, tg, [sc("Wood", [grp("Ship", [hull, chine, wings, beams, *deck, *roof, box("fit", [-.2, 2.1, 0], [10.4, 4.25, 5.2], W1, mode="intersect")]), *masts, dr, guard, *stern], .7), sc("Wood_oars", [oars], .7), sc("Wood_rudder", rud, .7), sc("Metal", [spikes], .4, .9), sc("Bronze", [guns], .35, .9), sc("Cloth", cloth, .9), sc("Bamboo", bam, .7), sc("Rope", rope, .9)]
 
 
 # ---------------------------------------------------------------- war canoe
 def waka_whole():
     HC, HD, HB, W, WL = "#7a2f22", "#33190f", "#4a2417", he05.W, he05.WL; CRM, WHT, BLK = "#e6dcc0", "#eee9dc", "#2a2422"
-    M, A, B, C, D, CY = 3.0, 3.4, 1.30, .95, .40, 1.24; k = sq(1-(D/C)**2); TIP = M/2+A*k; SH = TIP-.667; sh = Line(1.0, 1.345, 4.58)
+    M, A, B, C, D, CY = 2.0, 3.4, 1.30, .95, .40, 1.24; k = sq(1-(D/C)**2); TIP = M/2+A*k; SH = TIP-.667; sh = Line(1.0, 1.345, 4.08)
     ex = lambda x: max(0, abs(x)-M/2)
     half = lambda x, y, g=0: -D+(C+g)*sq(1-(ex(x)/(A+g))**2-((y-CY)/(B+g))**2)
     hull = lambda n, g, c, **q: grp(n, [ball("fore", [M/2, CY, -D], [2*(A+g), 2*(B+g), 2*(C+g)], c, mirror="x"), S("cylinder", "mid", [0, CY, -D], [2*(B+g), M+.02, 2*(C+g)], c, axis="x")], mirror="z", **q)
@@ -203,42 +203,43 @@ def waka_whole():
     strip = lambda n, g, d0, d1, c: grp(n, [hull("skin", g, c), hull("in", -.05, c, mode="sub"), band(d0, d1, c)])
     shell = grp("Hull", [hull("shell", 0, HC), hull("inside", -.075, HB, mode="sub"), sh.above(0, HC, "sub", "sheer")])
     on = lambda x, d, g, off=0: (x, sh.y(x, d), half(x, sh.y(x, d), g)+off)
-    waves = []; xs = np.linspace(-4.05, 4.05, 19)
+    waves = []; xs = np.linspace(-3.55, 3.55, 17)
     for i, (a, b) in enumerate(zip(xs, xs[1:])):
         m = (a+b)/2; w = (b-a)*(1 if m > 0 else -1)
         pts = [(m-w*.62, .28), (m-w*.40, .25), (m-w*.22, .16)]+[(m+w*.08+(.31-.25*t)*w*math.cos(math.radians(200-430*t)), .175-(.31-.25*t)*abs(w)*.85*math.sin(math.radians(200-430*t))) for t in np.linspace(.05, 1, 9)]
         waves.append(spl(f"wave{i}", [(*on(x, d, .040, .002), .026) for x, d in pts], HD, mode="sub"))
     strakes = [strip("rail", .080, -.045, .065, WL), grp("Strake", [strip("strake", .040, .05, .32, W), grp("scrolls", waves, mode="sub", mirror="z")]), strip("batten", .075, .315, .405, BLK)]
-    thw = grp("thwarts", [box("bar", [0, .93, 0], [.24, .085, 3], WL, repeat=lin(9, 1, 1, .78)), hull("fit", .0, WL, mode="intersect")])
-    ribs = grp("ribs", [hull("o", -.05, W), hull("i", -.14, W, mode="sub"), box("rib", [0, .6, 0], [.12, 3, 3], W, mode="intersect", repeat=lin(10, 1, 1, .78)), sh.above(.05, W, "sub")])
-    floor = grp("floor", [box("slats", [0, .27, 0], [7.2, .07, .13], WL, repeat=lin(1, 1, 3, 0, 0, .20)), hull("fit", -.03, WL, mode="intersect")])
+    thw = grp("thwarts", [box("bar", [0, .93, 0], [.24, .085, 3], WL, repeat=lin(7, 1, 1, .86)), hull("fit", .0, WL, mode="intersect")])
+    ribs = grp("ribs", [hull("o", -.05, W), hull("i", -.14, W, mode="sub"), box("rib", [0, .6, 0], [.12, 3, 3], W, mode="intersect", repeat=lin(8, 1, 1, .86)), sh.above(.05, W, "sub")])
+    floor = grp("floor", [box("slats", [0, .27, 0], [6.2, .07, .13], WL, repeat=lin(1, 1, 3, 0, 0, .20)), hull("fit", -.03, WL, mode="intersect")])
     keel = lambda a: (A*k*math.sin(math.radians(a)), CY-B*k*math.cos(math.radians(a)))
     bow_l = he05.waka_prow()[2]; st_l = he07.waka_stern()[2]
     P = {x["name"]: x for x in bow_l[0]["shapes"]}; Q = {x["name"]: x for x in st_l[0]["shapes"][0]["children"]}
     bow = lambda n, s: grp(n, s, at=[SH, 0, 0]); stern = lambda n, s: grp(n, s, at=[-SH, 0, 0], rotate=[0, 180, 0])
+    big = lambda x, f, a, b: grp("larger", [x], at=R([a*(1-f), b*(1-f), 0]), size=f)
     stem = spl("stern_stem", [(SH+.0, .52, 0, .05), (SH+.26, .665, 0, .075), (SH+.47, .84, 0, .09), (SH+.62, 1.04, 0, .095), (SH+.74, 1.26, 0, .08)], W); stem["points"] = [[-p[0], *p[1:]] for p in stem["points"]]
-    zz = [(*on(x, .300 if i % 2 else .420, .075, .006), .027) for i, x in enumerate(np.linspace(-4.0, 4.0, 67))]
+    zz = [(*on(x, .300 if i % 2 else .420, .075, .006), .027) for i, x in enumerate(np.linspace(-3.5, 3.5, 59))]
     lash = [{**spl(f"lashing{j}", zz[a:a+23], CRM, mirror="z"), "curvature": .5} for j, a in enumerate((0, 22, 44))]
     # painted scrolls low on the ends: each stem ends in a coil
     paint = []
     for s in (1, -1):
-        for i, (x, y, r) in enumerate(((3.35, .62, .15), (2.72, .52, .16), (2.08, .46, .16), (1.42, .44, .16))):
+        for i, (x, y, r) in enumerate(((2.90, .62, .15), (2.27, .52, .16), (1.63, .46, .16), (.97, .44, .16))):
             p = [(x-.52, y-.17), (x-.34, y-.20), (x-.12, y-r-.02)]+[(x+u, y+v) for u, v in spiral(0, 0, r, .03, 1.25, -70, 1, 8)]
             paint.append(spl(f"koru{i}{'b' if s > 0 else 's'}", [(s*u, v, half(u, v)-.018, .020+.020*min(1, j/5)) for j, (u, v) in enumerate(p)], CRM, mirror="z"))
     # feathers: tufts on the batten, two wands at the bow, streamers at the stern
     nT = 2*round(math.pi*(sh.r+.42)/.48)
-    tufts = grp("tufts", [ball("tuft", [0, sh.yc, 0], [.13, .22, 9], WHT, repeat=rad(nT, sh.r+.43, "z")), hull("o", .135, WHT, mode="intersect"), hull("i", .03, WHT, mode="sub"), box("x", [0, .7, 0], [8.1, 1.6, 4], WHT, mode="intersect")])
+    tufts = grp("tufts", [ball("tuft", [0, sh.yc, 0], [.13, .22, 9], WHT, repeat=rad(nT, sh.r+.43, "z")), hull("o", .135, WHT, mode="intersect"), hull("i", .03, WHT, mode="sub"), box("x", [0, .7, 0], [7.2, 1.6, 4], WHT, mode="intersect")])
     wand = [(SH+.55, 1.30, .10), (SH+1.05, 1.42, .22), (SH+1.62, 1.72, .40), (SH+2.02, 2.20, .55), (SH+2.12, 2.72, .62)]
     from he01 import curve
-    cw = curve(wand, 12); wands = [spl("wand", [(*p, .035) for p in wand], WL, mirror="z")]
+    cw = curve(wand, 12); wands = [spl("wand", [(*p, .05) for p in wand], WL, mirror="z")]
     balls = [ball(f"wand_tuft{i}", R(cw[j]), [.20, .17, .20], WHT, mirror="z") for i, j in enumerate((14, 21, 28, 35, 42))]+[ball("wand_tip", R(cw[-1]), [.15, .26, .15], WHT, mirror="z")]
-    xt = -(SH+1.24); stream = [spl("streamer", [(xt+.05, 2.86, .09, .05), (xt-.20, 2.70, .15, .055), (xt-.28, 2.2, .20, .06), (xt-.16, 1.6, .22, .065), (xt-.22, 1.0, .24, .075), (xt-.36, .62, .26, .03)], WHT, mirror="z")]+[ball(f"plume{i}", [xt+dx, y, z], [.21, .22, .19], WHT, mirror="z", blend=.03) for i, (dx, y, z) in enumerate(((-.27, 2.3, .20), (-.18, 1.8, .22), (-.18, 1.3, .23), (-.27, .86, .25)))]
-    up = lambda n, s: grp(n, s, at=[0, -.055, 0])
-    wood = [grp("Canoe", [shell, *strakes, thw, ribs, floor, stem]), bow("Bow", [P["Stem"], P["Breakwater"], P["Crest"], P["Figurehead"]]), stern("Stern", [Q["Sternpost"], Q["Guardian"]]), *wands, grp("Paint", paint)]
+    xt = -(SH+1.24); lift = lambda x: grp("Streamers", x, at=[-.22, .35, 0]); stream = [spl("streamer", [(xt+.05, 2.86, .09, .05), (xt-.20, 2.70, .15, .055), (xt-.28, 2.2, .20, .06), (xt-.16, 1.6, .22, .065), (xt-.22, 1.0, .24, .075), (xt-.36, .62, .26, .03)], WHT, mirror="z")]+[ball(f"plume{i}", [xt+dx, y, z], [.21, .22, .19], WHT, mirror="z", blend=.03) for i, (dx, y, z) in enumerate(((-.27, 2.3, .20), (-.18, 1.8, .22), (-.18, 1.3, .23), (-.27, .86, .25)))]
+    F = .90; up = lambda n, s: grp(n, s, at=[0, -.055*F, 0], size=F)
+    wood = [grp("Canoe", [shell, *strakes, thw, ribs, floor, stem, box("fit", [0, .9, 0], [2*TIP+.3, 2.2, 1.6], W, mode="intersect")]), bow("Bow", [P["Stem"], P["Breakwater"], big(P["Crest"], 1.18, .30, 1.15), P["Figurehead"]]), stern("Stern", [big(Q["Sternpost"], 1.22, .35, 1.15), Q["Guardian"]]), *wands, grp("Paint", paint)]
     about = ("Mass: one long hull: two leaning ellipsoid halves at each end and the same section drawn straight between them, meeting in a keel. Cut: the hollow, a sheer that is one big circle. Bands (rail, strake, black batten) are the same hull a little larger between concentric lines; a running scroll is cut into the strake. "
              "Repeats: thwarts, ribs and floor slats, clipped by the hull; feather tufts along the batten. Added: carved bow with pierced crest, breakwater and figurehead, tall pierced sternpost with a guardian, lashing in a zigzag over the batten, painted coils, two feathered wands at the bow and streamers at the stern. Mirror z.")
     tg = tags("canoe", ["waka", "war canoe", "waka taua", "maori canoe", "boat", "carved canoe"], "water", {"Wood": {"material": "lumber", "finish": ["carved", "painted"]}, "Rope": {"material": "rope"}, "Feather": {"material": "feather"}, "Shell": he05.TAG_EYE}, style=["ornate"], setting=["harbour", "village"])
-    return about, tg, [L("Wood", [up("Waka", wood)], .6), L("Rope", [up("Lashing", lash)], .9), L("Feather", [up("Feathers", [tufts, *balls, *stream])], .95), L("Shell", [up("Eyes", [bow("b", bow_l[2]["shapes"]), stern("s", [st_l[2]["shapes"][0]["children"][0]])])], .25)]
+    return about, tg, [L("Wood", [up("Waka", wood)], .6), L("Rope", [up("Lashing", lash)], .9), L("Feather", [up("Feathers", [tufts, *balls, lift(stream)])], .95), L("Shell", [up("Eyes", [bow("b", bow_l[2]["shapes"]), stern("s", [st_l[2]["shapes"][0]["children"][0]])])], .25)]
 
 
 # ---------------------------------------------------------------- palanquin
@@ -273,7 +274,7 @@ def palanquin():
     # front: one leaf that lifts, hinged under the head rail
     dw = 2*HW-.165; door = [box("stile", [dw/2-.028, .825, Z-.03], [.06, .96, .055], LQ, mirror="x"), box("top", [0, 1.285, Z-.029], [dw-.02, .055, .055], LQ), box("lock_rail", [0, .70, Z-.029], [dw-.02, .06, .055], LQ), box("bottom", [0, .365, Z-.029], [dw-.02, .06, .055], LQ), grp("panel", [box("p", [0, .53, Z-.05], [dw-.06, .32, .03], GRN), box("l", [0, .53, Z-.03], [dw-.20, .20, .2], "#285244", mode="seam", blend=.010)]), *flower(.53, 1.15), *lattice(.72, 1.27, dw-.09, Z-.032)]
     pdoor = [box("sheet", [0, .995, Z-.053], [dw-.08, .54, .024], PAP)]
-    bz_door = [grp("hinges", [cyl("pin", [.26, 1.325, Z+.012], .024, .13, GO, axis="x", mirror="x", round=.3), box("strap", [.26, 1.27, Z+.004], [.05, .10, .022], GO, mirror="x")]), grp("pull", [ringz("ring", .046, .024, .024, GO), ball("boss", [0, .045, 0], .045, GO)], at=[0, .66, Z+.012])]
+    bz_door = [grp("hinges", [cyl("pin", [.26, 1.325, Z+.012], .024, .13, GO, axis="x", mirror="x", round=.3), box("strap", [.26, 1.27, Z+.004], [.05, .10, .022], GO, mirror="x")]), grp("pull", [ringz("ring", .046, .024, .024, GO), ball("boss", [0, .045, 0], .045, GO)], at=[0, .685, Z+.012])]
     # valance: scalloped cloth under the eave, tassels at the corners
     val = both("valance", [grp("v", [box("cloth", [0, 1.335, Z+.055], [2*HW+.10, .17, .035], BLU), grp("scallops", [box("low", [0, 1.27, 0], [4, .13, 4], BLU, mode="add"), cyl("s", [0, 1.335, Z], .082, 3, BLU, axis="z", mode="sub", repeat=lin(8, 1, 1, .1375))], mode="sub")]), box("band", [0, 1.40, Z+.058], [2*HW+.125, .05, .05], RED)])
     cx = (HW+.215); ty = 1.405
@@ -305,8 +306,6 @@ def chariot_war():
     # platform: ash frame with a floor of plaited hide straps
     frm = [box("side_beam", [0, FY, HZ], [2*HX, .075, .075], W, round=.3, mirror="z"), box("cross_beam", [HX-.04, FY, 0], [.075, .072, 2*HZ], W, round=.3, mirror="x"), box("axle_block", [0, RW+.075, .33], [.16, .10, .10], W, mirror="z")]
     nx, nz = 9, 8; px, pz = (2*HX-.10)/nx, (2*HZ-.08)/nz
-    def weave(n, a, b, na, nb, w, h, c, c2, put):
-        """Plait in the (a, b) plane: strands along a as flat beads, every other one shifted; the crossing strands lie straight behind."""
     straps = [box("strap_x", [0, FY+.012, 0], [2*HX-.06, .022, pz*.80], LE, repeat=lin(1, 1, nz, 0, 0, pz))]
     beads = [grp("over", [ball("bead", [0, 0, 0], [px*.86, .030, pz*1.30], "#8f5633", repeat=lin(5, 1, 4, 2*px, 0, 2*pz)) for _ in (0,)], at=[ox, FY+.020, oz]) for ox, oz in ((0, -pz*.5), (0, pz*.5))]
     beads[0]["children"][0]["repeat"] = lin(5, 1, 4, 2*px, 0, 2*pz); beads[1]["children"][0]["repeat"] = lin(4, 1, 4, 2*px, 0, 2*pz)
@@ -324,7 +323,7 @@ def chariot_war():
     pole = [spl("pole", [(-HX+.02, FY-.075, 0, .046), (.0, FY-.080, 0, .052), (.55, FY-.05, 0, .052), (1.1, .76, 0, .048), (1.7, .92, 0, .044), (YX, YY-.045, 0, .041), (YX+.20, YY+.02, 0, .044), (YX+.30, YY+.11, 0, .036)], W)]
     yoke = [spl("yoke", [(YX, YY+.050, 0, .052), (YX, YY+.045, .11, .050), (YX, YY+.12, .25, .050), (YX, YY+.165, .37, .050), (YX, YY+.105, .49, .046), (YX, YY+.045, .59, .042), (YX, YY+.105, .68, .040), (YX, YY+.18, .69, .030)], WL, mirror="z")]
     prop = [spl("prop", [(YX-.30, YY-.115, 0, .038), (YX-.29, YY-.35, 0, .036), (YX-.27, .55, .02, .036)], WL), spl("prop_leg", [(YX-.27, .60, .0, .034), (YX-.25, .35, .12, .032), (YX-.22, .028, .25, .030)], WL, mirror="z")]
-    lash = [cyl("yoke_lash", [YX, YY+.0, 0], .080, .13, ROPE, axis="x", round=.4), grp("cross", [box("wrap", [0, 0, 0], [.15, .20, .05], ROPE, round=.7)], at=[YX, YY+.0, .055], rotate=[0, 0, 12], mirror="z"), ball("prop_lash", [YX-.30, YY-.09, 0], [.11, .13, .12], ROPE), ball("pole_lash", [HX-.04, FY-.05, 0], [.12, .16, .15], ROPE)]
+    lash = [cyl("yoke_lash", [YX, YY+.0, 0], .080, .13, ROPE, axis="x", round=.4), grp("cross", [cyl("wrap", [0, 0, 0], .088, .075, ROPE, axis="z", round=.6)], at=[YX, YY+.045, .075], mirror="z"), ball("prop_lash", [YX-.30, YY-.09, 0], [.11, .13, .12], ROPE), ball("pole_lash", [HX-.04, FY-.05, 0], [.12, .16, .15], ROPE)]
     lash += [ball("bow_lash", [x, yb+.0, HZ], [.085, .075, .085], ROPE, mirror="xz") for x in (.48,)]+[ball("bow_lash_mid", [0, yb+.0, HZ], [.11, .075, .085], ROPE, mirror="z")]
     # straps that hang the platform from the axle tree to the pole
     strap = [spl("hanger", [(HX-.02, FY-.0, HZ-.07, .022), (.85, FY-.03, .20, .022), (1.02, .735, .03, .022)], LE, mirror="z")]
@@ -335,7 +334,7 @@ def chariot_war():
     sp = [rod(f"spear{i}", a, b, .021, "#a3794a", round=.3) for i, (a, b) in enumerate((((-.10, FY+.03, .30), (-.46, 2.02, .385)), ((.06, FY+.03, .24), (-.34, 1.92, .375))))]
     def head(i):
         a, b = np.array(sp[i]["from"]), np.array(sp[i]["to"]); d = (b-a)/np.linalg.norm(b-a); an = math.degrees(math.atan2(-d[0], d[1])); ti = math.degrees(math.asin(d[2]))
-        return grp(f"head{i}", [cyl("socket", [0, .0, 0], .032, .12, IRL, round=.2), grp("blade", [S("polygon", "leaf", [0, .17, 0], [.13, .05, .36], IRL, points=4, axis="z"), box("rib", [0, .15, 0], [.022, .30, .065], IRL)])], at=R(b), rotate=[ti, 0, an])
+        return grp(f"head{i}", [cyl("socket", [0, .0, 0], .032, .12, IRL, round=.2), grp("blade", [almond("leaf", [0, .20, 0], .062, .20, .034, IRL), box("rib", [0, .15, 0], [.024, .34, .055], IRL, round=.5)])], at=R(b), rotate=[ti, 0, an])
     heads = [head(0), head(1)]
     about = ("Mass: a light ash frame on an axle tree, floor of plaited hide straps. Sides: two bent bows each, filled with wicker: rows of repeated beads passing before and behind the stakes, clipped to the bows. Open front and back. "
              "Repeats: spokes, nails, felloe joints, beads, straps. Added: tall twelve-spoked wheels with iron tyres, a curved pole propped on a forked stick, a two-humped yoke lashed on, bronze terrets, linchpins and side discs, two throwing spears. Mirror z except the spears.")

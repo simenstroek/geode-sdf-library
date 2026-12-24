@@ -47,7 +47,7 @@ def pose_fisher():
 def pose_basket():
     B = V(-.06, .225, .285); w = .155
     P = Person(1.56, "f", 1.06, pelvis=dict(at=(.02, -.02), drop=.98-.150/.867, rot=(-6, 4, -4)), chest=(9, 6, 2), head=(20, 14, 3),
-               feet=dict(R=dict(ankle=(.02, .062, .43), yaw=84, heel=2, roll=-50), L=dict(ankle=(.40, .062, .02), yaw=140, heel=4, roll=50)), knees=dict(R=(-1, .1, .5), L=(-.1, .2, 1)),
+               feet=dict(R=dict(ankle=(.03, .082, .43), yaw=84, heel=-4, roll=-50), L=dict(ankle=(.41, .082, .03), yaw=132, heel=-4, roll=50)), knees=dict(R=(-1, .1, .5), L=(-.1, .2, 1)),
                hands=dict(R=dict(at=B+V(-.215, .175, -.05), fwd=(.35, -.10, .75), palm=(.95, -.15, -.2), pose="rest"), L=dict(at=B+V(.235, .215, -.03), fwd=(-.55, -.05, .75), palm=(-.8, -.35, -.5), pose="rest")),
                elbows=dict(R=(-1, -.7, -.3), L=(1, -.7, -.3)))
     return P, B
@@ -165,13 +165,13 @@ def woman_cloak():
     lim = lambda m, c: box("mid", [o[0], .8, 0], [.50, 3, 3], c, mode=m)
     fe = lambda n, c, sz, dx, dy, g: grp(n, [grp("front", [pin("f", sz, c, 13, 9, .070, .124, "z", dx, dy), lim("intersect", c)]), grp("side", [pin("s", sz, c, 13, 9, .070, .124, "x", dx, dy), lim("sub", c)]), clip(solid, g, c), *cut])
     feathers = [fe("Feathers", K1, (.064, .150), 0, 0, .006), fe("Feathers_light", K3, (.052, .112), .035, .062, .0105)]
-    tufts = [grp("Tufts", [pin("tuft_f", (.024, .100), WHT, 5, 4, .21, .248, "z", 0, -.02), clip([sk], .0155, WHT), *cut])]
-    C_ = Coat(solid, (o[0], o[2]))
+    C_ = Coat(solid, (o[0], o[2])); tufts = [C_.lay(f"tuft{i}", [(a, y+.05), (a+1, y), (a+2, y-.055)], [.010, .014, .010], WHT, lift=.007) for i, (a, y) in enumerate(((46, .98), (62, .62), (84, .84), (108, .50), (128, .92), (152, .60), (180, .80), (206, .52), (232, .86), (262, .60), (300, .92), (318, .56)))]
     hemc = lambda c, g: grp("clip", [grp("c", [*bigger([sk], g, c), *cut])], mode="intersect")
     border = [grp("border", [slabs("s", [(.19, .345)], BLK), hemc(BLK, .012)])]
     lm = lambda m, c: box("mid", [o[0], .268, 0], [.54, 1, 3], c, mode=m)
-    dd = lambda ax, c, dx: grp("f", [grp("t", [box("d", [dx, 0, 0], [.062, .062, 1.6], c, rotate=[0, 0, 45])])], repeat=lin(5, 1, 1, .190, 0, 0), at=R([o[0], .268, o[2]]), rotate=[0, 0 if ax == "z" else 90, 0])
-    pat = [grp("hem_"+n_, [grp("front", [dd("z", c, x), lm("intersect", c)]), grp("side", [dd("x", c, x), lm("sub", c)]), *ex, hemc(c, .0175)]) for n_, c, x, ex in (("red", RED, 0, []), ("white", WHT, .095, [slabs("s", [(.325, .340), (.200, .214)], WHT)]))]
+    dd = lambda ax, c, dx: grp("f", [grp("t", [box("d", [dx, 0, 0], [.060, .060, 1.6], c, rotate=[0, 0, 45])])], repeat=lin(7, 1, 1, .105, 0, 0), at=R([o[0], .268, o[2]]), rotate=[0, 0 if ax == "z" else 90, 0])
+    pat = [grp("hem_"+n_, [grp("front", [dd("z", c, x), lm("intersect", c)]), grp("side", [dd("x", c, x), lm("sub", c)]), hemc(c, .0175)]) for n_, c, x in (("red", RED, 0),)]
+    pat += [C_.lay(f"white_line{i}", [(a, y) for a in np.linspace(33, 318, 34)], .0105, WHT, lift=.010) for i, y in enumerate((.333, .212))]
     KE = SDF(solid)
     def edge(n, pts, r_, c, dx, lift=.004):
         q = []
@@ -248,8 +248,8 @@ def warrior_plains():
     # feather bonnet: a ring that runs from brow to nape, 22 feathers standing out of it
     Z = dict(at=[0, .575, -.06], rotate=[-30, 0, 0]); n = 13; R0 = .455
     fan = lambda nm, kids: P.headgrp(nm, [grp("ring", [grp("one"+str(i), [grp("lean", kids(l), at=[0, .02, R0], rotate=[le, 0, 0])], repeat=rad(n, 0), rotate=[0, i*180/n, 0]) for i, (l, le) in enumerate(((1.0, 33), (.93, 41)))], **Z)])
-    vane = lambda l: [almond("vane", [0, .76*l, 0], .150, .68*l, .034, CRM), ball("down", [0, .20, .02], [.15, .22, .12], "#f3ecdc")]
-    tip = lambda l: [grp("tip", [almond("t", [0, .76*l, 0], .150, .68*l, .046, "#2b2422"), box("upper", [0, 1.52*l, 0], [1, .74, 1], "#2b2422", mode="intersect")]), rod("quill", (0, .1, 0), (0, 1.2*l, 0), .021, "#8a6b45")]
+    vane = lambda l: [grp("v", [almond("vane", [0, .76*l, 0], .150, .68*l, .034, CRM), box("upper", [0, .3*l, 0], [1, 2.1*l, 1], CRM, mode="intersect")]), ball("down", [0, .20, .02], [.15, .22, .12], "#f3ecdc")]
+    tip = lambda l: [grp("tip", [almond("t", [0, .76*l, 0], .150, .68*l, .046, "#2b2422"), box("upper", [0, 1.265*l, 0], [1, .27*l, 1], "#2b2422", mode="intersect")]), rod("quill", (0, .1, 0), (0, 1.2*l, 0), .021, "#8a6b45")]
     bon = [fan("Bonnet", vane)]; bont = [fan("Bonnet_tips", tip)]; bonr = [fan("Bonnet_wraps", lambda l: [rod("wrap", (0, -.02, 0), (0, .14, 0), .050, RED, round=.3)])]
     cap = [P.headgrp("Bonnet_cap", [grp("cap", [ball("c", [0, .665, -.08], [.76, .80, .90], HIDE), grp("above", [box("a", [0, 1, 0], [3, 2, 3], HIDE)], mode="intersect", **Z)])])]
     zig = lambda c, dx, s_: grp("dia", [grp("t", [box("d", [0, 0, R0+.02], [s_, s_, .06], c, rotate=[0, 0, 45])])], repeat=rad(14, 0), rotate=[0, dx, 0])
@@ -272,10 +272,10 @@ def warrior_plains():
 
 
 # ---------------------------------------------------------------- weaver at her loom
-def seat_skirt(P, c, r, fills, grow=.03, floor=.0):
+def seat_skirt(P, c, r, fills, grow=.03, floor=.0, end=1):
     """Cloth over folded legs: hips, both legs as wide tubes and a few filling masses, one blended whole, flat on the ground."""
     hips = [x for x in P.torso(c, grow, arms=False) if x["name"] in ("Pelvis", "Waist")]
-    return [grp("Skirt", [*hips, *[P.leg_tube(q, 0, r=r).shape("over_leg"+q, c, .06) for q in "LR"], *[{**f, "blend": f["blend"] or .08} for f in fills], box("floor", [0, floor+1, 0], [4, 2, 4], c, mode="intersect")])]
+    return [grp("Skirt", [*hips, *[Tube([P.leg_tube(q, 0, r=r).at(u) for u in (0, .22, .5, .68, .85*end, end)] if end < 1 else P.leg_tube(q, 0, r=r).p).shape("over_leg"+q, c, .06) for q in "LR"], *[{**f, "blend": f["blend"] or .08} for f in fills], box("floor", [0, floor+1, 0], [4, 2, 4], c, mode="intersect")])]
 def woman_weaver():
     SK, HAIR, HD, BL, SKT, WARP, SILV, TURQ, YARN, LW, LW_D = "#a9704b", "#4a4442", "#2b2726", "#6b2745", "#2f4668", "#e4dac2", "#c3c8cc", "#3fa7a0", "#efe6d2", "#8a6240", "#5f4029"
     P, W, g, al = pose_weaver(); P.report(); w = P.J["waist"]; o = P.pelvis_[0]
@@ -292,8 +292,6 @@ def woman_weaver():
         a = 122+360*(i+.5)/17+rng.uniform(-5, 5); fo.append(KS.lay(f"fold{i}", [(a, .012), (a+rng.uniform(-4, 4), .075), (a+rng.uniform(-6, 6), rng.uniform(.13, .19))], [.030, .024, .010], SKT, lift=[-.006, -.012, -.008], blend=.022))
     skirt_ = [grp("Skirt", [*sk[0]["children"][:-1], *fo, sk[0]["children"][-1]])]
     rib = [band_of("ribbons", skirt_, .006, [(.030, .046), (.068, .080)], "#d9a53f")]
-    shoes = []
-    for q in "LR": a, b_ = P.shoe(q, "#8a4a2b", "#d9c79c"); shoes += a+b_
     # silver and turquoise
     belt = [P.belt(P.torso(LW_D, .030, arms=False), LW_D, .105, .048, .010)]; KB = Coat(P.torso(LW_D, .030, arms=False), (o[0], o[2])); sil, tq = [], []
     for i, a in enumerate(range(0, 360, 45)):
@@ -333,14 +331,14 @@ def woman_weaver():
     M = basis(al, V(1, 0, .8)); comb = [put("Comb", M, g, [box("handle", [0, 0, 0], [.032, .17, .030], "#a0703f", round=.7), box("head", [0, .115, 0], [.090, .075, .024], "#a0703f", round=.3), box("tines", [0, .175, 0], [.0125, .085, .020], "#a0703f", round=.3, repeat=lin(4, 1, 1, .0245, 0, 0))])]
     save("native_american/props/people/woman_weaver", C, "Mass: a kneeling posed body, seated on her heels at one end of an upright loom, one hand at the edge of the cloth, the comb in the other. Skirt: hips, legs and three masses blended to one spread cloth cut flat by the ground, with folds laid over it. Loom: posts on feet, lashed beams, one warp string repeated, rug = stripes with stepped diamonds, its working edge stepped. Added: wrapped hair knot, concho belt, turquoise, yarn balls. Not symmetric.",
          T("weaver", ["navajo weaver", "woman weaving", "loom", "rug weaver", "native american woman"], {"Skin": "skin", "Hair": "hair", "Cloth_blouse": "cotton", "Cloth_skirt": "cotton", "Cloth_ribbon": "cotton", "Leather": "leather", "Silver": "silver", "Turquoise": "turquoise", "Wood": "lumber", "Rope": "rope", "Wool_warp": "wool", "Wool_rug": "wool", "Wool_yarn": "wool"}, setting=["village", "workshop"]),
-         [L("Skin", skin, .55), L("Hair", hair, .6), L("Cloth_blouse", blouse, .7), L("Cloth_skirt", skirt_, .85), L("Cloth_ribbon", rib, .7), L("Leather", shoes+belt, .75), L("Silver", sil, .3, 1), L("Turquoise", tq, .35), L("Wood", loom+comb, .65), L("Rope", rope, .9), L("Wool_warp", warp, .9), L("Wool_rug", rug, .95), L("Wool_yarn", yarn+wrapw, .95)])
+         [L("Skin", skin, .55), L("Hair", hair, .6), L("Cloth_blouse", blouse, .7), L("Cloth_skirt", skirt_, .85), L("Cloth_ribbon", rib, .7), L("Leather", belt, .75), L("Silver", sil, .3, 1), L("Turquoise", tq, .35), L("Wood", loom+comb, .65), L("Rope", rope, .9), L("Wool_warp", warp, .9), L("Wool_rug", rug, .95), L("Wool_yarn", yarn+wrapw, .95)])
 
 
 # ---------------------------------------------------------------- harpoon fisher
 CED, CED_L, CED_D, BARK = "#a8703f", "#c38a50", "#6d4426", "#93603a"
 def warp_rings(K, ys, r, c, lift=.012, m=16): return [K.lay(f"twine{i}", [(360*j/m, y) for j in range(m+1)], r, c, lift=lift) for i, y in enumerate(ys)]
 def fisher_harpoon():
-    SK, HAIR, HD, ROPE, SLATE = "#bd8359", "#1f1a18", "#0d0b0b", "#c4a474", "#565c61"
+    SK, HAIR, HD, ROPE, SLATE = "#bd8359", "#1f1a18", "#0d0b0b", "#c4a474", "#98a0a6"
     P, Q, G, a = pose_fisher(); P.report(); w = P.J["waist"]; o = P.pelvis_[0]
     skin = P.face(SK, age=.12, nose=.95, nose_w=1.12, brow=1.15, jaw=1.02, cheeks=1.15, lip="#9a5d47", eye="#2a1a12", eye_h=.85)+P.neck(SK)
     tor = P.torso(SK); skin += tor
@@ -349,18 +347,20 @@ def fisher_harpoon():
     # cedar bark cape and kilt: smooth cores with strands laid over them, twined across
     sh = [x for x in P.torso(CED_D, .026, hips=False) if x["name"] != "Waist"]; ar = [Tube([[*P.arm_tube(q).at(u)[:3], r_] for u, r_ in ((0, .072), (.16, .080), (.32, .078))]).shape("over_arm"+q, CED_D, .05) for q in "LR"]
     cp = lambda y, g: skirt("Cape", CED_D, (w[0], w[1]+.34, w[2], .150, .125), (w[0], y, w[2], .262+g, .215+g), folds=0, ease=.7)
-    cape = [*sh, *ar, cp(w[1]-.03, 0) | {"blend": .05}]; KC = Coat([*sh, *ar, cp(w[1]-.16, .02) | {"blend": .05}], (w[0], w[2]))
-    st = strands(KC, 32, w[1]+.315, w[1]-.085, BARK, r=(.0115, .0225), seed=2, jit=.022, ts=(0, .35, .7, 1), lift=.002, even=w[1]+.02)
-    for i, x in enumerate(st): x["color"] = (BARK, CED)[i % 2]
+    cape = [*sh, *ar, cp(w[1]+.085, 0) | {"blend": .05}]; KC = Coat([*sh, *ar, cp(w[1]-.03, .03) | {"blend": .05}], (w[0], w[2]))
+    st = strands(KC, 32, w[1]+.270, w[1]+.045, BARK, r=(.0115, .0225), seed=2, jit=.022, ts=(0, .35, .7, 1), lift=.002, even=w[1]+.10)
+    SF = SDF([*sh, *ar])
+    for i, x in enumerate(st):                          # carry every strand up over the shoulder to the collar
+        x["color"] = (BARK, CED)[i % 2]; p1 = V(x["points"][0][:3]); d = P.chest_[1].T@(p1-P.chest_[0]); t = math.atan2(d[0], d[2]+.02); c0 = P.on("chest", (.085*math.sin(t), .385-.030*math.cos(t), -.018+.090*math.cos(t))); m_ = snap(SF, [c0*(1-f_)+p1*f_ for f_ in (0, .33, .66)], .003); x["points"] = [[*R(q_), .0115] for q_ in m_]+x["points"]
     kc = lambda y, g: skirt("Kilt", CED_D, (o[0], o[1]+.12, o[2], .165, .138), (o[0], y, o[2]+.0, .290+g, .240+g), folds=0, press=[P.leg_tube(q, .024).shape("thigh"+q, CED_D) for q in "LR"], press_blend=.07)
     kilt = kc(.56, 0); KK = Coat([kc(.44, .02)], (o[0], o[2])); st2 = strands(KK, 32, o[1]+.10, .505, CED, r=(.0125, .0245), seed=9, jit=.022, even=.56, lift=.002)
     for i, x in enumerate(st2): x["color"] = (CED_L, CED)[i % 2]
-    tw = warp_rings(KC, (w[1]+.055, w[1]-.005), .0125, "#e0cfa6", lift=.016)+warp_rings(KK, (.665, .615), .0125, "#7e2f24", lift=.018)
-    NK = SDF([*sh, *P.neck(SK)]); col = [spl("collar", [(*P.on("chest", (.092*math.sin(t), .392-.050*math.cos(t), -.018+.098*math.cos(t))), .024) for t in np.linspace(0, 2*math.pi, 13)], "#5a4634")]
+    tw = warp_rings(KC, (w[1]+.170, w[1]+.115), .0125, "#e0cfa6", lift=.016)+warp_rings(KK, (.665, .615), .0125, "#7e2f24", lift=.018)
+    NK = SDF([*sh, *P.neck(SK)]); col = [spl("collar", [(*P.on("chest", (.094*math.sin(t), .402-.046*math.cos(t), -.018+.102*math.cos(t))), .027) for t in np.linspace(0, 2*math.pi, 13)], "#5a4634")]
     tb = P.torso(ROPE, .020, arms=False); KB = Coat([*tb, kc(.5, 0)], (o[0], o[2])); belt = [KB.lay(f"belt{i}", [(360*j/14, o[1]+h) for j in range(15)], .017, ROPE, lift=.008) for i, h in enumerate((.092, .122))]
     yaw = 76; belt += [KB.lay("belt_end"+str(i), [(yaw+x, o[1]+.10), (yaw+x*2, o[1]+.03), (yaw+x*2.4, o[1]-y)], [.016, .013, .015], ROPE, lift=.018) for i, (x, y) in enumerate(((5, .15), (-3, .19)))]+[ball("belt_knot", R(KB.at(yaw, o[1]+.105, .018)[0][0]), [.05, .055, .05], ROPE)]
     # woven hat with a painted band, tilted back
-    pr = [[.80, .0], [.70, .035], [.59, .10], [.495, .19], [.435, .30], [.390, .44], [.350, .60], [.325, .74], [.315, .80]]; Z = dict(at=[0, .665, -.10], rotate=[-13, 0, 4])
+    pr = [[.80, .0], [.70, .035], [.59, .10], [.495, .19], [.435, .30], [.390, .44], [.350, .60], [.325, .74], [.315, .80]]; Z = dict(at=[0, .665, -.10], rotate=[-19, 0, 4])
     lt = lambda n, g, c, rng_=None, **k_: lathe(n, [0, .4, 0], [R([r_+g, y-.4]) for r_, y in pr], c, **k_)
     slit = lambda i, y, r_, m, t_, ti: grp(f"slits{i}", [grp("one", [box("s", [0, 0, r_], [.012, .075, .030], CED_D, rotate=[ti, 0, t_])], repeat=rad(m, 0))], at=[0, y, 0], mode="sub")
     hat = [P.headgrp("Hat", [grp("hat", [lt("body", 0, CED_L), cyl("top", [0, .80, 0], .305, .04, CED_L, round=.4), lathe("inside", [0, .3, 0], [[.765, -.34], [.66, -.27], [.46, -.12], [.40, .0], [.33, .22], [0, .30]], CED_D, mode="sub"),
@@ -378,7 +378,7 @@ def fisher_harpoon():
     q = lambda t: G+a*t; HM = basis(a, V(.7, .3, .7)); hw = [rod("shaft", q(-.92), q(.80), .0185, CED, round=.25), rod("butt", q(-.945), q(-.88), .023, CED_D, round=.5)]
     from na02 import poly
     bn = [rod("foreshaft", q(.74), q(1.0), .0145, BONE, round=.3), put("Head", HM, q(.96), [grp("body", [almond("core", [0, .085, 0], .034, .115, .032, BONE)]), *[poly(f"barb{i}", ps, .024, BONE) for i, ps in enumerate(([(.010, .055), (.062, -.030), (.044, .050), (.012, .100)], [(-.010, .100), (-.044, .050), (-.062, -.030), (-.010, .055)]))]])]
-    sl_ = [put("Point", HM, q(.96), [almond("blade", [0, .185, 0], .030, .075, .018, SLATE), box("ridge", [0, .185, 0], [.010, .11, .024], "#747b80", round=.5)])]
+    sl_ = [put("Point", HM, q(.96), [almond("blade", [0, .185, 0], .030, .075, .018, SLATE), box("ridge", [0, .185, 0], [.010, .11, .024], "#b4bbc0", round=.5)])]
     lash = [spl("whipping", [(*(q(.735+.075*t/ (5*2*math.pi))+HM@V(.0205*math.cos(t), 0, .0205*math.sin(t))), .0100) for t in np.linspace(0, 5*2*math.pi, 36)], ROPE), rod("grip_wrap", q(-.10), q(-.055), .0225, ROPE, round=.4), rod("grip_wrap2", q(.055), q(.10), .0225, ROPE, round=.4)]
     LH = V(P.hand_["L"][3]["grip"]); ax = unit(P.hand_["L"][3]["along"]); dn = V(0, -1, 0); dn = unit(dn-ax*(dn@ax)); sd = np.cross(ax, dn)
     for i, (r_, dx, tw_) in enumerate(((.120, .0, 0), (.135, .016, 8), (.112, -.016, -8))):
@@ -392,7 +392,7 @@ def fisher_harpoon():
 # ---------------------------------------------------------------- basket weaver
 def woman_basket():
     from na02 import poly
-    SK, HAIR, HD, DR, SKT, WOOL, YEL, BLK2, CU = "#b87f58", "#a6a19a", "#7b766f", "#8a4b32", "#5c4a3a", "#e6dcc4", "#c99a35", "#2a2725", "#b0683e"
+    SK, HAIR, HD, DR, SKT, WOOL, YEL, BLK2, CU = "#b87f58", "#a6a19a", "#7b766f", "#8c332b", "#8c332b", "#e6dcc4", "#c99a35", "#2a2725", "#b0683e"
     P, B = pose_basket(); P.report(); w = P.J["waist"]; o = P.pelvis_[0]; MT = .016
     skin = P.face(SK, age=1, nose=1.0, nose_w=1.15, cheeks=1.2, lip="#9c6350", eye="#2a1a12", smile=.75, eye_h=.75)+P.neck(SK)+P.hand("R", SK)+P.hand("L", SK)+[P.arm_tube(q).shape("arm"+q, SK, .012) for q in "LR"]+P.foot("L", SK)+P.foot("R", SK)
     H = head_coat(skin); skin[0]["children"] += [H.lay(f"line{i}", l, .0110, "#93603f", lift=.004, mode="sub", mirror="x") for i, l in enumerate(([(50, .515), (57, .530), (64, .548)], [(50, .490), (57, .485), (64, .480)], [(3, .690), (14, .702), (26, .690)]))]
@@ -400,15 +400,15 @@ def woman_basket():
     tor = P.torso(DR, .014); dress = tor+[Tube([[*P.arm_tube(q).at(u)[:3], r_] for u, r_ in ((0, .056), (.30, .062), (.60, .064))]).shape("sleeve"+q, DR, .03) for q in "LR"]
     # skirt over the folded legs
     b = lambda n, at, s: ball(n, at, s, SKT, blend=.08)
-    sk = seat_skirt(P, SKT, [.115, .110, .088, .076, .066], [b("lap", [.0, .09, .20], [.50, .20, .40]), b("back", [.02, .07, -.08], [.46, .22, .36]), b("spread", [.0, .02, .16], [.80, .10, .62])], floor=MT*.5)
+    sk = seat_skirt(P, SKT, [.108, .104, .084, .080, .078], [b("lap", [-.03, .085, .22], [.40, .19, .32]), b("back", [.02, .07, -.08], [.46, .22, .36]), b("spread", [.0, .02, .13], [.80, .075, .62])], floor=MT*.5, end=.90)
     KS = Coat(sk, (0, .14)); rng = np.random.default_rng(5); fo = []
     for i in range(15):
-        a = 24*i+9+rng.uniform(-6, 6); fo.append(KS.lay(f"fold{i}", [(a, .014), (a+rng.uniform(-4, 4), .060), (a+rng.uniform(-6, 6), rng.uniform(.10, .15))], [.028, .022, .010], SKT, lift=[-.006, -.011, -.008], blend=.022))
-    skirt_ = [grp("Skirt", [*sk[0]["children"][:-1], *fo, sk[0]["children"][-1]])]
+        a = 24*i+9+rng.uniform(-6, 6); fo.append(KS.lay(f"fold{i}", [(a, .014), (a+rng.uniform(-4, 4), .060), (a+rng.uniform(-6, 6), rng.uniform(.10, .15))], [.028, .022, .010], SKT, lift=[-.006, -.011, -.008], blend=.018))
+    skirt_ = [grp("Skirt", [*sk[0]["children"][:-1], *fo, sk[0]["children"][-1]])]; KH = Coat(skirt_, (0, .14)); hem_ = [KH.lay(f"hem{i}", [(a, y) for a in np.linspace(0, 360, 61)], r_, c, lift=.002) for i, (y, r_, c) in enumerate(((.034, .0125, BLK2), (.064, .0100, YEL)))]
     # woven wool robe round the shoulders
     sh = [x for x in P.torso(WOOL, .034, hips=False, bust=0) if x["name"] != "Waist"]; at_ = {q: Tube([[*P.arm_tube(q).at(u)[:3], r_] for u, r_ in ((0, .074), (.22, .084), (.42, .090))]) for q in "LR"}
     rk = skirt("Robe", WOOL, (w[0], w[1]+.33, w[2]-.01, .150, .125), (w[0], .125, w[2]-.055, .262, .205), folds=10, r=(.012, .040), ease=.8, seed=4, depth=.012, drift=4, blend=.03); rk["blend"] = .05
-    cut = [poly("opening", [(.02, w[1]+.250), (-.150, w[1]+.02), (-.190, -.05), (.215, -.05), (.180, w[1]+.02)], 1.0, WOOL, at=[w[0], 0, w[2]+.50], mode="sub"), put("neck_hole", P.chest_[1], P.on("chest", (0, .44, .03)), [ball("neck", [0, 0, 0], [.17, .21, .20], WOOL)], mode="sub")]
+    cut = [poly("opening", [(.080, w[1]+.330), (-.050, w[1]+.330), (-.165, w[1]+.09), (-.200, -.05), (.225, -.05), (.190, w[1]+.09)], 1.0, WOOL, at=[w[0], 0, w[2]+.50], mode="sub"), put("neck_hole", P.chest_[1], P.on("chest", (0, .44, .03)), [ball("neck", [0, 0, 0], [.17, .21, .20], WOOL)], mode="sub")]
     robe = [*sh, *[at_[q].shape("over_arm"+q, WOOL, .05) for q in "LR"], rk]; rcl = lambda g, c: grp("clip", [grp("c", [*bigger([rk], g, c), *cut])], mode="intersect")
     bnd = lambda c, ys, g: grp("bands", [slabs("s", ys, c), rcl(g, c)])
     rb = [bnd(BLK2, [(.10, .150), (.205, .220)], .008)]+[at_[q].band("arm_band"+q, .93, .036, .010, BLK2, round=.2) for q in "LR"]; ry = [bnd(YEL, [(.160, .195)], .008)]+[at_[q].band("arm_band2"+q, .80, .026, .009, YEL, round=.2) for q in "LR"]
@@ -417,7 +417,7 @@ def woman_basket():
     # grey hair in two braids, cedar headband, copper and shell
     br, ties = [], []; KB = Coat([*robe, *cut], (w[0], w[2]))
     for sg in (1, -1):
-        a = P.on("head", (sg*.295, .34, .0)); b_ = P.on("head", (sg*.350, .06, .06)); q = [a, b_]+[KB.at(6+sg*x, w[1]+y, .020)[0][0] for x, y in ((46, .27), (38, .18), (34, .08))]; br.append(plait(f"braid{sg}", q, .024, 3.6, HAIR, tail=[(*q[-1], .014), (*(q[-1]+V(0, -.030, .006)), .018), (*(q[-1]+V(0, -.065, .008)), .010)])); ties.append(spl(f"tie{sg}", [(*(q[-1]+V(0, .012, 0)), .021), (*(q[-1]+V(0, -.010, 0)), .021)], "#9d352b"))
+        a = P.on("head", (sg*.295, .34, .0)); b_ = P.on("head", (sg*.350, .06, .06)); q = [a, b_]+[KB.at(6+sg*x, w[1]+y, l_)[0][0] for x, y, l_ in ((46, .27, .020), (40, .18, .024), (37, .09, .030))]; br.append(plait(f"braid{sg}", q, .024, 3.6, HAIR, tail=[(*q[-1], .014), (*(q[-1]+V(0, -.030, .016)), .019), (*(q[-1]+V(0, -.068, .024)), .010)])); ties.append(spl(f"tie{sg}", [(*(q[-1]+V(0, .012, 0)), .025), (*(q[-1]+V(0, -.010, .003)), .025)], "#9d352b"))
     hair = [P.headgrp("Hair", hair_cap(HAIR, HD, grow=.045, line=.85, temple=.31, back=.12, part=.0, strands=8)), *br, P.brows(HAIR, .8)]
     hz = lambda c, g: bigger(hair_cap(c, c, grow=.045, strands=0, part=None)[:1], g)
     hb = [P.headgrp("Headband", [grp("band", [*hz(CED, .030), box("slab", [0, .775, 0], [2, .115, 2], CED, mode="intersect", rotate=[8, 0, 0])]), grp("weave", [grp("f", [grp("t", [box("d", [0, 0, .5], [.075, .075, .9], CED_L, rotate=[0, 0, 45])])], at=[0, .775, -.08], repeat=rad(18, 0), rotate=[8, 0, 0]), grp("clip", hz(CED_L, .044), mode="intersect")])])]
@@ -436,15 +436,17 @@ def woman_basket():
     basket += [ribbon("weft", [p0, hp, hp+V(.075, -.055, .055), V(.36, .10, .40), V(.43, .030, .50), V(.52, .027, .47)], .026, "#dcae72", across=(0, .6, .5), r=.010)]
     # mat, bark strips, coils, a finished basket with its lid
     mat_ = [box("mat", [.02, MT/2, .17], [1.26, MT, .98], CED_D, round=.5), *[box(f"plait{i}", [.02+dx, MT/2+.004, .17+dz], [.142, MT, .142], c, round=.35, repeat=lin(4, 1, 3, .300, 0, .300)) for i, (dx, dz, c) in enumerate(((-.075, -.075, BARK), (.075, .075, BARK), (-.075, .075, "#a87647"), (.075, -.075, "#a87647")))]]
-    g = lambda n_, pts, c: ribbon(n_, [(x, MT+.008+h, z) for x, z, h in pts], .038, c, across=unit((-(pts[-1][1]-pts[0][1]), 0, pts[-1][0]-pts[0][0])), r=.0115)
-    strips = [g("strip0", [(-.56, .52, 0), (-.40, .58, .004), (-.20, .56, 0), (.02, .60, .004)], CED_L), g("strip1", [(-.52, .42, .004), (-.38, .50, .012), (-.22, .62, .010), (-.10, .70, 0)], CED), g("strip2", [(.10, .62, 0), (.24, .56, .006), (.40, .60, .004), (.56, .56, 0)], CED), g("strip3", [(-.57, .30, 0), (-.50, .16, .006), (-.54, .02, .004), (-.48, -.12, 0)], CED_L)]
+    def strip_(n_, cx, cz, r_, a0, a1, c, h=.012, wd=.046, y=0):          # a flat strip of bark lying in a bend: part of a wide ring
+        half = lambda nm, a, sg: grp(nm, [box("half", [0, 0, sg*2], [4, 1, 4], c)], rotate=[0, -a, 0], mode="intersect")
+        return grp(n_, [cyl("o", [0, 0, 0], r_+wd/2, h, c), cyl("i", [0, 0, 0], r_-wd/2, 1, c, mode="sub"), half("from", a0, 1), half("to", a1, -1)], at=[cx, MT+.004+h/2+y, cz])
+    strips = [strip_("strip0", -.40, .06, .50, 62, 112, CED_L), strip_("strip1", -.10, 1.05, .62, 218, 252, "#cf9a5d", y=.007), strip_("strip2", .30, -.05, .66, 60, 96, CED, y=.002), strip_("strip3", -.05, .10, .52, 150, 200, CED_L, y=.002)]
     roll = lambda n_, x, z, r_, h, c: grp(n_, [cyl("roll", [0, h/2, 0], r_, h, c, round=.12), *[grp(f"turn{i}", [cyl("o", [0, h/2, 0], r_*f, 1, CED_D)], mode="seam", blend=.005) for i, f in enumerate((.78, .56, .34))], spl("end", [(r_*.55, h/2, r_*.80, .015), (r_*1.15, h/2, r_*.75, .014), (r_*1.75, h*.36, r_*.35, .013)], c)], at=[x, MT, z])
     strips += [roll("coil0", .47, .20, .074, .050, CED_L), roll("coil1", -.50, -.23, .066, .046, CED)]
     fb = (.50, -.10); fin = [grp("Finished", [lathe("pot", [0, 0, 0], [[.070, 0], [.084, .012], [.092, .06], [.088, .115], [.080, .135]], "#d0a064"), *[cyl(f"line{i}", [0, y, 0], .2, .006, CED_D, mode="seam", blend=.004) for i, y in enumerate((.026, .112))], lathe("lid", [0, 0, 0], [[.086, .137], [.088, .150], [.050, .166], [0, .170]], "#d0a064"), ball("knob", [0, .176, 0], [.032, .028, .032], CED_D),
         grp("pattern", [grp("one", [box("d", [0, .069, .085], [.036, .036, .03], "#4a2c1b", rotate=[0, 0, 45])], repeat=rad(9, 0)), lathe("skin", [0, 0, 0], [[.089, .012], [.0965, .06], [.0925, .115], [.085, .135]], "#4a2c1b", mode="intersect")])], at=[fb[0], MT-.002, fb[1]])]
     save("first_nations/props/people/woman_basket", C, "Mass: an old woman seated on a plaited mat with her legs folded to both sides, bent over the basket in her lap. Skirt: hips, legs and three masses blended to one cloth with folds laid over it. Wool robe: shoulders, upper arms and a short bell cut open in front, bands clipped to it, fringe. Basket: hollow lathe with six rows of tiles, each one shape repeated, bare staves repeated above. Added: bark strips, coils, a finished basket. Not symmetric.",
          T("weaver", ["basket weaver", "woman weaving a basket", "first nations woman", "elder", "basket maker"], {"Skin": "skin", "Hair": "hair", "Cloth_dress": "cloth", "Wool_robe": "wool", "Wool_black": "wool", "Wool_yellow": "wool", "Cedar_basket": {"material": "bark", "hollow": True}, "Cedar_strips": "bark", "Cedar_mat": "bark", "Copper": "copper", "Shell": "shell"}, setting=["village", "home"]),
-         [L("Skin", skin, .55), L("Hair", hair, .7), L("Cloth_dress", dress+skirt_+ties, .9), L("Wool_robe", [*robe, *cut, *fringe], .95), L("Wool_black", rb, .95), L("Wool_yellow", ry, .95), L("Cedar_basket", basket+fin, .8), L("Cedar_strips", strips+hb, .8), L("Cedar_mat", mat_, .85), L("Copper", cu, .35, 1), L("Shell", sh_, .3)])
+         [L("Skin", skin, .55), L("Hair", hair, .7), L("Cloth_dress", dress+skirt_+ties, .9), L("Wool_robe", [*robe, *cut, *fringe], .95), L("Wool_black", rb+hem_[:1], .95), L("Wool_yellow", ry+hem_[1:], .95), L("Cedar_basket", basket+fin, .8), L("Cedar_strips", strips+hb, .8), L("Cedar_mat", mat_, .85), L("Copper", cu, .35, 1), L("Shell", sh_, .3)])
 
 
 DIRS = {"warrior_haka": "maori", "woman_cloak": "maori", "warrior_plains": "native_american", "woman_weaver": "native_american", "fisher_harpoon": "first_nations", "woman_basket": "first_nations"}
