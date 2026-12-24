@@ -25,6 +25,7 @@ Read once, in this order: `_brief/CONSTRUCTION.md`, `_brief/GUIDE.md`, `_brief/J
 - No real writing, runes or glyphs. No nudity: figures wear a cloth.
 - No reskins: the same kind of object in another culture (a quern, a spoon, an axe) must differ in shape, not just in colour. Check `contact_sheets/`.
 - Slow builds (over a minute) often come from a turned shape inside a group that is repeated radially. Use straight cutters with the radial repeat on the shape itself.
+- A door, window or niche must be deeper than the thickest part of the wall it sits in (adobe bulges) and cover its `cut` by at least 5 cm on every side. Look at it in `tools/joint.py --wall` with the wall it belongs to: grey faces or dark slits beside the frame mean the cut shows.
 - An opening cut from several stacked shapes: let the cuts overlap by at least 2 cm. Cuts that only touch leave a paper-thin skin across the opening. No gate finds it: look for thin lines in the front view.
 - Walls, corner posts, doors and windows need `sockets` or a `cut` (`_brief/TAGS.md`, section 2), or the build fails. Look with `python tools/joint.py <dir> cNN`. Each culture with walls needs a corner post.
 - No liquids, flames, smoke: a socket (`_brief/TAGS.md`). Glass is "Glass".

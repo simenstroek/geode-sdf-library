@@ -1,0 +1,808 @@
+{
+ "about": "Mass: a plain carved surround of two jambs, a lintel and a sill, and a leaf of four upright planks. Cut: plank joints, a groove down each jamb, slanting notches on the lintel. Added: two ledges with iron straps, knuckles and nails, an oval paua shell in an iron bezel in the middle. The cut's edge runs behind the middle of the frame.",
+ "tags": {
+  "schema": 1,
+  "is": "door",
+  "aka": [
+   "plank door",
+   "paua door",
+   "wooden door",
+   "maori door",
+   "red door"
+  ],
+  "mount": "opening",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Wood_door": {
+    "material": "lumber"
+   },
+   "Metal_door": {
+    "material": "iron"
+   },
+   "Shell_door": {
+    "material": "shell"
+   }
+  },
+  "setting": [
+   "town"
+  ],
+  "parts": {
+   "door": {
+    "layers": [
+     "Wood_door",
+     "Metal_door",
+     "Shell_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.515,
+     0.9,
+     0.06
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "cut": {
+   "shape": "rect",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    1.18,
+    2.0
+   ]
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "jamb",
+     "brush": "cube",
+     "at": [
+      0.59,
+      1.0,
+      0
+     ],
+     "size": [
+      0.18,
+      2.0,
+      0.26
+     ],
+     "color": "#93542f",
+     "round": 0.06,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "lintel",
+     "brush": "cube",
+     "at": [
+      0,
+      2.015,
+      0
+     ],
+     "size": [
+      1.56,
+      0.22,
+      0.3
+     ],
+     "color": "#93542f",
+     "round": 0.06,
+     "blend": 0
+    },
+    {
+     "name": "sill",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0325,
+      0
+     ],
+     "size": [
+      1.4,
+      0.07,
+      0.3
+     ],
+     "color": "#93542f",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "lin_notch",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "n",
+       "at": [
+        0,
+        2.015,
+        0.155
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         13,
+         1,
+         1
+        ],
+        "steps": [
+         0.105,
+         0,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "n",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.03,
+          0.16,
+          0.05
+         ],
+         "color": "#43210f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          24
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "jline",
+     "brush": "cube",
+     "at": [
+      0.59,
+      1.0,
+      0.13
+     ],
+     "size": [
+      0.045,
+      1.84,
+      0.035
+     ],
+     "color": "#43210f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_door",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plank0",
+     "brush": "cube",
+     "at": [
+      -0.372,
+      0.98,
+      0
+     ],
+     "size": [
+      0.243,
+      1.81,
+      0.08
+     ],
+     "color": "#96482f",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "plank1",
+     "brush": "cube",
+     "at": [
+      -0.124,
+      0.98,
+      0
+     ],
+     "size": [
+      0.243,
+      1.81,
+      0.08
+     ],
+     "color": "#8c432c",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "plank2",
+     "brush": "cube",
+     "at": [
+      0.124,
+      0.98,
+      0
+     ],
+     "size": [
+      0.243,
+      1.81,
+      0.08
+     ],
+     "color": "#9c4e33",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "plank3",
+     "brush": "cube",
+     "at": [
+      0.372,
+      0.98,
+      0
+     ],
+     "size": [
+      0.243,
+      1.81,
+      0.08
+     ],
+     "color": "#8f4630",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "back",
+     "brush": "cube",
+     "at": [
+      0,
+      0.95,
+      -0.02
+     ],
+     "size": [
+      0.97,
+      1.7,
+      0.035
+     ],
+     "color": "#43210f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "ledge0",
+     "brush": "cube",
+     "at": [
+      -0.01,
+      0.4,
+      0.06
+     ],
+     "size": [
+      0.93,
+      0.16,
+      0.055
+     ],
+     "color": "#a0523a",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "ledge1",
+     "brush": "cube",
+     "at": [
+      -0.01,
+      1.6,
+      0.06
+     ],
+     "size": [
+      0.93,
+      0.16,
+      0.055
+     ],
+     "color": "#a0523a",
+     "round": 0.1,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal_door",
+   "roughness": 0.5,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "strap0",
+     "brush": "cube",
+     "at": [
+      0.32,
+      0.4,
+      0.096
+     ],
+     "size": [
+      0.36,
+      0.065,
+      0.024
+     ],
+     "color": "#4d5257",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "tip0",
+     "brush": "cube",
+     "at": [
+      0.13,
+      0.4,
+      0.096
+     ],
+     "size": [
+      0.075,
+      0.075,
+      0.024
+     ],
+     "color": "#4d5257",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "name": "knuckle0",
+     "brush": "cylinder",
+     "at": [
+      0.515,
+      0.4,
+      0.075
+     ],
+     "size": [
+      0.064,
+      0.2,
+      0.064
+     ],
+     "color": "#4d5257",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "nail0",
+     "at": [
+      -0.23,
+      0.4,
+      0.092
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       3,
+       1,
+       1
+      ],
+      "steps": [
+       0.17,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "nail0",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.056,
+        0.04,
+        0.056
+       ],
+       "color": "#565a5f",
+       "round": 0.6,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "strap1",
+     "brush": "cube",
+     "at": [
+      0.32,
+      1.6,
+      0.096
+     ],
+     "size": [
+      0.36,
+      0.065,
+      0.024
+     ],
+     "color": "#4d5257",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "tip1",
+     "brush": "cube",
+     "at": [
+      0.13,
+      1.6,
+      0.096
+     ],
+     "size": [
+      0.075,
+      0.075,
+      0.024
+     ],
+     "color": "#4d5257",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      45
+     ]
+    },
+    {
+     "name": "knuckle1",
+     "brush": "cylinder",
+     "at": [
+      0.515,
+      1.6,
+      0.075
+     ],
+     "size": [
+      0.064,
+      0.2,
+      0.064
+     ],
+     "color": "#4d5257",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "nail1",
+     "at": [
+      -0.23,
+      1.6,
+      0.092
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       3,
+       1,
+       1
+      ],
+      "steps": [
+       0.17,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "nail1",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.056,
+        0.04,
+        0.056
+       ],
+       "color": "#565a5f",
+       "round": 0.6,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "bezel",
+     "points": [
+      [
+       0.135,
+       1.04,
+       0.048,
+       0.022
+      ],
+      [
+       0.1247,
+       1.1012,
+       0.048,
+       0.022
+      ],
+      [
+       0.0955,
+       1.1531,
+       0.048,
+       0.022
+      ],
+      [
+       0.0517,
+       1.1878,
+       0.048,
+       0.022
+      ],
+      [
+       0.0,
+       1.2,
+       0.048,
+       0.022
+      ],
+      [
+       -0.0517,
+       1.1878,
+       0.048,
+       0.022
+      ],
+      [
+       -0.0955,
+       1.1531,
+       0.048,
+       0.022
+      ],
+      [
+       -0.1247,
+       1.1012,
+       0.048,
+       0.022
+      ],
+      [
+       -0.135,
+       1.04,
+       0.048,
+       0.022
+      ],
+      [
+       -0.1247,
+       0.9788,
+       0.048,
+       0.022
+      ],
+      [
+       -0.0955,
+       0.9269,
+       0.048,
+       0.022
+      ],
+      [
+       -0.0517,
+       0.8922,
+       0.048,
+       0.022
+      ],
+      [
+       -0.0,
+       0.88,
+       0.048,
+       0.022
+      ],
+      [
+       0.0517,
+       0.8922,
+       0.048,
+       0.022
+      ],
+      [
+       0.0955,
+       0.9269,
+       0.048,
+       0.022
+      ],
+      [
+       0.1247,
+       0.9788,
+       0.048,
+       0.022
+      ],
+      [
+       0.135,
+       1.04,
+       0.048,
+       0.022
+      ]
+     ],
+     "color": "#565a5f",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Shell_door",
+   "roughness": 0.2,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shell",
+     "brush": "sphere",
+     "at": [
+      0,
+      1.04,
+      0.04
+     ],
+     "size": [
+      0.25,
+      0.3,
+      0.07
+     ],
+     "color": "#5fb7b0",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "swirl2",
+     "points": [
+      [
+       0.0751,
+       1.0846,
+       0.068,
+       0.012
+      ],
+      [
+       0.0158,
+       1.1089,
+       0.068,
+       0.012
+      ],
+      [
+       -0.0386,
+       1.0847,
+       0.068,
+       0.012
+      ],
+      [
+       -0.0572,
+       1.033,
+       0.068,
+       0.012
+      ],
+      [
+       -0.0347,
+       0.9879,
+       0.068,
+       0.012
+      ],
+      [
+       0.0091,
+       0.9746,
+       0.068,
+       0.012
+      ],
+      [
+       0.045,
+       0.9949,
+       0.068,
+       0.012
+      ],
+      [
+       0.0536,
+       1.0306,
+       0.068,
+       0.012
+      ],
+      [
+       0.0359,
+       1.0574,
+       0.068,
+       0.012
+      ],
+      [
+       0.0087,
+       1.0618,
+       0.068,
+       0.012
+      ],
+      [
+       -0.0093,
+       1.0473,
+       0.068,
+       0.012
+      ],
+      [
+       -0.01,
+       1.0286,
+       0.068,
+       0.012
+      ]
+     ],
+     "color": "#a9dcc9",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "swirl3",
+     "points": [
+      [
+       -0.0623,
+       1.0546,
+       0.073,
+       0.009
+      ],
+      [
+       -0.057,
+       1.0873,
+       0.073,
+       0.009
+      ],
+      [
+       -0.0326,
+       1.1045,
+       0.073,
+       0.009
+      ],
+      [
+       -0.0062,
+       1.0996,
+       0.073,
+       0.009
+      ],
+      [
+       0.0068,
+       1.0797,
+       0.073,
+       0.009
+      ],
+      [
+       0.0021,
+       1.0597,
+       0.073,
+       0.009
+      ],
+      [
+       -0.0131,
+       1.051,
+       0.073,
+       0.009
+      ],
+      [
+       -0.0268,
+       1.0554,
+       0.073,
+       0.009
+      ],
+      [
+       -0.0313,
+       1.0659,
+       0.073,
+       0.009
+      ]
+     ],
+     "color": "#2f6f8c",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  }
+ ]
+}
