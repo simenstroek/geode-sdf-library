@@ -70,8 +70,8 @@ def pointed(n, a, y0, h, ybot, depth, c, x=0, z=0, **k):
     """Prism (along z) of a pointed arch: half width a, springing y0, curved height h (>a), straight sides down to ybot."""
     d = (h*h-a*a)/(2*a); r = a+d
     head = grp("head", [cyl("l", [-d, y0, 0], r4(r), depth, c, axis="z"), cyl("r", [d, y0, 0], r4(r), depth, c, axis="z", mode="intersect"),
-                        box("upper", [0, r4(y0+h/2+.005), 0], R([2*a+.02, h+.01, depth+.02]), c, mode="intersect")])
-    legs = bx("legs", -a, a, ybot, y0+.004, -depth/2, depth/2, c)
+                        box("upper", [0, r4(y0+h/2-.01), 0], R([2*a+.02, h+.04, depth+.02]), c, mode="intersect")])
+    legs = bx("legs", -a, a, ybot, y0+.025, -depth/2, depth/2, c)
     return grp(n, [head, legs], at=R([x, 0, z]), **k)
 
 def arch_points(a, y0, h, ts):
@@ -498,7 +498,7 @@ def window_jali_pointed():
     fr = [grp("frame", [arch("o", .59, .82, 0, -.30, .30, BUFF), arch("i", .45, .66, .15, -.6, .6, BUFF, mode="sub"),
                         grp("rebate", [arch("o", .535, .76, .06, .265, .5, BUFF_D), arch("i", .49, .71, .11, 0, .6, BUFF_D, mode="sub")], mode="sub", mirror="z")]),
           grp("bead", [arch("o", .465, .675, .135, -.075, .075, BUFF_L), arch("i", .42, .63, .18, -.6, .6, BUFF_L, mode="sub")]),
-          bx("sill", -.64, .64, 0, .07, -.305, .305, BUFF_L, .1)]
+          bx("sill", -.64, .64, 0, .07, -.32, .32, BUFF_L, .1)]
     web = grp("jali", [grp("web", [bars("a", 45, .145, 14, .032, -.04, .04, BUFF_L), bars("b", -45, .145, 14, .032, -.036, .036, BUFF)], at=[0, .83, 0]),
                        grp("clip", [arch("c", .435, .645, .16, -.1, .1, BUFF)], mode="intersect")])
     about = ("Mass: a buff stone frame with a pointed arch head, .6 m deep, with a sill and a moulded face. Screen: a diamond lattice pierced right through, in a bead frame.")
@@ -518,8 +518,8 @@ def window_shutters_indian():
             face.append(ringz(f"{n_}{i}", x, y, .062, .038, .27, .305, WL, gap=(.05 if x > 0 else -.05, .03 if i % 2 else -.03, .035)))
         face.append(bx(f"{n_}_vine", -.46, .46, y-.008, y+.008, .27, .292, WL, .3))
     face += [disc("crest", 0, 1.405, .095, .25, .335, WL, round=.15), ringz("crest_ring", 0, 1.405, .07, .048, .325, .35, W), disc("crest_eye", 0, 1.405, .026, .32, .355, W, round=.3)]
-    fr += [grp("fronts", face, mirror="z"), bx("head", -.66, .66, 1.30, 1.47, -.27, .27, W, .02), bx("cap", -.70, .70, 1.465, 1.51, -.31, .31, WL, .1),
-           bx("sill", -.66, .66, .02, .19, -.27, .27, W, .02), bx("sill_low", -.69, .69, 0, .035, -.31, .31, WL, .1)]
+    fr += [grp("fronts", face, mirror="z"), bx("head", -.66, .66, 1.30, 1.47, -.30, .30, W, .02), bx("cap", -.70, .70, 1.465, 1.51, -.31, .31, WL, .1),
+           bx("sill", -.66, .66, .02, .19, -.30, .30, W, .02), bx("sill_low", -.69, .69, 0, .035, -.31, .31, WL, .1)]
     def leaf(s):
         a, b = .003, .446
         holes = [(a+.055, b-.055, .265, .70), (a+.055, b-.055, .80, 1.235)]
