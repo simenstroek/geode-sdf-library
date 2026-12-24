@@ -3,7 +3,7 @@ Usage: python tools/designs/sh02.py [type ...]   (writes candidates/c01.json)"""
 import json, math, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, ring, _arc
+from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, ring, _arc, almond
 
 ST, ST_D, ST_L, ST_W = "#b4afa3", "#827e74", "#c8c4b9", "#b3a68f"
 W, W_D, W_L = "#84502f", "#5b341e", "#9a6440"
@@ -253,8 +253,10 @@ def finial_lotus():
          box("v_cut", [0, .0, .15], [.07, .07, .04], WD, rotate=[0, 0, 45], mode="sub", mirror="z"),
          cyl("seat", [0, .212, 0], .105, .03, WD, round=.2),
          cyl("torus", [0, .242, 0], .135, .048, WL, round=.9),
-         lathe("core", [0, .37, 0], [[.08, -.12], [.118, -.06], [.115, 0], [.085, .06], [.045, .10], [0, .14]], WD)]
+         lathe("core", [0, .39, 0], [[.075, -.14], [.108, -.07], [.105, 0], [.078, .08], [.04, .13], [0, .18]], WD)]
     def tier(n, prof, yb, yt, a, m, turn, col, line):
+        up_ = lambda y: .22+(y-.22)*1.2
+        prof, yb, yt, a = [[r*.91, up_(y)] for r, y in prof], up_(yb), up_(yt), a*.91
         cy, b = (yb+yt)/2, (yt-yb)/2
         def petal(ang, i):
             Rr = (a*a+b*b)/(2*a)
@@ -300,10 +302,11 @@ def lantern_housing_stone():
     turn = lambda n, kids: grp(n, kids, rotate=[0, 22.5, 0])
     base = [turn("plinth", [oc("p", .055, .40, .11, ST), oc("p2", .115, .375, .03, ST_L)]),
             turn("cushion", [lathe("l", [0, 0, 0], [[.355, .12], [.36, .15], [.335, .19], [.28, .225], [.23, .25], [.225, .265]], ST), oc("eight", .2, .385, .2, ST, mode="intersect")])]
-    def shields(n, y, z, tilt, w, h):
-        return grp(n, [grp(f"p{i}", [grp("tilted", [ball("leaf", [0, 0, 0], [w, h, .05], ST_L), ball("cup", [0, .014, .024], [w*.66, h*.70, .03], ST_D, mode="sub"),
-                                                     ball("heart", [0, .004, .006], [w*.36, h*.50, .045], ST_L)], at=[0, y, z], rotate=[tilt, 0, 0])], rotate=[0, a, 0]) for i, a in enumerate(range(0, 360, 30))])
-    s = base+[shields("low", .185, .322, -38, .165, .15), turn("neck", [oc("n", .272, .25, .035, ST_L)])]
+    def shields(n, y, z, tilt, w, h, up=1):            # tongue petals: round tip, a raised heart inside a cut line
+        def tongue(nm, k, d, zz, c, **q): return grp(nm, [cyl("tip", [0, -up*h*.18*k, zz], w*.5*k, d, c, axis="z"), box("butt", [0, up*h*.14*k, zz], [w*k, h*.64*k, d], c)], **q)
+        return grp(n, [grp(f"p{i}", [grp("tilted", [tongue("leaf", 1, .03, 0, ST_L), tongue("cup", .66, .02, .018, ST_D, mode="sub"), tongue("heart", .38, .024, .009, ST_L)], at=[0, y, z], rotate=[tilt, 0, 0])], rotate=[0, a, 0])
+                       for i, a in enumerate(11.25+22.5*j for j in range(16))])
+    s = base+[shields("low", .19, .318, -38, .118, .15), turn("neck", [oc("n", .272, .25, .035, ST_L)])]
     body = [turn("b", [oc("chamber", .45, .225, .325, ST)])]
     def opening(a):
         return grp(f"open{a}", [box("w", [0, .435, 0], [.092, .15, .6], ST_D), cyl("t", [0, .508, 0], .046, .6, ST_D, axis="z"),
@@ -313,7 +316,7 @@ def lantern_housing_stone():
     s += body+[frame(0), frame(90), box("core_cut", [0, .45, 0], [.26, .27, .26], ST_D, mode="sub", bevel=.25), opening(0), opening(90)]
     s += [turn("under", [oc("u", .627, .25, .035, ST_L)]),
           turn("flare", [lathe("f", [0, 0, 0], [[.23, .635], [.245, .655], [.30, .69], [.36, .715], [.38, .73]], ST), oc("eight", .69, .40, .14, ST, mode="intersect")]),
-          shields("high", .682, .318, 40, .155, .12),
+          shields("high", .682, .312, 40, .11, .12, -1),
           turn("slab", [oc("s", .78, .42, .10, ST_L), oc("s2", .842, .36, .03, ST)]),
           cyl("hole", [0, .86, 0], .13, .12, ST_D, mode="sub"),
           turn("lines", [oc("l", .745, .43, .010, ST_D, mode="seam", blend=.012)])]
@@ -355,6 +358,338 @@ def ornament_gable_clay():
     return about, tags("roof_ornament", ["gable ornament", "ridge ornament", "clay ornament", "cloud scroll", "antefix"], "roof", {"Terracotta": {"material": "terracotta", "finish": ["carved"]}}, setting=["temple", "palace"]), [L("Terracotta", plate+relief, .85)]
 
 
+# ================================================================ PART 2: gate, buildings, fortress walls
+GT, GT_D, GT_L = "#5b6066", "#3f4347", "#777e84"                 # roof tiles
+RD, RD_D = "#98402f", "#6b2a1f"
+
+
+def bounded(shapes, size, at, c):
+    return [grp("all", shapes), box("limits", at, size, c, mode="intersect")]
+
+
+class Roof:
+    """One curved tile slope facing +z, ridge at z = 0, eave B out at height YE, half width Wd; the corners lift by `lift`.
+    The slope is a shell of a huge ellipsoid; tile rolls, end tiles and rafters are rows of slabs cut from shells of it."""
+    def __init__(s, Wd, B, H, YE, lift=.3):
+        s.Wd, s.B, s.H, s.YE = Wd, B, H, YE
+        s.zc, s.yc, s.R = _arc(B, H, .065*math.hypot(B, H)); k0 = s.R**2-(B-s.zc)**2
+        s.ax = s.R*Wd/math.sqrt(k0-(math.sqrt(k0)-max(lift, .03))**2)
+    def y(s, x, z): return s.YE+s.yc-math.sqrt(max(0, s.R**2*(1-(x/s.ax)**2)-(z-s.zc)**2))
+    def ell(s, n, g, c, **k): return ball(n, [0, s.YE+s.yc, s.zc], [2*(s.ax+g), 2*(s.R+g), 2*(s.R+g)], c, **k)
+    def span(s, n, z0, z1, c): return box(n, [0, s.YE+s.H/2, (z0+z1)/2], [2*s.Wd, s.H+2, z1-z0], c, mode="intersect")
+    def parts(s, n, clips=(), pitch=.27, rafters=True):
+        Wd, B, YE, H = s.Wd, s.B, s.YE, s.H
+        nr = max(1, round(2*Wd/pitch)); p = 2*Wd/nr
+        slabs = lambda nm, w, c: box(nm, [0, YE+H/2, B/2], [w, H+2.4, B+.3], c, repeat=lin(nr, 1, 1, p))
+        tile = [grp(n+"_shell", [s.ell("low", .10, GT_D), s.ell("up", 0, GT_D, mode="sub"), s.span("x", 0, B, GT_D), *clips]),
+                grp(n+"_rolls", [slabs("slabs", p*.50, GT), s.ell("top", .045, GT, mode="intersect"), s.ell("under", -.07, GT, mode="sub"),
+                                 box("courses", [0, YE+H/2, B*.5], [2*Wd+.1, H+2, .008], GT_D, mode="seam", blend=.022, repeat=lin(1, 1, int(B/.34), 0, 0, .33)), s.span("x", 0, B, GT), *clips]),
+                grp(n+"_ends", [slabs("slabs", p*.62, GT_L), s.ell("top", .075, GT_L, mode="intersect"), s.ell("under", -.08, GT_L, mode="sub"), s.span("x", B-.035, B+.035, GT_L), *clips])]
+        nf = max(1, round(2*Wd/.30))
+        wood = [grp(n+"_boards", [s.ell("low", .15, GR_D), s.ell("up", .09, GR_D, mode="sub"), s.span("x", 0, B-.06, GR_D), *clips])]
+        if rafters:
+            wood.append(grp(n+"_rafters", [box("poles", [0, YE+H/2, B/2], [.085, H+2.4, B+.3], RD, repeat=lin(nf, 1, 1, 2*Wd/nf)), s.ell("top", .23, RD, mode="intersect"), s.ell("under", .12, RD, mode="sub"), s.span("x", max(0, B-.75), B-.13, RD), *clips]))
+        return tile, wood
+    def ridge(s, n, r=.13, up=.18):
+        xs = [s.Wd*(i/4-1) for i in range(9)]; y = lambda x: s.y(x, 0)+.08+up*(x/s.Wd)**4
+        return [spl(n, [(x, y(x), 0, r) for x in xs], GT_D), spl(n+"_cap", [(x, y(x)+r*.95, 0, r*.55) for x in xs], GT_L),
+                grp(n+"_ends", [box("block", [s.Wd-.03, y(s.Wd)+r*.55, 0], [.16, r*3.0, r*2.3], GT, bevel=.25)], mirror="x")]
+    def rake(s, n, x0, r=.095):
+        zs = [0, .25, .5, .75, .9, 1.0]; pt = lambda u: (x0+(s.Wd-.08-x0)*max(0, (u-.5)/.5), u*s.B-.03*u)
+        pts = [(*pt(u),) for u in zs]; rows = [(x, s.y(x, z)+.10+(.07 if u == 1 else 0), z, r) for (x, z), u in zip(pts, zs)]
+        x, y, z, _ = rows[-1]
+        return [spl(n, rows, GT_D), spl(n+"_cap", [(a, b+r*.9, c, r*.5) for a, b, c, _ in rows], GT_L), box(n+"_end", [x, y+.07, z], [r*2.1, r*2.6, r*1.6], GT, bevel=.3)]
+
+
+def gable_tri(n, roof, x, t, depth, y0, c):
+    """Infill under a gable roof in the plane x, half depth `depth` from y0 up to the underside of the slopes."""
+    return grp(n, [box("wall", [x, (y0+roof.YE+roof.H)/2, depth/2], [t, roof.YE+roof.H-y0, depth], c), roof.ell("under", .06, c, mode="sub")], mirror="z")
+
+
+def brackets(n, Xh, Zh, y, nb, colors=(GR, BLU, OCH)):
+    """Painted beam facing +z at depth Zh, stripes and a row of two-step bracket arms; .5 high."""
+    s = 2*Xh/nb; g, b, o = colors
+    return grp(n, [box("beam", [0, y+.11, Zh], [2*Xh+.2, .22, .18], g, bevel=.1), box("stripe", [0, y+.11, Zh], [.07, .235, .195], CRM, repeat=lin(nb, 1, 1, s)),
+                   box("band", [0, y+.11, Zh], [s*.36, .10, .20], RD, repeat=lin(nb, 1, 1, s)), box("plate", [0, y+.25, Zh], [2*Xh+.3, .06, .27], RD),
+                   box("arm_low", [0, y+.33, Zh+.08], [.11, .11, .40], b, bevel=.25, repeat=lin(nb+1, 1, 1, s)), box("arm_high", [0, y+.43, Zh+.13], [.11, .10, .58], g, bevel=.25, repeat=lin(nb+1, 1, 1, s)),
+                   box("tip", [0, y+.43, Zh+.42], [.12, .09, .04], o, repeat=lin(nb+1, 1, 1, s)), box("cross", [0, y+.38, Zh], [s*.55, .13, .14], g, bevel=.3, repeat=lin(nb, 1, 1, s)),
+                   box("purlin", [0, y+.51, Zh], [2*Xh+.3, .09, .16], RD)])
+
+
+def lattice(n, x, y, z, w, h, frame=GR_D, bar=GR, back="#cfc6a4", nx=5, ny=3, t=.055):
+    """A framed lattice window facing +z."""
+    return grp(n, [box("back", [0, 0, -.015], [w, h, .03], back), box("v", [0, 0, .006], [.028, h-.04, .03], bar, repeat=lin(nx, 1, 1, w/(nx+1))),
+                   box("h", [0, 0, .010], [w-.04, .028, .03], bar, repeat=lin(1, ny, 1, 0, h/(ny+1))),
+                   grp("frame", [box("o", [0, 0, .005], [w+2*t, h+2*t, .08], frame), box("i", [0, 0, 0], [w, h, .3], frame, mode="sub")])], at=[x, y, z])
+
+
+def hexa_prism(n, y, ap, h, c, **k):
+    """Six-sided prism with a face toward +z, apothem ap."""
+    return grp(n, [box("a", [0, y, 0], [ap*3, h, 2*ap], c), grp("b", [box("s", [0, y, 0], [ap*3, h, 2*ap], c)], rotate=[0, 60, 0], mode="intersect"),
+                   grp("c", [box("s", [0, y, 0], [ap*3, h, 2*ap], c)], rotate=[0, 120, 0], mode="intersect")], **k)
+
+
+def gate_red_arrow():
+    X, y1, y2 = 2.3, 4.45, 5.20
+    stone = [grp("base", [box("plinth", [0, .07, 0], [.66, .14, .66], ST, bevel=.15), box("drum", [0, .53, 0], [.54, .80, .54], ST_L, cone=.2, bevel=.04),
+                          grp("eight", [box("s", [0, .53, 0], [.64, .80, .64], ST_L, rotate=[0, 45, 0])], mode="intersect"), box("top", [0, .96, 0], [.46, .08, .46], ST, bevel=.3)], at=[X, 0, 0], mirror="x")]
+    wood = [grp("post", [cyl("shaft", [0, 3.42, 0], .165, 4.90, RD, round=.02), cyl("collar", [0, 5.82, 0], .20, .10, RD_D, round=.2),
+                         lathe("cap", [0, 6.0, 0], [[.165, -.13], [.19, -.07], [.185, 0], [.11, .06], [.06, .08], [.09, .12], [0, .19]], RD),
+                         cyl("foot_band", [0, 1.04, 0], .19, .12, RD_D, round=.2)], at=[X, 0, 0], mirror="x"),
+            box("rail_low", [0, y1, 0], [5.8, .24, .14], RD, bevel=.1), box("rail_high", [0, y2, 0], [5.8, .24, .14], RD, bevel=.1)]
+    xs = [s*(.45+.34*i) for i in range(5) for s in (-1, 1)]
+    for i, x in enumerate(sorted(xs)):
+        wood += [cyl(f"spike{i}", [x, 5.07, .02], .052, 1.50, RD), lathe(f"tip{i}", [x, 5.95, .02], [[.052, -.14], [.078, -.07], [.045, .02], [0, .15]], RD_D)]
+    # emblem: a three-tongued crest on a gilt tablet in the middle of the top rail
+    wood += [box("tablet", [0, 5.40, .09], [.52, .30, .09], "#c49a3a", bevel=.15), box("tablet_in", [0, 5.40, .14], [.38, .17, .03], GR_D),
+             box("base_bar", [0, 5.60, .05], [.46, .09, .12], RD_D, bevel=.2),
+             spl("flame_c", [(0, 5.62, .05, .06), (0, 5.85, .05, .055), (0, 6.02, .05, .018)], RD),
+             spl("flame_s", [(.04, 5.64, .05, .05), (.17, 5.72, .05, .045), (.20, 5.86, .05, .032), (.13, 5.97, .05, .014)], RD, mirror="x"),
+             ball("jewel", [0, 5.74, .10], [.12, .12, .07], "#c49a3a")]
+    about = ("Mass: two tall round red posts on tapered eight-sided granite bases, two flat rails through them that run past on both sides, a row of spikes through the rails and a crest in the middle. Repeats: spikes. Symmetry: x.")
+    return about, tags("gate", ["red arrow gate", "hongsalmun", "spiked gate", "shrine gate", "tomb gate"], "ground", {"Stone": "granite", "Wood": {"material": "pine", "finish": ["painted"]}}, setting=["temple", "palace"]), [L("Stone", stone, .9), L("Wood", wood, .65)]
+
+
+def pavilion_hexagonal():
+    B, H, YE = 2.55, 1.75, 4.05; t30 = math.tan(math.radians(30)); r = Roof(B*t30+.02, B, H, YE, .34)
+    rc = 1.72; ap = rc*math.cos(math.radians(30))
+    at6 = lambda rr, y, i: [rr*math.sin(math.radians(30+60*i)), y, rr*math.cos(math.radians(30+60*i))]
+    stone = [grp("stilts", [grp("stilt", [box("foot", [0, .06, 0], [.56, .12, .56], ST, bevel=.2), box("shaft", [0, .79, 0], [.46, 1.40, .46], ST_L, cone=.28, bevel=.06), box("cap", [0, 1.52, 0], [.40, .10, .40], ST, bevel=.15)],
+                             at=at6(rc+.03, 0, 0), rotate=[0, 30, 0])], repeat=rad(6, 0, "y"))]
+    wood = [hexa_prism("sill", 1.68, ap+.22, .24, RD_D), hexa_prism("deck", 1.85, ap+.33, .12, "#6e4128"),
+            hexa_prism("ceiling", 4.10, ap-.04, .66, GR_D)]
+    clips = [grp("wl", [box("h", [-math.cos(math.radians(30))*10, YE, 5], [20, 20, 20], GT, rotate=[0, 30, 0])], mode="intersect"),
+             grp("wr", [box("h", [math.cos(math.radians(30))*10, YE, 5], [20, 20, 20], GT, rotate=[0, -30, 0])], mode="intersect")]
+    tl, wd = r.parts("face", clips, pitch=.25)
+    side = 2*(ap+.30)*t30
+    rail = [box("top", [0, 2.50, ap+.36], [side+.10, .09, .11], RD, bevel=.25), box("mid", [0, 2.22, ap+.31], [side+.02, .06, .07], RD), box("low", [0, 1.98, ap+.28], [side-.03, .08, .08], RD_D),
+            box("slat", [0, 2.22, ap+.315], [.085, .56, .05], RD, rotate=[9, 0, 0], repeat=lin(5, 1, 1, side/5.6)),
+            box("fascia", [0, 1.74, ap+.335], [side*.82, .09, .02], GR)]
+    rr = [.12, .55, 1.1, 1.7, 2.3, B/math.cos(math.radians(30))-.08]
+    pts = [(x*.5, r.y(x*.5, x*math.cos(math.radians(30)))+.10+(.12 if k == 5 else 0), x*math.cos(math.radians(30)), .10) for k, x in enumerate(rr)]
+    x, y, z, _ = pts[-1]
+    hip = [spl("ridge", pts, GT_D), spl("cap", [(a, b+.09, c, .052) for a, b, c, _ in pts], GT_L), ball("end", [x, y+.09, z], [.19, .24, .19], GT_L)]
+    six = lambda n, kids: grp(n, kids, repeat=rad(6, 0, "y"))
+    tile = [six("slopes", tl), six("hips", hip)]
+    wood += [six("unders", wd), six("rails", rail), six("bands", [brackets("b", rc/2, ap, 3.42, 3)]),
+             six("columns", [cyl("column", at6(rc, 2.72, 0), .125, 1.66, RD, round=.02), ball("post_head", at6(rc+.40, 2.56, 0), [.15, .13, .15], RD_D)])]
+    stone.append(six("collars", [cyl("collar", at6(rc, 1.93, 0), .17, .09, ST, round=.3)]))
+    top = YE+H
+    tile += [cyl("boss", [0, top+.04, 0], .30, .26, GT_D, round=.2), lathe("finial", [0, top+.52, 0], [[.22, -.36], [.25, -.28], [.13, -.20], [.21, -.08], [.20, .0], [.10, .08], [.15, .17], [.12, .24], [.05, .30], [0, .44]], GT)]
+    about = ("Mass: six tapered granite stilts carry a six-sided timber floor with a flared railing, six red columns, painted beams with brackets and a six-faced curved tile roof with a stacked finial. "
+             "Each roof face is a shell of a huge ellipsoid clipped to its wedge, so the corners lift; tile rolls, end tiles and rafters are rows cut from it. Repeats: six sides.")
+    return about, tags("pavilion", ["hexagonal pavilion", "gazebo", "jeongja", "raised pavilion", "summer house"], "ground", {"Stone": {"material": "granite"}, "Wood": {"material": "pine", "finish": ["painted"], "hollow": True}, "Tile": {"material": "roof_tile", "hollow": True}}, setting=["garden", "palace"]), [L("Stone", stone, .9), L("Wood", bounded(wood, [6.1, 7, 5.4], [0, 3.5, 0], W), .7), L("Tile", bounded(tile, [6.1, 7, 5.4], [0, 3.5, 0], GT), .7)]
+
+
+def hall_shrine():
+    r = Roof(3.85, 2.35, 1.65, 3.50, .42); XS = (2.75, .98); Z = 1.35; F = .55
+    stone = [box("platform", [0, .23, 0], [7.0, .46, 4.3], "#a49f93"), courses("joints", [0.02, .25], .875, lambda i: .44*i, ST_D, half=3.5, z=2.15, j=.022, d=.025, beds=False),
+             box("bed", [0, .24, 0], [7.2, .016, 4.5], ST_D, mode="seam", blend=.022), box("coping", [0, .505, 0], [7.12, .10, 4.42], ST_L, bevel=.2),
+             *[box(f"step{i}", [0, (.55-.14*(i+1))/2, 2.32+.27*i], [1.9, .55-.14*(i+1), .30], ST_L if i % 2 == 0 else ST, bevel=.06) for i in range(3)],
+             box("cheek", [1.06, .25, 2.50], [.22, .50, .75], ST, bevel=.15, mirror="x"),
+             *[grp(f"base{i}", [box("s", [x, F+.07, Z], [.42, .14, .42], ST, bevel=.3)], mirror="xz") for i, x in enumerate(XS)]]
+    wood = [*[cyl(f"pillar{i}", [x, F+1.29, Z], .14, 2.34, RD, round=.02, mirror="xz") for i, x in enumerate(XS)],
+            box("floor", [0, F+.03, 0], [5.5, .08, 2.7], W),
+            box("sill", [1.87, F+.16, Z-.02], [1.64, .14, .16], RD_D, mirror="x"), box("threshold", [0, F+.12, Z-.02], [1.70, .08, .16], RD_D),
+            box("dado", [1.87, F+.46, Z-.08], [1.62, .50, .07], W_D, mirror="x"), box("dado_panel", [1.87, F+.46, Z-.04], [.34, .32, .03], RD, repeat=lin(3, 1, 1, .50)),
+            box("dado_panel_l", [-1.87, F+.46, Z-.04], [.34, .32, .03], RD, repeat=lin(3, 1, 1, .50)),
+            box("window_head", [0, F+1.83, Z-.02], [5.5, .11, .14], RD), box("top_beam", [0, F+2.34, Z], [5.6, .14, .18], RD, mirror="z"), box("top_beam_s", [2.75, F+2.34, 0], [.18, .14, 2.7], RD, mirror="x"),
+            box("mid_back", [0, F+1.15, -Z-.01], [5.5, .12, .12], RD), box("stud_back", [1.87, F+1.2, -Z-.01], [.11, 2.3, .12], RD, mirror="x"),
+            box("side_rail", [2.76, F+1.15, 0], [.12, .12, 2.7], RD, mirror="x"), box("side_stud", [2.76, F+1.2, 0], [.12, 2.3, .11], RD, mirror="x"),
+            box("jamb", [.66, F+.95, Z-.02], [.09, 1.72, .13], RD_D, mirror="x")]
+    wood += [box("inner_wall", [0, F+1.2, -Z+.09], [1.9, 2.3, .06], "#4a2c1c"), box("inner_board", [0, F+1.2, -Z+.13], [.03, 2.3, .03], "#2e1a10", repeat=lin(5, 1, 1, .34))]
+    for s in (-1, 1):
+        wood += [lattice(f"win{s}a", s*1.47, F+1.24, Z-.05, .60, .98, ny=4), lattice(f"win{s}b", s*2.27, F+1.24, Z-.05, .60, .98, ny=4)]
+        wood += [lattice(f"tran{s}", s*1.87, F+2.08, Z-.05, 1.46, .26, nx=9, ny=1)]
+    wood += [lattice("tran_mid", 0, F+2.08, Z-.05, 1.55, .26, nx=9, ny=1)]
+    wood += [grp("front_band", [brackets("b", 2.75, Z, 2.90, 8)], mirror="z"),
+             grp("side_band", [grp("t", [brackets("b", 1.35, 2.75, 2.90, 3)], rotate=[0, 90, 0])], mirror="x")]
+    plaster = [box("back", [0, F+1.2, -Z+.02], [5.5, 2.3, .09], PL), box("sides", [2.73, F+1.2, 0], [.09, 2.3, 2.7], PL, mirror="x"),
+               box("strip", [.82, F+.95, Z-.08], [.28, 1.72, .07], PL, mirror="x"),
+               gable_tri("gable", r, 2.73, .12, 1.9, 3.2, PL)]
+    plaster[-1] = grp("gables", [gable_tri("gable", r, 2.73, .12, 1.9, 3.2, PL)], mirror="x")
+    wood += [grp("gable_frame", [box("king", [2.80, 4.2, 0], [.08, 1.3, .14], RD), box("tie", [2.80, 3.95, 0], [.08, .11, 1.9], RD),
+                                 box("board", [3.55, 4.82, 0], [.07, .42, .10], RD_D)], mirror="x")]
+    wood[-1]["children"].pop(-1)
+    tl, wd = r.parts("slope", pitch=.29)
+    tile = [grp("slopes", tl, mirror="z"), *r.ridge("ridge", .15, .16), grp("rakes", r.rake("rake", 3.28, .11), mirror="xz")]
+    wood += [grp("eaves", wd, mirror="z")]
+    leaves = {}
+    for nm, s in (("left", -1), ("right", 1)):
+        piv = [s*.615, 0, Z-.06]; w = .60
+        kids = [box("leaf", [-s*w/2, F+.98, 0], [w, 1.66, .06], W), box("panel", [-s*w/2, F+.52, .03], [.40, .46, .025], W_D),
+                lattice("lat", -s*w/2, F+1.33, .03, .36, .78, frame=W_D, bar=W_L, back="#3a2618", nx=3, ny=4, t=.045), ball("pull", [-s*(w-.07), F+.86, .05], [.06, .06, .05], IR)]
+        leaves[nm] = [grp("leaf", [grp("swung", kids, rotate=[0, -s*78 if False else s*78, 0])], at=piv)]
+    mats = {"Stone": {"material": "granite"}, "Wood": {"material": "pine", "finish": ["painted"], "hollow": True}, "Plaster": {"material": "plaster", "hollow": True},
+            "Tile": {"material": "roof_tile", "hollow": True}, "Wood_left": {"material": "pine", "finish": ["painted"]}, "Wood_right": {"material": "pine", "finish": ["painted"]}}
+    about = ("Mass: a stone platform with a coping and three steps, a timber frame of red pillars, plaster walls, green lattice windows, painted beams with brackets and a curved gable tile roof with a ridge and rakes. "
+             "The middle door stands open into a bare room; its two leaves hinge on the jambs. Symmetry: x, roof also z.")
+    return about, tags("shrine", ["shrine hall", "temple hall", "ancestral hall", "sadang", "temple"], "ground", mats,
+                       parts={f"{n}_leaf": {"layers": [f"Wood_{n}"], "joint": "hinge", "pivot": [s*.615, 0, Z-.06], "axis": [0, 1, 0]} for n, s in (("left", -1), ("right", 1))}, setting=["temple"]), [
+        L("Stone", stone, .9), L("Wood", bounded(wood, [8.0, 7, 5.6], [0, 3.5, 0], W), .7), L("Plaster", bounded(plaster, [8.0, 7, 5.6], [0, 3.5, 0], PL), .9), L("Tile", bounded(tile, [8.0, 7, 5.6], [0, 3.5, 0], GT), .7), L("Wood_left", leaves["left"], .7), L("Wood_right", leaves["right"], .7)]
+
+
+def house_courtyard():
+    P = .60; TOP = 2.72
+    back = Roof(4.72, 1.50, .95, 2.82, .28); side = Roof(2.80, 1.42, .88, 2.74, .22)
+    stone = [box("back_base", [0, P/2, -2.55], [8.7, P, 2.2], "#a49f93"), box("side_base", [3.30, P/2, .65], [2.1, P, 4.3], "#a49f93", mirror="x"),
+             box("yard", [0, .22, .9], [4.6, .44, 4.8], ST_D), box("flags", [0, .45, .9], [4.6, .02, 4.8], "#8f8a7e"),
+             box("fj", [0, .45, .9], [.02, .2, 5], ST_D, mode="seam", blend=.022, repeat=lin(5, 1, 1, .8)), box("fj2", [0, .45, .9], [5, .2, .02], ST_D, mode="seam", blend=.022, repeat=lin(1, 1, 5, 0, 0, .8)),
+             box("front_wall", [1.53, .60, 3.12], [1.55, 1.20, .34], ST_L, mirror="x"),
+             box("bed", [0, .31, 0], [9.6, .016, 8], ST_D, mode="seam", blend=.022), box("bed2", [0, .80, 3.12], [4.8, .016, .6], ST_D, mode="seam", blend=.022),
+             box("heads", [0, .16, 0], [.016, .30, 8], ST_D, mode="seam", blend=.022, repeat=lin(13, 1, 1, .66)), box("heads_u", [.33, .56, 0], [.016, .48, 8], ST_D, mode="seam", blend=.022, repeat=lin(13, 1, 1, .66)),
+             box("heads_side", [0, .16, .3], [10, .30, .016], ST_D, mode="seam", blend=.022, repeat=lin(1, 1, 10, 0, 0, .66)),
+             box("gate_step", [0, .11, 3.55], [1.5, .22, .40], ST, bevel=.12), box("gate_sill", [0, .42, 3.12], [1.5, .12, .40], ST, bevel=.1)]
+    # plaster volumes
+    plaster = [box("back_block", [0, (P+TOP)/2, -2.55], [8.4, TOP-P, 1.80], PL), box("maru_cut", [0, 1.55, -1.75], [2.3, 1.9, 1.5], "#8a7a5e", mode="sub"),
+               box("side_block", [3.30, (P+TOP)/2, .55], [1.70, TOP-P, 4.4], PL, mirror="x"),
+               grp("back_gables", [grp("at_roof", [gable_tri("g", back, 4.14, .12, 1.0, TOP-.05, PL)], at=[0, 0, -2.55])], mirror="x"),
+               grp("side_gables", [grp("turn", [gable_tri("g", side, 2.32, .12, .95, TOP-.05, PL)], at=[3.30, 0, .45], rotate=[0, -90, 0])], mirror="x")]
+    wood = []
+    def frame(n, x0, x1, at, turn, nb, wins=(), door=False):
+        """Timber frame on a wall face facing +z of its own group: posts, sill, mid and head rails, lattice windows in the bays."""
+        w = x1-x0; s = w/nb
+        k = [box("post", [(x0+x1)/2, (P+TOP)/2, 0], [.13, TOP-P, .13], W, repeat=lin(nb+1, 1, 1, s)),
+             box("sill", [(x0+x1)/2, P+.08, 0], [w+.13, .15, .15], W_D), box("head", [(x0+x1)/2, TOP-.08, 0], [w+.13, .17, .16], W), box("mid", [(x0+x1)/2, P+.62, 0], [w, .09, .11], W)]
+        for j, (bay, hh, y) in enumerate(wins):
+            xx = x0+s*(bay+.5)
+            k.append(lattice(f"w{j}", xx, y, .0, min(s*.55, .80), hh, frame=W_D, bar=W, back="#e9dfc0", nx=3, ny=3, t=.06))
+        return grp(n, k, at=at, rotate=[0, turn, 0])
+    win = lambda bays: [(b, .80, P+1.22) for b in bays]
+    wood += [frame("f_back_out", -4.2, 4.2, [0, 0, -3.46], 180, 6, win((1, 4))),
+             frame("f_back_l", -4.2, -1.15, [0, 0, -1.64], 0, 2, win((1,))), frame("f_back_r", 1.15, 4.2, [0, 0, -1.64], 0, 2, win((0,))),
+             grp("sides", [frame("yard_face", -2.1, 2.1, [2.46, 0, .65], -90, 4, win((0, 2))), frame("outer_face", -2.1, 2.1, [4.14, 0, .65], 90, 4, win((1, 3))),
+                           frame("front_face", -.83, .83, [3.30, 0, 2.74], 0, 2, win((0, 1)))], mirror="x"),
+             box("maru", [0, P+.04, -1.95], [2.3, .10, 1.0], W), box("maru_joint", [0, P+.09, -1.95], [.012, .1, 1.1], W_D, mode="seam", blend=.015, repeat=lin(7, 1, 1, .30)),
+             cyl("maru_post", [1.15, (P+TOP)/2, -1.62], .10, TOP-P, W, mirror="x"), box("maru_head", [0, TOP-.10, -1.62], [2.4, .2, .16], W),
+             lattice("maru_door_l", -.55, P+1.0, -2.47, .70, 1.55, frame=W_D, bar=W, back="#e9dfc0", nx=3, ny=5), lattice("maru_door_r", .55, P+1.0, -2.47, .70, 1.55, frame=W_D, bar=W, back="#e9dfc0", nx=3, ny=5)]
+    wood += [grp("back_gable_wood", [box("king", [4.22, 3.2, -2.55], [.07, .9, .11], W), box("tie", [4.22, 3.05, -2.55], [.07, .09, 1.3], W)], mirror="x"),
+             grp("side_gable_wood", [box("king", [3.30, 3.15, 2.83], [.11, .85, .07], W), box("tie", [3.30, 2.98, 2.83], [1.25, .09, .07], W)], mirror="x")]
+    # roofs
+    tl, wd = back.parts("back", pitch=.29)
+    tile = [grp("back_roof", [grp("slopes", tl, mirror="z"), *back.ridge("ridge", .12, .16), grp("rakes", back.rake("rake", 4.42, .085), mirror="xz")], at=[0, 0, -2.55])]
+    wood.append(grp("back_eaves", [grp("u", wd, mirror="z")], at=[0, 0, -2.55]))
+    tl, wd = side.parts("side", pitch=.29)
+    tile.append(grp("side_roofs", [grp("turned", [grp("slopes", tl, mirror="z"), *side.ridge("ridge", .11, .15), grp("rakes", side.rake("rake", 2.52, .08), mirror="xz")], at=[3.30, 0, .45], rotate=[0, 90, 0])], mirror="x"))
+    wood.append(grp("side_eaves", [grp("turned", [grp("u", wd, mirror="z")], at=[3.30, 0, .45], rotate=[0, 90, 0])], mirror="x"))
+    # coping of the front wall, and the gate with its own little roof
+    cop = Roof(.80, .36, .20, 1.24, .03); ctl, _ = cop.parts("cop", pitch=.20, rafters=False)
+    tile.append(grp("coping", [grp("c", [grp("slopes", ctl, mirror="z"), cyl("roll", [0, 1.47, 0], .07, 1.6, GT_L, axis="x")], at=[1.53, 0, 3.12])], mirror="x"))
+    gr = Roof(1.02, .66, .40, 2.42, .14); gtl, gwd = gr.parts("gate", pitch=.22)
+    tile.append(grp("gate_roof", [grp("slopes", gtl, mirror="z"), *gr.ridge("ridge", .075, .09)], at=[0, 0, 3.12]))
+    wood.append(grp("gate_eaves", [grp("u", gwd, mirror="z")], at=[0, 0, 3.12]))
+    wood += [box("gate_post", [.69, 1.38, 3.12], [.16, 1.86, .30], W, bevel=.06, mirror="x"), box("lintel", [0, 2.24, 3.12], [1.62, .18, .32], W_D), box("tie_up", [0, 2.42, 3.12], [1.5, .2, .24], W)]
+    leaves = {}
+    for nm, s in (("left", -1), ("right", 1)):
+        kids = [box("leaf", [-s*.305, 1.31, 0], [.61, 1.68, .07], W), box("boards", [-s*.305, 1.31, 0], [.008, 3, 1], W_D, mode="seam", blend=.016, repeat=lin(2, 1, 1, .2)),
+                box("strap", [-s*.305, 1.31, .04], [.54, .07, .02], IR, repeat=lin(1, 3, 1, 0, .55)), ball("pull", [-s*.53, 1.18, .07], [.08, .08, .05], IR)]
+        leaves[nm] = [grp("leaf", kids, at=[s*.61, 0, 3.18])]
+    mats = {"Stone": {"material": "granite", "hollow": True}, "Wood": {"material": "pine", "hollow": True}, "Plaster": {"material": "plaster", "hollow": True},
+            "Tile": {"material": "roof_tile", "hollow": True}, "Wood_left": "pine", "Wood_right": "pine"}
+    about = ("Mass: a raised stone base, a back wing and two side wings of plaster in a timber frame round a paved yard, closed in front by a low stone wall with a small roofed gate. Curved gable tile roofs on each wing. "
+             "Cut: the open wooden hall in the back wing. Windows are lattice panels; the two gate leaves hinge. Mirror x.")
+    return about, tags("house", ["courtyard house", "hanok", "korean house", "manor", "home"], "ground", mats,
+                       parts={f"{n}_leaf": {"layers": [f"Wood_{n}"], "joint": "hinge", "pivot": [s*.61, 0, 3.18], "axis": [0, 1, 0]} for n, s in (("left", -1), ("right", 1))}, setting=["home", "town"]), [
+        L("Stone", stone, .9), L("Wood", wood, .7), L("Plaster", plaster, .9), L("Tile", tile, .7), L("Wood_left", leaves["left"], .7), L("Wood_right", leaves["right"], .7)]
+
+
+def corridor_covered():
+    R0, al = 8.0, math.radians(26); cz = R0*(1+math.cos(al))/2; C = [0, 0, cz]
+    pos = lambda rr, a, y: [rr*math.sin(a), y, cz-rr*math.cos(a)]
+    def wedge(c, extra=0.0):
+        a = al+extra; Q = 15
+        return [box("end_r", [-math.cos(a)*Q, 3, cz-math.sin(a)*Q], [2*Q, 12, 2*Q], c, rotate=[0, -math.degrees(a), 0], mode="intersect"),
+                box("end_l", [math.cos(a)*Q, 3, cz-math.sin(a)*Q], [2*Q, 12, 2*Q], c, rotate=[0, math.degrees(a), 0], mode="intersect")]
+    band = lambda n, r0, r1, y0, y1, c, extra=0.0: grp(n, [cyl("o", [0, (y0+y1)/2, cz], r1, y1-y0, c), cyl("i", [0, (y0+y1)/2, cz], r0, y1-y0+.2, c, mode="sub"), *wedge(c, extra)])
+    stone = [band("floor", R0-1.12, R0+1.12, 0, .26, "#a49f93"), band("floor_top", R0-1.17, R0+1.17, .22, .32, ST_L),
+             grp("joints", [band("j", R0-.012, R0+.012, .2, .4, ST_D)], mode="seam", blend=.022)]
+    wood, tile = [], []
+    n = 6
+    for i in range(n+1):
+        a = -al+.022+(2*al-.044)*i/n
+        for j, rr in enumerate((R0-.82, R0+.82)):
+            stone.append(box(f"base{i}_{j}", pos(rr, a, .38), [.34, .14, .34], ST, rotate=[0, -math.degrees(a), 0], bevel=.25))
+            wood.append(cyl(f"col{i}_{j}", pos(rr, a, 1.52), .105, 2.16, RD, round=.02))
+            wood.append(box(f"head{i}_{j}", pos(rr, a, 2.54), [.30, .13, .34], GR, rotate=[0, -math.degrees(a), 0], bevel=.25))
+        wood.append(grp(f"cross{i}", [box("b", [0, 2.68, 0], [.15, .17, 1.95], GR, bevel=.1), box("e", [0, 2.68, 0], [.16, .11, 1.99], OCH)], at=pos(R0, a, 0), rotate=[0, -math.degrees(a), 0]))
+    for j, rr in enumerate((R0-.82, R0+.82)):
+        wood += [band(f"beam{j}", rr-.08, rr+.08, 2.60, 2.82, GR), band(f"beam_red{j}", rr-.10, rr+.10, 2.80, 2.90, RD), band(f"rail{j}", rr-.045, rr+.045, .76, .85, RD), band(f"rail_low{j}", rr-.035, rr+.035, .50, .57, RD_D)]
+    # curved gable roof: two turned profiles about the centre of the bend
+    B, H, YE = 1.38, .86, 2.95
+    prof = lambda g: [(B, -.02), (B*.76, .12), (B*.52, .28), (B*.28, .50), (B*.08, .74), (.02, H)]
+    def shell(nm, t0, t1, c, inner=B, extra=.02):
+        outer = [[R0+d, YE+h+t1] for d, h in prof(0)]; hole = [[R0-d, YE+h+t1] for d, h in prof(0)]
+        under_o = [[R0+d, YE+h+t0] for d, h in prof(0)]; under_i = [[R0-d, YE+h+t0] for d, h in prof(0)]
+        def turned(nm2, pts, col, **k): return lathe(nm2, [0, YE, cz], [[r, y-YE] for r, y in pts], col, **k)
+        top = grp("solid", [turned("o", outer, c), turned("i", hole, c, mode="sub")])
+        low = grp("cut", [turned("o", under_o, c), turned("i", under_i, c, mode="sub")], mode="sub")
+        return [top, low, cyl("eave_o", [0, YE+.5, cz], R0+inner, 3, c, mode="intersect"), cyl("eave_i", [0, YE+.5, cz], R0-inner, 4, c, mode="sub"), *wedge(c, extra)]
+    tile.append(grp("shell", shell("s", -.09, .0, GT_D)))
+    nrad = round(2*math.pi*R0/.26)
+    tile.append(grp("rolls", [box("slabs", [0, YE+.6, cz], [.13, 2.2, 3.2], GT, repeat=rad(nrad, R0)), grp("cut", shell("r", -.03, .075, GT), mode="intersect"),
+                              grp("courses", [cyl("o", [0, YE+.5, cz], R0+.46, 3, GT_D), cyl("i", [0, YE+.5, cz], R0+.45, 4, GT_D, mode="sub")], mode="seam", blend=.022),
+                              grp("courses2", [cyl("o", [0, YE+.5, cz], R0-.46, 3, GT_D), cyl("i", [0, YE+.5, cz], R0-.47, 4, GT_D, mode="sub")], mode="seam", blend=.022)]))
+    tile.append(grp("ends", [box("slabs", [0, YE+.1, cz], [.17, .6, 3.2], GT_L, repeat=rad(nrad, R0)), grp("cut", shell("e", -.05, .095, GT_L), mode="intersect"),
+                             grp("lip", [cyl("o", [0, YE+.1, cz], R0+B-.07, 1, GT_L), cyl("i", [0, YE+.1, cz], R0-B+.07, 2, GT_L, mode="sub")], mode="sub")]))
+    tile += [band("ridge", R0-.13, R0+.13, YE+H-.10, YE+H+.16, GT_D, .03), band("ridge_cap", R0-.075, R0+.075, YE+H+.14, YE+H+.27, GT_L, .035)]
+    wood.append(grp("boards", shell("b", -.14, -.08, GR_D, B-.07, .0)))
+    wood.append(grp("rafters", [box("poles", [0, YE+.3, cz], [.085, 1.8, 3.2], RD, repeat=rad(round(nrad*.8), R0)), grp("cut", shell("p", -.22, -.12, RD, B-.12, .0), mode="intersect")]))
+    for s in (-1, 1):
+        a = s*(al-.012); turn = -math.degrees(a)
+        gable = [box("tri_a", [0, 3.14, 0], [.10, .46, 1.9], PL), box("cut_top", [0, 3.62, .52], [.3, .5, 1.6], PL, mode="sub", rotate=[31, 0, 0], mirror="z")]
+        wood.append(grp(f"gable{s}", [box("king", [0, 3.20, 0], [.15, .62, .16], GR), box("tie", [0, 2.95, 0], [.14, .13, 1.75], RD)], at=pos(R0, a, 0), rotate=[0, turn, 0]))
+        stone.append(box(f"step_end{s}", pos(R0, s*(al-.03), .30), [.3, .04, 2.2], ST, rotate=[0, turn, 0]))
+        for k, sz in enumerate((1, -1)):
+            pts = [(0, YE+h+.10, sz*d, .085) for d, h in prof(0)][::-1]
+            tile.append(grp(f"rake{s}{k}", [spl("ridge", pts, GT_D), spl("cap", [(x, y+.08, z, .048) for x, y, z, _ in pts], GT_L)], at=pos(R0, s*(al-.005), 0), rotate=[0, turn, 0]))
+    mats = {"Stone": {"material": "granite"}, "Wood": {"material": "pine", "finish": ["painted"], "hollow": True}, "Tile": {"material": "roof_tile", "hollow": True}}
+    about = ("Mass: a curved stone floor, two rows of red columns with rails and painted beams, and a gable tile roof that bends with it: profiles turned about the centre of the bend and cut off at both ends. "
+             "Repeats: tile rolls and rafters radiate from that centre; seven pairs of columns. Flat radial ends.")
+    return about, tags("corridor", ["covered corridor", "covered walkway", "gallery", "cloister", "haengnang"], "ground", mats, setting=["palace", "temple", "garden"]), [L("Stone", bounded(stone, [8.5, 6, 3.7], [0, 2.5, 0], ST), .9), L("Wood", bounded(wood, [8.5, 6, 3.7], [0, 2.5, 0], W), .7), L("Tile", bounded(tile, [8.5, 6, 3.7], [0, 2.5, 0], GT), .7)]
+
+
+FS, FS_D, FS_L = "#bcb8aa", "#6f6b61", "#d0ccbf"
+def parapet(n, z, half=2.5):
+    """Breast wall with four merlons on the wall face at z (its thickness .34), half gaps at the ends; stands on y 2.8."""
+    mer = [box("merlon", [0, 3.55, z], [1.00, .56, .34], FS_L), box("cap", [0, 3.87, z], [1.06, .11, .44], FS, bevel=.3),
+           box("loop", [0, 3.54, z], [.13, .17, 1], "#35322c", mode="sub"), box("joint", [0, 3.55, z], [1.2, .012, .5], FS_D, mode="seam", blend=.022)]
+    return grp(n, [box("breast", [0, 3.05, z], [2*half, .50, .34], FS), box("course", [0, 3.05, z], [2*half+.1, .022, .5], FS_D, mode="seam", blend=.028),
+                   box("heads", [0, 3.05, z], [.022, .52, .5], FS_D, mode="seam", blend=.028, repeat=lin(5, 1, 1, 1.0)),
+                   grp("merlons", mer, repeat=lin(4, 1, 1, 1.25))])
+
+
+def wall_body():
+    ys = [round(i*.40, 3) for i in range(8)]                        # seven courses, 0 .. 2.8
+    return [box("body", [0, 1.40, 0], [5.0, 2.80, 1.60], FS),
+            courses("joints", ys, .625, lambda i: .3125*(i % 2), FS_D, half=2.5, z=.80, j=.034, d=.04),
+            box("walk_x", [0, 2.8, 0], [.016, .1, 1.3], FS_D, mode="seam", blend=.022, repeat=lin(7, 1, 1, .625)), box("walk_z", [0, 2.8, 0], [5.2, .1, .016], FS_D, mode="seam", blend=.022, repeat=lin(1, 1, 3, 0, 0, .42))]
+
+
+def wall_fortress():
+    s = wall_body()+[box("moulding", [0, 2.80, .80], [5.0, .12, .14], FS_L, bevel=.35, mirror="z"), parapet("para_front", .66), parapet("para_back", -.66)]
+    about = ("Mass: a 5 m long, 1.6 m thick wall of dressed granite with a walk on top at 2.8 m, a moulding and on each side a breast wall with four capped merlons. Cut: coursed joints, a loophole in each merlon. "
+             "Ends flat and square, half a gap at each end, so copies continue the crenels. Sockets at the ends.")
+    return about, tags("wall", ["fortress wall", "city wall", "castle wall", "rampart", "battlement"], "ground", {"Stone": {"material": "granite"}}, sockets=ends(2.5), setting=["castle"]), [L("Stone", s, .9)]
+
+
+def wall_fortress_stairs():
+    s = wall_body()+[box("moulding", [0, 2.80, -.80], [5.0, .12, .14], FS_L, bevel=.35), parapet("para_back", -.66)]
+    n, run, rise = 13, .27, 2.8/14
+    for i in range(n):
+        h = rise*(i+1); x = 2.45-run*(i+.5); s.append(box(f"step{i}", [x, h/2, 1.23], [run+.012, h, .90], FS if i % 2 else "#a29c8c"))
+        s.append(box(f"tread{i}", [x+.015, h-.028, 1.24], [run+.035, .062, .96], FS_L, bevel=.2))
+    x1 = 2.45-run*n
+    s += [box("landing", [x1-.40, 1.40, 1.23], [.82, 2.80, .90], FS), box("landing_cap", [x1-.40, 2.772, 1.24], [.84, .062, .96], FS_L, bevel=.2),
+          grp("stair_beds", [box("bed", [0, 1.20, 1.70], [5.4, .018, .12], FS_D, repeat=lin(1, 6, 1, 0, .40))], mode="seam", blend=.024)]
+    about = ("Mass: the same 5 m granite wall with its walk at 2.8 m, a breast wall with merlons on the outer side only, and a solid stone stair of thirteen steps and a landing against the inner side. Cut: coursed joints, loopholes. "
+             "Ends flat and square like the plain fortress wall. Sockets at the ends.")
+    return about, tags("wall", ["fortress wall stairs", "rampart stairs", "castle wall with stairs", "city wall", "battlement"], "ground", {"Stone": {"material": "granite"}}, sockets=ends(2.5), setting=["castle"]), [L("Stone", s, .9)]
+
+
+TYPES.update({"gate_red_arrow": "architecture/gates", "pavilion_hexagonal": "architecture/buildings", "hall_shrine": "architecture/buildings", "house_courtyard": "architecture/buildings",
+              "corridor_covered": "architecture/buildings", "wall_fortress": "architecture/walls", "wall_fortress_stairs": "architecture/walls"})
+
+
 # ================================================================ run
 def clean(x):
     if isinstance(x, dict): return {k: clean(v) for k, v in x.items() if v is not None}
@@ -364,7 +699,7 @@ def count(x): return sum(count(q) for q in x["children"]) if "children" in x els
 
 
 def main(args):
-    for t in args or TYPES:
+    for t in args or list(TYPES):
         about, tg, layers = globals()[t](); d = ROOT / "korean" / TYPES[t] / t / "candidates"; d.mkdir(exist_ok=True)
         json.dump(clean({"about": about, "tags": tg, "layers": layers}), open(d / "c01.json", "w"), indent=1)
         print(t, sum(count(x) for l in layers for x in l["shapes"]))
