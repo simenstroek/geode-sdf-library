@@ -11,6 +11,8 @@ from concurrent.futures import ProcessPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FILE = {"korean": "korean", "native_american": "nativeamerican", "maori": "maori", "first_nations": "firstnation", "african": "african",
         "latin_american": "latinamerican", "norse": "norse", "celtic": "celtic", "chinese": "chinese", "indian": "indian"}
+# sheets whose pictures do not stand on an even 8 x 8 grid: column and row edges on a scale of 0 to 800
+EDGES = {"chinesearchitecturelarge": ([16, 112, 208, 304, 400, 496, 592, 688, 784], [14, 142, 232, 322, 408, 512, 596, 696, 784])}
 KIND = {"e": "architecturalelements", "l": "architecturelarge"}
 
 
@@ -22,10 +24,13 @@ def plain(name):
 def cut(job):
     from PIL import Image
     src, out, pre = job
-    im = Image.open(src).convert("RGB"); s = im.width/8
+    im = Image.open(src).convert("RGB"); xs, ys = EDGES.get(plain(pathlib.Path(src).stem), ([100*i for i in range(9)],)*2); f = im.width/800
     for r in range(8):
         for q in range(8):
-            im.crop((round(q*s), round(r*s), round((q+1)*s), round((r+1)*s))).resize((512, 512), Image.LANCZOS).save(out / f"{pre}{r+1}.{q+1}.jpg", quality=90)
+            c = im.crop((round(xs[q]*f), round(ys[r]*f), round(xs[q+1]*f), round(ys[r+1]*f)))
+            if abs(c.width-c.height) > 2:   # an uneven cell is set in the middle of a square of the sheet's background
+                n = max(c.size); sq = Image.new("RGB", (n, n), im.getpixel((4, 4))); sq.paste(c, ((n-c.width)//2, (n-c.height)//2)); c = sq
+            c.resize((512, 512), Image.LANCZOS).save(out / f"{pre}{r+1}.{q+1}.jpg", quality=90)
 
 
 def main(folder, out=ROOT / "_scratch/refs"):
