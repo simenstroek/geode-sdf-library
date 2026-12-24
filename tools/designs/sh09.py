@@ -528,7 +528,7 @@ def kiln_corn_drying():
     cov = [lathe("cone", [0, 1.03, 0], [[0, 0], [1.0, .01], [.97, .09], [.62, .34], [.2, .56], [0, .6]], STRAW2)]
     for i, (r, y, n, dip) in enumerate(((.9, 1.13, 46, 30), (.62, 1.31, 34, 34), (.34, 1.47, 20, 36))):
         for k in range(2):
-            cov.append(turn(f"tuft{i}{k}", k*180/n, [box("s", [0, y+.01*k, 0], [.05, r3(.34+.04*k), .035], STR[(i+k) % 3], cone=.6, rotate=[90+dip-3*k, 0, 0], repeat=rad(n//2+k, r3(r+.02*k)))]))
+            cov.append(turn(f"tuft{i}{k}", k*180/n, [grp("ring", [box("s", [0, 0, 0], [.06, r3(.36+.05*k), .04], ("#d5b976", "#c6a45f", "#a8874a")[(i+k) % 3], cone=.55, rotate=[90+dip-3*k, 0, 0])], at=[0, y+.085+.012*k, 0], repeat=rad(n//2+k, r3(r+.05+.02*k)))]))
     cov.append(lathe("knot", [0, 1.57, 0], [[0, 0], [.17, .01], [.07, .1], [.1, .2], [0, .26]], STRAW))
     ring_ = [{"name": "rope", "preset": "torus", "at": [0, 1.34, 0], "major": .57, "minor": .03, "color": "#8a7244", "blend": 0}]
     mo = tufts([(r3(1.02*sin(a)), .09, r3(1.02*cos(a)), .45) for a in (-140, -80, -40, 50, 100, 170)], 31)
@@ -551,7 +551,7 @@ def haystack_rick():
         r = rf(y); slope_ = math.degrees(math.atan2(rf(y-.1 if y > .7 else y)-rf(y+.1), .2))
         n = max(8, int(2*math.pi*r/.13))
         for k in range(2):
-            hay.append(turn(f"t{i}{k}", i*13+k*180/n, [box("s", [0, r3(y-.03*k), 0], [.07, r3(.34+.05*k), .045], STR[(i+k) % 3], cone=.55, rotate=[r3(180-slope_-9-5*k), 0, 0], repeat=rad(n//2+k, r3(rf(y-.03*k)+.005)))]))
+            hay.append(turn(f"t{i}{k}", i*13+k*180/n, [grp("ring", [box("s", [0, 0, 0], [.07, r3(.36+.06*k), .05], ("#d5b976", "#c6a45f", "#a8874a")[(i+k) % 3], cone=.55, rotate=[r3(180-slope_-10-6*k), r3(5-10*k), 0])], at=[0, r3(y-.03*k), 0], repeat=rad(n//2+k, r3(rf(y-.03*k)+.01)))]))
     stone = [cyl("bed", [0, .14, 0], 1.02, .24, "#77746b", round=.15)]
     for k in range(17):
         h = rn.uniform(.3, .36)
@@ -573,16 +573,16 @@ def haystack_rick():
 
 @design("celtic/props/farming/peat_stack")
 def peat_stack():
-    rn = random.Random(23); P = ["#5a3f2b", "#4a3424", "#694a31", "#3f2d20"]
+    rn = random.Random(23); P = ["#7a593c", "#6b4c33", "#8a6846", "#5f432e"]
     out = []; rows = 7; hh = .165
     for j in range(rows):
-        hx = 1.02-.075*j; hz = .56-.066*j; y = hh*j+.09; t = 24 if j % 2 else -24
+        hx = 1.02-.075*j; hz = .56-.066*j; y = hh*j+.09; t = 19 if j % 2 else -19
         if j == rows-1: t = 0
-        out.append(box(f"core{j}", [0, r3(y), 0], [r3(2*hx-.3), hh+.02, r3(max(.06, 2*hz-.3))], "#35261b"))
+        out.append(box(f"core{j}", [0, r3(y), 0], [r3(2*hx-.3), hh+.02, r3(max(.06, 2*hz-.3))], "#46311f"))
         nx = max(2, int(2*hx/.19)); px = 2*hx/nx
         for s in (-1, 1):
             for i in range(nx):
-                out.append(box(f"f{j}{s}{i}", [r3(-hx+px*(i+.5)+rn.uniform(-.015, .015)), r3(y+rn.uniform(-.012, .012)), r3(s*(hz-.13+rn.uniform(-.025, .025)))], [.125, r3(hh*1.16), .29], rn.choice(P), round=.2, rotate=[r3(rn.uniform(-6, 6)), r3(rn.uniform(-8, 8)), r3(t*s+rn.uniform(-6, 6))]))
+                out.append(box(f"f{j}{s}{i}", [r3(-hx+px*(i+.5)+rn.uniform(-.015, .015)), r3(y+rn.uniform(-.012, .012)), r3(s*(hz-.13+rn.uniform(-.025, .025)))], [.155, r3(hh*1.1), .29], rn.choice(P), round=.16, rotate=[r3(rn.uniform(-3, 3)), r3(rn.uniform(-4, 4)), r3(t*s+rn.uniform(-3, 3))]))
             nz = max(0, int((2*hz-.36)/.17))
             for i in range(nz):
                 pz = (2*hz-.36)/nz
@@ -592,7 +592,7 @@ def peat_stack():
     for i, (x, z, ry) in enumerate(((1.12, .42, 35), (-1.05, .62, -20), (.45, .7, 70))):
         out.append(box(f"loose{i}", [x, .06, z], [.3, .12, .14], P[i], round=.25, rotate=[0, ry, 0]))
     return ("Mass: a clamp of cut peat bricks, courses of bricks leaning one way and then the other in a herringbone, stepping in to a rounded top, brick ends showing at both gables, a few fallen ones.",
-            tags("peat_stack", ["peat", "turf stack", "peat clamp", "fuel stack", "cut peat"], "ground", mats(Peat="soil"), setting=["farm", "home"]),
+            tags("peat_stack", ["peat", "turf stack", "peat clamp", "fuel stack", "cut peat"], "ground", mats(Peat="peat"), setting=["farm", "home"]),
             [L("Peat", out, 1.0)])
 
 
@@ -690,10 +690,10 @@ def well_sweep():
     u = [(B[i]-piv[i]) for i in range(3)]; k = (piv[0]-A[0])/u[0]; A = (A[0], piv[1]-u[1]*k, 0)
     sweep = [rod("beam_heavy", A, piv, .095, WL_), rod("beam_light", piv, B, .07, WL_), ball("end", list(B), .15, WL_),
              rod("hanger", (B[0], B[1], 0), (.02, 1.22, 0), .045, W_), ball("joint", [B[0], B[1]-.02, 0], .17, WD_)]
-    weight = [boulder("w", [A[0]-.02, A[1]-.06, 0], [.46, .4, .4], 77, "#8f8d84")]
+    weight = [box("w", R([A[0]-.02, A[1]-.06, 0]), [.44, .36, .36], "#8f8d84", round=.3, rotate=[6, 8, 14])]
     rope = [cyl("lash", [0, 0, 0], .235, .07, "#b0905c", axis="x", round=.5)]
-    rope = [grp("lashw", [{"name": "l1", "preset": "torus", "at": R([A[0]-.02, A[1]-.06, 0]), "major": .2, "minor": .032, "axis": "x", "color": "#b0905c", "blend": 0}]),
-            grp("lash2", [{"name": "l2", "preset": "torus", "at": R([A[0]-.02, A[1]-.06, 0]), "major": .21, "minor": .032, "axis": "z", "color": "#b0905c", "blend": 0}])]
+    rope = [grp("lashw", [{"name": "l1", "preset": "torus", "at": R([A[0]-.02, A[1]-.06, 0]), "major": .19, "minor": .032, "axis": "x", "color": "#8a6f46", "blend": 0}]),
+            grp("lash2", [{"name": "l2", "preset": "torus", "at": R([A[0]-.02, A[1]-.06, 0]), "major": .22, "minor": .032, "axis": "z", "color": "#8a6f46", "blend": 0}])]
     iron = [{"name": "hook", "preset": "torus", "at": [.02, 1.14, 0], "major": .09, "minor": .028, "axis": "z", "color": IR, "blend": 0}]
     mo = tufts([(c, .08, c, .4), (-c, .08, .1, .4), (.1, .08, -c, .45), (px, .06, .3, .35)], 43)
     return ("Mass: a square plank well curb with corner posts and a capped rim, beside it a forked tree-trunk post carrying a long balanced pole on a pin: a lashed counter stone on the short end, a hanging rod with an iron hook over the well on the long end. Water socket.",
@@ -732,14 +732,15 @@ def smithy_forge():
     # bellows on a stand at the left, nozzle into the hearth
     def teardrop(n, y, th, c, grow=0): return grp(n, [cyl("round", [-.3, y, 0], .29+grow, th, c, round=.15), box("tri", [.02, y, 0], [.6, th, .56+2*grow], c, round=.05), box("cl", [-.3, y, 0], [1.2, th+.02, .6], c, mode="intersect") ] if False else
                                               [cyl("round", [-.28, y, 0], .29+grow, th, c, round=.15), box("tail", [.02, y, 0], [.55, th, .34], c, round=.15, blend=.1), box("neck", [.3, y, 0], [.2, th, .16], c, round=.2, blend=.08)])
-    bx, by = -1.06, .74
+    bx, by = -1.0, .74
     bel = [grp("bellows", [teardrop("bot", -.13, .06, WD_), teardrop("top", .14, .06, WL_), box("handle", [-.56, .15, 0], [.2, .06, .1], W_, round=.3)], at=[bx, by, 0])]
     leather = [grp("skin", [teardrop("s", 0, .2, "#6f4128", -.03), box("fold", [-.2, .0, 0], [1.2, .025, .8], "#4a2a1a", mode="seam", blend=.026, repeat=lin(1, 3, 1, 0, .065, 0))], at=[bx, by, 0])]
     wood += [box("bleg", [bx-.4, (by-.14)/2, .17], [.09, by-.14, .09], WD_, mirror="z"), box("bleg2", [bx+.12, (by-.14)/2, .13], [.09, by-.14, .09], WD_, mirror="z"), box("bbar", [bx-.14, .25, 0], [.6, .07, .07], WD_), box("bbar2", [bx-.4, .25, 0], [.07, .07, .36], WD_)]
     nozzle = [rod("noz", (bx+.34, by, 0), (-X+.16, H-.06, 0), .055, IR), cyl("collar", [bx+.4, by, 0], .085, .08, IR, axis="x", round=.2)]
     # stone water trough at the right
     tx = 1.0
-    trough = [grp("trough", [box("o", [tx, .27, .06], [.46, .54, .86], SC[2], round=.1), box("i", [tx, .45, .06], [.3, .44, .68], "#55534c", mode="sub", round=.12)])]
+    trough = [grp("trough", [box("o", [tx, .27, .06], [.46, .54, .86], SC[2], round=.1), box("i", [tx, .45, .06], [.3, .44, .68], "#55534c", mode="sub", round=.12)]),
+              grp("rim", [box("o", [tx, .55, .06], [.52, .1, .92], CL, round=.3), box("i", [tx, .55, .06], [.3, .3, .68], CL, mode="sub", round=.12)])]
     mm = mats(Stone="granite", Hood="clay", Wood="oak", Metal="wrought_iron", Embers="charcoal", Leather="leather")
     return ("Mass: a stone forge hearth with a slab top holding a sunken bed of charcoal, a coursed back wall and posts carrying a tapering hood with a stone chimney; a leather bellows on a stand feeding an iron nozzle at one side, a stone water trough at the other, a bare tool rail with pegs in front. Fire, smoke and water sockets.",
             tags("forge", ["smithy forge", "blacksmith forge", "hearth", "forge with hood", "anvil fire"], "ground", mm, setting=["town", "farm", "home"],
