@@ -79,27 +79,27 @@ def matka():
                        parts={"lid": {"layers": ["Terracotta_lid"], "joint": "loose"}}, sockets={"water": sock("water", [0, .29, 0], .12)}, setting=["home", "village"]), [L("Terracotta", pot, .85), L("Terracotta_paint", paint, .85), L("Straw", straw, .9), L("Terracotta_lid", lid, .85)]
 
 # ------------------------------------------------------------------ clay lamps
-def wedge(n, a, tip, beta, under, c, **k):
+def wedge(n, a, tip, beta, under, c, z0=0, **k):
     """Pointed spout toward angle a: two planes meeting at `tip` from the axis with half angle beta, clipped by the turned profile `under`."""
     d = tip*sn(beta); phi = 90-beta; B = 1.2
     side = lambda m, q: box(m, at_(q, d-B/2, 0), [B, B, B], c, rotate=[0, q, 0], mode="intersect", round=.0)
-    return grp(n, [box("half", [0, 0, tip/2], [1, 1, tip], c), side("l", phi), side("r", -phi), turn("under", under, c, mode="intersect")], rotate=[0, a, 0], **k)
+    return grp(n, [box("half", [0, 0, (tip+z0)/2], [1, 1, tip-z0], c), side("l", phi), side("r", -phi), turn("under", under, c, mode="intersect")], rotate=[0, a, 0], **k)
 def lamp_clay(angles, R, H, spout, c, c2, cd):
     """Shallow thrown bowl of rim radius R and height H, a pinched spout at each angle."""
     foot = [(R*.52, 0), (R*.55, H*.12), (R*.50, H*.15), (R*.70, H*.32), (R*.86, H*.52), (R*.96, H*.75), (R, H)]
-    beta = 34 if len(angles) == 1 else 40
+    beta = 34 if len(angles) == 1 else 29
     s = [turn("bowl", foot, c)]
     for i, a in enumerate(angles):
-        s.append(wedge(f"spout{i}", a, spout, beta, [(R*.55, H*.22), (R*.88, H*.55), (spout*1.04, H)], c, blend=R*.10))
+        s.append(wedge(f"spout{i}", a, spout, beta, [(R*.55, H*.22), (R*.88, H*.55), (spout*1.04, H)], c, z0=R*.55, blend=R*(.10 if len(angles) == 1 else .06)))
     s.append(turn("hollow", [(0, H*.34), (R*.45, H*.37), (R*.70, H*.56), (R*.81, H*.80), (R*.83, H*1.0), (R*.84, H*1.3)], cd, mode="sub"))
     t = R*.13
     for i, a in enumerate(angles):
-        s.append(wedge(f"channel{i}", a, spout-t/sn(beta), beta, [(R*.45, H*.45), (R*.70, H*.60), (spout, H*.90), (spout*1.1, H*1.3)], cd, mode="sub", blend=R*.06))
+        s.append(wedge(f"channel{i}", a, spout-t/sn(beta), beta, [(R*.45, H*.45), (R*.70, H*.60), (spout, H*.90), (spout*1.1, H*1.3)], cd, z0=R*.55, mode="sub", blend=R*.04))
     return s
 def wick(angles, R, H, spout):
     out, socks = [], []
     for i, a in enumerate(angles):
-        p0, p1 = ((R*.20 if len(angles) == 1 else R*.66), H*.45), (spout*.90, H*1.05)
+        p0, p1 = ((R*.20 if len(angles) == 1 else R*.64), H*.40), (spout*.90, H*1.02)
         out.append({"name": f"wick{i}", "brush": "cylinder", "from": at_(a, *p0), "to": at_(a, *p1), "radius": r4(R*.05), "color": WICK, "round": .5, "blend": 0})
         out.append(ball(f"char{i}", at_(a, *p1), R*.105, "#3a3026"))
         socks.append(at_(a, p1[0], p1[1]+R*.03))
@@ -107,7 +107,7 @@ def wick(angles, R, H, spout):
 
 @design("lighting/diya")
 def diya():
-    R, H, sp = .14, .115, .22
+    R, H, sp = .14, .115, .208
     s = lamp_clay([0], R, H, sp, TC, TC_L, TC_D)
     s += [hoop("rim_bead", H*.73, R*.955, .009, TC_L), ball("notch", [0, H*.60, 0], [.013, .013, .016], TC_D, mode="sub", repeat=rad(34, r4(R*.915)))]
     w, so = wick([0], R, H, sp)
@@ -239,8 +239,8 @@ def spice_box():
         heap = [turn("heap", [(r-.006, .045), (r-.006, .090), (r*.68, .104), (r*.36, .114), (0, .119)], c)]
         big = nm in ("cardamom", "coriander", "chili", "mustard")
         if nm != "turmeric" and nm != "masala":
-            n1 = 7 if big else 9
-            for j, (rr, yy, n) in enumerate(((r*.66, .104, n1), (r*.34, .113, 5))):
+            n1 = 6 if big else 7
+            for j, (rr, yy, n) in enumerate(((r*.66, .104, n1), (r*.30, .113, 3))):
                 for k in range(n):
                     b = 360*k/n+rnd.uniform(-14, 14)+j*20
                     heap.append(ball(f"g{j}_{k}", [rr*sn(b)*rnd.uniform(.85, 1.1), yy+rnd.uniform(-.001, .003), rr*cs(b)*rnd.uniform(.85, 1.1)], [.017, .012, .017] if big else [.013, .01, .013], c))

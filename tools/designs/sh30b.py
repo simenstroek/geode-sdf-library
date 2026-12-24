@@ -7,7 +7,7 @@ def ewer_mughal():
     s = [turn("foot", [(.052, 0), (.055, .008), (.044, .016), (.028, .03), (.032, .046)], BR), hoop("foot_bead", .008, .053, .012, BR_L),
          turned("body", f, .04, .232, BR, k=22), hoop("waist", .044, .033, .012, BR_L), hoop("belly_band", .10, f(.10)-.001, .007, BR_L), hoop("shoulder", .132, f(.132), .009, BR_L),
          hoop("neck_ring", .185, f(.185), .012, BR_L), hoop("lip", .232, .033, .012, BR_L),
-         ball("petal", [0, .070, 0], [.017, .046, .009], BR_L, repeat=rad(16, r4(f(.07)-.002))),
+         ball("petal", [0, .072, 0], [.018, .034, .008], BR_L, repeat=rad(16, r4(f(.072)-.003))),
          cavity(f, .06, .232, .008, BR_IN, floor=.055)]
     spout = [spl("spout", [P(-.055, .068, 0, .02), P(-.09, .075, 0, .014), P(-.105, .11, 0, .0115), P(-.096, .17, 0, .0105), P(-.10, .215, 0, .01), P(-.128, .248, 0, .01)], BR, blend=.006),
              rod("tip", (-.122, .244, 0), (-.146, .25, 0), .010, BR_L)]
@@ -26,8 +26,11 @@ def mortar_granite():
             turn("bowl", [(.14, .06), (.175, .09), (.198, .135), (.205, .19), (.205, .205)], G), turn("band", [(.215, .20), (.222, .212), (.222, .285), (.212, .30)], GL),
             turn("cavity", [(0, .098), (.075, .108), (.125, .14), (.152, .20), (.160, .285), (.172, .305), (.19, .33)], GD, mode="sub")]
     rnd = random.Random(3); specks = []
-    for i, (y, r, n) in enumerate(((.025, .157, 13), (.12, .191, 17), (.165, .202, 23), (.232, .2215, 19), (.268, .2215, 21))):
-        specks.append(grp(f"s{i}", [ball("s", [0, y, 0], [.017, .012, .006], "#5a5d57" if i % 2 else "#b4b6ad", repeat=rad(n, r4(r-.0015)))], rotate=[0, rnd.uniform(0, 30), 0]))
+    surf = lambda y: .157 if y < .055 else .175+(y-.09)*.6 if y < .135 else .2015 if y < .2 else .222
+    for k in range(64):
+        y = rnd.uniform(.015, .05) if k < 8 else rnd.uniform(.095, .285)
+        a = rnd.uniform(0, 360)
+        specks.append(ball(f"s{k}", at_(a, surf(y)-.0022, y), [rnd.uniform(.012, .022), rnd.uniform(.009, .016), .007], "#5a5d57" if k % 3 else "#babcb3", rotate=[0, r4(a), 0]))
     a, b = (-.055, .145, .02), (.235, .43, .02)
     d = [q-p for p, q in zip(a, b)]; n = math.sqrt(sum(v*v for v in d)); u = [v/n for v in d]
     at = lambda t: tuple(p+v*t for p, v in zip(a, u))
@@ -92,7 +95,7 @@ def tandoor():
     for i in range(9):
         a = rnd.uniform(35, 325); y = rnd.uniform(.36, .56)
         s.append(ball(f"daub{i}", at_(a, f(y)-.028, y), [.13, .09, .07], CD if i % 3 == 0 else CL, rotate=[0, r4(a), 0], blend=.02) if False else
-                 grp(f"daub{i}", [ball("d", [0, 0, f(y)-.024], [rnd.uniform(.09, .15), rnd.uniform(.05, .09), .06], CD if i % 3 == 0 else CL)], at=[0, r4(y), 0], rotate=[0, r4(a), 0], blend=.015))
+                 grp(f"daub{i}", [ball("d", [0, 0, f(y)-.024], [rnd.uniform(.09, .15), rnd.uniform(.05, .09), .06], C)], at=[0, r4(y), 0], rotate=[0, r4(a), 0], blend=.015))
     about = "Mass: a tall thick-walled clay jar oven on a mud plinth, open mouth with a heavy rim. Added: two thumb-pressed clay bands, hand-patted daubs, an arched surround for the draught hole. Cut: the sooty inside and the draught hole."
     return about, tags("oven", ["tandoor", "clay oven", "tandoori oven", "naan oven", "bread oven"], "ground", {"Clay": M("clay", hollow=True)},
                        sockets={"fire": sock("fire", [0, .14, 0], .4), "smoke": sock("smoke", [0, .9, 0], .3)}, setting=["kitchen", "village", "street"]), [L("Clay", s, .95)]
@@ -108,17 +111,17 @@ def samosa(n, at, rot, c, cd, R=.112):
     body = grp("body", [box("base", [0, h/2, 0], [R*2.6, h, R*2.6], c), cut(0, 0), cut(1, 120), cut(2, 240)])
     kids = [body]
     top = (0, h*.93, 0); cor = (R*.93*sn(60), .006, R*.93*cs(60))
-    for i in range(1, 8):
-        t = i/8
-        kids.append(ball(f"crimp{i}", [top[0]+(cor[0]-top[0])*t, top[1]+(cor[1]-top[1])*t, top[2]+(cor[2]-top[2])*t], [.019, .019, .019], cd))
-    for i, (a, t) in enumerate(((0, .35), (130, .28), (245, .45), (180, .55))):
+    for i in range(1, 6):
+        t = i/6
+        kids.append(ball(f"crimp{i}", [top[0]+(cor[0]-top[0])*t, top[1]+(cor[1]-top[1])*t, top[2]+(cor[2]-top[2])*t], [.023, .023, .023], cd))
+    for i, (a, t) in enumerate(((0, .35), (130, .28))):
         rr = (d-h*t*sn(th))/cs(th)
         kids.append(ball(f"blister{i}", at_(a, rr-.004, h*t), [.03, .022, .014], cd, rotate=[0, a, 0]))
     return grp(n, kids, at=at, rotate=rot)
 
 @design("food/samosas")
 def samosas():
-    C, CD, C2 = "#d9963b", "#a9611f", "#cd8630"
+    C, CD, C2 = "#e8ae50", "#b36c24", "#dc9a3e"
     ring_ = [samosa(f"s{i}", P(.142*sn(a), .016, .142*cs(a)), [0, a+180+j, 0], C if i % 2 else C2, CD) for i, (a, j) in enumerate(((15, 10), (87, -15), (160, 5), (232, 20), (305, -8)))]
     top = [samosa("t0", [-.03, .072, .015], [8, 40, 10], C, CD), samosa("t1", [.06, .07, -.035], [-10, 160, -14], C2, CD), samosa("c", [0, .016, 0], [0, 90, 0], C2, CD)]
     about = "Mass: a wide brass plate with a rolled rim. Added: a heap of eight plump samosas, five round and three in the middle: rounded three-cornered pastries with a crimped seam of beads and browned blisters."
@@ -175,7 +178,7 @@ def sweets_ladoo():
 def basket(R0, R1, H, n, rows, c, cl, cd, t=.016, ties=16):
     """Flared woven basket: floor radius R0, mouth radius R1, height H: a thin turned wall with staggered weft lumps inside and out, a bound rim."""
     f = nspline([(0, R0), (H*.3, R0+(R1-R0)*.52), (H*.65, R0+(R1-R0)*.84), (H, R1)])
-    s = [turned("wall", f, 0, H, cd, k=14), turn("hollow", [(0, t)]+[(f(y)-t, y) for y in [t+(H-t)*i/8 for i in range(9)]]+[(R1-t+.004, H+.05)], cd, mode="sub"),
+    s = [turned("wall", f, 0, H, cd, k=14), turn("hollow", [(0, t)]+[(f(y)-t, y) for y in [t+.004+(H-t-.004)*i/8 for i in range(9)]]+[(R1-t+.004, H+.05)], cd, mode="sub"),
          hoop("foot", .007, R0, .016, c)]
     rh = (H-.02)/rows
     for i in range(rows):
@@ -210,7 +213,7 @@ def mangoes():
         fr[k].append(grp(f"m{i}", [ball("big", [-.006, 0, 0], [.084, .07, .064], c), ball("tip", [.022, -.006, 0], [.064, .048, .048], c, blend=.022)], at=[x, y, z], rotate=[0, r4(yaw), tilt]))
         stems.append(grp(f"stem{i}", [cyl("s", [-.046, .006, 0], .0055, .016, "#5b4a22", axis="x", round=.3)], at=[x, y, z], rotate=[0, r4(yaw), tilt]))
     for i, (p, yaw, tilt) in enumerate((((.045, .185, .02), -25, 12), ((-.035, .18, -.025), 150, 16), ((.012, .182, -.045), 80, 14))):
-        leaves.append(grp(f"leaf{i}", [ball("blade", [0, 0, 0], [.09, .01, .042], "#4d7a2c"), box("rib", [0, .007, 0], [.085, .006, .005], "#6f9a3c")], at=P(*p), rotate=[0, yaw, tilt]))
+        leaves.append(grp(f"leaf{i}", [ball("blade", [0, 0, 0], [.096, .012, .062], "#4d7a2c"), box("rib", [0, .008, 0], [.085, .006, .007], "#6f9a3c")], at=P(*p), rotate=[0, yaw, tilt]))
     stems.append(cyl("twig", [.004, .192, 0], .006, .036, "#5b4a22", round=.3))
     about = "Mass: a small flared woven basket. Added: ten mangoes heaped in three tiers, yellow, orange-red and green, each a fat lopsided oval with a stalk, and three leaves on a twig on top."
     layers = [L("Bamboo", b, .75), L("Fruit", fr["y"], .45), L("Fruit_red", fr["r"], .45), L("Fruit_green", fr["g"], .45), L("Wood", stems, .8), L("Leaf", leaves, .7)]

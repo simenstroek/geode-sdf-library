@@ -344,7 +344,8 @@ def capital_brackets():
             grp("rebate", [box("r", [.17, .14, .17], [.07, .3, .07], CD, mirror="xz")], mode="sub")]
     arm = [grp("web", [bx("block", .14, .41, .34, .70, -.085, .085, C), disc("hollow", .47, .31, .23, -.2, .2, C, mode="sub")]),
            disc("roll", .385, .60, .095, -.10, .10, CL_, round=.1), disc("roll_low", .215, .39, .068, -.095, .095, CL_, round=.1),
-           grp("eyes", [ringz("a", .385, .60, .062, .040, .085, .2, CD), ringz("b", .215, .39, .044, .026, .08, .2, CD)], mode="sub", mirror="z"),
+           grp("eyes", [ringz("a", .385, .60, .068, .050, .082, .2, CD, gap=(-.06, .0, .03)), ringz("a2", .378, .60, .034, .018, .082, .2, CD, gap=(.03, .0, .02)), ringz("b", .215, .39, .046, .030, .078, .2, CD, gap=(.04, .02, .02)),
+                         ringz("sweep", .47, .31, .29, .268, .07, .2, CD), ringz("sweep2", .47, .31, .33, .312, .07, .2, CD)], mode="sub", mirror="z"),
            bx("step1", .12, .47, .69, .735, -.10, .10, CL_), bx("step2", .12, .515, .73, .775, -.12, .12, C), bx("step3", .12, .55, .77, .80, -.13, .13, CD),
            turned("drop", [(0, .55), (.018, .56), (.045, .60), (.02, .625), (.035, .645), (.05, .66), (.05, .70), (0, .701)], CL_)]
     arm[-1] = grp("drop_at", [arm[-1]], at=[.47, 0, 0])
@@ -372,6 +373,12 @@ def bracket_wood_carved():
     for i, (z, y, r, gx, gy) in enumerate(((.20, .66, .098, .05, -.05), (.37, .725, .065, -.04, -.04), (.165, .50, .062, .03, .045), (.50, .75, .04, -.02, -.025), (.135, .385, .04, .02, .03))):
         carve.append(grp(f"curl{i}", [cx("o", 0, 0, r, -T-.022, T+.022, WL), cx("i", 0, 0, r*.66, -.2, .2, WL, mode="sub"), cx("g", gy, gx, r*.55, -.2, .2, WL, mode="sub")], at=R([0, y, z])))
         carve.append(cx(f"dot{i}", y, z, r*.33, -T-.016, T+.016, WL, round=.2))
+    pts = [(.66-.47*cos(t), .14+.47*sin(t)) for t in (12, 34, 56, 78)]
+    lip = grp("lip", [cx("o", .14, .66, .515, -T-.02, T+.02, WL), *[cx(f"lo{i}", y, z, .128, -T-.02, T+.02, WL) for i, (z, y) in enumerate(pts)],
+                      cx("i", .14, .66, .47, -.3, .3, WL, mode="sub"), *[cx(f"li{i}", y, z, .098, -.3, .3, WL, mode="sub") for i, (z, y) in enumerate(pts)],
+                      bx("clip", -.2, .2, .20, .83, .085, .66, WL, mode="intersect")])
+    carve.append(lip)
+    carve.append(grp("piercing", [cx(f"h{i}", y, z, r, -.3, .3, WD) for i, (z, y, r) in enumerate(((.285, .775, .026), (.135, .735, .03), (.135, .585, .024), (.46, .775, .022), (.13, .45, .02)))], mode="sub"))
     buds = [bud("bud_end", .68, .60, 1.05), bud("bud_low", .17, .03, .8)]
     sh = [grp("brace", brace), *trim, *carve, *buds]
     about = ("Mass: a wall plate, a projecting top beam and a brace between them, back on z 0, looking out along +z. Cut: the brace soffit is a quarter round with four lobes. Carved: raised curls on both sides of the web. Added: a turned hanging bud under the beam end and one at the foot.")
@@ -381,20 +388,20 @@ def bracket_wood_carved():
 @design("doors/doorway_marble_pointed")
 def doorway_marble_pointed():
     a, y0, h = .70, 1.68, .86
-    def arch(n, g, z0, z1, c, **k): return pointed(n, a+g, y0, h+g*1.25, -.1, z1-z0, c, z=(z0+z1)/2, **k)
-    body = [bx("frame", -1.08, 1.08, 0, 2.80, -.30, .30, MAR), arch("opening", 0, -.6, .6, MAR, mode="sub")]
-    body += [bx("field", -.93, .93, 0, 2.66, .265, .4, MAR_D, mode="sub", mirror="z"), grp("arch_band", [arch("o", .17, -.29, .29, MAR), arch("i", 0, -.6, .6, MAR, mode="sub")]),
-             grp("arch_bead", [arch("o", .115, -.325, .325, MAR_L), arch("i", .055, -.6, .6, MAR_L, mode="sub")]),
-             grp("arch_lip", [arch("o", .03, -.31, .31, MAR_L), arch("i", -.012, -.6, .6, MAR_L, mode="sub")])]
+    def arch(n, g, z0, z1, c, **k): return pointed(n, a+g, y0, h+g*1.25, 0 if n == "o" else -.1, z1-z0, c, z=(z0+z1)/2, **k)
+    body = [bx("frame", -1.08, 1.08, 0, 2.80, -.32, .32, MAR), arch("opening", 0, -.6, .6, MAR, mode="sub")]
+    body += [bx("field", -.93, .93, 0, 2.66, .297, .4, MAR_D, mode="sub", mirror="z"), grp("arch_band", [arch("o", .17, -.32, .32, MAR), arch("i", 0, -.6, .6, MAR, mode="sub")]),
+             grp("arch_bead", [arch("o", .115, -.35, .35, MAR_L), arch("i", .055, -.6, .6, MAR_L, mode="sub")]),
+             grp("arch_lip", [arch("o", .03, -.336, .336, MAR_L), arch("i", -.012, -.6, .6, MAR_L, mode="sub")])]
     deco = []
     for s in (1, -1):
         petals = [grp(f"p{k}", [ball("p", [0, .062, 0], [.052, .095, .05], MAR_L)], rotate=[0, 0, 45*k]) for k in range(8)]
-        deco.append(grp(f"rose{s}", petals+[disc("eye", 0, 0, .035, -.02, .04, MAR)], at=[s*.68, 2.43, .27]))
-    deco.append(ball("tip", [0, y0+h+.15, .29], [.085, .17, .08], MAR_L))
-    jamb = [bx("edge", .93, 1.08, 0, 2.80, .27, .325, MAR_L, .1), cyl("colonnette", [.80, .94, .29], .05, 1.42, MAR_L), bx("col_base", .73, .90, 0, .24, .25, .35, MAR, .1),
-            cyl("col_ring", [.80, .29, .29], .068, .06, MAR, round=.5), cyl("col_ring2", [.80, 1.57, .29], .066, .05, MAR, round=.5), bx("col_cap", .72, .89, 1.63, 1.72, .25, .35, MAR, .1),
-            bx("plinth", .70, 1.11, 0, .20, .2, .35, MAR_D, .03)]
-    deco += [grp("jambs", [grp("right", jamb, mirror="x")]), bx("head_edge", -1.08, 1.08, 2.66, 2.75, .27, .325, MAR_L, .1)]
+        deco.append(grp(f"rose{s}", petals+[disc("eye", 0, 0, .035, -.02, .04, MAR)], at=[s*.68, 2.43, .30]))
+    deco.append(ball("tip", [0, y0+h+.15, .32], [.085, .17, .08], MAR_L))
+    jamb = [bx("edge", .93, 1.08, 0, 2.80, .29, .345, MAR_L, .1), cyl("colonnette", [.80, .94, .315], .05, 1.42, MAR_L), bx("col_base", .73, .90, 0, .24, .25, .375, MAR, .1),
+            cyl("col_ring", [.80, .29, .315], .068, .06, MAR, round=.5), cyl("col_ring2", [.80, 1.57, .315], .066, .05, MAR, round=.5), bx("col_cap", .72, .89, 1.63, 1.72, .25, .375, MAR, .1),
+            bx("plinth", .70, 1.11, 0, .38, .2, .36, MAR_D, .03)]
+    deco += [grp("jambs", [grp("right", jamb, mirror="x")]), bx("head_edge", -1.08, 1.08, 2.66, 2.75, .29, .345, MAR_L, .1)]
     sh = body+[grp("faces", deco, mirror="z"), bx("cornice", -1.14, 1.14, 2.80, 2.86, -.33, .33, MAR_L, .05), bx("cornice_top", -1.17, 1.17, 2.855, 2.91, -.345, .345, MAR, .05)]
     about = ("Mass: a white marble frame .6 m deep. Cut: a pointed arch opening 1.4 wide and 2.54 high, sunk spandrel field. Added: a stepped arch moulding with beads and a bud at the apex, two eight petal rosettes, jamb colonnettes with bases and capitals, a cornice. Both faces alike.")
     return about, tags("door", ["marble doorway", "pointed arch door", "archway", "mughal arch", "doorway"], "opening", {"Marble": CARVED("marble")}, setting=["palace", "temple"],
@@ -403,9 +410,9 @@ def doorway_marble_pointed():
 @design("doors/door_haveli_blue")
 def door_haveli_blue():
     F, FL, FD = "#2f5a86", "#4a7aa6", "#25476b"; P, PL, PD = "#3f86b4", "#56a0c8", "#2c6288"
-    fr = [bx("jamb", .60, .80, 0, 2.14, -.29, .29, F, .02), bx("head", -.80, .80, 1.98, 2.17, -.29, .29, F, .02)]
+    fr = [bx("jamb", .60, .80, 0, 2.14, -.30, .30, F, .02), bx("head", -.80, .80, 1.98, 2.17, -.30, .30, F, .02)]
     face = [bx("outer_bead", .755, .805, .24, 2.14, .27, .325, FL, .2), bx("inner_bead", .60, .65, .24, 2.03, .27, .32, FL, .2),
-            bx("block", .585, .825, 0, .25, .2, .35, FD, .05), bx("corner", .585, .825, 1.975, 2.21, .25, .335, FD, .05)]
+            bx("block", .585, .825, 0, .38, .2, .36, FD, .05), bx("corner", .585, .825, 1.975, 2.21, .25, .335, FD, .05)]
     for i in range(8):
         face.append(ball(f"leaf{i}", [.703, .40+i*.20, .29], [.085, .15, .055], FL))
         face.append(ball(f"bead{i}", [.703, .50+i*.20, .29], [.05, .05, .05], FL))
@@ -413,7 +420,7 @@ def door_haveli_blue():
         face += [ringz(f"ro_{c_}", x, y, .085, .055, .32, .35, FL), disc("boss", x, y, .03, .31, .355, FL, round=.3)]
     head = [bx("head_bead", -.60, .60, 2.03, 2.065, .27, .32, FL, .2)]
     head += [ball(f"tooth{i}", [-.50+i*.125, 2.115, .29], [.085, .085, .055], FL) for i in range(9)]
-    fr += [grp("fronts", [grp("side", face, mirror="x"), *head], mirror="z"), grp("jr", [bx("jm", .60, .80, 0, 2.14, -.29, .29, F, .02)], mirror="x"),
+    fr += [grp("fronts", [grp("side", face, mirror="x"), *head], mirror="z"), grp("jr", [bx("jm", .60, .80, 0, 2.14, -.30, .30, F, .02)], mirror="x"),
            bx("cornice", -.86, .86, 2.16, 2.22, -.32, .32, FL, .1), bx("cornice_top", -.90, .90, 2.215, 2.28, -.345, .345, F, .1)]
     fr = [q for q in fr if q["name"] != "jamb"]
     def leaf(s):
@@ -445,19 +452,26 @@ def bars(n, ang, pitch, count_, w, z0, z1, c, ln=2.4):
     return grp(n, [box("bar", [0, 0, r4((z0+z1)/2)], R([ln, w, z1-z0]), c, repeat=lin(1, count_, 1, 0, pitch, 0))], rotate=[0, 0, ang])
 def star_jali(x0, x1, y0, y1, d, c, cl):
     """Star and hexagon lattice (three bar families that never meet in one point)."""
-    p = .19; w = .030
-    kids = [grp("web", [bars("h", 0, p, 12, w, -d/2, d/2, c), bars("a", 60, p, 12, w, -d/2+.004, d/2-.004, cl), bars("b", 120, p, 12, w, -d/2+.008, d/2-.008, c)], at=[0, r4((y0+y1)/2), 0]),
+    p = .21; w = .028; ax = 2*p/math.sqrt(3); ym = (y0+y1)/2
+    star = grp("star", [box(f"sp{k}", [0, 0, 0], R([p+.01, w*.62, d*.7]), cl, rotate=[0, 0, a]) for k, a in enumerate((30, 90, 150))]+[grp("hex", [S("polygon", "h", [0, 0, 0], R([.085, d*.9, .085]), c, points=6, axis="z")])])
+    kids = [grp("stars_a", [star], at=[0, r4(ym), 0], repeat=lin(5, 5, 1, ax, 2*p, 0)), grp("stars_b", [star], at=[0, r4(ym), 0], repeat=lin(6, 4, 1, ax, 2*p, 0)),
+            grp("web", [bars("h", 0, p, 12, w, -d/2, d/2, c), bars("a", 60, p, 12, w, -d/2+.004, d/2-.004, cl), bars("b", 120, p, 12, w, -d/2+.008, d/2-.008, c)], at=[0, r4((y0+y1)/2), 0]),
             bx("clip", x0, x1, y0, y1, -d, d, c, mode="intersect")]
     return grp("jali", kids)
 def flower_jali(x0, x1, y0, y1, d, c, cl, p=.30):
     ym = (y0+y1)/2; nx = int(round((x1-x0)/p))+1; ny = int(round((y1-y0)/p))+1; w = .024
-    petals = [grp(f"p{k}", [ball("p", [0, .052, 0], [.040, .076, d*.95], cl)], rotate=[0, 0, 45*k]) for k in range(8)]
-    rose = grp("rose", petals+[disc("eye", 0, 0, .026, -d*.55, d*.55, c, round=.2)])
+    rep_ = lin(nx, ny, 1, p, p, 0); rose = []
+    for k, (u, v) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
+        rose.append(ball(f"p{k}", R([u*.052, ym+v*.052, 0]), R([.076 if u else .042, .076 if v else .042, d*.95]), cl, repeat=rep_))
+        sx, sy = (1, 1, -1, -1)[k], (1, -1, 1, -1)[k]
+        rose.append(ball(f"q{k}", R([sx*.034, ym+sy*.034, 0]), R([.046, .046, d*.8]), cl, repeat=rep_))
+    rose.append(disc("eye", 0, ym, .024, -d*.55, d*.55, c, round=.2, repeat=rep_))
+    rose.append(disc("knot", 0, ym, .036, -d*.45, d*.45, cl, round=.2, repeat=lin(nx-1, ny-1, 1, p, p, 0)))
     web = [bars("h", 0, p, ny, w, -d*.36, d*.36, c), grp("v", [box("bar", [0, 0, 0], R([w, 2.4, d*.68]), c, repeat=lin(nx, 1, 1, p, 0, 0))]),
            bars("d1", 45, p/math.sqrt(2), 14, w*.8, -d*.3, d*.3, c), bars("d2", -45, p/math.sqrt(2), 14, w*.8, -d*.32, d*.32, c),
-           grp("roses", [rose], repeat=lin(nx, ny, 1, p, p, 0))]
-    return grp("jali", [grp("web", web, at=[0, r4(ym), 0]), bx("clip", x0, x1, y0, y1, -d, d, c, mode="intersect")])
-def screen_frame(w, h, c, cl, cd, d=.56):
+           ]
+    return grp("jali", [grp("web", web, at=[0, r4(ym), 0]), grp("roses", rose), bx("clip", x0, x1, y0, y1, -d, d, c, mode="intersect")])
+def screen_frame(w, h, c, cl, cd, d=.60):
     a = w/2
     return [grp("frame", [bx("o", -a, a, 0, h, -d/2, d/2, c), bx("i", -a+.12, a-.12, .12, h-.12, -d, d, c, mode="sub"),
                           grp("rebate", [bx("o", -a+.035, a-.035, .035, h-.035, d/2-.03, d, cd), bx("i", -a+.085, a-.085, .085, h-.085, 0, d, cd, mode="sub")], mode="sub", mirror="z")]),
@@ -466,35 +480,35 @@ def screen_frame(w, h, c, cl, cd, d=.56):
 @design("windows/jali_star")
 def jali_star():
     sh = screen_frame(1.46, 1.80, RED, RED_L, RED_D)+[star_jali(-.595, .595, .135, 1.665, .08, RED, RED_L)]
-    about = ("Mass: a red sandstone frame .56 m deep with a moulded face. Screen: an exact star and hexagon lattice of three bar families at 60 degrees, pierced right through, in a bead frame.")
+    about = ("Mass: a red sandstone frame .6 m deep with a moulded face. Screen: an exact star and hexagon lattice of three bar families at 60 degrees, pierced right through, in a bead frame.")
     return about, tags("window", ["jali", "stone screen", "lattice window", "star screen", "pierced screen"], "opening", {"Stone": CARVED("sandstone")}, setting=["palace", "temple"],
                        cut={"shape": "rect", "at": [0, .065, 0], "size": [1.34, 1.67]}), [L("Stone", sh, .75)]
 
 @design("windows/jali_flower")
 def jali_flower():
     sh = screen_frame(1.46, 1.78, MAR, MAR_L, MAR_D)+[flower_jali(-.595, .595, .135, 1.645, .08, MAR, MAR_L)]
-    about = ("Mass: a white marble frame .56 m deep with a moulded face. Screen: a square grid with diagonals, an eight petal flower at every crossing, pierced right through, in a bead frame.")
+    about = ("Mass: a white marble frame .6 m deep with a moulded face. Screen: a square grid with diagonals, an eight petal flower at every crossing, pierced right through, in a bead frame.")
     return about, tags("window", ["jali", "marble screen", "flower screen", "lattice window", "pierced screen"], "opening", {"Marble": CARVED("marble")}, setting=["palace", "temple"],
                        cut={"shape": "rect", "at": [0, .065, 0], "size": [1.34, 1.65]}), [L("Marble", sh, .4)]
 
 @design("windows/window_jali_pointed")
 def window_jali_pointed():
-    y0 = 1.0
+    y0 = .90
     def arch(n, a, h, ybot, z0, z1, c, **k): return pointed(n, a, y0, h, ybot, z1-z0, c, z=(z0+z1)/2, **k)
-    fr = [grp("frame", [arch("o", .61, .70, 0, -.28, .28, BUFF), arch("i", .46, .53, .15, -.6, .6, BUFF, mode="sub"),
-                        grp("rebate", [arch("o", .555, .64, .06, .245, .5, BUFF_D), arch("i", .50, .58, .11, 0, .6, BUFF_D, mode="sub")], mode="sub", mirror="z")]),
-          grp("bead", [arch("o", .475, .545, .135, -.075, .075, BUFF_L), arch("i", .43, .50, .18, -.6, .6, BUFF_L, mode="sub")]),
+    fr = [grp("frame", [arch("o", .59, .82, 0, -.30, .30, BUFF), arch("i", .45, .66, .15, -.6, .6, BUFF, mode="sub"),
+                        grp("rebate", [arch("o", .535, .76, .06, .265, .5, BUFF_D), arch("i", .49, .71, .11, 0, .6, BUFF_D, mode="sub")], mode="sub", mirror="z")]),
+          grp("bead", [arch("o", .465, .675, .135, -.075, .075, BUFF_L), arch("i", .42, .63, .18, -.6, .6, BUFF_L, mode="sub")]),
           bx("sill", -.64, .64, 0, .07, -.305, .305, BUFF_L, .1)]
     web = grp("jali", [grp("web", [bars("a", 45, .145, 14, .032, -.04, .04, BUFF_L), bars("b", -45, .145, 14, .032, -.036, .036, BUFF)], at=[0, .83, 0]),
-                       grp("clip", [arch("c", .445, .515, .16, -.1, .1, BUFF)], mode="intersect")])
-    about = ("Mass: a buff stone frame with a pointed arch head, .56 m deep, with a sill and a moulded face. Screen: a diamond lattice pierced right through, in a bead frame.")
+                       grp("clip", [arch("c", .435, .645, .16, -.1, .1, BUFF)], mode="intersect")])
+    about = ("Mass: a buff stone frame with a pointed arch head, .6 m deep, with a sill and a moulded face. Screen: a diamond lattice pierced right through, in a bead frame.")
     return about, tags("window", ["pointed window", "jali window", "lattice window", "arched window", "stone window"], "opening", {"Stone": CARVED("sandstone")}, setting=["palace", "temple", "home"],
-                       cut={"shape": "pointed", "at": [0, .07, 0], "size": [1.08, 1.555], "rise": .625}), [L("Stone", fr+[web], .65)]
+                       cut={"shape": "pointed", "at": [0, .07, 0], "size": [1.04, 1.56], "rise": .73}), [L("Stone", fr+[web], .65)]
 
 @design("windows/window_shutters_indian")
 def window_shutters_indian():
     W, WL, WD = TEAK, TEAK_L, TEAK_D
-    fr = [grp("frame", [bx("o", -.57, .57, .08, 1.42, -.28, .28, W, .02), bx("i", -.44, .44, .20, 1.30, -1, 1, W, mode="sub")])]
+    fr = [grp("frame", [bx("o", -.57, .57, .08, 1.42, -.30, .30, W, .02), bx("i", -.44, .44, .20, 1.30, -1, 1, W, mode="sub")])]
     face = [grp("pil", [cyl("shaft", [.505, .75, .285], .036, 1.02, WL), bx("base", .45, .56, .20, .32, .27, .325, WL, .2), ball("swell", [.505, .37, .285], [.10, .12, .09], WL),
                         cyl("ring", [.505, .45, .285], .05, .035, W, round=.5), cyl("ring2", [.505, 1.12, .285], .05, .035, W, round=.5), bx("cap", .44, .57, 1.19, 1.30, .27, .33, WL, .1)], mirror="x"),
             grp("blocks", [bx("top", .46, .66, 1.30, 1.47, .24, .325, WL, .05), ringz("tr", .56, 1.385, .055, .033, .30, .34, WD), disc("td", .56, 1.385, .018, .3, .34, W),
@@ -529,7 +543,7 @@ def window_shutters_indian():
             go(q); return q
         return [flip(q) for q in wood], [flip(q) for q in iron]
     wr, ir = mirrored(1); wl, il = mirrored(-1)
-    about = ("Mass: a carved teak window frame .56 m deep: turned pilasters, a carved head with a flower crest, rosette corner blocks and a moulded sill. Two shutter leaves, each with two pierced diamond lattice panels, iron hinge straps and ring pulls.")
+    about = ("Mass: a carved teak window frame .6 m deep: turned pilasters, a carved head with a flower crest, rosette corner blocks and a moulded sill. Two shutter leaves, each with two pierced diamond lattice panels, iron hinge straps and ring pulls.")
     lay = {"Wood": CARVED("teak"), "Wood_leaf_l": M("teak"), "Wood_leaf_r": M("teak"), "Metal_leaf_l": M("iron"), "Metal_leaf_r": M("iron")}
     parts = {"leaf_l": {"layers": ["Wood_leaf_l", "Metal_leaf_l"], "joint": "hinge", "pivot": [-.44, .2, .06], "axis": [0, 1, 0]},
              "leaf_r": {"layers": ["Wood_leaf_r", "Metal_leaf_r"], "joint": "hinge", "pivot": [.44, .2, .06], "axis": [0, 1, 0]}}
@@ -551,13 +565,12 @@ def rail_about(s): return (f"Mass: a base rail, a top rail .92 high and two post
 
 @design("stairs/railing_jali_red")
 def railing_jali_red():
-    p = .205
     def hole(n, nx, ny, y):
-        kids = [box("sq", [0, 0, 0], [.098, .098, .4], RED_D, rotate=[0, 0, 45]), *[disc(f"l{k}", x, yy, .033, -.2, .2, RED_D) for k, (x, yy) in enumerate(((.05, 0), (-.05, 0), (0, .05), (0, -.05)))]]
-        return grp(n, [grp("h", kids)], at=[0, r4(y), 0], mode="sub", repeat=lin(nx, ny, 1, p, p, 0))
-    slab = grp("jali", [bx("slab", -.86, .86, .14, .815, -.038, .038, RED_L), hole("holes_a", 8, 3, .478), hole("holes_b", 7, 2, .478)])
+        return grp(n, [almond("h", [0, 0, 0], .048, .082, .4, RED_D)], at=[0, r4(y), 0], mode="sub", repeat=lin(nx, ny, 1, .17, .22, 0))
+    slab = grp("jali", [bx("slab", -.86, .86, .14, .815, -.038, .038, RED_L), hole("holes_a", 9, 3, .478), hole("holes_b", 10, 2, .478),
+                        disc("node", 0, .478, .027, -.048, .048, RED, round=.3, repeat=lin(10, 3, 1, .17, .22, 0))])
     sh = rail_frame(RED, RED_L, RED_D)+[slab, grp("panel_frame", [bx("o", -.85, .85, .14, .815, -.052, .052, RED), bx("i", -.805, .805, .178, .778, -1, 1, RED, mode="sub")])]
-    return rail_about("Screen: a red sandstone slab pierced with rows of four lobed openings in a staggered lattice, in a raised frame."), \
+    return rail_about("Screen: a red sandstone slab pierced with pointed oval openings in a staggered lattice with round bosses, in a raised frame."), \
         tags("railing", ["jali railing", "balustrade", "stone railing", "parapet", "lattice fence"], "ground", {"Stone": CARVED("sandstone")}, setting=["palace", "temple"]), [L("Stone", sh, .75)]
 
 @design("stairs/railing_jali_marble")
