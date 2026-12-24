@@ -2,6 +2,8 @@
 
 Goal: every type of the eight packs in `tools/culture_types.py`, then 12 to 15 architecture pieces per culture. The user is away: do not ask, note problems in STATE.md and go on.
 
+**Only these ten cultures (user, 24 Dec 2026):** Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Chinese, Indian. Another agent reworks the older packs: do not touch them.
+
 **No living people or animals, only statues (user, 24 Dec 2026).** Applies to every new type list and batch.
 
 - **Usage:** pause at 90% of the 5-hour window (stop builders, resume them after the reset). Start no new batch above 80%, so running ones can finish. The weekly limit does not matter.

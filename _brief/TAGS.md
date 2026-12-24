@@ -4,12 +4,20 @@ The library feeds a game where a player types a word, gets the closest asset, an
 
 **The rule: store only what you know and the shape cannot tell.** Size, weight, centre of mass and mirror symmetry are computed from the shape. Flammable, conducts, melts, density come from the material's entry in `vocab.json`. A chair being a seat, or a buttress being architecture, follows from the noun. Never tag any of these.
 
+## 0. One asset, or several?
+**If a player would type its name, it is an asset of its own. If it only makes sense as a piece of the bigger thing, it is a part.** An apple, a basket, a shoe or a candlestick is an asset. The lid of this chest is a part. When in doubt: a part.
+
+- **Never build the goods into the furniture.** A market stall is the bare stall. Its fruit and baskets are assets, and a **set** (section 7) puts them on it. The same goes for a laid table, a filled shelf or rack, a weapon stand and a cart with a load, also when the `type.json` brief names the contents: then build the bare thing and report which contents the set needs.
+- **Pairs are built once.** One shoe, one snowshoe, one drumstick; the set places it twice, mirrored if need be.
+- **What stays built in:** what does not come off in real life (books carved in a relief, a nailed sign), and heaps of small stuff: grain, coins, gravel or peppers are one solid mound, and the set lays a few loose ones on top.
+- A vehicle keeps its wheels as `spin` parts for now. Wheels as assets of their own come with the wheel sockets.
+
 ## 1. Layers (geometry: expensive to change later, so get it right first)
 1. **One material per layer.** Paper, rope and gilt are three layers, not one "Accent". Glowing coals (`embers`) and lit bulbs, tubes and panels (`lamp`) have their own layers.
    Exception: bits too small to act on their own (a wick, stitches, a painted mark) may stay with what they sit on.
-2. **A part that opens, turns or slides has its own layers**: door and hatch leaves, lids, drawers, wheels, buckets on a rope. Not handles, buttons or clock hands. So a chest is `Wood`, `Metal`, `Wood_lid`, `Metal_lid`. Its hinge straps move with it, so they are in `Metal_lid`.
+2. **A part that opens, turns, slides or comes off has its own layers**: door and hatch leaves, lids, corks, drawers, wheels, buckets on a rope. Two parts never share a layer, also not when they are of the same material: the game takes them apart by layer. Not handles, buttons or clock hands. So a chest is `Wood`, `Metal`, `Wood_lid`, `Metal_lid`. Its hinge straps move with it, so they are in `Metal_lid`.
 3. **Names:** `<Material>` or `<Material>_<part>`, each used once per asset. No `Accent`, `Trim` or `Ground` in new work: name the material. The kitbash names `Hull` and `Frame` stay, for one metal each.
-4. Blends and cuts act within one layer only. Whatever is one piece of material stays one layer, and a cut through two layers is repeated in both. A moving part still has to touch or overlap its neighbour by a few mm, or the build calls it floating.
+4. Blends and cuts act within one layer only. Whatever is one piece of material stays one layer, and a cut through two layers is repeated in both. A moving part still has to touch or overlap its neighbour by a few mm, or the build calls it floating. The game knows that parts of one asset overlap and does not push them apart.
 5. **Modelled solid but really hollow** (barrel, chest, house, bottle, engine casing, steel door, lamp post, metal trim that is really a slab through the body): do not carve the inside for this, put `"hollow": true` on the layer.
 6. **No liquids, flames or gases in the shape.** No water, potion, stew, fire, sparks, smoke, steam, plasma or magic glow: the game draws those, moving. Build the thing empty and unlit (the bowl, the wick, the chimney) and put a **socket** where the effect goes. Leave real room for it: a basin or a pot is hollowed out, a brazier has its coals. Solid stays solid: coals, ice, wax, crystal, a flame carved in stone.
 
@@ -48,7 +56,7 @@ In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
 | `sockets` | if it has any | Where a flame, liquid or gas goes, and where walls and corner posts meet (see below) |
 | `cut` | with mount `opening` | The hole a door or window makes in the wall it is placed in (see below) |
 | `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5` |
-| `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres |
+| `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres. `loose` is what lifts off and belongs to this one thing: a lid, a cork (see section 0) |
 
 Per layer:
 - `material` (must): one id from `vocab.json`, **the most specific one you are sure of**. `oak` if the design says oak, else `lumber`, else `wood`. A made-up detail is worse than a general word.
@@ -128,3 +136,27 @@ Assets made before 23 Dec 2026 may break section 1. In `meta.json` only, two key
 Some also have modelled flames, stew or water, in layers such as `Flame`. All three are refused in new work. When you redo such an asset, split it and write a fresh `tags` block.
 
 Good examples to copy (`tags` in their `meta.json`): `fantasy/architecture/doors/door_single_arch` (a hinged leaf, `cut`), `fantasy/architecture/walls/wall_stone` (wall ends), `fantasy/architecture/columns/pier_clustered` (a post), `fantasy/props/camp/campfire_cauldron` (`sockets`, `embers`, a loose part), `japanese/props/religious/komainu` (`depicts`), `roman/props/lighting/lucerna` (`contents`, `scale`).
+
+## 7. Sets: things that come together but are not one thing
+A set is a list of assets and where they stand. The player types "market stall" and gets all of it; from then on every apple is a thing of its own. A set has no shape, so nothing is built or judged: it is one file, `<culture>/sets/<id>.json`.
+
+    {"schema": 1,
+     "is": "stall",
+     "name": "Market stall with fruit",
+     "aka": ["market stall", "fruit stand"],
+     "setting": ["market"],
+     "items": [
+      {"asset": "<path of a bare stall>", "at": [0, 0, 0]},
+      {"asset": "<path of a basket>", "at": [-0.6, 0.82, 0.1]},
+      {"asset": "<path of an apple>", "at": [-0.55, 0.95, 0.12], "turn": [0, 40, 0]},
+      {"asset": "<path of a shoe>", "at": [0.4, 0, 0.9], "mirror": true}
+     ]}
+
+- `is`, `aka`, `setting`: as in section 2. `items`: the first is what the others stand on or belong to.
+- `asset`: the folder of a finished asset, from any culture. Something missing in the library is reported, not built into something else.
+- `at`: where the asset's own origin goes, in **real** metres. An asset that is modelled enlarged (`scale`) is placed at life size.
+- `turn`: degrees about x, then y, then z. Leave it out for none. Long things are modelled upright, so a knife on a table needs one.
+- `mirror`: `true` for the mirror image, left to right.
+- **At most about 30 items.** Everything rests on something, within a few mm, and nothing is pushed into its neighbour.
+
+Sets are new: `tools/tags.py` does not check them yet, and the game does not read them yet. Write none until the first one, a market stall, works.
