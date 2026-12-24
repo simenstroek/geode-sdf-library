@@ -1,0 +1,142 @@
+{
+ "id": "bicycle",
+ "name": "Bicycle",
+ "culture": "vehicles",
+ "category": "props/vehicles",
+ "brief": "Bicycle, about 0.6x1.1x1.7 m (width x height x depth, y up). Diamond frame, spoked wheels, chunky enough to survive meshing. Layers (name=material): Steel=steel; Leather_seat=leather; Rubber_grips=rubber; Plastic_pedals=plastic; Steel_handlebar=steel; Rubber_wheel_1=rubber; Steel_wheel_1=steel; Rubber_wheel_2=rubber; Steel_wheel_2=steel. Moving or loose parts: 2 wheels; pedals; handlebar.",
+ "layers": [
+  "Steel",
+  "Leather_seat",
+  "Rubber_grips",
+  "Plastic_pedals",
+  "Steel_handlebar",
+  "Rubber_wheel_1",
+  "Steel_wheel_1",
+  "Rubber_wheel_2",
+  "Steel_wheel_2"
+ ],
+ "dims_m": [
+  0.707,
+  1.097,
+  1.756
+ ],
+ "candidate": "c01",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "bicycle",
+  "aka": [
+   "bike",
+   "push bike",
+   "cycle"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Leather_seat": {
+    "material": "leather"
+   },
+   "Rubber_grips": {
+    "material": "rubber"
+   },
+   "Plastic_pedals": {
+    "material": "plastic"
+   },
+   "Steel_handlebar": {
+    "material": "steel"
+   },
+   "Rubber_wheel_1": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Steel_wheel_1": {
+    "material": "steel"
+   },
+   "Rubber_wheel_2": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Steel_wheel_2": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "street"
+  ],
+  "parts": {
+   "pedals": {
+    "layers": [
+     "Plastic_pedals"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.31,
+     -0.09
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "handlebar": {
+    "layers": [
+     "Steel_handlebar",
+     "Rubber_grips"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.68,
+     0.355
+    ],
+    "axis": [
+     0,
+     0.95,
+     -0.31
+    ]
+   },
+   "wheel_1": {
+    "layers": [
+     "Rubber_wheel_1",
+     "Steel_wheel_1"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.34,
+     0.52
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "wheel_2": {
+    "layers": [
+     "Rubber_wheel_2",
+     "Steel_wheel_2"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.34,
+     -0.52
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

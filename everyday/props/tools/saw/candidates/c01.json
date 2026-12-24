@@ -1,0 +1,396 @@
+{
+ "about": "Handsaw with a tapered steel blade, big blunt teeth and a wooden D handle.",
+ "tags": {
+  "schema": 1,
+  "is": "saw",
+  "aka": [
+   "handsaw",
+   "hand saw"
+  ],
+  "mount": "held",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Wood_handle": {
+    "material": "wood"
+   }
+  },
+  "setting": [
+   "workshop"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      -0.052500000000000005,
+      0.0675,
+      0.0
+     ],
+     "size": [
+      0.345,
+      0.125,
+      0.009
+     ],
+     "color": "#c3ccd3",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "taper",
+     "brush": "cube",
+     "at": [
+      -0.06,
+      0.186,
+      0
+     ],
+     "size": [
+      0.5,
+      0.1,
+      0.1
+     ],
+     "color": "#c3ccd3",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      0,
+      8.5
+     ]
+    },
+    {
+     "name": "teeth",
+     "at": [
+      -0.05,
+      0.005,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       13,
+       1,
+       1
+      ],
+      "steps": [
+       0.027,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "tooth",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0175,
+        0.0175,
+        0.05
+       ],
+       "color": "#9aa4ac",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_handle",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "at": [
+      0.165,
+      0.075,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "wide",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.12,
+        0.07,
+        0.03
+       ],
+       "color": "#d0883c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "tall",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04999999999999999,
+        0.14,
+        0.03
+       ],
+       "color": "#d0883c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c0",
+       "brush": "cylinder",
+       "at": [
+        0.024999999999999994,
+        0.035,
+        0
+       ],
+       "size": [
+        0.07,
+        0.03,
+        0.07
+       ],
+       "color": "#d0883c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "c1",
+       "brush": "cylinder",
+       "at": [
+        0.024999999999999994,
+        -0.035,
+        0
+       ],
+       "size": [
+        0.07,
+        0.03,
+        0.07
+       ],
+       "color": "#d0883c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "c2",
+       "brush": "cylinder",
+       "at": [
+        -0.024999999999999994,
+        0.035,
+        0
+       ],
+       "size": [
+        0.07,
+        0.03,
+        0.07
+       ],
+       "color": "#d0883c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "c3",
+       "brush": "cylinder",
+       "at": [
+        -0.024999999999999994,
+        -0.035,
+        0
+       ],
+       "size": [
+        0.07,
+        0.03,
+        0.07
+       ],
+       "color": "#d0883c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "hand_hole",
+     "at": [
+      0.175,
+      0.072,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "wide",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.05,
+        0.038,
+        0.08
+       ],
+       "color": "#8a4f1f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "tall",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.010000000000000002,
+        0.078,
+        0.08
+       ],
+       "color": "#8a4f1f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c0",
+       "brush": "cylinder",
+       "at": [
+        0.005000000000000001,
+        0.019,
+        0
+       ],
+       "size": [
+        0.04,
+        0.08,
+        0.04
+       ],
+       "color": "#8a4f1f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "c1",
+       "brush": "cylinder",
+       "at": [
+        0.005000000000000001,
+        -0.019,
+        0
+       ],
+       "size": [
+        0.04,
+        0.08,
+        0.04
+       ],
+       "color": "#8a4f1f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "c2",
+       "brush": "cylinder",
+       "at": [
+        -0.005000000000000001,
+        0.019,
+        0
+       ],
+       "size": [
+        0.04,
+        0.08,
+        0.04
+       ],
+       "color": "#8a4f1f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "c3",
+       "brush": "cylinder",
+       "at": [
+        -0.005000000000000001,
+        -0.019,
+        0
+       ],
+       "size": [
+        0.04,
+        0.08,
+        0.04
+       ],
+       "color": "#8a4f1f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "screw0",
+     "brush": "cylinder",
+     "at": [
+      0.122,
+      0.05,
+      0
+     ],
+     "size": [
+      0.019,
+      0.036,
+      0.019
+     ],
+     "color": "#d9b14a",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "screw1",
+     "brush": "cylinder",
+     "at": [
+      0.122,
+      0.1,
+      0
+     ],
+     "size": [
+      0.019,
+      0.036,
+      0.019
+     ],
+     "color": "#d9b14a",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

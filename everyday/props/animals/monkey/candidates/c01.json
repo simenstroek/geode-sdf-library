@@ -1,0 +1,609 @@
+{
+ "about": "Sitting monkey: round head with pale heart-shaped face and big round ears, hands held in front, long tail curled beside it.",
+ "tags": {
+  "schema": 1,
+  "is": "monkey",
+  "aka": [
+   "chimp",
+   "chimpanzee",
+   "ape"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Meat": {
+    "material": "meat"
+   },
+   "Fur": {
+    "material": "fur",
+    "hollow": true
+   },
+   "Skin": {
+    "material": "skin"
+   },
+   "Eyes": {
+    "material": "obsidian"
+   }
+  },
+  "setting": [
+   "forest"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Meat",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Meat",
+     "at": [
+      -0.032,
+      0.002,
+      0.0172
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "barrel",
+       "points": [
+        [
+         0.0,
+         0.13,
+         -0.04,
+         0.088
+        ],
+        [
+         0.0,
+         0.22,
+         -0.01,
+         0.083
+        ],
+        [
+         0.0,
+         0.3,
+         0.01,
+         0.073
+        ]
+       ],
+       "color": "#a8443c",
+       "blend": 0,
+       "curvature": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fur",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Fur",
+     "at": [
+      -0.032,
+      0.002,
+      0.0172
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "coat",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "barrel",
+         "points": [
+          [
+           0.0,
+           0.13,
+           -0.04,
+           0.1
+          ],
+          [
+           0.0,
+           0.22,
+           -0.01,
+           0.095
+          ],
+          [
+           0.0,
+           0.3,
+           0.01,
+           0.085
+          ]
+         ],
+         "color": "#8a5a32",
+         "blend": 0,
+         "curvature": 1
+        },
+        {
+         "name": "thigh",
+         "points": [
+          [
+           0.07,
+           0.11,
+           -0.03,
+           0.075
+          ],
+          [
+           0.155,
+           0.14,
+           0.085,
+           0.048
+          ],
+          [
+           0.13,
+           0.045,
+           0.075,
+           0.036
+          ]
+         ],
+         "color": "#8a5a32",
+         "blend": 0.025,
+         "curvature": 1,
+         "mirror": "x"
+        },
+        {
+         "name": "arm",
+         "points": [
+          [
+           0.085,
+           0.31,
+           0.01,
+           0.047
+          ],
+          [
+           0.135,
+           0.21,
+           0.06,
+           0.033
+          ],
+          [
+           0.065,
+           0.14,
+           0.15,
+           0.028
+          ]
+         ],
+         "color": "#8a5a32",
+         "blend": 0.02,
+         "curvature": 1,
+         "mirror": "x"
+        },
+        {
+         "name": "skull",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.42,
+          0.03
+         ],
+         "size": [
+          0.21,
+          0.2,
+          0.19
+         ],
+         "color": "#8a5a32",
+         "round": 0,
+         "blend": 0.03
+        },
+        {
+         "name": "tuft",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.525,
+          0.045
+         ],
+         "size": [
+          0.05,
+          0.06,
+          0.05
+         ],
+         "color": "#8a5a32",
+         "round": 0,
+         "blend": 0.02
+        },
+        {
+         "name": "belly",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "spots",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "b",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              0.2,
+              0.08
+             ],
+             "size": [
+              0.12,
+              0.22,
+              0.1
+             ],
+             "color": "#d9a878",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "skin",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "mode": "intersect",
+           "children": [
+            {
+             "name": "barrel",
+             "points": [
+              [
+               0.0,
+               0.13,
+               -0.04,
+               0.103
+              ],
+              [
+               0.0,
+               0.22,
+               -0.01,
+               0.098
+              ],
+              [
+               0.0,
+               0.3,
+               0.01,
+               0.088
+              ]
+             ],
+             "color": "#d9a878",
+             "blend": 0,
+             "curvature": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "tail",
+         "points": [
+          [
+           0.0,
+           0.1,
+           -0.1,
+           0.03
+          ],
+          [
+           0.04,
+           0.036,
+           -0.2,
+           0.028
+          ],
+          [
+           0.18,
+           0.028,
+           -0.16,
+           0.026
+          ],
+          [
+           0.23,
+           0.028,
+           -0.01,
+           0.024
+          ],
+          [
+           0.245,
+           0.08,
+           0.05,
+           0.022
+          ],
+          [
+           0.235,
+           0.14,
+           0.02,
+           0.021
+          ],
+          [
+           0.22,
+           0.12,
+           -0.035,
+           0.02
+          ],
+          [
+           0.225,
+           0.085,
+           -0.01,
+           0.019
+          ]
+         ],
+         "color": "#8a5a32",
+         "blend": 0.012,
+         "curvature": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skin",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Skin",
+     "at": [
+      -0.032,
+      0.002,
+      0.0172
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ear",
+       "at": [
+        0.125,
+        0.43,
+        0.015
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        18,
+        0
+       ],
+       "mirror": "x",
+       "children": [
+        {
+         "name": "shell",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.085,
+          0.095,
+          0.035
+         ],
+         "color": "#e9bd92",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cup",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.0,
+          0.022
+         ],
+         "size": [
+          0.05,
+          0.06,
+          0.03
+         ],
+         "color": "#c58a6c",
+         "round": 0,
+         "blend": 0.004,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "mask",
+       "brush": "sphere",
+       "at": [
+        0.026,
+        0.43,
+        0.098
+       ],
+       "size": [
+        0.094,
+        0.085,
+        0.062
+       ],
+       "color": "#e9bd92",
+       "round": 0,
+       "blend": 0.03,
+       "mirror": "x"
+      },
+      {
+       "name": "muzzle",
+       "brush": "sphere",
+       "at": [
+        0.0,
+        0.385,
+        0.108
+       ],
+       "size": [
+        0.125,
+        0.085,
+        0.085
+       ],
+       "color": "#e9bd92",
+       "round": 0,
+       "blend": 0.016
+      },
+      {
+       "name": "nose",
+       "brush": "sphere",
+       "at": [
+        0.014,
+        0.405,
+        0.15
+       ],
+       "size": [
+        0.016,
+        0.012,
+        0.012
+       ],
+       "color": "#6b4232",
+       "round": 0,
+       "blend": 0.002,
+       "mode": "sub",
+       "mirror": "x"
+      },
+      {
+       "name": "smile",
+       "points": [
+        [
+         -0.0478,
+         0.3771,
+         0.1411,
+         0.0065
+        ],
+        [
+         -0.0222,
+         0.3616,
+         0.1411,
+         0.0065
+        ],
+        [
+         0.0,
+         0.3576,
+         0.142,
+         0.0065
+        ],
+        [
+         0.0222,
+         0.3616,
+         0.1411,
+         0.0065
+        ],
+        [
+         0.0478,
+         0.3771,
+         0.1411,
+         0.0065
+        ]
+       ],
+       "color": "#6b3228",
+       "blend": 0.002,
+       "curvature": 1,
+       "mode": "sub"
+      },
+      {
+       "name": "hand",
+       "brush": "sphere",
+       "at": [
+        0.055,
+        0.135,
+        0.165
+       ],
+       "size": [
+        0.058,
+        0.05,
+        0.06
+       ],
+       "color": "#e9bd92",
+       "round": 0,
+       "blend": 0.006,
+       "mirror": "x"
+      },
+      {
+       "name": "foot",
+       "points": [
+        [
+         0.13,
+         0.032,
+         0.07,
+         0.034
+        ],
+        [
+         0.12,
+         0.026,
+         0.17,
+         0.026
+        ]
+       ],
+       "color": "#e9bd92",
+       "blend": 0.01,
+       "curvature": 1,
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eyes",
+   "roughness": 0.12,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Eyes",
+     "at": [
+      -0.032,
+      0.002,
+      0.0172
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0.0266,
+        0.4325,
+        0.1283
+       ],
+       "size": [
+        0.029,
+        0.029,
+        0.029
+       ],
+       "color": "#15100e",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "glint",
+       "brush": "sphere",
+       "at": [
+        0.0279,
+        0.4389,
+        0.1416
+       ],
+       "size": [
+        0.0073,
+        0.0073,
+        0.0073
+       ],
+       "color": "#f4f4ee",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

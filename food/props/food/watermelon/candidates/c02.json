@@ -1,0 +1,365 @@
+{
+ "about": "Whole striped watermelon with a curly stalk; red flesh inside.",
+ "tags": {
+  "schema": 1,
+  "is": "watermelon",
+  "aka": [
+   "water melon",
+   "melon",
+   "fruit"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Fruit_rind": {
+    "material": "fruit"
+   },
+   "Fruit_flesh": {
+    "material": "fruit"
+   },
+   "Wood_stem": {
+    "material": "wood"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Fruit_rind",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rind",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.128,
+      0
+     ],
+     "size": [
+      0.27,
+      0.262,
+      0.36
+     ],
+     "color": "#4fa53c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stripes",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "spots",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "s0",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          11.0
+         ]
+        },
+        {
+         "name": "s1",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          33.5
+         ]
+        },
+        {
+         "name": "s2",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          56.0
+         ]
+        },
+        {
+         "name": "s3",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          78.5
+         ]
+        },
+        {
+         "name": "s4",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          101.0
+         ]
+        },
+        {
+         "name": "s5",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          123.5
+         ]
+        },
+        {
+         "name": "s6",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          146.0
+         ]
+        },
+        {
+         "name": "s7",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.022,
+          0.42,
+          0.52
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          168.5
+         ]
+        }
+       ]
+      },
+      {
+       "name": "over",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "rind",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.128,
+          0
+         ],
+         "size": [
+          0.272,
+          0.264,
+          0.362
+         ],
+         "color": "#1d5e28",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "floor",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.298,
+      0
+     ],
+     "size": [
+      0.9,
+      0.6,
+      0.9
+     ],
+     "color": "#4fa53c",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Fruit_flesh",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flesh",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.128,
+      0
+     ],
+     "size": [
+      0.225,
+      0.217,
+      0.312
+     ],
+     "color": "#f0425a",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_stem",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stalk",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.128,
+      0.175
+     ],
+     "to": [
+      0,
+      0.144,
+      0.192
+     ],
+     "radius": 0.0065,
+     "color": "#8a7a35",
+     "blend": 0,
+     "round": 0.3
+    },
+    {
+     "name": "curl",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.143,
+      0.191
+     ],
+     "to": [
+      0.016,
+      0.16,
+      0.19
+     ],
+     "radius": 0.0048,
+     "color": "#8a7a35",
+     "blend": 0,
+     "round": 0.3
+    }
+   ]
+  }
+ ]
+}

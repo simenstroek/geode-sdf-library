@@ -61,11 +61,12 @@ def lemon():
 def mango():
     c = "#ff9a1f"
     body = [ball("belly", [0, .045, -.012], [.082, .090, .092], c), ball("toe", [0, .036, .030], [.062, .062, .060], c, blend=.022)]
-    s = [*body, skin("blush", body, [ball("r", [.004, .080, -.030], [.090, .062, .074], "#e8362a"), ball("r2", [.034, .058, -.014], [.040, .050, .046], "#e8362a")], "#e8432a", .0006),
-         skin("green", body, [ball("g", [-.006, .014, .056], [.072, .050, .052], "#b9c930")], "#c5c432", .0007),
+    s = [*body, skin("warm", body, [ball("w", [.006, .086, -.028], [.104, .084, .094], "#fa801f")], "#fa801f", .0004),
+         skin("blush", body, [ball("r", [.012, .088, -.032], [.084, .066, .074], "#f15e24")], "#f15e24", .0006),
+         skin("red", body, [ball("r2", [.020, .088, -.032], [.058, .046, .052], "#e5402a")], "#e5402a", .0008),
          ball("dimple", [0, .094, -.016], [.014, .012, .014], "#8a5a1a", mode="sub", blend=.004), floor(c, .002)]
     green = [rod("stalk", [0, .082, -.015], [0, .102, -.019], .0032, "#6b4a22"), leaf((.020, .099, -.010), .052, .024, 65, -10)]
-    return food("mango", ["fruit"], "Kidney-shaped mango, orange with a red blush and a green-yellow tip, stalk with one leaf.", ("Fruit", "fruit", s, .35), ("Leaf", "leaf", green, .6))
+    return food("mango", ["fruit"], "Kidney-shaped mango, orange with a red blush, stalk with one leaf.", ("Fruit", "fruit", s, .35), ("Leaf", "leaf", green, .6))
 
 def coconut():
     c, lit, dark = "#7a4a28", "#a9753f", "#2e1a0e"
@@ -78,14 +79,13 @@ def coconut():
     for i, (x, y) in enumerate(((0, .030), (-.023, -.006), (.023, -.006))):
         z = .085*math.sqrt(1-(x/.07)**2-(y/.07)**2)
         s += [ball(f"rim{i}", [x, .072+y, z-.0085], .022, lit), ball(f"eye{i}", [x, .072+y, z+.0045], .019, dark, mode="sub")]
-    s += [spl(f"tuft{i}", [(0, .072, -.076, .007), (x, .072+y, -.094, .003)], lit) for i, (x, y) in enumerate(((0, .016), (.014, -.004), (-.012, -.010), (.004, -.016)))]
     s.append(floor(c, .002))
-    return food("coconut", ["cocoanut", "fruit"], "Brown hairy coconut with three dark eyes and a fibre tuft.", ("Fruit_husk", "fruit", s, .9))
+    return food("coconut", ["cocoanut", "fruit"], "Brown hairy coconut with three dark eyes at one end.", ("Fruit_husk", "fruit", s, .9))
 
 def watermelon():
     c, dark = "#4fa53c", "#1d5e28"
     body = [ball("rind", [0, .128, 0], [.270, .262, .360], c)]
-    bars = [box(f"s{k}_{i}", [0, .128, -.156+.052*i], [.019 if i % 2 else .022, .6, .056], dark, rotate=[0, 0, k*22.5+(1.8 if i % 2 else -1.8)]) for k in range(8) for i in range(7)]
+    bars = [ball(f"s{k}", [0, .128, 0], [.022, .42, .52], dark, rotate=[0, 0, k*22.5+11]) for k in range(8)]
     s = [*body, skin("stripes", body, bars, dark, .001), floor(c, .002)]
     flesh = [ball("flesh", [0, .128, 0], [.225, .217, .312], "#f0425a")]
     stem = [rod("stalk", [0, .128, .175], [0, .144, .192], .0065, "#8a7a35"), rod("curl", [0, .143, .191], [.016, .160, .190], .0048, "#8a7a35")]
@@ -93,7 +93,7 @@ def watermelon():
 
 def egg():
     c = "#f6e3c4"
-    s = [lathe("shell", [0, .030, 0], [[0, -.030], [.0125, -.0275], [.0200, -.020], [.0232, -.008], [.0226, .002], [.0190, .014], [.0135, .0232], [.0082, .0282], [0, .030]], c)]
+    s = [ball("base", [0, .0237, 0], .0464, c), ball("middle", [0, .0325, 0], [.0432, .0460, .0432], c, blend=.012), ball("top", [0, .0455, 0], [.0300, .0300, .0300], c, blend=.014)]
     return food("egg", ["eggs", "hen egg", "chicken egg"], "One cream-coloured hen's egg, blunt end down.", ("Food", "food", s, .35))
 
 def hamburger():

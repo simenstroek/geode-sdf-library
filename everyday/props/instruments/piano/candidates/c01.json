@@ -1,0 +1,786 @@
+{
+ "about": "Upright piano in warm wood: white and black keys, open key lid, liftable top lid, three brass pedals.",
+ "tags": {
+  "schema": 1,
+  "is": "piano",
+  "aka": [
+   "upright piano",
+   "keyboard"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Lumber": {
+    "material": "lumber"
+   },
+   "Plastic_keys_white": {
+    "material": "plastic"
+   },
+   "Ebony_keys_black": {
+    "material": "ebony"
+   },
+   "Lumber_lid": {
+    "material": "lumber"
+   },
+   "Lumber_key_lid": {
+    "material": "lumber"
+   },
+   "Brass_pedals": {
+    "material": "brass"
+   }
+  },
+  "setting": [
+   "home",
+   "school",
+   "theatre"
+  ],
+  "parts": {
+   "key_lid": {
+    "layers": [
+     "Lumber_key_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.735,
+     0.02
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "top_lid": {
+    "layers": [
+     "Lumber_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     1.17,
+     -0.3
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Lumber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.585,
+      -0.15
+     ],
+     "size": [
+      1.46,
+      1.17,
+      0.3
+     ],
+     "color": "#8a4424",
+     "round": 0.03,
+     "blend": 0
+    },
+    {
+     "name": "string_room",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.115,
+      -0.15
+     ],
+     "size": [
+      1.32,
+      0.37,
+      0.2
+     ],
+     "color": "#3a1c0e",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "front_panel",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.95,
+      0.004
+     ],
+     "size": [
+      1.24,
+      0.2600000000000001,
+      0.032
+     ],
+     "color": "#6b321a",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "low_panel",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.335,
+      0.004
+     ],
+     "size": [
+      1.24,
+      0.43000000000000005,
+      0.032
+     ],
+     "color": "#6b321a",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "keybed",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.6599999999999999,
+      0.13999999999999999
+     ],
+     "size": [
+      1.46,
+      0.07999999999999996,
+      0.32
+     ],
+     "color": "#8a4424",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "cheek",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "c",
+       "brush": "cube",
+       "at": [
+        0.7175,
+        0.6975,
+        0.145
+       ],
+       "size": [
+        0.06499999999999995,
+        0.15500000000000003,
+        0.33
+       ],
+       "color": "#8a4424",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "leg",
+       "brush": "cube",
+       "at": [
+        0.7125,
+        0.325,
+        0.2425
+       ],
+       "size": [
+        0.06499999999999995,
+        0.65,
+        0.06500000000000003
+       ],
+       "color": "#6b321a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "toe",
+       "brush": "cube",
+       "at": [
+        0.7125,
+        0.025,
+        0.145
+       ],
+       "size": [
+        0.09499999999999997,
+        0.05,
+        0.33
+       ],
+       "color": "#6b321a",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.045,
+      0.0025000000000000005
+     ],
+     "size": [
+      1.4,
+      0.09,
+      0.045
+     ],
+     "color": "#6b321a",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_keys_white",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "keys",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.7124999999999999,
+      0.1525
+     ],
+     "size": [
+      1.36,
+      0.04500000000000004,
+      0.26499999999999996
+     ],
+     "color": "#fbf8ee",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "gaps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       28,
+       1,
+       1
+      ],
+      "steps": [
+       0.04689655172413793,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "gap",
+       "brush": "cube",
+       "at": [
+        0,
+        0.735,
+        0.17
+       ],
+       "size": [
+        0.006,
+        0.03,
+        0.25
+       ],
+       "color": "#8d897e",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ebony_keys_black",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "black0",
+     "brush": "cube",
+     "at": [
+      -0.6331034482758621,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black1",
+     "brush": "cube",
+     "at": [
+      -0.5862068965517242,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black3",
+     "brush": "cube",
+     "at": [
+      -0.49241379310344835,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black4",
+     "brush": "cube",
+     "at": [
+      -0.44551724137931037,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black5",
+     "brush": "cube",
+     "at": [
+      -0.39862068965517244,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black7",
+     "brush": "cube",
+     "at": [
+      -0.3048275862068966,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black8",
+     "brush": "cube",
+     "at": [
+      -0.25793103448275867,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black10",
+     "brush": "cube",
+     "at": [
+      -0.16413793103448282,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black11",
+     "brush": "cube",
+     "at": [
+      -0.11724137931034484,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black12",
+     "brush": "cube",
+     "at": [
+      -0.07034482758620697,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black14",
+     "brush": "cube",
+     "at": [
+      0.02344827586206888,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black15",
+     "brush": "cube",
+     "at": [
+      0.07034482758620686,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black17",
+     "brush": "cube",
+     "at": [
+      0.1641379310344827,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black18",
+     "brush": "cube",
+     "at": [
+      0.2110344827586207,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black19",
+     "brush": "cube",
+     "at": [
+      0.25793103448275856,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black21",
+     "brush": "cube",
+     "at": [
+      0.3517241379310344,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black22",
+     "brush": "cube",
+     "at": [
+      0.3986206896551724,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black24",
+     "brush": "cube",
+     "at": [
+      0.49241379310344835,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black25",
+     "brush": "cube",
+     "at": [
+      0.5393103448275861,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "black26",
+     "brush": "cube",
+     "at": [
+      0.5862068965517241,
+      0.742,
+      0.1
+     ],
+     "size": [
+      0.027,
+      0.035,
+      0.155
+     ],
+     "color": "#17181c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Lumber_lid",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.19,
+      -0.14500000000000002
+     ],
+     "size": [
+      1.51,
+      0.050000000000000044,
+      0.36
+     ],
+     "color": "#a0522d",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Lumber_key_lid",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "fallboard",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.8125,
+      0.0155
+     ],
+     "size": [
+      1.356,
+      0.16500000000000004,
+      0.028999999999999998
+     ],
+     "color": "#a0522d",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "lip",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.8775,
+      0.04
+     ],
+     "size": [
+      1.356,
+      0.03500000000000003,
+      0.039999999999999994
+     ],
+     "color": "#a0522d",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Brass_pedals",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "pedal0",
+     "brush": "cylinder",
+     "from": [
+      -0.09,
+      0.07,
+      0.0
+     ],
+     "to": [
+      -0.09,
+      0.05,
+      0.12
+     ],
+     "radius": 0.018,
+     "color": "#e2b340",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "pedal1",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.07,
+      0.0
+     ],
+     "to": [
+      0,
+      0.05,
+      0.12
+     ],
+     "radius": 0.018,
+     "color": "#e2b340",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "pedal2",
+     "brush": "cylinder",
+     "from": [
+      0.09,
+      0.07,
+      0.0
+     ],
+     "to": [
+      0.09,
+      0.05,
+      0.12
+     ],
+     "radius": 0.018,
+     "color": "#e2b340",
+     "blend": 0,
+     "round": 0.2
+    }
+   ]
+  }
+ ]
+}

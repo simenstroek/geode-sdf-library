@@ -1,0 +1,597 @@
+{
+ "about": "Rag doll: orange yarn braids, button eyes, stitched smile, blue dress and brown shoes.",
+ "tags": {
+  "schema": 1,
+  "is": "rag_doll",
+  "aka": [
+   "doll",
+   "dolly"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Cloth": {
+    "material": "cloth"
+   },
+   "Wool_hair": {
+    "material": "wool"
+   },
+   "Cloth_dress": {
+    "material": "cloth"
+   }
+  },
+  "setting": [
+   "bedroom",
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Cloth",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "head",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.31,
+      0
+     ],
+     "size": [
+      0.11,
+      0.105,
+      0.095
+     ],
+     "color": "#f6c9a4",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.24,
+      0
+     ],
+     "to": [
+      0,
+      0.28,
+      0
+     ],
+     "radius": 0.02,
+     "color": "#f6c9a4",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "arm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "a",
+       "brush": "cylinder",
+       "from": [
+        0.035,
+        0.225,
+        0
+       ],
+       "to": [
+        0.095,
+        0.15,
+        0.008
+       ],
+       "radius": 0.016,
+       "color": "#f6c9a4",
+       "blend": 0,
+       "round": 0.2
+      },
+      {
+       "name": "hand",
+       "brush": "sphere",
+       "at": [
+        0.099,
+        0.144,
+        0.009
+       ],
+       "size": [
+        0.038,
+        0.038,
+        0.038
+       ],
+       "color": "#f6c9a4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "leg",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "l",
+       "brush": "cylinder",
+       "from": [
+        0.028,
+        0.14,
+        0
+       ],
+       "to": [
+        0.033,
+        0.03,
+        0
+       ],
+       "radius": 0.018,
+       "color": "#f6c9a4",
+       "blend": 0,
+       "round": 0.2
+      },
+      {
+       "name": "shoe",
+       "brush": "sphere",
+       "at": [
+        0.035,
+        0.022,
+        0.012
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.068
+       ],
+       "color": "#7a3f2a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "nose",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.304,
+      0.048
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#e8a080",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mouth",
+     "brush": "cylinder",
+     "from": [
+      -0.017,
+      0.288,
+      0.0445
+     ],
+     "to": [
+      0,
+      0.281,
+      0.047
+     ],
+     "radius": 0.004,
+     "color": "#c8344a",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "mouth2",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.281,
+      0.047
+     ],
+     "to": [
+      0.017,
+      0.288,
+      0.0445
+     ],
+     "radius": 0.004,
+     "color": "#c8344a",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "cheek",
+     "brush": "sphere",
+     "at": [
+      0.032,
+      0.296,
+      0.04
+     ],
+     "size": [
+      0.022,
+      0.016,
+      0.012
+     ],
+     "color": "#f0928a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wool_hair",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.321,
+        -0.008
+       ],
+       "size": [
+        0.124,
+        0.112,
+        0.11
+       ],
+       "color": "#e0661f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "face",
+       "brush": "cube",
+       "at": [
+        0,
+        0.285,
+        0.065
+       ],
+       "size": [
+        0.104,
+        0.11,
+        0.08
+       ],
+       "color": "#e0661f",
+       "round": 0.4,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "braid0",
+     "brush": "sphere",
+     "at": [
+      0.062,
+      0.3,
+      -0.004
+     ],
+     "size": [
+      0.036,
+      0.036,
+      0.036
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "braid1",
+     "brush": "sphere",
+     "at": [
+      0.072,
+      0.272,
+      -0.004
+     ],
+     "size": [
+      0.033999999999999996,
+      0.036,
+      0.033999999999999996
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "braid2",
+     "brush": "sphere",
+     "at": [
+      0.076,
+      0.244,
+      -0.004
+     ],
+     "size": [
+      0.032,
+      0.036,
+      0.032
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "braid3",
+     "brush": "sphere",
+     "at": [
+      0.078,
+      0.218,
+      -0.004
+     ],
+     "size": [
+      0.03,
+      0.036,
+      0.03
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "bow",
+     "brush": "sphere",
+     "at": [
+      0.078,
+      0.205,
+      -0.002
+     ],
+     "size": [
+      0.042,
+      0.018,
+      0.028
+     ],
+     "color": "#d8344a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "fringe0",
+     "brush": "sphere",
+     "at": [
+      -0.028,
+      0.353,
+      0.032
+     ],
+     "size": [
+      0.036,
+      0.028,
+      0.03
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "fringe1",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.353,
+      0.032
+     ],
+     "size": [
+      0.036,
+      0.028,
+      0.03
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "fringe2",
+     "brush": "sphere",
+     "at": [
+      0.028,
+      0.353,
+      0.032
+     ],
+     "size": [
+      0.036,
+      0.028,
+      0.03
+     ],
+     "color": "#e0661f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "eye",
+     "brush": "sphere",
+     "at": [
+      0.022,
+      0.318,
+      0.0445
+     ],
+     "size": [
+      0.018,
+      0.02,
+      0.012
+     ],
+     "color": "#2b2022",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Cloth_dress",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "skirt",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "profile": [
+      [
+       0.078,
+       -0.07
+      ],
+      [
+       0.072,
+       -0.05
+      ],
+      [
+       0.032,
+       0.05
+      ],
+      [
+       0.036,
+       0.075
+      ],
+      [
+       0.022,
+       0.095
+      ]
+     ],
+     "color": "#4a86d8",
+     "blend": 0
+    },
+    {
+     "name": "hem",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.10600000000000001,
+        0
+       ],
+       "size": [
+        0.157,
+        0.011999999999999997,
+        0.157
+       ],
+       "color": "#f5e6c8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.10600000000000001,
+        0
+       ],
+       "size": [
+        0.12,
+        0.21200000000000002,
+        0.12
+       ],
+       "color": "#f5e6c8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "sleeve",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "s",
+       "brush": "sphere",
+       "at": [
+        0.042,
+        0.222,
+        0
+       ],
+       "size": [
+        0.048,
+        0.046,
+        0.048
+       ],
+       "color": "#4a86d8",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "button",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.215,
+      0.036
+     ],
+     "size": [
+      0.016,
+      0.016,
+      0.016
+     ],
+     "color": "#ffd23f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "button2",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.185,
+      0.044
+     ],
+     "size": [
+      0.016,
+      0.016,
+      0.016
+     ],
+     "color": "#ffd23f",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
