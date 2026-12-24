@@ -40,7 +40,7 @@ def kimchi_dish():
             a = math.radians(i*360/m+off)
             leaf_(k, rr*math.sin(a), y+r.uniform(-.005, .006), rr*math.cos(a), math.degrees(a)-90+180*(k % 2)+r.uniform(-25, 25), tilt*(1-2*(k % 2))+r.uniform(-5, 5), r.uniform(-18, 18), (PASTE, PASTE2, PASTE)[k % 3]); k += 1
     leaf_(k, .0, .177, .0, 25, 4, 6, PASTE2)
-    core = [ell("core", [0, .092, 0], [.23, .09, .23], "#a8341a"), ell("core2", [0, .132, 0], [.12, .09, .12], "#a8341a")]
+    core = [ell("core", [0, .092, 0], [.23, .09, .23], "#a8341a"), ell("fill", [-.106, .128, -.038], [.046, .03, .046], "#a8341a"), ell("core2", [0, .132, 0], [.12, .09, .12], "#a8341a")]
     return ("Mass: a shallow celadon bowl on a low foot, hollow. Added: a heap of fifteen folded cabbage leaves, each an S-shaped sheet with a thick pale midrib and stem end, a red pepper-paste body and a crinkled yellow-green edge; pepper flakes, green onion slivers, sesame.",
             tags("kimchi", ["kimchi dish", "side dish", "banchan", "pickled cabbage", "fermented vegetables", "food bowl"], "surface", {"Ceramic": {"material": "porcelain", "finish": ["glazed"]}, "Food": "vegetable", "Food_leaf": "vegetable", "Food_chili": "herb", "Food_onion": "vegetable", "Food_seed": "herb"}, scale=2, setting=["home", "kitchen"]),
             [L("Ceramic", bowl, .25), L("Food", [*core, *stems], .5), L("Food_leaf", leaves, .4), L("Food_chili", chili, .5), L("Food_onion", green, .5), L("Food_seed", seed, .6)])
@@ -227,12 +227,12 @@ def tree_baobab():
     for j, (p, s) in enumerate(tips):
         g = []; core = (p[0], p[1]+.14*s, p[2])
         g.append(ell("heart", list(core), [.62*s, .36*s, .62*s], "#3f5c28", (r.uniform(-15, 15), r.uniform(0, 180), r.uniform(-15, 15))))
-        m = int(34*s)+4
+        m = int(17*s)+4
         for k in range(m):
             t = (k+.5)/m; el = math.asin(-.55+1.55*t); az = k*2.39996+j
             d = (math.cos(el)*math.sin(az), math.sin(el), math.cos(el)*math.cos(az))
             rr = .39*s*r.uniform(.85, 1.12); at = [core[0]+d[0]*rr*1.15, core[1]+d[1]*rr*.75, core[2]+d[2]*rr*1.15]
-            g.append(ell(f"leaf{k}", at, [.44, .085, .20], ("#5c8434", "#74973c", "#4a702d")[k % 3], (r.uniform(-30, 30), math.degrees(az)-90+r.uniform(-35, 35), -math.degrees(el)*.5+r.uniform(-15, 15))))
+            g.append(ell(f"leaf{k}", at, [.54, .11, .26], ("#5c8434", "#74973c", "#4a702d")[k % 3], (r.uniform(-30, 30), math.degrees(az)-90+r.uniform(-35, 35), -math.degrees(el)*.5+r.uniform(-15, 15))))
         leaves[j % 2].append(grp(f"tuft{j}", g))
     return ("Mass: a huge bottle-shaped trunk turned on a profile, swollen low and pinched under the crown. Added: ten thick bark folds running up it, spreading roots, seven stubby branches each with a fork. Cut: deep creases between the folds. Crown: tufts of many small overlapping leaves at every branch end.",
             tags("tree", ["baobab", "african tree", "savanna tree", "upside down tree", "tree of life"], "ground", {"Wood": "log", "Leaf": "leaf"}, setting=["forest"]),

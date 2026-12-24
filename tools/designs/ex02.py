@@ -92,8 +92,8 @@ def nopal():
             fruit += [ball(f"tuna{k}", R(ctr), [.095, .135, .095], FR, rotate=aim(n)), ball(f"tuna_eye{k}", R(ctr+n*.068), [.045, .03, .045], "#e59a5a", rotate=aim(n))]; k += 1
     for j, (P, ang) in enumerate(((i_, -10), (e, -40), (d, 45), (i_, 55))):
         p = rim(P, ang, .0); n = unit(rim(P, ang, -.07)-p)
-        flower.append(grp(f"bloom{j}", [ball("cup", [0, .025, 0], [.07, .09, .07], "#5f9a48"),
-                      grp("petals", [ball("petal", [0, 0, 0], [.055, .13, .028], FL, rotate=[38, 0, 0])], at=[0, .09, 0], repeat=rad(8, .038)),
+        flower.append(grp(f"bloom{j}", [ball("cup", [0, .035, 0], [.09, .12, .09], "#5f9a48"),
+                      grp("petals", [ball("petal", [0, 0, 0], [.055, .13, .028], FL, rotate=[38, 0, 0])], at=[0, .092, 0], repeat=rad(8, .030)),
                       ball("heart", [0, .095, 0], [.07, .06, .07], FLC)], at=R(p), rotate=aim(n)))
     trunk = [spl("trunk", [(0, 0, 0, .11), (.01, .10, 0, .085), (0, .18, 0, .07)], W), *[spl(f"root{j}", [(0, .07, 0, .06), (.17*math.sin(j*2.1), .015, .17*math.cos(j*2.1), .025)], W) for j in range(3)], box("floor", [0, -.5, 0], [3, 1, 3], W, mode="sub")]
     soil = [lathe("mound", [0, .045, 0], [[.34, -.045], [.33, -.02], [.22, .02], [0, .045]], SO), *[ball(f"pebble{j}", [.28*math.sin(j*1.9), .025, .28*math.cos(j*1.9)], [.10, .06, .09], "#a89d8b") for j in range(5)], box("floor", [0, -.5, 0], [3, 1, 3], SO, mode="sub")]
@@ -253,7 +253,7 @@ def pinata():
     paper = [grp("pinata", paper, at=[0, R([-low])[0], 0])]; rope = [grp("cord", rope, at=[0, R([-low])[0], 0])]
     return ("Seven-colour fringed ball with five long fringed cones in a star, each tier a flared skirt with a snipped edge, three wavy streamers from four of the tips, and a hanging loop at the top.",
             tags("pinata", ["star pinata", "piñata", "party decoration", "fiesta", "toy"], "ceiling", {"Paper": M("paper", hollow=True), "Rope": M("rope")}, setting=["home", "market"]),
-            [L("Paper", paper, .85), L("Rope", rope, .9)])
+            [L("Paper", [grp("all", paper, size=.96)], .85), L("Rope", [grp("all", rope, size=.96)], .9)])
 
 
 # ================================================================ food

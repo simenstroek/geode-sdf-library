@@ -47,6 +47,7 @@ class Hide:
         q = P-A(x["at"])
         if "rotate" in x: q = q @ rot(x["rotate"])
         if "children" in x: f = x.get("size", 1); return s.many(x["children"], q/f)*f
+        if x["brush"] == "lathe": pr = A(x["profile"]); return np.maximum((np.hypot(q[:, 0], q[:, 2])-np.interp(q[:, 1], pr[:, 1], pr[:, 0]))*.9, np.maximum(pr[0, 1]-q[:, 1], q[:, 1]-pr[-1, 1]))
         h = A(x["size"])/2
         if x["brush"] == "sphere": return (np.linalg.norm(q/h, axis=1)-1)*h.min()
         if x["brush"] == "cylinder":

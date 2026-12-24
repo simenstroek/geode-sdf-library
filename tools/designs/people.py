@@ -6,6 +6,7 @@
                hands=dict(R=dict(grip=(x, y, z), along=(0, 1, 0), r=.017, fwd=(0, 0, 1)),              # fist round a shaft: `along` points to the thumb
                           L=dict(at=(x, y, z), fwd=(0, -1, 0), palm=(-1, 0, 0), pose="rest")),         # wrist at `at`; pose rest | flat | open | fist | hold
                elbows=dict(R=(-1, -.5, -.3), L=...))
+Sitting, kneeling: pelvis drop about .8, feet=dict(L=dict(ankle=(x, y, z), yaw, heel, roll)): the ankle's own place, heel 170 = instep on the ground, toes behind.
 Joints come from two-bone IK, so limb lengths are always right; P.report() prints stretch and wrist bend. P.J holds every joint ("hipL", "kneeR", "wristL" ...),
 P.pelvis_, P.chest_, P.head_ the frames (at, 3x3): P.on("chest", (x, y, z)) gives a world point (head units: chin y 0, crown y 1, nose z .5).
 
@@ -189,8 +190,8 @@ class Person:
         s.foot_, s.hand_, s.note, s.zoomk = {}, {}, [], 1
         for q, m in (("L", 1), ("R", -1)):
             J["hip"+q] = Pp+Mp@V(m*s.w["hip"], -.045, 0)*k
-            ft = (feet or {}).get(q, dict(at=(m*.11, 0), yaw=m*10)); x, z = ft["at"]; p = ft.get("heel", 0); M = rot((0, ft.get("yaw", 0), 0))@rot((p, 0, 0)); t = V(0, 0, .125)*k
-            o = V(x, ft.get("y", 0), z)+rot((0, ft.get("yaw", 0), 0))@t-M@t; s.foot_[q] = (o, M); J["ankle"+q] = o+M@V(0, .085, 0)*k
+            ft = (feet or {}).get(q, dict(at=(m*.11, 0), yaw=m*10)); x, z = ft.get("at", (0, 0)); p = ft.get("heel", 0); M = rot((0, ft.get("yaw", 0), 0))@rot((p, 0, 0))@rot((0, 0, ft.get("roll", 0))); t = V(0, 0, .125)*k
+            o = V(ft["ankle"])-M@V(0, .085, 0)*k if "ankle" in ft else V(x, ft.get("y", 0), z)+rot((0, ft.get("yaw", 0), 0))@t-M@t; s.foot_[q] = (o, M); J["ankle"+q] = o+M@V(0, .085, 0)*k
             J["knee"+q], st = ik(J["hip"+q], J["ankle"+q], .435*k, .42*k, knees.get(q, M[:, 2]+V(m*.15, 0, 0))); s.note.append(f"leg{q} {st:.2f}")
             J["shoulder"+q] = S0 = W+Mc@(V(m*s.w["sh"], .326, -.014)+V(shrug.get(q, (0, 0, 0))))*k
             h = (hands or {}).get(q, dict(at=S0+V(m*.05, -.53, .04)*k, fwd=(0, -1, .1), palm=(-m, 0, 0), pose="rest")); Lh = (.178 if f else .194)*k; F = unit(h.get("fwd", (0, 0, 1)))

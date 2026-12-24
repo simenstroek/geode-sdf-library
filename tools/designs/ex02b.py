@@ -164,7 +164,8 @@ def currach():
         out = []
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             p, q = V(a, sheer(a)+lift, 0), V(b, sheer(b)+lift, 0); d = q-p; ang = math.degrees(math.atan2(d[1], d[0])); n = unit((-d[1], d[0], 0))
-            out.append(box(f"sheer{i}", R((p+q)/2+n*1.0), [np.linalg.norm(d)+.02, 2.0, 3], c, rotate=[0, 0, ang], mode="sub"))
+            out.append(box(f"sheer{i}", R((p+q)/2+n*1.0), [np.linalg.norm(d)+.22, 2.0, 3], c, rotate=[0, 0, ang], mode="sub"))
+        out.append(box("sky", [0, 2.6+lift, 0], [7, 2.6, 3], c, mode="sub"))
         return out
     skin = [hull("shell", 0, HIDE), hull("inside", -.05, HD, mode="sub"), *above(HIDE),
             box("seam_a", [-.55, .3, 0], [.05, 1.4, 3], HD, mode="seam", blend=.016), box("seam_b", [.65, .3, 0], [.05, 1.4, 3], HD, mode="seam", blend=.016), box("seam_c", [0, .22, 0], [6, .05, 3], HD, mode="seam", blend=.016)]
@@ -195,7 +196,7 @@ def currach():
             "Added: lashed double gunwales, three thwarts with knees, thole pins, two long narrow-bladed oars resting in them, stem head and transom.",
             tags("boat", ["currach", "curragh", "hide boat", "rowing boat", "canoe", "coracle"], "water", {"Rawhide": M("rawhide", finish=["painted"]), "Wood": M("lumber"), "Wood_oars": M("lumber"), "Rope": M("rope")},
                  parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}}, setting=["harbour"]),
-            [L("Rawhide", skin, .55), L("Wood", [grp("ribs", ribs), grp("slats", slats), *rails, *bench, *pins], .7), L("Wood_oars", oars, .65), L("Rope", lash, .9)])
+            [L(n_, [grp("all", sh, size=.97)], r_) for n_, sh, r_ in (("Rawhide", skin, .55), ("Wood", [grp("ribs", ribs), grp("slats", slats), *rails, *bench, *pins], .7), ("Wood_oars", oars, .65), ("Rope", lash, .9))])
 
 
 # ================================================================ trees
@@ -251,7 +252,7 @@ def oak():
         mist.append(grp(f"sprigs{i}", [ball("sprig", [0, 0, 0], [r*.20, r*.26, r*.66], MI, repeat=rad(10, r*.58)),
                                        ball("sprig_up", [0, r*.55, 0], [r*.20, r*.55, r*.22], MI, rotate=[30, 0, 0], repeat=rad(7, r*.34)),
                                        ball("sprig_down", [0, -r*.55, 0], [r*.20, r*.55, r*.22], MI, rotate=[-30, 0, 0], repeat=rad(7, r*.34)),
-                                       ball("berry", [0, r*.15, 0], r*.26, MI2, repeat=rad(5, r*.72))], at=R(p), rotate=[0, 37*i, 8]))
+                                       ball("berry", [0, r*.15, 0], r*.26, MI2, repeat=rad(5, r*.60))], at=R(p), rotate=[0, 37*i, 8]))
     return ("Old oak. Mass: a bent, thick bole on five spreading roots forking into five limbs and eight boughs, with a hollow, bark furrows and a burr. Crown: many separate leaf sprays at the bough ends with gaps between. Added: six pale mistletoe balls with berries hanging under the limbs.",
             tags("tree", ["oak", "old oak", "mistletoe tree", "oak tree", "sacred tree"], "ground", {"Bark": M("bark"), "Leaf": M("leaf"), "Leaf_mistletoe": M("leaf")}, setting=["forest"]),
             [L("Bark", bark, .95), L("Leaf", crown, .75), L("Leaf_mistletoe", mist, .65)])

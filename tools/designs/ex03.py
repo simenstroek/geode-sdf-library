@@ -320,19 +320,20 @@ def fish_stockfish_rack():
     COD, COD_D, SKIN = "#d9b77c", "#a8854f", "#7d6a4c"
     def cod(n, s, tw, c, ln=.46):
         body = [(-.030, 0), (.030, 0), (.045, -.08), (.092, -.19), (.090, -.29), (.052, -.37)]
-        k = [sp("body", [(0, -.015, 0, .018), (0, -.11, 0, .042), (.004*s, -.22, 0, .056), (.006*s, -.31, 0, .052), (0, -.38, 0, .034)], c),
-             ball("flaps", [0, -.235, 0], [.165, .315, .058], c),
-             prism("tail", [(-.012, -.02), (.012, -.02), (.070, .060), (-.070, .060)], .048, COD_D),
-             ball("head", [0, -.405, 0], [.095, .115, .072], SKIN),
-             box("slit", [0, -.23, .064], [.014, .22, .05], COD_D, mode="sub"),
-             ball("eye", [.022, -.40, .036], [.028]*3, DARK)]
-        return grp(n, up(k, 1.12), rotate=[0, tw, 3*s])
+        k = [sp("body", [(0, .0, 0, .022), (0, -.11, 0, .030), (.004*s, -.22, 0, .056), (.006*s, -.31, 0, .052), (0, -.41, 0, .030)], c),
+             ball("flaps", [0, -.265, 0], [.160, .29, .056], c),
+             prism("tail", [(-.016, -.085), (.016, -.085), (.092, .012), (-.092, .012)], .048, COD_D),
+             box("fork", [0, .030, 0], [.070, .070, .12], COD_D, mode="sub", rotate=[0, 0, 45]),
+             prism("head", [(-.054, -.385), (.054, -.385), (.008, -.505), (-.008, -.505)], .070, SKIN),
+             box("slit", [0, -.25, .062], [.016, .22, .05], COD_D, mode="sub"),
+             ball("eye", [.020, -.42, .034], [.030]*3, DARK)]
+        return grp(n, up(k, 1.24), rotate=[0, tw, 3*s])
     fish = []
     for n, y, z in rails:
         for side in (1, -1):
-            for v, (s, tw, c, x0) in enumerate(((1, 12, COD, -1.01), (-1, -16, "#cda663", -.775))):
+            for v, (s, tw, c, x0) in enumerate(((1, 12, COD, -.98), (-1, -16, "#cda663", -.70))):
                 q = cod("cod", s, tw, c)
-                fish.append(grp(f"row_{n}{side}{v}", [grp("one", [q], repeat=lin(5, 1, 1, .47, 0, 0))], at=[x0+.94, y-.02, side*z+side*.0]))
+                fish.append(grp(f"row_{n}{side}{v}", [grp("one", [q], repeat=lin(4, 1, 1, .56, 0, 0))], at=[x0+.84, y-.02, side*z+side*.0]))
     ties = []
     for n, y, z in rails:
         ties.append(grp(f"ties_{n}", [cyl("loop", [0, 0, 0], .062, .06, "#b0905c", axis="x", round=.4, repeat=lin(10, 1, 1, .235, 0, 0))], at=[0, y, z], mirror="z"))
@@ -698,8 +699,8 @@ def kite_bird():
     red = [sp("tongue", [(0, hy-.12, .10, .032), (0, hy-.19, .14, .030), (0, hy-.26, .11, .018)], MRED, .02)]
     shell = [grp("eye", [ball("e", [0, 0, 0], [.078, .060, .034], "#46b0a8"), ball("pupil", [0, 0, .018], [.030, .030, .020], BLK)], at=[.077, hy+.022, .103], mirror="x")]
     return ("A manu aute bird kite: bark-cloth wings on a reed frame with stitched strips, feather plumes at the wing edges, a long flared tail and a carved mask head with paua eyes and tongue out.",
-            tags("kite", ["bird kite", "manu", "manu aute", "maori kite", "flying toy"], {"Paper": M("cloth"), "Bark": M("bark"), "Reed": M("reed"), "Flax": M("flax"), "Wood": M("lumber", finish=["carved"]), "Paint": M("wood", finish=["painted"]), "Shell": M("shell", finish=["polished"]), "Feather": M("feather")}, setting=["home"]),
-            [L("Paper", cloth, .9), L("Bark", cloth2, .9), L("Reed", reed, .7), L("Flax", lash_, .9), L("Wood", wood, .55), L("Paint", red, .5), L("Shell", shell, .15), L("Feather", feath, .8)])
+            tags("kite", ["bird kite", "manu", "manu aute", "maori kite", "flying toy"], {"Cloth": M("cloth"), "Bark": M("bark"), "Reed": M("reed"), "Flax": M("flax"), "Wood": M("lumber", finish=["carved"]), "Paint": M("wood", finish=["painted"]), "Shell": M("shell", finish=["polished"]), "Feather": M("feather")}, setting=["home"]),
+            [L("Cloth", cloth, .9), L("Bark", cloth2, .9), L("Reed", reed, .7), L("Flax", lash_, .9), L("Wood", wood, .55), L("Paint", red, .5), L("Shell", shell, .15), L("Feather", feath, .8)])
 
 
 def tattoo_chisel_set():
