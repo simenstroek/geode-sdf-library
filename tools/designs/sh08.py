@@ -34,9 +34,9 @@ def heights(y0, y1, h, seed):
 def wall(n, half, y1, th, seed, y0=0, h=.31, wmin=.34, wmax=.76, at=(0, 0, 0), rot=0, extra=(), tilt=2.0):
     """Coursed stone wall along x, faces +-z, ends flush and square."""
     ys = heights(y0, y1, h, seed)
-    body = [box("core", [0, (y0+y1)/2, 0], [2*half, y1-y0-.02, th-.12], ST_D)]+courses("s", half, ys, th, seed, wmin=wmin, wmax=wmax, gap=.022, tilt=tilt)
+    body = [box("core", [0, (y0+y1)/2, 0], [2*half, y1-y0-.02, th-.12], "#77746b")]+courses("s", half, ys, th, seed, wmin=wmin, wmax=wmax, gap=.022, tilt=tilt)
     for q in body[1:]: q["round"] = round(q["round"]*.55, 2)
-    body += [box("ends", [0, (y0+y1)/2, 0], [2*half, y1-y0+1, th+1], ST_D, mode="intersect"), *extra]
+    body += [box("ends", [0, (y0+y1)/2, 0], [2*half, y1-y0+1, th+1], "#817e75", mode="intersect"), *extra]
     return grp(n, body, at=at, rotate=[0, rot, 0])
 def block(n, at, size, c, seed=0, rd=.18, yaw=1.5):
     r = random.Random(seed)
@@ -85,8 +85,8 @@ def planks(n, w, h, th, c, at=(0, 0, 0), m=None, **k):
 def door_set(w, h, z, hinge=-1, x=0, y=0, open_=0):
     """Plank door leaf and its irons, (wood, iron, part)."""
     px = x+hinge*w/2
-    kids = [planks("planks", w, h, .09, "#8d5a35", at=[x-px, y, 0]), box("ledge", [x-px, y+h*.2, .05], [w-.08, .12, .05], W, round=.15, repeat=lin(1, 2, 1, 0, h*.58, 0))]
-    irons = [box("strap", [x-px-.04*-hinge, y+h*.2, .085], [w-.14, .065, .025], IR, repeat=lin(1, 2, 1, 0, h*.58, 0)),
+    kids = [planks("planks", w, h, .09, "#8d5a35", at=[x-px, y, 0]), box("ledge", [x-px, y+h*.5, .05], [w-.08, .12, .05], W, round=.15, repeat=lin(1, 2, 1, 0, h*.58, 0))]
+    irons = [box("strap", [x-px-.04*-hinge, y+h*.5, .085], [w-.14, .065, .025], IR, repeat=lin(1, 2, 1, 0, h*.58, 0)),
              {"name": "ring", "preset": "torus", "at": R([x-px-hinge*w*.27, y+h*.52, .065]), "major": .08, "minor": .022, "axis": "z", "color": IR, "blend": 0}]
     g = lambda nm, k: grp(nm, k, at=[px, 0, z], rotate=[0, -hinge*open_, 0])
     return [g("door", kids)], [g("irons", irons)], {"layers": ["Wood_door", "Metal_door"], "joint": "hinge", "pivot": R([px, y, z]), "axis": [0, 1, 0]}
@@ -190,7 +190,7 @@ def cottage_thatch():
                                      box("cap", [0, top+.07, 0], [.72, .15, .82], CL, round=.15), box("flue", [0, top, 0], [.34, .6, .42], DARK, mode="sub")], at=[x, 0, 0]))
     roof = [grp("Thatch", [straw("straw", apex-.04, A, run, X+.02, .34),
                            *[box("flue_gap", [s*(X-.28), apex+1, 0], [.5, 2.4, .6], THD, mode="sub") for s in (-1, 1)],
-                           box("g", [dx, 1.75, Z+.35], [1.25, .5, .8], THD, mode="sub"), ball("brow", [dx, 2.19, Z+.13], [1.75, .5, .66], "#c6a971", blend=.2)])]
+                           box("g", [dx, 1.75, Z+.35], [1.25, .5, .8], THD, mode="sub"), ball("brow", [dx, 2.19, Z+.13], [1.75, .5, .66], "#bb9d73", blend=.2)])]
     poles = []
     for q in (-1, 1):
         for d_, n_ in ((.45, 0), (.85, 1)):
@@ -250,14 +250,14 @@ def longhouse_celtic():
     px = [-3.62, -2.7, -1.8, -.9, 0, .9, 1.8, 2.7, 3.62]
     courses_ = []
     for q in (1, -1):
-        for j in range(4):
-            t = j/3
+        for j in range(9):
+            t = j/8
             pts = []
             for x in px:
                 ye, ze = E-.02, zf(x)+.30
                 y = ye+(ry(x)-.12-ye)*(1-t); z = q*ze*t
-                pts.append((x, y+.012*((j+int(x*3)) % 2), z, .30 if j else .31))
-            courses_.append(spl(f"thatch{q}{j}", pts, "#bc9c64" if j % 2 else "#c6a971", blend=.2))
+                pts.append((x, y+.012*((j+int(x*3)) % 2), z, .23 if j else .25))
+            courses_.append(spl(f"thatch{q}{j}", pts, "#b5966a" if j % 3 else "#bd9f72", blend=.14))
     comb = grp("comb", [box("line", [0, 3, 0], [.02, 3.4, 6], THD, repeat=lin(47, 1, 1, .15, 0, 0))], mode="seam", blend=.022, chamfer=True)
     brow = [box("door_gap", [dx, 1.55, dz+.4], [1.15, .55, .7], THD, mode="sub"), ball("brow", [dx, 2.08, dz+.02], [1.7, .5, .6], "#c2a46c", blend=.2)]
     ends = box("ends", [0, 3, 0], [7.08, 5, 8], THA, mode="intersect")
@@ -283,13 +283,15 @@ def longhouse_celtic():
 
 def straw(n, apex, A, run, half, th, m=None):
     """Two thick soft slopes, ridge along x: a bed, a lap course over the lower half, combed lines, a bitten eave."""
-    col, col2 = "#bc9c64", "#c6a971"; out = []
+    col, col2 = "#b09168", "#bb9d73"; out = []
     for q in (1, -1):
         kids = [box("bed", [0, th*.5, q*run/2], [2*half, th, run], col, round=.22),
                 box("lap", [0, th*.86, q*run*.73], [2*half+.05, th*.55, run*.52], col2, round=.45, blend=.09),
                 box("top", [0, th*.9, q*run*.2], [2*half+.03, th*.45, run*.42], col2, round=.45, blend=.09),
-                box("comb", [0, th*1.45, q*run*.55], [.022, th*.8, run*1.2], THD, mode="seam", blend=.024, repeat=lin(int(2*half/.16), 1, 1, .16, 0, 0)),
-                box("bite", [0, th*.4, q*(run+.07)], [.14, 1, .2], THD, mode="sub", rotate=[0, 45, 0], repeat=lin(int(2*half/.37), 1, 1, .37, 0, 0))]
+                box("comb", [0, th*1.45, q*run*.55], [.022, th*.8, run*1.2], THD, mode="seam", blend=.017, repeat=lin(int(2*half/.16), 1, 1, .16, 0, 0)),
+                box("bite", [0, th*.4, q*(run+.06)], [.12, 1, .16], THD, mode="sub", rotate=[0, 45, 0], repeat=lin(int(2*half/.37), 1, 1, .37, 0, 0))]
+        kids += [cyl(f"verge{e}", [e*(half-.04), th*.55, q*run/2], th*.62, run, col2, axis="z", round=.6, blend=.07) for e in (-1, 1)]
+        kids += [cyl("lip", [0, th*.55, q*(run-.08)], th*.55, 2*half-.1, col, axis="x", round=.5, blend=.08)]
         out.append(grp(f"slope{q}", kids, at=[0, apex, 0], rotate=[q*A, 0, 0]))
     out.append(cyl("ridge", [0, apex+th*.85, 0], th*.6, 2*half+.04, col, axis="x", round=.35))
     return grp(n, out)
@@ -421,7 +423,7 @@ def ringfort():
 RH, RT = 2.6, 1.0
 def rampart_body(half, seed, x=0, extra=()):
     return wall("wall", half, RH, RT, seed, h=.33, wmin=.34, wmax=.74, at=[x, 0, 0], extra=extra, tilt=2.2)
-def mz(spots, z=RT/2): return tufts([(x, y, s*(z+.01), w*.9) for x, y, w, h in spots for s in (1, -1)], 12)
+def mz(spots, z=RT/2): return tufts([(x, y, s*(z-.04), w*.9) for x, y, w, h in spots for s in (1, -1)], 12)
 
 
 @design("architecture/walls")
@@ -461,18 +463,27 @@ def wall_rampart_stairs():
     par = [box("core", [0, RH+.22, -.33], [2*half, .46, .34], SC[0]), box("pj", [0, RH+.22, -.33], [.022, .46, .6], J, mode="seam", blend=.022, repeat=lin(8, 1, 1, .5625, 0, 0)),
            box("pb", [0, RH+.23, -.33], [5, .022, .6], J, mode="seam", blend=.022)]
     stone += [grp("parapet", par), *merlons("m", [-1.6875, -.5625, .5625, 1.6875], RH+.42, .66, .50, .40, z=-.33)]
-    n = 12; rise = (RH+.14)/n; run = .265; x0 = -1.55
+    first = len(stone)
+    n = 11; rise = (RH+.14)/n; run = .29; x0 = -1.6
     for i in range(n):
         h = rise*(i+1); x = x0+run*i
-        stone.append(box(f"tread{i}", R([x-.01, h-.07, .93]), R([run+.03, .14, .86]), "#b4b0a3", round=.14))
-        stone.append(box(f"riser{i}", R([x+.02, h-.18, .90]), R([run-.04, .16, .7]), "#605e56"))
+        stone.append(box(f"tread{i}", R([x-.01, h-.06, 1.0]), R([run+.05, .12, 1.02]), "#c6c2b3", round=.14))
+        stone.append(box(f"riser{i}", R([x+.03, h-.19, .96]), R([run-.04, .2, .9]), "#4e4c46"))
     x1 = x0+run*n-run/2; slope_ = math.degrees(math.atan2(rise, run)); xs_, xe = x0-run/2, x1+.05
     cutter = box("wedge", R([(xs_+xe)/2-4*sin(slope_), (xe-xs_)/2*math.tan(math.radians(slope_))-.27+4*cos(slope_), 0]), [12, 8, 3], SC[1], mode="sub", rotate=[0, 0, r3(slope_)])
-    wedge = wall("under", (xe-xs_)/2, RH, .62, 67, h=.3, wmin=.3, wmax=.6, at=[(xs_+xe)/2, 0, .79])
+    wedge = wall("under", (xe-xs_)/2, RH, .8, 67, h=.3, wmin=.3, wmax=.6, at=[(xs_+xe)/2, 0, .9])
+    for q in wedge["children"]:
+        if q["color"] in STONES: q["color"] = SC[3] if STONES.index(q["color"]) % 2 else "#6e6b63"
     stone.append(grp("flight", [wedge, cutter]))
-    stone.append(box("landing", R([x0+run*n+.12, RH+.07, .84]), [.56, .15, .80], CL, round=.14))
-    stone.append(grp("landing_pier", [wall("p", .28, RH, .66, 66, h=.33, wmin=.2, wmax=.4)], at=[x0+run*n+.12, 0, .80]))
-    wood = [box("mat", [x0-.45, .035, .86], [.55, .07, .85], W), box("ml", [x0-.45, .035, .86], [.012, .2, 1], WD, mode="seam", blend=.014, repeat=lin(3, 1, 1, .14, 0, 0))]
+    stone.append(box("landing", R([x0+run*n+.12, RH+.07, 1.0]), [.56, .15, 1.02], CL, round=.14))
+    stone.append(grp("landing_pier", [wall("p", .28, RH, .66, 66, h=.33, wmin=.2, wmax=.4)], at=[x0+run*n+.12, 0, 1.0]))
+    def flip(q):
+        q = dict(q)
+        if "at" in q: q["at"] = [-q["at"][0], q["at"][1], q["at"][2]]
+        if "rotate" in q: q["rotate"] = [q["rotate"][0], -q["rotate"][1], -q["rotate"][2]]
+        return q
+    stone[first:] = [flip(q) if q["name"] != "flight" else {**q, "children": [flip(c) for c in q["children"]]} for q in stone[first:]]
+    wood = [box("mat", [-(x0-.45), .035, 1.0], [.55, .07, .85], W), box("ml", [-(x0-.45), .035, 1.0], [.012, .2, 1], WD, mode="seam", blend=.014, repeat=lin(3, 1, 1, .14, 0, 0))]
     return ("Mass: the same thick coursed rampart with a flagged walk and a stone parapet with four capped merlons at the back. Added: a solid stone stair up the near face to a landing, a plank step board at its foot. Ends flat and square, sockets at the ends.",
             tags("wall", ["rampart stairs", "fort wall with steps", "stone rampart", "defensive wall", "wall with stairs"], "ground", mats(Stone=STONE, Moss="moss", Wood="oak"), sockets=wall_ends(half), setting=["castle", "town"]),
             [L("Stone", stone, .93), mz([(-1.9, .08, .5, .2), (1.9, .08, .5, .2), (-.6, .06, .6, .14)], RT/2), L("Wood", wood, .8)])
@@ -524,8 +535,377 @@ def gate_stone_tower():
     mt = mats(Stone=STONE, Moss="moss", Wood="oak", Roof="slate", Wood_left="oak", Wood_right="oak", Metal_left="wrought_iron", Metal_right="wrought_iron")
     return ("Mass: two stone piers with a stretch of the rampart at each side (capped merlons), heavy timber lintels over the way through, a timber watch tower on top: plank floor, posts, railed walls, open above, under a slate gable roof. Added: two iron-bound plank leaves, standing open. Sockets at the wall ends.",
             tags("gate", ["gatehouse", "fort gate", "tower gate", "watch tower gate", "stone gate"], "ground", mt, parts=parts, sockets=wall_ends(half), setting=["castle", "town"]),
-            [L("Stone", stone, .93), mz([(-2.5, .08, .6, .2), (2.3, .08, .5, .18), (-1.4, .06, .4, .16), (1.45, .07, .4, .2), (2.7, 1.2, .2, .07)], RT/2+.02), L("Wood", wood, .8), L("Roof", slate, .85)]
+            [L("Stone", stone, .93), mz([(-2.5, .08, .6, .2), (2.3, .08, .5, .18), (-1.4, .06, .4, .16), (1.45, .07, .4, .2)], RT/2), L("Wood", wood, .8), L("Roof", slate, .85)]
             + [L(f"Wood_{n}", doors[n], .75) for n in doors] + [L(f"Metal_{n}", irons[n], .45, .8) for n in irons])
+
+
+# ================================================================ PART 2
+WG, WGL, WGD = "#8d6a4a", "#a98a64", "#5f452f"
+def water(x, y, z, size): return {"for": "water", "at": R([x, y, z]), "size": size}
+
+
+@design("architecture/gates")
+def gate_drawbridge():
+    half = 2.5; PI = 1.1
+    stone = []
+    for s in (-1, 1):
+        stone.append(wall(f"stub{s}", (half-PI)/2, RH, RT, 80+s, h=.36, wmin=.36, wmax=.7, at=[s*(half+PI)/2, 0, 0]))
+        x = s*(PI+.28)
+        stone += [block(f"cr{s}{i}", [s*(PI+.3+.47*i), RH+.12, (-1)**i*.02], [.45, .26, RT+.04], [CL, SC[0], SC[2]][i], 4+i+s, .2, 3) for i in range(3)]
+    stone.append(box("thr", [0, .06, -.02], [2*PI+.1, .14, 1.04], SC[1], round=.08))
+    wood = [box("post", [PI-.02, 1.56, .36], [.26, 3.12, .28], WG, round=.1, mirror="x"), box("post_b", [PI-.02, 1.56, -.36], [.24, 3.12, .26], WG, round=.1, mirror="x"),
+            box("tie", [PI-.02, 3.0, 0], [.2, .2, 1.0], WGD, mirror="x"), rod("knee", (PI-.1, 2.2, .38), (PI-.55, 2.62, .38), .07, WGD, mirror="x"),
+            box("lintel", [0, 2.72, .36], [2*PI+.6, .24, .3], WGD, round=.08), box("lintel_b", [0, 2.72, -.36], [2*PI+.6, .24, .3], WGD, round=.08),
+            box("beam", [0, 3.19, .42], [2*PI+1.3, .28, .3], WGL, round=.1), box("beam_b", [0, 3.19, -.3], [2*PI+1.1, .26, .28], WG, round=.1)]
+    doors, irons, parts = {}, {}, {}
+    for name, s in (("left", -1), ("right", 1)):
+        d, i_, p_ = door_set(PI-.14, 2.45, -.36, hinge=s, x=s*(PI-.14)/2, y=.12, open_=72)
+        doors[name], irons[name] = d, i_; parts[f"{name}_leaf"] = {**p_, "layers": [f"Wood_{name}", f"Metal_{name}"]}
+    z0, z1, bw = .48, 3.1, 1.92
+    lc = (z0+z1)/2
+    deck = [box("deck", [0, .14, lc], [bw, .11, z1-z0], WGL), box("j", [0, .14, lc], [3, .4, .016], WGD, mode="seam", blend=.02, repeat=lin(1, 1, 11, 0, 0, .235)),
+            box("edge", [bw/2-.06, .13, lc], [.16, .18, z1-z0], WG, mirror="x", round=.1), box("bearer", [0, .05, z1-.2], [bw+.1, .1, .2], WGD), box("bearer2", [0, .05, lc], [bw+.1, .1, .18], WGD)]
+    x = bw/2-.06
+    rail = [box("rpost", [x, .62, lc], [.13, .92, .13], WG, round=.15, repeat=lin(1, 1, 3, 0, 0, 1.15), mirror="x"), box("rail", [x, 1.04, lc], [.12, .11, z1-z0-.15], WGL, round=.2, mirror="x"),
+            box("rail2", [x, .62, lc], [.08, .09, z1-z0-.3], WG, mirror="x"), rod("br", (x, .2, lc-1.1), (x, .98, lc-.05), .045, WGD, mirror="x"), rod("br2", (x, .2, lc+.05), (x, .98, lc+1.1), .045, WGD, mirror="x")]
+    irons_b = [box("band", [0, .2, z0+.25], [bw+.04, .03, .1], IR, repeat=lin(1, 1, 2, 0, 0, 1.9)) , cyl("axle", [0, .14, z0+.02], .075, bw+.22, IR, axis="x")]
+    irons_b[0]["at"] = R([0, .19, lc])
+    parts["bridge"] = {"layers": ["Wood_bridge", "Metal_bridge"], "joint": "hinge", "pivot": [0, .14, z0+.02], "axis": [1, 0, 0]}
+    mt = mats(Stone=STONE, Moss="moss", Wood="oak", Wood_bridge="oak", Metal_bridge="wrought_iron", Wood_left="oak", Wood_right="oak", Metal_left="wrought_iron", Metal_right="wrought_iron")
+    mo = tufts([(x, .08, s*(RT/2+.01), w) for x, w in ((-2.2, .7), (-1.5, .5), (1.45, .6), (2.25, .5)) for s in (1, -1)]+[(-1.9, RH+.26, .2, .5), (2.1, RH+.26, -.15, .4)], 14)
+    return ("Mass: two stubs of the rampart in big coursed stone with cap stones, a heavy timber frame of posts and doubled lintels, two plank leaves standing open, and a plank drawbridge lowered in front with a rail each side on its own hinge axle. Sockets at the wall ends.",
+            tags("gate", ["drawbridge", "drawbridge gate", "castle gate", "fort gate", "moat gate"], "ground", mt, parts=parts, sockets=wall_ends(half), setting=["castle", "town"]),
+            [L("Stone", stone, .93), mo, L("Wood", wood, .8)] + [L(f"Wood_{n}", doors[n], .75) for n in doors] + [L(f"Metal_{n}", irons[n], .45, .8) for n in irons]
+            + [L("Wood_bridge", deck+rail, .8), L("Metal_bridge", irons_b, .45, .8)])
+
+
+def pile_frame(xs, zs, top, lean=0):
+    """Round piles with foot collars, crossed braces on the long and end faces."""
+    out = []
+    for i, x in enumerate(xs):
+        for j, z in enumerate(zs):
+            out += [cyl(f"pile{i}{j}", [x, top/2, z], .13, top, WG if (i+j) % 2 else WGD, round=.05), cyl(f"foot{i}{j}", [x, .1, z], .16, .2, WGD, round=.3), cyl(f"head{i}{j}", [x, top-.1, z], .16, .14, WGL, round=.3)]
+    y0, y1 = .35, top-.3
+    for i, (a, b) in enumerate(zip(xs, xs[1:])):
+        for z in (zs[0], zs[-1]):
+            out += [rod(f"bx{i}{z}a", (a, y0, z+.07), (b, y1, z+.07), .06, WG), rod(f"bx{i}{z}b", (a, y1, z-.07), (b, y0, z-.07), .06, WGL)]
+    for x in (xs[0], xs[-1]):
+        for k, (a, b) in enumerate(zip(zs, zs[1:])):
+            out += [rod(f"bz{x}{k}a", (x+.07, y0, a), (x+.07, y1, b), .06, WG), rod(f"bz{x}{k}b", (x-.07, y1, a), (x-.07, y0, b), .06, WGL)]
+    return out
+
+
+def wattle_run(n, half, y0, y1, c="#9a7650", c2="#7f5e3c"):
+    """A woven panel along x: stakes, rods passing in front and behind by turns."""
+    p = .095; m = int((y1-y0)/p); xs = max(2, round(2*half/.42))
+    out = [box("back", [0, (y0+y1)/2, 0], [2*half, y1-y0, .035], "#5c432c")]
+    for j in range(m):
+        y = y0+p*(j+.6); q = 1 if j % 2 else -1
+        pts = [(-half+2*half*i/(xs*2), y, q*(.045 if i % 2 else -.01), .045) for i in range(xs*2+1)]
+        out.append(spl(f"rod{j}", pts, c if j % 2 else c2))
+    out.append(cyl("stake", [0, (y0+y1)/2+.06, 0], .05, y1-y0+.12, WGD, repeat=lin(xs+1, 1, 1, 2*half/xs, 0, 0)))
+    return grp(n, out)
+
+
+@design("architecture/docks")
+def platform_piles():
+    X, Z, T = 2.1, 1.75, 2.1
+    wood = pile_frame([-1.8, 0, 1.8], [-1.45, 0, 1.45], T)
+    wood += [box("bearer", [0, T+.02, -1.45], [2*X+.45, .2, .22], WGD, round=.2, repeat=lin(1, 1, 3, 0, 0, 1.45)),
+             cyl("joist", [0, T+.19, 0], .08, 2*Z+.35, WG, axis="z", repeat=lin(8, 1, 1, .58, 0, 0))]
+    wood[-2]["at"] = [0, T+.02, 0]
+    wood += [grp("floor", [box("d", [0, T+.31, 0], [2*X+.1, .12, 2*Z+.1], WGL), box("j", [0, T+.31, 0], [.016, .4, 6], WGD, mode="seam", blend=.022, repeat=lin(17, 1, 1, .24, 0, 0))])]
+    F = T+.37; rails = []
+    for q in (1, -1):
+        wood.append(box(f"cap{q}", [0, F+.86, q*(Z-.02)], [2*X+.1, .1, .12], WGL, round=.3)); wood.append(box(f"capx{q}", [q*(X-.02), F+.86, 0], [.12, .1, 2*Z+.1], WGL, round=.3))
+        rails.append(grp(f"rz{q}", [wattle_run("w", X-.08, F, F+.84)], at=[0, 0, q*(Z-.04)]))
+        rails.append(turn(f"rx{q}", 90, [wattle_run("w", Z-.08, F, F+.84)], at=[q*(X-.04), 0, 0]))
+    posts = [(x, z) for x in (-X+.04, -.7, .7, X-.04) for z in (-Z+.04, Z-.04)]+[(x, z) for x in (-X+.04, X-.04) for z in (-.58, .58)]
+    for i, (x, z) in enumerate(posts):
+        wood += [cyl(f"rp{i}", [x, F+.52, z], .085, 1.1, WG, round=.1), cyl(f"rk{i}", [x, F+1.1, z], .1, .08, WGD, round=.5)]
+    return ("Mass: a square plank deck on joists and bearers over nine round piles. Added: crossed braces between the outer piles, a waist-high woven hazel rail on posts round all four sides.",
+            tags("platform", ["pile platform", "raised platform", "stilt deck", "lookout platform", "crannog platform", "jetty"], "ground", mats(Wood="oak", Wicker="wicker"), setting=["harbour", "town"]),
+            [L("Wood", wood, .8), L("Wicker", rails, .85)])
+
+
+@design("architecture/docks")
+def walkway_defended():
+    X, Z, T = 3.2, 1.15, 1.9
+    wood = pile_frame([-2.9, -.97, .97, 2.9], [-.95, .95], T)
+    wood += [box("bearer", [0, T+.02, .95], [2*X+.2, .2, .2], WGD, round=.2, mirror="z"), box("joist", [0, T+.17, 0], [.16, .14, 2*Z+.35], WG, repeat=lin(10, 1, 1, .68, 0, 0)),
+             grp("floor", [box("d", [0, T+.29, 0], [2*X+.2, .12, 2*Z+.1], WGL), box("j", [0, T+.29, 0], [.016, .4, 4], WGD, mode="seam", blend=.022, repeat=lin(26, 1, 1, .25, 0, 0))])]
+    F = T+.35; rn = random.Random(6)
+    for q in (1, -1):
+        wood += [box(f"rail{q}a", [.3, F+.3, q*(Z-.11)], [2*X-.7, .1, .08], WGD), box(f"rail{q}b", [.3, F+.8, q*(Z-.11)], [2*X-.7, .1, .08], WGD)]
+        x = -2.55
+        k = 0
+        while x < X-.02:
+            h = rn.uniform(.95, 1.42); r = rn.uniform(.07, .088)
+            wood.append(lathe(f"spike{q}_{k}", [R([x])[0], T+.1, R([q*Z])[0]], [[R([r])[0], 0], [R([r*.92])[0], R([h-.0])[0]], [.008, R([h+.3])[0]]], rn.choice((WG, WGL, "#80603f"))))
+            x += .2; k += 1
+    wood += [box("end_post", [-X+.08, F+.4, Z-.08], [.15, .9, .15], WG, mirror="z"), box("end_rail", [X-.05, F+.55, 0], [.09, .1, 2*Z-.1], WGD)]
+    wood += [lathe(f"end_spike{k}", [X, T+.1, R([z])[0]], [[.08, 0], [.075, 1.1], [.008, 1.4]], WG) for k, z in enumerate((-.72, -.36, 0, .36, .72))]
+    # the watch hut
+    hx, hw_, hd = .35, .95, .82; E = F+1.85
+    wood += [box(f"hp{i}{j}", [hx+a*hw_, (F+E)/2, b*hd], [.17, E-F+.1, .17], WG, round=.1) for i, a in enumerate((-1, 1)) for j, b in enumerate((-1, 1))]
+    wood += [box("plate", [hx, E, hd], [2*hw_+.3, .14, .15], WGD, mirror="z"), box("tie", [hx+hw_, E, 0], [.15, .13, 2*hd], WGD), box("tie2", [hx-hw_, E, 0], [.15, .13, 2*hd], WGD),
+             box("hback", [hx, F+.75, -hd], [2*hw_, 1.4, .09], "#7d5c3c"), box("hbj", [hx, F+.75, -hd], [.016, 2, .4], WGD, mode="seam", blend=.02, repeat=lin(8, 1, 1, .23, 0, 0))]
+    A = 42; ov = hd+.3; apex = E+ov*math.tan(math.radians(A))-.06; run = ov/math.cos(math.radians(A))
+    roof = [grp("Thatch", [straw("s", apex, A, run, hw_+.34, .24)], at=[hx, 0, 0])]
+    wood += [rod(f"barge{e}{q}", (hx+e*(hw_+.36), E+.02, q*(ov+.06)), (hx+e*(hw_+.36), apex+.55, -q*.2), .055, WGD) for e in (-1, 1) for q in (-1, 1)]
+    wood += [box(f"king{e}", [hx+e*hw_, (E+apex)/2, 0], [.11, apex-E, .11], WG) for e in (-1, 1)]
+    return ("Mass: a long plank walkway on eight round piles with crossed braces. Added: a breastwork of pointed stakes of uneven height along both sides and across one end, the other end open, and a small thatched watch hut with crossed barge poles standing on the deck.",
+            tags("walkway", ["defended walkway", "stockade walk", "pile bridge", "jetty", "crannog walkway", "palisade bridge"], "ground", mats(Wood="oak", Thatch={"material": "thatch", "hollow": True}), setting=["harbour", "castle"]),
+            [L("Wood", wood, .8), L("Thatch", roof, .97)])
+
+
+def humped(n, half, depth, top, edge, arches, seed, caps=True):
+    """A humped stone bridge along x: parapet line from `edge` at the ends to `top` mid span; arches (cx, radius, springing height)."""
+    rn = random.Random(seed); Rt = (half**2+(top-edge)**2)/(2*(top-edge)); yc = top-Rt
+    ytop = lambda x: yc+math.sqrt(Rt*Rt-x*x); ang = lambda x: r3(-math.degrees(math.asin(x/Rt)))
+    Hp = .48; W_ = depth/2
+    def arc(nm, r, w, c, y): return cyl(nm, [0, y, 0], r, w, c, axis="z")
+    body = [box("mass", [0, top/2, 0], [2*half, top, depth], SC[0]), arc("hump", Rt-.08, depth+1, SC[0], yc)]
+    body[1]["mode"] = "intersect"
+    trough = grp("trough", [box("above", [0, top, 0], [2*half+1, 2*(top-edge)+1.6, depth-.62], "#77746b"), {**arc("deckline", Rt-Hp-.08, depth, "#77746b", yc), "mode": "sub"}], mode="sub")
+    body.append(trough)
+    for i, (cx, r, sp) in enumerate(arches):
+        body.append(grp(f"arch{i}", [box("leg", [cx, sp/2-.1, 0], [2*r, sp+.2, depth+1], "#55534c"), cyl("round", [cx, sp, 0], r, depth+1, "#55534c", axis="z")], mode="sub"))
+    # joints on the faces
+    y = .34; k = 0
+    while y < top-.2:
+        body.append(box(f"bed{k}", [0, y, 0], [2*half+1, .022, depth+1], J, mode="seam", blend=.022))
+        off = .29*(k % 2)
+        body.append(box(f"head{k}", [off-.14, y-.16, 0], [.022, .30, depth+1], J, mode="seam", blend=.02, repeat=lin(int(2*half/.58), 1, 1, .58, 0, 0)))
+        y += .32; k += 1
+    stones = []
+    for q in (1, -1):
+        for i in range(int(half*7)):
+            x = rn.uniform(-half+.3, half-.3); j = rn.randrange(0, max(1, int((ytop(x)-.5)/.32))); yy = .34+.32*j-.16
+            if any(math.hypot(x-cx, yy-sp) < r+.55 or (abs(x-cx) < r+.35 and yy < sp) for cx, r, sp in arches): continue
+            stones.append(box(f"s{q}{i}", R([x, yy, q*(W_-.06)]), [r3(rn.uniform(.3, .55)), .285, .17], rn.choice(STONES), round=.3))
+    for i, (cx, r, sp) in enumerate(arches):
+        m = max(9, int(math.pi*(r+.17)/.3))
+        for q in (1, -1):
+            for j in range(m):
+                a = 180*(j+.5)/m; rr = r+.17
+                stones.append(box(f"v{i}{q}{j}", R([cx+rr*cos(a), sp+rr*sin(a), q*(W_-.08)]), R([math.pi*rr/m-.02, .36, .24]), CL if j % 2 else SC[2], round=.14, rotate=[0, 0, r3(a-90)]))
+        body.append({**box(f"clear{i}", [cx, sp/2-.1, 0], [2*r-.04, sp+.2, depth+1], "#55534c"), "mode": "add"}) if False else None
+    body = [b for b in body if b]
+    m = int(2*half/.52); w = 2*half/m
+    for i in range(m):
+        x = -half+w*(i+.5); y = ytop(x)
+        for q in (1, -1):
+            if caps: stones.append(box(f"cap{q}{i}", R([x, y-.08, q*(W_-.155)]), R([w-.022, .2, .38]), rn.choice((CL, SC[2], "#989589")), round=.3, rotate=[0, 0, ang(x)]))
+        stones.append(box(f"flag{i}", R([x, y-Hp-.11, 0]), R([w-.02, .12, depth-.55]), rn.choice((SC[1], SC[3], "#8a877d")), round=.15, rotate=[0, 0, ang(x)]))
+    return body, stones, ytop
+
+
+def cutwater(n, x, z, h, seed, q=1):
+    """A half-round buttress pier with a pointed stone cap."""
+    return grp(n, [cyl("drum", [x, h/2, z], .34, h, SC[1], round=.04), cyl("b1", [x, .36, z], .37, .04, J, mode="seam"), cyl("b2", [x, .72, z], .37, .04, J, mode="seam"),
+                   cyl("ring", [x, h+.05, z], .39, .14, CL, round=.2), lathe("point", [x, h+.1, z], [[.36, 0], [.27, .2], [.12, .42], [.01, .55]], SC[2])])
+
+
+@design("architecture/bridges")
+def bridge_arch_celtic():
+    half, D = 3.2, 2.3
+    body, st, ytop = humped("b", half, D, 2.85, 1.75, [(0, 1.75, .25)], 3)
+    st += [cutwater(f"c{a}{q}", a*2.35, q*(D/2), .95, 2) for a in (-1, 1) for q in (-1, 1)]
+    mo = tufts([(x, .08, q*(D/2+.3 if abs(x) > 2 and abs(x) < 2.7 else D/2), w) for q in (1, -1) for x, w in ((-2.95, .7), (-2.3, .7), (2.3, .6), (2.95, .7))], 17)
+    return ("Mass: a solid stone elevation with a humped top line, one round arch cut through and the roadway sunk between two parapets. Cut: coursed joints. Added: a ring of arch stones on both faces, capping stones and paving flags following the hump, four pointed cutwater piers, moss.",
+            tags("bridge", ["stone bridge", "humpback bridge", "arch bridge", "packhorse bridge", "old bridge"], "ground", mats(Stone=STONE, Moss="moss"), setting=["town", "farm", "mountain"]),
+            [L("Stone", [grp("body", body), *st], .93), mo])
+
+
+@design("architecture/bridges")
+def bridge_two_arch():
+    half, D = 3.9, 2.2
+    body, st, ytop = humped("b", half, D, 2.7, 1.7, [(-1.65, 1.15, .4), (1.65, 1.15, .4)], 5)
+    st += [cutwater(f"c{a}{q}", a, q*(D/2), h, 2) for a, h in ((-3.2, .8), (0, 1.0), (3.2, .8)) for q in (-1, 1)]
+    mo = tufts([(x, .08, q*(D/2+.32), w) for q in (1, -1) for x, w in ((-3.2, .7), (-.15, .6), (.2, .5), (3.2, .7))], 18)
+    return ("Mass: a long stone elevation with a humped top line, two round arches cut through and the roadway sunk between parapets. Cut: coursed joints. Added: arch stones on both faces, capping stones and paving flags following the hump, three cutwater piers on each side, moss.",
+            tags("bridge", ["two arch bridge", "double arch bridge", "stone bridge", "river bridge", "old bridge"], "ground", mats(Stone=STONE, Moss="moss"), setting=["town", "farm", "mountain"]),
+            [L("Stone", [grp("body", body), *st], .93), mo])
+
+
+@design("architecture/docks")
+def sluice():
+    rn = random.Random(4); stone = []
+    hs = [2.0, 2.0, 1.95, 1.62, 1.3, .98, .66]; zs = [-1.55, -1.02, -.49, .04, .52, 1.0, 1.48]; dz = [.55, .54, .54, .5, .5, .5, .5]
+    for s in (-1, 1):
+        for i, (h, z, d) in enumerate(zip(hs, zs, dz)):
+            n = max(2, round(h/.32)); hh = h/n
+            for j in range(n):
+                top = j == n-1
+                w = .86+(.04 if top else rn.uniform(-.04, .03)); cut = rn.uniform(.36, .62) if (i+j) % 2 else rn.uniform(.55, .7)
+                xl = s*1.33-w/2
+                for k, (u, v) in enumerate(((0, cut), (cut, 1))):
+                    stone.append(block(f"w{s}{i}{j}{k}", [xl+w*(u+v)/2, hh*(j+.5)+rn.uniform(-.01, .01), z+(.06 if j % 2 else -.04)*(0 < i < 6)], [w*(v-u)-.018, hh-.016, d+(.02 if top else rn.uniform(-.06, .07))], CL if top else STONES[(i*3+j+s+k*2) % 6], i*11+j+s+k*3, .2, 3))
+            stone.append(box(f"core{s}{i}", [s*1.33, (h-.15)/2, z], [.62, h-.15, d+.04], "#6c6a62"))
+    stone += [block(f"floor{i}{j}", [-.6+.6*i, .07, -1.55+.62*j], [.585, .16, .6], SC[(i+j) % 4], i*5+j, .14, 2) for i in range(3) for j in range(6)]
+    zg = -.2
+    wood = [box("post", [.84, 1.45, zg], [.17, 2.8, .24], WG, round=.1, mirror="x"), box("mid_post", [0, 2.29, zg+.1], [.13, .66, .1], WG),
+            box("head", [0, 2.65, zg], [2.25, .2, .26], WGL, round=.15), box("peg", [.84, 2.86, zg], [.14, .26, .16], WGD, mirror="x"), box("peg2", [0, 2.82, zg], [.12, .2, .14], WGD),
+            box("sill", [0, .2, zg], [1.8, .14, .32], WGD), box("guide", [.72, .95, zg+.12], [.09, 1.5, .08], WGD, mirror="x")]
+    gate = [box("boards", [0, .93, zg], [1.54, 1.42, .1], "#83613f"), box("j", [0, .93, zg], [3, .016, .4], WGD, mode="seam", blend=.022, repeat=lin(1, 8, 1, 0, .17, 0)),
+            box("batten", [.5, .95, zg+.06], [.14, 1.5, .08], WGL, round=.15, mirror="x"), box("batten_b", [.5, .95, zg-.06], [.14, 1.5, .08], WG, mirror="x"),
+            box("stem", [0, 1.95, zg], [.12, .95, .09], WG, round=.1), box("handle", [0, 2.36, zg], [.5, .11, .11], WGL, round=.4)]
+    iron = [box("band", [0, .45, zg+.11], [1.5, .08, .03], IR, repeat=lin(1, 2, 1, 0, .9, 0))]
+    mo = tufts([(x, .1, z, w) for x, z, w in ((-1.78, -1.0, .6), (-1.75, .9, .6), (1.78, -.4, .6), (1.76, 1.2, .5), (-.85, 1.55, .5), (.85, .9, .4))]+[(-1.33, 2.03, -1.3, .5), (1.33, 2.0, -.5, .4), (1.33, 1.02, .9, .35)], 19)
+    mt = mats(Stone=STONE, Moss="moss", Wood="oak", Wood_gate="oak", Metal_gate="wrought_iron")
+    return ("Mass: two thick stone wing walls stepping down toward the front, a flagged channel floor between them, a timber frame across it. The plank gate with battens, iron bands and a lifting stem slides up in the frame. Water socket behind the gate.",
+            tags("sluice", ["sluice gate", "water gate", "floodgate", "weir", "mill sluice", "lock gate"], "ground", mt, setting=["farm", "town"],
+                 sockets={"water": water(0, .9, -1.1, 1.4)}, parts={"gate": {"layers": ["Wood_gate", "Metal_gate"], "joint": "slide", "pivot": [0, .93, zg], "axis": [0, 1, 0]}}),
+            [L("Stone", stone, .93), mo, L("Wood", wood, .8), L("Wood_gate", gate, .8), L("Metal_gate", iron, .45, .8)])
+
+
+@design("architecture/bridges")
+def clapper_bridge():
+    rn = random.Random(12); stone = []
+    for i, x in enumerate((-1.9, 0, 1.9)):
+        y = 0
+        for j, h in enumerate((.3, .27, .28)):
+            w = .82-.08*j+rn.uniform(-.04, .06); d = 1.72-.08*j+rn.uniform(-.06, .06)
+            if j == 1:
+                for k, q in enumerate((-1, 1)): stone.append(block(f"p{i}{j}{k}", [x+rn.uniform(-.04, .04), y+h/2, q*d/4], [w, h-.008, d/2-.02], STONES[(i+j+k) % 6], i*9+j+k, .3, 5))
+            else: stone.append(block(f"p{i}{j}", [x+rn.uniform(-.04, .04), y+h/2, rn.uniform(-.03, .03)], [w, h+.012, d], STONES[(i*2+j) % 6], i*9+j, .25, 4))
+            y += h
+    for i, (a, b) in enumerate(((-2.35, -.02), (.02, 2.35))):
+        for k, q in enumerate((-1, 1)):
+            w = rn.uniform(.7, .78); x = (a+b)/2+rn.uniform(-.04, .04)
+            stone.append(box(f"slab{i}{k}", R([x, .965+rn.uniform(-.012, .012), q*.4]), R([b-a-.02, .24, w]), [CL, SC[2], "#989589", SC[0]][i*2+k], round=.22, rotate=[0, r3(rn.uniform(-1.8, 1.8)), r3(rn.uniform(-.8, .8))]))
+    r2 = random.Random(3)
+    for i in range(14):
+        x = r2.uniform(-2.3, 2.3); q = r2.choice((-1, 1))
+        stone.append(box(f"chip{i}", R([x, 1.09, q*r2.uniform(.72, .82)]), R([r2.uniform(.12, .3), r2.uniform(.07, .14), r2.uniform(.1, .2)]), SC[0], mode="sub", rotate=[r3(r2.uniform(20, 50)), r3(r2.uniform(0, 90)), r3(r2.uniform(20, 50))]))
+    mo = tufts([(x, .08, q*.86, w) for q in (1, -1) for x, w in ((-2.1, .6), (-1.65, .5), (-.2, .6), (1.75, .5), (2.15, .6))]+[(-1.2, 1.08, .72, .4), (1.4, 1.08, -.7, .45), (.1, 1.08, .74, .3)], 20)
+    return ("Mass: three rough piers of stacked slabs carrying two spans, each of two great flat slabs side by side. Chipped edges, moss round the feet.",
+            tags("bridge", ["clapper bridge", "slab bridge", "stone footbridge", "stepping bridge", "ancient bridge"], "ground", mats(Stone=STONE, Moss="moss"), setting=["farm", "mountain"]),
+            [L("Stone", stone, .94), mo])
+
+
+@design("props/monuments")
+def cross_terrace():
+    rn = random.Random(5); stone = []; A = 2.05; top = .72
+    stone.append(box("core", [0, top/2-.05, 0], [2*A-.3, top-.1, 2*A-.3], "#77746b"))
+    for yaw in (0, 90, 180, 270):
+        kids = []
+        for j, (y0, y1) in enumerate(((0, .3), (.3, .56))):
+            x = -A; k = 0
+            while x < A-.2:
+                w = min(rn.uniform(.45, .8), A-x)
+                if A-x-w < .25: w = A-x
+                kids.append(box(f"s{j}{k}", R([x+w/2, (y0+y1)/2, A-.2+rn.uniform(-.015, .015)]), R([w-.02, y1-y0-.012, .4]), rn.choice(STONES), round=.14)); x += w; k += 1
+        stone.append(turn(f"side{yaw}", yaw, kids))
+    n = 6; w = 2*(A+.04)/n
+    stone += [box(f"flag{i}{j}", R([-A-.04+w*(i+.5), top-.08+rn.uniform(-.008, .008), -A-.04+w*(j+.5)]), R([w-.022, .17, w-.022]), rn.choice((CL, SC[2], "#989589", SC[0])), round=.1) for i in range(n) for j in range(n)]
+    # steps on the front, between two cheek stones
+    for k in range(3):
+        h = top-.02-.23*(k+1)+.05; z = A+.16+.3*k
+        stone.append(box(f"step{k}", R([.25, h/2, z]), R([1.7, h, .34]), [CL, SC[2], CL][k], round=.1))
+    stone += [box(f"cheek{s}", [.25+s*.98, .24, A+.45], [.24, .34, 1.05], SC[2], round=.15, rotate=[30, 0, 0]) for s in (-1, 1)]
+    stone += [box(f"cheekf{s}", [.25+s*.98, .12, A+.5], [.26, .24, .95], SC[1], round=.1) for s in (-1, 1)]
+    # plinth and ringed cross
+    cz = -.35
+    stone += [box("base1", [0, top+.14, cz], [1.2, .3, 1.0], SC[2], round=.08), box("base2", [0, top+.42, cz], [.86, .28, .72], CL, round=.08)]
+    y0 = top+.54; cy = y0+2.2
+    shaft = [box("shaft", [0, (y0+cy+.62)/2, cz], [.44, cy+.62-y0, .3], "#98958a", round=.04, cone=.04),
+             box("arms", [0, cy, cz], [1.52, .38, .28], "#98958a", round=.05),
+             grp("ring", [cyl("o", [0, cy, cz], .6, .2, CL, axis="z", round=.1), cyl("i", [0, cy, cz], .43, 1, CL, axis="z", mode="sub")]),
+             box("head", [0, cy+.68, cz], [.5, .16, .36], CL, round=.25), box("arm_end", [.78, cy, cz], [.12, .46, .33], CL, round=.2, mirror="x")]
+    carve = []
+    for q in (1, -1):
+        zf = cz+q*.15
+        carve += [box(f"panel{q}", [0, y0+.85, zf], [.28, 1.35, .06], "#6a675f", mode="sub"),
+                  *[cyl(f"knot{q}{i}", [0, y0+.34+.34*i, cz+q*.12], .135, .07, CL, axis="z", round=.3) for i in range(4)],
+                  *[cyl(f"knoth{q}{i}", [0, y0+.34+.34*i, cz+q*.15], .06, .1, "#6a675f", axis="z", mode="sub") for i in range(4)],
+                  cyl(f"boss{q}", [0, cy, cz+q*.14], .15, .1, CL, axis="z", round=.6),
+                  cyl(f"groove{q}", [0, cy, zf], .25, .06, "#6a675f", axis="z", mode="sub"), cyl(f"boss2{q}", [0, cy, cz+q*.13], .17, .09, CL, axis="z", round=.6),
+                  *[ball(f"stud{q}{i}", [a*.52, cy, cz+q*.14], [.15, .15, .09], CL) for i, a in enumerate((-1, 1))], ball(f"studt{q}", [0, cy+.36, cz+q*.14], [.15, .15, .09], CL)]
+    notch = [cyl(f"notch{a}{b}", [a*.245, cy+b*.22, cz], .085, 1, J, axis="z", mode="sub") for a in (-1, 1) for b in (-1, 1)]
+    altar = [box("leg", [.33, top+.2, .72], [.24, .42, .5], SC[1], round=.12, mirror="x"), box("mid", [0, top+.19, .66], [.5, .4, .34], SC[3], round=.1), box("table", [0, top+.47, .72], [1.15, .17, .66], CL, round=.15, rotate=[0, 2, 0])]
+    mo = tufts([(x, .08, z, w) for x, z, w in ((-1.5, A, .7), (-2.05, .6, .7), (-2.05, -1.2, .6), (2.05, 1.1, .6), (2.05, -.7, .7), (-.3, -A, .8), (1.7, A, .4))], 22)
+    return ("Mass: a square stone terrace of two courses with a flagged top, three front steps between cheek stones, and on a two-step plinth a tall ring-headed cross with sunk shaft panel, knots, bosses and notched armpits, a low stone table before it, moss.",
+            tags("cross", ["high cross", "celtic cross", "stone cross", "monument", "cross on steps", "shrine"], "ground", mats(Stone=STONE | {"finish": ["carved"]}, Moss="moss"), style=["ornate"], setting=["graveyard", "church"]),
+            [L("Stone", stone+[grp("Cross", shaft+notch+carve)]+altar, .92), mo])
+
+
+@design("architecture/garden")
+def spring_niche():
+    rn = random.Random(8); stone = []
+    aw, sp = .72, 1.75; zb = -.45
+    # back wall in courses, stepping down at the sides, the niche cut in
+    wk = []
+    for j in range(8):
+        y0 = .3*j; half = 1.5 if j < 5 else (1.2 if j == 5 else .9)
+        x = -half; k = 0
+        while x < half-.05:
+            w = rn.uniform(.32, .6)
+            if half-x-w < .26: w = half-x
+            if y0 < sp+aw+.2: wk.append(box(f"s{j}{k}", R([x+w/2, y0+.15, zb]), R([w-.02, .29, .72+rn.uniform(-.05, .04)]), rn.choice(STONES), round=.18))
+            x += w; k += 1
+    def hole(n, r, z0, z1, c): return grp(n, [box("r", [0, (sp+.0)/2+.3, (z0+z1)/2], [2*r, sp-.6, z1-z0], c), cyl("a", [0, sp, (z0+z1)/2], r, z1-z0, c, axis="z")], mode="sub")
+    wall_ = [box("core", [0, .75, zb], [2.9, 1.5, .5], "#6c6a62"), box("core2", [0, 1.7, zb], [1.9, 1.2, .5], "#6c6a62"), *wk, hole("niche", aw, zb-.06, zb+1, "#66635b"),
+             hole("shelf", .17, zb-.3, zb+.1, DARK)]
+    wall_[-1]["children"] = [box("r", [0, 1.55, zb-.1], [.3, .26, .4], DARK), cyl("a", [0, 1.68, zb-.1], .15, .4, DARK, axis="z")]
+    stone.append(grp("wall", wall_))
+    m = 11
+    for j in range(m):
+        a = 180*(j+.5)/m; rr = aw+.2
+        stone.append(box(f"v{j}", R([rr*cos(a), sp+rr*sin(a), zb+.1]), R([math.pi*rr/m-.015, .42, .72]), CL if j % 2 else SC[2], round=.2, rotate=[0, 0, r3(a-90)]))
+    stone += [block(f"jamb{s}{i}", [s*(aw+.2), .2+.39*i, zb+.14], [.4+(.08 if i % 2 else 0), .375, .66], CL if i % 2 else SC[0], i+s*3, .16, 2) for s in (-1, 1) for i in range(5) if .2+.39*i < sp+.1]
+    # the spring stone in a round trough, a kerbed pool before it
+    stone += [ball("head", [0, .86, zb+.2], [.36, .46, .34], SC[1]), box("spout_cut", [0, .82, zb+.4], [.1, .08, .2], DARK, mode="sub", round=.3)]
+    stone.append(grp("trough", [lathe("t", [0, 0, .12], [[.55, 0], [.6, .06], [.62, .5], [.64, .6]], SC[2]), lathe("in", [0, 0, .12], [[0, .34], [.46, .36], [.49, .7]], "#55534c", mode="sub"),
+                                grp("tj", [box("j", [0, 0, 0], [.022, 1.4, .5], J)], at=[0, .35, .12], mode="seam", blend=.02, repeat=rad(9, .6))]))
+    stone.append(box("pedestal", [0, .35, -.02], [.6, .7, .3], SC[3], round=.1)) if False else None
+    stone = [s_ for s_ in stone if s_]
+    stone.append(cyl("bed", [0, .045, .2], 1.32, .09, "#6a675f"))
+    for j in range(13):
+        a = -8+196*j/12
+        stone.append(turn(f"kerb{j}", 90-a, [box("k", [0, .13, 1.36], [.34, .28+rn.uniform(-.03, .03), .34], rn.choice((CL, SC[2], SC[0])), round=.25)], at=[0, 0, .08]))
+    mo = tufts([(x, .08, z, w) for x, z, w in ((-1.45, -.05, .6), (-1.0, 1.25, .5), (1.2, 1.0, .5), (1.5, -.1, .6), (.3, 1.58, .4))]+[(-1.1, 1.55, -.4, .4), (.9, 1.83, -.4, .4), (.2, 2.9, -.3, .45)], 23)
+    return ("Mass: a coursed stone back wall stepping down at the sides with a deep round-headed niche and a small inner recess, a ring of arch stones and jambs, a carved spring stone over a round trough, and a half ring of kerb stones for the pool. Water sockets in the trough and the pool.",
+            tags("well", ["spring", "holy well", "spring niche", "wall fountain", "fountain", "water source"], "ground", mats(Stone=STONE, Moss="moss"), setting=["church", "town", "ruins"],
+                 sockets={"trough": water(0, .52, .12, .9), "pool": water(0, .16, .95, .7), "spout": {"for": "water", "at": R([0, .82, zb+.38]), "dir": [0, 0, 1], "size": .08}}),
+            [L("Stone", stone, .93), mo])
+
+
+@design("props/monuments")
+def graveyard_walled():
+    X, Z, H = 2.5, 2.0, .82
+    rn = random.Random(10)
+    def low(n, x0, x1, at_z, yaw=0, seed=1):
+        half = (x1-x0)/2; c = (x0+x1)/2
+        w = wall("w", half, H, .42, seed, h=.27, wmin=.3, wmax=.58, tilt=4)
+        m = max(1, round(2*half/.3)); st = 2*half/m
+        cope = [box(f"cope{i}", R([-half+st*(i+.5), H+.09, 0]), R([st-.02, .22+rn.uniform(-.04, .05), .46]), rn.choice((CL, SC[2], SC[0])), round=.3, rotate=[0, r3(rn.uniform(-4, 4)), r3(rn.uniform(-5, 5))]) for i in range(m)]
+        return turn(n, yaw, [w, *cope], at=[c, 0, at_z] if yaw == 0 else [at_z, 0, c])
+    gx0, gx1 = .65, 1.65
+    stone = [low("back", -X, X, -Z+.21, seed=31), low("fl", -X, gx0, Z-.21, seed=32), low("fr", gx1, X, Z-.21, seed=33),
+             low("west", -Z+.4, Z-.4, -X+.21, 90, 34), low("east", -Z+.4, Z-.4, X-.21, 90, 35)]
+    def head(n, x, z, w, h, yaw, lean, c):
+        return turn(n, yaw, [grp("lean", [box("s", [0, (h-w/2)/2, 0], [w, h-w/2, .2], c, round=.06), cyl("top", [0, h-w/2, 0], w/2, .2, c, axis="z", round=.1),
+                                          cyl("ring", [0, h-w/2, .1], w*.3, .05, "#6a675f", axis="z", mode="sub"), cyl("boss", [0, h-w/2, .08], w*.19, .07, c, axis="z", round=.4),
+                                          box("cv", [0, (h-w/2)*.45, .1], [w*.14, (h-w/2)*.6, .06], "#6a675f", mode="sub"), box("ch", [0, (h-w/2)*.6, .1], [w*.5, w*.14, .06], "#6a675f", mode="sub")], rotate=[lean, 0, 0])], at=[x, 0, z])
+    stone += [head("h1", -1.35, -1.05, .68, 1.65, 4, -4, "#98958a"), head("h2", .55, -1.2, .6, 1.8, -6, 3, SC[2])]
+    stone += [turn(f"slab{i}", yaw, [box("s", [0, .1, 0], [.62, .13, 1.15], c, round=.15), box("line", [0, .17, 0], [.38, .04, .85], J, mode="seam", blend=.022)], at=[x, 0, z]) for i, (x, z, yaw, c) in enumerate(((-1.25, .2, 3, SC[0]), (.55, .15, -5, CL)))]
+    stone.append(box("gpost", [gx0+.02, .55, Z-.21], [.24, 1.1, .46], CL, round=.15)); stone.append(box("gpost2", [gx1-.02, .55, Z-.21], [.24, 1.1, .46], CL, round=.15))
+    ground = [box("turf", [0, .05, 0], [2*X-.5, .1, 2*Z-.5], "#6f7c3e"), box("sill", [(gx0+gx1)/2, .03, Z-.2], [1.0, .06, .44], "#8a857a"),
+              *[ball(f"t{i}", R([x, .09, z]), [d, .09, d*.75], c, blend=.03) for i, (x, z, d, c) in enumerate(((-1.7, 1.1, .9, "#7d8a46"), (-.3, -.3, 1.2, "#66723a"), (1.6, .7, .8, "#76834a"), (1.6, -1.2, 1.0, "#66723a"), (-.4, 1.3, .7, "#76834a")))]]
+    gl, gw = gx0+.14, gx1-.14
+    px, zg = gl, Z-.21
+    gate = [box("pale", [(gw-gl)/2, .5, 0], [.11, .8, .06], WG, round=.2, repeat=lin(5, 1, 1, .15, 0, 0)), box("rail", [(gw-gl)/2, .3, -.04], [gw-gl, .09, .05], WGD, repeat=lin(1, 2, 1, 0, .42, 0))]
+    gate[1]["at"] = R([(gw-gl)/2, .51, -.04]); gate[0]["at"] = R([(gw-gl)/2, .53, 0])
+    iron = [box("hinge", [.12, .3, .035], [.24, .05, .02], IR, repeat=lin(1, 2, 1, 0, .42, 0))]
+    iron[0]["at"] = [.12, .51, .035]
+    mo = tufts([(x, .08, q*Z, w) for q in (1, -1) for x, w in ((-2.1, .7), (-.8, .5), (2.1, .6))]+[(q*X, .08, z, .6) for q in (-1, 1) for z in (-1.0, .9)], 24)
+    mt = mats(Stone=STONE, Moss="moss", Turf="grass", Wood_gate="oak", Metal_gate="wrought_iron")
+    return ("Mass: a low coursed wall with rough coping round a turf plot. Added: two round-headed headstones carved with ringed crosses, two flat grave slabs, gate posts and a small paling gate on its own hinge, moss.",
+            tags("graveyard", ["cemetery", "walled graveyard", "burial ground", "churchyard", "graves"], "ground", mt, setting=["graveyard", "church"],
+                 parts={"gate": {"layers": ["Wood_gate", "Metal_gate"], "joint": "hinge", "pivot": R([px, 0, zg]), "axis": [0, 1, 0]}}),
+            [L("Stone", stone, .93), mo, L("Turf", ground, .98), L("Wood_gate", [grp("g", gate, at=[px, 0, zg])], .8), L("Metal_gate", [grp("g", iron, at=[px, 0, zg])], .45, .8)])
 
 
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1
