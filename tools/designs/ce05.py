@@ -73,8 +73,8 @@ def stirrup():
         if isinstance(o, list): [recentre(v) for v in o]
         elif isinstance(o, dict):
             if o.get("brush") == "lathe" and o.get("name", "").endswith("_l"):
-                i = 0 if o["at"][0] < 0 else 2; old = -o["at"][i]; o["at"][i] = -.9
-                o["profile"] = [[rd(q-old+.9), h] for q, h in o["profile"]]
+                i = 0 if o["at"][0] < 0 else 2; old = -o["at"][i]; o["at"][i] = -.65
+                o["profile"] = [[rd(q-old+.65), h] for q, h in o["profile"]]
             for v in o.values(): recentre(v)
     recentre(layers)
     met = layers[0]["shapes"]
@@ -146,8 +146,8 @@ def scales_bronze():
         for j, (dx, dz) in enumerate(((-.072, .030), (.072, .030), (0, -.080))):
             p0 = np.array([x, .480, .028]); p1 = np.array([x+dx, py+.028, .028+dz])
             beam.append(rod(f"c{s}{j}", p0, p1, .0048, BD))
-            for m, u in enumerate(np.linspace(.08, .92, 9)):
-                beam.append(ball(f"l{s}{j}_{m}", [rd(v) for v in p0+(p1-p0)*u], .0150, B))
+            for m, u in enumerate(np.linspace(.10, .90, 6)):
+                beam.append(ball(f"l{s}{j}_{m}", [rd(v) for v in p0+(p1-p0)*u], .0165, B))
         beam.append(grp(f"pan{s}", [lathe("p", [0, 0, 0], [[.012, py-.030], [.045, py-.025], [.072, py-.006], [.090, py+.030], [.092, py+.036]], B),
                                     ball("hollow", [0, py+.052, 0], [.164, .140, .164], BD, mode="sub"),
                                     torus("lip", .0875, .0062, BL, at=[0, py+.032, 0], face="y")], at=[x, 0, .028]))
@@ -237,10 +237,10 @@ def tongs():
     A, B, R = "#7b7f86", "#63676d", "#a0a5ab"
     def lever(n, s, z, c):
         P = lambda pts: [(s*x, y) for x, y in pts]
-        rein = band_xy("rein", P([(-.088, .020), (-.058, .120), (-.030, .260), (-.006, .385), (0, .412)]), .021, .018, c, z=z)
-        hook = band_xy("hook", P([(-.088, .022), (-.100, .010), (-.118, .016)]), .019, .018, c, z=z)
-        jaw = band_xy("jaw", P([(0, .412), (.018, .430), (.052, .450), (.064, .490), (.050, .528), (.022, .545)]), .025, .020, c, z=z)
-        tip = band_xy("tip", P([(.022, .545), (.011, .565), (.011, .625)]), .020, .034, c, z=z/3)
+        rein = band_xy("rein", P([(-.088, .020), (-.058, .120), (-.030, .260), (-.006, .385), (0, .412)]), .021, .018, c, z=z, m=2)
+        hook = band_xy("hook", P([(-.088, .022), (-.100, .010), (-.118, .016)]), .019, .018, c, z=z, m=2)
+        jaw = band_xy("jaw", P([(0, .412), (.018, .430), (.052, .450), (.064, .490), (.050, .528), (.022, .545)]), .025, .020, c, z=z, m=2)
+        tip = band_xy("tip", P([(.022, .545), (.011, .565), (.011, .625)]), .020, .034, c, z=z/3, m=2)
         return grp(n, [rein, hook, jaw, tip, cyl("eye", [0, .412, z], .030, .018, c, axis="z", round=.2)])
     k = [lever("a", 1, .009, A), lever("b", -1, -.009, B), cyl("rivet", [0, .412, 0], .016, .050, R, axis="z", round=.3)]
     return ("Mass: two flat forged levers crossing at a rivet: long straight reins with small outward hooks, round bowed jaws closing into flat parallel tips. Added: rivet bosses.",

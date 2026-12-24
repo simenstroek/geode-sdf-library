@@ -1,0 +1,554 @@
+{
+ "about": "Mass: a tapering staved bucket, wider at the mouth, hollow. Cut: the bore and stave joints. Added: two riveted bronze hoops, two tall stave ears with pegs, an arched bronze bail handle.",
+ "tags": {
+  "schema": 1,
+  "is": "bucket",
+  "aka": [
+   "wooden bucket",
+   "pail",
+   "water bucket",
+   "bronze bound bucket"
+  ],
+  "mount": "ground",
+  "setting": [
+   "home",
+   "farm"
+  ],
+  "parts": {
+   "handle": {
+    "layers": [
+     "Bronze_handle"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.355,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "layers": {
+   "Wood": {
+    "material": "oak",
+    "hollow": true
+   },
+   "Bronze": {
+    "material": "bronze",
+    "hollow": true
+   },
+   "Bronze_handle": {
+    "material": "bronze"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tub",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.15,
+       0.0
+      ],
+      [
+       0.165,
+       0.15
+      ],
+      [
+       0.18,
+       0.3
+      ]
+     ],
+     "color": "#8a5a34",
+     "blend": 0
+    },
+    {
+     "name": "ear",
+     "brush": "cube",
+     "at": [
+      0.16,
+      0.32,
+      0
+     ],
+     "size": [
+      0.032,
+      0.12,
+      0.07
+     ],
+     "color": "#9d6c42",
+     "round": 0.25,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "bore",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      0.3,
+      0.52,
+      0.3
+     ],
+     "color": "#47291a",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "staves",
+     "at": [
+      0,
+      0.15,
+      0
+     ],
+     "blend": 0.008,
+     "repeat": {
+      "radial": 18,
+      "radius": 0.172,
+      "axis": "y"
+     },
+     "mode": "seam",
+     "children": [
+      {
+       "name": "j",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.008,
+        0.7,
+        0.08
+       ],
+       "color": "#47291a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "peg",
+     "brush": "cylinder",
+     "at": [
+      0.17,
+      0.355,
+      0
+     ],
+     "size": [
+      0.036,
+      0.058,
+      0.036
+     ],
+     "color": "#47291a",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Bronze",
+   "roughness": 0.35,
+   "metallic": 0.85,
+   "shapes": [
+    {
+     "name": "hoop0",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.1628,
+         0.038
+        ],
+        [
+         0.1676,
+         0.086
+        ]
+       ],
+       "color": "#86743e",
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.062,
+        0
+       ],
+       "size": [
+        0.2884,
+        0.2,
+        0.2884
+       ],
+       "color": "#86743e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "rivets",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0.1652,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "rv",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.062,
+          0
+         ],
+         "size": [
+          0.018,
+          0.018,
+          0.018
+         ],
+         "color": "#c0a860",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hoop1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.1791,
+         0.201
+        ],
+        [
+         0.1839,
+         0.249
+        ]
+       ],
+       "color": "#86743e",
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.225,
+        0
+       ],
+       "size": [
+        0.32099999999999995,
+        0.2,
+        0.32099999999999995
+       ],
+       "color": "#86743e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "rivets",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0.1815,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "rv",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.225,
+          0
+         ],
+         "size": [
+          0.018,
+          0.018,
+          0.018
+         ],
+         "color": "#c0a860",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bronze_handle",
+   "roughness": 0.35,
+   "metallic": 0.85,
+   "shapes": [
+    {
+     "name": "bail",
+     "color": "#c0a860",
+     "blend": 0,
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "points": [
+      [
+       -0.188,
+       0.355,
+       0,
+       0.0105
+      ],
+      [
+       -0.175,
+       0.395,
+       0,
+       0.0105
+      ],
+      [
+       -0.12,
+       0.44,
+       0,
+       0.0105
+      ],
+      [
+       0,
+       0.462,
+       0,
+       0.0105
+      ],
+      [
+       0.12,
+       0.44,
+       0,
+       0.0105
+      ],
+      [
+       0.175,
+       0.395,
+       0,
+       0.0105
+      ],
+      [
+       0.188,
+       0.355,
+       0,
+       0.0105
+      ]
+     ]
+    },
+    {
+     "name": "eye",
+     "at": [
+      0.19,
+      0.355,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "turn",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        90
+       ],
+       "children": [
+        {
+         "name": "outer",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.016,
+           -0.0075
+          ],
+          [
+           0.0183,
+           -0.0071
+          ],
+          [
+           0.0204,
+           -0.0061
+          ],
+          [
+           0.0221,
+           -0.0044
+          ],
+          [
+           0.0231,
+           -0.0023
+          ],
+          [
+           0.0235,
+           0.0
+          ],
+          [
+           0.0231,
+           0.0023
+          ],
+          [
+           0.0221,
+           0.0044
+          ],
+          [
+           0.0204,
+           0.0061
+          ],
+          [
+           0.0183,
+           0.0071
+          ],
+          [
+           0.016,
+           0.0075
+          ]
+         ],
+         "color": "#c0a860",
+         "blend": 0
+        },
+        {
+         "name": "hole",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.016,
+           -0.012
+          ],
+          [
+           0.016,
+           -0.0075
+          ],
+          [
+           0.0137,
+           -0.0071
+          ],
+          [
+           0.0116,
+           -0.0061
+          ],
+          [
+           0.0099,
+           -0.0044
+          ],
+          [
+           0.0089,
+           -0.0023
+          ],
+          [
+           0.0085,
+           0.0
+          ],
+          [
+           0.0089,
+           0.0023
+          ],
+          [
+           0.0099,
+           0.0044
+          ],
+          [
+           0.0116,
+           0.0061
+          ],
+          [
+           0.0137,
+           0.0071
+          ],
+          [
+           0.016,
+           0.0075
+          ],
+          [
+           0.016,
+           0.012
+          ]
+         ],
+         "color": "#c0a860",
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

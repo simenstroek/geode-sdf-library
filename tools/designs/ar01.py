@@ -47,21 +47,22 @@ def wall_plaster_timber():
 def wall_courtyard_tiled():
     r = random.Random(7); cols = ["#a09d95", "#8c877b", "#a89a80", "#7d7a73", "#b0a898", "#96826b"]
     stones = []; y = .03
-    for i, h in enumerate([.56, .46, .42, .34, .30, .25, .22]):
-        n = [4, 5, 5, 6, 6, 7, 7][i]; p = 3.0/n; off = (i % 2)*p*.5 + r.uniform(-.05, .05)
-        ws = []
+    for i, h in enumerate([.56, .48, .42, .36, .32, .26, .20]):
+        n = [4, 5, 5, 6, 6, 7, 8][i]; ws = [r.uniform(.65, 1.4) for _ in range(n)]; k = 3.0/sum(ws); x = -1.5+r.uniform(-.2, .2)
         for j in range(n):
-            x = -1.5+off+j*p
-            w, hh, c = p-.055+r.uniform(-.03, .02), h-.05-r.uniform(0, .025), r.choice(cols)
-            dx, dy, dz = r.uniform(-.015, .015), r.uniform(-.012, .012), r.uniform(.07, .10)
-            for xx in ([x, x+3.0] if x-w/2 < -1.5 else [x, x-3.0] if x+w/2 > 1.5 else [x]):
-                stones.append(box(f"s{i}_{j}_{len(stones)}", [xx+dx, y+h/2+dy, .185], [w, hh, dz], c, round=.45, mirror="z"))
+            p = ws[j]*k; w, hh, c = p-.05, h-.04-r.uniform(0, .07), r.choice(cols)
+            cx, cy, dz = x+p/2, y+h/2+r.uniform(-.02, .02), r.uniform(.09, .13); x += p
+            turn = [0, 0, round(r.uniform(-7, 7), 1)]
+            for xx in ([cx, cx+3.0] if cx-w/2 < -1.45 else [cx, cx-3.0] if cx+w/2 > 1.45 else [cx]):
+                nm = f"s{i}_{j}_{len(stones)}"
+                if (i+j) % 3 == 0: stones.append(ball(nm, [xx, cy, .165], [w*1.06, hh*1.08, dz*1.2], c, mirror="z"))
+                else: stones.append(box(nm, [xx, cy, .18], [w, hh, dz], c, round=r.uniform(.7, 1.0), rotate=turn, mirror="z"))
         y += h
     top = y+.02
     clip = box("ends", [0, 1.5, 0], [3.0, 3.2, 1], ST, mode="intersect")
     mortar = [box("core", [0, top/2, 0], [3.0, top, .38], MORT), box("cap_bed", [0, top+.04, 0], [3.0, .10, .52], MORT)]
     ye = top+.09; D, H = .40, .20; p = .25
-    tile = [slope("cap_slopes", 3.0, D, H, T_D, T, t=.06, pitch=p, roll=.06, course=.20, at=[0, ye, 0], discs=False),
+    tile = [slope("cap_slopes", 3.0, D, H, T_D, T, t=.06, pitch=p, roll=.06, course=.20, at=[0, ye, 0], discs=False, clip=[box("low", [0, H/2, D/2], [3.2, H+.24, D+.2], T, mode="intersect")]),
             grp("eaves", [cyl("disc", [0, ye+.035, D+.005], .07, .07, T_L, axis="z", round=.15, repeat=lin(12, 1, 1, p, 0, 0)),
                           cyl("boss", [0, ye+.035, D+.045], .032, .035, T, axis="z", round=.5, repeat=lin(12, 1, 1, p, 0, 0))], mirror="z"),
             box("ridge", [0, ye+H+.035, 0], [3.0, .13, .19], T_L), box("ridge_line", [0, ye+H+.04, .095], [3.1, .018, .03], T_D, mode="sub", mirror="z"),
@@ -188,7 +189,7 @@ def eave_ends(ye, D, n, p, mirror=None):
 def roof_giwa_section():
     D, H, WR = 1.60, .95, 3.0; p = WR/11
     sag = .06*math.hypot(D, H); zc, yc, RS = _arc(D, H, sag)
-    under = lambda z: yc-math.sqrt((RS)**2-(z-zc)**2)
+    under = lambda z: yc-math.sqrt((RS+.09)**2-(z-zc)**2)
     ye = .22
     wood = []
     a, b = (ye+under(.45)-.065, .45), (ye+under(1.40)-.055, 1.40)
@@ -306,7 +307,7 @@ def chimney_tiled():
                              ball("side", [.11, py, bd/2+.028], [.18, .10, .05], BRICK, mirror="x"), ball("eye", [0, py, bd/2+.038], [.085, .085, .05], BRICK_D),
                              box("corner", [.15, py+.19, bd/2+.028], [.07, .07, .03], BRICK_D, rotate=[0, 0, 45], mirror="x"), box("corner2", [.15, py-.19, bd/2+.028], [.07, .07, .03], BRICK_D, rotate=[0, 0, 45], mirror="x")], mirror="z")]
     ry = y1+.14
-    tile = [box("soffit", [0, ry+.03, 0], [1.0, .06, .80], T_D), hip_roof("cap", .62, .50, .30, T_D, T, hip=.055, pitch=.155, roll=.038, course=.16, t=.05, at=[0, ry+.05, 0])]
+    tile = [box("soffit", [0, ry+.03, 0], [1.0, .06, .80], T_D), grp("cap", [hip_roof("hip", .62, .50, .30, T_D, T, hip=.055, pitch=.155, roll=.038, course=.16, t=.05), box("low", [0, .2, 0], [1.6, .6, 1.4], T, mode="intersect")], at=[0, ry+.05, 0])]
     pots = [grp("vent", [cyl("pot", [0, ry+.47, 0], .10, .24, "#8a5a44", round=.1), cyl("collar", [0, ry+.57, 0], .125, .05, "#a3694d", round=.2),
                          box("slot", [0, ry+.50, 0], [.05, .09, .4], "#3a2a22", mode="sub"), box("slot2", [0, ry+.50, 0], [.4, .09, .05], "#3a2a22", mode="sub"),
                          cyl("bore", [0, ry+.55, 0], .06, .2, "#3a2a22", mode="sub")])]
@@ -330,7 +331,7 @@ def floor_maru():
              box("mid_tie", [0, .45, 0], [2.8, .08, .10], W_D)]
     for i, (cx, w) in enumerate(((-.933, .78), (0, .795), (.933, .78))):
         wood.append(grp(f"bay{i}", [box("deck", [0, .535, 0], [w+.02, .09, 1.44], W_L),
-                                    box("seams", [0, .535, 0], [2, .006, .006], W_D, mode="seam", blend=.016, repeat=lin(1, 1, 5, 0, 0, .24))], at=[cx, 0, 0]))
+                                    box("seams", [0, .58, 0], [2, .006, .006], W_D, mode="seam", blend=.016, repeat=lin(1, 1, 5, 0, 0, .24))], at=[cx, 0, 0]))
     wood += [grp("pegs", [cyl("peg", [0, .606, 0], .028, .02, W_D, round=.3)], at=[0, 0, 0], repeat=lin(1, 1, 2, 0, 0, 1.60))]
     wood[-1] = grp("pegs", [cyl("peg", [.47, .606, .80], .028, .02, W_D, mirror="xz"), cyl("peg2", [1.41, .606, .80], .028, .02, W_D, mirror="xz")])
     wood += [box("front_groove", [0, .505, .89], [3.1, .022, .04], W_D, mode="sub", mirror="z")]
