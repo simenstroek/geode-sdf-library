@@ -7,7 +7,7 @@ from he35 import r4
 TW = tags
 
 
-def man(eye=(.225, .785, .118, 8), round_eye=False, slim=.62, mouth="open", skull=None, brow=((.03, .845), (.12, .900), (.25, .930), (.37, .880), (.45, .775)), br=.040, nose=(.110, .545), moko="fan", c=RED, cl=RL, cheeklines=0, lift=.0):
+def man(eye=(.225, .785, .118, 8), round_eye=False, slim=.54, mouth="open", skull=None, brow=((.03, .820), (.12, .872), (.25, .905), (.37, .865), (.45, .765)), br=.058, nose=(.110, .545), moko="fan", c=RED, cl=RL, cheeklines=0, lift=.0):
     """(wood, shell) in head units: chin at y 0, crown at 1.42, front of the brow about z .42."""
     ex, ey, ea, tilt = eye; nw, ny = nose
     sk = skull or [ball("skull", [0, .93, 0], [1.0, .98, .86], c), ball("jaw", [0, .52, .02], [.86, 1.04, .78], c, blend=.10), ball("chin", [0, .13, .22], [.36, .24, .30], c, blend=.08)]
@@ -21,7 +21,7 @@ def man(eye=(.225, .785, .118, 8), round_eye=False, slim=.62, mouth="open", skul
     if mouth == "open":                                   # squared lips round a hole, a row of teeth above
         lp = sm([(0, my+.080), (.09, my+.088), (.165, my+.060), (.185, my-.005), (.150, my-.062), (.07, my-.078), (0, my-.076)], 2); mz = float(on(F2, front, (0, my))[0][2])
         base += [ball("muzzle", [0, my, mz-.08], [.50, .34, .24], c, blend=.05)]; Fm = Skin2(base[:5]+base[-1:])
-        base += [lay("lips", Fm, front, lp, .036, .010, cl, .012, **M)]; mz = float(on(Fm, front, (0, my))[0][2])
+        base += [lay("lips", Fm, front, lp, .031, .010, cl, .012, **M)]; mz = float(on(Fm, front, (0, my))[0][2])
         K += [box("gape", [0, my, mz], [.285, .108, .26], RD, round=.45, mode="sub")]
         base += []; tail = [grp("teeth", [box("row", [0, my+.040, mz-.050], [.25, .048, .07], "#c9a58a", round=.2), box("slots", [0, my+.02, mz], [.011, .2, .3], RD, repeat=lin(5, 1, 1, .050), mode="sub")])]
     elif mouth == "closed":                               # firm full lips, corners down
@@ -89,9 +89,10 @@ def panel_ancestor():
     belt = lay("belt", F, front, [(.0, .775), (.10, .782), (.19, .805), (.25, .835)], .028, .004, RED, **M); bl = lay("belt_line", F, front, [(0, .775), (.10, .782), (.19, .805), (.25, .835)], .010, .034, RD, mode="sub", **M)
     body = grp("Body", [*T_, *arm, *leg, foot("foot", .185, .070, .010, .235, .165, 10), *cuts, belt, bl, maro(0, .530, .785, .205, .190, .120, lean=-8), hand("hand", [.180, .872, .238], 176, .098, thumb=-1)])
     head, eyes = man(); hp = dict(at=[0, 1.355, .040], f=.535)
+    rear = [bx("rear_field", -X+.060, X-.060, .070, H-.060, -.4, -.085, RM, mode="sub"), box("batten", [0, 1.1, -.075], [2*X-.10, .11, .065], RED, round=.1, repeat=lin(1, 3, 1, 0, .72, 0)), grp("Rear", [grp("turn", [grp("w", whorl("rear_whorl", 0, 1.46, .20, .085, 1.6, 90, 1, RL, .022, .015)+whorl("rear_low", 0, .74, .20, .085, 1.6, 270, -1, RL, .022, .015))], rotate=[0, 180, 0])])]
     about = "Mass: one thick upright plank. Cut: a deep field inside a plain square border. In it stands an ancestor in high relief: large oval head with a fan of forehead lines, shell eyes, broad nose, open lips with teeth; chest, belly and bent legs blended, fists on the belly, toes on the lower border. Cut into the body: spirals on shoulders and thighs, rib lines, rings on arms and shins. Added: belt and loincloth. The ground has crossing bands that form lozenges, hooks and spirals. Flat square ends, wall sockets."
     return about, tags("wall", ["ancestor panel", "carved wall panel", "poupou", "maori carving", "tiki panel"], "ground", {"Wood": CARVED, "Shell": SHELL}, setting=["town"], depicts="ancestor", sockets=wall_ends(X)), \
-        [L("Wood", [*board, grp("Ground", bk, mirror="x"), *mid, body, put("Head", head, **hp)], .62), L("Shell", [put("Eyes", eyes, **hp)], .25)]
+        [L("Wood", [*board, grp("Ground", bk, mirror="x"), *mid, body, grp("Head_half", [put("Head", head, **hp), bx("clip", -1, 1, 0, 3, -.08, 1, RED, mode="intersect")]), *rear], .62), L("Shell", [put("Eyes", eyes, **hp)], .25)]
 
 
 # ---------------------------------------------------------------- slim post, one standing figure under a great square face, 2.4 m
@@ -109,9 +110,10 @@ def post_ancestor_slim():
     arm = [spl("upper_arm", [(.165, 1.345, .035, .060), (.186, 1.225, .035, .056), (.184, 1.105, .055, .049)], RL, .012, **M), spl("forearm", [(.184, 1.110, .055, .049), (.176, 1.040, .110, .044), (.140, 1.010, .165, .037)], RL, .008, **M)]
     leg = [spl("thigh", [(.085, .885, .040, .084), (.128, .770, .085, .079), (.142, .665, .115, .066)], RL, .012, **M), spl("shin", [(.142, .670, .110, .064), (.136, .530, .055, .062), (.122, .365, .035, .046)], RL, .010, **M), ball("knee", [.143, .665, .155], [.100, .105, .070], RL, blend=.015, **M)]
     F = Skin2(T_); Fa = Skin2(T_+arm); Fl = Skin2(leg); teeth_ = [(.108, .815), (.135, .755), (.148, .695)]
-    d = lay("thigh_teeth", Fl, front, meander(sm([(.085, .835), (.120, .775), (.138, .715)], 4), .036, .046, .5), .0105, .001, RD, mode="sub", **M); d["curvature"] = 0
+    d = grp("Thigh_cuts", [cutline(f"slant{i}", Fl, front, [(.050+.012*i, .842-.048*i), (.090+.012*i, .806-.048*i), (.150+.010*i, .800-.048*i)], .0108, RD, .012, **M) for i in range(3)])
+    d = d["children"]
     cuts = [cutline("breast_line", F, front, sm([(.022, 1.232), (.085, 1.212), (.150, 1.240)], 2), .0115, RD, .012, **M), cutline("middle", F, front, [(0, 1.36), (0, 1.25), (0, 1.13)], .011, RD, .012), *[cutline(f"abdomen{i}", F, front, sm([(0, 1.150-.052*i), (.05, 1.146-.052*i), (.105, 1.160-.052*i)], 2), .0112, RD, .011, **M) for i in range(4)],
-            skin_spiral("shoulder_spiral", Fa, front, .160, 1.325, .046, .9, 60, 1, .0108, **M), d, *[cutline(f"shin_ring{i}", Fl, front, [(.082, .520-.042*i), (.12, .508-.042*i), (.16, .508-.042*i), (.195, .520-.042*i)], .0108, RD, .011, **M) for i in range(3)]]
+            skin_spiral("shoulder_spiral", Fa, front, .160, 1.325, .046, .9, 60, 1, .0108, **M), *d, *[cutline(f"shin_ring{i}", Fl, front, [(.082, .520-.042*i), (.12, .508-.042*i), (.16, .508-.042*i), (.195, .520-.042*i)], .0108, RD, .011, **M) for i in range(3)]]
     belt = lay("belt", F, front, [(0, .925), (.08, .930), (.150, .945)], .022, .004, RED, **M)
     body = grp("Body", [*T_, *arm, *leg, foot("foot", .122, .268, -.02, .195, .125, 6, h=.075), *cuts, belt, maro(0, .690, .930, .165, .125, .080, lean=-9), hand("hand", [.112, 1.008, .185], 172, .068, thumb=-1, m=3)])
     back = grp("Back", [grp("turn", whorl("back_whorl", 0, 1.98, .150, .172, 1.4, 90, 1, RL, .024, .013)+whorl("back_low", 0, 1.10, .125, .172, 1.3, 270, -1, RL, .024, .0125)+band("back_band", [(0, 1.80, .014), (.05, 1.66, .026), (-.05, 1.48, .026), (0, 1.27, .014)], .176), rotate=[0, 180, 0])])
@@ -141,10 +143,10 @@ def post_ancestor_double():
             skin_spiral("shoulder_spiral", Fa, front, .160, 1.175, .046, .9, 200, 1, .0108, **M), *[cutline(f"knee_ring{i}", Fl, front, [(.090, .585-.040*i), (.125, .568-.040*i), (.165, .568-.040*i), (.205, .588-.040*i)], .0110, RD, .011, **M) for i in range(2)], skin_spiral("thigh_spiral", Fl, front, .140, .738, .034, .75, 30, -1, .0105, **M)]
     navel = [cyl("navel", [0, .960, .195], .030, .05, RL, axis="z", round=.3), cyl("navel_in", [0, .960, .215], .014, .05, RD, axis="z", mode="sub")]
     body = grp("Body", [*T_, *arm, *leg, foot("foot", .125, .248, -.02, .215, .130, 8, h=.075, toes=3), *cuts, *navel, maro(0, .600, .810, .170, .150, .100, lean=-10), hand("hand", [.072, .850, .208], 178, .070, thumb=-1, m=3)])
-    back = grp("Back", [grp("turn", [grp(f"f{i}", whorl("w", 0, y, .135, .158, 1.35, a, h, RL, .024, .0125)) for i, (y, a, h) in enumerate(((2.25, 90, 1), (1.45, 270, -1), (.65, 90, 1)))]+[box("rungs", [0, 1.85, .165], [.24, .018, .03], RD, mode="sub", repeat=lin(1, 5, 1, 0, .05, 0)), box("rungs2", [0, 1.05, .165], [.24, .018, .03], RD, mode="sub", repeat=lin(1, 5, 1, 0, .05, 0))], rotate=[0, 180, 0])])
+    back = grp("Back", [grp("turn", [grp(f"f{i}", whorl("w", 0, y, .135, .158, 1.35, a, h, RL, .024, .0125)) for i, (y, a, h) in enumerate(((2.25, 90, 1), (1.45, 270, -1), (.65, 90, 1)))], rotate=[0, 180, 0])]); rungs = grp("Rungs", [grp("five", [box("rung", [0, 0, 0], [.24, .018, .03], RD, repeat=lin(1, 5, 1, 0, .05, 0))], at=[0, y, -.165]) for y in (1.85, 1.05)], mode="sub")
     about = "Mass: a tall slab post on a square plinth. Upper figure: a square face with steep brows, slanted shell eyes, crescent mouth, chin lobes and a short tongue; its arms come down on both sides and its three-fingered hands hold the head below. Lower figure: a rounder head with ringed slanted eyes, closed lips and cheek lines, broad shoulders, looped arms with deep pits between arm and chest, hands meeting on the belly, squat legs with big knees. Double spirals and rungs on the back."
     return about, tags("post", ["ancestor post", "double figure post", "carved post", "tiki pole", "totem pole", "pou"], "ground", {"Wood": CARVED, "Shell": SHELL}, setting=["town"], depicts="ancestor"), \
-        [L("Wood", [*post, back, body, put("Low_head", low, **lp), put("Head", head, **hp), *grip], .62), L("Shell", [put("Low_eyes", le, **lp), put("Eyes", eyes, **hp)], .25)]
+        [L("Wood", [*post, rungs, back, body, put("Low_head", low, **lp), put("Head", head, **hp), *grip], .62), L("Shell", [put("Low_eyes", le, **lp), put("Eyes", eyes, **hp)], .25)]
 
 
 # ---------------------------------------------------------------- grand doorway: great face on the lintel, figure posts, 2.75 m
@@ -176,10 +178,11 @@ def doorway_carved_grand():
     Ft = Skin2(T_); Fb = Skin2(T_+limbs); fx = lambda q: [(PX+a, b) for a, b in q]
     cuts = [skin_spiral("hip_spiral", Fb, front, PX-.052, .925, .058, 1.1, 60, 1, .0110), skin_spiral("breast_spiral", Fb, front, PX+.052, 1.225, .046, .9, 240, -1, .0108), *[cutline(f"rib{i}", Ft, front, fx([(-.075, 1.115-.040*i), (-.01, 1.095-.040*i), (.060, 1.105-.040*i)]), .0108, RD, .011) for i in range(2)]]
     hands = [hand("hand_up", [PX+.040, 1.145, z+.138], 118, .056, m=3, thumb=0, mirror=None), hand("hand_low", [PX-.058, .982, z+.140], 8, .056, m=3, thumb=0, mirror=None)]
-    zz = zp-.052; mask = [ball("mask", [PX, .390, zz], [.345, .52, .12], RED), grp("Mask_half", [*whorl("eye", .088, .510, .076, zz+.028, 1.0, 100, 1, RL, .040, .0110, notch=False), *band("lid", [(.018, .615, .014), (.070, .640, .024), (.140, .615, .024), (.168, .520, .013)], zz+.030, line=False), *band("jowl", [(.030, .395, .014), (.085, .375, .028), (.128, .290, .030), (.090, .205, .028), (.030, .215, .014)], zz+.045)], at=[PX, 0, 0], mirror="x"),
+    zz = zp-.052; mask = [ball("mask", [PX, .390, zz], [.345, .52, .12], RED), grp("Mask_at", [grp("Mask_half", [*whorl("eye", .088, .510, .076, zz+.028, 1.0, 100, 1, RL, .040, .0110, notch=False), *band("lid", [(.018, .615, .014), (.070, .640, .024), (.140, .615, .024), (.168, .520, .013)], zz+.030, line=False), *band("jowl", [(.030, .395, .014), (.085, .375, .028), (.128, .290, .030), (.090, .205, .028), (.030, .215, .014)], zz+.045)], mirror="x")], at=[PX, 0, 0]),
                           box("mask_nose", [PX, .485, zz+.075], [.050, .230, .070], RL, round=.5), ball("mask_nose_tip", [PX, .385, zz+.085], [.095, .060, .085], RL, blend=.01), ball("mask_mouth", [PX, .305, zz+.075], [.080, .110, .14], RD, mode="sub"), ball("mask_chin", [PX, .195, zz+.050], [.125, .110, .085], RL)]
     wood = [grp("Lintel", [*lint, *ring_, *end, *links], mirror="x"), grp("Posts", [*post, *T_, *limbs, *cuts, *hands, *mask, put("Small", sf, **sp)], mirror="x"), put("Great", great, **gp)]
-    backs = [grp("Back", [grp("bs", whorl("b_ring", cx, cy, .215, zl-.008, 1.6, 90, 1, RL, .030, .015)+whorl("b_end", kx, ky, .170, zl-.008, 1.4, 270, 1, RL, .030, .0145, notch=False)+[bx("b_line", PX-.012, PX+.012, .20, 1.80, zp-.014, .4, RD, mode="sub"), box("b_rungs", [PX, 1.0, zp], [.26, .016, .03], RD, repeat=lin(1, 15, 1, 0, .10, 0), mode="sub")], mirror="x")], rotate=[0, 180, 0])]
+    backs = [grp("Back", [grp("bs", whorl("b_ring", cx, cy, .215, zl-.008, 1.6, 90, 1, RL, .030, .015)+whorl("b_end", kx, ky, .170, zl-.008, 1.4, 270, 1, RL, .030, .0145, notch=False), mirror="x")], rotate=[0, 180, 0])]
+    wood.append(grp("Back_cuts", [box("b_rungs", [PX, 1.0, -zp], [.26, .018, .03], RD, repeat=lin(1, 15, 1, 0, .10, 0), mirror="x")], mode="sub"))
     disc = [cyl("disc", [cx, cy, zg+.085], .076, .075, PB, axis="z", round=.25), grp("disc_ring", [cyl("o", [cx, cy, zg+.125], .056, .035, PA, axis="z"), cyl("i", [cx, cy, zg+.125], .042, .06, PA, axis="z", mode="sub")], mode="sub"), cyl("pupil", [cx, cy, zg+.092], .021, .075, PK, axis="z", round=.2)]
     about = "Mass: a long lintel with rounded ends on two square posts. In the middle of the lintel a great face block that stands taller and prouder, tongue over the edge. Cut: sunk fields. On each side a ringed shell boss in a wheel of notches, a leaf band and an end scroll with knobs. Each post: a smiling face, a twisting body with one hand raised and one on the belly, and a mask with spiral eyes at the foot. Mirror x. Spirals and rungs on the back. The wall's hole runs behind the posts and lintel."
     return about, tags("doorway", ["carved doorway", "door frame", "maori doorway", "whatitoka", "carved lintel", "pare"], "opening", {"Wood": CARVED, "Shell": SHELL}, setting=["town"], depicts="ancestor", cut={"shape": "rect", "at": [0, 0, 0], "size": [2*PX, 2.20]}), \
@@ -197,32 +200,34 @@ def bargeboard_fingers():
     c0 = W_(.45, -D/2); board = [box("board", R([*c0, 0]), R([1.32, D, 2*T]), RED, round=.03, rotate=[0, 0, an])]
     rd_ = [cyl("knuckle_a", R([*W_(1.03, -.175), 0]), .205, 2*T, RED, axis="z", round=.05), cyl("knuckle_b", R([*W_(.93, -.445), 0]), .205, 2*T, RED, axis="z", round=.05)]
     # fingers: thick strands clipped to the board's thickness, each ends in a coil
-    tips = [(1.62, .115), (1.655, -.085), (1.62, -.285), (1.53, -.475)]; roots = [(1.02, -.075), (1.02, -.235), (.98, -.390), (.90, -.535)]
+    tips = [(1.63, .145), (1.675, -.070), (1.64, -.290), (1.54, -.500)]; roots = [(1.02, -.075), (1.02, -.235), (.98, -.390), (.90, -.535)]
     fing = []; coil_ = []
     for i, ((tu, tv), (ru, rv)) in enumerate(zip(tips, roots)):
-        r = .108; fing.append(spl(f"finger{i}", [(*W_(ru, rv), 0, .080), (*W_(ru+.20, rv-.018), 0, .074), (*W_(tu-.22, (rv+tv)/2-.075), 0, .070), (*W_(tu-.03, tv-.052), 0, .066)], RED)); fing.append(cyl(f"tip{i}", R([*W_(tu, tv), 0]), r, 2*T, RED, axis="z", round=.05))
-    fg = grp("Fingers", [*fing, bx("slab", -3, 3, -3, 3, -T, T, RED, mode="intersect")])
+        r = .104; fing.append(spl(f"finger{i}", [(*W_(ru, rv), 0, .072), (*W_(ru+.20, rv-.012), 0, .064), (*W_(tu-.22, (rv+tv)/2-.065), 0, .060), (*W_(tu-.03, tv-.050), 0, .058)], RED)); fing.append(cyl(f"tip{i}", R([*W_(tu, tv), 0]), r, 2*T, RED, axis="z", round=.05))
+    fg = grp("Fingers", [*fing, bx("slab", -3, 3, -3, 3, -.047, .047, RED, mode="intersect")])
+    fg["children"] = [grp("strands", [q for q in fing if "points" in q]+[fg["children"][-1]]), *[q for q in fing if "points" not in q]]
     face_ = []; fz = T
     for i, (tu, tv) in enumerate(tips):
-        x, y = W_(tu, tv); p = koru_(x, y, .068, 1.35, 180+an+20, 1, .008, 10); lead = [W_(roots[i][0]+.30, roots[i][1]+.030-.012*i), W_(tu-.20, (roots[i][1]+tv)/2-.030)]
-        face_.append(spl(f"tip_coil{i}", [(*W_(roots[i][0]+.20, roots[i][1]+.022), fz+.004, .012), *[(*q, fz+.004, .016) for q in lead], *[(a, b, fz+.004, .017-.004*j/len(p)) for j, (a, b) in enumerate(p)]], RD, mode="sub"))
+        x, y = W_(tu, tv); p = koru_(x, y, .074, 1.35, 180+an+20, 1, .008, 10); lead = []
+        face_.append(spl(f"tip_coil{i}", [(a, b, fz+.004, .018-.005*j/len(p)) for j, (a, b) in enumerate(p)], RD, mode="sub")); face_.append({**face_[-1], "name": f"tip_back{i}", "points": [[q[0], q[1], -q[2], q[3]] for q in face_[-1]["points"]]})
+        ru, rv = roots[i]; face_.append(spl(f"strand_line{i}", [(*W_(ru+.20, rv-.012), .052, .010), (*W_(ru+.30, (2.6*rv+tv)/3.6-.035), .052, .015), (*W_(tu-.22, (rv+tv)/2-.065), .052, .015), (*W_(tu-.10, tv-.062), .052, .010)], RD, mode="sub"))
     xa, ya = W_(1.03, -.175); xb, yb = W_(.93, -.445)
     sp = [cyl("wheel_a", R([xa, ya, fz]), .215, .055, RED, axis="z", round=.2), *rings("ring_a", xa, ya, fz+.030, [.190], .018), *whorl("spiral_a", xa, ya, .165, fz+.010, 1.45, 60, 1, RL, .040, .0175, notch=False), cyl("wheel_b", R([xb, yb, fz+.010]), .215, .055, RED, axis="z", round=.2), *rings("ring_b", xb, yb, fz+.040, [.190], .018), *whorl("spiral_b", xb, yb, .165, fz+.020, 1.45, 240, -1, RL, .040, .0175, notch=False)]
     # bands that run down from the upper end: two long ribs with a notched ground between, a lizard, slanted ridges
     b = lambda n, q, **k: band(n, [(*W_(u, v), r) for u, v, r in q], fz-.002, **k)
     top = [*b("rib_a", [(.02, -.055, .018), (.16, -.200, .030), (.34, -.335, .034), (.56, -.420, .032), (.735, -.440, .020)]), *b("rib_b", [(.20, -.040, .016), (.335, -.115, .028), (.50, -.225, .030), (.66, -.300, .022), (.76, -.330, .013)]),
            *b("rib_c", [(-.14, -.300, .020), (.05, -.420, .028), (.25, -.520, .028), (.50, -.560, .024), (.74, -.560, .014)], line=False)]
-    mp = sm([(.13, -.110), (.27, -.215), (.44, -.310), (.60, -.365), (.72, -.385)], 4); d = spl("ground_teeth", [(*W_(u, v), fz+.002, .0125) for u, v in meander(mp, .034, .058, .5)], RD, mode="sub"); d["curvature"] = 0
-    ridg = [spl(f"flow{i}", [(*W_(u+.0, v), fz+.003, w) for u, v, w in q], RD, mode="sub") for i, q in enumerate(([(.36, -.055, .010), (.60, -.055, .014), (.84, -.050, .010)], [(.46, -.110, .010), (.62, -.115, .014), (.80, -.100, .010)], [(.05, -.500, .010), (.16, -.555, .014), (.30, -.572, .010)], [(-.02, -.250, .010), (.10, -.345, .014), (.24, -.430, .010)]))]
-    liz = [spl("lizard", [(*W_(u, v), fz+.012, r) for u, v, r in ((.50, -.150, .014), (.575, -.190, .030), (.655, -.215, .038), (.735, -.205, .028), (.790, -.180, .034), (.825, -.165, .024))], RL),
-           *[spl(f"lizard_leg{i}", [(*W_(u, v), fz+.012, r) for u, v, r in q], RL, .006) for i, q in enumerate((((.68, -.190, .018), (.700, -.135, .016), (.735, -.128, .012)), ((.60, -.215, .018), (.600, -.262, .016), (.640, -.275, .012))))], cyl("lizard_eye", R([*W_(.800, -.176), fz+.046]), .012, .03, RD, axis="z", mode="sub")]
+    d = grp("Ground_teeth", [grp("run", [box("tooth", [0, 0, 0], [.022, .070, .03], RD, rotate=[0, 0, -28])], repeat=lin(13, 1, 1, .049, 0, 0))], at=R([*W_(.415, -.270), fz]), rotate=[0, 0, an-27], mode="sub")
+    ridg = [spl(f"flow{i}", [(*W_(u+.0, v), fz+.003, w) for u, v, w in q], RD, mode="sub") for i, q in enumerate(([(.05, -.500, .010), (.16, -.555, .014), (.30, -.572, .010)], [(-.02, -.250, .010), (.10, -.345, .014), (.24, -.430, .010)]))]
+    kr = [W_(u, v) for u, v in koru_(.665, -.175, .082, 1.35, 215, 1, .012, 10)]; lead = [(*W_(.340, -.060), .014), (*W_(.430, -.130), .026), (*W_(.520, -.200), .032)]
+    pts = [*lead, *[(x, y, .032-.012*j/len(kr)) for j, (x, y) in enumerate(kr)]]; liz = band("koru", pts, fz)[:1]+[ball("koru_leaf", R([*W_(.470, -.085), fz]), [.16, .050, .05], RL, rotate=[0, 0, an-24])]
     edge = [box("edge_line", R([*W_(.40, -.022), fz]), [1.0, .013, .02], RD, rotate=[0, 0, an], mode="sub")]
     cut = [bx("end_cut", -3, -.80, -3, 4, -1, 1, RED, mode="sub")]
     back_ = [grp("Back", [cyl("bw_a", R([xa, ya, -fz]), .200, .045, RL, axis="z", round=.2), cyl("bw_b", R([xb, yb, -fz]), .200, .045, RL, axis="z", round=.2), *[spl(f"bg_{i}", [(px, py, -fz-.026, .018) for px, py, _ in double(x, y, .165, 1.4, a, h, .018, per=10)], RD, mode="sub") for i, (x, y, a, h) in enumerate(((xa, ya, 60, 1), (xb, yb, 240, -1)))]]),
              *[spl(f"back_rib{i}", [(*W_(u, v), -fz-.003, .015) for u, v in q], RD, mode="sub") for i, q in enumerate(([(.05, -.10), (.30, -.24), (.70, -.30)], [(-.10, -.30), (.20, -.42), (.66, -.46)]))]]
     wood = [*board, *rd_, fg, *top, d, *ridg, *edge, *liz, *cut, *sp, *back_, *face_]
     ymin = min(W_(tu, tv)[1]-.108 for tu, tv in tips)
-    about = "Mass: a thick bargeboard end lying at the slope of the roof, its upper end cut plumb to meet the next board. Its lower end opens into four fingers with open gaps between them, each a strand clipped to the board's thickness that ends in a coil. Added: two large spiral wheels at the knuckles, long ribs that run down the board with a notched ground between them, a small lizard. Cut: spirals, edge line, flowing grooves; plainer spirals on the back."
+    about = "Mass: a thick bargeboard end lying at the slope of the roof, its upper end cut plumb to meet the next board. Its lower end opens into four fingers with open gaps between them, each a strand clipped to the board's thickness that ends in a coil. Added: two large spiral wheels at the knuckles, long ribs that run down the board with a notched ground between them, a curling frond. Cut: spirals, edge line, flowing grooves; plainer spirals on the back."
     return about, tags("bargeboard", ["raparapa", "carved bargeboard", "bargeboard end", "gable board", "maihi", "carved fingers"], "roof", {"Wood": CARVED}, setting=["town"]), [L("Wood", [grp("Board", wood, at=[0, r4(-ymin), 0])], .62)]
 
 
@@ -230,17 +235,17 @@ def bargeboard_fingers():
 def gate_gable_figures():
     PX, hw, hd = 1.24, .20, .19; Hp = 3.16; an = 35.; ya = 3.44; bw = .40; zb = -.02
     def tiers(x, ys, n):                                  # stacked cups: each flares upward, its front lip cut to a V, dark pits under the corners
-        s = .262; one = [box("cup", [0, 0, 0], [.42, .20, .40], RED, cone=.30, rotate=[180, 0, 0], round=.06), box("lip", [.105, .135, 0], [.30, .16, .60], RED, mode="sub", rotate=[0, 0, 24], mirror="x"), box("lip_side", [0, .135, .105], [.60, .16, .30], RED, mode="sub", rotate=[-24, 0, 0], mirror="z")]
-        pits = [ball("pit", [.115, -.060, hd-.030], [.095, .125, .16], RD, rotate=[0, 0, -28], mirror="xz")]
+        s = .262; one = [box("cup", [0, 0, 0], [.42, .262, .40], RED, cone=.20, rotate=[180, 0, 0], round=.08), box("lip", [.105, .172, 0], [.30, .16, .60], RED, mode="sub", rotate=[0, 0, 22], mirror="x"), box("lip_side", [0, .172, .105], [.60, .16, .30], RED, mode="sub", rotate=[-22, 0, 0], mirror="z")]
+        pits = [box("pit", [.105, -.020, hd-.020], [.085, .085, .13], RD, rotate=[0, 0, 28], mirror="xz")]
         return [grp("Cups", one, at=R([x, ys+s*(n-1)/2, 0]), repeat=lin(1, n, 1, 0, s, 0)), grp("Pits", pits, at=R([x, ys+s*(n-1)/2, 0]), repeat=lin(1, n, 1, 0, s, 0), mode="sub")]
-    sk = lambda: [box("skull", [0, .80, 0], [1.0, 1.24, .92], RED, round=.55), ball("jaw", [0, .42, .06], [.88, .86, .84], RED, blend=.08), ball("chin", [0, .11, .24], [.36, .22, .30], RED, blend=.08)]
+    sk = lambda: [box("skull", [0, .76, 0], [.98, 1.12, .92], RED, round=.62), ball("jaw", [0, .42, .06], [.88, .86, .84], RED, blend=.08), ball("chin", [0, .11, .24], [.36, .22, .30], RED, blend=.08)]
     def fig(x, y, z, hands_up):                           # shoulders, chest, arms; y is the shoulder height
         T_ = [ball("chest", [0, y-.12, z-.02], [.40, .34, .30], RL), ball("belly", [0, y-.33, z-.01], [.34, .32, .30], RL, blend=.05), ball("breast", [.085, y-.09, z+.085], [.16, .13, .11], RL, blend=.02, **M)]
-        if hands_up: a = [spl("upper_arm", [(.165, y-.05, z-.01, .058), (.182, y-.19, z+.02, .052), (.170, y-.30, z+.07, .046)], RL, .010, **M), spl("forearm", [(.170, y-.29, z+.07, .046), (.125, y-.24, z+.135, .040), (.085, y-.17, z+.155, .034)], RL, .008, **M)]; h = hand("hand", [.080, y-.155, z+.165], 112, .066, m=3, thumb=1)
+        if hands_up: a = [spl("upper_arm", [(.165, y-.05, z-.01, .058), (.182, y-.19, z+.02, .052), (.170, y-.30, z+.07, .046)], RL, .010, **M), spl("forearm", [(.170, y-.29, z+.07, .046), (.140, y-.245, z+.125, .040), (.105, y-.195, z+.150, .034)], RL, .008, **M)]; h = hand("hand", [.088, y-.182, z+.160], 160, .070, m=3, thumb=-1)
         else: a = [spl("upper_arm", [(.165, y-.05, z-.01, .058), (.184, y-.18, z+.02, .052), (.176, y-.29, z+.06, .046)], RL, .010, **M), spl("forearm", [(.176, y-.285, z+.06, .046), (.140, y-.35, z+.125, .041), (.095, y-.365, z+.155, .035)], RL, .008, **M)]; h = hand("hand", [.082, y-.366, z+.165], 176, .066, m=3, thumb=-1)
         Fa = Skin2(T_+a); F = Skin2(T_)
         return grp("Figure", [*T_, *a, skin_spiral("shoulder", Fa, front, .155, y-.075, .042, .85, 60, 1, .0108, **M), h, *[cutline(f"collar{i}", F, front, sm([(0, y-.095-.035*i), (.05, y-.085-.035*i), (.095, y-.050-.035*i)], 2), .0112, RD, .011, **M) for i in range(2)]], at=R([x, 0, 0]))
-    ph, pe = man(skull=sk(), eye=(.235, .815, .128, 6), round_eye=True, mouth="smile", moko="none", brow=((.02, .845), (.10, .940), (.24, 1.000), (.37, .955), (.45, .840)), br=.040); pp = dict(at=[PX, 2.545, .020], f=.43)
+    ph, pe = man(skull=sk(), eye=(.235, .800, .118, 6), round_eye=True, mouth="smile", moko="bands", brow=((.02, .835), (.10, .905), (.24, .955), (.37, .925), (.45, .820)), br=.060); pp = dict(at=[PX, 2.545, .020], f=.43)
     post = [bx("plinth", PX-.215, PX+.215, 0, .20, -.205, .205, RED, .05), bx("core", PX-.150, PX+.150, .1, 2.70, -.140, .140, RED, .1), *tiers(PX, .330, 7), bx("shaft", PX-hw, PX+hw, 2.00, 2.68, -hd, .05, RED, .10), box("waist", [PX, 2.045, .02], [.43, .10, .40], RL, round=.3), box("waist_line", [PX, 2.045, .22], [.36, .014, .03], RD, mode="sub"), fig(PX, 2.56, .085, False)]
     # boards: a sunk field with spirals, lozenges and rungs
     L_ = 2.36; bd = [bx("board", -.12, L_, -bw/2, bw/2, zb-.095, zb+.095, RED, .03), grp("fields", [bx("field", .20, L_-.055, -bw/2+.055, bw/2-.055, zb+.070, .5, RM)], mode="sub"), grp("back_field", [bx("field", .20, L_-.055, -bw/2+.055, bw/2-.055, -.5, zb-.070, RM)], mode="sub")]
@@ -250,7 +255,7 @@ def gate_gable_figures():
     pat += [grp("dividers", [box(f"d{i}", R([u, 0, zf+.004]), [.024, bw-.10, .036], RL) for i, u in enumerate((.585, .925, 1.265, 2.025))]), grp("corners", [cyl("c", [.170, .145, zf+.004], .040, .030, RL, axis="z"), ], at=[.755, 0, 0], repeat=lin(3, 1, 1, .34, 0, 0), mirror="y") if 0 else box("rail", [1.25, .130, zf], [2.1, .014, .02], RL)]
     pat[-1] = grp("Back_pattern", [cyl("lo", [0, 0, 0], .120, .036, RL, axis="z", round=.2), *rings("r", 0, 0, -.018, [.085, .045], .018)], at=R([1.095, 0, zb-.078]), repeat=lin(3, 1, 1, .34, 0, 0))
     board = grp("Board", [grp("turned", [*bd, *pat], at=[0, ya, 0], rotate=[0, 0, -an])], mirror="x")
-    ah, ae = man(skull=sk(), eye=(.235, .805, .128, 14), round_eye=True, mouth="closed", moko="fan", brow=((.02, .830), (.10, .930), (.24, 1.000), (.37, .965), (.45, .850)), br=.042); ap = dict(at=[0, 3.700, .030], f=.44)
+    ah, ae = man(skull=sk(), eye=(.235, .785, .118, 14), round_eye=True, mouth="closed", moko="fan", brow=((.02, .790), (.10, .865), (.24, .945), (.37, .945), (.45, .850)), br=.064); ap = dict(at=[0, 3.700, .030], f=.44)
     apex = [bx("apex", -.205, .205, 3.00, 3.86, -.19, .07, RED, .10), fig(0, 3.72, .105, True), box("belt", [0, 3.215, .03], [.43, .075, .40], RL, round=.3), *[box(f"belt_line{i}", [0, 3.215, s*.23], [.36, .014, .03], RD, mode="sub") for i, s in enumerate((1, -1))],
             *[spl(f"tail{i}", [((i-1.5)*.100, 3.19, .03, .055), ((i-1.5)*.104, 3.04, .04, .054), ((i-1.5)*.100, 2.93+.030*abs(i-1.5), .035, .034)], RL) for i in range(4)], *[spl(f"tail_b{i}", [((i-1.5)*.100, 3.19, -.10, .055), ((i-1.5)*.104, 3.04, -.10, .054), ((i-1.5)*.100, 2.95+.030*abs(i-1.5), -.09, .034)], RL) for i in range(4)]]
     e = PX+.215

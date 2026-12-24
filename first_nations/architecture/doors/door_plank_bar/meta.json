@@ -1,0 +1,105 @@
+{
+ "id": "door_plank_bar",
+ "name": "Plank door with a wooden bar",
+ "culture": "first_nations",
+ "category": "architecture/doors",
+ "brief": "First Nations: plank door with a wooden bar, about 1.9 m at its largest in real life. Cut, the bar slides. Kit: walls 3 m long, 3.2 m high, .4 m thick, corner post 3.4 m; Northwest Coast plank house: split cedar, adze marks, crest paint.",
+ "layers": [
+  "Wood",
+  "Wood_door",
+  "Metal_door",
+  "Wood_bar"
+ ],
+ "dims_m": [
+  1.592,
+  1.956,
+  0.546
+ ],
+ "candidate": "c01",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "door",
+  "aka": [
+   "plank door",
+   "wooden door",
+   "barred door",
+   "cedar door",
+   "bolted door"
+  ],
+  "mount": "opening",
+  "layers": {
+   "Wood": {
+    "material": "cedar",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Wood_door": {
+    "material": "cedar",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Metal_door": {
+    "material": "iron"
+   },
+   "Wood_bar": {
+    "material": "cedar"
+   }
+  },
+  "parts": {
+   "door": {
+    "layers": [
+     "Wood_door",
+     "Metal_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.508,
+     0,
+     0.125
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "bar": {
+    "layers": [
+     "Wood_bar"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.21,
+     0.94,
+     0.133
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "on": "door"
+   }
+  },
+  "cut": {
+   "shape": "rect",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    1.2,
+    1.76
+   ]
+  },
+  "setting": [
+   "town",
+   "home"
+  ]
+ }
+}

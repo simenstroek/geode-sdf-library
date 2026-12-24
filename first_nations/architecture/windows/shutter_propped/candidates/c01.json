@@ -1,0 +1,513 @@
+{
+ "about": "Propped shutter. Mass: a heavy frame of two jambs, a long lintel and sill with their ends standing out; a shutter of five split boards with two battens, hung at the top and swung out. Added: wooden hinge pins, pegs, and a loose stick standing on the ground that holds the shutter open.",
+ "tags": {
+  "schema": 1,
+  "is": "window",
+  "aka": [
+   "propped shutter",
+   "shutter",
+   "wooden window",
+   "plank shutter",
+   "hatch window"
+  ],
+  "mount": "opening",
+  "layers": {
+   "Wood": {
+    "material": "cedar",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Wood_shutter": {
+    "material": "cedar",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Wood_prop": {
+    "material": "cedar"
+   }
+  },
+  "parts": {
+   "shutter": {
+    "layers": [
+     "Wood_shutter"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     1.195,
+     0.175
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "prop": {
+    "layers": [
+     "Wood_prop"
+    ],
+    "joint": "loose"
+   }
+  },
+  "cut": {
+   "shape": "rect",
+   "at": [
+    0,
+    0.14,
+    0
+   ],
+   "size": [
+    1.05,
+    1.12
+   ]
+  },
+  "setting": [
+   "town",
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "jamb",
+     "brush": "cube",
+     "at": [
+      0.525,
+      0.7,
+      0.0
+     ],
+     "size": [
+      0.13,
+      1.12,
+      0.3
+     ],
+     "color": "#764527",
+     "round": 0.08,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "lintel",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.29,
+      0.005
+     ],
+     "size": [
+      1.42,
+      0.18,
+      0.35
+     ],
+     "color": "#86502e",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "sill",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.14,
+      0.015
+     ],
+     "size": [
+      1.36,
+      0.18,
+      0.37
+     ],
+     "color": "#86502e",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "pegs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "peg",
+       "brush": "cylinder",
+       "at": [
+        0.525,
+        0.14,
+        0.185
+       ],
+       "size": [
+        0.06,
+        0.04,
+        0.06
+       ],
+       "color": "#3f2413",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "x"
+      },
+      {
+       "name": "peg",
+       "brush": "cylinder",
+       "at": [
+        0.525,
+        1.29,
+        0.185
+       ],
+       "size": [
+        0.06,
+        0.04,
+        0.06
+       ],
+       "color": "#3f2413",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "checks",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "c",
+       "brush": "cube",
+       "at": [
+        -0.3,
+        1.29,
+        0.18
+       ],
+       "size": [
+        0.5,
+        0.012,
+        0.05
+       ],
+       "color": "#3f2413",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c2",
+       "brush": "cube",
+       "at": [
+        0.28,
+        0.13,
+        0.2
+       ],
+       "size": [
+        0.45,
+        0.012,
+        0.05
+       ],
+       "color": "#3f2413",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "hinge",
+     "brush": "cylinder",
+     "at": [
+      0.30360000000000004,
+      1.195,
+      0.175
+     ],
+     "size": [
+      0.08,
+      0.14,
+      0.08
+     ],
+     "color": "#764527",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_shutter",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "leaf",
+     "at": [
+      0,
+      1.195,
+      0.175
+     ],
+     "blend": 0,
+     "rotate": [
+      -24.0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "back",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -0.4875,
+        -0.0075
+       ],
+       "size": [
+        0.84,
+        0.915,
+        0.015
+       ],
+       "color": "#6b3d22",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "b0",
+       "brush": "cube",
+       "at": [
+        -0.36,
+        -0.4851,
+        0.0008
+       ],
+       "size": [
+        0.168,
+        0.9502,
+        0.0615
+       ],
+       "color": "#a4653c",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "b1",
+       "brush": "cube",
+       "at": [
+        -0.18,
+        -0.4838,
+        0.0011
+       ],
+       "size": [
+        0.168,
+        0.9476,
+        0.0622
+       ],
+       "color": "#96592f",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "b2",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -0.4812,
+        -0.0021
+       ],
+       "size": [
+        0.168,
+        0.9425,
+        0.0558
+       ],
+       "color": "#b0734a",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "b3",
+       "brush": "cube",
+       "at": [
+        0.18,
+        -0.4874,
+        0.0025
+       ],
+       "size": [
+        0.168,
+        0.9547,
+        0.065
+       ],
+       "color": "#9d6036",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "b4",
+       "brush": "cube",
+       "at": [
+        0.36,
+        -0.4849,
+        -0.0011
+       ],
+       "size": [
+        0.168,
+        0.9498,
+        0.0578
+       ],
+       "color": "#a4653c",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "batten-0.19",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -0.19,
+        0.046
+       ],
+       "size": [
+        0.84,
+        0.11,
+        0.052
+       ],
+       "color": "#bd8456",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "pg-0.19",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.18,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "p",
+         "brush": "cylinder",
+         "at": [
+          0,
+          -0.19,
+          0.072
+         ],
+         "size": [
+          0.044,
+          0.025,
+          0.044
+         ],
+         "color": "#3f2413",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "batten-0.7749999999999999",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -0.775,
+        0.046
+       ],
+       "size": [
+        0.84,
+        0.11,
+        0.052
+       ],
+       "color": "#bd8456",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "pg-0.7749999999999999",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.18,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "p",
+         "brush": "cylinder",
+         "at": [
+          0,
+          -0.7749999999999999,
+          0.072
+         ],
+         "size": [
+          0.044,
+          0.025,
+          0.044
+         ],
+         "color": "#3f2413",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_prop",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "prop",
+     "brush": "cylinder",
+     "from": [
+      0.56,
+      0.035,
+      0.9
+     ],
+     "to": [
+      -0.14,
+      1.058,
+      0.3345
+     ],
+     "radius": 0.032,
+     "color": "#d0a46e",
+     "blend": 0,
+     "round": 0.2
+    }
+   ]
+  }
+ ]
+}

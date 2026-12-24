@@ -35,7 +35,7 @@ def tuft(n, at, s, c=GRASS):
     k = [ball("mound", [0, 0, 0], [s*1.6, s*.5, s*1.3], c)]
     for i in range(7):
         a = i*51+r.uniform(-12, 12); d = s*r.uniform(.15, .55); h = s*r.uniform(.8, 1.25)
-        k.append(spl(f"b{i}", [(d*cos(a)*.6, 0, d*sin(a)*.6, .036), (d*cos(a), h*.6, d*sin(a), .028), (d*cos(a)*1.6, h, d*sin(a)*1.6, .013)], [GRASS_L, c][i % 2]))
+        k.append(spl(f"b{i}", [(d*cos(a)*.6, 0, d*sin(a)*.6, .036), (d*cos(a), h*.6, d*sin(a), .028), (d*cos(a)*1.6, h, d*sin(a)*1.6, .022)], [GRASS_L, c][i % 2]))
     return grp(n, k, at=R(at))
 
 
@@ -361,7 +361,9 @@ def rack_drying():
         wood.append(cyl(f"bearer{sz}", [0, Y-.10, z], .07, 2*X+.62, PC[2], axis="x", round=.2))
         wood.append(cyl(f"bend{sz}", [X+.315, Y-.10, z], .048, .016, END, axis="x", mirror="x"))
     for sx in (1, -1):
-        wood.append(cyl(f"cross{sx}", [sx*(X-.10), Y+.02, 0], .06, 2*Z+.66, PC[1], axis="z", round=.2))
+        wood.append(cyl(f"cross{sx}", [sx*(X-.10), Y-.015, 0], .06, 2*Z+.66, PC[1], axis="z", round=.2))
+    for sz in (1, -1):
+        wood.append(cyl(f"stringer{sz}", [0, Y+.055, sz*(Z-.28)], .05, 2*X+.30, PC[2], axis="x", round=.2))
     n = 15; st = (2*X-.1)/(n-1)
     for i in range(n):
         x = -X+.05+st*i; l = 2*Z+.42+r.uniform(-.08, .14)
@@ -371,7 +373,7 @@ def rack_drying():
             x, z = sx*X, sz*Z
             rope += [lashing(f"post_l{sx}{sz}", [x, Y-.10, z], .122, "y", .17), lashing(f"b_l{sx}{sz}", [sx*(X-.19), Y-.10, sz*(Z+.10)], .092, "x", .11)]
     for sz in (1, -1):
-        rope.append(grp(f"slat_tie{sz}", [box("t", [0, 0, 0], [.055, .08, .12], ROPE_, round=.6)], at=[0, Y+.125, sz*(Z-.08)], repeat=lin(7, 1, 1, st*2, 0, 0)))
+        rope.append(grp(f"slat_tie{sz}", [box("t", [0, 0, 0], [.055, .08, .12], ROPE_, round=.6)], at=[0, Y+.125, sz*(Z-.28)], repeat=lin(7, 1, 1, st*2, 0, 0)))
     about = ("Bare drying platform. Mass: four tall round posts carrying two bearers and two cross poles, and a deck of fifteen round slats with open gaps. Cut: feet flat on the ground. Repeats: slats and ties. Added: cord lashings at every post; the posts stand above the deck.")
     return about, tags("rack", ["drying platform", "drying rack", "fish rack", "food platform", "raised platform", "whata"], "ground", {"Wood": M("log"), "Rope": RP}, setting=["camp", "farm"]), \
         [L("Wood", wood, .8), L("Rope", rope, .9)]
