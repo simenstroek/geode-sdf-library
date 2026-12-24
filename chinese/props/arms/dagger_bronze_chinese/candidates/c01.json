@@ -1,0 +1,574 @@
+{
+ "about": "Mass: a short leaf-shaped double-edged blade with a raised grooved midrib, standing point up. Added: a cloud-scroll bronze guard with curled lobes, leather-bound grip, a flower-cut disc pommel.",
+ "tags": {
+  "schema": 1,
+  "is": "dagger",
+  "aka": [
+   "chinese dagger",
+   "bronze dagger",
+   "short sword",
+   "knife"
+  ],
+  "mount": "held",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Bronze": {
+    "material": "bronze"
+   },
+   "Leather": {
+    "material": "leather"
+   }
+  },
+  "setting": [
+   "battlefield",
+   "palace"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.25,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "edge",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "edge_s",
+       "points": [
+        [
+         0.0,
+         0.165,
+         0.0,
+         0.03
+        ],
+        [
+         0.0,
+         0.205,
+         0.0,
+         0.027
+        ],
+        [
+         0.0,
+         0.265,
+         0.0,
+         0.034
+        ],
+        [
+         0.0,
+         0.325,
+         0.0,
+         0.03
+        ],
+        [
+         0.0,
+         0.37,
+         0.0,
+         0.016
+        ],
+        [
+         0.0,
+         0.4,
+         0.0,
+         0.006
+        ]
+       ],
+       "curvature": 1,
+       "spline_behavior": "smooth",
+       "color": "#cdd2cc",
+       "blend": 0
+      },
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.2825,
+        0.0
+       ],
+       "size": [
+        0.4,
+        0.635,
+        0.009
+       ],
+       "color": "#cdd2cc",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "mid",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "mid_s",
+       "points": [
+        [
+         0.0,
+         0.165,
+         0.0,
+         0.016
+        ],
+        [
+         0.0,
+         0.255,
+         0.0,
+         0.016
+        ],
+        [
+         0.0,
+         0.335,
+         0.0,
+         0.012
+        ],
+        [
+         0.0,
+         0.38,
+         0.0,
+         0.006
+        ]
+       ],
+       "curvature": 1,
+       "spline_behavior": "smooth",
+       "color": "#a4a89c",
+       "blend": 0
+      },
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.2725,
+        0.0
+       ],
+       "size": [
+        0.4,
+        0.615,
+        0.016
+       ],
+       "color": "#a4a89c",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "fuller",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "z",
+     "children": [
+      {
+       "name": "f",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.25,
+        0.0125
+       ],
+       "size": [
+        0.0056,
+        0.15,
+        0.015
+       ],
+       "color": "#55492a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bronze",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "core",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.154,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.042,
+      0.028
+     ],
+     "color": "#b4a066",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "lobe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "l",
+       "brush": "sphere",
+       "at": [
+        0.038,
+        0.151,
+        0
+       ],
+       "size": [
+        0.038,
+        0.032,
+        0.026
+       ],
+       "color": "#b4a066",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "l2",
+       "brush": "sphere",
+       "at": [
+        0.055,
+        0.135,
+        0
+       ],
+       "size": [
+        0.026,
+        0.026,
+        0.022
+       ],
+       "color": "#b4a066",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c",
+       "points": [
+        [
+         0.0515,
+         0.1443,
+         0.0,
+         0.0075
+        ],
+        [
+         0.0577,
+         0.1536,
+         0.0,
+         0.0074
+        ],
+        [
+         0.0565,
+         0.1639,
+         0.0,
+         0.0073
+        ],
+        [
+         0.0495,
+         0.1703,
+         0.0,
+         0.0072
+        ],
+        [
+         0.041,
+         0.1705,
+         0.0,
+         0.0071
+        ],
+        [
+         0.035,
+         0.1657,
+         0.0,
+         0.007
+        ],
+        [
+         0.0339,
+         0.159,
+         0.0,
+         0.0069
+        ],
+        [
+         0.0371,
+         0.154,
+         0.0,
+         0.0068
+        ],
+        [
+         0.0419,
+         0.1527,
+         0.0,
+         0.0067
+        ],
+        [
+         0.0456,
+         0.1546,
+         0.0,
+         0.0066
+        ]
+       ],
+       "curvature": 1,
+       "spline_behavior": "smooth",
+       "color": "#b4a066",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "crest",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.177,
+      0
+     ],
+     "size": [
+      0.03,
+      0.024,
+      0.026
+     ],
+     "color": "#b4a066",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "eye",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "z",
+     "children": [
+      {
+       "name": "e",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.153,
+        0.015
+       ],
+       "size": [
+        0.02,
+        0.024,
+        0.012
+       ],
+       "color": "#8a7a48",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "swirl",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "s",
+       "brush": "sphere",
+       "at": [
+        0.038,
+        0.151,
+        0.012
+       ],
+       "size": [
+        0.016,
+        0.016,
+        0.008
+       ],
+       "color": "#8a7a48",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "pommel",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.026,
+      0
+     ],
+     "size": [
+      0.062,
+      0.052,
+      0.036
+     ],
+     "color": "#b4a066",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.026,
+      0.016
+     ],
+     "size": [
+      0.032,
+      0.012,
+      0.032
+     ],
+     "color": "#8a7a48",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "notch",
+     "brush": "cube",
+     "at": [
+      0,
+      0.026,
+      0
+     ],
+     "size": [
+      0.006,
+      0.014,
+      0.06
+     ],
+     "color": "#55492a",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "radial": 8,
+      "radius": 0.03,
+      "axis": "z"
+     }
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "size": [
+      0.038,
+      0.016,
+      0.038
+     ],
+     "color": "#8a7a48",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "ferrule",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.127,
+      0
+     ],
+     "size": [
+      0.044,
+      0.016,
+      0.044
+     ],
+     "color": "#8a7a48",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Leather",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "core",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.09,
+      0
+     ],
+     "size": [
+      0.033,
+      0.075,
+      0.033
+     ],
+     "color": "#5d2e1f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "wrap",
+     "at": [
+      0,
+      0.092,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.014,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "w",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.039,
+        0.0095,
+        0.039
+       ],
+       "color": "#7a4527",
+       "round": 0.6,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
