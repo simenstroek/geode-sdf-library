@@ -281,7 +281,7 @@ def gable_stone():
     curl = [(.02, 1.14, .050), (.085, 1.24, .055), (.175, 1.29, .052), (.245, 1.25, .045), (.255, 1.175, .038), (.205, 1.135, .032), (.155, 1.165, .028), (.165, 1.21, .024)]
     petals = grp("petals", [spl("petal", [(x, y, 0, t) for x, y, t in curl], CL), box("flat", [.2, 1.2, 0], [.6, .5, .15], CL, mode="intersect"),
                             spl("vein", [(x, y, .078, .011) for x, y, t in curl[:6]], FL, mode="sub"), spl("vein_b", [(x, y, -.078, .011) for x, y, t in curl[:6]], FL, mode="sub")], mirror="x")
-    fin = [grp("lily", fin+[petals], at=[0, -.22, 0], size=1.22)]
+    fin = [grp("lily", fin+[petals], at=[0, -.27, 0], size=1.24)]
     return ("Mass: a triangular gable stone on a base course with two sloping copings and kneelers at the feet, a lily finial on the apex. Cut: joints, chips, a vein in each petal. Raised: two inner mouldings following the slopes and a spiral-and-leaf motif in the field, both faces.",
             tags("gable", ["stone gable", "roof finial", "gable end", "pediment", "church gable"], "roof", M(Stone=STONE, Moss="moss"), setting=["church", "home", "castle"]),
             [L("Stone", stone+carve+fin, .92), moss([(.86, .242, .1, .12, .022, .12), (-.88, .242, -.08, .12, .022, .12), (-.45, .115, .125, .16, .03, .035)])])
