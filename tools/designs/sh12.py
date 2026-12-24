@@ -203,7 +203,7 @@ def field(n, x0, x1, y0, y1, z, d, rng, mirror=None):
     for j in range(rows):
         x = x0; i = 0; lo = y0+j*rh
         while x < x1-.02:
-            w = rng.uniform(.26, .72); e = min(x1, x+w)
+            w = rng.uniform(.4, .85); e = min(x1, x+w)
             if x1-e < .22: e = x1
             up = 0 if j == rows-1 else rng.uniform(-.055, .055); dn = 0 if j == 0 else rng.uniform(-.055, .055)
             out.append(box(f"{n}{j}_{i}", R([(x+e)/2, lo+rh/2+(up+dn)/2, z+rng.uniform(-.03, .03)]), R([e-x-.012, rh+up-dn-.012, d]), rng.choice(["#a49a86", "#928772", "#b0a692", "#857d6d", "#9c8f78"]),
@@ -227,7 +227,7 @@ def terraces_andean():
         soil.append(B(f"soil{i}", -X+.3, X-.3, y1-.14, y1-.02, back-.05, zf-.3, "#6b5239"))
         grass.append(B(f"turf{i}", -X+.28, X-.28, y1-.05, y1+.035, back-.02, zf-.31, "#77843f", round=.3))
         rn = random.Random(20+i)
-        for k in range(20):
+        for k in range(10):
             x = rn.uniform(-X+.4, X-.4); z = rn.uniform(back+.06, zf-.4)
             grass.append(ball(f"t{i}_{k}", R([x, y1+.02, z]), R([rn.uniform(.12, .3), rn.uniform(.08, .14), rn.uniform(.12, .3)]), rn.choice(["#87944a", "#6d7a38", "#96a055"])))
     about = ("Mass: three stepped retaining walls of fitted field stones, each with a bed of soil and turf on top, earth core behind. Ends and back are stone faced, ends flat and square, so copies 4.8 m apart continue every course.")
@@ -520,9 +520,9 @@ def merlon_row(n, x0, x1, y0, h, z, t, c, k):
 
 @la("gates/gate_fort")
 def gate_fort():
-    X = 3.6; C = 1.95; T = 1.1; HC, HW = 4.6, 3.1; r, sp = 1.05, 1.85
+    X = 3.6; C = 1.95; T = .7; HC, HW = 4.6, 3.1; r, sp = 1.05, 1.85
     stone = [B("tower", -C, C, 0, HC, -.75, .75, SS), grp("wings", [B("w", C-.05, X, 0, HW, -T/2, T/2, "#ab9a7a")], mirror="x")]
-    stone += masonry(-X, X, 0, HW, -.75, .75, .31, .62)+masonry(-C, C, HW, HC, -.75, .75, .3, .6, n="top")
+    stone += masonry(-C, C, 0, HW, -.75, .75, .31, .62)+masonry(C, X, 0, HW, -T/2, T/2, .31, .55, sides=False, n="wg")+masonry(-X, -C, 0, HW, -T/2, T/2, .31, .55, sides=False, n="wl")[1:]+masonry(-C, C, HW, HC, -.75, .75, .3, .6, n="top")
     stone += [ahole(0, -.2, r, sp, 0, 3, "#8c7a5f", "passage"),
               aring("ring_f", 0, sp, r, .26, .72, .22, SSL, SSJ, 9), aring("ring_b", 0, sp, r, .26, -.72, .22, SSL, SSJ, 9),
               grp("jambs", [B("j", r, r+.26, 0, sp, -.84, .84, SSL, round=.04), B("imp", r-.07, r+.34, sp-.1, sp+.08, -.88, .88, SSL, round=.1),
@@ -778,11 +778,11 @@ def kiosk_plaza():
         iron.append(turn(f"col{q}", 45*q+22.5, [lathe("post", [0, F, Rc], [[.15, 0], [.14, .14], [.08, .2], [.1, .34], [.065, .44], [.055, 2.2], [.09, 2.28], [.06, 2.36], [.12, 2.56], [.12, 2.62]], G)]))
         d = A-.12; h = d*math.tan(math.pi/8)
         kids = [B("beam", -h-.04, h+.04, top-.1, top+.08, d-.08, d+.08, G), B("frieze_low", -h, h, top-.36, top-.3, d-.035, d+.035, G),
-                box("fz", [0, top-.2, d], [.05, .24, .05], G, repeat=lin(9, 1, 1, r4(2*h/9), 0, 0)),
+                box("fz", [0, top-.2, d], [.05, .24, .05], G, repeat=lin(6, 1, 1, r4(2*h/6), 0, 0)),
                 grp("brackets", [cyl("o", [h-.4, top-.66, d], .34, .06, GL, axis="z"), cyl("i", [h-.4, top-.66, d], .27, .4, GL, axis="z", mode="sub"), B("q", h-.4, h, top-.66, top-.3, d-.1, d+.1, GL, mode="intersect")], mirror="x")]
         if q != 0:
             kids += [B("rail", -h, h, F+.86, F+.96, d-.05, d+.05, G, round=.3), B("low", -h, h, F+.1, F+.16, d-.035, d+.035, G),
-                     box("bal", [0, F+.5, d], [.045, .76, .045], G, repeat=lin(10, 1, 1, r4(2*h/10.6), 0, 0))]
+                     box("bal", [0, F+.5, d], [.055, .76, .055], G, repeat=lin(7, 1, 1, r4(2*h/7.6), 0, 0))]
         else:
             kids += [grp("stubs", [B("rail", .9, h, F+.86, F+.96, d-.05, d+.05, G), B("nl", .86, .96, F, F+1.0, d-.05, d+.05, G)], mirror="x")] if h > .9 else []
         iron.append(turn(f"bay{q}", 45*q, kids))
@@ -793,7 +793,7 @@ def kiosk_plaza():
     for q in range(8):
         a_ = math.radians(45*q+22.5); pts = [(E/c*math.cos(t), HR*math.sin(t)) for t in [i*math.pi/2/6 for i in range(7)]]
         roof.append(turn(f"rib{q}", 45*q+22.5, [rod(f"s{j}", (0, ye+pts[j][1], pts[j][0]), (0, ye+pts[j+1][1], pts[j+1][0]), .075, GL, round=.6) for j in range(6)]))
-        roof.append(turn(f"val{q}", 45*q, [box("d", [0, ye-.2, E+.02], [.11, .2, .05], GD, repeat=lin(9, 1, 1, r4(2*E*math.tan(math.pi/8)/9.4), 0, 0))]))
+        roof.append(turn(f"val{q}", 45*q, [box("d", [0, ye-.2, E+.02], [.11, .2, .05], GD, repeat=lin(7, 1, 1, r4(2*E*math.tan(math.pi/8)/7.4), 0, 0))]))
     ly = ye+HR
     iron += [octa("lant", .34, ly-.12, ly+.22, G), lathe("cup", [0, ly+.2, 0], [[.48, 0], [.4, .12], [.2, .28], [.06, .34], [0, .36]], GL), rod("fin", (0, ly+.5, 0), (0, ly+1.0, 0), .035, G), ball("orb", [0, ly+.68, 0], .18, "#c39a3c"), ball("orb2", [0, ly+1.02, 0], .1, "#c39a3c")]
     return ("Mass: an eight-sided bandstand: a panelled stone base with four steps and cheek blocks, a floor slab, eight turned iron posts with scrolled brackets and a slatted frieze, iron railings on seven sides, an eight-sided domed metal roof with hip ribs, a valance and a little lantern finial.",
