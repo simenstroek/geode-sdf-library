@@ -43,7 +43,7 @@ def turned(n, a, kids): return grp(n, kids, rotate=[0, a, 0])
 
 # ================================================================ PART 1
 def staff_bird():
-    W, WD, WL = "#94552f", "#3f1e0d", "#aa6a3c"
+    W, WD, WL = "#b06c3c", "#4a2410", "#c4804a"
     shaft = [cyl("shaft", [0, .53, 0], .022, 1.06, W, round=.2),
              cyl("foot", [0, .040, 0], .027, .080, WL, round=.25),
              grp("foot_cuts", [hoop("g1", .028, .030, .0095, WD), hoop("g2", .060, .030, .0095, WD)], mode="sub"),
@@ -77,7 +77,7 @@ def staff_bird():
 
 
 def knife_throwing():
-    EDGE, STEEL, DK = "#cdd3d8", "#8b929a", "#5b6067"
+    EDGE, STEEL, DK = "#e8ecef", "#a9b0b7", "#6b7077"
     s = .00104
     P = lambda px, py: ((px-348)*s, (612-py)*s)
     def cres(n, outer, inner, clip, t, c, d=0):
@@ -104,19 +104,19 @@ def knife_throwing():
 
 
 def spoon_carved():
-    W, WI, WD = "#9a5a34", "#86461f", "#4a2210"
+    W, WI, WD = "#bd7c48", "#a9622f", "#6b3415"
     bowl = [ball("bowl", [0, .066, -.002], [.128, .134, .080], W),
             cvx("neck", [(-.040, .112), (.040, .112), (.016, .178), (-.016, .178)], .022, W, blend=.014),
             box("face_cut", [0, .066, .062], [.3, .3, .10], W, mode="sub"),
             ball("hollow", [0, .064, .012], [.108, .114, .078], WI, mode="sub")]
-    handle = [cvx("stem", [(-.015, .165), (.015, .165), (.026, .330), (-.026, .330)], .022, W),
+    handle = [cvx("stem", [(-.018, .165), (.018, .165), (.031, .330), (-.031, .330)], .022, W),
               rring("eye_end", [0, .346, 0], .034, .0125, .022, W, rnd=.3)]
     cuts = []
     def curl(n, x, y, r, a0, turns, hand):
         pts = [(x+r*(1-.62*i/14)*math.cos(math.radians(a0)+hand*turns*2*math.pi*i/14), y+r*(1-.62*i/14)*math.sin(math.radians(a0)+hand*turns*2*math.pi*i/14), .0125) for i in range(15)]
-        return cord(n, pts, .0047, WD, mode="sub", mirror="z")
+        return cord(n, pts, .0042, WD, mode="sub", mirror="z")
     for i, (y, sgn) in enumerate(((.205, 1), (.245, -1), (.290, 1))):
-        r = .0125+.002*i
+        r = .014+.002*i
         cuts.append(curl(f"koru{i}", sgn*.003, y, r, -90 if sgn > 0 else 90, 1.3, sgn))
     cuts += [cord("band_a", [(-.028, .180, .0125), (.028, .180, .0125)], .0047, WD, mode="sub", mirror="z"),
              cord("band_b", [(-.032, .317, .0125), (.032, .317, .0125)], .0047, WD, mode="sub", mirror="z"),
@@ -133,7 +133,7 @@ def fishbody(n, Ln, Wd, T, skin, back=None, ribs=None):
         return grp(nm, [almond("oval", [0, 0, 0], a, b, t, c, grow=grow), ball("round", [0, 0, 0], [Wd*1.25, Ln*1.15, t], c, mode="intersect")])
     kids = [lens("body", skin, T)]
     if back: kids.append(grp("back", [lens("b", back, T+.006, .002), box("half", [-a, 0, 0], [a*1.2, Ln, T*2], back, mode="intersect")]))
-    kids += [cvx("tail", [(-a*.20, b*.80), (a*.20, b*.80), (a*.95, b*1.22), (-a*.95, b*1.22)], T*.36, back or skin),
+    kids += [cvx("tail", [(-a*.20, b*.80), (a*.20, b*.80), (a*1.05, b*1.30), (-a*1.05, b*1.30)], T*.40, back or skin),
              cvx("notch", [(0, b*1.02), (a*.55, b*1.3), (-a*.55, b*1.3)], T+.1, back or skin, mode="sub")]
     if ribs:
         kids += [box("spine", [0, b*.05, T/2], [.012, Ln*.62, .016], ribs, mode="sub"),
@@ -150,7 +150,7 @@ def lash(n, at, r, h, c, **k):
 
 
 def rack_fish_hanging():
-    W, WD, C = "#9a7048", "#6b492c", "#b0905c"
+    W, WD, C = "#b98c60", "#8a6540", "#c9a86f"
     X, H = .98, 1.36
     wood = []
     for i, x in enumerate((-X, X)):
@@ -175,7 +175,7 @@ def rack_fish_hanging():
 
 
 def rack_fish_grill():
-    W, WD, C = "#a07750", "#7a5433", "#b0905c"
+    W, WD, C = "#b98c60", "#8a6540", "#c9a86f"
     X, Z, H = .72, .40, .50
     wood = [grp("post", [cyl("p", [0, .33, 0], .050, .66, W, round=.2), hoop("cut", .59, .056, .0095, WD, mode="sub")], at=[X, 0, Z], mirror="xz"),
             seg("rail_f", (-X-.17, H, Z+.035), (X+.17, H, Z+.035), .036, WD), seg("rail_b", (-X-.17, H, -Z-.035), (X+.17, H, -Z-.035), .036, WD),
@@ -183,7 +183,7 @@ def rack_fish_grill():
             *[seg(f"stick{i}", (x-.02, H+.058, -Z-.15), (x+.02, H+.058, Z+.15), .025, W) for i, x in enumerate(np.linspace(-.585, .585, 8))]]
     ropes = [grp("lashing", [lash("l", [0, H-.025, 0], .060, .085, C)], at=[X, 0, Z], mirror="xz")]
     fish = [grp(f"fish{i}", [grp("flat", [fishbody("f", .68, .235, .070, "#d9784a", None, ribs="#f0b489"),
-                                           grp("rim", [almond("o", [0, 0, 0], .1175, .34, .064, "#6d7f86", grow=.014), almond("i", [0, 0, 0], .1175, .34, .2, "#6d7f86", grow=-.006, mode="sub")])],
+                                           grp("rim", [almond("o", [0, 0, 0], .1175, .34, .064, "#cfd4d6", grow=.014), almond("i", [0, 0, 0], .1175, .34, .2, "#cfd4d6", grow=-.006, mode="sub")])],
                                   rotate=[-90, 0, 0])], at=[x, H+.112, (.03, -.02, .025, -.03)[i]], rotate=[0, (5, -4, 3, -6)[i], 0]) for i, x in enumerate((-.44, -.147, .147, .44))]
     about = ("Mass: a low platform: four forked-off posts, two long rails and two end poles lashed to them, eight thin grill sticks laid across. "
              "Added: four split salmon lying open on the sticks, pink flesh with spine and rib cuts, silver skin edge.")
@@ -241,7 +241,7 @@ def rim_twist(n, y, R, r, c, c2, turns):
 
 
 def basket_patterned():
-    C, C2, D_, IN = "#c99a58", "#b7873f", "#5f3518", "#8a6232"
+    C, C2, D_, IN = "#dcae6a", "#c4944a", "#6a3c1c", "#9a7040"
     H = .300
     P = [[.122, 0], [.134, .012], [.144, .05], [.156, .12], [.167, .20], [.177, .27], [.181, H]]
     body = [lathe("wall", [0, 0, 0], P, C)]
@@ -262,7 +262,7 @@ def basket_patterned():
     pattern = grp("pattern", [grp("marks", pat), grp("clip", skin, mode="intersect")])
     ticks = grp("ticks", [box("t", [0, 0, 0], [.012, .016, .022], D_)], at=[0, .2425, 0], repeat=rad(40, interp(P, .2425)-.007))
     inside = grp("inner_bands", [hoop(f"i{i}", y, interp(P, y)-.020, .0075, "#6b451f") for i, y in enumerate((.215, .255))])
-    rim = rim_twist("rim", H+.004, .171, .0155, "#d2a564", C2, 36)
+    rim = rim_twist("rim", H+.004, .175, .0125, "#e2b876", C2, 40)
     about = ("Mass: a tall twined basket flaring gently to the mouth, hollow, with a two-strand twisted rim. Pattern: six concentric stepped-style diamonds in dark root between two bands, "
              "small diamonds between them, a ticked band under the rim. Cut: weft rows.")
     return about, tags("basket", ["patterned basket", "twined basket", "woven basket", "spruce root basket", "storage basket"], "ground", {"Root": M("spruce_root", hollow=True)}, setting=["home"]), \
@@ -270,7 +270,7 @@ def basket_patterned():
 
 
 def basket_square():
-    A, B, D_, IN = "#c4834a", "#a86b36", "#6c4020", "#8f5a2e"
+    A, B, D_, IN = "#d8975a", "#bb7a40", "#7a4a25", "#9c6434"
     W, H = .300, .310
     cols, rows = 5, 7
     cw, rh = W/cols, (H-.04)/rows
@@ -289,7 +289,7 @@ def basket_square():
     inner = [grp(f"in{k}", [box("slat", [-.095+.063*3/2, .15, -(W/2-.024)], [.050, .28, .008], B, round=.3, repeat=lin(2, 1, 1, .126, 0, 0)),
                             box("row", [0, .145, -(W/2-.022)], [W-.05, .040, .008], A, round=.3, repeat=lin(1, 4, 1, 0, .070, 0))], rotate=[0, 90*k, 0]) for k in range(4)]
     a, y = W/2+.002, H-.010
-    rim = [grp("rim_bar", [seg("bar", (-a, y, a), (a, y, a), .017, "#b5753c"), *[hoop_x(f"wrap{i}", x, y, a, .0182, .0062, D_) for i, x in enumerate(np.linspace(-.12, .12, 9))]], rotate=[0, 90*k, 0]) for k in range(4)]
+    rim = [grp("rim_bar", [seg("bar", (-a, y, a), (a, y, a), .017, "#d0904e"), *[hoop_x(f"wrap{i}", x, y, a, .0168, .0058, "#8a5426") for i, x in enumerate(np.linspace(-.12, .12, 7))]], rotate=[0, 90*k, 0]) for k in range(4)]
     about = ("Mass: an upright square basket woven of wide flat cedar splints in an over-and-under checker, the raised tiles of weft and warp alternating cell by cell. "
              "Added: corner splints, a square rim bar with spaced wrappings. Hollow, splints inside.")
     return about, tags("basket", ["square basket", "splint basket", "cedar bark basket", "woven basket", "storage basket"], "ground", {"Cedar": M("cedar", hollow=True)}, setting=["home"]), \
@@ -301,7 +301,7 @@ def hoop_x(n, x, y, z, R, r, c):
 
 
 def basket_grass():
-    A, B, D_, IN = "#d2a862", "#bd9048", "#7a5626", "#93702f"
+    A, B, D_, IN = "#e0b670", "#cda055", "#a57c3c", "#a8843c"
     H = .264
     P = [[.104, 0], [.135, .016], [.166, .058], [.180, .105], [.175, .160], [.160, .208], [.150, .240], [.150, H]]
     n = 12; h = H/n
@@ -312,12 +312,12 @@ def basket_grass():
         prof = [[round(R[0]-.010, 4), round(y, 4)], [round(R[0]-.001, 4), round(y+h*.14, 4)], [round(R[1]+.003, 4), round(y+h*.5, 4)], [round(R[2]-.001, 4), round(y+h*.86, 4)], [round(R[2]-.010, 4), round(y+h+.001, 4)]]
         rows.append(grp(f"row{i}", [lathe("r", [0, 0, 0], prof, col),
                                     grp("stakes", [box("s", [0, y+h/2, 0], [.0075, h*.92, .016], D_)], rotate=[0, (i % 2)*4.5, 0], mode="sub", repeat=None) if False else
-                                    box("stake", [0, y+h/2, 0], [.0075, h*.94, .014], D_, mode="sub", repeat=rad(40, R[1]+.003))]))
+                                    box("stake", [0, y+h/2, 0], [.0090, h*.98, .014], D_, mode="sub", repeat=rad(34, R[1]+.003))]))
         if i % 2: rows[-1] = grp(f"turn{i}", [rows[-1]], rotate=[0, 4.5, 0])
     core = [lathe("core", [0, 0, 0], off(P, -.009), D_)]
     cav = lathe("cav", [0, 0, 0], [[0, .026], [.095, .028], [.148, .062], [.160, .105], [.155, .160], [.140, .208], [.131, .240], [.131, H+.06]], IN, mode="sub")
     inner = grp("inner_rows", [hoop(f"i{i}", y, interp(P, y)-.022, .0070, "#a98440") for i, y in enumerate((.165, .192, .218, .243))])
-    rim = rim_twist("rim", H+.008, .146, .0195, "#dcb472", "#b98c46", 30)
+    rim = rim_twist("rim", H+.008, .147, .0145, "#e6c080", "#c49a52", 34)
     about = ("Mass: a squat round-bellied basket drawn in at the neck, hollow. Built of twelve rounded weft rows with upright warp cuts staggered row by row, "
              "like brickwork, under a thick two-strand twisted rim.")
     return about, tags("basket", ["grass basket", "round basket", "woven basket", "berry basket", "storage basket"], "ground", {"Grass": M("grass", hollow=True)}, setting=["home"]), \
@@ -336,7 +336,7 @@ def bag_beaded_fringed():
     skin = [box("sack", [0, .238, 0], [.245, .230, .085], HIDE, round=.55),
             ball("belly", [0, .188, 0], [.262, .200, .100], HIDE, blend=.035),
             box("throat", [0, .352, 0], [.215, .070, .052], HIDE, round=.35, blend=.02)]
-    folds = [grp("gather", [cyl("p", [0, .388, 0], .019, .044, HIDE, round=.6)], at=[0, 0, 0], repeat=lin(5, 1, 1, .045, 0, 0)),
+    folds = [grp("gather", [ball("p", [0, .383, 0], [.046, .042, .048], HIDE)], at=[0, 0, 0], repeat=lin(5, 1, 1, .045, 0, 0)),
              box("fold", [0, .372, .034], [.009, .090, .022], HD, mode="sub", repeat=lin(4, 1, 1, .045, 0, 0)),
              box("fold_b", [0, .372, -.034], [.009, .090, .022], HD, mode="sub", repeat=lin(4, 1, 1, .045, 0, 0))]
     seam_ = [hoop("tie_band", .352, .0, .001, TH)][:0]
@@ -384,7 +384,7 @@ def moccasins():
                   box("sole_seam", [0, .030, 0], [.5, .007, .7], HD, mode="seam", blend=.006)]
         tongue = [box("tongue", [0, .165, .020], [.085, .020, .115], TH, round=.7, rotate=[28, 0, 0])]
         # puckered seam round the toe
-        U = [(.066*math.sin(t), .115+.135*math.cos(t)) for t in np.linspace(-1.55, 1.55, 21)]
+        U = [(.066*math.sin(t), .115+.115*math.cos(t)) for t in np.linspace(-1.55, 1.55, 21)]
         U = [(-.066, -.000)]+U+[(.066, -.000)]
         F = Field(upper(HIDE))
         def top(x, z): p, nn = F.hit(np.array([x, .5, z]), np.array([0, -1., 0])); return p

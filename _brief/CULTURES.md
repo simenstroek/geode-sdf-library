@@ -54,6 +54,14 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 ## Limits
 Touch only your own type folders, your script and `_scratch/<batch>/`. Do not promote, commit, push, change shared tools, edit `vocab.json`, run `elo.py`, start agents or call advisor. Run one build at a time. Be economical: do not reread files or print whole specs.
 
+## Architecture pieces (no reference picture)
+The types with an empty `cells` in their `type.json` have no reference: the brief names the shape and the kit size, you design it. Look at the finished pieces of the same culture (`contact_sheets/<culture>.png`) and match their materials, colours and carving. Rules:
+- Read `_brief/TAGS.md` section 2 again for these: walls have `left` and `right` sockets at their foot, exactly at the ends and on the centre line; the corner post has one `post` socket; doors and windows have mount `opening` and a `cut` hidden behind the frame, with no wall around them. Run `tools/joint.py` on every wall, post, door and window and look at the picture.
+- Keep to the kit size in the brief: all walls of a kit have the same length, height and thickness, and their ends are flat and square so that they repeat in a row. The post is a little higher and wide enough to hide the notch.
+- Whole buildings are models a player places as they are: real proportions, a door a person can use, several depths (plinth, wall, opening, eave, ridge), detail where the eye goes, not everywhere. Roofs show thickness at the edge. Use repeats and mirrors for tiles, beams, stones and shingles.
+- Stone, mud and thatch need uneven edges and a few larger irregular shapes, never a smooth box or a perfect cone.
+- Empty and unlit: hearths, ovens, lanterns, chimneys and fountains get sockets instead of fire, smoke or water.
+
 ## Last check before the report
 Run `python tools/gates.py <type dir>:cNN ...` over ALL your final candidates (it reads the build results). Fix every FAIL (floating bits, size outside the limits, changed after its last build) and run it again until it says all pass. Never write "passes gates" without this.
 

@@ -29,7 +29,7 @@ def bailer_tata():
     return about, tg, [{**l, "shapes": scaled(l["shapes"], f)} for l in layers]
 
 def box_feathered():
-    a, b, c, H = .165, .098, .024, .135; C1, C2, CD, CR = "#cca366", "#a57d45", "#6a4c24", "#d2ae72"
+    a, b, c, H = .150, .088, .022, .125; C1, C2, CD, CR = "#cca366", "#a57d45", "#6a4c24", "#d2ae72"
     core = [ma02.prism_rr("outer", 0, H, a-.006, b-.006, c, CD), ma02.prism_rr("inner", .022, H+.05, a-.026, b-.026, .010, CD, mode="sub")]
     body = ma02.plait("w", a-.003, b-.003, c, .010, H-.006, .027, (C1, C2))+ma02.braid("foot", a-.006, b-.006, c, .012, (C2, C1), .0105, .0055)
     ly0, ly1 = H, H+.07
@@ -44,7 +44,7 @@ def box_feathered():
     for i in range(n):
         u = (i+rng.uniform(-.4, .4))/n*P
         x, z, nx, nz = at(u % P); tx, tz = -nz, nx; k = (0, 1, 0, 3, 2, 0, 1)[i % 7]
-        ln = rng.uniform(.062, .082)*(.65 if k == 2 else 1); down = rng.uniform(.25, .85); skew = rng.uniform(-.45, .45)
+        ln = rng.uniform(.074, .098)*(.65 if k == 2 else 1); down = rng.uniform(.25, .85); skew = rng.uniform(-.45, .45)
         d = np.array([nx*(1-down*.5)+tx*skew, -down, nz*(1-down*.5)+tz*skew]); d /= np.linalg.norm(d)
         side = np.array([tx, 0, tz])-d*(d[0]*tx+d[2]*tz); side /= np.linalg.norm(side)
         root = np.array([x-nx*.013, H-rng.uniform(.001, .016)-(.004 if k == 2 else 0), z-nz*.013])

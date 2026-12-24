@@ -125,7 +125,7 @@ def helmet_mail():
     return ("Mass: a domed cap turned as one lathe, hollowed; the same dome a little larger, clipped to a cross, is the banding. Cut: a round shell cut to a goggle outline with a pointed nose guard, eye holes, seams along the bands. "
             "Repeats: rivets and brow hatching; the mail curtain is a flared shell with one slanted link repeated round it per row, leaning the other way in every second row, cut open at the face. Added: brass brows, comb, knob. Mirror x.",
             tags("helmet", ["viking helmet", "spectacle helmet", "gjermundbu helmet", "helm", "chainmail helmet", "warrior helmet"], "surface",
-                 {"Metal": {"material": "iron", "hollow": True}, "Brass": {"material": "brass", "hollow": True}, "Metal_mail": {"material": "wrought_iron", "hollow": True}}, setting=["battlefield"]),
+                 {"Metal": {"material": "iron", "hollow": True}, "Brass": {"material": "brass", "hollow": True}, "Metal_mail": {"material": "mail", "hollow": True}}, setting=["battlefield"]),
             [L("Metal", [grp("helmet", [*cap, bands, edges, *rivets, *brow, inside]), mask, rims, *mask_rv], .38, 1), L("Brass", [brows, comb, knob], .32, 1), L("Metal_mail", [mail], .45, 1)])
 
 

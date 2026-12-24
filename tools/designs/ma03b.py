@@ -49,19 +49,15 @@ def scraper():
     return about, tg, [L("Wood", handle, .45), L("Metal", blade, .4, .6)]
 
 def pounder_patu_muka():
-    ST, PK = "#aeb0a6", "#8e9088"
+    ST, PK = "#aeb0a6", "#a4a69c"
     pts = [(0, 0), (.004, .070), (.016, .120), (.042, .140), (.085, .132), (.140, .098), (.210, .062), (.290, .048), (.360, .044), (.395, .050), (.420, .068), (.455, .074), (.488, .058), (.505, .028), (.510, 0)]
     prof = [[r, y] for y, r in pts]
     fine = []
     for (r0, y0), (r1, y1) in zip(prof, prof[1:]): fine.append([r0, y0])
     fine.append(prof[-1]); R = interp(fine)
     body = [turned("body", fine, ST)]
-    rng = random.Random(5); pits = []
-    for i in range(110):
-        y = rng.uniform(.012, .30) if i % 4 else rng.uniform(.3, .50); a = i*137.5
-        d = rng.uniform(.045, .065); pits.append(ball(f"pit{i}", around(R, [(a, y)], d*.5-.0028)[0], d, PK))
-    body.append(grp("peck", pits, mode="sub"))
-    about = "Mass: one turned stone, a domed knob over a slim waist flaring to a heavy bell base with a rounded working face. Cut: shallow pecked dimples all over. Round about its axis."
+    body.append(cyl("base_line", [0, .048, 0], .2, .006, PK, mode="seam", blend=.004))
+    about = "Mass: one turned stone, a domed knob over a slim waist flaring to a heavy bell base with a rounded working face. Cut: a shallow line above the working face. Round about its axis; the pecked surface is left to texture."
     tg = tags("pounder", ["patu muka", "stone pounder", "flax beater", "pestle", "muller"], {"Stone": M("stone")}, mount="surface", scale=2)
     return about, tg, [L("Stone", body, .85)]
 
