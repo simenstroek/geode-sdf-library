@@ -78,10 +78,10 @@ def sash_beaded():
         out.append(grp(f"strap{k}", band(pts, W, BLUE)+[grp("skin", shell(d, BLUE)+[front(BLUE)], mode="intersect")]))
         out.append(clipped(f"edge{k}", band(pts, .020, CRM, W/2-.012)+band(pts, .020, CRM, -W/2+.012), shell(d+.004, CRM)+[front(CRM)], CRM))
         dashes = [];
-        for i in range(17):
-            x, y = along(pts, (i+.5)/17); a, b = along(pts, max(0, i/17)), along(pts, (i+1)/17); ux, uy = b[0]-a[0], b[1]-a[1]; l = math.hypot(ux, uy); nx, ny = -uy/l, ux/l
+        for i in range(11):
+            x, y = along(pts, (i+.5)/11); a, b = along(pts, max(0, i/11)), along(pts, (i+1)/11); ux, uy = b[0]-a[0], b[1]-a[1]; l = math.hypot(ux, uy); nx, ny = -uy/l, ux/l
             for j, o in enumerate((W/2-.012, -W/2+.012)):
-                dashes.append(bar(f"tick{i}_{j}", (x+nx*o-ux/l*.008, y+ny*o-uy/l*.008), (x+nx*o+ux/l*.008, y+ny*o+uy/l*.008), .022, RED, z=.3))
+                dashes.append(bar(f"tick{i}_{j}", (x+nx*o-ux/l*.012, y+ny*o-uy/l*.012), (x+nx*o+ux/l*.012, y+ny*o+uy/l*.012), .022, RED, z=.3))
         out.append(clipped(f"ticks{k}", dashes, shell(d+.006, RED)+[front(RED)], RED))
         big = [along(pts, t) for t in (.17, .80)]; small = [along(pts, t) for t in (.34, .94, .05)]
         out.append(clipped(f"big{k}", [diamond(f"b{i}", x, y, .058, NAVY, .3) for i, (x, y) in enumerate(big)], shell(d+.005, NAVY)+[front(NAVY)], NAVY))
@@ -168,12 +168,12 @@ def bowl_wood():
     for k in range(N):
         a0 = 2*math.pi*k/N; span = 2*math.pi/N
         # a running wave with an eye-shaped scroll in each bay
-        sp = spiral(0, 0, .030, .006, 1.5, 0, 1, per=12)
+        sp = spiral(0, 0, .031, .009, 1.2, 0, 1, per=12)
         cuts.append(tube(f"eye{k}", [on(a0+u/.17, .090+v*.95, .0032) for u, v in sp], .0068, DK, mode="sub"))
         for n, sg in (("up", 1), ("dn", -1)):
-            pts = [on(a0+span*t, .090+sg*(.040*math.cos(math.pi*2*t)*.5+.020), .0032) for t in np.linspace(0, 1, 13)]
+            pts = [on(a0+span*t, .090+sg*(.040*math.cos(math.pi*2*t)*.5+.020), .0040) for t in np.linspace(0, 1, 13)]
             cuts.append(tube(f"{n}{k}", pts, .0068, DK, mode="sub"))
-        cuts.append(tube(f"mid{k}", [on(a0+span*t, .090, .0032) for t in (.36, .44, .5, .56, .64)], [.004, .0065, .0072, .0065, .004], DK, mode="sub"))
+        cuts.append(tube(f"mid{k}", [on(a0+span*t, .090, .0040) for t in (.36, .44, .5, .56, .64)], [.004, .0065, .0072, .0065, .004], DK, mode="sub"))
     lines = [grp(f"groove{i}", [cyl("o", [0, y, 0], rr(y)+.02, .0075, DK), cyl("i", [0, y, 0], rr(y)-.0032, .05, DK, mode="sub")], mode="sub") for i, y in enumerate((.040, .139))]
     about = ("Mass: one turned deep bowl, hollowed, with a pale rounded lip. Cut: a carved band between two turned grooves: six scrolls, each in a bay of two crossing waves. Symmetry: six-fold.")
     return about, tags("bowl", ["wooden bowl", "carved bowl", "food bowl", "dish"], {"Wood": {"material": "wood", "finish": ["polished"]}}, mount="surface"), [

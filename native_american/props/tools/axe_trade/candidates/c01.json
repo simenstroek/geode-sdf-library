@@ -1,0 +1,531 @@
+{
+ "about": "Mass: a hatchet standing head up: a curved wooden haft swelling at the butt, a round iron eye, a blade flaring from it to a curved bright edge, a small square poll. Cut: the blade's hollow upper and lower lines and thinning cheeks. The haft end stands proud of the eye.",
+ "tags": {
+  "schema": 1,
+  "is": "axe",
+  "aka": [
+   "trade axe",
+   "tomahawk",
+   "hatchet",
+   "war axe"
+  ],
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "wood"
+   },
+   "Metal": {
+    "material": "wrought_iron"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "haft",
+     "points": [
+      [
+       -0.02,
+       0.026,
+       0.0,
+       0.0225
+      ],
+      [
+       -0.0165,
+       0.0566,
+       0.0,
+       0.0225
+      ],
+      [
+       -0.0124,
+       0.0871,
+       0.0,
+       0.0225
+      ],
+      [
+       -0.0072,
+       0.1174,
+       0.0,
+       0.0225
+      ],
+      [
+       -0.0015,
+       0.1476,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0034,
+       0.178,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0067,
+       0.2085,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0082,
+       0.2393,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0087,
+       0.27,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0084,
+       0.3008,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0075,
+       0.3315,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0052,
+       0.3622,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0022,
+       0.3928,
+       0.0,
+       0.0225
+      ],
+      [
+       -0.0002,
+       0.4235,
+       0.0,
+       0.0225
+      ],
+      [
+       -0.0005,
+       0.4542,
+       0.0,
+       0.0225
+      ],
+      [
+       0.0,
+       0.485,
+       0.0,
+       0.0225
+      ]
+     ],
+     "color": "#8f5a33",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "swell",
+     "points": [
+      [
+       -0.021,
+       0.028,
+       0.0,
+       0.028
+      ],
+      [
+       -0.012,
+       0.09,
+       0.0,
+       0.0225
+      ]
+     ],
+     "color": "#8f5a33",
+     "blend": 0.012,
+     "curvature": 1
+    },
+    {
+     "name": "butt_cut",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.01,
+      0
+     ],
+     "size": [
+      0.2,
+      0.04,
+      0.2
+     ],
+     "color": "#5e3a20",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "top",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.497,
+      0
+     ],
+     "size": [
+      0.042,
+      0.03,
+      0.042
+     ],
+     "color": "#8f5a33",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal",
+   "roughness": 0.42,
+   "metallic": 0.85,
+   "shapes": [
+    {
+     "name": "blade",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0.105,
+        0.43,
+        0
+       ],
+       "size": [
+        0.17,
+        0.26,
+        0.036
+       ],
+       "color": "#7a8087",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "top_curve",
+       "brush": "cylinder",
+       "at": [
+        0.08,
+        0.615,
+        0
+       ],
+       "size": [
+        0.304,
+        0.2,
+        0.304
+       ],
+       "color": "#7a8087",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "low_curve",
+       "brush": "cylinder",
+       "at": [
+        0.075,
+        0.222,
+        0
+       ],
+       "size": [
+        0.34,
+        0.2,
+        0.34
+       ],
+       "color": "#7a8087",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "edge_curve",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        0.418,
+        0
+       ],
+       "size": [
+        0.35,
+        0.2,
+        0.35
+       ],
+       "color": "#7a8087",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "intersect"
+      },
+      {
+       "name": "cheek",
+       "brush": "cube",
+       "at": [
+        0.06,
+        0.43,
+        0.072
+       ],
+       "size": [
+        0.3,
+        0.3,
+        0.12
+       ],
+       "color": "#7a8087",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        6,
+        0
+       ],
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "eye",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.43,
+      0
+     ],
+     "size": [
+      0.068,
+      0.082,
+      0.068
+     ],
+     "color": "#7a8087",
+     "round": 0.18,
+     "blend": 0
+    },
+    {
+     "name": "poll",
+     "brush": "cube",
+     "at": [
+      -0.04,
+      0.43,
+      0
+     ],
+     "size": [
+      0.032,
+      0.054,
+      0.042
+     ],
+     "color": "#7a8087",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "band_hi",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.46599999999999997,
+      0
+     ],
+     "size": [
+      0.075,
+      0.01,
+      0.075
+     ],
+     "color": "#4f5359",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "band_lo",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.394,
+      0
+     ],
+     "size": [
+      0.075,
+      0.01,
+      0.075
+     ],
+     "color": "#4f5359",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "socket",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "size": [
+      0.04,
+      0.08,
+      0.04
+     ],
+     "color": "#4f5359",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "edge",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cube",
+         "at": [
+          0.105,
+          0.43,
+          0
+         ],
+         "size": [
+          0.17,
+          0.26,
+          0.04
+         ],
+         "color": "#c9ced3",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "top_curve",
+         "brush": "cylinder",
+         "at": [
+          0.08,
+          0.615,
+          0
+         ],
+         "size": [
+          0.304,
+          0.2,
+          0.304
+         ],
+         "color": "#c9ced3",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "low_curve",
+         "brush": "cylinder",
+         "at": [
+          0.075,
+          0.222,
+          0
+         ],
+         "size": [
+          0.34,
+          0.2,
+          0.34
+         ],
+         "color": "#c9ced3",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "edge_curve",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          0.418,
+          0
+         ],
+         "size": [
+          0.352,
+          0.2,
+          0.352
+         ],
+         "color": "#c9ced3",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "intersect"
+        },
+        {
+         "name": "cheek",
+         "brush": "cube",
+         "at": [
+          0.06,
+          0.43,
+          0.072
+         ],
+         "size": [
+          0.3,
+          0.3,
+          0.12
+         ],
+         "color": "#c9ced3",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          6,
+          0
+         ],
+         "mirror": "z"
+        }
+       ]
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        -0.01,
+        0.418,
+        0
+       ],
+       "size": [
+        0.316,
+        0.3,
+        0.316
+       ],
+       "color": "#c9ced3",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

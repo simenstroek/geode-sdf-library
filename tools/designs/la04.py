@@ -100,16 +100,16 @@ def basket_laundry():
     H = .400
     def shape(y):
         r = .180+.075*(y/H)-.016*max(0, 1-y/.06)**2; return r, r, r-.002
-    kids = weave(shape, H, 19, 6, .0112, .0095, [S1, S2], SK, BK)
+    kids = weave(shape, H, 17, 5, .0112, .0095, [S1, S2], SK, BK)
     a = shape(H)[0]
     cav = lathe("cav", [0, 0, 0], [[shape(.04)[0]-.028, .034], [a-.024, H], [a-.024, H+.08]], BK, mode="sub")
     rim = rope_path("rim", rim_path(a, a, a-.002, H+.008, 72), .0145, .010, .034, RM, S2)
     rim += rope_path("foot", rim_path(*shape(.016), .016, 56), .0105, .006, .034, S2, SK)
     handles = []
     for s in (1, -1):
-        pts = [(s*(a-.045), H-.09, -.078), (s*(a-.012), H, -.076)]+[(s*(a+.004+.026*math.sin(math.radians(v))), H+.105*math.sin(math.radians(v)), -.072*math.cos(math.radians(v))) for v in range(15, 166, 15)]+[(s*(a-.012), H, .076), (s*(a-.045), H-.09, .078)]
+        pts = [(s*(a-.045), H-.09, -.078), (s*(a-.012), H, -.076)]+[(s*(a+.004+.026*math.sin(math.radians(v))), H+.105*math.sin(math.radians(v)), -.072*math.cos(math.radians(v))) for v in range(20, 161, 20)]+[(s*(a-.012), H, .076), (s*(a-.045), H-.09, .078)]
         handles += rope_path(f"handle{s}", pts, .0125, .009, .028, RM, S2)
-    return ("Mass: a tall round basket widening to the top, hollow, rounded at the foot. Added: nineteen thin willow strands going over and under upright stakes (rows shifted), twisted rope rim and foot, two twisted rope ear handles running down into the wall.",
+    return ("Mass: a tall round basket widening to the top, hollow, rounded at the foot. Added: seventeen thin willow strands going over and under upright stakes (rows shifted), twisted rope rim and foot, two twisted rope ear handles running down into the wall.",
             tags("basket", ["laundry basket", "wicker basket", "hamper", "two handled basket", "storage basket"], {"Wicker": mat("wicker", hollow=True)}, setting=["home", "market"]),
             [L("Wicker", kids+[cav]+rim+handles, .85)])
 
@@ -149,7 +149,7 @@ def stirrup():
         orn += [torus(f"scroll{i}", (x-.004, y, z+.001), rr*.8, .0075, SILL, "xy", a0=40+180*(i % 2), a1=340+180*(i % 2), m=10), ball(f"bud{i}", [x-.004, y, z+.002], .012, SILD)]
     orn = grp("chase", [grp("front", orn, mirror="z")], mirror="x")
     return ("Mass: a bell-shaped stirrup, symmetric. A curved iron band outside a wooden lining, narrowing to the top; a flat wooden tread; a turned wooden bar between two riveted iron ears; chased scrolls on both faces.",
-            tags("stirrup", ["saddle stirrup", "riding stirrup", "horse tack"], {"Metal": mat("iron"), "Wood": mat("lumber")}, mount="surface", setting=["stable"], scale=2),
+            tags("stirrup", ["saddle stirrup", "riding stirrup", "horse tack"], {"Metal": mat("iron"), "Wood": mat("lumber")}, mount="surface", setting=["farm"], scale=2),
             [L("Metal", iron+[ears, orn], .35, .8), L("Wood", wood, .6)])
 
 
@@ -204,7 +204,7 @@ def satchel_tooled():
         loops.append(grp(f"loop{sx}", [box("o", [0, 0, 0], [.052, .150, .050], LES, round=.7), box("i", [0, -.004, 0], [.08, .112, .016], LED, mode="sub", round=.6)], at=[sx*.112, .345, -.048]))
         straps.append(ball(f"stud{sx}", [sx*.112, .345, -.022], [.022, .022, .014], LED))
     return ("Mass: a soft rounded leather bag, bulging faces, rounded bottom corners, symmetric. A flap shell lies over the front with its rounded edge, tooled rosette, scrolls and border; two straps with buckles; two belt loops standing at the back; a welt seam and a rosette on the body.",
-            tags("satchel", ["saddle bag", "leather bag", "tooled bag", "belt pouch", "shoulder bag"], {"Leather": mat("leather", hollow=True), "Leather_flap": mat("leather"), "Metal": mat("iron")}, setting=["stable", "market"],
+            tags("satchel", ["saddle bag", "leather bag", "tooled bag", "belt pouch", "shoulder bag"], {"Leather": mat("leather", hollow=True), "Leather_flap": mat("leather"), "Metal": mat("iron")}, setting=["farm", "market"],
                  parts={"flap": {"layers": ["Leather_flap"], "joint": "hinge", "pivot": [0, .30, -.075], "axis": [1, 0, 0]}}),
             [L("Leather", body+loops+straps+btool, .55), L("Leather_flap", flap+tool, .5), L("Metal", metal, .35, .8)])
 
@@ -236,7 +236,7 @@ def chest_colonial():
         return grp(n, [box("band", [x, (y0+H)/2, 0], [wd, H-y0, d+.036], I), box("core", [x, (y0+H)/2, 0], [wd+.1, H, d-.01], I, mode="sub"),
                        grp("nails", [ball("nail", [0, 0, d/2+.018], [.024, .024, .016], IRON_L)], at=[x, .26, 0], repeat=lin(ny=3, sy=.14))])
     metal = [grp("bands", [upright("corner", w/2-.022, .055), upright("mid", .212, .045)], mirror="x")]
-    metal += [grp("handle", [box("plate", [w/2+.008, .330, .0], [.016, .05, .19], I, mirror=None), torus("loop", (w/2+.028, .320, 0), .068, .013, ID, "zy", a0=180, a1=360, m=10)], mirror="x")]
+    metal += [grp("handle", [box("plate", [w/2+.008, .330, .0], [.016, .05, .19], I), torus("loop", (w/2+.028, .320, 0), .068, .013, ID, "zy", a0=180, a1=360, m=10)], mirror="x")]
     metal += [box("hasp_plate", [0, H-.045, d/2+.008], [.085, .085, .018], I, round=.15)]
     # lid
     def arch(n, ww, g, col, **k):
@@ -383,7 +383,7 @@ def door_panelled():
     metal = [grp("handle", [box("plate", [wi-.055, 1.08, t/2+.006], [.05, .22, .018], I, round=.3), torus("pull", (wi-.055, 1.075, t/2+.042), .062, .014, I, "zy", a0=90, a1=270, m=10, sx=.55),
                             cyl("stem", [wi-.055, 1.137, t/2+.028], .016, .045, I, axis="z"), cyl("stem2", [wi-.055, 1.013, t/2+.028], .016, .045, I, axis="z"), ball("knob", [wi-.055, 1.17, t/2+.012], .032, IRON_L)]),
              grp("hinges", [cyl("barrel", [-wi+.004, 0, t/2+.008], .022, .15, I), box("leafp", [-wi+.045, 0, t/2+.004], [.08, .09, .012], I)], at=[0, 1.20, 0], repeat=lin(ny=3, sy=.83))]
-    cut = {"shape": "rect", "at": [0, 0, 0], "size": [R(lw+fw), R(H+fw/2)]}
+    cut = {"shape": "rect", "at": [0, 0, 0], "size": [round(lw+fw, 3), round(H+fw/2, 3)]}
     return ("Mass: a plank frame round a hinged leaf. Seven sunk panels, each with a raised field carved with crossed leaves, scrolls or a vine, on both faces; iron pull and three hinges.",
             tags("door", ["panelled door", "carved door", "wooden door", "colonial door", "mission door"], {"Wood": mat("lumber"), "Wood_leaf": mat("lumber"), "Metal_leaf": mat("wrought_iron")}, mount="opening", setting=["home", "church"],
                  cut=cut, parts={"leaf": {"layers": ["Wood_leaf", "Metal_leaf"], "joint": "hinge", "pivot": [-wi, 0, t/2], "axis": [0, 1, 0]}}),
@@ -432,7 +432,7 @@ def capital_colonial():
                        spl("tendril_b", [(-.02, .60, .262, .016), (-.07, .70, .30, .016), (-.14, .712, .33, .016), (-.15, .665, .318, .014), (-.11, .662, .305, .012)], STL)])
     k += [abacus, grp("faces", [ros], repeat=rad(4, 0))]
     return ("Mass: a turned bell on a short shaft with an astragal ring, under a square moulded abacus. Two tiers of eight acanthus leaves with cut midribs and curled tips; four corner volutes with spiral grooves; a rosette and tendrils on each face.",
-            tags("capital", ["column capital", "corinthian capital", "pillar top", "stone capital", "mission column"], {"Stone": mat("limestone")}, mount="surface", setting=["church", "ruin"]),
+            tags("capital", ["column capital", "corinthian capital", "pillar top", "stone capital", "mission column"], {"Stone": mat("limestone")}, mount="surface", setting=["church"]),
             [L("Stone", k, .85)])
 
 
