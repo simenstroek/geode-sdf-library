@@ -1,0 +1,486 @@
+{
+ "about": "Mass: granite footing, a dark timber frame and white plaster panels set back from it. Cut: coursed joints in the footing, a groove under the head beam. Repeats: pegs. Ends flat: half posts at both ends make one post in a row. Sockets at the ends.",
+ "tags": {
+  "schema": 1,
+  "is": "wall",
+  "aka": [
+   "hanok wall",
+   "plaster wall",
+   "timber frame wall",
+   "house wall"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stone": {
+    "material": "granite"
+   },
+   "Wood": {
+    "material": "pine"
+   },
+   "Plaster": {
+    "material": "plaster"
+   }
+  },
+  "sockets": {
+   "left": {
+    "joins": "wall",
+    "at": [
+     -1.5,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "right": {
+    "joins": "wall",
+    "at": [
+     1.5,
+     0,
+     0
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "setting": [
+   "home",
+   "town"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "footing",
+     "brush": "cube",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      3.0,
+      0.6,
+      0.4
+     ],
+     "color": "#a09d95",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "joints",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "bed0",
+       "brush": "cube",
+       "at": [
+        0,
+        0.31,
+        0.2
+       ],
+       "size": [
+        3.1,
+        0.028,
+        0.08
+       ],
+       "color": "#75726b",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "heads0",
+       "at": [
+        0,
+        0.155,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.75,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "head",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.2
+         ],
+         "size": [
+          0.028,
+          0.31,
+          0.08
+         ],
+         "color": "#75726b",
+         "round": 0,
+         "blend": 0,
+         "mirror": "z"
+        }
+       ]
+      },
+      {
+       "name": "heads1",
+       "at": [
+        0,
+        0.45499999999999996,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         2,
+         1,
+         1
+        ],
+        "steps": [
+         1.2,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "head",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.2
+         ],
+         "size": [
+          0.028,
+          0.29,
+          0.08
+         ],
+         "color": "#75726b",
+         "round": 0,
+         "blend": 0,
+         "mirror": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "big_a",
+     "brush": "cube",
+     "at": [
+      -0.55,
+      0.16,
+      0.165
+     ],
+     "size": [
+      0.6,
+      0.27,
+      0.08
+     ],
+     "color": "#b6b3a9",
+     "round": 0.3,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "big_b",
+     "brush": "cube",
+     "at": [
+      0.78,
+      0.45,
+      0.165
+     ],
+     "size": [
+      0.5,
+      0.24,
+      0.08
+     ],
+     "color": "#75726b",
+     "round": 0.3,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "end_post",
+     "brush": "cube",
+     "at": [
+      1.42,
+      1.8,
+      0
+     ],
+     "size": [
+      0.16,
+      2.4,
+      0.38
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "sill",
+     "brush": "cube",
+     "at": [
+      0,
+      0.68,
+      0
+     ],
+     "size": [
+      3.0,
+      0.16,
+      0.4
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "head",
+     "brush": "cube",
+     "at": [
+      0,
+      2.88,
+      0
+     ],
+     "size": [
+      3.0,
+      0.24,
+      0.4
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "head_groove",
+     "brush": "cube",
+     "at": [
+      0,
+      2.8,
+      0.2
+     ],
+     "size": [
+      3.1,
+      0.022,
+      0.04
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "z"
+    },
+    {
+     "name": "stud",
+     "brush": "cube",
+     "at": [
+      0,
+      1.78,
+      0
+     ],
+     "size": [
+      0.18,
+      2.0,
+      0.36
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mid_rail",
+     "brush": "cube",
+     "at": [
+      0,
+      1.62,
+      0
+     ],
+     "size": [
+      2.72,
+      0.13,
+      0.34
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "top_rail",
+     "brush": "cube",
+     "at": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      2.72,
+      0.08,
+      0.32
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "lower_stud",
+     "brush": "cube",
+     "at": [
+      0.71,
+      1.15,
+      0
+     ],
+     "size": [
+      0.08,
+      0.84,
+      0.32
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "pegs",
+     "at": [
+      0,
+      1.62,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       3,
+       1,
+       1
+      ],
+      "steps": [
+       1.4,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "peg",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.185
+       ],
+       "size": [
+        0.056,
+        0.04,
+        0.056
+       ],
+       "color": "#9a6440",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "sill_pegs",
+     "at": [
+      0,
+      0.68,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       3,
+       1,
+       1
+      ],
+      "steps": [
+       1.4,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "peg",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.215
+       ],
+       "size": [
+        0.056,
+        0.04,
+        0.056
+       ],
+       "color": "#9a6440",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plaster",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "panels",
+     "brush": "cube",
+     "at": [
+      0,
+      1.78,
+      0
+     ],
+     "size": [
+      2.84,
+      2.06,
+      0.28
+     ],
+     "color": "#ddd3bc",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

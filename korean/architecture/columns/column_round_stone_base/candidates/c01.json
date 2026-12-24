@@ -1,0 +1,501 @@
+{
+ "about": "Mass: a square stone pad, a swelling drum base and a round red-brown pillar with a slight entasis, painted bands with lotus petals, a tapered capital and a bracket arm. Repeats: petals round the neck. Cut: base groove, arm sweeps.",
+ "tags": {
+  "schema": 1,
+  "is": "column",
+  "aka": [
+   "pillar",
+   "round pillar",
+   "temple column",
+   "post"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stone": {
+    "material": "granite"
+   },
+   "Wood": {
+    "material": "pine",
+    "finish": [
+     "painted"
+    ]
+   }
+  },
+  "setting": [
+   "palace",
+   "shrine",
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pad",
+     "brush": "cube",
+     "at": [
+      0,
+      0.08,
+      0
+     ],
+     "size": [
+      0.72,
+      0.16,
+      0.72
+     ],
+     "color": "#a09d95",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "drum",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.29,
+      0
+     ],
+     "profile": [
+      [
+       0.34,
+       -0.14
+      ],
+      [
+       0.345,
+       -0.09
+      ],
+      [
+       0.33,
+       0
+      ],
+      [
+       0.29,
+       0.08
+      ],
+      [
+       0.25,
+       0.12
+      ],
+      [
+       0.235,
+       0.14
+      ]
+     ],
+     "color": "#b6b3a9",
+     "blend": 0
+    },
+    {
+     "name": "groove",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22499999999999998,
+        0
+       ],
+       "size": [
+        0.8,
+        0.01999999999999999,
+        0.8
+       ],
+       "color": "#75726b",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22499999999999998,
+        0
+       ],
+       "size": [
+        0.65,
+        0.22,
+        0.65
+       ],
+       "color": "#75726b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shaft",
+     "brush": "lathe",
+     "at": [
+      0,
+      1.55,
+      0
+     ],
+     "profile": [
+      [
+       0.205,
+       -1.14
+      ],
+      [
+       0.218,
+       -0.6
+      ],
+      [
+       0.215,
+       -0.1
+      ],
+      [
+       0.2,
+       0.5
+      ],
+      [
+       0.18,
+       1.0
+      ],
+      [
+       0.175,
+       1.09
+      ]
+     ],
+     "color": "#84502f",
+     "blend": 0
+    },
+    {
+     "name": "foot_band",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.47,
+      0
+     ],
+     "size": [
+      0.444,
+      0.09,
+      0.444
+     ],
+     "color": "#5b341e",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "paint_low",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.28,
+      0
+     ],
+     "size": [
+      0.396,
+      0.06,
+      0.396
+     ],
+     "color": "#e2d6b8",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "paint_green",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.42,
+      0
+     ],
+     "size": [
+      0.406,
+      0.22,
+      0.406
+     ],
+     "color": "#4f8a6a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "paint_red",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.34,
+      0
+     ],
+     "size": [
+      0.414,
+      0.05,
+      0.414
+     ],
+     "color": "#a63a2b",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "paint_ochre",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.53,
+      0
+     ],
+     "size": [
+      0.414,
+      0.04,
+      0.414
+     ],
+     "color": "#d29a3a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "paint_blue",
+     "brush": "cylinder",
+     "at": [
+      0,
+      2.59,
+      0
+     ],
+     "size": [
+      0.396,
+      0.08,
+      0.396
+     ],
+     "color": "#3d6a8c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "petals",
+     "at": [
+      0,
+      2.45,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 8,
+      "radius": 0.198,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.09,
+        0.16,
+        0.05
+       ],
+       "color": "#d29a3a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "p2",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.016
+       ],
+       "size": [
+        0.045,
+        0.1,
+        0.04
+       ],
+       "color": "#a63a2b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "capital_foot",
+     "brush": "cube",
+     "at": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      0.46,
+      0.14,
+      0.46
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      180,
+      0,
+      0
+     ],
+     "cone": 0.24
+    },
+    {
+     "name": "capital",
+     "brush": "cube",
+     "at": [
+      0,
+      2.815,
+      0
+     ],
+     "size": [
+      0.48,
+      0.09,
+      0.48
+     ],
+     "color": "#4f8a6a",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "capital_line",
+     "brush": "cube",
+     "at": [
+      0,
+      2.815,
+      0
+     ],
+     "size": [
+      0.5,
+      0.03,
+      0.5
+     ],
+     "color": "#a63a2b",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm_x",
+     "brush": "cube",
+     "at": [
+      0,
+      2.93,
+      0
+     ],
+     "size": [
+      0.98,
+      0.15,
+      0.17
+     ],
+     "color": "#9a6440",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm_z",
+     "brush": "cube",
+     "at": [
+      0,
+      2.93,
+      0
+     ],
+     "size": [
+      0.17,
+      0.145,
+      0.6
+     ],
+     "color": "#9a6440",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "sweep_a",
+     "brush": "cylinder",
+     "at": [
+      0.47,
+      2.82,
+      0
+     ],
+     "size": [
+      0.24,
+      0.3,
+      0.24
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "sweep_b",
+     "brush": "cylinder",
+     "at": [
+      -0.47,
+      2.82,
+      0
+     ],
+     "size": [
+      0.24,
+      0.3,
+      0.24
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "arm_end",
+     "brush": "cube",
+     "at": [
+      0.49,
+      2.955,
+      0
+     ],
+     "size": [
+      0.03,
+      0.11,
+      0.19
+     ],
+     "color": "#4f8a6a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "arm_dot",
+     "brush": "cube",
+     "at": [
+      0.505,
+      2.955,
+      0
+     ],
+     "size": [
+      0.025,
+      0.05,
+      0.08
+     ],
+     "color": "#d29a3a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

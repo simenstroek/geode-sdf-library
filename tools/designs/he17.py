@@ -44,14 +44,14 @@ def bagpipes():
             last = i == len(joints)-1
             pr = [[.0150, 0], [.0160, .012], [.0205, .020], [.0205, .028], [.0160, .036], [.0155, l*.45], [.0195, l*.45+.008], [.0195, l*.45+.016], [.0160, l*.45+.024], [.0175, l-.045], [.0215, l-.035], [.0215, l-.024], [.0190, l-.016]]
             pr += [[.0240, l]] if not (last and bell) else [[.0220, l], [.0300, l+.035], [.0310, l+.055]]
-            if l < .135: pr = pr[:5]+pr[9:]
+            if l < .160: pr = pr[:5]+pr[9:]
             w.append(lathe(f"joint{i}", [0, y, 0], pr, BL)); y += l
             m.append(cyl(f"band{i}", [0, y-l*.55-.012, 0], .0190, .012, BR, round=.2))
             if last and bell: y += .055; b.append(cyl("cap", [0, y+.006, 0], .0345, .020, BO, round=.45)); b.append(cyl("bore", [0, y+.016, 0], .0135, .06, DK, mode="sub")); w.append(cyl("bore", [0, y+.016, 0], .0135, .06, DK, mode="sub"))
             elif not last: b.append(cyl(f"mount{i}", [0, y+.007, 0], .0315, .018, BO, round=.45)); m.append(cyl(f"slide{i}", [0, y+.035, 0], .0125, .06, BR)); m.append(cyl(f"slide_ring{i}", [0, y+.054, 0], .0185, .012, BR, round=.3)); y += .058
         wood.append(grp(n, w, **k)); brass.append(grp(n+"_brass", m, **k)); bone.append(grp(n+"_bone", b, **k)); a = math.radians(ang)
         return lambda t, o=0: np.array([base[0]-t*math.sin(a), base[1]+t*math.cos(a), base[2]+o]), y
-    bass, _ = pipe("bass_drone", (-.025, .610, 0), 7, [.135, .135, .120]); t1, _ = pipe("tenor_drone", (-.125, .620, 0), 21, [.130, .110]); t2, _ = pipe("tenor_drone2", (-.215, .588, 0), 35, [.130, .110])
+    bass, _ = pipe("bass_drone", (-.025, .610, 0), 7, [.100, .100, .090]); t1, _ = pipe("tenor_drone", (-.125, .620, 0), 21, [.105, .090]); t2, _ = pipe("tenor_drone2", (-.215, .588, 0), 35, [.105, .090])
     blow, yb = pipe("blowpipe", (.085, .560, 0), -30, [.165], bell=False)
     p0, p1 = blow(yb), blow(yb+.075); bone += [turned("mouthpiece", p0-(p1-p0)*.1, p1, [(.0255, 0), (.0255, .14), (.013, .24), (.0115, .75), (.0145, .88), (.0125, 1)], BO)]
     # chanter: hangs from the neck, conical, holes to the front
@@ -60,7 +60,7 @@ def bagpipes():
     bone.append(grp("chanter_bone", [cyl("sole", [0, .3735, 0], .0445, .019, BO, round=.45), cyl("bore", [0, .384, 0], .016, .05, DK, mode="sub"), cyl("ring", [0, .078, 0], .0345, .015, BO, round=.4)], at=a, rotate=ro)); brass.append(grp("chanter_brass", [cyl("ferrule", [0, .093, 0], .0215, .013, BR)], at=a, rotate=ro))
     # silk cord slung between the drones, tassels
     def swag(n, p, q, s): m = (p+q)/2-np.array([0, s, 0]); return spl(n, [(*p, .0095), (*(p*.5+m*.5-np.array([0, s*.28, 0])), .0095), (*m, .0095), (*(q*.5+m*.5-np.array([0, s*.28, 0])), .0095), (*q, .0095)], CO)
-    c0, c1, c2 = bass(.330, .020), t1(.262, .020), t2(.262, .020); wraps = [grp(f"wrap{i}", [cyl("turns", [0, h, 0], .0245, .024, CO, round=.6), cyl("groove", [0, h, 0], .2, .003, "#5f1520", mode="seam", blend=.004)], at=R(b), rotate=[0, 0, g]) for i, (b, g, h) in enumerate((((-.025, .610, 0), 7, .330), ((-.125, .620, 0), 21, .262), ((-.215, .588, 0), 35, .262)))]
+    c0, c1, c2 = bass(.273, .020), t1(.232, .020), t2(.232, .020); wraps = [grp(f"wrap{i}", [cyl("turns", [0, h, 0], .0245, .024, CO, round=.6), cyl("groove", [0, h, 0], .2, .003, "#5f1520", mode="seam", blend=.004)], at=R(b), rotate=[0, 0, g]) for i, (b, g, h) in enumerate((((-.025, .610, 0), 7, .273), ((-.125, .620, 0), 21, .232), ((-.215, .588, 0), 35, .232)))]
     rope = [spl("piping", pts, CR), *wraps, swag("swag", c0, c1, .085), swag("swag2", c1, c2, .075)]
     for i, (p, h) in enumerate(((c2, .115), (c2+np.array([-.030, 0, .002]), .165))):
         rope += [rod(f"tail{i}", p, p-np.array([0, h, 0]), .0085, CO), grp(f"tassel{i}", [lathe("skirt", [0, 0, 0], [[.0205, -.075], [.0185, -.045], [.0125, -.018], [.0175, -.006], [.0165, .006], [.009, .014]], CO), box("threads", [0, -.055, 0], [.005, .07, .012], "#5f1520", mode="sub", repeat=rad(7, .021))], at=R(p-np.array([0, h, 0])))]
@@ -110,7 +110,7 @@ def spinning_wheel():
     # treadle
     f0, f1 = at_y(legs[0][::1], .105), at_y(legs[1], .105); fz = float(f0[2]); xf = AX[0]-.050
     tre = [turned("hinge_bar", f0+np.array([.004, 0, 0]), f1-np.array([.004, 0, 0]), [(.014, 0), (.014, .05), (.022, .08), (.016, .11), (.022, .3), (.022, .7), (.016, .89), (.022, .92), (.014, .95), (.014, 1)], WL),
-           grp("board", [box("tread", [0, 0, 0], [.34, .026, .30], WL, bevel=.12), box("taper", [.245, 0, -.10], [.2, 1, .6], WL, mode="sub", rotate=[0, -20, 0], mirror="x"), box("ribs", [0, .013, .02], [.30, .006, .010], WD, mode="seam", blend=.005, repeat=lin(1, 1, 4, 0, 0, .05))], at=[-.02, .112, fz-.135]),
+           grp("board", [box("tread", [0, 0, 0], [.34, .026, .30], WL, bevel=.12), box("taper", [.245, 0, -.10], [.2, 1, .6], WL, mode="sub", rotate=[0, 20, 0], mirror="x"), box("ribs", [0, .013, .02], [.30, .006, .010], WD, mode="seam", blend=.005, repeat=lin(1, 1, 4, 0, 0, .05))], at=[-.02, .112, fz-.135]),
            rod("arm", (-.03, .100, fz-.200), (xf+.02, .100, -.190), .018, W, round=.3), rod("footman", (xf, .085, -.190), (xf, AX[1]-.020, -.190), .0135, WL, round=.3)]
     return ("Mass: a sloping plank on three splayed turned legs, a wheel between two uprights. Cut: rim bore, cord groove, waisted table edge, whorl groove. Repeats: twelve turned spokes, rim joints, hooks. Joints: rim felloes and mouldings are seams. "
             "Added: flyer and bobbin between two maidens with its axis along the wheel's axle, tension screw, treadle, footman rod and crank behind. Drive cord on true tangents. Not symmetric.",
@@ -126,7 +126,7 @@ def sled_chair():
     W, WL, WD, G, IR = "#94643a", "#bb8a54", "#6b4527", "#3f2817", "#565a5f"
     X, ZC, RR, T, WX = .315, .50, .37, .090, .075                 # runner: half track, start of the bend, its radius, thickness, width
     runner = [grp("runner", [grp("bend", [cyl("o", [X, RR, ZC], RR, WX, W, axis="x"), cyl("i", [X, RR, ZC], RR-T, 1, W, axis="x", mode="sub"), box("quarter", [X, RR/2-.01, ZC+.25], [1, RR+.02, .5], W, mode="intersect")]),
-                             box("sole", [X, T/2, (ZC-.89)/2+.005], [WX, T, ZC+.90], W), box("horn", [X, RR+.065, ZC+RR-T/2], [WX, .15, T], W), box("tail_cut", [X, .125, -.90], [1, .10, .24], W, mode="sub", rotate=[28, 0, 0]),
+                             box("sole", [X, T/2, (ZC-.89)/2+.005], [WX, T, ZC+.90], W), box("horn", [X, RR+.065, ZC+RR-T/2], [WX, .15, T], W), box("tail_cut", [X, .160, -.93], [1, .16, .24], W, mode="sub", rotate=[-38, 0, 0]),
                              box("side_line", [X, T*.70, -.2], [1, .004, 1.32], G, mode="seam", blend=.005)], mirror="x")]
     zt, yt = ZC+RR-.082, RR+.165
     runner += [grp("tips", [curl("curl_out", [X+WX/2-.022, yt, zt], [0, 90, 0], .088, .060, W, G, turns=1.6, w=.015, start=-10, hand=-1), curl("curl_in", [X-WX/2+.022, yt, zt], [0, -90, 0], .088, .060, W, G, turns=1.6, w=.015, start=190, hand=1)], mirror="x")]
@@ -248,11 +248,11 @@ def church_stave():
     wood.append(grp("nave_gable", [grp("tri", [poly("tri", [(-1.30, 0), (1.30, 0), (0, 1.95)], .12, WD), box("planks", [0, 1, 0], [.007, 4, 1], G, mode="seam", blend=.016, repeat=lin(11, 1, 1, .235)),
                                   grp("lights", [box("slot", [0, .60, .05], [.17, .44, .12], G), cyl("head", [0, .82, .05], .085, .12, G, axis="z")], repeat=lin(3, 1, 1, .30), mode="sub")], at=[0, 5.36, 1.50])], mirror="z"))
     # turret and spire
-    wood += [box("turret", [0, 7.45, 0], [.86, 1.25, .86], W), grp("turret_slots", [box("slot", [0, 7.80, .43], [.15, .30, .10], "#2b1b13", repeat=lin(3, 1, 1, .24), mirror="z"), box("slot2", [.43, 7.80, 0], [.10, .30, .15], "#2b1b13", repeat=lin(1, 1, 3, 0, 0, .24), mirror="x")]), cyl("turret_post", [.43, 7.5, .43], .065, 1.2, WL, mirror="xz"), box("turret_rail", [0, 7.60, 0], [.95, .06, .95], WL)]
-    add(skirt("tier1", .24, .24, 8.72, .74, 8.00, p=.19, w=.21, t=.045))
-    wood += [box("lantern", [0, 8.85, 0], [.48, .62, .48], WD), cyl("lantern_post", [.24, 8.85, .24], .048, .62, WL, mirror="xz")]
-    add(skirt("spire", .03, .03, 10.05, .47, 9.05, p=.18, w=.19, t=.042))
-    wood += [cyl("finial", [0, 10.05, 0], .085, .16, WL, round=.4), box("cross_up", [0, 10.33, 0], [.075, .50, .075], WL), box("cross_arm", [0, 10.40, 0], [.31, .075, .075], WL)]
+    wood += [box("turret", [0, 7.33, 0], [.86, 1.05, .86], W), grp("turret_slots", [box("slot", [0, 7.58, .43], [.15, .30, .10], "#2b1b13", repeat=lin(3, 1, 1, .24), mirror="z"), box("slot2", [.43, 7.58, 0], [.10, .30, .15], "#2b1b13", repeat=lin(1, 1, 3, 0, 0, .24), mirror="x")]), cyl("turret_post", [.43, 7.32, .43], .065, 1.0, WL, mirror="xz"), box("turret_rail", [0, 7.38, 0], [.95, .06, .95], WL)]
+    add(skirt("tier1", .24, .24, 8.42, .74, 7.74, p=.19, w=.21, t=.045))
+    wood += [box("lantern", [0, 8.50, 0], [.48, .56, .48], WD), cyl("lantern_post", [.24, 8.50, .24], .048, .56, WL, mirror="xz")]
+    add(skirt("spire", .03, .03, 9.52, .47, 8.62, p=.18, w=.19, t=.042))
+    wood += [cyl("finial", [0, 9.52, 0], .085, .16, WL, round=.4), box("cross_up", [0, 9.78, 0], [.075, .50, .075], WL), box("cross_arm", [0, 9.84, 0], [.31, .075, .075], WL)]
     # dragons on the tall gable (both ends) and on the chancel
     wood += [grp("dragons", [dragon("head", [0, Y3+H3+.05, 1.80], 1.05)], mirror="z"), grp("back_dragon", [dragon("head", [0, 0, 0], .80)], at=[0, 5.06, -3.90], rotate=[0, 180, 0])]
     # porch with the carved portal
@@ -262,8 +262,6 @@ def church_stave():
     add(gable_roof("porch_roof", 1.20, 1.38, 2.12, 1.55, 3.36, barge=(False, True))); wood.append(dragon("porch_dragon", [0, 3.54, 3.36], .66))
     # apse
     ZA = ZB-.02; wood += [cyl("apse", [0, 1.12, ZA], .80, 1.68, W), grp("apse_staves", [cyl("stave", [0, 0, 0], .055, 1.70, WL)], at=[0, 1.12, ZA], repeat=rad(14, .80)), cyl("apse_sill", [0, .36, ZA], .90, .16, WD)]
-    rows = []
-    for i, (r, y, m) in enumerate(((.93, 1.93, 22), (.75, 2.13, 18), (.57, 2.33, 14), (.38, 2.53, 9))): rows.append(S("cylinder", f"cone_row{i}", [0, y, ZA], [.25, .050, .46], T1 if i % 2 else T2, repeat=rad(m, r-.10)))
     tile.append(grp("apse_cone", [lathe("cone", [0, 0, ZA], [[1.02, 1.80], [1.02, 1.86], [.80, 2.05], [.40, 2.50], [.02, 2.94]], T2), *[cyl(f"ring{i}", [0, y, ZA], r, .07, T1 if i % 2 else T2, cone=.14) for i, (r, y) in enumerate(((.90, 2.04), (.72, 2.24), (.54, 2.44), (.36, 2.64)))]]))
     # stone footing and steps
     stone = [box("foot", [0, .15, 0], [2*GX+.44, .30, 2*GX+.44], ST), box("foot_ch", [0, .15, ZB/2-.1], [2*CX+.44, .30, -ZB+.24], ST), cyl("foot_apse", [0, .15, ZA], 1.06, .30, ST), box("foot_porch", [0, .15, 2.70], [2.16, .30, 1.0], ST),
@@ -279,7 +277,7 @@ def church_stave():
 
 # ---------------------------------------------------------------- longhouse
 def longhouse():
-    TU, TU_L, TU_D, BK = "#6f8242", "#8a9a50", "#56682f", "#4c3a26"; rnd = random.Random(4)
+    TU, TU_L, TU_D, BK = "#6a7a40", "#76874a", "#5d6d38", "#4c3a26"; rnd = random.Random(4)
     LX, WZ, BOW = 4.25, 2.05, .50; Rw = (LX**2+BOW**2)/(2*BOW); zw = lambda x, z=WZ: z-Rw+math.sqrt(Rw*Rw-x*x)          # the bowed wall line
     YR, EZ, EY = 4.25, 2.62, 1.62; A = math.degrees(math.atan2(YR-EY, EZ)); nn = np.array([0, cosd(A), sind(A)]); RX, DR = 4.55, .42; Rr = (RX**2+DR**2)/(2*DR)
     def slab(n, off, c, **k): p = np.array([0, YR, 0])+nn*(off-Rr); return cyl(n, R(p), Rr, 14, c, rotate=[90+A, 0, 0], **k)      # skin of the roof: a huge cylinder lying along the slope
@@ -288,7 +286,7 @@ def longhouse():
     half = lambda n, y0, y1, z, lx, c, extra=(), **k: grp(n, [box("block", [0, (y0+y1)/2, 1.6], [2*lx, y1-y0, 3.2], c), plan("bow", z, c, mode="intersect"), *extra], mirror="z", **k)
     wood = [grp("house", [half("walls", .20, 4.6, WZ, LX, W, [slab("under_roof", -.30, W, mode="intersect")]), box("staves", [0, 1, 0], [.008, 9, 20], G, mode="seam", blend=.020, repeat=lin(33, 1, 1, .262)), box("gable_staves", [0, 1, 0], [20, 9, .008], G, mode="seam", blend=.020, repeat=lin(1, 1, 13, 0, 0, .262))]),
             half("sill", .18, .42, WZ+.07, LX+.07, WD), half("plate", 1.52, 1.72, WZ+.07, LX+.07, WL), half("gable_beam", 1.98, 2.10, 1.35, LX+.07, WL),
-            grp("roof_boards", [slab("top", -.24, WD), slab("bottom", -.36, WD, mode="sub"), plan("eave", EZ+.05, WD, mode="intersect"), box("ends", [0, 3, 1.6], [2*RX-.04, 6, 3.2], WD, mode="intersect")], mirror="z")]
+            grp("roof_boards", [box("block", [0, 2.7, 1.4], [2*RX-.04, 3.4, 2.8], WD), slab("top", -.24, WD, mode="intersect"), slab("bottom", -.36, WD, mode="sub"), plan("eave", EZ+.05, WD, mode="intersect")], mirror="z")]
     # gable ends: carved boards, two dragon heads back to back, a smoke eye
     sl = math.hypot(YR-EY, EZ); yv = yr(RX, 0)
     wood += [grp("barge", [grp("turn", [box("board", [0, -.16, sl/2], [.11, .40, sl*1.3], W), box("field", [.06, -.18, sl/2+.02], [.04, .17, sl*.84], G, mode="sub"), box("bead", [.045, -.18, sl/2+.02], [.05, .060, sl*.80], WL, round=.4), box("cap", [-.02, .065, sl/2], [.20, .07, sl*1.3], WL)], at=[RX, yv+.02, 0], rotate=[A, 0, 0]), box("ends", [RX, 3, 1.32], [1, 6, 2.64], W, mode="intersect")], mirror="xz"),
@@ -309,17 +307,17 @@ def longhouse():
     stone[1:1] = [box("porch_foot", [0, .12, 2.75], [2.12, .24, .95], ST), box("step", [.03, .07, 3.42], [1.85, .14, .60], ST_D, round=.12)]
     # turf: thick, soft-edged, a few swells and tufts
     porch_cut = grp("porch_gap", [grp("tri", [poly("t", [(-1.24, 0), (1.24, 0), (0, 1.20)], 4, TU_D)], at=[0, 2.02, 3.0]), box("t2", [0, 1.4, 3.0], [2.44, 1.3, 4], TU_D)], mode="sub")
-    turf = [grp("skin", [slab("top", 0, TU), slab("bottom", -.245, BK, mode="sub"), plan("eave", EZ, BK, mode="intersect"), box("ends", [0, 3, 1.6], [2*RX-.14, 6, 3.2], BK, mode="intersect")], mirror="z")]
-    turf[0]["children"][2]["blend"] = .07
-    for i in range(20):
+    turf = [grp("skin", [box("block", [0, 2.8, 1.4], [2*RX-.14, 3.4, 2.8], BK), slab("top", 0, TU, mode="intersect"), slab("bottom", -.245, BK, mode="sub"), plan("eave", EZ, BK, mode="intersect")], mirror="z")]
+    turf[0]["children"][3]["blend"] = .07
+    for i in range(13):
         x, z = rnd.uniform(-4.1, 4.1), rnd.choice((-1, 1))*rnd.uniform(.25, 2.25)
         if z > .6 and abs(x) < 1.6: continue
         turf.append(ball(f"swell{i}", R([x, yr(x, abs(z))-.045, z]), [rnd.uniform(.9, 1.6), .22, rnd.uniform(.6, .95)], rnd.choice([TU_L, TU, TU_D]), rotate=[A if z > 0 else -A, 0, 0], blend=.09))
     for i, x in enumerate(np.linspace(-4.0, 4.0, 9)): turf.append(ball(f"ridge_sod{i}", R([x, yr(x, 0)-.05, 0]), [1.15, .32+.05*(i % 2), .62], TU_L if i % 2 else TU, blend=.08))
-    for i in range(15):
+    for i in range(9):
         x = rnd.uniform(-4.0, 4.0); z = rnd.choice((0, 0, 1.0, 1.7, 2.2, -1.1, -1.8, -2.2))
         if z > .5 and abs(x) < 1.7: x = math.copysign(rnd.uniform(1.9, 4.0), x)
-        y = yr(x, abs(z)); turf.append(grp(f"tuft{i}", [S("cylinder", "blade", [0, .13, 0], [.085, .34, .085], TU_L, cone=.85, rotate=[g, 0, h]) for g, h in ((4, 8), (-22, -26), (24, 24))], at=R([x, y+.02, z]), rotate=[0, rnd.uniform(0, 90), 0]))
+        y = yr(x, abs(z)); turf.append(grp(f"tuft{i}", [S("cylinder", "blade", [0, .18, 0], [.14, .52, .14], "#93a358", cone=.85, rotate=[g, 0, h]) for g, h in ((4, 8), (-22, -26), (24, 24))], at=R([x, y+.02, z]), rotate=[0, rnd.uniform(0, 90), 0]))
     turf.append(porch_cut)
     # eave logs that hold the sods, on hooks
     ze = [(x, yr(x, zw(x, EZ), 0)-.10, zw(x, EZ)+.045, .085) for x in np.linspace(1.18, 4.62, 6)]; zb = [(x, yr(x, zw(x, EZ), 0)-.10, -zw(x, EZ)-.045, .085) for x in np.linspace(0, 4.62, 7)]
@@ -360,10 +358,9 @@ def pavilion():
         Re = (D*D+lift*lift)/(2*lift); m = round(2*math.pi*Re/step)
         return grp(n, [grp("ring", [grp("row", kids(Re, m), at=[0, Re, 0]), box("near", [0, 0, 0], [2*D+.5, 3, 3], T, mode="intersect")], at=[0, y0, z0], rotate=[dirz, 0, 0])])
     ye0 = ysurf(0, zeave(0)); disc = lambda Re, m: [cyl("disc", [0, 0, 0], .082, .10, T_L, axis="z", repeat=rad(m, Re, "z")), cyl("boss", [0, 0, .05], .040, .035, T, axis="z", repeat=rad(m, Re, "z"))]
-    tile_side = [grp("shell", [ell("low", .085, T_D), ell("up", 0, T_D, mode="sub"), ext(T_D), hip(T_D)]),
-                 grp("rolls", [box("slabs", [0, YE+1, 1.5], [pit*.46, 5, 4], T, repeat=lin(nroll, 1, 1, pit)), ell("top", .02, T, mode="intersect"), ell("under", -.062, T, mode="sub"), ext(T), hip(T)]),
+    tile_side = [grp("shell", [ell("low", .085, T_D), ell("up", 0, T_D, mode="sub"), box("courses", [0, YE+1, 1.2], [9, 6, .006], "#2c3034", mode="seam", blend=.016, repeat=lin(1, 1, 8, 0, 0, .29)), ext(T_D), hip(T_D)]),
+                 grp("rolls", [box("slabs", [0, YE+1, 1.5], [pit*.46, 5, 4], T, repeat=lin(nroll, 1, 1, pit)), ell("top", .02, T, mode="intersect"), ell("under", -.062, T, mode="sub"), box("courses", [0, YE+1, 1.2], [9, 6, .006], T_D, mode="seam", blend=.012, repeat=lin(1, 1, 8, 0, 0, .29)), ext(T), hip(T)]),
                  grp("ends", [eave_ring("discs", disc, ye0+.005, zeave(0)+.012, -18, LIFT*1.02, pit), hip(T)])]
-    tile_side[1]["children"][2]["blend"] = 0
     # hip ridges along the diagonal
     r2 = math.sqrt(2); ds = np.linspace(.10, D+.02, 9); hp = [(ysurf(t, t)+.045, t*r2) for t in ds]
     ridge = grp("hips", [grp("hip", [grp("wall", [spl("sweep", [(0, y, z, .125) for y, z in hp], T_L), box("faces", [0, 4, 2], [.15, 6, 8], T_L, mode="intersect")]), spl("line", [(0, y+.035, z, .101) for y, z in hp], T_D, 0) if 0 else spl("cap", [(0, y+.120, z, .070) for y, z in hp], T),
@@ -372,16 +369,16 @@ def pavilion():
     both = lambda n, kids: [grp(n+"_fb", kids, mirror="z"), grp(n+"_lr", [grp("turned", kids, rotate=[0, 90, 0])], mirror="x")]
     tile = [*both("slope", tile_side), ridge, knob]
     # under the eaves: boards and two rows of round rafters with green ends
-    a_r = 17; zr = 1.78; yr0 = ysurf(0, zr, .13)-.045
+    a_r = 17; zr = 1.80; yr0 = ysurf(0, zr, .13)-.045
     raf = lambda Re, m: [cyl("pole", [0, 0, -.42], .052, 1.30, RED, axis="z", repeat=rad(m, Re, "z")), cyl("tip", [0, 0, .235], .056, .06, GR, axis="z", repeat=rad(m, Re, "z")), cyl("tip_eye", [0, 0, .268], .026, .02, CRM, axis="z", repeat=rad(m, Re, "z"))]
     under = [grp("boards", [ell("low", .125, CRM), ell("up", .075, CRM, mode="sub"), ext(CRM, D-.05), hip(CRM)]), grp("rafters", [eave_ring("poles", raf, yr0, zr, a_r, LIFT*.72, .215), hip(RED)]),
              grp("eave_board", [ell("low", .150, GR_D), ell("up", .06, GR_D, mode="sub"), grp("strip", [box("b", [0, YE, 2], [8, 6, 4], GR_D), cyl("so", [0, YE, D-.05-OUT+Rp], Rp, 9, GR_D, mode="sub"), cyl("si", [0, YE, D-.13-OUT+Rp], Rp, 8.9, GR_D, mode="intersect")], mode="intersect"), hip(GR_D)])]
     # frame
-    YB = 2.62; beam = [box("beam", [0, YB, P], [2*P+.62, .20, .15], GR, bevel=.10), *[box(f"stripe{i}", [x, YB, P], [w, .212, .162], c, mirror="x") for i, (x, w, c) in enumerate(((1.02, .055, CRM), (.955, .075, RED), (.89, .055, YL), (.80, .125, BLU), (.71, .055, CRM)))],
+    YB = 2.80; beam = [box("beam", [0, YB, P], [2*P+.62, .20, .15], GR, bevel=.10), *[box(f"stripe{i}", [x, YB, P], [w, .212, .162], c, mirror="x") for i, (x, w, c) in enumerate(((1.02, .055, CRM), (.955, .075, RED), (.89, .055, YL), (.80, .125, BLU), (.71, .055, CRM)))],
                        box("low_beam", [0, YB-.30, P], [2*P, .11, .11], GR_D), box("slats", [0, YB-.17, P], [.06, .17, .07], RED, repeat=lin(9, 1, 1, .26)),
                        grp("flower_board", [cyl("petal", [0, 0, 0], .085, .07, c0, axis="z") if 0 else cyl("lotus", [0, YB+.17, P], .115, .08, RED, axis="z"), cyl("lotus_eye", [0, YB+.17, P], .05, .10, YL, axis="z"), box("leaf", [.13, YB+.14, P], [.17, .10, .07], GR_D, mirror="x", round=.4)], at=[0, 0, 0], repeat=None),
-                       cyl("purlin", [0, YB+.33, P], .095, 2*P+.70, GR, axis="x"), box("purlin_band", [0, YB+.33, P], [.09, .20, .20], CRM, mirror="x", repeat=None)]
-    beam[-1] = cyl("purlin_band", [.78, YB+.33, P], .101, .10, YL, axis="x", mirror="x")
+                       cyl("purlin", [0, YB+.36, P], .095, 2*P+.70, GR, axis="x"), box("purlin_band", [0, YB+.36, P], [.09, .20, .20], CRM, mirror="x", repeat=None)]
+    beam[-1] = cyl("purlin_band", [.78, YB+.36, P], .101, .10, YL, axis="x", mirror="x")
     # winged bracket on every pillar: two arms crossing, curled undersides
     arm = lambda y, l, h, c: grp("arm", [box("bar", [0, y, 0], [.12, h, 2*l], c, bevel=.06), cyl("bite", [0, y-h*.62, l-.03], h*.78, 1, c, axis="x", mode="sub", mirror="z"), cyl("tip", [0, y+h*.18, l-.015], h*.30, .13, YL, axis="x", mirror="z")])
     brk = [grp("bracket", [grp("a", [arm(YB+.02, .52, .20, GR_D), arm(YB+.17, .68, .17, BLU)]), grp("b", [arm(YB+.02, .52, .20, GR_D), arm(YB+.17, .68, .17, BLU)], rotate=[0, 90, 0]), box("block", [0, YB+.27, 0], [.30, .13, .30], RED, cone=-.0 or 0)], at=[P, 0, P], mirror="xz")]
@@ -400,8 +397,8 @@ def pavilion():
     def rail2(n, l, x): g = rail(n, l, x); k = g["children"]; g["children"] = [grp("panel", [k[4], k[5]]), *k[:4], k[6]]; return g
     rails = [grp("rail_back", [rail2("r", 2*RZ, 0)], at=[0, 0, -RZ]), grp("rail_sides", [grp("t", [rail2("r", 2*RZ, 0)], at=[RZ, 0, 0], rotate=[0, 90, 0])], mirror="x"), grp("rail_front", [grp("t", [rail2("r", .92, RZ-.46)], at=[0, 0, RZ])], mirror="x")]
     # stone: terrace, footings, steps
-    TX = 2.02; stone = [grp("terrace", [box("slab", [0, .11, 0], [2*TX, .22, 2*TX], ST), box("cope_line", [0, .15, 0], [9, .006, 9], ST_D, mode="seam", blend=.012), box("jx", [0, .06, 0], [.012, .18, 9], ST_D, mode="seam", blend=.014, repeat=lin(5, 1, 1, .78)), box("jz", [0, .06, 0], [9, .18, .012], ST_D, mode="seam", blend=.014, repeat=lin(1, 1, 5, 0, 0, .78)),
-                                        box("top_ring", [0, .22, 0], [2*TX-.62, .2, 2*TX-.62], ST_D, mode="seam", blend=.014)]),
+    TX = 2.02; stone = [grp("terrace", [box("slab", [0, .11, 0], [2*TX, .22, 2*TX], ST), box("cope_line", [0, .15, 0], [9, .006, 9], "#5f5c56", mode="seam", blend=.024), box("jx", [0, .06, 0], [.012, .18, 9], "#5f5c56", mode="seam", blend=.024, repeat=lin(5, 1, 1, .78)), box("jz", [0, .06, 0], [9, .18, .012], "#5f5c56", mode="seam", blend=.024, repeat=lin(1, 1, 5, 0, 0, .78)),
+                                        box("top_ring", [0, .22, 0], [2*TX-.62, .2, 2*TX-.62], "#5f5c56", mode="seam", blend=.024)]),
                          grp("footing", [box("base", [P, .25, P], [.44, .10, .44], ST_D, bevel=.2), lathe("drum", [P, 0, P], [[.20, .28], [.215, .36], [.19, .46], [.165, .54]], ST)], mirror="xz"), grp("mid_footing", [box("m", [P, .36, 0], [.24, .34, .24], ST, cone=.15, mirror="x"), box("m2", [0, .36, -P], [.24, .34, .24], ST, cone=.15)]),
                          box("step1", [0, .055, TX+.20], [1.35, .11, .46], ST, bevel=.15), box("step2", [0, .33, FX+.17], [1.10, .24, .36], ST, bevel=.12)]
     beams = both("beams", [b for b in beam])

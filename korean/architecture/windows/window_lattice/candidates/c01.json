@@ -1,0 +1,827 @@
+{
+ "about": "Mass: a deep timber frame with a proud sill and lintel, two hinged leaves with paper behind a fine lattice. Repeats: uprights and three bands of cross rails. Cut: bead groove. Added: ring pulls.",
+ "tags": {
+  "schema": 1,
+  "is": "window",
+  "aka": [
+   "lattice window",
+   "paper window",
+   "hanok window",
+   "shutters"
+  ],
+  "mount": "opening",
+  "layers": {
+   "Wood": {
+    "material": "pine"
+   },
+   "Wood_left": {
+    "material": "pine"
+   },
+   "Paper_left": {
+    "material": "paper"
+   },
+   "Metal_left": {
+    "material": "iron"
+   },
+   "Wood_right": {
+    "material": "pine"
+   },
+   "Paper_right": {
+    "material": "paper"
+   },
+   "Metal_right": {
+    "material": "iron"
+   }
+  },
+  "parts": {
+   "left_leaf": {
+    "layers": [
+     "Wood_left",
+     "Paper_left",
+     "Metal_left"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.61,
+     0,
+     0.1
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "right_leaf": {
+    "layers": [
+     "Wood_right",
+     "Paper_right",
+     "Metal_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.61,
+     0,
+     0.1
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "cut": {
+   "shape": "rect",
+   "at": [
+    0,
+    0.06,
+    0
+   ],
+   "size": [
+    1.3099999999999998,
+    1.055
+   ]
+  },
+  "setting": [
+   "home",
+   "town"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "jamb",
+     "brush": "cube",
+     "at": [
+      0.6549999999999999,
+      0.59,
+      0
+     ],
+     "size": [
+      0.09,
+      0.9999999999999999,
+      0.4
+     ],
+     "color": "#84502f",
+     "round": 0.03,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "lintel",
+     "brush": "cube",
+     "at": [
+      0,
+      1.115,
+      0
+     ],
+     "size": [
+      1.46,
+      0.09,
+      0.42000000000000004
+     ],
+     "color": "#84502f",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "sill",
+     "brush": "cube",
+     "at": [
+      0,
+      0.075,
+      0
+     ],
+     "size": [
+      1.5,
+      0.075,
+      0.46
+     ],
+     "color": "#9a6440",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "apron",
+     "brush": "cube",
+     "at": [
+      0,
+      0.025,
+      0
+     ],
+     "size": [
+      1.2999999999999998,
+      0.06,
+      0.38
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "corbel",
+     "at": [
+      0.5599999999999999,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "c",
+       "brush": "cube",
+       "at": [
+        0,
+        0.025,
+        0
+       ],
+       "size": [
+        0.1,
+        0.05,
+        0.46
+       ],
+       "color": "#5b341e",
+       "round": 0.1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "bead",
+     "brush": "cube",
+     "at": [
+      0.615,
+      0.59,
+      0.2
+     ],
+     "size": [
+      0.025,
+      0.9599999999999999,
+      0.05
+     ],
+     "color": "#5b341e",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_left",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stile",
+     "brush": "cube",
+     "at": [
+      -0.5805,
+      0.59,
+      0.1
+     ],
+     "size": [
+      0.055,
+      0.9519999999999998,
+      0.06
+     ],
+     "color": "#9a6440",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "stile",
+     "brush": "cube",
+     "at": [
+      -0.029500000000000026,
+      0.59,
+      0.1
+     ],
+     "size": [
+      0.055,
+      0.9519999999999998,
+      0.06
+     ],
+     "color": "#9a6440",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "rail_t",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      1.0384999999999998,
+      0.1
+     ],
+     "size": [
+      0.526,
+      0.055,
+      0.056
+     ],
+     "color": "#9a6440",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rail_b",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      0.14150000000000004,
+      0.1
+     ],
+     "size": [
+      0.526,
+      0.055,
+      0.056
+     ],
+     "color": "#9a6440",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "upright",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      0.59,
+      0.10400000000000001
+     ],
+     "size": [
+      0.03,
+      0.8719999999999999,
+      0.034
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.08266666666666667,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "name": "cross0",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      0.9259999999999999,
+      0.1
+     ],
+     "size": [
+      0.516,
+      0.03,
+      0.03
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.085,
+       0
+      ]
+     }
+    },
+    {
+     "name": "cross1",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      0.59,
+      0.1
+     ],
+     "size": [
+      0.516,
+      0.03,
+      0.03
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       3,
+       1
+      ],
+      "steps": [
+       0,
+       0.085,
+       0
+      ]
+     }
+    },
+    {
+     "name": "cross2",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      0.25400000000000006,
+      0.1
+     ],
+     "size": [
+      0.516,
+      0.03,
+      0.03
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.085,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Paper_left",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "sheet",
+     "brush": "cube",
+     "at": [
+      -0.305,
+      0.59,
+      0.07200000000000001
+     ],
+     "size": [
+      0.546,
+      0.8919999999999999,
+      0.016
+     ],
+     "color": "#f4ecd6",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal_left",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cylinder",
+     "at": [
+      -0.075,
+      0.59,
+      0.138
+     ],
+     "size": [
+      0.084,
+      0.02,
+      0.084
+     ],
+     "color": "#33363a",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "ring",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        -0.075,
+        0.5399999999999999,
+        0.158
+       ],
+       "size": [
+        0.096,
+        0.018,
+        0.096
+       ],
+       "color": "#33363a",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        -0.075,
+        0.5399999999999999,
+        0.158
+       ],
+       "size": [
+        0.056,
+        0.1,
+        0.056
+       ],
+       "color": "#33363a",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "staple",
+     "brush": "sphere",
+     "at": [
+      -0.075,
+      0.586,
+      0.15000000000000002
+     ],
+     "size": [
+      0.032,
+      0.032,
+      0.032
+     ],
+     "color": "#33363a",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_right",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stile",
+     "brush": "cube",
+     "at": [
+      0.029500000000000026,
+      0.59,
+      0.1
+     ],
+     "size": [
+      0.055,
+      0.9519999999999998,
+      0.06
+     ],
+     "color": "#9a6440",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "stile",
+     "brush": "cube",
+     "at": [
+      0.5805,
+      0.59,
+      0.1
+     ],
+     "size": [
+      0.055,
+      0.9519999999999998,
+      0.06
+     ],
+     "color": "#9a6440",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "rail_t",
+     "brush": "cube",
+     "at": [
+      0.305,
+      1.0384999999999998,
+      0.1
+     ],
+     "size": [
+      0.526,
+      0.055,
+      0.056
+     ],
+     "color": "#9a6440",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rail_b",
+     "brush": "cube",
+     "at": [
+      0.305,
+      0.14150000000000004,
+      0.1
+     ],
+     "size": [
+      0.526,
+      0.055,
+      0.056
+     ],
+     "color": "#9a6440",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "upright",
+     "brush": "cube",
+     "at": [
+      0.305,
+      0.59,
+      0.10400000000000001
+     ],
+     "size": [
+      0.03,
+      0.8719999999999999,
+      0.034
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.08266666666666667,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "name": "cross0",
+     "brush": "cube",
+     "at": [
+      0.305,
+      0.9259999999999999,
+      0.1
+     ],
+     "size": [
+      0.516,
+      0.03,
+      0.03
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.085,
+       0
+      ]
+     }
+    },
+    {
+     "name": "cross1",
+     "brush": "cube",
+     "at": [
+      0.305,
+      0.59,
+      0.1
+     ],
+     "size": [
+      0.516,
+      0.03,
+      0.03
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       3,
+       1
+      ],
+      "steps": [
+       0,
+       0.085,
+       0
+      ]
+     }
+    },
+    {
+     "name": "cross2",
+     "brush": "cube",
+     "at": [
+      0.305,
+      0.25400000000000006,
+      0.1
+     ],
+     "size": [
+      0.516,
+      0.03,
+      0.03
+     ],
+     "color": "#84502f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.085,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Paper_right",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "sheet",
+     "brush": "cube",
+     "at": [
+      0.305,
+      0.59,
+      0.07200000000000001
+     ],
+     "size": [
+      0.546,
+      0.8919999999999999,
+      0.016
+     ],
+     "color": "#f4ecd6",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Metal_right",
+   "roughness": 0.4,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cylinder",
+     "at": [
+      0.075,
+      0.59,
+      0.138
+     ],
+     "size": [
+      0.084,
+      0.02,
+      0.084
+     ],
+     "color": "#33363a",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "ring",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0.075,
+        0.5399999999999999,
+        0.158
+       ],
+       "size": [
+        0.096,
+        0.018,
+        0.096
+       ],
+       "color": "#33363a",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0.075,
+        0.5399999999999999,
+        0.158
+       ],
+       "size": [
+        0.056,
+        0.1,
+        0.056
+       ],
+       "color": "#33363a",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "staple",
+     "brush": "sphere",
+     "at": [
+      0.075,
+      0.586,
+      0.15000000000000002
+     ],
+     "size": [
+      0.032,
+      0.032,
+      0.032
+     ],
+     "color": "#33363a",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

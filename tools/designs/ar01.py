@@ -3,6 +3,7 @@ Usage: python tools/designs/ar01.py [type ...]   (writes candidates/cNN.json; re
 import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
+from he02 import scaled
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, slope, ashlar, hip_roof, ring, _arc
 
 ST, ST_D, ST_L = "#a09d95", "#75726b", "#b6b3a9"
@@ -26,7 +27,7 @@ def wall_ends(half=1.5): return {"left": {"joins": "wall", "at": [-half, 0, 0], 
 def wall_plaster_timber():
     stone = [box("footing", [0, .30, 0], [3.0, .60, .40], ST, round=0),
              ashlar("joints", 3.0, [0, .31, .60], [3, 2], .2, ST_D, j=.028, d=.04),
-             box("big_a", [-.55, .16, .17], [.60, .27, .10], ST_L, round=.3, mirror="z"), box("big_b", [.78, .45, .17], [.50, .24, .095], ST_D, round=.3, mirror="z")]
+             box("big_a", [-.55, .16, .165], [.60, .27, .08], ST_L, round=.3, mirror="z"), box("big_b", [.78, .45, .165], [.50, .24, .08], ST_D, round=.3, mirror="z")]
     wood = [box("end_post", [1.42, 1.80, 0], [.16, 2.40, .38], W, mirror="x"),
             box("sill", [0, .68, 0], [3.0, .16, .40], W_D),
             box("head", [0, 2.88, 0], [3.0, .24, .40], W),
@@ -51,12 +52,11 @@ def wall_courtyard_tiled():
         n = [4, 5, 5, 6, 6, 7, 8][i]; ws = [r.uniform(.65, 1.4) for _ in range(n)]; k = 3.0/sum(ws); x = -1.5+r.uniform(-.2, .2)
         for j in range(n):
             p = ws[j]*k; w, hh, c = p-.05, h-.04-r.uniform(0, .07), r.choice(cols)
-            cx, cy, dz = x+p/2, y+h/2+r.uniform(-.02, .02), r.uniform(.09, .13); x += p
+            cx, cy, dz = x+p/2, y+h/2+r.uniform(-.02, .02), r.uniform(.07, .095); x += p
             turn = [0, 0, round(r.uniform(-7, 7), 1)]
             for xx in ([cx, cx+3.0] if cx-w/2 < -1.45 else [cx, cx-3.0] if cx+w/2 > 1.45 else [cx]):
                 nm = f"s{i}_{j}_{len(stones)}"
-                if (i+j) % 3 == 0: stones.append(ball(nm, [xx, cy, .165], [w*1.06, hh*1.08, dz*1.2], c, mirror="z"))
-                else: stones.append(box(nm, [xx, cy, .18], [w, hh, dz], c, round=r.uniform(.7, 1.0), rotate=turn, mirror="z"))
+                stones.append(box(nm, [xx, cy, .177], [w, hh, dz], c, round=r.uniform(.5, .8), rotate=turn, mirror="z"))
         y += h
     top = y+.02
     clip = box("ends", [0, 1.5, 0], [3.0, 3.2, 1], ST, mode="intersect")
@@ -102,11 +102,11 @@ def post_corner_hanok():
 
 # ================================================================ window, door, column
 def window_lattice():
-    WW, H, f, dp = 1.40, 1.16, .09, .42
+    WW, H, f, dp = 1.40, 1.16, .09, .40
     iw, y0, y1 = WW-2*f, .11, H-f
     frame = [box("jamb", [WW/2-f/2, (y0+y1)/2, 0], [f, y1-y0+.04, dp], W, round=.03, mirror="x"),
              box("lintel", [0, H-f/2, 0], [WW+.06, f, dp+.02], W, round=.05),
-             box("sill", [0, .075, 0], [WW+.10, .075, dp+.10], W_L, round=.08),
+             box("sill", [0, .075, 0], [WW+.10, .075, dp+.06], W_L, round=.08),
              box("apron", [0, .025, 0], [WW-.10, .06, dp-.02], W_D),
              grp("corbel", [box("c", [0, .025, 0], [.10, .05, dp+.06], W_D, round=.1)], at=[WW/2-.14, 0, 0], mirror="x"),
              box("bead", [iw/2+.005, (y0+y1)/2, dp/2], [.025, y1-y0, .05], W_D, mode="sub", mirror="x")]
@@ -443,6 +443,216 @@ def stone_lantern():
 TYPES = {t: f"korean/architecture/{d}" for d, ts in {"walls": "wall_plaster_timber wall_courtyard_tiled", "posts": "post_corner_hanok", "windows": "window_lattice", "doors": "door_plank_iron",
          "columns": "column_round_stone_base", "roofs": "roof_hip_corner roof_giwa_section chimney_tiled", "floors": "floor_maru", "stairs": "steps_stone", "bridges": "bridge_arch_stone", "garden": "stone_lantern"}.items() for t in ts.split()}
 FUN = {t: globals()[t] for t in TYPES}
+
+
+# ================================================================ part 2: Maori
+import inspect
+import numpy as np
+from sdfkit import almond
+from he01 import spl as rspl
+from he02 import spiral, smooth
+from na02 import poly
+from na05 import twist
+from fn02 import wrap as lash_
+import ma03
+RP, RP2 = "#c2a166", "#8f7342"
+MW, MWL, MWD = "#8a4a2b", "#a9673c", "#43210f"
+MB, MBD = "#e9dcb4", "#bda16c"
+
+
+def Tm(is_, aka, layers, mount="held", scale=None, **k):
+    t = {"schema": 1, "is": is_, "aka": aka, "mount": mount, "layers": layers, **k}
+    if scale: t["scale"] = scale
+    return t
+
+
+def blade(n, path, t, c, fine=3):
+    """A flat piece cut to a tapering curved outline: path (x, y, half width), one convex quad per step."""
+    p = smooth(path, fine); m = len(p); L_, Rr = [], []
+    for i, (x, y, w) in enumerate(p):
+        a, b = p[max(i-1, 0)], p[min(i+1, m-1)]; dx, dy = b[0]-a[0], b[1]-a[1]; d = math.hypot(dx, dy)
+        L_.append((x-dy/d*w, y+dx/d*w)); Rr.append((x+dy/d*w, y-dx/d*w))
+    out = []
+    for i in range(m-1):
+        dx, dy = p[i+1][0]-p[i][0], p[i+1][1]-p[i][1]; d = math.hypot(dx, dy); ex, ey = dx/d*.0022, dy/d*.0022
+        q = [(L_[i][0]-ex, L_[i][1]-ey), (Rr[i][0]-ex, Rr[i][1]-ey), (Rr[i+1][0]+ex, Rr[i+1][1]+ey), (L_[i+1][0]+ex, L_[i+1][1]+ey)]
+        if sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(q, q[1:]+q[:1])) < 0: q = q[::-1]
+        out.append(poly(f"{n}{i}", q, t, c))
+    return grp(n, out)
+
+
+def tri(n, a, b, c, t, col):
+    q = [a, b, c]
+    if (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]) < 0: q = q[::-1]
+    return poly(n, q, t, col)
+
+
+def hook_bone():
+    path = [(.064, .338, .022), (.074, .292, .023), (.092, .232, .026), (.101, .160, .030), (.089, .088, .036), (.047, .040, .040), (-.012, .027, .041), (-.065, .056, .039), (-.093, .112, .033), (-.099, .170, .026), (-.092, .225, .017), (-.071, .288, .0008)]
+    hook = [blade("bend", path, .044, MB),
+            tri("barb", (-.084, .245), (-.082, .192), (-.026, .150), .034, MB),
+            tri("barb_low", (-.088, .085), (-.112, .006), (-.050, .035), .038, MB),
+            cyl("head", [.062, .358, 0], .037, .05, MB, axis="z", round=.35),
+            tri("knob", (.085, .370), (.085, .335), (.130, .345), .036, MB),
+            cyl("eye", [.060, .366, 0], .0135, .2, MBD, axis="z", mode="sub"),
+            box("line", [.0, .03, .03], [.004, .004, .004], MB)]
+    hook = hook[:-1]
+    lash = [lash_("lash", (.089, .242), (.072, .302), .033, RP, .0135)]
+    cord = [twist("up_a", [(.050, .368, .030), (.040, .42, .013), (.046, .50, .004), (.048, .556, 0)], .0105, RP, RP2, .05),
+            twist("up_b", [(.064, .368, -.030), (.072, .42, -.013), (.064, .50, -.004), (.062, .556, 0)], .0105, RP, RP2, .05),
+            rspl("through", [(.050, .366, .033, .010), (.058, .372, 0, .010), (.064, .366, -.033, .010)], RP),
+            rspl("down", [(x, y, z, .010) for x, y, z in [(.050, .366, .032), (.066, .335, .034), (.075, .295, .032)]], RP)]
+    lift = .001
+    about = "Mass: a J cut from one flat plate of bone, broad at the bend and thinning to a sharp point. Added: a sharp inward barb, a barb under the bend, a bored head with a knob, flax lashing and a doubled line through the eye. Not symmetric."
+    return (about, Tm("fishhook", ["matau", "bone hook", "fish hook", "fishing hook"], {"Bone": {"material": "bone", "finish": ["polished"]}, "Rope": {"material": "rope"}}, scale=3),
+            [L("Bone", scaled([grp("h", hook, at=[0, lift, 0])], .80), .4), L("Rope", scaled([grp("c", lash+cord, at=[0, lift, 0])], .80), .9)])
+
+
+def hook_composite():
+    W_, W2, PT = "#a4683c", "#6e4022", "#83766a"
+    shank = [rspl("shank", [(.135, .420, 0, .024), (.095, .300, 0, .027), (.052, .180, 0, .030), (.010, .085, 0, .032), (-.018, .050, 0, .030)], W_),
+             rspl("splint", [(.140, .310, 0, .0125), (.105, .200, 0, .0135), (.070, .085, 0, .014), (.052, .035, 0, .011)], W2)]
+    point = [blade("point", [(.012, .066, .027), (-.040, .033, .029), (-.092, .042, .029), (-.130, .085, .027), (-.142, .145, .022), (-.125, .202, .014), (-.075, .262, .0008)], .042, PT),
+             tri("barb", (-.122, .220), (-.130, .166), (-.074, .158), .032, PT)]
+    lash = [lash_("top", (.103, .325), (.130, .405), .037, RP, .0135), lash_("mid", (.028, .115), (.060, .200), .052, RP, .0135),
+            lash_("tip", (-.050, .037), (-.008, .052), .038, RP, .012),
+            rspl("toggle", [(.135, .41, 0, .010), (.150, .455, 0, .010), (.163, .470, 0, .010), (.176, .455, 0, .010), (.163, .425, 0, .010), (.140, .405, 0, .010)], RP2),
+            twist("line", [(.163, .468, 0), (.182, .52, 0), (.190, .575, 0)], .012, RP, RP2, .05)]
+    about = "Mass: a wooden shank with a splint beside it and a flat dark horn point lashed to its foot, cut to a sharp upturned tip with a sharp barb. Added: three flax lashings, a cord eye and the line. Not symmetric."
+    return (about, Tm("fishhook", ["composite hook", "wooden hook", "lure hook", "trolling hook", "fish hook"], {"Wood": {"material": "lumber", "finish": ["polished"]}, "Horn": {"material": "horn", "finish": ["polished"]}, "Rope": {"material": "rope"}}, scale=2),
+            [L("Wood", scaled(shank, .80), .45), L("Horn", scaled(point, .80), .3), L("Rope", scaled(lash, .80), .9)])
+
+
+def fire_sticks():
+    A_, A2, B_ = "#8a5531", "#5c3620", "#b4814e"
+    def stick(n, x, y1, r, c): return lathe(n, [x, y1/2, 0], [[r*.55, -y1/2], [r, -y1/2+.012], [r*1.08, -.02], [r*.95, y1/2-.03], [r*.8, y1/2-.008], [r*.45, y1/2]], c)
+    def twig(n, a, b, r, c): return rspl(n, [(*a, r), ((a[0]+b[0])/2, (a[1]+b[1])/2+.006, 0, r*.72), (*b, .0048)], c)
+    xa, xb = -.050, .050
+    wood_a = [stick("hearth", xa, .44, .022, A_), box("char", [xa, .10, .022], [.016, .08, .016], A2, mode="sub", round=.9),
+              twig("fork_l", (xa-.012, .345, 0), (xa-.050, .405, 0), .0105, A2), twig("fork_r", (xa+.008, .360, 0), (xa+.034, .418, 0), .009, A2)]
+    wood_b = [stick("drill", xb, .41, .0165, B_),
+              twig("spur", (xb+.008, .275, 0), (xb+.058, .300, 0), .0095, A2), twig("spur_back", (xb-.006, .275, 0), (xb-.030, .262, 0), .0085, A2),
+              twig("low", (xb-.008, .105, 0), (xb-.034, .148, 0), .0095, A2), twig("low_out", (xb+.008, .105, 0), (xb+.044, .085, 0), .0085, A2)]
+    rope_ = [lash_("wrap_a", (xa, .318), (xa, .372), .029, RP, .0125), lash_("wrap_b", (xb, .248), (xb, .298), .024, RP, .0125), lash_("wrap_c", (xb, .085), (xb, .128), .024, RP, .012),
+             twist("join", [(xa+.022, .325, .016), (-.012, .262, .022), (.014, .236, .022), (xb-.016, .262, .016)], .0078, RP, RP2, .042)]
+    about = "Mass: two separate sticks side by side, a stout grooved hearth stick and a thinner paler drill, each with flax wraps binding short forked twigs, joined by one sagging cord."
+    return (about, Tm("fire_starter", ["fire sticks", "fire plough", "kindling sticks", "fire drill"], {"Wood": {"material": "lumber"}, "Rope": {"material": "rope"}}),
+            [L("Wood", wood_a+wood_b, .8), L("Rope", rope_, .9)])
+
+
+_src = inspect.getsource(ma03.kete_patterned)
+_src = _src.replace('cyl("pb", [0, .2, -.065+.30], .30, .6, LINE, mode="intersect")]', 'cyl("pb", [0, .2, -.065+.30], .30, .6, LINE, mode="intersect"),\n        cyl("lf", [0, .14, (.089-.017)-.60], .60, 1, LINE, axis="x", mode="intersect"), cyl("lb", [0, .14, -(.089-.017)+.60], .60, 1, LINE, axis="x", mode="intersect")]')
+_src = _src.replace("zc = min(zc, .056)", "zc = min(zc, .048)").replace('handle("hf", .078), handle("hb", -.078)', 'handle("hf", .064), handle("hb", -.064)')
+assert '"lf"' in _src
+_ns = dict(vars(ma03)); exec(_src, _ns)
+kete_patterned = _ns["kete_patterned"]
+
+
+def flute_putorino():
+    H, rm = .46, .050
+    def rad_(y): t = (y-.235)/.235; return max(.0, .015+(rm-.015)*max(0, 1-abs(t)**1.8))
+    ys = [.0, .012, .04, .08, .13, .18, .235, .29, .34, .38, .41, .425]
+    body = [lathe("body", [0, .235, 0], [[round(rad_(y), 4), y-.235] for y in ys], MW),
+            box("join", [0, .2, 0], [.3, .6, .0035], MWD, mode="seam", blend=.006),
+            cyl("bore_low", [0, .0, 0], .009, .08, MWD, mode="sub"),
+            # a carved head on top, mouth at the very end
+            ball("head", [0, .437, 0], [.064, .062, .058], MW), cyl("crest", [0, .462, 0], .021, .018, MWL, round=.3), cyl("blow", [0, .475, 0], .011, .05, MWD, mode="sub"),
+            grp("eyes", [ball("socket", [.015, .443, .028], [.022, .016, .016], MWD, mode="sub"), ball("eye", [.015, .443, .022], [.012, .010, .010], "#cfe0d8")], mirror="x"),
+            box("brow", [.015, .455, .025], [.027, .008, .012], MWL, rotate=[0, 0, 24], mirror="x"),
+            almond("mouth_h", [0, .418, .028], .019, .008, .014, MWD)]
+    zr = rm
+    body += [almond("lips", [0, .235, zr-.006], .030, .066, .024, MWL), almond("opening", [0, .235, zr], .017, .050, .1, MWD, mode="sub"),
+             ball("sound_eye", [0, .318, rad_(.318)-.002], [.018, .018, .012], "#cfe0d8"), ball("sound_eye2", [0, .152, rad_(.152)-.002], [.018, .018, .012], "#cfe0d8")]
+    for i, y in enumerate((.318, .152)):
+        body.append(rspl(f"koru{i}", [(x, q, rad_(q)*math.sqrt(max(0, 1-(x/rad_(q))**2))+.004, .0055) for x, q in spiral(0, y, .026, .012, 1.0, 90, 1 if i else -1, 9)], MWD, mode="sub"))
+    cord = []
+    for i, y in enumerate((.062, .110, .360, .395)):
+        r = rad_(y)
+        cord.append(grp(f"band{i}", [cyl("t", [0, k*.0095, 0], rad_(y+k*.0095)+.0045, .0092, RP if k % 2 == 0 else RP2, round=.8) for k in (-1, 0, 1)], at=[0, y, 0]))
+    about = "Mass: a spindle-shaped flute of two hollowed halves, thick in the middle and thin at both ends, under a small carved head whose mouth is the blowing end. Cut: the central sound opening inside raised lips, the joining seam, koru grooves, bores. Added: flax lashings."
+    return (about, Tm("flute", ["putorino", "maori flute", "wooden trumpet", "bugle flute", "instrument"], {"Wood": {"material": "lumber", "finish": ["carved"]}, "Rope": {"material": "rope"}}),
+            [L("Wood", body, .45), L("Rope", cord, .9)])
+
+
+def trumpet_shell():
+    SH, SH2, BR, PINK = "#e6d5b0", "#d5bb8c", "#9a6538", "#d99a82"
+    shell = [lathe("body", [0, .11, 0], [[.004, -.11], [.020, -.095], [.034, -.065], [.058, -.030], [.078, .012], [.082, .040], [.072, .062], [.050, .078]], SH)]
+    whorls = [(.170, .062, .048), (.214, .046, .042), (.250, .032, .036)]
+    for i, (y, r, h) in enumerate(whorls):
+        shell.append(lathe(f"whorl{i}", [0, y, 0], [[r*.80, -h*.72], [r, -h*.22], [r*.94, h*.04], [r*.60, h*.50], [r*.50, h*.62]], SH2 if i % 2 else SH))
+    for i, (y, r, n, d) in enumerate(((.184, .058, 9, .019), (.206, .045, 8, .016), (.246, .031, 7, .013), (.158, .077, 10, .026))):
+        shell.append(grp(f"knobs{i}", [ball("k", [0, 0, 0], [d, d*.95, d], "#f0e4c6")], at=[0, y, 0], repeat=rad(n, r)))
+    for i, (y, r) in enumerate(((.052, .037), (.094, .064), (.128, .080))):
+        shell.append(grp(f"stripe{i}", [cyl("o", [0, 0, 0], r+.02, .007, BR, round=0), cyl("i", [0, 0, 0], r-.0035, .1, BR, mode="sub")], at=[0, y, 0], rotate=[0, 0, 9], mode="seam", blend=.005))
+    for i, (y, r) in enumerate(((.185, .055), (.228, .040), (.263, .027))):
+        shell.append(grp(f"suture{i}", [cyl("o", [0, 0, 0], r+.02, .006, BR), cyl("i", [0, 0, 0], r-.004, .1, BR, mode="sub")], at=[0, y, 0], rotate=[0, 0, 9], mode="seam", blend=.006))
+    # the mouth: a flaring lip round a deep pink hollow, on the front
+    shell += [grp("lip", [ball("flare", [0, 0, 0], [.098, .150, .040], "#f0e4c6")], at=[.020, .098, .060], rotate=[0, 0, -14]),
+              grp("throat", [ball("hole", [0, 0, 0], [.066, .122, .090], PINK)], at=[.020, .098, .083], rotate=[0, 0, -14], mode="sub"),
+              grp("lip_teeth", [box("t", [0, 0, 0], [.022, .006, .03], BR)], at=[.050, .096, .078], rotate=[0, 0, -14], repeat=lin(1, 6, 1, 0, .017, 0), mode="sub")]
+    wood = [lathe("mouthpiece", [0, .317, 0], [[.022, -.055], [.024, -.035], [.021, .0], [.019, .028], [.027, .040], [.027, .052]], MW),
+            cyl("bore", [0, .37, 0], .012, .07, MWD, mode="sub"),
+            grp("notches", [box("n", [0, 0, 0], [.006, .026, .012], MWD, rotate=[0, 0, 0])], at=[0, .324, 0], repeat=rad(10, .0215), mode="sub")]
+    cord = [grp("wrap", [cyl("t", [0, 0, 0], .029, .0095, RP, round=.8)], at=[0, .286, 0], repeat=lin(1, 3, 1, 0, .0098, 0)),
+            twist("cord", [(.026, .286, 0), (.070, .24, .0), (.086, .16, .0), (.076, .10, .02), (.060, .098, .052)], .0068, RP, RP2, .04)]
+    about = "Mass: a triton shell standing with its spire up: a swollen body whorl under three shrinking whorls crowned with knobs, a carved wooden mouthpiece lashed to the cut tip. Cut: the flaring mouth and its pink throat, teeth on the lip, seams between whorls. Added: a flax carrying cord."
+    return (about, Tm("trumpet", ["putatara", "conch", "shell trumpet", "conch horn", "shell horn"], {"Shell": {"material": "shell", "hollow": True}, "Wood": {"material": "lumber", "finish": ["carved"]}, "Rope": {"material": "rope"}}),
+            [L("Shell", shell, .45), L("Wood", wood, .5), L("Rope", cord, .9)])
+
+
+def bullroarer():
+    a, b, y0 = .052, .155, .155
+    wood = [almond("blade", [0, y0, 0], a, b, .020, MW),
+            almond_cut("bevel", y0, a, b),
+            cyl("hole", [0, y0+b-.035, 0], .0085, .1, MWD, axis="z", mode="sub")]
+    for i, (cy, hand, a0) in enumerate(((y0+.048, 1, 270), (y0-.048, 1, 90))):
+        wood.append(rspl(f"koru{i}", [(x, y, .0140, .0062) for x, y in spiral(0, cy, .029, .008, 1.25, a0, hand, 12)], MWD, mode="sub", mirror="z"))
+    wood.append(rspl("join", [(x, y, .0140, .0062) for x, y in [(0, y0+.020), (.012, y0+.006), (-.012, y0-.006), (0, y0-.020)]], MWD, mode="sub", mirror="z"))
+    for i, s in enumerate((1, -1)):
+        wood.append(grp(f"edge{i}", [box("n", [0, 0, 0], [.010, .006, .1], MWD, rotate=[0, 0, 35*s])], at=[s*.047, y0, 0], repeat=lin(1, 5, 1, 0, .019, 0), mode="sub"))
+    yh = y0+b-.035
+    cord = [twist("loop", [(0, yh, .016), (-.010, yh+.040, .010), (-.030, yh+.085, 0), (-.012, yh+.122, 0), (.026, yh+.112, 0), (.026, yh+.072, 0), (.002, yh+.044, -.008), (0, yh, -.016)], .0068, RP, RP2, .04),
+            rspl("through", [(0, yh, .018, .0072), (0, yh, -.018, .0072)], RP), cyl("knot", [-.004, yh+.046, 0], .012, .020, RP2, round=.8)]
+    about = "Mass: a thin leaf-shaped blade pointed at both ends, edges bevelled. Cut: the cord hole, two joined spirals on both faces, notches down the edges. Added: a knotted flax loop through the hole."
+    return (about, Tm("bullroarer", ["purerehua", "whirring blade", "noise maker", "instrument"], {"Wood": {"material": "lumber", "finish": ["carved"]}, "Rope": {"material": "rope"}}),
+            [L("Wood", wood, .4), L("Rope", cord, .9)])
+
+
+def almond_cut(n, y0, a, b):
+    """Intersect: a flat lens in plan, so both edges of the blade are bevelled."""
+    d = .011; R_ = (a*a+d*d)/(2*d)
+    return grp(n, [cyl("f", [0, y0, d-R_], R_, 2*b+.02, MWL),
+                   cyl("g", [0, y0, R_-d], R_, 2*b+.02, MWL, mode="intersect")], mode="intersect")
+
+
+def stool_curved():
+    half, yc, Ri, t = .31, 1.00, .665, .058
+    Ro = Ri+t; ys = lambda x, r: yc-math.sqrt(r*r-x*x)
+    seat = [grp("seat", [cyl("o", [0, yc, 0], Ro, .27, MW, axis="z"), cyl("i", [0, yc, 0], Ri, .5, MWL, axis="z", mode="sub"), box("x", [0, .4, 0], [2*half, .8, .5], MW, mode="intersect"),
+                         box("plan", [0, .4, 0], [2*half, .8, .27], MW, round=.0, mode="intersect")])]
+    ym = lambda x: ys(x, (Ri+Ro)/2)
+    xs = np.linspace(-half+.022, half-.022, 25)
+    zig = [(float(x), ym(x)+(.012 if i % 2 else -.012), .140, .0085) for i, x in enumerate(xs)]
+    seat += [{**rspl("notches", zig, MWD, mode="sub", mirror="z"), "curvature": 0},
+             rspl("rail_hi", [(float(x), ym(x)+.022, .139, .006) for x in xs], MWD, mode="sub", mirror="z"),
+             rspl("rail_lo", [(float(x), ym(x)-.022, .139, .006) for x in xs], MWD, mode="sub", mirror="z"),
+             grp("end_lines", [box("e", [0, 0, 0], [.009, .2, .006], MWD)], at=[half, ys(half, Ro)+.03, 0], repeat=lin(1, 1, 5, 0, 0, .045), mode="sub", mirror="x")]
+    lx = .205; top = ys(lx, Ri+.015)
+    leg = [box("slab", [0, top/2, 0], [.072, top, .230], MW, round=.04),
+           cyl("waist", [0, top*.55, .158], .058, .3, MWD, axis="x", mode="sub", mirror="z"),
+           cyl("arch", [0, .055, 0], .045, .3, MWD, axis="x", mode="sub"), box("arch_low", [0, .02, 0], [.3, .072, .090], MWD, mode="sub"),
+           box("collar", [0, top-.042, 0], [.090, .030, .232], MWL, round=.15)]
+    feet = [box("toe", [0, .022, .082], [.090, .044, .080], MWL, round=.15, mirror="z")]
+    spirals = [rspl(f"k{s}", [(.036, y, z, .0085) for z, y in spiral(s*.038, top*.56, .030, .006, 1.4, 90, s, 10)], MWD, mode="sub") for s in (1, -1)]
+    seat.append(grp("legs", [grp("leg", leg+feet+spirals, at=[lx, 0, 0])], mirror="x"))
+    seat.append(box("stretcher", [0, top*.62, 0], [2*lx, .045, .045], MW, round=.1))
+    about = "Mass: a saddle-curved seat on two thick slab legs with a low stretcher. Cut: an arch between each pair of feet, waisted sides, a notched rauponga band between two lines on both long edges, spirals on the leg ends. Symmetric in x."
+    return (about, Tm("stool", ["seat", "curved stool", "wooden stool", "headrest", "bench"], {"Wood": {"material": "lumber", "finish": ["carved"]}}, mount="ground"), [L("Wood", seat, .5)])
+
+
+M2 = {"hook_bone": "fishing", "hook_composite": "fishing", "fire_sticks": "tools", "kete_patterned": "containers", "flute_putorino": "instruments", "trumpet_shell": "instruments", "bullroarer": "instruments", "stool_curved": "furniture"}
+for _t, _d in M2.items():
+    TYPES[_t] = f"maori/props/{_d}"; FUN[_t] = globals()[_t]
 
 
 def clean(x):
