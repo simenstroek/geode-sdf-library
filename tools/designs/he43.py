@@ -130,7 +130,7 @@ def lion_guardian():
 
 # ================================================================ bronze dragon in the round
 BZ = dict(C="#8a6d3a", G="#3f3018", D="#a08147", E="#b8985a", F="#6c542b")
-def body3(path, backs, P, step=1.45, t0=.1, fin=1.75, belly=1.35, hide=None):
+def body3(path, backs, P, step=1.62, t0=.1, fin=2.0, belly=1.45, hide=None):
     """Scaled dragon body in space: path (x, y, z, r) from the neck to the tail, backs = direction of the back at each point. hide(p, n): scales nobody sees."""
     C, G, D, E = P["C"], P["G"], P["D"], P["E"]; b = spl("body", path, C); cv = np.array(curve(b["points"])); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(cv[:, :3], axis=0), axis=1))]
     u = np.linspace(0, len(path)-1, len(cv)); bk = np.column_stack([np.interp(u, range(len(path)), [unit(q)[j] for q in backs]) for j in range(3)])
@@ -186,10 +186,13 @@ def statue_dragon():
     head = grp("Head", whisk(dhead(P), 1.15, .018), at=[.045, 1.665, .20], rotate=[7, 14, 0], size=.70)
     # base: a turned drum with cut cartouches, on it a heap of clouds
     base = [cyl("foot", [0, .035, 0], .90, .07, C, round=.15), cyl("waist", [0, .11, 0], .84, .10, P["F"]), cyl("top", [0, .175, 0], .89, .06, D, round=.3), grp("cartouches", [box("c", [0, .11, 0], [.28, .055, .05], E, round=.5)], repeat=rad(12, .835)),
-            ball("mound", [0, .19, 0], [1.50, .42, 1.50], C), lathe("core", [0, .50, 0], [[.52, -.32], [.44, -.10], [.38, .10], [.24, .28], [.02, .36]], P["F"])]
+            ball("mound", [0, .19, 0], [1.50, .42, 1.50], C), lathe("core", [0, .50, 0], [[.52, -.32], [.44, -.10], [.38, .10], [.24, .28], [.02, .36]], C)]
     cl = []
-    for i, (a, q, y, s, t, tl) in enumerate(((78, .74, .28, .78, 0, 1), (128, .72, .27, .66, 8, 0), (178, .74, .27, .66, -6, 0), (32, .74, .27, .70, -8, 0), (-14, .74, .28, .74, 5, 1), (-90, .74, .28, .78, 0, 1), (-140, .74, .27, .66, 0, 0))):
-        x, z = pol(a, q); cl.append(grp(f"cloud{i}", [cloud("c", 0, 0, s, P, t, tail=False)], at=R([x, y, z]), rotate=R([-24, 0, 0]) if a == 90 else euler(rot([0, 90-a, 0]) @ rot([-28, 0, 0]))))
+    def heap(n, a, q, y, s, lean=35):      # a cloud: three snail knobs in a heap, on the slope of the mound
+        nn = V(cos(a)*cos(lean), sin(lean), sin(a)*cos(lean)); o = V(cos(a)*q, y, sin(a)*q); f = rot(frame(nn, (0, 1, 0)))
+        for j, (x, yy, r, h) in enumerate(((-.125, 0, .130, 1), (.125, -.01, .120, -1), (.005, .135, .110, 1))): cl.append(knob(f"{n}{j}", o+f @ V(x*s, yy*s, 0), nn, r*s, P, start=200 if h > 0 else -20, hand=h, turns=1.25, h=1.5, c=C, w=.15))
+    for i, (a, q, y, s) in enumerate(((62, .75, .235, 1.0), (108, .74, .235, 1.0), (22, .76, .235, .9), (152, .76, .235, .9), (-90, .75, .235, 1.0), (-140, .75, .235, .9), (200, .75, .235, .8))): heap(f"cloud{i}_", a, q, y, s)
+    for i, (a, y, q, s) in enumerate(((62, .60, .36, 1.0), (15, .60, .36, .9), (118, .62, .36, .9))): heap(f"inner{i}_", a, q, y, s, 15)
     about = ("Cast bronze, about 2 m high. Base: a low turned drum with raised cartouches and a mound of curling clouds. Dragon in the round: from a tail that flicks up at the front its body lies in one full coil, crosses the front and rises in an S to the head, which looks along +z and a little to its left. The body is one tapering sweep with staggered rows of tilted scales, belly plates and a back fin that follow it in space. "
              "Four legs with five claws: one grips its own coil, two stand on the clouds, one is raised and holds up a flaming pearl. Head with open jaws, horns, flame locks, beard and whiskers.")
     return about, tags("statue", ["dragon statue", "bronze dragon", "dragon", "chinese dragon", "temple dragon", "palace guardian"], "ground", {"Bronze": M("bronze", finish=["polished"], hollow=True)}, setting=["palace", "temple"], depicts="dragon"), [L("Bronze", base+cl+[grp("Dragon", b+legs+prl+[head]), floor(C, 4)], .42, .7)]
@@ -221,12 +224,12 @@ def door_red_studs():
     gilt = [grp(f"clasp{i}", [grp("ring", [S("polygon", "o", [0, 2.455, z+.020], [.222, .040, .222], P["D"], points=6, axis="z"), S("polygon", "i", [0, 2.455, z+.05], [.172, .10, .172], P["D"], points=6, axis="z", mode="sub")]), ball("boss", [0, 2.455, z+.048], [.062, .062, .045], P["E"]), ball("petal", [0, 2.455, z+.045], [.050, .052, .030], P["C"], repeat=rad(6, .050, "z"))], at=[x, 0, 0], mirror="x") for i, x in enumerate(xs)]
     stone = [grp("block", [bx("base", xi-.10, xo+.05, 0, .30, -z-.05, z+.10, GRAN, .06), bx("panel", xi-.05, xo, .06, .22, z+.075, z+.3, GRAN_D, mode="sub"), bx("plinth", xi-.12, xo+.07, 0, .06, -z-.07, z+.12, GRAN, .1), ball("flower", [xi+.105, .14, z+.075], [.19, .10, .05], "#a19e95"), bx("leaf_way", 0, xi-.012, -.1, .62, -.125, -.0, GRAN_D, mode="sub")], mirror="x")]
     zf, zb, xl = -.012, -.105, xi-.018                       # faces and outer edge of a leaf
-    sc = .255; my, mx = 1.24, .165; py, px = .235, .165
+    sc = .275; my, mx = 1.24, .165; py, px = .235, .165
     def leaf():               # the right hand leaf (+x)
         w = [bx("leaf", .004, xl, .03, 2.40, zb, zf, LAC, .02), *[bx(f"plank{i}", x-.002, x+.002, -1, 3, zf-.02, zf+.02, LAC_D, mode="seam", blend=.006) for i, x in enumerate((.247, .4125, .5775, .7425))],
              grp("ledges", [bx("ledge", .06, xl-.05, -.05, .05, zb-.045, zb+.01, LAC_D, .1)], at=[0, 1.24, 0], repeat=lin(1, 4, 1, 0, .60, 0)), cyl("pivot", [xl-.035, 1.215, (zf+zb)/2], .034, 2.46, LAC_D)]
         b = [grp("studs", [ball("dome", [0, 0, .005], [.088, .088, .115], P["D"], repeat=lin(5, 9, 1, px, py, 0)), cyl("collar", [0, 0, .006], .053, .024, P["F"], axis="z", round=.3, repeat=lin(5, 9, 1, px, py, 0))], at=[mx+2*px, my, zf]),
-             grp("Mask", [cyl("plate", [0, 0, -.02], .60, .14, P["F"], axis="z", round=.25), cyl("bead", [0, 0, .06], .035, .05, P["E"], axis="z", round=.6, repeat=rad(20, .54, "y")), grp("face", mask(P, curls=True), size=.92, at=[0, .0, .03])], at=[mx, my, zf], size=sc),
+             grp("Mask", [cyl("plate", [0, 0, -.02], .60, .14, P["F"], axis="z", round=.25), cyl("bead", [0, 0, .06], .035, .05, P["E"], axis="z", round=.6, repeat=rad(20, .54, "y")), grp("face", mask(P, curls=False)+[ball(f"curl{i}", R([.455*sin(a), -.03+.475*cos(a), .07]), [.17, .17, .17], P["D"], **X) for i, a in enumerate((76, 101, 126, 151))], size=.92, at=[0, .0, .03])], at=[mx, my, zf], size=sc),
              grp("corner_low", [bx("strap", .012, .30, -.05, .05, zf-.01, zf+.012, P["C"], .1), cyl("end", [.30, 0, zf+.001], .05, .022, P["C"], axis="z", round=.1)], at=[0, .175, 0]) if 0 else bx("edge", .010, xl-.01, 2.255, 2.29, zf-.01, zf+.010, P["C"], .2),
              bx("edge_low", .010, xl-.01, .262, .290, zf-.01, zf+.010, P["C"], .2), grp("nails", [ball("nail", [0, 0, 0], [.036, .036, .03], P["C"], repeat=lin(5, 4, 1, px, .60, 0))], at=[mx+2*px, my, zb-.045])]
         rr = .098; yr = my-.315*sc*.92-rr+.012; zr = zf+.335*sc*.92; a = np.linspace(0, 360, 17); ringp = [(mx+rr*sin(q), yr+rr*cos(q), zr, .0145+.002*(1-cos(q))/2) for q in a]
@@ -238,7 +241,8 @@ def door_red_studs():
     lac = lambda: M("lumber", finish=["lacquered"]); bra = lambda: M("brass")
     about = ("Palace gate in red lacquer, 2.6 m wide, 2.8 m high, .58 deep. Fixed: two posts with a sunk line under an overhanging head, a lintel with a sunk field and four hexagonal door clasps rimmed in brass, a high threshold, granite pivot blocks under the posts. Two leaves of five boards, hung on wooden pivots behind threshold and lintel, open inwards (-z); each has nine rows of five domed studs (one, repeated), ledges with nails on the back "
              "and a lion mask on a beaded plate that holds a ring in its teeth. The right leaf is built and mirrored; leaves and rings are parts.")
-    m = lambda k: flipx(k)
+    def m(k):       # the mask is symmetric (its shapes carry their own mirror): only its place changes
+        return [{**q, "at": [-q["at"][0], *q["at"][1:]]} if q["name"] == "Mask" else flipx([q])[0] for q in k]
     return about, tags("door", ["red gate", "palace door", "studded door", "chinese door", "temple gate", "double door"], "opening", {"Wood": lac(), "Brass": bra(), "Stone": M("granite", finish=["carved"]), "Wood_right": lac(), "Brass_right": M("brass", hollow=True), "Brass_ring_right": bra(), "Wood_left": lac(), "Brass_left": M("brass", hollow=True), "Brass_ring_left": bra()},
                        cut={"shape": "rect", "at": [0, 0, 0], "size": [2.16, 2.68]}, parts=parts, setting=["palace", "temple"]), \
         [L("Wood", wood, .3), L("Brass", gilt, .32, .8), L("Stone", stone, .85), L("Wood_right", w, .3), L("Brass_right", b, .32, .8), L("Brass_ring_right", g, .3, .8), L("Wood_left", m(w), .3), L("Brass_left", m(b), .32, .8), L("Brass_ring_left", m(g), .3, .8)]
@@ -263,9 +267,9 @@ def drumstone():
     # cradle: big scrolls on both sides carry the drum
     cr = [bx("saddle", -.20, .20, H-.02, H+.10, -.125, .125, C, .1), grp("scrolls", [cyl("roll", [.208, H+.066, 0], .070, .27, D, axis="z", round=.08), *[spl(f"spiral{s}", [(.208+.064*(1-.082*i)*cos(120-52*i), H+.066+.064*(1-.082*i)*sin(120-52*i), s*.137, .0105) for i in range(10)], G, 0, mode="sub") for s in (1, -1)],
                                                                                         ], mirror="x"), grp("leaf", [ball("leaf", [.150, H+.040, .125], [.10, .07, .05], E, rotate=[0, 0, 25])], mirror="xz")]
-    cub = grp("Lion_on_top", beast("lion", P), at=[0, cy+Rd+.012, -.015], size=.27)
+    cub = grp("Lion_on_top", beast("lion", P), at=[0, cy+Rd+.004, -.02], size=.34)
     out = [pedestal(W, Dp, H, P, fw=.78, petals=5), *cr, grp("Drum", drum+[face, back]+rim, at=[0, cy, 0]), cub, floor(C, 4)]
-    about = ("Carved from one block of pale stone, 1.12 m high; it stands beside a door, one on each side (build one, place it twice). Base: a small sumeru pedestal with cut cloud legs, lotus petals round a waist and a carved cloth that hangs a corner over each side. On it a drum on its edge, bulging like a barrel, held between two rolled scrolls: a row of studs along each skin (one, repeated), clouds on the rim, "
+    about = ("Carved from one block of pale stone, 1.2 m high; it stands beside a door, one on each side (build one, place it twice). Base: a small sumeru pedestal with cut cloud legs, lotus petals round a waist and a carved cloth that hangs a corner over each side. On it a drum on its edge, bulging like a barrel, held between two rolled scrolls: a row of studs along each skin (one, repeated), clouds on the rim, "
              "a lion face in high relief on the front (+z), a whirl of six clouds on the back, and a small seated lion on top.")
     return about, tags("drum_stone", ["door stone", "menzhen", "stone drum", "gate pier stone", "door guardian", "stone lion"], "ground", {"Stone": M("limestone", finish=["carved"])}, setting=["home", "town"], depicts="lion"), [L("Stone", out, .8)]
 
@@ -275,8 +279,8 @@ def moon_gate():
     xm = W/2; cy, ri, ro = 1.02, 1.12, 1.30; GS, GD, GL_ = "#8b8d89", "#5f625f", "#9a9c97"
     def under(n, off, d, c, y0=2.0, **k):       # everything under the wave line moved out by off, d thick
         s = Rc-off
-        return grp(n, [grp("mid", [bx("b", -xm-.0, xm+.0, y0, H0+HU+.4, -d/2, d/2, c), cyl("arc", [0, yc, 0], Rc+off, d+1, c, axis="z", mode="intersect")]), grp("side", [bx("b", xm-.002, XE, y0, H0+HU/2+off+.05, -d/2, d/2, c), cyl("hollow", [W, H0+Rc, 0], s, d+1, c, axis="z", mode="sub"), bx("flat", W, 4, H0+off, 6, -2, 2, c, mode="sub")], mirror="x")], **k)
-    hole = lambda c, r=ro-.03: cyl("moon", [0, cy, 0], r, 3, c, axis="z", mode="sub")
+        return grp(n, [grp("mid", [bx("b", -xm-.0, xm+.0, y0, H0+HU+.4, -d/2, d/2, c), cyl("arc", [0, yc, 0], Rc+off, d+1, c, axis="z", mode="intersect")]), grp("side", [bx("b", xm-.03, XE, y0, H0+HU/2+off+.05, -d/2, d/2, c), cyl("hollow", [W, H0+Rc, 0], s, d+1, c, axis="z", mode="sub"), bx("flat", W, 4, H0+off, 6, -2, 2, c, mode="sub")], mirror="x")], **k)
+    hole = lambda c, r=ro-.03: grp("moon", [cyl("moon", [0, cy, 0], r, 3, c, axis="z"), bx("low", -.80, .80, -.2, .6, -1.5, 1.5, c)], mode="sub")
     wx, wy = 1.785, 1.50
     def win(n, g, d, c, **k): return grp(n, [box("a", [0, 0, 0], [2*(.285+g), 2*(.185+g), d], c), box("b", [0, 0, 0], [2*(.185+g), 2*(.285+g), d], c)], at=[wx, wy, 0], mirror="x", **k)
     def holes(c): return [hole(c), win("windows", .02, 3, c, mode="sub")]
@@ -287,10 +291,10 @@ def moon_gate():
     # moon ring of grey stone with fret feet
     k = [cyl("ring", [0, cy, 0], ro, .50, GS, axis="z"), cyl("bead", [0, cy, 0], ro-.045, .54, GL_, axis="z", round=.02), cyl("face", [0, cy, 0], ri+.055, .60, GS, axis="z", mode="sub"), cyl("face2", [0, cy, 0], ri+.06, .50, GS, axis="z"), bx("above", -3, 3, 0, 4, -1, 1, GS, mode="intersect")]
     jt = [box(f"joint{i}", [0, cy, 0], [.006, 4, 2], GD, rotate=[0, 0, a], mode="seam", blend=.008) for i, a in enumerate((11, 33.7, 56.3, 78.8, 101.3, 123.7, 146.3, 169))]
-    ft = grp("feet", [bx("block", .46, 1.06, 0, .46, -.275, .275, GS, .03)], mirror="x")
-    sq = []; x0, y0, q = .80, .225, .165; pts = [(-q, -q), (-q, q), (q, q), (q, -q*.95), (-q*.42, -q*.95), (-q*.42, q*.42), (q*.42, q*.42), (q*.42, -q*.38), (0, -q*.38)]
-    for i in range(1, len(pts)-1): (a, b), (c, d) = pts[i], pts[i+1]; sq.append(bx(f"f{i}", x0+min(a, c)-.021, x0+max(a, c)+.021, y0+min(b, d)-.021, y0+max(b, d)+.021, .24, .300, GL_, .1))
-    stone = [grp("Moon", [*k, *jt, ft, grp("fret", sq, mirror="xz"), cyl("way", [0, cy, 0], ri, 3, GS, axis="z", mode="sub")]),
+    sq = []; x0, y0, q = .985, .225, .150; pts = [(-q, -q), (-q, q), (q, q), (q, -q*.95), (-q*.42, -q*.95), (-q*.42, q*.42), (q*.42, q*.42), (q*.42, -q*.38), (0, -q*.38)]
+    for i in range(1, len(pts)-1): (a, b), (c, d) = pts[i], pts[i+1]; sq.append(bx(f"f{i}", x0+min(a, c)-.021, x0+max(a, c)+.021, y0+min(b, d)-.021, y0+max(b, d)+.021, .28, .325, GL_, .1))
+    ft = grp("feet", [bx("block", .72, 1.24, 0, .48, -.300, .300, GS, .03), box("chamfer", [.72, .48, 0], [.14, .14, 1], GS, mode="sub", rotate=[0, 0, 45]), grp("fret", sq, mirror="z")], mirror="x")
+    stone = [grp("Moon", [*k, *jt, cyl("way", [0, cy, 0], ri, 3, GS, axis="z", mode="sub"), bx("way_low", -.74, .74, -.1, .50, -2, 2, GS, mode="sub"), ft]),
              grp("Window_frames", [win("o", .075, .47, GS), win("i", .0, 2, GS, mode="sub")]),
              grp("Plaque", [bx("frame", -.36, .36, 2.52, 2.86, .15, .235, GL_, .06), bx("field", -.315, .315, 2.565, 2.815, .215, .4, GD, mode="sub"), ball("cloud", [0, 2.69, .20], [.13, .13, .07], GL_), *[ball(f"cl{i}", [x, y, .20], R([d, d*.8, .06]), GL_, mirror="x") for i, (x, y, d) in enumerate(((.10, 2.675, .12), (.18, 2.70, .10), (.25, 2.675, .08)))]])]
     # lattice: diagonal bars woven in a frame shape
@@ -312,7 +316,7 @@ def moon_gate():
     line = [(x, wave(x)[0], 0) for x in np.r_[np.linspace(-XE-.1, -W, 3), np.linspace(-W, W, 17)[1:-1], np.linspace(W, XE+.1, 3)]]
     up = lambda d: [(x, y+d, z) for x, y, z in line]
     cap = [grp("Tiles", [grp("half", tile)], mirror="xz"), band("fill", up(.03), .50, .10, C2, ax=2), band("ridge", up(rise+.02), .13, .10, C3, ax=2), spl("ridge_roll", [(*q, .065) for q in up(rise+.13)], C), box("ends", [0, 3, 0], [2*XE, 3, 3], C, mode="intersect")]
-    about = ("A garden wall 4.5 m long (as long as one and a half walls), .4 thick, that rises in a wave from the kit's 3 m to 3.7 m over a round opening 2.24 m wide; you step through at floor level, 1 m wide there. Same section as wall_plaster_tiled: granite foot, grey brick plinth, white plaster, brick frieze and corbel, tile coping at the same height at the ends, flat and square at x +-2.25. "
+    about = ("A garden wall 4.5 m long (as long as one and a half walls), .4 thick, that rises in a wave from the kit's 3 m to 3.7 m over a round opening 2.24 m wide; you step through at floor level, 1.4 m wide there. Same section as wall_plaster_tiled: granite foot, grey brick plinth, white plaster, brick frieze and corbel, tile coping at the same height at the ends, flat and square at x +-2.25. "
              "The wave is one convex and two hollow arcs of equal radius, tangent. Cut: the round opening, two cross-shaped windows. Added: a moulded ring of grey stone with radial joints and square feet with a key fret, green glazed lattices, a plaque, and a green glazed cap of tile rolls, discs and drips that ride the wave (a quarter built, mirrored).")
     return about, tags("gate", ["moon gate", "round gate", "garden gate", "circular doorway", "chinese gate", "moon door"], "ground", {"Plaster": M("plaster"), "Brick": M("brick"), "Stone": M("granite"), "Stone_ring": M("granite", finish=["carved"]), "Tile_lattice": M("roof_tile", finish=["glazed"]), "Tile": M("roof_tile", finish=["glazed"])}, sockets=walls(XE), setting=["garden", "home", "palace"]), \
         [L("Plaster", plaster, .95), L("Brick", brick, .9), L("Stone", foot, .85), L("Stone_ring", stone, .8), L("Tile_lattice", [lat], .35), L("Tile", cap, .3)]
