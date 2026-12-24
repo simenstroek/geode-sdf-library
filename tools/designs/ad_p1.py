@@ -69,6 +69,7 @@ def M(material, *finish, **k):
 
 D = {}
 MARK = " (ad_p1)"
+ROUND2 = {"lamp_table_tiffany", "light_floor_torchiere", "lantern_hexagon", "decanter_cut", "inkstand_marble"}
 def design(path):
     def reg(f):
         D[path.split("/")[1]] = (path, f); return f
@@ -131,13 +132,12 @@ def lamp_table():
     br = [box("p1", [0, .03, 0], [.21, .03, .21], BRONZE, round=.05), box("p2", [0, .056, 0], [.17, .024, .17], BRONZE, round=.05),
           box("p3", [0, .078, 0], [.132, .022, .132], BRONZE, round=.05), box("p4", [0, .097, 0], [.1, .018, .1], BRONZE, round=.05),
           box("feet", [.083, .009, .083], [.042, .018, .042], BRASS_D, mirror="xz"),
-          box("core", [0, .205, 0], [.092, .235, .092], BRONZE, cone=.42, rotate=[180, 0, 0])]
-    for i in range(4):
-        fins = [box("mid", [0, .235, .044], [.022, .27, .014], BRASS, round=.1, rotate=[6, 0, 0]),
-                grp("sides", [box("a", [.022, .205, .037], [.018, .21, .013], BRASS, round=.1, rotate=[6, 0, -5]),
-                              box("b", [.036, .175, .03], [.014, .15, .012], BRASS, round=.1, rotate=[6, 0, -9])], mirror="x")]
-        br.append(grp(f"face{i}", fins, rotate=[0, 90*i, 0]))
-    br += [cyl("neck", [0, .372, 0], .016, .135, BRASS), cyl("collar", [0, .355, 0], .03, .014, BRASS_D, round=.3)]
+          cyl("neck", [0, .395, 0], .017, .1, BRASS), cyl("collar", [0, .362, 0], .03, .016, BRASS_D, round=.3)]
+    for i, (x, lean, top, wt, d) in enumerate(((.0, 0, .365, .048, .074), (.03, 7, .322, .046, .06), (.052, 14, .272, .044, .046))):
+        h = top-.098; blade = [poly("b", [(-.018, 0), (.018, 0), (wt/2, h), (-wt/2, h)], -d/2, d/2, BRASS if i != 1 else BRONZE),
+                              box("flute", [0, h*.62, d/2], [.006, h*.6, .008], BRASS_D, mode="sub")]
+        for side in ((0,) if not i else (1, -1)):
+            br.append(grp(f"blade{i}{side}", blade, at=[x*side*.62, .098, 0], rotate=[0, 0, -lean*side]))
     y0, y1, a0, a1 = .375, .53, .235, .052
     ap = lambda y: a0+(a1-a0)*(y-y0)/(y1-y0)
     for i in range(8):
@@ -214,8 +214,9 @@ def torchiere():
     out = smooth(keys)
     dish = [body("bowl", out, FROST, N=20), bore("in", out, .035, 1.565, "#e4dcc4")]
     for i in range(24):
-        u = (math.sin(math.pi*i/12), math.cos(math.pi*i/12))
-        dish.append(spline(f"pl{i}", [((r-.012)*u[0], y, (r-.012)*u[1], w) for (r, y), w in zip(keys, (.012, .017, .023, .028, .032))], FROST, blend=.012))
+        t = math.pi*i/12; u = (math.sin(t), math.cos(t)); v = (math.sin(t+math.pi/24), math.cos(t+math.pi/24))
+        dish.append(spline(f"pl{i}", [((r+w-d)*u[0], y, (r+w-d)*u[1], w) for (r, y), w, d in zip(keys+[(.585, 1.84)], (.01, .013, .017, .021, .024, .025), (.003, .007, .01, .012, .013, .013))], "#d8cfb6", mode="sub", blend=.012))
+        dish.append(ball(f"wave{i}", [.525*v[0], 1.828, .525*v[1]], [.11, .075, .11], FROST, mode="sub", blend=.02))
     return ("Mass: moulded round brass foot, a tall fluted glass column widening upward, a brass collar, a wide pleated glass dish with a scalloped rim. Cut: flutes, the pleats, the hollow of the dish.",
             T("lamp", ["floor lamp", "torchiere", "uplighter", "standing lamp"], {"Brass": M("brass", "polished"), "Glass": M("clear_glass", hollow=True)}, mount="ground", setting=("home", "theatre"), style=["streamline"]),
             [L("Brass", br, .3, 1), L("Glass", [grp("column_g", flutes), grp("dish", dish)], .35)])
@@ -223,16 +224,16 @@ def torchiere():
 
 @design("lighting/lantern_hexagon")
 def lantern():
-    a = .108; y0, y1 = .062, .272; s = 2*a*math.tan(math.pi/6)
-    st = [frustum("base", 6, .14, .14, .018, .04, STEEL), frustum("base2", 6, .134, .118, .038, .064, STEEL),
-          box("feet", [.072, .012, .098], [.03, .024, .03], SILVER_D, mirror="xz", round=.3),
-          frustum("sill", 6, .12, .12, y1, y1+.018, STEEL), frustum("roof", 6, .132, .056, y1+.016, .34, SILVER),
-          frustum("eave", 6, .138, .138, y1+.012, y1+.024, SILVER_D),
-          cyl("chimney", [0, .352, 0], .046, .028, STEEL), torus("cap_rim", [0, .366, 0], .046, .008, SILVER), ball("dome", [0, .365, 0], [.082, .046, .082], SILVER),
-          ball("knob", [0, .393, 0], .03, STEEL), zring("ring", [0, .433, 0], .036, .0065, SILVER), cyl("cup", [0, .072, 0], .036, .016, SILVER_D, round=.3)]
+    a = .092; y0, y1 = .06, .345; s = 2*a*math.tan(math.pi/6)
+    st = [frustum("base", 6, .12, .12, .018, .038, STEEL), frustum("base2", 6, .114, .1, .036, .062, STEEL),
+          box("feet", [.062, .012, .084], [.028, .024, .028], SILVER_D, mirror="xz", round=.3),
+          frustum("sill", 6, .102, .102, y1, y1+.018, STEEL), frustum("roof", 6, .114, .042, y1+.016, .462, SILVER),
+          frustum("eave", 6, .12, .12, y1+.012, y1+.024, SILVER_D),
+          cyl("chimney", [0, .47, 0], .036, .028, STEEL), torus("cap_rim", [0, .484, 0], .036, .007, SILVER), ball("dome", [0, .483, 0], [.064, .038, .064], SILVER),
+          ball("knob", [0, .507, 0], .026, STEEL), zring("ring", [0, .546, 0], .033, .006, SILVER)]
     for i in range(6):
         st.append(rod(f"post{i}", vert(a, 6, i, y0-.004), vert(a, 6, i, y1+.004), .009, SILVER, round_=0))
-        st.append(rod(f"rib{i}", vert(.132, 6, i, y1+.02), vert(.056, 6, i, .342), .0055, STEEL))
+        st.append(rod(f"rib{i}", vert(.114, 6, i, y1+.02), vert(.043, 6, i, .46), .0055, STEEL))
     for i in range(1, 6):
         st.append(grp(f"rails{i}", [box("r", [0, y0+.008, a], [s, .016, .011], STEEL), box("r2", [0, y1-.008, a], [s, .016, .011], STEEL)], rotate=[0, 60*i, 0]))
     glass = [grp(f"pane{i}", [box("p", [0, (y0+y1)/2, a-.003], [s-.004, y1-y0, .005], PANE)], rotate=[0, 60*i, 0]) for i in range(1, 6)]
@@ -241,9 +242,9 @@ def lantern():
             ball("handle", [w/2-.006, (y0+y1)/2, a+.01], .016, SILVER_D), cyl("hinge", [-w/2, y0+.04, a+.004], .006, .024, SILVER_D),
             cyl("hinge2", [-w/2, y1-.04, a+.004], .006, .024, SILVER_D)]
     pane = [box("p", [0, (y0+y1)/2, a], [w-.022, h-.026, .005], PANE)]
-    return ("Mass: six-sided lantern: stepped base on four feet, six corner posts with glass between, a six-faced pointed roof, a domed cap, knob and hanging ring. Front face is a hinged glazed door. Empty: a candle cup only.",
+    return ("Mass: six-sided lantern: stepped base on four feet, six corner posts with glass between, a six-faced pointed roof, a domed cap, knob and hanging ring. Front face is a hinged glazed door. Empty inside.",
             T("lantern", ["hexagon lantern", "candle lantern", "hanging lantern", "lamp"], {"Steel": M("stainless_steel", "polished"), "Glass": M("clear_glass"), "Steel_door": M("stainless_steel", "polished"), "Glass_door": M("clear_glass")},
-              setting=("home", "garden"), style=["streamline"], sockets={"flame": {"for": "fire", "at": [0, .08, 0], "size": .03}},
+              setting=("home", "garden"), style=["streamline"], sockets={"flame": {"for": "fire", "at": [0, .064, 0], "size": .03}},
               parts={"door": {"layers": ["Steel_door", "Glass_door"], "joint": "hinge", "pivot": [round(-w/2, 4), (y0+y1)/2, a], "axis": [0, 1, 0]}}),
             [L("Steel", st, .25, 1), L("Glass", glass, .1), L("Steel_door", door, .25, 1), L("Glass_door", pane, .1)])
 
@@ -255,22 +256,24 @@ def decanter():
     gl = [box("body", [0, top/2, 0], [2*hw, top, 2*hw], CRYSTAL, round=.07), box("shoulder", [0, top+.018, 0], [2*hw-.012, .04, 2*hw-.012], CRYSTAL, cone=.45, blend=.012),
           turned("neck", [(.075, top+.03), (.048, top+.055), (.044, top+.10), (.05, top+.125)], CRYSTAL, blend=.018), torus("collar", [0, top+.062, 0], .05, .011, CRYSTAL, blend=.004),
           torus("lip", [0, top+.128, 0], .048, .013, CRYSTAL, blend=.004), cyl("mouth", [0, top+.13, 0], .03, .1, "#a9c4c8", mode="sub")]
+    V, C = .018, "#9dbcc2"
     for i in range(4):
         cuts = []
-        for j, (ang, ln) in enumerate(((0, .165), (22, .15), (45, .13), (68, .105))):
-            g = box("g", [0, ln/2+.012, 0], [.014, ln, .014], "#9dbcc2", rotate=[0, 45, 0])
-            cuts.append(grp(f"r{j}", [g], at=[0, .016, hw], rotate=[0, 0, ang]))
-            if ang:
-                cuts.append(grp(f"l{j}", [g], at=[0, .016, hw], rotate=[0, 0, -ang]))
-        cuts.append(box("line", [0, .208, hw], [.17, .012, .012], "#9dbcc2", rotate=[45, 0, 0]))
-        cuts.append(box("line2", [0, .232, hw], [.17, .012, .012], "#9dbcc2", rotate=[45, 0, 0]))
+        for j in range(-4, 5):
+            a = math.radians(19*j); ln = min(.15, .094/max(abs(math.sin(a)), 1e-6))
+            cuts.append(grp(f"r{j}", [box("g", [0, ln/2, 0], [V, ln, V], C, rotate=[0, 45, 0])], at=[0, .022, hw], rotate=[0, 0, 19*j]))
+        for j, y in enumerate((.19, .272)):
+            cuts.append(box(f"line{j}", [0, y, hw], [.19, .011, .011], C, rotate=[45, 0, 0]))
+        for j in range(-2, 3):
+            for k in (45, -45):
+                cuts.append(grp(f"d{j}{k}", [box("g", [0, 0, 0], [.012, .105, .012], C, rotate=[0, 45, 0])], at=[.035*j, .231, hw], rotate=[0, 0, k]))
         gl.append(grp(f"face{i}", cuts, rotate=[0, 90*i, 0], mode="sub"))
     s = top+.13
-    stop = [cyl("plug", [0, s, 0], .028, .07, CRYSTAL, round=.2),
-            grp("block", [box("a", [0, s+.07, 0], [.13, .075, .13], CRYSTAL), box("b", [0, s+.07, 0], [.155, .2, .155], CRYSTAL, rotate=[0, 45, 0], mode="intersect"),
-                          box("c", [0, s+.07, 0], [.165, .11, .2], CRYSTAL, rotate=[0, 0, 45], mode="intersect"), box("top", [0, s+.11, 0], [.07, .014, .07], CRYSTAL, mode="sub")]),
-            cyl("waist", [0, s+.034, 0], .022, .02, CRYSTAL)]
-    return ("Mass: square crystal body, sloped shoulders, round neck with a collar and lip, an octagon-cut block stopper. Cut: a fan of V grooves and two lines on each face, the mouth. Modelled twice life size.",
+    stop = [cyl("plug", [0, s, 0], .028, .07, CRYSTAL, round=.2), cyl("waist", [0, s+.034, 0], .022, .02, CRYSTAL),
+            grp("block", [box("a", [0, s+.078, 0], [.13, .076, .13], CRYSTAL), box("plan", [0, s+.078, 0], [.158, .2, .158], CRYSTAL, rotate=[0, 45, 0], mode="intersect"),
+                          box("lr", [0, s+.078, 0], [.119, .119, .2], CRYSTAL, rotate=[0, 0, 45], mode="intersect"),
+                          box("fb", [0, s+.078, 0], [.2, .119, .119], CRYSTAL, rotate=[45, 0, 0], mode="intersect")])]
+    return ("Mass: square crystal body, sloped shoulders, round neck with a collar and lip, an octagon-cut block stopper. Cut: a fan of nine V grooves and a diamond-cut band on each face, the mouth. Modelled twice life size.",
             T("decanter", ["whisky decanter", "crystal decanter", "bottle", "carafe"], {"Glass": M("clear_glass", hollow=True), "Glass_stopper": M("clear_glass")}, setting=("home", "tavern"), scale=2,
               sockets={"wine": {"for": "wine", "at": [0, .19, 0], "size": .19}}, parts={"stopper": {"layers": ["Glass_stopper"], "joint": "loose"}}),
             [L("Glass", gl, .08), L("Glass_stopper", stop, .08)])
@@ -413,12 +416,13 @@ def inkstand():
     for side, sx in (("left", -1), ("right", 1)):
         x = .112*sx
         gl.append(grp(f"well_{side}", [box("cube", [x, .077, -.012], [.078, .068, .078], CRYSTAL, round=.12), cyl("neck", [x, .114, -.012], .022, .016, CRYSTAL),
-                                      box("window", [x, .075, .03], [.046, .04, .01], "#3a4356", mode="sub")]))
+                                      box("bore", [x, .08, -.012], [.056, .052, .056], "#a9c4c8", mode="sub", round=.1),
+                                      cyl("mouth", [x, .115, -.012], .014, .04, "#a9c4c8", mode="sub")]))
         caps.append([cyl("cap", [x, .128, -.012], .029, .018, BRASS, round=.15), torus("edge", [0, 0, 0], .027, .0045, GOLD, blend=0), ball("top", [x, .136, -.012], [.036, .012, .036], BRASS)])
         caps[-1][1]["at"] = [x, .121, -.012]
     return ("Mass: black marble slab on four brass feet, two square glass wells with brass caps, an empty turned pen holder between them, a pen groove and a brass inlay line.",
-            T("inkwell", ["inkstand", "desk set", "ink wells", "pen stand"], {"Marble": M("marble", "polished"), "Brass": M("brass", "polished"), "Glass": M("clear_glass", hollow=True), "Brass_cap_left": M("brass", "polished"), "Brass_cap_right": M("brass", "polished")},
-              setting=("office", "library"), sockets={f"ink_{n}": {"for": "ink", "at": [x, .085, -.012], "size": .055} for n, x in (("left", -.112), ("right", .112))},
+            T("inkwell", ["inkstand", "desk set", "ink wells", "pen stand"], {"Marble": M("marble", "polished"), "Brass": M("brass", "polished"), "Glass": M("clear_glass"), "Brass_cap_left": M("brass", "polished"), "Brass_cap_right": M("brass", "polished")},
+              setting=("office", "library"), sockets={f"ink_{n}": {"for": "ink", "at": [x, .09, -.012], "size": .05} for n, x in (("left", -.112), ("right", .112))},
               parts={f"cap_{n}": {"layers": [f"Brass_cap_{n}"], "joint": "loose"} for n in ("left", "right")}),
             [L("Marble", mb, .18), L("Brass", br, .3, 1), L("Glass", gl, .08), L("Brass_cap_left", caps[0], .3, 1), L("Brass_cap_right", caps[1], .3, 1)])
 
@@ -489,12 +493,13 @@ def write(name):
     path, f = D[name]
     cdir = ROOT / "art_deco/props" / path / "candidates"; cdir.mkdir(exist_ok=True)
     about, tags, layers = f()
-    mine = [p for p in sorted(cdir.glob("c*.json")) if MARK in p.read_text(encoding="utf-8")]
+    mark = " (ad_p1 r2)" if name in ROUND2 else MARK
+    mine = [p for p in sorted(cdir.glob("c*.json")) if mark in p.read_text(encoding="utf-8")]
     if mine:
         out = mine[0]
     else:
         out = cdir / f"c{max([int(p.stem[1:]) for p in cdir.glob('c*.json')], default=0)+1:02d}.json"
-    out.write_text(json.dumps({"about": about+MARK, "tags": tags, "layers": layers}), encoding="utf-8")
+    out.write_text(json.dumps({"about": about+mark, "tags": tags, "layers": layers}), encoding="utf-8")
     print(f"art_deco/props/{path}:{out.stem}")
 
 
