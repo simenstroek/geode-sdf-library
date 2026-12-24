@@ -53,7 +53,7 @@ def bracket_painted():
     A = 9; yc, h, d = .83, .20, .17
     arm = lambda n, kids: grp(n, kids, at=[0, yc, 0], rotate=[0, 0, A])
     ag = [box("beam", [.45, 0, 0], [1.20, h, d], GREEN, round=.04)]
-    ar = [box("head", [1.075, 0, 0], [.07, h+.03, d+.02], RED, round=.08), box("top_line", [.45, h/2, 0], [1.20, .022, d+.006], RED)]
+    ar = [box("head", [1.075, 0, 0], [.07, h+.03, d+.02], RED, round=.08), box("top_line", [.45, h/2, d/2-.012], [1.20, .016, .030], RED, mirror="z")]
     aw = [box("head_line", [1.09, 0, 0], [.014, h-.04, d+.026], WHITE)]
     ab, ap, ao, ak = [], [], [], []
     for i, (x, c) in enumerate(((.255, "r"), (.300, "w"), (.345, "b"), (.393, "p"), (.438, "o"), (.485, "r"), (.528, "b"))):
@@ -97,7 +97,7 @@ def bracket_painted():
 def octa(n, at, lx, h, d, c, cut=.045, **k):
     """A beam along x with chamfered long edges."""
     q = (h+d)/2-cut
-    return grp(n, [box("b", [0, 0, 0], [lx, h, d], c), box("ch", [0, 0, 0], [lx+.1, q*2**.5, q*2**.5], c, mode="intersect", rotate=[45, 0, 0])], at=list(at), **k)
+    return grp(n, [box("b", [0, 0, 0], [lx, h, d], c), box("ch", [0, 0, 0], [lx+.1, q*2**.5, q*2**.5], c, mode="intersect", rotate=[45, 0, 0])], at=list(at), **{x: v for x, v in k.items() if x != "round"})
 
 
 def beam_painted():
@@ -144,7 +144,7 @@ def beam_painted():
 def bracket_carved():
     wood = [box("stub", [0, .09, 0], [.21, .18, .21], W_D, bevel=.10),
             box("s1", [0, .21, 0], [.27, .07, .27], W), box("s2", [0, .28, 0], [.34, .08, .34], W, bevel=.12), box("s3", [0, .345, 0], [.28, .06, .28], W_D),
-            box("block", [0, .48, 0], [.22, .24, .22], W_D)]
+            box("block", [0, .48, 0], [.22, .24, .22], W)]
     beams, dark, carve = [], [], []
     h, d = .24, .17; yb = .76
     def side(n, rot):
@@ -161,7 +161,7 @@ def bracket_carved():
                        volute(f"c{s}", .375, .495, z, .050, 1.3, .014, W_L, a0=260, hand=-1),
                        spl(f"rim{s}", [(.56, .625, z, .016), (.55, .52, z, .018), (.46, .475, z, .018), (.40, .40, z, .018), (.30, .38, z, .018), (.245, .31, z, .018), (.14, .32, z, .018)], W_L),
                        spl(f"leaf{s}", [(.12, .60, z, .020), (.24, .575, z, .022), (.36, .615, z, .010)], W_L)]
-        beam = [box("beam", [.30, yb, 0], [.80, h, d], W, round=.03), box("top_plank", [.34, yb+h/2, 0], [.84, .035, d+.03], W),
+        beam = [box("beam", [.30, yb+.005, 0], [.80, h-.01, d], W_L, round=.025),
                 box("check", [.42, yb+.02, d/2], [.45, .009, .03], W_D, mode="sub"), box("check2", [.55, yb-.05, -d/2], [.40, .009, .03], W_D, mode="sub"),
                 box("end_chip", [.70, yb-h/2, d/2], [.06, .05, .05], W_D, mode="sub", rotate=[30, 40, 45])]
         wood.append(grp(n+"c", kids, rotate=rot)); dark.append(grp(n+"d", field, rotate=rot)); carve.append(grp(n+"r", ridges, rotate=rot)); beams.append(grp(n+"b", beam, rotate=rot))
@@ -180,9 +180,9 @@ def petal(n, x, y, z, ang, ln, wd, dp, c):
 
 def tile_end_lotus():
     r = .15; cy = r; zf = .12
-    barrel = [grp("barrel", [zc("o", 0, cy, -.09, .140, .40, T_D), zc("i", 0, cy, -.09, .108, .5, T_D, mode="sub"),
-                             box("low", [0, cy-.2, -.09], [.5, .4, .5], T_D, mode="sub")]),
-              grp("lip", [zc("o", 0, cy, -.275, .149, .035, T_D), zc("i", 0, cy, -.275, .115, .1, T_D, mode="sub"), box("low", [0, cy-.2, -.275], [.5, .4, .2], T_D, mode="sub")])]
+    barrel = [grp("barrel", [zc("o", 0, cy, -.02, .142, .26, T), zc("i", 0, cy, -.02, .110, .4, T_D, mode="sub"),
+                             box("low", [0, cy-.2, -.02], [.5, .4, .4], T_D, mode="sub")]),
+              grp("lip", [zc("o", 0, cy, -.145, .149, .035, T_D), zc("i", 0, cy, -.145, .116, .1, T_D, mode="sub"), box("low", [0, cy-.2, -.145], [.5, .4, .2], T_D, mode="sub")])]
     disc = [zc("disc", 0, cy, zf, r, .065, T, round=.06), zc("recess", 0, cy, zf+.036, r-.024, .030, T_D, mode="sub")]
     face = zf+.020
     pet, inner = [], []
@@ -257,7 +257,7 @@ def tile_ridge_dragon():
     for n, (px, py), ds in (("claw", (-.135, .175), ((-.035, .022), (-.042, -.008), (-.022, -.032))), ("foot", (.035, .095), ((-.034, .018), (-.040, -.006), (-.018, -.020)))):
         drg += [spl(f"{n}{i}", [(px, py, z+.008, .011), (px+dx, py+dy, z+.006, .010)], G) for i, (dx, dy) in enumerate(ds)]
     pts = [(-.035, .235), (-.040, .200), (-.022, .170), (.005, .150), (.040, .146), (.075, .150), (.103, .174), (.125, .202), (.152, .222), (.183, .215)]
-    drg += [ball(f"scale{i}", [x, y, z+.032-i*.0012], [.030, .030, .016], T) for i, (x, y) in enumerate(pts)]
+    drg += [ball(f"scale{i}", [x, y, z+.032-i*.0012], [.024, .024, .010], G) for i, (x, y) in enumerate(pts)]
     drg += [spl(f"fin{i}", [(x, y, z, .012), (x+dx, y+dy, z, .010)], G) for i, (x, y, dx, dy) in enumerate(((-.070, .210, -.028, .000), (-.038, .128, -.018, -.024), (.045, .118, .004, -.030), (.140, .185, .022, -.022), (.165, .248, .006, .032)))]
     ring = [ball(f"knob{i}", [x, y, .040], [.022, .022, .018], T) for i, (x, y) in enumerate(())]
     layers = {"Plaque": plate, "Dragon": drg+ring}
@@ -354,10 +354,10 @@ def transom_carved():
     S_("end", [(.50, 0, r), (.70, 0, r*.9), (.80, 0, r*.8)])
     flower = []
     for i in range(10):
-        a = i*36+90; q = math.radians(a); ln = .125 if i % 5 == 0 else .11
-        flower.append(petal(f"p{i}", .082*math.cos(q), .082*math.sin(q), .008, a, ln, .062, .052, W_L))
-        flower.append(ball(f"rib{i}", [.085*math.cos(q), .085*math.sin(q), .032], [.075, .016, .016], W_L, rotate=[0, 0, a]))
-    flower += [zc("boss", 0, 0, .026, .068, .040, W_L, round=.3), zc("ring", 0, 0, .048, .045, .018, W_D, mode="sub"), zc("eye", 0, 0, .040, .030, .030, W, round=.4)]
+        a = i*36+90; q = math.radians(a); ln = .15 if i % 5 == 0 else .135
+        flower.append(petal(f"p{i}", .095*math.cos(q), .095*math.sin(q), .008, a, ln, .072, .052, W_L))
+        flower.append(ball(f"rib{i}", [.10*math.cos(q), .10*math.sin(q), .032], [.090, .017, .016], W_L, rotate=[0, 0, a]))
+    flower += [zc("boss", 0, 0, .026, .078, .040, W_L, round=.3), zc("ring", 0, 0, .048, .045, .018, W_D, mode="sub"), zc("eye", 0, 0, .040, .030, .030, W, round=.4)]
     carve = grp("carving", v+flower, at=[0, ym, z])
     back = [box("board", [0, ym, z-.050], [iw+.02, ih+.02, .02], "#38241a")]
     layers = [L("Wood", transom_frame(WW, H, f, dp), .75), L("Carving", inner+[carve], .65), L("Backing", back, .9)]
@@ -381,9 +381,9 @@ def door_lattice_double():
                  box("field", [cx, (yb+sw+panel_top-sw/2)/2, z+.014], [inner-.09, panel_top-sw*1.5-yb-.09, .020], W_L, round=.15)]
         gy0 = panel_top+sw/2; gh = top-gy0
         wood.append(box("upright", [cx, gy0+gh/2, z+.006], [.028, gh+.02, .030], W_L, repeat=lin(6, 1, 1, inner/7)))
-        sp = .072
-        for i, (cy, m) in enumerate(((top-.022-sp, 3), (gy0+gh*.50, 4), (gy0+.022+sp, 3))):
-            cyy = min(cy, top-sp) if i == 0 else cy
+        sp = .060
+        for i, (cy, m) in enumerate(((top-.030-1.5*sp, 4), (gy0+gh*.50, 5), (gy0+.030+1.5*sp, 4))):
+            cyy = cy
             wood.append(box(f"cross{i}", [cx, cyy, z+.002], [inner+.02, .028, .026], W_L, repeat=lin(1, m, 1, 0, sp, 0)))
         xr = cx-s*(lw/2-sw/2); yr = 1.08
         metal = [box("plate", [xr, yr, z+.038], [.048, .17, .014], IR, round=.2),

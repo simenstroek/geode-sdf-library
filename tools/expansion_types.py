@@ -192,7 +192,7 @@ tree_pohutukawa|plants|Pohutukawa in flower|5.0|gnarled leaning trunk, dark leav
 bush_flax_harakeke|plants|Flax bush|2.0|fan of long sword leaves, tall flower stalks
 driftwood_log|nature|Driftwood log|2.6|bleached, twisted, with a root plate and shells
 gong_war_pahu|instruments|Hanging wooden gong (pahu)|2.2|long hollowed slab hung from a frame, with a beater
-drum_canoe_anchor|fishing|Stone anchor with rope|.8|grooved boulder in plaited lashing, coil of rope
+anchor_stone_rope|fishing|Stone anchor with rope|.8|grooved boulder in plaited lashing, coil of rope
 bread_rewena|food|Rewena bread and butter|.35|round potato bread, cut, on a flax mat
 """,
 "first_nations": """

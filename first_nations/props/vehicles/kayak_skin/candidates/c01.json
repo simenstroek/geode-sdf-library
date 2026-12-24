@@ -1,0 +1,671 @@
+{
+ "about": "Mass: a long slim hull, pointed both ends, round bilge, a little rocker and a low crowned deck, the ends drawn out into upturned tips. Cut: the cockpit hole, stitched seams along deck and keel and across the skins. Added: a wooden coaming ring laced to the deck, hide deck straps with bone toggles fore and aft.",
+ "tags": {
+  "schema": 1,
+  "is": "kayak",
+  "aka": [
+   "skin boat",
+   "canoe",
+   "baidarka",
+   "boat",
+   "seal skin boat",
+   "paddle boat"
+  ],
+  "mount": "water",
+  "layers": {
+   "Hide": {
+    "material": "rawhide",
+    "hollow": true
+   },
+   "Wood": {
+    "material": "lumber"
+   },
+   "Leather": {
+    "material": "leather"
+   },
+   "Bone": {
+    "material": "bone"
+   }
+  },
+  "setting": [
+   "harbour",
+   "village"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Hide",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "hull",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "belly",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.33,
+        0
+       ],
+       "size": [
+        0.74,
+        4.7,
+        0.74
+       ],
+       "color": "#c9a876",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "pa",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -8.377258064516127
+       ],
+       "size": [
+        17.374516129032255,
+        3,
+        17.374516129032255
+       ],
+       "color": "#c9a876",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "pb",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        8.377258064516127
+       ],
+       "size": [
+        17.374516129032255,
+        3,
+        17.374516129032255
+       ],
+       "color": "#c9a876",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "rocker",
+       "brush": "cylinder",
+       "at": [
+        0,
+        9.0,
+        0
+       ],
+       "size": [
+        18.0,
+        3,
+        18.0
+       ],
+       "color": "#c9a876",
+       "round": 0,
+       "blend": 0.05,
+       "axis": "z",
+       "mode": "intersect"
+      },
+      {
+       "name": "deck",
+       "brush": "cylinder",
+       "at": [
+        0,
+        -0.26,
+        0
+       ],
+       "size": [
+        1.24,
+        6,
+        1.24
+       ],
+       "color": "#c9a876",
+       "round": 0,
+       "blend": 0.015,
+       "axis": "x",
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "horn1",
+     "points": [
+      [
+       1.95,
+       0.29,
+       0.0,
+       0.068
+      ],
+      [
+       2.24,
+       0.345,
+       0.0,
+       0.045
+      ],
+      [
+       2.46,
+       0.5,
+       0.0,
+       0.024
+      ]
+     ],
+     "color": "#c9a876",
+     "blend": 0.06,
+     "curvature": 1
+    },
+    {
+     "name": "horn-1",
+     "points": [
+      [
+       -1.95,
+       0.29,
+       0.0,
+       0.068
+      ],
+      [
+       -2.24,
+       0.345,
+       0.0,
+       0.045
+      ],
+      [
+       -2.46,
+       0.43,
+       0.0,
+       0.024
+      ]
+     ],
+     "color": "#c9a876",
+     "blend": 0.06,
+     "curvature": 1
+    },
+    {
+     "name": "seam_keel",
+     "brush": "cube",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      4.6,
+      0.5,
+      0.014
+     ],
+     "color": "#6e5030",
+     "round": 0,
+     "blend": 0.016,
+     "mode": "seam"
+    },
+    {
+     "name": "seam_deck",
+     "brush": "cube",
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      6,
+      0.014,
+      1
+     ],
+     "color": "#6e5030",
+     "round": 0,
+     "blend": 0.016,
+     "mode": "seam"
+    },
+    {
+     "name": "seam_cross",
+     "brush": "cube",
+     "at": [
+      0.8,
+      0.2,
+      0
+     ],
+     "size": [
+      0.014,
+      1,
+      1
+     ],
+     "color": "#6e5030",
+     "round": 0,
+     "blend": 0.016,
+     "mode": "seam"
+    },
+    {
+     "name": "seam_cross2",
+     "brush": "cube",
+     "at": [
+      -0.95,
+      0.2,
+      0
+     ],
+     "size": [
+      0.014,
+      1,
+      1
+     ],
+     "color": "#6e5030",
+     "round": 0,
+     "blend": 0.016,
+     "mode": "seam"
+    },
+    {
+     "name": "seam_cross3",
+     "brush": "cube",
+     "at": [
+      1.55,
+      0.2,
+      0
+     ],
+     "size": [
+      0.014,
+      1,
+      1
+     ],
+     "color": "#6e5030",
+     "round": 0,
+     "blend": 0.016,
+     "mode": "seam"
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      -0.15,
+      0.42,
+      0
+     ],
+     "size": [
+      0.43,
+      0.4,
+      0.43
+     ],
+     "color": "#2c2018",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "coaming",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        -0.15,
+        0.375,
+        0
+       ],
+       "size": [
+        0.53,
+        0.085,
+        0.53
+       ],
+       "color": "#7a4a2c",
+       "round": 0.5,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        -0.15,
+        0.375,
+        0
+       ],
+       "size": [
+        0.424,
+        0.3,
+        0.424
+       ],
+       "color": "#2c2018",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Leather",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lacing",
+     "at": [
+      -0.15,
+      0.348,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "st",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04,
+        0.05,
+        0.055
+       ],
+       "color": "#5a3c24",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "radial": 16,
+        "radius": 0.282,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "strap55",
+     "points": [
+      [
+       0.55,
+       0.3011,
+       0.2721,
+       0.016
+      ],
+      [
+       0.55,
+       0.349,
+       0.1521,
+       0.016
+      ],
+      [
+       0.55,
+       0.37,
+       0.0,
+       0.016
+      ],
+      [
+       0.55,
+       0.349,
+       -0.1521,
+       0.016
+      ],
+      [
+       0.55,
+       0.3011,
+       -0.2721,
+       0.016
+      ]
+     ],
+     "color": "#5a3c24",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "strap95",
+     "points": [
+      [
+       0.95,
+       0.3157,
+       0.2398,
+       0.016
+      ],
+      [
+       0.95,
+       0.3533,
+       0.1341,
+       0.016
+      ],
+      [
+       0.95,
+       0.37,
+       0.0,
+       0.016
+      ],
+      [
+       0.95,
+       0.3533,
+       -0.1341,
+       0.016
+      ],
+      [
+       0.95,
+       0.3157,
+       -0.2398,
+       0.016
+      ]
+     ],
+     "color": "#5a3c24",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "strap-75",
+     "points": [
+      [
+       -0.75,
+       0.3077,
+       0.2581,
+       0.016
+      ],
+      [
+       -0.75,
+       0.351,
+       0.1443,
+       0.016
+      ],
+      [
+       -0.75,
+       0.37,
+       0.0,
+       0.016
+      ],
+      [
+       -0.75,
+       0.351,
+       -0.1443,
+       0.016
+      ],
+      [
+       -0.75,
+       0.3077,
+       -0.2581,
+       0.016
+      ]
+     ],
+     "color": "#5a3c24",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "strap-114",
+     "points": [
+      [
+       -1.15,
+       0.3247,
+       0.2172,
+       0.016
+      ],
+      [
+       -1.15,
+       0.356,
+       0.1214,
+       0.016
+      ],
+      [
+       -1.15,
+       0.37,
+       0.0,
+       0.016
+      ],
+      [
+       -1.15,
+       0.356,
+       -0.1214,
+       0.016
+      ],
+      [
+       -1.15,
+       0.3247,
+       -0.2172,
+       0.016
+      ]
+     ],
+     "color": "#5a3c24",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "line1",
+     "points": [
+      [
+       0.55,
+       0.372,
+       0.09,
+       0.012
+      ],
+      [
+       0.95,
+       0.372,
+       0.07,
+       0.012
+      ]
+     ],
+     "color": "#5a3c24",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "line-1",
+     "points": [
+      [
+       0.55,
+       0.372,
+       -0.09,
+       0.012
+      ],
+      [
+       0.95,
+       0.372,
+       -0.07,
+       0.012
+      ]
+     ],
+     "color": "#5a3c24",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Bone",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "toggle55",
+     "brush": "cylinder",
+     "at": [
+      0.55,
+      0.382,
+      0.07
+     ],
+     "size": [
+      0.044,
+      0.09,
+      0.044
+     ],
+     "color": "#dccfae",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "toggle95",
+     "brush": "cylinder",
+     "at": [
+      0.95,
+      0.382,
+      0.07
+     ],
+     "size": [
+      0.044,
+      0.09,
+      0.044
+     ],
+     "color": "#dccfae",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "toggle-75",
+     "brush": "cylinder",
+     "at": [
+      -0.75,
+      0.382,
+      0.07
+     ],
+     "size": [
+      0.044,
+      0.09,
+      0.044
+     ],
+     "color": "#dccfae",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "toggle-114",
+     "brush": "cylinder",
+     "at": [
+      -1.15,
+      0.382,
+      0.07
+     ],
+     "size": [
+      0.044,
+      0.09,
+      0.044
+     ],
+     "color": "#dccfae",
+     "round": 0.6,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  }
+ ]
+}

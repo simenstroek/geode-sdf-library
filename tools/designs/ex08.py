@@ -313,7 +313,7 @@ def gong_war_pahu():
 
 
 # ================================================================ 8 anchor
-def drum_canoe_anchor():
+def anchor_stone_rope():
     rn = random.Random(31); C = "#66695f"; CD = "#4a4c45"
     cx, cz = -.17, 0; cy = .215; a, b, c = .235, .225, .185
     rock = [ball("core", [cx, cy, cz], [2*a, 2*b, 2*c], C), box("sit", [cx, .08, cz], [.30, .16, .25], C, round=.7, blend=.05)]
@@ -636,7 +636,7 @@ def bannock_pan():
 
 
 TYPES = {"statue_whale_rider": "maori/props/statues", "carving_manaia_door": "maori/props/statues", "storage_pit_kumara": "maori/architecture/buildings", "cooking_house": "maori/architecture/buildings",
-         "stone_mauri_garden": "maori/props/garden", "garden_kumara_mounds": "maori/props/farming", "gong_war_pahu": "maori/props/instruments", "drum_canoe_anchor": "maori/props/fishing", "bread_rewena": "maori/props/food",
+         "stone_mauri_garden": "maori/props/garden", "garden_kumara_mounds": "maori/props/farming", "gong_war_pahu": "maori/props/instruments", "anchor_stone_rope": "maori/props/fishing", "bread_rewena": "maori/props/food",
          "tree_kauri": "maori/props/plants", "tree_pohutukawa": "maori/props/plants", "bush_flax_harakeke": "maori/props/plants", "driftwood_log": "maori/props/nature",
          "kayak_skin": "first_nations/props/vehicles", "lamp_stone_oil": "first_nations/props/lighting", "tree_cedar_giant": "first_nations/props/plants", "bannock_pan": "first_nations/props/food"}
 
