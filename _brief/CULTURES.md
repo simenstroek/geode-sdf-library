@@ -68,6 +68,7 @@ The types with an empty `cells` in their `type.json` have no reference: the brie
 - Faces are small, so keep them simple and firm: brow, eye sockets with lids, nose, lips, chin, hair as a mass with grooves. Dignified people, no caricature. Skin, cloth, hair, metal and leather are layers of their own. Figures stand on their own feet; a thin base only where one is needed.
 - Animals: look for the real skeleton: shoulder blade, elbow, the backward hock, the belly line, the neck coming out of the chest. Fur is a few large tufts and grooves, not spikes.
 - Rigs: `tools/designs/beasts.py` (animals) and `tools/designs/people.py` (people); read their docstrings. The body layer of a furred animal has material `furred_body`, of a bird `feathered_body`, eyes `flesh`, bare animal skin `flesh`, a person's `skin` and `hair`; `fur` is only for loose fur and pelts.
+- Weight: clothes, cloaks, hats, bags, sails, kites, mail and sheet metal are shells round something: tag those layers `hollow: true`, or a skirt weighs 100 kg. A dressed adult should come out at 60 to 110 kg.
 - Tag `depicts` only on statues, masks and models: a living person or animal `is` one (`is`: `warrior`, `bear`).
 
 ## Last check before the report
