@@ -211,7 +211,7 @@ def dbody(path, P, hand=1, z=0., step=1.0, t0=.1, fin=1.45, belly=1.15, tuft=Tru
     if tuft:
         p, d, o = at(end-.01); q = p[:3]+np.array([0, 0, .02])
         for j, (a, l) in enumerate(((-48, .17), (-8, .25), (34, .20))):
-            v, w = d*cos(a)+o*sin(a), d*cos(a+30)+o*sin(a+30); out += lock(f"tail{j}", [q-d*.05, q+v*l*.5, q+v*l*.5+w*l*.55], .042, P, side=(0, 0, 1))
+            v, w = d*cos(a)+o*sin(a), d*cos(a+30)+o*sin(a+30); out += lock(f"tail{j}", [q-d*.05, q+v*l*.5, q+v*l*.5+w*l*.55], .042, P, line=False)
     return out
 def dleg(n, pts, aim, P, r=.105, z=.03, cl=.17, elbow=None, thumb=1):
     """Leg in relief: haunch, shank, ankle and a palm with five hooked claws. pts: hip, knee, ankle, palm in xy. aim: which way the palm points (degrees)."""
@@ -244,16 +244,16 @@ def pearl(n, x, y, r, P, flames=(100, 40, 160)):
     return k
 
 def tile_end_dragon():
-    P = DR; RO, sc = .20, .150
-    plate = [cyl("disc", [0, 0, 0], RO, .075, OCH, axis="z", round=.12), cyl("field", [0, 0, .035], .152, .046, "#8a5614", axis="z", mode="sub"), grp("moulding", [cyl("o", [0, 0, .026], .156, .012, OCH_D, axis="z"), cyl("i", [0, 0, .026], .149, .1, OCH_D, axis="z", mode="sub")]),
-             grp("rim_joints", [grp("ray", [box("j", [0, .178, .04], [.0025, .036, .2], "#7d5015")], repeat=None) if 0 else box("j", [0, 0, .12], [.0025, .5, .2], "#7d5015", rotate=[0, 0, 22.5*i]) for i in range(8)]+[cyl("keep", [0, 0, .1], .158, .5, OCH, axis="z", mode="sub")], mode="seam", blend=.0022)]
+    P = DR; RO, sc = .20, .161
+    plate = [cyl("disc", [0, 0, 0], RO, .075, OCH, axis="z", round=.12), cyl("field", [0, 0, .035], .163, .046, "#8a5614", axis="z", mode="sub"), grp("moulding", [cyl("o", [0, 0, .026], .167, .012, OCH_D, axis="z"), cyl("i", [0, 0, .026], .160, .1, OCH_D, axis="z", mode="sub")]),
+             grp("rim_joints", [grp("ray", [box("j", [0, .178, .04], [.0025, .036, .2], "#7d5015")], repeat=None) if 0 else box("j", [0, 0, .12], [.0025, .5, .2], "#7d5015", rotate=[0, 0, 22.5*i]) for i in range(8)]+[cyl("keep", [0, 0, .1], .169, .5, OCH, axis="z", mode="sub")], mode="seam", blend=.0022)]
     path = [(.02, .30, .115), (.28, .27, .130), (.56, .13, .145), (.63, -.10, .150), (.44, -.27, .150), (.14, -.25, .150), (-.18, -.17, .148), (-.47, -.18, .142), (-.64, -.36, .130), (-.52, -.60, .116), (-.26, -.70, .100), (.04, -.735, .084), (.32, -.695, .066), (.54, -.56, .046), (.66, -.42, .026)]
     k = [grp("Body", dbody(path, P, 1, -.01, t0=.24, fl=-.03)), *dleg("fore", [(.50, .22), (.76, .24), (.80, .42), (.70, .56)], 105, P), *dleg("fore2", [(-.02, .06), (-.34, .03), (-.58, .13), (-.68, .30)], 100, P, elbow=200),
-         *dleg("hind", [(-.10, -.24), (.02, -.46), (.24, -.50), (.36, -.47)], 5, P, r=.090, cl=.14), cloud("cloud0", -.79, -.12, .62, P, -80), cloud("cloud1", .72, -.32, .50, P, 100, tail=False)]
+         *dleg("hind", [(-.10, -.24), (.02, -.46), (.24, -.50), (.36, -.47)], 5, P, r=.090, cl=.14), cloud("cloud0", -.80, .01, .80, P, -90, tail=False)]
     k += [grp("Head", [grp("h", dhead(P, .50, "fan"), rotate=[-6, 0, 0])], at=[-.02, .47, .13], size=.80), *pearl("pearl", -.66, .62, .075, P, (150, 95))]
     body = plate+[grp("Dragon", [q for q in k if q]+[box("behind", [0, 0, -1.08], [4, 4, 2], P["G"], mode="sub")], at=[0, 0, .016], size=sc)]
     about = ("Mass: a thick glazed disc with a raised jointed rim, a moulding and a deep sunk field, standing on its edge. Relief: one dragon in an S that fills the field: face to the front in the upper half with horns, fan of flame locks, whiskers and beard; "
-             "a body that keeps its thickness and tapers only at the tail, rows of tilted scales, belly plates on the inner edge, fin on the back, three legs in sight with five claws each, a flaming pearl, two clouds. Modelled 2 times life size.")
+             "a body that keeps its thickness and tapers only at the tail, rows of tilted scales, belly plates on the inner edge, fin on the back, three legs in sight with five claws each, a flaming pearl, a cloud. Modelled 2 times life size.")
     return about, tags("tile_end", ["dragon tile", "eave tile", "roof tile end", "dragon medallion", "chinese plaque", "wadang"], "surface", {"Tile": M("roof_tile", finish=["glazed"])}, scale=2, setting=["temple", "palace"], depicts="dragon"), [L("Tile", [grp("Standing", body, at=[0, RO-.004, 0]), floor("#8a5614", 1)], .3)]
 
 MB = dict(C="#d3d0c8", G="#8b877c", D="#dcd9d1", E="#e3e0d8", F="#aeaaa0")
@@ -309,7 +309,7 @@ def ridge_corner_dragon():
     out = [slopes, grp("RidgeCut", [ridge, bx("back", -.4, .4, -.2, 1.2, zb+.03, .2, OCH, mode="intersect")]), *ped, grp("Neck", neck), head]
     about = ("Eave corner of a hip roof: two tiled slopes (25 degrees, pitch .30, rolls .072 as on roof_grey_tile) meet under the hip ridge, which runs along z and ends at the corner in a square block with a disc and a dragon head. The eaves run back from the corner at 45 degrees on both sides: turn the piece 45 degrees to fit a square building; "
              "each eave is .60 long and cut square. One slope built and mirrored. Head in the round on a scaled neck: open jaws with fangs and tongue, eyes under a lumpy brow, branched horns, five flame locks a side, whiskers and beard.")
-    return about, tags("roof_corner", ["dragon head", "hip ridge", "eave corner", "ridge dragon", "roof dragon", "chinese roof"], "roof", {"Tile": M("roof_tile", finish=["glazed"])}, setting=["temple", "palace"], depicts="dragon"), [L("Tile", [grp("All", out, at=[0, .0, .42])], .3)]
+    return about, tags("roof_corner", ["dragon head", "hip ridge", "eave corner", "ridge dragon", "roof dragon", "chinese roof"], "roof", {"Tile": M("roof_tile", finish=["glazed"])}, setting=["temple", "palace"], depicts="dragon"), [L("Tile", [grp("All", out, at=[0, -.006, .42])], .3)]
 
 # ================================================================ writing
 TYPES = {"dougong": "brackets", "dougong_corner": "brackets", "bracket_hanging_post": "brackets", "dougong_painted": "brackets", "tile_end_dragon": "roofs", "ridge_corner_dragon": "roofs", "floor_dragon_medallion": "floors"}
