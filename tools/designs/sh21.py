@@ -370,7 +370,7 @@ def mat_reed():
     n = 27
     for i in range(n):
         z = -.66+i*1.32/(n-1)
-        reeds.append(rod(f"reed{i}", (-.74+rn.uniform(-.06, .03), .045, z), (.74+rn.uniform(-.03, .06), .045, z+rn.uniform(-.006, .006)), .022, C[(i*3+rn.randrange(2)) % 4], .4))
+        reeds.append(rod(f"reed{i}", (-.74+rn.uniform(-.06, .03), .045, z), (.74+rn.uniform(-.03, .06), .045, z+rn.uniform(-.006, .006)), .019, C[(i*3+rn.randrange(2)) % 4], .4))
     for i, x in enumerate((-.62, .62)):
         reeds.append(rod(f"batten{i}", (x, .052, -.76), (x, .052, .76), .036, "#a8854a", .25))
         for j in range(9):
@@ -389,7 +389,7 @@ def forked(n, x, z, h, seed, r=.075, axis="z"):
     k = [spl("shaft", [(x, -.03, z, r*1.05), (x+j(), h*.35, z+j(), r*.9), (x+j(), h*.68, z+j(), r*.95), (x, h-.22, z, r*.9)], c)]
     for s in (-1, 1):
         dx, dz = (0, s) if axis == "z" else (s, 0)
-        k.append(spl(f"tine{s}", [(x, h-.34, z, r*.8), (x+dx*.09, h-.14, z+dz*.09, r*.62), (x+dx*.13, h+.10, z+dz*.13, r*.5)], c, .03))
+        k.append(spl(f"tine{s}", [(x, h-.34, z, r*.8), (x+dx*.13, h-.14, z+dz*.13, r*.62), (x+dx*.2, h+.12, z+dz*.2, r*.5)], c, .03))
     return grp(n, k)
 
 
@@ -468,10 +468,12 @@ def doorway_stone_low():
             box("lean_l", [-1.11, 1.0, 0], [.5, 2.4, 1], A, rotate=[0, 0, -10], mode="sub", blend=.06), box("lean_r", [1.11, 1.0, 0], [.5, 2.4, 1], A, rotate=[0, 0, 10], mode="sub", blend=.06),
             box("floor", [0, -1, 0], [4, 2, 2], A, mode="sub"),
             bx("hole", -.36, .36, -.2, 1.12, -.6, .6, Ad, .02, mode="sub", blend=.02)]
-    for i in range(16):
-        x = rn.choice([-1, 1])*rn.uniform(.45, .68); y = rn.uniform(.55, 1.4); z = .27 if i % 2 else -.27
-        body.append(ball(f"dent{i}", R([x, y, z]), R([rn.uniform(.1, .2), rn.uniform(.06, .12), .05]), Ad, mode="sub", blend=.02))
-    st = []; C = ["#b0a089", "#9e907c", "#bcab90", "#a89880"]
+    for i in range(18):
+        x = rn.choice([-1, 1])*rn.uniform(.45, .62); y = rn.uniform(.6, 1.4); z = .26 if i % 2 else -.26
+        body.append(ball(f"clod{i}", R([x, y, z]), R([rn.uniform(.1, .24), rn.uniform(.07, .14), .07]), ["#b48b62", A, "#c69a6e"][i % 3], blend=.015))
+    for i, (x, y) in enumerate(((-.3, 1.34), (.12, 1.40), (.45, 1.28))):
+        body.append(spl(f"crack{i}", [(x, y, .27, .012), (x+.04, y-.09, .272, .012), (x+.02, y-.17, .27, .01)], "#7d5a3b", mode="sub"))
+    st = []; C = ["#c2a884", "#ab9272", "#cdb590", "#b69b7a"]
     for side in (-1, 1):
         for face in (1, -1):
             y = 0
@@ -480,7 +482,7 @@ def doorway_stone_low():
                 for k in range(m):
                     w = rn.uniform(.18, .26)*(1.25 if m == 1 else 1)
                     if j == 1 and k == 0: w *= .8
-                    st.append(lump(f"st{side}{face}{j}{k}", [side*(x+w/2), y+h/2, face*(.265-.012*j)], [w-.008, h-.006, .15], C[rn.randrange(4)], rn))
+                    st.append(lump(f"st{side}{face}{j}{k}", [side*(x+w/2), y+h/2, face*(.265-.012*j)], [w+.005, h+.012, .17], C[rn.randrange(4)], rn, .85, 10))
                     x += w
                 y += h
     wood = [bx("jamb_l", -.40, -.30, 0, 1.14, .14, .33, "#8a6440", .12), bx("jamb_r", .30, .40, 0, 1.14, .14, .33, "#946e48", .12),
@@ -494,16 +496,16 @@ def doorway_stone_low():
 @design(NA+"walls/wall_sandstone")
 def wall_sandstone():
     rn = random.Random(46); C = ["#b7a083", "#a9937a", "#c5ad8c", "#9f8c74", "#b59877"]
-    hs = [.27, .14, .25, .22, .12, .27, .15, .24, .23, .13, .26, .14, .25, .23]
+    hs = [.3, .15, .27, .26, .13, .31, .16, .27, .14, .29, .27, .25]
     k = 3.0/sum(hs); y = 0; st = []
     for j, h in enumerate(hs):
         h *= k; x = -1.5; i = 0
         while x < 1.5-.001:
             w = rn.uniform(.24, .5) if h > .18 else rn.uniform(.18, .36)
             if 1.5-(x+w) < .17: w = 1.5-x
-            zf, zb = .245+rn.uniform(-.022, .012), .245+rn.uniform(-.022, .012)
+            zf, zb = .235+rn.uniform(-.045, .028), .235+rn.uniform(-.045, .028)
             end = x <= -1.499 or x+w >= 1.499
-            st.append(box(f"s{j}_{i}", R([x+w/2, y+h/2, (zf-zb)/2]), R([w-.012 if not end else w+.04, h-.012, zf+zb]), C[rn.randrange(5)], round=.36, rotate=[0, 0, 0 if end else r4(rn.uniform(-1.8, 1.8))]))
+            st.append(box(f"s{j}_{i}", R([x+w/2, y+h/2, (zf-zb)/2]), R([w-.022 if not end else w+.04, h-.018-(0 if end else rn.uniform(0, .025)), zf+zb]), C[rn.randrange(5)], round=.55, rotate=[0, 0 if end else r4(rn.uniform(-2.5, 2.5)), 0 if end else r4(rn.uniform(-3.5, 3.5))]))
             x += w; i += 1
         y += h
     core = [bx("core", -1.5, 1.5, 0, 2.95, -.17, .17, "#7b6a55")]
@@ -520,7 +522,7 @@ def steps_adobe():
         y0 = j*.24
         for i in range(len(cuts)-1):
             a, b = cuts[i], cuts[i+1]
-            k.append(box(f"b{j}{i}", R([(a+b)/2, y0+.12+rn.uniform(-.004, .004), (front-.66)/2+rn.uniform(-.008, .008)]), R([b-a-.006, .255, front+.66]), C[(i+j) % 3], round=.16, rotate=[0, r4(rn.uniform(-.7, .7)), 0]))
+            k.append(box(f"b{j}{i}", R([(a+b)/2, y0+.12+rn.uniform(-.004, .004), (front-.66)/2+rn.uniform(-.008, .008)]), R([b-a-.006, .255, front+.66]), C[(i+j) % 3], round=.28, rotate=[0, r4(rn.uniform(-.7, .7)), 0]))
     k.append(bx("fill", -.88, .88, 0, .22, -.64, .6, Cd))
     for i, (x, y, z) in enumerate(((-.62, .24, .68), (.2, .48, .24), (-.45, .72, -.2), (.7, .24, .5), (.4, .72, -.4), (-.2, .48, .1), (.55, .10, .68))):
         k.append(spl(f"crack{i}", [(x, y, z, .011), (x+.07, y-.035, z-.001, .012), (x+.09, y-.09, z, .01)], Cd, mode="sub"))
