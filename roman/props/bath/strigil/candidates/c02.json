@@ -1,0 +1,361 @@
+{
+ "about": "Mass: one bronze piece: a slotted loop handle, a neck and a crescent blade. Cut: the slot and the hollow channel along the blade. Added: two collars.",
+ "tags": {
+  "schema": 1,
+  "is": "strigil",
+  "aka": [
+   "bath scraper",
+   "scraper",
+   "skin scraper"
+  ],
+  "setting": [
+   "bath"
+  ],
+  "mount": "held",
+  "layers": {
+   "Bronze": {
+    "material": "bronze"
+   }
+  },
+  "scale": 2
+ },
+ "layers": [
+  {
+   "name": "Bronze",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "Handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0,
+        0.11,
+        0
+       ],
+       "size": [
+        0.092,
+        0.22,
+        0.028
+       ],
+       "color": "#8a6d3a",
+       "round": 0.45,
+       "blend": 0
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0.105,
+        0
+       ],
+       "size": [
+        0.046,
+        0.16,
+        0.1
+       ],
+       "color": "#8a6d3a",
+       "round": 0.45,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.27,
+      0
+     ],
+     "size": [
+      0.034,
+      0.15,
+      0.034
+     ],
+     "color": "#8a6d3a",
+     "round": 0,
+     "blend": 0.012
+    },
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.228,
+      0
+     ],
+     "size": [
+      0.054,
+      0.018,
+      0.054
+     ],
+     "color": "#a8874a",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "collar2",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.318,
+      0
+     ],
+     "size": [
+      0.05,
+      0.016,
+      0.05
+     ],
+     "color": "#a8874a",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "blade",
+     "at": [
+      0.13,
+      0.35,
+      0
+     ],
+     "blend": 0.008,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.324,
+        0.046,
+        0.324
+       ],
+       "color": "#a8874a",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        0.025,
+        0.0026276058816419104,
+        0
+       ],
+       "size": [
+        0.242,
+        1.046,
+        0.242
+       ],
+       "color": "#a8874a",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "from",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        12
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          0.324,
+          0
+         ],
+         "size": [
+          0.648,
+          0.648,
+          1.046
+         ],
+         "color": "#a8874a",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "to",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          0.324,
+          0
+         ],
+         "size": [
+          0.648,
+          0.648,
+          1.046
+         ],
+         "color": "#a8874a",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "channel",
+     "at": [
+      0.13,
+      0.35,
+      0.026
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.298,
+        0.044,
+        0.298
+       ],
+       "color": "#6d552c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        0.019826432069283396,
+        0.002083841980688912,
+        0
+       ],
+       "size": [
+        0.257,
+        1.044,
+        0.257
+       ],
+       "color": "#6d552c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "from",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        18
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          0.298,
+          0
+         ],
+         "size": [
+          0.596,
+          0.596,
+          1.044
+         ],
+         "color": "#6d552c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "to",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -6
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          0.298,
+          0
+         ],
+         "size": [
+          0.596,
+          0.596,
+          1.044
+         ],
+         "color": "#6d552c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

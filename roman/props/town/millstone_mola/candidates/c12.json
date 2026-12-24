@@ -1,0 +1,857 @@
+{
+ "about": "Pompeian donkey mill. Mass: round masonry table with a flour ledge, lava cone, hollow hourglass stone. Cut: both funnels, beam sockets, flour trough. Mirror: the wooden frame in x. Joints: handle beams socketed in the waist lugs, uprights and struts to a crossbeam that hangs on an iron spindle.",
+ "tags": {
+  "schema": 1,
+  "is": "millstone",
+  "mount": "ground",
+  "aka": [
+   "donkey mill",
+   "flour mill",
+   "mola",
+   "quern",
+   "grain mill"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town",
+   "shop",
+   "kitchen"
+  ],
+  "parts": {
+   "mill": {
+    "layers": [
+     "Basalt_mill",
+     "Wood_mill",
+     "Iron_mill"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     1.28,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "layers": {
+   "Stone": {
+    "material": "stone"
+   },
+   "Basalt": {
+    "material": "basalt"
+   },
+   "Basalt_mill": {
+    "material": "basalt"
+   },
+   "Wood_mill": {
+    "material": "oak"
+   },
+   "Iron_mill": {
+    "material": "iron"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "table",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.21,
+      0
+     ],
+     "size": [
+      1.44,
+      0.42,
+      1.44
+     ],
+     "color": "#a9a292",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "kerb",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.46,
+      0
+     ],
+     "size": [
+      1.6,
+      0.11,
+      1.6
+     ],
+     "color": "#8f8d84",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "trough",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.54,
+      0
+     ],
+     "size": [
+      1.38,
+      0.1,
+      1.38
+     ],
+     "color": "#8f8d84",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "footing",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.045,
+      0
+     ],
+     "size": [
+      1.56,
+      0.09,
+      1.56
+     ],
+     "color": "#8f8d84",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "courses",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.014,
+     "mode": "seam",
+     "children": [
+      {
+       "name": "bed",
+       "brush": "cube",
+       "at": [
+        0,
+        0.25,
+        0
+       ],
+       "size": [
+        2,
+        0.016,
+        2
+       ],
+       "color": "#6f695c",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "heads",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "repeat": {
+      "radial": 10,
+      "radius": 0.72,
+      "axis": "y"
+     },
+     "mode": "seam",
+     "children": [
+      {
+       "name": "j",
+       "brush": "cube",
+       "at": [
+        0,
+        0.17,
+        0
+       ],
+       "size": [
+        0.016,
+        0.16,
+        0.12
+       ],
+       "color": "#6f695c",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "heads2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "repeat": {
+      "radial": 9,
+      "radius": 0.72,
+      "axis": "y"
+     },
+     "mode": "seam",
+     "children": [
+      {
+       "name": "j",
+       "brush": "cube",
+       "at": [
+        0,
+        0.34,
+        0
+       ],
+       "size": [
+        0.016,
+        0.17,
+        0.12
+       ],
+       "color": "#6f695c",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Basalt",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "meta_foot",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.55,
+      0
+     ],
+     "size": [
+      0.94,
+      0.15,
+      0.94
+     ],
+     "color": "#5f635f",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "meta",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.89,
+      0
+     ],
+     "profile": [
+      [
+       0.43,
+       -0.29
+      ],
+      [
+       0.4,
+       -0.12
+      ],
+      [
+       0.32,
+       0.08
+      ],
+      [
+       0.19,
+       0.23
+      ],
+      [
+       0.05,
+       0.31
+      ],
+      [
+       0,
+       0.32
+      ]
+     ],
+     "color": "#5f635f",
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Basalt_mill",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "hourglass",
+     "brush": "lathe",
+     "at": [
+      0,
+      1.28,
+      0
+     ],
+     "profile": [
+      [
+       0.5,
+       -0.46
+      ],
+      [
+       0.48,
+       -0.4
+      ],
+      [
+       0.37,
+       -0.22
+      ],
+      [
+       0.285,
+       -0.07
+      ],
+      [
+       0.27,
+       0
+      ],
+      [
+       0.285,
+       0.07
+      ],
+      [
+       0.37,
+       0.22
+      ],
+      [
+       0.48,
+       0.4
+      ],
+      [
+       0.5,
+       0.46
+      ]
+     ],
+     "color": "#5f635f",
+     "blend": 0
+    },
+    {
+     "name": "rim_low",
+     "at": [
+      0,
+      0.86,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        1.03,
+        0.09,
+        1.03
+       ],
+       "color": "#5f635f",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.9099999999999999,
+        0.29000000000000004,
+        0.9099999999999999
+       ],
+       "color": "#5f635f",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "rim_high",
+     "at": [
+      0,
+      1.71,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        1.03,
+        0.09,
+        1.03
+       ],
+       "color": "#5f635f",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.8899999999999999,
+        0.29000000000000004,
+        0.8899999999999999
+       ],
+       "color": "#5f635f",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "funnel_top",
+     "brush": "lathe",
+     "at": [
+      0,
+      1.6,
+      0
+     ],
+     "profile": [
+      [
+       0.02,
+       -0.22
+      ],
+      [
+       0.14,
+       -0.1
+      ],
+      [
+       0.29,
+       0.04
+      ],
+      [
+       0.43,
+       0.18
+      ]
+     ],
+     "color": "#484b48",
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "funnel_low",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.97,
+      0
+     ],
+     "profile": [
+      [
+       0.465,
+       -0.19
+      ],
+      [
+       0.41,
+       -0.06
+      ],
+      [
+       0.31,
+       0.1
+      ],
+      [
+       0.18,
+       0.23
+      ],
+      [
+       0.02,
+       0.31
+      ]
+     ],
+     "color": "#484b48",
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "waist_band",
+     "at": [
+      0,
+      1.28,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.6060000000000001,
+        0.15,
+        0.6060000000000001
+       ],
+       "color": "#5f635f",
+       "round": 0.25,
+       "blend": 0,
+       "axis": "y"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.506,
+        0.35,
+        0.506
+       ],
+       "color": "#5f635f",
+       "round": 0,
+       "blend": 0,
+       "axis": "y",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "lugs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "lug",
+       "brush": "cube",
+       "at": [
+        0.31,
+        1.28,
+        0
+       ],
+       "size": [
+        0.14,
+        0.21,
+        0.23
+       ],
+       "color": "#5f635f",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "socket",
+       "brush": "cube",
+       "at": [
+        0.36,
+        1.28,
+        0
+       ],
+       "size": [
+        0.2,
+        0.115,
+        0.115
+       ],
+       "color": "#484b48",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_mill",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bar",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "handle",
+       "brush": "cube",
+       "at": [
+        0.61,
+        1.28,
+        0
+       ],
+       "size": [
+        0.64,
+        0.105,
+        0.105
+       ],
+       "color": "#8f5d38",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "grip",
+       "brush": "cylinder",
+       "at": [
+        0.93,
+        1.28,
+        0
+       ],
+       "size": [
+        0.088,
+        0.12,
+        0.088
+       ],
+       "color": "#8f5d38",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "upright",
+       "brush": "cube",
+       "at": [
+        0.62,
+        1.55,
+        0
+       ],
+       "size": [
+        0.09,
+        0.7,
+        0.085
+       ],
+       "color": "#7a4a2c",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "strut",
+       "brush": "cube",
+       "at": [
+        0.5,
+        1.77,
+        0
+       ],
+       "size": [
+        0.055,
+        0.36,
+        0.06
+       ],
+       "color": "#4a2f20",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      },
+      {
+       "name": "peg",
+       "brush": "cylinder",
+       "at": [
+        0.62,
+        1.28,
+        0.06
+       ],
+       "size": [
+        0.048,
+        0.04,
+        0.048
+       ],
+       "color": "#4a2f20",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "peg2",
+       "brush": "cylinder",
+       "at": [
+        0.62,
+        1.86,
+        0.06
+       ],
+       "size": [
+        0.048,
+        0.04,
+        0.048
+       ],
+       "color": "#4a2f20",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "crossbeam",
+     "brush": "cube",
+     "at": [
+      0,
+      1.87,
+      0
+     ],
+     "size": [
+      1.44,
+      0.1,
+      0.11
+     ],
+     "color": "#7a4a2c",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "spindle_bar",
+     "brush": "cube",
+     "at": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      0.86,
+      0.07,
+      0.09
+     ],
+     "color": "#4a2f20",
+     "round": 0.15,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron_mill",
+   "roughness": 0.5,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "spindle",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.65,
+      0
+     ],
+     "size": [
+      0.06,
+      0.56,
+      0.06
+     ],
+     "color": "#565a5f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.935,
+      0
+     ],
+     "size": [
+      0.11,
+      0.04,
+      0.11
+     ],
+     "color": "#74797f",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      0,
+      1.87,
+      0
+     ],
+     "size": [
+      0.17,
+      0.115,
+      0.125
+     ],
+     "color": "#565a5f",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "straps",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "s",
+       "brush": "cube",
+       "at": [
+        0.62,
+        1.28,
+        0
+       ],
+       "size": [
+        0.05,
+        0.125,
+        0.125
+       ],
+       "color": "#565a5f",
+       "round": 0.15,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

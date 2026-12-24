@@ -1,0 +1,161 @@
+{
+ "about": "Mass: square body. Cut: hollow with thin walls. Added: short neck blended on, thick rolled lip.",
+ "tags": {
+  "schema": 1,
+  "is": "bottle",
+  "aka": [
+   "square bottle",
+   "glass bottle",
+   "flask",
+   "vial"
+  ],
+  "setting": [
+   "home",
+   "shop"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Glass": {
+    "material": "clear_glass"
+   }
+  },
+  "scale": 2
+ },
+ "layers": [
+  {
+   "name": "Glass",
+   "roughness": 0.08,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "cube",
+     "at": [
+      0,
+      0.155,
+      0
+     ],
+     "size": [
+      0.15,
+      0.31,
+      0.15
+     ],
+     "color": "#8fc3b4",
+     "round": 0.16,
+     "blend": 0
+    },
+    {
+     "name": "neck",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.3435,
+      0
+     ],
+     "profile": [
+      [
+       0.062,
+       -0.0485
+      ],
+      [
+       0.044,
+       -0.0155
+      ],
+      [
+       0.035,
+       0.0065
+      ],
+      [
+       0.034,
+       0.0485
+      ]
+     ],
+     "color": "#8fc3b4",
+     "blend": 0.02
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0.392,
+      0
+     ],
+     "blend": 0.006,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.11800000000000001,
+        0.034,
+        0.11800000000000001
+       ],
+       "color": "#8fc3b4",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.05,
+        0.10200000000000001,
+        0.05
+       ],
+       "color": "#8fc3b4",
+       "round": 0,
+       "blend": 0.015300000000000001,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "bore",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.36,
+      0
+     ],
+     "size": [
+      0.044,
+      0.14,
+      0.044
+     ],
+     "color": "#6fa596",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "inside",
+     "brush": "cube",
+     "at": [
+      0,
+      0.163,
+      0
+     ],
+     "size": [
+      0.124,
+      0.282,
+      0.124
+     ],
+     "color": "#6fa596",
+     "round": 0.16,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

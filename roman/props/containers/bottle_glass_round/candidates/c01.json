@@ -1,0 +1,196 @@
+{
+ "about": "Mass: a sphere with a flat foot. Cut: hollow with thin walls. Added: slim neck blended on, rolled lip.",
+ "tags": {
+  "schema": 1,
+  "is": "bottle",
+  "aka": [
+   "round bottle",
+   "glass bottle",
+   "flask",
+   "vial"
+  ],
+  "setting": [
+   "home",
+   "shop"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Glass": {
+    "material": "clear_glass"
+   }
+  },
+  "scale": 2
+ },
+ "layers": [
+  {
+   "name": "Glass",
+   "roughness": 0.08,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.095,
+      0
+     ],
+     "size": [
+      0.23,
+      0.23,
+      0.23
+     ],
+     "color": "#8fc3b4",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "flat",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      0.4,
+      0.2,
+      0.4
+     ],
+     "color": "#8fc3b4",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.25,
+      0
+     ],
+     "size": [
+      0.056,
+      0.12,
+      0.056
+     ],
+     "color": "#8fc3b4",
+     "round": 0,
+     "blend": 0.025
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0.31,
+      0
+     ],
+     "blend": 0.005,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.088,
+        0.022,
+        0.088
+       ],
+       "color": "#8fc3b4",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.044000000000000004,
+        0.066,
+        0.044000000000000004
+       ],
+       "color": "#8fc3b4",
+       "round": 0,
+       "blend": 0.009899999999999999,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "inside",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "hollow",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.095,
+        0
+       ],
+       "size": [
+        0.20600000000000002,
+        0.20600000000000002,
+        0.20600000000000002
+       ],
+       "color": "#6fa596",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        0.214,
+        0
+       ],
+       "size": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "color": "#6fa596",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "bore",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.27,
+      0
+     ],
+     "size": [
+      0.036,
+      0.14,
+      0.036
+     ],
+     "color": "#6fa596",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

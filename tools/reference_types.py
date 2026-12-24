@@ -60,12 +60,16 @@ p.4.4|brazier_stand|props/lighting|Fire bowl on a folding stand|1.2|bowl of coal
 p.4.5|brazier_coal|props/lighting|Bronze brazier|.7|wide bowl of coals, ring handles, three broad legs; fire socket
 p.4.6|torch_bracket|props/lighting|Wall torch in an iron cage|.7|wall plate, arm, angled wooden torch; fire socket
 p.4.7|lantern_bronze|props/lighting|Bronze lantern|.4|four horn panes in a frame, pyramid cap, ring, small door
-p.4.8|lamp_pedestal|props/lighting|Clay lamp on its stand|.35|loose lamp on a turned clay stand; flame socket
-p.5.1|scrolls_pair|props/writing|Two scrolls|.35|partly rolled on turned rods
+p.4.8|lampstand_clay|props/lighting|Clay lamp stand|.35|turned foot with a dish on top; bare, no lamp
+p.5.1|scroll_open|props/writing|Open scroll|.4|one sheet between two turned rods, partly rolled
+p.5.1|scroll_rolled|props/writing|Rolled scroll|.35|one tight roll on a rod with knobs, a tied cord and a small tag
 p.5.2|capsa_scrolls|props/writing|Scroll case|.4|leather cylinder, lid, shoulder strap; loose lid
-p.5.3|tablet_wax|props/writing|Wax tablet and stylus|.25|two hinged leaves, dark wax field, bronze stylus
-p.5.4|strigil_set|props/bath|Strigils and oil flask on a ring|.3|two curved scrapers, round flask
-p.5.5|bottles_glass|props/containers|Glass bottles|.2|one square and one round, blue-green
+p.5.3|tablet_wax|props/writing|Wax tablet|.22|two hinged leaves, dark wax field; no stylus
+p.5.3|stylus_bronze|props/writing|Bronze stylus|.15|point at one end, flat spatula at the other
+p.5.4|strigil|props/bath|Strigil|.28|one curved scraper with a hollow blade and a loop handle
+p.5.4|aryballos|props/bath|Oil flask on a cord|.15|round bronze flask, stirrup handle
+p.5.5|bottle_glass_square|props/containers|Square glass bottle|.25|blue-green, short neck, thick lip
+p.5.5|bottle_glass_round|props/containers|Round glass bottle|.2|blue-green ball, slim neck
 p.5.6|jug_glass|props/tableware|Glass jug|.3|round body, trefoil lip, high handle
 p.5.7|balance_scales|props/market|Hanging balance|.4|beam with pointer, two pans on chains, ring; hung on a small stand so that it stands by itself
 p.5.8|sundial|props/town|Marble sundial|.6|round plate with hour lines, bronze gnomon
@@ -99,7 +103,7 @@ p.8.8|brazier|props/lighting|Tripod brazier|.9|shallow dish on three legs with h
 |puteal|props/town|Carved well head|1.0|marble drum with garlands, rope grooves in the rim; hollow, water socket deep inside
 |millstone_mola|props/town|Hourglass donkey mill|1.6|lava hourglass over a cone on a round table, wooden beam frame; hourglass is a part
 |chariot_wheel|props/transport|Light chariot wheel|.8|six slim spokes, thin rim, bronze hub cap
-|columbarium_niche|props/tombs|Columbarium wall|3.0|three rows of arched niches with sunk ash pots and name plates; wall sockets
+|columbarium_niche|props/tombs|Columbarium wall|3.0|three rows of arched empty niches with name plates; no pots; wall sockets
 |mausoleum_drum|architecture/buildings|Round mausoleum|9.0|drum on a square base, frieze with ox skulls, cone roof, small door
 e.1.1|tuscan_capital|architecture/orders|Tuscan capital|.7|square abacus, round echinus, necking; short plain shaft below
 e.1.2|doric_capital|architecture/orders|Doric capital|.8|egg-and-dart echinus, rosettes in the necking, short fluted shaft
@@ -221,7 +225,7 @@ p.1.3|*chandelier_bowl|props/lighting|Hanging glass bowl lamp|1.0|scalloped peta
 p.1.4,p.1.8|light_wall_sconce_fan|props/lighting|Fan wall sconce|.45|five stepped glass blades in bronze edges; mount wall
 p.1.5|lamp_banker|props/lighting|Brass desk lamp|.4|half round shade on two jointed arms, stepped foot
 p.1.6|light_floor_torchiere|props/lighting|Floor lamp with a glass dish|1.8|fluted glass column in brass, pleated dish on top
-p.1.7|lantern_hexagon|props/lighting|Six-sided candle lantern|.45|polished steel, glass sides, ring, unlit candle; flame socket; a door as a part
+p.1.7|lantern_hexagon|props/lighting|Six-sided lantern|.45|polished steel, glass sides, ring, empty; a door as a part
 p.2.1|bar_cart|props/furniture|Brass bar cart|.9|two glass trays, raised handles, four castors; wheels are parts
 p.2.2|decanter_cut|props/tableware|Cut-glass decanter|.28|square body with cut fans, faceted stopper as a loose part
 p.2.3|shaker_cocktail|props/tableware|Cocktail shaker|.25|eight-sided tapering steel, cap as a loose part
@@ -234,7 +238,7 @@ p.3.1|tech_deco_telephone|props/tech|Black dial telephone|.25|handset on a cradl
 p.3.2|*radio_cathedral|props/tech|Arched wooden radio|.45|stepped arch, carved grille over cloth, dial, three knobs
 p.7.2|tech_streamline_radio|props/tech|Portable radio with a handle|.32|rounded brown case, slotted speaker, round dial
 p.3.3|box_cigarette|props/containers|Black lacquer case|.2|gold bands across one corner; hinged lid as a part
-p.3.4|inkstand_marble|props/writing|Marble desk set with two inkwells|.35|glass wells with brass caps, pen in a holder
+p.3.4|inkstand_marble|props/writing|Marble desk set with two inkwells|.35|glass wells with brass caps, an empty pen holder
 p.3.5|magnifier_jade|props/writing|Magnifier with a green handle|.25|
 p.3.6,p.4.8|tech_deco_clock_mantel|props/tech|Mantel clock|.3|round-topped brass case between stepped side fins
 p.3.7|calendar_desk|props/writing|Desk calendar|.25|blank leaves on rings in a frame; no writing
@@ -242,18 +246,23 @@ p.3.8|tray_letter|props/writing|Brass letter tray|.33|
 p.4.1|mirror_dressing|props/decor|Dressing-table mirror|.5|pointed glass between stepped fins
 p.4.2|perfume_atomizer|props/decor|Perfume bottle with a bulb|.15|faceted glass ball, brass neck, netted rubber bulb
 p.4.3|frame_photo|props/decor|Fretwork picture frame|.25|empty, with a strut behind
-p.4.4|*bookends_antelope|props/decor|Pair of antelope bookends|.35|bronze antelopes lying against stepped slabs; the two touch back to back
+p.4.4|*bookend_antelope|props/decor|Antelope bookend|.35|one bronze antelope lying against a stepped slab
 p.4.5|cont_jewel_casket|props/containers|Marble jewel box|.3|black, brass corners, lock plate, green plaque; hinged lid as a part
 p.4.6|compact_powder|props/decor|Powder compact, open|.08|mirror in the lid; hinged lid as a part
 p.4.7|mirror_hand|props/decor|Silver hand mirror|.28|
 p.5.1|candelabrum_stepped|props/lighting|Five-arm candelabrum|.4|stepped square arms, no candles; flame sockets left out
-p.5.2|fire_irons|props/interior|Fire irons on a stand|.7|poker, tongs, brush and shovel hanging
+p.5.2|stand_fire_irons|props/interior|Stand for fire irons|.7|bare: base, post and hooks
+p.5.2|poker_deco|props/interior|Fire poker|.7|stepped brass handle
+p.5.2|tongs_hearth_deco|props/interior|Fire tongs|.7|
+p.5.2|shovel_hearth_deco|props/interior|Hearth shovel|.7|
+p.5.2|brush_hearth_deco|props/interior|Hearth brush|.7|
 p.5.3|handle_lever|props/hardware|Door lever on a plate|.25|stepped plate, keyhole; mount wall
 p.5.4|knob_plate|props/hardware|Door knob on a stepped plate|.25|mount wall
 p.5.5|tech_elevator_dial|props/tech|Lift floor dial|.9|half round, pointer over a fan; plain ticks instead of numbers; mount wall
 p.5.6|doorbell_grille|props/hardware|Speaker grille with a bell button|.25|mount wall
-p.5.7|stand_umbrella|props/furniture|Umbrella stand|.6|bent brass bands, one closed umbrella as a loose part
-p.5.8|andirons|props/interior|Pair of fire dogs|.45|a log bar joins them so that they hold together
+p.5.7|stand_umbrella|props/furniture|Umbrella stand|.6|bent brass bands, a drip tray; empty
+p.5.7|umbrella_closed|props/decor|Closed umbrella|.9|black silk rolled round the shaft, stepped handle
+p.5.8|andiron|props/interior|Fire dog|.45|one: stepped upright in front, iron bar behind on a foot
 p.6.1|furn_club_armchair|props/furniture|Leather club chair|.9|rolled arms with nail heads, loose cushion, worn deep seat
 p.6.2|*armchair_shell|props/furniture|Velvet shell chair|.85|seven upright lobes, tapered brass-tipped legs
 |furn_deco_sofa|props/furniture|Streamlined sofa|2.1|stepped rounded arms in walnut, three cushions
@@ -271,14 +280,14 @@ p.7.3|opera_glasses|props/tech|Opera glasses|.13|
 p.7.4|trophy_cup|props/decor|Bronze trophy cup|.35|angular handles, eight-sided foot
 p.7.5|*statue_greyhound|props/statues|Seated bronze greyhound|.6|
 p.8.3|*statue_dancer|props/statues|Bronze dancer|.6|on one leg, arms out, short pleated dress, round base
-p.7.7|cards_box|props/games|Box of playing cards|.1|open box with a deck half out; plain diamond pattern
+p.7.7|cards_box|props/games|Pack of playing cards|.1|closed card box with a stepped border and a plain diamond pattern
 p.7.8|bookrack|props/furniture|Small book rack|.45|
 p.8.4|mirror_sunburst|props/decor|Sunburst mirror|.8|many thin rays in two layers; mount wall
 p.8.6|vase_glass_fluted|props/decor|Fluted glass vase|.3|
 p.8.7|bowl_marble|props/decor|Black marble bowl|.3|brass rim and foot
 p.8.8|knocker_door|props/hardware|Stepped door knocker|.2|the swinging bail is a part; mount wall
 |cont_deco_trunk|props/containers|Wardrobe trunk|1.1|brass corners, wooden ribs, clasps; lid is a part
-|cont_hat_box_stack|props/containers|Stack of three hat boxes|.8|ribbon handles; loose lids
+|cont_hat_box_stack|props/containers|Hat box|.8|one; ribbon handle, stepped bands; loose lid
 |cont_safe_deposit|props/containers|Bank safe|1.6|thick stepped door, spoked wheel, dial; door is a part on a hinge
 |street_litter_pedestal|props/street|Litter bin|1.0|fluted cast iron, bronze flap
 |street_clock_column|props/street|Street clock on a post|4.0|four faces in a stepped bronze head, fluted post
@@ -412,15 +421,15 @@ p.3.8|brazier_clay|props/kitchen|Portable clay stove|.35|coals, fire door, pot r
 p.4.1|*lyre_tortoise|props/instruments|Tortoise-shell lyre|.55|two horn arms, seven strings
 p.4.2|*kithara|props/instruments|Concert kithara|.8|broad wooden sound box
 p.4.3|aulos|props/instruments|Double pipes|.5|
-p.4.4|cymbals|props/instruments|Bronze hand cymbals|.2|
+p.4.4|cymbal|props/instruments|Bronze hand cymbal|.2|
 p.4.5|scroll_tied|props/writing|Rolled papyrus tied with a cord|.35|
 p.4.7|sundial_hemicycle|props/town|Hollow sundial|.6|quarter-sphere cut in a marble block, lion-foot base, bronze pointer
-p.4.8|weights_lead|props/market|Set of three weights|.25|
+p.4.8|weight_lead|props/market|Lead weight|.25|
 p.5.1|*helmet_corinthian|props/arms|Corinthian helmet|.35|one hollow sheet: almond eyes, nose guard, long cheeks
 p.5.2|*helmet_attic|props/arms|Crested Attic helmet|.5|open face, hinged cheeks, tall horsehair crest
 p.5.3|aspis|props/arms|Round hoplite shield|.9|bowl-shaped, offset rim, arm band and grip on the back; a gorgon-free plain star device
 p.5.4|*cuirass_muscle|props/arms|Bronze muscle breastplate|.6|hollow, open neck and arms, shoulder straps
-p.5.5|greaves|props/arms|Pair of greaves|.45|touching each other
+p.5.5|greave|props/arms|Greave|.45|one, shaped to the calf; hollow
 p.5.6|xiphos|props/arms|Leaf-bladed sword|.6|
 |kopis|props/arms|Kopis, forward-curving sword|.65|bird-headed grip
 p.5.7|spear_dory|props/arms|Hoplite spear|2.3|leaf head, square butt spike
@@ -441,13 +450,15 @@ p.7.4|pruning_knife|props/tools|Vine knife|.25|
 p.7.5|scales_standing|props/market|Balance on a column|.5|
 p.7.7|pig_bank|props/toys|Clay pig rattle|.15|
 p.7.8|fibula|props/decor|Bronze brooch pin|.08|
-p.8.1|knucklebones|props/games|Knucklebones and pouch|.2|
-p.8.2|spinning_top|props/toys|Clay spinning top|.12|two dice beside it touch it
-p.8.3|loom_weights|props/tools|Loom weights|.12|one round, one pyramid
+p.8.1|knucklebone|props/games|Knucklebone|.04|one, smooth and waisted
+p.8.1|pouch_leather|props/games|Small leather pouch|.12|drawn shut with a cord
+p.8.2|spinning_top|props/toys|Clay spinning top|.12|one, on its point against a small clay stub so that it stands; no dice
+p.8.3|loom_weight|props/tools|Loom weight|.12|one clay pyramid with a hole
 |loom_upright|props/tools|Upright weighted loom|1.8|half woven cloth, rows of clay weights
-p.8.4|sandals|props/clothing|Leather sandals|.28|laced straps, no buckles
-p.8.6|amphora_stand|props/containers|Pointed amphora on an iron stand|1.0|the jar is a loose part
-p.8.7|mortar_marble|props/kitchen|Marble mortar with a spout|.3|loose pestle
+p.8.4|sandal|props/clothing|Leather sandal|.28|one, for the left foot; laced straps, no buckles
+p.8.6|amphora_stand|props/containers|Iron ring stand for an amphora|1.0|bare, three legs; no jar
+p.8.7|mortar_marble|props/kitchen|Marble mortar with a spout|.3|no pestle
+p.8.7|pestle_marble|props/kitchen|Marble pestle|.18|thumb-shaped, bent
 p.8.8|watering_jug|props/containers|Clay sprinkler jug|.3|pierced spout
 |*trireme|props/vehicles|Trireme|14.0|modelled shortened: bronze ram, painted eye, curled stern, three rows of oar holes with one bank of oars, mast with a furled sail
 |cart_mule|props/vehicles|Mule cart|2.4|solid crossbar wheels as parts, wicker sides
@@ -518,11 +529,12 @@ l.8.1|aqueduct_greek|architecture/town|Low aqueduct bay|4.0|stone pillars, clay 
 """,
 "mesopotamian": """
 p.1.1|tablet_clay|props/writing|Cuneiform tablet|.12|cushion shape, ruled rows of invented wedge marks, few and deep
-p.1.2,p.1.4|*seal_cylinder|props/writing|Cylinder seal rolling a print|.12|dark stone cylinder on its clay strip, the relief shows in both
-p.1.5|stylus_reed|props/writing|Reed stylus and clay dish|.2|
+p.1.2,p.1.4|seal_cylinder|props/writing|Cylinder seal|.05|dark stone roller with one bold sunk scene, gold caps
+p.1.2,p.1.4|*seal_print|props/writing|Clay strip with a seal print|.15|the same bold scene in relief, repeated twice
+p.1.5|stylus_reed|props/writing|Reed stylus|.15|cut reed with a square end
 p.1.6|weight_duck|props/market|Stone duck weight|.2|sleeping duck, head turned on its back
 p.1.7|*weight_lion|props/market|Bronze lion weight|.3|lying lion on a plate, loop handle on the back
-p.1.8|tokens_bowl|props/market|Clay counting tokens in a bowl|.2|cones, balls, discs and pyramids
+p.1.8|tokens_heap|props/market|Heap of clay counting tokens|.2|one solid mound of cones, balls, discs and pyramids; no bowl
 p.2.1|*statue_worshipper|props/statues|Praying figure with wide eyes|.7|alabaster, folded hands, square beard, fringed skirt
 |*statue_gudea|props/statues|Seated ruler in black stone|1.0|broad hat, robe, hands folded; no writing
 p.2.2|*lyre_bull|props/instruments|Bull-headed lyre|1.2|gold and lapis bull head, inlaid sound box, eleven strings drawn as six
@@ -542,22 +554,27 @@ p.3.7|pot_cooking_feet|props/kitchen|Cooking pot on three feet|.3|sooty foot, tw
 p.3.8|cauldron_copper|props/kitchen|Copper cauldron|.5|ring handles; stew socket
 p.4.1|lamp_shell|props/lighting|Clay oil lamp|.14|open spout, ring handle; flame socket
 p.4.3|basket_reed|props/containers|Coiled reed basket|.5|loose lid, two handles
-p.4.4|mortar_basalt|props/kitchen|Basalt mortar|.35|on three stub feet, loose pestle
+p.4.4|mortar_basalt|props/kitchen|Basalt mortar|.35|on three stub feet, no pestle
+p.4.4|pestle_basalt|props/kitchen|Basalt pestle|.18|
 p.4.6|goblet_alabaster|props/tableware|Alabaster goblet|.2|
 p.4.7|strainer_clay|props/kitchen|Clay strainer|.25|two dozen real holes
 p.4.8|bowl_painted|props/tableware|Bowl with a painted rim|.25|
-|beer_jar_straws|props/tableware|Beer jar with drinking straws|.6|tall jar on a stand, three long reeds
-p.5.1|*game_ur|props/games|Royal game of twenty squares|.35|two blocks joined by a bridge, inlaid squares with rosettes and dots, a few round pieces
+|beer_jar|props/tableware|Beer jar on a stand|.6|tall jar in a ring stand; no straws
+|straw_drinking|props/tableware|Long drinking straw|1.0|reed with a pierced bronze tip
+p.5.1|*game_ur|props/games|Royal game of twenty squares|.35|two blocks joined by a bridge, inlaid squares with rosettes and dots; bare, no pieces
+|gaming_piece|props/games|Round gaming piece|.03|white shell disc with five lapis dots
 p.5.2|stool_rush|props/furniture|Rush-seated stool|.45|
 p.5.3|chest_carved|props/furniture|Carved chest with bronze corners|.8|lid is a part
 p.5.4|table_folding|props/furniture|Round table on crossed legs|.7|
-|*throne_assyrian|props/furniture|Throne with bull-head finials|1.3|fringed cushion, pine-cone feet, footstool attached
+|*throne_assyrian|props/furniture|Throne with bull-head finials|1.3|fringed cushion, pine-cone feet, no footstool
+|footstool_assyrian|props/furniture|Footstool with lion paws|.5|
 p.5.5|mat_rolled|props/furniture|Rolled reed mat|.6|
 p.5.6|box_alabaster|props/containers|Stone box with a sliding lid|.2|lid is a sliding part
 p.5.7|bed_reed|props/furniture|Wooden bed with a rush base|1.9|the clay model in the reference, built as the real thing
 p.5.8|cart_solid_wheel|props/vehicles|Ox cart with solid wheels|2.4|wheels of three planks, parts
-p.8.8|*chariot_war|props/vehicles|War chariot|2.6|high front with quivers, six-spoked wheels as parts, pole with a crescent
-|coracle|props/vehicles|Round reed boat (quffa)|2.2|bitumen-black outside, ribs inside, one paddle as a loose part; mount water
+p.8.8|*chariot_war|props/vehicles|War chariot|2.6|high front with empty quiver sleeves, six-spoked wheels as parts, pole with a crescent
+|coracle|props/vehicles|Round reed boat (quffa)|2.2|bitumen-black outside, ribs inside, no paddle; mount water
+|paddle_reed_boat|props/vehicles|Wooden paddle|1.5|
 |*boat_reed|props/vehicles|Reed boat|5.0|bundles tied with rope, high curled ends; mount water
 p.6.1|sickle_bronze|props/tools|Bronze sickle|.45|
 p.6.2|axe_socket|props/tools|Copper socket axe|.5|
@@ -571,13 +588,15 @@ p.6.8|wheel_potter|props/tools|Potter's wheel|.6|heavy disc on a stone pivot; th
 p.7.2|*sword_sickle|props/arms|Sickle sword|.55|
 p.7.3|dagger_ur|props/arms|Golden dagger with a lapis hilt|.35|gold studs, pierced sheath as its own part
 p.7.4|mace_bronze|props/arms|Mace with a knobbed head|.7|
-p.7.5|bow_quiver|props/arms|Bow and quiver|1.2|a joined pair
+p.7.5|bow_composite|props/arms|Composite bow|1.2|strung, duck-head tips
+p.7.5|quiver_bronze|props/arms|Bronze-bound quiver|.7|empty, strap
+p.7.5|arrow_bronze|props/arms|Arrow|.8|three feathers, leaf head
 p.7.6|spear_bronze|props/arms|Bronze spear|2.0|
 p.7.7|*helmet_assyrian|props/arms|Pointed Assyrian helmet|.4|cheek guards, brow band
 |*helmet_wig|props/arms|Golden helmet shaped like hair|.35|waves, bun, ears; hollow
 p.7.8|shield_bronze|props/arms|Round bronze shield|.7|
 |shield_reed_siege|props/arms|Tall wicker siege shield|1.8|curling over at the top
-p.8.1|necklace_leaves|props/jewellery|Gold leaf necklace|.3|on a small bust-shaped stand
+p.8.1|necklace_leaves|props/jewellery|Gold leaf necklace|.3|closed ring hanging upright, no stand
 p.8.2|bracelet_lion|props/jewellery|Bronze bracelet with lion heads|.1|
 p.8.6|collar_lapis|props/jewellery|Collar of lapis and carnelian|.3|stands on its lower edge, closed ring
 p.8.4|toy_ram_wheels|props/toys|Clay ram on wheels|.2|wheels are parts
@@ -656,6 +675,8 @@ l.8.2|stair_triple|architecture/stairs|Great ramped stairway|9.0|three flights b
 l.8.6|well_roofed_mesopotamian|architecture/town|Well with a tiled shelter|3.4|water socket; bucket on a rope as a part
 |*house_reed_mudhif|architecture/buildings|Reed hall (mudhif)|12.0|arches of tied reed bundles, lattice end walls
 """,
+# Chinese and Indian belong to the other run since 24 Dec 2026 (_brief/RUN.md). These lists are a suggestion for it, written
+# before "one thing per asset" (_brief/TAGS.md section 0): split pairs and goods first.
 "chinese": """
 p.1.1|lantern_red_silk|props/lighting|Round red silk lantern|.5|ribbed, gold caps, tassel; mount ceiling
 p.1.2,p.1.3|*lantern_palace|props/lighting|Six-sided palace lantern|.8|carved frame with dragon-head corners, silk panes, tassels; mount ceiling

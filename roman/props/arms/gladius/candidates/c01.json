@@ -1,0 +1,750 @@
+{
+ "about": "Gladius standing hilt up in its scabbard: leather-faced sheath with bronze mouth, ribbed locket, band with four suspension rings and a pointed chape with end knob; loose sword of iron blade, wooden guard and ball pommel, grooved bone grip. Mirrored in x.",
+ "tags": {
+  "schema": 1,
+  "is": "sword",
+  "aka": [
+   "gladius",
+   "short sword",
+   "scabbard",
+   "weapon"
+  ],
+  "mount": "held",
+  "layers": {
+   "Leather": {
+    "material": "leather",
+    "hollow": true
+   },
+   "Bronze": {
+    "material": "bronze"
+   },
+   "Steel_sword": {
+    "material": "iron"
+   },
+   "Wood_sword": {
+    "material": "lumber"
+   },
+   "Bone_sword": {
+    "material": "bone"
+   },
+   "Bronze_sword": {
+    "material": "bronze"
+   }
+  },
+  "setting": [
+   "battlefield",
+   "arena"
+  ],
+  "parts": {
+   "sword": {
+    "layers": [
+     "Steel_sword",
+     "Wood_sword",
+     "Bone_sword",
+     "Bronze_sword"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0,
+     0.5,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Leather",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "color": "#5e321f",
+     "children": [
+      {
+       "name": "shaft",
+       "brush": "cube",
+       "at": [
+        0,
+        0.3,
+        0
+       ],
+       "size": [
+        0.09,
+        0.42,
+        0.036
+       ],
+       "color": "#5e321f",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "tip",
+       "at": [
+        0,
+        0.092,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "leaf",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -0.06749999999999999,
+            0,
+            0
+           ],
+           "size": [
+            0.22499999999999998,
+            0.036,
+            0.22499999999999998
+           ],
+           "color": "#5e321f",
+           "round": 0.1,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        },
+        {
+         "name": "lower",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.1,
+          0
+         ],
+         "size": [
+          0.2,
+          0.2,
+          0.1
+         ],
+         "color": "#5e321f",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mouth_slot",
+     "brush": "cube",
+     "at": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      0.066,
+      0.05,
+      0.016
+     ],
+     "color": "#24140c",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Bronze",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "mouth",
+     "brush": "cube",
+     "at": [
+      0,
+      0.492,
+      0
+     ],
+     "size": [
+      0.106,
+      0.036,
+      0.05
+     ],
+     "color": "#8a6d3a",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "mouth_slot",
+     "brush": "cube",
+     "at": [
+      0,
+      0.52,
+      0
+     ],
+     "size": [
+      0.064,
+      0.06,
+      0.018
+     ],
+     "color": "#3a2c18",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "ribs",
+     "at": [
+      0,
+      0.435,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       4,
+       1
+      ],
+      "steps": [
+       0,
+       0.019,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "r",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.1,
+        0.011,
+        0.046
+       ],
+       "color": "#8a6d3a",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "band",
+     "brush": "cube",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "size": [
+      0.104,
+      0.028,
+      0.05
+     ],
+     "color": "#8a6d3a",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "rings",
+     "at": [
+      0,
+      0.37,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.066,
+       0
+      ]
+     },
+     "mirror": "x",
+     "children": [
+      {
+       "name": "ring",
+       "at": [
+        0.064,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.04,
+          0.01,
+          0.04
+         ],
+         "color": "#8a6d3a",
+         "round": 0.5,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.026000000000000002,
+          0.03,
+          0.026000000000000002
+         ],
+         "color": "#8a6d3a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "lug",
+       "brush": "cube",
+       "at": [
+        0.05,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.016,
+        0.016
+       ],
+       "color": "#8a6d3a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "chape",
+     "at": [
+      0,
+      0.092,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "leaf",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "arc",
+         "brush": "cylinder",
+         "at": [
+          -0.06485294117647059,
+          0,
+          0
+         ],
+         "size": [
+          0.23170588235294118,
+          0.044,
+          0.23170588235294118
+         ],
+         "color": "#8a6d3a",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "lower",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.135,
+        0
+       ],
+       "size": [
+        0.2,
+        0.2,
+        0.1
+       ],
+       "color": "#8a6d3a",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "chape_band",
+     "brush": "cube",
+     "at": [
+      0,
+      0.06,
+      0
+     ],
+     "size": [
+      0.068,
+      0.016,
+      0.048
+     ],
+     "color": "#66502c",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "end",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.009,
+      0
+     ],
+     "size": [
+      0.026,
+      0.03,
+      0.026
+     ],
+     "color": "#8a6d3a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "chape_cut",
+     "brush": "cube",
+     "at": [
+      0,
+      0.075,
+      0.024
+     ],
+     "size": [
+      0.012,
+      0.05,
+      0.01
+     ],
+     "color": "#3a2c18",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Steel_sword",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "blade",
+     "brush": "cube",
+     "at": [
+      0,
+      0.32,
+      0
+     ],
+     "size": [
+      0.058,
+      0.41,
+      0.011
+     ],
+     "color": "#a4a9ae",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "point",
+     "at": [
+      0,
+      0.115,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "leaf",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "arc",
+         "brush": "cylinder",
+         "at": [
+          -0.06998275862068966,
+          0,
+          0
+         ],
+         "size": [
+          0.1979655172413793,
+          0.011,
+          0.1979655172413793
+         ],
+         "color": "#a4a9ae",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mirror": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_sword",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "guard",
+     "brush": "cube",
+     "at": [
+      0,
+      0.528,
+      0
+     ],
+     "size": [
+      0.102,
+      0.038,
+      0.056
+     ],
+     "color": "#4a2f20",
+     "round": 0.45,
+     "blend": 0
+    },
+    {
+     "name": "pommel",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.668,
+      0
+     ],
+     "size": [
+      0.074,
+      0.062,
+      0.062
+     ],
+     "color": "#7a4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "button_seat",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.642,
+      0
+     ],
+     "size": [
+      0.046,
+      0.02,
+      0.042
+     ],
+     "color": "#7a4a2c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Bone_sword",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.5875,
+      0
+     ],
+     "profile": [
+      [
+       0.019,
+       -0.0475
+      ],
+      [
+       0.022,
+       -0.0325
+      ],
+      [
+       0.017,
+       -0.0075
+      ],
+      [
+       0.02,
+       0.0225
+      ],
+      [
+       0.022,
+       0.0475
+      ]
+     ],
+     "color": "#dccfae",
+     "blend": 0
+    },
+    {
+     "name": "finger",
+     "at": [
+      0,
+      0.57,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       3,
+       1
+      ],
+      "steps": [
+       0,
+       0.022,
+       0
+      ]
+     },
+     "mode": "sub",
+     "children": [
+      {
+       "name": "groove",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.052,
+          0.006,
+          0.052
+         ],
+         "color": "#b3a380",
+         "round": 0.5,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.036,
+          0.018000000000000002,
+          0.036
+         ],
+         "color": "#b3a380",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bronze_sword",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "button",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.702,
+      0
+     ],
+     "size": [
+      0.022,
+      0.02,
+      0.022
+     ],
+     "color": "#8a6d3a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "guard_plate",
+     "brush": "cube",
+     "at": [
+      0,
+      0.548,
+      0
+     ],
+     "size": [
+      0.062,
+      0.01,
+      0.038
+     ],
+     "color": "#8a6d3a",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

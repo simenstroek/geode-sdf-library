@@ -1,24 +1,76 @@
 {
  "id": "chest_arca",
- "name": "Roman strongbox (arca)",
+ "name": "Strongbox (arca)",
  "culture": "roman",
  "category": "props/furniture",
- "brief": "A Roman iron-bound wooden strongbox: a rectangular box 0.9 m wide, 0.5 m deep, 0.6 m high with a slightly domed lid, iron straps around it and a lock plate on the front. Layers: Wood, Metal.",
+ "brief": "Roman: strongbox (arca), about 1 m at its largest in real life. Wooden chest plated with bronze bands and round studs, big lock plate; the lid is a part.",
  "layers": [
   "Wood",
-  "Metal"
+  "Bronze",
+  "Wood_lid",
+  "Bronze_lid"
  ],
  "dims_m": [
-  1.015,
-  0.64,
-  0.64
+  1.057,
+  0.689,
+  0.666
  ],
- "elo": null,
- "picked_by": "reviewer",
- "elo_note": "within-type Swiss rating, 1000 = start; noisy, a quality floor not a fine ranking",
- "candidate": "c12",
- "candidates_passed": 12,
- "judge_model": "qwen3-vl:8b",
- "made": "2026-12-16",
- "human_checked": false
+ "candidate": "c13",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "chest",
+  "mount": "ground",
+  "aka": [
+   "strongbox",
+   "arca",
+   "treasure chest",
+   "money chest"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "home",
+   "palace",
+   "dungeon"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Wood_lid",
+     "Bronze_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.505,
+     -0.27
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "layers": {
+   "Wood": {
+    "material": "oak",
+    "hollow": true
+   },
+   "Bronze": {
+    "material": "bronze",
+    "hollow": true
+   },
+   "Wood_lid": {
+    "material": "oak"
+   },
+   "Bronze_lid": {
+    "material": "bronze",
+    "hollow": true
+   }
+  }
+ }
 }

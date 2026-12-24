@@ -1,26 +1,75 @@
 {
  "id": "wall_straight",
- "name": "Roman brick-faced concrete wall segment",
+ "name": "Brick wall",
  "culture": "roman",
  "category": "architecture/walls",
- "brief": "A straight segment of Roman wall, 4 m long, 3 m high, 0.6 m thick, built of brick-faced concrete: visible courses of flat Roman bricks (about 4 cm tall, with mortar joints modelled as shallow recesses or alternating course bands), a projecting plinth course at the base and a flat coping on top. Layers: Brick for the facing, Concrete for the core/coping.",
+ "brief": "Roman: brick wall, about 3 m at its largest in real life. Long flat Roman bricks, one tile course band, travertine base. Kit: walls 3 m long, 3 m high, .5 m thick, corner post 3.1 m; column bays 3 m from axis to axis, columns 3.6 m high and .45 m thick; warm travertine #c8b896, white marble #dcd8cf, red-brown brick #a4553a, terracotta tiles #b5603c.",
  "layers": [
   "Brick",
-  "Concrete"
+  "Travertine",
+  "Terracotta"
  ],
  "dims_m": [
-  4.431,
-  3.323,
-  1.007
+  3.299,
+  3.189,
+  0.77
  ],
- "elo": 1035,
- "picked_by": "reviewer",
- "elo_note": "within-type Swiss rating, 1000 = start; noisy, a quality floor not a fine ranking",
- "candidate": "c05",
- "candidates_passed": 10,
- "judge_model": "qwen3-vl:8b",
- "made": "2026-12-16",
- "human_checked": true,
- "human_verdict": "keep",
- "human_note": ""
+ "candidate": "c11",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "wall",
+  "aka": [
+   "brick wall",
+   "roman wall",
+   "house wall"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Brick": {
+    "material": "brick"
+   },
+   "Travertine": {
+    "material": "travertine"
+   },
+   "Terracotta": {
+    "material": "terracotta"
+   }
+  },
+  "sockets": {
+   "left": {
+    "joins": "wall",
+    "at": [
+     -1.5,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "right": {
+    "joins": "wall",
+    "at": [
+     1.5,
+     0,
+     0
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ }
 }
