@@ -260,7 +260,7 @@ def house_sleeping():
              bx("sill", -.78, .09, .02, .11, hz-.05, hz+.20, JM, .15),
              bx("win_top", .50, 1.28, 1.26, 1.36, hz-.05, hz+.09, JM, .1), bx("win_bot", .54, 1.24, .76, .84, hz-.05, hz+.10, JM, .1),
              bx("win_l", .57, .64, .82, 1.28, hz-.05, hz+.07, JM, .1), bx("win_r", 1.14, 1.21, .82, 1.28, hz-.05, hz+.07, JM, .1), bx("win_bar", .865, .915, .82, 1.28, hz-.06, hz+.0, JM, .1),
-             bx("floor", -hx, hx, 0, .08, -hz, hz, "#5d422c")]
+             bx("floor", -hx, hx, 0, .08, -hz, hz, "#5d422c"), bx("dark", -.80, .11, .06, 1.34, hz-.34, hz-.28, "#1c120a")]
     # carved barge boards and the head at the apex
     for s in (1, -1):
         wood.append(box(f"barge{s}", R([s*(sl*cos(A)/2), H-sl*sin(A)/2+.02, hz+.24]), [r4(sl), .15, .08], W, rotate=[0, 0, r4(-s*A)], round=.15))
@@ -332,7 +332,10 @@ def house_reed():
     for x in (-hx-.02, hx+.02):
         for s in (1, -1):
             wood.append(box(f"verge{x}{s}", R([x+(.22 if x > 0 else -.22), H-sl*sin(A)/2+.04, s*sl*cos(A)/2]), [.09, .10, r4(sl)], JM, rotate=[r4(s*A), 0, 0], round=.2))
-    roof = thatch_roof(H, A, sl, hx+.31)
+    roof = thatch_roof(H, A, sl, hx+.29)
+    under = lambda c: bx("ground", -5, 5, -1, 0, -5, 5, c, mode="sub")
+    reed = [grp("walls", reed+[under(RE[3])])]
+    roof = [grp("roof", roof+[ball("crumb", [1.75, 1.33, 1.88], .12, "#8a7048", mode="sub")])]
     wood += ridge_sticks(H, hx+.30, 6)
     rope = [grp(f"tie{y}", [box("a", [0, 0, 0], [.035, .15, .03], ROPE_, rotate=[0, 0, 38], round=.4), box("b", [0, 0, .006], [.035, .15, .03], ROPE_, rotate=[0, 0, -38], round=.4)],
                 at=[-1.02, y, hz+.10], repeat=lin(4, 1, 1, .55, 0, 0)) for y in (.50, 1.02, 1.56)]
@@ -466,23 +469,20 @@ FNW = M("cedar", finish=["carved"])
 
 @design(FA+"posts/post_notched")
 def post_notched():
-    r = random.Random(2); w = .29; C, C2_, CDK = "#9d6840", "#8a5532", "#4d2e1a"
-    body = [bx("shaft", -w, w, 0, 2.98, -w, w, C, .03),
-            # through mortises for the beams
-            bx("mort_z", -.14, .06, 2.20, 2.54, -1, 1, CDK, mode="sub"), bx("mort_x", -1, 1, 2.20, 2.54, -.14, .06, CDK, mode="sub"),
-            # stepped head
-            bx("notch_a", .04, .5, 2.66, 3.5, .04, .5, C2_, mode="sub"), bx("notch_b", -.5, -.10, 2.72, 3.5, .04, .5, C2_, mode="sub"),
-            bx("notch_c", .10, .5, 2.80, 3.5, -.5, -.06, C2_, mode="sub"), bx("notch_d", -.5, -.12, 2.86, 3.5, -.5, -.10, C2_, mode="sub")]
+    r = random.Random(2); w = .37; C, C2_, CDK = "#9d6840", "#8a5532", "#3f2413"
+    body = [bx("shaft", -w, w, 0, 2.90, -w, w, C, .03),
+            bx("mort_z", -.21, .05, 2.02, 2.42, -1, 1, CDK, mode="sub"), bx("mort_x", -1, 1, 2.02, 2.42, -.19, .07, CDK, mode="sub"),
+            bx("notch_a", .05, .6, 2.50, 3.5, .05, .6, C2_, mode="sub"), bx("notch_b", -.6, -.15, 2.58, 3.5, .05, .6, C2_, mode="sub"),
+            bx("notch_c", .12, .6, 2.66, 3.5, -.6, -.08, C2_, mode="sub"), bx("notch_d", -.6, -.17, 2.74, 3.5, -.6, -.12, C2_, mode="sub")]
     for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
         for j in range(3):
-            y = .25+j*.62+r.uniform(-.1, .1)
-            body.append(box(f"wane{i}{j}", R([sx*(w+.03), y, sz*(w+.03)]), [.11, r4(r.uniform(.4, .75)), .11], C2_, rotate=[r4(r.uniform(-4, 4)), 45, r4(r.uniform(-4, 4))], mode="sub"))
+            y = .2+j*.6+r.uniform(-.12, .12)
+            body.append(box(f"wane{i}{j}", R([sx*(w+.035), y, sz*(w+.035)]), [.16, r4(r.uniform(.4, .75)), .16], C2_, rotate=[r4(r.uniform(-5, 5)), 45, r4(r.uniform(-5, 5))], mode="sub"))
     for side in range(4):
-        k = [ball("adze", [0, 0, w+.022], [.17, .36, .065], (C2_, "#935e39")[side % 2], mode="sub", repeat=lin(1, 4, 1, 0, .48, 0))]
-        cuts = [grp("a", k, at=[-.11, .98+.06*side, 0], mode="sub"), grp("b", [ball("adze", [0, 0, w+.024], [.15, .31, .06], C2_, repeat=lin(1, 3, 1, 0, .53, 0))], at=[.13, 1.18-.04*side, 0], mode="sub"),
-                box("split", [r4(r.uniform(-.1, .1)), .28, w], [.022, r4(r.uniform(.5, .8)), .08], CDK, rotate=[0, 0, r4(r.uniform(-3, 3))], mode="sub"),
-                box("split2", [r4(r.uniform(-.17, .17)), 1.55, w], [.012, r4(r.uniform(.4, .9)), .05], CDK, rotate=[0, 0, r4(r.uniform(-3, 3))], mode="sub")]
-        body.append(grp(f"face{side}", cuts, rotate=[0, 90*side, 0], mode="sub") if False else grp(f"face{side}", [grp("c", cuts)], rotate=[0, 90*side, 0], mode="sub"))
+        cuts = [ball(f"adze{k}", R([x, y+r.uniform(-.08, .08), w+.025]), R([r.uniform(.24, .34), r.uniform(.6, .85), .085]), (C2_, "#935e39")[k % 2], rotate=[0, 0, r4(r.uniform(-5, 5))])
+                for k, (x, y) in enumerate(((-.18, .55), (.17, .9), (-.12, 1.35), (.19, 1.7), (-.2, 1.85)))]
+        cuts += [box(f"split{k}", R([x, y, w]), R([.028-.008*k, l, .11]), CDK, rotate=[0, 0, r4(r.uniform(-4, 4))]) for k, (x, y, l) in enumerate(((r.uniform(-.15, .15), .3, r.uniform(.6, .9)), (r.uniform(-.2, .2), 1.4, r.uniform(.5, 1.0))))]
+        body.append(grp(f"face{side}", [grp("c", cuts)], rotate=[0, 90*side, 0], mode="sub"))
     about = ("Notched post. Mass: one square split cedar timber. Cut: two through mortises crossing for the beams, a head stepped down in four different notches, waney corners, adze scoops and foot splits on all four faces.")
     return about, tags("post", ["notched post", "cedar post", "house post", "beam post", "pillar", "timber post"], "ground", {"Wood": FNW}, sockets=POST, **TOWN), [L("Wood", body, .8)]
 
@@ -618,7 +618,7 @@ def window_round_carved():
     eyes = []
     for i in range(6):
         t = 90+60*i
-        carve += [grp(f"ov{i}", [ov("o", t, R0, .225, .185, LT, .112), ov("in", t, R0-.005, .155, .115, FD, .3) | {"mode": "sub"}]),
+        carve += [grp(f"ov{i}", [ov("o", t, R0, .225, .185, LT, .112), ov("in", t, R0-.005, .155, .115, FD, .15) | {"mode": "sub"}]),
                   ov(f"pupil{i}", t, R0-.004, .085, .066, LT, .108)]
         for s in (-1, 1):
             a = t+s*19
@@ -639,19 +639,20 @@ def wall_adzed_level():
     r = random.Random(5)
     PC = ("#b4764a", "#a96b42", "#bb8053", "#ae7047"); SC = ("#a2663e", "#98603a", "#aa7048", "#9e633d")
     wood = [bx("core", -1.5, 1.5, .04, 3.14, -.09, .09, GAP)]
-    hs = (.80, .78, .83, .79); y = 0
+    hs = (1.08, 1.03, 1.09); y = 0
     for i, h in enumerate(hs):
         t = .19+(.01 if i % 2 else 0)
-        kids = [bx("plank", -1.5, 1.5, y+(.018 if i else 0), y+h-(.018 if i < 3 else 0), -t, t, PC[i], .0)]
+        kids = [bx("plank", -1.5, 1.5, y+(.022 if i else 0), y+h-(.022 if i < 2 else 0), -t, t, PC[i], .0)]
         for s in (1, -1):
-            for j in range(4):
-                yy = y+h*(j+.5)/4+r.uniform(-.02, .02); off = r.uniform(-.17, .17)
-                kids.append(grp(f"row{s}{j}", [ball("adze", [0, 0, 0], [r4(r.uniform(.42, .52)), r4(h/4*.95), .075], SC[(i+j) % 4], rotate=[0, 0, r4(r.uniform(-12, 12))])], at=R([off*.6, yy, s*(t+.018)]), mode="sub", repeat=lin(6, 1, 1, .47, 0, 0)))
-        if i < 3:
+            for j in range(5):
+                yy = y+h*(j+.5)/5+r.uniform(-.045, .045); off = r.uniform(-.2, .2); pitch = r.uniform(.50, .62); m = int(2.9/pitch)
+                kids.append(grp(f"row{s}{j}", [ball("adze", [0, 0, 0], [r4(pitch*r.uniform(1.12, 1.3)), r4(h/5*1.25), .07], SC[(i+j) % 4])], at=R([off*.5, yy, s*(t+.02)]), rotate=[0, 0, r4(r.uniform(-4.5, 4.5))], mode="sub",
+                                repeat=lin(m, 1, 1, pitch, 0, 0)))
+        if i < 2:
             kids += [box(f"bev{s}", R([r.uniform(-.8, .8), y+h-.012, s*t]), [r4(r.uniform(.5, 1.0)), .05, .05], SC[i], rotate=[45, 0, 0], mode="sub") for s in (1, -1)]
         kids.append(ends_x(PC[i]))
         wood.append(grp(f"p{i}", kids)); y += h
-    about = ("Level plank wall. Mass: four thick split cedar planks laid on edge one above another, 3 m long, 3.2 high. Cut: rows of broad adze scoops all over both faces, open joints, worn arrises. Ends flat and square, sockets at the ends.")
+    about = ("Level plank wall. Mass: three thick split cedar planks laid on edge one above another, 3 m long, 3.2 high. Cut: rows of broad adze scoops all over both faces, open joints, worn arrises. Ends flat and square, sockets at the ends.")
     return about, tags("wall", ["plank wall", "adzed wall", "cedar wall", "wooden wall", "longhouse wall", "timber wall"], "ground", {"Wood": FNW}, sockets=walls(), **TOWN), [L("Wood", wood, .8)]
 
 
@@ -763,7 +764,7 @@ def roof_shakes():
         for i, w in enumerate(ws):
             w *= k; l = ln+r.uniform(-.035, .06)
             zz = z0-(.14 if j else .0)+l/2+(.0)
-            shakes.append(box(f"s{j}{i}", R([x+w/2, .035+r.uniform(-.006, .008), zz]), R([w-.02, .05, l]), C[r.randrange(5)], rotate=[2.6, r4(r.uniform(-1.2, 1.2)), 0], round=.06))
+            shakes.append(box(f"s{j}{i}", R([x+w/2, .035+r.uniform(-.006, .008), zz]), R([w-.022, .068, l]), C[r.randrange(5)], rotate=[3.6, r4(r.uniform(-1.2, 1.2)), 0], round=.06))
             x += w
     under = []
     for z in (-sl/2+.22, .0, sl/2-.3): under.append(cyl(f"batten{z}", [0, -.11, z], .055, 2*half+.1, "#8a5a38", axis="x", round=.15))
@@ -800,11 +801,11 @@ def shutter_propped():
     shutter = [grp("leaf", leaf, at=[0, hy, hz], rotate=[-ang, 0, 0])]
     wooden_pins = [cyl("hinge", [ow*.33, hy, hz], .04, .14, FR2, axis="x", round=.3, mirror="x")]
     # the prop: from the sill's outer edge up to the shutter's lower batten
-    d = H-.19
-    top = (.14, hy-d*cos(ang)-.02*sin(ang), hz+d*sin(ang)-.02*cos(ang))
-    foot = (.36, .23, .165)
-    prop = [rod("prop", foot, top, .030, "#c2935f", round=.2)]
-    about = ("Propped shutter. Mass: a heavy frame of two jambs, a long lintel and sill with their ends standing out; a shutter of five split boards with two battens, hung at the top and swung out. Added: wooden hinge pins, pegs, and a loose stick from the sill that holds the shutter open.")
+    d = .19
+    top = (-.14, hy-d*cos(ang)+.09*sin(ang), hz+d*sin(ang)+.09*cos(ang))
+    foot = (.56, .035, .90)
+    prop = [rod("prop", foot, top, .032, "#d0a46e", round=.2)]
+    about = ("Propped shutter. Mass: a heavy frame of two jambs, a long lintel and sill with their ends standing out; a shutter of five split boards with two battens, hung at the top and swung out. Added: wooden hinge pins, pegs, and a loose stick standing on the ground that holds the shutter open.")
     return about, tags("window", ["propped shutter", "shutter", "wooden window", "plank shutter", "hatch window"], "opening",
                        {"Wood": FNW, "Wood_shutter": FNW, "Wood_prop": M("cedar")},
                        parts={"shutter": {"layers": ["Wood_shutter"], "joint": "hinge", "pivot": [0, r4(hy), r4(hz)], "axis": [1, 0, 0]},

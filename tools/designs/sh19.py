@@ -456,20 +456,31 @@ def house_log_low():
     W, D = 2.45, 2.15; r, n = .13, 8; ye = .14+n*2*r*.93; yr = ye+1.15; rn = random.Random(8)
     cols = ["#98765a", "#88674d", "#a58366", "#8f6d52"]
     dx, dw, dh = .35, .90, 1.70
-    front, rest = [], []
+    front, rest, caps = [], [], []
+    st = r*1.86
     for i in range(n):
-        y = .14+i*r*1.86
-        for s in (-1, 1):
-            rr = r*rn.uniform(.93, 1.08); ex = rn.uniform(.24, .34)
-            (front if s > 0 else rest).extend(log(f"fb{i}{s}", (-W-ex, y, s*D), (W+rn.uniform(.24, .34), y, s*D), rr, cols[(i+s) % 4]))
-            rest += log(f"side{i}{s}", (s*W, y+r*.93, -D-rn.uniform(.24, .34)), (s*W, y+r*.93, D+rn.uniform(.24, .34)), r*rn.uniform(.93, 1.08), cols[(i*3+s) % 4])
+        y = .14+i*st
+        ex = .26 if i % 2 == 0 else .32
+        for q in (-1, 1):
+            c = cols[(i+q) % 4]; z = q*D
+            if q > 0 and y-r < dh+.05+.02:          # the door splits these
+                front += [rod(f"fl{i}", (-W-ex, y, z), (dx-dw/2-.02, y, z), r, c, .08), rod(f"fr{i}", (dx+dw/2+.02, y, z), (W+ex, y, z), r, c, .08)]
+            else: front.append(rod(f"fb{i}{q}", (-W-ex, y, z), (W+ex, y, z), r*rn.uniform(.95, 1.06), c, .08))
+            rest.append(rod(f"side{i}{q}", (q*W, y+r*.93, -D-ex), (q*W, y+r*.93, D+ex), r*rn.uniform(.95, 1.06), cols[(i*3+q) % 4], .08))
+    for par, ex in ((0, .26), (1, .32)):
+        yc = .14+(par+3)*st
+        for q in (-1, 1):
+            for e in (-1, 1):
+                for nm, rr, c, out in (("d", r*.84, END, .006), ("r", r*.50, ENDD, .011)):
+                    caps.append(cyl(f"{nm}x{par}{q}{e}", [e*(W+ex+out-.02), yc, q*D], rr, .04, c, axis="x", repeat=lin(1, 4, 1, 0, 2*st, 0)) if False else
+                                grp(f"{nm}x{par}{q}{e}", [cyl("c", [0, 0, 0], rr, .04, c, axis="x")], at=R([e*(W+ex+out-.02), yc, q*D]), repeat=lin(1, 4, 1, 0, 2*st, 0)))
+                    caps.append(grp(f"{nm}z{par}{q}{e}", [cyl("c", [0, 0, 0], rr, .04, c, axis="z")], at=R([q*W, yc+r*.93, e*(D+ex+out-.02)]), repeat=lin(1, 4, 1, 0, 2*st, 0)))
     for i in range(1, 6):
         y = ye+(i-.55)*r*1.8; hw = (W+.1)*(yr-y)/(yr-ye)
         if hw < .2: break
         front += log(f"gf{i}", (-hw, y, D), (hw, y, D), r, cols[i % 4], ends=False)
         rest += log(f"gb{i}", (-hw, y, -D), (hw, y, -D), r, cols[(i+2) % 4], ends=False)
-    front.append(bx("doorway", dx-dw/2, dx+dw/2, .0, dh+.05, D-.3, D+.3, DARK, mode="sub"))
-    wood = [grp("front", front)]+rest+frame_(dx, D+.06, dw, dh+.05)+[bx("threshold", dx-dw/2-.1, dx+dw/2+.1, 0, .09, D-.14, D+.2, DARK, .08), bx("step", dx-.7, dx+.7, 0, .07, D+.16, D+.62, "#a2805f", .2)]
+    wood = front+rest+caps+frame_(dx, D+.06, dw, dh+.05)+[bx("threshold", dx-dw/2-.1, dx+dw/2+.1, 0, .09, D-.14, D+.2, DARK, .08), bx("step", dx-.7, dx+.7, 0, .07, D+.16, D+.62, "#a2805f", .2)]
     for x in (-.85*W, 0, .85*W):
         y = ye+(yr-ye)*(1-abs(x)/(W+.1))-.08
         wood += log(f"purlin{x:.1f}", (x, y, -D-.42), (x, y, D+.42), .10, BEAM)
@@ -579,7 +590,7 @@ def shed_drying_open():
 def house_sod():
     rn = random.Random(19)
     def mound(c, grow=0.0):
-        return [ball("dome", [0, -.1, -.45], [4.5+grow, 4.2+grow, 3.9+grow], c), ball("l1", [-1.35, .25, .0], [2.0+grow, 1.7+grow, 2.3+grow], c, blend=.25),
+        return [ball("dome", [0, -.1, -.45], [4.7+grow, 3.9+grow, 3.9+grow], c), ball("l1", [-1.35, .25, .0], [2.0+grow, 1.7+grow, 2.3+grow], c, blend=.25),
                 ball("l2", [1.40, .2, -.3], [2.0+grow, 1.8+grow, 2.2+grow], c, blend=.25), ball("l3", [.3, .9, -1.3], [2.2+grow, 1.8+grow, 2.0+grow], c, blend=.25)]
     hole = lambda c: grp("hole", [bx("pass", -.66, .66, -.2, 1.68, .15, 3.0, c)], mode="sub")
     floor = lambda c: bx("floor", -4, 4, -3, 0, -4, 4, c, mode="sub")
@@ -588,14 +599,14 @@ def house_sod():
     for i in range(14):
         a = rn.uniform(0, 2*math.pi); y = rn.uniform(.25, 1.1); rr = 2.1*math.sqrt(max(0, 1-((y+.1)/2.1)**2))
         x, z = rr*math.cos(a)*1.05, -.45+rr*math.sin(a)*.9
-        if not (z > .1 and abs(x) < 1.1): earth.append(ball(f"clod{i}", R([x, y, z]), R([rn.uniform(.3, .55)]*3), [EL, ED, E][i % 3], blend=.05))
+        if not (z > .1 and abs(x) < 1.1): earth.append(ball(f"clod{i}", R([x, y, z]), R([rn.uniform(.3, .55)]*3), [EL, E, EL][i % 3], blend=.05))
     cap = [grp("skin", mound("#69793a", .10)), grp("in", mound("#69793a", -.14), mode="sub"),
-           bx("top", -4, 4, -3, 1.22, -4, 4, "#69793a", mode="sub"), bx("front", -1.0, 1.0, 0, 2.02, .2, 3, "#69793a", mode="sub")]
-    cap += [box(f"ragged{i}", R([2.1*math.cos(i*math.pi/4+.3), 1.3, -.45+1.9*math.sin(i*math.pi/4+.3)]), [.7, .5, .7], "#69793a", rotate=[0, 40+i*31, 0], mode="sub", round=.9) for i in range(8)]
+           bx("top", -4, 4, -3, 1.12, -4, 4, "#69793a", mode="sub"), bx("front", -1.0, 1.0, 0, 2.02, .2, 3, "#69793a", mode="sub")]
+    cap += [box(f"ragged{i}", R([2.15*math.cos(i*math.pi/4+.3), 1.18, -.45+1.9*math.sin(i*math.pi/4+.3)]), [.7, .5, .7], "#69793a", rotate=[0, 40+i*31, 0], mode="sub", round=.9) for i in range(8)]
     tufts = []
     for i in range(18):
         a = i*2.4; rr = .25+1.15*math.sqrt(i/18); x, z = rr*math.cos(a), -.6+rr*math.sin(a)
-        y = -.1+2.1*math.sqrt(max(0, 1-(x/2.25)**2-((z+.45)/1.95)**2))+.06
+        y = -.1+1.95*math.sqrt(max(0, 1-(x/2.35)**2-((z+.45)/1.95)**2))
         if z > .35 and abs(x) < .9: continue
         tufts.append(box(f"tuft{i}", R([x, y, z]), [.16, .30, .13], ["#7d8c40", "#8d9a4b", "#6f7f36"][i % 3], cone=.8, rotate=R([rn.uniform(-25, 25), rn.uniform(0, 90), rn.uniform(-25, 25)])))
     wood = []
@@ -609,11 +620,11 @@ def house_sod():
     wood += log("lintel", (-1.02, 1.80, zf), (1.02, 1.80, zf), .13, "#96735a")
     wood += log("lintel2", (-.95, 2.04, zf-.12), (.95, 2.04, zf-.12), .09, BEAM)
     wood += [bx(f"roof{i}", -.86, .86, 1.73, 1.86+(.02 if i % 2 else 0), .2+i*.3, .48+i*.3, GREY[i % 4], .1) for i in range(5)]
-    wood.append(wallrun("back", -.66, .66, 0, lambda u: 1.72, .24, .09, 9, w=.22, pal=["#6b4f3a", "#5d4432", "#745741", "#66503c"]))
+    wood.append(wallrun("back", -.66, .66, 0, lambda u: 1.72, .24, .09, 9, w=.22, pal=["#3a281b", "#332317", "#402d1f", "#38271a"]))
     stones = []
     for i, (x, y, z, sz) in enumerate(((1.20, .17, 1.90, .48), (1.62, .13, 1.65, .36), (1.30, .50, 1.66, .38), (1.02, .75, 1.55, .28), (-1.22, .18, 1.88, .50), (-1.68, .14, 1.60, .38),
                                       (-1.30, .52, 1.64, .36), (-1.05, .80, 1.52, .28), (-.92, .09, 2.15, .24), (1.9, .10, 1.25, .28), (-2.0, .10, 1.15, .28))):
-        stones.append(stone(f"st{i}", (x, y, z), (sz, sz*.72, sz*.85), 40+i))
+        stones.append(stone(f"st{i}", (x, y*1.1, z), (sz*1.22, sz*.9, sz*1.05), 40+i))
     about = ("Mass: a house under a great earth mound covered with turf and grass tufts. Cut: a passage into the front, lined with boards and roofed with planks behind a doorway of two heavy posts and lintels, braced by slanting logs. Added: clods of soil and boulders banked at the entrance.")
     return about, tags("house", ["sod house", "earth lodge", "turf house", "pit house", "mound house", "dugout"], "ground", {"Earth": M("soil"), "Grass": M("grass"), "Wood": CEDAR, "Stone": SM}), \
         [L("Earth", earth, .98), L("Grass", cap+tufts, .96), L("Wood", wood, .85), L("Stone", stones, .93)]
