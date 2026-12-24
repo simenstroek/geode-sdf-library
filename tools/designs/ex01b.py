@@ -26,9 +26,9 @@ def kimchi_dish():
     def leaf_(i, x, y, z, yaw, pitch, roll, col):
         w = r.uniform(.108, .122)
         body = [wave("body", col, -.045, .052, w)]
-        tip = [wave("tip", (LEAF, LEAF2)[i % 2], .050, .09, w), box("notch", [.085, 0, 0], [.03, .2, .012], LEAF, mode="sub", rotate=[0, 30, 0])]
+        tip = [wave("tip", (LEAF, LEAF2)[i % 2], .050, .09, w)]
         tip += [ell(f"crinkle{k}", [.062, -.004, -.022+.044*k], [.044, .020, .040], (LEAF2, LEAF)[k], blend=.008) for k in range(2)]
-        st = [wave("base", STEM, -.085, -.043, w*.9), spl("midrib", [(-.078, .001, 0, .012), (-.040, H+.001, 0, .0085), (.000, .002, .002, .006), (.030, -H+.006, -.002, .0045)], STEM)]
+        st = [wave("base", STEM, -.085, -.043, w*.9), spl("midrib", [(-.062, .003, 0, .010), (-.040, H+.001, 0, .0085), (.000, .002, .002, .006), (.030, -H+.006, -.002, .0045)], STEM)]
         fl = [ball(f"fl{k}", [u, v, q], [.011, .009, .011], "#8c1f12") for k, (u, v, q) in enumerate(((-.022, H+.004, .028), (-.050, H+.002, -.027), (.040, -H+.006, .022), (.012, -.001+.007, -.030)))]
         sd = [ball(f"se{k}", [u, v, q], [.0095, .008, .0095], "#f0dfae") for k, (u, v, q) in enumerate(((-.036, H+.006, .012), (.022, -H+.010, -.012)))]
         on = [rod("on", (-.040, H+.006, .022), (-.012, H+.004, .002), .0062, "#4f7d32", round=.3)] if i % 3 == 0 else []
@@ -231,7 +231,7 @@ def tree_baobab():
         for k in range(m):
             t = (k+.5)/m; el = math.asin(-.55+1.55*t); az = k*2.39996+j
             d = (math.cos(el)*math.sin(az), math.sin(el), math.cos(el)*math.cos(az))
-            rr = .43*s*r.uniform(.85, 1.15); at = [core[0]+d[0]*rr*1.15, core[1]+d[1]*rr*.75, core[2]+d[2]*rr*1.15]
+            rr = .39*s*r.uniform(.85, 1.12); at = [core[0]+d[0]*rr*1.15, core[1]+d[1]*rr*.75, core[2]+d[2]*rr*1.15]
             g.append(ell(f"leaf{k}", at, [.44, .085, .20], ("#5c8434", "#74973c", "#4a702d")[k % 3], (r.uniform(-30, 30), math.degrees(az)-90+r.uniform(-35, 35), -math.degrees(el)*.5+r.uniform(-15, 15))))
         leaves[j % 2].append(grp(f"tuft{j}", g))
     return ("Mass: a huge bottle-shaped trunk turned on a profile, swollen low and pinched under the crown. Added: ten thick bark folds running up it, spreading roots, seven stubby branches each with a fork. Cut: deep creases between the folds. Crown: tufts of many small overlapping leaves at every branch end.",

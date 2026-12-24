@@ -34,7 +34,6 @@ def warrior_armoured():
     trims = [a.cuff("sleeve_trim", 1.0, .045, .012, FUR, bore=a.p[-1][3]-.014) for a in arms]
     hem = grp("hem_trim", [bigger([sk], .009, FUR)[0], box("band", [0, .435, 0], [2, .10, 2], FUR, mode="intersect")])
     edges = [S_.lay("front_edge"+str(sg), [(sg*7+1, 1.30), (sg*7+1, 1.17), (sg*7+1, 1.0), (sg*6+1, .85), (sg*6+1, .65), (sg*6+1, .45)], .0135, FUR, lift=-.002) for sg in (1, -1)]
-    collar = [spl("collar", [(*P.on("chest", (.10*math.sin(a), .385+.018*math.cos(a+math.pi), -.012+.088*math.cos(a))), .022) for a in np.linspace(.35, 2*math.pi-.35, 11)], FUR)]
     # under the coat: quilted forearms, trousers, boots
     lower = [Tube([P.arm_tube(q, .010).at(u) for u in (.42, .60, .80, .97)], P.arm_tube(q).ref) for q in "LR"]
     under = [a.shape("undersleeve", WHITE) for a in lower]+[P.leg_tube(q, .018).shape("trouser"+q, WHITE) for q in "LR"]
@@ -64,12 +63,12 @@ def warrior_armoured():
     nstud = P.headgrp("Neck_studs", [grp("studs", [ball("a", [0, .10, .560], .052, BRASS), ball("b", [0, .30, .505], .052, BRASS), ball("c", [0, .48, .472], .052, BRASS)], at=[0, 0, zc], repeat=rad(13, 0)), box("face", [0, .3, .42], [1.4, 1, .80], BRASS, mode="sub")])
     TF = SDF(coat); plates = []
     for sg in (1, -1):
-        p = snap(TF, [P.on("chest", (sg*.150, .400, -.015))], .002); g = np.array([(TF(p+v)-TF(p-v))[0] for v in np.eye(3)*.004]); plates.append(put("shoulder_plate", basis(P.chest_[1][:, 2], g), p[0], [ball("plate", [0, 0, 0], [.085, .19, .034], BRASS), ball("ridge", [0, 0, .012], [.026, .165, .030], BRASS_D), ball("boss", [0, 0, .016], [.050, .050, .036], BRASS)]))
+        p = snap(TF, [P.on("chest", (sg*.150, .400, -.015))], -.003); g = np.array([(TF(p+v)-TF(p-v))[0] for v in np.eye(3)*.004]); plates.append(put("shoulder_plate", basis(P.chest_[1][:, 2], g), p[0], [ball("plate", [0, 0, 0], [.080, .150, .036], BRASS), ball("ridge", [0, 0, .012], [.026, .130, .032], BRASS_D), ball("boss", [0, 0, .016], [.050, .050, .036], BRASS)]))
     # beard and brows
     z = P.zf; hair = [P.brows(HAIR, .95, .4), P.headgrp("Beard", [spl("moustache", [(.012, .262, z(.012, .262)+.012, .014), (.06, .254, z(.06, .254)+.012, .018), (.115, .215, z(.115, .215)+.008, .015), (.145, .13, z(.13, .15)+.004, .010)], HAIR, 0, mirror="x"),
         spl("goatee", [(0, .125, z(0, .12)+.0, .034), (0, .03, z(0, .06)+.022, .050), (0, -.07, .355, .036), (0, -.17, .345, .012)], HAIR), spl("jaw_beard", [(.05, .085, z(.05, .09)-.002, .026), (.05, -.01, .32, .030), (.02, -.09, .34, .014)], HAIR, .02, mirror="x")])]
     # spear with a red tassel, sword at the hip
-    sp = lambda y: (SX, y-(.085 if y > .5 else 0), SZ)
+    sp = lambda y: (SX, y-(.115 if y > .5 else 0), SZ)
     shaft = [rod("shaft", sp(.03), sp(2.10), .0175, "#7c3326")]
     blade = [grp("Spearhead", [box("leaf", [0, 0, 0], [.074, .30, .016], STEEL, mode="add"), *[box(f"cut{i}", [s_*.0, 0, 0], [.2, .6, .2], STEEL, mode="sub") for i, s_ in enumerate(())]])] if 0 else \
         [grp("Spearhead", [almond("leaf", [0, 0, 0], .040, .165, .020, STEEL), box("ridge", [0, 0, .006], [.010, .26, .012], "#d8dce0", mirror="z", round=.3)], at=R(sp(2.31)), rotate=[0, 25, 0]), rod("socket", sp(2.08), sp(2.19), .022, STEEL, round=.2)]
@@ -81,8 +80,8 @@ def warrior_armoured():
     hilt = [rod("hilt", q(.07), q(.24), .0185, LEA_D)]; cord = [spl("hanger"+str(i), [q(d), q(d)+V(-.05, .06, .0), V(kn.at(az, 1.08, .012)[0][0])], RED and "#2c3f63") for i, (d, az) in enumerate(((-.105, 78), (-.325, 110)))]
     for x in cord: x["points"] = [[*p, .010] for p in x["points"]]
     save("korean/props/people/warrior_armoured", C, "Mass: posed body (people.py), weight on the right leg, spear planted, left hand on the scabbard. Coat: one torso, short sleeves and stiff skirt, studs = one grid of pins clipped by the coat itself. Cut: front split, helmet bowl, neck guard open at the face. Repeats: studs, ribs, plume strands. Added: helmet with stem and plume, sash, sword, boots.",
-         T("warrior", ["guard", "korean soldier", "joseon soldier", "armoured guard", "spearman"], {"Skin": "flesh", "Cloth_coat": "wool", "Cloth_under": "cotton", "Cloth_sash": "silk", "Fur": "fur", "Brass": {"material": "brass", "hollow": True}, "Lacquer": {"material": "leather", "finish": ["lacquered"], "hollow": True}, "Leather": "leather", "Steel": "steel", "Wood": "lumber", "Hair": "fur"}, setting=["castle", "battlefield"]),
-         [L("Skin", skin, .6), L("Cloth_coat", coat2+[neckg], .85), L("Cloth_under", under+soles, .9), L("Cloth_sash", [sash, *knot, *cord], .6), L("Fur", trims+[hem, *edges, *collar, ntrim], .95), L("Brass", [studs, *plates, *arm_studs, helm_b, nstud, *spb, *swb], .35, 1), L("Lacquer", [helm, *scab], .3), L("Leather", guard+boots+hilt, .6), L("Steel", blade, .3, 1), L("Wood", shaft, .6), L("Hair", hair+[plume]+tass, .85)])
+         T("warrior", ["guard", "korean soldier", "joseon soldier", "armoured guard", "spearman"], {"Skin": "skin", "Cloth_coat": "wool", "Cloth_under": "cotton", "Cloth_sash": "silk", "Fur": "fur", "Brass": {"material": "brass", "hollow": True}, "Lacquer": {"material": "leather", "finish": ["lacquered"], "hollow": True}, "Leather": "leather", "Steel": "steel", "Wood": "lumber", "Hair": "hair"}, setting=["castle", "battlefield"]),
+         [L("Skin", skin, .6), L("Cloth_coat", coat2+[neckg], .85), L("Cloth_under", under+soles, .9), L("Cloth_sash", [sash, *knot, *cord], .6), L("Fur", trims+[hem, *edges, ntrim], .95), L("Brass", [studs, *plates, *arm_studs, helm_b, nstud, *spb, *swb], .35, 1), L("Lacquer", [helm, *scab], .3), L("Leather", guard+boots+hilt, .6), L("Steel", blade, .3, 1), L("Wood", shaft, .6), L("Hair", hair+[plume]+tass, .85)])
     return P
 
 
@@ -138,7 +137,7 @@ def woman_hanbok():
     for q in "LR": a, b = P.shoe(q, "#3f7f86", WHITE, toe=.030); shoes += a; so += b
     stock = [P.leg_tube(q, .006).shape("stocking"+q, WHITE) for q in "LR"]
     save("korean/props/people/woman_hanbok", C, "Mass: posed body, weight back, left foot forward under the skirt, hands folded, head bowed a little. Skirt: one bell core with 22 ridges of uneven depth, clipped level, hollow below over a petticoat. Jacket clipped short under the bust, sleeves with the hanging curve. Added: crossed collar, tied ribbon, pendant, chignon with a long pin. Not symmetric.",
-         T("woman", ["hanbok", "korean woman", "lady", "noblewoman", "korean dress"], {"Skin": "flesh", "Silk_skirt": "silk", "Silk_jacket": "silk", "Silk_trim": "silk", "Cotton": "cotton", "Hair": "fur", "Gold": "gold", "Jade": "jade"}, setting=["home", "palace"]),
+         T("woman", ["hanbok", "korean woman", "lady", "noblewoman", "korean dress"], {"Skin": "skin", "Silk_skirt": "silk", "Silk_jacket": "silk", "Silk_trim": "silk", "Cotton": "cotton", "Hair": "hair", "Gold": "gold", "Jade": "jade"}, setting=["home", "palace"]),
          [L("Skin", skin, .55), L("Silk_skirt", [sk, *rib], .55), L("Silk_jacket", jac, .55), L("Silk_trim", collar+cuffs+tass+shoes, .55), L("Cotton", [*white, *stock, *so], .85), L("Hair", hair, .5), L("Gold", pin+nori, .3, 1), L("Jade", jade, .3)])
     return P
 
@@ -211,7 +210,7 @@ def warrior_viking():
     mane = P.headgrp("Mane", [spl("back", [(0, .50, -.36, .16), (0, .25, -.37, .17), (0, .02, -.36, .13)], HAIR), *[spl(f"mane{i}", [(x, .55, -.30+.35*x, .085), (x*1.12, .28, -.34+.45*x, .085), (x*1.05, .02, -.37+.45*x, .070), (x*1.15, -.17+.05*(i % 2), -.38+.45*x, .018)], HAIR, .02, mirror="x") for i, x in enumerate((.075, .20, .30))], *[spl(f"cut{i}", [(x, .48, -.46+.55*x*x*3, .014), (x*1.1, .22, -.49+.55*x*x*3, .016), (x*1.05, -.02, -.48+.55*x*x*3, .014)], HD, .008, mirror="x", mode="sub") for i, x in enumerate((.02, .13, .24))]])
     wood, iron, _ = shield(RS, ["#a8743f", "#97653a", "#b4824c", "#8c5c34"], SM, SC, straps=True)
     save("norse/props/people/warrior_viking", C, "Mass: broad posed body, weight on the right leg, bearded axe over the right shoulder, left hand on the rim of a round shield that stands on the ground. Mail = the coat with two offset ring grids clipped to its skin. Repeats: rings, planks, rivets, leg wraps as one winding strip. Cut: axe beard and toe, helmet bowl. Added: tunic below the mail, belt with pouch and seax, helmet, plaited beard. Not symmetric.",
-         T("warrior", ["viking", "norseman", "viking warrior", "axeman", "raider"], {"Skin": "flesh", "Hair": "fur", "Mail": {"material": "wrought_iron", "hollow": True}, "Cloth_tunic": "wool", "Cloth_wraps": "wool", "Leather": "leather", "Iron": {"material": "iron", "hollow": True}, "Steel": "steel", "Bronze": "bronze", "Wood": "lumber"}, setting=["battlefield", "camp"]),
+         T("warrior", ["viking", "norseman", "viking warrior", "axeman", "raider"], {"Skin": "skin", "Hair": "hair", "Mail": {"material": "mail", "hollow": True}, "Cloth_tunic": "wool", "Cloth_wraps": "wool", "Leather": "leather", "Iron": {"material": "iron", "hollow": True}, "Steel": "steel", "Bronze": "bronze", "Wood": "lumber"}, setting=["battlefield", "camp"]),
          [L("Skin", skin, .6), L("Hair", [beard, mane, P.brows(HAIR, 1.35, .5)], .85), L("Mail", coat+[rings], .5, .9), L("Cloth_tunic", tunic+tro, .9), L("Cloth_wraps", wraps+cufft, .9), L("Leather", [belt, end, pouch, *strap, *shoes], .7), L("Iron", helm+axe_i+iron, .45, 1), L("Steel", axe_s, .3, 1), L("Bronze", [buckle, rng, *helm_b], .35, 1), L("Wood", [haft, *wood, *seax], .75)])
     return P
 
@@ -247,7 +246,7 @@ def shieldmaiden():
     tro = [P.leg_tube(q, .014).shape("trouser"+q, TRO) for q in "LR"]; boots, bf = [], []
     for q in "LR":
         a, b = P.shoe(q, LEA, LEA_D, shaft=(.60, .022)); boots += a+b; T_ = P.leg_tube(q, .024)
-        bf.append(spl("boot_fur"+q, [(*T_.at(u)[:3], T_.at(u)[3]+g_) for u, g_ in ((.585, .006), (.615, .018), (.655, .013))], FUR))
+        bf.append(T_.band("boot_fur"+q, .62, .062, .016, FUR, round=.35))
     # short cloak thrown back, fur collar
     sl_, sr_ = P.on("chest", (.17, .37, -.03)), P.on("chest", (-.17, .37, -.03))
     def path(s, t):
@@ -280,7 +279,7 @@ def shieldmaiden():
     petal = grp("wheel", [grp("petal", [cyl("a", [Rr*.52, 0, .014], Rr*.50, .012, "#e2d3a4", axis="z"), cyl("b", [Rr*.42, -Rr*.26, .014], Rr*.47, .1, "#e2d3a4", axis="z", mode="sub")], repeat=rad(6, 0, "z")), cyl("in", [0, 0, 0], Rr, 1, "#e2d3a4", axis="z", mode="intersect")])
     wood, iron, paint = shield(RS, ["#9c3a2e", "#8f3228", "#a64234"], SM, SC, paint=petal)
     save("norse/props/people/shieldmaiden", C, "Mass: posed body in a long stride, weight on the bent front leg, heel lifted behind, sword raised, shield on the left fist. Tunic skirt: core and ridges pressed by both thighs. Vest: torso shell with arm and neck holes, plates = two offset grids clipped to it. Cloak: ridges side by side blended to one sheet. Added: fur collar of tapered tufts, two plaits, painted shield, bracers, boots. Not symmetric.",
-         T("warrior", ["shield-maiden", "viking woman", "valkyrie", "norse warrior", "swordswoman"], {"Skin": "flesh", "Hair": "fur", "Cloth_tunic": "wool", "Cloth_cloak": "wool", "Cloth_band": "wool", "Fur": "fur", "Leather": {"material": "leather"}, "Iron": {"material": "iron", "hollow": True}, "Steel": "steel", "Bronze": "bronze", "Wood": {"material": "lumber", "finish": ["painted"]}, "Paint": {"material": "lumber", "finish": ["painted"]}}, setting=["battlefield", "camp"]),
+         T("warrior", ["shield-maiden", "viking woman", "valkyrie", "norse warrior", "swordswoman"], {"Skin": "skin", "Hair": "hair", "Cloth_tunic": "wool", "Cloth_cloak": "wool", "Cloth_band": "wool", "Fur": "fur", "Leather": {"material": "leather"}, "Iron": {"material": "iron", "hollow": True}, "Steel": "steel", "Bronze": "bronze", "Wood": {"material": "lumber", "finish": ["painted"]}, "Paint": {"material": "lumber", "finish": ["painted"]}}, setting=["battlefield", "camp"]),
          [L("Skin", skin, .55), L("Hair", hair, .75), L("Cloth_tunic", tunic+tro, .9), L("Cloth_cloak", [clo], .9), L("Cloth_band", [band, *ties], .85), L("Fur", furs+bf, .95), L("Leather", vest+[lam, belt, end]+brac+boots+scab+sword_l, .65), L("Iron", iron, .45, 1), L("Steel", sword_s, .3, 1), L("Bronze", [buckle, brooch, circ, *sword_i, *scb], .35, 1), L("Wood", wood, .75), L("Paint", paint, .8)])
     return P
 
@@ -299,11 +298,11 @@ def drummer_djembe():
     tor = P.torso(ROBE, .022, waist=1.12); s0 = {q: P.arm_tube(q) for q in "LR"}
     sl = {q: Tube([[*(s0[q].at(t)[:3]+V(0, -dy, 0)), r_] for t, r_, dy in ((0, .060, 0), (.18, .078, .008), (.36, .094, .020), (.52, .108, .030))], s0[q].ref) for q in "LR"}
     press = grp("drum_press", [lathe("press", [0, .33, 0], [R([r+.014, y-.33]) for r, y in Pd], ROBE)], at=R(DO), rotate=euler(DM), mode="sub", blend=.02)
-    sk = skirt("Skirt", ROBE, (w[0], w[1]+.02, w[2]+.005, .185, .150), (o[0], .47, o[2]+.045, .335, .205), folds=13, r=(.016, .054), depth=.028, seed=21, press=[P.leg_tube(q, .026).shape("thigh"+q, ROBE) for q in "LR"], press_blend=.05); sk["blend"] = .04
+    sk = skirt("Skirt", ROBE, (w[0], w[1]+.02, w[2]+.005, .185, .150), (o[0], .47, o[2]+.045, .335, .205), folds=13, r=(.016, .054), depth=.028, seed=21, press=[P.leg_tube(q, .034).shape("thigh"+q, ROBE) for q in "LR"], press_blend=.05); sk["blend"] = .04
     solid = tor+[sl[q].shape("sleeve"+q, ROBE, .03) for q in "LR"]+[sk]
     ends = []
     for q in "LR":
-        e, dd = sl[q].at(1), sl[q].dir(1); ends += [rod("sleeve_end"+q, e[:3]-dd*.005, e[:3]+dd*.12, .16, ROBE, mode="sub"), rod("sleeve_bore"+q, e[:3]-dd*.065, e[:3]+dd*.05, .084, "#1b2d54", mode="sub")]
+        e, dd = sl[q].at(1), sl[q].dir(1); ends += [rod("sleeve_end"+q, e[:3]-dd*.005, e[:3]+dd*.24, .19, ROBE, mode="sub"), rod("sleeve_bore"+q, e[:3]-dd*.065, e[:3]+dd*.05, .084, "#1b2d54", mode="sub")]
     S_ = Coat(solid, (w[0], w[2])); fold = [S_.fold(f"pull{i}", pts, .017, ROBE) for i, pts in enumerate(([(-30, 1.27), (-20, 1.17), (-16, 1.06)], [(34, 1.26), (24, 1.16), (18, 1.05)], [(150, 1.26), (165, 1.13), (175, 1.0)], [(212, 1.26), (200, 1.14), (192, 1.02)]))]
     robe = [*solid, *fold, press]+[grp("cut_"+e["name"], [{**e, "mode": "add"}], mode="sub") for e in ends]
     # pattern: hem and cuff bands, a row of triangles, yoke round the neck: each colour one group clipped by the robe's skin
@@ -327,7 +326,7 @@ def drummer_djembe():
     side = lambda sg: [sp(sg), *[C2.at(a_, y, .008)[0][0] for a_, y in ((sg*30+6, w[1]+.12), (sg*31+6, w[1]+.24))], P.on("chest", (sg*.090, .425, -.010))]
     strap = [spl("strap", [(*p, .0135) for p in side(1)+[nb]+side(-1)[::-1]], RUST)]
     # trousers, cap, bracelets, beads
-    tro = [Tube([[*P.leg_tube(q).at(t)[:3], r_] for t, r_ in ((0, .10), (.25, .098), (.5, .085), (.72, .078), (.90, .070))], P.leg_tube(q).ref) for q in "LR"]
+    tro = [Tube([[*P.leg_tube(q).at(t)[:3], r_] for t, r_ in ((0, .088), (.25, .084), (.42, .068), (.56, .070), (.72, .076), (.90, .070))], P.leg_tube(q).ref) for q in "LR"]
     trs = [t.shape("trouser"+q, TRO, .02) for q, t in zip("LR", tro)]+[t.ring(f"tr_crease{i}{j}", a_, .013, TRO, a0=30+60*j, a1=230+60*j, slant=.03, fade=True) for i, t in enumerate(tro) for j, a_ in enumerate((.70, .80, .90))]
     zc = -.045; cp = [[.425, .67], [.436, .72], [.430, .95], [.410, 1.03], [.35, 1.075], [0, 1.09]]; T0 = dict(at=[0, 0, 0], rotate=[-2, 0, 5]); cl = lambda n, g, c, **k_: lathe(n, [0, .88, zc], [R([max(0, r+g) if r else 0, y-.88+(g if not r else 0)]) for r, y in cp], c, **k_)
     cap = [P.headgrp("Cap", [grp("cap", [cl("cap", 0, ROBE)], **T0)])]
@@ -336,7 +335,7 @@ def drummer_djembe():
     hair = [P.headgrp("Hair", [ball("cap_hair", [0, .60, -.085], [.665, .60, .825], HAIR), ball("face_cut", [0, .40, .42], [.68, .85, .66], HAIR, mode="sub"), box("low", [0, -.17, 0], [2, 1, 2], HAIR, mode="sub", blend=.03)]), P.brows(HAIR, .95, -.3), P.headgrp("Beard", [spl("goatee", [(0, .118, P.zf(0, .118)-.012, .036), (0, .040, P.zf(0, .05)-.008, .052)], HAIR), spl("jawline", [(.05, .050, P.zf(.05, .06)-.022, .040), (.15, .085, .225, .034), (.225, .20, .115, .030), (.265, .36, .03, .024)], HAIR, .02, mirror="x")])]
     brace = [s0["R"].band("bracelet", .90, .024, .011, "#b08d3f", round=.5), s0["L"].band("bracelet2", .90, .018, .011, "#b08d3f", round=.5), s0["L"].band("bracelet3", .84, .018, .011, "#b08d3f", round=.5)]
     save("african/props/people/drummer_djembe", C, "Mass: posed body leaning over the drum, knees bent and apart, one hand flat on the skin, the other lifted. Drum: goblet lathe, hung on a strap round the neck, its foot clear of the ground between the shins. Robe: loose body, wide sleeves with a bore, skirt with ridges pressed back by the drum (cut with the drum's own form). Pattern: each colour one group of prisms clipped by the robe's skin. Repeats: cords, zigzag, cap triangles.",
-         T("drummer", ["djembe player", "musician", "african drummer", "man with drum", "percussionist"], {"Skin": "flesh", "Hair": "fur", "Cloth_robe": "cotton", "Cloth_gold": "cotton", "Cloth_cream": "cotton", "Cloth_rust": "cotton", "Wood": {"material": "lumber", "hollow": True}, "Leather": "rawhide", "Rope": "rope", "Brass": "brass"}, setting=["town", "market"]),
+         T("drummer", ["djembe player", "musician", "african drummer", "man with drum", "percussionist"], {"Skin": "skin", "Hair": "hair", "Cloth_robe": "cotton", "Cloth_gold": "cotton", "Cloth_cream": "cotton", "Cloth_rust": "cotton", "Wood": {"material": "lumber", "hollow": True}, "Leather": "rawhide", "Rope": "rope", "Brass": "brass"}, setting=["town", "market"]),
          [L("Skin", skin, .5), L("Hair", hair, .9), L("Cloth_robe", robe+cap, .85), L("Cloth_gold", [hem1, *cuff, *yk, *capg], .8), L("Cloth_cream", [hem2, *trs, *capc], .9), L("Cloth_rust", [*yk2, *strap], .85), L("Wood", drum, .55), L("Leather", head, .7), L("Rope", rope, .85), L("Brass", brace, .35, 1)])
     return P
 

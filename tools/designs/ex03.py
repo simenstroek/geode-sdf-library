@@ -321,9 +321,9 @@ def fish_stockfish_rack():
     def cod(n, s, tw, c, ln=.46):
         body = [(-.030, 0), (.030, 0), (.045, -.08), (.092, -.19), (.090, -.29), (.052, -.37)]
         k = [sp("body", [(0, -.015, 0, .018), (0, -.11, 0, .042), (.004*s, -.22, 0, .056), (.006*s, -.31, 0, .052), (0, -.38, 0, .034)], c),
-             prism("flap_l", [(-.022, -.07), (.022, -.07), (.082, -.22), (.066, -.34), (.0, -.385), (-.066, -.34), (-.082, -.22)], .052, c),
+             ball("flaps", [0, -.235, 0], [.165, .315, .058], c),
              prism("tail", [(-.012, -.02), (.012, -.02), (.070, .060), (-.070, .060)], .048, COD_D),
-             prism("head", [(-.052, -.365), (.052, -.365), (.028, -.455), (-.028, -.455)], .072, SKIN),
+             ball("head", [0, -.405, 0], [.095, .115, .072], SKIN),
              box("slit", [0, -.23, .064], [.014, .22, .05], COD_D, mode="sub"),
              ball("eye", [.022, -.40, .036], [.028]*3, DARK)]
         return grp(n, up(k, 1.12), rotate=[0, tw, 3*s])
@@ -615,7 +615,7 @@ def skirt_piupiu():
         r = R0+(R1-R0)*t**.8+bow*math.sin(math.pi*t)+extra; return (0, Y-t*L_, r)
     flax, dark = [], []
     def strands(tag, n, ph, L_, bow, c):
-        one = sp("s", [(*pt(t, L_, bow), .0125) for t in np.linspace(0, 1, 7)], c)
+        one = sp("s", [(*pt(t, L_, bow), .0125) for t in np.linspace(0, 1, 4)], c)
         flax.append(grp(f"set{tag}", [grp("one", [one], repeat=rad(n, .001))], rotate=[0, ph, 0]))
         flax.append(grp(f"tips{tag}", [grp("one", [cyl("tip", list(pt(.985, L_, bow)), .0145, .035, c, round=.6)], repeat=rad(n, .001))], rotate=[0, ph, 0]))
         for j, (a, b) in enumerate(((.22, .34), (.50, .58), (.74, .86))):
@@ -710,8 +710,8 @@ def tattoo_chisel_set():
     for i, (x, z, yaw, ln, cw) in enumerate(((-.120, .0, 4, .17, .030), (-.070, -.005, -3, .185, .042), (-.018, .004, 6, .16, .022))):
         g = dict(at=[x, .012, z], rotate=[0, yaw, 0])
         wood.append(grp(f"handle{i}", [rod("h", (0, .011, .092), (0, .012, -ln+.09), .0105, MWOOD_L, round=.6), ball("butt", [0, .012, .092], [.026, .022, .022], MWOOD)], **g))
-        bone.append(grp(f"comb{i}", [box("blade", [cw/2+.004, .011, -ln+.098], [cw+.008, .014, .026], BONE, round=.2), box("teeth", [.012, .011, -ln+.085], [.0045, .03, .012], BONE, mode="sub", repeat=lin(1, 1, 1))], **g))
-        bone[-1]["children"][1] = grp("cuts", [box("t", [0, 0, 0], [.0045, .03, .012], BONE, mode="sub", repeat=lin(max(2, int(cw/.009)), 1, 1, .0090))], at=[cw/2+.006, .011, -ln+.085], mode="sub")
+        bone.append(grp(f"comb{i}", [box("blade", [cw/2+.004, .011, -ln+.098], [cw+.012, .014, .046], BONE, round=.2), box("teeth", [.012, .011, -ln+.085], [.0045, .03, .012], BONE, mode="sub", repeat=lin(1, 1, 1))], **g))
+        bone[-1]["children"][1] = grp("cuts", [box("t", [0, 0, 0], [.005, .03, .034], BONE, mode="sub", repeat=lin(max(2, int(cw/.010)), 1, 1, .0100))], at=[cw/2+.006, .011, -ln+.075], mode="sub")
         ties.append(grp(f"tie{i}", [cyl("t", [0, 0, 0], .0145, .024, FLAX_D, round=.4), grp("g", [cyl("o", [0, 0, 0], .02, .003, BLK), cyl("in", [0, 0, 0], .0125, .02, BLK, mode="sub")], mode="sub")], at=[0, .012, -ln+.098], **{}))
         ties[-1] = grp(f"tie{i}", [grp("turned", [ties[-1]["children"][0], ties[-1]["children"][1]], at=[0, .012, -ln+.098], rotate=[90, 0, 0])], **g)
     mallet = [grp("mallet", [sp("handle", [(0, 0, .095, .010), (0, 0, .03, .0105), (0, 0, -.015, .012)], MWOOD), ball("pommel", [0, 0, .100], [.030, .022, .024], MWOOD_L),
@@ -720,9 +720,9 @@ def tattoo_chisel_set():
     px, pz = .115, -.030
     pot = [grp("pot", [lathe("body", [0, 0, 0], [[.028, 0], [.045, .012], [.052, .034], [.046, .058], [.037, .068], [.040, .076]], MWOOD_D),
                        cyl("mouth", [0, .076, 0], .029, .05, BLK, mode="sub"), ringf("g1", .026, .052, .0035, BLK, mode="sub"), ringf("g2", .048, .051, .0035, BLK, mode="sub"),
-                       box("notch", [0, .037, 0], [.006, .016, .008], BLK, mode="sub", repeat=rad(16, .051))], at=[px, .011, pz])]
+                       box("notch", [0, .037, 0], [.006, .016, .008], BLK, mode="sub", repeat=rad(16, .051))], at=[px, .011, pz], size=.85)]
     lid = [grp("lid", [cyl("disc", [0, .007, 0], .037, .014, MWOOD_L, round=.4), ball("knob", [0, .020, 0], [.024, .022, .024], MWOOD)], at=[.118, .012, .060])]
-    cake = [ball("pigment", [px, .040, pz], [.056, .030, .056], "#1d2226")]
+    cake = [ball("pigment", [px, .036, pz], [.050, .028, .050], "#1d2226")]
     return ("Tattooing tools on a plaited mat: three uhi with toothed bone combs bound to wooden handles, a carved mallet, a small carved pigment pot and its lid.",
             tags("tattoo_tools", ["chisel set", "ta moko", "uhi", "tattoo kit", "tattoo chisels"], {"Flax": M("flax"), "Flax_black": M("flax", finish=["painted"]), "Wood": M("lumber", finish=["carved"]), "Bone": M("bone"), "Flax_cord": M("flax"), "Charcoal": M("charcoal")}, "surface", setting=["workshop", "home"]),
             [L("Flax", mat, .85), L("Flax_black", edge, .8), L("Wood", wood+mallet+pot+lid, .5), L("Bone", bone, .4), L("Flax_cord", ties, .85), L("Charcoal", cake, .7)])

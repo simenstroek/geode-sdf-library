@@ -5,6 +5,7 @@ How to build one (see horse_painted in he22.py):
   head = Head(c); head.mass(...); head.eye(...); head.ear(...); head.mouth(...)   built in its own frame, nose at z ~ 1, then head.place(at, rotate, length)
   F = Hide(coat+...)        the surface, on the CPU
   lock / groove / mark / hand / ring lie on that surface: they take F, a ray function (side, front, over, wrap) and its 2D points
+  shag: a whole pelt of long hanging locks at once; plait: a braid; a raised leg: `lean` on the leg, `pitch` in its hoof.
   finish(...) centres the animal and returns the layers.
 Joints: front leg top (of the shoulder blade), sho(ulder point), elb, wri; hind leg hip, sti(fle), hock, but(tock); then fet(lock) and foot for hooves, foot for paws.
 The wrist and the hock are the joints half way up: the hock points BACK, elbow and stifle sit against the belly line."""
@@ -136,6 +137,31 @@ def rows(n, F, v, table, r, tones, lift=.35, tip=.012, bend=6, **k):
             q = l*(1, .84, 1.12)[(i+j) % 3]; b = bend*(1 if i % 2 else -1); col = tones(a, i+j) if callable(tones) else tones[(i+j) % len(tones)]
             out.append(lock(f"{n}{j}_{i}", F, v, [(t, a), (t+q*.34, a+sl*.3-b*.5), (t+q*.7, a+sl*.7), (t+q, a+sl+b)], r, col, lift, tip, .003, **k))
     return out
+def shag(n, F, v, roots, flow, r, tones, lift=.4, tip=.016, wave=(0, 0), seed=1, vary=(.78, 1.22), blend=.003, **k):
+    """Long slender hanging locks, a pelt of them: roots (a, b) in the ray function v; flow(a, b) -> the (da, db) from root to tip of a lock of normal length.
+    Lengths vary at random, wave is how far a lock swings sideways in (a, b). tones: a list, or f(a, b, i) -> colour. Rays go out in one batch, so 100 locks are cheap."""
+    g = np.random.default_rng(seed); rays, off, col = [], [], []
+    for i, (a, b) in enumerate(roots):
+        d = A(flow(a, b))*g.uniform(*vary); w = A(wave)*g.uniform(.4, 1)*(1 if g.random() < .5 else -1); p = A([a, b])
+        q, o = leaf([p, p+d*.33+w, p+d*.68-w*.3, p+d+w*g.uniform(-1.2, .6)], r, lift, tip*g.uniform(.6, 1.5))
+        rays += [v(*x) for x in q]; off.append(o); col.append(tones(a, b, i) if callable(tones) else tones[int(g.integers(len(tones)))])
+    P, N = F.hits(rays); out = []
+    for i, o in enumerate(off): out.append(spl(f"{n}{i}", [(*(P[5*i+j]+N[5*i+j]*o[j]), r*LEAF[j]) for j in range(5)], col[i], blend, **k))
+    return out
+def staggered(rows_, a0, a1):
+    """Roots for shag: (b, count[, a0, a1]) per row, every other row moved half a step."""
+    out = []
+    for j, (b, m, *e) in enumerate(rows_):
+        s, f = e or (a0, a1); h = (f-s)/m; out += [(s+h*(i+(.25 if j % 2 else .75)), b) for i in range(m)]
+    return out
+def plait(n, pts, r, m, c, c2=None, blend=.002):
+    """Plait along world points: m plump strands that cross left and right in turn; r one half width or one per point."""
+    q = curve([(*p[:3], w) for p, w in zip(pts, each(r, len(pts)))], 12); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[:, :3], axis=0), axis=1))]; out = []
+    f = lambda t: A([np.interp(t*s[-1], s, q[:, i]) for i in range(4)])
+    for i in range(m):
+        p, a, b = f((i+.5)/m), f(max(0, (i-.1)/m)), f(min(1, (i+1.1)/m)); k = unit(b[:3]-a[:3]); u = A([0, 0, 1.])-k*k[2]; u = unit(u); g = 1 if i % 2 else -1
+        d = unit(k-u*g*.55); w = p[3]; l = s[-1]/m; C_ = p[:3]+u*g*w*.32; out.append(muscle(f"{n}{i}", C_-d*l*.85, C_+d*l*.85, 1.5*w, 1.25*w, (c, c2 or c)[i % 2], blend, out=np.cross(k, u), long=1.15))
+    return out
 def hairs(n, F, v, pts, l, sl, w, c, **k):
     """Partings in short fur: grooves of length l from each (a, b) of pts, slanting by sl."""
     return [groove(f"{n}{i}", F, v, [(a, b), (a+l*.5, b+sl*.4), (a+l, b+sl)], [w*.7, w, w*.5], c, w*.75, **k) for i, (a, b) in enumerate(pts)]
@@ -152,36 +178,37 @@ def trunk(barrel, topline=None, c="#888888", belly=None, cb=None, blend=.06):
     if topline: out.append(spl("topline", [(0, *p) for p in topline], c, blend))
     if belly: out.append(spl("belly", [(0, *p) for p in belly], cb or c, blend))
     return out
-def foreleg(n, J, t, c, c2=None, hoof=None, paw=None, blend=.035):
-    """J: top, sho, elb, wri and for hooves fet, foot. t: radius of the forearm at the elbow. c2: colour below the wrist. Returns (coat, horn)."""
-    J = {k: A(v) for k, v in J.items()}; c2 = c2 or c; cm = c2; top, sho, elb, wri = (J[k] for k in ("top", "sho", "elb", "wri")); bk = A([0, 0, -1.])
+def foreleg(n, J, t, c, c2=None, hoof=None, paw=None, blend=.035, lean=0):
+    """J: top, sho, elb, wri and for hooves fet, foot. t: radius of the forearm at the elbow. c2: colour below the wrist.
+    lean: x rotation of the part of the body it hangs on (-50 for a rearing horse), so that muscles bulge the right way. Returns (coat, horn)."""
+    J = {k: A(v) for k, v in J.items()}; c2 = c2 or c; cm = c2; top, sho, elb, wri = (J[k] for k in ("top", "sho", "elb", "wri")); bk = rot([lean, 0, 0]) @ A([0, 0, -1.])
     s = [muscle(n+"_blade", top, sho, 2.0*t, 3.1*t, c, blend, long=1.15), muscle(n+"_triceps", mix(top, sho, .42)+bk*1.3*t, elb+A([0, .2*t, 0]), 1.9*t, 2.7*t, c, blend, long=1.35),
          ball(n+"_point", R(sho-A([0, .3*t, .5*t])), R([2.0*t, 2.8*t, 2.4*t]), c, blend=blend),
          spl(n+"_forearm", [(*mix(elb, sho, .25), 1.05*t), (*(mix(elb, wri, .22)+A([0, 0, .10*t])), .98*t), (*mix(elb, wri, .62), .62*t), (*mix(elb, wri, .95), .52*t)], c, blend*.8)]
     return below(s, n, wri, J, t, c2, cm, hoof, paw, .56)
-def hindleg(n, J, t, c, c2=None, hoof=None, paw=None, blend=.04):
+def hindleg(n, J, t, c, c2=None, hoof=None, paw=None, blend=.04, lean=0):
     """J: hip, but, sti, hock and for hooves fet, foot. t: radius of the leg just below the stifle. Returns (coat, horn)."""
-    J = {k: A(v) for k, v in J.items()}; c2 = c2 or c; cm = c2; hip, but, sti, hock = (J[k] for k in ("hip", "but", "sti", "hock")); bk = A([0, 0, -1.]); ax = unit(sti-hock); heel = hock+bk*.42*t+A([0, .30*t, 0])
+    J = {k: A(v) for k, v in J.items()}; c2 = c2 or c; cm = c2; hip, but, sti, hock = (J[k] for k in ("hip", "but", "sti", "hock")); bk = rot([lean, 0, 0]) @ A([0, 0, -1.]); ax = unit(sti-hock); heel = hock+bk*.42*t+A([0, .30*t, 0])
     s = [muscle(n+"_thigh", hip, sti, 2.4*t, 3.7*t, c, blend, long=1.22), muscle(n+"_ham", but, mix(sti, hock, .28)+bk*.2*t, 1.9*t, 2.7*t, c, blend, long=1.20),
          spl(n+"_gaskin", [(*sti, 1.05*t), (*(mix(sti, hock, .30)+bk*.12*t), .92*t), (*mix(sti, hock, .68), .55*t), (*hock, .48*t)], c, blend*.8),
          spl(n+"_tendon", [(*(mix(sti, hock, .45)+bk*.65*t), .30*t), (*(mix(sti, hock, .75)+bk*.52*t+A([0, .1*t, 0])), .20*t), (*heel, .27*t)], c, blend*.35)]
     return below(s, n, hock, J, t, c2, cm, hoof, paw, .54)
 def below(s, n, j, J, t, c, cm, hoof, paw, k):
-    """The part below wrist or hock. hoof: dict(r, h, cloven, horn) or paw: dict(w, l, h, toes, claw, turn, horn)."""
+    """The part below wrist or hock. hoof: dict(r, h, cloven, horn, turn, pitch: x rotation of a lifted hoof, whose `foot` is then the middle of its sole in the air) or paw: dict(w, l, h, toes, claw, turn, horn)."""
     if hoof:
-        fet, foot = J["fet"], J["foot"]; h = hoof["h"]; cor = foot+A([0, h, -hoof["r"]*.42]); m = lambda q: mix(j, fet, q)
+        fet, foot = J["fet"], J["foot"]; h = hoof["h"]; M = rot([hoof.get("pitch", 0), 0, 0]); cor = foot+M @ A([0, h, -hoof["r"]*.42]); m = lambda q: mix(j, fet, q)
         s += [ball(n+"_joint", R(j+A([0, 0, .05*t])), R([k*2.1*t, k*2.7*t, k*2.2*t]), cm, blend=.25*t), spl(n+"_cannon", [(*j, k*.80*t), (*m(.35), k*.66*t), (*m(.75), k*.64*t), (*fet, k*.86*t)], c, .25*t),
-              spl(n+"_sinew", [(*(m(.08)-A([0, 0, .50*t])), .20*t), (*(m(.5)-A([0, 0, .42*t])), .20*t), (*(fet-A([0, 0, .22*t])), k*.80*t)], c, .12*t), spl(n+"_pastern", [(*fet, k*.84*t), (*mix(fet, cor, .55), k*.72*t), (*cor, hoof["r"]*.72)], c, .2*t)]
+              spl(n+"_sinew", [(*(m(.08)-M @ A([0, 0, .50*t])), .20*t), (*(m(.5)-M @ A([0, 0, .42*t])), .20*t), (*(fet-M @ A([0, 0, .22*t])), k*.80*t)], c, .12*t), spl(n+"_pastern", [(*fet, k*.84*t), (*mix(fet, cor, .55), k*.72*t), (*cor, hoof["r"]*.72)], c, .2*t)]
         if hoof.get("cloven"): s.append(grp(n+"_dewclaws", [ball("dew", [.30*t, 0, 0], [.34*t, .55*t, .40*t], hoof["horn"], mirror="x", rotate=[25, 0, 0])], at=R(fet-A([0, .35*t, .72*t])), blend=.003))
-        return s, [hoof_(n+"_hoof", foot, hoof["r"], h, hoof["horn"], hoof.get("cloven"), hoof.get("turn", 0)*np.sign(foot[0]))]
+        return s, [hoof_(n+"_hoof", foot, hoof["r"], h, hoof["horn"], hoof.get("cloven"), hoof.get("turn", 0)*np.sign(foot[0]), hoof.get("pitch", 0))]
     p = dict(w=2.6*t, l=3.2*t, h=1.3*t, toes=4, claw=.5*t, turn=0, horn="#2b2624"); p.update(paw); foot = J["foot"]; ankle = foot+A([0, p["h"]*.62, -p["l"]*.18])
     s += [ball(n+"_joint", R(j), R([k*2.1*t, k*2.4*t, k*2.2*t]), cm, blend=.35*t), spl(n+"_shank", [(*j, k*.95*t), (*mix(j, ankle, .5), k*.90*t), (*ankle, k*.98*t)], c, .35*t)]
     a, b = paw_(n, foot, p, c); return s+a, b
-def hoof_(n, foot, r, h, c, cloven=False, turn=0):
+def hoof_(n, foot, r, h, c, cloven=False, turn=0, pitch=0):
     """Truncated cone whose front wall slopes, flat on the ground, with a rim below the hair; cloven: split in two toes."""
     k = [lathe("wall", [0, h*.45, 0], [[r*1.06, -h*.75], [r*.98, -h*.2], [r*.80, h*.52], [r*.72, h*.62]], c, rotate=[-20, 0, 0]), box("ground", [0, -.5, 0], [2, 1, 2], c, mode="sub")]
     if cloven: k += [box("cleft", [0, h*.4, r*.25], [r*.20, h*3, r*2.6], shade(c, .5), mode="sub"), box("toe", [0, h*.3, r*1.30], [r*.75, h*3, r*.75], c, mode="sub", rotate=[0, 45, 0], blend=.004)]
-    return grp(n, k, at=R([foot[0], 0, foot[2]]), rotate=[0, turn, 0])
+    return grp(n, k, at=R([foot[0], foot[1] if pitch else 0, foot[2]]), rotate=[pitch, turn, 0])
 def paw_(n, foot, p, c):
     """Broad pad with arched toes that touch the ground, and claws in the horn layer."""
     w, l, h, m = p["w"], p["l"], p["h"], p["toes"]; q = w/m*.58; coat = [ball("pad", [0, h*.44, -l*.04], [w*.98, h*1.02, l*.80], c)]; horn = []; ct = p.get("toe", c)

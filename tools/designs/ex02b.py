@@ -75,7 +75,7 @@ def boar():
     body = [*mass, *cuts, crest, *spine, *disc, *orn, *eye, *ears, *tusks, *tail, *hooves]
     return ("Cast bronze Celtic boar. Mass: trunk, haunch and shoulder plates, neck, short wedge head, four jointed legs. Cut: mouth, dished snout disc with nostrils, ear cups, the tall crest sliced into bristles. "
             "Added: raised spirals on shoulder and haunch, flank scrolls, ringed eyes, brows, tusks, curled tail, cloven hooves, a studded base. Mirror z.",
-            tags("statue", ["boar", "bronze boar", "boar figurine", "wild pig", "votive figure", "celtic boar"], "surface", {"Bronze": M("bronze")}, depicts="boar", style=["ornate"], setting=["temple"]),
+            tags("statue", ["boar", "bronze boar", "boar figurine", "wild pig", "votive figure", "celtic boar"], "surface", {"Bronze": M("bronze")}, depicts="boar", style=["ornate"], setting=["shrine"]),
             [L("Bronze", [grp("boar", body), *base], .36, .85)])
 
 
@@ -139,7 +139,7 @@ def salmon():
     moss = [ball(f"moss{i}", [x, y, z], s, MOSS) for i, (x, y, z, s) in enumerate(((-.34, .035, .12, [.20, .10, .16]), (-.22, .02, .17, [.14, .07, .10]), (.33, .03, .10, [.18, .09, .17]), (.36, .02, -.08, [.16, .08, .18]), (-.30, .03, -.14, [.20, .08, .14])))]
     moss.append(floor(MOSS))
     return ("Mass: a thick rough stone, all sides cut by tilted planes, with one flat dressed front. Added in low relief: a salmon leaping in a curl, eye, forked tail, fins, three hazelnuts on a twig inside the curl. Cut: gill, mouth, lateral line, scale arcs, four corner spirals and wave lines.",
-            tags("statue", ["salmon of knowledge", "carved stone", "fish carving", "salmon", "standing stone", "relief"], "ground", {"Stone": M("granite", finish=["carved"]), "Stone_relief": M("granite", finish=["carved"]), "Moss": M("moss")}, depicts="salmon", setting=["forest", "temple"]),
+            tags("statue", ["salmon of knowledge", "carved stone", "fish carving", "salmon", "standing stone", "relief"], "ground", {"Stone": M("granite", finish=["carved"]), "Stone_relief": M("granite", finish=["carved"]), "Moss": M("moss")}, depicts="salmon", setting=["forest", "shrine"]),
             [L("Stone", slab+deco, .9), L("Stone_relief", [grp("fish", body+grooves), *eye, *fins, *nuts], .8), L("Moss", moss, .95)])
 
 
@@ -164,7 +164,7 @@ def currach():
         out = []
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             p, q = V(a, sheer(a)+lift, 0), V(b, sheer(b)+lift, 0); d = q-p; ang = math.degrees(math.atan2(d[1], d[0])); n = unit((-d[1], d[0], 0))
-            out.append(box(f"sheer{i}", R((p+q)/2+n*.5), [np.linalg.norm(d)+.02, 1.0, 3], c, rotate=[0, 0, ang], mode="sub"))
+            out.append(box(f"sheer{i}", R((p+q)/2+n*1.0), [np.linalg.norm(d)+.02, 2.0, 3], c, rotate=[0, 0, ang], mode="sub"))
         return out
     skin = [hull("shell", 0, HIDE), hull("inside", -.05, HD, mode="sub"), *above(HIDE),
             box("seam_a", [-.55, .3, 0], [.05, 1.4, 3], HD, mode="seam", blend=.016), box("seam_b", [.65, .3, 0], [.05, 1.4, 3], HD, mode="seam", blend=.016), box("seam_c", [0, .22, 0], [6, .05, 3], HD, mode="seam", blend=.016)]
@@ -185,16 +185,16 @@ def currach():
     oars = []
     for s in (1, -1):
         pivot = V(.50 if s > 0 else -.38, sheer(.5 if s > 0 else -.38)+.095, s*(plan(.5 if s > 0 else -.38)-.02))
-        inner = pivot+V(.10, .0, -s*.55); outer = pivot+V(-.55, -.14, s*1.0)
-        d = unit(outer-inner); blade_end = outer+d*.75
+        inner = pivot+V(.08, .0, -s*.48); outer = pivot+V(-.46, -.12, s*.82)
+        d = unit(outer-inner); blade_end = outer+d*.6
         oars += [rod(f"loom{s}", inner, outer, .030, WL, round=.2), rod(f"grip{s}", inner-d*.04, inner+d*.16, .040, WD, round=.4),
-                 grp(f"blade{s}", [box("b", [0, .375, 0], [.115, .80, .028], WL, round=.4), box("mid", [0, .375, 0], [.028, .76, .048], WD, round=.3)], at=R(outer-d*.02), rotate=aim(d, (0, 1, 0))),
+                 grp(f"blade{s}", [box("b", [0, .30, 0], [.115, .64, .028], WL, round=.4), box("mid", [0, .30, 0], [.028, .60, .048], WD, round=.3)], at=R(outer-d*.02), rotate=aim(d, (0, 1, 0))),
                  box(f"pin_block{s}", R(pivot-V(0, .005, 0)), [.13, .085, .085], WD, round=.2, rotate=[0, -s*25, 0])]
     low = min(.0, (V(-.38, 0, 0))[1])
     return ("Mass: a tarred hide hull (blunt rising bow, square narrow stern) as one solid at several offsets. Cut: the hollow and the curved sheer, hide seams. Repeats: bent ribs, floor slats. "
             "Added: lashed double gunwales, three thwarts with knees, thole pins, two long narrow-bladed oars resting in them, stem head and transom.",
             tags("boat", ["currach", "curragh", "hide boat", "rowing boat", "canoe", "coracle"], "water", {"Rawhide": M("rawhide", finish=["painted"]), "Wood": M("lumber"), "Wood_oars": M("lumber"), "Rope": M("rope")},
-                 parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}}, setting=["shore"] if False else ["forest"]),
+                 parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}}, setting=["harbour"]),
             [L("Rawhide", skin, .55), L("Wood", [grp("ribs", ribs), grp("slats", slats), *rails, *bench, *pins], .7), L("Wood_oars", oars, .65), L("Rope", lash, .9)])
 
 
@@ -207,7 +207,7 @@ def clump(n, at, r, c, c2, rng, leaf=1.0):
     """A small spray of leaves: a flat heart with two rings of pointed leaves round and over it."""
     k = [ball("heart", [0, 0, 0], [r*1.15, r*.62, r*1.15], c)]
     for j, (m, rr, y, sz, col, tip) in enumerate(((9, .70, -.04, 1.0, c, 14), (7, .48, .25, .95, c2, -10), (4, .20, .42, .85, c2, -16))):
-        k.append(grp(f"ring{j}", [ball("leaf", [0, 0, 0], [r*.34*sz*leaf, r*.20*sz*leaf, r*.66*sz*leaf], col, rotate=[tip, rng.uniform(-25, 25), rng.uniform(-30, 30)])], at=[0, r*y, 0], repeat=rad(m, r*rr)))
+        k.append(ball(f"leaf{j}", [0, r*y, 0], [r*.34*sz*leaf, r*.20*sz*leaf, r*.66*sz*leaf], col, rotate=[tip, rng.uniform(-25, 25), rng.uniform(-30, 30)], repeat=rad(m, r*rr)))
     return grp(n, k, at=R(at), rotate=[round(rng.uniform(-14, 14), 1), round(rng.uniform(0, 90), 1), round(rng.uniform(-14, 14), 1)])
 
 
@@ -248,10 +248,10 @@ def oak():
         p = q[:3]+V(0, -drop*.55, q[3]*.8+.06) if n != "f" else q[:3]+V(0, -drop*.7, .1)
         r = .25
         mist += [spl(f"stem{i}", [(*q[:3], .035), (*((q[:3]+p)/2+V(0, 0, .03)), .032), (*p, .03)], BR), ball(f"core{i}", R(p), r*1.05, MI)]
-        mist.append(grp(f"sprigs{i}", [grp("ring", [ball("sprig", [0, 0, 0], [r*.20, r*.26, r*.66], MI)], repeat=rad(10, r*.68)),
-                                       grp("up", [ball("sprig", [0, 0, 0], [r*.20, r*.55, r*.22], MI, rotate=[30, 0, 0])], at=[0, r*.55, 0], repeat=rad(7, r*.42)),
-                                       grp("down", [ball("sprig", [0, 0, 0], [r*.20, r*.55, r*.22], MI, rotate=[-30, 0, 0])], at=[0, -r*.55, 0], repeat=rad(7, r*.42)),
-                                       grp("berries", [ball("berry", [0, 0, 0], r*.26, MI2)], at=[0, r*.15, 0], repeat=rad(5, r*.95))], at=R(p), rotate=[0, 37*i, 8]))
+        mist.append(grp(f"sprigs{i}", [ball("sprig", [0, 0, 0], [r*.20, r*.26, r*.66], MI, repeat=rad(10, r*.58)),
+                                       ball("sprig_up", [0, r*.55, 0], [r*.20, r*.55, r*.22], MI, rotate=[30, 0, 0], repeat=rad(7, r*.34)),
+                                       ball("sprig_down", [0, -r*.55, 0], [r*.20, r*.55, r*.22], MI, rotate=[-30, 0, 0], repeat=rad(7, r*.34)),
+                                       ball("berry", [0, r*.15, 0], r*.26, MI2, repeat=rad(5, r*.72))], at=R(p), rotate=[0, 37*i, 8]))
     return ("Old oak. Mass: a bent, thick bole on five spreading roots forking into five limbs and eight boughs, with a hollow, bark furrows and a burr. Crown: many separate leaf sprays at the bough ends with gaps between. Added: six pale mistletoe balls with berries hanging under the limbs.",
             tags("tree", ["oak", "old oak", "mistletoe tree", "oak tree", "sacred tree"], "ground", {"Bark": M("bark"), "Leaf": M("leaf"), "Leaf_mistletoe": M("leaf")}, setting=["forest"]),
             [L("Bark", bark, .95), L("Leaf", crown, .75), L("Leaf_mistletoe", mist, .65)])
@@ -296,7 +296,7 @@ def clootie():
               for i, (w, x, z) in enumerate(((.46, .38, .30), (.30, -.52, .28), (.36, -.45, -.34), (.24, .30, -.40)))]
     stones.append(floor(ST, 3))
     return ("Windswept hawthorn wishing tree. Mass: a twisted double trunk on four roots, leaning into five forking branches with twigs. Crown: small leaf sprays pushed to one side, with gaps. Added: sixteen knotted pairs of coloured cloth strips hanging from the branches, stones at the foot.",
-            tags("tree", ["clootie tree", "wishing tree", "hawthorn", "rag tree", "fairy tree", "thorn tree"], "ground", {"Bark": M("bark"), "Leaf": M("leaf"), "Cloth": M("cloth"), "Stone": M("granite")}, setting=["forest", "temple"]),
+            tags("tree", ["clootie tree", "wishing tree", "hawthorn", "rag tree", "fairy tree", "thorn tree"], "ground", {"Bark": M("bark"), "Leaf": M("leaf"), "Cloth": M("cloth"), "Stone": M("granite")}, setting=["forest", "shrine"]),
             [L("Bark", bark, .95), L("Leaf", crown, .75), L("Cloth", rags, .9), L("Stone", stones, .9)])
 
 
@@ -350,7 +350,7 @@ def well():
                spl("posy_stem", [(.66, .255, .76, .012), (.55, .09, .90, .012)], "#5f8a35")]
     sockets = {"water": {"for": "water", "at": R((0, .225, zc+.52)), "size": .42}, "flame_1": {"for": "fire", "at": [-.64, .55, .50], "size": .03}, "flame_2": {"for": "fire", "at": [-.60, .39, .77], "size": .03}}
     return ("Corbelled beehive well house of separate rough stones in eight courses with a capstone, a round-arched mouth with jambs, voussoirs and a spiral keystone, an empty stone basin inside, flagged steps and kerb stones, moss; offerings of coins, a clay cup, posy and two unlit candles.",
-            tags("well", ["holy well", "sacred well", "shrine", "stone well", "wishing well", "spring"], "ground", {"Stone": M("granite"), "Moss": M("moss"), "Gold": M("copper"), "Terracotta": M("terracotta"), "Wax": M("wax"), "Flower": M("flower")}, sockets=sockets, setting=["forest", "temple"]),
+            tags("well", ["holy well", "sacred well", "shrine", "stone well", "wishing well", "spring"], "ground", {"Stone": M("granite"), "Moss": M("moss"), "Gold": M("copper"), "Terracotta": M("terracotta"), "Wax": M("wax"), "Flower": M("flower")}, sockets=sockets, setting=["forest", "shrine"]),
             [L("Stone", [*stones, grp("core", core), *cap, *door, grp("basin", basin), *steps, *side], .92), L("Moss", moss, .95), L("Gold", off, .35, 1), L("Terracotta", cup, .7), L("Wax", wax, .4), L("Flower", flowers, .7)])
 
 
@@ -393,11 +393,10 @@ def wicker():
     face = [ball("eye", [.11, 3.49, .31], [.15, .11, .16], "#241a10", mirror="x"), spl("mouth", [(-.09, 3.31, .28, .030), (0, 3.295, .31, .034), (.09, 3.31, .28, .030)], "#241a10")]
     for k in range(9):
         a = 2*math.pi*k/9; wk.append(spl(f"tuft{k}", [(0, 3.80, 0, .05), (.12*math.sin(a), 3.98+.04*(k % 3), .12*math.cos(a), .032), (.27*math.sin(a), 4.04+.05*(k % 2), .27*math.cos(a), .022)], (W1, W2)[k % 2]))
-    frame_ += [rod("spine", (0, 1.7, 0), (0, 3.2, 0), .09, T), box("hipbeam", [0, 1.80, 0], [.80, .15, .15], TD, round=.15),
-               box("sill", [0, .06, -.02], [1.3, .12, .14], TD, round=.15)]
+    frame_ += [box("sill", [0, .06, -.02], [1.3, .12, .14], TD, round=.15)]
     wk.append(grp("face", face))
     return ("Four-metre man of willow on a timber frame. Each limb, the waisted torso and the head are dark cores wrapped in rods spiralling both ways and bound with rope rings; splayed rod fingers, hollow eyes and mouth, a tuft of rod ends. Timber leg poles on braced sill feet and an arm pole showing at the hands.",
-            tags("sculpture", ["wicker man", "wicker figure", "willow man", "effigy", "festival figure"], "ground", {"Wicker": M("wicker", hollow=True), "Wood": M("lumber"), "Rope": M("rope")}, depicts="man", setting=["forest", "temple"]),
+            tags("sculpture", ["wicker man", "wicker figure", "willow man", "effigy", "festival figure"], "ground", {"Wicker": M("wicker", hollow=True), "Wood": M("lumber"), "Rope": M("rope")}, depicts="man", setting=["forest", "shrine"]),
             [L("Wicker", wk, .85), L("Wood", frame_, .8), L("Rope", ties, .9)])
 
 
@@ -440,7 +439,7 @@ def joint():
                 herbs.append(ball(f"leaf{k}_{i}_{s}", R(q), [.033, .008, .013], (HERB, "#679440")[(i+k) % 2], rotate=[0, round(yaw, 1), 12]))
     return ("A wooden platter with a juice groove. A scored roast leg of pork, its carved end showing fat, pink meat and bone, the knuckle bone standing out of the shank; two carved slices, four apples with stalks, sprigs of herbs.",
             tags("roast", ["roast pork", "joint of meat", "ham", "roast on a platter", "feast food", "meat"], "surface", {"Wood": M("lumber"), "Meat": M("meat"), "Bone": M("bone"), "Fruit": M("fruit"), "Herb": M("herb")}, setting=["tavern", "home"]),
-            [L("Wood", board, .6), L("Meat", pork+face+slices, .45), L("Bone", bone, .5), L("Fruit", apples+stalks, .35), L("Herb", herbs, .7)])
+            [L(n_, [grp("all", sh, size=.96)], r_) for n_, sh, r_ in (("Wood", board, .6), ("Meat", pork+face+slices, .45), ("Bone", bone, .5), ("Fruit", apples+stalks, .35), ("Herb", herbs, .7))])
 
 
 def bread():

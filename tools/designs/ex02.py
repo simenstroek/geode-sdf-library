@@ -44,7 +44,7 @@ def agave():
                 k = int(f*(n-1)); p = c[k][:3]; q = c[k][3]; t = unit(c[min(k+1, n-1)][:3]-c[k-1][:3]); up = unit(np.cross(t, -side)); up = up if up[1] > 0 else -up
                 for s in (1, -1):
                     base = p+side*s*q*.90+up*q*.30
-                    kids.append(spl(f"tooth{j}{s}", [(*base, .016), (*(base+side*s*.035+t*.028+up*.01), .010)], SP))
+                    kids.append(ball(f"tooth{j}{s}", R(base+side*s*.016+t*.012), [.028, .068, .028], SP, rotate=aim(side*s+t*.8+up*.2)))
         return grp(f"leaf{i}", kids)
     i = 0
     for n, el, ln, r, col, a0, teeth in ((7, 14, .86, .160, G2, 0, True), (6, 38, .84, .145, G, 24, True), (5, 60, .80, .120, G, 5, False), (3, 76, .72, .095, GI, 40, False)):
@@ -57,7 +57,7 @@ def agave():
     stones = [ball(f"stone{k}", [.38*math.sin(k*2.4+.4), .035, .38*math.cos(k*2.4+.4)], [.14+.03*(k % 3), .09, .12], ST, rotate=[0, 50*k, 8]) for k in range(7)]
     stones.append(box("floor", [0, -.5, 0], [4, 1, 4], ST, mode="sub"))
     return ("Rosette of 25 thick channelled leaves in four tiers (each a tapered body with its upper face scooped out), dark tip spines and margin teeth, a furled centre spike, on a low soil mound with stones.",
-            tags("plant", ["agave", "maguey", "succulent", "century plant", "cactus"], "ground", {"Leaf": M("leaf"), "Soil": M("soil"), "Stone": M("stone")}, setting=["desert"]),
+            tags("plant", ["agave", "maguey", "succulent", "century plant", "cactus"], "ground", {"Leaf": M("leaf"), "Soil": M("soil"), "Stone": M("stone")}),
             [L("Leaf", leaves, .6), L("Soil", soil, .95), L("Stone", stones, .9)])
 
 
@@ -88,7 +88,7 @@ def nopal():
     k = 0
     for P, angs in ((h, (-42, 2, 44)), (f, (8, 50)), (g, (-25, 20)), (e, (15,)), (d, (-55,))):
         for ang in angs:
-            p = rim(P, ang, .0); q = rim(P, ang, -.07); n = unit(q-p); ctr = p+n*.045
+            p = rim(P, ang, .0); q = rim(P, ang, -.07); n = unit(q-p); ctr = p+n*.036
             fruit += [ball(f"tuna{k}", R(ctr), [.095, .135, .095], FR, rotate=aim(n)), ball(f"tuna_eye{k}", R(ctr+n*.068), [.045, .03, .045], "#e59a5a", rotate=aim(n))]; k += 1
     for j, (P, ang) in enumerate(((i_, -10), (e, -40), (d, 45), (i_, 55))):
         p = rim(P, ang, .0); n = unit(rim(P, ang, -.07)-p)
@@ -98,14 +98,14 @@ def nopal():
     trunk = [spl("trunk", [(0, 0, 0, .11), (.01, .10, 0, .085), (0, .18, 0, .07)], W), *[spl(f"root{j}", [(0, .07, 0, .06), (.17*math.sin(j*2.1), .015, .17*math.cos(j*2.1), .025)], W) for j in range(3)], box("floor", [0, -.5, 0], [3, 1, 3], W, mode="sub")]
     soil = [lathe("mound", [0, .045, 0], [[.34, -.045], [.33, -.02], [.22, .02], [0, .045]], SO), *[ball(f"pebble{j}", [.28*math.sin(j*1.9), .025, .28*math.cos(j*1.9)], [.10, .06, .09], "#a89d8b") for j in range(5)], box("floor", [0, -.5, 0], [3, 1, 3], SO, mode="sub")]
     return ("Prickly pear: nine flat oval pads branching from each other's rims, raised pale areoles on both faces, red tunas and yellow blooms on the upper rims, woody foot on a soil mound.",
-            tags("cactus", ["prickly pear", "nopal", "opuntia", "plant", "desert plant"], "ground", {"Leaf": M("leaf"), "Leaf_areoles": M("leaf"), "Fruit": M("fruit"), "Flower": M("flower"), "Wood": M("wood"), "Soil": M("soil")}, setting=["desert"]),
+            tags("cactus", ["prickly pear", "nopal", "opuntia", "plant", "desert plant"], "ground", {"Leaf": M("leaf"), "Leaf_areoles": M("leaf"), "Fruit": M("fruit"), "Flower": M("flower"), "Wood": M("wood"), "Soil": M("soil")}),
             [L("Leaf", pads, .55), L("Leaf_areoles", dots, .8), L("Fruit", fruit, .4), L("Flower", flower, .6), L("Wood", trunk, .9), L("Soil", soil, .95)])
 
 
 # ================================================================ altar
 def marigold(n, p, d, c, c2):
     return [ball(f"{n}_core", R(p), [d*.82, d*.82, d*.82], c),
-            grp(f"{n}_ruff", [ball("petal", [0, 0, 0], [d*.42, d*.42, d*.36], c2)], at=R(p+V(0, 0, d*.12)), repeat=rad(8, d*.34, "z")),
+            ball(f"{n}_ruff", R(p+V(0, 0, d*.12)), [d*.42, d*.42, d*.36], c2, repeat=rad(8, d*.34, "z")),
             ball(f"{n}_eye", R(p+V(0, 0, d*.36)), [d*.44, d*.44, d*.34], c)]
 def mini_skull(n, p, s, dot, dot2):
     x, y, z = p; W, K = "#f2eee2", "#2a2024"
@@ -164,7 +164,7 @@ def altar():
         fruit.append(ball(f"orange{j}", [x, y+.052, z], .11, "#f08a18")); fruit.append(ball(f"navel{j}", [x, y+.108, z], .024, "#4f7a2c"))
     lay = {"Cloth": M("cotton", hollow=True), "Paper": M("paper"), "Flower": M("flower"), "Reed": M("reed"), "Wood": M("lumber"), "Sugar": M("sugar"), "Bread": M("bread"), "Wax": M("wax"), "Fruit": M("fruit")}
     return ("Mass: three cloth-covered steps set flush at the back. Added: papel picado pennants with punched holes on every step front, a cane arch from the lowest step thick with marigolds, a framed portrait, three sugar skulls, crossed-bone breads, unlit candles with flame sockets, oranges.",
-            tags("altar", ["ofrenda", "day of the dead altar", "dia de muertos", "shrine", "offering table"], "ground", lay, sockets=sockets, setting=["home", "temple"]),
+            tags("altar", ["ofrenda", "day of the dead altar", "dia de muertos", "shrine", "offering table"], "ground", lay, sockets=sockets, setting=["home", "shrine"]),
             [L("Cloth", cloth, .9), L("Paper", paper, .85), L("Flower", flw, .8), L("Reed", reed, .7), L("Wood", wood, .6), L("Sugar", sugar, .55), L("Bread", bread, .7), L("Wax", wax, .35), L("Fruit", fruit, .45)])
 
 
@@ -231,7 +231,7 @@ def pinata():
     pairs = [(PINK, YEL), (TEAL, W), (ORANGE, PURPLE), (GREEN, YEL), (BLUE, PINK)]
     tips = []
     for k, ang in enumerate((0, 72, 144, 216, 288)):
-        a = math.radians(ang); d = V(math.sin(a), math.cos(a), 0); base = cen+d*Rb*.72; ln = .34
+        a = math.radians(ang); d = V(math.sin(a), math.cos(a), 0); base = cen+d*Rb*.72; ln = .32
         ti = []
         for i in range(5):
             y0, y1 = i*ln/5, (i+1)*ln/5+.014; r0 = .125*(1-i/5.3); r1 = .125*(1-(i+1)/5.3)
@@ -262,7 +262,7 @@ def tacos():
     CL, BL, W = "#b35f3a", "#2457a8", "#f1ead6"
     plate = [lathe("plate", [0, 0, 0], [[0, 0], [.135, .001], [.150, .006], [.190, .030], [.192, .036], [.186, .039], [0, .0395]], W),
              lathe("well", [0, 0, 0], [[0, .012], [.10, .0125], [.145, .016], [.178, .0355], [.182, .06], [0, .061]], W, mode="sub")]
-    paint = [grp("rim_dots", [ball("d", [0, 0, 0], [.022, .007, .012], BL)], at=[0, .0365, 0], repeat=rad(24, .178)),
+    paint = [ball("rim_dots", [0, .0365, 0], [.022, .007, .012], BL, repeat=rad(24, .178)),
              grp("ring", [cyl("o", [0, .0165, 0], .146, .008, BL), cyl("i", [0, .0165, 0], .136, .05, BL, mode="sub")])]
     tort, meat, veg, tom, che = [], [], [], [], []
     rng = random.Random(5); r = .082; y0 = .016
@@ -498,12 +498,12 @@ def mask():
         torc.append(spl(f"wire{k}", pts, (G, "#c4962e")[k]))
     for s, t in ((1, math.radians(128)), (-1, math.radians(52))):
         e = V(Rt*math.cos(t), cy+Rt*math.sin(t)*.98, z0)
-        torc += [ball(f"knob{s}", R(e), [.052, .052, .046], G), ball(f"knob_cap{s}", R(e+V(0, 0, .024)), [.026, .026, .018], GD)]
+        torc += [ball(f"knob{s}", R(e), [.052, .052, .046], G), ball(f"knob_cap{s}", R(e+V(0, 0, .028)), [.026, .026, .018], GD)]
     low = min(p[1]-p[3] for t_ in torc if "points" in t_ for p in t_["points"])
     up = lambda n, s: [grp(n, s, at=[0, R([-low])[0], 0])]
     return ("Antlered god. Mass: skull, face, jaw, cheekbones, brow, nose and chin blended into one bronze casting, hollowed behind. Cut: eye sockets with lidded balls, pupils, nostrils, mouth gap, brow line. Added: a raised triskele and cheek spirals, "
             "two-part curling moustache, scroll-ended beard locks, hair locks, stag ears, branching antlers with burrs, and a twisted gold torc with ball ends under the chin. Mirror x.",
-            tags("mask", ["cernunnos", "antlered god", "horned god", "deity mask", "bronze mask", "stag god"], "wall", {"Bronze": M("bronze", hollow=True), "Antler": M("antler"), "Gold": M("gold")}, depicts="god", style=["ornate"], setting=["temple", "forest"]),
+            tags("mask", ["cernunnos", "antlered god", "horned god", "deity mask", "bronze mask", "stag god"], "wall", {"Bronze": M("bronze", hollow=True), "Antler": M("antler"), "Gold": M("gold")}, depicts="god", style=["ornate"], setting=["shrine", "forest"]),
             [L("Bronze", up("face", bronze), .36, .85), L("Antler", up("antlers", antler), .65), L("Gold", up("torc", torc), .3, 1)])
 
 
