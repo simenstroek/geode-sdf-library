@@ -104,7 +104,7 @@ def knife_throwing():
 
 
 def spoon_carved():
-    W, WI, WD = "#bd7c48", "#a9622f", "#6b3415"
+    W, WI, WD = "#c4844e", "#a9622f", "#86481f"
     bowl = [ball("bowl", [0, .066, -.002], [.128, .134, .080], W),
             cvx("neck", [(-.040, .112), (.040, .112), (.016, .178), (-.016, .178)], .022, W, blend=.014),
             box("face_cut", [0, .066, .062], [.3, .3, .10], W, mode="sub"),
@@ -113,13 +113,13 @@ def spoon_carved():
               rring("eye_end", [0, .346, 0], .034, .0125, .022, W, rnd=.3)]
     cuts = []
     def curl(n, x, y, r, a0, turns, hand):
-        pts = [(x+r*(1-.62*i/14)*math.cos(math.radians(a0)+hand*turns*2*math.pi*i/14), y+r*(1-.62*i/14)*math.sin(math.radians(a0)+hand*turns*2*math.pi*i/14), .0125) for i in range(15)]
+        pts = [(x+r*(1-.62*i/14)*math.cos(math.radians(a0)+hand*turns*2*math.pi*i/14), y+r*(1-.62*i/14)*math.sin(math.radians(a0)+hand*turns*2*math.pi*i/14), .0192) for i in range(15)]
         return cord(n, pts, .0042, WD, mode="sub", mirror="z")
     for i, (y, sgn) in enumerate(((.205, 1), (.245, -1), (.290, 1))):
-        r = .014+.002*i
+        r = .0155+.0015*i
         cuts.append(curl(f"koru{i}", sgn*.003, y, r, -90 if sgn > 0 else 90, 1.3, sgn))
-    cuts += [cord("band_a", [(-.028, .180, .0125), (.028, .180, .0125)], .0047, WD, mode="sub", mirror="z"),
-             cord("band_b", [(-.032, .317, .0125), (.032, .317, .0125)], .0047, WD, mode="sub", mirror="z"),
+    cuts += [cord("band_a", [(-.028, .180, .0192), (.028, .180, .0192)], .0047, WD, mode="sub", mirror="z"),
+             cord("band_b", [(-.032, .317, .0192), (.032, .317, .0192)], .0047, WD, mode="sub", mirror="z"),
              rring("head_ring", [0, .346, .012], .0255, .019, .008, WD, mode="sub"), rring("head_ring_b", [0, .346, -.012], .0255, .019, .008, WD, mode="sub")]
     about = ("Mass: a deep round bowl (a flattened ball, faced off and scooped) flowing through a flared neck into a flat handle with a pierced ring end. "
              "Cut: koru curls down the handle, two bands, a ring round the eye. Carved both faces.")
@@ -289,7 +289,7 @@ def basket_square():
     inner = [grp(f"in{k}", [box("slat", [-.095+.063*3/2, .15, -(W/2-.024)], [.050, .28, .008], B, round=.3, repeat=lin(2, 1, 1, .126, 0, 0)),
                             box("row", [0, .145, -(W/2-.022)], [W-.05, .040, .008], A, round=.3, repeat=lin(1, 4, 1, 0, .070, 0))], rotate=[0, 90*k, 0]) for k in range(4)]
     a, y = W/2+.002, H-.010
-    rim = [grp("rim_bar", [seg("bar", (-a, y, a), (a, y, a), .017, "#d0904e"), *[hoop_x(f"wrap{i}", x, y, a, .0168, .0058, "#8a5426") for i, x in enumerate(np.linspace(-.12, .12, 7))]], rotate=[0, 90*k, 0]) for k in range(4)]
+    rim = [grp("rim_bar", [seg("bar", (-a, y, a), (a, y, a), .0165, "#d0904e"), *[cyl(f"wrap{i}", [x, y, a], .0190, .013, "#a8682f", axis="x", round=.5) for i, x in enumerate(np.linspace(-.12, .12, 7))]], rotate=[0, 90*k, 0]) for k in range(4)]
     about = ("Mass: an upright square basket woven of wide flat cedar splints in an over-and-under checker, the raised tiles of weft and warp alternating cell by cell. "
              "Added: corner splints, a square rim bar with spaced wrappings. Hollow, splints inside.")
     return about, tags("basket", ["square basket", "splint basket", "cedar bark basket", "woven basket", "storage basket"], "ground", {"Cedar": M("cedar", hollow=True)}, setting=["home"]), \
@@ -575,8 +575,8 @@ def harpoon_head():
     bone = [cvx("shank", [(-.024, .075), (.024, .075), (.030, .150), (.021, .385), (-.021, .385), (-.030, .150)], .040, BN2),
             box("flat_f", [0, .23, .021], [.018, .24, .010], BD, mode="sub", round=.8)]
     def barb(n, sd, y, ln, w):
-        return cvx(n, [(sd*.012, y+.004), (sd*.012, y+.100), (sd*.050, y+.048), (sd*w, y-ln)], .022, BN)
-    bone += [barb("barb_a", -1, .160, .048, .108), barb("barb_b", 1, .215, .048, .100), barb("barb_c", -1, .285, .044, .094)]
+        return cvx(n, [(sd*.012, y+.040), (sd*.012, y+.112), (sd*.048, y+.068), (sd*w, y-ln)], .024, BN)
+    bone += [barb("barb_a", -1, .160, .040, .100), barb("barb_b", 1, .215, .040, .094), barb("barb_c", -1, .285, .036, .088)]
     point = [cvx("blade", [(0, .545), (.040, .455), (.030, .405), (-.030, .405), (-.040, .455)], .022, ST),
              cvx("tang", [(-.022, .372), (.022, .372), (.030, .420), (-.030, .420)], .030, ST),
              *[cvx(f"wing{s}", [(s*.020, .452), (s*.082, .368), (s*.020, .410)], .018, ST) for s in (1, -1)],

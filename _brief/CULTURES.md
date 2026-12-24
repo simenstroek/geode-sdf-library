@@ -47,7 +47,7 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 - Never run geode without arguments: it opens the app on the user's screen. Render only through `tools/lib.py`. For a close look use `--preview <sdf> out.png --color --view iso --focus x,y,z --zoom 4 --size 700`.
 - `repeat`ed shapes inside a `sub` group: put the repeat on a group. No `"mirror": null`. A `seam` or `sub` that comes first in its group is added as a solid.
 - A shape on the negative side of its own `mirror` vanishes.
-- Splines are never thinner than radius .01 m. `S()`-made shapes default to blend 0 and round 0.
+- Splines are never thinner than radius .01 m. `S()`-made shapes default to blend 0 and round 0. For sharp tips, barbs and thin wires put the spline in a group with `size` below 1 and draw it larger (`fine` and `up` in tools/designs/he16.py), or cut the point from a flat plate.
 - Cutters that only touch leave a skin: overlap them by 1 cm. A cutter paints its own colour on what it cuts.
 - Faces of two layers never coincide: 1 cm proud (scaled to the object).
 

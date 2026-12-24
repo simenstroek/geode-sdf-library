@@ -57,6 +57,7 @@ def stirrup():
     SILL = "#d0d3d6"
     outer = [(0, .136), (.008, .147), (.030, .153), (.065, .150), (.110, .132), (.160, .104), (.215, .080), (.270, .066), (.330, .060), (.386, .059)]
     depth = [(-.01, .075), (.05, .075), (.12, .066), (.22, .046), (.30, .034), (.45, .032)]
+    inner = [(.028, .104), (.040, .120), (.062, .128), (.095, .119), (.160, .078), (.215, .054), (.270, .042), (.330, .037), (.440, .037)]
     xo = lambda y, z=0: math.sqrt((.4+interp(outer, y))**2-z*z)-.4
     amp = lambda y: interp(depth, y)*.40
     zv = lambda y: amp(y)*math.sin((y-.05)/.085*2*math.pi)
@@ -65,10 +66,13 @@ def stirrup():
     for i in range(6):
         y = .050+.0425*(i+.5); s = -1 if zv(y) > 0 else 1; d = interp(depth, y)
         z = zv(y)+s*d*.34
-        orn.append(ball(f"leaf{i}", [rd(xo(y, z)-.0045), rd(y), rd((zv(y)+z)/2)], [.013, .022, rd(d*.55)], SILL, rotate=[rd(-32*s), 0, 0]))
+        orn.append(ball(f"leaf{i}", [rd(xo(y, z)-.0028), rd(y), rd((zv(y)+z)/2)], [.014, .030, rd(d*.55)], SILL, rotate=[rd(-32*s), 0, 0]))
     for i, y in enumerate((.040, .335)):
         orn.append(ball(f"end{i}", [rd(xo(y)-.003), y, rd(zv(y))], [.014, .024, .024], SILL))
     met = layers[0]["shapes"]
+    for g in layers[1]["shapes"]:
+        if g["name"] == "lining":
+            g.clear(); g.update(grp("lining", [ext("o", [(y, w+.006) for y, w in inner], "#8a5530"), {**ext("i", [(y+.004, w-.018) for y, w in inner], "#8a5530"), "mode": "sub"}, box("low", [0, .22, 0], [.4, .32, .3], "#8a5530", mode="intersect"), ext("depth", [(y, d-.012) for y, d in depth], "#8a5530", axis="x", mode="intersect")]))
     layers[0]["shapes"] = [s for s in met if s["name"] != "chase"]+[grp("chase", orn, mirror="x")]
     return ("Mass: one smooth bell-shaped iron band, flush sides, deep at the tread, narrowing to two round ears. Raised: one continuous wavy vine with leaves on each broad outer side, sunk into the band. Added: wooden lining, grooved tread, wooden bar riveted through the ears.", t, layers)
 
@@ -76,7 +80,7 @@ def stirrup():
 @design("celtic/props/lighting/lamp_clay")
 def lamp_clay():
     C, CL, CD, SOOT = "#ad633e", "#c57a50", "#8a482a", "#3a281e"
-    body = turned("bowl", [(0, .066), (.008, .082), (.026, .101), (.044, .105), (.060, .098), (.070, .086), (.074, .060), (.074, 0)], C)
+    body = turned("bowl", [(0, .066), (.008, .082), (.026, .101), (.044, .105), (.060, .098), (.070, .086), (.074, .060), (.075, 0)], C)
     spout = grp("spout", [tube("s", [(-.04, .040, 0, .058), (-.095, .042, 0, .040), (-.130, .044, 0, .030), (-.160, .046, 0, .032), (-.188, .048, 0, .016)], .03, C),
                           box("flat", [-.11, .036, 0], [.24, .072, .16], C, mode="intersect", round=.12)], blend=.022)
     mass = grp("mass", [body, spout, cyl("floor", [0, -.1, 0], .5, .2, C, mode="sub"),
@@ -108,7 +112,7 @@ def shears():
         ringc = (s*.058, .045)
         loop = torus("loop", .033, .0100, c, at=[ringc[0], ringc[1], z])
         shank = band_xy("shank", P([(.050, .078), (.036, .105), (.022, .135), (0, .172)]), .019, .014, c, z=z)
-        bl = flat("blade", [(x, y, r) for x, y, r in [(s*.002, .170, .014), (-s*.010, .195, .022), (-s*.022, .235, .021), (-s*.031, .280, .015), (-s*.040, .340, .010)]], .012, c2, z=z)
+        bl = box("blade", [-s*.020, .258, z], [.050, .195, .012], c2, cone=.96, rotate=[0, 0, 13*s])
         return grp(n, [loop, shank, bl])
     k = [half("a", 1, .006, IR, IRL), half("b", -1, -.006, IRD, "#8d949b"),
          cyl("boss", [0, .173, 0], .017, .030, IR, axis="z", round=.2), ball("rivet", [0, .173, .016], [.016, .016, .010], IRL, mirror="z")]
@@ -359,11 +363,11 @@ def sickle_bronze():
     hx = .053
     path = [(hx, .140, .013), (hx+.002, .175, .014), (hx+.004, .200, .023)]
     ws = [.023, .025, .025, .023, .021, .017, .013, .010]
-    pts = arc(cx, cy, r, 6, 188, len(ws))
+    pts = arc(cx, cy, r, 6, 166, len(ws))
     path += [(x, y, w) for (x, y), w in zip(pts, ws)]
-    path.append((cx+(r+.004)*cos(208), cy+(r+.004)*sin(208), .010))
+    path.append((cx+(r+.004)*cos(183), cy+(r+.004)*sin(183), .010))
     blade = flat("blade", path, .013, B)
-    rib = wire("rib", [(x, y) for x, y in arc(cx, cy, r+.012, 10, 165, 14)], .0100, BL, z=-.0)
+    rib = wire("rib", [(x, y) for x, y in arc(cx, cy, r+.006, 10, 138, 12)], .0100, BL, z=-.0)
     ribc = grp("midrib", [rib, box("t", [cx, cy+.02, 0], [.4, .4, .019], BL, mode="intersect")])
     ferr = [cyl("ferrule", [hx, .128, 0], .024, .036, B, round=.15), torus("f1", .023, .0050, BL, at=[hx, .145, 0], face="y"), torus("f2", .023, .0050, BL, at=[hx, .112, 0], face="y")]
     grip = [lathe("grip", [hx, 0, 0], [[.014, 0], [.026, .006], [.027, .016], [.018, .030], [.021, .060], [.020, .090], [.022, .116]], W),
@@ -379,7 +383,7 @@ def billhook():
     path = [(.052, .145, .012), (.048, .180, .013), (.038, .200, .026), (.024, .240, .030), (.004, .290, .032), (-.022, .335, .031), (-.055, .368, .026), (-.088, .376, .018), (-.114, .362, .010), (-.126, .345, .010)]
     blade = flat("blade", path, .015, ST)
     edge = flat("edge", [(.010, .200, .010), (-.006, .238, .010), (-.028, .288, .011), (-.050, .325, .011), (-.072, .350, .010), (-.100, .358, .010), (-.122, .345, .010)], .009, STL)
-    nub = [torus("nub", .0125, .0068, "#a08a52", at=[.036, .322, 0]), box("nub_root", [.026, .316, 0], [.026, .012, .010], ST, rotate=[0, 0, 28])]
+    nub = [torus("nub", .0125, .0068, "#a08a52", at=[.031, .318, 0]), box("nub_root", [.026, .316, 0], [.026, .012, .010], ST, rotate=[0, 0, 28])]
     ferr = [cyl("ferrule", [.053, .132, 0], .022, .030, IRD, round=.15), torus("f1", .021, .0048, ST, at=[.053, .146, 0], face="y"), torus("f2", .021, .0048, ST, at=[.053, .118, 0], face="y")]
     grip = [grp("grip", [lathe("g", [0, 0, 0], [[.016, 0], [.027, .010], [.028, .032], [.018, .055], [.022, .085], [.019, .112], [.021, .122]], W),
                          cyl("hole", [0, .024, 0], .009, .1, WD, axis="z", mode="sub")], at=[.053, 0, 0])]
@@ -394,8 +398,8 @@ def bowl_quaich():
     prof = [(0, .105), (.022, .103), (.030, .090), (.045, .120), (.072, .158), (.108, .184), (.150, .196), (.185, .196), (.205, .198)]
     body = [turned("body", prof, W), ball("hollow", [0, .215, 0], [.340, .270, .340], WI, mode="sub"),
             torus("rim", .186, .0125, WL, at=[0, .205, 0], face="y"), torus("foot", .100, .0075, WL, at=[0, .012, 0], face="y")]
-    lug = grp("lug", [box("plate", [.235, .198, 0], [.11, .032, .105], WL, round=.25), box("tip", [.282, .190, 0], [.026, .046, .105], WL, round=.3),
-                      box("under", [.205, .170, 0], [.055, .045, .060], W, round=.5, blend=.02)], mirror="x")
+    lug = grp("lug", [box("plate", [.232, .194, 0], [.105, .040, .115], WL, round=.4), ball("tip", [.270, .192, 0], [.050, .040, .125], WL),
+                      box("under", [.200, .168, 0], [.070, .050, .075], W, round=.7, blend=.03)], mirror="x")
     band = [torus(f"line{i}", rd(interp(prof, y)-.001), .0055, WL, at=[0, y, 0], face="y") for i, y in enumerate((.071, .163))]
     n, yc = 9, .117
     for j in (0, 1):
