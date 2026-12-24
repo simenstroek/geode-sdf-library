@@ -23,7 +23,7 @@ def aim(d, side=(0, 0, 1)):
 
 # ================================================================ plants
 def agave():
-    G, G2, GI, SP, SO, ST = "#5f937f", "#4c7d6c", "#8fbba3", "#4a2a1c", "#8a6142", "#9b9486"
+    G, G2, GI, SP, SO, ST = "#74ab93", "#619880", "#a9d0b6", "#4a2a1c", "#8a6142", "#9b9486"
     rng = random.Random(3); leaves = []
     def leaf(i, az, el, ln, r, col, teeth):
         a = math.radians(az); h = V(math.sin(a), 0, math.cos(a)); side = V(math.cos(a), 0, -math.sin(a))
@@ -40,14 +40,14 @@ def agave():
         kids = [body, chan, spl("spine", [(*(P[4]-tipd*.04), .022), (*(P[4]+tipd*.04), .014), (*(P[4]+tipd*.10), .010)], SP)]
         if teeth:
             c = curve([(*p, q) for p, q in zip(P, rr)], 12); n = len(c)
-            for j, f in enumerate((.30, .46, .62, .76)):
+            for j, f in enumerate((.36, .55, .73)):
                 k = int(f*(n-1)); p = c[k][:3]; q = c[k][3]; t = unit(c[min(k+1, n-1)][:3]-c[k-1][:3]); up = unit(np.cross(t, -side)); up = up if up[1] > 0 else -up
                 for s in (1, -1):
                     base = p+side*s*q*.90+up*q*.30
                     kids.append(spl(f"tooth{j}{s}", [(*base, .016), (*(base+side*s*.035+t*.028+up*.01), .010)], SP))
         return grp(f"leaf{i}", kids)
     i = 0
-    for n, el, ln, r, col, a0, teeth in ((8, 14, .86, .125, G2, 0, True), (7, 38, .84, .115, G, 24, True), (6, 60, .80, .098, G, 5, True), (4, 76, .72, .078, GI, 40, False)):
+    for n, el, ln, r, col, a0, teeth in ((7, 14, .86, .160, G2, 0, True), (6, 38, .84, .145, G, 24, True), (5, 60, .80, .120, G, 5, False), (3, 76, .72, .095, GI, 40, False)):
         for k in range(n):
             leaves.append(leaf(i, a0+k*360/n+rng.uniform(-9, 9), el+rng.uniform(-5, 5), ln*rng.uniform(.9, 1.08), r, col, teeth)); i += 1
     leaves.append(spl("heart", [(0, .1, 0, .10), (0, .45, 0, .075), (.01, .78, 0, .04), (.015, .98, 0, .012)], GI))
@@ -223,7 +223,7 @@ def pinata():
     def fringe(n, y0, y1, r0, r1, c, teeth):
         """One tier of paper fringe: a flared skirt, its lower edge snipped."""
         h = y1-y0
-        return grp(n, [lathe("skirt", [0, 0, 0], [[0, y0+.012], [r0+.022, y0], [r0+.012, y0+h*.35], [r1, y1], [0, y1+.004]], c),
+        return grp(n, [lathe("skirt", [0, 0, 0], [[0, y0], [r0+.022, y0+.0015], [r0+.012, y0+h*.35], [r1, y1], [0, y1+.004]], c),
                        box("snip", [0, y0, 0], [.014, h*.9, .05], c, mode="sub", repeat=rad(teeth, r0+.022))])
     cols = [PINK, YEL, TEAL, ORANGE, PURPLE, GREEN, BLUE]
     bands = [fringe(f"ball{i}", -Rb+i*2*Rb/6, -Rb+(i+1)*2*Rb/6+.01, math.sqrt(max(.004, Rb*Rb-(-Rb+i*2*Rb/6+.035)**2)), math.sqrt(max(.002, Rb*Rb-(min(Rb*.97, -Rb+(i+1)*2*Rb/6))**2)), cols[(i*2) % 7], 18) for i in range(6)]
@@ -258,11 +258,10 @@ def pinata():
 
 # ================================================================ food
 def tacos():
-    TOR, TOA, MEAT, MEAT2, LET, TOM, CHE, ONI = "#edc877", "#b9803c", "#7a3c22", "#9c5430", "#5aa337", "#d8352a", "#f6c52e", "#f3efe0"
+    TOR, TOA, MEAT, MEAT2, LET, TOM, CHE, ONI = "#f0cd7e", "#d09a48", "#7a3c22", "#9c5430", "#5aa337", "#d8352a", "#f6c52e", "#f3efe0"
     CL, BL, W = "#b35f3a", "#2457a8", "#f1ead6"
-    plate = [lathe("plate", [0, 0, 0], [[0, 0], [.135, 0], [.150, .006], [.190, .030], [.192, .036], [.186, .039], [.178, .035], [.145, .016], [.10, .012], [0, .0125]], W),
-             lathe("well_ring", [0, 0, 0], [[.04, .002], [.05, .004]], W)]
-    plate = plate[:1]
+    plate = [lathe("plate", [0, 0, 0], [[0, 0], [.135, .001], [.150, .006], [.190, .030], [.192, .036], [.186, .039], [0, .0395]], W),
+             lathe("well", [0, 0, 0], [[0, .012], [.10, .0125], [.145, .016], [.178, .0355], [.182, .06], [0, .061]], W, mode="sub")]
     paint = [grp("rim_dots", [ball("d", [0, 0, 0], [.022, .007, .012], BL)], at=[0, .0365, 0], repeat=rad(24, .178)),
              grp("ring", [cyl("o", [0, .0165, 0], .146, .008, BL), cyl("i", [0, .0165, 0], .136, .05, BL, mode="sub")])]
     tort, meat, veg, tom, che = [], [], [], [], []
@@ -278,7 +277,7 @@ def tacos():
             disc = [cyl("d", [0, 0, 0], r, .010, TOR, axis="x", round=.25), box("half", [0, -r, 0], [.1, 2*r, 3*r], TOR, mode="sub")]
             for k in range(7):
                 a = rng.uniform(.25, 2.9); q = rng.uniform(.3, .85)*r
-                disc.append(ball(f"toast{k}", [s*.0042, q*math.sin(a), q*math.cos(a)], [.004, .014, .018], TOA))
+                disc.append(ball(f"toast{k}", [s*.0042, q*math.sin(a), q*math.cos(a)], [.0035, .010, .013], TOA))
             halves.append(grp(f"flap{s}", disc, at=[s*.009, .010, 0], rotate=[0, 0, -s*14]))
         halves.append(cyl("fold", [0, .011, 0], .0145, 1.9*r, TOR, axis="z", round=.3))
         tort.append(place(halves, f"taco{t}"))
@@ -316,8 +315,8 @@ def tacos():
 
 def tamales():
     CL, CD, CR, H1, H2, H3, TIE, MASA = "#a9532f", "#6e3420", "#efdcae", "#dcc27a", "#cdb06a", "#e8d596", "#8f7a3a", "#f0c95a"
-    P = [(0, 0), (.110, 0), (.130, .010), (.160, .060), (.172, .110), (.166, .160), (.148, .196), (.144, .210), (.160, .232), (.158, .240), (.140, .240), (.130, .214), (.150, .150), (.150, .085), (.12, .035), (0, .030)]
-    outer = [(0, 0), (.110, 0), (.132, .012), (.160, .055), (.174, .110), (.168, .160), (.150, .198), (.146, .212), (.163, .232), (.160, .243)]
+    P = [(0, 0), (.110, .001), (.130, .010), (.160, .060), (.172, .110), (.166, .160), (.148, .196), (.144, .210), (.160, .232), (.158, .240), (.140, .240), (.130, .214), (.150, .150), (.150, .085), (.12, .035), (0, .030)]
+    outer = [(0, 0), (.110, .001), (.132, .012), (.160, .055), (.174, .110), (.168, .160), (.150, .198), (.146, .212), (.163, .232), (.160, .243)]
     pot = [lathe("body", [0, 0, 0], [[r, y] for r, y in outer]+[[0, .244]], CL),
            lathe("hollow", [0, 0, 0], [[0, .03], [.11, .036], [.15, .09], [.154, .15], [.136, .205], [.140, .26], [0, .27]], CD, mode="sub"),
            grp("handles", [grp("h", [cyl("o", [0, 0, 0], .048, .030, CL, axis="z", round=.4), cyl("i", [0, 0, 0], .024, .1, CL, axis="z", mode="sub"), box("clip", [-.05, 0, 0], [.1, .2, .1], CL, mode="sub")], at=[.166, .165, 0])], mirror="x")]
@@ -326,23 +325,24 @@ def tamales():
     husk, ties = [], []
     rng = random.Random(9)
     def bundle(n, at, d, ln, col, rr=.040):
-        k = [lathe("body", [0, 0, 0], [[.0, 0], [rr*.8, .012], [rr, .06], [rr*1.02, ln*.52], [rr*.86, ln*.70], [rr*.38, ln*.80], [rr*.42, ln*.85], [rr*.80, ln*.95], [rr*.62, ln], [0, ln*.985]], col),
+        k = [lathe("body", [0, 0, 0], [[.0, 0], [rr*.8, .012], [rr, .06], [rr*1.02, ln*.52], [rr*.86, ln*.70], [rr*.38, ln*.80], [rr*.30, ln*.85], [0, ln*.87]], col),
              box("fold", [0, ln*.45, rr], [.008, ln*.66, .012], "#a98c4a", mode="sub", repeat=rad(1, 0)),
-             grp("ribs", [box("r", [0, 0, 0], [.0055, ln*.62, .010], "#b39852")], at=[0, ln*.40, 0], repeat=rad(7, rr*1.0), mode="sub"),
-             grp("fan", [box("cut", [0, 0, 0], [.010, ln*.17, .05], "#b39852", rotate=[0, 0, 0])], at=[0, ln, 0], repeat=rad(6, rr*.55), mode="sub")]
+             grp("ribs", [box("r", [0, 0, 0], [.008, ln*.62, .014], "#927a34")], at=[0, ln*.40, 0], repeat=rad(7, rr*1.0), mode="sub"),
+             *[spl(f"tip{j}", [(0, ln*.82, 0, .013), (rr*.38*math.cos(t), ln*.87, rr*.38*math.sin(t), .013), (rr*.70*math.cos(t), ln*(.915+.02*(j % 2)), rr*.70*math.sin(t), .010)], col) for j, t in enumerate((.3, 1.9, 3.4, 5.0))]]
         husk.append(grp(n, k, at=R(at), rotate=aim(d)))
         ties.append(grp(n+"_tie", [cyl("band", [0, 0, 0], rr*.50, .016, TIE, round=.7), ball("knot", [0, 0, rr*.5], [.02, .018, .016], TIE)], at=R(V(*at)+unit(d)*ln*.805), rotate=aim(d)))
     k = 0
     for ang in range(0, 360, 45):
-        a = math.radians(ang+10); d = (math.sin(a)*.30, 1, math.cos(a)*.30)
-        bundle(f"tamal{k}", (.078*math.sin(a), .085+rng.uniform(-.012, .012), .078*math.cos(a)), d, .245+rng.uniform(-.015, .02), (H1, H2, H3)[k % 3]); k += 1
+        a = math.radians(ang+10); d = (math.sin(a)*.10, 1, math.cos(a)*.10)
+        bundle(f"tamal{k}", (.072*math.sin(a), .112+rng.uniform(-.012, .012), .072*math.cos(a)), d, .250+rng.uniform(-.015, .02), (H1, H2, H3)[k % 3], .045); k += 1
     for ang in (30, 150, 270):
-        a = math.radians(ang); bundle(f"tamal{k}", (.028*math.sin(a), .13, .028*math.cos(a)), (math.sin(a)*.10, 1, math.cos(a)*.10), .275, (H3, H1, H2)[k % 3]); k += 1
+        a = math.radians(ang); bundle(f"tamal{k}", (.028*math.sin(a), .165, .028*math.cos(a)), (math.sin(a)*.10, 1, math.cos(a)*.10), .275, (H3, H1, H2)[k % 3]); k += 1
     # one opened beside the pot: husk laid flat, the masa on it
-    openh = [grp("husk", [ball("leaf", [0, .014, 0], [.125, .030, .235], H3), ball("scoop", [0, .042, 0], [.10, .05, .20], H2, mode="sub"),
-                          box("vein", [0, .02, 0], [.005, .03, .2], "#b39852", mode="sub", repeat=lin(3, 1, 1, .026, 0, 0))], at=[.135, .0, .175], rotate=[0, 48, 0])]
+    def strip(n, dz, r, c, y=.012): return spl(n, [(dz*.15, y, -.145, .010), (dz*.8, y, -.085, r*.8), (dz, y, .0, r), (dz*.8, y, .075, r*.8), (dz*.2, y+.014, .150, .010)], c)
+    openh = [grp("husk", [strip("mid", 0, .024, H3), strip("left", -.040, .022, H1, .018), strip("right", .040, .022, H1, .018),
+                          box("vein", [0, .045, 0], [.006, .04, .4], "#927a34", mode="sub", repeat=lin(4, 1, 1, .026, 0, 0))], at=[.140, .0, .185], rotate=[0, 55, 0])]
     husk += openh
-    masa = [grp("tamal_open", [box("masa", [0, .036, -.005], [.070, .046, .135], MASA, round=.7), ball("filling", [0, .060, .0], [.028, .018, .085], "#a3432a"), box("floor", [0, -.1, 0], [.4, .2, .4], MASA, mode="sub")], at=[.135, .0, .175], rotate=[0, 48, 0])]
+    masa = [grp("tamal_open", [S("cylinder", "masa", [0, .050, -.005], [.066, .150, .066], MASA, axis="z", round=.6), ball("filling", [0, .082, .005], [.030, .022, .095], "#b23a24"), ball("pepper", [.006, .090, -.02], [.016, .012, .03], "#3f7f2a")], at=[.140, .0, .185], rotate=[0, 55, 0])]
     husk.append(box("floor", [0, -.1, 0], [1, .2, 1], H2, mode="sub"))
     return ("A wide clay pot with loop handles and a painted band, open and hollow, packed with eleven husk-wrapped tamales standing up, pinched and tied near the top; one unwrapped on its husk beside the pot.",
             tags("tamale", ["tamales", "pot of tamales", "steamer pot", "mexican food", "food"], "ground", {"Terracotta": M("terracotta", hollow=True), "Terracotta_paint": M("terracotta"), "Leaf": M("leaf"), "Rope": M("fibre") if False else M("raffia"), "Cheese": M("bread")}, setting=["home", "market"]),

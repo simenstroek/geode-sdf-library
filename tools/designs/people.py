@@ -95,6 +95,16 @@ class SDF:
         if (t > far).any(): raise ValueError(f"{(t > far).sum()} rays miss")
         P = O+D*t[:, None]; g = np.stack([s(P+v)-s(P-v) for v in np.eye(3)*.003], 1); return P, g/np.linalg.norm(g, axis=1)[:, None]
 
+def snap(F, pts, lift=0):
+    """Points moved onto the surface of an SDF, `lift` above it: for collars and straps that no single axis can reach."""
+    P = np.atleast_2d(np.asarray(pts, float)).copy()
+    for _ in range(40): g = np.stack([F(P+v)-F(P-v) for v in np.eye(3)*.004], 1); g /= np.maximum(np.linalg.norm(g, axis=1), 1e-9)[:, None]; P -= g*np.clip(F(P)-lift, -.02, .02)[:, None]*.7
+    return P
+def field_of_pins(n, brush, size, c, nx, ny, px, py, axis="z", at=(0, 0, 0), **k):
+    """A grid of long pins (nx across, ny up) seen end on from `axis`: clip it with bigger(coat) for studs, scales, rings. One repeated shape, so it is cheap."""
+    z = axis == "z"; return {"name": n, "brush": brush, "at": R(at), "size": [size[0], 1.3, size[1]] if z else [size[1], 1.3, size[0]], "color": c, "blend": 0, "round": 0, "rotate": [90, 0, 0] if z else [0, 0, 90],
+                             "repeat": {"linear": [nx, 1, ny] if z else [ny, 1, nx], "steps": [px, 1, py] if z else [py, 1, px]}, **k}
+
 class Coat:
     """The surface of some shapes seen from an upright axis through (x, z): places are (azimuth in degrees: 0 front, 90 = +x; y)."""
     def __init__(s, shapes, axis=(0, 0), out=1.2): s.F = SDF(shapes); s.x = axis; s.out = out
@@ -151,6 +161,7 @@ class Tube:
         return grp(n, [rod("rim", q[:3]-d*w, q[:3], q[3]+t, c, round=.12), rod("bore", q[:3]-d*w*.55, q[:3]+d*.05, b, dark or c, mode="sub")], **k)
     def studs(s, n, u, count, size, c, lift=0, a0=0, a1=360, **k):
         full = abs(a1-a0) >= 360; out = []
+        if full and not a0: q = s.at(u); return [put(n, basis(s.dir(u), s.ref), q[:3], [ball("stud", [0, 0, q[3]+lift], size, c)], repeat=rad(count, 0))]
         for i in range(count):
             p, nn = s.on(u, a0+(a1-a0)*i/(count if full else count-1), lift); out.append(ball(f"{n}{i}", R(p), size, c, **k))
         return out
@@ -175,18 +186,18 @@ class Person:
         Mp = rot(pelvis.get("rot", (0, 0, 0))); px, pz = pelvis.get("at", (0, 0)); Pp = V(px, (.98-pelvis.get("drop", 0))*k, pz); s.pelvis_ = (Pp, Mp)
         W = J["waist"] = Pp+Mp@V(0, .11, 0)*k; Mc = rot(chest); s.chest_ = (W, Mc)
         N = J["neck"] = W+Mc@V(0, .395, -.022)*k; Mh = rot(head); s.hs = .243*k*head_size*(.97 if f else 1); s.head_ = (N+Mc@V(0, .030, .008)*k+Mh@V(0, .034, .022)*k, Mh)
-        s.foot_, s.hand_, s.note = {}, {}, []
+        s.foot_, s.hand_, s.note, s.zoomk = {}, {}, [], 1
         for q, m in (("L", 1), ("R", -1)):
             J["hip"+q] = Pp+Mp@V(m*s.w["hip"], -.045, 0)*k
             ft = (feet or {}).get(q, dict(at=(m*.11, 0), yaw=m*10)); x, z = ft["at"]; p = ft.get("heel", 0); M = rot((0, ft.get("yaw", 0), 0))@rot((p, 0, 0)); t = V(0, 0, .125)*k
             o = V(x, ft.get("y", 0), z)+rot((0, ft.get("yaw", 0), 0))@t-M@t; s.foot_[q] = (o, M); J["ankle"+q] = o+M@V(0, .085, 0)*k
             J["knee"+q], st = ik(J["hip"+q], J["ankle"+q], .435*k, .42*k, knees.get(q, M[:, 2]+V(m*.15, 0, 0))); s.note.append(f"leg{q} {st:.2f}")
-            J["shoulder"+q] = S0 = W+Mc@(V(m*s.w["sh"], .372, -.012)+V(shrug.get(q, (0, 0, 0))))*k
+            J["shoulder"+q] = S0 = W+Mc@(V(m*s.w["sh"], .326, -.014)+V(shrug.get(q, (0, 0, 0))))*k
             h = (hands or {}).get(q, dict(at=S0+V(m*.05, -.53, .04)*k, fwd=(0, -1, .1), palm=(-m, 0, 0), pose="rest")); Lh = (.178 if f else .194)*k; F = unit(h.get("fwd", (0, 0, 1)))
             if "grip" in h:
                 D = unit(h["along"]); F = unit(F-D*(F@D)); X = -m*D; Z = np.cross(X, F); Mh_ = np.column_stack([X, F, Z]); rs = h["r"]/Lh; wr = V(h["grip"])-Mh_@V(0, .47, .082+rs)*Lh
             else:
-                Mh_ = basis(F, h["palm"]); wr = V(h["at"])
+                Mh_ = basis(F, h["palm"]); wr = V(h["at"]); far = np.linalg.norm(wr-S0); wr = S0+(wr-S0)*min(1, .985*.562*k/far)      # a free hand never overstretches
             s.hand_[q] = (wr, Mh_, Lh, h); J["wrist"+q] = wr
             J["elbow"+q], st = ik(S0, wr, .300*k, .262*k, elbows.get(q, (m*.4, -.4, -1))); fa = unit(wr-J["elbow"+q]); s.note.append(f"arm{q} {st:.2f} wrist {math.degrees(math.acos(np.clip(fa@Mh_[:, 1], -1, 1))):.0f}deg")
     def report(s): print(f"H {s.H} heads {s.H/s.hs:.2f} | "+" | ".join(s.note))
@@ -200,19 +211,19 @@ class Person:
         ch = [ball("ribcage", q(0, .175, 0), d(*((.285, .42, .205) if f else (.335, .43, .240))), c), ball("upper_chest", q(0, .285, .002), d(*((.300, .20, .175) if f else (.365, .23, .205))), c, blend=.05)]
         if f and bust: ch.append(ball("bust", q(.068, .205, .068), d(.140, .145, .125), c, blend=.035, mirror="x"))
         if not f: ch.append(ball("pecs", q(.080, .245, .070), d(.175, .135, .090), c, blend=.04, mirror="x"))
-        ch.append(spl("trapezius", [(0, .400*k, -.034*k, (.046 if f else .056)*k*b+grow), (.085*k, .378*k, -.030*k, (.040 if f else .050)*k*b+grow), (.155*k, .358*k, -.018*k, (.040 if f else .048)*k*b+grow)], c, .03, mirror="x"))
+        ch.append(spl("trapezius", [(0, .395*k, -.040*k, (.044 if f else .054)*k*b+grow), (.075*k, .374*k, -.036*k, (.036 if f else .046)*k*b+grow), (.150*k, .322*k, -.022*k, (.036 if f else .044)*k*b+grow)], c, .03, mirror="x"))
         o, M = s.chest_; out = [put("Chest", M, o, ch)]; pc, Mp = s.pelvis_; w = s.J["waist"]
         if hips: out += [put("Pelvis", Mp, pc, [ball("hips", q(0, -.015, 0), d(*((.352, .27, .235) if f else (.335, .27, .235))), c), ball("seat", q(.078, -.065, -.045), d(.175, .19, .165), c, blend=.03, mirror="x")], blend=.05)]
         out.append(put("Waist", rot(euler((M+Mp)/2)), w, [ball("waist", q(0, .02, .004), d(*((.245*waist, .34, .185*waist) if f else (.300*waist, .36, .215*waist))), c)], blend=.06))
         if arms:
-            for m in "LR": out.append(ball("deltoid"+m, R(s.J["shoulder"+m]+V(0, -.018*k, 0)), d(*((.110, .15, .115) if f else (.135, .17, .140))), c, blend=.04))
+            for m in "LR": out.append(ball("deltoid"+m, R(s.J["shoulder"+m]+(s.J["elbow"+m]-s.J["shoulder"+m])*.16), d(*((.100, .13, .104) if f else (.122, .15, .128))), c, blend=.04))
         return out
     def neck(s, c, grow=0):
-        f = s.f; r = (.0455 if f else .060)*s.k*(.5+.5*s.b)+grow; a = s.on("chest", (0, .375, -.026)); b = s.on("head", (0, .30, -.16)); m = (a+b)/2+s.chest_[1]@V(0, 0, .004)
+        f = s.f; r = (.0430 if f else .0535)*s.k*(.5+.5*s.b)+grow; a = s.on("chest", (0, .375, -.026)); b = s.on("head", (0, .30, -.16)); m = (a+b)/2+s.chest_[1]@V(0, 0, .004)
         return [spl("neck", [(*a, r*1.18), (*m, r), (*b, r*1.0)], c, .02)]
     def arm_tube(s, q, grow=0, r=None, sag=0, over=0):
         """r: five radii (shoulder, biceps, elbow, forearm, wrist) for a sleeve; sag drops the cloth, over runs it past the wrist (m)."""
-        k = s.k*(s.b if not r else 1)*(.86 if s.f and not r else 1); a, e, w = (s.J[x+q] for x in ("shoulder", "elbow", "wrist")); r = r or [x*k for x in (.056, .055, .044, .046, .031)]
+        k = s.k*(s.b if not r else 1)*(.86 if s.f and not r else 1); a, e, w = (s.J[x+q] for x in ("shoulder", "elbow", "wrist")); r = r or [x*k for x in (.048, .053, .043, .045, .031)]
         up, lo = unit(e-a), unit(w-e); inner = unit(lo-up) if np.linalg.norm(lo-up) > .05 else V(0, 0, 1); G = V(0, -1, 0)
         g = lambda i, x: [*(x+G*sag*(.3, .8, 1, .9, .5)[i]), r[i]+grow]
         s_ = w+lo*over; pts = [g(0, a), g(1, a+(e-a)*.42+inner*.006), g(2, e+inner*.012-(up-lo)*.0), g(3, e+(w-e)*.34), g(4, s_)]
@@ -255,23 +266,23 @@ class Person:
         if toes: sh += [spl(f"toe{i}", [(m*x, .022, .145-.006*i, r), (m*x*1.06, .021+.004*(i == 0), z, r), (m*x*1.07, .012, z+.012, r*.9)], c, .006) for i, (x, z, r) in enumerate([(-.032, .186, .0155), (-.008, .186, .0115), (.011, .178, .0110), (.028, .168, .0105), (.042, .154, .0100)])]
         return [put("Foot"+q, M, o, [grp("sole_cut", [*sh, box("ground", [0, .5, .05], [1, 1, 1], c, mode="intersect")])], size=round(k, 5), blend=.02)]
     def shoe(s, q, c, sole=None, toe=0, shaft=None, wide=1):
-        """A soft shoe; toe > 0 turns its tip up, shaft = (height, r0, r1) makes it a boot. Returns (upper, sole shapes)."""
+        """A soft shoe; toe > 0 turns its tip up, shaft = (u, grow) makes it a boot that follows the leg from u (knee .5, ankle 1). Returns (upper, sole shapes)."""
         o, M = s.foot_[q]; k = s.k*(.93 if s.f else 1); m = 1 if q == "L" else -1; w = wide
         def body(g, c):
             out = [ball("heel", [0, .046, -.030], [.092*w+2*g, .105, .105+2*g], c), spl("vamp", [(0, .098, -.004, .047), (m*.002, .070, .060, .044), (m*.002, .046, .120, .038), (m*-.004, .034+toe*.35, .172, .028), (m*-.006, .034+toe, .194+toe*.5, .014 if toe else .024)], c, .03),
                    ball("tread", [m*.003, .030, .112], [.110*w+2*g, .070, .150+2*g], c, blend=.03), ball("waist", [m*.010, .030, .040], [.080*w+2*g, .064, .160], c, blend=.03)]
             return out
         up = [grp("cut", [*body(0, c), box("ground", [0, .508, .05], [1, 1, 1], c, mode="intersect")])]
-        if shaft: up.append(spl("shaft", [(0, .085, -.004, .048), (0, (.085+shaft[0])*.55, -.010, (shaft[1]+shaft[2])/2), (0, shaft[0], -.010, shaft[2])], c, .03))
         A = [put("Shoe"+q, M, o, up, size=round(k, 5))]; B = []
+        if shaft: tb = s.leg_tube(q, shaft[1]); A.append(spl("shaft"+q, [tb.at(u) for u in np.linspace(shaft[0], .99, 5)], c, .02))
         if sole: B = [put("Sole"+q, M, o, [grp("cut", [*body(.007, sole), box("slab", [0, .008, .06], [1, .016, 1], sole, mode="intersect")])], size=round(k, 5))]
         return A, B
     # ---------------- head
     def headgrp(s, n, kids, **k): return put(n, s.head_[1], s.head_[0], kids, size=round(s.hs, 5), **k)
-    def face(s, c, lip="#9c5a48", eye="#3a2a1e", dark="#2a1a14", white="#e9e2d4", jaw=1, wide=1, nose=1, nose_w=1, lips=1, brow=1, age=0, eye_h=1, lid=None, smile=0, ears=True, cheeks=1, look=0, mouth=True):
+    def face(s, c, lip=None, eye="#3a2a1e", dark="#2a1a14", white="#e9e2d4", jaw=1, wide=1, nose=1, nose_w=1, lips=1, brow=1, age=0, eye_h=1, lid=None, smile=0, ears=True, cheeks=1, look=0, mouth=True):
         """The whole head in head units: chin y 0, crown y 1, ears at z 0. age 0..1 hollows the cheeks and adds lines. look turns the eyes to +x. eye_h < 1 narrows them.
         Returns shapes for the skin layer; hair, brows and beard are hair()'s business (P.brows, hair_cap, beard)."""
-        f = s.f; w = wide*(.96 if f else 1); j = jaw*(.88 if f else 1); lid = lid or c
+        f = s.f; w = wide*(.96 if f else 1); j = jaw*(.88 if f else 1.04); lid = lid or c; lip = lip or c; la = 1 if f else .55
         m = [ball("cranium", [0, .655, -.075], [.635*w, .69, .80], c), ball("face", [0, .455, .085], [.545*w, .80, .600], c, blend=.08), ball("jaw", [0, .190, .100], [.440*j, .330, .460], c, blend=.08), ball("chin", [0, .062, .275], [.185*j, .130, .150], c, blend=.055),
              ball("cheekbone", [.168*w, .405, .215], [.180, .150*cheeks, .190], c, blend=.05, mirror="x"), ball("mouth_mass", [0, .225, .290], [.260, .200, .160], c, blend=.05),
              ball("socket", [.142*w, .515, .435], [.215, .130, .170], c, mode="sub", blend=.035, mirror="x")]
@@ -285,23 +296,25 @@ class Person:
         ex, ey = .138*w, .506; ez = z(ex, ey); yaw = 14
         lids = [ball("ball_lid", [0, 0, -.030], [.196, .125, .130], lid, blend=0), lens("opening", [0, -.004, .030], .080, .034*eye_h, .10, dark, mode="sub"), ball("white", [0, -.002, -.026], [.168, .110, .112], white), ]
         m.append(grp("Eye", lids, at=R([ex, ey, ez+.006]), rotate=[0, yaw, 0], mirror="x", blend=.012))
-        for q, sg in (("l", 1), ("r", -1)): m.append(ball("iris_"+q, R([sg*ex+look*.030, ey-.004+.002, ez+.006+.0215]), [.050, .054*min(1, eye_h+.15), .022], eye))
-        m.append(spl("lash", [(ex-.080, ey-.012, z(ex-.08, ey-.012)+.010, .0100), (ex-.030, ey+.026*eye_h, ez+.040, .0125), (ex+.030, ey+.027*eye_h, ez+.030, .0130), (ex+.086, ey+.000, z(ex+.086, ey)+.006, .0105)], dark, 0, mirror="x"))
+        for q, sg in (("l", 1), ("r", -1)): m.append(ball("iris_"+q, R([sg*ex+look*.030, ey-.004+.002, ez+.006+.0215]), [.066, .060*min(1, eye_h+.15), .022], eye))
+        m.append(spl("lash", [(ex-.072, ey+.004, ez+.020, .008+.002*la), (ex-.030, ey+.030*eye_h, ez+.040, .009+.004*la), (ex+.026, ey+.031*eye_h, ez+.030, .009+.004*la), (ex+.070, ey+.008, ez+.004, .008+.004*la)], dark, 0, mirror="x"))
         if mouth:
-            zm = z(0, .205); wd = .098*(1+.10*smile); u = .020*smile; h = lips
-            m += [spl("upper_lip", [(0, .226, zm+.004, .0215*h), (.034, .231, zm+.001, .0225*h), (.070, .216+u*.5, z(.07, .216)-.004, .0165*h), (wd, .204+u, z(wd, .204)-.006, .0110)], lip, .010, mirror="x"), spl("lower_lip", [(0, .180, zm+.002, .0270*h), (.045, .184, z(.045, .184)-.003, .0235*h), (wd-.006, .202+u, z(wd, .2)-.006, .0110)], lip, .008, mirror="x"),
-                  spl("mouth_line", [(0, .2045, zm+.027*h, .0105), (.040, .2075, zm+.022*h, .0105), (.075, .204+u*.5, z(.075, .204)+.013*h, .0100), (wd+.006, .203+u, z(wd, .203)+.006, .0100)], dark, 0, mirror="x", mode="sub")]
-        if age or smile:
+            zm = z(0, .205); wd = .098*(1+.10*smile); u = .030*smile; h = lips
+            m += [spl("upper_lip", [(0, .226, zm+.004, .0215*h), (.034, .231, zm+.001, .0225*h), (.070, .216+u*.5, z(.07, .216)-.004, .0165*h), (wd, .204+u, z(wd, .204)-.006, .0110)], lip, .010, mirror="x"), spl("lower_lip", [(0, .180, zm+.002, .0270*h), (.045, .184, z(.045, .184)-.003, .0235*h), (wd-.006, .202+u, z(wd, .2)-.006, .0110)], lip, .008, mirror="x")]
+            Q = SDF(m); y = lambda x: .2045+u*(x/wd)**2+.004*math.sin(math.pi*x/wd)
+            m.append(spl("mouth_line", [(x, y(x), float(Q.hits([[x, y(x), 1.5]], [[0, 0, -1]])[0][0, 2])+.004, .0115-.003*x/wd) for x in np.linspace(0, wd+.004, 7)], dark, 0, mirror="x", mode="sub"))
+        if age or smile > .6:
             d = max(age, smile*.6); m.append(spl("smile_line", [(.075, .345, z(.075, .345)+.010, .012), (.112, .290, z(.112, .29)+.008-.004*d, .014), (.130, .225, z(.13, .225)+.008-.003*d, .012)], c, .012, mirror="x", mode="sub"))
         if ears: m.append(grp("Ear", [ball("shell", [0, 0, 0], [.085, .225, .150], c), ball("bowl", [.040, .015, .012], [.055, .125, .080], c, mode="sub", blend=.012), ball("lobe", [-.004, -.095, .022], [.050, .070, .066], c, blend=.015)], at=R([.300*w, .455, -.030]), rotate=[0, -22, -8], mirror="x", blend=.012))
         return [s.headgrp("Head", m, blend=.010)]
     def brows(s, c, th=1, tilt=0):
-        w, z = s.wf, s.zf; return s.headgrp("Brows", [spl("eyebrow", [(.050, .588-tilt*.02, z(.05, .588)+.012, .0125*th), (.115*w, .616, z(.115*w, .612)+.012, .0165*th), (.185*w, .610+tilt*.01, z(.185*w, .608)+.010, .0135*th), (.245*w, .575+tilt*.02, z(.245*w, .575)+.008, .0100)], c, 0, mirror="x")])
+        w, z = s.wf, s.zf; return s.headgrp("Brows", [spl("eyebrow", [(.050, .588-tilt*.02, z(.05, .588)+.006, .0125*th), (.115*w, .616, z(.115*w, .612)+.006, .0165*th), (.185*w, .610+tilt*.01, z(.185*w, .608)+.003, .0135*th), (.245*w, .575+tilt*.02, z(.245*w, .575)+.0, .0100)], c, 0, mirror="x")])
     # ---------------- cloth that follows the body
     def belt(s, under, c, y, h, lift=.010, tilt=None):
         """A belt round shapes `under` (already grown): the same shapes a little bigger, clipped to a slab at height y above the pelvis centre."""
         o, M = s.pelvis_; M = M if tilt is None else rot(tilt)
-        return grp("Belt", [*bigger(under, lift), put("slab", M, o+M@V(0, y, 0), [box("slab", [0, 0, 0], [1.2, h, 1.2], c)], mode="intersect")])
+        under = [{**x, "children": x["children"][:1]} if x["name"] == "Chest" else x for x in under if not x["name"].startswith("deltoid")]
+        return grp("Belt", [*bigger(under, lift, c), put("slab", M, o+M@V(0, y, 0), [box("slab", [0, 0, 0], [1.2, h, 1.2], c)], mode="intersect")])
 
 def bigger(shapes, g, c=None):
     """The same shapes g larger all round (cuts stay out): belts, trims, coats over coats."""
@@ -323,7 +336,7 @@ def recolor(shapes, c): return bigger(shapes, 0, c)
 
 
 # ---------------------------------------------------------------- hanging cloth
-def skirt(n, c, top, hem, folds=16, r=(.012, .045), ease=1.0, seed=1, depth=.02, under=None, arc=(0, 360), inner=.035, hem_wave=0, blend=.022, press=(), press_blend=.05, mids=(.35, .7), drift=6, flat=()):
+def skirt(n, c, top, hem, folds=16, r=(.012, .045), ease=1.0, seed=1, depth=.02, under=None, arc=(0, 360), inner=.022, hem_wave=0, blend=.022, press=(), press_blend=.05, mids=(.35, .7), drift=6, flat=()):
     """Cloth falling from an oval top (x, y, z, a, b) to an oval hem (x, y, z, a, b): an oval core with `folds` tapering ridges, each its own depth, clipped level at the hem and hollow below.
     ease < 1 swells early (bell skirt), > 1 late. press: shapes (thighs, knees) that push through the cloth. flat: azimuth ranges without folds. under: colour of the inside."""
     rng = np.random.default_rng(seed); T, H = V(top), V(hem); under = under or c; N = lambda t: T+(H-T)*np.r_[t, t, t, t**ease, t**ease]
@@ -343,8 +356,9 @@ def skirt(n, c, top, hem, folds=16, r=(.012, .045), ease=1.0, seed=1, depth=.02,
             pts.append((e[0]+(e[3]+o)*math.sin(th), e[1]-(.05 if t == 1 else 0), e[2]+(e[4]+o)*math.cos(th), max(rr, .0100)))
         kids.append(spl(f"fold{i}", pts, c, blend))
     kids += [{**p, "blend": press_blend} for p in press]
+    q_ = H[4]-r[1]*.8-inner
     kids.append(box("hem", [H[0], H[1]+2, H[2]], [4, 4, 4], c, mode="intersect"))
-    if inner: kids.append(grp("inside", [oval_lathe("inside", [[H[4]-inner, -.10], [H[4]-inner, .04], [(H[4]-inner)*.6, .10]], max(0, H[3]-H[4]), under)], at=R([H[0], H[1], H[2]]), mode="sub"))
+    if inner: kids.append(grp("inside", [oval_lathe("inside", [[q_, -.10], [q_, .04], [q_*.6, .10]], max(0, H[3]-H[4]), under)], at=R([H[0], H[1], H[2]]), mode="sub"))
     return grp(n, kids)
 def cloak(n, c, path, folds=13, r=(.016, .036), seed=2, blend=.024, hem_y=None):
     """A hanging sheet: path(s, t) -> (x, y, z), s = 0..1 across, t = 0..1 down. Vertical ridges side by side, blended to one wavy sheet: keep their spacing below 1.7 r."""
@@ -371,16 +385,23 @@ def hair_cap(c, dark, grow=.045, line=.80, temple=.30, back=.10, part=0, strands
     """Hair combed back over the skull, in head units (put it in P.headgrp): line = height of the hairline at the front, temple = z of its edge at the side, back = its lowest y at the nape; part = x of the parting (None: none)."""
     g = 2*grow; kids = [ball("cap", [0, .655, -.080], [.635*width+g, .69+g, .80+g], c), ball("nape", [0, .36, -.235], [.50*width+g, .52, .46+g], c, blend=.06),
         ball("face_cut", [0, line-.445, .43], [.66*width, .89, .66-temple*.4], c, mode="sub", blend=.015), box("low_cut", [0, back-.5, 0], [2, 1, 2], c, mode="sub", blend=.02)]
-    F = SDF(kids); x0 = part or 0
+    F = SDF(kids); x0 = part or 0; o = V(0, .60, -.06)
     for i in range(strands):
-        a = (i+.7)/strands; pts = []
-        for t in np.linspace(0, 1, 5):
-            th = math.radians(6+150*t*sweep); az = a*1.45                    # lines fan from the parting over the side to the back
-            d = V(math.sin(az)*math.sin(.30+th*.75), math.cos(th*.9)*math.cos(az*.55)+.12, math.cos(th)*math.cos(az)*.95)
-            d = unit(d); o = V(0, .62, -.05); p, nn = F.hits([o+d*1.6], [-d]); pts.append((*(p[0]+nn[0]*.004), .0125))
-        kids.append(spl(f"comb{i}", pts, dark, .006, mirror="x", mode="sub"))
+        b = math.radians(9+62*i/max(1, strands-1)); pts = []                # combed back over the skull, about the ear axis
+        for ph in np.radians(np.linspace(34-20*i/strands, 34+154*sweep, 9)):
+            d = V(math.sin(b), math.cos(b)*math.sin(ph), math.cos(b)*math.cos(ph)); p, nn = F.hits([o+d*1.6], [-d]); pts.append((*(p[0]+nn[0]*.006), .016))
+        kids.append(spl(f"comb{i}", pts, dark, .008, mirror="x", mode="sub"))
     if part is not None: kids.append(spl("parting", [(x0, line+.03, .36, .014), (x0, .985, .20, .014), (x0*.9, 1.045, -.05, .014), (x0*.6, 1.0, -.27, .012)], dark, .006, mode="sub"))
     return kids
+
+
+def ribbon(n, pts, w, c, across=(1, 0, 0), r=.010, blend=.010, **k):
+    """A flat band of cloth along points, w wide in the direction `across`: two or three soft cords side by side."""
+    m = max(2, math.ceil((w-2*r)/(1.5*r))+1); a = unit(across)
+    return grp(n, [spl(f"cord{i}", [(*(V(p[:3])+a*(w/2-r)*(2*i/(m-1)-1)), r) for p in pts], c, blend if i else 0) for i in range(m)], **k)
+def locks(n, rows, c, blend=.012, **k):
+    """Tapering tufts of hair or fur: each row = [root, middle, tip, r_root, r_tip]."""
+    return grp(n, [spl(f"lock{i}", [(*a, r0), (*b, r0*.85+r1*.15), (*d, r1)], c, blend if i else 0) for i, (a, b, d, r0, r1) in enumerate(rows)], **k)
 
 
 # ---------------------------------------------------------------- writing it out

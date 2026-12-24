@@ -69,13 +69,13 @@ def shelter_togu():
     y = 1.80; hx, hz = 2.05, 1.50
     for i in range(5):
         along_x = i % 2 == 0; c = cols[i]; H = hz if along_x else hx; A = hx if along_x else hz
-        n = int(2*H/.175); p = 2*H/n; kids = [box("core", [0, y, 0], [2*hx-.6, .24, 2*hz-.6], cols[(i+2) % 5], round=.25)]
+        n = int(2*H/.155); p = 2*H/n; kids = [box("core", [0, y, 0], [2*hx-.6, .24, 2*hz-.6], cols[(i+2) % 5], round=.25)]
         for k in range(n):
             q = -H+p*(k+.5); ends = []
             for s in (-1, 1):
-                e = A+r.uniform(-.28, .20); d = r.uniform(.05, .30)*(1 if i else .7); ends.append((s*e, d))
-            (e0, d0), (e1, d1) = ends; yy = y+r.uniform(-.035, .04); w = r.uniform(.092, .112)
-            pts = [(e0, yy-d0, .066), (e0*.84, yy-d0*.22, w), (e0*.4, yy+.02, w), (e1*.4, yy+.02, w), (e1*.84, yy-d1*.22, w), (e1, yy-d1, .066)]
+                e = A+r.uniform(-.28, .20); d = r.uniform(.06, .36)*(1 if i else .7); ends.append((s*e, d))
+            (e0, d0), (e1, d1) = ends; yy = y+r.uniform(-.035, .04); w = r.uniform(.080, .100)
+            pts = [(e0, yy-d0, .050), (e0*.84, yy-d0*.22, w), (e0*.4, yy+.02, w), (e1*.4, yy+.02, w), (e1*.84, yy-d1*.22, w), (e1, yy-d1, .050)]
             kids.append(spl(f"b{k}", [(u, v, q+r.uniform(-.035, .035), rr) if along_x else (q+r.uniform(-.035, .035), v, u, rr) for u, v, rr in pts], c if k % 3 else cols[(i+1) % 5]))
         th.append(grp(f"course{i}", kids)); y += .185
     for k in range(9):   # loose stalks lying on top
@@ -91,31 +91,22 @@ def door_t_shaped():
     about, tg, layers = ar04b.door_t_shaped()
     H1, H2, H3, TIE = "#b58254", "#a5744a", "#c59466", "#5a3a22"
     zc = .385
-    def fold(n, pts, c, flat=.075):
-        return spl(n, [(x, y, z, w) for x, y, z, w in pts], c, .06)
-    # right edge of the hide at height y: full at the pole, pulled in at the tie, flaring below
-    body = [fold("f0", [(-.60, 1.92, zc, .06), (-.62, 1.45, zc, .065), (-.57, 1.02, zc, .07), (-.62, .55, zc, .07), (-.63, .13, zc, .06)], H2),
-            fold("f1", [(-.34, 1.93, zc, .055), (-.45, 1.45, zc+.03, .06), (-.47, 1.02, zc+.03, .065), (-.46, .55, zc+.04, .07), (-.45, .09, zc+.02, .06)], H1),
-            fold("f2", [(-.07, 1.93, zc, .055), (-.25, 1.45, zc, .055), (-.40, 1.02, zc+.01, .06), (-.27, .55, zc, .065), (-.25, .12, zc, .055)], H2),
-            fold("f3", [(.22, 1.92, zc, .05), (-.04, 1.50, zc+.03, .055), (-.33, 1.03, zc+.05, .055), (-.09, .52, zc+.04, .06), (-.04, .07, zc+.02, .05)], H3)]
-    # the flat skin between the folds: thin webs
-    web = []
-    ys = [(1.90, -.62, .24), (1.66, -.62, .10), (1.42, -.61, -.08), (1.18, -.59, -.27), (1.02, -.56, -.33), (.82, -.58, -.24), (.56, -.62, -.09), (.30, -.62, -.05), (.14, -.63, -.05)]
-    for i, (y, a, b) in enumerate(ys): web.append(spl(f"web{i}", [(a, y, zc-.04, .03), ((a+b)/2, y+.01, zc-.035, .03), (b, y, zc-.04, .03)], H1, .0))
-    sheet = []
-    for (y0, a0, b0), (y1, a1, b1) in zip(ys, ys[1:]):
-        for k in range(3):
-            u = (k+.5)/3; x0 = a0+(b0-a0)*u; x1 = a1+(b1-a1)*u; w = max(.03, (b0+b1-a0-a1)/2/5.0)
-            sheet.append((k, x0, y0, x1, y1, w))
-    skin = [spl(f"panel{k}_{i}", [(x0, y0, zc-.045, .045), (x1, y1, zc-.045, .045)], H2 if k % 2 else H1, .09) for i, (k, x0, y0, x1, y1, w) in enumerate(sheet)]
-    hide = [grp("skin", [*skin, *body]),
-            box("flatten", [0, 1.0, zc+.55], [3, 3, 1.0], H1, mode="sub"),
-            grp("roll", [cyl("sleeve", [-.19, 1.95, zc-.01], .075, .96, H2, axis="x", round=.6)]),
-            box("hem", [-.2, .19, zc+.04], [1.4, .022, .2], TIE, mode="seam", blend=.018, rotate=[0, 0, 4]),
-            box("band", [-.2, .30, zc+.04], [1.4, .05, .2], "#8c3a26", mode="seam", blend=.018, rotate=[0, 0, 4])]
+    zs = zc-.03
+    def fold(n, pts, r=.042): return spl(n, [(x, y, zs, r) for x, y in pts], H1, .07)
+    sheet = [box("skin", [-.19, 1.07, zs], [.94, 1.74, .060], H2, round=.3),
+             cyl("drawn_edge", [.72, 1.02, zs], 1.05, .4, H2, axis="z", mode="sub"), cyl("left_edge", [-1.60, 1.00, zs], .985, .4, H2, axis="z", mode="sub"),
+             grp("hem_scallop", [cyl("bite", [0, 0, 0], .13, .4, H2, axis="z")], at=[-.33, .10, zs], rotate=[0, 0, 3], repeat=lin(2, 1, 1, .29, 0, 0), mode="sub")]
+    folds = [fold("f0", [(-.57, 1.88), (-.59, 1.45), (-.55, 1.03), (-.58, .65), (-.57, .28)]),
+             fold("f1", [(-.34, 1.89), (-.42, 1.45), (-.48, 1.03), (-.42, .62), (-.38, .29)], .048),
+             fold("f2", [(-.09, 1.89), (-.26, 1.48), (-.42, 1.04), (-.27, .60), (-.19, .30)], .045),
+             fold("f3", [(.14, 1.88), (-.12, 1.52), (-.36, 1.06), (-.14, .62), (-.02, .28)], .034)]
+    hide = [grp("sheet", [*sheet, *folds]),
+            grp("roll", [cyl("sleeve", [-.18, 1.95, zc-.01], .068, .95, H2, axis="x", round=.5)]),
+            box("hem", [-.2, .34, zs], [1.4, .022, .2], TIE, mode="seam", blend=.018, rotate=[0, 0, 3]),
+            box("band", [-.2, .42, zs], [1.4, .05, .2], "#8c3a26", mode="seam", blend=.018, rotate=[0, 0, 3])]
     lace = [grp("lace", [cyl("o", [0, 1.955, zc-.01], .088, .04, TIE, axis="x", round=.5)], at=[-.19, 0, 0], repeat=lin(5, 1, 1, .21, 0, 0)),
-            spl("strap", [(-.70, 1.12, .30, .028), (-.66, 1.02, zc+.07, .030), (-.45, .97, zc+.11, .030), (-.29, 1.01, zc+.09, .030), (-.28, 1.06, zc-.03, .028)], TIE),
-            spl("strap_end", [(-.62, 1.0, zc+.09, .028), (-.66, .84, zc+.09, .024), (-.64, .70, zc+.08, .030)], TIE)]
+            spl("strap", [(-.66, 1.10, zc-.09, .028), (-.60, 1.03, zc+.005, .030), (-.45, .98, zc+.025, .030), (-.33, 1.02, zc+.015, .030), (-.31, 1.06, zc-.05, .028)], TIE),
+            spl("strap_end", [(-.56, 1.01, zc+.015, .028), (-.60, .84, zc+.01, .026), (-.57, .70, zc, .030)], TIE)]
     pole = [cyl("rod", [0, 1.98, zc-.01], .045, 1.52, "#553722", axis="x", round=.3),
             cyl("peg", [.66, 1.98, .31], .04, .20, "#553722", axis="z", round=.2, mirror="x"),
             ball("knob", [.77, 1.98, zc-.01], [.09, .13, .13], "#7d5636", mirror="x")]
@@ -127,8 +118,8 @@ def door_t_shaped():
 
 def beam_fluted():
     y = .34
-    log = [cyl("log", [-.2, y, 0], .26, 3.5, CED),
-           grp("flutes", [cyl("flute", [0, 0, 0], .058, 2.75, CEDL, axis="x", round=.9)], at=[-.28, y, 0], repeat=rad(12, .285, "x"), mode="sub"),
+    log = [cyl("log", [-.2, y, 0], .26, 3.5, CED, axis="x"),
+           *[cyl(f"flute{i}", [-.28, y+.285*math.cos(i*math.pi/6), .285*math.sin(i*math.pi/6)], .058, 2.75, CEDL, axis="x", round=.9, mode="sub") for i in range(12)],
            cyl("collar_a", [-1.82, y, 0], .315, .24, CED, axis="x", round=.15), cyl("collar_b", [1.24, y, 0], .30, .16, CED, axis="x", round=.15),
            cyl("butt", [-2.02, y, 0], .24, .20, CEDL, axis="x", round=.15),
            grp("rings", [cyl("o", [-2.13, y, 0], r, .05, CEDD, axis="x") for r in (.17,)] + [cyl("i", [-2.13, y, 0], .12, .2, CEDD, axis="x", mode="sub")], mode="sub"),
@@ -190,14 +181,16 @@ def post_welcome():
             grp("folds", [cyl("f", [0, 0, 0], .030, .55, "#6e2018", round=.6)], at=[0, 1.03, 0], repeat=rad(14, .50), mode="sub")]
     belt = [grp("belt", [lathe("b", [0, 1.45, 0], [[.45, -.06], [.46, 0], [.43, .06]], BLK), box("flat", [0, 1.45, 0], [1.2, .3, .60], BLK, mode="intersect", round=.6)])]
     emblem = [grp("apron_eye", [ovoid("a", [0, 0, 0], .22, .24, BLK, .05), ovoid("b", [0, 0, .012], .16, .17, CRM, .05), ovoid("c", [0, 0, .024], .08, .09, BLK, .05)], at=[0, 1.14, .33])]
-    whole = [*torso, *arms, *legs, *hm[:1]]
+    whole = [*torso, *arms, *legs, *hm[:1],
+             grp("wrist", [box("r", [1.16, 2.03, .74], [.34, .34, .035], WD, rotate=[0, 26, 0])], mode="seam", blend=.022, mirror="x"),
+             box("neck_line", [0, 2.47, 0], [.6, .03, .6], WD, mode="seam", blend=.022), box("knee_line", [0, .80, 0], [.9, .03, .7], WD, mode="seam", blend=.022)]
     about = ("Mass: a cedar figure standing on a low carved block, weight even, forearms held out forward with open palms in welcome. Cut: eye sockets, closed mouth, ear bowls, toe lines. Added: brow, nose, lips, terraced eyes, hair, red headband, neck ring with a painted ovoid, a wrap with hem lines and apron, belt. Mirror x.")
     return about, tags("statue", ["welcome figure", "welcome pole", "carved man", "totem figure", "greeter", "house post"], "ground", {"Wood": CP, "Wood_painted": CP}, depicts="man", setting=["town"]), \
         [L("Wood", [*base, *whole, grp("head", [*hm, mouth]), *ears], .72), L("Wood_painted", [grp("wrap", wrap), *belt, *emblem, *hair, *band, *collar, brows, cheek, ey, lip], .62)]
 
 
 def fish_hang(n, x, y, z, s=1.15, turn=0):
-    return grp(n, up([salmon("s", 0)], s), at=[x, y-.37*s, z], rotate=[0, turn, 0])
+    return grp(n, up([salmon("s", 0)], s), at=[x, y-.30*s, z], rotate=[0, turn, 0])
 
 
 def smokehouse():
@@ -216,13 +209,13 @@ def smokehouse():
              box("jamb", [.84, 1.40, D_+.02], [.13, 1.72, .12], CEDD, round=.15, mirror="x"),
              box("lintel", [0, H0+1.76, D_+.02], [1.95, .16, .14], CEDD, round=.15),
              cyl("post", [W-.12, H0/2, D_-.14], .13, H0, CEDD, round=.12, mirror="xz"), cyl("post_mid", [W-.12, H0/2, 0], .11, H0, CEDD, round=.12, mirror="x"),
-             box("step", [0, .24, D_+.30], [1.1, .10, .32], CEDD, round=.15), box("step_leg", [.42, .11, D_+.30], [.12, .22, .26], CEDD, mirror="x")]
+             box("step", [0, .44, D_+.20], [1.1, .10, .32], CEDD, round=.15), box("step_leg", [.42, .21, D_+.20], [.12, .42, .26], CEDD, mirror="x")]
     door = [grp("leaf", [box("board", [.39, 0, 0], [.76, 1.64, .07], CEDL, round=.1), box("line", [.39, 0, .03], [.018, 2, .05], DARK, mode="seam", blend=.02, repeat=lin(3, 1, 1, .19, 0, 0)),
                          box("batten", [.39, 0, .045], [.70, .11, .05], CEDD, round=.2, repeat=lin(1, 2, 1, 0, .95, 0))], at=[-.80, H0+.87, D_+.06], rotate=[0, -118, 0])]
     racks = [rod("rack", (-W+.05, 2.10, z), (W-.05, 2.10, z), .04, CEDL) for z in (.55, -.25)]
     racks += [rod("rack_low", (-W+.05, 1.25, -.45), (W-.05, 1.25, -.45), .04, CEDL)]
-    fish = [fish_hang(f"f{i}", x, 2.08, .55, 1.25, (6, -5, 3, -7)[i]) for i, x in enumerate((-.51, -.17, .17, .51))]
-    fish += [fish_hang(f"g{i}", x, 2.08, -.25, 1.2, 4) for i, x in enumerate((-.34, 0, .34))]
+    fish = [fish_hang(f"f{i}", x, 2.08, .55, 1.25, (6, -5, 4)[i]) for i, x in enumerate((-.45, -.01, .45))]
+    fish += [fish_hang(f"g{i}", x, 2.08, -.25, 1.2, 4) for i, x in enumerate((-.22, .23))]
     roof = gable_planks(W+.26, AP-(W+.26)*math.tan(math.radians(a))+.05, AP+.05, 2*D_+.56, 9)
     vent = [box("curb", [.0, AP+.14, -.2], [.50, .20, .66], CEDD, round=.1), box("mouth", [0, AP+.20, -.2], [.34, .36, .50], DARK, mode="sub"),
             box("leg", [.23, AP+.30, -.2], [.08, .22, .08], CEDD, mirror="x"),
@@ -230,7 +223,7 @@ def smokehouse():
             cyl("ridge", [0, AP+.555, -.2], .045, .90, CEDD, axis="z", round=.3)]
     about = ("Mass: a small gabled plank hut raised on six short posts. Cut: the hollow room, a wide doorway, smoke slots in the sides and front gable; board joints as seams. Added: corner posts and jambs, a plank door swung open, rack poles with split salmon hanging, a roof of overlapping split planks, a raised smoke vent with its own little cap, a step.")
     return about, tags("smokehouse", ["fish smokehouse", "smoke hut", "smokery", "shed", "fish house"], "ground",
-                       {"Wood": {**CEDAR, "hollow": True}, "Wood_door": CEDAR, "Fish": "fish", "Wood_roof": CEDAR}, setting=["town", "farm"],
+                       {"Wood": {**CEDAR, "hollow": True}, "Wood_door": CEDAR, "Fish": "fish_flesh", "Wood_roof": CEDAR}, setting=["town", "farm"],
                        sockets={"smoke": {"for": "smoke", "at": [0, AP+.30, -.2], "size": .34}},
                        parts={"door": {"layers": ["Wood_door"], "joint": "hinge", "pivot": [-.80, 1.4, 1.06], "axis": [0, 1, 0]}}), \
         [L("Wood", [walls, *frame, *racks, *vent], .85), L("Wood_door", door, .85), L("Fish", fish, .45), L("Wood_roof", roof, .9)]
@@ -288,7 +281,8 @@ def bench_house():
     paintk = []
     for i, x in enumerate((-.92, 0, .92)):
         paintk.append(face(f"low{i}", [x, .215, .72], .66, .022))
-        paintk.append(face(f"high{i}", [x, .66, .0], .66, .022))
+        paintk.append(grp(f"high{i}", [ovoid("a", [0, 0, 0], .40, .29, BLK, .04), ovoid("b", [0, 0, .010], .31, .21, RED, .04), ovoid("c", [0, -.01, .020], .20, .13, CRM, .04), ovoid("d", [0, -.015, .030], .10, .08, BLK, .04),
+                                       grp("u", [ovoid("o", [.30, -.02, 0], .17, .28, TEAL, .04), ovoid("m", [.30, -.01, .010], .10, .19, BLK, .04), ovoid("n", [.30, -.01, .020], .045, .10, CRM, .04)], mirror="x")], at=[x, .66, -.005]))
     paintk += [box("stripe", [0, .82, .065], [2.78, .03, .03], RED), box("stripe_l", [0, .40, .775], [2.78, .03, .03], BLK)]
     paintk += [grp("end_eye", [ovoid("a", [0, 0, 0], .34, .26, BLK, .05), ovoid("b", [0, 0, .012], .25, .18, RED, .05), ovoid("c", [0, 0, .024], .12, .10, CRM, .05)], at=[1.53, .30, .40], rotate=[0, 90, 0], mirror="x")]
     about = ("Mass: a two-step platform of cedar, a low sitting tier in front of a high sleeping tier. Cut: gaps between the front boards, plank seams on the treads. Added: end uprights with knobs, a back rail, a formline face painted in relief on every front board. Mirror x.")
@@ -323,7 +317,7 @@ def walkway_beach():
                                         box("cut2", [.30*s, 0, 0], [.22*s, 1, 1], "#7d7b73", mode="sub", rotate=[0, r.uniform(-40, 40), 20])], at=[x, .09*s, z], rotate=[0, r.uniform(0, 180), 0]))
     stones = [grp("rocks", [*stones, box("floor", [0, -1, 0], [6, 2, 6], "#7d7b73", mode="sub")])]
     about = ("Mass: a straight run of deck planks on six round log piles. Added: cross logs, two stringers, diagonal braces, planks of uneven length and tone pegged down, rope lashings on the piles, beach stones at their feet. Ends flat so that runs join.")
-    return about, tags("boardwalk", ["walkway", "dock", "pier", "jetty", "wooden bridge", "landing"], "ground", {"Wood": CEDAR, "Rope": "rope", "Stone": "stone"}, setting=["coast"]), \
+    return about, tags("boardwalk", ["walkway", "dock", "pier", "jetty", "wooden bridge", "landing"], "ground", {"Wood": CEDAR, "Rope": "rope", "Stone": "stone"}, setting=["harbour"]), \
         [L("Wood", [*piles, *frame, *planks], .85), L("Rope", rope, .95), L("Stone", stones, .95)]
 
 
@@ -349,7 +343,7 @@ def desk_writing_low():
              box("corner", [.338, .318, .150], [.062, .008, .026], BR, round=.2, mirror="xz"),
              ball("stud", [.285, .232, .143], [.022, .022, .014], BR, mirror="x"), box("divider_plate", [0, .232, .142], [.018, .06, .008], BR, round=.3)]
     about = ("Mass: a narrow top board over a shallow drawer case, on two solid side boards. Cut: two drawer openings, an arched window and a foot notch in each side. Added: upturned ends with a rolled lip, two drawer fronts with brass plates and ring pulls, brass corner mounts, feet, a back stretcher. Mirror x.")
-    return about, tags("desk", ["scholar's desk", "writing table", "low table", "reading desk", "seoan", "calligraphy desk"], "ground", {"Wood": "lumber", "Wood_drawers": "lumber", "Metal_drawers": "brass"}, setting=["home"], style=["elegant"],
+    return about, tags("desk", ["scholar's desk", "writing table", "low table", "reading desk", "seoan", "calligraphy desk"], "ground", {"Wood": "lumber", "Wood_drawers": "lumber", "Metal_drawers": "brass"}, setting=["home"],
                        parts={"drawers": {"layers": ["Wood_drawers", "Metal_drawers"], "joint": "slide", "pivot": [0, .232, .134], "axis": [0, 0, 1]}}), \
         [L("Wood", [grp("case", case), *top, *legs, *rail], .35), L("Wood_drawers", drawers, .3), L("Metal_drawers", brass, .35, .8)]
 
@@ -386,7 +380,7 @@ def bookcase_open():
     brushes += [ball(f"tip{i}", [-.13+a*1.1, ys[3]+.27, b*1.1], [.030, .056, .030], "#2b2b2b") for i, (a, b) in enumerate(((-.05, .02), (.03, -.02), (.045, .03)))]
     brass = [box("cap", [X, 1.497, Z], [.078, .036, .078], BR, round=.15, mirror="xz"), box("shoe", [X, .022, Z], [.046, .044, .046], BR, round=.2, mirror="xz")]
     about = ("Mass: four slim square posts carrying five thin boards, four open tiers. Cut: page edges recessed into each thread-bound book, pot and jar mouths. Added: rails under each board, brass caps and shoes, stacks of books with stitched spines and title slips set slightly askew, a celadon jar, scrolls, a brush pot with brushes.")
-    return about, tags("bookcase", ["bookshelf", "sabang takja", "shelf unit", "display shelf", "open shelves", "book rack"], "ground", {"Wood": "lumber", "Metal": "brass", "Paper": "paper", "Ceramic": "porcelain", "Wood_brushes": "lumber"}, setting=["home"], style=["elegant"]), \
+    return about, tags("bookcase", ["bookshelf", "sabang takja", "shelf unit", "display shelf", "open shelves", "book rack"], "ground", {"Wood": "lumber", "Metal": "brass", "Paper": "paper", "Ceramic": "porcelain", "Wood_brushes": "lumber"}, setting=["home"]), \
         [L("Wood", frame, .35), L("Metal", brass, .35, .8), L("Paper", [*books, *rolls], .85), L("Ceramic", jar, .25), L("Wood_brushes", [*pot, *brushes], .55)]
 
 

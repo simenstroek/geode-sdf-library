@@ -67,6 +67,7 @@ The types with an empty `cells` in their `type.json` have no reference: the brie
 - Adult people are 7 to 7.5 heads tall. Order: ribcage, pelvis, limbs as tapered blended masses, then hands with separate fingers that really grip what they hold, then clothes as their own thicker shells with folds and hems, then belts, jewellery and weapons.
 - Faces are small, so keep them simple and firm: brow, eye sockets with lids, nose, lips, chin, hair as a mass with grooves. Dignified people, no caricature. Skin, cloth, hair, metal and leather are layers of their own. Figures stand on their own feet; a thin base only where one is needed.
 - Animals: look for the real skeleton: shoulder blade, elbow, the backward hock, the belly line, the neck coming out of the chest. Fur is a few large tufts and grooves, not spikes.
+- Rigs: `tools/designs/beasts.py` (animals) and `tools/designs/people.py` (people); read their docstrings. The body layer of a furred animal has material `furred_body`, bare skin `flesh`; `fur` is only for loose fur and pelts.
 - Tag `depicts` only on statues, masks and models: a living person or animal `is` one (`is`: `warrior`, `bear`).
 
 ## Last check before the report
