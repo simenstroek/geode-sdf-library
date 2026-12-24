@@ -34,17 +34,17 @@ def d_gable():
     d = Des()
     d.eye(1.20, 2.62, 1.46, .98, -10, look=-.02, line=.150)
     # outer contour: springs from the eye and runs down into the outer feather
-    d.st("black", [(1.62, 2.98, .06), (1.92, 2.78, .11), (2.09, 2.40, .135), (2.13, 1.95, .125), (2.11, 1.55, .09), (2.06, 1.30, .05)])
-    d.st("red", [(1.955, 2.33, .012), (1.955, 2.12, .042), (1.93, 1.90, .052), (1.875, 1.70, .020)])
+    d.st("black", [(1.40, 2.985, .05), (1.68, 2.885, .10), (1.93, 2.68, .125), (2.08, 2.34, .135), (2.13, 1.95, .115), (2.12, 1.55, .075), (2.06, 1.27, .045)])
+    d.st("red", [(1.93, 2.34, .012), (1.92, 2.14, .052), (1.90, 1.92, .062), (1.89, 1.70, .030)])
     # the band under both eyes: black over red over black, one unbroken arch
     d.st("black", [(0, 2.17, .055), (.35, 2.15, .050), (.75, 2.05, .046), (1.20, 1.93, .042), (1.60, 1.81, .036), (1.86, 1.62, .020)])
     d.st("red", [(0, 1.985, .100), (.35, 1.965, .100), (.75, 1.875, .098), (1.20, 1.735, .090), (1.55, 1.590, .070), (1.80, 1.42, .020)])
-    d.st("black", [(0, 1.79, .070), (.35, 1.77, .076), (.75, 1.68, .080), (1.20, 1.545, .082), (1.55, 1.41, .076), (1.86, 1.26, .062), (2.06, 1.24, .05)])
+    d.st("black", [(0, 1.79, .070), (.35, 1.77, .076), (.75, 1.68, .080), (1.20, 1.545, .082), (1.55, 1.41, .076), (1.86, 1.285, .060), (2.06, 1.25, .045)])
     for x, y, a in ((.16, 1.985, -1), (.47, 1.940, -12), (.78, 1.868, -15), (1.09, 1.772, -18)): d.ov("red", x, y, .215, .125, a, cut=True); d.ov("blue", x, y, .165, .078, a)
     # two tall feathers over the brow
     d.u(.37, 2.26, 1.52, .62, 84, t=.150, fill=None)
     d.st("black", [(.10, 2.24, .045), (.36, 2.26, .055), (.64, 2.20, .045)])
-    d.ov("black", .375, 2.56, .37, .34, -6); d.ov("black", .375, 2.55, .29, .255, -6, cut=True); d.ov("blue", .375, 2.55, .255, .220, -6); d.ov("blue", .375, 2.545, .185, .130, -6, cut=True); d.ov("black", .375, 2.545, .150, .098, -6, late=True)
+    d.ov("black", .345, 2.54, .31, .33, -6); d.ov("black", .345, 2.53, .235, .245, -6, cut=True); d.ov("blue", .345, 2.53, .205, .212, -6); d.ov("blue", .345, 2.525, .145, .125, -6, cut=True); d.ov("black", .345, 2.525, .112, .092, -6, late=True)
     for v, r in ((2.90, .042), (3.12, .046)): d.st("red", [(.205, v-.09, .012), (.27, v+.005, r), (.39, v+.045, r*1.1), (.51, v+.025, r), (.585, v-.065, .012)])
     d.st("blue", [(.265, 3.24, .012), (.32, 3.325, .036), (.41, 3.355, .042), (.49, 3.335, .036), (.55, 3.255, .012)])
     d.st("red", [(.38, 3.47, .034), (.43, 3.50, .046), (.47, 3.485, .034)])
@@ -68,9 +68,10 @@ def d_screen():
     d.st(K, [(-.24, .17, .075), (-.17, .03, .082), (-.06, -.075, .062), (.05, -.135, .016)], m=2)
     d.st(K, [(.22, .15, .040), (.29, .05, .040), (.37, .0, .012)], m=2)
     # head
-    d.st(K, [(-.70, .175, .026), (-.60, .155, .032), (-.48, .150, .030), (-.375, .165, .012)], cut=True, m=2)
-    for i, x in enumerate((-.645, -.585, -.525, -.465)): d.st("cream", [(x, .172-.006*i*0, .015), (x+.002, .148, .010)])
-    d.ov(K, -.465, .325, .255, .185, 6, cut=True); d.ov("blue", -.465, .325, .225, .155, 6); d.st("blue", [(-.55, .325, .006), (-.51, .340, .028), (-.465, .343, .041), (-.42, .345, .028), (-.385, .338, .006)], cut=True); d.ov(K, -.468, .342, .084, .068, 6, late=True)
+    d.st(K, [(-.625, .115, .026), (-.53, .108, .046), (-.40, .125, .070), (-.28, .160, .080)], m=2)
+    d.st(K, [(-.72, .190, .020), (-.62, .176, .027), (-.50, .176, .025), (-.39, .196, .009)], cut=True, m=2)
+    for x in (-.655, -.600, -.545, -.490): d.st("cream", [(x, .196, .013), (x+.002, .172, .010)])
+    d.ov(K, -.465, .325, .250, .170, 6, cut=True); d.ov("blue", -.465, .325, .220, .142, 6); d.st("blue", [(-.55, .325, .006), (-.51, .340, .028), (-.465, .343, .041), (-.42, .345, .028), (-.385, .338, .006)], cut=True); d.ov(K, -.468, .342, .084, .068, 6, late=True)
     d.st(K, [(-.335, .43, .012), (-.300, .345, .020), (-.300, .235, .020), (-.330, .165, .010)], cut=True)      # gill line
     # red saddles with a bare edge, split by a small eye and a wedge
     d.st(K, [(-.175, .310, .125), (-.055, .315, .125)], cut=True); d.st("red", [(-.175, .310, .107), (-.055, .315, .107)]); d.ov("red", -.115, .310, .185, .130, 0, cut=True); d.ov(K, -.115, .310, .145, .092, 0, late=True)
@@ -79,6 +80,7 @@ def d_screen():
     d.st(K, [(-.095, .515, .046), (-.02, .585, .040), (.055, .638, .014)], cut=True); d.st("red", [(-.090, .520, .031), (-.02, .585, .026), (.040, .628, .007)])
     d.st(K, [(-.205, .080, .046), (-.135, -.015, .050), (-.045, -.085, .026)], cut=True); d.st("blue", [(-.202, .076, .031), (-.135, -.015, .035), (-.056, -.077, .012)])
     d.st(K, [(.625, .06, .026), (.668, .15, .028), (.695, .215, .010)], cut=True); d.st("red", [(.627, .064, .015), (.668, .15, .017), (.688, .20, .006)])
+    d.st(K, [(.640, -.085, .026), (.695, -.120, .018)], cut=True); d.st("red", [(.642, -.086, .015), (.690, -.117, .008)])
     # salmon
     d.st(K, [(-.700, -.485, .030), (-.60, -.470, .080), (-.42, -.445, .125), (-.15, -.430, .142), (.12, -.430, .118), (.34, -.430, .070), (.47, -.430, .045)], m=2)
     for s in (1, -1): d.st(K, [(.47, -.43, .042), (.56, -.43+s*.060, .050), (.645, -.43+s*.130, .038), (.710, -.43+s*.200, .010)], m=2)
@@ -93,9 +95,12 @@ def d_screen():
     for s in (1, -1): d.st("blue", [(.550, -.43+s*.058, .011), (.62, -.43+s*.115, .010)])
     return d
 
+def slit(d, x, y, w, h, ang=0):
+    """A pointed lens cut last of all, into the heart of an unpainted ovoid."""
+    d.e = getattr(d, "e", [])+[("st", [(x+u*w*cos(ang), y+u*w*sin(ang)-abs(u)*h*.15, max(.004, r*h)) for u, r in ((-.5, .05), (-.25, .33), (0, .5), (.25, .33), (.5, .05))])]
 def d_portal_beam():
     """Right half of the lintel, field 2.16 x .46; 'black' is wood left standing."""
-    d = Des(); k = "black"
+    d = Des(); k = "black"; slit(d, .385, .010, .245, .085, 7)
     d.ov(k, .385, .005, .500, .370, 7); d.ov(k, .385, -.006, .405, .262, 7, cut=True); d.ov(k, .385, -.002, .325, .186, 7, late=True)
     d.st(k, [(0, .185, .030), (.055, .150, .034), (.095, .06, .032), (.090, -.04, .028), (.055, -.105, .026), (0, -.12, .030)])            # nose ridge and wings
     d.st(k, [(0, -.195, .020), (.12, -.190, .024), (.26, -.205, .014), (.42, -.205, .012), (.60, -.200, .020), (.70, -.165, .018)])
@@ -107,7 +112,7 @@ def d_portal_beam():
     return d
 def d_portal_post():
     """One post, field .38 x 1.42, middle at 0; the outer side is +x."""
-    d = Des(); k = "black"
+    d = Des(); k = "black"; slit(d, 0, .170, .125, .040); slit(d, 0, -.150, .090, .032)
     d.st(k, [(-.165, .42, .008), (-.155, .54, .020), (-.095, .650, .026), (.01, .680, .028), (.120, .640, .028), (.160, .540, .026), (.135, .445, .022), (.070, .420, .012)], m=2)
     d.ov(k, .0, .555, .205, .140, 0); d.ov(k, .0, .551, .130, .078, 0, cut=True); d.ov(k, .0, .551, .075, .040, 0, late=True)
     d.st(k, [(-.085, .435, .010), (-.02, .455, .020), (.04, .410, .020), (.02, .345, .018), (-.07, .335, .022), (-.150, .365, .012)], m=2)
@@ -202,4 +207,155 @@ def flat():
     o.save(ROOT/"_scratch/he39/flat.png")
 
 
-if __name__ == "__main__": flat()
+# ---------------------------------------------------------------- the assets
+def net(n, d, z, c, clip, grow=.3):
+    """Unpainted carving as one cutter: `clip` (the sunk panel) round the forms left standing, with the last slits cut into them."""
+    g = [grp("adds", d.prims(d.a["black"], c, z, grow)), grp("cuts", d.prims(d.c["black"], c, z, grow+.1), mode="sub"), *d.prims(d.b["black"], c, z, grow)]
+    if getattr(d, "e", None): g.append(grp("slits", d.prims(d.e, c, z, grow), mode="sub"))
+    return grp(n, [*clip, grp("forms", g, mode="sub")])
+
+def portal_formline():
+    px, pw, D = .84, .52, .52; y0, h, BD = 1.98, .62, .62
+    wood = [box("beam", [0, y0+h/2, 0], [2.30, h, BD], W, round=.02)]
+    wood.append(grp("beam_carving", [grp("face", [grp("half", [net("net", d_portal_beam(), 0, GR, [box("panel", [0, 0, 0], [2.17, .475, .056], GR, round=.15)])], mirror="x")], at=[0, y0+h/2, BD/2])], mirror="z", mode="sub"))
+    post = [box("post", [px, y0/2, 0], [pw, y0+.04, D], "#a36b3c", round=.02),
+            grp("carving", [grp("face", [net("net", d_portal_post(), 0, GR, [box("panel", [0, 0, 0], [.400, 1.455, .056], GR, round=.15)])], at=[px, 1.165, D/2])], mirror="z", mode="sub"),
+            grp("foot", [bx("line", px-.5, px+.5, .30, .32, -1, 1, WD)], mode="seam", blend=.012)]
+    wood += [grp("posts", post, mirror="x")]
+    ax, ay, Q = -.2417, .890, 1.0                                 # two flat arcs from (.58, 1.46) up to the point (0, 1.86)
+    side = lambda x, rr, dp, **k: cyl("side", [x, ay, 0], rr, dp, WD, axis="z", **k)
+    wood.append(grp("arch", [bx("board", -.62, .62, 1.40, y0+.04, -.21, .21, WL), grp("opening", [side(ax, Q, 1), side(-ax, Q, 1, mode="intersect")], mode="sub"),
+                             grp("rim", [grp("line", [side(ax, Q+.062, .05), side(ax, Q+.036, .2, mode="sub"), bx("half", .0, 2, 1.3, 3, -1, 1, WD, mode="intersect")], at=[0, 0, .21], mirror="x")], mode="sub", mirror="z")]))
+    wood.append(grp("pegs", [cyl("peg", R([px+s*.12, y0+h, 0]), .040, .05, WL, round=.2) for s in (1, -1)], mirror="x"))
+    return ("Carved portal of a plank house. Mass: two broad square cedar posts on uncut feet, a heavier beam lying on them, a thick board let in between them. Cut: a pointed arch through that board with a groove along its edge; on every post and on the beam, front and back, a panel sunk round one crest-style design left standing at the old surface, no paint: on the beam two great ovoid eyes on a frontal nose and an outward looking beaked head at each end; up each post a small head, two ovoids in U forms and a star of four horns. Mirror x and z. Figures of our own.",
+            tg("door", ["portal", "doorway", "carved door frame", "longhouse entrance", "archway", "carved gateway"], "opening", {"Wood": 0}, cut={"shape": "rect", "at": [0, 0, 0], "size": [1.68, 2.28]}), [L("Wood", wood, .8)])
+
+def finial_thunderbird():
+    A, LN, hw, T = 37, 1.32, .13, .11; Y = LN*sin(A)+hw*cos(A)
+    wood = [grp("boards", [grp("turned", [bx("board", -.30, LN, -hw, hw, -T/2, T/2, "#9b6438"), bx("groove", -1, LN+1, -hw+.030, -hw+.045, T/2-.012, T/2+.1, GR, mode="sub"), bx("groove", -1, LN+1, hw-.045, hw-.030, T/2-.012, T/2+.1, GR, mode="sub")], at=R([0, Y, 0]), rotate=[0, 0, -A])], mirror=None)]
+    b = wood[0]; b.pop("mirror"); o = json.loads(json.dumps(b)); t = o["children"][0]; t["rotate"] = [0, 0, 180+A]; t["at"] = R([0, Y, -.012]); o["name"] = "boards_left"
+    for q in t["children"]:
+        q["color"] = q["color"] if q["name"] == "groove" else "#a56d3e"
+    wood.append(o)
+    wood += [bx("tie", -.72, .72, .36, .52, -T/2-.075, -T/2+.012, WD), grp("pegs", [cyl("peg", R([.60, .44, -T/2-.08]), .028, .05, WL, axis="z", round=.2)], mirror="x")]
+    # wings: seven feathers in two depths behind a thick arm
+    lay = {"Wood": wood, "Wood_black": []}
+    for i in (0, 1):
+        z0, z1 = (.030, .078) if i else (.052, .100)
+        fe, tp = [], []
+        for (x, y), a, l, r in FEATH[i::2]:
+            q = lambda t: (x+l*t*cos(a), y+l*t*sin(a), (z0+z1)/2)
+            fe.append(spl("feather", [(*q(0), r*.8), (*q(.55), r*1.02), (*q(.88), r*.80), (*q(1.0), r*.50)], WL if i else W))
+            tp.append(spl("tip", [(*q(.78), r*.93+.004), (*q(.88), r*.80+.007), (*q(1.0), r*.50+.007)], BLK))
+        wood.append(grp(f"feathers{i}", [*fe, box("slab", [1, 1.5, (z0+z1)/2], [4, 4, z1-z0], W, mode="intersect")], mirror="x"))
+        lay["Wood_black"].append(grp(f"tips{i}", [*tp, box("slab", [1, 1.5, (z0+z1)/2+.002], [4, 4, z1-z0+.016], BLK, mode="intersect")], mirror="x"))
+    wood.append(grp("arm", [spl("arm", [(x, y, .10, r*1.10) for x, y, r in WING], W), box("slab", [1, 1.5, .095], [4, 4, .11], W, mode="intersect")], mirror="x"))
+    for n, g in flat_layers(d_wing(), .150, {"black": .013, "red": .010, "blue": .008}).items(): lay.setdefault(n, []).append(grp("wing_paint", g, mirror="x"))
+    P = Post(.30); w = P.l["w"]
+    w += [cyl("body", [0, .72, 0], .30, 1.40, W, round=.16)]
+    P.wrap(d_breast(), 0, .74, "breast", .016)
+    eagle_head(P, 1.33, .335, False)
+    horn_ = lambda k, c, e: P.l[k].append(spl("horn", [(.13, 1.78, .10, .070-e), (.20, 1.90, .11, .062-e), (.30, 1.975, .11, .054-e), (.40, 1.955, .11, .046-e), (.435, 1.875, .11, .038-e), (.385, 1.825, .11, .030-e), (.335, 1.855, .11, .020-e*.5)], c, mirror="x"))
+    horn_("r", RED, 0)
+    put(lay, P.done(), at=[0, .36, .13], size=.62)
+    return ("Thunderbird gable finial. Mass: two cedar bargeboards that cross at the ridge at 37 degrees, their ends standing out past it, held by a pegged tie at the back. In front of the crossing sits the bird: an upright round log for the body, painted with chevrons, split U forms and three tail feathers that follow its round; barrel head with cut eye sockets, strongly hooked yellow beak and curled red horns, the mark of the thunderbird. Wings are flat boards spread upwards: a thick arm with an eye at the wrist over seven separate feathers in two depths, black tips. Mirror x. A figure of our own.",
+            tg("finial", ["thunderbird", "gable ornament", "roof finial", "gable crest", "carved eagle", "roof decoration"], "roof", lay, depicts="thunderbird"), LL(lay))
+
+def screen_whale():
+    X, H, pz = .90, 1.86, .07; y0, y1 = .24, 1.76
+    wood = [bx("planks", -.86, .86, y0+.05, y1-.05, -.028, .028, WL), grp("joints", [box("joint", [0, 1, 0], [.010, 3, 1], WD, repeat=lin(8, 1, 1, .195, 0, 0))], mode="seam", blend=.008),
+            bx("rail_low", -.85, .85, y0, y0+.12, -.055, .055, W, .05), bx("rail_top", -.85, .85, y1-.12, y1, -.055, .055, W, .05),
+            grp("posts", [bx("post", X-.065, X+.065, .04, H, -pz, pz, W, .05), bx("cap", X-.078, X+.078, H-.045, H, -pz-.013, pz+.013, WL, .15)], mirror="x"),
+            grp("feet", [bx("foot", X-.075, X+.075, 0, .115, -.33, .33, "#94603a", .05), grp("chamfer", [box("c", [X, .125, .335], [.4, .11, .16], WL, rotate=[38, 0, 0], mirror="z")], mode="sub"), cyl("peg", [X+.07, .085, 0], .022, .03, WL, axis="x")], mirror="x"),
+            grp("battens", [bx("b", .36, .46, y0+.10, y1-.10, -.070, -.02, W, .05)], mirror="x")]
+    lay = {"Wood": wood}
+    for n, g in flat_layers(d_screen(), 0, {"black": .012, "red": .009, "blue": .009, "cream": .010}).items(): lay[n] = [grp("on_planks", g, at=[0, 1.0, .028], size=.97)]
+    # the painted frame: swelling red and blue-green pieces in turn
+    fr = Des()
+    for y in (y0+.06, y1-.06):
+        for x in (-.56, 0, .56): fr.st("red", [(x-.17, y, .006), (x-.10, y, .034), (x+.10, y, .034), (x+.17, y, .006)])
+        for x in (-.28, .28): fr.ov("blue", x, y, .17, .070)
+    for y in (.47, 1.0, 1.53):
+        for s in (1, -1): fr.st("red", [(s*X, y-.18, .006), (s*X, y-.10, .040), (s*X, y+.10, .040), (s*X, y+.18, .006)])
+    for y in (.735, 1.265):
+        for s in (1, -1): fr.ov("blue", s*X, y, .17, .082, 90)
+    lo = Des(); po = Des()
+    for k in ("red", "blue"):
+        for i in fr.a[k]: (po if abs(i[1][0][0] if i[0] == "st" else i[1]) > .8 else lo).a[k].append(i)
+    for e, z in ((lo, .055), (po, pz)):
+        for n, g in flat_layers(e, z, {"black": 0, "red": .009, "blue": .009, "cream": 0}).items(): lay[n] += [grp("frame", g)]
+    return ("Standing screen. Mass: cedar planks in a frame of two rails between two posts, posts tenoned and pegged into chamfered cross feet, two battens at the back. Cut: plank joints as seams. Added on the front: a killer whale over a salmon, both swimming left, each one swelling black form with windows that show red and blue-green split forms with a bare edge; red and blue-green pieces in turn along the frame. Not symmetric. A design of our own.",
+            tg("screen", ["whale screen", "room divider", "painted screen", "folding screen", "orca painting", "house screen"], "ground", lay, depicts="orca"), LL(lay))
+
+def partition_carved():
+    X, H = .90, 2.05; y0, y1 = .17, 1.92; c = (.375+.825)/2
+    wood = [bx("planks", -.33, .33, y0+.05, y1-.05, -.032, .032, WL), grp("joints", [box("joint", [0, 1, 0], [.012, 3, 1], GR, repeat=lin(3, 1, 1, .155, 0, 0))], mode="seam", blend=.010),
+            grp("ground", [bx("g", .36, .85, y0+.05, y1-.05, -.016, .016, GR)], mirror="x"),
+            bx("rail_low", -.85, .85, y0, y0+.15, -.062, .062, W, .05), bx("rail_top", -.85, .85, y1-.15, y1, -.062, .062, W, .05),
+            grp("stiles", [bx("stile", .312, .378, y0+.1, y1-.1, -.055, .055, W, .05)], mirror="x"),
+            grp("posts", [bx("post", X-.080, X+.080, 0, H, -.080, .080, "#a36b3c", .04), bx("neck", X-.2, X+.2, H-.115, H-.095, -1, 1, GR, mode="seam", ), cyl("peg", R([X, y1-.075, 0]), .022, .18, WL, axis="z", round=.2), cyl("peg2", R([X, y0+.075, 0]), .022, .18, WL, axis="z", round=.2)], mirror="x")]
+    wood[-1]["children"][1]["blend"] = .010
+    d = d_part(); f = .955
+    st = [spl(f"strand{i}", [(x*1.04, y*f, .012+.15*r, max(.011, r)) for x, y, r in it[1]], WL if i < 3 else W, .006) for i, it in enumerate(d.a["black"])]
+    wood.append(grp("carving", [grp("panel", st, at=[c, (y0+y1)/2, 0])], mirror="xz"))
+    return ("Carved partition. Mass: two square cedar posts, two pegged rails, two stiles; four plain planks fill the middle, joints as seams. The two side panels are carved on both faces: strands left standing round and full on a sunk dark ground, one growing out of the other: a great eye with brow and cheek, a stem that goes down through an ovoid joint and throws out curling feathers at the foot. Unpainted. One panel, mirrored in x and z. A design of our own.",
+            tg("partition", ["room divider", "carved screen", "carved panel", "wooden partition", "house screen", "interior wall"], "ground", {"Wood": 0}), [L("Wood", wood, .8)])
+
+def gable_painted_face():
+    X, E, PK = 2.5, 3.2, 4.7; a = math.degrees(math.atan2(PK-E, X)); import random; rn = random.Random(7)
+    def clip(c, up=0): return [box("slope", R([s*10*sin(a)*-1, PK+up-10*cos(a), 0]), [30, 20, 9], c, rotate=R([0, 0, -s*a]), mode="intersect") for s in (1, -1)]
+    ws = [rn.uniform(.82, 1.18) for _ in range(14)]; k = 2*X/sum(ws); x = -X; rows = ([], []); joints = []
+    pal = ["#b17843", "#a86f3d", "#ba814b", "#a46b3b"]
+    for i, q in enumerate(ws):
+        rows[i % 2].append(bx(f"board{i}", x-(.0 if i else 0), x+q*k, 0, PK, .0, .20, pal[(i+rn.randrange(2)) % 4])); x += q*k
+        if i < 13: joints.append(bx("joint", x-.011, x+.011, -1, 9, .165, 1, GR))
+    fr = [bx("sill", -X, X, 0, .30, -.20, .02, "#8f5a32"), bx("band", -X, X, E-.28, E, -.20, .02, "#8f5a32"), bx("king", -.14, .14, .2, PK, -.17, .02, "#8f5a32"), bx("stud", 1.22, 1.46, .2, 4.4, -.17, .02, "#8f5a32", mirror="x"), bx("end_post", X-.30, X, 0, E+.1, -.20, .02, "#8f5a32", mirror="x"),
+          grp("rafter", [box("r", R([-(X/2)*-1, (E+PK)/2-.14, -.09]), [3.1, .28, .22], "#8f5a32", rotate=R([0, 0, -a]))], mirror="x")]
+    # odd boards end a little lower, so that the gable line steps
+    wood = [grp("boards", [*rows[0], *clip(W)]), grp("boards_low", [*rows[1], *clip(W, -.045)]), grp("joints", joints, mode="sub"), grp("frame", [*fr, *clip(WD, -.045), bx("inside", -X, X, 0, 9, -1, 1, WD, mode="intersect")])]
+    lay = {"Wood": wood}
+    for n, g in flat_layers(d_gable(), 0, {"black": .030, "red": .023, "blue": .020}).items(): lay[n] = [grp("both", [grp("on_wall", g, at=[0, 0, .20])], mirror="x")]
+    return ("Painted gable wall. Mass: fourteen upright split cedar boards of uneven width, clipped to the gable, every other one a little lower; behind them sill, posts, band beam and rafters, so that the ends are flat, square and .4 thick. Eaves 3.2 as the kit's walls, ridge 4.7. Cut: board joints. Added on the front: one great crest-style face of our own, half and mirrored: two ovoid eyes with blue-green sockets, two tall feathers on the brow, a red mouth band with ovoids between black lines, six feathers hanging from it, bare cedar between all colours.",
+            tg("wall", ["gable wall", "painted house front", "longhouse front", "plank wall", "painted wall", "crest painting"], "ground", lay, sockets={"left": {"joins": "wall", "at": [-X, 0, 0], "dir": [-1, 0, 0]}, "right": {"joins": "wall", "at": [X, 0, 0], "dir": [1, 0, 0]}}), LL(lay))
+
+def arch_red_carved():
+    px, y0, D = 1.42, 2.70, .40; RW, GY = "#b04433", "#9a8f7e"
+    bare = "#d0a06a"
+    beam = [bx("beam", -2.02, 2.02, y0, y0+.60, -D/2-.03, D/2+.03, W), cyl("camber", [0, y0+.58-22, 0], 22, 2, WL, axis="z", mode="intersect"),
+            grp("ends", [box("cut", [2.06, y0+.05, 0], [.20, 1.2, 2], WL, rotate=[0, 0, -11], mirror="x")], mode="sub"),
+            grp("under", [bx("u", 1.76, 2.2, y0-.1, y0+.045, -1, 1, WD, mirror="x"), bx("mid", -1.05, 1.05, y0-.1, y0+.025, -1, 1, WD)], mode="sub")]
+    post = [bx("core", px-.21, px+.21, .3, y0+.05, -.188, .188, bare), bx("collar", px-.235, px+.235, .93, .985, -.215, .215, WL, .1),
+            grp("foot", [S("cube", "butt", [px, .47, 0], [.50, .94, .46], GY, round=.10), grp("splits", [box("s", R([px+x, y, z]), R([.022, h, .05]), "#6e6558", rotate=[0, 0, a_]) for x, y, h, z, a_ in ((-.15, .5, .7, .23, 2), (-.04, .62, .6, .23, -2), (.08, .40, .75, .23, 1), (.17, .66, .5, .23, -3), (-.1, .55, .7, -.23, 1), (.09, .45, .7, -.23, -2))], mode="sub"),
+                         grp("side_splits", [box("s", R([px+x, y, z]), R([.05, h, .022]), "#6e6558", rotate=[a_, 0, 0]) for x, y, h, z, a_ in ((.25, .5, .7, -.1, 2), (.25, .62, .55, .06, -2), (-.25, .5, .7, .08, 2), (-.25, .42, .6, -.07, -2))], mode="sub"),
+                         box("chip", [px+.26, .06, .22], [.16, .24, .14], "#857b6b", rotate=[12, 40, 20], mode="sub")])]
+    wood = [grp("beam", beam), grp("posts", post, mirror="x"), grp("pegs", [cyl("peg", R([px, y0+.46, 0]), .05, .05+.05, WL, round=.2)], mirror="x")]
+    t = .022
+    def carve(d, g):
+        """The lines as a cutter, for the paint and for the wood under it."""
+        wide = [("st", [(x, y, r*g) for x, y, r in i[1]]) if i[0] == "st" else i for i in d.a["black"]]
+        return grp("lines", [grp("rings", [x for i in wide if i[0] == "ov" for x in d.prims([i], bare, 0, .070)]), grp("islands", d.prims(d.c["black"], bare, 0, .3), mode="sub"), *[x for i in wide if i[0] == "st" for x in d.prims([i], bare, t-.006, .07)]], mode="sub")
+    dp = d_arch_post()                                             # spread over the post's face
+    for m in (dp.a, dp.c): m["black"] = [("st", [(x*1.40, y*1.13, r) for x, y, r in i[1]]) if i[0] == "st" else ("ov", i[1]*1.4, i[2]*1.13, i[3]*1.4-(.02 if m is dp.c else 0), i[4]*1.13-(.02 if m is dp.c else 0), *i[5:]) for i in m["black"]]
+    beam_cut = carve(d_arch_beam(), 1.35); post_cut = {**carve(dp, 1.55), "mode": "add"}
+    red = [grp("beam_face", [grp("face", [bx("panel", 0, 1.80, -.205, .195, -.02, t, RW, .06), beam_cut], at=[0, y0+.275, D/2+.03], mirror="x")], mirror="z"),
+           grp("post_faces", [bx("sleeve", px-.225, px+.225, .98, y0+.01, -.205, .205, RW, .05), grp("cut", [grp("face", [post_cut], at=[px, 1.85, .205])], mirror="z", mode="sub")], mirror="x")]
+    beam.append(grp("lines", [grp("face", [grp("half", [{**beam_cut, "mode": "add"}], mirror="x")], at=[0, y0+.275, D/2+.03])], mirror="z", mode="sub"))
+    post.insert(1, grp("lines", [grp("face", [post_cut], at=[px, 1.85, .205])], mirror="z", mode="sub"))
+    lay = {"Wood": wood, "Wood_red": red}; tags = tg("gate", ["archway", "carved gate", "gateway", "red gate", "entrance arch", "village gate"], "ground", lay); tags["layers"]["Wood_red"] = {**PAINTED, "hollow": True}
+    return ("Free-standing red gate. Mass: two square cedar posts that end below in thick grey weathered butts, left as they were split; a heavy beam lies on them, its top line cambered, its ends cut slanting, pegged from above. Paint is a layer of its own: a red skin round the posts and red panels on both faces of the beam; the design is cut through it down to the bare wood as pale swelling lines: a frontal face in the middle, feathers sweeping out, an ovoid and a scroll at each end; ovoids tied by S scrolls down the posts. Mirror x and z. No sockets: it stands free.",
+            tags, LL(lay))
+
+
+def main(args):
+    if args == ["flat"]: return flat()
+    nf = ROOT/"_scratch/he39/numbers.json"; nums = json.loads(nf.read_text()) if nf.exists() else {}
+    for t in args or list(TYPES):
+        about, tag, layers = globals()[t](); d = ROOT/FN/TYPES[t]/t/"candidates"; d.mkdir(exist_ok=True)
+        if t not in nums:
+            i = 1
+            while (d/f"c{i:02d}.json").exists(): i += 1
+            nums[t] = f"c{i:02d}"
+        (d/f"{nums[t]}.json").write_text(json.dumps({"about": about, "tags": tag, "layers": layers}, indent=1, default=float))
+        print(f"{FN}{TYPES[t]}/{t}:{nums[t]}", sum(count(x) for l in layers for x in l["shapes"]))
+    nf.write_text(json.dumps(nums))
+if __name__ == "__main__": main(sys.argv[1:])

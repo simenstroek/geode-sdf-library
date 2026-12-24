@@ -20,19 +20,19 @@ def PT(n, **k): return M("lumber", finish=["painted"], **k)
 @design(NA+"windows/window_bark_flap")
 def window_bark_flap():
     POLE, END, BD = n3.POLE, n3.END, n3.BARK_D
-    ZF = .23; wood = [rod("lintel", (-.73, 1.19, ZF), (.73, 1.20, ZF), .1, POLE[2], .3), rod("lintel_b", (-.71, 1.19, -ZF), (.71, 1.19, -ZF), .09, POLE[0], .3),
-                      rod("sill", (-.71, .10, ZF), (.71, .095, ZF), .095, POLE[0], .3), rod("sill_b", (-.69, .10, -ZF), (.69, .10, -ZF), .09, POLE[1], .3)]
+    ZF = .23; wood = [rod("lintel", (-.64, 1.19, ZF), (.64, 1.20, ZF), .1, POLE[2], .3), rod("lintel_b", (-.62, 1.19, -ZF), (.62, 1.19, -ZF), .09, POLE[0], .3),
+                      rod("sill", (-.62, .10, ZF), (.62, .095, ZF), .095, POLE[0], .3), rod("sill_b", (-.61, .10, -ZF), (.61, .10, -ZF), .09, POLE[1], .3)]
     for j, z in enumerate((ZF, -ZF)):
-        for x in (-.73, .73): wood += [cyl(f"endl{j}{x}", [x, 1.195, z], .066, .03, END, axis="x"), cyl(f"ends{j}{x}", [x*.972, .1, z], .064, .03, END, axis="x")]
+        for x in (-.645, .645): wood += [cyl(f"endl{j}{x}", [x, 1.195, z], .066, .03, END, axis="x"), cyl(f"ends{j}{x}", [x*.972, .1, z], .064, .03, END, axis="x")]
         for i, x in enumerate((-.56, .56)): wood.append(n3.pole(f"post{i}{j}", (x, .1, z), (x, 1.19, z), .08, POLE[1+i], 24+i+j*2))
     wood += [bx(f"jamb{x}", x-.06, x+.06, .08, 1.16, -.26, .26, "#6b4c33", .12) for x in (-.52, .52)]
     wood += [bx("head", -.58, .58, 1.07, 1.19, -.26, .26, "#755438", .15), bx("cill", -.58, .58, .05, .17, -.26, .26, "#755438", .15), floor(POLE[0])]
-    A = 48; hy, hz = 1.17, ZF+.12
+    A = 44; hy, hz = 1.17, ZF+.12
     def P(x, d, off=0.0): return (x, hy-d*cos(A)-off*sin(A), hz+d*sin(A)-off*cos(A))
-    slabs = [bx("back", -.47, .47, -.66, -.02, -.02, .012, n3.BARK_D)]
+    slabs = [bx("back", -.47, .47, -.54, -.02, -.02, .012, n3.BARK_D)]
     for i, (x, w, top, bot, z, c, turn) in enumerate(((-.25, .55, .03, -.64, .012, "#86624a", -2), (.25, .56, .02, -.56, .030, "#a07253", 2),
                                                      (-.24, .57, -.40, -1.00, .062, "#9a6a49", 3), (.26, .53, -.36, -.92, .082, "#8a5c40", -4))):
-        q = n3.slab(f"s{i}", x, bot, top, z, w, 50+i*9, t=.04, tilt=0, sag=.014)
+        q = n3.slab(f"s{i}", x, bot*.82, top*.82, z, w, 50+i*9, t=.04, tilt=0, sag=.014)
         for ch in q["children"]:
             if ch["name"] in ("o", "plate"): ch["color"] = c
         q["children"] = [ch for ch in q["children"] if ch["name"] not in ("foot_slant", "crack")]; q["rotate"] = [0, 0, turn]
@@ -42,7 +42,7 @@ def window_bark_flap():
     ties = []
     for i, x in enumerate((-.36, .36)):
         ties += [rod(f"strap{i}", (x, 1.29, ZF+.04), P(x, .17, -.03), .034, n3.ROPE, .8), cyl(f"wrap{i}", [x, 1.195, ZF], .118, .06, n3.ROPE, axis="x", round=.4)]
-    prop = [rod("prop", (-.40, .17, ZF+.04), P(-.40, .74, .02), .032, POLE[3], .2)]
+    prop = [rod("prop", (-.40, .17, ZF+.04), P(-.40, .64, .02), .032, POLE[3], .2)]
     about = ("Mass: a simple frame of round logs, lintel and sill over two posts with pale sawn ends, lined with split boards. A flap of four large overlapping slabs of bark with ragged feet hangs from the lintel on two straps, propped open by one stick.")
     parts = {"flap": {"layers": ["Bark_flap", "Wood_batten", "Rope_flap", "Wood_prop"], "joint": "hinge", "pivot": [0, 1.195, ZF], "axis": [1, 0, 0]}}
     return about, tags("window", ["bark window", "flap window", "shutter window", "propped shutter", "lodge window"], "opening", {"Wood": M("log"), "Bark_flap": M("bark"), "Wood_batten": M("log"), "Rope_flap": M("rope"), "Wood_prop": M("lumber")}, parts=parts, cut={"shape": "rect", "at": [0, .11, 0], "size": [1.02, 1.02]}, setting=["home"]), \
@@ -427,7 +427,7 @@ def panel_lattice_coins():
     n, a = 6, .08; p = (1.42-2*a)/n
     def holes(nm, m, offs, r): return [grp(f"{nm}{i}", [cyl("h", [0, 0, 0], r, .4, WL_, axis="z")], at=R([x, .71+y, 0]), repeat=lin(m, m, 1, p, p, 0), mode="sub") for i, (x, y) in enumerate(offs)]
     e, f = .046, .025
-    half = grp("lat", [bx("slab", -.64, .64, .07, 1.35, -.032, .032, WL_), *holes("q", n, ((e, 0), (-e, 0), (0, e), (0, -e), (0, 0)), .037), grp("corners", [box("d", [0, 0, 0], [.092, .092, .4], WL_, rotate=[0, 0, 45])], at=[0, .71, 0], repeat=lin(n-1, n-1, 1, p, p, 0), mode="sub")])
+    half = grp("lat", [bx("slab", -.64, .64, .07, 1.35, -.032, .032, WL_), *holes("q", n, ((e, 0), (-e, 0), (0, e), (0, -e)), .037), grp("mid", [box("m", [0, 0, 0], [.088, .088, .4], WL_)], at=[0, .71, 0], repeat=lin(n, n, 1, p, p, 0), mode="sub"), grp("corners", [box("d", [0, 0, 0], [.092, .092, .4], WL_, rotate=[0, 0, 45])], at=[0, .71, 0], repeat=lin(n-1, n-1, 1, p, p, 0), mode="sub")])
     about = ("Mass: a deep square timber frame filled with a pierced coin lattice: rows of four-lobed openings with a small diamond opening at every corner between them.")
     return about, wtags("window", ["coin lattice", "lattice panel", "lattice window", "ring lattice", "coin window"], {"Wood": M("lumber"), "Wood_lattice": M("lumber")}, {"shape": "rect", "at": [0, .06, 0], "size": [1.30, 1.30]}), \
         [L("Wood", frame, .6), L("Wood_lattice", [half], .6)]
