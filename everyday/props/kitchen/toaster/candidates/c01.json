@@ -1,0 +1,404 @@
+{
+ "about": "Red toaster with two slices of bread sticking out.",
+ "tags": {
+  "schema": 1,
+  "is": "toaster",
+  "aka": [
+   "bread toaster"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Enamel": {
+    "material": "enamel"
+   },
+   "Bread": {
+    "material": "bread"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Enamel",
+   "roughness": 0.2,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0925,
+      0.0
+     ],
+     "size": [
+      0.28,
+      0.15500000000000003,
+      0.17
+     ],
+     "color": "#e3433c",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0175,
+      0.0
+     ],
+     "size": [
+      0.27,
+      0.035,
+      0.16
+     ],
+     "color": "#33383f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "slot",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.195,
+      0.034
+     ],
+     "size": [
+      0.19,
+      0.21,
+      0.032
+     ],
+     "color": "#33383f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "z"
+    },
+    {
+     "name": "lever",
+     "brush": "cube",
+     "at": [
+      0.15000000000000002,
+      0.1125,
+      0.0
+     ],
+     "size": [
+      0.04000000000000001,
+      0.024999999999999994,
+      0.05
+     ],
+     "color": "#33383f",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      0.145,
+      0.055,
+      0
+     ],
+     "size": [
+      0.036,
+      0.02,
+      0.036
+     ],
+     "color": "#e8ecef",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Bread",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "front",
+     "at": [
+      0.004,
+      0,
+      0.034
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "crust",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "sq",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.1525,
+          0.0
+         ],
+         "size": [
+          0.15,
+          0.125,
+          0.024
+         ],
+         "color": "#b9702c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "top0",
+         "brush": "cylinder",
+         "at": [
+          -0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.096,
+          0.024,
+          0.096
+         ],
+         "color": "#b9702c",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "top1",
+         "brush": "cylinder",
+         "at": [
+          0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.096,
+          0.024,
+          0.096
+         ],
+         "color": "#b9702c",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "crumb",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "sq",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.1525,
+          0.0
+         ],
+         "size": [
+          0.126,
+          0.125,
+          0.029
+         ],
+         "color": "#f6d794",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "top0",
+         "brush": "cylinder",
+         "at": [
+          -0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.07200000000000001,
+          0.029,
+          0.07200000000000001
+         ],
+         "color": "#f6d794",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "top1",
+         "brush": "cylinder",
+         "at": [
+          0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.07200000000000001,
+          0.029,
+          0.07200000000000001
+         ],
+         "color": "#f6d794",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "back",
+     "at": [
+      -0.004,
+      0,
+      -0.034
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "crust",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "sq",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.1525,
+          0.0
+         ],
+         "size": [
+          0.15,
+          0.125,
+          0.024
+         ],
+         "color": "#b9702c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "top0",
+         "brush": "cylinder",
+         "at": [
+          -0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.096,
+          0.024,
+          0.096
+         ],
+         "color": "#b9702c",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "top1",
+         "brush": "cylinder",
+         "at": [
+          0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.096,
+          0.024,
+          0.096
+         ],
+         "color": "#b9702c",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "crumb",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "sq",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.1525,
+          0.0
+         ],
+         "size": [
+          0.126,
+          0.125,
+          0.029
+         ],
+         "color": "#f6d794",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "top0",
+         "brush": "cylinder",
+         "at": [
+          -0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.07200000000000001,
+          0.029,
+          0.07200000000000001
+         ],
+         "color": "#f6d794",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "top1",
+         "brush": "cylinder",
+         "at": [
+          0.033,
+          0.215,
+          0
+         ],
+         "size": [
+          0.07200000000000001,
+          0.029,
+          0.07200000000000001
+         ],
+         "color": "#f6d794",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
