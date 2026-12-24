@@ -76,7 +76,7 @@ def horse_painted(plain=False):
              "Head in its own frame: jowl, cheekbone, soft muzzle, lidded eyes, cupped ears. Cut: nostrils, mouth, folds between the muscles, hooves flat on the ground. Added: mane and tail as thick locks, painted hands, rings and bars lying on the skin, "
              "a hide pad that is a thickened skin of the back with border, fringe and girth, jaw rope with rein, two feathers in the mane. No symmetry.")
     L_ = [L("Coat", [grp("horse", coat+hd["coat"]+lay_)], .7), L("Horn", horn, .5), L("Eyes", hd["eyes"], .15), L("Horsehair", hair, .75), *extra]
-    return about, tags("horse", ["war horse", "painted horse", "pony", "mustang", "mount", "warhorse"], "ground", {"Coat": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "furred_body"}, "Horsehair": {"material": "horsehair"},
+    return about, tags("horse", ["war horse", "painted horse", "pony", "mustang", "mount", "warhorse"], "ground", {"Coat": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "flesh"}, "Horsehair": {"material": "horsehair"},
                 "Hide": {"material": "rawhide", "finish": ["painted"], "hollow": True}, "Rope": {"material": "rope"}, "Feather": {"material": "feather"}}, setting=["battlefield", "camp"]), finish(L_)
 def horse_plain(): return horse_painted(True)
 
@@ -119,7 +119,7 @@ def bison_standing():
     fur += [spl("tail", [(0, 1.13, -1.08, .05), (.02, 1.10, -1.21, .042), (.03, .92, -1.29, .034), (.03, .74, -1.28, .036)], C, .03), spl("tail_tuft", [(.03, .76, -1.28, .035), (.04, .64, -1.28, .055), (.03, .50, -1.27, .014)], D, .004), spl("tail_tuft2", [(.03, .74, -1.28, .03), (.0, .62, -1.30, .045), (.01, .54, -1.32, .014)], D2, .004)]
     return ("Mass: deep barrel, high narrow hump and low head as blended masses on real joints; short legs with the backward hock, one pair ahead of the other. Head in its own frame: broad brow, short nose, lidded eyes, horns that go out and up. "
             "Cut: nostrils, mouth, cloven hooves flat on the ground, folds at flank and thigh. Added: overlapping thick locks lying on the skin: mantle in three rows, wool on brow and cheeks, beard, brisket and trousers; tail with a tuft. The mantle is mirrored, stance and head are not."),\
-           tags("bison", ["buffalo", "american bison", "wild ox", "bull", "tatanka"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "furred_body"}}), \
+           tags("bison", ["buffalo", "american bison", "wild ox", "bull", "tatanka"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "flesh"}}), \
            finish([L("Fur", [grp("bison", coat+hd["coat"]+fur)], .85), L("Horn", horn+hd["horn"], .45), L("Eyes", hd["eyes"], .15)])
 
 
@@ -157,7 +157,7 @@ def bear_salmon():
     rock = [boulder("Rock", (-.23, 0, .64), (.60, .40, .62), "#8b8a83", 13, 4, top=.238, soft=.035, c2="#99978f"), boulder("Rock_small", (-.40, 0, .33), (.34, .24, .34), "#7d7c76", 9, 7)]
     return ("Mass: heavy barrel with the shoulder hump, belly, neck and thick legs blended on real joints, flat soles behind; one forepaw up on a stone, head low and turned with the catch. Head in its own frame: broad cranium, cheeks, brow, straight snout. "
             "Cut: open jaws, nostrils, eye sockets, ear bowls, facets of the stones. Added: a salmon gripped crosswise between the teeth, claws, thick locks of fur at ruff, flank, elbow, ham and belly. Fur is mirrored, stance and head are not."),\
-           tags("bear", ["grizzly", "brown bear", "grizzly bear", "bear with fish", "bear fishing"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "furred_body"}, "Bone": {"material": "bone"}, "Fish": {"material": "fish_flesh"}, "Stone": {"material": "stone"}}, setting=["forest"]), \
+           tags("bear", ["grizzly", "brown bear", "grizzly bear", "bear with fish", "bear fishing"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "flesh"}, "Bone": {"material": "bone"}, "Fish": {"material": "fish_flesh"}, "Stone": {"material": "stone"}}, setting=["forest"]), \
            finish([L("Fur", [grp("bear", coat+hd["coat"]+fur)], .85), L("Horn", horn, .45), L("Eyes", hd["eyes"], .15), L("Bone", hd["bone"], .4), L("Fish", [grp("Salmon", fish, at=R(at), rotate=list(ro), size=ln)], .35), L("Stone", rock, .85)])
 
 
@@ -195,7 +195,7 @@ def tiger_sitting():
     marks += [lock(f"bib{i}", Hide(body), front, [(x, y), (x*1.05, y-.06), (x*.9, y-.13), (x*.7, y-.19)], .050, W if i % 2 else shade(W, .92), .2, .006, .006, **({} if x == 0 else m)) for i, (x, y) in enumerate(((0, .74), (.085, .75), (.050, .66), (0, .57)))]
     return ("Mass: a sitting cat with real weight: upright trunk on folded haunches, straight forelegs under the shoulders, broad paws, blended and mirrored; the head, a third of the height, is tilted and turned, the tail lies round one side. "
             "Folk style in the face: round white eyes with a sidelong look, wide smile, round ears. Cut: smile, nostrils, ear bowls. Added: tapered stripes as flat lenses that follow the skin on back, haunch, legs, brow and cheeks, rings on the tail, locks on the chest."),\
-           tags("tiger", ["korean tiger", "folk tiger", "minhwa tiger", "big cat", "sitting tiger"], "ground", {"Fur": {"material": "furred_body"}, "Eyes": {"material": "furred_body"}}), \
+           tags("tiger", ["korean tiger", "folk tiger", "minhwa tiger", "big cat", "sitting tiger"], "ground", {"Fur": {"material": "furred_body"}, "Eyes": {"material": "flesh"}}), \
            finish([L("Fur", [grp("tiger", coat+hd["coat"]+marks)], .75), L("Eyes", hd["eyes"], .15)])
 
 
@@ -225,7 +225,7 @@ def stag_antlered():
     for sg in (1, -1): v = side(sg); fur += [groove(f"shoulder{sg}", F, v, [(.28, 1.05), (.20, .92), (.19, .80), (.26, .72)], [.010, .014, .014, .010], K, .008, blend=.015), groove(f"flank{sg}", F, v, [(-.21, .98), (-.15, .87), (-.16, .75)], [.010, .014, .010], K, .008, blend=.015), groove(f"ham{sg}", F, v, [(-.45, 1.0), (-.43, .87), (-.385, .74), (-.40, .66)], [.010, .014, .013, .009], K, .008, blend=.012)]
     return ("Mass: light barrel on long legs with real joints and cloven hooves, deep neck held high, blended; one step in the stance, head turned to the side. Head in its own frame: narrow muzzle, orbits, lidded eyes, wide cupped ears. "
             "Cut: nostrils, mouth, tear line, clefts, folds at shoulder, flank and thigh. Added: antlers with coronet, brow, bez and trez tine and a crown of four, three rows of mane locks round the neck, pale rump. Antlers mirrored, body not."),\
-           tags("stag", ["deer", "red deer", "hart", "buck", "antlers"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "furred_body"}, "Antler": {"material": "antler"}}, setting=["forest"]), \
+           tags("stag", ["deer", "red deer", "hart", "buck", "antlers"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "flesh"}, "Antler": {"material": "antler"}}, setting=["forest"]), \
            finish([L("Fur", [grp("stag", coat+hd["coat"]+fur)], .8), L("Horn", horn, .45), L("Eyes", hd["eyes"], .15), L("Antler", hd["horn"], .6)])
 
 
@@ -261,7 +261,7 @@ def wolf_howling():
     rock = [boulder("Rock", (.05, 0, -.10), (1.06, .60, 1.08), "#7e7d78", 17, 3, top=Y0+.004, c2="#8d8b84"), boulder("Step", (.32, 0, .36), (.46, .28, .40), "#73726e", 11, 8, c2="#807e78"), boulder("Chock", (-.38, 0, .28), (.36, .22, .36), "#86847d", 10, 5)]
     return ("Mass: a sitting wolf: trunk sloping up from folded haunches, straight forelegs with one a little ahead, thick neck, head thrown back, all blended masses on real joints, on a boulder cut by tilted planes. Head in its own frame: cheeks, brow, long muzzle. "
             "Cut: open howling jaws, nostrils, eye sockets, ear cups, facets of the rock. Added: teeth, tongue, claws, three rows of ruff locks from pale throat to dark back, tufts on back, haunch and the bushy tail that lies round the side."),\
-           tags("wolf", ["grey wolf", "howling wolf", "fenrir", "wild dog", "warg"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "furred_body"}, "Bone": {"material": "bone"}, "Stone": {"material": "stone"}}, setting=["forest", "mountain"]), \
+           tags("wolf", ["grey wolf", "howling wolf", "fenrir", "wild dog", "warg"], "ground", {"Fur": {"material": "furred_body"}, "Horn": {"material": "horn"}, "Eyes": {"material": "flesh"}, "Bone": {"material": "bone"}, "Stone": {"material": "stone"}}, setting=["forest", "mountain"]), \
            finish([L("Fur", lift("wolf", coat+hd["coat"]+fur), .85), L("Horn", lift("claws", horn), .45), L("Eyes", lift("eyes", hd["eyes"]), .15), L("Bone", lift("teeth", hd["bone"]), .4), L("Stone", rock, .9)])
 
 
