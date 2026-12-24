@@ -166,11 +166,11 @@ def capital_lotus_marble():
         k = []; last = len(path)-1; thin = [1]*(last-4)+[.95, .86, .76, .66, .56]
         for j in sorted(range(1-m, m), key=abs):           # from the middle outwards, both sides written out: a mirror would leave a crease
             u = j/(m-1); k.append(spl(f"s{j}", [(w*q*u, y, z-back*u*u*(1 if i < last-3 else .5), r*thin[i]*(1-.12*u*u)) for i, ((z, y), q) in enumerate(zip(path, wt))], C, r*.9))
-        if rim: k.append(spl("rib", [(0, y+.35*r*(i > 3), z+r*(1.05 if i < 4 else .75), .013*(1 if 0 < i < 4 else .7)) for i, (z, y) in enumerate(path[:5])], E, .004))
+        if rim: k.append(spl("rib", [(0, y+.35*r*(i > 3), z+r*(1.20 if i < 4 else .85), .014*(1 if 0 < i < 4 else .7)) for i, (z, y) in enumerate(path[:5])], E, .004))
         return grp(n, [grp("t", k)], rotate=[0, a, 0])
-    big = [(.235, .345), (.300, .372), (.356, .450), (.372, .550), (.390, .645), (.438, .708), (.500, .712), (.534, .670), (.516, .632), (.486, .638)]
-    bw = [.45, .78, 1.0, 1.0, .96, .90, .76, .54, .31, .12]
-    mid = [(.23, .35), (.285, .39), (.325, .48), (.338, .59), (.366, .685), (.420, .738), (.478, .730), (.500, .690), (.480, .662)]; mw = [.5, .8, 1, 1, .95, .82, .60, .36, .15]
+    big = [(.235, .345), (.312, .372), (.376, .440), (.388, .535), (.380, .632), (.428, .706), (.496, .716), (.536, .674), (.518, .634), (.486, .638)]
+    bw = [.45, .80, 1.02, 1.0, .90, .88, .76, .54, .31, .12]
+    mid = [(.23, .35), (.285, .39), (.328, .48), (.338, .59), (.360, .685), (.420, .738), (.478, .730), (.500, .690), (.480, .662)]; mw = [.5, .8, 1, 1, .95, .82, .60, .36, .15]
     low = [(.215, .262), (.258, .278), (.292, .315), (.318, .355), (.356, .378), (.386, .362), (.380, .336)]; lw = [.8, 1, 1, .92, .70, .40, .15]
     pet = [petal(f"mid{i}", a, mid, .104, mw, .026, 4, .010) for i, a in enumerate((22.5, 67.5))]+[petal(f"big{i}", a, big, .104, bw, .027, 4, .034) for i, a in enumerate((0, 45, 90))]+[petal(f"low{i}", a, low, .046, lw, .018, 3, .008, rim=False) for i, a in enumerate((0, 22.5, 45, 67.5, 90))]
     sh = [turned("shaft", [(0, 0), (.205, .001), (.20, .205), (0, .206)], C), turned("astragal", [(0, .19), (.21, .191), (.240, .200), (.256, .216), (.261, .232), (.256, .248), (.240, .264), (.215, .273), (0, .274)], E),
@@ -196,7 +196,7 @@ def bracket_wood_carved():
     c0, c1 = V(.105, .27), V(.81, .975); mid = (c0+c1)/2; ch = np.linalg.norm(c1-c0); Rr = 4.0; Cc = mid+V(1, -1)*.045+V(1, -1)/math.sqrt(2)*math.sqrt(Rr*Rr-ch*ch/4); half = math.degrees(math.asin(ch/2/Rr)); nf = 7
     ang = [135+half*(1-(2*i+1)/nf) for i in range(nf)]; foil = [Cc+Rr*V(cos(a), sin(a)) for a in ang]; rf = Rr*math.radians(half/nf)*1.12
     dz = lambda n, p, r, h, c, **k: cyl(n, R([0, p[1], p[0]]), r4(r), h, c, axis="x", **k)
-    def band(n, ro, ri, h, c): return grp(n, [*[dz(f"o{i}", p, ro, h, c) for i, p in enumerate(foil)], *[dz(f"i{i}", p, ri, 1, c, mode="sub") for i, p in enumerate(foil)], dz("under", Cc, Rr, 1, c, mode="sub"), bx("clip", -1, 1, .2, top+.01, .06, .86, c, mode="intersect")])
+    def band(n, ro, ri, h, c): return grp(n, [*[dz(f"o{i}", p, ro, h, c) for i, p in enumerate(foil)], *[dz(f"i{i}", p, ri, 1, c, mode="sub") for i, p in enumerate(foil)], dz("under", Cc, Rr+.050, 1, c, mode="sub"), bx("clip", -1, 1, .2, top+.01, .06, .86, c, mode="intersect")])
     rib = [band("rib", rf+.046, rf, .100, C), band("rib_edge", rf+.020, rf+.0005, .128, E)]
     at = lambda u, v: (z0+u, top-v)
     st, lv = [], []

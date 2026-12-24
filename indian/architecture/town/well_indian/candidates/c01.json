@@ -1,0 +1,711 @@
+{
+ "about": "Mass: a village well 2.4 m high: an eight sided step and platform, a round moulded stone curb, hollow and empty, two stone posts with knobs and a stone beam, a wooden pulley wheel, a rope over it and a wooden bucket hanging above the water.",
+ "tags": {
+  "schema": 1,
+  "is": "well",
+  "aka": [
+   "village well",
+   "water well",
+   "pulley well",
+   "kuan",
+   "draw well"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stone": {
+    "material": "sandstone",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Wood_wheel": {
+    "material": "teak"
+   },
+   "Wood_bucket": {
+    "material": "teak"
+   },
+   "Rope": {
+    "material": "rope"
+   }
+  },
+  "setting": [
+   "village",
+   "town"
+  ],
+  "sockets": {
+   "water": {
+    "for": "water",
+    "at": [
+     0,
+     0.55,
+     0
+    ],
+    "size": 1.3
+   }
+  },
+  "parts": {
+   "wheel": {
+    "layers": [
+     "Wood_wheel"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     1.9,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "bucket": {
+    "layers": [
+     "Wood_bucket",
+     "Rope"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "step",
+     "at": [
+      0.0,
+      0.07,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      22.5,
+      0
+     ],
+     "children": [
+      {
+       "name": "o",
+       "brush": "polygon",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.9225,
+        0.14,
+        2.9225
+       ],
+       "color": "#7e4a40",
+       "round": 0,
+       "blend": 0,
+       "points": 8
+      }
+     ]
+    },
+    {
+     "name": "plat",
+     "at": [
+      0.0,
+      0.205,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      22.5,
+      0
+     ],
+     "children": [
+      {
+       "name": "o",
+       "brush": "polygon",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.5544,
+        0.15,
+        2.5544
+       ],
+       "color": "#b07060",
+       "round": 0,
+       "blend": 0,
+       "points": 8
+      }
+     ]
+    },
+    {
+     "name": "drum",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.6755,
+      0
+     ],
+     "profile": [
+      [
+       0.0,
+       -0.4055
+      ],
+      [
+       0.92,
+       -0.3955
+      ],
+      [
+       0.92,
+       -0.2955
+      ],
+      [
+       0.82,
+       -0.2555
+      ],
+      [
+       0.82,
+       0.1845
+      ],
+      [
+       0.88,
+       0.2245
+      ],
+      [
+       0.88,
+       0.2845
+      ],
+      [
+       0.94,
+       0.3145
+      ],
+      [
+       0.94,
+       0.4045
+      ],
+      [
+       0.0,
+       0.4055
+      ]
+     ],
+     "color": "#b07060",
+     "blend": 0
+    },
+    {
+     "name": "bore",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      1.36,
+      1.3,
+      1.36
+     ],
+     "color": "#4a342c",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "sunk",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "radial": 10,
+      "radius": 0.83,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "p",
+       "brush": "cube",
+       "at": [
+        0,
+        0.64,
+        0
+       ],
+       "size": [
+        0.34,
+        0.34,
+        0.12
+       ],
+       "color": "#7e4a40",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "posts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "p",
+       "at": [
+        1.02,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "base",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.41,
+          0.0
+         ],
+         "size": [
+          0.34,
+          0.28,
+          0.34
+         ],
+         "color": "#c48a76",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "shaft",
+         "brush": "cube",
+         "at": [
+          0.0,
+          1.37,
+          0.0
+         ],
+         "size": [
+          0.22,
+          1.66,
+          0.22
+         ],
+         "color": "#b07060",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cap",
+         "brush": "cube",
+         "at": [
+          0.0,
+          2.0,
+          0.0
+         ],
+         "size": [
+          0.32,
+          0.1,
+          0.32
+         ],
+         "color": "#c48a76",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "knob",
+         "brush": "sphere",
+         "at": [
+          0,
+          2.45,
+          0
+         ],
+         "size": [
+          0.2,
+          0.28,
+          0.2
+         ],
+         "color": "#c48a76",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "beam",
+     "brush": "cube",
+     "at": [
+      0.0,
+      2.275,
+      0.0
+     ],
+     "size": [
+      2.5,
+      0.17,
+      0.2
+     ],
+     "color": "#c48a76",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hang",
+     "brush": "cube",
+     "at": [
+      0.0,
+      2.085,
+      -0.0675
+     ],
+     "size": [
+      0.2,
+      0.27,
+      0.045
+     ],
+     "color": "#b07060",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Wood_wheel",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rim",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.9,
+        0
+       ],
+       "size": [
+        0.38,
+        0.07,
+        0.38
+       ],
+       "color": "#8a5c3e",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.9,
+        0
+       ],
+       "size": [
+        0.28,
+        0.2,
+        0.28
+       ],
+       "color": "#8a5c3e",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "core",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      0.12,
+      0.08,
+      0.12
+     ],
+     "color": "#6e4630",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "sp1",
+     "brush": "cube",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      0.31,
+      0.05,
+      0.05
+     ],
+     "color": "#6e4630",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "sp2",
+     "brush": "cube",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      0.05,
+      0.31,
+      0.05
+     ],
+     "color": "#6e4630",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "axle",
+     "brush": "cylinder",
+     "at": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      0.06,
+      0.17,
+      0.06
+     ],
+     "color": "#6e4630",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Wood_bucket",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pail",
+     "at": [
+      0.17,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.9955,
+        0
+       ],
+       "profile": [
+        [
+         0.0,
+         -0.1455
+        ],
+        [
+         0.13,
+         -0.1445
+        ],
+        [
+         0.18,
+         0.1445
+        ],
+        [
+         0.0,
+         0.1455
+        ]
+       ],
+       "color": "#8a5c3e",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        1.1,
+        0
+       ],
+       "size": [
+        0.28,
+        0.42,
+        0.28
+       ],
+       "color": "#3f2a1c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "bail",
+     "points": [
+      [
+       0.0,
+       1.12,
+       0.0,
+       0.016
+      ],
+      [
+       0.05,
+       1.22,
+       0.0,
+       0.016
+      ],
+      [
+       0.17,
+       1.27,
+       0.0,
+       0.016
+      ],
+      [
+       0.29,
+       1.22,
+       0.0,
+       0.016
+      ],
+      [
+       0.34,
+       1.12,
+       0.0,
+       0.016
+      ]
+     ],
+     "color": "#4a4e52",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Rope",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rope",
+     "points": [
+      [
+       0.17,
+       1.9,
+       0.0,
+       0.025
+      ],
+      [
+       0.17,
+       1.5,
+       0.0,
+       0.025
+      ],
+      [
+       0.17,
+       1.2,
+       0.0,
+       0.025
+      ]
+     ],
+     "color": "#c2a26a",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "over",
+     "points": [
+      [
+       0.17,
+       1.9,
+       0.0,
+       0.025
+      ],
+      [
+       0.12,
+       2.04,
+       0.0,
+       0.025
+      ],
+      [
+       0.0,
+       2.09,
+       0.0,
+       0.025
+      ],
+      [
+       -0.12,
+       2.04,
+       0.0,
+       0.025
+      ],
+      [
+       -0.17,
+       1.9,
+       0.0,
+       0.025
+      ]
+     ],
+     "color": "#c2a26a",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "tail",
+     "points": [
+      [
+       -0.17,
+       1.9,
+       0.0,
+       0.025
+      ],
+      [
+       -0.3,
+       1.5,
+       0.1,
+       0.025
+      ],
+      [
+       -0.55,
+       1.12,
+       0.2,
+       0.025
+      ],
+      [
+       -0.7,
+       1.1,
+       0.28,
+       0.025
+      ]
+     ],
+     "color": "#c2a26a",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  }
+ ]
+}
