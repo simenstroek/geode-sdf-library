@@ -35,7 +35,7 @@ def visage(C, D, LIP, wide=1, jaw=1, eyes="hole", mouth="open", nose=1, hook=.0,
     if eyes == "hole":
         p.append(grp("lids", [lens("lid", [0, 0, 0], .0400, .0225, .0200, LID)], **E))
     else:
-        p.append(grp("eye", [lens("lid", [0, 0, 0], .0400, .0230, .0205, LID), lens("opening", [0, -.0015, .014], .0325, .0125, .020, D, mode="sub"), ball("eyeball", [0, -.001, -.001], [.058, .050, .0330], EYE),
+        p.append(grp("eye", [lens("lid", [0, 0, 0], .0400, .0230, .0205, LID), lens("opening", [0, -.0015, .014], .0325, .0125, .020, D, mode="sub"), ball("eyeball", [0, -.001, -.001], [.058, .046, .0320], EYE),
                              ball("iris", [-.001, -.0015, .0165], [.0180, .0180, .012], D, mode="sub")], **E))
     zm = z(0, .070)
     p += [lens("upper_lip_side", [.0145*lip, .0815, zm-.004], .0290*lip, .0135, .0205, LIP, mirror="x"), lens("lower_lip", [0, .0560, zm-.004], .0370*lip, .0160, .0230, LIP),
@@ -108,7 +108,7 @@ def figure_jade():
     belt = S("cylinder", "belt", [0, .0680, -.001], [.119, .013, .103], C2, round=.4)
     neck = [cyl("neck", [0, .150, -.004], .028, .03, C), *[drape(F, f"bead{i}", ry, [(0, .1300), (0, .1301)], .0085, C2, rise=.010, taper=False, mirror=None) for i in range(0)]]
     chain = []
-    for i, (a, y) in enumerate([(0, .1130), (13, .1140), (25, .1175), (36, .1225), (47, .1290), (58, .1360)]):
+    for i, (a, y) in enumerate([(0, .1130), (13, .1140), (25, .1175), (36, .1225), (47, .1290), (56, .1330)]):
         q, nn = F.hit(*ry(a, y)); r = .0100 if i == 0 else .0078; chain.append(ball(f"bead{i}", list(q+nn*.0025), 2*r, C2, **({} if i == 0 else {"mirror": "x"})))
     chain.append(grp("pendant", [cyl("disc", [0, .1020, .0], .0145, .020, C2, axis="z", round=.3), cyl("ring", [0, .1020, .010], .0080, .008, D2, axis="z", mode="sub"), ball("eye", [0, .1020, .006], .0085, C2)], at=[0, 0, float(F.hit(*FR(0, .102))[0][2])-.002]))
     # head
@@ -190,8 +190,8 @@ def bowl_seal():
     eye_ = grp("eye", [lens("lid", [0, 0, 0], .0225, .0170, .0105, W), ball("rim", [0, 0, .002], [.031, .028, .018], D2), ball("ball", [0, 0, .003], [.0255, .0235, .0225], D), ball("glint", [-.003, .004, .0125], [.0055, .0055, .0050], SH)], at=list(q), rotate=[tl, yaw, -8], mirror="x")
     face_ = [grp("nose", [ball("pad", [0, .2265, za(0, .2265)-.003], [.030, .020, .020], D), ball("nostril", [.0060, .2255, za(0, .2265)+.006], [.0062, .0085, .010], "#5a2a1c", mode="sub", mirror="x")]),
              spl("mouth", [(0, .2010, za(0, .2010)+.001, .010*.35+.001), (.012, .1985, za(.012, .1985)+.001, .0042), (.026, .2000, za(.026, .2000)+.001, .0042), (.036, .2070, za(.036, .2070)+.001, .0030)], D, mode="sub", mirror="x")]
-    face_[1] = drape(H, "mouth", FR, [(0, .2000), (.012, .1965), (.026, .1985), (.038, .2070)], .0100, D, sink=.0032, taper=False)
-    face_.append(drape(H, "lip_split", FR, [(0, .2180), (0, .2120), (0, .2030)], .0100, D, sink=.0024, mirror=None))
+    face_[1] = drape(H, "mouth", FR, [(0, .2000), (.012, .1965), (.026, .1985), (.038, .2070)], .0138, D, sink=.0024, taper=False)
+    face_.append(drape(H, "lip_split", FR, [(0, .2180), (0, .2120), (0, .2030)], .0138, D, sink=.0015, mirror=None))
     for i, (x, y) in enumerate([(.014, .216), (.025, .2145), (.020, .2065), (.031, .2075)]):
         a, _ = H.hit(*FR(x, y)); face_.append(ball(f"whisker_pit{i}", list(a), [.0052, .0052, .006], D, mode="sub", mirror="x"))
     a, _ = H.hit(*view([0, .240, .200], 90)(0, 0)); face_.append(ball("ear_hole", list(a), [.012, .010, .012], D2, mode="sub", mirror="x"))
@@ -199,18 +199,18 @@ def bowl_seal():
     # fore flippers: forearm, a broad paddle with four toe cuts and claws
     fore = [spl("fore_limb", [(.082, .095, .060, .040), (.112, .060, .082, .034), (.128, .030, .110, .025)], W, .018, mirror="x"),
             grp("fore_flipper", [ball("paddle", [0, 0, 0], [.078, .034, .124], W), *[ball(f"toe{i}", [-.026+.0175*i, -.002, .050-.0035*(i-1.2)**2], [.022, .022, .046], W, blend=.004) for i in range(4)],
-                                 *[spl(f"toe_cut{i}", [(-.0165+.0175*i, .010, .066, .0032*1.2), (-.0130+.0135*i, .0165, .036, .0045), (-.009+.009*i, .0190, .006, .0030)], D2, mode="sub") for i in range(3)],
+                                 *[spl(f"toe_cut{i}", [(-.0175+.0175*i, .0200, .062, .0138), (-.0145+.0145*i, .0245, .036, .0138), (-.011+.011*i, .0290, .006, .0138)], D2, mode="sub") for i in range(3)],
                                  *[ball(f"claw{i}", [-.026+.0175*i, .001, .070-.0035*(i-1.2)**2], [.0085, .0085, .016], D) for i in range(4)]], at=[.140, .0135, .152], rotate=[4, 24, 0], mirror="x")]
     tail = [spl("tail_root", [(0, .100, -.190, .056), (0, .128, -.240, .042), (0, .158, -.280, .032)], W, .03),
             grp("hind_flipper", [ball("palm", [0, 0, .010], [.062, .030, .120], W), *[spl(f"ray{i}", [(-.004+.004*i, .000, .020, .0125), (-.018+.0145*i, .002, -.040, .0125), (-.036+.0265*i, .004, -.088+.006*abs(i-1.5)**1.5, .0110)], W, .010) for i in range(4)],
-                                 *[spl(f"web_cut{i}", [(.002*i, .0215, .000, .0100), (-.0110+.0145*i, .0195, -.040, .0100), (-.0225+.0265*i, .0185, -.078, .0100)], D2, mode="sub") for i in range(3)]], at=[.026, .178, -.310], rotate=[24, -24, 0], mirror="x")]
+                                 *[spl(f"web_cut{i}", [(.002*i, .0265, .000, .0138), (-.0110+.0145*i, .0255, -.040, .0138), (-.0225+.0265*i, .0250, -.078, .0138)], D2, mode="sub") for i in range(3)]], at=[.026, .178, -.310], rotate=[24, -24, 0], mirror="x")]
     G = Field(hull); U = view([0, 0, 0], 90)
     def ov(n, zz, y, w, h, t):
         p, k = G.hit(*U(-zz, y)); ang = (-math.degrees(math.asin(k[1])), math.degrees(math.atan2(k[0], k[2])), t); v = lambda nm, f, c, **q: ovoid(nm, p, w*f, h*f, c, .10, ang, **q)
         return grp(n, [paint("pad", hull, [v("ov", 1, W)], W, .0070, edge=.002), v("line", .78, D2, mode="seam", blend=.0042), paint("disc", hull, [v("ov", .46, D)], D, .0095), paint("pupil", hull, [v("ov", .22, WI)], WI, .0125)], mirror="x")
     marks = [ov("haunch", -.135, .078, .128, .088, -10)]
     for i, (a, r) in enumerate([(.060, .0050), (.036, .0044), (.012, .0036)]):
-        marks.append(drape(G, f"rib{i}", U, [(-.028+.028*i, .118), (-.040+.028*i, .092), (-.036+.028*i, .064), (-.016+.028*i, .044)], [.0050, .0065, .0065, .0050], "#5c3820", sink=.0034))
+        marks.append(drape(G, f"rib{i}", U, [(-.028+.028*i, .118), (-.040+.028*i, .092), (-.036+.028*i, .064), (-.016+.028*i, .044)], .0138, "#5c3820", sink=.0024))
     hollow = ball("hollow", [0, .136, -.045], [.222, .210, .346], WI, mode="sub")
     studs = []
     # shell studs set in the rim
@@ -239,7 +239,7 @@ def canoe_painted():
     def hull(n, d, c, fin=True, **k):
         kids = [cyl("sides", [0, YR, zc], q+d, 6, c, rotate=[FL, 0, 0], mirror="z"),
                 grp("bilge", [S("cylinder", "round", [0, YB, 0], [2*YB+2*d, 11, 1.80+2*d], c, axis="x"), box("upper", [0, YB+1, 0], [11, 2, 3+2*d], c)], mode="intersect", blend=.03)]
-        if fin: kids += [box("cutwater", [3.14, 1.2, 0], [1.68+2*d, 2.8, .16+2*d], c), box("stern_fin", [-3.10, 1.1, 0], [1.60+2*d, 2.6, .16+2*d], c)]
+        if fin: kids += [box("cutwater", [3.01, 1.2, 0], [1.62+2*d, 2.8, .16+2*d], c), box("stern_fin", [-3.10, 1.1, 0], [1.60+2*d, 2.6, .16+2*d], c)]
         kids += [cyl("rocker", [0, 30, 0], 30+d, 9, c, axis="z", mode="intersect")]
         if fin: kids += [cyl("bow_curve", [4.42, .55, 0], 1.10-d, 3, c, axis="z", mode="sub"), box("stern_rake", [-4.18, .60, 0], [1.4-2*d, 4, 3], c, rotate=[0, 0, 17], mode="sub")]
         return grp(n, kids, **k)
@@ -249,13 +249,13 @@ def canoe_painted():
     rail = grp("gunwale", [hull("rail_out", .042, WG), hull("rail_in", -.115, WG, fin=False, mode="sub"), over("rail_low", -.125, WG, "intersect"), over("rail_top", .035, WG), top(WG, 2.385)])
     pt = lambda x, y, r: (x, y, max(.0, half(x, y)) if half(x, y) > .08 else .08, r)
     st = lambda n, pts, c: spl(n, [pt(p[0]*.89, p[1]*1.17, p[2]*1.08) for p in pts], c, mirror="z")
-    clip = lambda d, c: [hull("skin", d, c, mode="intersect"), hull("hollow", -.04, c, fin=False, mode="sub"), over("under_rail", -.10, c)]
+    clip = lambda d, c: [hull("skin", d, c, mode="intersect"), hull("hollow", -.04, c, fin=False, mode="sub"), over("under_rail", -.10, c), top(c, 2.34)]
     black = [grp("rail_band", [box("all", [0, 1, 0], [9, 3, 3], K), over("band_low", -.30, K, "intersect")]),
-             st("beak", [(2.42, .52, .03), (2.52, .78, .065), (2.85, .945, .080), (3.25, .97, .085), (3.60, .90, .085), (3.76, .70, .065), (3.68, .52, .025)], K), st("jaw", [(2.40, .44, .02), (2.68, .30, .055), (3.05, .27, .060), (3.36, .33, .050), (3.56, .42, .02)], K)]
+             st("beak", [(2.42, .52, .03), (2.52, .78, .065), (2.85, .945, .080), (3.25, .97, .085), (3.48, .90, .080), (3.60, .72, .055), (3.53, .56, .022)], K), st("jaw", [(2.40, .44, .02), (2.68, .30, .055), (3.05, .27, .060), (3.36, .33, .050), (3.56, .42, .02)], K)]
     for i, x in enumerate((2.10, 1.30, .50)): black.append(st(f"feather{i}", [(x+.08, .74-.05*i, .085), (x-.06, .52-.03*i, .090), (x-.32, .37-.01*i, .070), (x-.66, .34, .015)], K))
     black += [st("tail_a", [(-2.55, .86, .05), (-3.0, 1.02, .075), (-3.45, 1.12, .07), (-3.85, 1.20, .02)], K), st("tail_b", [(-2.98, .74, .05), (-3.35, .80, .075), (-3.72, .88, .02)], K), st("tail_c", [(-2.55, .44, .03), (-2.95, .44, .07), (-3.30, .50, .06), (-3.60, .60, .02)], K),
               st("tail_root", [(-2.45, .86, .05), (-2.28, .64, .070), (-2.45, .45, .04)], K), st("wave_a", [(-1.95, .72, .085), (-1.80, .52, .085), (-1.55, .38, .06), (-1.25, .34, .015)], K), st("wave_b", [(-1.15, .70, .08), (-1.00, .50, .08), (-.75, .36, .06), (-.45, .33, .015)], K)]
-    red = [st("tongue", [(2.72, .455, .015), (3.0, .465, .040), (3.28, .54, .050), (3.52, .66, .035), (3.58, .74, .015)], RD)]
+    red = [st("tongue", [(2.72, .455, .015), (3.0, .465, .040), (3.28, .54, .050), (3.40, .62, .035), (3.47, .70, .015)], RD)]
     for i, x in enumerate((2.10, 1.30, .50)): red.append(st(f"red_feather{i}", [(x-.30, .60-.03*i, .015), (x-.42, .53-.02*i, .050), (x-.68, .47-.01*i, .045), (x-.95, .46, .012)], RD))
     red += [st("red_tail", [(-3.02, .895, .015), (-3.35, .955, .032), (-3.70, 1.02, .015)], RD), st("red_tail2", [(-2.95, .60, .015), (-3.25, .645, .036), (-3.62, .74, .015)], RD), st("red_wave", [(-1.55, .60, .015), (-1.40, .52, .05), (-1.12, .46, .012)], RD)]
     paints = [grp("black_paint", [grp("shapes", black), *clip(.016, K)]), grp("red_paint", [grp("shapes", red), *clip(.013, RD)])]

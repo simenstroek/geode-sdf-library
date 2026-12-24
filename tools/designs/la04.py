@@ -34,9 +34,9 @@ def prism(n, a, b, rc, y0, y1, c):
 def weave(shape, H, rows, q, sr, amp, cols, stake_c, back_c, floor_t=.03):
     """shape(y) -> a, b, rc. Thin horizontal strands going in front of and behind upright stakes, neighbouring rows shifted."""
     out = []; p = (H-.006)/rows
-    for k in range(3):
-        y = H*(k+.5)/3; a, b, rc = shape(y)
-        out.append(prism(f"back{k}", a-.010, b-.010, max(rc-.010, .02), H*k/3, H*(k+1)/3+.001, back_c))
+    for k in range(5):
+        a, b, rc = shape(H*k/5)
+        out.append(prism(f"back{k}", a-.016, b-.016, max(rc-.016, .02), H*k/5+(.004 if k == 0 else 0), H*(k+1)/5+.001, back_c))
     for i in range(rows):
         y = .006+p*(i+.5); f, T = quarter(*shape(y)); s = -1 if i % 2 else 1; pts = []
         for j in range(4*q+1):
@@ -46,7 +46,7 @@ def weave(shape, H, rows, q, sr, amp, cols, stake_c, back_c, floor_t=.03):
     for k in range(q+1):
         u = k/q; pts = []
         for y in (.012, H*.34, H*.67, H-.004):
-            f, T = quarter(*shape(y)); x, z, nx, nz = f(u); pts.append((x-nx*.001, y, z-nz*.001, sr*.9))
+            f, T = quarter(*shape(y)); x, z, nx, nz = f(u); pts.append((x-nx*.001, y, z-nz*.001, sr*.76))
         out.append(grp(f"stake{k}", [spl("stake", pts, stake_c)], mirror="xz"))
     return out
 def rope_path(n, pts, r, off, turn, c, c2):
@@ -73,8 +73,8 @@ def basket_market():
     S1, S2, SK, BK, RM = "#dcb878", "#c9a264", "#a98548", "#8a6a3a", "#d2ac6c"
     H = .262
     def shape(y):
-        t = y/H; a = .168+.047*t+ (-.016*max(0, 1-y/.05)**2); b = .085+.030*t+(-.014*max(0, 1-y/.05)**2); return a, b, min(b-.004, .062)
-    kids = weave(shape, H, 15, 6, .0102, .0085, [S1, S1, S2], SK, BK)
+        t = y/H; a = .170+.045*t-.006*max(0, 1-y/.04)**2; b = .087+.028*t-.005*max(0, 1-y/.04)**2; return a, b, min(b-.004, .062)
+    kids = weave(shape, H, 15, 5, .0102, .0060, [S1, S1, S2], "#c4a062", BK)
     a, b, rc = shape(H)
     cav = prism("cav", a-.022, b-.022, rc-.018, .03, H+.1, BK); cav["mode"] = "sub"
     rim = rope_path("rim", rim_path(a-.002, b-.002, rc, H+.006, 72), .0125, .0085, .030, RM, S2)
@@ -99,8 +99,8 @@ def basket_laundry():
     S1, S2, SK, BK, RM = "#c08e4a", "#a9763a", "#835a2a", "#6c4a22", "#b98644"
     H = .400
     def shape(y):
-        r = .180+.075*(y/H)-.016*max(0, 1-y/.06)**2; return r, r, r-.002
-    kids = weave(shape, H, 17, 5, .0112, .0095, [S1, S2], SK, BK)
+        r = .178+.077*(y/H)-.007*max(0, 1-y/.05)**2; return r, r, r-.002
+    kids = weave(shape, H, 18, 5, .0112, .0065, [S1, S1, S2], "#a0703a", BK)
     a = shape(H)[0]
     cav = lathe("cav", [0, 0, 0], [[shape(.04)[0]-.028, .034], [a-.024, H], [a-.024, H+.08]], BK, mode="sub")
     rim = rope_path("rim", rim_path(a, a, a-.002, H+.008, 72), .0145, .010, .034, RM, S2)
@@ -109,7 +109,7 @@ def basket_laundry():
     for s in (1, -1):
         pts = [(s*(a-.045), H-.09, -.078), (s*(a-.012), H, -.076)]+[(s*(a+.004+.026*math.sin(math.radians(v))), H+.105*math.sin(math.radians(v)), -.072*math.cos(math.radians(v))) for v in range(20, 161, 20)]+[(s*(a-.012), H, .076), (s*(a-.045), H-.09, .078)]
         handles += rope_path(f"handle{s}", pts, .0125, .009, .028, RM, S2)
-    return ("Mass: a tall round basket widening to the top, hollow, rounded at the foot. Added: seventeen thin willow strands going over and under upright stakes (rows shifted), twisted rope rim and foot, two twisted rope ear handles running down into the wall.",
+    return ("Mass: a tall round basket widening to the top, hollow, rounded at the foot. Added: eighteen thin willow strands going over and under upright stakes (rows shifted), twisted rope rim and foot, two twisted rope ear handles running down into the wall.",
             tags("basket", ["laundry basket", "wicker basket", "hamper", "two handled basket", "storage basket"], {"Wicker": mat("wicker", hollow=True)}, setting=["home", "market"]),
             [L("Wicker", kids+[cav]+rim+handles, .85)])
 
@@ -139,14 +139,16 @@ def stirrup():
     iron = [band_("rim", .006, .020, .16, SIL), side_clip(.150, .068)]
     iron = [grp("frame", iron, mirror="x")]
     wood = [grp("lining", [band_("l", -.012, .022, .14, W), side_clip(.132, .056)], mirror="x"),
-            box("tread", [0, .032, 0], [.20, .034, .138], W, round=.15), box("tread_grain", [0, .050, 0], [.17, .006, .012], WD, mode="sub", repeat=lin(nz=3, sz=.038)),
+            box("tread", [0, .038, 0], [.215, .046, .138], W, round=.15), box("tread_grain", [0, .061, 0], [.17, .006, .012], WD, mode="sub", repeat=lin(nz=3, sz=.038)),
             cyl("bar", [0, .388, 0], .019, .128, W, axis="x"), box("bar_groove", [0, .388, 0], [.004, .06, .06], WD, mode="seam", blend=.004, repeat=lin(nx=2, sx=.076))]
     ears = grp("ears", [cyl("disc", [.072, .392, 0], .033, .078, SIL, axis="z", round=.15), cyl("ring", [.072, .392, .042], .020, .010, SILD, axis="z", mirror="z"),
                         ball("rivet", [.072, .392, .047], .020, SILL, mirror="z")], mirror="x")
     orn = []
-    for i, (x, y, rr) in enumerate([(.142, .088, .015), (.130, .148, .013), (.109, .208, .012), (.092, .254, .011), (.080, .300, .010)]):
-        z = .150/2-(y-.03)*(.150-.068)/2/.36
-        orn += [torus(f"scroll{i}", (x-.004, y, z+.001), rr*.8, .0075, SILL, "xy", a0=40+180*(i % 2), a1=340+180*(i % 2), m=10), ball(f"bud{i}", [x-.004, y, z+.002], .012, SILD)]
+    zf = lambda y: .150/2-(y-.03)*(.150-.068)/2/.36
+    way = [(.140, .070), (.139, .105), (.135, .140), (.121, .172), (.111, .205), (.100, .240), (.090, .272), (.082, .310), (.079, .345)]
+    for k in (1, -1):
+        orn.append(spl(f"vine{k}", [(x+k*(.0065 if i % 2 else -.0065)-.002, y, zf(y), .0055) for i, (x, y) in enumerate(way)], SILL))
+    orn += [ball(f"bud{i}", [way[i][0]-.002, way[i][1], zf(way[i][1])+.001], [.013, .020, .012], SILD) for i in (1, 3, 5, 7)]
     orn = grp("chase", [grp("front", orn, mirror="z")], mirror="x")
     return ("Mass: a bell-shaped stirrup, symmetric. A curved iron band outside a wooden lining, narrowing to the top; a flat wooden tread; a turned wooden bar between two riveted iron ears; chased scrolls on both faces.",
             tags("stirrup", ["saddle stirrup", "riding stirrup", "horse tack"], {"Metal": mat("iron"), "Wood": mat("lumber")}, mount="surface", setting=["farm"], scale=2),
@@ -155,16 +157,16 @@ def stirrup():
 
 # ---------------------------------------------------------------- tooled satchel
 def satchel_tooled():
-    LE, LEF, LED, LES, IR = "#8a4a2a", "#9a5531", "#5c2e19", "#733a20", "#8f9194"
-    ea, eb, ec, ey = .30, .33, .100, .17
+    LE, LEF, LED, LES, IR = "#9a5530", "#ad6439", "#6a361d", "#854527", "#8f9194"
+    ea, eb, ec, ey = .255, .275, .112, .17
     def outline(n, g, col):
         r = .085
-        return grp(n, [box("top", [0, .215, 0], [.36+2*g, .15+2*g, .3], col), box("mid", [0, .09, 0], [.36+2*g-2*r, .18+2*g, .3], col),
+        return grp(n, [box("top", [0, .19, 0], [.36+2*g, .12+2*g, .3], col), box("crown", [0, .25, 0], [.27, .08+2*g, .3], col), cyl("shoulder", [.135, .245, 0], .045+g, .3, col, axis="z", mirror="x"), box("mid", [0, .09, 0], [.36+2*g-2*r, .18+2*g, .3], col),
                        box("side", [0, .13, 0], [.36+2*g, .09, .3], col), cyl("corner", [.18-r, r, 0], r+g, .3, col, axis="z", mirror="x")])
     def pillow(g, col, mode="intersect"): return S("sphere", "bulge", [0, ey, 0], [2*(ea+g), 2*(eb+g), 2*(ec+g)], col, mode=mode)
-    def slab(g, col): return box("depth", [0, .2, 0], [.6, .5, .150+2*g], col, round=.3, mode="intersect")
-    zf = lambda x, y, g: min((ec+g)*math.sqrt(max(0, 1-(x/(ea+g))**2-((y-ey)/(eb+g))**2)), .075+g)
-    body = [outline("o", 0, LE), pillow(0, LE), box("depth", [0, .2, 0], [.6, .5, .150], LE, round=.3, mode="intersect"),
+    def slab(g, col): return box("depth", [0, .2, 0], [.6, .5, .19+2*g], col, round=.8, mode="intersect")
+    zf = lambda x, y, g: min((ec+g)*math.sqrt(max(0, 1-(x/(ea+g))**2-((y-ey)/(eb+g))**2)), .095+g)
+    body = [outline("o", 0, LE), pillow(0, LE), box("depth", [0, .2, 0], [.6, .5, .19], LE, round=.8, mode="intersect"),
             box("floor", [0, -.2, 0], [1, .4, 1], LE, mode="sub"),
             grp("welt", [outline("w", -.016, LED), box("zz", [0, .2, 0], [1, 1, .2], LED, mode="intersect")], mode="seam", blend=.006)]
     def flap_edge(n, g, col, low):
@@ -201,7 +203,7 @@ def satchel_tooled():
         metal.append(grp(f"buckle{sx}", [box("o", [0, 0, 0], [.050, .040, .014], IR, round=.25), box("i", [0, 0, 0], [.030, .022, .05], IR, mode="sub"), box("tongue", [0, .004, .004], [.007, .034, .008], IR)], at=[x, yb, z+.001]))
     loops = []
     for sx in (1, -1):
-        loops.append(grp(f"loop{sx}", [box("o", [0, 0, 0], [.052, .150, .050], LES, round=.7), box("i", [0, -.004, 0], [.08, .112, .016], LED, mode="sub", round=.6)], at=[sx*.112, .345, -.048]))
+        loops.append(grp(f"loop{sx}", [box("o", [0, 0, 0], [.068, .150, .052], LES, round=.7), box("i", [0, -.004, 0], [.09, .112, .018], LED, mode="sub", round=.6)], at=[sx*.112, .345, -.048]))
         straps.append(ball(f"stud{sx}", [sx*.112, .345, -.022], [.022, .022, .014], LED))
     return ("Mass: a soft rounded leather bag, bulging faces, rounded bottom corners, symmetric. A flap shell lies over the front with its rounded edge, tooled rosette, scrolls and border; two straps with buckles; two belt loops standing at the back; a welt seam and a rosette on the body.",
             tags("satchel", ["saddle bag", "leather bag", "tooled bag", "belt pouch", "shoulder bag"], {"Leather": mat("leather", hollow=True), "Leather_flap": mat("leather"), "Metal": mat("iron")}, setting=["farm", "market"],
@@ -261,7 +263,7 @@ def chest_colonial():
 
 # ---------------------------------------------------------------- strap hinge
 def hinge_strap():
-    I, IH, ID = "#575250", "#7a7470", "#3c3937"
+    I, IH, ID = "#6e6560", "#968d86", "#4c4744"
     T = .020; yc = .17
     def nail(n, x, y): return grp(n, [cyl("washer", [x, y, T/2], .017, .008, ID, axis="z"), ball("head", [x, y, T/2+.004], [.026, .026, .018], IH)])
     def poly(n, pts, c, t=T):
@@ -330,11 +332,11 @@ def cart_wood():
         wheels_w.append(wd); wheels_i.append(ir)
     # bed frame, in axle coordinates (z forward)
     k = [box("floor", [0, .10, -.12], [1.04, .06, 1.55], W), box("floor_gaps", [0, .13, -.12], [.014, .02, 1.7], WD, mode="seam", blend=.012, repeat=lin(nx=5, sx=.19))]
-    sides = grp("side", [box(f"plank{i}", [.545, y, -.12], [.045, .125, 1.60], B if i % 2 else WL, round=.08) for i, y in enumerate((.20, .345))] +
-                [box("rail", [.555, .555, -.12], [.05, .085, 1.66], WL, round=.15),
-                 grp("stakes", [box("stake", [0, 0, 0], [.07, .60, .075], W, round=.12)], at=[.575, .34, -.12], repeat=lin(nz=4, sz=.50))], mirror="x")
+    sides = grp("side", [box(f"plank{i}", [.545, y, -.12], [.045, .125, 1.60], B if i % 2 else WL, round=.08) for i, y in enumerate((.20, .36, .52))] +
+                [box("rail", [.555, .70, -.12], [.055, .09, 1.68], WL, round=.15),
+                 grp("stakes", [box("stake", [0, 0, 0], [.07, .80, .075], W, round=.12)], at=[.575, .46, -.12], repeat=lin(nz=4, sz=.50))], mirror="x")
     k += [sides]
-    for i, y in enumerate((.20, .345, .49)):
+    for i, y in enumerate((.20, .36, .52)):
         k.append(box(f"front{i}", [0, y, .655], [1.10, .125, .045], B if i % 2 else WL, round=.08))
     k += [box("tail", [0, .20, -.895], [1.10, .125, .045], B, round=.08), box("cross", [0, .075, .66], [1.20, .08, .09], W), box("cross_b", [0, .075, -.86], [1.20, .08, .09], W),
           grp("shafts", [box("shaft", [.40, .035, .55], [.085, .085, 3.0], W, round=.3), box("tip_band", [.40, .035, 2.02], [.098, .098, .07], WD, round=.2)], mirror="x"),
@@ -405,10 +407,11 @@ def capital_colonial():
                        box("rib", [0, -.01, .040], [.016, h*.95, .03], STD, mode="sub"),
                        box("vein", [.036, 0, .040], [.011, h*.55, .025], STD, mode="sub", rotate=[0, 0, -32]),
                        box("vein2", [-.036, 0, .040], [.011, h*.55, .025], STD, mode="sub", rotate=[0, 0, 32]),
+                       cyl("notch", [w*.52, h*.12, 0], w*.14, .2, STD, axis="z", mode="sub", mirror="x"), cyl("notch2", [w*.45, -h*.20, 0], w*.12, .2, STD, axis="z", mode="sub", mirror="x"),
                        ], at=[0, ym-y0, (r0+r1)/2+.008], rotate=[round(tilt, 1), 0, 0])
     def acanthus(n, y0, h, r0, r1, w, turn):
         lf = leaf("leaf", y0, h, r0, r1, w)
-        tip = grp("tip", [S("sphere", "curl", [0, h*.98, r1+.035], [w*.72, .075, .12], STL), box("tc", [0, h*.98, r1+.09], [.014, .1, .07], STD, mode="sub")])
+        tip = grp("tip", [S("sphere", "curl", [0, h*.97, r1+.045], [w*.70, .085, .15], STL), box("tc", [0, h*.97, r1+.115], [.014, .1, .07], STD, mode="sub")])
         return grp(n, [grp("t", [lf, tip], rotate=[0, turn, 0])], at=[0, y0, 0], repeat=rad(8, 0))
     k += [acanthus("low", .265, .185, .215, .235, .185, 0), acanthus("high", .29, .31, .205, .262, .165, 22.5)]
     def volute(n):
@@ -421,7 +424,7 @@ def capital_colonial():
         x = s*.045
         vol += [grp(f"groove{s}", [cyl("o", [x, .628, .383], .074, .022, STD, axis="x"), cyl("i", [x, .636, .378], .052, .05, STD, axis="x", mode="sub")], mode="sub"),
                 grp(f"groove_in{s}", [cyl("o", [x, .630, .381], .034, .022, STD, axis="x"), cyl("i", [x, .636, .378], .016, .05, STD, axis="x", mode="sub")], mode="sub")]
-    corner = grp("volute", [cyl("disc", [0, .632, .383], .107, .09, STL, axis="x", round=.08), *vol,
+    corner = grp("volute", [cyl("disc", [0, .622, .386], .118, .092, STL, axis="x", round=.08), *vol,
                             spl("stalk", [(0, .45, .235, .030), (0, .58, .275, .034), (0, .70, .335, .034), (0, .722, .40, .030)], ST), ball("eye", [.045, .634, .380], .032, STL), ball("eye2", [-.045, .634, .380], .032, STL)])
     k += [grp("corners", [grp("c", [corner], rotate=[0, 45, 0])], repeat=rad(4, 0))]
     abacus = grp("abacus", [box("under", [0, .752, 0], [.72, .062, .72], ST, round=.05), box("slab", [0, .828, 0], [.82, .092, .82], STL, round=.02),
