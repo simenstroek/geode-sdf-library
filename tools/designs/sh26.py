@@ -7,7 +7,7 @@ from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, almond, L
 from kr01 import nspline, turned, spl
 from he16 import up
 
-FUN, TYPES, SC = {}, {}, {"gong_hand": .95}
+FUN, TYPES, SC = {}, {}, {"gong_hand": .95, "sticks_fortune": .96, "knot_tassel": .96, "jar_ginger": .93}
 def design(p):
     def f(fn):
         t = p.split("/")[-1]; TYPES[t] = "chinese/props/"+p; FUN[t] = fn; return fn
@@ -380,11 +380,12 @@ def bed_canopy():
             return B(nm, a, b, c, d, w-t/2, w+t/2, col, .12) if axis == "x" else B(nm, w-t/2, w+t/2, c, d, a, b, col, .12)
         span = u1-u0; m = max(1, round(span/.5)); cw = span/m; h = y1-y0
         k = [bx("top", u0, u1, y1-.03, y1+.035, .062, C), bx("bottom", u0, u1, y0, y0+.048, .056, C)]
-        for i in range(m+1): k.append(bx(f"stile{i}", u0+cw*i-.025, u0+cw*i+.025, y0, y1, .058, C))
-        for i in range(m):
-            a, b = u0+cw*i, u0+cw*(i+1); mu = (a+b)/2; my = (y0+y1)/2; s = .044
-            k += [bx(f"ra{i}", mu-.1, mu+.1, my+.07, my+.07+s), bx(f"rb{i}", mu-.1, mu+.1, my-.07-s, my-.07), bx(f"rc{i}", mu-.1, mu-.1+s, my-.1, my+.1), bx(f"rd{i}", mu+.1-s, mu+.1, my-.1, my+.1),
-                  bx(f"l{i}", a, mu-.08, my-s/2, my+s/2), bx(f"r{i}", mu+.08, b, my-s/2, my+s/2), bx(f"u{i}", mu-s/2, mu+s/2, my+.09, y1), bx(f"d{i}", mu-s/2, mu+s/2, y0, my-.09)]
+        def rp(nm, x0_, x1_, c_, d_, t=.046, col=CL):
+            q = bx(nm, x0_, x1_, c_, d_, t, col); q["repeat"] = lin(m, 1, 1, cw, 0, 0) if axis == "x" else lin(1, 1, m, 0, 0, cw); return q
+        q = bx("stile", (u0+u1)/2-.025, (u0+u1)/2+.025, y0, y1, .058, C); q["repeat"] = lin(m+1, 1, 1, cw, 0, 0) if axis == "x" else lin(1, 1, m+1, 0, 0, cw); k.append(q)
+        mu = (u0+u1)/2; my = (y0+y1)/2; s = .044; a, b = mu-cw/2, mu+cw/2
+        k += [rp("ra", mu-.1, mu+.1, my+.07, my+.07+s), rp("rb", mu-.1, mu+.1, my-.07-s, my-.07), rp("rc", mu-.1, mu-.1+s, my-.1, my+.1), rp("rd", mu+.1-s, mu+.1, my-.1, my+.1),
+              rp("l", a, mu-.08, my-s/2, my+s/2), rp("r", mu+.08, b, my-s/2, my+s/2), rp("u", mu-s/2, mu+s/2, my+.09, y1), rp("d", mu-s/2, mu+s/2, y0, my-.09)]
         return grp(n, k)
     rails = [lattice("back", -hx+.04, hx-.04, .56, .98, "x", -hz+.04),
              grp("sides", [lattice("side", -hz+.04, hz-.04, .56, .98, "z", hx-.04)], mirror="x"),

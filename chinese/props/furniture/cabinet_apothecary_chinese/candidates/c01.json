@@ -1,0 +1,557 @@
+{
+ "about": "Mass: a square hardwood case under an overhanging top, on bracket feet with a shaped apron. Cut: sixteen drawer bays between shelves and stiles, sunk side panels. Added: sixteen drawers with stepped fronts and brass plate pulls.",
+ "tags": {
+  "schema": 1,
+  "is": "cabinet",
+  "aka": [
+   "apothecary cabinet",
+   "medicine chest",
+   "drawers",
+   "chest of drawers",
+   "herb cabinet"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "hollow": true,
+    "finish": [
+     "lacquered"
+    ]
+   },
+   "Wood_drawers": {
+    "material": "lumber",
+    "hollow": true,
+    "finish": [
+     "lacquered"
+    ]
+   },
+   "Brass_drawers": {
+    "material": "brass"
+   }
+  },
+  "parts": {
+   "drawers": {
+    "layers": [
+     "Wood_drawers",
+     "Brass_drawers"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.0,
+     0.5375,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "setting": [
+   "home",
+   "shop"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.535,
+      0.0
+     ],
+     "size": [
+      0.9,
+      0.85,
+      0.42
+     ],
+     "color": "#6d3f25",
+     "round": 0.02,
+     "blend": 0
+    },
+    {
+     "name": "well",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.5375,
+      0.065
+     ],
+     "size": [
+      0.81,
+      0.785,
+      0.49
+     ],
+     "color": "#3a2011",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "shelves",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.19624999999999998,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "sh",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5375,
+        0.0
+       ],
+       "size": [
+        0.8300000000000001,
+        0.026,
+        0.40499999999999997
+       ],
+       "color": "#6d3f25",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stiles",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.2025,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "st",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5375,
+        0
+       ],
+       "size": [
+        0.026,
+        0.7849999999999999,
+        0.40499999999999997
+       ],
+       "color": "#6d3f25",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "top",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.9775,
+      0.005
+     ],
+     "size": [
+      0.97,
+      0.045,
+      0.47
+     ],
+     "color": "#82502f",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "top_under",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.9475,
+      0.001
+     ],
+     "size": [
+      0.93,
+      0.025,
+      0.442
+     ],
+     "color": "#6d3f25",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "base_rail",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.118,
+      0.002
+     ],
+     "size": [
+      0.924,
+      0.04,
+      0.44
+     ],
+     "color": "#82502f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "feet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.4115,
+        0.055,
+        0.1715
+       ],
+       "size": [
+        0.093,
+        0.11,
+        0.093
+       ],
+       "color": "#6d3f25",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "foot_curve",
+       "brush": "cylinder",
+       "at": [
+        0.352,
+        0.0,
+        0.21
+       ],
+       "size": [
+        0.084,
+        0.2,
+        0.084
+       ],
+       "color": "#3a2011",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "apron",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.089,
+      0.193
+     ],
+     "size": [
+      0.78,
+      0.042,
+      0.026
+     ],
+     "color": "#6d3f25",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "apron_cut",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "c",
+       "brush": "cylinder",
+       "at": [
+        0.19,
+        0.055,
+        0.21
+       ],
+       "size": [
+        0.056,
+        0.2,
+        0.056
+       ],
+       "color": "#3a2011",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "apron_mid",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0685,
+      0.21
+     ],
+     "size": [
+      0.38,
+      0.013,
+      0.04
+     ],
+     "color": "#3a2011",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "side_panel",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "p",
+       "brush": "cube",
+       "at": [
+        0.459,
+        0.5325,
+        0.0
+       ],
+       "size": [
+        0.042,
+        0.735,
+        0.32
+       ],
+       "color": "#3a2011",
+       "round": 0.03,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_drawers",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "drawers",
+     "at": [
+      0,
+      0.5375,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       4,
+       1
+      ],
+      "steps": [
+       0.2025,
+       0.19624999999999998,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "tray",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        -0.002
+       ],
+       "size": [
+        0.17850000000000002,
+        0.17225,
+        0.368
+       ],
+       "color": "#6d3f25",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "front",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.188
+       ],
+       "size": [
+        0.18450000000000003,
+        0.17825,
+        0.032
+       ],
+       "color": "#82502f",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "field_cut",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.206
+       ],
+       "size": [
+        0.14250000000000002,
+        0.13624999999999998,
+        0.012
+       ],
+       "color": "#3a2011",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "field",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.19799999999999998
+       ],
+       "size": [
+        0.12450000000000001,
+        0.11824999999999998,
+        0.012
+       ],
+       "color": "#82502f",
+       "round": 0.1,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass_drawers",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "pulls",
+     "at": [
+      0,
+      0.5375,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       4,
+       1
+      ],
+      "steps": [
+       0.2025,
+       0.19624999999999998,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.207
+       ],
+       "size": [
+        0.054,
+        0.012,
+        0.054
+       ],
+       "color": "#b08d3f",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.22
+       ],
+       "size": [
+        0.03,
+        0.03,
+        0.028
+       ],
+       "color": "#3c342a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "pin",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.23399999999999999
+       ],
+       "size": [
+        0.012,
+        0.012,
+        0.01
+       ],
+       "color": "#cfa954",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
