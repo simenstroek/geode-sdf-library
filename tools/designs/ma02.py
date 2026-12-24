@@ -215,8 +215,318 @@ def bailer_tata():
     tags = {"schema": 1, "is": "bailer", "aka": ["tata", "canoe bailer", "scoop", "wooden scoop", "boat bailer"], "mount": "held", "layers": {"Wood": {"material": "lumber", "finish": ["carved"]}}}
     return "props/travel", about, tags, [L("Wood", [grp("Tata", out+[hollow]), rim, thwart, *bar], .55)]
 
+# ================================================================ part 2
+from he03 import weave
+RED, REDD, REDL = "#8c4c2e", "#4c2414", "#ab6840"
+def poly(n, pts, r, c, curv=1, **k): return {**sline(n, [(x, y, z, r) for x, y, z in pts], c, **k), "curvature": curv}
+def lid_parts(*layers): return {"lid": {"layers": list(layers), "joint": "loose"}}
+
+def bench_carved():
+    Lx, W_, y0, T = 1.44, .36, .075, .085; top = y0+T
+    plank = grp("plank", [box("board", [0, y0+T/2, 0], [Lx, T, W_], RED, round=.06),
+                          cyl("sides", [0, y0+T/2, 0], 1, 1, RED, mode="intersect")])
+    plank["children"][1] = S("cylinder", "sides", [0, y0+T/2, 0], [2.30, 1, .74], RED, mode="intersect", blend=.008)
+    plank["children"][0]["size"] = [Lx, T, .42]
+    g = lambda n, x, z, l, a, w=.020: box(n, [x, top, z], [l, .036, w], REDD, rotate=[0, a, 0])
+    cuts = []
+    for i, x in enumerate((.135, .385)):     # panel borders (right half)
+        cuts.append(box(f"border{i}", [x, top, 0], [.020, .036, .6], REDD))
+    cuts += [box("border2", [.62, top, 0], [.020, .036, .6], REDD)]
+    # middle: rows of chevrons
+    for j, z in enumerate((-.095, -.033, .029, .091)):
+        cuts += [g(f"ch{j}a", .034, z+.008, .078, 32, .018), g(f"ch{j}b", .098, z+.008, .078, -32, .018)]
+    # second panel: pierced diamonds
+    cuts += [g("d0", .2175, .0575, .165, 41), g("d1", .3025, .0575, .165, -41), g("d2", .2175, -.0575, .165, -41), g("d3", .3025, -.0575, .165, 41),
+             box("pierce", [.26, y0+T/2, 0], [.078, .3, .078], REDD, rotate=[0, 45, 0]), box("tri", [.26, y0+T/2, .125], [.052, .3, .052], REDD, rotate=[0, 45, 0], mirror="z")]
+    for j, x in enumerate((.43, .49, .55)):
+        cuts += [g(f"end{j}a", x, .062, .15, 62, .018), g(f"end{j}b", x, -.062, .15, -62, .018)]
+    zig = grp("side_zig", [box("z0", [.026, y0+T/2, .17], [.075, .018, .09], REDD, rotate=[0, 0, 36]), box("z1", [.078, y0+T/2, .17], [.075, .018, .09], REDD, rotate=[0, 0, -36])], at=[.29, 0, 0], repeat=lin(nx=6, sx=.104), mode="sub")
+    carve = grp("carve", cuts+[zig], mode="sub", mirror="x")
+    feet = [box("foot", [.56, .045, 0], [.10, .09, .29], RED, round=.12, mirror="x"), box("foot_notch", [.56, 0, 0], [.2, .05, .10], REDD, mode="sub", round=.3, mirror="x")]
+    about = "Mass: one long plank, its long edges bowed, on two cross blocks. Cut: panel borders, rows of chevrons in the middle, pierced diamonds beside it, herringbone at the ends, a zigzag along the sides, a notch under each block. Mirror x."
+    tags = {"schema": 1, "is": "bench", "aka": ["carved plank", "low seat", "carved board", "papa"], "mount": "ground", "layers": {"Wood": CARVED}}
+    return "props/furniture", about, tags, [L("Wood", [grp("feet", feet), plank, carve], .65)]
+
+def raft_float():
+    c, c2, cd, T = "#7d5533", "#8e6440", "#3f2815", .06
+    ws = [(-.190, .092, .76, .02), (-.095, .093, .90, -.015), (0, .093, .84, .012), (.095, .093, .93, -.01), (.190, .092, .72, .015)]
+    planks = [box(f"plank{i}", [dx, T/2+(.004 if i % 2 else 0), z], [ln, T, w], c if i % 2 else c2, round=.12) for i, (z, w, ln, dx) in enumerate(ws)]
+    outline = [S("cylinder", "ends", [0, T/2, 0], [.97, .3, .63], c, mode="intersect")]
+    splits = grp("splits", [box(f"split{i}", [x, T/2, z], [.15, .2, .012], cd, rotate=[0, a, 0]) for i, (x, z, a) in enumerate([(.43, -.135, 4), (.44, .05, -5), (-.42, -.045, 6), (-.44, .14, -3), (.40, .16, 7), (-.43, -.16, -6)])], mode="sub")
+    def lash(x):
+        turns = grp("turns", [box("out", [0, T/2+.003, 0], [.020, T+.040, .50], "#b0905c", round=.5), box("in", [0, T/2+.003, 0], [.1, T+.002, .462], "#b0905c", mode="sub", round=.2)], repeat=lin(nx=3, sx=.022))
+        return grp("lash", [turns], at=[x, 0, 0])
+    cleats = grp("cleats", [box("stick", [.21, T+.034, .12], [.115, .026, .030], c2, round=.5, rotate=[0, 6, 0]), box("stick2", [.21, T+.034, -.12], [.115, .026, .030], c2, round=.5, rotate=[0, -8, 0])], mirror="x")
+    about = "Mass: five planks of uneven length side by side, their ends clipped to one bowed outline. Cut: gaps between them, splits running in from the ends. Added: two rope lashings of three turns, a toggle stick under each turn end."
+    tags = {"schema": 1, "is": "raft", "aka": ["float", "plank float", "mokihi", "fishing float", "lashed planks"], "mount": "water", "layers": {"Wood": {"material": "lumber"}, "Rope": {"material": "rope"}}}
+    return "props/fishing", about, tags, [L("Wood", [grp("Planks", planks+outline+[splits]), cleats], .75), L("Rope", [lash(-.21), lash(.21)], .9)]
+
+def rel_spiral(n, cx, cy, r, z, a0, hand, t=.0115, c=REDL, turns=1.6, **k):
+    return sline(n, [(x, y, z, t*(1-.12*i/20)) for i, (x, y) in enumerate(spiral(cx, cy, r, r*.14, turns, a0, hand, 11))], c, **k)
+def box_waka_huia():
+    a, b, y0, y1 = .235, .135, .065, .245; yc = (y0+y1)/2
+    body = [box("box", [0, yc, 0], [2*a, y1-y0, 2*b], RED, round=.03),
+            box("front_field", [0, yc, b], [2*a-.055, y1-y0-.04, .024], REDD, mode="sub", mirror="z"),
+            box("end_field", [a, yc, 0], [.024, y1-y0-.04, 2*b-.055], REDD, mode="sub", mirror="x"),
+            box("cavity", [0, y1, 0], [2*a-.07, .28, 2*b-.07], REDD, mode="sub", round=.04)]
+    z = b-.010
+    front = [rel_spiral("big", .128, yc, .062, z, 180, -1), rel_spiral("small", .040, yc-.028, .034, z, 90, 1),
+             sline("sweep", [(x, y, z, r) for x, y, r in ((.012, yc+.062, .011), (.045, yc+.028, .013), (.085, yc+.060, .012), (.128, yc+.063, .0115))], REDL),
+             sline("tail", [(x, y, z, r) for x, y, r in ((.185, yc-.062, .010), (.200, yc-.020, .012), (.207, yc+.040, .011))], REDL)]
+    mid = sline("spine", [(0, y0+.02, z, .013), (0, y1-.02, z, .013)], REDL)
+    fr = grp("front", [grp("half", front, mirror="x"), mid], mirror="z")
+    end = grp("ends", [grp("turned", [rel_spiral("e0", .042, yc+.018, .042, a-.010, 0, 1), rel_spiral("e1", -.042, yc-.022, .042, a-.010, 180, 1)], rotate=[0, 90, 0])], mirror="x")
+    feet = [box("foot", [a-.032, .040, b-.030], [.064, .085, .06], RED, mirror="xz", round=.1), box("toe", [a-.012, .014, b-.030], [.062, .028, .06], RED, mirror="xz", round=.2),
+            box("skirt", [0, y0+.004, 0], [2*a+.012, .022, 2*b+.012], REDL, round=.3), box("skirt_in", [0, y0, 0], [2*a-.08, .03, 2*b-.08], RED, mode="sub")]
+    ly = y1+.024
+    lid = [box("lid", [0, ly, 0], [2*a+.036, .048, 2*b+.036], RED, round=.12), box("lid_lip", [0, y1-.008, 0], [2*a-.076, .03, 2*b-.076], RED),
+           box("lid_field", [0, ly+.024, 0], [2*a-.03, .020, 2*b-.03], REDD, mode="sub"),
+           box("diamond", [0, ly+.014, 0], [.135, .016, .135], REDL, rotate=[0, 45, 0]), box("diamond_cut", [0, ly+.024, 0], [.092, .016, .092], REDD, rotate=[0, 45, 0], mode="sub")]
+    yl = ly+.013
+    top = [{**sline("lid_sp", [(x, yl, y, .0115) for x, y in spiral(.162, .050, .052, .008, 1.6, 180, -1, 11)], REDL), "mirror": "xz"},
+           {**sline("lid_arm", [(x, yl, y, .0105) for x, y in ((.110, .050), (.095, .088), (.055, .110), (.012, .112))], REDL), "mirror": "xz"}]
+    knob = [box("knob_base", [0, ly+.030, 0], [.085, .030, .055], REDL, round=.2), cyl("knob", [0, ly+.046, 0], .030, .085, RED, axis="x", round=.35)]
+    about = "Mass: a square-cornered box on four stepped feet with a skirt, and a loose lid with a lip. Cut: cavity, a sunk field on every side and on the lid. Added: raised double spirals and sweeps in the fields, a framed diamond and a bar knob on the lid. Mirror x and z."
+    tags = {"schema": 1, "is": "box", "aka": ["waka huia", "treasure box", "feather box", "carved chest", "jewellery box"], "style": ["ornate"], "mount": "surface",
+            "layers": {"Wood": CARVED, "Wood_lid": CARVED}, "parts": lid_parts("Wood_lid")}
+    return "props/containers", about, tags, [L("Wood", [grp("Body", body+[fr, end]), grp("Feet", feet)], .55), L("Wood_lid", [grp("Lid", lid+top+knob)], .55)]
+
+def box_papahou():
+    a, b, y0, y1 = .27, .16, 0, .17; yc = (y0+y1)/2+.004
+    ell = lambda n, da, y, h, c, **k: S("cylinder", n, [0, y, 0], [2*(a+da), h, 2*(b+da)], c, **k)
+    # arc length round the ellipse, from the front
+    ts = [math.pi/2-2*math.pi*i/400 for i in range(401)]; acc = [0]
+    for p, q in zip(ts, ts[1:]): acc.append(acc[-1]+math.hypot(a*(math.cos(q)-math.cos(p)), b*(math.sin(q)-math.sin(p))))
+    P = acc[-1]
+    def wall(u, y, off):
+        u %= P; i = next(i for i in range(400) if acc[i+1] >= u); t = ts[i]+(ts[i+1]-ts[i])*(u-acc[i])/(acc[i+1]-acc[i])
+        nx, nz = b*math.cos(t), a*math.sin(t); l = math.hypot(nx, nz)
+        return (a*math.cos(t)+nx/l*off, y, b*math.sin(t)+nz/l*off)
+    N = 6; step = P/N; car = []
+    for i in range(N):
+        u = i*step
+        for j, (du, a0, hand) in enumerate(((-.047, 180, -1), (.047, 0, 1))):
+            car.append(sline(f"w{i}_{j}", [(*wall(u+x, y, -.001), .0115) for x, y in spiral(du, yc, .046, .007, 1.55, a0, hand, 11)], REDL))
+        car.append(sline(f"j{i}", [(*wall(u+x, y, -.001), .0105) for x, y in ((-.047, yc+.046), (0, yc+.018), (.047, yc+.046))], REDL))
+        car.append(sline(f"v{i}", [(*wall(u+step/2, y, -.002), .012) for y in (y0+.03, yc, y1-.024)], REDL))
+    body = [ell("wall", 0, (y0+y1)/2, y1-y0, RED, round=.04), ell("field", .03, yc, y1-y0-.052, REDD, mode="sub"), ell("core", -.011, yc, y1-y0-.046, REDD),
+            ell("cavity", -.034, y1, 2*(y1-.028), REDD, mode="sub")]
+    ly = y1+.024
+    lid = [ell("lid", .012, ly, .048, RED, round=.2), ell("lip", -.037, y1-.008, .03, RED),
+           grp("lid_field", [ell("o", -.014, ly+.024, .022, REDD), ell("i", -.026, ly+.024, .05, REDD, mode="sub")], mode="sub"),
+           grp("diamond", [box("o", [0, 0, 0], [.15, .016, .15], REDL, rotate=[0, 45, 0]), box("i", [0, 0, 0], [.10, .05, .10], REDD, rotate=[0, 45, 0], mode="sub")], at=[0, ly+.026, 0])]
+    yl = ly+.022
+    top = [{**sline("lid_sp", [(x, yl, y, .0115) for x, y in spiral(.165, .034, .056, .008, 1.6, 180, -1, 11)], REDL), "mirror": "xz"},
+           {**sline("lid_arm", [(x, yl, y, .0105) for x, y in ((.109, .034), (.092, .085), (.055, .112), (.012, .118))], REDL), "mirror": "xz"}]
+    cord = [poly(f"cord{i}", [(x, y1-.055, b+.006), (x, y1-.01, b+.012), (x, ly+.020, b+.016), (x, ly+.030, b-.012), (x, ly+.025, b-.05)], .010, "#b0905c") for i, x in enumerate((-.016, .004))]
+    cord.append(cyl("knot", [-.006, y1-.008, b+.018], .014, .05, "#8f7246", axis="x", round=.7))
+    about = "Mass: an oval box with a loose lid. Cut: cavity, a sunk band round the wall, a ring groove and field on the lid. Added: paired spirals round the whole wall with ribs between, a framed diamond and spirals on the lid, a cord tie over the front."
+    tags = {"schema": 1, "is": "box", "aka": ["papahou", "treasure box", "oval box", "carved box", "trinket box"], "style": ["ornate"], "mount": "surface",
+            "layers": {"Wood": CARVED, "Wood_lid": CARVED, "Rope_lid": {"material": "rope"}}, "parts": lid_parts("Wood_lid", "Rope_lid")}
+    return "props/containers", about, tags, [L("Wood", [grp("Body", body+car)], .5), L("Wood_lid", [grp("Lid", lid+top)], .5), L("Rope_lid", cord, .9)]
+
+# ---------------------------------------------------------------- gourds
+def smooth_prof(pts, m=4): return [(max(0, r), y) for r, y in smooth(pts, m)]
+def radius_at(prof, y):
+    for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
+        if y0 <= y <= y1: return r0+(r1-r0)*(y-y0)/max(1e-9, y1-y0)
+    return prof[-1][0]
+def on_gourd(prof, a, y, off):
+    r = radius_at(prof, y)+off; return (r*math.sin(a), y, r*math.cos(a))
+def thin(prof, n=21):
+    idx = sorted({round(i*(len(prof)-1)/n) for i in range(n+1)}); out = []
+    for i in idx:
+        r, y = prof[i]
+        if not out or y > out[-1][1]+.0005: out.append([rnd(r), rnd(y)])
+    return out
+def twist(n, path, off, r, turns, colors, m=None):
+    """Two-strand twisted cord along path(t) -> (point, side vector, up vector), t 0..1."""
+    m = m or int(turns*5); out = []
+    for k, c in enumerate(colors):
+        pts = []
+        for i in range(m+1):
+            t = i/m; p, s1, s2 = path(t); ph = 2*math.pi*turns*t+k*math.pi
+            pts.append(tuple(p[j]+off*(math.cos(ph)*s1[j]+math.sin(ph)*s2[j]) for j in range(3)))
+        out.append(poly(f"{n}{k}", pts, r, c))
+    return out
+
+def gourd_netted():
+    G, GD = "#b3702f", "#6e3f16"; R1, R2 = "#c8ab74", "#a98b55"
+    prof = smooth_prof([(0, 0), (.072, .004), (.122, .040), (.142, .105), (.132, .170), (.098, .222), (.056, .258), (.040, .290), (.038, .320), (.047, .342), (.046, .350)], 4)
+    pl = thin(prof); body = [lathe("gourd", [0, 0, 0], pl, G), cyl("mouth", [0, .35, 0], .027, .09, GD, mode="sub")]
+    y0, y1, N = .030, .225, 7; net = []
+    for i in range(N):
+        for h in (1, -1):
+            net.append(poly(f"net{i}_{h+1}", [on_gourd(prof, 2*math.pi*(i+h*1.5*k/10)/N, y0+(y1-y0)*k/10, .005) for k in range(11)], .0100, R1 if h == 1 else R2))
+    for j, y in enumerate((y0, y1)):
+        net.append(poly(f"ring{j}", [on_gourd(prof, 2*math.pi*k/24, y, .006) for k in range(25)], .0115, R2))
+    for k in (1, 2):               # knots where the cords cross
+        y = y0+(y1-y0)*k/3; r = radius_at(prof, y)+.010
+        net.append(cyl(f"knots{k}", [0, y, 0], .0135, .022, R2, round=.9, repeat=rad(N, r)) if False else grp(f"knots{k}", [ball("knot", [0, 0, 0], .030, R2)], at=[0, y, 0], repeat=rad(N, r), rotate=[0, 0 if k % 2 == 0 else 180/N, 0]))
+    def handle(t):
+        a = math.pi*t; r = radius_at(prof, y1)+.006
+        x = -r*math.cos(a); y = y1+.225*math.sin(a)**.75
+        return (x, y, 0), (0, 0, 1), (math.cos(a), -math.sin(a), 0)
+    cord = twist("handle", handle, .0075, .0105, 9, (R1, R2))
+    about = "Mass: one smooth lathe gourd with a short flared neck. Cut: the mouth. Added: a net of cords spiralling both ways between two rings, knots where they cross, a twisted rope handle over the top."
+    tags = {"schema": 1, "is": "gourd", "aka": ["netted gourd", "water gourd", "calabash", "water bottle", "hue"], "mount": "ground",
+            "layers": {"Gourd": {"material": "gourd", "hollow": True, "finish": ["polished"]}, "Rope": {"material": "rope"}}}
+    return "props/containers", about, tags, [L("Gourd", [grp("Body", body)], .3), L("Rope", net+cord, .9)]
+
+def gourd_carved():
+    G, GD = "#b8742f", "#7c461c"
+    prof = smooth_prof([(0, 0), (.070, .004), (.115, .038), (.132, .095), (.122, .150), (.090, .195), (.060, .232), (.058, .262), (.078, .295), (.079, .325), (.060, .358), (.030, .378), (0, .384)], 4)
+    body = [lathe("gourd", [0, 0, 0], thin(prof), G)]
+    def groove(n, pts, r=.0102, deep=.0042):     # pts (arc length from the panel middle at radius .125, y)
+        return [sline(f"{n}_{q}", [(*on_gourd(prof, q*math.pi/2+u/.125, y, r-deep), r) for u, y in pts], GD, mode="sub") for q in range(4)]
+    cuts = []
+    for n, y in (("lo", .030), ("hi", .178)):
+        cuts.append(poly(f"border_{n}", [on_gourd(prof, 2*math.pi*k/36, y, .0050) for k in range(37)], .0105, GD, mode="sub"))
+    s1 = spiral(-.036, .116, .048, .006, 1.7, 90, 1, 12); s2 = spiral(.040, .092, .048, .006, 1.7, 270, 1, 12)
+    cuts += groove("sp1", s1)+groove("sp2", s2)
+    cuts += groove("flow1", [(-.084, .060), (-.070, .047), (-.040, .044), (-.010, .052), (.000, .072)])+groove("flow2", [(.084, .150), (.072, .164), (.040, .167), (.008, .158), (-.004, .138)])
+    cuts += [sline(f"div{q}", [(*on_gourd(prof, q*math.pi/2+math.pi/4, y, .0050), .0102) for y in (.035, .07, .105, .14, .175)], GD, mode="sub") for q in range(4)]
+    stem = [sline("stem", [(0, .372, 0, .020), (.002, .400, 0, .015), (.012, .424, 0, .012), (.032, .436, 0, .0105), (.048, .428, 0, .010)], "#8d6a35"), cyl("scar", [0, .378, 0], .026, .012, "#8d6a35", round=.5)]
+    about = "Mass: one double-bulbed lathe gourd with its dried curled stem. Cut: two borders round the belly, four panels divided by lines, each with a pair of interlocking spirals and flowing lines, all following the surface."
+    tags = {"schema": 1, "is": "gourd", "aka": ["carved gourd", "hue", "calabash", "decorated gourd", "bottle gourd"], "mount": "ground", "layers": {"Gourd": {"material": "gourd", "hollow": True, "finish": ["carved", "polished"]}}}
+    return "props/containers", about, tags, [L("Gourd", [grp("Body", body+cuts), *stem], .3)]
+
+# ---------------------------------------------------------------- woven things
+def rrect(a, b, c):
+    ex, ez, q = a-c, b-c, math.pi*c/2
+    segs = [(ex, lambda d: (d, b, 0, 1)), (q, lambda d: (ex+c*math.sin(d/c), ez+c*math.cos(d/c), math.sin(d/c), math.cos(d/c))), (2*ez, lambda d: (a, ez-d, 1, 0)),
+            (q, lambda d: (ex+c*math.cos(d/c), -ez-c*math.sin(d/c), math.cos(d/c), -math.sin(d/c))), (2*ex, lambda d: (ex-d, -b, 0, -1)),
+            (q, lambda d: (-ex-c*math.sin(d/c), -ez-c*math.cos(d/c), -math.sin(d/c), -math.cos(d/c))), (2*ez, lambda d: (-a, -ez+d, -1, 0)),
+            (q, lambda d: (-ex-c*math.cos(d/c), ez+c*math.sin(d/c), -math.cos(d/c), math.sin(d/c))), (ex, lambda d: (-ex+d, b, 0, 1))]
+    P = sum(l for l, _ in segs)
+    def at(u):
+        u %= P
+        for l, f in segs:
+            if u <= l: return f(u)
+            u -= l
+        return segs[-1][1](segs[-1][0])
+    return at, P
+def prism_rr(n, y0, y1, a, b, c, col, **k):
+    h = y1-y0; y = (y0+y1)/2
+    return grp(n, [box("x", [0, y, 0], [2*a, h, 2*(b-c)], col), box("z", [0, y, 0], [2*(a-c), h, 2*b], col), cyl("corner", [a-c, y, b-c], c, h, col, mirror="xz")], **k)
+def checks(n, w, h, s_, cols, t=.015):
+    """A flat panel (x, y about the middle, face at z = 0) plaited at 45 degrees: flat squares, the two strip directions in two shades and heights."""
+    m = int(math.hypot(w, h)/(2*s_))+2; k = .7071; out = []
+    for i, (du, dv, q) in enumerate(((0, 0, 0), (1, 1, 0), (1, 0, 1), (0, 1, 1))):
+        du, dv = (du-.5)*s_, (dv-.5)*s_
+        out.append({"name": f"tile{i}", "brush": "cube", "at": [rnd((du-dv)*k), rnd((du+dv)*k), 0], "size": [rnd(s_*.88), rnd(s_*.88), t-.006*q], "rotate": [0, 0, 45],
+                    "repeat": lin(nx=m, ny=m, sx=2*s_, sy=2*s_), "color": cols[q], "round": .12, "blend": 0})
+    return grp(n, out+[box("clip", [0, 0, 0], [w, h, .06], cols[0], mode="intersect")])
+def plait(n, a, b, c, y0, y1, s_, cols):
+    y, h = (y0+y1)/2, y1-y0
+    front = grp(n+"_fb", [checks("face", 2*a-c, h, s_, cols)], at=[0, y, b], mirror="z")
+    side = grp(n+"_lr", [grp("turn", [checks("face", 2*b-c, h, s_, cols)], rotate=[0, 90, 0])], at=[a, y, 0], mirror="x")
+    corners = cyl(n+"_corner", [a-c, y, b-c], c, h, cols[1], mirror="xz")
+    return [front, side, corners]
+def braid(n, a, b, c, y, cols, r=.0115, off=.008):
+    at, P = rrect(a, b, c)
+    def path(t):
+        x, z, nx, nz = at(t*P); return (x, y, z), (nx, 0, nz), (0, 1, 0)
+    return twist(n, path, off, r, round(P/.065), cols)
+def arch_handle(n, x, y, z, rise, cols, r=.0105, off=.0078, lean=0):
+    def path(t):
+        a = math.pi*t; px = -x*math.cos(a); s = math.sin(a)**.7
+        tx, ty = math.sin(a), math.cos(a)*(rise/x)*.8; l = math.hypot(tx, ty) or 1
+        return (px, y+rise*s, z+lean*s), (0, 0, 1), (-ty/l, tx/l, 0)
+    return twist(n, path, off, r, 8, cols)
+KF = {"material": "fibre"}
+
+def kete_plain():
+    a, b, c, H = .235, .115, .030, .27; C1, C2, CD, CR = "#d2b86e", "#b0954f", "#76602f", "#d6bd7c"
+    core = [prism_rr("outer", 0, H, a-.006, b-.006, c-.006, CD), prism_rr("inner", .03, H+.05, a-.028, b-.028, c-.02, CD, mode="sub")]
+    strips = plait("w", a-.003, b-.003, c, .012, H-.004, .034, (C1, C2))
+    rim = braid("rim", a-.008, b-.008, c-.008, H+.004, (CR, C2), .0115, .009)+braid("foot", a-.006, b-.006, c-.006, .013, (C2, C1), .012, .006)
+    handles = arch_handle("front", .098, H-.02, b+.008, .175, (CR, C2))+arch_handle("back", .098, H-.02, -b-.008, .175, (CR, C2))
+    about = "Mass: an open rounded-oblong bag, wider than deep. Cut: the inside. Added: flat flax strips plaited at 45 degrees all round in two shades, a twisted braid at rim and foot, two twisted handles."
+    tags = {"schema": 1, "is": "basket", "aka": ["kete", "flax bag", "woven bag", "shopping basket", "flax kit"], "mount": "ground", "layers": {"Fibre": KF}}
+    return "props/containers", about, tags, [L("Fibre", [grp("core", core), *strips, *rim, *handles], .9)]
+
+def kete_patterned():
+    a, b, c, H = .20, .095, .070, .31; CB, CB2, DK, CR = "#d6bc83", "#bfa36a", "#4f321d", "#dcc58e"
+    core = [prism_rr("outer", .02, H, a, b, c, CB), prism_rr("base", 0, .05, a-.016, b-.016, c-.012, CB), prism_rr("inner", .035, H+.05, a-.022, b-.022, c-.016, CB2, mode="sub")]
+    rows = [prism_rr("row", y, y+.006, a+.02, b+.02, c+.02, CB2) for y in (.034, .066, .256, .280)]
+    core += [grp(f"rowcut{i}", [prism_rr("o", y, y+.006, a+.02, b+.02, c+.02, CB2), prism_rr("i", y-.01, y+.02, a-.004, b-.004, c-.004, CB2, mode="sub")], mode="sub") for i, y in enumerate((.040, .058, .250, .272))]
+    at, P = rrect(a, b, c)
+    def put(u, y, off=-.003):
+        x, z, nx, nz = at(u); return (x+nx*off, y, z+nz*off)
+    def line(n, pts, r=.0100, col=DK):
+        out = []
+        for (u0, y0), (u1, y1) in zip(pts, pts[1:]):
+            m = max(2, int(math.hypot(u1-u0, y1-y0)/.034)); seg = [put(u0+(u1-u0)*i/m, y0+(y1-y0)*i/m) for i in range(m+1)]
+            out.append(seg)
+        flat = out[0]+[p for s_ in out[1:] for p in s_[1:]]
+        return poly(n, flat, r, col, curv=0)
+    N = 8; s_ = P/N; lo, hi = .092, .224; mid = (lo+hi)/2
+    pat = [line("zig_up", [(i*s_/2, hi if i % 2 else lo) for i in range(2*N+1)]), line("zig_dn", [(i*s_/2, lo if i % 2 else hi) for i in range(2*N+1)])]
+    for i in range(N):
+        u = i*s_+s_/2
+        pat.append(line(f"gem{i}", [(u, mid+.022), (u+.020, mid), (u, mid-.022), (u-.020, mid), (u, mid+.022)], .0100))
+    for j, y in enumerate((.080, .236)): pat.append(line(f"band{j}", [(P*i/8, y) for i in range(9)], .0100))
+    for j, y in enumerate((.048, .264)):
+        pat.append(line(f"tooth{j}", [(P*i/48, y+(.007 if i % 2 else -.007)) for i in range(49)], .0100, "#7a532f"))
+    rim = braid("rim", a-.004, b-.004, c-.004, H+.002, (CR, CB2), .0125, .009)
+    handles = arch_handle("front", .082, H-.025, b+.006, .185, (CR, CB2), .012, .009)+arch_handle("back", .082, H-.025, -b-.006, .185, (CR, CB2), .012, .009)
+    about = "Mass: a tall rounded bag drawn in at the foot. Cut: the inside, fine weft rows. Added: a woven band of crossing dark zigzags making a chain of diamonds, small diamonds inside, toothed borders, a braided rim, two twisted handles."
+    tags = {"schema": 1, "is": "basket", "aka": ["kete whakairo", "patterned kete", "flax bag", "woven bag", "handbag"], "mount": "ground", "layers": {"Fibre": KF, "Fibre_pattern": KF}}
+    return "props/containers", about, tags, [L("Fibre", [grp("core", core), *rim, *handles], .9), L("Fibre_pattern", pat, .9)]
+
+def box_feathered():
+    a, b, c, H = .215, .125, .028, .165; C1, C2, CD, CR = "#cca366", "#a57d45", "#6a4c24", "#d2ae72"
+    core = [prism_rr("outer", 0, H, a-.006, b-.006, c, CD), prism_rr("inner", .025, H+.05, a-.03, b-.03, .012, CD, mode="sub")]
+    body = plait("w", a-.003, b-.003, c, .010, H-.006, .032, (C1, C2))+braid("foot", a-.006, b-.006, c, .013, (C2, C1), .012, .006)+braid("lip", a-.008, b-.008, c, H-.010, (CR, C2), .011, .006)
+    ly0, ly1 = H, H+.082
+    lid = [prism_rr("top", ly0, ly1-.006, a+.004, b+.004, c+.004, CD)]
+    lid += plait("lw", a+.006, b+.006, c, ly0+.010, ly1-.010, .026, (C1, C2))+braid("edge", a+.002, b+.002, c+.004, ly1-.006, (CR, C2), .012, .007)+braid("low_edge", a+.004, b+.004, c+.004, ly0+.008, (CR, C2), .011, .006)
+    lid.append(grp("lid_weave", [grp("flat", [checks("face", 2*a-.01, 2*b-.01, .032, (C1, C2))], rotate=[-90, 0, 0])], at=[0, ly1-.006, 0]))
+    lid += [poly("toggle_loop", [(-.014, ly0+.045, b+.02), (-.016, ly0-.012, b+.052), (0, ly0-.030, b+.056), (.016, ly0-.012, b+.052), (.014, ly0+.045, b+.02)], .0100, CR), cyl("toggle", [0, ly0-.010, b+.058], .012, .055, "#5a3a20", axis="x", round=.6)]
+    def quill(n, col, size, y, out, tilt, nx_, nz_, off=0):
+        front = grp(n+"_f", [grp("row", [ball("vane", [0, 0, 0], size, col, rotate=[-tilt, 0, 0])], repeat=lin(nx=nx_, sx=2*a/nx_))], at=[off, y, b+out], mirror="z")
+        side = grp(n+"_s", [grp("row", [ball("vane", [0, 0, 0], [size[2], size[1], size[0]], col, rotate=[0, 0, tilt])], repeat=lin(nz=nz_, sz=2*b/nz_))], at=[a+out, y, off*.6], mirror="x")
+        cor = grp(n+"_c", [grp("turn", [ball("vane", [0, 0, 0], size, col, rotate=[-tilt, 0, 0])], rotate=[0, 45, 0])], at=[a+out*.6, y, b+out*.6], mirror="xz")
+        return [front, side, cor]
+    dark = quill("long", "#5b4332", [.036, .135, .017], H-.045, .040, 42, 11, 6)
+    mid = quill("mid", "#8d7357", [.028, .105, .018], H-.026, .040, 48, 10, 5, .017)
+    pale = quill("down", "#e3d8c4", [.026, .060, .022], H-.008, .022, 45, 11, 6, -.006)
+    about = "Mass: a woven oblong box with a loose woven lid. Cut: the inside. Added: flax strips plaited over and under on walls and lid in two shades, braided edges, a skirt of feathers in three layers hanging from under the lid (dark, brown, pale down), a loop and toggle at the front."
+    tags = {"schema": 1, "is": "box", "aka": ["woven box", "feather box", "flax box", "trinket basket", "feathered basket"], "mount": "surface",
+            "layers": {"Fibre": KF, "Feather": {"material": "feather"}, "Fibre_lid": KF}, "parts": lid_parts("Fibre_lid")}
+    return "props/containers", about, tags, [L("Fibre", [grp("core", core), *body], .9), L("Feather", dark+mid+pale, .85), L("Fibre_lid", lid, .9)]
+
+def box_bark():
+    a, b, H = .20, .12, .30; B1, B2, B3, BDk, RP = "#7c5030", "#916140", "#5d3a22", "#2f1c10", "#bda070"
+    body = [box("trunk", [0, H/2, 0], [2*a, H, 2*b], B1, round=.12),
+            box("lean", [a+.085, H/2, 0], [.17, .5, .5], B1, rotate=[0, 0, -4.5], mode="sub", mirror="x"),
+            box("cavity", [0, H, 0], [2*a-.08, .50, 2*b-.06], BDk, mode="sub", round=.1)]
+    furrows = [(-.150, .09, .20, 2), (-.095, .20, .16, -3), (-.055, .07, .13, 4), (.050, .17, .24, -2), (.095, .08, .15, 3), (.145, .19, .18, -4), (-.010, .25, .08, 0)]
+    body.append(grp("furrows", [sline(f"f{i}", [(x, y-h/2, b+.007, .010), (x+t*.003, y, b+.005, .0115), (x-t*.001, y+h/2, b+.007, .010)], B3) for i, (x, y, h, t) in enumerate(furrows)], mode="sub", mirror="z"))
+    body.append(box("ridge", [-.12, .14, b], [.028, .24, .012], B2, round=.5, rotate=[0, 0, 2], mirror="z"))
+    body.append(box("ridge2", [.115, .12, b], [.036, .17, .012], B3, round=.5, rotate=[0, 0, -3], mirror="z"))
+    flaps = [box("flap", [a-.022, H*.46, 0], [.035, H*.90, 2*b+.022], B2, round=.25, rotate=[0, 0, 4.5], mirror="x"),
+             box("flap_gap", [a, .15, 0], [.1, .012, .5], BDk, mode="seam", blend=.008, mirror="x")]
+    pegs = grp("pegs", [box("peg", [a-.040, .085, b+.012], [.052, .022, .026], "#b58a55", round=.4, rotate=[0, 0, -12]), box("peg2", [a-.046, .175, b+.012], [.052, .022, .026], "#b58a55", round=.4, rotate=[0, 0, 10])], mirror="xz")
+    lid = [box("cover", [0, H+.030, .008], [2*a+.07, .050, 2*b+.055], B2, round=.2), box("front_lip", [0, H+.004, b+.030], [2*a+.064, .085, .030], B1, round=.25, rotate=[-9, 0, 0]),
+           box("back_lip", [0, H+.014, -b-.018], [2*a+.05, .060, .028], B1, round=.25),
+           box("split", [-.07, H+.055, .03], [.20, .02, .010], BDk, mode="sub", rotate=[0, 5, 0]), box("split2", [.11, H+.055, -.05], [.17, .02, .010], BDk, mode="sub", rotate=[0, -7, 0]),
+           box("bite", [a+.05, H+.03, b+.05], [.07, .2, .07], B3, mode="sub", rotate=[0, 38, 0]), box("bite2", [-a-.045, H-.02, b+.06], [.08, .1, .08], B3, mode="sub", rotate=[0, 0, 30]),
+           box("sheet", [.02, H+.062, -.015], [2*a-.04, .022, 2*b-.03], B3, round=.4, rotate=[0, 2, -1])]
+    def loop(n, x):
+        return poly(n, [(x, -.0+.012, 0), (x, .010, b+.006), (x, H*.5, b+.010), (x, H-.04, b+.046), (x, H+.030, b+.052), (x, H+.072, b-.02), (x, H+.078, -.04), (x, H+.062, -b-.012), (x, H*.55, -b-.010), (x, .010, -b-.004), (x, .012, 0)], .0105, RP, curv=.5)
+    cord = [loop("loop_a", .030), loop("loop_b", .052), cyl("knot", [.041, H*.52, b+.018], .022, .05, "#a8884f", axis="x", round=.7),
+            sline("tail", [(.041, H*.52, b+.022, .011), (.020, H*.38, b+.02, .010), (.012, H*.27, b+.014, .010)], RP)]
+    about = "Mass: a tapering box of thick bark sheets with folded end flaps and a loose overlapping bark cover. Cut: the inside, deep furrows, splits and broken corners. Added: raised bark ridges, wooden stitching pegs, a double cord tied round with a knot."
+    tags = {"schema": 1, "is": "box", "aka": ["patua", "bark container", "bark box", "storage box", "bird preserving container"], "mount": "surface",
+            "layers": {"Bark": {"material": "bark"}, "Bark_lid": {"material": "bark"}, "Rope": {"material": "rope"}}, "parts": lid_parts("Bark_lid")}
+    return "props/containers", about, tags, [L("Bark", [grp("Body", body+flaps), pegs], .95), L("Bark_lid", [grp("Lid", lid)], .95), L("Rope", cord, .9)]
+
+PART2 = ["bench_carved", "raft_float", "box_waka_huia", "box_papahou", "gourd_netted", "gourd_carved", "kete_plain", "kete_patterned", "box_feathered", "box_bark"]
+
 PART1 = ["bargeboards_maihi", "threshold_paepae", "panel_poupou", "gable_tekoteko", "window_surround", "pendant_pekapeka", "pendant_manaia", "paddle_plain", "paddle_carved", "bailer_tata"]
-ALL = PART1
+ALL = PART1+PART2
 def folder(n): return next(p.parent for p in (ROOT / "maori").rglob("type.json") if p.parent.name == n)
 
 if __name__ == "__main__":

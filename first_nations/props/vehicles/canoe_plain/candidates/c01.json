@@ -1,0 +1,569 @@
+{
+ "about": "Mass: one log shaped by a rocker arc below, a pointed plan and a round bilge. Cut: the sheer arc and the dug-out hull. Added: gunwale rails, raised stems, four thwarts, a low strake. Symmetric in x and z.",
+ "tags": {
+  "schema": 1,
+  "is": "canoe",
+  "aka": [
+   "dugout canoe",
+   "boat",
+   "log canoe",
+   "war canoe",
+   "cedar canoe"
+  ],
+  "mount": "water",
+  "layers": {
+   "Wood": {
+    "material": "cedar"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "hull",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "keel",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.46,
+        0
+       ],
+       "size": [
+        6.04,
+        2.4,
+        2.92
+       ],
+       "color": "#a75d38",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "plan",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        90,
+        0,
+        0
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "a",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          90
+         ],
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            -7.6248148148148145,
+            0,
+            0
+           ],
+           "size": [
+            16.32962962962963,
+            4.0,
+            16.32962962962963
+           ],
+           "color": "#a75d38",
+           "round": 0,
+           "blend": 0,
+           "axis": "z",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "u_section",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.14,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "bilge",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.84,
+          0
+         ],
+         "rotate": [
+          0,
+          0,
+          90
+         ],
+         "size": [
+          1.72,
+          7,
+          1.14
+         ],
+         "color": "#a75d38",
+         "blend": 0
+        },
+        {
+         "name": "upper",
+         "brush": "cube",
+         "at": [
+          0,
+          1.8399999999999999,
+          0
+         ],
+         "size": [
+          7,
+          2,
+          1.14
+         ],
+         "color": "#a75d38",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "sheer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        6.46,
+        0
+       ],
+       "size": [
+        11.6,
+        3.0,
+        11.6
+       ],
+       "color": "#a75d38",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "cavity",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "keel",
+         "brush": "cylinder",
+         "at": [
+          0,
+          1.46,
+          0
+         ],
+         "size": [
+          5.91,
+          2.27,
+          2.79
+         ],
+         "color": "#c4895a",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "plan",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "rotate": [
+          90,
+          0,
+          0
+         ],
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "a",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            90
+           ],
+           "children": [
+            {
+             "name": "arc",
+             "brush": "cylinder",
+             "at": [
+              -7.6248148148148145,
+              0,
+              0
+             ],
+             "size": [
+              16.1996,
+              3.87,
+              16.1996
+             ],
+             "color": "#c4895a",
+             "round": 0,
+             "blend": 0,
+             "axis": "z",
+             "mirror": "x"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "u_section",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.14,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "bilge",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.84,
+            0
+           ],
+           "rotate": [
+            0,
+            0,
+            90
+           ],
+           "size": [
+            1.59,
+            6.87,
+            1.01
+           ],
+           "color": "#c4895a",
+           "blend": 0
+          },
+          {
+           "name": "upper",
+           "brush": "cube",
+           "at": [
+            0,
+            1.8399999999999999,
+            0
+           ],
+           "size": [
+            6.87,
+            1.87,
+            1.01
+           ],
+           "color": "#c4895a",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "stem",
+     "points": [
+      [
+       2.45,
+       1.0729,
+       0.0,
+       0.085
+      ],
+      [
+       2.76,
+       1.2806,
+       0.0,
+       0.08
+      ],
+      [
+       2.97,
+       1.4606,
+       0.0,
+       0.066
+      ],
+      [
+       3.02,
+       1.6506,
+       0.0,
+       0.046
+      ],
+      [
+       2.94,
+       1.7606,
+       0.0,
+       0.032
+      ]
+     ],
+     "color": "#a75d38",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "stem_cap",
+     "points": [
+      [
+       2.72,
+       1.3473,
+       0.0,
+       0.048
+      ],
+      [
+       2.95,
+       1.4906,
+       0.0,
+       0.044
+      ],
+      [
+       3.03,
+       1.6606,
+       0.0,
+       0.04
+      ],
+      [
+       2.94,
+       1.7706,
+       0.0,
+       0.036
+      ]
+     ],
+     "color": "#5d5348",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "gunwale",
+     "points": [
+      [
+       0.0,
+       0.655,
+       0.522,
+       0.046
+      ],
+      [
+       0.5,
+       0.6766,
+       0.5067,
+       0.046
+      ],
+      [
+       1.0,
+       0.7419,
+       0.4605,
+       0.046
+      ],
+      [
+       1.5,
+       0.8523,
+       0.383,
+       0.046
+      ],
+      [
+       2.0,
+       1.0107,
+       0.2733,
+       0.046
+      ],
+      [
+       2.35,
+       1.1524,
+       0.1765,
+       0.046
+      ],
+      [
+       2.62,
+       1.2805,
+       0.0902,
+       0.04
+      ],
+      [
+       2.8,
+       1.3756,
+       0.0269,
+       0.04
+      ]
+     ],
+     "color": "#5d5348",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "xz"
+    },
+    {
+     "name": "strake",
+     "points": [
+      [
+       0.0,
+       0.52,
+       0.5211,
+       0.016
+      ],
+      [
+       0.5,
+       0.5416,
+       0.5167,
+       0.016
+      ],
+      [
+       1.0,
+       0.6069,
+       0.4705,
+       0.016
+      ],
+      [
+       1.5,
+       0.7173,
+       0.393,
+       0.016
+      ],
+      [
+       2.0,
+       0.8757,
+       0.2833,
+       0.016
+      ],
+      [
+       2.35,
+       1.0174,
+       0.1865,
+       0.016
+      ],
+      [
+       2.62,
+       1.1455,
+       0.1002,
+       0.016
+      ],
+      [
+       2.72,
+       1.2173,
+       0.0656,
+       0.012
+      ]
+     ],
+     "color": "#4f321f",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "xz"
+    },
+    {
+     "name": "thwart0",
+     "brush": "cylinder",
+     "at": [
+      -1.55,
+      0.7959482020650406,
+      0
+     ],
+     "size": [
+      0.09,
+      0.7330496174855543,
+      0.09
+     ],
+     "color": "#c9a06a",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "thwart1",
+     "brush": "cylinder",
+     "at": [
+      -0.5,
+      0.6065919147225334,
+      0
+     ],
+     "size": [
+      0.09,
+      0.9993520514717378,
+      0.09
+     ],
+     "color": "#c9a06a",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "thwart2",
+     "brush": "cylinder",
+     "at": [
+      0.55,
+      0.6111364754611668,
+      0
+     ],
+     "size": [
+      0.09,
+      0.9929086576010586,
+      0.09
+     ],
+     "color": "#c9a06a",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "thwart3",
+     "brush": "cylinder",
+     "at": [
+      1.6,
+      0.8100560540934583,
+      0
+     ],
+     "size": [
+      0.09,
+      0.7133901930296165,
+      0.09
+     ],
+     "color": "#c9a06a",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

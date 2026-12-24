@@ -5,7 +5,7 @@ import json, math, pathlib, sys
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools")); sys.path.insert(0, str(ROOT / "tools/designs"))
-from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
+from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, L
 from he01 import spl, R
 from la01 import curve, prof, band, painted, around, bar, strokes
 from la02 import tags, mat, rod, strip
@@ -76,7 +76,11 @@ def basket_market():
         t = y/H; a = .170+.045*t-.006*max(0, 1-y/.04)**2; b = .087+.028*t-.005*max(0, 1-y/.04)**2; return a, b, min(b-.004, .062)
     kids = weave(shape, H, 15, 5, .0102, .0060, [S1, S1, S2], "#c4a062", BK)
     a, b, rc = shape(H)
-    cav = prism("cav", a-.022, b-.022, rc-.018, .03, H+.1, BK); cav["mode"] = "sub"
+    cuts = []
+    for k in range(5):
+        a_, b_, rc_ = shape(H*(k+.5)/5)
+        cuts.append(prism(f"cav{k}", a_-.024, b_-.024, max(rc_-.020, .02), max(.03, H*k/5), H*(k+1)/5+(.1 if k == 4 else .001), BK))
+    cav = grp("cav", cuts, mode="sub")
     rim = rope_path("rim", rim_path(a-.002, b-.002, rc, H+.006, 72), .0125, .0085, .030, RM, S2)
     handles = []
     for z in (1, -1):
@@ -100,16 +104,16 @@ def basket_laundry():
     H = .400
     def shape(y):
         r = .178+.077*(y/H)-.007*max(0, 1-y/.05)**2; return r, r, r-.002
-    kids = weave(shape, H, 18, 5, .0112, .0065, [S1, S1, S2], "#a0703a", BK)
+    kids = weave(shape, H, 16, 5, .0122, .0065, [S1, S1, S2], "#a0703a", BK)
     a = shape(H)[0]
     cav = lathe("cav", [0, 0, 0], [[shape(.04)[0]-.028, .034], [a-.024, H], [a-.024, H+.08]], BK, mode="sub")
-    rim = rope_path("rim", rim_path(a, a, a-.002, H+.008, 72), .0145, .010, .034, RM, S2)
-    rim += rope_path("foot", rim_path(*shape(.016), .016, 56), .0105, .006, .034, S2, SK)
+    rim = rope_path("rim", rim_path(a, a, a-.002, H+.008, 52), .0145, .010, .034, RM, S2)
+    rim += rope_path("foot", rim_path(*shape(.016), .016, 40), .0105, .006, .034, S2, SK)
     handles = []
     for s in (1, -1):
         pts = [(s*(a-.045), H-.09, -.078), (s*(a-.012), H, -.076)]+[(s*(a+.004+.026*math.sin(math.radians(v))), H+.105*math.sin(math.radians(v)), -.072*math.cos(math.radians(v))) for v in range(20, 161, 20)]+[(s*(a-.012), H, .076), (s*(a-.045), H-.09, .078)]
         handles += rope_path(f"handle{s}", pts, .0125, .009, .028, RM, S2)
-    return ("Mass: a tall round basket widening to the top, hollow, rounded at the foot. Added: eighteen thin willow strands going over and under upright stakes (rows shifted), twisted rope rim and foot, two twisted rope ear handles running down into the wall.",
+    return ("Mass: a tall round basket widening to the top, hollow, rounded at the foot. Added: sixteen thin willow strands going over and under upright stakes (rows shifted), twisted rope rim and foot, two twisted rope ear handles running down into the wall.",
             tags("basket", ["laundry basket", "wicker basket", "hamper", "two handled basket", "storage basket"], {"Wicker": mat("wicker", hollow=True)}, setting=["home", "market"]),
             [L("Wicker", kids+[cav]+rim+handles, .85)])
 
@@ -146,9 +150,9 @@ def stirrup():
     orn = []
     zf = lambda y: .150/2-(y-.03)*(.150-.068)/2/.36
     way = [(.140, .070), (.139, .105), (.135, .140), (.121, .172), (.111, .205), (.100, .240), (.090, .272), (.082, .310), (.079, .345)]
-    for k in (1, -1):
-        orn.append(spl(f"vine{k}", [(x+k*(.0065 if i % 2 else -.0065)-.002, y, zf(y), .0055) for i, (x, y) in enumerate(way)], SILL))
-    orn += [ball(f"bud{i}", [way[i][0]-.002, way[i][1], zf(way[i][1])+.001], [.013, .020, .012], SILD) for i in (1, 3, 5, 7)]
+    vp = [(x+(.006 if i % 2 else -.006)-.002, y, zf(y)) for i, (x, y) in enumerate(way)]
+    orn += [rod(f"vine{i}", a, b, .0048, SILL) for i, (a, b) in enumerate(zip(vp, vp[1:]))]+[ball(f"knee{i}", R(p), .0096, SILL) for i, p in enumerate(vp)]
+    orn += [ball(f"bud{i}", [way[i][0]-.002+(-.006 if i % 2 else .006), way[i][1], zf(way[i][1])], [.009, .012, .009], SILL) for i in (1, 3, 5, 7)]
     orn = grp("chase", [grp("front", orn, mirror="z")], mirror="x")
     return ("Mass: a bell-shaped stirrup, symmetric. A curved iron band outside a wooden lining, narrowing to the top; a flat wooden tread; a turned wooden bar between two riveted iron ears; chased scrolls on both faces.",
             tags("stirrup", ["saddle stirrup", "riding stirrup", "horse tack"], {"Metal": mat("iron"), "Wood": mat("lumber")}, mount="surface", setting=["farm"], scale=2),
@@ -411,7 +415,7 @@ def capital_colonial():
                        ], at=[0, ym-y0, (r0+r1)/2+.008], rotate=[round(tilt, 1), 0, 0])
     def acanthus(n, y0, h, r0, r1, w, turn):
         lf = leaf("leaf", y0, h, r0, r1, w)
-        tip = grp("tip", [S("sphere", "curl", [0, h*.97, r1+.045], [w*.70, .085, .15], STL), box("tc", [0, h*.97, r1+.115], [.014, .1, .07], STD, mode="sub")])
+        tip = grp("tip", [S("sphere", "curl", [0, h*.95, r1+.028], [w*.60, .060, .115], STL), box("tc", [0, h*.95, r1+.078], [.014, .1, .07], STD, mode="sub")])
         return grp(n, [grp("t", [lf, tip], rotate=[0, turn, 0])], at=[0, y0, 0], repeat=rad(8, 0))
     k += [acanthus("low", .265, .185, .215, .235, .185, 0), acanthus("high", .29, .31, .205, .262, .165, 22.5)]
     def volute(n):
@@ -442,6 +446,257 @@ def capital_colonial():
 DIRS = {"basket_market": "latin_american/props/containers", "basket_laundry": "latin_american/props/containers", "stirrup": "latin_american/props/travel", "satchel_tooled": "latin_american/props/travel",
         "chest_colonial": "latin_american/props/containers", "hinge_strap": "latin_american/props/hardware", "wheel_cart": "latin_american/props/travel", "cart_wood": "latin_american/props/vehicles",
         "door_panelled": "latin_american/architecture/doors", "capital_colonial": "latin_american/architecture/columns"}
+
+
+# ================================================================ PART 2
+def tiles_barrel():
+    C = ["#bd6b45", "#b0603c", "#c67a50"]; CD, BED = "#8c4a2e", "#9a5336"
+    a, TL, step = 20.0, .56, .45
+    def tile(n, x, z, y, col, up, r0=.150, r1=.122):
+        # half tube, wide at the eave end: up = cover, else channel
+        t = .030
+        o = lathe("o", [0, 0, 0], [[r1, -TL/2], [r0, TL/2]], col, axis="z")
+        i = lathe("i", [0, 0, 0], [[r1-t, -TL/2-.02], [r0-t, TL/2+.02]], CD, axis="z", mode="sub")
+        half = box("half", [0, .2 if up else -.2, 0], [.5, .4, .8], col, mode="intersect")
+        return grp(n, [o, i, half, box("lip", [0, .15 if up else -.15, TL/2-.055], [.5, .4, .012], CD, mode="seam", blend=.008)], at=[x, y, z], rotate=[-3.2, 0, 0])
+    k = [box("bed", [0, -.035, 0], [1.54, .07, 1.34], BED, round=.1)]
+    for row in range(3):
+        z = .40-row*step
+        for i, x in enumerate((-.60, -.20, .20, .60)):
+            if True: k.append(tile(f"pan{row}_{i}", x, z, .125, C[(row+i) % 3], False, .150, .130))
+        for i, x in enumerate((-.40, 0, .40)):
+            k.append(tile(f"cover{row}_{i}", x, z+.03, .105, C[(row*2+i+1) % 3], True))
+    k += [box("sleeper", [0, -.085, z_], [1.54, .05, .10], CD, round=.2) for z_ in (.55, -.55)]
+    h = .11*math.cos(math.radians(a))+.67*math.sin(math.radians(a))
+    bed = grp("slope", k, at=[0, h, 0], rotate=[a, 0, 0])
+    return ("Mass: a sloping section of mission tile roof. Channel tiles hollow side up, cover tiles over the joints, three overlapping courses on a bed and two battens.",
+            tags("roof", ["roof tiles", "barrel tiles", "terracotta roof", "spanish tiles", "clay tile roof"], {"Terracotta": mat("terracotta")}, mount="roof", setting=["church", "home"]),
+            [L("Terracotta", [bed], .8)])
+
+
+def baluster():
+    W, WD, WL = "#9c6238", "#754526", "#b0784a"
+    def blk(n, y, h): return grp(n, [box("b", [0, y, 0], [.150, h, .150], W, round=.04), box("panel", [0, y, .078], [.095, h-.05, .012], WD, mode="sub", mirror="z"),
+                                      box("panel_x", [.078, y, 0], [.012, h-.05, .095], WD, mode="sub", mirror="x")])
+    f = curve([(.040, .268), (.058, .295), (.066, .325), (.058, .360), (.040, .395), (.036, .400)], 20)
+    g = curve([(.036, .430), (.046, .455), (.070, .515), (.072, .545), (.062, .590), (.040, .650), (.033, .690), (.040, .712)], 20)
+    k = [blk("foot", .085, .17), lathe("base", [0, 0, 0], [[.070, .165], [.074, .182], [.056, .196], [.040, .212], [.038, .225], [.050, .245], [.040, .270]], W),
+         lathe("bulb", [0, 0, 0], prof(f, .268, .398, 0, 14), WL), cyl("bead1", [0, .413, 0], .056, .032, W, round=.7), cyl("fil1", [0, .392, 0], .046, .012, WD),
+         lathe("vase", [0, 0, 0], prof(g, .428, .712, 0, 18), WL), cyl("bead2", [0, .722, 0], .057, .026, W, round=.7), cyl("neck", [0, .745, 0], .038, .03, WD), cyl("bead3", [0, .766, 0], .066, .022, W, round=.6),
+         blk("head", .838, .13)]
+    return ("Mass: one turned wooden baluster between two square blocks. Lathe turned bulb, long vase and beads; sunk panels on the blocks.",
+            tags("baluster", ["banister post", "railing post", "spindle post", "stair post", "turned post"], {"Wood": mat("lumber")}, mount="surface", setting=["home", "church"]),
+            [L("Wood", k, .5)])
+
+
+def tile_talavera():
+    CR, BL, BLD, E = "#e8dfc6", "#2c4a86", "#1f3566", "#b9764c"
+    s, t = .30, .035; y = t
+    def pet(n, r, ang, ln, wd, col=BL, turn=0, h=.008):
+        # flat pointed-oval petal: centre at radius r, direction ang (deg), long axis turned by turn more
+        x, z = r*math.sin(math.radians(ang)), r*math.cos(math.radians(ang))
+        return S("sphere", n, [x, y, z], [wd, h, ln], col, rotate=[0, round(ang+turn, 2), 0])
+    q = []
+    # axial fleur (towards +z)
+    q += [pet("lance", .100, 0, .082, .030), pet("lance_v", .098, 0, .052, .006, CR, h=.012)]
+    for sg in (1, -1):
+        q += [pet(f"leaf_a{sg}", .088, sg*13, .062, .019, turn=sg*30), pet(f"leaf_b{sg}", .112, sg*14, .052, .015, turn=sg*52), pet(f"inner{sg}", .058, sg*14, .048, .020, turn=sg*8),
+              ball(f"dot{sg}", [sg*.040, y, .130], [.014, .011, .014], BL)]
+    q += [pet("stem", .048, 0, .045, .014)]
+    # corner spray (towards the +x +z corner)
+    q += [pet("c_leaf", .160, 45, .075, .030), pet("c_vein", .158, 45, .048, .006, CR, h=.012), ball("c_knob", [.077, y, .077], [.022, .011, .022], BL)]
+    for sg in (1, -1):
+        q += [pet(f"c_side{sg}", .150, 45+sg*13, .062, .018, turn=sg*48), pet(f"c_curl{sg}", .122, 45+sg*16, .048, .017, turn=sg*80)]
+    k = [box("body", [0, t/2, 0], [s, t, s], CR, round=.08), box("edge", [0, .004, 0], [s+.002, .016, s+.002], E),
+         grp("quarters", q, repeat=rad(4, 0)),
+         ring("ring", y-.004, y+.0045, .033, .026, BL),
+         grp("flower", [S("sphere", "p", [0, y+.010, .011], [.012, .009, .024], BL)], repeat=rad(8, 0)), ball("eye", [0, y+.010, 0], [.012, .012, .012], BLD)]
+    k += [box("glaze_line", [0, y, .141], [.282, .010, .0045], BL), box("glaze_line2", [.141, y, 0], [.0045, .010, .282], BL)] if False else []
+    return ("Mass: one square glazed floor tile with a terracotta edge. A blue pattern in low relief, four-fold: fleurs to the sides, leaf sprays to the corners, a rosette in the middle.",
+            tags("tile", ["talavera tile", "floor tile", "painted tile", "mexican tile", "ceramic tile"], {"Ceramic": mat("ceramic")}, mount="surface", setting=["home", "church"], scale=2),
+            [L("Ceramic", k, .25)])
+
+
+def jar_incised():
+    C, D, IN = "#cc7650", "#8a4429", "#9c5636"
+    f = curve([(.108, 0), (.128, .02), (.172, .09), (.198, .17), (.206, .23), (.196, .29), (.165, .345), (.125, .385), (.110, .405), (.112, .425), (.138, .448)], 20)
+    body = [lathe("jar", [0, 0, 0], prof(f, 0, .445, 0, 20), C), lathe("lip", [0, 0, 0], [[.118, .428], [.140, .436], [.146, .450], [.136, .464], [.112, .468]], "#d4825a"),
+            lathe("cavity", [0, 0, 0], [[0, .03], [.09, .045], [.172, .17], [.182, .23], [.155, .31], [.092, .39], [.090, .43], [.110, .475], [.115, .50]], IN, mode="sub")]
+    y0, y1, n, dp = .200, .302, 18, .0065
+    ym, h = (y0+y1)/2, y1-y0
+    def cell(nm, sg, start):
+        w = 2*math.pi*f(ym)/n
+        bars = [box(f"b{j}", [j*.0215, 0, f(ym)-.01], [.0068, .19, .09], D, rotate=[0, 0, sg*52]) for j in (-2, -1, 0, 1, 2)]
+        c = [grp("bars", bars), box("clip", [0, 0, f(ym)-.01], [w-.007, h-.014, .1], D, mode="intersect")]
+        one = grp("cell", c, at=[0, ym, 0])
+        return grp(nm, [grp("turn", [grp("one", c, repeat=rad(n//2, 0))], rotate=[0, start, 0])], at=[0, ym, 0])
+    shell = grp("shell", [band("o", f, y0-.02, y1+.02, D, .012), band("i", f, y0-.03, y1+.03, D, -dp) | {"mode": "sub"}], mode="intersect")
+    cuts = grp("incised", [cell("a", 1, 0), cell("b", -1, 360/n), shell], mode="sub")
+    lines = grp("lines", [grp("rings", [cyl(f"l{i}", [0, y, 0], .3, .0075, D) for i, y in enumerate((y0-.006, y1+.006, y1+.028))]),
+                          grp("shell", [band("o", f, y0-.02, y1+.05, D, .012), band("i", f, y0-.03, y1+.06, D, -dp) | {"mode": "sub"}], mode="intersect")], mode="sub")
+    return ("Mass: one round water jar with a short neck and rolled lip, hollow. Cut: a broad band of incised basket hatching, cells of slanting strokes turning alternately, between grooves, equally deep all round.",
+            tags("jar", ["water jar", "clay pot", "pottery", "vase", "amphora"], {"Terracotta": mat("terracotta", hollow=True)}, setting=["home", "market"], sockets={"water": {"for": "water", "at": [0, .36, 0], "size": .2}}),
+            [L("Terracotta", body+[cuts, lines], .7)])
+
+
+def pouch_cowrie():
+    LE, LED, RO, ROD, SH, SHD = "#a9653a", "#6e4024", "#b98a58", "#80582f", "#eee6d2", "#6b5540"
+    f = curve([(.075, 0), (.140, .022), (.172, .095), (.160, .185), (.118, .265), (.070, .330), (.048, .368), (.046, .400)], 20)
+    bag = [lathe("bag", [0, 0, 0], prof(f, 0, .40, 0, 20), LE),
+           lathe("frill", [0, 0, 0], [[.046, .392], [.054, .42], [.076, .468], [.082, .484]], LE),
+           grp("scallop", [ball("s", [0, .50, .082], [.07, .085, .07], LED)], repeat=rad(6, 0), mode="sub"),
+           lathe("mouth", [0, 0, 0], [[.02, .40], [.050, .45], [.068, .50]], LED, mode="sub"),
+           grp("gathers", [spl("g", [(0, .385, .056, .010), (0, .335, .083, .011), (0, .275, .128, .010)], LED)], repeat=rad(11, 0), mode="sub", blend=.006),
+           box("floor", [0, -.2, 0], [1, .4, 1], LE, mode="sub")]
+    bag[4]["children"] = [grp("t", bag[4]["children"], rotate=[0, 16, 0])]
+    cord = [torus(f"wrap{i}", (0, y, 0), r, .0115, RO if i % 2 else ROD, "xz", m=18) for i, (y, r) in enumerate(((.366, .051), (.384, .049), (.400, .050)))]
+    for s in (1, -1):
+        pts = [(s*.048, .385, .0), (s*.105, .345, .02), (s*.168, .245, .03), (s*.205, .120, .05), (s*.245, .028, .07), (s*.225, .014, .17), (s*.120, .014, .225), (0, .014, .235)]
+        cord.append(spl(f"strap{s}", [(*p, .0135) for p in pts], RO))
+        cord += [torus(f"knot{s}", (s*.140, .296, .024), .011, .012, ROD, "xy", m=10)]
+    cord += [ball("knot_front", [0, .016, .235], [.055, .034, .034], ROD)]
+    shells = []
+    for i, y in enumerate((.052, .105, .158, .211, .264, .315)):
+        r = f(y); sl = math.degrees(math.atan((f(y+.02)-f(y-.02))/.04))
+        sc = 1 if i < 5 else .8
+        shells.append(grp(f"cowrie{i}", [S("sphere", "shell", [0, 0, 0], [.050*sc, .060*sc, .032], SH), box("slit", [0, 0, .016], [.007, .044*sc, .016], SHD, mode="sub"),
+                                         box("teeth", [0, 0, .016], [.020*sc, .0035, .012], SHD, mode="sub", repeat=lin(ny=4, sy=.010*sc))], at=[0, y, r+.004], rotate=[round(sl, 1), 0, 0]))
+    return ("Mass: a soft round-bellied leather bag gathered at the neck into a scalloped mouth, symmetric. Gather creases cut radially, cord wraps, a cord strap lying round the foot with a knot, a column of cowrie shells down the front.",
+            tags("pouch", ["cowrie bag", "money bag", "coin pouch", "leather pouch", "medicine bag"], {"Leather": mat("leather", hollow=True), "Rope": mat("rope"), "Shell": mat("shell")}, setting=["market"], scale=2),
+            [L("Leather", bag, .55), L("Rope", cord, .85), L("Shell", shells, .35)])
+
+
+RL, RR = .62, .098       # cloth roll length and radius
+def roll_end(col):
+    return [cyl(f"wind{i}", [0, RR, 0], r, RL+.1, col, axis="x", mode="seam", blend=.008) for i, r in enumerate((.022, .046, .070, .088))]
+def around_x(n, patch, count, start=0):
+    """patch placed at [x, 0, r]; copies round the roll axis."""
+    return grp(n, [grp("turn", [grp("one", patch, repeat=rad(count, 0, "x"))], rotate=[start, 0, 0])], at=[0, RR, 0])
+
+
+def cloth_kente():
+    GOLD, RED_, GRN, BLU, PUR, ORA = "#e0a424", "#b4362a", "#2f7a4a", "#2c4f8c", "#7a3a78", "#d9641e"
+    strips = [(GOLD, GRN), (RED_, GOLD), (BLU, ORA), (ORA, PUR), (GOLD, RED_), (GRN, GOLD), (PUR, ORA), (GOLD, BLU)]
+    w = RL/len(strips); k, flat = [], []
+    for i, (c1, c2) in enumerate(strips):
+        x = -RL/2+w*(i+.5)
+        k.append(cyl(f"roll{i}", [x, RR, 0], RR, w+.001, c1, axis="x"))
+        k.append(around_x(f"blocks{i}", [box("p", [x, 0, RR-.001], [w-.008, .052, .006], c2)], 5, start=(i % 3)*24))
+        k.append(around_x(f"bars{i}", [box("p", [x, 0, RR-.001], [w-.008, .010, .008], BLU if c1 != BLU else GOLD)], 10, start=(i % 3)*24+18))
+        flat.append(box(f"flat{i}", [x, .008, .185], [w+.001, .016, .37], c1))
+        for j in range(3):
+            z = .10+j*.118+(.050 if i % 2 else 0)
+            if z < .36:
+                flat.append(box(f"fb{i}_{j}", [x, .016, z-.008], [w-.008, .005, .052], c2))
+                flat.append(box(f"fs{i}_{j}", [x, .016, min(z+.034, .362)], [w-.008, .007, .010], BLU if c1 != BLU else GOLD))
+    k += roll_end("#5a2a1c")
+    k += flat+[box("floor", [0, -.2, 0], [2, .4, 2], GOLD, mode="sub"),
+               box("threads", [0, .016, .2], [.006, .012, .36], "#6a2a1c", mode="seam", blend=.005, repeat=lin(nx=9, sx=w))]
+    return ("Mass: a length of strip-woven cloth, rolled at one end with the rest lying flat. Eight sewn strips, each with blocks of a second colour, wound layers cut at the roll ends.",
+            tags("cloth", ["kente", "fabric roll", "woven cloth", "textile", "african cloth"], {"Cloth": mat("cotton")}, setting=["market", "home"]),
+            [L("Cloth", k, .9)])
+
+
+def cloth_bogolan():
+    INK_, CR, OC = "#2c2622", "#e6dabc", "#a9743f"
+    k = [cyl("roll", [0, RR, 0], RR, RL, INK_, axis="x", round=.04), box("flat", [0, .009, .20], [RL, .018, .40], INK_)]
+    lines = [-.292, -.205, -.180, -.075, .030, .055, .160, .265, .292]
+    for i, x in enumerate(lines):
+        c = OC if i in (2, 5) else CR
+        k += [cyl(f"ring{i}", [x, RR, 0], RR+.0025, .011, c, axis="x"), box(f"line{i}", [x, .017, .20], [.011, .006, .398], c)]
+    # motifs between the lines: zigzags, crosses, dashes
+    def motif(kind, x, c):
+        if kind == 0: return [box("a", [x-.015, 0, 0], [.012, .046, .006], c, rotate=[0, 0, 40]), box("b", [x+.015, 0, 0], [.012, .046, .006], c, rotate=[0, 0, -40])]
+        if kind == 1: return [box("a", [x, 0, 0], [.012, .052, .006], c, rotate=[0, 0, 45]), box("b", [x, 0, 0], [.012, .052, .006], c, rotate=[0, 0, -45])]
+        return [box("a", [x-.016, 0, 0], [.022, .022, .006], c, rotate=[0, 0, 45]), box("b", [x+.020, 0, 0], [.012, .034, .006], c)]
+    for i, (x, kind, c) in enumerate(((-.249, 0, CR), (-.128, 1, CR), (-.022, 2, OC), (.108, 0, CR), (.213, 1, CR))):
+        patch = [grp("m", motif(kind, x, c), at=[0, 0, RR-.0005])]
+        k.append(around_x(f"motifs{i}", patch, 8, start=i*17))
+        for j in range(5):
+            z = .13+j*.062
+            k.append(grp(f"fm{i}_{j}", motif(kind, x, c), at=[0, .018, z], rotate=[-90, 0, 0]))
+    k += roll_end("#6b5a48")
+    k += [box("hem", [0, .012, .405], [RL+.004, .022, .022], "#201b18", round=.4),
+          grp("fringe", [box("f", [0, .007, .43], [.013, .014, .045], CR, round=.3)], repeat=lin(nx=20, sx=.031)),
+          box("floor", [0, -.2, 0], [2, .4, 2], INK_, mode="sub")]
+    return ("Mass: a length of mud-dyed cloth, rolled at one end with the rest lying flat and a knotted fringe. Cream and ochre stripes running round the roll and along the flap, with zigzags, crosses and diamonds between them.",
+            tags("cloth", ["bogolan", "mud cloth", "fabric roll", "textile", "african cloth"], {"Cloth": mat("cotton")}, setting=["market", "home"]),
+            [L("Cloth", k, .95)])
+
+
+def loom():
+    W, WD, WL, TH, TH2 = "#96603a", "#6a3e22", "#ac7448", "#e4d8bc", "#cabc9c"
+    X = .46
+    k = [grp("side", [box("skid", [X, .045, 0], [.09, .09, 1.14], W, round=.1),
+                      box("post_back", [X, .60, -.40], [.085, 1.16, .085], W, round=.08),
+                      box("post_mid", [X, .27, .06], [.07, .42, .07], W, round=.08),
+                      box("post_front", [X, .27, .46], [.085, .50, .085], W, round=.08),
+                      box("rail", [X, .30, .26], [.05, .05, .44], WL, round=.15),
+                      cyl("peg_top", [X+.06, 1.03, -.40], .022, .08, WD, axis="x"), cyl("peg_back", [X+.06, .55, -.40], .022, .08, WD, axis="x"), cyl("peg_f", [X+.06, .42, .46], .022, .08, WD, axis="x"),
+                      cyl("skid_peg", [X+.045, .045, -.40], .018, .02, WD, axis="x"), cyl("skid_peg2", [X+.045, .045, .46], .018, .02, WD, axis="x")], mirror="x"),
+         box("stretch_back", [0, .06, -.50], [.92, .06, .075], WD), box("stretch_front", [0, .06, .50], [.92, .06, .075], WD),
+         cyl("warp_beam", [0, 1.07, -.40], .048, 1.02, W, axis="x"), cyl("back_roller", [0, .60, -.40], .036, 1.0, WL, axis="x"), cyl("cloth_beam", [0, .44, .46], .048, 1.02, W, axis="x"),
+         grp("beater", [box("top", [0, .645, .02], [.86, .045, .05], WL, round=.2), box("bot", [0, .455, .02], [.86, .05, .06], WL, round=.2),
+                        box("end", [.40, .55, .02], [.045, .22, .045], W, mirror="x"), box("tooth", [0, .55, .02], [.012, .17, .02], WD, repeat=lin(nx=13, sx=.052))]),
+         box("beater_rest", [0, .43, .02], [1.0, .035, .045], WD)]
+    n, s = 15, .046
+    x = [(i-(n-1)/2)*s for i in range(n)]
+    cl = [grp("warp_down", [rod("t", (0, 1.07, -.352), (0, .60, -.364), .0105, TH)], repeat=lin(nx=n, sx=s)),
+          grp("warp_flat", [rod("t", (0, .60, -.366), (0, .50, .0), .0105, TH), rod("u", (0, .50, .0), (0, .485, .20), .0105, TH)], repeat=lin(nx=n, sx=s)),
+          cyl("wound_top", [0, 1.07, -.40], .056, n*s+.01, TH2, axis="x"),
+          box("web", [0, .487, .315], [n*s, .022, .25], TH, round=.3), cyl("wound_front", [0, .44, .46], .064, n*s+.01, TH, axis="x"),
+          box("weft", [0, .50, .31], [n*s+.1, .008, .008], TH2, mode="seam", blend=.006, repeat=lin(nz=6, sz=.036)),
+          box("wraps", [0, 1.07, -.40], [.007, .14, .14], TH2, mode="seam", blend=.006, repeat=lin(nx=14, sx=.048))]
+    return ("Mass: a small upright-and-flat strip loom in a pegged frame, symmetric. Skids, posts and stretchers; warp beam on tall back posts, cloth beam in front, a comb beater between; warp threads from beam to woven web.",
+            tags("loom", ["weaving loom", "strip loom", "hand loom", "weaving frame"], {"Wood": mat("lumber"), "Cloth": mat("cotton")}, setting=["home", "market"]),
+            [L("Wood", k, .65), L("Cloth", cl, .9)])
+
+
+def trap_fish():
+    CA, CB, CD = "#d9b072", "#bd9154", "#8f693a"
+    g = curve([(.040, 0), (.058, .10), (.112, .28), (.178, .48), (.218, .68), (.228, .80), (.222, .88)], 20)
+    ys = [0, .14, .30, .48, .68, .88]
+    n = 15
+    ribs = grp("ribs", [rod(f"r{i}", (0, a, g(a)), (0, b, g(b)), .0095, CA) for i, (a, b) in enumerate(zip(ys, ys[1:]))]+[ball(f"j{i}", [0, y, round(g(y), 4)], .019, CA) for i, y in enumerate(ys)], repeat=rad(n, 0))
+    def hoop(nm, y, r, t, c): return grp(nm, [lathe("o", [0, 0, 0], [R([r-t*.7, -t]), R([r+t*.45, -t*.85]), R([r+t, 0]), R([r+t*.45, t*.85]), R([r-t*.7, t])], c), cyl("i", [0, 0, 0], r-t*.7, t*4, c, mode="sub")], at=[0, y, 0])
+    k = [ribs]+[hoop(f"h{i}", y, g(y)+.004, .0115 if 0 < i < 7 else .012, CB) for i, y in enumerate(ys[1:-1], 1)]
+    k += [hoop("mouth", .875, g(.875), .020, CB), hoop("mouth2", .845, g(.845)+.008, .012, CD)]
+    k += [ring("tip_bind", .03, .11, .066, .030, CD), ring("tip_end", -.01, .035, .052, .028, CA), hoop("tip_cord", .055, .066, .010, CB), hoop("tip_cord2", .09, .070, .010, CB)]
+    k += [grp("funnel", [rod("f", (0, .88, .212), (0, .63, .075), .0095, CB)], repeat=rad(n//2+3, 0)), hoop("throat", .63, .075, .012, CD)]
+    tilt = math.degrees(math.atan((.228-.045)/.82))
+    c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    low = min(y*s-(g(y)+.012)*c for y in [i/40*.88 for i in range(41)])
+    X0 = -.43
+    trap = grp("trap", k, at=[X0, round(-low-.003, 4), 0], rotate=[0, 0, round(-(90-tilt), 2)])
+    return ("Mass: a conical fish trap of split cane lying on its side. Fifteen long ribs bent over hoops, a bound narrow tail, a thick mouth rim and an inward funnel of canes.",
+            tags("fish_trap", ["basket trap", "fishing basket", "eel trap", "cage trap"], {"Wicker": mat("wicker")}, setting=["home", "market"]),
+            [L("Wicker", [trap], .8)])
+
+
+def spindle():
+    W, WD, WL, CO, COD = "#8d5a34", "#4f2f1b", "#b07c4a", "#efe9da", "#d3cab4"
+    k = [lathe("shaft", [0, 0, 0], [[0, 0], [.006, .02], [.0105, .07], [.0105, .33], [.0075, .41], [.0065, .425]], W),
+         lathe("whorl", [0, .09, 0], [[.012, -.028], [.040, -.022], [.068, -.006], [.070, .006], [.052, .018], [.018, .026]], WL),
+         ring("whorl_line", .094, .101, .085, .052, WD, mode="seam", blend=.005),
+         cyl("boss", [0, .118, 0], .019, .012, WD, round=.3), ball("nock", [0, .428, 0], .022, WD)]
+    cop = [lathe("cop", [0, 0, 0], [[.016, .122], [.037, .140], [.040, .165], [.033, .195], [.018, .215], [.012, .222]], CO),
+           grp("turns", [ring("t", -.0025, .0025, .06, .030, COD)], at=[0, .168, 0], repeat=lin(ny=7, sy=.012), mode="seam", blend=.005),
+           torus("tie", (0, .405, 0), .012, .010, CO, "xz", m=12)]
+    cx, cy = .125, .055
+    puff = [ball(f"p{i}", [cx+x, cy+y, z], d, CO, blend=.004) for i, (x, y, z, d) in enumerate([(0, 0, 0, .070), (.040, -.010, .010, .055), (-.035, -.012, .005, .052), (.012, .030, -.005, .052),
+            (-.020, .025, .015, .045), (.030, .022, .016, .040), (.005, -.022, .025, .050), (.000, .000, -.028, .055)])]
+    thread = [(0, .405, .010, .0100), (.035, .385, .012, .010), (.075, .30, .010, .010), (.092, .21, .006, .010), (.120, .14, .004, .010), (.123, .082, .0, .011)]
+    feed = [(.028, .140, .022, .010), (.055, .085, .030, .010), (.092, .052, .022, .010)]
+    def line(n, pts): return [rod(f"{n}{i}", a[:3], b[:3], .0048, CO) for i, (a, b) in enumerate(zip(pts, pts[1:]))]+[ball(f"{n}k{i}", list(p[:3]), .0096, CO) for i, p in enumerate(pts[1:-1])]
+    cop += puff+line("thread", thread)+line("feed", feed)
+    return ("Mass: a drop spindle standing on its point. Turned shaft with a nock, a disc whorl, the wound cop above it; the thread running over the top to a tuft of raw cotton.",
+            tags("spindle", ["drop spindle", "hand spindle", "spinning tool", "thread spindle", "cotton spindle"], {"Wood": mat("lumber"), "Cotton": mat("cotton")}, mount="held", setting=["home", "market"]),
+            [L("Wood", k, .55), L("Cotton", cop, .95)])
+
+
+DIRS.update({"tiles_barrel": "latin_american/architecture/roofs", "baluster": "latin_american/architecture/stairs", "tile_talavera": "latin_american/architecture/floors",
+             "jar_incised": "african/props/ceramics", "pouch_cowrie": "african/props/clothing", "cloth_kente": "african/props/household", "cloth_bogolan": "african/props/household",
+             "loom": "african/props/workshop", "trap_fish": "african/props/fishing", "spindle": "african/props/workshop"})
 
 
 if __name__ == "__main__":
