@@ -11,9 +11,9 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 
 ## Scope
 - Cultures: Roman, Medieval European, Japanese first; then Sci-fi as six packs of their own (cyberpunk, space opera, classic futurism, art deco, post-apocalypse, space ships as hull and interior pieces) and scifi kitbash (hull panels, machine parts and greebles); then open-world fantasy, Middle Eastern, Indian, Chinese, Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Greek, Mesopotamian, Southeast Asian (Khmer, Thai, Balinese), Steppe.
-- Anything goes: modern-day and everyday objects, food, animals and people, plants, whole vehicles and whole buildings, weapons and armour, as well as kit pieces and parts.
-- An asset that belongs to no culture goes in a themed pack of its own (such as `everyday`, `food`, `animals`, `vehicles`, `nature`). The pack name is what goes in `culture` in `types.json`.
-- Creatures are static figures in a natural pose: no rig, no animation.
+- Anything goes: modern-day and everyday objects, food, plants, whole vehicles and whole buildings, weapons and armour, as well as kit pieces and parts.
+- An asset that belongs to no culture goes in a themed pack of its own (such as `everyday`, `food`, `vehicles`, `nature`). The pack name is what goes in `culture` in `types.json`.
+- No living people or animals. Only statues, carvings, masks, toys and models of them, clearly made of stone, wood, metal, clay or the like (user, 24 Dec 2026). The few living ones already in the library stay for now.
 - Thin things (leaves, flags, cables) are fine as subjects, but build them chunky: nothing thinner than about 2% of the longest side.
 - No reskins: an asset is not a recoloured copy of another.
 - Native peoples (Native American, Maori, First Nations): carved figures, masks and crest-style designs are fine, after the reference sheets (user, 23 Dec 2026). Do not copy one particular real work. Ancient cultures and major religions: symbols are fine.
@@ -42,4 +42,4 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Japanese: being redone with 45 new types (101 in all), see `_brief/JAPANESE2.md`.
 - Cyberpunk: 56 of 56 types have a promoted asset.
 - Space Opera: 60 types listed, 60 done. Classic Futurism: 60 types listed, 60 done. Art Deco: 60 types listed, 60 done. Post-apocalypse: 3 of 60. Fantasy: 255 types listed, 255 done. Scifi kitbash: next after Japanese. Space ships and the later cultures: not started.
-- Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic: started 23 Dec 2026 from reference sheets, see `_brief/CULTURES.md`; `python tools/culture_types.py left` lists what is open. Order: sheet items (nearly all done), a house kit and buildings per culture (`tools/architecture_types.py`), then 18 more types each: people, animals, vehicles, food, furniture (`tools/expansion_types.py`). Indian and Chinese: skipped until there are references.
+- Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic: started 23 Dec 2026 from reference sheets, see `_brief/CULTURES.md`; `python tools/culture_types.py left` lists what is open. Order: sheet items (nearly all done), a house kit and buildings per culture (`tools/architecture_types.py`), then more types each: statues, vehicles, food, furniture, plants (`tools/expansion_types.py`). Indian and Chinese: skipped until there are references.

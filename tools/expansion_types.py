@@ -1,5 +1,6 @@
 """Extra types that fill gaps in the culture packs, designed without reference sheets (user, 24 Dec 2026: "keep expanding these sets using your best judgment").
   python tools/expansion_types.py    add them to <culture>/types.json and create the type folders (types already there are left alone)
+No living people or animals, statues only (user, 24 Dec 2026).
 One line per type: id | category (props/ is added unless it starts with architecture/) | name | real size in metres (largest side) | note. * = hero."""
 import json, pathlib
 
@@ -30,7 +31,6 @@ carrier_jige|travel|A-frame carrier (jige)|1.3|forked wood frame with straw stra
 *woman_weaver|people|Weaver at her loom|1.5|kneeling, upright loom with a half-finished striped rug
 *bison_standing|animals|Bison|3.0|heavy hump, shaggy head and beard, short horns
 *horse_painted|animals|Painted war horse|2.4|standing, painted hand and ring marks, feather in the mane, hide saddle pad
-eagle_perched|animals|Perched eagle|1.0|on a dead branch, wings half folded
 loom_upright|workshop|Upright rug loom|2.0|two posts, patterned rug half woven, comb and shuttle
 bonnet_feather|clothing|Feather bonnet on a stand|1.2|fan of feathers, beaded brow band, long trail
 drum_powwow|instruments|Large powwow drum|1.0|low drum on a frame with four posts, beaters on top
@@ -50,9 +50,6 @@ petroglyph_rock|monuments|Rock with carvings|1.6|boulder with pecked spirals, sh
 *woman_cloak|people|Woman in a feather cloak|1.7|standing, cloak with patterned border, huia feathers in her hair
 *waka_whole|vehicles|War canoe|9|complete hull with carved prow and tall stern post, thwarts, lashed side strakes
 *moa_standing|animals|Moa|2.6|giant flightless bird, thick legs, long neck
-kiwi_bird|animals|Kiwi|.45|probing the ground with its bill
-tuatara_rock|animals|Tuatara on a rock|.6|spiny crest, resting
-kaka_parrot|animals|Kaka parrot|.45|on a branch with one foot raised
 hangi_oven|kitchen|Earth oven (hangi)|1.4|hot stones, baskets of food, mats and earth pushed aside; steam socket
 kumara_basket|food|Basket of kumara|.45|purple and red sweet potatoes in a flax basket
 fish_dried_line|food|Dried fish on a line|1.4|split fish and eels on a pole between two posts
@@ -69,11 +66,6 @@ fern_tree|plants|Silver fern tree|3.0|scaly trunk, crown of arching fronds
 *fisher_harpoon|people|Harpoon fisher|1.8|standing with a raised harpoon, cedar hat and cape
 *woman_basket|people|Woman weaving a basket|1.2|sitting, cedar bark strips around her
 *bear_salmon|animals|Bear with a salmon|2.0|standing in a fishing stance, fish in its jaws
-*orca_leaping|animals|Leaping orca|3.0|arched body, tall fin, on a low rock-like base
-raven_perched|animals|Raven on a post|.8|glossy, beak half open, shaggy throat
-salmon_fresh|animals|Salmon|.8|spawning male, hooked jaw, red flanks
-beaver_lodge|animals|Beaver on its lodge|1.6|pile of branches and mud, one beaver on top
-sea_otter|animals|Sea otter with a shell|1.0|on its back, paws on its chest
 chest_carved_chief|furniture|Carved chief's seat|1.6|bentwood settle with painted crest back and sides
 bowl_feast_large|kitchen|Great feast dish|1.8|wolf-shaped trough on low feet with two ladles
 box_cooking_stones|kitchen|Cooking box with hot stones|.7|bentwood box, tongs, stones; steam socket
@@ -86,16 +78,10 @@ loom_chilkat|workshop|Fringed blanket loom|1.6|two posts and a beam, half-woven 
 cedar_tree_stump|plants|Giant cedar stump|2.6|flared roots, springboard notches, young tree growing on top
 """,
 "african": """
-*warrior_zulu|people|Zulu warrior|1.8|standing with shield and spear, fur bands, headband
 *drummer_djembe|people|Djembe drummer|1.7|standing, drum between the knees, patterned robe
-*woman_water_jar|people|Woman with a water jar|1.9|jar on her head, wrapped bright cloth, beads
 *lion_resting|animals|Resting lion|2.2|lying, head up, full mane
 *elephant_walking|animals|Elephant|4.0|walking, ears spread, tusks
 *canoe_market|vehicles|Market canoe|4.5|dugout loaded with baskets, jars and cloth
-giraffe_standing|animals|Giraffe|4.5|patterned coat, long legs, gentle bend of the neck
-zebra_standing|animals|Zebra|2.2|bold stripes, short mane
-crocodile_basking|animals|Crocodile|3.0|flat on its belly, jaws open, ridged back
-camel_loaded|animals|Loaded camel|2.8|salt slabs and rugs on a wooden saddle, tassels
 tree_baobab|plants|Baobab tree|7.0|huge swollen trunk, stubby crown of branches with small leaf tufts
 stall_market|trade|Market stall|2.6|pole frame, cloth roof, baskets of peppers, grain and yams
 hive_beekeeper|farming|Log beehive in a fork|1.4|hollow log with bark cover hung on a forked post
@@ -106,15 +92,9 @@ stool_king_golden|furniture|Gilded royal stool|.7|curved seat, pierced middle, s
 umbrella_royal|ceremonial|Royal umbrella|2.6|wide velvet top with fringed edge, gold finial figure
 """,
 "latin_american": """
-*warrior_eagle|people|Eagle warrior|1.8|beak helmet framing the face, feather suit, club and shield
-*mariachi_guitar|people|Mariachi guitarist|1.8|big sombrero, studded suit, playing a guitar
-*woman_andean_llama|people|Andean woman with spindle|1.6|layered skirt, bowler hat, striped carrying cloth
 *llama_loaded|animals|Loaded llama|1.8|ear tassels, striped saddlebags
 *skeleton_catrina|statues|Elegant skeleton lady (Catrina)|1.7|flowered hat, long dress, painted skull
 *boat_reed|vehicles|Reed boat|4.5|bundled reeds, upturned ends, puma head at the bow
-jaguar_prowling|animals|Prowling jaguar|2.0|low, spotted, one paw forward
-macaw_perched|animals|Scarlet macaw|.9|on a branch, long tail
-condor_wings|animals|Condor|2.6|on a rock with wings open, white ruff
 cactus_agave|plants|Agave plant|1.6|thick spined leaves in a rosette
 cactus_nopal|plants|Prickly pear|2.0|flat pads with red fruit and flowers
 altar_ofrenda|religious|Day of the Dead altar|2.0|three steps, marigold arch, sugar skulls, bread, candles; flame sockets
@@ -128,12 +108,8 @@ hammock_woven|furniture|Hammock on posts|3.0|striped cloth with fringe between t
 "norse": """
 *warrior_viking|people|Viking warrior|1.85|mail shirt, round shield, axe, braided beard
 *shieldmaiden|people|Shield-maiden|1.75|sword drawn, braids, fur collar, painted shield
-*seer_volva|people|Seeress with a staff|1.7|hooded blue cloak, catskin gloves, iron staff
 *ship_longship|vehicles|Longship|12|clinker hull, dragon prow, row of shields, furled striped sail, oars
 *wolf_howling|animals|Howling wolf|1.6|sitting on a rock, head thrown back
-raven_pair|animals|Two ravens on a branch|.9|one calling, one watching
-horse_fjord|animals|Fjord horse|2.1|stocky, short standing mane, braided halter
-reindeer_standing|animals|Reindeer|2.0|wide antlers, thick neck fur
 goat_yule_straw|decor|Straw yule goat|1.0|bound straw, red ribbons, curled horns
 throne_bear_hide|furniture|Bench with bear hide|1.8|heavy carved bench, whole hide with head draped over it
 bed_box_carved|furniture|Carved ship bed|2.1|crossed animal-head posts, furs
@@ -146,13 +122,9 @@ anvil_stump|workshop|Anvil on a stump|.9|small Norse anvil, hammer and tongs lea
 barrow_burial|monuments|Ship-shaped stone setting|6.0|standing stones in a pointed oval on grass
 """,
 "celtic": """
-*warrior_woad|people|Painted Celtic warrior|1.8|limed spiky hair, blue body paint, torc, long shield, sword
-*druid_staff|people|Druid|1.75|hooded white robe, oak staff, golden sickle
-*queen_chariot|people|Warrior queen|1.75|long red hair, tartan cloak, spear and torc
 *chariot_war|vehicles|War chariot|3.0|light open wicker sides, two spoked wheels, pole and yoke
 *stag_antlered|animals|Red stag|2.2|great antlers, head turned
 *horse_chalk_rearing|animals|Rearing horse|2.4|plaited mane, bronze harness discs
-hound_wolfhound|animals|Irish wolfhound|1.2|rough coat, standing alert, bronze collar
 boar_bronze|statues|Bronze boar figure|.6|high bristle crest, patterned flanks
 salmon_knowledge|statues|Carved salmon stone|.9|curled fish in low relief with spirals
 currach_boat|vehicles|Hide boat (currach)|3.6|tarred hide over ribs, bench, two oars

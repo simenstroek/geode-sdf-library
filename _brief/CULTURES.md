@@ -62,14 +62,15 @@ The types with an empty `cells` in their `type.json` have no reference: the brie
 - Stone, mud and thatch need uneven edges and a few larger irregular shapes, never a smooth box or a perfect cone.
 - Empty and unlit: hearths, ovens, lanterns, chimneys and fountains get sockets instead of fire, smoke or water.
 
-## People and animals (no reference picture)
+## Statues of people and animals
+- **No living people or animals (user, 24 Dec 2026), only statues.** It must read as a made object: one material or a few (stone, bronze, carved or painted wood, clay), carved hair and eyes, tool marks or casting seams, a plinth or base where one fits. Dead game, fish and meat as food are fine.
 - Static figures in a natural pose with weight in it: hips and shoulders tilted against each other, one leg carrying, head turned a little. Never a stiff T or a symmetric doll: build the body without the mirror, or mirror it first and then bend and turn the parts.
 - Adult people are 7 to 7.5 heads tall. Order: ribcage, pelvis, limbs as tapered blended masses, then hands with separate fingers that really grip what they hold, then clothes as their own thicker shells with folds and hems, then belts, jewellery and weapons.
 - Faces are small, so keep them simple and firm: brow, eye sockets with lids, nose, lips, chin, hair as a mass with grooves. Dignified people, no caricature. Skin, cloth, hair, metal and leather are layers of their own. Figures stand on their own feet; a thin base only where one is needed.
 - Animals: look for the real skeleton: shoulder blade, elbow, the backward hock, the belly line, the neck coming out of the chest. Fur is a few large tufts and grooves, not spikes.
-- Rigs: `tools/designs/beasts.py` (animals) and `tools/designs/people.py` (people); read their docstrings. The body layer of a furred animal has material `furred_body`, of a bird `feathered_body`, eyes `flesh`, bare animal skin `flesh`, a person's `skin` and `hair`; `fur` is only for loose fur and pelts.
-- Weight: a person comes out at 50 to 110 kg. The shirt, coat or trousers that take the place of the body under them stay solid (they ARE the body); wide skirts, cloaks, capes, hats, bags, mail and sheet metal are shells: `hollow: true`. The same for sails, kites and cloth objects.
-- Tag `depicts` only on statues, masks and models: a living person or animal `is` one (`is`: `warrior`, `bear`).
+- Rigs for the anatomy: `tools/designs/beasts.py` (animals) and `tools/designs/people.py` (people); read their docstrings. Give every layer the material of the statue, not skin or fur.
+- Tags: `is` is `statue`, `figurine`, `carving` or the like, and `depicts` says what it shows.
+- Weight: cloaks, hats, bags, sails, kites, mail and sheet metal are shells: `hollow: true`.
 
 ## Last check before the report
 Run `python tools/gates.py <type dir>:cNN ...` over ALL your final candidates (it reads the build results). Fix every FAIL (floating bits, size outside the limits, changed after its last build) and run it again until it says all pass. Never write "passes gates" without this.
