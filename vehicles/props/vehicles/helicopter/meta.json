@@ -1,0 +1,107 @@
+{
+ "id": "helicopter",
+ "name": "Helicopter",
+ "culture": "vehicles",
+ "category": "props/vehicles",
+ "brief": "Helicopter, about 2.5x3.2x10 m (width x height x depth, y up). Bubble cockpit, skids, two-blade rotor. Layers (name=material): Aluminium=aluminium; Clear_glass=clear_glass; Steel_skids=steel; Steel_rotor=steel; Steel_tail_rotor=steel; Aluminium_door=aluminium. Moving or loose parts: main rotor, tail rotor (spin); door.",
+ "layers": [
+  "Aluminium",
+  "Clear_glass",
+  "Steel_skids",
+  "Steel_rotor",
+  "Steel_tail_rotor",
+  "Aluminium_door"
+ ],
+ "dims_m": [
+  2.602,
+  3.614,
+  9.975
+ ],
+ "candidate": "c01",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "helicopter",
+  "aka": [
+   "chopper",
+   "whirlybird"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Aluminium": {
+    "material": "aluminium",
+    "hollow": true
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Steel_skids": {
+    "material": "steel"
+   },
+   "Steel_rotor": {
+    "material": "steel"
+   },
+   "Steel_tail_rotor": {
+    "material": "steel"
+   },
+   "Aluminium_door": {
+    "material": "aluminium",
+    "hollow": true
+   }
+  },
+  "setting": [
+   "street"
+  ],
+  "parts": {
+   "main_rotor": {
+    "layers": [
+     "Steel_rotor"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     3.14,
+     0.2
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "tail_rotor": {
+    "layers": [
+     "Steel_tail_rotor"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.2,
+     2.3,
+     -5.0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "door": {
+    "layers": [
+     "Aluminium_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     1.1,
+     1.2,
+     1.85
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ }
+}

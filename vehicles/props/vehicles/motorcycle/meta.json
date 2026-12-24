@@ -1,0 +1,128 @@
+{
+ "id": "motorcycle",
+ "name": "Motorcycle",
+ "culture": "vehicles",
+ "category": "props/vehicles",
+ "brief": "Motorcycle, about 0.8x1.2x2.1 m (width x height x depth, y up). Tank, long saddle, fork; wheels must balance it on stand. Layers (name=material): Steel=steel; Steel_chrome=steel; Leather_seat=leather; Rubber_grips=rubber; Steel_handlebar=steel; Rubber_wheel_1=rubber; Steel_wheel_1=steel; Rubber_wheel_2=rubber; Steel_wheel_2=steel. Moving or loose parts: 2 wheels; handlebar turns.",
+ "layers": [
+  "Steel",
+  "Steel_chrome",
+  "Leather_seat",
+  "Rubber_grips",
+  "Steel_handlebar",
+  "Rubber_wheel_1",
+  "Steel_wheel_1",
+  "Rubber_wheel_2",
+  "Steel_wheel_2"
+ ],
+ "dims_m": [
+  0.836,
+  1.319,
+  2.316
+ ],
+ "candidate": "c02",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "motorcycle",
+  "aka": [
+   "motorbike",
+   "moto"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_chrome": {
+    "material": "steel"
+   },
+   "Leather_seat": {
+    "material": "leather"
+   },
+   "Rubber_grips": {
+    "material": "rubber"
+   },
+   "Steel_handlebar": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Rubber_wheel_1": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Steel_wheel_1": {
+    "material": "steel"
+   },
+   "Rubber_wheel_2": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Steel_wheel_2": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "street"
+  ],
+  "parts": {
+   "handlebar": {
+    "layers": [
+     "Steel_handlebar",
+     "Rubber_grips"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.81,
+     0.45
+    ],
+    "axis": [
+     0,
+     0.9,
+     -0.44
+    ]
+   },
+   "wheel_1": {
+    "layers": [
+     "Rubber_wheel_1",
+     "Steel_wheel_1"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.34,
+     0.72
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "wheel_2": {
+    "layers": [
+     "Rubber_wheel_2",
+     "Steel_wheel_2"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.34,
+     -0.7
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

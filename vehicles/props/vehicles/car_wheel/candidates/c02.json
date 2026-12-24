@@ -1,0 +1,303 @@
+{
+ "about": "One road wheel, axle along x: black tyre with two tread grooves and a silver five-hole rim with hub cap.",
+ "tags": {
+  "schema": 1,
+  "is": "car_wheel",
+  "aka": [
+   "wheel",
+   "tyre",
+   "tire"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Rubber": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Steel_rim": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "street"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Rubber",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tyre",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "size": [
+      0.65,
+      0.22,
+      0.65
+     ],
+     "color": "#2b2d31",
+     "round": 0.32,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "bore",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "size": [
+      0.42900000000000005,
+      0.32,
+      0.42900000000000005
+     ],
+     "color": "#1c1e21",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mode": "sub"
+    },
+    {
+     "name": "tread0",
+     "at": [
+      -0.0352,
+      0.325,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.75,
+        0.01625,
+        0.75
+       ],
+       "color": "#17181b",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.62075,
+        0.325,
+        0.62075
+       ],
+       "color": "#17181b",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "tread1",
+     "at": [
+      0.0352,
+      0.325,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.75,
+        0.01625,
+        0.75
+       ],
+       "color": "#17181b",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.62075,
+        0.325,
+        0.62075
+       ],
+       "color": "#17181b",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_rim",
+   "roughness": 0.35,
+   "metallic": 0.25,
+   "shapes": [
+    {
+     "name": "rim",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "size": [
+      0.44849999999999995,
+      0.18039999999999998,
+      0.44849999999999995
+     ],
+     "color": "#cfd5da",
+     "round": 0.08,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "dish0",
+     "brush": "cylinder",
+     "at": [
+      -0.099,
+      0.325,
+      0
+     ],
+     "size": [
+      0.35750000000000004,
+      0.0528,
+      0.35750000000000004
+     ],
+     "color": "#8d959d",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mode": "sub"
+    },
+    {
+     "name": "dish1",
+     "brush": "cylinder",
+     "at": [
+      0.099,
+      0.325,
+      0
+     ],
+     "size": [
+      0.35750000000000004,
+      0.0528,
+      0.35750000000000004
+     ],
+     "color": "#8d959d",
+     "round": 0,
+     "blend": 0,
+     "axis": "x",
+     "mode": "sub"
+    },
+    {
+     "name": "holes",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "radial": 5,
+      "radius": 0.12025,
+      "axis": "x"
+     },
+     "children": [
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.07475000000000001,
+        0.44,
+        0.07475000000000001
+       ],
+       "color": "#3a4047",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    },
+    {
+     "name": "hub",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "size": [
+      0.12350000000000001,
+      0.2024,
+      0.12350000000000001
+     ],
+     "color": "#cfd5da",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "size": [
+      0.052000000000000005,
+      0.2178,
+      0.052000000000000005
+     ],
+     "color": "#8d959d",
+     "round": 0.5,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  }
+ ]
+}
