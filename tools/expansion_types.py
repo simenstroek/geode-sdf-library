@@ -157,7 +157,7 @@ board_yutnori|toys|Yut sticks and board|.5|four half-round sticks, cloth board w
 drum_big_stand|instruments|Great court drum on a stand|2.6|painted barrel in a red and gold frame with dragon heads
 bells_pyeonjong|instruments|Rack of bronze bells|2.8|two rows of eight bells, carved stand with ducks and lions
 cart_ox_korean|vehicles|Ox cart|3.2|two solid wheels, plank bed, load of rice sacks, no ox
-tea_set|tableware|Celadon tea set|.5|teapot, cooling bowl and four cups on a wooden tray
+tray_tea|tableware|Tea tray|.5|wooden, brass corners; the bare tray only
 bibimbap_stone|food|Stone bowl of bibimbap|.22|rice topped with sorted vegetables, beef and a fried egg
 """,
 "native_american": """
@@ -192,7 +192,7 @@ tree_pohutukawa|plants|Pohutukawa in flower|5.0|gnarled leaning trunk, dark leav
 bush_flax_harakeke|plants|Flax bush|2.0|fan of long sword leaves, tall flower stalks
 driftwood_log|nature|Driftwood log|2.6|bleached, twisted, with a root plate and shells
 gong_war_pahu|instruments|Hanging wooden gong (pahu)|2.2|long hollowed slab hung from a frame, with a beater
-drum_canoe_anchor|fishing|Stone anchor with rope|.8|grooved boulder in plaited lashing, coil of rope
+anchor_stone_rope|fishing|Stone anchor with rope|.8|grooved boulder in plaited lashing, coil of rope
 bread_rewena|food|Rewena bread and butter|.35|round potato bread, cut, on a flax mat
 """,
 "first_nations": """
