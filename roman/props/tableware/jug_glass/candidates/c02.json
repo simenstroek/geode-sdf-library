@@ -1,0 +1,423 @@
+{
+ "about": "Mass: turned round body with a long waisted neck. Cut: thin-walled hollow; lip pinched in at both sides to a trefoil spout. Added: high loop handle blended in, foot ring.",
+ "tags": {
+  "schema": 1,
+  "is": "jug",
+  "aka": [
+   "pitcher",
+   "ewer",
+   "glass jug",
+   "carafe"
+  ],
+  "setting": [
+   "home",
+   "tavern"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Glass": {
+    "material": "clear_glass"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Glass",
+   "roughness": 0.08,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Belly",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.097,
+      0
+     ],
+     "size": [
+      0.206,
+      0.212,
+      0.206
+     ],
+     "color": "#8fc3b4",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "flat",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      0.4,
+      0.2,
+      0.4
+     ],
+     "color": "#8fc3b4",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "Neck",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.23,
+      0
+     ],
+     "profile": [
+      [
+       0.044,
+       -0.08
+      ],
+      [
+       0.0406,
+       -0.0677
+      ],
+      [
+       0.0374,
+       -0.0554
+      ],
+      [
+       0.0346,
+       -0.0431
+      ],
+      [
+       0.0323,
+       -0.0308
+      ],
+      [
+       0.0307,
+       -0.0185
+      ],
+      [
+       0.0299,
+       -0.0062
+      ],
+      [
+       0.0301,
+       0.0062
+      ],
+      [
+       0.0314,
+       0.0185
+      ],
+      [
+       0.0341,
+       0.0308
+      ],
+      [
+       0.0385,
+       0.0431
+      ],
+      [
+       0.0446,
+       0.0554
+      ],
+      [
+       0.052,
+       0.0677
+      ],
+      [
+       0.06,
+       0.08
+      ]
+     ],
+     "color": "#8fc3b4",
+     "blend": 0.05
+    },
+    {
+     "name": "Spout",
+     "points": [
+      [
+       -0.03,
+       0.28,
+       0,
+       0.022
+      ],
+      [
+       -0.05,
+       0.302,
+       0,
+       0.016
+      ],
+      [
+       -0.078,
+       0.316,
+       0,
+       0.01
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#8fc3b4",
+     "blend": 0.022
+    },
+    {
+     "name": "Handle",
+     "points": [
+      [
+       0.055,
+       0.3,
+       0,
+       0.0105
+      ],
+      [
+       0.092,
+       0.304,
+       0,
+       0.0105
+      ],
+      [
+       0.122,
+       0.284,
+       0,
+       0.0105
+      ],
+      [
+       0.134,
+       0.245,
+       0,
+       0.0105
+      ],
+      [
+       0.122,
+       0.195,
+       0,
+       0.0105
+      ],
+      [
+       0.098,
+       0.162,
+       0,
+       0.0115
+      ],
+      [
+       0.072,
+       0.142,
+       0,
+       0.015
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#8fc3b4",
+     "blend": 0.012
+    },
+    {
+     "name": "Foot",
+     "at": [
+      0,
+      0.008,
+      0
+     ],
+     "blend": 0.006,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.136,
+        0.016,
+        0.136
+       ],
+       "color": "#8fc3b4",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.104,
+        0.048,
+        0.104
+       ],
+       "color": "#8fc3b4",
+       "round": 0,
+       "blend": 0.007200000000000001,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "Inside",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "hollow",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.097,
+        0
+       ],
+       "size": [
+        0.19,
+        0.196,
+        0.19
+       ],
+       "color": "#6fa596",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        0.214,
+        0
+       ],
+       "size": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "color": "#6fa596",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "throat",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.26,
+        0
+       ],
+       "profile": [
+        [
+         0.0297,
+         -0.1
+        ],
+        [
+         0.0297,
+         -0.0875
+        ],
+        [
+         0.0268,
+         -0.075
+        ],
+        [
+         0.0245,
+         -0.0625
+        ],
+        [
+         0.0228,
+         -0.05
+        ],
+        [
+         0.0219,
+         -0.0375
+        ],
+        [
+         0.022,
+         -0.025
+        ],
+        [
+         0.0231,
+         -0.0125
+        ],
+        [
+         0.0256,
+         0.0
+        ],
+        [
+         0.0296,
+         0.0125
+        ],
+        [
+         0.0353,
+         0.025
+        ],
+        [
+         0.0424,
+         0.0375
+        ],
+        [
+         0.0504,
+         0.05
+        ],
+        [
+         0.052,
+         0.1
+        ]
+       ],
+       "color": "#6fa596",
+       "blend": 0.035,
+       "mode": "add"
+      }
+     ]
+    },
+    {
+     "name": "Channel",
+     "points": [
+      [
+       -0.01,
+       0.305,
+       0,
+       0.03
+      ],
+      [
+       -0.05,
+       0.318,
+       0,
+       0.016
+      ],
+      [
+       -0.09,
+       0.328,
+       0,
+       0.012
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#6fa596",
+     "blend": 0.01,
+     "mode": "sub"
+    },
+    {
+     "name": "level",
+     "brush": "cube",
+     "at": [
+      0,
+      0.36,
+      0
+     ],
+     "size": [
+      0.3,
+      0.09,
+      0.3
+     ],
+     "color": "#6fa596",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}
