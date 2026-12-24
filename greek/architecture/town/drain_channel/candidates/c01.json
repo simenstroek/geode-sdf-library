@@ -1,0 +1,281 @@
+{
+ "about": "A length of stone drain 1.5 m long, cut square at both ends so that it repeats: a block with a round-bottomed channel, a rebate, and in it a bronze grate of thirteen bars that lifts out, leaving the channel open at both ends.",
+ "tags": {
+  "schema": 1,
+  "is": "drain",
+  "aka": [
+   "gutter",
+   "drain channel",
+   "grate",
+   "water channel",
+   "sewer"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stone": {
+    "material": "limestone",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Bronze_grate": {
+    "material": "bronze",
+    "condition": [
+     "tarnished"
+    ]
+   }
+  },
+  "parts": {
+   "grate": {
+    "layers": [
+     "Bronze_grate"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stone",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "block",
+     "brush": "cube",
+     "at": [
+      0,
+      0.16,
+      0
+     ],
+     "size": [
+      1.5,
+      0.32,
+      0.62
+     ],
+     "color": "#b3a283",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "channel",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "round",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.2,
+        0
+       ],
+       "size": [
+        0.26,
+        1.7,
+        0.26
+       ],
+       "color": "#84765c",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "sides",
+       "brush": "cube",
+       "at": [
+        0,
+        0.29,
+        0
+       ],
+       "size": [
+        1.7,
+        0.18,
+        0.26
+       ],
+       "color": "#84765c",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "rebate",
+     "brush": "cube",
+     "at": [
+      0,
+      0.305,
+      0
+     ],
+     "size": [
+      1.14,
+      0.05,
+      0.34
+     ],
+     "color": "#84765c",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "joint",
+     "brush": "cube",
+     "at": [
+      0.36,
+      0.16,
+      0
+     ],
+     "size": [
+      0.012,
+      0.5,
+      0.8
+     ],
+     "color": "#84765c",
+     "round": 0,
+     "blend": 0.012,
+     "mode": "seam"
+    },
+    {
+     "name": "chip",
+     "brush": "cube",
+     "at": [
+      -0.75,
+      0.33,
+      0.31
+     ],
+     "size": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "color": "#b3a283",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      30,
+      40,
+      20
+     ]
+    },
+    {
+     "name": "chip2",
+     "brush": "cube",
+     "at": [
+      0.75,
+      -0.012,
+      0.32
+     ],
+     "size": [
+      0.08,
+      0.08,
+      0.08
+     ],
+     "color": "#b3a283",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      20,
+      30,
+      50
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bronze_grate",
+   "roughness": 0.45,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "Grate",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "rail",
+       "brush": "cube",
+       "at": [
+        0,
+        0.294,
+        0.142
+       ],
+       "size": [
+        1.13,
+        0.03,
+        0.05
+       ],
+       "color": "#8a6d3a",
+       "round": 0.1,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "end",
+       "brush": "cube",
+       "at": [
+        0.54,
+        0.294,
+        0
+       ],
+       "size": [
+        0.05,
+        0.03,
+        0.33
+       ],
+       "color": "#8a6d3a",
+       "round": 0.1,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        0,
+        0.294,
+        0
+       ],
+       "size": [
+        0.034,
+        0.026,
+        0.3
+       ],
+       "color": "#8a6d3a",
+       "round": 0.1,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         13,
+         1,
+         1
+        ],
+        "steps": [
+         0.077,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

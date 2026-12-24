@@ -1,24 +1,105 @@
 {
  "id": "mausoleum_drum",
- "name": "Round mausoleum drum",
+ "name": "Round mausoleum",
  "culture": "roman",
- "category": "props/tombs",
- "brief": "A cylindrical tomb like that of Caecilia Metella: a 6 m diameter drum 3 m tall on a square 8 m base 2 m high, with a moulded cornice and a blank frieze band, topped by a shallow cone. Layers: Stone, Concrete.",
+ "category": "architecture/buildings",
+ "brief": "Roman: round mausoleum, about 9 m at its largest in real life. Drum on a square base, frieze with ox skulls, cone roof, small door. Kit: walls 3 m long, 3 m high, .5 m thick, corner post 3.1 m; column bays 3 m from axis to axis, columns 3.6 m high and .45 m thick; warm travertine #c8b896, white marble #dcd8cf, red-brown brick #a4553a, terracotta tiles #b5603c.",
  "layers": [
-  "Stone",
-  "Concrete"
+  "Travertine",
+  "Marble",
+  "Terracotta",
+  "Wood_left",
+  "Bronze_left",
+  "Wood_right",
+  "Bronze_right"
  ],
  "dims_m": [
-  9.134,
-  8.072,
-  9.134
+  7.324,
+  9.296,
+  7.606
  ],
- "elo": null,
- "picked_by": "reviewer",
- "elo_note": "within-type Swiss rating, 1000 = start; noisy, a quality floor not a fine ranking",
- "candidate": "c11",
- "candidates_passed": 11,
- "judge_model": "none",
- "made": "2026-12-16",
- "human_checked": false
+ "candidate": "c12",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "tomb",
+  "aka": [
+   "mausoleum",
+   "round tomb",
+   "monument",
+   "sepulchre",
+   "rotunda tomb"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town",
+   "graveyard"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Travertine": {
+    "material": "travertine"
+   },
+   "Marble": {
+    "material": "marble",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Terracotta": {
+    "material": "roof_tile"
+   },
+   "Wood_left": {
+    "material": "oak"
+   },
+   "Bronze_left": {
+    "material": "bronze"
+   },
+   "Wood_right": {
+    "material": "oak"
+   },
+   "Bronze_right": {
+    "material": "bronze"
+   }
+  },
+  "parts": {
+   "leaf_left": {
+    "layers": [
+     "Wood_left",
+     "Bronze_left"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.55,
+     0.24,
+     3.08
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "leaf_right": {
+    "layers": [
+     "Wood_right",
+     "Bronze_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.55,
+     0.24,
+     3.08
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ }
 }

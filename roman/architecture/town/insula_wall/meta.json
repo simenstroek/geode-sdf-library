@@ -1,24 +1,108 @@
 {
  "id": "insula_wall",
- "name": "Insula wall with balcony",
+ "name": "Apartment front, one bay",
  "culture": "roman",
  "category": "architecture/town",
- "brief": "A section of Roman apartment (insula) street front: 4 m wide, 8 m high brick wall with a wooden balcony (maenianum) at the first floor 1.2 m deep on three timber posts, two small upper windows, a ground-floor shop opening 2 m wide with a stone threshold. Layers: Brick, Wood.",
+ "brief": "Roman: apartment front, one bay, about 9 m at its largest in real life. Shop opening below, two storeys of windows, a balcony; repeats sideways every 4 m. Kit: walls 3 m long, 3 m high, .5 m thick, corner post 3.1 m; column bays 3 m from axis to axis, columns 3.6 m high and .45 m thick; warm travertine #c8b896, white marble #dcd8cf, red-brown brick #a4553a, terracotta tiles #b5603c.",
  "layers": [
   "Brick",
-  "Wood"
+  "Travertine",
+  "Terracotta",
+  "Wood",
+  "Wood_door",
+  "Bronze_door"
  ],
  "dims_m": [
-  4.604,
-  8.551,
-  2.138
+  4.731,
+  9.758,
+  2.07
  ],
- "elo": null,
- "picked_by": "reviewer",
- "elo_note": "within-type Swiss rating, 1000 = start; noisy, a quality floor not a fine ranking",
- "candidate": "c11",
- "candidates_passed": 11,
- "judge_model": "none",
- "made": "2026-12-16",
- "human_checked": false
+ "candidate": "c12",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "wall",
+  "aka": [
+   "apartment front",
+   "insula",
+   "shop house front",
+   "facade",
+   "tenement wall"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Brick": {
+    "material": "brick"
+   },
+   "Travertine": {
+    "material": "travertine"
+   },
+   "Terracotta": {
+    "material": "roof_tile"
+   },
+   "Wood": {
+    "material": "oak"
+   },
+   "Wood_door": {
+    "material": "oak"
+   },
+   "Bronze_door": {
+    "material": "bronze"
+   }
+  },
+  "sockets": {
+   "left": {
+    "joins": "wall",
+    "at": [
+     -2.0,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "right": {
+    "joins": "wall",
+    "at": [
+     2.0,
+     0,
+     0
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "parts": {
+   "door": {
+    "layers": [
+     "Wood_door",
+     "Bronze_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     1.75,
+     0.08,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ }
 }

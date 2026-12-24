@@ -1,0 +1,408 @@
+{
+ "about": "One greave standing as worn: a hollow shell swelling over the calf and open behind, a rounded knee cap rising at the top, raised shin ridge and two muscle lines, an arched cut at the ankle.",
+ "tags": {
+  "schema": 1,
+  "is": "greave",
+  "aka": [
+   "shin guard",
+   "leg armour",
+   "armor",
+   "bronze greave"
+  ],
+  "setting": [
+   "battlefield",
+   "arena",
+   "camp"
+  ],
+  "mount": "held",
+  "layers": {
+   "Bronze": {
+    "material": "bronze",
+    "finish": [
+     "polished"
+    ],
+    "hollow": true
+   }
+  },
+  "style": [
+   "classical"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Bronze",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "leg",
+     "points": [
+      [
+       0,
+       0.004,
+       0.0,
+       0.052
+      ],
+      [
+       0,
+       0.06,
+       -0.002,
+       0.047
+      ],
+      [
+       0,
+       0.14,
+       -0.006,
+       0.056
+      ],
+      [
+       0,
+       0.24,
+       -0.014,
+       0.076
+      ],
+      [
+       0,
+       0.31,
+       -0.01,
+       0.072
+      ],
+      [
+       0,
+       0.372,
+       -0.002,
+       0.058
+      ],
+      [
+       0,
+       0.405,
+       0.0,
+       0.062
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#85703f",
+     "blend": 0
+    },
+    {
+     "name": "knee",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.43,
+      0.026
+     ],
+     "size": [
+      0.118,
+      0.11,
+      0.092
+     ],
+     "color": "#85703f",
+     "round": 0,
+     "blend": 0.028
+    },
+    {
+     "name": "top_cut",
+     "brush": "cube",
+     "at": [
+      0,
+      0.6,
+      -0.0
+     ],
+     "size": [
+      0.4,
+      0.25,
+      0.4
+     ],
+     "color": "#85703f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "foot_cut",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.07,
+      0
+     ],
+     "size": [
+      0.4,
+      0.17,
+      0.4
+     ],
+     "color": "#85703f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "shin",
+     "points": [
+      [
+       0,
+       0.045,
+       0.04,
+       0.01
+      ],
+      [
+       0,
+       0.13,
+       0.046,
+       0.01
+      ],
+      [
+       0,
+       0.24,
+       0.058,
+       0.01
+      ],
+      [
+       0,
+       0.33,
+       0.056,
+       0.01
+      ],
+      [
+       0,
+       0.37,
+       0.056,
+       0.01
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#85703f",
+     "blend": 0.016
+    },
+    {
+     "name": "calf_lines",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.008,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "m",
+       "points": [
+        [
+         0.016,
+         0.075,
+         0.04,
+         0.01
+        ],
+        [
+         0.04,
+         0.165,
+         0.044,
+         0.01
+        ],
+        [
+         0.055,
+         0.25,
+         0.04,
+         0.01
+        ],
+        [
+         0.04,
+         0.325,
+         0.048,
+         0.01
+        ],
+        [
+         0.012,
+         0.372,
+         0.054,
+         0.01
+        ]
+       ],
+       "curvature": 1,
+       "spline_behavior": "smooth",
+       "color": "#a68c50",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "knee_ring",
+     "at": [
+      0,
+      0.425,
+      0.0705
+     ],
+     "blend": 0.003,
+     "children": [
+      {
+       "name": "r",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        90,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.081,
+          0.013,
+          0.081
+         ],
+         "color": "#a68c50",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.05500000000000001,
+          0.039,
+          0.05500000000000001
+         ],
+         "color": "#a68c50",
+         "round": 0,
+         "blend": 0.00585,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "knee_boss",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.425,
+      0.07
+     ],
+     "size": [
+      0.03,
+      0.04,
+      0.016
+     ],
+     "color": "#a68c50",
+     "round": 0,
+     "blend": 0.004
+    },
+    {
+     "name": "hollow",
+     "points": [
+      [
+       0,
+       -0.05,
+       0.0,
+       0.042
+      ],
+      [
+       0,
+       0.06,
+       -0.002,
+       0.037
+      ],
+      [
+       0,
+       0.14,
+       -0.006,
+       0.047
+      ],
+      [
+       0,
+       0.24,
+       -0.014,
+       0.067
+      ],
+      [
+       0,
+       0.31,
+       -0.01,
+       0.063
+      ],
+      [
+       0,
+       0.372,
+       -0.002,
+       0.049
+      ],
+      [
+       0,
+       0.425,
+       0.004,
+       0.052
+      ],
+      [
+       0,
+       0.52,
+       0.004,
+       0.052
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#5e4f2e",
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "back",
+     "brush": "cube",
+     "at": [
+      0,
+      0.25,
+      -0.135
+     ],
+     "size": [
+      0.4,
+      0.7,
+      0.22
+     ],
+     "color": "#5e4f2e",
+     "round": 0,
+     "blend": 0.004,
+     "mode": "sub"
+    },
+    {
+     "name": "ankle_scoop",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.004,
+      0.06
+     ],
+     "size": [
+      0.068,
+      0.1,
+      0.068
+     ],
+     "color": "#5e4f2e",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

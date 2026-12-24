@@ -1,20 +1,107 @@
 {
  "id": "door_vault_round",
- "name": "Bank vault door",
+ "name": "Round bank vault door",
  "culture": "art_deco",
- "category": "architecture/doors_windows",
- "brief": "Art Deco, grand symmetrical luxurious 1920s-30s streamline moderne, stepped setbacks and sunburst motifs in black marble, cream stone, brass and gold, jade green, lacquer red and chrome. A 2.6 m diameter, 0.8 m deep round vault door in a thick square frame, chrome face with a large brass wheel handle, concentric raised rings and heavy bolt bosses, black marble surround. Layers: Metal, Marble.",
+ "category": "architecture/doors",
+ "brief": "Art Deco (1925 to 1939): round bank vault door, about 3 m at its largest in real life. Thick stepped steel plug with bolts and a wheel; the door is a part on its hinge; cut circle. Kit: walls 3 m long, 3.5 m high, .4 m thick, corner post 3.6 m; pale limestone #cfc4b0, dark granite #4a4b4c, bronze #8a6a3a, aged brass #a88545, terracotta #b5644c, green copper #7fa08c; ornament is stepped, ribbed and fanned, never red, green and gold all over.",
  "layers": [
-  "Marble",
-  "Metal",
-  "Accent"
+  "Steel",
+  "Steel_door",
+  "Brass_wheel"
  ],
  "dims_m": [
-  3.209,
-  3.209,
-  2.188
+  3.205,
+  3.152,
+  1.015
  ],
- "candidate": "c04",
- "made": "2026-12-17",
- "human_checked": false
+ "candidate": "c05",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "vault_door",
+  "aka": [
+   "bank vault",
+   "safe door",
+   "vault",
+   "strongroom door"
+  ],
+  "setting": [
+   "town"
+  ],
+  "mount": "opening",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "polished"
+    ],
+    "hollow": true
+   },
+   "Steel_door": {
+    "material": "steel",
+    "finish": [
+     "polished"
+    ],
+    "hollow": true
+   },
+   "Brass_wheel": {
+    "material": "brass",
+    "finish": [
+     "polished"
+    ],
+    "hollow": true
+   }
+  },
+  "style": [
+   "streamline"
+  ],
+  "cut": {
+   "shape": "circle",
+   "at": [
+    0,
+    0.18,
+    0
+   ],
+   "size": [
+    2.64,
+    2.64
+   ]
+  },
+  "parts": {
+   "door": {
+    "layers": [
+     "Steel_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -1.38,
+     1.5,
+     0.36
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "wheel": {
+    "layers": [
+     "Brass_wheel"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     1.5,
+     0.55
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "door"
+   }
+  }
+ }
 }

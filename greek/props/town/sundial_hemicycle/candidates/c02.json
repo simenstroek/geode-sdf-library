@@ -1,0 +1,383 @@
+{
+ "about": "A hollow sundial: a marble block with a quarter sphere cut out of its top front edge, thin hour grooves running from the foot of the pointer and one arc across them, a flat bronze pointer, a plinth on two lion paws.",
+ "tags": {
+  "schema": 1,
+  "is": "sundial",
+  "aka": [
+   "sun dial",
+   "clock",
+   "hemicycle",
+   "solar clock"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town",
+   "garden",
+   "temple"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Marble": {
+    "material": "marble",
+    "finish": [
+     "carved"
+    ]
+   },
+   "Bronze": {
+    "material": "bronze"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Marble",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Block",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "block",
+       "brush": "cube",
+       "at": [
+        0,
+        0.2875,
+        0
+       ],
+       "size": [
+        0.66,
+        0.425,
+        0.36
+       ],
+       "color": "#d9d1c1",
+       "round": 0.02,
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.5,
+        0.18
+       ],
+       "size": [
+        0.53,
+        0.53,
+        0.53
+       ],
+       "color": "#d9d1c1",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "hours",
+       "at": [
+        0,
+        0.5,
+        0.18
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "line",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.0055,
+          0.63,
+          0.53
+         ],
+         "color": "#a49a86",
+         "round": 0,
+         "blend": 0,
+         "repeat": {
+          "radial": 12,
+          "radius": 0,
+          "axis": "z"
+         }
+        },
+        {
+         "name": "skin",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.542,
+          0.542,
+          0.542
+         ],
+         "color": "#a49a86",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "short",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          -0.18250000000000002
+         ],
+         "size": [
+          1,
+          1,
+          0.265
+         ],
+         "color": "#a49a86",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "arc",
+       "at": [
+        0,
+        0.5,
+        0.10049999999999999
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "ring",
+         "preset": "torus",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "major": 0.25281,
+         "minor": 0.0042,
+         "axis": "z",
+         "color": "#a49a86"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "plinth",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0475,
+      -0.01
+     ],
+     "size": [
+      0.7,
+      0.055,
+      0.39999999999999997
+     ],
+     "color": "#d9d1c1",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "paws",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "paw",
+       "at": [
+        0.29,
+        0,
+        0.145
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "leg",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.062,
+          -0.01
+         ],
+         "size": [
+          0.105,
+          0.105,
+          0.095
+         ],
+         "color": "#d9d1c1",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "pad",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.026,
+          0.02
+         ],
+         "size": [
+          0.11,
+          0.052,
+          0.09
+         ],
+         "color": "#d9d1c1",
+         "round": 0,
+         "blend": 0.012
+        },
+        {
+         "name": "toe_a",
+         "brush": "sphere",
+         "at": [
+          0.018,
+          0.022,
+          0.058
+         ],
+         "size": [
+          0.034,
+          0.04,
+          0.045
+         ],
+         "color": "#d9d1c1",
+         "round": 0,
+         "blend": 0.004,
+         "mirror": "x"
+        },
+        {
+         "name": "toe_b",
+         "brush": "sphere",
+         "at": [
+          0.047,
+          0.02,
+          0.045
+         ],
+         "size": [
+          0.03,
+          0.036,
+          0.042
+         ],
+         "color": "#d9d1c1",
+         "round": 0,
+         "blend": 0.004,
+         "mirror": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bronze",
+   "roughness": 0.4,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "Gnomon",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "blade",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "pin",
+         "points": [
+          [
+           0.0,
+           0.496,
+           -0.12,
+           0.03
+          ],
+          [
+           0.0,
+           0.496,
+           -0.025,
+           0.022
+          ],
+          [
+           0.0,
+           0.496,
+           0.09,
+           0.01
+          ]
+         ],
+         "color": "#8a6d3a",
+         "blend": 0,
+         "curvature": 1
+        },
+        {
+         "name": "flat",
+         "brush": "cube",
+         "at": [
+          0,
+          0.496,
+          -0.025000000000000022
+         ],
+         "size": [
+          0.075,
+          0.012,
+          0.34
+         ],
+         "color": "#8a6d3a",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "seat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.5,
+        -0.11300000000000002
+       ],
+       "size": [
+        0.044,
+        0.022,
+        0.044
+       ],
+       "color": "#8a6d3a",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
