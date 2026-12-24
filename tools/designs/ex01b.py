@@ -233,6 +233,7 @@ def tree_baobab():
             d = (math.cos(el)*math.sin(az), math.sin(el), math.cos(el)*math.cos(az))
             rr = .39*s*r.uniform(.85, 1.12); at = [core[0]+d[0]*rr*1.15, core[1]+d[1]*rr*.75, core[2]+d[2]*rr*1.15]
             g.append(ell(f"leaf{k}", at, [.54, .11, .26], ("#5c8434", "#74973c", "#4a702d")[k % 3], (r.uniform(-30, 30), math.degrees(az)-90+r.uniform(-35, 35), -math.degrees(el)*.5+r.uniform(-15, 15))))
+        if j == 10: g.append(spl("stalk", [(-1.84, 6.59, .90, .05), (-1.68, 6.45, 1.0, .045), (-1.50, 6.28, 1.11, .05)], "#4a702d"))   # holds the outermost leaf tip
         leaves[j % 2].append(grp(f"tuft{j}", g))
     return ("Mass: a huge bottle-shaped trunk turned on a profile, swollen low and pinched under the crown. Added: ten thick bark folds running up it, spreading roots, seven stubby branches each with a fork. Cut: deep creases between the folds. Crown: tufts of many small overlapping leaves at every branch end.",
             tags("tree", ["baobab", "african tree", "savanna tree", "upside down tree", "tree of life"], "ground", {"Wood": "log", "Leaf": "leaf"}, setting=["forest"]),

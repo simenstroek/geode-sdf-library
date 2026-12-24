@@ -28,7 +28,7 @@ def bison_standing():
     h.mass(ball("skull", [0, -.02, .20], [.58, .46, .58], D), ball("wool", [0, .13, .13], [.52, .30, .46], D, blend=.06), spl("nose", [(0, .02, .40, .19), (0, -.02, .68, .135), (0, -.06, .88, .125)], D2, .06), ball("cheek", [.14, -.16, .30], [.24, .36, .46], D, blend=.06, **MX), spl("jaw", [(.09, -.22, .40, .08), (.05, -.19, .66, .07), (.02, -.17, .86, .06)], D2, .05, **MX),
            spl("orbit", [(.215, .06, .26, .055), (.215, .07, .38, .055), (.17, .04, .48, .045)], D2, .04, **MX), ball("muzzle", [0, -.07, .93], [.31, .25, .21], "#2e231d", blend=.05), ball("chin", [0, -.18, .87], [.18, .10, .18], "#2e231d", blend=.03))
     h.nostril((.10, -.02, 1.0), 32, (.075, .055), 25, rim="#2e231d"); h.line("mouth", [(1.02, -.135), (.93, -.145), (.83, -.135), (.72, -.105)], .018, "#120d0a", deep=.016)
-    h.eye((.215, .05, .39), 60, .060, .046, -10, iris="#33190d", el=6, brow=.8, pupil=(.9, .6)); h.ear((.27, .03, .06), (30, 20, -112), .24, .13, c=D2, inner="#2c1f17")
+    h.eye((.215, .05, .39), 60, .060, .046, -10, iris="#33190d", el=6, brow=0, pupil=(.9, .6)); h.ear((.27, .03, .06), (30, 20, -112), .24, .13, c=D2, inner="#2c1f17")
     h.horn += [spl("horn", [(.22, .08, .13, .080), (.37, .11, .13, .074), (.475, .19, .02, .054), (.485, .29, -.13, .032), (.455, .35, -.22, .012)], HN, mirror="x"), *[ball(f"horn_ring{i}", [x, y, z], [w*.5, w, w], shade(HN, .8), mirror="x", rotate=[0, 0, a]) for i, (x, y, z, w, a) in enumerate(((.29, .09, .135, .172, 8), (.345, .105, .135, .166, 12)))]]
     hF = h.F
     h.coat += shag("brow_wool", hF, over, [(0, -.06), (.08, -.05), (-.08, -.06), (.16, -.04), (-.16, -.04), (.04, .10), (-.05, .09), (.12, .10), (-.13, .10), (0, .22), (.08, .20), (-.08, .21)], lambda x, z: (x*.35, .27), .050, (D, D2), .55, .02, (.02, 0), 4)
@@ -47,6 +47,7 @@ def bison_standing():
         z0 = .66 if sg > 0 else .60; v = wrap([(sg*.27, 1.0, z0+.04), (sg*.265, .74, z0-.02), (sg*.24, .42, z0+(.05 if sg > 0 else -.02))])
         fur += shag("trousers_"+n, only(legs, "f"+n), v, [(.16+.08*(i % 2), sg*(-150+45*i)) for i in range(8)]+[(.50, sg*(-130+60*i)) for i in range(6)], lambda t, a: (.50, 8), .048, (D, D2), .40, .035, (0, 12), 9+sg, blend=.004)
     fur += shag("neck", FB, wrap([(.02, 1.06, 1.34), (0, 1.10, .60)]), [(t, a) for a, ts in ((38, (.34, .52)), (66, (.24, .40, .56)), (94, (.22, .36, .50, .64)), (122, (.26, .42, .58))) for t in ts], lambda t, a: (.10, 34), .044, (T2, D2, D2), .42, .02, (.02, 3), 11, **MX)
+    fur += shag("nape", F, over, [(x, z) for z, xs in ((.80, (-.20, -.07, .06, .19)), (.97, (-.24, -.12, 0, .12, .24))) for x in xs], lambda x, z: (x*.35+.02, .30), .046, (T2, D2), .45, .02, (.02, 0), 14)
     fur += shag("chest", FB, front, [(x, y) for y, xs in ((1.02, (-.27, .26)), (.88, (-.30, -.20, -.10, .10, .20, .30))) for x in xs], lambda x, y: (-x*.15, -.30), .046, (D, D2), .42, .02, (.02, 0), 13)
     fur += [spl(f"brisket{i}", [(x, .72, z, .055), (x+.02, .58, z-.02, .050), (x*.9, .46-.04*(i % 2), z-.07, .012)], (D, D2)[i % 2], .006) for i, (x, z) in enumerate(((0, 1.0), (.08, .93), (-.08, .92), (.02, .84), (.11, .80), (-.11, .79), (0, .70)))]
     sv = side(); K = shade(C, .84)
@@ -102,7 +103,7 @@ def elephant_walking():
     return ("Mass: barrel with the dipped back and sloping rump, four pillar legs with low knees in a slow walk (diagonal pairs), round pads flat on the ground, domed skull, all blended. Trunk one tapering mass that curls up at the tip. "
             "Cut: wrinkles across trunk, knees and ankles, folds behind elbow and before the thigh, temples, mouth, nostrils. Ears cut from a thin spherical shell with an outline of round lobes, nicked at the edge, veins raised inside. Added: tusks, toenails, tail tuft. Head and ears mirrored, legs not."),\
            tags("elephant", ["african elephant", "tusker", "savanna elephant", "bull elephant", "pachyderm"], "ground", {"Skin": plain("flesh"), "Horn": plain("horn"), "Ivory": plain("ivory"), "Eyes": plain("flesh"), "Hair": plain("horsehair")}), \
-           finish([L("Skin", [grp("elephant", coat+hd["coat"]+sk)], .9), L("Horn", horn, .5), L("Ivory", hd["bone"], .35), L("Eyes", hd["eyes"], .15), L("Hair", tuft, .8)])
+           finish([L("Skin", [grp("elephant", coat+hd["coat"]+sk+[box("ground", [0, -1, 0], [8, 2, 8], C2, mode="sub")])], .9), L("Horn", horn, .5), L("Ivory", hd["bone"], .35), L("Eyes", hd["eyes"], .15), L("Hair", tuft, .8)])
 
 
 # ---------------------------------------------------------------- lion
@@ -114,7 +115,7 @@ def lion_resting():
     for n, sg, z, tx in (("l", 1, .0, .185), ("r", -1, -.10, .135)):
         body.append(spl("forearm_"+n, [(sg*.215, .17, .28, .098), (sg*.215, .115, .46+z*.3, .082), (sg*(tx+.015), .078, .72+z, .062), (sg*tx, .064, .86+z, .060)], C, .035))
         a, b = paw_("fore_"+n, (sg*tx, 0, .955+z), dict(w=.185, l=.235, h=.108, toes=4, claw=.018, turn=2 if sg > 0 else -14, horn=HN), C); paws += a; horn += b
-        a, b = paw_("hind_"+n, (sg*.335, 0, -.29), dict(w=.165, l=.22, h=.098, toes=4, claw=.016, turn=10, horn=HN), C); paws += a; horn += b
+        a, b = paw_("hind_"+n, (sg*.335, 0, -.29), dict(w=.182, l=.22, h=.100, toes=4, claw=.012, turn=10, horn=HN), C); paws += a; horn += b
     h = Head(C); at, ro, ln = (.02, .82, .50), (8, 24, -4), .47
     h.mass(ball("cranium", [0, .08, .22], [.70, .62, .64], C), spl("bridge", [(0, .25, .36, .135), (0, .165, .60, .118), (0, .075, .84, .098)], C, .06), ball("cheek", [.19, -.07, .28], [.36, .42, .44], C, blend=.07, **MX), ball("brow", [.13, .245, .42], [.22, .15, .22], C, blend=.05, **MX),
            ball("pad", [.088, -.055, .82], [.235, .215, .27], W, blend=.035, **MX), ball("muzzle_side", [.12, -.03, .66], [.24, .24, .30], C, blend=.05, **MX), spl("jaw", [(0, -.20, .36, .13), (0, -.215, .60, .115), (0, -.205, .79, .095)], W, .04))
@@ -125,13 +126,12 @@ def lion_resting():
     h.ear((.285, .32, .13), (-6, 22, -34), .22, .25, c=C, inner="#5b3d28", kind="round")
     base = [spl("mane_base", [(0, .80, .52, .235), (0, .70, .36, .285), (0, .56, .20, .245)], M3, .05), ball("mane_chest", [0, .46, .52], [.40, .52, .34], M3, blend=.06)]
     hd = h.place(at, ro, ln, .02); coat = [*body, *paws]; F = Hide(coat+base+hd["coat"]); FM = Hide(coat+base); fur = []
+    F0 = Hide(coat+base+[{**x, "children": [y for y in x["children"] if y["name"] in ("cranium", "cheek", "brow", "bridge")]} for x in hd["coat"]])
     # mane: three rings of long locks round the face, shoulder and back, each hangs down as it runs back; a bib in front
     hv = wrap([h.world((0, .06, z), at, ro, ln) for z in (.36, .1, -.2, -.5, -.9)]); down = lambda k: (lambda t, a: (.34, k*math.sin(math.radians(a))))
     rim_ = [-168+24*i for i in range(15)]
-    fur += shag("face", F, hv, [(.10+.05*(i % 2), a) for i, a in enumerate(rim_)], down(26), .036, (M1, M1, M2), .55, .030, (0, 9), 3)
-    fc = h.world((0, .06, .30), at, ro, ln); fv = look(fc, 24, 0); cs = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))
-    fur += shag("collar", F, fv, [(cs(a)[0]*.175, cs(a)[1]*.175-.01) for a in (-150, -128, -106, -84, -62, 62, 84, 106, 128, 150)], lambda x, y: (x*1.0, y*.7-.09), .036, (M1, M2), .55, .02, (.012, .012), 4)
-    fur += shag("ring", F, hv, [(.30+.05*(i % 2), a+12) for i, a in enumerate(rim_)], down(40), .040, (M2, M1, M3), .50, .030, (0, 9), 5)
+    fur += shag("face", FM, hv, [(.05+.05*(i % 2), a) for i, a in enumerate(range(-170, 171, 20))], down(26), .036, (M1, M1, M2), .55, .030, (0, 9), 3)
+    fur += shag("ring", F0, hv, [(.30+.05*(i % 2), a+12) for i, a in enumerate(rim_)], down(40), .040, (M2, M1, M3), .50, .030, (0, 9), 5)
     bv = wrap([(0, .72, .50), (0, .62, .28), (0, .46, -.20)])
     fur += shag("cape", FM, bv, [(.10+.06*(i % 2), a) for i, a in enumerate(range(-128, 129, 16))], down(44), .042, (M3, M2, M4), .45, .028, (0, 8), 6)
     fur += shag("back", FM, bv, [(.38+.07*(i % 2), a) for i, a in enumerate(range(-108, 109, 18))], down(40), .040, (M4, M3), .40, .024, (0, 8), 9)
@@ -157,7 +157,7 @@ def llama_loaded():
     h = Head(C); at, ro, ln = (.02, 1.555, .52), (14, 26, 0), .36
     h.mass(ball("skull", [0, .02, .18], [.42, .44, .48], C), spl("nose", [(0, .06, .34, .150), (0, .015, .60, .115), (0, -.03, .82, .098)], C2, .06), ball("cheek", [.09, -.09, .25], [.24, .30, .36], C, blend=.06, **MX), spl("orbit", [(.160, .09, .24, .05), (.170, .09, .34, .05), (.13, .05, .44, .045)], C, .04, **MX), ball("lip", [.045, -.065, .88], [.135, .150, .15], F_, blend=.03, **MX), ball("chin", [0, -.145, .83], [.13, .09, .17], F_, blend=.03))
     h.line("cleft", [(0, .005), (0, -.05), (0, -.10)], .012, "#4b3427", front, deep=.012, mirror=None); h.line("mouth", [(.96, -.10), (.88, -.125), (.78, -.120), (.68, -.09)], .015, "#4b3427", deep=.013); h.nostril((.05, .015, .93), 40, (.052, .026), 30, c="#3a261d")
-    h.eye((.165, .07, .33), 66, .066, .052, -8, iris="#2f1c12", el=6, brow=.9, pupil=(.95, .55), rim="#2a1d17")
+    h.eye((.165, .07, .33), 66, .060, .046, -8, iris="#2f1c12", el=6, brow=0, sink=-.05, pupil=(.95, .55), rim="#2a1d17")
     ear = lambda s: [spl("shell", [(0, -.05, 0, .055), (.050, .16, .0, .085), (.075, .38, .0, .080), (.030, .60, .0, .052), (-.045, .72, .0, .018)], C2), spl("cup", [(.01, .04, .085, .03), (.045, .18, .100, .056), (.062, .38, .095, .050), (.022, .58, .062, .026)], "#c08f78", .006, mode="sub")]
     h.coat.append(grp("ear", ear(1), at=[.115, .19, .06], rotate=[-10, 16, -14], mirror="x", blend=.03))
     h.coat += shag("topknot", h.F, over, [(0, -.02), (.09, -.02), (-.09, -.02), (.045, .08), (-.05, .08)], lambda x, z: (x*.3, .20), .060, (C, C2), .5, .02, (.02, 0), 2, blend=.015)
@@ -179,8 +179,8 @@ def llama_loaded():
     bag = [*sack(0, CR), *[grp("stripes_"+str(j), [*sack(.012, c), grp("bands", [box("band", [0, 0, z], [1, 1, w], c) for z, w, q in st if q == c], mode="intersect")]) for j, c in enumerate((RED, BLK, YL))]]
     cloth.append(grp("saddlebag", bag, at=sat, rotate=sro, **MX)); FC = Hide([*inflate(body, .04, C), grp("bags", sack(0, C), at=sat, rotate=sro, mirror="x")])
     lx = wrap([(0, .94, .40), (0, .94, -.60)]); rope = [lay(f"lashing{i}", FC, lx, [(t, a) for a in range(0, 396, 24)], .0185, .010, "#8d6a40") for i, t in enumerate((.36, .58))]+[lay("top_rope", FC, over, [(.23, z) for z in (-.24, -.15, -.07, .01, .10)], .0185, .012, "#8d6a40", **MX), ball("knot", [0, 1.185, -.07], [.075, .055, .075], "#8d6a40"), lay("cross", FC, over, [(-.22, -.18), (-.1, -.12), (0, -.07), (.1, -.02), (.22, .04)], .0185, .014, "#8d6a40"), lay("cross2", FC, over, [(.22, -.18), (.1, -.12), (0, -.07), (-.1, -.02), (-.22, .04)], .0185, .014, "#8d6a40")]
-    F2 = Hide(coat+[w for w in wool if w["name"].startswith("neck_wool")]); yarn2 = [lay("collar", F2, nk, [(.16, a) for a in range(0, 400, 40)], .026, .010, RED)]
-    P, N = F2.hits([nk(.16, a) for a in (180, 140, 220, 100, 260)]); yarn2 += [ball(f"pompom{i}", R(p+q*.045-A([0, .045, 0])), [.082]*3, (YL, TQ, TQ, YL, YL)[i]) for i, (p, q) in enumerate(zip(P, N))]
+    F2 = Hide(coat); yarn2 = [lay("collar", F2, nk, [(.16, a) for a in range(0, 400, 40)], .027, .042, RED)]
+    P, N = F2.hits([nk(.16, a) for a in (180, 140, 220, 100, 260)]); yarn2 += [ball(f"pompom{i}", R(p+q*.080-A([0, .045, 0])), [.082]*3, (YL, TQ, TQ, YL, YL)[i]) for i, (p, q) in enumerate(zip(P, N))]
     G = lambda s: [grp("Head", s, at=R(at), rotate=list(ro), size=ln)]
     return ("Mass: deep round trunk, upright neck and slender legs with two-toed feet as blended masses on real joints, one step in the stance; small head turned to the side with split lip, large dark eyes and ears curved like bananas. "
             "Cut: ear cups, mouth, cleft lip, nostrils, clefts of the feet. Added: soft tufts of fleece in rows on neck, flank and thighs; a banded blanket that is a thickened skin of the back, two pillow-shaped striped sacks lashed with rope, red halter, yarn tassels at the ears, collar with pompoms. Sacks mirrored, legs and head not."),\
@@ -227,7 +227,7 @@ def moa_standing():
 
 # ---------------------------------------------------------------- rearing horse
 def horse_chalk_rearing():
-    C, D, H, H2, HF, LE, BZ = "#e9e3d3", "#b9b1a2", "#cbb88f", "#b39d72", "#5a5049", "#6a3b24", "#a8762f"
+    C, D, H, H2, HF, LE, BZ = "#e9e3d3", "#cfc7b7", "#cbb88f", "#b39d72", "#5a5049", "#6a3b24", "#a8762f"
     TH = -48; RT = rot([TH, 0, 0]); P0, P1 = A([0, 1.22, -.42]), A([0, 1.14, -.42])
     Q = lambda x, y, z: RT @ (A([x, y, z])-P0)+P1                # from the standing horse to the reared trunk
     q = lambda pts: [(*Q(0, y, z)[1:], r) for y, z, r in pts]
@@ -240,7 +240,9 @@ def horse_chalk_rearing():
     e = Q(0, .90, .44); fl = raised(1, (.15, e[1]+.13, e[2]+.36), (.145, e[1]-.17, e[2]+.29), 52); fr = raised(-1, (-.15, e[1]-.05, e[2]+.38), (-.145, e[1]-.34, e[2]+.26), 62)
     legs, horn = gather(foreleg("fl", fl, .078, C, D, hv(52), lean=TH), foreleg("fr", fr, .078, C, D, hv(62), lean=TH),
                         hindleg("hl", hleg((.14, 1.26, -.44), (.115, 1.00, -.66), (.185, .92, -.12), (.150, .52, -.42), (.145, .175, -.26), (.145, 0, -.16)), .100, C, D, hh, lean=-22), hindleg("hr", hleg((-.14, 1.26, -.44), (-.115, 1.00, -.66), (-.185, .90, -.04), (-.150, .50, -.26), (-.145, .175, -.06), (-.145, 0, .04)), .100, C, D, hh, lean=-22))
-    h = horse_head(C, D); at, ro, ln = (nkp[-1][0], nkp[-1][1]+.055, nkp[-1][2]+.015), (44, 24, -4), .62
+    for x in legs:                                               # a bent knee is no ball: smaller and melted into the bones
+        if x["name"] in ("fl_joint", "fr_joint"): x["size"] = R(A(x["size"])*.84); x["blend"] = .045
+    h = horse_head(C, "#b3aa9b"); at, ro, ln = (nkp[-1][0], nkp[-1][1]+.055, nkp[-1][2]+.015), (44, 24, -4), .62
     LT = lambda n, F, v, pts, w=.030, c=LE, rise=.013, **k: mark(n, F, v, pts, w, c, rise, **k)      # a strap lying on the skin
     hw = wrap([(0, -.04, .05), (0, -.05, .92)]); br = [LT("noseband", h.F, hw, [(.62, a) for a in range(0, 400, 40)], .034, rise=.018), LT("browband", h.F, hw, [(.16, a) for a in (-88, -45, 0, 45, 88)], .034, rise=.018), LT("cheekpiece", h.F, side(), [(.56, -.02), (.40, -.02), (.24, .00), (.10, .06)], .034, rise=.018, **MX), LT("throatlatch", h.F, hw, [(.07, a) for a in range(88, 280, 32)], .030, rise=.018)]
     hd = h.place(at, ro, ln); coat = [*body, *neck, *legs]; F = Hide(coat+hd["coat"]); FB = Hide([*body, *neck]); mus, hair = [], []

@@ -1,0 +1,481 @@
+{
+ "about": "Mass: a narrow top board over a shallow drawer case, on two solid side boards. Cut: two drawer openings, an arched window and a foot notch in each side. Added: upturned ends with a rolled lip, two drawer fronts with brass plates and ring pulls, brass corner mounts, feet, a back stretcher. Mirror x.",
+ "tags": {
+  "schema": 1,
+  "is": "desk",
+  "aka": [
+   "scholar's desk",
+   "writing table",
+   "low table",
+   "reading desk",
+   "seoan",
+   "calligraphy desk"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Wood_drawers": {
+    "material": "lumber"
+   },
+   "Metal_drawers": {
+    "material": "brass"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "drawers": {
+    "layers": [
+     "Wood_drawers",
+     "Metal_drawers"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0,
+     0.232,
+     0.134
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "case",
+       "brush": "cube",
+       "at": [
+        0,
+        0.232,
+        0
+       ],
+       "size": [
+        0.62,
+        0.105,
+        0.28
+       ],
+       "color": "#7a3f24",
+       "round": 0.03,
+       "blend": 0
+      },
+      {
+       "name": "drawer_cut",
+       "brush": "cube",
+       "at": [
+        0.145,
+        0.232,
+        0.14
+       ],
+       "size": [
+        0.275,
+        0.08,
+        0.03
+       ],
+       "color": "#4a2416",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "top",
+     "brush": "cube",
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      0.74,
+      0.036,
+      0.32
+     ],
+     "color": "#8f5030",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "flange",
+     "brush": "cube",
+     "at": [
+      0.4,
+      0.327,
+      0
+     ],
+     "size": [
+      0.105,
+      0.034,
+      0.32
+     ],
+     "color": "#8f5030",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      32
+     ],
+     "mirror": "x"
+    },
+    {
+     "name": "roll",
+     "brush": "cylinder",
+     "at": [
+      0.446,
+      0.358,
+      0
+     ],
+     "size": [
+      0.052,
+      0.345,
+      0.052
+     ],
+     "color": "#7a3f24",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "side",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "panel",
+       "brush": "cube",
+       "at": [
+        0.31,
+        0.125,
+        0
+       ],
+       "size": [
+        0.04,
+        0.25,
+        0.27
+       ],
+       "color": "#7a3f24",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "window",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "w",
+         "brush": "cube",
+         "at": [
+          0.31,
+          0.09,
+          0
+         ],
+         "size": [
+          0.2,
+          0.1,
+          0.15
+         ],
+         "color": "#4a2416",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "arch",
+         "brush": "cylinder",
+         "at": [
+          0.31,
+          0.14,
+          0
+         ],
+         "size": [
+          0.15,
+          0.2,
+          0.15
+         ],
+         "color": "#4a2416",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        }
+       ]
+      },
+      {
+       "name": "notch",
+       "brush": "cube",
+       "at": [
+        0.31,
+        0.0,
+        0
+       ],
+       "size": [
+        0.2,
+        0.07,
+        0.13
+       ],
+       "color": "#4a2416",
+       "round": 0.5,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.315,
+        0.016,
+        0
+       ],
+       "size": [
+        0.062,
+        0.032,
+        0.31
+       ],
+       "color": "#4a2416",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "bracket",
+       "points": [
+        [
+         0.3,
+         0.185,
+         0.128,
+         0.016
+        ],
+        [
+         0.265,
+         0.172,
+         0.128,
+         0.013
+        ],
+        [
+         0.245,
+         0.14,
+         0.128,
+         0.01
+        ]
+       ],
+       "color": "#4a2416",
+       "blend": 0,
+       "curvature": 1
+      }
+     ]
+    },
+    {
+     "name": "stretcher",
+     "brush": "cube",
+     "at": [
+      0,
+      0.085,
+      -0.1
+     ],
+     "size": [
+      0.6,
+      0.036,
+      0.03
+     ],
+     "color": "#7a3f24",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_drawers",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "front",
+     "brush": "cube",
+     "at": [
+      0.145,
+      0.232,
+      0.134
+     ],
+     "size": [
+      0.262,
+      0.068,
+      0.028
+     ],
+     "color": "#8f5030",
+     "round": 0.12,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Metal_drawers",
+   "roughness": 0.35,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "pull",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cylinder",
+       "at": [
+        0.145,
+        0.244,
+        0.149
+       ],
+       "size": [
+        0.044,
+        0.008,
+        0.044
+       ],
+       "color": "#c09a45",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "ring",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0.145,
+          0.222,
+          0.157
+         ],
+         "size": [
+          0.052,
+          0.012,
+          0.052
+         ],
+         "color": "#c09a45",
+         "round": 0.4,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0.145,
+          0.222,
+          0.157
+         ],
+         "size": [
+          0.03,
+          0.1,
+          0.03
+         ],
+         "color": "#c09a45",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "corner",
+     "brush": "cube",
+     "at": [
+      0.338,
+      0.318,
+      0.15
+     ],
+     "size": [
+      0.062,
+      0.008,
+      0.026
+     ],
+     "color": "#c09a45",
+     "round": 0.2,
+     "blend": 0,
+     "mirror": "xz"
+    },
+    {
+     "name": "stud",
+     "brush": "sphere",
+     "at": [
+      0.285,
+      0.232,
+      0.143
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.014
+     ],
+     "color": "#c09a45",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "divider_plate",
+     "brush": "cube",
+     "at": [
+      0,
+      0.232,
+      0.142
+     ],
+     "size": [
+      0.018,
+      0.06,
+      0.008
+     ],
+     "color": "#c09a45",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
