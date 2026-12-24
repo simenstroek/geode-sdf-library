@@ -1,7 +1,7 @@
 """HE31 Norse showpieces: dragon-head column, coiled dragon column, round stave chapel, carved lychgate, ring palisade, timber gate tower.
 Usage: python tools/designs/he31.py [type ...]   (writes candidates/cNN.json; NUM holds the numbers)
 `dhead` is a carved dragon head whose jaw opens by an angle; `cone_roof` a round shingled roof; `board_beast` a dragon sawn from a plank;
-`log_row` a run of pointed logs; `rounds` a ring of footing stones."""
+`leaves` a pair of ledged gate leaves; `rounds` a ring of footing stones."""
 import json, math, pathlib, random, sys
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -37,7 +37,7 @@ def dhead(jaw, long=1.0, C=OAK, CL=OAK_L):
     m = max(1, round(jaw/9)); mouth = grp("mouth", [cyl("corner", [0, cy, cz], .022+.0008*jaw, 1.4, g0, axis="x")]+[grp(f"gape{i}", [box("w", [0, 0, .5], [1.4, .030+.0016*jaw, 1], g0)], at=[0, cy, cz], rotate=[jaw*(i+.5)/m, 0, 0]) for i in range(m)], mode="sub", blend=.010)
     fang = lambda n, p, r: spl(n, [(x, y, z, q) for (x, y, z), q in zip(p, (r, r*.78, .010))], IVR, 0, **M)
     lp = lambda x, y, z: (x, *J(y, zl(z)))
-    teeth = [fang("fang_up", [(.088, -.075, zl(.50)), (.096, -.155, zl(.515)), (.092, -.225, zl(.50))], .032), fang("fang_up2", [(.112, -.085, zl(.40)), (.118, -.145, zl(.41)), (.114, -.195, zl(.40))], .025), fang("fang_low", [lp(.092, -.165, .455), lp(.104, -.085, .465), lp(.100, -.020, .455)], .028),
+    teeth = [fang("fang_up", [(.090, -.070, zl(.52)), (.104, -.160, zl(.545)), (.100, -.240, zl(.53))], .034), fang("fang_up2", [(.112, -.085, zl(.40)), (.118, -.145, zl(.41)), (.114, -.195, zl(.40))], .025), fang("fang_low", [lp(.092, -.165, .455), lp(.104, -.085, .465), lp(.100, -.020, .455)], .028),
              *[ball(f"molar{i}", [.117+.004*i, -.105, zl(.315-.066*i)], [.040, .070, .055], IVR, **M) for i in range(2)]]
     if jaw > 15: teeth += [fang("fang_low2", [lp(.100, -.155, .35), lp(.108, -.085, .36), lp(.106, -.040, .355)], .024), spl("tongue", [(0, *J(-.13, .12), .052), (0, *J(-.125, zl(.32)), .050), (0, *J(-.09, zl(.47)), .036), (0, *J(-.02, zl(.55)), .014)], "#7a3b2a")]
     lipu = [(0, -.080, zl(.615)), (.070, -.082, zl(.595)), (.115, -.080, zl(.52)), (.128, -.078, zl(.40)), (.140, -.080, zl(.28)), (.172, -.075, .15), (.195, -.105, .060)]
@@ -46,7 +46,7 @@ def dhead(jaw, long=1.0, C=OAK, CL=OAK_L):
     v = look((.155, .045, .115), 64, 10); ec, en = on(F, v, (0, 0)); ang = frame(en, (0, 1, 0)); at = lambda d: R(ec+en*d)
     eyes = [ball("socket", at(.020), [.215, .130, .085], g0, mode="sub", blend=.012, rotate=ang, **M), carved_eye("eye", F, v, (.004, -.006), .078, CL, "#c9a066", g0, tilt=-14, slim=1.05, sink=.10),
             lay("brow", F, v, [(-.150, -.035), (-.095, .030), (-.010, .072), (.080, .078), (.155, .035), (.190, -.040)], [.018, .036, .046, .044, .032, .013], .016, CL, .008, **M)]
-    cuts = [*[groove(f"snout_fold{i}", Fn, sd, [(zl(z), .098-.01*i), (zl(z+.022), .050), (zl(z+.004), .010)], .011, g0, .011, **M) for i, z in enumerate((.34, .40))], ball("nostril", [.092, .060, zl(.605)], [.070, .066, .09], g0, mode="sub", blend=.008, **M),
+    cuts = [*[groove(f"snout_fold{i}", Fn, sd, [(zl(z), .098-.01*i), (zl(z+.022), .050), (zl(z+.004), .010)], .011, g0, .011, **M) for i, z in enumerate((.34, .40))], ball("nostril", [.092, .060, zl(.605)], [.052, .070, .09], g0, mode="sub", blend=.008, **M),
             lay("bridge", Fn, over, [(.0, zl(.47)), (0, zl(.32)), (0, .16), (0, .02)], [.014, .026, .030, .012], .006, CL, .010), volute("cheek_volute", F, sd, (.000, -.115), .082, CL, g0, .05, 1.5, .014, 200, sink=.012, **M)]
     return [*up, *low, *nose], [mouth, *lip, *teeth, *eyes, *cuts]
 def lock(n, pts, r, C, w=.013, dirn=(0, 0, 1), **k):
@@ -66,7 +66,7 @@ def column_dragon_head():
     put = lambda u, v, h: ((Rb-.004+h)*math.sin(u/Rb), v, (Rb-.004+h)*math.cos(u/Rb))
     plait = ribbons("plait", [f(1), f(-1)], put, CL, [cyl("planed", [0, .70, 0], Rb+.024, .5, CL)], gap=.30)
     flutes = [grp("flutes", [spl("f", [(0, 1.02, .222, .010), (0, 1.12, .216, .020), (0, 1.40, .212, .020), (0, 1.62, .222, .010)], DK)], repeat=rad(10, .0001), mode="sub")][:0]
-    mass, det = dhead(5, 1.05, C, CL); s = 1.12; pitch = 52; hy, hz = 2.13, .185
+    mass, det = dhead(15, 1.05, C, CL); s = 1.12; pitch = 52; hy, hz = 2.13, .185
     head = grp("Head", [*mass, *det], at=[0, hy, hz], rotate=[pitch, 0, 0], size=[s]*3, blend=.03)
     ca, sa = math.cos(math.radians(pitch)), math.sin(math.radians(pitch)); hp = lambda x, y, z: (s*x, hy+s*(y*ca-z*sa), hz+s*(y*sa+z*ca))
     # mane: three rows of flames that sweep back round the neck and hang down
@@ -98,7 +98,7 @@ def column_serpent_coiled():
     T0, T1_ = 0., 2.30*360; end = 78; H0, H1 = .53, 1.97; rh = .215
     def P(t):
         t = min(max(t, 0), 1); az = math.radians(end-(1-t)*T1_); y = H0+(H1-H0)*(t*.90+.10*t*t); return np.array([rh*math.sin(az), y, rh*math.cos(az)])
-    def rad_(t): return float(np.interp(t, (0, .12, .35, .7, .9, 1), (.034, .070, .118, .138, .130, .120)))
+    def rad_(t): return float(np.interp(t, (0, .12, .35, .7, .9, 1), (.012, .068, .118, .138, .130, .120)))
     def fr(t):
         k = unit(P(t+.01)-P(t-.01)); p = P(t); o = unit(np.array([p[0], 0, p[2]])); u = unit(np.cross(k, o)); u = u if u[1] > 0 else -u; o = np.cross(u, k); o = o if o@p > 0 else -o
         return p, k, o, u
@@ -110,8 +110,6 @@ def column_serpent_coiled():
     fins = []
     for i, t in enumerate(np.linspace(.10, .97, 24)):
         r = rad_(t); a = along(t, 38, .85); b = along(t-.006, 41, 1.22); c = along(t-.020, 48, 1.58); fins.append(spl(f"fin{i}", [(*a, r*.36), (*b, r*.27), (*c, .010)], CL, .004))
-    tail = [spl("tail", [(*P(0), .030), (*(P(0)+[.075, .03, -.01]), .030), (*(P(0)+[.13, .10, -.03]), .024)], C, .01)][:0]
-    p0 = P(0); az0 = math.degrees(math.atan2(p0[0], p0[2])); tail = [out_("tail_curl", [curl_disc("c", .085, C)], az0-14, .255, at=(0, .565, 0))]
     # head: out over the shoulder of the last coil, jaws wide
     mass, det = dhead(27, .84, C, CL); pe, ke, oe, ue = fr(1.0); hc = np.array([.135*math.sin(math.radians(84)), 2.255, .135*math.cos(math.radians(84))]); s = 1.02; yaw = 84; pit = 8
     neck = [spl("neck", [(*P(.955), rad_(.95)), (*P(1), .110), (*(P(1)+np.array([-.05, .11, .03])), .118), (*(hc+[-.05, -.05, .0]), .125), (*hc, .13)], C, .02)]
@@ -128,7 +126,7 @@ def column_serpent_coiled():
     legs = leg("fore", 1.70, 2, 1)+leg("hind", 1.05, 50, -1)+leg("back", 1.40, 215, 1)
     about = ("A post with a dragon wound round it, carved from one timber. Mass: square foot and capital, a thin fluted core, and one tapering coil that rises two and a third turns from the curled tail to the neck; it stands well free of the core, so that the turns read. The head looks out over the front corner with wide jaws. "
              "Cut: belly line and scutes along the coil, mouth, eyes, partings of the mane. Added: a row of back fins, horns, flame locks, three clawed legs that grip the post. Not symmetric; only the head is mirrored.")
-    return about, tags("column", ["dragon column", "serpent column", "carved pillar", "coiled dragon", "snake pillar", "wooden column"], "ground", {"Wood": OAKC}, depicts="dragon", style=["dragon"], setting=["town", "palace"]), [L("Wood", [*base, *cap, *core, *body, *lines, *fins, *tail, *legs, *neck, head], .65)]
+    return about, tags("column", ["dragon column", "serpent column", "carved pillar", "coiled dragon", "snake pillar", "wooden column"], "ground", {"Wood": OAKC}, depicts="dragon", style=["dragon"], setting=["town", "palace"]), [L("Wood", [*base, *cap, *core, *body, *lines, *fins, *legs, *neck, head], .65)]
 def curl_disc(n, r, c, d=.05, turns=1.4, start=0, hand=1, w=None):
     from he01 import curl
     return curl(n, (0, 0, 0), [0, 0, 0], r, d, c, DK, turns=turns, w=w or max(.011, r*.16), start=start, hand=hand)
@@ -259,7 +257,7 @@ def leaf(s, w, h, y0, z, arch=None, n=4, x0=.012):
     """Gate leaf from x0 to w on side s (-1, 1), ledged and braced, strapped; arch: (spring, radius) rounds its top. Returns (wood, iron)."""
     cx = s*(x0+w)/2; lw = w-x0; clip = [archshape("shape", arch[1], y0, arch[0], 2, WD, z, mode="intersect")] if arch else []; yb = [y0+h*.14, y0+h*.46, y0+(h*.78 if not arch else arch[0]-y0-.04)]
     wd = [grp("leaf", [box("boards", [cx, y0+h/2, z], [lw, h, .09], WD), box("joints", [cx, y0+h/2, z], [.014, h+1, .4], G, mode="seam", blend=.018, repeat=lin(n-1, 1, 1, lw/n)), *clip]), *[box(f"ledge{i}", [cx, y, z+.065], [lw-.06, .12, .05], WL, bevel=.012) for i, y in enumerate(yb)],
-          beam("brace", (cx+s*(lw/2-.10), yb[0]+.07, z+.060), (cx-s*(lw/2-.10), yb[1]-.07, z+.060), .085, W), beam("brace2", (cx+s*(lw/2-.10), yb[1]+.07, z+.060), (cx-s*(lw/2-.10), yb[2]-.07, z+.060), .085, W)]
+          beam("brace", (cx+s*(lw/2-.10), yb[0]+.045, z+.060), (cx-s*(lw/2-.10), yb[1]-.045, z+.060), .085, W), beam("brace2", (cx+s*(lw/2-.10), yb[1]+.045, z+.060), (cx-s*(lw/2-.10), yb[2]-.045, z+.060), .085, W)]
     ir = [*[box(f"strap{i}", [s*(w-lw*.30), y, z+.095], [lw*.62, .095, .030], IR) for i, y in enumerate((yb[0], yb[2]))], *[cyl(f"knuckle{i}", [s*(w-.015), y, z+.085], .055, .22, IRON_D) for i, y in enumerate((yb[0], yb[2]))], *[ball(f"nail{i}", [s*(w-lw*.50), y, z+.11], [.055, .055, .04], IRON_D) for i, y in enumerate((yb[0], yb[2]))],
           grp("ring", [cyl("o", [0, 0, 0], .085, .035, IR, axis="z", round=.3), cyl("i", [0, 0, 0], .05, .3, IR, axis="z", mode="sub")], at=R([s*(x0+.15), yb[1]+.17, z+.075])), ball("boss", R([s*(x0+.15), yb[1]+.255, z+.065]), .07, IRON_D)]
     return wd, ir
@@ -289,22 +287,22 @@ def fort_ring():
     gatep = [grp("gate_posts", [box("post", [px, 1.50, zg], [.30, 3.0, .32], W, bevel=.03), box("tip", [px, 3.12, zg], [.29, .28, .31], CUTC, cone=.85), beam("prop", (px, 1.3, zg-.10), (px+.05, .02, zg-1.0), .15, WD), box("shoe", [px, .10, zg], [.40, .20, .42], WD, bevel=.03)], **M), box("lintel", [0, 2.56, zg], [2*px+.62, .22, .20], WL, bevel=.03), box("threshold", [0, .035, zg], [2*px, .07, .30], WD), grp("lintel_pegs", [cyl("p", [px, 2.56, zg+.11], .045, .09, WD, axis="z", round=.3)], **M)]
     layers, mats, parts = leaves(px-.145, 2.02, .07, zg+.02, n=4)
     # bank: turf on a ring of field stones
-    RS = 4.10; stone = [grp("bank", [ringb("core", RS-.05, RL-.10, .19, .38, ST_D), rounds("wall", RS, 0, 3, .145, 52, d=.30, seed=4, core=False), wedge("way", gap-1.2, ST_D)])]
-    grnd = [grp("turf", [lathe("mat", [0, 0, 0], [[RS-.02, .36], [RS+.02, .42], [RS-.10, .50], [RL, .53], [.4, .55]], GR[1]), grp("lumps", [ball("lump", [0, .47, 0], [.62, .17, .34], GR[0], blend=.06, repeat=rad(22, RS-.17))]), grp("lumps2", [ball("lump", [0, .455, 0], [.42, .19, .30], GR[2], blend=.06, repeat=rad(17, RS-.08))], rotate=[0, 6, 0]), cyl("inside", [0, 0, 0], RL-.16, 3, GR[1], mode="sub"), wedge("way", gap-.6, GR[1])])]
+    RS = 4.10; stone = [grp("bank", [ringb("core", RS-.05, RL-.01, .19, .38, ST_D), rounds("wall", RS, 0, 3, .145, 52, d=.30, seed=4, core=False), wedge("way", gap-1.2, ST_D)])]
+    grnd = [grp("turf", [lathe("mat", [0, 0, 0], [[RS-.02, .36], [RS+.02, .42], [RS-.10, .50], [RL, .53], [.4, .55]], GR[1]), grp("lumps", [ball("lump", [0, .47, 0], [.62, .17, .34], GR[0], blend=.06, repeat=rad(22, RS-.17))]), grp("lumps2", [ball("lump", [0, .455, 0], [.42, .19, .30], GR[2], blend=.06, repeat=rad(17, RS-.08))], rotate=[0, 6, 0]), cyl("inside", [0, 0, 0], RL-.01, 3, GR[1], mode="sub"), wedge("way", gap-.6, GR[1])])]
     grass = []
     for i in range(20):
         a = math.radians(gap+4+rng.uniform(0, 5)+(352-2*gap)*i/20); r = RS-.10+rng.uniform(-.06, .05); grass.append(clump(f"tuft{i}", [r*math.sin(a), .47, r*math.cos(a)], rng, rng.uniform(.8, 1.15), 3))
     about = ("A round log fort, open to the sky. Mass: 84 pointed logs in four heights, each height one repeated log, set in a turf bank behind a dry stone kerb; eight are left out for the gate. Added inside: a plank wall walk on posts, rails that hold the logs, a ladder. The gate: two posts under a beam, two plank leaves in layers of their own. "
              "Cut: a wedge through every ring for the way in; deck joints as seams.")
     return about, tags("fort", ["ring fort", "palisade", "stockade", "log fort", "viking fort", "round fort"], "ground", {"Logs": LOGM, "Wood": {"material": "oak"}, "Stone": STN, "Turf": {"material": "turf", "hollow": True}, "Grass": {"material": "grass"}, **mats}, style=["military"], setting=["camp", "battlefield"], parts=parts), \
-        [L("Logs", [ring_], .8), L("Wood", [walk, *steps, *gatep], .8), L("Stone", stone, .9), L("Turf", grnd, .95), L("Grass", grass, .9), *layers]
+        [L("Logs", [ring_], .8), L("Wood", [grp("all", [walk, *steps, *gatep, box("ground", [0, 10, 0], [20, 20, 20], W, mode="intersect")])], .8), L("Stone", stone, .9), L("Turf", grnd, .95), L("Grass", grass, .9), *layers]
 
 
 def gate_tower_palisade():
     X, BX, BZ, P, sp = 2.75, 1.25, 1.00, .78, 1.42; Y1 = 2.72; wood = []; J2 = lambda b=.022: dict(mode="seam", blend=b); crown = sp+P
     # lower storey with the arched way
     wood += [grp("lower", [box("block", [0, Y1/2, 0], [2*BX, Y1, 2*BZ], W), box("planks", [0, 1.4, 0], [.012, 9, 9], G, repeat=lin(11, 1, 1, .228), **J2()), box("planks_side", [0, 1.4, 0], [9, 9, .012], G, repeat=lin(1, 1, 8, 0, 0, .228), **J2()), archshape("way", P, -.5, sp, 9, WD, mode="sub")]),
-             grp("arch_trim", [archshape("o", P+.17, 0, sp, .16, WL, BZ+.03), archshape("i", P-.02, -.5, sp, 1, WL, BZ, mode="sub"), box("joints", [0, sp, BZ+.1], [.016, .5, .4], G, repeat=rad(16, P+.10), **J2(.018)), box("leg_joint", [0, .75, BZ], [9, .016, .4], G, **J2(.018))], mirror="z"),
+             grp("arch_trim", [archshape("o", P+.17, 0, sp, .16, WL, BZ+.03), archshape("i", P-.02, -.5, sp, 1, WL, BZ, mode="sub"), box("joints", [0, sp, BZ+.1], [.016, .5, .4], G, repeat=rad(16, P+.10, "z"), **J2(.018)), box("leg_joint", [0, .75, BZ], [9, .016, .4], G, **J2(.018))], mirror="z"),
              box("corner", [BX-.02, 2.30, BZ-.02], [.24, 4.60, .24], WL, mirror="xz", bevel=.025), box("band", [0, Y1-.30, BZ+.02], [2*BX, .13, .12], WD, mirror="z", bevel=.02)]
     # open storey: floor, boarded railing, knee braces
     hollow = lambda n, a, b, y0, y1, t, c, *cuts: grp(n, [box("o", [0, (y0+y1)/2, 0], [2*a, y1-y0, 2*b], c), box("i", [0, (y0+y1)/2, 0], [2*a-2*t, y1-y0+1, 2*b-2*t], WD, mode="sub"), *cuts])
@@ -322,7 +320,7 @@ def gate_tower_palisade():
              hollow("merlon_caps", C_+.045, D_+.045, Y3-.02, Y3+.07, .20, WL, box("notch_x", [0, Y3, 0], [.27, .74, 9], WD, repeat=lin(3, 1, 1, .80), mode="sub"), box("notch_z", [0, Y3, 0], [9, .74, .27], WD, repeat=lin(1, 1, 2, 0, 0, .80), mode="sub"))]
     # ladder behind, up to a gap in the railing
     lad = [beam("stile", (.24, 0, -BZ-.95), (.24, Y1+1.05, -B-.12), .10, WL, mirror="x"), *[(lambda y: box(f"rung{i}", R([0, y, -BZ-.95+(BZ+.95-B-.12)*y/(Y1+1.05)]), [.50, .07, .11], W, round=.2))(.32+.36*i) for i in range(9)]]
-    wood += [grp("ladder", lad)]
+    wood += [grp("ladder", lad, at=[1.02, 0, 0])]
     # palisade wings with a flat end at x = +-X
     logs = []; m = 6; pit = (X-BX)/m
     for i in range(m):
@@ -343,7 +341,7 @@ def gate_tower_palisade():
     about = ("A log gate tower in a palisade. Mass: a boarded block on stone corner piers with an arched way through it, an open storey behind a boarded railing on four posts, a fighting deck with a notched parapet on top. Cut: the way, the notches, a hatch in the deck, board joints as seams. Repeats: joists, notches, logs. "
              "Added: arch trim, knee braces, a ladder behind, two arched plank leaves in layers of their own. Short palisade wings on a turfed stone bank end flat at x +-2.75. Mirrored in x.")
     return about, tags("gate", ["gate tower", "gatehouse", "palisade gate", "wooden watchtower", "fort gate", "castle gate"], "ground", {"Wood": {"material": "oak", "hollow": True}, "Logs": LOGM, "Stone": STN, "Turf": {"material": "turf"}, "Grass": {"material": "grass"}, **mats}, style=["military"], setting=["camp", "castle"], parts=parts, sockets=walls2(X)), \
-        [L("Wood", wood, .8), L("Logs", [wing], .8), L("Stone", stone, .9), L("Turf", turf, .95), L("Grass", grass, .9), *layers]
+        [L("Wood", [grp("all", [*wood, box("ground", [0, 10, 0], [20, 20, 20], W, mode="intersect")])], .8), L("Logs", [wing], .8), L("Stone", stone, .9), L("Turf", turf, .95), L("Grass", grass, .9), *layers]
 
 
 N = "norse/architecture/"

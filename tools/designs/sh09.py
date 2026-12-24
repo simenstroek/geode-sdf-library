@@ -43,7 +43,7 @@ def shag(n, half, z0, z1, y, i, sides=True):
             g.append(box(f"verge{q}", [r3(q*(half-.04)), r3(y+.02), r3(zc+.05)], [.05, .3, .034], STR[(i+q) % 3], cone=.68, rotate=[90, r3(q*24), 0], repeat=lin(1, 1, max(2, int(lz/.1)), 0, 0, .1)))
     return grp(n, g)
 
-def blunt(x, c=.25):
+def blunt(x, c=.08):
     if "cone" in x: x["cone"] = min(x["cone"], c)
     for q in x.get("children", []): blunt(q, c)
     return x
@@ -453,6 +453,298 @@ def gate_palisade_thatch():
     return ("Mass: a palisade of pointed logs either side of a double plank gate, a timber platform with boarded parapet over the gate on four posts, carrying a gabled thatch roof with ragged tiers. Wall sockets at both ends.",
             tags("gate", ["palisade gate", "fort gate", "gate tower", "stockade gate", "wooden gate"], "ground", mats(**mm), sockets=wall_ends(half), parts=parts, style=["rustic"], setting=["castle", "town"]),
             [L("Wood", wood, .82), L("Thatch", roof, .97)] + [L(f"Wood_door_{n}", [g], .75) for n, g in leaves] + [L(f"Metal_door_{n}", [g], .45, .8) for n, g in irons])
+
+
+# ================================================================ PART 2
+import sh05
+
+def coping(n, half, y, th, seed, step=.27, at=(0, 0, 0), rot=0):
+    r = random.Random(seed); m = max(1, int(2*half/step)); p = 2*half/m; out = []
+    for i in range(m):
+        h = r.uniform(.2, .28)
+        out.append(box(f"c{i}", [r3(-half+p*(i+.5)), r3(y+h/2-.05+r.uniform(-.015, .015)), 0], [r3(p-.012), r3(h), r3(th*r.uniform(.86, 1.04))], (CL, SC[0], SC[2], "#8b887e")[(i+seed) % 4], round=round(r.uniform(.4, .65), 2), rotate=[r3(r.uniform(-4, 4)), r3(r.uniform(-4, 4)), r3(r.uniform(-7, 7))]))
+    return grp(n, out, at=at, rotate=[0, rot, 0])
+
+
+@design("celtic/architecture/buildings/sheepfold")
+def sheepfold():
+    X, Z, H, T = 2.5, 2.1, .82, .48
+    stone = []
+    g0, g1 = .35, 1.75
+    for i, (nm, half, at, rot) in enumerate((("back", X, [0, 0, -Z+T/2], 0), ("left", Z-T+.03, [-X+T/2, 0, 0], 90), ("right", Z-T+.03, [X-T/2, 0, 0], 90),
+                                               ("front_l", (g0+X)/2, [(-X+g0)/2, 0, Z-T/2], 0), ("front_r", (X-g1)/2, [(X+g1)/2, 0, Z-T/2], 0))):
+        stone += [wall(nm, half, H, T, 71+i, h=.2, wmin=.24, wmax=.5, at=at, rot=rot, tilt=3.5), coping(nm+"_top", half, H, T, 81+i, at=at, rot=rot)]
+    w = g1-g0-.18; px = g0+.09; z = Z-T/2
+    post = [box(f"post{k}", [x, .55, z], [.15, 1.1, .17], "#9a8260", round=.25) for k, x in enumerate((g0+.04, g1-.04))]
+    lx = w/2
+    gate = [box("rail", [lx, .2, 0], [w-.03, .1, .07], "#a98f68", repeat=lin(1, 3, 1, 0, .31, 0), round=.2), box("stile", [lx, .5, 0], [.1, .76, .08], "#9a8260", repeat=lin(2, 1, 1, w-.12, 0, 0), round=.2),
+            rod("d1", (.06, .22, .05), (w-.06, .8, .05), .04, "#b79d76"), rod("d2", (.06, .8, .05), (w-.06, .22, .05), .04, "#b79d76")]
+    gate[0]["at"] = [r3(lx), .51, 0]
+    ground = [box("earth", [0, .025, 0], [2*X-.5, .05, 2*Z-.5], "#76603f", round=.1)]
+    rn = random.Random(3)
+    grass = [ball(f"g{i}", R([rn.choice((-1, 1))*rn.uniform(1.4, 1.9), .04, rn.uniform(-1.5, 1.5)]) if i % 2 else R([rn.uniform(-1.9, 1.9), .04, rn.uniform(-1.55, -1.2)]), R([rn.uniform(.4, .8), .08, rn.uniform(.35, .7)]), rn.choice((GRASS, GRASS2)), blend=.05) for i in range(22)]
+    mo = tufts([(x, .08, Z-.02, .55) for x in (-2.2, -1.2, 2.2)]+[(-.2, .08, Z-.02, .45), (X-.02, .08, .6, .5), (-X+.02, .08, -.7, .5), (.8, .08, -Z+.02, .55), (-1.4, .95, -Z+.2, .3)], 27)
+    return ("Mass: a square stone fold of low dry stone walls with rounded upright coping stones, a gap in the front closed by a cross-braced wooden gate between two posts, trodden earth and grass inside.",
+            tags("sheepfold", ["sheep pen", "stone pen", "fold", "animal pen", "enclosure", "paddock"], "ground", mats(Stone=STONE, Earth="soil", Grass="grass", Wood="oak", Wood_gate="oak", Moss="moss"), setting=["farm", "mountain"],
+                 parts={"gate": {"layers": ["Wood_gate"], "joint": "hinge", "pivot": R([px, 0, z]), "axis": [0, 1, 0]}}),
+            [L("Stone", stone, .93), L("Earth", ground, .98), L("Grass", grass, .97), L("Wood", post, .8), L("Wood_gate", [grp("g", gate, at=[r3(px), 0, z])], .8), mo])
+
+
+@design("celtic/architecture/walls/stile_wall")
+def stile_wall():
+    half, H, T = 1.5, .98, .46
+    g0, g1 = .3, 1.22
+    stone = []
+    for nm, a, b, s in (("main", -half, g0, 91), ("end", g1, half, 93)):
+        c, hw = (a+b)/2, (b-a)/2
+        stone += [wall(nm, hw, H, T, s, h=.2, wmin=.18 if hw < .2 else .22, wmax=.3 if hw < .2 else .48, at=[c, 0, 0], tilt=3), coping(nm+"_top", hw, H, T, s+1, step=.25 if hw > .2 else .28, at=[c, 0, 0])]
+    # through stones: a stair of long slabs on each side
+    for i, (x, y) in enumerate(((-1.0, .3), (-.66, .58), (-.34, .87))):
+        stone.append(box(f"step{i}", [x, y, 0], [.34, .1, 1.04], CL, round=.3, rotate=[0, (3, -4, 2)[i], (-2, 2, -1)[i]]))
+    w = g1-g0-.2; px = g0+.1
+    post = [box(f"post{k}", [x, .68, 0], [.15, 1.36, .17], "#8a6e4a", round=.2) for k, x in enumerate((g0+.05, g1-.05))]+[ball(f"cap{k}", [x, 1.36, 0], [.17, .1, .19], "#8a6e4a") for k, x in enumerate((g0+.05, g1-.05))]
+    gate = [box("rail", [w/2, .56, 0], [w-.02, .1, .07], "#9c7c52", repeat=lin(1, 4, 1, 0, .23, 0), round=.2), box("stile", [w/2, .56, .02], [.09, .86, .08], "#8a6e4a", repeat=lin(2, 1, 1, w-.11, 0, 0), round=.2),
+            rod("diag", (.06, .2, .06), (w-.06, .9, .06), .04, "#8a6e4a")]
+    iron = [box("strap", [.15, .56, .065], [.3, .05, .02], IR, repeat=lin(1, 2, 1, 0, .69, 0))]
+    mo = tufts([(x, .08, q*(T/2-.02), .45) for q in (1, -1) for x in (-1.3, -.3+.2*q, .1)]+[(-1.3, 1.12, 0, .3), (.05, 1.14, 0, .28)], 29)
+    return ("Mass: a length of dry stone field wall with rough upright coping, three long through stones projecting as a stair on both faces, a small wooden gate between two posts near one end. Wall sockets at the ends.",
+            tags("stile", ["wall stile", "dry stone wall", "field wall", "stone steps over wall", "wall with gate"], "ground", mats(Stone=STONE, Wood="oak", Wood_gate="oak", Metal_gate="wrought_iron", Moss="moss"), sockets=wall_ends(half), setting=["farm"],
+                 parts={"gate": {"layers": ["Wood_gate", "Metal_gate"], "joint": "hinge", "pivot": R([px, 0, 0]), "axis": [0, 1, 0]}}),
+            [L("Stone", stone, .93), L("Wood", post, .8), L("Wood_gate", [grp("g", gate, at=[r3(px), 0, 0])], .8), L("Metal_gate", [grp("g", iron, at=[r3(px), 0, 0])], .45, .8), mo])
+
+
+@design("celtic/props/farming/kiln_corn_drying")
+def kiln_corn_drying():
+    st, ys = drum("d", 0, .95, lambda y: 1.0-.08*y, .22, 17, .38, 1.0)
+    cuts = [lathe("bowl", [0, 0, 0], [[0, .34], [.5, .36], [.66, .62], [.72, 1.1], [0, 1.11]], "#5a574f", mode="sub"),
+            box("flue", [0, .25, .9], [.36, .38, 1.1], DARK, mode="sub")]
+    stone = [grp("bowl_wall", st+cuts)]
+    for s in (-1, 1):
+        stone += [wall(f"fl{s}", .36, .46, .24, 33+s, h=.23, wmin=.22, wmax=.36, at=[s*.3, 0, 1.16], rot=90)]
+    stone += [block("lintel", [0, .54, 1.02], [.96, .17, .34], CL, 3, .2), block("flue_slab", [0, .53, 1.33], [.9, .14, .34], SC[1], 4, .2), box("hearth", [0, .025, 1.25], [.42, .05, .5], "#4a4740", round=.2)]
+    for k in range(13):
+        stone.append(turn(f"rim{k}", 360*k/13+9, [block("r", [0, 1.0, .82], [.38, .13, .28], (CL, SC[2], SC[0])[k % 3], k, .25)]))
+    # straw cover: a shallow thatched cap resting on the rim
+    cov = [lathe("cone", [0, 1.03, 0], [[0, 0], [1.0, .01], [.97, .09], [.62, .34], [.2, .56], [0, .6]], STRAW2)]
+    for i, (r, y, n, dip) in enumerate(((.9, 1.13, 46, 30), (.62, 1.31, 34, 34), (.34, 1.47, 20, 36))):
+        for k in range(2):
+            cov.append(turn(f"tuft{i}{k}", k*180/n, [box("s", [0, y+.01*k, 0], [.05, r3(.34+.04*k), .035], STR[(i+k) % 3], cone=.6, rotate=[90+dip-3*k, 0, 0], repeat=rad(n//2+k, r3(r+.02*k)))]))
+    cov.append(lathe("knot", [0, 1.57, 0], [[0, 0], [.17, .01], [.07, .1], [.1, .2], [0, .26]], STRAW))
+    ring_ = [{"name": "rope", "preset": "torus", "at": [0, 1.34, 0], "major": .57, "minor": .03, "color": "#8a7244", "blend": 0}]
+    mo = tufts([(r3(1.02*sin(a)), .09, r3(1.02*cos(a)), .45) for a in (-140, -80, -40, 50, 100, 170)], 31)
+    return ("Mass: a round stone kiln bowl of uneven courses with a rim of flat stones, hollow above a ledge; a stone-lined flue with lintel slabs runs out at the front to the fire; a shallow shaggy straw cover with a rope ring lifts off. Fire socket in the flue.",
+            tags("kiln", ["corn drying kiln", "grain kiln", "drying oven", "stone kiln", "corn kiln"], "ground", mats(Stone=STONE | {"hollow": True}, Thatch_cover=THM, Rope_cover="rope", Moss="moss"), setting=["farm"],
+                 sockets={"fire": {"for": "fire", "at": [0, .06, 1.2], "size": .25}}, parts={"cover": {"layers": ["Thatch_cover", "Rope_cover"], "joint": "loose"}}),
+            [L("Stone", stone, .93), mo, L("Thatch_cover", [grp("cover", cov)], .97), L("Rope_cover", ring_, .9)])
+
+
+@design("celtic/props/farming/haystack_rick")
+def haystack_rick():
+    rn = random.Random(19)
+    prof = [(0, .28), (.9, .3), (1.08, .65), (1.14, 1.05), (1.06, 1.5), (.86, 1.95), (.55, 2.32), (.24, 2.56), (0, 2.64)]
+    def rf(y):
+        for (r0, y0), (r1, y1) in zip(prof[1:], prof[2:]):
+            if y0 <= y <= y1: return r0+(r1-r0)*(y-y0)/(y1-y0)
+        return prof[1][0]
+    hay = [lathe("stack", [0, 0, 0], [list(p) for p in prof], "#b9984f")]
+    for i, y in enumerate((.52, .82, 1.13, 1.44, 1.73, 2.0, 2.24, 2.44)):
+        r = rf(y); slope_ = math.degrees(math.atan2(rf(y-.1 if y > .7 else y)-rf(y+.1), .2))
+        n = max(8, int(2*math.pi*r/.13))
+        for k in range(2):
+            hay.append(turn(f"t{i}{k}", i*13+k*180/n, [box("s", [0, r3(y-.03*k), 0], [.07, r3(.34+.05*k), .045], STR[(i+k) % 3], cone=.55, rotate=[r3(180-slope_-9-5*k), 0, 0], repeat=rad(n//2+k, r3(rf(y-.03*k)+.005)))]))
+    stone = [cyl("bed", [0, .14, 0], 1.02, .24, "#77746b", round=.15)]
+    for k in range(17):
+        h = rn.uniform(.3, .36)
+        stone.append(turn(f"base{k}", 360*k/17, [boulder("s", [0, h/2-.02, 1.04], [rn.uniform(.38, .46), h, .34], 200+k)]))
+    ropes, weights = [], []
+    for k in range(3):
+        a = 20+60*k; pts = []
+        side = [(rf(y)+.06, y) for y in (.95, 1.35, 1.75, 2.12, 2.42)]
+        path = [(-r, y) for r, y in side]+[(0, 2.7)]+[(r, y) for r, y in side[::-1]]
+        ropes.append(turn(f"rope{k}", a, [spl("r", [(0, y, z, .032) for z, y in path], "#7a6236")]))
+        for q in (-1, 1):
+            weights.append(turn(f"w{k}{q}", a, [boulder("s", [0, .86, q*(rf(.95)+.11)], [.24, .22, .2], 300+k*3+q, "#8f8d84")]))
+    top = [lathe("knot", [0, 2.6, 0], [[0, 0], [.2, .01], [.09, .12], [.12, .24], [0, .3]], STRAW)]
+    mo = tufts([(r3(1.18*sin(a)), .07, r3(1.18*cos(a)), .4) for a in (-130, -60, 15, 80, 160)], 41)
+    return ("Mass: a rounded beehive stack of hay with rows of hanging straw, on a ring of base stones; three ropes thrown over the crown, weighted with stones on both sides, a straw top knot.",
+            tags("haystack", ["hay rick", "hayrick", "straw stack", "hay stack", "corn rick"], "ground", mats(Hay="straw", Stone=STONE, Rope="rope", Moss="moss"), setting=["farm"]),
+            [L("Hay", hay+top, .97), L("Stone", stone+weights, .93), L("Rope", ropes, .9), mo])
+
+
+@design("celtic/props/farming/peat_stack")
+def peat_stack():
+    rn = random.Random(23); P = ["#5a3f2b", "#4a3424", "#694a31", "#3f2d20"]
+    out = []; rows = 7; hh = .165
+    for j in range(rows):
+        hx = 1.02-.075*j; hz = .56-.066*j; y = hh*j+.09; t = 24 if j % 2 else -24
+        if j == rows-1: t = 0
+        out.append(box(f"core{j}", [0, r3(y), 0], [r3(2*hx-.3), hh+.02, r3(max(.06, 2*hz-.3))], "#35261b"))
+        nx = max(2, int(2*hx/.19)); px = 2*hx/nx
+        for s in (-1, 1):
+            for i in range(nx):
+                out.append(box(f"f{j}{s}{i}", [r3(-hx+px*(i+.5)+rn.uniform(-.015, .015)), r3(y+rn.uniform(-.012, .012)), r3(s*(hz-.13+rn.uniform(-.025, .025)))], [.125, r3(hh*1.16), .29], rn.choice(P), round=.2, rotate=[r3(rn.uniform(-6, 6)), r3(rn.uniform(-8, 8)), r3(t*s+rn.uniform(-6, 6))]))
+            nz = max(0, int((2*hz-.36)/.17))
+            for i in range(nz):
+                pz = (2*hz-.36)/nz
+                out.append(box(f"e{j}{s}{i}", [r3(s*(hx-.14)), r3(y), r3(-hz+.18+pz*(i+.5))], [.29, r3(hh*1.14), .125], rn.choice(P), round=.2, rotate=[r3(-t*s), r3(rn.uniform(-8, 8)), 0]))
+    for i, (x, ry) in enumerate(((-.36, 6), (-.02, -9), (.33, 4))):
+        out.append(box(f"top{i}", [x, r3(hh*rows+.07), 0], [.31, .11, .2], P[i % 3], round=.25, rotate=[0, ry, (4, -3, 5)[i]]))
+    for i, (x, z, ry) in enumerate(((1.12, .42, 35), (-1.05, .62, -20), (.45, .7, 70))):
+        out.append(box(f"loose{i}", [x, .06, z], [.3, .12, .14], P[i], round=.25, rotate=[0, ry, 0]))
+    return ("Mass: a clamp of cut peat bricks, courses of bricks leaning one way and then the other in a herringbone, stepping in to a rounded top, brick ends showing at both gables, a few fallen ones.",
+            tags("peat_stack", ["peat", "turf stack", "peat clamp", "fuel stack", "cut peat"], "ground", mats(Peat="soil"), setting=["farm", "home"]),
+            [L("Peat", out, 1.0)])
+
+
+@design("norse/architecture/buildings/house_storage_stabbur")
+def house_storage_stabbur():
+    LX, WZ = 2.9, 2.7; y0, y1 = 1.02, 2.9; hw, H, ey = 1.95, 1.75, 2.82
+    W_, WL_, WD_ = "#77573d", "#8d6c4c", "#53392a"; T1 = "#6e5a48"
+    rn = random.Random(9); stone, wood = [], []
+    for x in (-1.2, 0, 1.2):
+        for z in (-1.1, 1.1):
+            stone.append(grp(f"pier{int(x*5)}{int(z*5)}", [box("foot", [0, .09, 0], [.6, .18, .6], "#77746b", round=.2), box("shaft", [0, .47, 0], [.48, .66, .48], "#96948a", cone=.34, round=.2),
+                                                           box("cap", [0, .87, 0], [.56, .17, .56], "#a6a398", round=.45)], at=[x, 0, z], rotate=[0, r3(rn.uniform(-8, 8)), 0]))
+    wood += [box("sleeper", [0, 1.0, s*1.1], [LX+.3, .16, .22], WD_) for s in (-1, 1)]+[box("floor", [0, 1.05, 0], [LX+.16, .1, WZ+.1], WD_)]
+    dw, dh = .82, 1.34
+    walls = sh05.logs("log", LX, WZ, y0+.05, y1, r=.12, over=.2, c=W_)
+    wood.append(grp("walls", walls+[box("doorway", [LX/2, y0+.1+dh/2, 0], [.55, dh, dw], "#2c1f15", mode="sub")]))
+    # jettied loft: a carved beam and boarded gables standing out over the log walls
+    ga = math.degrees(math.atan2(H, hw))
+    for s in (-1, 1):
+        x = s*(LX/2+.12); yb = y1+.04; gw = 1.66; gh = gw*H/hw
+        wood += [box("jetty", [x, yb, 0], [.3, .2, 2*gw+.12], WD_, round=.1), box("teeth", [s*(LX/2+.27), yb-.13, 0], [.06, .12, .11], WL_, cone=.0, repeat=lin(1, 1, 13, 0, 0, .25), round=.3),
+                 box("joist", [s*(LX/2+.08), yb-.16, 0], [.3, .13, .14], WD_, repeat=lin(1, 1, 4, 0, 0, .8), round=.15)]
+        gk = [box("b", [0, yb+gh/2, 0], [.16, gh, 2*gw], WL_)]
+        gk += [box(f"cut{q}", R([0, yb+gh+3*cos(ga), q*3*sin(ga)]), [2, 6, 14], WL_, mode="sub", rotate=[r3(q*ga), 0, 0]) for q in (-1, 1)]
+        gk += [box("j", [0, yb+gh/2, 0], [.5, gh+.2, .022], WD_, mode="seam", blend=.024, repeat=lin(1, 1, 15, 0, 0, .22)), box("win", [0, yb+.55, 0], [.6, .34, .28], "#2c1f15", mode="sub")]
+        wood.append(grp(f"gable{s}", gk, at=[r3(x), 0, 0]))
+        wood.append(grp(f"winf{s}", [box("o", [0, 0, 0], [.08, .46, .4], WD_, round=.1), box("i", [0, 0, 0], [.5, .32, .26], "#2c1f15", mode="sub")], at=[r3(x+s*.08), y1+.59, 0]))
+    shingle = [grp("slopes", [sh05.slope("front", LX+.95, hw, H, ey, p=.25)], mirror="z")]
+    def recolour(q):
+        if q.get("color") in (sh05.T1, sh05.T2): q["color"] = T1 if q["color"] == sh05.T1 else "#5f4d3e"
+        for k in q.get("children", []): recolour(k)
+    recolour(shingle[0])
+    _, rw = sh05.roof("roof", LX+.95, hw, H, ey, cross=.5, p=.25)
+    wood += rw
+    x1 = LX/2+.14
+    wood.append(box("sill", [x1+.12, y0+.02, 0], [.4, .14, 1.3], WD_, round=.15))
+    steps = [box("step", [LX/2+.58, .14, 0], [.5, .28, 1.0], "#8f8d84", round=.15), box("step2", [LX/2+.36, .34, 0], [.46, .68, .86], "#96948a", round=.1), box("step3", [LX/2+.2, .5, 0], [.34, 1.0, .72], "#a6a398", round=.1)]
+    front = [box("jl", [x1, y0+.1+dh/2, dw/2+.08], [.14, dh, .16], WL_, mirror="z", round=.1), box("lt", [x1, y0+.18+dh, 0], [.17, .18, dw+.46], WL_, round=.1),
+             box("boards", [x1-.12, y0+.1+dh/2, 0], [.08, dh, dw-.02], WD_), box("jn", [x1-.12, y0+.1+dh/2, 0], [.4, dh+.1, .012], "#2c1f15", mode="seam", blend=.02, repeat=lin(1, 1, 4, 0, 0, .2))]
+    door_ = front[2:]; front = front[:2]
+    z_ = dw/2-.08
+    door_ += [box("ledge", [x1-.07, y0+.34, 0], [.05, .1, dw-.08], "#9c7a55", repeat=lin(1, 2, 1, 0, .86, 0)), sh05.beam("brace", [x1-.07, y0+.4, -z_], [x1-.07, y0+1.14, z_], .075, "#9c7a55")]
+    door_[2]["at"] = [r3(x1-.07), r3(y0+.77), 0]
+    iron = [ball("knob", [x1-.05, y0+.78, .24], .1, IR)]
+    T_ = lambda n, k: grp(n, [grp("turned", k, rotate=[0, -90, 0])])
+    return ("Mass: a small notched log storehouse lifted on six tapered stone piers with cap stones, a jettied loft on a toothed beam with boarded gables and small windows, a steep shingled roof with crossed barge ends, a braced plank door over two stone steps.",
+            tags("storehouse", ["stabbur", "raised storehouse", "granary", "log storehouse", "viking storehouse", "food store"], "ground", mats(Wood={"material": "oak", "hollow": True}, Stone="granite", Shingle={"material": "lumber", "condition": ["weathered"], "hollow": True}, Wood_door="oak", Metal_door="wrought_iron"), setting=["farm", "home"],
+                 parts={"door": {"layers": ["Wood_door", "Metal_door"], "joint": "hinge", "pivot": R([-(-dw/2), y0+.1, x1-.12]), "axis": [0, 1, 0]}}),
+            [L("Wood", [T_("w", wood+front)], .8), L("Stone", [*stone, T_("s", steps)], .92), L("Shingle", [T_("r", shingle)], .85), L("Wood_door", [T_("d", door_)], .75), L("Metal_door", [T_("k", iron)], .45, .8)])
+
+
+@design("norse/architecture/bridges/bridge_log")
+def bridge_log():
+    W_, WL_, WD_ = "#7a5a3e", "#94714d", "#5a4030"
+    half, hz, D = 2.6, .9, 1.42
+    wood = [cyl(f"trunk{i}", [0, D-.14, z], .15, 2*half, (W_, "#6c4d35", W_)[i], axis="x", round=.08) for i, z in enumerate((-.62, 0, .62))]
+    rn = random.Random(5); n = 21; p = 2*half/n
+    for i in range(n):
+        x = -half+p*(i+.5)
+        wood.append(box(f"pl{i}", [r3(x), r3(D+.05+rn.uniform(-.008, .012)), r3(rn.uniform(-.03, .03))], [r3(p-.018), .1, r3(2*hz+rn.uniform(-.07, .1))], (WL_, "#86664a", "#9d7c57")[i % 3], round=.15, rotate=[0, r3(rn.uniform(-1.5, 1.5)), 0]))
+    for s in (-1, 1):
+        z = s*(hz-.1)
+        for i, x in enumerate((-2.3, -1.15, 0, 1.15, 2.3)):
+            wood += [rod(f"rp{s}{i}", (x, D, z), (x, D+.82, z), .065, WD_), rod(f"ra{s}{i}", (x-.27, D+.06, z), (x, D+.7, z), .048, W_), rod(f"rb{s}{i}", (x+.27, D+.06, z), (x, D+.7, z), .048, W_)]
+        wood.append(cyl(f"rail{s}", [0, D+.86, z], .075, 2*half+.1, WL_, axis="x", round=.25))
+    stone = []
+    for k, x in enumerate((-2.15, 0, 2.15)):
+        wood += [box(f"cap{k}", [x, D-.37, 0], [.24, .18, 2*hz+.1], WD_, round=.15), box(f"sill{k}", [x, .26, 0], [.24, .18, 2.0], WD_, round=.15)]
+        for s in (-1, 1):
+            wood += [rod(f"leg{k}{s}", (x, .28, s*.82), (x, D-.42, s*.5), .095, W_), rod(f"brc{k}{s}", (x+.06*s, .36, -s*.74), (x+.06*s, D-.46, s*.5), .062, "#6c4d35")]
+        wood.append(box(f"low{k}", [x, .1, 0], [.2, .1, 1.86], WD_))
+        for j, z in enumerate((-.78, 0, .78)):
+            stone.append(boulder("foot%d%d" % (k, j), [x+(.03 if j == 1 else 0), .09, z], [.52, .24, .5], 400+k*3+j))
+    wood += [rod(f"long{s}", (-2.15, .5, s*.74), (-1.2, D-.3, s*.62), .065, W_) for s in (-1, 1)]+[rod(f"long2{s}", (2.15, .5, s*.74), (1.2, D-.3, s*.62), .065, W_) for s in (-1, 1)]
+    wood += [rod(f"mid{s}{q}", (0, .5, s*.74), (q*.95, D-.28, s*.62), .065, W_) for s in (-1, 1) for q in (-1, 1)]
+    return ("Mass: a timber bridge: three long trunks carrying a deck of uneven planks, rough log rails on posts with A braces, three braced trestles standing on stone footings.",
+            tags("bridge", ["log bridge", "wooden bridge", "footbridge", "trestle bridge", "timber bridge"], "ground", mats(Wood="oak", Stone="granite"), style=["rustic"], setting=["forest", "town", "mountain"]),
+            [L("Wood", wood, .82), L("Stone", stone, .93)])
+
+
+@design("norse/props/garden/well_sweep")
+def well_sweep():
+    W_, WL_, WD_ = "#7a5a3e", "#94714d", "#553b2a"
+    c, a = .62, .72
+    curb = [grp(f"side{q}", [box("b", [0, a/2, c-.05], [2*c, a, .11], WL_ if q % 2 else "#86664a"), box("j", [0, a/2, c-.05], [2*c+.1, .018, .3], WD_, mode="seam", blend=.022, repeat=lin(1, 3, 1, 0, a/4, 0)),
+                             box("cap", [0, a+.02, c-.05], [2*c+.1, .09, .2], W_, round=.2)], rotate=[0, 90*q, 0]) for q in range(4)]
+    curb += [box("corner", [c-.04, (a+.12)/2, c-.04], [.16, a+.12, .16], WD_, mirror="xz", round=.15)]
+    px = -1.55; fy = 2.35
+    post = [box("sill", [-1.05, .07, 0], [1.1, .14, .24], WD_, round=.2),
+            rod("trunk", (px, 0, 0), (px, fy-.25, 0), .14, W_), ball("butt", [px, .08, 0], [.42, .2, .42], W_),
+            rod("prong_a", (px, fy-.42, .0), (px-.02, fy+.33, .23), .075, W_), rod("prong_b", (px, fy-.42, 0), (px+.02, fy+.33, -.23), .075, W_),
+            ball("crotch", [px, fy-.27, 0], .27, W_, blend=.05), rod("pin", (px, fy+.07, -.27), (px, fy+.07, .27), .04, WD_)]
+    foot = [boulder(f"f{i}", [px+.24*cos(a_), .08, .24*sin(a_)], [.3, .22, .28], 500+i) for i, a_ in enumerate((20, 140, 250))]
+    A = (-2.55, 1.55, 0); B = (.05, 3.3, 0); piv = (px, fy+.07, 0)
+    u = [(B[i]-piv[i]) for i in range(3)]; k = (piv[0]-A[0])/u[0]; A = (A[0], piv[1]-u[1]*k, 0)
+    sweep = [rod("beam_heavy", A, piv, .095, WL_), rod("beam_light", piv, B, .07, WL_), ball("end", list(B), .15, WL_),
+             rod("hanger", (B[0], B[1], 0), (.02, 1.22, 0), .045, W_), ball("joint", [B[0], B[1]-.02, 0], .17, WD_)]
+    weight = [boulder("w", [A[0]-.02, A[1]-.06, 0], [.46, .4, .4], 77, "#8f8d84")]
+    rope = [cyl("lash", [0, 0, 0], .235, .07, "#b0905c", axis="x", round=.5)]
+    rope = [grp("lashw", [{"name": "l1", "preset": "torus", "at": R([A[0]-.02, A[1]-.06, 0]), "major": .2, "minor": .032, "axis": "x", "color": "#b0905c", "blend": 0}]),
+            grp("lash2", [{"name": "l2", "preset": "torus", "at": R([A[0]-.02, A[1]-.06, 0]), "major": .21, "minor": .032, "axis": "z", "color": "#b0905c", "blend": 0}])]
+    iron = [{"name": "hook", "preset": "torus", "at": [.02, 1.14, 0], "major": .09, "minor": .028, "axis": "z", "color": IR, "blend": 0}]
+    mo = tufts([(c, .08, c, .4), (-c, .08, .1, .4), (.1, .08, -c, .45), (px, .06, .3, .35)], 43)
+    return ("Mass: a square plank well curb with corner posts and a capped rim, beside it a forked tree-trunk post carrying a long balanced pole on a pin: a lashed counter stone on the short end, a hanging rod with an iron hook over the well on the long end. Water socket.",
+            tags("well", ["well sweep", "shadoof", "sweep well", "draw well", "water well"], "ground", mats(Wood="oak", Stone="granite", Moss="moss", Wood_sweep="oak", Stone_sweep="granite", Rope_sweep="rope", Metal_sweep="wrought_iron"), setting=["farm", "town"],
+                 sockets={"water": water(0, .3, 0, 1.0)}, parts={"sweep": {"layers": ["Wood_sweep", "Stone_sweep", "Rope_sweep", "Metal_sweep"], "joint": "hinge", "pivot": R(piv), "axis": [0, 0, 1]}}),
+            [L("Wood", curb+post, .82), L("Stone", foot, .93), mo, L("Wood_sweep", sweep, .8), L("Stone_sweep", weight, .92), L("Rope_sweep", rope, .9), L("Metal_sweep", iron, .45, .8)])
+
+
+@design("norse/props/workshop/smithy_forge")
+def smithy_forge():
+    W_, WL_, WD_ = "#7a5a3e", "#94714d", "#4f3628"
+    rn = random.Random(7)
+    X, Z, H = .72, .5, .82
+    pit = lambda c: box("pit", [0, H+.02, .02], [.82, .24, .56], c, mode="sub", round=.2)
+    body = []
+    for nm, half, at, rot, s in (("front", X, [0, 0, Z-.13], 0, 1), ("back", X, [0, 0, -Z+.13], 0, 2), ("l", Z-.22, [-X+.13, 0, 0], 90, 3), ("r", Z-.22, [X-.13, 0, 0], 90, 4)):
+        body.append(wall(nm, half, H-.08, .26, 110+s, h=.245, wmin=.24, wmax=.46, at=at, rot=rot))
+    body += [box("fill", [0, (H-.12)/2, 0], [2*X-.3, H-.14, 2*Z-.3], "#6c6a62"),
+             grp("top", [box("slab", [0, H-.02, 0], [2*X+.1, .15, 2*Z+.1], CL, round=.12), box("j", [0, H, 0], [.022, .4, 2], J, mode="seam", blend=.02, repeat=lin(3, 1, 1, .52, 0, 0)), pit("#55524a")])]
+    # back wall and tapering hood
+    body.append(wall("back_wall", X, 1.5, .24, 121, y0=H, h=.23, wmin=.26, wmax=.5, at=[0, 0, -Z+.08]))
+    hood = [grp("hood", [box("h", [0, 1.95, -.12], [1.36, .72, .92], "#8c8578", cone=.52, round=.04), box("under", [0, 1.77, -.12], [1.14, .6, .7], DARK, mode="sub", cone=.5)]),
+            box("lip", [0, 1.6, .33], [1.46, .14, .12], "#6f6a60", round=.2), box("lips", [.68, 1.6, -.12], [.12, .14, .96], "#6f6a60", mirror="x", round=.2), box("lipb", [0, 1.6, -.56], [1.46, .14, .12], "#6f6a60", round=.2),
+            box("stack", [0, 2.55, -.2], [.56, .56, .5], SC[1], round=.04), box("bed", [0, 2.55, -.2], [.8, .022, .8], J, mode="seam", blend=.022, repeat=lin(1, 3, 1, 0, .18, 0)),
+            box("cap", [0, 2.88, -.2], [.68, .13, .62], CL, round=.2), box("flue", [0, 2.85, -.2], [.3, .5, .26], DARK, mode="sub")]
+    hood[-1] = box("flue", [0, 2.86, -.2], [.3, .4, .26], DARK, mode="sub")
+    wood = [box("post", [.68, (H+1.62)/2, .32], [.13, 1.62-H+.06, .13], WD_, mirror="x", round=.2),
+            # tool rack: a bare rail with pegs across the front
+            box("rail", [0, .6, Z+.09], [1.1, .09, .06], WL_, round=.2), box("arm", [.5, .6, Z+.04], [.08, .09, .12], WD_, mirror="x")]
+    pegs = [box("peg", [0, .55, Z+.14], [.04, .12, .04], IR, repeat=lin(6, 1, 1, .19, 0, 0), round=.3)]
+    pegs.append(box("peg_top", [0, .6, Z+.125], [.04, .04, .07], IR, repeat=lin(6, 1, 1, .19, 0, 0)))
+    coals = [box("bed", [0, H-.085, .02], [.84, .05, .58], "#2a2523", round=.2)]
+    for i in range(34):
+        x, z = rn.uniform(-.34, .34), rn.uniform(-.2, .23); d = rn.uniform(.08, .14)
+        coals.append(box(f"c{i}", R([x, H-.055+.04*max(0, 1-abs(x)*2.5), z]), R([d, d*.7, d*.85]), rn.choice(("#1f1d1c", "#35302c", "#2a2725")), round=.3, rotate=R([rn.uniform(-30, 30), rn.uniform(0, 90), rn.uniform(-30, 30)])))
+    # bellows on a stand at the left, nozzle into the hearth
+    def teardrop(n, y, th, c, grow=0): return grp(n, [cyl("round", [-.3, y, 0], .29+grow, th, c, round=.15), box("tri", [.02, y, 0], [.6, th, .56+2*grow], c, round=.05), box("cl", [-.3, y, 0], [1.2, th+.02, .6], c, mode="intersect") ] if False else
+                                              [cyl("round", [-.28, y, 0], .29+grow, th, c, round=.15), box("tail", [.02, y, 0], [.55, th, .34], c, round=.15, blend=.1), box("neck", [.3, y, 0], [.2, th, .16], c, round=.2, blend=.08)])
+    bx, by = -1.06, .74
+    bel = [grp("bellows", [teardrop("bot", -.13, .06, WD_), teardrop("top", .14, .06, WL_), box("handle", [-.56, .15, 0], [.2, .06, .1], W_, round=.3)], at=[bx, by, 0])]
+    leather = [grp("skin", [teardrop("s", 0, .2, "#6f4128", -.03), box("fold", [-.2, .0, 0], [1.2, .025, .8], "#4a2a1a", mode="seam", blend=.026, repeat=lin(1, 3, 1, 0, .065, 0))], at=[bx, by, 0])]
+    wood += [box("bleg", [bx-.4, (by-.14)/2, .17], [.09, by-.14, .09], WD_, mirror="z"), box("bleg2", [bx+.12, (by-.14)/2, .13], [.09, by-.14, .09], WD_, mirror="z"), box("bbar", [bx-.14, .25, 0], [.6, .07, .07], WD_), box("bbar2", [bx-.4, .25, 0], [.07, .07, .36], WD_)]
+    nozzle = [rod("noz", (bx+.34, by, 0), (-X+.16, H-.06, 0), .055, IR), cyl("collar", [bx+.4, by, 0], .085, .08, IR, axis="x", round=.2)]
+    # stone water trough at the right
+    tx = 1.0
+    trough = [grp("trough", [box("o", [tx, .27, .06], [.46, .54, .86], SC[2], round=.1), box("i", [tx, .45, .06], [.3, .44, .68], "#55534c", mode="sub", round=.12)])]
+    mm = mats(Stone="granite", Hood="clay", Wood="oak", Metal="wrought_iron", Embers="charcoal", Leather="leather")
+    return ("Mass: a stone forge hearth with a slab top holding a sunken bed of charcoal, a coursed back wall and posts carrying a tapering hood with a stone chimney; a leather bellows on a stand feeding an iron nozzle at one side, a stone water trough at the other, a bare tool rail with pegs in front. Fire, smoke and water sockets.",
+            tags("forge", ["smithy forge", "blacksmith forge", "hearth", "forge with hood", "anvil fire"], "ground", mm, setting=["town", "farm", "home"],
+                 sockets={"fire": {"for": "fire", "at": [0, H, .02], "size": .4}, "smoke": {"for": "smoke", "at": [0, 2.96, -.2], "size": .24}, "trough": water(tx, .46, .06, .3)}),
+            [L("Stone", body+trough+hood[4:], .93), L("Hood", hood[:4], .9), L("Wood", wood+bel, .8), L("Leather", leather, .7), L("Metal", pegs+nozzle, .45, .8), L("Embers", coals, .9)])
 
 
 def main(args):
