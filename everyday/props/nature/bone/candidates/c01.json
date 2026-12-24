@@ -1,0 +1,112 @@
+{
+ "about": "Classic cartoon bone with two knobs at each end.",
+ "tags": {
+  "schema": 1,
+  "is": "bone",
+  "aka": [
+   "dog bone",
+   "chew bone"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Bone": {
+    "material": "bone"
+   }
+  },
+  "setting": [
+   "home",
+   "garden"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Bone",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shaft",
+     "brush": "cylinder",
+     "from": [
+      -0.11,
+      0.036,
+      0
+     ],
+     "to": [
+      0.11,
+      0.036,
+      0
+     ],
+     "radius": 0.02,
+     "color": "#f3ead2",
+     "blend": 0,
+     "round": 0
+    },
+    {
+     "name": "end",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "knob_a",
+       "brush": "sphere",
+       "at": [
+        0.114,
+        0.036,
+        0.024
+       ],
+       "size": [
+        0.062,
+        0.062,
+        0.062
+       ],
+       "color": "#f3ead2",
+       "round": 0,
+       "blend": 0.01
+      },
+      {
+       "name": "knob_b",
+       "brush": "sphere",
+       "at": [
+        0.114,
+        0.036,
+        -0.024
+       ],
+       "size": [
+        0.062,
+        0.062,
+        0.062
+       ],
+       "color": "#f3ead2",
+       "round": 0,
+       "blend": 0.01
+      }
+     ]
+    },
+    {
+     "name": "floor",
+     "brush": "cube",
+     "at": [
+      0.0,
+      -0.046,
+      0.0
+     ],
+     "size": [
+      0.6,
+      0.10800000000000001,
+      0.4
+     ],
+     "color": "#f3ead2",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

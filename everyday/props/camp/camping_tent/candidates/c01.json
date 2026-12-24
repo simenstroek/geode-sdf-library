@@ -1,0 +1,547 @@
+{
+ "about": "Orange dome tent with crossed poles, side windows and a half-open door flap.",
+ "tags": {
+  "schema": 1,
+  "is": "camping_tent",
+  "aka": [
+   "tent",
+   "dome tent"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Synthetic": {
+    "material": "synthetic"
+   },
+   "Aluminium_poles": {
+    "material": "aluminium"
+   },
+   "Synthetic_flap": {
+    "material": "synthetic"
+   }
+  },
+  "setting": [
+   "camp",
+   "forest"
+  ],
+  "parts": {
+   "flap": {
+    "layers": [
+     "Synthetic_flap"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.5,
+     0.4,
+     1.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Synthetic",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "dome",
+     "brush": "sphere",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      2.2,
+      2.76,
+      2.4
+     ],
+     "color": "#ef7b24",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "inner",
+     "brush": "sphere",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      2.1,
+      2.6599999999999997,
+      2.3
+     ],
+     "color": "#8a4212",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "under",
+     "brush": "cube",
+     "at": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "size": [
+      4,
+      2,
+      4
+     ],
+     "color": "#ef7b24",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "door",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "arch",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.28,
+        0.9
+       ],
+       "size": [
+        1.1,
+        1.4,
+        1.1
+       ],
+       "color": "#8a4212",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "low",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.09000000000000001,
+        0.9
+       ],
+       "size": [
+        1.1,
+        0.38,
+        1.4000000000000001
+       ],
+       "color": "#8a4212",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "side",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.4,
+        0.9
+       ],
+       "size": [
+        1.1,
+        1.2,
+        1.8
+       ],
+       "color": "#8a4212",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "floor",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.025,
+      0
+     ],
+     "size": [
+      2.14,
+      0.05,
+      2.34
+     ],
+     "color": "#3d5a73",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "window",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "w",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.72,
+        0
+       ],
+       "size": [
+        0.56,
+        2.6,
+        0.56
+       ],
+       "color": "#35566f",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aluminium_poles",
+   "roughness": 0.35,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "a",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.2600000000000002,
+        2.82,
+        2.46
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.14,
+        2.6999999999999997,
+        2.34
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.06,
+        4,
+        4
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect",
+       "rotate": [
+        0,
+        48,
+        0
+       ]
+      },
+      {
+       "name": "under",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       "size": [
+        4,
+        2,
+        4
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.2600000000000002,
+        2.82,
+        2.46
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.14,
+        2.6999999999999997,
+        2.34
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.06,
+        4,
+        4
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect",
+       "rotate": [
+        0,
+        -48,
+        0
+       ]
+      },
+      {
+       "name": "under",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -1.0,
+        0.0
+       ],
+       "size": [
+        4,
+        2,
+        4
+       ],
+       "color": "#c9d0d6",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Synthetic_flap",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "leaf",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.224,
+        2.784,
+        2.424
+       ],
+       "color": "#ffb02e",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        2.1,
+        2.6599999999999997,
+        2.3
+       ],
+       "color": "#ffb02e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "clip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "intersect",
+     "children": [
+      {
+       "name": "door",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "arch",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.28,
+          0.9
+         ],
+         "size": [
+          1.1,
+          1.4,
+          1.1
+         ],
+         "color": "#ffb02e",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "low",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.09000000000000001,
+          0.9
+         ],
+         "size": [
+          1.1,
+          0.38,
+          1.4000000000000001
+         ],
+         "color": "#ffb02e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          0.275,
+          0.4,
+          0.9
+         ],
+         "size": [
+          0.55,
+          1.2,
+          1.8
+         ],
+         "color": "#ffb02e",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "under",
+     "brush": "cube",
+     "at": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "size": [
+      4,
+      2,
+      4
+     ],
+     "color": "#ffb02e",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

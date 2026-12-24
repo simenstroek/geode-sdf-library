@@ -1,0 +1,244 @@
+{
+ "about": "Orange basketball with black seams.",
+ "tags": {
+  "schema": 1,
+  "is": "basketball",
+  "aka": [
+   "basket ball",
+   "ball"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Rubber_seams": {
+    "material": "rubber"
+   }
+  },
+  "setting": [
+   "school"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Rubber",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "ball",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.1215,
+      0
+     ],
+     "size": [
+      0.24,
+      0.24,
+      0.24
+     ],
+     "color": "#f2781c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber_seams",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "seams",
+     "at": [
+      0,
+      0.1215,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      18,
+      25,
+      0
+     ],
+     "children": [
+      {
+       "name": "equator",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "s",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.243,
+          0.243,
+          0.243
+         ],
+         "color": "#24201e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "band",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "e",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.3,
+            0.0055,
+            0.3
+           ],
+           "color": "#24201e",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "meridian",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "s",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.243,
+          0.243,
+          0.243
+         ],
+         "color": "#24201e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "band",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "m",
+           "brush": "cube",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.0055,
+            0.3,
+            0.3
+           ],
+           "color": "#24201e",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "sides",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "s",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.243,
+          0.243,
+          0.243
+         ],
+         "color": "#24201e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "band",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "s",
+           "brush": "cube",
+           "at": [
+            0.073,
+            0,
+            0
+           ],
+           "size": [
+            0.0055,
+            0.3,
+            0.3
+           ],
+           "color": "#24201e",
+           "round": 0,
+           "blend": 0,
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

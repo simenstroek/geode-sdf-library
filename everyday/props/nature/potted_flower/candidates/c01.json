@@ -1,0 +1,568 @@
+{
+ "about": "One big pink flower with a yellow centre on a stem with two leaves in a clay pot.",
+ "tags": {
+  "schema": 1,
+  "is": "potted_flower",
+  "aka": [
+   "flower",
+   "rose",
+   "flower pot",
+   "plant"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Terracotta": {
+    "material": "terracotta"
+   },
+   "Soil": {
+    "material": "soil"
+   },
+   "Leaf": {
+    "material": "leaf"
+   },
+   "Flower_petals": {
+    "material": "flower"
+   }
+  },
+  "setting": [
+   "garden",
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Terracotta",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pot",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.075,
+      0
+     ],
+     "profile": [
+      [
+       0.065,
+       -0.075
+      ],
+      [
+       0.095,
+       0.075
+      ]
+     ],
+     "color": "#c8643a",
+     "blend": 0
+    },
+    {
+     "name": "rim",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.155,
+      0
+     ],
+     "size": [
+      0.216,
+      0.035,
+      0.216
+     ],
+     "color": "#d9774a",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.18,
+      0
+     ],
+     "size": [
+      0.18,
+      0.05,
+      0.18
+     ],
+     "color": "#8a4325",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Soil",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "soil",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.148,
+      0
+     ],
+     "size": [
+      0.184,
+      0.02,
+      0.184
+     ],
+     "color": "#4a3020",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hump",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.155,
+      0
+     ],
+     "size": [
+      0.13,
+      0.03,
+      0.13
+     ],
+     "color": "#4a3020",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Leaf",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.15,
+      0
+     ],
+     "to": [
+      0,
+      0.34,
+      0.005
+     ],
+     "radius": 0.009,
+     "color": "#3ea84a",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "leaf1",
+     "at": [
+      0,
+      0.225,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      28
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "sphere",
+       "at": [
+        0.055,
+        0,
+        0
+       ],
+       "size": [
+        0.11,
+        0.014,
+        0.055
+       ],
+       "color": "#3ea84a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "rib",
+       "brush": "cube",
+       "at": [
+        0.05,
+        0.007,
+        0
+       ],
+       "size": [
+        0.085,
+        0.004,
+        0.006
+       ],
+       "color": "#8fd66a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "leaf-1",
+     "at": [
+      0,
+      0.2,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      180,
+      28
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "sphere",
+       "at": [
+        0.055,
+        0,
+        0
+       ],
+       "size": [
+        0.11,
+        0.014,
+        0.055
+       ],
+       "color": "#3ea84a",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "rib",
+       "brush": "cube",
+       "at": [
+        0.05,
+        0.007,
+        0
+       ],
+       "size": [
+        0.085,
+        0.004,
+        0.006
+       ],
+       "color": "#8fd66a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Flower_petals",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "petal0",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff4f8b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal1",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      45
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff6fa3",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal2",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      90
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff4f8b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal3",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      135
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff6fa3",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal4",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      180
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff4f8b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal5",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      225
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff6fa3",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal6",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      270
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff4f8b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "petal7",
+     "at": [
+      0,
+      0.345,
+      0.012
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      315
+     ],
+     "children": [
+      {
+       "name": "p",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.057,
+        0
+       ],
+       "size": [
+        0.066,
+        0.09,
+        0.022
+       ],
+       "color": "#ff6fa3",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "heart",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.345,
+      0.022
+     ],
+     "size": [
+      0.066,
+      0.066,
+      0.04
+     ],
+     "color": "#ffd21f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "sepals",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.345,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.06,
+      0.028
+     ],
+     "color": "#ff4f8b",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

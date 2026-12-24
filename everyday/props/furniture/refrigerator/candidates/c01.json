@@ -1,0 +1,480 @@
+{
+ "about": "Tall white two-door fridge with long grey handles; hollow inside with liner and shelves.",
+ "tags": {
+  "schema": 1,
+  "is": "refrigerator",
+  "aka": [
+   "fridge",
+   "icebox",
+   "freezer"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Plastic_liner": {
+    "material": "plastic"
+   },
+   "Steel_door": {
+    "material": "steel"
+   },
+   "Steel_door_freezer": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ],
+  "parts": {
+   "door": {
+    "layers": [
+     "Steel_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.35,
+     0.64,
+     0.28
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "freezer_door": {
+    "layers": [
+     "Steel_door_freezer"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.35,
+     1.51,
+     0.28
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.925,
+      -0.03999999999999998
+     ],
+     "size": [
+      0.7,
+      1.75,
+      0.62
+     ],
+     "color": "#e9eef2",
+     "round": 0.04,
+     "blend": 0
+    },
+    {
+     "name": "cavity",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.925,
+      0.095
+     ],
+     "size": [
+      0.62,
+      1.63,
+      0.81
+     ],
+     "color": "#e9eef2",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "divider",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.21,
+      -0.01999999999999999
+     ],
+     "size": [
+      0.64,
+      0.040000000000000036,
+      0.5800000000000001
+     ],
+     "color": "#e9eef2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      0.29,
+      0.03,
+      0.21
+     ],
+     "size": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "color": "#3a4047",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "leg_back",
+     "brush": "cube",
+     "at": [
+      0.29,
+      0.03,
+      -0.29
+     ],
+     "size": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "color": "#3a4047",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_liner",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lining",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.65,
+        -0.037500000000000006
+       ],
+       "size": [
+        0.63,
+        1.09,
+        0.5549999999999999
+       ],
+       "color": "#f7fbff",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.65,
+        0.0625
+       ],
+       "size": [
+        0.55,
+        1.01,
+        0.675
+       ],
+       "color": "#f7fbff",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "lining_top",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.485,
+        -0.037500000000000006
+       ],
+       "size": [
+        0.63,
+        0.52,
+        0.5549999999999999
+       ],
+       "color": "#f7fbff",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.4849999999999999,
+        0.0625
+       ],
+       "size": [
+        0.55,
+        0.44000000000000017,
+        0.675
+       ],
+       "color": "#f7fbff",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "shelf0",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.41800000000000004,
+      -0.03499999999999999
+     ],
+     "size": [
+      0.58,
+      0.035999999999999976,
+      0.51
+     ],
+     "color": "#c4d2dc",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "shelf1",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.678,
+      -0.03499999999999999
+     ],
+     "size": [
+      0.58,
+      0.03600000000000003,
+      0.51
+     ],
+     "color": "#c4d2dc",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "shelf2",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.9380000000000001,
+      -0.03499999999999999
+     ],
+     "size": [
+      0.58,
+      0.03600000000000003,
+      0.51
+     ],
+     "color": "#c4d2dc",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "shelf3",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.468,
+      -0.03499999999999999
+     ],
+     "size": [
+      0.58,
+      0.03600000000000003,
+      0.51
+     ],
+     "color": "#c4d2dc",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_door",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "leaf",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.6425000000000001,
+      0.311
+     ],
+     "size": [
+      0.7,
+      1.125,
+      0.07799999999999996
+     ],
+     "color": "#e9eef2",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "handle",
+     "brush": "cylinder",
+     "from": [
+      -0.27,
+      0.66,
+      0.39
+     ],
+     "to": [
+      -0.27,
+      1.14,
+      0.39
+     ],
+     "radius": 0.022,
+     "color": "#8c98a2",
+     "blend": 0,
+     "round": 0.6
+    },
+    {
+     "name": "stand0",
+     "brush": "cube",
+     "at": [
+      -0.27,
+      0.7000000000000001,
+      0.365
+     ],
+     "size": [
+      0.03999999999999998,
+      0.040000000000000036,
+      0.04999999999999999
+     ],
+     "color": "#8c98a2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stand1",
+     "brush": "cube",
+     "at": [
+      -0.27,
+      1.0999999999999999,
+      0.365
+     ],
+     "size": [
+      0.03999999999999998,
+      0.040000000000000036,
+      0.04999999999999999
+     ],
+     "color": "#8c98a2",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_door_freezer",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "leaf",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.509,
+      0.311
+     ],
+     "size": [
+      0.7,
+      0.5820000000000001,
+      0.07799999999999996
+     ],
+     "color": "#e9eef2",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "handle",
+     "brush": "cylinder",
+     "from": [
+      -0.27,
+      1.28,
+      0.39
+     ],
+     "to": [
+      -0.27,
+      1.66,
+      0.39
+     ],
+     "radius": 0.022,
+     "color": "#8c98a2",
+     "blend": 0,
+     "round": 0.6
+    },
+    {
+     "name": "stand0",
+     "brush": "cube",
+     "at": [
+      -0.27,
+      1.32,
+      0.365
+     ],
+     "size": [
+      0.03999999999999998,
+      0.040000000000000036,
+      0.04999999999999999
+     ],
+     "color": "#8c98a2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stand1",
+     "brush": "cube",
+     "at": [
+      -0.27,
+      1.6199999999999999,
+      0.365
+     ],
+     "size": [
+      0.03999999999999998,
+      0.040000000000000036,
+      0.04999999999999999
+     ],
+     "color": "#8c98a2",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

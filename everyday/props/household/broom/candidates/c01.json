@@ -1,0 +1,219 @@
+{
+ "about": "Household broom: wooden stick and a flat straw head bound with red ties.",
+ "tags": {
+  "schema": 1,
+  "is": "broom",
+  "aka": [
+   "sweeping brush",
+   "brush"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "wood"
+   },
+   "Straw_bristles": {
+    "material": "straw"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stick",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.28,
+      0
+     ],
+     "to": [
+      0,
+      1.38,
+      0
+     ],
+     "radius": 0.02,
+     "color": "#b9783a",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "knob",
+     "brush": "sphere",
+     "at": [
+      0,
+      1.38,
+      0
+     ],
+     "size": [
+      0.052,
+      0.052,
+      0.052
+     ],
+     "color": "#8f5526",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Straw_bristles",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "head",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "fan",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.15,
+        0.0
+       ],
+       "size": [
+        0.35,
+        0.3,
+        0.08
+       ],
+       "color": "#e8c04a",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "cut_l",
+       "brush": "cube",
+       "at": [
+        0.179,
+        0.17,
+        0
+       ],
+       "size": [
+        0.12,
+        0.6,
+        0.2
+       ],
+       "color": "#e8c04a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        19
+       ],
+       "mirror": "x"
+      },
+      {
+       "name": "strands",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         9,
+         1,
+         1
+        ],
+        "steps": [
+         0.034,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "gap",
+         "brush": "cube",
+         "at": [
+          0,
+          0.07,
+          0.04
+         ],
+         "size": [
+          0.008,
+          0.2,
+          0.022
+         ],
+         "color": "#b58a22",
+         "round": 0,
+         "blend": 0,
+         "mirror": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "neck",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.315,
+      0.0
+     ],
+     "size": [
+      0.08,
+      0.08999999999999997,
+      0.07
+     ],
+     "color": "#e8c04a",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "tie1",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.22749999999999998,
+      0.0
+     ],
+     "size": [
+      0.216,
+      0.035,
+      0.09
+     ],
+     "color": "#c8392f",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "tie2",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.2975,
+      0.0
+     ],
+     "size": [
+      0.164,
+      0.025000000000000022,
+      0.086
+     ],
+     "color": "#c8392f",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
