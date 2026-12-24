@@ -5,7 +5,7 @@ Goal: every type of the eight packs in `tools/culture_types.py`, then 12 to 15 a
 **No living people or animals, only statues (user, 24 Dec 2026).** Applies to every new type list and batch.
 
 - **Usage:** pause at 90% of the 5-hour window (stop builders, resume them after the reset). Start no new batch above 80%, so running ones can finish. The weekly limit does not matter.
-- **Workers (user, 23 Dec):** fewer agents, larger batches: about 3 Sonnet builders with 16 to 20 types each and 1 or 2 Opus builders with 5 or 6 hero types each (`hero` in types.json). The 5-hour window runs out anyway and reading the briefs is a big fixed cost per agent, so save tokens per asset. Second rounds go to the same agent, in one message. Brief: `_brief/CULTURES.md`.
+- **Workers (user, 23 Dec):** fewer agents, larger batches: at most 2 Sonnet builders with about 20 types each and 1 Opus builder with hero types (lowered by the user on 24 Dec) (`hero` in types.json). The 5-hour window runs out anyway and reading the briefs is a big fixed cost per agent, so save tokens per asset. Second rounds go to the same agent, in one message. Brief: `_brief/CULTURES.md`.
 - **Geode:** `GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never start it without arguments.
 - **Judging:** the manager looks at every piece on a `tools/review.py` sheet (reference beside render). Approve and promote, or send it back once with notes. Still weak after that: leave it unpromoted and list it in STATE.md under "Redo".
 - **After each batch:** add missing words to `vocab.json`, `python tools/tags.py test`, promote, `python tools/contact_sheets.py`, commit and push to main.
