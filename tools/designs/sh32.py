@@ -63,36 +63,29 @@ def post_col(n, x, y0, y1, z, r, c, cl):
 def capital_lotus_marble():
     sh = [turned("shaft", [(0, 0), (.195, .001), (.19, .20), (0, .201)], MAR),
           turned("astragal", [(0, .19), (.20, .191), (.245, .205), (.258, .228), (.245, .252), (.205, .265), (0, .266)], MAR_L)]
-    def petals(tag, tab, y0, y1, half, m, turn, c, rim, rib, roll, rimr, fat=(-.45, .45), edged=True):
-        ym = (y0+y1)/2; b = (y1-y0)/2; Ra = (half*half+b*b)/(2*half)
-        wid = lambda y: max(0, math.sqrt(max(0, Ra*Ra-(y-ym)**2))-(Ra-half))
-        ys = [y0+(y1-y0)*t for t in (0, .12, .26, .42, .58, .72, .84, .93, 1)]
-        wf = lambda y: half*min(1, (.45+.55*math.sin(math.pi/2*min(1, (y-y0)/(.55*(y1-y0))))))*(1 if y < y0+.66*(y1-y0) else math.sqrt(max(0, 1-((y-y0-.66*(y1-y0))/(.34*(y1-y0)))**2)))
-        out = []
-        for i in range(m):
-            a = turn+360*i/m
-            def P(y, x, lift):
-                r = interp(tab, y)+lift
-                return polar(r, a+math.degrees(x/r), y)
-            # body of the petal: three fat meridians, flattened by their own overlap
-            body = [spl(f"f{j}", [(*P(y, f*wf(y), -.028), max(.012, .034*min(1, wf(y)/half+.25))) for y in ys], c) for j, f in enumerate(fat)]
-            edge = [spl(f"e{s}", [(*P(y, s*wf(y), .0), rimr) for y in ys[:-1]]+[(*P(y1, 0, .0), rimr)], rim) for s in ((1, -1) if edged else ())]
-            mid = [spl("rib", [(*P(y, 0, .004), r_) for y, r_ in zip(ys[:-1], (.012, .015, .017, .018, .017, .015, .013, .011))], rib)]
-            tip = []
-            if roll:
-                rt = interp(tab, y1)
-                tip = [spl("roll", [(*polar(rt-.015, a, y1-.028), roll*1.0), (*polar(rt+.022, a, y1-.002), roll*1.05), (*polar(rt+.058, a, y1-.010), roll*.85),
-                                    (*polar(rt+.066, a, y1-.040), roll*.6), (*polar(rt+.046, a, y1-.050), .011)], rim)]
-            out.append(grp(f"{tag}{i}", body+edge+(mid if rib else [])+tip))
-        return out
-    bell = [(.25, .19), (.33, .215), (.41, .24), (.50, .258), (.56, .285), (.60, .32), (.64, .35)]
-    sh.append(turned("bell", [(0, .248), (.17, .249)]+[(r-.055, y) for y, r in bell]+[(0, .641)], MAR_D))
-    big = [(.29, .215), (.36, .258), (.45, .285), (.52, .292), (.57, .31), (.61, .345), (.64, .37)]
-    sh += petals("back", [(y, r-.028) for y, r in big], .33, .635, .085, 8, 22.5, MAR_D, MAR, None, .030, .015)
-    sh += petals("big", big, .30, .625, .112, 8, 0, MAR, MAR_L, MAR_L, .034, .018)
-    low = [(.245, .215), (.28, .245), (.32, .262), (.345, .285)]
-    sh += petals("low", low, .248, .350, .047, 16, 11.25, MAR, MAR_L, MAR_L, .0, .013, fat=(0,), edged=False)
-    sh += [spl(f"lowtip{i}", [(*polar(.262, 11.25+22.5*i, .325), .02), (*polar(.292, 11.25+22.5*i, .350), .02), (*polar(.315, 11.25+22.5*i, .340), .012)], MAR_L) for i in range(16)]
+    def petals(tag, tab, y0, y1, half, m, turn, c, rim, roll, rib=True):
+        ym = (y0+y1)/2; b = (y1-y0)/2
+        ys = [y0+(y1-y0)*i/8 for i in range(9)]
+        def shell(n, lift, t, col):
+            return turned(n, [(0, y0)]+[(interp(tab, y)+lift, y+(.001 if y == y0 else 0)) for y in ys]+[(0, y1+.002)], col)
+        def window(col, **k): return almond("w", [0, r4(ym), .3], half, b, .6, col, mode="intersect", **k)
+        leaf = [grp("face", [shell("s", 0, 0, c), window(c)]),
+                grp("edge", [shell("s", .016, 0, rim), window(rim), almond("in", [0, r4(ym), .3], half-.022, b-.035, .8, rim, mode="sub")])]
+        if rib:
+            leaf.append(spl("rib", [(0, y, interp(tab, y)+.006, r_) for y, r_ in zip(ys[1:-1], (.014, .016, .017, .017, .015, .013, .012))], rim))
+        if roll:
+            rt = interp(tab, y1)
+            leaf.append(spl("roll", [(0, y1-.04, rt-.02, roll), (0, y1-.006, rt+.02, roll*1.15), (0, y1-.012, rt+.062, roll), (0, y1-.045, rt+.066, roll*.6), (0, y1-.052, rt+.045, .011)], rim))
+        if m % 8 == 0 and turn == 0:
+            return [grp(f"{tag}_a", [grp("t", leaf, rotate=[0, 0, 0])], mirror="z"), grp(f"{tag}_b", [grp("t", leaf, rotate=[0, 90, 0])], mirror="x"), grp(f"{tag}_d", [grp("t", leaf, rotate=[0, 45, 0])], mirror="xz")]
+        return [grp(f"{tag}{i}", [grp("t", leaf, rotate=[0, turn+360*i/m, 0])], mirror="xz") for i in range(int(round((90-turn)/(360/m))) )]
+    bell = [(.25, .19), (.33, .21), (.41, .232), (.50, .25), (.56, .275), (.60, .31), (.64, .34)]
+    sh.append(turned("bell", [(0, .248), (.17, .249)]+[(r-.03, y) for y, r in bell[1:]]+[(0, .641)], MAR_D))
+    big = [(.28, .215), (.36, .252), (.45, .272), (.52, .28), (.57, .298), (.61, .33), (.66, .37)]
+    sh += petals("back", [(y, r-.022) for y, r in big], .30, .66, .092, 8, 22.5, MAR, MAR_L, .028, rib=False)
+    sh += petals("big", big, .27, .645, .118, 8, 0, MAR, MAR_L, .032)
+    low = [(.24, .21), (.29, .248), (.33, .27), (.37, .31)]
+    sh += petals("low", low, .21, .37, .055, 16, 11.25, MAR, MAR_L, .017, rib=False)
     sh += [sq("abacus_low", .625, .675, .385, MAR, .02), sq("abacus_step", .67, .71, .41, MAR_L, 0), sq("abacus", .71, .80, .45, MAR, .03), sq("abacus_line", .80, .82, .425, MAR_L, 0)]
     about = ("Mass: a marble capital: a round neck of shaft, a torus astragal, a flaring bell and a square stepped abacus. Carved: sixteen short lotus petals with out turned tips, eight broad petals with rims and a midrib whose tips roll outward, and a second ring of eight behind.")
     return about, tags("capital", ["lotus capital", "marble capital", "column top", "pillar head", "lotus column head"], "surface", {"Marble": CARVED("marble")}, setting=["palace", "temple"]), [L("Marble", sh, .4)]
@@ -107,21 +100,22 @@ def bracket_wood_carved():
         return grp(n, [disc_("o", zc, yc, ro, t, c), *[disc_(f"lo{i}", z, y, lo, t, c) for i, (z, y) in enumerate(pts)],
                        disc_("i", zc, yc, Rr-.05, .3, c, mode="sub"), *[disc_(f"li{i}", z, y, li, .3, c, mode="sub") for i, (z, y) in enumerate(pts)],
                        bx("clip", -.2, .2, .13, .83, .08, zc, c, mode="intersect")])
-    rib = [band("rib", Rr+.015, .135, .082, .050, W), band("bead", Rr+.028, .150, .128, .060, WL)]
+    rib = [band("rib", Rr+.015, .135, .082, .036, W), band("bead", Rr+.028, .150, .128, .044, WL)]
     strands = []
     def scroll(z, y, r, a0, hand, turns=1.4): strands.append(spiral(z, y, r, a0, hand, turns, .018))
     scroll(.235, .655, .122, -90, 1, 1.7); scroll(.45, .735, .078, 200, -1, 1.5); scroll(.60, .765, .045, 180, 1, 1.2)
     scroll(.165, .47, .078, 90, -1, 1.5); scroll(.135, .33, .05, 70, 1, 1.2); scroll(.375, .62, .052, 20, 1, 1.3); scroll(.135, .77, .048, 0, -1, 1.2)
     strands += [[(.09, .535), (.20, .545), (.30, .555), (.355, .66), (.40, .80), (.52, .825)], [(.235, .775), (.33, .80), (.45, .815)], [(.09, .40), (.19, .395), (.235, .46), (.27, .53)],
                 [(.29, .545), (.40, .565), (.44, .63)], [(.52, .72), (.565, .70), (.60, .715), (.66, .765), (.70, .80)], [(.09, .66), (.115, .665)], [(.09, .27), (.14, .25), (.165, .30)],
+                [(.09, .72), (.17, .70), (.23, .66)], [(.30, .65), (.33, .71), (.39, .735)], [(.165, .47), (.20, .53), (.19, .57)], [(.45, .735), (.47, .80), (.47, .825)],
                 [(.09, .60), (.13, .57), (.18, .555)], [(.36, .825), (.34, .76), (.30, .745)]]
-    fret = [spl(f"s{i}", [(0, y, z, .019) for z, y in p], WL) for i, p in enumerate(strands)]
+    fret = [spl(f"s{i}", [(0, y, z, .017) for z, y in p], WL) for i, p in enumerate(strands)]
     fret += [disc_(f"boss{i}", z, y, r, .03, WL, round=.3) for i, (z, y, r) in enumerate(((.235, .655, .034), (.45, .735, .027), (.165, .47, .027), (.60, .765, .02), (.375, .62, .02)))]
-    fret = grp("openwork", fret+[bx("slab", -.026, .026, .2, .84, .06, .72, WL, mode="intersect"),
+    fret = grp("openwork", fret+[bx("slab", -.019, .019, .2, .84, .06, .72, WL, mode="intersect"),
                                  disc_("under", zc, yc, Rr, .3, WD, mode="sub")])
-    frame_ = [bx("wall", -.085, .085, 0, .91, 0, .085, W, .03), bx("wall_face", -.055, .055, .20, .80, .06, .105, WL, .2),
-              bx("beam", -.085, .085, .815, .905, 0, .76, W, .03), bx("beam_top", -.11, .11, .89, .935, 0, .785, WL, .05), bx("beam_low", -.06, .06, .79, .825, .08, .70, WL, .1),
-              bx("beam_end", -.10, .10, .80, .895, .70, .775, WL, .1), bx("foot", -.10, .10, .10, .16, 0, .15, WL, .1), bx("foot2", -.08, .08, .155, .22, 0, .13, W, .1)]
+    frame_ = [bx("wall", -.06, .06, 0, .91, 0, .085, W, .03), bx("wall_face", -.055, .055, .20, .80, .06, .105, WL, .2),
+              bx("beam", -.06, .06, .815, .905, 0, .76, W, .03), bx("beam_top", -.075, .075, .89, .935, 0, .785, WL, .05), bx("beam_low", -.06, .06, .79, .825, .08, .70, WL, .1),
+              bx("beam_end", -.075, .075, .80, .895, .70, .775, WL, .1), bx("foot", -.075, .075, .10, .16, 0, .15, WL, .1), bx("foot2", -.08, .08, .155, .22, 0, .13, W, .1)]
     def drop(n, z, y, s):
         return grp(n, [turned("b", [(0, 0), (.02*s, .004*s), (.016*s, .03*s), (.042*s, .048*s), (.064*s, .075*s), (.064*s, .09*s), (.034*s, .115*s), (.028*s, .13*s), (.052*s, .14*s), (.052*s, .162*s), (.03*s, .172*s), (.03*s, .215*s), (0, .216*s)], WL)], at=R([0, y, z]))
     sh = frame_+rib+[fret, drop("drop_end", .69, .595, 1.08), drop("drop_foot", .075, -.02+.02, .55)]
@@ -136,7 +130,7 @@ def balcony_long():
     FZ = .86
     sh = [bx("back_low", -2.3, 2.3, .06, .80, 0, .07, WD), bx("back_rail", -2.35, 2.35, .06, .16, 0, .11, W, .1),
           bx("floor_low", -2.45, 2.45, .72, .80, 0, .90, W), bx("floor", -2.5, 2.5, .79, .90, 0, .98, WL, .02), bx("floor_bead", -2.5, 2.5, .90, .95, 0, .94, W, .2),
-          bx("back", -2.45, 2.45, .90, 2.62, 0, .09, W)]
+          bx("back", -2.45, 2.45, .90, 2.62, 0, .09, WD)]
     sh.append(grp("teeth", [box("t", [0, .745, .91], [.085, .085, .05], WL, rotate=[0, 0, 45])], repeat=lin(32, 1, 1, .15, 0, 0)))
     for i, x in enumerate(xs):
         sh.append(grp(f"corbel{i}", [bx("s0", -.07, .07, .08, .30, 0, .20, W, .15), bx("s1", -.08, .08, .28, .47, 0, .38, WL, .15), bx("s2", -.07, .07, .45, .62, 0, .60, W, .15), bx("s3", -.09, .09, .60, .73, 0, .86, WL, .1),
@@ -147,7 +141,7 @@ def balcony_long():
                grp(f"eb{i}", [bx("a", -.04, .04, 2.50, 2.66, FZ, 1.02, W, .2), bx("b", -.035, .035, 2.58, 2.70, FZ, 1.16, WL, .3)], at=R([x, 0, 0]))]
     # arches
     for i, x in enumerate(mids):
-        sh.append(grp(f"arch{i}", [bx("slab", -.47, .47, 1.98, 2.52, -.035, .035, W), cusped("cut", .415, 2.02, .42, 1.8, 2, .3, WD, mode="sub")], at=R([x, 0, FZ])))
+        sh.append(grp(f"arch{i}", [bx("slab", -.47, .47, 2.03, 2.52, -.035, .035, WL), cusped("cut", .385, 2.03, .42, 1.9, 2, .3, WD, mode="sub")], at=R([x, 0, FZ])))
         sh.append(grp(f"rose{i}", [ringz("a", .34, 2.41, .055, .028, -.01, .055, WL), ringz("b", -.34, 2.41, .055, .028, -.01, .055, WL)], at=R([x, 0, FZ])))
         # back windows with a lattice
         sh += [grp(f"win{i}", [pointed("o", .30, 1.90, .40, 1.02, .08, WL, z=.085), pointed("in", .235, 1.90, .32, 1.10, .2, WD, z=.13, mode="sub")], at=R([x, 0, 0])),
@@ -177,15 +171,15 @@ def rosette(n, x, y, z, r, c, cd, m=6):
 
 @design("interior/niche_cusped")
 def niche_cusped():
-    C, CL_, CD = "#cdb594", "#dcc8a8", "#ab9272"
+    C, CL_, CD = "#cdb594", "#e2d0b0", "#8c7256"
     W2, H = .60, 1.62
-    a, y0, h = .37, .93, .46
+    a, y0, h = .35, .95, .44
     sh = [bx("slab", -W2, W2, 0, H, 0, .16, C),
           bx("field", -.47, .47, .13, 1.49, .135, .3, CD, mode="sub"),
           cusped("niche", a, y0, h, .22, 3, .24, CD, z=.16, mode="sub"),
           grp("frame_o", [bx("o", -W2, W2, 0, H, .14, .20, CL_, .02), bx("i", -W2+.035, W2-.035, .035, H-.035, 0, 1, CL_, mode="sub")]),
           grp("frame_i", [bx("o", -.50, .50, .10, 1.52, .12, .19, CL_, .02), bx("i", -.465, .465, .135, 1.485, 0, 1, CL_, mode="sub")]),
-          grp("arch_rim", [cusped("o", a+.06, y0, h+.085, .22, 3, .07, CL_, z=.15), cusped("i", a, y0, h, .1, 3, .4, CL_, z=.15, mode="sub")]),
+          grp("arch_rim", [cusped("o", a+.065, y0, h+.09, .22, 3, .10, CL_, z=.165), cusped("i", a, y0, h, .1, 3, .4, CL_, z=.165, mode="sub")]),
           bx("sill", -.44, .44, .17, .23, .05, .23, CL_, .1)]
     # border: flowers and leaf beads all round
     def motif(n, x, y, rot):
@@ -205,7 +199,7 @@ def niche_cusped():
 
 @design("interior/shrine_wall")
 def shrine_wall():
-    C, CL_, CD = "#d5c3a4", "#e4d5ba", "#b29d7e"
+    C, CL_, CD = "#d5c3a4", "#e8dabf", "#8f7a5e"
     zm = .24
     sh = [bud("drop", 0, .07, .09, CL_, z=zm), turned("neck", [(0, .06), (.07, .061), (.10, .10), (0, .101)], C),
           bx("corb1", -.17, .17, .09, .15, .02, .36, C, .1), bx("corb2", -.25, .25, .14, .20, 0, .44, CL_, .1), bx("corb3", -.31, .31, .19, .25, 0, .50, C, .05),
@@ -234,7 +228,7 @@ def shrine_wall():
 def awning_wood_indian():
     W, WL, WD = TEAK, TEAK_L, TEAK_D
     ang = 24; zf = .92; yb = 1.62; yf = yb-zf*math.tan(math.radians(ang)); ln = zf/cos(ang)
-    roof = grp("roof", [bx("slab", -1.18, 1.18, -.03, .03, 0, ln, W), grp("joints", [bx("j", -.008, .008, .012, .06, -.1, ln+.1, WD)], mode="sub", repeat=lin(7, 1, 1, .295, 0, 0)),
+    roof = grp("roof", [bx("slab", -1.18, 1.18, -.03, .03, 0, ln, WL), grp("joints", [bx("j", -.008, .008, .012, .06, -.1, ln+.1, WD)], mode="sub", repeat=lin(7, 1, 1, .295, 0, 0)),
                         bx("course", -1.2, 1.2, .012, .06, ln*.52, ln*.52+.02, WD, mode="sub"),
                         bx("barge", 1.15, 1.21, -.055, .05, 0, ln, WL, .1, mirror="x"), bx("edge", -1.21, 1.21, -.06, .035, ln-.04, ln+.035, WL, .15)],
                at=R([0, yb, 0]), rotate=[ang, 0, 0])
@@ -253,10 +247,10 @@ def awning_wood_indian():
     def d(n, z, y, rr, t, c, **k): return cyl(n, R([0, y, z]), r4(rr), r4(2*t), c, axis="x", **k)
     zz, yy = .70, yf-.08
     pz, py = .08, .28
-    brace = [spl("brace", [(0, py, .08, .05), (0, py+.10, .20, .052), (0, py+.30, .24, .05), (0, py+.45, .34, .055), (0, yy-.15, .55, .05), (0, yy-.02, .74, .045)], W),
+    brace = [spl("brace", [(0, py, .08, .065), (0, py+.10, .22, .07), (0, py+.30, .27, .068), (0, py+.45, .38, .072), (0, yy-.15, .58, .068), (0, yy-.02, .76, .058)], W),
              spl("brace_in", [(0, py, .08, .03), (0, py+.02, .17, .03), (0, py+.12, .215, .025)], WL), spl("curl", [(0, py+.33, .25, .035), (0, py+.26, .34, .03), (0, py+.33, .39, .025), (0, py+.39, .34, .02)], WL),
              spl("curl2", [(0, yy-.13, .56, .033), (0, yy-.20, .63, .028), (0, yy-.13, .69, .022), (0, yy-.08, .65, .018)], WL)]
-    sh.append(grp("frames", [grp("f", post+[grp("flat", brace+[bx("s", -.042, .042, 0, 2, 0, 1, W, mode="intersect")])], at=[.92, 0, 0])], mirror="x"))
+    sh.append(grp("frames", [grp("f", post+[grp("flat", brace+[bx("s", -.065, .065, 0, 2, 0, 1, W, mode="intersect")])], at=[.92, 0, 0])], mirror="x"))
     about = ("Mass: a sloping teak plank roof 2.4 m wide on a wall beam, back flat on z 0. A wall panel of slats, a toothed valance along the front, and two wall posts each carrying an arm and a curved carved brace with curls.")
     return about, tags("awning", ["wooden eave", "window canopy", "porch roof", "shade roof", "door canopy"], "wall", {"Wood": M("teak")}, setting=["home", "town", "village"]), [L("Wood", sh, .65)]
 
@@ -297,7 +291,7 @@ def finial_kalash():
     prof += bulb(.79, .13, .095, 9)
     prof += [(.048, .895), (.085, .91), (.085, .93), (.04, .945), (.038, .965)]
     prof += [(.062, .985), (.078, 1.02), (.074, 1.055), (.058, 1.10), (.038, 1.16), (.02, 1.23), (.006, 1.30), (0, 1.315)]
-    prof = [(r, y*.985) for r, y in prof]
+    prof = [(r, y*.97) for r, y in prof]
     sh = [turned(f"kalash{i}", [(0, prof[j][1]-.004)]+prof[j:j+19]+[(0, prof[min(j+18, len(prof)-1)][1]+.004)], BRASS) for i, j in enumerate(range(0, len(prof)-1, 18))]
     about = ("Mass: one turned brass piece 1.3 m high: a bell shaped foot with mouldings, three globes of falling size parted by ringed necks, and a pointed bud spike.")
     return about, tags("finial", ["kalash", "roof finial", "brass pinnacle", "spire top", "temple finial"], "roof", {"Brass": {"material": "brass", "hollow": True}}, setting=["temple", "palace"]), [L("Brass", sh, .25, 1)]
@@ -349,10 +343,10 @@ def dome_ribbed():
     C, CL_, CD = "#cdb292", "#dcc5a6", "#b0936f"
     sh = [turned("drum", [(0, 0), (.90, .001), (.93, .03), (.93, .13), (.89, .16), (.84, .18), (.84, .28), (.88, .31), (.88, .35), (.80, .38), (0, .381)], C),
           dome("dome", .36, 1.38, 1.20, 24, CL_, C, mid=.46),
-          turned("waist", [(0, 1.62), (.52, 1.625), (.40, 1.72), (.30, 1.78), (0, 1.79)], C),
-          lotus_cap("cap", 1.66, .60, .19, 16, C, CL_),
-          turned("neck", [(0, 1.84), (.17, 1.85), (.15, 1.94), (.23, 1.98), (.23, 2.02), (.13, 2.06), (0, 2.061)], C),
-          bud("finial", 2.05, .22, .50, CL_)]
+          turned("waist", [(0, 1.62), (.36, 1.625), (.27, 1.72), (.26, 1.80), (0, 1.81)], C),
+          lotus_cap("cap", 1.79, .62, .17, 12, C, CL_),
+          turned("neck", [(0, 1.93), (.17, 1.94), (.15, 2.02), (.23, 2.06), (.23, 2.10), (.13, 2.14), (0, 2.141)], C),
+          bud("finial", 2.13, .22, .50, CL_)]
     about = ("Mass: a pumpkin dome 2.4 m across on a moulded drum. Twenty four round lobes with a thin bead in each furrow, a cap of sixteen lotus petals, a ringed neck and a pointed bud.")
     return about, tags("dome", ["pumpkin dome", "ribbed dome", "onion dome", "temple dome", "lotus dome"], "roof", {"Stone": {"material": "sandstone", "finish": ["carved"], "hollow": True}}, setting=["palace", "temple"]), [L("Stone", sh, .7)]
 
