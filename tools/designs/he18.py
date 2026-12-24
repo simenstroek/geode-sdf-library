@@ -130,8 +130,8 @@ def pueblo_house():
         holes.append(box(n, at(0, h/2, 0), sz(w, h, .84), ADD, round=.12, mode="sub", blend=.03))
         wood.extend([box(n+"_lintel", at(.02, h+.06, -.20), sz(w+.42, .15, .42), LOG, round=.25), box(n+"_sill", at(0, .0, -.20), sz(w+.12, .09, .38), LOGL, round=.25),
                      box(n+"_bar", at(0, h/2, -.29), sz(.075, h+.06, .075), LOGL, round=.4), box(n+"_rail", at(0, h/2, -.29), sz(w+.06, .07, .06), LOGL, round=.3)])
-    window("win_a", -2.55, 1.02, 2.66); window("win_wing", 2.2, .82, 3.56, .56, .58); window("win_b", -2.45, 3.10, 1.05); window("win_c", -1.95, 5.12, -.03, .46, .56)
-    window("win_side1", .55, 1.05, 3.45, axis="x"); window("win_side2", -1.35, 2.72, 3.12, .46, .5, axis="x"); window("win_side3", -1.15, 5.15, .02, .44, .52, axis="x")
+    window("win_a", -2.55, 1.02, 2.66); window("win_wing", 2.2, .82, 3.56, .56, .58); window("win_b", -2.45, 3.10, 1.10); window("win_c", -1.95, 5.12, .06, .46, .56)
+    window("win_side1", .55, 1.05, 3.45, axis="x"); window("win_side2", -1.35, 2.72, 3.20, .46, .5, axis="x"); window("win_side3", -1.15, 5.15, .11, .44, .52, axis="x")
     window("win_back1", 1.5, 1.1, -2.65, s=-1); window("win_back2", -1.6, 3.05, -2.50, s=-1); window("win_left", .5, 1.1, -3.45, axis="x", s=-1)
     dz = 2.68
     holes += [grp("door1", [box("hole", [.05, .98, dz], [.98, 1.84, 1.1], ADD, round=.10)], mode="sub", blend=.03),
@@ -157,7 +157,7 @@ def pueblo_house():
         rails = [rod("rail", [w/2+.03, -.05, 0], [w/2-.03, ln+over, 0], .060, c, round=.5), rod("rail2", [-w/2-.03, -.05, 0], [-w/2+.05, ln+over*.72, 0], .060, c, round=.5)]
         rung = S("cylinder", "rung", [0, .32+(m-1)*.165, .045], [.075, w+.26, .075], LOG, axis="x", round=.4, repeat=lin(1, m, 1, 0, .33, 0))
         return grp(n, [*rails, rung], at=[x, y0, z0], rotate=[-a, 0, lean])
-    wood += [ladder("Ladder1", -1.42, .0, 3.62, 2.56, 2.72, 1.15), ladder("Ladder2", .95, 2.22, 1.92, 4.66, 1.10, 1.0, lean=-2), ladder("Ladder3", -.52, 4.34, .60, 6.48, .02, .85, .50, lean=2)]
+    wood += [ladder("Ladder1", -1.42, .06, 3.62, 2.56, 2.72, 1.15), ladder("Ladder2", .95, 2.22, 1.92, 4.66, 1.10, 1.0, lean=-2), ladder("Ladder3", -.52, 4.34, .60, 6.48, .02, .85, .50, lean=2)]
     wood += [grp("Hatch", [box("frame", [0, 0, 0], [1.0, .16, .9], LOG, round=.2), box("hole", [0, .06, 0], [.66, .2, .56], ADD, mode="sub")], at=[2.35, 2.30, 1.05])]
     # blanket over the parapet, jars
     def drop(n, w, c, d=0, x=0): return grp(n, [box("top", [x, 0, 0], [w, .07+d, .46], c, round=.5), box("fall", [x, -.42, .205], [w, .92, .07+d], c, round=.3, rotate=[3, 0, 0])])
@@ -183,19 +183,20 @@ def small_face(n, f, at):
          ball("nose", [0, .46, .25], [.24, .27, .22], WL), ball("tongue", [0, .08, .22], [.21, .46, .15], WL), box("back", [0, .4, .5], [2, 3, 1], W, mode="intersect")]
     e = [cyl("ring", [.20, .55, .165], .088, .10, C2, axis="z", round=.3, mirror="x"), cyl("pupil", [.20, .55, .185], .042, .11, "#16262c", axis="z", round=.3, mirror="x")]
     return grp(n, scaled(w, f), at=at), grp(n+"_eyes", scaled(e, f), at=at)
-def post_v(n, x, y0, y1, w, d, z, tiers=1, top=0, hand=-1, **k):
+def post_v(n, x, y0, y1, w, d, z, tiers=1, top=0, line=True, bold=.085, **k):
     """Carved upright: a sunk field with S strands of double spirals, `tiers` of them, `top` left plain for a head."""
-    r = w*.33; t = w*.085; h = y1-y0; f0, f1 = y0+.06, y1-.06-top; zf = d/2-.035; th = (f1-f0)/tiers; rel = []
+    r = w*.33; t = w*bold; h = y1-y0; f0, f1 = y0+.06, y1-.06-top; zf = d/2-.035; th = (f1-f0)/tiers; rel = []
     for i in range(tiers):
         a, b = f0+th*(i+.5)+th*.5-r-.05, f0+th*i+r+.05; q = 1 if (i % 2) else -1; ym = (a+b)/2; zz = zf+.006
-        rel += S2(f"s{i}", 0, a, 0, b, r, t, zz, hand=hand*q*-1, a0=180 if q < 0 else 0, notch=a-b > 2.6*r, line=True, mid=[(q*r*.8, a-(a-b)*.30, zz, t*1.1), (0, ym, zz, t*1.2), (-q*r*.8, b+(a-b)*.30, zz, t*1.1)] if a-b > 2.6*r else None)
+        if a-b < 1.5*r: rel += ridge(f"s{i}", coil(0, ym, r*1.05, r*.1, 1.8, 90, -1, t, t*.6, zz), zz); continue
+        rel += S2(f"s{i}", 0, a, 0, b, r, t, zz, hand=q, a0=180 if q < 0 else 0, notch=a-b > 2.6*r, line=line, mid=[(q*r*.8, a-(a-b)*.30, zz, t*1.1), (0, ym, zz, t*1.2), (-q*r*.8, b+(a-b)*.30, zz, t*1.1)] if a-b > 2.6*r else None)
         if a-b > 2.6*r: rel += [boss(f"k{i}", -q*w*.26, ym+w*.13, zf, w*.085, .07), boss(f"l{i}", q*w*.26, ym-w*.13, zf, w*.085, .07)]
     return grp(n, [box("post", [0, (y0+y1)/2, 0], [w, h, d], W, round=.04), box("field", [0, (f0+f1)/2, d/2], [w-.09, f1-f0, .07], WM, mode="sub"), *rel], at=[x, 0, z], **k)
-def beam_h(n, y, half, h, d, z, xs, mid=0, x=0, c=W):
+def beam_h(n, y, half, h, d, z, xs, mid=0, x=0, c=W, line=True):
     """Carved beam, mirror x: S strands lying along it, one per pair in xs, `mid` half width left plain for a face."""
     r = h*.31; t = h*.085; zf = d/2-.03; rel = []
     for i, (a, b) in enumerate(xs):
-        rel += S2(f"s{i}", a, y, b, y, r, t, zf+.006, hand=1, a0=90, notch=b-a > 2.3*r)
+        rel += S2(f"s{i}", a, y, b, y, r, t, zf+.006, hand=1, a0=90, notch=b-a > 2.3*r, line=line)
     return grp(n, [box("beam", [0, y, 0], [2*half, h, d], c, round=.04), box("field", [(mid+half-.05)/2, y, d/2], [half-.05-mid, h-.08, .06], WM, mode="sub", mirror="x"),
                    grp("relief", rel, mirror="x")], at=[x, 0, z])
 def maihi(n, apex, z, A, Ln, BW, D, pairs, fingers=.62):
@@ -214,7 +215,9 @@ def thatch(n, apex, A, run, z0, z1, th, m, ridge=.20):
     zc, lz = (z0+z1)/2, z1-z0; st = run/m; rn = random.Random(3)
     k = [box("bed", [run/2, th*.32, zc], [run-.06, th*.64, lz-.05], THD)]
     k += [box(f"course{i}", [st*(i+.5)+.04, th*.52+rn.uniform(-.012, .012), zc], [st+.16, th*.86, lz-rn.uniform(0, .05)], THA if i % 2 else "#c4a05e", rotate=[0, 0, 5.5], round=.22) for i in range(m)]
-    k += [grp("comb", [box("line", [run/2, th*1.5, 0], [run*1.3, th*2, .155], THD, repeat=lin(1, 1, int(lz/.31)+1, 0, 0, .31))], at=[0, 0, zc], mode="seam", blend=.020, chamfer=True),
+    k += [grp("comb", [box("line", [run/2, th*1.5, 0], [run*1.3, th*2, .155], THD, repeat=lin(1, 1, int(lz/.31)+1, 0, 0, .31))], at=[0, 0, zc], mode="seam", blend=.026, chamfer=True),
+          grp("comb2", [box("line", [run/2, th*1.5, 0], [run*1.3, th*2, .235], THD, repeat=lin(1, 1, int(lz/.47)+1, 0, 0, .47))], at=[0, 0, zc+.06], rotate=[0, 1.6, 0], mode="seam", blend=.022, chamfer=True),
+          grp("ragged2", [box("bite", [run+.10, th*.4, 0], [.17, 1, .12], THD, rotate=[0, 24, 0])], at=[0, 0, zc+.2], repeat=lin(1, 1, 8, 0, 0, lz/8.3), mode="sub"),
           grp("ragged", [box("bite", [run+.11, th*.5, 0], [.16, 1, .20], THD, rotate=[0, -20, 0])], at=[0, 0, zc-.1], repeat=lin(1, 1, 5, 0, 0, lz/5), mode="sub")]
     slope = grp("Slope", [grp("turned", k, rotate=[0, 0, -A])], at=[0, apex, 0], mirror="x")
     top = apex+th*.9
@@ -243,7 +246,7 @@ def tekoteko(f, apex, z, foot=.35, low=True):
 def frame(n, w, h, jw, lh, d, at, over=.14, sill=0):
     """Carved surround of an opening w x h: jambs with spirals, a wider lintel with a face over the middle. (wood, shell)"""
     H = w/2+jw; f = lh*1.35; fw, fe = small_face("Pare", f, [0, h-.03*f, d/2-.01]); L_ = H+over
-    k = [grp("jambs", [post_v("jamb", w/2+jw/2, sill, h+.02, jw, d, 0, 1)], mirror="x"), beam_h("Lintel", h+lh/2, L_, lh, d+.06, 0, [(f*.5+lh*.34, L_-lh*.45)], mid=f*.40), fw]
+    k = [grp("jambs", [post_v("jamb", w/2+jw/2, sill, h+.02, jw, d, 0, 1, line=False)], mirror="x"), beam_h("Lintel", h+lh/2, L_, lh, d+.06, 0, [(f*.5+lh*.34, L_-lh*.45)], mid=f*.40, line=False), fw]
     return grp(n, k, at=at), grp(n+"_eyes", [fe], at=at)
 def rafter_paint(n, apex, z, A, Ln, w=.24, d=.06):
     """A painted rafter pair on a gable wall: red board, cream koru curls and black dots."""
@@ -254,7 +257,7 @@ def rafter_paint(n, apex, z, A, Ln, w=.24, d=.06):
 
 # ---------------------------------------------------------------- meeting house
 def house_meeting():
-    A = 32.0; tn = math.tan(math.radians(A)); cs = math.cos(math.radians(A)); wx, wy = 2.50, 1.72; yr = wy+wx*tn; zb, zf = -3.25, 3.20; zi = 1.72; th = .30; fl = .16
+    A = 32.0; tn = math.tan(math.radians(A)); cs = math.cos(math.radians(A)); wx, wy = 2.50, 1.72; yr = wy+wx*tn; zb, zf = -3.25, 3.20; zi = 1.72; th = .34; fl = .16
     run = (wx+.42)/cs
     roof, top = thatch("Thatch", yr, A, run, zb, zf, th, 5)
     poles, ties = lashes("Roof_poles", top, A, run, zb, zf, th, [run*.30, run*.60, run*.90])
@@ -284,8 +287,8 @@ def house_meeting():
     d = .16; z0 = zi+.10
     dw, dh = .98, 1.74
     dr, de = frame("Door_frame", dw, dh, .29, .40, d, [-.92, fl, z0]); wn, we = frame("Window_frame", .86, .74, .24, .34, d, [1.10, fl+.72, z0], over=.10); wood += [dr, wn]; shell += [de, we]
-    wood += [box("window_sill", [1.10, fl+.68, z0+.03], [1.50, .11, .26], W, round=.12), grp("End_posts", [post_v("poupou", 2.24, fl, wy+.05, .40, .13, z0, 2)], mirror="x"), box("wall_beam", [0, wy+.70, z0-.02], [2*wx-1.9, .13, .12], WL, round=.1),
-             rafter_paint("Wall_rafters", yr-.07, z0+.01, A, 2.72), box("king_post", [0, wy+1.05, z0-.02], [.20, .85, .12], W, round=.08)]
+    wood += [box("window_sill", [1.10, fl+.68, z0+.03], [1.50, .11, .26], W, round=.12), grp("End_posts", [post_v("poupou", 2.24, fl, wy+.05, .40, .13, z0, 2, line=False)], mirror="x"), box("wall_beam", [0, wy+.70, z0-.02], [2*wx-1.9, .13, .12], WL, round=.1),
+             rafter_paint("Wall_rafters", yr-.26, z0+.01, A, 2.56, w=.30), box("king_post", [0, wy+1.05, z0-.02], [.20, .85, .12], W, round=.08)]
     leaf = [box("leaf", [-.92, fl+dh/2, z0-.03], [dw+.10, dh+.04, .08], "#7a4527", round=.03), grp("planks", [box("p", [0, 0, 0], [.33, 4, 1], WD)], at=[-.92, 1, z0], mode="seam", blend=.012), box("batten", [-.92, fl+dh/2, z0+.012], [dw-.04, .11, .06], WL, round=.15, repeat=lin(1, 2, 1, 0, 1.0, 0)),
             box("pull", [-.60, fl+.90, z0+.03], [.07, .26, .10], WL, round=.4)]
     shut = [box("shutter", [1.10, fl+.72+.39, z0-.03], [.98, .84, .08], "#7a4527", round=.03), grp("planks", [box("p", [0, 0, 0], [.30, 4, 1], WD)], at=[1.10, 1, z0], mode="seam", blend=.012), box("pull", [1.38, fl+1.12, z0+.03], [.06, .22, .10], WL, round=.4)]
@@ -300,11 +303,11 @@ def house_meeting():
 
 # ---------------------------------------------------------------- storehouse
 def storehouse_pataka():
-    A = 36.0; tn = math.tan(math.radians(A)); cs = math.cos(math.radians(A)); fl = 1.42; wx = .92; wy = fl+.72; yr = wy+wx*tn; zb, zf = -1.45, 1.45; zi = .98; run = (wx+.34)/cs; th = .17
+    A = 36.0; tn = math.tan(math.radians(A)); cs = math.cos(math.radians(A)); fl = 1.30; wx = .92; wy = fl+.72; yr = wy+wx*tn; zb, zf = -1.45, 1.45; zi = .98; run = (wx+.34)/cs; th = .17
     wood, shell = [], []
     # legs: waisted posts with a wide cap no rat can pass
-    leg = lathe("leg", [0, .57, 0], [[.17, -.67], [.165, -.45], [.125, -.12], [.105, .10], [.13, .26], [.23, .36], [.31, .43], [.32, .50], [.27, .56], [.20, .60]], W)
-    wood.append(grp("Legs", [grp("leg", [leg, cyl("ring", [0, .57, 0], .155, .06, WL, round=.4), cyl("ring2", [0, .22, 0], .19, .07, WL, round=.4)], at=[.66, 0, .98])], mirror="xz"))
+    leg = lathe("leg", [0, .45, 0], [[.17, -.50], [.165, -.36], [.125, -.12], [.105, .10], [.13, .26], [.23, .36], [.31, .43], [.32, .50], [.27, .56], [.20, .60]], W)
+    wood.append(grp("Legs", [grp("leg", [leg, cyl("ring", [0, .50, 0], .150, .06, WL, round=.4), cyl("ring2", [0, .18, 0], .19, .07, WL, round=.4)], at=[.66, 0, .98])], mirror="xz"))
     wood += [box("bearer", [.66, fl-.215, 0], [.20, .17, 2.80], WM, round=.1, mirror="x"), box("ground", [0, -1, 0], [9, 2, 9], W, mode="sub"), box("floor", [0, fl-.08, .02], [2*wx+.16, .14, 2.94], W, round=.08)]
     # carved sills all round, wall planks and battens
     wood.append(grp("Side_sill", [grp("turned", [beam_h("sill", 0, 1.38, .30, .13, 0, [(.24, .58), (.86, 1.18)], mid=.06)], at=[wx+.02, fl+.13, 0], rotate=[0, 90, 0])], mirror="x"))
@@ -315,14 +318,14 @@ def storehouse_pataka():
     wood += [box("back_beam", [0, fl+.14, zb+.09], [2*wx+.1, .28, .13], W, round=.06), box("back_mid", [0, wy, zb+.09], [2*wx-.1, .11, .10], WL, round=.1), box("back_post", [0, fl+.60, zb+.09], [.14, 1.0, .09], WL, round=.1)]
     # carved front: low door, side slabs, threshold
     fr, fe = frame("Door_frame", .50, .62, .19, .25, .12, [0, fl+.10, zi+.07], over=.06); wood.append(fr); shell.append(fe)
-    wood += [grp("Epa", [post_v("epa", .70, fl, wy+.10, .34, .12, zi+.06, 1)], mirror="x"), beam_h("Paepae", fl+.05, 1.05, .36, .18, zf+.05, [(.40, .82)], mid=.23)]
+    wood += [grp("Epa", [post_v("epa", .70, fl, wy+.10, .34, .12, zi+.06, 1, line=False)], mirror="x"), beam_h("Paepae", fl+.05, 1.05, .36, .18, zf+.05, [(.40, .82)], mid=.23)]
     pf, pe = small_face("Paepae_face", .42, [0, fl-.13, zf+.12]); wood.append(pf); shell.append(pe)
     leaf = [box("leaf", [0, fl+.41, zi+.045], [.56, .66, .06], "#6a3b20", round=.05), box("rib", [0, fl+.41, zi+.08], [.44, .07, .05], WL, round=.2, repeat=lin(1, 2, 1, 0, .34, 0)), box("pull", [.13, fl+.42, zi+.09], [.055, .16, .08], WL, round=.4)]
     # roof: overlapping boards in courses, held by poles
-    m = 4; st = run/m; BK, BK2 = "#8d6a48", "#7b5a3b"
+    m = 4; st = run/m; BK, BK2 = "#a07a55", "#8a6846"
     crs = [box("bed", [run/2, .05, 0], [run-.05, .10, 2.94], BK2)]+[box(f"course{i}", [st*(i+.5)+.03, .11, .015*(-1)**i], [st+.12, .075, 2.98], BK if i % 2 else BK2, rotate=[0, 0, 6.5], round=.12) for i in range(m)]
-    for j in (0, 1): crs.append(grp(f"laps{j}", [box("l", [0, 0, 0], [st*.98, 1, .27], WD, repeat=lin(1, 1, 6, 0, 0, .54))], at=[st*(.5+j)+.05, 0, .135*j], mode="seam", blend=.012))
-    for j in (2, 3): crs.append(grp(f"laps{j}", [box("l", [0, 0, 0], [st*.98, 1, .27], WD, repeat=lin(1, 1, 6, 0, 0, .54))], at=[st*(.5+j)+.05, 0, .135*(j % 2)], mode="seam", blend=.012))
+    for j in (0, 1): crs.append(grp(f"laps{j}", [box("l", [0, 0, 0], [st*.98, 1, .27], WD, repeat=lin(1, 1, 6, 0, 0, .54))], at=[st*(.5+j)+.05, 0, .135*j], mode="seam", blend=.024))
+    for j in (2, 3): crs.append(grp(f"laps{j}", [box("l", [0, 0, 0], [st*.98, 1, .27], WD, repeat=lin(1, 1, 6, 0, 0, .54))], at=[st*(.5+j)+.05, 0, .135*(j % 2)], mode="seam", blend=.024))
     roof = [grp("Roof", [grp("turned", crs, rotate=[0, 0, -A])], at=[0, yr, 0], mirror="x"), grp("Ridge", [grp("cap", [box("cap", [.15, .0, 0], [.36, .07, 3.02], BK, round=.1)], at=[0, yr+.215, 0], rotate=[0, 0, -A])], mirror="x")]
     apex = yr+th/cs+.12
     wood.append(cyl("ridge_beam", [0, yr-.07, 0], .10, 2.86, W, axis="z"))
@@ -332,14 +335,15 @@ def storehouse_pataka():
     ah = apex-.98*tn-.36/cs+.05
     af, ae = small_face("Amo_face", .30, [.98, ah-.36, zf+.155]); wood.append(grp("Amo", [post_v("amo", .98, fl-.13, ah, .30, .14, zf+.09, 1, top=.36), af], mirror="x")); shell.append(grp("Amo_eyes", [ae], mirror="x"))
     # notched log ladder
-    x = .45; p, q = np.array([x, -.12, zf+1.02]), np.array([x, fl-.02, zf+.26]); ln = float(np.linalg.norm(q-p)); an = math.degrees(math.atan2(p[2]-q[2], q[1]-p[1]))
-    lad = grp("Ladder", [cyl("log", [0, ln/2+.08, 0], .135, ln+.30, "#8a5a36", round=.25), grp("notches", [grp("notch", [box("tread", [0, .09, .17], [.5, .20, .24], WM, rotate=[an-32, 0, 0])], repeat=lin(1, 5, 1, 0, .27, 0))], at=[0, ln/2, 0], mode="sub")], at=list(map(float, p)), rotate=[-an, 0, 0])
+    x = .45; p, q = np.array([x, -.12, zf+.86]), np.array([x, fl-.02, zf+.26]); ln = float(np.linalg.norm(q-p)); an = math.degrees(math.atan2(p[2]-q[2], q[1]-p[1]))
+    lad = grp("Ladder", [cyl("log", [0, ln/2+.08, 0], .135, ln+.30, "#8a5a36", round=.25), grp("notches", [grp("notch", [box("tread", [0, .09, .17], [.5, .20, .24], WM, rotate=[an-32, 0, 0])], repeat=lin(1, 5, 1, 0, .25, 0))], at=[0, ln/2, 0], mode="sub")], at=list(map(float, p)), rotate=[-an, 0, 0])
     wood += [grp("Ladder_set", [lad, box("ground", [0, -1, 0], [9, 2, 9], W, mode="sub")])]
     about = ("Mass: a small gabled house of planks standing on four waisted posts whose wide caps stop rats. Cut: sunk carving fields, plank lines, notches in the ladder log, finger ends of the bargeboards. Repeats: roof courses with staggered laps, battens, notches; legs mirrored xz. "
              "Added: carved sills, threshold with a face, low door with a carved surround, amo, maihi, koruru and a tekoteko on the gable. Mirror x but for the ladder.")
     tg = tags("storehouse", ["pataka", "raised storehouse", "food store", "maori storehouse", "granary", "house on stilts"], "ground", {"Wood": CARVED, "Bark": {"material": "bark"}, "Shell": TAG_EYE, "Wood_door": {"material": "lumber"}}, setting=["town"],
-              parts={"door": {"layers": ["Wood_door"], "joint": "slide", "pivot": [0, fl+.1, zi+.045], "axis": [1, 0, 0]}})
-    return about, tg, [L("Wood", wood, .62), L("Bark", roof, .9), L("Shell", shell, .25), L("Wood_door", leaf, .65)]
+              parts={"door": {"layers": ["Wood_door"], "joint": "slide", "pivot": [0, round(.95*(fl+.1), 3), round(.95*(zi+.045), 3)], "axis": [1, 0, 0]}})
+    fit = lambda n, k: [grp(n+"_all", k, size=.95)]
+    return about, tg, [L("Wood", fit("Wood", wood), .62), L("Bark", fit("Bark", roof), .9), L("Shell", fit("Shell", shell), .25), L("Wood_door", fit("Door", leaf), .65)]
 
 
 # ---------------------------------------------------------------- gateway
@@ -352,7 +356,7 @@ def gateway_carved():
     slab = [box("slab", [0, hh/2, 0], [2*bw, hh, d], W, round=.03), grp("opening", [box("hole", [0, oh/2-.30, 0], [ow, oh-.2+.6, 3], WD), S("cylinder", "head", [0, oh-.12, 0], [ow, 3, .42], WD, axis="z")], mode="sub")]
     lint = beam_h("Lintel", 2.32, 1.12, .52, d+.10, 0, [(.52, .90)], mid=.34)
     lf, le = small_face("Lintel_face", .66, [0, 1.98, d/2+.04])
-    fr = [grp("Jamb", [post_v("jamb", .775, 0, 2.05, .47, .10, d/2-.02, 1, top=.62), {**jamb_f, "at": [.775, 1.46, d/2+.02]}], mirror="x"), lint, lf]
+    fr = [grp("Jamb", [post_v("jamb", .775, 0, 2.05, .47, .10, d/2-.02, 1, top=.62, bold=.115), {**jamb_f, "at": [.775, 1.46, d/2+.02]}], mirror="x"), lint, lf]
     # figure on the lintel
     y0 = 2.58
     B = [ball("torso", [0, .66, 0], [.80, 1.00, .52], W), ball("belly", [0, .47, .08], [.74, .62, .56], W, blend=.05), ball("chest", [.20, .84, .04], [.46, .40, .50], W, blend=.05, mirror="x"),

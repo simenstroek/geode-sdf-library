@@ -207,6 +207,7 @@ def door_carved_stave():
 
 
 def window_shutter():
+    K = .86
     body = grp("frame", [box("slab", [0, .55, 0], [.94, 1.02, .42], W_), box("opening", [0, .53, 0], [.52, .62, .8], G, mode="sub"),
                          box("jambfield", [.365, .53, .21], [.13, .62, .07], G, mode="sub", mirror="xz"), box("headfield", [0, .93, .21], [.64, .12, .07], G, mode="sub", mirror="z")])
     gab = [cvx("gable", [(-.50, 1.05), (.50, 1.05), (0, 1.33)], .40, WD),
@@ -230,9 +231,9 @@ def window_shutter():
     return ("Mass: a small deep window frame under a carved gable head. Cut: the opening, sunk fields. Carved: a plait up each jamb, a twist over the head, linked rings in the gable, bosses. Added: sill and lintel; one plank shutter with iron straps, standing open.",
             tags("window", ["shuttered window", "small window", "viking window", "longhouse window", "carved window"], "opening",
                  {"Wood": OAK(), "Wood_shutter": {"material": "oak"}, "Metal_shutter": {"material": "iron"}}, setting=NS,
-                 cut={"shape": "rect", "at": [0, .11, 0], "size": [.72, .88]},
-                 parts={"shutter": {"layers": ["Wood_shutter", "Metal_shutter"], "joint": "hinge", "pivot": hinge, "axis": [0, 1, 0]}}),
-            [L("Wood", [body, *gab, *trim, *carve], .7), L("Wood_shutter", [mk("shutter", sh)], .75), L("Metal_shutter", [mk("iron", irons)], .45, .8)])
+                 cut={"shape": "rect", "at": [0, round(.11*K, 4), 0], "size": [round(.72*K, 4), round(.88*K, 4)]},
+                 parts={"shutter": {"layers": ["Wood_shutter", "Metal_shutter"], "joint": "hinge", "pivot": [round(v*K, 4) for v in hinge], "axis": [0, 1, 0]}}),
+            [L("Wood", up([body, *gab, *trim, *carve], K), .7), L("Wood_shutter", up([mk("shutter", sh)], K), .75), L("Metal_shutter", up([mk("iron", irons)], K), .45, .8)])
 
 
 RH, RD, Y0 = 1.90, 1.60, .10
@@ -240,7 +241,7 @@ RA = math.degrees(math.atan2(RH, RD)); SL = math.hypot(RH, RD)
 def slope(n, kids, **k):
     """Children in slope coordinates: x along the ridge, z down the slope from the ridge, y out of the roof. Mirrored to both sides."""
     return grp(n, [grp("turn", kids, at=[0, RH+Y0, 0], rotate=[RA, 0, 0])], mirror="z", **k)
-def roof_frame():
+def roof_frame(SL=SL):
     return [box("boards", [0, -.035, SL/2], [2.80, .07, SL], WD), box("rafter", [0, -.12, SL/2], [.12, .12, SL-.1], W_, repeat=lin(3, 1, 1, 1.15, 0, 0)),
             box("purlin", [0, -.12, SL-.16], [3.0, .13, .14], WL), box("purlin_mid", [0, -.12, SL*.45], [3.0, .13, .14], WL)]
 
@@ -275,37 +276,41 @@ def roof_shingle_section():
             [L("Wood", [frame_, *ridge, *fin], .75), L("Tile", [roof], .85)])
 
 
+def down(x, d=.085): return [grp("lower", x, at=[0, -d, 0])]
+
+
 def roof_turf_section():
     rng = np.random.default_rng(9)
+    S2 = SL-.14
     BK, SOIL, G1, G2 = "#d9ceb4", "#6e5133", "#6f8638", "#8c9c45"
-    bark = slope("bark", [box("sheet", [0, .022, SL/2-.03], [2.80, .040, SL-.04], BK),
-                          grp("tongue", [box("t", [0, 0, 0], [.19, .032, .19], BK, rotate=[0, 45, 0])], at=[0, .016, SL-.08], repeat=lin(11, 1, 1, .25, 0, 0)),
-                          box("dash", [0, .02, SL-.02], [.09, .08, .016], "#5a4634", mode="sub", repeat=lin(9, 1, 1, .30, 0, 0))])
-    soil = [box("turf", [0, .155, (SL-.20)/2], [2.76, .23, SL-.20], SOIL),
-            box("layer", [0, .12, SL-.19], [3, .022, .05], "#453220", mode="sub"), box("layer2", [0, .19, SL-.19], [3, .022, .05], "#453220", mode="sub"),
-            box("cuts", [0, .11, SL-.19], [.02, .15, .06], "#453220", mode="sub", repeat=lin(8, 1, 1, .34, 0, 0))]
+    bark = slope("bark", [box("sheet", [0, .016, S2/2-.03], [2.80, .040, S2-.04], BK),
+                          grp("tongue", [box("t", [0, 0, 0], [.19, .032, .19], BK, rotate=[0, 45, 0])], at=[0, .016, S2-.08], repeat=lin(11, 1, 1, .25, 0, 0)),
+                          box("dash", [0, .02, S2-.02], [.09, .08, .016], "#5a4634", mode="sub", repeat=lin(9, 1, 1, .30, 0, 0))])
+    soil = [box("turf", [0, .155, (S2-.20)/2], [2.76, .23, S2-.20], SOIL),
+            box("layer", [0, .12, S2-.19], [3, .022, .05], "#453220", mode="sub"), box("layer2", [0, .19, S2-.19], [3, .022, .05], "#453220", mode="sub"),
+            box("cuts", [0, .11, S2-.19], [.02, .15, .06], "#453220", mode="sub", repeat=lin(8, 1, 1, .34, 0, 0))]
     soil = slope("soil", soil)
-    g = [box("sod", [0, .29, (SL-.22)/2], [2.76, .09, SL-.22], "#5f7232", round=.4)]
+    g = [box("sod", [0, .29, (S2-.22)/2], [2.76, .09, S2-.22], "#5f7232", round=.4)]
     for j in range(7):
         for i in range(8):
             x = -1.20+i*.345+float(rng.uniform(-.06, .06))+(.08 if j % 2 else -.08)
             g.append(ball(f"l{j}{i}", [round(x, 3), .31, round(.14+j*.32+float(rng.uniform(-.05, .05)), 3)], [round(float(rng.uniform(.34, .46)), 3), round(float(rng.uniform(.10, .17)), 3), .40], G1 if rng.random() < .6 else G2))
     for i in range(44):
-        x = float(rng.uniform(-1.28, 1.28)); z = float(rng.uniform(.06, SL-.55)); hh = float(rng.uniform(.13, .24))
-        g.append(lathe(f"tuft{i}", [round(x, 3), .32, round(z, 3)], [[.05, 0], [.032, round(hh*.5, 3)], [.006, round(hh, 3)]], G2 if i % 2 else "#a0a850", rotate=[round(float(rng.uniform(-60, -25)), 1), 0, round(float(rng.uniform(-18, 18)), 1)]))
-    g.append(box("clip", [0, 0, SL/2], [2.76, 3, SL+2], G1, mode="intersect"))
+        x = float(rng.uniform(-1.28, 1.28)); z = float(rng.uniform(.06, S2-.55)); hh = float(rng.uniform(.13, .24))
+        g.append(lathe(f"tuft{i}", [round(x, 3), .32, round(z, 3)], [[.05, 0], [.032, round(hh*.5, 3)], [.013, round(hh, 3)]], G2 if i % 2 else "#a0a850", rotate=[round(float(rng.uniform(-60, -25)), 1), 0, round(float(rng.uniform(-18, 18)), 1)]))
+    g.append(box("clip", [0, 0, S2/2], [2.76, 3, S2+2], G1, mode="intersect"))
     grass = [slope("grass", g), cyl("ridge_sod", [0, RH+Y0+.33, 0], .15, 2.76, "#5f7232", axis="x", round=.3),
              grp("ridge_lumps", [ball("l", [0, 0, 0], [.42, .24, .36], G1)], at=[0, RH+Y0+.38, 0], repeat=lin(8, 1, 1, .33, 0, 0))]
-    wood = slope("frame", roof_frame()+[cyl("turf_log", [0, .19, SL-.11], .095, 3.0, WL, axis="x", round=.15),
-                        box("hook", [0, .09, SL-.015], [.09, .24, .06], WD, round=.3, repeat=lin(4, 1, 1, .80, 0, 0)),
-                        box("hook_foot", [0, .0, SL-.07], [.09, .08, .16], WD, round=.3, repeat=lin(4, 1, 1, .80, 0, 0)),
-                        grp("verge", [box("b", [1.44, .09, SL/2], [.12, .42, SL-.06], W_), box("line", [1.50, .20, SL/2], [.05, .03, SL+.1], G, mode="sub"),
-                                      box("line2", [1.50, -.03, SL/2], [.05, .03, SL+.1], G, mode="sub"), cyl("peg", [1.50, .085, SL/2], .035, .05, WL, axis="x", round=.4, repeat=lin(1, 1, 6, 0, 0, .40))], mirror="x")])
+    wood = slope("frame", roof_frame(S2)+[cyl("turf_log", [0, .19, S2-.11], .095, 3.0, WL, axis="x", round=.15),
+                        box("hook", [0, .09, S2-.015], [.09, .24, .06], WD, round=.3, repeat=lin(4, 1, 1, .80, 0, 0)),
+                        box("hook_foot", [0, .0, S2-.07], [.09, .08, .16], WD, round=.3, repeat=lin(4, 1, 1, .80, 0, 0)),
+                        grp("verge", [box("b", [1.44, .09, S2/2], [.12, .42, S2-.06], W_), box("line", [1.50, .20, S2/2], [.05, .03, S2+.1], G, mode="sub"),
+                                      box("line2", [1.50, -.03, S2/2], [.05, .03, S2+.1], G, mode="sub"), cyl("peg", [1.50, .085, S2/2], .035, .05, WL, axis="x", round=.4, repeat=lin(1, 1, 6, 0, 0, .40))], mirror="x")])
     ends = [grp("ridge_end", [cyl("e", [1.44, RH+Y0+.24, 0], .21, .12, W_, axis="x", round=.15), cyl("r", [1.50, RH+Y0+.24, 0], .12, .05, G, axis="x", mode="sub"), ball("boss", [1.485, RH+Y0+.24, 0], [.07, .12, .12], WL)], mirror="x")]
     return ("Mass: two roof slopes, 3 m along the ridge: boards, birchbark sheets with their edge showing at the eave, a thick layer of turf and lumpy grass, a turf log along each eave held by wooden hooks, verge boards. Flat ends.",
             tags("roof", ["turf roof", "grass roof", "sod roof", "longhouse roof", "viking roof"], "roof",
                  {"Wood": M("oak"), "Bark": M("birchbark"), "Turf": M("soil"), "Grass": M("grass")}, setting=NS),
-            [L("Wood", [wood, *ends], .75), L("Bark", [bark], .7), L("Turf", [soil], .95), L("Grass", grass, .95)])
+            [L("Wood", down([wood, *ends]), .75), L("Bark", down([bark]), .7), L("Turf", down([soil]), .95), L("Grass", down(grass), .95)])
 
 
 def column_stave():
@@ -470,6 +475,12 @@ def stone_rune_picture():
             box("back_a", [-.5, 2.35, -.28], [1.6, .9, .3], ST, mode="sub", rotate=[-16, 14, 20]),
             box("back_b", [.55, .55, -.30], [1.0, 1.4, .3], ST, mode="sub", rotate=[6, -18, -8]),
             box("back_c", [.0, 1.45, -.34], [2.2, .7, .3], ST, mode="sub", rotate=[9, 6, -30]),
+            box("back_d", [-.75, .7, -.28], [.9, 1.6, .3], ST, mode="sub", rotate=[0, 28, -6]),
+            box("back_e", [.75, 1.9, -.29], [.8, 1.2, .3], ST, mode="sub", rotate=[4, -26, 14]),
+            box("back_f", [.1, 2.0, -.31], [.9, .5, .3], ST, mode="sub", rotate=[-8, -8, -22]),
+            box("back_g", [-.25, .25, -.30], [1.0, .6, .3], ST, mode="sub", rotate=[-14, 8, 12]),
+            box("side_r", [.83, 1.30, 0], [.3, .45, 1], ST, mode="sub", rotate=[0, 0, -24]),
+            box("top_l", [-.62, 2.58, 0], [.5, .3, 1], ST, mode="sub", rotate=[0, 0, 40]),
             box("foot", [0, -.5, 0], [3, 1, 2], ST, mode="sub")]
     foot = [box("socket", [0, .07, 0], [1.34, .14, .58], STONE_D, round=.35), ball("rock_l", [-.60, .09, .16], [.34, .20, .28], STONE), ball("rock_r", [.56, .08, -.18], [.40, .19, .30], STONE_D)]
     def bar_(n, a, b, w, c=RL, d=.05, zz=z): 
