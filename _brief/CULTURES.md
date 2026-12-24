@@ -54,5 +54,8 @@ Red-brown wood #7a4a2c, pale wood #b98d5a, dark wood #4a2f20, bamboo #a8a35a, st
 ## Limits
 Touch only your own type folders, your script and `_scratch/<batch>/`. Do not promote, commit, push, change shared tools, edit `vocab.json`, run `elo.py`, start agents or call advisor. Run one build at a time. Be economical: do not reread files or print whole specs.
 
+## Last check before the report
+Run `python tools/gates.py <type dir>:cNN ...` over ALL your final candidates (it reads the build results). Fix every FAIL (floating bits, size outside the limits, changed after its last build) and run it again until it says all pass. Never write "passes gates" without this.
+
 ## Report (at most 10 lines)
 Per type: `<dir>:cNN`, primitive count, what is still weak. Then any `missing word:` for `vocab.json`. A type that you could not get right after 4 looks: say so plainly.

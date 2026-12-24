@@ -96,7 +96,7 @@ def temple_step():
     def panel(n, at, yaw=0, **k): return grp(n, [box("field", [0, 0, .10], [.92, .52, .30], DK, mode="sub")], at=at, rotate=[-9 if not yaw else 0, yaw, 0], **k)
     disc = lambda n, x, z, y, yaw, **k: grp(n, [box("plaque", [0, 0, 0], [.94, .56, .16], C2, round=.12), box("sunk", [0, 0, .08], [.80, .42, .07], DK, mode="sub"), cyl("ring", [0, 0, .02], .185, .15, C2, axis="z", round=.1), cyl("ring_cut", [0, 0, .10], .125, .08, DK, axis="z", mode="sub"), cyl("boss", [0, 0, .03], .065, .14, C2, axis="z", round=.3),
                                                 box("bar", [.305, 0, .02], [.075, .34, .13], C2, mirror="x")], at=[x, y, z], rotate=[-8.5, yaw, 0], **k)
-    base += [disc("plaque_front", 1.50, .925, 1.24, 0, mirror="x"), grp("plaques_side", [disc("plaque_a", 2.095, -1.55, 1.24, 90), disc("plaque_b", 2.095, .02, 1.24, 90)], mirror="x")]
+    base += [disc("plaque_front", 1.50, .925, 1.24, 0, mirror="x"), disc("plaque_back", 1.15, -2.445, 1.24, 180, mirror="x"), grp("plaques_side", [disc("plaque_a", 2.095, -1.55, 1.24, 90), disc("plaque_b", 2.095, .02, 1.24, 90)], mirror="x")]
     # stair
     n = 8; rise = 1.94/n; run = .235; z0 = .98
     steps = [box(f"step{i}", [0, rise*(n-1-i)/2+.0, z0+run*(i+.5)-.10], [1.44, rise*(n-1-i), run+.24], C if i % 2 else C2, round=.03) for i in range(n-1)]
@@ -190,7 +190,7 @@ def spout_lion():
     return ("Mass: a square block with a round sunk field; a lion's head of blended masses (cranium, cheeks, muzzle, whisker pads, brows, jaw). Cut: open mouth as one wedge with a bored throat for the water, eye sockets, nostrils, whisker, forehead and cheek lines draped on the surface, a gutter down the tongue. "
             "Repeats: two rows of curled mane locks round the head. Added: fangs, teeth, lids, eyeballs, round ears. Mirror x. Flat back at z 0.",
             tags("spout", ["lion head", "lion spout", "fountain head", "gargoyle", "wall fountain", "stone lion"], "wall", {"Stone": {"material": "limestone", "finish": ["carved"], "condition": ["chipped"]}}, depicts="lion", setting=["town", "garden"],
-                 sockets={"spout": {"for": "water", "at": [0, Hc-.150, T+.26], "dir": [0, -.35, .94], "size": .06}}), [L("Stone", whole, .82)])
+                 sockets={"spout": {"for": "water", "at": [0, Hc-.128, T+.26], "dir": [0, -.35, .94], "size": .06}}), [L("Stone", whole, .82)])
 
 
 # ---------------------------------------------------------------- serpent spout

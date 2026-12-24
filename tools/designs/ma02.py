@@ -434,7 +434,7 @@ def arch_handle(n, x, y, z, rise, cols, r=.0105, off=.0078, lean=0):
         tx, ty = math.sin(a), math.cos(a)*(rise/x)*.8; l = math.hypot(tx, ty) or 1
         return (px, y+rise*s, z+lean*s), (0, 0, 1), (-ty/l, tx/l, 0)
     return twist(n, path, off, r, 8, cols)
-KF = {"material": "fibre"}
+KF = {"material": "flax"}
 
 def kete_plain():
     a, b, c, H = .235, .115, .030, .27; C1, C2, CD, CR = "#d2b86e", "#b0954f", "#76602f", "#d6bd7c"
