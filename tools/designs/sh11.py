@@ -336,10 +336,12 @@ def masonry(n, x0, x1, y0, y1, th, seed, h=.36, wmin=.4, wmax=.75, rd=.22, gap=.
             kids.append(bx(f"{n}{i}_{j}", x+gap/2, x+w-gap/2, a+gap/2, b-gap/2, -th/2, th/2, rng.choice(TN), rd)); x += w; j += 1
     return grp(n, kids, **k)
 def turned_(n, a, kids, at=(0, 0, 0), **k): return grp(n, kids, at=at, rotate=[0, a, 0], **k)
-def paving(n, x0, x1, z0, z1, y0, y1, nx, nz, seed, gap=.025):
-    rng = random.Random(seed); wx = (x1-x0)/nx; wz = (z1-z0)/nz
-    return grp(n, [bx("bed", x0+.02, x1-.02, y0, y1-.03, z0+.02, z1-.02, SJ)]+[bx(f"p{i}_{j}", x0+wx*i+gap/2, x0+wx*(i+1)-gap/2, y0, y1-rng.uniform(0, .012), z0+wz*j+gap/2, z0+wz*(j+1)-gap/2, rng.choice(TN), .08)
-                                                                                                 for i in range(nx) for j in range(nz)])
+def paving(n, x0, x1, z0, z1, y0, y1, nx, nz, seed, gap=.03):
+    """One slab with the joints cut into its top and edges, staggered by row."""
+    wx = (x1-x0)/nx; wz = (z1-z0)/nz; rng = random.Random(seed)
+    cut = [box(f"gx{j}", R([(x0+x1)/2, y1, z0+wz*j]), R([x1-x0+.1, .08, gap]), SJ, mode="sub") for j in range(1, nz)]
+    cut += [box(f"gz{j}_{i}", R([x0+wx*(i+(.5 if j % 2 else 0)), y1-.06, z0+wz*(j+.5)]), R([gap, .2, wz]), SJ, mode="sub") for j in range(nz) for i in range(1, nx) if j in (0, nz-1) or (i+j) % 2 == 0]
+    return grp(n, [bx("slab", x0, x1, y0, y1, z0, z1, rng.choice(TN[:3]), .03)]+cut)
 
 
 def quatre(n, half, z0, z1, c, shrink=0.0, **k):
@@ -360,21 +362,20 @@ def leafset(n, ang, inner, ln, w, z, c, d, side=True, rib=None):
 
 @design("architecture/carvings/medallion_tile")
 def medallion_tile():
-    BL, BL2, WH = "#2f4f8f", "#3b62a8", "#e9e3cf"; h = .40
+    BL, BL2, WH = "#3c62ab", "#5a82c6", "#eee8d4"; h = .40
     k = [quatre("rim", h, -.03, .03, BL), quatre("field", h, -.02, .045, WH, .035), quatre("line", h, -.02, .050, BL, .065), quatre("field2", h, -.02, .055, WH, .082)]
     k += [leafset(f"long{a}", a, .075, .235, .048, .057, BL, .03, rib=BL2) for a in (0, 90, 180, 270)]
     k += [leafset(f"short{a}", a, .075, .185, .038, .054, BL2, .026, side=True) for a in (45, 135, 225, 315)]
     k += [cyl("hub", [0, 0, .062], .105, .035, BL, axis="z", round=.2), cyl("ring", [0, 0, .075], .076, .03, WH, axis="z", round=.2), cyl("eye", [0, 0, .085], .052, .03, BL, axis="z", round=.3),
           grp("dots", [ball("d", [0, 0, 0], [.022, .022, .02], WH)], at=[0, 0, .1], repeat=rad(8, .033, "z")), ball("pip", [0, 0, .102], [.034, .034, .026], BL2)]
-    k += [box(f"joint{i}", R([0, 0, 0]), R([.008, 1.2, .2]), "#c9c1aa", mode="seam", blend=.008, chamfer=True, rotate=[0, 0, a]) for i, a in enumerate((22, -68))]
-    about = "Mass: a flat quatrefoil tile panel, square with a round lobe on each side. Added: a blue border and inner line on white, a raised star flower of four long and four short pointed leaves round a ringed boss. Cut: two tile joints."
+    about = "Mass: a flat quatrefoil tile panel, square with a round lobe on each side. Added: a blue border and inner line on white, a raised star flower of four long and four short pointed leaves round a ringed boss."
     return about, tags("medallion", ["tile medallion", "talavera plaque", "quatrefoil tile", "wall tile", "azulejo"], "wall", {"Tile": M("ceramic", finish=["glazed"])}, **TOWN), [L("Tile", [grp("all", k, at=[0, h, 0])], .28)]
 
 
 @design("architecture/carvings/window_quatrefoil")
 def window_quatrefoil():
     h = .50
-    k = [quatre("back", h, -.06, .02, SC), grp("rim", [quatre("o", h, .0, .10, SCL), quatre("i", h, -.1, .2, SCL, .045, mode="sub")]),
+    k = [quatre("back", h, -.06, .02, SCD), grp("rim", [quatre("o", h, .0, .10, SCL), quatre("i", h, -.1, .2, SCL, .045, mode="sub")]),
          grp("rim2", [quatre("o", h, .0, .065, SC, .07), quatre("i", h, -.1, .2, SC, .10, mode="sub")])]
     k += [leafset(f"long{a}", a, .09, .28, .058, .03, SCL, .08, rib=SCD) for a in (0, 90, 180, 270)]
     k += [leafset(f"short{a}", a, .09, .22, .046, .025, SCL, .065, rib=SCD) for a in (45, 135, 225, 315)]
@@ -391,17 +392,17 @@ def niche_shell():
         return grp(n, [cyl("o", R([0, spring, (z0+z1)/2]), ro, z1-z0, c, axis="z", round=.06), cyl("i", R([0, spring, (z0+z1)/2]), ri, 1, c, axis="z", mode="sub"),
                        bx("low", -1, 1, spring-1, spring, -1, 1, c, mode="sub")])
     k = [bx("back", -.33, .33, .36, spring, -.02, .05, SC), cyl("tymp", [0, spring, .015], .33, .07, SC, axis="z"),
-         arc("arch", outer, ow+.02, -.02, .17, SCL), arc("arch_lip", outer+.012, outer-.035, .1, .20, SC), arc("arch_in", ow+.06, ow+.02, .1, .195, SCL),
-         grp("jambs", [bx("jamb", ow, .35, .40, spring-.06, -.02, .14, SCL, .02), grp("panel", [bx("p", .28, .32, .46, .73, .125, .2, SCD)], mode="sub"),
-                       bx("impost", ow-.015, .385, spring-.065, spring-.02, -.02, .19, SC, .1), bx("impost_top", ow-.025, .40, spring-.025, spring+.015, -.02, .21, SCL, .15),
-                       bx("foot", ow-.01, .37, .40, .45, -.02, .165, SC, .15)], mirror="x")]
+         arc("arch", outer, ow+.02, -.02, .23, SCL), arc("arch_lip", outer+.012, outer-.035, .15, .26, SC), arc("arch_in", ow+.06, ow+.02, .15, .255, SCL),
+         grp("jambs", [bx("jamb", ow, .35, .40, spring-.06, -.02, .22, SCL, .02), grp("panel", [bx("p", .28, .32, .46, .73, .205, .3, SCD)], mode="sub"),
+                       bx("impost", ow-.015, .385, spring-.065, spring-.02, -.02, .27, SC, .1), bx("impost_top", ow-.025, .40, spring-.025, spring+.015, -.02, .29, SCL, .15),
+                       bx("foot", ow-.01, .37, .40, .45, -.02, .245, SC, .15)], mirror="x")]
     ribs = []
     for i in range(9):
         a = -80+20*i; s_, c_ = math.sin(math.radians(a)), math.cos(math.radians(a))
-        ribs += [grp(f"flute{i}", [ball("f", [0, .14, 0], [.075, .215, .085], SCL), ball("scallop", [0, .228, .0], [.082, .07, .095], SCL)], at=R([0, spring+.015, .072]), rotate=[0, 0, -a])]
-    ribs += [cyl("hinge", [0, spring+.015, .09], .062, .08, SCL, axis="z", round=.4), bx("under", -.3, .3, spring-.02, spring+.02, -.02, .15, SC, .1)]
+        ribs += [grp(f"flute{i}", [ball("f", [0, .14, 0], [.075, .215, .085], SCL), ball("scallop", [0, .228, .0], [.082, .07, .095], SCL)], at=R([0, spring+.015, .10]), rotate=[0, 0, -a])]
+    ribs += [cyl("hinge", [0, spring+.015, .13], .062, .08, SCL, axis="z", round=.4), bx("under", -.3, .3, spring-.02, spring+.02, -.02, .20, SC, .1)]
     half = lambda n, y0, y1, r, c, rd=.1: grp(n, [cyl("d", R([0, (y0+y1)/2, .04]), r, y1-y0, c, round=rd), bx("cut", -1, 1, y0-1, y1+1, -1, -.02, c, mode="sub")])
-    bowl = [[0, .06], [.05, .075], [.09, .11], [.17, .15], [.26, .21], [.31, .27], [.32, .30], [0, .30]]
+    bowl = [[0, .06], [.05, .075], [.09, .11], [.17, .15], [.26, .21], [.31, .27], [.32, .30], [0, .301]]
     shelf = [half("shelf", .34, .41, .385, SCL, .25), half("shelf_low", .30, .345, .35, SC, .2),
              grp("corbel", [lathe("bowl", [0, 0, .02], bowl, SC), grp("gadroons", [ball("g", [0, 0, 0], [.055, .20, .06], SCL, rotate=[0, 0, 0])], at=[0, .2, .02]) if False else
                             grp("gadroons", [grp(f"g{i}", [ball("g", [0, .205, .205], [.066, .185, .055], SCL, rotate=[42, 0, 0])], at=[0, 0, .02], rotate=[0, -80+32*i, 0]) for i in range(6)]),
@@ -413,8 +414,8 @@ def niche_shell():
 
 @design("architecture/fences/balustrade_stone_la")
 def balustrade_stone_la():
-    vase = [[0, .235], [.085, .235], [.085, .255], [.05, .275], [.06, .29], [.055, .305], [.072, .33], [.098, .37], [.108, .41], [.10, .45], [.075, .50], [.052, .56], [.042, .64], [.043, .70], [.05, .74],
-            [.072, .76], [.072, .78], [.05, .795], [.06, .815], [.085, .83], [.085, .85], [0, .85]]
+    vase = [[0, .235], [.085, .236], [.085, .255], [.05, .275], [.06, .29], [.055, .305], [.072, .33], [.098, .37], [.108, .41], [.10, .45], [.075, .50], [.052, .56], [.042, .64], [.043, .70], [.05, .74],
+            [.072, .76], [.072, .78], [.05, .795], [.06, .815], [.085, .83], [.085, .85], [0, .851]]
     k = [bx("base", -1, 1, 0, .10, -.17, .17, SC), bx("base_top", -1, 1, .095, .15, -.14, .14, SCL), bx("rail_bed", -1, 1, .945, .985, -.12, .12, SC), bx("rail", -1, 1, .98, 1.07, -.16, .16, SCL), bx("rail_lip", -1, 1, 1.065, 1.10, -.135, .135, SC)]
     for i, x in enumerate((-.8, -.4, 0, .4, .8)):
         k += [bx(f"die{i}", x-.11, x+.11, .145, .245, -.11, .11, SC, .06), lathe(f"vase{i}", [x, 0, 0], vase, SCL), bx(f"cap{i}", x-.105, x+.105, .845, .95, -.105, .105, SC, .06)]
@@ -450,8 +451,8 @@ def parapet_curved():
 @design("architecture/buildings/temple_warriors_porch")
 def temple_warriors_porch():
     k = [paving("floor", -3.1, 3.1, -1.9, 1.9, 0, .34, 10, 6, 3),
-         masonry("back", -2.85, 2.85, .33, 3.55, .5, 11, .36, .45, .8, at=[0, 0, -1.45]),
-         grp("sides", [turned_("t", 90, [masonry("side", -.62, .62, .33, 3.55, .48, 12, .36, .35, .6)], at=[2.6, 0, -.65])], mirror="x")]
+         masonry("back", -2.85, 2.85, .33, 3.55, .5, 11, .46, .7, 1.1, at=[0, 0, -1.45]),
+         grp("sides", [turned_("t", 90, [masonry("side", -.62, .62, .33, 3.55, .48, 12, .46, .5, .9)], at=[2.6, 0, -.65])], mirror="x")]
     def helix(cx, cz):
         pts = []
         n = 44
@@ -494,7 +495,7 @@ def court_benches():
     k = [paving("floor", -2.3, 2.3, -2.3, 2.3, 0, .30, 6, 6, 13)]
     def side(n, seed, x0, x1):
         """One wall with its benches along x, facing +z, back face at z = 0."""
-        g = [masonry("wall", x0, x1, .28, 1.95, .42, seed, .34, .4, .72, at=[0, 0, .21]), bx("cope", x0, x1, 1.93, 2.12, -.04, .50, SCL, .08),
+        g = [masonry("wall", x0, x1, .28, 1.95, .42, seed, .42, .6, 1.0, at=[0, 0, .21]), bx("cope", x0, x1, 1.93, 2.12, -.04, .50, SCL, .08),
              bx("band", x0, x1, 1.78, 1.86, .36, .47, SC, .1)]
         for i, x in enumerate((-1.3, -.2, .9, 1.85)):
             g += [bx(f"panel{i}", x-.40, x+.40, .98, 1.72, .38, .47, SCL, .04), grp(f"sunk{i}", [bx("s", x-.30, x+.30, 1.08, 1.62, .435, .55, SCD)], mode="sub")]
@@ -562,19 +563,19 @@ def gate_inca():
 
 @design("architecture/buildings/house_inca_thatch")
 def house_inca_thatch():
-    A = 48; ta = math.tan(math.radians(A)); hw, hd, eave = 2.25, 1.65, 2.55; th = .42; apex = eave+hd*ta
-    def wall_(n, x0, x1, seed, **kw): return masonry(n, x0, x1, 0, eave, th, seed, .30, .30, .55, .20, .025, **kw)
+    A = 48; ta = math.tan(math.radians(A)); hw, hd, eave = 2.25, 1.65, 2.95; th = .42; apex = eave+hd*ta
+    def wall_(n, x0, x1, seed, **kw): return masonry(n, x0, x1, 0, eave, th, seed, .42, .5, .85, .20, .028, **kw)
     front = grp("front", [wall_("fw", -hw, hw, 61), grp("door_cut", [trap("h", 1.04, .82, -.1, 1.92, 1.0, SJ)], at=[.25, 0, 0], mode="sub"),
                           bx("lintel", -.42, .92, 1.90, 2.16, -th/2-.04, th/2+.04, SCL, .15), bx("sill", -.3, .8, 0, .09, -th/2-.05, th/2+.1, SCD, .2)], at=[0, 0, hd-th/2])
-    k = [front, grp("back", [wall_("bw", -hw, hw, 62)], at=[0, 0, -hd+th/2])]
+    k = [front, grp("back", [wall_("bw", -hw, hw, 62)], at=[0, 0, -hd+th/2]), bx("inside_shade", -.5, 1.0, .02, 2.05, -hd+th-.02, -hd+th+.012, "#34312b")]
     for s, seed in ((1, 63), (-1, 64)):
         wl = hd-th+.06
-        gable = [masonry("gw", -hd, hd, 0, apex+.1, th-.02, seed, .30, .30, .55, .20, .025),
+        gable = [masonry("gw", -hd, hd, 0, apex+.1, th-.02, seed, .42, .5, .85, .20, .028),
                  grp("shape", [bx("low", -hd, hd, -.1, eave, -1, 1, SJ), trap("tri", 2*hd, .04, eave-.001, apex, 2, SJ)], mode="intersect"),
                  grp("win", [trap("w", .40, .30, 1.35, 1.95, 1.0, SJ)], mode="sub"), bx("wlintel", -.33, .33, 1.93, 2.08, -th/2-.03, th/2+.03, SCL, .2), bx("wsill", -.29, .29, 1.25, 1.36, -th/2-.05, th/2+.05, SCD, .2),
                  grp("loft", [trap("w", .26, .20, 2.90, 3.35, 1.0, SJ)], mode="sub"), bx("llintel", -.23, .23, 3.33, 3.45, -th/2-.03, th/2+.03, SCL, .2)]
         k.append(turned_(f"gable{s}", 90*s, [grp(f"g{s}", gable)], at=[s*(hw-th/2), 0, 0]))
-    run = (hd+.42)/math.cos(math.radians(A))
+    run = (hd+.24)/math.cos(math.radians(A))
     roof, top = thatch("Thatch", apex+.02, A, run, -hw-.30, hw+.30, .28, 7, .22)
     straw = [turned_("ridge_along_x", 90, roof)]
     rng = random.Random(8)
@@ -582,7 +583,7 @@ def house_inca_thatch():
     ex, ey = run*math.cos(math.radians(A)), apex+.02-run*math.sin(math.radians(A))
     for i in range(27):
         x = -hw-.24+(2*hw+.48)*i/26
-        fr.append(box(f"tuft{i}", R([x, ey+rng.uniform(-.02, .06), ex+.09]), R([.15, rng.uniform(.26, .40), .09]), "#b8965a" if i % 2 else "#cba968", cone=.55, rotate=[180-28, 0, rng.uniform(-9, 9)]))
+        fr.append(box(f"tuft{i}", R([x, ey+rng.uniform(-.02, .06), ex+.09]), R([.15, rng.uniform(.18, .28), .09]), "#b8965a" if i % 2 else "#cba968", cone=.55, rotate=[180-28, 0, rng.uniform(-9, 9)]))
     straw.append(grp("fringe", fr, mirror="z"))
     about = ("Mass: a small house of fitted stones with two steep gables, a thick thatch roof with its ridge along the front. Cut: a trapezoid door with a stone lintel, niche windows in the gables. Added: a ragged straw fringe at both eaves. Empty inside.")
     return about, tags("house", ["inca house", "thatched house", "stone hut", "andean house", "village house", "cottage"], "ground",
