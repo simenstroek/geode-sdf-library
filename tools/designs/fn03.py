@@ -170,7 +170,7 @@ def rack_fish_hanging():
     about = ("Mass: two crossed pairs of peeled poles carrying a ridge pole, lashed at the crossings. Added: five whole fish hung by the tail on cord loops, "
              "each a lens-shaped body with a dark back, forked tail, gill line and eye.")
     return about, tags("rack", ["fish rack", "fish drying rack", "smoking rack", "hanging fish", "salmon rack"], "ground",
-                       {"Wood": M("log"), "Rope": M("rope"), "Fish": M("fish_flesh")}, setting=["camp", "fishing"]), \
+                       {"Wood": M("log"), "Rope": M("rope"), "Fish": M("fish_flesh")}, setting=["camp"]), \
         [L("Wood", wood, .75), L("Rope", ropes, .9), L("Fish", fish, .4)]
 
 
@@ -188,7 +188,7 @@ def rack_fish_grill():
     about = ("Mass: a low platform: four forked-off posts, two long rails and two end poles lashed to them, eight thin grill sticks laid across. "
              "Added: four split salmon lying open on the sticks, pink flesh with spine and rib cuts, silver skin edge.")
     return about, tags("rack", ["drying platform", "fish grill", "fish drying rack", "smoking rack", "salmon grill"], "ground",
-                       {"Wood": M("log"), "Rope": M("rope"), "Fish": M("fish_flesh")}, setting=["camp", "fishing"]), \
+                       {"Wood": M("log"), "Rope": M("rope"), "Fish": M("fish_flesh")}, setting=["camp"]), \
         [L("Wood", wood, .75), L("Rope", ropes, .9), L("Fish", fish, .45)]
 
 
@@ -224,7 +224,7 @@ def rope_cedar():
         tip = e+d*.015+dd*.068; tip[1] = .0105
         out.append(spl(f"fray{i}", [(*(e+d*.012), .0125), (*tip, .0105)], C1 if i % 2 else C2))
     about = "Mass: one two-strand laid cedar-bark rope wound in a loose coil of seven turns, stacked unevenly. Added: its free end trailing to the floor, whipped and frayed."
-    return about, tags("rope", ["rope coil", "cedar rope", "coil of rope", "cordage"], "ground", {"Rope": M("rope")}, setting=["camp", "fishing"]), [L("Rope", out, .95)]
+    return about, tags("rope", ["rope coil", "cedar rope", "coil of rope", "cordage"], "ground", {"Rope": M("rope")}, setting=["camp"]), [L("Rope", out, .95)]
 
 
 def rim_twist(n, y, R, r, c, c2, turns):

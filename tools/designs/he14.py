@@ -110,7 +110,7 @@ def helmet_mail():
     on = lambda a, y, r, d=.156: (d*sind(a), y, d*cosd(a), r)
     bw = [on(0, .278, .0130), on(9, .291, .0135), on(21, .3055, .0140), on(35, .3040, .0135), on(49, .2880, .0120), on(61, .2660, .0100)]
     brows = grp("brows", [spl("brow", bw, B, 0, mirror="x"), box("hatch", [0, .30, .155], [.0045, .1, .016], BD, mode="sub", repeat=lin(15, 1, 1, .0135))])
-    comb = grp("comb", [dome("ridge", .017, B), box("strip", [0, .4, 0], [.0145, 1, 1], B, mode="intersect", blend=.002), box("above_band", [0, .5+.312, 0], [1, 1, 1], B, mode="intersect"),])
+    comb = grp("comb", [dome("ridge", .017, B), dome("hollow", -.005, B, mode="sub"), box("strip", [0, .4, 0], [.0145, 1, 1], B, mode="intersect", blend=.002), box("above_band", [0, .5+.312, 0], [1, 1, 1], B, mode="intersect"),])
     knob = lathe("knob", [0, Y0+HD+.030, 0], [[.030, -.024], [.026, -.014], [.014, -.004], [.013, .001], [.019, .008], [.017, .017], [.007, .026], [0, .032]], B)
     # mail: one slanted link repeated round the head for each row, leaning the other way in the next
     rc = lambda y: .1440+.0085*(1-y/.29)+.042*(max(0, 1-y/.24))**2.2
@@ -204,8 +204,8 @@ def saddle():
     jock = sheet("jockey", .3060, .2650, (-.325, .105, .520, (-.040, .590, .165)), LL)
     surf = lambda r, y: (r if y < Y else math.sqrt(r*r-(y-Y)**2)); lean = lambda r, y: 0 if y < Y else math.degrees(math.asin((y-Y)/r))
     horse = barrel("horse", R0+.012, LD, mode="sub")
-    seat = grp("seat_body", [box("loaf", [0, .752, -.085], [.360, .150, .440], LL, round=.75), ball("cantle", [0, .800, -.292], [.410, .290, .100], LL, rotate=[-24, 0, 0], blend=.035),
-                             ball("dish", [0, .960, -.090], [.372, .400, .440], LL, mode="sub", blend=.022), box("seat_line", [0, .74, .062], [.5, .4, .004], LD, mode="seam", blend=.0045), horse])
+    seat = grp("seat_body", [box("loaf", [0, .770, -.085], [.360, .150, .440], LL, round=.75), ball("cantle", [0, .800, -.292], [.410, .290, .100], LL, rotate=[-24, 0, 0], blend=.035),
+                             ball("dish", [0, .990, -.090], [.372, .400, .440], LL, mode="sub", blend=.022), box("seat_line", [0, .74, .062], [.5, .4, .004], LD, mode="seam", blend=.0045), horse])
     roll = [(.206*cosd(a), .800+.150*sind(a)*cosd(24), -.297-.150*sind(a)*sind(24), .0185) for a in (-14, 8, 30, 52, 72, 90)]
     roll = [spl("cantle_roll", [roll[-1] if i == 5 else p for i, p in enumerate(roll)], LX, .004, mirror="x")]; roll[0]["points"][-1][0] = 0
     # fenders, tooled
@@ -215,7 +215,7 @@ def saddle():
     def scroll(z, y, r, hand, a0, x, turns=1.25, c=LD, lead=()):
         q = spiral(z, y, r, r*.22, turns, a0, hand, 9); return spl("scroll", [(x+.0045, b, a, .0105) for a, b in [*lead, *q]], c, .002, mode="sub")
     fz, fx = -.034, .291
-    FO = lambda d: [(-.146+d, .275+d*.6), (-.110+d*.6, .222+d), (.042-d*.6, .222+d), (.078-d, .275+d*.6), (.046-d, .600), (-.114+d, .600)]
+    FO = lambda d: [(-.146+d, .275+d*.6), (-.110+d*.6, .222+d), (.042-d*.6, .222+d), (.078-d, .275+d*.6), (.050-d, .505), (-.118+d, .505)]
     ln = side12("line", [poly("p", FO(.017), 1, LD, soft=.012)]); ln.update(mode="seam", blend=.0042)
     X1 = .0115
     fender = grp("fender", [side12("plate", [poly("p", FO(0), .023, LX, soft=.02)]), ln, tool(fz, .322, .056, X1),
@@ -223,10 +223,10 @@ def saddle():
     # straps
     def strap(n, z, y0, y1, x, c, w=.042):
         return grp(n, [side12("strap", [poly("p", [(-w/2, y0+.03), (0, y0), (w/2, y0+.03), (w/2, y1), (-w/2, y1)], .019, c, soft=.003)]), cyl("hole", [0, 0, 0], .0062, .1, LD, axis="x", mode="sub") if 0 else grp("holes", [cyl("hole", [0, 0, 0], .0060, .1, LD, axis="x")], at=[0, y0+.085, 0], repeat=lin(1, 3, 1, 0, .034, 0), mode="sub")], at=[x, 0, z], mirror="x")
-    straps = [strap("latigo", .122, .130, .500, .286, LL), strap("billet", -.215, .175, .560, .288, LL)]
+    straps = [strap("latigo", .122, .130, .500, .286, LL), strap("billet", -.215, .175, .530, .288, LL)]
     def strings(n, z, y, x, l, sp):
         return [spl(f"{n}{i}", [(x-.004, y, z, .0105), (x+.012, y-.035, z+s*.011, .0105), (x+.010, y-l*.45, z+s*(.011+sp*.5), .0105), (x+.013+.004*i, y-l*(1-.10*i), z+s*(.012+sp), .0105)], LX, 0, mirror="x") for i, s in enumerate((1, -1))]
-    conch = [(-.285, .575, .306, .036), (.178, .575, .290, .034), (-.292, .428, .272, .030)]
+    conch = [(-.285, .575, .306, .036), (.178, .575, .290, .034)]
     st = strings("rear_string", conch[0][0], conch[0][1], surf(.306, conch[0][1]), .345, .012)+strings("front_string", conch[1][0], conch[1][1], surf(.285, conch[1][1])+.002, .27, .010)
     tooled = []
     Lf = Field([barrel("b", .288, LE)])
@@ -300,8 +300,8 @@ def knocker_lion():
                     e = a+da+sw*d; q = (r0[0]+(r1[0]*j-r0[0])*t, r0[1]+(r1[1]*j-r0[1])*t); k.append((max(0, q[0]*cosd(e)), ctr[1]+q[1]*sind(e), float(np.interp(t, [0, .28, .56, .82, 1], z))+dz, max(.0100, float(np.interp(t, [0, .28, .56, .82, 1], rr))*f)))
                 return spl(n, k, c, .002, **m)
             locks.append(lock(f"{nm}{i}", 0, 0, 1, col)); q = locks[-1]["points"]; q1, q0 = np.array(q[-1][:3]), np.array(q[-2][:3])
-            d = q1-q0; d /= np.linalg.norm(d); ez_ = np.array([0, 0, 1.])-d*d[2]; ez_ /= np.linalg.norm(ez_)      # a pointed tip in place of the last stretch
-            q[-1] = R([*(q0+(q1-q0)*.55), q[-2][3]*.80]); locks.append(ball(f"{nm}_tip{i}", R(q0+d*.030), [q[-2][3]*2.1, .094, q[-2][3]*1.7], col, blend=.006, rotate=euler(np.column_stack([np.cross(d, ez_), d, ez_])), **m))
+            d = q1-q0; d /= np.linalg.norm(d); d = d+.95*np.array([sind(a), -cosd(a), 0]); d /= np.linalg.norm(d); ez_ = np.array([0, 0, 1.])-d*d[2]; ez_ /= np.linalg.norm(ez_)      # a pointed tip in place of the last stretch
+            q[-1] = R([*(q0+d*.020), q[-2][3]*.85]); locks.append(ball(f"{nm}_tip{i}", R(q0+d*.024), [q[-2][3]*2.1, .084, q[-2][3]*1.7], col, blend=.006, rotate=euler(np.column_stack([np.cross(d, ez_), d, ez_])), **m))
             if twin: locks.append(lock(f"{nm}_twin{i}", twin, .008, .62, C))
     rank("back_lock", np.linspace(84, -80, 13), (.120, .130), (.208, .210), (.066, .070, .058, .040, .026), (.020, .025, .023, .017, .0100), H, 13, 5.0)
     rank("front_lock", np.linspace(88, -58, 11), (.082, .100), (.160, .170), (.100, .114, .108, .090, .070), (.014, .021, .021, .016, .0100), H, 15, 6.0)

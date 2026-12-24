@@ -514,9 +514,9 @@ def spindle():
 @design("celtic/props/tools/shears")
 def shears():
     IR, IRL, IRD = "#565b61", "#99a0a6", "#3a3d42"
-    bow = [torus("bow", .046, .0085, IR, at=[0, .052, 0]), box("gap", [0, .098, 0], [.034, .030, .05], IR, mode="sub")]
-    arm = [band_xy("arm", [(.022, .092), (.026, .130), (.024, .175), (.019, .212)], .013, .014, IR),
-           grp("blade", [box("flat", [.024, .290, 0], [.036, .170, .011], IRL),
+    bow = [torus("bow", .046, .0105, IR, at=[0, .052, 0]), box("gap", [0, .098, 0], [.034, .030, .05], IR, mode="sub")]
+    arm = [band_xy("arm", [(.022, .092), (.026, .130), (.024, .175), (.019, .212)], .017, .016, IR),
+           grp("blade", [box("flat", [.025, .290, 0], [.038, .170, .012], IRL),
                          box("back", [rd(.025+.04*cos(13)), rd(.320+.04*sin(13)), 0], [.080, .24, .05], IRL, mode="sub", rotate=[0, 0, 13]),
                          box("heel", [.052, .196, 0], [.05, .034, .05], IR, mode="sub", rotate=[0, 0, 40]),
                          box("bevel", [.008, .310, .0075], [.008, .14, .006], IRD, mode="sub", mirror="z")])]
@@ -578,9 +578,9 @@ def satchel_strap():
 def pouch_tooled():
     LE, FL, ED, ST, BRS = "#86462a", "#9a5534", "#5c2c1a", "#743c22", "#b9b0a0"
     def body(g, c):
-        return [ball("belly", [0, .110, 0], [.305+g, .230+g, .125+g], c),
+        return [ball("belly", [0, .110, 0], [.285+g, .230+g, .125+g], c),
                 box("upper", [0, .185, -.004], [.250+g, .150+g, .080+g], c, round=.6, blend=.045)]
-    flapo = [(.118, .012), (.135, .065), (.163, .115), (.200, .142), (.245, .136), (.270, .115)]
+    flapo = [(.118, .012), (.135, .065), (.163, .115), (.200, .140), (.245, .134), (.270, .113)]
     flap = softbag(body, flapo, .018, FL)
     on = caster(Field(body(.018, FL))); onb = caster(Field(body(0, LE)))
     edge = [(-.120, .252), (-.134, .208), (-.118, .170), (-.070, .138), (0, .119), (.070, .138), (.118, .170), (.134, .208), (.120, .252)]
@@ -592,13 +592,13 @@ def pouch_tooled():
         tool += [line(f"tri{s}", [(s*x, y) for x, y in [(.045, .244), (.100, .246), (.122, .230), (.112, .190), (.088, .160), (.068, .185), (.052, .215), (.045, .244)]]),
                  line(f"knot_a{s}", [(s*x, y) for x, y in [(.060, .236), (.090, .222), (.108, .200), (.096, .182), (.082, .198), (.092, .222), (.108, .232)]]),
                  line(f"knot_b{s}", [(s*x, y) for x, y in [(.062, .222), (.074, .202), (.092, .180)]])]
-    studs_ = [ball(f"st{i}", R(q), .0095, BRS) for i, (q, a) in enumerate(along(onb, [(-.130, .130), (-.133, .088), (-.108, .048), (-.060, .022), (0, .013), (.060, .022), (.108, .048), (.133, .088), (.130, .130)], .030))]
+    studs_ = [ball(f"st{i}", R(q), .0095, BRS) for i, (q, a) in enumerate(along(onb, [(-.122, .130), (-.124, .088), (-.102, .048), (-.060, .022), (0, .013), (.060, .022), (.102, .048), (.124, .088), (.122, .130)], .030))]
     tab = [tube("tab", [(*on(0, y, .001), .0125) for y in (.220, .180, .140, .122)], .0125, ST), *[ball(f"riv{i}", R(on(x, .208, .006)), .010, BRS) for i, x in enumerate((-.012, .012))]]
     z = float(rd(on(0, .128)[2]+.009))
     tail = grp("tail", [box("strip", [0, .093, z-.008], [.034, .080, .014], ST), box("point", [0, .053, z-.008], [.024, .024, .014], ST, rotate=[0, 0, 45]),
                         box("keeper", [0, .086, z-.005], [.058, .022, .022], ED, round=.35)])
-    strap = grp("side", [tube("strap", [(.120, .240, 0, .0080), (.156, .215, .006, .0080), (.164, .150, .014, .0080), (.162, .085, .020, .0080), (.146, .045, .022, .0080), (.114, .040, .018, .0080)], .008, ST),
-                         box("lug", [.122, .232, 0], [.030, .040, .050], ED, round=.35), torus("ring", .014, .0045, BRS, at=[.156, .214, .006])], mirror="x")
+    strap = grp("side", [tube("strap", [(.120, .240, 0, .0080), (.148, .215, .006, .0080), (.155, .150, .014, .0080), (.153, .085, .020, .0080), (.138, .045, .022, .0080), (.108, .040, .018, .0080)], .008, ST),
+                         box("lug", [.122, .232, 0], [.030, .040, .050], ED, round=.35), torus("ring", .014, .0045, BRS, at=[.148, .214, .006])], mirror="x")
     return ("Mass: a round-bottomed leather pouch with a bulging face. A flap ending in a broad point, a thick edge and tooled knot-work at its corners; a riveted strap tab through a keeper; metal studs round the seam; thin side straps.",
             tags("pouch", ["tooled pouch", "belt pouch", "leather pouch", "purse", "sporran"], "ground", {"Leather": H_("leather"), "Leather_flap": "leather", "Metal": "iron"}, setting=["home", "market"],
                  parts={"flap": {"layers": ["Leather_flap"], "joint": "hinge", "pivot": [0, .26, -.045], "axis": [1, 0, 0]}}),

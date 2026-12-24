@@ -44,12 +44,12 @@ def box_feathered():
     for i in range(n):
         u = (i+rng.uniform(-.4, .4))/n*P
         x, z, nx, nz = at(u % P); tx, tz = -nz, nx; k = (0, 1, 0, 3, 2, 0, 1)[i % 7]
-        ln = rng.uniform(.070, .100)*(.65 if k == 2 else 1); down = rng.uniform(.25, .85); skew = rng.uniform(-.45, .45)
+        ln = rng.uniform(.062, .082)*(.65 if k == 2 else 1); down = rng.uniform(.25, .85); skew = rng.uniform(-.45, .45)
         d = np.array([nx*(1-down*.5)+tx*skew, -down, nz*(1-down*.5)+tz*skew]); d /= np.linalg.norm(d)
         side = np.array([tx, 0, tz])-d*(d[0]*tx+d[2]*tz); side /= np.linalg.norm(side)
-        root = np.array([x-nx*.008, H-rng.uniform(.001, .016)-(.004 if k == 2 else 0), z-nz*.008])
-        c = root+d*ln*.40
-        feathers[k].append({**ball(f"f{i}", [r4(v) for v in c], [.019, r4(ln), .0105], cols[k]), "rotate": euler(np.column_stack([side, d, np.cross(side, d)]))})
+        root = np.array([x-nx*.013, H-rng.uniform(.001, .016)-(.004 if k == 2 else 0), z-nz*.013])
+        c = root+d*ln*.36
+        feathers[k].append({**ball(f"f{i}", [r4(v) for v in c], [.021, r4(ln), .0150], cols[k]), "rotate": euler(np.column_stack([side, d, np.cross(side, d)]))})
     about = "Mass: a woven oblong box with a loose woven lid. Cut: the inside. Added: flax strips plaited over and under on walls and lid in two shades, braided edges, an irregular ruff of feathers rooted in the wall under the lid, a loop and toggle at the front."
     tg = tags("box", ["woven box", "feather box", "flax box", "trinket basket", "feathered basket"], {"Fibre": M("flax"), "Feather": M("feather"), "Fibre_lid": M("flax")},
               mount="surface", parts={"lid": {"layers": ["Fibre_lid"], "joint": "loose"}})
