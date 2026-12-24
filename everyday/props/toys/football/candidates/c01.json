@@ -1,0 +1,346 @@
+{
+ "about": "Brown American football with white laces and two white stripes.",
+ "tags": {
+  "schema": 1,
+  "is": "football",
+  "aka": [
+   "american football",
+   "rugby ball"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Leather": {
+    "material": "leather"
+   },
+   "Leather_laces": {
+    "material": "leather"
+   }
+  },
+  "setting": [
+   "street"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Leather",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "ball",
+     "at": [
+      0,
+      0.085,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "skin",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0,
+         -0.14
+        ],
+        [
+         0.025,
+         -0.127
+        ],
+        [
+         0.055,
+         -0.095
+        ],
+        [
+         0.078,
+         -0.05
+        ],
+        [
+         0.085,
+         0
+        ],
+        [
+         0.078,
+         0.05
+        ],
+        [
+         0.055,
+         0.095
+        ],
+        [
+         0.025,
+         0.127
+        ],
+        [
+         0,
+         0.14
+        ]
+       ],
+       "color": "#8a4522",
+       "blend": 0
+      },
+      {
+       "name": "panels",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.003,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "s",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.4,
+          0.4,
+          0.003
+         ],
+         "color": "#5e2c14",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "band0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0015,
+           -0.14
+          ],
+          [
+           0.026500000000000003,
+           -0.127
+          ],
+          [
+           0.0565,
+           -0.095
+          ],
+          [
+           0.0795,
+           -0.05
+          ],
+          [
+           0.08650000000000001,
+           0
+          ],
+          [
+           0.0795,
+           0.05
+          ],
+          [
+           0.0565,
+           0.095
+          ],
+          [
+           0.026500000000000003,
+           0.127
+          ],
+          [
+           0.0015,
+           0.14
+          ]
+         ],
+         "color": "#f6f2e6",
+         "blend": 0
+        },
+        {
+         "name": "k",
+         "brush": "cube",
+         "at": [
+          0,
+          0.075,
+          0
+         ],
+         "size": [
+          0.4,
+          0.016,
+          0.4
+         ],
+         "color": "#f6f2e6",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "band1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0015,
+           -0.14
+          ],
+          [
+           0.026500000000000003,
+           -0.127
+          ],
+          [
+           0.0565,
+           -0.095
+          ],
+          [
+           0.0795,
+           -0.05
+          ],
+          [
+           0.08650000000000001,
+           0
+          ],
+          [
+           0.0795,
+           0.05
+          ],
+          [
+           0.0565,
+           0.095
+          ],
+          [
+           0.026500000000000003,
+           0.127
+          ],
+          [
+           0.0015,
+           0.14
+          ]
+         ],
+         "color": "#f6f2e6",
+         "blend": 0
+        },
+        {
+         "name": "k",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.075,
+          0
+         ],
+         "size": [
+          0.4,
+          0.016,
+          0.4
+         ],
+         "color": "#f6f2e6",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Leather_laces",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lace",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.17049999999999998,
+      0.0
+     ],
+     "size": [
+      0.008,
+      0.00899999999999998,
+      0.096
+     ],
+     "color": "#f6f2e6",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "cross",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       6
+      ],
+      "steps": [
+       0,
+       0,
+       0.017
+      ]
+     },
+     "children": [
+      {
+       "name": "c",
+       "brush": "cube",
+       "at": [
+        0,
+        0.17,
+        0
+       ],
+       "size": [
+        0.04,
+        0.009,
+        0.007
+       ],
+       "color": "#f6f2e6",
+       "round": 0.4,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
