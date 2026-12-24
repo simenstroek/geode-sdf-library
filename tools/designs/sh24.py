@@ -380,12 +380,12 @@ def pedestal_sumeru():
         cut = grp(f"cut{f}", k+[bx("panel", -.22, .22, .385, .655, .255, .4, D, mode="sub")], rotate=[0, 90*f, 0], mode="sub")
         body.append(cut)
         face = [rect_ring("frame", -.235, .235, .37, .67, .022, .03, .268, Lt),
-                grp("scr", [curl("a", .085, .565, .06, 180, 1.35, -1, .016, .258, Lt), curl("b", .095, .46, .055, 150, 1.3, 1, .016, .258, Lt),
-                            sc("s", [(.018, .40), (.025, .50), (.022, .57), (.05, .62), (.13, .625), (.17, .59)], .014, .258, Lt), sc("t", [(.025, .50), (.10, .515), (.175, .49), (.165, .43), (.13, .42)], .013, .258, Lt)], mirror="x"),
-                ball("bud", [0, .625, .258], [.05, .07, .03], Lt),
+                grp("scr", [curl("a", .085, .565, .06, 180, 1.35, -1, .016, .270, Lt), curl("b", .095, .46, .055, 150, 1.3, 1, .016, .270, Lt),
+                            sc("s", [(.018, .40), (.025, .50), (.022, .57), (.05, .62), (.13, .625), (.17, .59)], .014, .270, Lt), sc("t", [(.025, .50), (.10, .515), (.175, .49), (.165, .43), (.13, .42)], .013, .270, Lt)], mirror="x"),
+                ball("bud", [0, .625, .270], [.05, .07, .03], Lt),
                 grp("petals", [ball("rim", [0, 0, 0], [.125, .15, .07], Lt), ball("groove", [0, .008, .037], [.085, .11, .03], D, mode="sub"), ball("heart", [0, .004, .018], [.055, .085, .04], Lt)],
-                    at=[-.284, .247, .342], rotate=[-22, 0, 0], repeat=lin(5, 1, 1, .142, 0, 0)),
-                grp("fret", [rect_ring("o", -.036, .036, -.033, .033, .015, .022, 0, Lt, 0), bx("tick", -.008, .03, -.008, .008, -.011, .011, Lt)], at=[-.28, .782, .357], repeat=lin(7, 1, 1, .0933, 0, 0)),
+                    at=[0, .247, .342], rotate=[-22, 0, 0], repeat=lin(5, 1, 1, .142, 0, 0)),
+                grp("fret", [rect_ring("o", -.036, .036, -.033, .033, .015, .022, 0, Lt, 0), bx("tick", -.008, .03, -.008, .008, -.011, .011, Lt)], at=[0, .782, .357], repeat=lin(7, 1, 1, .0933, 0, 0)),
                 bx("rail_lo", -.355, .355, .728, .742, .35, .366, Lt), bx("rail_hi", -.355, .355, .822, .836, .35, .366, Lt)]
         body.append(grp(f"face{f}", face, rotate=[0, 90*f, 0]))
     body.append(floor(C, 2))
@@ -424,11 +424,11 @@ def window_lattice_double():
 @design(CH+"windows/panel_lattice_coins")
 def panel_lattice_coins():
     frame = square_frame(1.42, 1.42)
-    n, a = 5, .08; p = (1.42-2*a)/n
-    coin = grp("coin", [cyl("o", [0, 0, 0], p*.60, .065, WL_, axis="z"), cyl("i", [0, 0, 0], p*.60-.033, .3, WL_, axis="z", mode="sub")], at=R([a+p/2-.71, a+p/2, 0]), repeat=lin(n, n, 1, p, p, 0))
-    half = grp("lat", [coin, grp("studs", [box("s", [0, 0, 0], [.055, .055, .07], WL_, rotate=[0, 0, 45])], at=R([a-.71, a, 0]), repeat=lin(n+1, n+1, 1, p, p, 0)),
-                       bx("clip", -.64, .64, .07, 1.35, -.1, .1, WL_, mode="intersect")])
-    about = ("Mass: a deep square timber frame filled with a lattice of interlocking coins: rings of bar overlapping their neighbours in both directions, a small diamond block at every corner between them.")
+    n, a = 6, .08; p = (1.42-2*a)/n
+    def holes(nm, m, offs, r): return [grp(f"{nm}{i}", [cyl("h", [0, 0, 0], r, .4, WL_, axis="z")], at=R([x, .71+y, 0]), repeat=lin(m, m, 1, p, p, 0), mode="sub") for i, (x, y) in enumerate(offs)]
+    e, f = .046, .025
+    half = grp("lat", [bx("slab", -.64, .64, .07, 1.35, -.032, .032, WL_), *holes("q", n, ((e, 0), (-e, 0), (0, e), (0, -e), (0, 0)), .037), grp("corners", [box("d", [0, 0, 0], [.092, .092, .4], WL_, rotate=[0, 0, 45])], at=[0, .71, 0], repeat=lin(n-1, n-1, 1, p, p, 0), mode="sub")])
+    about = ("Mass: a deep square timber frame filled with a pierced coin lattice: rows of four-lobed openings with a small diamond opening at every corner between them.")
     return about, wtags("window", ["coin lattice", "lattice panel", "lattice window", "ring lattice", "coin window"], {"Wood": M("lumber"), "Wood_lattice": M("lumber")}, {"shape": "rect", "at": [0, .06, 0], "size": [1.30, 1.30]}), \
         [L("Wood", frame, .6), L("Wood_lattice", [half], .6)]
 
@@ -443,10 +443,10 @@ def window_round_lattice():
         k += [bar(f"v{t}", t, -.62, t, .62, .036, ext=0), bar(f"h{t}", -.62, t, .62, t, .036, ext=0)]
     k += [box("hole", [0, 0, 0], [2*a-.02, 2*a-.02, .4], WL_, mode="sub"), rect_ring("sq", -a-.018, a+.018, -a-.018, a+.018, .036, .07, c=WL_, rd=0)]
     for f in range(4):
-        arm = [bar("mid", 0, a, 0, .62, .03, ext=0), bar("r1", -a, .30, a, .30, .03, ext=0), bar("r2", -a, .45, a, .45, .03, ext=0)]
+        arm = [bar("mid", 0, a, 0, .62, .03, ext=0), bar("r1", -a, .35, a, .35, .03, ext=0), bar("r2", -a, .49, a, .49, .03, ext=0)]
         k.append(grp(f"arm{f}", arm, rotate=[0, 0, 90*f]))
-    quad = [bar("qv", .30, a, .30, .43, .03, ext=.5), bar("qh", a, .30, .43, .30, .03, ext=.5), bar("qv2", .45, a, .45, .30, .03), bar("qh2", a, .45, .30, .45, .03),
-            bar("d", .30, .30, .46, .46, .03)]
+    quad = [bar("qv", .26, a, .26, .26, .032), bar("qh", a, .26, .26, .26, .032), sc("arc", [(.465*cos(t), .465*sin(t)) for t in (18, 27, 36, 45, 54, 63, 72)], .019),
+            bar("d", .26, .26, .46, .46, .032)]
     for f in range(4): k.append(grp(f"quad{f}", quad, rotate=[0, 0, 90*f]))
     lat = grp("lat", [grp("bars", k), cyl("clip", [0, 0, 0], .62, .3, WL_, axis="z", mode="intersect")], at=[0, cy, 0])
     about = ("Mass: a deep round timber rim. Lattice: a square eye in the middle, paired bars running out of it to the rim as a ladder in each direction, stepped bars and a diagonal in each quarter.")
@@ -522,7 +522,7 @@ def railing_wood_chinese():
             B("f", -.29, .54, -.19, .54), B("g", -.19, .54, -.19, .42), B("h", -.19, .42, .03, .42), B("i", .03, .42, .03, .54), B("j", .21, .54, .29, .54), B("k", .21, .54, .21, .30), B("l", .21, .30, .08, .30),
             B("m", -.29, .29, -.08, .29), B("n", -.08, .29, -.08, .42), B("o", -.19, .29, -.19, .19), B("p", .08, .30, .08, .42), B("q", .08, .42, .21, .42), B("r", -.08, .19, -.08, .29), B("s", .03, .19, .03, .30),
             B("t", -.29, .42, -.19, .42), B("u", .21, .42, .29, .42), B("v", .12, .30, .12, .19), B("w", -.19, .66, -.19, .74), B("x", .03, .66, .03, .74), B("y", .21, .66, .21, .74), B("z", -.29, .19, -.29, .74)]
-    lat.append(grp("fret", unit, at=[-.60, 0, 0], repeat=lin(3, 1, 1, .60, 0, 0)))
+    lat.append(grp("fret", unit, at=[0, 0, 0], repeat=lin(3, 1, 1, .60, 0, 0)))
     lat.append(bar("last", .90, .19, .90, .74, .034, .055))
     all_ = [grp("all", frame), box("ends", [0, .7, 0], [2.0, 1.5, .5], WF, mode="intersect")]
     about = ("Mass: a timber balustrade 2 m long between two half posts with square caps, cut flat at x +-1 so that copies set 2 m apart make whole posts. A handrail, carved spacer blocks over a second rail, and a key-fret lattice down to the bottom rail.")

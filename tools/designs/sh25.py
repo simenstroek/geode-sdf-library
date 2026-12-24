@@ -4,7 +4,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, almond, ashlar, L
 from kr01 import spl, nspline, turned
-from he16 import fine
+from he16 import fine, up
 
 FUN, TYPES = {}, {}
 def design(p):
@@ -107,18 +107,8 @@ def stamp(n, a, y, kids, **k):
     """Flat pattern drawn in (x, y) facing +z, pushed radially out at angle a, height y (for clipping to a turned skin)."""
     return grp(n, kids, at=[0, y, 0], rotate=[0, r4(a), 0], **k)
 def bloom(s, z=.12, petals=8):
-    k = [cyl("eye", [0, 0, z], .22*s, z*1.5, BLUE, axis="z")]
-    for i in range(petals):
-        a = 360*i/petals+22
-        k.append(cyl(f"p{i}", P(.62*s*cs(a), .62*s*sn(a), z), .25*s, z*1.5, BLUE, axis="z"))
-    for i in range(petals):
-        a = 360*i/petals+22
-        k.append(cyl(f"h{i}", P(.56*s*cs(a), .56*s*sn(a), z), .085*s, z*1.6, BLUE, axis="z", mode="sub"))
-    k.append(ring("gap", 0, 1, 1, .5, BLUE)) if False else None
-    for i in range(10):
-        a = 360*i/10
-        k.append(cyl(f"s{i}", P(.31*s*cs(a), .31*s*sn(a), z), .05*s, z*1.6, BLUE, axis="z", mode="sub"))
-    return k
+    turn = lambda n, r, off, rr, d, **k: grp(n+"_t", [grp(n, [cyl("c", [0, 0, 0], rr, d, BLUE, axis="z")], at=[0, 0, z], repeat=rad(petals, r4(r), "z"))], rotate=[0, 0, off], **k)
+    return [cyl("eye", [0, 0, z], .22*s, z*1.5, BLUE, axis="z"), turn("petals", .62*s, 22, .25*s, z*1.5), turn("holes", .56*s, 22, .085*s, z*1.7, mode="sub"), turn("stamens", .31*s, 0, .05*s, z*1.7, mode="sub")]
 def leaf(n, x, y, l, w, turn, z=.12):
     return grp(n, [almond("l", [0, 0, 0], w/2, l/2, z*1.5, BLUE)], at=P(x, y, z), rotate=[0, 0, r4(turn)])
 
@@ -359,6 +349,8 @@ def censer_bronze():
 
 exec((pathlib.Path(__file__).parent/"sh25b.py").read_text()) if (pathlib.Path(__file__).parent/"sh25b.py").exists() else None
 
+SC = {"lantern_red_silk": .985, "kettle_iron": .98, "vase_celadon_pear": .95, "censer_bronze": .88, "bowl_incense": .92, "rack_brushes": .87, "fan_folding": .91}
+
 if __name__ == "__main__":
     mine = ROOT/"_scratch/sh25/nums.json"; mine.parent.mkdir(parents=True, exist_ok=True)
     nums = json.loads(mine.read_text()) if mine.exists() else {}
@@ -369,6 +361,11 @@ if __name__ == "__main__":
             while (d/"candidates"/f"c{i:02d}.json").exists(): i += 1
             nums[t] = f"c{i:02d}"
         about, tg, layers = FUN[t]()
+        if t in SC:   # brought inside the size limits of its type
+            f = SC[t]; layers = [{**l, "shapes": up(l["shapes"], f)} for l in layers]
+            for q in tg.get("sockets", {}).values(): q["at"] = P(*[v*f for v in q["at"]]); q["size"] = r4(q["size"]*f)
+            for q in tg.get("parts", {}).values():
+                if "pivot" in q: q["pivot"] = P(*[v*f for v in q["pivot"]])
         (d/"candidates"/f"{nums[t]}.json").write_text(json.dumps({"about": about, "tags": tg, "layers": layers}, indent=1))
         print(TYPES[t]+":"+nums[t], end=" ")
     mine.write_text(json.dumps(nums))
