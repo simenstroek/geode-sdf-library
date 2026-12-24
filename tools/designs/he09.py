@@ -104,7 +104,7 @@ def pipe_stone():
 
 # ---------------------------------------------------------------- wedding duck
 def duck_wedding():
-    C, G, D = "#8a5230", "#4a2817", "#2a1a12"
+    C, G, D = "#9a6036", "#4a2817", "#2a1a12"
     body = [ball("breast", [0, .112, .075], [.215, .225, .215], C), ball("belly", [0, .100, -.045], [.225, .200, .30], C, blend=.05), ball("rump", [0, .140, -.135], [.150, .115, .20], C, blend=.04),
             spl("tail", [(0, .165, -.17, .042), (0, .195, -.225, .032), (0, .222, -.268, .020)], C, .03), box("tail_flat", [0, .212, -.235], [.088, .026, .105], C, rotate=[28, 0, 0], round=.7, blend=.025)]
     base = box("foot", [0, .25, 0], [1, .492, 1], C, mode="intersect", blend=.012)
@@ -112,29 +112,27 @@ def duck_wedding():
             ball("head", [0, .352, .100], [.108, .112, .130], C, blend=.022), ball("cheek", [.022, .338, .118], [.075, .075, .085], C, blend=.02, mirror="x")]
     bill = [spl("bill", [(0, .345, .150, .030), (0, .330, .185, .021), (0, .318, .225, .017), (0, .318, .258, .012)], C, .014), ball("spoon", [0, .315, .222], [.074, .030, .105], C, blend=.014), ball("bill_root", [0, .332, .168], [.066, .050, .07], C, blend=.014)]
     F = Field(body+neck+bill); side = view([0, 0, 0], 90); ve = view([0, .352, .1], 68)
-    mouth = drape(F, "mouth", lambda a, y: side(-a, y), [(.272, .3115), (.235, .3095), (.195, .315), (.165, .327)], .010, G, sink=.0045, taper=False, blend=.002)
+    mouth = box("mouth", [0, .2625, .265], [.2, .10, .20], G, rotate=[3, 0, 0], mode="seam", blend=.006)
+    bill_edge = box("bill_edge", [0, .335, .262], [.2, .11, .20], G, rotate=[-14, 0, 0], mode="seam", blend=.005)
+    np_, nn_ = F.hit(*view([0, .3, .2], 35, 40)(.0, .030)); nostril = ball("nostril", R(np_), [.009, .008, .022], G, mode="sub", mirror="x", blend=.002)
     p, n = F.hit(*side(-.128, .368))
     eye = [ball("eye_socket", R(p), [.042, .042, .014], G, rotate=frame(n, [0, 1, 0]), mode="sub", mirror="x", blend=.004)]
     ring = [ball("eyeball", R(p-n*.001), [.032, .032, .026], D, rotate=frame(n, [0, 1, 0]), mirror="x")]
-    lids = [drape(F, "lid", side, [(-.100, .366), (-.112, .388), (-.130, .393), (-.150, .382), (-.156, .366)], .010, C, rise=.006, blend=.003),
-            drape(F, "bill_edge", side, [(-.150, .372), (-.158, .352), (-.152, .332), (-.146, .318)], .010, G, sink=.0045, blend=.002),
-            drape(F, "nostril", view([0, .3, .2], 50, 25), [(-.012, .028), (.008, .030)], .010, G, sink=.0045, taper=False)]
+    lids = [drape(F, "lid", side, [(-.100, .366), (-.112, .388), (-.130, .393), (-.150, .382), (-.156, .366)], .010, C, rise=.006, blend=.003)]
     collar = [grp("neck_ring", [box("cut", [0, .1875, .11], [.4, .014, .4], C, rotate=[-8, 0, 0])], mode="seam", blend=.008), ]
     # the wing: fanned feathers, a covert row and a lotus boss, each clipped a little prouder of the body than the last
     FW = Field(body); skin = body[:3]
     def leaf(n, z, y, l, w, ang): return S("cylinder", n, [.1, y, z], [w, .24, l], C, rotate=[0, 0, 90]) if not ang else grp(n, [grp("t", [S("cylinder", "blade", [0, 0, 0], [w, .24, l], C, rotate=[0, 0, 90])], rotate=[ang, 0, 0])], at=[.1, y, z])
     wing = []
-    for i, (z, y, l, w, ang, rise) in enumerate(((-.085, .066, .25, .050, 14, .005), (-.095, .100, .27, .052, 20, .011), (-.10, .136, .28, .052, 26, .017), (-.09, .172, .25, .048, 30, .023))):
-        wing.append(paint(f"primary{i}", skin, [leaf("f", z, y, l, w, ang)], C, rise, mirror="x", blend=.002))
+    fan = ((-.075, .052, .24, .042, 12, .011), (-.092, .090, .27, .044, 18, .016), (-.098, .128, .28, .044, 24, .012), (-.088, .165, .25, .042, 29, .017))
+    for i, (z, y, l, w, ang, rise) in enumerate(fan): wing.append(paint(f"primary{i}", skin, [leaf("f", z, y, l, w, ang)], C, rise, mirror="x", blend=.002))
+    quills = [grp(f"quill{i}", [box("line", [.1, 0, -.012], [.24, .003, l*.62], G)], at=[0, y, z], rotate=[ang, 0, 0], mode="seam", blend=.0045, mirror="x") for i, (z, y, l, w, ang, rise) in enumerate(fan)]
     lotus = paint("boss", skin, [cyl("disc", [.1, .122, .030], .068, .24, C, axis="x")], C, .019, mirror="x", blend=.004)
     c0, n0 = FW.hit(*side(-.030, .122)); fr = frame(n0, [0, 1, 0])
     petals = grp("lotus", [ball("petal", [0, 0, 0], [.024, .040, .022], C, repeat=rad(8, .034, "z")), ball("seed", [0, 0, 0], [.034, .034, .030], C)], at=R(c0+n0*.017), rotate=fr, mirror="x")
     rim = grp("rim", [cyl("line", [0, 0, 0], .058, .08, G, axis="z")], at=R(c0+n0*.017), rotate=fr, mode="seam", blend=.006, mirror="x")
-    W2 = Field(inflate(skin, .013, C))
-    quills = [drape(W2, f"quill{i}", side, pts, .010, G, sink=.0045, blend=.002) for i, pts in enumerate(([(.050, .058), (.12, .073), (.175, .092)], [(.055, .092), (.13, .116), (.19, .140)], [(.05, .124), (.125, .154), (.185, .183)]))]
-    tb = view([0, .2, -.2], 180, 50)
-    tail = [drape(F, "tail_line", tb, [(.018, .03), (.024, -.02), (.026, -.06)], .010, G, sink=.0045, blend=.002), drape(F, "tail_mid", tb, [(0, .045), (0, 0), (0, -.06)], .010, G, sink=.0045, blend=.002, mirror=None)]
-    duck = grp("duck", [grp("mass", body+[base])]+neck+bill+collar+wing+[lotus, rim, petals]+quills+tail+eye+lids+[mouth])
+    tail = [grp("tail_lines", [box("line", [.017, 0, -.02], [.003, .2, .085], G, rotate=[0, 9, 0], mirror="x"), box("line_mid", [0, 0, -.02], [.003, .2, .085], G)], at=[0, .235, -.225], rotate=[28, 0, 0], mode="seam", blend=.005)]
+    duck = grp("duck", [grp("mass", body+[base])]+neck+bill+collar+wing+[lotus, rim, petals]+quills+tail+eye+lids+[bill_edge, mouth, nostril])
     return ("Mass: breast, belly and rump blended as one carved block, turned neck, round head, flat spoon bill. Cut: bill parting, eye sockets, neck joint, quill and tail grooves draped on the surface. "
             "Trim: overlapping wing feathers and a lotus boss clipped by swollen copies of the body, each prouder than the last. Mirror x.",
             tags("carving", ["wedding duck", "duck", "wooden duck", "decoy", "ornament"], "surface", {"Wood": {"material": "wood", "finish": ["carved", "polished"]}, "Wood_eye": {"material": "ebony", "finish": ["polished"]}}, depicts="duck", setting=["home"], scale=2),
@@ -219,12 +217,13 @@ def bell_temple():
     clip = lambda d, c=C: lat("skin", [(r+d, y) for r, y in P], c, mode="intersect")
     fw, y0, y1 = .50, .845, 1.185; ym = (y0+y1)/2
     trap = lambda n, g, c, **k: box(n, [0, ym, .6], [fw-2*g, y1-y0-2*g, .7], c, cone=.10, **k) if False else box(n, [0, ym, .6], [fw-2*g, y1-y0-2*g, .7], c, **k)
-    panel = [grp("frame", [trap("outer", 0, C), trap("inner", .042, C, mode="sub"), clip(.036)]), grp("fillet", [trap("o2", .055, C), trap("i2", .070, C, mode="sub"), clip(.018)]),
-             grp("frame_beads", [box("stud", [0, y, .6], [.024, .024, .7], C, rotate=[0, 0, 45], repeat=None) for y in ()]+[grp("row", [grp("b", [box("stud", [0, 0, .6], [.024, .024, .7], C, rotate=[0, 0, 45])], at=[0, ym, 0], repeat=lin(10, 2, 1, .0505, y1-y0-.042, 0))]), clip(.048)])]
+    field = grp("field", [trap("o", .046, G), lat("core", [(r-.018, y) for r, y in P], G, mode="sub")], mode="sub")
+    panel = [grp("frame", [trap("outer", 0, C), trap("inner", .042, C, mode="sub"), clip(.030), trap("line", .020, G, mode="seam", blend=.009)])]
     for i, az in enumerate((-15.5, 0, 15.5)):
         for j, y in enumerate((ym+.093, ym, ym-.093)):
             p, n = on(az, y), nrm(az, y)
             panel += [ball(f"flower{i}{j}", R(p), [.088, .088, .030], C, rotate=frame(n, [0, 1, 0])), ball(f"boss{i}{j}", R(p+n*.012), [.050, .050, .085], E, rotate=frame(n, [0, 1, 0]))]
+    fields = grp("fields", [grp("turn", [{k: v for k, v in field.items() if k != "mode"}], rotate=[0, 45, 0])], mirror="xz", mode="sub")
     panels = grp("panels", [grp("panel", panel, rotate=[0, 45, 0])], mirror="xz")
     # striking lotus front and back, flame-edged cartouche left and right
     yl = .50
@@ -268,7 +267,7 @@ def bell_temple():
     return ("Mass: a turned bell profile, a dragon spline arched as the loop, a flute tube. Cut: the hollow, tube bore, scale rings. Repeats: lotus petals round the shoulder, frame studs, medallion petals. "
             "Trim: friezes, four framed panels, lotus and cartouche reliefs clipped by swollen copies of the profile at two or three heights. Added: nine bosses per panel, dragon head, horns, claws. Bell quarters mirrored in x and z.",
             tags("bell", ["temple bell", "bronze bell", "great bell", "dragon bell", "gong"], "ceiling", {"Metal": {"material": "bronze", "finish": ["polished"]}}, setting=["shrine"], style=["sacred_buddhist", "ornate"]),
-            [L("Metal", [grp("shell", shell)]+bands+crown+[panels, lotus]+seeds+curl+[cart, grp("tube", tube), dragon], .42, 1)])
+            [L("Metal", [grp("shell", shell+[fields])]+bands+crown+[panels, lotus]+seeds+curl+[cart, grp("tube", tube), dragon], .42, 1)])
 
 
 # ---------------------------------------------------------------- tiled gate
@@ -284,7 +283,7 @@ def gate_tiled():
     # brackets on each post: a curved arm fore and aft carrying the eave beams
     arm = grp("arm", [box("beam", [PX, 2.36, 0], [.17, .20, 1.36], W, round=.04), cyl("under", [PX, 2.215, .66], .15, .4, W_D, axis="x", mode="sub", mirror="z"),
                       box("knee", [PX, 2.21, 0], [.15, .16, .56], W, round=.05), cyl("knee_cut", [PX, 2.10, .30], .14, .4, W_D, axis="x", mode="sub", mirror="z")], mirror="x")
-    D, HR, ye = .98, .74, 2.42
+    D, HR, ye = .98, .70, 2.42
     sag = .06*math.hypot(D, HR)
     from sdfkit import _arc
     zc, yc, RS = _arc(D, HR, sag); under = lambda z: ye+.02+yc-math.sqrt((RS+.07)**2-(z-zc)**2)      # underside of the tiles at depth z
@@ -302,14 +301,14 @@ def gate_tiled():
     # curved main ridge: stacked courses between two arcs, ends lifted
     RR, yb, hr = 7.2, ye+HR-.03, .27
     rcyl = lambda n, r, w, c, **k: cyl(n, [0, yb+RR, 0], r, w, c, axis="z", **k)
-    ridge = grp("ridge", [rcyl("wall", RR+.09, .17, T_L), rcyl("top", RR-hr, 1, T, mode="sub"), box("ends", [0, yb+.3, 0], [3.02, 1.6, 1], T, mode="intersect"),
+    ridge = grp("ridge", [rcyl("wall", RR+.09, .17, T_L), rcyl("top", RR-hr, 1, T, mode="sub"), box("ends", [0, yb+.3, 0], [3.02, .92, 1], T, mode="intersect"),
                           rcyl("course1", RR-.05, 1, T_D, mode="seam", blend=.014), rcyl("course2", RR-.12, 1, T_D, mode="seam", blend=.014), rcyl("course3", RR-.19, 1, T_D, mode="seam", blend=.014)])
-    cap = grp("ridge_cap", [rcyl("co", RR-hr+.045, .25, T), rcyl("ci", RR-hr-.05, 1, T, mode="sub"), box("cend", [0, yb+.3, 0], [3.16, 1.6, 1], T, mode="intersect"), box("cap_joints", [0, yb+.4, 0], [.016, 1, 1], T_D, mode="seam", blend=.010, repeat=lin(12, 1, 1, .27, 0, 0))])
+    cap = grp("ridge_cap", [rcyl("co", RR-hr+.045, .25, T), rcyl("ci", RR-hr-.05, 1, T, mode="sub"), box("cend", [0, yb+.3, 0], [3.16, .92, 1], T, mode="intersect"), box("cap_joints", [0, yb+.4, 0], [.016, 1, 1], T_D, mode="seam", blend=.010, repeat=lin(12, 1, 1, .27, 0, 0))])
     yend = yb+RR-math.sqrt((RR-hr)**2-1.5**2)
     finial = grp("ridge_end", [box("plate", [1.545, yend-.10, 0], [.09, .42, .30], T, round=.12), cyl("boss", [1.60, yend-.09, 0], .10, .05, T_L, axis="x", round=.3), box("horn", [1.55, yend+.11, 0], [.10, .15, .17], T, rotate=[0, 0, -18], round=.15)], mirror="x")
     # descending ridges near both gables, following the slope
     z_c, y_c = zc, yc+ye+.02; yd = under(.835)+.21
-    sring = lambda n, ro, ri, w, c, zmax: grp(n, [cyl("o", [1.36, y_c, z_c], ro, w, c, axis="x"), cyl("i", [1.36, y_c, z_c], ri, w+1, c, axis="x", mode="sub"), box("ext", [1.36, ye+.6, zmax/2], [2, 2.4, zmax], c, mode="intersect")])
+    sring = lambda n, ro, ri, w, c, zmax: grp(n, [cyl("o", [1.36, y_c, z_c], ro, w, c, axis="x"), cyl("i", [1.36, y_c, z_c], ri, w+1, c, axis="x", mode="sub"), box("ext", [1.36, ye+.6, zmax/2], [2, 1.5, zmax], c, mode="intersect")])
     desc = grp("descending", [sring("low", RS+.02, RS-.155, .15, T_L, .80), sring("cap", RS-.14, RS-.215, .20, T, .84), cyl("end", [1.36, yd, .835], .105, .08, T, axis="z", round=.12), cyl("end_boss", [1.36, yd, .885], .055, .05, T_L, axis="z", round=.4)], mirror="xz")
     roof += [ridge, cap, finial, desc]
     # leaves

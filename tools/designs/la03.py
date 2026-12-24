@@ -526,7 +526,7 @@ def mirror_tin():
         crest.append(box(f"petal{a}", [u[0]*(.028+l/2), H+.008+u[1]*(.028+l/2), .014], [.028, l, .016], TL, round=.95, rotate=[0, 0, -a]))
     crest += [cyl("hub", [0, H+.008, .012], .038, .022, TL, axis="z", round=.4), ball("hub_c", [0, H+.010, .024], .030, TD),
               ball("lobe_b", [.132, H+.014, .014], [.034, .034, .020], TL, mirror="x")]
-    glass = [box("mirror", [0, cy, -.002], [.274, .374, .014], GL)]
+    glass = [box("mirror", [0, cy, .002], [.274, .374, .014], GL)]
     return ("Mass: a rectangular tin frame with a recessed field round the window. Cut: window, field groove. Added: raised inner lip with rows of punched beads, eight rosettes, leaf vines, a scalloped fan crest, the glass.",
             tags("mirror", ["tin mirror", "wall mirror", "framed mirror", "looking glass", "picture frame"], {"Tin": mat("tin", finish=["carved"], hollow=True), "Glass": mat("mirror_glass")}, mount="wall", setting=["home", "bedroom"]),
             [L("Tin", frame+lip+beads+bosses+vines+crest, .42, .8), L("Glass", glass, .15, .35)])
