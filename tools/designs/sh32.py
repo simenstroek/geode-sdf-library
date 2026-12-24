@@ -70,22 +70,22 @@ def capital_lotus_marble():
             return turned(n, [(0, y0)]+[(interp(tab, y)+lift, y+(.001 if y == y0 else 0)) for y in ys]+[(0, y1+.002)], col)
         def window(col, **k): return almond("w", [0, r4(ym), .3], half, b, .6, col, mode="intersect", **k)
         leaf = [grp("face", [shell("s", 0, 0, c), window(c)]),
-                grp("edge", [shell("s", .016, 0, rim), window(rim), almond("in", [0, r4(ym), .3], half-.022, b-.035, .8, rim, mode="sub")])]
+                grp("edge", [shell("s", .008, 0, rim), window(rim), almond("in", [0, r4(ym), .3], half-.014, b-.022, .8, rim, mode="sub")])]
         if rib:
             leaf.append(spl("rib", [(0, y, interp(tab, y)+.006, r_) for y, r_ in zip(ys[1:-1], (.014, .016, .017, .017, .015, .013, .012))], rim))
         if roll:
             rt = interp(tab, y1)
-            leaf.append(spl("roll", [(0, y1-.04, rt-.02, roll), (0, y1-.006, rt+.02, roll*1.15), (0, y1-.012, rt+.062, roll), (0, y1-.045, rt+.066, roll*.6), (0, y1-.052, rt+.045, .011)], rim))
+            leaf.append(cyl("roll", R([0, y1-.014, rt+.012]), roll*1.25, half*1.6, rim, axis="x", round=.65))
         if m % 8 == 0 and turn == 0:
             return [grp(f"{tag}_a", [grp("t", leaf, rotate=[0, 0, 0])], mirror="z"), grp(f"{tag}_b", [grp("t", leaf, rotate=[0, 90, 0])], mirror="x"), grp(f"{tag}_d", [grp("t", leaf, rotate=[0, 45, 0])], mirror="xz")]
         return [grp(f"{tag}{i}", [grp("t", leaf, rotate=[0, turn+360*i/m, 0])], mirror="xz") for i in range(int(round((90-turn)/(360/m))) )]
     bell = [(.25, .19), (.33, .21), (.41, .232), (.50, .25), (.56, .275), (.60, .31), (.64, .34)]
-    sh.append(turned("bell", [(0, .248), (.17, .249)]+[(r-.03, y) for y, r in bell[1:]]+[(0, .641)], MAR_D))
+    sh.append(turned("bell", [(0, .248), (.17, .249)]+[(r-.055, y) for y, r in bell[1:]]+[(0, .641)], MAR_D))
     big = [(.28, .215), (.36, .252), (.45, .272), (.52, .28), (.57, .298), (.61, .33), (.66, .37)]
     sh += petals("back", [(y, r-.022) for y, r in big], .30, .66, .092, 8, 22.5, MAR, MAR_L, .028, rib=False)
     sh += petals("big", big, .27, .645, .118, 8, 0, MAR, MAR_L, .032)
     low = [(.24, .21), (.29, .248), (.33, .27), (.37, .31)]
-    sh += petals("low", low, .21, .37, .055, 16, 11.25, MAR, MAR_L, .017, rib=False)
+    sh += petals("low", low, .21, .37, .055, 16, 11.25, MAR, MAR_L, 0, rib=False)
     sh += [sq("abacus_low", .625, .675, .385, MAR, .02), sq("abacus_step", .67, .71, .41, MAR_L, 0), sq("abacus", .71, .80, .45, MAR, .03), sq("abacus_line", .80, .82, .425, MAR_L, 0)]
     about = ("Mass: a marble capital: a round neck of shaft, a torus astragal, a flaring bell and a square stepped abacus. Carved: sixteen short lotus petals with out turned tips, eight broad petals with rims and a midrib whose tips roll outward, and a second ring of eight behind.")
     return about, tags("capital", ["lotus capital", "marble capital", "column top", "pillar head", "lotus column head"], "surface", {"Marble": CARVED("marble")}, setting=["palace", "temple"]), [L("Marble", sh, .4)]
@@ -141,7 +141,7 @@ def balcony_long():
                grp(f"eb{i}", [bx("a", -.04, .04, 2.50, 2.66, FZ, 1.02, W, .2), bx("b", -.035, .035, 2.58, 2.70, FZ, 1.16, WL, .3)], at=R([x, 0, 0]))]
     # arches
     for i, x in enumerate(mids):
-        sh.append(grp(f"arch{i}", [bx("slab", -.47, .47, 2.03, 2.52, -.035, .035, WL), cusped("cut", .385, 2.03, .42, 1.9, 2, .3, WD, mode="sub")], at=R([x, 0, FZ])))
+        sh.append(grp(f"arch{i}", [bx("slab", -.47, .47, 2.20, 2.52, -.035, .035, WL), cusped("cut", .385, 2.03, .42, 1.9, 2, .3, WD, mode="sub")], at=R([x, 0, FZ])))
         sh.append(grp(f"rose{i}", [ringz("a", .34, 2.41, .055, .028, -.01, .055, WL), ringz("b", -.34, 2.41, .055, .028, -.01, .055, WL)], at=R([x, 0, FZ])))
         # back windows with a lattice
         sh += [grp(f"win{i}", [pointed("o", .30, 1.90, .40, 1.02, .08, WL, z=.085), pointed("in", .235, 1.90, .32, 1.10, .2, WD, z=.13, mode="sub")], at=R([x, 0, 0])),
@@ -176,10 +176,10 @@ def niche_cusped():
     a, y0, h = .35, .95, .44
     sh = [bx("slab", -W2, W2, 0, H, 0, .16, C),
           bx("field", -.47, .47, .13, 1.49, .135, .3, CD, mode="sub"),
-          cusped("niche", a, y0, h, .22, 3, .24, CD, z=.16, mode="sub"),
+          cusped("niche", a, y0, h, .22, 4, .24, CD, z=.16, mode="sub"),
           grp("frame_o", [bx("o", -W2, W2, 0, H, .14, .20, CL_, .02), bx("i", -W2+.035, W2-.035, .035, H-.035, 0, 1, CL_, mode="sub")]),
           grp("frame_i", [bx("o", -.50, .50, .10, 1.52, .12, .19, CL_, .02), bx("i", -.465, .465, .135, 1.485, 0, 1, CL_, mode="sub")]),
-          grp("arch_rim", [cusped("o", a+.065, y0, h+.09, .22, 3, .10, CL_, z=.165), cusped("i", a, y0, h, .1, 3, .4, CL_, z=.165, mode="sub")]),
+          grp("arch_rim", [cusped("o", a+.055, y0, h+.078, .22, 4, .10, CL_, z=.165), cusped("i", a, y0, h, .1, 4, .4, CL_, z=.165, mode="sub")]),
           bx("sill", -.44, .44, .17, .23, .05, .23, CL_, .1)]
     # border: flowers and leaf beads all round
     def motif(n, x, y, rot):
@@ -349,6 +349,247 @@ def dome_ribbed():
           bud("finial", 2.13, .22, .50, CL_)]
     about = ("Mass: a pumpkin dome 2.4 m across on a moulded drum. Twenty four round lobes with a thin bead in each furrow, a cap of sixteen lotus petals, a ringed neck and a pointed bud.")
     return about, tags("dome", ["pumpkin dome", "ribbed dome", "onion dome", "temple dome", "lotus dome"], "roof", {"Stone": {"material": "sandstone", "finish": ["carved"], "hollow": True}}, setting=["palace", "temple"]), [L("Stone", sh, .7)]
+
+# ================================================================ PART 2
+CREAM, CREAM_L, CREAM_D = "#cdb592", "#e0cbaa", "#9c8362"
+def leafpetal(n, tab, y0, y1, half, c, rim, a, lift=0.0, rib=True, mirror="xz"):
+    """A broad curved petal: a slab of the turned profile cut to a pointed oval, with a rim and a midrib."""
+    ym = (y0+y1)/2; b = (y1-y0)/2
+    ys = [y0+(y1-y0)*i/8 for i in range(9)]
+    def shell(m, l, col): return turned(m, [(0, y0)]+[(interp(tab, y)+lift+l, y+(.001 if y == y0 else 0)) for y in ys]+[(0, y1+.002)], col)
+    def window(col): return almond("w", [0, r4(ym), .5], half, b, 1.0, col, mode="intersect")
+    k = [grp("face", [shell("s", 0, c), window(c)]), grp("edge", [shell("s", .016, rim), window(rim), almond("in", [0, r4(ym), .5], half-.028, b-.045, 1.2, rim, mode="sub")])]
+    if rib: k.append(spl("rib", [(0, y, interp(tab, y)+lift+.008, r_) for y, r_ in zip(ys[1:-1], (.012, .015, .017, .017, .015, .012, .011))], rim))
+    return grp(n, [grp("t", k, rotate=[0, a, 0])], **({"mirror": mirror} if mirror else {}))
+
+@design("roofs/roof_bangla")
+def roof_bangla():
+    C, CL_, CD = CREAM, CREAM_L, CREAM_D
+    A, B, Cz, y0 = 2.4, 1.8, 2.0, -.20
+    Y = lambda x, z, l=0: y0+l+B*math.sqrt(max(0, 1-(x/A)**2-(z/Cz)**2))
+    def ell(n, grow, lift, col, **k): return ball(n, [0, r4(y0+lift), 0], R([2*(A+grow), 2*(B+grow), 2*(Cz+grow)]), col, **k)
+    def tier(n, hx, hz, lift, t, col, extra=()):
+        return grp(n, [ell("o", 0, lift, col), ell("i", -t, lift, CD, mode="sub"), bx("clip", -hx, hx, 0, 3, -hz, hz, col, mode="intersect"), *extra])
+    sh = [tier("low", 1.8, 1.3, 0, .13, C, [grp("joints", [box("j", [0, 1, 0], [.014, 2.4, 3], CD)], mode="seam", blend=.016, repeat=lin(9, 1, 1, .42, 0, 0))]),
+          tier("mid", 1.38, 1.02, .11, .15, CL_), tier("cap", .80, .62, .24, .17, C)]
+    def edge(n, hx, hz, lift, r, col):
+        xs = [hx*(-1+i/5) for i in range(11)]; zs = [hz*(-1+i/4) for i in range(9)]
+        return grp(n, [grp("f", [spl("e", [(x, Y(x, hz, lift), hz, r) for x in xs], col)], mirror="z"), grp("s", [spl("e", [(hx, Y(hx, z, lift), z, r) for z in zs], col)], mirror="x")])
+    sh += [edge("lip_low", 1.79, 1.29, -.03, .045, CL_), edge("lip_mid", 1.37, 1.01, .11, .045, C), edge("band", 1.21, .85, .12, .025, CD)]
+    beads = []
+    for i in range(7):
+        x = .09+.18*i
+        beads.append(ball(f"b{i}", R([x, Y(x, .935, .11), .935]), .085, CL_))
+    sh.append(grp("beads", beads, mirror="xz"))
+    ribs = []
+    for i in range(6):
+        x = .065+.13*i
+        ribs.append(spl(f"r{i}", [(x*(1+.04*(z > .4)), Y(x, z, .25), z, rr) for z, rr in ((0, .048), (.2, .056), (.4, .066), (.56, .05), (.64, .02))], CL_))
+    sh.append(grp("ribs", ribs, mirror="xz"))
+    sh.append(grp("walls", [bx("body", -1.30, 1.30, 0, 2, -.90, .90, C), ell("in", -.08, 0, C, mode="intersect"), grp("door", [bx("sink", -.9, .9, .08, .52, .86, 1.2, CD)], mode="sub", mirror="z")]))
+    brass = []
+    for x, k in ((0, 1.0), (.55, .8), (-.55, .8)):
+        yb = Y(x, 0, .27)
+        brass.append(turned("f", [(0, yb-.04), (.09*k, yb-.02), (.09*k, yb+.04*k), (.03*k, yb+.07*k), (.085*k, yb+.14*k), (.03*k, yb+.21*k), (.055*k, yb+.27*k), (.025*k, yb+.31*k), (.04*k, yb+.36*k), (.012, yb+.50*k), (0, yb+.52*k)], BRASS))
+        brass[-1] = grp(f"fin{len(brass)}", [brass[-1]], at=[x, 0, 0])
+    about = ("Mass: a Bengal roof 3.6 x 2.6 m: three curved shells one on another, the ridge bowed and the eaves sweeping down to pointed corners. Rolled lips and a bead band on the edges, a ribbed ridge cap, three brass finials, a plain wall block inside.")
+    return about, tags("roof", ["bengal roof", "curved roof", "bangla roof", "temple roof", "pavilion roof"], "roof", {"Stone": {"material": "sandstone", "finish": ["carved"], "hollow": True}, "Brass": {"material": "brass"}}, setting=["temple", "palace"]), \
+        [L("Stone", sh, .7), L("Brass", brass, .25, 1)]
+
+@design("roofs/finial_lotus_stone")
+def finial_lotus_stone():
+    C, CL_, CD = MAR, MAR_L, MAR_D
+    sh = [octa("plate", 0, .09, .37, C), turned("base", [(0, .085), (.34, .09), (.335, .13), (.29, .19), (.22, .25), (.17, .27), (0, .271)], C),
+          turned("ring", [(0, .265), (.19, .266), (.23, .285), (.23, .315), (.19, .335), (0, .336)], CL_),
+          turned("waist", [(0, .33), (.15, .331), (.15, .40), (.19, .43), (0, .431)], C)]
+    for i in range(3):                      # hanging leaves of the base, a quarter mirrored
+        a = 15+30*i
+        sh.append(grp(f"dl{i}", [grp("t", [spl("l", [(*polar(r, a, y), w) for r, y, w in ((.18, .27, .022), (.23, .23, .045), (.29, .175, .052), (.33, .125, .03))], CL_)])], mirror="xz"))
+    egg = [(.40, .17), (.50, .27), (.60, .315), (.72, .315), (.85, .28), (.98, .21), (1.10, .13), (1.20, .06), (1.30, .012)]
+    sh.append(turned("core", [(0, .388), (.13, .39)]+[(r-.02, y) for y, r in egg[:-1]]+[(0, 1.26)], CD))
+    for i, a in enumerate((22.5, 67.5)): sh.append(leafpetal(f"a{i}", egg, .41, .84, .135, C, CL_, a, .035))
+    sh += [leafpetal("b0", egg, .50, 1.02, .14, C, CL_, 0, .012, mirror="z"), leafpetal("b1", egg, .50, 1.02, .14, C, CL_, 90, .012, mirror="x"), leafpetal("b2", egg, .50, 1.02, .14, C, CL_, 45, .012)]
+    for i, a in enumerate((22.5, 67.5)): sh.append(leafpetal(f"c{i}", egg, .70, 1.18, .11, C, CL_, a, .004, rib=False))
+    sh += [leafpetal("d0", egg, .90, 1.31, .08, CL_, C, 0, .004, rib=False, mirror="z"), leafpetal("d1", egg, .90, 1.31, .08, CL_, C, 90, .004, rib=False, mirror="x")]
+    about = ("Mass: a stone lotus bud 1.3 m high on a turned base: an eight sided plate, a skirt of down turned leaves, a ring, then four rows of broad pointed petals closed over an egg shaped core.")
+    return about, tags("finial", ["lotus finial", "lotus bud", "stone finial", "roof ornament", "temple finial"], "roof", {"Stone": {"material": "marble", "finish": ["carved"]}}, setting=["temple", "palace"]), [L("Stone", [grp("finial", sh, size=.95)], .5)]
+
+@design("roofs/eave_chajja")
+def eave_chajja():
+    C, CL_, CD = CREAM, CREAM_L, CREAM_D
+    W = 1.5; ang = 22
+    slab = grp("eave", [bx("s", -W, W, -.04, .04, 0, 1.02, CL_), grp("j", [bx("g", -.008, .008, .018, .09, -.1, 1.2, CD)], mode="sub", repeat=lin(6, 1, 1, .5, 0, 0)),
+                        bx("lip", -W, W, -.075, .035, .97, 1.04, C, .15)], at=[0, .90, .08], rotate=[ang, 0, 0])
+    sh = [bx("back", -W, W, 0, 1.36, 0, .14, C), slab, bx("sill", -W, W, 0, .07, 0, .20, CD), bx("sill_top", -W, W, .065, .12, 0, .17, CL_, .2),
+          bx("neck", -W, W, .62, .70, 0, .24, CL_), bx("seat", -W, W, .88, 1.00, 0, .22, C),
+          bx("par_low", -W, W, .97, 1.03, 0, .25, CL_, .2), bx("par", -W, W, 1.02, 1.32, 0, .19, C), bx("cap", -W, W, 1.31, 1.37, 0, .24, CL_), bx("cap_top", -W, W, 1.365, 1.41, 0, .21, C)]
+    sh.append(grp("arches", [pointed("a", .08, 1.17, .11, 1.07, .08, CD, z=.19)], mode="sub", repeat=lin(12, 1, 1, .25, 0, 0)))
+    br = [bx("leg", -.055, .055, .10, .66, .10, .20, C, .1), bx("s1", -.065, .065, .46, .58, .10, .36, CL_, .1), bx("s2", -.065, .065, .56, .70, .10, .70, C, .05),
+          cyl("c1", [0, .46, .25], .085, .11, C, axis="x"), cyl("c2", [0, .575, .54], .10, .11, CL_, axis="x"), bx("tip", -.05, .05, .50, .64, .66, .78, C, .15),
+          bud("drop", .03, .05, .10, CL_, z=.15)]
+    sh.append(grp("brackets", br, repeat=lin(6, 1, 1, .5, 0, 0)))
+    about = ("Mass: a length of stone eave 3 m long: a wall band, a deep sloping slab with a thick lip and joints at .5 m, six stepped brackets at .5 m pitch under it and a parapet band with twelve sunk pointed arches. Back flat on z 0. Ends flat at x +-1.5: repeats at 3 m.")
+    return about, tags("eave", ["chajja", "stone eave", "sunshade", "overhang", "cornice roof"], "wall", {"Stone": CARVED("sandstone")}, setting=["palace", "temple", "town"]), [L("Stone", sh, .75)]
+
+@design("entablature/cornice_brackets")
+def cornice_brackets():
+    W = 1.5
+    sh = [bx("back", -W, W, 0, .98, 0, .12, RED_D), bx("m0", -W, W, .73, .78, 0, .64, RED_D), bx("m1", -W, W, .775, .85, 0, .70, RED_L, .2), bx("corona", -W, W, .845, .95, 0, .78, RED),
+          bx("top", -W, W, .945, 1.0, 0, .82, RED_L), bx("rail", -W, W, .20, .27, 0, .19, RED_L, .2), bx("rail2", -W, W, .265, .31, 0, .16, RED_D),
+          bx("fr_top", -W, W, .11, .205, 0, .16, RED)]
+    br = [bx("leg", -.075, .075, .24, .74, .10, .22, RED_L, .05), bx("s1", -.085, .085, .45, .60, .10, .42, RED, .1), bx("s2", -.085, .085, .58, .74, .10, .62, RED_L, .05),
+          cyl("c1", [0, .45, .29], .13, .14, RED_L, axis="x"), cyl("c2", [0, .59, .49], .14, .14, RED, axis="x"), bx("head", -.10, .10, .69, .74, .10, .66, RED_D),
+          grp("eyes", [cyl("a", [.07, .45, .29], .055, .04, RED_D, axis="x"), cyl("b", [.07, .59, .49], .06, .04, RED_D, axis="x")], mirror="x", mode="sub")]
+    sh.append(grp("brackets", br, repeat=lin(6, 1, 1, .5, 0, 0)))
+    sh.append(grp("fringe", [bx("h", -.085, .085, .06, .13, .08, .15, RED_L), box("p", [0, .062, .115], [.085, .085, .07], RED_L, rotate=[0, 0, 45])], repeat=lin(12, 1, 1, .25, 0, 0)))
+    sh.append(grp("dentils", [bx("d", -.032, .032, .775, .85, .68, .74, RED_L)], repeat=lin(24, 1, 1, .125, 0, 0)))
+    sh.append(grp("sunk", [bx("p", -.10, .10, .38, .68, .10, .2, RED_D, .1)], mode="sub", repeat=lin(5, 1, 1, .5, 0, 0)))
+    sh.append(grp("flowers", [rosette("f", 0, .53, .11, .06, RED_L, RED_D)], repeat=lin(5, 1, 1, .5, 0, 0)))
+    about = ("Mass: a red sandstone cornice 3 m long, 1 m high, .68 deep, back flat on z 0. Stepped corona with dentils, six double scroll brackets at .5 m pitch with flowers between them, a moulded rail and a pointed hanging fringe. Ends flat at x +-1.5: repeats at 3 m.")
+    return about, tags("cornice", ["bracketed cornice", "stone cornice", "moulding", "entablature", "corbel table"], "wall", {"Stone": CARVED("sandstone")}, setting=["palace", "temple"]), [L("Stone", sh, .75)]
+
+@design("entablature/frieze_flowers")
+def frieze_flowers():
+    W, H = .75, .60
+    Z = .075
+    def vine(n, pts, r=.019): return spl(n, [(x, y, Z, r) for x, y in pts], RED_L)
+    def sp(n, x, y, r, a0, hand): return spl(n, [(px, py, Z, .016) for px, py in spiral(x, y, r, a0, hand, 1.3, .018)], RED_L)
+    def flower(x):
+        return grp("fl", [*[grp(f"p{k}", [ball("o", [0, .078, 0], [.072, .11, .06], RED_L), ball("in", [0, .08, .03], [.026, .065, .03], RED_D, mode="sub")], rotate=[0, 0, 60*k]) for k in range(6)],
+                          ball("boss", [0, 0, .01], [.085, .085, .07], RED), ball("eye", [0, 0, .045], .032, RED_L)], at=[x, .30, .078])
+    # one unit of .75: a flower in the middle, scrolls towards the ends; units meet at x 0
+    q = [vine("v0", ((-.375, .15), (-.27, .165), (-.20, .25), (-.15, .36), (-.08, .44), (0, .455))),
+         vine("v1", ((-.375, .45), (-.27, .435), (-.20, .35), (-.15, .24), (-.08, .16), (0, .145))),
+         sp("s0", -.085, .345, .062, 90, 1), sp("s1", -.085, .255, .062, -90, -1), sp("s2", -.30, .385, .05, 90, -1), sp("s3", -.30, .215, .05, -90, 1),
+         ball("lf", [-.035, .30, Z], [.085, .05, .045], RED_L)]
+    sh = [bx("slab", -W, W, 0, H, 0, .085, RED_D), bx("bot", -W, W, 0, .07, 0, .13, RED), bx("bot_l", -W, W, .065, .10, 0, .115, RED_L, .2),
+          bx("top_l", -W, W, .50, .535, 0, .115, RED_L, .2), bx("top", -W, W, .53, H, 0, .13, RED)]
+    unit = grp("half", q, mirror="x")
+    carved = [grp("u", [unit, flower(0)], at=[0, 0, 0])]
+    # units centred on x -.375 and .375
+    half_l = [grp("m", q)]
+    orn = []
+    for i, cx_ in enumerate((-.375, .375)):
+        orn.append(flower(cx_))
+        orn[-1]["name"] = f"fl{i}"
+    knot = [vine("k0", ((0, .30), (.06, .375), (.13, .455), (.21, .44))), vine("k1", ((0, .30), (.06, .225), (.13, .145), (.21, .16))),
+            sp("s0", .085, .375, .06, 90, -1), sp("s1", .085, .225, .06, -90, 1), vine("v0", ((.21, .44), (.29, .455), (.36, .47))), vine("v1", ((.21, .16), (.29, .145), (.36, .13))),
+            sp("s2", .185, .345, .052, 90, 1), sp("s3", .185, .255, .052, -90, -1), ball("lf", [.215, .30, Z], [.09, .045, .045], RED_L), ball("lf2", [.0, .435, Z], [.045, .085, .045], RED_L), ball("lf3", [0, .165, Z], [.045, .085, .045], RED_L),
+            ball("tie", [0, .30, Z], [.065, .085, .05], RED)]
+    orn.append(grp("mid", [grp("h", knot, mirror="x")]))
+    orn.append(grp("ends", [grp("h", knot, mirror="x")], at=[-W, 0, 0]))
+    orn.append(grp("ends2", [grp("h", knot, mirror="x")], at=[W, 0, 0]))
+    sh.append(grp("carving", orn+[bx("clip", -W, W, .09, .51, -1, 1, RED_L, mode="intersect")]))
+    about = ("Mass: a red sandstone frieze 1.5 m long, .6 high, back flat on z 0, between two mouldings. Carved in deep relief: a running scroll vine with two six petal flowers (.75 m apart) and curled knots between, half knots at both ends. Ends flat: repeats at 1.5 m.")
+    return about, tags("frieze", ["flower frieze", "scroll frieze", "carved band", "floral border", "stone frieze"], "wall", {"Stone": CARVED("sandstone")}, setting=["palace", "temple"]), [L("Stone", sh, .75)]
+
+@design("reliefs/medallion_lotus")
+def medallion_lotus():
+    C, CL_, CD = CREAM, "#e8d6b6", "#8a7050"
+    def ringf(n, ro, ri, z0, z1, c): return grp(n, [disc("o", 0, .5, ro, z0, z1, c), disc("i", 0, .5, ri, z0-.2, z1+.2, c, mode="sub")])
+    def petal_(n, ang, r0, r1, half, z, c, cl):
+        b = (r1-r0)/2; ym = (r0+r1)/2
+        dome_ = grp("d", [almond("f", [0, r4(ym), z/2], half, b, z, c), ball("dm", [0, r4(ym), r4(z*.35)], R([half*2.1, b*2.3, z*1.5]), c, mode="intersect")])
+        ring_ = grp("rim", [almond("o", [0, r4(ym), z*.36], half, b, z*.72, cl), almond("i", [0, r4(ym), z/2], half-.016, b-.026, z+.2, cl, mode="sub")])
+        return grp(n, [grp("p", [dome_, ring_, spl("rib", [(0, r0+b*.5, z-.008, .010), (0, ym+b*.2, z-.002, .011), (0, r1-b*.55, z-.016, .009)], cl)], rotate=[0, 0, ang])], at=[0, .5, 0])
+    sh = [bx("slab", -.50, .50, 0, 1.0, 0, .055, CD), grp("border", [bx("o", -.50, .50, 0, 1.0, 0, .11, C), bx("i", -.455, .455, .045, .955, -1, 1, C, mode="sub")]),
+          ringf("ring_o", .452, .41, 0, .10, CL_), ringf("ring_i", .392, .372, 0, .08, C)]
+    for i in range(8):
+        sh.append(petal_(f"a{i}", 45*i+22.5, .12, .385, .10, .07, C, CL_))
+    for i in range(8):
+        sh.append(petal_(f"b{i}", 45*i, .09, .395, .118, .095, CL_, C))
+    for i in range(12):
+        sh.append(petal_(f"c{i}", 30*i, .05, .21, .052, .13, C, CL_))
+    sh += [disc("heart", 0, .5, .085, 0, .15, C), ringf("heart_ring", .09, .065, 0, .17, CL_), ball("boss", [0, .5, .15], [.09, .09, .07], CL_)]
+    corner = [spl(f"s{i}", [(px, py, .07, .015) for px, py in spiral(x, y, r, a0, h, 1.25, .016)], CL_) for i, (x, y, r, a0, h) in enumerate(((.345, .93, .042, 180, -1), (.43, .845, .042, 90, 1)))]
+    corner += [spl("stem", [(.31, .91, .07, .014), (.38, .93, .07, .016), (.43, .93, .07, .016), (.43, .89, .07, .016), (.425, .82, .07, .013)], CL_),
+               ball("leaf", [.395, .895, .06], [.11, .05, .05], CL_, rotate=[0, 0, 45]), ball("leaf2", [.355, .855, .06], [.07, .035, .04], CL_, rotate=[0, 0, 45])]
+    sh.append(grp("corners", [grp("top", corner, mirror="x"), grp("low", [grp("flip", corner, rotate=[0, 0, 180])], at=[0, 1.0, 0], mirror="x")]))
+    about = ("Mass: a square stone panel 1 m, back flat on z 0. A raised border and two rings, a lotus of three rows of pointed petals with rims and midribs round a beaded boss, scroll leaves in the four corners.")
+    return about, tags("medallion", ["lotus medallion", "carved rosette", "lotus relief", "wall ornament", "flower panel"], "wall", {"Stone": CARVED("sandstone")}, setting=["palace", "temple"]), [L("Stone", sh, .7)]
+
+@design("reliefs/panel_inlay")
+def panel_inlay():
+    GR, RD, GD = "#4d7355", "#a9523c", "#c0943f"
+    Z = .062
+    def stem(n, pts, r=.015): return spl(n, [(x, y, Z, r) for x, y in pts], GR)
+    def leaf(n, x, y, ang, ln=.11): return ball(n, [x, y, Z], [ln, ln*.30, .032], GR, rotate=[0, 0, ang])
+    def flower(n, x, y, r, red, gold):
+        red.append(grp(n, [ball(f"p{k}", [0, r4(r*.55), 0], [r*.52, r*1.0, .036], RD) if False else grp(f"p{k}", [ball("p", [0, r4(r*.55), 0], [r*.52, r*1.0, .036], RD)], rotate=[0, 0, 60*k]) for k in range(6)], at=[x, y, Z]))
+        gold.append(disc(n+"g", x, y, r*.26, .05, .09, GD, round=.3))
+    green, red, gold = [], [], []
+    for n, pts in (("m", ((0, .14), (0, .45), (0, .70), (0, .86))), ("a", ((0, .17), (-.05, .40), (-.13, .58), (-.17, .73))), ("b", ((0, .17), (.05, .40), (.13, .58), (.17, .73))),
+                   ("c", ((0, .16), (-.10, .33), (-.24, .47), (-.36, .57))), ("d", ((0, .16), (.10, .33), (.24, .47), (.36, .57))),
+                   ("e", ((0, .15), (-.14, .27), (-.28, .34), (-.38, .39))), ("f", ((0, .15), (.14, .27), (.28, .34), (.38, .39)))):
+        green.append(stem(n, pts))
+    half = [leaf("l0", .11, .185, 15, .17), leaf("l1", .24, .22, -28, .13), leaf("l2", .075, .28, 55, .14), leaf("l3", .065, .47, 40), leaf("l4", .15, .46, -5), leaf("l5", .055, .66, 50, .09),
+            leaf("l6", .25, .385, 80, .09), leaf("l7", .045, .14, -15, .11),
+            stem("v", ((.50, .84), (.46, .93), (.40, .96), (.33, .99)), .012), stem("w", ((.48, .91), (.44, .87), (.43, .81)), .011), leaf("v0", .40, .91, 55, .09), leaf("v1", .47, .80, -70, .09), leaf("v2", .33, .945, 15, .08)]
+    green.append(grp("leaves", half, mirror="x"))
+    green.append(ball("root", [0, .14, Z], [.13, .07, .036], GR))
+    flower("top", 0, .875, .085, red, gold)
+    for s in (1, -1):
+        flower(f"a{s}", s*.175, .755, .072, red, gold); flower(f"c{s}", s*.37, .59, .07, red, gold); flower(f"e{s}", s*.39, .40, .045, red, gold)
+        flower(f"z{s}", s*.455, .945, .045, red, gold)
+    def outline(n, a, y0, h, ybot, g, c, z0, z1):
+        return grp(n, [cusped("o", a, y0, h, ybot, 3, z1-z0, c, z=(z0+z1)/2), cusped("i", a-g, y0, h-g*1.3, ybot-.1, 3, .4, c, z=.05, mode="sub")])
+    gold.append(grp("arch", [outline("o", .52, .70, .39, .07, .028, GD, .04, .07), bx("clip", -.53, .53, .09, 1.1, 0, .1, GD, mode="intersect")]))
+    red.append(grp("frame", [bx("o", -.55, .55, .05, 1.08, .04, .064, RD), bx("i", -.525, .525, .075, 1.055, -1, 1, RD, mode="sub")]))
+    marble = [bx("slab", -.60, .60, 0, 1.13, 0, .055, MAR), grp("edge", [bx("o", -.60, .60, 0, 1.13, 0, .08, MAR_L, .05), bx("i", -.565, .565, .035, 1.095, -1, 1, MAR_L, mode="sub")])]
+    about = ("Mass: a white marble panel 1.2 x 1.13 m, back flat on z 0, with a raised edge. Inlaid as raised stones in layers of their own: one flowering plant with green stems and leaves, red six petal flowers with gold hearts, a gold cusped arch line and a red frame line.")
+    lay = {"Marble": M("marble"), "Stone_green": M("marble"), "Stone_red": M("marble"), "Stone_gold": M("marble")}
+    return about, tags("panel", ["inlay panel", "flower inlay", "pietra dura", "marble panel", "mughal panel"], "wall", lay, setting=["palace", "temple"]), \
+        [L("Marble", marble, .35), L("Stone_green", green, .3), L("Stone_red", red, .3), L("Stone_gold", gold, .3)]
+
+def sqr(n, x, y, half, z0, z1, c, diag=False, **k):
+    """Flat square on the floor (x, z plane); diag: turned 45 degrees."""
+    return box(n, R([x, (z0+z1)/2, y]), R([2*half, z1-z0, 2*half]), c, **({"rotate": [0, 45, 0]} if diag else {}), **k)
+def outline(n, x, y, half, w, c, diag=False, **k):
+    return grp(n, [sqr("o", 0, 0, half+w, .06, .3, c, diag), sqr("i", 0, 0, half-w, 0, .4, c, diag, mode="sub")], at=[x, 0, y], **k)
+
+@design("floors/floor_star_marble")
+def floor_star_marble():
+    J, TAN, W = "#8a7455", "#b89a74", MAR_L
+    dia = [(0, .96), (.96, 0), (0, -.96), (-.96, 0)]
+    def star(n, h, z0, z1, c, **k): return grp(n, [sqr("a", 0, 0, h, z0, z1, c), sqr("b", 0, 0, h, z0, z1, c, True)], **k)
+    def holes(c): return [sqr(f"d{i}", x, y, .355, -.1, .5, c, True, mode="sub") for i, (x, y) in enumerate(dia)]+[star("centre", .34, -.1, .5, c, mode="sub")]
+    tan = [grp("tan", [star("s", .68, 0, .105, TAN), *holes(TAN)])]
+    white = [grp("field", [sqr("slab", 0, 0, 1.5, 0, .10, W), star("s", .68, .05, .5, J, mode="sub")]),
+             grp("bed", [sqr("b", 0, 0, 1.0, 0, .06, J)]),
+             grp("diamonds", [sqr(f"d{i}", x, y, .34, .03, .11, MAR, True) for i, (x, y) in enumerate(dia)]), star("centre", .325, .03, .11, W)]
+    cuts = [box(f"gx{i}", [x, .1, 0], [.024, .05, 3.2], J, mode="sub") for i, x in enumerate((-.96, .96))]
+    cuts += [box(f"gz{i}", [0, .1, z], [3.2, .05, .024], J, mode="sub") for i, z in enumerate((-.96, .96))]
+    cuts += [box("ex", [1.5, .1, 0], [.024, .05, 3.2], J, mode="sub", mirror="x"), box("ez", [0, .1, 1.5], [3.2, .05, .024], J, mode="sub", mirror="z")]
+    lines = [outline(f"o{i}", x, y, .355, .013, J, True) for i, (x, y) in enumerate(dia)]
+    lines += [box("cross_z", [0, .1, 1.48], [.024, .05, .06], J, mirror="z"), box("cross_x", [1.48, .1, 0], [.06, .05, .024], J, mirror="x")]
+    lines += [outline("corner", 1.23, 1.23, .27, .012, J, mirror="xz")]
+    white.append(grp("joints", cuts+lines, mode="sub"))
+    about = ("Mass: a square floor tile 3 x 3 m, .1 thick. White marble field with a central eight point star and four large diamonds, a buff stone eight point ring between them, a few mm proud, deep joints along the pattern. Edges flat: repeats at 3 m both ways.")
+    return about, tags("floor", ["marble floor", "star floor", "tiled floor", "inlaid floor", "palace floor"], "ground", {"Marble": M("marble"), "Stone": M("sandstone")}, setting=["palace", "temple"]), [L("Marble", white, .35), L("Stone", tan, .5)]
+
+@design("floors/floor_sandstone_red")
+def floor_sandstone_red():
+    J = RED_J
+    sh = [sqr("slab", 0, 0, 1.5, 0, .10, RED),
+          grp("tone_centre", [sqr("c", 0, 0, .36, .05, .108, "#9d5044")]),
+          grp("tone_corner", [sqr("c", 1.5, 1.5, .70, .05, .1045, RED_L, True), sqr("clip", .75, .75, .75, 0, .2, RED_L, mode="intersect")], mirror="xz")]
+    cuts = [outline("centre", 0, 0, .36, .016, J), outline("d1", 0, 0, 1.5/math.sqrt(2), .016, J, True), outline("d2", 1.5, 1.5, .70, .016, J, True, mirror="xz"),
+            grp("diag", [box("l", [0, .1, 0], [.032, .08, 1.32], J)], at=[.66, 0, .66], rotate=[0, 45, 0], mirror="xz"),
+            box("ex", [1.5, .1, 0], [.028, .08, 3.2], J, mirror="x"), box("ez", [0, .1, 1.5], [3.2, .08, .028], J, mirror="z")]
+    sh.append(grp("joints", cuts, mode="sub"))
+    about = ("Mass: a square floor tile 3 x 3 m, .1 thick, of red sandstone slabs: a small square in the middle, a large diamond to the edge middles, diagonals from the square and cut corners, all with deep joints. Edges flat: repeats at 3 m both ways.")
+    return about, tags("floor", ["sandstone floor", "red floor", "paving", "stone tiles", "courtyard floor"], "ground", {"Stone": M("sandstone")}, setting=["palace", "temple", "town"]), [L("Stone", sh, .75)]
+
+@design("temple/plinth_stepped_red")
+def plinth_stepped_red():
+    def lvl(n, y0, y1, a, c, rd=0.0):
+        p = .05
+        return grp(n, [bx("sq", -a, a, y0, y1, -a, a, c, rd), bx("px", -a-p, a+p, y0, y1, -a*.55, a*.55, c, rd), bx("pz", -a*.55, a*.55, y0, y1, -a-p, a+p, c, rd)])
+    sh = [lvl("s0", 0, .12, .60, RED), lvl("s1", .115, .19, .545, RED_L), lvl("s2", .185, .25, .50, RED), lvl("s3", .245, .30, .455, RED_D), lvl("s4", .295, .34, .42, RED_L),
+          lvl("die", .335, .52, .37, RED), lvl("n0", .515, .55, .40, RED_L), lvl("n1", .545, .575, .38, RED_D),
+          lvl("roll", .57, .665, .47, RED_L, .06), lvl("top0", .66, .70, .43, RED), lvl("top1", .695, .76, .39, RED_L)]
+    about = ("Mass: a square red sandstone pedestal 1.3 m wide and .76 high with a stepped projection in the middle of every side: a base block, four steps in, a plain die, two fillets, a rounded cornice and a top slab.")
+    return about, tags("pedestal", ["plinth", "stepped pedestal", "statue base", "stone base", "altar base"], "ground", {"Stone": CARVED("sandstone")}, setting=["temple", "palace"]), [L("Stone", sh, .75)]
 
 def main(args):
     nf = ROOT / "_scratch/sh32/numbers.json"; nums = json.loads(nf.read_text()) if nf.exists() else {}
