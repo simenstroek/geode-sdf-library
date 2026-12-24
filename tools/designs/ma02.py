@@ -427,7 +427,7 @@ def braid(n, a, b, c, y, cols, r=.0115, off=.008):
     at, P = rrect(a, b, c)
     def path(t):
         x, z, nx, nz = at(t*P); return (x, y, z), (nx, 0, nz), (0, 1, 0)
-    return twist(n, path, off, r, round(P/.065), cols)
+    return twist(n, path, off, r, round(P/.08), cols)
 def arch_handle(n, x, y, z, rise, cols, r=.0105, off=.0078, lean=0):
     def path(t):
         a = math.pi*t; px = -x*math.cos(a); s = math.sin(a)**.7
@@ -468,7 +468,7 @@ def kete_patterned():
         pat.append(line(f"gem{i}", [(u, mid+.022), (u+.020, mid), (u, mid-.022), (u-.020, mid), (u, mid+.022)], .0100))
     for j, y in enumerate((.080, .236)): pat.append(line(f"band{j}", [(P*i/8, y) for i in range(9)], .0100))
     for j, y in enumerate((.048, .264)):
-        pat.append(line(f"tooth{j}", [(P*i/48, y+(.007 if i % 2 else -.007)) for i in range(49)], .0100, "#7a532f"))
+        pat.append(line(f"tooth{j}", [(P*i/32, y+(.007 if i % 2 else -.007)) for i in range(33)], .0100, "#7a532f"))
     rim = braid("rim", a-.004, b-.004, c-.004, H+.002, (CR, CB2), .0125, .009)
     handles = arch_handle("front", .082, H-.025, b+.006, .185, (CR, CB2), .012, .009)+arch_handle("back", .082, H-.025, -b-.006, .185, (CR, CB2), .012, .009)
     about = "Mass: a tall rounded bag drawn in at the foot. Cut: the inside, fine weft rows. Added: a woven band of crossing dark zigzags making a chain of diamonds, small diamonds inside, toothed borders, a braided rim, two twisted handles."
@@ -478,15 +478,15 @@ def kete_patterned():
 def box_feathered():
     a, b, c, H = .215, .125, .028, .165; C1, C2, CD, CR = "#cca366", "#a57d45", "#6a4c24", "#d2ae72"
     core = [prism_rr("outer", 0, H, a-.006, b-.006, c, CD), prism_rr("inner", .025, H+.05, a-.03, b-.03, .012, CD, mode="sub")]
-    body = plait("w", a-.003, b-.003, c, .010, H-.006, .032, (C1, C2))+braid("foot", a-.006, b-.006, c, .013, (C2, C1), .012, .006)+braid("lip", a-.008, b-.008, c, H-.010, (CR, C2), .011, .006)
+    body = plait("w", a-.003, b-.003, c, .010, H-.006, .032, (C1, C2))+braid("foot", a-.006, b-.006, c, .013, (C2, C1), .012, .006)
     ly0, ly1 = H, H+.082
-    lid = [prism_rr("top", ly0, ly1-.006, a+.004, b+.004, c+.004, CD)]
-    lid += plait("lw", a+.006, b+.006, c, ly0+.010, ly1-.010, .026, (C1, C2))+braid("edge", a+.002, b+.002, c+.004, ly1-.006, (CR, C2), .012, .007)+braid("low_edge", a+.004, b+.004, c+.004, ly0+.008, (CR, C2), .011, .006)
+    lid = [prism_rr("top", ly0, ly1-.006, a+.004, b+.004, c+.004, CD), prism_rr("hem", ly0, ly0+.014, a+.012, b+.012, c+.006, CR)]
+    lid += plait("lw", a+.006, b+.006, c, ly0+.010, ly1-.010, .026, (C1, C2))+braid("edge", a+.002, b+.002, c+.004, ly1-.006, (CR, C2), .012, .007)
     lid.append(grp("lid_weave", [grp("flat", [checks("face", 2*a-.01, 2*b-.01, .032, (C1, C2))], rotate=[-90, 0, 0])], at=[0, ly1-.006, 0]))
     lid += [poly("toggle_loop", [(-.014, ly0+.045, b+.02), (-.016, ly0-.012, b+.052), (0, ly0-.030, b+.056), (.016, ly0-.012, b+.052), (.014, ly0+.045, b+.02)], .0100, CR), cyl("toggle", [0, ly0-.010, b+.058], .012, .055, "#5a3a20", axis="x", round=.6)]
     def quill(n, col, size, y, out, tilt, nx_, nz_, off=0):
-        front = grp(n+"_f", [grp("row", [ball("vane", [0, 0, 0], size, col, rotate=[-tilt, 0, 0])], repeat=lin(nx=nx_, sx=2*a/nx_))], at=[off, y, b+out], mirror="z")
-        side = grp(n+"_s", [grp("row", [ball("vane", [0, 0, 0], [size[2], size[1], size[0]], col, rotate=[0, 0, tilt])], repeat=lin(nz=nz_, sz=2*b/nz_))], at=[a+out, y, off*.6], mirror="x")
+        front = grp(n+"_f", [{**ball("vane", [0, 0, 0], size, col), "rotate": [-tilt, 0, 0], "repeat": lin(nx=nx_, sx=2*a/nx_)}], at=[off, y, b+out], mirror="z")
+        side = grp(n+"_s", [{**ball("vane", [0, 0, 0], [size[2], size[1], size[0]], col), "rotate": [0, 0, tilt], "repeat": lin(nz=nz_, sz=2*b/nz_)}], at=[a+out, y, off*.6], mirror="x")
         cor = grp(n+"_c", [grp("turn", [ball("vane", [0, 0, 0], size, col, rotate=[-tilt, 0, 0])], rotate=[0, 45, 0])], at=[a+out*.6, y, b+out*.6], mirror="xz")
         return [front, side, cor]
     dark = quill("long", "#5b4332", [.036, .135, .017], H-.045, .040, 42, 11, 6)
