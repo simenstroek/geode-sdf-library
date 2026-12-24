@@ -32,9 +32,9 @@ def sun_stone():
     C, CL, D, FL = "#968f7e", "#aaa28e", "#544f45", "#7d7667"
     cy = .80; zf = .215
     P = lambda a, d, t=0, z=0: plane(f"break{a}", (d*math.cos(math.radians(a)), cy+d*math.sin(math.radians(a)), z), (math.cos(math.radians(a)), math.sin(math.radians(a)), t), C, blend=.012)
-    stone = [box("boulder", [0, cy, -.02], [2, 2, .47], C), P(97, .76, -.16), P(66, .86, .22), P(24, .80, -.28), P(-9, .84, .16), P(-46, .86, -.30), P(-132, .90, .26), P(-163, .83, -.2), P(171, .86, .24), P(137, .79, -.24)]
+    stone = [box("boulder", [0, cy, -.02], [2, 2, .47], C), P(97, .76, -.16), P(66, .86, .22), P(27, .78, -.34), P(-6, .87, .20), P(-46, .86, -.30), P(-136, .84, .30), P(-166, .86, -.2), P(171, .86, .24), P(134, .73, -.30)]
     q = lambda n, a, d, z, t: plane(n, (d*math.cos(math.radians(a)), cy+d*math.sin(math.radians(a)), z), (math.cos(math.radians(a)), math.sin(math.radians(a)), t), C, blend=.010)
-    stone += [q("chip1", 42, .655, zf, 1.5), q("chip2", -62, .745, zf, 1.1), q("chip3", 160, .745, zf, 1.0), q("chip4", -115, .75, zf, 1.4), q("back1", 40, .10, -.255, -4.2), q("back2", 165, .06, -.255, -5), q("back3", -75, .16, -.255, -3.4), q("back4", 105, .40, -.255, -1.7), q("back5", -20, .42, -.255, -1.6), q("back6", -140, .45, -.255, -1.5)]
+    stone += [q("chip1", 42, .655, zf, 1.5), q("chip2", -62, .745, zf, 1.1), q("chip3", 160, .745, zf, 1.0), q("chip4", -115, .75, zf, 1.4), q("ledge", -28, .755, zf, 1.9), q("chip5", 112, .735, zf, .9), q("back1", 40, .10, -.255, -4.2), q("back2", 165, .06, -.255, -5), q("back3", -75, .16, -.255, -3.4), q("back4", 105, .40, -.255, -1.7), q("back5", -20, .42, -.255, -1.6), q("back6", -140, .45, -.255, -1.5)]
     f = 1.58; m, p, z, E_, zm = visage(CL, D, CL, wide=1.10, jaw=1.12, eyes="open", mouth="shut", nose=1.12, lip=1.18, LID=CL, EYE=C, brow=1.2)
     band = [grp("headband", [S("cylinder", "roll", [0, .243, -.006], [.246, .050, .200], CL, round=.3), S("cylinder", "line", [0, .243, 0], [1, .024, 1], D, mode="seam", blend=.004),
                              *[box(f"plait{i}", [.022+.044*i, .243, .09], [.007, .06, .10], D, mode="sub", rotate=[0, 12*i, 24], mirror="x") for i in range(3)]]),
@@ -107,8 +107,7 @@ def temple_step():
     zc = -1.10; F_ = zc+.98
     door = [box("door", [0, 1.94+.80, zc+.55], [1.10, 1.60, 1.50], "#4a4437", mode="sub")]
     house = grp("shrine", [slab("plinth", 3.02, zc-1.08, zc+1.08, 1.92, 2.18, C2, .15), tier("walls", 2.72, zc-.94, zc+.94, [2.16, 2.55, 2.93, 3.31, 3.68], .62), *door])
-    jambs = grp("jambs", [box("pier", [.77, 2.93, F_+.04], [.42, 1.50, .34], C2, round=.06), box("pier_foot", [.77, 2.22, F_+.06], [.52, .20, .42], C2, round=.12), box("pier_cap", [.77, 3.56, F_+.06], [.52, .16, .42], C2, round=.12), box("pier_sunk", [.77, 2.90, F_+.23], [.20, .90, .08], DK, mode="sub"),
-                          box("pier_step", [.77, 2.90, F_+.17], [.10, .10, .10], C2, rotate=[0, 0, 45])], mirror="x")
+    jambs = grp("jambs", [box("pier", [.77, 2.93, F_+.04], [.42, 1.50, .34], C2, round=.06), box("pier_foot", [.77, 2.22, F_+.06], [.52, .20, .42], C2, round=.12), box("pier_cap", [.77, 3.56, F_+.06], [.52, .16, .42], C2, round=.12), box("pier_sunk", [.77, 2.90, F_+.23], [.20, .90, .08], DK, mode="sub")], mirror="x")
     lintel = grp("lintel", [box("beam", [0, 3.60, F_+.02], [1.60, .26, .30], C2, round=.06), box("beam_line", [0, 3.60, 0], [9, .12, 9], J, mode="seam", blend=.014)])
     fr = 3.66
     entab = [slab("cornice_low", 3.02, zc-1.09, zc+1.09, fr, fr+.14, C2, .2), box("frieze", [0, fr+.28, zc], [2.80, .32, 1.96], DK),
@@ -164,6 +163,7 @@ def spout_lion():
     throat = [cyl("throat", [0, -.150, .14], .062, .20, "#39342c", axis="z", mode="sub", blend=.01)]
     ve = view([.088, .070, .2], 32, 4); ec, en = F.hit(*ve(0, 0)); fr = frame(en, [0, 1, 0])
     eye = [ball("socket", R(ec+en*.006), [.112, .084, .060], G, mode="sub", blend=.010, mirror="x", rotate=fr), ball("eyeball", R(ec-en*.020), [.082, .082, .082], E, mirror="x"),
+           grp("pupil", [cyl("ring", [0, 0, 0], .017, .2, G, axis="z")], at=R(ec), rotate=fr, mirror="x", mode="seam", blend=.0055),
            drape(F, "lid_upper", ve, [(-.058, -.020), (-.036, .024), (0, .040), (.038, .026), (.064, -.004)], [.0100, .0115, .0125, .0115, .0100], CL, rise=.013, blend=.004),
            drape(F, "lid_lower", ve, [(-.058, -.020), (-.028, -.036), (.010, -.040), (.042, -.026), (.064, -.004)], [.0100, .0100, .0105, .0100, .0100], CL, rise=.009, blend=.004)]
     H = Field(mass+nose+[lip]); vm = view([.075, -.03, .3], 50); top = view([0, .15, .15], 0, 45)
@@ -181,7 +181,7 @@ def spout_lion():
               spl("tongue_groove", [(0, -.160, .18, .012), (0, -.152, .26, .012), (0, -.165, .350, .012), (0, -.215, .408, .011)], G, .004, mode="sub")]
     # mane: S-curled locks in two rows
     def lock(s, c): return [spl("lock", [(0, -.06*s, -.006, .036*s), (.004*s, 0, .012, .042*s), (-.008*s, .055*s, .012, .036*s), (.014*s, .100*s, .002, .018*s)], c, .004),
-                            *[spl(f"strand{i}", [(x*s, -.05*s, .038*s, .010), ((x+.003)*s, 0, .055*s, .010), ((x-.007)*s, .045*s, .050*s, .010), ((x*.4)*s, .078*s, .038*s, .010)], G, .002, mode="sub") for i, x in enumerate((-.015, .015))]]
+                            *[spl(f"strand{i}", [(x*s, -.05*s, .043*s, .010), ((x+.003)*s, 0, .061*s, .010), ((x-.007)*s, .045*s, .056*s, .010), ((x*.4)*s, .078*s, .046*s, .010)], G, .002, mode="sub") for i, x in enumerate((-.015, .015))]]
     mane = [grp("mane_back", [grp("locks", lock(1.08, C), repeat=rad(17, .255, "z"))], at=[0, 0, -.004]), grp("mane_front", [grp("ring", [grp("locks", lock(.92, CL), repeat=rad(14, .205, "z"))], rotate=[0, 0, 11])], at=[0, 0, .058])]
     collar = cyl("mane_root", [0, 0, .02], .225, .10, C, axis="z", round=.4)
     hd = [grp("beast", [*mass, *nose, lip, mouth, *throat, *eye, *cuts, ear, *teeth, *tongue])]
@@ -209,7 +209,7 @@ def spout_serpent():
            grp("pupil", [cyl("ring", [0, 0, 0], .021, .2, G, axis="z", mode="add")], at=R(ec), rotate=fr, mirror="x", mode="seam", blend=.0065),
            drape(F, "lid_upper", ve, [(-.066, -.010), (-.044, .036), (0, .054), (.044, .036), (.068, -.012)], [.0105, .0130, .0145, .0130, .0105], CL, rise=.016, blend=.003), drape(F, "lid_lower", ve, [(-.066, -.010), (-.038, -.044), (.004, -.054), (.044, -.040), (.068, -.012)], [.0105, .0115, .0120, .0115, .0105], CL, rise=.011, blend=.003)]
     # curled nostrils and curled brow ends
-    nos = [curl("nostril_scroll", [.066, .078, .470], [-8, 62, 0], .052, .056, CL, G, turns=1.15, w=.0105, start=200, mirror="x", blend=.010), spl("snout_roll", [(0, .165, .545, .036), (0, .222, .528, .032), (0, .238, .480, .026), (0, .205, .452, .020)], CL, .006),
+    nos = [curl("nostril_scroll", [.066, .078, .470], [-8, 62, 0], .052, .056, CL, G, turns=1.15, w=.0105, start=200, mirror="x", blend=.010), spl("snout_roll", [(0, .165, .545, .036), (0, .205, .520, .031), (0, .216, .478, .026), (0, .188, .452, .020)], CL, .006),
            curl("brow_scroll", [.196, .170, .085], [-14, 58, 0], .066, .062, CL, G, turns=1.25, w=.0115, start=150, mirror="x", blend=.006), ]
     H = Field([*mass, lip]); vm = view([.075, .0, .32], 74); sd = side
     cuts = [drape(H, "snout_line", sd, [(-.200, .010), (-.290, .022), (-.375, .020), (-.420, .035)], .0110, G, sink=.010, blend=.003), drape(H, "snout_line2", sd, [(-.255, .066), (-.320, .062), (-.385, .062)], .0105, G, sink=.009, blend=.003),
@@ -232,7 +232,7 @@ def spout_serpent():
             grp("ruff_front", [grp("ring", [grp("tilt", [grp("feathers", feather(.95, CL), rotate=[20, 0, 0])], repeat=rad(14, .218, "z"))], rotate=[0, 0, 12.86])], at=[0, 0, .066])]
     collar = cyl("ruff_root", [0, 0, .015], .245, .10, C, axis="z", round=.4)
     T, Hc = .20, .46
-    whole = [block(.88, .92, T, C, G, [([.45, .93, .21], [.11, .08, .08], [20, 24, 40]), ([-.45, .30, .21], [.05, .18, .05], [4, 42, -5]), ([-.20, .0, .21], [.18, .04, .05], [38, 0, 4])]), grp("head", [collar, *ruff, hd], at=[0, Hc, T-.004])]
+    whole = [block(.88, .92, T, C, G, [([.45, .93, .21], [.11, .08, .08], [20, 24, 40]), ([-.45, .30, .21], [.05, .18, .05], [4, 42, -5])]), grp("head", [collar, *ruff, hd], at=[0, Hc, T-.004])]
     # sunk step corners on the block
     whole[0]["children"] += [grp("corner_steps", [box("s1", [.385, .825, .20], [.07, .12, .05], G), box("s2", [.345, .855, .20], [.15, .06, .05], G)], mode="sub", mirror="x"), grp("corner_steps_low", [box("s1", [.385, .095, .20], [.07, .12, .05], G), box("s2", [.345, .065, .20], [.15, .06, .05], G)], mode="sub", mirror="x")]
     return ("Mass: a wall block; a feathered serpent's head of blended masses (neck, crown, long snout turned up at the tip, heavy brow, jaw). Cut: open mouth as one wedge with a bored throat for the water, sockets, lines draped along the snout and jaw, scroll grooves, a gutter down the tongue. "
@@ -249,8 +249,8 @@ def tree_of_life():
     loops = {"low_in": (.086, .222, .055), "low_out": (.190, .243, .050), "mid_in": (.082, .350, .056), "mid_out": (.186, .358, .051), "top": (.068, .470, .052)}
     base = [lathe("base", [0, .05, 0], [[.104, -.05], [.110, -.046], [.112, -.038], [.109, -.031], [.099, -.027], [.090, -.018], [.074, -.003], [.058, .014], [.046, .034], [.038, .056], [.034, .075]], C),
             spl("trunk", [(0, .09, 0, .035), (0, .16, 0, .031), (0, .25, 0, .026), (0, .36, 0, .021), (0, .46, 0, .016), (0, .535, 0, .013)], C, .008)]
-    base += [grp("roots", [grp("root", [spl("r", [(0, .118, -.036+.002, .012), (.004, .075, -.022, .0115), (-.004, .045, .000, .0115), (.004, .026, .018, .010)], CL, .003)], repeat=rad(7, .068))]),
-             grp("foot_cuts", [ball("leaf_cut", [0, .046, 0], [.012, .030, .012], D, repeat=rad(7, .0665))], rotate=[0, 180/7, 0], mode="sub")]
+    base += [grp("roots", [grp("root", [spl("r", [(0, .122, -.048, .010), (.004, .075, -.022, .0115), (-.004, .045, .000, .0115), (.004, .026, .018, .010)], CL, .003)], repeat=rad(7, .068))]),
+             grp("foot_cuts", [ball("leaf_cut", [0, .046, 0], [.017, .036, .020], D, repeat=rad(7, .0665))], rotate=[0, 180/7, 0], mode="sub")]
     tree = [grp("frame", [*base, *[loop(k, *v) for k, v in loops.items()]])]
     parts = []
     def leaf(n, x, y, a, s=1, c=CL): 
@@ -263,6 +263,7 @@ def tree_of_life():
         return grp(n, kids, at=[x, y, z], **({"mirror": mir} if mir else {}))
     parts += [flower("crown_flower", 0, .575, .038, 6, d=.022, mir=None), flower("side_flower", *pol(*loops["mid_out"][:2], .082, 2), .032, 6, d=.020)]
     for i, (y, z, r) in enumerate([(.222, .030, .021), (.350, .024, .019), (.462, .019, .017)]): parts.append(flower(f"trunk_rosette{i}", 0, y, r, 6, z=z, d=.013, mir="z"))
+    parts += [ball("tie_low", [.138, .233, 0], [.026, .034, .036], CD, mirror="x", rotate=[0, 0, -12]), ball("tie_mid", [.135, .354, 0], [.026, .034, .036], CD, mirror="x"), ball("tie_up", [.075, .412, 0], [.034, .024, .036], CD, mirror="x", rotate=[0, 0, 6]), ball("tie_side", [.188, .300, 0], [.034, .024, .036], CD, mirror="x")]
     # buds on short curled stems inside the upper loops
     def bud(n, k, a, s=1):
         cx, cy, r = loops[k]; p0 = pol(cx, cy, r, a); p1 = pol(cx, cy, r*.45, a+25); 
@@ -283,7 +284,7 @@ def tree_of_life():
 
 
 # ---------------------------------------------------------------- retablo
-def figure(robe, trim, shawl, apron, skin="#c98f62", hair="#2a1c16", hold=None, crown=None):
+def figure(robe, trim, shawl, apron, fine=True, skin="#c98f62", hair="#2a1c16", hold=None, crown=None):
     """Small painted figure, height 1, facing +z."""
     K = "#1d1512"
     k = [lathe("robe", [0, 0, 0], [[.200, 0], [.205, .02], [.190, .12], [.160, .30], [.125, .48], [.108, .57], [.122, .66], [.128, .72], [.095, .78], [.045, .81]], robe),
@@ -295,6 +296,7 @@ def figure(robe, trim, shawl, apron, skin="#c98f62", hair="#2a1c16", hold=None, 
          ball("hand", [.030, .592, .168], [.070, .060, .060], skin, mirror="x"), cyl("neck", [0, .80, .005], .042, .08, skin),
          ball("hair", [0, .905, -.018], [.205, .230, .200], hair), spl("x", [(0, 0, 0, 1)], hair) if False else ball("hair_fall", [.072, .820, -.020], [.090, .190, .110], hair, mirror="x"),
          ball("face", [0, .885, .030], [.158, .196, .160], skin), ball("nose", [0, .878, .112], [.028, .044, .030], skin), ball("eye", [.034, .900, .100], [.030, .020, .018], K, mirror="x"), box("brow", [.034, .922, .098], [.038, .008, .016], K, mirror="x", rotate=[0, 0, -6]), ball("mouth", [0, .842, .098], [.042, .014, .018], "#9c2f24"), ball("cheek", [.046, .866, .088], [.032, .028, .018], "#d0774f", mirror="x")]
+    if not fine: k = [x for x in k if x["name"] not in ("belt", "brow", "cheek")]
     return k+(hold or [])+(crown or [])
 def retablo():
     RD, RD2, TE, OC, CR, GR, IN = "#a3402c", "#7f2c20", "#1f6f70", "#d79a3a", "#ecdcb4", "#4f8a4c", "#5b3a26"
@@ -302,7 +304,7 @@ def retablo():
     def opening(g, d, z, c, **k): return grp("opening", [box("bay", [0, .150, z], [.176+2*g, .180+2*g, d], c), cyl("lobe_mid", [0, .262, z], .050+g, d, c, axis="z"), cyl("lobe_side", [.055, .238, z], .033+g, d, c, axis="z", mirror="x")], **k)
     proud = lambda h, kids, n, m="x": grp(n, kids, at=[0, 0, Zf+h/2], **({"mirror": m} if m else {}))
     leaf = lambda n, x, y, a, b, r, c, d=.006, z=0: almond(n, [x, y, z], b, a, d, c, rotate=[0, 0, r-90])
-    def rose(n, x, y, r, c, e, z=0, d=.008, m=5): return grp(n, [cyl("petal", [0, 0, 0], r*.48, d, c, axis="z", round=.3, repeat=rad(m, r*.56, "z")), cyl("heart", [0, 0, d*.2], r*.36, d*1.2, e, axis="z", round=.3)], at=[x, y, z])
+    def rose(n, x, y, r, c, e, z=0, d=.008, m=5): return grp(n, [ball("petal", [0, 0, 0], [r*.98, r*.98, d*1.2], c, repeat=rad(m, r*.56, "z")), cyl("heart", [0, 0, d*.2], r*.36, d*1.2, e, axis="z", round=.3)], at=[x, y, z])
     body = [box("case", [0, .190, 0], [.300, .336, .150], RD, round=.02),
             grp("field", [box("f", [0, .183, Zf], [.274, .290, .006], TE), opening(.0125, 1, Zf, RD, mode="sub")]), grp("side_field", [box("f", [.150, .183, 0], [.006, .290, .118], TE)], mirror="x"),
             proud(.004, [grp("post_leaves", [leaf("up", .1135, .012, .0170, .0070, 52, OC), leaf("dn", .1235, -.008, .0170, .0070, 128, OC), ball("berry", [.1085, -.012, 0], [.0085, .0085, .012], CR)], at=[0, .144, 0], repeat=lin(1, 4, 1, 0, .046, 0)),
@@ -329,8 +331,8 @@ def retablo():
     hat = [cyl("brim", [0, .965, 0], .185, .026, "#cdb06a", round=.5), lathe("hat", [0, 1.02, 0], [[.100, -.05], [.092, .02], [.070, .055], [0, .065]], "#cdb06a"), cyl("hatband", [0, .990, 0], .103, .026, "#a3402c", round=.3)]
     fl = .0590
     figs = [grp("lady", scaled(figure("#2f6fa0", OC, "#c9432f", CR, crown=crown, hold=flowers), .172), at=[0, fl, -.004]),
-            grp("helper_left", scaled(figure("#7d2f4a", CR, OC, TE, hold=basket), .118), at=[-.0605, fl, .022], rotate=[0, 14, 0]),
-            grp("helper_right", scaled(figure("#3c7a55", OC, CR, "#a3402c", hold=basket, crown=hat), .114), at=[.0605, fl, .022], rotate=[0, -14, 0])]
+            grp("helper_left", scaled(figure("#7d2f4a", CR, OC, TE, fine=False, hold=basket), .118), at=[-.0605, fl, .022], rotate=[0, 14, 0]),
+            grp("helper_right", scaled(figure("#3c7a55", OC, CR, "#a3402c", fine=False, hold=basket, crown=hat), .114), at=[.0605, fl, .022], rotate=[0, -14, 0])]
     return ("Painted wooden box shrine of the Andes and Mexico. Mass: one case with moulded foot and cornice boards. Cut: a deep niche with a five-lobed head, plank gaps in its back. "
             "Paint as thin raised relief on teal fields: leaf garlands, roses, nested diamonds on the sides, a tulip with scrolls in the scalloped crest. Added: a glory of rays, and three folk figures of painted paste: a crowned lady with flowers, two helpers with fruit baskets. Case mirrors in x, the helpers do not.",
             tags("shrine", ["retablo", "nicho", "shadow box", "altar box", "folk art box", "devotional box"], "surface", {"Wood": {"material": "wood", "finish": ["painted"], "hollow": True}, "Plaster": {"material": "plaster", "finish": ["painted"]}}, setting=["church", "home"]), [L("Wood", wood, .55), L("Plaster", figs, .55)])

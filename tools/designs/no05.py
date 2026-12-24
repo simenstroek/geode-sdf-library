@@ -165,7 +165,7 @@ def fish_spear():
         if "points" in q: q["points"] = [[p[0]*k, y0+(p[1]-y0)*k, p[2], p[3]*1.1] for p in q["points"]]
         return q
     iron = iron[:2]+[big(iron[2]), poly("mid_head", [(-.052, 1.957), (0, 1.905), (.052, 1.957), (0, 2.14)], .026, IL),
-            grp("tines", [big(side[0]), poly("barb_a", sorted_ccw([(.162, 1.944), (.170, 2.002), (.076, 1.872)]), .022, IL), poly("barb_b", sorted_ccw([(.175, 1.788), (.177, 1.86), (.090, 1.723)]), .022, IL)], mirror="x")]
+            grp("tines", [big(side[0]), poly("barb_a", sorted_ccw([(.162, 1.944), (.170, 2.002), (.108, 1.926), (.114, 1.902)]), .022, IL), poly("barb_b", sorted_ccw([(.175, 1.788), (.177, 1.86), (.090, 1.723)]), .022, IL)], mirror="x")]
     t = tags("fish_spear", "held", {"Wood": mat("lumber"), "Rope": mat("rope"), "Metal": mat("wrought_iron")}, aka=["leister", "trident", "eel spear", "fishing spear"], setting=["harbour", "camp"])
     return ("Mass: a long round shaft, an iron head of three tines at the top: a straight middle point and two springing side tines. Added: inward barbs, a cord binding at the joint. Symmetry: the side tines mirrored.",
             t, [L("Wood", shaft, .65), L("Rope", bind, .9), M("Metal", iron, .45)])
@@ -495,7 +495,7 @@ def game_sticks():
         return grp(n, [box("cube", [0, s/2, 0], [s, s, s], c, round=.18)]+pips, at=at, rotate=[0, yaw, 0])
     dice = [die("die0", [-.150, base-.002, .222], 18, W2), die("die1", [-.030, base-.002, .232], -24, W1)]
     scoops = [cyl(f"n{i}", [x, base/2, z], r, .1, HIDE, mode="sub") for i, (x, z, r) in enumerate(((-.40, -.08, .075), (-.33, .24, .065), (.39, .09, .065), (.28, -.26, .07), (-.10, -.36, .09), (.12, .38, .085)))]
-    hide = [S("cylinder", "skin", [0, base/2+.001, .015], [.70, base+.002, .61], HIDE, round=.15)]+scoops
+    hide = [S("cylinder", "skin", [0, base/2+.001, .015], [.665, base+.002, .61], HIDE, round=.15)]+scoops
     t = tags("game_sticks", "surface", {"Wood": mat("wood", finish=["polished"]), "Leather": mat("leather")}, aka=["stick dice", "throwing sticks", "dice game", "gambling sticks"], setting=["camp", "home"], scale=2)
     return ("Mass: three flat throwing sticks of different outlines fanned wide apart and two cube dice on a thin hide. Cut: eyes, lashed crosses and chevrons in the sticks, rings and pips on the dice, the ragged hide edge.",
             t, [L("Wood", sticks+dice, .45), L("Leather", hide, .85)])
