@@ -394,6 +394,251 @@ def ceiling_latillas():
     return about, tags("ceiling", ["latillas", "pole ceiling", "latilla roof", "roof poles", "viga ceiling"], "ceiling", {"Wood": M("pine")}), [L("Wood", wood, .84)]
 
 
+
+# ================================================================ PART 2: pueblo pieces
+from na02 import poly
+AD, AD_D, AD_L, ADH = "#cb9f72", "#b08358", "#d9b186", "#4a3424"
+NA = "native_american"
+def lumpy(n, seed, pts, c, size=(.34, .26, .06), blend=.05, mode="add"):
+    """Flat soft swellings of plaster: pts = (x, y, z) on a face."""
+    rn = random.Random(seed)
+    return [ball(f"{n}{i}", R(q), R([size[0]*rn.uniform(.7, 1.2), size[1]*rn.uniform(.7, 1.2), size[2]]), c, blend=blend) for i, q in enumerate(pts)]
+def flat_log(n, p0, p1, r, c, heart=True):
+    """Peeled log between two points with light end grain."""
+    out = [rod(n, p0, p1, r, c, .1)]
+    d = [q-p for p, q in zip(p0, p1)]; l = math.sqrt(sum(x*x for x in d)); u = [x/l for x in d]
+    for i, (p, sg) in enumerate(((p0, -1), (p1, 1))):
+        at = lambda t: [p[k]+sg*u[k]*t for k in range(3)]
+        out += [rod(f"{n}e{i}", at(-.03), at(.004), r*.86, "#d9b182", 0), rod(f"{n}r{i}", at(-.03), at(.007), r*.55, "#c29364", 0), rod(f"{n}h{i}", at(-.03), at(.010), r*.2, "#a2764c", 0)]
+    return out
+
+
+@design("walls/parapet_stepped", NA)
+def parapet_stepped():
+    D = .42; hs = [.46, .76, 1.06, 1.45]
+    body = []
+    for i, h in enumerate(hs):
+        a = -1.0+i*.5
+        body.append(bx(f"step{i}", a, 1.2, 0 if i == 0 else hs[i-1]-.2, h, -D/2, D/2, AD, .2, blend=0 if i == 0 else .035))
+    body.append(bx("base", -1.2, 1.2, 0, .24, -D/2, D/2, AD, .02))
+    for s in (1, -1):
+        body += lumpy(f"l{s}", 3+s, [(x, y, s*(D/2-.012)) for x, y in ((-.72, .22), (-.3, .5), (.1, .3), (.3, .75), (.62, .55), (.72, 1.08), (-.02, .62), (.5, .2))], AD, (.34, .24, .055))
+    body.append(box("ends", [0, 1.0, 0], [2.0, 2.0, 1.0], AD, mode="intersect"))
+    for i, (x, y, a) in enumerate(((-.55, .2, 35), (.15, .46, -30), (.55, .86, 40), (.8, .34, -35))):
+        body.append(box(f"crack{i}", [x, y, D/2+.012], [.2, .012, .03], AD_D, rotate=[0, 0, a], mode="sub", round=.5))
+    about = ("Mass: a stepped adobe parapet: four rounded steps rising from left to right, the plaster softly swelling with a few hairline cracks. Both ends flat and square at x +-1, for sitting on a wall top or in a row.")
+    return about, tags("parapet", ["stepped parapet", "adobe wall top", "pueblo parapet", "stair wall", "step wall"], "ground", {"Adobe": M("adobe")}, sockets=walls(1.0)), [L("Adobe", body, .96)]
+
+
+@design("doors/lintel_adobe_carved", NA)
+def lintel_adobe_carved():
+    W, H, D = 1.8, .42, .34; y0 = .30; zf = D/2
+    body = [bx("beam", -W/2, W/2, y0, y0+H, -D/2, D/2, AD, .1)]
+    for s in (-1, 1): body.append(bx(f"block{s}", s*.66-.16, s*.66+.16, 0, y0+.06, -D/2+.02, D/2-.02, AD, .14, blend=.012))
+    body += lumpy("l", 4, [(-.7, y0+.33, D/2-.028), (.6, y0+.1, D/2-.028), (.1, y0+.36, -D/2+.028), (-.5, y0+.15, -D/2+.028)], AD, (.3, .18, .056), .03)
+    mid = y0+.21
+    def recess(n, x0, x1): return bx(n, x0, x1, mid-.115, mid+.115, zf-.045, zf+.2, AD_D, .03, mode="sub")
+    body += [recess("rl", -.74, -.24), recess("rr", .24, .74), bx("rm", -.19, .19, mid-.13, mid+.13, zf-.04, zf+.2, AD_D, .02, mode="sub")]
+    z = zf-.034
+    def ridge(n, pts, r=.022, c=AD_L): return spl(n, [(x, y, z, r) for x, y in pts], c)
+    # left: rolling hills and a spiral;  middle: a stepped peak;  right: small peaks
+    body += [ridge("wave", [(-.73, mid-.07), (-.66, mid-.01), (-.60, mid-.07), (-.53, mid+.02), (-.45, mid-.07), (-.40, mid-.02), (-.35, mid-.08), (-.24, mid-.08)], .024),
+             ridge("curl", [(-.34, mid+.02), (-.29, mid+.07), (-.36, mid+.085), (-.385, mid+.045), (-.345, mid+.035)], .018),
+             ridge("peak", [(-.17, mid-.105), (0, mid+.10), (.17, mid-.105)], .034), ridge("inner", [(-.065, mid-.11), (0, mid-.025), (.065, mid-.11)], .024),
+             ridge("hills", [(.24, mid-.08), (.31, mid-.065), (.37, mid+.015), (.43, mid-.065), (.50, mid-.01), (.56, mid-.07), (.62, mid+.035), (.69, mid-.07), (.74, mid-.075)], .022),
+             ball("sun", [.34, mid+.065, z], [.065, .065, .05], AD_L)]
+    about = ("Mass: a thick adobe lintel beam resting on two short blocks, edges soft. Cut: two long framed panels and a middle one in the front face, filled with our own raised motifs: rolling lines and a curl, a stepped peak, small hills and a sun.")
+    return about, tags("lintel", ["carved lintel", "door lintel", "adobe beam", "door head", "window lintel"], "wall", {"Adobe": M("adobe", finish=["carved"])}), [L("Adobe", body, .96)]
+
+
+SAND = ["#c39869", "#b4895d", "#cfa677", "#a87f56", "#bd9268"]
+@design("walls/corner_sandstone", NA)
+def corner_sandstone():
+    rn = random.Random(9); stones, core = [], []
+    O, T, end = .75, .5, -.75; zc = O-T/2
+    hs = [.26, .15, .17, .24, .14, .19, .16, .22, .15, .2]; k = 2.0/sum(hs); y = 0
+    for i, h in enumerate(hs):
+        h *= k; big = h > .2
+        for leg in ("x", "z"):
+            owns = (i % 2 == 0) == (leg == "x")
+            far = O if owns else O-T-.015
+            a = end; j = 0
+            while a < far-.01:
+                w = rn.uniform(.24, .46)*(1.25 if big else 1)
+                if far-(a+w) < .2: w = far-a
+                if owns and far-(a+w) <= .001: a2 = far
+                else: a2 = a+w
+                p = rn.uniform(-.028, .028); col = SAND[rn.randrange(5)]
+                u0, u1 = a+(.012 if a == end else .012), a2-(.0 if a2 >= far else .012)
+                v0, v1 = zc-T/2-p, zc+T/2+p
+                hh = h-.018+rn.uniform(-.012, .004)
+                kw = dict(rd=.34 if big else .45, rotate=[r4(rn.uniform(-2.5, 2.5)), r4(rn.uniform(-3, 3)), r4(rn.uniform(-2.5, 2.5))])
+                nm = f"{leg}{i}_{j}"
+                stones.append(bx(nm, u0, u1, y+.004, y+.004+hh, v0, v1, col, **kw) if leg == "x" else bx(nm, v0, v1, y+.004, y+.004+hh, u0, u1, col, **kw))
+                a = a2; j += 1
+        y += h
+    stones = [grp("x_leg", [q for q in stones if q["name"][0] == "x"]+[box("endx", [end+1.5, 1.2, 0], [3, 2.6, 3], SAND[1], mode="intersect")]),
+              grp("z_leg", [q for q in stones if q["name"][0] == "z"]+[box("endz", [0, 1.2, end+1.5], [3, 2.6, 3], SAND[1], mode="intersect")])]
+    core = [bx("cx", end+.02, O-.09, 0, 1.93, zc-T/2+.075, zc+T/2-.075, "#8a6a4a"), bx("cz", zc-T/2+.075, zc+T/2-.075, 0, 1.93, end+.02, O-.09, "#8a6a4a")]
+    so = {"left": {"joins": "wall", "at": [end, 0, zc], "dir": [-1, 0, 0]}, "right": {"joins": "wall", "at": [zc, 0, end], "dir": [0, 0, -1]}}
+    about = ("Mass: a corner of a dry sandstone wall: ten uneven courses of rough blocks, thick and thin, the two legs interlocking by turns at the corner, dark mud pinning behind the joints. Both legs end flat at their sockets. .5 thick, 2 m high.")
+    return about, tags("wall", ["sandstone corner", "stone wall corner", "pueblo stone corner", "masonry corner", "ruin corner"], "ground", {"Stone": M("sandstone"), "Mud": M("mud")}, sockets=so), \
+        [L("Stone", stones, .95), L("Mud", core, .97)]
+
+
+@design("roofs/spout_log", NA)
+def spout_log():
+    r = .19; h = .6; rn = random.Random(5); out, inn = "#8a6a4a", "#b78c5f"
+    body = [spl("log", [(0, r, -h-.15, r*.95), (.008, r-.004, -.35, r), (-.006, r+.004, 0, r*.93), (.01, r, .3, r*.99), (0, r, h+.15, r*.92)], out),
+            box("cut", [0, r+.5+.035, 0], [1, 1, 2], inn, mode="sub"),
+            spl("bore", [(0, r+.08, -h-.3, r*.76), (.006, r+.075, 0, r*.72), (0, r+.07, h+.3, r*.73)], inn, mode="sub"),
+            box("ends", [0, .4, 0], [1, .8, 2*h], "#c8a070", mode="intersect")]
+    for i, (a, z0, z1) in enumerate(((-155, -.5, .1), (-125, -.1, .55), (-95, -.55, -.15), (-55, .0, .5), (-25, -.45, .2), (-170, .15, .58), (-8, -.1, .4))):
+        aa = math.radians(a); x, y = math.cos(aa)*r*.97, r+math.sin(aa)*r*.97
+        body.append(spl(f"bark{i}", [(x, y, z0, .009), (x*1.03, r+(y-r)*1.03, (z0+z1)/2, .014), (x, y, z1, .009)], "#5b422d", mode="sub"))
+    body += [ball("knot", [r*.93, r-.01, .1], [.08, .1, .17], out, blend=.03), ball("knot_eye", [r*.93+.04, r-.01, .1], [.035, .04, .075], "#4d3624", mode="sub")]
+    for i, x in enumerate((-.045, .05)):
+        body.append(spl(f"grain{i}", [(x, r-.065, -.5+i*.2, .007), (x*.8, r-.062, .0, .008), (x, r-.065, .35+i*.15, .007)], "#8e6742", mode="sub"))
+    about = ("Mass: a water spout (canale): a short weathered log split and hollowed into an open trough, both ends sawn flat, bark splits and a knot outside, paler wood inside. The back end goes into the wall, water leaves at the front.")
+    return about, tags("spout", ["water spout", "canale", "roof drain", "gutter", "log trough"], "wall", {"Wood": M("pine", finish=["carved"])},
+                       sockets={"water": {"for": "water", "at": [0, r4(r-.04), h], "dir": [0, 0, 1], "size": .2}}), [L("Wood", body, .84)]
+
+
+@design("roofs/chimney_pot_clay", NA)
+def chimney_pot_clay():
+    c, cd = "#b26e4a", "#96573a"
+    body = [bx("base", -.34, .34, 0, .40, -.34, .34, c, .16),
+            box("flare", [0, .44, 0], [.67, .30, .67], c, cone=.36, round=.05, blend=.045),
+            box("neck", [0, .70, 0], [.46, .40, .46], c, cone=.13, round=.12, blend=.08),
+            bx("rim", -.265, .265, .86, 1.02, -.265, .265, c, .22, blend=.012)]
+    body += lumpy("lf", 7, [(-.12, .2, .318), (.15, .3, .318), (0, .16, -.318)], c, (.24, .2, .06), .03)
+    body += [box("flue", [0, .90, 0], [.26, .62, .26], "#3a2418", mode="sub", round=.12),
+             box("crack", [.08, .33, .345], [.012, .18, .03], cd, rotate=[0, 0, 30], mode="sub"), box("crack2", [-.345, .2, -.06], [.03, .2, .012], cd, rotate=[25, 0, 0], mode="sub"),
+             box("flat", [0, -.5, 0], [2, 1, 2], c, mode="sub")]
+    about = ("Mass: a small square clay chimney: a wide soft-edged base flaring in to a narrower neck with a thick square rim, the square flue open and dark.")
+    return about, tags("chimney", ["clay chimney", "chimney pot", "adobe chimney", "smoke stack", "pueblo chimney"], "roof", {"Clay": {"material": "clay", "hollow": True}},
+                       sockets={"smoke": {"for": "smoke", "at": [0, 1.0, 0], "size": .24}}), [L("Clay", body, .9)]
+
+
+@design("doors/doorframe_carved", NA)
+def doorframe_carved():
+    xi, xo, D = .52, .72, .54; y0, H = 2.02, 2.28; c, cl, dk = "#8a5f3e", "#a1754d", "#4e3321"
+    wood = [bx("lintel", -.92, .92, y0, H, -D/2, D/2, "#94694a", .06), bx("cap_line", -.93, .93, H-.045, H, -D/2-.012, D/2+.012, cl, .1),
+            bx("head", -xi-.02, xi+.02, y0-.07, y0+.01, -D/2+.09, D/2-.09, dk, .1)]
+    for s in (-1, 1):
+        a, b = sorted((s*xi, s*xo))
+        wood += [bx(f"jamb{s}", a, b, 0, y0+.02, -D/2+.02, D/2-.02, c, .07), bx(f"foot{s}", a-.012, b+.012, 0, .10, -D/2+.005, D/2-.005, cl, .12)]
+        for q in (-1, 1):
+            z = q*(D/2-.02)
+            wood += [bx(f"cap{s}{q}", a-.012, b+.012, y0-.17, y0-.11, z-.03, z+.03, cl, .15), bx(f"cap2{s}{q}", a+.025, b-.025, y0-.30, y0-.21, z-.025, z+.025, cl, .15),
+                     bx(f"cap3{s}{q}", a+.06, b-.06, y0-.37, y0-.31, z-.02, z+.02, cl, .15),
+                     bx(f"groove{s}{q}", (a+b)/2-.018, (a+b)/2+.018, .18, y0-.45, z-.018, z+.018, dk, .3, mode="sub")]
+        wood.append(bx(f"endcheck{s}", s*.92-.03, s*.92+.03, y0+.09, y0+.11, -D/2+.05, D/2-.05, dk, mode="sub"))
+    # flowing scroll in a sunk panel on both faces of the lintel
+    mid = y0+.11
+    for q in (-1, 1):
+        z = q*(D/2)
+        wood.append(bx(f"panel{q}", -.66, .66, mid-.085, mid+.085, z-.028, z+.028, "#6e4a30", .1, mode="sub"))
+        def sc(n, pts, rr=.019): return spl(n, [(x, y, z-q*.022, rr) for x, y in pts], "#b88a5e")
+        for h in (-1, 1):
+            wood += [sc(f"sA{q}{h}", [(h*.02, mid-.05), (h*.13, mid+.05), (h*.27, mid+.045), (h*.30, mid-.02), (h*.235, mid-.04), (h*.21, mid+.005)]),
+                     sc(f"sB{q}{h}", [(h*.30, mid-.03), (h*.40, mid-.055), (h*.52, mid+.02), (h*.60, mid+.052), (h*.645, mid+.0), (h*.585, mid-.025), (h*.555, mid+.008)], .017),
+                     sc(f"sC{q}{h}", [(h*.45, mid+.055), (h*.38, mid+.02), (h*.36, mid+.06)], .013)]
+        wood.append(ball(f"bud{q}", [0, mid+.025, z-q*.02], [.085, .085, .05], "#b88a5e"))
+    about = ("Mass: an open timber doorway: two square jambs and a heavy overhanging lintel. Carved: a sunk panel with a flowing mirrored scroll on both faces of the lintel, stepped blocks under it on each jamb, a long groove down each jamb. No door leaf.")
+    return about, tags("doorframe", ["carved doorway", "door frame", "wooden doorway", "entrance", "portal", "archway"], "opening", {"Wood": M("pine", finish=["carved"])},
+                       cut={"shape": "rect", "at": [0, 0, 0], "size": [1.24, 2.14]}), [L("Wood", wood, .84)]
+
+
+@design("interior/banco", NA)
+def banco():
+    body = [bx("seat", -.9, .9, 0, .48, -.30, .36, AD, .2), bx("back", -.9, .9, .10, .95, -.34, -.08, AD, .34, blend=.045),
+            bx("plinth", -.89, .89, 0, .12, -.33, .355, AD, .08, blend=.03)]
+    body += lumpy("lf", 2, [(-.6, .2, .332), (-.05, .28, .332), (.55, .17, .332)], AD, (.42, .26, .06), .04)
+    body += lumpy("lb", 5, [(-.4, .7, -.108), (.35, .66, -.108), (.1, .78, -.315), (-.55, .4, -.315)], AD, (.4, .26, .06), .04)
+    body += [ball("sag", [.15, .545, .12], [.9, .14, .34], AD, mode="sub", blend=.06), box("flat", [0, -.5, 0], [3, 1, 2], AD, mode="sub")]
+    for i, (x, y, a, l) in enumerate(((-.62, .14, 25, .2), (-.5, .2, -50, .12), (.45, .26, -20, .18), (.56, .2, 60, .13), (.2, .09, 10, .16))):
+        body.append(box(f"crack{i}", [x, y, .362], [l, .012, .03], AD_D, rotate=[0, 0, a], mode="sub", round=.5))
+    about = ("Mass: a built-in adobe bench: a solid rounded seat block with a thick rounded back along the rear, soft plaster swellings, a worn dip in the seat and a few cracks in the front.")
+    return about, tags("bench", ["banco", "adobe bench", "clay seat", "built-in seat", "pueblo bench"], "ground", {"Adobe": M("adobe")}), [L("Adobe", body, .96)]
+
+
+@design("roofs/hatch_kiva", NA)
+def hatch_kiva():
+    rn = random.Random(31); w, T = .56, .11; mud = []
+    mud += [bx("slab", -.70, .70, 0, .085, -.66, .66, AD, .1)]
+    for i, (x, z, sx, sz) in enumerate(((-.66, -.4, .3, .5), (-.67, .25, .24, .6), (.67, -.2, .26, .7), (.63, .45, .34, .42), (-.25, -.66, .6, .24), (.35, -.63, .55, .28), (-.3, .66, .65, .22), (.3, .64, .5, .3), (-.6, .55, .3, .3), (.6, -.55, .28, .3))):
+        mud.append(ball(f"edge{i}", [x, .02, z], [sx, .14, sz], AD, blend=.05))
+    mud += [box("hole", [0, .1, 0], [2*(w-T), .6, 2*(w-T)], AD_D, mode="sub", round=.03), box("flat", [0, -.5, 0], [3, 1, 3], AD, mode="sub")]
+    wood = []
+    cols = ["#866244", "#977050", "#7a583c"]
+    for j, (y0, y1) in enumerate(((.065, .20), (.205, .34))):
+        for s in (-1, 1):
+            o = .014 if j else 0
+            wood += [bx(f"bx{j}{s}", -w, w, y0, y1, s*(w-T/2)-T/2+o, s*(w-T/2)+T/2-o, cols[(j+s) % 3], .08),
+                     bx(f"bz{j}{s}", s*(w-T/2)-T/2+o, s*(w-T/2)+T/2-o, y0, y1, -w, w, cols[(j+s+1) % 3], .08)]
+            wood.append(rod(f"gx{j}{s}", (-w+.12, (y0+y1)/2+rn.uniform(-.02, .02), s*(w-o+.004)), (w-.2, (y0+y1)/2+rn.uniform(-.02, .02), s*(w-o+.004)), .01, "#553b28", mode="sub"))
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            x, z = sx*(w-.045), sz*(w-.045)
+            wood += [bx(f"post{sx}{sz}", x-.075, x+.075, .05, .42, z-.075, z+.075, "#8f6a49", .1), bx(f"pcap{sx}{sz}", x-.038, x+.038, .41, .44, z-.038, z+.038, "#b08a62", .2)]
+    about = ("Mass: the roof hatch of a kiva: a square frame of two courses of heavy adzed planks with four corner posts, set on an irregular adobe collar; the middle open down into the kiva, for a ladder.")
+    return about, tags("hatch", ["kiva hatch", "roof hatch", "smoke hole", "roof opening", "trap door frame"], "roof", {"Wood": M("pine"), "Adobe": M("adobe")},
+                       sockets={"smoke": {"for": "smoke", "at": [0, .34, 0], "size": .7}}), [L("Wood", wood, .86), L("Adobe", mud, .96)]
+
+
+@design("floors/flagstones", NA)
+def flagstones():
+    E = .8; t = .10; g = .016
+    cols = ["#c59c70", "#b9916a", "#cfa87c", "#b08a62"]
+    shapes = [[(-E, -E), (-.17, -E), (-.20, -.45), (-.33, -.19), (-E, -.22)],          # corner
+              [(-.17, -E), (.33, -E), (.30, -.36), (.0, -.24), (-.20, -.45)],          # mid side
+              [(.33, -E), (E, -E), (E, -.13), (.42, -.10), (.30, -.36)],               # corner
+              [(.42, -.10), (E, -.13), (E, .40), (.33, .36), (.24, .08)],
+              [(.33, .36), (E, .40), (E, E), (.10, E), (.08, .40)],
+              [(-.38, .33), (.08, .40), (.10, E), (-.36, E)],
+              [(-E, .20), (-.38, .33), (-.36, E), (-E, E)],
+              [(-E, -.22), (-.33, -.19), (-.27, .05), (-.38, .33), (-E, .20)],
+              [(-.33, -.19), (-.20, -.45), (.0, -.24), (-.02, -.04), (-.27, .05)],      # centre pieces
+              [(.0, -.24), (.30, -.36), (.42, -.10), (.24, .08), (-.02, -.04)],
+              [(-.27, .05), (-.02, -.04), (.24, .08), (.08, .40), (-.38, .33)]]
+    stones = []
+    def area(p): return sum(a[0]*b[1]-b[0]*a[1] for a, b in zip(p, p[1:]+p[:1]))/2
+    for i, pts in enumerate(shapes):
+        cx, cz = sum(p[0] for p in pts)/len(pts), sum(p[1] for p in pts)/len(pts)
+        q = []
+        for x, z in pts:
+            d = math.hypot(x-cx, z-cz); f = max(0, 1-g*1.4/d)
+            q.append((x if abs(abs(x)-E) < 1e-6 else cx+(x-cx)*f, z if abs(abs(z)-E) < 1e-6 else cz+(z-cz)*f))
+        if area(q) < 0: q = q[::-1]
+        th = t-.012*((i*5) % 3)
+        k = poly("p", q, th, cols[i % 4])
+        for e in k["children"][1:]: e["blend"] = .012
+        stones.append(grp(f"flag{i}", [k], at=R([0, .02+th/2, 0]), rotate=[90, 0, 0]))
+    bed = [bx("sand", -E, E, 0, .03, -E, E, "#8c6c4c")]
+    about = ("Mass: a square of floor paved with eleven irregular sandstone flags fitted with narrow joints: four corner stones, side stones and three small ones in the middle, on a sand bed. The outer edges are flat and straight at +-.8 m: repeats both ways at 1.6 m.")
+    return about, tags("floor", ["flagstones", "stone floor", "paving", "sandstone paving", "flag floor", "paved floor"], "ground", {"Stone": M("sandstone"), "Sand": M("soil")}), [L("Stone", stones, .94), L("Sand", bed, .98)]
+
+
+@design("posts/post_corbel_log", NA)
+def post_corbel_log():
+    c, cl, dk = "#b58653", "#c3955f", "#73502f"; rn = random.Random(14)
+    wood = [spl("post", [(0, -.15, 0, .135), (.012, .7, .008, .125), (-.008, 1.5, -.005, .115), (0, 2.45, 0, .118)], c),
+            box("foot", [0, -.5, 0], [1, 1, 1], c, mode="sub")]
+    wood += [spl("fork", [(-.02, 1.38, 0, .085), (.13, 1.68, 0, .074), (.36, 2.02, 0, .062), (.58, 2.36, 0, .060)], cl, blend=.05)]
+    wood += flat_log("corbel", (-.82, 2.45, 0), (.92, 2.45, 0), .16, cl)
+    wood += [ball("knot", [.45, 2.50, .14], [.11, .08, .06], c, blend=.025), ball("knot_eye", [.45, 2.50, .175], [.05, .035, .03], dk, mode="sub"),
+             ball("knot2", [.02, .95, .115], [.07, .12, .05], c, blend=.025), ball("knot2_eye", [.02, .95, .145], [.028, .06, .024], dk, mode="sub")]
+    for i, (a, y0, y1) in enumerate(((60, .2, 1.1), (110, .9, 1.8), (80, 1.6, 2.2), (15, .4, 1.3), (195, .5, 1.6), (280, 1.0, 2.0))):
+        x, z = math.cos(math.radians(a))*.121, math.sin(math.radians(a))*.121
+        wood.append(spl(f"check{i}", [(x, y0, z, .010), (x*.98, (y0+y1)/2, z*.98, .012), (x*.95, y1, z*.95, .009)], dk, mode="sub"))
+    for i, (x0, x1, a) in enumerate(((-.75, -.2, 75), (.1, .75, 45), (-.55, .2, 130))):
+        y, z = 2.45+math.sin(math.radians(a))*.158, math.cos(math.radians(a))*.158
+        wood.append(spl(f"crack{i}", [(x0, y, z, .010), ((x0+x1)/2, y, z, .012), (x1, y, z, .009)], dk, mode="sub"))
+    about = ("Mass: a peeled forked log post, its side branch rising as a natural brace, carrying a short thick corbel log across its top, both ends of the corbel sawn flat with rings. Drying checks and two knots.")
+    return about, tags("post", ["forked post", "log post", "corbel post", "roof post", "support post", "portal post"], "ground", {"Wood": M("pine")}), [L("Wood", wood, .82)]
+
+
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1
 def main(args):
     nf = ROOT / "_scratch/sh20/numbers.json"; nf.parent.mkdir(parents=True, exist_ok=True); nums = json.loads(nf.read_text()) if nf.exists() else {}
