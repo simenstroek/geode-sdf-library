@@ -73,7 +73,7 @@ def plait(n, NI, NJ, d, cx, cy, zf, dark=G, light=WL, wd=None):
             za = level(k-1) if not edge(*path[k-1]) else mid
             zb = level(k+1) if not edge(*path[(k+1) % m_]) else mid
             p0, p1 = (a+m)/2, (b+m)/2
-            for u in np.linspace(0, 1, 5):
+            for u in np.linspace(0, 1, 4):
                 p = (1-u)**2*p0+2*u*(1-u)*(m+(m-(p0+p1)/2)*.25)+u*u*p1
                 pts.append((*p, (za+zb)/2))
         for k, (p, q) in enumerate(zip(pts, pts[1:]+pts[:1])):
@@ -87,7 +87,7 @@ def log(n, at, length, r, c, rng, rot=(0, 0, 0), ends=(1, 1), ncr=3, end_c=PALE)
     """A round log along local x: split lines on the upper and front side, pale end grain with growth rings and a radial check."""
     kids = [cyl("trunk", [0, 0, 0], r, length, c, axis="x", round=.06)]
     for i in range(ncr):
-        a = math.radians(rng.uniform(10, 120)); l = rng.uniform(.2, .55)*min(length, 1.6); x = rng.uniform(-(length-l)/2, (length-l)/2)
+        a = math.radians(rng.uniform(10, 120) if i % 3 else rng.uniform(60, 170)); l = rng.uniform(.2, .55)*min(length, 1.6); x = rng.uniform(-(length-l)/2, (length-l)/2)
         kids.append(box(f"split{i}", R([x, r*math.sin(a), r*math.cos(a)]), R([l, .011, .045]), G, mode="sub", rotate=[r4(-math.degrees(a)+rng.uniform(-4, 4)), 0, 0]))
     out = [grp("body", kids)]
     for s, on in zip((-1, 1), ends):
@@ -364,6 +364,263 @@ def corner_log():
             tags("corner", ["log corner", "notched logs", "log cabin corner", "log joint", "timber corner"], "ground", {"Wood": M("log")}, setting=NS,
                  sockets={"left": {"joins": "wall", "at": [r4(o+CX-ln), 0, r4(o)], "dir": [-1, 0, 0]}, "right": {"joins": "wall", "at": [r4(o), 0, r4(o+CX-ln)], "dir": [0, 0, -1]}}),
             [L("Wood", [all_], .85)])
+
+
+# ================================================================ PART 2
+def peg(n, x, y, z, d=.05, c=PALE_D): return grp(n, [cyl("p", [x, y, z], d/2, .03, c, axis="z", round=.3), ball("c", [x, y, z+.014], [d*.62, d*.62, .022], c)])
+
+
+def beam(n, at, size, c, rng, along="x", nc=3, face="z", rot=(0, 0, 0), bev=.014, both=True):
+    """A hewn timber with long splits on its front (and back) face, running along its length."""
+    sx, sy, sz = size; kids = [box("b", [0, 0, 0], [sx, sy, sz], c, bevel=bev)]
+    ln, wd = (sx, sy) if along == "x" else (sy, sx)
+    for f in ((1, -1) if both else (1,)):
+        for i in range(nc):
+            l = rng.uniform(.18, .42)*ln; u = rng.uniform(-(ln-l)/2, (ln-l)/2); v = rng.uniform(-wd*.3, wd*.3)
+            at_ = [u, v, f*sz/2] if along == "x" else [v, u, f*sz/2]
+            kids.append(box(f"split{i}{f}", R(at_), R([l, .009, .026] if along == "x" else [.009, l, .026]), G, mode="sub", rotate=[0, 0, r4(rng.uniform(-3, 3))]))
+    return grp(n, kids, at=R(at), rotate=list(rot))
+
+
+@design("architecture/brackets/brace_post")
+def brace_post():
+    rng = random.Random(31)
+    x0 = -.50                                               # post centre
+    post = beam("post", [x0, .74, 0], (.17, 1.48, .16), W, rng, along="y")
+    top = beam("beam", [x0+.47, 1.52, 0], (1.34, .17, .18), "#94603a", rng, both=True, nc=4)
+    A_, B_ = np.array([x0+.05, .20]), np.array([x0+1.10, 1.45]); ch = B_-A_; ln = float(np.linalg.norm(ch)); sag = .21
+    Rr = ln*ln/(8*sag)+sag/2; nv = np.array([ch[1], -ch[0]])/ln; C = (A_+B_)/2+nv*(Rr-sag)
+    brace = grp("brace", [cyl("o", R([C[0], C[1], 0]), r4(Rr+.09), .12, WL, axis="z", round=.03), cyl("i", R([C[0], C[1], 0]), r4(Rr-.09), .3, WL, axis="z", mode="sub"),
+                          box("quad", R([x0+.06+.51, .77, 0]), [1.02, 1.37, .3], WL, mode="intersect")])
+    for i, (d, t0, t1) in enumerate(((.045, .08, .55), (-.035, .35, .85), (.0, .6, .95))):
+        a0, a1 = (math.atan2(q[1]-C[1], q[0]-C[0]) % (2*math.pi) for q in (A_, B_))
+        ts = [a0+(a1-a0)*(t0+(t1-t0)*k/5) for k in range(6)]
+        pt = [(C[0]+(Rr+d)*math.cos(t), C[1]+(Rr+d)*math.sin(t), .062) for t in ts]
+        brace["children"] += [rod(f"g{i}{k}", pt[k], pt[k+1], .0055, G, mode="sub") for k in range(5)]
+    end = box("end_cut", [x0+1.14, 1.42, 0], [.12, .12, .4], W, mode="sub", rotate=[0, 0, 45])
+    top = grp("topg", [top, end])
+    pegs = [peg("p1", x0, 1.50, .092), peg("p2", x0+.82, 1.52, .092), peg("p3", x0+.95, 1.52, .092), peg("p4", x0+.02, .40, .082)]
+    return ("Mass: an upright post carrying a jutting beam, with a curved knee brace between them. Cut: long hewn splits, a chamfered beam end. Added: round peg heads.",
+            tags("bracket", ["curved brace", "post and brace", "knee brace", "timber bracket", "corbel post"], "wall", {"Wood": OAK()}, setting=NS), [L("Wood", [post, top, brace, *pegs], .78)])
+
+
+@design("architecture/roofs/truss_king_post")
+def truss():
+    rng = random.Random(33)
+    post = beam("king", [0, .95, 0], (.25, 1.90, .20), W, rng, along="y", nc=4)
+    ties = [beam(f"tie{i}", [0, .56, z], (2.02, .20, .11), ["#94603a", WD][i], rng, nc=4) for i, z in enumerate((.145, -.145))]
+    def strut(n, s):
+        a, b = np.array([s*.80, .60]), np.array([s*.04, 1.45]); d = b-a; ln = float(np.linalg.norm(d)); m = (a+b)/2
+        return beam(n, [m[0], m[1], 0], (ln, .17, .14), WL, rng, nc=2, rot=(0, 0, r4(math.degrees(math.atan2(d[1], d[0])) if s < 0 else math.degrees(math.atan2(d[1], d[0]))-180)))
+    pegs = [peg(f"p{i}", x, y, z, .058) for i, (x, y, z) in enumerate(((-.79, .56, .205), (-.07, .56, .205), (.07, .56, .205), (.83, .56, .205), (-.06, 1.34, .104), (.06, 1.43, .104)))]
+    return ("Mass: a king post clasped by a pair of tie beams, two struts from the beams up into the post. Cut: hewn splits. Added: round trenails through every joint.",
+            tags("truss", ["king post truss", "roof truss", "roof beam", "timber joint", "rafter frame"], "roof", {"Wood": OAK()}, setting=NS), [L("Wood", [post, *ties, strut("sl", -1), strut("sr", 1), *pegs], .78)])
+
+
+@design("architecture/walls/wall_plank")
+def wall_plank():
+    rng = random.Random(41)
+    COL = [W, "#7f5133", "#96613a", W, "#8a5a36", WD]
+    kids = [box("core", [0, 1.18, 0], [3.0, 2.36, .30], WD)]
+    for f, fn in ((1, "front"), (-1, "back")):
+        ws = [rng.uniform(.8, 1.2) for _ in range(11)]; k = 3.0/sum(ws); x = -1.5; boards = []
+        for i, w in enumerate(ws):
+            w *= k; top = 2.40-(0 if i in (0, 10) else rng.uniform(0, .035)); bot = rng.uniform(0, .02) if i % 3 else 0
+            t = rng.uniform(.065, .085); zc = .197-t/2-rng.uniform(0, .012); gap = .014
+            x0_, x1_ = x+(0 if i == 0 else gap/2), x+w-(0 if i == 10 else gap/2); xc = (x0_+x1_)/2; ww = x1_-x0_
+            p = [box("b", R([xc, (top+bot)/2, f*zc]), R([ww, top-bot, t]), COL[(i*5+(f > 0)) % 6], bevel=.012)]
+            fz = f*(zc+t/2)
+            for j in range(3):
+                l = rng.uniform(.25, .85); y = rng.uniform(bot+l/2, top-l/2) if j else bot+l/2-.03
+                p.append(box(f"split{j}", R([xc+rng.uniform(-ww*.3, ww*.3), y, fz]), R([.009, l, .024]), G, mode="sub", rotate=[0, 0, r4(rng.uniform(-2, 2))]))
+            p.append(box("chip", R([xc+rng.uniform(-.07, .07), top, fz]), [.04, .06, .05], G, mode="sub", rotate=[0, 0, 40]))
+            if i % 3 == 1: p.append(ball("knot", R([xc+rng.uniform(-.05, .05), rng.uniform(.5, 1.9), fz]), [.055, .095, .03], G, mode="sub"))
+            boards.append(grp(f"b{i}", p)); x += w
+        nails = [stud(f"n{i}{j}", (-1.5+3.0*(i+.5)/11, y, f*.195), .042, IR_D) for i in range(11) for j, y in enumerate((.30, 2.08))]
+        kids += [grp(fn, boards)]
+    metal = [stud(f"n{i}{j}{f}", (-1.5+3.0*(i+.5)/11, y+rng.uniform(-.015, .015), f*.19), .045, IR_D) for i in range(11) for j, y in enumerate((.30, 2.08)) for f in (1, -1)]
+    return ("Mass: a wall of broad upright boards of uneven width on both faces of a dark core. Cut: long splits, knot holes, chipped tops. Added: two rows of iron nail heads. Ends flat and square.",
+            tags("wall", ["plank wall", "wooden wall", "board wall", "longhouse wall", "timber wall"], "ground", {"Wood": OAK(), "Metal": M("iron")}, setting=NS, sockets=walls2()),
+            [L("Wood", kids, .8), L("Metal", metal, .5, .8)])
+
+
+@design("architecture/walls/wall_log")
+def wall_log():
+    rng = random.Random(43)
+    r, P = .18, .34
+    wood = [box("chink", [0, 1.2, 0], [2.98, 2.04, .17], G)]
+    for i in range(7):
+        g = log(f"log{i}", [0, r4(r+i*P), 0], 2.988, r, [W, "#7f5133", "#96613a", "#8a5a36", "#7a4c30", W, "#94603a"][i], rng, ncr=7)
+        g["children"][0]["children"] += [ball(f"knot{k}", R([rng.uniform(-1.2, 1.2), r*math.sin(a), r*math.cos(a)]), [.10, .05, .05], G, mode="sub") for k, a in enumerate((rng.uniform(.2, 1.2),))]
+        wood.append(g)
+    return ("Mass: seven round logs laid one on another over dark chinking. Cut: long splits and knot holes, growth rings and checks in the flat sawn ends. Ends square at exactly 3 m.",
+            tags("wall", ["log wall", "timber wall", "cabin wall", "log cabin wall", "wooden wall"], "ground", {"Wood": M("log")}, setting=NS, sockets=walls2()), [L("Wood", wood, .85)])
+
+
+@design("architecture/walls/wall_clapboard")
+def wall_clapboard():
+    rng = random.Random(47)
+    COL = ["#8f5c38", "#a06c42", "#855535", "#996540"]
+    kids = [box("core", [0, 1.19, 0], [3.0, 2.38, .28], WD)]
+    n, P = 8, .30
+    for f in (1, -1):
+        for i in range(n):
+            y = i*P+.165; c = COL[(i+(f < 0)) % 4]
+            p = [box("b", [0, 0, 0], [3.0, .335, .06], c, bevel=.010)]
+            for j in range(4):
+                l = rng.uniform(.3, .9); x = rng.uniform(-1.45+l/2, 1.45-l/2)
+                p.append(box(f"split{j}", R([x, rng.uniform(-.11, .09), f*.03]), R([l, .009, .022]), G, mode="sub", rotate=[0, 0, r4(rng.uniform(-1.2, 1.2))]))
+            for j in range(3):
+                p.append(box(f"nick{j}", R([rng.uniform(-1.3, 1.3), -.17, f*.03]), [.07, .035, .05], G, mode="sub", rotate=[0, 0, r4(rng.uniform(-25, 25))]))
+            if i % 3 == 1: p.append(box("butt", R([rng.uniform(-.7, .7), 0, f*.03]), [.012, .4, .05], G, mode="sub"))
+            p.append(box("shadow", R([0, -.168, f*.004]), [3.0, .028, .058], G))
+            p += [cyl(f"peg{k}", [x, -.085, f*.032], .022, .02, G, axis="z", round=.3) for k, x in enumerate((-1.125, -.375, .375, 1.125))]
+            kids.append(grp(f"c{i}{f}", p, at=R([0, y, f*.158]), rotate=[r4(-9*f), 0, 0]))
+    return ("Mass: a wall of level boards lapped like clapboard on both faces of a dark core, each board's lower edge standing out over the one below. Cut: splits, nicks, butt joints. Added: peg heads at even spacing. Ends flat.",
+            tags("wall", ["clapboard wall", "weatherboard wall", "lap board wall", "wooden wall", "timber wall"], "ground", {"Wood": OAK()}, setting=NS, sockets=walls2()), [L("Wood", kids, .8)])
+
+
+@design("architecture/fences/fence_wattle")
+def fence_wattle():
+    rng = random.Random(53)
+    n, p = 6, 2.0/6
+    xs = [-1.0+p*(i+.5) for i in range(n)]
+    stakes = []
+    for i, x in enumerate(xs):
+        h = 1.50+rng.uniform(-.03, .05)
+        stakes += [lathe(f"stake{i}", [r4(x), r4(h/2), 0], [[.026, r4(-h/2)], [.038, r4(-h/2+.08)], [.033, r4(h/2-.03)], [.022, r4(h/2)]], WD)]
+    rods = []
+    A, rr = .050, .024
+    COL = ["#9a6e44", "#805634", "#8d6340"]
+    nr = 16
+    for j in range(nr):
+        y = .14+j*.078; s = 1 if j % 2 else -1
+        pts = []
+        for k in range(-1, 2*n+2):
+            x = -1.0+k*p/2
+            z = s*A*math.cos(math.pi*(x-xs[0])/p)
+            end = k <= 0 or k >= 2*n
+            pts.append((x, y+(0 if end else rng.uniform(-.012, .012)), z, rr*(1 if end else rng.uniform(.9, 1.08))))
+        rods.append({"name": f"rod{j}", "points": [R(q) for q in pts], "curvature": 1, "spline_behavior": "smooth", "color": COL[j % 3], "blend": 0})
+    weave_ = grp("weave", rods+[box("ends", [0, 1, 0], [2.0, 3, 1], W, mode="intersect")])
+    return ("Mass: a wattle hurdle, six upright stakes with seventeen thin rods woven in front of one and behind the next, alternate rows in opposite phase. The rods end flat at 2 m so that panels repeat.",
+            tags("fence", ["wattle fence", "woven fence", "hurdle", "wicker fence", "garden fence"], "ground", {"Wood": M("willow")}, setting=NS), [L("Wood", stakes+[weave_], .85)])
+
+
+@design("architecture/walls/wall_stone_mossy")
+def wall_stone():
+    rng = random.Random(61)
+    SC = [ST, "#9a988e", "#7f7e74", "#8a887c"]
+    hs = [.40, .34, .37, .30, .36, .31, .32]
+    stones = [box("core", [0, 1.17, 0], [3.0, 2.30, .27], "#4b4a42")]; moss = []
+    y = 0; n = 0
+    for j, h in enumerate(hs):
+        cnt = [5, 6, 5, 7, 6, 6, 5][j]
+        ws = [rng.uniform(.65, 1.4) for _ in range(cnt)]; k = 3.0/sum(ws); x = -1.5
+        for i, w in enumerate(ws):
+            w *= k; hh = h*rng.uniform(.93, 1.04); d = rng.uniform(.40, .48); dy = rng.uniform(-.015, .015)
+            end = i in (0, cnt-1)
+            c = SC[rng.randrange(4)]
+            xc = x+w/2+(-.04 if i == 0 else .04 if i == cnt-1 else 0); ww = w+(.07 if end else .012)
+            yc = y+hh/2+dy
+            if j == 0: yc = hh/2
+            if j == len(hs)-1: yc = 2.40-hh/2-rng.uniform(0, .03)
+            st = [box("s", R([xc, yc, rng.uniform(-.008, .008)]), R([ww-.022, hh-.006, d]), c, round=r4(rng.uniform(.35, .5))),
+                  ball("pillow", R([xc, yc, 0]), R([ww*1.32, hh*1.36, d*1.22]), c, mode="intersect")]
+            for m, sz_ in enumerate((1, -1)):
+                sx, sy, sz = rng.choice((-1, 1)), rng.choice((-1, 1)), sz_
+                st.append(box(f"cut{m}", R([xc+sx*rng.uniform(0, ww*.42), yc+sy*rng.uniform(0, hh*.42), sz*(d/2+.062)]), R([ww*1.2, hh*1.1, .11]), c, mode="sub",
+                              rotate=[r4(rng.uniform(8, 13)*sy*sz), r4(-rng.uniform(8, 13)*sx*sz), r4(rng.uniform(-30, 30))]))
+            stones.append(grp(f"st{j}{i}", st)); x += w; n += 1
+            if rng.random() < .62:
+                for f in (1, -1):
+                    mx = min(1.34, max(-1.34, xc+rng.uniform(-w*.4, w*.4))); my = y+rng.uniform(-.008, .016) if j else .045
+                    col = ["#6b7a32", "#7a8636", "#5d6b2c"][rng.randrange(3)]
+                    for q in range(3):
+                        moss.append(ball(f"m{n}{f}{q}", R([mx+(q-1)*.06+rng.uniform(-.02, .02), my+rng.uniform(-.022, .022), f*rng.uniform(.163, .177)]),
+                                         R([rng.uniform(.09, .15), rng.uniform(.05, .095), .10]), col))
+        y += h
+    for i in range(9):
+        moss.append(ball(f"top{i}", R([-1.33+i*.33+rng.uniform(-.06, .06), 2.355+rng.uniform(-.02, .01), rng.uniform(-.09, .09)]), R([rng.uniform(.18, .34), .07, rng.uniform(.16, .28)]), "#6c7a30" if i % 2 else "#7d8836"))
+    clip = lambda c: box("ends", [0, 2, 0], [3.0, 8, 8], c, mode="intersect")
+    return ("Mass: a dry stone wall, seven courses of rounded irregular stones on a thin dark core. Cut: flat hewn faces on every stone, both sides. Added: cushions of moss in the joints and on top. Ends flat at 3 m.",
+            tags("wall", ["stone wall", "mossy wall", "dry stone wall", "rubble wall", "boundary wall"], "ground", {"Stone": M("stone"), "Moss": M("moss")}, setting=NS, sockets=walls2()),
+            [L("Stone", [grp("stones", stones+[clip(ST)])], .92), L("Moss", [grp("moss", moss+[clip("#6c7a30")])], .95)])
+
+
+def dents(rng, k, pts, z, c):
+    return [ball(f"dent{i}", R([x+rng.uniform(-.012, .012), y+rng.uniform(-.012, .012), z+.008]), [.022, .018, .020], c, mode="sub") for i, (x, y) in enumerate(pts)]
+
+
+@design("props/hardware/bolt_door")
+def bolt():
+    rng = random.Random(71)
+    yb, zb = .125, .040
+    fix = []
+    for i, x in enumerate((-.135, -.058, .125)):
+        h = .17 if i < 2 else .165
+        parts = [box("plate", [x, yb, .007], [.048, h, .014], IR, bevel=.003)]
+        for s in (1, -1):
+            parts += [box(f"tip{s}", [x, yb+s*h/2, .007], [.0336, .0336, .014], IR, rotate=[0, 0, 45]), stud(f"rivet{s}", (x, yb+s*.064, .016), .024)]
+        parts += [box("seat", [x, yb, .022], [.040, .050, .030], IR, bevel=.006),
+                  cyl("sleeve", [x, yb, zb], .033, .038, IR, axis="x", round=.15), cyl("bore", [x, yb, zb], .0185, .06, IR_D, axis="x", mode="sub")]
+        fix.append(grp(f"keeper{i}", parts))
+    bar = [cyl("bar", [0, yb, zb], .020, .385, IR_L, axis="x", round=.2), ball("knob_l", [-.192, yb, zb], [.038, .044, .044], IR_L), ball("knob_r", [.192, yb, zb], [.030, .044, .044], IR_L),
+           cyl("collar", [.010, yb, zb], .026, .040, IR, axis="x", round=.15),
+           grp("tongue", [box("strip", [.010, .072, zb+.022], [.044, .090, .012], IR, bevel=.003), box("point", [.010, .030, zb+.022], [.031, .031, .012], IR, rotate=[0, 0, 45]),
+                          box("slot", [.010, .058, zb+.022], [.012, .052, .1], IR_D, mode="sub", round=.9)]),
+           box("neck", [.010, .112, zb+.018], [.044, .030, .018], IR, bevel=.004)]
+    lift = -min(yb-.085-.024, .030-.022)
+    fix, bar = [grp("lift", fix, at=[0, r4(lift), 0])], [grp("lift", bar, at=[0, r4(lift), 0])]
+    return ("Mass: three pointed wall plates with round keeper sleeves and a round bar with knob ends running through them, a slotted hasp tongue hanging from the bar. Cut: bores, the slot. Added: two domed rivets on each plate. The bar slides.",
+            tags("bolt", ["door bolt", "slide bolt", "latch", "barrel bolt", "door lock"], "wall", {"Metal": M("wrought_iron"), "Metal_bar": M("wrought_iron")}, setting=["home"],
+                 parts={"bar": {"layers": ["Metal_bar"], "joint": "slide", "pivot": [0, r4(yb+lift), zb], "axis": [1, 0, 0]}}), [L("Metal", fix, .45, .85), L("Metal_bar", bar, .38, .85)])
+
+
+@design("props/hardware/strap_corner")
+def strap():
+    rng = random.Random(73)
+    w, t = .072, .020
+    x0, y1 = -.20, .40                                   # outer corner: top left
+    z = t/2
+    def tip(n, at, ang):                                  # notched shoulder and a point, running along local +x
+        return grp(n, [box("shoulder", [.006, 0, 0], [.022, w, t], IR), box("point", [.017, 0, 0], [.050, .050, t], IR, rotate=[0, 0, 45]),
+                       box("nub", [.056, 0, 0], [.018, .018, t], IR, rotate=[0, 0, 45]),
+                       cyl("notch", [.010, w/2+.004, 0], .013, .1, IR_D, axis="z", mode="sub"), cyl("notch2", [.010, -w/2-.004, 0], .013, .1, IR_D, axis="z", mode="sub")], at=R(at), rotate=[0, 0, ang])
+    s = [box("top", [x0+.165, y1-w/2, z], [.33, w, t], IR, bevel=.004), box("side", [x0+w/2, y1-.165, z], [w, .33, t], IR, bevel=.004),
+         tip("tip_r", [x0+.325, y1-w/2, z], 0), tip("tip_b", [x0+w/2, y1-.325, z], -90)]
+    pts = [(x0+w/2, y1-w/2), (x0+.168, y1-w/2), (x0+.295, y1-w/2), (x0+w/2, y1-.168), (x0+w/2, y1-.295)]
+    s += dents(rng, 8, [(x0+.10, y1-.012), (x0+.23, y1-.062), (x0+.012, y1-.10), (x0+.062, y1-.23)], t, IR)
+    s += [stud(f"rivet{i}", (x, y, t+.002), .030, IR) for i, (x, y) in enumerate(pts)]
+    lo = y1-.325-.064
+    return ("Mass: one flat L-shaped iron strap for a corner of a door or chest, each leg ending in a barbed point. Cut: hammer dents. Added: five domed rivets. Symmetric about the diagonal only.",
+            tags("corner_strap", ["corner bracket", "iron bracket", "corner plate", "chest fitting", "door hardware"], "wall", {"Metal": M("wrought_iron")}, setting=["home"]),
+            [L("Metal", [grp("strap", s, at=[0, r4(-lo), 0])], .5, .85)])
+
+
+@design("architecture/stairs/steps_wood")
+def steps():
+    rng = random.Random(81)
+    rise, run = .245, .27
+    wood = []
+    for i in range(4):
+        y = rise*(i+1); z = .405-run*i; wdt = 1.30+rng.uniform(-.02, .02); c = ["#96613a", W, "#8f5d38", "#94603a"][i]
+        p = [box("b", [0, y-.045, z], [r4(wdt), .09, .30], c, bevel=.018)]
+        for j in range(4):
+            l = rng.uniform(.2, .6); x = rng.uniform(-wdt/2+l/2, wdt/2-l/2) if j else wdt/2-l/2+.03
+            p.append(box(f"split{j}", R([x, y, z+rng.uniform(-.11, .11)]), R([l, .026, .009]), G, mode="sub", rotate=[0, r4(rng.uniform(-3, 3)), 0]))
+        p.append(box("front_split", R([rng.uniform(-.4, .4), y-.05, z+.15]), R([rng.uniform(.3, .55), .009, .03]), G, mode="sub"))
+        p.append(box("wear", R([rng.uniform(-.3, .3), y+.035, z+.17]), [.34, .08, .08], c, mode="sub", rotate=[45, 0, 0]))
+        wood.append(grp(f"tread{i}", p))
+        wood.append(grp(f"pegs{i}", [cyl("p", [.50, y, z], .024, .022, PALE_D, round=.3)], mirror="x"))
+        wood.append(grp(f"leg{i}", [box("l", [.50, r4((y-.08)/2), r4(z-.03)], [.11, r4(y-.08), .11], WD, bevel=.012),
+                                    box("s", [.50, r4((y-.08)*.45), r4(z+.025)], [.008, r4((y-.08)*.55), .02], G, mode="sub")], mirror="x"))
+    ang = math.degrees(math.atan2(rise, run)); ln = math.hypot(3*run, 3*rise)+.10
+    wood.append(grp("stringer", [box("s", [0, 0, 0], [.085, .14, r4(ln)], W, bevel=.012)], at=[.50, r4(2.5*rise-.175), r4(.405-run*1.5-.03)], rotate=[r4(ang), 0, 0]))
+    wood[-1] = grp("stringers", [box("s", [.50, r4(2.5*rise-.175), r4(.405-run*1.5-.03)], [.085, .13, r4(ln)], W, bevel=.012, rotate=[r4(ang), 0, 0])], mirror="x")
+    wood.append(box("back_rail", [0, .50, r4(.405-run*3-.03)], [1.0, .10, .06], WD, bevel=.01))
+    return ("Mass: a short open wooden stair of four thick plank treads on square legs, a slanting stringer each side and a rail across the back. Cut: splits, worn nosings. Added: pegs through the treads.",
+            tags("stairs", ["wooden steps", "wooden stairs", "porch steps", "step ladder stairs", "plank stairs"], "ground", {"Wood": OAK()}, setting=NS), [L("Wood", wood, .8)])
 
 
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1

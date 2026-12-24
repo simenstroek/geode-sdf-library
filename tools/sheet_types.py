@@ -562,7 +562,7 @@ def main():
             scale = next(s for s in (1, 2, 3, 5, 10, 20) if size*s >= .3 or s == 20); L = size*scale
             t = {"id": i, "category": cat, "culture": c, "name": name,
                  "brief": f"{c.replace('_', ' ').title()}: {name[0].lower()+name[1:]}, about {size:g} m at its largest in real life" + (f", modelled {scale} times life size" if scale > 1 else "") + "." + (f" {note[0].upper()+note[1:]}." if note else "") + (f" {KIT[c]}." if cat.startswith("architecture") else ""),
-                 "max_dim_m": [round(L*.75, 2), round(L*1.35, 2)], "scale": scale, "cells": cells.split(","), "hero": hero, "refs": "2026-12-24"}
+                 "max_dim_m": [round(L*.75, 2), round(L*(1.75 if cat.split("/")[1] in ("buildings", "gates", "bridges") else 1.35), 2)], "scale": scale, "cells": cells.split(","), "hero": hero, "refs": "2026-12-24"}
             ts.append(t); by[i] = t; save(t); n += 1
         f.write_text(json.dumps(ts, indent=1), encoding="utf-8"); print(c, "+", n, "=", len(ts), "| heroes", sum("|*" in l for l in text.splitlines()))
 

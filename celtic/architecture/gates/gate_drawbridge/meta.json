@@ -1,0 +1,156 @@
+{
+ "id": "gate_drawbridge",
+ "name": "Drawbridge gate",
+ "culture": "celtic",
+ "category": "architecture/gates",
+ "brief": "Celtic: drawbridge gate, about 5 m at its largest in real life. The bridge hinges. Kit: walls 3 m long, 2.6 m high, .5 m thick, corner post 2.7 m; dry stone, wattle and daub, thatch.",
+ "layers": [
+  "Stone",
+  "Moss",
+  "Wood",
+  "Wood_left",
+  "Wood_right",
+  "Metal_left",
+  "Metal_right",
+  "Wood_bridge",
+  "Metal_bridge"
+ ],
+ "dims_m": [
+  5.469,
+  3.719,
+  4.703
+ ],
+ "candidate": "c01",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "gate",
+  "aka": [
+   "drawbridge",
+   "drawbridge gate",
+   "castle gate",
+   "fort gate",
+   "moat gate"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stone": {
+    "material": "stone",
+    "condition": [
+     "weathered",
+     "mossy"
+    ]
+   },
+   "Moss": {
+    "material": "moss"
+   },
+   "Wood": {
+    "material": "oak"
+   },
+   "Wood_bridge": {
+    "material": "oak"
+   },
+   "Metal_bridge": {
+    "material": "wrought_iron"
+   },
+   "Wood_left": {
+    "material": "oak"
+   },
+   "Wood_right": {
+    "material": "oak"
+   },
+   "Metal_left": {
+    "material": "wrought_iron"
+   },
+   "Metal_right": {
+    "material": "wrought_iron"
+   }
+  },
+  "parts": {
+   "left_leaf": {
+    "layers": [
+     "Wood_left",
+     "Metal_left"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.96,
+     0.12,
+     -0.36
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "right_leaf": {
+    "layers": [
+     "Wood_right",
+     "Metal_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.96,
+     0.12,
+     -0.36
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "bridge": {
+    "layers": [
+     "Wood_bridge",
+     "Metal_bridge"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.14,
+     0.5
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "sockets": {
+   "left": {
+    "joins": "wall",
+    "at": [
+     -2.5,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "right": {
+    "joins": "wall",
+    "at": [
+     2.5,
+     0,
+     0
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "setting": [
+   "castle",
+   "town"
+  ]
+ }
+}
