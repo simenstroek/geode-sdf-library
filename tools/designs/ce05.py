@@ -69,6 +69,14 @@ def stirrup():
         orn.append(ball(f"leaf{i}", [rd(xo(y, z)-.0028), rd(y), rd((zv(y)+z)/2)], [.014, .030, rd(d*.55)], SILL, rotate=[rd(-32*s), 0, 0]))
     for i, y in enumerate((.040, .335)):
         orn.append(ball(f"end{i}", [rd(xo(y)-.003), y, rd(zv(y))], [.014, .024, .024], SILL))
+    def recentre(o):   # a larger bend radius for the extruded outlines: the small one left one-cell crumbs
+        if isinstance(o, list): [recentre(v) for v in o]
+        elif isinstance(o, dict):
+            if o.get("brush") == "lathe" and o.get("name", "").endswith("_l"):
+                i = 0 if o["at"][0] < 0 else 2; old = -o["at"][i]; o["at"][i] = -.9
+                o["profile"] = [[rd(q-old+.9), h] for q, h in o["profile"]]
+            for v in o.values(): recentre(v)
+    recentre(layers)
     met = layers[0]["shapes"]
     for g in layers[1]["shapes"]:
         if g["name"] == "lining":
@@ -112,7 +120,8 @@ def shears():
         ringc = (s*.058, .045)
         loop = torus("loop", .033, .0100, c, at=[ringc[0], ringc[1], z])
         shank = band_xy("shank", P([(.050, .078), (.036, .105), (.022, .135), (0, .172)]), .019, .014, c, z=z)
-        bl = box("blade", [-s*.020, .258, z], [.050, .195, .012], c2, cone=.96, rotate=[0, 0, 13*s])
+        bl = grp("blade", [lathe("b", [0, 0, 0], [[.012, -.095], [.027, -.055], [.025, -.005], [.017, .045], [0, .105]], c2), box("thin", [0, 0, 0], [.07, .23, .012], c2, mode="intersect")],
+                 at=[-s*.021, .262, z], rotate=[0, 0, 13*s])
         return grp(n, [loop, shank, bl])
     k = [half("a", 1, .006, IR, IRL), half("b", -1, -.006, IRD, "#8d949b"),
          cyl("boss", [0, .173, 0], .017, .030, IR, axis="z", round=.2), ball("rivet", [0, .173, .016], [.016, .016, .010], IRL, mirror="z")]
