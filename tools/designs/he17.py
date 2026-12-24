@@ -42,8 +42,10 @@ def bagpipes():
     G, N, RD, CR = "#2f6244", "#1d3350", "#b8392d", "#e6d9b4"; BL, BR, BO, DK, CO = "#3a2a25", "#b8923f", "#e4d8bb", "#17110f", "#8f2430"
     bag = [ball("belly", [-.105, .505, 0], [.47, .275, .185], G), ball("front", [.085, .490, 0], [.34, .185, .140], G, blend=.06, rotate=[0, 0, -12]), spl("neck", [(.12, .490, 0, .062), (.215, .462, 0, .047), (.272, .415, 0, .038), (.287, .372, 0, .034)], G, .04)]
     F = Field(bag); pts = []
-    for a in np.linspace(-62, 242, 26):
-        o = np.array([-.03, .49, 0])+np.array([cosd(a), sind(a), 0]); p, _ = F.hit(o, -np.array([cosd(a), sind(a), 0])); pts.append((*p[:2], 0, .0118))
+    ray = lambda o, d: pts.append((*F.hit(np.array([*o, 0.]), np.array([*d, 0.]))[0][:2], 0, .0118))
+    for x in np.linspace(.285, -.06, 9): ray((x, .9), (0, -1))                     # over the top, round the back, along the underside into the neck
+    for a in np.linspace(100, 260, 11): ray((-.10+.6*cosd(a), .505+.6*sind(a)), (-cosd(a), -sind(a)))
+    for x in np.linspace(-.06, .245, 9): ray((x, .1), (0, 1))
     stripes = lambda n, w, h, c, d, off=0: grp(n, [grp("turned", [box("up", [off, 0, 0], [w, 2, 1], c, repeat=lin(5, 1, 1, .135)), box("across", [0, off*.6, 0], [2, h, 1], c, repeat=lin(1, 3, 1, 0, .105))], at=[-.03, .5, 0], rotate=[0, 0, -14]), grp("skin", inflate(bag, d, c), mode="intersect")])
     cloth = [*bag, stripes("dark_bands", .056, .044, N, .0022), stripes("red_lines", .013, .012, RD, .0040), stripes("pale_lines", .008, .008, CR, .0040, .058)]
     wood, brass, bone, dark = [], [], [], []
@@ -74,7 +76,7 @@ def bagpipes():
     def swag(n, p, q, s): m = (p+q)/2-np.array([0, s, 0]); return spl(n, [(*p, .0130), (*(p*.5+m*.5-np.array([0, s*.28, 0])), .0130), (*m, .0130), (*(q*.5+m*.5-np.array([0, s*.28, 0])), .0130), (*q, .0130)], CO)
     c0, c1, c2 = bass(.340, .020), t1(.268, .020), t2(.268, .020); wraps = [grp(f"wrap{i}", [cyl("turns", [0, h, 0], .0245, .024, CO, round=.6), cyl("groove", [0, h, 0], .2, .003, "#5f1520", mode="seam", blend=.004)], at=R(b), rotate=[0, 0, g]) for i, (b, g, h) in enumerate((((-.025, .610, 0), 7, .340), ((-.125, .620, 0), 21, .268), ((-.215, .588, 0), 35, .268)))]
     rope = [spl("piping", pts, CR), *wraps, swag("swag", c0, c1, .085), swag("swag2", c1, c2, .075)]
-    for i, (p, h) in enumerate(((c2, .115), (c2+np.array([-.030, 0, .002]), .165))):
+    for i, (p, h) in enumerate(((c2, .115), (c2+np.array([-.023, .004, -.012]), .165))):
         rope += [rod(f"tail{i}", p, p-np.array([0, h, 0]), .0110, CO), grp(f"tassel{i}", [lathe("skirt", [0, 0, 0], [[.0205, -.075], [.0185, -.045], [.0125, -.018], [.0175, -.006], [.0165, .006], [.009, .014]], CO), box("threads", [0, -.055, 0], [.005, .07, .012], "#5f1520", mode="sub", repeat=rad(7, .021))], at=R(p-np.array([0, h, 0])))]
     return ("Mass: a pear-shaped bag of blended ellipsoids in a checked cover; every pipe is a lathe. Cut: bores, finger holes, tassel threads. Repeats: check bands, clipped once by an inflated copy of the bag. Added: bone mounts, brass slides, silk cord. "
             "One bass drone (two slides), two tenors, blowpipe and chanter, laid out in one plane as on a wall. Not symmetric.",
@@ -345,7 +347,7 @@ def longhouse():
         bo.append(grp(f"iron{i}", [cyl("rim", [0, 0, .005], .362, .085, IR, axis="z", round=.2), cyl("rim_in", [0, 0, .005], .318, 1, IR, axis="z", mode="sub"), cyl("flange", [0, 0, .038], .125, .03, IR, axis="z"), ball("boss", [0, 0, .045], [.19, .19, .15], IR)], **g))
     return ("Mass: a long house whose walls bow out like a ship (a block clipped by two huge upright cylinders) under a roof skin of two huge cylinders lying along the slopes, so that the ridge arches and the eaves bow. Cut: doorway, smoke eyes, louvre. "
             "Repeats: rakers (one of four, mirrored both ways), shingles, joints. Joints: staves and footing stones are seams. Added: thick sods with swells and tufts held by eave logs, porch with plaited door case, dragon heads, shields under the eaves.",
-            tags("longhouse", ["viking house", "viking hall", "mead hall", "turf house", "great hall", "norse house"], "ground", {"Wood": {"material": "oak", "finish": ["carved"], "hollow": True}, "Turf": {"material": "grass", "hollow": True}, "Tile": {"material": "lumber", "condition": ["weathered"], "hollow": True}, "Stone": {"material": "granite"}, "Wood_shields": {"material": "lumber", "finish": ["painted"]}, "Metal": {"material": "iron", "hollow": True},
+            tags("longhouse", ["viking house", "viking hall", "mead hall", "turf house", "great hall", "norse house"], "ground", {"Wood": {"material": "oak", "finish": ["carved"], "hollow": True}, "Turf": {"material": "turf", "hollow": True}, "Tile": {"material": "lumber", "condition": ["weathered"], "hollow": True}, "Stone": {"material": "granite"}, "Wood_shields": {"material": "lumber", "finish": ["painted"]}, "Metal": {"material": "iron", "hollow": True},
                  "Wood_door": {"material": "oak"}, "Metal_door": {"material": "iron"}}, style=["dragon"], setting=["town", "home", "farm"], sockets={"smoke": {"for": "smoke", "at": R([lx, ly+.24, 0]), "size": .5}},
                  parts={"door": {"layers": ["Wood_door", "Metal_door"], "joint": "hinge", "pivot": [-.47, 0, zf-.085], "axis": [0, 1, 0]}}),
             [L("Wood", wood, .75), L("Turf", turf, .95), L("Tile", pt, .85), L("Stone", stone, .9), L("Wood_shields", sh, .7), L("Metal", bo, .5, 1), L("Wood_door", dw, .75), L("Metal_door", di, .5, 1)])
