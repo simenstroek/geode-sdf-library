@@ -1,0 +1,391 @@
+{
+ "about": "Kidney-shaped mango, orange with a red blush and a green-yellow tip, stalk with one leaf.",
+ "tags": {
+  "schema": 1,
+  "is": "mango",
+  "aka": [
+   "fruit"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Fruit": {
+    "material": "fruit"
+   },
+   "Leaf": {
+    "material": "leaf"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Fruit",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "belly",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.045,
+      -0.012
+     ],
+     "size": [
+      0.082,
+      0.09,
+      0.092
+     ],
+     "color": "#ff9a1f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "toe",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.036,
+      0.03
+     ],
+     "size": [
+      0.062,
+      0.062,
+      0.06
+     ],
+     "color": "#ff9a1f",
+     "round": 0,
+     "blend": 0.022
+    },
+    {
+     "name": "blush",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "spots",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "r",
+         "brush": "sphere",
+         "at": [
+          0.004,
+          0.08,
+          -0.03
+         ],
+         "size": [
+          0.09,
+          0.062,
+          0.074
+         ],
+         "color": "#e8362a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "r2",
+         "brush": "sphere",
+         "at": [
+          0.034,
+          0.058,
+          -0.014
+         ],
+         "size": [
+          0.04,
+          0.05,
+          0.046
+         ],
+         "color": "#e8362a",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "over",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "belly",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.045,
+          -0.012
+         ],
+         "size": [
+          0.0832,
+          0.0912,
+          0.0932
+         ],
+         "color": "#e8432a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "toe",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.036,
+          0.03
+         ],
+         "size": [
+          0.0632,
+          0.0632,
+          0.0612
+         ],
+         "color": "#e8432a",
+         "round": 0,
+         "blend": 0.022
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "green",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "spots",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "g",
+         "brush": "sphere",
+         "at": [
+          -0.006,
+          0.014,
+          0.056
+         ],
+         "size": [
+          0.072,
+          0.05,
+          0.052
+         ],
+         "color": "#b9c930",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "over",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "belly",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.045,
+          -0.012
+         ],
+         "size": [
+          0.0834,
+          0.0914,
+          0.0934
+         ],
+         "color": "#c5c432",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "toe",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.036,
+          0.03
+         ],
+         "size": [
+          0.0634,
+          0.0634,
+          0.0614
+         ],
+         "color": "#c5c432",
+         "round": 0,
+         "blend": 0.022
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "dimple",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.094,
+      -0.016
+     ],
+     "size": [
+      0.014,
+      0.012,
+      0.014
+     ],
+     "color": "#8a5a1a",
+     "round": 0,
+     "blend": 0.004,
+     "mode": "sub"
+    },
+    {
+     "name": "floor",
+     "brush": "cube",
+     "at": [
+      0,
+      -0.298,
+      0
+     ],
+     "size": [
+      0.9,
+      0.6,
+      0.9
+     ],
+     "color": "#ff9a1f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Leaf",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stalk",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.082,
+      -0.015
+     ],
+     "to": [
+      0,
+      0.102,
+      -0.019
+     ],
+     "radius": 0.0032,
+     "color": "#6b4a22",
+     "blend": 0,
+     "round": 0.3
+    },
+    {
+     "name": "leaf",
+     "at": [
+      0.02,
+      0.099,
+      -0.01
+     ],
+     "blend": 0,
+     "rotate": [
+      -10,
+      65,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "a",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.024,
+          0.0045,
+          0.052
+         ],
+         "color": "#3f9b35",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tip",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0.01664
+         ],
+         "size": [
+          0.0108,
+          0.00405,
+          0.0286
+         ],
+         "color": "#3f9b35",
+         "round": 0,
+         "blend": 0.004
+        }
+       ]
+      },
+      {
+       "name": "rib",
+       "brush": "cube",
+       "at": [
+        0,
+        0.002025,
+        0
+       ],
+       "size": [
+        0.0016800000000000003,
+        0.0015749999999999998,
+        0.0416
+       ],
+       "color": "#7cc455",
+       "round": 0.5,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
