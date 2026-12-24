@@ -7,7 +7,7 @@ from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, almond, L
 from kr01 import nspline, turned, spl
 from he16 import up
 
-FUN, TYPES, SC = {}, {}, {}
+FUN, TYPES, SC = {}, {}, {"gong_hand": .95}
 def design(p):
     def f(fn):
         t = p.split("/")[-1]; TYPES[t] = "chinese/props/"+p; FUN[t] = fn; return fn
@@ -50,14 +50,12 @@ RED, RED_D = "#a93326", "#6d1c15"
 @design("instruments/erhu")
 def erhu():
     W, WL, WD = "#5f2a1c", "#7c3c27", "#30120b"
-    dy = .125
-    body = [S("polygon", "drum", [0, 0, 0], [.15, .15, .15], W, points=6, rotate=[90, 0, 0]),
-            cyl("collar_b", [0, 0, -.062], .08, .028, WL, axis="z", round=.3), cyl("collar_f", [0, 0, .062], .08, .028, WL, axis="z", round=.3),
+    dy = .14
+    body = [cyl("drum", [0, 0, 0], .072, .154, W, axis="z"), cyl("collar_b", [0, 0, -.062], .08, .028, WL, axis="z", round=.3), cyl("collar_f", [0, 0, .062], .08, .028, WL, axis="z", round=.3),
             cyl("mouth", [0, 0, -.085], .058, .04, WD, axis="z", mode="sub")]
-    drum = grp("Drum", body, at=[0, dy, 0])
-    drum["children"][0] = cyl("drum", [0, 0, 0], .072, .15, W, axis="z")
+    drum = grp("Drum", up(body, 1.3), at=[0, dy, 0])
     wood = [drum,
-            box("foot", [0, .024, .0], [.19, .048, .12], W, round=.4), box("foot_cut", [0, 0, 0], [.09, .032, .2], WD, mode="sub", round=.6),
+            box("foot", [0, .024, .0], [.23, .048, .16], W, round=.4), box("foot_cut", [0, 0, 0], [.09, .032, .2], WD, mode="sub", round=.6),
             rod("neck", (0, .05, 0), (0, .80, 0), .017, W),
             sp("head", [(0, .77, 0, .018), (0, .825, 0, .019), (.012, .865, 0, .021), (.045, .885, 0, .022), (.075, .868, 0, .02), (.078, .842, 0, .014)], W, blend=.006),
             ball("tip", [.078, .84, 0], [.036, .036, .04], WL),
@@ -66,16 +64,16 @@ def erhu():
         wood += [rod(f"peg{i}", (-.07, y, 0), (.085, y, 0), .0125, WL), ball(f"knob{i}", [.098, y, 0], [.042, .036, .036], W),
                  cyl(f"knob_cap{i}", [-.07, y, 0], .018, .016, WD, axis="x", round=.3), cyl(f"collar{i}", [.066, y, 0], .0165, .012, WD, axis="x")]
     brass = [ring("rim", .066, .088, .071, .05, BR_L, round=.3), ]
-    brass = [grp("face", [cyl("o", [0, 0, 0], .067, .02, BR_L, axis="z", round=.3), cyl("i", [0, 0, .008], .05, .02, BR_D, axis="z", mode="sub")], at=[0, dy, .08])]
-    skin = [cyl("skin", [0, dy, .077], .052, .012, "#8d7a55", axis="z")]
+    brass = [grp("face", [cyl("o", [0, 0, 0], .087, .02, BR_L, axis="z", round=.3), cyl("i", [0, 0, .008], .066, .02, BR_D, axis="z", mode="sub")], at=[0, dy, .105])]
+    skin = [cyl("skin", [0, dy, .102], .068, .012, "#8d7a55", axis="z")]
     for i, x in enumerate((-.012, .012)):
-        skin.append(ball(f"dot{i}", [x*2.4, dy+.025, .082], [.012, .012, .006], "#4a3a22"))
+        skin.append(ball(f"dot{i}", [x*2.4, dy+.033, .107], [.012, .012, .006], "#4a3a22"))
     ST = "#d9cfb4"
-    strings = [box("bridge", [0, dy, .09], [.05, .018, .02], WL, round=.2)]
-    strs = [rod("s0", (-.01, .755, .02), (-.011, dy, .1), .0065, ST), rod("s1", (.01, .65, .02), (.011, dy, .1), .0065, ST),
-            rod("tail0", (-.011, dy, .1), (-.008, .05, .06), .0065, ST), rod("tail1", (.011, dy, .1), (.008, .05, .06), .0065, ST),
+    strings = [box("bridge", [0, dy, .115], [.05, .018, .02], WL, round=.2)]
+    strs = [rod("s0", (-.01, .755, .02), (-.011, dy, .123), .0065, ST), rod("s1", (.01, .65, .02), (.011, dy, .123), .0065, ST),
+            rod("tail0", (-.011, dy, .123), (-.008, .05, .07), .0065, ST), rod("tail1", (.011, dy, .123), (.008, .05, .07), .0065, ST),
             torus("qianjin", (0, .53, .02), (1, 0, 0), (0, 0, 1), .022, .0075, "#7a2a1e")]
-    a, b = (-.19, .016, .118), (.19, .69, .06)
+    a, b = (-.2, .016, .14), (.19, .69, .07)
     d = [q-p for p, q in zip(a, b)]; ln = math.hypot(d[0], d[1]); nx, ny = d[1]/ln, -d[0]/ln
     off = lambda p, s: (p[0]+nx*s, p[1]+ny*s, p[2])
     at = lambda t: tuple(p+q*t for p, q in zip(a, d))
@@ -109,7 +107,7 @@ def gong_stand():
           B("low_rail", -.41, .41, .12, .175, -.025, .025, C, .15),
           B("beam", -.47, .47, H, H+.07, -.038, .038, C, .12), B("crest", -.24, .24, H+.06, H+.1, -.034, .034, CL, .3),
           grp("end", [sp("horn", [(.44, H+.035, 0, .036), (.51, H+.042, 0, .033), (.555, H+.07, 0, .029), (.575, H+.105, 0, .022)], C, blend=.01)], mirror="x")]
-    cy, R = .57, .31
+    cy, R = .56, .34
     cords = [grp("loop", [rod("v", (.155, cy+R-.045, 0), (.155, H-.06, 0), .011, BR_D), ball("eye", [.155, cy+R-.045, 0], [.04, .04, .05], BR)], mirror="x"),
              rod("bar", (-.165, H-.06, 0), (.165, H-.06, 0), .011, BR_D), grp("hang", [rod("h", (.13, H-.06, 0), (.13, H+.015, 0), .01, BR_D)], mirror="x")]
     a, b = (.62, .045, .17), (.47, .57, .045)
@@ -178,12 +176,12 @@ def drum_red():
     heads += [ring("top_hoop", y1-.045, y1+.015, f(y1-.02)+.012, .15, HIDE_D, round=.25), ring("bot_hoop", y0-.01, y0+.045, f(y0+.02)+.012, .15, HIDE_D, round=.25)]
     brass = [ball("nail", [0, y, 0], [.032, .032, .032], BR_L, repeat=rad(30, r4(f(y)+.012))) for y in (y1-.02, y0+.022)]
     brass.append(grp("handles", [almond("plate", [0, 0, 0], .05, .075, .024, BR), ball("boss", [0, .022, .012], [.04, .04, .032], BR_L),
-                                 torus("ring", (0, -.035, .022), (1, 0, 0), (0, 1, 0), .052, .012, BR_D)], at=[0, ym+.02, f(ym)+.006], mirror=None))
+                                 torus("ring", (0, -.035, .022), (1, 0, 0), (0, 1, 0), .052, .012, BR_D)], at=[0, ym+.02, f(ym)+.006]))
     h = brass.pop()
     hs = []
-    for i, a in enumerate((0, 90, 180, 270)):
-        hs.append(grp(f"handle{i}", [h], rotate=[0, a+28, 0]))
-    brass += hs[0::2]
+    for i, a in enumerate((-58, 58, 180)):
+        hs.append(grp(f"handle{i}", [h], rotate=[0, a, 0]))
+    brass += hs
     W, WD = "#5c2a1a", "#381509"
     stand = [ring("cradle", .235, .29, .285, .215, W, round=.25),
              grp("legs", [rod("leg", (.165, .262, .165), (.235, .022, .235), .033, W), ball("foot", [.238, .03, .238], [.09, .06, .09], WD),
@@ -203,7 +201,7 @@ def drum_red():
 @design("instruments/guqin")
 def guqin():
     BK, BK_L = "#1d1a1b", "#332e2e"
-    W = lambda y: nspline([(0, .072), (.1, .078), (.3, .087), (.55, .092), (.8, .097), (.98, .105), (1.1, .098), (1.2, .092)])(y)
+    W = lambda y: 1.14*nspline([(0, .072), (.1, .078), (.3, .087), (.55, .092), (.8, .097), (.98, .105), (1.1, .098), (1.2, .092)])(y)
     ys = [0+1.2*i/12 for i in range(13)]
     body = [grp("plank", [lathe("turned", [0, 0, 0], [P(W(y), y) for y in ys], BK)], at=[0, 0, 0]),
             box("front_cut", [0, .6, .18], [.6, 1.4, .3], BK, mode="sub"), box("back_cut", [0, .6, -.172], [.6, 1.4, .3], BK_L, mode="sub")]
@@ -219,8 +217,8 @@ def guqin():
     strs = []
     for i in range(7):
         k = i-3
-        strs.append(rod(f"s{i}", (k*.021, 1.11, .052), (k*.0145, .085, .044), .0048, ST))
-        strs.append(rod(f"t{i}", (k*.021, 1.11, .052), (k*.021, 1.135, .02), .0048, ST))
+        strs.append(rod(f"s{i}", (k*.021, 1.11, .052), (k*.0145, .085, .044), .0036, ST))
+        strs.append(rod(f"t{i}", (k*.021, 1.11, .052), (k*.021, 1.135, .02), .0036, ST))
     pearl = []
     ylen = lambda u: 1.1-u*1.015
     for i, u in enumerate((1/8, 1/6, 1/5, 1/4, 1/3, 2/5, 1/2, 3/5, 2/3, 3/4, 4/5, 5/6, 7/8)):
@@ -246,7 +244,7 @@ def cabinet_apothecary():
     cw, ch = (x1-x0)/n, (t0-b0)/n
     car = [B("case", -W/2, W/2, y0, y1, -D/2, D/2, C, .02),
            B("well", x0, x1, b0, t0, -D/2+.03, D/2+.1, CD, mode="sub"),
-           grp("shelves", [box("sh", [0, b0, .0], [x1-x0+.02, .026, D-.015], C)], repeat=lin(1, n+1, 1, 0, ch, 0)),
+           grp("shelves", [box("sh", [0, (b0+t0)/2, .0], [x1-x0+.02, .026, D-.015], C)], repeat=lin(1, n+1, 1, 0, ch, 0)),
            grp("stiles", [box("st", [0, (b0+t0)/2, 0], [.026, t0-b0, D-.015], C)], repeat=lin(n+1, 1, 1, cw, 0, 0)),
            B("top", -W/2-.035, W/2+.035, y1-.005, y1+.04, -D/2-.02, D/2+.03, CL, .12),
            B("top_under", -W/2-.015, W/2+.015, y1-.025, y1, -D/2-.01, D/2+.012, C, .2),
@@ -257,9 +255,9 @@ def cabinet_apothecary():
            B("apron_mid", -.19, .19, .062, .075, D/2-.02, D/2+.02, CD, mode="sub"),
            grp("side_panel", [B("p", W/2-.012, W/2+.03, b0+.02, t0-.03, -D/2+.05, D/2-.05, CD, .03)], mode="sub", mirror="x")]
     dw, dh = cw-.03, ch-.03
-    cx, cy = x0+cw/2, b0+ch/2+.0
+    cx, cy = 0, (b0+t0)/2
     rep = lin(n, n, 1, cw, ch, 0)
-    dr = [grp("drawers", [box("tray", [0, 0, -.02], [dw+.002, dh, D-.07], C), box("front", [0, 0, D/2-.022], [dw+.012, dh+.012, .032], CL, round=.08),
+    dr = [grp("drawers", [box("tray", [0, 0, -.002], [cw-.024, ch-.024, D-.052], C), box("front", [0, 0, D/2-.022], [dw+.012, dh+.012, .032], CL, round=.08),
                           box("field_cut", [0, 0, D/2-.004], [dw-.03, dh-.03, .012], CD, mode="sub"), box("field", [0, 0, D/2-.012], [dw-.048, dh-.048, .012], CL, round=.1)],
               at=[cx, cy, 0], repeat=rep)]
     hw = [grp("pulls", [cyl("plate", [0, 0, D/2-.003], .027, .012, BR, axis="z", round=.3), ball("knob", [0, 0, D/2+.01], [.03, .03, .028], "#3c342a"),
@@ -409,7 +407,7 @@ def bed_canopy():
         return grp(n, k)
     can = [frieze("ff", hx-.04, "x", hz-.04), frieze("fb", hx-.04, "x", -hz+.04), grp("fs", [frieze("s", hz-.04, "z", hx-.04)], mirror="x"),
            B("cornice", -hx-.035, hx+.035, T+.02, T+.075, -hz-.035, hz+.035, C, .12), B("crown", -hx-.075, hx+.075, T+.07, T+.125, -hz-.075, hz+.075, CL, .35),
-           B("cap", -hx-.04, hx+.04, T+.12, T+.16, -hz-.04, hz+.04, C, .2), B("roof_sink", -hx+.08, hx-.08, T+.135, T+.3, -hz+.08, hz-.08, CD, mode="sub")]
+           B("cap", -hx-.04, hx+.04, T+.12, T+.16, -hz-.04, hz+.04, C, .2), B("roof_sink", -hx+.08, hx-.08, T+.135, T+.3, -hz+.08, hz-.08, C, mode="sub")]
     # hanging spandrels under the frieze at the posts
     sp_ = []
     for x0, side in ((hx-.07, -1), (.595, -1), (.645, 1)):

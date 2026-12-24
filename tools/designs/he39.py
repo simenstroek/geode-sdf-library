@@ -215,7 +215,7 @@ def net(n, d, z, c, clip, grow=.3):
     return grp(n, [*clip, grp("forms", g, mode="sub")])
 
 def portal_formline():
-    px, pw, D = .84, .52, .52; y0, h, BD = 1.98, .62, .62
+    px, pw, D = .84, .52, .60; y0, h, BD = 1.98, .62, .70
     wood = [box("beam", [0, y0+h/2, 0], [2.30, h, BD], W, round=.02)]
     wood.append(grp("beam_carving", [grp("face", [grp("half", [net("net", d_portal_beam(), 0, GR, [box("panel", [0, 0, 0], [2.17, .475, .056], GR, round=.15)])], mirror="x")], at=[0, y0+h/2, BD/2])], mirror="z", mode="sub"))
     post = [box("post", [px, y0/2, 0], [pw, y0+.04, D], "#a36b3c", round=.02),
@@ -269,7 +269,7 @@ def screen_whale():
             grp("feet", [bx("foot", X-.075, X+.075, 0, .115, -.33, .33, "#94603a", .05), grp("chamfer", [box("c", [X, .125, .335], [.4, .11, .16], WL, rotate=[38, 0, 0], mirror="z")], mode="sub"), cyl("peg", [X+.07, .085, 0], .022, .03, WL, axis="x")], mirror="x"),
             grp("battens", [bx("b", .36, .46, y0+.10, y1-.10, -.070, -.02, W, .05)], mirror="x")]
     lay = {"Wood": wood}
-    for n, g in flat_layers(d_screen(), 0, {"black": .012, "red": .009, "blue": .009, "cream": .010}).items(): lay[n] = [grp("on_planks", g, at=[0, 1.0, .028], size=.97)]
+    for n, g in flat_layers(d_screen(), 0, {"black": .012, "red": .009, "blue": .009, "cream": .010}).items(): lay[n] = [grp("on_planks", g, at=[0, .982, .028], size=.92)]
     # the painted frame: swelling red and blue-green pieces in turn
     fr = Des()
     for y in (y0+.06, y1-.06):
