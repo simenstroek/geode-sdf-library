@@ -33,36 +33,40 @@ A_, MW = "african/architecture/", "maori/architecture/"
 @design(A_+"roofs/roof_grass_fresh")
 def roof_grass_fresh():
     r = random.Random(5); half, H, lean = 1.0, 1.16, 36
-    GR = ("#6f7f36", "#83913f", "#97a04c"); MID = ("#a9a55e", "#b5a768", "#8f9348"); ST = ("#c6a971", "#d4bb85", "#b3945f", "#a5855a")
-    def d(a, rz): return (-sin(rz)*cos(a), cos(rz)*cos(a), sin(a))
+    GR = ("#6f7f36", "#83913f", "#97a04c"); MID = ("#a9a55e", "#b5a768", "#8f9348"); ST = ("#d8bc84", "#e6cf9b", "#c4a672", "#b69769")
     u = (0, -cos(lean), sin(lean)); nn = (0, sin(lean), cos(lean))
     grass = []
-    def blade(n, x, s, off, ln, w, c0, c1, rz):
+    def blade(n, x, s, off, ln, w, c0, c1, yaw):
         p = [x, H+u[1]*s+nn[1]*off, u[2]*s+nn[2]*off]
-        l1, l2 = ln*.52, ln*.56
-        a1 = 180-lean+r.uniform(-5, 6); v = d(a1, rz)
-        grass.append(box(f"{n}a", R([p[i]+v[i]*l1/2 for i in range(3)]), [r4(w), r4(l1), .024], c0, cone=.12, round=.2, rotate=R([a1, 0, rz])))
-        q = [p[i]+v[i]*(l1-.035) for i in range(3)]
-        a2 = 180-lean+r.uniform(12, 30); rz2 = rz+r.uniform(-13, 13); v = d(a2, rz2)
-        grass.append(box(f"{n}b", R([q[i]+v[i]*l2/2 for i in range(3)]), [r4(w*.86), r4(l2), .022], c1, cone=.93, rotate=R([a2, 0, rz2])))
-    def row(n, s, off, ln, w, pitch, c0, c1, splay=14, shift=0.0):
+        pts, a = [p], lean+r.uniform(-4, 7)
+        for k, f in enumerate((.34, .34, .32)):
+            v = (sin(yaw), -cos(a), sin(a)*cos(yaw))
+            pts.append([pts[-1][i]+v[i]*ln*f for i in range(3)])
+            a -= r.uniform(9, 20); yaw += r.uniform(-6, 6)
+        rr = (.012, w, w*.72, .010)
+        grass.append(spl(f"{n}a", [(*R(q), r4(t)) for q, t in zip(pts[:3], (rr[0], rr[1], rr[2]))], c0))
+        grass.append(spl(f"{n}b", [(*R(q), r4(t)) for q, t in zip(pts[2:], (rr[2], rr[3]))], c1))
+    def row(n, s, off, ln, w, pitch, c0, c1, splay=18, shift=0.0):
         m = int(round(2*half/pitch))
         for i in range(m):
             x = -half+2*half*(i+.5)/m+shift+r.uniform(-.02, .02); x = max(-half+.03, min(half-.03, x))
-            blade(f"{n}{i}_", x, s+r.uniform(-.03, .05), off+r.uniform(-.014, .014), ln*r.uniform(.75, 1.22), w*r.uniform(.8, 1.15), r.choice(c0), r.choice(c1), r.uniform(-splay, splay))
-    row("under", .42, -.045, .76, .062, .070, ST[2:], ST[1:])
-    row("low", .34, -.015, .72, .058, .072, MID, ST, 18, .03)
-    row("mid", .20, .018, .62, .060, .072, MID, ST, 16)
-    row("green", .07, .048, .52, .058, .072, GR, MID+ST[:2], 15, .03)
-    row("top", -.01, .075, .40, .060, .078, GR[:2], GR[1:]+MID[:1], 12)
+            blade(f"{n}{i}_", x, s+r.uniform(-.03, .05), off+r.uniform(-.012, .012), ln*r.uniform(.7, 1.28), w*r.uniform(.85, 1.15), r.choice(c0), r.choice(c1), r.uniform(-splay, splay))
+    row("under", .40, -.035, .78, .022, .064, ST[2:], ST[1:], 22)
+    row("low", .30, -.008, .74, .023, .064, MID, ST, 24, .03)
+    row("mid", .17, .018, .64, .024, .062, MID+GR[1:2], ST, 20)
+    row("green", .05, .045, .54, .025, .060, GR, MID+ST[:2], 18, .03)
+    row("top", -.01, .070, .40, .026, .062, GR[:2], GR[1:]+MID[:1], 14)
     y, z = H+u[1]*.26, u[2]*.26
     grass.append(box("mat", R([0, y, z-.03]), [r4(2*half-.08), .55, .07], "#83753f", rotate=[180-lean, 0, 0], round=.05))
     y, z = H+u[1]*-.02+nn[1]*.045, u[2]*-.02+nn[2]*.045
     wood = [cyl("pole", R([0, y, z]), .085, 2*half+.12, "#9a7a55", axis="x", round=.16),
             box("check", R([.3, y+.078, z+.025]), [.9, .03, .02], "#5c4530", mode="sub"),
             cyl("tie", R([-.72, y, z]), .097, .075, "#c2a878", axis="x", round=.4), cyl("tie2", R([.72, y, z]), .097, .075, "#c2a878", axis="x", round=.4)]
-    low = min(q["at"][1]-q["size"][1]/2*cos(lean-25) for q in grass[:-1])
-    for q in grass+wood: q["at"][1] = r4(q["at"][1]-low+.004)
+    low = min(p[1]-p[3] for q in grass if "points" in q for p in q["points"])
+    for q in grass+wood:
+        if "points" in q:
+            for p in q["points"]: p[1] = r4(p[1]-low+.004)
+        else: q["at"][1] = r4(q["at"][1]-low+.004)
     about = "Mass: a fringe of fresh leaves hanging from a round eave pole: a thin mat under five overlapping rows of pointed leaf blades, each bent so that it droops toward its tip, green at the pole and fading to straw at the ragged points. Pole lashed at two places. Repeats along x."
     return about, tags("roof", ["grass fringe", "palm thatch", "roof edge", "eaves", "grass thatch"], "roof", {"Grass": M("thatch"), "Wood": M("log")}, setting=["home", "farm"]), \
         [L("Grass", grass, .95), L("Wood", wood, .85)]
@@ -75,7 +79,7 @@ def arch(n, x, y0, w, h, z0, z1, c, **k):
 
 @design(A_+"buildings/oven_double")
 def oven_double():
-    C, CL_, CD, SO = "#c08a5c", "#cd9a6c", "#a36f48", "#2b1b12"
+    C, CL_, CD, SO = "#d4a070", "#ddad7e", "#b98458", "#2b1b12"
     AR, ARD = "#8d684c", "#6d4f39"
     def dome(n, x, z, y0, rr, h, c):
         pts = [[0, -.05], [rr, -.046]]+[[r4(rr*math.cos(t)), r4(h*math.sin(t))] for t in [math.radians(a) for a in (8, 18, 28, 38, 48, 58, 68, 78, 85)]]+[[0, h]]
@@ -86,8 +90,7 @@ def oven_double():
            cyl("lip", [x1, .70, 0], 1.25, .12, CL_, round=.35), grp("lipcut", [bx("c", -3, 3, .6, .9, 1.0, 3, C)], mode="sub"),
            bx("lip_sq", .27, 1.69, .72, .84, -.75, 1.01, CL_, .25),
            dome("dome_big", x1, -.04, .70, 1.02, 1.12, C), dome("dome_small", x2, .08, .80, .66, .78, CL_),
-           *lumps("lump", 7, [-1.1, -.5, .1], 1.0, 1.4, .80, C, size=(.5, .35), proud=.02, both=False),
-           ball("top_lip", [x1, 1.80, -.04], [.42, .12, .42], CD, blend=.03), cyl("top_hole", [x1, 1.87, -.04], .14, .14, SO, round=.3, mode="sub")]
+              ball("top_lip", [x1, 1.80, -.04], [.42, .12, .42], CD, blend=.03), cyl("top_hole", [x1, 1.87, -.04], .14, .14, SO, round=.3, mode="sub")]
     mouths = [(x1+.02, .80, .52, .58, 1.02), (x2+.02, .92, .46, .52, .80)]
     arches, cuts = [], []
     for i, (x, y, w, h, zf) in enumerate(mouths):
@@ -179,7 +182,7 @@ def shelter_raised_thatch():
 
 @design(A_+"buildings/courtyard_round")
 def courtyard_round():
-    C, CL_, CD, DK = "#b98453", "#c99863", "#9a6a40", "#7a5030"
+    C, CL_, CD, DK = "#c5905e", "#dcae78", "#a57446", "#6e4426"
     RO, RI, H = 2.90, 2.60, 2.05
     def ring(n, y0, y1, ro, ri, c, rd=0): return grp(n, [cyl("o", [0, (y0+y1)/2, 0], ro, y1-y0, c, round=rd), cyl("i", [0, (y0+y1)/2, 0], ri, y1-y0+.3, c, mode="sub")])
     mud = [ring("wall", 0, H, RO, RI, C), ring("plinth", 0, .30, RO+.07, RI-.05, CD, .05), ring("coping", H-.03, H+.15, RO+.07, RI-.07, CL_, .12),
@@ -197,6 +200,11 @@ def courtyard_round():
             for j, x in enumerate((-.28, .28)):
                 k += [grp(f"d{j}", [box("o", [0, 0, 0], [.36, .36, .09], CL_, rotate=[0, 0, 45]), box("i", [0, 0, 0], [.21, .21, .5], DK, rotate=[0, 0, 45], mode="sub")], at=[x, 1.10, RO]),
                       box(f"c{j}", [x, 1.10, RO], [.10, .10, .09], CL_, rotate=[0, 0, 45])]
+        for q in k:
+            for w in [q, *q.get("children", [])]:
+                if "children" not in w:
+                    w["size"] = [r4(w["size"][0]*1.25), r4(w["size"][1]*1.25), w["size"][2]]; w["at"] = [r4(w["at"][0]*(1.25 if "children" not in q else 1)), w["at"][1], w["at"][2]]
+            q["at"] = [r4(q["at"][0]*1.25), r4(1.08+(q["at"][1]-1.08)*1.6), q["at"][2]]
         relief.append(grp(f"rel{i}", k, rotate=[0, r4(a), 0]))
     mud += relief
     mud += [bx("open", -.55, .55, -.1, 1.78, 2.0, 3.4, C, mode="sub")]
@@ -210,7 +218,9 @@ def courtyard_round():
         wood.append(grp(f"p{i}", [cyl("post", [0, .80, 2.02], .07, 1.62, "#8a6440", round=.1), box("cap", [0, 1.57, 2.02], [.26, .10, .14], "#6a482c", round=.2),
                                    rod("strut", (0, 1.62, 2.0), (0, 2.0, 2.62), .05, "#6a482c")], rotate=[0, r4(a), 0]))
     wood.append(grp("beam", [cyl("o", [0, 1.66, 0], 2.09, .11, "#6a482c"), cyl("i", [0, 1.66, 0], 1.95, .4, "#6a482c", mode="sub"), bx("gap", -.6, .6, 1, 2.5, 1.2, 3, "#6a482c", mode="sub")]))
-    roof = [lathe("t", [0, 0, 0], [[1.82, 1.66], [1.98, 1.67], [2.66, 1.93], [2.66, 2.02], [1.84, 1.77], [1.82, 1.72]], "#b59a66")]
+    roof = [lathe("t", [0, 0, 0], [[0, 1.66], [1.90, 1.661], [2.66, 1.93], [2.66, 2.02], [0, 2.021]], "#b59a66"),
+            lathe("dish", [0, 0, 0], [[0, 1.735], [1.80, 1.736], [2.66, 2.015], [2.66, 2.10], [0, 2.101]], "#b59a66", mode="sub"),
+            cyl("hole", [0, 1.8, 0], 1.83, .8, "#b59a66", mode="sub")]
     for i in range(90):
         a = i*4+1
         if abs((a+180) % 360-180) < 17: continue
@@ -223,7 +233,7 @@ def courtyard_round():
 
 @design(A_+"buildings/house_courtyard_af")
 def house_courtyard_af():
-    C, CL_, CD, DK = "#bd8c5c", "#cc9d6b", "#a1744a", "#2e1e13"
+    C, CL_, CD, DK = "#cd9c6a", "#dcb07e", "#b08054", "#2e1e13"
     ST = "#9d7a57"
     mud, wood, stone = [], [], []
     def block(n, x0, x1, z0, z1, h, par=.28, c=C):
@@ -267,7 +277,7 @@ def house_courtyard_af():
         mud.append(grp(n+"frame", [bx("o", mx-.52, mx+.52, 0, 2.07, z-.05, z+.05, CD, .03), bx("i", mx-.40, mx+.40, -1, 1.95, z-1, z+1, CD, mode="sub")]))
         wood += [bx(n+"leaf", mx-.44, mx+.44, .10, 1.99, z-.34, z-.26, "#6e4a2c"), grp(n+"boards", [box("g", [mx, 1.05, z-.26], [.025, 1.9, .03], DK)], repeat=lin(3, 1, 1, .2, 0, 0), mode="sub")]
         stone += [bx(n+"step", mx-.65, mx+.65, 0, .13, z-.1, z+.42, ST, .1), bx(n+"step2", mx-.80, mx+.80, 0, .07, z-.1, z+.66, ST, .1)]
-    mud += [bx("floor", -4.3, 4.3, 0, .10, -1.7, 3.6, "#b08458"), bx("dais", -1.5, 1.0, 0, .24, .6, 2.6, CL_, .08),
+    mud += [bx("floor", -4.2, 4.2, 0, .10, -1.7, 1.2, "#b08458"), bx("floor2", -2.4, 1.9, 0, .10, 1.0, 3.6, "#b08458"), bx("dais", -1.5, 1.0, 0, .24, .6, 2.6, CL_, .08),
             bx("dstep", -1.2, .7, 0, .16, 2.55, 2.9, C, .1)]
     mud += cuts
     stone += cuts+[grp("joints", [box("g", [0, .17, 0], [.03, .5, 12], DK)], repeat=lin(20, 1, 1, .47, 0, 0), mode="seam", blend=.02)]
@@ -352,9 +362,9 @@ def tukutuku(pattern, bg, about, aka):
 @design(MW+"walls/panel_tukutuku_steps")
 def panel_tukutuku_steps():
     def pat(i, j, k):
-        f = (abs((k+9) % 18-9)//3)*3
-        v = (j+f) % 14
-        return "k" if v < 3 else "r" if 7 <= v < 10 else "c"
+        f = (abs((k+10) % 20-10)//2)*2
+        v = (j+f) % 10
+        return "k" if v < 3 else "r" if 5 <= v < 8 else "c"
     return tukutuku(pat, "c", "Mass: a woven lattice panel between two notched posts with a foot and head rail. Cut: lath rows and stitch gaps over the whole weave. Added: raised stitch blocks in stair bands, black and red in turns (poutama). Both faces alike.", ["stairway pattern", "poutama"])
 
 
@@ -384,6 +394,278 @@ def panel_tukutuku_diamond():
         if d >= 12: return "k" if (i+j) % 2 else "c"
         return "c"
     return tukutuku(pat, "c", "Mass: a woven lattice panel between two notched posts with a foot and head rail. Cut: lath rows and stitch gaps. Added: two flounder diamonds (patiki) in black, cream and red with a yellow rim and tail bars, checked corners. Both faces alike.", ["flounder pattern", "patiki", "diamond pattern"])
+
+
+# ================================================================ PART 2: Maori carved parts
+from he02 import W, WD, WM, spiral, smooth, scaled
+from he05 import WL, C1, C2, C3, TAG_EYE, coil, ridge, boss
+from he15 import koru
+from he18 import CARVED, small_face, post_v
+from ma02 import S2
+from sdfkit import horn
+RP = M("rope"); ROPEC = "#b0905c"
+EYE_W = "#dfe8e4"
+
+
+def flat(n, pts, z, c=WL): return ridge(n, [(x, y, z, t) for x, y, t in pts], z, c)
+def band(n, pts, z, r, notch=True, c=WL):
+    """A straight or bent ridge with slanting notches down it."""
+    P = [(x, y, z, r) for x, y in pts]
+    return ridge(n, P, z, c, notch=(0, len(P)) if notch else ())
+def big_double(n, x, y, r, t, z, hand=1, a0=0):
+    """A bold double spiral: two strands wound together, a groove between."""
+    out = []
+    for i in range(2):
+        out += ridge(f"{n}{i}", coil(x, y, r, r*.14, 1.55, a0+180*i, hand, t, t*.72, z, per=12), z, line=())
+    return out + [boss(f"{n}c", x, y, z-.006, r*.19, t*1.6)]
+
+
+@design(MW+"roofs/bargeboard_single")
+def bargeboard_single():
+    Ln, BW, D = 2.90, .56, .12; zf = D/2-.028; z = zf+.005
+    rel = []
+    rel += big_double("a", .34, 0, .228, .037, z, 1, 30) + big_double("b", 1.46, 0, .232, .038, z, 1, 200)
+    for i, x in enumerate((.66, .93, 1.14, 1.80, 2.02, 2.25)):
+        rel.append(boss(f"knob{i}", x, (.12, -.13, -.19, -.14, .02, .17)[i], zf, .048, .09))
+    for q in (-1, 1):
+        rel += band(f"rim{q}", [(.05, q*.253), (Ln-.05, q*.253)], zf-.004, .020, False)
+    for i, (x0, x1) in enumerate(((.60, .90), (.80, 1.10), (1.00, 1.28))):
+        rel += band(f"d{i}", [(x0, -.215), ((x0+x1)/2+.035, -.01), (x1, .215)], z, .040, i != 1)
+    for i, (x0, x1) in enumerate(((1.72, 1.98), (1.93, 2.19))):
+        rel += band(f"e{i}", [(x0, -.215), ((x0+x1)/2-.035, .01), (x1, .215)], z, .040, i == 0)
+    rel += S2("s", 2.33, -.07, 2.66, .08, .115, .026, z, hand=1, a0=90, line=False)
+    for i, (x, y, a, h) in enumerate(((.66, .14, 250, 1), (1.17, -.14, 70, 1), (1.77, .145, 270, -1), (2.20, -.145, 90, -1), (2.52, -.15, 0, 1), (2.46, .17, 180, 1))):
+        rel += flat(f"k{i}", koru(x, y, .085, 1.3, a, h, .024, .017), z)
+    board = [box("plank", [Ln/2, 0, 0], [Ln, BW, D], W, round=.02), box("field", [Ln/2, 0, D/2], [Ln-.05, BW-.09, .06], WM, mode="sub"), *rel]
+    A = 35.0
+    g = grp("turned", board, rotate=[0, 0, A])
+    xr = Ln*cos(A)-.10
+    body = [grp("Board", [g, box("plumb", [xr-5, 0, 0], [10, 20, 2], W, mode="intersect")], at=[r4(-xr/2), r4(BW/2*cos(A)), 0])]
+    about = "Mass: one sloping bargeboard, its foot sawn square and its head plumb. Cut: a sunk carving field inside a rim. Added: two large double spirals, notched slanting ridges between them, small curls in the gaps and an S pair toward the head."
+    return about, tags("bargeboard", ["carved bargeboard", "maihi", "gable board", "carved board"], "roof", {"Wood": CARVED}, setting=["town"]), [L("Wood", body, .62)]
+
+
+def carved_head(n, f, at):
+    fw, fe = small_face(n, f, at)
+    return fw, fe
+
+
+@design(MW+"doors/sill_heads")
+def sill_heads():
+    z = .10
+    wood = [box("sill", [0, .29, 0], [1.60, .30, .15], W, round=.04), box("field", [0, .29, .075], [1.40, .21, .05], WM, mode="sub")]
+    eyes = []
+    rel = []
+    zz = .052
+    for s in (-1, 1):
+        rel += S2(f"s{s}", s*.56, .28, s*.24, .30, .075, .020, zz, hand=s, a0=90, line=False)
+        rel += flat(f"ka{s}", koru(s*.40, .345, .040, 1.2, 270, s, .014, .012), zz) + flat(f"kb{s}", koru(s*.40, .232, .040, 1.2, 90, -s, .014, .012), zz)
+    for i, rz in enumerate((45, -45)):
+        rel += [box(f"lat{i}{j}", [0, .29, zz-.004], [.24, .030, .030], WL, round=.2, rotate=[0, 0, rz]) for j in range(1)]
+    rel += [box("lat_sq", [0, .29, zz-.008], [.13, .13, .028], WL, rotate=[0, 0, 45]), box("lat_in", [0, .29, zz], [.065, .065, .1], WD, rotate=[0, 0, 45], mode="sub")]
+    wood += rel
+    for s in (-1, 1):
+        x = s*.84
+        wood += [box(f"block{s}", [x, .34, -.005], [.40, .68, .19], W, round=.06),
+                 box(f"gr{s}", [x, .09, .09], [.03, .2, .05], WD, mode="sub"), box(f"top{s}", [x, .655, .09], [.5, .022, .05], WD, mode="sub")]
+        fw, fe = small_face(f"head{s}", .56, [x, .095, .085])
+        wood.append(fw); eyes.append(fe)
+        for q in (-1, 1):
+            wood.append(spl(f"crest{s}{q}", [(x+q*.02, .58, .10, .016), (x+q*.06, .66, .10, .018), (x+q*.13, .65, .095, .012)], WL))
+    about = "Mass: a long sill plank between two upright head blocks. Cut: a sunk carving field. Added: S spirals and curls running to a small lattice in the middle, and on each block a face with slanted brows, paua eyes, open mouth and tongue."
+    return about, tags("threshold", ["carved sill", "door sill with heads", "paepae", "carved beam"], "ground", {"Wood": CARVED, "Shell": TAG_EYE}, setting=["town"]), [L("Wood", wood, .62), L("Shell", eyes, .25)]
+
+
+@design(MW+"doors/door_sliding_figure")
+def door_sliding_figure():
+    jx, jw, top = .50, .15, 1.66
+    wood = [box("jamb", [jx, top/2+.04, 0], [jw, top-.04, .33], W, round=.03, mirror="x"),
+            box("jamb_line", [jx, .9, .165], [.022, 1.5, .03], WD, mode="sub", mirror="x"),
+            box("lintel", [0, top+.07, 0], [1.72, .14, .38], W, round=.08), box("lintel_line", [0, top+.015, .08], [1.14, .022, .38], WD, mode="sub"),
+            box("sill", [0, .065, 0], [1.78, .13, .40], W, round=.08),
+            box("track", [0, .135, -.02], [1.3, .04, .075], WD, mode="sub"),
+            box("head_rail", [0, top-.045, 0], [.90, .10, .14], W, round=.1)]
+    z = -.02; zf = z+.025; zz = zf+.004
+    y0, y1 = .12, 1.60
+    leaf = [box("leaf", [0, (y0+y1)/2, z], [.88, y1-y0, .07], W, round=.02),
+            box("field", [0, .86, z+.047], [.74, 1.34, .05], WM, mode="sub"),
+            box("pull", [.405, .86, z+.04], [.022, .16, .04], WD, round=.4, mode="sub")]
+    rel = []
+    for sx in (-1, 1):
+        for sy, cy in ((-1, .43), (1, 1.29)):
+            a0 = 0 if sx < 0 else 180
+            rel += big_double(f"d{sx}{sy}", sx*.215, cy, .135, .021, zz, sx*sy, a0+sy*40)
+        rel += flat(f"m{sx}", koru(sx*.27, .84, .085, 1.35, 90+sx*90, sx, .022, .016), zz)
+        rel += band(f"top{sx}", [(sx*.34, 1.47), (sx*.21, 1.50), (sx*.06, 1.44)], zz, .022, False)
+        rel += band(f"bot{sx}", [(sx*.34, .24), (sx*.21, .23), (sx*.06, .30)], zz, .022, False)
+    leaf += rel
+    fz = z+.05
+    fw, fe = small_face("Face", .40, [0, .985, fz])
+    fig = [ball("body", [0, .80, fz], [.27, .42, .13], WL, blend=.02), ball("hips", [0, .62, fz], [.30, .17, .12], WL, blend=.04),
+           spl("arm", [(.09, .97, fz+.02, .048), (.175, .84, fz+.035, .043), (.125, .73, fz+.055, .034), (.045, .73, fz+.075, .028)], WL, mirror="x"),
+           grp("fingers", [spl("f", [(.05, .75, fz+.08, .014), (-.005, .752, fz+.085, .012)], WL, repeat=lin(1, 3, 1, 0, .032, 0))], at=[0, -.02, 0], mirror="x"),
+           spl("leg", [(.07, .63, fz+.02, .065), (.165, .53, fz+.04, .055), (.095, .39, fz+.03, .045), (.10, .33, fz+.035, .040)], WL, mirror="x"),
+           ball("foot", [.115, .315, fz+.04], [.12, .065, .08], WL, mirror="x"),
+           ball("navel", [0, .66, fz+.08], [.055, .055, .03], WD, mode="sub"),
+           spl("chest", [(.02, .905, fz+.064, .0105), (.07, .875, fz+.066, .0105), (.11, .90, fz+.045, .0105)], WD, mode="sub", mirror="x"),
+           *[box(f"toe{i}", [x, .30, fz+.08], [.012, .035, .03], WD, mode="sub", mirror="x") for i, x in enumerate((.095, .135))]]
+    leaf += [grp("Figure", fig+[fw])]
+    fe = grp("Eyes_leaf", [fe])
+    about = "Mass: a carved frame (two jambs, a long overhanging lintel and sill) and one slab for a leaf that slides sideways in the sill track. Cut: sunk field on the leaf, grooves down the frame, finger pull. Added: double spirals and curls filling the leaf round a squatting figure with a paua eyed head and hands on its belly."
+    return about, tags("door", ["sliding door", "carved door", "figure door", "maori door", "tatau"], "opening", {"Wood": CARVED, "Wood_door": CARVED, "Shell_door": TAG_EYE}, setting=["town"],
+                       parts={"door": {"layers": ["Wood_door", "Shell_door"], "joint": "slide", "pivot": [0, 0, z], "axis": [1, 0, 0]}}, cut={"shape": "rect", "at": [0, 0, 0], "size": [2*jx, r4(top+.07)]}), \
+        [L("Wood", wood, .62), L("Wood_door", leaf, .65), L("Shell_door", [fe], .25)]
+
+
+@design(MW+"roofs/ridge_beam_carved")
+def ridge_beam_carved():
+    Ln, Rr = 2.70, .23; END = "#b9855a"
+    y = Rr+.022
+    def m(u, w, h=0.0):
+        a = w/Rr
+        return (u, y+(Rr+h)*math.sin(a), (Rr+h)*math.cos(a))
+    rel = []
+    C = 2*math.pi*Rr
+    def strand(n, pts, t0, t1, line=True):
+        P = [(*m(u, w), t0+(t1-t0)*i/max(1, len(pts)-1)) for i, (u, w) in enumerate(pts)]
+        rel.append(spl(n, P, WL))
+    pitch = .60
+    for i, x in enumerate((-.90, -.30, .30, .90)):
+        for j in range(3):
+            w = C*(j+(i % 2)*.5)/3+.10; h = 1 if (i+j) % 2 else -1
+            a = spiral(x-.11, w-.05, .125, .018, 1.4, 90, h, 11)[::-1]; b = spiral(x+.11, w+.05, .125, .018, 1.4, 270, h, 11)
+            strand(f"s{i}{j}", a+[(x, w)]+b, .028, .028)
+            strand(f"v{i}{j}", [(x+.30-.10, w+.22), (x+.30, w+.12), (x+.30+.03, w), (x+.30, w-.12), (x+.30-.06, w-.20)], .024, .020) if i < 3 else None
+            rel.append(ball(f"b{i}{j}", list(R(m(x+.02, w+.20))), [.09, .075, .075] , WL, rotate=[r4(-math.degrees((w+.20)/Rr)), 0, 0]))
+    log = [cyl("log", [0, y, 0], Rr, Ln, W, axis="x", round=.04),
+           grp("endcuts", [cyl("face", [Ln/2+.02, y, 0], Rr-.035, .07, END, axis="x")], mirror="x", mode="sub"),
+           cyl("heart", [0, y, 0], .085, Ln-.05, END, axis="x"),
+           grp("checks", [box("c", [Ln/2, y+.07, .02], [.06, .2, .018], "#6e4426", rotate=[20, 0, 0])], mirror="x", mode="sub"),
+           *rel,
+           grp("collar", [grp("g", [cyl("o", [Ln/2-.10, y, 0], Rr+.06, .022, WD, axis="x"), cyl("i", [Ln/2-.10, y, 0], Rr-.022, .3, WD, axis="x", mode="sub")])], mirror="x", mode="sub"),
+           grp("clip", [box("c", [0, y, 0], [Ln, 2, 2], W)], mode="intersect")]
+    about = "Mass: a round ridge log 2.7 long with sawn ends showing pale heart wood. Cut: recessed end faces, a check, a groove ring near each end. Added: raised S spirals, curling stems and knobs wound all round the log."
+    return about, tags("beam", ["ridge beam", "carved log", "ridgepole", "tahuhu", "carved timber"], "roof", {"Wood": CARVED}, setting=["town"]), [L("Wood", log, .62)]
+
+
+@design(MW+"roofs/rafter_foot")
+def rafter_foot():
+    D = .16
+    Ro, cx, cy = 1.55, 1.45, .22
+    wood = [bx("plate", -.24, -.04, 0, .80, -.11, .11, W, .12), bx("plate_cap", -.22, -.03, .72, .86, -.085, .085, W, .4),
+            grp("arm", [cyl("outer", [cx, cy, 0], Ro, D, W, axis="z"), cyl("inner", [cx+.01, cy-.02, 0], Ro-.25, D+1, W, axis="z", mode="sub"), bx("clip", -.16, .66, .22, 1.62, -.2, .2, W, mode="intersect")]),
+            bx("head", .52, .86, 1.36, 1.62, -.105, .105, W, .08), bx("head_line", .775, .79, 1.30, 1.68, -.13, .13, WD, mode="sub"),
+            box("foot_bev", [-.24, 0, 0], [.14, .14, .5], W, rotate=[0, 0, 45], mode="sub")]
+    def arc(r, a): return (cx+r*cos(a), cy+r*sin(a))
+    for s in (-1, 1):
+        zz = s*(D/2)
+        wood += [spl(f"edge{s}", [(*arc(Ro-.17, a), zz, .017) for a in range(128, 179, 6)], WD, mode="sub"),
+                 spl(f"k{s}", [(x, y, zz, .0155) for x, y in [arc(Ro-.07, 150), arc(Ro-.075, 138), arc(Ro-.085, 131), *spiral(.60, 1.34, .085, .012, 1.3, 60, -1, 10)]], WD, mode="sub"),
+                 spl(f"k2{s}", [(x, y, zz, .013) for x, y in spiral(*arc(Ro-.10, 143), .055, .008, 1.2, 200, 1, 10)], WD, mode="sub")]
+    body = [grp("Foot", wood, at=[-.31, 0, 0])]
+    about = "Mass: a short wall plate and a broad curved rafter arm sweeping up from it to a square block head. Cut: a groove along the arm, koru curls on both faces, the foot bevelled."
+    return about, tags("rafter", ["rafter foot", "curved rafter", "roof bracket", "heke", "eave support"], "roof", {"Wood": CARVED}, setting=["town"]), [L("Wood", body, .62)]
+
+
+@design(MW+"carvings/frieze_scroll")
+def frieze_scroll():
+    hw, BKc, WHc, REDc = 1.0, "#1f1a19", "#eadfc2", "#a63a2b"
+    y = .30
+    wood = [bx("top", -hw, hw, .50, .62, -.05, .075, W, 0), bx("bottom", -hw, hw, 0, .12, -.05, .075, W, 0),
+            bx("top_line", -2, 2, .555, .575, .06, .2, WD, mode="sub"), bx("bot_line", -2, 2, .045, .065, .06, .2, WD, mode="sub"), bx("back", -hw, hw, .10, .52, -.05, -.01, W)]
+    black = [bx("field", -hw, hw, .11, .51, -.015, .030, BKc)]
+    white, red = [], []
+    A = .135
+    stem = [(x/40*1.0, y+A*math.sin(2*math.pi*x/40), .030) for x in range(-44, 45, 2)]
+    white.append(spl("stem", [(px, py, .040, .030) for px, py, _ in stem], WHc))
+    for i, c in enumerate((-.75, -.25, .25, .75)):
+        s = -1 if i % 2 == 0 else 1                      # crest up where sin > 0
+        s = 1 if math.sin(2*math.pi*c) > 0 else -1
+        iy = y-s*.035
+        red.append(grp(f"red{i}", [S("cylinder", "d", [0, 0, 0], [.34, .05, .23], REDc, axis="z") if False else cyl("d", [0, 0, 0], .125, .05, REDc, axis="z")], at=[c, r4(y-s*.05), .020]))
+        sg = -s
+        white.append(spl(f"koru{i}", [(x, yy, .040, t) for x, yy, t in koru(c+.005, y-s*.045, .082, 1.35, 90 if sg < 0 else 270, 1 if i % 2 else -1, .022, .017)], WHc))
+        white.append(spl(f"stalk{i}", [(c-.11, y+s*.085, .040, .020), (c-.085, y-s*.005, .040, .019), (c-.075, y-s*.045, .040, .018)], WHc))
+        for k, (dx, dy) in enumerate(((-.17, -.085), (-.135, -.12), (-.10, -.09))):
+            white.append(cyl(f"bud{i}{k}", [r4(c+dx+.27), r4(y+s*dy), .040], .020, .038, WHc, axis="z", round=.3))
+        for k, (dx, dy) in enumerate(((-.085, -.085), (.085, -.02), (.05, -.13))):
+            white.append(cyl(f"dot{i}{k}", [r4(c+dx), r4(y+s*dy), .047], .016, .028, WHc, axis="z", round=.3))
+    for i, c in enumerate((-1.0, -.5, 0, .5, 1.0)):
+        for s in (-1, 1):
+            red.append(cyl(f"tip{i}{s}", [c, r4(y+s*.145), .020], .052, .05, REDc, axis="z"))
+    white.append(grp("clip", [bx("c", -hw, hw, .118, .502, -.2, .058, WHc)], mode="intersect"))
+    red.append(grp("clip", [bx("c", -hw, hw, .125, .495, -.2, .040, REDc)], mode="intersect"))
+    about = "Mass: a plank 2 m long between two red rails, the field painted black. Cut: a line down each rail. Added: a raised white kowhaiwhai stem in a regular wave with curls and three-dot buds, red fillings behind with white dots. The wave has a 1 m period, so copies set end to end continue."
+    return about, tags("frieze", ["kowhaiwhai panel", "painted scroll board", "scroll frieze", "painted border"], "wall", {"Wood": M("lumber", finish=["carved", "painted"]), "Wood_black": M("lumber", finish=["painted"]), "Wood_red": M("lumber", finish=["painted"]), "Wood_white": M("lumber", finish=["painted"])}, setting=["town"]), \
+        [L("Wood", wood, .62), L("Wood_black", black, .6), L("Wood_red", red, .65), L("Wood_white", white, .65)]
+
+
+@design(MW+"posts/post_t_carved")
+def post_t_carved():
+    wood = [bx("base", -.15, .15, 0, .46, -.15, .15, W, .05), bx("base_top", -.115, .115, .44, .52, -.115, .115, WL, .3), cyl("ring1", [0, .56, 0], .14, .07, W, round=.4), cyl("ring2", [0, .64, 0], .115, .06, WL, round=.4),
+            cyl("neck", [0, 1.10, 0], .12, .95, W)]
+    for i in range(4):
+        wood.append(grp(f"side{i}", [post_v("s", 0, .66, 1.72, .30, .11, .10, 2, bold=.12)], rotate=[0, 90*i, 0]))
+    wood += [cyl("ring3", [0, 1.75, 0], .115, .07, WL, round=.4), cyl("ring4", [0, 1.83, 0], .14, .07, W, round=.4), bx("block", -.125, .125, 1.85, 2.25, -.125, .125, W, .05),
+             bx("beam", -.70, .70, 2.22, 2.42, -.11, .11, W, .05), bx("beam_line", -.66, .66, 2.31, 2.33, .09, .3, WD, mode="sub"), bx("beam_lineb", -.66, .66, 2.31, 2.33, -.3, -.09, WD, mode="sub")]
+    br = [bx("web", .11, .43, 1.93, 2.24, -.05, .05, W), cyl("hollow", [.45, 1.91, 0], .27, .4, W, axis="z", mode="sub"), cyl("eye", [.195, 2.155, 0], .042, .4, WD, axis="z", mode="sub"),
+          spl("lip", [(.17, 1.93, 0, .026), (.22, 2.07, 0, .028), (.32, 2.165, 0, .028), (.43, 2.19, 0, .022)], WL)]
+    wood.append(grp("braces", [grp("b", br)], mirror="x"))
+    about = "Mass: a square foot, a carved shaft between turned rings, a square head block and a long crossbeam. Cut: sunk carving on four sides of the shaft, grooves along the beam. Added: two pierced curved braces under the beam."
+    return about, tags("post", ["T post", "carved post", "beam post", "ridge support", "maori post"], "ground", {"Wood": CARVED}, setting=["town"]), [L("Wood", wood, .62)]
+
+
+@design(MW+"posts/post_bundle")
+def post_bundle():
+    r = random.Random(6); cols = ["#8d6440", "#7d5736", "#9a714a", "#86603d"]
+    wood = [cyl("core", [0, 1.09, 0], .085, 2.14, cols[1], round=.05)]
+    for i in range(9):
+        a = 40*i+8; h = 2.10+r.uniform(0, .12); rr = .068+r.uniform(-.004, .006)
+        x, z = .165*sin(a), .165*cos(a)
+        wood.append(cyl(f"pole{i}", [r4(x), r4(h/2), r4(z)], r4(rr), r4(h), cols[i % 4], round=.08))
+        wood.append(cyl(f"end{i}", [r4(x), r4(h), r4(z)], r4(rr*.72), .016, "#b8936a", round=.2))
+    rope = []
+    for k, y0 in enumerate((.36, 1.70)):
+        for j in range(5):
+            y = y0+.048*j
+            rope.append(lathe(f"turn{k}{j}", [0, r4(y), 0], [[.17, -.027], [.236, -.022], [.253, 0], [.236, .022], [.17, .027]], ("#c2a56c", "#ab8d57")[j % 2]))
+    about = "Mass: nine round poles of slightly different height and thickness bound round a core pole. Added: a pale sawn disc on each top. Added: two lashings of five rope turns each."
+    return about, tags("post", ["bundled post", "lashed poles", "pole bundle", "lashed pillar"], "ground", {"Wood": M("log"), "Rope": RP}, setting=["town"]), [L("Wood", wood, .85), L("Rope", rope, .9)]
+
+
+@design(MW+"brackets/bracket_carved_m")
+def bracket_carved_m():
+    WB, WBD, WBL, END = "#855a38", "#4a2e1b", "#9d7048", "#c49668"
+    wall = [bx("back", -.065, .065, 0, .90, 0, .10, WB, .08), bx("arm", -.075, .075, .72, .88, .08, .76, WB, .08), bx("arm_end", -.068, .068, .728, .872, .735, .775, END, .1),
+            bx("check", -.004, .012, .86, 1, .4, .72, WBD, mode="sub")]
+    # profile drawn in x (out from the wall) and y, then turned so that x runs along +z
+    web = [bx("web", .08, .60, .18, .74, -.048, .048, WB), cyl("hollow", [.66, .16, 0], .40, .4, WB, axis="z", mode="sub"), bx("foot_cut", .2, .8, .0, .22, -.2, .2, WB, mode="sub"),
+           cyl("notch", [.60, .66, 0], .055, .4, WB, axis="z", mode="sub")]
+    for s in (-1, 1):
+        z = s*.048
+        web += [spl(f"sp{s}", [(x, y, z, .018) for x, y in spiral(.36, .625, .092, .012, 1.6, 180, -1, 12)], WBL),
+                spl(f"sp2{s}", [(x, y, z, .016) for x, y in spiral(.175, .40, .072, .012, 1.4, 0, -1, 12)], WBL),
+                spl(f"rib{s}", [(.11, .24, z, .018), (.14, .31, z, .018), (.19, .36, z, .014)], WBL),
+                spl(f"rib2{s}", [(.43, .66, z, .016), (.50, .69, z, .016), (.565, .71, z, .012)], WBL),
+                spl(f"cut{s}", [(.13, .52, z, .0125), (.17, .62, z, .0125), (.25, .70, z, .0125)], WBD, mode="sub")]
+    body = wall+[grp("turned", web, rotate=[0, -90, 0])]
+    about = "Mass: an upright wall board and a square arm with a sawn pale end, a curved web between them. Cut: the concave underside and a notch in the web, a check in the arm. Added: spirals and ribs carved on both faces of the web."
+    return about, tags("bracket", ["carved bracket", "wall bracket", "corbel", "shelf bracket", "eave bracket"], "wall", {"Wood": CARVED}, setting=["town"]), [L("Wood", body, .7)]
+
+
+@design(MW+"fences/stake_carved")
+def stake_carved():
+    C, CD, TIP = "#96714d", "#4f3723", "#c19d73"
+    H, rr = 2.06, .20
+    body = [cyl("trunk", [0, H/2, 0], rr, H, C, round=.03),
+            grp("point", [S("polygon", "prism", [0, 0, 0], [2*rr+.015, .40, 2*rr+.015], TIP, points=8), box("tip", [0, 0, 0], [.52, .40, .52], TIP, cone=.96, mode="intersect", rotate=[0, 22, 0])], at=[0, H+.18, 0])]
+    body += [grp("neck", [cyl("o", [0, 1.60, 0], .3, .16, CD), cyl("i", [0, 1.60, 0], rr-.045, .4, CD, mode="sub")], mode="sub"),
+             box("under", [0, 1.69, rr], [.4, .09, .09], TIP, rotate=[45, 0, 0], mode="sub"),
+             *[box(f"check{i}", [r4(rr*sin(a)), r4(y), r4(rr*cos(a))], [.014, ln, .06], CD, rotate=[0, a, t], mode="sub") for i, (a, y, ln, t) in enumerate(((10, .42, .55, 3), (135, .75, .7, -2), (250, .30, .42, 1), (40, 1.95, .2, -4), (-25, 1.05, .36, -2)))],
+             spl("notch", [(x, y, math.sqrt(max(0, rr*rr-x*x)), .018) for x, y in ((-.10, 1.86), (-.03, 1.81), (.05, 1.84), (.11, 1.92))], CD, mode="sub")]
+    rope = [lathe(f"turn{j}", [0, r4(1.30+.048*j), 0], [[rr-.045, -.027], [rr+.020, -.022], [rr+.036, 0], [rr+.020, .022], [rr-.045, .027]], ("#c2a56c", "#ab8d57")[j % 2]) for j in range(4)]
+    about = "Mass: one thick round stake. Cut: a point of six flat facets, a deep waist below the head, a carved smile notch and long drying checks. Added: a rope lashing of four turns."
+    return about, tags("stake", ["carved stake", "palisade post", "pointed post", "picket", "fence stake"], "ground", {"Wood": M("log", finish=["carved"]), "Rope": RP}, setting=["town", "farm"]), [L("Wood", body, .85), L("Rope", rope, .9)]
 
 
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1
