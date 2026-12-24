@@ -1,0 +1,194 @@
+{
+ "about": "Toothbrush with a stripe of paste on the bristles.",
+ "tags": {
+  "schema": 1,
+  "is": "toothbrush",
+  "aka": [
+   "tooth brush",
+   "toothpaste"
+  ],
+  "mount": "held",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Rubber_bristles": {
+    "material": "rubber"
+   },
+   "Foam": {
+    "material": "foam"
+   }
+  },
+  "setting": [
+   "home",
+   "bath"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "handle",
+     "brush": "cube",
+     "at": [
+      -0.0325,
+      0.006,
+      0.0
+     ],
+     "size": [
+      0.125,
+      0.012,
+      0.022
+     ],
+     "color": "#2f8fe0",
+     "round": 0.7,
+     "blend": 0
+    },
+    {
+     "name": "grip",
+     "brush": "cube",
+     "at": [
+      -0.05500000000000001,
+      0.011,
+      0.0
+     ],
+     "size": [
+      0.060000000000000005,
+      0.01,
+      0.014
+     ],
+     "color": "#ffd23c",
+     "round": 0.8,
+     "blend": 0
+    },
+    {
+     "name": "neck",
+     "brush": "cube",
+     "at": [
+      0.04,
+      0.0065,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.009,
+      0.012
+     ],
+     "color": "#2f8fe0",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "head",
+     "brush": "cube",
+     "at": [
+      0.07400000000000001,
+      0.006,
+      0.0
+     ],
+     "size": [
+      0.048,
+      0.012,
+      0.022
+     ],
+     "color": "#2f8fe0",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber_bristles",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tufts",
+     "at": [
+      0.074,
+      0.02,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       2
+      ],
+      "steps": [
+       0.009,
+       0,
+       0.009
+      ]
+     },
+     "children": [
+      {
+       "name": "tuft",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0075,
+        0.018,
+        0.007
+       ],
+       "color": "#f8fbff",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Foam",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "paste",
+     "brush": "cylinder",
+     "from": [
+      0.056,
+      0.033,
+      0
+     ],
+     "to": [
+      0.092,
+      0.033,
+      0
+     ],
+     "radius": 0.0065,
+     "color": "#e8454a",
+     "blend": 0,
+     "round": 0.9
+    },
+    {
+     "name": "swirl",
+     "brush": "cylinder",
+     "from": [
+      0.062,
+      0.04,
+      0
+     ],
+     "to": [
+      0.086,
+      0.04,
+      0
+     ],
+     "radius": 0.0042,
+     "color": "#f4fbff",
+     "blend": 0,
+     "round": 0.9
+    }
+   ]
+  }
+ ]
+}

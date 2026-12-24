@@ -1,0 +1,332 @@
+{
+ "about": "Red octagon road sign with a white border and a white hand, on a metal post.",
+ "tags": {
+  "schema": 1,
+  "is": "stop_sign",
+  "aka": [
+   "stop",
+   "road sign",
+   "traffic sign"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Steel_hand": {
+    "material": "steel"
+   },
+   "Steel_post": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "rim",
+     "at": [
+      0,
+      1.95,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "a",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.92,
+        0.92,
+        0.07
+       ],
+       "color": "#ffffff",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "s",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.92,
+          0.92,
+          0.07
+         ],
+         "color": "#ffffff",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "face",
+     "at": [
+      0,
+      1.95,
+      0.014
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "a",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.82,
+        0.82,
+        0.065
+       ],
+       "color": "#d8221c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "s",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.82,
+          0.82,
+          0.065
+         ],
+         "color": "#d8221c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_hand",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "palm",
+     "brush": "cube",
+     "at": [
+      0,
+      1.8599999999999999,
+      0.048
+     ],
+     "size": [
+      0.25,
+      0.22,
+      0.024
+     ],
+     "color": "#ffffff",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "finger0",
+     "brush": "cylinder",
+     "from": [
+      -0.095,
+      1.93,
+      0.048
+     ],
+     "to": [
+      -0.1026,
+      2.12,
+      0.048
+     ],
+     "radius": 0.027,
+     "color": "#ffffff",
+     "blend": 0,
+     "round": 0.9
+    },
+    {
+     "name": "finger1",
+     "brush": "cylinder",
+     "from": [
+      -0.032,
+      1.93,
+      0.048
+     ],
+     "to": [
+      -0.03456,
+      2.18,
+      0.048
+     ],
+     "radius": 0.027,
+     "color": "#ffffff",
+     "blend": 0,
+     "round": 0.9
+    },
+    {
+     "name": "finger2",
+     "brush": "cylinder",
+     "from": [
+      0.032,
+      1.93,
+      0.048
+     ],
+     "to": [
+      0.03456,
+      2.19,
+      0.048
+     ],
+     "radius": 0.027,
+     "color": "#ffffff",
+     "blend": 0,
+     "round": 0.9
+    },
+    {
+     "name": "finger3",
+     "brush": "cylinder",
+     "from": [
+      0.095,
+      1.93,
+      0.048
+     ],
+     "to": [
+      0.1026,
+      2.15,
+      0.048
+     ],
+     "radius": 0.027,
+     "color": "#ffffff",
+     "blend": 0,
+     "round": 0.9
+    },
+    {
+     "name": "thumb",
+     "brush": "cylinder",
+     "from": [
+      -0.09,
+      1.82,
+      0.048
+     ],
+     "to": [
+      -0.215,
+      1.95,
+      0.048
+     ],
+     "radius": 0.032,
+     "color": "#ffffff",
+     "blend": 0,
+     "round": 0.9
+    }
+   ]
+  },
+  {
+   "name": "Steel_post",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "post",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.82,
+      -0.06
+     ],
+     "size": [
+      0.09,
+      1.64,
+      0.09
+     ],
+     "color": "#8a929c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "bracket",
+     "brush": "cube",
+     "at": [
+      0,
+      1.7,
+      -0.045
+     ],
+     "size": [
+      0.12,
+      0.3,
+      0.05
+     ],
+     "color": "#8a929c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "foot",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.03,
+      -0.06
+     ],
+     "size": [
+      0.28,
+      0.06,
+      0.28
+     ],
+     "color": "#6a6e76",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

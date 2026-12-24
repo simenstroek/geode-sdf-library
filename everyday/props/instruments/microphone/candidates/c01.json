@@ -1,0 +1,495 @@
+{
+ "about": "Microphone on a floor stand.",
+ "tags": {
+  "schema": 1,
+  "is": "microphone",
+  "aka": [
+   "mic",
+   "mike"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Cast_iron": {
+    "material": "cast_iron"
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Cast_iron",
+   "roughness": 0.6,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.03,
+      0
+     ],
+     "profile": [
+      [
+       0.17,
+       -0.03
+      ],
+      [
+       0.165,
+       -0.008
+      ],
+      [
+       0.05,
+       0.025
+      ],
+      [
+       0.03,
+       0.03
+      ]
+     ],
+     "color": "#2b2f36",
+     "blend": 0
+    },
+    {
+     "name": "pole",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.65,
+      0
+     ],
+     "size": [
+      0.034,
+      1.2,
+      0.034
+     ],
+     "color": "#b9c3cb",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      0.06,
+      0.07,
+      0.06
+     ],
+     "color": "#2b2f36",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "joint",
+     "brush": "cylinder",
+     "from": [
+      0,
+      1.24,
+      0
+     ],
+     "to": [
+      0,
+      1.3,
+      0.03
+     ],
+     "radius": 0.03,
+     "color": "#2b2f36",
+     "blend": 0,
+     "round": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "brush": "cylinder",
+     "from": [
+      0,
+      1.258,
+      -0.026
+     ],
+     "to": [
+      0,
+      1.372,
+      0.126
+     ],
+     "radius": 0.036,
+     "color": "#2b2f36",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "switch",
+     "brush": "cylinder",
+     "from": [
+      0,
+      1.346,
+      0.032
+     ],
+     "to": [
+      0,
+      1.37,
+      0.064
+     ],
+     "radius": 0.012,
+     "color": "#e8453c",
+     "blend": 0,
+     "round": 0.2
+    },
+    {
+     "name": "band",
+     "brush": "cylinder",
+     "from": [
+      0,
+      1.366,
+      0.118
+     ],
+     "to": [
+      0,
+      1.384,
+      0.142
+     ],
+     "radius": 0.046,
+     "color": "#b9c3cb",
+     "blend": 0,
+     "round": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "ball",
+     "at": [
+      0,
+      1.4140000000000001,
+      0.18200000000000002
+     ],
+     "blend": 0,
+     "rotate": [
+      53,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "m",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.15,
+        0.15,
+        0.15
+       ],
+       "color": "#d3dae0",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "g0",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "r",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "cylinder",
+           "at": [
+            0,
+            -0.045,
+            0
+           ],
+           "size": [
+            0.18,
+            0.008000000000000007,
+            0.18
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            -0.045,
+            0
+           ],
+           "size": [
+            0.108,
+            0.20800000000000002,
+            0.108
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "g1",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "r",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "cylinder",
+           "at": [
+            0,
+            -0.022,
+            0
+           ],
+           "size": [
+            0.18,
+            0.008,
+            0.18
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            -0.022,
+            0
+           ],
+           "size": [
+            0.1314015341619468,
+            0.20800000000000002,
+            0.1314015341619468
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "g2",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "r",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.022,
+            0
+           ],
+           "size": [
+            0.18,
+            0.008,
+            0.18
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.022,
+            0
+           ],
+           "size": [
+            0.1314015341619468,
+            0.20800000000000002,
+            0.1314015341619468
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "g3",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "r",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.045,
+            0
+           ],
+           "size": [
+            0.18,
+            0.008000000000000007,
+            0.18
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.045,
+            0
+           ],
+           "size": [
+            0.108,
+            0.20800000000000002,
+            0.108
+           ],
+           "color": "#77818b",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eq",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "size": [
+          0.158,
+          0.016,
+          0.158
+         ],
+         "color": "#2b2f36",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "size": [
+          0.12,
+          0.21600000000000003,
+          0.12
+         ],
+         "color": "#2b2f36",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

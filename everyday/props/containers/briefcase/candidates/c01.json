@@ -1,0 +1,221 @@
+{
+ "about": "Brown leather briefcase with brass clasps.",
+ "tags": {
+  "schema": 1,
+  "is": "briefcase",
+  "aka": [
+   "attache case",
+   "work bag"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Leather": {
+    "material": "leather"
+   },
+   "Brass": {
+    "material": "brass"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Leather",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.15,
+      0.0
+     ],
+     "size": [
+      0.45,
+      0.3,
+      0.11
+     ],
+     "color": "#9a5a2c",
+     "round": 0.18,
+     "blend": 0
+    },
+    {
+     "name": "flap",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.236,
+      0.0015000000000000013
+     ],
+     "size": [
+      0.456,
+      0.13199999999999998,
+      0.121
+     ],
+     "color": "#84481f",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "handle",
+     "at": [
+      0,
+      0.295,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.18,
+        0.035,
+        0.18
+       ],
+       "color": "#5e3117",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.112,
+        0.23500000000000001,
+        0.112
+       ],
+       "color": "#5e3117",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.1,
+        0.0
+       ],
+       "size": [
+        0.4,
+        0.2,
+        0.07
+       ],
+       "color": "#5e3117",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "lug",
+     "brush": "cube",
+     "at": [
+      0.073,
+      0.3,
+      0
+     ],
+     "size": [
+      0.045,
+      0.025,
+      0.045
+     ],
+     "color": "#5e3117",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "clasp",
+     "at": [
+      0.11,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.17,
+        0.0625
+       ],
+       "size": [
+        0.052,
+        0.06,
+        0.015000000000000006
+       ],
+       "color": "#f0c33c",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "tongue",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.2,
+        0.065
+       ],
+       "size": [
+        0.024,
+        0.03,
+        0.013999999999999992
+       ],
+       "color": "#f0c33c",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "corner",
+     "brush": "cube",
+     "at": [
+      0.205,
+      0.018,
+      0.048
+     ],
+     "size": [
+      0.045,
+      0.045,
+      0.022
+     ],
+     "color": "#f0c33c",
+     "round": 0.3,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "about": "Blue rounded mailbox on a wooden post with a front flap and a red flag.",
+ "tags": {
+  "schema": 1,
+  "is": "mailbox",
+  "aka": [
+   "letterbox",
+   "post box",
+   "mail"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Lumber": {
+    "material": "lumber"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Steel_door": {
+    "material": "steel"
+   },
+   "Steel_flag": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "door": {
+    "layers": [
+     "Steel_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.965,
+     0.31
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "flag": {
+    "layers": [
+     "Steel_flag"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.18,
+     1.09,
+     -0.05
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Lumber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "post",
+     "brush": "cube",
+     "at": [
+      0,
+      0.48,
+      0
+     ],
+     "size": [
+      0.13,
+      0.96,
+      0.13
+     ],
+     "color": "#a8713a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm",
+     "brush": "cube",
+     "at": [
+      0,
+      0.93,
+      0.02
+     ],
+     "size": [
+      0.14,
+      0.08,
+      0.48
+     ],
+     "color": "#a8713a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "brace",
+     "brush": "cylinder",
+     "from": [
+      0,
+      0.62,
+      0.02
+     ],
+     "to": [
+      0,
+      0.92,
+      0.22
+     ],
+     "radius": 0.035,
+     "color": "#a8713a",
+     "blend": 0,
+     "round": 0.2
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "box",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "top",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.14,
+        0.0
+       ],
+       "size": [
+        0.34,
+        0.6,
+        0.34
+       ],
+       "color": "#2769c4",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "low",
+       "brush": "cube",
+       "at": [
+        0,
+        1.0525,
+        0.0
+       ],
+       "size": [
+        0.34,
+        0.17499999999999993,
+        0.6
+       ],
+       "color": "#2769c4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "in",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "top",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.14,
+        0.07
+       ],
+       "size": [
+        0.28,
+        0.66,
+        0.28
+       ],
+       "color": "#16324f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "low",
+       "brush": "cube",
+       "at": [
+        0,
+        1.0675,
+        0.07
+       ],
+       "size": [
+        0.28,
+        0.1449999999999999,
+        0.66
+       ],
+       "color": "#16324f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_door",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "door",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "top",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.14,
+        0.31
+       ],
+       "size": [
+        0.36,
+        0.050000000000000044,
+        0.36
+       ],
+       "color": "#3b83dc",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "low",
+       "brush": "cube",
+       "at": [
+        0,
+        1.0525,
+        0.31
+       ],
+       "size": [
+        0.36,
+        0.17499999999999993,
+        0.050000000000000044
+       ],
+       "color": "#3b83dc",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "knob",
+     "brush": "sphere",
+     "at": [
+      0,
+      1.22,
+      0.345
+     ],
+     "size": [
+      0.06,
+      0.06,
+      0.06
+     ],
+     "color": "#f2f2f2",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_flag",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "stick",
+     "brush": "cube",
+     "at": [
+      0.19,
+      1.24,
+      -0.05
+     ],
+     "size": [
+      0.03,
+      0.34,
+      0.05
+     ],
+     "color": "#e0362c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "flag",
+     "brush": "cube",
+     "at": [
+      0.19,
+      1.38,
+      0.02
+     ],
+     "size": [
+      0.03,
+      0.12,
+      0.17
+     ],
+     "color": "#e0362c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "pivot",
+     "brush": "cylinder",
+     "at": [
+      0.18,
+      1.09,
+      -0.05
+     ],
+     "size": [
+      0.08,
+      0.05,
+      0.08
+     ],
+     "color": "#33363d",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  }
+ ]
+}
