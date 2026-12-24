@@ -317,13 +317,13 @@ def oven_horno():
     hole_dir = np.array([.0, .80, -.60]); hp = np.array([0, 1.17, -.31])
     vent = rod("vent_lip", hp-hole_dir*.10, hp+hole_dir*.07, .15, AD2, round=.35)
     plinth = [box("plinth", [0, .08, .06], [1.56, .18, 1.62], ADR, round=.45), box("hearth", [0, .09, .80], [.74, .16, .34], AD2, round=.4)]
-    cuts = [lathe("cavity", [0, 0, 0], prof(.50, .94, .17), ADD, mode="sub"), arch_shape("mouth", .42, .54, .62, .66, ADD, mode="sub"),
+    cuts = [lathe("cavity", [0, 0, 0], prof(.50, .94, .17), ADD, mode="sub"), arch_shape("mouth", .42, .52, .50, .60, ADD, mode="sub"),
             rod("vent", hp-hole_dir*.42, hp+hole_dir*.30, .082, ADD, round=0, mode="sub")]
-    cuts[1]["at"] = [0, .165, .62]
+    cuts[1]["at"] = [0, .195, .50]
     soot = []
     body = grp("Oven", plinth+dome+collar+[vent]+cuts+[box("ground", [0, -1, 0], [5, 2, 5], AD, mode="sub")])
     cracks = grp("courses", [box("l", [0, 0, 0], [3, .012, 3], ADR, rotate=[3, 0, 2])], at=[0, .66, 0], mode="seam", blend=.012)
-    door = grp("Slab", [box("slab", [0, 0, 0], [.46, .58, .09], "#9a7a5c", round=.12), box("chip", [.27, .31, 0], [.24, .24, .3], "#9a7a5c", rotate=[0, 0, 42], mode="sub")], at=[.55, .29, .76], rotate=[-13, 24, 0])
+    door = grp("Slab", [arch_shape("slab", .46, .60, 0, .09, "#9a7a5c"), box("handle", [0, .34, .06], [.20, .07, .06], "#86684e", round=.4)], at=[.56, .16, .78], rotate=[-13, 22, 0])
     about = ("Mass: a beehive of adobe on a low round-edged plinth, lumpy with repeated plastering. Cut: hollow inside, an arched mouth, a slanting soot hole at the back. Added: a raised collar round the mouth, a lip round the vent, a hearth ledge, the stone door slab leaning by the mouth. Empty: fire and smoke sockets.")
     tg = tags("oven", ["horno", "beehive oven", "adobe oven", "clay oven", "bread oven", "outdoor oven"], "ground", {"Adobe": {"material": "adobe", "hollow": True}, "Stone": {"material": "sandstone"}}, setting=["town", "kitchen"],
               sockets={"fire": {"for": "fire", "at": [0, .19, 0], "size": .40}, "smoke": {"for": "smoke", "at": [round(float(v), 3) for v in hp+hole_dir*.09], "dir": [0, .8, -.6], "size": .16}})
@@ -352,7 +352,7 @@ def longhouse_bark():
               box("end_rail", [0, WH, 0], [3.6, .03, Lz+.3], "#4f3826", mode="seam", blend=.035)]
     holes = [box("smoke_hole", [0, TOP, z], [.55, .8, .62], ADD, round=.15, mode="sub") for z in (-1.55, 1.55)]
     door = arch_shape("door", .98, 1.82, Lz/2, .6, ADD, mode="sub")
-    bark = [grp("Shell_", sheets+[inner]+seams+holes+[door])]
+    bark = [grp("Shell_", sheets+[inner]+seams+holes+[door, box("ground", [0, -1, 0], [8, 2, 10], BK1, mode="sub")])]
     collars = [grp(f"collar{i}", [box("side", [.33, TOP+.01, z], [.11, .16, .80], BK2, round=.2, mirror="x"), box("end", [0, TOP+.03, z+.37], [.72, .15, .09], BK2, round=.2),
                                   box("flap", [0, TOP+.24, z-.42], [.76, .46, .07], BK3, round=.2, rotate=[-24, 0, 0])]) for i, z in enumerate((-1.55, 1.55))]
     bark += collars
