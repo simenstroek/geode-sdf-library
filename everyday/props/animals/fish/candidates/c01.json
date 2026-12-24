@@ -1,0 +1,841 @@
+{
+ "about": "Trout on a small wooden stand: slim silver body with a blue spotted back, pale belly, forked tail and fins.",
+ "tags": {
+  "schema": 1,
+  "is": "fish",
+  "aka": [
+   "fishy",
+   "trout"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Fish": {
+    "material": "fish"
+   },
+   "Skin": {
+    "material": "skin",
+    "hollow": true
+   },
+   "Eyes": {
+    "material": "obsidian"
+   },
+   "Wood": {
+    "material": "wood"
+   }
+  },
+  "setting": [
+   "harbour"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Fish",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Fish_scale",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.17483,
+     "children": [
+      {
+       "name": "Fish",
+       "at": [
+        -0.0,
+        0.0,
+        0.241
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.62,
+          0.0
+         ],
+         "size": [
+          0.22,
+          0.46,
+          1.14
+         ],
+         "color": "#a8443c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "stem",
+         "points": [
+          [
+           0.0,
+           0.62,
+           -0.264,
+           0.082
+          ],
+          [
+           0.0,
+           0.62,
+           -0.77,
+           0.0148
+          ],
+          [
+           0.0,
+           0.62,
+           -0.94,
+           0.01
+          ]
+         ],
+         "color": "#a8443c",
+         "blend": 0.0624,
+         "curvature": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skin",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Skin_scale",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.17483,
+     "children": [
+      {
+       "name": "Skin",
+       "at": [
+        -0.0,
+        0.0,
+        0.241
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "coat",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "body",
+           "brush": "sphere",
+           "at": [
+            0.0,
+            0.62,
+            0.0
+           ],
+           "size": [
+            0.28,
+            0.52,
+            1.2
+           ],
+           "color": "#a9c2d2",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "stem",
+           "points": [
+            [
+             0.0,
+             0.62,
+             -0.264,
+             0.112
+            ],
+            [
+             0.0,
+             0.62,
+             -0.77,
+             0.0448
+            ],
+            [
+             0.0,
+             0.62,
+             -0.94,
+             0.028
+            ]
+           ],
+           "color": "#a9c2d2",
+           "blend": 0.0624,
+           "curvature": 1
+          },
+          {
+           "name": "back",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "spots",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "children": [
+              {
+               "name": "t",
+               "brush": "sphere",
+               "at": [
+                0.0,
+                0.906,
+                -0.2
+               ],
+               "size": [
+                0.6,
+                0.3224,
+                1.8
+               ],
+               "color": "#3d6d94",
+               "round": 0,
+               "blend": 0
+              }
+             ]
+            },
+            {
+             "name": "skin",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "mode": "intersect",
+             "children": [
+              {
+               "name": "body",
+               "brush": "sphere",
+               "at": [
+                0.0,
+                0.62,
+                0.0
+               ],
+               "size": [
+                0.288,
+                0.528,
+                1.208
+               ],
+               "color": "#3d6d94",
+               "round": 0,
+               "blend": 0
+              },
+              {
+               "name": "stem",
+               "points": [
+                [
+                 0.0,
+                 0.62,
+                 -0.264,
+                 0.116
+                ],
+                [
+                 0.0,
+                 0.62,
+                 -0.77,
+                 0.0488
+                ],
+                [
+                 0.0,
+                 0.62,
+                 -0.94,
+                 0.032
+                ]
+               ],
+               "color": "#3d6d94",
+               "blend": 0.0624,
+               "curvature": 1
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "name": "belly",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "spots",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "children": [
+              {
+               "name": "u",
+               "brush": "sphere",
+               "at": [
+                0.0,
+                0.334,
+                0.1
+               ],
+               "size": [
+                0.6,
+                0.312,
+                1.32
+               ],
+               "color": "#e8eef0",
+               "round": 0,
+               "blend": 0
+              }
+             ]
+            },
+            {
+             "name": "skin",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "mode": "intersect",
+             "children": [
+              {
+               "name": "body",
+               "brush": "sphere",
+               "at": [
+                0.0,
+                0.62,
+                0.0
+               ],
+               "size": [
+                0.292,
+                0.532,
+                1.212
+               ],
+               "color": "#e8eef0",
+               "round": 0,
+               "blend": 0
+              },
+              {
+               "name": "stem",
+               "points": [
+                [
+                 0.0,
+                 0.62,
+                 -0.264,
+                 0.118
+                ],
+                [
+                 0.0,
+                 0.62,
+                 -0.77,
+                 0.0508
+                ],
+                [
+                 0.0,
+                 0.62,
+                 -0.94,
+                 0.034
+                ]
+               ],
+               "color": "#e8eef0",
+               "blend": 0.0624,
+               "curvature": 1
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "name": "tail_up",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "s",
+             "points": [
+              [
+               0.0,
+               0.62,
+               -0.85,
+               0.0848
+              ],
+              [
+               0.0,
+               0.7685,
+               -1.077,
+               0.0816
+              ],
+              [
+               0.0,
+               0.89,
+               -1.23,
+               0.012
+              ]
+             ],
+             "color": "#a9c2d2",
+             "blend": 0,
+             "curvature": 1
+            },
+            {
+             "name": "slab",
+             "brush": "cube",
+             "at": [
+              0,
+              0.7595000000000001,
+              -1.0523333333333333
+             ],
+             "size": [
+              0.05,
+              8.0,
+              8.0
+             ],
+             "color": "#a9c2d2",
+             "round": 0.0,
+             "blend": 0,
+             "mode": "intersect"
+            }
+           ]
+          },
+          {
+           "name": "tail_down",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "s",
+             "points": [
+              [
+               0.0,
+               0.62,
+               -0.85,
+               0.0848
+              ],
+              [
+               0.0,
+               0.4715,
+               -1.077,
+               0.0816
+              ],
+              [
+               0.0,
+               0.35,
+               -1.23,
+               0.012
+              ]
+             ],
+             "color": "#a9c2d2",
+             "blend": 0,
+             "curvature": 1
+            },
+            {
+             "name": "slab",
+             "brush": "cube",
+             "at": [
+              0,
+              0.4805,
+              -1.0523333333333333
+             ],
+             "size": [
+              0.05,
+              8.0,
+              8.0
+             ],
+             "color": "#a9c2d2",
+             "round": 0.0,
+             "blend": 0,
+             "mode": "intersect"
+            }
+           ]
+          },
+          {
+           "name": "dorsal",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "s",
+             "points": [
+              [
+               0.0,
+               0.78,
+               0.051,
+               0.1428
+              ],
+              [
+               0.0,
+               0.97,
+               -0.0612,
+               0.0748
+              ],
+              [
+               0.0,
+               1.08,
+               -0.1768,
+               0.015
+              ]
+             ],
+             "color": "#a9c2d2",
+             "blend": 0,
+             "curvature": 1
+            },
+            {
+             "name": "slab",
+             "brush": "cube",
+             "at": [
+              0,
+              0.9433333333333334,
+              -0.06233333333333333
+             ],
+             "size": [
+              0.06,
+              8.0,
+              8.0
+             ],
+             "color": "#a9c2d2",
+             "round": 0.0,
+             "blend": 0,
+             "mode": "intersect"
+            }
+           ]
+          },
+          {
+           "name": "pec",
+           "brush": "sphere",
+           "at": [
+            0.1966,
+            0.5056,
+            0.072
+           ],
+           "size": [
+            0.26,
+            0.065,
+            0.12
+           ],
+           "color": "#a9c2d2",
+           "round": 0,
+           "blend": 0.02,
+           "rotate": [
+            0,
+            32,
+            -34
+           ],
+           "mirror": "x"
+          },
+          {
+           "name": "spot0",
+           "brush": "sphere",
+           "at": [
+            0.1206,
+            0.71,
+            0.12
+           ],
+           "size": [
+            0.045,
+            0.045,
+            0.045
+           ],
+           "color": "#24405a",
+           "round": 0,
+           "blend": 0.0,
+           "mirror": "x"
+          },
+          {
+           "name": "spot1",
+           "brush": "sphere",
+           "at": [
+            0.1103,
+            0.76,
+            -0.05
+           ],
+           "size": [
+            0.045,
+            0.045,
+            0.045
+           ],
+           "color": "#24405a",
+           "round": 0,
+           "blend": 0.0,
+           "mirror": "x"
+          },
+          {
+           "name": "spot2",
+           "brush": "sphere",
+           "at": [
+            0.123,
+            0.67,
+            -0.18
+           ],
+           "size": [
+            0.045,
+            0.045,
+            0.045
+           ],
+           "color": "#24405a",
+           "round": 0,
+           "blend": 0.0,
+           "mirror": "x"
+          },
+          {
+           "name": "spot3",
+           "brush": "sphere",
+           "at": [
+            0.1021,
+            0.72,
+            -0.3
+           ],
+           "size": [
+            0.045,
+            0.045,
+            0.045
+           ],
+           "color": "#24405a",
+           "round": 0,
+           "blend": 0.0,
+           "mirror": "x"
+          },
+          {
+           "name": "spot4",
+           "brush": "sphere",
+           "at": [
+            0.1291,
+            0.67,
+            0.0
+           ],
+           "size": [
+            0.045,
+            0.045,
+            0.045
+           ],
+           "color": "#24405a",
+           "round": 0,
+           "blend": 0.0,
+           "mirror": "x"
+          },
+          {
+           "name": "gill",
+           "points": [
+            [
+             0.0976,
+             0.7947,
+             0.2513,
+             0.013
+            ],
+            [
+             0.1356,
+             0.62,
+             0.1701,
+             0.013
+            ],
+            [
+             0.0976,
+             0.4453,
+             0.2513,
+             0.013
+            ]
+           ],
+           "color": "#35506a",
+           "blend": 0.002,
+           "curvature": 1,
+           "mode": "sub",
+           "mirror": "x"
+          },
+          {
+           "name": "mouth",
+           "points": [
+            [
+             0.0016,
+             0.5925,
+             0.6105,
+             0.013
+            ],
+            [
+             0.0738,
+             0.5699,
+             0.5003,
+             0.013
+            ],
+            [
+             0.0966,
+             0.5275,
+             0.4222,
+             0.013
+            ]
+           ],
+           "color": "#35506a",
+           "blend": 0.002,
+           "curvature": 1,
+           "mode": "sub",
+           "mirror": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Eyes",
+   "roughness": 0.12,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Eyes_scale",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.17483,
+     "children": [
+      {
+       "name": "Eyes",
+       "at": [
+        -0.0,
+        0.0,
+        0.241
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "eye",
+         "brush": "sphere",
+         "at": [
+          0.0703,
+          0.6736,
+          0.4421
+         ],
+         "size": [
+          0.11,
+          0.11,
+          0.11
+         ],
+         "color": "#15100e",
+         "round": 0,
+         "blend": 0,
+         "mirror": "x"
+        },
+        {
+         "name": "glint",
+         "brush": "sphere",
+         "at": [
+          0.1189,
+          0.7014,
+          0.4554
+         ],
+         "size": [
+          0.0275,
+          0.0275,
+          0.0275
+         ],
+         "color": "#f4f4ee",
+         "round": 0,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Wood_scale",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.17483,
+     "children": [
+      {
+       "name": "Wood",
+       "at": [
+        -0.0,
+        0.0,
+        0.241
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "base",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.05,
+          -0.02
+         ],
+         "size": [
+          0.68,
+          0.1,
+          0.68
+         ],
+         "color": "#8a5c34",
+         "round": 0.25,
+         "blend": 0
+        },
+        {
+         "name": "post",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.193,
+          -0.02
+         ],
+         "size": [
+          0.09,
+          0.386,
+          0.09
+         ],
+         "color": "#6e4626",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
