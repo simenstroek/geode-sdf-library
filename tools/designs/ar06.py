@@ -41,8 +41,7 @@ def wall_tukutuku():
         return WHT if d in (0, 1) else RED if d == 3 else YEL if d == 5 else WHT if d == 7 else None
     def steps(i, j):              # poutama: stairs rising to the middle
         k = j-(ncol-1-i)*2
-        if k < 0: return None
-        return [RED, RED, None, WHT, WHT, None, YEL, YEL, None][(k//1) % 9]
+        return [RED, RED, None, WHT, WHT, None, YEL, YEL, None][k % 9]
     def panel(n, x, pat):
         half = [box(f"c{m}", [(a+b+1)/2*cw, Y0+(j+.5)*rh, .085], [(b-a+1)*cw-.008, rh-.010, .034], c, round=.12) for m, (a, b, j, c) in enumerate(cells(pat, ncol, nrow))]
         return grp(n, [box("ground", [0, (Y0+Y1)/2, 0], [PW+.04, Y1-Y0+.04, .15], BLK),
