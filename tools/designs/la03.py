@@ -145,7 +145,7 @@ def bells_copper():
             pts.append((*p, .0105))
         links.append(spl(f"link_{n}", pts, COPPER_D, 0))
     return ("Mass: three flared bells (lathe profiles, hollowed) hung on one big ring, the middle one in front and the outer two fanned out. Added: raised rim and shoulder rings, a loop on each crown, a link to the ring, a clapper in each. Twice life size.",
-            tags("bell", ["bells", "copper bells", "jingle bells", "rattle", "chime"], {"Metal": mat("copper", hollow=True)}, mount="surface", scale=2, setting=["temple", "market", "home"]),
+            tags("bell", ["bells", "copper bells", "jingle bells", "rattle", "chime"], {"Metal": mat("copper", hollow=True)}, mount="surface", scale=2, setting=["shrine", "market", "home"]),
             [L("Metal", bells+top+links, .32, .85)])
 
 

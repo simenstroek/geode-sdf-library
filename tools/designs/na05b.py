@@ -44,7 +44,7 @@ def bag_bone_trim():
                 grp("lower", [cyl("o", [0, .133, 0], .118, .060+g, c, axis="z", round=.5)], blend=.03),
                 ball("belly", [0, .128, 0], [.19+g, .17+g, .092+g], c, blend=.04)]
     def flap(g, c):
-        return grp("shape", [box("top", [0, .228, 0], [.222+g, .060+g, .3], c), grp("round", [cyl("o", [0, 0, 0], 1, .3, c, axis="z") | {"size": [.222+g, .3, .120+g], "rotate": [90, 0, 0]}], at=[0, .202, 0], blend=.01)], mode="intersect")
+        return grp("shape", [box("top", [0, .228, 0], [.222+g, .060+g, .3], c), grp("round", [S("cylinder", "o", [0, 0, 0], [.222+g, .3, .120+g], c, rotate=[90, 0, 0])], at=[0, .202, 0], blend=.01)], mode="intersect")
     def flap_(n, g, c, extra=()): return grp(n, body(g, c)+[flap(0, c), box("front", [0, .2, .1], [.4, .3, .2], c, mode="intersect"), *extra])
     fl = flap_("flap", .016, LE2)
     stitches = clipped("stitch", [box("t", [x, y, .05], [.0065, .016, .12], ST, rotate=[0, 0, a]) for x, y, a in
@@ -150,16 +150,15 @@ def tablet_needle():
               grp("frame", [box("o", [0, cy, T/2], [.122, .232, .012], CUT), box("i", [0, cy, T/2], [.106, .216, .1], CUT, mode="sub")], mode="sub"),
               grp("pattern", lines, mode="sub"),
               grp("holes", [cyl(f"h{i}", [x, y, 0], .0130, .2, CUT, axis="z") for i, (x, y) in enumerate(((-.048, .030), (.048, .030), (-.048, H-.030), (.048, H-.030)))], mode="sub")]
-    p0, p1 = np.array([.134, .004, .004]), np.array([.076, .338, .004]); d = p1-p0
+    p0, p1 = np.array([.122, .004, .004]), np.array([.058, .338, .004]); d = p1-p0
     at = lambda t: tuple(p0+d*t)
     ang = math.degrees(math.atan2(-d[0], d[1]))
     needle = [tube("needle", [at(t) for t in (0, .16, .45, .80, .95)], [.0102, .0125, .0180, .0225, .0225], NB),
               lathe("tip", list(R(at(0))), [[.0004, -.001], [.0102, .002]], NB),
               grp("eye", [cyl("a", [0, -.022, 0], .0078, .2, CUT, axis="z"), box("m", [0, 0, 0], [.0156, .044, .2], CUT), cyl("b", [0, .022, 0], .0078, .2, CUT, axis="z")], at=R(at(.84)), rotate=[0, 0, round(ang, 2)], mode="sub")]
-    tie = tube("rest", [(.074, .292, .002), (.090, .292, .002)], .0105, NB)     # where the needle leans on the tablet's edge
     about = ("Mass: a thick rounded bone plate and a long bone needle, pointed at the foot, leaning against its side. Cut: a cord hole at each corner, a framed pattern of a saltire and nested chevrons, the long needle eye.")
     return about, tags("weaving_tablet", ["tablet weaving card", "needle", "bone needle", "loom tool"], {"Bone": {"material": "bone"}}, mount="surface", scale=3, setting=["home", "workshop"]), [
-        L("Bone", [grp("tablet", tablet, at=[-.035, 0, 0]), grp("needle", needle), tie], .45)]
+        L("Bone", [grp("tablet", tablet, at=[-.035, 0, 0]), grp("needle", needle)], .45)]
 
 
 # ---------------------------------------------------------------- hank of rope
@@ -192,12 +191,12 @@ def ferrule_(c, d):
 # ---------------------------------------------------------------- sickle
 def sickle():
     ST, STL, IRD, WD, DK = "#848a92", "#c6ccd2", "#4c5056", "#8f5a33", "#54331c"
-    cx, cy, Ro = -.095, .335, .150
+    cx, cy, Ro = -.086, .322, .137
     def crescent(n, d, m, depth, c):
         half = lambda nm, a: grp(nm, [box("half", [0, .5, 0], [2, 1, 1], c)], rotate=[0, 0, a])
         wedge = grp("gap", [half("from", 172), {**half("to", 134), "mode": "intersect"}], mode="sub")
         return grp(n, [cyl("outer", [0, 0, 0], Ro, depth, c, axis="z"), cyl("inner", [-m, 0, 0], Ro-d, .1, c, axis="z", mode="sub"), wedge], at=[cx, cy, 0])
-    d, m = .036, .027
+    d, m = .035, .026
     blade = crescent("blade", d, m, .018, ST)
     edge = grp("edge", [cyl("o", [cx-m, cy, 0], Ro-d+.014, .021, STL, axis="z"), cyl("i", [cx-m, cy, 0], Ro-d, .1, STL, axis="z", mode="sub"), {**crescent("within", d, m, .1, STL), "mode": "intersect"}])
     a = math.radians(-42); start = (cx+(Ro-.026)*math.cos(a), cy+(Ro-.026)*math.sin(a))
