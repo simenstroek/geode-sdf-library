@@ -394,8 +394,8 @@ def stairs_serpent():
     x = W/2+.20
     def rake(off, c, m="sub"):
         nx = np.array([0, math.cos(ang), math.sin(ang)])
-        p = np.array([x, H, zt+run*0.4])+nx*(off+.55)+np.array([0, -math.sin(ang), math.cos(ang)])*1.2
-        return box("rake", R(p), [.6, 1.1, 3.4], c, rotate=[round(deg, 3), 0, 0], mode=m)
+        p = np.array([x, H, zt+run*0.4])+nx*(off+1.3)+np.array([0, -math.sin(ang), math.cos(ang)])*1.2
+        return box("rake", R(p), [.6, 2.6, 3.8], c, rotate=[round(deg, 3), 0, 0], mode=m)
     cheek = grp("cheek", [box("stock", [x, (H+.3)/2, (zt-.45+zf_)/2], [.40, H+.3, zf_-zt+.45], CL), rake(.20, C),
                           box("top", [x, H+.30+.5, zt-.2], [.6, 1, 1.2], C, mode="sub")], mirror="x")
     groove = grp("cheek_groove", [box("g", [x, 1.2, (zt+zf_)/2], [.20, 2.4, zf_-zt+.2], D), rake(.14, D, "intersect"),
@@ -407,7 +407,7 @@ def stairs_serpent():
         t = (i+.55)/10
         zz = zt+run*n*t; yy = H*(1-t)+.20/math.cos(ang)-.05
         scales.append(grp(f"scale{i}", [cyl("plate", [0, 0, 0], .15, .06, CL, round=.2), box("half", [0, 0, -.16], [.4, .2, .32], CL, mode="sub"),
-                                        cyl("rib", [0, .03, .06], .045, .05, D, mode="sub")], at=R([x, yy, zz]), rotate=[round(deg, 2), 0, 0], mirror="x"))
+                                        box("midrib", [0, .03, .06], [.035, .04, .17], C, round=.6)], at=R([x, yy, zz]), rotate=[round(deg, 2), 0, 0], mirror="x"))
     head = recolor(serpent_head(), {"#8b9084": C, "#999e90": CL, "#4e5349": D, "#b3b4a2": E, "#2f332c": D})
     heads = grp("heads", [grp("neck", [box("block", [x, .26, zf_-.05], [.46, .52, .40], CL, round=.12)]), grp("head", [head], at=[x, .355, zf_+.12], size=1.22)], mirror="x")
     base = [box("base", [0, .03, (zt-.45+zf_)/2], [2*x+.44, .06, zf_-zt+.45], "#8b826f")]
@@ -548,9 +548,9 @@ def plank_body(seed, rails_front=True):
         w *= k; t = .24+(.03 if i % 2 else 0)
         boards.append(box(f"board{i}", [round(x+w/2, 4), 1.6, 0], [round(w-(.012 if 0 < i < 6 else .0), 4), 2.80, t], CED[i % 4]))
         for j, dx in enumerate((-.22, .22)):
-            m = 6 if j else 7
+            m = 5 if j else 6
             for side in (1,) if rails_front else (-1,):
-                scoops.append(box(f"adze{i}{j}{side}", [round(x+w/2+dx*w, 3), 1.6+rng.uniform(-.06, .06), side*(t/2+.012)], [.085, .15, .034], GAP if False else CD, round=.9, mode="sub", repeat=lin(1, m, 1, 0, .36, 0)))
+                scoops.append(box(f"adze{i}{j}{side}", [round(x+w/2+dx*w, 3), 1.6+rng.uniform(-.06, .06), side*(t/2+.012)], [.11, .22, .026], ["#8c5432", "#804b2c", "#99603d", "#855030"][i % 4], round=.9, mode="sub", repeat=lin(1, m, 1, 0, .44, 0)))
         x += w
     core = box("core", [0, 1.6, 0], [3.0, 2.80, .10], GAP)
     frame = [box("sill", [0, .13, 0], [3.0, .26, .40], CD), box("sill_groove", [0, .26, .2], [3.2, .05, .05], GAP, mode="sub", rotate=[45, 0, 0], mirror="z"),
@@ -671,7 +671,7 @@ def post_corner_cedar():
 
 
 def door_oval_painted():
-    D = .44; W = 1.76; H = 2.36
+    D = .54; W = 1.76; H = 2.36
     ow, oh, oy = .98, 1.46, .90
     def ell(n, w, h, c, d=1.4, **k): return S("cylinder", n, [0, oy, 0], [w, d, h], c, rotate=[90, 0, 0], **k)
     hole = ell("hole", ow, oh, GAP, mode="sub")

@@ -74,8 +74,8 @@ def shelter_togu():
                 box("gz", [cx+w/2+.02, y+h/2, cz], [.24, h*1.3, .05], PALM_L, mode="sub", repeat=lin(1, 1, int(d/p), 0, 0, p)),
                 box("gzb", [cx-w/2-.02, y+h/2, cz], [.24, h*1.3, .05], PALM_L, mode="sub", repeat=lin(1, 1, int(d/p), 0, 0, p))]
         th.append(grp(f"layer{i}", kids)); y += h-.035
-    heap = [ball("heap", [0, y-.06, 0], [3.3, .42, 2.3], STRAW_L), ball("heap2", [-.8, y+.02, .2], [1.6, .36, 1.4], STRAW_L, blend=.12), ball("heap3", [.9, y, -.25], [1.5, .34, 1.3], STRAW_L, blend=.12),
-            box("rows", [0, y+.1, 0], [4, .5, .045], STRAW_D, mode="seam", blend=.03, repeat=lin(1, 1, 11, 0, 0, .21))]
+    heap = [cyl(f"bundle{k}", [r.uniform(-.14, .14), y+.02+(.05 if k % 3 == 1 else 0)-.02*abs(k-5.5)/3, -1.2+k*.218], .125, r.uniform(3.2, 3.75), (STRAW, STRAW_L, STRAW_D)[k % 3], axis="x", round=.6) for k in range(12)]
+    heap += [box("ties", [0, y+.14, 0], [.06, .2, 3.2], PALM_L, mode="seam", blend=.035, repeat=lin(4, 1, 1, .8, 0, 0))]
     th.append(grp("heap", heap))
     th.append(grp("sticks", [rod(f"s{i}", (x, y+.02, z), (x+r.choice([-1, 1])*r.uniform(.6, 1.1), y+.14, z+r.uniform(-.25, .25)), .045, STRAW if i % 2 else STRAW_D, round=.4) for i, (x, z) in enumerate((r.uniform(-.8, .8), r.uniform(-.6, .6)) for _ in range(10))]))
     return ("Mass: a paved floor, eight short forked posts carved with standing figures, beams and joists, and a very thick roof of four layers of millet stalks. Cut: stalk grooves and cut stalk ends alternating by layer. Added: loose stalks on top. The low roof is meant: men sit under it.",
@@ -188,13 +188,13 @@ def post_corner_adobe():
 def door_t_shaped():
     sw, bw, ym, yt = .66, 1.14, 1.22, 2.0
     def tee(n, g, y0, d, c, **k): return grp(n, [box("stem", [0, (y0+ym+.02)/2, 0], [sw+2*g, ym+.02-y0, d], c), box("bar", [0, (ym-g+yt+g)/2, 0], [bw+2*g, yt-ym+2*g, d], c)], **k)
-    mud = [box("panel", [0, 1.17, 0], [1.56, 2.34, .52], AD, round=.10),
+    mud = [box("panel", [0, 1.17, 0], [1.56, 2.34, .58], AD, round=.10),
            cyl("top", [0, 2.28, 0], .2, 1.40, AD, axis="x", round=.7, blend=.12),
            box("plinth", [0, .15, 0], [1.66, .30, .60], AD_D, round=.45, blend=.08),
            tee("hole", .09, -.3, 1.2, AD_HOLE, mode="sub"),
            box("floor", [0, -1, 0], [4, 2, 4], AD, mode="sub")]
     r = random.Random(3); stone = []
-    def block(n, x, y, w, h): stone.append(box(n, [x+r.uniform(-.008, .008), y, 0], [w-.018, h-.018, .58+r.uniform(-.02, .03)], r.choice([STONE, STONE_D, "#b7a890"]), round=.28))
+    def block(n, x, y, w, h): stone.append(box(n, [x+r.uniform(-.008, .008), y, 0], [w-.018, h-.018, .64+r.uniform(-.02, .03)], r.choice([STONE, STONE_D, "#b7a890"]), round=.28))
     y = .0
     for i, h in enumerate((.32, .27, .34, .29)):
         for s in (-1, 1): block(f"j{i}{s}", s*(sw/2+.075), y+h/2, .17 if i % 2 else .20, h)
@@ -218,23 +218,23 @@ def door_t_shaped():
             spl("tie_end", [(hx+.02, 1.15, .15, .018), (hx+.07, .98, .17, .018), (hx+.06, .86, .17, .022)], HIDE_D),
             grp("loops", [cyl("o", [0, 0, 0], .06, .06, HIDE_D, axis="x", round=.4), cyl("i", [0, 0, 0], .030, .2, HIDE_D, axis="x", mode="sub")], at=[-.26, 1.86, .06], repeat=lin(3, 1, 1, .22, 0, 0))]
     return ("Mass: an adobe jamb panel with a rounded head and plinth. Cut: the T opening, wide at the top. Added: separate stone blocks edging the T, two timber lintels, a threshold, a hide curtain on a rod, gathered and tied to the left.",
-            tags("door", ["t door", "doorway", "pueblo door", "keyhole door", "adobe doorway"], "opening", {"Adobe": "adobe", "Stone": "sandstone", "Wood": "log", "Leather": "leather"}, cut={"shape": "rect", "at": [0, 0, 0], "size": [1.42, 2.20]}, setting=["home"]),
+            tags("door", ["t door", "doorway", "pueblo door", "keyhole door", "adobe doorway"], "opening", {"Adobe": "adobe", "Stone": "sandstone", "Wood": "log", "Leather": "leather"}, cut={"shape": "rect", "at": [0, 0, 0], "size": [1.36, 2.16]}, setting=["home"]),
             [L("Adobe", mud, .97), L("Stone", stone, .9), L("Wood", wood, .8), L("Leather", hide, .85)])
 
 
 def window_adobe():
-    mud = [box("panel", [0, .50, 0], [1.04, .96, .54], AD, round=.34),
+    mud = [box("panel", [0, .50, 0], [1.08, .98, .62], AD, round=.22),
            ball("swell", [.28, .84, 0], [.52, .30, .54], AD, blend=.12), ball("swell2", [-.34, .25, 0], [.40, .42, .56], AD, blend=.12),
            box("hole", [0, .48, 0], [.54, .52, 1.4], AD_HOLE, mode="sub", round=.10, blend=.02),
-           box("splay", [0, .48, .34], [.70, .66, .20], AD_D, mode="sub", round=.3, blend=.05),
-           box("splay_b", [0, .48, -.34], [.70, .66, .20], AD_D, mode="sub", round=.3, blend=.05)]
-    wood = [box("lintel", [.02, .80, 0], [.94, .12, .62], LOG, round=.3),
+           box("splay", [0, .48, .38], [.70, .66, .20], AD_D, mode="sub", round=.3, blend=.05),
+           box("splay_b", [0, .48, -.38], [.70, .66, .20], AD_D, mode="sub", round=.3, blend=.05)]
+    wood = [box("lintel", [.02, .80, 0], [.94, .12, .70], LOG, round=.3),
             cyl("sill", [-.01, .19, 0], .058, .82, LOG_L, axis="x", round=.2),
             cyl("sill_b", [0, .19, .22], .058, .78, LOG, axis="x", round=.2), cyl("sill_c", [0, .19, -.22], .058, .78, LOG, axis="x", round=.2),
             cyl("bar", [.095, .49, 0], .032, .62, LOG_L, mirror="x", round=.2), cyl("rail", [0, .47, .02], .027, .62, LOG_D, axis="x", round=.2),
             grp("peg", [cyl("p", [0, 0, 0], .028, .66, LOG_D, axis="z", round=.3)], at=[.34, .80, 0], mirror="x")]
     return ("Mass: a small thick rounded adobe surround. Cut: a deep square opening with splayed reveals on both faces. Added: a protruding timber lintel with pegs, three sill sticks, two wooden bars and a rail.",
-            tags("window", ["small window", "adobe window", "barred window", "pueblo window"], "opening", {"Adobe": "adobe", "Wood": "log"}, cut={"shape": "rect", "at": [0, .10, 0], "size": [.80, .76]}, setting=["home"]),
+            tags("window", ["small window", "adobe window", "barred window", "pueblo window"], "opening", {"Adobe": "adobe", "Wood": "log"}, cut={"shape": "rect", "at": [0, .14, 0], "size": [.72, .68]}, setting=["home"]),
             [L("Adobe", mud, .97), L("Wood", wood, .8)])
 
 

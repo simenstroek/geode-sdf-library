@@ -241,7 +241,7 @@ def granary_dogon():
     # stones and joists
     st = []
     for i, (x, z, w, h, d) in enumerate(((.78, .78, .62, .50, .58), (-.80, .76, .56, .48, .66), (.80, -.78, .60, .50, .60), (-.76, -.80, .64, .46, .56), (0, .86, .50, .46, .46), (.05, -.86, .52, .46, .48), (.90, 0, .46, .46, .52), (-.90, -.04, .48, .48, .50))):
-        st.append(grp(f"rock{i}", [box("rock", [0, 0, 0], [w, h, d], ("#8c857a", "#7b7469", "#978f82")[i % 3], round=.30), box("plane", [w*.52, h*.42, 0], [w*.8, h*.5, 2], "#7b7469", mode="sub", rotate=[8, 0, 38+rn.uniform(-10, 10)]), box("plane2", [-w*.2, h*.1, d*.62], [2, 2, d*.34], "#8c857a", mode="sub", rotate=[-14, rn.uniform(-22, 22), 0])], at=[x, h/2-.02, z], rotate=[0, rn.uniform(-25, 25), 0]))
+        st.append(grp(f"rock{i}", [box("rock", [0, 0, 0], [w, h, d], ("#8c857a", "#7b7469", "#978f82")[i % 3], round=.30), grp("plane", [box("p", [1+w*.40, 0, 0], [2, 2, 2], "#7b7469")], mode="sub", rotate=[0, rn.uniform(-25, 25), 38+rn.uniform(-10, 10)]), grp("plane2", [box("p", [0, 0, 1+d*.43], [2, 2, 2], "#8c857a")], mode="sub", rotate=[-16, rn.uniform(-28, 28), 0])], at=[x, h/2-.02, z], rotate=[0, rn.uniform(-25, 25), 0]))
     logs = [S("cylinder", "joist", [0, .53, 0], [.15, 2.32, .15], PALM, axis="z", round=.2, repeat=lin(3, 1, 1, .72, 0, 0)), S("cylinder", "joist_b", [0, .55, .0], [.13, 2.18, .13], PALML, axis="z", round=.2, repeat=lin(2, 1, 1, .72, 0, 0)), cyl("bearer", [0, .47, .72], .085, 2.36, PALM, axis="x", round=.2, mirror="z")]
     # beam ends under the hat
     logs += [S("cylinder", "stick", [0, 2.40, 0], [.085, 2.12, .085], PALM, axis="x", round=.3, repeat=lin(1, 1, 3, 0, 0, .52)), S("cylinder", "stick_z", [0, 2.86, 0], [.10, 2.25, .10], PALM, axis="z", round=.3, repeat=lin(4, 1, 1, .46, 0, 0))]
@@ -292,8 +292,8 @@ def mosque_tower():
     m += [grp("door_niche", [box("hole", [0, .98, dz+.05], [.80, 1.74, .86], MUDD, round=.12), box("point", [0, 1.84, dz+.05], [.566, .566, .86], MUDD, rotate=[0, 0, 45])], mode="sub", blend=.03),
           grp("slits", [grp("tilt", [box("slit", [0, 0, 0], [.19, .56, .9], MUDD, round=.3)], at=[0, 3.42, hz(3.4)])], mode="sub", blend=.03, mirror="z"),
           grp("slits_side", [box("slit", [hx(3.2), 3.2, .62], [.8, .50, .18], MUDD, round=.3, mirror="z")], mode="sub", blend=.03, mirror="x"),
-          grp("frieze", [grp("one", [box("hole", [0, 5.28, .97], [.17, .17, .46], MUDD, rotate=[0, 0, 45])], repeat=lin(3, 1, 1, .20, 0, 0))], mode="sub", blend=.015, mirror="z"),
-          grp("frieze_side", [grp("one", [box("hole", [1.08, 5.28, .47], [.46, .17, .17], MUDD, rotate=[45, 0, 0])])], mode="sub", blend=.015, mirror="xz")]
+          grp("frieze", [grp("one", [box("hole", [0, 5.36, .97], [.17, .17, .46], MUDD, rotate=[0, 0, 45])], repeat=lin(3, 1, 1, .20, 0, 0))], mode="sub", blend=.015, mirror="z"),
+          grp("frieze_side", [grp("one", [box("hole", [1.08, 5.36, .47], [.46, .17, .17], MUDD, rotate=[45, 0, 0])])], mode="sub", blend=.015, mirror="xz")]
     m += [box("step", [0, .10, 2.02], [1.70, .32, .70], MUDL, round=.45, blend=.06), box("step2", [.05, .03, 2.42], [2.2, .20, .60], MUDL, round=.45, blend=.05)]
     m += [box("ground", [0, -2, 0], [20, 4, 20], MUD, mode="sub")]
     # palm beams: each stick runs right through the tower, so its two ends match; rows step in as the walls do
@@ -304,10 +304,10 @@ def mosque_tower():
         else: w.append(cyl("beam_z0", [1.02, y, 0], .095, lz, c, axis="z", round=.2, mirror="x"))
         w.append(S("cylinder", f"beam_zb{i}", [.0, y+.16, 0], [.15, lz-.26, .15], PALMD if i % 2 else "#77543a", axis="z", round=.2, repeat=lin(4, 1, 1, px, 0, 0)) if i else cyl("beam_zb0", [1.04, y+.16, 0], .075, lz-.26, PALMD, axis="z", round=.2, mirror="x"))
         w += [S("cylinder", f"beam_x{i}", [0, y+.04, 0], [.19, lx, .19], c, axis="x", round=.2, repeat=lin(1, 1, 4, 0, 0, pz)), S("cylinder", f"beam_xb{i}", [0, y-.12, 0], [.15, lx-.26, .15], PALMD if i % 2 else "#77543a", axis="x", round=.2, repeat=lin(1, 1, 4, 0, 0, pz))]
-    w += [grp("crown_sticks", [rod("stick", [0, 6.72, .1], [0, 6.78, .86], .055, PALM, round=.2)], repeat=rad(6, 0)), rod("finial_pole", [0, 7.6, 0], [0, 8.02, 0], .05, PALM)]
+    w += [cyl("crown_stick", [0, 6.74, 0], .06, 1.7, PALM, axis="x", round=.2), cyl("crown_stick_z", [0, 6.92, 0], .06, 1.6, PALM, axis="z", round=.2), rod("finial_pole", [0, 7.6, 0], [0, 8.02, 0], .05, PALM)]
     w += [box("lintel", [0, 1.80, dz+.0], [.98, .13, .30], PALM, round=.2), box("jamb", [.36, .95, dz-.06], [.10, 1.66, .16], PALM, round=.15, mirror="x")]
     leaf = [grp("Door", [box("leaf", [0, .94, dz-.12], [.66, 1.62, .08], "#8a5a34", round=.05), box("plank_line", [0, .94, dz-.08], [.014, 3, .03], PALMD, mode="sub", repeat=lin(3, 1, 1, .17, 0, 0)), box("batten", [0, .94, dz-.07], [.62, .11, .06], PALM, round=.15, repeat=lin(1, 3, 1, 0, .56, 0))])]
-    iron = [grp("Studs", [ball("stud", [0, 0, 0], [.055, .055, .05], "#565a5f")], at=[0, .94, dz-.035], repeat=lin(4, 3, 1, .17, .56, 0)), grp("ring", [cyl("o", [-.22, 1.20, dz-.055], .070, .035, "#565a5f", axis="z"), cyl("i", [-.22, 1.20, dz-.055], .040, .2, "#565a5f", axis="z", mode="sub")])]
+    iron = [ball("studs", [0, .94, dz-.035], [.055, .055, .05], "#565a5f", repeat=lin(4, 3, 1, .17, .56, 0)), grp("ring", [cyl("o", [-.22, 1.20, dz-.055], .070, .035, "#565a5f", axis="z"), cyl("i", [-.22, 1.20, dz-.055], .040, .2, "#565a5f", axis="z", mode="sub")])]
     egg = [ball("egg", [0, 8.06, 0], [.25, .32, .25], "#efe6d0")]
     about = ("Mass: a four-sided mud core that narrows upward, wrapped in buttress ribs that are single tapering strokes from the footing to rounded pinnacles, a steep crown turned on a lathe, all blended like wet mud; the footing and walls bulge unevenly. Cut: pointed door niche, slit windows, a frieze of diamond holes. "
              "Repeats: palm beams in pairs run right through the tower in four rows each way, rows step in with the walls. Added: ledges, gabled door surround, plank door with studs, steps, an egg on the finial. Mirrored ribs, uneven bulges.")
