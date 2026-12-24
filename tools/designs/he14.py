@@ -15,6 +15,9 @@ MX = {"mirror": "x"}
 sind, cosd = (lambda a: math.sin(math.radians(a))), (lambda a: math.cos(math.radians(a)))
 
 
+def ring_z(n, x, y, ro, ri, t, c, **k): return grp(n, [cyl("o", [x, y, 0], ro, t, c, axis="z", round=.1), cyl("i", [x, y, 0], ri, 1, c, axis="z", mode="sub")], **k)
+
+
 # ---------------------------------------------------------------- quipu
 def walk(pts, step):
     """3D points in even steps along a smooth curve, with the running length."""
@@ -42,26 +45,26 @@ def quipu():
     TOP, MAIN = "#b98f57", "#a87c48"
     cols = ["#e0cfa4", "#8c5531", "#d9b26a", "#a23a2b", "#e0cfa4", "#3f6480", "#c98f3f", "#7b4a2c", "#e0cfa4"]
     sh = []
-    line = [(-.445, .800, 0), (-.30, .806, 0), (-.13, .786, 0), (-.03, .796, -.014), (.040, .838, -.012), (.022, .888, 0), (-.022, .888, 0), (-.040, .838, .012), (.03, .796, .014), (.13, .786, 0), (.30, .806, 0), (.445, .800, 0)]
+    line = [(-.475, .800, 0), (-.30, .806, 0), (-.13, .786, 0), (-.03, .796, -.014), (.040, .838, -.012), (.022, .888, 0), (-.022, .888, 0), (-.040, .838, .012), (.03, .796, .014), (.13, .786, 0), (.30, .806, 0), (.475, .800, 0)]
     sh += cord("hanging_line", line, TOP, .0115, .0088, .062, fray=(.055, .055))[0]
-    k, m = .300, .245                                            # the main cord sags from the hanging line
-    arc = [(-k, .800, .004), (-k*.955, .735, .004), (-k*.80, .655, 0), (-k*.52, .590, 0), (0, .556, 0), (k*.52, .590, 0), (k*.80, .655, 0), (k*.955, .735, .004), (k, .800, .004)]
+    k, m = .345, .245                                            # the main cord sags from the hanging line
+    arc = [(-k, .800, .004), (-k*.965, .735, .004), (-k*.82, .664, 0), (-k*.50, .612, 0), (0, .588, 0), (k*.50, .612, 0), (k*.82, .664, 0), (k*.965, .735, .004), (k, .800, .004)]
     s, p, t = cord("main_cord", arc, MAIN, .0140, .0105, .074); sh += s
     for x in (-1, 1):                                            # tied on with four turns
         sh.append(grp("tie", [ball("turn", [0, 0, 0], [.024, .078, .074], TOP, repeat=lin(3, 1, 1, .021))], at=[x*k, .803, .002], rotate=[0, 0, -4*x]))
         sh.append(ball("tie_tail", [x*(k-.004*1), .757, .008], [.066, .024, .062], TOP, rotate=[0, 0, 12*x]))
     T = t[-1]; n = 9
-    lens_ = [.235, .325, .400, .455, .500, .445, .395, .330, .240]
-    knots = [[("long", .45, 3)], [("one", .30), ("long", .62, 4)], [("one", .26), ("one", .36), ("one", .66)], [("long", .28, 4), ("eight", .62)], [("one", .22), ("long", .46, 5), ("one", .70)],
-             [("one", .33), ("one", .43), ("long", .68, 3)], [("long", .30, 3), ("one", .60)], [("eight", .36), ("one", .66)], [("long", .48, 3)]]
+    lens_ = [.300, .400, .470, .530, .580, .520, .465, .405, .310]
+    knots = [[("long", .45, 3)], [("one", .34), ("long", .64, 3)], [("long", .50, 4)], [("one", .30), ("eight", .62)], [("one", .22), ("long", .52, 5)],
+             [("long", .36, 3), ("one", .68)], [("one", .55)], [("eight", .36), ("one", .66)], [("long", .48, 3)]]
     def knot(name, p, d, kind, c):
         a = aim(d)
-        if kind[0] == "long": kids = [grp("turns", [ball("turn", [0, 0, 0], [.056, .0225, .054], c, repeat=lin(1, kind[2], 1, 0, .0185, 0))], rotate=[0, 0, 14])]
-        elif kind[0] == "one": kids = [ball("over", [0, .004, .003], [.060, .027, .054], c, rotate=[0, 0, 26]), ball("under", [0, -.004, 0], [.056, .026, .056], c, rotate=[0, 0, -24])]
-        else: kids = [ball("over", [0, .016, .002], [.060, .027, .056], c, rotate=[0, 0, 22]), ball("mid", [0, 0, .004], [.058, .025, .058], c, rotate=[0, 0, -24]), ball("under", [0, -.016, .002], [.060, .027, .056], c, rotate=[0, 0, 22])]
+        if kind[0] == "long": kids = [grp("turns", [ball("turn", [0, 0, 0], [.050, .0215, .049], c, repeat=lin(1, kind[2], 1, 0, .0185, 0))], rotate=[0, 0, 14])]
+        elif kind[0] == "one": kids = [ball("over", [0, .004, .003], [.053, .024, .054], c, rotate=[0, 0, 26]), ball("under", [0, -.004, 0], [.050, .023, .050], c, rotate=[0, 0, -24])]
+        else: kids = [ball("over", [0, .016, .002], [.053, .024, .056], c, rotate=[0, 0, 22]), ball("mid", [0, 0, .004], [.052, .023, .052], c, rotate=[0, 0, -24]), ball("under", [0, -.016, .002], [.053, .024, .056], c, rotate=[0, 0, 22])]
         return grp(name, kids, at=R(p), rotate=a)
     for i in range(n):
-        s0 = T*(.150+.700*i/(n-1)); q = np.array([np.interp(s0, t, p[:, j]) for j in range(3)]); q2 = np.array([np.interp(s0+.01, t, p[:, j]) for j in range(3)]); tg = (q2-q)/np.linalg.norm(q2-q)
+        s0 = T*(.135+.730*i/(n-1)); q = np.array([np.interp(s0, t, p[:, j]) for j in range(3)]); q2 = np.array([np.interp(s0+.01, t, p[:, j]) for j in range(3)]); tg = (q2-q)/np.linalg.norm(q2-q)
         u = (i-(n-1)/2)/((n-1)/2); lean = u*21; l = lens_[i]; w = .012*(1 if i % 2 else -1)
         d = np.array([sind(lean), -cosd(lean), 0]); e = np.array([cosd(lean), sind(lean), 0]); c = cols[i]
         P = lambda f: q+d*l*f+e*(w*math.sin(2.1*math.pi*f)-u*.040*f*f)+np.array([0, 0, .008*math.sin(3*f+i)])
@@ -85,40 +88,39 @@ def quipu():
 # ---------------------------------------------------------------- spectacle helmet with mail
 def helmet_mail():
     I, IL, ID, M, MD, B, BD = "#5d6268", "#7b8087", "#33373b", "#757b83", "#2b2e32", "#b8934a", "#6b5122"
-    Y0, RD, HD = .300, .138, .165
+    Y0, RD, HD = .290, .138, .182
     def dome(n, d, c, **k): return lathe(n, [0, Y0+HD/2-.02, 0], [[(RD+d)*math.sqrt(max(0, 1-(max(0, y)/(HD+d))**2)), y-HD/2+.02] for y in [-.04, 0, *[(HD+d)*sind(a) for a in (10, 20, 30, 40, 50, 60, 68, 75, 81, 86, 90)]]], c, **k)
     cap = [dome("cap", 0, I)]
     bands = grp("bands", [dome("plate", .0075, IL), grp("cross", [box("fore_aft", [0, .4, 0], [.040, 1, 1], IL), box("across", [0, .4, 0], [1, 1, .040], IL)], mode="intersect")])
     edges = grp("band_edges", [box("a", [.0135, .4, 0], [.0035, 1, 1], ID, mirror="x"), box("b", [0, .4, .0135], [1, 1, .0035], ID, mirror="z")], mode="seam", blend=.0035)
     rv = lambda n, a, m, c=IL, s=.0165: (lambda r, y: grp(n, [ball("rivet", [0, 0, 0], s, c, repeat=rad(m, r))], at=[0, y, 0]))((RD+.0065)*cosd(a), Y0+(HD+.0065)*sind(a))
     rivets = [rv(f"rivets{i}", a, 4) for i, a in enumerate((24, 42, 60, 76))]
-    brow = [ring("browband", .283, .325, .1490, .12, IL, round=.12), cyl("groove", [0, .304, 0], .2, .027, ID, mode="seam", blend=.0030),
-            grp("band_rivets", [grp("turn", [ball("rivet", [0, 0, 0], [.016, .016, .016], IL, repeat=rad(12, .1485))], rotate=[0, 15, 0])], at=[0, .304, 0])]
+    brow = [ring("browband", .275, .320, .1490, .12, IL, round=.12), cyl("groove", [0, .2975, 0], .2, .029, ID, mode="seam", blend=.0030),
+            grp("band_rivets", [grp("turn", [ball("rivet", [0, 0, 0], [.016, .016, .016], IL, repeat=rad(12, .1485))], rotate=[0, 15, 0])], at=[0, .2975, 0])]
     inside = grp("inside", [dome("room", -.013, ID), cyl("neck", [0, .20, 0], .1255, .22, ID)], mode="sub")
     # the mask: a round shell cut to an outline in front
-    ez, ey_, ea, eb = .0520, .2490, .0365, .0225
+    ez, ey_, ea, eb = .0590, .2350, .0425, .0285
     ell = lambda n, d, c, **k: S("cylinder", n, [ez, ey_, .15], [2*(ea+d), .3, 2*(eb+d)], c, axis="z", mirror="x", **k)
-    shell = lambda ro, ri, c: [cyl("o", [0, .24, 0], ro, .20, c), cyl("i", [0, .24, 0], ri, .3, c, mode="sub")]
-    nasal = lambda d, c: poly("nasal", [(-.014-d, .330), (-.0165-d, .215), (0, .172-d*1.5), (.0165+d, .215), (.014+d, .330)], .4, c, soft=.002, at=[0, 0, .15])
-    mask = grp("mask", [*shell(.1530, .1395, IL), grp("outline", [ell("goggle", .021, IL), nasal(.004, IL), box("temple", [0, .292, .15], [.268, .040, .3], IL)], mode="intersect", blend=.002), ell("eye", 0, ID, mode="sub")])
-    rims = grp("rims", [*shell(.1600, .145, I), grp("outline", [ell("rim", .0125, I), nasal(-.0045, I)], mode="intersect", blend=.003), ell("eye", -.0, ID, mode="sub")])
-    mask_rv = [ball(f"mask_rivet{i}", R([.1555*sind(a), y, .1555*cosd(a)]), .0135, IL, mirror="x") for i, (a, y) in enumerate(((46.5, .249), (20.5, .2160)))]
+    shell = lambda ro, ri, c: [cyl("o", [0, .23, 0], ro, .24, c), cyl("i", [0, .24, 0], ri, .3, c, mode="sub")]
+    nasal = lambda d, c: poly("nasal", [(-.014-d, .298), (-.0185-d, .195), (0, .140-d*1.5), (.0185+d, .195), (.014+d, .298)], .4, c, soft=.002, at=[0, 0, .15])
+    mask = grp("mask", [*shell(.1530, .1395, IL), grp("outline", [ell("goggle", .024, IL), nasal(.004, IL), box("temple", [0, .280, .15], [.290, .046, .3], IL)], mode="intersect", blend=.002), ell("eye", 0, ID, mode="sub")])
+    rims = grp("rims", [*shell(.1600, .145, I), grp("outline", [ell("rim", .0140, I), nasal(-.0045, I)], mode="intersect", blend=.003), ell("eye", -.0, ID, mode="sub")])
+    mask_rv = [ball(f"mask_rivet{i}", R([.1555*sind(a), y, .1555*cosd(a)]), .0135, IL, mirror="x") for i, (a, y) in enumerate(((52, .232), (24, .1880)))]
     # brass brows, hatched
     on = lambda a, y, r, d=.156: (d*sind(a), y, d*cosd(a), r)
-    bw = [on(0, .286, .0125), on(9, .296, .0125), on(20, .308, .0130), on(33, .3075, .0125), on(45, .296, .0115), on(55, .280, .0100)]
+    bw = [on(0, .278, .0130), on(9, .291, .0135), on(21, .3055, .0140), on(35, .3040, .0135), on(49, .2880, .0120), on(61, .2660, .0100)]
     brows = grp("brows", [spl("brow", bw, B, 0, mirror="x"), box("hatch", [0, .30, .155], [.0045, .1, .016], BD, mode="sub", repeat=lin(15, 1, 1, .0135))])
-    comb = grp("comb", [dome("ridge", .017, B), box("strip", [0, .4, 0], [.0145, 1, 1], B, mode="intersect", blend=.002), box("above_band", [0, .5+.318, 0], [1, 1, 1], B, mode="intersect"),
-                        grp("notches", [box("notch", [0, 0, 0], [.1, .0060, .012], BD, repeat=rad(56, HD+.002, "x"))], at=[0, Y0-.004, 0], mode="sub")])
+    comb = grp("comb", [dome("ridge", .017, B), box("strip", [0, .4, 0], [.0145, 1, 1], B, mode="intersect", blend=.002), box("above_band", [0, .5+.312, 0], [1, 1, 1], B, mode="intersect"),])
     knob = lathe("knob", [0, Y0+HD+.030, 0], [[.030, -.024], [.026, -.014], [.014, -.004], [.013, .001], [.019, .008], [.017, .017], [.007, .026], [0, .032]], B)
     # mail: one slanted link repeated round the head for each row, leaning the other way in the next
     rc = lambda y: .1440+.0085*(1-y/.29)+.042*(max(0, 1-y/.24))**2.2
-    back = grp("backing", [lathe("o", [0, .145, 0], [[rc(y), y-.145] for y in np.linspace(.004, .290, 10)], MD), lathe("i", [0, .145, 0], [[rc(max(0, y))-.0145, y-.145] for y in np.linspace(-.02, .31, 10)], MD, mode="sub")])
-    rows = []; m = 13; p = .286/m
+    back = grp("backing", [lathe("o", [0, .145, 0], [[rc(y), y-.145] for y in np.linspace(.004, .282, 10)], MD), lathe("i", [0, .145, 0], [[rc(max(0, y))-.0145, y-.145] for y in np.linspace(-.02, .31, 10)], MD, mode="sub")])
+    rows = []; m = 11; p = .276/m
     for i in range(m):
-        y = .012+p*i; h = p*.40*(1 if i % 2 else -1); w = .0070; a = 0 if i % 2 else 180/46
+        y = .012+p*i; h = p*.46*(1 if i % 2 else -1); w = .0100; a = 0 if i % 2 else 180/40
         A, C = np.array([-w, y-h, rc(y-h)+.0005]), np.array([w, y+h, rc(y+h)+.0005]); T = rot([0, a, 0])
-        rows.append(rod(f"links{i}", T @ A, T @ C, .0058, M, round=.9, repeat={"radial": 46, "radius": 0, "axis": "y"}))
-    opening = grp("face_opening", [grp("lean", [box("cut", [.0, .1, .3], [.40, .9, .6], MD)], at=[-.117, .1, 0], rotate=[0, 0, 6]), grp("lean2", [box("cut", [0, .1, .3], [.40, .9, .6], MD)], at=[.117, .1, 0], rotate=[0, 0, -6], mode="intersect")], mode="sub")
+        rows.append(rod(f"links{i}", T @ A, T @ C, .0073, M, round=.9, repeat={"radial": 40, "radius": 0, "axis": "y"}))
+    opening = grp("face_opening", [grp("lean", [box("cut", [.0, .1, .3], [.40, .9, .6], MD)], at=[-.094, .1, 0], rotate=[0, 0, 1.5]), grp("lean2", [box("cut", [0, .1, .3], [.40, .9, .6], MD)], at=[.094, .1, 0], rotate=[0, 0, -1.5], mode="intersect")], mode="sub")
     mail = grp("mail", [back, *rows, opening, box("ground", [0, -.5, 0], [1, 1, 1], MD, mode="sub")])
     return ("Mass: a domed cap turned as one lathe, hollowed; the same dome a little larger, clipped to a cross, is the banding. Cut: a round shell cut to a goggle outline with a pointed nose guard, eye holes, seams along the bands. "
             "Repeats: rivets and brow hatching; the mail curtain is a flared shell with one slanted link repeated round it per row, leaning the other way in every second row, cut open at the face. Added: brass brows, comb, knob. Mirror x.",
@@ -149,7 +151,7 @@ def chair_high_seat():
            cyl("finial_line", [X, 1.329, ZB], .1, .005, D, mode="seam", blend=.005, mirror="x")]
     # back: planks and the arched crest
     zb = ZB; Rr = 2*X-w
-    back = grp("back", [box("planks", [0, .765, zb], [Rr+.02, .70, .044], W), box("joint", [0, .765, zb], [.004, 2, 1], D, mode="seam", blend=.007, repeat=lin(4, 1, 1, .1215))])
+    back = grp("back", [box("planks", [0, .745, zb], [Rr+.02, .640, .044], W), box("joint", [0, .765, zb], [.004, 2, 1], D, mode="seam", blend=.007, repeat=lin(4, 1, 1, .1215))])
     cr, cy_ = .298, 1.090
     arch = lambda n, d, z0, z1, c, low=1.045, **k: grp(n, [cyl("round", [0, cy_, (z0+z1)/2], cr-d, z1-z0, c, axis="z"), box("foot", [0, low+.5+d, 0], [2, 1, 2], c, mode="intersect")], **k)
     crest = grp("crest", [arch("board", 0, zb-.036, zb+.040, W), arch("field", .042, zb+.018, zb+.1, D, mode="sub", blend=.004), arch("field_back", .042, zb-.1, zb-.022, D, mode="sub", blend=.004), arch("edge_line", .020, zb-1, zb+1, D, low=1.045, mode="seam", blend=.0045)])
@@ -180,6 +182,219 @@ def chair_high_seat():
             "arms that end in beast heads, rails with pegs. Mirror x.",
             tags("throne", ["high seat", "viking chair", "chieftain's chair", "carved chair", "jarl throne", "armchair"], "ground", {"Wood": {"material": "oak", "finish": ["carved"]}}, setting=["home", "palace"]),
             [L("Wood", [grp("posts", sh+pan), *kn, *fin, back, crest, *rail, seat, grp("rails", rails+[apron_cut]), *apron, *pegs, grp("arms", arm+hd+cuts), *eyes, *ears, *jaw], .7)])
+
+
+# ---------------------------------------------------------------- vaquero saddle (forward = +z)
+def saddle():
+    LE, LL, LD, LX = "#94502c", "#a9623a", "#4c2614", "#7d4123"
+    RH, RD, WO, WD, WL, ME, MD = "#ddcfa6", "#8f7d52", "#a9794a", "#5f4026", "#e3d8bd", "#b9b6ac", "#5d5b55"
+    Y, R0 = .470, .236                                           # the horse's back: an upright barrel, everything lies on it
+    def barrel(n, r, c, **k): return grp(n, [cyl("round", [0, Y, 0], r, 1.6, c, axis="z"), box("sides", [0, Y-.5, 0], [2*r, 1, 1.6], c)], **k)
+    def edge(n, z0, z1, y0, c, d=0, rd=.30, **k): return box(n, [0, (y0+d+1.3)/2, (z0+z1)/2], [3, 1.3-y0-d, z1-z0-2*d], c, round=0, bevel=0, **k)
+    def outl(z0, z1, y0, c, d=0, lobe=None, q=.110):              # rounded lower corners in the side view, an optional lobe hanging lower
+        z0, z1, y0 = z0+d, z1-d, y0+d; g = [poly("sheet", [(z0+q, y0), (z1-q, y0), (z1-q*.29, y0+q*.29), (z1, y0+q), (z1, 1.3), (z0, 1.3), (z0, y0+q), (z0+q*.29, y0+q*.29)], 3, c, soft=.012)]
+        if lobe: g.append(cyl("lobe", [lobe[0], lobe[1], 0], lobe[2]-d, 3, c, axis="z", blend=.05))
+        return side12("outline", g)
+    def sheet(n, r1, r0, o, c, **k):
+        a = outl(*o[:3], c, 0, *o[3:]); a["mode"] = "intersect"; a["blend"] = .005
+        l = outl(*o[:3], LD, .020, *o[3:]); l.update(mode="seam", blend=.0045)
+        return grp(n, [barrel("skin", r1, c), barrel("horse", r0, c, mode="sub"), a]+([l] if c != WL else []), **k)
+    flc = sheet("lining", .2560, R0, (-.375, .252, .338), WL)
+    skirt = sheet("skirt", .2720, .2500, (-.365, .242, .350), LE)
+    jock = sheet("jockey", .2930, .2650, (-.325, .170, .535, (-.035, .580, .160)), LL)
+    surf = lambda r, y: (r if y < Y else math.sqrt(r*r-(y-Y)**2)); lean = lambda r, y: 0 if y < Y else math.degrees(math.asin((y-Y)/r))
+    horse = barrel("horse", R0+.012, LD, mode="sub")
+    seat = grp("seat_body", [box("loaf", [0, .752, -.085], [.360, .150, .440], LL, round=.75), ball("cantle", [0, .800, -.292], [.410, .290, .100], LL, rotate=[-24, 0, 0], blend=.035),
+                             ball("dish", [0, .960, -.090], [.372, .400, .440], LL, mode="sub", blend=.022), box("seat_line", [0, .74, .062], [.5, .4, .004], LD, mode="seam", blend=.0045), horse])
+    roll = [(.206*cosd(a), .800+.150*sind(a)*cosd(24), -.297-.150*sind(a)*sind(24), .0185) for a in (-14, 8, 30, 52, 72, 90)]
+    roll = [spl("cantle_roll", [roll[-1] if i == 5 else p for i, p in enumerate(roll)], LX, .004, mirror="x")]; roll[0]["points"][-1][0] = 0
+    # fenders, tooled
+    def tool(z, y, r, x, pet=6, c=LD):
+        return grp("flower", [grp("ring", [cyl("o", [0, 0, 0], r, .016, c, axis="z"), cyl("i", [0, 0, 0], r-.0075, .1, c, axis="z", mode="sub")]), grp("petals", [ball("petal", [0, 0, 0], [r*.42, r*.62, .014], c, repeat=rad(pet, r*.50, "z"))]),
+                             ], at=[x, y, z], rotate=[0, 90, 0], mode="sub")
+    def scroll(z, y, r, hand, a0, x, turns=1.25, c=LD, lead=()):
+        q = spiral(z, y, r, r*.22, turns, a0, hand, 9); return spl("scroll", [(x+.0045, b, a, .0105) for a, b in [*lead, *q]], c, .002, mode="sub")
+    fz, fx = -.034, .306
+    FO = lambda d: [(-.146+d, .275+d*.6), (-.110+d*.6, .222+d), (.042-d*.6, .222+d), (.078-d, .275+d*.6), (.046-d, .600), (-.114+d, .600)]
+    ln = side12("line", [poly("p", FO(.017), 1, LD, soft=.012)]); ln.update(mode="seam", blend=.0042)
+    X1 = .0115
+    fender = grp("fender", [side12("plate", [poly("p", FO(0), .023, LX, soft=.02)]), ln, tool(fz, .318, .052, X1), scroll(fz+.030, .424, .034, 1, 200, X1, 1.15, lead=[(fz-.056, .392), (fz-.030, .386)]), *[ball(f"leaf{q}", [X1, .478+.004*q, fz-.045+.030*q], [.014, .044, .017], LD, mode="sub", rotate=[-52+34*q, 0, 0]) for q in range(3)],
+                            box("stirrup_leather", [0, .195, fz], [.030, .110, .062], LE, bevel=.2), box("keeper", [0, .213, fz], [.040, .020, .070], LX, bevel=.2)], at=[fx, 0, 0], mirror="x")
+    # straps
+    def strap(n, z, y0, y1, x, c, w=.042):
+        return grp(n, [side12("strap", [poly("p", [(-w/2, y0+.03), (0, y0), (w/2, y0+.03), (w/2, y1), (-w/2, y1)], .019, c, soft=.003)]), cyl("hole", [0, 0, 0], .0062, .1, LD, axis="x", mode="sub") if 0 else grp("holes", [cyl("hole", [0, 0, 0], .0060, .1, LD, axis="x")], at=[0, y0+.085, 0], repeat=lin(1, 3, 1, 0, .034, 0), mode="sub")], at=[x, 0, z], mirror="x")
+    straps = [strap("latigo", .122, .130, .500, .289, LL), strap("billet", -.215, .175, .530, .299, LL)]
+    def strings(n, z, y, x, l, sp):
+        return [spl(f"{n}{i}", [(x-.004, y, z, .0105), (x+.012, y-.035, z+s*.011, .0105), (x+.010, y-l*.45, z+s*(.011+sp*.5), .0105), (x+.013+.004*i, y-l*(1-.10*i), z+s*(.012+sp), .0105)], LX, 0, mirror="x") for i, s in enumerate((1, -1))]
+    conch = [(-.285, .575, .293, .036), (.178, .575, .290, .034), (-.292, .428, .272, .030)]
+    st = strings("rear_string", conch[0][0], conch[0][1], surf(.293, conch[0][1]), .345, .012)+strings("front_string", conch[1][0], conch[1][1], surf(.285, conch[1][1])+.002, .27, .010)
+    tooled = []
+    Lf = Field([barrel("b", .288, LE)])
+    # pommel: rawhide over a wooden fork, tall neck, dinner-plate horn
+    fork = [spl("fork", [(0, .795, .150, .072), (.085, .785, .152, .070), (.170, .725, .158, .062), (.232, .625, .164, .048), (.262, .525, .168, .030)], RH, 0, mirror="x"),
+            spl("neck", [(0, .820, .165, .060), (0, .880, .188, .037), (0, .925, .204, .032), (0, .965, .216, .038)], RH, .025)]
+    hc = grp("cap", [cyl("plate", [0, 0, 0], .080, .034, RH, round=.55), ball("crown", [0, .010, 0], [.142, .034, .142], RH, blend=.008), cyl("rim_line", [0, .3, 0], .062, .6, RD, mode="seam", blend=.0040)], at=[0, .982, .222], rotate=[-13, 0, 0], blend=.012)
+    lace = [box("fork_line", [0, .7, .150], [1, 1, .0040], RD, mode="seam", blend=.0045), box("gullet", [0, .5, 0], [.0, .0, .0], RD) if 0 else None]
+    raw = [grp("pommel", [*fork, hc, lace[0], barrel("horse", R0+.012, RD, mode="sub")]), grp("dally_wrap", [ball("turn", [0, 0, 0], [.098, .0235, .098], RD, repeat=lin(1, 3, 1, 0, .021, 0))], at=[0, .905, .197], rotate=[18, 0, 0])]
+    # stirrups
+    hz = fz; TR = lambda b, t, y0, y1: [(hz-b, y0), (hz+b, y0), (hz+t, y1), (hz-t, y1)]
+    stir = grp("stirrup", [side12("outer", [poly("p", TR(.088, .046, 0, .190), .092, WO, soft=.022)]), {**side12("inner", [poly("p", TR(.064, .028, .030, .160), 1, WD, soft=.018)]), "mode": "sub"},
+                           poly("taper", [(-.046, 0), (.046, 0), (.026, .19), (-.026, .19)], 1, WO, soft=.004, mode="intersect", at=[0, 0, 0]),
+                           box("grooves", [0, .5, hz], [.034, 3, 1], WD, mode="seam", blend=.0042)], at=[fx, 0, 0], mirror="x")
+    # metal: conchos, rigging rings, buckles
+    me = []
+    for i, (z, y, r, w) in enumerate(conch):
+        me.append(grp(f"concho{i}", [cyl("disc", [0, 0, 0], w, .014, ME, axis="z", round=.3), box("scallop", [0, 0, 0], [.0085, .018, .05], MD, mode="sub", repeat=rad(10, w, "z")), cyl("line", [0, 0, 0], w*.62, 1, MD, axis="z", mode="seam", blend=.0032), ball("boss", [0, 0, .004], [w*.8, w*.8, .022], ME)],
+                      at=R([surf(r, y)+.004, y, z]), rotate=euler(rot([0, 90, 0]) @ rot([-lean(r, y), 0, 0])), mirror="x"))
+    me.append(grp("rigging_ring", [cyl("o", [0, 0, 0], .044, .021, ME, axis="x", round=.4), cyl("i", [0, 0, 0], .025, .1, MD, axis="x", mode="sub")], at=[.292, .500, .122], mirror="x"))
+    for n, z, y, x in (("latigo", .122, .355, .294), ("billet", -.215, .400, .304)):
+        me.append(grp(f"buckle_{n}", [box("o", [0, 0, 0], [.021, .056, .066], ME, bevel=.3), box("i", [0, 0, 0], [.1, .030, .042], MD, mode="sub"), box("tongue", [.004, -.006, 0], [.012, .046, .0095], ME)], at=[x, y, z], mirror="x"))
+    me.append(grp("stirrup_bolt", [cyl("bolt", [fx, .176, hz], .0105, .100, ME, axis="z", round=.3)], mirror="x"))
+    sh = lambda l: [grp("s", l, at=[0, 0, .06])]
+    return ("Mass: an upright barrel stands for the horse's back; lining, skirt and seat jockey are shells round it, each a little larger, cut to their outlines. Seat: a loaf blended with a leaning cantle, dished by one large ball. Cut: the horse's back from every layer, tooled flowers and scrolls, edge lines as seams. "
+            "Added: rawhide fork with a dinner-plate horn, fenders, straps, saddle strings, silver conchos, rigging rings, bent-wood stirrups. Mirror x.",
+            tags("saddle", ["horse saddle", "vaquero saddle", "western saddle", "cowboy saddle", "charro saddle", "riding saddle"], "ground",
+                 {"Leather": {"material": "leather", "hollow": True}, "Rawhide": {"material": "rawhide", "hollow": True}, "Wool": {"material": "wool", "hollow": True}, "Wood": {"material": "wood"}, "Metal": {"material": "silver", "finish": ["polished"], "hollow": True}}, setting=["farm"]),
+            [L("Leather", sh([skirt, *tooled, jock, seat, *roll, fender, *straps, *st]), .48), L("Rawhide", sh(raw), .5), L("Wool", sh([flc]), .95), L("Wood", sh([stir]), .6), L("Metal", sh(me), .3, 1)])
+
+
+# ---------------------------------------------------------------- lion door knocker
+def knocker_lion():
+    C, G, H, HB = "#66625c", "#25231f", "#57534d", "#48443e"
+    m = MX
+    mass = [ball("cranium", [0, .435, .070], [.226, .250, .190], C), ball("forehead", [0, .462, .110], [.150, .110, .120], C, blend=.03), ball("cheek", [.062, .355, .100], [.110, .140, .140], C, blend=.025, **m),
+            ball("muzzle", [0, .332, .150], [.136, .092, .120], C, blend=.024),
+            spl("bridge", [(0, .462, .142, .024), (0, .420, .172, .025), (0, .385, .196, .025), (0, .366, .208, .023)], C, .020),
+            ball("pad", [.0310, .327, .188], [.076, .066, .076], C, blend=.012, **m),
+            ball("jaw", [0, .247, .120], [.108, .060, .120], C, blend=.018), ball("chin", [0, .246, .165], [.068, .056, .060], C, blend=.014),
+            spl("cheekbone", [(.050, .372, .150, .018), (.082, .388, .128, .024), (.108, .402, .085, .026)], C, .022, **m),
+            spl("brow", [(.017, .4400, .160, .0155), (.042, .4585, .154, .0190), (.070, .4680, .132, .0185), (.094, .4560, .100, .0150)], C, .012, **m)]
+    F = Field(mass); fr = view([0, 0, 0]); sv = view([0, 0, 0], 90)
+    nose = [grp("nose", [ball("top", [0, .3745, .2150], [.066, .028, .034], C), ball("tip", [0, .3560, .2190], [.036, .034, .028], C, blend=.012), ball("wing", [.0215, .3650, .2110], [.028, .028, .032], C, blend=.008, **m),
+                         ball("nostril", [.0165, .3570, .2290], [.017, .012, .022], G, mode="sub", blend=.003, rotate=[0, 0, 28], **m)])]
+    F2 = Field(mass+[{**x, "blend": .004} for x in nose[0]["children"][:3]])
+    mouth = grp("mouth", [ball("throat", [0, .2800, .135], [.128, .052, .130], G), box("gape", [0, .2790, .200], [.104, .040, .140], G, round=.8, blend=.01), ball("corner", [.056, .2730, .150], [.034, .030, .080], G, blend=.008, **m)], mode="sub", blend=.006)
+    E0 = [.0485, .4180]; ve = view([.0485, .4180, .150], 22, 4); ec, en = F.hit(*ve(0, 0)); ang = frame(en, [-.16, 1, 0])
+    eye = [ball("socket", R(ec+en*.004), [.062, .040, .034], G, mode="sub", blend=.006, rotate=ang, **m), ball("eyeball", R(ec-en*.0130), .0410, "#8d877c", **m), ball("pupil", R(ec+en*.0068), [.0150, .0150, .0130], G, mode="sub", rotate=ang, **m),
+           drape(F, "lid_up", ve, [(-.034, -.012), (-.019, .0100), (.002, .0190), (.021, .0140), (.036, .0020)], [.0100, .0100, .0105, .0100, .0100], C, rise=.0085, blend=.003),
+           drape(F, "lid_low", ve, [(-.034, -.012), (-.014, -.0170), (.006, -.0175), (.023, -.0100), (.036, .0020)], [.0100, .0100, .0100, .0100, .0100], C, rise=.0050, blend=.003)]
+    gr = lambda n, v, pts, sink=.0042, r=.0125, **k: drape(F2, n, v, pts, r, "#3a3732", sink=sink, blend=.004, **k)
+    cuts = [gr("philtrum", fr, [(0, .343), (0, .328), (0, .308)], mirror=None, taper=False, sink=.005), gr("frown", fr, [(.014, .448), (.015, .468), (.020, .486)], .0042), gr("frown_mid", fr, [(0, .474), (0, .492), (0, .508)], .0032, mirror=None),
+            gr("nose_side", view([.03, .39, .18], 35), [(.006, .020), (.009, .000), (.018, -.020)], .0036), gr("cheek_fold", view([.05, .33, .16], 40), [(.012, .034), (.026, .014), (.034, -.012), (.030, -.036)], .0040)]
+    for i, (y0, l) in enumerate([(.336, .034), (.323, .038), (.310, .034)]):
+        cuts.append(gr(f"whisker{i}", view([.03, 0, .18], 28), [(-.012, y0), (-.012+l*.5, y0+.003), (-.012+l, y0-.002)], .0034, r=.0110))
+    lip = [drape(Field(mass), "lip_low", fr, [(0, .2570), (.022, .2580), (.044, .2640)], .0100, C, rise=.0060, taper=False, blend=.004)]
+    fang = lambda n, a, b, r: spl(n, [(*a, r), (*(np.array(a)*.45+np.array(b)*.55), r*.82), (*b, .010)], "#a39d90", 0, **m)
+    teeth = [grp("fang_up", [S("sphere", "tooth", [.0330, .2850, .1980], [.0200, .0520, .0200], "#a8a294", rotate=[8, 0, 0])], mirror="x"), grp("fang_low", [ball("tooth", [.0225, .2710, .1800], [.0160, .0400, .0160], "#a8a294")], mirror="x"),
+             ball("incisor", [.0095, .2960, .2010], [.0150, .0220, .0140], "#a8a294", **m)]
+    ear = grp("ear", [ball("shell", [0, 0, 0], [.092, .104, .050], C), ball("bowl", [0, -.004, .026], [.060, .072, .044], G, mode="sub", blend=.005), spl("hair", [(-.016, -.040, .010, .012), (-.008, -.012, .012, .011), (.004, .012, .008, .010)], C, .004)], at=[.128, .532, .112], rotate=[-6, 22, -38], mirror="x", blend=.010)
+    # the mane: a domed mass under two ranks of long flowing locks, each with a finer lock lying along it
+    locks = [ball("mane_mass", [0, .412, .030], [.350, .360, .150], HB)]; ctr = np.array([0, .408])
+    def rank(nm, angs, r0, r1, z, rr, col, sw, twin):
+        for i, a in enumerate(angs):
+            j = (1, .94, 1.04)[i % 3]
+            def lock(n, da, dz, f, c):
+                k = []
+                for t, d in ((0, .55), (.28, .70), (.56, .10), (.82, -.62), (1, -.35)):
+                    e = a+da+sw*d; q = (r0[0]+(r1[0]*j-r0[0])*t, r0[1]+(r1[1]*j-r0[1])*t); k.append((max(0, q[0]*cosd(e)), ctr[1]+q[1]*sind(e), float(np.interp(t, [0, .28, .56, .82, 1], z))+dz, max(.0100, float(np.interp(t, [0, .28, .56, .82, 1], rr))*f)))
+                return spl(n, k, c, .002, **m)
+            locks.append(lock(f"{nm}{i}", 0, 0, 1, col))
+            if twin: locks.append(lock(f"{nm}_twin{i}", twin, .008, .62, C))
+    rank("back_lock", np.linspace(84, -80, 13), (.120, .130), (.208, .210), (.066, .070, .058, .040, .026), (.020, .025, .023, .017, .0100), H, 13, 5.0)
+    rank("front_lock", np.linspace(88, -58, 11), (.082, .100), (.160, .170), (.100, .114, .108, .090, .070), (.014, .021, .021, .016, .0100), H, 15, 6.0)
+    beard = [spl("beard_mid", [(0, .236, .150, .020), (0, .205, .146, .019), (0, .178, .128, .0110)], H, .006), spl("beard", [(.030, .240, .138, .018), (.036, .212, .134, .018), (.030, .184, .114, .0105)], H, .006, **m), spl("beard2", [(.058, .254, .112, .018), (.068, .226, .108, .017), (.060, .196, .092, .0105)], H, .006, **m)]
+    plate = [S("cylinder", "back_plate", [0, .412, .013], [.330, .026, .345], HB, axis="z", round=.2)]
+    wall = box("wall", [0, .4, -.5], [2, 2, 1], HB, mode="sub")
+    hd = grp("head", [*mass, mouth, *cuts])
+    # ring
+    ry, RR, zr = .1575, .1260, .1580
+    n = 20; pts = [(RR*sind(a), ry+RR*cosd(a), zr, .0165+.0030*(1-cosd(a))/2) for a in np.linspace(0, 180, n)]; pts[0] = (0, *pts[0][1:]); pts[-1] = (0, *pts[-1][1:])
+    B, BL, BD = "#77716a", "#8b857c", "#2b2824"
+    rg = [spl("ring", pts, B, 0, **m), grp("knob", [ball("ball", [0, 0, 0], .062, B), cyl("collar", [.030, 0, 0], .0245, .011, BL, axis="x", round=.4, mirror="x"), cyl("waist", [0, 0, 0], .1, .0125, BD, axis="x", mode="seam", blend=.0032), ball("boss", [0, 0, .026], [.026, .026, .022], BL)], at=[0, ry-RR+.0005, zr])]
+    for i, a in enumerate((62, 122)): rg.append(grp(f"band{i}", [cyl("band", [0, 0, 0], .0235, .012, BL, axis="x", round=.5)], at=R([RR*sind(a), ry+RR*cosd(a), zr]), rotate=[0, 0, -a], mirror="x"))
+    return ("Mass: skull, cheeks, whisker pads, nose bridge, brows and chin blended as one casting. Cut: mouth, nostrils, eye hollows, ear bowls, frown and whisker lines draped on the surface, a split line down every lock. "
+            "Repeats: three ranks of S-shaped locks round the face, one side mirrored. Added: lids, eyeballs, fangs, nose, back plate; the ring hangs through the mouth and has a striking knob. Mirror x, back flat to the door.",
+            tags("door_knocker", ["knocker", "lion head knocker", "lion head", "door ring", "door handle", "lion"], "wall", {"Metal": {"material": "bronze", "hollow": True}, "Metal_ring": {"material": "bronze"}},
+                 depicts="lion", scale=2, parts={"ring": {"layers": ["Metal_ring"], "joint": "hinge", "pivot": R([0, ry+RR, zr]), "axis": [1, 0, 0]}}),
+            [L("Metal", [*plate, *locks, *beard, hd, *lip, *eye, *nose, ear, *teeth, wall], .38, 1), L("Metal_ring", rg, .32, 1)])
+
+
+# ---------------------------------------------------------------- gable with dragon finial
+def gable_dragon():
+    W, WL, WD, G, T1, T2, IV, RD = "#8a5836", "#b57d49", "#6e4429", "#40281a", "#7d6a54", "#675542", "#d9c69a", "#8a3b28"
+    H, D, Z1 = 1.90, 1.60, -1.45; A = math.degrees(math.atan2(H, D)); sl = math.hypot(H, D); u, v_ = (cosd(A), -sind(A)), (sind(A), cosd(A))
+    slope = lambda n, kids, **k: grp(n, [grp("turn", kids, at=[0, H, 0], rotate=[0, 0, -A]), box("half", [2, 1.5, 0], [4, 3, 6], W, mode="intersect")], mirror="x", **k)
+    # roof covering: rows of round-ended shingles, one repeated shape a row
+    m = 11; p = (sl+.02)/m; tiles = []
+    for i in range(m):
+        s = p*(i+.5)+.03; nz = 8 if i % 2 else 7
+        tiles.append(grp(f"row{i}", [S("cylinder", "shingles", [0, 0, 0], [p*2.3, .062, .186], T1 if i % 2 else T2, repeat=lin(1, 1, nz, 0, 0, .200))], at=[s-.02, .058, (Z1-.02)/2], rotate=[0, 0, 6.5]))
+    roof = slope("shingles", [box("under", [sl/2, .020, (Z1-.02)/2], [sl, .050, -Z1-.02], T2)]+tiles[::-1]+[box("ends", [sl/2, 0, (Z1-.02)/2], [sl*1.2, 1, -Z1-.02], T2, mode="intersect")])
+    # frame under it
+    frame_ = slope("under_roof", [box("boards", [sl/2, -.035, (Z1+.02)/2], [sl, .060, -Z1], WD), box("rafters", [sl/2, -.115, 0], [sl, .11, .11], W) if 0 else grp("rafters", [box("rafter", [sl/2, -.115, 0], [sl, .120, .110], W)], at=[0, 0, -.93], repeat=lin(1, 1, 2, 0, 0, .90)),
+                                  box("purlin", [1.18, -.16, (Z1+.04)/2], [.14, .15, -Z1-.04], WL), box("wall_plate", [2.28, -.16, (Z1+.04)/2], [.15, .15, -Z1-.04], WL)])
+    wall = grp("wall", [poly("planks", [(-1.56, 0), (1.56, 0), (0, 1.853)], .07, WD, soft=.001, at=[0, 0, -.20]), box("joints", [0, 1, -.20], [.006, 4, 1], G, mode="seam", blend=.013, repeat=lin(13, 1, 1, .215))])
+    beam = [box("tie_beam", [0, .115, -.13], [2.70, .17, .14], W, bevel=.12), box("beam_line", [0, .115, -.13], [4, .085, 1], G, mode="seam", blend=.010)]
+    beam = [grp("tie", [*beam, slope("clip", [box("inside", [1.2, -1.55, 0], [6, 3.0, 3], W)], mode="intersect")])]
+    vent = [grp("vent", [ring_z("ring", 0, 0, .150, .098, .10, W), cyl("dark", [0, 0, -.02], .11, .05, G, axis="z"), box("bar", [0, 0, .012], [.040, .24, .05], WL, repeat=lin(3, 1, 1, .075))], at=[0, .74, -.15])]
+    # bargeboards
+    barge = slope("bargeboard", [box("board", [sl/2, -.100, .050], [sl*1.3, .420, .120], W), box("field", [1.29, -.085, .110], [1.83, .230, .050], G, mode="sub", bevel=.15),
+                                 grp("scallops", [cyl("scallop", [0, 0, 0], .118, 1, W, axis="z")], at=[1.29, -.365, 0], repeat=lin(9, 1, 1, .232), mode="sub"),
+                                 box("edge_line", [sl/2, .066, .11], [9, .004, .08], G, mode="seam", blend=.010)])
+    cap = slope("verge_cap", [box("cap", [sl/2, .135, .020], [sl*1.3, .075, .230], WL, bevel=.2)])
+    put = lambda a, b, h: (a*u[0]+(b-.085)*v_[0], H+a*u[1]+(b-.085)*v_[1], .092+h)
+    knots = braid("bargeknot", put, .415, 2.165, .068, .0245, 8, WL, rings=True, mirror="x")
+    # king post, neck
+    post = grp("king_post", [box("post", [0, 1.66, .100], [.230, .86, .200], W), box("tipl", [0, 1.15, .1], [.36, .36, 1], W, rotate=[0, 0, 45], mode="add") if 0 else None, box("sunk", [0, 1.70, .200], [.150, .58, .050], G, mode="sub"),
+                             ] )
+    post["children"] = [x for x in post["children"] if x]+[ball("drop", [0, 1.20, .100], [.200, .200, .180], W, blend=.02), cyl("drop_line", [0, 1.262, .1], .4, .012, G, mode="seam", blend=.010)]
+    pk = braid("postknot", lambda a, b, h: (b, a, .186+h), 1.445, 1.955, .043, .0215, 4, WL)
+    NP = [(1.98, .085, .170), (2.18, .070, .185), (2.42, .020, .180), (2.66, .010, .170), (2.86, .085, .165), (3.00, .200, .160)]
+    neck = [spl("neck", [(0, *q) for q in NP], W, .02), cyl("collar", [0, 2.055, .080], .215, .075, WL, round=.4), cyl("collar_low", [0, 1.990, .080], .195, .050, W, round=.3)]
+    mane = []
+    from he03 import Path
+    NPp = Path(NP)
+    for i, d in enumerate(np.linspace(.20, NPp.len-.02, 7)):
+        q = NPp.at(d); nn = NPp.nrm(d); tt = np.array([nn[1], -nn[0]]); s_ = 1 if nn[1] < 0 else -1; nn = nn*s_; tt = tt if tt[0] > 0 else -tt; l = .185+.022*i*(1 if i < 5 else .85)
+        f = lambda a, b: q[:2]+nn*(q[2]+a)+tt*b
+        mane.append(spl(f"mane{i}", [(0, *f(-.07, -.10), .070), (0, *f(l*.45, -.02), .052), (0, *f(l*.82, .085), .033), (0, *f(l*.86, .185), .014)], [W, WL][i % 2], .012))
+    # head
+    hd = [ball("skull", [0, 3.030, .270], [.370, .370, .480], W), ball("jaw_muscle", [.085, 2.890, .270], [.250, .330, .330], W, mirror="x", blend=.04),
+          spl("snout", [(0, 3.070, .380, .145), (0, 3.080, .620, .110), (0, 3.105, .840, .092), (0, 3.155, .990, .090)], W, .05),
+          spl("upper_lip", [(.105, 2.985, .420, .068), (.100, 3.005, .620, .055), (.080, 3.040, .840, .050), (0, 3.085, 1.000, .055)], W, .03, mirror="x"),
+          spl("jawbone", [(.130, 2.840, .280, .105), (.105, 2.720, .460, .066), (.078, 2.655, .660, .052), (0, 2.650, .830, .058)], W, .03, mirror="x"), ball("jaw_floor", [0, 2.720, .500], [.190, .100, .520], W, blend=.03, rotate=[12, 0, 0])]
+    F = Field(hd); sv = view([0, 0, 0], 90); sd = lambda *q: [(-z, y) for z, y in q]
+    maw = side12("maw", [poly("gape", [(.420, 2.850), (.900, 2.700), (1.4, 2.62), (1.4, 3.13), (.90, 2.995), (.420, 2.905)], 2, G, soft=.03)]); maw.update(mode="sub", blend=.012)
+    ve = view([.15, 3.095, .420], 64, 6); ec, en = F.hit(*ve(0, 0)); ang = frame(en, [0, 1, .12])
+    eyes = [ball("socket", R(ec+en*.012), [.215, .160, .110], G, mode="sub", blend=.015, mirror="x", rotate=ang), ball("eyeball", R(ec-en*.040), .160, IV, mirror="x"), ball("pupil", R(ec+en*.040), [.056, .056, .05], G, mode="sub", mirror="x", rotate=ang),
+            drape(F, "lid_up", ve, [(-.135, -.035), (-.075, .050), (0, .085), (.075, .058), (.135, -.010)], [.016, .024, .027, .024, .016], W, rise=.028, blend=.006), drape(F, "lid_low", ve, [(-.135, -.035), (-.065, -.075), (.02, -.080), (.085, -.052), (.135, -.010)], [.016, .019, .020, .019, .016], W, rise=.020, blend=.006)]
+    cuts = [drape(F, f"snout_fold{i}", sv, sd((z, 3.045), (z+.022, 3.100), (z-.012, 3.150), (z-.07, 3.170)), .017, G, sink=.016, blend=.006) for i, z in enumerate((.830, .745, .660))]
+    nose = [curl("nostril_curl", [.070, 3.170, 1.000], [0, 90, 0], .088, .080, W, G, turns=1.3, w=.019, start=250, mirror="x", blend=.02),
+            spl("snout_lappet", [(0, 3.200, 1.010, .070), (0, 3.300, 1.030, .050), (0, 3.375, .975, .040), (0, 3.365, .900, .034), (0, 3.320, .895, .024)], WL, .02)]
+    p_, nn = F.hit(*sv(-.235, 2.880)); jc = [curl("jaw_curl", p_-nn*.010, frame(nn, [0, 1, 0]), .125, .085, W, G, turns=1.6, w=.020, start=20, mirror="x", blend=.012)]
+    horn_ = [spl("brow", [(.070, 3.165, .610, .034), (.135, 3.205, .480, .050), (.185, 3.215, .330, .056), (.200, 3.215, .150, .052), (.215, 3.255, -.020, .042), (.220, 3.350, -.130, .028), (.215, 3.440, -.130, .014)], WL, .018, mirror="x"),
+             grp("ear", [spl("leaf", [(0, 0, .06, .060), (.025, .030, -.08, .072), (.045, .070, -.23, .046), (.050, .115, -.35, .014)], W), spl("bowl", [(.062, .012, .010, .026), (.088, .045, -.09, .036), (.085, .085, -.22, .022), (.075, .110, -.30, .012)], G, .008, mode="sub")], at=[.165, 3.030, .110], mirror="x", blend=.02)]
+    teeth = []
+    for i, (z, y, x) in enumerate(((.520, 2.945, .112), (.615, 2.962, .110), (.710, 2.982, .103))):
+        teeth.append(spl(f"tooth_up{i}", [(x, y+.02, z, .036), (x-.002, y-.045, z+.010, .026), (x-.004, y-.095, z+.012, .010)], IV, 0, mirror="x"))
+        teeth.append(spl(f"tooth_low{i}", [(x-.012-.006*i, 2.745-.036*i, z-.015, .034), (x-.012-.006*i, 2.800-.036*i, z-.004, .024), (x-.012-.006*i, 2.845-.036*i, z+.004, .010)], IV, 0, mirror="x"))
+    teeth += [spl("fang_up", [(.066, 3.060, .915, .042), (.070, 2.965, .940, .033), (.068, 2.870, .925, .011)], IV, 0, mirror="x"), spl("fang_low", [(.052, 2.665, .790, .038), (.056, 2.760, .815, .029), (.054, 2.845, .805, .011)], IV, 0, mirror="x")]
+    tongue = [spl("tongue", [(0, 2.830, .380, .060), (0, 2.800, .620, .048), (0, 2.815, .850, .042), (0, 2.855, 1.020, .036)], RD), spl("tongue_fork", [(0, 2.855, 1.010, .034), (.035, 2.880, 1.110, .026), (.080, 2.880, 1.190, .013)], RD, .01, mirror="x")]
+    beard = [spl(f"barb{i}", [(x, y, z, .045), (x, y-.085, z-.020, .036), (x, y-.150, z-.085, .013)], WL, .012, **({} if x == 0 else MX)) for i, (x, y, z) in enumerate(((0, 2.640, .760), (.080, 2.680, .560)))]
+    NF = Field(neck[:1])
+    lines = [drape(NF, f"neck_line{i}", sv, sd(*q), .020, G, sink=.018, blend=.006) for i, q in enumerate([[(.175, 2.16), (.125, 2.40), (.110, 2.60), (.165, 2.74)], [(.090, 2.14), (.035, 2.40), (.025, 2.62), (.090, 2.78)], [(.005, 2.16), (-.055, 2.40), (-.060, 2.62), (.000, 2.80)]])]
+    # ridge with a crest of volutes
+    ridge = [box("ridge_board", [0, H+.135, (Z1+.0)/2], [.200, .170, -Z1], W, bevel=.15), box("ridge_line", [0, H+.150, Z1/2], [1, .006, 9], G, mode="seam", blend=.010),
+             grp("crest", [cyl("disc", [0, 0, 0], .122, .105, WL, axis="x", round=.2), spl("spiral", [(.052, b, a, .0205-.0045*i/16) for i, (a, b) in enumerate(spiral(0, 0, .108, .026, 1.75, -90, 1, 9))], G, .004, mode="sub", mirror="x"), ball("eye", [.050, 0, 0], [.03, .045, .045], WL, mirror="x")],
+                 at=[0, H+.300, -.835], repeat=lin(1, 1, 5, 0, 0, .240))]
+    ground = box("ground", [0, -1, 0], [9, 2, 9], W, mode="sub")
+    dragon = [*neck, *lines, *mane, grp("Head", [*hd, maw, *cuts], blend=.04), *eyes, *nose, *jc, *horn_, *beard, *teeth, *tongue]
+    c0 = .25
+    return ("Mass: two roof slopes at the kit's pitch over a plank gable; two bargeboards; a king post that grows into the neck of a dragon. Cut: sunk fields, scalloped lower edges, plank joints as seams, the open maw, spirals. "
+            "Repeats: each row of round-ended shingles is one shape; crest volutes, scallops, rafters. Added: ring-chain interlace woven over and under, mane, horns, teeth, forked tongue. Mirror x. The back end is square, to butt against more roof.",
+            tags("gable", ["dragon gable", "viking roof", "longhouse roof", "stave church roof", "dragon finial", "gable end"], "roof", {"Wood": {"material": "oak", "finish": ["carved"]}, "Tile": {"material": "lumber", "condition": ["weathered"]}}, depicts="dragon", style=["dragon"], setting=["town", "palace"]),
+            [L("Wood", [grp("gable", [frame_, wall, *beam, *vent, barge, cap, *ridge, post, ground], at=[0, 0, c0]), grp("carving", [*knots, *pk], at=[0, 0, c0]), grp("dragon", dragon, at=[0, 0, c0])], .7), L("Tile", [grp("roof", [roof, ground], at=[0, 0, c0])], .8)])
+
 
 
 TYPES = {"quipu": "latin_american/props/writing", "saddle": "latin_american/props/travel", "knocker_lion": "latin_american/props/hardware", "helmet_mail": "norse/props/armour",
