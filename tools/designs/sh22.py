@@ -178,7 +178,7 @@ def kiva_square():
     lad = ladder("lad", (.55, .05, -.55), (1.78, 3.25, -.55), (0, 0, 1), .66, 9, LOGL, .075)
     about = "Mass: a square open kiva of coursed sandstone, corners bonded course by course, a doorway gap in the front with two stone steps, earth floor with a small pit. Added: a ladder leaning from the floor over the right wall (loose)."
     return about, tags("kiva", ["square kiva", "ceremonial chamber", "stone pit house", "ruin", "pueblo kiva"], {"Sandstone": M("sandstone"), "Earth": M("earth"), "Wood_ladder": M("log")},
-                       setting=["ruin", "town"], parts={"ladder": {"layers": ["Wood_ladder"], "joint": "loose"}}), [L("Sandstone", [grp("stones", k), grp("core", core)], .95), L("Earth", floor, .95), L("Wood_ladder", lad, .82)]
+                       setting=["town"], parts={"ladder": {"layers": ["Wood_ladder"], "joint": "loose"}}), [L("Sandstone", [grp("stones", k), grp("core", core)], .95), L("Earth", floor, .95), L("Wood_ladder", lad, .82)]
 
 
 @design("buildings/earth_house_grass")
@@ -200,10 +200,10 @@ def earth_house_grass():
     for gx in range(-7, 8):
         for gz in range(-7, 7):
             x, z = gx*.36+rn.uniform(-.14, .14), gz*.36+rn.uniform(-.14, .14); y = surf(x, z)
-            if y is None or y < 1.0 or (abs(x) < 1.25 and z > 1.3) or rn.random() < .4: continue
+            if y is None or y < 1.0 or (abs(x) < 1.25 and z > 1.3) or rn.random() < .65: continue
             for j in range(2):
                 dx, dz = rn.uniform(-.12, .12), rn.uniform(-.12, .12)
-                tufts.append(rod(f"t{i}_{j}", (x+dx*.3, y-.08, z+dz*.3), (x+dx+x*.04, y+rn.uniform(.18, .3), z+dz+z*.04), .042, ["#8a9440", "#737c30", "#9a9a4c"][i % 3], .6, cone=.6)); i += 1
+                tufts.append(rod(f"t{i}_{j}", (x+dx*.3, y-.08, z+dz*.3), (x+dx+x*.04, y+rn.uniform(.2, .34), z+dz+z*.04), .055, ["#8a9440", "#737c30", "#9a9a4c"][i % 3], .6, cone=.6)); i += 1
     wood = []
     for s in (-1, 1):
         wood += [rod(f"postf{s}", (s*.72, -.05, 2.22), (s*.72, 1.5, 2.22), .12, LOG, .15), rod(f"posti{s}", (s*.56, -.05, 1.95), (s*.56, 1.4, 1.95), .09, LOGL, .15),
@@ -405,6 +405,22 @@ def lodge_hide_dome():
 W = ["#8d6a4e", "#7f5d43", "#99775a", "#866449", "#a07e60"]
 END, GAP = "#bd9a72", "#3b2a1d"
 WM = lambda m="log": M(m)
+def mirx(q):
+    q = dict(q)
+    for k in ("at", "from", "to"):
+        if k in q: q[k] = [-q[k][0], q[k][1], q[k][2]]
+    if "points" in q: q["points"] = [[-p[0], *p[1:]] for p in q["points"]]
+    if "rotate" in q: q["rotate"] = [q["rotate"][0], -q["rotate"][1], -q["rotate"][2]]
+    if "children" in q: q["children"] = [mirx(c) for c in q["children"]]
+    return q
+def mirz(q):
+    q = dict(q)
+    for k in ("at", "from", "to"):
+        if k in q: q[k] = [q[k][0], q[k][1], -q[k][2]]
+    if "points" in q: q["points"] = [[p[0], p[1], -p[2], *p[3:]] for p in q["points"]]
+    if "rotate" in q: q["rotate"] = [-q["rotate"][0], -q["rotate"][1], q["rotate"][2]]
+    if "children" in q: q["children"] = [mirz(c) for c in q["children"]]
+    return q
 def walls2(x): return {"left": {"joins": "wall", "at": [-x, 0, 0], "dir": [-1, 0, 0]}, "right": {"joins": "wall", "at": [x, 0, 0], "dir": [1, 0, 0]}}
 def pole(n, a, b, r, seed, ends=False, rd=.15):
     rn = random.Random(seed); c = W[rn.randrange(5)]; out = [rod(n, a, b, r, c, rd)]
@@ -484,7 +500,7 @@ def gable_logs(n, x, hz, y0, yr, r, seed):
 
 @design("buildings/shelter_ramada")
 def shelter_ramada():
-    X, Z, hf, hb = 2.0, 1.25, 2.55, 2.1; rn = random.Random(31)
+    X, Z, hf, hb = 1.84, 1.2, 2.5, 2.05; rn = random.Random(31)
     ytop = lambda z: hb+(hf-hb)*(z+Z)/(2*Z)
     wood, rope = [], []
     for i, (x, z) in enumerate(((-X, -Z), (0, -Z), (X, -Z), (-X, Z), (X, Z))):
@@ -565,8 +581,8 @@ def house_bark_gabled():
     leaf = plank_leaf("leaf", .425, Z+.02, 1.05, 1.74, seed=3)
     roof = roof_slats("roof", -X-.25, X+.25, Z+.38, h-.12, yr, 9)
     about = "Mass: a long gabled house walled with upright split bark-slab sticks held by horizontal poles. Cut: open doorway in the gable end, side door and window. Roof: split poles down both slopes under lashed purlins and a ridge pole."
-    return about, tags("house", ["bark house", "gabled house", "longhouse", "plank house", "lodge", "wooden house"], {"Wood": WM(), "Bark": M("bark"), "Wood_door": M("pine")}, parts=hinge(-.1, Z+.02), setting=["home", "town"]), \
-        [L("Wood", wood, .88), L("Bark", roof, .93), L("Wood_door", leaf, .85)]
+    return about, tags("house", ["bark house", "gabled house", "longhouse", "plank house", "lodge", "wooden house"], {"Wood": WM(), "Bark": M("bark"), "Wood_door": M("pine")}, parts=hinge(.1, Z+.02), setting=["home", "town"]), \
+        [L("Wood", [mirx(q) for q in wood], .88), L("Bark", roof, .93), L("Wood_door", [mirx(q) for q in leaf], .85)]
 
 
 @design("buildings/cabin_log")
@@ -584,7 +600,7 @@ def cabin_log():
     roof = roof_slats("roof", -X-.32, X+.32, Z+.42, h-.16, yr, 13, .2, .08, (.14, .42, .7), crossing=.1)
     about = "Mass: eight courses of notched logs with crossing ends at every corner, log gables. Cut: a door in one gable end and a window in the long wall, framed with squared timber. Roof: split poles under lashed purlins and ridge pole. Plank door on its own layer."
     return about, tags("cabin", ["log cabin", "log house", "hut", "lodge", "frontier cabin"], {"Wood": WM(), "Roof": M("lumber"), "Wood_door": M("pine")} if False else {"Wood": WM(), "Lumber": M("lumber"), "Wood_door": M("pine")},
-                       parts=hinge(-X-.02, -.55), setting=["home", "camp"]), [L("Wood", wood, .86), L("Lumber", roof, .9), L("Wood_door", leaf, .85)]
+                       parts=hinge(X+.02, -.55), setting=["home", "camp"]), [L("Wood", [mirx(q) for q in wood], .86), L("Lumber", roof, .9), L("Wood_door", [mirx(q) for q in leaf], .85)]
 
 
 def raised(X, Z, floor, rows, r, seed, door, posts_x=None):
@@ -634,8 +650,9 @@ def granary_thatched():
         for row, (t0, t1) in enumerate(((-.1, .36), (.24, .7), (.6, 1.02))):
             x = x0+.04; i = 0
             while x < x1:
-                straw.append(rod(f"st{sg}{row}_{i}", P(x+rn.uniform(-.04, .04), t0+rn.uniform(-.07, .06), .13+row*.035), P(x+rn.uniform(-.05, .05), t1, .09+row*.035), rn.uniform(.045, .065), TH[rn.randrange(4)], .5, cone=.0))
-                x += .105; i += 1
+                straw.append(rod(f"st{sg}{row}_{i}", P(x+rn.uniform(-.04, .04), t0+rn.uniform(-.07, .06), .13+row*.035), P(x+rn.uniform(-.05, .05), t1, .09+row*.035), rn.uniform(.045, .065), TH[rn.randrange(4)], .8))
+                straw.append(rod(f"sh{sg}{row}_{i}", P(x+.04, t0+rn.uniform(-.16, -.02), .1+row*.035), P(x+rn.uniform(-.1, .1), t0+rn.uniform(.16, .26), .16+row*.035), .04, TH[rn.randrange(4)], .9))
+                x += .28; i += 1
     ridge = [rod("cap", (x0-.02, yr+.14, 0), (x1+.02, yr+.14, 0), .17, TH[2], .6)]
     bind = []
     for sg in (1, -1):
@@ -679,7 +696,7 @@ def house_stone_small():
             if hole and hole[2] < y+rh*.6 and y+rh*.4 < hole[3]:
                 segs = [s for p, q in segs for s in ((p, min(q, hole[0])), (max(p, hole[1]), q)) if s[1]-s[0] > .1]
             for k, (p, q) in enumerate(segs):
-                m = max(1, round((q-p)/.64)); ws = [rn.uniform(.7, 1.3) for _ in range(m)]; f = (q-p)/sum(ws); u = p
+                m = max(1, round((q-p)/.82)); ws = [rn.uniform(.7, 1.3) for _ in range(m)]; f = (q-p)/sum(ws); u = p
                 for i, w in enumerate(ws):
                     w *= f; d = rn.uniform(-.025, .025); c = SAND[rn.randrange(4)]
                     args = (u+.012, u+w-.012, y+.008, y+rh-.008+rn.uniform(-.015, .012), at-T/2+d, at+T/2+d)
@@ -691,24 +708,25 @@ def house_stone_small():
     core += [bx("cf", -X+.1, win[0]-.05, 0, h-.1, Z-T+.07, Z-.1, "#76593f"), bx("cf2", win[1]+.05, X-.1, 0, h-.1, Z-T+.07, Z-.1, "#76593f"), bx("cf3", win[0]-.1, win[1]+.1, 0, 1.0, Z-T+.07, Z-.1, "#76593f"),
              bx("cf4", win[0]-.1, win[1]+.1, 1.6, h-.1, Z-T+.07, Z-.1, "#76593f"), bx("cb", -X+.1, X-.1, 0, h-.1, -Z+.1, -Z+T-.07, "#76593f"),
              bx("cl", -X+.1, -X+T-.07, 0, h-.1, -Z+.1, Z-.1, "#76593f"), bx("cr1", X-T+.07, X-.1, 0, h-.1, -Z+.1, -.56, "#76593f"), bx("cr2", X-T+.07, X-.1, 0, h-.1, .56, Z-.1, "#76593f"),
-             bx("cr3", X-T+.07, X-.1, 1.8, h-.1, -.6, .6, "#76593f"), bx("dirt", -X+.2, X-.05, 0, .05, -Z+.2, Z-.2, "#4a3527")]
+             bx("cr3", X-T+.07, X-.1, 1.8, h-.1, -.6, .6, "#76593f"), bx("dirt", -X+.2, X-.05, 0, .05, -Z+.2, Z-.2, "#4a3527"),
+             bx("dark", X-T-.28, X-T-.2, 0, 1.95, -Z+T-.1, Z-T+.1, "#24190f"), bx("darkw", -.45, .4, .95, 1.65, Z-T-.14, Z-T-.06, "#24190f")]
     for s, x in ((1, X-T/2), (-1, -X+T/2)):
         core.append(grp(f"gcore{s}", [bx("c", x-.07, x+.07, h-.1, yr-.1, -Z, Z, "#76593f"),
                                       grp("cut", [bx("k", x-.5, x+.5, 0, 3, -5, 0, "#76593f")], at=[0, 0, 0]) if False else box("k", R([x, h+1.0, 0]), [.6, .01, .01], "#76593f", mode="sub")]) if False else
-                    grp(f"gcore{s}", [box("tri", R([x, h, 0]), R([.14, (yr-h)*2-.3, (yr-h)*2-.3]), "#76593f", rotate=[45, 0, 0])]))
+                    grp(f"gcore{s}", [box("tri", R([x, h, 0]), R([.14, (yr-h)*1.25, (yr-h)*1.25]), "#76593f", rotate=[45, 0, 0]), box("low", R([x, h-1.2, 0]), [1, 2.2, 6], "#76593f", mode="sub")]))
     wood = [bx("lintel", X-T-.04, X+.1, 1.77, 1.97, -.82, .82, "#6d4e37", .2), bx("wlin", win[0]-.14, win[1]+.14, 1.55, 1.68, Z-T, Z+.05, "#6d4e37", .2), bx("wsill", win[0]-.08, win[1]+.08, .98, 1.08, Z-T, Z+.05, "#6d4e37", .2)]
     for s in (-1, 1): wood += pole(f"verge{s}", (X+.12, h-.12, s*(Z+.1)), (X+.12, yr+.0, 0), .07, 63+s)+pole(f"vergeb{s}", (-X-.12, h-.12, s*(Z+.1)), (-X-.12, yr+.0, 0), .07, 65+s)
     roof = roof_slats("roof", -X-.32, X+.32, Z+.4, h-.12, yr+.08, 62, .15, .06, (.3, .72), crossing=.1)
     turned = lambda kids: [grp("turned", kids, rotate=[0, -90, 0])]
     about = "Mass: a small gabled house of coursed, uneven stone blocks. Cut: door in one gable end under a timber lintel, small window in a long wall. Roof: split bark-covered poles under lashed cross poles, sticks standing past the ridge."
     return about, tags("house", ["stone house", "stone hut", "cottage", "small house", "cabin"], {"Sandstone": M("sandstone"), "Wood": WM(), "Bark": M("bark")}, setting=["home"]), \
-        [L("Sandstone", turned([grp("stones", st), *core]), .95), L("Wood", turned(wood), .85), L("Bark", turned(roof), .93)]
+        [L("Sandstone", turned([mirz(q) for q in [grp("stones", st), *core]]), .95), L("Wood", turned([mirz(q) for q in wood]), .85), L("Bark", turned(roof), .93)]
 
 
 # ---------------------------------------------------------------- gates
 def stake(n, x, h, r, seed, z=0.0):
     rn = random.Random(seed); c = W[rn.randrange(5)]; tip = r*2.3
-    return [rod(n, (x, -.02, z), (x, h-tip, z), r, c, .08), cyl(n+"tip", R([x, h-tip/2-.004, z]), r4(r), r4(tip), c, cone=.93)]
+    return [rod(n, (x, -.02, z), (x, h-tip, z), r, c, .08), lathe(n+"tip", R([x, h-tip/2, z]), [[r4(r*1.04), r4(-tip/2-.01)], [r4(r*.66), 0], [.012, r4(tip/2)]], "#a98964")]
 
 
 @design("gates/gate_palisade_na")
@@ -745,14 +763,14 @@ def gate_adobe():
     X = 2.7
     def side(s):
         a, b = sorted((s*1.4, s*X))
-        return [bx(f"wing{s}", a-.1 if s > 0 else a, b+.1 if s < 0 else b, -.2, 1.95, -.26, .26, AD, .12)]
-    body = grp("body", [bx("portal", -1.5, 1.5, -.3, 3.45, -.36, .36, AD, .2), *side(-1), *side(1),
-                        ball("lump1", [-1.15, 1.2, .2], [.55, .9, .4], AD, blend=.2), ball("lump2", [1.2, 2.5, -.2], [.55, .9, .4], AD, blend=.2),
+        return [bx(f"wing{s}", a-.1 if s > 0 else a, b+.1 if s < 0 else b, -.2, 1.95, -.27, .27, "#cfa87a", .25), bx(f"plinth{s}", a, b, -.1, .34, -.3, .3, "#b08a5f", .4, blend=.08)]
+    body = grp("body", [bx("portal", -1.5, 1.5, -.3, 3.45, -.36, .36, "#cfa87a", .28), *side(-1), *side(1),
+                        ball("lump1", [-1.15, 1.2, .2], [.55, .9, .4], "#cfa87a", blend=.2), ball("lump2", [1.2, 2.5, -.2], [.55, .9, .4], "#cfa87a", blend=.2),
                         bx("open", -.85, .85, -.5, 2.55, -1, 1, "#8a6546", .04, mode="sub", blend=.05),
-                        ground(), bx("ends", -X, X, -.1, 6, -2, 2, AD, 0, mode="intersect")])
+                        ground(), bx("ends", -X, X, -.1, 6, -2, 2, "#cfa87a", 0, mode="intersect")])
     timber = [bx("lintel", -1.22, 1.22, 2.53, 2.8, -.41, .41, "#7d5636", .15), bx("jamb1", -.9, -.76, 0, 2.54, -.2, .14, "#6d4e37", .2), bx("jamb2", .76, .9, 0, 2.54, -.2, .14, "#6d4e37", .2)]
     leaf = plank_leaf("leaf", .76-.74, -.1, 1.48, 2.4, seed=7)
-    door = [grp("swing", [grp("in", leaf, at=[-.76, 0, .1])], at=[.76, 0, -.1], rotate=[0, -68, 0])]
+    door = [grp("swing", [grp("in", leaf, at=[-.76, 0, .1])], at=[.76, 0, -.1], rotate=[0, -55, 0])]
     about = "Mass: an adobe portal higher than its two low wings, soft rounded edges. Cut: a square passage. Added: a heavy timber lintel, jambs, and one plank door leaf standing open. Wings end flat at x +-2.7 for the wall sockets."
     return about, tags("gate", ["adobe gateway", "pueblo gate", "courtyard gate", "mud brick gate", "entrance"], {"Adobe": M("adobe"), "Wood": M("log"), "Wood_door": M("pine")},
                        parts={"door": {"layers": ["Wood_door"], "joint": "hinge", "pivot": [.76, 0, -.1], "axis": [0, 1, 0]}}, sockets=walls2(X), setting=["town"]), \

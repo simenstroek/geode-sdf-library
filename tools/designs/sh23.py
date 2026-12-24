@@ -47,11 +47,10 @@ def slab(n, x, y0, y1, z, w, seed, t=.04, tilt=4, sag=.022, flakes=True):
     cx = rn.uniform(-.25, .25)*w; cl = rn.uniform(.3, .6)*h
     k.append(spl("crack", [(cx, -hh-.02, t/2, .018), (cx+rn.uniform(-.03, .03), -hh+cl*.5, t/2+.002, .014), (cx+rn.uniform(-.04, .04), -hh+cl, t/2+.004, .01)], BARK_D, mode="sub"))
     if flakes:
-        for i in range(2):
-            fw = w*rn.uniform(.22, .34); fh = h*rn.uniform(.3, .55); fx = (-1 if i else 1)*w*rn.uniform(.14, .26)
-            k.append(box(f"flake{i}", R([fx, rn.uniform(-hh+fh/2, hh-fh/2), t/2-sag*(2*fx/w)**2-.004]), R([fw, fh, .028]), c2, round=.45, rotate=[r4(rn.uniform(-5, -1)), r4(fx/w*25), r4(rn.uniform(-5, 5))]))
-        rx = rn.uniform(-.35, .35)*w
-        k.append(spl("furrow", [(rx, hh*.9, t/2-sag*(2*rx/w)**2+.004, .012), (rx+.02, 0, t/2-sag*(2*rx/w)**2+.006, .013), (rx-.015, -hh*.7, t/2-sag*(2*rx/w)**2+.004, .01)], BARK_D, mode="sub"))
+        for i, rx in enumerate((-w*rn.uniform(.18, .34), w*rn.uniform(.16, .34))):
+            zz = t/2-sag*(2*rx/w)**2; y_ = rn.uniform(-.2, .25)*h
+            k.append(spl(f"furrow{i}", [(rx, y_+h*.22, zz+.004, .011), (rx+rn.uniform(-.03, .03), y_, zz+.006, .012), (rx+rn.uniform(-.03, .03), y_-h*.24, zz+.004, .01)], BARK_D, mode="sub"))
+        k.append(box("plate", R([rn.uniform(-.12, .12)*w, rn.uniform(-.3, .1)*h, t/2-.012]), R([w*.34, h*.5, .03]), c, cone=.5, rotate=[-3, 0, r4(rn.uniform(-9, 9))]))
     return grp(n, k, at=R([x, (y0+y1)/2, z]), rotate=[r4(-tilt+rn.uniform(-1.2, 1.2)), r4(rn.uniform(-5, 5)), r4(rn.uniform(-2.5, 2.5))])
 
 def tier(n, x0, x1, y0, y1, z, seed, wmin=.24, wmax=.38, jag=.11, **k):
@@ -61,8 +60,9 @@ def tier(n, x0, x1, y0, y1, z, seed, wmin=.24, wmax=.38, jag=.11, **k):
     f = (x1-x0)/sum(ws); x = x0; out = []
     for i, w in enumerate(ws):
         w *= f
-        a = max(x0, x-.012); b = min(x1, x+w+.012)
+        a = max(x0, x+.001); b = min(x1, x+w-.001)
         out.append(slab(f"{n}{i}", (a+b)/2, y0+rn.uniform(-jag, jag*.6) if y0 > .1 else y0+rn.uniform(0, .04), y1-rn.uniform(0, .07), z+(i % 2)*.018+rn.uniform(-.006, .006), b-a, seed*31+i, **k))
+        if y0 > .1: out.append(box(f"{n}shade{i}", R([x+w/2, y0+rn.uniform(-.06, .01), z-.022]), R([w+.01, .075, .03]), BARK_D, rotate=[0, 0, r4(rn.uniform(-9, 9))]))
         x += w
     return grp(n, out)
 
@@ -76,9 +76,9 @@ def wall_bark():
     logs += [box("trim", [0, 1.5, 0], [3.0, 3.0, .6], POLE[0], mode="intersect")]
     bark = []
     for side, s0 in ((0, 0), (180, 20)):
-        rows = [tier("low", -1.27, 1.27, .03, 1.16, .150, s0+1, tilt=3.0, flakes=side == 0),
-                tier("mid", -1.30, 1.30, .98, 2.10, .174, s0+2, tilt=3.5, flakes=side == 0),
-                tier("top", -1.27, 1.27, 1.92, 2.99, .198, s0+3, tilt=3.5, flakes=side == 0)]
+        rows = [tier("low", -1.27, 1.27, .03, 1.16, .148, s0+1, tilt=3.0, flakes=side == 0),
+                tier("mid", -1.30, 1.30, .98, 2.10, .185, s0+2, tilt=3.5, flakes=side == 0),
+                tier("top", -1.27, 1.27, 1.92, 2.99, .222, s0+3, tilt=3.5, flakes=side == 0)]
         bark.append(grp(f"face{side}", rows, rotate=[0, side, 0]))
     bark.append(box("trim", [0, 1.5, 0], [2.8, 3.0, .8], BARK[0], mode="intersect"))
     about = ("Mass: horizontal poles stacked 3 m high, their pale sawn ends showing both sides of the covering. Added: on both faces three overlapping tiers of broad warped slabs of elm bark, 25 to 40 cm wide, uneven in thickness, with ragged notched feet, deep cracks and lifting flakes. Log ends flat at x +-1.5.")
@@ -114,10 +114,11 @@ def door_bark():
             tier("t2", -.49, .49, 1.18, 1.78, Z+.056, 73, .26, .36, .08, t=.034, tilt=2.5),
             grp("rear", [tier("b0", -.49, .49, .08, .95, .005, 74, .3, .46, .05, t=.028, flakes=False), tier("b1", -.49, .49, .86, 1.72, .012, 75, .3, .46, .06, t=.028, flakes=False)], at=[0, 0, Z-.045], rotate=[0, 180, 0])]
     # the peeled corner: a broad curl of bark turned out across the middle
-    flap.append(grp("peel", [box("sheet", [0, 0, 0], [.62, .34, .035], "#b07d55", round=.4),
-                             box("tip", [.33, .14, 0], [.36, .36, .2], INNER, rotate=[0, 0, 45], mode="sub"),
-                             box("foot_cut", [0, -.3, 0], [.9, .24, .2], INNER, rotate=[0, 0, 12], mode="sub")], at=[-.10, 1.02, Z+.135], rotate=[24, 0, 30]))
-    flap.append(spl("roll", [(-.40, .90, Z+.11, .022), (-.14, 1.00, Z+.165, .036), (.13, 1.19, Z+.15, .026), (.34, 1.40, Z+.09, .013)], "#c59a70"))
+    flap.append(grp("peel", [box("sheet", [0, 0, 0], [.48, .48, .032], "#b07d55", rotate=[0, 0, 45], round=.03),
+                             box("half", [0, .4, 0], [.9, .8, .2], INNER, mode="sub")], at=[0, 1.22, Z+.085], rotate=[-32, 0, 38]))
+    flap.append(spl("fold", [(-.27, 1.01, Z+.085, .026), (0, 1.22, Z+.095, .032), (.27, 1.43, Z+.085, .02)], "#c59a70"))
+    flap.append(spl("tear", [(.20, 1.37, Z+.09, .016), (.36, 1.60, Z+.085, .01)], BARK_D))
+    flap.append(floor(BARK_D))
     loops = []
     for i, x in enumerate((-.34, 0, .34)):
         loops.append(grp(f"loop{i}", [cyl("o", [0, 0, 0], .107, .048, ROPE, axis="x", round=.4), cyl("i", [0, 0, 0], .07, .2, ROPE, axis="x", mode="sub")], at=[x, 1.952, ZF+.02]))
@@ -131,16 +132,16 @@ def door_bark():
 def window_bark_flap():
     ZF = .23; wood = []
     for j, z in enumerate((ZF, -ZF)):
-        wood += [pole(f"lintel{j}", (-.74, 1.16, z), (.74, 1.17, z), .09, POLE[2-j], 20+j), pole(f"sill{j}", (-.72, .09, z), (.72, .085, z), .088, POLE[j], 22+j)]
-        for x in (-.755, .755): wood.append(cyl(f"endl{j}{x}", [x, 1.165, z], .062, .035, END, axis="x"))
-        for x in (-.735, .735): wood.append(cyl(f"ends{j}{x}", [x, .088, z], .06, .035, END, axis="x"))
+        wood += [rod(f"lintel{j}", (-.72, 1.16, z), (.72, 1.17, z), .09, POLE[2-j], .25), rod(f"sill{j}", (-.70, .09, z), (.70, .085, z), .088, POLE[j], .25)]
+        for x in (-.715, .715): wood.append(cyl(f"endl{j}{x}", [x, 1.165, z], .062, .035, END, axis="x"))
+        for x in (-.695, .695): wood.append(cyl(f"ends{j}{x}", [x, .088, z], .06, .035, END, axis="x"))
         for i, x in enumerate((-.53, .53)): wood.append(pole(f"post{i}{j}", (x, .09, z), (x, 1.15, z), .067, POLE[1+i], 24+i+j*2))
     for x in (-.50, .50): wood.append(bx(f"jamb{x}", x-.06, x+.06, .08, 1.14, -.25, .25, "#6b4c33", .12))
     wood += [bx("head", -.56, .56, 1.04, 1.17, -.25, .25, "#755438", .15), bx("cill", -.56, .56, .04, .16, -.25, .25, "#755438", .15), floor(POLE[0])]
     A = 44; hy, hz = 1.14, ZF+.11
-    sheet = grp("flap", [bx("back", -.46, .46, -.80, -.02, -.035, 0, BARK_D),
+    sheet = grp("flap", [bx("back", -.47, .47, -.89, -.02, -.035, .028, BARK_D),
                          tier("r1", -.50, .50, -.50, .02, .012, 33, .22, .32, .05, t=.03, tilt=2),
-                         tier("r0", -.50, .50, -.88, -.40, .038, 31, .22, .32, .06, t=.03, tilt=3)], at=[0, hy, hz], rotate=[-A, 0, 0])
+                         tier("r0", -.50, .50, -.82, -.40, .042, 35, .24, .34, .02, t=.03, tilt=3)], at=[0, hy, hz], rotate=[-A, 0, 0])
     def P(x, d, off=0.0): return (x, hy-d*cos(A)-off*sin(A), hz+d*sin(A)-off*cos(A))
     loops = []
     for i, x in enumerate((-.34, .34)):
@@ -163,16 +164,22 @@ def clods(n, rn, m, fx, c, size=(.12, .25)):
 def doorway_stone_low():
     rn = random.Random(45); A, Ad = AD, "#a57c55"; D = .42
     body = [bx("mass", -.90, .90, 0, 1.64, -D, D, A, .16),
-            ball("swell", [-.45, 1.56, 0], [.8, .32, .82], A, blend=.14), ball("swell2", [.44, 1.58, .02], [.72, .28, .80], A, blend=.14),
+            ball("swell", [-.45, 1.58, 0], [.8, .18, .82], A, blend=.1), ball("swell2", [.44, 1.59, .02], [.72, .16, .80], A, blend=.1),
             box("lean_l", [-1.17, 1.1, 0], [.5, 2.6, 1.2], A, rotate=[0, 0, -9], mode="sub", blend=.06), box("lean_r", [1.17, 1.1, 0], [.5, 2.6, 1.2], A, rotate=[0, 0, 9], mode="sub", blend=.06),
             box("lean_f", [0, 1.3, D+.23], [3, 2.6, .5], A, rotate=[-4, 0, 0], mode="sub", blend=.05), box("lean_b", [0, 1.3, -D-.23], [3, 2.6, .5], A, rotate=[4, 0, 0], mode="sub", blend=.05),
             floor(A), bx("hole", -.36, .36, -.2, 1.15, -.8, .8, Ad, .02, mode="sub", blend=.02)]
     for s in (1, -1):
-        body += clods(f"c{s}_", rn, 16, lambda: ((rn.choice([-1, 1])*rn.uniform(.45, .7), rn.uniform(.6, 1.45), s*(D-.04)), 2), [AD_L, A, "#c49668"])
-    body += clods("side", rn, 14, lambda: ((rn.choice([-1, 1])*(.80 - rn.uniform(0, .03)), rn.uniform(.6, 1.35), rn.uniform(-.3, .3)), 0), [AD_L, A, "#c49668"])
-    body += clods("top", rn, 10, lambda: ((rn.uniform(-.6, .6), 1.63, rn.uniform(-.3, .3)), 1), [AD_L, A])
+        body += clods(f"c{s}_", rn, 16, lambda: ((rn.choice([-1, 1])*rn.uniform(.45, .7), rn.uniform(.6, 1.45), s*(D-.04)), 2), [A])
+    body += clods("side", rn, 14, lambda: ((rn.choice([-1, 1])*(.80 - rn.uniform(0, .03)), rn.uniform(.6, 1.35), rn.uniform(-.3, .3)), 0), [A])
+    body += clods("top", rn, 10, lambda: ((rn.uniform(-.6, .6), 1.63, rn.uniform(-.3, .3)), 1), [A])
     for i, (x, y) in enumerate(((-.3, 1.50), (.12, 1.56), (.48, 1.42))):
         body.append(spl(f"crack{i}", [(x, y, D-.025, .013), (x+.04, y-.10, D-.015, .013), (x+.02, y-.19, D-.01, .01)], "#7d5a3b", mode="sub"))
+    for i in range(90):   # pocked hand plaster
+        s = rn.choice([-1, 1]); w = rn.uniform(.06, .17); h = w*rn.uniform(.45, .8)
+        if i % 3 == 0: p, sz = (s*(.90-rn.uniform(0, .02)-.0), rn.uniform(.65, 1.5), rn.uniform(-.34, .34)), (.05, h, w)
+        elif i % 3 == 1: p, sz = (rn.uniform(-.7, .7), 1.655, rn.uniform(-.36, .36)), (w, .05, h)
+        else: p, sz = (s*rn.uniform(.45, .72), rn.uniform(.8, 1.5), rn.choice([-1, 1])*(D-.005)), (w, h, .05)
+        body.append(ball(f"pock{i}", R(p), R(sz), "#b58c63", mode="sub", blend=.012))
     st = []; C = ["#c2a884", "#ab9272", "#cdb590", "#b69b7a"]
     def rock(n, x, y, z, sx, sy, sz):
         st.append(box(n, R([x, y, z]), R([sx, sy, sz]), C[rn.randrange(4)], round=.85, rotate=[r4(rn.uniform(-8, 8)), r4(rn.uniform(-10, 10)), r4(rn.uniform(-8, 8))]))
@@ -201,11 +208,11 @@ def doorway_stone_low():
 @design(NA+"walls/buttress_adobe")
 def buttress_adobe():
     rn = random.Random(51); A = AD; T = .25
-    k = [bx("back_x", -.98, .1, -.1, 2.02, -T, T, A, .14), bx("back_z", -T, T, -.1, 2.0, -.98, .1, A, .14)]
+    k = [bx("back_x", -1.02, .1, -.1, 1.86, -T, T, A, .14), bx("back_z", -T, T, -.1, 1.84, -1.02, .1, A, .14)]
     def butt(n, along):
-        ang = math.degrees(math.atan2(.40, 1.85))
-        sh = [bx("fin", -.1, 1.06, -.1, 1.86, -T-.02, T+.02, A, .14),
-              box("batter", [1.06+.4*cos(ang)-.02, .95, 0], [.8, 3.2, 1], A, rotate=[0, 0, r4(ang)], mode="sub", blend=.05)]
+        ang = math.degrees(math.atan2(.52, 1.7))
+        sh = [bx("fin", -.1, 1.14, -.1, 1.70, -T, T, A, .14),
+              box("batter", [1.14+.4*cos(ang)-.02, .95, 0], [.8, 3.2, 1], A, rotate=[0, 0, r4(ang)], mode="sub", blend=.05)]
         for s in (1, -1): sh.append(box(f"side{s}", [.6, 1.0, s*(T+.19)], [1.6, 3.0, .3], A, rotate=[r4(-2.6*s), 0, 0], mode="sub", blend=.03))
         return grp(n, sh, rotate=[0, along, 0], blend=.02)
     k += [butt("butt_x", 0), butt("butt_z", -90)]
@@ -213,6 +220,10 @@ def buttress_adobe():
     k += clods("cz", rn, 9, lambda: ((T-.035, rn.uniform(.2, 1.6), rn.uniform(.1, .65)), 0), [A], (.14, .28))
     k += clods("bx", rn, 8, lambda: ((rn.uniform(-.85, -.3), rn.uniform(.3, 1.8), rn.choice([-1, 1])*(T-.025)), 2), [A], (.14, .28))
     k += clods("bz", rn, 8, lambda: ((rn.choice([-1, 1])*(T-.025), rn.uniform(.3, 1.8), rn.uniform(-.85, -.3)), 0), [A], (.14, .28))
+    for i in range(72):
+        w = rn.uniform(.12, .28); h = w*rn.uniform(.5, .9); y = rn.uniform(.15, 1.6); g = i % 6; u = rn.uniform(.44, .62); v = rn.uniform(.3, .95)
+        p, sz = [((u, y, T+.022), (w, h, .06)), ((T+.022, y, u), (.06, h, w)), ((-v, y, T+.022), (w, h, .06)), ((-v, y, -T-.012), (w, h, .06)), ((T+.022, y, -v), (.06, h, w)), ((-T-.012, y, -v), (.06, h, w))][g]
+        k.append(ball(f"pock{i}", R(p), R(sz), "#bd9068", mode="sub", blend=.04))
     for i, (x, y) in enumerate(((.3, 1.3), (.55, .45))):
         k.append(spl(f"crack{i}", [(x, y, T+.008, .013), (x+.05, y-.12, T+.012, .013), (x+.02, y-.24, T+.01, .01)], "#8a6240", mode="sub"))
     k.append(floor(A))
@@ -249,7 +260,7 @@ def ruin_corner():
     mud = [bx("back", -1.60, 1.75, -.1, 1.50, -1.66, -1.30, A, .14), bx("bench", -.55, 1.75, -.1, .48, -1.36, -.82, A, .16, blend=.03),
            bx("bench_l", -1.42, -.90, -.1, .46, -1.36, -.45, A, .16), bx("bench_b", -1.42, -.5, -.1, .47, -1.36, -.86, A, .16, blend=.02)]
     mud += clods("c", rn, 14, lambda: ((rn.uniform(-1.2, 1.5), rn.uniform(.65, 1.35), -1.31), 2), [A], (.18, .34))
-    mud += clods("t", rn, 8, lambda: ((rn.uniform(-1.3, 1.5), 1.49, -1.48), 1), [AD_L], (.18, .3))
+    mud += clods("t", rn, 8, lambda: ((rn.uniform(-1.3, 1.5), 1.49, -1.48), 1), [A], (.18, .3))
     mud.append(spl("crack", [(.6, 1.45, -1.295, .014), (.68, 1.15, -1.292, .015), (.62, .9, -1.295, .01)], "#8a6240", mode="sub"))
     mud.append(floor(A))
     rubble = []
@@ -299,7 +310,7 @@ def well_adobe():
     drum = [lathe("drum", [0, .41, 0], prof, A), cyl("bore", [0, .55, 0], .55, .9, "#7a5538", mode="sub", round=.06)]
     for i in range(20):
         an = i*18+rn.uniform(-7, 7); y = rn.uniform(.1, .62); rr = .745
-        drum.append(ball(f"clod{i}", R([rr*sin(an), y, rr*cos(an)]), R([rn.uniform(.18, .3), rn.uniform(.1, .17), .07]), [A, AD_L][i % 2], rotate=[0, r4(an), 0], blend=.02))
+        drum.append(ball(f"clod{i}", R([rr*sin(an), y, rr*cos(an)]), R([rn.uniform(.18, .3), rn.uniform(.1, .17), .07]), A, rotate=[0, r4(an), 0], blend=.02))
     drum.append(spl("crack", [(.30, .66, .735, .014), (.34, .46, .72, .014), (.30, .30, .715, .011)], "#8a6240", mode="sub"))
     drum.append(floor(A))
     wood, cord = [], []
@@ -325,7 +336,7 @@ def seat_terrace_adobe():
     k = [bx("back", -W, W, -.1, 1.66, -.90, -.40, A, .14), bx("mid", -W-.0, W, -.1, .86, -.50, .22, A, .10, blend=.02), bx("low", -W, W, -.1, .43, .12, .90, A, .16, blend=.02)]
     for nm, y, z, m in (("a", .43, .55, 9), ("b", .86, -.09, 9), ("c", 1.65, -.65, 9)):
         xs = iter([-1.3+2.6*(i+rn.uniform(.2, .8))/m for i in range(m)])
-        k += clods(nm, rn, m, lambda: ((next(xs), y-.022, z+rn.uniform(-.14, .14)), 1), [AD_L], (.22, .4))
+        k += clods(nm, rn, m, lambda: ((next(xs), y-.022, z+rn.uniform(-.14, .14)), 1), [A], (.22, .4))
     for nm, y, z in (("fa", .22, .875), ("fb", .65, .195), ("fc", 1.2, -.425)):
         k += clods(nm, rn, 7, lambda: ((rn.uniform(-1.3, 1.3), y+rn.uniform(-.1, .1), z), 2), [A], (.2, .36))
     for i, (x, y, z) in enumerate(((-.8, .80, .222), (.6, .38, .895), (1.1, 1.0, -.398))):
@@ -435,7 +446,7 @@ def roof_section(c=TILE, c2=TILE_L, cd=TILE_D, ma="roof_tile"):
 @design(CH+"roofs/roof_grey_tile")
 def roof_grey_tile():
     about = ("Mass: a concave roof slope 3 m wide. Repeats: ten rows of half-round tile at a .3 m pitch over flat pan tiles, round petal end discs, pointed drip tiles between them, a stacked ridge at the back, rafters beneath. Ends cut flat at x +-1.5 (half a drip each end) so that copies set 3 m apart run on.")
-    return about, tags("roof", ["tiled roof", "grey tile roof", "chinese roof", "roof section", "eaves"], "roof", {"Tile": M("roof_tile"), "Wood": M("lumber")}, setting=["home", "town"], style=["eastern"]), roof_section()
+    return about, tags("roof", ["tiled roof", "grey tile roof", "chinese roof", "roof section", "eaves"], "roof", {"Tile": M("roof_tile"), "Wood": M("lumber")}, setting=["home", "town"]), roof_section()
 
 def coping(n, y0, hd, rise, pitch=.2, L_=3.0, c=TILE, c2=TILE_L, cd=TILE_D):
     """Small two-slope tiled cap on a wall: eaves at y0, half depth hd, ridge y0+rise. Repeats along x."""
@@ -457,7 +468,7 @@ def wall_brick_grey():
                              box("dj", [0, 2.835, 0], [.014, .075, .6], MORTAR, mode="sub", repeat=lin(8, 1, 1, .375, 0, 0))])]
     stone = [blocks("foot", -1.5, 1.5, 0, .42, .48)]
     about = ("Mass: a grey brick wall 3 m long, 3 m high, .4 thick. Cut: tight mortar joints in running bond, both faces. Added: a foot of dressed stone blocks and a three-step brick cornice. Ends flat and square at x +-1.5 with half joints, so copies run on.")
-    return about, tags("wall", ["brick wall", "grey brick wall", "chinese wall", "courtyard wall", "city wall"], "ground", {"Brick": M("brick"), "Stone": M("granite")}, sockets=walls(), setting=["town", "home"], style=["eastern"]), [L("Brick", brick, .9), L("Stone", stone, .85)]
+    return about, tags("wall", ["brick wall", "grey brick wall", "chinese wall", "courtyard wall", "city wall"], "ground", {"Brick": M("brick"), "Stone": M("granite")}, sockets=walls(), setting=["town", "home"]), [L("Brick", brick, .9), L("Stone", stone, .85)]
 
 @design(CH+"walls/wall_plaster_tiled")
 def wall_plaster_tiled():
@@ -467,7 +478,7 @@ def wall_plaster_tiled():
     stone = [blocks("foot", -1.5, 1.5, 0, .30, .48)]
     tile = [coping("coping", 2.64, .36, .19)]
     about = ("Mass: a white lime-plastered garden wall on a brick plinth and stone foot. Added: a brick frieze and a two-slope grey tile coping with ridge, end discs and drip tiles. 3 m long, 3 m high; ends flat at x +-1.5 so copies run on.")
-    return about, tags("wall", ["garden wall", "white wall", "tiled wall", "chinese wall", "courtyard wall"], "ground", {"Plaster": M("plaster"), "Brick": M("brick"), "Stone": M("granite"), "Tile": M("roof_tile")}, sockets=walls(), setting=["home", "town"], style=["eastern"]), \
+    return about, tags("wall", ["garden wall", "white wall", "tiled wall", "chinese wall", "courtyard wall"], "ground", {"Plaster": M("plaster"), "Brick": M("brick"), "Stone": M("granite"), "Tile": M("roof_tile")}, sockets=walls(), setting=["home", "town"]), \
         [L("Plaster", white, .95), L("Brick", brick, .9), L("Stone", stone, .85), L("Tile", tile, .55)]
 
 @design(CH+"walls/wall_timber_red")
@@ -494,7 +505,7 @@ def wall_timber_red():
     gilt = [grp("studs", [cyl(f"s{y}", [0, y, .145], .028, .12, GOLD, axis="z", round=.3, repeat=lin(4, 1, 1, .75, 0, 0), mirror="z") for y in (1.08, 2.56)])]
     stone = [blocks("foot", -1.5, 1.5, 0, .17, .46, lens=(.75, .75, .75, .75), rd=.1)]
     about = ("Mass: a red lacquered timber wall between square posts. Cut: framed skirting and frieze panels. Repeats: four bays with a square lattice over paper. Added: gilt studs, a stone sill. Half posts at x +-1.5, so copies run on.")
-    return about, tags("wall", ["red wall", "timber wall", "lattice wall", "chinese wall", "wooden screen wall"], "ground", {"Wood": M("lumber", finish=["lacquered"]), "Paper": M("paper"), "Gilt": M("gold"), "Stone": M("granite")}, sockets=walls(), setting=["home", "town"], style=["eastern"]), \
+    return about, tags("wall", ["red wall", "timber wall", "lattice wall", "chinese wall", "wooden screen wall"], "ground", {"Wood": M("lumber", finish=["lacquered"]), "Paper": M("paper"), "Gilt": M("gold"), "Stone": M("granite")}, sockets=walls(), setting=["home", "town"]), \
         [L("Wood", w, .3), L("Paper", paper, .9), L("Gilt", gilt, .3, .8), L("Stone", stone, .85)]
 
 @design(CH+"walls/wall_rammed_earth")
@@ -530,7 +541,7 @@ def wall_rammed_earth():
     cap += [cyl("ridge", [0, 2.915, 0], .09, 3.0, ST[1], axis="x"), cyl("binder", [0, 2.915, 0], .102, .05, "#8a6c40", axis="x", repeat=None) if False else box("ties", [0, 2.955, 0], [.035, .09, .2], "#7b5b33", repeat=lin(8, 1, 1, .375, 0, 0)),
             box("ends", [0, 2.8, 0], [3.0, 1.0, 1.0], ST[0], mode="intersect")]
     about = ("Mass: a rammed earth wall on a foot of rounded field stones. Cut: wavy lift lines of the tamped layers, pebble pits and putlog holes. Added: a ragged straw thatch cap with a ridge roll. 3 m long, ends flat at x +-1.5.")
-    return about, tags("wall", ["rammed earth wall", "mud wall", "thatched wall", "village wall", "clay wall"], "ground", {"Earth": M("soil"), "Stone": M("granite"), "Straw": M("straw")}, sockets=walls(), setting=["farm", "home"], style=["eastern"]), \
+    return about, tags("wall", ["rammed earth wall", "mud wall", "thatched wall", "village wall", "clay wall"], "ground", {"Earth": M("soil"), "Stone": M("granite"), "Straw": M("straw")}, sockets=walls(), setting=["farm", "home"]), \
         [L("Earth", earth, .97), L("Stone", stone, .9), L("Straw", cap, .95)]
 
 @design(CH+"posts/post_corner_chinese")
@@ -562,7 +573,7 @@ def post_corner_chinese():
         cap.append(grp(f"side{f}", side, rotate=[0, 90*f, 0]))
     cap += [bx("seat", -.15, .15, 2.96, 3.03, -.15, .15, TILE_L, .2), ball("finial", [0, 3.065, 0], [.17, .12, .17], TILE), ball("tip", [0, 3.115, 0], [.07, .08, .07], TILE_L)]
     about = ("Mass: a square brick pier .85 wide on a panelled stone foot, a three-step brick cornice and a tiled four-slope cap with hips, end discs and a knob. 3.15 m: a little higher than the walls, wide enough to hide the corner notch.")
-    return about, tags("post", ["corner post", "brick pier", "gate pier", "chinese pillar", "wall pillar"], "ground", {"Brick": M("brick"), "Stone": M("granite"), "Tile": M("roof_tile")}, sockets={"post": {"joins": "wall", "at": [0, 0, 0]}}, setting=["town", "home"], style=["eastern"]), \
+    return about, tags("post", ["corner post", "brick pier", "gate pier", "chinese pillar", "wall pillar"], "ground", {"Brick": M("brick"), "Stone": M("granite"), "Tile": M("roof_tile")}, sockets={"post": {"joins": "wall", "at": [0, 0, 0]}}, setting=["town", "home"]), \
         [L("Brick", brick, .9), L("Stone", stone, .85), L("Tile", cap, .55)]
 
 def column(h=3.4, r=.21, c=LAC, base_h=.34, gold=True):
@@ -587,7 +598,7 @@ def column(h=3.4, r=.21, c=LAC, base_h=.34, gold=True):
 def column_red():
     stone, wood, gilt = column()
     about = ("Mass: a 3.4 m lacquered timber column, tapering a little, on a white marble drum with a bead ring and boss studs over a square granite plinth. Added: a gilt band with lozenges and rings below the flat top. Centred on the axis.")
-    return about, tags("column", ["red column", "red pillar", "chinese column", "temple column", "lacquered post"], "ground", {"Stone": M("granite"), "Wood": M("lumber", finish=["lacquered"]), "Gilt": M("gold")}, setting=["temple", "town"], style=["eastern"]), \
+    return about, tags("column", ["red column", "red pillar", "chinese column", "temple column", "lacquered post"], "ground", {"Stone": M("granite"), "Wood": M("lumber", finish=["lacquered"]), "Gilt": M("gold")}, setting=["temple", "town"]), \
         [L("Stone", stone, .6), L("Wood", wood, .25), L("Gilt", gilt, .3, .8)]
 
 @design(CH+"orders/base_lotus")
@@ -596,17 +607,19 @@ def base_lotus():
     prof = [[.31, 0], [.345, .015], [.345, .085], [.31, .10], [.30, .17], [.235, .215], [.25, .245], [.31, .30], [.34, .37], [.325, .44], [.27, .50], [.262, .545], [.30, .555], [.305, .62], [.295, .63]]
     body = [lathe("body", [0, .315, 0], [[r_, y-.315] for r_, y in prof], C)]
     def petal(n, w, h, tip):
-        # front faces +z; a raised rim round a sunk field with a swelling heart inside
-        return [ball("leaf", [0, 0, 0], [w, h, .085], C), ball("point", [0, tip*h*.40, .008], [w*.3, h*.36, .06], C),
-                ball("sunk", [0, -tip*h*.02, .062], [w*.70, h*.74, .075], D, mode="sub"),
-                ball("heart", [0, -tip*h*.06, .012], [w*.46, h*.54, .058], Lt), box("nick", [0, tip*h*.24, .045], [.010, h*.2, .04], D, mode="sub")]
-    body.append(grp("upper", [grp("p", petal("u", .148, .215, -1), rotate=[4, 0, 0])], at=[0, .375, 0], repeat=rad(14, .322)))
+        # front faces +z: a broad U-shaped leaf packed against its neighbours, a groove round a swelling heart, lobes at the fixed end
+        u = -tip
+        def heart(nm, g, z, d, col, **k):
+            return grp(nm, [ball("l", [-w*.13*g, u*h*.12, 0], [w*.40*g, h*.44*g, d], col), ball("r", [w*.13*g, u*h*.12, 0], [w*.40*g, h*.44*g, d], col, blend=.008),
+                            ball("v", [0, -u*h*.08, 0], [w*.40*g, h*.56*g, d], col, blend=.022)], at=[0, 0, z], **k)
+        return [box("leaf", [0, 0, 0], [w, h, .07], C, round=.92), heart("groove", 1.38, .040, .05, D, mode="sub"), heart("heart", 1.0, .022, .056, Lt)]
+    body.append(grp("upper", [grp("p", petal("u", .146, .215, -1), rotate=[4, 0, 0])], at=[0, .375, 0], repeat=rad(14, .322)))
     body.append(grp("upper_between", [ball("tip", [0, 0, 0], [.055, .10, .05], D)], at=[0, .45, 0], rotate=[0, r4(180/14), 0], repeat=rad(14, .31)))
-    body.append(grp("lower", [grp("p", petal("l", .132, .135, 1), rotate=[-36, 0, 0])], at=[0, .15, 0], repeat=rad(16, .295)))
+    body.append(grp("lower", [grp("p", petal("l", .118, .14, 1), rotate=[-36, 0, 0])], at=[0, .15, 0], repeat=rad(16, .295)))
     body.append(ball("bead", [0, .522, 0], [.042, .042, .042], Lt, repeat=rad(40, .268)))
     body += [cyl("bead_top", [0, .552, 0], .292, .022, C, round=.5), cyl("foot_nick", [0, 0, 0], .03, .03, D, mode="sub", repeat=rad(24, .342)), floor(C, 2)]
     about = ("Mass: a turned marble drum: foot ring, waist, swelling belly and flat seat. Carved: a lower ring of 16 down-turned lotus petals and an upper ring of 14 large petals, each a raised rim round a sunk field and swelling heart, a bead band under the seat.")
-    return about, tags("column_base", ["lotus base", "lotus pedestal", "pillar base", "stone drum base", "lotus stand"], "ground", {"Marble": M("marble", finish=["carved"])}, setting=["temple"], style=["eastern"]), [L("Marble", body, .45)]
+    return about, tags("column_base", ["lotus base", "lotus pedestal", "pillar base", "stone drum base", "lotus stand"], "ground", {"Marble": M("marble", finish=["carved"])}, setting=["temple"]), [L("Marble", body, .45)]
 
 @design(CH+"orders/base_square_carved")
 def base_square_carved():
@@ -631,7 +644,7 @@ def base_square_carved():
         body.append(grp(f"face{f}", face+hem+[drape, ball("tassel", [0, .655, .185], [.04, .055, .03], Lt)], rotate=[0, 90*f, 0]))
     body.append(box("top_trim", [0, 0, 0], [1, 1.63, 1], C, mode="intersect"))
     about = ("Mass: a marble base in three stages: a square block, a thick rounded moulding and a plain square seat. Cut: a sunk panel on each face, carved with our own mirrored scrolls and a bud. Added: a scalloped cloth point and tassel hanging on each face of the upper block.")
-    return about, tags("column_base", ["carved plinth", "square column base", "stone pedestal", "pillar base", "marble block"], "ground", {"Marble": M("marble", finish=["carved"])}, setting=["temple", "town"], style=["eastern"]), [L("Marble", body, .45)]
+    return about, tags("column_base", ["carved plinth", "square column base", "stone pedestal", "pillar base", "marble block"], "ground", {"Marble": M("marble", finish=["carved"])}, setting=["temple", "town"]), [L("Marble", body, .45)]
 
 @design(CH+"roofs/tile_tong")
 def tile_tong():
@@ -642,7 +655,7 @@ def tile_tong():
             box("cut", [0, -.5, 0], [1, 1, 1], OCH_D, mode="sub"),
             spl("line", [(-.085, .06, -.02, .01), (0, .103, -.02, .01), (.085, .06, -.02, .01)], OCH_D, mode="sub")]
     about = ("Mass: a half-round glazed cover tile: a thick arched shell standing on its two edges, the back third stepped in to slide under the next tile, a rolled lip at the front.")
-    return about, tags("tile", ["roof tile", "glazed tile", "barrel tile", "half round tile", "chinese tile"], "ground", {"Tile": M("roof_tile", finish=["glazed"])}, setting=["home"], style=["eastern"]), [L("Tile", [grp("tile", body)], .25)]
+    return about, tags("tile", ["roof tile", "glazed tile", "barrel tile", "half round tile", "chinese tile"], "ground", {"Tile": M("roof_tile", finish=["glazed"])}, setting=["home"]), [L("Tile", [grp("tile", body)], .25)]
 
 @design(CH+"roofs/tile_end_dragon")
 def tile_end_dragon():
@@ -650,8 +663,8 @@ def tile_end_dragon():
     cy = .2; zf = .024
     body = [cyl("disc", [0, cy, 0], .20, .06, C, axis="z", round=.06), cyl("field", [0, cy, .04], .162, .036, F, axis="z", mode="sub")]
     zf = .026
-    body += [grp("rim_joints", [box("j", [0, 0, .03], [.007, .04, .02], F)], at=[0, cy, 0], repeat=rad(16, .182, "z"), mode="sub")]
-    def sp(n, pts, c=Hi, blend=0): return spl(n, [(x, y+cy, z, r) for x, y, z, r in pts], c, blend)
+    body += [grp("rim_joints", [box("j", [0, 0, .03], [.004, .04, .012], F)], at=[0, cy, 0], repeat=rad(16, .182, "z"), mode="sub")]
+    def sp(n, pts, c=Hi, blend=0): return spl(n, [(x, y+cy, z, max(.01, r*(.74 if n == "body" else 1))) for x, y, z, r in pts], c, blend)
     z = .028
     body += [sp("body", [(-.028, .062, z, .022), (.035, .040, z+.004, .025), (.092, .005, z+.004, .027), (.055, -.036, z+.004, .027), (-.020, -.028, z+.004, .026),
                          (-.085, -.054, z+.004, .025), (-.072, -.105, z, .022), (.000, -.120, z, .019), (.070, -.102, z, .015), (.112, -.065, z-.002, .011), (.135, -.030, z-.004, .01)])]
@@ -659,11 +672,13 @@ def tile_end_dragon():
     spine = [(.02, .070), (.066, .048), (.110, .022), (.120, -.012), (.03, -.004), (-.05, -.008), (-.11, -.04), (-.107, -.09)]
     body += [ball(f"spine{i}", [x, y+cy, z+.006], [.022, .022, .022], C) for i, (x, y) in enumerate(spine)]
     for i, (x, y, a) in enumerate(((.035, .040, 60), (.075, .022, 40), (.088, -.012, -50), (.02, -.033, 80), (-.05, -.040, 65), (-.082, -.078, 0), (-.035, -.113, 70), (.035, -.112, 100))):
-        body.append(box(f"scale{i}", [x, y+cy, z+.028], [.006, .045, .012], F, rotate=[0, 0, a], mode="sub"))
+        for j, (off, turn) in enumerate(((.007, 40), (-.007, -40))):
+            an = math.radians(a)
+            body.append(box(f"scale{i}_{j}", [r4(x-off*math.cos(an)), r4(y+cy-off*math.sin(an)), z+.026], [.0035, .018, .012], F, rotate=[0, 0, a+turn], mode="sub"))
     # head, facing out, at the top
     hx, hy = -.030, .082
     body += [ball("skull", [hx, hy+cy, .035], [.072, .066, .055], Hi), ball("snout", [hx, hy+cy-.028, .05], [.060, .036, .044], Hi, blend=.008),
-             ball("brow", [hx+.021, hy+cy+.012, .058], [.033, .018, .022], C, mirror=None), ball("brow2", [hx-.021, hy+cy+.012, .058], [.033, .018, .022], C),
+             ball("brow", [hx+.021, hy+cy+.012, .058], [.033, .018, .022], C), ball("brow2", [hx-.021, hy+cy+.012, .058], [.033, .018, .022], C),
              ball("eye", [hx+.018, hy+cy-.001, .061], [.018, .018, .016], "#f0c568"), ball("eye2", [hx-.018, hy+cy-.001, .061], [.018, .018, .016], "#f0c568"),
              box("mouth", [hx, hy+cy-.033, .075], [.042, .007, .02], F, mode="sub")]
     for s in (1, -1):
@@ -679,12 +694,12 @@ def tile_end_dragon():
         for j, da in enumerate((-.8, 0, .8)):
             body.append(sp(f"claw{i}{j}", [(e[0], e[1], .03, .01), (e[0]+.028*math.cos(an+da), e[1]+.028*math.sin(an+da), .026, .01)]))
     body.append(ball("pearl", [.112, cy+.030-.082, .032], [.001, .001, .001], Hi) if False else ball("pearl", [-.128, cy+.064, .03], [.038, .038, .038], "#f0c568"))
-    for i, (x, y, s) in enumerate(((-.128, -.010, 1), (.125, .085, -1), (-.035, -.135, 1), (.11, -.11, -1), (-.075, .128, 1))):
+    for i, (x, y, s) in enumerate(((-.128, -.010, 1), (.125, .085, -1), (.11, -.11, -1))):
         pts = [(x+s*.030, y-.012), (x+s*.006, y-.022), (x-s*.016, y-.004), (x-s*.006, y+.016), (x+s*.011, y+.008)]
         body.append(sp(f"cloud{i}", [(u, v, .022, .01) for u, v in pts], C))
     body.append(floor(C, 1.0))
     about = ("Mass: a thick glazed disc with a raised jointed rim and sunk field, standing on its edge. Deep relief of our own: a coiling S-shaped dragon with scales and spine beads, a full face with horns, mane and whiskers, four three-clawed legs, a pearl and cloud curls. Modelled 2 times life size.")
-    return about, tags("tile_end", ["dragon tile", "eave tile", "roof tile end", "dragon medallion", "chinese plaque"], "surface", {"Tile": M("roof_tile", finish=["glazed"])}, scale=2, setting=["temple"], style=["eastern"]), [L("Tile", body, .28)]
+    return about, tags("tile_end", ["dragon tile", "eave tile", "roof tile end", "dragon medallion", "chinese plaque"], "surface", {"Tile": M("roof_tile", finish=["glazed"])}, scale=2, setting=["temple"]), [L("Tile", body, .28)]
 
 
 def main(args):
