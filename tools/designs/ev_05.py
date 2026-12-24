@@ -103,7 +103,9 @@ def turkey():
                 beak=("cone", .085, .038, "#d9b36a"), legs=dict(x=.12, z=.03, r=.038, c="#c58a76", top=.35), wing=(.235, .52, -.03, .10, .29, .40, 16, br2), tail=fan, skin=skin, eye=None,
                 extra_eyes=eyes([ball("h", [0, hy, hz], [.15]*3, sk)], (0, hy, hz), 55, 12, .022, .3), meat="poultry")
 def small(is_, aka, about, dim, c, wc, beakc, tailc, legc="#8a5f45", fork=.0, more=(), **k):
-    tail = [feathers(f"tail{s}", [(s*.025, .50, -.18, .055), (s*(.045+fork), .53, -.42, .034), (s*(.06+fork*2), .55, -.57, .014)], tailc) for s in (1, -1)]
+    # one flat closed tail: three blades that overlap, the outer two longer, so the end is slightly notched
+    blades = [B("mid", (0, 0, -.175), (.085, .042, .36), tailc, .015), B("side", (.052+fork, 0, -.20), (.085, .040, .42+fork*2), tailc, .015, **M)]
+    tail = [grp("tail", blades, at=[0, .49, -.15], rotate=[11, 0, 0], blend=.02)]
     return bird(is_, aka, about, dim, c, [(.45, .09, .185), (.43, -.04, .20), (.47, -.19, .11)], (.68, .13, .155), beak=("cone", .075, .045, beakc),
                 legs=dict(x=.09, z=.02, r=.019, c=legc, top=.30, toe=.10), wing=(.175, .47, -.08, .070, .18, .36, -4, wc), tail=tail, more=more, eye=(55, 8, .17), setting=("garden",), **k)
 def songbird():

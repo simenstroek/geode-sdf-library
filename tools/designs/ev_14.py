@@ -74,13 +74,10 @@ def star():
     return thing("star", ["gold star", "star shape"], "Fat golden five-point star with a raised inner star.", [("Gold", "gold", s)])
 
 def heart():
-    c = "#e8243c"; a = .16; k = a/(2*2**.5); cy = a/2**.5
-    def layer(n, o, d):
-        q = a-o
-        return grp(n, [grp("lobes", [cyl("l", [k, cy+k+.002, 0], a/2-o, d, c, axis="z", round=.2)], mirror="x"),
-                       box("v", [0, cy+.707*o+.002, 0], [q, q, d], c, rotate=[0, 0, 45], round=.08)], blend=.01)
-    s = [layer("edge", 0, .065), layer("swell", .014, .095), layer("crown", .032, .12),
-         ball("shine", [-.078, .195, .058], [.026, .046, .016], "#ff9aa6", rotate=[0, 0, -35])]
+    c = "#e8243c"
+    half = [(.004, .022, 0, .02), (.028, .075, 0, .045), (.056, .14, 0, .065), (.072, .19, 0, .072)]
+    s = [spl("right", half, c, .02), spl("left", [(-x, y, z, r) for x, y, z, r in half], c, .02), ball("join", [0, .125, 0], [.11, .12, .125], c, blend=.03),
+         ball("shine", [-.082, .215, .065], [.028, .044, .016], "#ff9aa6", rotate=[0, 0, -35])]
     return thing("heart", ["love heart", "valentine"], "Puffy glossy red heart standing on its point.", [("Enamel", "enamel", s)])
 
 def crown():
@@ -123,14 +120,14 @@ def sneaker():
     up = [ball("toe", [0, .05, .08], [.105, .07, .13], red), span("mid", -.051, .051, .03, .085, -.09, .08, red, round=.5, blend=.015), ball("heel", [0, .068, -.085], [.104, .10, .11], red, blend=.015),
           span("level", -.2, .2, -.1, .034, -.3, .3, red, mode="sub"), S("cylinder", "mouth", [0, .12, -.078], [.066, .08, .09], "#5a1210", mode="sub"),
           ring_("collar", -.078, .098, .114, .043, .032, white),
-          box("stripe", [.052, .06, -.03], [.008, .016, .10], white, rotate=[14, 0, 0], mirror="x"), box("tongue", [0, .1, -.012], [.05, .016, .06], red, rotate=[20, 0, 0], round=.4)]
+          cyl("patch", [.05, .07, -.072], .021, .009, white, axis="x", mirror="x", round=.2), box("tongue", [0, .1, -.012], [.05, .016, .06], red, rotate=[20, 0, 0], round=.4)]
     so = [grp("sole", [S("cylinder", "toe", [0, 0.019, 0.085], [0.114, 0.038, 0.134], white, round=.2), S("cylinder", "heel", [0, 0.019, -0.093], [0.102, 0.038, 0.112], white, round=.2), span("mid", -0.051, 0.051, 0, 0.038, -0.088, 0.095, white)]), span("line", -.1, .1, .016, .022, -.2, .2, "#8d959d", mode="seam", blend=.004),
           ball("cap", [0, .038, .115], [.095, .045, .07], white)]
     la = []
     for i, (y, z) in enumerate(((.113, -.012), (.101, .018), (.090, .048), (.084, .075))):
         la += [rod(f"x{i}", [-.03, y-.004, z-.008], [.03, y, z+.01], .0055, white), rod(f"y{i}", [.03, y-.004, z-.008], [-.03, y, z+.01], .0055, white)]
     la += [rod("bow", [0, .114, -.012], [s*.04, .122, -.028], .0055, white) for s in (1, -1)]
-    return thing("sneaker", ["shoe", "trainer", "running shoe"], "Red lace-up sneaker with a thick white sole, toe cap and side stripes.",
+    return thing("sneaker", ["shoe", "trainer", "running shoe"], "Red lace-up sneaker with a thick white sole, toe cap and a round ankle patch.",
                  [("Canvas", "canvas", up), ("Rubber_sole", "rubber", so), ("Cotton_laces", "cotton", la)])
 
 TYPES = {f.__name__: f for f in (cardboard_box, gift_box, bone, potted_flower, camping_tent, star, heart, crown, baseball_cap, boot, sneaker)}
