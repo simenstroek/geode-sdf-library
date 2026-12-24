@@ -14,6 +14,7 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Anything goes: modern-day and everyday objects, food, plants, whole vehicles and whole buildings, weapons and armour, as well as kit pieces and parts.
 - An asset that belongs to no culture goes in a themed pack of its own (such as `everyday`, `food`, `vehicles`, `nature`). The pack name is what goes in `culture` in `types.json`.
 - No living people or animals. Only statues, carvings, masks, toys and models of them, clearly made of stone, wood, metal, clay or the like (user, 24 Dec 2026). The few living ones already in the library stay for now.
+  Exception (user, 24 Dec 2026, evening): the pets, farm and zoo animals of `everyday/` are lifelike standing or sitting figures in their natural coat and colours, or toys. Never call them taxidermy. See `_brief/EVERYDAY.md`.
 - Thin things (leaves, flags, cables) are fine as subjects, but build them chunky: nothing thinner than about 2% of the longest side.
 - No reskins: an asset is not a recoloured copy of another.
 - Native peoples (Native American, Maori, First Nations): carved figures, masks and crest-style designs are fine, after the reference sheets (user, 23 Dec 2026). Do not copy one particular real work. Ancient cultures and major religions: symbols are fine.
