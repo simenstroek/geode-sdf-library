@@ -418,10 +418,141 @@ def strigils():
             [L("Bronze", ring_+[a, b, flask], .3, 1)])
 
 
+# ---------------------------------------------------------------- round 3: one thing per asset
+PARCH, ROPE, TAGC = "#d9c79c", "#8c6c3c", "#cdb983"
+
+
+@design("containers/bottle_glass_square", 3)
+def bottle_square():
+    w, h = .15, .31
+    sh = [box("body", [0, h/2, 0], [w, h, w], GLASS, round=.16),
+          turned("neck", [(.062, h-.015), (.044, h+.018), (.035, h+.04), (.034, h+.082)], GLASS, blend=.02),
+          torus("lip", [0, h+.082, 0], .042, .017, GLASS, blend=.006),
+          cyl("bore", [0, h+.05, 0], .022, .14, GLASS_D, mode="sub"),
+          box("inside", [0, h/2+.008, 0], [w-.026, h-.028, w-.026], GLASS_D, round=.16, mode="sub")]
+    return ("Mass: square body. Cut: hollow with thin walls. Added: short neck blended on, thick rolled lip.",
+            T("bottle", ["square bottle", "glass bottle", "flask", "vial"], {"Glass": {"material": "clear_glass"}}, mount="surface", setting=("home", "shop"), scale=2),
+            [L("Glass", sh, .08)])
+
+
+@design("containers/bottle_glass_round", 1)
+def bottle_round():
+    cy, R, t = .095, .115, .012
+    sh = [ball("body", [0, cy, 0], 2*R, GLASS), box("flat", [0, -.1, 0], [.4, .2, .4], GLASS, mode="sub"),
+          cyl("neck", [0, .25, 0], .028, .12, GLASS, blend=.025), torus("lip", [0, .31, 0], .033, .011, GLASS, blend=.005),
+          grp("inside", [ball("hollow", [0, cy, 0], 2*(R-t), GLASS_D), box("floor", [0, .214, 0], [.4, .4, .4], GLASS_D, mode="intersect")], mode="sub"),
+          cyl("bore", [0, .27, 0], .018, .14, GLASS_D, mode="sub")]
+    return ("Mass: a sphere with a flat foot. Cut: hollow with thin walls. Added: slim neck blended on, rolled lip.",
+            T("bottle", ["round bottle", "glass bottle", "flask", "vial"], {"Glass": {"material": "clear_glass"}}, mount="surface", setting=("home", "shop"), scale=2),
+            [L("Glass", sh, .08)])
+
+
+@design("bath/strigil", 2)
+def strigil():
+    cx, cy = .13, .35
+    loop = grp("Handle", [box("o", [0, .11, 0], [.092, .22, .028], BRONZE, round=.45), box("slot", [0, .105, 0], [.046, .16, .1], BRONZE, round=.45, mode="sub")])
+    sh = [loop, cyl("neck", [0, .27, 0], .017, .15, BRONZE, blend=.012),
+          cyl("collar", [0, .228, 0], .027, .018, BRONZE_L, round=.4), cyl("collar2", [0, .318, 0], .025, .016, BRONZE_L, round=.4),
+          horn("blade", [cx, cy, 0], .162, .016, .066, 12, 180, .046, BRONZE_L, round=.25, blend=.008),
+          horn("channel", [cx, cy, .026], .149, .001, .04, 18, 174, .044, "#6d552c", mode="sub")]
+    return ("Mass: one bronze piece: a slotted loop handle, a neck and a crescent blade. Cut: the slot and the hollow channel along the blade. Added: two collars.",
+            T("strigil", ["bath scraper", "scraper", "skin scraper"], {"Bronze": {"material": "bronze"}}, mount="held", setting=("bath",), scale=2),
+            [L("Bronze", sh, .3, 1)])
+
+
+@design("bath/aryballos", 1)
+def aryballos():
+    cy, R = .098, .105
+    sh = [ball("belly", [0, cy, 0], 2*R, BRONZE_L), box("flat", [0, -.1, 0], [.4, .2, .4], BRONZE_L, mode="sub"),
+          cyl("neck", [0, .215, 0], .03, .06, BRONZE_L, blend=.02), torus("lip", [0, .245, 0], .036, .012, BRONZE_L, blend=.006),
+          torus("girth", [0, cy, 0], R-.001, .004, BRONZE),
+          grp("ears", [torus("eye", [.052, .205, 0], .018, .009, BRONZE, rotate=[90, 0, 0])], mirror="x", blend=.008),
+          cyl("bore", [0, .22, 0], .016, .1, "#6d552c", mode="sub")]
+    bar = lambda n, a, b: S("cylinder", n, [0, 0, 0], [.02, 1, .02], BRONZE) | {"from": a, "to": b, "radius": .0095, "round": 1}
+    stirrup = [bar("left", [-.064, .205, 0], [-.032, .305, 0]), bar("top", [-.032, .305, 0], [.032, .305, 0]), bar("right", [.032, .305, 0], [.064, .205, 0])]
+    for x in stirrup:
+        del x["at"], x["size"]
+    cord = [torus("tie", [0, .305, 0], .014, .0085, ROPE, rotate=[0, 0, 90]),
+            spline("cord", [(x, y, z, .0085) for x, y, z in ((0, .312, .012), (.02, .29, .035), (.042, .245, .046), (.062, .195, .075), (.074, .14, .085), (.078, .10, .08))], ROPE),
+            ball("knot", [.078, .10, .08], [.028, .028, .028], ROPE),
+            turned("tassel", [(.018, .036), (.015, .066), (.007, .096)], ROPE) | {"at": [.079, .066, .08]}]
+    return ("Mass: round flask with a flat foot. Cut: the neck bore. Added: rolled lip, a girth ridge, two ears (mirror x) carrying a stirrup handle, a short cord knotted on it with a tassel.",
+            T("flask", ["oil flask", "aryballos", "bath flask", "bottle"], {"Bronze": {"material": "bronze"}, "Rope": {"material": "rope"}},
+              mount="surface", setting=("bath",), scale=2, contents=["oil"]), [L("Bronze", sh+stirrup, .3, 1), L("Rope", cord, .9)])
+
+
+@design("writing/scroll_rolled", 1)
+def scroll():
+    y0, H, R = .058, .26, .058
+    paper = [cyl("roll", [0, y0+H/2, 0], R, H, PARCH, round=.04),
+             grp("turns", [torus("t", [0, 0, 0], .037, .0035, ROPE)], at=[0, y0+H/2, 0], repeat=lin(ny=2, sy=H), mode="sub"),
+             box("sheet_edge", [.052, y0+H/2, .03], [.006, H+.1, .03], ROPE, rotate=[0, 60, 0], mode="seam", blend=.006),
+             grp("tag", [box("leaf", [0, 0, 0], [.046, .066, .008], TAGC, round=.1), box("line", [0, .004, .004], [.03, .006, .004], ROPE, mode="sub")],
+                 at=[.02, y0+H/2-.075, R+.008], rotate=[0, 0, 14])]
+    knob = [(.012, 0), (.026, .008), (.028, .022), (.014, .036), (.017, .044), (.04, .05), (.04, .062)]
+    wood = [turned("knob_low", knob, OAK), turned("knob_top", [(r, 2*y0+H-y) for r, y in knob[::-1]], OAK),
+            cyl("rod", [0, y0+H/2, 0], .016, H+.02, OAK_D)]
+    cord = [torus("wrap", [0, y0+H/2, 0], R+.004, .0065, RED), torus("wrap2", [0, y0+H/2+.013, 0], R+.003, .006, RED),
+            ball("knot", [0, y0+H/2+.006, R+.008], [.026, .022, .018], RED),
+            spline("string", [(0, y0+H/2, R+.008, .006), (.012, y0+H/2-.03, R+.014, .006), (.022, y0+H/2-.05, R+.01, .006)], RED)]
+    return ("Mass: one tight parchment roll on a wooden rod with turned knobs. Cut: rolled turns at both ends, the sheet's edge as a seam. Added: a doubled tie with a knot and a hanging tag.",
+            T("scroll", ["rolled scroll", "book", "manuscript", "papyrus"], {"Paper": {"material": "parchment"}, "Wood": {"material": "oak"}, "Cord": {"material": "rope"}},
+              mount="surface", setting=("library", "office")), [L("Paper", paper, .9), L("Wood", wood, .5), L("Cord", cord, .9)])
+
+
+@design("writing/stylus_bronze", 1)
+def stylus():
+    sh = [box("spatula", [0, .026, 0], [.056, .052, .013], BRONZE, cone=.62, round=.12),
+          cyl("shaft", [0, .15, 0], .0095, .21, BRONZE, blend=.006),
+          S("polygon", "grip", [0, .142, 0], [.028, .09, .028], BRONZE, points=8),
+          grp("collars", [cyl("c", [0, 0, 0], .0165, .009, BRONZE_L, round=.5)], at=[0, .142, 0], repeat=lin(ny=2, sy=.095)),
+          cyl("neck_bead", [0, .058, 0], .0145, .01, BRONZE_L, round=.6), cyl("bead2", [0, .242, 0], .013, .008, BRONZE_L, round=.6),
+          turned("point", [(.0105, .25), (.008, .272), (.0025, .297), (0, .302)], BRONZE_L)]
+    return ("Mass: a turned bronze rod. Point at the top, flat flared spatula at the foot; an eight-sided grip between two collars.",
+            T("stylus", ["writing stylus", "pen", "writing tool"], {"Bronze": {"material": "bronze"}}, mount="held", setting=("office", "school"), scale=2),
+            [L("Bronze", sh, .3, 1)])
+
+
+@design("town/puteal", 13)
+def puteal():
+    """ro_p2's drum, grooves and socket; new garlands: one quadrant built, mirrored round."""
+    sys.path.insert(0, str(ROOT/"tools/designs"))
+    import ro_p2
+    ro_p2.puteal()
+    spec = ro_p2.OUT["puteal"][1]
+    M, MD = ro_p2.MARBLE, ro_p2.MARBLE_D
+    keep = [x for x in spec["layers"][0]["shapes"] if not x["name"].startswith(("leaf", "knot"))]
+    Ro, end, dip = .392, .655, .17
+    def at(t, out=0):
+        r = .027+.031*math.sin(math.pi*t); a = math.pi/2*t; y = end-dip*4*t*(1-t); d = Ro+r*.55+out
+        return d*math.sin(a), y, d*math.cos(a), r
+    swag = [spline("roll", [at(i/8) for i in range(9)], M)]
+    for i in range(9):
+        t = .1+.1*i; x, y, z, r = at(t); up = 1 if i % 2 else -1
+        slope = math.degrees(math.atan(-dip*4*(1-2*t)/(Ro*math.pi/2)))
+        # leaves point to the middle from both ties, alternately above and below the midline
+        lean = slope - 90*(1 if t <= .5 else -1) + up*17*(1 if t <= .5 else -1)
+        a = math.pi/2*t; d = Ro+r*1.5-.022+(.005 if up > 0 else 0)
+        swag.append(grp(f"leaf{i}", [almond("l", [0, 0, 0], .026+r*.1, .062, .03, M if up > 0 else MD), box("rib", [0, 0, .016], [.006, .08, .012], MD, mode="sub")],
+                        at=[d*math.sin(a), y+up*r*.38, d*math.cos(a)], rotate=[0, 90*t, lean]))
+    def knot(n, a):
+        return grp(n, [cyl("rosette", [0, .715, Ro+.008], .026, .034, M, axis="z"),
+                       ball("petal", [0, .715, Ro+.012], [.034, .034, .026], M, repeat=rad(7, .034, "z")),
+                       ball("eye", [0, .715, Ro+.03], .03, MD),
+                       grp("loop", [cyl("o", [0, 0, 0], .032, .026, M, axis="z"), cyl("i", [0, 0, 0], .015, .08, MD, axis="z", mode="sub")], at=[.034, .657, Ro+.045], size=1),
+                       box("band", [0, .69, Ro+.004], [.02, .05, .02], M),
+                       ball("tie", [0, .655, Ro+.055], [.036, .044, .034], M),
+                       box("tail", [.033, .555, Ro+.006], [.03, .19, .022], M, rotate=[0, 0, 10])], rotate=[0, a, 0])
+    garland = grp("Garland", swag+[knot("knot_front", 0), knot("knot_side", 90)], mirror="xz")
+    spec["layers"][0]["shapes"] = keep+[garland]
+    about = "Carved marble well head. Mass: hollow drum between a moulded base and a heavy rim. Cut: open shaft, six rope grooves. Repeats: dentils; one quarter of the garland mirrored into four swags of nine leaves each, tied with bows under rosettes."
+    return about, spec["tags"], spec["layers"]
+
+
 if __name__ == "__main__":
     for name in sys.argv[1:] or D:
         path, n, f = D[name]
         about, tags, layers = f()
-        p = ROOT/"roman/props"/path/"candidates"/f"c{n:02d}.json"
+        p = ROOT/"roman/props"/path/"candidates"/f"c{n:02d}.json"; p.parent.mkdir(exist_ok=True)
         p.write_text(json.dumps({"about": about, "tags": tags, "layers": layers}, indent=1), encoding="utf-8")
         print(path, f"c{n:02d}")
