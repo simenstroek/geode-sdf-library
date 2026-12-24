@@ -1,24 +1,76 @@
 {
  "id": "wall_ruined",
- "name": "Ruined Roman wall",
+ "name": "Broken plastered brick wall",
  "culture": "roman",
  "category": "architecture/walls",
- "brief": "A weathered ruined Roman wall segment, 4 m long, up to 2.5 m high with a broken, stepped top edge, exposed concrete core at the top and bricks missing in patches, a slight lean. Keep it solid and thick (0.6 m). Layers: Brick, Concrete.",
+ "brief": "Roman: broken plastered brick wall, about 3 m at its largest in real life. Plaster fallen off in patches, broken top; wall sockets. Kit: walls 3 m long, 3 m high, .5 m thick, corner post 3.1 m; column bays 3 m from axis to axis, columns 3.6 m high and .45 m thick; warm travertine #c8b896, white marble #dcd8cf, red-brown brick #a4553a, terracotta tiles #b5603c.",
  "layers": [
   "Brick",
-  "Concrete"
+  "Plaster"
  ],
  "dims_m": [
-  4.179,
-  2.708,
-  1.315
+  3.368,
+  3.233,
+  0.808
  ],
- "elo": null,
- "picked_by": "reviewer",
- "elo_note": "within-type Swiss rating, 1000 = start; noisy, a quality floor not a fine ranking",
- "candidate": "c11",
- "candidates_passed": 11,
- "judge_model": "qwen3-vl:8b",
- "made": "2026-12-16",
- "human_checked": false
+ "candidate": "c13",
+ "made": "2026-12-24",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "wall",
+  "aka": [
+   "broken wall",
+   "ruined wall",
+   "ruin",
+   "crumbling wall",
+   "plaster wall"
+  ],
+  "style": [
+   "classical"
+  ],
+  "setting": [
+   "town"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Brick": {
+    "material": "brick"
+   },
+   "Plaster": {
+    "material": "plaster",
+    "condition": [
+     "broken"
+    ]
+   }
+  },
+  "sockets": {
+   "left": {
+    "joins": "wall",
+    "at": [
+     -1.5,
+     0,
+     0
+    ],
+    "dir": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "right": {
+    "joins": "wall",
+    "at": [
+     1.5,
+     0,
+     0
+    ],
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ }
 }
