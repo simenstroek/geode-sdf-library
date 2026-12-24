@@ -179,7 +179,7 @@ W, WL, WD, G, T1, T2, IV, RD, IR, ST, ST_D = "#8a5836", "#b57d49", "#6e4429", "#
 def zrow(n, at, rad_, d, c, m, step, **k):
     """A row along x of upright discs (axis z), one repeated shape: the disc's own x is still x."""
     return {**cyl(n, at, rad_, d, c, axis="z", **k), "repeat": lin(m, 1, 1, step)}
-def shingles(n, width, Dz, Hy, p=.235, w=.25, t=.055, clip=None, **k):
+def shingles(n, width, Dz, Hy, p=.27, w=.28, t=.055, clip=None, **k):
     """Slope of round-ended shingles facing +z: top edge at y = Hy, z = 0, lower edge at y = 0, z = Dz. Two rows of one repeated shape, the pair repeated down the slope."""
     a = math.degrees(math.atan2(Hy, Dz)); sl = math.hypot(Dz, Hy); m = max(1, math.ceil(sl/p/2)); p = sl/(2*m); nx = max(1, round(width/w)); w = width/nx
     row = lambda nm, z, q, c: grp(nm, [S("cylinder", "shingle", [0, 0, 0], [w*.93, t, p*2.25], c, repeat=lin(q, 1, 1, w))], at=[0, t*.75, z], rotate=[-math.degrees(math.atan2(t*.95, p*1.2)), 0, 0])
