@@ -272,7 +272,7 @@ def gable_stone():
     motif += [[(s*.22, .17, .012), (s*.31, .175, .015), (s*.37, .15, .010)] for s in (1, -1)]
     carve = [grp("motif", [raised("m", motif, .09, .125), grp("back", [raised("m", motif, .09, .125)], rotate=[0, 180, 0])])]
     # finial: a lily of three, the side petals curling over
-    fin = [box("seat", [0, .99, 0], [.24, .20, .30], C, round=.02),
+    fin = [box("seat", [0, 1.03, 0], [.24, .14, .30], C, round=.02),
            almond("mid", [0, 1.335, 0], .115, .215, .17, CL, round=.012),
            almond("vein", [0, 1.35, .09], .030, .125, .05, FL, mode="sub"),
            almond("vein_b", [0, 1.35, -.09], .030, .125, .05, FL, mode="sub"),
@@ -281,7 +281,7 @@ def gable_stone():
     curl = [(.02, 1.14, .050), (.085, 1.24, .055), (.175, 1.29, .052), (.245, 1.25, .045), (.255, 1.175, .038), (.205, 1.135, .032), (.155, 1.165, .028), (.165, 1.21, .024)]
     petals = grp("petals", [spl("petal", [(x, y, 0, t) for x, y, t in curl], CL), box("flat", [.2, 1.2, 0], [.6, .5, .15], CL, mode="intersect"),
                             spl("vein", [(x, y, .078, .011) for x, y, t in curl[:6]], FL, mode="sub"), spl("vein_b", [(x, y, -.078, .011) for x, y, t in curl[:6]], FL, mode="sub")], mirror="x")
-    fin = [grp("lily", fin+[petals], at=[0, -.27, 0], size=1.24)]
+    fin = [grp("lily", fin+[petals], at=[0, -.50, 0], size=1.45)]
     return ("Mass: a triangular gable stone on a base course with two sloping copings and kneelers at the feet, a lily finial on the apex. Cut: joints, chips, a vein in each petal. Raised: two inner mouldings following the slopes and a spiral-and-leaf motif in the field, both faces.",
             tags("gable", ["stone gable", "roof finial", "gable end", "pediment", "church gable"], "roof", M(Stone=STONE, Moss="moss"), setting=["church", "home", "castle"]),
             [L("Stone", stone+carve+fin, .92), moss([(.86, .242, .1, .12, .022, .12), (-.88, .242, -.08, .12, .022, .12), (-.45, .115, .125, .16, .03, .035)])])
@@ -361,6 +361,249 @@ def roof_slab():
             tags("roof", ["slate roof", "stone roof", "slab roof", "flagstone roof", "cottage roof"], "roof", M(Stone={"material": "stone", "condition": ["weathered", "mossy"]}, Moss="moss"), setting=["home", "town", "church"]),
             [L("Stone", [pier(-1), pier(1), lintel, deck, *slabs], .95),
              moss([(x, on(s, .09+rw*.014)[0], on(s, .09+rw*.014)[1], a, .035, b) for x, s, rw, a, b in ((-.75, .2, 0, .3, .16), (.15, .72, 1, .26, .13), (.85, 1.0, 2, .2, .14), (-.35, 1.2, 2, .18, .10), (.7, .3, 0, .18, .12))]+[(-1.0, .015, .2, .1, .07, .09), (1.02, .015, .15, .09, .06, .1)])])
+
+
+# ================================================================ PART 2
+W1, W2, W3, WDK = "#7a4f30", "#966640", "#5a3822", "#3e2616"
+IR, IRD = "#5c5f62", "#414447"
+OAKC = {"material": "oak", "finish": ["carved"], "condition": ["weathered"]}
+def block(n, y0, y1, w, d, c=C, rd_=.022, z=0, x=0): return box(n, R([x, (y0+y1)/2, z]), R([w, y1-y0, d]), c, round=rd_)
+def around(n, kids, angles=(0, 90, 180, 270), **k): return [grp(f"{n}{a}", kids, rotate=[0, a, 0], **k) for a in angles]
+def torus(n, y, major, minor, c, **k): return {"name": n, "preset": "torus", "at": R([0, y, 0]), "major": major, "minor": minor, "axis": "y", "color": c, "blend": 0, **k}
+
+
+@design("brackets/corbel_stepped")
+def corbel_stepped():
+    Wd, back = .40, -.39; kids = []
+    for i, (y0, y1, dp, c) in enumerate(((0, .205, .26, "#8a887f"), (.213, .42, .43, C), (.428, .635, .60, "#98958a"), (.643, .90, .80, CL))):
+        w = Wd+(.03 if i == 3 else 0); front = back+dp
+        st = [block("s", y0, y1, w, dp, c, .018, z=back+dp/2)]
+        if i < 3: st.append(S("cylinder", "cove", [0, y0-.005, front+.005], [.25, w+.2, .25], CD, axis="x", mode="sub"))
+        else: st.append(S("cylinder", "cove", [0, y0-.02, front], [.30, w+.2, .22], CD, axis="x", mode="sub"))
+        st += chips("c", 0, (y0+y1)/2, back+dp/2, w, y1-y0, dp, 9, 90+i, .055)
+        kids.append(grp(f"course{i}", st))
+    kids.append(block("tie", .02, .66, .30, .14, ST_D, 0, z=back+.085))
+    return ("Mass: four stones stepping out from the wall, each longer than the one below and scooped under its nose, a thick slab on top. Cut: coves, chipped arrises, open bed joints.",
+            tags("corbel", ["stepped corbel", "stone bracket", "wall support", "corbel stones", "ledge support"], "wall", M(Stone={"material": "stone", "condition": ["weathered", "mossy"]}, Moss="moss"), **CEL),
+            [L("Stone", kids, .95), moss([(.19, .645, -.12, .04, .05, .2), (-.19, .42, -.22, .04, .06, .16), (.08, .9, -.2, .2, .025, .16), (.195, .22, -.3, .03, .1, .1)])])
+
+
+@design("columns/column_interlace")
+def column_interlace():
+    y0, y1, R0, amp, N = .40, 2.10, .246, .019, 6
+    k = 3.9; stone = [block("plinth", 0, .17, .78, .78, C, .025), cyl("b_drum", [0, .22, 0], .325, .11, C, round=.02), torus("b_t1", .265, .322, .052, CL), torus("b_t2", .355, .292, .04, CL),
+             cyl("core", [0, 1.24, 0], .236, 1.90, FL), cyl("collar_lo", [0, .385, 0], .276, .06, C, round=.01), cyl("collar_hi", [0, 2.115, 0], .276, .06, C, round=.01),
+             torus("t_t1", 2.14, .288, .038, CL), cyl("neck", [0, 2.19, 0], .276, .07, C), torus("t_t2", 2.23, .312, .046, CL),
+             block("abacus", 2.26, 2.42, .86, .86, CL, .022), *chips("c", 0, 2.34, 0, .86, .16, .86, 8, 101, .065), *chips("d", 0, .085, 0, .78, .17, .78, 8, 102, .065)]
+    strands = []
+    ys = np.linspace(y0, y1, 49)
+    for d in (1, -1):
+        for i in range(N):
+            a0 = 360*i/N
+            pts = []
+            for y in ys:
+                a = math.radians(a0)+d*k*(y-y0); rr = R0+d*amp*math.cos(N*k*(y-y0))
+                pts.append((rr*math.sin(a), y, rr*math.cos(a), .036))
+            strands.append(spl(f"h{d}_{i}", pts, CL))
+    stone.append(grp("weave", strands+[box("zone", [0, (y0+y1)/2, 0], [.9, y1-y0, .9], CL, mode="intersect")]))
+    return ("Mass: a round column on a square plinth with two base rolls, rings and a square abacus. Carved: twelve ribbons winding round the shaft both ways, each passing over and under in turn on a sunk ground. Chipped arrises.",
+            tags("column", ["celtic column", "interlace column", "knotwork pillar", "stone column", "carved column"], "ground", M(Stone=STONE, Moss="moss"), **CEL),
+            [L("Stone", stone, .92), moss([(.33, .172, .24, .1, .03, .1), (-.38, .02, .35, .08, .06, .08), (.1, .27, .322, .14, .03, .03)])])
+
+
+@design("columns/pillar_spiral")
+def pillar_spiral():
+    hw, fl, zf = .275, .240, .272
+    stone = [block("plinth", 0, .22, .76, .76, C, .025), block("step", .21, .32, .65, .65, CL, .014), block("shaft", .31, 1.52, 2*hw, 2*hw, C, .008),
+             block("n1", 1.51, 1.575, .62, .62, CL, .01), block("n2", 1.57, 1.64, .69, .69, C, .01), block("cap", 1.635, 1.81, .78, .78, CL, .022)]
+    stone += around("field", [box("f", [0, .915, hw], [.43, 1.11, 2*(hw-fl)], FL)], mode="sub")
+    t = .030
+    two = [sp(0, 1.245, .178, 1.65, 180, -1, t, lead=[(0, .915), (-.115, 1.01), (-.172, 1.13)], core=.12),
+           sp(0, .590, .178, 1.65, 0, -1, t, lead=[(0, .915), (.115, .82), (.172, .70)], core=.12),
+           [(x, y, .018) for x, y in ((.18, 1.06), (.11, 1.01), (.04, .925))], [(x, y, .018) for x, y in ((-.18, .77), (-.11, .82), (-.04, .905))]]
+    stone += around("carve", [raised("s", two, fl, zf)])
+    stone += chips("c", 0, 1.72, 0, .78, .17, .78, 9, 111, .065)+chips("d", 0, .11, 0, .76, .22, .76, 9, 112, .07)
+    return ("Mass: a square pillar on a two step plinth with a three part cap. Cut: a sunk panel on each face, chips. Left standing on each face: two great spirals joined by one S-shaped band, with small leaves between.",
+            tags("pillar", ["spiral pillar", "square column", "carved pillar", "stone post", "celtic pillar"], "ground", M(Stone=STONE, Moss="moss"), **CEL),
+            [L("Stone", stone, .92), moss([(.33, .222, .25, .08, .03, .14), (-.38, .015, .34, .08, .06, .08), (-.1, .325, .31, .16, .025, .03), (.38, .03, -.2, .03, .08, .14)])])
+
+
+@design("columns/plinth_knot")
+def plinth_knot():
+    y0, y1, wb, wt = .31, .97, .80, .62
+    bat = math.degrees(math.atan((wb-wt)/2/(y1-y0))); ym = (y0+y1)/2; wm = (wb+wt)/2
+    body = grp("body", [block("b", y0-.02, y1+.02, wb+.02, wb+.02, C, 0),
+                        *around("batter", [box("cut", R([0, ym, wm/2+.3*cos(bat)]), [1.2, 1.2, .6], C, rotate=[r4(-bat), 0, 0])], mode="sub")])
+    face = [box("field", [0, 0, 0], [.47, .47, .070], FL, mode="sub")]
+    rim = [box("t", [0, .245, -.004], [.515, .030, .030], CL, bevel=.006), box("b", [0, -.245, -.004], [.515, .030, .030], CL, bevel=.006),
+           box("s", [.245, 0, -.004], [.030, .515, .030], CL, bevel=.006, mirror="x")]
+    put = lambda n, kids: grp(n, kids, at=[0, ym, wm/2], rotate=[r4(-bat), 0, 0])
+    stone = [block("base", 0, .21, 1.06, 1.06, C, .028), block("m1", .20, .265, .94, .94, CL, .02), block("m2", .26, .315, .87, .87, C, .012), body,
+             block("n1", .965, 1.02, .68, .68, C, .008), block("n2", 1.015, 1.065, .76, .76, CL, .01), block("cap", 1.06, 1.22, .84, .84, CL, .022)]
+    stone += around("sink", [put("f", [face[0] | {"mode": "add"}])], mode="sub")
+    stone += around("knot", [put("k", rim+[plait("p", 6, 6, .074, 0, 0, -.035, dep=.034, wd=.044)])])
+    stone += chips("c", 0, 1.14, 0, .84, .16, .84, 9, 121, .07)+chips("d", 0, .105, 0, 1.06, .21, 1.06, 10, 122, .08)
+    return ("Mass: a heavy base block, rolls, a body battered on four sides and a square cap on two fillets. Cut: a sunk square on each face, chips. Left standing: a raised frame and a closed knot of crossing ribbons on every face.",
+            tags("plinth", ["knot plinth", "pedestal", "statue base", "carved base", "column base"], "ground", M(Stone=STONE, Moss="moss"), **CEL),
+            [L("Stone", stone, .92), moss([(.48, .215, .4, .1, .03, .16), (-.52, .02, .5, .1, .07, .1), (.2, .318, .43, .2, .025, .03), (.52, .03, -.3, .04, .1, .18)])])
+
+
+@design("columns/pilaster_scroll")
+def pilaster_scroll():
+    zb = -.12                                                   # front of the backing wall
+    stone = []
+    r = random.Random(4)
+    for i, (a, b) in enumerate(zip((0, .46, .93, 1.38, 1.85), (.46, .93, 1.38, 1.85, 2.30))):
+        stone.append(block(f"wall{i}", a+.004, b-.004, .74, .20, r.choice(("#8a887f", C, "#86847b")), .016, z=zb-.10))
+    stone += [block("tie", .02, 2.28, .62, .14, ST_D, 0, z=zb-.10)]
+    cz = .06
+    col = [block("plinth", 0, .17, .62, .50, C, .022, z=cz-.04), block("die", .16, .27, .50, .42, CL, .012, z=cz-.06),
+           torus("t1", .315, .225, .058, CL), torus("t2", .405, .200, .040, C), cyl("drum", [0, .36, 0], .21, .14, C),
+           lathe("shaft", [0, 0, 0], [[0, .40], [.198, .405], [.188, .9], [.176, 1.45], [.165, 1.86], [0, 1.865]], C),
+           torus("ast", 1.84, .172, .028, CL), cyl("neck", [0, 1.93, 0], .166, .16, C)]
+    stone.append(grp("column", col, at=[0, 0, cz]))
+    cap = [block("echinus", 1.99, 2.20, .42, .30, C, .03, z=.02), block("ab1", 2.195, 2.27, .66, .46, C, .008, z=.02), block("abacus", 2.265, 2.40, .76, .54, CL, .018, z=.0)]
+    vol = [cyl("disc", [.225, 2.05, .02], .175, .32, C, axis="z", round=.012),
+           raised("v", [sp(.225, 2.05, .150, 2.1, 90, -1, .025, core=.10)], .18, .205),
+           S("cylinder", "waist", [.225, 2.05, -.04], [.36, .03, .36], CD, axis="z", mode="seam", blend=.012)]
+    stone += cap+[grp("volutes", vol, mirror="x"),
+                  raised("band", [[(-.215, 2.190, .024), (-.09, 2.15, .022), (0, 2.095, .02), (.09, 2.15, .022), (.215, 2.190, .024)], [(-.06, 2.11, .014), (-.035, 2.02, .014), (0, 1.94, .012)], [(.06, 2.11, .014), (.035, 2.02, .014), (0, 1.94, .012)]], .17, .205)]
+    stone += chips("c", 0, 2.33, 0, .76, .135, .54, 8, 131, .055)+chips("d", 0, .085, .02, .62, .17, .50, 7, 132, .055)+chips("e", 0, 1.15, zb-.10, .74, 2.3, .20, 12, 133, .06)
+    return ("Mass: a strip of coursed wall with a half column standing before it: plinth, two base rolls, tapering shaft, a capital of two great scrolls and a square abacus. Cut: joints, chips. Raised: spiral volutes and the hanging leaf between them.",
+            tags("pilaster", ["half column", "scroll column", "ionic pilaster", "wall column", "carved pilaster"], "ground", M(Stone=STONE, Moss="moss"), **CEL),
+            [L("Stone", stone, .92), moss([(.26, .172, .1, .08, .03, .14), (-.3, .015, .2, .08, .06, .06), (.1, .275, .15, .14, .025, .04), (-.36, .47, zb, .03, .14, .04)])])
+
+
+def checks(n, rng, k, x0, x1, y0, y1, z, c=WDK, w=.009):
+    """Drying splits along the grain on a face at z."""
+    out = []
+    for i in range(k):
+        l = rng.uniform(.14, .45); x = rng.uniform(x0, x1); y = rng.uniform(y0+l/2, max(y0+l/2, y1-l/2))
+        out.append(box(f"{n}{i}", R([x, y, z]), R([w, l, .026]), c, mode="sub", rotate=[0, 0, r4(rng.uniform(-3, 3))]))
+    return out
+
+
+@design("posts/post_brace_t")
+def post_brace_t():
+    rng = random.Random(6)
+    post = grp("post", [box("shaft", [0, .80, 0], [.34, 1.60, .32], W1, round=.3), *checks("k", rng, 5, -.09, .09, .05, 1.4, .160), *checks("kb", rng, 3, -.09, .09, .05, 1.4, -.160)])
+    head = [box("block", [0, 2.02, 0], [.40, 1.00, .36], W2, round=.05), box("cap", [0, 2.54, 0], [.43, .08, .39], W1, round=.3)]
+    head += [box("field", [0, 2.07, z], [.26, .84, .05], WDK, mode="sub") for z in (.180, -.180)]
+    for s, nm in ((1, "f"), (-1, "b")):
+        knot = grp(nm, [plait("p", 2, 10, .075, 0, 0, 0, dep=.032, dark=W1, light=CWL, wd=.036) if False else plait("p", 10, 2, .078, 0, 0, 0, dep=.034, dark=W1, light=CWL, wd=.036, turn=True)], at=[0, 2.07, .153], )
+        head.append(knot if s > 0 else grp("back", [knot], rotate=[0, 180, 0]))
+    beam = [box("beam", [0, 2.37, 0], [1.96, .29, .29], W1, round=.12),
+            *[box(f"sp{i}", R([x, y, z]), R([l, .009, .03]), WDK, mode="sub") for i, (x, y, z, l) in enumerate(((-.55, 2.40, .145, .35), (.52, 2.33, .145, .42), (.62, 2.41, -.145, .3), (-.48, 2.34, -.145, .38), (-.4, 2.515, .03, .5)))]]
+    for x in (-.98, .98):
+        s = 1 if x > 0 else -1
+        beam.append(spl(f"ring{s}", [(x, v, -u, .012) for u, v in spiral(0, 2.37, .10, .012, 1.8, 90, s, 14)], WDK, mode="sub"))
+    br = grp("braces", [spl("brace", [(.18, 1.50, 0, .070), (.23, 1.78, 0, .068), (.36, 2.01, 0, .066), (.54, 2.16, 0, .068), (.74, 2.28, 0, .072)], W2),
+                        box("flat", [.4, 1.9, 0], [1.0, 1.0, .19], W2, mode="intersect"),
+                        spl("g", [(.19, 1.57, .096, .011), (.24, 1.80, .096, .011), (.37, 2.02, .096, .011), (.55, 2.17, .096, .011), (.68, 2.24, .096, .011)], WDK, mode="sub")], mirror="x")
+    return ("Mass: a stout squared post, a thicker carved head, a crossbeam let into it and two curved braces: a T. Cut: a sunk field front and back, splits along the grain, spirals on the beam ends. Carved in the field: a two-strand knot, over and under.",
+            tags("post", ["t post", "braced post", "timber post", "carved post", "roof post"], "ground", M(Wood=OAKC), setting=["home", "town"]),
+            [L("Wood", [post, br, grp("head", head), grp("beam", beam)], .75)])
+
+
+@design("posts/post_carved_spiral")
+def post_carved_spiral():
+    hw, fl, zf, rng = .250, .215, .247, random.Random(9)
+    wood = [box("core", [0, 1.20, 0], [2*hw-.03, 2.36, 2*hw-.03], W1),
+            box("foot", [0, .24, 0], [.55, .48, .55], W1, bevel=.022), box("top", [0, 2.19, 0], [.55, .42, .55], W2, bevel=.05),
+            box("mid", [0, 1.24, 0], [2*hw, 1.06, 2*hw], W2, bevel=.016)]
+    for i, y in enumerate((.52, .61, .70, 1.80, 1.89, 1.96)):
+        wood.append(box(f"band{i}", [0, y, 0], [.55, .058, .55], W2 if i % 3 != 1 else W1, bevel=.014))
+    wood += around("notch", [box("n", [-.135, 0, .275], [.045, .030, .04], WDK, repeat=lin(4, 1, 1, .09, 0, 0))], at=[0, .61, 0], mode="sub")
+    wood += around("notch2", [box("n", [-.135, 0, .275], [.045, .030, .04], WDK, repeat=lin(4, 1, 1, .09, 0, 0))], at=[0, 1.89, 0], mode="sub")
+    wood += around("field", [box("f", [0, 1.24, hw], [.40, .96, 2*(hw-fl)], W3)], mode="sub")
+    t = .025
+    two = [sp(0, 1.49, .148, 1.65, 180, -1, t, lead=[(0, 1.24), (-.095, 1.32), (-.143, 1.41)], core=.14),
+           sp(0, .99, .148, 1.65, 0, -1, t, lead=[(0, 1.24), (.095, 1.16), (.143, 1.07)], core=.14),
+           [(x, y, .014) for x, y in ((.15, 1.34), (.09, 1.31), (.035, 1.25))], [(x, y, .014) for x, y in ((-.15, 1.14), (-.09, 1.17), (-.035, 1.23))]]
+    wood += around("carve", [raised("s", two, fl, zf, c=CWL)])
+    ringc = [spl("c", [(x, y, .276, .011) for x, y in spiral(0, 2.21, .10, .098, 1.0, 90, 1, 24)], WDK, mode="sub"),
+             spl("v", [(0, 2.36, .276, .011), (0, 2.21, .276, .011), (0, 2.08, .276, .011)], WDK, mode="sub"),
+             ball("dot", [0, 2.21, .272], [.05, .05, .03], W1)]
+    wood += around("top_mark", ringc)
+    for a, (x0, x1) in zip((0, 90, 180, 270), (((-.15, .15),)*4)):
+        wood.append(grp(f"split{a}", checks("k", rng, 3, x0, x1, .03, .46, .276), rotate=[0, a, 0], mode="sub"))
+    wood += [box(f"end{i}", [0, 2.40, 0], [.012, .03, l], WDK, mode="sub", rotate=[0, a, 0]) for i, (a, l) in enumerate(((20, .34), (95, .22)))]
+    return ("Mass: a square oak post, thicker at foot and head, ringed by three bands above and below the carved middle. Cut: notched chains in the bands, sunk panels, a ring and stroke on each face of the head, splits in the foot. Raised in each panel: two spirals joined by an S.",
+            tags("post", ["carved post", "spiral post", "wooden pillar", "totem post", "roundhouse post"], "ground", M(Wood=OAKC), setting=["home", "town"]),
+            [L("Wood", wood, .75)])
+
+
+@design("doors/doorframe_timber")
+def doorframe_timber():
+    rng = random.Random(12)
+    wood = [grp("posts", [box("post", [.82, 1.09, 0], [.21, 2.18, .53], W1, round=.08), *checks("k", rng, 4, .76, .88, .3, 1.9, .265), *checks("kb", rng, 3, .76, .88, .3, 1.9, -.265),
+                          ], mirror="x"),
+            grp("lintel", [box("beam", [0, 2.27, 0], [2.16, .29, .56], W2, round=.06),
+                           *[box(f"sp{i}", R([x, y, z]), R([l, .010, .034]), WDK, mode="sub") for i, (x, y, z, l) in enumerate(((-.3, 2.30, .28, .7), (.35, 2.22, .28, .5), (.1, 2.33, -.28, .8), (-.45, 2.23, -.28, .4), (-1.0, 2.29, .28, .2), (.98, 2.24, .28, .24)))],
+                           box("seam", [0, 2.40, .08], [2.2, .06, .009], WDK, mode="sub")])]
+    def rivet(x, y): return [ball(f"r{x}{y}", [x, y, s*.295], [.058, .058, .040], IRD) for s in (1, -1)]
+    iron = [box("over", [.82, 2.42, 0], [.16, .035, .60], IR, round=.2),
+            *[box(f"tongue{s}", [.82, 2.19, s*.285], [.15, .47, .030], IR, round=.02) for s in (1, -1)],
+            *[cyl(f"tip{s}", [.82, 1.955, s*.288], .075, .030, IR, axis="z", round=.2) for s in (1, -1)],
+            *rivet(.82, 2.29), *rivet(.82, 1.98),
+            box("band", [.82, 1.17, 0], [.245, .13, .555], IR, bevel=.008), *rivet(.765, 1.17), *rivet(.875, 1.17),
+            box("shoe", [.82, .14, 0], [.255, .28, .565], IR, bevel=.012), *rivet(.82, .15),
+            *[ball(f"side{y}", [.952, y, z], [.04, .055, .055], IRD) for y in (.15, 1.17) for z in (-.14, .14)]]
+    return ("Mass: two squared oak posts and a long oak lintel over them, open. Cut: splits along the grain. Added: iron straps folded over the lintel and down the posts, riveted bands halfway and iron shoes at the feet. Cut through the wall behind the frame.",
+            tags("doorway", ["door frame", "timber doorway", "wooden archway", "open door", "gate frame"], "opening", M(Wood={"material": "oak", "condition": ["weathered"]}, Metal="wrought_iron"),
+                 cut={"shape": "rect", "at": [0, 0, 0], "size": [1.66, 2.24]}, setting=["home", "town", "castle"]),
+            [L("Wood", wood, .78), L("Metal", [grp("irons", iron, mirror="x")], .45, .8)])
+
+
+@design("doors/door_round_top")
+def door_round_top():
+    rng = random.Random(14); ys, Z = 1.52, .06
+    def arch(n, rr, depth, c, z=0, y0=0): return [box(n+"_leg", [0, (y0+ys)/2, z], [2*rr, ys-y0, depth], c), cyl(n+"_top", [0, ys, z], rr, depth, c, axis="z")]
+    frame = [grp("stock", arch("o", .645, .54, W2)+[grp("in", arch("i", .545, .9, WDK, y0=-.1), mode="sub"),
+                                                   grp("groove", [cyl("go", [0, ys, .27], .595, .032, WDK, axis="z"), cyl("gi", [0, ys, .27], .575, .2, WDK, axis="z", mode="sub"), box("up", [0, ys+.4, .2], [1.5, .8, .1], WDK, mode="intersect")], mode="sub"),
+                                                   box("gj", [.586, ys/2, .27], [.022, ys, .045], WDK, mode="sub", mirror="x"), box("gjb", [.586, ys/2, -.27], [.022, ys, .045], WDK, mode="sub", mirror="x"),
+                                                   box("impost", [.595, ys, 0], [.13, .03, .6], WDK, mode="seam", blend=.012, mirror="x")]),
+             grp("shoes", [box("shoe", [.595, .08, 0], [.13, .16, .58], W1, bevel=.012)], mirror="x")]
+    planks = arch("leaf", .537, .085, W1, z=Z, y0=.015)
+    planks += [box("j", [-.358, 1.1, Z+.045], [.014, 2.3, .03], WDK, mode="sub", repeat=lin(5, 1, 1, .179, 0, 0)), box("jb", [-.358, 1.1, Z-.045], [.014, 2.3, .03], WDK, mode="sub", repeat=lin(5, 1, 1, .179, 0, 0))]
+    planks += checks("k", rng, 9, -.48, .48, .1, 1.75, Z+.043, w=.007)
+    planks += [box(f"gnaw{i}", [x, .015, Z], [.03, h, .12], WDK, mode="sub", rotate=[0, 0, a]) for i, (x, h, a) in enumerate(((-.40, .10, 8), (-.14, .06, -10), (.21, .12, -5), (.43, .07, 12)))]
+    planks += [box("ledge", [0, y, Z-.058], [.98, .12, .04], W3, round=.12) for y in (.42, 1.45)]
+    zi = Z+.052; iron = []
+    for n, y in (("lo", .45), ("hi", 1.50)):
+        iron += [box(n+"strap", [-.07, y, zi], [.88, .068, .024], IR, round=.1), almond(n+"leaf", [.38, y, zi], .072, .062, .024, IR),
+                 ball(n+"tip", [.455, y, zi], [.05, .05, .024], IR), cyl(n+"eye", [-.47, y, zi], .065, .026, IR, axis="z"),
+                 cyl(n+"knuckle", [-.552, y, zi+.002], .032, .19, IRD, round=.2), box(n+"k1", [-.552, y+.045, zi+.002], [.075, .012, .075], IR), box(n+"k2", [-.552, y-.045, zi+.002], [.075, .012, .075], IR)]
+        iron += [ball(f"{n}r{i}", [x, y, zi+.013], [.046, .046, .030], "#787c80") for i, x in enumerate((-.47, -.22, .02, .25))]
+    iron += [cyl("rose", [.34, 1.07, zi-.004], .060, .024, IRD, axis="z", round=.2), ball("boss", [.34, 1.085, zi+.014], [.055, .055, .05], IR),
+             {"name": "ring", "preset": "torus", "at": [.34, .985, zi+.030], "major": .092, "minor": .020, "axis": "z", "color": IR, "blend": 0},
+             box("hasp", [.34, 1.10, zi+.012], [.05, .085, .045], IR, round=.3)]
+    return ("Mass: one round-topped leaf of six oak planks in a slim arched oak frame. Cut: plank joints, splits and a gnawed foot, a groove round the frame. Added: two long iron strap hinges with leaf tips and rivets, pin barrels on the left, a heavy ring on the right, ledges behind. The leaf hinges on the left.",
+            tags("door", ["round top door", "arched door", "plank door", "wooden door", "cottage door"], "opening",
+                 M(Wood={"material": "oak"}, Wood_leaf={"material": "oak", "condition": ["weathered"]}, Metal_leaf="wrought_iron"), setting=["home", "town", "church"],
+                 cut={"shape": "arch", "at": [0, 0, 0], "size": [1.18, 2.11]},
+                 parts={"door": {"layers": ["Wood_leaf", "Metal_leaf"], "joint": "hinge", "pivot": [-.552, 1.0, zi], "axis": [0, 1, 0]}}),
+            [L("Wood", frame, .75), L("Wood_leaf", planks, .78), L("Metal_leaf", iron, .45, .8)])
+
+
+@design("doors/step_spiral")
+def step_spiral():
+    W, H, D = 1.42, .17, .80
+    stone = [box("slab", [0, H/2, 0], [W, H, D], C, round=.14),
+             *chips("c", 0, H/2, 0, W, H, D, 18, 141, .06, faces=2),
+             *[box(f"f{i}", R([x, y, z]), R(s), C, mode="sub", rotate=R(rt)) for i, (x, y, z, s, rt) in enumerate((
+                 (-.71, .17, .40, [.16, .09, .2], [20, 40, 30]), (.72, .17, -.38, [.2, .1, .18], [30, 30, -35]), (.3, -.02, .41, [.4, .08, .08], [40, 3, 2])))]]
+    def groove(n, pts, r=.017, c=CD): return spl(n, [(x, H+r*.25, -y, r) for x, y in pts], c, mode="sub")
+    g = [groove("spiral", spiral(0, 0, .285, .025, 3.0, 0, 1, 16))]
+    g[0]["points"] = [[round(p[0]*1.12, 4), p[1], p[2], p[3]] for p in g[0]["points"]]
+    for s in (1, -1):
+        g += [groove(f"arc{s}", [(s*x, y) for x, y in ((.16, .32), (.34, .26), (.45, .12), (.46, -.04), (.39, -.19), (.24, -.30), (.08, -.33))]),
+              groove(f"curl{s}", [(s*x, y) for x, y in [(.40, .26), (.50, .28), *spiral(.56, .13, .12, .03, 1.3, 75, -1, 14)]], .015),
+              groove(f"low{s}", [(s*x, y) for x, y in [(.36, -.27), (.48, -.30), *spiral(.565, -.165, .10, .028, 1.2, -100, 1, 14)]], .015),
+              groove(f"leaf{s}", [(s*x, y) for x, y in ((.475, .0), (.55, .04), (.645, -.005), (.55, -.045), (.475, .0))], .012)]
+    return ("Mass: one thick worn slab with rounded, chipped edges. Cut into the top: a great spiral of three turns, an arc each side of it and small curls and a leaf at the ends.",
+            tags("step", ["doorstep", "threshold stone", "spiral stone", "stone slab", "stepping stone"], "ground", M(Stone=STONE, Moss="moss"), **CEL),
+            [L("Stone", stone+g, .92), moss([(-.66, .03, .36, .12, .08, .08), (-.4, .02, .395, .2, .06, .03), (.68, .025, .3, .08, .06, .14), (.55, .02, -.39, .18, .05, .04)])])
 
 
 # ================================================================
