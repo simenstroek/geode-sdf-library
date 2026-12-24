@@ -221,7 +221,6 @@ bannock_pan|food|Bannock in a pan|.35|round pan bread cut in wedges, small dish 
 *great_wall_zimbabwe|architecture/buildings|Curved granite enclosure with tower|8.0|dry stone wall with chevron band, conical tower inside
 pyramid_nubian|architecture/buildings|Steep Nubian pyramid|7.0|steep steps, offering chapel with pylon in front
 statue_zimbabwe_bird|statues|Soapstone bird on a column|1.6|upright bird, plain planes, zigzag collar
-statue_colon_figure|statues|Painted wooden figure|.6|carved man in a hat and shirt, flat bright paint, square base
 house_painted_ndebele|architecture/buildings|Painted homestead|6.0|white walls with bold black-lined colour shapes, courtyard gate
 canoe_dugout_plain|vehicles|River dugout and paddle|4.0|adzed hull, seat plank, fish basket
 bellows_furnace|workshop|Clay iron furnace|1.8|tall clay shaft with pot bellows and air pipes; fire and smoke sockets

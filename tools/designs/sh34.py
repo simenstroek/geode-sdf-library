@@ -2,7 +2,7 @@
 import json, math, sys
 from sh32 import (ROOT, R, r4, sin, cos, M, CARVED, tags, walls, bx, disc, count, turned, sq, octa, pointed, cusped, grp, lin, rad, L, S, box, cyl, ball, almond,
                   spl, spiral, polar, dome, lotus_cap, bud, post_col, rosette, sqr, outline)
-from sh29 import RED, RED_D, RED_L, RED_J, BUFF, BUFF_D, BUFF_L, BUFF_J, MAR, MAR_D, MAR_L, TEAK, TEAK_D, TEAK_L, BRASS
+from sh29 import battlement, arch_points, RED, RED_D, RED_L, RED_J, BUFF, BUFF_D, BUFF_L, BUFF_J, MAR, MAR_D, MAR_L, TEAK, TEAK_D, TEAK_L, BRASS
 
 FUN, TYPES = {}, {}
 def design(p):
@@ -10,6 +10,7 @@ def design(p):
         t = p.split("/")[-1]; TYPES[t] = p; FUN[t] = fn; return fn
     return f
 def I(p): return design("indian/architecture/" + p)
+D_ = design
 STONE = lambda hollow=False: {"material": "sandstone", "finish": ["carved"], **({"hollow": True} if hollow else {})}
 def brass_pot(n, y, s, x=0, z=0):
     """A kalasha finial s high standing on y."""
@@ -28,15 +29,15 @@ def medallion_lotus():
     def petal_(n, ang, r0, r1, half, z0, z1, c, cl):
         b = (r1-r0)/2; ym = (r0+r1)/2
         kids = [almond("body", R([0, ym, (z0+z1)/2]), half, b, r4(z1-z0), cl),
-                almond("cup", R([0, ym-b*.04, z1]), half-.034, b-.058, .030, c, mode="sub"),
-                almond("rib", R([0, ym-b*.10, z1-.018]), half*.20, b*.66, .030, cl)]
+                almond("cup", R([0, ym-b*.02, z1]), half*.62, b*.74, .034, c, mode="sub"),
+                almond("rib", R([0, ym-b*.12, z1-.016]), half*.17, b*.62, .026, cl)]
         return grp(n, [grp("p", kids, rotate=[0, 0, ang])], at=[0, .5, 0])
     for i in range(8):
-        sh.append(petal_(f"a{i}", 45*i+22.5, .12, .418, .108, 0, .072, C, C))
+        sh.append(petal_(f"a{i}", 45*i+22.5, .15, .418, .094, 0, .08, "#9d845f", "#c3aa84"))
     for i in range(8):
-        sh.append(petal_(f"b{i}", 45*i, .09, .405, .122, .03, .115, C, CL_))
+        sh.append(petal_(f"b{i}", 45*i, .09, .40, .106, .03, .125, "#bda47e", "#e2d0ae"))
     for i in range(8):
-        sh.append(petal_(f"c{i}", 45*i+22.5, .05, .225, .076, .08, .16, C, CL_))
+        sh.append(petal_(f"c{i}", 45*i+22.5, .05, .23, .066, .08, .17, "#d0ba95", "#f0e3c6"))
     sh += [disc("heart", 0, .5, .098, .1, .175, C, round=.2),
            grp("beads", [ball("b", [0, 0, 0], [.038, .038, .034], CL_, repeat=rad(14, .085, "z"))], at=[0, .5, .175]),
            ball("boss", [0, .5, .17], [.11, .11, .08], CL_)]
@@ -295,9 +296,12 @@ def pavilion_bangla():
             grp("mid", [post_col("c", 3.45, .57, 3.0, 0, .15, C, CL_)], mirror="x")]
     sh += cols
     def bay(n, a, x, z, ry=0):
-        w = a+.29
-        return grp(n, [grp("t", [bx("s", -w, w, 2.35, 3.45, -.11, .11, C), cusped("cut", a, 2.45, a+.04, 1.0, 3, .5, CD, mode="sub"),
-                                 bx("imp", -w, w, 3.34, 3.44, -.15, .15, CL_)], rotate=[0, ry, 0])], at=R([x, 0, z]))
+        w = a+.17; lr = a*.17; y0 = 2.40; h = a+.04
+        pts = arch_points(a, y0, h, (.12, .43, .72))
+        cut = [pointed("core", a, y0, h, 1.0, .6, CD)]+[cyl(f"l{i}", R([px, py, 0]), r4(lr), .6, CD, axis="z", mirror="x") for i, (px, py) in enumerate(pts)]
+        rim = [grp("o", [pointed("core", a+.06, y0, h+.08, 1.0, .28, CL_)]+[cyl(f"l{i}", R([px, py, 0]), r4(lr+.05), .28, CL_, axis="z", mirror="x") for i, (px, py) in enumerate(pts)]),
+               grp("i", cut, mode="sub"), bx("cl", -w, w, 2.42, 3.45, -.3, .3, CL_, mode="intersect")]
+        return grp(n, [grp("t", [bx("s", -w, w, 2.42, 3.45, -.11, .11, C), grp("cut", cut, mode="sub"), bx("low", -a+.03, a-.03, 2.3, 2.6, -.3, .3, CD, mode="sub"), grp("rim", rim)], rotate=[0, ry, 0])], at=R([x, 0, z]))
     sh += [grp("af", [bay("mid", .86, 0, 1.85)], mirror="z"), grp("as", [bay("s", .86, 2.3, 1.85), bay("s2", .86, -2.3, 1.85), bay("s3", .86, 2.3, -1.85), bay("s4", .86, -2.3, -1.85)]),
            grp("ae", [bay("e", .64, 3.45, .92, 90), bay("e2", .64, 3.45, -.92, 90)], mirror="x")]
     sh += [bx("beam", -3.65, 3.65, 3.40, 3.70, -2.05, 2.05, CL_), bx("hollow", -3.3, 3.3, 3.2, 3.55, -1.7, 1.7, CD, mode="sub"),
@@ -335,10 +339,9 @@ def arcade_marble():
           bx("back", -W, W, .37, 3.9, -1.2, -.9, C),
           cusped("blind", 1.05, 2.25, 1.15, .6, 4, .2, CD, z=-.87, mode="sub"),
           grp("brim", [cusped("o", 1.15, 2.25, 1.27, .5, 4, .06, CL_, z=-.89), cusped("i", 1.05, 2.25, 1.15, .3, 4, .5, CL_, z=-.89, mode="sub")])]
-    a = 1.30
-    screen = [bx("s", -W, W, 2.35, 3.9, zf-.16, zf+.14, C), cusped("cut", a, 2.40, 1.38, 2.0, 5, .8, CD, z=zf, mode="sub"),
-              grp("rim", [cusped("o", a+.06, 2.40, 1.45, 2.0, 5, .06, CL_, z=zf+.14), cusped("i", a, 2.40, 1.38, 1.9, 5, .6, CL_, z=zf+.14, mode="sub"), bx("cl", -a+.02, a-.02, 2.35, 3.9, -2, 2, CL_, mode="intersect")]),
-              grp("frame", [bx("o", -W+.10, W-.10, 2.35, 3.80, zf+.12, zf+.18, CL_), bx("i", -W+.16, W-.16, 2.2, 3.74, 0, 2, CL_, mode="sub")])]
+    a = 1.24
+    screen = [bx("s", -W, W, 2.40, 3.9, zf-.16, zf+.14, C), cusped("cut", a, 2.40, 1.27, 2.0, 5, .8, CD, z=zf, mode="sub"), bx("cut2", -a+.03, a-.03, 2.30, 2.60, zf-.4, zf+.4, CD, mode="sub"),
+              grp("frame", [bx("o", -W+.10, W-.10, 2.40, 3.84, zf+.12, zf+.18, CL_), bx("i", -W+.16, W-.16, 2.2, 3.79, 0, 2, CL_, mode="sub")])]
     sh.append(grp("screen", screen))
     col = [bx("base", -.24, .24, .37, .62, -.24, .24, CL_), bx("base2", -.19, .19, .61, .78, -.19, .19, C),
            turned("shaft", [(0, .77), (.17, .775), (.13, .86), (.115, 2.0), (.16, 2.06), (.12, 2.12), (.14, 2.2), (.22, 2.30), (0, 2.301)], C),
@@ -384,6 +387,425 @@ def colonnade_red():
     sh.append(grp("flowers", [rosette("f", 0, 4.26, 1.01, .15, CL_, CD)], repeat=lin(8, 1, 1, .375, 0, 0)))
     about = ("Mass: one bay of a red sandstone pillared hall, 3 m between column axes, 4.6 m high: a moulded plinth, two rows of square and eight sided columns halved at the ends, heavy stepped brackets, a back wall with a door recess, a beam, a deep flat eave and a carved parapet. Ends flat at x +-1.5: repeats at 3 m.")
     return about, tags("colonnade", ["pillared hall", "red sandstone colonnade", "portico", "verandah", "mandapa bay"], "ground", {"Stone": STONE()}, setting=["palace", "temple"]), [L("Stone", sh, .75)]
+
+# ================================================================ PART 2
+SS, SS_L, SS_D, SS_J = "#c4a27c", "#d8ba94", "#a58664", "#7d6249"
+DOORC, DOORL = "#6e4630", "#8a5c3e"
+def W_(m="teak", **k): return {"material": m, **k}
+def door_leaves(x_half, y0, y1, z, c, cl, studs=True):
+    """Two leaves meeting at x 0: returns (left wood, right wood, parts)."""
+    out = []
+    for s, n in ((-1, "l"), (1, "r")):
+        a, b = sorted((s*.008, s*x_half))
+        k = [bx("leaf", a, b, y0, y1, z-.05, z+.05, c)]
+        for j, y in enumerate((.12, .50, .88)):
+            k.append(bx(f"rail{j}", a+.04, b-.04, y0+(y1-y0)*y-.05, y0+(y1-y0)*y+.05, z+.03, z+.08, cl))
+        k.append(ball("ring", [r4(s*.12), r4(y0+(y1-y0)*.45), r4(z+.08)], [.12, .12, .08], cl))
+        out.append(k)
+    parts = {f"door_{n}": {"layers": [f"Wood_door_{n}"], "joint": "hinge", "pivot": R([s*x_half, y0, z]), "axis": [0, 1, 0]} for s, n in ((-1, "l"), (1, "r"))}
+    return out[0], out[1], parts
+
+@I("walls/facade_haveli_bay")
+def facade_haveli_bay():
+    C, CL_, CD = "#cdb08a", "#e0c8a4", "#8f7456"
+    W = 1.5; zc = 1.05
+    sh = [bx("p0", -W, W, 0, .20, -.33, 1.42, CD), bx("p1", -W, W, .19, .46, -.29, 1.32, C), bx("p2", -W, W, .45, .55, -.31, 1.38, CL_),
+          bx("back", -W, W, .54, 7.0, -.25, .25, C),
+          grp("steps", [bx("s0", -.75, .75, 0, .19, 1.3, 1.75, CD), bx("s1", -.75, .75, 0, .37, 1.3, 1.55, C)]) if False else bx("pl", -W, W, .24, .40, 1.28, 1.34, CD),
+          bx("doorcut", -.60, .60, .55, 2.60, .08, .5, "#4a3526", mode="sub"),
+          grp("doorframe", [bx("o", -.74, .74, .55, 2.76, .22, .33, CL_), bx("i", -.60, .60, .4, 2.60, 0, 1, CL_, mode="sub")]),
+          pointed("win", .34, 5.55, .46, 4.6, .34, "#4a3526", z=.25, mode="sub"),
+          grp("winframe", [pointed("o", .44, 5.55, .58, 4.5, .1, CL_, z=.27), pointed("i", .34, 5.55, .46, 4.6, .3, CL_, z=.27, mode="sub")]),
+          grp("jaliw", [box("v", [0, 5.25, .12], [.06, 1.4, .06], CL_), box("h", [0, 4.95, .12], [.7, .06, .06], CL_), box("h2", [0, 5.35, .12], [.7, .06, .06], CL_)])]
+    def arcade(tag, y0, spring, top, a):
+        col = [bx("base", -.20, .20, y0, y0+.24, -.20, .20, CL_), turned("shaft", [(0, y0+.23), (.15, y0+.235), (.11, y0+.34), (.095, spring-.34), (.14, spring-.28), (.10, spring-.22), (.19, spring-.06), (0, spring-.059)], C),
+               bx("cap", -.20, .20, spring-.08, spring+.04, -.20, .20, CL_)]
+        h = a+.05
+        scr = [bx("s", -W, W, spring+.0, top, -.13, .13, C),
+               cusped("cut", a, spring+.03, h, spring-.6, 4, .6, CD, mode="sub"),
+               bx("low", -a+.03, a-.03, spring-.2, spring+.2, -.4, .4, CD, mode="sub"),
+               grp("frame", [bx("o", -W+.12, W-.12, spring+.05, top-.06, .11, .17, CL_), bx("i", -W+.18, W-.18, spring-.5, top-.12, 0, 1, CL_, mode="sub")])]
+        return [grp(tag+"cols", [grp("c", col, at=[W, 0, zc]), bx("cl", 0, W, -1, 12, -3, 3, C, mode="intersect")], mirror="x"), grp(tag+"arch", scr, at=[0, 0, zc])]
+    sh += arcade("g", .54, 2.55, 3.66, 1.02) + arcade("u", 4.0, 5.85, 6.95, 1.02)
+    def eave(tag, y):
+        return [bx(tag+"beam", -W, W, y-.04, y+.14, -.25, 1.24, CL_),
+                grp(tag+"eave", [bx("s", -W, W, -.045, .045, 0, .66, CL_), bx("lip", -W, W, -.09, .02, .62, .69, C)], at=[0, y+.30, 1.08], rotate=[20, 0, 0]),
+                bx(tag+"deck", -W, W, y+.12, y+.36, -.25, 1.20, C),
+                grp(tag+"corb", [bx("a", -.05, .05, y-.12, y+.16, 1.15, 1.40, C), bx("b", -.04, .04, y+.04, y+.18, 1.15, 1.62, C)], repeat=lin(6, 1, 1, .5, 0, 0))]
+    sh += eave("m", 3.64) + eave("t", 6.93)
+    rail = [bx("bot", -W, W, 4.0, 4.14, 1.02, 1.22, C), bx("top", -W, W, 4.82, 4.94, 1.03, 1.23, CL_), bx("panel", -W, W, 4.12, 4.84, 1.09, 1.17, C),
+            grp("holes", [box("h", [0, 0, 0], [.12, .12, .4], CD, rotate=[0, 0, 45])], at=[0, 4.34, 1.13], mode="sub", repeat=lin(14, 1, 1, .20, 0, 0)),
+            grp("holes2", [box("h", [0, 0, 0], [.12, .12, .4], CD, rotate=[0, 0, 45])], at=[0, 4.62, 1.13], mode="sub", repeat=lin(14, 1, 1, .20, 0, 0))]
+    sh.append(grp("rail", rail))
+    par = [bx("w", -W, W, 7.28, 7.92, .88, 1.02, C), bx("cap", -W, W, 7.91, 8.04, .84, 1.06, CL_),
+           grp("holes", [box("h", [0, 0, 0], [.14, .14, .4], CD, rotate=[0, 0, 45])], at=[0, 7.50, .95], mode="sub", repeat=lin(12, 1, 1, .24, 0, 0)),
+           grp("holes2", [box("h", [0, 0, 0], [.14, .14, .4], CD, rotate=[0, 0, 45])], at=[0, 7.74, .95], mode="sub", repeat=lin(11, 1, 1, .24, 0, 0))]
+    sh += [grp("par", par), grp("posts", [bx("p", W-.12, W, 7.26, 8.14, .80, 1.10, CL_)], mirror="x")]
+    dl, dr, parts = door_leaves(.62, .55, 2.62, .12, DOORC, DOORL)
+    about = ("Mass: one bay of a haveli courtyard front, 3 m wide, 8.1 m high: a plinth, a back wall (.5 thick on z 0) with a double door below and an arched window above, two storeys of cusped arches on columns halved at the ends, sloping eaves on corbels, a pierced balcony rail and parapet. Ends flat at x +-1.5: repeats at 3 m.")
+    tg = tags("facade", ["haveli front", "courtyard facade", "two storey arcade", "house front", "arched gallery"], "ground", {"Stone": STONE(), "Wood_door_l": W_(), "Wood_door_r": W_()}, setting=["palace", "town"], sockets=walls(), parts=parts)
+    return about, tg, [L("Stone", sh, .75), L("Wood_door_l", dl, .6), L("Wood_door_r", dr, .6)]
+
+@I("town/stepwell_side")
+def stepwell_side():
+    W = 4.0; T = [SS, "#bc9a75", "#ccab85"]
+    sh = []
+    levels = [(0, 2.4, 1.6), (2.4, 4.8, .1), (4.8, 7.2, -1.4)]
+    for i, (y0, y1, zf) in enumerate(levels):
+        sh += [bx(f"block{i}", -W, W, y0, y1, -2.6, zf, T[i])]
+        cuts = [pointed("p", .62, y0+1.30, .80, y0+.16, 1.4, SS_J, z=zf)]
+        sh.append(grp(f"arches{i}", cuts, mode="sub", repeat=lin(4, 1, 1, 2.0, 0, 0)))
+        sh.append(grp(f"rims{i}", [grp("r", [pointed("o", .72, y0+1.30, .93, y0+.16, .12, SS_L, z=zf), pointed("i", .62, y0+1.30, .80, y0, .5, SS_L, z=zf, mode="sub")])], repeat=lin(4, 1, 1, 2.0, 0, 0)))
+        col = [bx("s", -.09, .09, y0+.1, y0+1.35, zf-.36, zf-.14, SS_L), bx("c", -.17, .17, y0+1.25, y0+1.42, zf-.42, zf-.08, SS_L)]
+        sh.append(grp(f"cols{i}", col, repeat=lin(4, 1, 1, 2.0, 0, 0)))
+        sh.append(grp(f"piers{i}", [bx("p", -.10, .10, y0, y1-.2, zf-.05, zf+.10, SS_L)], repeat=lin(3, 1, 1, 2.0, 0, 0)))
+        sh += [grp(f"end{i}", [bx("p", W-.10, W, y0, y1-.2, zf-.05, zf+.10, SS_L)], mirror="x"),
+               bx(f"corn{i}", -W, W, y1-.22, y1, zf-.3, zf+.20, SS_L), bx(f"corn_low{i}", -W, W, y1-.34, y1-.21, zf-.3, zf+.10, SS_D)]
+    for i, (y0, y1, zf) in enumerate(((2.4, 4.8, 1.6), (4.8, 7.2, .1))):     # flights on the ledges, rising to the ends
+        st = []
+        for k in range(8):
+            x0 = 1.0+.36*k
+            st.append(bx(f"s{k}", x0, W, y0+.3*k, y0+.3*(k+1), zf-.80, zf-.02, T[k % 3]))
+        sh.append(grp(f"flight{i}", st, mirror="x"))
+    par = [bx("w", -W, W, 7.19, 7.9, -1.66, -1.42, SS), bx("cap", -W, W, 7.88, 8.0, -1.70, -1.38, SS_L),
+           grp("holes", [pointed("p", .12, 7.55, .18, 7.34, .6, SS_J, z=-1.54)], mode="sub", repeat=lin(16, 1, 1, .5, 0, 0))]
+    sh.append(grp("par", par))
+    about = ("Mass: one side of a stepwell, 8 m wide, 8 m high: three terraces stepping back, each an arcade of four pointed niches on 2 m centres with cornices, two flights of steps on each ledge rising from the middle to the ends so that they meet the next copy in a point, a parapet on top. Ends flat at x +-4: repeats at 8 m.")
+    return about, tags("stepwell", ["stepwell wall", "baori", "vav", "terraced well side", "stepped tank wall"], "ground", {"Stone": STONE(True)}, setting=["town", "temple", "village"]), [L("Stone", sh, .8)]
+
+@I("town/ghat_steps")
+def ghat_steps():
+    W = 2.5; T = [SS, "#bc9a75", "#cfae88"]
+    sh = []
+    n, rise, run = 12, .26, .38
+    for k in range(n):
+        z1 = 2.6-run*k
+        sh.append(bx(f"s{k}", -W, W, rise*k, rise*(k+1), -2.6, z1, T[k % 3]))
+        sh.append(bx(f"nose{k}", -W, W, rise*(k+1)-.07, rise*(k+1)+.012, z1-.10, z1+.05, SS_L))
+    top = rise*n
+    sh.append(grp("joints", [box("j", [0, 1.6, 0], [.022, 4.0, 6], SS_J, mode="add")], mode="seam", blend=.022, repeat=lin(4, 1, 1, 1.25, 0, 0)))
+    y = rise*5
+    pf = [bx("die", -.80, .80, 0, y, .4, 2.75, SS_D), bx("m0", -.88, .88, 0, .18, .4, 2.83, SS), bx("m1", -.86, .86, y-.34, y-.22, .4, 2.81, SS_L), bx("top", -.92, .92, y-.02, y+.14, .4, 2.87, SS_L),
+          grp("sink", [bx("p", -.20, .20, .34, .84, 2.6, 2.9, SS_J)], mode="sub", repeat=lin(3, 1, 1, .48, 0, 0)),
+          turned("base", [(0, y+.13), (.30, y+.14), (.22, y+.26), (0, y+.261)], SS)]
+    pf[-1] = grp("seat", [sq("a", y+.13, y+.22, .38, SS), sq("b", y+.21, y+.34, .28, SS_D), sq("c", y+.33, y+.42, .34, SS_L)], at=[0, 0, 2.2])
+    sh.append(grp("platform", pf))
+    about = ("Mass: a flight of river steps 5 m wide, twelve steps rising 3.1 m with a lipped tread, joints every 1.25 m, and in the middle a small square moulded platform standing out into the river with a low seat stone. Sides and back flat: repeats at 5 m.")
+    return about, tags("steps", ["ghat", "river steps", "bathing steps", "stone stairs", "embankment"], "ground", {"Stone": STONE()}, setting=["town", "temple", "village"]), [L("Stone", sh, .85)]
+
+@I("temple/platform_star")
+def platform_star():
+    C, CL_, CD = "#c8a882", "#dbbd96", "#a1825f"
+    def plan(n, y0, y1, g, c):
+        a = 2.75+g
+        return grp(n, [bx("a", -a, a, y0, y1, -a, a, c), box("d", [0, r4((y0+y1)/2), 0], R([2*(2.70+g), y1-y0, 2*(2.70+g)]), c, rotate=[0, 45, 0]),
+                       bx("px", -3.9-g, 3.9+g, y0, y1, -1.55-g, 1.55+g, c), bx("pz", -1.55-g, 1.55+g, y0, y1, -3.9-g, 3.9+g, c)])
+    prof = [(0, .18, .30, CD), (.17, .34, .17, C), (.33, .44, .24, CL_), (.43, .66, .0, CD), (.65, .74, .14, CL_), (.73, .98, .02, C), (.97, 1.12, .20, CL_), (1.11, 1.38, -.02, CD), (1.37, 1.50, .10, C), (1.49, 1.70, .22, CL_)]
+    sh = [plan(f"l{i}", y0, y1, g, c) for i, (y0, y1, g, c) in enumerate(prof)]
+    sh.append(plan("floor", 1.69, 1.73, .0, C))
+    st = [bx("gap", -1.0, 1.0, .02, 2.5, 3.3, 6, CD, mode="sub")]
+    n = 7; h = 1.70/n
+    flight = [bx(f"s{k}", -1.0, 1.0, 0, h*(n-k), 3.25+.30*k, 3.25+.30*(k+1)+.02, C if k % 2 else CL_) for k in range(n)]
+    cheek = [bx("low", 1.0, 1.45, 0, .75, 4.1, 5.45, C), bx("lc", .95, 1.50, .73, .92, 4.05, 5.52, CL_), bx("hi", 1.0, 1.45, 0, 1.35, 3.3, 4.3, CD), bx("hc", .95, 1.50, 1.33, 1.52, 3.3, 4.36, CL_)]
+    for i, a in enumerate((0, 90, 180, 270)):
+        sh.append(grp(f"stair{i}", [grp("t", flight+[grp("cheeks", cheek, mirror="x")], rotate=[0, a, 0])]))
+    about = ("Mass: a temple platform about 11 m across and 1.7 m high on a star plan (two squares set across each other with a projection on every side), built up in ten mouldings that step in and out, a flat paved top and a flight of steps with stepped cheek walls on all four sides. Top bare.")
+    return about, tags("platform", ["temple platform", "star plinth", "jagati", "terrace", "temple base"], "ground", {"Stone": STONE()}, setting=["temple"]), [L("Stone", [grp("all", sh, size=.93)], .8)]
+
+@I("buildings/hall_barrel")
+def hall_barrel():
+    C, CL_, CD = "#cbab84", "#dfc29c", "#8f7354"
+    X, Z = 4.4, 2.5
+    sh = [bx("floor0", -X-.3, X+.3, 0, .22, -Z-.45, Z+.45, CD), bx("floor1", -X-.15, X+.15, .21, .46, -Z-.3, Z+.3, C)]
+    col = [bx("base", -.30, .30, .45, .70, -.30, .30, CL_), turned("shaft", [(0, .69), (.27, .70), (.20, .86), (.17, 2.70), (.24, 2.78), (.18, 2.86), (.20, 3.0), (.33, 3.16), (0, 3.161)], C),
+           bx("cap", -.34, .34, 3.15, 3.30, -.34, .34, CL_), bx("br_x", -.62, .62, 3.29, 3.46, -.18, .18, C), bx("br_z", -.18, .18, 3.29, 3.46, -.55, .55, C)]
+    for i, x in enumerate((1.02, 3.06)) :
+        sh.append(grp(f"col{i}", [grp("c", col, at=[x*1.33 if False else x, 0, Z-.35])], mirror="xz"))
+    sh.append(grp("col_end", [grp("c", col, at=[X-.35, 0, Z-.35])], mirror="xz") if False else grp("col_mid", [grp("c", col, at=[0, 0, Z-.35])], mirror="z"))
+    sh.append(grp("col_c", [grp("c", col, at=[4.1, 0, Z-.35])], mirror="xz"))
+    sh += [grp("beam", [bx("b", -X, X, 3.45, 3.80, Z-.62, Z-.08, CL_)], mirror="z"), grp("tie", [bx("b", X-.55, X-.02, 3.45, 3.80, -Z+.3, Z-.3, CL_)], mirror="x"),
+           grp("eave", [grp("e", [bx("s", -X-.25, X+.25, -.06, .06, 0, .85, CL_), bx("lip", -X-.25, X+.25, -.12, .03, .79, .89, C)], at=[0, 3.95, Z-.15], rotate=[18, 0, 0])], mirror="z"),
+           bx("deck_f", -X, X, 3.78, 4.12, Z-.75, Z-.02, C, mirror="z")]
+    yv = 4.10
+    def vault(n, x0, x1, ro, ri, c):
+        h = x1-x0; xm = (x0+x1)/2
+        return grp(n, [cyl("o", [r4(xm), yv, 0], ro, h, c, axis="x"), cyl("i", [r4(xm), yv, 0], ri, h+.2, c, axis="x", mode="sub"), bx("cut", x0-.2, x1+.2, yv-4, yv, -4, 4, c, mode="sub")])
+    R0 = Z-.05
+    sh += [vault("vault", -X, X, R0, R0-.26, C), vault("rim_l", -X-.12, -X+.22, R0+.10, R0-.34, CL_), vault("rim_r", X-.22, X+.12, R0+.10, R0-.34, CL_)]
+    sh.append(grp("ribs", [vault("rib", -.07, .07, R0+.055, R0-.1, CL_)], repeat=lin(7, 1, 1, 1.20, 0, 0)))
+    for i, a in enumerate((35, 62, 90)):
+        yy, zz = yv+R0*sin(a), R0*cos(a)
+        sh.append(box(f"course{i}", R([0, yy, zz]), [2*X+.1, .03, .10], CD, rotate=[-a+90, 0, 0], mode="sub", **({"mirror": "z"} if a != 90 else {})))
+    sh.append(bx("impost", -X-.1, X+.1, yv-.04, yv+.16, R0-.30, R0+.08, CL_, mirror="z"))
+    about = ("Mass: an open stone hall 9.4 x 5.9 m and 6.6 m high: a two step floor, two rows of five turned columns with bracket capitals, beams, a sloping eave on both long sides and a barrel vault roof with raised end arches and ribs, open at the gable ends. Bare inside.")
+    return about, tags("hall", ["pillared hall", "barrel roofed hall", "mandapa", "open pavilion", "chaitya hall"], "ground", {"Stone": STONE(True)}, setting=["temple", "palace"]), [L("Stone", sh, .75)]
+
+@I("town/well_indian")
+def well_indian():
+    C, CL_, CD = "#b07060", "#c48a76", "#7e4a40"
+    ROPE = "#c2a26a"
+    def oc(n, y0, y1, ap, c, **k): return octa(n, y0, y1, ap/cos(22.5), c, **k)
+    stone = [oc("step", 0, .14, 1.35, CD), oc("plat", .13, .28, 1.18, C),
+             turned("drum", [(0, .27), (.92, .28), (.92, .38), (.82, .42), (.82, .86), (.88, .90), (.88, .96), (.94, .99), (.94, 1.08), (0, 1.081)], C),
+             cyl("bore", [0, 1.0, 0], .68, 1.3, "#4a342c", mode="sub"),
+             grp("sunk", [box("p", [0, .64, 0], [.34, .34, .12], CD)], mode="sub", repeat=rad(10, .83))]
+    post = [bx("base", -.17, .17, .27, .55, -.17, .17, CL_), bx("shaft", -.11, .11, .54, 2.20, -.11, .11, C), bx("cap", -.16, .16, 1.95, 2.05, -.16, .16, CL_),
+            ball("knob", [0, 2.45, 0], [.20, .28, .20], CL_)]
+    stone.append(grp("posts", [grp("p", post, at=[1.02, 0, 0])], mirror="x"))
+    stone.append(bx("beam", -1.25, 1.25, 2.19, 2.36, -.10, .10, CL_))
+    stone.append(bx("hang", -.10, .10, 1.95, 2.22, -.09, -.045, C, mirror="z"))
+    yw = 1.90
+    wheel = [grp("rim", [cyl("o", [0, yw, 0], .19, .07, DOORL, axis="z"), cyl("i", [0, yw, 0], .14, .2, DOORL, axis="z", mode="sub")]),
+             cyl("core", [0, yw, 0], .06, .08, DOORC, axis="z"), box("sp1", [0, yw, 0], [.31, .05, .05], DOORC), box("sp2", [0, yw, 0], [.05, .31, .05], DOORC),
+             cyl("axle", [0, yw, 0], .03, .17, DOORC, axis="z")]
+    rope = [spl("rope", [(.17, yw, 0, .025), (.17, 1.50, 0, .025), (.17, 1.20, 0, .025)], ROPE), spl("over", [(.17, yw, 0, .025), (.12, yw+.14, 0, .025), (0, yw+.19, 0, .025), (-.12, yw+.14, 0, .025), (-.17, yw, 0, .025)], ROPE),
+            spl("tail", [(-.17, yw, 0, .025), (-.30, 1.50, .1, .025), (-.55, 1.12, .2, .025), (-.70, 1.10, .28, .025)], ROPE)]
+    bucket = [grp("pail", [turned("b", [(0, .85), (.13, .851), (.18, 1.14), (0, 1.141)], DOORL), cyl("in", [.0, 1.10, 0], .14, .42, "#3f2a1c", mode="sub")], at=[.17, 0, 0]),
+              spl("bail", [(.0, 1.12, 0, .016), (.05, 1.22, 0, .016), (.17, 1.27, 0, .016), (.29, 1.22, 0, .016), (.34, 1.12, 0, .016)], "#4a4e52")]
+    parts = {"wheel": {"layers": ["Wood_wheel"], "joint": "spin", "pivot": [0, yw, 0], "axis": [0, 0, 1]},
+             "bucket": {"layers": ["Wood_bucket", "Rope"], "joint": "loose"}}
+    about = ("Mass: a village well 2.4 m high: an eight sided step and platform, a round moulded stone curb, hollow and empty, two stone posts with knobs and a stone beam, a wooden pulley wheel, a rope over it and a wooden bucket hanging above the water.")
+    tg = tags("well", ["village well", "water well", "pulley well", "kuan", "draw well"], "ground", {"Stone": STONE(), "Wood_wheel": W_(), "Wood_bucket": W_(), "Rope": {"material": "rope"}},
+              setting=["village", "town"], sockets={"water": {"for": "water", "at": [0, .55, 0], "size": 1.3}}, parts=parts)
+    return about, tg, [L("Stone", stone, .8), L("Wood_wheel", wheel, .7), L("Wood_bucket", bucket, .7), L("Rope", rope, .95)]
+
+@I("buildings/tower_fort")
+def tower_fort():
+    T = [RED, "#9d5044", "#b36253"]
+    R_ = lambda y: 4.25-.55*min(1, max(0, (y-.6)/3.68))
+    sh = [turned("step0", [(0, 0), (4.62, .001), (4.62, .22), (0, .221)], RED_D), turned("step1", [(0, .21), (4.52, .22), (4.52, .42), (0, .421)], RED),
+          turned("step2", [(0, .41), (4.42, .42), (4.42, .62), (0, .621)], RED_D)]
+    ys = [.6, 1.06, 1.52, 1.98, 2.44, 2.9, 3.36, 3.82, 4.28]
+    for i, (a, b) in enumerate(zip(ys, ys[1:])):
+        sh.append(turned(f"c{i}", [(0, a), (R_(a)-.035, a+.001), (R_(a), a+.035), (R_(b), b-.035), (R_(b)-.035, b), (0, b+.001)], T[(0, 1, 0, 2, 0, 1, 2, 0)[i]]))
+        sh.append(box(f"v{i}", [0, r4((a+b)/2), 0], [.022, r4(b-a), .10], RED_J, mode="sub", repeat=rad(30+(i % 2)*0, r4((R_(a)+R_(b))/2))) if i % 2 == 0
+                  else grp(f"v{i}", [box(f"h{i}", [0, r4((a+b)/2), 0], [.022, r4(b-a), .10], RED_J, repeat=rad(30, r4((R_(a)+R_(b))/2)))], mode="sub", at=[0, 0, 0], rotate=[0, 6, 0]))
+    sh += [turned("upper", [(0, 4.27), (3.70, 4.28), (3.70, 5.0), (0, 5.001)], RED),
+           turned("band_low", [(0, 4.24), (3.76, 4.241), (3.80, 4.29), (3.75, 4.34), (0, 4.341)], RED_L),
+           turned("band_top", [(0, 4.96), (3.75, 4.961), (3.82, 5.01), (3.76, 5.06), (0, 5.061)], RED_L),
+           box("slit", [0, 4.66, 0], [.075, .42, .5], "#3a211d", mode="sub", repeat=rad(24, 3.68)),
+           grp("parapet", [cyl("o", [0, 5.16, 0], 3.74, .34, RED), cyl("i", [0, 5.2, 0], 3.36, .6, RED, mode="sub")])]
+    m = 30
+    for i in range(m):
+        a = 360*i/m
+        mer = battlement("m", 0, 0, .52, .72, .34, RED, RED_D)
+        mer["at"] = [0, 5.30, 3.56]
+        sh.append(grp(f"mer{i}", [mer], rotate=[0, r4(a), 0]))
+    about = ("Mass: a round red sandstone fort bastion 9 m across and 6 m high, the corner and end piece of the 6 m fort wall: the same three plinth steps, block courses with a slight batter, arrow slits, two bands at 4.3 and 5 m, a walk at 5 m and a ring of thirty leaf shaped merlons. A wall socket at the centre of its foot.")
+    return about, tags("tower", ["bastion", "fort tower", "round tower", "castle tower", "rampart tower"], "ground", {"Stone": {"material": "sandstone", "hollow": True}}, setting=["fortress", "palace"], sockets={"post": {"joins": "wall", "at": [0, 0, 0]}}), [L("Stone", sh, .85)]
+
+# ================================================================ CHINESE
+LAC, LAC_D, OCH, OCH_D, OCH_L = "#8f2f26", "#6e231d", "#c98a2b", "#9c661c", "#dc9f3c"
+GRN, GRN_L, GRN_D = "#3f7a62", "#56957b", "#2c5a47"
+BRICK, MORTAR, TILE, TILE_D, TILE_L = "#6d6f6e", "#b4b2aa", "#55595a", "#3d4142", "#6d7273"
+MARBLE, MARBLE_D, PAINT, PAINT_L = "#d3d0c8", "#aeaaa0", "#2f5d63", "#4f8a78"
+def lum(**k): return {"material": "lumber", "finish": ["lacquered"], **k}
+PAINTED = {"material": "lumber", "finish": ["painted"]}
+def glaze(): return {"material": "roof_tile", "finish": ["glazed"], "hollow": True}
+def tier_roof(tag, N, ai, ae, ye, yt, lift, rows, gl, rr=.085, apex=False):
+    """A curved tiled roof with N sides (4 or 8): apothem ai at the top yt, ae at the eave ye; corners lift by `lift`."""
+    c, cl, cd = gl; k = math.tan(math.pi/N); ck = math.cos(math.pi/N)
+    Y = lambda z: ye+(yt-ye)*(1-min(1, max(0, (z-ai)/(ae-ai))))**1.6
+    core = []
+    ts = [0, .2, .45, .72, 1.0]
+    zs = [ae-(ae-ai)*t for t in ts]                       # from the eave up
+    for i in range(len(zs)-1):
+        a0, a1 = zs[i], zs[i+1]; y0, y1 = Y(a0)-(.14 if i == 0 else .06), Y(a1)
+        cone = r4(1-a1/a0)
+        if N == 8:
+            core.append(grp(f"{tag}f{i}", [S("polygon", "o", [0, 0, 0], R([2*a0/ck, y1-y0, 2*a0/ck]), c, points=8, cone=cone)], at=R([0, (y0+y1)/2, 0]), rotate=[0, 22.5, 0]))
+        else:
+            core.append(box(f"{tag}f{i}", R([0, (y0+y1)/2, 0]), R([2*a0, y1-y0, 2*a0]), c, cone=cone))
+    he = ae*k
+    L_ = lambda x, z: lift*(abs(x)/he)**3*max(0, (z-ai)/(ae-ai))**2
+    face = []
+    n = max(1, rows//2)
+    for j in range(n):
+        x = he*(j+.5)/n*.96
+        z0 = max(ai+.02, x/k)
+        if ae-z0 < .15: continue
+        zz = [z0+(ae+.08-z0)*t for t in (0, .35, .68, 1.0)]
+        face.append(spl(f"row{j}", [(r4(x), r4(Y(z)+L_(x, z)+.03), r4(z), rr) for z in zz], cl))
+        face.append(ball(f"end{j}", R([x, ye+L_(x, ae)+.01, ae+.09]), [rr*2.7, rr*2.7, rr*1.6], c))
+    xs = [he*t for t in (0, .35, .65, .85, 1.0)]
+    face.append(spl("eave", [(r4(x), r4(ye+L_(x, ae)-.09), r4(ae-.02), .10) for x in xs], cd))
+    face.append(spl("eave2", [(r4(x), r4(ye+L_(x, ae)-.22), r4(ae-.20), .09) for x in xs], c))
+    hz = [ai+(ae-ai)*t for t in (.03, .3, .6, .85, 1.0)]
+    hip = [spl("hip", [(r4(z*k), r4(Y(z)+L_(z*k, z)+.10), r4(z), .14) for z in hz], c),
+           spl("tip", [(r4(he), r4(ye+lift+.10), r4(ae), .13), (r4(he+.16*math.sin(math.pi/N)), r4(ye+lift+.28), r4(ae+.16), .09), (r4(he+.20*math.sin(math.pi/N)), r4(ye+lift+.52), r4(ae+.20), .05)], cl),
+           ball("beast", R([(hz[2])*k, Y(hz[2])+L_(hz[2]*k, hz[2])+.30, hz[2]]), [.2, .28, .2], cl)]
+    faces = [grp(f"{tag}s{i}", [grp("t", [grp("m", face, mirror="x")]+hip, rotate=[0, 360*i/N, 0])]) for i in range(N)]
+    return core+faces
+def lattice(n, x0, x1, y0, y1, z, c, nx=4, ny=4):
+    w, h = x1-x0, y1-y0
+    k = [grp("fr", [bx("o", x0, x1, y0, y1, z-.05, z+.05, c), bx("i", x0+.09, x1-.09, y0+.09, y1-.09, z-1, z+1, c, mode="sub")])]
+    k.append(box("v", R([(x0+x1)/2, (y0+y1)/2, z]), R([.045, h-.1, .05]), c, repeat=lin(nx-1, 1, 1, w/nx, 0, 0)))
+    k.append(box("h", R([(x0+x1)/2, (y0+y1)/2, z]), R([w-.1, .045, .05]), c, repeat=lin(1, ny-1, 1, 0, h/ny, 0)))
+    return grp(n, k)
+
+@D_("chinese/architecture/buildings/pagoda_three")
+def pagoda_three():
+    k = cos(22.5)
+    def oc(n, y0, y1, ap, c, **kw): return octa(n, y0, y1, ap/k, c, **kw)
+    stone = [oc("base", 0, .28, 5.9, MARBLE_D), oc("die", .27, .72, 5.55, MARBLE), oc("top", .71, .90, 5.75, MARBLE),
+             grp("steps", [bx(f"s{i}", -1.3, 1.3, 0, .9-.22*(i+1), 5.4, 5.95+.34*i, MARBLE if i % 2 else MARBLE_D) for i in range(3)])]
+    wood, beam, gilt = [], [], []
+    def ring_cols(tag, ap, y0, y1, r):
+        rc = ap/k
+        for i, a in enumerate((22.5, 67.5)):
+            x, _, z = polar(rc, a, 0)
+            wood.append(grp(f"{tag}{i}", [cyl("c", R([x, (y0+y1)/2, z]), r, r4(y1-y0), LAC)], mirror="xz"))
+    def walls_(tag, ap, y0, y1, door=False):
+        wood.append(oc(tag+"core", y0, y1, ap, LAC_D))
+        half = ap*math.tan(math.radians(22.5))
+        face = [lattice("lat", -half*.62, half*.62, y0+(y1-y0)*.30, y1-.45, ap+.02, LAC, 4, 3), bx("sill", -half*.8, half*.8, y0+(y1-y0)*.24, y0+(y1-y0)*.30, ap-.1, ap+.10, LAC),
+                bx("back", -half*.55, half*.55, y0+(y1-y0)*.33, y1-.5, ap-.02, ap+.012, "#3c2622")]
+        for i in range(1 if door else 0, 8):
+            wood.append(grp(f"{tag}w{i}", [grp("t", face, rotate=[0, 45*i, 0])]))
+    def brackets(tag, ap, y):
+        beam.append(oc(tag+"beam", y, y+.26, ap+.16, PAINT))
+        beam.append(oc(tag+"beam2", y+.25, y+.36, ap+.34, PAINT_L))
+        beam.append(oc(tag+"beam3", y+.35, y+.56, ap+.20, PAINT))
+        beam.append(grp(tag+"dg", [box("b", [0, y+.45, 0], [.20, .22, .26], PAINT_L, repeat=rad(32, ap+.42))]))
+    def rail(tag, ap, y):
+        wood.append(oc(tag+"deck", y-.18, y+.02, ap+.12, LAC_D))
+        wood.append(grp(tag+"rail", [oc("o", y+.58, y+.70, ap+.04, LAC), oc("i", y+.4, y+.9, ap-.10, LAC, mode="sub")]))
+        wood.append(grp(tag+"rail2", [oc("o", y+.20, y+.28, ap+.02, LAC), oc("i", y, y+.5, ap-.08, LAC, mode="sub")]))
+        wood.append(grp(tag+"bal", [box("b", [0, y+.32, 0], [.10, .68, .10], LAC, repeat=rad(48, ap-.03))]))
+    # ground storey
+    ring_cols("g", 4.6, .9, 4.0, .19); walls_("g", 3.55, .9, 4.1, door=True)
+    wood.append(bx("doorframe", -1.12, 1.12, .9, 3.55, 3.45, 3.66, LAC))
+    wood.append(bx("doorcut", -.92, .92, .9, 3.35, 3.35, 3.9, "#2e1d18", mode="sub"))
+    brackets("g", 4.55, 3.9)
+    tile = tier_roof("r1", 8, 3.3, 5.85, 4.75, 6.15, .50, 8, (GRN, GRN_L, GRN_D))
+    # second storey
+    rail("b2", 3.75, 6.20); ring_cols("m", 3.35, 6.2, 8.35, .15); walls_("m", 2.75, 6.1, 8.4)
+    brackets("m", 3.3, 8.25)
+    tile += tier_roof("r2", 8, 2.6, 4.75, 9.10, 10.35, .45, 6, (GRN, GRN_L, GRN_D))
+    rail("b3", 3.0, 10.40); ring_cols("t", 2.65, 10.4, 12.3, .13); walls_("t", 2.15, 10.3, 12.35)
+    brackets("t", 2.6, 12.2)
+    tile += tier_roof("r3", 8, .28, 4.15, 13.0, 15.7, .48, 6, (GRN, GRN_L, GRN_D))
+    gilt = [turned("fin", [(0, 15.45), (.55, 15.5), (.58, 15.75), (.30, 15.9), (.22, 16.05), (.44, 16.3), (.46, 16.5), (.22, 16.75), (.15, 16.85), (.30, 17.0), (.30, 17.15), (.10, 17.35), (.06, 17.8), (0, 17.81)], "#c39a3c")]
+    dl, dr, parts = door_leaves(.94, .9, 3.36, 3.50, LAC, "#c39a3c")
+    about = ("Mass: an eight sided three storey tower 18 m high on a white marble platform with steps: a ring of red columns and lattice walls on each storey, painted bracket bands, two balconies with rails, three green glazed roofs with lifted corners and hip ridges, a gilt finial and a double door at the front.")
+    tg = tags("pagoda", ["pavilion tower", "three storey tower", "chinese tower", "temple tower", "octagonal pavilion"], "ground",
+              {"Stone": {"material": "marble", "hollow": True}, "Wood": lum(hollow=True), "Wood_beam": {**PAINTED, "hollow": True}, "Tile": glaze(), "Gilt": {"material": "gold", "hollow": True}, "Wood_door_l": lum(), "Wood_door_r": lum()},
+              setting=["temple", "town"], parts=parts)
+    return about, tg, [L("Stone", stone, .7), L("Wood", wood, .4), L("Wood_beam", beam, .6), L("Tile", tile, .3), L("Gilt", gilt, .25, 1), L("Wood_door_l", dl, .35), L("Wood_door_r", dr, .35)]
+
+@D_("chinese/architecture/buildings/drum_tower")
+def drum_tower():
+    RM, RM_D = "#9c4034", "#7c2f27"
+    stone = [sq("base", 0, .3, 4.9, MARBLE_D), sq("die", .29, .68, 4.6, MARBLE), sq("top", .67, .85, 4.8, MARBLE),
+             sq("course", .84, 1.7, 3.72, "#a9a79f"), bx("c_cut", -1.15, 1.15, .84, 1.8, 3.4, 4.4, "#8d8b83", mode="sub"),
+             grp("j", [box("j", [0, 1.28, 0], [8, .03, 8], "#77766f")], mode="seam", blend=.03),
+             grp("steps", [bx(f"s{i}", -1.5, 1.5, 0, .85-.21*(i+1), 4.6, 5.0+.34*i, MARBLE if i % 2 else MARBLE_D) for i in range(3)])]
+    wall = [bx("body", -3.6, 3.6, 1.68, 4.2, -3.6, 3.6, RM), pointed("arch", 1.0, 2.75, 1.02, .8, 2.0, "#3a1d18", z=3.6, mode="sub"),
+            grp("arch_rim", [pointed("o", 1.22, 2.75, 1.25, 1.7, .12, MARBLE, z=3.6), pointed("i", 1.0, 2.75, 1.02, 1.5, .5, MARBLE, z=3.6, mode="sub")])]
+    stone_cut = pointed("acut", 1.0, 2.75, 1.02, .8, 2.0, "#8d8b83", z=3.6, mode="sub"); stone.insert(5, stone_cut)
+    beam, wood, tile = [], [], []
+    def brackets(tag, a, y):
+        beam.append(sq(tag+"b0", y, y+.30, a+.06, PAINT)); beam.append(sq(tag+"b1", y+.29, y+.42, a+.30, PAINT_L)); beam.append(sq(tag+"b2", y+.41, y+.70, a+.12, PAINT))
+        for i in range(4):
+            beam.append(grp(f"{tag}dg{i}", [grp("t", [box("d", [0, y+.55, a+.24], [.24, .28, .34], PAINT_L, repeat=lin(9, 1, 1, a*2/9, 0, 0))], rotate=[0, 90*i, 0])]))
+    brackets("lo", 3.6, 4.15)
+    Yg = (OCH, OCH_L, OCH_D)
+    tile += tier_roof("r1", 4, 3.1, 5.15, 4.95, 6.35, .55, 20, Yg, rr=.11)
+    wood += [sq("deck", 6.0, 6.55, 3.55, LAC_D, 0)]
+    beam.append(sq("deck_band", 6.30, 6.52, 3.72, PAINT))
+    rail = [grp("r", [sq("o", 7.20, 7.34, 3.62, LAC, 0), sq("i", 7.0, 7.6, 3.46, LAC, 0, mode="sub")]), grp("r2", [sq("o", 6.75, 6.85, 3.60, LAC, 0), sq("i", 6.5, 7.0, 3.46, LAC, 0, mode="sub")])]
+    for i in range(4):
+        rail.append(grp(f"p{i}", [grp("t", [box("p", [0, 6.92, 3.54], [.13, .80, .13], LAC, repeat=lin(13, 1, 1, .575, 0, 0))], rotate=[0, 90*i, 0])]))
+    wood += rail
+    cols = []
+    for x in (1.45, 3.0):
+        cols.append(grp(f"cf{x}", [cyl("c", [x, 7.95, 3.0], .18, 2.9, LAC)], mirror="xz"))
+    cols.append(grp("cs", [cyl("c", [3.0, 7.95, 1.0], .18, 2.9, LAC)], mirror="xz"))
+    wood += cols + [grp("lintel", [bx("f", -3.1, 3.1, 9.05, 9.30, 2.86, 3.14, LAC)], mirror="z"), grp("lintel_s", [bx("s", 2.86, 3.14, 9.05, 9.30, -3.1, 3.1, LAC)], mirror="x")]
+    brackets("hi", 3.0, 9.30)
+    tile += tier_roof("r2", 4, 1.7, 4.55, 10.15, 11.9, .55, 18, Yg, rr=.11)
+    tile += [bx("ridge_base", -2.0, 2.0, 11.7, 12.15, -.9, .9, OCH), box("gable", [0, 12.25, 0], [3.7, .9, 1.7], OCH, cone=.0),
+             bx("ridge", -2.15, 2.15, 12.65, 12.95, -.22, .22, OCH_L), grp("jl", [box("j", [0, 12.25, 0], [.09, .9, 1.9], OCH_D)], mode="sub", repeat=lin(9, 1, 1, .42, 0, 0))]
+    tile += [grp("ends", [bx("block", 1.95, 2.30, 12.6, 13.15, -.22, .22, OCH), spl("horn", [(2.15, 13.05, 0, .16), (2.22, 13.35, 0, .12), (2.02, 13.5, 0, .08), (1.86, 13.40, 0, .05)], OCH_L)], mirror="x")]
+    # the drum, lying with its skins to front and back, on a stand
+    dy = 7.85
+    body = [turned("b", [(0, -.72), (.88, -.719), (1.02, -.45), (1.10, 0), (1.02, .45), (.88, .719), (0, .72)], LAC)]
+    drum = [grp("d", body, at=[0, dy, 0], rotate=[90, 0, 0]), grp("studs", [ball("s", [0, 0, 0], [.11, .11, .09], "#c39a3c", repeat=rad(20, .91, "z"))], at=[0, dy, .70], mirror=None) if False else
+            grp("hoop", [cyl("o", [0, dy, .68], .96, .12, LAC_D, axis="z"), cyl("i", [0, dy, .68], .84, .4, LAC_D, axis="z", mode="sub")]),
+            grp("hoop_b", [cyl("o", [0, dy, -.68], .96, .12, LAC_D, axis="z"), cyl("i", [0, dy, -.68], .84, .4, LAC_D, axis="z", mode="sub")])]
+    skin = [cyl("f", [0, dy, .72], .85, .08, "#d9c59a", axis="z"), cyl("bk", [0, dy, -.72], .85, .08, "#d9c59a", axis="z")]
+    wood += [bx("stand_b", -.9, .9, 6.5, 6.75, -.6, .6, DOORC), grp("stand_l", [bx("l", .50, .72, 6.7, 7.05, -.45, .45, DOORC)], mirror="x")]
+    dl, dr, parts = door_leaves(1.0, .85, 3.75, 2.85, LAC, "#c39a3c")
+    wall_extra = bx("recess", -1.02, 1.02, .8, 3.8, 2.6, 3.0, "#3a1d18", mode="sub")
+    wall.insert(2, wall_extra); stone.insert(6, bx("recess", -1.02, 1.02, .85, 3.8, 2.6, 3.0, "#8d8b83", mode="sub"))
+    parts["drum"] = {"layers": ["Wood_drum", "Leather_drum"], "joint": "loose"}
+    about = ("Mass: a drum tower 13.5 m high: a marble platform with steps, a square red masonry base on a stone course with an arched double door, painted bracket bands, a yellow glazed roof with lifted corners, a railed gallery, an open storey of red columns round a great lacquered drum on a stand, and a second roof with a ridge and curled ends.")
+    tg = tags("drum_tower", ["drum tower", "gate tower", "chinese tower", "watch tower", "temple tower"], "ground",
+              {"Stone": {"material": "marble", "hollow": True}, "Brick": {"material": "brick", "finish": ["painted"], "hollow": True}, "Wood": lum(hollow=True), "Wood_beam": {**PAINTED, "hollow": True},
+               "Tile": glaze(), "Wood_drum": lum(hollow=True), "Leather_drum": {"material": "leather"}, "Wood_door_l": lum(), "Wood_door_r": lum()}, setting=["town", "temple"], parts=parts)
+    return about, tg, [L("Stone", stone, .7), L("Brick", wall, .85), L("Wood", wood, .4), L("Wood_beam", beam, .6), L("Tile", tile, .3), L("Wood_drum", drum, .35), L("Leather_drum", skin, .8), L("Wood_door_l", dl, .35), L("Wood_door_r", dr, .35)]
+
+@D_("chinese/architecture/buildings/house_courtyard_chinese")
+def house_courtyard_chinese():
+    X, ZF, ZB = 5.9, 2.0, -2.6
+    stone = [bx("plat0", -6.4, 6.4, 0, .25, -3.1, 3.0, MARBLE_D), bx("plat1", -6.3, 6.3, .24, .62, -3.0, 2.9, MARBLE),
+             grp("steps", [bx("s0", -1.9, 1.9, 0, .21, 2.8, 3.7, MARBLE), bx("s1", -1.9, 1.9, 0, .42, 2.8, 3.36, MARBLE_D)]),
+             grp("j", [box("j", [0, .43, 0], [.03, .5, 8], "#8d8b83")], mode="seam", blend=.03, repeat=lin(8, 1, 1, 1.5, 0, 0))]
+    brick = [grp("side", [bx("s", X-.55, X, .6, 3.75, ZB, ZF+.45, BRICK)], mirror="x"), bx("back", -X+.3, X-.3, .6, 3.75, ZB, ZB+.4, BRICK),
+             grp("dado", [bx("d", 1.72, X-.5, .6, 1.45, ZF-.25, ZF+.05, "#8a8c8a")], mirror="x"),
+             grp("courses", [box("c", [0, 2.18, 0], [13, .025, 9], MORTAR)], mode="seam", blend=.02, repeat=lin(1, 13, 1, 0, .24, 0)),
+             grp("corbel", [bx("a", X-.62, X+.08, 3.45, 3.62, ZF+.3, ZF+.62, "#8a8c8a"), bx("b", X-.64, X+.10, 3.61, 3.80, ZF+.3, ZF+.80, "#9a9c9a")], mirror="x")]
+    wood = []
+    for i, x in enumerate((1.6, 3.55, 5.3)):
+        wood.append(grp(f"post{i}", [cyl("c", [x, 2.1, ZF+.22], .15 if i != 1 else .11, 3.0, LAC)], mirror="x"))
+        stone.append(grp(f"pb{i}", [cyl("c", [x, .70, ZF+.22], .24, .18, MARBLE_D, round=.3)], mirror="x"))
+    wood += [bx("beam", -X+.1, X-.1, 3.35, 3.62, ZF+.02, ZF+.36, LAC), bx("plate", -X+.1, X-.1, 3.74, 3.92, ZF, ZF+.5, LAC_D), bx("head", -1.62, 1.62, 2.95, 3.1, ZF-.1, ZF+.1, LAC)]
+    paint = [bx("frieze", -X+.3, X-.3, 3.60, 3.78, ZF, ZF+.28, PAINT), grp("blk", [box("b", [0, 3.69, ZF+.34], [.28, .16, .18], PAINT_L)], repeat=lin(17, 1, 1, .62, 0, 0))]
+    for s in (-1, 1):
+        a, b = sorted((s*1.72, s*(X-.52)))
+        wood.append(grp(f"win{s}", [bx("frame", a, b, 1.42, 3.36, ZF-.18, ZF-.02, LAC), bx("hole", a+.14, b-.14, 1.58, 3.20, ZF-1, ZF+1, LAC, mode="sub")]))
+        wood.append(bx(f"mul{s}", (a+b)/2-.07, (a+b)/2+.07, 1.5, 3.3, ZF-.16, ZF-.0, LAC))
+        for j, (p, q) in enumerate(((a+.12, (a+b)/2-.05), ((a+b)/2+.05, b-.12))):
+            wood.append(lattice(f"lat{s}{j}", p, q, 1.56, 3.22, ZF-.10, "#9a4032", 4, 5))
+        wood.append(bx(f"dark{s}", a+.1, b-.1, 1.5, 3.3, ZF-.30, ZF-.20, "#33201c"))
+        c0, c1 = sorted((s*1.02, s*1.5))
+        wood.append(bx(f"side{s}", c0-.04, c1+.04, .6, 3.0, ZF-.14, ZF-.02, LAC))
+        wood.append(lattice(f"slat{s}", c0+.02, c1-.02, 1.5, 2.8, ZF+.0, "#9a4032", 2, 5))
+    wood += [bx("over", -1.55, 1.55, 3.05, 3.4, ZF-.2, ZF-.1, "#33201c"), lattice("fan", -.95, .95, 3.02, 3.38, ZF-.05, LAC, 6, 2), bx("sill", -1.05, 1.05, .6, .76, ZF-.15, ZF+.08, LAC_D)]
+    dl, dr, parts = door_leaves(.99, .74, 2.98, ZF-.08, DOORL, "#a8763f")
+    RX, B, H, YE = 6.15, 3.3, 1.9, 3.95
+    Y = lambda z: YE+H*max(0, 1-z/B)**1.5
+    zs = [0, .7, 1.45, 2.3, B]
+    front = []
+    for i, (za, zb) in enumerate(zip(zs, zs[1:])):
+        ya, yb = Y(za), Y(zb)
+        front.append(box(f"pan{i}", R([0, (ya+yb)/2-.07, (za+zb)/2]), R([2*RX, .14, math.hypot(zb-za, yb-ya)+.04]), TILE_D, rotate=[r4(math.degrees(math.atan2(ya-yb, zb-za))), 0, 0]))
+    rows = []
+    for i in range(14):
+        x = .23+.455*i
+        rows.append(spl(f"row{i}", [(r4(x), r4(Y(z)+.03), r4(z), .09) for z in (.05, .7, 1.45, 2.3, B+.04)], TILE_L if i % 2 else TILE))
+        rows.append(cyl(f"end{i}", R([x, Y(B)+.02, B+.05]), .12, .08, TILE, axis="z", round=.12))
+    rows.append(spl("desc", [(RX-.05, r4(Y(z)+.16), r4(z), .14) for z in (.05, .7, 1.45, 2.3, B)], TILE_L))
+    rows.append(spl("desc_tip", [(RX-.05, r4(Y(B)+.16), B, .14), (RX-.05, r4(Y(B)+.30), B+.14, .09), (RX-.05, r4(Y(B)+.46), B+.14, .05)], TILE_L))
+    front.append(grp("rows", rows, mirror="x"))
+    front.append(bx("lip", -RX, RX, YE-.17, YE-.03, B-.14, B+.02, TILE_D))
+    tile = [grp("slopes", front, mirror="z"), bx("ridge", -RX+.1, RX-.1, YE+H-.1, YE+H+.22, -.13, .13, TILE), bx("ridge_top", -RX+.05, RX-.05, YE+H+.21, YE+H+.32, -.17, .17, TILE_L)]
+    tile.append(grp("ridge_ends", [bx("b", RX-.32, RX+.04, YE+H-.05, YE+H+.40, -.17, .17, TILE), spl("h", [(RX-.12, YE+H+.34, 0, .13), (RX-.02, YE+H+.62, 0, .09), (RX-.14, YE+H+.76, 0, .06), (RX-.3, YE+H+.68, 0, .04)], TILE_L)], mirror="x"))
+    rw = [grp("eaves", [grp("raft", [box("r", [0, YE-.20, 2.85], [.13, .16, .85], LAC)], repeat=lin(25, 1, 1, .47, 0, 0)), bx("purlin", -RX+.2, RX-.2, YE-.34, YE-.22, 2.35, 2.55, "#6e4630")], mirror="z")]
+    fill = []
+    y = 3.74; k = 0
+    while y < YE+H-.1:
+        top = y+.2
+        z = B*(1-(max(0, top-YE)/H)**(1/1.5))-.04
+        z = max(.16, z)
+        fill.append(bx(f"g{k}", X-.5, X-.06, y, top+.02, -min(2.6, z), min(2.45, z), BRICK)); y = top; k += 1
+    stone_gable = [grp("gable_fill", fill, mirror="x")]
+    brick += stone_gable
+    about = ("Mass: a one storey grey brick house 13 m wide on a stone platform with steps: brick gable walls with stepped tops, grey stone dado, red posts on stone drums, a painted beam, two wide lattice windows, a double panelled door with lattice sidelights and a grey tiled roof with curved slopes and ridge ends.")
+    tg = tags("house", ["courtyard house", "chinese house", "brick house", "siheyuan hall", "grey tile house"], "ground",
+              {"Stone": {"material": "marble", "hollow": True}, "Brick": {"material": "brick", "hollow": True}, "Wood": lum(hollow=True), "Wood_beam": PAINTED, "Tile": {"material": "roof_tile", "hollow": True}, "Wood_roof": lum(hollow=True), "Wood_door_l": lum(), "Wood_door_r": lum()},
+              setting=["home", "town", "village"], parts=parts)
+    return about, tg, [L("Stone", stone, .75), L("Brick", brick, .9), L("Wood", wood, .4), L("Wood_beam", paint, .6), L("Tile", tile, .6), L("Wood_roof", rw, .6), L("Wood_door_l", dl, .4), L("Wood_door_r", dr, .4)]
 
 def main(args):
     nf = ROOT / "_scratch/sh34/numbers.json"; nums = json.loads(nf.read_text()) if nf.exists() else {}

@@ -3,7 +3,8 @@ Usage: python tools/designs/sh35.py [type ...]   (writes candidates/cNN.json, re
 import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, L, almond, hip_roof
+from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, ring, L
+from he16 import up
 
 FUN, TYPES = {}, {}
 def design(p):
@@ -359,6 +360,10 @@ def ndebele():
         motif(f"mid{s}", s*.84, 1.0, hf, .34, 1.3, RED if s < 0 else GRN)
     paint.append(bx("band", -2.2, 2.2, 2.34, 2.45, hf-.03, hf+.035, BLK))
     paint.append(bx("base_band", .62, 2.2, .14, .25, hf-.03, hf+.035, BLK, mirror="x"))
+    for i, (x, w, col) in enumerate(((-1.45, .8, BLU), (0, 1.0, RED), (1.45, .8, GRN))):
+        paint.append(bx(f"backk{i}", x-w/2, x+w/2, .55, 1.65, -2.128, -2.07, BLK)); paint.append(bx(f"backc{i}", x-w/2+.055, x+w/2-.055, .605, 1.595, -2.148, -2.08, col))
+    paint.append(grp("side_motif", [bx("k", 2.17, 2.228, .55, 1.65, -1.55, -.75, BLK), bx("c", 2.18, 2.248, .605, 1.595, -1.495, -.805, YEL)], mirror="x"))
+    paint += [bx("back_top", -2.2, 2.2, 2.05, 2.16, -2.135, -2.07, BLK), bx("side_top", 2.17, 2.235, 2.05, 2.16, -2.1, -.2, BLK, mirror="x")]
     thatch += thatch_roof(4.9, 2.34, 1.0, 2.38, -1.17)
     # courtyard walls with a gate
     zf = 2.1
