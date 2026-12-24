@@ -172,7 +172,7 @@ def bell_gable():
             tags("bell_gable", ["bell tower", "mission", "church", "belfry", "campanario", "bells"], "ground", {"Plaster": {"material": "plaster", "finish": ["whitewashed"], "condition": ["chipped"]}, "Brick": {"material": "brick"}, "Stone": {"material": "sandstone", "finish": ["carved"]}, "Tile": {"material": "roof_tile"}, "Metal": {"material": "wrought_iron"}, "Wood_door": {"material": "oak"}, "Metal_door": {"material": "iron"}, **tg}, style=["baroque"], setting=["church", "town"],
                  parts={**parts, "door": {"layers": ["Wood_door", "Metal_door"], "joint": "hinge", "pivot": [-.58, 0, 0], "axis": [0, 1, 0]}}),
             [L("Plaster", [plaster], .9), L("Brick", brick, .9), L("Stone", stone, .85), L("Tile", tile, .8), L("Metal", cross, .5, 1), L("Wood_door", door, .75), L("Metal_door", iron, .5, 1), *ly])
-    return out[0], *scaled_all(.86, out[1], out[2])
+    return out[0], *scaled_all(.84, out[1], out[2])
 
 
 # ---------------------------------------------------------------- roundhouse
@@ -267,7 +267,7 @@ def broch():
     fall = turn("fallen_side", st, 52, mode="sub")
     top = [t for t in tops if t > 6.0][:-1]; rim = []
     for j, t in enumerate(reversed(top)): rim.append(turn(f"rim{j}", [box("gone", [0, t+3, 5-2.1+3.9*j/(len(top)-1)], [14, 6, 10], CD)], 52+(26, -20, 12, -28, 18, -8)[j % 6], mode="sub"))
-    rim.append(turn("bite", [box("bite", [0, near(7.6)+2, 3], [.8, 4, 2.2], CD, rotate=[0, 12, 0])], 216, mode="sub"))
+    rim.append(turn("bite", [box("bite", [0, near(7.6)+2, 3], [1.5, 4, 4], CD, rotate=[0, 6, 0])], 216, mode="sub"))
     # stacked openings in the court wall, opposite the gap
     voids = turn("voids", [box("v", [0, 4.7, -1.9], [.55, .56, .7], J, repeat=lin(1, 4, 1, 0, .92, 0))], 52, mode="sub")
     inner = [grp("inner_beds", [box("b", [0, 0, 0], [3.9, .36, 3.9], J, repeat=lin(1, 11, 1, 0, .72, 0))], at=[0, 4.2, 0], mode="seam", blend=.02)]
