@@ -348,11 +348,11 @@ def clods(n, x0, x1, za, ya, zb, yb, m, seed, s=1.0):
     rn = random.Random(seed); out = []; sg = 1 if za > zb else -1
     for i in range(m):
         t = .25+.5*((i*3) % 5)/4; x = x0+(x1-x0)*(i+.5)/m+rn.uniform(-.1, .1)
-        out.append(box(f"{n}{i}", R([x, ya+(yb-ya)*t, za+(zb-za)*t-sg*.09]), R([rn.uniform(.34, .62)*s, rn.uniform(.30, .52)*s, .22]), (EA, EA, "#8f7150", "#7b6043")[i % 4], round=.45, blend=.07,
+        out.append(box(f"{n}{i}", R([x, ya+(yb-ya)*t, za+(zb-za)*t-sg*.09]), R([rn.uniform(.34, .62)*s, rn.uniform(.30, .52)*s, .22]), (EA, EA, "#8f7150", "#7b6043")[i % 4], round=.75, blend=.09,
                        rotate=R([sg*-28, rn.uniform(-14, 14), rn.uniform(-35, 35)])))
     for i in range(max(2, m-2)):
         t = rn.uniform(.3, .75); x = x0+(x1-x0)*(i+1)/(m-1 if m > 3 else m+1)
-        out.append(box(f"{n}g{i}", R([x, ya+(yb-ya)*t, za+(zb-za)*t+sg*.06]), R([rn.uniform(.07, .13), rn.uniform(.45, .8)*s, .2]), EA_D, mode="sub", round=.5, blend=.04,
+        out.append(box(f"{n}g{i}", R([x, ya+(yb-ya)*t, za+(zb-za)*t+sg*.06]), R([rn.uniform(.16, .3), rn.uniform(.35, .65)*s, .17]), "#6f563b", mode="sub", round=.9, blend=.09,
                        rotate=R([sg*-28, 0, rn.uniform(-55, 55)])))
     return out
 def strata(n, y0, y1, step, wide=20):

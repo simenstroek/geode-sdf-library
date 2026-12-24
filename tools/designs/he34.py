@@ -41,12 +41,12 @@ def passage_tomb():
     prof = [R([R0*u, hy(R0*u)]) for u in (1, .97, .92, .84, .74, .62, .5, .38, .25, .12)]+[[0, HM+.01]]
     mass = [lathe("mound", [0, 0, ZC], prof, TURF[0])]
     for i in range(38):                                                # big low swells, no two alike
-        a = i*137.5+rn.uniform(-22, 22); rr = R0*.93*math.sqrt((i+.6)/38); z = ZC+rr*cos(a); s = rn.uniform(.7, 1.45)
+        a = i*137.5+rn.uniform(-22, 22); rr = R0*.93*math.sqrt((i+.6)/38); z = ZC+rr*cos(a); s = rn.uniform(1.0, 1.9)
         if z > ZF-.35: continue
         t = math.degrees(math.atan2(hy(max(0, rr-.2))-hy(min(R0, rr+.2)), .4))
-        mass.append(grp(f"swell{i}", [ball("b", [0, 0, 0], R([s, rn.uniform(.34, .56), s*rn.uniform(.6, .95)]), TURF[(i*2+rn.randrange(2)) % 3], rotate=R([t, rn.uniform(-30, 30), 0]))], at=R([rr*sin(a), hy(rr)-.03, z]), rotate=[0, r3(a), 0], blend=.13))
+        mass.append(grp(f"swell{i}", [ball("b", [0, 0, 0], R([s, rn.uniform(.30, .44), s*rn.uniform(.6, .95)]), TURF[(i*2+rn.randrange(2)) % 3], rotate=R([t, rn.uniform(-30, 30), 0]))], at=R([rr*sin(a), hy(rr)-.03, z]), rotate=[0, r3(a), 0], blend=.17))
     foot = [((R0-.02)*sin(a), .10, ZC+(R0-.02)*cos(a)) for a in range(62, 300, 6)]
-    mass += ragged("foot", foot, rn, out=(0, 0, 0), step=.60, size=(.72, .34, .60), hang=.05, blend=.18)
+    mass += ragged("foot", foot, rn, out=(0, 0, 0), step=.50, size=(.80, .34, .62), hang=.05, blend=.18)
     cut = [box("front", R([0, 2, ZF+1.35]), [8, 6, 2.8], TURF[2], mode="sub", blend=.05), box("door", [0, .8, ZF-1], [.96, 1.68, 4], TURF[2], mode="sub")]
     edge = lambda y: 2.92*max(.0, 1-(y/2.86)**1.8)**.60
     rim = [(-edge(y)-.10, y+.10, ZF+.10) for y in np.linspace(.1, 2.78, 14)]; rim = rim+[(0, 2.96, ZF+.10)]+[(-x, y, z) for x, y, z in rim[::-1]]
@@ -157,7 +157,7 @@ def abbey_ruin():
     ivy = ivy_on([[(2.62, .1), (2.55, 1.2), (2.72, 2.3), (2.45, 3.4), (2.62, 4.4), (2.1, 5.2)], [(2.72, 2.3), (2.25, 2.9), (2.1, 3.7)]], TH/2, rn)
     return ("Mass: the gable end of an abbey church, one block per course so that every course breaks off at its own place; the right slope keeps its coping, the left has fallen to the crown of the window. Cut: a tall pointed window with splays on both faces. In it intersecting tracery, arcs of the window's own radius rising from two mullions, with one part fallen out. "
             "Added: voussoirs, hood mould, jamb shafts, stepped buttresses; at left one standing pointed arch of the nave on a clustered pier with the springer of the next; at right a low broken wall. Fallen blocks in low turf, ivy with thick stems. Not symmetric.",
-            tags("ruin", ["abbey ruin", "ruined church", "ruined abbey", "gothic window", "monastery ruin", "church ruin"], "ground", mats(Stone=STONE, Turf="turf", Ivy="vine"), setting=["ruins", "church"]),
+            tags("ruin", ["abbey ruin", "ruined church", "ruined abbey", "gothic window", "monastery ruin", "church ruin"], "ground", mats(Stone=STONE, Turf="turf", Ivy="ivy"), setting=["ruins", "church"]),
             [L(n, [grp("All", q, size=.9)], g) for n, q, g in (("Stone", stone, .93), ("Turf", gr, .97), ("Ivy", ivy, .9))])
 def ivy_on(stems, z, rn):
     """Ivy on a wall face at z: thick stems and overlapping five-sided leaves tilted off the wall."""
@@ -210,11 +210,13 @@ def knocker_bronze_knot():
     floor, topz = .012, .0205; yk = YP-.006                                              # eye of the ring
     f = lambda x, y, h: (x, YP+y, floor+h)
     rose = []
-    for i in range(97):
-        a = 6*math.pi*i/96; q = math.cos(4*a/3); r = .0535+.0285*(q if q < 0 else q**1.6); rose.append((r*math.cos(a+math.pi/2), r*math.sin(a+math.pi/2), .0068))
-    rose[-1] = rose[0]; ring_ = [(.0565*math.cos(a), .0565*math.sin(a), .0052) for a in np.linspace(.3, .3+2*math.pi, 25)]; ring_[-1] = ring_[0]
-    knot_ = ribbons("k", [rose, ring_], f, BL_, [cyl("top", [0, YP, 0], .2, 2*topz, BL_, axis="z")], gap=.42, step=.008, soft=.001)
+    for i in range(145):                                               # r swings four times in three turns; the outer peaks are drawn to points
+        a = 6*math.pi*i/144; w = 4*a/3; q = math.cos(w); tri = 1-abs((w+math.pi) % (2*math.pi)-math.pi)/(math.pi/2)
+        r = .0535+(.026*q if q < 0 else .0305*(.35*q+.65*tri)); rose.append((r*math.cos(a+math.pi/4), r*math.sin(a+math.pi/4), .0080))
+    rose[-1] = rose[0]
+    knot_ = ribbons("k", [rose], f, BL_, [cyl("top", [0, YP, 0], .2, 2*topz, BL_, axis="z")], gap=.40, step=.006, soft=.001)
     bronze = [grp("plate", [cyl("disc", [0, YP, .010], RP, .020, B, axis="z", round=.15), cyl("rim", [0, YP, .0125], RP, .025, BL_, axis="z", round=.35), cyl("field", [0, YP, floor+.05], RP-.0135, .10, BD, axis="z", mode="sub"), cyl("line", [0, YP, .03], RP-.0065, .0135, BD, axis="z", mode="seam", blend=.0014)]), knot_,
+              ball("bead", [.0755*cos(0), YP, floor], [.017, .017, .016], BL_, mirror="x"), ball("bead2", [0, YP+.0755, floor], [.017, .017, .016], BL_), ball("bead3", [0, YP-.0755, floor], [.017, .017, .016], BL_),
               cyl("boss", [0, yk, .024], .029, .030, B, axis="z", round=.2),
               grp("eye", [cyl("tube", [0, yk, zr], .0265, .044, BL_, axis="x", round=.12), cyl("lip", [.0185, yk, zr], .0295, .008, BL_, axis="x", round=.35, mirror="x"), box("root", [0, yk, zr-.018], [.036, .046, .03], BL_, round=.2), cyl("bore", [0, yk, zr], rr*.99, .2, BD, axis="x", mode="sub")])]
     yb = yk-2*Rr
@@ -226,7 +228,7 @@ def knocker_bronze_knot():
             grp("carving", [spl(f"s{k}", [(x, yb+.0278*math.sin((y+o)/.0278), zr+.0278*math.cos((y+o)/.0278), r) for x, y, r in double(0, 0, .0125, 1.0, 90, 1, .0024)], BD) for k, o in enumerate((0, .0290))], mode="sub", blend=.0006)]
     lo = yb-.038
     sh = lambda n, q: fine(n, [grp("s", q, at=[0, -lo, 0])], 5)
-    return ("Mass: a round bronze plate and a thick ring. Cut: the plate's field is sunk round one unbroken four-lobed knot strand woven with a ring, over and under in turn; the ring's knob has an S spiral. Added: a wide lipped eye that holds the ring, a small strike plate below. "
+    return ("Mass: a round bronze plate and a thick ring. Cut: the plate's field is sunk round one unbroken knot strand with four pointed lobes, over and under in turn; the ring's knob has an S spiral. Added: a wide lipped eye that holds the ring, a small strike plate below. "
             "Symmetry: mirrored parts for lips and collars. The ring swings in its own layer. Back flat on z = 0.",
             tags("knocker", ["door knocker", "door ring", "ring handle", "door handle", "ring pull"], "wall", mats(Bronze={"material": "bronze"}, Bronze_ring={"material": "bronze"}), setting=["home", "church", "castle"],
                  parts={"ring": {"layers": ["Bronze_ring"], "joint": "hinge", "pivot": R([0, yk-lo, zr]), "axis": [1, 0, 0]}}),
@@ -302,7 +304,7 @@ def statue_janus():
             hand = [box("palm", R([-s*.125, y1+.012, z+.004]), [.085, .098, .062], CLT, round=.5, blend=.012, rotate=[0, 0, r3(math.degrees(math.atan2(u[1], u[0]*-s))*-s)])]
             for i, (o, l) in enumerate(((.038, .080), (.013, .092), (-.012, .088), (-.036, .070))):
                 a = np.array([-s*.150, y1+.018])+v*o*(1 if s < 0 else -1); e = a+u*l; za = z+.010; ze = min(z, float(Ft.hits([front(*e)])[0][0][2])+.012); hand.append(spl(f"f{i}", [(*a, za, .0145), (*(a+u*l*.5), (za+ze)/2+.008, .0145), (*e, ze, .012)], CLT))
-            return [grp(n, [spl("arm", pts, CLT, .012), *hand])], [spl(n+"_gap", [(x, y, z_+.0, q+.013) for x, y, z_, q in pts[3:]], D)]
+            return [grp(n, [spl("arm", pts, CLT, .012), *hand])], [spl(n+"_gap", [(x, y, z_+.0, q+.013) for x, y, z_, q in pts[3:]], C)]
         a, _ = arm(1, .500, .012, "arm_under"); b, gap = arm(-1, .590, .034, "arm_over")
         cuff = []
         return [grp("low", [*a, grp("gap", gap, mode="sub")], blend=.025), grp("over", b, blend=.018)]
