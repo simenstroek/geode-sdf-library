@@ -749,7 +749,17 @@ def stairs_wall():
     for i, x in enumerate(xs[:-1]): m += mpost(f"sp{i}", x, y(x)-.12, .80, 1.05)
     m += [mrun("lf", XL, X1-.1, H, .77, 1), turnz("le", X1-.1, [mrun("r", -.77, 1.22, H, 0, 2)]), mrun("bk", X0+.1, X1-.1, H, -1.22, 4)]
     about = ("Mass: a dressed stone rampart 5.2 m long and 2.2 m high with a stair climbing along its front face to a landing, under-stair solid ashlar. Marble copings, steps and a sloping string carry a balustrade of bud-capped posts up the stair, round the landing and along the wall top.")
-    return about, mtags("stairs", ["stone stairs", "wall stair", "rampart steps", "stairway", "outdoor stairs"], layers={"Stone": M("limestone"), "Marble": M("marble")}), [L("Stone", wall, .85), L("Marble", m, .55)]
+    return about, mtags("stairs", ["stone stairs", "wall stair", "rampart steps", "stairway", "outdoor stairs"], layers={"Stone": M("limestone"), "Marble": M("marble")}), [L("Stone", [mx(q) for q in wall], .85), L("Marble", [mx(q) for q in m], .55)]
+
+def mx(q):
+    """The shape mirrored across x = 0, so that the stair climbs away from the usual view."""
+    q = dict(q)
+    for k in ("at", "from", "to"):
+        if k in q: q[k] = [-q[k][0], q[k][1], q[k][2]]
+    if "points" in q: q["points"] = [[-v[0], *v[1:]] for v in q["points"]]
+    if "rotate" in q: q["rotate"] = [q["rotate"][0], -q["rotate"][1], -q["rotate"][2]]
+    if "children" in q: q["children"] = [mx(c) for c in q["children"]]
+    return q
 
 # ---------------------------------------------------------------- well
 @design(CH+"town/well_chinese")
@@ -825,7 +835,7 @@ def hall_side():
     brick = []
     for sg in (-1, 1):
         a, bb = sorted((sg*6.35, sg*6.80))
-        brick.append(grp(f"side{sg}", [bx("w", a, bb, F, 6.6, -2.95, 2.75, BRICK), *under(BRICK),
+        brick.append(grp(f"side{sg}", [*[bx(f"w{k}", a, bb, F, pr(abs(-2.95+.15*(k+.5)))-.16, -2.95+.15*k-.001, -2.95+.15*(k+1)+.001, BRICK) for k in range(38)],
                                        box("bed", [(a+bb)/2, 3.5, -.1], [bb-a+.04, .03, 5.9], MORTAR, mode="seam", blend=.028, repeat=lin(1, 19, 1, 0, .30, 0)),
                                        box("head", [(a+bb)/2, 3.5, -.1], [bb-a+.04, 6, .03], MORTAR, mode="seam", blend=.022, repeat=lin(1, 1, 9, 0, 0, .65)),
                                        cyl("vent", [sg*6.8, 5.35, 0], .28, .2, "#55584f", axis="x", mode="sub")]))
