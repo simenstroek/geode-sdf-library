@@ -1,6 +1,8 @@
 # Unattended run: culture packs (since 23 Dec 2026; replaces the older rules below)
 
-Goal: every type of the eight packs in `tools/culture_types.py`, then 12 to 15 architecture pieces per culture. The user is away: do not ask, note problems in STATE.md and go on.
+**Where the run stands, the next batches and how to set up a new machine: `HANDOFF.md`.**
+
+Goal: every type of the ten packs. The user is away: do not ask, note problems and go on.
 
 **Only these ten cultures (user, 24 Dec 2026):** Korean, Native American, Maori, First Nations, African, Latin American, Norse, Celtic, Chinese, Indian. Another agent reworks the older packs: do not touch them.
 
@@ -8,10 +10,10 @@ Goal: every type of the eight packs in `tools/culture_types.py`, then 12 to 15 a
 
 - **Usage:** pause at 90% of the 5-hour window (stop builders, resume them after the reset). Start no new batch above 80%, so running ones can finish. The weekly limit does not matter.
 - **Workers (user, 23 Dec):** fewer agents, larger batches: at most 2 Sonnet builders with about 20 types each and 1 Opus builder with hero types (lowered by the user on 24 Dec) (`hero` in types.json). The 5-hour window runs out anyway and reading the briefs is a big fixed cost per agent, so save tokens per asset. Second rounds go to the same agent, in one message. Brief: `_brief/CULTURES.md`.
-- **Geode:** `GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never start it without arguments.
-- **Judging:** the manager looks at every piece on a `tools/review.py` sheet (reference beside render). Approve and promote, or send it back once with notes. Still weak after that: leave it unpromoted and list it in STATE.md under "Redo".
+- **Geode:** set `GEODE_EXE` to your build (`HANDOFF.md`). Never start it without arguments.
+- **Judging:** the manager looks at every piece on a `tools/review.py` sheet (reference beside render). Approve and promote, or send it back once with notes. Still weak after that: leave it unpromoted and list it in `HANDOFF.md` under "Redo".
 - **After each batch:** add missing words to `vocab.json`, `python tools/tags.py test`, promote, `python tools/contact_sheets.py`, commit and push to main.
-- **State:** STATE.md (not in git) has the batches, who does what, and the redo list.
+- **State:** STATE.md (not in git) is the running log of one machine. `HANDOFF.md` has what another machine needs: update it at the end of a round.
 
 ---
 
