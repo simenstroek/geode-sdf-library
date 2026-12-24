@@ -3,7 +3,8 @@ import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, grp, lin, rad, L
-from he01 import spl
+from he01 import spl, euler
+import numpy as np
 from he02 import scaled, spiral, smooth
 from ma01 import lathe
 from fn02 import wrap
@@ -39,16 +40,16 @@ def box_feathered():
             cyl("toggle", [0, ly0-.004, b+.028], .011, .048, "#5a3a20", axis="x", round=.6)]
     at, P = ma02.rrect(a, b, c); rng = random.Random(7)
     cols = ["#5a4332", "#96795c", "#e6dbc6", "#7a5c43"]; feathers = [[], [], [], []]
-    n = 104
+    n = 112
     for i in range(n):
         u = (i+rng.uniform(-.4, .4))/n*P
-        x, z, nx, nz = at(u % P); tx, tz = -nz, nx; skew = rng.uniform(-.040, .040); k = (0, 1, 0, 3, 2, 0, 1)[i % 7]
-        out = rng.uniform(.040, .066)*(.65 if k == 2 else 1); drop = rng.uniform(.012, .070)*(.7 if k == 2 else 1)
-        y0 = H-rng.uniform(.001, .016)
-        p0 = (x-nx*.010, y0, z-nz*.010, .0101)
-        p1 = (x+nx*(out*.5)+tx*skew*.4, y0-drop*.22, z+nz*(out*.5)+tz*skew*.4, .0138)
-        p2 = (x+nx*out+tx*skew, y0-drop, z+nz*out+tz*skew, .0101)
-        feathers[k].append(spl(f"f{i}", [p0, p1, p2], cols[k]))
+        x, z, nx, nz = at(u % P); tx, tz = -nz, nx; k = (0, 1, 0, 3, 2, 0, 1)[i % 7]
+        ln = rng.uniform(.070, .100)*(.65 if k == 2 else 1); down = rng.uniform(.25, .85); skew = rng.uniform(-.45, .45)
+        d = np.array([nx*(1-down*.5)+tx*skew, -down, nz*(1-down*.5)+tz*skew]); d /= np.linalg.norm(d)
+        side = np.array([tx, 0, tz])-d*(d[0]*tx+d[2]*tz); side /= np.linalg.norm(side)
+        root = np.array([x-nx*.008, H-rng.uniform(.001, .016)-(.004 if k == 2 else 0), z-nz*.008])
+        c = root+d*ln*.40
+        feathers[k].append({**ball(f"f{i}", [r4(v) for v in c], [.019, r4(ln), .0105], cols[k]), "rotate": euler(np.column_stack([side, d, np.cross(side, d)]))})
     about = "Mass: a woven oblong box with a loose woven lid. Cut: the inside. Added: flax strips plaited over and under on walls and lid in two shades, braided edges, an irregular ruff of feathers rooted in the wall under the lid, a loop and toggle at the front."
     tg = tags("box", ["woven box", "feather box", "flax box", "trinket basket", "feathered basket"], {"Fibre": M("flax"), "Feather": M("feather"), "Fibre_lid": M("flax")},
               mount="surface", parts={"lid": {"layers": ["Fibre_lid"], "joint": "loose"}})

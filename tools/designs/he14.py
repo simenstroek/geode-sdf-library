@@ -201,7 +201,7 @@ def saddle():
         return grp(n, [barrel("skin", r1, c), barrel("horse", r0, c, mode="sub"), a]+([l] if c != WL else []), **k)
     flc = sheet("lining", .2560, R0, (-.375, .252, .338), WL)
     skirt = sheet("skirt", .2720, .2500, (-.365, .242, .350), LE)
-    jock = sheet("jockey", .2930, .2650, (-.325, .170, .535, (-.035, .580, .160)), LL)
+    jock = sheet("jockey", .3060, .2650, (-.325, .105, .520, (-.040, .590, .165)), LL)
     surf = lambda r, y: (r if y < Y else math.sqrt(r*r-(y-Y)**2)); lean = lambda r, y: 0 if y < Y else math.degrees(math.asin((y-Y)/r))
     horse = barrel("horse", R0+.012, LD, mode="sub")
     seat = grp("seat_body", [box("loaf", [0, .752, -.085], [.360, .150, .440], LL, round=.75), ball("cantle", [0, .800, -.292], [.410, .290, .100], LL, rotate=[-24, 0, 0], blend=.035),
@@ -214,20 +214,20 @@ def saddle():
                              ], at=[x, y, z], rotate=[0, 90, 0], mode="sub")
     def scroll(z, y, r, hand, a0, x, turns=1.25, c=LD, lead=()):
         q = spiral(z, y, r, r*.22, turns, a0, hand, 9); return spl("scroll", [(x+.0045, b, a, .0105) for a, b in [*lead, *q]], c, .002, mode="sub")
-    fz, fx = -.034, .306
+    fz, fx = -.034, .291
     FO = lambda d: [(-.146+d, .275+d*.6), (-.110+d*.6, .222+d), (.042-d*.6, .222+d), (.078-d, .275+d*.6), (.046-d, .600), (-.114+d, .600)]
     ln = side12("line", [poly("p", FO(.017), 1, LD, soft=.012)]); ln.update(mode="seam", blend=.0042)
     X1 = .0115
-    fender = grp("fender", [side12("plate", [poly("p", FO(0), .023, LX, soft=.02)]), ln, tool(fz, .318, .052, X1), scroll(fz+.030, .424, .034, 1, 200, X1, 1.15, lead=[(fz-.056, .392), (fz-.030, .386)]), *[ball(f"leaf{q}", [X1, .478+.004*q, fz-.045+.030*q], [.014, .044, .017], LD, mode="sub", rotate=[-52+34*q, 0, 0]) for q in range(3)],
+    fender = grp("fender", [side12("plate", [poly("p", FO(0), .023, LX, soft=.02)]), ln, tool(fz, .322, .056, X1),
                             box("stirrup_leather", [0, .195, fz], [.030, .110, .062], LE, bevel=.2), box("keeper", [0, .213, fz], [.040, .020, .070], LX, bevel=.2)], at=[fx, 0, 0], mirror="x")
     # straps
     def strap(n, z, y0, y1, x, c, w=.042):
         return grp(n, [side12("strap", [poly("p", [(-w/2, y0+.03), (0, y0), (w/2, y0+.03), (w/2, y1), (-w/2, y1)], .019, c, soft=.003)]), cyl("hole", [0, 0, 0], .0062, .1, LD, axis="x", mode="sub") if 0 else grp("holes", [cyl("hole", [0, 0, 0], .0060, .1, LD, axis="x")], at=[0, y0+.085, 0], repeat=lin(1, 3, 1, 0, .034, 0), mode="sub")], at=[x, 0, z], mirror="x")
-    straps = [strap("latigo", .122, .130, .500, .289, LL), strap("billet", -.215, .175, .530, .299, LL)]
+    straps = [strap("latigo", .122, .130, .500, .286, LL), strap("billet", -.215, .175, .560, .288, LL)]
     def strings(n, z, y, x, l, sp):
         return [spl(f"{n}{i}", [(x-.004, y, z, .0105), (x+.012, y-.035, z+s*.011, .0105), (x+.010, y-l*.45, z+s*(.011+sp*.5), .0105), (x+.013+.004*i, y-l*(1-.10*i), z+s*(.012+sp), .0105)], LX, 0, mirror="x") for i, s in enumerate((1, -1))]
-    conch = [(-.285, .575, .293, .036), (.178, .575, .290, .034), (-.292, .428, .272, .030)]
-    st = strings("rear_string", conch[0][0], conch[0][1], surf(.293, conch[0][1]), .345, .012)+strings("front_string", conch[1][0], conch[1][1], surf(.285, conch[1][1])+.002, .27, .010)
+    conch = [(-.285, .575, .306, .036), (.178, .575, .290, .034), (-.292, .428, .272, .030)]
+    st = strings("rear_string", conch[0][0], conch[0][1], surf(.306, conch[0][1]), .345, .012)+strings("front_string", conch[1][0], conch[1][1], surf(.285, conch[1][1])+.002, .27, .010)
     tooled = []
     Lf = Field([barrel("b", .288, LE)])
     # pommel: rawhide over a wooden fork, tall neck, dinner-plate horn
@@ -246,8 +246,8 @@ def saddle():
     for i, (z, y, r, w) in enumerate(conch):
         me.append(grp(f"concho{i}", [cyl("disc", [0, 0, 0], w, .014, ME, axis="z", round=.3), box("scallop", [0, 0, 0], [.0085, .018, .05], MD, mode="sub", repeat=rad(10, w, "z")), cyl("line", [0, 0, 0], w*.62, 1, MD, axis="z", mode="seam", blend=.0032), ball("boss", [0, 0, .004], [w*.8, w*.8, .022], ME)],
                       at=R([surf(r, y)+.004, y, z]), rotate=euler(rot([0, 90, 0]) @ rot([-lean(r, y), 0, 0])), mirror="x"))
-    me.append(grp("rigging_ring", [cyl("o", [0, 0, 0], .044, .021, ME, axis="x", round=.4), cyl("i", [0, 0, 0], .025, .1, MD, axis="x", mode="sub")], at=[.292, .500, .122], mirror="x"))
-    for n, z, y, x in (("latigo", .122, .355, .294), ("billet", -.215, .400, .304)):
+    me.append(grp("rigging_ring", [cyl("o", [0, 0, 0], .044, .021, ME, axis="x", round=.4), cyl("i", [0, 0, 0], .025, .1, MD, axis="x", mode="sub")], at=[.291, .500, .126], mirror="x"))
+    for n, z, y, x in (("latigo", .122, .355, .294), ("billet", -.215, .400, .292)):
         me.append(grp(f"buckle_{n}", [box("o", [0, 0, 0], [.021, .056, .066], ME, bevel=.3), box("i", [0, 0, 0], [.1, .030, .042], MD, mode="sub"), box("tongue", [.004, -.006, 0], [.012, .046, .0095], ME)], at=[x, y, z], mirror="x"))
     me.append(grp("stirrup_bolt", [cyl("bolt", [fx, .176, hz], .0105, .100, ME, axis="z", round=.3)], mirror="x"))
     sh = lambda l: [grp("s", l, at=[0, 0, .06])]
@@ -260,7 +260,7 @@ def saddle():
 
 # ---------------------------------------------------------------- lion door knocker
 def knocker_lion():
-    C, G, H, HB = "#66625c", "#25231f", "#57534d", "#48443e"
+    C, G, H, HB, GR = "#6b665f", "#25231f", "#5d5852", "#45413b", "#45413b"
     m = MX
     mass = [ball("cranium", [0, .435, .070], [.226, .250, .190], C), ball("forehead", [0, .462, .110], [.150, .110, .120], C, blend=.03), ball("cheek", [.062, .355, .100], [.110, .140, .140], C, blend=.025, **m),
             ball("muzzle", [0, .332, .150], [.136, .092, .120], C, blend=.024),
@@ -268,7 +268,7 @@ def knocker_lion():
             ball("pad", [.0310, .327, .188], [.076, .066, .076], C, blend=.012, **m),
             ball("jaw", [0, .247, .120], [.108, .060, .120], C, blend=.018), ball("chin", [0, .246, .165], [.068, .056, .060], C, blend=.014),
             spl("cheekbone", [(.050, .372, .150, .018), (.082, .388, .128, .024), (.108, .402, .085, .026)], C, .022, **m),
-            spl("brow", [(.017, .4400, .160, .0155), (.042, .4585, .154, .0190), (.070, .4680, .132, .0185), (.094, .4560, .100, .0150)], C, .012, **m)]
+            spl("brow", [(.014, .4340, .166, .0170), (.040, .4500, .160, .0210), (.070, .4680, .134, .0195), (.096, .4660, .098, .0150)], C, .012, **m)]
     F = Field(mass); fr = view([0, 0, 0]); sv = view([0, 0, 0], 90)
     nose = [grp("nose", [ball("top", [0, .3745, .2150], [.066, .028, .034], C), ball("tip", [0, .3560, .2190], [.036, .034, .028], C, blend=.012), ball("wing", [.0215, .3650, .2110], [.028, .028, .032], C, blend=.008, **m),
                          ball("nostril", [.0165, .3570, .2290], [.017, .012, .022], G, mode="sub", blend=.003, rotate=[0, 0, 28], **m)])]
@@ -276,20 +276,21 @@ def knocker_lion():
     mouth = grp("mouth", [ball("throat", [0, .2800, .135], [.128, .052, .130], G), box("gape", [0, .2790, .200], [.104, .040, .140], G, round=.8, blend=.01), ball("corner", [.056, .2730, .150], [.034, .030, .080], G, blend=.008, **m)], mode="sub", blend=.006)
     E0 = [.0485, .4180]; ve = view([.0485, .4180, .150], 22, 4); ec, en = F.hit(*ve(0, 0)); ang = frame(en, [-.16, 1, 0])
     eye = [ball("socket", R(ec+en*.004), [.062, .040, .034], G, mode="sub", blend=.006, rotate=ang, **m), ball("eyeball", R(ec-en*.0130), .0410, "#8d877c", **m), ball("pupil", R(ec+en*.0068), [.0150, .0150, .0130], G, mode="sub", rotate=ang, **m),
-           drape(F, "lid_up", ve, [(-.034, -.012), (-.019, .0100), (.002, .0190), (.021, .0140), (.036, .0020)], [.0100, .0100, .0105, .0100, .0100], C, rise=.0085, blend=.003),
-           drape(F, "lid_low", ve, [(-.034, -.012), (-.014, -.0170), (.006, -.0175), (.023, -.0100), (.036, .0020)], [.0100, .0100, .0100, .0100, .0100], C, rise=.0050, blend=.003)]
+           drape(F, "lid_up", ve, [(-.034, -.016), (-.019, .0040), (.002, .0150), (.021, .0160), (.036, .0070)], [.0100, .0100, .0105, .0100, .0100], C, rise=.0085, blend=.003),
+           drape(F, "lid_low", ve, [(-.034, -.016), (-.014, -.0180), (.006, -.0165), (.023, -.0075), (.036, .0070)], [.0100, .0100, .0100, .0100, .0100], C, rise=.0050, blend=.003)]
     gr = lambda n, v, pts, sink=.0042, r=.0125, **k: drape(F2, n, v, pts, r, "#3a3732", sink=sink, blend=.004, **k)
-    cuts = [gr("philtrum", fr, [(0, .343), (0, .328), (0, .308)], mirror=None, taper=False, sink=.005), gr("frown", fr, [(.014, .448), (.015, .468), (.020, .486)], .0042), gr("frown_mid", fr, [(0, .474), (0, .492), (0, .508)], .0032, mirror=None),
-            gr("nose_side", view([.03, .39, .18], 35), [(.006, .020), (.009, .000), (.018, -.020)], .0036), gr("cheek_fold", view([.05, .33, .16], 40), [(.012, .034), (.026, .014), (.034, -.012), (.030, -.036)], .0040)]
-    for i, (y0, l) in enumerate([(.336, .034), (.323, .038), (.310, .034)]):
-        cuts.append(gr(f"whisker{i}", view([.03, 0, .18], 28), [(-.012, y0), (-.012+l*.5, y0+.003), (-.012+l, y0-.002)], .0034, r=.0110))
+    def nick(n, x, y, size, turn, c=GR, sink=.001, **k):          # a small oval cut on the surface, long axis turned
+        q, nn = F2.hit(*view([x, y, .15], math.degrees(math.atan2(x, .10)))(0, 0)); return ball(n, R(q+nn*sink), size, c, mode="sub", blend=.002, rotate=euler(rot(frame(nn, [0, 1, 0])) @ rot([0, 0, turn])), **({} if x == 0 else m))
+    cuts = [box("philtrum", [0, .324, .226], [.0060, .046, .030], GR, mode="sub", blend=.004), nick("frown", .0130, .4600, [.0085, .046, .012], -10), nick("frown2", .0270, .4800, [.0070, .036, .010], -24),
+            nick("bridge_fold", .0290, .3930, [.0080, .034, .010], 24), nick("cheek_fold", .0740, .3420, [.0100, .066, .013], 14), nick("cheek_fold2", .0900, .3500, [.0080, .050, .010], 14)]
+    for i, (x, y) in enumerate([(.026, .336), (.042, .336), (.058, .333), (.030, .322), (.046, .321), (.060, .318)]): cuts.append(nick(f"whisker_pit{i}", x, y, [.0090, .0090, .0110], 0, G))
     lip = [drape(Field(mass), "lip_low", fr, [(0, .2570), (.022, .2580), (.044, .2640)], .0100, C, rise=.0060, taper=False, blend=.004)]
     fang = lambda n, a, b, r: spl(n, [(*a, r), (*(np.array(a)*.45+np.array(b)*.55), r*.82), (*b, .010)], "#a39d90", 0, **m)
     teeth = [grp("fang_up", [S("sphere", "tooth", [.0330, .2850, .1980], [.0200, .0520, .0200], "#a8a294", rotate=[8, 0, 0])], mirror="x"), grp("fang_low", [ball("tooth", [.0225, .2710, .1800], [.0160, .0400, .0160], "#a8a294")], mirror="x"),
              ball("incisor", [.0095, .2960, .2010], [.0150, .0220, .0140], "#a8a294", **m)]
-    ear = grp("ear", [ball("shell", [0, 0, 0], [.092, .104, .050], C), ball("bowl", [0, -.004, .026], [.060, .072, .044], G, mode="sub", blend=.005), spl("hair", [(-.016, -.040, .010, .012), (-.008, -.012, .012, .011), (.004, .012, .008, .010)], C, .004)], at=[.128, .532, .112], rotate=[-6, 22, -38], mirror="x", blend=.010)
+    ear = grp("ear", [ball("shell", [0, 0, 0], [.092, .104, .050], C), ball("bowl", [0, -.004, .026], [.060, .072, .044], G, mode="sub", blend=.005)], at=[.128, .532, .112], rotate=[-6, 22, -38], mirror="x", blend=.010)
     # the mane: a domed mass under two ranks of long flowing locks, each with a finer lock lying along it
-    locks = [ball("mane_mass", [0, .412, .030], [.350, .360, .150], HB)]; ctr = np.array([0, .408])
+    locks = [ball("mane_mass", [0, .412, .030], [.366, .376, .150], HB)]; ctr = np.array([0, .408])
     def rank(nm, angs, r0, r1, z, rr, col, sw, twin):
         for i, a in enumerate(angs):
             j = (1, .94, 1.04)[i % 3]
@@ -298,7 +299,9 @@ def knocker_lion():
                 for t, d in ((0, .55), (.28, .70), (.56, .10), (.82, -.62), (1, -.35)):
                     e = a+da+sw*d; q = (r0[0]+(r1[0]*j-r0[0])*t, r0[1]+(r1[1]*j-r0[1])*t); k.append((max(0, q[0]*cosd(e)), ctr[1]+q[1]*sind(e), float(np.interp(t, [0, .28, .56, .82, 1], z))+dz, max(.0100, float(np.interp(t, [0, .28, .56, .82, 1], rr))*f)))
                 return spl(n, k, c, .002, **m)
-            locks.append(lock(f"{nm}{i}", 0, 0, 1, col))
+            locks.append(lock(f"{nm}{i}", 0, 0, 1, col)); q = locks[-1]["points"]; q1, q0 = np.array(q[-1][:3]), np.array(q[-2][:3])
+            d = q1-q0; d /= np.linalg.norm(d); ez_ = np.array([0, 0, 1.])-d*d[2]; ez_ /= np.linalg.norm(ez_)      # a pointed tip in place of the last stretch
+            q[-1] = R([*(q0+(q1-q0)*.55), q[-2][3]*.80]); locks.append(ball(f"{nm}_tip{i}", R(q0+d*.030), [q[-2][3]*2.1, .094, q[-2][3]*1.7], col, blend=.006, rotate=euler(np.column_stack([np.cross(d, ez_), d, ez_])), **m))
             if twin: locks.append(lock(f"{nm}_twin{i}", twin, .008, .62, C))
     rank("back_lock", np.linspace(84, -80, 13), (.120, .130), (.208, .210), (.066, .070, .058, .040, .026), (.020, .025, .023, .017, .0100), H, 13, 5.0)
     rank("front_lock", np.linspace(88, -58, 11), (.082, .100), (.160, .170), (.100, .114, .108, .090, .070), (.014, .021, .021, .016, .0100), H, 15, 6.0)

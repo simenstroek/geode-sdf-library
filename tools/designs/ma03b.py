@@ -32,7 +32,7 @@ def interp(prof):
     return R
 
 def scraper():
-    W, WD, FE, FE2 = "#9c603a", "#3c2012", "#a9acb0", "#7e8288"
+    W, WD, FE, FE2 = "#9c603a", "#3c2012", "#c6cacf", "#9ea3a9"
     hp = [[0, .205], [.024, .208], [.028, .222], [.025, .234], [.022, .245], [.028, .285], [.034, .335], [.033, .365], [.024, .383], [0, .390]]
     handle = [turned("grip", hp, W), cyl("collar", [0, .215, 0], .030, .022, W, round=.4), cyl("eye", [0, .352, 0], .0095, .2, WD, axis="z", mode="sub"),
               cyl("groove", [0, .232, 0], .05, .005, WD, mode="seam", blend=.004)]
@@ -42,14 +42,14 @@ def scraper():
     dish = grp("Dish", [cone("outer", [[.066, 0], [.064, .025], [.052, .07], [.036, .12], [.022, .15], [.015, .175]], 0, FE),
                         cone("inner", [[.062, -.02], [.056, .025], [.044, .07], [.028, .12], [.010, .145]], .016, FE2, mode="sub"),
                         box("front", [0, .1, .20+.022], [.4, .4, .40], FE2, mode="sub"),
-                        cyl("lip", [0, -.055, 0], .068, .2, FE, axis="z", mode="sub")])
+                        cyl("lip", [0, .080, 0], .080, .2, FE, axis="z", mode="intersect")])
     blade = [dish, cyl("tang", [0, .19, 0], .013, .06, FE, round=.3)]
     about = "Mass: a turned wooden handle above a flared, hollow scoop blade narrowing into a tang. Cut: the hollow of the blade, a curved cutting edge, the hanging hole, a ring groove. Added: a collar. Mirror x."
     tg = tags("scraper", ["handled scraper", "flax scraper", "scoop", "hide scraper", "hand tool"], {"Wood": M("lumber", finish=["polished"]), "Metal": M("iron")}, mount="held")
     return about, tg, [L("Wood", handle, .45), L("Metal", blade, .4, .6)]
 
 def pounder_patu_muka():
-    ST, PK = "#9b9d95", "#83857e"
+    ST, PK = "#aeb0a6", "#8e9088"
     pts = [(0, 0), (.004, .070), (.016, .120), (.042, .140), (.085, .132), (.140, .098), (.210, .062), (.290, .048), (.360, .044), (.395, .050), (.420, .068), (.455, .074), (.488, .058), (.505, .028), (.510, 0)]
     prof = [[r, y] for y, r in pts]
     fine = []
@@ -57,10 +57,10 @@ def pounder_patu_muka():
     fine.append(prof[-1]); R = interp(fine)
     body = [turned("body", fine, ST)]
     rng = random.Random(5); pits = []
-    for i in range(46):
-        y = rng.uniform(.03, .30) if i % 5 else rng.uniform(.3, .49); a = i*137.5
-        d = rng.uniform(.020, .034); pits.append(ball(f"pit{i}", around(R, [(a, y)], d*.36)[0], d, PK, mode="sub", blend=.004))
-    body.append(grp("peck", pits))
+    for i in range(110):
+        y = rng.uniform(.012, .30) if i % 4 else rng.uniform(.3, .50); a = i*137.5
+        d = rng.uniform(.045, .065); pits.append(ball(f"pit{i}", around(R, [(a, y)], d*.5-.0028)[0], d, PK))
+    body.append(grp("peck", pits, mode="sub"))
     about = "Mass: one turned stone, a domed knob over a slim waist flaring to a heavy bell base with a rounded working face. Cut: shallow pecked dimples all over. Round about its axis."
     tg = tags("pounder", ["patu muka", "stone pounder", "flax beater", "pestle", "muller"], {"Stone": M("stone")}, mount="surface", scale=2)
     return about, tg, [L("Stone", body, .85)]
@@ -112,11 +112,11 @@ def mat_flax():
 
 def rope_flax():
     C, C2 = "#cdb175", "#a4874f"
-    rng = random.Random(4); r = .021
+    rng = random.Random(4); r = .016
     pts = []
     turns_ = ((.200, 0, 0), (.165, 0, .004), (.195, 1, 0), (.160, 1, -.004), (.188, 2, .003), (.166, 3, 0))
     seq = [(.205, .021), (.202, .056), (.196, .092), (.172, .120), (.162, .082), (.166, .046), (.190, .030), (.214, .048), (.205, .086), (.186, .118)]
-    seq = [(.205, .022), (.200, .056), (.192, .092), (.166, .116), (.160, .078), (.165, .040), (.188, .024), (.212, .052), (.200, .094), (.178, .124)]
+    seq = [(.215, .018), (.205, .046), (.212, .074), (.190, .092), (.170, .064), (.176, .034), (.150, .018), (.140, .048), (.150, .078), (.180, .108)]
     m = 16
     for i in range((len(seq)-1)*m+1):
         k, t = divmod(i, m); t /= m
@@ -124,8 +124,8 @@ def rope_flax():
         R = a0[0]+(a1[0]-a0[0])*t; y = a0[1]+(a1[1]-a0[1])*t; a = 2*math.pi*i/m
         pts.append((R*math.sin(a)*1.0, y, R*math.cos(a)))
     ex, ey, ez = pts[-1]
-    tail = [pts[-1], (.075, .128, .185), (.160, .105, .175), (.225, .055, .165), (.265, .030, .200), (.285, .028, .235)]
-    body = [twist("coil", pts, r*1.08, C, C2, pitch=.10), twist("tail", tail, r*1.08, C, C2, pitch=.10)]
+    tail = [pts[-1], (.080, .110, .195), (.160, .090, .185), (.225, .055, .165), (.265, .030, .200), (.285, .028, .235)]
+    body = [twist("coil", pts, r*1.08, C, C2, pitch=.08), twist("tail", tail, r*1.08, C, C2, pitch=.08)]
     end = [cyl("tie", [.286, .028, .236], .030, .030, C2, axis="z", rotate=None, round=.4) if False else spl("tie", [(.276, .028, .222, .030), (.290, .028, .243, .030)], C2)]
     for i, (dx, dy) in enumerate(((-.03, -.005), (-.012, .012), (.006, -.008), (.022, .006), (.036, -.006))):
         end.append(spl(f"fray{i}", [(.290, .028, .243, .012), (.300+dx*.6, .026+dy, .275, .0105), (.308+dx, .016+max(dy, -.004), .300, .0101)], C))
@@ -135,7 +135,7 @@ def rope_flax():
 
 def digging_stick_ko():
     W, WD, WL = "#8f4f30", "#3a1a0c", "#a86540"
-    prof = [[0, 0], [.012, .04], [.030, .16], [.034, .35], [.032, .80], [.036, 1.10], [.044, 1.18], [.048, 1.55], [.052, 1.575], [.046, 1.60], [0, 1.61]]
+    prof = [[0, 0], [.014, .04], [.035, .16], [.040, .35], [.038, .80], [.043, 1.10], [.053, 1.18], [.058, 1.55], [.063, 1.575], [.055, 1.60], [0, 1.61]]
     R = interp(prof)
     body = [turned("shaft", prof, W)]
     cuts = []
@@ -172,7 +172,7 @@ def rake_wood():
     return about, tg, [L("Wood", [*handle, *head, *tines], .6), L("Rope", cord, .9)]
 
 def beater_wood():
-    W, WD = "#b47e4e", "#4c2a14"
+    W, WD = "#c68f5c", "#5a3218"
     prof = [[0, 0], [.009, .022], [.022, .10], [.028, .22], [.030, .38], [.034, .43], [.034, .535], [.026, .548], [.033, .562], [.037, .588], [.026, .608], [0, .615]]
     R = interp(prof)
     body = [turned("peg", prof, W)]
@@ -188,12 +188,12 @@ def beater_wood():
     return about, tg, [L("Wood", [grp("Peg", body)], .45)]
 
 def bowl_kumete():
-    W, WD, WI = "#985432", "#421e0c", "#8a4a2a"
+    W, WD, WI = "#a86038", "#60301a", "#985230"
     outer = [[0, 0], [.118, .002], [.122, .022], [.110, .034], [.145, .050], [.182, .075], [.205, .105], [.218, .140], [.222, .175], [.220, .200], [.214, .212], [0, .2125]]
     inner = [[0, .052], [.070, .056], [.125, .075], [.165, .110], [.182, .150], [.188, .190], [.190, .215], [.192, .240]]
     R = interp(outer[1:-1])
-    body = [turned("outer", outer, W), turned("inner", inner, WI, mode="sub")]
-    body += [cyl("g", [0, y, 0], .3, .008, WD, mode="seam", blend=.006) for y in (.185, .068)]
+    body = [turned("outer", outer, W)]
+    body += [cyl("g", [0, y, 0], .3, .008, WD, mode="seam", blend=.006) for y in (.185, .068)]+[turned("inner", inner, WI, mode="sub")]
     lines = []
     K = 6
     for k in range(K):

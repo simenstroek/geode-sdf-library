@@ -412,7 +412,10 @@ def horn_drinking():
     PALE, MID, BRN, DARK, CUT, IN = "#dcc79a", "#bda57c", "#7a6048", "#3c2e24", "#8a6e48", "#a8895c"
     pts = [(-.165, .010, .009), (-.115, .022, .014), (-.062, .052, .022), (-.012, .100, .031), (.030, .160, .041), (.055, .220, .049), (.068, .280, .055), (.072, .345, .060), (.072, .372, .061)]
     def part(n, a, b, c): return tube(n, [(x, y, 0, r) for x, y, r in pts[a:b+1]], .02, c)
-    horn = [part("tip", 0, 2, DARK), part("low", 2, 3, BRN), part("mid", 3, 5, MID), part("top", 5, 8, PALE),
+    P = curve2([(x, y, r) for x, y, r in pts], 5)
+    keys = [(0, DARK), (.10, DARK), (.45, MID), (.75, PALE), (1, PALE)]
+    def shade(t): return "#%02x%02x%02x" % tuple(int(np.interp(t, [k[0] for k in keys], [int(k[1][i:i+2], 16) for k in keys])) for i in (1, 3, 5))
+    horn = [*[tube(f"h{j}", [(v[0], v[1], 0, v[2]) for v in P[j*2:j*2+3]], .02, shade(j*2/(len(P)-1))) for j in range((len(P)-1)//2)],
             box("trim", [.072, .50, 0], [.3, .25, .3], PALE, mode="sub")]
     bore = [cyl("bore", [.072, .34, 0], .048, .10, IN, mode="sub", round=.5)]
     collar = [lathe("collar", [.072, 0, 0], [[.0605, .270], [.0635, .290], [.0655, .345], [.066, .362]], PALE),
@@ -421,8 +424,8 @@ def horn_drinking():
               torus("cord_high", .066, .0042, CUT, at=[.072, .354, 0], face="y")]
     for i in range(6):
         y = .317; r = .064
-        collar.append(grp(f"sp{i}", [torus("o", .0245, .0038, CUT, at=[0, y, r-.0025]), tube("s", [(.000, y, r+.001, .0036), (.009, y+.004, r+.001, .0036), (.005, y+.013, r+.001, .0036), (-.009, y+.010, r, .0036), (-.013, y-.004, r-.001, .0036)], .0036, CUT)],
-                          at=[.072, 0, 0], rotate=[0, 60*i+20, 0]))
+        sp = [((.004+.022*k/26)*math.cos(k/26*4*math.pi), y+(.004+.022*k/26)*math.sin(k/26*4*math.pi), r, .0035) for k in range(27)]
+        collar.append(grp(f"sp{i}", [tube("s", sp, .0035, CUT)], at=[.072, 0, 0], rotate=[0, 60*i+20, 0]))
     horn_all = [grp("body", horn), *collar, *bore]
     return ("Mass: one curved tapering cow horn standing mouth up, pale at the mouth shading to a dark tip. Cut: the drinking mouth. Carved: a collar with cord borders and spirals, a rolled lip.",
             tags("horn", ["drinking horn", "mead horn", "ale horn", "horn cup", "feasting horn"], "held", {"Horn": H_("horn")}, setting=["tavern", "castle"]),
@@ -432,23 +435,23 @@ def horn_drinking():
 @design("celtic/props/lighting/lamp_clay")
 def lamp_clay():
     C, CL, CD, SOOT = "#a95f3c", "#bd7049", "#7c3f24", "#3a281e"
-    body = [turned("bowl", [(0, .060), (.008, .074), (.030, .102), (.055, .106), (.078, .086), (.092, .050), (.094, 0)], C),
-            box("nozzle", [-.108, .045, 0], [.10, .050, .062], C, round=.55, blend=.024),
-            cyl("nozzle_end", [-.155, .046, 0], .039, .052, C, round=.35, blend=.012),
+    body = [turned("bowl", [(0, .052), (.010, .072), (.038, .102), (.066, .106), (.092, .088), (.108, .050), (.110, 0)], C),
+            box("nozzle", [-.108, .055, 0], [.10, .062, .066], C, round=.55, blend=.024),
+            cyl("nozzle_end", [-.155, .058, 0], .040, .062, C, round=.35, blend=.012),
             cyl("floor", [0, -.1, 0], .5, .2, C, mode="sub"),
-            cyl("fill", [.010, .10, 0], .038, .08, SOOT, mode="sub", round=.2),
-            cyl("wick", [-.157, .078, 0], .018, .05, SOOT, mode="sub"),
-            box("channel", [-.095, .083, 0], [.075, .012, .010], CD, mode="sub")]
-    add = [torus("fill_rim", .045, .009, CL, at=[.010, .091, 0], face="y"), torus("wick_rim", .024, .0075, CL, at=[-.157, .071, 0], face="y"),
-           torus("handle", .030, .0115, C, at=[.128, .064, 0]), box("handle_root", [.102, .045, 0], [.040, .030, .030], C, round=.5, blend=.01)]
+            cyl("fill", [.010, .115, 0], .038, .08, SOOT, mode="sub", round=.2),
+            cyl("wick", [-.157, .092, 0], .018, .05, SOOT, mode="sub"),
+            box("channel", [-.095, .086, 0], [.075, .012, .010], CD, mode="sub")]
+    add = [torus("fill_rim", .045, .009, CL, at=[.010, .107, 0], face="y"), torus("wick_rim", .024, .0075, CL, at=[-.157, .088, 0], face="y"),
+           torus("handle", .030, .0115, C, at=[.128, .072, 0]), box("handle_root", [.102, .055, 0], [.040, .030, .030], C, round=.5, blend=.01)]
     for i in range(12):
         a = 30*i+15
         if 240 < a < 300: continue
         x, z = .010+.066*sin(a), .066*cos(a)
-        add.append(torus(f"stamp{i}", .0100, .0034, CD, at=[rd(x), rd(float(np.interp(math.hypot(x, z), [.05, .086, .106], [.0925, .078, .055]))+.001), rd(z)], face="y", rotate=[rd(12*cos(a)), 0, rd(-12*sin(a))]))
+        add.append(torus(f"stamp{i}", .0100, .0034, CD, at=[rd(x), rd(float(np.interp(math.hypot(x, z), [.05, .086, .106], [.1085, .092, .066]))+.001), rd(z)], face="y", rotate=[rd(12*cos(a)), 0, rd(-12*sin(a))]))
     return ("Mass: a squat turned clay lamp with a long spout, flat foot. Cut: the fill hole in the middle, the wick hole at the spout tip, a channel between. Added: raised rims, a ring handle, stamped circles round the shoulder.",
             tags("lamp", ["oil lamp", "clay lamp", "pottery lamp", "light"], "surface", {"Clay": H_("terracotta")}, 2, setting=["home", "shrine"], contents="oil",
-                 sockets={"flame": {"for": "fire", "at": [-.157, .070, 0], "size": .03}}),
+                 sockets={"flame": {"for": "fire", "at": [-.157, .088, 0], "size": .03}}),
             [L("Clay", body+add, .7)])
 
 
@@ -499,10 +502,10 @@ def spindle():
     W, WD, ST, STD, TH, THD = "#8a5834", "#54331d", "#a9a294", "#77716a", "#d6c49a", "#b39d72"
     shaft = [turned("shaft", [(0, 0), (.012, .0055), (.060, .0095), (.180, .0105), (.300, .0095), (.335, .0075), (.350, .009), (.362, 0)], W),
              torus("nock", .0085, .0028, WD, at=[0, .340, 0], face="y")]
-    whorl = [turned("stone", [(.255, .018), (.260, .045), (.270, .055), (.284, .055), (.294, .045), (.299, .018)], ST),
-             torus("ring", .034, .0042, STD, at=[0, .297, 0], face="y"), torus("ring_low", .034, .0042, STD, at=[0, .257, 0], face="y")]
+    whorl = [turned("stone", [(.248, .018), (.254, .044), (.266, .056), (.282, .056), (.294, .044), (.300, .018)], ST),
+             torus("ring", .034, .0042, STD, at=[0, .297, 0], face="y"), torus("ring_low", .034, .0042, STD, at=[0, .251, 0], face="y")]
     coil = [torus(f"turn{i}", .0115, .0046, TH if i % 2 else THD, at=[0, .304+.0072*i, 0], face="y") for i in range(4)]
-    cord = tube("tail", [(.012, .318, .004), (.052, .306, .008), (.062, .262, .010), (.052, .210, .006), (.064, .160, .008), (.058, .120, .010)], .0050, TH)
+    cord = tube("tail", [(.012, .318, .004), (.050, .308, .008), (.064, .268, .010), (.058, .225, .006), (.066, .185, .008)], .0042, TH)
     return ("Mass: a drop spindle standing on its point: a turned wooden shaft, a thick stone whorl near the top, a few turns of thread above it and a loose end hanging down.",
             tags("spindle", ["drop spindle", "hand spindle", "spinning tool", "spindle whorl"], "held", {"Wood": "lumber", "Stone": "stone", "Cord": "wool"}, setting=["home"]),
             [L("Wood", shaft, .55), L("Stone", whorl, .85), L("Cord", coil+[cord], .95)])
@@ -512,12 +515,11 @@ def spindle():
 def shears():
     IR, IRL, IRD = "#565b61", "#99a0a6", "#3a3d42"
     bow = [torus("bow", .046, .0085, IR, at=[0, .052, 0]), box("gap", [0, .098, 0], [.034, .030, .05], IR, mode="sub")]
-    arm = [band_xy("arm", [(.020, .093), (.036, .122), (.038, .150), (.022, .180), (.017, .196)], .013, .014, IR),
-           box("tang", [.015, .205, 0], [.016, .030, .014], IR, round=.2),
-           grp("blade", [box("flat", [.026, .275, 0], [.044, .130, .011], IRL), 
-                         box("back", [.066, .300, 0], [.050, .22, .05], IRL, mode="sub", rotate=[0, 0, 17]),
-                         box("heel", [.050, .204, 0], [.05, .030, .05], IR, mode="sub", rotate=[0, 0, 38]),
-                         box("bevel", [.012, .280, .0075], [.012, .15, .006], IRD, mode="sub", mirror="z", rotate=[0, 0, 0])])]
+    arm = [band_xy("arm", [(.022, .092), (.026, .130), (.024, .175), (.019, .212)], .013, .014, IR),
+           grp("blade", [box("flat", [.024, .290, 0], [.036, .170, .011], IRL),
+                         box("back", [rd(.025+.04*cos(13)), rd(.320+.04*sin(13)), 0], [.080, .24, .05], IRL, mode="sub", rotate=[0, 0, 13]),
+                         box("heel", [.052, .196, 0], [.05, .034, .05], IR, mode="sub", rotate=[0, 0, 40]),
+                         box("bevel", [.008, .310, .0075], [.008, .14, .006], IRD, mode="sub", mirror="z")])]
     parts = [grp("bow", bow), grp("arms", arm, mirror="x")]
     return ("Mass: iron spring shears in one piece. A round spring bow at the foot, two flat arms bowing out as finger grips and closing to tangs, two pointed blades facing each other with a narrow gap, points up.",
             tags("shears", ["spring shears", "sheep shears", "scissors", "clippers"], "held", {"Metal": "wrought_iron"}, setting=["farm", "workshop"]),
@@ -555,7 +557,7 @@ def satchel_strap():
     edge = [(-.140, .236), (-.143, .180), (-.136, .148), (-.108, .128), (-.04, .120), (0, .119), (.04, .120), (.108, .128), (.136, .148), (.143, .180), (.140, .236)]
     lip = tube("lip", [(*on(x, y, -.0015), .0065) for x, y in edge], .0065, ED)
     stitches = [box(f"fs{i}", R(q), [.011, .0042, .006], TH, rotate=[0, 0, rd(a)], round=.5) for i, (q, a) in enumerate(along(on, [(x*.91, y+.014) for x, y in edge[1:-1]], .022))]
-    lace = [box(f"bs{i}", R(q), [.006, .018, .008], TH, rotate=[0, 0, rd(a+40)], round=.5) for i, (q, a) in enumerate(along(onb, [(-.130, .100), (-.130, .060), (-.112, .030), (-.070, .020), (0, .018), (.070, .020), (.112, .030), (.130, .060), (.130, .100)], .026))]
+    lace = [box(f"bs{i}", R(q), [.004, .013, .008], "#a8805a", rotate=[0, 0, rd(a+40)], round=.5) for i, (q, a) in enumerate(along(onb, [(-.130, .100), (-.130, .060), (-.112, .030), (-.070, .020), (0, .018), (.070, .020), (.112, .030), (.130, .060), (.130, .100)], .026))]
     tab = [tube("tab", [(*on(0, y, .001), .0095) for y in (.215, .180, .145, .122)], .0095, ST)]
     z = float(rd(on(0, .130)[2]+.008))
     tail = grp("tail", [box("strip", [0, .093, z-.006], [.030, .085, .012], ST), box("point", [0, .050, z-.006], [.0212, .0212, .012], ST, rotate=[0, 0, 45]),
@@ -595,8 +597,8 @@ def pouch_tooled():
     z = float(rd(on(0, .128)[2]+.009))
     tail = grp("tail", [box("strip", [0, .093, z-.008], [.034, .080, .014], ST), box("point", [0, .053, z-.008], [.024, .024, .014], ST, rotate=[0, 0, 45]),
                         box("keeper", [0, .086, z-.005], [.058, .022, .022], ED, round=.35)])
-    strap = grp("side", [tube("strap", [(.120, .240, 0, .0080), (.160, .215, .006, .0080), (.172, .150, .014, .0080), (.170, .085, .020, .0080), (.152, .045, .022, .0080), (.118, .040, .018, .0080)], .008, ST),
-                         box("lug", [.122, .232, 0], [.030, .040, .050], ED, round=.35), torus("ring", .014, .0045, BRS, at=[.160, .214, .006])], mirror="x")
+    strap = grp("side", [tube("strap", [(.120, .240, 0, .0080), (.156, .215, .006, .0080), (.164, .150, .014, .0080), (.162, .085, .020, .0080), (.146, .045, .022, .0080), (.114, .040, .018, .0080)], .008, ST),
+                         box("lug", [.122, .232, 0], [.030, .040, .050], ED, round=.35), torus("ring", .014, .0045, BRS, at=[.156, .214, .006])], mirror="x")
     return ("Mass: a round-bottomed leather pouch with a bulging face. A flap ending in a broad point, a thick edge and tooled knot-work at its corners; a riveted strap tab through a keeper; metal studs round the seam; thin side straps.",
             tags("pouch", ["tooled pouch", "belt pouch", "leather pouch", "purse", "sporran"], "ground", {"Leather": H_("leather"), "Leather_flap": "leather", "Metal": "iron"}, setting=["home", "market"],
                  parts={"flap": {"layers": ["Leather_flap"], "joint": "hinge", "pivot": [0, .26, -.045], "axis": [1, 0, 0]}}),
@@ -608,7 +610,7 @@ def blanket_plaid():
     BASE, DK, RED, CRM, GRV = "#6d7450", "#35443a", "#964032", "#d2bd8c", "#2a2d22"
     Ln, Rr, yc, zc = .60, .108, .108, -.04
     def roll(n, g, c, *clips): return grp(n, [cyl("c", [0, yc, zc], Rr+g, Ln+g, c, axis="x", round=.10), *clips])
-    cloth = [roll("roll", 0, BASE)]
+    cloth = [roll("roll", 0, BASE), *[roll(f"end{sx}", .009, "#b39c74", box("b", [sx*(Ln/2), yc, zc], [.02, .4, .4], "#b39c74", mode="intersect")) for sx in (1, -1)]]
     def stripes(n, xs, w, g, c): return [roll(f"{n}{i}", g, c, box("b", [x, yc, zc], [w, .4, .4], c, mode="intersect")) for i, x in enumerate(xs)]
     def lengthwise(n, angs, w, g, c): return [roll(f"{n}{i}", g, c, box("b", [0, rd(yc+.1*cos(a)), rd(zc+.1*sin(a))], [1, .2, w], c, mode="intersect", rotate=[a, 0, 0])) for i, a in enumerate(angs)]
     cloth += lengthwise("wide", (0, 72, 144, 216, 288), .046, .0030, DK)+stripes("band", (-.20, 0, .20), .062, .0045, DK)
@@ -617,8 +619,8 @@ def blanket_plaid():
         pts = []
         for i in range(44):
             t = i/43*2.9*2*math.pi; r = .014+(Rr-.026)*i/43
-            pts.append((sx*(Ln/2+.001), yc+r*math.cos(t+2.6), zc+r*math.sin(t+2.6), .0058))
-        cloth.append(tube(f"spiral{sx}", pts, .0058, GRV, mode="sub"))
+            pts.append((sx*(Ln/2+.002), yc+r*math.cos(t+2.6), zc+r*math.sin(t+2.6), .0072))
+        cloth.append(tube(f"spiral{sx}", pts, .0072, GRV, mode="sub"))
     flat = [box("flap", [0, .010, .085], [Ln, .020, .23], BASE, round=.3),
             box("under", [0, .014, -.02], [Ln, .028, .14], BASE, round=.3)]
     for i, x in enumerate((-.20, 0, .20)):

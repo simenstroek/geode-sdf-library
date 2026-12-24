@@ -115,7 +115,7 @@ def box_waka_huia():
     LY, LT = .294, .044; top = LY+LT; e, bs3, _, nt3, _, _ = lay_lid(); lg = .013
     lid = grp("Lid", [box("board", [0, LY+LT/2, 0], [2*X+.034, LT, 2*Z+.034], W, round=.12), box("lid_field", [0, top, 0], [.592, 2*lg, .362], WM, mode="sub", round=.1),
                       *carve("lid", e, lambda x, y, h: (x, top-lg+h, y), notched=nt3, bosses=bs3), box("rebate", [0, LY-.004, 0], [2*X-.07, .02, 2*Z-.07], W)], mirror="xz")
-    knob = grp("Knob", [box("grip", [0, top+.018, 0], [.100, .064, .056], W, round=.10), box("bevel", [0, top+.056, .040], [.2, .030, .040], W, mode="sub", rotate=[38, 0, 0], mirror="z")])
+    knob = grp("Knob", [box("grip", [0, top+.018, 0], [.100, .064, .056], W, round=.10), box("bevel", [0, top+.060, .034], [.2, .034, .070], W, mode="sub", rotate=[38, 0, 0], mirror="z")])
     about = "Mass: a chest and an overhanging lid board. Cut: a sunk field in every side and in the lid, two arcs under each bracket foot. Added in the fields: raised strands, on the long sides an arched notched stem that rolls into a spiral, on the short sides and the lid two-armed spirals, buds in the gaps. Base moulding, plain block knob with bevelled top. One quarter is built, mirror xz. The lid lifts off on a rebate."
     tags = {"schema": 1, "is": "treasure_box", "aka": ["waka huia", "carved box", "jewellery box", "chest", "feather box"], "style": ["ornate"], "mount": "surface",
             "layers": {"Wood": {"material": "lumber", "finish": ["carved"], "hollow": True}, "Wood_lid": {"material": "lumber", "finish": ["carved"]}}, "parts": {"lid": {"layers": ["Wood_lid"], "joint": "loose"}}}
@@ -156,23 +156,24 @@ def pendant_manaia():
     disc = lambda n, x, y, r, **k: cyl(n, [x, y, 0], r, D, c, axis="z", **k)
     disc = lambda n, x, y, r, **k: cyl(n, [x, y, 0], r, D, c, axis="z", **k); m = dict(mirror="x"); sub = dict(mode="sub")
     egg = lambda n, x, y, a, b, **k: S("cylinder", n, [x, y, 0], [2*a, D, 2*b], c, axis="z", **k)
-    lens = ball("lens", [0, .150, 0], [.262, .420, .050], c)
+    lens = ball("lens", [0, .150, 0], [.262, .396, .050], c)
     plate = [disc("crown", 0, .234, .072), egg("middle", 0, .165, .086, .080), egg("tail", 0, .098, .094, .084, blend=.006), almond("keel", [0, .060, 0], .058, .060, D, c, blend=.010)]
-    cuts = [disc("under_crown", .072, .204, .037, **sub, **m), grp("trunk_gap", [almond("gap", [.0315, .165, 0], .0115, .046, D, c, rotate=[0, 0, 7])], **sub, **m), disc("nape", .101, .152, .026, **sub, **m)]
+    cuts = [disc("under_crown", .072, .204, .037, **sub, **m), grp("trunk_gap", [almond("gap", [.0315, .165, 0], .0115, .046, D, c, rotate=[0, 0, 7])], **sub, **m), disc("nape", .101, .152, .026, **sub, **m), disc("shoulder_trim", .101, .113, .017, **sub, **m)]
     # left: a short hooked slit. right: a gap that runs in and curls round a bud
     left = grp("slit", [horn("hook", [-.074, .078, 0], .034, .016, .010, 20, 125, D, c), disc("end", -.047, .087, .0095)], **sub)
-    bx, by = .040, .080; clear = grp("curl", [disc("round", bx, by, .036), horn("mouth", [bx+.030, by-.014, 0], .050, .017, .020, 45, 150, D, c), grp("bud", [disc("bud", bx+.001, by-.002, .0185), horn("stalk", [bx+.013, by+.004, 0], .034, .017, .016, -150, -60, D, c, blend=.004)], **sub)], **sub)
+    clear = grp("curl_room", [disc("round", .046, .078, .037), box("mouth", [.080, .1020, 0], [.070, .022, D], c, rotate=[0, 0, -4]), disc("side", .094, .083, .017)], **sub)
+    curl = [spl("curl", [(x, y, 0, r) for x, y, r in [(.018, .030, .022), (.050, .034, .0205), (.073, .052, .0170), (.079, .076, .0145), (.064, .0945, .0125), (.046, .0905, .0120), (.041, .077, .0135)]], c, .006)]
     head = grp("head", [egg("skull", .062, .194, .023, .026), horn("beak", [.071, .188, 0], .027, .024, .004, 95, -25+0 if 0 else 95, D, c) if 0 else horn("beak", [.070, .186, 0], .028, .004, .024, -28, 100, D, c), disc("jaw", .072, .176, .0095), disc("crest", .050, .214, .0085), disc("eye", .061, .197, .0095, **sub)], blend=0, **m)
-    out = [*plate, *cuts, left, clear, head, {**lens, "mode": "intersect", "blend": .007}]
+    out = [*plate, *cuts, left, clear, *curl, head, {**lens, "mode": "intersect", "blend": .007}]
     s = Skin([lens], view([0, 0, 0])); g = lambda n, p, w=.0100, mir="z", tp=2: groove(s, n, p, w, BD, taper=tp, mirror=mir)
-    E = lambda k, a: ((.094-k)*math.cos(math.radians(a)), .098+(.092-k*1.0)*math.sin(math.radians(a))); rim = [E(.040, a) for a in range(-150, -28, 12)]
-    en = [g("tail_line", rim)]+[g(f"notch{i}", [E(.030, a), E(.021, a+3), E(.011, a+6)], .0095, tp=False) for i, a in enumerate(range(-140, -36, 17))]
-    en += [g("crown_koru", [(.014, .238), (.022, .250)]+[(x, y) for x, y in spiral(.040, .250, .014, .004, 1.1, 165, -1)], .0095, "xz"), *[g(f"bar{i}", [(-.012, y), (0, y+.007), (.012, y+.014)], .0095, tp=False) for i, y in enumerate((.122, .139, .156))],
-           g("shoulder", smooth([(.056, .152), (.064, .134), (.054, .118)], 3), .0095, "xz")]
+    E = lambda k, a: ((.094-k)*math.cos(math.radians(a)), .098+(.092-k*1.0)*math.sin(math.radians(a))); rim = [E(.040, a) for a in range(-156, -70, 12)]
+    en = [g("tail_line", rim)]+[g(f"notch{i}", [E(.030, a), E(.021, a+3), E(.011, a+6)], .0095, tp=False) for i, a in enumerate(range(-150, -66, 16))]
+    en += [g("crown_koru", [(.014, .238), (.022, .250)]+[(x, y) for x, y in spiral(.040, .250, .014, .004, 1.1, 165, -1)], .0095, "xz"), *[g(f"bar{i}", [(-.012, y), (0, y+.007), (.012, y+.014)], .0095, tp=False) for i, y in enumerate((.122, .139, .156))]
+           ]
     hole = cyl("cord_hole", [0, .276, 0], .0125, D, BD, axis="z", mode="sub", blend=.004)
     about = "Mass: a flat bone plate; its outline is a crescent crown, a slim trunk, two necks that end in beaked heads looking out and a heavy tail that sweeps round into a curl, all clipped by one flat ellipsoid, so it is full in the middle and thin at the edge. Cut: bites under the crown, eyes, open gaps between necks and trunk, the curl, cord hole. Engraved: slanting notches down the tail, chevrons, lines on crown and shoulders, on both faces (mirror z). The tail is not symmetric. Cord with a whipping."
     tags = {"schema": 1, "is": "pendant", "depicts": "manaia", "aka": ["manaia", "bone necklace", "bone pendant", "amulet", "bird man"], "mount": "held", "scale": 3, "layers": {"Bone": {"material": "bone", "finish": ["polished"]}, "Rope": {"material": "rope"}}}
-    return about, tags, [L("Bone", [grp("Manaia", out+en+[hole])], .25), L("Rope", neck_cord(.276, .044), .9)]
+    k = .965; return about, tags, [L("Bone", scaled([grp("Manaia", out+en+[hole])], k), .25), L("Rope", scaled(neck_cord(.276, .044), k), .9)]
 
 
 def pendant_pekapeka():
@@ -230,7 +231,7 @@ def bench_carved():
     clip = [box("mid_clip", [x1/2-.003, T-.1, 0], [x1-.006, .4, 2*Z-.05], W, mode="intersect")]
     # carved edges and feet
     edge = [{**spl("edge_notches", [(x, y, Z+Q-.007, Q) for x, y in meander([(.02, (T+y1)/2), (X-.03, (T+y1)/2)], .019, .046, .8)], WD, mode="sub"), "curvature": 0}]
-    foot = grp("Foot", [box("block", [.555, .055, 0], [.120, .110, 2*Z-.030], W, round=.06), cyl("arch", [.555, -.035, 0], .105, .5, W, axis="x", mode="sub"), box("shoulder", [.485, .030, 0], [.050, .070, 1], W, mode="sub", rotate=[0, 0, -28]) ])
+    foot = grp("Foot", [box("block", [.555, .055, 0], [.120, .110, 2*Z-.030], W, round=.06), cyl("arch", [.555, -.035, 0], .105, .5, W, axis="x", mode="sub")])
     wood = grp("Bench", [*plank, *fields, *loz, *cs, *E_, grp("Zigzags", zig+clip), *edge, foot], mirror="xz")
     about = "Mass: one thick plank on two low feet. Cut: five sunk panels along the seat, two of them pierced right through round a lozenge, notches along both long edges, an arch under each foot. Added in the panels: zigzag ribs in the middle, a lozenge frame round a smaller sunk lozenge with an eye, curls in its corners, two-armed spirals and buds at the ends. One quarter is built, mirror xz."
     tags = {"schema": 1, "is": "bench", "aka": ["carved plank", "low seat", "whakairo", "carved bench", "canoe seat"], "style": ["ornate"], "mount": "ground", "layers": {"Wood": {"material": "lumber", "finish": ["carved"]}}}
@@ -244,11 +245,11 @@ def acanthus(n, at, turn, h, lean, c=S2_):
     drilled eyes between the lobes. h: height to the top of the curl."""
     f = h/.26; q = lambda pts: [(x*f, y*f, z*f, r*f) for x, y, z, r in pts]; b = .010*f
     lobe = lambda n, x, y, z, w, l, a, tip: ball(n, [x*f, y*f, z*f], [w*f, l*f, .036*f], c, rotate=[tip, 0, a], mirror="x", blend=.005*f)
-    vein = lambda n, p: spl(n, q([(x, y, z+.0065, .0105/f) for x, y, z in p]), S3_, mode="sub", mirror="x")
-    kids = [ball("blade", [0, .110*f, .006*f], [.112*f, .270*f, .052*f], c), lobe("lobe_low", .048, .058, .012, .050, .105, -38, 12), lobe("lobe_mid", .056, .118, .018, .052, .110, -34, 16), lobe("lobe_top", .044, .178, .030, .054, .105, -26, 26),
-            grp("curl", [ball("lip", [0, .222*f, .052*f], [.104*f, .068*f, .110*f], c), ball("lip_side", [.040*f, .212*f, .056*f], [.050*f, .056*f, .086*f], c, rotate=[14, 20, -20], mirror="x"), ball("tip", [0, .205*f, .094*f], [.054*f, .066*f, .044*f], c, blend=b),
-                         ball("under", [0, .180*f, .066*f], [.130*f, .062*f, .072*f], S3_, mode="sub")], blend=.006*f),
-            vein("vein_low", [(.012, .020, .028), (.034, .050, .030), (.058, .082, .026)]), vein("vein_mid", [(.012, .078, .032), (.036, .110, .034), (.066, .142, .030)]), vein("vein_top", [(.012, .132, .034), (.030, .165, .040), (.052, .200, .046)]),
+    vein = lambda n, p: spl(n, q([(x, y, z+.0075, .0105/f) for x, y, z in p]), S3_, mode="sub", mirror="x")
+    kids = [ball("blade", [0, .115*f, .004*f], [.150*f, .270*f, .054*f], c), lobe("lobe_low", .054, .056, .012, .066, .112, -46, 10), lobe("lobe_mid", .062, .116, .020, .066, .118, -38, 16), lobe("lobe_top", .050, .180, .032, .064, .112, -28, 28),
+            grp("curl", [ball("lip", [0, .226*f, .050*f], [.110*f, .056*f, .116*f], c, rotate=[12, 0, 0]), ball("lip_side", [.042*f, .214*f, .056*f], [.056*f, .046*f, .092*f], c, rotate=[20, 26, -24], mirror="x"), ball("tip", [0, .204*f, .098*f], [.050*f, .066*f, .034*f], c, rotate=[-14, 0, 0], blend=b),
+                         ball("under", [0, .176*f, .072*f], [.140*f, .062*f, .072*f], c, mode="sub")], blend=.006*f),
+            vein("vein_low", [(.016, .018, .031), (.040, .050, .032), (.070, .078, .027)]), vein("vein_mid", [(.016, .074, .034), (.042, .108, .037), (.076, .138, .032)]), vein("vein_top", [(.016, .130, .036), (.036, .166, .043), (.060, .200, .046)]),
             spl("midrib", q([(0, -.005, .026, .013), (0, .080, .030, .0125), (0, .160, .030, .0115), (0, .200, .034, .010)]), c),
             spl("curl_rib", q([(0, .244, .020, .0105/f), (0, .262, .056, .0105/f), (0, .247, .100, .0105/f), (0, .215, .121, .0105/f)]), S3_, mode="sub")]
     return grp(n, [grp("leaf", kids, rotate=[lean, 0, 0], at=[0, 0, at[1]])], at=[0, at[0], 0], rotate=[0, turn, 0])
@@ -273,7 +274,7 @@ def capital_colonial():
     inn = [(x, y, .0, t) for x, y, t in koru(.062, .640, .040, 1.3, 20, 1, .0150, .0120, lead=[(.105, .500, .012), (.112, .575, .0145)], r1=.008)]
     inner = lambda n, a: grp(n, [spl("helix", [(-x, y, z+.318, r) for x, y, z, r in inn], S2_)], rotate=[0, a, 0])
     def flower(n, a):
-        return grp(n, [grp("bloom", [cyl("bed", [0, 0, -.02], .060, .06, S1_, axis="z", round=.2), ball("petal", [0, 0, .010], [.052, .062, .050], S2_, repeat=rad(6, .046, "z")), ball("heart", [0, 0, .026], [.046, .046, .046], S2_), cyl("heart_ring", [0, 0, .02], .030, .1, S3_, axis="z", mode="seam", blend=.006)], at=[0, .785, .388])], rotate=[0, a, 0])
+        return grp(n, [grp("bloom", [cyl("bed", [0, 0, -.02], .054, .06, S1_, axis="z", round=.2), ball("petal", [0, 0, .010], [.046, .058, .044], S2_, repeat=rad(6, .040, "z")), ball("heart", [0, 0, .026], [.046, .046, .046], S2_), cyl("heart_ring", [0, 0, .02], .030, .1, S3_, axis="z", mode="seam", blend=.006)], at=[0, .776, .392])], rotate=[0, a, 0])
     stone = grp("Capital", [bell, *drum, grp("Turned", [grp("Eighth", [*row1, *row2, inner("Inner_scroll", 45), *vol, flower("Flower", 45)], mirror="x")], rotate=[0, 45, 0]), *aba], mirror="xz")
     about = "Mass: a flaring bell on a drum with an astragal. Added: two rows of eight acanthus leaves, each a cupped blade with a midrib and three pairs of lobes that curl out at the tips; pairs of scrolls that meet on each corner, small scrolls between them. Abacus of four moulded tiers, each a square with four hollow sides and cut corners. A six-petalled flower on each side. Cut: drilled eyes between the lobes, line down the rib. One eighth is built, mirrored about the diagonal and in x and z."
     tags = {"schema": 1, "is": "capital", "aka": ["column capital", "corinthian capital", "acanthus capital", "mission capital", "column top"], "style": ["ornate"], "mount": "surface", "layers": {"Stone": {"material": "limestone", "finish": ["carved"]}}}
