@@ -83,7 +83,7 @@ def ship_longship():
     up = lambda n, s: grp(n, s, at=[0, UP, 0])
     about = ("Mass: hull = two leaning ellipsoids meeting in a keel, so that keel, stems and sheer are true curves. Strakes: the same hull a little thicker for each higher strake, cut along big circles that close up towards the stems, so they lap. Cut: the hollow with a flat boarded floor, the sheer. "
              "Ribs and rowing benches: repeated slabs clipped by the hull. Added: rail, keel plank running up into a carved dragon neck and head and a curled tail, nine shields a side hung over the rail, eight oars a side, a steering oar, mast with a yard and the striped sail furled bay by bay, stays, shrouds, a gilt vane. Mirror z except the steering oar.")
-    tg = tags("ship", ["longship", "viking ship", "dragon ship", "drakkar", "longboat", "sailing ship"], "water", {"Wood": {"material": "oak"}, "Wood_shields": {"material": "lumber", "finish": ["painted"]}, "Metal_shields": {"material": "iron"}, "Wood_oars": {"material": "pine"}, "Wood_rudder": {"material": "oak"},
+    tg = tags("ship", ["longship", "viking ship", "dragon ship", "drakkar", "longboat", "sailing ship"], "water", {"Wood": {"material": "oak"}, "Wood_shields": {"material": "lumber", "finish": ["painted"]}, "Metal_shields": {"material": "iron", "hollow": True}, "Wood_oars": {"material": "pine"}, "Wood_rudder": {"material": "oak"},
               "Cloth": {"material": "wool"}, "Rope": {"material": "rope"}, "Gold": {"material": "bronze", "finish": ["gilded"]}}, style=["dragon"], setting=["harbour", "ship"],
               parts={"oars": {"layers": ["Wood_oars"], "joint": "loose"}, "shields": {"layers": ["Wood_shields", "Metal_shields"], "joint": "loose"}, "rudder": {"layers": ["Wood_rudder"], "joint": "hinge", "pivot": R([sx, 1.42+UP, sz+.13]), "axis": R([.172, .985, 0])}})
     return about, tg, [L("Wood", [up("Ship", [grp("Hull", [grp("planking", body), rail, ribs, thw, box("fit", [0, 1.2, 0], [11.9, 3.2, 3.6], W1, mode="intersect")]), keel, *mast, grp("Ports", ports, mirror="z"), *steer, dragon, tail])], .7), L("Wood_shields", [up("Shields", [grp("s", shw, mirror="z")])], .6), L("Metal_shields", [up("Bosses", [grp("s", shm, mirror="z")])], .4, .9),
@@ -155,7 +155,7 @@ def ship_turtle():
         for j, a in enumerate(np.arange(10 if i % 2 else 15, lim, 10)):
             if a > lim-2.5: continue
             sl = math.degrees(math.atan2(x*RR*RR/AX**2, r)); u = math.radians(a)
-            spikes.append(grp(f"sp{i}{j}", [box("spike", [0, .13, 0], [.18, .36, .18], IRON, cone=.92)], at=R([x, YC+r*math.cos(u), r*math.sin(u)]), rotate=R([a, 0, -sl])))
+            spikes.append(grp(f"sp{i}{j}", [box("spike", [0, .13, 0], [.20, .34, .20], IRON, cone=.80)], at=R([x, YC+r*math.cos(u), r*math.sin(u)]), rotate=R([a, 0, -sl])))
     spikes = grp("Spikes", spikes, mirror="xz")
     guns = []
     for i, x in enumerate(PX):
@@ -207,7 +207,7 @@ def waka_whole():
     for i, (a, b) in enumerate(zip(xs, xs[1:])):
         m = (a+b)/2; w = (b-a)*(1 if m > 0 else -1)
         pts = [(m-w*.62, .28), (m-w*.40, .25), (m-w*.22, .16)]+[(m+w*.08+(.31-.25*t)*w*math.cos(math.radians(200-430*t)), .175-(.31-.25*t)*abs(w)*.85*math.sin(math.radians(200-430*t))) for t in np.linspace(.05, 1, 9)]
-        waves.append(spl(f"wave{i}", [(*on(x, d, .040, .002), .026) for x, d in pts], HD, mode="sub"))
+        waves.append(spl(f"wave{i}", [(*on(x, d, .040, .002), .026) for x, d in pts], HD))
     strakes = [strip("rail", .080, -.045, .065, WL), grp("Strake", [strip("strake", .040, .05, .32, W), grp("scrolls", waves, mode="sub", mirror="z")]), strip("batten", .075, .315, .405, BLK)]
     thw = grp("thwarts", [box("bar", [0, .93, 0], [.24, .085, 3], WL, repeat=lin(7, 1, 1, .86)), hull("fit", .0, WL, mode="intersect")])
     ribs = grp("ribs", [hull("o", -.05, W), hull("i", -.14, W, mode="sub"), box("rib", [0, .6, 0], [.12, 3, 3], W, mode="intersect", repeat=lin(8, 1, 1, .86)), sh.above(.05, W, "sub")])
@@ -223,12 +223,12 @@ def waka_whole():
     # painted scrolls low on the ends: each stem ends in a coil
     paint = []
     for s in (1, -1):
-        for i, (x, y, r) in enumerate(((2.90, .62, .15), (2.27, .52, .16), (1.63, .46, .16), (.97, .44, .16))):
+        for i, (x, y, r) in enumerate(((2.90, .56, .13), (2.27, .465, .135), (1.63, .41, .135), (.97, .385, .135))):
             p = [(x-.52, y-.17), (x-.34, y-.20), (x-.12, y-r-.02)]+[(x+u, y+v) for u, v in spiral(0, 0, r, .03, 1.25, -70, 1, 8)]
             paint.append(spl(f"koru{i}{'b' if s > 0 else 's'}", [(s*u, v, half(u, v)-.018, .020+.020*min(1, j/5)) for j, (u, v) in enumerate(p)], CRM, mirror="z"))
     # feathers: tufts on the batten, two wands at the bow, streamers at the stern
     nT = 2*round(math.pi*(sh.r+.42)/.48)
-    tufts = grp("tufts", [ball("tuft", [0, sh.yc, 0], [.13, .22, 9], WHT, repeat=rad(nT, sh.r+.43, "z")), hull("o", .135, WHT, mode="intersect"), hull("i", .03, WHT, mode="sub"), box("x", [0, .7, 0], [7.2, 1.6, 4], WHT, mode="intersect")])
+    tufts = grp("tufts", [ball("tuft", [0, sh.yc, 0], [.12, .18, 9], WHT, repeat=rad(nT, sh.r+.43, "z")), hull("o", .135, WHT, mode="intersect"), hull("i", .03, WHT, mode="sub"), box("x", [0, .7, 0], [7.2, 1.6, 4], WHT, mode="intersect")])
     wand = [(SH+.55, 1.30, .10), (SH+1.05, 1.42, .22), (SH+1.62, 1.72, .40), (SH+2.02, 2.20, .55), (SH+2.12, 2.72, .62)]
     from he01 import curve
     cw = curve(wand, 12); wands = [spl("wand", [(*p, .05) for p in wand], WL, mirror="z")]
@@ -284,7 +284,7 @@ def palanquin():
     metal = [grp("clamps", [grp("clamp", [cyl("o", [0, 0, 0], .070, .07, GO, axis="z", round=.2)], at=[PX_, PY, .30]), cyl("cap", [PX_, PY, 1.50], .052, .11, GO, axis="z", round=.3), box("corner", [HW-.035, 1.27, HW-.035], [.092, .07, .092], GO, bevel=.15), box("corner_low", [HW-.035, .35, HW-.035], [.092, .07, .092], GO, bevel=.15)], mirror="xz")]
     about = ("Mass: a square box of posts and rails on four feet, and a roof of four slopes that are shells of one huge ellipsoid, so the eaves lift to the corners. Cut: scallops of the valance, cusped skirt, panel lines and roof ribs as seams. Repeats: lattice bars, petals, scallops. Symmetry: sides mirrored in x, one side turned for the back; the front has a leaf hinged at the top. "
              "Added: gilt hip ribs and finial, corner tassels, two tapering poles in brackets with brass clamps and caps, paper behind the lattice.")
-    tg = tags("palanquin", ["gama", "sedan chair", "litter", "carried chair", "bridal carriage", "royal carriage"], "ground", {"Wood": {"material": "lumber", "finish": ["lacquered", "painted"]}, "Paper": {"material": "paper"}, "Brass": {"material": "brass"}, "Cloth": {"material": "silk"}, "Wood_door": {"material": "lumber", "finish": ["lacquered", "painted"]}, "Paper_door": {"material": "paper"}, "Brass_door": {"material": "brass"}},
+    tg = tags("palanquin", ["gama", "sedan chair", "litter", "carried chair", "bridal carriage", "royal carriage"], "ground", {"Wood": {"material": "lumber", "finish": ["lacquered", "painted"]}, "Paper": {"material": "paper"}, "Brass": {"material": "brass", "hollow": True}, "Cloth": {"material": "silk"}, "Wood_door": {"material": "lumber", "finish": ["lacquered", "painted"]}, "Paper_door": {"material": "paper"}, "Brass_door": {"material": "brass"}},
               style=["ornate"], setting=["palace", "street"], parts={"door": {"layers": ["Wood_door", "Paper_door", "Brass_door"], "joint": "hinge", "pivot": [0, 1.325, Z+.012], "axis": [1, 0, 0]}})
     return about, tg, [L("Wood", [*both("roof", slope), *post, *rails, *base, *walls, *poles], .3), L("Paper", paper, .9), L("Brass", [*gold, *metal], .3, .9), L("Cloth", [*val, *tas], .85), L("Wood_door", door, .3), L("Paper_door", pdoor, .9), L("Brass_door", bz_door, .3, .9)]
 

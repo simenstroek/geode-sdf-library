@@ -143,7 +143,7 @@ def warrior_haka():
 # ---------------------------------------------------------------- Maori: feather cloak
 def woman_cloak():
     from na02 import poly
-    SK, HAIR, HD, INK, K1, K2, K3 = "#b57c57", "#1f1a19", "#0d0b0b", "#33423f", "#6b4128", "#3a2317", "#94663e"
+    SK, HAIR, HD, INK, K1, K2, K3 = "#b57c57", "#1f1a19", "#0d0b0b", "#33423f", "#6b4128", "#3a2317", "#8a5c38"
     P, G, al = pose_cloak(); P.report(); w = P.J["waist"]; o = P.pelvis_[0]
     fc = P.face(SK, eye_h=.95, brow=.7, nose_w=1.2, nose=.85, lips=1.15, lip="#6e4440", jaw=1.03, smile=.25, cheeks=1.05, eye="#2c1c14"); H = head_coat(fc)
     fc[0]["children"] += moko(P, H, [[(4, .135), (9, .112), (10, .080), (5, .050)], [(12, .140), (19, .112), (19, .070), (11, .030)], [(22, .150), (29, .125), (29, .085)]], INK, .0120)
@@ -163,15 +163,15 @@ def woman_cloak():
     solid = sh+ar+[sk]; cloak_ = solid+cut
     pin = lambda n, sz, c, nx, ny, px, py, ax, dx=0, dy=0: field_of_pins(n, "cylinder", sz, c, nx, ny, px, py, ax, at=(o[0]+(dx if ax == "z" else 0), .80+dy, o[2]+(dx if ax == "x" else 0)))
     lim = lambda m, c: box("mid", [o[0], .8, 0], [.50, 3, 3], c, mode=m)
-    fe = lambda n, c, sz, dx, dy, g: grp(n, [grp("front", [pin("f", sz, c, 13, 9, .070, .124, "z", dx, dy), lim("intersect", c)]), grp("side", [pin("s", sz, c, 13, 9, .070, .124, "x", dx, dy), lim("sub", c)]), clip(solid, g, c), *cut])
-    feathers = [fe("Feathers", K1, (.064, .150), 0, 0, .006), fe("Feathers_light", K3, (.052, .112), .035, .062, .0105)]
-    C_ = Coat(solid, (o[0], o[2])); tufts = [C_.lay(f"tuft{i}", [(a, y+.05), (a+1, y), (a+2, y-.055)], [.010, .014, .010], WHT, lift=.007) for i, (a, y) in enumerate(((46, .98), (62, .62), (84, .84), (108, .50), (128, .92), (152, .60), (180, .80), (206, .52), (232, .86), (262, .60), (300, .92), (318, .56)))]
+    fe = lambda n, c, sz, dx, dy, g: grp(n, [grp("front", [pin("f", sz, c, 17, 9, .056, .124, "z", dx, dy), lim("intersect", c)]), grp("side", [pin("s", sz, c, 17, 9, .056, .124, "x", dx, dy), lim("sub", c)]), clip(solid, g, c), *cut])
+    feathers = [fe("Feathers", K1, (.048, .165), 0, 0, .006), fe("Feathers_light", K3, (.036, .128), .028, .062, .0105)]
+    C_ = Coat(solid, (o[0], o[2])); tufts = [C_.lay(f"tuft{i}", [(a, y+.05), (a+1, y), (a+2, y-.055)], [.010, .014, .010], WHT, lift=.007) for i, (a, y) in enumerate(((56, .98), (62, .62), (84, .84), (108, .50), (128, .92), (152, .60), (180, .80), (206, .52), (232, .86), (262, .60), (296, .92), (304, .50)))]
     hemc = lambda c, g: grp("clip", [grp("c", [*bigger([sk], g, c), *cut])], mode="intersect")
     border = [grp("border", [slabs("s", [(.19, .345)], BLK), hemc(BLK, .012)])]
     lm = lambda m, c: box("mid", [o[0], .268, 0], [.54, 1, 3], c, mode=m)
     dd = lambda ax, c, dx: grp("f", [grp("t", [box("d", [dx, 0, 0], [.060, .060, 1.6], c, rotate=[0, 0, 45])])], repeat=lin(7, 1, 1, .105, 0, 0), at=R([o[0], .268, o[2]]), rotate=[0, 0 if ax == "z" else 90, 0])
     pat = [grp("hem_"+n_, [grp("front", [dd("z", c, x), lm("intersect", c)]), grp("side", [dd("x", c, x), lm("sub", c)]), hemc(c, .0175)]) for n_, c, x in (("red", RED, 0),)]
-    pat += [C_.lay(f"white_line{i}", [(a, y) for a in np.linspace(33, 318, 34)], .0105, WHT, lift=.010) for i, y in enumerate((.333, .212))]
+    pat += [C_.lay(f"white_line{i}", [(a, y) for a in np.linspace(39, 314, 34)], .0105, WHT, lift=.010) for i, y in enumerate((.333, .212))]
     KE = SDF(solid)
     def edge(n, pts, r_, c, dx, lift=.004):
         q = []
@@ -248,8 +248,8 @@ def warrior_plains():
     # feather bonnet: a ring that runs from brow to nape, 22 feathers standing out of it
     Z = dict(at=[0, .575, -.06], rotate=[-30, 0, 0]); n = 13; R0 = .455
     fan = lambda nm, kids: P.headgrp(nm, [grp("ring", [grp("one"+str(i), [grp("lean", kids(l), at=[0, .02, R0], rotate=[le, 0, 0])], repeat=rad(n, 0), rotate=[0, i*180/n, 0]) for i, (l, le) in enumerate(((1.0, 33), (.93, 41)))], **Z)])
-    vane = lambda l: [grp("v", [almond("vane", [0, .76*l, 0], .150, .68*l, .034, CRM), box("upper", [0, .3*l, 0], [1, 2.1*l, 1], CRM, mode="intersect")]), ball("down", [0, .20, .02], [.15, .22, .12], "#f3ecdc")]
-    tip = lambda l: [grp("tip", [almond("t", [0, .76*l, 0], .150, .68*l, .046, "#2b2422"), box("upper", [0, 1.265*l, 0], [1, .27*l, 1], "#2b2422", mode="intersect")]), rod("quill", (0, .1, 0), (0, 1.2*l, 0), .021, "#8a6b45")]
+    vane = lambda l: [grp("v", [almond("vane", [0, .76*l, 0], .150, .68*l, .034, CRM), box("upper", [0, .26*l, 0], [1, 2.1*l, 1], CRM, mode="intersect")]), ball("down", [0, .20, .02], [.15, .22, .12], "#f3ecdc")]
+    tip = lambda l: [grp("tip", [almond("t", [0, .76*l, 0], .150, .68*l, .046, "#2b2422"), box("upper", [0, 1.21*l, 0], [1, .27*l, 1], "#2b2422", mode="intersect")]), rod("quill", (0, .1, 0), (0, 1.2*l, 0), .021, "#8a6b45")]
     bon = [fan("Bonnet", vane)]; bont = [fan("Bonnet_tips", tip)]; bonr = [fan("Bonnet_wraps", lambda l: [rod("wrap", (0, -.02, 0), (0, .14, 0), .050, RED, round=.3)])]
     cap = [P.headgrp("Bonnet_cap", [grp("cap", [ball("c", [0, .665, -.08], [.76, .80, .90], HIDE), grp("above", [box("a", [0, 1, 0], [3, 2, 3], HIDE)], mode="intersect", **Z)])])]
     zig = lambda c, dx, s_: grp("dia", [grp("t", [box("d", [0, 0, R0+.02], [s_, s_, .06], c, rotate=[0, 0, 45])])], repeat=rad(14, 0), rotate=[0, dx, 0])
@@ -437,8 +437,8 @@ def woman_basket():
     # mat, bark strips, coils, a finished basket with its lid
     mat_ = [box("mat", [.02, MT/2, .17], [1.26, MT, .98], CED_D, round=.5), *[box(f"plait{i}", [.02+dx, MT/2+.004, .17+dz], [.142, MT, .142], c, round=.35, repeat=lin(4, 1, 3, .300, 0, .300)) for i, (dx, dz, c) in enumerate(((-.075, -.075, BARK), (.075, .075, BARK), (-.075, .075, "#a87647"), (.075, -.075, "#a87647")))]]
     def strip_(n_, cx, cz, r_, a0, a1, c, h=.012, wd=.046, y=0):          # a flat strip of bark lying in a bend: part of a wide ring
-        half = lambda nm, a, sg: grp(nm, [box("half", [0, 0, sg*2], [4, 1, 4], c)], rotate=[0, -a, 0], mode="intersect")
-        return grp(n_, [cyl("o", [0, 0, 0], r_+wd/2, h, c), cyl("i", [0, 0, 0], r_-wd/2, 1, c, mode="sub"), half("from", a0, 1), half("to", a1, -1)], at=[cx, MT+.004+h/2+y, cz])
+        m = math.radians((a0+a1)/2); ln = 2*r_*math.sin(math.radians(a1-a0)/2)
+        return grp(n_, [cyl("o", [0, 0, 0], r_+wd/2, h, c), cyl("i", [0, 0, 0], r_-wd/2, 1, c, mode="sub"), box("piece", R([r_*math.cos(m), 0, r_*math.sin(m)]), R([.10, .04, ln]), c, rotate=R([0, -math.degrees(m), 0]), mode="intersect")], at=[cx, MT+.004+h/2+y, cz])
     strips = [strip_("strip0", -.40, .06, .50, 62, 112, CED_L), strip_("strip1", -.10, 1.05, .62, 218, 252, "#cf9a5d", y=.007), strip_("strip2", .30, -.05, .66, 60, 96, CED, y=.002), strip_("strip3", -.05, .10, .52, 150, 200, CED_L, y=.002)]
     roll = lambda n_, x, z, r_, h, c: grp(n_, [cyl("roll", [0, h/2, 0], r_, h, c, round=.12), *[grp(f"turn{i}", [cyl("o", [0, h/2, 0], r_*f, 1, CED_D)], mode="seam", blend=.005) for i, f in enumerate((.78, .56, .34))], spl("end", [(r_*.55, h/2, r_*.80, .015), (r_*1.15, h/2, r_*.75, .014), (r_*1.75, h*.36, r_*.35, .013)], c)], at=[x, MT, z])
     strips += [roll("coil0", .47, .20, .074, .050, CED_L), roll("coil1", -.50, -.23, .066, .046, CED)]
