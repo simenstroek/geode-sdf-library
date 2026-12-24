@@ -70,7 +70,7 @@ def gable_wall(s, n, x0, x1, y0, ytop, zh, c):
 # ---------------------------------------------------------------- doorway
 @design(CH+"doors/doorframe_red")
 def doorframe_red():
-    D = .48; z = D/2
+    D = .52; z = D/2
     w = []
     for s in (-1, 1):
         a, b = sorted((s*.80, s*.98))
@@ -134,12 +134,12 @@ def railing_marble():
 @design(CH+"stairs/railing_marble_stair")
 def railing_marble_stair():
     X0, X1 = -1.05, .42; A = 27.0; T = math.tan(math.radians(A))
-    yb = lambda x: .22+(X1-x)*T                     # top of the sloping base curb
+    yb = lambda x: .36+(X1-x)*T                     # top of the sloping base curb
     def sl(n, x0, x1, o0, o1, d, c, z=0, **k):
         cx = (x0+x1)/2; h = (o1-o0)*cos(A); ln = (x1-x0)/cos(A)+.6
         return grp(n, [box("b", R([cx, yb(cx)+(o0+o1)/2, z]), R([ln, h, d]), c, rotate=[0, 0, -A]), box("c", R([cx, 1.2, z]), R([x1-x0, 4, d+.3]), c, mode="intersect")], **k)
-    k = [sl("curb", -1.20, 1.00, -.17, .0, .32, MARBLE), sl("curb_lip", -1.20, .98, -.02, .025, .28, ML),
-         bx("foot", .80, 1.30, 0, .10, -.16, .16, MARBLE, .08)]
+    k = [sl("curb", -1.20, .80, -.17, .0, .32, MARBLE), sl("curb_lip", -1.20, .74, -.02, .025, .28, ML),
+         bx("foot", .66, 1.36, 0, .19, -.16, .16, MARBLE, .08)]
     k += [cloud_stair_post("top", X0, yb(X0)-.02), cloud_stair_post("low", X1, yb(X1)-.02)]
     a, b = X0+.08, X1-.08
     k += [sl("slab", a, b, 0, .40, .11, MARBLE), sl("sill", a, b, .39, .45, .15, ML), sl("hand", a, b, .66, .79, .165, MARBLE), sl("under", a, b, .635, .67, .10, ML)]
@@ -151,13 +151,13 @@ def railing_marble_stair():
     k.append(vase_strut("vase", m, yb(m)+.44, yb(m)+.66))
     for x, s in ((a+.13, 1), (b-.13, -1), (m-.25, -1), (m+.25, 1)): k.append(cloud_ear(f"ear{r4(x)}", x, yb(x)+.565, s))
     # drum stone and tail
-    dx, dy = X1+.36, .36
+    dx, dy = X1+.36, .44
     k += [cyl("drum", [dx, dy, 0], .27, .17, MARBLE, axis="z", round=.12), cyl("drum_rim", [dx, dy, 0], .225, .21, ML, axis="z", round=.1), cyl("drum_sink", [dx, dy, .105], .19, .05, MARBLE_D, axis="z", mode="sub"), cyl("drum_sinkb", [dx, dy, -.105], .19, .05, MARBLE_D, axis="z", mode="sub"),
-          bx("neck", X1+.05, dx, .08, .50, -.085, .085, MARBLE, .1), cyl("lobe", [dx+.27, .22, 0], .125, .17, MARBLE, axis="z", round=.15), cyl("lobe2", [dx+.42, .13, 0], .085, .17, MARBLE, axis="z", round=.2), bx("seat", X1, dx+.45, .02, .16, -.10, .10, MARBLE, .1)]
-    for zz in (.092, -.092): k += [curl(f"spiral{zz}", dx, dy, .155, 90, 2.2, -1, .022, zz, ML), ball(f"eye{zz}", [dx, dy, zz], [.07, .07, .05], ML), curl(f"sp2{zz}", dx+.27, .22, .075, 90, 1.4, -1, .016, zz*.95, ML)]
+          bx("neck", X1+.05, dx, .16, .58, -.085, .085, MARBLE, .1), cyl("lobe", [dx+.27, .28, 0], .125, .17, MARBLE, axis="z", round=.15), cyl("lobe2", [dx+.42, .22, 0], .085, .17, MARBLE, axis="z", round=.2), bx("seat", X1, dx+.45, .12, .24, -.10, .10, MARBLE, .1)]
+    for zz in (.092, -.092): k += [curl(f"spiral{zz}", dx, dy, .155, 90, 2.2, -1, .022, zz, ML), ball(f"eye{zz}", [dx, dy, zz], [.07, .07, .05], ML), curl(f"sp2{zz}", dx+.27, .28, .075, 90, 1.4, -1, .016, zz*.95, ML)]
     # the stair cheek under the curb
-    st = [grp("cheek", [bx("body", -1.20, .80, 0, 2, -.14, .14, "#b9b5aa"), box("cut", R([-.1, yb(-.1)-.16+1.5*cos(A), 0]), [5, 3, 1], "#b9b5aa", rotate=[0, 0, -A], mode="sub"),
-                        box("bed", [-.2, .22, .14], [3, .014, .03], GRAN, mirror="z", mode="sub", repeat=lin(1, 4, 1, 0, .25)),
+    st = [grp("cheek", [bx("body", -1.20, .80, 0, 2, -.14, .14, "#b9b5aa"), box("cut", R([-.1+1.5*sin(A), yb(-.1)-.15+1.5*cos(A), 0]), [5, 3, 1], "#b9b5aa", rotate=[0, 0, -A], mode="sub"),
+                        box("bed", [-.2, .22, .14], [3, .014, .03], GRAN, mirror="z", mode="sub", repeat=lin(1, 5, 1, 0, .25)),
                         grp("heads", [box("h", [0, .095, .14], [.014, .23, .03], GRAN, mirror="z", repeat=lin(4, 1, 1, .55))], at=[-.3, 0, 0], mode="sub"),
                         grp("heads2", [box("h", [0, .345, .14], [.014, .23, .03], GRAN, mirror="z", repeat=lin(3, 1, 1, .55))], at=[-.5, 0, 0], mode="sub")])]
     about = ("Mass: a marble stair balustrade falling to +x at 27 degrees: the same cloud-drum posts, moulded panels, vase strut, cloud scrolls and handrail as the level railing, on a sloping curb over a dressed stone cheek; below the lower post a big drum stone with a spiral and two falling scrolls.")
@@ -172,12 +172,13 @@ def floor_brick_carved():
     def sq(n, half, w, c, a=0, y=T, hh=.05, x=0, z=0, **k):
         return grp(n, [box("o", [0, 0, 0], [2*half, hh, 2*half], c, round=.02), box("i", [0, 0, 0], [2*half-2*w, hh+.2, 2*half-2*w], c, mode="sub")], at=R([x, y+.012, z]), rotate=[0, a, 0], **k)
     def ringf(n, x, z, r, w, c, hh=.05, **k): return grp(n, [cyl("o", [0, 0, 0], r, hh, c), cyl("i", [0, 0, 0], r-w, hh+.2, c, mode="sub")], at=R([x, T+.012, z]), **k)
-    def flat(n, pts, r, c=Lt): return spl(n, [(r4(x), T+.008, r4(z), r) for x, z in pts], c)
+    def flat(n, pts, r, c=Lt): return spl(n, [(r4(x), T+.008, r4(z), r*1.3) for x, z in pts], c)
     body = [bx("slab", -A, A, 0, T, -A, A, C, .03), box("seamx", [0, T, 0], [.02, .06, 3.2], D, mode="sub"), box("seamz", [0, T, 0], [3.2, .06, .02], D, mode="sub")]
     k = [sq("border", 1.40, .075, Lt), sq("border2", 1.24, .035, Lt)]
-    k += [sq("diamond", .66, .085, Lt, 45), sq("diamond2", .48, .06, Lt, 45, hh=.066), sq("inner", .24, .055, Lt, 0), sq("inner2", .20, .05, Lt, 45, hh=.07), cyl("boss", [0, T+.02, 0], .085, .06, Lt, round=.4), ball("dot", [0, T+.05, 0], [.07, .05, .07], Lt)]
+    k += [sq("diamond", .34, .075, Lt, 45, hh=.066), sq("inner", .19, .055, Lt, 0), sq("inner2", .15, .05, Lt, 45, hh=.07), cyl("boss", [0, T+.02, 0], .075, .06, Lt, round=.4), ball("dot", [0, T+.05, 0], [.07, .05, .07], Lt)]
     for f in range(4):
-        k.append(turn(f"loop{f}", [ringf("l", 0, .66, .30, .08, Lt, .056), ringf("small", 0, 1.03, .11, .05, Lt), flat("tie", [(0, .24), (0, .40)], .035), flat("t2", [(.26, .60), (.42, .50), (.52, .58), (.47, .68)], .032), flat("t3", [(-.26, .60), (-.42, .50), (-.52, .58), (-.47, .68)], .032)], 90*f))
+        k.append(turn(f"loop{f}", [ringf("lobe", 0, .52, .27, .085, Lt, .056), sq("tip", .13, .06, Lt, 45, x=0, z=.90, hh=.062), ringf("bud", .43, .43, .10, .05, Lt),
+                                   flat("tie", [(0, .79), (0, 1.0)], .026), flat("t2", [(.19, .72), (.33, .80), (.36, .66), (.27, .62)], .03), flat("t3", [(-.19, .72), (-.33, .80), (-.36, .66), (-.27, .62)], .03)], 90*f))
     q = []
     def sp(n, cx, cz, r, a0, turns, hand):
         m = int(12*turns); return flat(n, [(cx+r*(1-.6*j/m)*cos(a0+hand*360*turns*j/m), cz+r*(1-.6*j/m)*sin(a0+hand*360*turns*j/m)) for j in range(m+1)], .032)
@@ -453,8 +454,8 @@ def corridor_covered():
 
 @design(CH+"garden/corridor_corner")
 def corridor_corner():
-    Xa, Xb = -2.25, RB; O = (.5, -.5)
-    tile, rw = walk_roof(Xa, Xa+3.5, pitch=.25)
+    Xa, Xb = -3.5, RB; O = (1.25, -1.25); E = -Xa
+    tile, rw = walk_roof(Xa, RB, pitch=.25)
     q = 10/math.sqrt(2)
     def diag(c, sg): return box("mitre", [-q, 3.5, -q*sg], [20, 6, 20], c, rotate=[0, 45, 0], mode="intersect")
     def arms(n, shapes, c): return [grp(n+"_a", [grp("s", shapes), diag(c, 1)]), grp(n+"_bm", [turn("b", [grp("s", [grp("s2", shapes), diag(c, -1)])], 90)])]
@@ -465,18 +466,18 @@ def corridor_corner():
     tl += [hip_o, hip_i, ball("knob", [0, YE_+RH+.2, 0], [.28, .26, .28], G_GLAZE[0]), ball("knob2", [0, YE_+RH+.36, 0], [.13, .16, .13], G_GLAZE[1]),
            spl("horn", [(RB, ry_(RB)+.08, -RB, .09), (RB+.07, ry_(RB)+.24, -RB-.07, .06), (RB+.05, ry_(RB)+.36, -RB-.05, .03)], G_GLAZE[0])]
     wd = arms("wood", rw, TIMB)
-    stone = [*deck(Xa, 1.0, -1.0, 1.0), bx("base_b", -.93, .93, 0, FL-.08, .9, 2.25, "#b3afa5"), bx("top_b", -1.0, 1.0, FL-.10, FL, .9, 2.25, MARBLE, .1)]
+    stone = [*deck(Xa, 1.0, -1.0, 1.0), bx("base_b", -.93, .93, 0, FL-.08, .9, E, "#b3afa5"), bx("top_b", -1.0, 1.0, FL-.10, FL, .9, E, MARBLE, .1)]
     wood, beam, blue, gilt = [], [], [], []
     gather([wood, beam, blue, gilt], [walk_side(Xa, CZ, -CZ), walk_side(Xa, -CZ, CZ)])
-    side = [walk_side(-2.25, CZ, CZ), walk_side(-2.25, -CZ, -CZ)]
+    side = [walk_side(Xa, CZ, CZ), walk_side(Xa, -CZ, -CZ)]
     for i, (w, b, u, g) in enumerate(side):
         for tgt, src in ((wood, w), (beam, b), (blue, u), (gilt, g)): tgt.append(turn(f"arm{i}", [grp("g", src)], 90))
     cw, cs_ = [], []
-    for n, x, z in (("e1", Xa, -CZ), ("e2", Xa, CZ), ("e3", -CZ, 2.25), ("e4", CZ, 2.25), ("out", CZ, -CZ), ("in", -CZ, CZ)):
+    for n, x, z in (("e1", Xa, -CZ), ("e2", Xa, CZ), ("e3", -CZ, E), ("e4", CZ, E), ("out", CZ, -CZ), ("in", -CZ, CZ), ("m1", -CZ, -CZ), ("m2", CZ, CZ)):
         w, s = post(n, x, z); cw += w; cs_ += s
-    keep = lambda nm, k, c: grp(nm, [grp("all", k), bx("cut", Xa, 3, -1, 9, -3, 2.25, c, mode="intersect")])
+    keep = lambda nm, k, c: grp(nm, [grp("all", k), bx("cut", Xa, 3, -1, 9, -3, E, c, mode="intersect")])
     wood.append(keep("cols", cw, LAC)); stone.append(keep("bases", cs_, MARBLE))
-    wood += [bx("cross_a", Xa, Xa+.06, 2.88, 3.02, -CZ, CZ, LAC), bx("cross_b", -CZ, CZ, 2.88, 3.02, 2.19, 2.25, LAC)]
+    wood += [bx("cross_a", Xa, Xa+.06, 2.88, 3.02, -CZ, CZ, LAC), bx("cross_b", -CZ, CZ, 2.88, 3.02, E-.06, E, LAC)]
     def shift(k): return [grp("piece", k, at=[O[0], 0, O[1]])]
     about = ("Mass: the corner of the covered walk: the same floor, columns, bench rails, painted beams and green tile roof turning a right angle, the two roof runs mitred along a hip with a knob at the crossing. Open flat ends to -x and +z that butt against corridor_covered.")
     return about, tags("corridor", ["covered walkway corner", "garden corridor corner", "gallery corner", "covered walk", "l shaped corridor"], "ground", WALK_MATS, setting=["garden", "palace", "temple"]), \
