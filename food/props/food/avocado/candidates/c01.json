@@ -1,0 +1,326 @@
+{
+ "about": "Half an avocado cut face up: dark skin, pale green flesh and a big brown stone.",
+ "tags": {
+  "schema": 1,
+  "is": "avocado",
+  "aka": [
+   "half avocado",
+   "guacamole"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Fruit_skin": {
+    "material": "fruit"
+   },
+   "Fruit_flesh": {
+    "material": "fruit"
+   },
+   "Wood_stone": {
+    "material": "wood"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Fruit_skin",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "half",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "wide",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.04,
+        0.018
+       ],
+       "size": [
+        0.088,
+        0.072,
+        0.088
+       ],
+       "color": "#2f4a1c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "narrow",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.04,
+        -0.032
+       ],
+       "size": [
+        0.052,
+        0.05,
+        0.062
+       ],
+       "color": "#2f4a1c",
+       "round": 0,
+       "blend": 0.028
+      },
+      {
+       "name": "in",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "wide",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.04,
+          0.018
+         ],
+         "size": [
+          0.079,
+          0.063,
+          0.079
+         ],
+         "color": "#2f4a1c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "narrow",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.04,
+          -0.032
+         ],
+         "size": [
+          0.043,
+          0.041,
+          0.053
+         ],
+         "color": "#2f4a1c",
+         "round": 0,
+         "blend": 0.028
+        }
+       ]
+      },
+      {
+       "name": "cut",
+       "brush": "cube",
+       "at": [
+        0,
+        0.14,
+        0
+       ],
+       "size": [
+        0.3,
+        0.2,
+        0.3
+       ],
+       "color": "#2f4a1c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.494,
+        0
+       ],
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "color": "#2f4a1c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fruit_flesh",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "half",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "wide",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.04,
+        0.018
+       ],
+       "size": [
+        0.079,
+        0.063,
+        0.079
+       ],
+       "color": "#c9da5c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "narrow",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.04,
+        -0.032
+       ],
+       "size": [
+        0.043,
+        0.041,
+        0.053
+       ],
+       "color": "#c9da5c",
+       "round": 0,
+       "blend": 0.028
+      },
+      {
+       "name": "cut",
+       "brush": "cube",
+       "at": [
+        0,
+        0.1385,
+        0
+       ],
+       "size": [
+        0.3,
+        0.2,
+        0.3
+       ],
+       "color": "#c9da5c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "under",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.094,
+        0
+       ],
+       "size": [
+        0.3,
+        0.2,
+        0.3
+       ],
+       "color": "#c9da5c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "glow",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.0375,
+      0.016
+     ],
+     "size": [
+      0.06,
+      0.004,
+      0.06
+     ],
+     "color": "#f1ea8c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hole",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.04,
+      0.016
+     ],
+     "size": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "color": "#f1ea8c",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Wood_stone",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pit",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.037,
+      0.016
+     ],
+     "size": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "color": "#8a4f22",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "shine",
+     "brush": "sphere",
+     "at": [
+      -0.007,
+      0.054,
+      0.022
+     ],
+     "size": [
+      0.01,
+      0.005,
+      0.008
+     ],
+     "color": "#b9773c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
