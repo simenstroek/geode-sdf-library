@@ -119,7 +119,7 @@ def warrior_haka():
     bands = band_of("dyed_bands", st, .0035, [(.735, .800), (.600, .655), (.480, .530)], BLK)
     tb = [x for x in P.torso(BLK, .008, arms=False)]; belt = P.belt(tb, BLK, .095, .080, .014)
     dd = lambda c, dx: grp("f", [grp("t", [box("d", [dx, 0, 0], [.044, .044, 1.6], c, rotate=[0, 0, 45])])], repeat=lin(5, 1, 1, .122, 0, 0), at=R([o[0], o[1]+.095, o[2]]), rotate=[0, 6, 0])
-    dia_ = [grp("diamonds", [dd(WHT, 0), dd(RED, .061), P.belt(tb, WHT, .095, .066, .019) | {"mode": "intersect"}])]
+    dia_ = [grp("diamonds"+n_, [dd(c, x), P.belt(tb, c, .095, .066, .019) | {"mode": "intersect"}]) for n_, c, x in (("_white", WHT, 0), ("_red", RED, .061))]
     # hair in a topknot, bone comb, huia feathers
     hair = [P.headgrp("Hair", hair_cap(HAIR, HD, grow=.040, line=.86, temple=.32, back=.20, part=None, strands=7)+[ball("topknot", [0, 1.075, -.20], [.27, .24, .27], HAIR, blend=.03), spl("wind", [(.135*math.sin(t), 1.045+.014*t, -.20+.135*math.cos(t), .012) for t in np.linspace(0, 6.6, 12)], HD, .006, mode="sub")]), P.brows(HAIR, 1.5, -1.2)]
     tie = P.headgrp("Topknot_tie", [cyl("tie", [0, .985, -.19], .115, .05, RED, round=.5, rotate=[-8, 0, 0])])
@@ -143,7 +143,7 @@ def warrior_haka():
 # ---------------------------------------------------------------- Maori: feather cloak
 def woman_cloak():
     from na02 import poly
-    SK, HAIR, HD, INK, K1, K2, K3 = "#b57c57", "#1f1a19", "#0d0b0b", "#33423f", "#74492e", "#54331f", "#976a42"
+    SK, HAIR, HD, INK, K1, K2, K3 = "#b57c57", "#1f1a19", "#0d0b0b", "#33423f", "#6b4128", "#3a2317", "#94663e"
     P, G, al = pose_cloak(); P.report(); w = P.J["waist"]; o = P.pelvis_[0]
     fc = P.face(SK, eye_h=.95, brow=.7, nose_w=1.2, nose=.85, lips=1.15, lip="#6e4440", jaw=1.03, smile=.25, cheeks=1.05, eye="#2c1c14"); H = head_coat(fc)
     fc[0]["children"] += moko(P, H, [[(4, .135), (9, .112), (10, .080), (5, .050)], [(12, .140), (19, .112), (19, .070), (11, .030)], [(22, .150), (29, .125), (29, .085)]], INK, .0120)
@@ -152,25 +152,26 @@ def woman_cloak():
     dress = [grp("Bodice", [*tor0, put("neckline", P.chest_[1], P.on("chest", (0, .400, .05)), [S("cylinder", "neckline", [0, 0, 0], [.25, .30, .27], BLK, axis="z", round=0)], mode="sub")])]
     # piupiu, only the front and the hem are seen
     core_ = lambda y, g: skirt("Core", FLX_D, (o[0], o[1]+.13, o[2], .150, .125), (o[0], y, o[2]+.03, .255+g, .215+g), folds=0); core = core_(.37, 0); KD = Coat([core_(.27, .02)], (o[0], o[2]))
-    st = strands(KD, 17, o[1]+.10, .315, FLX_L, r=(.012, .021), seed=5, arc=(-62, 66), jit=.016); bands = band_of("dyed_bands", st, .0035, [(.80, .845), (.66, .705), (.52, .565), (.40, .44)], BLK)
+    st = strands(KD, 14, o[1]+.10, .315, FLX_L, r=(.012, .021), seed=5, arc=(-48, 50), jit=.016); bands = band_of("dyed_bands", st, .0035, [(.80, .845), (.66, .705), (.52, .565), (.40, .44)], BLK)
     belt = P.belt(P.torso(BLK, .012, arms=False), RED, .105, .060, .012)
     # the cloak: shoulders and arms under one bell, cut open in front along a slanting line, hollow below
     sh = [x for x in P.torso(K2, .034, hips=False, bust=0) if x["name"] != "Waist"]; ar = [Tube([[*P.arm_tube(q).at(u)[:3], r_] for u, r_ in ((0, .075), (.25, .086), (.5, .092), (.62, .080))]).shape("over_arm"+q, K2, .07) for q in "LR"]
-    sk = skirt("Cloak", K2, (w[0], 1.36, w[2]-.015, .150, .120), (o[0], .20, o[2]-.02, .385, .315), folds=11, r=(.016, .060), ease=.75, seed=8, depth=.020, drift=4, blend=.035); sk["blend"] = .05
+    sk = skirt("Cloak", K2, (w[0], 1.36, w[2]-.015, .150, .120), (o[0], .20, o[2]-.02, .385, .315), folds=9, r=(.016, .064), ease=.75, seed=8, depth=.020, drift=4, blend=.035); sk["blend"] = .05
     op = [(.075, 1.250), (-.215, .900), (-.235, .05), (.20, .05)]
     cut = [poly("opening", op, 1.0, K2, at=[o[0], 0, .52+.0], mode="sub"), grp("inside", [oval_lathe("inside", [[.245, -.12], [.225, .2], [.185, .5], [.12, .8], [.07, .95]], .05, K2)], at=R([o[0], .19, o[2]-.02]), mode="sub"),
            put("neck_hole", P.chest_[1], P.on("chest", (0, .44, .035)), [ball("neck", [0, 0, 0], [.175, .22, .20], K2)], mode="sub")]
     solid = sh+ar+[sk]; cloak_ = solid+cut
     pin = lambda n, sz, c, nx, ny, px, py, ax, dx=0, dy=0: field_of_pins(n, "cylinder", sz, c, nx, ny, px, py, ax, at=(o[0]+(dx if ax == "z" else 0), .80+dy, o[2]+(dx if ax == "x" else 0)))
-    fe = lambda ax: [pin("brown"+ax, (.058, .122), K1, 13, 9, .070, .124, ax), pin("light"+ax, (.056, .116), K3, 13, 9, .070, .124, ax, .035, .062)]
-    tufts = [grp("Tufts", [pin("tuft_f", (.022, .095), WHT, 5, 4, .21, .248, "z", 0, -.02), clip([sk], .013, WHT), *cut])]
-    lim = lambda m: box("mid", [o[0], .8, 0], [.50, 3, 3], K1, mode=m)
-    feathers = [grp("Feathers", [grp("front", [*fe("z"), lim("intersect")]), grp("side", [*fe("x"), lim("sub")]), clip(solid, .0065, K1), *cut])]
+    lim = lambda m, c: box("mid", [o[0], .8, 0], [.50, 3, 3], c, mode=m)
+    fe = lambda n, c, sz, dx, dy, g: grp(n, [grp("front", [pin("f", sz, c, 13, 9, .070, .124, "z", dx, dy), lim("intersect", c)]), grp("side", [pin("s", sz, c, 13, 9, .070, .124, "x", dx, dy), lim("sub", c)]), clip(solid, g, c), *cut])
+    feathers = [fe("Feathers", K1, (.064, .150), 0, 0, .006), fe("Feathers_light", K3, (.052, .112), .035, .062, .0105)]
+    tufts = [grp("Tufts", [pin("tuft_f", (.024, .100), WHT, 5, 4, .21, .248, "z", 0, -.02), clip([sk], .0155, WHT), *cut])]
     C_ = Coat(solid, (o[0], o[2]))
     hemc = lambda c, g: grp("clip", [grp("c", [*bigger([sk], g, c), *cut])], mode="intersect")
     border = [grp("border", [slabs("s", [(.19, .345)], BLK), hemc(BLK, .012)])]
-    dd = lambda ax, c, dx: grp("f", [grp("t", [box("d", [dx, 0, 0], [.058, .058, 1.6], c, rotate=[0, 0, 45])])], repeat=lin(5, 1, 1, .190, 0, 0), at=R([o[0], .268, o[2]]), rotate=[0, 0 if ax == "z" else 90, 0]); lm = lambda m: box("mid", [o[0], .268, 0], [.54, 1, 3], RED, mode=m)
-    pat = [grp("hem_pattern", [grp("front", [dd("z", RED, 0), dd("z", WHT, .095), lm("intersect")]), grp("side", [dd("x", RED, 0), dd("x", WHT, .095), lm("sub")]), slabs("s", [(.325, .340), (.200, .214)], WHT), hemc(WHT, .0175)])]
+    lm = lambda m, c: box("mid", [o[0], .268, 0], [.54, 1, 3], c, mode=m)
+    dd = lambda ax, c, dx: grp("f", [grp("t", [box("d", [dx, 0, 0], [.062, .062, 1.6], c, rotate=[0, 0, 45])])], repeat=lin(5, 1, 1, .190, 0, 0), at=R([o[0], .268, o[2]]), rotate=[0, 0 if ax == "z" else 90, 0])
+    pat = [grp("hem_"+n_, [grp("front", [dd("z", c, x), lm("intersect", c)]), grp("side", [dd("x", c, x), lm("sub", c)]), *ex, hemc(c, .0175)]) for n_, c, x, ex in (("red", RED, 0, []), ("white", WHT, .095, [slabs("s", [(.325, .340), (.200, .214)], WHT)]))]
     KE = SDF(solid)
     def edge(n, pts, r_, c, dx, lift=.004):
         q = []
@@ -182,7 +183,7 @@ def woman_cloak():
     tie = [spl(f"tie{i}", [(*P.on("chest", (.006, .325, .088)), .014), (*P.on("chest", (.006+x, .285, .112)), .012), (*P.on("chest", (.006+1.6*x, .215, .135)), .013)], FLX_L) for i, x in enumerate((.016, -.018))]
     # hair: long, over the back and one shoulder; woven headband; two huia feathers
     CB = Coat(solid, (o[0], o[2])); hl = []
-    for i, (x, zz, az, y1) in enumerate(((-.27, -.08, 238, 1.06), (-.19, -.29, 214, 1.0), (-.065, -.38, 194, .97), (.065, -.38, 174, .96), (.19, -.29, 154, 1.0), (.27, -.08, 34, 1.03))):
+    for i, (x, zz, az, y1) in enumerate(((-.27, -.08, 238, 1.06), (-.19, -.29, 214, 1.0), (-.065, -.38, 194, .97), (.065, -.38, 174, .96), (.19, -.29, 154, 1.0), (.27, -.08, 130, 1.06))):
         a = P.on("head", (x, .62, zz)); b = P.on("head", (x*1.16, .24, zz*1.06)); f = [CB.at(az, y, .012)[0][0] for y in (1.30, (1.30+y1)/2, y1)]
         hl.append(spl(f"fall{i}", [(*a, .030), (*b, .040), (*f[0], .042), (*f[1], .038), (*f[2], .014)], HAIR, .035))
     hair = [P.headgrp("Hair", hair_cap(HAIR, HD, grow=.045, line=.85, temple=.30, back=.02, part=.02, strands=7)), *hl, P.brows(HAIR, .8)]
@@ -220,13 +221,13 @@ def warrior_plains():
     # beadwork: strips over the shoulders and down the sleeves, neck flap
     ch = P.frame("chest"); T1 = P.torso(CRM, .020, arms=False, hips=False)
     strip = lambda c, kids, g: grp("beads", [grp("form", kids, **ch), clip(T1, g, c)])
-    bead = [strip(CRM, [box("strip", [.108, .22, 0], [.062, .50, 2], CRM, mirror="x"), box("flap", [0, .29, .5], [.085, .085, 1], CRM, rotate=[0, 0, 45])], .007)]
-    bead2 = [strip(BLUE, [grp("blocks", [box("b", [.108, 0, 0], [.063, .034, 2], BLUE, mirror="x")], at=[0, .20, 0], repeat=lin(1, 4, 1, 0, .105, 0)), grp("reds", [box("b", [.108, 0, 0], [.063, .018, 2], RED, mirror="x")], at=[0, .20, 0], repeat=lin(1, 5, 1, 0, .105, 0)), box("flap2", [0, .29, .5], [.048, .048, 1], RED, rotate=[0, 0, 45])], .011)]
+    bead = [strip(CRM, [box("strip", [.140, .22, 0], [.062, .50, 2], CRM, mirror="x"), box("flap", [0, .29, .5], [.085, .085, 1], CRM, rotate=[0, 0, 45])], .007)]
+    bead2 = [strip(BLUE, [grp("blocks", [box("b", [.140, 0, 0], [.063, .034, 2], BLUE, mirror="x")], at=[0, .20, 0], repeat=lin(1, 4, 1, 0, .105, 0)), grp("reds", [box("b", [.140, 0, 0], [.063, .018, 2], RED, mirror="x")], at=[0, .20, 0], repeat=lin(1, 5, 1, 0, .105, 0)), box("flap2", [0, .29, .5], [.048, .048, 1], RED, rotate=[0, 0, 45])], .011)]
     for q in "LR":
-        az = -72 if q == "L" else 72; s_ = lambda n, u0, u1, r_, c, l: spl(n, [(*sl[q].on(u, az, l)[0], r_) for u in np.linspace(u0, u1, 5 if u1-u0 > .3 else 3)], c)
+        m = 1 if q == "L" else -1; az = max(range(0, 360, 6), key=lambda z_: sl[q].on(.5, z_)[1]@V(m*.8, .15, .55)); s_ = lambda n, u0, u1, r_, c, l: spl(n, [(*sl[q].on(u, az, l)[0], r_) for u in np.linspace(u0, u1, 5 if u1-u0 > .3 else 3)], c)
         bead += [s_("sleeve_strip"+q, .10, .95, .026, CRM, -.017)]; bead2 += [s_(f"block{q}{i}", u, u+.05, .025, (BLUE, RED)[i % 2], -.012) for i, u in enumerate((.18, .34, .50, .66, .82))]
     # belt, knife, breechclout
-    belt = [P.belt(P.torso(HIDE_D, .022, arms=False), HIDE_D, .100, .050, .016)]; KB = Coat([*tor, sk], (o[0], o[2]))
+    belt = [P.belt(P.torso("#5c3a20", .022, arms=False), "#5c3a20", .100, .050, .016)]; KB = Coat([*tor, sk], (o[0], o[2]))
     cl = []
     for nm, az in (("front", 6), ("back", 186)):
         a = math.radians(az); n = V(math.sin(a), 0, math.cos(a)); x = V(math.cos(a), 0, -math.sin(a)); p = [KB.at(az, .74, -.03)[0][0], KB.at(az, .71, .0)[0][0]+V(0, -.10, 0), KB.at(az, .71, .004)[0][0]+V(0, -.27, 0)]
@@ -241,14 +242,15 @@ def warrior_plains():
     f, a = KB.frame(14, w[1]+.262, .010); neck += [grp("disc", [cyl("shell", [0, 0, 0], .036, .016, BONE, axis="z", round=.3), cyl("dot", [0, 0, .006], .012, .012, BLUE, axis="z")], at=f, rotate=a)]
     br, wrapc = [], []
     for sg in (1, -1):
-        a = P.on("head", (sg*.300, .34, .02)); b = P.on("head", (sg*.355, .10, .12)); q = [a, b]+[KB.at(14+sg*x, y, .022)[0][0] for x, y in ((40, 1.36), (33, 1.24), (29, 1.10))]
-        br.append(plait(f"braid{sg}", [(*p, 1) for p in q[:4]], .025, 2.4, HAIR)); e = q[3]*.55+q[4]*.45; wrapc.append(Tube([(*(q[2]*.4+q[3]*.6), .026), (*q[3], .025), (*q[4], .021)]).shape(f"braid_wrap{sg}", "#a5342a")); br.append(spl("tip", [(*q[4], .017), (*(KB.at(14+sg*28, 1.03, .018)[0][0]), .010)], HAIR))
+        a = P.on("head", (sg*.300, .34, .02)); b = P.on("head", (sg*.355, .10, .12)); q = [a, b]+[KB.at(14+sg*x, y, .022)[0][0] for x, y in ((36, 1.36), (25, 1.24), (20, 1.10))]
+        br.append(plait(f"braid{sg}", [(*p, 1) for p in q[:4]], .025, 2.4, HAIR)); e = q[3]*.55+q[4]*.45; wrapc.append(Tube([(*(q[2]*.4+q[3]*.6), .026), (*q[3], .025), (*q[4], .021)]).shape(f"braid_wrap{sg}", "#a5342a")); br.append(spl("tip", [(*q[4], .017), (*(KB.at(14+sg*19, 1.03, .018)[0][0]), .010)], HAIR))
     hair = [P.headgrp("Hair", [ball("cap", [0, .60, -.10], [.70, .72, .84], HAIR), ball("face_cut", [0, .40, .43], [.66, .82, .60], HAIR, mode="sub"), box("low", [0, -.30, 0], [2, 1, 2], HAIR, mode="sub", blend=.03), spl("side", [(.27, .60, .10, .050), (.315, .44, .04, .058), (.31, .32, .02, .050)], HAIR, .03, mirror="x")]), *br, P.brows(HAIR, .9)]
     # feather bonnet: a ring that runs from brow to nape, 22 feathers standing out of it
-    Z = dict(at=[0, .575, -.06], rotate=[-27, 0, 0]); n = 22; R0 = .455; fan = lambda nm, kids: P.headgrp(nm, [grp("ring", [grp("one", [grp("lean", kids, at=[0, .02, R0], rotate=[24, 0, 0])], repeat=rad(n, 0))], **Z)])
-    vane = [almond("vane", [0, .74, 0], .115, .66, .040, CRM), ball("down", [0, .20, .02], [.13, .22, .12], "#f3ecdc")]
-    tip = [grp("tip", [almond("t", [0, .74, 0], .115, .66, .050, "#2b2422"), box("upper", [0, 1.48, 0], [1, .74, 1], "#2b2422", mode="intersect")]), rod("quill", (0, .1, 0), (0, 1.15, 0), .013, "#8a6b45")]
-    bon = [fan("Bonnet", vane)]; bont = [fan("Bonnet_tips", tip)]; bonr = [fan("Bonnet_wraps", [rod("wrap", (0, -.02, 0), (0, .14, 0), .046, RED, round=.3)])]
+    Z = dict(at=[0, .575, -.06], rotate=[-30, 0, 0]); n = 13; R0 = .455
+    fan = lambda nm, kids: P.headgrp(nm, [grp("ring", [grp("one"+str(i), [grp("lean", kids(l), at=[0, .02, R0], rotate=[le, 0, 0])], repeat=rad(n, 0), rotate=[0, i*180/n, 0]) for i, (l, le) in enumerate(((1.0, 33), (.93, 41)))], **Z)])
+    vane = lambda l: [almond("vane", [0, .76*l, 0], .150, .68*l, .034, CRM), ball("down", [0, .20, .02], [.15, .22, .12], "#f3ecdc")]
+    tip = lambda l: [grp("tip", [almond("t", [0, .76*l, 0], .150, .68*l, .046, "#2b2422"), box("upper", [0, 1.52*l, 0], [1, .74, 1], "#2b2422", mode="intersect")]), rod("quill", (0, .1, 0), (0, 1.2*l, 0), .021, "#8a6b45")]
+    bon = [fan("Bonnet", vane)]; bont = [fan("Bonnet_tips", tip)]; bonr = [fan("Bonnet_wraps", lambda l: [rod("wrap", (0, -.02, 0), (0, .14, 0), .050, RED, round=.3)])]
     cap = [P.headgrp("Bonnet_cap", [grp("cap", [ball("c", [0, .665, -.08], [.76, .80, .90], HIDE), grp("above", [box("a", [0, 1, 0], [3, 2, 3], HIDE)], mode="intersect", **Z)])])]
     zig = lambda c, dx, s_: grp("dia", [grp("t", [box("d", [0, 0, R0+.02], [s_, s_, .06], c, rotate=[0, 0, 45])])], repeat=rad(14, 0), rotate=[0, dx, 0])
     bead += [P.headgrp("Brow_band", [grp("band", [cyl("o", [0, 0, 0], R0+.030, .125, CRM, round=.15), cyl("i", [0, 0, 0], R0-.05, 1, CRM, mode="sub")], **Z)])]; bead2 += [P.headgrp("Brow_beads", [grp("band", [zig(BLUE, 0, .070), zig(RED, 180/14, .044)], **Z)]), P.headgrp("Rosettes", [grp("ros", [cyl("a", [0, 0, 0], .085, .05, BLUE, axis="x", round=.2), cyl("b", [.012, 0, 0], .052, .05, CRM, axis="x", round=.2), cyl("c", [.024, 0, 0], .024, .05, RED, axis="x", round=.2)], at=[.475, .515, .10], rotate=[0, -14, 0], mirror="x")])]
@@ -264,7 +266,7 @@ def warrior_plains():
     BM = basis(ab, V(0, 1, 0)); by = lambda y, z: HB+BM@V(0, y, z)
     bow = [spl("bow", [(*by(y, z), r_) for y, z, r_ in ((-.56, -.070, .010), (-.50, -.118, .012), (-.36, -.085, .0155), (-.18, -.018, .0185), (0, .0, .0195), (.18, -.018, .0185), (.36, -.085, .0155), (.50, -.118, .012), (.56, -.070, .010))], "#6d3f22")]
     string = [spl("string", [(*by(-.505, -.118), .010), (*by(0, -.120), .010), (*by(.505, -.118), .010)], "#d8c69c")]; string += [spl(f"bind{i}", [(*by(y-.03, z), .0215), (*by(y+.03, z), .0215)], "#d8c69c") for i, (y, z) in enumerate(((.30, -.058), (-.30, -.058)))]
-    save("native_american/props/people/warrior_plains", C, "Mass: upright posed body, weight on the left leg, lance planted in the right hand, bow lowered in the left. Bonnet: one feather repeated 22 times round a tilted ring from brow to nape, so it stands in front and sweeps back. Shirt: torso, sleeves and a short skirt; beaded strips are blocks clipped to the shirt's own skin. Added: fringe, leggings, breechclout, wrapped braids, ermine drops, moccasins. Not symmetric.",
+    save("native_american/props/people/warrior_plains", C, "Mass: upright posed body, weight on the left leg, lance planted in the right hand, bow lowered in the left. Bonnet: two feathers, each repeated 13 times round a tilted ring from brow to nape, so it stands in front and sweeps back. Shirt: torso, sleeves and a short skirt; beaded strips are blocks clipped to the shirt's own skin. Added: fringe, leggings, breechclout, wrapped braids, ermine drops, moccasins. Not symmetric.",
          T("warrior", ["plains warrior", "native american chief", "war bonnet", "lakota warrior", "man with lance"], {"Skin": "skin", "Hair": "hair", "Hide": "leather", "Beads": "glass", "Beads_color": "glass", "Cloth": "wool", "Feather": "feather", "Feather_tips": "feather", "Fur": "fur", "Bone": "bone", "Wood": "lumber", "Steel": "steel", "Sinew": "sinew"}, setting=["village", "battlefield"]),
          [L("Skin", skin, .55), L("Hair", hair, .6), L("Hide", [*shirt, *fr, *legs, *belt, *kn, *shoes, *cap], .85), L("Beads", bead, .45), L("Beads_color", bead2, .45), L("Cloth", [*cl, *wrapc, *wr, *bonr], .85), L("Feather", [*bon, *lf], .8), L("Feather_tips", [*bont, *lt_], .8), L("Fur", erm, .95), L("Bone", neck, .5), L("Wood", [*lance, *bow], .55), L("Steel", head, .3, 1), L("Sinew", string, .8)])
 
@@ -293,10 +295,11 @@ def woman_weaver():
     shoes = []
     for q in "LR": a, b_ = P.shoe(q, "#8a4a2b", "#d9c79c"); shoes += a+b_
     # silver and turquoise
-    belt = [P.belt(P.torso(LW_D, .016, arms=False), LW_D, .105, .045, .010)]; KB = Coat(tor, (o[0], o[2])); sil, tq = [], []
+    belt = [P.belt(P.torso(LW_D, .030, arms=False), LW_D, .105, .048, .010)]; KB = Coat(P.torso(LW_D, .030, arms=False), (o[0], o[2])); sil, tq = [], []
     for i, a in enumerate(range(0, 360, 45)):
         f, r_ = KB.frame(122+a, o[1]+.100, .014); sil.append(grp(f"concho{i}", [S("cylinder", "disc", [0, 0, 0], [.066, .016, .052], SILV, axis="z", round=.4), S("cylinder", "rim", [0, 0, .006], [.044, .012, .034], SILV, axis="z", round=.4)], at=f, rotate=r_)); tq.append(ball(f"stone{i}", f, [.020, .017, .040], TURQ, rotate=r_))
-    NK = SDF(tor+P.neck(SK)); nl = snap(NK, [P.on("chest", (.080*math.sin(t), .345-.115*max(0, math.cos(t))**1.5+.045*max(0, -math.cos(t)), -.015+.120*math.cos(t))) for t in np.linspace(0, 2*math.pi, 19)[:-1]], .008); tq += [ball(f"bead{i}", R(p), .031, TURQ) for i, p in enumerate(nl)]
+    NK = SDF(tor+P.neck(SK)); np_ = snap(NK, [P.on("chest", (.088*math.sin(t), .300-.060*math.cos(t)+.045*max(0, -math.cos(t))-.050*max(0, math.cos(t))**2, -.022+.125*math.cos(t))) for t in np.linspace(0, 2*math.pi, 49)], .009)
+    nl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np_, axis=0), axis=1))]; nl = np.column_stack([np.interp(np.linspace(0, nl[-1], 25)[:-1], nl, np_[:, i]) for i in range(3)]); tq += [ball(f"bead{i}", R(p), .029, TURQ) for i, p in enumerate(nl)]
     pf = basis(V(0, 1, 0), P.chest_[1][:, 2]); sil += [put("naja", pf, nl[0]+V(0, -.038, 0)+P.chest_[1][:, 2]*.006, [cyl("o", [0, 0, 0], .034, .018, SILV, axis="z", round=.3), cyl("i", [0, -.008, 0], .020, .1, SILV, axis="z", mode="sub"), box("gap", [0, -.034, 0], [.022, .03, .1], SILV, mode="sub")])]
     for q in "LR": t_ = P.arm_tube(q); sil.append(t_.band("cuff"+q, .945, .032, .012, SILV, round=.3)); p, n = t_.on(.945, 0, .010); tq.append(ball("cuff_stone"+q, R(p), .030, TURQ))
     tq += [P.headgrp("Ear_drops", [ball("drop", [.320, .275, .0], [.05, .13, .05], TURQ, mirror="x")])]

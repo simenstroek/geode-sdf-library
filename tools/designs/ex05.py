@@ -284,11 +284,14 @@ def chief_seat():
     flank = [oring("joint", 0, .52, .40, .36, .31, .27, BLACK, u), ovoid("field", [0, .52, 0], .25, .21, GREEN, depth=.035), eye_("eye", 0, .515, .095, .058, u),
              uform("low", -.09, .23, .17, .22, u, RED, k=2), uform("low2", .12, .23, .17, .22, u, BLACK, k=2)]
     sides = [grp("flank_r", flank, at=[.762, 0, .02], rotate=[0, 90, 0]), grp("flank_l", flank, at=[-.762, 0, .02], rotate=[0, -90, 0])]
+    rear = grp("rear", [oring("o", 0, 1.14, .60, .50, .47, .38, BLACK, u), ovoid("f", [0, 1.11, 0], .40, .30, GREEN, depth=.035), eye_("eye", 0, 1.11, .15, .09, u),
+                        uform("top", 0, 1.50, .20, .16, u, RED, k=2), uform("r", .46, 1.20, .17, .40, u, RED, k=2), uform("l", -.46, 1.20, .17, .40, u, RED, k=2),
+                        uform("b1", -.22, .73, .18, .22, u, BLACK, k=2), uform("b2", 0, .73, .18, .22, u, RED, k=2), uform("b3", .22, .73, .18, .22, u, BLACK, k=2)], at=[0, 0, -.338], rotate=[0, 180, 0])
     copper = [cyl("boss", [.715, .975, .378], .038, .03, "#b0683e", axis="z", round=.3, mirror="x")]
     lay = layers_paint(); lay["Metal"] = M("copper")
     return ("A chief's bentwood settle: a stepped base, plank seat, scooped side boards with rounded arm rails and a tall back with a rising top rail. The back carries a great crest face in deep relief: heavy brows, great eyes, a modelled nose, toothed mouth, wing U forms, clawed hands and a small face below; painted joint ovoids on the sides and a face on the base.",
             tags("throne", ["chief's seat", "bentwood settle", "carved chair", "bench", "chief chair", "seat of honour"], lay, "ground", setting=["village", "home"]),
-            [L("Wood", wood+[back]+cap+[side], .55), L("Wood_painted", crest+base_paint+sides, .5), L("Metal", copper, .3, 1)])
+            [L("Wood", wood+[back]+cap+[side], .55), L("Wood_painted", crest+base_paint+sides+[rear], .5), L("Metal", copper, .3, 1)])
 
 
 @design(FN+"kitchen/bowl_feast_large")
@@ -304,8 +307,8 @@ def feast_bowl():
             spl("brow", [(.80, .715, .075, .030), (.90, .672, .135, .034), (.945, .615, .140, .022)], W, .025, mirror="z"),
             ball("socket", [.905, .622, .165], [.13, .085, .09], WD, mode="sub", blend=.012, mirror="z"),
             ball("jowl", [.72, .47, .13], [.22, .22, .15], W, blend=.04, mirror="z")]
-    ear = grp("ear", [prism("shell", [(-.085, 0), (.085, 0), (.02, .23), (-.03, .23)], .07, W), prism("bowl", [(-.045, .035), (.045, .035), (.008, .17), (-.018, .17)], .06, WD, mode="sub") if False else
-                      grp("cup", [prism("c", [(-.045, .035), (.045, .035), (.008, .175), (-.018, .175)], .06, WD)], at=[0, 0, .04], mode="sub")], at=[.70, .70, .125], rotate=[-10, 74, 14], mirror="z")
+    ear = grp("ear", [prism("shell", [(-.11, 0), (.11, 0), (.025, .24), (-.035, .24)], .075, W), prism("bowl", [(-.045, .035), (.045, .035), (.008, .17), (-.018, .17)], .06, WD, mode="sub") if False else
+                      grp("cup", [prism("c", [(-.062, .035), (.062, .035), (.010, .185), (-.022, .185)], .06, WD)], at=[0, 0, .04], mode="sub")], at=[.70, .70, .125], rotate=[-10, 74, 14], mirror="z")
     eyes = [grp("eye", [ball("white", [0, 0, 0], [.092, .056, .040], CREAM), ball("iris", [.008, 0, .016], [.040, .042, .026], BLACK)], at=[.905, .622, .135], rotate=[0, 14, -12], mirror="z"),
             spl("brow_paint", [(.775, .722, .100, .018), (.87, .692, .150, .022), (.955, .628, .148, .015)], BLACK, mirror="z"),
             spl("lip", [(.80, .455, .165, .017), (.93, .452, .112, .017), (1.08, .458, .078, .016), (1.19, .462, .024, .016)], RED, mirror="z"),
@@ -330,12 +333,12 @@ def feast_bowl():
         ink += [joint(f"shoulder{sgn}", .38, .36, sgn*.318, yaw+sgn*6, 1), joint(f"hip{sgn}", -.46, .37, sgn*.336, yaw-sgn*7, 1.05)]
         ink += [grp(f"ribs{sgn}", [uform("a", sgn*-.155, .00, .13, .19, .012, RED, k=1.6), uform("b", sgn*.015, .00, .13, .19, .012, BLACK, k=1.6), uform("c", sgn*.185, .00, .13, .19, .012, RED, k=1.6)], at=[0, .36, sgn*.318], rotate=[0, yaw, 0])]
         ink += [spl(f"line{sgn}", [(.52, .475, sgn*.285, .017), (.2, .485, sgn*.33, .020), (-.2, .488, sgn*.33, .020), (-.62, .478, sgn*.235, .016)], BLACK)]
-    def ladle(n, a, b, yaw):
-        a, b = V(*a), V(*b); d = (b-a)/np.linalg.norm(b-a)
-        return [spl(f"{n}_handle", [(*R(a), .032), (*R((a+b)/2+V(0, .035, 0)), .026), (*R(b), .030)], WL),
-                grp(f"{n}_cup", [ball("o", [0, 0, 0], [.27, .13, .19], WL), ball("i", [0, .055, 0], [.21, .12, .14], IN, mode="sub"), box("lid", [0, .10, 0], [.4, .12, .3], IN, mode="sub")], at=R(a), rotate=[0, yaw, 0]),
-                ball(f"{n}_knob", R(b+d*.02+V(0, .02, 0)), [.085, .085, .085], WL)]
-    lad = ladle("ladle1", (-.20, .535, .10), (-.52, .70, .43), -45)+ladle("ladle2", (.10, .535, -.10), (-.16, .72, -.48), -55)
+    def ladle(n, a, c, yaw):
+        a, c = V(*a), V(*c); d = (c-a)/np.linalg.norm(c-a)
+        return [spl(f"{n}_handle", [(*R(a), .028), (*R((a+c)/2+V(0, .030, 0)), .027), (*R(c-d*.09-V(0, .02, 0)), .034)], WL),
+                grp(f"{n}_cup", [ball("o", [0, 0, 0], [.29, .15, .22], WL), ball("i", [0, .050, 0], [.23, .14, .165], IN, mode="sub"), box("lid", [0, .11, 0], [.4, .14, .3], IN, mode="sub")], at=R(c), rotate=[0, yaw, 20]),
+                ball(f"{n}_knob", R(a), [.075, .075, .075], WL)]
+    lad = ladle("ladle1", (-.02, .43, -.02), (-.30, .70, .33), 130)+ladle("ladle2", (-.22, .43, .04), (.10, .72, -.34), 50)
     lay = layers_paint(); lay["Wood_ladles"] = M("cedar", finish=["carved"]); lay["Ivory"] = M("bone")
     return ("A great feast trough carved as a wolf: a deep hollowed belly with a rounded rim, head with pricked ears, socketed eyes, long jaws with teeth, four crouched legs with paws, a curled tail; shoulder and hip joint ovoids, rib U forms and a form line painted on the flanks. Two long ladles rest in it.",
             tags("trough", ["feast dish", "wolf bowl", "serving trough", "feast bowl", "potlatch dish", "carved wolf"], lay, "ground", depicts="wolf", setting=["village", "home"]),
@@ -347,7 +350,7 @@ def cooking_box():
     rn = random.Random(5); IN = "#3f281a"
     walls = [grp("box", [box("walls", [0, .225, 0], [.52, .39, .46], CEDL, round=.09), box("hollow", [0, .29, 0], [.41, .40, .35], IN, mode="sub", round=.06)]),
              box("foot", [0, .025, 0], [.56, .05, .50], CEDD, round=.15),
-             grp("rim_line", [box("o", [0, .385, 0], [.6, .010, .6], CEDD, mode="seam", blend=.008)])]
+             box("rim_line", [0, .385, 0], [.6, .010, .6], CEDD, mode="seam", blend=.008)]
     pegs = [grp("pegs", [cyl("peg", [0, 0, 0], .012, .016, CEDD, axis="z", round=.3)], at=[.232, .22, .228], repeat=lin(1, 5, 1, 0, .070, 0))]
     u = .006
     front = [grp("front", [eye_unit("er", .105, .045, .19, .17, u), eye_unit("el", -.105, .045, .19, .17, u), mouth("m", 0, -.085, .27, .09, u, teeth=5),
@@ -355,8 +358,8 @@ def cooking_box():
     side = [eye_unit("e", 0, .03, .25, .21, u, field=CREAM), uform("a", -.09, -.11, .11, .09, u, RED), uform("b", .09, -.11, .11, .09, u, RED)]
     sides = [grp("sr", side, at=[.260, .21, 0], rotate=[0, 90, 0]), grp("sl", side, at=[-.260, .21, 0], rotate=[0, -90, 0])]
     ST = ["#5f635f", "#4c4a46", "#6f6a62", "#55524d"]
-    st = [chunk("bed", (0, .13, 0), (.34, .11, .29), ST[1], rn, cuts=5)]
-    for i, (x, y, z, s) in enumerate(((-.11, .26, .075, .17), (.10, .25, .07, .16), (.02, .31, -.065, .18), (-.11, .24, -.08, .15), (.12, .29, -.07, .14), (.00, .23, .03, .17))):
+    st = [chunk("bed", (0, .17, 0), (.34, .11, .29), ST[1], rn, cuts=5)]
+    for i, (x, y, z, s) in enumerate(((-.11, .345, .075, .17), (.11, .34, .07, .16), (.02, .40, -.065, .18), (-.11, .33, -.08, .15), (.12, .37, -.07, .14), (.00, .31, .03, .18))):
         st.append(chunk(f"s{i}", (x, y, z), (s, s*.75, s*.85), ST[i % 4], rn, cuts=7, rot=rn.uniform(-60, 60)))
     st += [chunk("out1", (.34, .055, .24), (.17, .12, .14), ST[0], rn, cuts=7, rot=20), chunk("out2", (.28, .045, .33), (.12, .09, .11), ST[2], rn, cuts=6, rot=-35)]
     # split-stick tongs gripping a stone at the rim
@@ -374,22 +377,22 @@ def salmon():
     FL, FL2, SK, SKD, BELLY, BARK = "#d0643a", "#a8421f", "#5b6468", "#3b4348", "#e8a878", "#b08347"
     flesh, skin = [], []
     def fillet(i, y, z, yaw, x=0):
-        outline = [(-.19, 0, 0, .022), (-.12, 0, 0, .040), (.02, 0, 0, .062), (.13, 0, .004, .058), (.19, 0, .006, .036)]
+        outline = [(-.19, 0, 0, .017), (-.12, 0, 0, .034), (.02, 0, 0, .058), (.13, 0, .004, .056), (.19, 0, .006, .036)]
         def shape(n, grow, c, t, dy): return grp(n, [spl("outline", [(a, b, d, e+grow) for a, b, d, e in outline], c, .008), box("slab", [0, 0, 0], [.6, t, .3], c, mode="intersect", blend=.008)], at=[0, dy, 0])
         f = [shape("meat", 0, FL, .036, .008)]
         f += [grp(f"score{j}", [box("a", [0, .030, .024], [.008, .022, .075], FL2, rotate=[0, 38, 0], mode="sub"), box("b", [0, .030, -.024], [.008, .022, .075], FL2, rotate=[0, -38, 0], mode="sub")], at=[-.09+.052*j, 0, 0], mode="sub") if False else
               box(f"score{j}", [-.085+.052*j, .030, 0], [.010, .020, .2], FL2, mode="sub", rotate=[0, 30, 0]) for j in range(5)]
         k = [shape("hide", .007, SK, .022, -.012), prism("fin", [(-.185, -.012), (-.275, -.062), (-.250, .0), (-.275, .062), (-.185, .012)], .02, SKD) if False else
-             grp("tailfin", [spl("up", [(-.175, -.008, .0, .020), (-.235, -.008, .040, .016), (-.265, -.008, .062, .010)], SKD), spl("dn", [(-.175, -.008, .0, .020), (-.235, -.008, -.040, .016), (-.265, -.008, -.062, .010)], SKD)])]
+             grp("tailfin", [spl("up", [(-.178, -.008, .0, .018), (-.225, -.008, .030, .020), (-.272, -.008, .062, .010)], SKD), spl("dn", [(-.178, -.008, .0, .018), (-.225, -.008, -.030, .020), (-.272, -.008, -.062, .010)], SKD)])]
         flesh.append(grp(f"fillet{i}", [grp("meat", f)], at=[x, y, z], rotate=[0, yaw, 0])); skin.append(grp(f"skin{i}", k, at=[x, y, z], rotate=[0, yaw, 0]))
-    fillet(0, .026, .075, 11); fillet(1, .028, -.072, -12); fillet(2, .066, .022, 3, .008); fillet(3, .106, -.012, -4, .015)
+    for i, (y, a) in enumerate(((.026, -25), (.040, 25), (.064, -9), (.090, 10))):
+        fillet(i, y, -.20*math.sin(math.radians(a)), a, -.20+.20*math.cos(math.radians(a)))
     cord = []
-    for i, x in enumerate((-.115, .075)):
-        w = .068 if i == 0 else .130
-        pts = [(x, .003+.016, -w, .011), (x, .085, -w*.72, .011), (x, .133, -.02, .011), (x, .126, .05, .011), (x, .070, w*.80, .011), (x, .020, w, .011), (x, .015, 0, .011), (x, .019, -w, .011)]
-        cord += [spl(f"cord{i}", pts, BARK), spl(f"cord{i}b", [(a+.022, b, c, d) for a, b, c, d in pts], BARK)]
-        cord += [ball(f"knot{i}", [x+.011, .134, .012], [.038, .030, .038], BARK), spl(f"end{i}", [(x+.011, .136, .012, .009), (x+.040, .150, .050, .008), (x+.062, .125, .080, .007)], BARK),
-                 spl(f"end{i}b", [(x+.011, .136, .012, .009), (x-.022, .150, .042, .008), (x-.030, .130, .085, .007)], BARK)]
+    for i, (x, w, top) in enumerate(((-.150, .048, .112), (-.098, .082, .112))):
+        pts = [(x, .016, -w, .012), (x, .080, -w*.85, .012), (x, top, -w*.35, .012), (x, top, w*.35, .012), (x, .080, w*.85, .012), (x, .016, w, .012), (x, .012, 0, .012), (x, .016, -w, .012)]
+        cord += [spl(f"cord{i}", pts, BARK), spl(f"cord{i}b", [(a+.018, b, c, d) for a, b, c, d in pts], BARK)]
+    cord += [ball("knot", [-.14, .118, 0], [.046, .034, .046], BARK), spl("loop", [(-.14, .12, 0, .010), (-.17, .155, .045, .009), (-.20, .135, .06, .009), (-.15, .115, .01, .009)], BARK),
+             spl("loop2", [(-.14, .12, 0, .010), (-.165, .150, -.050, .009), (-.195, .128, -.065, .009), (-.15, .113, -.012, .009)], BARK)]
     t = tags("salmon", ["smoked salmon", "dried fish", "smoked fish", "fish bundle", "fish fillets", "salmon"], {"Food": M("fish_flesh"), "Food_skin": M("fish_flesh"), "Rope": M("rope")}, "surface", setting=["kitchen", "market"])
     return ("Four split salmon sides stacked and fanned a little: deep orange flesh with slanting score cuts on a silver-dark skin, the tails kept, tied twice round with flat cedar-bark cord and knotted.", t,
             [L("Food", flesh, .45), L("Food_skin", skin, .4), L("Rope", cord, .85)])
@@ -420,9 +423,11 @@ def berries():
             d = rn.uniform(.027, .032)
             salal.append(ball(f"salal{i}", [x, y+rn.uniform(-.003, .006), z], [d]*3, rn.choice(["#34264f", "#452c5e", "#2b2a55"])))
     leaves = []
-    for i, (x, y, z, yaw, tl) in enumerate(((-.095, .150, .062, -30, 16), (.095, .148, -.070, 150, 14), (-.035, .158, -.090, 80, 20))):
-        leaves.append(grp(f"leaf{i}", [almond("blade", [0, 0, 0], .030, .062, .010, "#4f7a32", rotate=[0, 0, 90]) if False else grp("b", [almond("a", [0, 0, 0], .031, .062, .012, "#4f7a32", rotate=[0, 0, 90])], rotate=[90, 0, 0]),
-                                       spl("vein", [(-.055, .007, 0, .005), (.045, .007, 0, .005)], "#86a84a")], at=[x, y, z], rotate=[0, yaw, tl]))
+    for i, (ang, tl) in enumerate(((-55, 30), (65, 34), (195, 40))):
+        a = math.radians(ang)
+        leaves.append(grp(f"leaf{i}", [grp("b", [almond("a", [0, 0, 0], .037, .064, .010, "#4f7a32", rotate=[0, 0, 90])], rotate=[90, 0, 0]),
+                                       spl("vein", [(-.060, .006, 0, .0045), (.050, .006, 0, .0045)], "#8fb04e"), spl("vein2", [(-.010, .006, 0, .0035), (.018, .006, .022, .0035)], "#8fb04e", mirror="z")],
+                           at=R([.128*math.sin(a), .156, .128*math.cos(a)]), rotate=[0, ang-90, tl]))
     t = tags("berries", ["basket of berries", "berry basket", "salmonberries", "salal berries", "fruit basket", "foraged food"], {"Wood": M("cedar"), "Food": M("fruit"), "Food_red": M("fruit"), "Plant": M("leaf")}, "surface", setting=["kitchen", "market", "forest"])
     return ("A flared cedar basket with staves, two dark woven bands and a braided rim, heaped with separate dark salal berries and clusters of orange and red salmonberries, three salal leaves.", t,
             [L("Wood", bask+rim, .75), L("Food", bed+salal, .3), L("Food_red", salmon, .3), L("Plant", leaves, .55)])
@@ -431,29 +436,31 @@ def berries():
 @design(FN+"clothing/cloak_cedar")
 def cape():
     C, CD, CL, FUR, ST = "#a9784a", "#6f4728", "#c4955f", "#4b3324", "#6b4a30"
-    stand = [box("foot_x", [0, .03, 0], [.62, .06, .10], ST, round=.2), box("foot_z", [0, .03, 0], [.10, .06, .50], ST, round=.2), cyl("post", [0, .53, 0], .036, .98, ST, round=.1),
-             box("yoke", [0, .89, 0], [.46, .055, .07], ST, round=.4), ball("knob", [0, 1.07, 0], [.11, .11, .11], ST)]
+    stand = [box("foot_x", [0, .03, 0], [.62, .06, .10], ST, round=.2), box("foot_z", [0, .03, 0], [.10, .06, .50], ST, round=.2), cyl("post", [0, .50, 0], .036, .92, ST, round=.1),
+             box("yoke", [0, .89, 0], [.46, .055, .07], ST, round=.4), lathe("knob", [0, 0, 0], [[.036, .93], [.040, .985], [.062, 1.005], [.055, 1.03], [0, 1.045]], ST)]
     out = [(.385, .345), (.45, .330), (.55, .300), (.66, .270), (.76, .250), (.84, .232), (.90, .185), (.945, .105), (.965, .078)]
     r_at = lambda y: float(np.interp(y, [p[0] for p in out], [p[1] for p in out]))
     def shell(n, grow, inner, c, y0=.385, y1=.965):
         ys = [y0+(y1-y0)*i/8 for i in range(9)]
         return grp(n, [lathe("o", [0, 0, 0], [[r_at(y)+grow, y] for y in ys], c), lathe("i", [0, 0, 0], [[max(.02, r_at(y)-inner), y+(-.02 if i == 0 else .02 if i == 8 else 0)] for i, y in enumerate(ys)], c, mode="sub")])
-    squash = 1.0
-    fringe = grp("fringe_cuts", [box("slot", [0, 0, 0], [.014, .12, .14], CD, mode="sub")], at=[0, .40, 0], repeat=rad(38, .34), mode="sub")
-    front = box("opening", [0, .45, .30], [.05, .70, .40], CD, mode="sub", rotate=[0, 0, 0])
-    cloth = [grp("cape", [shell("shell", 0, .034, C), fringe, front])]
-    rows = [grp(f"row{i}", [shell("band", .007, .02, CD if i % 2 == 0 else CL, y-.013, y+.013), box("open", [0, y, .30], [.055, .06, .40], CD, mode="sub")]) for i, y in enumerate((.50, .575, .65, .725, .80))]
-    twine = [grp(f"warp{i}", [box("w", [0, 0, 0], [.011, .026, .03], CD)], at=[0, y, 0], repeat=rad(30, r_at(y)+.003)) for i, y in enumerate((.5375, .6125, .6875, .7625))]
+    flat = lambda: box("depth", [0, .65, 0], [1, 1.2, .46], C, mode="intersect", blend=.06)
+    fringe = grp("fringe_cuts", [box("slot", [0, 0, 0], [.012, .17, .16], CD, mode="sub")], at=[0, .40, 0], repeat=rad(46, .33), mode="sub")
+    ragged = grp("ragged", [box("notch", [0, 0, 0], [.055, .055, .16], CD, mode="sub", rotate=[0, 0, 45])], at=[0, .375, 0], repeat=rad(13, .34), mode="sub")
+    def vee(c): return prism("opening", [(-.11, .36), (.11, .36), (.030, .95), (-.030, .95)], .5, c, at=[0, 0, .30], mode="sub")
+    cloth = [grp("cape", [shell("shell", 0, .034, C), fringe, ragged, flat(), vee(CD)])]
+    rows = [grp(f"row{i}", [shell("band", .007, .02, CD if i % 2 == 0 else CL, y-.013, y+.013), flat(), vee(CD)]) for i, y in enumerate((.56, .65, .74, .82))]
+    twine = [grp(f"warp{i}", [grp("ring", [box("w", [0, 0, 0], [.011, .030, .03], CD)], at=[0, y, 0], repeat=rad(34, r_at(y)+.003)), flat(), vee(CD)]) for i, y in enumerate((.605, .695, .78))]
     rn = random.Random(2); fur = []
-    def tuft(n, p, d, c): fur.append(ball(n, R(p), [d, d*.9, d], c, blend=.012))
-    for i in range(22):
-        a = 2*math.pi*i/22; y = .925; rr = r_at(y)+.008
-        if abs(math.sin(a/1)) < .2 and math.cos(a) > 0: continue
-        tuft(f"collar{i}", (rr*math.sin(a), y+rn.uniform(-.008, .008), rr*math.cos(a)), rn.uniform(.072, .088), FUR if i % 3 else "#634330")
-    for i in range(14):
-        y = .46+.033*i; rr = r_at(y)-.004; sx = .042
-        for s in (1, -1): tuft(f"front{i}{s}", (s*sx, y, math.sqrt(max(0, rr*rr-sx*sx))), .046, FUR)
-    ties = [spl("tie", [(.04, .855, .235, .012), (.055, .78, .272, .011), (.046, .70, .285, .011)], ST, mirror="x"), ball("tassel", [.046, .682, .286], [.036, .052, .036], ST, mirror="x")]
+    for i in range(20):
+        a = 2*math.pi*(i+.5)/20; y = .925; rr = r_at(y)+.012
+        fur.append(ball(f"collar{i}", R((rr*math.sin(a), y+rn.uniform(-.012, .012), rr*math.cos(a))), [rn.uniform(.085, .105), .065, rn.uniform(.085, .105)], FUR if i % 3 else "#634330", blend=.014))
+    def zf(x, y): return min(.232, math.sqrt(max(0, r_at(y)**2-x*x)))
+    edge = [(x, y, zf(x, y)) for x, y in ((.038, .90), (.052, .80), (.070, .68), (.088, .55), (.105, .42))]
+    fur.append(spl("trim", [(x, y, z, .023) for x, y, z in edge], FUR, mirror="x"))
+    fur.append(grp("trim_tufts", [ball(f"t{i}", [x+.012, y, z], [.052, .060, .040], "#634330") for i, (x, y, z) in enumerate(edge)], mirror="x"))
+    ties = [spl("tie", [(.052, .80, .236, .012), (0, .77, .250, .012)], ST, mirror="x"), ball("knot", [0, .77, .248], [.04, .036, .034], ST),
+            spl("tail", [(0, .77, .246, .011), (.030, .70, .258, .010), (.028, .63, .255, .009)], ST), ball("bead", [.028, .625, .254], [.034, .046, .034], ST),
+            spl("neckbar", [(-.05, .80, .236, .011), (-.04, .88, .15, .011), (0, .935, .03, .012)], ST, mirror=None) if False else box("strap", [0, .80, .225], [.11, .022, .022], ST, round=.5)]
     t = tags("cloak", ["cedar bark cape", "cape", "cloak", "bark clothing", "woven cape", "mannequin"], {"Wood": M("wood"), "Cloth": M("bark"), "Fur": M("fur"), "Rope": M("rope")}, "ground", setting=["village", "home"])
     return ("A flared cape of twined cedar bark on a cross-footed wooden stand: raised twined rows with warp stitches between, a slit front, a long cut fringe at the hem, a fur collar and fur-edged opening, tied with two cords.", t,
             [L("Wood", stand, .7), L("Cloth", cloth+rows+twine, .9), L("Fur", fur, .95), L("Rope", ties, .85)])
@@ -462,9 +469,9 @@ def cape():
 @design(FN+"ceremonial/staff_talking")
 def staff():
     W, WL, WD, CU = "#7e4526", "#a96a3e", "#4f2a18", "#c4773f"
-    wood = [cyl("ferrule", [0, .035, 0], .040, .07, WD, round=.4), cyl("shaft", [0, .56, 0], .040, 1.02, W, round=.1),
-            grp("flutes", [box("flute", [0, 0, 0], [.013, .50, .016], WD, mode="sub", round=.8)], at=[0, .66, 0], repeat=rad(8, .042), mode="sub"),
-            cyl("grip", [0, .34, 0], .047, .07, WL, round=.5)]
+    wood = [cyl("ferrule", [0, .035, 0], .048, .07, WD, round=.4), cyl("shaft", [0, .56, 0], .048, 1.02, W, round=.1),
+            grp("flutes", [box("flute", [0, 0, 0], [.013, .50, .016], WD, mode="sub", round=.8)], at=[0, .66, 0], repeat=rad(8, .050), mode="sub"),
+            cyl("grip", [0, .34, 0], .056, .07, WL, round=.5)]
     ink, cu, teeth = [], [], []
     def eyes(n, y, x, z, hw, hh, yaw=18):
         ink.append(grp(n, [grp("eye", [almond("lid", [0, 0, 0], hh*1.3, hw*1.2, .030, BLACK, rotate=[0, 0, 90]), almond("white", [0, 0, .006], hh*.85, hw*.85, .030, CREAM, rotate=[0, 0, 90]),
@@ -495,6 +502,23 @@ def staff():
     ink += [uform("chest_u", 0, 1.575, .070, .085, .006, RED, k=1.6)] if False else [grp("chest", [uform("u", 0, 0, .070, .085, .008, RED), uform("u2", 0, .004, .032, .050, .012, BLACK)], at=[0, 1.570, .068])]
     ink += [spl("wing_line", [(.092, 1.655, .012, .011), (.112, 1.590, .012, .011), (.092, 1.525, .032, .008)], BLACK, mirror="x")]
     wood += [ball("tuft", [0, 1.775, -.012], [.070, .060, .085], W, blend=.01), spl("crest_fin", [(0, 1.752, -.03, .024), (0, 1.815, -.055, .018), (0, 1.842, -.092, .011)], W, .006)]
+    def big(o, y0=.96, k=1.32):
+        o = dict(o)
+        if o.get("name") in ("ferrule", "shaft", "flutes", "grip"): return o
+        if "points" in o: o["points"] = [[round(p[0]*k, 4), round(y0+(p[1]-y0)*k, 4), round(p[2]*k, 4), round(p[3]*k, 4)] for p in o["points"]]
+        if "at" in o and "points" not in o: o["at"] = [round(o["at"][0]*k, 4), round(y0+(o["at"][1]-y0)*k, 4), round(o["at"][2]*k, 4)]
+        if "size" in o and not isinstance(o["size"], (int, float)): o["size"] = [round(v*k, 4) for v in o["size"]]
+        if "children" in o: o["children"] = [local(c, k) for c in o["children"]]
+        if "repeat" in o and "radius" in o["repeat"]: o["repeat"] = dict(o["repeat"], radius=round(o["repeat"]["radius"]*k, 4))
+        return o
+    def local(o, k):
+        o = dict(o)
+        if "points" in o: o["points"] = [[round(v*k, 4) for v in p] for p in o["points"]]
+        if "at" in o: o["at"] = [round(v*k, 4) for v in o["at"]]
+        if "size" in o: o["size"] = [round(v*k, 4) for v in o["size"]]
+        if "children" in o: o["children"] = [local(c, k) for c in o["children"]]
+        return o
+    wood, ink, cu = [big(o) for o in wood], [big(o) for o in ink], [big(o) for o in cu]
     lay = layers_paint(); lay["Metal"] = M("copper")
     return ("A speaker's staff: a fluted cedar shaft with a grip, then three carved figures, a crouching frog, a man's face with a straight nose and lips, and a raven with a hooked beak and folded wings, divided by riveted copper bands.",
             tags("staff", ["speaker's staff", "talking stick", "talking staff", "carved staff", "chief's staff", "rod"], lay, "held", setting=["village"]),
@@ -509,18 +533,18 @@ def canoe_log():
     bark = [grp("log", [cyl("trunk", [-1.02, yc, 0], r, 1.76, BARK, axis="x", round=.04), ball("swell", [-1.55, yc, 0], [.75, 2*r+.05, 2*r+.05], BARK, blend=.08),
                         box("butt", [-2.40, yc, 0], [1.0, 2, 2], BARK, mode="sub"), box("join", [.36, yc, 0], [1.0, 2, 2], BARK, mode="sub", rotate=[0, 0, -16]),
                         grp("furrows", [box("f", [0, 0, 0], [1.9, .026, .060], BD, mode="sub", round=.6)], at=[-1.05, yc, 0], repeat=rad(19, r+.008, "x"), mode="sub"),
-                        cyl("split", [-1.0, yc+r, .0], .02, .1, BD, mode="sub"), box("crack", [-1.15, yc+r-.05, .03], [1.1, .26, .030], BD, mode="sub", rotate=[8, 4, 0])])]
+                        ball("knot_a", [-.55, yc+.20, r-.06], [.26, .20, .18], BARK, blend=.05), ball("knot_b", [-1.60, yc+.30, -.30], [.30, .24, .26], BARK, blend=.06), spl("stub", [(-1.20, yc+.18, .34, .09), (-1.30, yc+.34, .55, .065)], BARK, .03), ball("sag", [-.75, yc-.05, -.06], [.8, 2*r+.02, 2*r+.02], BARK, blend=.08), box("crack", [-1.15, yc+r-.05, .03], [1.1, .26, .030], BD, mode="sub", rotate=[8, 4, 0])])]
     endg = [cyl("end", [-1.93, yc, 0], r-.045, .07, END, axis="x"),
             grp("rings", [grp(f"ring{i}", [cyl("o", [-1.97, yc+.03, .02], ro, .03, PALE2, axis="x"), cyl("i", [-1.97, yc+.03, .02], ro-.022, .1, PALE2, axis="x", mode="sub")]) for i, ro in enumerate((.10, .20, .31))], mode="seam", blend=.008)]
     # the shaped bow (+x): a hull that narrows and sweeps up to a high prow
     hull = [ball("hull", [.20, .53, 0], [3.3, .96, .90], PALE), ball("fore", [.55, .60, 0], [2.3, .80, .74], PALE, blend=.1),
             spl("stem", [(1.45, .55, 0, .17), (1.80, .76, 0, .11), (2.05, 1.02, 0, .070), (2.14, 1.18, 0, .050)], PALE, .09)]
-    shaped = grp("shaped", [grp("hull", hull), box("aft", [-.78, .6, 0], [1.9, 3, 3], PALE, mode="sub", rotate=[0, 0, -16]),
+    shaped = grp("shaped", [grp("hull", hull), box("aft", [-1.10, .6, 0], [1.9, 3, 3], PALE, mode="sub", rotate=[0, 0, -16]),
                             box("sheer", [.55, 1.40, 0], [2.0, 1.06, 2], PALE, mode="sub", rotate=[0, 0, 4]),
                             ball("hollow", [.40, .93, 0], [1.75, .78, .62], PALE2, mode="sub", blend=.015),
                             box("flat_keel", [0, -.40, 0], [6, .96, 3], PALE2, mode="sub"),
                             # adze facets on both flanks and inside
-                            *[ball(f"facet{i}_{j}", [x, y, z], [.20, .13, .13], PALE2, mode="sub", mirror="z") for i, (x, y, z) in enumerate(
+                            *[ball(f"facet{i}_{j}", [x, y, z], [.24, .085, .07], PALE2, mode="sub", mirror="z", rotate=[0, 0, 22]) for i, (x, y, z) in enumerate(
                                 ((-.05, .42, .485), (.22, .55, .495), (.48, .40, .480), (.74, .56, .455), (1.00, .43, .425), (1.24, .60, .385), (.10, .72, .485), (.62, .73, .455), (1.0, .74, .39))) for j in (0,)]])
     gunwale = [spl("gunwale", [(-.15, .855, .385, .030), (.45, .885, .385, .030), (1.05, .915, .30, .030), (1.55, .93, .16, .030), (1.82, .95, .05, .030)], CH, mirror="z")]
     chocks = []
@@ -539,7 +563,7 @@ def canoe_log():
     for i, (x, z) in enumerate(((.35, .74), (.55, .93), (1.05, .72), (1.25, .90), (1.45, .55), (.15, .68), (1.65, .72), (.95, 1.02), (-.35, .70), (1.30, -.66), (.55, -.72), (1.75, -.42), (.0, -.82))):
         chips.append(box(f"chip{i}", [x, .022, z], [rn.uniform(.13, .22), .042, rn.uniform(.07, .12)], CH if i % 3 else PALE, round=.3, rotate=[0, rn.uniform(-80, 80), 0]))
         if i % 3 == 0: chips.append(box(f"curl{i}", [x+.04, .052, z+.01], [.12, .035, .07], PALE, round=.4, rotate=[0, rn.uniform(-80, 80), 12]))
-    chips += [cyl(f"litter{i}", [x, .011, z], rr, .022, "#8a6540", round=.3) for i, (x, z, rr) in enumerate(((-1.45, .1, .50), (-.75, .2, .48), (-.05, .35, .55), (.65, .45, .62), (1.35, .40, .55), (.55, -.35, .52), (1.45, -.20, .46), (-.1, -.45, .42), (.3, .0, .6)))]
+    chips += [cyl(f"litter{i}", [x, .008, z], rr, .016, "#6e5036", round=.3) for i, (x, z, rr) in enumerate(((-1.45, .25, .30), (-1.0, .45, .28), (-.6, .60, .30), (-.15, .70, .30), (.35, .74, .34), (.85, .80, .32), (1.35, .70, .34), (1.70, .40, .26), (1.65, -.05, .24), (1.45, -.45, .30), (1.0, -.62, .28), (.55, -.62, .30), (.05, -.72, .26), (.55, .30, .30), (.55, -.25, .30)))]
     t = tags("canoe", ["half-carved canoe", "canoe log", "dugout in progress", "carving workshop", "log", "unfinished boat"],
              {"Bark": M("bark"), "Wood": M("cedar"), "Wood_supports": M("log"), "Wood_tools": M("wood"), "Metal": M("iron"), "Rope": M("sinew"), "Wood_chips": M("cedar")}, "ground", setting=["workshop", "forest", "village"])
     return ("A cedar log on two saddle chocks being made into a canoe: the butt half still in furrowed bark with a split opened by two wooden wedges and ringed end grain; the bow half already shaped to a swept high prow, hollowed, faceted by the adze, with a finished gunwale. An elbow adze leans on it, a maul lies by it, chips all round.", t,
@@ -564,9 +588,9 @@ def loom():
               band("split", [(.245, .93), (.245, 1.32)], .013, BK), band("split_l", [(-.245, .93), (-.245, 1.32)], .013, BK)]
     u = .010
     art = [grp("face", [eye_unit("er", .105, .075, .19, .17, u, field=BG), eye_unit("el", -.105, .075, .19, .17, u, field=BG), mouth("m", 0, -.085, .32, .115, u, teeth=5),
-                        uform("nose", 0, .0, .07, .085, u, BK, ang=180, k=2), uform("top", 0, .178, .09, .06, u, YE, k=1.6)], at=[0, 1.105, z+.012]),
+                        uform("nose", 0, .0, .07, .085, u, BK, ang=180, k=2), uform("top", 0, .178, .09, .06, u, YE, k=1.6)], at=[0, 1.105, z+.020]),
            grp("wing", [oring("o", 0, .085, .21, .19, .16, .135, BK, u), ovoid("f", [0, .08, 0], .12, .10, YE, depth=.030), eye_("e", 0, .075, .045, .030, u),
-                        uform("u1", -.055, -.085, .095, .15, u, BG, k=1.6), uform("u2", .062, -.075, .095, .15, u, BK, k=1.6)], at=[.445, 1.135, z+.012], mirror="x")]
+                        uform("u1", -.055, -.085, .095, .15, u, BG, k=1.6), uform("u2", .062, -.075, .095, .15, u, BK, k=1.6)], at=[.445, 1.135, z+.020], mirror="x")]
     warp, wraps = [], []
     for i in range(17):
         x = -.62+i*1.24/16; y_top = float(np.interp(x, [-.66, -.33, 0, .33, .66], [.93, .84, .78, .84, .93]))+.02; y_bot = .30+.035*(i % 2)
