@@ -206,8 +206,8 @@ def along(pts, t):
     return np.array([np.interp(t*s[-1], s, c[:, k]) for k in range(4)])
 def clump(n, at, r, c, c2, rng, leaf=1.0):
     """A small spray of leaves: a flat heart with two rings of pointed leaves round and over it."""
-    k = [ball("heart", [0, 0, 0], [r*1.15, r*.62, r*1.15], c)]
-    for j, (m, rr, y, sz, col, tip) in enumerate(((9, .70, -.04, 1.0, c, 14), (7, .48, .25, .95, c2, -10), (4, .20, .42, .85, c2, -16))):
+    k = [ball("heart", [0, 0, 0], [r*1.24, r*.64, r*1.24], c)]
+    for j, (m, rr, y, sz, col, tip) in enumerate(((9, .70, -.04, 1.0, c, 14), (7, .48, .21, .95, c2, -10), (4, .20, .35, .85, c2, -16))):
         k.append(ball(f"leaf{j}", [0, r*y, 0], [r*.34*sz*leaf, r*.20*sz*leaf, r*.66*sz*leaf], col, rotate=[tip, rng.uniform(-25, 25), rng.uniform(-30, 30)], repeat=rad(m, r*rr)))
     return grp(n, k, at=R(at), rotate=[round(rng.uniform(-14, 14), 1), round(rng.uniform(0, 90), 1), round(rng.uniform(-14, 14), 1)])
 
@@ -242,7 +242,7 @@ def oak():
     for i, (p, r) in enumerate(spots):
         c, c2 = ((G1, G2), (G3, G1), (G1, G2))[i % 3]
         crown.append(clump(f"clump{i}", p, r*.95, c, c2, rng))
-    leafless = []
+    crown.append(ball("spray_fill", [1.79, 3.16, 1.38], [.36, .18, .42], G1, rotate=[20, 35, 0]))
     mist = []
     for i, (n, t, drop) in enumerate((("w", .62, .40), ("e", .55, .42), ("f", .55, .38), ("n", .30, .42), ("e", .92, .34), ("w", .28, .38))):
         q = along(dict(main)[n], t); side = V(.0, 0, 1 if i % 2 == 0 else .6)

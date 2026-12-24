@@ -525,7 +525,8 @@ def main(names):
             while (dd / "candidates" / f"c{i:02}.json").exists(): i += 1
             m[path] = f"c{i:02}"
         about, tg, layers = f()
-        (dd / "candidates" / f"{m[path]}.json").write_text(json.dumps({"about": about, "tags": tg, "layers": layers}, indent=1))
+        cf = dd / "candidates" / f"{m[path]}.json"; txt = json.dumps({"about": about, "tags": tg, "layers": layers}, indent=1)
+        if not cf.exists() or cf.read_text() != txt: cf.write_text(txt)
         out.append(f"{path}:{m[path]}")
     book.write_text(json.dumps(m, indent=1))
     print(" ".join(out))

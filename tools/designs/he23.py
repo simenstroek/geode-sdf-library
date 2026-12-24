@@ -55,7 +55,7 @@ def bison_standing():
     fur += [spl("tail", [(0, 1.13, -1.08, .05), (.02, 1.10, -1.21, .042), (.03, .92, -1.29, .034), (.03, .74, -1.28, .036)], C, .03), *[spl(f"tail_tuft{i}", [(.03+x*.3, .78, -1.28, .030), (.03+x, .64, -1.28+z, .036), (.03+x*.7, .48+.05*(i % 2), -1.28+z, .011)], (D, D2)[i % 2], .004) for i, (x, z) in enumerate(((.02, .03), (-.02, .025), (.02, -.03), (-.025, -.02)))]]
     return ("Mass: deep barrel, high narrow hump and low head as blended masses on real joints; short legs with the backward hock, one pair ahead of the other. Head in its own frame: broad brow, short nose, lidded eyes, horns that go out and up. "
             "Cut: nostrils, mouth, cloven hooves flat on the ground, folds at flank and thigh. Added: a pelt of long slender locks that hang down and back from the crest of the hump in five overlapping rows, uneven in length so that the cape ends ragged on the short coat; a full beard, wool on brow and cheeks, brisket and trousers. The cape is mirrored, stance and head are not."),\
-           tags("bison", ["buffalo", "american bison", "wild ox", "bull", "tatanka"], "ground", {"Fur": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("furred_body")}), \
+           tags("bison", ["buffalo", "american bison", "wild ox", "bull", "tatanka"], "ground", {"Fur": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("flesh")}), \
            finish([L("Fur", [grp("bison", coat+hd["coat"]+fur)], .85), L("Horn", horn+hd["horn"], .45), L("Eyes", hd["eyes"], .15)])
 
 
@@ -131,6 +131,9 @@ def lion_resting():
     hv = wrap([h.world((0, .06, z), at, ro, ln) for z in (.36, .1, -.2, -.5, -.9)]); down = lambda k: (lambda t, a: (.34, k*math.sin(math.radians(a))))
     rim_ = [-168+24*i for i in range(15)]
     fur += shag("face", FM, hv, [(.05+.05*(i % 2), a) for i, a in enumerate(range(-170, 171, 20))], down(26), .036, (M1, M1, M2), .55, .030, (0, 9), 3)
+    # cheek locks: roots just outside the face, seen along the head's own axis, so that no bare mane shows beside the turned head
+    fv = look(h.world((0, .06, .30), at, ro, ln), 24, 0); cheek = [(.205*math.sin(math.radians(q)), .20*math.cos(math.radians(q))-.01) for q in (-150, -128, -106, -84, -62, 62, 84, 106, 128, 150)]
+    fur += shag("cheek_lock", FM, fv, cheek, lambda x, y: (x*.55, y*.4-.07), .034, (M1, M2, M1), .55, .02, (.010, .010), 4, (.85, 1.1))
     fur += shag("ring", F0, hv, [(.30+.05*(i % 2), a+12) for i, a in enumerate(rim_)], down(40), .040, (M2, M1, M3), .50, .030, (0, 9), 5)
     bv = wrap([(0, .72, .50), (0, .62, .28), (0, .46, -.20)])
     fur += shag("cape", FM, bv, [(.10+.06*(i % 2), a) for i, a in enumerate(range(-128, 129, 16))], down(44), .042, (M3, M2, M4), .45, .028, (0, 8), 6)
@@ -142,7 +145,7 @@ def lion_resting():
     tail += [spl(f"tail_tuft{i}", [(.53, .05, -.42, .032), (.52+x, .05+y, -.30, .046), (.49+x*1.2, .04+y*.6, -.16+.03*i, .013)], (M4, M3)[i % 2], .006) for i, (x, y) in enumerate(((.025, .0), (-.03, .0), (.0, .035)))]
     return ("Mass: long low trunk lying on its belly, folded haunches with the hind feet beside it, forelegs stretched forward with one paw ahead and one turned in, chest and head raised, blended over real joints; head turned to the side. Head in its own frame: broad nose bridge, square muzzle, lidded amber eyes. "
             "Cut: lips, nostrils, eye sockets, ear cups, folds of haunch and ribs. Added: mane of long locks in rings from golden at the face to dark on the shoulders, a bib down to the paws, tail laid round the flank with its tuft."),\
-           tags("lion", ["male lion", "king of beasts", "big cat", "simba", "savanna lion"], "ground", {"Fur": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("furred_body")}), \
+           tags("lion", ["male lion", "king of beasts", "big cat", "simba", "savanna lion"], "ground", {"Fur": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("flesh")}), \
            finish([L("Fur", [grp("lion", coat+base+hd["coat"]+fur+tail+[box("ground", [0, -1, 0], [6, 2, 6], C, mode="sub")])], .85), L("Horn", horn, .45), L("Eyes", hd["eyes"], .15)])
 
 
@@ -184,7 +187,7 @@ def llama_loaded():
     G = lambda s: [grp("Head", s, at=R(at), rotate=list(ro), size=ln)]
     return ("Mass: deep round trunk, upright neck and slender legs with two-toed feet as blended masses on real joints, one step in the stance; small head turned to the side with split lip, large dark eyes and ears curved like bananas. "
             "Cut: ear cups, mouth, cleft lip, nostrils, clefts of the feet. Added: soft tufts of fleece in rows on neck, flank and thighs; a banded blanket that is a thickened skin of the back, two pillow-shaped striped sacks lashed with rope, red halter, yarn tassels at the ears, collar with pompoms. Sacks mirrored, legs and head not."),\
-           tags("llama", ["pack llama", "alpaca", "pack animal", "guanaco", "beast of burden"], "ground", {"Wool": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("furred_body"), "Cloth": {"material": "wool", "hollow": True}, "Rope": plain("rope"), "Yarn": plain("wool")}, setting=["mountain", "market"]), \
+           tags("llama", ["pack llama", "alpaca", "pack animal", "guanaco", "beast of burden"], "ground", {"Wool": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("flesh"), "Cloth": {"material": "wool", "hollow": True}, "Rope": plain("rope"), "Yarn": plain("wool")}, setting=["mountain", "market"]), \
            finish([L("Wool", [grp("llama", coat+hd["coat"]+wool)], .9), L("Horn", horn, .5), L("Eyes", hd["eyes"], .15), L("Cloth", cloth, .9), L("Rope", rope, .9), L("Yarn", [*G(yarn+halter), *yarn2], .9)])
 
 
@@ -221,7 +224,7 @@ def moa_standing():
     fe += [spl(f"rump{i}", [(x*.7, y, z, .035), (x, y-.10, z-.14, .044), (x*1.2, y-.28, z-.22, .034), (x*1.25, y-.44-.04*(i % 3), z-.23, .011)], T[i % 4], .004) for i, (x, y, z) in enumerate(((0, 1.30, -.70), (.07, 1.28, -.66), (-.07, 1.28, -.66), (.14, 1.24, -.60), (-.14, 1.24, -.60), (.03, 1.18, -.72), (-.04, 1.18, -.72), (.10, 1.12, -.66), (-.10, 1.12, -.66)))]
     return ("Mass: heavy barrel with a rounded back carried level on two huge drumsticks, S-shaped neck, small flat head with a broad down-curved bill; no wings. One leg ahead of the other, the backward ankle half way up, three long toes flat on the ground. "
             "Cut: nostrils, eye sockets, creases across the toes. Added: a pelt of long hair-like feathers in overlapping rows, down and back over body and thighs, short on the neck, falling loose at the rump; scutes down the front of the shins; claws. Body plumage mirrored, legs, neck and head not."),\
-           tags("moa", ["giant moa", "flightless bird", "ostrich", "emu", "dinornis", "extinct bird"], "ground", {"Plumage": plain("furred_body"), "Skin": plain("flesh"), "Horn": plain("horn"), "Eyes": plain("flesh")}, setting=["forest"]), \
+           tags("moa", ["giant moa", "flightless bird", "ostrich", "emu", "dinornis", "extinct bird"], "ground", {"Plumage": plain("feathered_body"), "Skin": plain("flesh"), "Horn": plain("horn"), "Eyes": plain("flesh")}, setting=["forest"]), \
            finish([L("Plumage", [grp("moa", coat+hd["coat"]+fe)], .85), L("Skin", skin, .7), L("Horn", claws+[grp("Head", bill, at=R(at), rotate=list(ro), size=ln)], .45), L("Eyes", hd["eyes"], .15)])
 
 
@@ -270,7 +273,7 @@ def horse_chalk_rearing():
     bronze.append(grp("Head", [disc("cheek_disc", h.F, side(), (.56, -.02), .085, **MX), disc("brow_disc", h.F, hw, (.16, 0), .070, up=(0, 0, 1))], at=R(at), rotate=list(ro), size=ln))
     return ("Mass: the trunk of a horse tilted up 48 degrees over deeply bent hind legs with the backward hock, hind hooves flat under its weight one before the other, forelegs folded at different heights, neck arched, head tucked and turned; blended masses on real joints. "
             "Cut: nostrils, mouth, eye sockets, ear cups, folds between the muscles, ring grooves of the discs. Added: six plaits of crossing strands tied with bronze rings, flying tail, collar, girth, traces and bridle of leather that lie on the skin, bronze discs with a three-lobed boss."),\
-           tags("horse", ["white horse", "rearing horse", "stallion", "war horse", "chariot horse", "chalk horse"], "ground", {"Coat": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("furred_body"), "Horsehair": plain("horsehair"), "Leather": plain("leather"), "Bronze": plain("bronze")}, setting=["battlefield"]), \
+           tags("horse", ["white horse", "rearing horse", "stallion", "war horse", "chariot horse", "chalk horse"], "ground", {"Coat": plain("furred_body"), "Horn": plain("horn"), "Eyes": plain("flesh"), "Horsehair": plain("horsehair"), "Leather": plain("leather"), "Bronze": plain("bronze")}, setting=["battlefield"]), \
            finish([L("Coat", [grp("horse", coat+hd["coat"]+mus)], .7), L("Horn", horn, .5), L("Eyes", hd["eyes"], .15), L("Horsehair", hair, .75), L("Leather", [*strap, grp("Head", br, at=R(at), rotate=list(ro), size=ln)], .7), L("Bronze", bronze, .35, 1)])
 
 
