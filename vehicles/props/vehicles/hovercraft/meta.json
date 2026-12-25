@@ -9,14 +9,15 @@
   "Plastic",
   "Leather",
   "Clear_glass",
-  "Steel_fan"
+  "Steel_fan_left",
+  "Steel_fan_right"
  ],
  "dims_m": [
-  3.436,
-  3.054,
-  5.192
+  2.989,
+  2.491,
+  5.812
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -29,10 +30,12 @@
   "mount": "water",
   "layers": {
    "Rubber": {
-    "material": "rubber"
+    "material": "rubber",
+    "hollow": true
    },
    "Plastic": {
-    "material": "plastic"
+    "material": "plastic",
+    "hollow": true
    },
    "Leather": {
     "material": "leather"
@@ -40,7 +43,10 @@
    "Clear_glass": {
     "material": "clear_glass"
    },
-   "Steel_fan": {
+   "Steel_fan_left": {
+    "material": "steel"
+   },
+   "Steel_fan_right": {
     "material": "steel"
    }
   },
@@ -48,15 +54,31 @@
    "harbour"
   ],
   "parts": {
-   "fan": {
+   "fan_left": {
     "layers": [
-     "Steel_fan"
+     "Steel_fan_left"
     ],
     "joint": "spin",
     "pivot": [
-     0.0,
-     1.9326,
-     -1.6292
+     -0.68,
+     1.56,
+     -1.79
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "fan_right": {
+    "layers": [
+     "Steel_fan_right"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.68,
+     1.56,
+     -1.79
     ],
     "axis": [
      0,
