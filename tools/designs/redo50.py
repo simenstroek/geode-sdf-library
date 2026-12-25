@@ -184,7 +184,7 @@ def shell(n, base, region, rise, c, deep=.04, edge=.03, cuts=()):
     """A patch of cloth in a layer of its own: only a skin, `deep` sunk into what it lies on."""
     return grp(n, [grp("where", region), {**grp("skin", bigger(base, rise, c)), "mode": "intersect", "blend": edge}, *cuts, {**grp("under", bigger(base, -deep, c)), "mode": "sub"}])
 def tuxedo():
-    B_, BD, LI, SA, SD, W, WD_, RE, RD, GR = "#262930", "#111317", "#6b2a35", "#414552", "#22242c", "#f4f1ea", "#bdb8ae", "#c5303a", "#8c1d28", "#4f7a45"; t = .10
+    B_, BD, LI, SA, SD, W, WD_, RE, RD, GR = "#31353f", "#15171c", "#6b2a35", "#4d5262", "#22242c", "#f4f1ea", "#bdb8ae", "#c5303a", "#8c1d28", "#4f7a45"; t = .10
     rows = [(-.7, 2.16, .74, .0), (1.2, 2.10, .74, .0), (3.2, 1.92, .72, .04), (5.0, 2.06, .80, .05), (5.9, 1.95, .66, .0)]
     torso = [*flat("body", rows, B_), spl("shoulder", [(0, 6.94, -.02, .42), (.85, 6.86, -.02, .44), (1.50, 6.68, -.02, .46), (2.06, 6.34, -.02, .48)], B_, .30, **m_), ball("chest", [.98, 5.0, .46], [1.6, 1.9, .95], B_, blend=.35, **m_)]
     F0 = Cloth(torso); fr, bk = Cloth.fr, Cloth.bk
@@ -217,14 +217,13 @@ def tuxedo():
     sb = near(torso, "body0", "body1", "body2", "chest", "shoulder"); S_ = Cloth(bigger(sb, -.07)); shirt = shell("Front", sb, [poly("bib", [(-.30, 2.9), (.30, 2.9), (1.18, 6.6), (1.18, 7.6), (-1.18, 7.6), (-1.18, 6.6)], -.9, 3, W)], -.07, W, .20, .02)
     pl = [S_.line(f"pleat{i}", fr, [(x0, y0), (x0, (y0+6.6)/2), (x0, 6.62)], .026, WD_, .004, .015, 3, mode="sub", **m_) for i, (x0, y0) in enumerate(((.20, 4.0), (.34, 4.6), (.48, 5.2)))]
     oval = lambda n, a, b, y, h, c, **k: S("cylinder", n, [0, y, 0], [2*a, h, 2*b], c, **k)
-    neck_ = grp("Shirt_collar", [oval("stand", .66, .56, 0, .74, W, round=.05), oval("fold", .74, .64, .06, .56, W, round=.14), oval("bore", .56, .46, 0, 2, WD_, mode="sub"), {**poly("open", [(-.02, -.25), (.02, -.25), (.42, .9), (-.42, .9)], 0, 2, W), "mode": "sub", "blend": .02},
-                                 box("line", [0, -.225, 0], [3, .02, 3], WD_, mode="seam", blend=.02)], at=[0, 7.12, -.02], rotate=[13, 0, 0])
+    neck_ = grp("Shirt_collar", [oval("stand", .63, .53, -.10, .60, W, round=.05), oval("fold", .72, .62, .0, .46, W, round=.14), {**poly("points", [(-.40, -.1), (.40, -.1), (.52, -.46), (.10, -.28), (0, -.1), (-.10, -.28), (-.52, -.46)][:3]+[(-.52, -.46)], .45, .66, W), "blend": .03}, oval("bore", .55, .45, 0, 2, WD_, mode="sub"), {**poly("open", [(-.02, -.10), (.02, -.10), (.30, .7), (-.30, .7)], 0, 2, W), "mode": "sub", "blend": .02}], at=[0, 7.10, -.02], rotate=[14, 0, 0])
     hole = S("cylinder", "neck_hole", [0, 7.4, -.02], [1.16, 1.6, .96], WD_, mode="sub"); cu = []
     for q in "LR":
         T_ = TU[q]; e, d = T_.at(1)[:3], T_.dir(1); cu.append(put("Shirt_cuff"+q, basis(d, (0, 0, 1)), e+d*.02, [cyl("o", [0, 0, 0], .43, .52, W, round=.10), cyl("bore", [0, 0, 0], .355, 2, WD_, mode="sub"), box("slit", [0, .1, -.4], [.05, 1, .3], WD_, mode="sub")]))
     # bow tie: two full wings that narrow to the knot, a second pair behind
-    wing = lambda n, r, z, c, k: box(n, [.46, 0, z], [.62*k, .84*k, .24], c, round=.34, cone=.42, rotate=[0, 0, r])
-    zt = float(S_.at(fr, [(0, 6.62)])[0][0, 2]); bow = grp("Bow_tie", [grp("wings", [wing("back", 82, -.10, RD, .96), wing("wing", 92, .03, RE, 1.0), *[spl(f"tuck{i}", [(.14, y*.2, .17, .030), (.40, y*.7, .185, .030), (.62, y, .165, .012)], RD, .03, mode="sub") for i, y in enumerate((.13, -.12))]], **m_), box("knot", [0, 0, .06], [.25, .30, .30], RE, round=.55), *[box(f"line{i}", [x, 0, .215], [.018, .24, .03], RD, mode="sub", blend=.01, rotate=[0, 0, 4]) for i, x in enumerate((-.045, .05))]], at=[0, 6.80, zt+.12], rotate=[6, 0, -3])
+    wing = lambda n, r, z, c, k: grp(n, [{**poly("w", [(.02, .13*k), (.72*k, .34*k), (.76*k, .30*k), (.76*k, -.30*k), (.72*k, -.34*k), (.02, -.13*k)], -1, 1, c)}, {**ball("pillow", [.42*k, 0, 0], [1.15, 1.05, .40], c), "mode": "intersect", "blend": .06}], at=[0, 0, z], rotate=[0, 0, r])
+    bow = grp("Bow_tie", [grp("wings", [wing("back", 9, -.09, RD, .97), wing("wing", -3, .03, RE, 1.0), *[spl(f"tuck{i}", [(.12, y*.25, .20, .034), (.36, y*.8, .245, .030), (.56, y*1.1, .22, .012)], RD, .03, mode="sub") for i, y in enumerate((.13, -.12))]], **m_), box("knot", [0, 0, .08], [.25, .32, .32], RE, round=.55), *[box(f"line{i}", [x, 0, .245], [.018, .24, .03], RD, mode="sub", blend=.01, rotate=[0, 0, 4]) for i, x in enumerate((-.045, .05))]], at=[0, 6.76, .66], rotate=[8, 0, -3])
     # flower in the buttonhole: three rings of petals round a bud, two leaves
     Lf = Cloth(bigger(sb, .085)); o, e = Lf.frame(fr, (1.12, 5.40), .05)
     fl = grp("Flower", [grp("outer", [grp("p", [ball("petal", [0, .165, .04], [.26, .24, .09], RD, rotate=[24, 0, 0])], repeat=rad(6, 0, "z"))]), grp("mid", [grp("p", [ball("petal", [0, .105, .11], [.21, .20, .08], RE, rotate=[42, 0, 0])], repeat=rad(5, 0, "z"))], rotate=[0, 0, 25]), grp("inner", [grp("p", [ball("petal", [0, .050, .155], [.13, .15, .07], RE, rotate=[66, 0, 0])], repeat=rad(4, 0, "z"))]), ball("bud", [0, 0, .11], [.16, .16, .20], RD),
