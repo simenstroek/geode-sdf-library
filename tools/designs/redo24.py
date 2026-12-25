@@ -296,7 +296,7 @@ def plum():
 @piece
 def chili_pepper():
     RED, G, G2 = "#d9130f", "#4f8f22", "#3c7318"
-    pts = [(-6.9, .75, 2.3, .07), (-5.9, .48, 1.75, .26), (-4.3, .6, .75, .55), (-2.3, .84, -.05, .82), (-.2, 1.02, -.45, 1.02), (1.8, 1.17, -.4, 1.16), (3.4, 1.22, -.05, 1.1), (4.15, 1.28, .2, .86)]
+    pts = [(-6.5, 1.9, 3.0, .08), (-5.8, .85, 2.3, .3), (-4.3, .65, .95, .62), (-2.3, .9, -.15, .94), (-.2, 1.12, -.7, 1.18), (1.8, 1.3, -.65, 1.32), (3.4, 1.36, -.1, 1.25), (4.1, 1.38, .25, .95)]
     body = [tube("pod", pts, RED),
             tube("belly", [(1.0, 1.12, -.25, .98), (2.6, 1.25, -.35, 1.2), (3.6, 1.22, .05, .9)], RED, .45)]
     for i, (p, d, yaw) in enumerate((((.4, 2.35, -.1), (2.6, .45, .55), 8), ((-2.6, 1.82, .0), (1.9, .32, .4), 22), ((2.3, 1.2, 1.12), (2.2, .6, .4), -12), ((1.2, 1.5, -1.8), (2.4, .5, .5), 0))):
@@ -307,31 +307,30 @@ def chili_pepper():
         cap.append(tube(f"sepal{i}", [(4.3, 1.3+.55*s, .25+.55*c, .3), (3.95, 1.3+.92*s, .2+.92*c, .17), (3.35+.2*(i % 2), 1.25+1.12*s, .08+1.12*c, .05)], G2, .12))
     cap.append(tube("stalk", [(4.2, 1.3, .25, .55), (5.05, 1.55, .35, .34), (5.9, 2.15, .3, .27), (6.3, 3.05, .1, .25), (6.2, 3.75, -.15, .29)], G, .25))
     cap.append(el("stalk_end", (6.19, 3.82, -.17), (.5, .3, .5), "#a4a352", rotate=[0, 0, 8], blend=.05))
-    low = lowest(body, -7, 4, -2.5, 3, 44)
+    low = lowest(body, -7, 4.5, -2.5, 3.6, 44)
     about = "Mass: one chili, a single bowed pod that swells and tapers unevenly to a fine point, with a few soft dents, a green six-pointed cap and a bent stalk."
     return about, tags("chili_pepper"), [lay("Vegetable", body, .18, -low), lay("Vegetable_stalk", cap, .55, -low)]
 
 # ================================================================ raisins
 @piece
 def raisins():
-    C1, C2, DEEP = "#4a2014", "#5c2a17", "#2b110b"
+    C1, C2, DEEP = "#5c2719", "#70331c", "#3f190f"
     rng = random.Random(6)
     def form(k, col):
         r = random.Random(20+k)
         lx, ly, lz = ((1.95, .9, 1.15), (1.7, .95, 1.0), (2.15, .82, 1.05))[k]
         kids = [el("body", (0, 0, 0), (lx, ly, lz), col),
                 el("lump", (lx*.22, .05, r.uniform(-.1, .1)), (lx*.5, ly*1.05, lz*.9), col, blend=.25)]
-        for i in range(5):
-            a = math.radians(72*i+r.uniform(-14, 14)); pts = []
+        for i in range(7):
+            a = math.radians(360/7*i+r.uniform(-12, 12)); pts = []
             for j, u in enumerate((-.46, -.2, .08, .32, .47)):
                 f = math.sqrt(max(0, 1-(u*2)**2*.82))
-                aa = a+r.uniform(-.28, .28)
-                pts.append((u*lx, ly*.5*f*math.sin(aa)*1.04, lz*.5*f*math.cos(aa)*1.04, (.025, .085, .1, .08, .025)[j]))
-            kids.append(sub(tube(f"fold{i}", pts, DEEP), blend=.11))
-        kids.append(el("stem_end", (-lx*.49, 0, 0), (.2, .22, .22), "#8a5a30", blend=.05))
+                aa = a+(.3 if j % 2 else -.3)+r.uniform(-.18, .18)
+                pts.append((u*lx, ly*.5*f*math.sin(aa)*1.04, lz*.5*f*math.cos(aa)*1.04, (.02, .052, .06, .048, .02)[j]))
+            kids.append(sub(tube(f"fold{i}", pts, DEEP), blend=.09))
         return kids
     spots = []
-    for n, r, y in ((9, 2.9, .45), (5, 1.45, .55), (1, 0, .55)):
+    for n, r, y in ((9, 2.8, .45), (4, 1.25, .55), (1, 0, .75)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.2, .2))/n+r
             spots.append((r*math.sin(a)*1.06, y, r*math.cos(a)*.94, math.degrees(a)+rng.uniform(-30, 30)))
@@ -344,7 +343,7 @@ def raisins():
         k = i % 3
         kids.append(put(f"raisin{i}", form(k, C2 if i % 4 == 1 else C1), (x, y, z), (rng.uniform(-40, 40) if y < 1 else rng.uniform(-90, 90), yaw, rng.uniform(-18, 18))))
     low = lowest(kids[:9], -4.5, 4.5, -4, 4, 30)
-    about = "Mass: a low heap of 23 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
+    about = "Mass: a low heap of 22 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
     return about, tags("raisins"), [lay("Fruit", kids, .45, -low)]
 
 # ================================================================ cinnamon
@@ -353,40 +352,40 @@ def cinnamon():
     BARK, IN, END = "#8e421a", "#a95a26", "#c4813f"
     rng = random.Random(9)
     def stick(n, ln):
-        kids = [box("back", [0, -.47, 0], [ln, .17, 1.0], BARK, round=.5)]
+        kids = [box("back", [0, -.58, 0], [ln, .17, 1.0], BARK, round=.5)]
         for sg in (1, -1):
             N = 17; pts = []
             for i in range(N+1):
                 t = i/N; th = math.radians(-90+560*t); r = .56-.44*t
                 cz = .5+.02*math.sin(th)
-                pts.append((0, r*math.sin(th)*.98, sg*(cz+r*math.cos(th)-.0)))
+                pts.append((0, r*math.sin(th)*1.2, sg*(cz+r*math.cos(th)-.0)))
             for i in range(N):
                 a, b = V(pts[i]), V(pts[i+1]); d = b-a; l = float(np.linalg.norm(d))
                 turn_ = i/N
-                x0 = -ln/2+(rng.uniform(-.08, .1)-turn_*.35 if turn_ > .35 else rng.uniform(-.07, .07))
+                x0 = -ln/2+(rng.uniform(-.08, .1)-turn_*.35 if turn_ > .35 else rng.uniform(-.03, .03))
                 x1 = ln/2+(rng.uniform(-.1, .08)+turn_*.3*sg if turn_ > .35 else rng.uniform(-.07, .07))
                 ang = math.degrees(math.atan2(d[1], d[2]))
                 th_ = .17 if turn_ < .5 else .145
                 kids.append(box(f"coil{sg}_{i}", R(((x0+x1)/2, (a[1]+b[1])/2, (a[2]+b[2])/2)), R((x1-x0, th_, l+th_*.75)), BARK if turn_ < .45 else IN,
-                                rotate=[round(-ang, 2), 0, 0], round=.6, blend=.04))
+                                rotate=[round(-ang, 2), 0, 0], round=.35, blend=.05))
         for k in range(3):
             a = math.radians(rng.uniform(20, 160))
             kids.append(box(f"grain{k}", [rng.uniform(-ln*.2, ln*.2), .02+.6*math.sin(a), .5+.6*math.cos(a) if k % 2 else -.5-.6*math.cos(a)], [rng.uniform(3, 6), .045, .06], "#7a3512", round=.5))
         return grp(n, kids)
-    H = .62
+    H = .72
     sticks = [put("left", [stick("s", 11.2)], (.25, H, 1.12), (0, 1.2, 0)), put("right", [stick("s", 10.8)], (-.3, H, -1.12), (0, -1.0, 0)),
-              put("top", [stick("s", 11.5)], (.05, H+1.07, .02), (4, 3.5, 0))]
+              put("top", [stick("s", 11.5)], (.05, H+1.3, .02), (4, 3.5, 0))]
     RD, RD2 = "#c4151f", "#a80f18"
     def band(n, pts, w, c, wide=(1, 0, 0), t=.13):
         return strip(n, pts, wide, w, t, c, over=.18, rnd=.35, blend=.02)
     loop_ = [(0, -.02, z) for z in ()]
-    ring_pts = [(0, -.01, 1.75), (0, .12, 2.1), (0, .62, 2.3), (0, 1.14, 2.12), (0, 1.36, 1.7), (0, 1.45, 1.25), (0, 1.9, .7), (0, 2.34, .25), (0, 2.36, -.3), (0, 1.9, -.75), (0, 1.45, -1.25), (0, 1.36, -1.7), (0, 1.14, -2.12), (0, .62, -2.3), (0, .12, -2.1), (0, -.01, -1.75), (0, -.01, 0), (0, -.01, 1.75)]
-    cloth = [band("wrap", ring_pts, 1.3, RD), el("knot", (0, 2.5, 0), (.95, .6, .75), RD2)]
+    ring_pts = [(0, y*1.16, z) for _, y, z in [(0, -.01, 1.75), (0, .12, 2.1), (0, .62, 2.3), (0, 1.14, 2.12), (0, 1.36, 1.7), (0, 1.45, 1.25), (0, 1.9, .7), (0, 2.34, .25), (0, 2.36, -.3), (0, 1.9, -.75), (0, 1.45, -1.25), (0, 1.36, -1.7), (0, 1.14, -2.12), (0, .62, -2.3), (0, .12, -2.1), (0, -.01, -1.75), (0, -.01, 0), (0, -.01, 1.75)]]
+    cloth = [band("wrap", ring_pts, 1.3, RD), el("knot", (0, 2.86, 0), (.95, .6, .75), RD2)]
     for sg in (1, -1):
-        lp = [(0, 2.52, .15*sg), (sg*.5, 3.1, .35*sg), (sg*1.35, 3.42, .55*sg), (sg*2.1, 3.18, .7*sg), (sg*2.25, 2.72, .72*sg), (sg*1.65, 2.48, .55*sg), (sg*.85, 2.45, .3*sg), (0, 2.48, .05*sg)]
-        cloth.append(band(f"loop{sg}", lp, [.55, .9, 1.1, 1.05, 1.0, .8, .55], RD, wide=(0, .15, 1), t=.14))
+        lp = [(x, y+.34, z) for x, y, z in ((0, 2.52, .15*sg), (sg*.5, 3.1, .35*sg), (sg*1.35, 3.42, .55*sg), (sg*2.1, 3.18, .7*sg), (sg*2.25, 2.72, .72*sg), (sg*1.65, 2.48, .55*sg), (sg*.85, 2.45, .3*sg), (0, 2.48, .05*sg))]
+        cloth.append(band(f"loop{sg}", lp, [.7, 1.1, 1.35, 1.3, 1.2, 1.0, .7], RD, wide=(0, .7, 1), t=.2))
     for sg, ex in ((1, 1.9), (-1, -1.1)):
-        tl = [(.1*sg, 2.45, .2*sg), (ex*.45, 2.45, 1.1*sg), (ex*.75, 1.95, 1.85*sg), (ex*.95, 1.15, 2.42*sg), (ex*1.15, .3, 2.62*sg)]
+        tl = [(.1*sg, 2.8, .2*sg), (ex*.45, 2.8, 1.1*sg), (ex*.75, 2.25, 1.85*sg), (ex*.95, 1.35, 2.45*sg), (ex*1.15, .3, 2.62*sg)]
         cloth.append(band(f"tail{sg}", tl, [.5, .65, .78, .88], RD2, wide=(1, 0, -.25*sg)))
     about = "Mass: three quills of bark 11 cm long, two below and one on top, each curled in from both sides into a double scroll with uneven ends; a red ribbon round all three with a knot, two loops and two tails."
     return about, tags("cinnamon"), [lay("Spice", sticks, .85, .08), lay("Cloth", cloth, .55, .08)]
@@ -394,7 +393,7 @@ def cinnamon():
 # ================================================================ brownie
 @piece
 def brownie():
-    MOIST, MOIST2, TOP, TOP2, PIT, NUT, NUT2 = "#3b1b0f", "#48231a", "#6e3b20", "#7d4626", "#220d06", "#d09a52", "#b67c38"
+    MOIST, MOIST2, TOP, TOP2, PIT, NUT, NUT2 = "#4c2413", "#603019", "#8c502c", "#a06035", "#2a1006", "#d09a52", "#b67c38"
     rng = random.Random(11)
     U = lambda a, b: rng.uniform(a, b)
     def one(n, w, d, h):
@@ -404,21 +403,21 @@ def brownie():
             for k in range(3):
                 p = [0, U(.5, h-.8), 0]; p[ax] = sg*(half_+.62); p[2-ax] = U(-.38, .38)*other
                 core.append(box(f"gouge{s}_{k}", R(p), R((U(1.5, 2.0), U(.7, 1.5), U(1.5, 2.0))), MOIST2, rotate=[U(-30, 30), U(-30, 30), U(-30, 30)], round=.5, mode="sub", blend=.35))
-            for k in range(7):
-                p = [0, U(.2, h-.6), 0]; p[ax] = sg*(half_-U(.02, .14)); p[2-ax] = U(-.43, .43)*other
-                core.append(box(f"crumb{s}_{k}", R(p), R((U(.4, .85), U(.3, .65), U(.4, .85))), MOIST2 if k % 3 else MOIST,
+            for k in range(9):
+                p = [0, U(.2, h-.5), 0]; p[ax] = sg*(half_+U(-.12, .1)); p[2-ax] = U(-.43, .43)*other
+                core.append(box(f"crumb{s}_{k}", R(p), R((U(.45, 1.0), U(.35, .8), U(.45, 1.0))), MOIST2 if k % 3 else (TOP if k == 0 else MOIST),
                                 rotate=[U(-40, 40), U(0, 90), U(-40, 40)], round=.35, blend=.1))
         crust = [box("crust", [0, h-.27, 0], [w+.1, .5, d+.1], TOP, round=.45),
                  el("swell", (U(-1, 1), h-.33, U(-1, 1)), (w*.7, .85, d*.65), TOP, blend=.5),
                  box("flake1", [-w*.23, h-.02, d*.2], [w*.42, .2, d*.4], TOP2, rotate=[U(-3, 3), U(0, 60), 4], round=.6, blend=.12),
                  box("flake2", [w*.26, h-.03, -d*.18], [w*.38, .2, d*.45], TOP2, rotate=[-3, U(0, 60), -4], round=.6, blend=.12)]
-        for c, (a, b) in enumerate((((-.55, -.12), (.55, .1)), ((-.08, -.55), (.14, .55)), ((.06, .03), (.55, .42)))):
+        for c, (a, b) in enumerate((((-.55, -.12), (.55, .1)), ((-.08, -.55), (.14, .55)), ((.06, .03), (.55, .42)), ((-.55, .3), (-.04, .0)), ((.05, -.2), (.55, -.34)))):
             pts = []
             for j in range(7):
                 t = j/6
                 x = (a[0]+(b[0]-a[0])*t)*w+(U(-.45, .45) if 0 < j < 6 else 0); z = (a[1]+(b[1]-a[1])*t)*d+(U(-.45, .45) if 0 < j < 6 else 0)
-                pts.append((x, h+.14, z, (.07, .1, .13, .11, .13, .1, .07)[j]*(1 if c < 2 else .8)))
-            crust.append(sub(tube(f"crack{c}", pts, PIT), blend=.05))
+                pts.append((x, h+.14, z, (.13, .17, .23, .2, .23, .17, .13)[j]*(1 if c < 2 else .75)))
+            crust.append(sub(tube(f"crack{c}", pts, PIT), blend=.1))
         return grp(n, core+[grp("top", crust)])
     def nuts(n, w, d, h, top):
         out = []
@@ -446,9 +445,9 @@ def marshmallow():
     def one(n, c, r, h, seed):
         rng = random.Random(seed)
         kids = [lathe(n+"_body", [0, 0, 0], [[0, -h/2], [r*.72, -h/2+.02], [r*.94, -h/2+.18], [r*1.0, -h*.22], [r*.975, h*.12], [r*.95, h/2-.3], [r*.8, h/2-.09], [r*.45, h/2-.02], [0, h/2]], c),
-                el("sag", (rng.uniform(-.12, .12), -h*.14, rng.uniform(-.12, .12)), (2.04*r, h*.62, 1.96*r), c, blend=.35),
-                sub(el("dent", (r*rng.uniform(.95, 1.15), rng.uniform(.1, .5), r*.55), (1.0, 1.1, 1.0), c), blend=.45),
-                sub(el("press", (rng.uniform(-.3, .3), h/2+.55, rng.uniform(-.3, .3)), (2.2, 1.3, 2.0), c), blend=.3)]
+                el("sag", (rng.uniform(-.12, .12), -h*.14, rng.uniform(-.12, .12)), (2.02*r, h*.6, 1.98*r), c, blend=.6),
+                sub(el("dent", (r*rng.uniform(1.05, 1.2), rng.uniform(.1, .5), r*.6), (1.0, 1.1, 1.0), c), blend=.5),
+                sub(el("press", (rng.uniform(-.3, .3), h/2+.62, rng.uniform(-.3, .3)), (2.2, 1.3, 2.0), c), blend=.3)]
         return grp(n, kids)
     W, W2, PK = "#fbf8f1", "#f5f0e6", "#ffb3c6"
     a_t, b_t, c_t = [0, 20, 3], [0, 66, 90], [-8, 30, 19]
@@ -467,8 +466,9 @@ def raw_steak():
     circles = ((-4.2, 1.0, 4.85), (.6, .4, 5.25), (4.6, 1.6, 3.75), (-6.3, 2.3, 2.75), (2.8, 2.6, 3.7), (-2.2, -1.2, 4.4), (2.6, -1.5, 4.0))
     def disc(n, x, z, r, c, h=T, y=T/2, **k):
         return cyl(n, [x, y, z], r, h, c, round=.32, **k)
-    body = [disc(f"cut{i}", x, z, r, FAT, blend=1.3 if i else 0) for i, (x, z, r) in enumerate(circles)]
-    body.append(sub(el("notch", (-2.2, T/2, 6.9), (4.2, 9, 3.0), FAT), blend=1.0))
+    plan = [cyl(f"cut{i}", [x, T/2, z], r, T+3, FAT, blend=1.3 if i else 0) for i, (x, z, r) in enumerate(circles)]
+    plan.append(sub(el("notch", (-2.2, T/2, 6.9), (4.2, 12, 3.0), FAT), blend=1.0))
+    body = [grp("slab", plan+[box("faces", [0, T/2, 0], [30, T, 30], FAT, mode="intersect", blend=.55)])]
     # red muscle: the same outline drawn in from the fat side
     inner = [cyl("m0", [-4.3, T/2, 1.9], 4.5, 9, RED), cyl("m1", [.3, T/2, 1.35], 4.6, 9, RED), cyl("m2", [4.7, T/2, 2.3], 3.05, 9, RED),
              cyl("m3", [-6.6, T/2, 3.0], 2.4, 9, RED), cyl("m4", [2.6, T/2, 3.5], 3.6, 9, RED), cyl("m5", [-2.2, T/2, -.3], 3.7, 9, RED), cyl("m6", [2.6, T/2, -.6], 3.3, 9, RED)]
@@ -491,7 +491,7 @@ def raw_steak():
     streaks = [tube(f"side{i}", [(x, .25, z, .12), (x+.4, 1.7, z, .26), (x+.2, 3.05, z, .1)], FAT2) for i, (x, z) in enumerate(((-6.4, 4.7), (-3.9, 5.6), (1.3, 5.5), (4.0, 5.9), (6.2, 4.3)))]
     side = inlay("side_streaks", body, streaks, FAT2, .3, 0)
     meat = body+[red, marb, side]
-    by = T-.2
+    by = T-.42
     bone = [tube("bar", [(-6.0, by, -.9, .55), (-3.6, by, -2.85, .48), (-.2, by, -3.45, .5), (2.8, by, -3.3, .5), (4.9, by, -2.0, .66)], BONE),
             tube("stem", [(-.2, by, -3.3, .6), (-.5, by, -1.0, .46), (-.8, by, 1.2, .38), (-1.3, by, 3.0, .22)], BONE, .3),
             tube("bar_low", [(-6.0, .5, -.9, .5), (-.2, .5, -3.45, .5), (4.9, .5, -2.0, .6)], BONE),

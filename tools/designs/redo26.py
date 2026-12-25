@@ -378,12 +378,7 @@ def tomato():
     for i in range(6):
         a = math.radians(60*i+14+rng.uniform(-9, 9)); azs.append(a)
         big = rng.uniform(.95, 1.05)
-        body.append(el(f"rib{i}", (1.62*math.sin(a), 3.95+rng.uniform(-.12, .12), 1.62*math.cos(a)), (4.35*big, 4.2*big, 4.35*big), RED, blend=.5))
-    F = Field(body)
-    for i, a in enumerate(azs):
-        b = azs[(i+1) % 6]+(2*math.pi if i == 5 else 0); m = math.degrees((a+b)/2)
-        pts = [(*surf(F, (0, 3.2, 0), m, e, .12)[0], r) for e, r in ((74, .13), (55, .2), (36, .17), (18, .08), (6, .02))]
-        body.append(sub(tube(f"furrow{i}", pts, RED), blend=.5))
+        body.append(el(f"rib{i}", (1.78*math.sin(a), 3.98+rng.uniform(-.1, .1), 1.78*math.cos(a)), (4.35*big, 4.2*big, 4.35*big), RED, blend=.22))
     body += [sub(el("dimple", (0, 6.5, 0), (2.1, 1.8, 2.1), RED), blend=.6), sub(el("foot_scar", (0, -.12, 0), (.8, .55, .8), SCAR), blend=.15)]
     G, G2 = "#4a922e", "#37751f"
     F = Field(body)
@@ -391,7 +386,9 @@ def tomato():
     cap = [el("hub", (0, top+.08, 0), (1.35, .55, 1.35), G2)]
     for i in range(6):
         az = 60*i+40+rng.uniform(-14, 14)
-        cap.append(sepal(f"sepal{i}", F, az, rng.uniform(2.6, 3.5), .33, G if i % 2 else G2, rng.uniform(.5, 1.5), wave=rng.uniform(-.35, .35)))
+        leafy = sepal(f"sepal{i}", F, az, rng.uniform(2.6, 3.4), .36, G if i % 2 else G2, rng.uniform(.4, 1.1), wave=rng.uniform(-.35, .35))
+        leafy["children"][-1]["points"] = [[*p[:3], max(p[3], .085)] for p in leafy["children"][-1]["points"]]
+        cap.append(leafy)
     cap.append(tube("stalk", [(0, top, 0, .34), (.02, top+.7, 0, .23), (.2, top+1.3, .03, .22), (.45, top+1.6, .06, .28)], "#5d8a2c", .15))
     return "Tomato: a soft flattened round with no straight wall, six broad ribs that show most at the top, a sunken dimple with a star of thin curling sepals and a bent knuckled stalk.", \
         tags("tomato", {"Fruit": "fruit", "Leaf": "leaf"}), [lay("Fruit", body, .18), lay("Leaf", cap, .6)]
@@ -418,16 +415,17 @@ def onion():
         (light if i % 3 else dark).append(tube(f"line{i}", pts, LINE if i % 3 else LINE2))
     fruit = body+[inlay("veins", body, light, LINE, .014, 0), inlay("veins_d", body, dark, LINE2, .016, 0)]
     # the peeled place and the flap of skin that stands off it
-    bare = [el("bare_spot", (-2.6, 5.9, 3.3), (2.9, 3.6, 2.9), PALE)]
+    bare = [tube("bare_spot", [(-2.95, 4.5, 3.6, .7), (-2.55, 5.7, 3.25, 1.0), (-1.9, 6.9, 2.55, .45), (-1.35, 7.7, 1.8, .1)], PALE)]
     fruit.append(inlay("peeled", body, bare, PALE, .03, 0))
     flap_prof = lambda d: [(max(0, r+d) if r else 0, y) for r, y in prof]
-    shell = [lathe_y("out", flap_prof(.2), SKIN), sub(lathe_y("in", flap_prof(-.04), PALE))]
+    shell = [lathe_y("out", flap_prof(.17), SKIN), sub(lathe_y("in", flap_prof(-.04), PALE))]
     az = -38.0; a = math.radians(az); d = V(math.sin(a), 0, math.cos(a)); side = V(math.cos(a), 0, -math.sin(a))
     base = V(0, 4.9, 0)+d*4.45
-    region = grp("tongue", [el("t1", d*4+V(0, 5.9, 0), (2.9, 4.0, 2.9), SKIN), el("t2", d*3.4+V(0, 7.3, 0)+side*.25, (1.3, 2.4, 1.3), SKIN, blend=.4),
-                            box("above_hinge", [0, 9.9, 0], [14, 10.2, 14], SKIN, mode="intersect")], mode="intersect")
+    tip = lambda r, y, o=0.0: d*r+V(0, y, 0)+side*o
+    region = grp("tongue", [tube("t", [(*tip(4.5, 4.3), 1.25), (*tip(4.4, 5.5), 1.1), (*tip(3.7, 6.7, .25), .65), (*tip(2.9, 7.6, .55), .12)], SKIN),
+                            box("above_hinge", [0, 9.9, 0], [14, 10.6, 14], SKIN, mode="intersect")], mode="intersect")
     flap = grp("flap", shell+[region])
-    M = rot([0, az, 0]) @ rot([17, 0, 0]) @ rot([0, -az, 0])
+    M = rot([0, az, 0]) @ rot([13, 0, 0]) @ rot([0, -az, 0])
     fruit.append(grp("peel", [grp("back", [flap], at=R(-base))], at=R(base), rotate=euler(M)))
     # dry twisted neck
     for i in range(7):
@@ -438,9 +436,9 @@ def onion():
         fruit.append(tube(f"neck{i}", pts, NECK if i % 2 else LINE2, .08))
     roots = [el("plate", (0, .62, 0), (2.2, .55, 2.2), NECK)]
     for i in range(19):
-        a = 2*math.pi*i/19+rng.uniform(-.2, .2); r1 = rng.uniform(1.2, 2.9); bend = rng.uniform(-.7, .7); r0 = rng.uniform(.2, .9)
+        a = 2*math.pi*i/19+rng.uniform(-.2, .2); r1 = rng.uniform(1.8, 3.9); bend = rng.uniform(-.7, .7); r0 = rng.uniform(.2, .9)
         p = lambda rr, da, y, th: (rr*math.cos(a+da), y, rr*math.sin(a+da), th)
-        roots.append(tube(f"root{i}", [p(r0, 0, .65, .13), p(r0+(r1-r0)*.4, bend*.2, .2, .1), p(r1*.85, bend*.5, .09, .08), p(r1, bend*.3, rng.uniform(.08, .55), .055)], ROOTS))
+        roots.append(tube(f"root{i}", [p(r0, 0, .65, .16), p(r0+(r1-r0)*.4, bend*.2, .22, .12), p(r1*.85, bend*.5, .11, .1), p(r1, bend*.3, rng.uniform(.1, .8), .075)], ROOTS))
     return "Onion: a flattened golden bulb drawn up into a dry twisted neck, fine lines from foot to neck, one layer of skin standing off a pale place, and a tuft of curled roots.", \
         tags("onion", {"Vegetable": "vegetable", "Vegetable_roots": "vegetable"}), [lay("Vegetable", fruit, .35), lay("Vegetable_roots", roots, .9)]
 
@@ -476,7 +474,7 @@ def pickle():
     A, B, A2, B2, SCAR = "#7d8a20", "#6e7a1b", "#929c2e", "#838f26", "#a98c3c"
     rng = random.Random(21)
     one, at1 = gourd("one", [(-5.6, 1.6, -1.3, .45), (-4.8, 1.65, -1.55, 1.18), (-2.4, 1.7, -2.2, 1.6), (.4, 1.68, -2.35, 1.55), (3.0, 1.65, -1.85, 1.62), (4.8, 1.6, -1.0, 1.15), (5.5, 1.55, -.55, .4)], A, rng, ribs=8, rib_r=.34, warts=62, wart=(.22, .68), wart_c=(A2, A, A2))
-    two, at2 = gourd("two", [(-3.9, 1.35, 2.75, .42), (-3.1, 1.38, 2.3, 1.05), (-1.3, 1.45, 1.5, 1.38), (.8, 1.45, 1.4, 1.28), (2.8, 1.4, 1.95, 1.33), (4.3, 1.38, 2.85, .95), (4.9, 1.35, 3.4, .38)], B, rng, ribs=7, rib_r=.3, warts=48, wart=(.2, .6), wart_c=(B2, B, B2))
+    two, at2 = gourd("two", [(-3.9, 1.35, 2.05, .42), (-3.1, 1.38, 1.6, 1.05), (-1.3, 1.45, .8, 1.38), (.8, 1.45, .7, 1.28), (2.8, 1.4, 1.25, 1.33), (4.3, 1.38, 2.15, .95), (4.9, 1.35, 2.7, .38)], B, rng, ribs=7, rib_r=.3, warts=48, wart=(.2, .6), wart_c=(B2, B, B2))
     ends = []
     for k, (f, t) in enumerate(((at1, 1.0), (at2, 0.0))):
         p = f(t, 0)[0]*0+(f(t, 0, 0)[0]+f(t, math.pi, 0)[0])/2
@@ -488,14 +486,14 @@ def pickle():
 
 @piece
 def cucumber():
-    G, G2, PALE, PALE2, FLESH, CORE, SEED, SCAR = "#24641f", "#2d7426", "#8fbb55", "#e3efb4", "#d2e79a", "#b9da7e", "#f4f0cc", "#b0a052"
+    G, G2, PALE, PALE2, FLESH, CORE, SEED, SCAR = "#2f7a24", "#3b8a2c", "#b4d670", "#e3efb4", "#d2e79a", "#98bd55", "#fffbe0", "#b0a052"
     rng = random.Random(7)
     ctrl = [(-11.6, 2.4, .7, .6), (-10.6, 2.45, .4, 1.75), (-8.0, 2.55, -.2, 2.35), (-3.0, 2.55, -.95, 2.45), (2.5, 2.55, -1.0, 2.38), (7.2, 2.45, -.35, 2.2), (10.3, 2.35, .55, 1.6), (11.3, 2.3, .95, .55)]
     main, at = gourd("body", ctrl, G, rng, ribs=7, rib_r=.42, rib_c=G, warts=75, wart=(.16, .4), wart_c=(G2, G, PALE), m=60)
     spots = []
-    for i in range(22):      # pale stripes that run out from the blossom end
-        th = 2*math.pi*i/22+rng.uniform(-.08, .08); t1 = rng.uniform(.14, .42)
-        pts = [(*at(1-s*(1-.0)*1.0 if False else .985-(.985-(1-t1))*s, th+rng.uniform(-.04, .04), .0)[0], r) for s, r in ((0, .2), (.25, .19), (.55, .14), (.8, .08), (1, .02))]
+    for i in range(24):      # pale stripes that run out from the blossom end
+        th = 2*math.pi*i/24+rng.uniform(-.06, .06); t1 = rng.uniform(.24, .56)
+        pts = [(*at(1-s*(1-.0)*1.0 if False else .985-(.985-(1-t1))*s, th+rng.uniform(-.04, .04), .0)[0], r) for s, r in ((0, .28), (.25, .27), (.55, .2), (.8, .12), (1, .03))]
         spots.append(tube(f"stripe{i}", pts, PALE))
     body = main+[inlay("stripes", [main[0]]+[x for x in main if "_rib" in x["name"]], spots, PALE, .02, 0)]
     p = at(0, 0)[0]*.5+at(0, math.pi)[0]*.5
@@ -512,9 +510,9 @@ def cucumber():
         a = math.radians(90+120*i)
         u = V(math.cos(a), math.sin(a), 0); w = V(-math.sin(a), math.cos(a), 0)
         k.append(tube(f"locule{i}", [(*(u*.2+V(0, 0, th/2+.02)), .14), (*(u*1.15+V(0, 0, th/2+.02)), .5)], CORE, .1))
-        for j, (r, o) in enumerate(((.85, -.34), (.85, .34), (1.25, -.42), (1.25, .42), (1.55, 0))):
+        for j, (r, o) in enumerate(((.8, -.36), (.8, .36), (1.3, -.5), (1.3, .5), (1.66, 0))):
             q = u*r+w*o+V(0, 0, th/2+.45)
-            k.append(el(f"seed{i}_{j}", (q[0], q[1], th/2+.11), (.22, .4, .14), SEED, rotate=[0, 0, math.degrees(a)-90+o*50]))
+            k.append(el(f"seed{i}_{j}", (q[0], q[1], th/2+.11), (.3, .52, .18), SEED, rotate=[0, 0, math.degrees(a)-90+o*50]))
     for i in range(18):
         a = 2*math.pi*i/18
         k.append(el(f"skinbump{i}", (Rs*math.cos(a)*.99, Rs*math.sin(a)*.99, rng.uniform(-.2, .2)), (.3, .3, .34), G2, blend=.1))
@@ -530,9 +528,9 @@ def cucumber():
 # ================================================================ waffle
 @piece
 def waffle():
-    TOP, GOLD, EDGE, SYRUP, BUTTER, MELT = "#c37f24", "#efbc52", "#b06a1a", "#8e3d08", "#ffdc62", "#ffc93c"
-    W, H = 14.8, 2.7
-    pitch = 3.45; n = 4
+    TOP, GOLD, EDGE, SYRUP, BUTTER, MELT = "#d07e16", "#f5ab30", "#c4761a", "#b9530a", "#ffe277", "#ffcf3c"
+    W, H = 14.3, 2.7
+    pitch = 3.35; n = 4
     rng = random.Random(14)
     def frustum(nm, half_top, half_bot, y_top, y_bot, c, **k):
         """Square pocket with sloped walls; its mouth at y_top, floor at y_bot."""
@@ -553,7 +551,7 @@ def waffle():
             ln = rng.uniform(1.7, 3.2); out = W/2-.45+rng.uniform(-.08, .2)
             pos = [(u, out), (out, u), (u, -out), (-out, u)][side]
             sz = (ln, rng.uniform(1.6, 2.2), 1.15) if side % 2 == 0 else (1.15, rng.uniform(1.6, 2.2), ln)
-            bread.append(el(f"swell{side}_{i}", (pos[0], H/2+rng.uniform(-.12, .12), pos[1]), sz, EDGE if i % 2 else "#cb8a2c", blend=.3))
+            bread.append(el(f"swell{side}_{i}", (pos[0], H/2+rng.uniform(-.12, .12), pos[1]), sz, EDGE, blend=.3))
             u += ln*.62; i += 1
     xs = [pitch*(i-(n-1)/2) for i in range(n)]
     for i, x in enumerate(xs):
@@ -562,7 +560,7 @@ def waffle():
     under = [sub(box(f"under{i}{j}", [x, 0, z], [2.3, 1.1, 2.3], GOLD, round=.45), blend=.15) for i, x in enumerate(xs) for j, z in enumerate(xs)]
     bread += under
     syrup = []
-    cells = {(1, 1): .62, (2, 1): .5, (1, 2): .55, (2, 2): .7, (3, 1): .45, (0, 2): .38, (2, 3): .55, (3, 3): .3, (1, 0): .42}
+    cells = {(1, 1): .86, (2, 1): .8, (1, 2): .84, (2, 2): .9, (3, 1): .78, (0, 2): .7, (2, 3): .82, (3, 3): .6, (1, 0): .72}
     for (i, j), lv in cells.items():
         y0 = H-1.55; d = lv*1.55
         half = .82+(1.42-.82)*lv
@@ -571,13 +569,13 @@ def waffle():
     run = lambda nm, pts: tube(nm, pts, SYRUP, .35)
     syrup += [run("run_a", [(-1.7, 2.45, -1.7, .7), (0, 2.66, -1.3, .42), (1.7, 2.45, -1.7, .65)]),
               run("run_b", [(1.7, 2.4, 1.5, .65), (1.45, 2.68, 0, .45), (1.7, 2.45, -1.6, .55)]),
-              el("lake", (0, 2.68, 0), (4.2, .42, 3.8), SYRUP, blend=.4),
-              run("run_c", [(1.6, 2.6, 1.8, .5), (3.2, 2.72, 3.4, .3), (4.9, 2.7, 5.1, .28)])]
-    butter = [grp("pat", [box("block", [0, 0, 0], [3.5, 1.35, 3.3], BUTTER, round=.3),
-                          el("slump", (.5, -.45, .4), (4.0, .8, 3.6), BUTTER, blend=.45),
-                          box("cut_top", [0, .74, 0], [3.0, .12, 2.8], "#ffe684", round=.4, blend=.1)], at=[-.15, 3.42, -.1], rotate=[3, 24, -2]),
-              el("melt", (.1, 2.82, .3), (5.0, .36, 4.4), MELT, blend=.3),
-              tube("drip", [(1.3, 2.84, 1.4, .34), (2.5, 2.86, 2.2, .24), (3.3, 2.84, 3.4, .3)], MELT, .3)]
+              el("lake", (0, 2.68, 0), (4.4, .42, 4.0), SYRUP, blend=.4),
+              run("run_c", [(0, 2.45, 1.4, .7), (.08, 2.42, 3.4, .5), (-.08, 2.42, 5.3, .52), (0, 2.34, 6.75, .62)]),
+              tube("drip", [(0, 2.45, 6.8, .62), (0, 2.1, 7.14, .38), (.06, 1.5, 7.17, .24), (.06, .95, 7.14, .4)], SYRUP, .3)]
+    butter = [grp("pat", [box("block", [0, 0, 0], [3.4, 1.45, 3.2], BUTTER, round=.5),
+                          el("slump", (.5, -.5, .4), (4.1, .9, 3.7), BUTTER, blend=.5),
+                          sub(el("hollow", (.2, 1.05, 0), (2.2, .8, 2.0), "#ffd858"), blend=.3)], at=[-.15, 3.42, -.1], rotate=[3, 24, -2]),
+              el("melt", (.1, 2.84, .3), (4.8, .34, 4.3), MELT, blend=.3)]
     turn = lambda k: [grp("turn", k, rotate=[0, 8, 0])]
     return "Waffle: a square waffle with deep sloped pockets and an uneven browned edge, syrup lying in some pockets and running over a ridge, and a softening pat of butter.", \
         tags("waffle", {"Bread": "bread", "Sugar_syrup": "sugar", "Butter": "butter"}), \
