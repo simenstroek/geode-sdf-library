@@ -21,6 +21,7 @@ True proportions and one strong outline first. Then real construction: how the t
 
 What was sent back so far, so do not repeat it:
 - soft and organic things built from perfect balls or pebbles, evenly spaced; pits like holes in cheese; cracks and creases like carved grooves; foil or cloth as jagged plates;
+- a cut (`mode: "sub"`) as the FIRST child of a group: it becomes a solid spike instead (the back of the remote control); look at all sides;
 - parts that cut into each other or stick out where they should hug (a lid through its can, a mudguard ahead of its wheel);
 - shapes good from the front only: tapering tips must taper in thickness too; look at the three-quarter view;
 - odd caps or buttons where a tip or an end should be one smooth surface;
