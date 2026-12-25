@@ -8,7 +8,15 @@
   "Steel",
   "Steel_door_l",
   "Steel_door_r",
+  "Steel_trunk",
   "Clear_glass",
+  "Clear_glass_door_l",
+  "Clear_glass_door_r",
+  "Rubber_bumper",
+  "Plastic_lights",
+  "Plastic_trim",
+  "Steel_trim",
+  "Cloth_seats",
   "Rubber_wheel_1",
   "Steel_wheel_1",
   "Rubber_wheel_2",
@@ -16,18 +24,15 @@
   "Rubber_wheel_3",
   "Steel_wheel_3",
   "Rubber_wheel_4",
-  "Steel_wheel_4",
-  "Rubber_bumper",
-  "Steel_trunk",
-  "Plastic_lights"
+  "Steel_wheel_4"
  ],
  "dims_m": [
-  2.319,
-  1.657,
-  4.556
+  2.208,
+  1.656,
+  4.554
  ],
- "candidate": "c02",
- "made": "2026-12-24",
+ "candidate": "c05",
+ "made": "2026-12-25",
  "human_checked": false,
  "tags": {
   "schema": 1,
@@ -36,9 +41,133 @@
    "automobile",
    "auto",
    "sedan",
-   "saloon"
+   "saloon",
+   "motor car"
   ],
   "mount": "ground",
+  "setting": [
+   "street"
+  ],
+  "parts": {
+   "wheel_1": {
+    "layers": [
+     "Rubber_wheel_1",
+     "Steel_wheel_1"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.71,
+     0.3,
+     1.2
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "wheel_2": {
+    "layers": [
+     "Rubber_wheel_2",
+     "Steel_wheel_2"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.71,
+     0.3,
+     1.2
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "wheel_3": {
+    "layers": [
+     "Rubber_wheel_3",
+     "Steel_wheel_3"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.71,
+     0.3,
+     -1.19
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "wheel_4": {
+    "layers": [
+     "Rubber_wheel_4",
+     "Steel_wheel_4"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.71,
+     0.3,
+     -1.19
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "door_l": {
+    "layers": [
+     "Steel_door_l",
+     "Clear_glass_door_l"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.785,
+     0.7,
+     0.7
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "door_r": {
+    "layers": [
+     "Steel_door_r",
+     "Clear_glass_door_r"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.785,
+     0.7,
+     0.7
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "trunk": {
+    "layers": [
+     "Steel_trunk"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.91,
+     -1.44
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
   "layers": {
    "Steel": {
     "material": "steel",
@@ -61,8 +190,35 @@
      "painted"
     ]
    },
+   "Steel_trunk": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
    "Clear_glass": {
     "material": "clear_glass"
+   },
+   "Clear_glass_door_l": {
+    "material": "clear_glass"
+   },
+   "Clear_glass_door_r": {
+    "material": "clear_glass"
+   },
+   "Rubber_bumper": {
+    "material": "rubber"
+   },
+   "Plastic_lights": {
+    "material": "plastic"
+   },
+   "Plastic_trim": {
+    "material": "plastic"
+   },
+   "Steel_trim": {
+    "material": "steel"
+   },
+   "Cloth_seats": {
+    "material": "cloth"
    },
    "Rubber_wheel_1": {
     "material": "rubber",
@@ -91,139 +247,6 @@
    },
    "Steel_wheel_4": {
     "material": "steel"
-   },
-   "Rubber_bumper": {
-    "material": "rubber"
-   },
-   "Steel_trunk": {
-    "material": "steel",
-    "finish": [
-     "painted"
-    ]
-   },
-   "Plastic_lights": {
-    "material": "plastic"
-   }
-  },
-  "setting": [
-   "street"
-  ],
-  "parts": {
-   "wheel_1": {
-    "layers": [
-     "Rubber_wheel_1",
-     "Steel_wheel_1"
-    ],
-    "joint": "spin",
-    "pivot": [
-     0.765,
-     0.355,
-     1.32
-    ],
-    "axis": [
-     1,
-     0,
-     0
-    ]
-   },
-   "wheel_2": {
-    "layers": [
-     "Rubber_wheel_2",
-     "Steel_wheel_2"
-    ],
-    "joint": "spin",
-    "pivot": [
-     -0.765,
-     0.355,
-     1.32
-    ],
-    "axis": [
-     1,
-     0,
-     0
-    ]
-   },
-   "wheel_3": {
-    "layers": [
-     "Rubber_wheel_3",
-     "Steel_wheel_3"
-    ],
-    "joint": "spin",
-    "pivot": [
-     0.765,
-     0.355,
-     -1.3
-    ],
-    "axis": [
-     1,
-     0,
-     0
-    ]
-   },
-   "wheel_4": {
-    "layers": [
-     "Rubber_wheel_4",
-     "Steel_wheel_4"
-    ],
-    "joint": "spin",
-    "pivot": [
-     -0.765,
-     0.355,
-     -1.3
-    ],
-    "axis": [
-     1,
-     0,
-     0
-    ]
-   },
-   "door_l": {
-    "layers": [
-     "Steel_door_l"
-    ],
-    "joint": "hinge",
-    "pivot": [
-     0.88,
-     0.6475,
-     0.8400000000000001
-    ],
-    "axis": [
-     0,
-     1,
-     0
-    ]
-   },
-   "door_r": {
-    "layers": [
-     "Steel_door_r"
-    ],
-    "joint": "hinge",
-    "pivot": [
-     -0.88,
-     0.6475,
-     0.8400000000000001
-    ],
-    "axis": [
-     0,
-     -1,
-     0
-    ]
-   },
-   "trunk": {
-    "layers": [
-     "Steel_trunk"
-    ],
-    "joint": "hinge",
-    "pivot": [
-     0,
-     0.93,
-     -1.44
-    ],
-    "axis": [
-     1,
-     0,
-     0
-    ]
    }
   }
  }
