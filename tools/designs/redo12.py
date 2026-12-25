@@ -473,8 +473,6 @@ def island():
             ball("bank", [-.15, .02, -.1], [3.9, .66, 3.2], SAND, blend=.14), ball("mound", [-.45, .10, -.35], [2.5, 1.05, 2.1], SAND_L, blend=.22),
             ball("knoll", [.75, .10, -.45], [1.6, .66, 1.4], SAND, blend=.2),
             box("floor", [0, -1.0, 0], [9, 2.0, 9], SAND_W, mode="sub")]
-    for i, (x, z, a) in enumerate(((1.55, 1.05, 20), (1.2, 1.35, 28), (-1.7, .95, -34))):
-        sand.append(grp(f"ripple{i}", [ball("r", [0, 0, 0], [.85, .07, .08], SAND_W, rotate=[0, a, 0])], at=[x, .17 if abs(x) < 1.4 else .15, z], mode="sub", blend=.05))
     wood, leaves, fruit = [], [], []
     def bez(p, u):
         q = list(p)
@@ -522,20 +520,19 @@ def island():
             a = i*360/cnt+r.uniform(-18, 18); el_ = r.uniform(22, 68) if i % 3 else r.uniform(58, 80)
             ln = s_*r.uniform(.72, 1.1)
             col = (LEAF_D, LEAF, LEAF_L)[i % 3]
-            blade = [ball("b", [0, 0, ln*.5], [ln*.34, ln*.13, ln], col), ball("tip", [0, -ln*.04, ln*.9], [ln*.16, ln*.13, ln*.30], col, blend=.05),
-                     cyl("vein", [0, ln*.085, ln*.45], .012, ln*.5, LEAF_D, axis="z", mode="sub", round=1, blend=.02)]
+            blade = [ball("b", [0, 0, ln*.46], [ln*.36, ln*.15, ln*.90], col),
+                     spl("midrib", [(0, ln*.03, 0, .04), (0, ln*.05, ln*.6, .05), (0, 0, ln*.98, .038)], col, blend=.07)]
             leaves.append(grp(f"{n}{i}", [grp("lift", blade, rotate=[r4(-el_), 0, 0])], at=[x, y, z], rotate=[0, r4(a), 0]))
     bush("bush_a", -.45, .52, .02, .66, 11, 11); bush("bush_b", .15, .50, -.55, .58, 9, 12); bush("bush_c", -1.05, .42, -.55, .52, 8, 13); bush("bush_d", .72, .36, -.45, .40, 7, 14)
     # a scallop shell
     sh = [ball("fan", [0, 0, .13], [.46, .13, .40], SHELL), grp("ribs", [ball("rib", [0, .042, .14], [.05, .06, .36], SHELL_D if False else "#fcd3c4")], repeat=None) if False else box("hinge", [0, 0, -.06], [.17, .06, .07], SHELL_D, round=.4, blend=.03)]
     for i, a in enumerate(range(-48, 49, 16)):
         sh.append(grp(f"rib{i}", [ball("r", [0, .040, .19], [.038, .060, .27], "#fdd8c8")], at=[0, 0, -.04], rotate=[0, a, 0]))
-        if a < 48: sh.append(grp(f"groove{i}", [ball("g", [0, .080, .22], [.016, .045, .26], SHELL_D)], at=[0, 0, -.04], rotate=[0, a+8, 0], mode="sub"))
     shell = [grp("scallop", sh, at=[.95, .31, .95], rotate=[0, 25, 0])]
     star = [ball("middle", [0, .02, 0], [.22, .12, .22], STAR)]
     for i in range(5):
         a = i*72+12
-        star.append(grp(f"arm{i}", [spl("a", [(0, .02, 0, .085), (.012, .012, .16, .058), (-.02, .0, .30, .032), (.01, -.005, .37, .028)], STAR),
+        star.append(grp(f"arm{i}", [spl("a", [(0, .02, 0, .085), (.012, .012, .16, .058), (-.015, .012, .28, .046), (.006, .012, .35, .040)], STAR),
                                     ball("knob_a", [.006, .075, .12], [.05, .03, .05], STAR_L), ball("knob_b", [-.012, .048, .23], [.038, .026, .038], STAR_L)], rotate=[0, a, 0], blend=.04))
     shell.append(grp("starfish", star, at=[.25, .335, 1.22]))
     stones = []

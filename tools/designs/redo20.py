@@ -38,7 +38,7 @@ def sweep(n, pts, c, sub=5, blend=0, **k):
     return grp(n, [rod(f"{n}{i}", a[:3], b[:3], (a[3]+b[3])/2, c, blend=blend) for i, (a, b) in enumerate(zip(p, p[1:]))], **k)
 def lx(n, at, prof, c, **k): return lathe(n, P(*at), [P(*p) for p in prof], c, **k)
 def ring(n, y0, y1, ro, ri, c, x=0, z=0, rd=0, **k):
-    return grp(n, [cyly("o", y0, y1, ro, c, round=rd), cyly("i", y0-.3, y1+.3, ri, c, mode="sub")], at=P(x, 0, z), **k)
+    return grp(n, [cyly("o", y0, y1, ro, c, round=rd), cyly("i", y0-.004, y1+.004, ri, c, mode="sub")], at=P(x, 0, z), **k)
 def torus(n, at, R, t, c, **k):
     prof = [P(R-t*.3, -t), P(R+t*.6, -t*.8), P(R+t, 0), P(R+t*.6, t*.8), P(R-t*.3, t)]
     return grp(n, [lathe("out", [0, 0, 0], prof, c), cyl("in", [0, 0, 0], r5(R-t), r5(4*t), c, mode="sub")], at=P(*at), **k)
@@ -119,7 +119,7 @@ def mop():
 def hay_bale():
     rnd = random.Random(7)
     C = ["#f0d176", "#e3bd5a", "#f8e097", "#cfa748", "#fdeaae"]
-    BASE, DEEP = "#e2bd5c", "#c29a40"
+    BASE, DEEP = "#e6c263", "#cda648"
     W, H, D = 1.12, .50, .58
     body = []
     xs = [(-.57, -.27, .012, 1.2), (-.29, .27, -.004, -.8), (.25, .56, .006, 1.6)]
@@ -137,6 +137,17 @@ def hay_bale():
         x += rnd.uniform(.11, .17); i += 1
     for sx in (-.27, .27):
         body.append(grp(f"pinch{sx}", [bx("o", sx-.022, sx+.022, -.2, H+.2, -.6, .6, DEEP), bx("i", sx-.3, sx+.3, .02, H-.028, -D/2+.03, D/2-.03, DEEP, mode="sub", round=.2)], mode="sub"))
+    def tufts(n, fn, um, ur, vm, vr, size, rot):
+        k = 0
+        while k < n:
+            u, v = um+rnd.uniform(-ur, ur), vm+rnd.uniform(-vr, vr)
+            at = fn(u, v)
+            if min(abs(at[0]-.27), abs(at[0]+.27)) < .055: continue
+            body.append(oval(f"tuft{len(body)}", at, *size(rnd.uniform(.8, 1.25)), C[rnd.randrange(5)], rotate=rot(rnd.uniform(-28, 28)), blend=.004)); k += 1
+    tufts(75, lambda u, v: (u, H-.02+rnd.uniform(-.004, .006), v), 0, .48, 0, .23, lambda m: (.026*m, .024, .15*m), lambda a: [0, a+(70 if rnd.random() < .2 else 0), 0])
+    for s in (1, -1):
+        tufts(55, lambda u, v, s=s: (u, v, s*(D/2-.022+rnd.uniform(-.004, .005))), 0, .48, H/2+.005, .18, lambda m: (.026*m, .14*m, .024), lambda a: [0, 0, a])
+        tufts(32, lambda u, v, s=s: (s*(.546+rnd.uniform(-.004, .007)), v, u), 0, .21, H/2+.005, .18, lambda m: (.028, .085*m, .03*m), lambda a: [a*3, 0, 0])
     straws = []
     def straw(a, b, r, c): straws.append(rod(f"s{len(straws)}", a, b, r, c))
     def free(x): return min(abs(x-.27), abs(x+.27)) > .045
@@ -146,13 +157,13 @@ def hay_bale():
             u, v = um+rnd.uniform(-ur, ur), vm+rnd.uniform(-vr, vr)
             t = math.radians(ang+rnd.uniform(-spread, spread)); l = rnd.uniform(.06, .14)
             du, dv = math.cos(t)*l/2, math.sin(t)*l/2
-            a, b = fn(u-du, v-dv, rnd.uniform(-.004, .004)), fn(u+du, v+dv, rnd.uniform(.004, .022))
+            a, b = fn(u-du, v-dv, rnd.uniform(.002, .008)), fn(u+du, v+dv, rnd.uniform(.01, .028))
             if not (free(a[0]) and free(b[0])): continue
             straw(a, b, rnd.uniform(.0048, .0068), C[rnd.randrange(5)]); k += 1
-    lay_face(130, lambda u, v, h: (u, H-.014+h, v), 0, .48, 0, .23, 80, 40)          # top, across
+    lay_face(80, lambda u, v, h: (u, H-.014+h, v), 0, .48, 0, .23, 80, 40)          # top, across
     for s in (1, -1):
-        lay_face(95, lambda u, v, h, s=s: (u, v, s*(D/2-.014+h)), 0, .48, H/2, .19, 85, 35)  # front and back, upright
-        lay_face(60, lambda u, v, h, s=s: (s*(.553+h), v, u), 0, .22, H/2, .19, 45, 90)     # cut ends, every way
+        lay_face(55, lambda u, v, h, s=s: (u, v, s*(D/2-.014+h)), 0, .48, H/2, .19, 85, 35)  # front and back, upright
+        lay_face(40, lambda u, v, h, s=s: (s*(.553+h), v, u), 0, .22, H/2, .19, 45, 90)     # cut ends, every way
     # thick loose straws and tufts along the edges
     edges = []
     for sy in (.03, H-.03):
@@ -197,7 +208,7 @@ def snowman():
             th, ph = rg.uniform(0, 360), rg.uniform(-55, 65)
             d = (cs(ph)*cs(th), sn(ph), cs(ph)*sn(th))
             s = r*rg.uniform(.55, .85)
-            kids.append(oval(f"lump{i}", [c[j]+d[j]*(r*1.02-s/2) for j in range(3)], s, s*.85, s, SN, blend=r*.16))
+            kids.append(oval(f"lump{i}", [c[j]+d[j]*(r*1.0-s/2) for j in range(3)], s, s*.85, s, SN, blend=r*.16))
         for i in range(5):
             th, ph = rg.uniform(120, 420), rg.uniform(-20, 70)
             if 40 < th % 360 < 140: th += 130
@@ -216,6 +227,7 @@ def snowman():
         rg = random.Random(seed)
         return grp(n, [box("a", [0, 0, 0], [s, s*.9, s*.8], COAL, round=.08, rotate=[rg.uniform(-25, 25), rg.uniform(-25, 25), rg.uniform(0, 80)]),
                        box("b", [0, 0, 0], [s*.95, s*.95, s], COAL, mode="intersect", rotate=[45+rg.uniform(-10, 10), rg.uniform(20, 50), 20]),
+                       ball("round", [0, 0, 0], s*1.08, COAL, mode="intersect"),
                        box("facet", [s*.45, s*.4, s*.4], [s*.5]*3, "#343941", mode="sub", rotate=[30, 40, 45])], at=P(*at))
     coals = [coal("eye_l", onball(b3, R3, -.062, 1.19, -.008), .05, 1), coal("eye_r", onball(b3, R3, .062, 1.19, -.008), .047, 2)]
     for i, (x, y) in enumerate([(-.08, 1.098), (-.043, 1.072), (0, 1.062), (.043, 1.072), (.08, 1.099)]):
@@ -262,7 +274,7 @@ def snowman():
              arm("twig_r1", [(.40, .86, .012, .014), (.45, .95, .0, .011), (.50, 1.0, -.012, .008)]),
              arm("twig_r2", [(.47, .888, .028, .012), (.54, .865, .04, .010), (.585, .86, .05, .008)])]
     tg = meta(DIRS["snowman"])
-    tg["sockets"] = {"head": {"takes": "head", "at": [0, 1.245, .005], "size": .34}}
+    tg["sockets"] = {"head": {"takes": "head", "at": [0, 1.245, .005], "size": .32}}
     return out("Three packed, dented snowballs sunk into one another, faceted coal, crooked carrot, ribbed scarf with knot and fringe, forked stick arms.", tg,
                [L("Snow", snow, .75), L("Coal", coals, .55), L("Vegetable_nose", nose, .7), L("Cloth_scarf", scarf, .9), L("Wood_arms", arms, .9)])
 
@@ -495,16 +507,16 @@ def lipstick():
 def ketchup_bottle():
     RD, RDD, WH, WHD, LB, LBD, GR, TOM = "#c51f1c", "#8d1210", "#f4f1ea", "#cfcabd", "#f6ecd2", "#d9c9a0", "#3f8a35", "#e0342a"
     def oval_clip(n, a, b, c, grow=0): return S("cylinder", n, [0, .12, 0], [2*a+grow, .4, 2*b+grow], c, mode="intersect")
-    prof = [(.026, -.093), (.036, -.090), (.040, -.078), (.0385, -.045), (.0345, -.015), (.038, .020), (.044, .048), (.043, .062), (.034, .076), (.020, .086), (.017, .098)]
-    body = [grp("squeeze", [lx("form", (0, .093, 0), prof, RD), oval_clip("flat", .0445, .030, RD)]),
+    prof = [(.027, -.093), (.033, -.090), (.0355, -.078), (.0345, -.048), (.0355, -.015), (.041, .022), (.047, .050), (.046, .065), (.037, .078), (.022, .087), (.017, .098)]
+    body = [grp("squeeze", [lx("form", (0, .093, 0), prof, RD), oval_clip("flat", .048, .030, RD)]),
             cyly("neck", .180, .200, .0165, RD),
-            cyly("dent", -.02, .006, .022, RDD, mode="sub", round=.4), ring("foot_groove", .009, .012, .08, .0355, RDD, mode="sub"),
+            cyly("dent", -.001, .006, .022, RDD, mode="sub", round=.4), ring("foot_groove", .009, .012, .08, .0355, RDD, mode="sub"),
             grp("shoulder_line", [ring("g", .1605, .163, .09, .0335, RDD)], mode="sub")]
     # label: a plain shield on the flat front, and one on the back
     def lab_shape(n, z0, z1, c, grow=0, **k):
         return grp(n, [bx("sq", -.026-grow, .026+grow, .098, .140+grow, z0, z1, c, round=.12), S("cylinder", "lower", [0, .100, (z0+z1)/2], [.052+2*grow, z1-z0, .034+2*grow], c, axis="z")], **k)
     def skin(n, grow, inner, c, y0, y1):
-        return [lx("form", (0, .093, 0), [(r+grow, y) for r, y in prof], c), oval_clip("flat", .0445+grow, .030+grow, c)]
+        return [lx("form", (0, .093, 0), [(r+grow, y) for r, y in prof], c), oval_clip("flat", .048+grow, .030+grow, c)]
     front = grp("front", skin("o", .0016, 0, LB, 0, 1) + [lab_shape("shape", 0, .2, LB, mode="intersect")])
     back = grp("back", skin("o", .0016, 0, LB, 0, 1) + [bx("shape", -.024, .024, .100, .142, -.2, 0, LB, mode="intersect", round=.2)])
     border = grp("border", skin("o", .0024, 0, LBD, 0, 1) + [lab_shape("shape", 0, .2, LBD, mode="intersect"), lab_shape("in", -.3, .3, LBD, grow=-.0028, mode="sub")])
@@ -515,8 +527,8 @@ def ketchup_bottle():
     cap = [cyly("collar", .197, .218, .0215, WH, round=.15),
            grp("ribs", [box("rib", [0, 0, 0], [.0028, .017, .003], WHD, round=.3, rotate=[0, 90, 0])], at=[0, .2063, 0], repeat=rad(30, .0216), mode="sub"),
            lx("shoulder", (0, .224, 0), [(.0195, -.007), (.017, -.002), (.0115, .002), (.0095, .007)], WH),
-           lx("nozzle", (0, .244, 0), [(.0100, -.015), (.0075, -.004), (.0058, .012), (.0052, .016)], WH),
-           cyly("hole", .245, .29, .0026, "#8d1210", mode="sub")]
+           lx("nozzle", (0, .238, 0), [(.0100, -.009), (.0075, -.002), (.0058, .007), (.0052, .010)], WH),
+           cyly("hole", .235, .249, .0026, "#8d1210", mode="sub")]
     tg = meta(DIRS["ketchup_bottle"])
     tg["layers"]["Plastic"]["hollow"] = True
     return out("Squeeze bottle of ketchup: flattened waisted body with foot dent, ribbed white collar and nozzle, shield label with a tomato in relief.", tg,
@@ -528,16 +540,16 @@ def mustard_bottle():
     Y, YD, YC = "#efbc12", "#b98a05", "#f6cc2e"
     prof = [(.028, -.085), (.038, -.082), (.043, -.070), (.042, -.045), (.031, -.012), (.0315, .002), (.040, .028), (.0425, .046), (.038, .062), (.027, .076), (.018, .085)]
     body = [lx("form", (0, .085, 0), prof, Y), cyly("neck", .166, .184, .018, Y),
-            cyly("dent", -.02, .007, .026, YD, mode="sub", round=.4), ring("foot_groove", .010, .0135, .08, .0385, YD, mode="sub"),
+            cyly("dent", -.001, .007, .026, YD, mode="sub", round=.4), ring("foot_groove", .010, .0135, .08, .0385, YD, mode="sub"),
             ring("shoulder_line", .146, .1485, .09, .0335, YD, mode="sub"),
             # a plain raised oval where a label goes
-            grp("badge", [lx("s", (0, .085, 0), [(r+.0015, y) for r, y in prof], YC), S("cylinder", "o", [0, .122, .1], [.044, .2, .038], YC, axis="z", mode="intersect")])]
+            grp("badge", [lx("s", (0, .085, 0), [(r+.0025, y) for r, y in prof], YC), S("cylinder", "o", [0, .122, .1], [.044, .2, .038], YC, axis="z", mode="intersect")])]
     cap = [cyly("collar", .180, .204, .025, YC, round=.15),
            grp("ribs", [box("rib", [0, 0, 0], [.003, .019, .0032], YD, round=.3, rotate=[0, 90, 0])], at=[0, .1915, 0], repeat=rad(34, .0251), mode="sub"),
            cyly("step", .202, .210, .019, YC, round=.3),
            lx("cone", (0, .237, 0), [(.0165, -.029), (.0135, -.018), (.0085, .006), (.0062, .022), (.0060, .029)], YC),
            cyly("tip_ring", .2585, .2655, .0078, YC, round=.3),
-           cyly("hole", .25, .30, .0032, "#8a6300", mode="sub")]
+           cyly("hole", .25, .267, .0032, "#8a6300", mode="sub")]
     tg = meta(DIRS["mustard_bottle"])
     tg["layers"]["Plastic"]["hollow"] = True
     return out("Round hourglass mustard squeeze bottle with foot dent, ribbed collar and tall pointed nozzle.", tg, [L("Plastic", body, .28), L("Plastic_cap", cap, .3)])
@@ -551,12 +563,12 @@ def jam():
     glass = [lx("foot", (0, .0085, 0), [(.037, -.0085), (.0435, -.0065), (.0462, .0), (.0462, .0085)], GL),
              lx("shoulder", (0, .0885, 0), [(.0462, -.0085), (.0455, -.002), (.040, .006), (.0355, .011), (.0355, .019)], GL),
              cyly("neck", .104, .118, .0352, GL), torus("thread", (0, .1085, 0), .0352, .0022, GL),
-             cyly("punt", -.01, .004, .03, GLD, mode="sub", round=.5)]
+             cyly("punt", -.001, .004, .03, GLD, mode="sub", round=.5)]
     food = [lx("jam", (0, .048, 0), [(.0445, -.034), (.0452, -.028), (.0452, .030), (.0445, .034)], JM)]
     for i in range(46):
         a, y = rnd.uniform(0, 360), rnd.uniform(.022, .076)
         s = rnd.uniform(.007, .014)
-        food.append(oval(f"piece{i}", (.0442*cs(a), y, .0442*sn(a)), s, s*rnd.uniform(.6, .9), s, [FR, FR2, JMD][i % 3], blend=.0015, rotate=[0, -a, rnd.uniform(-40, 40)]))
+        food.append(oval(f"piece{i}", ((.0464-s*.3)*cs(a), y, (.0464-s*.3)*sn(a)), s*.6, s*rnd.uniform(.6, .9), s, [FR, FR2, JMD][i % 3], blend=.0015, rotate=[0, -a, rnd.uniform(-40, 40)]))
     # label with a strawberry in relief
     paper = [grp("label", [cyly("o", .027, .072, .0474, LB), cyly("i", .0, .1, .044, LB, mode="sub"), S("cylinder", "cut", [0, .0495, .05], [.062, .1, .047], LB, axis="z", mode="intersect")]),
              grp("label_edge", [cyly("o", .02, .08, .0479, LBD), cyly("i", .0, .1, .046, LBD, mode="sub"), S("cylinder", "cut", [0, .0495, .05], [.062, .1, .047], LBD, axis="z", mode="intersect"),
@@ -615,13 +627,13 @@ def milkshake():
              cyly("stem", .018, .040, .0125, GL), oval("knop", (0, .029, 0), .034, .013, .034, GL),
              lx("cup_base", (0, .046, 0), [(.012, -.011), (.024, -.005), (.031, .004), (.033, .011)], GL),
              ring("lip", .192, .202, .0535, .0462, GL, rd=.45),
-             cyly("under", -.01, .003, .031, GLD, mode="sub", round=.5)]
+             cyly("under", -.001, .003, .031, GLD, mode="sub", round=.5)]
     shake = [grp("body", [lx("s", (0, .126, 0), [(.0325, -.071), (.035, -.05), (.0415, .0), (.0492, .066), (.050, .071)], PK),
                           grp("flutes", [rod("f", (.0405, .058, 0), (.0565, .178, 0), .0058, PKD)], repeat=rad(14, 0), mode="sub", blend=.002)])]
     flutes = []
     for i in range(14):
         a = 360*i/14
-        flutes.append(rod(f"f{i}", (.0398*cs(a), .060, .0398*sn(a)), (.0545*cs(a), .174, .0545*sn(a)), .0062, PKD, mode="sub", blend=.002))
+        flutes.append(rod(f"f{i}", (.0372*cs(a), .062, .0372*sn(a)), (.0522*cs(a), .180, .0522*sn(a)), .0065, PKD, mode="sub", blend=.002))
     shake[0]["children"][1:] = flutes
     shake += [cyly("neck", .185, .196, .0462, PK)]
     # cream: a dome with a swirled ridge wound up to a curled tip
