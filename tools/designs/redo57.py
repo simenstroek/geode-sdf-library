@@ -229,7 +229,7 @@ def bib():
     rows = [(-.3, 2.20, 1.30, -1.16), (.8, 2.18, 1.30, -1.27), (1.8, 2.16, 1.30, -1.33), (2.7, 2.16, 1.30, -1.38), (3.8, 2.16, 1.30, -1.46)]; form = flat("form", rows, W); F0 = Cloth(form)
     wv = waves(F0, W, ((fr, -.62, 1.5, .26, -.06, .66), (fr, .70, 1.25, .28, .05, .64)), -.3); base = [*form, *wv]; F = Cloth(base)
     # outline: a tongue with round corners below, a ring round the neck above
-    def out(e, c): return [zc("ring", 0, 2.36, 1.02+e, 1.00+e, c, 0, 3), box("mid", [0, 1.55, 0], [2*(1.15+e), 1.5, 3], c, blend=.10), zc("low", .33, .82, .82+e, .82+e, c, 0, 3, **m_), box("foot", [0, .82, 0], [.66, 2*(.82+e), 3], c)]
+    def out(e, c): return [zc("ring", 0, 2.36, 1.09+e, 1.00+e, c, 0, 3), box("mid", [0, 1.40, 0], [2*(1.15+e), 1.2, 3], c, blend=.10), zc("low", .33, .82, .82+e, .82+e, c, 0, 3, **m_), box("foot", [0, .82, 0], [.66, 2*(.82+e), 3], c)]
     hole = lambda e, c: zc("neck", 0, 2.45, .60+e, .62+e, c, 0, 9, mode="sub", blend=.02)
     q = []
     k = .44
@@ -246,11 +246,11 @@ def bib():
     inner = {**grp("behind", bigger(base, -t, WI)), "mode": "sub", "blend": .03}
     cloth = grp("Cloth", [grp("form", base), *q, {**grp("outline", out(0, W)), "mode": "intersect", "blend": .05}, hole(0, W), inner])
     # binding: a tape folded over the edge all the way round, stitched
-    E1 = [(.0, .0)]; th = lambda a: math.radians(a); edge = [(.33+.82*math.sin(th(a)), .82-.82*math.cos(th(a))) for a in np.linspace(0, 90, 7)]+[(1.15, 1.2), (1.15, 1.6), (1.13, 1.88), (1.05, 2.08)]+[(1.02*math.cos(th(a)), 2.36+1.00*math.sin(th(a))) for a in (0, 15, 30, 45, 60, 75, 90)]
+    E1 = [(.0, .0)]; th = lambda a: math.radians(a); edge = [(.33+.82*math.sin(th(a)), .82-.82*math.cos(th(a))) for a in np.linspace(0, 90, 7)]+[(1.15, 1.2), (1.15, 1.65), (1.14, 1.95)]+[(1.09*math.cos(th(a)), 2.36+1.00*math.sin(th(a))) for a in (0, 15, 30, 45, 60, 75, 90)]
     loop = [(0, .0)]+edge+[(-x, y) for x, y in edge[::-1][1:]]+[(0, .0)]; mid = lambda pts, l=-t/2: F.at(fr, pts, l)[0]
     neck = [(.60*math.sin(a), 2.45-.62*math.cos(a)) for a in np.radians(np.linspace(0, 360, 21))]; bd = []
     for n, pts in (("edge", loop), ("neck", neck)):
-        P_ = mid(pts); bd.append(spl(n, [(*p, .098) for p in P_], B))
+        P_ = mid(pts); bd.append(spl(n, [(*p, .106) for p in P_], B))
         s_ = -1 if n == "neck" else 1; c_ = V(0, 1.4 if n == "edge" else 2.45); ins = [(x-(x-c_[0])*.0, y) for x, y in pts]
     Fb = lambda pts, l: F.at(fr, pts, l)[0]
     # appliqued duckling, the plain form's surface a little proud, so the patch lies smooth over the quilting
@@ -289,7 +289,7 @@ def handbag():
     # piping where the sheets are sewn to the gussets
     pipe = []
     for v, nm in ((fr, "f"), (bk, "b")):
-        up_ = [(1.505, 2.24), (1.525, 1.95), (1.545, 1.5), (1.565, 1.0), (1.575, .60), (1.535, .38), (1.40, .27), (1.20, .25)]; P_ = B0.at(v, [*[(x-.045, y) for x, y in up_], *[(-(x-.045), y) for x, y in up_[::-1]]], -.012)[0]; pipe.append(spl("piping_"+nm, [(*p, .042) for p in P_], ED))
+        up_ = [(1.505, 2.24), (1.525, 1.95), (1.545, 1.5), (1.565, 1.0), (1.575, .60), (1.535, .38), (1.40, .27), (1.20, .25)]; P_ = B0.at(v, [*[(x-.085, y) for x, y in up_], *[(-(x-.085), y) for x, y in up_[::-1]]], -.012)[0]; pipe.append(spl("piping_"+nm, [(*p, .042) for p in P_], ED))
     # flap: from the back over the top and down the front, its lower edge a shallow curve
     soft = [*base, *[dict(x) for x in sag]]
     fo = lambda e: grp("flap", [grp("front", [box("b", [0, 2.0, 1.4], [2*(1.37+e), 2*(1.02+e), 3.0], CL2), zc("curve", 0, 3.02, 2.62+e, 2.06+e, CL2, 1.4, 3.2, mode="intersect", blend=.10)]), box("rear", [0, 2.7, -.9], [2*(1.37+e), 1.3+2*e, 2.04], CL2)])
@@ -359,7 +359,7 @@ def wool_hat():
     for s_ in (0, 1):       # a cable: two cords that change places, narrower as the strip narrows
         pts = []; m = 17
         for i in range(m):
-            t = i/(m-1); u = .27+(U1-.27)*t; ph = 2*math.pi*2.0*t+math.pi*s_; k = max(.30, np.interp(u, l_, c_[:, 0])/1.075); pts.append((*on(u, half*.30*math.sin(ph), .012+.040*math.cos(ph)*k), .085*k))
+            t = i/(m-1); u = .225+(U1-.225)*t; ph = 2*math.pi*2.0*t+math.pi*s_; k = max(.30, np.interp(u, l_, c_[:, 0])/1.075); pts.append((*on(u, half*.30*math.sin(ph), .012+.040*math.cos(ph)*k-.075*max(0, 1-t/.13)), .085*k*min(1, .60+3.2*t)))
         strip.append(spl(f"cable{s_}", pts, C, .02))
     for i, (a, r) in enumerate(((.62, .034), (.86, .034), (-.62, .034), (-.86, .034))): strip.append(spl(f"rib{i}", [(*on(u, half*a, .006), max(.012, r*max(.35, np.interp(u, l_, c_[:, 0])/1.075))) for u in np.linspace(U0, .95, 8)], C, .012))
     for i, a in enumerate((.48, .74, 1.0, -.48, -.74)): strip.append(spl(f"purl{i}", [(*on(u, half*a, .012), max(.010, .020*max(.5, np.interp(u, l_, c_[:, 0])/1.075))) for u in np.linspace(U0, .90, 7)], CD, .010, mode="sub"))
@@ -387,14 +387,14 @@ def top_hat():
     RB = 3.10; Y = .016      # the brim is a sheet bent round an axis that runs from front to back: low in front and behind, high at the sides
     two = lambda n, prof, c, bl=.20: [lathe(n, [0, 0, z], prof, c, blend=b) for z, b in ((oz, 0), (-oz, bl))]
     cr = [[.985, -.1], [.975, .22], [.945, .62], [.930, 1.05], [.950, 1.46], [.995, 1.82], [1.012, 1.97], [.998, 2.04], [.945, 2.075], [.6, 2.09], [0, 2.095]]
-    crown = grp("crown", [*two("wall", cr, B), ball("tip_dip", [0, 2.42, 0], [2.6, .76, 2.8], BL, mode="sub", blend=.07), box("tip_line", [0, 1.975, 0], [2.6, .008, 2.8], BD, mode="seam", blend=.014), S("cylinder", "foot", [0, Y+RB, 0], [2*RB-.03, 3.1, 2*RB-.03], B, axis="z", mode="intersect")])
+    crown = grp("crown", [*two("wall", cr, B), ball("tip_dip", [0, 2.42, 0], [2.6, .76, 2.8], BL, mode="sub", blend=.07), box("tip_line", [0, 1.975, 0], [2.6, .012, 2.8], BD, mode="seam", blend=.022), S("cylinder", "foot", [0, Y+RB, 0], [2*RB-.03, 3.1, 2*RB-.03], B, axis="z", mode="intersect")])
     bend = lambda n, r, l, c, **k: S("cylinder", n, [0, Y+RB, 0], [2*r, l, 2*r], c, axis="z", **k)
-    plate = grp("Brim", [S("cylinder", "plan", [0, .45, 0], [3.02, 1.1, 3.36], B), {**grp("sheet", [bend("o", RB, 3.5, B), bend("i", RB-.075, 3.6, B, mode="sub")]), "mode": "intersect", "blend": .015}])
+    plate = grp("Brim", [S("cylinder", "plan", [0, .45, 0], [3.02, 1.1, 3.27], B), {**grp("sheet", [bend("o", RB, 3.35, B), bend("i", RB-.075, 3.42, B, mode="sub")]), "mode": "intersect", "blend": .015}])
     yb = lambda x, r=RB: Y+RB-math.sqrt(r*r-x*x)
     # rolled edge: bound in silk, curled up and in at the sides
     edge = []
     for a in np.linspace(0, 2*math.pi, 25):
-        s_ = abs(math.sin(a))**2.2; x, z = (1.500-.02*s_)*math.sin(a), 1.675*math.cos(a); y = yb(x)+.036; k_ = .052+.050*s_; edge.append((x-math.copysign(.045*s_, x), y+.045*s_, z, k_))
+        s_ = abs(math.sin(a))**2.2; x, z = (1.500-.02*s_)*math.sin(a), 1.630*math.cos(a); y = yb(x)+.036; k_ = .052+.050*s_; edge.append((x-math.copysign(.045*s_, x), y+.045*s_, z, k_))
     # band of red silk that follows the brim, in two soft pleats, and a flat bow at the side
     cg = lambda e, c: two("skin", [[r+e, y] for r, y in cr[:6]], c)
     zone = lambda y0, y1, c: grp("zone", [bend("low", RB-.075-y0, 3.1, c), bend("high", RB-.075-y1, 3.3, c, mode="sub"), box("half", [0, .60, 0], [2.5, 1.4, 2.8], c, mode="intersect")])
