@@ -470,7 +470,7 @@ def sandwich():
     # ham: thin folded sheets doubled over at the front
     PINK, PINK2 = "#ee9391", "#f7b2aa"
     ham = [tri("ham_core", -.35, 2.0, 2.62, PINK, .5)]
-    for i, (x, w, y, out, tilt, yaw) in enumerate(((-3.9, 3.2, 2.34, .28, 5, -6), (-.8, 3.5, 2.22, .50, -4, 4), (2.4, 3.0, 2.42, .22, 6, -5), (4.6, 2.0, 2.25, .10, -7, 9))):
+    for i, (x, w, y, out, tilt, yaw) in enumerate(((-3.9, 3.2, 2.30, .12, 5, -6), (-.8, 3.5, 2.20, .28, -4, 4), (2.4, 3.0, 2.34, .08, 6, -5), (4.6, 2.0, 2.25, .04, -7, 9))):
         c = PINK2 if i % 2 else PINK
         ham.append(grp(f"fold{i}", [cx("roll", [0, 0, 0], .42, w, c, .45), sub(cx("in", [0, 0, -.14], .21, w+1, "#d87476", .2)), bx("flap_top", [0, .30, -1.0], [w, .22, 2.0], c, .5), bx("flap_low", [.15, -.30, -1.0], [w*.96, .22, 2.0], c, .5)],
                        at=[x, y, Z+out-.35], rotate=[0, yaw, tilt]))
@@ -478,11 +478,11 @@ def sandwich():
     # cheese: a slice with a corner hanging out over the front and one at the side
     CH = "#ffc52e"
     cheese = [tri("sheet", -.15, 2.68, 3.08, CH, .2),
-              grp("corner", [bx("flat", [0, 0, 0], [2.9, .46, 2.9], CH, .4, rotate=[0, 45, 0]), cut(bx("half", [0, 0, 1.6], [8, 2, 3.2], CH), blend=.2)], at=[-2.1, 2.84, Z-.15], rotate=[44, -5, 4]),
-              grp("corner_r", [bx("flat", [0, 0, 0], [2.3, .46, 2.3], CH, .4, rotate=[0, 45, 0]), cut(bx("half", [0, 0, 1.4], [8, 2, 2.8], CH), blend=.2)], at=[3.5, 2.84, Z-.3], rotate=[36, 16, -6])]
+              grp("corner", [bx("flat", [0, 0, 0], [2.9, .46, 2.9], CH, .4, rotate=[0, 45, 0]), cut(bx("half", [0, 0, 1.6], [8, 2, 3.2], CH), blend=.2)], at=[-2.1, 2.88, Z+.02], rotate=[38, -5, 4]),
+              grp("corner_r", [bx("flat", [0, 0, 0], [2.3, .46, 2.3], CH, .4, rotate=[0, 45, 0]), cut(bx("half", [0, 0, 1.4], [8, 2, 2.8], CH), blend=.2)], at=[3.5, 2.88, Z-.12], rotate=[36, 16, -6])]
     # tomato slices, flat rounds lying in the filling and showing their faces at the edges
     TOM, TOM2, SEED = "#e0342a", "#f4705a", "#f7d28a"
-    tom = [tri("tom_core", -.9, 3.0, 4.2, "#b9261f", .25)]
+    tom = [tri("tom_core", -1.7, 3.0, 4.2, "#b9261f", .25)]
     for i, (x, z, rr, y, tx, tz) in enumerate(((-3.1, 1.75, 1.95, 3.58, 6, -4), (.55, 2.2, 2.05, 3.74, 9, 3), (3.5, 1.3, 1.8, 3.55, 4, 7), (-.4, -.6, 1.6, 3.55, -3, -2))):
         k = [cy("skin", [0, 0, 0], rr, .66, TOM, .45), sub(cy("face", [0, .42, 0], rr-.28, .30, TOM2, .2)), cy("flesh", [0, .2, 0], rr-.33, .14, TOM2, .3), cy("core", [0, .24, 0], rr*.2, .14, "#f8a58a", .5),
              radial("pockets", [el("pocket", [rr*.5, 0, 0], [rr*.42, .2, rr*.58], "#c92a22"), el("seed", [rr*.55, .08, .12], [.22, .14, .16], SEED), el("seed2", [rr*.45, .08, -.2], [.2, .13, .15], SEED)], [0, .27, 0], 5, "y")]
@@ -644,10 +644,10 @@ def hotel():
     def mansard(n, c):
         t = 26
         return grp(n, [bx("block", [0, y0+MH/2, 0], [W+.1, MH, D+.1], c),
-                       sub(bx("sf", [0, y0+MH/2, D/2+.05+.55], [20, 3.2, 1.1], c, rotate=[-t, 0, 0])), sub(bx("sb", [0, y0+MH/2, -D/2-.05-.55], [20, 3.2, 1.1], c, rotate=[t, 0, 0])),
-                       sub(bx("sr", [W/2+.05+.55, y0+MH/2, 0], [1.1, 3.2, 20], c, rotate=[0, 0, t])), sub(bx("sl", [-W/2-.05-.55, y0+MH/2, 0], [1.1, 3.2, 20], c, rotate=[0, 0, -t]))])
+                       sub(bx("sf", [0, y0+MH/2, D/2+.17], [20, 3.2, 1.1], c, rotate=[-t, 0, 0])), sub(bx("sb", [0, y0+MH/2, -D/2-.17], [20, 3.2, 1.1], c, rotate=[t, 0, 0])),
+                       sub(bx("sr", [W/2+.17, y0+MH/2, 0], [1.1, 3.2, 20], c, rotate=[0, 0, t])), sub(bx("sl", [-W/2-.17, y0+MH/2, 0], [1.1, 3.2, 20], c, rotate=[0, 0, -t]))])
     con += [mansard("roof", SL), bx("slates", [0, y0+MH/2, 0], [20, .025, 20], SL2, mode="seam", blend=.05, repeat=lin(1, 6, 1, 0, .26, 0))]
-    con += [grp("roof_edge", [bx("o", [0, 0, 0], [W-.55, .18, D-.55], ST, .15), sub(bx("i", [0, .14, 0], [W-1.0, .18, D-1.0], SL2))], at=[0, y0+MH+.02, 0])]
+    con += [grp("roof_edge", [bx("o", [0, 0, 0], [W-1.45, .18, D-1.45], ST, .15), sub(bx("i", [0, .14, 0], [W-1.9, .18, D-1.9], SL2))], at=[0, y0+MH+.02, 0])]
     for q, yaw, o, xs in sides:
         dk = [bx("cheek", [0, .66, -.36], [.82, .92, .62], FR), cz("arch_top", [0, 1.12, -.36], .41, .62, FR), cz("hood", [0, 1.12, -.33], .52, .66, ST), sub(cz("hood_in", [0, 1.12, -.33], .41, 1, ST)),
               cut(bx("above", [0, 1.62, -.4], [1.4, 1.02, 1.2], ST)) ] if False else [
@@ -685,6 +685,113 @@ def hotel():
     tg = T("hotel", ["inn", "motel"], {"Plaster": {"material": "plaster", "hollow": True}, "Concrete": "concrete", "Lumber": "lumber", "Clear_glass": "clear_glass", "Brass": "brass", "Cloth": "cloth", "Steel_sign": "steel"}, setting=["town"])
     return "everyday/architecture/buildings/hotel", "Tall cream hotel: arched ground floor, four storeys of framed windows, balconies with iron railings, cornice with dentils, slate mansard with dormers, green canopy and red carpet, a big bed sign on the roof.", tg, [
         lay("Plaster", pl, .85), lay("Concrete", con, .75), lay("Lumber", lum, .6), lay("Clear_glass", gls, .08, .2), lay("Brass", brs, .3, .8), lay("Cloth", clo, .9), lay("Steel_sign", stl, .45, .5)]
+
+
+# ================================================================ passenger jet (metres), nose to +z
+def planes(n, p, nr, c, blend=0, **k):
+    """Half space behind the plane through p with outward normal nr."""
+    nr = unit(nr); M = basis(nr, (0, 0, 1) if abs(nr[2]) < .9 else (0, 1, 0)); return box(n, R(V(p)-nr*4), [8, 8, 8], c, rotate=euler(M), mode="intersect", blend=blend, **k)
+def wing(n, rf, rb, tf, tb, th_r, th_t, c, lead=None):
+    """A flying surface in the x-z plane (span +x): root leading/trailing and tip leading/trailing points (x, y, z). Airfoil: round nose, fullest a third back, sharp tail."""
+    rf, rb, tf, tb = map(V, (rf, rb, tf, tb))
+    mr = rf+(rb-rf)*.33; mt = tf+(tb-tf)*.33
+    def pl(nm, a, b, d, up):
+        nr = unit(np.cross(b-a, d-a)); nr = nr if nr[1]*up > 0 else -nr; return planes(nm, a, nr, c, .012)
+    y = np.array([0, 1, 0.])
+    lo_x, hi_x = min(rf[0], rb[0]), max(tf[0], tb[0])
+    zs = [rf[2], rb[2], tf[2], tb[2]]; ys = [rf[1], tf[1]]
+    slab = bx("slab", [(lo_x+hi_x)/2, (min(ys)+max(ys))/2, (max(zs)+min(zs))/2], [hi_x-lo_x, abs(ys[1]-ys[0])+th_r*2, max(zs)-min(zs)+.02], c)
+    nle = V(tf[2]-rf[2], 0, rf[0]-tf[0]); nle = nle if nle[2] > 0 else -nle
+    nte = V(tb[2]-rb[2], 0, rb[0]-tb[0]); nte = nte if nte[2] < 0 else -nte
+    k = [slab, planes("le", rf, nle, c, .03), planes("te", rb, nte, c), planes("tip", tf, (1, 0, 0), c, .02),
+         pl("up_front", rf+y*th_r*.22, mr+y*th_r*.62, tf+y*th_t*.22, 1), pl("up_back", mr+y*th_r*.62, rb+y*.006, mt+y*th_t*.62, 1),
+         pl("dn_front", rf-y*th_r*.18, mr-y*th_r*.38, tf-y*th_t*.18, -1), pl("dn_back", mr-y*th_r*.38, rb-y*.006, mt-y*th_t*.38, -1)]
+    return grp(n, k)
+
+@piece
+def jet():
+    WH, BL, BL2, GR, GR2, DKG, MET, GL, TYRE, RIM = "#eef1f4", "#2668b8", "#1b4c8c", "#c4ccd4", "#9aa4ae", "#23272d", "#b4bcc4", "#3c5f7c", "#2b2d31", "#d3d9de"
+    Y = 1.12
+    FUS = [(-2.45, .24), (-2.0, .36), (-1.35, .47), (-.5, .53), (.6, .54), (1.4, .53), (2.0, .485), (2.45, .39), (2.8, .27), (3.02, .16), (3.14, .07), (3.18, 0)]
+    def fus(n, off, c):
+        mid = (FUS[0][0]+FUS[-1][0])/2
+        return lathe(n, [0, Y, mid], [[round(max(0, r+off) if r > 0 else 0, 4), round(z-mid+(max(off, -.03) if z == FUS[-1][0] else 0), 4)] for z, r in FUS], c, rotate=[90, 0, 0])
+    body = [fus("fuselage", 0, WH)]
+    # tail cone sweeping up
+    body += [tube("tailcone", [(0, Y, -1.9, .36), (0, Y+.10, -2.45, .26), (0, Y+.22, -2.95, .13), (0, Y+.27, -3.12, .06)], WH, .1)]
+    body += [el("apu", [0, Y+.27, -3.14], [.09, .09, .1], DKG)]
+    body = [grp("hull", body)]
+    # windows: recess, frame ring proud, glass within
+    WZ = [1.45-.29*i for i in range(9)]; wy = Y+.13; xs = math.sqrt(.54**2-.13**2)
+    def oval(n, x, r_y, r_z, th, c, **k): return S("cylinder", n, [x, wy, 0], [2*r_y, th, 2*r_z], c, axis="x", **k)
+    frames = []; glass = []
+    for i, z in enumerate(WZ):
+        body.append(grp(f"win_cut{i}", [bx("hole", [xs, wy, z], [.18, .2, .145], DKG, .9)], mode="sub", mirror="x"))
+        frames.append(grp(f"win_frame{i}", [bx("o", [0, 0, 0], [.075, .255, .2], MET, .95), sub(bx("i", [0, 0, 0], [.4, .19, .135], DKG, .95))], at=[xs-.012, wy, z], rotate=[0, 0, 13]))
+        glass.append(bx(f"win{i}", [xs-.035, wy, z], [.05, .21, .15], GL, .9, rotate=[0, 0, 13]))
+    body.append(grp("frames", frames, mirror="x"))
+    # door outline, cheat line, panel joints
+    body += [bx("door", [.54, Y-.01, 1.9], [.5, .68, .34], "#8d979f", .5, mode="seam", blend=.016), bx("door_handle", [.515, Y-.02, 1.79], [.05, .04, .1], MET, .4)]
+    for z in (-1.55, 2.3): body.append(cz(f"joint{z}", [0, Y, z], 1.0, .012, "#a9b2bb", mode="seam", blend=.012))
+    stripe = grp("stripe", [fus("shell", .006, BL), sub(fus("inner", -.05, BL)), cut(bx("band", [0, Y-.095, .1], [2, .085, 4.6], BL, rotate=[0, 0, 0]))])
+    belly = grp("stripe2", [fus("shell2", .005, BL2), sub(fus("inner2", -.05, BL2)), cut(bx("band2", [0, Y-.165, -.15], [2, .03, 4.3], BL2))])
+    body += [stripe, belly]
+    # belly fairing where the wing goes through
+    body += [el("fairing", [0, Y-.38, -.05], [.86, .42, 2.1], WH, blend=.06)]
+    # cockpit: glass panes wrapping the nose
+    def pane_zone(c): return [grp("zone", [bx("band", [0, Y+.30, 2.45], [2, .27, .62], c, .05, rotate=[24, 0, 0]),
+                                           sub(bx("centre", [0, Y+.3, 2.5], [.05, 1, 1.2], c)), sub(bx("post", [.27, Y+.3, 2.42], [.045, 1, 1.0], c, rotate=[0, -8, 0], mirror="x"))], mode="intersect")]
+    body += [grp("cockpit_cut", [grp("s", [fus("o", .1, DKG), sub(fus("i", -.035, DKG)), *pane_zone(DKG)])], mode="sub")]
+    glass_front = grp("cockpit", [fus("o", .004, "#2d4a66"), sub(fus("i", -.04, "#2d4a66")), *pane_zone("#2d4a66")])
+    # fin (built flat, stood up) and the T tailplane
+    fin = grp("fin", [wing("fin_w", (0, 0, .62), (0, 0, -.42), (1.45, 0, -.55), (1.45, 0, -1.05), .15, .10, BL)], at=[0, Y+.30, -2.12], rotate=[0, 0, 90])
+    ty = Y+1.74
+    tail = [grp("tailplane", [wing("tp", (0, ty, -2.62), (0, ty, -3.14), (1.2, ty+.02, -3.12), (1.2, ty+.02, -3.4), .09, .05, BL)], mirror="x"),
+            el("bullet", [0, ty, -2.93], [.2, .17, .9], WH), tube("fin_root", [(0, Y+.40, -1.25, .05), (0, Y+.52, -1.72, .07)], BL, .08)]
+    body += [fin, *tail]
+    # engines: hollow nacelles on pylons at the back
+    ex, ey, ez = .90, Y+.24, -1.62
+    def lz(n, prof, c, z=0, **k):
+        mid = (prof[0][1]+prof[-1][1])/2; return lathe(n, [0, 0, z+mid], [[r, round(h-mid, 4)] for r, h in prof], c, rotate=[90, 0, 0], **k)
+    nac = [lz("shell", [(.17, -.60), (.245, -.42), (.30, -.05), (.315, .22), (.31, .42), (.285, .52)], WH),
+           sub(lz("intake", [(.14, -.02), (.20, .12), (.225, .42), (.262, .60)], "#3b434c")),
+           sub(lz("nozzle", [(.14, -.75), (.12, -.4)], "#3b434c"))]
+    ring_ = [grp("lip", [cz("o", [0, 0, .50], .298, .07, MET, .5), sub(cz("i", [0, 0, .50], .248, .2, MET))]), grp("aft", [cz("o", [0, 0, -.60], .182, .1, "#6e767e", .2), sub(cz("i", [0, 0, -.60], .135, .3, DKG))])]
+    fan = [cz("disc", [0, 0, .05], .21, .06, "#4a525b"), radial("blades", [bx("blade", [.12, 0, 0], [.17, .045, .05], "#9aa3ad", .3, rotate=[28, 0, 0])], [0, 0, .11], 14),
+           lz("spinner", [(.08, .08), (.06, .18), (0, .28)], "#e8ecef"), cz("core", [0, 0, -.45], .09, .25, "#565e66")]
+    band_ = grp("band", [cz("o", [0, 0, .28], .322, .12, BL), sub(cz("i", [0, 0, .28], .29, .3, BL))])
+    engines = grp("engines", [grp("engine", [grp("can", nac), *ring_, *fan, band_], at=[ex, ey, ez]), aimed("pylon", (.40, Y+.14, ez-.06), (ex-.22, ey, ez-.06), (0, 0, 1), .10, .62, WH, round=.4)], mirror="x")
+    body += [engines]
+    # wings: swept, with dihedral, tip fences, flap joints
+    wy0 = Y-.34
+    wr = [wing("main", (.2, wy0, .80), (.2, wy0, -.56), (2.98, wy0+.24, -.78), (2.98, wy0+.24, -1.20), .19, .065, GR)]
+    wr += [bx("flap_line", [1.35, wy0+.12, -.66], [2.1, .9, .014], GR2, mode="seam", blend=.014, rotate=[0, 10.5, 0]), bx("flap_end", [1.55, wy0+.12, -.75], [.014, .9, .45], GR2, mode="seam", blend=.012),
+           bx("aileron_end", [2.75, wy0+.2, -1.02], [.014, .9, .35], GR2, mode="seam", blend=.012)]
+    wr += [grp("winglet", [wing("wl", (0, 0, .22), (0, 0, -.20), (.42, 0, -.16), (.42, 0, -.34), .05, .03, BL)], at=[2.93, wy0+.235, -.98], rotate=[0, 0, 74]),
+           el("tipfair", [2.97, wy0+.24, -.98], [.09, .06, .46], MET)]
+    wr += [tube(f"flaptrack{i}", [(x, wy0-.04+x*.085, -.22-x*.16, .045), (x, wy0-.07+x*.085, -.50-x*.17, .055), (x, wy0-.02+x*.085, -.76-x*.19, .02)], WH, .02) for i, x in enumerate((.95, 1.75))]
+    wings = [grp("wings", wr, mirror="x")]
+    # landing gear (fixed struts and doors in the airframe), wheels apart
+    gear = [rod("nose_leg", (0, Y-.40, 1.72), (0, .42, 1.70), .045, MET, round=.3), rod("nose_piston", (0, .5, 1.70), (0, .30, 1.70), .03, "#e3e8ec"),
+            bx("nose_yoke", [0, .40, 1.70], [.20, .07, .09], MET, .3), bx("nose_fork", [.085, .31, 1.70], [.035, .22, .08], MET, .3, mirror="x"), rod("nose_axle", (-.11, .25, 1.70), (.11, .25, 1.70), .028, DKG),
+            bx("nose_door", [.17, .56, 1.86], [.03, .34, .34], WH, .1, rotate=[0, 0, 8], mirror="x"), rod("drag", (0, .68, 1.70), (0, Y-.42, 2.0), .025, MET),
+            grp("main_leg", [rod("leg", (.44, Y-.32, -.40), (.47, .26, -.40), .05, MET, round=.3), rod("axle", (.45, .25, -.40), (.62, .25, -.40), .032, DKG), rod("brace", (.46, .52, -.40), (.22, Y-.40, -.40), .028, MET),
+                             bx("door", [.40, .66, -.40], [.035, .46, .42], WH, .12, rotate=[0, 0, -10]), bx("link", [.45, .39, -.51], [.04, .16, .12], MET, .3)], mirror="x")]
+    body = [grp("airframe", body), *gear]
+    def wheel(i, x, y, z, rr, w, side):
+        tyre = grp("tyre", [cx("o", [0, 0, 0], rr, w, TYRE, .65), sub(cx("bore", [0, 0, 0], rr*.6, 1, "#1d1f22")), cx("tread", [0, 0, 0], rr*1.2, .016, "#17181a", mode="seam", blend=.012)], at=[x, y, z])
+        hub = [cx("barrel", [0, 0, 0], rr*.62, w*.74, RIM, .1), sub(cx("dish", [side*w*.42, 0, 0], rr*.46, w*.3, "#aab2b9")), cx("boss", [side*w*.28, 0, 0], rr*.2, w*.34, RIM, .4)]
+        hub += [radial("nuts", [cy("nut", [0, 0, 0], .012, .02, DKG)], [side*w*.27, 0, 0], 6, "x", rr*.31)] if False else [grp("nuts", [el("nut", [0, 0, 0], [.035, .035, .035], "#6d757d")], at=[side*w*.29, 0, 0], repeat=rad(5, rr*.32, "x"))]
+        return lay(f"Rubber_wheel_{i}", [tyre], .85), lay(f"Steel_wheel_{i}", [grp("hub", hub, at=[x, y, z])], .35, .7)
+    wl = []; 
+    for i, (x, z, side) in enumerate(((0, 1.70, 1), (.6, -.40, 1), (-.6, -.40, -1)), 1): wl += wheel(i, x, .25, z, .25, .15, side)
+    mats = {"Aluminium": {"material": "aluminium", "finish": ["painted"]}, "Aluminium_wings": {"material": "aluminium", "finish": ["painted"]}, "Clear_glass": "clear_glass"}
+    parts = {}
+    for i, (x, z) in enumerate(((0, 1.7), (.6, -.4), (-.6, -.4)), 1):
+        mats[f"Rubber_wheel_{i}"] = "rubber"; mats[f"Steel_wheel_{i}"] = "steel"; parts[f"wheel_{i}"] = {"layers": [f"Rubber_wheel_{i}", f"Steel_wheel_{i}"], "joint": "spin", "pivot": [x, .25, z], "axis": [1, 0, 0]}
+    tg = T("jet", ["airplane", "jet plane", "aeroplane", "passenger jet"], mats, setting=["street"], parts=parts)
+    return "vehicles/props/vehicles/jet", "Small passenger jet: one flowing fuselage with an upswept tail, swept airfoil wings with winglets, two hollow rear engines with fans, T tail, framed cabin windows, wrap-round cockpit glass, legs with doors and three wheels.", tg, [
+        lay("Aluminium", body, .32, .35), lay("Aluminium_wings", wings, .35, .4), lay("Clear_glass", [grp("cabin_glass", glass, mirror="x"), glass_front], .06, .25), *wl]
 
 
 # ---------------------------------------------------------------- write

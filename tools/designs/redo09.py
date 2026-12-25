@@ -179,7 +179,7 @@ def circus_tent():
         # wall panel, bellying between the side poles
         half = 4.3*sn(step/2); depth = .13; rs = (half*half+depth*depth)/(2*depth); q = d(mid, 4.36+rs-depth, 1.4)
         pair_w.append(grp(f"panel{k}", [lathe("cloth", [0, 0, 0], [[4.48, 0], [4.36, .5], [4.30, 1.6], [4.38, 2.82]], c),
-                                       cyl("bore", [0, 1.5, 0], 4.18, 3.4, cd, mode="sub"), cyl("belly", [q[0], 1.4, q[2]], r4(rs), 3.4, c, mode="sub"),
+                                       cyl("bore", [0, 1.5, 0], 4.18, 3.4, "#7a1d1a" if k == 0 else "#8d8778", mode="sub"), cyl("belly", [q[0], 1.4, q[2]], r4(rs), 3.4, c, mode="sub"),
                                        *wedge(a0, a1, c)]))
         # valance: a band under the eave with three scallops, the other colour
         vc = WHITE if k % 2 == 0 else RED
@@ -189,7 +189,7 @@ def circus_tent():
             a = a0+half_a*(2*j+1); w = 4.81*sn(half_a)
             band.append(grp(f"scallop{j}", [cyl("disc", [0, 0, 0], r4(w*.99), .12, vc, axis="z", round=.3)], at=P(*d(a, 4.81, 2.485)), rotate=[0, r4(a), 0]))
         pair_r.append(grp(f"valance{k}", band))
-        pair_r.append(grp(f"binding{k}", [cyl("o", [0, 2.775, 0], 4.90, .10, RED_D), cyl("i", [0, 2.775, 0], 4.62, .3, RED_D, mode="sub"), *wedge(a0, a1, RED_D)]))
+        pair_r.append(grp(f"binding{k}", [cyl("o", [0, 2.765, 0], 4.875, .075, RED_D), cyl("i", [0, 2.765, 0], 4.70, .3, RED_D, mode="sub"), *wedge(a0, a1, RED_D)]))
     roof.append(grp("gores", pair_r, repeat=rad(8, 0)))
     wall.append(grp("panels", pair_w, repeat=rad(8, 0)))
     for k in range(N):           # guy ropes and pegs, none across the door
@@ -203,15 +203,13 @@ def circus_tent():
     wall.append(poly("doorway", [(-1.65, -.1), (1.65, -.1), (1.45, 1.35), (.9, 2.1), (0, 2.66), (-.9, 2.1), (-1.45, 1.35)], 2.5, 5.2, RED_D, mode="sub"))
     # drawn-back flaps: folds that run from the peak of the door to the tie and fall to the ground
     for s in (1, -1):
-        folds = []
-        for j in range(6):
-            f = j/5; c = RED if j % 2 == 0 else WHITE
-            top = (s*(.02+.72*f), 2.68-.52*f, 4.28)
-            mid = (s*(.62+.62*f), 1.95-.55*f, 4.44+.05*(j % 2))
-            tie = (s*(1.42+.09*f), 1.04+.14*(f-.5), 4.48+.03*(j % 2))
-            low = (s*(1.30+.36*f), .55, 4.45+.09*(j % 2))
-            end = (s*(1.14+.62*f+.03*(j % 3)), .10, 4.48+.13*(j % 2))
-            folds.append(spl(f"fold{j}", [(*top, .085), (*mid, .15), (*tie, .085), (*low, .14), (*end, .12)], c, blend=.075))
+        side = lambda pts: [(s*x, y) for x, y in pts]
+        folds = [poly("upper", side([(.02, 2.70), (.80, 2.50), (1.60, 1.12), (1.34, .98)]), 4.28, 4.40, RED_D),
+                 poly("lower", side([(1.34, 1.08), (1.60, 1.08), (1.92, .02), (1.02, .02)]), 4.28, 4.40, RED_D)]
+        for j in range(4):
+            f = j/3; c = WHITE if j % 2 else RED
+            folds.append(spl(f"fold{j}", [(s*(.10+.62*f), 2.66-.14*f, 4.40, .045), (s*(.70+.55*f), 2.00-.32*f, 4.46, .085), (s*(1.38+.17*f), 1.06, 4.45, .055),
+                                        (s*(1.28+.36*f), .58, 4.45, .085), (s*(1.12+.70*f), .07, 4.46, .065)], c, blend=.012))
         flap.append(grp(f"flap{s}", folds))
         rope.append(grp(f"tieback{s}", [ring("band", .36, .25, .11, GOLD, rd=.6)], at=[s*1.46, 1.05, 4.50], rotate=[0, 0, s*14]))
         rope.append(ball(f"tassel_knot{s}", P(s*1.73, .95, 4.56), [.15, .15, .15], GOLD))
@@ -455,6 +453,310 @@ def star():
     about = "Mass: a fat five-point star, puffed to a point in the middle of each face. Cut: ten flat facets a side that meet in crisp ridges and valleys, each point turned round in one soft nose. Stands on two points."
     return about, old("star"), [L("Gold", [grp("star", arms, at=[0, r4(cy), 0])], .3, 1)]
 
+
+# ================================================================== PART TWO
+def up(x, f):
+    """The same shapes at f times the size (spline points scaled, a polygon's side count kept)."""
+    if isinstance(x, list): return [up(q, f) for q in x]
+    y = dict(x); m = lambda v: [round(q*f, 5) for q in v]
+    for k in ("at", "from", "to"):
+        if k in y: y[k] = m(y[k])
+    if isinstance(y.get("size"), list): y["size"] = m(y["size"])
+    for k in ("radius", "blend"):
+        if k in y: y[k] = round(y[k]*f, 5)
+    if isinstance(y.get("points"), list): y["points"] = [m(p) for p in y["points"]]
+    if "profile" in y: y["profile"] = [m(p) for p in y["profile"]]
+    if "repeat" in y:
+        r = dict(y["repeat"])
+        if "radius" in r: r["radius"] = round(r["radius"]*f, 5)
+        if "steps" in r: r["steps"] = m(r["steps"])
+        y["repeat"] = r
+    if "children" in y: y["children"] = up(y["children"], f)
+    return y
+def fine(n, shapes, f, **k):
+    """Shapes given in metres, built f times larger inside a group of size 1/f (for thin splines)."""
+    return grp(n, up(shapes, f), size=1/f, **k)
+
+# ================================================================= COFFEE MUG
+def mug_parts(RED, RED_L, IN, IN_D, CLAY, y0=0.0):
+    """A thick-walled mug standing on y0, handle toward +x."""
+    k = [lathe("body", [0, y0+.052, 0], [[.028, -.052], [.0345, -.050], [.0345, -.045], [.0325, -.043], [.0398, -.037], [.0432, -.022], [.0438, .010], [.0425, .032], [.0432, .045], [.0446, .0505], [.0440, .052]], RED),
+         ring("rim_roll", .0455, .0379, .0072, CLAY, at=(0, y0+.1028, 0), rd=1),
+         spl("handle", [(.040, y0+.088, 0, .0075), (.055, y0+.0915, 0, .0062), (.0685, y0+.081, 0, .0062), (.0715, y0+.060, 0, .0066), (.0655, y0+.041, 0, .0063),
+                        (.053, y0+.029, 0, .0062), (.039, y0+.0255, 0, .0078)], RED, blend=.006),
+         lathe("inside", [0, y0+.062, 0], [[0, -.047], [.028, -.0455], [.0355, -.040], [.0388, -.024], [.0390, .032], [.0398, .041], [.0400, .056]], IN, mode="sub"),
+         cyl("coffee_stain", [0, y0+.050, 0], .0420, .070, IN_D, mode="paint"),
+         ring("foot_hollow", .0262, 0.0, .006, CLAY, at=(0, y0+.0, 0), mode="sub")]
+    k = [q for q in k if q["name"] != "coffee_stain"]
+    k[-1] = cyl("foot_hollow", [0, y0, 0], .026, .007, CLAY, mode="sub", round=.3)
+    k.insert(2, ring("glaze_line", .06, .02, .0022, "#8e1f1c", at=(0, y0+.0165, 0), mode="seam", blend=.0008))
+    return k
+def mug_tags(at_y, x=0.0):
+    tg = old("coffee_mug")
+    tg["sockets"] = {"drink": {"for": "water", "at": [x, r4(at_y-.014), 0], "size": .074}, "steam": {"for": "steam", "at": [x, r4(at_y), 0], "size": .05}}
+    return tg
+@design("coffee_mug", "c02")
+def coffee_mug():
+    k = mug_parts("#c93a30", "#e05a4c", "#6b4330", "#4a2c1e", "#efe4cf")
+    about = "Mass: a turned thick-walled mug with a belly. Cut: hollow with a rounded floor, recessed foot, a scribed glaze line. Added: rolled bare rim and a handle whose ends flow into the wall."
+    return about, mug_tags(.105), [L("Ceramic", [fine("mug", k, 8)], .18)]
+@design("coffee_mug", "c03")
+def coffee_cup():
+    CR, CR_D, IN, IN_D, TRIM = "#ece0c6", "#d8c7a4", "#5a3522", "#3d2316", "#b98a52"
+    y0 = .0085
+    saucer = [lathe("dish", [0, .009, 0], [[.040, -.009], [.046, -.0075], [.047, -.004], [.066, .000], [.0735, .0065], [.0745, .0085], [.0730, .0092]], CR),
+              lathe("well", [0, .0125, 0], [[0, -.0062], [.031, -.0062], [.034, -.0042], [.044, -.0040], [.064, -.0002], [.0725, .0060], [.074, .012]], CR, mode="sub"),
+              ring("edge", .0750, .0718, .0028, TRIM, at=(0, .0165, 0), rd=1),
+              ring("seat", .0335, .0295, .0018, CR_D, at=(0, .0068, 0), rd=1),
+              cyl("under", [0, 0, 0], .034, .006, CR_D, mode="sub", round=.3)]
+    cup = [lathe("body", [0, y0+.033, 0], [[.0225, -.033], [.0265, -.031], [.0265, -.027], [.0250, -.0255], [.0330, -.020], [.0405, -.008], [.0435, .008], [.0445, .024], [.0448, .033]], CR),
+           ring("rim_roll", .0462, .0396, .0062, TRIM, at=(0, y0+.066, 0), rd=1),
+           spl("handle", [(.040, y0+.055, 0, .0062), (.056, y0+.058, 0, .0052), (.067, y0+.048, 0, .0052), (.065, y0+.033, 0, .0054), (.052, y0+.021, 0, .0052), (.034, y0+.017, 0, .0062)], CR, blend=.006),
+           lathe("inside", [0, y0+.044, 0], [[0, -.031], [.022, -.0295], [.0335, -.021], [.0390, -.007], [.0405, .012], [.0410, .030]], IN, mode="sub")]
+    about = "Mass: a round-bellied cream cup on its saucer. Cut: hollow cup, saucer well, recessed feet. Added: glazed brown rims, a seat ring, a handle flowing into the wall."
+    k = [grp("saucer", saucer), grp("cup", cup, blend=0)]
+    return about, mug_tags(y0+.067), [L("Ceramic", [fine("set", k, 8)], .18)]
+
+# ================================================================== NEWSPAPER
+@design("newspaper", "c02")
+def newspaper():
+    PAPER, PAPER_D, PAPER_L, INK, GREY, PALE, DARK = "#e8e5dc", "#c9c5b8", "#f3f1ea", "#55575c", "#85878c", "#b4b5b7", "#34363b"
+    W, D = .375, .285
+    rnd = random.Random(7)
+    k = []
+    th, gap = .0036, .0046
+    n = 7
+    for i in range(n):
+        y = th/2+i*gap
+        w, d = W-rnd.uniform(0, .010), D-rnd.uniform(.001, .014)
+        x, ang = rnd.uniform(-.005, .005), rnd.uniform(-1.3, 1.3) if i < n-1 else 0
+        c = PAPER if i % 2 else PAPER_L
+        k.append(grp(f"sheet{i}", [box("leaf", [x, 0, -D/2+.010+d/2-(D/2-d/2)*0], [w, th, d], c, round=.3)], at=[0, y, 0], rotate=[0, r4(ang), 0]))
+        if i < n-1:   # pages hold together a little way in from the edges
+            k.append(box(f"core{i}", [0, y+gap/2, .008], [W-.030, gap, D-.040], PAPER_D))
+    top = th+(n-1)*gap
+    # the fold: a soft round spine along the front, pairs of sheets turned over
+    k.append(cyl("spine", [0, top/2, D/2-.004], top/2, W-.008, PAPER_L, axis="x", round=.25))
+    k.append(box("spine_back", [0, top/2, D/2-.018], [W-.008, top, .028], PAPER))
+    for j, f in enumerate((.30, .55, .80)):
+        k.append(box(f"leaf_line{j}", [0, top*f, D/2], [W+.02, .0011, .04], PAPER_D, mode="seam", blend=.0008))
+    # print on the front page: all of it raised a hair
+    y = top+.0002
+    def bar(nm, x0, x1, z, h, c, t=.0012): return box(nm, [(x0+x1)/2, y, z], [x1-x0, t, h], c)
+    L0, R0 = -W/2+.022, W/2-.024
+    ink = [bar("mast", L0+.02, R0-.02, -.110, .019, DARK, .0016), bar("ear_l", L0, L0+.012, -.110, .019, GREY), bar("ear_r", R0-.012, R0, -.110, .019, GREY),
+           bar("rule_top", L0, R0, -.093, .0022, INK), bar("rule_thin", L0, R0, -.0875, .0010, GREY),
+           bar("headline", L0, R0-.085, -.075, .0125, INK, .0016), bar("subhead", L0, R0-.12, -.060, .0055, GREY),
+           bar("side_head", R0-.070, R0, -.074, .0090, INK)]
+    cols = 3
+    cw = (R0-L0-.008*(cols))/(cols+0.0)
+    # the picture: a framed block with hills and a sun
+    px0, px1, pz0, pz1 = L0, L0+.205, -.048, .042
+    ink += [bar("frame", px0, px1, (pz0+pz1)/2, pz1-pz0, PALE, .0009)]
+    def tri(nm, x0, xm, x1, zb, za, c, t):
+        kids = [poly("t", [(x0, -zb), (x1, -zb), (xm, -za)], -t/2, t/2, c)]
+        return grp(nm, kids, at=[0, y, 0], rotate=[-90, 0, 0])
+    ink += [tri("hill_far", px0+.004, px0+.070, px0+.150, pz1-.004, pz0+.030, GREY, .0022),
+            tri("hill_near", px0+.075, px0+.140, px1-.004, pz1-.004, pz0+.040, INK, .0028),
+            cyl("sun", [px1-.040, y, pz0+.020], .011, .0024, PAPER_L),
+            bar("caption", px0, px1-.03, pz1+.008, .0035, GREY)]
+    def column(nm, x0, x1, z0, z1, seed):
+        r = random.Random(seed); out = []; z = z0; i = 0
+        while z <= z1:
+            short = r.random() < .14
+            end = x1-(x1-x0)*r.uniform(.3, .6) if short else x1-r.uniform(0, .004)
+            out.append(bar(f"{nm}{i}", x0, end, z, .0030, GREY, .0010))
+            z += .0066 if not short else .0105; i += 1
+        return out
+    # two columns beside the picture, three under it
+    a = px1+.010; b = (a+R0)/2
+    ink += column("side_a", a, b-.004, -.058, .048, 3)+column("side_b", b+.004, R0, -.058, .048, 4)
+    w3 = (R0-L0-.016)/3
+    for i in range(3):
+        x0 = L0+i*(w3+.008)
+        if i == 1:
+            ink += [bar("small_photo", x0, x0+w3, .077, .030, PALE, .0010), bar("small_photo_dark", x0+.012, x0+w3*.55, .080, .020, GREY, .0016)]
+            ink += column(f"col{i}", x0, x0+w3, .098, .114, 10+i)
+        else:
+            ink += [bar(f"cross{i}", x0, x0+w3*.8, .064, .0065, INK)]+column(f"col{i}", x0, x0+w3, .076, .114, 10+i)
+    ink += [bar("divider", a-.0055, a-.0045, -.006, .110, PALE)]
+    k += ink
+    # the top right corner lifts: cut it off the top sheet and lay it back curling up
+    cx, cz = W/2, -D/2+.010
+    k.append(box("corner_cut", [cx, top, cz], [.070, .013, .070], PAPER_D, rotate=[0, 45, 0], mode="sub"))
+    curl = []
+    zz, yy, seg = 0.0, 0.0, .0125
+    for i, ang in enumerate((8, 22, 40, 60)):
+        half = .045*(1-(i+.4)/4.6)
+        curl.append(box(f"curl{i}", [0, yy+seg*sn(ang)/2, zz+seg*cs(ang)/2], [2*half, .0032, seg+.003], PAPER_L, rotate=[r4(-ang), 0, 0], round=.3))
+        zz += seg*cs(ang); yy += seg*sn(ang)
+    a0 = .046
+    k.append(grp("corner_curl", curl, at=[r4(cx-a0*.60), r4(top), r4(cz+a0*.60)], rotate=[0, 135, 0]))
+    about = "Mass: a newspaper folded once: seven sheets with their edges stepped unevenly and a soft rounded spine along the front. Cut: leaf lines in the fold, a lifted corner. Added: masthead bar, rules, headlines, a picture with hills and sun, columns of raised grey lines."
+    return about, old("newspaper"), [L("Paper", [grp("paper", k, at=[0, 0, -.004])], .92)]
+
+# ==================================================================== PUMPKIN
+@design("pumpkin", "c02")
+def pumpkin():
+    OR, OR2, OR3, GR, ST, ST_D, ST_L = "#e8761a", "#f0851f", "#de6c14", "#b5520e", "#8d7a48", "#66572f", "#b3a06a"
+    rnd = random.Random(11)
+    n = 13
+    widths = [rnd.uniform(.82, 1.18) for _ in range(n)]
+    tot = sum(widths); edges = [0]
+    for w in widths: edges.append(edges[-1]+360*w/tot)
+    k = [ball("core", [0, .112, 0], [.215, .190, .215], GR)]
+    for i in range(n):
+        a = (edges[i]+edges[i+1])/2; span = edges[i+1]-edges[i]
+        deep = .174+rnd.uniform(-.006, .006); tall = .222+rnd.uniform(-.012, .012); off = .062+rnd.uniform(-.003, .004)
+        wide = 2*(off+.035)*sn(span/2)*1.20
+        k.append(grp(f"rib{i}", [ball("lobe", [0, .115+rnd.uniform(-.004, .004), off], [r4(wide), r4(tall), r4(deep)], (OR, OR2, OR, OR3)[i % 4])],
+                     rotate=[0, r4(a), 0], blend=.0035))
+    # the grooves run down from the sunken top: a thin cut along every other join
+    for i in range(n):
+        a = edges[i]
+        pts = []
+        for r, y, t in ((.030, .206, .0035), (.085, .202, .006), (.128, .170, .0062), (.147, .118, .0060), (.132, .062, .0055), (.090, .022, .0045)):
+            pts.append((r*sn(a), y, r*cs(a), t))
+        k.append(spl(f"groove{i}", pts, GR, mode="sub", blend=.006))
+    k += [ball("top_dimple", [0, .243, 0], [.095, .070, .095], GR, mode="sub", blend=.022),
+          box("flat_foot", [0, -.049, 0], [.5, .1, .5], GR, mode="sub", blend=.006)]
+    body = fine("fruit", k, 4)
+    # the stalk: five sided, twisting and bent over, its ridges running out onto the shoulders
+    path = [(0, .178, 0, .030), (.002, .205, 0, .0205), (.006, .228, -.002, .0165), (.015, .250, -.003, .0145), (.028, .268, -.004, .0135), (.043, .280, -.004, .0130)]
+    stem = []
+    for i, (p, q) in enumerate(zip(path, path[1:])):
+        a, b = p[:3], q[:3]; rot, l = aim(a, b); r = (p[3]+q[3])/2
+        stem.append(grp(f"seg{i}", [S("polygon", "facets", [0, 0, 0], [r4(2*r), r4(l+.006), r4(2*r)], ST, points=5, round=.25, rotate=[0, 17*i, 0])], at=P(*[(u+v)/2 for u, v in zip(a, b)]), rotate=rot, blend=.004))
+    for j in range(5):
+        a = 72*j+10
+        stem.append(spl(f"ridge{j}", [(.0135*sn(a+45), .222, .0135*cs(a+45), .0048), (.020*sn(a+22), .200, .020*cs(a+22), .0058), (.034*sn(a), .1885, .034*cs(a), .0050), (.050*sn(a-6), .1835, .050*cs(a-6), .0025)], ST_D, blend=.004))
+    stem.append(grp("cut_end", [cyl("face", [0, 0, 0], .0122, .007, ST_L, round=.35)], at=[.046, .2825, -.004], rotate=[0, 0, -52]))
+    about = "Mass: a flattened pumpkin of thirteen uneven ribs round a core. Cut: grooves running from the sunken top to the foot, a flat seat. Added: a twisted five sided stalk, bent over, flaring into five root ridges, with a pale cut end."
+    return about, old("pumpkin"), [L("Vegetable", [body], .42), L("Wood_stem", [fine("stalk", stem, 4)], .8)]
+
+# ====================================================================== LEMON
+@design("lemon", "c02")
+def lemon():
+    Y, Y_D, Y_L, GR, BR = "#f7d21e", "#edc113", "#fbdc36", "#7d9a2c", "#8a6a28"
+    ay = .0305                       # height of the axis; z is along the fruit, the nipple at +z
+    prof = [(-.0425, .0065), (-.0405, .0140), (-.035, .0222), (-.024, .0284), (-.010, .0311), (.004, .0308), (.018, .0276), (.028, .0222), (.0352, .0150), (.0392, .0100)]
+    body = lathe("rind", [0, 0, 0], [[r4(r), r4(z)] for z, r in prof], Y)
+    k = [grp("core", [body], at=[0, ay, 0], rotate=[90, 0, 0]),
+         ball("shoulder", [.0030, ay+.0026, -.010], [.058, .057, .062], Y, blend=.008),      # one side fuller than the other
+         ball("belly", [-.0042, ay-.0012, .008], [.054, .056, .052], Y_L, blend=.008),
+         ball("nipple_neck", [0, ay+.0010, .0390], [.0185, .0180, .0180], Y, blend=.007),
+         ball("nipple", [.0006, ay+.0022, .0472], [.0100, .0096, .0112], Y_D, blend=.0035),
+         ball("nipple_tip", [.0009, ay+.0026, .0525], [.0036, .0036, .0026], BR, blend=.0008),
+         ball("stem_dent", [0, ay, -.0462], [.0190, .0190, .0090], Y_D, mode="sub", blend=.005),
+         ball("stem_boss", [0, ay, -.0405], [.0110, .0110, .0080], Y_D, blend=.002),
+         S("polygon", "stem", [-.0003, ay+.0004, -.0450], [.0085, .0055, .0085], GR, points=5, round=.35, axis="z"),
+         cyl("stem_scar", [-.0003, ay+.0004, -.0480], .0024, .0016, BR, axis="z", round=.4)]
+    def surf(z):
+        for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
+            if z0 <= z <= z1: return r0+(r1-r0)*(z-z0)/(z1-z0)
+    rnd = random.Random(5)
+    N = 112
+    for i in range(N):
+        z = -.0355+.069*(i+.5)/N+rnd.uniform(-.0012, .0012)
+        a = i*137.508+rnd.uniform(-12, 12)
+        d = rnd.uniform(.0021, .0034)
+        r = surf(z)
+        slope = (surf(min(.039, z+.002))-surf(max(-.042, z-.002)))/.004
+        nl = math.hypot(1, slope); nr, nz = 1/nl, -slope/nl
+        out = d/2-rnd.uniform(.00040, .00065)          # how far the little ball stays outside: a shallow pit
+        rr, zz = r+nr*out, z+nz*out
+        sx = (.0030 if sn(a) > 0 else .0) * max(0, sn(a))*0.3
+        k.append(ball(f"pit{i}", P(rr*sn(a)+sx, ay+rr*cs(a), zz), [r4(d)]*3, Y_D, mode="sub", blend=.0008))
+    about = "Mass: a turned lemon body lying on its side, fuller on one shoulder. Cut: shallow stem dent, more than a hundred small soft pits spread unevenly. Added: the nipple on its neck with a dry tip, the five sided stem button."
+    return about, old("lemon"), [L("Fruit", [grp("lemon", k, at=[0, 0, -.0025])], .42)]
+
+# ===================================================================== PLANET
+@design("planet", "c02")
+def planet():
+    cy, R = .84, .48
+    CREAM, SAND, TAN, OCHRE, BROWN, PALE, RUST, RUST_L = "#f0dcae", "#dfba7c", "#c99a5c", "#b57c42", "#96603a", "#f8ecca", "#b4502c", "#d8875a"
+    rnd = random.Random(3)
+    globe = [ball("globe", [0, 0, 0], r4(2*R), SAND)]
+    bands = [(.34, .50, BROWN, .000, 5), (.255, .34, TAN, .004, 7), (.165, .255, PALE, .009, 6), (.070, .165, OCHRE, .002, 8), (-.040, .070, CREAM, .008, 5),
+             (-.135, -.040, TAN, .001, 7), (-.215, -.135, PALE, .007, 6), (-.305, -.215, BROWN, .003, 8), (-.50, -.305, OCHRE, .000, 5)]
+    for i, (y0, y1, c, proud, waves) in enumerate(bands):
+        rr = R+proud+.001
+        ym = (y0+y1)/2
+        region = [box("slab", [0, ym, 0], [1.3, y1-y0, 1.3], c)]
+        for j, (yy, sgn) in enumerate(((y1, 1), (y0, -1))):
+            if abs(yy) > .45: continue
+            ring_r = math.sqrt(R*R-yy*yy); ph = rnd.uniform(0, 360)
+            length = 2*math.pi*ring_r/waves
+            region.append(grp(f"waves{j}", [grp("w", [ball("swell", [0, 0, ring_r], [r4(length*.82), .058, .20], c)], repeat=rad(waves, 0))], at=[0, yy, 0], rotate=[r4(rnd.uniform(-2.5, 2.5)), r4(ph), r4(rnd.uniform(-2.5, 2.5))]))
+        globe.append(grp(f"band{i}", [ball("skin", [0, 0, 0], r4(2*rr), c), grp("region", region, mode="intersect")]))
+    # a storm: an oval eye in a pale collar, on the front
+    def spot(n, az, lat, w, h, proud, c):
+        rot = [r4(-lat), r4(az), 0]
+        return grp(n, [ball("skin", [0, 0, 0], r4(2*(R+proud)), c), grp("cut", [S("cylinder", "eye", [0, 0, .5], [w, 1.0, h], c, axis="z")], rotate=rot, mode="intersect")])
+    def oval(n, az, lat, w, h, proud, c):
+        eye = grp("eye", [cyl("disc", [0, 0, 0], .5, .9, c, axis="z")], at=[0, 0, .5], size=1)
+        eye = grp("eye", [S("cylinder", "o", [0, 0, 0], [w, .9, h], c, rotate=[90, 0, 0])], at=[0, 0, .5])
+        return grp(n, [ball("skin", [0, 0, 0], r4(2*(R+proud)), c), grp("cut", [eye], rotate=[r4(-lat), r4(az), 0], mode="intersect")])
+    globe += [oval("storm_collar", 24, -11, .27, .155, .012, PALE), oval("storm", 24, -11, .215, .112, .016, RUST), oval("storm_eye", 24, -11, .105, .052, .020, RUST_L),
+              oval("storm_small", -48, 17, .085, .055, .014, PALE), oval("storm_far", 185, 24, .15, .085, .013, RUST_L)]
+    # the ring: flat, in three bands, grooves between them and one real gap crossed by thin webs
+    tilt = [17, 0, -14]
+    R1, R2, R3, R4_ = .635, .745, .915, 1.02
+    def annulus(n, ri, ro, t, c, y=0.0, rd=.4): return ring(n, ro, ri, t, c, at=(0, y, 0), rd=rd)
+    rg = [annulus("inner", R1, R2, .022, "#a98d6c"), annulus("main", R2+.012, R3, .034, "#e6d2a8"), annulus("outer", R3+.030, R4_, .028, "#c4a880"),
+          annulus("join_in", R2-.01, R2+.022, .010, "#7d6650", rd=0), annulus("join_gap", R3-.01, R3+.04, .008, "#5d4c3c", rd=0),
+          annulus("line_a", .665, .678, .032, "#8a7058", rd=.3), annulus("light", .792, .822, .040, "#f4e6c4", rd=.5),
+          annulus("line_b", .866, .876, .042, "#b99c74", rd=.4), annulus("line_c", .975, .986, .034, "#e3d0a6", rd=.4)]
+    ringg = [grp("ring", rg, at=[0, cy, 0], rotate=tilt)]
+    pins = grp("pins", [grp("pin", [rod("rod", (0, 0, R-.02), (0, 0, R1+.012), .013, "#c8b48e", .4)], rotate=[0, a, 0]) for a in (100, 220, 340)], at=[0, cy, 0], rotate=tilt)
+    CH, CH_D, CH_L = "#8f8a9c", "#57536a", "#c7c3d2"
+    stand = [lathe("base", [0, .075, 0], [[.34, -.075], [.355, -.058], [.355, -.028], [.32, -.012], [.21, .010], [.19, .030], [.12, .048], [.075, .072], [.060, .075]], CH_D),
+             ring("base_band", .362, .30, .026, CH_L, at=(0, .034, 0), rd=.6),
+             lathe("post", [0, .245, 0], [[.062, -.11], [.040, -.075], [.032, 0], [.040, .05], [.062, .07], [.036, .09], [.036, .12]], CH),
+             lathe("cradle", [0, cy-R-.015, 0], [[.040, -.055], [.085, -.030], [.135, .005], [.165, .032], [.158, .042]], CH_L),
+             ball("seat", [0, cy, 0], r4(2*R+.004), CH_D, mode="sub")]
+    about = "Mass: a ringed gas giant on a small turned stand. Cut: wavy band edges standing proud of each other, grooves and a dark gap in the ring. Added: storm spots, a wide tilted ring in three bands, three thin pins that carry it, a cradle, post and base."
+    return about, old("planet"), [L("Ceramic", [grp("world", globe, at=[0, cy, 0], rotate=[7, 0, -10])], .4), L("Ceramic_ring", ringg, .5), L("Metal", stand+[pins], .3, 1)]
+
+# ==================================================================== ICICLES
+@design("icicles", "c02")
+def icicles():
+    ICE, ICE_L, ICE_D, SNOW, SNOW_D = "#b5def4", "#d6effc", "#93c8e8", "#f6f9fd", "#dde8f4"
+    top = .93
+    rnd = random.Random(21)
+    k = []
+    # the frozen lip they grow from: overlapping flat lumps, its underside uneven
+    for i, (x, w, h, d, dz) in enumerate(((-.54, .28, .13, .23, .0), (-.36, .34, .15, .27, .015), (-.13, .36, .13, .25, -.01), (.10, .34, .17, .28, .01), (.33, .36, .13, .24, -.012), (.53, .26, .14, .22, .005))):
+        k.append(ball(f"lip{i}", [x, top-.035, dz], [w, h, d], ICE_L, blend=.03))
+    def icicle(n, x, z, length, r, lean=0.0, c=ICE):
+        pts = []
+        m = 9
+        for i in range(m):
+            f = i/(m-1)
+            rr = r*((1-f)**.85*.93+.07)
+            if 0 < i < m-2: rr *= (1.17 if i % 2 == 0 else .86)*rnd.uniform(.95, 1.06)
+            wob = .006*math.sin(i*1.7+x*40)*(f > .1)
+            pts.append((x+lean*f*f+wob, top-.045-length*f, z+wob*.6, max(.0052, rr)))
+        return spl(n, pts, c, blend=.012)
+    # x, z, length, root radius, lean
+    for i, (x, z, ln, r, lean, c) in enumerate((
+            (-.565, .010, .30, .034, -.012, ICE), (-.475, -.035, .17, .025, .0, ICE_D), (-.395, .030, .52, .052, .008, ICE), (-.322, .012, .34, .036, .018, ICE_L),
+            (-.215, -.045, .22, .026, .0, ICE_D), (-.140, .025, .40, .040, -.006, ICE), (-.015, .005, .835, .068, .010, ICE), (.062, .040, .36, .034, .022, ICE_L),
+            (.085, -.050, .27, .028, .0, ICE_D), (.205, .018, .48, .045, -.008, ICE), (.300, -.030, .15, .024, .0, ICE_D), (.385, .022, .70, .058, .006, ICE),
+            (.445, .045, .25, .027, .014, ICE_L), (.545, -.008, .36, .038, .010, ICE))):
+        k.append(icicle(f"icicle{i}", x, z, ln, r, lean, c))
+    # short stubs and drips between them
+    for i, (x, z, ln, r) in enumerate(((-.51, .06, .07, .022), (-.26, .06, .10, .020), (-.08, -.07, .12, .024), (.14, .075, .08, .022), (.25, -.065, .13, .019), (.49, -.05, .09, .021), (.01, .085, .06, .018))):
+        k.append(icicle(f"stub{i}", x, z, ln, r, 0, ICE_L))
+    snow = []
+    for i, (x, w, h, d, y, dz) in enumerate(((-.55, .26, .12, .24, .000, .0), (-.38, .34, .18, .29, .022, .01), (-.17, .30, .13, .26, .004, -.01), (.02, .36, .20, .31, .024, .012),
+                                             (.24, .30, .14, .26, .008, -.012), (.40, .32, .17, .28, .014, .006), (.56, .22, .11, .21, -.004, .0))):
+        snow.append(ball(f"drift{i}", [x, top+y, dz], [w, h, d], SNOW, blend=.035))
+    for i, (x, y, z, s) in enumerate(((-.45, -.008, .110, .085), (-.20, -.018, .112, .070), (.11, -.010, .128, .095), (.33, -.020, .108, .075), (-.02, -.022, -.125, .085), (.47, -.012, -.100, .07), (-.33, -.012, -.12, .08))):
+        snow.append(ball(f"overhang{i}", [x, top+y, z], [s*1.5, s*.75, s], SNOW_D, blend=.028))
+    snow.append(box("flat_under", [0, top-.14, 0], [1.6, .20, .5], SNOW_D, mode="sub", blend=.02))
+    about = "Mass: a frozen lip with soft snow drifts heaped on it. Cut: the flat underside of the snow. Added: fourteen rippled icicles of clearly different length and thickness, some grown together, with short stubs between them."
+    return about, old("icicles"), [L("Ice", [fine("ice", k, 3)], .12), L("Snow", snow, .9)]
 
 def main(*what):
     for w in what:
