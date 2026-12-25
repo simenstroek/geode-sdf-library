@@ -21,6 +21,10 @@ m_ = dict(mirror="x")
 side, front, back, over, look, wrap, tone, shade = B.side, B.front, B.back, B.over, B.look, B.wrap, B.tone, B.shade
 AN = "everyday/props/animals/"
 FE = {"material": "feather", "hollow": True}
+def aim(t, ro):
+    """A head that looks well up or down: the hat stands square on it."""
+    import json
+    f = ROOT/AN/t/"candidates/c02.json"; j = json.loads(f.read_text(encoding="utf8")); M = rot(ro); j["tags"]["sockets"]["head"].update(up=R(M[:, 1]), front=R(M[:, 2])); f.write_text(json.dumps(j, indent=1), encoding="utf8")
 def lids(ec, c):
     for g in ec: g["children"][0]["color"] = c
     return ec
@@ -43,10 +47,10 @@ def penguin():
     rim = patches("rim", under, fr(.085), BK, R1, blend=.05); white = patches("white", under, [*fr(0), *spur], W, R2, blend=.05)
     pts = [ball(f"p{i}", R([.20*sn(a), 1.345+.055*cs(a)*-1, .03+.20*cs(a)]), [.10, .20, .10], BK) for i, a in enumerate((0, 32, -32, 64, -64, 100, -100, 140, -140, 180))]
     hood = patches("hood", [neck[0], *sk], [ball("top", [0, 1.62, .05], [.60, .50, .72], BK), *pts], BK, R3-.004, blend=.03)
-    glow = patches("glow", [core[0], core[1], neck[0]], [ball("bib", [0, 1.275, .25], [.360, .330, .36], PY), *[ball(f"g{i}", [x, 1.13-.02*(1-abs(x)/.12), .28], [.075, .17, .22], PY) for i, x in enumerate((0, .075, -.075, .145, -.145))]], PY, R3, blend=.02)
+    glow = patches("glow", [core[0], core[1], neck[0]], [ball("bib", [0, 1.275, .25], [.360, .330, .36], PY), *[ball(f"g{i}", [x, 1.13-.02*(1-abs(x)/.12), .28], [.075, .17, .22], PY) for i, x in enumerate((0, .075, -.075, .145, -.145))]], PY, R2+.006, blend=.02)
     ear = []
     for q, sg in (("L", 1), ("R", -1)):
-        top = HD((sg*.140, -.020, -.050)); mid = HD((sg*.150, -.120, -.040)); sp = [spl("comma", [(*top, .066), (*mid, .060), (sg*.172, 1.395, .070, .050), (sg*.150, 1.300, .165, .052), (sg*.090, 1.245, .260, .050)], YE)]
+        top = HD((sg*.140, -.020, -.050)); mid = HD((sg*.150, -.120, -.040)); sp = [spl("comma", [(*top, .066), (*mid, .060), (sg*.172, 1.395, .070, .050), (sg*.150, 1.300, .165, .052), (sg*.135, 1.275, .200, .040)], YE)]
         ear.append(patches("ear"+q, [neck[0], core[1], *sk], sp, YE, R3+.010, blend=.05))
     F = B.Hide([*body, *sk])
     # back: low rows of short stiff feathers
@@ -100,7 +104,7 @@ def rooster():
     fw += [ball("bend", [.262, .800, .195], [.15, .31, .22], RU, rotate=[-14, 14, 6], blend=.03)]
     # the cape: long pointed feathers, golden at the head, deeper towards the shoulders
     nw = wrap([(0, .90, .11), (0, 1.17, .265), (0, 1.36, .325), (0, 1.50, .355)], up=(0, 0, 1)); hk = []
-    for j, (t, m, ln, w, c, tl_) in enumerate(((.36, 17, .30, .092, OR, 2.5), (.54, 14, .30, .084, tone(OR, GO, .45), 3), (.71, 12, .27, .074, GO, 4), (.87, 10, .22, .064, shade(GO, 1.05), 5))):
+    for j, (t, m, ln, w, c, tl_) in enumerate(((.42, 17, .32, .096, OR, 2.5), (.54, 14, .37, .086, tone(OR, GO, .45), 3), (.71, 12, .27, .074, GO, 4), (.87, 10, .22, .064, shade(GO, 1.05), 5))):
         hk += plume(f"cape{j}_", F, [nw(t, 360*(i+.5*(j % 2))/m) for i in range(m)], (0, -1, -.06), w, [ln*(1, .88, 1.08)[i % 3] for i in range(m)], .024, [shade(c, (1, .88, 1.08)[(i+j) % 3]) for i in range(m)], tl_, .45, bevel=1)
     # saddle: slender feathers that hang over the wing tips and the root of the tail
     sd = rows_on("back", F, [(over, .00, (-.08, .08)), (over, -.10, (-.17, 0, .17))], lambda x: (x*.5, -.05, -1), .150, .22, .026, RU, "#6e2517", 5, .45, (1.18, 1.0))
@@ -110,12 +114,12 @@ def rooster():
     tl = []
     for i, (el, ln, x, y, z) in enumerate(((74, .46, .022, .93, -.46), (60, .50, .036, .92, -.50), (46, .50, .050, .89, -.52), (32, .46, .062, .85, -.52))):
         yaw = 4+5*i; tl.append(plate(f"tail{i}", (x, y, z), (sn(yaw)*cs(el), sn(el), -cs(el)*cs(yaw)), (1, .1+.05*i, -.1), .135, ln, .030, shade(TE2, (1.0, 1.22)[i % 2]), **m_))
-    for i, (x, y, z, r, a1, a0, w, le, ya, c) in enumerate(((.026, .95, -.40, .390, 198, 14, .200, 1, 2, DG), (.056, .94, -.43, .350, 190, 8, .190, 4, 6, "#3b8070"), (.084, .92, -.43, .310, 182, 2, .180, 8, 10, DG), (.106, .89, -.44, .275, 172, -4, .165, 13, 14, "#3b8070"), (.122, .85, -.43, .240, 160, -10, .145, 19, 19, DG), (.132, .80, -.42, .205, 148, -14, .120, 27, 23, "#3b8070"))):
+    for i, (x, y, z, r, a1, a0, w, le, ya, c) in enumerate(((.026, .95, -.40, .390, 198, 14, .275, 1, 2, DG), (.056, .94, -.43, .350, 190, 8, .260, 4, 6, "#3b8070"), (.084, .92, -.43, .310, 182, 2, .240, 8, 10, DG), (.106, .89, -.44, .275, 172, -4, .215, 13, 14, "#3b8070"), (.122, .85, -.43, .240, 160, -10, .185, 19, 19, DG), (.132, .80, -.42, .205, 148, -14, .150, 27, 23, "#3b8070"))):
         tl.append({**sickle(f"sickle{i}", (x, y, z), r, a1, a0, w, .032, c, le, ya, shade(c, 1.35)), **m_})
     # head: serrated comb, bare red face, wattles, gaping beak
     comb = [ball("base", [0, .105, .020], [.050, .100, .250], RD, rotate=[6, 0, 0])]
     for i, (z, y, h, w, a) in enumerate(((.125, .110, .105, .056, 30), (.082, .140, .150, .064, 16), (.028, .160, .180, .070, 2), (-.030, .155, .175, .070, -14), (-.082, .130, .150, .066, -32), (-.112, .092, .120, .060, -56))):
-        d = V(0, cs(a), sn(a)); comb.append(spl(f"tooth{i}", [(*(V(0, y, z)-d*.030), w*.44), (*(V(0, y, z)+d*h*.40), w*.36), (*(V(0, y, z)+d*h*.80), .013)], RD, .018))
+        d = V(0, cs(a), sn(a)); comb.append(spl(f"tooth{i}", [(*(V(0, y, z)-d*.030), w*.60), (*(V(0, y, z)+d*h*.40), w*.44), (*(V(0, y, z)+d*h*.84), .012)], RD, .018))
     comb = [grp("comb", [grp("blade", comb), box("flat", [0, .15, 0], [.050, .6, .8], RD, mode="intersect", blend=.012, round=.1)])]
     red = patches("red", skull, [ball("face", [.090, .012, .075], [.13, .150, .170], RD, **m_), ball("chin", [0, -.050, .130], [.16, .11, .13], RD)], RD, .008, blend=.03)
     hF = B.Hide(inflate(skull, .008, RD)); ec, ey = eye_pair(hF, (.07, .030, .050), 72, 6, .032, .028, .026, 0, "#e08a2a", RD, "#5c1512", (.62, .62), .003, face=.25); lids(ec, shade(RD, 1.12))
@@ -130,13 +134,13 @@ def rooster():
     animal_out(AN+"rooster", "c02", "Rooster crowing: breast out, neck stretched, beak wide open to the sky. Drawn in units of 40 cm inside a shrunk group. Mass: deep body raised in front, long tapering neck, strong thighs. Added: dark green breast feathers in rows with borders; wing in three colours; a cape of four rows of long pointed golden feathers; slender saddle feathers hanging over the wing tips; stiff upright tail feathers under six pairs of sickles, each a flat curved blade cut from two discs, with a raised rib; comb of six teeth pressed flat, red face, wattles, pale ear lobes; scaled yellow legs with spurs. Cut: gape, nostrils, lids. Mirror: wings, tail, face.",
                "rooster", ["cockerel", "cock-a-doodle"], ["farm"], [("Poultry", inflate(core, -.050, FLESH), .6), ("Feather_brown", [*body, *sk, *br, *two(wing), *two(fw), *hk, *sd], .8), ("Feather_green_tail", tl, .6), ("Skin_comb", [H("Head", [*comb, red, *lobe, *wat, *ec, *tongue])], .55), ("Horn_beak_legs", [*legs, *claws, H("Beak", beak)], .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)],
                {"Poultry": "poultry", "Feather_brown": FE, "Feather_green_tail": {"material": "feather"}, "Skin_comb": "skin", "Horn_beak_legs": "horn", "Obsidian_eyes": "obsidian"}, .4)
-    head_spot(AN+"rooster", "c02", HD((0, .072, -.030)), .21, .4, facing(ro))
+    head_spot(AN+"rooster", "c02", HD((0, .070, .000)), .21, .4, facing(ro)); aim("rooster", ro)
 
 
 # ================================================================ peacock (1 unit = 50 cm)
 def fan_row(n, m, r0, kids, keep, half, z, tilt=0):
     """m copies of one feather round a circle (its length along y, its middle r0 from the centre), those further than `keep` degrees from upright cut away. half: turned by half a step."""
-    a = 180-keep; c = kids[0]["color"]; h = 1.75; wedge = S("prism", "open", [0, -h/2, 0], [2*h*math.tan(math.radians(a)), 1, h], c, axis="z", mode="sub")
+    a = 180-keep; c = kids[0]["color"]; h = 1.75; wedge = S("prism", "open", [0, -h/2, 0], [2*h*math.tan(math.radians(a)), h, 1], c, mode="sub")
     return grp(n, [grp("ring", [grp("feather", kids, at=[0, 0, 0], repeat=rad(m, r0, "z"))], rotate=[0, 0, 180/m if half else 0]), wedge], at=[0, 0, z])
 def peacock():
     BL, BL2, TE, GN, GN2, GOL, BR, CR, RU, LG = "#2458c4", "#1b459f", "#1f8a92", "#3f9a52", "#2f7f49", "#c9b04a", "#8a6a4a", "#e5d3ab", "#b9682f", "#b39a82"
@@ -189,7 +193,7 @@ def peacock():
     animal_out(AN+"peacock", "c02", "Peacock displaying, its fan open behind it. Drawn in units of 50 cm inside a shrunk group. Mass: slim raised body, long upright neck, small head. Added: the fan in seven rows, each one feather repeated round a circle and cut open below: three staggered rows of eye feathers (stem, slanting barbs, a green lens with gold, turquoise and dark blue discs, finished on both faces), two rows of golden-green scales at the root, two rows of plain brown supporting feathers behind; blue neck scales that turn teal on the breast; barred wings with rust flight feathers; a crest of six stems with teal tips; white bars at the eyes; scaled legs. Cut: lids, nostrils. Mirror: wings, barbs, face.",
                "peacock", ["peafowl"], ["garden"], [("Poultry", inflate(core, -.045, FLESH), .6), ("Feather", [*body, *sk, *th, *nk, *br, *bk, *two(wing), *two(fw), H("Face", [wh, *ec, *crest])], .75), ("Feather_fan", [fan], .7), ("Horn", [*legs, *claws, H("Bill", bill)], .45), ("Eyes", [H("Eyes", ey)], .10)],
                {"Poultry": "poultry", "Feather": FE, "Feather_fan": {"material": "feather"}, "Horn": "horn", "Eyes": "obsidian"}, .5)
-    head_spot(AN+"peacock", "c02", HD((0, .042, -.005)), .155, .5, facing(ro))
+    head_spot(AN+"peacock", "c02", HD((0, .030, -.005)), .160, .5, facing(ro))
 
 
 # ================================================================ flamingo (1 unit = 50 cm; the stone's top is y 0 until all is lifted by UP)
@@ -214,14 +218,14 @@ def flamingo():
     fw += [ball("bend", [.235, 1.42, .165], [.15, .32, .24], C, rotate=[-7, 14, 6], blend=.03)]
     bk = rows_on("back", F, [(over, .10, (-.09, .09)), (over, -.03, (-.16, 0, .16)), (over, -.17, (-.08, .08)), (over, -.30, (-.15, 0, .15)), (over, -.44, (-.07, .07))], lambda x: (x*.2, -.05, -1), .160, .23, .026, C, HEM, 5, .45, (1, .93))
     # long loose feathers that droop over the wing tips
-    dr = two([y for i, (x, z, sx, l) in enumerate(((.05, -.38, .06, .42), (.13, -.34, .22, .42), (.20, -.27, .38, .38))) for y in edged(f"droop{i}", Fw, [over(x, z)], (sx, -.45, -1), .110, l, .026, [(CO, C2, CO)[i]], HEM, 1.5, .30)])
+    dr = two([y for i, (x, z, sx, l) in enumerate(((.05, -.38, .06, .42), (.13, -.34, .22, .42))) for y in edged(f"droop{i}", Fw, [over(x, z)], (sx, -.45, -1), .110, l, .026, [(CO, C2, CO)[i]], HEM, 1.5, .30)])
     br = rows_on("breast", F, [(front, 1.30, (-.13, 0, .13)), (front, 1.20, (-.07, .07))], lambda x: (x*.5, -1, -.5), .15, .19, .024, C, HEM, 4, .5, (1, .94))
     for sg in (1, -1): br += edged(f"flank{sg}_", F, [side(sg)(z, y) for z, y in ((.20, 1.27), (.05, 1.215), (-.12, 1.20), (-.30, 1.22), (-.46, 1.26))], (0, -.25, -1), .150, .21, .026, alt(C, 5, 1, .94), HEM, 4, .5)
     tl = [plate(f"tail{i}", (x, 1.37-y, -.58), (sx, -.32, -1), (nx, 1, -.32), .115, l, .030, (C2, C)[i % 2], **({} if i == 0 else m_)) for i, (x, y, sx, nx, l) in enumerate(((0, 0, 0, 0, .30), (.045, .010, .12, .2, .29), (.082, .028, .25, .4, .25)))]
     # head: pale eye, thick bill with a sharp bend and a black end
     ec, ey = eye_pair(B.Hide(skull), (.075, .022, .040), 72, 4, .030, .027, .026, 0, "#f3cf52", C, "#b0484a", (.50, .50), .003, face=.2); lids(ec, shade(C, 1.06))
     U = [(0, -.004, .110, .066), (0, -.004, .185, .060), (0, -.030, .255, .055), (0, -.090, .300, .048), (0, -.155, .305, .036), (0, -.200, .290, .018)]
-    bill = [grp("bill", [spl("pale", U[:4], PA), spl("dark", [(0, -.054, .278, .0565), (0, -.098, .303, .052), (0, -.157, .307, .039), (0, -.206, .289, .020)], BK), {**spl("gape", [(.068, -.028, .095, .011), (.064, -.036, .175, .011), (.057, -.066, .225, .011), (.050, -.115, .262, .011), (.036, -.165, .275, .011)], "#a8605c", mode="sub"), **m_}]), ball("nostril", [.040, .032, .180], [.018, .014, .050], "#a8605c", mode="sub", **m_)]
+    bill = [grp("bill", [spl("pale", U[:4], PA), spl("dark", [(0, -.054, .278, .0565), (0, -.098, .303, .052), (0, -.157, .307, .039), (0, -.206, .289, .020)], BK), {**spl("gape", [(.063, -.024, .095, .011), (.057, -.028, .178, .011), (.050, -.052, .238, .011), (.043, -.100, .280, .011), (.031, -.156, .288, .010)], "#a8605c", mode="sub"), **m_}]), ball("nostril", [.040, .032, .180], [.018, .014, .050], "#a8605c", mode="sub", **m_)]
     # legs: the right one carries, the left is drawn up, its toes hanging
     a, claws = web_foot("legR", (-.080, .800, -.075), (-.045, .090, .02), .044, .27, 33, LG, "#de747c", "#5a3a3c", -4); legs = [*a, ball("legR_joint", [-.080, .800, -.078], [.135, .130, .135], LG, blend=.02)]
     k0, k1 = V(.120, 1.000, -.340), V(.085, .640, .115); legs += [shank("legL_shank", k0, k1, .040, LG, 9), ball("legL_hock", R(k0), [.108, .115, .118], LG), ball("legL_ankle", R(k1), [.095, .095, .095], LG)]
@@ -235,9 +239,97 @@ def flamingo():
     animal_out(AN+"flamingo", "c02", "Flamingo standing on one leg on a low flat stone, the other leg drawn up, its neck in an S. Drawn in units of 50 cm inside a shrunk group. Mass: egg-shaped level body, long even neck in one S-curve, small head bent down. Added: wings in rows with pale hems, coral flight feathers and dark tips; loose feathers drooping over them; short tail; thick bill in two pieces with a sharp bend and a black end; scaled pink legs with a real ankle joint half way, webbed foot flat on the stone, the lifted foot folded with hanging toes. Cut: gape, nostrils, lids, the stone's broken faces and cracks. Mirror: wings, face; the legs differ.",
                "flamingo", ["pink bird"], ["garden"], [("Meat", up(inflate(core, -.050, FLESH)), .6), ("Feather_pink", up([*body, *sk, *two(wing), *two(fw), *bk, *dr, *br, *tl, H("Lids", ec)]), .8), ("Horn_beak", up([H("Bill", bill)]), .4), ("Skin_legs", up([*legs, *claws]), .55), ("Obsidian_eyes", up([H("Eyes", ey)]), .10), ("Stone_base", [grp("Stone", st, at=[0, UP, 0])], .9)],
                {"Meat": "meat", "Feather_pink": FE, "Horn_beak": "horn", "Skin_legs": "skin", "Obsidian_eyes": "obsidian", "Stone_base": "stone"}, .5)
-    head_spot(AN+"flamingo", "c02", HD((0, .058, -.030))+V(0, UP, 0), .165, .5, facing(ro))
+    head_spot(AN+"flamingo", "c02", HD((0, .040, -.020))+V(0, UP, 0), .172, .5, facing(ro))
 
 
-ALL = dict(penguin=penguin, rooster=rooster, peacock=peacock, flamingo=flamingo)
+# ================================================================ ostrich (1 unit = 50 cm)
+def petal(n, F, rays, flow, w, l, t, c, tilt=14, sink=.35, lobes=1, droop=0):
+    """Soft plume: a flat lens that tapers to both ends, with one or two shorter side lobes; `droop` bends its outer half down."""
+    m = len(rays); P, N = F.hits(rays); fl = flow if isinstance(flow, list) else [flow]*m; ev = lambda q: q if isinstance(q, list) else [q]*m; out = []; a = math.radians(tilt)
+    for i, (p, q, f, wi, li, ci) in enumerate(zip(P, N, fl, ev(w), ev(l), ev(c))):
+        f = unit(V(f)-q*(V(f)@q)); d = f*math.cos(a)+q*math.sin(a); nn = q*math.cos(a)-f*math.sin(a); o = p-q*t*sink-f*li*.12
+        def lobe(k, ang, lk, wk, col, off=0):
+            e = d*math.cos(ang)+np.cross(nn, d)*math.sin(ang); M = np.column_stack([np.cross(nn, e), nn, e]); out.append(ball(f"{n}{i}{k}", R(o+e*li*lk*.5+nn*off), R([wi*wk, t, li*lk]), col, rotate=euler(M)))
+        lobe("", 0, 1, 1, ci); sg = (-1)**i
+        if lobes > 0: lobe("a", sg*.34, .84, .70, shade(ci, .90), -t*.12)
+        if lobes > 1: lobe("b", -sg*.36, .78, .66, shade(ci, .95), -t*.18)
+        if droop: e = unit(d-V(0, droop, 0)); M = basis(nn-e*(nn@e), e); tip = o+d*li*.80; out.append(ball(f"{n}{i}t", R(tip+e*li*.22), R([wi*.86, t*.95, li*.58]), ci, rotate=euler(np.column_stack([np.cross(unit(nn-e*(nn@e)), e), unit(nn-e*(nn@e)), e])), blend=.02))
+    return out
+def ostrich():
+    BK, BK2, W, W2, SK, SK2, HN = "#45444f", "#363540", "#f1ede3", "#ddd6c8", "#dba898", "#c98f80", "#8f7a6c"
+    core = [ball("body", [0, 2.28, -.10], [1.08, 1.04, 1.76], BK, rotate=[-4, 0, 0]), ball("breast", [0, 2.28, .42], [.88, .94, .84], BK, blend=.20)]
+    root = [spl("root", [(0, 2.38, .60, .34), (0, 2.52, .84, .215), (0, 2.66, .955, .165)], BK, .16)]; rear = [ball("rump", [0, 2.34, -.80], [.72, .72, .60], BK, blend=.18)]
+    coat = [*core, *root, *rear]; F = B.Hide(coat)
+    # bare parts: neck, head, legs
+    path = [(0, 2.56, .88, .165), (0, 2.80, 1.010, .125), (0, 3.16, 1.030, .102), (0, 3.56, .960, .090), (0, 3.92, .930, .084), (0, 4.12, .965, .090)]
+    at, ro = (0, 4.205, 1.045), (5, 20, 0); HD = lambda p: V(at)+rot(ro)@V(p); H = lambda n, k: grp(n, k, at=R(at), rotate=list(ro))
+    skull = [ball("skull", [0, .015, -.02], [.250, .235, .340], SK), ball("cheek", [0, -.030, .065], [.215, .155, .260], SK, blend=.05), ball("brow", [.070, .055, .060], [.095, .070, .190], SK, blend=.04, **m_)]
+    neck = [spl("neck", path, SK)]; sk = flat(skull, at, ro, 1); sk[0]["blend"] = .07; FN = B.Hide([*neck, *sk]); nw = wrap([q[:3] for q in path], up=(0, 0, 1))
+    folds = [B.groove(f"fold{i}", FN, nw, [(t, a), (t+.012, a+50), (t-.006, a+100)], [.010, .015, .009], SK2, .010, blend=.008) for i, (t, a) in enumerate(((.20, 40), (.27, 200), (.35, -60), (.44, 60), (.52, 190), (.62, -40), (.71, 50), (.80, 170)))]
+    th, legs, claws = [], [], []
+    for q, sg, dz in (("L", 1, .16), ("R", -1, -.10)):
+        hk, an = V(sg*.255, .98, -.20+dz*.8), V(sg*.265, .150, .02+dz)
+        th += [spl("drum"+q, [(sg*.30, 2.10, .02+dz*.2, .30), (sg*.30, 1.70, .05+dz*.4, .225), (sg*.275, 1.32, -.07+dz*.6, .130), (*hk, .092)], SK, .02), B.muscle("calf"+q, (sg*.350, 1.92, -.02+dz*.2), (sg*.300, 1.42, -.10+dz*.5), .125, .20, SK, .07)]
+        legs += [shank("shank"+q, hk, an, .078, SK2, 11), ball("hock"+q, R(hk), [.215, .250, .240], SK2, blend=.03), ball("ankle"+q, R(an), [.200, .190, .220], SK2, blend=.03)]
+        for i, (x, ln, rr, a) in enumerate(((-sg*.020, .50, .098, -sg*2), (sg*.075, .30, .066, sg*30))):      # two toes: the big inner one with its heavy nail, the small outer one
+            o = V(an[0]+x, 0, an[2]); d = V(sn(a), 0, cs(a)); P = lambda s_, y: R(o+d*ln*s_+V(0, y, 0)); legs += [spl(f"toe{q}{i}", [(*P(-.10, rr*1.15), rr*.95), (*P(.30, rr*1.05), rr), (*P(.66, rr*.88), rr*.92), (*P(.95, rr*.72), rr*.74)], SK2, .03), *[ball(f"pad{q}{i}{j}", P(s_, rr*.86), R([rr*2.12, rr*1.75, rr*1.35]), SK2, rotate=[0, a, 0], blend=.02) for j, s_ in enumerate((.36, .74))]]
+            claws.append(spl(f"nail{q}{i}", [(*P(.90, rr*.95), rr*.62), (*P(1.08, rr*.90), rr*.54), (*P(1.26, rr*.42), rr*.22)], HN))
+            legs += [grp(f"scutes{q}{i}", [box(f"line{j}", P(s_, rr*1.95), [rr*1.5, rr*.40, .014], shade(SK2, .72), rotate=[0, a, 0]) for j, s_ in enumerate((.10, .22, .50, .60, .88))], mode="sub")]
+    # black plumes: loose overlapping rows, longer and lower to the back
+    pl = petal("collar", F, [wrap([(0, 2.38, .60), (0, 2.52, .84), (0, 2.66, .955)], up=(0, 0, 1))(.80, 360*i/9) for i in range(9)], (0, -1, -.25), .20, .30, .060, [shade("#8d857f", (1, .90, 1.08)[i % 3]) for i in range(9)], 5, .5, 0)
+    for j, (y, xs) in enumerate(((2.40, (-.24, 0, .24)), (2.18, (-.34, -.11, .11, .34)), (1.98, (-.22, 0, .22)))): pl += petal(f"breast{j}", F, [front(x, y) for x in xs], [(x*.8, -1, -.25) for x in xs], .34, .46, .095, alt(BK, len(xs), 1.08, .92), 10, .45, 1)
+    for j, (z, xs) in enumerate(((.42, (-.16, .16)), (.16, (-.30, 0, .30)), (-.14, (-.17, .17)), (-.44, (-.30, 0, .30)))): pl += petal(f"back{j}", F, [over(x, z) for x in xs], [(x*1.1, 0, -1) for x in xs], .38, .56, .10, alt(BK, len(xs), 1.10, .94), 11, .45, 1)
+    for sg in (1, -1): pl += petal(f"flank{sg}", F, [side(sg)(z, y) for z, y in ((.52, 2.06), (.24, 1.98), (-.06, 1.94), (-.36, 1.96), (-.66, 2.06))], (0, -.55, -.9), .36, .52, .095, alt(BK2, 5, 1.12, .98), 12, .45, 1)
+    # small wings held loosely, white plumes hanging from their ends
+    wing = [ball("wing", [.500, 2.36, -.06], [.28, .66, 1.06], BK, rotate=[-12, -8, 12], blend=.05)]; Fw = B.Hide([*coat, *two(wing)]); s1 = side(1)
+    wg = petal("cover", Fw, [s1(z, y) for z, y in ((.30, 2.42), (.26, 2.22), (.04, 2.52), (.02, 2.32), (.00, 2.12))], [V(.05, k, -1) for k in (-.25, -.45, -.15, -.35, -.55)], .34, .48, .09, alt(BK, 5, 1.12, .96), 9, .4, 1)
+    wh = petal("plume", Fw, [s1(z, y) for z, y in ((-.24, 2.48), (-.26, 2.30), (-.22, 2.12), (-.06, 2.00))], [V(.10, k, -1) for k in (-.35, -.60, -.95, -1.5)], .34, .62, .10, [W, W2, W, W2], 12, .3, 2, .9)
+    tl = []
+    for i, (x, y, el, yaw, l, c) in enumerate(((0, 2.56, 44, 0, .66, W), (.14, 2.50, 34, 18, .66, W2), (.24, 2.38, 16, 34, .62, W), (0, 2.40, 18, 4, .70, W2), (.12, 2.26, -8, 16, .62, W), (.20, 2.14, -30, 28, .54, W2))):
+        d = V(sn(yaw)*cs(el), sn(el), -cs(el)*cs(yaw)); n_ = unit(V(0, 1, 0)-d*d[1]); g = m_ if x else {}; M = lambda e, u: euler(np.column_stack([np.cross(u, e), u, e])); o = V(x, y, -.92)
+        for k, a_, lk, wk in (("", 0, 1, 1), ("a", .32, .82, .68), ("b", -.32, .82, .68)): e = d*math.cos(a_)+np.cross(n_, d)*math.sin(a_); tl.append(ball(f"tail{i}{k}", R(o+e*l*lk*.5-n_*(.01 if k else 0)), R([.30*wk, .10, l*lk]), shade(c, 1 if not k else .94), rotate=M(e, n_), **g))
+        e = unit(d*.75+V(0, -.75, 0)); u = unit(n_-e*(n_@e)); tl.append(ball(f"curl{i}", R(o+d*l*.84+e*.12), [.25, .095, .32], c, rotate=M(e, u), blend=.02, **g))
+    # head: big eyes with lashes, broad flat beak, thin crest of down
+    ec, ey = eye_pair(B.Hide(skull), (.09, .028, .050), 66, 5, .056, .050, .044, 0, "#8a5a34", SK, "#4a3530", (.66, .66), .006, face=.25); lids(ec, shade(SK, 1.06))
+    beak = [grp("upper", [ball("board", [0, -.012, .240], [.205, .098, .360], "#c9a488"), spl("ridge", [(0, .022, .120, .036), (0, .014, .250, .030), (0, -.004, .385, .024)], "#c9a488", .03), box("gape", [0, -.240, .30], [1, .40, 1], "#c9a488", mode="sub", rotate=[3, 0, 0])]), grp("lower", [ball("jaw", [0, -.052, .215], [.180, .085, .340], "#b08a70"), box("gape", [0, .148, .30], [1, .40, 1], "#b08a70", mode="sub", rotate=[3, 0, 0])]), {**ball("nostril", [.040, .034, .230], [.022, .024, .070], "#6b4c3c", mode="sub"), **m_}]
+    down = [spl(f"down{i}", [(x, .105, z, .020), (x*1.15, .165, z-.045, .017), (x*1.3, .195, z-.105, .010)], "#77706e", .006) for i, (x, z) in enumerate(((0, .04), (.045, .0), (-.045, .0), (0, -.05), (.05, -.08), (-.05, -.08), (0, -.12)))]
+    animal_out(AN+"ostrich", "c02", "Ostrich striding slowly, its head up and a little turned. Drawn in units of 50 cm inside a shrunk group. Mass: big oval body carried high, long bare neck, heavy bare thighs, thin shanks with the ankle half way up. Added: loose soft plumes, each a flat lens with a side lobe, in rows over breast, back and flanks; short wings with white three-lobed plumes drooping from their ends; a bush of white curled tail plumes; grey down where the neck begins and on the crown; broad flat beak, very large eyes; feet with two toes, the inner one large with a heavy nail. Cut: neck folds, toe scutes, gape, nostrils, lids. Mirror: wings, tail, face; the legs stand apart.",
+               "ostrich", ["emu"], ["forest"], [("Poultry", inflate(core, -.09, FLESH), .6), ("Feather", [*coat, *pl, *two(wing), *two(wg)], .85), ("Feather_white", [grp("White", [*two(wh), *tl])], .85), ("Skin", [grp("Bare", [*neck, *sk, *folds]), *th, *legs, H("Lids", ec), H("Down", down)], .6), ("Horn", [*claws, H("Beak", beak)], .45), ("Eyes", [H("Eyes", ey)], .10)],
+               {"Poultry": "poultry", "Feather": FE, "Feather_white": {"material": "feather"}, "Skin": "skin", "Horn": "horn", "Eyes": "obsidian"}, .5)
+    head_spot(AN+"ostrich", "c02", HD((0, .088, -.015)), .245, .5, facing(ro))
+
+
+# ================================================================ canary (1 unit = 10 cm)
+def canary():
+    Y, Y2, HEM, DP, PK = "#f7cf33", "#f3c325", "#fbe58a", "#d99e1c", "#e8a68f"
+    core = [ball("body", [0, .570, -.050], [.600, .580, .960], Y, rotate=[-36, 0, 0]), ball("breast", [0, .640, .125], [.590, .600, .520], Y, blend=.12)]
+    neck = [spl("neck", [(0, .74, .120, .270), (0, .90, .185, .205), (0, .99, .215, .185)], Y, .12)]
+    rear = [spl("rump", [(0, .46, -.300, .185), (0, .36, -.480, .110), (0, .32, -.560, .070)], Y, .10)]
+    th = [spl(f"thigh{q}", [(sg*.140, .42, .02+dz*.4, .125), (sg*.140, .315, .00+dz*.7, .072), (sg*.135, .265, -.015+dz, .040)], Y, .05) for q, sg, dz in (("L", 1, .035), ("R", -1, -.03))]
+    at, ro = (0, 1.050, .250), (0, -20, 0); HD = lambda p: V(at)+rot(ro)@V(p); H = lambda n, k: grp(n, k, at=R(at), rotate=list(ro))
+    skull = [ball("skull", [0, 0, 0], [.390, .370, .430], Y), ball("face", [0, -.025, .090], [.300, .270, .290], Y, blend=.06)]
+    body = [*core, *neck, *rear, *th]; sk = flat(skull, at, ro, 1); sk[0]["blend"] = .08; F = B.Hide([*body, *sk])
+    wing = [ball("wing", [.240, .630, -.110], [.180, .420, .800], Y, rotate=[-34, -7, 12], blend=.05)]; Fw = B.Hide([*body, *two(wing)])
+    fw = wing_rows(Fw, (.215, .860), 37, [("primary", .485, [-.060, .000, .060], .100, [.44, .43, .38], .030, [Y2, shade(Y2, .90), Y2], HEM, 0, .05, 0, .10, -.20), ("secondary", .370, [-.125, -.040, .045, .125], .115, [.33, .35, .33, .28], .032, alt(Y2, 4, 1, .90), HEM, 2, .15, .35),
+        ("greater", .215, [-.140, -.045, .050, .140], .125, .235, .032, alt(Y, 4, 1, .93), DP, 5, .35, .35), ("median", .075, [-.095, .005, .105], .135, .205, .030, alt(Y, 3, .97, 1.03), DP, 7, .32, .35)])
+    fw += [ball("bend", [.245, .740, .090], [.150, .300, .220], Y, rotate=[-26, 16, 8], blend=.05)]
+    bk = rows_on("back", F, [(back, .93, (-.09, .09)), (back, .84, (-.17, 0, .17)), (back, .74, (-.085, .085)), (back, .64, (-.16, 0, .16)), (back, .54, (-.075, .075))], lambda x: (x*.1, -1, -.75), .165, .215, .026, Y, DP, 5, .5, (1, .94))
+    br = rows_on("breast", F, [(front, .66, (-.10, .10)), (front, .55, (-.19, 0, .19)), (front, .44, (-.10, .10))], lambda x: (x*.6, -1, -.35), .175, .20, .024, Y, None, 3.5, .6, (1.02, .94))
+    for sg in (1, -1): br += plume(f"flank{sg}_", F, [side(sg)(z, y) for z, y in ((.16, .47), (-.02, .40), (-.20, .36), (-.36, .335))], (0, -.55, -1), .150, .20, .026, alt(Y, 4, .95, 1.0), 5, .5)
+    # tail: a notched fan, the outer feathers the longest
+    tl = [y for i, (x, dy, sx, nx, l) in enumerate(((.026, .016, .00, .06, .400), (.052, .004, .055, .18, .440), (.076, -.012, .115, .34, .470), (.096, -.032, .180, .52, .480))) for y in (plate(f"tail_edge{i}", (x, .345+dy, -.440), (sx, -.50, -1), (nx, 1, -.5), .092, l+.012, .022, HEM, **m_), plate(f"tail{i}", (x, .345+dy, -.440), (sx, -.50, -1), (nx, 1, -.5), .082, l, .032, shade(Y2, (1, .90)[i % 2]), **m_))]
+    tl += [plate("cover", (0, .455, -.360), (0, -.55, -1), (0, 1, -.55), .165, .250, .030, Y), plate("cover_side", (.075, .425, -.345), (.05, -.55, -1), (.5, 1, -.5), .140, .240, .030, shade(Y, .94), **m_)]
+    ec, ey = eye_pair(B.Hide(skull), (.12, .040, .085), 66, 4, .046, .043, .041, 0, "#4a2e1c", Y, "#7a5a18", (.80, .80), .004, face=.25); lids(ec, shade(Y, 1.02))
+    beak = [grp("upper", [spl("cone", [(0, .000, .180, .080), (0, -.006, .255, .058), (0, -.024, .325, .030), (0, -.036, .355, .012)], "#efb39c"), box("gape", [0, -.236, .28], [1, .40, 1], "#efb39c", mode="sub", rotate=[7, 0, 0])]), grp("lower", [spl("jaw", [(0, -.026, .170, .066), (0, -.036, .245, .046), (0, -.044, .315, .018)], "#d9927c"), box("gape", [0, .164, .28], [1, .40, 1], "#d9927c", mode="sub", rotate=[7, 0, 0])]), ball("nostril", [.040, .028, .232], [.020, .016, .024], "#9a5f50", mode="sub", **m_)]
+    legs, claws = [], []
+    for q, sg, dz in (("L", 1, .035), ("R", -1, -.03)):
+        a, b = leg_bird("leg"+q, (sg*.135, .275, -.015+dz), (sg*.145, .062, .050+dz), .028, [(.185, sg*34), (.225, sg*2), (.185, sg*-28)], PK, "#a8705f", 6, .72, .82, 0, .95); legs += a; claws += b
+    animal_out(AN+"canary", "c03", "Yellow canary standing at a slant, its round head a little turned. Drawn in units of 10 cm inside a shrunk group. Mass: small egg-shaped body, full breast, large round head almost without a neck. Added: folded wing in four rows, the long feathers with pale hems, the coverts with deeper ones; staggered rows on the back, low rows on breast and flanks; long tail with a notch, its outer feathers longest; short cone of a beak in two halves; thin scaled pink legs, jointed toes, long hind toe. Cut: gape, nostrils, lids. Mirror: wings, tail, face. True size.",
+               "canary", ["songbird", "budgie"], ["garden"], [("Meat", inflate(core, -.045, FLESH), .6), ("Feather_yellow", [*body, *sk, *two(wing), *two(fw), *bk, *br, *tl, H("Lids", ec)], .8), ("Horn_beak_legs", [*legs, *claws, H("Beak", beak)], .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)],
+               {"Meat": "meat", "Feather_yellow": FE, "Horn_beak_legs": "horn", "Obsidian_eyes": "obsidian"}, .1)
+    head_spot(AN+"canary", "c03", HD((0, .098, -.010)), .36, .1, facing(ro))
+
+
+ALL = dict(penguin=penguin, rooster=rooster, peacock=peacock, flamingo=flamingo, ostrich=ostrich, canary=canary)
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL: ALL[n](); print(n)

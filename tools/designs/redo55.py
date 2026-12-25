@@ -102,7 +102,7 @@ def zombie():
     # one shoe; the other foot in a sock with a hole, its big toe peeping out
     a, b = P.shoe("L", BO, "#35271f", wide=1.08); Ls = [("throat", 0)]; a[0]["children"] += [grp("throat", [box("line", [.001, .1, .075], [.044, .3, .085], shade(BO, .6), round=.3)], mode="seam", blend=.004), box("cap", [0, .05, .245], [.3, .3, .14], shade(BO, .6), mode="seam", blend=.004), ball("opening", [0, .118, -.012], [.070, .03, .085], shade(BO, .45), mode="sub"), *[rod(f"lace{i}", (-.020, .101-.0135*i-.002*i*i, .040+.019*i), (.022, .101-.0135*i-.002*i*i, .043+.019*i), .0052, "#e6e2d3", round=1) for i in range(3)], spl("lace_end", [(.020, .100, .046, .010), (.052, .070, .075, .010), (.070, .022, .090, .010), (.088, .011, .125, .010)], "#e6e2d3")]
     boots = [*a, *b, P.leg_tube("L", .006).shape("ankle", SO, 0)]; boots[-1]["points"] = [R(P.leg_tube("L", .008).at(u)) for u in (.80, .9, .99)]
-    o, MF = P.foot_["R"]; mr = -1; tl_ = P.leg_tube("R", .008); sock = grp("Sock", [ball("heel", [0, .044, -.032], [.086, .098, .100], SO), spl("instep", [(0, .100, -.004, .045), (mr*.002, .068, .055, .042), (mr*.004, .042, .115, .036)], SO, .03), ball("ball_of_foot", [mr*.004, .030, .125], [.112, .062, .110], SO, blend=.03), spl("toe_end", [(-.022, .028, .150, .024), (.026, .028, .160, .026)], SO, .02), spl("loose_toe", [(mr*-.040, .028, .150, .020), (mr*-.045, .028, .178, .019)], SO, .012), box("ground", [0, .509, .05], [1, 1, 1], SO, mode="intersect")])
+    o, MF = P.foot_["R"]; mr = -1; tl_ = P.leg_tube("R", .008); sock = grp("Sock", [ball("heel", [0, .044, -.032], [.086, .098, .100], SO), spl("instep", [(0, .100, -.004, .045), (mr*.002, .068, .055, .042), (mr*.004, .042, .115, .036)], SO, .03), ball("ball_of_foot", [mr*.004, .030, .125], [.112, .062, .110], SO, blend=.03), spl("toe_end", [(-.022, .028, .150, .024), (.026, .028, .160, .026)], SO, .02), spl("loose_toe", [(mr*-.040, .028, .150, .020), (mr*-.045, .028, .178, .019)], SO, .012), box("ground", [0, .5, .05], [1, 1, 1], SO, mode="intersect")])
     toe = spl("big_toe", [(mr*-.042, .028, .165, .0155), (mr*-.048, .029, .200, .0165), (mr*-.049, .030, .214, .0155)], SK); boots.append(put("Sock_foot", MF, o, [sock], size=round(k, 5))); skin.append(put("Toe", MF, o, [toe, box("nail", [mr*-.050, .043, .216], [.018, .006, .018], tone(SK, "#ffffff", .45), round=.6)], size=round(k, 5)))
     boots += [spl("sock_leg", [R(tl_.at(u)) for u in (.80, .88, .99)], SO), *[tl_.band(f"sock_stripe{i}", u, .022, .003, S3, round=.4) for i, u in enumerate((.86, .925))]]
     # hair: a dull mop that stands up on one side
@@ -112,8 +112,8 @@ def zombie():
     br = fine("Brows", [spl("l", [(.060, .640, z(.06, .60)+.006, .010), (.130, .690, z(.13, .64)-.002, .015), (.215, .672, z(.215, .62)-.004, .009)], HA), spl("r", [(-.055, .604, z(.055, .604)+.008, .011), (-.130, .612, z(.13, .612)+.006, .015), (-.215, .584, z(.215, .584)+.004, .009)], HA)], 3)
     lay = {"Ceramic": [grp("Skin", skin)], "Ceramic_hair": [P.headgrp("Hair", ha), P.headgrp("Brows", [br])], "Ceramic_shirt": [*shirt, *tie], "Ceramic_trousers": trousers, "Ceramic_shoe": boots}
     out(DE+"zombie_figure", "c02", "Painted figure of a funny green zombie who shuffles along with both arms held out: one eye larger than the other, a lopsided grin with gaps, a mop that stands up at one side, a torn pale shirt with one long and one short sleeve, a tie pulled loose, patched trousers ragged at the hem, one shoe, the other foot in a striped sock with the big toe peeping out. Mass: a posed body, garments that body a little larger. Cut: torn hems by rings of wedges, tears down to the skin, sleeve ends, mouth, lids. Added: folds, collar, tie, patch with stitches, teeth, locks. Repeats: the wedges. Not mirrored: the pose is not.",
-        "zombie", ["zombie"], lay, up=-.009)
-    head_at(P, DE+"zombie_figure", "c02", (0, .690, -.080), .73, -.009)
+        "zombie", ["zombie"], lay, up=0)
+    head_at(P, DE+"zombie_figure", "c02", (0, .690, -.080), .73, 0)
 
 
 # ================================================================ vampire
@@ -190,8 +190,8 @@ def vampire():
     cape += [ball("clasp", R(p), [.036, .036, .024], "#d8b45a") for p in snap(SDF(jc), [P.on("chest", (sg*.098, .352, .070)) for sg in (1, -1)], .008)]
     lay = {"Ceramic": [grp("Skin", skin)], "Ceramic_hair": hair, "Ceramic_shirt": [*shirt, bow, *[c for c in cf if c["name"].startswith("cuff")]], "Ceramic_suit": [*waist, *jacket, *trousers, *[c for c in cf if not c["name"].startswith("cuff")]], "Ceramic_shoes": [*bo, *so], "Ceramic_cape": cape}
     out(DE+"vampire_figure", "c02", "Painted figure of a friendly vampire who draws his cape aside with one raised hand and lays the other on his waistcoat as for a bow: pale, black hair combed back from a point in the forehead, pointed ears, two small fangs in a smile, black suit, red bow tie, black cape lined red with a high collar. Mass: a posed body, shirt, waistcoat and jacket that body a little larger each; the cape two sheets of tapering falls side by side, black and red. Cut: jacket front, collar shells open in front, level hem, combed lines, lids, mouth. Added: lapels as the jacket's own surface a little proud, folds, bow, clasps. Not mirrored: the pose is not.",
-        "vampire", ["vampire", "dracula"], lay, up=-.009)
-    head_at(P, DE+"vampire_figure", "c02", (0, .680, -.080), .735, -.009)
+        "vampire", ["vampire", "dracula"], lay, up=0)
+    head_at(P, DE+"vampire_figure", "c02", (0, .680, -.080), .735, 0)
 
 
 # ================================================================ mummy
@@ -203,7 +203,7 @@ def bands(n, base, levels, blend=.006):
     return o
 def mummy():
     C0, C1, C2, C3, EB, IN = "#c9b48c", "#efe3c4", "#e4d4ad", "#f5ecd4", "#8a6f55", "#6b5540"
-    P = Person(1.66, "m", 1.08, head_size=1.20, pelvis=dict(at=(0, .02), drop=.035, rot=(0, -10, 0)), chest=(2, 6, 3), head=(2, 6, -10), feet=dict(L=dict(at=(.115, .200), yaw=14), R=dict(at=(-.120, -.160), yaw=-18, heel=14)), knees=dict(L=(.15, 0, 1), R=(-.1, 0, 1)),
+    P = Person(1.66, "m", 1.08, head_size=1.20, pelvis=dict(at=(0, .02), drop=.035, rot=(0, -10, 0)), chest=(2, 6, 3), head=(2, 6, -10), feet=dict(L=dict(at=(.115, .200), yaw=14), R=dict(at=(-.120, -.160), yaw=-18, heel=14, y=.016)), knees=dict(L=(.15, 0, 1), R=(-.1, 0, 1)),
                hands=dict(L=dict(at=(.200, 1.180, .470), fwd=(.05, .62, 1), palm=(-.05, -1, .62), pose="open"), R=dict(at=(-.270, 1.345, .400), fwd=(-.10, 1, .55), palm=(.10, -.50, 1), pose="open")), elbows=dict(L=(.7, -1, -.1), R=(-.9, -1, 0)))
     P.report(); big_hands(P, 1.12, dict(L=(.7, -1, -.1), R=(-.9, -1, 0))); k = P.k; g = np.random.default_rng(7); W, pc = P.J["waist"], P.pelvis_[0]
     # head: a plain skull under the bandages, big eyes in the gap
@@ -211,7 +211,7 @@ def mummy():
     head = face(full, (1.50, 1.50), True, ("Ear", "nostril", "wing", "bridge", "tip", "brow_ridge")); FS = SDF(skull); B1 = [*recol(skull, C1), ball("nose", [0, .345, z(0, .345)+.010], [.105, .130, .110], C1, blend=.045), ball("ear", [.318, .450, -.030], [.050, .190, .130], C1, blend=.03, **m_)]
     s_ = lambda y, zz, ax, az, w: ((0, y, zz), unit((az, 1, ax)), w, 2.0)
     hb = bands("Head", B1, [(.012, C2, [s_(.90, 0, .10, .22, .17), s_(.390, 0, .14, .16, .080), s_(.675, -.40, -.75, .10, .16)]),
-                            (.026, C1, [((0, .27, -.46), unit((-.25, 1, .05)), .15, .80), s_(.735, 0, .16, -.10, .150), s_(.345, .1, -.10, -.20, .090), s_(.072, 0, .20, -.10, .125), s_(1.02, -.05, .20, -.50, .10)]),
+                            (.026, C1, [((0, .27, -.46), unit((-.25, 1, .05)), .15, .80), s_(.735, 0, .16, -.10, .150), s_(.345, .1, -.10, -.20, .090), s_(.082, 0, .20, -.10, .150), s_(1.02, -.05, .20, -.50, .10)]),
                             (.040, C3, [s_(.655, .30, .50, .12, .070), ((0, .46, -.46), unit((.22, 1, .12)), .15, .80)])], .010)
     cut_ = lambda c: [ball(f"eye_gap{sg}", [sg*.140, .500, .45], [.262, .185, .55], IN, mode="sub", blend=.012) for sg in (1, -1)]
     hb = [{**x, "children": [*x["children"], *cut_(C1)]} for x in hb]
@@ -244,8 +244,8 @@ def mummy():
     ends.append(ribbon("End_back", [q_(.02, -.004), q_(-.045, .016, .004), q_(-.13, .050, .030), q_(-.22, .070, .004), q_(-.31, .120, -.022), q_(-.39, .125, .012), q_(-.46, .165, .030)], .066, C3, across=ac, r=.0110, blend=.010))
     lay = {"Ceramic": [grp("Body", body)], "Ceramic_bandage": [P.headgrp("Head_wrap", hb), *wrap, *ends]}
     out(DE+"mummy_figure", "c02", "Painted figure of a friendly mummy in mid-step, arms held out in front, palms open: wide cream bandages that cross each other in every direction, big blue-green eyes peeping out of the gap, a smile in the gap below, one loose end at the wrist and one behind the hip. Mass: a posed body and a plain skull. Bandages: the body's own surface in two or three levels, each a little prouder, where tilted slabs pass through it, so they lie flat and overlap. Cut: eye gap, lids, smile. Not mirrored: the pose is not.",
-        "mummy", ["mummy"], lay, up=-.009, rough=.6)
-    head_at(P, DE+"mummy_figure", "c02", (0, .690, -.080), .82, -.009)
+        "mummy", ["mummy"], lay, up=0, rough=.6)
+    head_at(P, DE+"mummy_figure", "c02", (0, .690, -.080), .82, 0)
 def recol(sh, c): return bigger(sh, 0, c)
 
 
@@ -313,8 +313,8 @@ def troll():
     daisy = [stem, put("Daisy", Mf, fc, [grp("petals", [ball("p", [0, .052, .002], [.036, .078, .016], FL)], repeat=rad(9, 0, "z")), ball("eye", [0, 0, .006], [.050, .050, .030], YE)]), put("Leaf", basis(V(.8, .5, .2), (0, 0, 1)), q_(.10), [lens("l", (0, .045, 0), .020, .050, .016, HL)] if 0 else [ball("l", [0, .045, 0], [.040, .100, .016], HL)])]
     lay = {"Ceramic": [grp("Skin", skin)], "Ceramic_hair": [P.headgrp("Hair", ha), brows, *tuft], "Ceramic_toadstool": [P.headgrp("Stools", st)], "Ceramic_vest": vest, "Ceramic_trousers": trousers, "Ceramic_flower": daisy}
     out(DE+"troll_figure", "c02", "Painted figure of a friendly troll, 2.1 m tall, stooping with arms that reach below his knees: grey-green, a big round nose with a wart, long pointed ears, two small teeth that stand up from the lower jaw, mossy hair with two toadstools, a brown hide vest open over his belly, ragged short trousers tied with rope, huge bare feet, a tufted tail and a daisy in one hand. Drawn at 1.75 m and enlarged by one group. Mass: a posed body with short legs and a belly; vest and trousers that body a little larger. Cut: vest opening and arm holes, torn hems, ear cups, mouth, nostrils. Added: vest edge as its own surface a little proud, patch, locks and moss cushions, rope of two strands. Not mirrored: the pose is not.",
-        "troll", ["troll", "ogre"], lay, up=-.013, size=Z)
-    head_at(P, DE+"troll_figure", "c02", (0, .690, -.080), .90, -.013, Z)
+        "troll", ["troll", "ogre"], lay, up=0, size=Z)
+    head_at(P, DE+"troll_figure", "c02", (0, .690, -.080), .90, 0, Z)
 
 
 # ================================================================ elf
@@ -380,8 +380,8 @@ def elf():
     fo = Bg+u*.120; Ml = basis(u, unit(V(.10, .10, 1))); lf = [spl("stem", [(*(A-u*.115), .0170), (*(A-u*.05), .0135), (*Bg, .0132), (*fo, .0140), (*(fo+u*.05), .0150)], LV), put("Leaf", Ml, fo, [grp("bend", [leaf("leaf", .185, .285, LE, LV)], rotate=[-10, 0, 0])])]
     lay = {"Ceramic": [grp("Skin", skin)], "Ceramic_hair": hair, "Ceramic_crown": crown, "Ceramic_tunic": [*top, *arms, *coll, *rings, *belt], "Ceramic_trousers": [*legs, *boots, *soles], "Ceramic_leaf": lf}
     out(DE+"elf_figure", "c02", "Painted figure of a slender young elf who holds a leaf as long as an arm on its stem in both hands: long pointed ears, long dark hair with a middle parting and two thin plaits, a golden circlet of leaves with a green stone, an orange tunic whose hem is three rounds of pointed leaves, a collar of green leaves, olive sleeves, soft boots with jagged cuffs. Mass: a posed body, tunic and sleeves that body a little larger. Cut: leaves of the hem out of oval bells, the big leaf out of a bent sheet, ear cups, combed lines, lids, mouth. Added: veins on both faces, collar leaves, belt with a leaf clasp. Repeats: the leaves of each round. Not mirrored: the pose is not.",
-        "elf", ["elf"], lay, up=-.008)
-    head_at(P, DE+"elf_figure", "c02", (0, .690, -.075), .76, -.008)
+        "elf", ["elf"], lay, up=0)
+    head_at(P, DE+"elf_figure", "c02", (0, .690, -.075), .76, 0)
 def ov_belt(P, W, y, h, c, g=.030):
     b = [x for x in P.torso(c, g) if x["name"] in ("Pelvis", "Waist")]; return grp("Belt", [*b, box("slab", [W[0], y, 0], [1, h, 1], c, mode="intersect")])
 
