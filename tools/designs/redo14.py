@@ -32,17 +32,17 @@ def M(m, *fin, **k):
 def tags(is_, aka, mount, layers, **k): return {"schema": 1, "is": is_, "aka": aka, "mount": mount, "layers": layers, **k}
 
 # ====================================================================== TRACTOR
-RED, RED_D, DK, DK2, CREAM, STL = "#c92b20", "#8e1d17", "#33373d", "#202327", "#ece5cf", "#8d959d"
+RED, RED_D, DK, DK2, CREAM, STL = "#d22f22", "#8e1d17", "#454a52", "#2d3137", "#ece5cf", "#8d959d"
 def farm_wheel(n, x, y, z, R, W, side, lugs, rimr):
     g = lambda nm, kids: grp(nm, kids, at=P(x, y, z), rotate=[0, 0 if side > 0 else 180, 0])
     h = W/2; rc = R-.055
-    prof = [P(rimr-.005, -h*.62), P(rimr+.05, -h*.86), P(rc-.16, -h), P(rc-.06, -h*.97), P(rc, -h*.72), P(rc+.008, 0), P(rc, h*.72), P(rc-.06, h*.97), P(rc-.16, h), P(rimr+.05, h*.86), P(rimr-.005, h*.62)]
-    ty = [lathe("carcass", [0, 0, 0], prof, "#26282c", rotate=[0, 0, -90]), cylx("bore", -W, W, rimr, DK2, mode="sub")]
+    prof = [P(rc-.11, -h*.97), P(rc-.05, -h*.93), P(rc-.012, -h*.78), P(rc+.004, -h*.45), P(rc+.008, 0), P(rc+.004, h*.45), P(rc-.012, h*.78), P(rc-.05, h*.93), P(rc-.11, h*.97)]
+    ty = [lathe("carcass", [0, 0, 0], prof, "#383b41", rotate=[0, 0, -90]), cylx("bore", -W, W, rimr, DK2, mode="sub")]
     for s in (1, -1):
-        kids = [box("lug", [0, 0, 0], P(W*.64, .115, R*.105), "#1b1d20", rotate=[0, 36*s, 0], round=.12)]
+        kids = [box("lug", [0, 0, 0], P(W*.64, .115, R*.105), "#2d3035", rotate=[0, 36*s, 0], round=.12)]
         ty.append(grp(f"lugs{s}", [grp("lug_ring", kids, repeat=rad(lugs, r5(R-.06), "x"))], at=P(s*W*.235, 0, 0), rotate=[0 if s > 0 else 180/lugs, 0, 0]))
-    ty.append(grp("trim", [cylx("o", -h, h, R, "#1b1d20", round=.09), cylx("i", -W, W, rimr-.004, "#1b1d20", mode="sub")], mode="intersect"))
-    ty.append(tube("side_rib", (h*.93, 0, 0), rimr+.12, rimr+.09, .03, "#26282c", axis="x"))
+    ty.append(grp("trim", [cylx("o", -h, h, R, "#2d3035", round=.09), cylx("i", -W, W, rimr-.004, "#2d3035", mode="sub")], mode="intersect"))
+    ty.append(tube("side_rib", (h*.93, 0, 0), rimr+.12, rimr+.09, .03, "#383b41", axis="x"))
     rm = [tube("barrel", (0, 0, 0), rimr+.012, rimr-.045, W*.72, CREAM, axis="x"),
           tube("lip", (W*.34, 0, 0), rimr+.04, rimr-.035, .035, CREAM, axis="x", round=.4),
           tube("lip_in", (-W*.34, 0, 0), rimr+.04, rimr-.035, .035, CREAM, axis="x", round=.4),
@@ -294,8 +294,8 @@ def bulldozer():
 # ====================================================================== CASTLE
 STONE, STONE_D, STONE_L, PAVE, SLATE, SLATE_D, WOODG, IRON, HOLE = "#b7ae9b", "#8b8373", "#cfc7b4", "#948d7f", "#48596e", "#333f50", "#70482a", "#3c4046", "#2b2925"
 def courses(n, make, y0, y1, step):
-    k = int((y1-y0)/step)
-    return grp(n, [make(y0+step*(i+1)) for i in range(k) if y0+step*(i+1) < y1-.2], mode="seam", blend=.07)
+    k = len([1 for i in range(int((y1-y0)/step)) if y0+step*(i+1) < y1-.2])
+    return grp(n, [make(0)], at=[0, r5(y0+step*(k+1)/2), 0], repeat=lin(1, k, 1, 0, step, 0), mode="seam", blend=.07)
 def tower(n, x, z, R, H, roof, face, win=True):
     """Round tower: battered foot, coursed shaft, corbelled crown with crenels or a slate cone."""
     st = [lathe("foot", [0, 0, 0], [[R+.45, 0], [R+.4, .25], [R+.08, 1.1], [R+.0, 1.5]], STONE_D),
@@ -356,8 +356,8 @@ def castle():
                               grp("joints", [box("j", [0, 0, 0], [.6, .06, .8], STONE_D, mode="add")], at=[0, 2.7, GZ+.45], mode="sub", repeat=rad(16, 2.08, "z"))]),
             bx("key", -.24, .24, 4.5, 5.12, GZ+.2, GZ+.52, STONE_L, round=.12),
             bx("imposts", 1.8, 2.36, 2.5, 2.72, GZ+.2, GZ+.5, STONE_L, mirror="x"),
-            bx("quoin_long", GW-.72, GW+.1, .25, .8, GZ-.08, GZ+.44, STONE_L, repeat=lin(1, 5, 1, 0, 1.24, 0), mirror="x", round=.08),
-            bx("quoin_short", GW-.44, GW+.09, .87, 1.42, GZ-.32, GZ+.43, STONE_L, repeat=lin(1, 5, 1, 0, 1.24, 0), mirror="x", round=.08),
+            bx("quoin_long", GW-.72, GW+.1, 2.73, 3.28, GZ-.08, GZ+.44, STONE_L, repeat=lin(1, 5, 1, 0, 1.24, 0), mirror="x", round=.08),
+            bx("quoin_short", GW-.44, GW+.09, 3.35, 3.9, GZ-.32, GZ+.43, STONE_L, repeat=lin(1, 5, 1, 0, 1.24, 0), mirror="x", round=.08),
             bx("string", -GW-.12, GW+.12, 5.55, 5.75, A-1.1, GZ+.47, STONE_L),
             grp("corbels", [bx("c", -.16, .16, GH-.55, GH, GZ+.2, GZ+.66, STONE_D)], repeat=lin(8, 1, 1, .72, 0, 0)),
             bx("top", -GW-.25, GW+.25, GH, GH+.3, A-1.25, GZ+.66, STONE_L),
@@ -535,10 +535,10 @@ def loudspeaker():
 # ====================================================================== PARK BENCH
 @design("everyday/props/garden/park_bench", "c02")
 def park_bench():
-    IR, IR_D, WOOD, WOOD_D = "#2f4a3c", "#213529", "#b9752f", "#8a531c"
+    IR, IR_D, WOOD, WOOD_D = "#3d5f4d", "#2a4235", "#b9752f", "#8a531c"
     X = .76
     def s(n, pts, r=None, bl=.012):
-        return {"name": n, "points": [P(0, y, z, rr) for z, y, rr in pts], "curvature": 1, "spline_behavior": "smooth", "color": IR, "blend": bl}
+        return {"name": n, "points": [P(0, y, z, rr*1.3) for z, y, rr in pts], "curvature": 1, "spline_behavior": "smooth", "color": IR, "blend": bl}
     end = [s("front_leg", [(.36, .03, .024), (.30, .06, .022), (.245, .16, .022), (.215, .28, .024), (.235, .38, .027), (.265, .42, .024)]),
            s("back_leg", [(-.36, .03, .024), (-.29, .10, .023), (-.225, .24, .025), (-.21, .38, .03), (-.228, .52, .027), (-.262, .70, .024), (-.305, .87, .021), (-.34, .95, .019)]),
            s("back_curl", [(-.34, .95, .019), (-.375, .985, .017), (-.41, .965, .015), (-.405, .928, .014), (-.378, .93, .013)], bl=.004),
@@ -569,6 +569,211 @@ def park_bench():
     iron += bolts
     about = "Two cast iron ends, each one flowing casting of legs, seat bar, arm and scrolls, tied by a stretcher; nine rounded slats along a dished seat and a raked, curved back, bolted through."
     return about, tags("park_bench", ["bench", "seat"], "ground", {"Lumber": M("lumber"), "Cast_iron": M("cast_iron")}, setting=["home"]), [L("Lumber", wood, .7), L("Cast_iron", iron, .55, .4)]
+
+# ====================================================================== PART 2: small things, authored in centimetres
+def cm(n, shapes, **k): return grp(n, shapes, size=.01, **k)
+def cylr(n, y0, y1, r, c, **k): return cyl(n, P(0, (y0+y1)/2, 0), r, r5(y1-y0), c, **k)
+def fillet(pts, R, m=6):
+    """Polyline with every inner corner rounded to radius R."""
+    V = lambda a, b: [q-p for p, q in zip(a, b)]
+    U = lambda v: [q/math.hypot(*v) for q in v]
+    out = [pts[0]]
+    for a, b, c in zip(pts, pts[1:], pts[2:]):
+        u, w = U(V(b, a)), U(V(b, c)); th = math.acos(max(-1, min(1, sum(p*q for p, q in zip(u, w)))))
+        d = R/math.tan(th/2); bis = U([p+q for p, q in zip(u, w)]); o = [p+q*R/math.sin(th/2) for p, q in zip(b, bis)]
+        s = [p+q*d for p, q in zip(b, u)]; e = [p+q*d for p, q in zip(b, w)]
+        v0, v1 = U(V(o, s)), U(V(o, e)); om = math.acos(max(-1, min(1, sum(p*q for p, q in zip(v0, v1)))))
+        for i in range(m+1):
+            f = i/m; k0, k1 = math.sin((1-f)*om)/math.sin(om), math.sin(f*om)/math.sin(om)
+            out.append(tuple(o[j]+R*(k0*v0[j]+k1*v1[j]) for j in range(3)))
+    return out+[pts[-1]]
+
+# ---------------------------------------------------------------------- screwdriver
+@design("everyday/props/tools/screwdriver", "c02")
+def screwdriver():
+    GR, OR, STE, STE_D = "#33373f", "#ec8a18", "#c6ced5", "#7f878f"
+    prof = [[1.15, 0], [1.5, .25], [1.62, .9], [1.5, 1.8], [1.55, 3], [1.75, 5.4], [1.72, 7.2], [1.45, 8.5], [1.2, 9.3], [1.3, 9.9], [1.45, 10.4]]
+    def body(grow, c): return lathe("grip", [0, 0, 0], [[r+grow, y] for r, y in prof], c)
+    grip = [body(0, GR),
+            grp("flutes", [cyl("flute", [0, 5.0, 2.12], .65, 4.6, GR, round=1)], mode="sub", blend=.25, repeat=rad(3, 0, "y")),
+            ]
+    grip.append(tube("cap_groove", (0, 1.55, 0), 2.2, 1.4, .24, "#1d2025", mode="sub"))
+    pads = []
+    for i in range(3):
+        oval = grp("oval", [S("cylinder", "o", [0, 5.3, 2], [1.2, 4, 5.2], OR, rotate=[90, 0, 0])])
+        oval["mode"] = "intersect"
+        pads.append(grp(f"pad{i}", [body(.09, OR), oval, body(-.3, OR) | {"mode": "sub"}], rotate=[0, 60+120*i, 0]))
+    grip += pads
+    grip += [grp("butt", [body(.06, OR), box("keep", [0, .5, 0], [5, 1.1, 5], OR, mode="intersect")]),
+             cylr("collar", 10.2, 10.9, 1.5, OR, round=.25), cylr("collar_neck", 10.7, 11.5, .9, OR, round=.3),
+             tube("hang", (0, .35, 0), 1.0, .72, .25, "#1d2025")]
+    steel = [cylr("ferrule", 11.2, 11.9, .62, STE_D, round=.2), cylr("shaft", 9.5, 20.6, .4, STE),
+             grp("tip", [lathe("point", [0, 0, 0], [[.4, 20.5], [.4, 21.2], [.3, 22.1], [.11, 22.9], [0, 23.1]], STE),
+                         grp("flutes", [box("f", [.32, 22.0, .32], [.46, 2.6, .46], STE_D, rotate=[0, 45, 0])], mode="sub", repeat=rad(4, 0, "y"))])]
+    about = "Fat grip turned from one waisted profile with three soft flutes, three raised oval inlays, butt cap and collar; round steel shaft with a real cross tip cut by four flutes."
+    return about, tags("screwdriver", ["cross screwdriver", "tool"], "held", {"Steel": M("steel"), "Plastic_grip": M("plastic")}, setting=["workshop"]), [L("Steel", [cm("s", steel)], .28, .8), L("Plastic_grip", [cm("g", grip)], .45)]
+
+# ---------------------------------------------------------------------- paint roller
+@design("everyday/props/tools/paint_roller", "c02")
+def paint_roller():
+    import random
+    rng = random.Random(14)
+    BLUE, BLUE2, GR, GR_D, END, STE = "#2f7bcc", "#3f8fdb", "#30343b", "#1d2025", "#d9dde0", "#c3cbd2"
+    yc, R, L2 = 36.5, 3.5, 11.2
+    nap = [cylx("core", -L2+.9, L2-.9, R-.12, BLUE, y=yc, round=.25)]
+    n = 15
+    for i in range(n):
+        x = -L2+1.45+(2*L2-2.9)*i/(n-1)
+        kids = []
+        for j in range(4):
+            a = math.radians(360/6*(j/4+rng.uniform(-.09, .09))); r = R-.52+rng.uniform(-.06, .07)
+            d = rng.uniform(1.15, 1.6)
+            kids.append(ball(f"tuft{j}", P(rng.uniform(-.5, .5), r*math.cos(a), r*math.sin(a)), P(d*rng.uniform(.9, 1.35), d*rng.uniform(.75, 1), d*rng.uniform(.75, 1)), BLUE, blend=.5))
+        nap.append(grp(f"ring{i}", [grp("tufts", kids, repeat=rad(6, 0, "x"), blend=.45)], at=[r5(x), yc, 0], rotate=[r5(rng.uniform(0, 60)), 0, 0], blend=.45))
+    for k in range(14):
+        a = rng.uniform(0, 2*math.pi)
+        nap.append(ball(f"dent{k}", P(rng.uniform(-L2+1.5, L2-1.5), yc+(R+.55)*math.cos(a), (R+.55)*math.sin(a)), P(rng.uniform(1.4, 2.6), rng.uniform(1.2, 1.7), rng.uniform(1.2, 1.7)), BLUE, mode="sub", blend=.6))
+    nap.append(tube("ends", (0, yc, 0), R+1.5, R+.42, 2*L2+2, BLUE, axis="x", mode="sub"))
+    nap.append(cylx("clip", -L2+.45, L2-.45, R+2, BLUE, y=yc, round=.12, mode="intersect", blend=.3))
+    nap.append(cylx("bore", -L2-1, L2+1, 1.5, BLUE, y=yc, mode="sub"))
+    pl = []
+    for s in (1, -1):
+        pl.append(grp(f"end{s}", [tube("rim", (s*(L2-.3), yc, 0), 3.0, 1.2, .9, END, axis="x", round=.4), cylx("web", s*(L2-.9)-.3, s*(L2-.9)+.3, 2.7, END, y=yc),
+                                  cylx("boss", s*L2-.45, s*L2+.45, .95, END, y=yc, round=.3),
+                                  grp("ribs", [box("rib", [0, 1.55, 0], [.75, 1.8, .28], END)], at=P(s*(L2-.25), yc, 0), repeat=rad(6, 0, "x"))]))
+    pl.append(cylx("sleeve", -L2+.5, L2-.5, 1.9, END, y=yc))
+    path = [(-9.5, yc, 0), (13.8, yc, 0), (13.8, yc-7.2, 0), (0, yc-10.4, 0), (0, 10.5, 0)]
+    pts = fillet(path, 1.6)
+    wire = [chain("wire", pts, .46, STE), cylx("washer", L2+.35, L2+.75, .95, STE, y=yc, round=.3), cylx("tip", -9.9, -9.3, .6, STE, y=yc, round=.4)]
+    prof = [[1.55, 0], [1.95, .5], [1.9, 1.6], [1.45, 3.4], [1.35, 5.5], [1.6, 8.5], [1.62, 10.3], [1.35, 11.2], [2.0, 11.7], [2.0, 12.3], [1.0, 12.9], [.75, 13.4]]
+    grip = [lathe("grip", [0, 0, 0], prof, GR),
+            box("flat", [0, 7, 0], [5, 16, 3.0], GR, round=.35, mode="intersect"),
+            cylz("hang", -3, 3, .72, GR_D, y=2.0, mode="sub"),
+            tube("hang_rim_f", (0, 2.0, 1.42), 1.15, .72, .3, GR_D, axis="z", round=.8), tube("hang_rim_b", (0, 2.0, -1.42), 1.15, .72, .3, GR_D, axis="z", round=.8),
+            grp("ridges", [box("ridge", [0, 0, 0], [5, .28, 5], GR_D)], at=[0, 7.4, 0], mode="seam", blend=.3, repeat=lin(1, 6, 1, 0, .65, 0))]
+    about = "Roll of soft nap made of many irregular tufts over a core, end caps with ribbed hubs, one steel wire bent with real radii, shaped flattened grip with thumb collar, grip rings and hanging hole."
+    return about, tags("paint_roller", ["roller"], "held", {"Felt": M("felt"), "Steel": M("steel"), "Plastic": M("plastic")}, setting=["workshop", "home"]), [L("Felt", [cm("n", nap)], .95), L("Steel", [cm("w", wire)], .3, .8), L("Plastic", [cm("p", pl + [grp("Grip", grip)])], .4)]
+
+# ---------------------------------------------------------------------- pencil (true size)
+@design("everyday/props/tools/pencil", "c02")
+def pencil():
+    YE, YE_D, WO, LEAD, BRS, BRS_D, PINK = "#f6b414", "#d8980a", "#e2b47c", "#33363b", "#d9b556", "#9d7c2c", "#e9808f"
+    D = .84
+    cone = lathe("sharpen", [0, 0, 0], [[.62, 2.0], [.56, 16.2], [.47, 16.75], [.105, 18.55]], WO, mode="intersect")
+    wood = [S("polygon", "shaft", [0, 10.4, 0], [D, 16.6, D], YE, points=6, round=.04), cone,
+            grp("stripes", [box("line", [0, 10.4, D*.45], [.07, 13, .12], YE_D)], mode="sub", repeat=rad(6, 0, "y"))]
+    lead = [lathe("lead", [0, 0, 0], [[.1, 18.15], [.118, 18.42], [.07, 18.75], [.02, 19.0]], LEAD)]
+    ferr = [cylr("tube", .85, 2.45, .43, BRS, round=.1),
+            grp("beads", [tube("bead", (0, 0, 0), .475, .4, .09, BRS, round=.9)], at=[0, 1.65, 0]),
+            tube("bead_lo", (0, 1.02, 0), .47, .4, .11, BRS, round=.9), tube("bead_hi", (0, 2.33, 0), .47, .4, .11, BRS, round=.9),
+            grp("crimps", [tube("c", (0, 0, 0), .6, .405, .055, BRS_D)], at=[0, 1.34, 0], mode="sub", repeat=lin(1, 2, 1, 0, .17, 0)),
+            grp("crimps2", [tube("c", (0, 0, 0), .6, .405, .055, BRS_D)], at=[0, 1.98, 0], mode="sub", repeat=lin(1, 2, 1, 0, .17, 0)),
+            grp("dents", [ball("d", [0, 0, .46], .13, BRS_D)], at=[0, 2.18, 0], mode="sub", repeat=rad(6, 0, "y"))]
+    rub = [cylr("eraser", 0, 1.1, .39, PINK, round=.55), box("worn", [0, -.55, .1], [2, 1.2, 2], PINK, rotate=[-17, 0, 0], mode="sub")]
+    about = "True size: hexagonal shaft with painted faces and fine edge lines, sharpened by one cone so the scalloped paint border is real geometry; separate graphite point; crimped ferrule with rolled beads; a worn round eraser."
+    return about, tags("pencil", ["crayon", "lead pencil"], "held", {"Wood": M("wood", "painted"), "Coal_lead": M("coal"), "Brass_ferrule": M("brass"), "Rubber_eraser": M("rubber")}, setting=["school", "office"]), [
+        L("Wood", [cm("w", wood)], .5), L("Coal_lead", [cm("l", lead)], .5), L("Brass_ferrule", [cm("f", ferr)], .3, .8), L("Rubber_eraser", [cm("r", rub)], .85)]
+
+# ---------------------------------------------------------------------- baseball
+def unit(v):
+    d = math.sqrt(sum(q*q for q in v)); return [q/d for q in v]
+def cross(a, b): return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+@design("everyday/props/toys/baseball", "c02")
+def baseball():
+    R, b = 3.7, .29
+    a = 1-b
+    def seam(t):
+        x, y, z = a*math.cos(t)+b*math.cos(3*t), a*math.sin(t)-b*math.sin(3*t), 2*math.sqrt(a*b)*math.sin(2*t)
+        return [x, z, y]                  # the two lobes face front and back / top
+    def turn(v):                          # show both horseshoes from the front
+        x, y, z = v; q = math.radians(38); x, z = x*math.cos(q)+z*math.sin(q), -x*math.sin(q)+z*math.cos(q)
+        q = math.radians(14); y, z = y*math.cos(q)-z*math.sin(q), y*math.sin(q)+z*math.cos(q)
+        return [x, y, z]
+    fine_pts = [turn(seam(2*math.pi*i/2000)) for i in range(2001)]
+    acc = [0]
+    for p, q in zip(fine_pts, fine_pts[1:]): acc.append(acc[-1]+math.dist(p, q))
+    def at(u):
+        u %= acc[-1]
+        i = next(i for i in range(1, len(acc)) if acc[i] >= u)
+        return unit(fine_pts[i])
+    def pt(p, t, n, dt, dn, r):
+        v = unit([p[j]*R+t[j]*dt+n[j]*dn for j in range(3)]); return (v[0]*r, v[1]*r+R, v[2]*r)
+    ST, N = 66, 110
+    groove = [rod(f"g{i}", [q*R+(R if j == 1 else 0) for j, q in enumerate(at(acc[-1]*i/N))], [q*R+(R if j == 1 else 0) for j, q in enumerate(at(acc[-1]*(i+1)/N))], .085, "#cfc8b6", mode="sub") for i in range(N)]
+    stitches = []
+    for i in range(ST):
+        u = acc[-1]*i/ST; p = at(u); t = unit([q-w for q, w in zip(at(u+.01), at(u-.01))]); n = unit(cross(p, t))
+        for s in (1, -1):
+            stitches.append(rod(f"st{i}_{s}", pt(p, t, n, -.17, s*.43, R-.01), pt(p, t, n, .1, s*.1, R-.035), .068, "#c9251f"))
+    shapes = [ball("ball", [0, R, 0], 2*R, "#f3efe2")] + groove + stitches
+    about = "7.4 cm ball of two leather pieces: the true two-lobed seam curve as a shallow groove, with 132 red stitches in V pairs sunk into the leather along it."
+    return about, tags("baseball", ["base ball"], "ground", {"Leather": M("leather")}, setting=["street"]), [L("Leather", [cm("b", shapes)], .55)]
+
+# ---------------------------------------------------------------------- basketball
+@design("everyday/props/toys/basketball", "c02")
+def basketball():
+    R = 12.0
+    OR, SE = "#e8721f", "#26201c"
+    def side(i, m):
+        f = 2*math.pi*i/m                       # round the x axis, f = 0 towards +z
+        rho = math.radians(48+11*math.cos(2*f))
+        return (math.cos(rho), math.sin(rho)*math.sin(f), math.sin(rho)*math.cos(f))
+    def loops(r, rr, c, mode):
+        m = 48
+        kids = [rod(f"s{i}", [q*r for q in side(i, m)], [q*r for q in side(i+1, m)], rr, c) for i in range(m)]
+        return grp("side_loops", kids, mirror="x", mode=mode)
+    def great(n, axis, r, rr, c, mode):
+        k = {"name": n, "preset": "torus", "at": [0, 0, 0], "major": r, "minor": rr, "axis": axis, "color": c}
+        if mode != "add": k = grp(n+"_cut", [k], mode=mode)
+        return k
+    def channel(n, axis): return great(n, axis, R, .3, "#a8480f", "sub")
+    skin = [ball("ball", [0, 0, 0], 2*R, OR), channel("equator", "y"), channel("meridian", "x"), loops(R, .3, "#a8480f", "sub"),
+            ]
+    v = unit([.34, .42, .84])
+    skin.append(ball("valve_well", [q*R for q in v], .75, "#5a2808", mode="sub"))
+    seams = [great("equator", "y", R-.3, .24, SE, "add"), great("meridian", "x", R-.3, .24, SE, "add"), loops(R-.3, .24, SE, "add"),
+             ball("valve", [q*(R-.32) for q in v], .45, SE)]
+    about = "24 cm ball: equator, one meridian and two waisted side loops as inset channels, each filled by a slightly sunk rubber seam; inflation valve in a dimple."
+    at = [0, R, 0]
+    return about, tags("basketball", ["basket ball", "ball"], "ground", {"Rubber": M("rubber", hollow=True), "Rubber_seams": M("rubber")}, setting=["school"]), [
+        L("Rubber", [cm("b", [grp("g", skin, at=at)])], .75), L("Rubber_seams", [cm("s", [grp("g", seams, at=at)])], .6)]
+
+# ---------------------------------------------------------------------- fireworks rocket
+@design("everyday/props/toys/fireworks_rocket", "c02")
+def fireworks_rocket():
+    RED2, WH, YE, BLUE2, WOOD1, WOOD2, FUSE = "#d62f28", "#f5f1e4", "#f4bc1e", "#2f66c4", "#c08a4a", "#8f6230", "#8b867a"
+    r, y0, y1 = 7.0, 55.0, 93.0
+    pitch, m = 15.0, 30
+    alpha = math.degrees(math.atan(pitch/(2*math.pi*r)))
+    seg = 2*math.pi*r/m/cs(alpha)
+    stripe = []
+    k0, k1 = int((y0-6-y0)/pitch*m)-m, int((y1-y0)/pitch*m)+m//2
+    for i in range(k0, k1):
+        th = 360*i/m; y = y0+pitch*i/m
+        if y < y0-4 or y > y1+4: continue
+        stripe.append(grp(f"s{i}", [box("band", [0, 0, r-.05], P(seg+.22, 6.6, .55), RED2, rotate=[0, 0, r5(alpha)])], at=[0, r5(y), 0], rotate=[0, r5(th), 0]))
+    stripe.append(tube("trim", (0, (y0+y1)/2, 0), r+1.4, r+.22, y1-y0+8, RED2, mode="sub"))
+    stripe.append(box("ends", [0, (y0+y1)/2, 0], [18, y1-y0, 18], RED2, mode="intersect"))
+    paper = [tube("body", (0, (y0+y1)/2, 0), r, r-.8, y1-y0, WH), cylr("top_fill", y1-3, y1, r-.4, WH),
+             grp("stripe", stripe),
+             tube("foot_band", (0, y0+1.2, 0), r+.55, r-.8, 2.6, BLUE2, round=.5), tube("neck_band", (0, y1-1.0, 0), r+.55, r-.8, 2.4, YE, round=.5),
+             cylr("cap_lip", y1, y1+2.0, r+1.9, RED2, round=.45),
+             lathe("cone", [0, 0, 0], [[r+1.3, y1+1.7], [.55*r, y1+11.5], [.9, y1+19.4], [0, y1+20.2]], RED2),
+             box("cone_seam", [0, y1+10, r], [.14, 18, 8], "#a81f1a", mode="seam", blend=.25),
+             tube("tie_lo", (0, y0+8, -r-.2), 2.3, 1.05, 2.2, YE, round=.35), tube("tie_hi", (0, y0+27, -r-.2), 2.3, 1.05, 2.2, YE, round=.35)]
+    zs = -r-1.3
+    wood = [box("stick", [0, 46, zs], [2.4, 80, 2.4], WOOD1, round=.12),
+            box("base", [0, 2.2, zs], [27, 4.4, 9], WOOD2, round=.15), box("cross", [0, 2.2, zs+3], [9, 4.4, 24], WOOD2, round=.15),
+            box("block", [0, 6.6, zs], [8.5, 5.2, 8.5], WOOD1, round=.18),
+            ]
+    wood.append(grp("collar", [cyl("ring", [0, 9.6, 0], 2.9, 1.4, WOOD2, round=.35)], at=[0, 0, zs]))
+    wood.append(grp("pegs", [cyl("peg", [10.6, 4.4, 0], 1.0, .9, "#6f4a22", round=.4)], at=[0, 0, zs], mirror="x"))
+    fpts = fillet([(0, y0+1, 1.5), (0, y0-6, 2.0), (3.5, y0-11, 3.5), (2.0, y0-17, 4.0), (4.6, y0-23, 4.0)], 2.6)
+    fuse = [chain("fuse", fpts, .62, FUSE), ball("fuse_tip", list(fpts[-1]), 1.5, "#4c4842")]
+    powder = [cylr("plug", y0+.4, y0+3.0, r-.7, "#4a4a4a")]
+    about = "Paper tube wound with a flat spiral stripe with real borders, bands, a lipped cone cap, a clay-grey powder plug underneath with a curling fuse, tied to a square stick set in a little pegged wooden stand."
+    return about, tags("fireworks_rocket", ["firework", "fireworks", "rocket firework", "firecracker"], "ground", {"Paper": M("paper", hollow=True), "Wood": M("wood"), "Rope": M("rope"), "Gunpowder": M("gunpowder")}, setting=["street"]), [
+        L("Paper", [cm("p", paper)], .7), L("Wood", [cm("w", wood)], .7), L("Rope", [cm("f", fuse)], .9), L("Gunpowder", [cm("g", powder)], .9)]
 
 # ======================================================================
 def write(t, c):

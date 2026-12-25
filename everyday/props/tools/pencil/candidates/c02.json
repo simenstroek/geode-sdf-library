@@ -1,0 +1,612 @@
+{
+ "about": "True size: hexagonal shaft with painted faces and fine edge lines, sharpened by one cone so the scalloped paint border is real geometry; separate graphite point; crimped ferrule with rolled beads; a worn round eraser.",
+ "tags": {
+  "schema": 1,
+  "is": "pencil",
+  "aka": [
+   "crayon",
+   "lead pencil"
+  ],
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "wood",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Coal_lead": {
+    "material": "coal"
+   },
+   "Brass_ferrule": {
+    "material": "brass"
+   },
+   "Rubber_eraser": {
+    "material": "rubber"
+   }
+  },
+  "setting": [
+   "school",
+   "office"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "w",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "shaft",
+       "brush": "polygon",
+       "at": [
+        0,
+        10.4,
+        0
+       ],
+       "size": [
+        0.84,
+        16.6,
+        0.84
+       ],
+       "color": "#f6b414",
+       "round": 0.04,
+       "blend": 0,
+       "points": 6
+      },
+      {
+       "name": "sharpen",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.62,
+         2.0
+        ],
+        [
+         0.56,
+         16.2
+        ],
+        [
+         0.47,
+         16.75
+        ],
+        [
+         0.105,
+         18.55
+        ]
+       ],
+       "color": "#e2b47c",
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "stripes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "line",
+         "brush": "cube",
+         "at": [
+          0,
+          10.4,
+          0.378
+         ],
+         "size": [
+          0.07,
+          13,
+          0.12
+         ],
+         "color": "#d8980a",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Coal_lead",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "l",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "lead",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.1,
+         18.15
+        ],
+        [
+         0.118,
+         18.42
+        ],
+        [
+         0.07,
+         18.75
+        ],
+        [
+         0.02,
+         19.0
+        ]
+       ],
+       "color": "#33363b",
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass_ferrule",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "f",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "tube",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        1.65,
+        0.0
+       ],
+       "size": [
+        0.86,
+        1.6,
+        0.86
+       ],
+       "color": "#d9b556",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "beads",
+       "at": [
+        0,
+        1.65,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bead",
+         "at": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "o",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.95,
+            0.09,
+            0.95
+           ],
+           "color": "#d9b556",
+           "round": 0.9,
+           "blend": 0,
+           "axis": "y"
+          },
+          {
+           "name": "i",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.8,
+            0.565,
+            0.8
+           ],
+           "color": "#d9b556",
+           "round": 0,
+           "blend": 0,
+           "axis": "y",
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bead_lo",
+       "at": [
+        0.0,
+        1.02,
+        0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.94,
+          0.11,
+          0.94
+         ],
+         "color": "#d9b556",
+         "round": 0.9,
+         "blend": 0,
+         "axis": "y"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.8,
+          0.58,
+          0.8
+         ],
+         "color": "#d9b556",
+         "round": 0,
+         "blend": 0,
+         "axis": "y",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "bead_hi",
+       "at": [
+        0.0,
+        2.33,
+        0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.94,
+          0.11,
+          0.94
+         ],
+         "color": "#d9b556",
+         "round": 0.9,
+         "blend": 0,
+         "axis": "y"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.8,
+          0.58,
+          0.8
+         ],
+         "color": "#d9b556",
+         "round": 0,
+         "blend": 0,
+         "axis": "y",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "crimps",
+       "at": [
+        0,
+        1.34,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         1,
+         2,
+         1
+        ],
+        "steps": [
+         0,
+         0.17,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "c",
+         "at": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "o",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            1.2,
+            0.055,
+            1.2
+           ],
+           "color": "#9d7c2c",
+           "round": 0,
+           "blend": 0,
+           "axis": "y"
+          },
+          {
+           "name": "i",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.81,
+            0.655,
+            0.81
+           ],
+           "color": "#9d7c2c",
+           "round": 0,
+           "blend": 0,
+           "axis": "y",
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "crimps2",
+       "at": [
+        0,
+        1.98,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         1,
+         2,
+         1
+        ],
+        "steps": [
+         0,
+         0.17,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "c",
+         "at": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "o",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            1.2,
+            0.055,
+            1.2
+           ],
+           "color": "#9d7c2c",
+           "round": 0,
+           "blend": 0,
+           "axis": "y"
+          },
+          {
+           "name": "i",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.81,
+            0.655,
+            0.81
+           ],
+           "color": "#9d7c2c",
+           "round": 0,
+           "blend": 0,
+           "axis": "y",
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "dents",
+       "at": [
+        0,
+        2.18,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "d",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0.46
+         ],
+         "size": [
+          0.13,
+          0.13,
+          0.13
+         ],
+         "color": "#9d7c2c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber_eraser",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "r",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "eraser",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        0.55,
+        0.0
+       ],
+       "size": [
+        0.78,
+        1.1,
+        0.78
+       ],
+       "color": "#e9808f",
+       "round": 0.55,
+       "blend": 0
+      },
+      {
+       "name": "worn",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.55,
+        0.1
+       ],
+       "size": [
+        2,
+        1.2,
+        2
+       ],
+       "color": "#e9808f",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        -17,
+        0,
+        0
+       ],
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
