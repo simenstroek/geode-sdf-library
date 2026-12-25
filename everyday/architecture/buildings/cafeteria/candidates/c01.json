@@ -1,0 +1,798 @@
+{
+ "about": "Cafeteria with a wide window showing the food counter and a roof sign of a tray with a bowl, a cup and a fork.",
+ "tags": {
+  "schema": 1,
+  "is": "cafeteria",
+  "aka": [
+   "canteen",
+   "lunch room",
+   "dining hall"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Brick": {
+    "material": "brick",
+    "hollow": true
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Lumber": {
+    "material": "lumber"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Food": {
+    "material": "food"
+   },
+   "Plastic_sign": {
+    "material": "plastic"
+   },
+   "Wood_door": {
+    "material": "wood"
+   }
+  },
+  "setting": [
+   "school",
+   "town"
+  ],
+  "parts": {
+   "door": {
+    "layers": [
+     "Wood_door"
+    ],
+    "joint": "slide",
+    "pivot": [
+     2.9659,
+     1.2273,
+     2.2756
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Brick",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Brick_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Brick_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "block",
+         "brush": "cube",
+         "at": [
+          0.0,
+          1.7,
+          0.0
+         ],
+         "size": [
+          8.4,
+          3.4,
+          4.8
+         ],
+         "color": "#ffd9a0",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "doorhole",
+         "brush": "cube",
+         "at": [
+          2.9,
+          1.2,
+          2.7
+         ],
+         "size": [
+          1.2000000000000002,
+          2.4,
+          1.4
+         ],
+         "color": "#2b3038",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "front",
+         "brush": "cube",
+         "at": [
+          -0.95,
+          1.75,
+          2.65
+         ],
+         "size": [
+          5.699999999999999,
+          1.7000000000000002,
+          1.5
+         ],
+         "color": "#c87a4a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "Clear_glass_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Clear_glass_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "g",
+         "brush": "cube",
+         "at": [
+          -0.95,
+          1.75,
+          1.9449999999999998
+         ],
+         "size": [
+          5.699999999999999,
+          1.7000000000000002,
+          0.07000000000000006
+         ],
+         "color": "#bfe6f2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "dg",
+         "brush": "cube",
+         "at": [
+          2.9,
+          1.25,
+          2.25
+         ],
+         "size": [
+          1.0,
+          2.0999999999999996,
+          0.10000000000000009
+         ],
+         "color": "#bfe6f2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lumber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Lumber_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Lumber_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "m0",
+         "brush": "cube",
+         "at": [
+          -1.9,
+          1.75,
+          2.025
+         ],
+         "size": [
+          0.1200000000000001,
+          1.7000000000000002,
+          0.15000000000000013
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "m1",
+         "brush": "cube",
+         "at": [
+          0.0,
+          1.75,
+          2.025
+         ],
+         "size": [
+          0.12,
+          1.7000000000000002,
+          0.15000000000000013
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "sill",
+         "brush": "cube",
+         "at": [
+          -0.9500000000000002,
+          0.835,
+          2.325
+         ],
+         "size": [
+          6.0,
+          0.17000000000000004,
+          0.44999999999999973
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "roof",
+         "brush": "cube",
+         "at": [
+          0.0,
+          3.55,
+          0.0
+         ],
+         "size": [
+          8.8,
+          0.3999999999999999,
+          5.2
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "jamb",
+         "brush": "cube",
+         "at": [
+          2.2750000000000004,
+          1.25,
+          2.3499999999999996
+         ],
+         "size": [
+          0.1499999999999999,
+          2.5,
+          0.30000000000000027
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "jamb2",
+         "brush": "cube",
+         "at": [
+          3.5250000000000004,
+          1.25,
+          2.3499999999999996
+         ],
+         "size": [
+          0.1499999999999999,
+          2.5,
+          0.30000000000000027
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "head",
+         "brush": "cube",
+         "at": [
+          2.9000000000000004,
+          2.45,
+          2.3499999999999996
+         ],
+         "size": [
+          1.4,
+          0.19999999999999973,
+          0.30000000000000027
+         ],
+         "color": "#2f9e9a",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "Steel_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Steel_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "counter",
+         "brush": "cube",
+         "at": [
+          -1.0,
+          0.575,
+          1.3
+         ],
+         "size": [
+          4.8,
+          1.15,
+          0.6000000000000001
+         ],
+         "color": "#d8dee4",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Food",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Food_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Food_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "f0",
+         "brush": "sphere",
+         "at": [
+          -2.9,
+          1.22,
+          1.3
+         ],
+         "size": [
+          0.55,
+          0.3,
+          0.42
+         ],
+         "color": "#e8453c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "f1",
+         "brush": "sphere",
+         "at": [
+          -2.0,
+          1.22,
+          1.3
+         ],
+         "size": [
+          0.55,
+          0.3,
+          0.42
+         ],
+         "color": "#ffc928",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "f2",
+         "brush": "sphere",
+         "at": [
+          -1.0,
+          1.22,
+          1.3
+         ],
+         "size": [
+          0.55,
+          0.3,
+          0.42
+         ],
+         "color": "#3fae5a",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "f3",
+         "brush": "sphere",
+         "at": [
+          0,
+          1.22,
+          1.3
+         ],
+         "size": [
+          0.55,
+          0.3,
+          0.42
+         ],
+         "color": "#ff8a1f",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "f4",
+         "brush": "sphere",
+         "at": [
+          0.9,
+          1.22,
+          1.3
+         ],
+         "size": [
+          0.55,
+          0.3,
+          0.42
+         ],
+         "color": "#c8843c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_sign",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_sign_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Plastic_sign_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "tray",
+         "brush": "cube",
+         "at": [
+          0.0,
+          3.85,
+          1.7999999999999998
+         ],
+         "size": [
+          4.0,
+          0.20000000000000018,
+          0.9999999999999998
+         ],
+         "color": "#3b78c8",
+         "round": 0.2,
+         "blend": 0
+        },
+        {
+         "name": "bowl",
+         "brush": "lathe",
+         "at": [
+          -0.7,
+          4.4,
+          1.8
+         ],
+         "profile": [
+          [
+           0.35,
+           -0.45
+          ],
+          [
+           0.8,
+           0.0
+          ],
+          [
+           0.95,
+           0.45
+          ]
+         ],
+         "color": "#f6f4ee",
+         "blend": 0
+        },
+        {
+         "name": "soup",
+         "brush": "sphere",
+         "at": [
+          -0.7,
+          4.82,
+          1.8
+         ],
+         "size": [
+          1.6,
+          0.55,
+          1.3
+         ],
+         "color": "#ff9a2e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cup",
+         "brush": "lathe",
+         "at": [
+          0.95,
+          4.5,
+          1.8
+         ],
+         "profile": [
+          [
+           0.32,
+           -0.55
+          ],
+          [
+           0.45,
+           0.55
+          ]
+         ],
+         "color": "#e8453c",
+         "blend": 0
+        },
+        {
+         "name": "straw",
+         "brush": "cylinder",
+         "from": [
+          0.95,
+          4.9,
+          1.8
+         ],
+         "to": [
+          1.35,
+          5.7,
+          1.8
+         ],
+         "radius": 0.08,
+         "color": "#2f7fd6",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "fk",
+         "brush": "cylinder",
+         "from": [
+          1.75,
+          3.9,
+          1.8
+         ],
+         "to": [
+          1.75,
+          4.7,
+          1.8
+         ],
+         "radius": 0.09,
+         "color": "#c9d2da",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "fkh",
+         "brush": "cube",
+         "at": [
+          1.75,
+          4.75,
+          1.7999999999999998
+         ],
+         "size": [
+          0.3999999999999999,
+          0.1999999999999993,
+          0.15999999999999992
+         ],
+         "color": "#c9d2da",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tine0",
+         "brush": "cube",
+         "at": [
+          1.6,
+          5.05,
+          1.8
+         ],
+         "size": [
+          0.10000000000000009,
+          0.5,
+          0.1200000000000001
+         ],
+         "color": "#c9d2da",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tine1",
+         "brush": "cube",
+         "at": [
+          1.75,
+          5.05,
+          1.8
+         ],
+         "size": [
+          0.10000000000000009,
+          0.5,
+          0.1200000000000001
+         ],
+         "color": "#c9d2da",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tine2",
+         "brush": "cube",
+         "at": [
+          1.9,
+          5.05,
+          1.8
+         ],
+         "size": [
+          0.10000000000000009,
+          0.5,
+          0.1200000000000001
+         ],
+         "color": "#c9d2da",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_door",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Wood_door_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 1.022727,
+     "children": [
+      {
+       "name": "Wood_door_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.07499999999999996
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "leaf",
+         "brush": "cube",
+         "at": [
+          2.9000000000000004,
+          1.19,
+          2.3099999999999996
+         ],
+         "size": [
+          1.1,
+          2.34,
+          0.14000000000000012
+         ],
+         "color": "#e8603c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "hole",
+         "brush": "cube",
+         "at": [
+          2.9,
+          1.55,
+          1.7
+         ],
+         "size": [
+          0.7000000000000002,
+          1.1,
+          3.4
+         ],
+         "color": "#e8603c",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
