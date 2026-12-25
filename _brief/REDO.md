@@ -1,0 +1,31 @@
+# Redoing the everyday, food and vehicles assets
+
+The user (25 Dec 2026): these are significantly lower in quality than the culture packs. They were made fast: one candidate each, no reference, few shapes, looked at from one side. They work in the game as placeholders. Make each one again properly; quality before number.
+
+**What:** every type with a `"redo"` line in `type.json`. **Order:** `_brief/redo_order.txt`, the words players want most first. Types without a `redo` line are somebody else's; the game's agent still adds new ones and does not touch these.
+
+**The bar:** the best culture pieces, such as those in `fantasy`, `norse` and `korean`. Read `_brief/JUDGING.md` and `_brief/GUIDE.md`, then `_brief/EVERYDAY.md`, `_brief/TAGS.md` and `_brief/CONSTRUCTION.md`.
+
+## One type
+1. Look at real pictures of the thing first: what gives it its outline, its proportions, how its parts meet. Only to learn from: copy no single design, brand or photo, and put no picture in git. `*.jpg` is ignored; keep them under `_scratch/`.
+2. Look at the present asset and write down what is weak.
+3. Write several candidates that really differ, in the next free numbers (`c02` and up). Not a few more shapes on the old one. Design scripts of the old ones: `tools/designs/ev_*.py`, good for helpers, not as the bar.
+4. Build (`python tools/lib.py build <dir> cNN`) and look large at all sides in `img/cNN_color.png`, then from far off: still known at a glance?
+5. Compare candidates with each other and with the old one, `python tools/elo.py run --type <id> --pairs 20`. Go on until the winner is clearly better than the old one.
+6. `python tools/lib.py promote <dir> cNN`, take the `redo` line out of `type.json`, commit, push. A pull request per batch is fine.
+
+Start with about ten of different kinds (an animal, a vehicle, food, furniture, a building) and let the user judge those before going on.
+
+## What must stay, because the game uses it
+- The folder and `id`. Recipes, saved worlds and word lists point at them.
+- `tags.is` and the words in `aka`; adding true ones is fine.
+- Real size, within `max_dim_m`; facing +Z, standing on y = 0.
+- What each layer is made of. Animals keep their meat layer inside and the coat outside: burning and blowing up depend on it. Wood burns, metal does not, ice melts.
+- Loose, hinged and spinning `parts` as they are now, or better.
+- No lettering, digits, logos, brands or brand colour pairs, no trademark as the name (off-road car, flying disc, ice pop), nothing unsuitable for children. No liquids or flames, sockets instead.
+
+## Known traps
+- `"mode": "paint"` does nothing: use separate shapes for colours, `patches()` in `tools/animal_kit.py` for coats.
+- Colours are kept per mesh corner in the game, so a colour border on a smooth surface looks ragged. A real edge, groove or step at the border hides that.
+- `repeat` around x or z on a cylinder that is itself turned gives wrong places: put it on a `grp` around it.
+- Splines never get thinner than radius 1 cm: design small things larger inside a group with `size`.

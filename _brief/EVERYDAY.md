@@ -1,6 +1,6 @@
 # Everyday, food and vehicles: how to build a piece
 
-For "the Everything Game": a player types a word and the thing appears. These are the words most players try first (`everyday/types.json`, `food/types.json`, `vehicles/types.json`; `batch` in each type groups what shares parts). No reference pictures: build the one shape everybody knows, so that it is recognised at a glance from ten metres.
+For "the Everything Game": a player types a word and the thing appears. These are the words most players try first (`everyday/types.json`, `food/types.json`, `vehicles/types.json`; `batch` in each type groups what shares parts). There are no reference sheets, so look at real pictures of the thing yourself and build the one shape everybody knows, so that it is recognised at a glance from ten metres.
 
 Read once: `_brief/GUIDE.md`, `_brief/CONSTRUCTION.md`, `_brief/TAGS.md` (it wins), `tools/sdfkit.py`, and "Form rules" and "Working" in `_brief/FANTASY.md`.
 
