@@ -659,6 +659,7 @@ def restaurant():
                    "Plastic": M("plastic"), "Steel_roof": M("steel", "painted", hollow=True), "Leaf": M("leaf")}
     t["parts"] = {"door": {"layers": ["Wood_door", "Clear_glass_door"], "joint": "hinge", "pivot": [DX-DW/2, 1.35, Z1-.09], "axis": [0, 1, 0]}}
     about = "Mass: a low corner building with a red band and parapet. Cut: windows, doors and roof well. Added: brick base, framed shop windows, glazed door, mitred striped awnings with scalloped edges on two sides, arched blank board with fork, plate and knife, roof machines, a plank terrace with three tables, chairs and tubs."
+    plaster_roof = [grp("on_the_roof", plaster_roof, at=[0, .36, 0])]
     return about, t, [L("Plaster", [grp("walls", walls), *trim, *sills], .85), L("Brick_base", base, .85), L("Lumber_deck", deck, .75), L("Wood", frames+tubs+tops, .6), L("Clear_glass", glass, .08, .1),
                       L("Wood_door", door_w, .55), L("Clear_glass_door", door_g, .08, .1), L("Canvas", canvas, .85), L("Lumber_sign", sign, .7), L("Steel_sign", steel+posts, .35, .55),
                       L("Plastic", chairs, .4), L("Steel_roof", plaster_roof, .45, .4), L("Leaf", greens, .9)]
@@ -887,6 +888,280 @@ def toy_robot():
     steel = [g for g in steel if g["name"] != "dome"]
     about = "Mass: a tin robot of pressed boxes with rounded seams. Cut: chest panel, seams, vents, mouth grille, claw gaps. Added: two gauges with needles, lamp windows, knobs, rimmed eyes, red ear knobs with antennae, dome lamp, jointed arms with C claws, jointed legs on big red shoes, a butterfly key in the back."
     return about, t, [L("Steel", steel, .28, .55), L("Plastic_eyes", lens, .2), L("Plastic_dome", dome, .15), L("Steel_arm_l", arm(1), .28, .55), L("Steel_arm_r", arm(-1), .28, .55), L("Steel_key", key, .3, .6)]
+
+# ============================================================ BASEBALL BAT
+@design("baseball_bat", "c02")
+def baseball_bat():
+    ASH, ASH_D, TAPE, TAPE_E, TAPE_G = "#d9a864", "#b98545", "#2f3542", "#66718c", "#101218"
+    prof = [[0, -.430], [.021, -.4285], [.0258, -.420], [.0252, -.410], [.0185, -.401], [.0137, -.388], [.0126, -.36], [.0126, -.25], [.0135, -.16], [.0158, -.07],
+            [.0195, .02], [.0248, .11], [.0298, .19], [.0328, .27], [.0338, .34], [.0334, .39], [.0318, .412], [.0290, .424], [.0245, .430]]
+    def r_at(y):
+        for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
+            if y0 <= y <= y1: return r0+(r1-r0)*(y-y0)/(y1-y0)
+        return .0126
+    wood = [lathe("turned", [0, 0, 0], prof, ASH),
+            ball("cup", [0, .4375, 0], [.043, .034, .043], ASH_D, mode="sub"),
+            ball("knob_dimple", [0, -.4335, 0], [.016, .010, .016], ASH_D, mode="sub"),
+            # a few long grain lines, each on its own tilted plane
+            *[box(f"grain{i}", [0, .20+dy, dz], [.001, .34, .08], ASH_D, rotate=[rx, ry, rz], mode="seam", blend=.0011) for i, (dy, dz, rx, ry, rz) in
+              enumerate(((.02, .0, 1.5, 24, 2), (-.03, .0, -2.0, 71, -1.5), (.05, .0, 2.5, -38, 1), (-.02, .0, -1.0, -76, -3)))]]
+    # the tape: a sleeve, then the overlapping edge and its shadow line wound round as true helices
+    y0, y1, pitch, K = -.386, -.150, .021, 20.0
+    sleeve = [[r_at(y)+.0017, y] for y in (-.386, -.37, -.34, -.29, -.25, -.20, -.175, -.150)]
+    def helix(n, off, lift, r, c, **k):
+        out, turns = [], int((y1-y0-.004)/pitch)
+        for j in range(turns):
+            pts = []
+            for i in range(9):
+                u = j+i/8; y = y0+.004+off+pitch*u; a = u*2*math.pi; R_ = r_at(y)+lift
+                pts.append((R_*math.cos(a)*K, y*K, R_*math.sin(a)*K, r*K))
+            out.append(spl(f"{n}{j}", pts, c, **k))
+        return out
+    wound = helix("edge", 0, .0022, .0012, TAPE_E)+helix("shade", .0046, .0025, .0011, TAPE_G, mode="sub")
+    tape = [lathe("sleeve", [0, 0, 0], sleeve, TAPE), ball("bore", [0, 0, 0], [.001, .001, .001], TAPE, mode="sub"),
+            grp("wound", wound, size=1/K),
+            lathe("end_band", [0, 0, 0], [[.0120, -.156], [r_at(-.150)+.0027, -.154], [r_at(-.140)+.0027, -.141], [.0125, -.139]], TAPE_G)]
+    tape.pop(1)
+    # lying along z, both the barrel and the knob touching the ground
+    lie = lambda k: [grp("lying", k, at=[0, .0305, 0], rotate=[89.4, 0, 0])]
+    t = old("baseball_bat")
+    about = "Mass: one turned profile from knob to barrel, life size 86 cm, lying down. Cut: cupped barrel end, dimple in the knob, grain lines. Added: grip tape as a sleeve with its overlapping edge wound in a true spiral and a closing band."
+    return about, t, [L("Wood", lie(wood), .5), L("Leather_grip", lie(tape), .65)]
+
+# ================================================================ GIFT BOX
+@design("gift_box", "c02")
+def gift_box():
+    RED, RED_F, RED_D, LID, LID_F, GOLD, GOLD_D = "#cf2c38", "#da3a44", "#8e1822", "#d9333f", "#e4454e", "#f2bd3a", "#c28d1f"
+    W, H = .220, .198; h = W/2
+    body = [box("case", [0, H/2, 0], [W, H, W], RED, round=.015)]
+    def flap(n, pts, out, c):
+        return grp(n, [front("sheet", pts, h-.002, h+out, c)])
+    ends = []
+    for turn in (90, -90):
+        k = [flap("side_l", [(-h+.001, .004), (-.012, .095), (-h+.001, .178)], .0012, RED_F), flap("side_r", [(h-.001, .004), (.012, .095), (h-.001, .178)], .0012, RED_F),
+             flap("bottom", [(-h+.001, .001), (h-.001, .001), (0, .122)], .0022, LID_F)]
+        ends.append(grp(f"end{turn}", k, rotate=[0, turn, 0]))
+    body += ends
+    # creases where the paper is folded round the faces
+    body += [box("crease_f", [-.062, .048, h], [.0009, .128, .006], RED_D, rotate=[0, 0, -49], mode="seam", blend=.0012),
+             box("crease_b", [.064, .050, -h], [.0009, .130, .006], RED_D, rotate=[0, 0, 50], mode="seam", blend=.0012),
+             box("lap", [.052, H/2, -h], [.0009, H, .006], RED_D, mode="seam", blend=.0012)]
+    RW = .040
+    ribbon = [box("band_front", [0, .094, h+.0009], [RW, .187, .0044], GOLD, round=.08),
+              box("band_back", [0, .094, -h-.0009], [RW, .187, .0044], GOLD, round=.08),
+              box("band_side", [h+.0012, .094, 0], [.0044, .187, RW], GOLD, round=.08, mirror="x"),
+              box("under_x", [0, .0015, 0], [W+.004, .003, RW], GOLD), box("under_z", [0, .0015, 0], [RW, .003, W+.004], GOLD),
+              *[box(f"sel{i}", at, size, GOLD_D, mode="seam", blend=.0011) for i, (at, size) in enumerate((([.0145, .1, h+.003], [.0008, .2, .006]), ([-.0145, .1, h+.003], [.0008, .2, .006]),
+                                                                                                        ([h+.0034, .1, .0145], [.006, .2, .0008]), ([h+.0034, .1, -.0145], [.006, .2, .0008])))]]
+    # the lid: a shallow cap with a wrapped edge
+    LW, LY0, LY1 = .234, .176, .224; lh = LW/2
+    lid = [box("cap", [0, (LY0+LY1)/2, 0], [LW, LY1-LY0, LW], LID, round=.05),
+           box("hollow", [0, LY0, 0], [W+.003, .052, W+.003], RED_D, mode="sub"),
+           *[grp(f"fold{turn}", [front("tri", [(-lh+.004, LY1-.003), (-lh+.004, LY0+.001), (-.050, LY0+.001)], lh-.002, lh+.0011, LID_F),
+                                 front("tri2", [(lh-.004, LY1-.003), (lh-.004, LY0+.001), (.050, LY0+.001)], lh-.002, lh+.0011, LID_F)], rotate=[0, turn, 0]) for turn in (90, -90)],
+           box("edge_fold", [0, LY0+.007, lh], [LW+.01, .0009, .006], RED_D, mode="seam", blend=.0011),
+           box("edge_fold_b", [0, LY0+.007, -lh], [LW+.01, .0009, .006], RED_D, mode="seam", blend=.0011)]
+    TOP = LY1
+    bow = [box("top_x", [0, TOP+.0006, 0], [LW+.004, .0034, RW], GOLD), box("top_z", [0, TOP+.0009, 0], [RW, .0034, LW+.004], GOLD),
+           box("drop_x", [lh+.0012, (LY0+LY1)/2+.001, 0], [.0042, LY1-LY0, RW], GOLD, mirror="x"), box("drop_z", [0, (LY0+LY1)/2+.001, lh+.0012], [RW, LY1-LY0, .0042], GOLD),
+           box("drop_zb", [0, (LY0+LY1)/2+.001, -lh-.0012], [RW, LY1-LY0, .0042], GOLD)]
+    def loop(n, yaw, lift, ln, rr, width, c):
+        """A hollow teardrop of ribbon: from the knot out along x, its open eye facing the sides."""
+        def drop(nm, shrink, wid, col, **k):
+            r = rr-shrink; x = ln-rr
+            a = math.asin(r/math.hypot(x, 0)) if r < x else 1.2
+            tx, ty = x-r*math.sin(a), r*math.cos(a)
+            x0 = shrink*2.0
+            return grp(nm, [cyl("round", [x, 0, 0], r, wid, col, axis="z"), front("neck", [(x0, -.0045+shrink), (tx, -ty), (x+.001, 0), (tx, ty), (x0, .0045-shrink)], -wid/2, wid/2, col)], **k)
+        kids = [drop("outer", 0, width, c), drop("inner", .0036, width+.02, GOLD_D, mode="sub"),
+                box("pinch_a", [.006, 0, width/2+.006], [.052, .09, .016], c, rotate=[0, 24, 0], mode="sub"),
+                box("pinch_b", [.006, 0, -width/2-.006], [.052, .09, .016], c, rotate=[0, -24, 0], mode="sub"),
+                box("fold_line", [.035, 0, 0], [.05, .2, .0009], GOLD_D, mode="seam", blend=.0012)]
+        return grp(n, [grp("tilt", kids, rotate=[0, 0, lift])], at=[0, TOP+.012, 0], rotate=[0, yaw, 0])
+    bow += [loop("loop_r", -8, 17, .100, .025, .046, GOLD), loop("loop_l", 188, 20, .095, .024, .046, GOLD),
+            loop("loop_back", 104, 28, .062, .018, .036, "#e9b132")]
+    def tail(n, yaw, ln, wob):
+        k = [box("root", [0, .006, .024], [.026, .0042, .052], GOLD, rotate=[12, 0, 0], round=.1),
+             box("run", [0, .0006, .045+(ln-.045)/2], [.031, .0038, ln-.038], GOLD, round=.08),
+             box("notch", [0, 0, ln+.014], [.027, .03, .027], GOLD_D, rotate=[0, 45, 0], mode="sub"),
+             box("centre", [0, .003, ln*.6], [.0009, .03, ln*.55], GOLD_D, mode="seam", blend=.0012)]
+        return grp(n, k, at=[0, TOP+.0028, 0], rotate=[0, yaw, 0])
+    bow += [tail("tail_r", 33, .112, 1), tail("tail_l", -40, .104, -1),
+            grp("knot", [ball("core", [0, TOP+.015, 0], [.034, .032, .050], GOLD), box("wrap_a", [.009, TOP+.016, 0], [.0012, .05, .06], GOLD_D, rotate=[0, 6, -18], mode="seam", blend=.002),
+                         box("wrap_b", [-.009, TOP+.016, 0], [.0012, .05, .06], GOLD_D, rotate=[0, -6, 18], mode="seam", blend=.002)])]
+    t = old("gift_box")
+    about = "Mass: a wrapped box and a shallow lid. Cut: lid hollow, paper creases, ribbon edge lines, hollow bow loops, notched tail ends. Added: folded paper flaps at both ends, ribbon standing on the paper, three bow loops, knot and two tails on the lid."
+    return about, t, [L("Cardboard", body, .7), L("Silk_ribbon", ribbon, .35), L("Cardboard_lid", lid, .7), L("Silk_bow", bow, .35)]
+
+# ================================================================ LEMONADE
+@design("lemonade", "c02")
+def lemonade():
+    GL, GL_D, GL_L, RED, WHT, PEEL, PITH, PULP, PULP_D, PEEL_D = "#dff0f5", "#b4d4e0", "#f4fbfd", "#dc3038", "#fbf6ea", "#f4c614", "#fbf3cf", "#f7df4e", "#efcf2e", "#dba90c"
+    glass = [lathe("wall", [0, 0, 0], [[.0300, 0], [.0338, .0016], [.0345, .006], [.0355, .024], [.0400, .085], [.0448, .149], [.0452, .1525]], GL),
+             lathe("inside", [0, 0, 0], [[0, .0215], [.024, .022], [.0300, .0245], [.0322, .031], [.0368, .085], [.0426, .160]], GL_L, mode="sub"),
+             ball("punt", [0, -.0065, 0], [.046, .022, .046], GL_D, mode="sub"),
+             ringy("base_line", .06, .0338, .0016, GL_D, at=(0, .0185, 0)) | {"mode": "seam", "blend": .0009},
+             ringy("lip", .0456, .0424, .0036, GL_L, at=(0, .1515, 0), rd=1.0)]
+    # the straw: two runs and a ribbed elbow, striped
+    A, B, C_, D_ = V3(-.014, .026, .006), V3(.030, .172, -.004), V3(.036, .1855, -.0052), V3(.078, .208, -.008)
+    def mix(p, q, u): return tuple(a+(b-a)*u for a, b in zip(p, q))
+    straw = []
+    for nm, p, q, cnt in (("low", A, B, 13), ("high", C_, D_, 5)):
+        for i in range(cnt):
+            col = RED if i % 2 else WHT
+            straw.append(rod(f"{nm}{i}", mix(p, q, i/cnt), mix(p, q, (i+1)/cnt), .00505 if i % 2 else .0048, col, .0))
+    for i in range(6):
+        u = i/5; p = mix(mix(B, (.032, .181, -.0045), u), mix((.032, .181, -.0045), C_, u), u); straw.append(ball(f"rib{i}", p, .0112, WHT))
+    for i in range(5):
+        u = (i+.5)/5; p = mix(mix(B, (.032, .181, -.0045), u), mix((.032, .181, -.0045), C_, u), u); straw.append(ball(f"pinch{i}", p, .0084, "#e9e1cf"))
+    straw.append(rod("mouth_bore", mix(C_, D_, .86), mix(C_, D_, 1.1), .0028, "#8b8778", .0, mode="sub"))
+    # the lemon wheel, slit over the rim
+    R = .0335
+    sl = [cyl("peel", [0, 0, 0], R, .0082, PEEL, axis="z", round=.45), cyl("pith_step", [0, 0, 0], R*.875, .02, PITH, axis="z", mode="sub"),
+          cyl("pith", [0, 0, 0], R*.88, .0078, PITH, axis="z", round=.1)]
+    for i in range(9):
+        a = i*40+8; grow = (1, .96, 1.02, .98, 1, .95, 1.01, .97, 1)[i]
+        sl.append(grp(f"seg{i}", [front("wedge", [(0, .0045), (-.0062, .0165*grow), (-.0082, .0235*grow), (-.0046, .0262*grow), (.0046, .0262*grow), (.0082, .0235*grow), (.0062, .0165*grow)], -.0047, .0047, PULP),
+                                  box("juice", [0, .019*grow, 0], [.0006, .012, .0104], PULP_D, mode="seam", blend=.0006)], rotate=[0, 0, a]))
+    sl.append(cyl("eye", [0, 0, 0], .0028, .0096, PITH, axis="z", round=.3))
+    slice_ = [grp("wheel", sl, at=[-.0475, .1605, .004], rotate=[0, 0, 12]),
+              box("slit", [-.0441, .1315, .004], [.0040, .046, .03], PITH, rotate=[0, 0, -3.5], mode="sub")]
+    t = old("lemonade")
+    about = "Mass: a tapering tumbler with a heavy base, left empty for the game's drink. Cut: inside, punt under the foot, base line, slit in the lemon wheel. Added: rounded lip, a striped bent straw with a ribbed elbow, a lemon wheel with rind, pith and nine segments on the rim."
+    return about, t, [L("Glass", glass, .04, .1), L("Paper_straw", straw, .5), L("Fruit_slice", slice_, .35)]
+def V3(*p): return tuple(p)
+
+# ================================================================= DIAMOND
+@design("diamond", "c02")
+def diamond():
+    Rg, Rt = .5, .28; yg0 = .0; yg1 = .032
+    th_c = math.radians(34.5); th_p = math.radians(40.9)
+    def pt(r, y, a): return (r*sn(a), y, r*cs(a))
+    yt = yg1+(Rg-Rt)*math.tan(th_c)
+    rm = .392; ym = yg1+(Rg-rm*cs(22.5))*math.tan(th_c)          # where two kites and a star meet
+    yc = yg0-Rg*math.tan(th_p)
+    rp = .135; yp = yg0-(Rg-rp*cs(22.5))*math.tan(th_p)          # tips of the long lower girdle facets
+    def facet(n, p, q, r_, c, inside=(0, -.1, 0)):
+        u = [b-a for a, b in zip(p, q)]; v = [b-a for a, b in zip(p, r_)]
+        nr = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]
+        cen = [(a+b+d)/3 for a, b, d in zip(p, q, r_)]
+        if sum(a*(b-d) for a, b, d in zip(nr, cen, inside)) < 0: nr = [-a for a in nr]
+        return plane(n, nr, cen, c, 4)
+    cuts = [box("stone", [0, (yt+yc)/2, 0], [1.02, yt-yc, 1.02], "#e8f7ff")]
+    cuts.append(plane("table", (0, 1, 0), (0, yt, 0), "#dff2fd", 4))
+    for k in range(8):
+        a = 45*k; S_ = pt(rm, ym, a+22.5); S0 = pt(rm, ym, a-22.5); T0 = pt(Rt, yt, a); T1 = pt(Rt, yt, a+45); Mk = pt(Rg, yg1, a); M1 = pt(Rg, yg1, a+45); G = pt(Rg, yg1, a+22.5)
+        cuts.append(facet(f"kite{k}", T0, Mk, S_, ("#b6dbf4", "#e4f4fd")[k % 2]))
+        cuts.append(facet(f"star{k}", T0, T1, S_, ("#ffffff", "#98c4e8")[k % 2]))
+        cuts.append(facet(f"upper_a{k}", Mk, S_, G, ("#d3ecfb", "#a9d2f0", "#f4fbff", "#c2e2f7")[k % 4]))
+        cuts.append(facet(f"upper_b{k}", M1, S_, G, ("#f4fbff", "#c9e6f9", "#a0cbec", "#e2f3fd")[k % 4]))
+        Bk = pt(Rg, yg0, a); B1 = pt(Rg, yg0, a+45); Gb = pt(Rg, yg0, a+22.5); Pk = pt(rp, yp, a+22.5); C_ = (0, yc, 0)
+        cuts.append(facet(f"main{k}", Bk, C_, Pk, ("#a9dcff", "#e6f6ff")[k % 2]))
+        cuts.append(facet(f"low_a{k}", Bk, Pk, Gb, ("#d2efff", "#a4d8ff", "#f4fbff", "#bfe4ff")[k % 4]))
+        cuts.append(facet(f"low_b{k}", B1, Pk, Gb, ("#f4fbff", "#c4e8ff", "#98d0ff", "#dcf2ff")[k % 4]))
+        for j, (p, q) in enumerate(((Bk, Gb), (Gb, B1))):
+            m = [(p[0]+q[0])/2, 0, (p[2]+q[2])/2]
+            cuts.append(plane(f"girdle{k}_{j}", m, (m[0], 0, m[2]), ("#f7fcff", "#bfdff6")[(k+j) % 2], 4))
+    cuts.append(plane("culet", (0, -1, 0), (0, yc+.022, 0), "#cfe9fa", 4))
+    D = .02
+    stone = [grp("brilliant", [grp("cut", cuts, at=[0, -(yc+.022), 0])], size=D)]
+    t = old("diamond")
+    t.pop("scale", None)
+    about = "Mass: one brilliant cut stone, 2 cm across, standing on a tiny culet. Cut: table, eight star and eight kite facets, sixteen upper girdle facets, a faceted girdle, sixteen long lower facets and eight pavilion mains."
+    return about, t, [L("Diamond", stone, .04, .15)]
+
+# ==================================================================== MOON
+def aim(nr):
+    """rotate that turns local +Z onto the direction nr."""
+    l = math.hypot(*nr); x, y, z = (q/l for q in nr)
+    return P(-math.degrees(math.asin(max(-1, min(1, y)))), math.degrees(math.atan2(x, z)), 0)
+
+@design("moon", "c02")
+def moon():
+    BASE, HI, LOW, DEEP, MARE, MARE_D = "#cdcbc4", "#dddbd3", "#b0aea7", "#9a9891", "#a5a4a0", "#9b9a96"
+    a, c = .535, .165                      # half width, half depth of the lens
+    CX, CY, CR = .215, .185, .445          # the bite
+    def surf(x, y, sg=1): return sg*c*math.sqrt(max(0, 1-(x*x+y*y)/(a*a)))
+    def nrm(x, y, z): return (x/a**2, y/a**2, z/c**2)
+    def on(x, y, rr): return math.hypot(x, y) < a-rr*.9 and math.hypot(x-CX, y-CY) > CR+rr*.9
+    body = [ball("lens", [0, 0, 0], [2*a, 2*a, 2*c], BASE),
+            ball("rim_trim", [0, 0, 0], [2*a-.026, 2*a-.026, 1.5], BASE, mode="intersect", blend=.008),
+            ball("bite", [CX, CY, 0], [2*CR, 2*CR, 2.2], LOW, mode="sub", blend=.012)]
+    rnd = random.Random(11)
+    # dark seas: clumps of very shallow hollows with ragged outlines
+    for sg in (1, -1):
+        blots = []
+        for i, (mx, my, mr) in enumerate(((-.335, -.07, .095), (-.28, -.21, .085), (-.25, -.31, .070), (-.36, .15, .060), (-.345, .22, .045), (-.05, -.385, .055), (-.15, -.39, .050))):
+            for j in range(4):
+                q = j*1.6+rnd.uniform(-.5, .5); d = 0 if j == 0 else mr*rnd.uniform(.45, .80); r = mr*(.92 if j == 0 else rnd.uniform(.35, .60))
+                blots.append(ball(f"blot{i}{j}", [mx+d*math.cos(q), my+d*math.sin(q)*sg, sg*.35], [2*r, 2*r*rnd.uniform(.65, .95), .7], MARE, rotate=[0, 0, rnd.uniform(0, 180)], blend=.035))
+        body.append(grp(f"seas{sg}", [grp("outline", blots), ball("floor", [0, 0, 0], [2*a-.005, 2*a-.005, 2*c-.0065], MARE, mode="sub")], mode="sub", blend=.001))
+    def crater(n, x, y, r, sg, peak=False):
+        z = surf(x, y, sg); nr = nrm(x, y, z); l = math.hypot(*nr); nr = [q/l for q in nr]
+        k = [ball("rim", [0, 0, -.22*r], [2.7*r, 2.55*r, .74*r], BASE, blend=.55*r),
+             ball("bowl", [.05*r, .03*r, .60*r], [1.90*r, 1.78*r, 1.30*r], DEEP if r > .035 else LOW, mode="sub", blend=.14*r)]
+        if peak: k.append(ball("peak", [.05*r, -.08*r, .0], [.5*r, .5*r, .42*r], BASE, blend=.1*r))
+        return grp(n, k, at=P(x, y, z), rotate=aim(nr))
+    big = [(-.24, -.20, .068, True), (-.40, .03, .040, False), (.10, -.42, .052, True), (-.27, .27, .036, False), (-.06, -.33, .028, False), (-.43, -.18, .030, False),
+           (.27, -.39, .026, False), (-.16, .41, .025, False), (-.36, -.31, .018, False), (-.21, -.02, .022, False), (.02, -.48, .017, False), (-.45, .14, .018, False)]
+    for sg in (1, -1):
+        for i, (x, y, r, pk) in enumerate(big):
+            x2, y2 = (x, y) if sg > 0 else (x*.96+.02*math.sin(i*2.1), y*.95-.025*math.cos(i*1.7))
+            if on(x2, y2, r*.8): body.append(crater(f"crater{sg}_{i}", x2, y2, r, sg, pk))
+        k = 0
+        while k < 24:
+            x, y = rnd.uniform(-.53, .45), rnd.uniform(-.53, .5); r = .006+.012*rnd.random()**2
+            if not on(x, y, r*1.6): continue
+            z = surf(x, y, sg); n = nrm(x, y, z); l = math.hypot(*n); n = [q/l for q in n]
+            body.append(ball(f"pit{sg}_{k}", [x+n[0]*r*.45, y+n[1]*r*.45, z+n[2]*r*.45], 2*r, DEEP, mode="sub", blend=.002)); k += 1
+    y_floor = -.522
+    body.append(box("sole", [0, y_floor-.3, 0], [2, .6, 1], LOW, mode="sub"))
+    t = old("moon")
+    about = "Mass: a thick lens-shaped disc with a round bite, leaving a crescent with two sharp horns, standing on its belly. Cut: ragged shallow seas, crater bowls, many small pits of unlike size, a flat sole. Added: raised crater rims and central peaks."
+    return about, t, [L("Lumber", [grp("moon", body, at=[0, -y_floor, 0])], .75)]
+
+# ===================================================================== SUN
+@design("sun", "c02")
+def sun():
+    GOLD, GOLD_L, GOLD_D, RAY, RAY_L, EYE, MOUTH, CHEEK, WHITE = "#f6bd22", "#ffd04a", "#c98a10", "#f0a51c", "#ffc43a", "#5a3310", "#7a3d10", "#f58a3a", "#ffffff"
+    R = .285
+    rays = []
+    for i in range(12):
+        long_ = i % 2 == 1; bend = 1 if i % 2 else -1
+        r1 = .625 if long_ else .535
+        def pts(z, rs):
+            out = []
+            for j, (u, off, rr) in enumerate(((0, 0, .078), (.25, .042, .060), (.50, .012, .043), (.74, -.036, .028), (1.0, .018, .0115))):
+                out.append((off*bend*(1 if long_ else .85), R-.045+(r1-R+.045)*u, z, rr*rs))
+            return out
+        ray = grp("flat", [spl("blade", pts(0, 1.0), RAY), box("slab", [0, .45, 0], [.5, .6, .078], RAY, mode="intersect", blend=.02)])
+        ridge = [spl("ridge_f", [(x, y, .022, max(.0102, r*.34)) for x, y, z, r in pts(0, 1.0)], RAY_L, blend=.012),
+                 spl("ridge_b", [(x, y, -.022, max(.0102, r*.34)) for x, y, z, r in pts(0, 1.0)], RAY_L, blend=.012)]
+        rays.append(grp(f"ray{i}", [ray, *ridge], rotate=[0, 0, i*30]))
+    def fz(x, y): return .112*math.sqrt(max(0, 1-(x*x+y*y)/.34**2))
+    def arc(n, cx, cy, r, a0, a1, th, z, c, **k):
+        pts = [(cx+r*cs(a0+(a1-a0)*j/6), cy+r*sn(a0+(a1-a0)*j/6)) for j in range(7)]
+        return spl(n, [(x, y, z if z is not None else fz(x, y)+.001, th*(1 if 0 < j < 6 else .82)) for j, (x, y) in enumerate(pts)], c, **k)
+    face_ = [ball("dome", [0, 0, 0], [.68, .68, .224], GOLD), cyl("trim", [0, 0, 0], R, .3, GOLD, axis="z", mode="intersect", blend=.012),
+             ringz("rim", R+.022, R-.026, -.055, .055, GOLD_L, rd=.45),
+             ringz("rim_line", R-.040, R-.050, -.2, .2, GOLD_D) | {"mode": "seam", "blend": .007}]
+    front_face = [ball("eye", [.095, .045, fz(.095, .045)-.010], [.062, .082, .042], EYE),
+                  ball("glint", [.083, .065, fz(.083, .065)+.0095], [.022, .022, .012], WHITE),
+                  arc("lid", .095, .045, .052, 28, 152, .0105, None, GOLD_D),
+                  arc("brow", .100, .070, .072, 52, 128, .0115, None, GOLD_D),
+                  ball("cheek", [.150, -.045, fz(.150, -.045)-.018], [.085, .065, .048], CHEEK, blend=.012)]
+    mid = [arc("smile", 0, .035, .128, 232, 308, .0135, None, MOUTH),
+           arc("dimple_l", -.080, -.062, .024, 110, 200, .0102, None, MOUTH), arc("dimple_r", .080, -.062, .024, -20, 70, .0102, None, MOUTH),
+           arc("lower_lip", 0, -.048, .060, 245, 295, .012, None, GOLD_D),
+           ball("nose", [0, -.008, fz(0, -.008)-.012], [.050, .068, .052], GOLD_L, blend=.022)]
+    both = [grp("front", [grp("pair", front_face, mirror="x"), *mid])]
+    both.append(grp("back", [grp("turned", [grp("pair", front_face, mirror="x"), *mid], rotate=[0, 180, 0])]))
+    LOW = .556
+    sunk = [grp("rays", rays), grp("face", face_), *both]
+    t = old("sun")
+    about = "Mass: a domed golden disc with a raised rim. Added: twelve flat wavy tapering rays, long and short in turn and bending opposite ways, each with a ridge; a calm face in relief on both sides with open eyes, lids, brows, nose, smile and cheeks."
+    K = .915
+    return about, t, [L("Lumber", [grp("sun", [grp("at_size", sunk, size=K)], at=[0, LOW*K, 0])], .42, .25)]
 
 def count(s): return sum(count(c) for c in s["children"]) if "children" in s else 1
 

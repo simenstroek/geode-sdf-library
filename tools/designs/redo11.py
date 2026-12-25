@@ -18,6 +18,8 @@ def find(shapes, name):
             q = find(s["children"], name)
             if q: return q
 def rod_(n, a, b, r, c): return {"name": n, "brush": "cylinder", "from": list(a), "to": list(b), "radius": r, "color": c, "round": 1, "blend": 0}
+def sn_(a): return math.sin(math.radians(a))
+def cs_(a): return math.cos(math.radians(a))
 def layer(spec, n): return next(l for l in spec["layers"] if l["name"] == n)
 
 # ====================================================================== repair: paint can
@@ -456,7 +458,7 @@ def mailbox():
     return about, tg, [L("Lumber", wood, .85), L("Steel", st, .35, .5), L("Steel_door", door, .35, .5), L("Steel_flag", flag, .4, .4), L("Steel_nails", nails, .3, .7)]
 
 # ====================================================================== TELEVISION
-TK, TK_L, TK_D, SC, SC_L, SC_M = "#26292e", "#4a5058", "#14161a", "#16222e", "#4a6074", "#263748"
+TK, TK_L, TK_D, SC, SC_L, SC_M = "#353a42", "#646c77", "#1d2026", "#16222e", "#4a6074", "#263748"
 @design("everyday/props/tech/television", "c02")
 def television():
     y0, H, W, fz = .098, .712, 1.228, .012              # bottom of the panel, height, width, front face
@@ -489,6 +491,356 @@ def television():
     tg = json.loads((ROOT / "everyday/props/tech/television/meta.json").read_text(encoding="utf-8"))["tags"]
     about = "Mass: a thin panel on a central foot. Cut: the screen opening, side parting line, vent slots and socket bay at the back, a speaker slot below. Added: glass with a diagonal sheen, chin lip and standby light, back swelling, mount screws, leaning neck and plate foot with pads."
     return about, tg, [L("Plastic", pl, .4), L("Clear_glass_screen", glass, .08)]
+
+# ====================================================================== CROWN (designed ten times life size)
+AU, AU_L, AU_D, RB, RB_L, SP, VV, VV_D = "#e3b23c", "#f6d377", "#a87a1f", "#c31f3c", "#ee6076", "#2b56c4", "#7a1d46", "#55112f"
+@design("everyday/props/decor/crown", "c02")
+def crown():
+    from sdfkit import almond
+    R = .93
+    gold, ruby, saph, cap = [], [], [], []
+    def around(n, ang, kids, **k): return grp(n, kids, rotate=[0, ang, 0], **k)       # kids face +z at radius R
+    def tor(n, y, ro, ri, h, c, rd=.8): return grp(n, [cyl("o", [0, y, 0], ro, h, c, round=rd), cyl("i", [0, y, 0], ri, h+.2, c, mode="sub")])
+    gold += [tor("band", .23, R, R-.09, .40, AU, .05), tor("rim_low", .065, R+.045, R-.11, .11, AU_L), tor("rim_low2", .155, R+.015, R-.09, .035, AU_D),
+             tor("rim_top", .405, R+.045, R-.11, .09, AU_L), tor("rim_top2", .325, R+.015, R-.09, .035, AU_D)]
+    for i in range(8):
+        a = i*45
+        stone = ruby if i % 2 == 0 else saph; c = RB if i % 2 == 0 else SP
+        if i % 2 == 0:      # oval stone in a collar
+            gold.append(around(f"bez{i}", a, [grp("s", [cyl("o", [0, 0, 0], .13, .07, AU_L, axis="z", round=.4), cyl("i", [0, 0, .04], .095, .07, AU_D, axis="z", mode="sub")], at=[0, .24, R+.0])]))
+            stone.append(around(f"gem{i}", a, [ball("g", [0, .24, R+.02], [.19, .165, .11], c), ball("glint", [-.035, .265, R+.066], [.04, .03, .03], RB_L)]))
+        else:               # lozenge
+            gold.append(around(f"bez{i}", a, [box("o", [0, .24, R], [.17, .17, .06], AU_L, rotate=[0, 0, 45], round=.15), box("i", [0, .24, R+.035], [.115, .115, .06], AU_D, rotate=[0, 0, 45], mode="sub")]))
+            stone.append(around(f"gem{i}", a, [box("g", [0, .24, R+.012], [.108, .108, .07], c, rotate=[0, 0, 45], round=.35)]))
+        gold.append(around(f"studs{i}", a+22.5, [ball("s", [0, .24, R+.01], [.085, .085, .06], AU_L), ball("u", [0, .325, R+.015], [.04, .04, .04], AU_L)]))
+    def pattee(n, y, z, s, depth=.075):
+        return grp(n, [box("sq", [0, 0, 0], [s, s, depth], AU, round=.12),
+                       *[cyl(f"bite{j}", [x*s*.57, yy*s*.57, 0], s*.34, depth+.1, AU_D, axis="z", mode="sub") for j, (x, yy) in enumerate(((.88, .88), (-.88, .88), (.88, -.88), (-.88, -.88)))],
+                       cyl("boss", [0, 0, depth*.4], s*.13, depth*.6, AU_L, axis="z", round=.6)], at=[0, y, z])
+    for i in range(4):
+        a = i*90
+        # crosses (under the arches) and lilies between them
+        gold.append(around(f"cross{i}", a, [box("foot", [0, .47, R-.02], [.15, .1, .09], AU, round=.3), pattee("p", .66, R-.01, .38), ball("pearl_top", [0, .885, R-.01], [.085, .085, .085], AU_L)]))
+        ruby.append(around(f"cross_gem{i}", a, [ball("g", [0, .66, R+.038], [.085, .085, .075], RB)])) if i % 2 == 0 else saph.append(around(f"cross_gem{i}", a, [ball("g", [0, .66, R+.038], [.085, .085, .075], SP)]))
+        gold.append(around(f"lily{i}", a+45, [grp("fl", [almond("mid", [0, .66, 0], .095, .24, .075, AU_L, round=.12),
+                                                     grp("sl", [almond("p", [0, 0, 0], .06, .17, .07, AU, round=.12)], at=[-.13, .585, 0], rotate=[0, 0, 42]),
+                                                     grp("sr", [almond("p", [0, 0, 0], .06, .17, .07, AU, round=.12)], at=[.13, .585, 0], rotate=[0, 0, -42]),
+                                                     ball("curl_l", [-.215, .65, 0], [.085, .085, .07], AU_L), ball("curl_r", [.215, .65, 0], [.085, .085, .07], AU_L),
+                                                     box("tie", [0, .505, .0], [.22, .065, .11], AU_L, round=.5), box("stem", [0, .455, 0], [.1, .1, .085], AU, round=.3)], at=[0, 0, R-.02])]))
+        # an arch from each cross to the middle, dipping under the orb, with a row of beads
+        path = [(R-.01, .86), (R+.075, 1.10), (R-.03, 1.33), (.66, 1.48), (.36, 1.49), (.06, 1.37)]
+        gold.append(around(f"arch{i}", a, [spl_("rail_l", [(-.062, y, z, .045) for z, y in path], AU), spl_("rail_r", [(.062, y, z, .045) for z, y in path], AU),
+                            spl_("web", [(0, y-.012, z-.006, .042) for z, y in path], AU_D)]))
+        dense = []
+        for (z0, y0), (z1, y1) in zip(path, path[1:]):
+            m = max(1, round(math.hypot(z1-z0, y1-y0)/.125))
+            dense += [(z0+(z1-z0)*j/m, y0+(y1-y0)*j/m) for j in range(m)]
+        gold.append(around(f"beads{i}", a, [ball(f"b{j}", [0, y+.045, z+.012], [.085, .085, .085], AU_L) for j, (z, y) in enumerate(dense[1:-1])]))
+    # orb and cross
+    gold += [cyl("neck", [0, 1.40, 0], .13, .12, AU, round=.3), ball("orb", [0, 1.59, 0], [.34, .33, .34], AU),
+             tor("orb_band", 1.59, .185, .14, .055, AU_L),
+             grp("hoop", [ball("o", [0, 1.59, 0], [.06, .37, .37], AU_L), box("cut", [0, 1.40, 0], [.2, .38, .5], AU_L, mode="sub")]),
+             cyl("cross_stem", [0, 1.79, 0], .045, .1, AU_L, round=.3), pattee("top_cross", 1.93, 0, .27, .075)]
+    ruby.append(ball("orb_gem", [0, 1.59, .17], [.08, .08, .06], RB))
+    # the velvet cap: four puffs, open underneath
+    puffs = [ball("dome", [0, .42, 0], [1.66, 1.66, 1.66], VV, blend=0)]
+    for i in range(4):
+        x, z = math.sin(math.radians(45+90*i)), math.cos(math.radians(45+90*i))
+        puffs.append(ball(f"puff{i}", [round(x*.30, 3), .80, round(z*.30, 3)], [1.04, .94, 1.04], VV, blend=.06))
+    puffs += [box("crease_a", [0, 1.45, 0], [.07, .42, 2.2], VV_D, mode="sub", blend=.14), box("crease_b", [0, 1.45, 0], [2.2, .42, .07], VV_D, mode="sub", blend=.14),
+              box("floor", [0, -.29, 0], [3, 1.3, 3], VV_D, mode="sub"), ball("hollow", [0, .30, 0], [1.46, 1.55, 1.46], VV_D, mode="sub")]
+    cap = puffs
+    def small(n, k): return grp(n, k, size=.1)
+    tg = json.loads((ROOT / "everyday/props/decor/crown/meta.json").read_text(encoding="utf-8"))["tags"]
+    about = "Mass: a gold circlet with rolled rims round a puffed velvet cap, hollow below. Repeats: eight set stones, four crosses and four lilies, four beaded arches meeting under an orb with a plain cross. Cut: stone collars, the cross shapes, creases of the cap."
+    return about, tg, [L("Gold", [small("gold", gold)], .28, .95), L("Ruby", [small("rubies", ruby)], .08), L("Sapphire", [small("sapphires", saph)], .08), L("Velvet_cap", [small("velvet", cap)], .95)]
+
+# ====================================================================== BRIEFCASE
+LE, LE_L, LE_D, TH, BS, BS_L, BS_D = "#6a331f", "#7d3f27", "#4a2214", "#d2a873", "#c9a04a", "#e8c97a", "#8a6a2a"
+@design("everyday/props/containers/briefcase", "c02")
+def briefcase():
+    le, br = [], []
+    W, H, D = .445, .305, .112           # body
+    zf = D/2                             # front face of the body
+    def body(g, n="core", c=LE): return box(n, [0, H/2, 0], [W+2*g, H+2*g, D+2*g], c, round=.14)
+    le.append(body(0))
+    # gusset sides: sunk panel with a centre fold, piping round front and back
+    le.append(grp("gusset_cut", [box("g", [W/2, H/2+.004, 0], [.016, H-.05, D-.03], LE_D, round=.3, mirror="x")], mode="sub"))
+    le.append(box("gusset_fold", [W/2-.008, H/2-.01, 0], [.008, H-.09, .008], LE_L, round=.9, mirror="x"))
+    for z in (zf-.009, -zf+.009):
+        le += [cyl("pipe_bottom", [0, .006, z], .0062, W-.04, LE_D, axis="x", round=.8),
+               cyl("pipe_side", [W/2-.004, H/2, z], .0062, H-.05, LE_D, round=.8, mirror="x")]
+    le.append(box("bottom_line", [0, .02, 0], [W+.05, .003, D+.05], LE_D, mode="seam", blend=.003))
+    # flap: over the top and down two thirds of the front, with a rolled edge and square-cut rounded corners
+    FB, FW = .115, W+.012                 # bottom of the flap, its width
+    def flap_shape(n, g, c, z0, z1):
+        r = .035; h = H+.012-FB; zc, zd = (z0+z1)/2, z1-z0
+        return grp(n, [box("a", [0, FB+r+(h-r)/2+g/2, zc], [FW+2*g, h-r+g, zd], c, round=.04),
+                       box("b", [0, FB+r/2, zc], [FW-2*r, r+2*g, zd], c, round=.0),
+                       cyl("corner", [FW/2-r, FB+r, zc], r+g, zd, c, axis="z", mirror="x")])
+    le += [flap_shape("flap", 0, LE_L, zf-.004, zf+.012),
+           box("flap_top", [0, H+.004, 0], [FW, .022, D+.014], LE_L, round=.5),
+           box("flap_back", [0, H-.03, -zf-.002], [FW, .07, .012], LE_L, round=.3),
+           cyl("hem", [0, FB+.004, zf+.009], .0062, FW-.07, LE_D, axis="x", round=.8),
+           cyl("hem_side", [FW/2-.003, (FB+.035+H)/2, zf+.009], .0058, H-FB-.045, LE_D, round=.8, mirror="x")]
+    # stitches: short raised threads
+    zs = zf+.012
+    def row(n, at, size, cnt, step, ax):
+        return grp(n, [box("st", [0, 0, 0], size, TH, round=.4)], at=at, repeat=lin(cnt, 1, 1, step, 0, 0) if ax == "x" else lin(1, cnt, 1, 0, step, 0))
+    le += [row("st_flap", [0, FB+.019, zs], [.009, .0028, .0024], 22, .0176, "x"),
+           row("st_flap_top", [0, H-.012, zs], [.009, .0028, .0024], 22, .0176, "x"),
+           row("st_side_r", [FW/2-.018, (FB+H)/2+.01, zs], [.0028, .009, .0024], 9, .0176, "y"),
+           row("st_side_l", [-FW/2+.018, (FB+H)/2+.01, zs], [.0028, .009, .0024], 9, .0176, "y"),
+           row("st_low", [0, .022, zf+.0006], [.009, .0028, .0024], 19, .0176, "x"),
+           row("st_back", [0, .024, -zf-.0006], [.009, .0028, .0024], 22, .0176, "x"),
+           row("st_back_top", [0, H-.075, -zf-.0085], [.009, .0028, .0024], 22, .0176, "x")]
+    # corner patches at the foot, front and back
+    for sg in (-1, 1):
+        cx = sg*(W/2+.004)
+        le.append(grp(f"patch{sg}", [body(.0035, "skin", LE_D), cyl("round", [cx, -.004, 0], .072, .3, LE_D, axis="z", mode="intersect")]))
+        le.append(grp(f"patch_line{sg}", [cyl("o", [cx, -.004, 0], .061, .3, TH, axis="z")], mode="seam", blend=.0016))
+    # straps: down over the flap to a buckle on the body
+    for x in (-.118, .118):
+        le.append(grp("strap", [box("upper", [0, (H+.014+FB)/2, zs+.002], [.032, H+.014-FB, .008], LE_D, round=.3),
+                                box("over", [0, H+.015, 0], [.032, .008, D+.03], LE_D, round=.3),
+                                box("behind", [0, H-.04, -zf-.009], [.032, .12, .008], LE_D, round=.3),
+                                box("lower", [0, .085, zf+.006], [.032, .09, .008], LE_D, round=.3),
+                                box("tongue", [0, .036, zf+.0065], [.0226, .0226, .007], LE_D, rotate=[0, 0, 45], round=.2),
+                                box("tab", [0, .215, zs+.006], [.052, .034, .008], LE, round=.5),
+                                box("keeper", [0, .078, zf+.0105], [.042, .014, .012], LE, round=.35),
+                                grp("holes", [cyl("h", [0, 0, zf+.01], .0032, .012, TH, axis="z")], at=[0, .05, 0], repeat=lin(1, 2, 1, 0, .014, 0))], at=[x, 0, 0]))
+        br.append(grp("buckle", [grp("frame", [box("o", [0, .108, zf+.0145], [.054, .044, .009], BS, round=.35), box("i", [0, .108, zf+.0145], [.034, .025, .03], BS_D, round=.2, mode="sub")]),
+                                 box("bar", [0, .108, zf+.0135], [.048, .006, .006], BS_D, round=.6), box("prong", [0, .1155, zf+.019], [.006, .027, .006], BS_L, round=.5),
+                                 ball("rivet", [-.016, .215, zs+.0105], [.010, .010, .006], BS_L), ball("rivet2", [.016, .215, zs+.0105], [.010, .010, .006], BS_L)], at=[x, 0, 0]))
+    # handle: a padded grip on two rings set in leather tabs
+    le.append(spl_("grip", [(-.078, H+.045, 0, .011), (-.062, H+.078, 0, .0145), (-.025, H+.092, 0, .0165), (.025, H+.092, 0, .0165), (.062, H+.078, 0, .0145), (.078, H+.045, 0, .011)], LE))
+    le.append(spl_("grip_cord", [(-.058, H+.092, 0, .01), (-.025, H+.106, 0, .01), (.025, H+.106, 0, .01), (.058, H+.092, 0, .01)], LE_L))
+    le.append(box("foot_tab", [.082, H+.019, 0], [.038, .014, .05], LE_D, round=.35, mirror="x"))
+    for sg in (-1, 1):
+        br += [grp("ring", [cyl("o", [sg*.081, H+.042, 0], .022, .009, BS, axis="x", round=.3), cyl("i", [sg*.081, H+.042, 0], .013, .05, BS_D, axis="x", mode="sub")]),
+               box("eye", [sg*.082, H+.022, 0], [.016, .016, .022], BS_D, round=.3),
+               cyl("collar", [sg*.077, H+.048, 0], .0125, .012, BS_L, axis="y", round=.3),
+               ball("tab_rivet", [sg*.095, H+.026, .012], [.009, .006, .009], BS_L), ball("tab_rivet2", [sg*.095, H+.026, -.012], [.009, .006, .009], BS_L)]
+    br.append(grp("feet", [ball("f", [W/2-.035, .004, D/2-.026], [.02, .012, .02], BS_D, mirror="xz")]))
+    tg = json.loads((ROOT / "everyday/props/containers/briefcase/meta.json").read_text(encoding="utf-8"))["tags"]
+    about = "Mass: a soft leather box with gusset sides. Cut: sunk gussets, a foot seam, patch stitch lines. Repeats: stitches. Added: a flap with a rolled edge, two straps with brass buckles, keepers and rivets, a padded handle on brass rings, corner patches."
+    return about, tg, [L("Leather", le, .55), L("Brass", br, .28, .9)]
+
+# ====================================================================== PEDAL BIN
+SV, SV_L, SV_D, BK, BK_L = "#c3c8cd", "#e0e4e8", "#8d949c", "#2b2e33", "#4a4f56"
+def tube_(n, y0, y1, ro, ri, c, rd=0, x=0, z=0):
+    return grp(n, [cyl("o", [x, (y0+y1)/2, z], ro, y1-y0, c, round=rd), cyl("i", [x, (y0+y1)/2, z], ri, y1-y0+.3, c, mode="sub")])
+@design("everyday/props/furniture/trash_can", "c02")
+def trash_can():
+    R = .215; TOP = .655
+    pl = [  # the shell, open at the top, on its floor
+        tube_("shell", .05, TOP, R, R-.009, SV), cyl("floor", [0, .058, 0], R-.004, .02, SV_D),
+        # plinth ring with a shadow groove and a recess where the pedal sits
+        grp("base", [tube_("skirt", .0, .058, R+.008, R-.03, BK, .12), tube_("bead", .052, .07, R+.004, R-.008, BK_L, .5),
+                     box("pedal_bay", [0, .02, R], [.13, .06, .09], BK, mode="sub", round=.15)]),
+        tube_("top_band", TOP-.03, TOP+.002, R+.004, R-.011, SV_L, .35), tube_("seat_lip", TOP-.002, TOP+.014, R-.014, R-.024, BK_L, .4),
+        # the removable bucket inside
+        tube_("bucket", .085, TOP-.012, R-.022, R-.031, BK_L), cyl("bucket_floor", [0, .092, 0], R-.026, .016, BK_L), tube_("bucket_lip", TOP-.03, TOP-.012, R-.007, R-.031, BK, .3),
+        cyl("bucket_stand", [0, .072, 0], .12, .03, BK),
+        box("back_seam", [0, .35, -R], [.004, .54, .03], SV_D, mode="seam", blend=.004),
+        # pedal: a ribbed tread on two arms from the plinth
+        box("arm", [.038, .025, R+.005], [.016, .016, .085], BK_L, round=.3, mirror="x"),
+        cyl("axle", [0, .025, R-.02], .011, .12, BK_L, axis="x", round=.3),
+        grp("tread", [box("plate", [0, .032, R+.052], [.115, .022, .07], BK_L, round=.4), box("cap", [0, .044, R+.054], [.098, .01, .055], SV, round=.4),
+                      grp("ribs", [box("rib", [0, .051, R+.054], [.082, .007, .006], SV_D, round=.5)], repeat=lin(1, 1, 4, 0, 0, .012))]),
+        # hinge housing at the back
+        box("hinge_block", [0, TOP-.035, -R-.006], [.11, .07, .032], BK, round=.3),
+        cyl("lift_rod", [0, .35, -R-.008], .007, .58, BK_L, round=.3), box("rod_clip", [0, .2, -R-.003], [.03, .024, .02], BK, round=.3),
+        box("rod_clip2", [0, .45, -R-.003], [.03, .024, .02], BK, round=.3)]
+    y = TOP+.014
+    lid = [tube_("skirt", y, y+.052, R+.006, R-.02, SV, .12), lathe("top", [0, y+.052, 0], [[R+.004, -.012], [R+.004, .0], [R-.012, .012], [R-.035, .017], [.12, .026], [0, .031]], SV_L),
+           tube_("lid_gasket", y-.004, y+.012, R-.006, R-.022, BK, .3),
+           tube_("top_groove", y+.0615, y+.085, R-.05, R-.056, SV_D) | {"mode": "sub"},
+           tube_("rim_groove", y+.014, y+.019, R+.03, R+.0035, SV_D) | {"mode": "sub"},
+           box("tongue", [0, y+.022, -R-.008], [.08, .036, .03], BK_L, round=.3),
+           cyl("knuckle", [0, y+.012, -R-.022], .014, .1, BK_L, axis="x", round=.25)]
+    tg = json.loads((ROOT / "everyday/props/furniture/trash_can/meta.json").read_text(encoding="utf-8"))["tags"]
+    tg["parts"] = {"lid": {"layers": ["Plastic_lid"], "joint": "hinge", "pivot": [0, round(y+.012, 3), round(-R-.022, 3)], "axis": [1, 0, 0]}}
+    about = "Mass: a round hollow shell on a dark plinth ring with an inner bucket. Cut: the pedal bay, a back seam, lid grooves. Added: top band and seat lip, a ribbed pedal on arms and axle, the lift rod up the back, a domed lid with gasket on a hinge."
+    return about, tg, [L("Plastic", pl, .32), L("Plastic_lid", lid, .28)]
+
+# ====================================================================== BROOM
+BW, BW_D, BW_L, STR, STR_D, STR_L, TW, TW_L = "#b57b45", "#8a5a30", "#d29a60", "#d9b56a", "#b8914a", "#ecd08e", "#a63d2b", "#e8d2a0"
+@design("everyday/props/household/broom", "c02")
+def broom():
+    import random
+    rnd = random.Random(7)
+    wood = [  # one turned stick
+        cyl("shaft", [0, .9, 0], .0158, 1.02, BW, round=.1),
+        lathe("swell", [0, .47, 0], [[.0158, -.055], [.019, -.02], [.0195, .02], [.0158, .055]], BW),
+        lathe("knob", [0, 1.425, 0], [[.0145, -.035], [.02, -.022], [.0225, .0], [.019, .018], [.0, .027]], BW_L),
+        cyl("bead_a", [0, 1.362, 0], .0188, .011, BW_D, round=.8), cyl("bead_b", [0, 1.345, 0], .0188, .011, BW_D, round=.8),
+        cyl("cord_hole", [0, 1.421, 0], .0075, .08, BW_D, axis="z", mode="sub"),
+        box("grain", [.0158, .88, .002], [.004, .5, .003], BW_D, mode="sub"), box("grain2", [-.004, 1.08, .0158], [.003, .3, .004], BW_D, mode="sub")]
+    top = .345
+    def half_w(y): return .052 + (.172-.052)*min(1, max(0, (top-y)/(top-.02)))**.85
+    def half_d(y): return .034 - .006*(top-y)/top
+    straw = []
+    # solid heart of the head so nothing shows through, then the bundles lying on it, front and back
+    heart = [box("h", [0, .185, 0], [.36, .31, .038], STR_D, round=.05)]
+    ang = math.degrees(math.atan2(.172-.052, top-.02))
+    for sg in (-1, 1):
+        heart.append(box(f"cut{sg}", [sg*(.107+.2*cs_(ang)), .18+.2*sn_(ang)*1.0, 0], [.4, .8, .2], STR_D, rotate=[0, 0, round(sg*ang, 2)], mode="sub"))
+    straw.append(grp("heart", heart))
+    for k, (z, cnt, col, r) in enumerate(((.022, 15, STR, .0125), (-.022, 15, STR, .0125), (.012, 14, STR_L, .012), (-.012, 14, STR_D, .012))):
+        for i in range(cnt):
+            u = -1 + 2*i/(cnt-1)
+            yb = round(.008 + rnd.random()*.035 + .012*u*u, 4)
+            xb = u*(.172-.008) + rnd.uniform(-.004, .004)
+            zz = z*(1.0 if abs(z) > .02 else 1.55)
+            c = col if rnd.random() > .3 else (STR_D if col == STR else STR)
+            straw.append(rod_(f"s{k}_{i}", (round(xb, 4), yb, round(zz*.8, 4)), (round(u*.043, 4), top-.01, round(zz*.95, 4)), r, c) | {"round": .15})
+    # two rows of stitching pressed round the flat head
+    for n, y in (("stitch_hi", .258), ("stitch_lo", .198)):
+        w, d = half_w(y)+.007, .039
+        straw.append(grp(n, [box("band", [0, y, 0], [2*w, .017, 2*d], TW, round=.45)]))
+        straw.append(grp(n+"_thread", [box("th", [0, 0, 0], [.0065, .03, .0065], TW_L, rotate=[0, 0, 28], round=.5)], at=[0, y, d-.0005], repeat=lin(int(w/.0125), 1, 1, .025, 0, 0)))
+        straw.append(grp(n+"_thread_b", [box("th", [0, 0, 0], [.0065, .03, .0065], TW_L, rotate=[0, 0, -28], round=.5)], at=[0, y, -d+.0005], repeat=lin(int(w/.0125), 1, 1, .025, 0, 0)))
+    # the neck: straw gathered round the stick and whipped with cord
+    straw.append({"name": "neck", "brush": "cylinder", "at": [0, .365, 0], "size": [.094, .08, .064], "color": STR, "round": .35, "blend": 0})
+    for i, y in enumerate((.338, .355, .372, .389)):
+        straw.append({"name": f"wrap{i}", "brush": "cylinder", "at": [0, y, 0], "size": [round(.112-.011*i, 4), .0135, round(.078-.007*i, 4)], "color": TW if i in (0, 3) else TW_L, "round": .7, "blend": 0})
+    straw.append(lathe("collar", [0, .43, 0], [[.036, -.035], [.032, -.01], [.022, .025], [.0175, .04]], STR))
+    straw.append(grp("collar_grooves", [box("g", [0, 0, .034], [.006, .075, .012], STR_D)], at=[0, .43, 0], mode="sub", repeat=rad(10, 0)))
+    straw.append(cyl("collar_tie", [0, .456, 0], .0235, .013, TW, round=.7))
+    tg = json.loads((ROOT / "everyday/props/household/broom/meta.json").read_text(encoding="utf-8"))["tags"]
+    about = "Mass: a turned stick and a flat flaring head of straw. Repeats: bundles in four ranks over a heart, stitches. Cut: cord hole, grain, grooves in the collar. Added: two sewn rows, whipped neck, knob with two beads."
+    return about, tg, [L("Wood", wood, .55), L("Straw_bristles", straw, .9)]
+
+# ====================================================================== MILK CARTON
+CW, CW_D, CB, CB_L, CAP, CAP_D = "#f2efe6", "#d8d3c6", "#3f86c4", "#a9d0ea", "#2a68b0", "#1d4c84"
+@design("food/props/food/milk_carton", "c02")
+def milk_carton():
+    W, H = .094, .178                       # side and height of the walls
+    h = W/2; RZ = .230                      # height of the ridge
+    rise = RZ-H
+    pa = math.degrees(math.atan2(rise, h))  # pitch of the gable faces from the level
+    def walls(c, g=0, y0=0): return box("walls", [0, (y0+H)/2, 0], [W+2*g, H-y0, W+2*g], c, round=.035)
+    # gable: slopes to front and back; the sides are pressed in as triangles that meet the ridge
+    big = .4; ln = math.hypot(h, rise)
+    def plane_(n, p, nr, c, off=0, mode="sub"):
+        """A big box lying beyond (sub) or behind (intersect) the plane through p with normal nr (in one of the x-y or y-z planes)."""
+        l = math.sqrt(sum(v*v for v in nr)); nx, ny, nz = [v/l for v in nr]
+        d = off + (big/2 if mode == "sub" else -big/2)
+        rot = [round(math.degrees(math.atan2(nz, ny)), 3), 0, 0] if abs(nx) < 1e-9 else [0, 0, round(math.degrees(math.atan2(-nx, ny)), 3)]
+        return box(n, [round(p[0]+nx*d, 5), round(p[1]+ny*d, 5), round(p[2]+nz*d, 5)], [big, big, big], c, rotate=rot, mode=mode)
+    def gable(c):
+        return grp("gable", [box("block", [0, H+rise/2-.001, 0], [W, rise+.002, W], c),
+                             plane_("front", (0, H+rise/2, h/2), (0, h, rise), c), plane_("back", (0, H+rise/2, -h/2), (0, h, -rise), c)])
+    card = [walls(CW), gable(CW)]
+    for sg in (-1, 1):
+        card.append(grp(f"inset{sg}", [plane_("tilt", (sg*h, H, 0), (sg*rise, .013, 0), CW_D, mode="sub") | {"mode": "add"},
+                                       plane_("keep_f", (0, H+rise/2, h/2), (0, h, rise), CW_D, -.0045, "intersect"), plane_("keep_b", (0, H+rise/2, -h/2), (0, h, -rise), CW_D, -.0045, "intersect"),
+                                       box("keep_low", [0, H+.2-.0005, 0], [.5, .4, .5], CW_D, mode="intersect"), box("keep_side", [sg*.04, H+.05, 0], [.06, .2, .2], CW_D, mode="intersect")], mode="sub"))
+    # fold creases: the eaves line, the folded triangles on the gable ends, the glued side seam
+    def crease(n, a, b, w=.0016, c=CW_D, mode="seam"):
+        return {"name": n, "brush": "cylinder", "from": list(a), "to": list(b), "radius": w, "color": c, "round": 1, "blend": .0016, "mode": mode}
+    for sg in (-1, 1):
+        x = sg*h
+        card += [crease(f"tri_l{sg}", (x, H, h), (x, H+rise*.86, 0)), crease(f"tri_r{sg}", (x, H, -h), (x, H+rise*.86, 0)), crease(f"mid{sg}", (x, H+rise*.86, 0), (x, RZ, 0))]
+    card += [crease(f"eave_{i}", (-h, H, z), (h, H, z)) for i, z in enumerate((h, -h))]
+    card += [crease("eave_l", (-h, H, -h), (-h, H, h)), crease("eave_r", (h, H, -h), (h, H, h)),
+             box("glue_seam", [-h, H/2, -h+.014], [.008, H+.03, .0014], CW_D, mode="seam", blend=.0012),
+             box("foot_fold", [0, .006, 0], [W+.02, .0012, W+.02], CW_D, mode="seam", blend=.0012)]
+    # the sealed ridge: a thin fin along x, notched where it was pressed
+    card += [box("fin", [0, RZ+.007, 0], [W+.0005, .019, .0075], CW, round=.12),
+             box("fin_line", [0, RZ+.005, 0], [W+.01, .0012, .02], CW_D, mode="seam", blend=.0012),
+             grp("crimps", [box("c", [0, 0, .0042], [.0026, .008, .0028], CW_D, round=.3, mirror="z")], at=[0, RZ+.012, 0], mode="sub", repeat=lin(11, 1, 1, .0078, 0, 0))]
+    # blue wave with a real step: a skin of card round the foot, its top a wave on every side
+    def wave(n, c, grow, level, amp, shift):
+        k = [walls(c, grow)]
+        cuts = [box("above", [0, level+amp+.15, 0], [.3, .3, .3], c, mode="sub")]
+        # a crest and a trough on each face, rounded by two cylinders lying across the carton
+        cuts += [cyl("trough_z", [-.022+shift, level+amp+.026-.004, 0], .037, .3, c, axis="z", mode="sub"),
+                 cyl("trough_x", [0, level+amp+.026-.004, -.022-shift], .037, .3, c, axis="x", mode="sub")]
+        k += cuts
+        k.append(box("inner", [0, H/2, 0], [W-.004, H, W-.004], c, mode="sub"))
+        return grp(n, k)
+    card += [wave("light_band", CB_L, .0007, .060, .006, .002), wave("blue_band", CB, .0014, .050, .006, -.002)]
+    # the spout on the front slope, and its screw cap
+    ca = math.degrees(math.atan2(rise, h))
+    slope_up = (0, math.cos(math.radians(90-ca)), math.sin(math.radians(90-ca)))
+    ln = math.hypot(rise, h); ny, nz = h/ln, rise/ln
+    base = (0, H+rise*.48, h*(1-.48))
+    def along(d): return [0, round(base[1]+ny*d, 5), round(base[2]+nz*d, 5)]
+    tilt = round(math.degrees(math.atan2(nz, ny)), 3)
+    card.append({"name": "spout", "brush": "cylinder", "at": along(.003), "size": [.033, .009, .033], "color": CW, "round": .2, "blend": 0, "rotate": [tilt, 0, 0]})
+    cap = [grp("cap", [cyl("flange", [0, .0, 0], .0205, .004, CAP_D, round=.4), cyl("body", [0, .009, 0], .0178, .016, CAP, round=.22),
+                       grp("ridges", [box("r", [0, .009, 0], [.0016, .0125, .0028], CAP_D, round=.3)], repeat=rad(22, .0178)),
+                       cyl("top_ring_o", [0, .0172, 0], .0125, .002, CAP_D, round=.5), cyl("top_dish", [0, .018, 0], .0105, .003, CAP, round=.3)], at=along(.0095), rotate=[tilt, 0, 0])]
+    tg = json.loads((ROOT / "food/props/food/milk_carton/meta.json").read_text(encoding="utf-8"))["tags"]
+    about = "Mass: a square card column under a gable. Cut: folded side triangles, creases, the glued seam, crimps in the sealed ridge. Added: a raised blue wave with a second lighter step above it, the spout and a ribbed screw cap."
+    return about, tg, [L("Cardboard", card, .7), L("Plastic_cap", cap, .35)]
+
+# ====================================================================== CHOCOLATE BAR
+CH, CH_L, CH_D, FO, FO_L, FO_D, KR, KR_L, KR_D = "#6e3b23", "#84492d", "#482313", "#cfd5dc", "#eef2f6", "#99a2ad", "#c8a272", "#d8b788", "#a58052"
+def seg_(n, a, b, th, hi, c, **k):
+    """A thin plate from a to b in plan (x, z), as a box turned about y."""
+    dx, dz = b[0]-a[0], b[1]-a[1]
+    return box(n, [round((a[0]+b[0])/2, 5), k.pop("y"), round((a[1]+b[1])/2, 5)], [round(math.hypot(dx, dz), 5), hi, th], c, rotate=[0, round(math.degrees(math.atan2(-dz, dx)), 3), 0], **k)
+@design("food/props/food/chocolate_bar", "c02")
+def chocolate_bar():
+    import random
+    rnd = random.Random(5)
+    px, pz = .0292, .0292
+    z_far = -.096
+    ch = [box("base", [0, .0062, (z_far+.052)/2], [.0895, .0104, .052-z_far], CH, round=.06)]
+    for i in range(3):
+        for j in range(5):
+            x, z = (i-1)*px, z_far+.0031+j*pz+px/2-.001
+            ch.append(grp(f"sq{i}{j}", [box("body", [0, .0137, 0], [.0274, .0078, .0274], CH, cone=.3, round=.08),
+                                        box("face", [0, .0176, 0], [.0172, .0016, .0172], CH_L, round=.2)], at=[round(x, 5), 0, round(z, 5)]))
+    # the bite: a great round mouthful out of the far corner, with the scallops of the teeth
+    bx_, bz_, R_ = .051, z_far-.008, .036
+    ch.append(cyl("bite", [bx_, .012, bz_], R_, .05, CH_L, mode="sub"))
+    for k, a in enumerate(range(92, 189, 19)):
+        ch.append(cyl(f"tooth{k}", [round(bx_+(R_-.001)*cs_(a), 5), .012, round(bz_+(R_-.001)*sn_(a), 5)], .0068, .05, CH_L, mode="sub"))
+    # ---- foil: the open wrapping under and round the bar, its torn edges standing up
+    fo = [box("sheet", [0, .0011, .022], [.097, .0022, .098], FO, round=.1),
+          box("bed", [0, .0105, .033], [.0962, .0214, .05], FO, round=.14)]
+    fo += [box(f"tear{k}", [x, .02, .008+dz], [s, .05, s], FO_D, rotate=[0, 45, 0], mode="sub") for k, (x, dz, s) in enumerate(((-.036, 0, .017), (-.012, -.004, .022), (.016, .002, .014), (.038, -.003, .019)))]
+    for k in range(16):
+        x, z = rnd.uniform(-.045, .045), rnd.uniform(.012, .034)
+        fo.append(box(f"crease{k}", [round(x, 4), .022, round(z, 4)], [round(rnd.uniform(.014, .03), 4), .004, .0009], FO_L if k % 2 else FO_D, rotate=[0, rnd.randint(-80, 80), 0], mode="seam", blend=.0009, chamfer=True))
+    for k in range(9):
+        x = -.042+k*.0105+rnd.uniform(-.003, .003)
+        fo.append(box(f"wrinkle{k}", [round(x, 4), .0212, round(rnd.uniform(.016, .029), 4)], [.009, .004, .009], FO_L if k % 2 else FO, rotate=[rnd.randint(-22, 22), rnd.randint(0, 90), rnd.randint(-22, 22)], cone=.6, round=.04))
+    def flap(n, sg, pts, lift):
+        """A peeled-back wing of foil: facets folded along the bar's side, each at its own tilt."""
+        kids = []
+        for k, (z0, z1, out, up, roll) in enumerate(pts):
+            zc, ln = (z0+z1)/2, z1-z0
+            kids.append(grp(f"f{k}", [box("leaf", [sg*out/2, 0, 0], [out, .0024, ln], FO if k % 2 else FO_L, round=.25),
+                                      box("notch", [sg*out, 0, ln*.18], [out*.5, .03, out*.5], FO_D, rotate=[0, 45, 0], mode="sub"),
+                                      box("fold", [sg*out*.45, 0, 0], [.0009, .006, ln*1.4], FO_D, rotate=[0, 24*(-1)**k, 0], mode="seam", blend=.0008)],
+                            at=[sg*.0455, up, zc], rotate=[0, 0, sg*roll]))
+        return kids
+    fo += flap("left", -1, ((-.004, .016, .017, .017, 38), (.012, .032, .026, .019, 22), (.028, .048, .019, .018, 48)), 0)
+    fo += flap("right", 1, ((.006, .024, .012, .016, 52), (.022, .044, .02, .019, 26)), 0)
+    fo += [grp("rim", [{"name": f"r{k}", "brush": "cylinder", "from": [x0, y0, z0], "to": [x1, y1, z1], "radius": .0017, "color": FO_L, "round": 1, "blend": .001}
+                       for k, (x0, y0, z0, x1, y1, z1) in enumerate(((-.048, .019, .008, -.031, .022, .0125), (-.031, .022, .0125, -.016, .0215, .005), (-.016, .0215, .005, .002, .022, .014), (.002, .022, .014, .018, .0215, .008), (.018, .0215, .008, .034, .022, .013), (.034, .022, .013, .048, .019, .007)))])]
+    # ---- paper wrapper: a sleeve over the near end, its end folded like an envelope
+    W_, T_, z0, z1 = .1015, .0285, .025, .101
+    pa = [grp("sleeve", [box("body", [0, T_/2, (z0+z1)/2], [W_, T_, z1-z0], KR, round=.12),
+                         box("mouth", [0, T_/2+.0004, z0], [W_-.004, T_-.0045, .03], KR_D, mode="sub", round=.12),
+                         box("dip", [0, T_, z0-.004], [.03, .03, .03], KR_D, rotate=[0, 45, 0], mode="sub")])]
+    pa.append(box("lip", [0, T_-.0012, z0+.017], [.06, .0018, .004], KR_L, round=.5))
+    # end flap folded up over the top, pointed
+    pa.append(grp("end_flap", [box("tri", [0, T_+.0001, z1], [.068, .0022, .068], KR_L, rotate=[0, 45, 0], round=.03),
+                               box("clip", [0, T_, z1-.05], [W_-.008, .02, .1], KR_L, mode="intersect")]))
+    top = T_
+    pa += [seg_(f"fold{sg}", (sg*.048, z1-.001), (sg*.002, z1-.047), .0009, .004, KR_D, y=top, mode="seam", blend=.0009) for sg in (-1, 1)]
+    pa += [seg_(f"mouth_fold{sg}", (sg*.048, z0+.002), (sg*.022, z0+.026), .0009, .004, KR_D, y=top, mode="seam", blend=.0008) for sg in (-1, 1)]
+    pa += [box("side_crease", [0, T_*.5, z1-.008], [W_+.02, .0009, .0009], KR_D, mode="seam", blend=.0008),
+           box("end_crease", [0, T_*.55, z1], [W_-.012, .0009, .008], KR_D, mode="seam", blend=.0009)]
+    tg = json.loads((ROOT / "food/props/food/chocolate_bar/meta.json").read_text(encoding="utf-8"))["tags"]
+    about = "Mass: a slab of bevelled squares, a foil bed and a paper sleeve. Cut: a bite with tooth scallops, the jagged tear and crumpled creases of the foil, the open mouth and folds of the paper. Added: raised square faces, peeled foil wings, rolled torn edge, a pointed end flap."
+    return about, tg, [L("Chocolate", ch, .45), L("Aluminium", fo, .22, .9), L("Paper", pa, .85)]
 
 def write(t, c):
     about, tg, layers = FUN[t][c]()
