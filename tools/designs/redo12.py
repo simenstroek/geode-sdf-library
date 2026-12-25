@@ -366,7 +366,6 @@ def mountain():
                 for sg in (-1, 1):
                     pts.append(at(u+rnd.uniform(-.12, .12), sd+sg*w, 0))
                     if sg > 0 or j == 0: pts.append(at(u+rnd.uniform(-.15, .15), sd+sg*w*.55*rnd.uniform(.8, 1.2), y*rnd.uniform(.38, .55)))
-                pts.append(at(u, sd, 0))
             parts.append(hull(f"{n}_{j}", pts, ROCK[(j+len(n)) % 5], lambda m, i: ROCK[(int(math.degrees(math.atan2(m[0], m[2]))//47)+i//5) % 5]))
         return parts
     peaks = [((0.0, 6.3, -.2), [(8, 4.2), (68, 3.9), (122, 4.3), (178, 3.6), (232, 4.1), (303, 4.4)], 1.05),
@@ -415,7 +414,7 @@ def mountain():
         snow.append(hull(f"snow{p}", pts, "#eef3f8", lambda m, i: ("#eef3f8", "#f8fbff", "#dde7f2")[i % 3], extra=[]))
         snow[-1] = grp(f"snowcap{p}", [snow[-1], grp("ragged", keep, mode="intersect")])
     about = "Mass: a main summit and three side peaks, each a fan of jagged faceted ridges with gullies between, over a lower core. Added: broken blocks round the foot, a snow mantle that lies in the gullies with the rock crests showing through and a ragged lower edge of tongues."
-    return about, old("mountain"), [L("Stone", [grp("rock", stone)], .95), L("Snow", snow, .8)]
+    return about, old("mountain"), [L("Stone", [grp("rock", [grp("to_size", stone, size=.985)])], .95), L("Snow", [grp("white", [grp("to_size", snow, size=.985)])], .8)]
 
 # =================================================================== RAINBOW
 @design("rainbow", "c02")
@@ -481,15 +480,15 @@ def island():
             col = (LEAF, LEAF_D, LEAF_L)[f % 3]
             pts = [bez(c, u) for u in (0, .2, .42, .64, .84, 1.0)]
             leaves.append(spl(f"{n}_rib{f}", [(*p, r) for p, r in zip(pts, (.065, .052, .042, .032, .024, .016))], LEAF_L))
-            for j in range(8):
-                u = .11+.115*j
+            for j in range(7):
+                u = .12+.132*j
                 p = bez(c, u); t = nrm(dif(bez(c, u+.02), bez(c, u-.02)))
                 length = ln*.34*math.sin(math.pi*(.12+.82*u))**.7*rnd.uniform(.9, 1.1)
                 for sg in (-1, 1):
                     v = nrm(add(add(mul(side, sg*.80), mul(t, .62)), (0, -.34-.25*u, 0)))
                     w = nrm(crs(t, v)); w = w if w[1] > 0 else mul(w, -1)
                     mid = add(p, mul(v, length*.46))
-                    leaves.append(ball(f"{n}_leaflet{f}_{j}_{sg}", P(*mid), P(.17, .065, length), col, rotate=aim(v)))
+                    leaves.append(ball(f"{n}_leaflet{f}_{j}_{sg}", P(*mid), P(.21, .095, length), col, rotate=aim(v)))
             leaves.append(ball(f"{n}_end{f}", P(*add(c[-1], mul(nrm(dif(c[-1], bez(c, .96))), .04))), [.05, .14, .05], col, blend=.02))
         leaves.append(spl(f"{n}_spear", [(*top, .07), (*add(top, (.06, .35, 0)), .045), (*add(top, (.18, .62, .02)), .014)], LEAF_L))
         for i, az in enumerate((20, 140, 265)):
@@ -636,9 +635,9 @@ def toast():
     def shape(n, g, th, c, rd):
         """The slice's outline grown by g (negative: inside the crust)."""
         return grp(n, [box("body", [0, 4.3+0*g, 0], [9.0+2*g, 8.6+2*g, th], c, round=rd),
-                       cyl("dome_l", [-2.45, 8.25, 0], 2.55+g, th, c, axis="z", round=rd, blend=.35),
-                       cyl("dome_r", [2.45, 8.25, 0], 2.55+g, th, c, axis="z", round=rd, blend=.35),
-                       box("crown", [0, 8.6, 0], [4.6, 3.2+2*g, th], c, round=rd, blend=.5)])
+                       cyl("dome_l", [-2.45, 8.25, 0], 2.55+g, th, c, axis="z", round=rd),
+                       cyl("dome_r", [2.45, 8.25, 0], 2.55+g, th, c, axis="z", round=rd),
+                       box("crown", [0, 8.6, 0], [4.6, 3.2+2*g, th], c, round=rd)])
     bread = [shape("crust", 0, TH, CR, .22)]
     bread.append(grp("crumb_bed", [shape("cut", -.55, 1.0, CB_D, .0)], at=[0, 0, TH/2+.36], mode="sub"))
     bread.append(grp("crumb_bed_b", [shape("cut", -.55, 1.0, CB_D, .0)], at=[0, 0, -TH/2-.36], mode="sub"))
@@ -646,18 +645,17 @@ def toast():
     rnd = random.Random(14)
     for sg in (1, -1):
         z = sg*(TH-.18)/2
-        for i, (x, y, rx, ry) in enumerate(((0, 4.4, 5.4, 5.8), (-1.6, 7.0, 3.0, 2.4), (1.9, 3.0, 2.6, 3.0))):
-            bread.append(ball(f"toasted{sg}{i}", [x, y, z-sg*.20], [rx, ry, .52], GOLD if i == 0 else CB_L, blend=.1))
+        bread.append(ball(f"swell{sg}", [0, 5.0, z-sg*.30], [7.4, 8.0, .80], "#e3a844", blend=.35))
         placed = []
         tries = 0
-        while len(placed) < 24 and tries < 900:
+        while len(placed) < 30 and tries < 900:
             tries += 1
             x, y = rnd.uniform(-3.6, 3.6), rnd.uniform(.9, 9.6)
             if y > 8.6 and abs(x) < .8: continue
-            d = rnd.uniform(.22, .62)
+            d = rnd.uniform(.22, .55)
             if any(math.hypot(x-a, y-b) < (d+c)*.62 for a, b, c in placed): continue
             placed.append((x, y, d))
-            bread.append(grp(f"pore{sg}{len(placed)}", [ball("p", [0, 0, 0], P(d*1.35, d*.8, .26), CB_D, rotate=[0, 0, rnd.randint(-70, 70)])], at=P(x, y, z+sg*.09), mode="sub", blend=.09))
+            bread.append(grp(f"pore{sg}{len(placed)}", [ball("p", [0, 0, 0], P(d*1.5, d*.7, .30), "#dc9e3c", rotate=[0, 0, rnd.randint(-70, 70)])], at=P(x, y, z+sg*.17), mode="sub", blend=.14))
     bread.append(box("foot", [0, -1.0, 0], [14, 2.0, 5], CR_D, mode="sub"))
     for i, (x, y, a) in enumerate(((-4.5, 3.0, 4), (4.5, 5.6, -6), (-3.2, 10.6, 50), (1.6, 10.9, -30))):
         bread.append(box(f"crack{i}", [x, y, 0], [.9, .10, 3], CR_D, rotate=[0, 0, a], mode="seam", blend=.07))
@@ -665,8 +663,7 @@ def toast():
     butter = [ball("melt", [.15, 4.5, zb-.02], [4.0, 3.3, .34], "#f7cc44"),
               ball("run", [.95, 3.05, zb-.02], [.95, 1.9, .32], "#f7cc44", blend=.3), ball("drop", [1.02, 2.2, zb+.02], [.62, .75, .36], "#f7cc44", blend=.2),
               ball("lobe", [-1.35, 5.2, zb-.02], [1.8, 1.3, .30], "#f7cc44", blend=.3),
-              grp("pat", [box("block", [0, 0, 0], [2.45, 2.25, .95], BU, round=.2), box("top", [-.1, .1, .42], [2.0, 1.8, .18], BU_L, round=.5, blend=.12),
-                          box("knife", [.3, .0, .58], [.10, 2.0, .14], "#f4d860", rotate=[0, 0, 38], mode="seam", blend=.09)], at=[-.05, 4.7, zb+.40], rotate=[0, 0, 12], blend=.28)]
+              grp("pat", [box("block", [0, 0, 0], [2.45, 2.25, .95], BU, round=.2), box("top", [-.1, .1, .42], [2.0, 1.8, .18], BU_L, round=.5, blend=.12)], at=[-.05, 4.7, zb+.40], rotate=[0, 0, 12], blend=.28)]
     g = lambda nm, k: [grp(nm, [grp("at_size", k, size=.01)])]
     about = "Mass: a slice with a domed two-lobed top, its crust a thick rim round a slightly sunk crumb. Cut: soft uneven pores of many sizes, small splits in the crust. Added: browned swells on both faces and a butter pat melting into a soft pool with one run."
     return about, old("toast"), [L("Bread", g("slice", bread), .85), L("Butter", g("butter", butter), .3)]

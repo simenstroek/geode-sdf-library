@@ -563,19 +563,20 @@ def cooked_meat():
     lite = scatter((0, 1, .35), 45, .3, 1.2)+scatter((-.7, .35, 1), 25, .2, .9)
     gold = scatter((.05, 1, .1), 30, .22, .75)+scatter((-.45, .9, .55), 14, .12, .6)
     sear = []
-    for i, x in enumerate((-4.3, -2.3, -.3, 1.5)):
+    for i, x in enumerate((-4.7, -2.65, -.5, 1.35)):
         pts = []
         for j, z in enumerate((-2.9, -1.4, .1, 1.6, 2.9)):
             q, nr = F.hit(V(x+z*.34, 16, z), V(0, -1, 0)); pts.append((*q, (.08, .32, .38, .3, .06)[j]))
         sear.append(tube(f"sear{i}", pts, SEAR))
-    body += [sub(tube(f"score{i}", [(p[0], p[1]+.3, p[2], p[3]*.55) for p in s["points"]], SEAR), blend=.55) for i, s in enumerate(sear)]
+    body += [sub(tube(f"score{i}", [(p[0], p[1]+.36, p[2], p[3]*.45) for p in s["points"]], SEAR), blend=.45) for i, s in enumerate(sear)]
     # pinched where the string held it
-    for i, x in enumerate((-3.3, -.4, 2.2)):
+    for i, x in enumerate((-3.7, -1.55, .55)):
         ring_pts = []
         for j in range(9):
             a = math.radians(-20+j*27.5); d = V(0, math.sin(a), math.cos(a))
             q, nr = F.hit(V(x+.25*math.sin(a*2), 3.6, 0)+d*14, -d); ring_pts.append((*(q+nr*.12), .06 if j in (0, 8) else .3))
         body.append(sub(tube(f"tie{i}", ring_pts, CR3), blend=.65))
+    carve = next(x for x in body if x["name"] == "carve"); body.remove(carve); body.append(carve)
     meat = body+[inlay("dark", body, dark, CR3, .008, .15), inlay("light", body, lite, CR2, .012, .15), inlay("gold", body, gold, GOLD, .016, .15), inlay("sear", body, sear, SEAR, .03, 0)]
     # the cut face: crust, a ring of fat under it, browned meat, a pink heart, thin marbling; thin inlays on the face only
     skin = list(body)
@@ -587,20 +588,20 @@ def cooked_meat():
         out = [el(f"{n_}_mid", on_face(a, b), (3, 2*rb*.8, 2*ra*.8) if False else (2*rb*.78, 3, 2*ra*.78), "#000000", rotate=euler(M))]
         for i in range(k):
             t = i*6.283/k
-            out.append(el(f"{n_}{i}", on_face(a+(ra-size*.4)*math.cos(t)*rng.uniform(.8, 1.1), b+(rb-size*.4)*math.sin(t)*rng.uniform(.8, 1.1)), (size*rng.uniform(.6, 1.3),)*3, "#000000"))
+            out.append(el(f"{n_}{i}", on_face(a+(ra-size*.4)*math.cos(t)*rng.uniform(.93, 1.04), b+(rb-size*.4)*math.sin(t)*rng.uniform(.93, 1.04)), (size*rng.uniform(.85, 1.1),)*3, "#000000"))
         return out
     def specks(n_, a, b, sa, sb, k, size):
         return [el(f"{n_}{i}", on_face(a+rng.gauss(0, sa), b+rng.gauss(0, sb)), (size*rng.uniform(.5, 1.5),)*3, "#000000") for i in range(k)]
     marb = []
     for i, pts in enumerate((((-2.4, -.7), (-1.5, -.3), (-1.0, .35), (-.3, .45), (.1, 1.3)), ((.3, -1.9), (.6, -1.0), (1.4, -.75), (2.3, -.9)), ((.6, .5), (1.1, 1.1), (1.9, 1.0)))):
-        marb.append(tube(f"marble{i}", [(*on_face(a, b), (.04, .15, .08, .12, .02)[j % 5] if j < len(pts)-1 else .02) for j, (a, b) in enumerate(pts)], FAT))
+        marb.append(tube(f"marble{i}", [(*on_face(a, b), (.03, .09, .05, .07, .02)[j % 5] if j < len(pts)-1 else .02) for j, (a, b) in enumerate(pts)], FAT))
     meat += [facein("face_crust", [box("all", R(c0), [13, .7, 13], EDGE, rotate=euler(M))], EDGE, .04),
-             facein("face_fat", ragged("fat", .05, .22, 3.35, 2.6, 18, 1.0), FAT, .05),
-             facein("face_meat", ragged("meat", -.05, -.08, 3.2, 2.45, 20, 1.1), FACE, .06),
-             facein("face_blush", specks("blush", .1, -.1, 1.5, 1.0, 45, .55), "#be665a", .065),
-             facein("face_pink", ragged("pink", -.1, -.2, 2.1, 1.5, 14, 1.0), PINK, .07),
-             facein("face_red", specks("red", -.3, -.25, .7, .45, 25, .55), "#b4474a", .075),
-             facein("face_marbling", marb+specks("fleck", 0, -.1, 1.4, 1.0, 18, .2), "#e2bc8c", .08)]
+             facein("face_fat", [oval("f0", 0, .12, 3.3, 2.55, FAT), oval("f1", .7, .3, 2.5, 2.35, FAT), oval("f2", -1.0, .25, 2.2, 2.2, FAT)], FAT, .05),
+             facein("face_meat", [oval("m0", -.05, -.08, 3.15, 2.4, FACE), oval("m1", .7, .08, 2.4, 2.2, FACE), oval("m2", -.95, .0, 2.15, 2.05, FACE)], FACE, .06),
+             facein("face_blush", [oval("b0", -.1, -.15, 2.5, 1.85, "#be665a"), oval("b1", .9, .1, 1.7, 1.55, "#be665a")]+specks("blush", .1, -.1, 1.4, .9, 22, .45), "#be665a", .065),
+             facein("face_pink", [oval("p0", -.3, -.22, 1.85, 1.35, PINK), oval("p1", .6, .05, 1.4, 1.15, PINK)]+specks("pinks", .1, -.1, 1.0, .7, 16, .45), PINK, .07),
+             facein("face_red", [oval("r0", -.4, -.3, .95, .7, "#b4474a")]+specks("red", -.2, -.2, .7, .45, 16, .4), "#b4474a", .075),
+             facein("face_marbling", marb, "#d8a488", .08)]
     t = tags("meat", ["cooked meat", "roast meat", "grilled meat"], {"Meat": {"material": "meat", "condition": ["cooked"]}})
     return "A browned roast: rounded muscle with soft folds, dark seared bars and golden patches, one end carved to show crust, a ring of fat, browned meat, a pink heart and marbling.", t, [lay("Meat", meat, .42)]
 

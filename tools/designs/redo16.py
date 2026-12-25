@@ -59,7 +59,7 @@ def wheel(R, W, sx):
 def jeep():
     P, PD, BK, IN, SE, SD, CH = "#587534", "#3f5526", "#25282b", "#2c3324", "#7a4a2a", "#5e371f", "#c3c8cc"
     body = [span("tub", -.74, .74, .55, 1.12, -1.78, .62, P, .05),
-            span("cabin", -.675, .675, .66, 2.0, -1.715, .47, IN, .03, mode="sub"),
+            span("cabin", -.675, .675, .66, 1.3, -1.715, .47, IN, .03, mode="sub"),
             cx("wheel_house", [.63, .41, -1.15], .53, .22, IN, mirror="x"), cx("arch", [.82, .41, -1.15], .48, .50, BK, mode="sub", mirror="x"),
             span("under", -.9, .9, -.4, .55, -1.9, .7, BK, mode="sub"),
             span("door_way", .58, .9, .72, 1.6, -.56, .34, P, .28, mode="sub", mirror="x"),
@@ -71,7 +71,7 @@ def jeep():
             span("tail_handle", -.09, .09, .98, 1.01, -1.80, -1.75, BK, .4),
             grp("tail_hinges", [cx("hinge", [.46, .71, -1.785], .022, .12, PD, .3)], mirror="x"),
             # hood and grille
-            grp("hood", [span("block", -.555, .555, .62, 1.2, .55, 1.66, P, .09), half("slope", [0, 1.14, .6], [0, 1, .075], P),
+            grp("hood", [span("block", -.555, .555, .62, 1.2, .55, 1.66, P, .09), half("slope", [0, 1.14, .6], [0, 1, .075], P, w=2.2),
                          span("louver", .50, .62, .90, .93, 1.0, 1.04, IN, mode="sub", repeat=lin(1, 1, 5, 0, 0, .085), mirror="x")]),
             span("hood_line", -.47, .47, .9, 1.4, .66, 1.56, PD, .05, mode="seam", blend=.008),
             span("hood_side_line", -.62, .62, .905, .918, .62, 1.64, PD, mode="seam", blend=.008),
@@ -398,8 +398,8 @@ def stroller():
     u = lambda a: (math.sin(math.radians(a)), math.cos(math.radians(a)))   # angle from up toward +z
     def arc_pts(a, rr, hw):
         sz, sy = u(a); pts = []
-        for i in range(9):
-            t = math.radians(-90+i*22.5); x = hw*math.sin(t); k = .965+.035*math.cos(t)
+        for i in range(7):
+            t = math.radians(-90+i*30); x = hw*math.sin(t); k = .965+.035*math.cos(t)
             pts.append((x, hy+rr*k*sy, hz+rr*k*sz))
         return pts
     def band(n, a, rr, th, hw, c): return chain(n, arc_pts(a, rr, hw), th, c)
@@ -408,7 +408,7 @@ def stroller():
     for i, a in enumerate(A):
         hood.append(band(f"rib{i}", a, .278, .017, .215, FD if i < 5 else GR))
     for i, (a, b2) in enumerate(zip(A, A[1:])):
-        for j, f in enumerate((.2, .4, .6, .8)):
+        for j, f in enumerate((.25, .5, .75)):
             hood.append(band(f"skin{i}_{j}", a+(b2-a)*f, .276-.010*(1-abs(f-.5)*2), .0155, .213, FB))
     hood += [grp("ears", [cx("ear", [.212, .84, -.175], .045, .03, FD, .4), cx("stud", [.228, .84, -.175], .014, .012, ST, .4), rod("ear_arm", (.205, .80, -.19), (.215, .73, -.135), .012, SD),
                           grp("flap", [cx("disc", [.212, hy, hz], .268, .022, FD), half("from", (.212, hy, hz), (0, u(-62-90)[1], u(-62-90)[0]), FD, w=2), half("to", (.212, hy, hz), (0, u(58+90)[1], u(58+90)[0]), FD, w=2)])], mirror="x")]
@@ -477,9 +477,9 @@ def pillow():
                               cy("bite_r", [W/2+.45-.022, y, 0], .45, .3, c, mode="sub"), cy("bite_l", [-W/2-.45+.022, y, 0], .45, .3, c, mode="sub")])
         k = [sheet, el("plump", [0, y, 0], [.655+2*g, H+2*g, .445+2*g], c, blend=.055),
              el("dent", [-.02, y+.124, .01], [.28, .058, .20], c, mode="sub", blend=.035)]
-        # creases running in from the corners
-        for i, (sx, sz, a, l) in enumerate(((1, 1, -32, .085), (-1, 1, 36, .075), (1, -1, 30, .065), (-1, -1, -34, .08))):
-            k.append(el(f"crease{i}", [sx*.268, y+.044, sz*.150], [l, .012, .012], c, mode="sub", blend=.034, rotate=[0, a, 0]))
+        # soft folds running in from the corners
+        for i, (sx, sz, a, l) in enumerate(((1, 1, -32, .11), (-1, 1, 36, .095), (1, -1, 30, .08), (-1, -1, -34, .10))):
+            k.append(el(f"crease{i}", [sx*.238, y+.024, sz*.140], [l*1.2, .024, .024], c, blend=.028, rotate=[0, a, 0]))
         return k
     ix, iz = .022, .022
     pts = [(.0, D/2-iz), (W*.25, D/2-iz*.8), (W/2-.012, D/2-.012), (W/2-ix*.8, D*.25), (W/2-ix, 0), (W/2-ix*.8, -D*.25), (W/2-.012, -D/2+.012), (W*.25, -D/2+iz*.8),
@@ -488,7 +488,7 @@ def pillow():
     for i, (x, w) in enumerate(((-.19, .040), (-.135, .016), (.135, .016), (.19, .040))):
         kids.append(grp(f"stripe{i}", [*mass(.0016, BL), bx("slab", [x, y, 0], [w, .5, .8], BL, mode="intersect")]))
     about, t = tags_of(DIRS["pillow"], {"Cotton": {"material": "cotton"}})
-    return "Plump white pillow with blue stripes, corners pulled out thin, piped seam, a broad dent and creases.", t, [L("Cotton", [grp("Pillow", kids)], .95)]
+    return "Plump white pillow with blue stripes, corners pulled out thin, piped seam, a broad dent and soft folds.", t, [L("Cotton", [grp("Pillow", kids)], .95)]
 
 # ====================================================================== bowls
 def bowl(c, inner, foot):
@@ -617,14 +617,16 @@ def snowball():
     R = .095; c, cs, cl = "#eef3f9", "#dce7f3", "#f7faff"; y = .088
     k = [el("ball", [0, y, 0], [2*R*1.02, 2*R*.98, 2*R], c)]
     # the flats of the hands
-    for i, (nr, h) in enumerate((((.8, .35, .5), .089), ((-.55, .6, .6), .090), ((.1, .95, -.3), .090), ((-.9, -.05, -.4), .089), ((.45, .1, -.9), .090), ((-.15, .25, .95), .0915), ((.75, .55, -.35), .0915))):
-        n = unit(nr); k.append(half(f"flat{i}", [n[0]*h, y+n[1]*h, n[2]*h], n, c, w=.5, blend=.022))
-    for i, (nr, dia, deep) in enumerate((((.25, .55, .8), .060, .0065), ((-.75, .4, .35), .046, .005), ((.55, .75, .15), .034, .004), ((-.2, .7, -.65), .052, .005), ((.9, -.05, -.25), .042, .0045), ((-.45, -.05, .9), .030, .0035))):
-        n = unit(nr); rr = R-.004+dia*.5-deep
-        k.append(el(f"press{i}", [n[0]*rr, y+n[1]*rr, n[2]*rr], [dia]*3, cs, mode="sub", blend=.012))
-    for i, (nr, dia) in enumerate((((.05, .8, .55), .030), ((-.5, .75, -.1), .022), ((.65, .15, .72), .026), ((-.85, .2, .4), .020), ((.2, .45, -.85), .028), ((.4, .9, -.15), .018))):
-        n = unit(nr); rr = R-dia*.5+.0008
-        k.append(el(f"crumb{i}", [n[0]*rr, y+n[1]*rr, n[2]*rr], [dia]*3, cl, blend=.010))
+    for i, (nr, h) in enumerate((((.8, .35, .5), .0885), ((-.55, .6, .6), .089), ((.1, .95, -.3), .0885), ((-.9, -.05, -.4), .089), ((.45, .1, -.9), .089), ((-.15, .25, .95), .0915), ((.75, .55, -.35), .0905),
+                                 ((.3, .7, .65), .0915), ((-.6, .7, -.4), .0915))):
+        n = unit(nr); k.append(half(f"flat{i}", [n[0]*h, y+n[1]*h, n[2]*h], n, c, w=.5, blend=.020))
+    # broad low swellings where snow was added, and three soft finger marks side by side
+    for i, (nr, dia, proud) in enumerate((((.45, .75, .5), .080, .0022), ((-.8, .15, .55), .070, .002), ((.15, .5, -.85), .085, .002))):
+        n = unit(nr); rr = R-.003-dia*.5+proud
+        k.append(el(f"swell{i}", [n[0]*rr, y+n[1]*rr, n[2]*rr], [dia]*3, c, blend=.022))
+    for i, dx in enumerate((-.024, .0, .023)):
+        d = unit((dx*9, .25+dx, .95)); pos = [d[0]*.0965, y+d[1]*.0965, d[2]*.0965]
+        k.append(el(f"finger{i}", pos, [.016, .062, .016], c, mode="sub", blend=.016, rotate=[-14, 0, 12]))
     k.append(half("foot", [0, .007, 0], [0, -1, 0], cs, w=.5, blend=.012))
     about, t = tags_of(DIRS["snowball"], {"Snow": {"material": "snow"}})
     return "A hand-packed snowball with soft flats and a few pressed marks, slightly sunk at the foot.", t, [L("Snow", [grp("Ball", k, at=[0, -.007, 0])], .9)]
