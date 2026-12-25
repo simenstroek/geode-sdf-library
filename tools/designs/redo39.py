@@ -392,10 +392,10 @@ def potted_flower():
            grp("pot", [lathe("body", [0, 9.0, 0], [[7.0, -7.9], [7.4, -7.0], [9.7, 6.0]], TC),
                        cyl("rim", [0, 16.6, 0], 10.7, 3.6, TC_L, round=.18),
                        cyl("hollow", [0, 17.0, 0], 9.3, 5.0, TC_D, mode="sub", round=.1),
-                       torus("groove", [0, 7.0, 0], 8.45, .22, TC_D, "y")])]
-    soil = [cyl("earth", [0, 13.6, 0], 9.45, 3.4, SOIL, round=.1)]
+                       torus("groove", [0, 7.0, 0], 8.55, .14, TC_D, "y")])]
+    soil = [cyl("earth", [0, 13.6, 0], 8.9, 3.4, SOIL, round=.1)]
     for i in range(34):
-        r = 8.4*math.sqrt((i+.5)/34); a = i*2.399963
+        r = 7.9*math.sqrt((i+.5)/34); a = i*2.399963
         soil.append(oval(f"crumb{i}", (r*math.sin(a), 15.15+rng.uniform(-.15, .15), r*math.cos(a)), rng.uniform(1.3, 2.6), rng.uniform(.9, 1.5), rng.uniform(1.2, 2.3), SOIL_L if i % 3 == 0 else SOIL, rotate=[r5(rng.uniform(-20, 20)), r5(rng.uniform(0, 180)), r5(rng.uniform(-20, 20))], blend=.25))
     stem_pts = [(0, 14.5, -.6, .95), (-.7, 21, -1.2, .8), (.3, 28, -1.3, .72), (0, 33.5, -.2, .7), (0, 35.6, .9, .9)]
     leaves = [spline("stem", stem_pts, STEM), spline("bud_stem", [(-.6, 20, -1.1, .55), (-3.6, 25, -.4, .48), (-4.6, 29.5, .2, .48)], STEM, .2),
@@ -415,17 +415,17 @@ def potted_flower():
         kids.append(rod("midrib", (0, .42, 1.5), (0, .42, ln*.93), .3, VEIN))
         for k, t in enumerate((.3, .48, .66)):
             for sg in (1, -1):
-                w = wd*.36*(1-abs(t-.45))
+                w = wd*.30*(1-abs(t-.45))
                 kids.append(rod(f"v{k}{sg}", (0, .42, 1.2+ln*t), (sg*w, .40, 1.2+ln*(t+.15)), .2, VEIN))
         return grp(n, kids, at=V3(*base), rotate=[r5(-elev), r5(yaw), 0])
-    for i, (y, yaw, elev, ln, wd) in enumerate(((18.0, 55, 16, 10.5, 6.6), (18.6, -65, 20, 10.0, 6.2), (19.2, 170, 32, 9.0, 5.6), (23.5, 110, 30, 9.5, 5.6), (24.5, -125, 34, 9.0, 5.4), (27.5, 25, 26, 8.0, 4.8), (29.0, -40, 36, 7.2, 4.4))):
+    for i, (y, yaw, elev, ln, wd) in enumerate(((18.0, 55, 16, 11.2, 5.6), (18.6, -65, 20, 10.8, 5.3), (19.2, 170, 32, 9.6, 4.8), (23.5, 110, 30, 10.0, 4.8), (24.5, -125, 34, 9.6, 4.6), (27.5, 25, 26, 8.6, 4.1), (29.0, -40, 36, 7.8, 3.8))):
         leaves.append(leaf(f"leaf{i}", (math.sin(math.radians(yaw))*.6-.3, y, math.cos(math.radians(yaw))*.6-1.0), yaw, elev, ln, wd, LEAF if i % 2 else LEAF2))
     # the bloom, facing up and forward
     def petal(n, a, inner, col):
         r0 = 2.6 if inner else 3.0; ln = 6.6 if inner else 8.6; wd = 3.0 if inner else 3.9; el = 24 if inner else 5
-        kids = [oval("p", (0, 0, ln/2), wd, 1.0, ln, col), box("root", [0, 0, ln*.2], [wd*.5, .7, ln*.4], PET_D, round=.8, blend=.3),
-                rod("groove", (-.42, .62, ln*.2), (-.42, .55, ln*.82), .2, PET_D, mode="sub", blend=.15),
-                rod("groove2", (.42, .62, ln*.2), (.42, .55, ln*.82), .2, PET_D, mode="sub", blend=.15)]
+        kids = [oval("p", (0, 0, ln/2), wd, 1.25, ln, col), box("root", [0, 0, ln*.2], [wd*.5, .7, ln*.4], PET_D, round=.8, blend=.3),
+                rod("groove", (-.42, .62, ln*.2), (-.42, .66, ln*.70), .2, PET_D, mode="sub", blend=.15),
+                rod("groove2", (.42, .62, ln*.2), (.42, .66, ln*.70), .2, PET_D, mode="sub", blend=.15)]
         return grp(n, [grp("tip", kids, at=[0, 0, r0-1.4], rotate=[-el, 0, 0])], at=[0, .6 if inner else 0, 0], rotate=[0, r5(a), 0])
     bloom = [petal(f"out{i}", i*360/14+rng.uniform(-3, 3), False, PET if i % 2 else PET2) for i in range(14)]
     bloom += [petal(f"in{i}", i*360/11+13+rng.uniform(-4, 4), True, PET2 if i % 2 else "#fa85a8") for i in range(11)]
@@ -453,7 +453,7 @@ def tri(n, a, b, c_, t, col, grow=.05):
     return grp(n, kids)
 @design("everyday/props/nature/maple_leaf")
 def maple_leaf():
-    RED, ORANGE, VEIN, STALK = "#c8391f", "#e8701f", "#f4a93c", "#8e3a20"
+    RED, ORANGE, VEIN, STALK = "#ea4a1e", "#ff8c1c", "#f9a03c", "#a8421f"
     W1, W2, W3 = "#b07a45", "#8a5a30", "#c99359"
     C = (0, 2.0)
     # right half of the outline, counter-clockwise from the foot to the tip
@@ -469,7 +469,7 @@ def maple_leaf():
         for i, (p, q, r0) in enumerate(veins):
             a, b = rel(p), rel(q)
             for sg in (1, -1):
-                kids.append(rod(f"v{i}{sg}", (a[0], a[1], sg*(TH/2+.04)), (b[0], b[1], sg*(TH/2)), r0, VEIN))
+                kids.append(rod(f"v{i}{sg}", (a[0], a[1], sg*(TH/2+.02)), (b[0], b[1], sg*(TH/2-.04)), r0*.55, VEIN))
         return grp(n, kids, at=V3(C[0], C[1], 0), rotate=rot)
     lobes = [lobe("basal", lower, [-9, -4, 0], [((0, 2), (5.0, -1.8), .24), ((2.2, .4), (3.2, -.6), .16), ((2.8, -.1), (5.0, .0), .16)]),
              lobe("side", side, [0, -13, 0], [((0, 2), (9.3, 5.6), .3), ((3.6, 3.4), (8.0, 2.7), .18), ((5.2, 4.1), (6.9, 6.7), .18), ((2.0, 2.8), (5.6, 1.9), .18)]),
@@ -506,6 +506,9 @@ def coral():
         u, a = rng.uniform(.25, .9), rng.uniform(0, 6.28)
         x, z = .48*u*math.sin(a), .34*u*math.cos(a)
         rock.append(ball(f"pit{i}", V3(x, .06+.18*math.sqrt(max(0, 1-(x/.5)**2-(z/.36)**2)), z), rng.uniform(.025, .055), R3, mode="sub", blend=.015))
+    for i in range(9):
+        a = i*40+rng.uniform(-12, 12); s_, c_ = math.sin(math.radians(a)), math.cos(math.radians(a))
+        rock.append(box(f"facet{i}", V3(.80*s_, .27+rng.uniform(-.02, .05), .62*c_), [.42, .42, .42], (R2, R1, R4)[i % 3], rotate=[r5(rng.uniform(-30, 30)), r5(a+rng.uniform(-20, 20)), r5(rng.uniform(-30, 30))], mode="sub", blend=.07))
     rock.append(bx("floor", -1, 1, -1, 0, -1, 1, R3, mode="sub"))
     corals = []
     def norm(v):
@@ -535,7 +538,7 @@ def coral():
         r = .048 if h > .25 else .042
         fg.append(spline(f"tube{i}", [(x, .08, z, r*.9), (x+lx_*.35, .08+h*.55, z+lz*.35, r*.88), (x+lx_, .10+h, z+lz, r*1.08)], ORG, .02))
         fg.append(torus(f"lip{i}", [x+lx_, .10+h+.012, z+lz], r*.82, r*.32, ORG_L, "y"))
-        fg.append(ball(f"mouth{i}", V3(x+lx_, .10+h+.035, z+lz), r*1.25, "#8c3a10", mode="sub", blend=.006))
+        fg.append(cyl(f"mouth{i}", V3(x+lx_, .10+h+.02, z+lz), r*.62, .12, "#8c3a10", mode="sub", round=.2))
     corals.append(grp("tubes", fg))
     # purple sea fan to the left, flat in a plane turned a little
     fan = [spline("trunk", [(0, -.06, 0, .045), (0, .10, 0, .030)], PUR)]
@@ -659,14 +662,24 @@ def flyswatter():
 @design("everyday/props/toys/frisbee")
 def frisbee():
     OR, OR_D, OR_L = "#f47a1f", "#c95a0e", "#ff9642"
-    disc = [lathe("shell", [0, 2.0, 0], [[13.0, -2.0], [13.55, -1.6], [13.7, -.6], [13.3, .35], [12.3, 1.05], [11.4, 1.3], [8.0, 1.75], [4.0, 2.0], [0, 2.1]], OR),
-            lathe("hollow", [0, .9, 0], [[12.35, -2.0], [12.4, -.9], [12.0, -.2], [11.0, .35], [8.0, 1.0], [4.0, 1.3], [0, 1.4]], OR_D, mode="sub")]
-    for i, r in enumerate((10.4, 9.6, 8.8, 8.0)):
-        u = [(0, 4.1), (4.0, 4.0), (8.0, 3.75), (11.4, 3.3)]
+    disc = [lathe("shell", [0, 2.0, 0], [[13.1, -2.0], [13.65, -1.5], [13.75, -.4], [13.6, .7], [13.1, 1.55], [12.25, 1.8], [11.45, 1.4], [11.0, .9], [8.0, 1.2], [4.0, 1.4], [0, 1.5]][::1], OR)]
+    disc[0]["profile"] = sorted(disc[0]["profile"], key=lambda q: q[1])
+    disc = [grp("shell", [cyl("body", [0, 1.6, 0], 13.7, 3.2, OR, round=.06)])]
+    def turned(n, pts, c, **k):
+        """Solid of revolution from (r, y) rings, built from a lathe whose heights rise."""
+        mid = (pts[0][1]+pts[-1][1])/2
+        return lathe(n, [0, r5(mid), 0], [[r, r5(y-mid)] for r, y in pts], c, **k)
+    dish = turned("dish", [(12.9, 0), (13.6, .45), (13.75, 1.4), (13.5, 2.5), (13.0, 3.1)], OR)
+    crown = turned("crown", [(11.7, 3.05), (8.0, 3.55), (4.0, 3.8), (0, 3.9)], OR)
+    disc = [dish, cyl("fill", [0, 1.5, 0], 12.9, 3.0, OR), cyl("top_clear", [0, 4.4, 0], 11.6, 2.7, OR, mode="sub"),
+            cyl("lip_in", [0, 3.9, 0], 13.2, 1.3, OR, mode="sub"), crown,
+            torus("bead", [0, 2.95, 0], 12.35, .72, OR, "y"),
+            turned("hollow", [(12.3, -1.0), (12.3, 1.4), (11.6, 2.0), (8.0, 2.4), (4.0, 2.65), (0, 2.75)], OR_D, mode="sub")]
+    for i, r in enumerate((9.9, 9.1, 8.3, 7.5)):
+        u = [(0, 3.9), (4.0, 3.8), (8.0, 3.55), (11.7, 3.05)]
         y = next(a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]) for a, b in zip(u, u[1:]) if a[0] <= r <= b[0])
-        disc.append(torus(f"ring{i}", [0, y+.03, 0], r, .15, OR_L, "y")); disc[-1]["mode"] = "sub"
-    disc.append(torus("edge_line", [0, 3.25, 0], 11.55, .17, OR_D, "y")); disc[-1]["mode"] = "sub"
-    disc.append(torus("centre_ring", [0, 4.1, 0], 3.2, .14, OR_D, "y")); disc[-1]["mode"] = "sub"
+        disc.append(torus(f"ring{i}", [0, y+.04, 0], r, .15, OR_L, "y")); disc[-1]["mode"] = "sub"
+    disc.append(torus("centre_ring", [0, 3.87, 0], 3.2, .15, OR_D, "y")); disc[-1]["mode"] = "sub"
     about = ("Orange flying disc: a shallow domed top with fine concentric rings, a rounded rolled rim, hollow underneath.")
     return about, tags("frisbee", {"Plastic": "plastic"}), [cm("Plastic", disc, .3)]
 

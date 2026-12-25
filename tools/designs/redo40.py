@@ -319,7 +319,7 @@ def yogurt():
 # ================================================================ eggplant
 @piece
 def eggplant():
-    PUR, CAP, CAP2, CUT, SCAR = "#4a1452", "#6e8a30", "#5c7a28", "#c5cc8a", "#9a6a3c"
+    PUR, CAP, CAP2, CUT, SCAR = "#541860", "#6e8a30", "#5c7a28", "#c5cc8a", "#9a6a3c"
     pts = [(-9.6, 2.7, .55, 2.45), (-7.4, 3.75, .3, 3.75), (-4.6, 4.0, 0, 4.0), (-1.2, 3.55, -.25, 3.5), (2.2, 3.0, -.2, 2.75), (5.2, 2.75, .15, 2.4), (7.6, 2.8, .7, 2.1), (9.0, 2.9, 1.1, 1.55)]
     c = curve([p[:3] for p in pts], 24); rr = np.interp(np.linspace(0, len(pts)-1, len(c)), range(len(pts)), [p[3] for p in pts])
     def at(x, a, lift=0.0):
@@ -341,7 +341,7 @@ def eggplant():
     for i in range(5):
         a = math.radians(72*i+20); d = (.62*math.cos(a), .62*math.sin(a))
         cap.append(tube(f"ridge{i}", [(9.7+d[0]*.3, 3.15+d[0]*.9, 1.2+d[1]*1.1, .14), (11.0-d[0]*.4, 3.6+d[0]*.55, 1.55+d[1]*.72, .12), (12.3-d[0]*.55, 4.9+d[0]*.3, 1.82+d[1]*.7, .1)], CAP, .2))
-    turned = lambda k: [put("lie", [put("centre", k, (-1.5, 0, -.5))], (0, 0, 0), (0, -26, 0))]
+    turned = lambda k: [put("lie", [put("centre", k, (-1.5, 0, -.5))], (0, 0, 0), (0, 28, 0))]
     low = lowest(turned(body[:1]), -13, 12, -10, 10, 40)
     about = "A heavy glossy drop-shaped eggplant lying down, slightly bent, fat at the round blossom end, with a green cap whose pointed lobes hug the shoulder and a curved ribbed stalk."
     return about, tags("eggplant"), [lay("Vegetable", turned(body), .18, -low), lay("Leaf_cap", turned(cap), .6, -low)]
@@ -362,18 +362,18 @@ def garlic():
         bulb.append(tube(f"clove{i}", pts, WHITE if i % 3 else WHITE2, .08))
         # purple streaks: fine proud lines over the clove's outer face
         cu = curve([p[:3] for p in pts], 8); ru = np.interp(np.linspace(0, len(pts)-1, len(cu)), range(len(pts)), [p[3] for p in pts])
-        for j, (side, j0, j1) in enumerate(((-38, .08, .86), (-9, .2, .97), (17, .04, .7), (43, .3, .92))):
+        for j, (side, j0, j1) in enumerate(((-36, .06, .9), (-10, .08, .98), (16, .04, .84), (42, .2, .95))):
             line = []
             for m, u in enumerate(np.linspace(j0, j1, 9)):
                 n_ = int(u*(len(cu)-1)); p = cu[n_]; r = ru[n_]
                 out = unit(V(s, 0, cs)); tg = unit(cu[min(n_+1, len(cu)-1)]-cu[max(n_-1, 0)])
                 nr = unit(out-tg*(out@tg)); bi = np.cross(tg, nr)
                 th = math.radians(side*w+rng.uniform(-3, 3))
-                line.append((*(p+(nr*math.cos(th)+bi*math.sin(th))*(r+.008)), .02 if m in (0, 8) else .06 if j % 2 else .048))
+                line.append((*(p+(nr*math.cos(th)+bi*math.sin(th))*(r+.028)), .02 if m in (0, 8) else .065 if j % 2 else .05))
             streaks.append(tube(f"streak{i}_{j}", line, PUR if (i+j) % 3 else PUR2, .03))
     bulb += streaks
     dry = [tube("neck", [(0, 4.7, 0, 1.0), (.02, 5.7, 0, .66), (.1, 6.8, .02, .56), (.2, 7.7, .05, .62)], NECK, .3),
-           sub(el("hollow", (.22, 8.45, .06), (.75, .6, .75), CUT), blend=.1)]
+           el("neck_cut", (.21, 7.95, .05), (1.2, .55, 1.2), "#efe4c6", blend=.15)]
     for i in range(7):
         a = math.radians(51*i+10); s, cs = math.sin(a), math.cos(a)
         dry.append(tube(f"neck_fibre{i}", [(.85*s, 5.1, .85*cs, .09), (.6*s+.04, 6.1, .6*cs, .09), (.55*s+.12, 7.1, .55*cs+.03, .09), (.6*s+.2, 7.95+rng.uniform(-.2, .25), .6*cs+.05, .05)], NECK2 if i % 2 else NECK, .08))
@@ -418,7 +418,7 @@ def zucchini():
             S("polygon", "stalk", R((11.7, 2.6, -1.05)), [1.7, 2.1, 1.7], STK, points=5, rotate=[0, 13, -80], blend=.35, round=.25),
             S("polygon", "stalk_end", R((12.6, 2.78, -1.27)), [1.95, .65, 1.95], STK2, points=5, rotate=[0, 13, -77], blend=.2, round=.3),
             el("cut", (13.0, 2.86, -1.37), (.4, 1.15, 1.15), CUT, rotate=[0, 13, 12], blend=.08)]
-    turned = lambda k: [put("lie", [put("centre", k, (-1.0, 0, .3))], (0, 0, 0), (0, -28, 0))]
+    turned = lambda k: [put("lie", [put("centre", k, (-1.0, 0, .3))], (0, 0, 0), (0, 28, 0))]
     low = lowest(turned([core]), -13, 12, -10, 10, 40)
     about = "A long dark green zucchini lying down, slightly bent and softly five-sided, with flush pale broken stripes and flecks, a blossom scar and a stubby five-sided stalk."
     return about, tags("zucchini"), [lay("Vegetable", turned(veg), .3, -low)]
@@ -440,82 +440,86 @@ def celery():
             return V(-17+L_*t, 0, 0)+d*spread*V(1, .7, 1.15)
         w = [(0, 1.15), (.16, 1.45), (.38, 1.15), (.62, .92), (.82, .74), (1.0, .55)]
         outer = tube("outer", [(*at(t), r) for t, r in w], ST if i % 2 else ST2)
-        inner = sub(tube("channel", [(*(at(t)-d*r*.95), r*.72) for t, r in w[1:]], "#c4da86"), blend=.2)
+        inner = sub(tube("channel", [(*(at(t)-d*r*1.05), r*.66) for t, r in w[1:]], "#c4da86"), blend=.3)
         parts = [outer, inner]
         side = np.cross(V(1, 0, 0), d)
-        for j, sg in enumerate((-.62, 0, .62)):
+        for j, sg in enumerate((-.42, .42)):
             parts.append(tube(f"rib{j}", [(*(at(t)+(d*math.cos(sg)+side*math.sin(sg))*r*.93), .17 if t < .8 else .12) for t, r in w], RIB, .15))
         veg.append(grp(f"stalk{i}", parts))
         ends.append((at, d))
     veg += [el("root_base", (-16.6, 0, 0), (3.2, 4.3, 5.0), BASE, blend=.8), cubed("trim", (-23.8, 0, 0), (12, 14, 14), BASE, mode="sub"),
             el("root_cut", (-17.75, 0, 0), (.5, 2.6, 3.0), BASE2, blend=.1)]
-    def leaflet(n, p, d, size, col):
-        """Three pointed lobes with teeth, flat toward the sky."""
-        d = unit(V(d)); up = V(0, 1, 0); up = unit(up-d*(up@d))
-        M = np.column_stack([d, up, np.cross(d, up)])
+    def leaflet(n, p, M, size, col):
+        """Three pointed lobes, each with a tooth on either side."""
         def lobe(nm, yaw, ln, w):
             a = math.radians(yaw); u = V(math.cos(a), 0, -math.sin(a)); v = V(math.sin(a), 0, math.cos(a))
-            kids = [el("mid", u*ln*.5, (ln, .34, w), col, rotate=[0, yaw, 0])]
-            for sg in (1, -1):
-                q = u*ln*.55+v*sg*w*.33
-                t = unit(u*.75+v*sg*.66)
-                kids.append(tube(f"tooth{sg}", [(*q, .2), (*(q+t*w*.55), .07)], col, .15))
-            kids.append(tube("point", [(*(u*ln*.8), .2), (*(u*ln*1.1), .06)], col, .15))
-            return grp(nm, kids, blend=.12)
-        return put(n, [lobe("a", 0, 2.3*size, 1.25*size), lobe("b", 50, 1.75*size, 1.0*size), lobe("c", -50, 1.75*size, 1.0*size)], p, euler(M))
-    n = 0
+            return grp(nm, [el("mid", u*ln*.52, (ln*1.05, .5, w*.8), col, rotate=[0, yaw, 0]),
+                            tube("teeth", [(*(u*ln*.92+v*w*.55), .17), (*(u*ln*.45), .36), (*(u*ln*.92-v*w*.55), .17)], col, .2)], blend=.12)
+        return put(n, [lobe("a", 0, 2.4*size, 1.4*size), lobe("b", 55, 1.8*size, 1.1*size), lobe("c", -55, 1.8*size, 1.1*size)], p, euler(M))
     for i, (at, d) in enumerate(ends):
-        tip = at(1.0); g = unit(tip-at(.85))
+        g = unit(at(1.0)-at(.85))
         side = unit(np.cross(g, V(0, 1, 0)))
-        for j, (yaw, lift, ln) in enumerate(((0, .12, 5.6), (.75, .05, 3.6), (-.7, .25, 3.9))):
-            dv = unit(g+side*yaw+V(0, lift+rng.uniform(-.1, .1), 0))
-            start = at(.96 if j == 0 else .88)
-            mid = start+unit(g+dv)*ln*.5*k; end = start+dv*ln*rng.uniform(.85, 1.1)
+        for j, (yaw, lift, ln) in enumerate(((0, .3, 6.0), (.8 if i % 2 else -.8, .55, 4.2))):
+            dv = unit(g+side*yaw*.8+V(0, lift+rng.uniform(-.15, .15), 0))
+            start = at(.96 if j == 0 else .86)
+            mid = start+unit(g+dv)*ln*.5; end = start+dv*ln*rng.uniform(.85, 1.1)
             end[1] = max(end[1], -1.6); mid[1] = max(mid[1], -1.2)
-            veg.append(tube(f"sprig{i}_{j}", [(*start, .4), (*mid, .28), (*end, .18)], ST, .1))
+            veg.append(tube(f"sprig{i}_{j}", [(*start, .4), (*mid, .3), (*end, .2)], ST, .1))
             col = (LF, LF2, LF3)[(i+j) % 3]
-            leaves.append(leaflet(f"leaf{i}_{j}", end-dv*.3, dv, rng.uniform(.95, 1.2), col))
-            if j == 0:
-                for sg in (-1, 1):
-                    dd = unit(dv*.55+side*sg*.8)
-                    leaves.append(leaflet(f"leaf{i}_{j}_{sg}", mid-dd*.2, dd, rng.uniform(.7, .85), col))
-    turned = lambda k: [put("lie", k, (0, 0, 0), (0, -30, 0))]
-    low = lowest(turned([x["children"][0] for x in veg[:8]]), -17, 12, -13, 13, 36)
-    low = min(low, -4.6)
+            roll = rng.uniform(-.7, .7)
+            def flat(dd, roll=roll):
+                up = unit(V(0, 1, .0)+np.cross(V(0, 1, 0), dd)*roll+V(-.25, 0, 0)); d_ = unit(dd)
+                up = unit(up-d_*(up@d_)); return np.column_stack([d_, up, np.cross(d_, up)])
+            leaves.append(leaflet(f"leaf{i}_{j}", end-dv*.5, flat(dv), rng.uniform(1.05, 1.3), col))
+            if j == 0 and i < 5:
+                dd = unit(dv*.55+side*(1 if i % 2 else -1)*.8+V(0, .2, 0))
+                leaves.append(leaflet(f"leaf{i}_{j}_s", mid-dd*.3, flat(dd), rng.uniform(.85, 1.0), col))
+    turned = lambda k: [put("lie", k, (0, 0, 0), (0, 30, 0))]
+    low = lowest(turned([x["children"][0] for x in veg[:8]]+leaves), -17, 14, -14, 14, 44)
     about = "A bunch of celery lying down: eight ribbed stalks, hollow on the inner side, fanning from one trimmed white base, each ending in sprigs of toothed leaves."
     return about, tags("celery"), [lay("Vegetable", turned(veg), .55, -low), lay("Leaf", turned(leaves), .65, -low)]
 
 # ================================================================ spinach
 @piece
 def spinach():
-    STEM, STEM2, VEIN, G1, G2, G3 = "#a4c862", "#b6d476", "#7fb04a", "#2e6a20", "#3a7a28", "#27591c"
+    STEM, STEM2, VEIN, G1, G2, G3 = "#a4c862", "#b6d476", "#5c9638", "#35761f", "#41862a", "#2e661c"
     rng = random.Random(5)
     stems, leaves = [], []
     # yaw of the leaf (degrees from +x), where the blade starts (distance), length, half width, height, colour
-    specs = ((-44, 8.0, 9.0, 3.5, .7, G3), (44, 8.4, 9.0, 3.4, .75, G1), (-24, 11.6, 9.4, 3.7, 1.25, G2), (22, 12.0, 9.2, 3.6, 1.35, G3),
-             (0, 14.4, 9.6, 3.8, 1.7, G1), (-33, 6.4, 8.4, 3.2, 2.0, G1), (35, 6.6, 8.0, 3.1, 2.15, G2), (-10, 9.2, 9.8, 3.9, 2.75, G2),
-             (15, 8.0, 9.4, 3.7, 3.3, G1), (-19, 4.6, 7.2, 2.8, 3.5, G3), (3, 5.0, 8.0, 3.2, 4.3, G2))
+    specs = ((-58, 6.6, 8.6, 3.6, .9, G3), (57, 6.8, 8.6, 3.5, .9, G1), (-33, 10.4, 9.6, 3.9, 1.5, G2), (31, 10.8, 9.4, 3.8, 1.6, G3),
+             (-2, 13.0, 9.8, 4.0, 1.9, G1), (-42, 4.6, 7.6, 3.2, 2.8, G1), (42, 4.8, 7.4, 3.1, 2.9, G2), (-13, 7.2, 10.0, 4.1, 3.4, G2), (17, 6.4, 9.4, 3.9, 4.2, G1))
     knot = V(-11.0, 0, 0)
     for i, (yaw, d0, ln, w, h, col) in enumerate(specs):
         a = math.radians(yaw); u = V(math.cos(a), 0, math.sin(a)); v = V(-math.sin(a), 0, math.cos(a))
         base = knot+u*d0+V(0, .6+h, 0)
         phase = rng.uniform(0, 6)
-        def at(q, t, lift=0.0, base=base, u=u, v=v, ln=ln, w=w, h=h, phase=phase):
-            e = max(0, 1-(2*t-1.0)**2)**.55
-            hw = max(.05, w*e*(1.12-.28*t))
-            y = .95*abs(q)**1.4*e-.35*h*t*t+.6*math.sin(math.pi*t)+.3*q*q*math.sin(t*11+phase+q*2)*e+lift
-            wob = 1+.05*math.sin(t*17+phase)*abs(q)**3
-            return base+u*ln*t+v*q*hw*wob+V(0, y, 0)
-        blade = [sheet("blade", at, 11, 11, .36, col, .4, .55)]
-        blade.append(tube("midrib", [(*at(0, t, .3), r) for t, r in ((0, .34), (.2, .27), (.4, .22), (.6, .17), (.78, .12), (.9, .07))], VEIN, .12))
-        for j, t in enumerate((.18, .36, .54)):
-            for sg in (-1, 1):
-                blade.append(tube(f"vein{j}{sg}", [(*at(0, t, .3), .13), (*at(sg*.35, t+.11, .3), .1), (*at(sg*.66, t+.23, .28), .05)], VEIN, .1))
-        leaves.append(grp(f"leaf{i}", blade))
+        sag, t_, fold = .1, .42, 17
+        Rc = ln*ln/(8*sag*ln)
+        yy = lambda x, Rc=Rc, ln=ln: Rc-math.sqrt(Rc*Rc-(x-ln/2)**2)-(Rc-math.sqrt(Rc*Rc-(ln/2)**2))
+        # outline: a broad ellipse and a narrower one toward the stalk
+        e1 = (.57*ln, .43*ln, w*1.06); e2 = (.33*ln, .33*ln, w*.74)
+        def half_wide(x, e1=e1, e2=e2):
+            return max(e[2]*math.sqrt(max(0, 1-((x-e[0])/e[1])**2)) for e in (e1, e2))
+        shell = [cyl("o", [ln/2, Rc+yy(ln/2), 0], Rc+t_/2, 4*w, col, axis="z"), cyl("i", [ln/2, Rc+yy(ln/2), 0], Rc-t_/2, 5*w, col, axis="z", mode="sub"),
+                 box("low", [ln/2, -1, 0], [ln*1.4, 4.5, 4*w], col, mode="intersect")]
+        outline = grp("outline", [cyl(f"oval{j}", [e[0], 0, 0], 1, 12, col) | {"size": [2*e[1], 12, 2*e[2]]} for j, e in enumerate((e1, e2))], mode="intersect")
+        half = [grp("blade", shell+[outline])]
+        rim = []
+        for m, x in enumerate(np.linspace(.04*ln, .995*ln, 13)):
+            z = half_wide(x)*.97
+            rim.append((float(x), yy(x)+.28*math.sin(m*1.9+phase)*min(1, z/2), float(z), .23 if m < 12 else .2))
+        half.append(tube("wavy_edge", rim, col, .3))
+        for j, x0 in enumerate((.2, .4, .6)):
+            x0 *= ln; x1 = x0+ln*.2; zw = half_wide(x1)
+            half.append(tube(f"vein{j}", [(x0, yy(x0)+t_*.45, .05, .13), ((x0+x1)/2+.1, yy((x0+x1)/2)+t_*.45, zw*.45, .1), (x1+.2, yy(x1)+t_*.42, zw*.78, .05)], VEIN))
+        blade = [grp("halves", [grp("half", half, rotate=[-fold, 0, 0])], mirror="z"),
+                 tube("midrib", [(x*ln, yy(x*ln)+t_*.4, 0, r) for x, r in ((0, .34), (.22, .27), (.45, .2), (.68, .14), (.9, .07))], VEIN, .12)]
+        pitch = 4+3*(i % 4); roll = rng.uniform(-12, 12)
+        leaves.append(put(f"leaf{i}", [grp("tilt", blade, rotate=[roll, 0, pitch])], base, (0, -yaw, 0)))
         foot = knot+V(-4.8+rng.uniform(-1.0, 1.0), .38+.16*h, -u[2]*3.6+rng.uniform(-.3, .3))
         tie = knot+V(0, .45+.33*h, u[2]*1.0+rng.uniform(-.2, .2))
         mid = (tie+base)*.5+V(0, .15, 0)
-        stems.append(tube(f"stem{i}", [(*foot, .34), (*tie, .38), (*mid, .36), (*(base+V(0, .05, 0)), .34), (*at(0, .12, 0), .26)], STEM if i % 2 else STEM2))
+        stems.append(tube(f"stem{i}", [(*foot, .34), (*tie, .38), (*mid, .36), (*(base+V(0, .05, 0)), .34), (*(base+u*1.2), .26)], STEM if i % 2 else STEM2))
     for i, x in enumerate((-.35, .15)):
         pts = []
         for m in range(13):
@@ -523,58 +527,58 @@ def spinach():
             pts.append((knot[0]+x+.06*math.sin(a*2), 1.3+1.15*math.cos(a), 1.45*math.sin(a), .19))
         stems.append(tube(f"tie{i}", pts, "#d9cba0"))
     turned = lambda k: [put("lie", [put("centre", k, (-.5, 0, 0))], (0, 0, 0), (0, -24, 0))]
-    low = lowest(turned(stems[:len(specs)]+[leaves[0]["children"][0], leaves[1]["children"][0]]), -17, 15, -14, 14, 40)
-    about = "A bunch of spinach lying tied: eleven broad rounded leaves, each a thin cupped sheet with a raised pale mid rib, side veins and a wavy edge, on pale stems drawn together by a string."
+    low = lowest(turned(stems[:len(specs)]+leaves[:4]), -18, 16, -16, 16, 40)
+    about = "A bunch of spinach lying tied: nine broad rounded leaves, each a thin cupped sheet with a raised pale mid rib, side veins and a wavy edge, on pale stems drawn together by a string."
     return about, tags("spinach"), [lay("Vegetable", turned(stems), .6, -low), lay("Leaf", turned(leaves), .5, -low)]
 
 # ================================================================ cauliflower
 @piece
 def cauliflower():
-    CREAM, CREAM2, GRAIN, STALK, L1, L2, L3, RIB = "#f4ead0", "#ede0bc", "#f8f0da", "#dbe3ad", "#5a922c", "#6ca535", "#4a7e26", "#bcd57e"
+    CREAM, CREAM2, GRAIN, STALK, L1, L2, L3, RIB = "#f6ebcb", "#efe0b6", "#f9efd2", "#dbe3ad", "#6ea737", "#7fb83f", "#5d9430", "#c8de8c"
     rng = random.Random(12)
     C0 = V(0, 6.0, 0)
-    head = [el("core", (0, 6.6, 0), (12.6, 8.4, 12.2), CREAM2), tube("stalk", [(0, .3, 0, 2.3), (0, 2.5, 0, 2.7), (0, 5.0, 0, 3.6)], STALK, .6),
-            cyl("cut", [0, .35, 0], 2.2, .5, "#c9d096", round=.4)]
+    head = [el("core", (0, 6.6, 0), (11.6, 8.0, 11.2), CREAM2), tube("stalk", [(0, .3, 0, 1.9), (0, 2.5, 0, 2.5), (0, 5.0, 0, 3.6)], STALK, .6),
+            cyl("cut", [0, .35, 0], 1.8, .5, "#c9d096", round=.4)]
     def lump(i, at_, r, col):
         axis = unit(at_-V(0, 4.4, 0)); M = facing(axis)
         q = random.Random(100+i)
         kids = [el("dome", (0, 0, 0), (2*r, 1.75*r, 2*r), col)]
-        for j in range(17):
-            a = j*2.39996+q.uniform(-.4, .4); h = 1-(j+q.uniform(0, .6))/18; s = math.sqrt(max(0, 1-h*h))
-            g = r*q.uniform(.36, .52)
-            kids.append(el(f"grain{j}", (r*.9*s*math.cos(a), r*.8*h, r*.9*s*math.sin(a)), (g, g*.9, g), GRAIN if j % 4 == 0 else col, blend=.1))
+        for j in range(10):
+            a = j*2.39996+q.uniform(-.3, .3); h = .94-(j+q.uniform(0, .5))/11.5; s = math.sqrt(max(0, 1-h*h))
+            g = r*q.uniform(.52, .72)
+            kids.append(el(f"grain{j}", (r*.76*s*math.cos(a), r*.69*h, r*.76*s*math.sin(a)), (g, g*.92, g), GRAIN if j % 3 == 0 else col, blend=.14))
         return grp(f"floret{i}", kids, at=R(at_), rotate=euler(M))
-    rings = ((1, 0, 3.0), (5, 33, 2.75), (9, 62, 2.4), (11, 86, 1.9))
+    rings = ((1, 0, 3.0), (5, 35, 2.85), (8, 63, 2.45), (7, 86, 1.75))
     n = 0
     for m, polar, r in rings:
         off = rng.uniform(0, 360)
         for k in range(m):
             az = math.radians(off+360*k/m+rng.uniform(-9, 9)); p = math.radians(polar+rng.uniform(-6, 6))
-            at_ = C0+V(math.sin(p)*math.sin(az)*6.6, math.cos(p)*5.0, math.sin(p)*math.cos(az)*6.4)
+            at_ = C0+V(math.sin(p)*math.sin(az)*5.9, math.cos(p)*5.0, math.sin(p)*math.cos(az)*5.8)
             head.append(lump(n, at_, r*rng.uniform(.86, 1.14), CREAM if n % 3 else CREAM2)); n += 1
-    leaves = [el("butt", (0, 1.4, 0), (6.6, 2.8, 6.6), STALK)]
+    leaves = [el("butt", (0, 1.7, 0), (6.2, 2.2, 6.2), STALK)]
     def blade(n_, az, top, w, out, col, phase):
         a0 = math.radians(az)
         def at(q, t, lift=0.0):
-            y = .7+top*(1-math.cos(t*math.pi/2))**.9+0*q
-            rho = 2.2+(out)*math.sin(t*math.pi/2)**.85+lift
-            if t > .8: rho += (t-.8)**2*14
+            y = .7+top*(1-math.cos(t*math.pi/2))**.9
+            rho = 2.3+(out+.5)*math.sin(t*math.pi/2)**.75+lift
+            if t > .8: rho += (t-.8)**2*12
             hw = w*math.sin(math.pi*min(1, .13+.84*t**.9))**.7
             if t >= .999: hw = .3
             wave = math.sin(t*13+phase+q*2.5)
-            rho += .5*abs(q)**3*wave+.35*q*q
-            y += .4*abs(q)**2*math.cos(t*15+phase)*t
+            rho += .75*abs(q)**3*wave+.3*q*q
+            y += .75*abs(q)**2*math.cos(t*15+phase)*t
             ang = a0+q*hw/max(rho, 3.6)
             return V(rho*math.sin(ang), y, rho*math.cos(ang))
-        kids = [sheet("blade", at, 13, 11, .48, col, .4, .65)]
+        kids = [sheet("blade", at, 9, 8, .52, col, .7, .6)]
         kids.append(tube("midrib", [(*at(0, t, .42), r) for t, r in ((0, .7), (.2, .55), (.42, .38), (.62, .26), (.8, .17), (.94, .09))], RIB, .2))
-        for j, t in enumerate((.28, .48, .66)):
+        for j, t in enumerate((.32, .58)):
             for sg in (-1, 1):
                 kids.append(tube(f"vein{j}{sg}", [(*at(0, t, .42), .22), (*at(sg*.34, t+.1, .42), .15), (*at(sg*.7, t+.19, .4), .07)], RIB, .12))
         return grp(n_, kids)
-    for i, (az, top, w, out, col) in enumerate(((15, 8.6, 5.0, 7.3, L2), (88, 10.4, 4.8, 6.8, L1), (160, 11.6, 5.2, 6.6, L3), (232, 9.6, 4.8, 7.0, L2), (305, 10.0, 4.9, 6.9, L1))):
+    for i, (az, top, w, out, col) in enumerate(((15, 7.8, 5.2, 6.7, L2), (88, 10.0, 5.0, 6.3, L1), (160, 11.2, 5.4, 6.2, L3), (232, 9.0, 5.0, 6.5, L2), (305, 9.4, 5.1, 6.4, L1))):
         leaves.append(blade(f"leaf{i}", az, top, w, out, col, i*1.7))
-    for i, (az, top, w, out, col) in enumerate(((52, 5.0, 3.6, 8.6, L3), (196, 5.6, 3.6, 8.4, L1), (270, 4.4, 3.4, 8.7, L3), (340, 4.8, 3.5, 8.4, L1))):
+    for i, (az, top, w, out, col) in enumerate(((52, 4.8, 3.8, 8.4, L3), (196, 5.4, 3.8, 8.2, L1), (268, 4.2, 3.6, 8.5, L3))):
         leaves.append(blade(f"low{i}", az, top, w, out, col, i*2.3+1))
     about = "A cauliflower: a domed creamy head of unlike knobbly florets with fine grain on a pale stalk, cupped in ribbed, wavy green leaves."
     return about, tags("cauliflower"), [lay("Vegetable", head, .75), lay("Leaf", leaves, .6)]

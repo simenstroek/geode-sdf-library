@@ -462,7 +462,7 @@ def lettuce():
     def leaf(n, prof, c, ci, half, top, wav, y0, seed, veins=3, tilt=(0, 0, 0), k=3, turn=0, low=.0, bow=0):
         """One leaf as a thin sheet: a turned body whose skin runs in and out in waves that grow to the rim, less the same body TH smaller, cut to the leaf's outline.
         Set k times round the stem. half: half width, top: height of the tip, wav: depth of the waves, y0: where they begin."""
-        q = np.random.default_rng(seed); lo, hi = prof[0][1], prof[-1][1]; m = (lo+hi)/2; F = Coat([lathe("b", [0, m, 0], [[r, y-m] for r, y in prof], c)], (0, 0), 3.5); w = math.degrees(math.atan2(half, prof[len(prof)//2][0]))*1.02
+        q = np.random.default_rng(seed); lo, hi = prof[0][1], prof[-1][1]; m = (lo+hi)/2; F = Coat([lathe("b", [0, m, 0], [[r, y-m] for r, y in prof], c)], (0, 0), 2.6); w = math.degrees(math.atan2(half, prof[len(prof)//2][0]))*1.02
         az = np.linspace(-w, w, 11)+q.uniform(-2.2, 2.2, 11); W = []; yt = hi-.02
         for i, a in enumerate(az):
             f = wav*q.uniform(.75, 1.25)*(1.15 if abs(a) > .6*w else .9); ys = [y0+(.12 if i % 3 else -.06)-(.30 if abs(a) > .75*w else 0), 0, 0, yt]; ys[1], ys[2] = ys[0]+(yt-ys[0])*.42, ys[0]+(yt-ys[0])*.75; d = q.uniform(-4, 4)
@@ -471,30 +471,31 @@ def lettuce():
         for i in range(5):      # soft pillows between the veins
             a, y = q.uniform(-.6, .6)*w, y0+q.uniform(-.25, .20); P, _ = F.at(a, y, -.135); W.append((P, [.155], True))
         def solid(e, cc):
-            s = [lathe("body", [0, m, 0], [[max(.01, r-e), y-m] for r, y in prof], cc)]
+            d_ = np.gradient(V(prof), axis=0); nn = np.column_stack([d_[:, 1], -d_[:, 0]]); nn /= np.linalg.norm(nn, axis=1)[:, None]; pr = V(prof)-nn*e; pr[-1, 1] += 3*e; pr[0, 1] = prof[0][1]+e
+            s = [lathe("body", [0, m, 0], [R([max(.01, r), y-m]) for r, y in pr], cc)]
             for i, (P, rr, add) in enumerate(W):
                 r_ = [x-e if add else x+e for x in rr]; md = {} if add else dict(mode="sub")
                 s.append(ball(f"pillow{i}", R(P[0]), round(2*r_[0], 4), cc, blend=.09) if len(rr) == 1 else spl(f"wave{i}", np.column_stack([P, r_]), cc, .085, **md))
             return s
-        inner = grp("inner", solid(TH, ci), at=[0, .03, 0], mode="sub")
+        inner = grp("inner", solid(TH, ci), mode="sub")
         cy = (top+low)/2; outline = grp("outline", [S("cylinder", "oval", [0, cy, 1.5], [2*half, 3.0, top-low], c, axis="z")], mode="intersect", blend=.012)
         nicks = [cyl(f"nick{i}", [half*1.045*math.sin(e_), cy+(top-low)/2*1.045*math.cos(e_), 1.5], .075*q.uniform(.7, 1.25), 3.2, c, axis="z", mode="sub", blend=.05) for i, e_ in enumerate(np.radians([-78, -47, -20, 12, 38, 71])+q.uniform(-.09, .09, 6))]
         # ribs run through the sheet and show on both faces: a broad pale midrib, side veins that leave it one after the other
-        S0 = Coat(solid(TH*.5, c), (0, 0), 3.5); ys = np.linspace(prof[1][1]*.5, top-.22, 6); b = q.uniform(-2, 2); rib = [S0.lay("midrib", [(b*math.sin(3*u), y) for u, y in zip(np.linspace(0, 1, 6), ys)], [.125, .098, .072, .052, .038, .028], PA, lift=[-.03, -.02, -.004, 0, 0, 0])]
+        S0 = Coat(solid(TH*.5, c), (0, 0), 2.6); ys = np.linspace(prof[0][1]+.045, top-.22, 6); b = q.uniform(-2, 2); rib = [S0.lay("midrib", [(b*math.sin(3*u), y) for u, y in zip(np.linspace(0, 1, 6), ys)], [.125, .098, .072, .052, .038, .028], PA, lift=[-.02, -.010, .006, .010, .012, .010])]
         for i in range(veins):
             for sg in (1, -1):
                 u = .16+.62*(i+(.35 if sg > 0 else 0))/veins; ya = ys[0]+(ys[-1]-ys[0])*u; e_ = sg*w*(.66-.10*i)*q.uniform(.9, 1.08); rise = (top-ya)*.46
-                rib.append(S0.lay(f"vein{i}{sg}", [(b*math.sin(3*u), ya), (e_*.36, ya+rise*.30), (e_*.72, ya+rise*.66), (e_, min(top-.16, ya+rise))], [.040, .035, .031, .025], tone(PB, c, .35)))
+                rib.append(S0.lay(f"vein{i}{sg}", [(b*math.sin(3*u), ya), (e_*.36, ya+rise*.30), (e_*.55, ya+rise*.52), (e_*.74, ya+rise*.68), (e_, min(top-.16, ya+rise))], [.042, .038, .035, .031, .024], tone(PB, c, .30), lift=.012))
         one = grp("leaf", [grp("sheet", [*solid(0, c), inner, box("side", [0, 0, -5], [20, 20, 10.1], c, mode="sub"), outline, *nicks]), grp("ribs", rib, blend=.012)], rotate=[tilt[0], 0, tilt[2]])
         return grp(n, [grp("ring", [one], repeat=rad(k, 0, "y"))], rotate=[0, turn, 0])
-    A = leaf("Outer_low", [[.10, .02], [.52, .09], [.90, .32], [1.06, .64], [1.13, .92], [1.25, 1.14], [1.44, 1.30]], "#5f9e3e", "#76b04c", 1.02, 1.16, .085, .62, 1, 3, (3, 0, 2), 3, 14)
-    B_ = leaf("Outer_high", [[.10, .04], [.48, .12], [.80, .40], [.94, .78], [.99, 1.08], [1.08, 1.32], [1.26, 1.52]], "#74b04a", "#8cc25c", .93, 1.40, .080, .78, 2, 3, (-1, 0, -2), 3, 76)
-    C = leaf("Middle", [[.10, .07], [.44, .18], [.68, .48], [.78, .88], [.77, 1.18], [.74, 1.42], [.82, 1.66]], "#93c661", "#a9d277", .74, 1.53, .065, .95, 3, 2, (0, 0, 3), 3, 32)
-    D = leaf("Inner", [[.10, .10], [.38, .24], [.55, .54], [.62, .90], [.55, 1.18], [.44, 1.38], [.36, 1.56]], "#b9d983", "#cbe39a", .56, 1.42, .050, .98, 4, 2, (2, 0, -3), 3, 88)
-    heart = grp("Heart", [lathe("core", [0, .72, 0], [[.12, -.60], [.36, -.42], [.48, -.05], [.46, .30], [.30, .54], [.10, .63], [.01, .65]], "#dfe9ab"), *[spl(f"fold{i}", [(.46*math.sin(a), .55, .46*math.cos(a), .05), (.44*math.sin(a+.5), .98, .44*math.cos(a+.5), .07), (.25*math.sin(a+1.1), 1.27, .25*math.cos(a+1.1), .07), (.04*math.sin(a+1.8), 1.36, .04*math.cos(a+1.8), .04)], "#e8efbd", .05) for i, a in enumerate((0, 1.35, 2.5, 3.9, 5.2))]])
+    A = leaf("Outer_low", [[.10, .02], [.55, .10], [.93, .34], [1.10, .68], [1.16, 1.00], [1.22, 1.24], [1.36, 1.44]], "#5f9e3e", "#76b04c", .98, 1.28, .080, .62, 1, 3, (4, 0, 3), 3, 14)
+    B_ = leaf("Outer_high", [[.10, .05], [.50, .13], [.84, .41], [.99, .80], [1.01, 1.12], [.96, 1.40], [.93, 1.60], [1.00, 1.76]], "#74b04a", "#8cc25c", .90, 1.60, .075, .80, 2, 3, (-1, 0, -3), 3, 76)
+    C = leaf("Middle", [[.10, .08], [.46, .19], [.74, .50], [.84, .90], [.80, 1.24], [.66, 1.50], [.50, 1.70], [.44, 1.88]], "#93c661", "#a9d277", .72, 1.72, .060, .95, 3, 2, (1, 0, 4), 3, 32)
+    D = leaf("Inner", [[.10, .11], [.40, .25], [.62, .55], [.69, .92], [.62, 1.22], [.46, 1.44], [.28, 1.58], [.16, 1.68]], "#b9d983", "#cbe39a", .56, 1.60, .045, 1.00, 4, 2, (2, 0, -4), 3, 88)
+    heart = grp("Heart", [lathe("core", [0, .72, 0], [[.12, -.60], [.36, -.42], [.48, -.05], [.46, .30], [.32, .56], [.12, .70], [.01, .73]], "#dfe9ab"), *[spl(f"fold{i}", [(.46*math.sin(a), .55, .46*math.cos(a), .05), (.44*math.sin(a+.5), .98, .44*math.cos(a+.5), .07), (.25*math.sin(a+1.1), 1.27, .25*math.cos(a+1.1), .07), (.04*math.sin(a+1.8), 1.36, .04*math.cos(a+1.8), .04)], "#e8efbd", .05) for i, a in enumerate((0, 1.35, 2.5, 3.9, 5.2))]])
     stem = grp("Stem", [lathe("stump", [0, .06, 0], [[.21, -.06], [.225, -.03], [.20, .05], [.30, .14]], PA), cyl("ring", [0, .0, 0], .12, .02, "#c8c596", mode="seam", blend=.02)])
     save(FO+"lettuce", "c03", "Round head of lettuce, drawn in decimetres. Mass: every leaf is a sheet of half a centimetre, a turned body with waves that grow to its rim less the same body a little smaller, cut to an oval with nicks. Four unlike leaves, each set three times round the stem: two dark outer rings that open out, a lighter ring, a pale one that closes over the heart. Added: broad pale midribs and side veins that run through the sheet and show on both faces; folded heart, cut stump. Repeats: radial, one definition per ring.",
-         {"schema": 1, "is": "lettuce", "aka": ["salad leaves", "cabbage", "greens"], "mount": "ground", "setting": ["kitchen"], "layers": {"Vegetable": {"material": "vegetable"}}}, [L("Vegetable", [grp("Lettuce", [grp("all", [heart, D, C, B_, A, stem]), box("floor", [0, -1, 0], [9, 2, 9], PA, mode="sub")], size=.1)], .55)])
+         {"schema": 1, "is": "lettuce", "aka": ["salad leaves", "cabbage", "greens"], "mount": "ground", "setting": ["kitchen"], "layers": {"Vegetable": {"material": "vegetable"}}}, [L("Vegetable", [grp("Lettuce", [grp("all", [heart, D, C, B_, A, stem]), box("floor", [0, -1, 0], [9, 2, 9], PA, mode="sub")], size=.092)], .55)])
 
 
 # ================================================================ raisins (drawn in centimetres)
@@ -514,14 +515,14 @@ def raisins():
             k.append(spl(f"crease{i}", run(th, q.uniform(-.35, .35), q.uniform(.12, .30), 2*i, vs, [x*q.uniform(.85, 1.15) for x in (.020, .040, .048, .046, .038, .020)], .9), shade(c, .74), .030, mode="sub"))
         k.append(ball("scar", [a*.96, bend*.6, 0], [.12, .13, .13], shade(c, .62), mode="sub", blend=.05))
         return grp(f"form{j}", k)
-    dims = [(1.55, .78, 1.02, 7, 21), (1.38, .84, .96, 6, 22), (1.60, .72, .94, 8, 23), (1.32, .86, 1.04, 6, 24)]; F_ = [form(i, *d, TONES[i]) for i, d in enumerate(dims)]
+    dims = [(1.52, .78, 1.02, 7, 21), (1.38, .84, .96, 6, 22), (1.55, .72, .94, 8, 23), (1.32, .86, 1.04, 6, 24)]; F_ = [form(i, *d, TONES[i]) for i, d in enumerate(dims)]
     # each raisin slides in towards the middle, or down on the heap, until it presses on one that lies already
     g = np.random.default_rng(2); u_ = g.normal(size=(260, 3)); u_ /= np.linalg.norm(u_, axis=1)[:, None]; lying, heap = [], []
     def place(f, n_, az, tn, pt, rl, rad_=None, y=None):
         L_, H_, W_ = dims[f][:3]; ro = [pt, az+tn, rl]; M = rot(ro); w = math.radians(az); at_ = lambda r_, y_: V(r_*math.sin(w), y_, r_*math.cos(w)); pts = (u_*V(L_, H_, W_)*.49)@M.T
-        low = -pts[:, 1].min()-.03; hit = lambda c_: SDF(lying)(pts+c_).min() < -.045 if lying else True
+        low = -pts[:, 1].min()-.03; hit = lambda c_: SDF(lying)(pts+c_).min() < -.028 if lying else True   # the first one lies in the middle
         if rad_ is None:        # on the table: from outside inwards
-            r_ = 6.
+            r_ = 6. if lying else 0
             while r_ > .02 and not hit(at_(r_, low)): r_ -= .02
             c_ = at_(max(0, r_), low)
         else:                   # from above downwards
@@ -530,10 +531,10 @@ def raisins():
             c_ = at_(rad_, y)
         for q in range(n_): Q = rot((0, 360*q/n_, 0)); lying.append(ball("r", R(Q@c_), R([L_*.98, H_*.98, W_*.98]), "#000000", rotate=euler(Q@M)))
         i = len(heap); one = {**F_[f], "name": f"raisin{i}", "at": R(c_), "rotate": ro}; heap.append(one if n_ == 1 else grp(f"three{i}", [one], repeat=rad(n_, 0, "y")))
-    for q in ((3, 1, 0, 20, 3, 4), (0, 3, 10, 70, 0, 6), (2, 3, 68, 105, -4, -5), (1, 3, 30, 78, 5, -4), (3, 3, 62, 35, 0, 8), (0, 3, 95, 98, 4, 0), (2, 3, 122, 60, -3, 6), (1, 1, 78, 20, 4, 3), (2, 1, 262, -35, 0, 5)): place(*q)
+    for q in ((3, 1, 0, 20, 3, 4), (0, 3, 10, 70, 0, 6), (2, 3, 68, 105, -4, -5), (1, 3, 30, 78, 5, -4), (3, 3, 62, 35, 0, 8), (0, 3, 95, 98, 4, 0), (2, 3, 122, 60, -3, 6), (1, 1, 78, -78, 4, 3), (2, 1, 262, -100, 0, 5)): place(*q)
     for q in ((1, 3, 42, 62, 12, 14, 1.75), (0, 3, 98, 118, -8, 12, 1.70), (3, 3, 70, 30, 10, -12, .72)): place(*q)
     save(FO+"raisins", "c04", "Little heap of 30 raisins, 1.3 to 1.6 cm long, drawn in centimetres. Mass: a flattened oval core; six to eight uneven ridges wander over it from tip to tip and meet at both ends, so that the furrows between them are the wrinkles, with a few joining wrinkles and a stem scar. Four unlike forms, turned every way: two rings on the table, two more on top, two raisins a little apart. Repeats: each lying three times round the middle.",
-         {"schema": 1, "is": "raisins", "aka": ["raisin", "dried grapes"], "mount": "surface", "setting": ["kitchen"], "layers": {"Fruit": {"material": "fruit"}}}, [L("Fruit", [grp("Raisins", [*heap, box("floor", [0, -2, 0], [30, 4, 30], TONES[1], mode="sub")], size=.01)], .55)])
+         {"schema": 1, "is": "raisins", "aka": ["raisin", "dried grapes"], "mount": "surface", "setting": ["kitchen"], "layers": {"Fruit": {"material": "fruit"}}}, [L("Fruit", [grp("Raisins", [*heap, box("floor", [0, -2, 0], [30, 4, 30], TONES[1], mode="sub")], size=.0103)], .55)])
 
 
 FUN = {k: v for k, v in list(globals().items()) if k in ("wolf", "rat", "tiger", "fox", "sheep", "police", "king", "lettuce", "raisins")}
