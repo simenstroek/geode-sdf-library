@@ -213,7 +213,7 @@ def jeans():
     for sg in (1, -1):
         for i, (Q, v, p) in enumerate(((F, fr, (sg*.86, 9.44)), (F, fr, (sg*1.70, 8.86)), (Hb, bk, (sg*.42, 8.84)), (Hb, bk, (sg*1.46, 8.87)))):
             o, e = Q.frame(v, p, 0); btn.append(lathe(f"Rivet{sg}{i}", o, [[.036, -.03], [.040, .010], [.030, .020], [.016, .026], [0, .038]], BR, rotate=None) | {"rotate": euler(rot(e)@rot([90, 0, 0]))})
-    body = grp("Jeans", [grp("cloth", [*base, *fold]), band, hem, *bp, *s_, *hole, hollow, *cut], blend=.03); inside = lambda k: grp("Threads", [*k, {**hollow, "name": "hollow2"}])
+    body = grp("Jeans", [grp("cloth", [*base, *fold]), *s_, band, hem, *bp, *hole, hollow, *cut], blend=.03); inside = lambda k: grp("Threads", [*k, {**hollow, "name": "hollow2"}])
     save(CL+"jeans", "c02", "Blue jeans, empty but filled out as if worn, standing on their hems; drawn in decimetres. Mass: hips and seat of rounded-oval section, two legs that narrow to the knee, one a step ahead. Cut: hollow at waist and legs, fly, seat, side and inner seams, yoke, curved pocket mouths. Laid on: waistband, hems and five-cornered back pockets as the cloth's own surface a little proud; ochre thread along every seam. Added: belt loops, brass button and rivets, folds that fan from the crotch, sag behind the knees and pile up on the ankles.",
          T("jeans", ["pants", "trousers", "denim"], {"Cotton": {"material": "cotton", "hollow": True}, "Brass_button": "brass"}, setting=["home", "shop"]), [L("Cotton", U("Jeans", [body, inside(th), *bt, *loops]), .85), L("Brass_button", U("Buttons", btn), .35, 1)])
 
@@ -252,7 +252,7 @@ def jacket():
     hood += [ball("hood_back", [0, 6.75, -.92], [1.75, 2.1, 1.15], Y, blend=.10)]
     neck = [spl(f"collar{i}", [(A*math.sin(t_), y+.13*math.cos(t_)*-1, -.10+B_*math.cos(t_), r) for t_ in np.radians(np.linspace(16, 344, 12))], Y, .04) for i, (A, B_, y, r) in enumerate(((1.02, .86, 5.86, .33), (.90, .80, 6.30, .29)))]
     edge_ = [(.98*.94*math.sin(a), 6.98+1.06*math.cos(a), .60-.17*(1-math.cos(a))+.20) for a in np.radians(np.linspace(-134, 134, 13))]
-    face = grp("Hood_edge", [spl("binding", [(x*.99, y, z+.10, .115) for x, y, z in edge_], K)])
+    face = grp("Hood_edge", [spl("binding", [(x*.96, y-.02, .955+(z-.80)*.80, .125) for x, y, z in edge_], K)])
     hollow_h = [ball("head", [0, 6.98, -.12], [1.62, 1.86, 2.00], IN), ball("face", [0, 6.98, .75], [1.56, 1.84, 2.4], IN, blend=.1), S("cylinder", "neck", [0, 6.1, -.10], [1.42, 1.6, 1.22], IN, blend=.1)]
     hollow = {**grp("hollow", [*bigger(core, -.02, IN), *hollow_h, *[bigger([TU[q].shape("arm", IN)], -.06, IN)[0] for q in "LR"], *ends, box("down", [0, -.6, 0], [.1, .1, .1], IN)]), "mode": "sub"}
     # the front opens above the slider: a V between chest and chin
@@ -283,7 +283,7 @@ def jacket():
     for sg in (1, -1):
         x0, y0, z0 = [float(np.interp(.955 if sg > 0 else .045, np.linspace(0, 1, 13), [p[i] for p in edge_])) for i in range(3)]; P_, N = F.at(fr, [(sg*.60, 5.55), (sg*.64, 5.0+.12*(sg < 0)), (sg*.62, 4.62+.18*(sg < 0))], .045)
         cords += [spl(f"cord{sg}", [(x0, y0, z0+.12, .034), (sg*.66, 6.02, float(P_[0][2])+.10, .034), *[(*p, .034) for p in P_]], KL), rod(f"stop{sg}", P_[-1]+V(0, .02, 0), P_[-1]-V(0, .20, -.01), .055, K, round=.5)]
-    body = grp("Jacket", [*core, *tubes, *arms, *neck, *tuck, *det, grp("hood", hood, blend=.05), hollow, V_(Y), box("zip_lane", [0, 2.3, 1.95], [.27, 4.9, 3.8], Y, mode="sub", blend=.05), cutbox("hem_cut", Y, .10)], blend=0)
+    body = grp("Jacket", [*core, *tubes, *arms, *neck, *tuck, *det, grp("hood", hood, blend=.05), hollow, {**poly("wide_vee", [(-.13, 4.50), (.13, 4.50), (.75, 6.62), (-.75, 6.62)], -.05, 4, Y), "mode": "sub", "blend": .04}, box("zip_lane", [0, 2.3, 1.95], [.27, 4.9, 3.8], Y, mode="sub", blend=.05), cutbox("hem_cut", Y, .10)], blend=0)
     face_ = grp("Face", [face, {**hollow, "name": "hollow5"}])
     save(CL+"jacket", "c02", "Puffer jacket with hood, empty but filled out as if worn, standing on its hem; drawn in decimetres. Mass: a plain form of chest, shoulders and bent sleeves; round it tubes of down, each one loop of its own thickness that swells and shrinks along its way and is pinched at the zip. Hood of four rolls from ear to ear with a bound edge, stand-up collar of two. Cut: hollow with its lining, V open above the slider, slanting pockets, short tucks in the quilting seams. Added: hem band, cuffs, zip with teeth and pullers, drawcords.",
          T("jacket", ["coat", "puffer jacket", "hoodie", "winter coat"], {"Synthetic": {"material": "synthetic", "hollow": True}, "Steel_zip": "steel"}, setting=["home", "shop"]), [L("Synthetic", U("Jacket", [body, face_, band, *cuffs_open(cuffs, ends), tape_, *cords, sl[1], *pt[1::2]]), .6), L("Steel_zip", U("Zip", [teeth, sl[0], *pt[::2]]), .3, 1)])
