@@ -153,7 +153,7 @@ def cave():
     rnd = random.Random(7)
     TONES = ["#b5a997", "#a79d8f", "#bfb4a1", "#9a9185", "#ad9f8b"]
     DARK, DARKER = "#554d43", "#322d28"
-    def rock(n, at, s, c=None, ry=None, cuts=7, deep=(.66, .9), **k):
+    def rock(n, at, s, c=None, ry=None, cuts=5, deep=(.66, .88), **k):
         c = c or rnd.choice(TONES); sx, sy, sz = s; m = max(s)*2
         kids = [box("core", [0, 0, 0], P(sx*1.08, sy*1.08, sz*1.08), c, round=.1)]
         base = rnd.uniform(0, 360)
@@ -173,7 +173,7 @@ def cave():
         a = math.degrees(math.atan2(y-.8, x))-90
         st.append(grp(f"arch{i}", [rock("r", (0, 0, 0), (s*1.12, s*.95, s*1.15), ry=rnd.uniform(-20, 20))], at=P(x*1.12, y*1.04, z-.2), rotate=P(0, 0, a*.75+rnd.uniform(-10, 10))))
     for i, (x, y, z, s) in enumerate([(-2.05, 1.95, 1.0, .65), (1.95, 1.8, 1.1, .6), (-2.15, .95, 1.2, .7), (.12, 3.25, 1.05, .65), (2.18, .95, 1.15, .55), (-1.3, 2.85, 1.0, .6), (1.3, 2.85, 1.05, .6)]):
-        st.append(rock(f"wedge{i}", (x, y, z), (s, s*1.15, s*.8), cuts=8))
+        st.append(rock(f"wedge{i}", (x, y, z), (s, s*1.15, s*.8), cuts=4))
     # outer shoulders, crown and back
     for i, (x, y, z, sx, sy, sz) in enumerate([(-2.18, .65, .05, 1.35, 1.6, 1.6), (2.22, .6, -.05, 1.3, 1.5, 1.6), (-2.05, 1.65, -.7, 1.5, 1.5, 1.7), (2.0, 1.75, -.65, 1.55, 1.55, 1.7),
                                                   (-.95, 3.05, -.15, 1.7, 1.15, 1.8), (.9, 2.95, -.8, 1.9, 1.3, 1.8), (-.1, 3.3, -.85, 1.5, 1.05, 1.5), (-1.25, .8, -1.98, 1.9, 1.9, 1.2),
@@ -182,7 +182,7 @@ def cave():
         st.append(rock(f"mass{i}", (x, y, z), (sx, sy, sz)))
     # the tunnel: overlapping rough cutters, narrower and darker to the back
     for i, (z, w, h, x, c) in enumerate([(2.1, 2.95, 2.55, 0, "#7a7065"), (1.35, 2.8, 2.5, .05, "#6a6157"), (.65, 2.35, 2.3, -.08, DARK), (0, 1.8, 1.95, .1, "#443d35"), (-.6, 1.4, 1.65, -.05, DARKER), (-1.0, 1.0, 1.3, .05, "#24201d")]):
-        st.append(rock(f"hole{i}", (x, h*.36, z), (w, h*1.34, 1.15), c, ry=rnd.uniform(-8, 8), cuts=11, deep=(.82, .98), mode="sub"))
+        st.append(rock(f"hole{i}", (x, h*.36, z), (w, h*1.34, 1.15), c, ry=rnd.uniform(-8, 8), cuts=6, deep=(.82, .98), mode="sub"))
     st.append(box("flat_base", [0, -1, 0], [12, 2, 12], DARK, mode="sub"))
     # ribs of rock standing out of the tunnel walls
     for i, (x, y, z, s) in enumerate([(-1.3, .35, .7, .55), (1.25, .5, .3, .55), (-.95, 1.25, .25, .45), (1.15, 1.4, .6, .45), (-.82, .3, -.35, .45), (.7, .25, -.6, .4), (-1.2, 1.55, .55, .4), (.55, 1.8, .2, .4)]):
@@ -197,7 +197,7 @@ def cave():
     for i, a in enumerate((0, 20, 42, 66, 90, 113, 137, 160, 180)):
         sz_ = .62+.09*((i*7) % 3)
         x, y = 1.7*cs(a), .72+1.94*sn(a)
-        st.append(grp(f"lip{i}", [rock("r", (0, 0, 0), (sz_*1.05, sz_*.95, .9), "#aa9f8f" if i % 2 else "#9b9183", ry=rnd.uniform(-8, 8), deep=(.8, 1.0), cuts=8)], at=P(x, max(y, .4), 1.38+.07*(i % 2)), rotate=P(0, 0, a-90+rnd.uniform(-7, 7))))
+        st.append(grp(f"lip{i}", [rock("r", (0, 0, 0), (sz_*1.05, sz_*.95, .9), "#aa9f8f" if i % 2 else "#9b9183", ry=rnd.uniform(-8, 8), deep=(.8, 1.0), cuts=5)], at=P(x, max(y, .4), 1.38+.07*(i % 2)), rotate=P(0, 0, a-90+rnd.uniform(-7, 7))))
     def ceil(x): return .72+1.6*math.sqrt(max(0, 1-(x/1.4)**2))
     for i, (x, z, r, ln) in enumerate([(-.78, 1.45, .15, .55), (-.38, 1.5, .13, .84), (.02, 1.44, .1, .34), (.4, 1.5, .14, .64), (.8, 1.42, .11, .44), (-.15, 1.3, .1, .45), (.62, 1.25, .08, .26)]):
         st.append(tooth(f"tooth{i}", (x, ceil(x)+.1, z), r, ln, "#c0b5a3"))
@@ -208,14 +208,14 @@ def cave():
         st.append(tooth(f"stub{i}", (x, .08, z), r, ln, "#a0968a", down=False))
     # boulders outside
     for i, (x, y, z, s) in enumerate([(-2.05, .3, 1.45, .75), (-1.45, .2, 2.0, .48), (-2.55, .15, 1.0, .38), (2.1, .28, 1.4, .68), (1.5, .16, 1.95, .4), (2.6, .13, .9, .32), (-1.0, .09, 2.22, .22), (1.05, .07, 2.26, .18)]):
-        st.append(rock(f"boulder{i}", (x, y, z), (s*1.15, s*.9, s), ry=rnd.uniform(0, 90)))
+        st.append(rock(f"boulder{i}", (x, y, z), (s*1.15, s*.9, s), ry=rnd.uniform(0, 90), cuts=4))
     st.append(box("ground_clip", [0, -1, 0], [12, 2, 12], DARK, mode="sub"))
     SO, SO2 = "#8a7458", "#75614a"
     soil = [bx("slab", -1.25, 1.25, 0, .07, -1.25, 1.7, SO, round=.5), oval("apron", (-.25, .0, 1.8), (2.1, .15, 1.2), SO), oval("apron2", (.6, .0, 1.65), (1.6, .13, 1.5), SO, blend=.05), oval("apron3", (-.9, .0, 1.45), (1.2, .12, 1.0), SO, blend=.05), oval("apron4", (.1, .0, 2.3), (1.1, .1, .65), SO, blend=.05)]
-    for i in range(16):
+    for i in range(7):
         z = rnd.uniform(-1.0, 2.2); x = rnd.uniform(-.9, .9)
         soil.append(oval(f"hump{i}", (x, .045, z), (rnd.uniform(.3, .7), rnd.uniform(.07, .13), rnd.uniform(.25, .6)), rnd.choice((SO, SO, SO2)), blend=.05))
-    for i in range(14):
+    for i in range(6):
         z = rnd.uniform(-.6, 2.25); x = rnd.uniform(-.9, .9)
         soil.append(box(f"pebble{i}", P(x, .09, z), P(rnd.uniform(.07, .16), .07, rnd.uniform(.06, .14)), "#8f877b", round=.3, rotate=P(rnd.uniform(-15, 15), rnd.uniform(0, 90), rnd.uniform(-15, 15))))
     soil.append(box("flat", [0, -1, 0], [12, 2, 12], SO, mode="sub"))
@@ -233,7 +233,7 @@ def leash():
         """Flat webbing through (x, z, y) points: overlapping flat boxes with a raised weave line each side."""
         q = catmull(pts, 10); out = [q[0]]
         for p in q[1:]:
-            if math.dist(p, out[-1]) > .0095 or p == q[-1]: out.append(p)
+            if math.dist(p, out[-1]) > .0135 or p == q[-1]: out.append(p)
         kids = []
         for i, (a, b) in enumerate(zip(out, out[1:])):
             dx, dz, dy = b[0]-a[0], b[1]-a[1], b[2]-a[2]; h = math.hypot(dx, dz); ln = math.hypot(h, dy)
@@ -366,26 +366,26 @@ def sponge():
             p = W(dent + rnd.uniform(-.0004, .0006))
             s = [r*rnd.uniform(1.7, 2.6), r*rnd.uniform(1.4, 2.3), r*rnd.uniform(1.5, 2.5)]
             out.append(oval(f"p{face}{len(placed)}", p, s, YD, mode="sub", blend=.0006, rotate=P(rnd.uniform(-60, 60), rnd.uniform(-60, 60), rnd.uniform(-60, 60))))
-            if r > .0017 and rnd.random() < .7:
+            if r > .0017 and rnd.random() < .5:
                 q = [p[i]+rnd.uniform(-r, r)*.9 for i in range(3)]
                 out.append(oval(f"q{face}{len(placed)}", q, [r*1.3, r*1.1, r*1.4], YD, mode="sub", blend=.0008, rotate=P(rnd.uniform(-60, 60), 0, rnd.uniform(-60, 60))))
         return out
-    for face, n in (("f", 62), ("b", 55), ("l", 34), ("r", 34), ("d", 30)): foam += pores(face, n)
+    for face, n in (("f", 36), ("b", 32), ("l", 18), ("r", 18), ("d", 10)): foam += pores(face, n)
     y0, y1 = H-.0004, H+.0115
     pad = [bx("pad", -X-.0006, X+.0006, y0+.0006, y1, -Z-.0006, Z+.0006, GR, round=.14)]
     def grain(n, x, y, z):
-        return box(n, P(x, y, z), P(rnd.uniform(.0028, .0052), rnd.uniform(.0014, .0024), rnd.uniform(.0018, .0032)), rnd.choice((GR, GR2, GR2, GR3)), round=.7,
+        return box(n, P(x, y, z), P(rnd.uniform(.004, .0072), rnd.uniform(.0016, .0026), rnd.uniform(.0026, .0044)), rnd.choice((GR, GR2, GR2, GR3)), round=.7,
                    rotate=P(rnd.uniform(-22, 22), rnd.uniform(0, 180), rnd.uniform(-22, 22)), blend=.0005)
-    nx, nz = 21, 14
+    nx, nz = 14, 9
     for i in range(nx):
         for j in range(nz):
             x = -X+.004+(2*X-.008)*i/(nx-1)+rnd.uniform(-.0022, .0022); z = -Z+.004+(2*Z-.008)*j/(nz-1)+rnd.uniform(-.0022, .0022)
             pad.append(grain(f"g{i}_{j}", x, y1-rnd.uniform(0, .0006), z))
-    for i in range(30):
-        x = -X+.006+(2*X-.012)*i/29
+    for i in range(17):
+        x = -X+.006+(2*X-.012)*i/16
         pad += [grain(f"ef{i}", x+rnd.uniform(-.001, .001), rnd.uniform(H+.003, H+.009), Z), grain(f"eb{i}", x, rnd.uniform(H+.003, H+.009), -Z)]
-    for i in range(18):
-        z = -Z+.006+(2*Z-.012)*i/17
+    for i in range(10):
+        z = -Z+.006+(2*Z-.012)*i/9
         pad += [grain(f"el{i}", -X, rnd.uniform(H+.003, H+.009), z), grain(f"er{i}", X, rnd.uniform(H+.003, H+.009), z)]
     layers = [L("Foam", foam, .9), L("Felt", pad, .95)]
     tg = {"Foam": {"material": "foam"}, "Felt": {"material": "felt"}}
@@ -404,11 +404,11 @@ def hamburger():
     prof = [(.0555, .065), (.052, .074), (.042, .0835), (.029, .0893), (.014, .0922), (0, .0928)]
     path = catmull(prof, 8)
     nseed = 0; used = []
-    while nseed < 70 and len(used) < 70:
+    while nseed < 52 and len(used) < 52:
         for _ in range(400):
             i = rnd.randrange(2, len(path)-1); a = rnd.uniform(0, 360); r, y = path[i]
             p = (r*cs(a), y, r*sn(a))
-            if all(math.dist(p, q) > .0078 for q in used): break
+            if all(math.dist(p, q) > .0088 for q in used): break
         else: break
         r2, y2 = path[i+1]; r1, y1 = path[i-1]
         nr, ny = (y2-y1), -(r2-r1); l = math.hypot(nr, ny) or 1; nr, ny = nr/l, ny/l
@@ -417,22 +417,22 @@ def hamburger():
         bread.append(oval(f"seed{nseed}", [p[j]+normal[j]*.0002 for j in range(3)], (.0046, .0017, .0026), SEED, rotate=euler_y(normal, rnd.uniform(0, 180))))
     def lettuce(n, y, seed, waves, c1, c2, r_out):
         k = [cyl("leaf_core", [0, y, 0], .044, .0036, c1, round=.6)]
-        N = 62
+        N = 50
         for i in range(N):
             a = 360*i/N
             w = math.sin(math.radians(a*waves+seed*37)); w2 = math.sin(math.radians(a*(waves*2+3)+seed*91))
             ro = r_out+.0035*math.sin(math.radians(a*5+seed*50))+.0018*w2
             yo = y+.0042*w+.0014*w2
             mid = (.048*cs(a), y+.0018*w, .048*sn(a))
-            k.append(rod(f"a{i}", (.037*cs(a), y, .037*sn(a)), mid, .0025, c1, blend=.0024))
+            k.append(rod(f"a{i}", (.037*cs(a), y, .037*sn(a)), mid, .0028, c1, blend=.0026))
             k.append(rod(f"b{i}", mid, (ro*cs(a+3*w2), yo, ro*sn(a+3*w2)), .0022, c1 if i % 11 > 2 else c2, blend=.0024))
         return grp(n, k)
     let = [lettuce("leaf_low", .0262, 1, 11, LG, LG2, .0595), lettuce("leaf_high", .0535, 4, 9, LG2, LG, .0585)]
     meat = [cyl("patty", [0, .035, 0], .0522, .0148, MT, round=.6)]
-    for i in range(46):
-        a = 360*i/46+rnd.uniform(-2, 2); r = .0505+rnd.uniform(-.0015, .002)
+    for i in range(36):
+        a = 360*i/36+rnd.uniform(-2, 2); r = .0505+rnd.uniform(-.0015, .002)
         meat.append(ball(f"crust{i}", P(r*cs(a), .035+rnd.uniform(-.0045, .0045), r*sn(a)), r5(rnd.uniform(.0058, .0088)), rnd.choice((MT, MT, MT2)), blend=.0012))
-    for i in range(26):
+    for i in range(20):
         a = rnd.uniform(0, 360); r = .051+rnd.uniform(-.001, .004)
         meat.append(ball(f"pit{i}", P(r*cs(a), .035+rnd.uniform(-.006, .006), r*sn(a)), r5(rnd.uniform(.0035, .0058)), MT2, mode="sub", blend=.0008))
     def flap(i, a):

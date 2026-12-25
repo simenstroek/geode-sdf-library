@@ -116,7 +116,7 @@ def strawberry():
     cap = [el("hub", (0, 5.05, 0), (1.7, 1.25, 1.7), G2)]
     for i in range(8):
         az = 45*i+rng.uniform(-9, 9); ln = rng.uniform(2.35, 3.0) if i % 2 == 0 else rng.uniform(1.8, 2.3)
-        cap.append(blade(f"sepal{i}", (0, 5.5+.06*(i % 2), 0), az, rng.uniform(-12, -5) if i % 2 == 0 else rng.uniform(0, 12), ln, .52, G if i % 2 else G2, sag=rng.uniform(.12, .17), t=.24))
+        cap.append(blade(f"sepal{i}", (0, 5.38+.06*(i % 2), 0), az, rng.uniform(-10, -4) if i % 2 == 0 else rng.uniform(0, 10), ln, .52, G if i % 2 else G2, sag=rng.uniform(.11, .15), t=.34))
     cap += [tube("stalk", [(0, 4.85, 0, .3), (.05, 5.55, 0, .2), (.28, 6.15, .03, .18), (.62, 6.5, .05, .21)], "#5d8a2c", .12)]
     return "Strawberry: heart form with broad shoulders and a blunt tip, rows of seeds that shift, each in its own shallow dent, a cap of curled pointed sepals and a bent stalk.", \
         tags("strawberry", {"Fruit": "fruit", "Leaf": "leaf"}), [lay("Fruit", fruit, .3), lay("Leaf", cap, .6)]
@@ -283,9 +283,8 @@ def muffin():
 def plate(r, top, c="#f4f2ec", rim="#4f8fc4"):
     """Round plate, foot on y = 0, inner floor at `top`, raised rim."""
     k = r
-    prof = [(0, 0), (k*.66, 0), (k*.72, top*.55), (k*.97, top+.75), (k, top+1.0), (k*.965, top+1.15), (k*.9, top+.85), (k*.76, top+.05), (k*.68, top), (0, top)]
-    outer = [(0, 0), (k*.66, 0), (k*.74, top*.45), (k*.97, top+.7), (k, top+1.0), (k*.96, top+1.15), (0, top+1.15)]
-    dish = [(0, top), (k*.7, top), (k*.78, top+.15), (k*.93, top+1.05), (k*.95, top+1.6), (0, top+1.6)]
+    outer = [(0, 0), (k*.66, .02), (k*.74, top*.45), (k*.97, top+.7), (k, top+1.0), (k*.96, top+1.15), (0, top+1.17)]
+    dish = [(0, top), (k*.7, top+.01), (k*.78, top+.15), (k*.93, top+1.05), (k*.95, top+1.6), (0, top+1.62)]
     return [lathe_y("plate", outer, c), sub(lathe_y("well", dish, c), blend=.1),
             grp("rim_line", [cyl("o", [0, top+1.1, 0], k*.985, .2, rim), cyl("i", [0, top+1.1, 0], k*.945, 1, rim, mode="sub")])]
 
@@ -351,10 +350,10 @@ def lasagna():
 def pudding():
     CUST, CAR, CAR2, CHERRY = "#ffdc7a", "#a9520f", "#8c420b", "#cf1030"
     top = .9
-    prof = [(0, top-.05), (5.3, top-.05), (5.55, top+.35), (5.3, top+1.3), (4.75, top+3.6), (4.25, top+5.4), (3.9, top+6.0), (0, top+6.1)]
+    prof = [(0, top-.05), (5.3, top-.03), (5.55, top+.35), (5.3, top+1.3), (4.75, top+3.6), (4.25, top+5.4), (3.9, top+6.0), (0, top+6.1)]
     cust = [lathe_y("custard", prof, CUST)]
     H = top+6.0
-    sugar = [lathe_y("cap", [(0, H-.45), (3.75, H-.5), (4.18, H-.2), (4.22, H+.15), (3.85, H+.45), (2.5, H+.5), (0, H+.42)], CAR)]
+    sugar = [lathe_y("cap", [(0, H-.46), (3.75, H-.42), (4.18, H-.18), (4.22, H+.12), (3.85, H+.4), (2.5, H+.46), (0, H+.5)], CAR)]
     rng = random.Random(9)
     for i, (az, ln) in enumerate(((8, 3.6), (52, 1.7), (98, 2.7), (150, 4.0), (196, 1.5), (238, 3.0), (292, 2.2), (330, 1.2))):
         a = math.radians(az); s, c = math.sin(a), math.cos(a)
