@@ -560,14 +560,13 @@ def chicken_coop():
     straw = [oval("floor_straw", (-.18, Y0+.05, .26), .5, .11, .34, STRAW)]
     for i in range(16):
         x = rng.uniform(-.40, .0); z = rng.uniform(.18, .42); straw.append(rod(f"s{i}", (x, Y0+.08, z), (x+rng.uniform(-.14, .14), Y0+rng.uniform(.09, .15), z+rng.uniform(-.1, .12)), .008, "#f2d478" if i % 2 else STRAW))
-    straw.append(oval("under", (0, .02, 0), 1.5, .065, 1.2, STRAW))
-    for i in range(10):
-        a = i*.63; straw.append(rod(f"u{i}", (.55*math.cos(a), .035, .42*math.sin(a)), (.86*math.cos(a+.2), .012, .70*math.sin(a+.2)), .013, STRAW))
+    for i, (x, z) in enumerate(((-.34, .50), (-.27, .52), (-.12, .515), (-.06, .49))):
+        straw.append(rod(f"hang{i}", (x, Y0+.07, z-.12), (x+rng.uniform(-.06, .06), Y0+rng.uniform(-.02, .03), z+.07), .010, "#f2d478"))
     layers = {"Lumber": shell, "Wood": wood, "Roof_tile": roof, "Straw": straw, "Wood_lid": lid_wood, "Roof_tile_lid": lid_tile, "Steel_wire": wire}
     mats = {"Lumber": "lumber", "Wood": "wood", "Roof_tile": "roof_tile", "Straw": "straw", "Wood_lid": "wood", "Roof_tile_lid": "roof_tile", "Steel_wire": "steel"}
     parts = {"lid": hinge(["Wood_lid", "Roof_tile_lid"], (X0, .99, 0), (0, 0, 1))}
     about = ("Board chicken coop on four braced legs: gabled house, hollow, with an arched door, wired windows and round vents, red shingled roof; ramp with cleats down from the door; "
-             "nest box on the side with a sloped lid that lifts; straw inside and on the ground.")
+             "nest box on the side with a sloped lid that lifts; straw inside.")
     return about, tags("chicken_coop", mats, parts, ["Lumber"]), pack(layers, mats)
 
 # ====================================================================== DOGHOUSE
@@ -634,17 +633,21 @@ def volcano():
     # boulders at the foot
     for i in range(16):
         a = math.radians(i*22.5+rng.uniform(-9, 9)); r = rng.uniform(3.75, 4.1); d = rng.uniform(.32, .72)
-        cone.append(box(f"rock{i}", P(r*math.sin(a), d*.28, r*math.cos(a)), P(d*1.2, d*.8, d), ROCK_D if i % 3 else ROCK_L, rotate=[r5(rng.uniform(-20, 20)), r5(rng.uniform(0, 90)), r5(rng.uniform(-20, 20))], round=.45, blend=.04))
+        c_ = ROCK_D if i % 3 else ROCK_L
+        cone.append(box(f"rock{i}", P(r*math.sin(a), d*.24, r*math.cos(a)), P(d*1.25, d*.8, d), c_, rotate=[r5(rng.uniform(-28, 28)), r5(rng.uniform(0, 90)), r5(rng.uniform(-28, 28))], round=.65, blend=.03))
+        cone.append(box(f"chip{i}", P((r+.04)*math.sin(a+.07), d*.3, (r+.04)*math.cos(a+.07)), P(d*.8, d*.75, d*.9), c_, rotate=[35, r5(rng.uniform(0, 90)), 20], round=.6, blend=.03))
     cone.append(bx("floor", -6, 6, -2, 0, -6, 6, ROCK_D, mode="sub"))
     lava = []
     for i, a, ys_, wob in flows:
         n = len(ys_)-(1 if i % 4 else 0)
-        pts = [path(a, 5.12, -.12, .15, wob[0])]+[path(a, y, -.10+.018*j, .11+.026*j, wob[j]) for j, y in enumerate(ys_[1:n], 1)]
+        pts = [path(a, 5.0, -.20, .11, wob[0])]+[path(a, y, -.215-.059*j, .18+.045*j, wob[j]) for j, y in enumerate(ys_[1:n], 1)]
+        q = pts[-1]; pts.append((q[0]*1.05, max(q[1]-.45, .06), q[2]*1.05, .05))
         col = "#d24a17" if i % 4 == 0 else "#a8361a"
         lava.append(spl(f"flow{i}", pts, col, blend=.06))
-        if i % 4 == 0: lava.append(spl(f"branch{i}", [pts[2], path(a-10, 2.4, -.04, .11, wob[3]), path(a-17, 1.5, -.02, .08, wob[4])], col, blend=.06))
-        lava.append(spl(f"spill{i}", [path(a, 5.1, -.12, .17, 0), (.55*math.sin(math.radians(a)), 4.1, .55*math.cos(math.radians(a)), .2), (0, 3.78, 0, .3)], col, blend=.08))
+        if i % 4 == 0: lava.append(spl(f"branch{i}", [pts[2], path(a-10, 2.4, -.13, .13, wob[3]), path(a-17, 1.5, -.1, .10, wob[4])], col, blend=.06))
+        lava.append(spl(f"spill{i}", [path(a, 5.02, -.22, .11, wob[0]), (.55*math.sin(math.radians(a)), 4.1, .55*math.cos(math.radians(a)), .2), (0, 3.78, 0, .3)], col, blend=.08))
     lava.append(cyl("pool", [0, 3.82, 0], .62, .16, "#e8641c", round=.5))
+    lava.append(bx("above_ground", -6, 6, .01, 7, -6, 6, "#a8361a", mode="intersect"))
     layers = {"Scoria": cone, "Basalt_lava": lava}
     mats = {"Scoria": "scoria", "Basalt_lava": "basalt"}
     about = ("Scenery volcano: broad concave cone with nine uneven ridges and meandering gullies, open jagged crater, cooled lava running down the gullies with forks, boulders round the foot. No fire or smoke: sockets.")
@@ -731,8 +734,8 @@ def camping_tent():
     def hz(y, g=0): return (W+g)*math.sqrt(max(0, 1-(y/(H+g))**2))
     shell = [vault("outer", 0, TAN, GRN),
              # panels sag between the poles
-             grp("sag_x", [oval("s", (hz(.62)+1.087, .66, 0), 2.2, 1.6, 1.5, GRN)], mirror="x", mode="sub", blend=.09),
-             oval("sag_back", (0, .66, -hz(.62)-1.087), 1.5, 1.6, 2.2, TAN, mode="sub", blend=.07),
+             grp("sag_x", [oval("s", (hz(.62)+1.104, .66, 0), 2.2, 1.6, 1.5, GRN)], mirror="x", mode="sub", blend=.07),
+             oval("sag_back", (0, .66, -hz(.62)-1.104), 1.5, 1.6, 2.2, TAN, mode="sub", blend=.07),
              vault("inner", -.035, "#b9ad87", "#7a9a5e", mode="sub"),
              grp("door", [bx("o", -.52, .52, .07, .34, .4, 1.6, GRN_D), S("cylinder", "a", [0, .34, 1.0], [1.04, 1.2, 1.3], GRN_D, axis="z")], mode="sub"),
              # seams round the foot and the middle of each panel
@@ -780,8 +783,8 @@ def camping_tent():
 # ====================================================================== PUZZLE
 @design("everyday/props/toys/puzzle", "c03")
 def puzzle():
-    C = .160                       # cell
-    TAB, NECK, OFF, GAP = .027, .026, .021, .0036
+    C = .148                       # cell
+    TAB, NECK, OFF, GAP = .025, .024, .020, .0036
     def outline(n, cx_, cz_, edges, inset, y0, y1, col):
         """edges: per side (+x, -x, +z, -z) "tab", "socket" or None."""
         h = C/2-GAP-inset; kids = [bx("square", -h, h, y0, y1, -h, h, col, round=0)]
@@ -803,16 +806,28 @@ def puzzle():
     specs = [("red", -C/2, -C/2, {"px": "tab", "pz": "socket"}, "#e23b32", None),
              ("blue", C/2, -C/2, {"nx": "socket", "pz": "tab"}, "#2b72d6", None),
              ("yellow", -C/2, C/2, {"nz": "tab", "px": "socket"}, "#f6c21c", None),
-             ("green", C/2, C/2, {"nx": "tab", "nz": "socket"}, "#35a84a", (.022, .026, -9))]
+             ("green", C/2, C/2, {"nx": "tab", "nz": "socket"}, "#35a84a", (.048, .058, -6))]
     pieces = []
     for n, x, z, edges, col, move in specs:
         g = grp(n, [outline("low", 0, 0, edges, 0, y0, y0+.016, col), outline("mid", 0, 0, edges, .0022, y0+.014, y0+.020, col), outline("top", 0, 0, edges, .0045, y0+.018, y0+.023, col)], at=[x, 0, z])
         if move: g = grp(n, [g], at=[0, 0, 0]) and grp(n, g["children"], at=[x+move[0], 0, z+move[1]], rotate=[0, move[2], 0])
         pieces.append(g)
-    B = .212
+    B = .232
     board = [bx("sheet", -B, B, 0, .017, -B, B, "#d9b98a", round=.1),
              grp("rim", [bx("o", -B, B, .012, .022, -B, B, "#a9845a", round=.15), bx("i", -B+.016, B-.016, -.1, .1, -B+.016, B-.016, "#a9845a", mode="sub")])]
     layers = {"Cardboard": board, "Plywood": pieces}
     mats = {"Cardboard": "cardboard", "Plywood": "plywood"}
     about = ("Four big jigsaw pieces, red, blue, yellow and green, each with a true round knob and socket and a stepped bevel, a clear gap round every one: three joined, the green one pushed out and turned, all on a rimmed board.")
-    return about, tags("puzzle"
+    return about, tags("puzzle", mats), pack(layers, mats)
+
+
+def count(l): return sum(count(s["children"]) if "children" in s else 1 for s in l)
+def write(name):
+    c, fn = FUN[name]
+    about, tg, layers = fn()
+    p = ROOT/DIRS[name]/"candidates"/f"{c}.json"
+    p.write_text(json.dumps(clean({"about": about, "tags": tg, "layers": layers}), indent=1, default=float), encoding="utf-8")
+    print(name, c, sum(count(l["shapes"]) for l in layers), "shapes")
+
+if __name__ == "__main__":
+    for n in sys.argv[1:]: write(n)

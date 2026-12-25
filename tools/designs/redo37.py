@@ -139,12 +139,12 @@ def gather(C, fore, hind, t, th, pf, ph, HN, b1, b2):
     for q, src, names, f, r, paw, b in (("f", fore, ("top", "sho", "elb", "wri", "foot"), B.foreleg, t, pf, b1), ("h", hind, ("hip", "but", "sti", "hock", "foot"), B.hindleg, th, ph, b2)):
         for n, sg, dz in ((q+"l", 1, src[-1][0]), (q+"r", -1, src[-1][1])):
             J[n] = {k: (sg*x, y, z+dz*(0, 0, .25, .8, 1)[i]) for i, (k, (x, y, z)) in enumerate(zip(names, src[:-1]))}
-            a, c = f(n, J[n], r, C, paw=dict(toes=4, turn=4, horn=HN, **paw), blend=b); legs += a; claws += c
+            a, c = f(n, J[n], r, C, paw=dict(toes=4, turn=4, horn=HN, **paw), blend=b); legs += a; c[0]["at"][1] += round(.04*r*2, 5); claws += c
     return legs, claws, J
 def tiger():
     C, K, W, N, HN = "#e3954a", "#2c2523", "#f4ecdf", "#c98078", "#4a423c"; g = np.random.default_rng(5)
     core = B.trunk([(.695, .45, .172), (.675, .28, .208), (.680, .05, .200), (.700, -.20, .188), (.720, -.42, .182), (.725, -.58, .135)], [(.880, .38, .072), (.838, .20, .072), (.815, -.05, .075), (.838, -.32, .080), (.815, -.54, .072)], C, [(.545, .42, .120), (.515, .15, .128), (.540, -.10, .112), (.600, -.32, .090)], C, .07)
-    legs, claws, J = gather(C, ((.095, .885, .26), (.150, .660, .46), (.148, .500, .275), (.128, .235, .330), (.132, 0, .372), (.075, -.055)), ((.105, .830, -.36), (.092, .760, -.57), (.160, .520, -.30), (.128, .255, -.590), (.132, 0, -.510), (-.085, .085)), .072, .074, dict(w=.172, l=.215, h=.098, claw=.004), dict(w=.158, l=.205, h=.092, claw=.004), HN, .050, .055)
+    legs, claws, J = gather(C, ((.095, .885, .26), (.150, .660, .46), (.148, .500, .275), (.128, .235, .330), (.132, 0, .372), (.075, -.055)), ((.105, .830, -.36), (.092, .760, -.57), (.160, .520, -.30), (.128, .255, -.590), (.132, 0, -.510), (-.085, .085)), .072, .074, dict(w=.172, l=.215, h=.098, claw=.007), dict(w=.158, l=.205, h=.092, claw=.007), HN, .050, .055)
     neck = [spl("neck", [(0, .720, .40, .195), (0, .785, .55, .180), (.008, .850, .69, .160)], C, .07), spl("throat", [(0, .600, .47, .150), (0, .690, .60, .138), (.008, .790, .72, .120)], C, .07)]
     at, ro, ln = (.012, .905, .690), (7, 13, -2), .375; h = B.Head(C)
     h.mass(ball("cranium", [0, .085, .28], [.68, .58, .66], C), ball("cheek", [.215, -.075, .30], [.44, .50, .46], C, blend=.08, **m_), ball("brow", [.140, .180, .490], [.24, .17, .26], C, blend=.07, **m_),
@@ -209,10 +209,16 @@ def tiger():
 FOX = .45
 def fox():
     C, C2, K, W, N, HN = "#dc7d42", "#c96f39", "#39312e", "#f3ebdf", "#211b1a", "#2c2522"
-    core = B.trunk([(.680, .24, .098), (.670, .12, .112), (.675, 0, .106), (.695, -.14, .098), (.710, -.27, .096), (.712, -.36, .072)], [(.778, .20, .046), (.768, .05, .046), (.768, -.10, .046), (.778, -.25, .050), (.745, -.37, .045)], C, [(.585, .23, .066), (.575, .10, .068), (.602, -.06, .058), (.642, -.20, .048)], C, .042)
-    legs, claws, J = gather(C, ((.045, .790, .150), (.066, .645, .265), (.070, .545, .155), (.060, .270, .180), (.062, 0, .204), (.045, -.030)), ((.052, .735, -.230), (.046, .680, -.370), (.080, .540, -.190), (.062, .275, -.385), (.064, 0, -.343), (-.060, .040)), .0315, .0340, dict(w=.076, l=.108, h=.046, claw=.008), dict(w=.070, l=.100, h=.044, claw=.008), HN, .028, .030)
-    neck = [spl("neck", [(0, .705, .19, .112), (0, .800, .275, .106), (.006, .890, .345, .092)], C, .05), spl("throat", [(0, .610, .26, .084), (0, .700, .345, .090), (.006, .810, .385, .076)], C, .05)]
-    at, ro, ln = (.012, .940, .325), (6, 16, -3), .315; h = B.Head(C)
+    D = .115
+    def low(sh):
+        for x in sh:
+            for q in x.get("points", []): q[1] -= D
+            if "at" in x: x["at"][1] = round(x["at"][1]-D, 5)
+        return sh
+    core = B.trunk([(.680, .24, .106), (.670, .12, .120), (.675, 0, .116), (.695, -.14, .107), (.710, -.27, .102), (.712, -.36, .076)], [(.778, .20, .046), (.768, .05, .046), (.768, -.10, .046), (.778, -.25, .050), (.745, -.37, .045)], C, [(.585, .23, .066), (.575, .10, .068), (.602, -.06, .058), (.642, -.20, .048)], C, .042); low(core)
+    legs, claws, J = gather(C, ((.045, .675, .150), (.068, .530, .265), (.072, .435, .155), (.062, .215, .180), (.062, 0, .204), (.045, -.030)), ((.052, .620, -.230), (.046, .565, -.370), (.082, .430, -.185), (.064, .225, -.380), (.064, 0, -.343), (-.060, .040)), .0315, .0340, dict(w=.076, l=.108, h=.046, claw=.008), dict(w=.070, l=.100, h=.044, claw=.008), HN, .028, .030)
+    neck = [spl("neck", [(0, .705, .19, .112), (0, .800, .275, .106), (.006, .890, .345, .092)], C, .05), spl("throat", [(0, .610, .26, .084), (0, .700, .345, .090), (.006, .810, .385, .076)], C, .05)]; low(neck)
+    at, ro, ln = (.012, .825, .325), (6, 16, -3), .315; h = B.Head(C)
     h.mass(ball("cranium", [0, .060, .23], [.58, .46, .54], C), ball("cheek", [.195, -.070, .200], [.36, .37, .40], C, blend=.07, **m_), ball("brow", [.105, .125, .415], [.19, .12, .20], C, blend=.06, **m_),
            spl("muzzle", [(0, -.040, .40, .140), (0, -.076, .60, .096), (0, -.084, .815, .070)], C, .05), spl("bridge", [(0, .072, .44, .078), (0, .000, .64, .052), (0, -.030, .850, .045)], C, .04), ball("flew", [.042, -.108, .730], [.095, .100, .28], C, blend=.03, **m_), spl("jaw", [(0, -.140, .26, .105), (0, -.166, .50, .064), (0, -.158, .735, .043)], C, .025))
     mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.135, .062, .49), 34, 6, .062, .044, .038, 12, "#cf8a35", C, "#251a16", (.62, .95), .010, face=.38)
@@ -220,36 +226,82 @@ def fox():
     PF = B.Hide(bigger(mass, .010)); gr = (("lip", side(), [(.48, -.122), (.55, -.142), (.64, -.146), (.76, -.140), (.83, -.128)], .009, m_), ("philtrum", front, [(0, -.02), (0, -.07), (0, -.115), (0, -.140)], .007, {}), ("lip_front", front, [(0, -.140), (.030, -.150), (.075, -.142)], .008, m_))
     face = [grp("pale", [pale, *[B.groove(n, PF, v, q, w, N, .013, **k) for n, v, q, w, k in gr]])]
     deep = cuts([B.groove(n, hF, v, q, w*1.7, N, .024, **k) for n, v, q, w, k in gr])
-    E = dict(at=[.205, .215, .150], rotate=[-4, 22, -17], blend=.035, **m_)
-    ear = grp("ear", [spl("shell", [(0, -.07, 0, .135), (0, .10, 0, .146), (0, .27, -.010, .104), (0, .40, -.016, .052), (0, .475, -.018, .020)], C), spl("cup", [(0, .02, .150, .085), (0, .13, .148, .122), (0, .27, .116, .084), (0, .40, .062, .028)], "#eadfd0", .010, mode="sub"), box("back", [0, .2, -.260], [1, 1.4, .36], C, mode="sub", blend=.03)], **E)
-    back_ = grp("ear_back", [spl("shell", [(0, .13, -.012, .138), (0, .27, -.022, .098), (0, .40, -.028, .047), (0, .470, -.030, .018)], K), box("front", [0, .2, .42], [1, 1.4, .84], K, mode="sub"), box("flat", [0, .2, -.268], [1, 1.4, .36], K, mode="sub", blend=.03), box("low", [0, -.10, 0], [1, .40, 1], K, mode="sub", rotate=[0, 0, 12])], **{**E, "blend": 0})
+    E = dict(at=[.205, .215, .150], rotate=[-4, 24, -20], blend=.035, **m_)
+    ear = grp("ear", [spl("shell", [(0, -.07, 0, .135), (0, .10, 0, .146), (0, .24, -.010, .106), (0, .355, -.016, .056), (0, .430, -.018, .024)], C), spl("cup", [(0, .02, .150, .085), (0, .13, .148, .122), (0, .24, .116, .086), (0, .36, .066, .030)], "#eadfd0", .010, mode="sub"), box("back", [0, .2, -.260], [1, 1.4, .36], C, mode="sub", blend=.03)], **E)
+    back_ = grp("ear_back", [spl("shell", [(0, .200, -.022, .112), (0, .255, -.022, .096), (0, .355, -.028, .051), (0, .425, -.030, .022)], K), box("front", [0, .2, .42], [1, 1.4, .84], K, mode="sub"), box("flat", [0, .2, -.268], [1, 1.4, .36], K, mode="sub", blend=.03)], **{**E, "blend": 0})
     tear = B.mark("tear", hF, side(), [(.52, .030), (.60, -.020), (.68, -.050)], [0, .013, 0], K, .010, **m_)
     nose = [grp("nose", [ball("pad", [0, 0, 0], [.100, .078, .085], N), ball("bridge", [0, .020, -.030], [.074, .050, .08], N, blend=.015), ball("nostril", [.027, .002, .033], [.028, .024, .035], "#080505", mode="sub", **m_)], at=[0, -.036, .892]), B.lay("under_nose", PF, front, [(0, -.03), (0, -.07), (0, -.115)], [.010]*3, -.003, N)]
     H = lambda n, k, **w: grp(n, k, at=R(at), rotate=list(ro), size=ln, **w); sk = flat(mass, at, ro, ln); sk[0]["blend"] = .042
-    tp = [(0, .705, -.350, .048), (0, .672, -.450, .072), (.010, .570, -.610, .106), (.022, .440, -.780, .120), (.034, .330, -.930, .098), (.040, .262, -1.050, .052), (.040, .235, -1.115, .016)]
+    tp = [(0, .590, -.350, .048), (0, .560, -.450, .070), (.010, .465, -.600, .098), (.022, .345, -.760, .108), (.034, .250, -.900, .088), (.040, .195, -1.005, .050), (.040, .175, -1.070, .016)]
     tail = [spl("tail", tp, C, .04)]
     bare = [x for x in legs if not x["name"].endswith(("_paw", "_shank", "_joint"))]; coat = [*core, *neck, *bare, *sk, *tail]; F = B.Hide(coat); tf, tw = [], []
     for sg in (1, -1):
         v = side(sg); u = inside(at, ro, ln, side(sg)); j = .012*sg
-        tw += soft(f"cheek_ruff{sg}", F, u, [(.25, -.06+j, -.30, -.14), (.27-j, -.17, -.26, -.22), (.33, -.26, -.18, -.24)], .028, W, .12, .6)
-        tf += soft(f"neck_ruff{sg}", F, v, [(.255+j, .800, -.070, -.095), (.275, .690, -.065, -.100), (.170-j, .700, -.070, -.095)], .034, C, .22, .6)
-        tf += soft(f"flank{sg}", F, v, [(.02+j, .625, -.075, -.060), (-.12-j, .660, -.075, -.075)], .028, C, .2, .7)
-        tf += soft(f"ham{sg}", F, v, [(-.330, .660, -.035, -.095)], .028, C, .4)
-    tt = wrap([p[:3] for p in tp], up=(0, 0, -1)); tf += soft("brush", F, tt, [(.30, 95, .24, 8), (.34, -95, .24, -8), (.26, 175, .24, 6), (.42, 135, .22, 6), (.44, -140, .22, -8), (.40, 20, .22, 8)], .046, C, .18, .7)
+        tw += soft(f"cheek_ruff{sg}", F, u, [(.24, -.05+j, -.24, -.15), (.24-j, -.15, -.24, -.22), (.32, -.24, -.16, -.23)], .036, W, .05, .7)
+        tf += soft(f"neck_ruff{sg}", F, v, [(.255+j, .685, -.070, -.095), (.275, .575, -.065, -.100), (.170-j, .585, -.070, -.095)], .034, C, .22, .6)
+        tf += soft(f"flank{sg}", F, v, [(.02+j, .510, -.075, -.060), (-.12-j, .545, -.075, -.075)], .028, C, .2, .7)
+        tf += soft(f"ham{sg}", F, v, [(-.330, .545, -.035, -.095)], .028, C, .4)
+    tt = wrap([p[:3] for p in tp], up=(0, 0, -1)); tf += soft("brush", F, tt, [(.30, 95, .24, 0), (.34, -95, .24, 0), (.26, 175, .24, 0), (.42, 135, .22, 0), (.44, -140, .22, 0), (.40, 20, .22, 0)], .046, C, .18, .7)
     # white: bib, belly, tail end with pointed borders
-    white = [patches("bib", [*core, *neck, *[x for x in legs if "point" in x["name"]]], [ball("throat", [.01, .77, .47], [.17, .30, .20], W), ball("chest", [0, .640, .39], [.17, .28, .18], W), spl("under", [(0, .555, .29, .052), (0, .500, .14, .056), (0, .535, -.03, .052), (0, .585, -.17, .046)], W), *locks([(.072, .640, .370, 14), (-.072, .640, .370, -14), (.078, .745, .420, 12), (-.074, .745, .420, -12)], .050, .16, .14, W)], W, .006, blend=.012),
-             patches("tail_end", tail, [ball("end", [.040, .230, -1.110], [.34, .30, .34], W), *[ball(f"lock{i}", R(p), [.050, .050, .180], W, rotate=[38, 0, 0]) for i, p in enumerate([(.115, .315, -.965), (-.045, .330, -.970), (.035, .405, -.975), (.080, .255, -.930), (.000, .250, -.925)])]], W, .008, blend=.010)]
-    WF = B.Hide([*coat, white[0]]); white += soft("tuft", WF, front, [(-.055, .800, -.004, -.115), (.065, .800, .004, -.115), (.005, .755, .004, -.125), (-.040, .665, .004, -.105), (.038, .655, -.004, -.105)], .032, W, .30, .5)
+    white = [patches("bib", [*core, *neck, *[x for x in legs if "point" in x["name"]]], low([ball("throat", [.01, .800, .46], [.20, .36, .26], W), ball("chest", [0, .640, .39], [.17, .28, .18], W), spl("under", [(0, .555, .29, .052), (0, .500, .14, .056), (0, .535, -.03, .052), (0, .585, -.17, .046)], W), *locks([(.072, .640, .370, 14), (-.072, .640, .370, -14), (.078, .745, .420, 12), (-.074, .745, .420, -12)], .050, .16, .14, W)]), W, .006, blend=.012),
+             patches("tail_end", tail, [ball("end", [.040, .165, -1.050], [.34, .30, .34], W), *[ball(f"lock{i}", R(p), [.050, .050, .180], W, rotate=[38, 0, 0]) for i, p in enumerate([(.110, .260, -.905), (-.038, .270, -.905), (.035, .290, -.950), (.080, .175, -.900), (.000, .180, -.870)])]], W, .008, blend=.010)]
+    WF = B.Hide([*coat, white[0]]); white += soft("tuft", WF, front, [(-.055, 0.685, -.004, -.115), (.065, 0.685, .004, -.115), (.005, 0.640, .004, -.125), (-.040, 0.550, .004, -.105), (.038, 0.540, -.004, -.105)], .032, W, .30, .5)
     # black stockings: the lower legs are solid of their own
     black = []
-    for q, y, a, b, rr in (("fl", .400, "elb", "wri", .025), ("fr", .400, "elb", "wri", .025), ("hl", .330, "sti", "hock", .026), ("hr", .330, "sti", "hock", .026)):
+    for q, y, a, b, rr in (("fl", .325, "elb", "wri", .025), ("fr", .325, "elb", "wri", .025), ("hl", .270, "sti", "hock", .026), ("hr", .270, "sti", "hock", .026)):
         p0, p1 = V(J[q][a]), V(J[q][b]); d = unit(p1-p0); c = p0+(p1-p0)*(p0[1]-y)/(p0[1]-p1[1]); M = basis(-d, (0, 0, 1))
         spots = [box("s", R(c+d*.2), [.20, .40, .20], K, rotate=euler(M)), box("foot", [c[0], .10, p1[2]+.02], [.14, .24, .34], K), *[ball(f"lock{i}", R(c+M@V(rr*math.sin(e), .006*(-1)**i, rr*math.cos(e))), [.036, .115, .036], K, rotate=euler(M)) for i, e in enumerate(np.radians([10, 82, 154, 226, 298]))]]
         black.append(patches("stocking_"+q, [x for x in legs if x["name"][:2] == q and x["name"].split("_")[1] in ("forearm", "gaskin", "tendon", "joint", "shank", "paw")], spots, K, .005, blend=.010))
-    Ls = [("Meat", inflate(core, -.018, "#a8443c"), .6), ("Fur_orange", [grp("coat", [*coat, H("Lips", deep, mode="sub"), H("Head", [*ec, ear], blend=.004), *tf])], .85), ("Fur_white", [grp("white", [*white, *tw]), H("Face", face)], .85), ("Fur_black_legs", [grp("black", black), H("Ear_backs", [back_, tear])], .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
+    Ls = [("Meat", inflate(core, -.018, "#a8443c"), .6), ("Fur_orange", [grp("coat", [*coat, H("Lips", deep, mode="sub"), H("Head", [*ec, ear], blend=.004), *tf])], .85), ("Fur_white", [grp("white", [*white, *tw]), H("Face", face)], .85), ("Fur_black_legs", [grp("black", [*black, box("ground", [0, -2, 0], [9, 4, 9], K, mode="sub")]), H("Ear_backs", [back_, tear])], .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
     animal_out(AN+"fox", "c02", "Red fox standing, alert and calm, the head turned a little. Drawn larger inside a shrunk group. Mass: slim trunk on long thin legs with true elbow, wrist, stifle and hock; head a flat wedge with a narrow muzzle and very large upright ears; a brush of a tail nearly as long as the body, thickest past its middle. Cut: ear cups, lids, lips, nostrils. Added: black stockings and ear backs, white bib, belly, cheeks and tail end, all proud of the coat with pointed borders; tufts at cheek, neck, flank and brush. Mirror: head; the legs stride.",
                "fox", ["vixen", "red fox"], ["forest"], Ls, {"Meat": "meat", "Fur_orange": FUR(), "Fur_white": FUR(), "Fur_black_legs": FUR(), "Skin_nose": "skin", "Horn_claws": "horn", "Obsidian_eyes": "obsidian"}, FOX)
     head_spot(AN+"fox", "c02", V(at)+rot(ro)@(V(0, .185, .28)*ln), .56*ln, FOX, facing(ro))
+
+
+# ================================================================ sheep
+def curls(n, F, v, items, c, seed, wave, blend=.014, sink=.42):
+    """Lumpy locks of wool: (a, b, da, db, r) from root to tip in the ray function v; each swings to one side and hooks back, no two alike. c: tones."""
+    g = np.random.default_rng(seed); out = []
+    for i, (a, b, da, db, q) in enumerate(items):
+        s = (1 if g.random() < .5 else -1)*g.uniform(.6, 1.2); l = g.uniform(.78, 1.25); q = q*g.uniform(.82, 1.22); T_ = (0, .27, .55, .82, 1.02); sw = (0, .8, .35, -.75, -.25)
+        out.append(B.lay(f"{n}{i}", F, v, [(a+da*l*x+wave[0]*s*w, b+db*l*x+wave[1]*s*w) for x, w in zip(T_, sw)], [q*x for x in (.62, .98, 1.0, .82, .46)], [q*x for x in (-.62, -sink, -sink*.75, -.18, .05)], c[int(g.integers(len(c)))], blend))
+    return out
+def sheep():
+    C, K, KS, HN, SK = ("#ebe1cc", "#e4d9c1"), "#4b4340", "#5a504c", "#2f2a27", "#8d6f67"; W = C[0]; g = np.random.default_rng(3)
+    core = B.trunk([(.575, .36, .135), (.565, .18, .165), (.560, -.02, .172), (.570, -.21, .168), (.585, -.34, .135)], [(.680, .30, .070), (.680, .05, .075), (.685, -.20, .078), (.665, -.38, .065)], W, [(.480, .30, .100), (.460, .05, .112), (.475, -.20, .100)], W, .06)
+    fleece = [*B.trunk([(.575, .345, .165), (.560, .18, .196), (.555, -.02, .206), (.565, -.21, .202), (.580, -.355, .162)], [(.690, .32, .092), (.690, .05, .094), (.700, -.20, .100), (.670, -.38, .084)], W, [(.470, .32, .110), (.450, .05, .125), (.465, -.20, .112)], W, .07),
+              spl("neck", [(0, .640, .34, .160), (0, .740, .415, .134), (.008, .825, .465, .096)], W, .06), spl("bib", [(0, .520, .40, .112), (0, .630, .480, .098)], W, .06),
+              *[B.muscle(f"sleeve{sg}", (sg*.105, .56, .30), (sg*.112, .365, .255), .125, .175, W, .05) for sg in (1, -1)], *[B.muscle(f"breech{sg}", (sg*.105, .57, -.32), (sg*.118, .355, -.315), .145, .215, W, .05) for sg in (1, -1)], spl("tail", [(0, .640, -.480, .040), (0, .565, -.530, .048), (.006, .465, -.540, .044), (.010, .405, -.530, .030)], W, .03)]
+    legs, horn = [], []; hf = dict(r=.036, h=.046, horn=HN, cloven=True, turn=6)
+    for q, sg, dz in (("fl", 1, .030), ("fr", -1, -.022)):
+        a, b = B.foreleg(q, dict(top=(sg*.07, .66, .24), sho=(sg*.105, .52, .36), elb=(sg*.108, .40, .245), wri=(sg*.100, .225, .275+dz*.8), fet=(sg*.098, .088, .272+dz), foot=(sg*.100, 0, .300+dz)), .036, K, K, hf, None, .018); legs += [x for x in a if not x["name"].endswith(("blade", "triceps", "point"))]; horn += b
+    for q, sg, dz in (("hl", 1, -.035), ("hr", -1, .030)):
+        a, b = B.hindleg(q, dict(hip=(sg*.08, .64, -.28), but=(sg*.075, .58, -.42), sti=(sg*.115, .42, -.255), hock=(sg*.100, .235, -.405+dz*.8), fet=(sg*.098, .090, -.375+dz), foot=(sg*.100, 0, -.343+dz)), .038, K, K, hf, None, .018); legs += [x for x in a if not x["name"].endswith(("thigh", "ham"))]; horn += b
+    # head: a long black face with a bent nose, ears out to the side, a cap of wool on the poll
+    at, ro, ln = (.012, .858, .485), (24, 14, -2), .270; h = B.Head(K)
+    h.mass(ball("cranium", [0, .050, .24], [.52, .50, .52], K), ball("cheek", [.140, -.090, .270], [.29, .36, .38], K, blend=.07, **m_), ball("brow", [.140, .105, .380], [.17, .13, .22], K, blend=.05, **m_),
+           spl("muzzle", [(0, -.030, .38, .190), (0, -.055, .62, .142), (0, -.075, .845, .118)], K, .05), spl("bridge", [(0, .125, .40, .100), (0, .082, .62, .084), (0, .010, .850, .070)], K, .05), ball("lip", [.045, -.125, .870], [.130, .130, .150], K, blend=.03, **m_), spl("jaw", [(0, -.170, .26, .120), (0, -.205, .50, .080), (0, -.180, .790, .058)], K, .03))
+    mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.190, .070, .440), 60, 8, .060, .046, .038, -2, "#c8963f", K, "#231d1b", (1.05, .52), .010, face=.16)
+    ear = grp("ear", [spl("shell", [(0, -.04, 0, .070), (0, .10, 0, .092), (0, .27, -.012, .084), (0, .40, -.020, .044), (0, .455, -.022, .020)], K), spl("cup", [(0, .05, .096, .055), (0, .15, .098, .076), (0, .28, .078, .062), (0, .39, .044, .026)], SK, .010, mode="sub"), box("back", [0, .2, -.225], [1, 1.4, .36], K, mode="sub", blend=.025)], at=[.215, .130, .165], rotate=[6, 14, -99], blend=.03, **m_)
+    cutsK = [B.groove("nostril", hF, front, [(.024, -.052), (.052, -.030), (.078, .000)], [.011, .015, .011], "#1f1a18", .020, **m_), B.groove("philtrum", hF, front, [(0, -.045), (0, -.085), (0, -.130)], .009, "#1f1a18", .014), line("mouth", hF, side(), [(.905, -.150), (.83, -.172), (.73, -.168), (.65, -.145)], .0100, "#1f1a18", .015, 8, **m_)]
+    H = lambda n, k, **w: grp(n, k, at=R(at), rotate=list(ro), size=ln, **w)
+    M = rot(ro); poll = put("poll", M, V(at)+M@(V(0, .190, .060)*ln), [ball("mass", [0, 0, 0], R(V(.45, .33, .40)*ln), W)]); F = B.Hide(fleece); FH = B.Hide([poll])
+    # wool: a parting along the back, locks that hang to both sides, each with its own swing
+    body = wrap([(0, .600, .48), (0, .590, .0), (0, .600, -.51)]); wool = []
+    items = []
+    for j, (a, n_, q) in enumerate(((14, 9, .036), (44, 8, .041), (74, 9, .043), (103, 8, .041), (132, 8, .038))):
+        for sg in (1, -1):
+            for i in range(n_): items.append(((i+(.25 if (j+(sg > 0)) % 2 else .75)+g.uniform(-.16, .16))/n_*.97+.015, sg*(a+g.uniform(-6, 6)), g.uniform(-.030, .045), sg*g.uniform(40, 54), q))
+    wool += curls("lock", F, body, items, C, 11, (.030, 3))
+    nk = wrap([(0, .54, .32), (0, .70, .39), (.008, .84, .480)], up=(0, .6, -1)); wool += curls("neck", F, nk, [(u+g.uniform(-.03, .03), a+g.uniform(-6, 6), -.30, 4*np.sign(a or 1), .034) for u, As in ((.60, (0, 52, -50, 104, -100, 152, -150)), (.88, (24, -26, 78, -76, 128, -126, 180))) for a in As], C, 12, (.02, 7))
+    wool += curls("belly", F, body, [(u, 172+g.uniform(-8, 8), -.09, 4, .042) for u in (.22, .40, .58, .76)], C, 13, (.01, 8))
+    for sg in (1, -1): wool += curls(f"leg{sg}", F, side(sg), [(z, y, dz, -.085, .036) for z, y, dz in ((.300, .440, .010), (.220, .425, -.012), (-.260, .430, .014), (-.350, .440, -.006), (-.410, .500, -.012))], C, 14+sg, (.014, 0))
+    wool += curls("tail", F, back, [(-.018, .60, -.012, -.12, .030), (.022, .57, .012, -.13, .032), (-.004, .49, .0, -.10, .030)], C, 17, (.012, 0))
+    top = look(V(at)+M@(V(0, .19, .060)*ln), 12, 38); wool += curls("cap", FH, top, [(-.030, .030, -.020, -.045, .019), (.004, .034, .0, -.056, .021), (.034, .026, .020, -.045, .019), (-.012, .050, -.040, .010, .019), (.020, .052, .036, .012, .019), (-.040, .0, -.018, -.022, .017), (.044, -.002, .014, -.024, .017)], C, 18, (.007, .003), .006)
+    Ls = [("Lamb", inflate(core, -.020, "#c2605a"), .6), ("Wool_fleece", [grp("fleece", [*fleece, *wool]), grp("Topknot", [poll])], .95), ("Fur_black_face", [grp("legs", [*legs, box("ground", [0, -2, 0], [9, 4, 9], K, mode="sub")]), H("Head", [*mass, ear, *ec, *cutsK])], .8), ("Horn_hooves", horn, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
+    animal_out(AN+"sheep", "c02", "Black-faced sheep standing, calm, the head a little turned. Mass: a deep round fleece like a barrel on thin bony legs, wool on the neck, sleeves, breeches and tail; long black face with a bent nose, ears straight out to the side. Cut: ear cups, lids, nostril slits, mouth, cloven hooves. Added: some hundred lumpy locks from the parting on the back down, each a tapering hooked strand of its own length, thickness and swing, half sunk in the fleece; a cap of wool on the poll. Mirror: head; the fleece and legs are not.",
+               "sheep", ["ewe", "ram", "woolly sheep"], ["farm"], Ls, {"Lamb": "lamb", "Wool_fleece": {"material": "wool", "hollow": True}, "Fur_black_face": "fur", "Horn_hooves": "horn", "Obsidian_eyes": "obsidian"})
+    head_spot(AN+"sheep", "c02", V(at)+rot(ro)@(V(0, .200, .28)*ln), .50*ln, 1, facing(ro))
 
 
 FUN = {k: v for k, v in list(globals().items()) if k in ("wolf", "rat", "tiger", "fox", "sheep", "police", "king", "lettuce", "raisins")}

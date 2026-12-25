@@ -230,9 +230,9 @@ def holly():
     def leaf(n, yaw, ln, wd, col, lift, pitch):
         a, b = ln/2, wd/2; Rr = (a*a+b*b)/(2*b)          # pointed oval along x
         edge = lambda x, s: s*(math.sqrt(max(0, Rr*Rr-x*x))-(Rr-b))
-        Rd = ln*1.55; t = .36
+        Rd = ln*1.55; t = .46
         shell = [ball("dish_o", [a, Rd+t/2, 0], 2*Rd+t, col), ball("dish_i", [a, Rd+t/2, 0], 2*Rd-t, col, mode="sub")]
-        outline = [cyl("arc_a", [a, 0, -(Rr-b)], Rr-.1, 9, col), cyl("arc_b", [a, 0, Rr-b], Rr-.1, 9, col, mode="intersect")]
+        outline = [cyl("arc_a", [a, 0, -(Rr-b)], Rr-.08, 9, col), cyl("arc_b", [a, 0, Rr-b], Rr-.08, 9, col, mode="intersect")]
         for s in (-1, 1):
             xs = [-a*.98, -a*.62, -a*.18, a*.28, a*.66, a*.99]
             for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
@@ -240,17 +240,26 @@ def holly():
                 # spines: push the cusps a little out
                 d = p1-p0; l = float(np.linalg.norm(d)); nv = np.array([-d[1], d[0]])/l
                 if nv[1]*s < 0: nv = -nv
-                h = l*.5; c = (p0+p1)/2+nv*h; rr_ = math.hypot(l/2, h)
+                h = l*.38; c = (p0+p1)/2+nv*h; rr_ = math.hypot(l/2, h)-.16
                 outline.append(cyl(f"bite{i}{'r' if s > 0 else 'l'}", [round(a+float(c[0]), 3), 0, round(float(c[1]), 3)], rr_, 10, col, mode="sub"))
+        spines = []
+        for s in (-1, 1):
+            for i, x in enumerate((-a*.62, -a*.18, a*.28, a*.66)):
+                z = edge(x, s); gx = x/max(.1, math.sqrt(Rr*Rr-x*x))
+                nx, nz = unit(V(gx, s, 0))[0], unit(V(gx, s, 0))[1]
+                pt = lambda d, f: (a+x+nx*d+f, Rd+t/2-math.sqrt(Rd*Rd-(x+nx*d+f)**2)+(z+nz*d)**2/(2*Rd)+max(0, d)*.25, z+nz*d)
+                spines.append(tube(f"spine{i}{'r' if s > 0 else 'l'}", [(*pt(-.7, -.15), .26), (*pt(-.05, .12), .2), (*pt(.55, .6), .075)], col, .12))
+        spines.append(tube("tip", [(ln-1.2, Rd+t/2-math.sqrt(Rd*Rd-(a-1.2)**2), 0, .26), (ln-.1, Rd+t/2-math.sqrt(Rd*Rd-(a-.1)**2)+.1, 0, .075)], col, .12))
+        outline.append(box("ends", [a, 0, 0], [ln-.9, 10, wd*3], col, mode="intersect"))
         blade = [grp("shape", [grp("outline", outline)] + [{**shell[0], "mode": "intersect"}, shell[1]])]
         yy = lambda x: Rd+t/2-math.sqrt((Rd)**2-(x-a)**2)
-        veins = [tube("midrib", [(x, yy(x)+.14, 0, r) for x, r in ((-.3, .3), (ln*.25, .24), (ln*.5, .2), (ln*.75, .15), (ln*.95, .07))], VEIN, .1)]
+        veins = [tube("midrib", [(x, yy(x)+.14, 0, r) for x, r in ((-.3, .3), (ln*.25, .24), (ln*.5, .2), (ln*.72, .18), (ln*.88, .15))], VEIN, .1)]
         for i, x in enumerate((ln*.2, ln*.38, ln*.56, ln*.72)):
             for s in (-1, 1):
                 x1 = x+ln*.11; z = s*wd*.3*(1 if i < 3 else .6)
-                veins.append(tube(f"vein{i}{'r' if s > 0 else 'l'}", [(x, yy(x)+.14, 0, .12), ((x+x1)/2+.1, yy((x+x1)/2)+.12, z*.55, .1), (x1, yy(x1)+.1, z, .06)], VEIN, .08))
+                veins.append(tube(f"vein{i}{'r' if s > 0 else 'l'}", [(x, yy(x)+.14, 0, .12), ((x+x1)/2+.1, yy((x+x1)/2)+.12, z*.55, .1), (x1, yy(x1)+.08, z, .11)], VEIN, .08))
         stalk = tube("petiole", [(-.4, 1.1-lift, 0, .3), (1.3, yy(.1)+.1, 0, .28), (2.0, yy(.8)+.1, 0, .22)], VEIN)
-        return grp(n, [grp("leaf", blade+veins, at=[1.2, 0, 0]), stalk], at=[0, lift, 0], rotate=[0, yaw, pitch])
+        return grp(n, [grp("leaf", blade+spines+veins, at=[1.2, 0, 0]), stalk], at=[0, lift, 0], rotate=[0, yaw, pitch])
     leaves = [leaf("leaf0", 38, 9.8, 6.8, GR, .5, 4), leaf("leaf1", 142, 9.2, 6.5, GR2, .7, 3),
               leaf("leaf2", 222, 9.6, 6.6, GR, .45, 4), leaf("leaf3", 318, 9.0, 6.3, GR2, .75, 3)]
     fruit = []
@@ -280,11 +289,20 @@ def seaweed():
         ph = r.uniform(0, 6.3); ctrl = []
         for j in range(9):
             u = j/8; s = math.sin(u*math.pi*3.1+ph)*sw*min(1, u*2.2)
-            ctrl.append((x+lx*u**1.5+s, 8+(h*.95-8)*u, z+lz*u**1.4+math.cos(u*math.pi*2.3+ph)*sw*.35*u))
-        width = lambda t, wd=wd: max(3.4, wd*1.25*min(1, .25+2.6*t)*(1-max(0, t-.55)/.45*.82))
+            ctrl.append((x+lx*u**1.5+s, 12+(h*.95-12)*u, z+lz*u**1.4+math.cos(u*math.pi*2.3+ph)*sw*.35*u))
+        width = lambda t, wd=wd: max(3.0, wd*.95*min(1, .25+2.6*t)*(1-max(0, t-.55)/.45*.82))
         face = (math.sin(lx*.025+(i-3)*.12), 0, 1)
-        n = max(20, int(h/3.7))
-        weed += ribbon(f"frond{i}", ctrl, n, width, 1.9, face, C[i % 4], fold=4, ruffle=2.3, waves=h/34, blend=1.7, phase=ph, over=3.4)
+        n = max(18, int(h/4.5))
+        blade = ribbon(f"frond{i}", ctrl, n, width, 1.6, face, C[i % 4], fold=6, blend=1.0, over=3.0)
+        m = max(14, int(h/3.6)); mid, ln_ = samples(ctrl, m)
+        for s_ in (-1, 1):
+            edge = []
+            for k, p in enumerate(mid[:-1]):
+                t = k/(m-1); T = unit(mid[min(k+1, m-1)]-mid[max(k-1, 0)]); F = V(*face); N = unit(F-T*(F @ T)); A = unit(np.cross(T, N))
+                wv = math.sin(2*math.pi*t*h/27+ph+(0 if s_ > 0 else 2.0)); e = min(1, 3*t, 2.6*(1-t))
+                edge.append((*(p+A*s_*(width(t)*.5+1.3*wv*e)+N*(2.6*wv*e+width(t)*.06)), .95*(1-.4*t)))
+            blade.append(tube(f"edge{i}_{'a' if s_ > 0 else 'b'}", edge+[(*mid[-1], .6)], C[i % 4], 1.6))
+        weed.append(grp(f"blade{i}", blade))
         pts, _ = samples(ctrl, 11)
         weed.append(tube(f"rib{i}", [(*p, 1.55*(1-k/14)) for k, p in enumerate(pts[:-1])], RIB if i % 3 else "#b4c64c", .4))
         weed.append(tube(f"root{i}", [(x*1.4, 6.5, z*1.4+2, 1.5), (x, 11, z, 1.7), (*pts[2], 1.3)], C[2], .8))

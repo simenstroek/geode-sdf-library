@@ -8,14 +8,17 @@
   "Lumber",
   "Wood",
   "Roof_tile",
-  "Straw"
+  "Straw",
+  "Wood_lid",
+  "Roof_tile_lid",
+  "Steel_wire"
  ],
  "dims_m": [
-  2.568,
-  2.519,
-  2.321
+  1.913,
+  2.076,
+  2.158
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -25,6 +28,9 @@
    "hen house",
    "henhouse",
    "chicken house"
+  ],
+  "setting": [
+   "farm"
   ],
   "mount": "ground",
   "layers": {
@@ -40,10 +46,35 @@
    },
    "Straw": {
     "material": "straw"
+   },
+   "Wood_lid": {
+    "material": "wood"
+   },
+   "Roof_tile_lid": {
+    "material": "roof_tile"
+   },
+   "Steel_wire": {
+    "material": "steel"
    }
   },
-  "setting": [
-   "farm"
-  ]
+  "parts": {
+   "lid": {
+    "layers": [
+     "Wood_lid",
+     "Roof_tile_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.61,
+     0.99,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
  }
 }

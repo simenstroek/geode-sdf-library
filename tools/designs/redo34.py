@@ -122,7 +122,7 @@ def croissant():
         inner, outer = (b, a) if (a+b) < 0 else (a, b)
         def fac(s, a=a, b=b, inner=inner, outer=outer, mid=mid):
             v = min(1, max(0, (s-a)/(b-a)))
-            if mid: return 1.02+.11*math.sin(math.pi*v)
+            if mid: return .97+.18*math.sin(math.pi*v)
             u = min(1, max(0, (s-inner)/(outer-inner)))
             return (.88+.16*u)*(1+.09*math.sin(math.pi*v))
         s0, s1 = max(-.99, a-.16), min(.99, b+.16)
@@ -284,13 +284,13 @@ def dish(c, k=1.0):
 
 # ================================================================ cheesecake
 def heart_berry(n, at, rotate, k=1.0):
-    RED, PINK, PALE = "#d61f2c", "#ee5a56", "#f9c9bd"
+    RED, PINK, PALE = "#d61f2c", "#ee5a56", "#f7a89c"
     skin = grp("skin", [tube("body", [(0, -1.55*k, 0, .28*k), (0, -.6*k, 0, .95*k), (0, .45*k, 0, 1.4*k), (0, .8*k, 0, 1.12*k)], RED),
                         cubed("halve", (0, 0, 5), (10, 10, 10), PINK, mode="sub")])
     face = [el("heart", (0, .15*k, .0), (1.5*k, 2.0*k, .5), PINK), el("core", (0, .35*k, .04), (.6*k, 1.3*k, .6), PALE, blend=.15)]
     for i in range(7):
         a = math.radians(45*i+45)
-        face.append(tube(f"ray{i}", [(0, .2*k, .25, .1), (.65*k*math.sin(a), .1*k+.8*k*math.cos(a), .18, .07)], PALE, .05))
+        face.append(tube(f"ray{i}", [(0, .2*k, .25, .1), (.5*k*math.sin(a), .15*k+.65*k*math.cos(a), .18, .05)], PALE, .05))
     return grp(n, [skin, *face], at=R(at), rotate=R(rotate))
 
 @piece
@@ -452,13 +452,13 @@ def mango():
             sub(el("kidney", (0, -2.0, -3.6), (10, 5.0, 3.4), GOLD), blend=1.4),
             sub(el("pit", (.1, 6.0, 6.05), (1.9, 1.9, 1.9), PIT), blend=.5)]
     orange = [el("orange_zone", (1.2, 8.6, -.4), (13, 10.4, 12.6), ORA)]
-    red = [el("red_zone", (2.6, 8.8, 4.0), (9.0, 8.0, 9.6), REDM), el("red_zone2", (3.4, 7.4, 1.0), (5.0, 4.0, 6.0), REDM)]
+    red = [el("red_zone", (2.6, 9.0, 3.4), (8.0, 6.8, 8.6), REDM, rotate=[20, -25, 0])]
     low = lowest(body, -4.5, 4.5, -6.5, 6, 30)
     fruit = body+[inlay("orange", body, orange, ORA, .015, 0), inlay("red", body, red, REDM, .03, 0)]
     F = Field(body)
     top, nr = F.hit(V(.1, 9.5, 7.9), unit(V(0, -.75, -.66)))
-    stalk = [tube("stalk", [(*(top-V(0, .25, .25)), .42), (*(top+V(0, .5, .45)), .34), (*(top+V(.15, .95, .75)), .4)], STK)]
-    lf = stalk+[leaf("leaf", R(top+V(.0, .6, .5)), 184, 20, 34, 5.0, 1.75, "#3b8f2e", "#80b950")]
+    stalk = [tube("stalk", [(*(top-V(0, .25, .25)), .42), (*(top+V(0, .5, .35)), .34), (*(top+V(.15, .95, .55)), .4)], STK)]
+    lf = stalk+[leaf("leaf", R(top+V(.0, .6, .25)), 158, 30, 34, 4.6, 1.65, "#3b8f2e", "#80b950")]
     about = "A plump kidney-shaped mango lying with its stalk end forward: fuller above, a shallow hollow and a small beak below, a stalk pit, golden skin with a calm orange and red blush, one folded leaf."
     return about, tags("mango"), [lay("Fruit", fruit, .4, y=-low), lay("Leaf", lf, .55, y=-low)]
 
@@ -523,12 +523,12 @@ def nachos():
     base, upper = [], []
     def ringof(lst, count_, rho, y, pitch, side, phase):
         for i in range(count_):
-            a = phase+2*math.pi*i/count_+rng.uniform(-.13, .13); r = rho+rng.uniform(-.4, .4)
+            a = phase+2*math.pi*i/count_+rng.uniform(-.13, .13); r = rho+rng.uniform(-.3, .3)
             # one corner outward, the outer edge resting low
             M = rot([0, math.degrees(a), 0]) @ rot([pitch+rng.uniform(-5, 6), 0, rng.uniform(-9, 9)]) @ rot([0, rng.uniform(-22, 22), 0])
             lst.append(chip(f"chip{len(chips)}", (r*math.sin(a), y+rng.uniform(-.12, .2), r*math.cos(a)), euler(M), side+rng.uniform(-.4, .5), (CHIP, CHIP2, CHIP3)[len(chips) % 3]))
-    ringof(base, 10, 8.0, 1.35, 6, 7.6, 0)
-    ringof(base, 9, 5.6, 2.0, 13, 7.0, .33)
+    ringof(base, 10, 7.3, 1.75, -7, 7.4, 0)
+    ringof(base, 9, 5.2, 2.2, 11, 7.0, .33)
     ringof(upper, 8, 4.0, 2.9, 19, 6.4, .05)
     ringof(upper, 5, 2.0, 3.6, 17, 6.0, .7)
     ringof(upper, 2, .7, 4.0, -10, 5.6, 1.9)
@@ -550,10 +550,10 @@ def nachos():
     region = []
     def blob(n, x, z, d, e=None):
         region.append(cyl(n, [x, 6, z], d/2, 14, CHEESE, blend=.5))
-    blob("c0", 0, 0, 5.6)
+    blob("c0", 0, 0, 7.0)
     for i, (a, l) in enumerate(((.2, 7.6), (1.15, 6.0), (2.0, 8.2), (2.95, 5.6), (3.8, 7.9), (4.6, 6.3), (5.5, 7.2))):
         for j, t in enumerate((.45, .65, .82, 1.0)):
-            blob(f"run{i}_{j}", l*t*math.sin(a+.08*j), l*t*math.cos(a+.08*j), 2.3-t*1.4+(.7 if j == 3 else 0))
+            blob(f"run{i}_{j}", l*t*math.sin(a+.08*j), l*t*math.cos(a+.08*j), 3.1-t*1.7+(.7 if j == 3 else 0))
     all_chips = [c[0] for c in chips]
     def swap(l, old, new):
         out = []
@@ -564,7 +564,7 @@ def nachos():
             out.append(x)
         return out
     top_of = base[12:]+upper
-    skin = grp("skin", [grp("coat", swap(inflate(swap(top_of, "points", "_sides")+heap, .24, CHEESE), "_sides", "points")), grp("patches", region, mode="intersect", blend=.2),
+    skin = grp("skin", [grp("coat", swap(inflate(swap(top_of, "points", "_sides")+heap, .36, CHEESE), "_sides", "points")), grp("patches", region, mode="intersect", blend=.2),
                         sub(cubed("under", (0, -4.4, 0), (30, 10.4, 30), CHEESE))])
     cheese = [skin]
     lumps = [(0, 0, 2.6), (1.6, -1.0, 1.9), (-1.5, .8, 2.0), (.3, 1.9, 1.6), (-.8, -1.7, 1.7)]
@@ -613,6 +613,7 @@ def ravioli():
     food = []
     pos = []
     for i, ((x, z), r_, y) in enumerate(places):
+        if i < 7: x, z, y, r_ = x*.89, z*.89, .9, (r_[0]*.45, r_[1], r_[2]*.45)
         food.append(pillow(f"ravioli{i}", (x, y, z), r_, S_+rng.uniform(-.2, .25), PASTA if i % 2 else PASTA2)); pos.append(V(x, y, z))
     pool = [el("pool", (0, .66, 0), (12.5, 1.5, 11.5), SAUCE)]
     for i, (x, z, d) in enumerate(((4.6, -1.6, 4.6), (-4.0, 2.8, 4.4), (.8, 4.3, 4.0), (-3.0, -3.9, 4.2), (2.8, -3.8, 3.8), (-5.0, -.6, 3.4))):
@@ -646,7 +647,7 @@ def ravioli():
 @piece
 def salami():
     BOARD, BOARD2, GRAIN = "#b9793a", "#a5672c", "#9c5e26"
-    CASE, CASE2, CREASE, MEAT, MEAT2, FAT, FAT2, STRING = "#a44632", "#ae503a", "#7c2c1c", "#c8424a", "#d04e52", "#f7dcd0", "#eaaaa2", "#e8d8b0"
+    CASE, CASE2, CREASE, MEAT, MEAT2, FAT, FAT2, STRING = "#a44632", "#ae503a", "#7c2c1c", "#d2525a", "#da5e60", "#f5d3c8", "#eca79e", "#e8d8b0"
     rng = random.Random(23)
     BR, BT = 15.6, 1.9
     board = [lathe_y("board", [(BR-.5, 0), (BR, .4), (BR, BT-.4), (BR-.35, BT)], BOARD), sub(cyl("well", [0, BT, 0], BR-1.5, .7, BOARD2, round=.3))]
@@ -679,7 +680,7 @@ def salami():
         log.append(sub(tube(f"wrinkle{i}", line, CREASE), blend=.3))
     log += [sub(cubed("end", (5, 0, 0), (10, 14, 14), MEAT, mode="sub")),
             cyl("face", [-.02, 0, 0], LR-.32, .14, MEAT, axis="x", round=.1)]
-    log.append(speckle("log_fat", (.05, 0, 0), rot([0, 0, -90]), LR-.3, 48, (.3, 1.1)))
+    log.append(speckle("log_fat", (.05, 0, 0), rot([0, 0, -90]), LR-.3, 46, (.3, .95)))
     tie = [tube("neck", [(-LL+.9, 0, 0, 1.5), (-LL, 0, 0, .75)], CASE2, .4), tube("tuft", [(-LL, 0, 0, .7), (-LL-.75, .1, .05, 1.05), (-LL-1.05, .15, .1, .75)], CASE2, .2),
            ring("knot_ring", -.22, .22, 1.08, .6, STRING) | {"at": [-LL-.05, 0, 0], "rotate": [0, 0, 90]},
            tube("loose_end", [(-LL, .9, .2, .2), (-LL-.7, 1.6, .5, .18), (-LL-1.5, 1.3, 1.1, .15)], STRING)]
@@ -706,7 +707,7 @@ def salami():
         c = V(x, y, z)
         sl = grp(f"slice{i}", [cyl("rim", [0, 0, 0], SR_, .55, CASE, round=.25), cyl("cut", [0, .02, 0], SR_-.28, .56, MEAT if i % 2 else MEAT2, round=.1)], at=R(c), rotate=euler(M))
         slices.append(sl)
-        slices.append(speckle(f"slice_fat{i}", c+up*.3, M, SR_-.28, 22, (.3, .95)))
+        slices.append(speckle(f"slice_fat{i}", c+up*.3, M, SR_-.28, 23, (.3, .8)))
     about = "A round grooved wooden board with a thick salami log, wrinkled casing, gathered and tied at the far end, its cut face flecked with irregular pieces of fat, and seven slices fanned round the front."
     return about, tags("salami"), [lay("Meat", [lg]+slices, .5), lay("Wood", board, .65)]
 
