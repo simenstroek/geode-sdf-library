@@ -551,6 +551,410 @@ def train():
     return about, tg, layers
 
 
+# ====================================================================== HELICOPTER
+BLUE_H, WHITE_H, DARK_H, GREY_H = "#2b7fd4", "#f0f3f4", "#2f353c", "#aab3bc"
+EGG, EC = (1.9, 1.78, 2.5), (0, 1.56, 1.3)
+def egg(n, c, i=0): return ball(n, list(EC), [r4(d-2*i) for d in EGG], c)
+def shell(n, c, out, inn): return [egg(n+"o", c, out), egg(n+"i", c, inn) | {"mode": "sub"}]
+def slab(n, x0, x1, y0, y1, z0, z1, c): return bx(n, x0, x1, y0, y1, z0, z1, c, mode="intersect")
+
+@design("helicopter", "c02")
+def helicopter():
+    G = "#9fc9e4"
+    door_o = lambda g, c, mode="intersect": xbox("door_o", .3, 1.4, .78-g, 2.13+g, .66-g, 1.66+g, c, .3, mode=mode)
+    al, glass = [], []
+    # tub under the bubble
+    al += [grp("tub", [*shell("s", BLUE_H, -.012, .07), slab("cut", -1.5, 1.5, 0, 1.13, .3, 3, BLUE_H), door_o(.006, BLUE_H, "sub")]),
+           grp("floor", [egg("e", DARK_H, .02), slab("s", -1, 1, .84, .93, .5, 3, DARK_H)]),
+           grp("belt", [*shell("s", WHITE_H, -.03, .05), slab("cut", -1.5, 1.5, 1.08, 1.17, .35, 3, WHITE_H), door_o(.006, WHITE_H, "sub")]),
+           grp("chin", [*shell("s", WHITE_H, -.02, .03), slab("cut", -1.5, 1.5, .5, .87, .5, 3, WHITE_H), door_o(.006, WHITE_H, "sub")])]
+    # frames of the bubble
+    al += [grp("spine", [*shell("s", WHITE_H, -.025, .05), slab("cut", -.035, .035, 1.13, 3, .45, 3, WHITE_H)]),
+           grp("rear_hoop", [*shell("s", WHITE_H, -.035, .08), slab("cut", -1.5, 1.5, .85, 3, .46, .62, WHITE_H), door_o(.006, WHITE_H, "sub")]),
+           grp("brow", [*shell("s", WHITE_H, -.022, .05), slab("cut", -1.5, 1.5, 2.1, 2.19, .6, 3, WHITE_H), door_o(.006, WHITE_H, "sub")]),
+           grp("jambs", [*shell("s", WHITE_H, -.022, .05), door_o(.07, WHITE_H), door_o(.006, WHITE_H, "sub"), slab("cut", 0, 1.5, 1.13, 3, 0, 3, WHITE_H)]),
+           grp("jambs_left", [*shell("s", WHITE_H, -.022, .05), grp("o", [xbox("a", -1.4, -.3, .71, 2.2, .59, 1.73, WHITE_H, .3), xbox("b", -1.4, -.3, .78, 2.13, .66, 1.66, WHITE_H, .3, mode="sub")], mode="intersect")])]
+    glass += [grp("bubble", [*shell("s", G, 0, .03), slab("cut", -1.5, 1.5, 1.12, 3, .5, 3, G), door_o(.006, G, "sub")])]
+    door = [grp("frame", [*shell("s", WHITE_H, -.03, .045), door_o(0, WHITE_H), xbox("win", .3, 1.4, .87, 2.04, .75, 1.57, WHITE_H, .3, mode="sub")]),
+            grp("panel", [*shell("s", BLUE_H, -.026, .035), door_o(-.04, BLUE_H), slab("cut", 0, 1.5, 0, 1.13, 0, 3, BLUE_H)]),
+            grp("handle", [bx("h", .9, 1.0, 1.0, 1.06, .82, 1.0, DARK_H, round=.5)], at=[-.02, 0, 0])]
+    door_glass = [grp("pane", [*shell("s", G, -.005, .02), door_o(-.06, G), slab("cut", 0, 1.5, 1.1, 3, 0, 3, G)])]
+    # seats, console, stick
+    for sg in (-1, 1):
+        x = sg*.37
+        al += [bx(f"seat_box{sg}", x-.2, x+.2, .9, 1.14, .82, 1.28, DARK_H, round=.15), bx(f"seat{sg}", x-.24, x+.24, 1.12, 1.26, .8, 1.34, "#c9752f", round=.4),
+               box(f"back{sg}", P(x, 1.57, .77), [.48, .7, .14], "#c9752f", rotate=[-8, 0, 0], round=.55),
+               box(f"head{sg}", P(x, 2.0, .72), [.3, .22, .12], "#c9752f", rotate=[-8, 0, 0], round=.6),
+               path(f"stick{sg}", [(x, .9, 1.55), (x, 1.15, 1.6), (x, 1.36, 1.52)], .028, DARK_H), ball(f"grip{sg}", [x, 1.39, 1.5], [.08, .1, .08], DARK_H)]
+    al += [bx("pedestal", -.1, .1, .9, 1.35, 1.75, 2.0, DARK_H, round=.3), box("console", P(0, 1.4, 1.95), [.8, .3, .14], DARK_H, rotate=[-20, 0, 0], round=.3),
+           *[cylz(f"dial{i}", 1.86, 1.92, .07, WHITE_H, x=x, y=1.44) for i, x in enumerate((-.24, 0, .24))]]
+    # rear pod, engine, exhaust
+    al += [grp("pod", [ball("p", [0, 1.55, .12], [1.62, 1.55, 1.9], BLUE_H), ball("p2", [0, 1.75, -.55], [1.0, .95, 1.5], BLUE_H, blend=.2),
+                       slab("front", -2, 2, 0, 3, -3, .52, BLUE_H),
+                       bx("stripe_line", -1, 1, 1.5, 1.515, -1.6, .45, WHITE_H, mode="seam", blend=.02),
+                       xbox("hatch", -1.2, 1.2, 1.0, 1.42, -.45, .25, "#1d5d9e", .3, mode="seam", blend=.02)]),
+           grp("pod_stripe", [ball("o", [0, 1.55, .12], [1.65, 1.58, 1.93], WHITE_H), ball("i", [0, 1.55, .12], [1.56, 1.49, 1.84], WHITE_H, mode="sub"),
+                              slab("b", -2, 2, 1.3, 1.42, -.7, .5, WHITE_H)]),
+           bx("deck", -.46, .46, 2.06, 2.42, -.75, .46, WHITE_H, round=.45),
+           bx("cowl_top", -.3, .3, 2.36, 2.56, -.35, .35, WHITE_H, round=.5),
+           *[bx(f"louvre{i}", .42, .6, 2.14, 2.34, z, z+.05, DARK_H, mode="sub") for i, z in enumerate((-.62, -.5, -.38, -.26))],
+           *[bx(f"louvre_l{i}", -.6, -.42, 2.14, 2.34, z, z+.05, DARK_H, mode="sub") for i, z in enumerate((-.62, -.5, -.38, -.26))],
+           tubex("tank", -.02, .02, .01, .0, GREY_H) if False else cylz("turbine", -1.12, -.6, .24, GREY_H, y=2.23, round=.2),
+           ringz("turbine_band", -1.0, -.92, .265, .2, DARK_H, y=2.23),
+           path("exhaust", [(.14, 2.23, -1.05), (.3, 2.27, -1.28), (.34, 2.32, -1.42)], .085, DARK_H),
+           path("exhaust_l", [(-.14, 2.23, -1.05), (-.3, 2.27, -1.28), (-.34, 2.32, -1.42)], .085, DARK_H)]
+    # mast and swashplate
+    al += [cyly("mast_base", 2.44, 2.68, .14, DARK_H, z=.0, round=.2), cyly("mast", 2.5, 3.08, .075, GREY_H), cyly("swash", 2.72, 2.8, .2, GREY_H, round=.3), cyly("swash2", 2.79, 2.85, .15, DARK_H, round=.3),
+           rod("link_a", (.17, 2.82, 0), (.07, 3.07, .14), .022, GREY_H), rod("link_b", (-.17, 2.82, 0), (-.07, 3.07, -.14), .022, GREY_H),
+           rod("strut_a", (.3, 2.45, -.25), (.04, 2.72, 0), .03, DARK_H), rod("strut_b", (-.3, 2.45, -.25), (-.04, 2.72, 0), .03, DARK_H),
+           rod("strut_c", (0, 2.45, .42), (0, 2.72, .03), .03, DARK_H),
+           ball("beacon", [0, 2.6, -.62], [.14, .16, .14], "#e2362c"), rod("beacon_stem", (0, 2.3, -.62), (0, 2.57, -.62), .025, DARK_H)]
+    # tail boom, fins
+    boom = [lathe("boom", [0, 1.85, -3.1], [[.0, -2.12], [.09, -2.07], [.12, -1.8], [.19, -.4], [.29, 1.2], [.38, 2.3]], BLUE_H, rotate=[90, 0, 0])]
+    al += boom + [ringz(f"joint{i}", z-.025, z+.025, r+.015, r-.05, WHITE_H, y=1.85, round=.3) for i, (z, r) in enumerate(((-2.0, .31), (-3.3, .21), (-4.5, .142)))]
+    al += [path("shaft_cover", [(0, 2.23, -1.0), (0, 2.14, -2.0), (0, 2.02, -3.5), (0, 1.96, -4.85)], .05, GREY_H),
+           box("fin", P(0, 2.3, -5.06), [.08, 1.15, .42], BLUE_H, rotate=[-28, 0, 0], round=.3),
+           box("fin_tip", P(0, 2.84, -5.33), [.095, .22, .4], WHITE_H, rotate=[-28, 0, 0], round=.3),
+           box("ventral", P(0, 1.6, -4.98), [.07, .55, .26], BLUE_H, rotate=[35, 0, 0], round=.3),
+           path("tail_skid", [(0, 1.45, -5.02), (0, 1.24, -5.3)], .03, DARK_H),
+           bx("stabiliser", -.95, .95, 1.82, 1.89, -3.85, -3.52, WHITE_H, round=.4),
+           bx("end_plate", .9, .98, 1.66, 2.12, -3.95, -3.48, BLUE_H, round=.4, mirror="x"),
+           cylx("gearbox", -.02, .17, .11, DARK_H, y=2.25, z=-5.0, round=.3)]
+    skids = []
+    for sg in (-1, 1):
+        x = sg*1.05
+        skids.append(path(f"skid{sg}", [(x, .072, -1.05), (x, .072, 1.75), (x, .14, 2.05), (x, .3, 2.25)], .07, GREY_H))
+        skids.append(ball(f"skid_end{sg}", [x, .072, -1.07], [.17, .15, .12], DARK_H))
+    for i, z in enumerate((1.45, -.18)):
+        skids.append(path(f"cross{i}", [(-1.05, .08, z), (-.82, .48, z), (-.55, .74, z), (-.2, .82, z), (.2, .82, z), (.55, .74, z), (.82, .48, z), (1.05, .08, z)], .055, GREY_H))
+    skids += [bx("mount", -.3, .3, .76, .9, -.26, -.1, DARK_H), bx("mount_f", -.22, .22, .72, .84, 1.37, 1.53, DARK_H)]
+    Y = 3.12
+    rotor = [cyly("hub", 3.02, 3.22, .13, DARK_H, round=.25), ball("cap", [0, 3.23, 0], [.2, .14, .2], GREY_H), bx("yoke", -.1, .1, Y-.06, Y+.05, -.55, .55, GREY_H, round=.3),
+             cylx("flybar", -.95, .95, .024, GREY_H, y=3.05), cylx("fly_weight", .82, 1.0, .06, DARK_H, y=3.05, round=.4, mirror="x")]
+    for sg in (-1, 1):
+        a, b = sorted((sg*.5, sg*4.45)); c, d = sorted((sg*4.45, sg*4.8)); e, f = sorted((sg*.35, sg*.75))
+        rotor += [bx(f"blade{sg}", -.15, .15, Y-.045, Y+.035, a, b, DARK_H, round=.5), bx(f"tip{sg}", -.152, .152, Y-.047, Y+.037, c, d, "#f4c025", round=.5),
+                  cylz(f"grip{sg}", e, f, .075, DARK_H, y=Y, round=.3)]
+    tail = [cylx("hub", .14, .31, .075, DARK_H, y=2.25, z=-5.0, round=.3), ball("cap", [.31, 2.25, -5.0], [.08, .11, .11], GREY_H)]
+    for i, sg in enumerate((-1, 1)):
+        a, b = sorted((2.25+sg*.05, 2.25+sg*.52)); c, d = sorted((2.25+sg*.5, 2.25+sg*.66))
+        tail += [bx(f"blade{i}", .215, .27, a, b, -5.075, -4.925, DARK_H, round=.5), bx(f"tip{i}", .213, .272, c, d, -5.077, -4.923, "#f4c025", round=.5)]
+    paint = M("aluminium", "painted", hollow=True)
+    parts = {"main_rotor": {"layers": ["Steel_rotor"], "joint": "spin", "pivot": [0, Y, 0], "axis": [0, 1, 0]},
+             "tail_rotor": {"layers": ["Steel_tail_rotor"], "joint": "spin", "pivot": [.24, 2.25, -5.0], "axis": [1, 0, 0]},
+             "door": {"layers": ["Aluminium_door", "Clear_glass_door"], "joint": "hinge", "pivot": [.86, 1.45, 1.66], "axis": [0, 1, 0]}}
+    tg = tags("helicopter", ["chopper", "whirlybird"], "ground", {"Aluminium": paint, "Clear_glass": M("clear_glass"), "Steel_skids": M("steel"), "Steel_rotor": M("steel"),
+              "Steel_tail_rotor": M("steel"), "Aluminium_door": paint, "Clear_glass_door": M("clear_glass")}, setting=["street"], parts=parts)
+    layers = [L("Aluminium", al, .35, .3), L("Clear_glass", glass, .08, .1), L("Aluminium_door", door, .35, .3), L("Clear_glass_door", door_glass, .08, .1),
+              L("Steel_skids", skids, .35, .5), L("Steel_rotor", rotor, .4, .4), L("Steel_tail_rotor", tail, .4, .4)]
+    about = "Mass: a glass bubble over a round tub, a rear pod with the engine on top, a slim tapered tail boom. Cut: hollow cockpit, door opening, engine louvres. Added: bubble frames, seats, sticks and console, turbine and exhausts, mast with swashplate and links, two-blade rotor with flybar, fins, stabiliser, tail rotor, tube skids on arched struts."
+    return about, tg, layers
+
+
+def arc3(n, f, t0, t1, k, r, c):
+    pts = [f(t0+(t1-t0)*i/k) for i in range(k+1)]
+    return path(n, pts, r, c)
+
+# ====================================================================== PAINT CAN
+TIN, TIN_L, TIN_D, TIN_IN = "#c9d0d6", "#eef2f5", "#868f98", "#a9b2ba"
+@design("paint_can", "c02")
+def paint_can():
+    R, H = .082, .188
+    can = [cyly("wall", .004, H-.004, R, TIN, round=.03),
+           cyly("inside", .009, H+.1, R-.0055, TIN_IN, mode="sub"),
+           tubey("foot_rim", 0, .012, R+.0035, R-.004, TIN_L, round=.6),
+           tubey("top_roll", H-.01, H+.002, R+.0035, R-.007, TIN_L, round=.6),
+           # the lid's seat: a ledge with a channel and an inner lip
+           tubey("ledge", H-.019, H-.008, R-.004, R-.019, TIN, round=.2),
+           tubey("lip", H-.014, H-.002, R-.0155, R-.0195, TIN_L, round=.5),
+           tubey("bead_lo", .028, .034, R+.0016, R-.003, TIN, round=.9), tubey("bead_lo2", .038, .044, R+.0016, R-.003, TIN, round=.9),
+           bx("body_seam", -.0042, .0042, .012, H-.012, -R-.0018, -R+.004, TIN_L, round=.2),
+           bx("seam_line", .0058, .0076, .012, H-.012, -.1, -R+.0022, TIN_D, mode="sub")]
+    for sg in (-1, 1):
+        can += [cylx(f"ear{sg}", *sorted((sg*(R-.001), sg*(R+.0065))), .0135, TIN_L, y=.148, round=.3),
+                cylx(f"rivet{sg}", *sorted((sg*(R+.005), sg*(R+.012))), .0055, TIN_D, y=.148, round=.5)]
+    rb, phi = R+.0125, 70
+    pt = lambda t: (rb*cs(t), .148-rb*sn(t)*cs(phi), rb*sn(t)*sn(phi))
+    can += [arc3("bail", pt, 0, 180, 24, .0028, TIN_D),
+            path("grip", [pt(t) for t in (72, 81, 90, 99, 108)], .0075, "#8a5a32") ]
+    # a paper label with a blob of the colour on it
+    lab = [tubey("band", .055, .128, R+.0014, R-.002, "#2f7fd4", round=.1),
+           tubey("edge_lo", .055, .062, R+.0018, R-.002, "#f4f2ea", round=.2), tubey("edge_hi", .121, .128, R+.0018, R-.002, "#f4f2ea", round=.2),
+           bx("gap", -.011, .011, .04, .15, -R-.02, -R+.02, TIN, mode="sub")]
+    lab += [grp("drop", [grp("form", [cylz("round", R-.012, R+.02, .019, "#f4f2ea", y=.085), box("tip", [0, .0984, R+.004], [.019, .019, .032], "#f4f2ea", rotate=[0, 0, 45])]),
+                         grp("skin", [cyly("o", 0, .2, R+.0029, "#f4f2ea"), cyly("i", -.1, .3, R, "#f4f2ea", mode="sub")], mode="intersect")])]
+    # the lid, standing on its edge and leaning on the can
+    r = R-.008
+    lid_k = [cyly("disc", -.0028, .0028, r, TIN, round=.2),
+             tubey("flange", -.011, .001, r, r-.006, TIN_L, round=.3),
+             tubey("rim", .0005, .006, r+.002, r-.009, TIN_L, round=.6),
+             cyly("panel", 0, .0058, r-.022, TIN, round=.6),
+             tubey("panel_ring", .002, .0075, r-.034, r-.043, TIN_L, round=.8),
+             cyly("centre", .002, .0072, .011, TIN, round=.6)]
+    a = 70
+    foot = R+.0035+r*cs(a)+.0065
+    lid = grp("lid", lid_k, at=P(foot-r*cs(a)+.0, r*sn(a)+.0055*cs(a)-.0014, .0), rotate=[0, 0, -a])
+    lid = grp("lid_turn", [lid], rotate=[0, 38, 0])
+    about = "Mass: a hollow tin with rolled rims. Cut: the open inside, the body seam. Added: lid seat with its channel and inner lip, pressed beads, two ears with rivets, a wire bail hanging to the front with a wood grip, a paper label with a splash of the colour, and the pressed lid leaning against the side."
+    tg = tags("paint_can", ["paint", "paint tin", "tin of paint"], "ground", {"Steel": M("steel"), "Steel_lid": M("steel"), "Paper_label": M("paper")},
+              setting=["workshop"], parts={"lid": {"layers": ["Steel_lid"], "joint": "loose"}}, sockets={"paint": {"for": "dye", "at": [0, .155, 0], "size": .14}})
+    return about, tg, [L("Steel", can, .3, .6), L("Paper_label", lab, .7), L("Steel_lid", [lid], .3, .6)]
+
+# ====================================================================== PIANO
+WD, WD_L, WD_D = "#7a3a22", "#8f4a2c", "#4e2314"
+@design("piano", "c02")
+def piano():
+    lum, lid, klid, white, black, brass = [], [], [], [], [], []
+    # case: two cheeks, back, shelves
+    lum += [bx("side", .682, .735, .06, 1.19, -.31, -.01, WD, round=.08, mirror="x"),
+            bx("back", -.7, .7, .08, 1.19, -.31, -.275, WD_D),
+            bx("top_rail", -.7, .7, 1.145, 1.19, -.29, -.045, WD_D),
+            bx("plinth", -.7, .7, .06, .17, -.29, -.015, WD, round=.08),
+            bx("plinth_lip", -.688, .688, .168, .188, -.05, -.005, WD_L, round=.4),
+            # upper front panel with three raised fields
+            bx("upper", -.69, .69, .8, 1.15, -.08, -.045, WD),
+            bx("upper_cornice", -.69, .69, 1.125, 1.16, -.06, -.02, WD_L, round=.4),
+            *[bx(f"frame_u{i}", x-w/2, x+w/2, .93, 1.105, -.05, -.03, WD_L, round=.15) for i, (x, w) in enumerate(((-.465, .34), (0, .5), (.465, .34)))],
+            *[bx(f"field_u{i}", x-w/2+.022, x+w/2-.022, .952, 1.083, -.04, -.01, WD_D, mode="sub", round=.1) for i, (x, w) in enumerate(((-.465, .34), (0, .5), (.465, .34)))],
+            *[bx(f"inlay{i}", x-w/2+.05, x+w/2-.05, .975, 1.06, -.05, -.031, WD, round=.3) for i, (x, w) in enumerate(((-.465, .34), (0, .5), (.465, .34)))],
+            # music desk
+            bx("desk_ledge", -.34, .34, .883, .903, -.05, .012, WD_L, round=.3), bx("desk_lip", -.34, .34, .9, .92, -.002, .014, WD_L, round=.4),
+            # lower front panel
+            bx("lower", -.69, .69, .17, .66, -.085, -.05, WD),
+            *[bx(f"frame_l{i}", x-.29, x+.29, .24, .59, -.055, -.033, WD_L, round=.1) for i, x in enumerate((-.34, .34))],
+            *[bx(f"field_l{i}", x-.262, x+.262, .268, .562, -.042, -.012, WD_D, mode="sub", round=.05) for i, x in enumerate((-.34, .34))],
+            *[bx(f"raised{i}", x-.215, x+.215, .315, .515, -.052, -.037, WD, round=.35) for i, x in enumerate((-.34, .34))]]
+    lum += [bx(f"post{i}", x-.035, x+.035, .1, 1.17, -.325, -.3, WD, round=.15) for i, x in enumerate((-.62, -.21, .21, .62))]
+    lum += [bx(f"beam{i}", -.7, .7, y-.035, y+.035, -.32, -.3, WD, round=.15) for i, y in enumerate((.2, 1.1))]
+    lum += [bx("hand_grip", .3, .5, .72, .76, -.35, -.3, WD_D, round=.4, mirror="x")]
+    # keyboard: bed, cheek blocks, key slip
+    lum += [bx("key_bed", -.735, .735, .64, .708, -.07, .315, WD, round=.08),
+            bx("bed_lip", -.62, .62, .622, .65, .27, .3, WD_D, round=.4),
+            bx("key_slip", -.66, .66, .69, .732, .303, .338, WD_L, round=.35),
+            bx("cheek", .645, .735, .7, .79, -.06, .34, WD, round=.18, mirror="x"),
+            cylx("cheek_roll", .645, .735, .028, WD_L, y=.775, z=.305, round=.25, mirror="x"),
+            bx("name_rail", -.66, .66, .708, .76, -.05, .118, WD_D, round=.1),
+            bx("felt", -.645, .645, .752, .766, .098, .128, "#a4262c", round=.3)]
+    # legs on toe blocks, casters
+    for sg in (-1, 1):
+        x = sg*.69
+        lum += [lathe(f"leg{sg}", [x, .385, .255], [[.035, -.27], [.044, -.23], [.026, -.19], [.03, -.08], [.042, .08], [.048, .16], [.03, .2], [.042, .235], [.04, .27]], WD_L),
+                bx(f"leg_top{sg}", x-.042, x+.042, .59, .66, .21, .3, WD, round=.15), bx(f"leg_foot{sg}", x-.04, x+.04, .09, .14, .213, .297, WD, round=.2),
+                bx(f"toe{sg}", x-.046, x+.046, .04, .11, -.29, .34, WD, round=.3),
+                cylx(f"roller_f{sg}", x-.022, x+.022, .028, WD_D, y=.028, z=.28, round=.3), cylx(f"roller_b{sg}", x-.022, x+.022, .028, WD_D, y=.028, z=-.23, round=.3)]
+    # keys: 36 white, black in twos and threes
+    n, p = 36, .0358
+    x0 = -p*(n-1)/2
+    white += [bx("key_base", x0-p/2, -x0+p/2, .708, .72, .12, .292, "#cfcabd"),
+              box("white_key", P(0, .7325, .216), [p-.0042, .027, .17], "#f6f3e8", round=.12, repeat=lin(n, 1, 1, p, 0, 0))]
+    for i in range(n-1):
+        if i % 7 in (0, 1, 3, 4, 5):
+            x = x0+p*i+p/2
+            black.append(bx(f"black{i}", x-.0105, x+.0105, .742, .776, .122, .226, "#17171b", round=.22))
+    black += [bx("black_rail", x0-p/2, -x0+p/2, .718, .752, .115, .128, "#17171b")]
+    # fall board, folded open, leaning back
+    klid += [grp("fall", [bx("board", -.643, .643, 0, .12, -.012, .012, WD, round=.3), bx("lip", -.643, .643, .1, .125, -.012, .03, WD_L, round=.4),
+                          bx("line", -.6, .6, .02, .08, .006, .03, WD_D, mode="seam", blend=.006)], at=[0, .758, .085], rotate=[-24, 0, 0])]
+    lid += [bx("top", -.75, .75, 1.188, 1.22, -.325, .005, WD, round=.25), bx("top_under", -.73, .73, 1.17, 1.19, -.29, -.02, WD_D, round=.3),
+            bx("top_split", -.76, .76, 1.205, 1.24, -.165, -.158, WD_D, mode="seam", blend=.006)]
+    # pedals
+    lum += [bx("pedal_box", -.17, .17, .075, .165, -.05, -.005, WD_D, round=.2)]
+    for i, x in enumerate((-.1, 0, .1)):
+        brass += [path(f"pedal{i}", [(x, .12, -.02), (x, .095, .05), (x, .082, .1)], .012, "#e2b350"),
+                  bx(f"toe_plate{i}", x-.022, x+.022, .068, .092, .08, .165, "#e2b350", round=.6)]
+    brass += [cylz(f"lock", .334, .342, .012, "#e2b350", x=0, y=.71, round=.3)]
+    parts = {"key_lid": {"layers": ["Lumber_key_lid"], "joint": "hinge", "pivot": [0, .758, .085], "axis": [1, 0, 0]},
+             "top_lid": {"layers": ["Lumber_lid"], "joint": "hinge", "pivot": [0, 1.19, -.31], "axis": [1, 0, 0]}}
+    tg = tags("piano", ["upright piano", "keyboard"], "ground", {"Lumber": M("lumber", "lacquered"), "Plastic_keys_white": M("plastic"), "Ebony_keys_black": M("ebony"),
+              "Lumber_lid": M("lumber", "lacquered"), "Lumber_key_lid": M("lumber", "lacquered"), "Brass_pedals": M("brass")}, setting=["home", "school", "theatre"], parts=parts)
+    about = "Mass: an upright case between two cheeks with a keyboard shelf. Cut: sunk panel fields above and below, lid lines. Added: raised mouldings, music desk, 36 white keys with black keys in twos and threes, key slip, felt strip, cheek rolls, turned legs on toe blocks with rollers, open fall board, overhanging top lid, three brass pedals."
+    return about, tg, [L("Lumber", lum, .45), L("Lumber_lid", lid, .45), L("Lumber_key_lid", klid, .45), L("Plastic_keys_white", white, .3), L("Ebony_keys_black", black, .4), L("Brass_pedals", brass, .3, .8)]
+
+# ====================================================================== SHOWER
+CER, CER_D, CHR, CHR_L, CHR_D, GLS = "#f2f5f6", "#cdd6da", "#c2cbd2", "#eef3f6", "#6f7a84", "#bfe0ee"
+@design("shower", "c02")
+def shower():
+    tray = [bx("base", -.46, .46, 0, .14, -.46, .46, CER, round=.18),
+            bx("well", -.405, .405, .085, .3, -.405, .405, CER, mode="sub", round=.14),
+            ball("fall", [0, .087, 0], [.72, .03, .72], CER_D, mode="sub"),
+            cyly("drain_seat", .06, .2, .058, CER_D, mode="sub"),
+            bx("skirt_line", -.5, .5, .035, .042, -.5, .5, CER_D, mode="seam", blend=.008)]
+    # tiled back and left walls
+    def tiles(n, x0, x1, z0, z1, face):
+        kids = [bx("panel", x0, x1, .08, 2.06, z0, z1, CER, round=.05)]
+        kids += [bx("bed", -.6, .6, y-.004, y+.004, -.6, .6, CER_D, mode="seam", blend=.009) for y in (.44, .71, .98, 1.25, 1.52, 1.79)]
+        for j, t in enumerate((-.235, .0, .235)):
+            kids.append(bx(f"head{j}", t-.004, t+.004, .05, 2.1, -.6, .6, CER_D, mode="seam", blend=.009) if face == "z" else bx(f"head{j}", -.6, .6, .05, 2.1, t-.004, t+.004, CER_D, mode="seam", blend=.009))
+        return grp(n, kids)
+    wall = [tiles("back_wall", -.46, .46, -.46, -.41, "z"), tiles("left_wall", -.46, -.41, -.44, .44, "x")]
+    st = [cyly("drain", .06, .088, .052, CHR, round=.3), *[bx(f"slot{i}", -.035, .035, .08, .12, z-.005, z+.005, CHR_D, mode="sub") for i, z in enumerate((-.022, 0, .022))],
+          bx("cap_back", -.466, .466, 2.05, 2.085, -.47, -.4, CHR, round=.3), bx("cap_left", -.47, -.4, 2.05, 2.085, -.466, .466, CHR, round=.3)]
+    # mixer and riser on the back wall
+    st += [cylz("plate_a", -.412, -.39, .05, CHR_L, x=-.12, y=1.02, round=.3), cylz("plate_b", -.412, -.39, .05, CHR_L, x=.12, y=1.02, round=.3),
+           cylx("mixer", -.17, .17, .033, CHR, y=1.02, z=-.362, round=.3), cylz("neck_a", -.41, -.36, .022, CHR, x=-.12, y=1.02), cylz("neck_b", -.41, -.36, .022, CHR, x=.12, y=1.02),
+           cylx("knob_temp", .165, .23, .042, CHR_L, y=1.02, z=-.362, round=.3), cylx("knob_flow", -.23, -.165, .042, CHR_L, y=1.02, z=-.362, round=.3),
+           path("lever", [(.2, 1.02, -.34), (.2, .97, -.3)], .012, CHR_L), bx("red_dot", .185, .215, 1.055, 1.07, -.372, -.352, "#d9342b", round=.6), bx("blue_dot", -.215, -.185, 1.055, 1.07, -.372, -.352, "#2f6fd8", round=.6),
+           path("riser", [(0, 1.04, -.362), (0, 1.99, -.362), (0, 2.035, -.345), (0, 2.055, -.31), (0, 2.055, -.14), (0, 2.035, -.11), (0, 2.0, -.095)], .019, CHR),
+           cylz("bracket", -.41, -.36, .016, CHR, y=1.82), cylz("bracket_plate", -.412, -.398, .036, CHR_L, y=1.82, round=.3),
+           cyly("joint", 1.955, 2.0, .034, CHR_L, z=-.095, round=.5),
+           lathe("head", [0, 1.935, -.095], [[.135, -.022], [.14, -.01], [.132, .002], [.07, .018], [.03, .03], [0, .032]], CHR_L),
+           cyly("face", 1.9, 1.918, .118, CHR_D, z=-.095, round=.2)]
+    for i, (r, k) in enumerate(((0, 1), (.042, 6), (.084, 12))):
+        st += [cyly(f"nozzle{i}_{j}", 1.89, 1.91, .0095, CHR_L, x=r*cs(360*j/k), z=-.095+r*sn(360*j/k), round=.6) for j in range(k)]
+    # hand shower on a slider, with hose
+    st += [cyly("slider", 1.48, 1.56, .032, CHR_L, z=-.362, round=.3), path("holder", [(0, 1.52, -.36), (.075, 1.53, -.32)], .016, CHR),
+           path("wand", [(.075, 1.46, -.325), (.085, 1.6, -.305), (.09, 1.66, -.29)], .019, CHR_L),
+           ball("wand_head", [.092, 1.69, -.275], [.085, .085, .05], CHR_L), ball("wand_face", [.092, 1.688, -.25], [.06, .06, .016], CHR_D),
+           path("hose", [(.075, 1.46, -.325), (.1, 1.3, -.33), (.16, 1.0, -.33), (.17, .75, -.33), (.14, .62, -.33), (.09, .58, -.335), (.045, .64, -.345), (.035, .82, -.36), (.04, 1.0, -.362)], .0115, CHR_D),
+           bx("shelf", -.41, -.22, 1.2, 1.225, -.41, -.29, CHR, round=.35), path("shelf_rail", [(-.405, 1.265, -.3), (-.235, 1.265, -.3), (-.23, 1.265, -.4)], .009, CHR),
+           path("shelf_post", [(-.235, 1.215, -.3), (-.235, 1.265, -.3)], .008, CHR)]
+    # front frame: posts and header for the door
+    st += [bx("post_r", .42, .46, .12, 2.02, .405, .455, CHR, round=.2), bx("jamb_l", -.462, -.425, .12, 2.02, .405, .455, CHR, round=.2),
+           bx("header", -.462, .46, 1.99, 2.035, .405, .455, CHR, round=.25), bx("threshold", -.44, .44, .128, .152, .41, .45, CHR, round=.3),
+           bx("side_brace", .42, .46, 1.995, 2.03, -.44, .42, CHR, round=.25)]
+    door_st = [bx("rail_l", -.422, -.39, .165, 1.975, .418, .448, CHR_L, round=.25), bx("rail_r", .383, .415, .165, 1.975, .418, .448, CHR_L, round=.25),
+               bx("rail_top", -.41, .4, 1.943, 1.975, .418, .448, CHR_L, round=.25), bx("rail_bot", -.41, .4, .165, .205, .418, .448, CHR_L, round=.25),
+               *[cyly(f"hinge{i}", y-.06, y+.06, .019, CHR_D, x=-.425, z=.458, round=.3) for i, y in enumerate((.42, 1.72))],
+               *[bx(f"leaf{i}", -.425, -.37, y-.045, y+.045, .442, .462, CHR_D, round=.3) for i, y in enumerate((.42, 1.72))],
+               path("handle_out", [(.32, .92, .44), (.32, .93, .5), (.32, 1.27, .5), (.32, 1.28, .44)], .016, CHR_D),
+               path("handle_in", [(.32, .95, .43), (.32, .96, .385), (.32, 1.24, .385), (.32, 1.25, .43)], .013, CHR_D)]
+    glass = [bx("pane", -.395, .388, .195, 1.95, .425, .441, GLS)]
+    parts = {"door": {"layers": ["Clear_glass_door", "Steel_door"], "joint": "hinge", "pivot": [-.425, 1.07, .458], "axis": [0, 1, 0]}}
+    tg = tags("shower", ["douche", "shower cubicle"], "ground", {"Ceramic_tray": M("ceramic"), "Ceramic_wall": M("ceramic"), "Steel_chrome": M("steel"),
+              "Clear_glass_door": M("clear_glass"), "Steel_door": M("steel")}, setting=["home", "bath"], parts=parts, sockets={"head": {"for": "water", "at": [0, 1.89, -.095], "dir": [0, -1, 0], "size": .22}})
+    about = "Mass: a tray and two tiled walls make a corner cubicle. Cut: tray well falling to the drain, grate slots, grout lines. Added: mixer with knobs and lever, riser and arm with a round head and nozzles, hand shower with hose, corner shelf, chrome posts and header, a framed glass door with two hinges and a bar handle."
+    return about, tg, [L("Ceramic_tray", tray, .2), L("Ceramic_wall", wall, .2), L("Steel_chrome", st, .25, .7), L("Steel_door", door_st, .25, .7), L("Clear_glass_door", glass, .08, .1)]
+
+# ====================================================================== SLIDE
+FR_, FR_D, ST_B, YE, YE_D, RD = "#d8352c", "#9c231d", "#2f6fd0", "#ffc928", "#e0a012", "#e2432f"
+@design("playground_slide", "c02")
+def playground_slide():
+    PY, z0, z1 = 1.3, -.72, -.3                      # platform
+    fr, ch = [], []
+    # ladder: two sloping stringers, flat treads
+    foot_z, top_z = -1.37, z0
+    at = lambda t: (foot_z+(top_z-foot_z)*t, .04+(PY-.04)*t)
+    for sg in (-1, 1):
+        x = sg*.25
+        fr += [rod(f"stringer{sg}", (x, .03, foot_z), (x, PY, top_z), .032, FR_, .8),
+               cyly(f"shoe_l{sg}", 0, .045, .06, FR_D, x=x, z=foot_z, round=.4),
+               path(f"hand{sg}", [(x*1.16, .5, at(.36)[0]-.1), (x*1.16, .66, at(.36)[0]-.1), (x*1.16, 1.78, top_z-.08), (x*1.16, 1.93, top_z+.02), (x*1.16, 1.97, top_z+.14), (x*1.16, 1.93, z1-.08), (x*1.16, 1.78, z1), (x*1.16, PY, z1)], .026, YE),
+               path(f"hand_tie{sg}", [(x*1.16, .5, at(.36)[0]-.1), (x, at(.34)[1], at(.34)[0])], .022, YE),
+               # platform legs and side guard
+               rod(f"leg_f{sg}", (sg*.27, PY, z1-.02), (sg*.31, .03, z1+.12), .032, FR_, .8),
+               rod(f"leg_b{sg}", (sg*.27, PY, z0+.03), (sg*.31, .03, z0+.02), .032, FR_, .8),
+               cyly(f"shoe_f{sg}", 0, .045, .06, FR_D, x=sg*.31, z=z1+.12, round=.4), cyly(f"shoe_b{sg}", 0, .045, .06, FR_D, x=sg*.31, z=z0+.02, round=.4),
+               rod(f"brace_side{sg}", (sg*.305, .24, z0+.02), (sg*.28, 1.1, z1+.0), .02, FR_),
+               rod(f"tie_side{sg}", (sg*.305, .3, z0+.02), (sg*.305, .3, z1+.09), .022, FR_),
+               rod(f"guard_top{sg}", (x*1.16, 1.68, z0+.02), (x*1.16, 1.68, z1), .024, FR_),
+               rod(f"guard_mid{sg}", (x*1.16, 1.43, z0+.0), (x*1.16, 1.43, z1), .018, FR_),
+               *[rod(f"bar{sg}{i}", (x*1.16, PY, z), (x*1.16, 1.68, z), .016, FR_) for i, z in enumerate((z0+.09, z0+.19, z0+.29))],
+               rod(f"post{sg}", (x*1.16, PY-.04, z0+.02), (x*1.16, 1.7, z0+.02), .026, FR_)]
+    for i in range(1, 6):
+        z, y = at(i/6)
+        fr += [bx(f"tread{i}", -.255, .255, y-.018, y+.018, z-.075, z+.065, ST_B, round=.3),
+               bx(f"grip{i}", -.21, .21, y+.012, y+.028, z-.03, z-.012, "#1f4f9c", round=.5)]
+    fr += [bx("deck", -.29, .29, PY-.05, PY+.005, z0, z1+.03, ST_B, round=.2),
+           *[bx(f"deck_rib{i}", -.25, .25, PY, PY+.014, z-.012, z+.012, "#1f4f9c", round=.5) for i, z in enumerate((-.63, -.54, -.45, -.36))],
+           rod("cross_front", (-.3, .3, z1+.09), (.3, .3, z1+.09), .022, FR_),
+           rod("cross_back", (-.3, .3, z0+.02), (.3, .3, z0+.02), .022, FR_),
+           rod("x_a", (-.3, .32, z0+.02), (.28, 1.2, z0+.03), .018, FR_), rod("x_b", (.3, .32, z0+.02), (-.28, 1.2, z0+.03), .018, FR_),
+           rod("foot_bar", (-.25, .1, at(.047)[0]), (.25, .1, at(.047)[0]), .022, FR_)]
+    # chute: a smooth path (z, y): lip, long slope, run-out, rounded end
+    key = [(-.32, 1.305), (-.2, 1.29), (-.08, 1.22), (.1, 1.055), (.45, .73), (.72, .5), (.9, .38), (1.06, .325), (1.25, .31), (1.45, .31), (1.53, .295)]
+    for i, ((za, ya), (zb, yb)) in enumerate(zip(key, key[1:])):
+        ln = math.hypot(zb-za, yb-ya); ang = math.degrees(math.atan2(ya-yb, zb-za)); mz, my = (za+zb)/2, (ya+yb)/2
+        ch.append(box(f"bed{i}", P(0, my-.016*cs(ang), mz-.016*sn(ang)), [.44, .034, r4(ln+.02)], YE, rotate=[r4(ang), 0, 0], round=.2))
+        ch += [box(f"wall{s}{i}", P(s*.234, my+.052*cs(ang), mz+.052*sn(ang)), [.04, .17, r4(ln+.025)], RD, rotate=[r4(ang), 0, 0], round=.3) for s in (-1, 1)]
+    for s in (-1, 1):
+        top = [(s*.234, y+.135*cs(math.degrees(math.atan2(ya, 1)) if False else 0), z) for (z, y), ya in zip(key, [0]*len(key))]
+        rim = []
+        for i, (z, y) in enumerate(key):
+            a, b = key[max(0, i-1)], key[min(len(key)-1, i+1)]
+            ang = math.atan2(a[1]-b[1], b[0]-a[0])
+            rim.append((s*.238, y+.137*math.cos(ang), z+.137*math.sin(ang)))
+        ch.append(path(f"rim{s}", rim, .033, RD))
+        ch.append(path(f"rim_end{s}", [rim[-1], (s*.236, .36, 1.6), (s*.234, .29, 1.585)], .032, RD))
+        ch.append(path(f"rim_head{s}", [rim[0], (s*.238, 1.33, -.33)], .033, RD))
+    ch += [cylx("end_roll", -.22, .22, .027, YE, y=.27, z=1.53, round=.3)]
+    # run-out legs
+    for sg in (-1, 1):
+        fr += [rod(f"run_leg{sg}", (sg*.17, .29, 1.24), (sg*.23, .03, 1.26), .028, FR_, .8), cyly(f"run_shoe{sg}", 0, .045, .055, FR_D, x=sg*.23, z=1.26, round=.4),
+               rod(f"mid_leg{sg}", (sg*.19, .72, .47), (sg*.27, .03, .5), .028, FR_, .8), cyly(f"mid_shoe{sg}", 0, .045, .055, FR_D, x=sg*.27, z=.5, round=.4)]
+    fr += [rod("run_tie", (-.2, .17, 1.25), (.2, .17, 1.25), .02, FR_), rod("mid_tie", (-.23, .36, .485), (.23, .36, .485), .022, FR_)]
+    about = "Mass: a ladder, a platform on four splayed legs and one long curved chute. Added: flat treads with grip strips, looped handrails, barred guard sides, cross braces and foot plates, a chute bed between raised walls with a rounded rim, a lip at the platform, a level run-out with rolled end and its own legs."
+    return about, tags("playground_slide", ["slide"], "ground", {"Steel_frame": M("steel", "painted"), "Plastic_chute": M("plastic")}, setting=["garden", "school"]), [L("Steel_frame", fr, .4, .3), L("Plastic_chute", ch, .3)]
+
+# ====================================================================== SANDBOX
+PL, PL2, PL_D, SND, SND_L, SND_D = "#b9773f", "#c7864c", "#7f4d27", "#e2c283", "#edd29a", "#c8a564"
+@design("sandbox", "c02")
+def sandbox():
+    H, T = .72, .065
+    lum, sc = [], []
+    def side(n, rot):
+        k = []
+        for j, (y0, y1, c) in enumerate(((0, .132, PL), (.142, .272, PL2))):
+            k += [bx(f"plank{j}", -H+.02, H-.02, y0, y1, H-T, H, c, round=.14),
+                  bx(f"grain{j}a", -.5+.2*j, .05+.2*j, y0+.04, y0+.047, H-.005, H+.02, PL_D, mode="sub"),
+                  bx(f"grain{j}b", .1-.3*j, .5-.2*j, y0+.087, y0+.094, H-.005, H+.02, PL_D, mode="sub")]
+        return grp(n, k, rotate=[0, rot, 0])
+    lum += [side(f"side{i}", 90*i) for i in range(4)]
+    for i, (sx, sz) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+        lum.append(bx(f"post{i}", *sorted((sx*(H-.085), sx*(H+.012))), 0, .292, *sorted((sz*(H-.085), sz*(H+.012))), PL_D, round=.12))
+        # corner seat: three boards across the corner
+        rot = {(1, 1): 0, (1, -1): 90, (-1, -1): 180, (-1, 1): 270}[(sx, sz)]
+        boards = []
+        for j, (d0, d1) in enumerate(((-.095, .02), (.028, .143), (.151, .262))):
+            boards.append(bx(f"board{j}", -.5, .5, .29, .33, -d1, -d0, PL2 if j % 2 else PL, round=.18))
+        clip = [bx("sq", -.5, .5, 0, .5, -.5, .5, PL_D, mode="intersect")]
+        seat = grp(f"seat{i}", [grp("turn", boards, at=[.645, 0, .645], rotate=[0, 45, 0]),
+                                bx("keep", .25, .748, .2, .4, .25, .748, PL, mode="intersect")], rotate=[0, rot, 0])
+        lum.append(seat)
+        sc += [grp(f"screws{i}", [ball("a", [.66, .331, .45], [.034, .014, .034], "#9aa1a8"), ball("b", [.45, .331, .66], [.034, .014, .034], "#9aa1a8"), ball("c", [.69, .331, .69], [.034, .014, .034], "#9aa1a8"),
+                                  bx("sa", .648, .672, .334, .344, .446, .454, "#565c64"), bx("sb", .446, .454, .334, .344, .648, .672, "#565c64"), bx("sc", .678, .702, .334, .344, .686, .694, "#565c64")], rotate=[0, rot, 0])]
+        sc += [grp(f"nails{i}", [ball(f"n{y}_{x}", [x, y, H+.001], [.03, .03, .012], "#9aa1a8") for y in (.066, .207) for x in (-.6, .6)], rotate=[0, 90*i, 0])]
+    # sand
+    sand = [bx("fill", -H+T-.01, H-T+.01, .01, .18, -H+T-.01, H-T+.01, SND, round=.04),
+            lathe("mound", [-.2, .24, -.17], [[.36, -.08], [.3, -.045], [.2, .02], [.11, .085], [.05, .115], [0, .125]], SND, blend=.04),
+            ball("foot", [-.08, .18, -.22], [.46, .16, .38], SND, blend=.07), ball("shoulder", [-.33, .2, -.05], [.3, .17, .34], SND_L, blend=.07),
+            ball("heap", [.3, .17, -.3], [.38, .11, .3], SND_L, blend=.06), ball("drift", [-.45, .17, .34], [.46, .08, .3], SND_L, blend=.05),
+            ball("drift2", [.45, .17, .12], [.3, .08, .44], SND, blend=.05), ball("drift3", [-.1, .17, .34], [.4, .06, .22], SND, blend=.05),
+            ball("dip", [.14, .22, .12], [.36, .11, .3], SND_D, mode="sub", blend=.06),
+            ball("lump_a", [.02, .185, .02], [.09, .05, .08], SND_L, blend=.02), ball("lump_b", [-.3, .182, .48], [.08, .04, .07], SND, blend=.02),
+            ball("lump_c", [.4, .19, .38], [.11, .06, .1], SND_L, blend=.025)]
+    for i in range(5):
+        sand.append(path(f"furrow{i}", [(.0+.06*i, .181, .5), (.08+.06*i, .181, .38), (.22+.06*i, .181, .31), (.32+.06*i, .181, .3)], .013, SND_D, mode="sub", blend=.012))
+    about = "Mass: a square frame of two courses of thick planks with a gap between. Cut: grain grooves; a hollow and a raked patch in the sand. Added: corner posts, three-board corner seats with screws, side nails, a bed of sand with a soft mound and drifts."
+    tg = tags("sandbox", ["sand box", "sand pit", "sandpit"], "ground", {"Lumber": M("lumber"), "Sand": M("sand"), "Steel_screws": M("steel")}, setting=["garden", "school"])
+    return about, tg, [L("Lumber", lum, .75), L("Sand", sand, .95), L("Steel_screws", sc, .35, .6)]
+
+# ====================================================================== LIGHT SWITCH
+PW, PW_R, PW_S, SCR = "#f4f2ec", "#fbfaf6", "#b9b6ae", "#c3c9cf"
+@design("light_switch", "c02")
+def light_switch():
+    # built ten times larger, then shrunk; back of the plate at z = -0.011 as before, y from 0 to 0.12
+    def small(n, kids, **k): return grp(n, kids, size=.1, **k)
+    plate = [bx("plate", -.39, .39, 0, 1.2, -.11, -.005, PW, round=.06),
+             box("bev_r", [.39, .6, -.005], [.085, 1.4, .085], PW, rotate=[0, 45, 0], mode="sub"), box("bev_l", [-.39, .6, -.005], [.085, 1.4, .085], PW, rotate=[0, 45, 0], mode="sub"),
+             box("bev_t", [0, 1.2, -.005], [1, .085, .085], PW, rotate=[45, 0, 0], mode="sub"), box("bev_b", [0, 0, -.005], [1, .085, .085], PW, rotate=[45, 0, 0], mode="sub"),
+             bx("boss", -.185, .185, .34, .86, -.03, .022, PW_R, round=.12),
+             bx("opening", -.14, .14, .385, .815, -.06, .2, PW_S, mode="sub"),
+             grp("panel_line", [bx("p", -.29, .29, .075, 1.125, -.06, .1, PW_S, round=.04)], mode="seam", blend=.018),
+             cylz("seat_t", -.028, .1, .068, PW_S, y=1.01, mode="sub"), cylz("seat_b", -.028, .1, .068, PW_S, y=.19, mode="sub")]
+    rocker = [grp("rock", [bx("body", -.122, .122, -.197, .197, -.05, .048, PW_R, round=.14),
+                           box("dip", [0, .1, .11], [.3, .2, .12], PW_R, mode="sub", round=.9),
+                           bx("ridge", -.075, .075, -.135, -.11, .04, .062, PW_S, round=.6)], at=[0, .6, -.005], rotate=[9, 0, 0]),
+              cylx("pin", -.15, .15, .03, PW_S, y=.6, z=-.035)]
+    screws = []
+    for nm, y, a in (("t", 1.01, 20), ("b", .19, -35)):
+        screws.append(grp(f"screw_{nm}", [ball("head", [0, 0, -.004], [.118, .118, .052], SCR), cylz("shank", -.05, -.005, .04, SCR),
+                                          box("slot", [0, 0, .03], [.14, .022, .045], "#5b626a", mode="sub")], at=[0, y, -.01], rotate=[0, 0, a]))
+    parts = {"rocker": {"layers": ["Plastic_rocker"], "joint": "hinge", "pivot": [0, .06, -.0005], "axis": [1, 0, 0]}}
+    tg = tags("light_switch", ["switch", "lamp switch"], "wall", {"Plastic": M("plastic"), "Plastic_rocker": M("plastic"), "Steel_screws": M("steel")}, setting=["home"], parts=parts)
+    about = "Mass: a thin plate with chamfered edges and a raised collar. Cut: the rocker opening, a pressed border line, two screw seats. Added: a tilted rocker with a thumb dip and grip ridge standing clear of the opening by a shadow gap, two slotted screw heads."
+    return about, tg, [L("Plastic", [small("plate", plate)], .35), L("Plastic_rocker", [small("rocker", rocker)], .3), L("Steel_screws", [small("screws", screws)], .3, .7)]
+
+
 def write(t, c):
     about, tg, layers = FUN[t][c]()
     d = ROOT / DIRS[t] / "candidates"; d.mkdir(exist_ok=True)

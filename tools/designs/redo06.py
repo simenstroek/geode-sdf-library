@@ -25,6 +25,11 @@ def up(x, f):
         if k in y: y[k] = round(y[k]*f, 5)
     for k in ("points", "profile"):
         if k in y: y[k] = [m(p) for p in y[k]]
+    if "repeat" in y and y["repeat"]:
+        r = dict(y["repeat"])
+        if "steps" in r: r["steps"] = m(r["steps"])
+        if "radius" in r: r["radius"] = round(r["radius"]*f, 5)
+        y["repeat"] = r
     if "children" in y: y["children"] = up(y["children"], f)
     return y
 def spl(n, pts, c, **k): return {"name": n, "points": [P(*p) for p in pts], "curvature": 1, "spline_behavior": "smooth", "color": c, "blend": k.pop("blend", 0), **k}
@@ -267,7 +272,7 @@ def hull_lathe(n, off, c, y0=None, y1=None):
     if y1 is not None: pts = pts+[(hr(y1)+off, y1)]
     return lathe(n, [0, 0, 0], [[r4(r), r4(y)] for r, y in pts], c)
 
-@design("vehicles/props/vehicles/rocket", "c02")
+@design("vehicles/props/vehicles/rocket", "c03")
 def rocket():
     steel = [lathe("hull", [0, 0, 0], [[r4(r), r4(y)] for r, y in HULL], RW),
              grp("seams", [cyl("s", [0, y, 0], 1.2, .14, RS, round=0) for y in (2.3, 4.1)], mode="seam", blend=.022, chamfer=True),
@@ -548,6 +553,284 @@ def oak():
     about = ("Mass: a stout flaring trunk that splits into eight limbs and forks; crown of many leaf masses of different sizes, each a core, tufts and pointed leaves, with gaps between. "
              "Cut: bark furrows and a knot hole. Added: seven crooked roots.")
     return about, tg, [L("Wood", up(wood, .93), .95), L("Leaf", up(leaf, .93), .85)]
+
+
+# ============================================================ ROCK
+def facet(n, c, yaw, pitch, dist, col, blend=.025, size=3.0, mode="sub"):
+    """Cuts away everything beyond the plane at `dist` from c towards (yaw, pitch from up)."""
+    return grp(n, [grp("t", [box("b", [0, dist+size/2, 0], [size, size, size], col)], rotate=[pitch, 0, 0])], at=P(*c), rotate=[0, yaw, 0], mode=mode, blend=blend)
+
+@design("everyday/props/nature/rock", "c03")
+def rock():
+    C = (0, .46, 0)
+    st = [ball("core", [0, .48, 0], [1.66, 1.12, 1.34], "#b0ab9f"), ball("shoulder", [-.34, .56, -.08], [.96, .98, 1.0], "#b0ab9f", blend=.06),
+          ball("nose", [.46, .34, .16], [.90, .72, .96], "#b0ab9f", blend=.06)]
+    cols = ["#bdb8aa", "#a6a196", "#c6c1b4", "#9c978c", "#b3aea2", "#aba69a"]
+    cuts = [(5, 8, .51), (20, 52, .50), (-32, 68, .60), (68, 60, .66), (98, 88, .72), (142, 55, .58), (180, 82, .57), (222, 58, .60), (268, 90, .73), (300, 48, .56),
+            (335, 92, .66), (40, 100, .66), (118, 30, .53), (250, 25, .52), (0, 180, .46), (62, 128, .55), (195, 122, .55), (312, 122, .55), (160, 100, .66), (355, 34, .56)]
+    for i, (yaw, pitch, d) in enumerate(cuts):
+        st.append(facet(f"face{i}", C, yaw, pitch, d, cols[i % len(cols)], blend=.018 if i % 3 else .035))
+    for i, (yaw, pitch, d) in enumerate(((14, 40, .57), (80, 76, .73), (330, 70, .66), (115, 66, .70), (240, 74, .68), (2, 66, .66), (200, 45, .62), (290, 80, .73), (50, 70, .66), (165, 62, .65))):
+        st.append(facet(f"small{i}", C, yaw, pitch, d, cols[(i+2) % len(cols)], blend=.012))
+    # one deep jagged crack: points found on the surface of the cut boulder, joined by a tapering sharp-cornered groove
+    blobs = [((0, .48, 0), (.83, .56, .67)), ((-.34, .56, -.08), (.48, .49, .50)), ((.46, .34, .16), (.45, .36, .48))]
+    planes = []
+    for g in st:
+        if g["name"].startswith(("face", "small")):
+            yaw = g["rotate"][1]; t = g["children"][0]; pitch = t["rotate"][0]
+            nv = (sn(yaw)*sn(pitch), cs(pitch), cs(yaw)*sn(pitch))
+            planes.append((nv, t["children"][0]["at"][1]-t["children"][0]["size"][1]/2))
+    def surf(yaw, pitch):
+        d = (sn(yaw)*sn(pitch), cs(pitch), cs(yaw)*sn(pitch))
+        lim = min([dist/sum(a*b for a, b in zip(nv, d)) for nv, dist in planes if sum(a*b for a, b in zip(nv, d)) > .05] or [2])
+        q = min(lim, 1.6)
+        while q > .1 and not any(sum(((C[i]+d[i]*q-c[i])/h[i])**2 for i in range(3)) <= 1 for c, h in blobs): q -= .005
+        return [C[i]+d[i]*(q+.004) for i in range(3)]
+    rnd = random.Random(21)
+    for i in range(22):                      # rough breaks: small tilted flats all over, clear of the crack
+        yaw = 360*i/22*3.0+rnd.uniform(-8, 8); pitch = 22+88*((i*7) % 22)/21+rnd.uniform(-5, 5)
+        if -30 < (yaw+180) % 360-180 < 45 and pitch < 95: continue
+        ny_, np_ = yaw+rnd.uniform(-7, 7), pitch+rnd.uniform(-7, 7)
+        nv = (sn(ny_)*sn(np_), cs(np_), cs(ny_)*sn(np_))
+        far = max(sum(nv[k]*(q_[k]-C[k]) for k in range(3)) for q_ in [surf(yaw+a_, pitch+b_) for a_ in (-20, 0, 20) for b_ in (-20, 0, 20)])
+        st.append(facet(f"rough{i}", C, ny_, np_, far-rnd.uniform(.02, .04), cols[i % len(cols)], blend=.008))
+    def crack(n, path, r0, r1):
+        pts = []
+        for i, (yaw, pitch) in enumerate(path):
+            r = r0+(r1-r0)*i/(len(path)-1)
+            pts.append((*surf(yaw, pitch), r))
+        return spl(n, pts, "#57534b", mode="sub", blend=.012) | {"curvature": .15}
+    main_ = [(140, 30), (110, 20), (60, 14), (25, 22), (31, 30), (16, 37), (22, 45), (9, 51), (13, 58), (2, 66), (8, 73), (-2, 80), (1, 88), (-6, 96)]
+    st.append(crack("crack", main_[:8], .019, .034))
+    st.append(crack("crack_low", main_[7:], .034, .0105))
+    st.append(crack("fork", [(16, 37), (2, 40), (-4, 47), (-15, 50), (-20, 56)], .022, .0105))
+    st.append(crack("fork2", [(9, 51), (22, 57), (24, 65), (32, 69)], .02, .0105))
+    tg = meta_tags("rock")
+    about = "Mass: a lumpy boulder of three blended masses. Cut: twenty tilted planes give broad worn faces with soft edges, small chips on the edges, one deep V crack down the front and over the top."
+    return about, tg, [L("Stone", st, .95)]
+
+# ============================================================ BONE
+@design("everyday/props/nature/bone", "c02")
+def bone():
+    B, BL, BD_ = "#ecddb4", "#ecddb4", "#d2ba86"
+    y = .030
+    sh = [spl("shaft", [(-.112, y, .000, .027), (-.085, y, .001, .0205), (-.045, y, .007, .0165), (0, y, .010, .0158), (.045, y, .007, .017), (.085, y, .001, .021), (.112, y, 0, .028)], B)]
+    for s, k in ((-1, 1.0), (1, 1.04)):
+        sh += [ball(f"lobe_a{s}", [s*.128, y, .024*k], [.056*k, .058*k, .056*k], BL, blend=.016),
+               ball(f"lobe_b{s}", [s*.124, y, -.021], [.050, .052, .048], BL, blend=.016),
+               ball(f"neck{s}", [s*.105, y, .003], [.048, .048, .056], B, blend=.022),
+               ball(f"notch{s}", [s*.160, y, .002], [.022, .06, .016], BD_, mode="sub", blend=.012)]
+    sh += [spl("line", [(-.06, y+.0215, .012, .01), (-.01, y+.0205, .017, .01), (.04, y+.022, .012, .01)], BD_, mode="sub", blend=.006) | {"points": [[-.06, y+.028, .012, .01], [-.01, y+.0262, .016, .01], [.045, y+.028, .012, .01]]},
+           ball("pore", [.06, y+.021, -.004], [.012, .008, .008], BD_, mode="sub", blend=.003)]
+    tg = meta_tags("bone")
+    about = "Mass: one piece: a slightly bowed shaft, waisted in the middle, flowing into two rounded knobs at each end. Cut: the notch between the knobs, a fine shaft line and a pore."
+    return about, tg, [L("Bone", sh, .55)]
+
+# ============================================================ BRANCH
+def leaf(n, col, dark, size=1.0):
+    """An oak leaf along +Z from its stalk at 0, lying flat, about .27 long."""
+    k = [ball("blade", [0, 0, .145], [.085, .024, .21], col)]
+    for i, (z, x, ln, w, a) in enumerate(((.085, .045, .085, .042, 52), (.145, .06, .105, .052, 46), (.205, .046, .085, .044, 38))):
+        k.append(ball(f"lobe{i}", [x, 0, z], [w, .022, ln], col, rotate=[0, a, 0], mirror="x", blend=.008))
+    k += [ball("tip", [0, 0, .255], [.052, .022, .065], col, blend=.01),
+          rod("stalk", (0, 0, -.02), (0, .002, .07), .011, "#6e7a2a", .9), rod("mid", (0, .006, .05), (0, .01, .24), .0075, "#9cc05a", .9)]
+    for i, z in enumerate((.085, .14, .19)):
+        k.append(box(f"vein{i}", [.033, .013, z+.025], [.008, .012, .085], dark, rotate=[0, 52, 0], mirror="x", mode="sub"))
+    return k
+
+@design("everyday/props/nature/branch", "c02")
+def branch():
+    BK, BK_D, BK_L, PALE = "#76533a", "#4c3422", "#8d6a4a", "#e0bd84"
+    main = [(-.74, .072, .02, .078), (-.5, .07, -.015, .064), (-.28, .062, .035, .056), (-.05, .056, .01, .05), (.17, .05, -.055, .042), (.40, .04, -.03, .033), (.60, .032, .03, .024), (.74, .028, .04, .018)]
+    forks = [
+        [(-.30, .062, .03, .045), (-.14, .065, .19, .033), (.04, .09, .25, .025), (.2, .10, .40, .016)],
+        [(-.04, .058, .0, .04), (.08, .10, -.19, .03), (.27, .14, -.26, .022), (.43, .15, -.40, .014)],
+        [(.20, .05, -.055, .032), (.34, .07, .10, .023), (.50, .09, .18, .015)],
+        [(.04, .09, .25, .018), (.02, .11, .38, .012)],
+        [(.27, .14, -.26, .016), (.44, .14, -.21, .011)],
+        [(-.5, .08, -.015, .035), (-.47, .13, -.07, .024), (-.40, .16, -.09, .018)],
+    ]
+    w = [grp("limb", [spl("main", main, BK), plane("saw", (-.73, .07, .02), (-1, 0, .06), PALE, big=4)])]
+    w += [spl(f"fork{i}", f, BK, blend=.022) for i, f in enumerate(forks)]
+    # bark ridges and furrows along the top and sides
+    rnd = random.Random(2)
+    for i, ang in enumerate((-70, -25, 15, 55, 100, -110)):
+        pts = []
+        t0 = rnd.randint(0, 1)
+        for j in range(t0, t0+5):
+            x, y, z, r = main[j]
+            a = ang+rnd.uniform(-14, 14)
+            q = r+.004
+            if j == 0: x += .03
+            pts.append((x, y+(q+.003)*cs(a), z+(q+.003)*sn(a), .0102))
+        w.append(spl(f"furrow{i}", pts, BK_D, mode="sub", blend=.006))
+    for i, (x, y, z) in enumerate(((-.40, .125, .0), (.10, .097, -.03))):
+        w.append(grp(f"knot{i}", [ball("k", [x, y, z], [.085, .04, .064], BK_L), ball("h", [x, y+.022, z], [.038, .022, .028], BK_D, mode="sub")]))
+    w.append(grp("stub", [rod("s", (-.18, .08, .02), (-.22, .15, .07), .024, BK, .2), rod("face", (-.212, .136, .06), (-.226, .161, .078), .017, PALE, .1)]))
+    # the sawn end: pale face with rings
+    end = [cyl("face", [-.732, .07, .02], .068, .018, PALE, axis="x", round=.1)]
+    for i, r in enumerate((.052, .034, .017)):
+        end.append(grp(f"ring{i}", [cyl("o", [-.745, .07, .024], r, .012, "#a97a45", axis="x"), cyl("i", [-.745, .07, .024], r-.007, .04, "#a97a45", axis="x", mode="sub")], mode="sub"))
+    end.append(box("split", [-.745, .10, .028], [.016, .06, .007], "#7a5530", rotate=[18, 0, 0], mode="sub"))
+    w.append(grp("cut_end", end))
+    G = ["#4f8f2e", "#63a238", "#78b443", "#598f2a"]
+    spots = [  # stalk point, yaw, pitch, size
+        ((.2, .10, .40), 35, -6, 1.1), ((.02, .11, .38), -28, -8, .95), ((.43, .15, -.40), 135, -8, 1.05), ((.44, .14, -.21), 75, -10, .9),
+        ((.50, .09, .18), 40, -6, .95), ((.74, .028, .04), 92, 0, 1.15), ((-.40, .16, -.09), 120, -14, .85), ((.2, .10, .40), 100, -8, .8), ((.43, .15, -.40), 75, -10, .8), ((.50, .09, .18), -12, -6, .85), ((.04, .09, .25), -65, -6, .75)]
+    leaves = []
+    for i, (p, yaw, pitch, s) in enumerate(spots):
+        g = grp(f"leaf{i}", up(leaf("l", G[i % 4], "#3f6f20"), s), at=P(*p), rotate=[pitch*-1 if False else r4(-pitch*.0+(8 if p[1] > .08 else -2)), yaw, r4(rnd.uniform(-14, 14))])
+        leaves.append(g)
+    tg = meta_tags("branch")
+    about = ("Mass: a crooked tapering limb lying on the ground with forks and twigs. Cut: sawn end with growth rings and a split, bark furrows, knot holes. "
+             "Added: a broken stub and eight lobed oak leaves with raised mid ribs.")
+    return about, tg, [L("Wood", [grp("turn", w, rotate=[0, 180, 0])], .9), L("Leaf", [grp("turn", leaves, rotate=[0, 180, 0])], .7)]
+
+# ============================================================ POPCORN
+@design("food/props/food/popcorn", "c02")
+def popcorn():
+    WHITE, RED_, RED_D = "#f6f1e6", "#d8362f", "#b02620"
+    H, R0, R1 = .165, .058, .083
+    rr = lambda y: R0+(R1-R0)*y/H
+    def shell(n, off, col): return lathe(n, [0, 0, 0], [[r4(rr(0)+off-.003), 0], [r4(rr(.006)+off), .006], [r4(rr(H)+off), H]], col)
+    bore = lambda col: lathe("bore", [0, 0, 0], [[r4(rr(.012)-.005), .012], [r4(rr(H)-.005), H], [r4(rr(H)-.004), H+.02]], col) | {"mode": "sub"}
+    card = [shell("cup", 0, WHITE), bore("#e8e0cc")]
+    card.append(grp("stripes", [shell("s", .0014, RED_), bore(RED_),
+                                grp("wedges", [box("w", [0, .09, 0], [.0205, .2, .05], RED_, repeat=rad(12, .085))], mode="intersect"),
+                                box("top", [0, .074, 0], [.3, .14, .3], RED_, mode="intersect")]))
+    card += [grp("rim", [cyl("o", [0, H, 0], R1+.0055, .012, WHITE, round=.9), cyl("i", [0, H, 0], R1-.0055, .05, WHITE, mode="sub")]),
+             grp("rim_band", [cyl("o", [0, .146, 0], rr(.146)+.0028, .0075, WHITE, round=.5), cyl("i", [0, .146, 0], rr(.146)-.004, .03, WHITE, mode="sub")]),
+             grp("flutes", [box("f", [0, 0, 0], [.0052, .017, .005], WHITE, round=.9, repeat=rad(48, rr(.155)+.001))], at=[0, .154, 0]),
+             grp("foot", [cyl("o", [0, .004, 0], R0+.0035, .008, WHITE, round=.6), cyl("i", [0, .004, 0], R0-.008, .02, WHITE, mode="sub")])]
+    rnd = random.Random(8)
+    CR = ["#fff0c2", "#fbe39a", "#fff6d8", "#f7d678"]
+    HULL_ = "#d9982c"
+    shapes = [  # lobes (x, y, z, d) in units of one kernel
+        [(0, 0, 0, .9), (.42, .16, .05, .66), (-.36, .24, .2, .7), (-.05, .38, -.3, .62), (.14, -.22, .4, .55)],
+        [(0, 0, 0, .75), (.46, -.05, -.12, .6), (-.44, .05, -.05, .66), (.05, .42, .12, .72), (-.1, -.1, -.46, .5), (.22, .3, .38, .48)],
+        [(0, .05, 0, .95), (.3, .42, .1, .6), (-.4, .1, .32, .55), (.1, -.05, -.45, .65)],
+        [(0, 0, 0, .7), (.5, .18, .2, .52), (-.2, .46, .05, .66), (-.46, -.06, -.2, .56), (.2, -.1, -.42, .55), (.06, .2, .46, .6)],
+        [(0, 0, 0, .8), (-.3, .4, -.1, .7), (.38, .3, -.22, .55), (.42, -.14, .24, .52), (-.34, -.05, .38, .6)]]
+    def kernel(n, p, s, i):
+        col = CR[i % 4]
+        kids = [ball(f"l{j}", P(x*s, y*s, z*s), [d*s*.88, d*s*.8, d*s*.88], col if j % 4 else CR[(i+2) % 4], blend=s*.1) for j, (x, y, z, d) in enumerate(shapes[i % 5])]
+        for j, (x, y, z, d) in enumerate(shapes[i % 5][1:3]):
+            kids.append(ball(f"b{j}", P((x*1.25+y*.2)*s, (y*1.25+z*.2)*s, (z*1.25+x*.2)*s), [d*s*.42]*3, col, blend=s*.14))
+        kids.append(ball("hull", [.05*s, -.3*s, .12*s], [.6*s, .36*s, .5*s], HULL_, rotate=[20, 0, -25]))
+        return grp(n, kids, at=P(*p), rotate=P(rnd.uniform(-70, 70), rnd.uniform(0, 360), rnd.uniform(-70, 70)))
+    food = [ball("mound", [0, .156, 0], [.15, .058, .15], "#e8c56c"), cyl("fill", [0, .125, 0], R1-.012, .06, "#e8c56c"),
+            grp("bumps_a", [ball("b", [0, 0, 0], [.03, .022, .024], "#f7e2a0", rotate=[20, 30, 15], repeat=rad(13, .052))], at=[0, .177, 0]),
+            grp("bumps_b", [ball("b", [0, 0, 0], [.028, .024, .022], "#fbeab4", rotate=[-25, 50, 10], repeat=rad(7, .026))], at=[0, .186, 0])]
+    spots = []
+    for i in range(14):      # round the rim, a few hanging over
+        a = 360*i/14+rnd.uniform(-8, 8); r = .068+rnd.uniform(-.004, .006)+(.014 if i % 5 == 2 else 0)
+        spots.append((r*sn(a), .172+rnd.uniform(-.004, .008)-(.004 if i % 5 == 2 else 0), r*cs(a)))
+    for i in range(8):
+        a = 45*i+rnd.uniform(-10, 10)+14; r = .042+rnd.uniform(-.006, .007)
+        spots.append((r*sn(a), .190+rnd.uniform(-.007, .009), r*cs(a)))
+    for i in range(4):
+        a = 90*i+rnd.uniform(-12, 12); r = .02+rnd.uniform(-.005, .006)
+        spots.append((r*sn(a), .204+rnd.uniform(-.006, .008), r*cs(a)))
+    spots.append((.002, .217, -.004))
+    for i in range(5):
+        a = 72*i+40
+        spots.append((.047*sn(a), .178+rnd.uniform(-.003, .004), .047*cs(a)))
+    for i, p in enumerate(spots):
+        food.append(kernel(f"k{i}", p, rnd.uniform(.028, .033), i+rnd.randint(0, 1)))
+    food += [kernel("spill_a", (.059, .013, .036), .027, 1), kernel("spill_b", (.078, .011, .048), .022, 3)]
+    tg = meta_tags("popcorn")
+    about = ("Mass: a flared paper tub, hollow, with proud red stripes, rolled and fluted rim and a foot ring. Added: a heap of burst kernels in five shapes, each lobes plus a hull, "
+             "at different turns, some over the rim and two spilled against the foot.")
+    return about, tg, [L("Cardboard", card, .7), L("Food_popcorn", food, .65)]
+
+# ============================================================ CAKE
+@design("food/props/food/cake", "c02")
+def cake():
+    SP, SP_D, ICE, ICE_L, CREAM = "#c98a44", "#a8682e", "#ee86aa", "#f8b4ca", "#fbefd6"
+    rnd = random.Random(4)
+    tiers = [(0.0, .082, .142), (.090, .066, .095)]  # foot, height, radius
+    sponge, ice, fruit, wax = [], [], [], []
+    for t, (y0, h, R) in enumerate(tiers):
+        sponge.append(lathe(f"tier{t}", [0, 0, 0], [[R-.004, y0], [R, y0+.005], [R, y0+h-.004], [R-.005, y0+h]], SP))
+        sponge.append(grp(f"crumb{t}", [box("c", [0, y0+h*.36, 0], [1, .0028, 1], SP_D, repeat=lin(1, 2, 1, 0, h*.36, 0))], mode="seam", blend=.0025))
+        for j, f in enumerate((.18, .5)):
+            ice.append(grp(f"fill{t}_{j}", [cyl("o", [0, y0+h*f, 0], R+.0028, .0085, CREAM, round=.8), cyl("i", [0, y0+h*f, 0], R-.008, .03, CREAM, mode="sub")]))
+        top = y0+h
+        ice.append(cyl(f"cap{t}", [0, top+.001, 0], R+.006, .016, ICE, round=.55))
+        m = 26 if t == 0 else 18
+        for i in range(m):
+            a = 360*i/m+rnd.uniform(-3.5, 3.5); ln = rnd.choice((.012, .018, .024, .034, .044))*(1 if t == 0 else .82); r = rnd.uniform(.0062, .0085)
+            x, z = (R+.001)*sn(a), (R+.001)*cs(a)
+            ice.append(rod(f"drip{t}_{i}", (x, top, z), (x, top-ln, z), r*.8, ICE, 1, blend=.006))
+            ice.append(ball(f"drop{t}_{i}", P(x*1.004, top-ln, z*1.004), [2*r, 2.3*r, 2*r], ICE, blend=.005))
+    ice.append(cyl("foot_bead_core", [0, .002, 0], .02, .004, CREAM))
+    def rosette_(n, R, y, s, count, phase):
+        k = [ball("base", [0, .003*s, 0], [.027*s, .011*s, .027*s], CREAM),
+             grp("petals", [ball("p", [0, 0, 0], [.012*s, .010*s, .016*s], CREAM, rotate=[-25, 35, 0], repeat=rad(6, .0085*s))], at=[0, .0085*s, 0]),
+             ball("mid", [0, .012*s, 0], [.015*s, .013*s, .015*s], "#fff7e6", blend=.004), ball("peak", [.001*s, .020*s, 0], [.008*s, .010*s, .008*s], "#fff7e6", blend=.003)]
+        return grp(n, [grp("one", k)], at=[0, y, 0], rotate=[0, phase, 0], repeat=None) if False else grp(n, [grp("r", k, repeat=rad(count, R))], at=[0, y, 0], rotate=[0, phase, 0])
+    ice.append(rosette_("ros_low", .120, .0895, 1.0, 14, 0))
+    ice.append(rosette_("ros_top", .078, .163, .85, 11, 8))
+    # a bead border round the foot
+    ice.append(grp("beads", [ball("b", [0, 0, 0], [.018, .013, .016], CREAM, repeat=rad(48, .143))], at=[0, .0065, 0]))
+    for i in range(7):
+        a = 360*i/7+13; x, z = .120*sn(a), .120*cs(a)
+        fruit += [ball(f"cherry{i}", P(x, .116, z), [.025, .023, .025], "#c4142c"), ball(f"dimple{i}", P(x, .1285, z), [.008, .007, .008], "#8d0c1e", mode="sub", blend=.002),
+                  rod(f"stem_a{i}", (x, .122, z), (x+.004, .137, z), .0031, "#6c7a24", .9), rod(f"stem_b{i}", (x+.004, .137, z), (x+.011, .143, z+.003), .0031, "#6c7a24", .9, blend=.002)]
+    cc = ["#4aa3e0", "#f2c23a", "#63bd62", "#a77bd6", "#f4f1ea"]
+    sockets = {}
+    for i in range(5):
+        a = 72*i; x, z = .046*sn(a), .046*cs(a); y1 = .158
+        wax += [cyl(f"candle{i}", [x, y1+.024, z], .0078, .050, cc[i], round=.2),
+                grp(f"stripe{i}", [box("s", [0, 0, 0], [.022, .0038, .022], "#ffffff", rotate=[18, 0, 14], repeat=lin(1, 4, 1, 0, .0115, 0))], at=P(x, y1+.026, z), mode="seam", blend=.0022),
+                ball(f"drip{i}", P(x+.0072*sn(a), y1+.043, z+.0072*cs(a)), [.006, .012, .006], cc[i], blend=.002),
+                cyl(f"wick{i}", [x, y1+.053, z], .0022, .011, "#2c2622", round=.5)]
+        sockets[f"flame_{i+1}"] = {"for": "fire", "at": [r4(x), r4(y1+.058), r4(z)], "size": .008}
+    tg = meta_tags("cake"); tg["sockets"] = sockets
+    about = ("Mass: two turned sponge tiers. Cut: crumb lines. Added: two cream filling bands per tier, an icing cap with drips of uneven length, piped rosettes on both tiers, "
+             "a bead border, seven cherries with stems, five striped candles with wicks (flame sockets).")
+    for v in sockets.values(): v["at"] = [r4(q*.94) for q in v["at"]]
+    return about, tg, [L("Food_sponge", up(sponge, .94), .85), L("Food_icing", up(ice, .94), .45), L("Fruit_cherry", up(fruit, .94), .25), L("Wax_candles", up(wax, .94), .5)]
+
+# ============================================================ COOKIE
+@design("food/props/food/cookie", "c02")
+def cookie():
+    """Designed ten times too large and shrunk."""
+    rnd = random.Random(12)
+    D, DL, DD, EDGE, CRK = "#d79a50", "#e6b56c", "#bd7c36", "#b06c2c", "#a4642a"
+    R = .43
+    def top(x, z):  # height of the dome
+        q = min(1.0, math.hypot(x, z)/.46)
+        return .066+.060*(1-q*q)
+    dough = [cyl("base", [0, .032, 0], R-.02, .064, D, round=.45), ball("dome", [0, .054, 0], [.80, .146, .78], D, blend=.04)]
+    for i in range(19):       # ragged, thin and darker rim
+        a = 360*i/19+rnd.uniform(-7, 7); r = R-.07+rnd.uniform(-.018, .022)
+        d = rnd.uniform(.13, .20)
+        dough.append(ball(f"edge{i}", P(r*sn(a), .030+rnd.uniform(-.004, .006), r*cs(a)), [d, rnd.uniform(.05, .068), d], EDGE if i % 3 else DD, blend=.025))
+    for i in range(26):       # lumpy baked top
+        a = rnd.uniform(0, 360); r = math.sqrt(rnd.random())*.33
+        d = rnd.uniform(.09, .17); x, z = r*sn(a), r*cs(a)
+        dough.append(ball(f"lump{i}", P(x, top(x, z)-.022, z), [d, rnd.uniform(.042, .06), d*rnd.uniform(.7, 1)], DL if i % 3 == 0 else D, rotate=[0, rnd.uniform(0, 180), 0], blend=.022))
+    cracks = [[(-.30, -.05), (-.19, .02), (-.11, -.03), (.0, .05), (.07, .02)], [(-.11, -.03), (-.09, -.16), (-.15, -.27)], [(.07, .02), (.14, .13), (.11, .23), (.17, .33)],
+              [(.07, .02), (.21, -.04), (.33, -.02)], [(.0, .05), (-.07, .17), (-.19, .22)], [(.10, -.19), (.18, -.27)], [(-.28, .13), (-.33, .22)]]
+    for i, c in enumerate(cracks):
+        pts = [(x, top(x, z)+.008, z, .020 if 0 < j < len(c)-1 else .011) for j, (x, z) in enumerate(c)]
+        dough.append(spl(f"crack{i}", pts, CRK, mode="sub", blend=.014))
+    chips = []
+    C1, C2 = "#4a2716", "#5d341d"
+    spots = [(-.25, .12), (-.09, .08), (.17, .06), (.04, -.13), (-.21, -.14), (.25, -.15), (-.02, .25), (.27, .17), (.02, -.31), (-.31, -.03), (.14, -.02+.33-.08), (-.14, .31), (.34, .03), (-.05, -.02)]
+    for i, (x, z) in enumerate(spots):
+        s = rnd.uniform(.085, .118); y = top(x, z)-.006
+        rot = [r4(rnd.uniform(-28, 28)), r4(rnd.uniform(0, 360)), r4(rnd.uniform(-28, 28))]
+        if i % 3 == 0:        # a broken chunk
+            chips.append(grp(f"chunk{i}", [box("c", [0, 0, 0], [s, s*.56, s*.82], C1, round=.22), box("k", [s*.55, s*.3, 0], [s*.5, s*.5, s*1.4], C2, rotate=[0, 0, 40], mode="sub")], at=P(x, y, z), rotate=rot))
+        else:                 # a baking drop with its little point
+            chips.append(grp(f"drop{i}", [ball("c", [0, 0, 0], [s, s*.62, s], C1 if i % 2 else C2), ball("tip", [s*.08, s*.29, 0], [s*.3, s*.24, s*.3], C2, blend=s*.2)], at=P(x, y, z), rotate=rot))
+    for i, (a, x_) in enumerate(((55, .405), (190, .41), (300, .40))):
+        chips.append(ball(f"side{i}", P(x_*sn(a), .045, x_*cs(a)), [.085, .05, .085], C1))
+    tg = meta_tags("cookie")
+    about = ("Mass: an uneven, slightly domed round with a ragged thinner browned rim and a lumpy baked top. Cut: branching cracks. Added: chocolate drops and broken chunks half sunk at different turns.")
+    return about, tg, [L("Bread", [grp("small", dough, size=.1)], .9), L("Chocolate_chips", [grp("small", chips, size=.1)], .35)]
 
 # ============================================================ write
 def main(args):

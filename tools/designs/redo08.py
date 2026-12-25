@@ -40,7 +40,7 @@ def radial(n, kids, at, count, axis="z", r=0, **k): return grp(n, kids, at=R(at)
 # ================================================================ camera (units cm)
 @piece
 def camera():
-    B, B2, G, RING, SIL, DK, SCR = "#32363d", "#1b1d21", "#24262b", "#565c66", "#bcc3ca", "#0d0e11", "#24415e"
+    B, B2, G, RING, SIL, DK, SCR = "#4a5059", "#2b2e34", "#373b42", "#737b87", "#cdd3d9", "#16181c", "#2f5880"
     W, Ht = 13.0, 6.6; lx, ly = .9, 3.75
     # body: a rounded slab, the top plate parted by a groove
     k = [bx("body", [0, 3.3, -.3], [W, Ht, 3.6], B, .28)]
@@ -99,7 +99,13 @@ def camera():
     half = [(6.95, 5.25, -.4), (7.2, 4.4, -1.0), (7.15, 1.9, -2.0), (6.6, .5, -3.4), (4.9, .22, -5.0), (2.4, .22, -5.6), (0, .22, -5.7)]
     nr = [(1, .3, 0), (1, .3, 0), (.9, .5, -.2), (.5, 1, -.2), (0, 1, 0), (0, 1, 0), (0, 1, 0)]
     tip = [bx("tab", [6.98, 5.02, -.45], [.45, .95, .75], LT, .3, rotate=[0, 0, 38]), bx("buckle", [7.18, 4.45, -.95], [.55, .7, 1.6], "#7c4520", .25, rotate=[0, 0, 38])]
-    strap = [grp("side", [ribbon("band", half, nr, 1.35, .34, LT), *tip], mirror="x"), bx("pad", [0, .3, -5.7], [4.6, .5, 1.8], "#7c4520", .45),
+    def band(o, rr, c, n):
+        out = []
+        for (x, y, z), (nx, ny, nz) in zip(half, nr):
+            out.append((x, y, z))
+        q = curve(out, 5); d = np.gradient(q, axis=0); m = curve(nr, 5); w = np.cross(d, m); w /= np.linalg.norm(w, axis=1)[:, None]; w *= np.sign(w[:, 2]+w[:, 1]*.01+1e-9)[:, None] if False else 1
+        return tube(n, [(*(p+v*o), rr) for p, v in zip(q[::2], w[::2])], c, .12)
+    strap = [grp("side", [grp("weave", [band(-.46, .26, LT, "a"), band(0, .24, "#b9763c", "b"), band(.46, .26, LT, "c")]), *tip], mirror="x"), bx("pad", [0, .3, -5.7], [4.6, .5, 1.8], "#7c4520", .45),
              bx("stitch", [0, .3, -5.7], [3.9, .7, 1.25], ST, .3, mode="seam", blend=.09)]
     tg = T("camera", ["photo camera"], {"Plastic": "plastic", "Clear_glass_lens": "clear_glass", "Leather_strap": "leather"}, mount="held", setting=["home"])
     return "everyday/props/tech/camera", "Black system camera: grip with finger hollow, stepped lens barrel with ribbed rings and glass set deep, finder hump with hot shoe, knurled dials, screen and buttons at the back, lugs and a tan leather strap.", tg, [
@@ -109,15 +115,15 @@ def camera():
 # ================================================================ electric guitar (units cm)
 @piece
 def electric_guitar():
-    RED, RED2, MAPLE, ROSE, CHR, CRM, BLK = "#c4222c", "#8d141d", "#d99f58", "#4b2a1b", "#c9d1d8", "#f1ead6", "#1c1d21"
+    RED, RED2, MAPLE, ROSE, CHR, CRM, BLK = "#e02b30", "#a81820", "#e8b269", "#5e3420", "#c9d1d8", "#fffaee", "#1c1d21"
     def disc(n, x, y, rx, ry, c=RED, **k): return S("cylinder", n, [x, y, 0], [2*rx, 30, 2*ry], c, axis="z", **k)
     def outline(g=0, c=RED, depth=4.6, z=0, edge=1.3):
         """The body's shape, g cm larger or smaller than the edge."""
-        hi = [(-7.0, 29, 0, 6.6+g), (-9.3, 36.5, 0, 4.6+g), (-11.2, 42.5, 0, 2.7+g), (-12.0, 45.6, 0, 1.5+g)]
-        lo = [(7.0, 29, 0, 6.2+g), (9.4, 35, 0, 4.3+g), (11.4, 39.2, 0, 2.5+g), (12.4, 41.4, 0, 1.45+g)]
+        hi = [(-7.0, 29, 0, 6.8+g), (-9.8, 36, 0, 5.0+g), (-10.9, 41.5, 0, 3.6+g), (-10.2, 44.8, 0, 2.8+g)]
+        lo = [(7.0, 29, 0, 6.2+g), (9.6, 34, 0, 4.6+g), (11.2, 37.6, 0, 3.2+g), (10.9, 40.2, 0, 2.6+g)]
         return [disc("lower", 0, 12.3, 16.3+g, 12.8+g, c), disc("middle", 0, 23.5, 11.4+g, 11+g, c, blend=2.5),
                 tube("horn_bass", hi, c, 2.0), tube("horn_treble", lo, c, 2.0),
-                sub(disc("waist_bass", -19.8, 24.6, 8.6-g, 8.0-g, c), blend=2.2), sub(disc("waist_treble", 19.4, 23.6, 8.2-g, 7.4-g, c), blend=2.2),
+                sub(disc("waist_bass", -20.4, 25.6, 8.8-g, 9.4-g, c), blend=3.0), sub(disc("waist_treble", 20.0, 23.8, 8.4-g, 8.4-g, c), blend=3.0), sub(disc("crotch", 0, 49.5, 6.4, 13.5, c), blend=2.5),
                 cut(box("slab", [0, 25, z], [60, 70, depth], c, round=0), blend=edge)]
     body = [grp("Body", outline()), ]
     # front forearm and back belly contours
@@ -137,7 +143,7 @@ def electric_guitar():
     board = [bx("board", [0, (FB0+NUT)/2, 2.9], [4.9, NUT-FB0, .75], ROSE, .1),
              bx("nut", [0, NUT+.35, 3.35], [5.0, .75, .8], CRM, .25),
              cy("plug", [0, 93.6, 2.5], .1, .1, ROSE)][:2]
-    frets = [aimed(f"fret{i}", (-2.45, fret(i), 3.32), (2.45, fret(i), 3.32), (0, 0, 1), .34, .34, CHR, round=.8) for i in range(1, 22)]
+    frets = [aimed(f"fret{i}", (-2.45, fret(i), 3.32), (2.45, fret(i), 3.32), (0, 0, 1), .28, .28, CHR, round=.8) for i in range(1, 22)]
     inlay = [cz(f"dot{i}", [0, (fret(i)+fret(i-1))/2, 3.27], .52, .14, CRM) for i in (3, 5, 7, 9, 15, 17, 19, 21)]
     inlay += [cz(f"dot12{s}", [x, (fret(12)+fret(11))/2, 3.27], .5, .14, CRM) for s, x in (("a", -1.2), ("b", 1.2))]
     # pickguard: its own outline, on the top
@@ -167,7 +173,7 @@ def electric_guitar():
     # strings: bridge to nut to tuner posts
     tun = [(83.6+2.75*j, -2.15+.62*j) for j in range(6)]
     for j in range(6):
-        xa, xb = (j-2.5)*1.15, (j-2.5)*.78; y, x = tun[j]; r = .2-.012*j
+        xa, xb = (j-2.5)*1.15, (j-2.5)*.78; y, x = tun[j]; r = .15-.01*j
         steel += [rod(f"str_a{j}", (xa, 9.2, 3.75), (xa, 11.6, 4.02), r, CHR, round=1), rod(f"string{j}", (xa, 11.6, 4.02), (xb, NUT+.45, 3.9), r, CHR, round=1),
                   rod(f"str_h{j}", (xb, NUT+.45, 3.9), (x, y, 3.3), r, CHR, round=1),
                   cz(f"post{j}", [x, y, 3.0], .42, 1.5, CHR, .2), cz(f"washer{j}", [x, y, 2.5], .72, .3, CHR, .2)]
@@ -236,12 +242,16 @@ def flagpole():
 @piece
 def heart():
     RED = "#d81f33"
-    side = [(.0, 1.0, 0, 1.0), (3.3, 5.2, 0, 2.9), (7.0, 10.2, 0, 5.2), (8.1, 16.0, 0, 7.0), (7.1, 19.6, 0, 7.3)]
-    tube_r = tube("lobe_r", side, RED, 0); tube_l = tube("lobe_l", [(-x, y, z, r) for x, y, z, r in side], RED, 1.3)
-    mid = tube("core", [(0, 3.5, 0, 1.8), (0, 9, 0, 5.4), (0, 14.5, 0, 5.8)], RED, 3.5)
-    k = [tube_r, tube_l, mid,
-         cut(el("pillow", [0, 14.0, 0], [52, 50, 13.6], RED), blend=4.0),
-         bx("parting", [0, 14, 0], [60, 60, .22], "#a9131f", mode="seam", blend=.18)]
+    ang = math.atan2(7.2, 18.5); axis = V(math.sin(ang), math.cos(ang), 0)
+    r0, h0 = 7.55, 19.8
+    prof = [(0, 0), (.7, .95), (2.5, 2.4), (5.5, 4.0), (10, 5.85), (15, 7.15)]+[(h0+r0*math.sin(math.radians(t)), r0*math.cos(math.radians(t))) for t in (0, 15, 30, 45, 60, 72, 82, 90)]
+    prof = [(round(h, 3), round(max(0, r), 3)) for h, r in prof]
+    mid = prof[-1][0]/2; at = V(0, .55, 0)+axis*mid
+    k = [lathe("lobe_r", R(at), [[r, round(h-mid, 3)] for h, r in prof], RED, rotate=R([0, 0, -math.degrees(ang)]))]
+    k.append(lathe("lobe_l", R(at*V(-1, 1, 1)), k[0]["profile"], RED, rotate=R([0, 0, math.degrees(ang)]), blend=1.5))
+    k += [lathe("fill", [0, 9.4, 0], [[0, -7.6], [3.0, -5], [5.6, -.5], [6.6, 3.5], [5.4, 6.6], [0, 8.6]], RED, blend=2.2),
+          cut(el("pillow", [0, 14.0, 0], [46, 50, 13.4], RED), blend=3.5),
+          bx("parting", [0, 14, 0], [60, 60, .22], "#a9131f", mode="seam", blend=.16)]
     tg = T("heart", ["love heart", "valentine"], {"Enamel": "enamel"}, setting=["home"])
     return "everyday/props/decor/heart", "Puffy enamelled heart with a clear cleft and point, cushioned faces that round off into a soft edge with a fine parting line.", tg, [lay("Enamel", k, .16, .05, .01)]
 
@@ -260,14 +270,13 @@ def banana():
     # five edges: two on the outer curve, two on the flanks, one along the inner curve
     for i, ang in enumerate((90, 162, 234, 306, 18)):
         ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        k.append(tube(f"edge{i}", [(*P(a, .70*r*sa, .70*r*ca), r*.34) for a, r in prof], Y, .55))
-        k.append(tube(f"ridge{i}", [(*P(a, 1.055*r*sa, 1.055*r*ca), .09 if abs(a) < 30 else .06) for a, r in prof[1:-1]], Y2, .25))
+        k.append(tube(f"edge{i}", [(*P(a, .70*r*sa, .70*r*ca), r*.34) for a, r in prof], Y, .85))
     neck = [tube("neck", [(*P(36), 1.22), (*P(43, .05), .92), (*P(49, .1), .72), (*P(54, .15), .66)], GR, .55)]
     k += neck
-    k += [tube("tip_neck", [(*P(-40), .92), (*P(-45.5), .55), (*P(-48), .42)], GR, .35), el("tip", P(-49), [.92, .92, .92], DK, blend=.12)]
+    k += [tube("tip_neck", [(*P(-40), .92), (*P(-45.5), .55), (*P(-48), .42)], GR, .35), el("tip", P(-48.3), [.78, .66, .72], DK, blend=.2)]
     stem = [tube("stalk", [(*P(53, .15), .70), (*P(58, .22), .62), (*P(62.5, .2), .72)], BR),
             sub(box("end_cut", R(P(65.4, .2)), [3, 3, 1.1], BR, rotate=[64, 0, 0])),
-            cy("scar", R(P(62.3, .2)), .45, .35, DK, .3, rotate=[-28, 0, 0])]
+            cy("scar", R(P(62.55, .2)), .66, .5, "#8a6a3a", .3, rotate=[-28, 0, 0])]
     tg = T("banana", ["plantain", "fruit"], {"Fruit": "fruit", "Wood_stem": "wood"}, setting=["kitchen"])
     return "food/props/food/banana", "Banana lying on its curve: five soft facets with fine ridges, neck tapering to a cut stalk, small dark blossom tip.", tg, [
         lay("Fruit", k, .45, 0, .01), lay("Wood_stem", stem, .75, 0, .01)]
@@ -291,7 +300,7 @@ def candy():
     ends += [lathe("neck", [2.85, yc, 0], [[.95, -.62], [.50, -.2], [.42, 0], [.56, .28], [.66, .5]], PAPER, rotate=[0, 0, -90])]
     for j in range(5):
         a0 = 2*math.pi*j/5
-        pts = [(x, yc+math.cos(a0+t)*r, math.sin(a0+t)*r, w) for x, r, t, w in ((2.0, .92, 0, .10), (2.45, .60, .7, .17), (2.85, .45, 1.6, .17), (3.3, .58, 2.4, .13))]
+        pts = [(x, yc+math.cos(a0+t)*r, math.sin(a0+t)*r, w) for x, r, t, w in ((2.2, .74, 0, .06), (2.5, .55, .7, .11), (2.85, .43, 1.6, .12), (3.3, .55, 2.4, .08))]
         ends.append(tube(f"twist{j}", pts, PAP2 if j % 2 else "#fff3da", .05))
     # fan: accordion pleats opening from the neck, the fan's plane leaning toward the viewer
     tilt = math.radians(38); u = V(1, 0, 0); v = V(0, math.sin(tilt), -math.cos(tilt)); w = np.cross(u, v)
@@ -304,20 +313,378 @@ def candy():
         a, b = rim(i), rim(i+1); e = (a+b)/2; d = e-apex
         nr = np.cross(a-apex, b-apex); l = np.linalg.norm(d); width = np.linalg.norm(b-a)+.14
         ends.append(box(f"pleat{i}", R((apex+e)/2), R([width, l+.1, .17]), FANC[i], cone=.78, rotate=euler(basis(-d, nr)), round=.2))
-    ends += [tube(f"hem{i}", [(*rim(i), .10), (*rim(i+1), .10)], "#fff3da") for i in range(m)]
-    # creases running from the neck over the body
-    for j in range(7):
-        a = 2*math.pi*(j+.3)/7
-        pts = []
-        for t, rr in ((.0, .07), (.5, .10), (1.0, .03)):
-            x = 2.42-(.5+.22*(j % 3))*t; r = max(.55, 2.0*math.sqrt(max(0, 1-(x/2.5)**2))+.02)
-            pts.append((x, yc+math.cos(a)*r, math.sin(a)*r, rr))
-        ends.append(tube(f"crease{j}", pts, "#fff3da", .04))
+    ends += [tube(f"hem{i}", [(*rim(i), .075), (*rim(i+1), .075)], FANC[i]) for i in range(m)]
+    for j in range(8):
+        a = 2*math.pi*(j+.35)/8; pts = []
+        for t, rr in ((.0, .16), (.5, .09), (1.0, .02)):
+            x = 2.45-(.55+.2*(j % 3))*t; rq = max(.55, 2.0*math.sqrt(max(0, 1-(x/2.5)**2))+.02)
+            pts.append((x, yc+math.cos(a)*rq, math.sin(a)*rq, rr))
+        wr.append(tube(f"crease{j}", pts, "#d9d0bc", .1, mode="sub", mirror="x"))
     wr.append(grp("ends", ends, mirror="x"))
     sugar = [el("sweet", [0, yc, 0], [4.3, 3.3, 3.3], "#ffb347")]
     tg = T("candy", ["sweet", "sweets", "bonbon"], {"Sugar": "sugar", "Paper_wrapper": {"material": "paper", "hollow": True}}, setting=["kitchen"])
     return "food/props/food/candy", "Wrapped sweet: a plump body in stripes of many colours, the paper creased into two twisted necks that open into pleated fans.", tg, [
         lay("Sugar", sugar, .2, 0, .01), lay("Paper_wrapper", wr, .28, .08, .01)]
+
+
+# ================================================================ rose (cm), lying on its stem, head to +x
+@piece
+def rose():
+    REDS = ["#8f0719", "#b00b22", "#c80f27", "#d8152e", "#c10d25", "#e01d36"]
+    G, G2, GL, GD, TH = "#3f7d2b", "#5a9436", "#2f7a2c", "#245c24", "#8a5a34"
+    head = [lathe("heart_of", [0, 2.6, 0], [[.3, -2.2], [1.0, -.8], [1.0, 1.2], [.72, 2.0], [.35, 2.35], [0, 2.45]], REDS[0])]
+    # spiral furled centre
+    for j, (r0, a0, y0) in enumerate(((.25, 0, 5.15), (.55, 150, 4.95))):
+        pts = [(r*math.sin(a), y0-.25*t, r*math.cos(a), .17) for t in np.linspace(0, 1, 7) for a, r in [(math.radians(a0+320*t), r0+.55*t)]]
+        head.append(tube(f"furl{j}", pts, REDS[5-j]))
+    N = 17
+    def petal(i, Rs, Ry, W, vc, H, az, tilt, col):
+        t = .24 if i < 11 else .28
+        shell = [el("o", [0, Ry, 0], [2*Rs, 2*Ry, 2*Rs], col), sub(el("i", [0, Ry, 0], [2*(Rs-t), 2*(Ry-t), 2*(Rs-t)], col)),
+                 cut(S("cylinder", "win", [0, vc, 5], [2*W, 10, 2*H], col, axis="z")), ]
+        rim = []
+        for a in np.linspace(8, 172, 9):
+            u = W*math.cos(math.radians(a))*.98; v = vc+H*math.sin(math.radians(a))*.99; q = 1-(u/(Rs-t/2))**2-((v-Ry)/(Ry-t/2))**2
+            if q < 0: continue
+            n_ = math.sqrt(q)*(Rs-t/2); flare = .30*math.sin(math.radians(a))**6*(1 if i > 7 else .3)
+            rim.append((u, v-flare*.25, n_+flare, .11 if i < 11 else .14))
+        k = [grp("cup", shell)]
+        if len(rim) > 2: k.append(tube("roll", rim, "#de1f38" if i > 4 else col, .2))
+        return grp(f"petal{i}", k, rotate=R([tilt, az, 0]))
+    for i in range(N):
+        f = i/(N-1); az = (i*137.5+20) % 360; e = f**1.1
+        Rs = 1.3+2.9*e; Ry = 3.3-.3*f; top = 5.55-1.25*f**1.6+(.18 if i % 3 == 0 else -.05)
+        vc = 1.9+.3*f; H = top-vc; W = min(Rs*.93, 3.6); tilt = 2+34*max(0, f-.35)**1.2/(.65**1.2)
+        head.append(petal(i, Rs, Ry, W, vc, H, az, tilt, REDS[1+(i % 4)]))
+    head.append(el("base", [0, 1.0, 0], [3.0, 2.2, 3.0], REDS[1]))
+    # sepals and hip, green, in the same frame
+    cup = [el("hip", [0, -.1, 0], [2.3, 2.6, 2.3], G), lathe("neck", [0, -1.7, 0], [[.45, -1.0], [.55, .1], [1.0, 1.0]], G)]
+    for j in range(5):
+        a = math.radians(72*j+10); d = V(math.sin(a), 0, math.cos(a)); L_ = 6.0+(j % 3)*.5
+        pts = [(*(d*.8+V(0, .2, 0)), .55), (*(d*2.6+V(0, .6, 0)), .50), (*(d*4.2+V(0, 1.1+.3*(j % 2), 0)), .28), (*(d*(L_*.86)+V(0, .7+.9*(j % 2), 0)), .06)]
+        cup.append(tube(f"sepal{j}", pts, G2 if j % 2 else G, .15))
+    ax = unit(V(.72, .66, .22)); M = basis(ax, (0, 0, 1)); base = V(9.0, 4.3, .3)
+    flower = [put("head", M, base, head)]; green = [put("calyx", M, base, cup)]
+    # stem: down from the head and along the table, thorns
+    stem = [(9.0-ax[0]*1.8, 4.3-ax[1]*1.8, .3-ax[2]*1.8, .52), (6.2, 1.5, -.15, .48), (3, .62, -.35, .47), (-3, .52, .15, .48), (-9, .55, .55, .50), (-15, .50, .35, .47), (-19, .50, -.1, .46)]
+    green.append(tube("stem", stem, G))
+    green.append(el("cut_end", [-19.0, .5, -.1], [.45, .92, .92], "#b7c27a"))
+    for j, (x, z, ang, lean) in enumerate(((3.6, -.33, 40, 1), (.4, -.15, -60, -1), (-4.6, .25, 70, 1), (-8.3, .52, -35, -1), (-12.6, .48, 20, 1), (-16.2, .25, -75, -1))):
+        a = math.radians(ang); d = V(0, math.cos(a), math.sin(a)); p0 = V(x, .55, z)+d*.3
+        green.append(tube(f"thorn{j}", [(*p0, .30), (*(p0+d*.5+V(-.15, 0, 0)), .16), (*(p0+d*.85+V(-.45, 0, 0)), .03)], TH if j % 2 else "#9a6a3a", .08))
+    # leaves: stalk, blade folded on its midrib, saw teeth, veins
+    leaves = []
+    def leaf(n, at, yaw, L_, W, fold, pitch):
+        half = []
+        def blade(side):
+            a, b = L_/2, W; Rr = (a*a+b*b)/(2*b)
+            k = [S("cylinder", "arc", [a, 0, side*(b-Rr)], [2*Rr, .34, 2*Rr], GL), cut(box("half", [a, 0, side*5], [L_+1, 2, 10], GL))]
+            for m in range(1, 9):
+                x = L_*m/9.2+.25; zz = math.sqrt(max(0, Rr*Rr-(x-a)**2))+b-Rr
+                if zz > .25: k.append(sub(cy(f"tooth{m}", [x+.2, 0, side*(zz+.19)], .36, 2, GL)))
+            for m in range(4):
+                x = 1.0+m*L_*.17; zz = math.sqrt(max(0, Rr*Rr-(x+1.3-a)**2))+b-Rr
+                k.append(sub(tube(f"vein{m}", [(x, .25, side*.12, .09), (x+.8, .24, side*zz*.5, .08), (x+1.5, .2, side*zz*.82, .04)], GD, .05)))
+            return grp(f"side{side}", k, rotate=R([-side*fold, 0, 0]))
+        k = [blade(1), blade(-1), tube("midrib", [(-.4, .06, 0, .22), (L_*.5, .12, 0, .16), (L_*.93, .06, 0, .07)], "#7fae4a", .05)]
+        return grp(n, k, at=R(at), rotate=R([0, yaw, pitch]))
+    for n, x, z, yaw, L_, W, pitch in (("leaf_a", -2.6, .05, -58, 9.8, 3.5, 3), ("leaf_b", -8.6, .55, 55, 8.8, 3.1, 3)):
+        a = math.radians(yaw); d = V(math.cos(a), 0, -math.sin(a)); s0 = V(x, .55, z); s1 = s0+d*2.6+V(.0, .25, 0)
+        green.append(tube(n+"_stalk", [(*s0, .30), (*(s0+d*1.3+V(0, .2, 0)), .24), (*s1, .2)], G, .1))
+        leaves.append(leaf(n, s1-d*.1+V(0, .05, 0), yaw, L_, W, 13, pitch))
+        green.append(tube(n+"_petiole", [(*s1, .2), (*(s1+d*.6), .17)], G))
+    tg = T("rose", ["red rose", "flower"], {"Flower": "flower", "Plant_stem": "plant", "Leaf": "leaf"}, setting=["home"])
+    return "everyday/props/nature/rose", "Red rose lying on its stem: furled centre, spiral of cupped petals with rolled rims opening outward, hip and five sepals, thorny stem, two toothed leaves with mid rib and veins.", tg, [
+        lay("Flower", flower, .55, 0, .01), lay("Plant_stem", green, .6, 0, .01), lay("Leaf", leaves, .6, 0, .01)]
+
+
+# ================================================================ cloud (cm)
+@piece
+def cloud():
+    W0, W1 = "#f7f9fc", "#d9e3f0"
+    rng = random.Random(11)
+    big_ = [(-44, 16, 0, 19), (-22, 24, 2, 25), (3, 31, -2, 29), (27, 22, 3, 24), (47, 14, -1, 17), (-6, 16, 10, 22), (16, 15, -12, 20), (-30, 14, -10, 18), (34, 12, 12, 15), (-58, 10, 2, 11), (61, 9, 1, 10)]
+    balls = list(big_)
+    def outside(p, r, skip):
+        return all(np.linalg.norm(p-V(q[:3])) > q[3]-r*.25 for i, q in enumerate(balls) if i != skip)
+    def grow(parents, n, lo, hi, out):
+        made = 0; tries = 0
+        while made < n and tries < 4000:
+            tries += 1; i = rng.choice(parents); q = balls[i]; r = rng.uniform(lo, hi)*q[3]
+            d = unit(V(rng.gauss(0, 1), rng.gauss(.35, .9), rng.gauss(0, 1)))
+            p = V(q[:3])+d*(q[3]-r*out)
+            if p[1] < 7 or not outside(p, r, i): continue
+            balls.append((*p, r)); made += 1
+        return list(range(len(balls)-made, len(balls)))
+    mid = grow(list(range(9)), 34, .42, .66, .70)
+    grow(mid+list(range(5)), 36, .34, .52, .66)
+    k = [el(f"puff{i}", q[:3], [2*q[3]*(1.06 if i < 11 else 1), 2*q[3]*(.93 if i % 3 else 1.0), 2*q[3]], W0, blend=4.0 if i < 11 else (2.4 if q[3] > 8 else 1.3)) for i, q in enumerate(balls)]
+    k += [cut(bx("floor", [0, 42, 0], [200, 72, 120], W1), blend=5.0)]
+    k = [grp("Puffs", k, at=[0, -6, 0])]
+    tg = T("cloud", ["clouds", "fluffy cloud"], {"Cloth": "cloth"}, setting=["garden"])
+    return "everyday/props/nature/cloud", "Cumulus cloud of many puffs in three sizes piled into a tall off-centre crown with low shoulders and a soft flat underside.", tg, [lay("Cloth", k, .95, 0, .01)]
+
+
+# ================================================================ sandwich (cm): triangle half, cut face to +z
+@piece
+def sandwich():
+    CRUMB, PORE, CRUST, CRUST2 = "#f6deaa", "#dcb676", "#b8722e", "#9d5c22"
+    rng = random.Random(5)
+    Z = 3.3; H = 6.6                                   # front (cut) face, half width of the long side
+    def tri(n, g, y0, y1, c, rnd=.25, blend=.25, zf=None, dx=0):
+        """Right triangle: long side at z = Z, its point at z = Z - H; grown by g."""
+        side = (H+g)*math.sqrt(2)
+        return grp(n, [bx("dia", [dx, (y0+y1)/2, Z], [side, y1-y0, side], c, rnd, rotate=[0, 45, 0]), cut(bx("front", [dx, (y0+y1)/2, (Z if zf is None else zf)-6], [30, y1-y0+2, 12], c), blend=blend)])
+    def slice_(n, y0, y1, dome=0):
+        ym = (y0+y1)/2
+        k = [tri("crumb", -.28, y0, y1, CRUMB, .28)]
+        if dome: k.append(grp("dome", [el("d", [0, y1-.15, .55], [11.0, 1.5, 6.6], CRUMB), cut(tri("lim", -.55, y1-1, y1+2, CRUMB, .1))], blend=.6))
+        cr = [tri("o", .02, y0-.04, y1+.04, CRUST, .42, .2, zf=Z-.12), sub(tri("i", -.42, y0-1, y1+1, CRUMB, .2))]
+        k.append(grp("Crust", cr))
+        pores = []
+        for i in range(26):                              # holes in the cut face and the top
+            if i < 14:
+                pores.append(sub(el(f"p{i}", [rng.uniform(-5.2, 5.2), rng.uniform(y0+.3, y1-.3), Z+.03], [rng.uniform(.25, .6), rng.uniform(.16, .3), .34], PORE)))
+            elif dome or i < 18:
+                x = rng.uniform(-4, 4); z = rng.uniform(Z-5.0, Z-.5)
+                if abs(x) > (z-(Z-H))*.75: x *= .4
+                q = 1-(x/5.5)**2-((z-.55)/3.3)**2; yt = y1-.15+.75*math.sqrt(max(0, q)) if dome else y1
+                pores.append(sub(el(f"p{i}", [x, max(y1, yt)+.02, z], [rng.uniform(.2, .5), .24, rng.uniform(.2, .45)], PORE)))
+        return grp(n, [grp("loaf", k), *pores])
+    bread = [slice_("bottom", 0, 1.45), slice_("top", 4.55, 6.05, dome=1)]
+    # ruffled lettuce: crinkled leaves all round, standing out differently
+    def frill(n, y, over, count, cols, seed):
+        r = random.Random(seed); k = [tri("core", -.3, y-.22, y+.22, cols[0], .4)]
+        path = []                                        # the outline: front, right side, left side
+        for t in np.linspace(.04, .96, count): path.append((V(-H+2*H*t, y, Z), V(0, 0, 1)))
+        for t in np.linspace(.12, .85, count//2):
+            path.append((V(H*(1-t), y, Z-H*t), unit(V(1, 0, -1)))); path.append((V(-H*(1-t), y, Z-H*t), unit(V(-1, 0, -1))))
+        for i, (p, nr) in enumerate(path):
+            o = over*r.uniform(.35, 1.0); c = p+nr*(o-.75)+V(0, r.uniform(-.18, .18), 0); yaw = math.degrees(math.atan2(nr[0], nr[2]))
+            k.append(el(f"leaf{i}", c, [r.uniform(1.5, 2.4), r.uniform(.30, .45), 1.6], cols[i % len(cols)], rotate=R([r.uniform(-4, 26), yaw+r.uniform(-18, 18), r.uniform(-24, 24)]), blend=.10))
+            e = p+nr*(o+.02); tang = np.cross(nr, (0, 1, 0))
+            pts = [(*(e+tang*(q*.95)+V(0, r.uniform(.12, .38)*(-1)**(j+i)-.12, 0)-nr*(.22*abs(q))), .13) for j, q in enumerate((-1, -.5, 0, .5, 1))]
+            k.append(tube(f"edge{i}", pts, "#a5df55", .22))
+        return grp(n, k)
+    green = [frill("lettuce_low", 1.75, .75, 9, ["#5fae2b", "#76c236", "#4f9a24"], 2), frill("lettuce_high", 4.35, .55, 8, ["#76c236", "#5fae2b", "#86cc3f"], 8)]
+    # ham: thin folded sheets doubled over at the front
+    PINK, PINK2 = "#ee9391", "#f7b2aa"
+    ham = [tri("ham_core", -.35, 2.0, 2.62, PINK, .5)]
+    for i, (x, w, y, out, tilt, yaw) in enumerate(((-3.9, 3.2, 2.34, .28, 5, -6), (-.8, 3.5, 2.22, .50, -4, 4), (2.4, 3.0, 2.42, .22, 6, -5), (4.6, 2.0, 2.25, .10, -7, 9))):
+        c = PINK2 if i % 2 else PINK
+        ham.append(grp(f"fold{i}", [cx("roll", [0, 0, 0], .42, w, c, .45), sub(cx("in", [0, 0, -.14], .21, w+1, "#d87476", .2)), bx("flap_top", [0, .30, -1.0], [w, .22, 2.0], c, .5), bx("flap_low", [.15, -.30, -1.0], [w*.96, .22, 2.0], c, .5)],
+                       at=[x, y, Z+out-.35], rotate=[0, yaw, tilt]))
+    ham.append(grp("side_folds", [rod("side", (4.9, 2.3, 1.45), (1.0, 2.3, -2.6), .34, PINK2, round=1)], mirror="x"))
+    # cheese: a slice with a corner hanging out over the front and one at the side
+    CH = "#ffc52e"
+    cheese = [tri("sheet", -.15, 2.68, 3.08, CH, .2),
+              grp("corner", [bx("flat", [0, 0, 0], [2.9, .46, 2.9], CH, .4, rotate=[0, 45, 0]), cut(bx("half", [0, 0, 1.6], [8, 2, 3.2], CH), blend=.2)], at=[-2.1, 2.84, Z-.15], rotate=[44, -5, 4]),
+              grp("corner_r", [bx("flat", [0, 0, 0], [2.3, .46, 2.3], CH, .4, rotate=[0, 45, 0]), cut(bx("half", [0, 0, 1.4], [8, 2, 2.8], CH), blend=.2)], at=[3.5, 2.84, Z-.3], rotate=[36, 16, -6])]
+    # tomato slices, flat rounds lying in the filling and showing their faces at the edges
+    TOM, TOM2, SEED = "#e0342a", "#f4705a", "#f7d28a"
+    tom = [tri("tom_core", -.9, 3.0, 4.2, "#b9261f", .25)]
+    for i, (x, z, rr, y, tx, tz) in enumerate(((-3.1, 1.75, 1.95, 3.58, 6, -4), (.55, 2.2, 2.05, 3.74, 9, 3), (3.5, 1.3, 1.8, 3.55, 4, 7), (-.4, -.6, 1.6, 3.55, -3, -2))):
+        k = [cy("skin", [0, 0, 0], rr, .66, TOM, .45), sub(cy("face", [0, .42, 0], rr-.28, .30, TOM2, .2)), cy("flesh", [0, .2, 0], rr-.33, .14, TOM2, .3), cy("core", [0, .24, 0], rr*.2, .14, "#f8a58a", .5),
+             radial("pockets", [el("pocket", [rr*.5, 0, 0], [rr*.42, .2, rr*.58], "#c92a22"), el("seed", [rr*.55, .08, .12], [.22, .14, .16], SEED), el("seed2", [rr*.45, .08, -.2], [.2, .13, .15], SEED)], [0, .27, 0], 5, "y")]
+        tom.append(grp(f"slice{i}", k, at=[x, y, z], rotate=[tx, 0, tz]))
+    tg = T("sandwich", ["sarnie", "sub", "club sandwich"], {"Bread": "bread", "Vegetable_lettuce": "vegetable", "Meat_ham": "meat", "Cheese": "cheese", "Vegetable_tomato": "vegetable"}, setting=["kitchen"])
+    return "food/props/food/sandwich", "Triangle half sandwich: two slices of bread with crust and crumb, the top domed, ruffled lettuce, folded ham, cheese with hanging corners and tomato slices, each reaching out differently.", tg, [
+        lay("Bread", bread, .85, 0, .01), lay("Vegetable_lettuce", green, .65, 0, .01), lay("Meat_ham", ham, .55, 0, .01), lay("Cheese", cheese, .45, 0, .01), lay("Vegetable_tomato", tom, .35, 0, .01)]
+
+
+# ================================================================ buildings: helpers (metres)
+def heart_relief(n, at, a, d, c, yaw=0):
+    """A heart standing d proud: a turned square with two discs on its upper edges. a: side of the square."""
+    k = a/math.sqrt(2)/2
+    return grp(n, [bx("square", [0, 0, 0], [a, a, d], c, rotate=[0, 0, 45]), cz("lobe_r", [k, k, 0], a/2, d, c), cz("lobe_l", [-k, k, 0], a/2, d, c)], at=R(at), rotate=[0, yaw, 0])
+def facing(n, kids, at, yaw, **k): return grp(n, kids, at=R(at), rotate=[0, yaw, 0], **k)
+
+# ================================================================ hospital
+@piece
+def hospital():
+    WH, WH2, TRIM, DARK, ROOF, PAVE, PAVE2, RED, FR, GL, MET, MET2 = "#f1f3f4", "#e2e6e9", "#c3cbd1", "#44505a", "#9aa2a8", "#b7b6b0", "#9d9c96", "#d8313f", "#dfe6ea", "#4c86b4", "#aab2b8", "#6d767e"
+    con, frm, gls = [], [], []
+    B = .18                                                                  # paving top
+    con += [bx("ground", [0, B/2, .4], [19.0, B, 11.6], PAVE, .02), bx("ground_joints", [0, B, .4], [1.3, .06, 14], PAVE2, mode="seam", blend=.025, repeat=lin(14, 1, 1, 1.37, 0, 0))]
+    # masses: the middle block, two wings coming forward, the head house
+    CF, WF, BK = 1.6, 3.6, -4.2                                              # front of centre, of wings, back
+    HC, HW = 9.3, 8.5
+    con += [bx("centre", [0, B+HC/2, (CF+BK)/2], [8.0, HC, CF-BK], WH), bx("wing", [6.3, B+HW/2, (WF+BK)/2], [4.8, HW, WF-BK], WH, mirror="x"),
+            bx("head", [0, B+HC+1.0, -.4], [4.2, 2.0, 3.4], WH)]
+    openings = []
+    def window_band(name, at, width, height, yaw, bays):
+        """A ribbon window: recess in the wall, glass set back, sill, head and mullions. Local +z out of the wall."""
+        openings.append(facing(name+"_cut", [bx("hole", [0, 0, 0], [width, height, .5], DARK)], at, yaw, mode="sub"))
+        frm.append(facing(name+"_frame", [bx("sill", [0, -height/2-.05, .02], [width+.24, .12, .20], TRIM), bx("lintel", [0, height/2+.04, -.01], [width+.16, .09, .12], FR),
+                                          bx("jamb", [width/2-.02, 0, -.08], [.09, height, .20], FR, mirror="x"),
+                                          bx("mullion", [0, 0, -.14], [.08, height, .10], FR, repeat=lin(bays-1, 1, 1, width/bays, 0, 0)),
+                                          bx("transom", [0, height*.18, -.16], [width, .06, .08], FR)], at, yaw))
+        gls.append(facing(name+"_glass", [bx("pane", [0, 0, -.21], [width+.02, height+.02, .05], GL)], at, yaw))
+    FL = [B+1.55, B+4.25, B+6.95]                                            # window middles per floor
+    for i, y in enumerate(FL):
+        for sg in (1, -1):
+            window_band(f"wf{i}{sg}", (sg*6.45, y, WF), 3.3, 1.35, 0, 4)
+            window_band(f"ws{i}{sg}", (sg*8.7, y, -.4), 6.4, 1.35, sg*90, 7)
+            if i: window_band(f"wi{i}{sg}", (sg*3.9, y, 2.6), 1.3, 1.35, -sg*90, 2)
+        if i: window_band(f"cf{i}", (0, y, CF), 6.6, 1.35, 0, 8)
+        window_band(f"back{i}", (0, y, BK), 6.8, 1.35, 180, 8)
+        for sg in (1, -1): window_band(f"wb{i}{sg}", (sg*6.3, y, BK), 3.6, 1.35, 180, 4)
+    # stair windows: tall glazed slots near the outer corners of the wings
+    for sg in (1, -1):
+        window_band(f"slot{sg}", (sg*8.7, B+4.35, 3.0), .7, 6.9, sg*90, 2)
+    window_band("head_back", (0, B+HC+1.0, -2.1), 2.6, .8, 180, 4)
+    # entrance opening and hall
+    openings.append(grp("door_cut", [bx("hole", [0, B+1.25, CF], [3.2, 2.5, 1.0], "#2c353d")], mode="sub"))
+    frm.append(grp("door_frame", [bx("jamb", [1.64, B+1.25, CF+.02], [.14, 2.5, .2], MET2, mirror="x"), bx("head", [0, B+2.55, CF+.02], [3.42, .14, .22], MET2), bx("track", [0, B+2.42, CF+.06], [3.2, .12, .14], MET)]))
+    # floor ledges, parapets, plinth: rings round each mass
+    def ring_(n, x, z, w, d, y, h, out, c, inner=None):
+        return grp(n, [bx("o", [0, 0, 0], [w+2*out, h, d+2*out], c), sub(bx("i", [0, 0, 0], [w-2*(inner if inner is not None else .0), h+1, d-2*(inner or 0)], c))], at=[x, y, z])
+    for sg in (1, -1):
+        frm += [ring_(f"wing_par{sg}", sg*6.3, (WF+BK)/2, 4.8, WF-BK, B+HW+.17, .38, .08, TRIM, .2), ring_(f"wing_plinth{sg}", sg*6.3, (WF+BK)/2, 4.8, WF-BK, B+.2, .4, .06, TRIM, .1)]
+    frm += [ring_("centre_par", 0, (CF+BK)/2, 8.0, CF-BK, B+HC+.17, .38, .08, TRIM, .2), ring_("head_par", 0, -.4, 4.2, 3.4, B+HC+2.1, .3, .09, TRIM, .2)]
+    con += [bx("floor_line", [0, B+2.8, 0], [30, .035, 30], "#b9c1c7", mode="seam", blend=.04), bx("floor_line2", [0, B+5.6, 0], [30, .035, 30], "#b9c1c7", mode="seam", blend=.04)]
+    con += openings
+    for x in (-6.3, 6.3):
+        con += [bx(f"roof{x}", [x, B+HW+.02, (WF+BK)/2], [4.4, .06, WF-BK-.4], ROOF)]
+    con += [bx("roof_c", [0, B+HC+.02, (CF+BK)/2], [7.6, .06, CF-BK-.4], ROOF), bx("roof_h", [0, B+HC+2.02, -.4], [3.8, .06, 3.0], ROOF)]
+    # hearts in relief on the head house
+    con += [heart_relief("heart_front", (0, B+HC+1.0, 1.3), .72, .16, RED), heart_relief("heart_r", (2.1, B+HC+1.0, -.4), .72, .16, RED, 90), heart_relief("heart_l", (-2.1, B+HC+1.0, -.4), .72, .16, RED, -90)]
+    frm += [bx("plaque", [0, B+HC+.95, 1.31], [1.7, 1.55, .05], FR, .02), sub(bx("plaque_in", [0, B+HC+.95, 1.34], [1.5, 1.35, .05], FR))]
+    # canopy: a half round roof on columns, with fascia
+    half_ = lambda n, r, y0, h, c: grp(n, [cy("disc", [0, y0+h/2, CF], r, h, c), cut(bx("front", [0, y0+h/2, CF+5], [20, h+.1, 10], c))])
+    frm += [half_("canopy", 3.25, B+2.85, .5, WH2), half_("canopy_lip", 3.36, B+3.3, .12, TRIM), half_("canopy_band", 3.3, B+2.98, .1, "#3f7fb5")]
+    frm += [grp("canopy_cols", [cy("col", [2.45, B+1.45, CF+1.6], .14, 2.9, WH), cy("base", [2.45, B+.08, CF+1.6], .22, .18, MET2, .2), cy("cap", [2.45, B+2.8, CF+1.6], .22, .12, MET2, .2)], mirror="x"),
+            cy("col_mid", [1.05, B+1.45, CF+2.85], .12, 2.9, WH, mirror="x"), heart_relief("heart_canopy", (0, B+3.1, CF+3.3), .26, .12, RED),
+            half_("lights", .9, B+2.79, .08, "#fbf3c9")]
+    con += [half_("step", 3.3, B, .09, PAVE2)]
+    for sg in (1, -1):                                                       # planters with shrubs, bollards, benches
+        frm += [bx(f"planter{sg}", [sg*3.55, B+.22, CF+2.75], [.85, .5, 1.3], TRIM, .08), cy(f"bollard{sg}", [sg*1.7, B+.38, 5.4], .11, .8, MET2, .5), cy(f"bollard2{sg}", [sg*2.7, B+.38, 5.4], .11, .8, MET2, .5)]
+        frm += [el(f"shrub{sg}{j}", [sg*3.55+dx, B+.6+dy, CF+2.75+dz], [s_, s_*.85, s_], "#5f9a54", blend=.08) for j, (dx, dy, dz, s_) in enumerate(((0, .04, -.34, .66), (.05, .12, .08, .76), (-.04, 0, .42, .52)))]
+    # roof plant: air units with fans, ducts, vents, a lift box
+    def unit_(n, x, y, z, w, d, h, fans):
+        k = [bx("case", [0, h/2+.12, 0], [w, h, d], MET, .06), bx("feet", [w/2-.15, .07, 0], [.14, .16, d*.9], MET2, mirror="x"),
+             bx("louvre", [0, h*.45+.12, d/2], [w*.8, .045, .12], DARK, mode="sub", repeat=lin(1, 4, 1, 0, h*.14, 0))]
+        for j in range(fans):
+            fx = (j-(fans-1)/2)*w/fans
+            k += [cy("shroud", [fx, h+.16, 0], min(w/fans, d)*.38, .1, MET2, .2), sub(cy("well", [fx, h+.24, 0], min(w/fans, d)*.30, .2, DARK)), cy("hub", [fx, h+.14, 0], .09, .1, MET)]
+        return grp(n, k, at=[x, y, z])
+    frm += [unit_("ac1", -6.6, B+HW, .9, 2.0, 1.2, .7, 2), unit_("ac2", -5.8, B+HW, -1.6, 1.1, 1.1, .6, 1), unit_("ac3", 6.5, B+HW, -.6, 2.2, 1.3, .75, 2), unit_("ac4", 2.9, B+HC, -2.8, 1.2, 1.0, .6, 1)]
+    frm += [rod("duct", (-6.6, B+HW+.4, .2), (-6.6, B+HW+.4, -1.6), .22, MET, round=1), rod("pipe", (-6.6, B+HW+.4, -1.6), (-6.0, B+HW+.4, -1.6), .22, MET, round=1),
+            grp("vents", [cy("stem", [0, .3, 0], .13, .6, MET2), lathe("hat", [0, .66, 0], [[.26, -.07], [.2, .03], [0, .1]], MET)], at=[6.0, B+HW, -3.0], repeat=lin(3, 1, 1, .8, 0, 0)),
+            bx("lift", [-2.6, B+HC+.55, -2.9], [1.3, 1.1, 1.3], WH2, .03), bx("lift_cap", [-2.6, B+HC+1.14, -2.9], [1.45, .1, 1.45], TRIM)]
+    # sliding doors
+    def door(sg):
+        x = sg*.79; k = [bx("pane", [x, B+1.19, CF-.12], [1.5, 2.28, .07], GL), bx("stile", [x+.72, B+1.19, CF-.12], [.08, 2.3, .11], MET), bx("stile2", [x-.72, B+1.19, CF-.12], [.08, 2.3, .11], MET),
+                         bx("rail", [x, B+2.29, CF-.12], [1.5, .10, .11], MET), bx("rail2", [x, B+.11, CF-.12], [1.5, .16, .11], MET), bx("grip", [sg*.14, B+1.15, CF-.05], [.05, .55, .09], "#e8edf0", .4)]
+        return grp("leaf", k)
+    tg = T("hospital", ["clinic", "doctor's office"], {"Concrete": {"material": "concrete", "hollow": True}, "Concrete_frames": "concrete", "Clear_glass_windows": "clear_glass",
+                                                      "Clear_glass_door_left": "clear_glass", "Clear_glass_door_right": "clear_glass"}, setting=["town"],
+           parts={"door_left": {"layers": ["Clear_glass_door_left"], "joint": "slide", "pivot": [-.79, .3, CF-.12], "axis": [-1, 0, 0]},
+                  "door_right": {"layers": ["Clear_glass_door_right"], "joint": "slide", "pivot": [.79, .3, CF-.12], "axis": [1, 0, 0]}})
+    return "everyday/architecture/buildings/hospital", "White hospital: middle block with head house and two wings, framed ribbon windows set into the walls, tall stair windows, half-round canopy over sliding doors, roof air units and vents, hearts in relief.", tg, [
+        lay("Concrete", con, .8), lay("Concrete_frames", frm, .65), lay("Clear_glass_windows", gls, .08, .2), lay("Clear_glass_door_left", [door(-1)], .08, .2), lay("Clear_glass_door_right", [door(1)], .08, .2)]
+
+
+# ================================================================ hotel
+@piece
+def hotel():
+    CR, CR2, ST, ST2, SL, SL2, DK, FR, GL, WOOD, BR, CLO, CLO2, WHT = "#ead7ae", "#dfc696", "#f4ead6", "#cbb995", "#5d6f85", "#4a5a6e", "#3b3a3c", "#fbf6ea", "#4f7f9e", "#7a4a2b", "#d9a83a", "#2f7d6d", "#c0282f", "#f2f2ee"
+    pl, con, lum, gls, brs, clo, stl = [], [], [], [], [], [], []
+    W, D, B = 9.0, 7.0, .2
+    G, FH, N = 3.0, 2.25, 4                                                    # ground floor, storey, storeys above
+    TOP = B+G+FH*N
+    con += [bx("pavement", [0, B/2, .5], [10.4, B, 9.2], ST2, .03), bx("kerb_lines", [0, B, .5], [1.3, .05, 12], "#a8997c", mode="seam", blend=.025, repeat=lin(8, 1, 1, 1.28, 0, 0))]
+    pl += [bx("body", [0, (B+TOP)/2, 0], [W, TOP-B, D], CR)]
+    holes = []
+    sides = [("f", 0, (0, 0, D/2), [-3.4, -1.7, 0, 1.7, 3.4]), ("b", 180, (0, 0, -D/2), [-3.4, -1.7, 0, 1.7, 3.4]), ("r", 90, (W/2, 0, 0), [-2.3, -.77, .77, 2.3]), ("l", -90, (-W/2, 0, 0), [-2.3, -.77, .77, 2.3])]
+    for q, yaw, o, xs in sides:
+        cuts, frames, panes, rails, bars = [], [], [], [], []
+        n = len(xs); step = xs[1]-xs[0]
+        # upper windows: one opening and one frame, repeated over bays and storeys
+        ym = B+G+FH*N/2-FH/2+1.12
+        rep = lin(n, N, 1, step, FH, 0)
+        cuts.append(grp("up", [bx("hole", [0, 0, 0], [.92, 1.55, .44], DK)], at=[0, ym, 0], repeat=rep))
+        frames.append(grp("trim", [grp("surround", [bx("o", [0, 0, .02], [1.14, 1.75, .12], FR), sub(bx("i", [0, 0, 0], [.9, 1.53, 1], FR))]), bx("sill", [0, -.9, .09], [1.28, .12, .22], ST),
+                                   bx("hood", [0, .98, .08], [1.28, .13, .2], ST), bx("key", [0, .98, .13], [.18, .24, .16], ST2),
+                                   bx("mullion", [0, 0, -.11], [.07, 1.55, .08], FR), bx("transom", [0, .3, -.11], [.92, .07, .08], FR)], at=[0, ym, 0], repeat=rep))
+        panes.append(grp("glass", [bx("pane", [0, 0, -.17], [.96, 1.6, .05], GL)], at=[0, ym, 0], repeat=rep))
+        # ground floor: arched windows (the middle of the front is the door)
+        for j, x in enumerate(xs):
+            if q == "f" and j == 2: continue
+            cuts.append(grp(f"arch{j}", [bx("hole", [0, -.2, 0], [1.12, 1.55, .5], DK), cz("round", [0, .575, 0], .56, .5, DK)], at=[x, B+1.45, 0]))
+            frames.append(grp(f"archtrim{j}", [grp("ring", [bx("o", [0, -.2, .02], [1.38, 1.55, .12], ST), cz("oc", [0, .575, .02], .69, .12, ST), sub(bx("i", [0, -.22, 0], [1.1, 1.57, 1], ST)), sub(cz("ic", [0, .575, 0], .55, 1, ST))]),
+                                               bx("sill", [0, -1.03, .08], [1.46, .14, .22], ST), bx("mull", [0, .0, -.12], [.07, 1.95, .08], FR), bx("tran", [0, .575, -.12], [1.14, .07, .08], FR), bx("key", [0, 1.27, .12], [.22, .3, .16], ST2)], at=[x, B+1.45, 0]))
+            panes.append(grp(f"archglass{j}", [bx("pane", [0, -.2, -.19], [1.15, 1.6, .05], GL), cz("top", [0, .575, -.19], .575, .05, GL)], at=[x, B+1.45, 0]))
+        # balconies: a slab on brackets with a railing, under chosen bays
+        bays = {"f": [(2, 0, 5.1), (2, 2, 5.1), (0, 1, 1.45), (4, 1, 1.45), (0, 3, 1.45), (4, 3, 1.45), (2, 3, 1.45)], "r": [(1, 1, 2.9), (1, 3, 2.9)], "l": [(1, 1, 2.9), (1, 3, 2.9)], "b": []}[q]
+        for bi, (j, fl, wdt) in enumerate(bays):
+            x = xs[j] if q == "f" else (xs[1]+xs[2])/2
+            y = B+G+FH*fl+.2; m = int(round(wdt/.19))
+            rails.append(grp(f"balc{bi}", [bx("slab", [0, 0, .28], [wdt, .13, .6], ST), bx("lip", [0, -.09, .28], [wdt-.14, .07, .52], ST2),
+                                          grp("brackets", [bx("br", [0, -.24, .13], [.14, .26, .26], ST2), sub(cx("bite", [0, -.39, .28], .19, .5, ST2))], repeat=lin(2, 1, 1, wdt-.55, 0, 0))], at=[x, y, 0]))
+            bars.append(grp(f"rail{bi}", [bx("baluster", [0, .38, .54], [.045, .64, .045], DK, repeat=lin(m, 1, 1, (wdt-.1)/(m-1), 0, 0)), bx("top", [0, .72, .54], [wdt, .07, .08], DK),
+                                         bx("side", [wdt/2-.03, .72, .28], [.07, .07, .58], DK, mirror="x"), bx("post", [wdt/2-.03, .38, .54], [.07, .7, .07], DK, mirror="x"),
+                                         bx("side_bar", [wdt/2-.03, .38, .3], [.045, .64, .045], DK, mirror="x")], at=[x, y, 0]))
+        holes.append(facing(f"{q}_cuts", cuts, o, yaw, mode="sub"))
+        con += [facing(f"{q}_trim", frames+rails, o, yaw)]
+        gls.append(facing(f"{q}_panes", panes, o, yaw))
+        if bars: stl.append(facing(f"{q}_rails", bars, o, yaw))
+    holes.append(grp("door_cut", [bx("hole", [0, B+1.2, D/2], [1.6, 2.4, .7], DK)], mode="sub"))
+    pl += [bx("band", [0, B+G+.0, 0], [20, .02, 20], CR2, mode="seam", blend=.02),
+           bx("courses", [0, B+1.45, 0], [20, .025, 20], CR2, mode="seam", blend=.045, repeat=lin(1, 6, 1, 0, .46, 0)), *holes]
+    # cornices, plinth, quoins
+    def ringo(n, y, h, out, c, rnd=0): return grp(n, [bx("o", [0, 0, 0], [W+2*out, h, D+2*out], c, rnd), sub(bx("i", [0, 0, 0], [W-.1, h+1, D-.1], c))], at=[0, y, 0])
+    con += [ringo("plinth", B+.22, .44, .08, ST2), ringo("string", B+G+.02, .18, .14, ST), ringo("string2", B+G+.18, .14, .08, ST2),
+            ringo("frieze", TOP-.18, .2, .07, ST2), ringo("cornice", TOP+.02, .2, .22, ST), ringo("cornice_top", TOP+.17, .12, .32, ST),
+            grp("dentils", [bx("d", [0, 0, D/2+.1], [.14, .14, .18], ST, repeat=lin(29, 1, 1, .31, 0, 0), mirror="z")], at=[0, TOP-.03, 0]),
+            grp("dentils_s", [bx("d", [W/2+.1, 0, 0], [.18, .14, .14], ST, repeat=lin(1, 1, 22, 0, 0, .31), mirror="x")], at=[0, TOP-.03, 0])]
+    con += [grp("quoins", [bx("q", [W/2-.14, 0, D/2-.14], [.42, .3, .42], ST, .06, mirror="xz")], at=[0, B+G+FH*N/2, 0], repeat=lin(1, int(FH*N/.42), 1, 0, .42, 0))]
+    # mansard roof with dormers
+    MH = 1.75; y0 = TOP+.2
+    def mansard(n, c):
+        t = 26
+        return grp(n, [bx("block", [0, y0+MH/2, 0], [W+.1, MH, D+.1], c),
+                       sub(bx("sf", [0, y0+MH/2, D/2+.05+.55], [20, 3.2, 1.1], c, rotate=[-t, 0, 0])), sub(bx("sb", [0, y0+MH/2, -D/2-.05-.55], [20, 3.2, 1.1], c, rotate=[t, 0, 0])),
+                       sub(bx("sr", [W/2+.05+.55, y0+MH/2, 0], [1.1, 3.2, 20], c, rotate=[0, 0, t])), sub(bx("sl", [-W/2-.05-.55, y0+MH/2, 0], [1.1, 3.2, 20], c, rotate=[0, 0, -t]))])
+    con += [mansard("roof", SL), bx("slates", [0, y0+MH/2, 0], [20, .025, 20], SL2, mode="seam", blend=.05, repeat=lin(1, 6, 1, 0, .26, 0))]
+    con += [grp("roof_edge", [bx("o", [0, 0, 0], [W-.55, .18, D-.55], ST, .15), sub(bx("i", [0, .14, 0], [W-1.0, .18, D-1.0], SL2))], at=[0, y0+MH+.02, 0])]
+    for q, yaw, o, xs in sides:
+        dk = [bx("cheek", [0, .66, -.36], [.82, .92, .62], FR), cz("arch_top", [0, 1.12, -.36], .41, .62, FR), cz("hood", [0, 1.12, -.33], .52, .66, ST), sub(cz("hood_in", [0, 1.12, -.33], .41, 1, ST)),
+              cut(bx("above", [0, 1.62, -.4], [1.4, 1.02, 1.2], ST)) ] if False else [
+              bx("cheek", [0, .66, -.36], [.82, .92, .62], FR), grp("cap", [cz("arch_top", [0, 1.12, -.34], .5, .68, ST), cut(bx("up", [0, 1.45, -.34], [1.2, .66, 1], ST))]),
+              sub(bx("hole", [0, .72, -.02], [.54, .82, .3], DK)), bx("sill", [0, .24, -.04], [.94, .11, .22], ST), bx("bar", [0, .72, -.13], [.06, .82, .05], FR)]
+        con += [facing(f"{q}_dormers", [grp("d", dk, repeat=lin(len(xs), 1, 1, xs[1]-xs[0], 0, 0))], (o[0], y0, o[2]), yaw)]
+        gls += [facing(f"{q}_dglass", [bx("pane", [0, .72, -.14], [.56, .84, .05], GL, repeat=lin(len(xs), 1, 1, xs[1]-xs[0], 0, 0))], (o[0], y0, o[2]), yaw)]
+    # entrance: doors of wood and glass, steps, canopy on brass posts, carpet, lamps, shrubs
+    F = D/2
+    for sg in (1, -1):
+        lum += [bx(f"leaf{sg}", [sg*.39, B+1.02, F-.2], [.76, 2.02, .09], WOOD, .03), sub(bx(f"light{sg}", [sg*.39, B+1.32, F-.2], [.5, 1.2, .3], WOOD, .05))]
+        gls.append(bx(f"door_glass{sg}", [sg*.39, B+1.32, F-.2], [.54, 1.24, .04], GL))
+        brs += [bx(f"handle{sg}", [sg*.1, B+1.0, F-.13], [.05, .45, .07], BR, .5), cy(f"post{sg}", [sg*1.2, B+1.3, F+1.45], .055, 2.6, BR), cy(f"foot{sg}", [sg*1.2, B+.05, F+1.45], .13, .1, BR, .3),
+                el(f"knob{sg}", [sg*1.2, B+2.66, F+1.45], [.16, .16, .16], BR), rod(f"stay{sg}", (sg*1.2, B+2.55, F+1.45), (sg*1.2, B+2.6, F-.05), .03, BR),
+                grp(f"lamp{sg}", [bx("arm", [0, 0, .08], [.05, .05, .2], BR), bx("cage", [0, .02, .2], [.2, .34, .18], BR, .15), bx("light", [0, .02, .26], [.12, .24, .1], "#ffefb8", .2), lathe("cap", [0, .24, .2], [[.14, -.05], [0, .09]], BR)], at=[sg*1.08, B+1.85, F])]
+        con += [bx(f"urn{sg}", [sg*1.75, B+.3, F+.5], [.55, .6, .55], ST2, .15), el(f"bush{sg}", [sg*1.75, B+.86, F+.5], [.7, .75, .7], "#5c8f4a"), el(f"bush_top{sg}", [sg*1.75, B+1.22, F+.5], [.44, .5, .44], "#6aa055", blend=.08)]
+    lum += [bx("transom_bar", [0, B+2.11, F-.2], [1.6, .12, .12], WOOD), bx("mid", [0, B+1.05, F-.2], [.06, 2.1, .12], WOOD)]
+    gls.append(bx("fan", [0, B+2.28, F-.2], [1.58, .26, .04], GL))
+    con += [grp("door_surround", [bx("o", [0, B+1.32, F+.04], [1.95, 2.64, .16], ST), sub(bx("i", [0, B+1.2, F], [1.58, 2.4, 1], ST))]), bx("step", [0, B+.07, F+.38], [2.3, .14, .8], ST, .04)]
+    canopy = [grp("top", [cz("barrel", [0, B+1.95, F+.8], 1.55, 1.6, CLO), sub(cz("under", [0, B+1.83, F+.8], 1.55, 2.0, "#245f54")), cut(bx("upper", [0, B+3.3, F+.8], [2.6, 1.3, 2], CLO))])]
+    canopy += [grp("valance", [bx("v", [0, B+2.62, F+1.56], [2.62, .24, .07], CLO), sub(cz("scallop", [0, B+2.48, F+1.56], .14, .3, CLO, repeat=lin(9, 1, 1, .3, 0, 0)))]),
+               bx("valance_side", [1.28, B+2.62, F+.8], [.07, .24, 1.55], CLO, mirror="x")]
+    clo += canopy + [bx("carpet_in", [0, B+.16, F+.55], [1.3, .05, .5], CLO2), bx("carpet_step", [0, B+.09, F+.8], [1.3, .13, .05], CLO2), bx("carpet", [0, B+.025, F+1.55], [1.3, .05, 1.5], CLO2),
+                     bx("carpet_edge", [.55, B+.06, F+1.55], [.07, .03, 1.45], "#e8b84a", mirror="x")]
+    # the roof sign: a big bed on legs
+    ry = y0+MH+.1
+    stl += [grp("bed", [grp("legs", [bx("leg", [1.45, .28, .55], [.16, .6, .16], "#2c4f86", mirror="xz")]),
+                        bx("frame", [0, .66, 0], [3.3, .22, 1.35], "#2c4f86", .15),
+                        bx("head_board", [-1.68, 1.12, 0], [.22, 1.4, 1.35], "#2c4f86", .5), bx("foot_board", [1.68, .86, 0], [.2, .85, 1.35], "#2c4f86", .5),
+                        bx("mattress", [0, .9, 0], [3.14, .3, 1.24], WHT, .5), bx("pillow", [-1.14, 1.13, 0], [.68, .26, .95], "#fbfbf6", .85, rotate=[0, 0, 10]),
+                        bx("blanket", [.42, .96, 0], [2.3, .3, 1.32], "#e8a92c", .35), bx("fold", [-.68, 1.1, 0], [.3, .13, 1.32], WHT, .7)], at=[0, ry, .4])]
+    for x, z, w, d, h in ((-2.6, -1.6, 1.1, .9, .55), (-1.0, -2.0, .7, .7, .4), (2.5, -1.5, 1.3, 1.0, .6)):
+        con += [grp(f"plant{x}", [bx("case", [0, h/2, 0], [w, h, d], ST2, .08), bx("slot", [0, h*.55, d/2], [w*.75, .04, .1], DK, mode="sub", repeat=lin(1, 3, 1, 0, h*.2, 0)), cy("fan", [0, h+.02, 0], min(w, d)*.3, .07, "#8d8f91", .2)], at=[x, ry-.1, z])]
+    con += [bx("chimney", [3.0, ry+.25, 1.6], [.6, .7, .6], CR2, .03), bx("chimney_cap", [3.0, ry+.65, 1.6], [.76, .12, .76], ST)]
+    tg = T("hotel", ["inn", "motel"], {"Plaster": {"material": "plaster", "hollow": True}, "Concrete": "concrete", "Lumber": "lumber", "Clear_glass": "clear_glass", "Brass": "brass", "Cloth": "cloth", "Steel_sign": "steel"}, setting=["town"])
+    return "everyday/architecture/buildings/hotel", "Tall cream hotel: arched ground floor, four storeys of framed windows, balconies with iron railings, cornice with dentils, slate mansard with dormers, green canopy and red carpet, a big bed sign on the roof.", tg, [
+        lay("Plaster", pl, .85), lay("Concrete", con, .75), lay("Lumber", lum, .6), lay("Clear_glass", gls, .08, .2), lay("Brass", brs, .3, .8), lay("Cloth", clo, .9), lay("Steel_sign", stl, .45, .5)]
 
 
 # ---------------------------------------------------------------- write
