@@ -6,15 +6,16 @@
  "brief": "Toy blaster, about 0.06x0.18x0.3 m (width x height x depth, y up). Bright water-pistol shape, obviously a toy. Layers (name=material): Plastic=plastic; Plastic_trigger=plastic. Moving or loose parts: trigger.",
  "layers": [
   "Plastic",
-  "Plastic_trigger"
+  "Plastic_trigger",
+  "Plastic_pump"
  ],
  "dims_m": [
-  0.069,
-  0.222,
-  0.263
+  0.095,
+  0.248,
+  0.365
  ],
- "candidate": "c01",
- "made": "2026-12-24",
+ "candidate": "c02",
+ "made": "2026-12-25",
  "human_checked": false,
  "tags": {
   "schema": 1,
@@ -24,17 +25,11 @@
    "gun",
    "pistol",
    "blaster",
-   "squirt gun"
+   "squirt gun",
+   "water gun",
+   "soaker"
   ],
   "mount": "held",
-  "layers": {
-   "Plastic": {
-    "material": "plastic"
-   },
-   "Plastic_trigger": {
-    "material": "plastic"
-   }
-  },
   "setting": [
    "garden"
   ],
@@ -45,15 +40,43 @@
     ],
     "joint": "hinge",
     "pivot": [
-     0,
-     0.108,
-     -0.022
+     0.0,
+     0.093,
+     -0.007
     ],
     "axis": [
      1,
      0,
      0
     ]
+   },
+   "pump": {
+    "layers": [
+     "Plastic_pump"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.0,
+     0.108,
+     0.1
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_trigger": {
+    "material": "plastic"
+   },
+   "Plastic_pump": {
+    "material": "plastic"
    }
   }
  }

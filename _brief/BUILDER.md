@@ -1,0 +1,33 @@
+# How a builder of the everyday redo works
+
+You remake SDF assets in this library. The present ones were made fast and are much weaker than the rest; the user wants each made again properly, **quality before number**. Your task message names your batch (`redoNN`), your types and hints for each.
+
+**Read first, in this order:** `_brief/REDO.md` (what must stay the same, known traps), `_brief/EVERYDAY.md`, `_brief/GUIDE.md`, `_brief/JUDGING.md`, `_brief/CONSTRUCTION.md`, `_brief/TAGS.md` (sections 0 to 3), "Form rules" and "Working" in `_brief/FANTASY.md`. **The bar:** look once at `contact_sheets/chinese.png` and at the sheets your task message names.
+
+## Rules
+- In every shell command that builds, first `export GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never run geode.exe yourself without arguments: it opens an app on the user's screen.
+- Builds in the foreground, at most three side by side: other builders share the PC.
+- Your script is `tools/designs/redoNN.py`, your scratch folder `_scratch/redoNN/`. Do not touch or open the scripts of batches that are still running.
+- Each type has a picture, `_scratch/refs/<pack>/<id>.jpg`. Learn the form from it; copy no real make.
+- One new candidate from scratch, worked out well, in the next FREE number: list the `candidates` folder first, some types already have a c02, and an existing file is never overwritten. A second, really different one only where the first is not clearly good. Not a few more shapes on the old one.
+- What the game depends on stays: id, `tags.is`, aka, facing +Z, placed as the present one, the layer names and materials of the type's brief (or of the present candidate; more layers are fine), moving and loose parts at least as good as now.
+- REAL size, within `max_dim_m`, no `scale`. Where the task message gives another size, build that; the size gate failing there is expected, leave type.json alone.
+- No lettering, digits, logos, brands or brand colours.
+- Do not promote, commit, edit votes or start other agents.
+
+## What makes the difference
+True proportions and one strong outline first. Then real construction: how the thing is made, where its parts meet, edges with the right softness, thickness, seams, screws, hinges, folds. Then the details people know it by. All sides finished.
+
+What was sent back so far, so do not repeat it:
+- soft and organic things built from perfect balls or pebbles, evenly spaced; pits like holes in cheese; cracks and creases like carved grooves; foil or cloth as jagged plates;
+- parts that cut into each other or stick out where they should hug (a lid through its can, a mudguard ahead of its wheel);
+- shapes good from the front only: tapering tips must taper in thickness too; look at the three-quarter view;
+- odd caps or buttons where a tip or an end should be one smooth surface;
+- a big thing built as a miniature because `max_dim_m` was too small: say so in the report instead.
+
+## Practical
+- Helpers: `tools/sdfkit.py`, `tools/animal_kit.py`, the finished `tools/designs/redo*.py` (may be read and imported), `sh25.py` to `sh33b.py` (props), `sh32.py`, `sh34.py` (buildings), `he16.py` (`fine`, `up` for thin curves). `ev_*.py` are the old scripts of these packs: helpers only, not the bar.
+- Splines are never thinner than radius 1 cm: design small things larger inside a group with `size`.
+- About 150 shapes (vehicles, buildings, figures 300) where they earn their place; build time under 40 s on a quiet PC.
+- Work in two parts: design, build, look large from all sides in `img/cNN_color.png` and beside the picture with `tools/review.py`, fix, look again; then the next part. Check with `python tools/gates.py <dir>:cNN`. Look at the final version of every piece before you report.
+- Finish with one report of at most 20 short lines: candidate, shape count, what is still weak.
