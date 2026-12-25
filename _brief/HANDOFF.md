@@ -1,6 +1,6 @@
 # Handoff of the culture run (24 Dec 2026, 15:15 local)
 
-Written when the run was going to move to another machine; the user then let it go on at the first one (24 Dec, 17:40). Do not run it on two machines at once. The table and batches below are as of 15:15. Read this first, then `RUN.md` (how the manager works), `CULTURES.md` (the builders' brief), `REFERENCE_PACKS.md` and `TAGS.md`.
+Written when the run was going to move to another machine; the user then let it go on at the first one (24 Dec, 17:40). Do not run it on two machines at once. The table and batches are updated at the end of a round. Read this first, then `RUN.md` (how the manager works), `CULTURES.md` (the builders' brief), `REFERENCE_PACKS.md` and `TAGS.md`.
 
 ## Set up a new machine
 1. Clone this repo and `https://github.com/simenstroek/Geode` next to it, then `cargo build --release` in Geode (the run used commit 50d5c5a). Or set `GEODE_EXE` to a build. If the user works in Geode on the same machine, use a copy of the exe, so a rebuild does not get in the way. **Never start geode.exe without arguments or with `--version`: it opens the app.**
@@ -9,41 +9,30 @@ Written when the run was going to move to another machine; the user then let it 
 4. `python tools/culture_types.py left` and `python tools/tags.py test` should both run.
 5. Images in `img/` are not in git. `python tools/lib.py build <type dir>` makes them again.
 
-## Where it stands
-953 of 1363 types done in the eight started cultures. Chinese and Indian: lists ready, nothing built.
+## Where it stands (25 Dec 2026, about 01:00 local)
+1550 of 1677 types done in the ten cultures. What is open is nearly all hero work.
 
-| culture | done | open |
-|---|---|---|
-| Korean | 171 | 0 |
-| Norse | 147 | 22 |
-| Celtic | 142 | 34 |
-| Native American | 103 | 63 |
-| Maori | 103 | 56 |
-| First Nations | 102 | 64 |
-| Latin American | 93 | 85 |
-| African | 92 | 86 |
-| Chinese | 0 | 156 |
-| Indian | 0 | 157 |
+| culture | done | open | open types |
+|---|---|---|---|
+| Korean | 171 | 0 |  |
+| Norse | 169 | 0 |  |
+| Celtic | 174 | 4 | statue_warrior_stone cauldron_gundestrup cup_hoard_gold tree_yew_ancient |
+| Native American | 158 | 8 | totem_serpent_mound house_earth_lodge cliff_dwelling fireplace_corner tower_round_stone kiva_roofed house_grass courtyard_adobe |
+| Maori | 154 | 5 | pa_terraced_hill bridge_carved house_long_veranda storehouse_carved_high marae_terrace |
+| First Nations | 162 | 4 | pole_mortuary statue_bear_mother canoe_grave_house cache_carved_legs |
+| Latin American | 157 | 21 | church_colonial ballcourt_ring churros_chocolate head_serpent_feathered mask_rain_god relief_jaguar balustrade_serpent stone_sun_hitching arch_baroque capital_twisted gate_iron_scroll arch_corbelled pyramid_serpents palace_columns pyramid_talud_dark tower_sun_curved church_baroque_front cloister_corner house_corner_balcony town_hall fort_corner_sentry |
+| African | 160 | 17 | obelisk_aksum church_rock_hewn great_wall_zimbabwe pinnacle_egg arch_lobed doorframe_swahili door_swahili palace_earth_tower gate_earth_towers mosque_front house_tower_batammariba house_swahili_front mosque_porch_white tomb_domed house_shell_earth fort_kasbah gate_ornate_earth |
+| Chinese | 127 | 29 | lantern_palace vase_dragon ding_bronze rock_scholar pipa bells_bianzhong armchair_horseshoe screen_lacquer guandao shield_tiger armour_lamellar junk statue_crane statue_buddha_chinese warrior_terracotta horse_tang screen_wall pagoda_seven bell_tower gate_tower_city tower_great_wall paifang_wood paifang_stone hall_palace teahouse tulou pavilion_six pavilion_lake bridge_covered |
+| Indian | 118 | 39 | lamp_tiers lantern_pierced tabla sitar parasol_royal throne_lion_indian jhoola statue_elephant nandi statue_ganesha statue_nataraja statue_buddha_indian statue_apsara talwar gada howdah rath_chariot column_ashoka doorway_cusped_red door_panelled_indian jharokha chhatri dome_marble roof_temple_tiers panel_peacock spout_makara knocker_elephant knocker_lion_indian gate_fort gate_iwan gate_chhatris gopuram temple_nagara taj stupa palace_pavilion haveli stepwell_corner ghat_pavilion |
 
 ## Next batches
-**Opus (heroes, 5 or 6 a batch)**
-- he31: norse column_dragon_head, column_serpent_coiled, church_small_round, gatehouse_church, fort_ring, gate_tower_palisade.
-- he32: norse hall_mead, boathouse_naust, statue_odin_throne, statue_thor_goats, then the Celtic heroes, with the redo of lintel_beast.
+- **Opus:** Chinese gates, pagoda, halls (he45: screen_wall, paifang_wood, paifang_stone, pagoda_seven, bell_tower, gate_tower_city), Indian doors, domes, statues and temples, the last First Nations, Maori and Native American heroes, Latin and African carving.
+- **Sonnet:** the redos below, then the plainer hero buildings of the African and Latin American packs. Sonnet built such buildings well in sh12, sh15 and sh34.
+- **After that:** write new type lists for the ten cultures by own judgement (user), bare things only, no people or animals but statues.
 
-**Sonnet (about 20 a batch)**
-- sh09: the redos below, norse bridge_log and house_storage_stabbur, the Celtic post for ramparts, then the rest of Celtic.
-- After that the sheet types (`cells` starting with e. or l.) of Latin American, African, Maori, First Nations, Native American.
-- Then Chinese and Indian: `python tools/reference_types.py chinese indian` makes the folders, `... left chinese` lists what is open.
-- Last the types without a picture (round 2 in `tools/expansion_types.py`). Their briefs were written before the rule of one thing per asset: strip the goods from them first.
-- When all of that is done: keep expanding these ten cultures by own judgement (user).
+**Redo:** latin churros_chocolate (ridged sticks, sugar crust), celtic cup_hoard_gold (few big clear pieces), celtic tree_yew_ancient (one massive trunk with a hollow).
 
-**Redo** (weak candidates are in git, not promoted; use the next free number)
-- celtic/architecture/doors/lintel_beast (Opus): the beasts read as snails. Two long S-curved beasts biting each other, ref e.1.6.
-- celtic/architecture/roofs/roof_thatch_slope: reads as split shingles. Thick shaggy straw in 3 or 4 soft overlapping tiers, ragged hairy eave, one rope or pole.
-- celtic/architecture/garden/spring_niche: the back wall stops short, so there is a see-through gap under the top of the arch. Back of coursed stone; the spout a carved head or block, not an egg.
-
-**To add**
-- A Celtic corner post for the ramparts (1.0 m thick, 2.6 m high: wall_rampart, wall_rampart_stairs, gate_stone_tower, gate_drawbridge). The post of the .5 m house kit is too narrow for them.
+**To add:** an Indian corner piece for temple/frieze_elephants (its picture is a corner).
 
 ## Rules from the user that are easy to miss
 - Only the ten cultures. Another agent reworks the older packs.
@@ -62,7 +51,7 @@ Written when the run was going to move to another machine; the user then let it 
 7. Update this file at the end of a round.
 
 ## Helpers in the design scripts (`tools/designs/`)
-he29 tiled roofs (`slope`, `hipped`, `gabled`); he30 interlace (`ribbons`, `chain`); he16 `fine`, `up`, `knot`; he15 `double` spirals, `carve`; he28 dragon head, `volute`, `plates`; ar01 Korean, ar02 Norse, ar03 Celtic, ar04 African and pueblo, ar05 Latin and First Nations, ar06 Maori kits; he17 longhouse sod and stave church; sh07 turf; he27, he18 Maori figures; people.py, beasts.py anatomy for statues.
+he29 tiled roofs (`slope`, `hipped`, `gabled`); he30 interlace (`ribbons`, `chain`); he16 `fine`, `up`, `knot`; he15 `double` spirals, `carve`; he28 dragon head, `volute`, `plates`; ar01 Korean, ar02 Norse, ar03 Celtic, ar04 African and pueblo, ar05 Latin and First Nations, ar06 Maori kits; he17 longhouse sod and stave church; sh07 turf; he27, he18 Maori figures; people.py, beasts.py anatomy for statues; he35, he36 Maori faces and ancestors; he37 to he40 Northwest Coast formline and crest poles; sh23, sh24, sh27 Chinese kit; he41 to he43 Chinese brackets, dragons, lion; sh29, sh32 Indian kit; he44 elephants; sh09, sh14 shaggy thatch.
 
 ## Known loose ends
 - Slow to build (35 to 50 s, the aim is 30): norse cabin_sod, byre, rampart_earth; celtic steps_rough.
