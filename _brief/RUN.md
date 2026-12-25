@@ -1,6 +1,7 @@
 # Unattended run: culture packs (since 23 Dec 2026; replaces the older rules below)
 
 **On hold since 25 Dec 2026, 03:40 (user): the everyday, food and vehicles redo comes first, `REDO.md`. Usage limits, number of workers and judging below hold for it too.**
+**Everyday redo, workers (user, 25 Dec 2026): 4 Sonnet builders (about 12 simple types each) and 1 Opus builder (about 7: animals, clothes, people, figures) at once. Unattended: never stop to ask the user, decide and note it.** Common part of every builder prompt: `_brief/BUILDER.md`. What is left: `python tools/run/next.py`.
 
 **Where the culture run stands, the next batches and how to set up a new machine: `HANDOFF.md`.**
 
