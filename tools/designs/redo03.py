@@ -1,11 +1,8 @@
-"""REDO03: everyday redo, car and labrador. Usage: python tools/designs/redo03.py [car] [dog]   (writes candidates/c11.json)"""
+"""REDO03: everyday redo, the car. Usage: python tools/designs/redo03.py   (writes candidates/c11.json)"""
 import json, math, pathlib, sys
-import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
-from he01 import spl, R, rot, euler, frame
-from beasts import Hide, lay, groove, front, side, over, look, muscle, foreleg, hindleg, Head, finish
 
 def r4(v): return round(float(v), 4)
 def P(*v): return [r4(q) for q in v]
@@ -14,7 +11,7 @@ def rod(n, a, b, r, c, rd=.3, **k): return {"name": n, "brush": "cylinder", "fro
 def span(n, x0, x1, y0, y1, z0, z1, c, **k): return box(n, P((x0+x1)/2, (y0+y1)/2, (z0+z1)/2), P(x1-x0, y1-y0, z1-z0), c, **k)
 
 # ====================================================================== CAR
-BLUE, BLUE_D, DARK, BLACK, GLASS = "#2f6fbe", "#24578f", "#33383f", "#1b1d21", "#4e6d86"
+BLUE, BLUE_D, DARK, BLACK, GLASS = "#3478c9", "#163a63", "#33383f", "#1b1d21", "#4e6d86"
 SILVER, SILVER_D, TYRE, SEAT, SEAT_L = "#cfd5da", "#8b929a", "#282a2e", "#4a505a", "#6a717c"
 ZW = (1.335, -1.31); WR = .322; TX = .765
 
@@ -57,9 +54,10 @@ def lower(d, c, end=None):
         px, py = .888+n[0]*(d+3), .86+n[1]*(d+3)
         k.append(box(f"shoulder{sg}", P(sg*px, py, 0), [6, 6, 10], c, rotate=[0, 0, r4(math.degrees(math.atan2(n[1], sg*n[0])))], mode="sub", blend=.012))
     for sg in (1, -1): k.append(cyl(f"plan_side{sg}", P(-sg*(12-.908), .6, 0), r4(12+d), 4, c, mode="intersect", blend=.012))
+    if end == "m": top["children"] = top["children"]; k = [top, *k[3:]]
+    if end == "m": return grp("lower", k)
     if end == "f": top["children"] = top["children"][:1]; k = [top, k[1], *k[3:]]
     if end == "r": top["children"] = top["children"][1:]; k = [top, *k[2:]]
-    if end == "m": return grp("lower", k)
     k += [grp("plan_nose", [cyl("n", P(0, .6, .035), r4(2.20+d), 3, c), span("b", -1.2, 1.2, -1, 2, -3, 1.2, c)], mode="intersect", blend=.11),
           grp("plan_tail", [cyl("t", P(0, .6, .365), r4(2.60+d), 3, c), span("a", -1.2, 1.2, -1, 2, -1.2, 3, c)], mode="intersect", blend=.11)]
     if end == "f": k.pop()
@@ -67,15 +65,15 @@ def lower(d, c, end=None):
     return grp("lower", k)
 
 def green(d, c):
-    screen = [(1.04, .93), (.64, 1.245), (.16, 1.455)]; roof = [(.40, 1.425), (-.40, 1.492), (-1.10, 1.405)]; back = [(-.78, 1.47), (-1.31, 1.255), (-1.76, .99)]
-    flank = [(.838, .95), (.745, 1.27), (.62, 1.49)]
-    return grp("green", [span("house", -1, 1, .86, 1.7, -2.0-d, 1.3+d, c),
+    screen = [(1.04, 0.93), (.64, 1.265), (.16, 1.491)]; roof = [(.40, 1.459), (-.40, 1.531), (-1.10, 1.437)]; back = [(-.78, 1.508), (-1.31, 1.275), (-1.76, 0.99)]
+    flank = [(.838, 0.95), (.745, 1.292), (.62, 1.529)]
+    return grp("green", [span("house", -1, 1, .86, 1.75, -2.0-d, 1.3+d, c),
                          cx_("screen", screen, d, c, mode="intersect", blend=.09), cx_("roof", roof, d, c, mode="intersect", blend=.11), cx_("back", back, d, c, mode="intersect", blend=.09),
                          cz_("side_r", flank, d, c, 1, mode="intersect", blend=.07), cz_("side_l", flank, d, c, -1, mode="intersect", blend=.07)])
 
-def body(d, c, n="body", **k):
+def body(d, c, n="body", end=None, **k):
     g = green(d, c); g["blend"] = .028
-    return grp(n, [lower(d, c), g], **k)
+    return grp(n, [lower(d, c, end), g], **k)
 def skin(n, d, c, region, on="f", inner=None, minus=(), **k):
     """The body's own surface, d proud, where `region` passes through it. on: the part of the body under it: f, r, m(iddle), g(lasshouse)."""
     part = (lambda q: green(q, c)) if on == "g" else (lambda q: lower(q, c, on))
@@ -85,15 +83,15 @@ def skin(n, d, c, region, on="f", inner=None, minus=(), **k):
     return grp(n, kids, **k)
 
 # window outlines (z, y), counter-clockwise with z to the right
-W_F = [(-.235, 1.015), (.80, 1.0), (.26, 1.375), (-.235, 1.392)]
-W_R = [(-1.27, 1.06), (-.345, 1.025), (-.345, 1.392), (-.86, 1.36)]
-W_S = [(-.70, 1.0), (.70, 1.0), (.57, 1.39), (-.57, 1.39)]
-W_B = [(-.66, 1.085), (.66, 1.085), (.53, 1.375), (-.53, 1.375)]
+W_F = [(-.235, 1.016), (.80, 1.0), (.26, 1.405), (-.235, 1.423)]
+W_R = [(-1.27, 1.065), (-.345, 1.027), (-.345, 1.423), (-.86, 1.389)]
+W_S = [(-.70, 1.0), (.70, 1.0), (.57, 1.421), (-.57, 1.421)]
+W_B = [(-.66, 1.092), (.66, 1.092), (.53, 1.405), (-.53, 1.405)]
 def windows(d, c, n="windows", **k):
     return grp(n, [poly("front_side", W_F, "zy", c, d), poly("rear_side", W_R, "zy", c, d),
                    poly("windscreen", W_S, "xy", c, d, depth=(.12, 1.4)), poly("rear_screen", W_B, "xy", c, d, depth=(-2.0, -.9))], **k)
 
-DOOR = [(-.255, .355), (.905, .355), (.945, .99), (.29, 1.445), (-.255, 1.455)]
+DOOR = [(-.255, 0.355), (.905, 0.355), (.945, 0.99), (.29, 1.461), (-.255, 1.467)]
 def door_poly(d, c, sx, hinge=0.):
     pts = [(z+(hinge if z > .5 else 0), y) for z, y in DOOR]
     return poly("outline", pts, "zy", c, d, x=(.55, 1.3) if sx > 0 else (-1.3, -.55))
@@ -134,19 +132,19 @@ def car():
     Y = dict(mirror="x")
     st = [body(0, BLUE, "shell")]
     st += [cyl(f"arch{i}", P(.93, WR, z), .388, .70, BLACK, axis="x", mode="sub", blend=.01, mirror="x") for i, z in enumerate(ZW)]
-    st.append(grp("cabin_hollow", [body(-.048, DARK), span("room", -1, 1, .42, 1.7, -1.22, .98, DARK, mode="intersect")], mode="sub"))
-    st.append(grp("boot_hollow", [body(-.045, DARK), span("boot", -.70, .70, .60, 1.2, -2.12, -1.60, DARK, mode="intersect")], mode="sub"))
+    st.append(grp("hollows", [body(-.048, DARK), grp("rooms", [span("room", -1, 1, .42, 1.7, -1.22, .98, DARK), span("boot", -.70, .70, .60, 1.2, -2.12, -1.60, DARK)], mode="intersect")], mode="sub"))
     st.append(windows(0, BLACK, mode="sub"))
-    for sx in (1, -1):
-        st.append(grp(f"door_hole{sx}", [door_poly(.006, DARK, sx), body(-.05, DARK, "keep", mode="sub")], mode="sub"))
-    st.append(grp("boot_hole", [span("cut", -.606, .606, .80, 1.4, -2.5, -1.62, DARK), body(-.04, DARK, "keep", mode="sub")], mode="sub"))
-    # lamp and grille recesses
-    recess = lambda n, pts, depth, rng: grp(n, [poly("o", pts, "xy", BLACK, depth=rng), {**lower(-depth, BLACK, "f" if rng is FRONT else "r"), "mode": "sub"}], mode="sub")
-    st += [recess("head_r", HEAD, .035, FRONT), recess("head_l", mx(HEAD), .035, FRONT), recess("grille", GRILLE, .04, FRONT), recess("intake", INTAKE, .045, FRONT),
-           recess("fog_r", FOG, .03, FRONT), recess("fog_l", mx(FOG), .03, FRONT), recess("tail_r", TAIL, .028, REAR), recess("tail_l", mx(TAIL), .028, REAR)]
+    st.append(grp("leaf_holes", [grp("leaves", [door_poly(.006, DARK, 1), span("boot_cut", 0, .606, .80, 1.4, -2.5, -1.62, DARK)]), body(-.047, DARK, "keep", mode="sub")], mode="sub", mirror="x"))
+    # lamp and grille recesses: one side, mirrored, one inner copy per end
+    half_ = lambda pts: [(max(0, x), y) for x, y in pts]
+    st.append(grp("front_recesses", [grp("holes", [poly("head", HEAD, "xy", BLACK, depth=FRONT), poly("grille", GRILLE, "xy", BLACK, depth=FRONT), poly("intake", INTAKE, "xy", BLACK, depth=FRONT), poly("fog", FOG, "xy", BLACK, depth=FRONT)]),
+                                      {**lower(-.036, BLACK, "f"), "mode": "sub"}], mode="sub", mirror="x"))
+    st.append(grp("tail_recess", [poly("tail", TAIL, "xy", BLACK, depth=REAR), {**lower(-.028, BLACK, "r"), "mode": "sub"}], mode="sub", mirror="x"))
     # panel joints
     rear_door = [(-.90, .355), (-.262, .355), (-.262, 1.455), (-.90, 1.43), (-1.30, 1.06), (-1.19, .80)]
-    st.append(poly("rear_door_joint", [(-.93, .355), (-.262, .355), (-.262, 1.45), (-.95, 1.42), (-1.33, 1.04), (-1.18, .66)], "zy", BLUE_D, mode="seam", blend=.011, chamfer=True))
+    st.append(grp("rear_door_joint", [poly("upper", [(-1.25, 0.79), (-.262, 0.79), (-.262, 1.459), (-.95, 1.432), (-1.36, 1.022)], "zy", BLUE_D),
+                                      poly("middle", [(-1.25, 0.8), (-.95, 0.63), (-.262, 0.63), (-.262, 0.8)], "zy", BLUE_D),
+                                      poly("low", [(-.87, 0.355), (-.262, 0.355), (-.262, 0.64), (-.96, 0.64)], "zy", BLUE_D)], mode="seam", blend=.019, chamfer=True))
     st.append(span("hood_joint", -.68, .68, .5, 1.3, 1.03, 2.13, BLUE_D, mode="seam", blend=.011, chamfer=True))
     st.append(span("front_bumper_joint", -1.2, 1.2, .0, .525, 1.80, 3, BLUE_D, mode="seam", blend=.011, chamfer=True))
     st.append(span("rear_bumper_joint", -1.2, 1.2, .0, .60, -3, -1.80, BLUE_D, mode="seam", blend=.011, chamfer=True))
@@ -168,7 +166,7 @@ def car():
            span("console", -.11, .11, .41, .66, -.30, .80, DARK, round=.3), rod("gear", (0, .62, .25), (0, .76, .22), .018, SILVER_D), ball("knob", [0, .77, .22], .055, BLACK),
            grp("steering", [cyl("o", [0, 0, 0], .175, .04, BLACK, axis="z", round=.7), cyl("i", [0, 0, 0], .138, .2, BLACK, axis="z", mode="sub", blend=.012),
                             box("spoke", [0, 0, 0], [.30, .032, .025], BLACK), box("spoke_low", [0, -.075, 0], [.035, .15, .025], BLACK), cyl("boss", [0, 0, 0], .055, .045, DARK, axis="z", round=.4)], at=[.37, .945, .58], rotate=[18, 0, 0]),
-           rod("column", (.37, .945, .58), (.37, .86, .76), .03, BLACK), span("mirror_inner", -.10, .10, 1.32, 1.385, .26, .30, BLACK, round=.5), rod("mirror_stalk", (0, 1.37, .28), (0, 1.43, .25), .012, BLACK)]
+           rod("column", (.37, .945, .58), (.37, .86, .76), .03, BLACK), span("mirror_inner", -.10, .10, 1.346, 1.416, .26, .30, BLACK, round=.5), rod("mirror_stalk", (0, 1.4, .28), (0, 1.464, .25), .012, BLACK)]
     # plates, underside
     st += [skin("plate_front", .016, "#eef0ea", span("p", -.235, .235, .478, .558, 1.8, 2.5, "#eef0ea", round=.2)),
            skin("plate_rear", .012, "#eef0ea", span("p", -.26, .26, .66, .78, -2.5, -1.9, "#eef0ea", round=.15), "r"),
@@ -176,16 +174,16 @@ def car():
            span("engine_tray", -.55, .55, .18, .28, 1.62, 2.02, "#2b2e33", round=.3), span("tank", -.62, .62, .17, .28, -1.0, -.74, "#33373d", round=.35),
            span("rail", .52, .60, .185, .27, -.95, 1.0, BLACK, round=.3, **Y),
            rod("exhaust_pipe", (-.34, .20, .9), (-.34, .20, -1.62), .03, SILVER_D), span("muffler", -.58, -.14, .165, .30, -2.02, -1.58, "#6c737b", round=.7),
-           rod("tailpipe", (-.44, .23, -1.9), (-.44, .29, -2.27), .042, SILVER, rd=.1), rod("pipe_bore", (-.44, .278, -2.17), (-.44, .30, -2.33), .028, BLACK, mode="sub")]
+           rod("tailpipe", (-.44, .23, -1.9), (-.44, .285, -2.235), .042, SILVER, rd=.1), rod("pipe_bore", (-.44, .272, -2.16), (-.44, .296, -2.30), .028, BLACK, mode="sub")]
     for z in ZW:
         st += [rod(f"axle{z}", (-TX, WR, z), (TX, WR, z), .042, DARK), span(f"subframe{z}", -.45, .45, .20, .30, z-.09, z+.09, BLACK, round=.3)]
     st += [cyl("mount", P(.62, WR, z), .055, .09, DARK, axis="x", mirror="x") for z in ZW]
     # rear door handle and recess, antenna
     st += [span("handle_cup", .84, .95, .885, .955, -1.03, -.85, BLUE_D, round=.8, mode="sub", **Y), span("handle_rear", .842, .878, .906, .936, -1.02, -.87, SILVER, round=.8, **Y),
-           grp("fin", [span("f", -.022, .022, 1.455, 1.56, -1.14, -.92, BLUE, round=.5), box("slope", [0, 1.60, -.92], [.2, .12, .34], BLUE, rotate=[28, 0, 0], mode="sub")])]
+           ball("fin", [0, 1.445, -1.03], [.042, .085, .24], BLUE, rotate=[-24, 0, 0], blend=.03)]
     layers = {"Steel": st}
     for name, sx in (("Steel_door_l", 1), ("Steel_door_r", -1)):
-        panel = grp("panel", [body(0, BLUE), {**door_poly(0, BLUE, sx, .014), "mode": "intersect"}, body(-.048, DARK, "inner", mode="sub"),
+        panel = grp("panel", [body(0, BLUE, end="m"), {**door_poly(0, BLUE, sx, .014), "mode": "intersect"}, body(-.048, DARK, "inner", end="m", mode="sub"),
                               windows(0, BLACK, mode="sub"), span("cup", *sorted((sx*.84, sx*.95)), .885, .955, -.19, -.01, BLUE_D, round=.8, mode="sub")])
         side_frame = skin("frame", .006, BLACK, poly("o", W_F, "zy", BLACK, .028, x=(.4, 1.2) if sx > 0 else (-1.2, -.4)), "g", inner=-.03, minus=[poly("i", W_F, "zy", BLACK, -.001)])
         layers[name] = [panel, side_frame,
@@ -201,37 +199,34 @@ def car():
     parts["door_l"] = {"layers": ["Steel_door_l"], "joint": "hinge", "pivot": [.89, .65, .91], "axis": [0, 1, 0]}
     parts["door_r"] = {"layers": ["Steel_door_r"], "joint": "hinge", "pivot": [-.89, .65, .91], "axis": [0, -1, 0]}
     # rubber: grille slats, intake, pillar trim, rear window frame, wipers, cowl
-    slats = lambda n, pts, ys, d, c, t=.016: skin(n, d, c, grp("o", [poly("p", pts, "xy", c, .004, depth=FRONT), grp("bars", [span(f"s{j}", -1, 1, y-t/2, y+t/2, 1.5, 2.6, c) for j, y in enumerate(ys)], mode="intersect")]), inner=-.045)
-    rb = [slats("grille_bars", GRILLE, (.603, .638, .673), -.014, "#3b4047"), slats("intake_bars", INTAKE, (.375, .43), -.016, "#2a2d32", .02),
-          skin("b_pillar", .005, BLACK, span("o", .5, 1.2, 1.005, 1.395, -.349, -.262, BLACK), "g", inner=-.03, mirror="x"),
-          skin("rear_frame", .006, BLACK, poly("o", W_R, "zy", BLACK, .028), "g", inner=-.03, minus=[poly("i", W_R, "zy", BLACK, -.001)]),
-          skin("screen_frame", .006, BLACK, poly("o", W_S, "xy", BLACK, .032, depth=(.12, 1.4)), "g", inner=-.03, minus=[poly("i", W_S, "xy", BLACK, -.001, depth=(.1, 1.5))]),
-          skin("back_frame", .006, BLACK, poly("o", W_B, "xy", BLACK, .032, depth=(-2.0, -.9)), "g", inner=-.03, minus=[poly("i", W_B, "xy", BLACK, -.001, depth=(-2.1, -.8))]),
-          skin("cowl", .006, BLACK, span("o", -.70, .70, .9, 1.2, .93, 1.035, BLACK, round=.3), "f", inner=-.03),
-          skin("lower_lip", .008, DARK, span("o", -.7, .7, .1, .295, 1.8, 2.5, DARK)),
-          skin("rear_valance", .008, DARK, span("o", -.72, .72, .1, .42, -2.5, -1.8, DARK), "r", minus=[span("pipe_gap", -.51, -.37, .2, .36, -2.5, -1.9, BLACK, round=.6)])]
-    F = Hide([])
+    ring2 = lambda n, pts, plane, g, **k: grp(n, [poly("o", pts, plane, BLACK, g, **k), poly("i", pts, plane, BLACK, -.001, **{**k, **({"depth": (k["depth"][0]-.1, k["depth"][1]+.1)} if "depth" in k else {})}, mode="sub")])
+    bars = lambda n, pts, ys, t: grp(n, [poly("p", pts, "xy", BLACK, .004, depth=FRONT), grp("rows", [span(f"s{j}", -1, 1, y-t/2, y+t/2, 1.5, 2.6, BLACK) for j, y in enumerate(ys)], mode="intersect")])
+    rb = [skin("bars", -.015, "#33373d", grp("o", [bars("grille", GRILLE, (.603, .638, .673), .016), bars("intake", INTAKE, (.375, .43), .02)]), inner=-.045, mirror="x"),
+          skin("window_trim", .006, BLACK, grp("o", [ring2("rear", W_R, "zy", .028), ring2("screen", W_S, "xy", .032, depth=(.12, 1.4)), ring2("back", W_B, "xy", .032, depth=(-2.0, -.9)),
+                                                    span("b_pillar", .5, 1.2, 1.005, 1.427, -.349, -.262, BLACK)]), "g", inner=-.03, mirror="x"),
+          skin("cowl", .006, BLACK, span("o", 0, .70, .9, 1.2, .93, 1.035, BLACK, round=.3), "f", inner=-.03, mirror="x"),
+          skin("lower_lip", .008, DARK, span("o", 0, .7, .1, .295, 1.8, 2.5, DARK), mirror="x"),
+          skin("rear_valance", .008, DARK, span("o", 0, .72, .1, .42, -2.5, -1.8, DARK), "r", inner=-.04, mirror="x"),
+          span("pipe_cup", -.51, -.37, .23, .34, -2.245, -2.18, BLACK, round=.8)]
     def wiper(n, a, b):
-        zc, yc, rr = circ((1.04, .93), (.64, 1.245), (.16, 1.455))
+        zc, yc, rr = circ((1.04, .93), (.64, 1.265), (.16, 1.491))
         on = lambda x, y: (x, y, zc+math.sqrt(rr*rr-(y-yc)**2)+.004)
         return [rod(n+"_blade", on(*a), on(*b), .011, BLACK), rod(n+"_arm", on(a[0]+.02, a[1]-.05), on((a[0]+b[0])/2, (a[1]+b[1])/2), .008, BLACK)]
     rb += wiper("wiper_l", (.55, 1.025), (.06, 1.06))+wiper("wiper_r", (-.02, 1.025), (-.55, 1.06))
     layers["Rubber_bumper"] = rb
-    lid = grp("lid", [body(0, BLUE), span("clip", -.60, .60, .807, 1.4, -2.5, -1.608, BLUE, mode="intersect"), body(-.04, DARK, "inner", mode="sub")])
-    layers["Steel_trunk"] = [lid, skin("boot_strip", .008, SILVER, span("o", -.33, .33, .815, .84, -2.5, -1.9, SILVER, round=.6), "r"), span("lip", -.56, .56, 1.0, 1.035, -2.19, -2.12, BLUE_D, round=.7)]
+    lid = grp("lid", [body(0, BLUE, end="r"), span("clip", -.60, .60, .807, 1.4, -2.5, -1.608, BLUE, mode="intersect"), body(-.04, DARK, "inner", end="r", mode="sub")])
+    layers["Steel_trunk"] = [lid, skin("boot_strip", .008, SILVER, span("o", -.33, .33, .815, .84, -2.5, -1.9, SILVER, round=.6), "r"), span("lip", -.55, .55, .975, 1.012, -2.19, -2.11, BLUE, round=.9)]
     parts["trunk"] = {"layers": ["Steel_trunk"], "joint": "hinge", "pivot": [0, 1.03, -1.62], "axis": [1, 0, 0]}
-    lights = []
-    for sg in (1, -1):
-        hp, tp, fp = (HEAD, TAIL, FOG) if sg > 0 else (mx(HEAD), mx(TAIL), mx(FOG))
-        lights.append(skin(f"head{sg}", -.012, "#d3e2ee", poly("o", hp, "xy", "#d3e2ee", -.008, depth=FRONT)))
-        for j, (x, y, r) in enumerate(((.565, .652, .034), (.695, .665, .038))):
-            lights.append(skin(f"ring{sg}{j}", -.004, DARK, cyl("o", [sg*x, y, 2.0], r+.008, 1.0, DARK, axis="z"), minus=[cyl("h", [sg*x, y, 2.0], r-.004, 1.2, DARK, axis="z")]))
-            lights.append(skin(f"projector{sg}{j}", 0, "#fffbe4", cyl("o", [sg*x, y, 2.0], r-.006, 1.0, "#fffbe4", axis="z")))
-        lights.append(skin(f"blink{sg}", -.004, "#ffab2a", grp("o", [poly("p", hp, "xy", "#ffab2a", -.012, depth=FRONT), span("e", *sorted((sg*.775, sg*1.0)), .4, 1, 1.5, 2.6, "#ffab2a", mode="intersect")])))
-        lights.append(skin(f"fog{sg}", -.012, "#c9d6df", cyl("o", [sg*.69, .425, 2.0], .032, 1.0, "#c9d6df", axis="z")))
-        lights.append(skin(f"tail{sg}", -.004, "#c4201f", poly("o", tp, "xy", "#c4201f", -.008, depth=REAR), "r"))
-        lights.append(skin(f"tail_band{sg}", .002, "#f4efe8", grp("o", [poly("p", tp, "xy", "#f4efe8", -.02, depth=REAR), span("band", -1.2, 1.2, .815, .847, -2.6, -1.6, "#f4efe8", mode="intersect")]), "r"))
-    lights.append(skin("third_brake", .006, "#c4201f", span("o", -.16, .16, 1.385, 1.405, -1.7, -1.0, "#c4201f"), "g", inner=-.02))
+    disc = lambda n, x, y, r, c, **k: cyl(n, [x, y, 2.0], r, 1.0, c, axis="z", **k)
+    spots = ((.57, .652, .042),)
+    lens, red, white = "#e8f2fa", "#c4201f", "#f4efe8"
+    lights = [skin("lens", -.012, lens, grp("o", [poly("head", HEAD, "xy", lens, -.008, depth=FRONT), disc("fog", .69, .425, .032, lens)]), mirror="x"),
+              skin("rings", -.004, DARK, grp("o", [disc(f"o{j}", x, y, r+.008, DARK) for j, (x, y, r) in enumerate(spots)]+[disc(f"h{j}", x, y, r-.004, DARK, mode="sub") for j, (x, y, r) in enumerate(spots)]), mirror="x"),
+              skin("projectors", 0, "#fffbe4", grp("o", [disc(f"p{j}", x, y, r-.006, "#fffbe4") for j, (x, y, r) in enumerate(spots)]), mirror="x"),
+              skin("blink", -.004, "#ffab2a", grp("o", [poly("p", HEAD, "xy", "#ffab2a", -.012, depth=FRONT), span("e", .775, 1.0, .4, 1, 1.5, 2.6, "#ffab2a", mode="intersect")]), mirror="x"),
+              skin("tail", -.004, red, poly("o", TAIL, "xy", red, -.008, depth=REAR), "r", mirror="x"),
+              skin("tail_band", .002, white, grp("o", [poly("p", TAIL, "xy", white, -.02, depth=REAR), span("band", 0, 1.2, .815, .847, -2.6, -1.6, white, mode="intersect")]), "r", mirror="x"),
+              skin("third_brake", .006, red, span("o", 0, .16, 1.416, 1.437, -1.7, -1.0, red), "g", inner=-.02, mirror="x")]
     layers["Plastic_lights"] = lights
     mats = {"Clear_glass": "clear_glass", "Plastic_lights": "plastic"}
     lt = {}
@@ -247,81 +242,11 @@ def car():
     tg = tags("car", ["automobile", "auto", "sedan", "saloon"], lt, setting=["street"], parts=parts)
     return "vehicles/props/vehicles/car", about, tg, out
 
-# ====================================================================== LABRADOR
-GOLD, CREAM, EAR, NOSE, PINK, LIP, CLAW = "#dfbd87", "#eed9b0", "#c99a5f", "#5a3c34", "#d9737f", "#4a2e28", "#7a6150"
-
-def dog():
-    C = GOLD
-    core = [spl("barrel", [(0, .425, .185, .112), (0, .410, .085, .147), (0, .425, -.045, .132), (0, .462, -.165, .104), (0, .468, -.255, .108)], C),
-            spl("topline", [(0, .505, .16, .066), (0, .515, .04, .062), (0, .505, -.11, .062), (0, .515, -.23, .068), (0, .490, -.305, .060)], C, .05),
-            ball("brisket", [0, .375, .165], [.205, .22, .23], C, blend=.05), ball("forechest", [0, .435, .245], [.19, .19, .14], C, blend=.05),
-            ball("croup", [0, .485, -.27], [.21, .17, .19], C, blend=.05)]
-    neck = [spl("neck", [(0, .455, .17, .112), (0, .555, .245, .088), (0, .645, .285, .072), (0, .695, .300, .066)], C, .055),
-            spl("throat", [(0, .44, .265, .062), (0, .545, .300, .055), (0, .625, .345, .040)], C, .045),
-            spl("nape", [(0, .545, .13, .05), (0, .640, .215, .046), (0, .715, .265, .045)], C, .04)]
-    coat, claws, legs = [], [], {}
-    paw = dict(w=.088, l=.108, h=.052, toes=4, claw=.003, turn=5, horn=CLAW)
-    for n, sg, dz in (("fl", 1, .02), ("fr", -1, -.02)):
-        J = dict(top=(sg*.062, .535, .125), sho=(sg*.100, .425, .230), elb=(sg*.102, .295, .135+dz*.3), wri=(sg*.095, .115, .165+dz), foot=(sg*.098, 0, .188+dz))
-        a, b = foreleg(n, J, .050, C, C, paw=dict(paw), blend=.035); coat += a; claws += b
-    for n, sg, dz in (("hl", 1, -.035), ("hr", -1, .045)):
-        J = dict(hip=(sg*.070, .505, -.225), but=(sg*.058, .455, -.315), sti=(sg*.116, .295, -.175+dz*.3), hock=(sg*.100, .165, -.335+dz*.8), foot=(sg*.103, 0, -.300+dz))
-        a, b = hindleg(n, J, .049, C, C, paw=dict(paw, w=.082, l=.10), blend=.038); coat += a; claws += b
-    tail = [spl("tail", [(0, .490, -.30, .062), (0, .505, -.385, .055), (0, .535, -.465, .044), (0, .585, -.525, .033), (0, .640, -.560, .023), (0, .678, -.570, .013)], C, .032)]
-    # ---------------- head
-    h = Head(C); at, ro, ln = (0, .700, .250), (7, 16, -4), .272
-    h.mass(ball("skull", [0, .045, .25], [.60, .54, .56], C), ball("occiput", [0, .02, .12], [.44, .46, .34], C, blend=.07),
-           ball("cheek", [.150, -.085, .30], [.29, .34, .38], C, blend=.07, mirror="x"),
-           box("muzzle", [0, -.075, .72], [.355, .295, .45], C, round=.68, blend=.11),
-           spl("bridge", [(0, .085, .45, .075), (0, .030, .62, .080), (0, .012, .82, .070)], C, .07),
-           ball("brow", [.125, .165, .46], [.19, .13, .17], C, blend=.055, mirror="x"),
-           ball("flews", [.092, -.150, .755], [.180, .175, .330], CREAM, blend=.04, mirror="x"),
-           spl("chin", [(0, -.210, .28, .115), (0, -.300, .50, .080), (0, -.322, .66, .062), (0, -.322, .745, .048)], CREAM, .05))
-    h.coat.append(grp("gape", [spl("gape", [(0, -.215, .40, .050), (0, -.238, .62, .072), (0, -.242, .84, .085)], LIP),
-                               box("slot", [0, -.245, .74], [.46, .082, .44], LIP, round=.6, rotate=[4, 0, 0], blend=.02)], mode="sub", blend=.014))
-    h.F = Hide(h.coat)
-    h.line("stop", [(0, .215), (0, .275), (0, .33)], .016, "#cfa970", view=lambda x, y: front(x, y), deep=.012, mirror=None)
-    h.eye((.140, .072, .50), 27, .064, .042, 6, iris="#4a2a14", lid="#d3ab74", rim="#3a2418", el=4, brow=.45, pupil=(.55, .55), iris_r=1.15, bulge=.40)
-    # drop ears: a flat rounded triangle hanging beside the cheek
-    h.coat.append(grp("ear", [ball("root", [.0, -.02, .0], [.105, .17, .27], EAR), ball("flap", [.025, -.135, .025], [.072, .30, .265], EAR, blend=.07),
-                              ball("tip", [.030, -.270, .075], [.058, .15, .130], EAR, blend=.07),
-                              ball("hollow", [-.040, -.15, .03], [.06, .28, .17], "#b7894f", mode="sub", blend=.02)], at=[.292, .150, .235], rotate=[-12, -14, 13], mirror="x", blend=.022))
-    hd = h.place(at, ro, ln, .03)
-    T = dict(at=R(at), rotate=list(ro), size=ln)
-    nose = grp("Nose", [ball("nose", [0, -.022, .945], [.190, .135, .125], NOSE), ball("nose_top", [0, .005, .925], [.165, .085, .12], NOSE, blend=.03),
-                        ball("nostril", [.056, -.022, 1.000], [.050, .040, .060], "#1d1210", mode="sub", blend=.008, mirror="x", rotate=[0, 25, 25]),
-                        box("philtrum", [0, -.085, 1.01], [.012, .085, .05], "#1d1210", mode="sub", blend=.006)], **T)
-    tongue = grp("Tongue", [spl("tongue", [(0, -.262, .44, .040), (0, -.272, .64, .048), (0, -.285, .76, .050), (0, -.335, .835, .036)], PINK),
-                            spl("middle", [(0, -.224, .60, .008), (0, -.236, .76, .008), (0, -.295, .86, .008)], "#b4505e", .004, mode="sub")], **T)
-    lips = grp("Lips", [spl("lip", [(.035, -.200, .925, .016), (.110, -.212, .860, .015), (.155, -.215, .720, .014), (.150, -.200, .580, .014), (.135, -.180, .470, .011)], LIP, 0, mirror="x")], **T)
-    body_shapes = [*core, *neck, *coat, *tail]
-    F = Hide(body_shapes)
-    cuts = [groove("chest_line", F, front, [(0, .325), (0, .39), (0, .455)], .010, "#d6b47e", .004)]
-    for sg in (1, -1):
-        v = side(sg)
-        cuts += [groove(f"shoulder{sg}", F, v, [(.215, .50), (.135, .415), (.095, .33)], .012, "#d6b47e", .0035),
-                 groove(f"thigh{sg}", F, v, [(-.125, .475), (-.135, .395), (-.185, .325)], .012, "#d6b47e", .0035),
-                 groove(f"ham{sg}", F, v, [(-.315, .39), (-.29, .315), (-.315, .245)], .010, "#d6b47e", .003)]
-    meat = [dict(x) for x in core]+[spl("neck", [(0, .455, .17, .085), (0, .555, .245, .062), (0, .66, .29, .045)], C, .05)]
-    for sg in (1, -1):
-        meat += [spl(f"fore{sg}", [(sg*.080, .40, .17, .034), (sg*.098, .29, .14, .018), (sg*.096, .22, .15, .010)], C, .02),
-                 spl(f"thigh{sg}", [(sg*.070, .46, -.24, .048), (sg*.095, .34, -.20, .024), (sg*.092, .30, -.22, .012)], C, .02)]
-    from he04 import inflate
-    flesh = inflate(core, -.022, "#a8443c")+inflate(meat[len(core):], 0, "#a8443c")
-    fur = [grp("coat", [*body_shapes, *cuts, *hd["coat"]])]
-    skin_ = [nose, tongue, lips, *claws]
-    out = [L("Meat", flesh, .6), L("Fur_golden", fur, .85), L("Skin_nose", skin_, .45), L("Obsidian_eyes", hd["eyes"], .1)]
-    lt = {"Meat": {"material": "meat"}, "Fur_golden": {"material": "fur", "hollow": True}, "Skin_nose": {"material": "skin"}, "Obsidian_eyes": {"material": "obsidian"}}
-    about = ("Standing Labrador, friendly, looking a little to one side. Mass: deep chest, tucked belly and round croup, blended muscles over real joints (elbows, stifles, hocks), thick neck, broad skull with a clear stop and square muzzle. "
-             "Cut: open mouth, eye sockets, a few muscle lines, ear hollows. Added: flat drop ears, dark nose with nostrils, tongue, lips, paws with four toes and claws, thick otter tail curving up.")
-    tg = tags("dog", ["puppy", "labrador", "retriever", "golden retriever", "doggy", "hound", "pup"], lt, setting=["home", "garden"])
-    return "everyday/props/animals/dog_labrador", about, tg, finish(out)
-
 def clean(x):
     if isinstance(x, dict): return {k: clean(v) for k, v in x.items() if v is not None}
     return [clean(v) for v in x] if isinstance(x, (list, tuple)) else x
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ("car", "dog"):
-        path, about, tg, layers = {"car": car, "dog": dog}[n]()
+    for n in ("car",):
+        path, about, tg, layers = car()
         json.dump(clean({"about": about, "tags": tg, "layers": layers}), open(ROOT/path/"candidates/c11.json", "w"), indent=1, default=float)
         print(path)
