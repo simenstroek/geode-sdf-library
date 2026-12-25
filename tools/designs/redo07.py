@@ -159,8 +159,8 @@ def girl():
              spl("side2", [(hp+.01, 1.03, .06, .046), (.290, .930, .130, .078), (.400, .700, .110, .084), (.430, .440, .040, .084), (.435, .230, .020, .078), (.485, .110, .030, .054), (.570, .095, .035, .018)], HL, .006)]
     clip = grp("clip", [spl("bar", [(-.330, .735, .345, .024), (-.385, .665, .275, .026), (-.415, .590, .215, .022)], "#f0c75a", 0), ball("bead", [-.385, .670, .305], [.06, .06, .05], "#dc6b62")])
     hair = [P.headgrp("Hair", [*cap, *lk, *front, clip]), P.headgrp("Brows", [child_brows("#5f3826", z, .9, -.6)])]
-    lay = {"Ceramic": [ground("Base", .180, hb, BASE, "#8a745a", .030), *lift(hb, skin+shoe, "Skin")], "Ceramic_hair": lift(hb, hair, "Hair"), "Ceramic_dress": lift(hb, [bod, trim, *tiers, sash, bow], "Dress")}
-    return "everyday/props/people/girl_figure", "c02", "", "girl", ["girl", "daughter", "sister", "kid", "child"], lay
+    lay = {"Ceramic": [ground("Base", .180, hb, BASE, "#8a745a", .030), *lift(hb-.002, skin+shoe, "Skin")], "Ceramic_hair": lift(hb-.002, hair, "Hair"), "Ceramic_dress": lift(hb-.002, [bod, trim, *tiers, sash, bow], "Dress")}
+    return "everyday/props/people/girl_figure", "c02", "Painted figurine of a girl of about seven on a round base: blue bodice, coral sash with a bow, a skirt of four gathered tiers, white socks, red strap shoes, chin-length hair from a side parting with a clip. Mass: a posed child body; every garment is that body a little larger. Cut: neck and arm holes, seams, lids, mouth, shoe openings. Added: big overlapping locks whose ends turn out, pleats, bow. Not mirrored: the weight is on one leg.", "girl", ["girl", "daughter", "sister", "kid", "child"], lay
 
 
 def boy():
@@ -182,22 +182,22 @@ def boy():
     # shorts: denim, to the knee, with turn-ups
     legs = [x for x in P.torso(JE, .010) if x["name"] in ("Pelvis", "Waist")]; lo, tu, ce = [], [], []
     for q in "LR":
-        full = P.leg_tube(q, 0, [x*k for x in (.092, .092, .086, .080, .07)]); t = Tube([full.at(u) for u in (0, .14, .28, .415)], full.ref); e = t.at(1); d = t.dir(1); lo += [t.shape("leg"+q, JE, .02), t.ring("foldA"+q, .22, .014, JE, 100, 250, lift=-.008, slant=.05, m=5, fade=True, blend=.012), t.ring("foldB"+q, .55, .013, JE, -70, 60, lift=-.008, slant=-.05, m=5, fade=True, blend=.012)]
+        full = P.leg_tube(q, 0, [x*k for x in (.092, .092, .086, .080, .07)]); t = Tube([full.at(u) for u in (0, .14, .28, .415)], full.ref); e = t.at(1); d = t.dir(1); lo += [t.shape("leg"+q, JE, .028), t.ring("foldA"+q, .22, .014, JE, 100, 250, lift=-.008, slant=.05, m=5, fade=True, blend=.012), t.ring("foldB"+q, .55, .013, JE, -70, 60, lift=-.008, slant=-.05, m=5, fade=True, blend=.012)]
         tu += [rod("turnup"+q, e[:3]-d*.030, e[:3]+d*.002, e[3]+.0055, "#6d92bd", round=.35), rod("bore"+q, e[:3]-d*.05, e[:3]+d*.05, e[3]-.006, JD, mode="sub")]
         side_ = 90 if q == "L" else 270; ce.append(rod("end"+q, e[:3], e[:3]+d*.10, e[3]+.010, JD, mode="sub")); lo.append({**fine("side_seam"+q, [spl("line", [[*t.on(u, side_, .0008)[0], .0024] for u in np.linspace(.10, .85, 6)], JD)], 6), "mode": "sub"})
-    G = Coat(legs+[lo[0]], (0, 0)); pc = P.pelvis_[0]
+    G = Coat(legs+[lo[0]], (0, 0)); pc = P.pelvis_[0]; hy = pc[1]-.012
     at = [G.frame(az, pc[1]-.044, -.0058) for az in (150, 210)]; pockets = [grp("back_pocket", [box("pocket", [0, 0, 0], [.050, .056, .015], JE, round=.2), box("stitch", [0, .017, 0], [.2, .002, .2], JD, mode="seam", blend=.0022)], at=x, rotate=r) for x, r in at]
-    shorts = [grp("Shorts", [*legs, *lo, *ce]), *pockets, *tu]
+    shorts = [grp("Shorts", [*legs, *lo, *ce, box("waist", [0, hy+.510, 0], [2, 1, 2], JD, mode="sub")]), *pockets, *tu]
     # shirt: hangs from the shoulders, open at the hem
     W = P.J["waist"]; hy = pc[1]-.012; big = P.torso(SH, .0115); hem = [spl("drape", [(W[0], W[1]+.10, W[2]+.002, .080), (W[0], W[1]+.01, W[2]+.004, .083), (pc[0], hy-.02, pc[2]+.004, .087)], SH, .03)]
-    drape = [ball("drape", [pc[0]*.5+W[0]*.5, W[1]-.020, pc[2]+.002], [.215, .30, .160], SH, blend=.035)]
+    drape = [ball("drape", [pc[0]*.5+W[0]*.5, W[1]-.020, pc[2]+.002], [.224, .30, .176], SH, blend=.035)]
     C1 = Coat([x for x in big if x["name"][:4] != "delt"]+drape, (W[0], W[2])); arms, ends = [], []
     for q in "LR":
         t, a, b = sleeve(P, q, SH, [x*k for x in (.064, .070, .070, .070, .070)], .43, folds=[(.42, 150, 300, .0125, .10), (.68, 60, 230, .0120, -.08)]); arms.append(grp("sleeve"+q, a, blend=.018)); ends += b
     nk = lambda g, c, n: put(n, P.chest_[1]@rot((14, 0, 0)), P.on("chest", (0, .335, .000)), [S("cylinder", "o", [0, .06, 0], [.100+2*g, .16, .094+2*g], c)])
     F_ = lambda n, pts, w, up=.16: softfold(C1, n, [(a, W[1]+y) for a, y in pts], w, SH, up)
     shirt = [grp("Shirt", [*big, *drape, *arms, F_("fold1", [(82, .100), (62, .060), (46, .015), (38, -.030)], .018), F_("fold2", [(-86, .085), (-64, .040), (-44, .005), (-26, -.015)], .019), F_("fold3", [(76, .000), (56, -.030), (40, -.045)], .015), F_("fold4", [(130, .050), (155, .020), (185, .015), (222, .045)], .024), F_("fold5", [(236, -.010), (205, -.028), (170, -.020)], .022),
-        box("hem_cut", [0, hy-1, 0], [2, 2, 2], SH, mode="sub"), grp("inside", [ball("i", [pc[0]*.5+W[0]*.5, W[1]-.020, pc[2]+.002], [.203, .28, .148], JD), box("only_low", [0, hy, 0], [1, .030, 1], JD, mode="intersect")], mode="sub"), {**nk(0, SH, "neck_hole"), "mode": "sub"}, {**grp("hem_line", [box("s", [0, hy+.013, 0], [1, .0015, 1], B.shade(SH, .7))]), "mode": "seam", "blend": .0024}]), *ends,
+        box("hem_cut", [0, hy-1, 0], [2, 2, 2], SH, mode="sub"), grp("inside", [ball("i", [pc[0]*.5+W[0]*.5, W[1]-.020, pc[2]+.002], [.212, .28, .164], JD), box("only_low", [0, hy, 0], [1, .030, 1], JD, mode="intersect")], mode="sub"), {**nk(0, SH, "neck_hole"), "mode": "sub"}, {**grp("hem_line", [box("s", [0, hy+.013, 0], [1, .0015, 1], B.shade(SH, .7))]), "mode": "seam", "blend": .0024}]), *ends,
         grp("Neckband", [*bigger([x for x in big if x["name"] == "Chest"], .0035, "#3f8347"), {**nk(.0085, "#3f8347", "band_out"), "mode": "intersect"}, {**nk(-.0005, "#3f8347", "band_in"), "mode": "sub"}])]
     # hair: short, combed over from a parting on his left, tuft at the crown
     E = Env(ax=.392, az=.450, zc=-.070, yc=.61, top=.415, flare=-.25); hp = .165
@@ -214,8 +214,8 @@ def boy():
            spl("tuft1", [(.04, 1.00, -.22, .050), (.02, 1.075, -.27, .044), (-.03, 1.115, -.33, .014)], HL, .010), spl("tuft2", [(-.03, 1.00, -.24, .050), (-.08, 1.060, -.29, .040), (-.15, 1.080, -.34, .014)], HA, .010)]
     side = [spl("sideburn", [(.352, .60, .090, .040), (.352, .49, .090, .030), (.345, .43, .100, .014)], HA, .012, **m_)]
     hair = [P.headgrp("Hair", [*cap, *side, *lk]), P.headgrp("Brows", [child_brows("#4a2d20", z, 1.25, -.5)])]
-    lay = {"Ceramic": [ground("Base", .180, hb, BASE, "#8a745a", .030), *lift(hb, skin+shoe, "Skin")], "Ceramic_hair": lift(hb, hair, "Hair"), "Ceramic_shirt": lift(hb, shirt, "Shirt"), "Ceramic_shorts": lift(hb, shorts, "Shorts")}
-    return "everyday/props/people/boy_figure", "c02", "", "boy", ["boy", "son", "brother", "kid", "child"], lay
+    lay = {"Ceramic": [ground("Base", .180, hb, BASE, "#8a745a", .030), *lift(hb-.002, skin+shoe, "Skin")], "Ceramic_hair": lift(hb-.002, hair, "Hair"), "Ceramic_shirt": lift(hb-.002, shirt, "Shirt"), "Ceramic_shorts": lift(hb-.002, shorts, "Shorts")}
+    return "everyday/props/people/boy_figure", "c02", "Painted figurine of a boy of about seven on a round base: green T-shirt, denim shorts with turn-ups, striped socks, red canvas shoes with laces, short hair combed over from a side parting. Mass: a posed child body; every garment is that body a little larger. Cut: neck, hem and sleeve openings, seams, lids, mouth. Added: big tapering locks in two layers, neckband, folds from armpit to hip, pockets, toe caps. Not mirrored: the pose is not.", "boy", ["boy", "son", "brother", "kid", "child"], lay
 
 
 def small_hand(n, at, M, c, l, side, pose="soft"):
@@ -238,9 +238,9 @@ def baby():
     arms = dict(L=[(.052, .174, -.012, .0285), (.080, .146, .000, .0275), (.108, .121, .022, .0245), (.108, .111, .050, .0235), (.101, .106, .073, .0165)], R=[(-.052, .174, -.012, .0285), (-.084, .152, -.004, .0275), (-.106, .134, .022, .0245), (-.112, .150, .050, .0235), (-.112, .172, .068, .0165)])
     skin = [*trunk]; TL, TA = {}, {}
     for q, m in (("L", 1), ("R", -1)):
-        t = TL[q] = Tube(legs[q], ref=(0, 1, 0)); skin += [spl("leg"+q, legs[q], S1, .012)]; u = TA[q] = Tube(arms[q], ref=(0, 1, 0)); skin.append(spl("arm"+q, arms[q], S1, .010))
+        t = TL[q] = Tube(legs[q], ref=(0, 1, 0)); u = TA[q] = Tube(arms[q], ref=(0, 1, 0))
     for q in "LR":
-        skin += [TL[q].ring("thigh_crease"+q, .36, .0100, S1, lift=.0050, m=10, mode="sub", blend=.008), TL[q].ring("ankle_crease"+q, .955, .0100, S1, lift=.0045, m=9, mode="sub", blend=.006), TA[q].ring("arm_crease"+q, .56, .0100, S1, lift=.0055, m=9, mode="sub", blend=.007), TA[q].ring("wrist_crease"+q, .965, .0100, S1, lift=.0055, m=9, mode="sub", blend=.005)]
+        skin += [grp("Limb"+q, [spl("leg"+q, legs[q], S1), TL[q].ring("thigh_crease"+q, .36, .0100, S1, lift=.0050, m=10, mode="sub", blend=.008), TL[q].ring("ankle_crease"+q, .955, .0100, S1, lift=.0045, m=9, mode="sub", blend=.006)], blend=.012), grp("Arm"+q, [spl("arm"+q, arms[q], S1), TA[q].ring("arm_crease"+q, .56, .0100, S1, lift=.0055, m=9, mode="sub", blend=.007), TA[q].ring("wrist_crease"+q, .965, .0100, S1, lift=.0055, m=9, mode="sub", blend=.005)], blend=.010)]
     footL = basis((.30, .88, .36), (-.05, -.38, 1)); footR = basis((-.42, .84, .34), (.05, -.38, 1)); fl = .074
     foot = lambda q, M, side: small_foot("Foot"+q, V(legs[q][-1][:3])-M@V(0, .16, -.02)*fl+V(0, 0, .012), np.column_stack([-M[:, 0], M[:, 1], -M[:, 2]]), S1, fl, side)
     skin += [foot("L", footL, 1), foot("R", footR, -1)]
@@ -258,7 +258,7 @@ def baby():
     fr = lambda az, y, l=0: CN.frame(az, y, l); fold = lambda n, pts, w=.0125: softfold(CN, n, pts, w, NA, .26)
     nappy = [grp("Nappy", [*pel, *legsN, *g, fold("fold1", [(-24, .046), (0, .036), (24, .046)]), fold("fold2", [(-20, .066), (2, .058), (20, .068)], .011), fold("back1", [(140, .050), (180, .042), (220, .050)], .014), fold("back2", [(146, .074), (180, .068), (214, .074)], .012),
         box("waist_cut", [0, 1.099, 0], [2, 2, 2], ND, mode="sub", blend=.004), box("ground", [0, -.5, 0], [2, 1, 2], NA, mode="sub")])]
-    nappy.append(grp("Waistband", [*bigger(pel+legsN, .0036, TB), box("slab", [0, .0935, 0], [1, .011, 1], TB, mode="intersect", round=.2)]))
+    nappy.append(grp("Waistband", [*bigger(pel+legsN, .0058, TB), box("slab", [0, .0935, 0], [1, .011, 1], TB, mode="intersect", round=.2)]))
     for m in (1, -1):
         at, ro = fr(m*40, .0800, .0030); nappy.append(grp("tab", [box("tab", [0, 0, 0], [.046, .020, .014], TB, round=.45), box("line", [-m*.011, 0, 0], [.0008, .1, .1], "#4f86b4", mode="seam", blend=.0014)], at=at, rotate=ro))
     # little shirt with short sleeves
@@ -271,12 +271,12 @@ def baby():
     shirt = [grp("Shirt", [*big, *sl, softfold(CS, "f1", [(70, .142), (40, .128), (12, .130)], .011, TE), softfold(CS, "f2", [(-72, .150), (-44, .133), (-18, .128)], .011, TE), softfold(CS, "f3", [(135, .140), (180, .128), (225, .142)], .012, TE), box("hem_cut", [0, hy-.5, 0], [1, 1, 1], TD, mode="sub"), {**nk("neck", .040), "mode": "sub"}]), *ends,
         grp("Hem", [*bigger(big[:2], .0022, TD), box("slab", [0, hy+.005, 0], [1, .010, 1], TD, mode="intersect", round=.2)]), grp("Neckband", [*bigger(big, .0024, TD), {**nk("out", .0465), "mode": "intersect"}, {**nk("in", .0395), "mode": "sub"}]),
         *[grp("button", [cyl("b", [0, 0, 0], .0052, .0050, "#f6efe2", axis="z", round=.4)], at=x, rotate=r) for x, r in [CS.frame(0, y, .0008) for y in (.120, .139, .157)]]]
-    E = Env(ax=.411, az=.450, zc=-.085, yc=.640, top=.3875, flare=0); combed = [spl(f"comb{i}", [(.0, .985, -.20, .040), *[(*E(az+t, y, -.030), r) for t, y, r in ((-14, .93, .055), (-4, .78, .058), (6, .62, .052), (14, .48, .036), (20, .40, .014))]], HA if i % 2 else "#c08f5c", .030) for i, az in enumerate((72, 104, 136, 168, 200, 232, 264, 292))]
+    E = Env(ax=.411, az=.450, zc=-.085, yc=.640, top=.3875, flare=0); combed = [spl(f"comb{i}", [(.0, .985, -.20, .040), *[(*E(az+t, y, -.030), r) for t, y, r in ((-14, .93, .055), (-4, .78, .058), (5, .64, .052), (10, .52, .036), (14, .45, .014))]], HA if i % 2 else "#c08f5c", .030) for i, az in enumerate((72, 104, 136, 168, 200, 232, 264, 292))]
     hair = [hg("Hair", [grp("down", [ball("cap", [0, .640, -.085], [.822, .775, .900], HA), ball("face_cut", [0, .430, .34], [.80, .98, .86], HA, mode="sub", blend=.03), grp("ear_cut", [ball("e", [.42, .36, .02], [.34, .46, .50], HA, **m_)], mode="sub", blend=.03), box("low", [0, -.20, 0], [2, 1, 2], HA, mode="sub", blend=.05)]), *combed,
         spl("curl1", [(-.05, .985, -.14, .050), (-.03, 1.015, .040, .058), (.030, .985, .200, .054), (.110, .905, .315, .042), (.165, .850, .345, .014)], "#c79a66", .010), spl("curl2", [(.03, .990, -.13, .046), (.08, 1.010, .030, .054), (.150, .960, .160, .046), (.225, .890, .230, .014)], HA, .010),
         spl("curl3", [(-.04, .985, -.12, .046), (-.11, 1.000, .030, .052), (-.145, .950, .180, .042), (-.130, .880, .285, .014)], HA, .010), spl("tuft", [(0, .98, -.16, .050), (.02, 1.050, -.21, .040), (.06, 1.085, -.28, .014)], "#c79a66", .010)]), hg("Brows", [child_brows("#a87a4c", z, .8, -1.1, -.004)])]
-    lay = {"Ceramic": [ground("Base", .168, hb, BASE, "#a3896a", .050), *lift(hb, skin, "Skin")], "Ceramic_diaper": lift(hb, nappy, "Nappy"), "Ceramic_shirt": lift(hb, shirt, "Shirt"), "Ceramic_hair": lift(hb, hair, "Hair")}
-    return "everyday/props/people/baby_figure", "c02", "", "baby", ["baby", "infant", "toddler"], lay
+    lay = {"Ceramic": [ground("Base", .168, hb, BASE, "#a3896a", .050), *lift(hb-.002, skin, "Skin")], "Ceramic_diaper": lift(hb-.002, nappy, "Nappy"), "Ceramic_shirt": lift(hb-.002, shirt, "Shirt"), "Ceramic_hair": lift(hb-.002, hair, "Hair")}
+    return "everyday/props/people/baby_figure", "c02", "Painted figurine of a baby sitting on a round base, one hand on its knee, the other waving: short mint shirt with three buttons, a soft nappy with blue waistband and two tabs, bare chubby feet. Mass: trunk, blended limbs, big head. Cut: soft creases at wrist, elbow, thigh and ankle, lids, mouth, neck. Added: nappy frills and folds, a wisp of hair. Not mirrored: the arms differ.", "baby", ["baby", "infant", "toddler"], lay
 
 
 # ================================================================ baseball cap (drawn in centimetres)
@@ -284,7 +284,7 @@ class Far(SDF):
     """For shapes drawn in centimetres."""
     def hits(s, O, D, far=90): return super().hits(O, D, far)
 def cap():
-    N, ND, NL, IN, TH, BR = "#2f4a86", "#223766", "#3c5a9c", "#a9b0bd", "#dfe4ee", "#c9a45c"
+    N, ND, NL, IN, TH, BR = "#2f4a86", "#223766", "#3c5a9c", "#a9b0bd", "#93a5d0", "#c9a45c"
     a, b, h = 9.0, 10.2, 11.6; t = .42                    # half width, half length, height of the crown; cloth
     def dome(g, c):                                       # the crown at offset g: a low back and an upright front
         return [ball("dome", [0, 0, 0], [2*(a+g), 2*(h+g), 2*(b+g)], c), ball("front", [0, 3.0, 2.2], [2*(7.35+g), 2*(8.0+g), 2*(7.9+g)], c, blend=1.2), ball("back", [0, 2.6, -2.4], [2*(7.4+g), 2*(7.4+g), 2*(7.7+g)], c, blend=1.2)]
@@ -319,30 +319,208 @@ def cap():
     piping = grp("Piping", [*dome(.12, NL), grp("in", dome(-t-.08, NL), mode="sub"), grp("arch", [cyl("o", [0, 1.2, -9], 3.85, 12, NL, axis="z"), box("o_foot", [0, -1.4, -9], [7.7, 5.2, 12], NL)], mode="intersect"), hole(3.30, NL), low(NL)])
     strap = grp("Strap", [*dome(-.02, N), grp("in", dome(-t-.05, N), mode="sub"), box("slab", [0, .95, -9], [8.6, 1.7, 8], N, mode="intersect", round=.02), box("edge", [0, .95, -9], [30, 1.35, 30], ND, mode="seam", blend=.05)])
     end = grp("Strap_end", [*dome(.30, NL), grp("in", dome(-.06, NL), mode="sub"), box("slab", [1.75, .95, -9], [4.6, 1.5, 8], NL, mode="intersect", round=.3)])
-    p, n = D.hits([[-.35, .95, -30]], [[0, 0, 1]]); buckle = put("Buckle", basis((0, 1, 0), n[0]), p[0]+n[0]*.18, [box("frame", [0, 0, 0], [1.5, 2.25, .42], BR, round=.35), box("slot", [.12, 0, 0], [.72, 1.62, 2], BR, mode="sub", round=.2), box("bar", [.10, 0, -.02], [.26, 2.0, .30], BR, round=.6)])
+    p, n = D.hits([[-.35, .95, -30]], [[0, 0, 1]]); buckle = put("Buckle", basis((0, 1, 0), n[0]), p[0]+n[0]*.18, [box("frame", [0, 0, 0], [1.6, 2.05, .42], BR, round=.35), box("slot", [0, 0, 0], [1.0, 1.45, 2], BR, mode="sub", round=.2), box("bar", [0, 0, .06], [.28, 1.9, .30], BR, round=.6)])
     # visor: a tilted cylinder shell whose upper edge meets the oval rim of the crown exactly, cut to its outline
-    RC = 17.5; th = math.atan(a*a/(b*RC)); T_ = .52; L_ = 7.4
+    RC = 13.2; th = math.atan(a*a/(b*RC)); T_ = .66; L_ = 7.4
     def visor(n, g, inset, c):
         yc = -RC; Z = b
         shell = grp("shell", [grp("tilt", [cyl("o", [0, yc, 0], RC+g, 60, c, axis="z"), cyl("i", [0, yc, 0], RC-T_-g, 70, c, axis="z", mode="sub")], at=[0, 0, Z], rotate=[math.degrees(th), 0, 0])])
-        return grp(n, [shell, S("cylinder", "outline", [0, 0, 6.2], [2*(9.3-inset), 60, 2*(b+L_-6.2-inset)], c, mode="intersect"), box("front", [0, -5, 22.2], [60, 60, 40], c, mode="intersect"), S("cylinder", "head", [0, 0, 0], [2*(a-t*.7), 60, 2*(b-t*.7)], c, mode="sub")])
+        return grp(n, [shell, S("cylinder", "outline", [0, 0, 6.2], [2*(9.3-inset), 60, 2*(b+L_-6.2-inset)], c, mode="intersect", blend=.30), box("front", [0, -2, 22.8], [60, 14, 40], c, mode="intersect"), S("cylinder", "head", [0, 0, 0], [2*(a-t*.7), 60, 2*(b-t*.7)], c, mode="sub")])
     row = lambda i: S("cylinder", f"row{i}", [0, 0, 6.2], [2*(9.3-.75-.72*i), 60, 2*(b+L_-6.2-.75-.72*i)], ND, mode="seam", blend=.075)
     v = visor("Visor", 0, 0, N); v["children"][0]["children"][0]["children"] = v["children"][0]["children"][0]["children"]; v["children"] += [row(i) for i in range(7)]
-    edge = visor("Visor_edge", .07, 0, NL); edge["children"].insert(2, S("cylinder", "inner", [0, 0, 6.2], [2*(9.3-.42), 60, 2*(b+L_-6.2-.42)], NL, mode="sub"))
+    edge = visor("Visor_edge", .08, 0, NL); edge["children"].insert(2, S("cylinder", "inner", [0, 0, 6.2], [2*(9.3-.42), 60, 2*(b+L_-6.2-.42)], NL, mode="sub"))
     top = D.hits([[0, 30, 0]], [[0, -1, 0]])[0][0]
     button = put("Button", np.eye(3), top, [ball("dome", [0, .12, 0], [1.75, 1.05, 1.75], NL), cyl("line", [0, .16, 0], 3, .02, ND, mode="seam", blend=.05), box("under", [0, -.9, 0], [4, 1.4, 4], NL, mode="sub")])
     drop = L_*math.tan(th)+T_; tip = math.degrees(math.atan2(drop+.05, b+L_+b*.75)); place = lambda k: [grp("Cap", k, at=[0, .0, 0], rotate=[-tip, 0, 0], size=.01)]
     Ls = [L("Cotton", place([body, *sts, *eyes, hemline, piping, band, strap, end, v, edge]), .85), L("Plastic_button", place([button]), .45), L("Brass_buckle", place([buckle]), .3, 1)]
     return Ls
 def cap_out():
-    Ls = cap(); lo = CAPY; Ls = [{**l, "shapes": [{**x, "at": [0, lo, -.030]} for x in l["shapes"]]} for l in Ls]
-    save("everyday/props/clothing/baseball_cap", "c02", "", T("baseball_cap", ["hat", "cap", "ball cap"], {"Cotton": "cotton", "Plastic_button": "plastic", "Brass_buckle": "brass"}, mount="surface", setting=["home"]), Ls)
-CAPY = .03
+    Ls = cap(); lo = CAPY; Ls = [{**l, "shapes": [{**x, "at": [0, lo, -.0353]} for x in l["shapes"]]} for l in Ls]
+    save("everyday/props/clothing/baseball_cap", "c02", "Baseball cap lying on its rim, drawn in centimetres. Mass: a hollow dome of three blended balls; the visor is a tilted cylinder shell whose edge meets the oval rim exactly. Cut: hollow, back opening, eyelets, seams, stitched rows on the visor. Repeats: six panels. Added: raised seams with stitches, eyelet rings, sweatband, piping, strap with buckle, button.", T("baseball_cap", ["hat", "cap", "ball cap"], {"Cotton": "cotton", "Plastic_button": "plastic", "Brass_buckle": "brass"}, mount="surface", setting=["home"]), Ls)
+CAPY = .0284
+
+
+# ================================================================ animals
+from he04 import inflate
+from animal_kit import patches, patch
+WHOLE = dict(cat=.25, bear=1)
+def animal_out(d, cand, about, is_, aka, setting, layers, mats, size=1):
+    """layers: [(name, shapes, roughness)]; centred, on y 0, drawn at 1/size of life."""
+    layers = [(n, [grp(n, k), box("ground", [0, -2, 0], [9, 4, 9], "#8a8078", mode="sub")] if any(q in n for q in ("claws", "brown", "orange", "white")) else k, r) for n, k, r in layers]      # nothing below the floor
+    Ls = B.finish([L(n, k, r) for n, k, r in layers if k]); Ls = [{**l, "shapes": [grp(l["name"], l["shapes"], size=size)]} for l in Ls] if size != 1 else Ls
+    save(d, cand, about, T(is_, aka, mats, setting=setting), Ls)
+
+def flat(shapes, at, ro, f):
+    """Head masses written out in the body's own frame, so that head and neck blend as one body."""
+    M = rot(ro); out = []
+    for x in shapes:
+        x = dict(x); mir = x.pop("mirror", None)
+        for y in ([x, {**flip(x), "name": x["name"]+"_"}] if mir else [x]):
+            y = dict(y); y["blend"] = round(y.get("blend", 0)*f, 5)
+            if "points" in y: y["points"] = [R([*(V(at)+M@(V(p[:3])*f)), p[3]*f]) for p in y["points"]]
+            else: y["at"] = R(V(at)+M@(V(y["at"])*f)); y["size"] = R(V(y["size"])*f); y["rotate"] = euler(M@rot(y["rotate"]) if "rotate" in y else M)
+            out.append(y)
+    return out
+def beast_eye(F, at, az, el, a, up, lo, tilt, iris, lid, rim, pupil=(.5, .9), out=.012, face=.35, light=True):
+    """Eye in a lid shell with an almond opening, a thin rim round it. a: half width; up, lo: half heights; pupil in shares of the opening. -> (coat, eyes), right one made by flipping."""
+    P, N = F.hits([B.look(at, az, el)(0, 0)]); P, N = P[0], N[0]; d = unit(N*(1-face)+V(math.sin(math.radians(az))*.8, .05, 1)*face); M = basis((0, 1, 0), d); M = np.column_stack([np.cross(unit(V(0, 1, 0)-d*d[1]), d), unit(V(0, 1, 0)-d*d[1]), d])@rot((0, 0, tilt))
+    r = a*1.12; zc = -r*.72; zs = lambda x, y, g: zc+math.sqrt(max(1e-6, (r+g)**2-x*x-y*y)); g = a*.13; al = lambda X, h: h*np.maximum(0, 1-abs(X/a)**1.9)**.75
+    opening = grp("opening", [grp("upper", [ball("o", [0, 0, r*.5], [2*a, 2*up, 4*r], rim), box("half", [0, r*2, 0], [9*r, 4*r, 9*r], rim, mode="intersect")]), grp("lower", [ball("o", [0, 0, r*.5], [2*a, 2*lo, 4*r], rim), box("half", [0, -r*1.98, 0], [9*r, 4*r, 9*r], rim, mode="intersect")])], mode="sub")
+    X = np.linspace(-1, 1, 9)*a; w = a*.075; line = lambda n, h, k: spl(n, [(x, y, zs(x, y, g*.9), w*k*q) for x, y, q in zip(X, al(X, h), (.7, .9, 1, 1.1, 1.15, 1.1, 1, .9, .7))], rim)
+    coat = [ball("lid", [0, 0, zc], 2*(r+g), lid), opening, fine("rim", [line("rim_up", up, 1.25), line("rim_low", -lo, .85)], 8)]
+    m = (up-lo)/2; disc = lambda n, q, h, c, x=0, y=0, gg=.02: grp(n, [ball("shell", [0, 0, zc], 2*r*(1+gg), c), S("cylinder", "disc", [x, m+y, 0], [2*q, 9*r, 2*h], c, axis="z", mode="intersect")])
+    eyes = [ball("iris", [0, 0, zc], 2*r, iris), disc("pupil", up*pupil[0], up*pupil[1], "#0d0a09")]+([disc("light", a*.12, a*.12, "#f6f3ea", -a*.20, up*.36, .035)] if light else [])
+    L_ = lambda n, k: put(n, M, P+d*out, k); c1, e1 = L_("eye_l", coat), L_("eye_l", eyes); return [{**c1, "blend": a*.12}, {**flip(c1), "blend": a*.12}], [e1, flip(e1)]
+def soft(n, F, v, items, r, c, tip=.8, blend=.55):
+    """Large soft tufts: (a, b, da, db) from root to tip in the ray function v; low where they start, their pointed ends lifted `tip` r off the coat."""
+    out = []
+    for i, (a, b, da, db) in enumerate(items):
+        q = r*(1, .88, 1.10)[i % 3]; w = .06*(1 if i % 2 else -1); T_ = (0, .28, .55, .80, 1); out.append(B.lay(f"{n}{i}", F, v, [(a+da*t+w*db*math.sin(math.pi*t), b+db*t-w*da*math.sin(math.pi*t)) for t in T_], [q*x for x in (.62, 1, .95, .66, .26)], [q*x for x in (-.95, -.72, -.52, -.05+tip*.25, tip)], c, q*blend))
+    return out
+
+def cat():
+    """Drawn four times life size."""
+    C, K, KL, W, WS = "#dd9446", "#a8551f", "#b9682c", "#f7f0e3", "#e6dccb"; side, front, back, look, wrap, mark, lock, lay = B.side, B.front, B.back, B.look, B.wrap, B.mark, B.lock, B.lay
+    core = [spl("trunk", [(0, .29, -.44, .275), (0, .50, -.36, .295), (0, .76, -.17, .245), (0, .95, -.03, .195)], C), spl("keel", [(0, .44, -.02, .180), (0, .70, .115, .170), (0, .90, .130, .160)], C, .07)]
+    neck = [spl("neck", [(0, .92, -.02, .195), (0, 1.06, .055, .170), (.01, 1.20, .115, .155)], C, .07), spl("spine", [(0, .60, -.61, .040), (0, .82, -.42, .040), (0, 1.02, -.21, .040)], C, .06)]
+    legs, paws = [], []
+    for q, m, dz in (("L", 1, .018), ("R", -1, -.014)):
+        legs += [B.muscle("blade"+q, (m*.085, 1.00, -.10), (m*.150, .70, .100), .13, .27, C, .06), B.muscle("arm"+q, (m*.150, .74, .06), (m*.158, .50, .015), .125, .20, C, .05, long=1.35),
+                 spl("fore"+q, [(m*.150, .58, .050, .098), (m*.146, .42, .100+dz*.5, .080), (m*.136, .24, .150+dz, .062), (m*.132, .10, .170+dz, .060)], C, .035), ball("elbow"+q, [m*.158, .47, -.015], [.11, .14, .13], C, blend=.04), ball("wrist"+q, [m*.134, .175, .172+dz], [.128, .15, .125], C, blend=.03),
+                 B.muscle("haunch"+q, (m*.200, .54, -.42), (m*.300, .30, -.06), .215, .47, C, .05, long=1.36), B.muscle("knee"+q, (m*.290, .36, -.10), (m*.318, .15, .040), .16, .22, C, .05, long=1.3),
+                 spl("hock"+q, [(m*.285, .10, -.40, .068), (m*.300, .078, -.22, .066), (m*.318, .068, -.02, .064), (m*.326, .062, .08, .060)], C, .025)]
+        a, _ = B.paw_("fore"+q, (m*.134, 0, .215+dz), dict(w=.172, l=.225, h=.108, toes=4, claw=0, turn=5), W); b, _ = B.paw_("hind"+q, (m*.334, 0, .135), dict(w=.165, l=.235, h=.102, toes=4, claw=0, turn=8), W); paws += a+b
+    tp = [(0, .16, -.66, .092), (.16, .088, -.76, .080), (.36, .074, -.66, .075), (.490, .072, -.38, .073), (.525, .072, -.04, .072), (.465, .072, .25, .071), (.290, .074, .420, .070), (.090, .080, .450, .068), (-.060, .095, .440, .046)]
+    tail = [spl("tail", tp, C, .03)]
+    # head: short muzzle, wide cheeks, big ears; its white parts are a layer of their own
+    h = B.Head(C); at, ro, ln = (.012, 1.255, .060), (4, 13, -5), .44
+    h.mass(ball("cranium", [0, .055, .35], [.80, .70, .76], C), ball("cheek", [.205, -.105, .40], [.44, .42, .46], C, blend=.07, **m_), ball("brow", [.145, .160, .56], [.26, .19, .24], C, blend=.06, **m_), spl("bridge", [(0, .170, .60, .105), (0, .050, .775, .078), (0, -.030, .850, .070)], C, .05))
+    ears = lambda c, i: grp("ear", [spl("shell", [(0, -.06, 0, .165), (0, .10, .0, .170), (0, .26, -.012, .118), (0, .40, -.020, .056), (0, .47, -.022, .022)], c), spl("cup", [(0, .02, .165, .090), (0, .13, .155, .128), (0, .26, .118, .090), (0, .38, .062, .030)], i, .012, mode="sub"), box("back", [0, .2, -.30], [1, 1.4, .40], c, mode="sub", blend=.03)], at=[.262, .270, .300], rotate=[-4, 24, -20], blend=.035, **m_)
+    mass = list(h.coat); ec, ey = beast_eye(h.F, (.178, .055, .62), 24, 4, .108, .074, .066, 13, "#a3b93c", C, "#4a2616", (.62, .98), .014)
+    h.coat += ec
+    h.coat.append(ears(C, "#e6ab97"))
+    pads = [ball("pad", [.082, -.130, .795], [.215, .180, .215], W, **m_), ball("under_nose", [0, -.105, .815], [.15, .13, .17], W, blend=.03), ball("chin", [0, -.232, .735], [.185, .130, .190], W, blend=.025), ball("jaw", [0, -.235, .56], [.34, .20, .40], W, blend=.05), ball("lip_side", [.165, -.150, .665], [.17, .150, .24], W, blend=.04, **m_)]
+    PF = B.Hide(mass+pads); pads += [B.groove("philtrum", PF, front, [(0, -.060), (0, -.105), (0, -.150)], [.010, .011, .010], "#6e3f33", .012), B.groove("smile", PF, front, [(0, -.150), (.035, -.186), (.090, -.196), (.145, -.176), (.180, -.142)], [.010, .012, .013, .011, .008], "#6e3f33", .014, **m_)]
+    pads += [ball(f"whisker{i}", R(PF.hits([look((.085, -.12, .80), 22)(x, y)])[0][0]), [.021]*3, "#b59a86", mode="sub", blend=.004, **m_) for i, (x, y) in enumerate(((.010, .012), (.050, .020), (.030, -.026), (.072, -.018)))]
+    nose = [grp("nose", [ball("pad", [0, 0, 0], [.125, .078, .080], "#d98579"), ball("point", [0, -.024, .006], [.062, .062, .066], "#d98579", blend=.02), ball("nostril", [.034, -.012, .032], [.030, .020, .030], "#6b2f2a", mode="sub", **m_)], at=[0, -.030, .905], rotate=[-14, 0, 0])]
+    hF = B.Hide(mass); top = look((0, .12, .36), 0, 40); ck = look((.2, -.05, .38), 62, 0); hm = lambda n, v, pts, w, **k: mark(n, hF, v, pts, w, K, .011, **k)
+    h.coat += [hm("m_mid", top, [(0, -.02), (0, .10), (0, .24)], [0, .022, 0]), hm("m_in", top, [(.062, -.075), (.066, .02), (.060, .12), (.050, .24)], [0, .024, .024, 0], **m_), hm("m_out", top, [(.135, -.100), (.145, -.01), (.150, .07), (.130, .18)], [0, .020, .024, 0], **m_),
+               hm("cheek1", ck, [(-.10, .080), (.01, .055), (.12, .065), (.22, .105)], [0, .017, .022, 0], **m_), hm("cheek2", ck, [(-.05, -.040), (.05, -.075), (.15, -.065), (.23, -.020)], [0, .018, .022, 0], **m_), hm("cheek3", ck, [(-.01, -.155), (.08, -.180), (.17, -.160)], [0, .018, 0], **m_)]
+    h.coat += [{**x, **m_} for x in soft("ruff", hF, side(), [(.42, -.12, -.24, -.14), (.44, -.235, -.20, -.16), (.36, .0, -.24, -.10)], .070, C, .55)]
+    H = lambda n, k, **w: grp(n, k, at=R(at), rotate=list(ro), size=ln, **w)
+    # coat patterns
+    skull = flat(mass, at, ro, ln); skull[0]["blend"] = .06; head = H("Head", h.coat[len(mass):], blend=.012)
+    coat = [*core, *neck, *legs, *skull]; F = B.Hide(coat); under = B.Hide([*core, *neck, *legs]); M = lambda n, v, pts, w, **k: mark(n, F, v, pts, w, k.pop("c", K), .014, **k); st = []
+    tw = wrap([(0, .22, -.42), (0, .50, -.35), (0, .76, -.17), (0, .98, -.02)], up=(0, .5, -1))
+    for i, (t, a1, w) in enumerate(((.30, 48, .032), (.46, 58, .035), (.62, 84, .035), (.78, 78, .032), (.93, 74, .028))):
+        for sg in (1, -1): j = 4*sg*(-1)**i; st.append(M(f"flank{i}{sg}", tw, [(t+.02, sg*15), (t, sg*(15+(a1-15)*.35)), (t-.045, sg*(15+(a1-15)*.7)), (t-.07, sg*a1+j)], [.010, w, w*.92, 0]))
+    st += [M(f"spine{i}", tw, [(t0, 0), ((t0+t1)/2, 0), (t1, 0)], [.010, .036, .010]) for i, (t0, t1) in enumerate(((.12, .36), (.42, .66), (.72, .95)))]
+    for sg in (1, -1):
+        v = side(sg)
+        for i, q in enumerate(([(-.52, .600), (-.40, .605), (-.31, .580), (-.23, .545)], [(-.62, .440), (-.48, .460), (-.33, .435), (-.21, .370)], [(-.62, .29), (-.48, .315), (-.34, .290), (-.23, .235)], [(-.54, .17), (-.43, .190), (-.31, .165)])): st.append(M(f"haunch{i}{sg}", v, q, [0, .032, .032, 0][:len(q)-1]+[0]))
+        fw = wrap([(sg*.150, .60, .05), (sg*.146, .42, .10), (sg*.136, .24, .150), (sg*.132, .12, .165)], up=(0, 0, 1)); o = 1 if sg > 0 else -1
+        for i, (t, a0, a1) in enumerate(((.02, 38, 95), (.22, 22, 110), (.42, 15, 175), (.62, 10, 170))): st.append(M(f"leg{i}{sg}", fw, [(t, o*a0), (t+.02, o*(a0*.6+a1*.4)), (t+.01, o*(a0*.25+a1*.75)), (t-.02, o*a1)], [0, .024, .024, 0]))
+    nw = wrap([(0, .92, .0), (0, 1.06, .06), (.01, 1.20, .115)], up=(0, .4, -1)); st += [M(f"collar{i}{sg}", nw, [(t+.05, sg*14), (t, sg*60), (t-.13, sg*112)], [0, .028, 0]) for i, t in enumerate((.30, .66)) for sg in (1, -1)]
+    TF = B.Hide(tail); ta = wrap([p[:3] for p in tp]); st += [lay(f"tail_ring{i}", TF, ta, [(t, a) for a in range(0, 400, 40)], 0.034, -.021, K) for i, t in enumerate((.17, .29, .41, .53, .65, .77))]
+    tip = [spl("tail_tip", [(*tp[-3][:3], .040), (.090, .082, .450, .078), (-.035, .095, .445, .070), (-.150, .120, .410, .020)], K, .012)]
+    # soft tufts where the outline shows them
+    tf = soft("nape", F, back, [(-.07, 1.20, -.03, -.20), (.09, 1.17, .02, -.20)], .070, C, .45)
+    white = [patches("bib", [*core, *neck, *[x for x in legs if x["name"][:4] in ("blad", "arm")]], [patch("chest", (0, .82, .28), (.30, .56, .34)), patch("throat", (.01, 1.12, .27), (.26, .30, .26)), patch("belly", (0, .46, .20), (.22, .50, .30))], W, .012, blend=.05)]
+    white += soft("tuft", under, front, [(-.090, 1.03, -.015, -.21), (.100, 1.02, .010, -.21), (.005, .98, .01, -.22), (-.075, .85, .01, -.20), (.085, .84, -.01, -.20), (.005, .76, .0, -.20)], .056, W, .38, .5)
+    socks = [spl(f"sock{sg}", [(sg*.134, .155, .172+dz, .066), (sg*.133, .09, .182+dz, .068)], W, .02) for sg, dz in ((1, .018), (-1, -.014))]
+    white += [grp("Socks", [*socks, *paws], blend=0), H("Muzzle", pads)]
+    animal_out("everyday/props/animals/cat", "c02", "Orange tabby cat sitting upright, head a little turned, its tail curled round its feet. Drawn at four times life size inside a shrunk group. Mass: trunk leaning back on folded haunches, shoulder blade, elbow and wrist over straight forelegs, long hind feet flat on the ground; round head with wide cheeks, short muzzle, tall cupped ears. Cut: ears, lids, mouth, nostrils. Added: stripes as flat raised lenses that follow the body, rings on the tail, white bib, muzzle and feet, a few tufts at cheek, chest, elbow and nape. Mirror: head.",
+               "cat", ["kitten", "kitty", "moggy", "tabby", "pussy cat", "house cat"], ["home"], [("Meat", inflate(core, -.050, "#a8443c"), .6), ("Fur_orange", [grp("coat", [*coat, head, *tail, *st, *tf, *tip])], .85), ("Fur_white", white, .85), ("Skin_nose", [H("Nose", nose)], .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)],
+               {"Meat": "meat", "Fur_orange": {"material": "fur", "hollow": True}, "Fur_white": {"material": "fur", "hollow": True}, "Skin_nose": "skin", "Obsidian_eyes": "obsidian"}, .25)
+
+def bear():
+    C, D, G_, TN, HN = "#92603a", "#6f4528", "#a0703f", "#c49a69", "#4a3b2e"; side, front, back, look, wrap, lock = B.side, B.front, B.back, B.look, B.wrap, B.lock
+    core = B.trunk([(.74, .44, .275), (.73, .16, .345), (.72, -.18, .365), (.75, -.48, .335), (.74, -.66, .245)], [(1.00, .46, .155), (1.095, .24, .175), (1.02, .00, .150), (.98, -.28, .165), (.95, -.56, .155), (.85, -.74, .120)], C, [(.52, .34, .180), (.46, .02, .200), (.49, -.32, .185)], C, .10)
+    legs, claws = [], []
+    paw = dict(w=.250, l=.315, h=.118, toes=5, claw=.056, turn=7, horn=HN)
+    for n, sg, dz in (("fl", 1, .075), ("fr", -1, -.045)):
+        a, b = B.foreleg(n, dict(top=(sg*.150, 1.10, .20), sho=(sg*.250, .800, .47), elb=(sg*.262, .520, .270+dz*.3), wri=(sg*.238, .225, .350+dz), foot=(sg*.240, 0, .410+dz)), .112, C, paw=paw, blend=.075); legs += a; claws += b
+        legs.append(spl(n+"_thick", [(sg*.258, .56, .30+dz*.3, .125), (sg*.245, .36, .335+dz*.7, .112), (sg*.238, .19, .36+dz, .100), (sg*.238, .10, .37+dz, .095)], C, .05))
+    for n, sg, dz in (("hl", 1, -.070), ("hr", -1, .060)):
+        a, b = B.hindleg(n, dict(hip=(sg*.165, .960, -.42), but=(sg*.140, .760, -.72), sti=(sg*.272, .500, -.345+dz*.4), hock=(sg*.225, .235, -.645+dz), foot=(sg*.232, 0, -.535+dz)), .112, C, paw={**paw, "w": .235, "claw": .044}, blend=.075); legs += a; claws += b
+        legs.append(spl(n+"_thick", [(sg*.262, .50, -.42+dz*.4, .150), (sg*.238, .33, -.54+dz*.8, .118), (sg*.228, .20, -.615+dz, .098), (sg*.228, .10, -.60+dz, .092)], C, .05))
+    neck = [spl("neck", [(0, .90, .38, .265), (.005, .93, .58, .235), (.02, .935, .74, .205)], C, .10), spl("throat", [(0, .64, .52, .165), (.01, .74, .68, .150), (.02, .80, .78, .130)], C, .09)]
+    tail = [ball("tail", [0, .80, -.885], [.125, .17, .12], C, blend=.04)]
+    h = B.Head(C); at, ro, ln = (.025, .945, .685), (9, 13, -3), .56
+    h.mass(ball("cranium", [0, .070, .29], [.80, .66, .70], C), ball("cheek", [.215, -.075, .25], [.44, .50, .46], C, blend=.08, **m_), ball("brow", [.125, .175, .47], [.25, .17, .24], C, blend=.06, **m_), spl("bridge", [(0, .130, .50, .125), (0, .025, .70, .100), (0, -.010, .82, .085)], C, .06))
+    muz = [spl("muzzle", [(0, -.075, .50, .185), (0, -.080, .70, .158), (0, -.080, .845, .132)], TN), spl("top", [(0, .030, .68, .080), (0, .010, .83, .078)], TN, .04), ball("flew", [.078, -.130, .790], [.180, .175, .28], TN, blend=.035, **m_), spl("jaw", [(0, -.200, .44, .115), (0, -.225, .64, .080), (0, -.215, .78, .058)], TN, .025)]
+    MF = B.Hide(h.coat+muz); MU = "#2b1c14"
+    muz += [B.groove("lip", MF, side(), [(.47, -.165), (.56, -.190), (.68, -.200), (.79, -.190), (.87, -.170)], [.009, .013, .014, .013, .010], MU, .018, **m_), B.groove("philtrum", MF, front, [(0, -.055), (0, -.10), (0, -.150)], [.010, .012, .010], MU, .014)]
+    mass = list(h.coat); ec, ey = beast_eye(h.F, (.160, .105, .60), 26, 6, .060, .046, .042, 4, "#3d2210", C, "#1f130e", (.85, .95), .010); h.coat += ec
+    h.coat.append(grp("ear", [ball("shell", [0, .085, 0], [.265, .290, .130], C), ball("cup", [0, .090, .062], [.165, .190, .110], D, mode="sub", blend=.015), ball("root", [0, -.03, 0], [.21, .18, .16], C, blend=.04)], at=[.290, .270, .180], rotate=[-6, 20, -30], blend=.035, **m_))
+    nose = [grp("nose", [ball("pad", [0, 0, 0], [.190, .135, .125], "#1f1816"), ball("bridge", [0, .034, -.035], [.150, .080, .12], "#1f1816", blend=.02), ball("nostril", [.048, .004, .048], [.050, .042, .055], "#070505", mode="sub", **m_), box("cleft", [0, -.045, .06], [.011, .09, .05], "#070505", mode="sub")], at=[0, .000, .945])]
+    hF = B.Hide(mass); C2 = "#8a5935"; h.coat += [{**x, **m_} for x in soft("ruff", hF, side(), [(.24, .10, -.20, -.16), (.30, -.05, -.22, -.18), (.36, -.18, -.20, -.18), (.16, -.10, -.18, -.20)], .100, C, .20)]
+    H = lambda n, k, **w: grp(n, k, at=R(at), rotate=list(ro), size=ln, **w); skull = flat(mass, at, ro, ln); skull[0]["blend"] = .09
+    coat = [*core, *legs, *neck, *tail, *skull]; F = B.Hide(coat); tf = []; head = H("Head", h.coat[len(mass):], blend=.014)
+    for sg in (1, -1):
+        v = side(sg); j = .02*sg
+        tf += soft(f"belly{sg}", F, v, [(z+j, y, -.09, -.17) for z, y in ((.20, .53), (.09, .50), (-.02, .485), (-.13, .49), (-.24, .52))], .060, C2, .75)
+        tf += soft(f"fore{sg}", F, v, [(z+(.02 if sg > 0 else -.03), y, dz, dy) for z, y, dz, dy in ((.20, .74, -.10, -.21), (.215, .58, -.085, -.19), (.250, .44, -.070, -.17))], .064, C, .65)
+        tf += soft(f"ham{sg}", F, v, [(z, y, dz, dy) for z, y, dz, dy in ((-.70, .82, -.07, -.21), (-.66, .67, -.06, -.19), (-.60, .53, -.07, -.16))], .068, C, .65)
+        tf += soft(f"flank{sg}", F, v, [(.06+j, .90, -.17, -.22), (-.10-j, .84, -.18, -.20), (-.27, .90, -.18, -.19), (-.02, .70, -.15, -.18), (.40, 1.00, -.11, -.25), (.27, .95, -.13, -.24), (.44, .80, -.09, -.22), (-.44, .80, -.14, -.22)], .085, C, .22, .7)
+    tf += soft("hump", F, B.over, [(x, z, x*.4, -.24) for x, z in ((0, .44), (-.13, .38), (.13, .36), (0, .28))], .085, C, .02, .6)
+    tf += soft("chest", F, front, [(x, y, x*.05, -.20) for x, y in ((-.14, .84), (.13, .82), (0, .77), (-.09, .65), (.09, .63), (0, .58))], .066, C2, .50)
+    tf += soft("rump", F, back, [(x, y, x*.15, -.21) for x, y in ((-.15, .95), (.15, .93), (-.21, .78), (.21, .77))], .078, C, .18)
+    animal_out("everyday/props/animals/bear", "c02", "Brown bear standing on all fours, calm, its big head low and a little turned. Mass: heavy barrel with a high shoulder hump, blended muscles over true joints (shoulder blade, elbow, wrist, thigh, stifle, hock), thick legs on broad flat paws; head with broad skull, dished brow, tan muzzle, small round ears. Cut: ears, lids, lips, nostrils. Added: long claws, black nose, large soft tufts along hump, chest, belly, elbows and the backs of the legs. Mirror: head; the legs stride, so left and right differ.",
+               "bear", ["brown bear", "grizzly", "grizzly bear"], ["forest"], [("Meat", inflate(core, -.050, "#a8443c"), .6), ("Fur_brown", [grp("coat", [*coat, head, *tf])], .9), ("Fur_tan_muzzle", [H("Muzzle", muz)], .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)],
+               {"Meat": "meat", "Fur_brown": {"material": "fur", "hollow": True}, "Fur_tan_muzzle": {"material": "fur", "hollow": True}, "Skin_nose": "skin", "Horn_claws": "horn", "Obsidian_eyes": "obsidian"})
+
+
+# ================================================================ wrist watch (drawn in millimetres: dial up, strap along z, then turned to face +z)
+def watch(cand="c05", open_=False):
+    ST, SD, PO, DI, BA, LE, LD, TH = "#b9bec4", "#7e858d", "#d4d8dc", "#2b3d55", "#e8e6dd", "#8c5129", "#5e3318", "#e2c79a"; rn = lambda n, r1, r0, y0, y1, c, **k: grp(n, [cyl("o", [0, (y0+y1)/2, 0], r1, y1-y0, c, round=k.pop("round", 0)), cyl("i", [0, (y0+y1)/2, 0], r0, y1-y0+4, c, mode="sub")], **k)
+    # case
+    case = grp("Case", [lathe("middle", [0, 0, 0], [[16.2, 16.6], [17.8, 17.3], [19.2, 18.7], [19.5, 19.6], [19.5, 22.2], [19.2, 23.0], [18.6, 23.4]], ST),
+        grp("lug", [box("bar", [11.75, 15, 14.9], [3.1, 24, 17.8], ST, round=.30), cyl("top", [11.75, 4.6, 9.4], 18.6, 9, ST, axis="x", mode="intersect"), cyl("belly", [11.75, 2.2, 8.4], 15.9, 9, ST, axis="x", mode="sub", blend=.4), box("tip", [11.75, 22.9, 14], [9, 20, 40], ST, mode="intersect")], mirror="xz", blend=.9),
+        cyl("well", [0, 25, 0], 16.4, 5.6, SD, mode="sub"), cyl("back_line", [0, 16.6, 0], 15.0, 6, SD, mode="seam", blend=.22), *[grp("back_notches", [box("notch", [0, 16.6, 0], [2.0, 1.0, 1.4], SD)], repeat=rad(6, 13.9), mode="sub")]])
+    bezel = grp("Bezel", [lathe("ring", [0, 0, 0], [[18.8, 23.3], [19.0, 23.7], [18.9, 24.3], [17.5, 25.9], [17.2, 26.0]], PO), cyl("bore", [0, 25, 0], 16.3, 8, SD, mode="sub")])
+    rehaut = grp("Inner_ring", [cyl("o", [0, 23.6, 0], 16.6, 2.0, SD), lathe("cone", [0, 0, 0], [[15.3, 22.0], [15.5, 22.6], [16.35, 25.2]], SD, mode="sub")])
+    crown = grp("Crown", [cyl("tube", [19.8, 20.7, 0], 1.7, 2.4, SD, axis="x"), cyl("knob", [22.6, 20.7, 0], 3.0, 3.6, ST, axis="x", round=.22), grp("knurl", [box("groove", [0, 0, 0], [2.6, .62, .62], SD, rotate=[45, 0, 0])], at=[22.6, 20.7, 0], repeat=rad(20, 3.12, "x"), mode="sub"), cyl("end", [24.5, 20.7, 0], 1.7, .5, PO, axis="x", round=.5)])
+    # dial: sunk 3 mm under the glass
+    y0 = 22.3; hand = lambda n, ang, l, w, y, c, tail=2.2, h=.34: grp(n, [box("blade", [0, 0, -(l-tail)/2], [w, h, l+tail], c), *[box("taper", [sg*(w/2+3.0), 0, -l*.52], [6, 2, l*1.6], c, rotate=[0, sg*math.degrees(math.atan(w*.33/l)), 0], mode="sub") for sg in (1, -1)], cyl("eye", [0, 0, 0], w*.85, h, c)], at=[0, y, 0], rotate=[0, -ang, 0])
+    dial = [cyl("Dial", [0, y0-1, 0], 16.5, 2.0, DI), grp("Bars", [grp("bar", [box("bar", [0, 0, 0], [1.15, .55, 3.6], BA, bevel=.2)], at=[0, y0+.2, 0], repeat=rad(12, 12.1))]), box("twelve", [1.0, y0+.2, -12.1], [.95, .62, 4.2], BA, mirror="x"), box("twelve_gap", [0, y0+.4, -12.1], [.75, 1.0, 4.4], DI),
+            grp("Minutes", [grp("minute", [box("tick", [0, 0, 0], [.30, .30, .95], BA)], at=[0, y0+.08, 0], repeat=rad(60, 14.75))]), grp("sub_ring", [cyl("groove", [0, y0, 0], 9.0, .02, SD, mode="add"), cyl("in", [0, y0, 0], 8.7, 1, DI, mode="sub")])]
+    hands = [cyl("post", [0, y0+.9, 0], .75, 2.0, PO), hand("Hour_hand", 304, 8.6, 1.9, y0+.75, PO), hand("Minute_hand", 48, 12.9, 1.5, y0+1.25, PO), grp("Second_hand", [box("needle", [0, 0, -4.6], [.36, .28, 17.6], "#e07b39"), cyl("weight", [0, 0, 3.4], .9, .28, "#e07b39"), cyl("hub", [0, .1, 0], .95, .5, "#e07b39", round=.4)], at=[0, y0+1.72, 0], rotate=[0, -205, 0])]
+    glass = grp("Glass", [cyl("rim", [0, 25.55, 0], 16.45, 1.5, "#cfe3ea"), {**ball("dome", [0, 25.2, 0], [37, 4.6, 37], "#cfe3ea")}, cyl("edge", [0, 26, 0], 16.45, 5, "#cfe3ea", mode="intersect"), box("under", [0, 23.8, 0], [60, 2.2, 60], "#cfe3ea", mode="sub"), ball("hollow", [0, 24.75, 0], [35, 2.9, 35], "#cfe3ea", mode="sub")])
+    if open_: glass = grp("Glass", [glass, cyl("open", [0, 25, 0], 15.35, 20, "#cfe3ea", mode="sub")])     # only the bevelled rim of the crystal: previews draw glass opaque
+    # strap: an oval loop, 20 mm wide at the lugs, 16 at the buckle
+    A_, H_ = 23.2, 30.6; tp = 2.3; oval = lambda n, o, w, c, **k: S("cylinder", n, [0, 0, 0], [2*(A_+o), w, 2*(H_+o)], c, axis="x", **k)
+    def pos(t, o=0): return V(0, -(A_+o)*math.cos(t), -(H_+o)*math.sin(t)), unit(V(0, -math.cos(t)/A_, -math.sin(t)/H_))
+    def sides(inset, c): return [grp(f"side{'ab'[sg < 0]}", [box("wall", [sg*(9.15-inset+15), 0, 0], [30, 90, 120], c)], rotate=[0, 0, sg*-tp], mode="sub") for sg in (1, -1)]     # width grows with height
+    shell = lambda n, o0, o1, c, inset=0, extra=(), **k: grp(n, [oval("o", o1, 40, c), oval("i", o0, 60, c, mode="sub"), *sides(inset, c), *extra], **k)
+    gap = lambda c: cyl("case_gap", [0, 20, 0], 19.75, 40, c, mode="sub")
+    def stitches(n, o, extra, m=64): return grp(n, [shell("lines", o-.25, o+.16, TH, 1.25), *[grp(f"in{'ab'[sg < 0]}", [box("w", [sg*(8.75-1.75-15), 0, 0], [30, 90, 120], TH)], rotate=[0, 0, sg*-tp]) for sg in ()], grp("middle", [box("w", [0, 0, 0], [2*5.0, 90, 120], TH)], mode="sub"), *[], grp("gaps", [box("gap", [0, 0, 0], [60, 14, .85], TH)], repeat=rad(m, 28, "x"), mode="sub"), *extra])
+    def cutwall(inset, c): return [grp(f"mid{'ab'[sg < 0]}", [box("wall", [sg*(9.15-inset-10), 0, 0], [20, 90, 120], c)], rotate=[0, 0, sg*-tp]) for sg in (1, -1)]
+    def stitches(n, o, extra, m=66):          # two dashed rows 1.3 mm from the edges
+        mid = grp("middle", [cutwall(1.75, TH)[0], {**cutwall(1.75, TH)[1], "mode": "intersect"}], mode="sub"); return grp(n, [shell("lines", o-.3, o+.14, TH, 1.25), mid, grp("gaps", [box("gap", [0, 0, 0], [60, .9, 9], TH)], repeat=rad(m, 27, "x"), mode="sub"), *extra])
+    base = grp("Strap", [shell("leather", 0, 2.3, LE, 0, (), blend=0), shell("padding", 1.5, 3.0, LE, 2.7, blend=.7), gap(LE)])
+    # the long end lies over the short one from the buckle on; pointed tip, holes
+    tb, te = -.30, 1.02; Mt = lambda t: basis(np.cross(pos(t)[1], (1, 0, 0)), pos(t)[1]); cutp = lambda n, t, sg, c: put(n, Mt(t), pos(t)[0], [box("half", [0, sg*40, 0], [90, 80, 90], c)], mode="sub")
+    # Mt: local y along the strap, local z out of it, x across
+    dy = 1 if (Mt(.1)[:, 1]@(pos(.2)[0]-pos(.1)[0])) > 0 else -1; o1, o2 = 3.02, 5.0
+    tail = grp("Strap_end", [shell("leather", o1-.6, o2, LE, .35), grp("range", [put("from", Mt(tb), pos(tb)[0], [box("h", [0, dy*30, 0], [90, 60, 90], LE)]), ], mode="intersect"), put("tip", Mt(te), pos(te, o2)[0], [box("k", [0, dy*-30, 0], [90, 60, 90], LE), S("cylinder", "round", [0, 0, 0], [15.6, 40, 13], LE, axis="z")], mode="intersect"),
+        *[put(f"hole{i}", Mt(t), pos(t, o2)[0], [cyl("h", [0, 0, 0], .95, 2.6, LD, axis="z")], mode="sub") for i, t in enumerate((.04, .56, .73, .90))]])
+    keep = lambda n, t, w: put(n, Mt(t), pos(t, 2.6)[0], [box("o", [0, 0, 0], [18.6, w, 7.6], LE, round=.35), box("i", [0, 0, 0], [16.9, w+3, 5.7], LD, mode="sub", round=.1), box("edge", [0, 0, 0], [40, w-1.3, 40], LD, mode="seam", blend=.18)])
+    st = [stitches("Stitches", 2.3, [gap(TH), put("under_tail", Mt(.36), pos(.36)[0], [box("h", [0, 0, 0], [90, 37, 60], TH)], mode="sub")])]
+    # buckle at the start of the overlap
+    bk = put("Buckle", Mt(tb+.06), pos(tb+.06, 4.1)[0], [box("frame", [0, 0, 0], [21.5, 12.0, 2.3], ST, round=.45), box("window", [0, 0, 0], [16.9, 7.6, 6], SD, mode="sub", round=.12), cyl("bar", [0, dy*-4.6, -.5], 1.05, 19, SD, axis="x"),
+        grp("tongue", [cyl("ring", [0, dy*-4.6, -.5], 1.75, 2.2, PO, axis="x"), rod("pin", (0, dy*-4.0, .9), (0, dy*5.6, 1.5), .85, PO, round=1)])])
+    pins = [grp("spring_bar", [cyl("bar", [0, 17.2, 21.3], .9, 21.6, SD, axis="x")], mirror="z")]
+    lea = [base, tail, keep("Keeper1", .25, 4.6), keep("Keeper2", .46, 4.4), *st]
+    yb = H_+3.0; pl = lambda k: [grp("Watch", k, at=[0, yb*.001, -.0005], rotate=[90, 0, 0], size=.001)]
+    Ls = [L("Steel", pl([case, bezel, rehaut, crown, *hands, bk, *pins]), .25, 1), L("Brass_dial", pl(dial), .45, .2), L("Clear_glass", pl([glass]), .05), L("Leather_strap", pl(lea), .7)]
+    save("everyday/props/clothing/wrist_watch", cand, "Wrist watch at its true size, standing on its closed strap with the dial to the front. Drawn in millimetres. Mass: a turned case, a strap that is one oval loop tapering from the lugs to the buckle. Cut: the well for the dial, four short lugs from two arcs, knurled crown, holes, buckle window. Repeats: hour bars, minute ticks, stitches, knurls. Mirror: lugs. Added: bezel, "+("the bevelled rim of the glass with an open middle, so that the dial shows where glass is drawn opaque" if open_ else "domed glass")+", sunk dial with bars and three hands, the long strap end lying over the short one under two keepers, buckle with tongue.",
+         T("wrist_watch", ["watch", "wristwatch"], {"Steel": "steel", "Brass_dial": {"material": "brass", "finish": ["painted"]}, "Clear_glass": "clear_glass", "Leather_strap": "leather"}, mount="held", setting=["home"]), Ls)
 
 def figurine(d, cand, about, what, aka, lay):
-    save(d, cand, about, T("figurine", aka, {n: {"material": "ceramic", "finish": ["painted"]} for n in lay}, setting=["home"], depicts=what), [L(n, k, .25) for n, k in lay.items()])
+    save(d, cand, about, T("figurine", aka, {n: {"material": "ceramic", "finish": ["painted"]} for n in lay}, setting=["home"], depicts=what), [L(n, [grp("Figure", k, at=[0, 0, -.050 if what == "baby" else -.030])], .25) for n, k in lay.items()])
 FIG = dict(girl=girl, boy=boy, baby=baby)
-ONE = dict(cap=cap_out)
+ONE = dict(cap=cap_out, cat=cat, bear=bear, watch=watch, watch_open=lambda: watch("c06", True))
 
 def main(names):
     for n in names or [*FIG, *ONE]:

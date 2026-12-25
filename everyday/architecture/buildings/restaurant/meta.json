@@ -6,20 +6,25 @@
  "brief": "Little restaurant with a striped awning, a fork and knife sign and two tables on a wooden terrace.",
  "layers": [
   "Plaster",
+  "Brick_base",
   "Lumber_deck",
   "Wood",
   "Clear_glass",
+  "Wood_door",
+  "Clear_glass_door",
   "Canvas",
   "Lumber_sign",
   "Steel_sign",
-  "Plastic"
+  "Plastic",
+  "Steel_roof",
+  "Leaf"
  ],
  "dims_m": [
-  9.416,
-  5.136,
-  7.918
+  9.605,
+  5.911,
+  9.358
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -36,6 +41,10 @@
     "material": "plaster",
     "hollow": true
    },
+   "Brick_base": {
+    "material": "brick",
+    "hollow": true
+   },
    "Lumber_deck": {
     "material": "lumber"
    },
@@ -45,21 +54,59 @@
    "Clear_glass": {
     "material": "clear_glass"
    },
+   "Wood_door": {
+    "material": "wood"
+   },
+   "Clear_glass_door": {
+    "material": "clear_glass"
+   },
    "Canvas": {
     "material": "canvas"
    },
    "Lumber_sign": {
-    "material": "lumber"
+    "material": "lumber",
+    "finish": [
+     "painted"
+    ]
    },
    "Steel_sign": {
     "material": "steel"
    },
    "Plastic": {
     "material": "plastic"
+   },
+   "Steel_roof": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Leaf": {
+    "material": "leaf"
    }
   },
   "setting": [
    "town"
-  ]
+  ],
+  "parts": {
+   "door": {
+    "layers": [
+     "Wood_door",
+     "Clear_glass_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -1.07,
+     1.35,
+     1.3099999999999998
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
  }
 }

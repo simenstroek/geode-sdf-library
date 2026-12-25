@@ -6,21 +6,28 @@
  "brief": "Store, about 8x5x6 m (width x height x depth, y up). Striped awning, big window, blank signboard. Layers (name=material): Brick=brick; Canvas_awning=canvas; Clear_glass_window=clear_glass; Wood_door=wood. Moving or loose parts: door.",
  "layers": [
   "Brick",
-  "Roof_tile_roof",
-  "Brick_chimney",
+  "Concrete_stone",
+  "Concrete_pavement",
+  "Wood_frames",
+  "Clear_glass_window",
+  "Wood_door",
+  "Clear_glass_door",
   "Canvas_awning",
   "Wood_sign",
-  "Wood_door",
-  "Wood_frames",
-  "Clear_glass_window"
+  "Steel_sign",
+  "Plastic_goods",
+  "Roof_tile_roof",
+  "Brick_chimney",
+  "Steel_roof",
+  "Leaf"
  ],
  "dims_m": [
-  8.717,
-  6.476,
-  7.721
+  8.349,
+  6.636,
+  8.563
  ],
- "candidate": "c01",
- "made": "2026-12-24",
+ "candidate": "c02",
+ "made": "2026-12-25",
  "human_checked": false,
  "tags": {
   "schema": 1,
@@ -56,6 +63,34 @@
    },
    "Clear_glass_window": {
     "material": "clear_glass"
+   },
+   "Concrete_stone": {
+    "material": "concrete"
+   },
+   "Concrete_pavement": {
+    "material": "concrete"
+   },
+   "Plastic_goods": {
+    "material": "plastic"
+   },
+   "Clear_glass_door": {
+    "material": "clear_glass"
+   },
+   "Steel_sign": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_roof": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Leaf": {
+    "material": "leaf"
    }
   },
   "setting": [
@@ -64,13 +99,14 @@
   "parts": {
    "door": {
     "layers": [
-     "Wood_door"
+     "Wood_door",
+     "Clear_glass_door"
     ],
     "joint": "hinge",
     "pivot": [
-     2.9,
-     0.24,
-     2.5500000000000003
+     1.62624,
+     1.35,
+     2.40405
     ],
     "axis": [
      0,
@@ -84,10 +120,10 @@
     "for": "smoke",
     "at": [
      -2.3,
-     5.95,
-     -1.0
+     6.08,
+     -2.3
     ],
-    "size": 0.3
+    "size": 0.18
    }
   }
  }
