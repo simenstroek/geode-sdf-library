@@ -6,16 +6,20 @@
  "brief": "Panda, about 0.8x1.0x0.9 m (width x height x depth, y up). Sitting. Black ears, eye patches and limbs; plush also suits. Layers (name=material): Meat=meat; Fur_white=fur; Fur_black=fur; Obsidian_eyes=obsidian.",
  "layers": [
   "Meat",
-  "Fur",
-  "Eyes"
+  "Fur_white",
+  "Fur_black",
+  "Skin_nose_pads",
+  "Horn_claws",
+  "Bamboo",
+  "Obsidian_eyes"
  ],
  "dims_m": [
-  0.77,
-  1.056,
-  0.81
+  0.909,
+  1.088,
+  0.982
  ],
- "candidate": "c01",
- "made": "2026-12-24",
+ "candidate": "c02",
+ "made": "2026-12-25",
  "human_checked": false,
  "tags": {
   "schema": 1,
@@ -25,20 +29,57 @@
    "giant panda"
   ],
   "mount": "ground",
+  "setting": [
+   "forest"
+  ],
   "layers": {
    "Meat": {
     "material": "meat"
    },
-   "Fur": {
+   "Fur_white": {
     "material": "fur",
     "hollow": true
    },
-   "Eyes": {
+   "Fur_black": {
+    "material": "fur",
+    "hollow": true
+   },
+   "Skin_nose_pads": {
+    "material": "skin"
+   },
+   "Horn_claws": {
+    "material": "horn"
+   },
+   "Bamboo": {
+    "material": "bamboo"
+   },
+   "Obsidian_eyes": {
     "material": "obsidian"
    }
   },
-  "setting": [
-   "forest"
-  ]
+  "parts": {
+   "bamboo": {
+    "layers": [
+     "Bamboo"
+    ],
+    "joint": "loose"
+   }
+  },
+  "sockets": {
+   "head": {
+    "takes": "head",
+    "at": [
+     0.0225,
+     0.8896,
+     0.0135
+    ],
+    "size": 0.357,
+    "front": [
+     0.1564,
+     0.0,
+     0.9877
+    ]
+   }
+  }
  }
 }

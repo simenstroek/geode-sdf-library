@@ -185,7 +185,7 @@ def rhino():
     for sg in (1, -1):
         v = side(sg); j = .02*sg
         fold(f"hip{sg}", v, [(-.40+j, 1.46), (-.45, 1.24), (-.47+j, 1.00), (-.42, .78)], .025, .046, (-.060, 0)); fold(f"thigh{sg}", v, [(-.56, .80+j), (-.74, .80), (-.94, .86), (-1.10, .97)], .017, .028); fold(f"arm{sg}", v, [(.30, .79), (.44, .745-j), (.60, .745), (.76, .81)], .018, .030); fold(f"tail_fold{sg}", back, [(sg*.115, 1.28), (sg*.155, 1.08), (sg*.140, .88)], .016, .022)
-        for i, z in enumerate((.02, -.10, -.22, -.33)): deep.append(B.groove(f"rib{sg}{i}", F, v, [(z+j, 1.17-.02*i), (z-.035, 1.00), (z-.02, .82)], [.024, .034, .020], C, .017, blend=.05))
+        for i, z in enumerate((.03, -.13, -.28)): deep.append(vale(f"rib{sg}{i}", F, v, [(z+j, 1.20-.03*i), (z-.030, 1.07), (z-.040, .94-.02*i), (z-.015, .78+.03*i)], [.030, .042, .040, .026], .016, C, .06))
         q = "l" if sg > 0 else "r"
         for p, ys in (("f"+q, (.52, .40, .27)), ("h"+q, (.52, .40, .27))):
             lw = wrap([x[:3] for x in J[p][1:]], up=(0, 0, 1)); T_, Bt = J[p][1][1], J[p][-1][1]
@@ -281,7 +281,7 @@ def gorilla():
         for i, (t, a) in enumerate(((.10, 34), (.14, 58), (.22, 80), (.33, 96), (.45, 104), (.57, 108), (.70, 112), (.82, 116))):
             q = g.uniform(.85, 1.15); fringe.append(B.lay(f"lock{sg}{i}", bF, bt, [(t+.030, sg*(a-30)), (t+.015, sg*(a-8)), (t-.02*q, sg*(a+13*q))], [.052, .044, .013], [0, 0, 0], SV))
     mantle = [B.lay(f"mantle{i}", bF, bt, [(max(0, t-.06), a*.97), (t+.06, a), (t+l+.13, a*1.03)], [.090, .058, .012], [0, 0, 0], SV, mode="sub") for i, (a, t, l) in enumerate(((-84, .10, .13), (-63, .12, .17), (-42, .14, .13), (-21, .15, .19), (0, .16, .13), (20, .15, .20), (41, .14, .13), (62, .12, .17), (83, .10, .12)))]
-    mantle.insert(0, spl("cape", [(-.32, .97, .00, .105), (-.17, 1.14, -.05, .125), (0, 1.21, -.09, .130), (.17, 1.14, -.05, .125), (.32, .97, .00, .105)], SV, mode="sub"))
+    mantle.append(spl("cape_top", [(-.36, 1.04, .10, .190), (-.18, 1.24, .06, .190), (0, 1.32, .02, .190), (.18, 1.24, .06, .190), (.36, 1.04, .10, .190)], SV, mode="sub")); mantle.insert(0, spl("cape", [(-.32, .97, .00, .105), (-.17, 1.14, -.05, .125), (0, 1.21, -.09, .130), (.17, 1.14, -.05, .125), (.32, .97, .00, .105)], SV, mode="sub"))
     spots = [spl("back", [(0, 1.09, -.27, .170), (0, 1.02, -.38, .200), (0, .82, -.54, .200)], SV), spl("flank", [(.15, .94, -.17, .18), (.17, .86, -.30, .19), (.16, .68, -.52, .17)], SV, **m_), *fringe, *mantle]; MID = tone(C, SV, .48)      # a half-grey rim under it, so that the edge is soft
     silver = [patches("saddle_rim", fur, inflate(spots, .026, MID), MID, .0035, blend=.022), patches("saddle", fur, spots, SV, .007, blend=.022)]
     for sg, q in ((1, "L"), (-1, "R")):
@@ -330,10 +330,9 @@ def panda():
     cutl = [B.groove("philtrum", hF, front, [(0, -.080), (0, -.120), (0, -.165)], [.010, .012, .011], NO, .014), B.groove("mouth", hF, front, [(0, -.165), (.048, -.196), (.110, -.196), (.160, -.165)], [.012, .013, .013, .010], NO, .015, **m_)]
     ear = grp("ears", [ball("shell", [0, .070, 0], [.270, .290, .135], K), ball("cup", [0, .085, .066], [.170, .190, .110], K2, mode="sub", blend=.02)], at=[.325, .385, .200], rotate=[-6, 22, -32], **m_)
     H = head_group(at, ro, ln); sk = flat(mass, at, ro, ln); sk[0]["blend"] = .05; coat = [*core, *neck, *tail, *sk]; F = B.Hide(coat); tf = []
-    cheek = [{**x, **m_} for x in soft("cheek_lock", hF, look((.25, -.05, .28), 66, 0), [(.02, .02, .05, -.24), (-.06, -.10, .05, -.22), (.10, -.10, .02, -.20)], .100, W, .25, .8)]
     tf += relief(F, front, [([(-.17, .235), (-.08, .200), (.04, .198), (.16, .230)], .022, .012)], W, "belly_fold")+relief(F, back, [([(-.15, .30), (0, .275), (.15, .30)], .026, .012)], W, "back_fold")
-    # the black yoke: over the shoulders, across breast and back, with a pointed border
-    yoke = patches("yoke", [*core, *neck], [spl("band", [(-.26, .515, -.02, .125), (0, .555, -.02, .110), (.26, .515, -.02, .125)], K), spl("front", [(-.22, .500, .10, .090), (0, .545, .14, .070), (.22, .500, .10, .090)], K), spl("rear", [(-.22, .510, -.14, .095), (0, .550, -.22, .085), (.22, .510, -.14, .095)], K), *[ball(f"point{i}", R(p), [.050, .110, .20], K, rotate=[0, 0, r_]) for i, (p, r_) in enumerate((((-.085, .470, .16), 8), ((-.025, .485, .18), -4), ((.040, .480, .18), 6), ((.100, .465, .15), -8), ((-.115, .475, -.27), 6), ((-.040, .488, -.29), -5), ((.034, .478, -.29), 4), ((.105, .478, -.27), -6)))]], K, .007, blend=.02)
+    # the black yoke: over the shoulders, across breast and back
+    yoke = patches("yoke", [*core, *neck], [spl("band", [(-.26, .515, -.02, .125), (0, .555, -.02, .110), (.26, .515, -.02, .125)], K), spl("front", [(-.22, .500, .10, .090), (0, .545, .14, .070), (.22, .500, .10, .090)], K), spl("rear", [(-.22, .510, -.14, .095), (0, .550, -.22, .085), (.22, .510, -.14, .095)], K)], K, .007, blend=.05)
     KF = B.Hide(arms); blk = []
     # bamboo: a jointed stem with a tuft of leaves
     bam = [cyl("stem", [0, .300, 0], .0165, .640, BG), cyl("node", [0, .30, 0], .0205, .010, LF, round=.4, repeat=lin(1, 4, 1, 0, .150, 0))]
@@ -341,8 +340,8 @@ def panda():
         d = rot((0, a, 0))@V(0, math.cos(math.radians(t)), math.sin(math.radians(t))); o = V(0, y, 0); bam.append(B.muscle(f"leaf{i}", o-d*.012, o+d*l, .025, .044, LF, .002, out=unit(np.cross(np.cross(d, V(0, 1, .01)), d)), long=1.0))
     bamboo = [grp("bamboo", bam, at=R(s0-sd*.02), rotate=euler(basis(sd, (0, .4, 1))))]
     flr = box("ground", [0, -2, 0], [9, 4, 9], K, mode="sub")
-    Ls = [("Meat", inflate(core, -.030, MEAT), .6), ("Fur_white", [grp("coat", [*coat, *tf, H("Head", cheek, blend=.008), H("Cuts", solid(cutl), mode="sub", blend=.004)])], .9), ("Fur_black", [grp("limbs", [yoke, *arms, *blk]), grp("legs", legs), H("Head_black", [*spots, *ec, ear])], .9), ("Skin_nose_pads", [H("Nose", nose), PL, PR], .45), ("Horn_claws", [CL, CR], .45), ("Bamboo", bamboo, .6), ("Obsidian_eyes", [H("Eyes", ey)], .08)]
-    out("panda", "c02", "Giant panda sitting upright on its round seat, legs stretched forward with the soles showing, both paws closed round a stem of bamboo that it lifts to its mouth, the big head a little tilted. Mass: pear-shaped trunk and belly, short thick limbs from joint to joint, wide round head with a short muzzle. Black is a layer of its own: limbs, a yoke over shoulders, breast and back with a pointed border, drooping eye patches and round ears. Cut: ear bowls, lids, nostrils, mouth. Added: soft tufts, pads and claws, stub of a tail; the bamboo is loose. Mirror: face; the pose is not.",
+    Ls = [("Meat", inflate(core, -.030, MEAT), .6), ("Fur_white", [grp("coat", [*coat, *tf, H("Cuts", solid(cutl), mode="sub", blend=.004)])], .9), ("Fur_black", [grp("limbs", [yoke, *arms, *blk]), grp("legs", legs), H("Head_black", [*spots, *ec, ear])], .9), ("Skin_nose_pads", [H("Nose", nose), PL, PR], .45), ("Horn_claws", [CL, CR], .45), ("Bamboo", bamboo, .6), ("Obsidian_eyes", [H("Eyes", ey)], .08)]
+    out("panda", "c02", "Giant panda sitting upright on its round seat, legs stretched forward with the soles showing, both paws closed round a stem of bamboo that it lifts to its mouth, the big head a little tilted. Mass: pear-shaped trunk and belly, short thick limbs from joint to joint, wide round head with a short muzzle. Black is a layer of its own: limbs, a yoke over shoulders, breast and back, drooping eye patches and round ears. Cut: ear bowls, lids, nostrils, mouth. Added: pads and claws, stub of a tail; the bamboo is loose. Mirror: face; the pose is not.",
         "panda", ["panda bear", "giant panda"], ["forest"], Ls, {"Meat": "meat", "Fur_white": FUR(), "Fur_black": FUR(), "Skin_nose_pads": "skin", "Horn_claws": "horn", "Bamboo": "bamboo", "Obsidian_eyes": "obsidian"}, floor=("Fur_white", "Fur_black", "Skin_nose_pads"))
     part_of("panda", "c02", dict(bamboo=dict(layers=["Bamboo"], joint="loose")))
     head_spot(AN+"panda", "c02", V(at)+rot(ro)@(V(0, .235, .30)*ln), .84*ln, 1, facing(ro))
@@ -373,9 +372,9 @@ def polar_bear():
     H = head_group(at, ro, ln); sk = flat(mass, at, ro, ln); sk[0]["blend"] = .07; coat = [*core, *legs, *neck, *tail, *sk]; F = B.Hide(coat); tf = []
     for sg in (1, -1):
         v = side(sg); j = .02*sg; f, b_ = (-.080, .100) if sg > 0 else (.120, -.090)
-        tf += soft(f"skirt{sg}", F, v, [(z+j, y, -.05, -.20) for z, y in ((.17, .52), (.06, .49), (-.05, .48), (-.16, .48), (-.27, .51))], .066, W2, .80)
-        tf += soft(f"fore{sg}", F, v, [(z+f*k, y, -.02, -.20) for z, y, k in ((.240, .60, .3), (.255, .46, .6), (.275, .32, .9))], .070, W2, .62)
-        tf += soft(f"ham{sg}", F, v, [(z+b_*k, y, dz, dy) for z, y, dz, dy, k in ((-.76, .86, -.05, -.23, 0), (-.70, .68, -.05, -.21, .2), (-.66, .50, -.05, -.18, .6), (-.70, .35, -.03, -.16, .9))], .070, W2, .62)
+        tf += soft(f"skirt{sg}", F, v, [(z+j, y, -.05, -.20) for z, y in ((.17, .52), (.06, .49), (-.05, .48), (-.16, .48), (-.27, .51))], .080, W2, .50, .8)
+        tf += soft(f"fore{sg}", F, v, [(z+f*k, y, -.02, -.20) for z, y, k in ((.240, .60, .3), (.255, .46, .6), (.275, .32, .9))], .085, W2, .32, .8)
+        tf += soft(f"ham{sg}", F, v, [(z+b_*k, y, dz, dy) for z, y, dz, dy, k in ((-.76, .86, -.05, -.23, 0), (-.70, .68, -.05, -.21, .2), (-.66, .50, -.05, -.18, .6), (-.70, .35, -.03, -.16, .9))], .088, W2, .32, .8)
         tf += soft(f"flank{sg}", F, v, [(.10+j, .84, -.17, -.17), (-.12, .78, -.18, -.16), (-.32-j, .88, -.17, -.19), (.42, .86, -.10, -.22), (-.50, .72, -.10, -.22)], .090, W, .20, .8)
         tf += soft(f"ruff{sg}", F, v, [(.74+j, .90, -.08, -.18), (.60-j, .82, -.09, -.18)], .066, W, .30, .8)
     tf += soft("rump", F, back, [(x, y, x*.15, -.22) for x, y in ((-.15, 1.02), (.15, 1.00), (-.21, .80), (.21, .79))], .080, W, .18, .8)
@@ -422,9 +421,8 @@ def kangaroo():
     FP = B.Hide(bigger(under, .005)); mouth = [ball("opening", [0, PY+.020, .195], [.225, .110, .170], DK, mode="sub", blend=.010, rotate=[26, 0, 0])]
     lip = [spl("pouch_lip", [(-.104, PY+.060, .085, .015), (-.112, PY+.006, .180, .017), (-.058, PY-.030, .252, .020), (0, PY-.038, .264, .021), (.058, PY-.030, .252, .020), (.112, PY+.006, .180, .017), (.104, PY+.060, .085, .015)], W, .012)]
     paws = [grp(f"joey_paw{sg}", [spl("paw", [(sg*.058, PY+.030, .215, .015), (sg*.062, PY+.010, .262, .014), (sg*.063, PY-.012, .286, .013)], C2), *[spl(f"finger{i}", [(sg*.063+u, PY-.012, .287, .0102), (sg*.063+u*1.5, PY-.034, .291, .0100)], DK) for i, u in enumerate((-.010, .0, .010))]]) for sg in (1, -1)]
-    for sg in (1, -1): fd += relief(F, side(sg), [([(-.060, .800), (.020, .690), (.060, .560), (.040, .430)], .020, .013), ([(.000, 1.120), (-.030, 1.000), (.010, .900)], .018, .009)], C, f"fold{sg}_")
+    for sg in (1, -1): fd += relief(F, side(sg), [([(-.060, .800), (.020, .690), (.060, .560), (.040, .430)], .020, .009), ([(.000, 1.120), (-.030, 1.000), (.010, .900)], .018, .009)], C, f"fold{sg}_")
     tf = []
-    for sg in (1, -1): tf += soft(f"flank{sg}", F, side(sg), [(-.16, .84, -.05, -.13), (-.24, .72, -.05, -.13), (-.08, .92, -.05, -.13)], .046, C, .20, .9)
     room = [{**x, "size": R(V(x["size"])+.060), "color": MEAT, "blend": 0} for x in mouth]
     Ls = [("Meat", [*inflate(core, -.030, MEAT), *room], .6), ("Fur_tan", [grp("coat", [*coat, H("Head", hd["coat"], blend=.008), H("Cuts", hd["cuts"], mode="sub", blend=.004), *fd, *tf, *mouth]), HJ("Joey", [grp("joey", [*jm, ball("joey_neck", [0, -.24, .12], [.50, .60, .50], C, blend=.08), *jd["coat"], grp("cuts", jd["cuts"], mode="sub", blend=.004)], blend=.008)]), *paws], .85), ("Fur_cream", [grp("front", [*pale, *mouth, *lip]), H("Face", hd["pale"]), HJ("Joey_face", jd["pale"])], .85), ("Skin_nose", [H("Nose", hd["nose"]), HJ("Joey_nose", jd["nose"]), *hands], .5), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", hd["eyes"]), HJ("Joey_eyes", jd["eyes"])], .08)]
     out("kangaroo", "c02", "Red kangaroo standing upright on its long feet and heavy tail, a joey looking out of the pouch. Mass: pear-shaped trunk, haunches as large blended muscles, true knee and heel, feet of one great toe with a smaller one beside it, thin arms with dark five-fingered hands hanging before the breast; narrow head with tall leaf ears turned a little apart. Cut: the pouch's opening, ears, lids, nostrils, mouths, soft folds. Added: cream front, cheeks and pouch lip, joey's head and paws, claws. Mirror: faces; the limbs stand unlike.",

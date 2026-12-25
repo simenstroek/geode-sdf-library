@@ -13,7 +13,7 @@ from he04 import inflate
 from animal_kit import patches
 from redo07 import flat, flip, soft
 from redo18 import eye_pair
-from redo30 import head_spot, facing, line
+from redo30 import head_spot, facing, line, locks
 from redo37 import gather, inside
 from redo46 import relief, eye_at, swell, head_group
 from redo49 import out
@@ -200,7 +200,7 @@ def bulldog():
     mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.215, .110, .52), 34, 2, .074, .058, .046, -10, "#7a4c2a", C, "#2b1d1a", (.72, .90), .012, face=.42)
     white = lambda: [ball("muzzle", [0, -.150, .760], [.74, .62, .56], W), ball("jowls", [.240, -.330, .620], [.30, .50, .44], W, **m_), ball("roll", [0, .120, .69], [.32, .16, .28], W), ball("under", [0, -.420, .50], [.52, .30, .80], W), spl("blaze", [(0, .05, .70, .12), (0, .24, .56, .085), (0, .40, .40, .070), (.01, .44, .20, .050), (.01, .42, .06, .015)], W)]
     PF = B.Hide(bigger(mass, .010))
-    gr = [("mouth", front, [(0, -.205), (.060, -.212), (.115, -.232), (.150, -.262)], .0135, DK, .030, m_), ("part", front, [(0, -.06), (0, -.13), (0, -.205)], .010, DK, .020, {}), ("furrow", front, [(0, .240), (.004, .310), (0, .385)], .014, shade(W, .80), .016, {})]
+    gr = [("mouth", front, [(0, -.205), (.060, -.212), (.118, -.234)], .0135, DK, .030, m_), ("part", front, [(0, -.06), (0, -.13), (0, -.205)], .010, DK, .020, {}), ("furrow", front, [(0, .240), (.004, .310), (0, .385)], .014, shade(W, .80), .016, {})]
     face = [grp("pale", [patches("mask", mass, white(), W, .010, blend=.03), *[B.groove(n, PF, v, q, w, c, d, **k) for n, v, q, w, c, d, k in gr]])]; deep = sub([B.groove(n, hF, v, q, w*2.1, c, d*1.7, **k) for n, v, q, w, c, d, k in gr])
     nose = [nose_(.205, .145, .125, N, (0, .036, .812), (-14, 0, 0))]
     PC, _ = PF.hits([front(.098, -.255)]); teeth = [lathe("tooth", R(PC[0]+V(0, .018, -.002)), [[.027, -.050], [.024, -.012], [.014, .020], [.004, .035]], "#f6f0df", rotate=[-6, 0, -4], **m_)]
@@ -235,7 +235,7 @@ def pug():
     folds = [rg("nose_roll", front, [(-.190, -.045), (-.135, .055), (-.060, .098), (0, .106), (.060, .098), (.135, .055), (.190, -.045)], .040)]; h.mass(*folds)
     h.mass(rg("brow_v", front, [(.030, .185), (.075, .245), (.090, .325), (.070, .390)], .034, **m_), rg("brow_o", front, [(.130, .235), (.195, .275), (.270, .270), (.330, .215)], .036, **m_), rg("cheek", side(), [(.470, -.115), (.445, -.190), (.450, -.280)], .036, **m_), rg("cheek2", side(), [(.340, -.050), (.300, -.170), (.310, -.280)], .034, **m_))
     mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.200, .085, .56), 32, 2, .092, .074, .062, 6, "#5a3823", K, "#191413", (.72, .86), .014, face=.40)
-    dark = [ball("muzzle", [0, -.120, .680], [.56, .52, .46], K), ball("around_eye", [.205, .075, .600], [.30, .25, .28], K, rotate=[0, 0, -14], **m_), ball("fold", [0, .080, .66], [.24, .15, .30], K)]
+    dark = [ball("muzzle", [0, -.120, .680], [.56, .52, .46], K), ball("around_eye", [.218, .075, .600], [.34, .25, .30], K, rotate=[0, 0, -10], **m_), ball("fold", [0, .080, .66], [.24, .15, .30], K)]
     PF = B.Hide(bigger(mass, .010)); gr = [("mouth", front, [(0, -.175), (.060, -.182), (.120, -.200), (.165, -.240)], .0120, "#151110", .022, m_), ("part", front, [(0, -.045), (0, -.11), (0, -.175)], .009, "#151110", .018, {})]
     roll = B.lay("roll_line", PF, front, [(-.165, -.075), (-.120, .012), (-.055, .048), (0, .054), (.055, .048), (.120, .012), (.165, -.075)], [.010, .012, .012, .012, .012, .012, .010], -.002, "#1d1716", .006, mode="sub")
     face = [grp("mask", [patches("dark", mass, dark, K, .010, blend=.03), *[B.groove(n, PF, v, q, w, c, d, **k) for n, v, q, w, c, d, k in gr], roll])]; deep = sub([B.lay("roll_deep", hF, front, [(-.172, -.090), (-.120, .012), (-.055, .048), (0, .054), (.055, .048), (.120, .012), (.172, -.090)], [.016, .026, .028, .028, .028, .026, .016], .002, K, .004, mode="sub"), *[B.groove(n, hF, v, q, w*1.6, c, d*1.4, **k) for n, v, q, w, c, d, k in gr]])
@@ -265,13 +265,13 @@ def dog_chihuahua():
     # the left front paw is lifted: elbow forward, wrist bent, toes hanging
     legs = [x for x in legs if not x["name"].startswith("fl_")]; claws = claws[1:]
     J["fl"] = dict(top=(.040, .530, .125), sho=(.058, .405, .220), elb=(.066, .318, .168), wri=(.060, .232, .290), foot=(.058, .128, .300)); a, b = B.foreleg("fl", J["fl"], .0245, C, paw={**dict(toes=4, turn=4, horn=HN), **pf, "pitch": 62}, blend=.024); legs += a; claws += b
-    neck = [spl("neck", [(0, .505, .150, .088), (0, .605, .200, .070), (.004, .690, .225, .064)], C, .04), spl("throat", [(0, .420, .215, .070), (0, .530, .250, .058), (.004, .630, .262, .052)], C, .035)]
-    at, ro, ln = (.008, .745, .150), (6, 18, -5), .320; h = B.Head(C)
+    neck = [spl("neck", [(0, .505, .150, .088), (0, .580, .200, .077), (.004, .645, .222, .070)], C, .04), spl("throat", [(0, .420, .215, .070), (0, .510, .250, .062), (.004, .585, .262, .056)], C, .035)]
+    at, ro, ln = (.008, .688, .150), (6, 18, -5), .345; h = B.Head(C)
     h.mass(ball("skull", [0, .125, .300], [.76, .70, .72], C), ball("cheek", [.165, -.070, .360], [.34, .34, .38], C, blend=.08, **m_), ball("brow", [.140, .180, .530], [.22, .13, .20], C, blend=.05, **m_),
            spl("muzzle", [(0, -.050, .54, .128), (0, -.082, .70, .098), (0, -.086, .840, .080)], C, .05), spl("bridge", [(0, .030, .58, .070), (0, -.018, .72, .052), (0, -.030, .850, .046)], C, .035), ball("flew", [.045, -.108, .770], [.100, .100, .22], C, blend=.03, **m_), spl("jaw", [(0, -.150, .36, .090), (0, -.170, .58, .058), (0, -.160, .770, .044)], C, .025))
     mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.195, .055, .55), 34, 3, .092, .076, .064, 0, "#5b3821", C, "#251a16", (.76, .88), .014, face=.34)
-    pale = [ball("muzzle", [0, -.120, .800], [.34, .25, .42], W), ball("cheeks", [.215, -.150, .47], [.30, .22, .40], W, **m_), ball("under", [0, -.230, .52], [.36, .18, .74], W), ball("brow_spot", [.115, .205, .600], [.100, .065, .16], W, rotate=[0, 0, -14], **m_), spl("blaze", [(0, .02, .74, .034), (0, .15, .66, .030), (0, .27, .60, .014)], W)]
-    PF = B.Hide(bigger(mass, .010)); gr = [("lip", side(), [(.50, -.105), (.58, -.128), (.68, -.136), (.78, -.132), (.850, -.120)], .009, m_), ("philtrum", front, [(0, -.05), (0, -.10), (0, -.135)], .008, {}), ("lip_front", front, [(0, -.134), (.036, -.146), (.080, -.136)], .009, m_)]
+    pale = [ball("muzzle", [0, -.135, .770], [.40, .27, .50], W), ball("under", [0, -.230, .52], [.36, .18, .74], W)]
+    PF = B.Hide(bigger(mass, .010)); gr = [("lip", side(), [(.61, -.112), (.66, -.122), (.72, -.126), (.79, -.126), (.850, -.118)], .009, m_), ("philtrum", front, [(0, -.05), (0, -.10), (0, -.135)], .008, {}), ("lip_front", front, [(0, -.134), (.036, -.146), (.080, -.136)], .009, m_)]
     face = [grp("pale", [patches("mask", mass, pale, W, .010, blend=.02), *[B.groove(n, PF, v, q, w, "#5d4139", .014, **k) for n, v, q, w, k in gr]])]; deep = sub([B.groove(n, hF, v, q, w*1.8, "#5d4139", .026, **k) for n, v, q, w, k in gr])
     nose = [nose_(.118, .090, .090, N, (0, -.026, .905))]
     ear = lambda s, r_: grp(f"ear{s}", [spl("shell", [(0, -.09, 0, .130), (0, .10, 0, .176), (0, .30, -.012, .160), (0, .47, -.022, .098), (0, .610, -.028, .026)], C), spl("cup", [(0, .01, .182, .100), (0, .13, .182, .146), (0, .30, .160, .128), (0, .46, .108, .072), (0, .55, .060, .022)], IN, .010, mode="sub"), box("back", [0, .2, -.270], [1, 1.8, .36], C, mode="sub", blend=.035)], at=[s*.255, .340, .225], rotate=r_, blend=.04)
@@ -279,12 +279,11 @@ def dog_chihuahua():
     tp = [(0, .488, -.315, .030), (0, .530, -.390, .030), (0, .620, -.440, .032), (.004, .715, -.440, .027), (.010, .800, -.400, .0115)]; tail = [spl("tail", tp, C, .025)]
     coat = [*core, *neck, *legs, *sk, *tail]; F = B.Hide(coat); fd = []
     for s in (1, -1): fd += relief(F, side(s), [([(.105, .510), (.070, .440), (.090, .370)], .010, .005), ([(-.090, .475), (-.070, .420), (-.085, .375)], .010, .005)], C, f"fold{s}_")
-    tt = wrap([p[:3] for p in tp], up=(0, 0, -1)); tuft = soft("tailhair", B.Hide(tail), tt, [(.30, 10, .22, 0), (.46, 40, .22, 4), (.44, -35, .22, -4), (.62, 5, .22, 0)], .020, C, .5, .5)
-    wh = [patches("bib", [*core, *neck, *[x for x in legs if x["name"].endswith("point")]], [ball("throat", [.004, .600, .300], [.105, .26, .12], W), ball("chest", [0, .445, .305], [.125, .24, .13], W), spl("under", [(0, .335, .24, .040), (0, .290, .10, .046), (0, .318, -.05, .042), (0, .370, -.17, .034)], W)], W, .005, blend=.02)]
-    for q, y in (("fr", .090), ("hl", .075), ("hr", .085)):
-        b = V(J[q]["foot"]); wh.append(patches("sock_"+q, limb(legs, q, "shank", "paw"), [box("s", R([b[0], y-.2, b[2]]), [.14, .40, .30], W, rotate=[8, 0, 0])], W, .0045, blend=.01))
-    b = V(J["fl"]["foot"]); wh.append(patches("sock_fl", limb(legs, "fl", "shank", "paw"), [ball("s", R(b+V(0, -.022, .010)), [.14, .125, .16], W)], W, .0045, blend=.01))
-    ch = B.Hide([*coat, wh[0]]); wh += soft("chesthair", ch, front, [(-.030, .520, -.002, -.080), (.034, .515, .003, -.085), (.002, .470, 0, -.085)], .024, W, .35, .5)
+    tt = wrap([p[:3] for p in tp], up=(0, 0, -1)); tuft = soft("tailhair", B.Hide(tail), tt, [(.30, 10, .22, 0), (.46, 40, .22, 4), (.44, -35, .22, -4), (.62, 5, .22, 0)], .019, C, .12, .7)
+    wh = [patches("bib", [*core, *neck, *[x for x in legs if x["name"].endswith("point")]], [ball("throat", [.004, .600, .300], [.135, .30, .15], W), ball("chest", [0, .435, .305], [.150, .22, .14], W), spl("under", [(0, .335, .24, .040), (0, .290, .10, .046), (0, .318, -.05, .042), (0, .370, -.17, .034)], W)], W, .005, blend=.02)]
+    for q, y in (("fr", .044), ("hl", .042), ("hr", .044)):
+        b = V(J[q]["foot"]); wh.append(patches("sock_"+q, limb(legs, q, "paw"), [box("s", R([b[0], y-.2, b[2]]), [.14, .40, .30], W, rotate=[8, 0, 0])], W, .0045, blend=.01))
+    b = V(J["fl"]["foot"]); wh.append(patches("sock_fl", limb(legs, "fl", "paw"), [ball("s", R(b+V(0, -.030, .014)), [.14, .105, .15], W)], W, .0045, blend=.01))
     Ls = [("Meat", inflate(core, -.020, "#a8443c"), .6), ("Fur_tan", [grp("coat", [*coat, *fd, *tuft, H("Lines", deep, mode="sub"), H("Head", [*ec, ear(1, [-4, 26, -36]), ear(-1, [-8, -20, 33])], blend=.006)])], .85), ("Fur_cream", [grp("white", wh), H("Face", face)], .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
     out("dog_chihuahua", "c02", "Chihuahua standing with one front paw lifted, head tilted, listening. Drawn larger inside a shrunk group. Mass: a tiny fine body on thin legs with true elbow, wrist, stifle and hock; round apple skull with a sharp stop and a short fine muzzle. Cut: ear cups, lids, lips, nostrils. Added: huge upright ears, large round eyes, cream muzzle, brow spots, bib, belly and feet proud of the tan coat, a tail carried up in a sickle. Mirror: face; ears, legs and stance differ left and right.",
         "chihuahua", ["small dog", "tiny dog", "puppy"], ["home"], Ls, {"Meat": "meat", "Fur_tan": FUR(), "Fur_cream": FUR(), "Skin_nose": "skin", "Horn_claws": "horn", "Obsidian_eyes": "obsidian"}, SZ, FL)
@@ -293,15 +292,15 @@ def dog_chihuahua():
 
 # ================================================================ coyote
 def coyote():
-    C, D, D2, W, RU, K, N, HN = "#cba87a", "#87715a", "#a08a6d", "#efe3cd", "#bd8550", "#3a322f", "#221c1b", "#3a322d"
+    C, D, D2, W, RU, K, N, HN = "#cfac7d", "#8d785f", "#9c866b", "#efe3cd", "#bd8550", "#3a322f", "#221c1b", "#3a322d"
     core = B.trunk([(.500, .245, .098), (.490, .13, .112), (.500, .0, .104), (.527, -.13, .092), (.542, -.25, .088), (.546, -.33, .066)], [(.614, .18, .046), (.602, .05, .044), (.598, -.10, .043), (.604, -.24, .046), (.572, -.345, .044)], C, [(.396, .235, .060), (.386, .10, .064), (.426, -.05, .050), (.478, -.19, .040)], C, .045)
     legs, claws, J = legs4(C, ((.044, .615, .150), (.062, .475, .262), (.066, .365, .155), (.056, .185, .185), (.056, 0, .208), (.090, -.085)), ((.050, .570, -.215), (.044, .510, -.350), (.078, .365, -.170), (.058, .190, -.385), (.058, 0, -.345), (-.100, .080)), .0270, .0305, dict(w=.066, l=.096, h=.040, claw=.010), dict(w=.060, l=.090, h=.038, claw=.010), HN, .026, .028)
     neck = [spl("neck", [(0, .555, .190, .112), (0, .628, .300, .104), (-.006, .690, .390, .086)], C, .05), spl("throat", [(0, .462, .265, .084), (0, .545, .365, .084), (-.006, .620, .430, .070)], C, .045)]
-    at, ro, ln = (-.012, .715, .395), (9, -22, 3), .290; h = B.Head(C)
-    h.mass(ball("cranium", [0, .060, .22], [.52, .42, .52], C), ball("cheek", [.160, -.065, .21], [.32, .36, .40], C, blend=.07, **m_), ball("brow", [.095, .115, .400], [.17, .11, .19], C, blend=.05, **m_),
-           spl("muzzle", [(0, -.035, .38, .124), (0, -.064, .62, .088), (0, -.070, .870, .068)], C, .05), spl("bridge", [(0, .068, .42, .070), (0, .012, .64, .051), (0, -.012, .885, .044)], C, .04), ball("flew", [.040, -.094, .790], [.090, .096, .28], C, blend=.03, **m_), spl("jaw", [(0, -.130, .26, .096), (0, -.152, .52, .060), (0, -.144, .785, .042)], C, .025))
-    mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.122, .062, .47), 36, 6, .062, .047, .040, 6, "#dba63f", C, "#231a17", (.56, .84), .010, face=.38)
-    pale = [ball("lip", [.105, -.125, .62], [.17, .105, .66], W, **m_), ball("jowl", [.250, -.140, .26], [.28, .22, .36], W, rotate=[0, 0, 16], **m_), ball("under", [0, -.215, .50], [.30, .17, .86], W), ball("tip", [0, -.120, .880], [.16, .085, .18], W), ball("eye_ring", [.150, .085, .470], [.155, .135, .17], W, **m_)]
+    at, ro, ln = (-.012, .715, .392), (9, -22, 3), .282; h = B.Head(C)
+    h.mass(ball("cranium", [0, .060, .22], [.52, .42, .52], C), ball("cheek", [.160, -.065, .21], [.32, .36, .40], C, blend=.07, **m_), ball("brow", [.100, .140, .375], [.17, .08, .18], C, blend=.05, **m_),
+           spl("muzzle", [(0, -.035, .38, .124), (0, -.064, .62, .098), (0, -.070, .870, .077)], C, .05), spl("bridge", [(0, .068, .42, .070), (0, .012, .64, .051), (0, -.012, .885, .044)], C, .04), ball("flew", [.040, -.094, .790], [.090, .096, .28], C, blend=.03, **m_), spl("jaw", [(0, -.130, .26, .096), (0, -.152, .52, .060), (0, -.144, .785, .042)], C, .025))
+    mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.122, .062, .47), 36, 6, .064, .053, .042, -2, "#dba63f", C, "#231a17", (.56, .84), .010, face=.38)
+    pale = [ball("lip", [.105, -.125, .62], [.17, .105, .66], W, **m_), ball("jowl", [.225, -.165, .30], [.34, .26, .52], W, rotate=[0, 0, 12], **m_), ball("under", [0, -.215, .50], [.30, .17, .86], W), ball("tip", [0, -.120, .880], [.16, .085, .18], W)]
     PF = B.Hide(bigger(mass, .010)); gr = [("lip", side(), [(.44, -.105), (.53, -.124), (.66, -.128), (.78, -.122), (.880, -.110)], .009, m_), ("philtrum", front, [(0, -.03), (0, -.07), (0, -.115)], .008, {}), ("lip_front", front, [(0, -.114), (.032, -.126), (.072, -.118)], .008, m_)]
     face = [grp("pale", [patches("mask", mass, pale, W, .010, blend=.012), *[B.groove(n, PF, v, q, w, N, .013, **k) for n, v, q, w, k in gr]])]; deep = sub([B.groove(n, hF, v, q, w*1.8, N, .024, **k) for n, v, q, w, k in gr])
     nose = [nose_(.106, .084, .088, N, (0, -.014, .940))]
@@ -314,35 +313,31 @@ def coyote():
     coat = [*core, *neck, *legs, *sk, *tail]; F = B.Hide(coat); tf, tw = [], []
     for s in (1, -1):
         v = side(s); u = inside(at, ro, ln, v); j = .010*s
-        tw += soft(f"cheek_ruff{s}", F, u, [(.23, -.06+j, -.24, -.16), (.25-j, -.16, -.22, -.22)], .034, W, .10, .6)
+        tw += soft(f"cheek_ruff{s}", F, u, [(.23, -.06+j, -.24, -.16), (.25-j, -.16, -.22, -.22)], .028, W, .05, .7)
         tf += soft(f"ruff{s}", F, v, [(.340+j, .640, -.075, -.100), (.270, .560, -.070, -.110), (.360-j, .545, -.060, -.105)], .032, C, .35, .6)
         tf += soft(f"flank{s}", F, v, [(.04+j, .440, -.080, -.055), (-.10-j, .475, -.075, -.060)], .024, C, .3, .7)
-        tf += soft(f"ham{s}", F, v, [(-.325, .500, -.030, -.095), (.120, .420, -.055, -.060)], .024, C, .5)
+        tf += soft(f"ham{s}", F, v, [(-.325, .500, -.030, -.095), (.120, .420, -.055, -.060)], .024, C, .15, .8)
     tt = wrap([p[:3] for p in tp], up=(0, 0, -1)); tf += soft("brush", F, tt, [(.22, 90, .24, 0), (.26, -90, .24, 0), (.20, 5, .26, 0), (.40, 45, .24, 0), (.42, -45, .24, 0), (.36, 170, .22, 0)], .032, C, .35, .6)
-    # grizzled back: long dark-tipped hairs that lie along it from the nape to the tail, thinning out down the sides
-    F2 = B.Hide([*coat, *tf]); sp = wrap([(-.004, .690, .385), (0, .610, .28), (0, .545, .15), (0, .540, -.05), (0, .560, -.24), (0, .545, -.36)]); g = np.random.default_rng(5); roots = []
-    for a, m, t0 in ((0, 9, .06), (24, 8, .10), (-24, 8, .12), (50, 7, .16), (-50, 7, .14)): roots += [(t0+i*(.86-t0)/m+g.uniform(-.015, .015), a+g.uniform(-5, 5)) for i in range(m)]
-    griz = B.shag("grizzle", F2, sp, roots, lambda t, a: (.150, 5*np.sign(a)), .021, [D, D2, D], lift=.34, tip=.006, wave=(.004, 3), seed=4, blend=.006)
-    # pale throat, belly and inside of the legs; rusty shins; black end of the tail
+    # grizzled mantle from the nape to the tail with ragged borders, a few long darker hairs lying on it
+    spots = [spl("top", [(-.004, .800, .345, .070), (0, .735, .245, .092), (0, .695, .13, .098), (0, .682, -.03, .092), (0, .684, -.17, .086), (0, .655, -.31, .068), (0, .600, -.375, .040)], D2), *[{**x, **m_} for x in locks([(.075, .650, .225, (28, 0, 12)), (.086, .610, .140, (30, 0, 10)), (.084, .600, .045, (30, 0, 10)), (.078, .602, -.055, (30, 0, 10)), (.074, .606, -.150, (30, 0, 10)), (.070, .598, -.245, (26, 0, 10))], .070, .150, .090, D2)]]
+    griz = [patches("mantle", [*core, *neck, *[x for x in legs if x["name"].endswith(("blade", "thigh"))]], spots, D2, .005, blend=.022)]; F2 = B.Hide([*coat, *griz]); sp = wrap([(-.004, .690, .385), (0, .610, .28), (0, .545, .15), (0, .540, -.05), (0, .560, -.24), (0, .545, -.36)]); g = np.random.default_rng(5)
+    griz += soft("grizzle", F2, sp, [(t+g.uniform(-.02, .02), a+g.uniform(-4, 4), .17*g.uniform(.8, 1.2), 5*np.sign(a)) for a, ts in ((0, (.10, .34, .58)), (22, (.20, .44, .66)), (-22, (.22, .46, .68)), (42, (.30, .54)), (-42, (.32, .56))) for t in ts], .023, D, .05, .5)
+    # pale throat, belly and inside of the legs; black end of the tail
     wh = [patches("bib", [*core, *neck, *[x for x in legs if x["name"].endswith("point")]], [ball("throat", [-.004, .575, .465], [.150, .26, .19], W), ball("chest", [0, .455, .350], [.130, .24, .15], W), spl("under", [(0, .355, .28, .050), (0, .318, .13, .054), (0, .365, -.04, .050), (0, .430, -.18, .044)], W), *[ball(f"lock{i}", p, [.050, .150, .12], W, rotate=[12, 0, z]) for i, (p, z) in enumerate((([.062, .505, .40], 14), ([-.066, .505, .40], -14), ([.050, .420, .33], 10), ([-.050, .420, .33], -10)))]], W, .006, blend=.012)]
     WF = B.Hide([*coat, wh[0]]); wh += soft("tuft", WF, front, [(-.045, .590, -.004, -.100), (.050, .585, .004, -.100), (.004, .545, 0, -.110), (-.022, .465, .002, -.090)], .028, W, .35, .5)
-    rust = []
-    for q, y in (("fl", .200), ("fr", .205), ("hl", .165), ("hr", .185)):
-        a = V(J[q]["wri" if q[0] == "f" else "hock"]); b = V(J[q]["foot"]); y0 = y; rr = .026
-        rust.append(patches("shin_"+q, limb(legs, q, "joint", "shank", "tendon", "forearm", "gaskin"), [box("s", R([a[0], y0-.135, (a[2]+b[2])/2]), [.12, .23, .26], RU), *[ball(f"lock{i}", R(V(a[0]+rr*math.sin(e), y0-.012+.012*(-1)**i, a[2]+rr*math.cos(e))), [.034, .090, .034], RU) for i, e in enumerate(np.radians([20, 140, 260]))]], RU, .004, blend=.010))
     black = [patches("tail_end", tail, [ball("end", [.030, .130, -.610], [.24, .17, .24], K), *[ball(f"lock{i}", p, [.040, .140, .040], K, rotate=[14, 0, 0]) for i, p in enumerate(([.062, .215, -.575], [-.028, .225, -.575], [.018, .235, -.535], [.018, .220, -.630]))]], K, .007, blend=.010)]
-    Ls = [("Meat", inflate(core, -.020, "#a8443c"), .6), ("Fur_sandy", [grp("coat", [*coat, H("Lips", deep, mode="sub"), H("Head", [*ec, *ears], blend=.004), *tf]), grp("rust", rust), H("Ear_backs", backs)], .85), ("Fur_cream", [grp("white", [*wh, *tw]), H("Face", face)], .85), ("Fur_grey", griz, .9), ("Fur_black_tail", black, .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
-    out("coyote", "c02", "Coyote at a halt in mid walk, lean and leggy, head level and turned to the right, tail held low. Mass: a narrow body with deep chest and high tucked belly on long thin legs, true elbow, wrist, stifle and hock; small flat skull with a long narrow muzzle and very large ears. Cut: ear cups, lids, lips, nostrils. Added: long dark hairs laid along the back, cream throat, belly, cheeks and eye rings, rusty shins and ear backs, tufts at neck, flank and thigh, a bushy hanging tail with a black end. Mirror: face; ears, legs and fur differ left and right.",
+    Ls = [("Meat", inflate(core, -.020, "#a8443c"), .6), ("Fur_sandy", [grp("coat", [*coat, H("Lips", deep, mode="sub"), H("Head", [*ec, *ears], blend=.004), *tf]), H("Ear_backs", backs)], .85), ("Fur_cream", [grp("white", [*wh, *tw]), H("Face", face)], .85), ("Fur_grey", griz, .9), ("Fur_black_tail", black, .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
+    out("coyote", "c02", "Coyote at a halt in mid walk, lean and leggy, head level and turned to the right, tail held low. Mass: a narrow body with deep chest and high tucked belly on long thin legs, true elbow, wrist, stifle and hock; small flat skull with a long narrow muzzle and very large ears. Cut: ear cups, lids, lips, nostrils. Added: a grizzled mantle along the back with ragged borders and a few long darker hairs, cream throat, belly, cheeks, rusty ear backs, tufts at neck, flank and thigh, a bushy hanging tail with a black end. Mirror: face; ears, legs and fur differ left and right.",
         "coyote", ["prairie wolf", "coyotes"], ["desert"], Ls, {"Meat": "meat", "Fur_sandy": FUR(), "Fur_cream": FUR(), "Fur_grey": FUR(), "Fur_black_tail": FUR(), "Skin_nose": "skin", "Horn_claws": "horn", "Obsidian_eyes": "obsidian"}, 1, FL)
     head_spot(AN+"coyote", "c02", V(at)+rot(ro)@(V(0, .190, .26)*ln), .49*ln, 1, facing(ro))
 
 
 # ================================================================ badger
 def badger():
-    G, G2, G3, W, K, N, HN = "#8f8b85", "#a8a49d", "#77726c", "#efeae0", "#35302e", "#1d1918", "#d5c6a8"; SZ = .80; g = np.random.default_rng(9)
+    G, G2, G3, W, K, N, HN = "#96918a", "#a39e97", "#88837c", "#efeae0", "#35302e", "#1d1918", "#d5c6a8"; SZ = .73; g = np.random.default_rng(9)
     core = B.trunk([(.235, .250, .120), (.242, .11, .150), (.250, -.06, .165), (.250, -.24, .158), (.238, -.370, .115)], None, G)
     hull = [*core, spl("topline", [(.0, .300, .240, .085), (0, .335, .09, .096), (0, .352, -.08, .102), (0, .345, -.25, .098), (0, .285, -.385, .078)], G, .07), spl("broad", [(.080, .215, .235, .098), (.112, .222, .08, .118), (.122, .228, -.09, .128), (.112, .225, -.26, .122), (.066, .220, -.385, .088)], G, .07, **m_)]
-    legs, claws, J = legs4(K, ((.080, .270, .150), (.125, .205, .275), (.138, .160, .175), (.132, .085, .225), (.138, 0, .252), (.026, -.022)), ((.080, .260, -.230), (.090, .220, -.350), (.150, .165, -.205), (.132, .085, -.350), (.138, 0, -.300), (-.024, .028)), .052, .050, dict(w=.118, l=.112, h=.056, claw=.062, turn=8), dict(w=.100, l=.118, h=.050, claw=.026, turn=12), HN, .035, .035)
+    legs, claws, J = legs4(K, ((.080, .270, .150), (.125, .205, .275), (.138, .160, .175), (.132, .085, .225), (.138, 0, .252), (.026, -.022)), ((.080, .260, -.230), (.090, .220, -.350), (.150, .165, -.205), (.132, .085, -.350), (.138, 0, -.300), (-.024, .028)), .052, .050, dict(w=.118, l=.112, h=.056, claw=.062, turn=8), dict(w=.100, l=.118, h=.050, claw=.032, turn=12), HN, .035, .035)
     neck = [spl("neck", [(0, .265, .230, .125), (.004, .262, .340, .108)], G, .05)]
     at, ro, ln = (.010, .252, .345), (12, 17, -2), .345; h = B.Head(W)
     h.mass(ball("cranium", [0, .050, .24], [.60, .48, .66], W), ball("cheek", [.180, -.070, .26], [.36, .40, .46], W, blend=.08, **m_), spl("muzzle", [(0, -.030, .44, .172), (0, -.055, .66, .126), (0, -.058, .860, .092)], W, .06), spl("bridge", [(0, .075, .46, .090), (0, .025, .68, .066), (0, .005, .885, .056)], W, .04), ball("flew", [.055, -.095, .770], [.110, .110, .26], W, blend=.03, **m_), spl("jaw", [(0, -.150, .26, .120), (0, -.172, .52, .078), (0, -.160, .770, .054)], W, .03))
@@ -357,18 +352,21 @@ def badger():
     tp = [(0, .275, -.420, .056), (.004, .250, -.490, .054), (.012, .215, -.560, .040), (.018, .185, -.610, .0145)]; tail = [spl("tail", tp, G, .03)]
     body = [*hull, *neck, *tail]; F = B.Hide(body); wool = []
     # coat: long hair combed back and down in overlapping rows; the lowest hangs as a skirt nearly to the ground
-    ax = wrap([(0, .262, .30), (0, .262, .10), (0, .262, -.12), (0, .262, -.40)])
-    rows_ = [(0, 6, .10, .82, .20, 0, .034), (26, 7, .06, .84, .19, 9, .035), (52, 7, .10, .88, .18, 14, .036), (78, 8, .06, .90, .16, 20, .036), (101, 8, .10, .93, .13, 26, .035)]
+    ax = wrap([(0, .258, .40), (0, .262, .26), (0, .262, .10), (0, .262, -.12), (0, .262, -.40)])
+    rows_ = [(0, 7, .02, .84, .21, 0, .034), (24, 8, .05, .86, .20, 7, .035), (49, 8, .01, .88, .20, 11, .037), (75, 8, .06, .90, .19, 15, .037), (100, 8, .10, .93, .15, 20, .036)]
     for i, (a, m, t0, t1, l, dr, rr) in enumerate(rows_):
         for s in ((1, -1) if a else (1,)):
             its = [(t0+(t1-t0)*(k_+(.5 if (i+(s > 0)) % 2 else 0))/m+g.uniform(-.018, .018), s*(a+g.uniform(-4, 4)), l*g.uniform(.82, 1.18), s*(dr+g.uniform(-4, 4))) for k_ in range(m)]
             tn = [G, G2, G3] if a < 90 else [G2, G2, G]
-            for k_, it in enumerate(its): wool += [{**x, "name": f"hair{i}{s}{k_}"} for x in soft("h", F, ax, [it], rr*g.uniform(.86, 1.12), tn[int(g.integers(3))], .55, .45)]
+            for k_, it in enumerate(its): wool += [{**x, "name": f"hair{i}{s}{k_}"} for x in soft("h", F, ax, [it], rr*g.uniform(.86, 1.12)*float(np.interp(it[0], (0, .25), (.66, 1))), tn[int(g.integers(3))], .06, .85)]
     skirt = []
     for s in (1, -1):
-        for k_, z in enumerate(np.linspace(.130, -.330, 8)): skirt += [{**x, "name": f"skirt{s}{k_}"} for x in soft("s", F, side(s), [(z+g.uniform(-.012, .012), .195, -.045+g.uniform(-.015, .015), -.120*g.uniform(.85, 1.12))], .034, [G2, G][k_ % 2], .4, .45)]
+        zs = [z+g.uniform(-.014, .014) for z in np.linspace(.170, -.350, 11)]; P, N_ = F.hits([side(s)(z, .185) for z in zs])
+        for k_, (p, nn) in enumerate(zip(P, N_)):
+            l = g.uniform(.86, 1.12)*(1 if k_ % 2 else .86); q = lambda out_, dn, bk, r_: (*(p+V(s*out_, -dn*l, -bk)), r_)
+            skirt.append(spl(f"skirt{s}{k_}", [q(-.024, -.020, 0, .030), q(-.008, .045, .014, .036), q(-.008, .100, .030, .027), q(-.012, .148, .046, .0125)], [G3, G][k_ % 2], .020))
     ruff = []
-    white = [H("Face", [grp("face", [*mass, *cut])]), H("Ear_tips", tips), *soft("cheek", B.Hide([*body, *sk]), inside(at, ro, ln, side(1)), [(.18, -.12, -.34, -.10), (.20, -.24, -.30, -.10)], .034, W, .15, .5), *soft("cheekr", B.Hide([*body, *sk]), inside(at, ro, ln, side(-1)), [(.18, -.12, -.34, -.10), (.20, -.24, -.30, -.10)], .034, W, .15, .5)]
+    white = [H("Face", [grp("face", [*mass, *cut])]), H("Ear_tips", tips)]
     tipd = [spl("tail_end", [(.008, .238, -.515, .044), (.013, .212, -.570, .046), (.020, .178, -.630, .0145)], W), *[spl(f"tail_lock{i}", [(.004+x*.5, .250+y*.5, -.490, .026), (.012+x, .215+y, -.560, .026), (.018+x*.8, .180+y*.6, -.625, .0120)], W, .010) for i, (x, y) in enumerate(((.036, .006), (-.032, .006), (.002, .038), (0, -.030)))]]
     under = [ball("chest", [0, .195, .330], [.230, .200, .190], K, blend=.04), spl("belly", [(0, .175, .27, .085), (0, .150, .08, .085), (0, .150, -.14, .085), (0, .175, -.32, .075)], K, .04)]
     Ls = [("Meat", inflate(core, -.030, "#a8443c"), .6), ("Fur_grey", [grp("coat", [*body, *wool, *skirt])], .9), ("Fur_black", [grp("legs", [*under, *legs]), H("Stripes", [*stripe, *ec, *ears])], .85), ("Fur_white", [*white, *tipd], .85), ("Skin_nose", [H("Nose", nose)], .35), ("Horn_claws", claws, .45), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
@@ -385,19 +383,19 @@ def piglet():
     legs, horn, J = hoofed(C, ((.058, .470, .110), (.090, .355, .205), (.092, .250, .125), (.076, .148, .145), (.074, .062, .142), (.076, 0, .166)), ((.066, .445, -.165), (.052, .385, -.288), (.096, .272, -.140), (.076, .160, -.268), (.074, .064, -.250), (.076, 0, -.222)), .035, .039, dict(r=.027, h=.036, horn=HF, cloven=True, turn=6), dict(r=.026, h=.035, horn=HF, cloven=True, turn=6), (-.034, .040, .046, -.038), .030)
     neck = [spl("neck", [(0, .430, .155, .116), (-.004, .470, .225, .112)], C, .05), ball("jowl", [-.004, .385, .255], [.17, .13, .14], C, blend=.04), *[ball(f"ham{s}", [s*.066, .385, -.215], [.135, .215, .19], C, blend=.05) for s in (1, -1)]]
     at, ro, ln = (-.010, .515, .175), (9, -19, 4), .365; h = B.Head(C)
-    h.mass(ball("cranium", [0, .090, .27], [.72, .66, .70], C), ball("cheek", [.195, -.105, .33], [.40, .42, .46], C, blend=.09, **m_), ball("brow", [.150, .150, .500], [.22, .14, .22], C, blend=.06, **m_), spl("snout", [(0, -.030, .50, .200), (0, -.055, .66, .156), (0, -.062, .800, .134)], C, .07), spl("jaw", [(0, -.190, .36, .120), (0, -.212, .56, .084), (0, -.198, .720, .058)], C, .035))
+    h.mass(ball("cranium", [0, .090, .27], [.72, .66, .70], C), ball("cheek", [.195, -.105, .33], [.40, .42, .46], C, blend=.09, **m_), spl("snout", [(0, -.030, .50, .200), (0, -.055, .66, .156), (0, -.062, .800, .134)], C, .07), spl("jaw", [(0, -.190, .36, .120), (0, -.212, .56, .084), (0, -.198, .720, .058)], C, .035))
     mass = list(h.coat); hF = B.Hide(mass); ec, ey = eye_pair(hF, (.205, .070, .55), 40, 4, .068, .056, .046, 0, "#5f3d2b", C, "#8e4f49", (.92, .92), .010, face=.34)
     ear = lambda s, tip, r_: grp(f"ear{s}", [spl("shell", [(0, -.07, -.01, .110), (0, .09, -.015, .150), (0, .250, -.010, .144), (0, .400, .012, .096), tip[0]], C), spl("cup", [(0, .01, .128, .076), (0, .11, .126, .120), (0, .250, .124, .112), (0, .380, .100, .062), tip[1]], IN, .014, mode="sub"), box("back", [0, .2, -.345], [1, 1.8, .46], C, mode="sub", blend=.03)], at=[s*.250, .295, .190], rotate=r_, blend=.045)
     ears = [ear(1, ((0, .530, .060, .028), (0, .470, .098, .020)), [4, 20, -40]), ear(-1, ((.010, .500, .100, .030), (0, .450, .120, .020)), [10, -28, 32])]
-    deep = [line("smile", hF, side(), [(.745, -.150), (.66, -.166), (.56, -.168), (.47, -.150), (.42, -.105)], .0115, "#a35c55", .016, 10, **m_)]
+    deep = [line("smile", hF, side(), [(.745, -.150), (.66, -.166), (.57, -.168), (.50, -.155), (.455, -.125)], .0105, "#a35c55", .013, 10, **m_)]
     top = look((0, .1, .6), 0, 55); deep += [line(f"wrinkle{i}", hF, top, [(-x, y+.010), (0, y-.010), (x, y+.010)], .012, C2, .007, 7) for i, (x, y) in enumerate(((.072, -.110), (.070, -.165)))]
-    disc = grp("disc", [S("cylinder", "pad", [0, 0, 0], [.300, .100, .250], SN, axis="z", round=.55), ball("face", [0, 0, .026], [.270, .222, .080], SN, blend=.015), S("cylinder", "rim", [0, 0, -.036], [.310, .035, .260], C, axis="z", round=.8, blend=.014), ball("nostril", [.056, .004, .068], [.054, .080, .100], "#97534e", mode="sub", rotate=[0, 0, -10], blend=.010, **m_)], at=[0, -.052, .895], rotate=[-8, 0, 0], blend=.012)
+    disc = grp("disc", [S("cylinder", "pad", [0, 0, 0], [.300, .100, .250], SN, axis="z", round=.55), ball("face", [0, 0, .026], [.270, .222, .080], SN, blend=.015), S("cylinder", "rim", [0, 0, -.036], [.310, .035, .260], C, axis="z", round=.8, blend=.014), ball("nostril", [.056, .004, .068], [.054, .080, .072], "#97534e", mode="sub", rotate=[0, 0, -10], blend=.010, **m_)], at=[0, -.052, .915], rotate=[-8, 0, 0], blend=.012)
     H = head_group(at, ro, ln); sk = flat(mass, at, ro, ln); sk[0]["blend"] = .05
     tl = [(0, .455, -.325, .019), (0, .490, -.362, .0165), (.012, .530, -.378, .0155), (.040, .545, -.392, .0145), (.054, .520, -.408, .0135), (.036, .494, -.418, .0128), (.010, .505, -.430, .0120), (.004, .532, -.440, .0110), (.020, .552, -.450, .0102)]
     tail = [spl("tail", tl, C2, .015)]; coat = [*core, *neck, *legs, *sk]; F = B.Hide(coat); fold = []
     ln_ = lambda n, v, pts, w, dp: line(n, F, v, pts, w, C, dp, 8, blend=w*2)
     for s in (1, -1):
-        v = side(s); n = f"s{s}"; fold += [B.lay(n+"neck", F, v, [(.115, .520), (.135, .455), (.130, .385), (.100, .330)], [.013, .021, .021, .013], [-.010, -.012, -.012, -.010], C, .022), ln_(n+"elbow", v, [(.050, .350), (.058, .295), (.090, .250)], .010, .010), ln_(n+"ham", v, [(-.085, .430), (-.080, .360), (-.100, .305)], .011, .010)]
+        v = side(s); n = f"s{s}"; fold += [B.lay(n+"neck", F, v, [(.115, .520), (.135, .455), (.130, .385), (.100, .330)], [.013, .021, .021, .013], [-.010, -.012, -.012, -.010], C, .022), ln_(n+"elbow", v, [(.050, .350), (.058, .295), (.090, .250)], .010, .010), ln_(n+"ham", v, [(-.085, .440), (-.075, .395), (-.082, .350)], .011, .010)]
     fold.append(line("ham_line", F, back, [(0, .415), (0, .36), (0, .30)], .010, C, .012, 8, blend=.02))
     Ls = [("Pork", inflate(core, -.022, "#d9857c"), .6), ("Skin_pink", [grp("coat", [*coat, *fold, H("Lines", sub(deep), mode="sub", blend=.003), H("Head", [*ec, *ears, disc], blend=.006), *tail])], .6), ("Horn_hooves", horn, .5), ("Obsidian_eyes", [H("Eyes", ey)], .10)]
     out("piglet", "c02", "Piglet in mid step, looking to its right. Drawn larger inside a shrunk group. Young proportions: a big round head on a short slim barrel, thin legs with true joints. Mass: barrel, small hams, round skull with full cheeks and a short snout. Cut: cloven hooves, nostrils, ear cups, lids, smile, soft folds at elbow, ham and across the snout. Added: snout disc with its rim, long ears that spread, one tip bent forward, a tail in one loose curl. Mirror: face; ears and legs differ left and right.",
