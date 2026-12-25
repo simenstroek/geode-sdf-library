@@ -6,6 +6,8 @@ The user (25 Dec 2026): these are significantly lower in quality than the cultur
 
 **The bar:** the best culture pieces, such as those in `fantasy`, `norse` and `korean`. Read `_brief/JUDGING.md` and `_brief/GUIDE.md`, then `_brief/EVERYDAY.md`, `_brief/TAGS.md` and `_brief/CONSTRUCTION.md`.
 
+**Two machines (25 Dec 2026, 04:00):** the first machine works down the order from the top and does the 559 types of sheets 1 to 9. The game's machine does the 187 of sheets 10 to 12, the last 187 lines of the order (design scripts `tools/designs/ga_*.py`). Sheets 13 to 18 are new types: nobody starts them yet.
+
 ## One type
 1. Look at its picture: `python tools/everyday_refs.py "<that folder>"` cuts the nine sheets into `_scratch/refs/<pack>/<id>.jpg`, one for every type, and `tools/review.py` shows it beside the renders (`_brief/EVERYDAY_SHEETS.md` says which; the sheets are in `GeodeLibrary/Reference/Everyday` on the shared Google Drive), and at real pictures of the thing: what gives it its outline, its proportions, how its parts meet. Only to learn from: copy no single design, brand or photo, and put no picture in git. `*.jpg` is ignored; keep them under `_scratch/`.
 2. Look at the present asset and write down what is weak.

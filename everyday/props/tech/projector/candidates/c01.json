@@ -1,0 +1,347 @@
+{
+ "about": "White projector with a big round lens in front, buttons on top and air vents on the sides.",
+ "tags": {
+  "schema": 1,
+  "is": "projector",
+  "aka": [
+   "movie projector",
+   "beamer"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "setting": [
+   "school",
+   "office"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.291667,
+     "children": [
+      {
+       "name": "Plastic_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.09250000000000003
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "case",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.325,
+          0.0
+         ],
+         "size": [
+          1.2,
+          0.45000000000000007,
+          0.8
+         ],
+         "color": "#e8ecf0",
+         "round": 0.2,
+         "blend": 0
+        },
+        {
+         "name": "vent",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           1,
+           1,
+           5
+          ],
+          "steps": [
+           0,
+           0,
+           0.11
+          ]
+         },
+         "mirror": "x",
+         "children": [
+          {
+           "name": "v",
+           "brush": "cube",
+           "at": [
+            0.6,
+            0.33,
+            0
+           ],
+           "size": [
+            0.1,
+            0.26,
+            0.05
+           ],
+           "color": "#5a626c",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        },
+        {
+         "name": "barrel",
+         "brush": "cylinder",
+         "at": [
+          -0.22,
+          0.33,
+          0.43
+         ],
+         "size": [
+          0.4,
+          0.2,
+          0.4
+         ],
+         "color": "#3a4048",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "ring",
+         "brush": "cylinder",
+         "at": [
+          -0.22,
+          0.33,
+          0.52
+         ],
+         "size": [
+          0.34,
+          0.06,
+          0.34
+         ],
+         "color": "#d3dbe2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "b0",
+         "brush": "cylinder",
+         "at": [
+          0.1,
+          0.56,
+          -0.1
+         ],
+         "size": [
+          0.1,
+          0.05,
+          0.1
+         ],
+         "color": "#e8453c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "b1",
+         "brush": "cylinder",
+         "at": [
+          0.26,
+          0.56,
+          -0.1
+         ],
+         "size": [
+          0.1,
+          0.05,
+          0.1
+         ],
+         "color": "#9aa4ad",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "b2",
+         "brush": "cylinder",
+         "at": [
+          0.42000000000000004,
+          0.56,
+          -0.1
+         ],
+         "size": [
+          0.1,
+          0.05,
+          0.1
+         ],
+         "color": "#9aa4ad",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "slot",
+         "brush": "cube",
+         "at": [
+          0.32,
+          0.32,
+          0.41000000000000003
+         ],
+         "size": [
+          0.28,
+          0.19999999999999998,
+          0.08000000000000002
+         ],
+         "color": "#8a949c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "Clear_glass_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.291667,
+     "children": [
+      {
+       "name": "Clear_glass_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.09250000000000003
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "lens",
+         "brush": "cylinder",
+         "at": [
+          -0.22,
+          0.33,
+          0.56
+         ],
+         "size": [
+          0.26,
+          0.05,
+          0.26
+         ],
+         "color": "#6ab8f0",
+         "round": 0.4,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Rubber_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.291667,
+     "children": [
+      {
+       "name": "Rubber_at",
+       "at": [
+        -0.0,
+        -0.0,
+        -0.09250000000000003
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "f",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "a",
+           "brush": "cylinder",
+           "at": [
+            0.45,
+            0.06,
+            0.28
+           ],
+           "size": [
+            0.14,
+            0.12,
+            0.14
+           ],
+           "color": "#23262c",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "b",
+           "brush": "cylinder",
+           "at": [
+            0.45,
+            0.06,
+            -0.28
+           ],
+           "size": [
+            0.14,
+            0.12,
+            0.14
+           ],
+           "color": "#23262c",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

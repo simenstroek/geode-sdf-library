@@ -1,0 +1,426 @@
+{
+ "about": "Red bobsled with a pointed nose, a two-seat cockpit, silver runners and a push bar.",
+ "tags": {
+  "schema": 1,
+  "is": "bobsled",
+  "aka": [
+   "bobsleigh",
+   "bob sled"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "setting": [
+   "mountain",
+   "arena"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.9375,
+     "children": [
+      {
+       "name": "Plastic_at",
+       "at": [
+        -0.0,
+        -0.0049999999999999975,
+        -0.09999999999999998
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "hull",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.45999999999999996,
+          -0.30000000000000004
+         ],
+         "size": [
+          0.84,
+          0.52,
+          2.0
+         ],
+         "color": "#e8362c",
+         "round": 0.5,
+         "blend": 0
+        },
+        {
+         "name": "nose",
+         "at": [
+          0,
+          0.44,
+          1.1
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "n",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.42,
+             -0.55
+            ],
+            [
+             0.32,
+             0.1
+            ],
+            [
+             0.08,
+             0.6
+            ]
+           ],
+           "color": "#e8362c",
+           "blend": 0,
+           "rotate": [
+            90,
+            0,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "name": "cockpit",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.825,
+          -0.39999999999999997
+         ],
+         "size": [
+          0.6,
+          0.75,
+          1.5
+         ],
+         "color": "#7a1f1a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "stripe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "s",
+           "brush": "cube",
+           "at": [
+            0.4185,
+            0.47,
+            -0.22500000000000003
+           ],
+           "size": [
+            0.02699999999999997,
+            0.10000000000000003,
+            1.75
+           ],
+           "color": "#f6f4ee",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "Steel_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.9375,
+     "children": [
+      {
+       "name": "Steel_at",
+       "at": [
+        -0.0,
+        -0.0049999999999999975,
+        -0.09999999999999998
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "runner",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "r",
+           "brush": "cylinder",
+           "from": [
+            0.42,
+            0.06,
+            -1.35
+           ],
+           "to": [
+            0.42,
+            0.06,
+            1.25
+           ],
+           "radius": 0.055,
+           "color": "#d3dbe2",
+           "blend": 0,
+           "round": 0.2
+          },
+          {
+           "name": "tip",
+           "brush": "cylinder",
+           "from": [
+            0.42,
+            0.06,
+            1.25
+           ],
+           "to": [
+            0.42,
+            0.25,
+            1.55
+           ],
+           "radius": 0.055,
+           "color": "#d3dbe2",
+           "blend": 0,
+           "round": 0.2
+          },
+          {
+           "name": "s1",
+           "brush": "cylinder",
+           "from": [
+            0.42,
+            0.06,
+            0.7
+           ],
+           "to": [
+            0.3,
+            0.3,
+            0.7
+           ],
+           "radius": 0.05,
+           "color": "#d3dbe2",
+           "blend": 0,
+           "round": 0.2
+          },
+          {
+           "name": "s2",
+           "brush": "cylinder",
+           "from": [
+            0.42,
+            0.06,
+            -0.9
+           ],
+           "to": [
+            0.3,
+            0.3,
+            -0.9
+           ],
+           "radius": 0.05,
+           "color": "#d3dbe2",
+           "blend": 0,
+           "round": 0.2
+          }
+         ]
+        },
+        {
+         "name": "push",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "u",
+           "brush": "cylinder",
+           "from": [
+            0.32,
+            0.55,
+            -1.2
+           ],
+           "to": [
+            0.32,
+            0.95,
+            -1.45
+           ],
+           "radius": 0.045,
+           "color": "#d3dbe2",
+           "blend": 0,
+           "round": 0.2
+          }
+         ]
+        },
+        {
+         "name": "bar",
+         "brush": "cylinder",
+         "from": [
+          -0.32,
+          0.95,
+          -1.45
+         ],
+         "to": [
+          0.32,
+          0.95,
+          -1.45
+         ],
+         "radius": 0.05,
+         "color": "#d3dbe2",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "yoke",
+         "brush": "cylinder",
+         "from": [
+          -0.26,
+          0.68,
+          0.42
+         ],
+         "to": [
+          0.26,
+          0.68,
+          0.42
+         ],
+         "radius": 0.035,
+         "color": "#d3dbe2",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "yk",
+         "brush": "cylinder",
+         "from": [
+          0,
+          0.5,
+          0.46
+         ],
+         "to": [
+          0,
+          0.68,
+          0.42
+         ],
+         "radius": 0.035,
+         "color": "#d3dbe2",
+         "blend": 0,
+         "round": 0.2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Rubber_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.9375,
+     "children": [
+      {
+       "name": "Rubber_at",
+       "at": [
+        -0.0,
+        -0.0049999999999999975,
+        -0.09999999999999998
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "s1",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.505,
+          -0.09999999999999999
+         ],
+         "size": [
+          0.52,
+          0.11000000000000004,
+          0.4
+         ],
+         "color": "#2b3038",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "s2",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.505,
+          -0.8500000000000001
+         ],
+         "size": [
+          0.52,
+          0.11000000000000004,
+          0.4
+         ],
+         "color": "#2b3038",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
