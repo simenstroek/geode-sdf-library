@@ -5,14 +5,16 @@
  "category": "props/instruments",
  "brief": "Golden brass trombone with its long U-shaped slide and wide bell.",
  "layers": [
-  "Brass"
+  "Brass",
+  "Brass_slide",
+  "Steel"
  ],
  "dims_m": [
-  1.186,
-  0.395,
-  0.346
+  1.204,
+  0.351,
+  0.318
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -21,15 +23,41 @@
   "aka": [
    "slide trombone"
   ],
-  "mount": "held",
-  "layers": {
-   "Brass": {
-    "material": "brass"
-   }
-  },
   "setting": [
    "theatre",
    "school"
-  ]
+  ],
+  "mount": "held",
+  "layers": {
+   "Brass": {
+    "material": "brass",
+    "hollow": true
+   },
+   "Brass_slide": {
+    "material": "brass",
+    "hollow": true
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "parts": {
+   "slide": {
+    "layers": [
+     "Brass_slide"
+    ],
+    "joint": "slide",
+    "pivot": [
+     -0.17,
+     0.11,
+     0.085
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
  }
 }

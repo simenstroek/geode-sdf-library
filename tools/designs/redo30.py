@@ -369,7 +369,7 @@ def worm():
     cv = curve(path, 24); cv = cv[np.r_[True, np.linalg.norm(np.diff(cv[:, :3], axis=0), axis=1) > 1e-6]]; sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(cv[:, :3], axis=0), axis=1))]; ln = sl[-1]; at_ = lambda u: V(*[np.interp(u, sl, cv[:, i]) for i in range(4)]); dir_ = lambda u: unit(at_(min(ln, u+.06))[:3]-at_(max(0, u-.06))[:3])
     grid = np.linspace(0, ln, 40); base = spl("body", [(*at_(u)[:3], at_(u)[3]*.93) for u in grid], CD)
     s0, s1 = ln*.655, ln*.745; k = [base]; u, i = .10, 0                     # the saddle sits a quarter of the way down from the head
-    while u < ln-.30:
+    while u < ln-.18:
         q, d = at_(u), dir_(u); w = max(.17, q[3]*.80)
         if not s0-.05 < u < s1+.05: k.append(rod(f"ring{i}", q[:3]-d*w*.46, q[:3]+d*w*.46, q[3]*(1.0+.012*(i % 2)), C, round=.42, blend=.012))
         u += w; i += 1
@@ -377,7 +377,7 @@ def worm():
     for j, x in enumerate(np.linspace(s0+.32, s1-.32, 4)): q, d = at_(x), dir_(x); k.append(rod(f"saddle_line{j}", q[:3]-d*.006, q[:3]+d*.006, q[3]*1.6, tone(CS, CD, .35), mode="seam", blend=.022))
     # the front end: smooth, blunt, the small lobe above the mouth pulled forward
     h, d = at_(ln)[:3], unit(V(-.06, -.02, 1)); M = basis((0, 1, 0), d); P_ = lambda x, y, z: h+M@V(x, y, z)
-    head = [spl("face", [(*at_(ln-.55)[:3], .425), (*P_(0, 0, -.05), .435), (*P_(0, -.01, .22), .400)], C, .03), ball("lobe", R(P_(0, .08, .40)), [.60, .52, .52], C, blend=.14, rotate=euler(M)), ball("lip", R(P_(0, -.18, .34)), [.52, .34, .46], C, blend=.08, rotate=euler(M)), *[ball(f"cheek{sg}", R(P_(sg*.235, -.075, .42)), [.24, .19, .22], C, blend=.10, rotate=euler(M)) for sg in (1, -1)]]
+    head = [spl("face", [(*at_(ln-.28)[:3], .430), (*P_(0, 0, -.05), .435), (*P_(0, -.01, .22), .400)], C, .03), ball("lobe", R(P_(0, .08, .40)), [.60, .52, .52], C, blend=.14, rotate=euler(M)), ball("lip", R(P_(0, -.18, .34)), [.52, .34, .46], C, blend=.08, rotate=euler(M)), *[ball(f"cheek{sg}", R(P_(sg*.235, -.075, .42)), [.24, .19, .22], C, blend=.10, rotate=euler(M)) for sg in (1, -1)]]
     F = B.Hide(head); fv = lambda x, y: (P_(x, y, 3), -(M@V(0, 0, 1.)))
     head += [line("smile", F, fv, [(-.235, -.035), (-.150, -.125), (0, -.165), (.150, -.125), (.235, -.035)], .024, MO, .034, 11), *[B.spot(f"blush{sg}", F, fv, (sg*.285, -.080), (.125, .095), CH, .010) for sg in (1, -1)]]
     eyes, rims = [], []
@@ -408,7 +408,7 @@ def chocolate_bar():
         for n, y in enumerate((.35, .80, 1.25, 1.70)): y += g.uniform(-.1, .1); folds.append((V(sg*4.70, y, -3.4), V(sg*4.70, y+g.uniform(-.35, .35), g.uniform(-.2, 1.6)), g.uniform(.38, .60), g.uniform(.12, .20), (FD, FO, FL)[n % 3], V(sg, 0, 0)))
     def solid(e, c=None):
         """What the foil encloses, e inside its outer face: a low box with a sloping lid, its edges broken, every fold a tapering ridge."""
-        k = [box("block", [0, 1.0-e/2, .4], [2*(4.70-e), 4-e, 8.6], c or FO), box("lid", [0, top(0)-e-2, 0], [12, 4, 14], c or FO, rotate=[-sl, 0, 0], mode="intersect"), *[box(f"bevel{sg}", R([sg*(4.70-e-.13), top(0)-e*.6-.13, 0]+V(-sg, -1, 0)*2.83), [8, 8, 14], c or FO, rotate=[-sl*.7, 0, 45], mode="intersect") for sg in (1, -1)]]
+        k = [box("block", [0, 1.0-e/2, .4], [2*(4.70-e), 4-e, 8.6], c or FO), box("lid", [0, top(0)-e-2, 0], [12, 4, 14], c or FO, rotate=[-sl, 0, 0], mode="intersect"), *[box(f"bevel{sg}", R([sg*(4.70-e-.13), top(0)-e*.6-.13, 0]+V(-sg, -1, 0)*8.485), [24, 24, 24], c or FO, rotate=[0, 0, 45], mode="intersect") for sg in (1, -1)]]
         for n, (p, q, w, sink, col, up_) in enumerate(folds):
             a = q-p; l = np.linalg.norm(a); M = basis(a, up_)@rot((0, 45, 0)); s_ = w/math.sqrt(2)
             k.append({**box(f"fold{n}", R((p+q)/2-up_*(sink+e)), R([s_, l, s_]), c or col, rotate=euler(M)), "cone": .94})
