@@ -1,0 +1,1425 @@
+{
+ "about": "Mass: a row of upright raupo bundles cut to the roof's 31 degrees. Cut: notches in the middle post. Repeats: bundles, painted hooks along the rafters. Added: a wall plate, a rail, a red post, red rafters with bone-white scrolls.",
+ "tags": {
+  "schema": 1,
+  "is": "gable",
+  "aka": [
+   "gable wall",
+   "reed gable",
+   "raupo gable",
+   "maori gable"
+  ],
+  "setting": [
+   "home",
+   "town"
+  ],
+  "mount": "roof",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "finish": [
+     "carved",
+     "painted"
+    ]
+   },
+   "Reed": {
+    "material": "reed"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.65,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0.055,
+        0
+       ],
+       "size": [
+        3,
+        0.11,
+        0.24
+       ],
+       "color": "#93542f",
+       "round": 0.08,
+       "blend": 0
+      },
+      {
+       "name": "king_post",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        0.2,
+        1,
+        0.22
+       ],
+       "color": "#a63a2b",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "Notches",
+       "at": [
+        0,
+        0.3,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "xz",
+       "repeat": {
+        "linear": [
+         1,
+         5,
+         1
+        ],
+        "steps": [
+         0,
+         0.085,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "notch",
+         "brush": "cube",
+         "at": [
+          0.05,
+          0,
+          0.11
+         ],
+         "size": [
+          0.13,
+          0.022,
+          0.03
+         ],
+         "color": "#43210f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          35
+         ]
+        }
+       ]
+      },
+      {
+       "name": "rafter",
+       "brush": "cube",
+       "at": [
+        0.7139852971200731,
+        0.289975495200122,
+        0.06499999999999999
+       ],
+       "size": [
+        1.7692855684535902,
+        0.14,
+        0.09
+       ],
+       "color": "#a63a2b",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -30.96375653207352
+       ],
+       "mirror": "xz"
+      },
+      {
+       "name": "rail",
+       "brush": "cube",
+       "at": [
+        0,
+        0.3,
+        0.065
+       ],
+       "size": [
+        2.4,
+        0.035,
+        0.03
+       ],
+       "color": "#43210f",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -3.0869745325651596,
+          -4.344957554275266,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#93542f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -30.96375653207352
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#93542f",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "Scrolls",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "hook0",
+       "at": [
+        0.1329,
+        0.6328,
+        0.112
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -30.96
+       ],
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.09,
+          0.02,
+          0.09
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.052,
+          0.1,
+          0.052
+         ],
+         "color": "#a63a2b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "eye",
+         "brush": "sphere",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.024,
+          0.024,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tail",
+         "brush": "cube",
+         "at": [
+          -0.06,
+          -0.028,
+          0
+         ],
+         "size": [
+          0.09,
+          0.018,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hook1",
+       "at": [
+        0.3387,
+        0.5093,
+        0.112
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -30.96
+       ],
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.09,
+          0.02,
+          0.09
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.052,
+          0.1,
+          0.052
+         ],
+         "color": "#a63a2b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "eye",
+         "brush": "sphere",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.024,
+          0.024,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tail",
+         "brush": "cube",
+         "at": [
+          -0.06,
+          -0.028,
+          0
+         ],
+         "size": [
+          0.09,
+          0.018,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hook2",
+       "at": [
+        0.5445,
+        0.3858,
+        0.112
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -30.96
+       ],
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.09,
+          0.02,
+          0.09
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.052,
+          0.1,
+          0.052
+         ],
+         "color": "#a63a2b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "eye",
+         "brush": "sphere",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.024,
+          0.024,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tail",
+         "brush": "cube",
+         "at": [
+          -0.06,
+          -0.028,
+          0
+         ],
+         "size": [
+          0.09,
+          0.018,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hook3",
+       "at": [
+        0.7503,
+        0.2624,
+        0.112
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -30.96
+       ],
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.09,
+          0.02,
+          0.09
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.052,
+          0.1,
+          0.052
+         ],
+         "color": "#a63a2b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "eye",
+         "brush": "sphere",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.024,
+          0.024,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tail",
+         "brush": "cube",
+         "at": [
+          -0.06,
+          -0.028,
+          0
+         ],
+         "size": [
+          0.09,
+          0.018,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hook4",
+       "at": [
+        0.9561,
+        0.1389,
+        0.112
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -30.96
+       ],
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.09,
+          0.02,
+          0.09
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "inner",
+         "brush": "cylinder",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.052,
+          0.1,
+          0.052
+         ],
+         "color": "#a63a2b",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "eye",
+         "brush": "sphere",
+         "at": [
+          0.012,
+          -0.006,
+          0
+         ],
+         "size": [
+          0.024,
+          0.024,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tail",
+         "brush": "cube",
+         "at": [
+          -0.06,
+          -0.028,
+          0
+         ],
+         "size": [
+          0.09,
+          0.018,
+          0.016
+         ],
+         "color": "#eadfc2",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Reed",
+   "roughness": 0.92,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "reed0",
+       "brush": "cylinder",
+       "at": [
+        -1.41,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "reed1",
+       "brush": "cylinder",
+       "at": [
+        -1.3159999999999998,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      {
+       "name": "reed2",
+       "brush": "cylinder",
+       "at": [
+        -1.222,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "reed3",
+       "brush": "cylinder",
+       "at": [
+        -1.128,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      {
+       "name": "reed4",
+       "brush": "cylinder",
+       "at": [
+        -1.0339999999999998,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1.0
+       ]
+      },
+      {
+       "name": "reed5",
+       "brush": "cylinder",
+       "at": [
+        -0.94,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "reed6",
+       "brush": "cylinder",
+       "at": [
+        -0.8459999999999999,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      {
+       "name": "reed7",
+       "brush": "cylinder",
+       "at": [
+        -0.7519999999999999,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "reed8",
+       "brush": "cylinder",
+       "at": [
+        -0.6579999999999999,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      {
+       "name": "reed9",
+       "brush": "cylinder",
+       "at": [
+        -0.564,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1.0
+       ]
+      },
+      {
+       "name": "reed10",
+       "brush": "cylinder",
+       "at": [
+        -0.47,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "reed11",
+       "brush": "cylinder",
+       "at": [
+        -0.3759999999999999,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      {
+       "name": "reed12",
+       "brush": "cylinder",
+       "at": [
+        -0.2819999999999998,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "reed13",
+       "brush": "cylinder",
+       "at": [
+        -0.18799999999999994,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      {
+       "name": "reed14",
+       "brush": "cylinder",
+       "at": [
+        -0.09399999999999986,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1.0
+       ]
+      },
+      {
+       "name": "reed15",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "reed16",
+       "brush": "cylinder",
+       "at": [
+        0.09400000000000008,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      {
+       "name": "reed17",
+       "brush": "cylinder",
+       "at": [
+        0.18800000000000017,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "reed18",
+       "brush": "cylinder",
+       "at": [
+        0.28200000000000003,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      {
+       "name": "reed19",
+       "brush": "cylinder",
+       "at": [
+        0.3760000000000001,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1.0
+       ]
+      },
+      {
+       "name": "reed20",
+       "brush": "cylinder",
+       "at": [
+        0.47,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "reed21",
+       "brush": "cylinder",
+       "at": [
+        0.5640000000000001,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      {
+       "name": "reed22",
+       "brush": "cylinder",
+       "at": [
+        0.6580000000000001,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "reed23",
+       "brush": "cylinder",
+       "at": [
+        0.752,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      {
+       "name": "reed24",
+       "brush": "cylinder",
+       "at": [
+        0.8460000000000003,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1.0
+       ]
+      },
+      {
+       "name": "reed25",
+       "brush": "cylinder",
+       "at": [
+        0.9400000000000002,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "reed26",
+       "brush": "cylinder",
+       "at": [
+        1.034,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -0.5
+       ]
+      },
+      {
+       "name": "reed27",
+       "brush": "cylinder",
+       "at": [
+        1.128,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#bd9c60",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "reed28",
+       "brush": "cylinder",
+       "at": [
+        1.2220000000000002,
+        0.5,
+        0
+       ],
+       "size": [
+        0.118,
+        1.1,
+        0.118
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.5
+       ]
+      },
+      {
+       "name": "reed29",
+       "brush": "cylinder",
+       "at": [
+        1.316,
+        0.5,
+        0
+       ],
+       "size": [
+        0.126,
+        1.1,
+        0.126
+       ],
+       "color": "#c2a263",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1.0
+       ]
+      },
+      {
+       "name": "reed30",
+       "brush": "cylinder",
+       "at": [
+        1.41,
+        0.5,
+        0
+       ],
+       "size": [
+        0.11,
+        1.1,
+        0.11
+       ],
+       "color": "#b0905c",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -1.0
+       ]
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -3.0869745325651596,
+          -4.344957554275266,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#b8965a",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -30.96375653207352
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#b8965a",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

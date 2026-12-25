@@ -1,0 +1,646 @@
+{
+ "about": "Mass: a low triangle of mudbrick under white plaster, 14 degrees as the roof. Cut: a round vent, a patch of fallen plaster. Added: a marble shelf at the foot, a fillet along both roof lines, a clay ring with a cross in the vent.",
+ "tags": {
+  "schema": 1,
+  "is": "gable",
+  "aka": [
+   "gable wall",
+   "white gable",
+   "greek gable",
+   "house gable"
+  ],
+  "setting": [
+   "home",
+   "town"
+  ],
+  "mount": "roof",
+  "layers": {
+   "Plaster": {
+    "material": "plaster"
+   },
+   "Mudbrick": {
+    "material": "adobe"
+   },
+   "Marble": {
+    "material": "marble"
+   },
+   "Terracotta": {
+    "material": "terracotta"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plaster",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "coat",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        3,
+        1,
+        0.24
+       ],
+       "color": "#ddd6c8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        3.2,
+        1.2,
+        0.18
+       ],
+       "color": "#ddd6c8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "Fallen",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "chip0",
+         "brush": "cube",
+         "at": [
+          0.78,
+          0.13,
+          0.1
+         ],
+         "size": [
+          0.22,
+          0.1,
+          0.06
+         ],
+         "color": "#ddd6c8",
+         "round": 0.35,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          12
+         ]
+        },
+        {
+         "name": "chip1",
+         "brush": "cube",
+         "at": [
+          0.9,
+          0.1,
+          0.1
+         ],
+         "size": [
+          0.16,
+          0.12,
+          0.06
+         ],
+         "color": "#ddd6c8",
+         "round": 0.35,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -20
+         ]
+        },
+        {
+         "name": "chip2",
+         "brush": "cube",
+         "at": [
+          0.68,
+          0.1,
+          0.1
+         ],
+         "size": [
+          0.14,
+          0.08,
+          0.06
+         ],
+         "color": "#ddd6c8",
+         "round": 0.35,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "vent",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.15,
+        1,
+        0.15
+       ],
+       "color": "#ddd6c8",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -1.4497333667030539,
+          -5.312222356237164,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#ddd6c8",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -13.982305352993702
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#ddd6c8",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mudbrick",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bricks",
+       "brush": "cube",
+       "at": [
+        0,
+        0.31,
+        0
+       ],
+       "size": [
+        3,
+        0.62,
+        0.185
+       ],
+       "color": "#a5835c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "joints",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "face_beds",
+         "brush": "cube",
+         "at": [
+          0,
+          0.31,
+          0.0925
+         ],
+         "size": [
+          3.2,
+          0.016,
+          0.036
+         ],
+         "color": "#84684a",
+         "round": 0,
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           1,
+           4,
+           1
+          ],
+          "steps": [
+           0,
+           0.124,
+           0
+          ]
+         },
+         "mirror": "z"
+        },
+        {
+         "name": "face_heads",
+         "brush": "cube",
+         "at": [
+          0,
+          0.31,
+          0.0925
+         ],
+         "size": [
+          0.016,
+          0.124,
+          0.036
+         ],
+         "color": "#84684a",
+         "round": 0,
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           8,
+           3,
+           1
+          ],
+          "steps": [
+           0.42857142857142855,
+           0.248,
+           0
+          ]
+         },
+         "mirror": "z"
+        },
+        {
+         "name": "face_heads_odd",
+         "brush": "cube",
+         "at": [
+          0,
+          0.31,
+          0.0925
+         ],
+         "size": [
+          0.016,
+          0.124,
+          0.036
+         ],
+         "color": "#84684a",
+         "round": 0,
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           7,
+           2,
+           1
+          ],
+          "steps": [
+           0.42857142857142855,
+           0.248,
+           0
+          ]
+         },
+         "mirror": "z"
+        }
+       ]
+      },
+      {
+       "name": "vent",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.15,
+        1,
+        0.15
+       ],
+       "color": "#a5835c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -1.4497333667030539,
+          -5.312222356237164,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#a5835c",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -13.982305352993702
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#a5835c",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Marble",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "shelf",
+       "brush": "cube",
+       "at": [
+        0,
+        0.035,
+        0
+       ],
+       "size": [
+        3,
+        0.07,
+        0.3
+       ],
+       "color": "#d9d1c1",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "fillet",
+       "brush": "cube",
+       "at": [
+        0.743959444305404,
+        0.29899074018234517,
+        0.115
+       ],
+       "size": [
+        1.5658014911365559,
+        0.05,
+        0.07
+       ],
+       "color": "#d9d1c1",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -13.982305352993702
+       ],
+       "mirror": "xz"
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -1.4497333667030539,
+          -5.312222356237164,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#d9d1c1",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -13.982305352993702
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#d9d1c1",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Terracotta",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Vent",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ring",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.23,
+        0.27,
+        0.23
+       ],
+       "color": "#b5603c",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.22,
+        0
+       ],
+       "size": [
+        0.14,
+        1,
+        0.14
+       ],
+       "color": "#b5603c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "bar",
+     "brush": "cube",
+     "at": [
+      0,
+      0.22,
+      0
+     ],
+     "size": [
+      0.022,
+      0.16,
+      0.05
+     ],
+     "color": "#b5603c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "bar_flat",
+     "brush": "cube",
+     "at": [
+      0,
+      0.22,
+      0
+     ],
+     "size": [
+      0.16,
+      0.022,
+      0.05
+     ],
+     "color": "#b5603c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

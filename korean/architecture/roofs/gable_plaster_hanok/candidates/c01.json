@@ -1,0 +1,359 @@
+{
+ "about": "Mass: white plaster set back in a dark timber frame, under a roof of 28 degrees. Added: a tie beam with a groove, a king post, two studs, a rail, rafters along both roof lines, pegs.",
+ "tags": {
+  "schema": 1,
+  "is": "gable",
+  "aka": [
+   "gable wall",
+   "hanok gable",
+   "timber gable",
+   "korean gable"
+  ],
+  "setting": [
+   "home",
+   "town"
+  ],
+  "mount": "roof",
+  "layers": {
+   "Wood": {
+    "material": "pine"
+   },
+   "Plaster": {
+    "material": "plaster"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "tie_beam",
+       "brush": "cube",
+       "at": [
+        0,
+        0.08,
+        0
+       ],
+       "size": [
+        3,
+        0.16,
+        0.3
+       ],
+       "color": "#84502f",
+       "round": 0.05,
+       "blend": 0
+      },
+      {
+       "name": "beam_groove",
+       "brush": "cube",
+       "at": [
+        0,
+        0.11,
+        0.15
+       ],
+       "size": [
+        3.2,
+        0.018,
+        0.03
+       ],
+       "color": "#5b341e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "z"
+      },
+      {
+       "name": "king_post",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        0.17,
+        1,
+        0.26
+       ],
+       "color": "#84502f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "stud",
+       "brush": "cube",
+       "at": [
+        0.56,
+        0.5,
+        0
+       ],
+       "size": [
+        0.1,
+        1,
+        0.23
+       ],
+       "color": "#5b341e",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "rafter",
+       "brush": "cube",
+       "at": [
+        0.7242438499658899,
+        0.2939034905016789,
+        0.09499999999999999
+       ],
+       "size": [
+        1.717652791356348,
+        0.11,
+        0.09
+       ],
+       "color": "#84502f",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -27.923589715138384
+       ],
+       "mirror": "xz"
+      },
+      {
+       "name": "rail",
+       "brush": "cube",
+       "at": [
+        0,
+        0.34,
+        0
+       ],
+       "size": [
+        1.3,
+        0.07,
+        0.22
+       ],
+       "color": "#5b341e",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "pegs",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         0.56,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "peg",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.08,
+          0.16
+         ],
+         "size": [
+          0.052,
+          0.04,
+          0.052
+         ],
+         "color": "#9a6440",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "z",
+         "mirror": "z"
+        }
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.34,
+        0.13
+       ],
+       "size": [
+        0.1,
+        0.05,
+        0.1
+       ],
+       "color": "#9a6440",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z",
+       "mirror": "z"
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -2.809761821902926,
+          -4.561437399816841,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#84502f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -27.923589715138384
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#84502f",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plaster",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "panels",
+       "brush": "cube",
+       "at": [
+        0,
+        0.5,
+        0
+       ],
+       "size": [
+        3,
+        1,
+        0.16
+       ],
+       "color": "#ddd3bc",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "Roof_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -2.809761821902926,
+          -4.561437399816841,
+          0
+         ],
+         "size": [
+          30,
+          12,
+          4
+         ],
+         "color": "#ddd3bc",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -27.923589715138384
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ends",
+       "brush": "cube",
+       "at": [
+        0,
+        1,
+        0
+       ],
+       "size": [
+        3.0,
+        2,
+        2
+       ],
+       "color": "#ddd3bc",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
