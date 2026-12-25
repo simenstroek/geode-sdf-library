@@ -880,7 +880,7 @@ def playground_slide():
     # run-out legs
     for sg in (-1, 1):
         fr += [rod(f"run_leg{sg}", (sg*.17, .29, 1.24), (sg*.23, .03, 1.26), .028, FR_, .8), cyly(f"run_shoe{sg}", 0, .045, .055, FR_D, x=sg*.23, z=1.26, round=.4),
-               rod(f"mid_leg{sg}", (sg*.19, .72, .47), (sg*.27, .03, .5), .028, FR_, .8), cyly(f"mid_shoe{sg}", 0, .045, .055, FR_D, x=sg*.27, z=.5, round=.4)]
+               rod(f"mid_leg{sg}", (sg*.19, .66, .47), (sg*.27, .03, .5), .028, FR_, .8), cyly(f"mid_shoe{sg}", 0, .045, .055, FR_D, x=sg*.27, z=.5, round=.4)]
     fr += [rod("run_tie", (-.2, .17, 1.25), (.2, .17, 1.25), .02, FR_), rod("mid_tie", (-.23, .36, .485), (.23, .36, .485), .022, FR_)]
     about = "Mass: a ladder, a platform on four splayed legs and one long curved chute. Added: flat treads with grip strips, looped handrails, barred guard sides, cross braces and foot plates, a chute bed between raised walls with a rounded rim, a lip at the platform, a level run-out with rolled end and its own legs."
     return about, tags("playground_slide", ["slide"], "ground", {"Steel_frame": M("steel", "painted"), "Plastic_chute": M("plastic")}, setting=["garden", "school"]), [L("Steel_frame", fr, .4, .3), L("Plastic_chute", ch, .3)]
@@ -919,8 +919,8 @@ def sandbox():
             ball("foot", [-.08, .18, -.22], [.46, .16, .38], SND, blend=.07), ball("shoulder", [-.33, .2, -.05], [.3, .17, .34], SND_L, blend=.07),
             ball("heap", [.3, .17, -.3], [.38, .11, .3], SND_L, blend=.06), ball("drift", [-.45, .17, .34], [.46, .08, .3], SND_L, blend=.05),
             ball("drift2", [.45, .17, .12], [.3, .08, .44], SND, blend=.05), ball("drift3", [-.1, .17, .34], [.4, .06, .22], SND, blend=.05),
-            ball("dip", [.14, .22, .12], [.36, .11, .3], SND_D, mode="sub", blend=.06),
-            ball("lump_a", [.02, .185, .02], [.09, .05, .08], SND_L, blend=.02), ball("lump_b", [-.3, .182, .48], [.08, .04, .07], SND, blend=.02),
+            ball("dip", [.16, .225, .1], [.3, .11, .26], SND, mode="sub", blend=.08),
+            ball("lump_b", [-.3, .182, .48], [.08, .04, .07], SND, blend=.02),
             ball("lump_c", [.4, .19, .38], [.11, .06, .1], SND_L, blend=.025)]
     for i in range(5):
         sand.append(path(f"furrow{i}", [(.0+.06*i, .181, .5), (.08+.06*i, .181, .38), (.22+.06*i, .181, .31), (.32+.06*i, .181, .3)], .013, SND_D, mode="sub", blend=.012))

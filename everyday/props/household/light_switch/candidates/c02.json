@@ -1,0 +1,538 @@
+{
+ "about": "Mass: a thin plate with chamfered edges and a raised collar. Cut: the rocker opening, a pressed border line, two screw seats. Added: a tilted rocker with a thumb dip and grip ridge standing clear of the opening by a shadow gap, two slotted screw heads.",
+ "tags": {
+  "schema": 1,
+  "is": "light_switch",
+  "aka": [
+   "switch",
+   "lamp switch"
+  ],
+  "mount": "wall",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_rocker": {
+    "material": "plastic"
+   },
+   "Steel_screws": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "rocker": {
+    "layers": [
+     "Plastic_rocker"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.06,
+     -0.0005
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plate",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.6,
+        -0.0575
+       ],
+       "size": [
+        0.78,
+        1.2,
+        0.105
+       ],
+       "color": "#f4f2ec",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "bev_r",
+       "brush": "cube",
+       "at": [
+        0.39,
+        0.6,
+        -0.005
+       ],
+       "size": [
+        0.085,
+        1.4,
+        0.085
+       ],
+       "color": "#f4f2ec",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        45,
+        0
+       ],
+       "mode": "sub"
+      },
+      {
+       "name": "bev_l",
+       "brush": "cube",
+       "at": [
+        -0.39,
+        0.6,
+        -0.005
+       ],
+       "size": [
+        0.085,
+        1.4,
+        0.085
+       ],
+       "color": "#f4f2ec",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        45,
+        0
+       ],
+       "mode": "sub"
+      },
+      {
+       "name": "bev_t",
+       "brush": "cube",
+       "at": [
+        0,
+        1.2,
+        -0.005
+       ],
+       "size": [
+        1,
+        0.085,
+        0.085
+       ],
+       "color": "#f4f2ec",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mode": "sub"
+      },
+      {
+       "name": "bev_b",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        -0.005
+       ],
+       "size": [
+        1,
+        0.085,
+        0.085
+       ],
+       "color": "#f4f2ec",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        45,
+        0,
+        0
+       ],
+       "mode": "sub"
+      },
+      {
+       "name": "boss",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.6,
+        -0.004
+       ],
+       "size": [
+        0.37,
+        0.52,
+        0.052
+       ],
+       "color": "#fbfaf6",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "opening",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.6,
+        0.07
+       ],
+       "size": [
+        0.28,
+        0.43,
+        0.26
+       ],
+       "color": "#b9b6ae",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "panel_line",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.018,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "p",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.6,
+          0.02
+         ],
+         "size": [
+          0.58,
+          1.05,
+          0.16
+         ],
+         "color": "#b9b6ae",
+         "round": 0.04,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "seat_t",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        1.01,
+        0.036
+       ],
+       "size": [
+        0.136,
+        0.128,
+        0.136
+       ],
+       "color": "#b9b6ae",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "seat_b",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        0.19,
+        0.036
+       ],
+       "size": [
+        0.136,
+        0.128,
+        0.136
+       ],
+       "color": "#b9b6ae",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_rocker",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rocker",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "rock",
+       "at": [
+        0,
+        0.6,
+        -0.005
+       ],
+       "blend": 0,
+       "rotate": [
+        9,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.0,
+          -0.001
+         ],
+         "size": [
+          0.244,
+          0.394,
+          0.098
+         ],
+         "color": "#fbfaf6",
+         "round": 0.14,
+         "blend": 0
+        },
+        {
+         "name": "dip",
+         "brush": "cube",
+         "at": [
+          0,
+          0.1,
+          0.11
+         ],
+         "size": [
+          0.3,
+          0.2,
+          0.12
+         ],
+         "color": "#fbfaf6",
+         "round": 0.9,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "ridge",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.1225,
+          0.051
+         ],
+         "size": [
+          0.15,
+          0.025,
+          0.022
+         ],
+         "color": "#b9b6ae",
+         "round": 0.6,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "pin",
+       "brush": "cylinder",
+       "at": [
+        0.0,
+        0.6,
+        -0.035
+       ],
+       "size": [
+        0.06,
+        0.3,
+        0.06
+       ],
+       "color": "#b9b6ae",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_screws",
+   "roughness": 0.3,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "screws",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "screw_t",
+       "at": [
+        0,
+        1.01,
+        -0.01
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        20
+       ],
+       "children": [
+        {
+         "name": "head",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          -0.004
+         ],
+         "size": [
+          0.118,
+          0.118,
+          0.052
+         ],
+         "color": "#c3c9cf",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "shank",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          0.0,
+          -0.0275
+         ],
+         "size": [
+          0.08,
+          0.045,
+          0.08
+         ],
+         "color": "#c3c9cf",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "slot",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.14,
+          0.022,
+          0.045
+         ],
+         "color": "#5b626a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "screw_b",
+       "at": [
+        0,
+        0.19,
+        -0.01
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -35
+       ],
+       "children": [
+        {
+         "name": "head",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          -0.004
+         ],
+         "size": [
+          0.118,
+          0.118,
+          0.052
+         ],
+         "color": "#c3c9cf",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "shank",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          0.0,
+          -0.0275
+         ],
+         "size": [
+          0.08,
+          0.045,
+          0.08
+         ],
+         "color": "#c3c9cf",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "slot",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0.03
+         ],
+         "size": [
+          0.14,
+          0.022,
+          0.045
+         ],
+         "color": "#5b626a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

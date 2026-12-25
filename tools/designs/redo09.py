@@ -166,14 +166,13 @@ def circus_tent():
         mid = k*step; a0, a1 = mid-step/2, mid+step/2
         c, cd = (RED, RED_D) if k % 2 == 0 else (WHITE, WHITE_D)
         outer = [[r, y] for r, y in PROF] + [[0, 7.04]]
-        inner = [[PROF[0][0]-.06, 2.55]] + [[r4(max(.02, r-.10)), r4(y-.08)] for r, y in PROF[:-1]] + [[0, 6.6]]
-        # the canvas dips between its two seams
-        pts = []
-        for i in (0, 1, 2, 3, 4):
-            r, y = PROF[i]; half = r*sn(step/2); depth = min(.17, half*.2); rs = (half*half+depth*depth)/(2*depth)
-            nr, ny = normal(i); q = d(mid, r+nr*(rs-depth), y+ny*(rs-depth))
-            pts.append((q[0], q[1], q[2], rs))
-        kids = [lathe("skin", [0, 0, 0], outer, c), lathe("inside", [0, 0, 0], inner, cd, mode="sub"), spl("sag", pts, c, mode="sub"), *wedge(a0, a1, c)]
+        inner = [[PROF[0][0]-.14, 2.45]] + [[r4(max(.02, r-.17)), r4(y-.13)] for r, y in PROF[:-1]] + [[0, 6.6]]
+        # the canvas dips between its two seams: one long flat ellipsoid pressed into the lower roof
+        slope = math.degrees(math.atan2(1.08, 2.1)); depth = .10
+        press = ball("press", [0, 0, 0], [1.35, .5, 2.5], c, mode="sub", rotate=[r4(slope), 0, 0])
+        sag = grp("sag", [grp("lie", [press], at=P(0, 3.26+(.25-depth)*cs(slope), 3.8+(.25-depth)*sn(slope)))], rotate=[0, mid, 0], mode="sub")
+        press["mode"] = "add"
+        kids = [lathe("skin", [0, 0, 0], outer, c), lathe("inside", [0, 0, 0], inner, cd, mode="sub"), sag, *wedge(a0, a1, c)]
         pair_r.append(grp(f"gore{k}", kids))
         # the seam rib along the fold
         pair_r.append(spl(f"seam{k}", [(*d(a1, r, y+.015), .045 if i < 4 else .03) for i, (r, y) in enumerate(PROF)], SEAM))
@@ -190,33 +189,33 @@ def circus_tent():
             a = a0+half_a*(2*j+1); w = 4.81*sn(half_a)
             band.append(grp(f"scallop{j}", [cyl("disc", [0, 0, 0], r4(w*.99), .12, vc, axis="z", round=.3)], at=P(*d(a, 4.81, 2.485)), rotate=[0, r4(a), 0]))
         pair_r.append(grp(f"valance{k}", band))
-        pair_r.append(grp(f"binding{k}", [cyl("o", [0, 2.785, 0], 4.92, .07, RED_D), cyl("i", [0, 2.785, 0], 4.76, .2, RED_D, mode="sub"), *wedge(a0, a1, RED_D)]))
+        pair_r.append(grp(f"binding{k}", [cyl("o", [0, 2.775, 0], 4.90, .10, RED_D), cyl("i", [0, 2.775, 0], 4.62, .3, RED_D, mode="sub"), *wedge(a0, a1, RED_D)]))
     roof.append(grp("gores", pair_r, repeat=rad(8, 0)))
     wall.append(grp("panels", pair_w, repeat=rad(8, 0)))
     for k in range(N):           # guy ropes and pegs, none across the door
         a1 = k*step+step/2
         if abs(((a1+180) % 360)-180) > 20:
             top, bot = d(a1, 4.86, 2.72), d(a1, 6.15, .2)
-            rope.append(rod(f"guy{k}", top, bot, .034, ROPE, .6))
-            wood.append(turned(f"peg{k}", d(a1, 6.02, 0), d(a1, 6.34, .44), [(0, .02), (.15, .065), (.8, .08), (.84, .12), (1, .09)], WOOD_D))
+            rope.append(rod(f"guy{k}", top, bot, .05, ROPE, .6))
+            wood.append(turned(f"peg{k}", d(a1, 6.0, 0), d(a1, 6.3, .48), [(0, .06), (.15, .10), (.8, .11), (.84, .15), (1, .12)], WOOD_D))
     wood.append(cyl("floor", [0, .025, 0], 4.3, .05, "#d5a760", round=.2))
     # the entrance: a pointed arch cut through the wall
-    wall.append(poly("doorway", [(-1.35, -.1), (1.35, -.1), (1.2, 1.3), (.75, 2.05), (0, 2.62), (-.75, 2.05), (-1.2, 1.3)], 2.5, 5.2, RED_D, mode="sub"))
+    wall.append(poly("doorway", [(-1.65, -.1), (1.65, -.1), (1.45, 1.35), (.9, 2.1), (0, 2.66), (-.9, 2.1), (-1.45, 1.35)], 2.5, 5.2, RED_D, mode="sub"))
     # drawn-back flaps: folds that run from the peak of the door to the tie and fall to the ground
     for s in (1, -1):
         folds = []
         for j in range(6):
             f = j/5; c = RED if j % 2 == 0 else WHITE
-            top = (s*(.02+.62*f), 2.66-.50*f, 4.30)
-            mid = (s*(.52+.58*f), 1.92-.55*f, 4.46+.03*(j % 2))
-            tie = (s*(1.26+.09*f), 1.02+.10*(f-.5), 4.50+.02*(j % 2))
-            low = (s*(1.14+.33*f), .52, 4.47+.05*(j % 2))
-            end = (s*(1.02+.56*f+.02*(j % 3)), .09, 4.50+.08*(j % 2))
-            folds.append(spl(f"fold{j}", [(*top, .075), (*mid, .12), (*tie, .085), (*low, .115), (*end, .10)], c, blend=.03))
+            top = (s*(.02+.72*f), 2.68-.52*f, 4.28)
+            mid = (s*(.62+.62*f), 1.95-.55*f, 4.44+.05*(j % 2))
+            tie = (s*(1.42+.09*f), 1.04+.14*(f-.5), 4.48+.03*(j % 2))
+            low = (s*(1.30+.36*f), .55, 4.45+.09*(j % 2))
+            end = (s*(1.14+.62*f+.03*(j % 3)), .10, 4.48+.13*(j % 2))
+            folds.append(spl(f"fold{j}", [(*top, .085), (*mid, .15), (*tie, .085), (*low, .14), (*end, .12)], c, blend=.075))
         flap.append(grp(f"flap{s}", folds))
-        rope.append(grp(f"tieback{s}", [ring("band", .36, .25, .11, GOLD, rd=.6)], at=[s*1.30, 1.03, 4.49], rotate=[0, 0, s*14]))
-        rope.append(ball(f"tassel_knot{s}", P(s*1.56, .93, 4.56), [.15, .15, .15], GOLD))
-        rope.append(lathe(f"tassel{s}", [s*1.57, .72, 4.57], [[.10, -.16], [.085, -.05], [.04, .08], [.045, .14]], GOLD))
+        rope.append(grp(f"tieback{s}", [ring("band", .36, .25, .11, GOLD, rd=.6)], at=[s*1.46, 1.05, 4.50], rotate=[0, 0, s*14]))
+        rope.append(ball(f"tassel_knot{s}", P(s*1.73, .95, 4.56), [.15, .15, .15], GOLD))
+        rope.append(lathe(f"tassel{s}", [s*1.74, .74, 4.57], [[.10, -.16], [.085, -.05], [.04, .08], [.045, .14]], GOLD))
     # canopy trim over the door
     for j, x in enumerate((-.9, -.3, .3, .9)):
         roof.append(ball(f"door_bob{j}", P(x, 2.34, math.sqrt(4.82**2-x*x)), [.17, .17, .17], GOLD))
@@ -241,7 +240,7 @@ def circus_tent():
             zz = (dz[i]+dz[i+1])/2
             parts.append(poly(f"cloth{i}", [(x0, y-h0+sag(i)), (x1, y-h1+sag(i+1)), (x1, y+h1+sag(i+1)), (x0, y+h0+sag(i))], z+zz-.035, z+zz+.035, RED if i % 2 == 0 else RED_D))
         return grp(n, parts)
-    flap.append(pennant("flag", .08, 7.6, 0, 1.3, .62))
+    flap.append(pennant("flag", .08, 7.5, 0, 1.7, .82))
     for s in (1, -1):
         x, z = s*3.05, -.55
         wood.append(rod(f"mast{s}", (x, 3.0, z), (x, 5.0, z), .055, WOOD, .2))
@@ -256,7 +255,7 @@ def circus_tent():
 # =================================================================== SUITCASE
 @design("suitcase", "c02")
 def suitcase():
-    BL, BL_L, BL_D, DK, DK_L, MT, MT_L, RB, HUB = "#21406f", "#2b5190", "#152b4e", "#22252b", "#3a3f48", "#aeb4bd", "#d5d9de", "#1b1c20", "#9aa0a9"
+    BL, BL_L, BL_D, DK, DK_L, MT, MT_L, RB, HUB = "#2c579a", "#3d70bc", "#1b3763", "#30343c", "#4a505b", "#aeb4bd", "#d5d9de", "#1b1c20", "#9aa0a9"
     W, H, D, y0 = .385, .545, .232, .083
     cy = y0+H/2
     def shell(n, dz, z, c, grow=0, rd=.05):
@@ -375,7 +374,7 @@ def chair():
 # ================================================================= FLASHLIGHT
 @design("flashlight", "c02")
 def flashlight():
-    BK, BK_L, BK_D, SIL, SIL_D, RB, RB_L, GL, LED = "#2b2f37", "#4a505c", "#15171b", "#dfe3e8", "#8d949e", "#1c1d21", "#3a3c42", "#bcd8e4", "#f5d96a"
+    BK, BK_L, BK_D, SIL, SIL_D, RB, RB_L, GL, LED = "#565e6b", "#78818f", "#2c3038", "#dfe3e8", "#a9b0ba", "#26282d", "#4a4d55", "#bcd8e4", "#f5d96a"
     y = .0325
     def z_(n, shapes): return grp(n, shapes, at=[0, y, 0], rotate=[90, 0, 0])      # local +Y is the flashlight's +Z
     def turn(n, prof, c, **k): return lathe(n, [0, 0, 0], [[r4(r), r4(z)] for r, z in prof], c, **k)
@@ -403,7 +402,8 @@ def flashlight():
     body += [turn("bowl", [(.0065, .0660), (.0140, .0700), (.0210, .0770), (.0250, .0860), (.0264, .1000)], SIL, mode="sub"),
              cyl("emitter_seat", [0, .0668, 0], .0070, .0030, SIL_D, round=.2), ball("emitter", [0, .0690, 0], [.0085, .0050, .0085], LED)]
     lens = [turn("lens", [(.0262, .0875), (.0266, .0895), (.0240, .0915), (.0130, .0926), (0, .0930)], GL),
-            band("lens_ring", .0900, .0940, .0185, .0168, "#e8f4f8", mode="seam", blend=.0005)]
+            cyl("see_mirror", [0, .0924, 0], .0185, .0014, "#eef4f7", round=.5), cyl("see_bowl", [0, .0930, 0], .0125, .0010, "#aebfca", round=.5),
+            cyl("see_led", [0, .0934, 0], .0050, .0010, "#f3dd7a", round=.5)]
     # switch: a domed rubber button in a raised seat on top, next to the head
     collar = [rrect("seat", .0190, .0250, .0080, -.004, .0035, BK_L), rrect("seat_hole", .0130, .0190, .0060, -.0005, .02, BK_D, mode="sub")]
     collar = grp("collar", collar, at=[0, y+.0232, .0230], rotate=[-90, 0, 0])
@@ -425,7 +425,7 @@ def flashlight():
 @design("star", "c03")
 def star():
     Y1, Y2, Y3 = "#ffd227", "#ffdf4a", "#f9bd16"
-    R, r, tz, iz, h, rho = .222, .096, .014, .022, .060, .022
+    R, r, tz, iz, h, rho = .222, .096, .014, .022, .060, .0165
     dist = math.hypot(r*sn(36), R-r*cs(36)); phi = math.asin(r*sn(36)/dist)          # half angle of a point
     centre = R-rho/math.sin(phi); tl = rho/math.tan(phi)
     cy = centre*cs(36)+rho
@@ -441,7 +441,7 @@ def star():
         lerp = lambda p, q, t: tuple(p[j]+(q[j]-p[j])*t for j in range(2))
         e0, e1 = lerp(T, I0, tl/dist), lerp(T, I1, tl/dist)
         C = pt(a, centre); O = pt(a+180, .006)
-        foot = grp("outline", [poly("kite", [O, I0, e0, C, e1, I1], -h-.004, h+.004, Y1),
+        foot = grp("outline", [poly("kite", [O, I0, e0, e1, I1], -h-.004, h+.004, Y1),
                                cyl("point", [C[0], C[1], 0], rho, 2*h, Y1, axis="z")])
         kids = [foot]
         for s in (1, -1):
@@ -449,8 +449,8 @@ def star():
             for j, I in enumerate((I0, I1)):
                 kids.append(face(f"face{s}{j}", A, Tz, (I[0], I[1], s*iz), Y2 if j == 0 else Y3))
         # the point's rim is turned over softly: a rounded disc takes the edge off both faces
-        kids.append(grp("soft_rim", [poly("inner", [O, I0, e0, C, e1, I1], -h-.01, h+.01, Y1),
-                                     cyl("nose", [C[0], C[1], 0], rho+.0004, r4(2*tz+.012), Y1, axis="z", round=.95)], mode="intersect"))
+        kids.append(grp("soft_rim", [poly("inner", [O, I0, e0, e1, I1], -h-.01, h+.01, Y1),
+                                     cyl("nose", [C[0], C[1], 0], rho+.0004, r4(2*tz+.007), Y1, axis="z", round=.75)], mode="intersect"))
         arms.append(grp(f"arm{k}", kids))
     about = "Mass: a fat five-point star, puffed to a point in the middle of each face. Cut: ten flat facets a side that meet in crisp ridges and valleys, each point turned round in one soft nose. Stands on two points."
     return about, old("star"), [L("Gold", [grp("star", arms, at=[0, r4(cy), 0])], .3, 1)]

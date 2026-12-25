@@ -591,7 +591,7 @@ def hotel():
     CR, CR2, ST, ST2, SL, SL2, DK, FR, GL, WOOD, BR, CLO, CLO2, WHT = "#ead7ae", "#dfc696", "#f4ead6", "#cbb995", "#5d6f85", "#4a5a6e", "#3b3a3c", "#fbf6ea", "#4f7f9e", "#7a4a2b", "#d9a83a", "#2f7d6d", "#c0282f", "#f2f2ee"
     pl, con, lum, gls, brs, clo, stl = [], [], [], [], [], [], []
     W, D, B = 9.0, 7.0, .2
-    G, FH, N = 3.0, 2.25, 4                                                    # ground floor, storey, storeys above
+    G, FH, N = 3.0, 2.2, 4                                                    # ground floor, storey, storeys above
     TOP = B+G+FH*N
     con += [bx("pavement", [0, B/2, .5], [10.4, B, 9.2], ST2, .03), bx("kerb_lines", [0, B, .5], [1.3, .05, 12], "#a8997c", mode="seam", blend=.025, repeat=lin(8, 1, 1, 1.28, 0, 0))]
     pl += [bx("body", [0, (B+TOP)/2, 0], [W, TOP-B, D], CR)]

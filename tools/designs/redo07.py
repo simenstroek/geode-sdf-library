@@ -160,7 +160,7 @@ def girl():
     clip = grp("clip", [spl("bar", [(-.330, .735, .345, .024), (-.385, .665, .275, .026), (-.415, .590, .215, .022)], "#f0c75a", 0), ball("bead", [-.385, .670, .305], [.06, .06, .05], "#dc6b62")])
     hair = [P.headgrp("Hair", [*cap, *lk, *front, clip]), P.headgrp("Brows", [child_brows("#5f3826", z, .9, -.6)])]
     lay = {"Ceramic": [ground("Base", .180, hb, BASE, "#8a745a", .030), *lift(hb, skin+shoe, "Skin")], "Ceramic_hair": lift(hb, hair, "Hair"), "Ceramic_dress": lift(hb, [bod, trim, *tiers, sash, bow], "Dress")}
-    return "everyday/props/people/girl_figure", "c02", "", "girl", ["girl", "daughter", "sister", "kid", "child"], lay
+    return "everyday/props/people/girl_figure", "c02", "Painted figurine of a girl of about seven on a round base: blue bodice, coral sash with a bow, a skirt of four gathered tiers, white socks, red strap shoes, chin-length hair from a side parting with a clip. Mass: a posed child body; every garment is that body a little larger. Cut: neck and arm holes, seams, lids, mouth, shoe openings. Added: big overlapping locks whose ends turn out, pleats, bow. Not mirrored: the weight is on one leg.", "girl", ["girl", "daughter", "sister", "kid", "child"], lay
 
 
 def boy():
@@ -182,7 +182,7 @@ def boy():
     # shorts: denim, to the knee, with turn-ups
     legs = [x for x in P.torso(JE, .010) if x["name"] in ("Pelvis", "Waist")]; lo, tu, ce = [], [], []
     for q in "LR":
-        full = P.leg_tube(q, 0, [x*k for x in (.092, .092, .086, .080, .07)]); t = Tube([full.at(u) for u in (0, .14, .28, .415)], full.ref); e = t.at(1); d = t.dir(1); lo += [t.shape("leg"+q, JE, .02), t.ring("foldA"+q, .22, .014, JE, 100, 250, lift=-.008, slant=.05, m=5, fade=True, blend=.012), t.ring("foldB"+q, .55, .013, JE, -70, 60, lift=-.008, slant=-.05, m=5, fade=True, blend=.012)]
+        full = P.leg_tube(q, 0, [x*k for x in (.092, .092, .086, .080, .07)]); t = Tube([full.at(u) for u in (0, .14, .28, .415)], full.ref); e = t.at(1); d = t.dir(1); lo += [t.shape("leg"+q, JE, .045), t.ring("foldA"+q, .22, .014, JE, 100, 250, lift=-.008, slant=.05, m=5, fade=True, blend=.012), t.ring("foldB"+q, .55, .013, JE, -70, 60, lift=-.008, slant=-.05, m=5, fade=True, blend=.012)]
         tu += [rod("turnup"+q, e[:3]-d*.030, e[:3]+d*.002, e[3]+.0055, "#6d92bd", round=.35), rod("bore"+q, e[:3]-d*.05, e[:3]+d*.05, e[3]-.006, JD, mode="sub")]
         side_ = 90 if q == "L" else 270; ce.append(rod("end"+q, e[:3], e[:3]+d*.10, e[3]+.010, JD, mode="sub")); lo.append({**fine("side_seam"+q, [spl("line", [[*t.on(u, side_, .0008)[0], .0024] for u in np.linspace(.10, .85, 6)], JD)], 6), "mode": "sub"})
     G = Coat(legs+[lo[0]], (0, 0)); pc = P.pelvis_[0]
@@ -215,7 +215,7 @@ def boy():
     side = [spl("sideburn", [(.352, .60, .090, .040), (.352, .49, .090, .030), (.345, .43, .100, .014)], HA, .012, **m_)]
     hair = [P.headgrp("Hair", [*cap, *side, *lk]), P.headgrp("Brows", [child_brows("#4a2d20", z, 1.25, -.5)])]
     lay = {"Ceramic": [ground("Base", .180, hb, BASE, "#8a745a", .030), *lift(hb, skin+shoe, "Skin")], "Ceramic_hair": lift(hb, hair, "Hair"), "Ceramic_shirt": lift(hb, shirt, "Shirt"), "Ceramic_shorts": lift(hb, shorts, "Shorts")}
-    return "everyday/props/people/boy_figure", "c02", "", "boy", ["boy", "son", "brother", "kid", "child"], lay
+    return "everyday/props/people/boy_figure", "c02", "Painted figurine of a boy of about seven on a round base: green T-shirt, denim shorts with turn-ups, striped socks, red canvas shoes with laces, short hair combed over from a side parting. Mass: a posed child body; every garment is that body a little larger. Cut: neck, hem and sleeve openings, seams, lids, mouth. Added: big tapering locks in two layers, neckband, folds from armpit to hip, pockets, toe caps. Not mirrored: the pose is not.", "boy", ["boy", "son", "brother", "kid", "child"], lay
 
 
 def small_hand(n, at, M, c, l, side, pose="soft"):
@@ -238,9 +238,9 @@ def baby():
     arms = dict(L=[(.052, .174, -.012, .0285), (.080, .146, .000, .0275), (.108, .121, .022, .0245), (.108, .111, .050, .0235), (.101, .106, .073, .0165)], R=[(-.052, .174, -.012, .0285), (-.084, .152, -.004, .0275), (-.106, .134, .022, .0245), (-.112, .150, .050, .0235), (-.112, .172, .068, .0165)])
     skin = [*trunk]; TL, TA = {}, {}
     for q, m in (("L", 1), ("R", -1)):
-        t = TL[q] = Tube(legs[q], ref=(0, 1, 0)); skin += [spl("leg"+q, legs[q], S1, .012)]; u = TA[q] = Tube(arms[q], ref=(0, 1, 0)); skin.append(spl("arm"+q, arms[q], S1, .010))
+        t = TL[q] = Tube(legs[q], ref=(0, 1, 0)); u = TA[q] = Tube(arms[q], ref=(0, 1, 0))
     for q in "LR":
-        skin += [TL[q].ring("thigh_crease"+q, .36, .0100, S1, lift=.0050, m=10, mode="sub", blend=.008), TL[q].ring("ankle_crease"+q, .955, .0100, S1, lift=.0045, m=9, mode="sub", blend=.006), TA[q].ring("arm_crease"+q, .56, .0100, S1, lift=.0055, m=9, mode="sub", blend=.007), TA[q].ring("wrist_crease"+q, .965, .0100, S1, lift=.0055, m=9, mode="sub", blend=.005)]
+        skin += [grp("Limb"+q, [spl("leg"+q, legs[q], S1), TL[q].ring("thigh_crease"+q, .36, .0100, S1, lift=.0050, m=10, mode="sub", blend=.008), TL[q].ring("ankle_crease"+q, .955, .0100, S1, lift=.0045, m=9, mode="sub", blend=.006)], blend=.012), grp("Arm"+q, [spl("arm"+q, arms[q], S1), TA[q].ring("arm_crease"+q, .56, .0100, S1, lift=.0055, m=9, mode="sub", blend=.007), TA[q].ring("wrist_crease"+q, .965, .0100, S1, lift=.0055, m=9, mode="sub", blend=.005)], blend=.010)]
     footL = basis((.30, .88, .36), (-.05, -.38, 1)); footR = basis((-.42, .84, .34), (.05, -.38, 1)); fl = .074
     foot = lambda q, M, side: small_foot("Foot"+q, V(legs[q][-1][:3])-M@V(0, .16, -.02)*fl+V(0, 0, .012), np.column_stack([-M[:, 0], M[:, 1], -M[:, 2]]), S1, fl, side)
     skin += [foot("L", footL, 1), foot("R", footR, -1)]
@@ -271,12 +271,12 @@ def baby():
     shirt = [grp("Shirt", [*big, *sl, softfold(CS, "f1", [(70, .142), (40, .128), (12, .130)], .011, TE), softfold(CS, "f2", [(-72, .150), (-44, .133), (-18, .128)], .011, TE), softfold(CS, "f3", [(135, .140), (180, .128), (225, .142)], .012, TE), box("hem_cut", [0, hy-.5, 0], [1, 1, 1], TD, mode="sub"), {**nk("neck", .040), "mode": "sub"}]), *ends,
         grp("Hem", [*bigger(big[:2], .0022, TD), box("slab", [0, hy+.005, 0], [1, .010, 1], TD, mode="intersect", round=.2)]), grp("Neckband", [*bigger(big, .0024, TD), {**nk("out", .0465), "mode": "intersect"}, {**nk("in", .0395), "mode": "sub"}]),
         *[grp("button", [cyl("b", [0, 0, 0], .0052, .0050, "#f6efe2", axis="z", round=.4)], at=x, rotate=r) for x, r in [CS.frame(0, y, .0008) for y in (.120, .139, .157)]]]
-    E = Env(ax=.411, az=.450, zc=-.085, yc=.640, top=.3875, flare=0); combed = [spl(f"comb{i}", [(.0, .985, -.20, .040), *[(*E(az+t, y, -.030), r) for t, y, r in ((-14, .93, .055), (-4, .78, .058), (6, .62, .052), (14, .48, .036), (20, .40, .014))]], HA if i % 2 else "#c08f5c", .030) for i, az in enumerate((72, 104, 136, 168, 200, 232, 264, 292))]
+    E = Env(ax=.411, az=.450, zc=-.085, yc=.640, top=.3875, flare=0); combed = [spl(f"comb{i}", [(.0, .985, -.20, .040), *[(*E(az+t, y, -.030), r) for t, y, r in ((-14, .93, .055), (-4, .78, .058), (5, .64, .052), (10, .52, .036), (14, .45, .014))]], HA if i % 2 else "#c08f5c", .030) for i, az in enumerate((72, 104, 136, 168, 200, 232, 264, 292))]
     hair = [hg("Hair", [grp("down", [ball("cap", [0, .640, -.085], [.822, .775, .900], HA), ball("face_cut", [0, .430, .34], [.80, .98, .86], HA, mode="sub", blend=.03), grp("ear_cut", [ball("e", [.42, .36, .02], [.34, .46, .50], HA, **m_)], mode="sub", blend=.03), box("low", [0, -.20, 0], [2, 1, 2], HA, mode="sub", blend=.05)]), *combed,
         spl("curl1", [(-.05, .985, -.14, .050), (-.03, 1.015, .040, .058), (.030, .985, .200, .054), (.110, .905, .315, .042), (.165, .850, .345, .014)], "#c79a66", .010), spl("curl2", [(.03, .990, -.13, .046), (.08, 1.010, .030, .054), (.150, .960, .160, .046), (.225, .890, .230, .014)], HA, .010),
         spl("curl3", [(-.04, .985, -.12, .046), (-.11, 1.000, .030, .052), (-.145, .950, .180, .042), (-.130, .880, .285, .014)], HA, .010), spl("tuft", [(0, .98, -.16, .050), (.02, 1.050, -.21, .040), (.06, 1.085, -.28, .014)], "#c79a66", .010)]), hg("Brows", [child_brows("#a87a4c", z, .8, -1.1, -.004)])]
     lay = {"Ceramic": [ground("Base", .168, hb, BASE, "#a3896a", .050), *lift(hb, skin, "Skin")], "Ceramic_diaper": lift(hb, nappy, "Nappy"), "Ceramic_shirt": lift(hb, shirt, "Shirt"), "Ceramic_hair": lift(hb, hair, "Hair")}
-    return "everyday/props/people/baby_figure", "c02", "", "baby", ["baby", "infant", "toddler"], lay
+    return "everyday/props/people/baby_figure", "c02", "Painted figurine of a baby sitting on a round base, one hand on its knee, the other waving: short mint shirt with three buttons, a soft nappy with blue waistband and two tabs, bare chubby feet. Mass: trunk, blended limbs, big head. Cut: soft creases at wrist, elbow, thigh and ankle, lids, mouth, neck. Added: nappy frills and folds, a wisp of hair. Not mirrored: the arms differ.", "baby", ["baby", "infant", "toddler"], lay
 
 
 # ================================================================ baseball cap (drawn in centimetres)
@@ -284,7 +284,7 @@ class Far(SDF):
     """For shapes drawn in centimetres."""
     def hits(s, O, D, far=90): return super().hits(O, D, far)
 def cap():
-    N, ND, NL, IN, TH, BR = "#2f4a86", "#223766", "#3c5a9c", "#a9b0bd", "#dfe4ee", "#c9a45c"
+    N, ND, NL, IN, TH, BR = "#2f4a86", "#223766", "#3c5a9c", "#a9b0bd", "#93a5d0", "#c9a45c"
     a, b, h = 9.0, 10.2, 11.6; t = .42                    # half width, half length, height of the crown; cloth
     def dome(g, c):                                       # the crown at offset g: a low back and an upright front
         return [ball("dome", [0, 0, 0], [2*(a+g), 2*(h+g), 2*(b+g)], c), ball("front", [0, 3.0, 2.2], [2*(7.35+g), 2*(8.0+g), 2*(7.9+g)], c, blend=1.2), ball("back", [0, 2.6, -2.4], [2*(7.4+g), 2*(7.4+g), 2*(7.7+g)], c, blend=1.2)]
@@ -319,13 +319,13 @@ def cap():
     piping = grp("Piping", [*dome(.12, NL), grp("in", dome(-t-.08, NL), mode="sub"), grp("arch", [cyl("o", [0, 1.2, -9], 3.85, 12, NL, axis="z"), box("o_foot", [0, -1.4, -9], [7.7, 5.2, 12], NL)], mode="intersect"), hole(3.30, NL), low(NL)])
     strap = grp("Strap", [*dome(-.02, N), grp("in", dome(-t-.05, N), mode="sub"), box("slab", [0, .95, -9], [8.6, 1.7, 8], N, mode="intersect", round=.02), box("edge", [0, .95, -9], [30, 1.35, 30], ND, mode="seam", blend=.05)])
     end = grp("Strap_end", [*dome(.30, NL), grp("in", dome(-.06, NL), mode="sub"), box("slab", [1.75, .95, -9], [4.6, 1.5, 8], NL, mode="intersect", round=.3)])
-    p, n = D.hits([[-.35, .95, -30]], [[0, 0, 1]]); buckle = put("Buckle", basis((0, 1, 0), n[0]), p[0]+n[0]*.18, [box("frame", [0, 0, 0], [1.5, 2.25, .42], BR, round=.35), box("slot", [.12, 0, 0], [.72, 1.62, 2], BR, mode="sub", round=.2), box("bar", [.10, 0, -.02], [.26, 2.0, .30], BR, round=.6)])
+    p, n = D.hits([[-.35, .95, -30]], [[0, 0, 1]]); buckle = put("Buckle", basis((0, 1, 0), n[0]), p[0]+n[0]*.18, [box("frame", [0, 0, 0], [1.6, 2.05, .42], BR, round=.35), box("slot", [0, 0, 0], [1.0, 1.45, 2], BR, mode="sub", round=.2), box("bar", [0, 0, .06], [.28, 1.9, .30], BR, round=.6)])
     # visor: a tilted cylinder shell whose upper edge meets the oval rim of the crown exactly, cut to its outline
-    RC = 17.5; th = math.atan(a*a/(b*RC)); T_ = .52; L_ = 7.4
+    RC = 15.0; th = math.atan(a*a/(b*RC)); T_ = .52; L_ = 7.4
     def visor(n, g, inset, c):
         yc = -RC; Z = b
         shell = grp("shell", [grp("tilt", [cyl("o", [0, yc, 0], RC+g, 60, c, axis="z"), cyl("i", [0, yc, 0], RC-T_-g, 70, c, axis="z", mode="sub")], at=[0, 0, Z], rotate=[math.degrees(th), 0, 0])])
-        return grp(n, [shell, S("cylinder", "outline", [0, 0, 6.2], [2*(9.3-inset), 60, 2*(b+L_-6.2-inset)], c, mode="intersect"), box("front", [0, -5, 22.2], [60, 60, 40], c, mode="intersect"), S("cylinder", "head", [0, 0, 0], [2*(a-t*.7), 60, 2*(b-t*.7)], c, mode="sub")])
+        return grp(n, [shell, S("cylinder", "outline", [0, 0, 6.2], [2*(9.3-inset), 60, 2*(b+L_-6.2-inset)], c, mode="intersect"), box("front", [0, -2, 22.8], [60, 14, 40], c, mode="intersect"), S("cylinder", "head", [0, 0, 0], [2*(a-t*.7), 60, 2*(b-t*.7)], c, mode="sub")])
     row = lambda i: S("cylinder", f"row{i}", [0, 0, 6.2], [2*(9.3-.75-.72*i), 60, 2*(b+L_-6.2-.75-.72*i)], ND, mode="seam", blend=.075)
     v = visor("Visor", 0, 0, N); v["children"][0]["children"][0]["children"] = v["children"][0]["children"][0]["children"]; v["children"] += [row(i) for i in range(7)]
     edge = visor("Visor_edge", .07, 0, NL); edge["children"].insert(2, S("cylinder", "inner", [0, 0, 6.2], [2*(9.3-.42), 60, 2*(b+L_-6.2-.42)], NL, mode="sub"))
@@ -336,7 +336,7 @@ def cap():
     return Ls
 def cap_out():
     Ls = cap(); lo = CAPY; Ls = [{**l, "shapes": [{**x, "at": [0, lo, -.030]} for x in l["shapes"]]} for l in Ls]
-    save("everyday/props/clothing/baseball_cap", "c02", "", T("baseball_cap", ["hat", "cap", "ball cap"], {"Cotton": "cotton", "Plastic_button": "plastic", "Brass_buckle": "brass"}, mount="surface", setting=["home"]), Ls)
+    save("everyday/props/clothing/baseball_cap", "c02", "Baseball cap lying on its rim, drawn in centimetres. Mass: a hollow dome of three blended balls; the visor is a tilted cylinder shell whose edge meets the oval rim exactly. Cut: hollow, back opening, eyelets, seams, stitched rows on the visor. Repeats: six panels. Added: raised seams with stitches, eyelet rings, sweatband, piping, strap with buckle, button.", T("baseball_cap", ["hat", "cap", "ball cap"], {"Cotton": "cotton", "Plastic_button": "plastic", "Brass_buckle": "brass"}, mount="surface", setting=["home"]), Ls)
 CAPY = .03
 
 def figurine(d, cand, about, what, aka, lay):
