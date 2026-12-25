@@ -72,7 +72,7 @@ class Cab(Classic):
         def skin(n, c): return [*s.low(.005, c, "block side shoulder"), {**s.low(-.014, c, "block side shoulder")[0], "mode": "sub", "blend": 0}]
         def band(n, c, y, off):
             sq = .085
-            cells = grp("cells", [box("sq", [.9, y, off + 2*sq*i], [.5, .075, sq], c) for i in range(-12, 12)])
+            cells = grp("cells", [grp("row", [box("sq", [.9, y, off], [.5, .075, sq], c)], repeat=lin(1, 1, 24, 0, 0, 2*sq))])
             cells["mode"] = "intersect"
             return grp(n, skin(n, c) + [cells])
         return [grp("Checker", [band("black1", "#17181b", .725, 0), band("white1", "#f4f2ea", .725, .085),
@@ -82,7 +82,7 @@ class Cab(Classic):
 @design("vehicles/props/vehicles/taxi", "c03")
 def taxi():
     P, OFF = YEL, "#d9d9d4"
-    s = Cab(paint=P, hw=.900, ys=.58, zs=-.05, rside=(1.0, 1.3, 6.4), nsh=(1, .36, 0), crease=.782, sill=.30, top=(-.35, .960, (11, 17, 19)), edge=.06, front=2.28, rear=-2.34, ynose=.58, ytail=.64, rnose=(3.2, 1.8, 4.8), rtail=(3.3, 1.8, 4.8), corner=.10, floor=.20, rib=1.8,
+    s = Cab(paint=P, hw=.900, ys=.58, zs=-.05, rside=(1.0, 1.3, 6.4), nsh=(1, .36, 0), crease=.782, sill=.30, top=(-.35, .960, (11, 17, 19)), edge=.06, front=2.25, rear=-2.31, ynose=.58, ytail=.64, rnose=(3.2, 1.8, 4.8), rtail=(3.3, 1.8, 4.8), corner=.10, floor=.20, rib=1.8,
             flank=((.800, .93), (.665, 1.45)), rfl=2.4, lfl=4.8, zc=-.30, roof=1.545, rroof=(3.4, 3.6, 4.8), cant=.09, ws=((.95, .920), (.52, 1.490)), bl=((-1.55, .920), (-1.16, 1.490)), rws=2.0, rbl=2.0, header=.07,
             wtop=((.34, 1.405), (-.35, 1.432), (-1.20, 1.392)), belt=.950, wedge=.0, wfront=((.795, .920), (.375, 1.490)), wback=((-1.36, .920), (-.99, 1.490)), backr=2.0, dz=(-.42, .73), dy=.285, jamb=.73, fl=.30, cz=(-1.25, .76), wy=.325, ww=.190, ra=.378, axles=(1.45, -1.40), track=.785,
             pillars=((-.42, .085, 0), (-1.08, .030, 0)), wg=(.700, .585), wr=(.670, .560), tpivot=(0, .945, -1.65), trunk_layers=["Steel_trunk"])
@@ -106,17 +106,18 @@ def taxi():
                             box("turn", [.66, .535, s.nz(.66, .535)-.004], [.17, .050, .04], "#ec8a1f", round=.4),
                             grp("tail", [*s.low(.012, "#b3161b", "block side shoulder deck tail"), box("t", [.66, .715, -2.32], [.185, .245, .34], "#b3161b", round=.4, mode="intersect"), {**s.low(-.12, GREY, "tail")[0], "mode": "sub", "blend": 0},
                                          box("split", [.66, .760, -2.4], [.3, .014, .5], "#5a0b0e", mode="seam", blend=.007), box("white", [.66, .635, -2.4], [.11, .042, .3], "#eee7e2", round=.5, mode="sub")])], mirror="x")]
-    bar = lambda g0, g1, y, h, c, n: grp(n, [grp("outer", s.low(g1, c, "block side nose tail")), grp("inner", s.low(g0, c, "block side nose tail"), mode="sub"), box("slab", [.5, y, 0], [2, h, 6], c, round=.0, mode="intersect"), box("ends", [.98, y, -.03], [.66, 1, 3.92], c, mode="sub", round=.12)])
+    bar = lambda g0, g1, y, h, c, n: grp(n, [grp("outer", s.low(g1, c, "block side nose tail")), grp("inner", s.low(g0, c, "block side nose tail"), mode="sub"), box("slab", [.5, y, 0], [2, h, 4.8], c, round=.0, mode="intersect"), box("ends", [.98, y, -.03], [.66, 1, 3.92], c, mode="sub", round=.12)])
     chrome = [grp("Bumpers", [bar(.020, .070, .420, .11, CHROME, "blade"), box("stay_f", [.36, .42, 2.25], [.06, .05, .16], CHROME), box("stay_r", [.36, .42, -2.30], [.06, .05, .16], CHROME)], mirror="x"),
               grp("Bezels", [grp("bezel", [cyl("o", [X, Y, zl-.004], .126, .060, CHROME, axis="z", round=.5), cyl("i", [X, Y, zl], .096, .3, CHROME, axis="z", mode="sub")]),
                              grp("grille_frame", [*gr(.018, CHROME), grp("in", gr(-.006, CHROME), mode="sub"), grp("shell", [*s.low(.016, CHROME, "nose"), {**s.low(-.05, CHROME, "nose")[0], "mode": "sub", "blend": 0}], mode="intersect")]),
-                             grp("grille_bars", [box("bar", [.0, .655, 0], [.028, .2, 6], CHROME, repeat=lin(9, 1, 1, .092, 0, 0)), box("mid", [0, .655, 0], [.90, .020, 6], CHROME), grp("shell", [*s.low(-.010, CHROME, "nose"), {**s.low(-.072, CHROME, "nose")[0], "mode": "sub", "blend": 0}], mode="intersect"), grp("in", gr(.004, CHROME), mode="intersect")])], mirror="x"),
-              rod("exhaust", (.12, .215, 1.0), (.12, .215, -1.75), .034, "#7d8286"), box("silencer", [.36, .225, -1.98], [.46, .11, .22], "#7d8286", round=.6), rod("link", (.12, .215, -1.75), (.34, .225, -1.98), .03, "#7d8286", round=1), rod("tip", (.46, .235, -1.98), (.46, .235, -2.40), .030, CHROME), rod("tip_bore", (.46, .235, -2.33), (.46, .235, -2.6), .020, BLK, mode="sub"),
-              rod("axle", (-.74, .325, -1.40), (.74, .325, -1.40), .038, GREY), ball("diff", [0, .325, -1.40], [.25, .23, .27], GREY), rod("axle_f", (-.74, .325, 1.45), (.74, .325, 1.45), .038, GREY), box("engine", [0, .32, 1.45], [.5, .25, .44], GREY, round=.3)]
+                             grp("grille_bars", [box("bar", [.0, .655, 0], [.028, .2, 4.8], CHROME, repeat=lin(9, 1, 1, .092, 0, 0)), box("mid", [0, .655, 0], [.90, .020, 4.8], CHROME), grp("shell", [*s.low(-.010, CHROME, "nose"), {**s.low(-.072, CHROME, "nose")[0], "mode": "sub", "blend": 0}], mode="intersect"), grp("in", gr(.004, CHROME), mode="intersect")])], mirror="x"),
+              rod("exhaust", (.12, .215, 1.0), (.12, .215, -1.75), .034, "#7d8286"), box("silencer", [.36, .225, -1.98], [.46, .11, .22], "#7d8286", round=.6), rod("link", (.12, .215, -1.75), (.34, .225, -1.98), .03, "#7d8286", round=1), rod("tip", (.46, .235, -1.98), (.46, .235, -2.40), .030, CHROME), rod("tip_bore", (.46, .235, -2.33), (.46, .235, -2.45), .020, BLK, mode="sub"),
+              rod("axle", (-.74, .325, -1.40), (.74, .325, -1.40), .038, GREY), ball("diff", [0, .325, -1.40], [.25, .23, .27], GREY), rod("axle_f", (-.74, .325, 1.45), (.74, .325, 1.45), .038, GREY), box("engine", [0, .32, 1.45], [.5, .25, .44], GREY, round=.3),
+              box("length", [0, .6, -.03], [2.6, 2, 4.86], CHROME, mode="intersect")]
     rubber = [grp("Rubber", [bar(.064, .084, .420, .035, BLK, "strip"), box("overrider_f", [.36, .425, s.nz(.36, .425)+.058], [.06, .16, .08], BLK, round=.6), box("overrider_r", [.36, .425, s.tz(.36, .425)-.058], [.06, .16, .08], BLK, round=.6)], mirror="x")]
     trim = [grp("Plates", [box("front", [0, .300, s.nz(0, .30)+.006], [.44, .095, .03], "#e8eaea", round=.2), box("rear", [0, .515, s.tz(0, .515)-.004], [.44, .09, .03], "#e8eaea", round=.2)]),
             grp("Wipers", [rod("arm", V(-.08, 0, 0)+s.pt(s.ws, .10, .012), V(-.46, 0, 0)+s.pt(s.ws, .17, -.040), .010, BLK, round=1), rod("arm2", V(.48, 0, 0)+s.pt(s.ws, .10, -.035), V(.10, 0, 0)+s.pt(s.ws, .17, .012), .010, BLK, round=1)]),
-            grp("Dash", [box("dash", [0, .83, .58], [1.28, .16, .24], GREY, round=.4), box("meter", [0, .95, .55], [.17, .09, .09], BLK, round=.3), rod("lever", (0, .32, .20), (0, .62, .14), .012, BLK), ball("knob", [0, .63, .138], .05, BLK)]),
+            grp("Dash", [box("dash", [0, .83, .58], [1.28, .16, .24], GREY, round=.4), box("face", [0, .83, .455], [1.1, .07, .03], CHROME, round=.3)]),
             grp("Steering", [cyl("o", [0, 0, 0], .195, .028, BLK, round=.8), cyl("i", [0, 0, 0], .167, .2, BLK, mode="sub", blend=.01), box("spoke", [0, 0, 0], [.35, .016, .03], BLK, round=.4), cyl("hub", [0, 0, 0], .05, .05, BLK, round=.4)], at=[.36, .87, .35], rotate=[-58, 0, 0]), rod("column", (.36, .87, .35), (.36, .80, .52), .03, BLK)]
     roof = [box("base", [0, 1.548, -.30], [.62, .045, .27], BLK, round=.3), box("lamp", [0, 1.625, -.30], [.54, .15, .20], CREAM, round=.35),
             box("end", [.25, 1.625, -.30], [.075, .165, .215], YEL, round=.3, mirror="x"), box("top_line", [0, 1.655, -.30], [.6, .012, .3], BLK, mode="seam", blend=.006)]
@@ -124,6 +125,7 @@ def taxi():
              "Seams: bonnet and spine, rear doors. Mirror: everything in x. Added: two-row checker band of inlaid squares, chrome bumpers and grille, blank roof lamp, mirrors, handles, fare meter, seats, five-part wheels with domed caps.")
     a, t, Ls = car_layers(s, steel, {"Rubber_bumper": rubber, "Plastic_lights": lights, "Plastic_trim": trim, "Steel_trim": chrome}, "", seats("#3d4148", "#2c3036", .30, (-.02, -.86), .35), about, ("steel", OFF))
     Ls.append(L("Plastic_roof_light", roof, .3))
+    t["layers"].pop("Steel_bogus", None)
     meta = json.loads((ROOT / "vehicles/props/vehicles/taxi/meta.json").read_text(encoding="utf-8"))["tags"]
     t.update({"is": "taxi", "aka": meta["aka"]})
     t["layers"]["Plastic_roof_light"] = {"material": "plastic"}

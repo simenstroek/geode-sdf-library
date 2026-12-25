@@ -264,7 +264,7 @@ def suitcase():
     pl = [grp("back_half", half("b", -1), blend=0), grp("front_half", half("f", 1))]
     # zip: a recessed dark tape between the halves and the row of teeth in it
     pl += [shell("zip_tape", .03, 0, DK, -.006, .052), shell("zip_teeth", .012, 0, DK_L, -.001, .056)]
-    pl += [box("tooth_cut", [0, y0+.06+.0115*i, 0], [W+.02, .0038, .014], DK, mode="seam", blend=.0016) for i in range(38)]
+    pl += [box("tooth_cut", [0, y0+.06+.0115*18.5, 0], [W+.02, .0038, .014], DK, mode="seam", blend=.0016, repeat=lin(1, 38, 1, 0, .0115, 0))]
     # ribs moulded into both faces
     for x in (-.126, -.064, 0, .064, .126):
         for s in (1, -1):
@@ -295,22 +295,23 @@ def suitcase():
     lk += [box("key", [.008, -.034, 0], [.008, .016, .022], MT_L, round=.4)]
     pl.append(grp("lock", lk, at=[W/2+.004, cy+.16, -.046]))
     # corner guards: the grown shell, only near each corner
-    for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
+    for i, (sx, sy) in enumerate(((1, 1), (1, -1))):
         pl.append(grp(f"guard{i}", [shell("cap", .196, 0, DK, .0035, .058),
                                     cyl("near", [sx*W/2, cy+sy*H/2, 0], .064, .5, DK, axis="z", mode="intersect"),
-                                    shell("keep_zip", .040, 0, DK, .02, .06) | {"mode": "sub"}]))
+                                    shell("keep_zip", .040, 0, DK, .02, .06) | {"mode": "sub"}], mirror="x"))
     # feet and four twin wheels
-    rb = []
-    for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
-        x, z = sx*.145, sz*.072
-        pl += [rrect(f"housing{i}", .074, .052, .016, z-.036, z+.036, DK, at=(x, y0+.005, 0), rd=.3),
-               cyl(f"swivel{i}", [x, y0-.024, z], .019, .022, MT, round=.25),
-               box(f"fork{i}", [x, .052, z+.004], [.014, .044, .034], DK, round=.35),
-               rod(f"axle{i}", (x-.027, .033, z+.012), (x+.027, .033, z+.012), .0065, MT, .4)]
-        for s in (1, -1):
-            wx = x+s*.0185
-            rb.append(grp(f"wheel{i}{s}", [cyl("tyre", [0, 0, 0], .033, .019, RB, axis="x", round=.45), cyl("dish", [s*.012, 0, 0], .021, .01, RB, axis="x", mode="sub")], at=P(wx, .033, z+.012)))
-            pl.append(grp(f"hub{i}{s}", [cyl("cap", [0, 0, 0], .018, .014, HUB, axis="x", round=.3), cyl("boss", [s*.008, 0, 0], .006, .006, MT_L, axis="x", round=.4)], at=P(wx+s*.001, .033, z+.012)))
+    x, z = .145, .072          # one corner, mirrored to all four
+    wh = [rrect("housing", .074, .052, .016, z-.036, z+.036, DK, at=(x, y0+.005, 0), rd=.3),
+          cyl("swivel", [x, y0-.024, z], .019, .022, MT, round=.25),
+          box("fork", [x, .052, z+.004], [.014, .044, .034], DK, round=.35),
+          rod("axle", (x-.027, .033, z+.012), (x+.027, .033, z+.012), .0065, MT, .4)]
+    tyres = []
+    for s_ in (1, -1):
+        wx = x+s_*.0185
+        tyres.append(grp(f"wheel{s_}", [cyl("tyre", [0, 0, 0], .033, .019, RB, axis="x", round=.45), cyl("dish", [s_*.012, 0, 0], .021, .01, RB, axis="x", mode="sub")], at=P(wx, .033, z+.012)))
+        wh.append(grp(f"hub{s_}", [cyl("cap", [0, 0, 0], .018, .014, HUB, axis="x", round=.3), cyl("boss", [s_*.008, 0, 0], .006, .006, MT_L, axis="x", round=.4)], at=P(wx+s_*.001, .033, z+.012)))
+    pl.append(grp("castors", wh, mirror="xz"))
+    rb = [grp("tyres", tyres, mirror="xz")]
     about = "Mass: a cabin trolley case in two moulded shells. Cut: recessed zip with teeth, stepped faces. Added: ribs, badge plate, zip pulls, telescopic handle in collars, top and side carry handles, combination lock, corner guards, four twin spinner wheels in housings."
     return about, old("suitcase"), [L("Plastic", pl, .32), L("Rubber", rb, .8)]
 
@@ -480,7 +481,7 @@ def fine(n, shapes, f, **k):
 # ================================================================= COFFEE MUG
 def mug_parts(RED, RED_L, IN, IN_D, CLAY, y0=0.0):
     """A thick-walled mug standing on y0, handle toward +x."""
-    k = [lathe("body", [0, y0+.052, 0], [[.028, -.052], [.0345, -.050], [.0345, -.045], [.0325, -.043], [.0398, -.037], [.0432, -.022], [.0438, .010], [.0425, .032], [.0432, .045], [.0446, .0505], [.0440, .052]], RED),
+    k = [lathe("body", [0, y0+.052, 0], [[.030, -.052], [.0362, -.050], [.0362, -.046], [.0352, -.044], [.0398, -.038], [.0432, -.022], [.0438, .010], [.0425, .032], [.0432, .045], [.0446, .0505], [.0440, .052]], RED),
          ring("rim_roll", .0455, .0379, .0072, CLAY, at=(0, y0+.1028, 0), rd=1),
          spl("handle", [(.040, y0+.088, 0, .0075), (.055, y0+.0915, 0, .0062), (.0685, y0+.081, 0, .0062), (.0715, y0+.060, 0, .0066), (.0655, y0+.041, 0, .0063),
                         (.053, y0+.029, 0, .0062), (.039, y0+.0255, 0, .0078)], RED, blend=.006),
@@ -505,7 +506,7 @@ def coffee_cup():
     CR, CR_D, IN, IN_D, TRIM = "#ece0c6", "#d8c7a4", "#5a3522", "#3d2316", "#b98a52"
     y0 = .0085
     saucer = [lathe("dish", [0, .009, 0], [[.040, -.009], [.046, -.0075], [.047, -.004], [.066, .000], [.0735, .0065], [.0745, .0085], [.0730, .0092]], CR),
-              lathe("well", [0, .0125, 0], [[0, -.0062], [.031, -.0062], [.034, -.0042], [.044, -.0040], [.064, -.0002], [.0725, .0060], [.074, .012]], CR, mode="sub"),
+              lathe("well", [0, .0125, 0], [[0, -.0063], [.031, -.0062], [.034, -.0042], [.044, -.0040], [.064, -.0002], [.0725, .0060], [.074, .012]], CR, mode="sub"),
               ring("edge", .0750, .0718, .0028, TRIM, at=(0, .0165, 0), rd=1),
               ring("seat", .0335, .0295, .0018, CR_D, at=(0, .0068, 0), rd=1),
               cyl("under", [0, 0, 0], .034, .006, CR_D, mode="sub", round=.3)]
@@ -515,7 +516,8 @@ def coffee_cup():
            lathe("inside", [0, y0+.044, 0], [[0, -.031], [.022, -.0295], [.0335, -.021], [.0390, -.007], [.0405, .012], [.0410, .030]], IN, mode="sub")]
     about = "Mass: a round-bellied cream cup on its saucer. Cut: hollow cup, saucer well, recessed feet. Added: glazed brown rims, a seat ring, a handle flowing into the wall."
     k = [grp("saucer", saucer), grp("cup", cup, blend=0)]
-    return about, mug_tags(y0+.067), [L("Ceramic", [fine("set", k, 8)], .18)]
+    g = fine("set", k, 8); g["size"] = .92/8
+    return about, mug_tags((y0+.067)*.92), [L("Ceramic", [g], .18)]
 
 # ================================================================== NEWSPAPER
 @design("newspaper", "c02")
@@ -581,46 +583,46 @@ def newspaper():
             ink += [bar(f"cross{i}", x0, x0+w3*.8, .064, .0065, INK)]+column(f"col{i}", x0, x0+w3, .076, .114, 10+i)
     ink += [bar("divider", a-.0055, a-.0045, -.006, .110, PALE)]
     k += ink
-    # the top right corner lifts: cut it off the top sheet and lay it back curling up
-    cx, cz = W/2, -D/2+.010
-    k.append(box("corner_cut", [cx, top, cz], [.070, .013, .070], PAPER_D, rotate=[0, 45, 0], mode="sub"))
-    curl = []
-    zz, yy, seg = 0.0, 0.0, .0125
-    for i, ang in enumerate((8, 22, 40, 60)):
-        half = .045*(1-(i+.4)/4.6)
-        curl.append(box(f"curl{i}", [0, yy+seg*sn(ang)/2, zz+seg*cs(ang)/2], [2*half, .0032, seg+.003], PAPER_L, rotate=[r4(-ang), 0, 0], round=.3))
-        zz += seg*cs(ang); yy += seg*sn(ang)
-    a0 = .046
-    k.append(grp("corner_curl", curl, at=[r4(cx-a0*.60), r4(top), r4(cz+a0*.60)], rotate=[0, 135, 0]))
-    about = "Mass: a newspaper folded once: seven sheets with their edges stepped unevenly and a soft rounded spine along the front. Cut: leaf lines in the fold, a lifted corner. Added: masthead bar, rules, headlines, a picture with hills and sun, columns of raised grey lines."
+    # the back edge of the top sheet curls up and over
+    z0, Rc, ta = -D/2+.040, .030, 62
+    yc = top-th/2+Rc
+    def arc(n, x0, x1, deg, col):
+        return grp(n, [cyl("o", [(x0+x1)/2, yc, z0], Rc+th/2, x1-x0, col, axis="x"), cyl("i", [(x0+x1)/2, yc, z0], Rc-th/2, 1, col, axis="x", mode="sub"),
+                       box("part", [(x0+x1)/2, yc-Rc-.0, z0-Rc*sn(deg)/2], [1, 2*(Rc*(1-cs(deg))+th*.8), Rc*sn(deg)], col, mode="intersect")])
+    k.append(box("trim_back", [0, top, z0-.05], [.6, th+.0014, .10], PAPER_D, mode="sub"))
+    k += [arc("curl", -W/2+.008, .06, 45, PAPER_L), arc("curl_corner", .055, W/2-.008, ta, PAPER_L)]
+    about = "Mass: a newspaper folded once: seven sheets with their edges stepped unevenly and a soft rounded spine along the front. Cut: leaf lines in the fold. Added: the top sheet's back edge curling up, masthead bar, rules, headlines, a picture with hills and sun, columns of raised grey lines."
     return about, old("newspaper"), [L("Paper", [grp("paper", k, at=[0, 0, -.004])], .92)]
 
 # ==================================================================== PUMPKIN
 @design("pumpkin", "c02")
 def pumpkin():
-    OR, OR2, OR3, GR, ST, ST_D, ST_L = "#e8761a", "#f0851f", "#de6c14", "#b5520e", "#8d7a48", "#66572f", "#b3a06a"
+    OR, OR2, OR3, GR, ST, ST_D, ST_L = "#ff8a1e", "#ff9728", "#f57d18", "#e26c10", "#8d7a48", "#66572f", "#b3a06a"
     rnd = random.Random(11)
-    n = 13
-    widths = [rnd.uniform(.82, 1.18) for _ in range(n)]
-    tot = sum(widths); edges = [0]
-    for w in widths: edges.append(edges[-1]+360*w/tot)
-    k = [ball("core", [0, .112, 0], [.215, .190, .215], GR)]
+    PROF = [(.040, .000), (.085, .004), (.122, .024), (.146, .062), (.154, .108), (.147, .156), (.122, .196), (.085, .220), (.045, .228), (.014, .2285)]
+    k = [lathe("body", [0, .114, 0], [[0, -.1145]]+[[r, r4(y-.114)] for r, y in PROF]+[[0, .116]], OR),
+         # it has grown a little to one side
+         ball("cheek", [.020, .112, .012], [.270, .200, .272], OR2, blend=.02), ball("shoulder", [-.022, .130, -.016], [.262, .180, .258], OR3, blend=.02)]
+    n = 15
+    widths = [rnd.uniform(.8, 1.22) for _ in range(n)]
+    tot = sum(widths); a = 9.0
     for i in range(n):
-        a = (edges[i]+edges[i+1])/2; span = edges[i+1]-edges[i]
-        deep = .174+rnd.uniform(-.006, .006); tall = .222+rnd.uniform(-.012, .012); off = .062+rnd.uniform(-.003, .004)
-        wide = 2*(off+.035)*sn(span/2)*1.20
-        k.append(grp(f"rib{i}", [ball("lobe", [0, .115+rnd.uniform(-.004, .004), off], [r4(wide), r4(tall), r4(deep)], (OR, OR2, OR, OR3)[i % 4])],
-                     rotate=[0, r4(a), 0], blend=.0035))
-    # the grooves run down from the sunken top: a thin cut along every other join
-    for i in range(n):
-        a = edges[i]
+        a += 360*widths[i]/tot
+        lean = rnd.uniform(-3, 3); depth = rnd.uniform(.0046, .0070); rr = .013
         pts = []
-        for r, y, t in ((.030, .206, .0035), (.085, .202, .006), (.128, .170, .0062), (.147, .118, .0060), (.132, .062, .0055), (.090, .022, .0045)):
-            pts.append((r*sn(a), y, r*cs(a), t))
-        k.append(spl(f"groove{i}", pts, GR, mode="sub", blend=.006))
-    k += [ball("top_dimple", [0, .243, 0], [.095, .070, .095], GR, mode="sub", blend=.022),
-          box("flat_foot", [0, -.049, 0], [.5, .1, .5], GR, mode="sub", blend=.006)]
-    body = fine("fruit", k, 4)
+        for j, (r, y) in enumerate(PROF[:]+[(.004, .222)]):
+            u = PROF[min(j+1, len(PROF)-1)]; v = PROF[min(max(j-1, 0), len(PROF)-1)]
+            dr, dy = u[0]-v[0], u[1]-v[1]; l = math.hypot(dr, dy) or 1
+            nr, ny = dy/l, -dr/l
+            swell = .007*max(0, sn(a-20))*(1 if .06 < y < .18 else 0)           # out to the fuller side
+            d = depth*(1 if .05 < y < .20 else .75)
+            q, qy = r+swell+nr*(rr-d), y+ny*(rr-d)
+            aa = a+lean*sn(180*y/.23)
+            pts.append((q*sn(aa), qy, q*cs(aa), rr))
+        k.append(spl(f"groove{i}", pts, GR, mode="sub", blend=.014))
+    k += [ball("top_dimple", [0, .240, 0], [.086, .052, .086], GR, mode="sub", blend=.02)]
+    body = fine("fruit", k, 4); body["size"] = .93/4
+    stalk_size = .93/4
     # the stalk: five sided, twisting and bent over, its ridges running out onto the shoulders
     path = [(0, .178, 0, .030), (.002, .205, 0, .0205), (.006, .228, -.002, .0165), (.015, .250, -.003, .0145), (.028, .268, -.004, .0135), (.043, .280, -.004, .0130)]
     stem = []
@@ -632,14 +634,14 @@ def pumpkin():
         stem.append(spl(f"ridge{j}", [(.0135*sn(a+45), .222, .0135*cs(a+45), .0048), (.020*sn(a+22), .200, .020*cs(a+22), .0058), (.034*sn(a), .1885, .034*cs(a), .0050), (.050*sn(a-6), .1835, .050*cs(a-6), .0025)], ST_D, blend=.004))
     stem.append(grp("cut_end", [cyl("face", [0, 0, 0], .0122, .007, ST_L, round=.35)], at=[.046, .2825, -.004], rotate=[0, 0, -52]))
     about = "Mass: a flattened pumpkin of thirteen uneven ribs round a core. Cut: grooves running from the sunken top to the foot, a flat seat. Added: a twisted five sided stalk, bent over, flaring into five root ridges, with a pale cut end."
-    return about, old("pumpkin"), [L("Vegetable", [body], .42), L("Wood_stem", [fine("stalk", stem, 4)], .8)]
+    return about, old("pumpkin"), [L("Vegetable", [body], .42), L("Wood_stem", [fine("stalk", stem, 4) | {"size": stalk_size}], .8)]
 
 # ====================================================================== LEMON
 @design("lemon", "c02")
 def lemon():
-    Y, Y_D, Y_L, GR, BR = "#f7d21e", "#edc113", "#fbdc36", "#7d9a2c", "#8a6a28"
+    Y, Y_D, Y_L, GR, BR = "#ffdc22", "#fdd81f", "#ffe43c", "#7d9a2c", "#8a6a28"
     ay = .0305                       # height of the axis; z is along the fruit, the nipple at +z
-    prof = [(-.0425, .0065), (-.0405, .0140), (-.035, .0222), (-.024, .0284), (-.010, .0311), (.004, .0308), (.018, .0276), (.028, .0222), (.0352, .0150), (.0392, .0100)]
+    prof = [(-.0425, .0065), (-.0405, .0128), (-.035, .0205), (-.024, .0276), (-.010, .0311), (.004, .0308), (.018, .0262), (.028, .0196), (.0352, .0128), (.0392, .0092)]
     body = lathe("rind", [0, 0, 0], [[r4(r), r4(z)] for z, r in prof], Y)
     k = [grp("core", [body], at=[0, ay, 0], rotate=[90, 0, 0]),
          ball("shoulder", [.0030, ay+.0026, -.010], [.058, .057, .062], Y, blend=.008),      # one side fuller than the other
@@ -655,15 +657,15 @@ def lemon():
         for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
             if z0 <= z <= z1: return r0+(r1-r0)*(z-z0)/(z1-z0)
     rnd = random.Random(5)
-    N = 112
+    N = 118
     for i in range(N):
         z = -.0355+.069*(i+.5)/N+rnd.uniform(-.0012, .0012)
         a = i*137.508+rnd.uniform(-12, 12)
-        d = rnd.uniform(.0021, .0034)
+        d = rnd.uniform(.0019, .0030)
         r = surf(z)
         slope = (surf(min(.039, z+.002))-surf(max(-.042, z-.002)))/.004
         nl = math.hypot(1, slope); nr, nz = 1/nl, -slope/nl
-        out = d/2-rnd.uniform(.00040, .00065)          # how far the little ball stays outside: a shallow pit
+        out = d/2-rnd.uniform(.00016, .00030)          # how far the little ball stays outside: a shallow pit
         rr, zz = r+nr*out, z+nz*out
         sx = (.0030 if sn(a) > 0 else .0) * max(0, sn(a))*0.3
         k.append(ball(f"pit{i}", P(rr*sn(a)+sx, ay+rr*cs(a), zz), [r4(d)]*3, Y_D, mode="sub", blend=.0008))
@@ -721,7 +723,7 @@ def planet():
 # ==================================================================== ICICLES
 @design("icicles", "c02")
 def icicles():
-    ICE, ICE_L, ICE_D, SNOW, SNOW_D = "#b5def4", "#d6effc", "#93c8e8", "#f6f9fd", "#dde8f4"
+    ICE, ICE_L, ICE_D, SNOW, SNOW_D = "#cdebfc", "#e4f5ff", "#b0dbf5", "#f6f9fd", "#dde8f4"
     top = .93
     rnd = random.Random(21)
     k = []
