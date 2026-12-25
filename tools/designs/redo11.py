@@ -17,6 +17,7 @@ def find(shapes, name):
         if "children" in s:
             q = find(s["children"], name)
             if q: return q
+def rod_(n, a, b, r, c): return {"name": n, "brush": "cylinder", "from": list(a), "to": list(b), "radius": r, "color": c, "round": 1, "blend": 0}
 def layer(spec, n): return next(l for l in spec["layers"] if l["name"] == n)
 
 # ====================================================================== repair: paint can
@@ -69,7 +70,7 @@ from redo01 import Classic, hs, rod, V, car_layers, seats, SDF, hard, BLK, GREY,
 YEL, CREAM = "#f4b512", "#f6f0dc"
 class Cab(Classic):
     def sculpt(s):
-        def skin(n, c): return [*s.low(.005, c, "block side shoulder"), {**s.low(-.014, c, "block side shoulder")[0], "mode": "sub", "blend": 0}]
+        def skin(n, c): return [grp("outer", s.low(.006, c, "block side shoulder nose tail")), grp("inner", s.low(-.014, c, "block side shoulder nose tail"), mode="sub")]
         def band(n, c, y, off):
             sq = .085
             cells = grp("cells", [grp("row", [box("sq", [.9, y, off], [.5, .075, sq], c)], repeat=lin(1, 1, 24, 0, 0, 2*sq))])
@@ -130,6 +131,364 @@ def taxi():
     t.update({"is": "taxi", "aka": meta["aka"]})
     t["layers"]["Plastic_roof_light"] = {"material": "plastic"}
     return about, t, Ls
+
+# ====================================================================== SKYSCRAPER
+CN, CN_D, CN_L, GLS, GLS_D = "#d9d4c8", "#a9a497", "#ece8de", "#4d7ca6", "#39607f"
+def bx(n, x0, x1, y0, y1, z0, z1, c, **k): return box(n, [round((x0+x1)/2, 4), round((y0+y1)/2, 4), round((z0+z1)/2, 4)], [round(x1-x0, 4), round(y1-y0, 4), round(z1-z0, 4)], c, **k)
+@design("everyday/architecture/buildings/skyscraper", "c02")
+def skyscraper():
+    con, gls, dl, dr = [], [], [], []
+    FH = .92
+    def tier(n, cx, cz, w, d, y0, floors, nx, nz, corner=.26, cap=True, fh=FH):
+        """A block of glass behind floor bands and slim mullions, standing on y0; returns its top."""
+        h = floors*fh; y1 = y0+h; hw, hd = w/2, d/2
+        gls.append(bx(n+"_glass", cx-hw+.09, cx+hw-.09, y0, y1, cz-hd+.09, cz+hd-.09, GLS))
+        k = [grp("bands", [bx("band", -hw, hw, -.07, .07, -hd, hd, CN)], at=[cx, y0+h/2+fh/2 - .0, cz], repeat=lin(1, floors, 1, 0, fh, 0))]
+        k[0]["at"] = [cx, round(y0+(floors+1)*fh/2, 4), cz]
+        sx, sz = (w-corner)/nx, (d-corner)/nz
+        if nx > 1: k.append(grp("mull_fb", [bx("m", -.04, .04, -h/2, h/2, hd-.12, hd+.035, CN_L, mirror="z")], at=[cx, y0+h/2, cz], repeat=lin(nx-1, 1, 1, sx, 0, 0)))
+        if nz > 1: k.append(grp("mull_side", [bx("m", hw-.12, hw+.035, -h/2, h/2, -.04, .04, CN_L, mirror="x")], at=[cx, y0+h/2, cz], repeat=lin(1, 1, nz-1, 0, 0, sz)))
+        k.append(grp("piers", [bx("p", hw-corner+.07, hw+.07, -h/2, h/2, hd-corner+.07, hd+.07, CN, mirror="xz", round=.08)], at=[cx, y0+h/2, cz]))
+        if cap:
+            k.append(grp("parapet", [bx("o", -hw-.13, hw+.13, 0, .34, -hd-.13, hd+.13, CN_L), bx("lip", -hw-.19, hw+.19, .28, .38, -hd-.19, hd+.19, CN),
+                                     bx("i", -hw+.14, hw-.14, .14, .6, -hd+.14, hd-.14, CN_D, mode="sub")], at=[cx, y1-.02, cz]))
+        con.extend(k)
+        return y1+.12
+    # ---- podium: two tall storeys of glass between broad piers
+    PW, PD = 4.3, 3.75
+    con.append(bx("step", -PW-.35, PW+.35, 0, .14, -PD-.35, PD+.35, CN_D))
+    con.append(bx("plinth", -PW-.08, PW+.08, .1, .34, -PD-.08, PD+.08, CN_D))
+    gls.append(bx("lobby", -PW+.2, PW-.2, .3, 2.85, -PD+.2, PD-.2, GLS_D))
+    con.append(grp("piers_front", [bx("p", -.19, .19, .3, 2.75, -.22, .08, CN, round=.06)], at=[0, 0, PD], repeat=lin(6, 1, 1, (2*PW-.38)/5, 0, 0)))
+    con.append(grp("piers_back", [bx("p", -.19, .19, .3, 2.75, -.08, .22, CN, round=.06)], at=[0, 0, -PD], repeat=lin(6, 1, 1, (2*PW-.38)/5, 0, 0)))
+    con.append(grp("piers_side", [bx("p", -.22, .08, .3, 2.75, -.19, .19, CN, mirror="x", round=.06)], at=[0, 0, 0], repeat=lin(1, 1, 3, 0, 0, (2*PD-.38)/4)))
+    con[-1]["children"][0]["at"] = [PW-.07, 1.525, 0]
+    con.append(grp("thin_mull", [bx("m", -.035, .035, .3, 2.75, PD-.21, PD-.13, CN_L, mirror="z")], repeat=lin(10, 1, 1, (2*PW-.38)/10, 0, 0)))
+    con.append(bx("transom", -PW+.1, PW-.1, 2.18, 2.28, -PD+.13, PD-.13, CN_L))
+    con.append(bx("frieze", -PW, PW, 2.72, 3.12, -PD, PD, CN_L, round=.03))
+    con.append(bx("frieze_line", -PW-.04, PW+.04, 2.82, 2.9, -PD-.04, PD+.04, CN_D))
+    con.append(bx("cornice", -PW-.18, PW+.18, 3.1, 3.3, -PD-.18, PD+.18, CN, round=.1))
+    con.append(grp("roofwall", [bx("o", -PW, PW, 3.28, 3.62, -PD, PD, CN_L), bx("i", -PW+.2, PW-.2, 3.34, 3.9, -PD+.2, PD-.2, CN_D, mode="sub")]))
+    con.append(grp("vents", [bx("v", -.34, .34, 3.3, 3.62, -.26, .26, CN_D, round=.12), bx("slot", -.26, .26, 3.56, 3.7, -.03, .03, "#6e6a62", mode="sub")], at=[3.55, 0, -2.2], mirror="x"))
+    # doorway
+    DW, DH, fz = .92, 2.0, PD-.05
+    hole = lambda c: bx("doorway", -DW-.03, DW+.03, .34, .34+DH+.04, PD-.5, PD+.5, c, mode="sub")
+    con.append(hole(CN_D)); gls.append(hole(GLS_D))
+    gls.append(bx("lobby_back", -DW-.05, DW+.05, .32, 2.45, PD-.62, PD-.46, "#2c4a63"))
+    con.append(grp("door_case", [bx("jamb", DW+.01, DW+.17, .14, .34+DH+.14, PD-.3, PD+.14, CN_L, mirror="x", round=.1), bx("head", -DW-.17, DW+.17, .34+DH+.02, .34+DH+.2, PD-.3, PD+.14, CN_L, round=.1),
+                                 bx("sill", -DW-.2, DW+.2, .12, .36, PD-.6, PD+.22, CN)]))
+    con.append(grp("canopy", [bx("slab", -1.55, 1.55, 2.5, 2.66, PD-.1, PD+.72, CN, round=.14), bx("edge", -1.62, 1.62, 2.56, 2.62, PD-.1, PD+.79, CN_D)]))
+    con.append(bx("steps1", -1.5, 1.5, 0, .24, PD+.2, PD+.6, CN_D))
+    for sg, lay in ((1, dl), (-1, dr)):
+        s = -sg      # door_left hinges at -x
+        x0, x1 = sorted((s*.012, s*DW))
+        lay.append(grp("leaf", [bx("pane", x0, x1, .37, .34+DH, fz-.045, fz+.005, GLS),
+                                bx("stile_o", *sorted((s*(DW-.09), s*DW)), .37, .34+DH, fz-.06, fz+.035, "#263b4d"), bx("stile_i", *sorted((s*.012, s*.085)), .37, .34+DH, fz-.06, fz+.035, "#263b4d"),
+                                bx("rail_b", x0, x1, .37, .53, fz-.06, fz+.035, "#263b4d"), bx("rail_t", x0, x1, .34+DH-.1, .34+DH, fz-.06, fz+.035, "#263b4d"),
+                                rod_("pull", (s*.17, .95, fz+.09), (s*.17, 1.55, fz+.09), .028, CN_L), bx("foot1", *sorted((s*.145, s*.195)), 1.0, 1.05, fz, fz+.1, CN_L), bx("foot2", *sorted((s*.145, s*.195)), 1.45, 1.5, fz, fz+.1, CN_L)]))
+    # ---- the tower: shaft, then setbacks; a raised central bay runs up every face
+    y = 3.3
+    a = tier("shaft", 0, 0, 5.3, 4.6, y, 8, 8, 7)
+    tier("bay_f", 0, 2.5, 2.6, .7, y, 10, 4, 1, corner=.2)
+    tier("bay_b", 0, -2.5, 2.6, .7, y, 10, 4, 1, corner=.2)
+    tier("bay_l", 2.85, 0, .7, 2.3, y, 10, 1, 3, corner=.2)
+    tier("bay_r", -2.85, 0, .7, 2.3, y, 10, 1, 3, corner=.2)
+    b = tier("upper", 0, 0, 4.0, 3.5, a, 4, 6, 5)
+    c = tier("top", 0, 0, 2.8, 2.5, b, 2, 4, 4)
+    con.extend([bx("crown1", -1.05, 1.05, c-.1, c+.45, -.95, .95, CN_L, round=.04), bx("crown1_cap", -1.14, 1.14, c+.4, c+.52, -1.04, 1.04, CN),
+                grp("crown_slots", [bx("s", -.06, .06, -.14, .14, .9, 1.1, "#6e6a62", mirror="z")], at=[0, c+.19, 0], mode="sub", repeat=lin(5, 1, 1, .34, 0, 0)),
+                bx("crown2", -.68, .68, c+.5, c+.98, -.6, .6, CN_L, round=.04), bx("crown2_cap", -.76, .76, c+.94, c+1.06, -.68, .68, CN),
+                lathe("cone", [0, c+1.3, 0], [[.46, -.26], [.3, -.02], [.17, .24], [.14, .3]], CN_D),
+                cyl("mast", [0, c+2.25, 0], .11, 1.5, CN_D), cyl("collar1", [0, c+1.95, 0], .2, .09, CN_L, round=.3), cyl("collar2", [0, c+2.55, 0], .16, .08, CN_L, round=.3),
+                cyl("needle", [0, c+3.45, 0], .07, 1.0, CN_L, round=.5), ball("tip", [0, c+3.0, 0], .24, "#c5473c")])
+    parts = {"door_left": {"layers": ["Clear_glass_door_left"], "joint": "hinge", "pivot": [-DW, .34, fz], "axis": [0, 1, 0]},
+             "door_right": {"layers": ["Clear_glass_door_right"], "joint": "hinge", "pivot": [DW, .34, fz], "axis": [0, 1, 0]}}
+    tg = json.loads((ROOT / "everyday/architecture/buildings/skyscraper/meta.json").read_text(encoding="utf-8"))["tags"]
+    tg["parts"] = parts
+    about = "Mass: a podium, a glass shaft and two setbacks, a raised glass bay up each face, a stepped crown and a mast. Cut: doorway, hollow parapets, crown slots. Repeats: floor bands, mullions, podium piers. Added: entrance with canopy, step, two hinged glass doors, roof vents."
+    return about, tg, [L("Concrete", con, .8), L("Clear_glass_windows", gls, .12), L("Clear_glass_door_left", dl, .1), L("Clear_glass_door_right", dr, .1)]
+
+# ====================================================================== JAIL
+BR, BR_D, MORTAR = "#a2584a", "#8c4a3f", "#c8b3a2"
+ST, ST_L, ST_D = "#cfc7b6", "#e2dccd", "#a39a89"
+IR, IR_L, DK = "#33373d", "#575d66", "#241e1d"
+@design("everyday/architecture/buildings/jail", "c02")
+def jail():
+    stone, iron, gate = [], [], []
+    X, Z, T, H = 4.45, 3.55, .42, 2.55          # outer half sizes, wall thickness, wall height
+    BZ = -1.15                                   # front face of the cell block
+    BH = 3.75
+    def joints(n, axis, face, u0, u1, y0, y1, sign):
+        """Brick courses cut into the face at coordinate `face` of the wall (axis "z": face looks along z)."""
+        ch, bw = .25, .56; rows = int((y1-y0)/ch)
+        def b(nm, u, y, su, sy):
+            at = [u, y, face] if axis == "z" else [face, y, u]; sz = [su, sy, .05] if axis == "z" else [.05, sy, su]
+            return box(nm, [round(q, 4) for q in at], [round(q, 4) for q in sz], MORTAR)
+        def rep(nm, kid, cnt, step, ax):
+            lin_ = lin(1, cnt, 1, 0, step, 0) if ax == "y" else (lin(cnt, 1, 1, step, 0, 0) if ax == "x" else lin(1, 1, cnt, 0, 0, step))
+            return grp(nm, [kid], repeat=lin_)
+        uax = "x" if axis == "z" else "z"
+        um, ul = (u0+u1)/2, u1-u0
+        kids = [rep("beds", b("bed", um, y0+rows*ch/2, ul, .028), rows-1, ch, "y")] if rows > 2 else []
+        n_u = max(1, int(ul/bw)-1)
+        for k, off in enumerate((-.14, .14)):
+            r2 = (rows+1-k)//2
+            yc = y0 + ch*(k+.5) + ch*(r2-1)
+            row = rep("col", b("head", um+off, y0+ch*(k+.5)+ch*(r2-1), .028, ch), n_u, bw, uax)
+            kids.append(rep(f"heads{k}", row, r2, 2*ch, "y"))
+        return grp(n, kids, mode="sub")
+    def wall(n, x0, x1, z0, z1, y1=H, faces=()):
+        k = [bx("mass", x0, x1, 0, y1, z0, z1, BR)]
+        for i, (axis, face, u0, u1) in enumerate(faces): k.append(joints(f"joints{i}", axis, face, u0, u1, .5, y1-.02, 1))
+        stone.append(grp(n, k))
+        stone.append(grp(n+"_base", [bx("plinth", x0-.07, x1+.07, 0, .5, z0-.07, z1+.07, ST_D, round=.03), bx("cap", x0-.1, x1+.1, .42, .52, z0-.1, z1+.1, ST)]))
+    def coping(n, x0, x1, z0, z1, y=H):
+        stone.append(bx(n, x0-.09, x1+.09, y-.02, y+.17, z0-.09, z1+.09, ST_L, round=.12))
+    def spikes(n, x0, x1, z0, z1, y=H+.17):
+        """A row of pointed bars with two rails along the longer side."""
+        along_x = (x1-x0) > (z1-z0); L_ = (x1-x0) if along_x else (z1-z0); cnt = max(2, int(L_/.24))
+        cx, cz = (x0+x1)/2, (z0+z1)/2
+        bar = grp("bar", [cyl("shaft", [0, .23, 0], .028, .5, IR), lathe("tip", [0, .52, 0], [[.05, -.04], [.055, -.015], [.0, .11]], IR_L)])
+        iron.append(grp(n, [grp("row", [bar], at=[cx, y-.02, cz], repeat=lin(cnt, 1, 1, L_/cnt, 0, 0) if along_x else lin(1, 1, cnt, 0, 0, L_/cnt))]))
+        iron.append(bx(n+"_rail", x0 if along_x else cx-.022, x1 if along_x else cx+.022, y+.33, y+.38, cz-.022 if along_x else z0, cz+.022 if along_x else z1, IR))
+    def window(axis, face, sign, u, y, w=.62, h=.78, depth=.3):
+        """Barred window let into the wall whose face is at `face`, looking towards sign along `axis`."""
+        def place(nm, du0, du1, y0, y1, d0, d1, c, **k):   # d: distance behind the face (negative: proud)
+            a, b_ = sorted((face - sign*d0, face - sign*d1))
+            return bx(nm, u+du0, u+du1, y0, y1, a, b_, c, **k) if axis == "z" else bx(nm, a, b_, y0, y1, u+du0, u+du1, c, **k)
+        stone.append(place("hole", -w/2, w/2, y, y+h, -.2, depth, DK, mode="sub"))
+        stone.append(place("sill", -w/2-.1, w/2+.1, y-.14, y+.0, -.11, .12, ST_L, round=.12))
+        stone.append(place("lintel", -w/2-.1, w/2+.1, y+h, y+h+.17, -.05, .1, ST, round=.08))
+        stone.append(place("key", -.07, .07, y+h-.01, y+h+.2, -.08, .1, ST_L, round=.08))
+        for i in (-1, 0, 1):
+            iron.append(place("bar", i*w/4-.028, i*w/4+.028, y-.04, y+h+.04, .08, .135, IR_L, round=.5))
+        iron.append(place("cross", -w/2-.04, w/2+.04, y+h*.5-.025, y+h*.5+.025, .09, .125, IR_L, round=.3))
+    # ---- cell block along the back
+    stone.append(grp("block", [bx("mass", -X, X, 0, BH, -Z, BZ, BR),
+                               joints("jf", "z", BZ, -X, X, .5, BH-.02, 1), joints("jb", "z", -Z, -X, X, .5, BH-.02, -1),
+                               joints("jl", "x", -X, -Z, BZ, .5, BH-.02, -1), joints("jr", "x", X, -Z, BZ, .5, BH-.02, 1),
+                               ]))
+    stone.append(bx("block_plinth", -X-.07, X+.07, 0, .5, -Z-.07, BZ+.07, ST_D, round=.03))
+    stone.append(bx("block_plinth_cap", -X-.1, X+.1, .42, .52, -Z-.1, BZ+.1, ST))
+    stone.append(bx("block_band", -X-.06, X+.06, 2.02, 2.18, -Z-.06, BZ+.06, ST, round=.08))
+    stone.append(grp("parapet", [bx("o", -X-.1, X+.1, BH-.04, BH+.3, -Z-.1, BZ+.1, ST_L, round=.04), bx("i", -X+.28, X-.28, BH+.08, BH+.6, -Z+.28, BZ-.28, ST_D, mode="sub")]))
+    stone.append(grp("vents", [bx("stack", -.3, .3, BH, BH+.72, -2.7, -2.1, BR), bx("cap", -.38, .38, BH+.66, BH+.82, -2.78, -2.02, ST), bx("slot", -.18, .18, BH+.36, BH+.52, -2.9, -1.9, DK, mode="sub")], at=[2.3, 0, 0], mirror="x"))
+    for u in (-3.35, -2.15, -.95, .25, 1.45, 2.65):
+        window("z", BZ, 1, u, 2.55, .56, .7)
+        if abs(u+.95) > .1: window("z", BZ, 1, u, .95, .56, .7)
+    for u in (-3.2, -1.6, 0, 1.6, 3.2):
+        for y in (.95, 2.55): window("z", -Z, -1, u, y)
+    for sg in (-1, 1):
+        for y in (.95, 2.55): window("x", sg*X, sg, -2.35, y)
+    # yard door of the block
+    stone.append(bx("door_frame", -1.55, -.35, 0, 1.92, BZ-.1, BZ+.09, ST, round=.05))
+    stone.append(bx("door_recess", -1.38, -.52, .08, 1.74, BZ-.14, BZ+.3, DK, mode="sub"))
+    iron.append(bx("cell_door", -1.42, -.48, .06, 1.78, BZ-.16, BZ-.1, IR_L, round=.05))
+    iron.append(grp("straps", [bx("s", -1.42, -.48, -.04, .04, BZ-.13, BZ-.07, IR)], at=[0, .9, 0], repeat=lin(1, 3, 1, 0, .55, 0)))
+    iron.append(ball("knob", [-.62, .95, BZ-.07], .09, IR))
+    # ---- side walls and front wall
+    TX0 = X-1.75                      # the watchtower takes the right front corner
+    wall("left", -X, -X+T, BZ, Z, faces=(("x", -X, BZ, Z), ("x", -X+T, BZ, Z)))
+    wall("right", X-T, X, BZ, Z-1.5, faces=(("x", X, BZ, Z-1.6), ("x", X-T, BZ, Z-1.6)))
+    coping("cope_l", -X, -X+T, BZ, Z); coping("cope_r", X-T, X, BZ, Z-1.7)
+    GX0, GX1, GH = -2.25, -.25, 2.35
+    wall("front_a", -X, GX0, Z-T, Z, faces=(("z", Z, -X, GX0), ("z", Z-T, -X+T, GX0)))
+    wall("front_b", GX1, TX0+.1, Z-T, Z, faces=(("z", Z, GX1, TX0), ("z", Z-T, GX1, TX0)))
+    coping("cope_fa", -X, GX0-.1, Z-T, Z); coping("cope_fb", GX1+.1, TX0, Z-T, Z)
+    spikes("spk_fa", -X+.1, GX0-.45, Z-T/2-.02, Z-T/2+.02); spikes("spk_fb", GX1+.45, TX0-.1, Z-T/2-.02, Z-T/2+.02)
+    spikes("spk_l", -X+T/2-.02, -X+T/2+.02, BZ+.15, Z-.45); spikes("spk_r", X-T/2-.02, X-T/2+.02, BZ+.15, Z-1.85)
+    for x in (GX0-.2, GX1+.2):
+        stone.append(grp("gate_pier", [bx("shaft", -.27, .27, 0, 3.0, -.3, .3, BR), bx("base", -.34, .34, 0, .52, -.37, .37, ST_D, round=.04),
+                                       grp("bands", [bx("b", -.3, .3, -.08, .08, -.33, .33, ST)], at=[0, 1.55, 0], repeat=lin(1, 3, 1, 0, .6, 0)),
+                                       bx("cap", -.38, .38, 2.96, 3.16, -.41, .41, ST_L, round=.14), lathe("point", [0, 3.3, 0], [[.3, -.16], [.14, .0], [.0, .14]], ST)], at=[x, 0, Z-T/2]))
+    # corner pier at the front left, buttresses
+    stone.append(grp("corner", [bx("shaft", -.3, .3, 0, 2.86, -.3, .3, BR), bx("base", -.37, .37, 0, .52, -.37, .37, ST_D, round=.04), bx("cap", -.4, .4, 2.82, 3.02, -.4, .4, ST_L, round=.14),
+                                lathe("point", [0, 3.16, 0], [[.32, -.16], [.15, .0], [.0, .14]], ST)], at=[-X+.21, 0, Z-.21]))
+    butt = lambda n, at, ry: grp(n, [bx("body", -.2, .2, 0, 1.75, 0, .26, BR), bx("base", -.26, .26, 0, .5, 0, .33, ST_D, round=.04), bx("top", -.24, .24, 1.7, 2.12, -.02, .3, ST, round=.04),
+                                     box("slope", [0, 2.12, .32], [.7, .5, .5], ST, rotate=[45, 0, 0], mode="sub")], at=at, rotate=[0, ry, 0])
+    stone += [butt("b1", [-3.3, 0, Z-.03], 0), butt("b2", [1.15, 0, Z-.03], 0), butt("b3", [-X+.03, 0, 1.2], -90), butt("b4", [X-.03, 0, .5], 90)]
+    # ---- the gate: stone threshold, arch bar, one leaf of real bars
+    stone.append(bx("threshold", GX0, GX1, 0, .08, Z-.55, Z+.2, ST_D))
+    iron.append(bx("head_bar", GX0-.05, GX1+.05, GH+.14, GH+.24, Z-T/2-.05, Z-T/2+.05, IR))
+    iron.append(grp("head_spikes", [lathe("s", [0, 0, 0], [[.055, -.08], [.06, -.03], [.0, .17]], IR_L)], at=[(GX0+GX1)/2, GH+.31, Z-T/2], repeat=lin(9, 1, 1, .22, 0, 0)))
+    gz = Z-T/2; a, b = GX0+.08, GX1-.08; cx = (a+b)/2
+    gate += [grp("bars", [cyl("bar", [0, (GH+.14)/2+.02, 0], .032, GH-.06, IR)], at=[cx, 0, gz], repeat=lin(11, 1, 1, (b-a-.07)/10, 0, 0)),
+             bx("stile_l", a-.04, a+.08, .1, GH+.08, gz-.055, gz+.055, IR, round=.15), bx("stile_r", b-.08, b+.04, .1, GH+.08, gz-.055, gz+.055, IR, round=.15),
+             bx("rail_b", a, b, .16, .29, gz-.05, gz+.05, IR, round=.15), bx("rail_m", a, b, 1.1, 1.21, gz-.05, gz+.05, IR, round=.15), bx("rail_t", a, b, GH-.14, GH-.03, gz-.05, gz+.05, IR, round=.15),
+             bx("lockplate", b-.36, b-.08, .96, 1.36, gz-.07, gz+.07, IR_L, round=.15), cyl("keyhole", [b-.22, 1.2, gz+.07], .035, .06, DK, axis="z"),
+             bx("hinge1", a-.1, a+.2, .42, .52, gz-.075, gz+.075, IR_L, round=.2), bx("hinge2", a-.1, a+.2, 1.9, 2.0, gz-.075, gz+.075, IR_L, round=.2)]
+    # ---- watchtower
+    tx, tz, hw, TH = X-.87, Z-.87, .9, 5.05
+    stone.append(grp("tower", [bx("mass", tx-hw, tx+hw, 0, TH, tz-hw, tz+hw, BR),
+                               joints("jf", "z", tz+hw, tx-hw, tx+hw, .5, TH, 1), joints("jr", "x", tx+hw, tz-hw, tz+hw, .5, TH, 1),
+                               joints("jl", "x", tx-hw, tz-hw, tz+hw, .5, TH, -1), joints("jb", "z", tz-hw, tx-hw, tx+hw, .5, TH, -1)]))
+    stone += [bx("t_base", tx-hw-.09, tx+hw+.09, 0, .52, tz-hw-.09, tz+hw+.09, ST_D, round=.04),
+              bx("t_band", tx-hw-.08, tx+hw+.08, 2.55, 2.73, tz-hw-.08, tz+hw+.08, ST, round=.08),
+              grp("quoins", [bx("q", hw-.22, hw+.045, -.11, .11, hw-.22, hw+.045, ST_L, mirror="xz", round=.04)], at=[tx, 2.6, tz], repeat=lin(1, 9, 1, 0, .46, 0)),
+              bx("corbel", tx-hw-.12, tx+hw+.12, TH-.12, TH+.02, tz-hw-.12, tz+hw+.12, ST, round=.06),
+              bx("deck", tx-hw-.3, tx+hw+.3, TH, TH+.18, tz-hw-.3, tz+hw+.3, ST_L, round=.08),
+              bx("cab", tx-.68, tx+.68, TH+.16, TH+.62, tz-.68, tz+.68, BR),
+              grp("posts", [bx("p", .52, .7, TH+.6, TH+1.4, .52, .7, ST, mirror="xz", round=.1), bx("mid", -.05, .05, TH+.6, TH+1.4, .57, .67, ST, mirror="z"), bx("mid2", .57, .67, TH+.6, TH+1.4, -.05, .05, ST, mirror="x")], at=[tx, 0, tz]),
+              bx("plate", tx-.76, tx+.76, TH+1.36, TH+1.52, tz-.76, tz+.76, ST_D, round=.06),
+              box("eave", [tx, TH+1.56, tz], [2.2, .12, 2.2], "#6c737d", round=.1),
+              box("roof", [tx, TH+1.94, tz], [2.12, .68, 2.12], "#7c848f", cone=.86),
+              box("hip_line", [tx, TH+1.9, tz], [3.2, .04, .05], "#5b626c", rotate=[0, 45, 0], mode="seam", blend=.0),
+              ball("finial", [tx, TH+2.34, tz], .2, ST_L), cyl("finial_pin", [tx, TH+2.5, tz], .035, .25, ST_D, round=.5)]
+    for x0 in (-.55, .55):
+        pass
+    window("z", tz+hw, 1, tx, 3.55, .46, .7); window("x", tx+hw, 1, tz, 3.55, .46, .7)
+    window("z", tz+hw, 1, tx, 1.2, .46, .66); window("x", tx+hw, 1, tz, 1.2, .46, .66)
+    R = .98
+    rail = lambda n, y: grp(n, [bx("x", -R-.02, R+.02, y-.025, y+.025, R-.025, R+.025, IR, mirror="z"), bx("z", R-.025, R+.025, y-.025, y+.025, -R-.02, R+.02, IR, mirror="x")], at=[tx, 0, tz])
+    iron += [rail("rail_top", TH+.72), rail("rail_mid", TH+.45),
+             grp("balusters_fb", [bx("b", -.025, .025, TH+.16, TH+.72, R-.025, R+.025, IR, mirror="z")], at=[tx, 0, tz], repeat=lin(7, 1, 1, 2*R/6, 0, 0)),
+             grp("balusters_side", [bx("b", R-.025, R+.025, TH+.16, TH+.72, -.025, .025, IR, mirror="x")], at=[tx, 0, tz], repeat=lin(1, 1, 5, 0, 0, 2*R/6))]
+    tg = json.loads((ROOT / "everyday/architecture/buildings/jail/meta.json").read_text(encoding="utf-8"))["tags"]
+    tg["parts"] = {"gate": {"layers": ["Iron_gate"], "joint": "hinge", "pivot": [round(a-.04, 3), 1.2, round(gz, 3)], "axis": [0, 1, 0]}}
+    about = "Mass: a walled yard of brick on a stone plinth, a two-storey cell block at the back, a square watchtower at the front corner. Cut: brick courses, barred window recesses, the yard door. Added: coping with pointed bars, gate piers, buttresses, a gate of real bars on hinges, a railed gallery with a hipped roof."
+    return about, tg, [L("Stone", stone, .85), L("Iron", iron, .45, .7), L("Iron_gate", gate, .45, .7)]
+
+# ====================================================================== TOILET
+PO, PO_D, PL_W, PL_S, CH = "#f1f1ee", "#c9ccca", "#e9eae7", "#c4c8c8", "#c6ccd2"
+def spl_(n, pts, c, bl=0, **k): return {"name": n, "points": [list(p) for p in pts], "curvature": 1, "spline_behavior": "smooth", "color": c, "blend": bl, **k}
+def ell(n, at, x, z, h, c, **k): return {"name": n, "brush": "cylinder", "at": list(at), "size": [x, h, z], "color": c, "round": k.pop("round", 0), "blend": k.pop("blend", 0), **k}
+@design("everyday/props/household/toilet", "c02")
+def toilet():
+    BZ = .125                              # middle of the bowl (z)
+    body = [
+        # one flowing casting: foot, waist, bowl, rim, the shelf the tank stands on
+        ell("foot", [0, .032, .04], .27, .40, .064, PO, round=.3),
+        ell("waist", [0, .15, .055], .205, .285, .24, PO, round=.55, blend=.05),
+        grp("bowl", [ball("egg", [0, .40, BZ], [.37, .40, .47], PO), box("top", [0, .60, BZ], [.6, .41, .7], PO, mode="sub")], blend=.055),
+        ell("collar", [0, .385, BZ], .385, .485, .045, PO, round=.55, blend=.012),
+        box("shelf", [0, .34, -.14], [.30, .12, .25], PO, round=.3, blend=.045),
+        box("neck", [0, .22, -.09], [.17, .26, .18], PO, round=.5, blend=.05),
+        # trapway: the S of the drain pipe stands out of both sides
+        spl_("trap", [(.076, .295, .085, .036), (.090, .265, -.035, .040), (.096, .185, -.085, .042), (.096, .10, -.035, .040), (.092, .082, .045, .036), (.078, .052, .085, .03)], PO, .022, mirror="x"),
+        ball("bolt_cap", [.133, .066, -.005], [.042, .038, .042], PO, mirror="x"),
+        ell("bolt_washer", [.130, .060, -.005], .055, .055, .012, PO_D, round=.3, mirror="x"),
+        # the hollow
+        ball("basin", [0, .405, BZ+.012], [.285, .30, .385], PO_D, mode="sub", blend=.018),
+        ball("well", [0, .28, BZ-.02], [.15, .14, .18], PO_D, mode="sub", blend=.03),
+        ell("water_line", [0, .295, BZ+.01], .2, .26, .006, PO_D, mode="seam", blend=.004),
+    ]
+    body = [q for q in body if q]
+    tank = [grp("tank", [box("shell", [0, .585, -.205], [.43, .37, .175], PO, round=.16),
+                         box("taper_l", [-.245, .42, -.205], [.06, .34, .3], PO, rotate=[0, 0, 6], mode="sub"), box("taper_r", [.245, .42, -.205], [.06, .34, .3], PO, rotate=[0, 0, -6], mode="sub")]),
+            box("gasket", [0, .406, -.19], [.24, .026, .13], PO_D, round=.4),
+            box("tank_lid", [0, .793, -.205], [.462, .052, .205], PO, round=.28),
+            box("lid_lip", [0, .771, -.205], [.444, .016, .188], PO_D, round=.3),
+            box("front_line", [0, .405, -.2], [.6, .008, .4], PO_D, mode="seam", blend=.0) ]
+    lever = [cyl("rosette", [.214, .715, -.165], .028, .014, CH, axis="x", round=.35), cyl("stem", [.226, .715, -.165], .011, .025, CH, axis="x"),
+             {"name": "handle", "brush": "cylinder", "from": [.238, .716, -.17], "to": [.238, .695, -.095], "radius": .0105, "color": CH, "round": 1, "blend": 0},
+             ball("tip", [.238, .695, -.095], [.024, .026, .034], CH),
+             cyl("pin_l", [-.085, .438, -.062], .012, .05, CH, axis="x", round=.4), cyl("pin_r", [.085, .438, -.062], .012, .05, CH, axis="x", round=.4),
+             cyl("supply_nut", [-.17, .405, -.21], .022, .03, CH, round=.2)]
+    seat = [grp("ring", [ell("outer", [0, .428, BZ+.008], .372, .47, .03, PL_W, round=.6), ell("hole", [0, .428, BZ+.022], .245, .325, .2, PL_W, mode="sub"),
+                         box("flat_back", [0, .43, -.155], [.5, .1, .1], PL_W, mode="sub")]),
+            ell("bumper", [.12, .411, BZ+.14], .03, .03, .012, PL_S, mirror="x"), ell("bumper_b", [.13, .411, BZ-.06], .03, .03, .012, PL_S, mirror="x"),
+            box("lug", [.085, .437, -.048], [.04, .024, .05], PL_W, round=.4, mirror="x"),
+            cyl("knuckle", [.05, .44, -.062], .015, .03, PL_W, axis="x", round=.3, mirror="x")]
+    # the lid stands open, leaning back a little against the tank
+    lid = [grp("lid", [
+                       grp("disc", [ell("plate", [0, 0, 0], .372, .455, .022, PL_W, round=.7)], at=[0, .232, 0], rotate=[90, 0, 0]),
+                       grp("raise", [ell("rim_o", [0, 0, 0], .318, .40, .014, PL_W, round=.6), ell("rim_i", [0, 0, 0], .286, .368, .2, PL_W, mode="sub")], at=[0, .232, .010], rotate=[90, 0, 0]),
+                       box("lug", [0, .006, -.004], [.075, .05, .02], PL_W, round=.4),
+                       ell("stop", [.09, .375, -.012], .03, .016, .03, PL_S, mirror="x")], at=[0, .438, -.062], rotate=[-4.5, 0, 0])]
+    tg = json.loads((ROOT / "everyday/props/household/toilet/meta.json").read_text(encoding="utf-8"))["tags"]
+    tg["parts"] = {"seat": {"layers": ["Plastic_seat"], "joint": "hinge", "pivot": [0, .438, -.062], "axis": [1, 0, 0]},
+                   "lid": {"layers": ["Plastic_lid"], "joint": "hinge", "pivot": [0, .438, -.062], "axis": [1, 0, 0]}}
+    tg["sockets"] = {"bowl": {"for": "water", "at": [0, .295, .13], "size": .18}}
+    about = "Mass: one porcelain casting of foot, waist, egg bowl and shelf, with the tank above. Cut: the hollow basin and well, seams under tank and lid. Added: trapway relief, bolt caps, tank lid with lip, chrome flush lever, seat ring with bumpers and hinge knuckles, the open lid with a raised border."
+    return about, tg, [L("Porcelain", body+tank, .15), L("Plastic_seat", seat, .3), L("Plastic_lid", lid, .3), L("Steel_chrome", lever, .2, .8)]
+
+# ====================================================================== MAILBOX
+MB, MB_L, MB_D, RED_, RED_D, WD1, WD2, WD3, STL, STL_D = "#2f63a8", "#4a7fc4", "#1e4272", "#cc2f26", "#8f1f19", "#a9764a", "#96673f", "#6d4a2c", "#c5cbd1", "#6d747c"
+@design("everyday/props/garden/mailbox", "c02")
+def mailbox():
+    Y0, W, YS = .985, .135, 1.135            # floor, half width, where the dome springs
+    Zb, Zf = -.27, .265
+    def profile(n, z0, z1, grow, c, y_grow=None):
+        g = grow; L_ = z1-z0; zc = (z0+z1)/2
+        yg = g if y_grow is None else y_grow
+        return grp(n, [box("sides", [0, (Y0-yg+YS)/2, zc], [2*(W+g), YS-Y0+yg, L_], c, round=.0),
+                       cyl("dome", [0, YS, zc], W+g, L_, c, axis="z")])
+    st = [profile("shell", Zb, Zf, 0, MB),
+          profile("rib_back", Zb-.006, Zb+.035, .009, MB_L), profile("rib_front", Zf-.04, Zf+.004, .009, MB_L), profile("rib_mid", -.022, .004, .005, MB_L),
+          box("floor_lip", [0, Y0+.01, -.002], [2*W+.02, .022, Zf-Zb+.012], MB_D, round=.3),
+          profile("mouth", Zf-.05, Zf+.05, -.02, "#14243d", -.02) | {"mode": "sub"},
+          grp("back_panel", [profile("o", Zb-.02, Zb+.05, -.035, MB_D, -.035)], mode="seam", blend=.008),
+          grp("side_panel", [box("p", [0, 1.08, -.145], [.5, .085, .18], MB_D, round=.25)], mode="seam", blend=.007),
+          grp("rivets", [ball("r", [W+.004, Y0+.033, 0], [.017, .017, .017], STL, mirror="x")], repeat=lin(1, 1, 7, 0, 0, .074)),
+          cyl("flag_boss", [W+.008, 1.105, -.05], .032, .02, STL, axis="x", round=.3), cyl("catch_pin", [0, YS+W-.014, Zf+.012], .014, .05, STL, axis="y", round=.4),
+          box("catch_tab", [0, YS+W+.004, Zf-.02], [.03, .014, .07], STL, round=.3)]
+    door = [profile("plate", Zf+.004, Zf+.026, -.006, MB),
+            grp("rim", [profile("o", Zf+.02, Zf+.038, -.006, MB_L), profile("i", Zf, Zf+.1, -.034, MB_L) | {"mode": "sub"}]),
+            grp("field", [profile("o", Zf+.022, Zf+.033, -.052, MB_L, -.052)]),
+            box("plate_blank", [0, 1.095, Zf+.038], [.15, .055, .012], MB_D, round=.25),
+            cyl("knob_stem", [0, 1.222, Zf+.032], .011, .035, STL, axis="z"), ball("knob", [0, 1.222, Zf+.058], [.036, .036, .03], STL),
+            box("latch", [0, 1.248, Zf+.028], [.034, .04, .014], STL, round=.35),
+            cyl("knuckle", [.07, Y0+.006, Zf+.022], .013, .05, STL_D, axis="x", round=.3, mirror="x"), box("leaf", [.07, Y0+.028, Zf+.028], [.05, .04, .01], STL_D, round=.3, mirror="x")]
+    fx = W+.027
+    flag = [cyl("hub", [fx, 1.105, -.05], .022, .018, RED_D, axis="x", round=.3), cyl("screw", [fx+.012, 1.105, -.05], .009, .01, STL, axis="x", round=.4),
+            box("arm", [fx, 1.255, -.05], [.014, .31, .034], RED_, round=.3),
+            grp("cloth", [box("plate", [fx, 1.365, -.125], [.014, .092, .155], RED_, round=.15),
+                          box("notch", [fx, 1.365, -.212], [.06, .05, .05], RED_, rotate=[45, 0, 0], mode="sub")]),
+            box("rib", [fx+.007, 1.365, -.12], [.006, .012, .11], RED_D, round=.3)]
+    PZ = -.08
+    wood = [grp("post", [box("shaft", [0, .47, PZ], [.115, .94, .115], WD1, round=.06),
+                         box("g1", [.0575, .42, PZ+.02], [.012, .55, .008], WD3, mode="sub"), box("g2", [-.02, .55, PZ+.0575], [.008, .46, .012], WD3, mode="sub"),
+                         box("g3", [.028, .28, PZ+.0575], [.007, .28, .012], WD3, mode="sub"), box("g4", [-.0575, .3, PZ-.015], [.012, .4, .008], WD3, mode="sub"),
+                         box("g5", [.015, .62, PZ-.0575], [.008, .4, .012], WD3, mode="sub"),
+                         box("chip", [.0575, .0, PZ+.0575], [.03, .12, .03], WD3, mode="sub", rotate=[0, 45, 0])]),
+            box("arm", [0, .958, .015], [.12, .06, .47], WD2, round=.1), box("arm_grain", [0, .958, .25], [.07, .012, .02], WD3, mode="sub"),
+            {"name": "brace", "brush": "cube", "at": [0, .835, .058], "size": [.07, .07, .29], "color": WD2, "round": .08, "blend": 0, "rotate": [-45, 0, 0]},
+            box("cleat_l", [.078, .92, .03], [.028, .045, .39], WD3, round=.2, mirror="x")]
+    nails = [ball("n1", [.063, .895, PZ], [.018, .024, .024], STL, mirror="x"), ball("n2", [.063, .835, PZ], [.018, .024, .024], STL, mirror="x"),
+             cyl("n3", [.096, .922, .15], .012, .012, STL, axis="x", round=.4, mirror="x"), cyl("n4", [.096, .922, -.11], .012, .012, STL, axis="x", round=.4, mirror="x"),
+             ball("n5", [0, .745, PZ+.06], [.024, .024, .018], STL)]
+    tg = json.loads((ROOT / "everyday/props/garden/mailbox/meta.json").read_text(encoding="utf-8"))["tags"]
+    tg["layers"]["Steel"] = {"material": "steel", "hollow": True, "finish": ["painted"]}
+    tg["layers"]["Steel_nails"] = {"material": "steel"}
+    tg["parts"] = {"door": {"layers": ["Steel_door"], "joint": "hinge", "pivot": [0, round(Y0+.006, 3), round(Zf+.022, 3)], "axis": [1, 0, 0]},
+                   "flag": {"layers": ["Steel_flag"], "joint": "hinge", "pivot": [round(fx, 3), 1.105, -.05], "axis": [1, 0, 0]}}
+    about = "Mass: a domed tin box on a squared wooden post with a bearer and a diagonal brace. Cut: the mouth behind the flap, stamped panels, wood splits. Repeats: rivets. Added: pressed end ribs, hinged front flap with rim, knob and latch, the red flag on its pivot, nails."
+    return about, tg, [L("Lumber", wood, .85), L("Steel", st, .35, .5), L("Steel_door", door, .35, .5), L("Steel_flag", flag, .4, .4), L("Steel_nails", nails, .3, .7)]
+
+# ====================================================================== TELEVISION
+TK, TK_L, TK_D, SC, SC_L, SC_M = "#26292e", "#4a5058", "#14161a", "#16222e", "#4a6074", "#263748"
+@design("everyday/props/tech/television", "c02")
+def television():
+    y0, H, W, fz = .098, .712, 1.228, .012              # bottom of the panel, height, width, front face
+    cy = y0+H/2
+    sw, sb, st = W-.040, y0+.040, y0+H-.020            # screen opening
+    sy, sh = (sb+st)/2, st-sb
+    pl = [grp("panel", [box("shell", [0, cy, fz-.022], [W, H, .044], TK, round=.06),
+                        box("opening", [0, sy, fz], [sw, sh, .022], TK_D, mode="sub"),
+                        box("part_line", [0, cy, fz-.02], [W+.1, H+.1, .004], TK_D, mode="seam", blend=.003)]),
+          box("chin_lip", [0, y0+.012, fz-.002], [W-.02, .014, .008], TK_L, round=.5),
+          box("led_window", [0, y0+.0225, fz], [.05, .012, .006], "#c9dbe8", round=.4),
+          # back: a swelling over the electronics, vent slots, a socket bay
+          grp("bulge", [box("b", [0, y0+.27, -.05], [.90, .40, .056], TK, round=.3),
+                        grp("vents", [box("v", [0, 0, -.078], [.23, .011, .026], TK_D, round=.3)], at=[-.24, y0+.36, 0], mode="sub", repeat=lin(1, 8, 1, 0, .022, 0)),
+                        grp("vents2", [box("v", [0, 0, -.078], [.23, .011, .026], TK_D, round=.3)], at=[.24, y0+.36, 0], mode="sub", repeat=lin(1, 8, 1, 0, .022, 0)),
+                        box("bay", [.27, y0+.17, -.08], [.20, .12, .03], TK_D, mode="sub", round=.1),
+                        grp("ports", [box("port", [0, 0, -.064], [.022, .046, .006], TK_L, round=.2)], at=[.27, y0+.17, 0], repeat=lin(4, 1, 1, .042, 0, 0))]),
+          grp("mount", [cyl("screw", [0, 0, -.0765], .016, .008, TK_L, axis="z", round=.3)], at=[0, y0+.27, 0], repeat=lin(2, 2, 1, .2, .2, 0)),
+          box("speaker_slot", [0, y0+.001, -.02], [.6, .012, .012], TK_D, mode="sub", round=.4),
+          # stand: a plate foot and a leaning neck
+          {"name": "neck", "brush": "cube", "at": [0, .083, -.052], "size": [.12, .165, .026], "color": TK_L, "round": .2, "blend": 0, "rotate": [12, 0, 0]},
+          box("neck_plate", [0, y0+.085, -.044], [.19, .10, .02], TK, round=.25),
+          grp("foot", [box("plate", [0, .014, -.045], [.56, .022, .25], TK, round=.45), box("top", [0, .028, -.045], [.30, .012, .15], TK_L, round=.6),
+                       box("pad", [.23, .005, .05], [.05, .01, .03], TK_D, round=.3, mirror="x"), box("pad_b", [.23, .005, -.14], [.05, .01, .03], TK_D, round=.3, mirror="x")])]
+    pl = [p for p in pl if p]
+    gz = fz-.0085
+    def sheen(n, x, w, c):
+        return grp(n, [box("face", [0, sy, gz+.0015], [sw-.004, sh-.004, .0035], c), box("band", [x, sy, gz], [w, 1.4, .05], c, rotate=[0, 0, -38], mode="intersect")])
+    glass = [box("pane", [0, sy, gz-.001], [sw, sh, .007], SC), sheen("sheen_a", -.30, .17, SC_M), sheen("sheen_b", -.14, .05, SC_M), sheen("glint", -.40, .02, SC_L)]
+    tg = json.loads((ROOT / "everyday/props/tech/television/meta.json").read_text(encoding="utf-8"))["tags"]
+    about = "Mass: a thin panel on a central foot. Cut: the screen opening, side parting line, vent slots and socket bay at the back, a speaker slot below. Added: glass with a diagonal sheen, chin lip and standby light, back swelling, mount screws, leaning neck and plate foot with pads."
+    return about, tg, [L("Plastic", pl, .4), L("Clear_glass_screen", glass, .08)]
 
 def write(t, c):
     about, tg, layers = FUN[t][c]()
