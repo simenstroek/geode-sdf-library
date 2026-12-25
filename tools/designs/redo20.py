@@ -125,8 +125,8 @@ def hay_bale():
     xs = [(-.57, -.27, .012, 1.2), (-.29, .27, -.004, -.8), (.25, .56, .006, 1.6)]
     for i, (a, b, dy, ry) in enumerate(xs):
         body.append(box(f"mass{i}", [(a+b)/2, H/2+dy/2+.004, rnd.uniform(-.008, .008)], P(b-a, H-.02+dy, D-.02+rnd.uniform(-.01, .02)), BASE, round=.22, blend=.025, rotate=[0, ry, ry*.5]))
-    body += [oval("bulge_top", (-.02, H-.09, .02), .5, .17, .45, BASE, blend=.06), oval("bulge_front", (.03, .25, D/2-.08), .46, .36, .19, BASE, blend=.06),
-             oval("bulge_back", (-.06, .24, -D/2+.08), .5, .34, .18, BASE, blend=.06),
+    body += [oval("bulge_top", (-.02, H-.09, .02), .5, .17, .45, BASE, blend=.06), oval("bulge_front", (.03, .25, D/2-.08), .46, .36, .15, BASE, blend=.06),
+             oval("bulge_back", (-.06, .24, -D/2+.08), .5, .34, .14, BASE, blend=.06),
              bx("floor", -1, 1, -.4, .0, -1, 1, DEEP, mode="sub")]
     # layers of flakes
     x = -.47
@@ -143,11 +143,11 @@ def hay_bale():
             u, v = um+rnd.uniform(-ur, ur), vm+rnd.uniform(-vr, vr)
             at = fn(u, v)
             if min(abs(at[0]-.27), abs(at[0]+.27)) < .055: continue
-            body.append(oval(f"tuft{len(body)}", at, *size(rnd.uniform(.8, 1.25)), C[rnd.randrange(5)], rotate=rot(rnd.uniform(-28, 28)), blend=.004)); k += 1
-    tufts(75, lambda u, v: (u, H-.02+rnd.uniform(-.004, .006), v), 0, .48, 0, .23, lambda m: (.026*m, .024, .15*m), lambda a: [0, a+(70 if rnd.random() < .2 else 0), 0])
+            body.append(oval(f"tuft{len(body)}", at, *size(rnd.uniform(.8, 1.25)), C[rnd.randrange(5)], rotate=rot(rnd.uniform(-28, 28)), blend=.003)); k += 1
+    tufts(120, lambda u, v: (u, H-.012+rnd.uniform(-.004, .007), v), 0, .5, 0, .255, lambda m: (.024*m, .03, .15*m), lambda a: [0, a+(70 if rnd.random() < .2 else 0), 0])
     for s in (1, -1):
-        tufts(55, lambda u, v, s=s: (u, v, s*(D/2-.022+rnd.uniform(-.004, .005))), 0, .48, H/2+.005, .18, lambda m: (.026*m, .14*m, .024), lambda a: [0, 0, a])
-        tufts(32, lambda u, v, s=s: (s*(.546+rnd.uniform(-.004, .007)), v, u), 0, .21, H/2+.005, .18, lambda m: (.028, .085*m, .03*m), lambda a: [a*3, 0, 0])
+        tufts(75, lambda u, v, s=s: (u, v, s*(D/2-.013+rnd.uniform(-.004, .007))), 0, .5, H/2+.003, .2, lambda m: (.023*m, .14*m, .03), lambda a: [0, 0, a])
+        tufts(45, lambda u, v, s=s: (s*(.555+rnd.uniform(-.005, .008)), v, u), 0, .24, H/2+.003, .2, lambda m: (.032, .085*m, .027*m), lambda a: [a*3, 0, 0])
     straws = []
     def straw(a, b, r, c): straws.append(rod(f"s{len(straws)}", a, b, r, c))
     def free(x): return min(abs(x-.27), abs(x+.27)) > .045
@@ -160,10 +160,10 @@ def hay_bale():
             a, b = fn(u-du, v-dv, rnd.uniform(.002, .008)), fn(u+du, v+dv, rnd.uniform(.01, .028))
             if not (free(a[0]) and free(b[0])): continue
             straw(a, b, rnd.uniform(.0048, .0068), C[rnd.randrange(5)]); k += 1
-    lay_face(80, lambda u, v, h: (u, H-.014+h, v), 0, .48, 0, .23, 80, 40)          # top, across
+    lay_face(45, lambda u, v, h: (u, H-.014+h, v), 0, .48, 0, .23, 80, 40)          # top, across
     for s in (1, -1):
-        lay_face(55, lambda u, v, h, s=s: (u, v, s*(D/2-.014+h)), 0, .48, H/2, .19, 85, 35)  # front and back, upright
-        lay_face(40, lambda u, v, h, s=s: (s*(.553+h), v, u), 0, .22, H/2, .19, 45, 90)     # cut ends, every way
+        lay_face(30, lambda u, v, h, s=s: (u, v, s*(D/2-.014+h)), 0, .48, H/2, .19, 85, 35)  # front and back, upright
+        lay_face(25, lambda u, v, h, s=s: (s*(.553+h), v, u), 0, .22, H/2, .19, 45, 90)     # cut ends, every way
     # thick loose straws and tufts along the edges
     edges = []
     for sy in (.03, H-.03):

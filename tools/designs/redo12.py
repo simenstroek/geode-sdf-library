@@ -521,13 +521,13 @@ def island():
             ln = s_*r.uniform(.72, 1.1)
             col = (LEAF_D, LEAF, LEAF_L)[i % 3]
             blade = [ball("b", [0, 0, ln*.46], [ln*.36, ln*.15, ln*.90], col),
-                     spl("midrib", [(0, ln*.03, 0, .04), (0, ln*.05, ln*.6, .05), (0, 0, ln*.98, .038)], col, blend=.07)]
+                     spl("midrib", [(0, ln*.03, 0, .04), (0, ln*.05, ln*.6, .05), (0, ln*.02, ln*.92, .048)], col, blend=.07)]
             leaves.append(grp(f"{n}{i}", [grp("lift", blade, rotate=[r4(-el_), 0, 0])], at=[x, y, z], rotate=[0, r4(a), 0]))
-    bush("bush_a", -.45, .52, .02, .66, 11, 11); bush("bush_b", .15, .50, -.55, .58, 9, 12); bush("bush_c", -1.05, .42, -.55, .52, 8, 13); bush("bush_d", .72, .36, -.45, .40, 7, 14)
+    bush("bush_a", -.45, .52, .02, .66, 11, 17); bush("bush_b", .15, .50, -.55, .58, 9, 12); bush("bush_c", -1.05, .42, -.55, .52, 8, 13); bush("bush_d", .72, .36, -.45, .40, 7, 14)
     # a scallop shell
     sh = [ball("fan", [0, 0, .13], [.46, .13, .40], SHELL), grp("ribs", [ball("rib", [0, .042, .14], [.05, .06, .36], SHELL_D if False else "#fcd3c4")], repeat=None) if False else box("hinge", [0, 0, -.06], [.17, .06, .07], SHELL_D, round=.4, blend=.03)]
     for i, a in enumerate(range(-48, 49, 16)):
-        sh.append(grp(f"rib{i}", [ball("r", [0, .040, .19], [.038, .060, .27], "#fdd8c8")], at=[0, 0, -.04], rotate=[0, a, 0]))
+        sh.append(grp(f"rib{i}", [ball("r", [0, .030, .17], [.042, .060, .23], "#fdd8c8")], at=[0, 0, -.04], rotate=[0, a, 0]))
     shell = [grp("scallop", sh, at=[.95, .31, .95], rotate=[0, 25, 0])]
     star = [ball("middle", [0, .02, 0], [.22, .12, .22], STAR)]
     for i in range(5):
