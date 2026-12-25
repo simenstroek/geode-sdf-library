@@ -8,16 +8,20 @@
   "Plaster",
   "Steel_roof",
   "Clear_glass",
+  "Clear_glass_door_l",
+  "Clear_glass_door_r",
   "Steel",
+  "Steel_door_l",
+  "Steel_door_r",
   "Canvas",
   "Plastic_sign"
  ],
  "dims_m": [
-  12.862,
-  7.483,
-  7.951
+  15.276,
+  7.87,
+  9.721
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -40,7 +44,19 @@
    "Clear_glass": {
     "material": "clear_glass"
    },
+   "Clear_glass_door_l": {
+    "material": "clear_glass"
+   },
+   "Clear_glass_door_r": {
+    "material": "clear_glass"
+   },
    "Steel": {
+    "material": "steel"
+   },
+   "Steel_door_l": {
+    "material": "steel"
+   },
+   "Steel_door_r": {
     "material": "steel"
    },
    "Canvas": {
@@ -53,6 +69,42 @@
   "setting": [
    "town",
    "market"
-  ]
+  ],
+  "parts": {
+   "door_l": {
+    "layers": [
+     "Clear_glass_door_l",
+     "Steel_door_l"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.41,
+     1.4,
+     3.1
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "door_r": {
+    "layers": [
+     "Clear_glass_door_r",
+     "Steel_door_r"
+    ],
+    "joint": "slide",
+    "pivot": [
+     -0.41,
+     1.4,
+     3.1
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ]
+   }
+  }
  }
 }

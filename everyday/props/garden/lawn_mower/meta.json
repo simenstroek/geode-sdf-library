@@ -7,15 +7,17 @@
  "layers": [
   "Steel",
   "Steel_handle",
+  "Steel_blade",
+  "Canvas_bag",
   "Rubber_front",
   "Rubber_back"
  ],
  "dims_m": [
-  0.728,
-  0.999,
-  1.166
+  0.75,
+  1.17,
+  1.59
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -32,7 +34,14 @@
     "material": "steel"
    },
    "Steel_handle": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Steel_blade": {
     "material": "steel"
+   },
+   "Canvas_bag": {
+    "material": "canvas"
    },
    "Rubber_front": {
     "material": "rubber"
@@ -51,9 +60,9 @@
     ],
     "joint": "spin",
     "pivot": [
-     0,
+     0.0,
      0.1,
-     0.24
+     0.3
     ],
     "axis": [
      1,
@@ -67,13 +76,29 @@
     ],
     "joint": "spin",
     "pivot": [
-     0,
-     0.12,
-     -0.22
+     0.0,
+     0.13,
+     -0.3
     ],
     "axis": [
      1,
      0,
+     0
+    ]
+   },
+   "blade": {
+    "layers": [
+     "Steel_blade"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.1,
+     0.04
+    ],
+    "axis": [
+     0,
+     1,
      0
     ]
    }

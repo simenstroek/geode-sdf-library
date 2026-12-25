@@ -5,14 +5,16 @@
  "category": "props/household",
  "brief": "Chrome tap with a curved spout and a red and a blue handle.",
  "layers": [
-  "Steel"
+  "Steel",
+  "Steel_handle_hot",
+  "Steel_handle_cold"
  ],
  "dims_m": [
-  0.282,
-  0.283,
-  0.232
+  0.33,
+  0.273,
+  0.192
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -26,6 +28,12 @@
   "layers": {
    "Steel": {
     "material": "steel"
+   },
+   "Steel_handle_hot": {
+    "material": "steel"
+   },
+   "Steel_handle_cold": {
+    "material": "steel"
    }
   },
   "setting": [
@@ -37,15 +45,49 @@
     "for": "water",
     "at": [
      0,
-     0.123,
-     0.126
+     0.143,
+     0.127
     ],
     "dir": [
      0,
      -1,
      0
     ],
-    "size": 0.03
+    "size": 0.016
+   }
+  },
+  "parts": {
+   "handle_hot": {
+    "layers": [
+     "Steel_handle_hot"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.074,
+     0.06,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "handle_cold": {
+    "layers": [
+     "Steel_handle_cold"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.074,
+     0.06,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
    }
   }
  }
