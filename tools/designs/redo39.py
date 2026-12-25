@@ -642,8 +642,8 @@ def flyswatter():
     plate = [rsq("face", PW, PH, .8, 2.4, GR),
              grp("holes", [box("h", [0, 0, 0], [.95, .95, 4], GR_D, round=0)], at=[0, PY+.1, 0], repeat=lin(7, 7, 1, 1.5, 1.55, 0), mode="sub"),
              grp("rim", [rsq("o", PW+.1, PH+.1, 1.25, 2.45, GR), rsq("i", PW-1.7, PH-1.7, 3, 1.7, GR, mode="sub")]),
-             grp("neck_tab", [cylz("t", -.65, .65, 2.0, GR, y=y0+.1), bx("s", -.95, .95, y0-4.0, y0, -.62, .62, GR, round=.5)]),
-             box("rib", [0, y0+.4, 0], [1.1, 3.0, 1.3], GR, round=.5)]
+             grp("neck_tab", [tri("a", (-3.0, y0+.15), (3.0, y0+.15), (.9, y0-2.6), .86, GR), tri("b", (-3.0, y0+.15), (.9, y0-2.6), (-.9, y0-2.6), .86, GR),
+                              bx("s", -.95, .95, y0-4.0, y0-1.8, -.62, .62, GR, round=.5, blend=.7)])]
     neck = []
     for k, ph in enumerate((0, math.pi)):
         pts = [(math.sin(ph+i*math.pi/4)*.42, 23.6+i*(y0-3.0-23.6)/24, math.cos(ph+i*math.pi/4)*.42) for i in range(25)]
@@ -670,16 +670,16 @@ def frisbee():
         mid = (pts[0][1]+pts[-1][1])/2
         return lathe(n, [0, r5(mid), 0], [[r, r5(y-mid)] for r, y in pts], c, **k)
     dish = turned("dish", [(12.9, 0), (13.6, .45), (13.75, 1.4), (13.5, 2.5), (13.0, 3.1)], OR)
-    crown = turned("crown", [(11.7, 3.05), (8.0, 3.55), (4.0, 3.8), (0, 3.9)], OR)
+    crown = turned("crown", [(11.7, 3.4), (8.0, 3.85), (4.0, 4.1), (0, 4.2)], OR)
     disc = [dish, cyl("fill", [0, 1.5, 0], 12.9, 3.0, OR), cyl("top_clear", [0, 4.4, 0], 11.6, 2.7, OR, mode="sub"),
-            cyl("lip_in", [0, 3.9, 0], 13.2, 1.3, OR, mode="sub"), crown,
+            cyl("lip_in", [0, 3.9, 0], 13.2, 1.3, OR, mode="sub"), cyl("deck", [0, 2.9, 0], 11.7, 1.02, OR), crown,
             torus("bead", [0, 2.95, 0], 12.35, .72, OR, "y"),
             turned("hollow", [(12.3, -1.0), (12.3, 1.4), (11.6, 2.0), (8.0, 2.4), (4.0, 2.65), (0, 2.75)], OR_D, mode="sub")]
     for i, r in enumerate((9.9, 9.1, 8.3, 7.5)):
-        u = [(0, 3.9), (4.0, 3.8), (8.0, 3.55), (11.7, 3.05)]
+        u = [(0, 4.2), (4.0, 4.1), (8.0, 3.85), (11.7, 3.4)]
         y = next(a[1]+(b[1]-a[1])*(r-a[0])/(b[0]-a[0]) for a, b in zip(u, u[1:]) if a[0] <= r <= b[0])
         disc.append(torus(f"ring{i}", [0, y+.04, 0], r, .15, OR_L, "y")); disc[-1]["mode"] = "sub"
-    disc.append(torus("centre_ring", [0, 3.87, 0], 3.2, .15, OR_D, "y")); disc[-1]["mode"] = "sub"
+    disc.append(torus("centre_ring", [0, 4.17, 0], 3.2, .15, OR_D, "y")); disc[-1]["mode"] = "sub"
     about = ("Orange flying disc: a shallow domed top with fine concentric rings, a rounded rolled rim, hollow underneath.")
     return about, tags("frisbee", {"Plastic": "plastic"}), [cm("Plastic", disc, .3)]
 

@@ -454,7 +454,7 @@ def celery():
         def lobe(nm, yaw, ln, w):
             a = math.radians(yaw); u = V(math.cos(a), 0, -math.sin(a)); v = V(math.sin(a), 0, math.cos(a))
             return grp(nm, [el("mid", u*ln*.52, (ln*1.05, .5, w*.8), col, rotate=[0, yaw, 0]),
-                            tube("teeth", [(*(u*ln*.92+v*w*.55), .17), (*(u*ln*.45), .36), (*(u*ln*.92-v*w*.55), .17)], col, .2)], blend=.12)
+                            tube("teeth", [(*(u*ln*.9+v*w*.5), .26), (*(u*ln*.45), .4), (*(u*ln*.9-v*w*.5), .26)], col, .2)], blend=.12)
         return put(n, [lobe("a", 0, 2.4*size, 1.4*size), lobe("b", 55, 1.8*size, 1.1*size), lobe("c", -55, 1.8*size, 1.1*size)], p, euler(M))
     for i, (at, d) in enumerate(ends):
         g = unit(at(1.0)-at(.85))
@@ -497,15 +497,15 @@ def spinach():
         Rc = ln*ln/(8*sag*ln)
         yy = lambda x, Rc=Rc, ln=ln: Rc-math.sqrt(Rc*Rc-(x-ln/2)**2)-(Rc-math.sqrt(Rc*Rc-(ln/2)**2))
         # outline: a broad ellipse and a narrower one toward the stalk
-        e1 = (.57*ln, .43*ln, w*1.06); e2 = (.33*ln, .33*ln, w*.74)
+        e1 = (.6*ln, .48*ln, w*.88); e2 = (.34*ln, .36*ln, w*.55)
         def half_wide(x, e1=e1, e2=e2):
             return max(e[2]*math.sqrt(max(0, 1-((x-e[0])/e[1])**2)) for e in (e1, e2))
         shell = [cyl("o", [ln/2, Rc+yy(ln/2), 0], Rc+t_/2, 4*w, col, axis="z"), cyl("i", [ln/2, Rc+yy(ln/2), 0], Rc-t_/2, 5*w, col, axis="z", mode="sub"),
-                 box("low", [ln/2, -1, 0], [ln*1.4, 4.5, 4*w], col, mode="intersect")]
+                 box("low", [ln/2, -1, 0], [ln*1.6, 4.5, 4*w], col, mode="intersect")]
         outline = grp("outline", [cyl(f"oval{j}", [e[0], 0, 0], 1, 12, col) | {"size": [2*e[1], 12, 2*e[2]]} for j, e in enumerate((e1, e2))], mode="intersect")
         half = [grp("blade", shell+[outline])]
         rim = []
-        for m, x in enumerate(np.linspace(.04*ln, .995*ln, 13)):
+        for m, x in enumerate(np.linspace(.05*ln, 1.07*ln, 13)):
             z = half_wide(x)*.97
             rim.append((float(x), yy(x)+.28*math.sin(m*1.9+phase)*min(1, z/2), float(z), .23 if m < 12 else .2))
         half.append(tube("wavy_edge", rim, col, .3))
@@ -537,15 +537,15 @@ def cauliflower():
     CREAM, CREAM2, GRAIN, STALK, L1, L2, L3, RIB = "#f6ebcb", "#efe0b6", "#f9efd2", "#dbe3ad", "#6ea737", "#7fb83f", "#5d9430", "#c8de8c"
     rng = random.Random(12)
     C0 = V(0, 6.0, 0)
-    head = [el("core", (0, 6.6, 0), (11.6, 8.0, 11.2), CREAM2), tube("stalk", [(0, .3, 0, 1.9), (0, 2.5, 0, 2.5), (0, 5.0, 0, 3.6)], STALK, .6),
-            cyl("cut", [0, .35, 0], 1.8, .5, "#c9d096", round=.4)]
+    head = [el("core", (0, 6.6, 0), (11.6, 8.0, 11.2), CREAM2), tube("stalk", [(0, 3.0, 0, 2.3), (0, 5.0, 0, 3.6)], STALK, .6),
+            cyl("stub", [0, 1.55, 0], 1.9, 3.1, STALK, round=.12, blend=.4), cyl("cut", [0, .06, 0], 1.6, .12, "#c9d096")]
     def lump(i, at_, r, col):
         axis = unit(at_-V(0, 4.4, 0)); M = facing(axis)
         q = random.Random(100+i)
         kids = [el("dome", (0, 0, 0), (2*r, 1.75*r, 2*r), col)]
-        for j in range(10):
-            a = j*2.39996+q.uniform(-.3, .3); h = .94-(j+q.uniform(0, .5))/11.5; s = math.sqrt(max(0, 1-h*h))
-            g = r*q.uniform(.52, .72)
+        for j in range(8):
+            a = j*2.39996+q.uniform(-.3, .3); h = .93-(j+q.uniform(0, .5))/9.6; s = math.sqrt(max(0, 1-h*h))
+            g = r*q.uniform(.56, .76)
             kids.append(el(f"grain{j}", (r*.76*s*math.cos(a), r*.69*h, r*.76*s*math.sin(a)), (g, g*.92, g), GRAIN if j % 3 == 0 else col, blend=.14))
         return grp(f"floret{i}", kids, at=R(at_), rotate=euler(M))
     rings = ((1, 0, 3.0), (5, 35, 2.85), (8, 63, 2.45), (7, 86, 1.75))
@@ -556,7 +556,7 @@ def cauliflower():
             az = math.radians(off+360*k/m+rng.uniform(-9, 9)); p = math.radians(polar+rng.uniform(-6, 6))
             at_ = C0+V(math.sin(p)*math.sin(az)*5.9, math.cos(p)*5.0, math.sin(p)*math.cos(az)*5.8)
             head.append(lump(n, at_, r*rng.uniform(.86, 1.14), CREAM if n % 3 else CREAM2)); n += 1
-    leaves = [el("butt", (0, 1.7, 0), (6.2, 2.2, 6.2), STALK)]
+    leaves = [el("butt", (0, 2.1, 0), (6.0, 2.2, 6.0), STALK)]
     def blade(n_, az, top, w, out, col, phase):
         a0 = math.radians(az)
         def at(q, t, lift=0.0):
