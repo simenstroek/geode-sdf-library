@@ -1,4 +1,4 @@
-"""Cut the nine everyday sheets into one picture per type: python tools/everyday_refs.py DIR
+"""Cut the everyday sheets into one picture per type: python tools/everyday_refs.py DIR
 
 DIR is "GeodeLibrary/Reference/Everyday" on the shared Google Drive. The pictures land in _scratch/refs/<pack>/<id>.jpg (never in git);
 _brief/EVERYDAY_SHEETS.md says which type is in which cell. tools/review.py finds them. Sheets that are not on an even grid are cut along their real gaps."""
@@ -36,10 +36,11 @@ def cut(job):
 
 
 def main(folder):
-    pack = {d.rsplit("/", 1)[1]: d.split("/")[0] for d in (ROOT / "_brief/redo_order.txt").read_text(encoding="utf-8").split()}
+    pack = {f.parent.name: f.relative_to(ROOT).parts[0] for p in ("everyday", "food", "vehicles") for f in (ROOT / p).rglob("type.json")}   # an id with no type yet goes in "new"
     text = (ROOT / "_brief/EVERYDAY_SHEETS.md").read_text(encoding="utf-8"); jobs = []
     for name, rows in re.findall(r"^## \d+\. (\S+\.jpeg)$.*?^Types by row: (.*?)$", text, re.M | re.S):
-        jobs.append((pathlib.Path(folder) / name, [[(pack[i.strip()], i.strip()) for i in r.split(",")] for r in rows.split(" / ")]))
+        if not (pathlib.Path(folder) / name).exists(): print("not there yet:", name); continue
+        jobs.append((pathlib.Path(folder) / name, [[(pack.get(i.strip(), "new"), i.strip()) for i in r.split(",")] for r in rows.split(" / ")]))
     with ProcessPoolExecutor(5) as ex:
         for name, n in ex.map(cut, jobs): print(name, n)
 
