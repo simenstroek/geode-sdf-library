@@ -82,12 +82,12 @@ def acorn():
                                     el("keel", p+nr*.055-up*.02, (w*.42, h*.62, .11), SC, rotate=euler(M), blend=.04)], n, phase=i*360/n*.55+i*7))
     cup.append(tube("stalk", [(0, 2.8, 0, .24), (.02, 3.05, 0, .18), (.14, 3.28, .02, .17), (.36, 3.42, .04, .2)], STK, .06))
     cup.append(el("stalk_end", (.38, 3.43, .04), (.36, .24, .36), "#a5814c", rotate=[0, 0, -55], blend=.02))
-    tilt = [8, 32, -58]
+    tilt = [8, 20, -60]
     test = [put("t", [lathe_y("nut", prof, NUT), lathe_y("cup", [(.9, 1.66), (1.15, 1.85), (1.14, 2.15), (.98, 2.5), (.66, 2.8), (0, 3.0)], CUP)], rotate=tilt)]
     low = lowest(test, -1, 3.5, -1.5, 1.5)
     at = (-1.1, -low-.02, 0)
     about = "Mass: a lathed nut and a lathed cup, lying tipped. Cup: six rows of keeled scales, each a radial repeat shifted against the row below, a thick rim and a bent stalk. Nut: fine lengthwise lines and a small pointed tip."
-    return about, tags("acorn"), [lay("Fruit", [put("tipped", nut, at, tilt)], .32), lay("Wood", [put("tipped_cup", cup, at, tilt)], .85)]
+    return about, tags("acorn"), [lay("Fruit", [put("turned", [put("tipped", nut, at, tilt)], rotate=(0, 68, 0))], .32), lay("Wood", [put("turned_cup", [put("tipped_cup", cup, at, tilt)], rotate=(0, 68, 0))], .85)]
 
 # ================================================================ dandelion
 @piece
@@ -109,7 +109,7 @@ def dandelion():
             y = ln*(u+rng.uniform(-.025, .025)); x = ln*reach*rng.uniform(.85, 1.1)
             kids.append(poly(f"tooth{j}", [(0, y-ln*half), (x, y-ln*back), (0, y+ln*half)], -.15, .15, col, mirror="x"))
         return grp(n, kids)
-    for i, (yaw, ln, lift, col) in enumerate(((12, 12, 8, GR), (68, 10.5, 22, GR2), (118, 11.5, 10, GR), (178, 10, 26, GR2), (232, 12, 9, GR), (298, 11, 18, GR2), (345, 8.0, 40, GR))):
+    for i, (yaw, ln, lift, col) in enumerate(((12, 12, 8, GR), (68, 10.5, 22, GR2), (118, 11.5, 10, GR), (178, 10, 26, GR2), (232, 12, 9, GR), (298, 11, 18, GR2))):
         a = math.radians(yaw); r0 = .4
         plant.append(put(f"leaf{i}", [put("flat", [jagged("blade", ln, col)], rotate=(-90+lift, 0, 0))], (r0*math.sin(a+math.pi), 1.72-(0 if lift > 6 else .05), r0*math.cos(a+math.pi)), (0, yaw, 0)))
         plant.append(tube(f"root{i}", [(0, 1.4, 0, .35), (-.9*math.sin(a), 1.75, -.9*math.cos(a), .2)], STEM, .1))
@@ -140,13 +140,13 @@ def dandelion():
         kids = [box("achene", [0, .95, 0], [.17, .55, .17], SEED_C, round=.8),
                 tube("beak", [(0, .5, 0, .07), (0, 2.25, 0, .11)], "#d8d3bf"),
                 el("hub", (0, 2.28, 0), (.3, .2, .3), SEED),
-                turn("rays", [tube("ray", [(0, 2.27, 0, .12), (.33, 2.4, 0, .11), (.66, 2.63, 0, .1)], SEED)], 7)]
+                turn("rays", [tube("ray", [(0, 2.27, 0, .12), (.33, 2.4, 0, .11), (.66, 2.63, 0, .1)], SEED)], 6)]
         seeds.append(turn(f"lat{i}", [put("out", kids, rotate=(0, 0, lat-90))], n, phase=i*19))
     seed = [put("clock", [grp("big", seeds, size=1.12)], sh)]
     plant.append(el("seed_cup", sh+V(0, -.6, 0), (1.1, .8, 1.1), GR2))
     plant.append(turn("seed_bracts", [tube("bract", [(.3, -.6, 0, .18), (.8, -1.2, 0, .1), (.85, -1.95, 0, .03)], GR)], 8, at=sh))
     t = tags("dandelion")
-    about = "Mass: a dandelion 25 cm tall: seven jagged leaves flat on a crumbly mound, a yellow head of seven layers of narrow petals, a seed clock of parachutes (stalk, seven rays) on a core, and a broken hollow stem showing its bore."
+    about = "Mass: a dandelion 25 cm tall: six jagged leaves flat on a crumbly mound, a yellow head of seven layers of narrow petals, a seed clock of parachutes (stalk, seven rays) on a core, and a broken hollow stem showing its bore."
     small = lambda k: [grp("whole", k, size=.87)]
     return about, t, [lay("Flower", small(flower), .6), lay("Plant_seeds", small(seed), .8), lay("Plant", small(plant), .7), lay("Soil", small(soil), .95)]
 
@@ -321,8 +321,8 @@ def raisins():
         lx, ly, lz = ((1.95, .9, 1.15), (1.7, .95, 1.0), (2.15, .82, 1.05))[k]
         kids = [el("body", (0, 0, 0), (lx, ly, lz), col),
                 el("lump", (lx*.22, .05, r.uniform(-.1, .1)), (lx*.5, ly*1.05, lz*.9), col, blend=.25)]
-        for i in range(6):
-            a = math.radians(360/6*i+r.uniform(-12, 12)); pts = []
+        for i in range(5):
+            a = math.radians(72*i+r.uniform(-12, 12)); pts = []
             for j, u in enumerate((-.46, -.2, .08, .32, .47)):
                 f = math.sqrt(max(0, 1-(u*2)**2*.82))
                 aa = a+(.13 if j % 2 else -.13)+r.uniform(-.12, .12)
@@ -330,7 +330,7 @@ def raisins():
             kids.append(sub(tube(f"fold{i}", pts, DEEP), blend=.09))
         return kids
     spots = []
-    for n, r, y in ((9, 2.8, .45), (4, 1.25, .55), (1, 0, .75)):
+    for n, r, y in ((9, 2.5, .45), (4, 1.15, .55), (1, 0, .9)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.2, .2))/n+r
             spots.append((r*math.sin(a)*1.06, y, r*math.cos(a)*.94, math.degrees(a)+rng.uniform(-30, 30)))
@@ -343,8 +343,8 @@ def raisins():
         k = i % 3
         kids.append(put(f"raisin{i}", form(k, C2 if i % 4 == 1 else C1), (x, y, z), (rng.uniform(-40, 40) if y < 1 else rng.uniform(-90, 90), yaw, rng.uniform(-18, 18))))
     low = lowest(kids[:9], -4.5, 4.5, -4, 4, 30)
-    about = "Mass: a low heap of 21 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
-    return about, tags("raisins"), [lay("Fruit", [grp("heap", kids, size=1.14)], .45, -low*1.14)]
+    about = "Mass: a low heap of 21 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds."
+    return about, tags("raisins"), [lay("Fruit", [grp("heap", kids, size=1.2)], .45, -low*1.2)]
 
 # ================================================================ cinnamon
 @piece
@@ -383,12 +383,16 @@ def cinnamon():
     cloth = [band("wrap", ring_pts, 1.3, RD), el("knot", (0, 2.86, 0), (.95, .6, .75), RD2)]
     for sg in (1, -1):
         lp = [(x, y+.34, z) for x, y, z in ((0, 2.52, .15*sg), (sg*.5, 3.1, .35*sg), (sg*1.35, 3.42, .55*sg), (sg*2.1, 3.18, .7*sg), (sg*2.25, 2.72, .72*sg), (sg*1.65, 2.48, .55*sg), (sg*.85, 2.45, .3*sg), (0, 2.48, .05*sg))]
-        cloth.append(band(f"loop{sg}", lp, [.7, 1.1, 1.35, 1.3, 1.2, 1.0, .7], RD, wide=(0, .7, 1), t=.2))
+        fine = [lp[0]]
+        for q in curve(lp, 3):
+            if np.linalg.norm(q-V(*fine[-1])) > .05: fine.append(tuple(q))
+        w = np.interp(np.linspace(0, 1, len(fine)-1), [0, .2, .45, .75, 1], [.7, 1.15, 1.35, 1.15, .7])
+        cloth.append(strip(f"loop{sg}", fine, (0, .7, 1), [float(v) for v in w], .2, RD, over=.3, rnd=.5, blend=.12))
     for sg, ex in ((1, 1.9), (-1, -1.1)):
         tl = [(.1*sg, 2.8, .2*sg), (ex*.45, 2.8, 1.1*sg), (ex*.75, 2.25, 1.85*sg), (ex*.95, 1.35, 2.45*sg), (ex*1.15, .3, 2.62*sg)]
         cloth.append(band(f"tail{sg}", tl, [.5, .65, .78, .88], RD2, wide=(1, 0, -.25*sg)))
     about = "Mass: three quills of bark 11 cm long, two below and one on top, each curled in from both sides into a double scroll with uneven ends; a red ribbon round all three with a knot, two loops and two tails."
-    turned = lambda k: [grp("bundle", k, rotate=[0, -32, 0])]
+    turned = lambda k: [grp("bundle", k, rotate=[0, 112, 0])]
     return about, tags("cinnamon"), [lay("Spice", turned(sticks), .85, .08), lay("Cloth", turned(cloth), .55, .08)]
 
 # ================================================================ brownie
@@ -461,7 +465,7 @@ def marshmallow():
 # ================================================================ raw steak
 @piece
 def raw_steak():
-    RED, RED2, FAT, FAT2, BONE, MARROW = "#c01f30", "#a91727", "#f3ddcb", "#f7e7d6", "#eee1c2", "#d58f7a"
+    RED, RED2, FAT, FAT2, BONE, MARROW = "#c01f30", "#a91727", "#f3ddcb", "#f7e7d6", "#ead7a6", "#c87c66"
     T = 3.3
     circles = ((-4.2, 1.0, 4.85), (.6, .4, 5.25), (4.6, 1.6, 3.75), (-6.3, 2.3, 2.75), (2.8, 2.6, 3.7), (-2.2, -1.2, 4.4), (2.6, -1.5, 4.0))
     def disc(n, x, z, r, c, h=T, y=T/2, **k):
@@ -492,8 +496,8 @@ def raw_steak():
     side = inlay("side_streaks", body, streaks, FAT2, .3, 0)
     meat = body+[red, marb, side]
     by = T-.24
-    bone = [tube("bar", [(-6.0, by, -.9, .55), (-3.6, by, -2.85, .48), (-.2, by, -3.45, .5), (2.8, by, -3.3, .5), (4.9, by, -2.0, .66)], BONE),
-            tube("stem", [(-.2, by, -3.3, .6), (-.5, by, -1.0, .46), (-.8, by, 1.2, .38), (-1.3, by, 3.0, .22)], BONE, .3),
+    bone = [tube("bar", [(-6.0, by, -.9, 0.671), (-3.6, by, -2.85, 0.586), (-.2, by, -3.45, 0.61), (2.8, by, -3.3, 0.61), (4.9, by, -2.0, 0.805)], BONE),
+            tube("stem", [(-.2, by, -3.3, 0.732), (-.5, by, -1.0, 0.561), (-.8, by, 1.2, 0.464), (-1.3, by, 3.0, 0.268)], BONE, .3),
             tube("bar_low", [(-6.0, .5, -.9, .5), (-.2, .5, -3.45, .5), (4.9, .5, -2.0, .6)], BONE),
             tube("marrow1", [(-3.4, by+.42, -2.86, .16), (-.4, by+.44, -3.4, .24), (2.6, by+.43, -3.28, .2)], MARROW),
             tube("marrow2", [(-.3, by+.36, -2.6, .2), (-.6, by+.32, -.5, .15), (-.85, by+.26, 1.2, .08)], MARROW)]
@@ -552,30 +556,37 @@ def mountain():
     rng = random.Random(8)
     U = rng.uniform
     def peak(cx, cz, H, Rb, n, phase):
-        """Base points round the foot, broken shoulders at mid height and a small blunt summit."""
-        pts = [(cx, H, cz), (cx+U(.12, .28), H-U(.12, .3), cz+U(-.2, .2)), (cx-U(.1, .25), H-U(.2, .4), cz+U(.1, .25))]
+        """Base points round the foot, broken shoulders that stand out at mid height and a small blunt summit."""
+        pts = [(cx, H, cz), (cx+H*U(.11, .14), H*.94, cz-H*U(.03, .06)), (cx-H*U(.06, .09), H*.93, cz+H*.03)]
         for i in range(n):
-            a = phase+2*math.pi*(i+U(-.2, .2))/n; r = Rb*U(.82, 1.08)
+            a = phase+2*math.pi*(i+U(-.2, .2))/n; r = Rb*U(.84, 1.08)
             pts.append((cx+r*math.sin(a), 0, cz+r*math.cos(a)))
-            a2 = a+math.pi/n
-            pts.append((cx+Rb*U(.36, .52)*math.sin(a2), H*U(.40, .56), cz+Rb*U(.36, .52)*math.cos(a2)))
+            a2 = a+math.pi/n; q = Rb*U(.40, .52); y = H*U(.42, .60)
+            pts.append((cx+q*math.sin(a2), y, cz+q*math.cos(a2)))
         return pts
     def ridge(cx, cz, H, az, ln, w, top):
-        """A crest running from high on a summit down to the foot."""
+        """A sharp crest running from high on a summit down to the foot."""
         a = math.radians(az); d = V(math.sin(a), 0, math.cos(a)); s = V(math.cos(a), 0, -math.sin(a)); c = V(cx, 0, cz)
-        return [tuple(c+V(0, H*top, 0)), tuple(c+d*ln*.45+V(0, H*top*.56, 0)+s*U(-.25, .25)), tuple(c+d*ln+V(0, .05, 0)),
-                tuple(c+d*ln*.5+s*w), tuple(c+d*ln*.5-s*w), tuple(c+s*w*.7), tuple(c-s*w*.7), tuple(c+V(0, 0, 0))]
-    summits = [(0.0, -.3, 6.4, 3.1, 7, .2), (-2.45, .7, 4.1, 2.05, 6, .7), (2.4, -.7, 4.5, 2.05, 6, 1.4), (1.45, 1.75, 2.9, 1.5, 5, .1)]
+        return [tuple(c+V(0, H*top, 0)), tuple(c+d*ln*.5+V(0, H*top*.66, 0)+s*U(-.35, .35)), tuple(c+d*ln+V(0, .05, 0)),
+                tuple(c+d*ln*.5+s*w), tuple(c+d*ln*.5-s*w), tuple(c+V(0, 0, 0))]
+    summits = [(0.0, -.3, 6.4, 3.7, 5, .2), (-2.45, .7, 4.3, 2.4, 5, .7), (2.4, -.7, 4.7, 2.45, 5, 1.4), (1.3, 1.75, 3.0, 1.9, 4, .1)]
     bodies = [peak(*s) for s in summits]
     ridges = []
-    for (cx, cz, H, az, ln, w, top) in ((0, -.3, 6.4, 8, 4.1, .9, .82), (0, -.3, 6.4, 62, 3.8, .8, .76), (0, -.3, 6.4, 175, 3.5, .9, .8), (0, -.3, 6.4, 238, 3.9, .85, .78),
-                                        (0, -.3, 6.4, 305, 3.9, .8, .72), (0, -.3, 6.4, 112, 3.6, .7, .68), (-2.45, .7, 4.1, 325, 2.3, .6, .8), (2.4, -.7, 4.5, 80, 2.4, .65, .78)):
+    for (cx, cz, H, az, ln, w, top) in ((0, -.3, 6.4, 12, 4.5, .85, .86), (0, -.3, 6.4, 178, 3.7, .9, .84), (0, -.3, 6.4, 250, 4.2, .85, .82),
+                                        (0, -.3, 6.4, 322, 4.1, .75, .74), (-2.45, .7, 4.3, 335, 2.9, .55, .84), (2.4, -.7, 4.7, 82, 2.9, .6, .84)):
         ridges.append(ridge(cx, cz, H, az, ln, w, top))
+    def saddle(i, j, w):
+        a, b = summits[i], summits[j]
+        p, q = V(a[0], 0, a[1]), V(b[0], 0, b[1]); d = unit(q-p); side = V(d[2], 0, -d[0])*w
+        m = p+(q-p)*.58
+        return [tuple(p+V(0, a[2]*.74, 0)), tuple(m+V(0, b[2]*.64, 0)), tuple(q+V(0, b[2]*.88, 0)), tuple(m+side), tuple(m-side), tuple(p+side*1.2), tuple(p-side*1.2), tuple(q)]
+    for i, j, w in ((0, 1, 1.0), (0, 2, 1.0), (0, 3, .9)):
+        ridges.append(saddle(i, j, w))
     stone = [hull(f"peak{i}", p, ROCK[i % 3], lambda m, j, i=i: ROCK[(j*2+i+(j//5)) % 5]) for i, p in enumerate(bodies)]
     stone += [hull(f"ridge{i}", p, ROCK[(i+1) % 5], lambda m, j, i=i: ROCK[(j+i*2) % 5]) for i, p in enumerate(ridges)]
-    for i in range(11):
+    for i in range(7):
         a = i*137.5+10; rr = U(.9, 1.04)
-        cx, cz = 4.0*rr*math.sin(math.radians(a)), 3.45*rr*math.cos(math.radians(a))
+        cx, cz = 3.9*rr*math.sin(math.radians(a)), 3.3*rr*math.cos(math.radians(a))
         d = U(.25, .55)
         kids = [box("lump", [cx, d*.45, cz], [2*d, 1.3*d, 1.6*d], ROCK[i % 5], rotate=[U(-14, 14), U(0, 180), U(-14, 14)]),
                 box("chip", [cx+d*.25, d*.55, cz-d*.1], [1.7*d, 1.7*d, 1.7*d], ROCK[(i+2) % 5], rotate=[45, U(0, 90), 35], mode="intersect")]
@@ -593,21 +604,21 @@ def mountain():
     def ragged(n, cx, cz, H, line, reach, teeth, phase):
         kids = [box("cap", [cx, round(line+4, 3), cz], [9, 8, 9], SNOW[0])]
         for i in range(teeth):
-            a = phase+360*i/teeth+U(-12, 12); l = U(.45, 1.35)*(1 if i % 2 else .7); w = U(.45, .8)
+            a = phase+360*i/teeth+U(-12, 12); l = U(.8, 1.9)*(1 if i % 2 else .6); w = U(.45, .8)
             ar = math.radians(a)
             r = reach*U(.8, 1.1)
             kids.append(put(f"tongue{i}", [box("t", [0, 0, 0], R((w, w, 2.4)), SNOW[0], rotate=[0, 0, 45])], (cx+r*math.sin(ar), line-l*.35+.15, cz+r*math.cos(ar)), (U(-8, 8), a, 0)))
             kids[-1]["children"][0].update(size=R((l*1.2, l*1.2, 2.6)))
         return grp(n, kids, mode="intersect")
     snow = []
-    for i, (line, teeth) in enumerate(((4.0, 9), (2.85, 6), (3.05, 6))):
+    for i, (line, teeth) in enumerate(((3.85, 9), (2.7, 5), (3.0, 5))):
         cx, cz, H = summits[i][:3]
         parts = [shell("cap_peak", bodies[i], .07)]
-        parts += [shell(f"cap_ridge{j}", ridges[j], .06) for j in ((0, 1, 2, 3, 4) if i == 0 else (6,) if i == 1 else (7,))]
+        parts += [shell(f"cap_ridge{j}", ridges[j], .06) for j in ((0, 6, 7) if i == 0 else (4,) if i == 1 else (5,))]
         reach = summits[i][3]*(1-line/H)
         snow.append(grp(f"snow{i}", [grp("shells", parts), ragged("edge", cx, cz, H, line, reach, teeth, i*23)]))
     about = "Mass: a main summit and three side peaks as large facets (one convex solid each), crests running down from the summits with gullies between, boulders round the foot, snow lying on the upper faces with a ragged tongued lower edge."
-    return about, tags("mountain"), [L("Stone", [grp("rock", stone)], .95), L("Snow", [grp("white", snow)], .8)]
+    return about, tags("mountain"), [L("Stone", [grp("m", [grp("rock", stone)], size=.86)], .95), L("Snow", [grp("m", [grp("white", snow)], size=.86)], .8)]
 
 
 def count(x):
