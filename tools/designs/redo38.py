@@ -31,7 +31,7 @@ def plan(circles, T, c, k=1.3):
 
 def slab(circles, notches, T, c, dome=None, soft=.6, k=1.3):
     """A thick cut: outline, flat underside, softly rounded edge; dome = (x, z, width, depth, crown) swells the top."""
-    kids = plan(circles, T, c, k)+[sub(el(f"notch{i}", (x, T/2, z), (w, 14, d), c), blend=.8) for i, (x, z, w, d) in enumerate(notches)]
+    kids = plan(circles, T, c, k)+[sub(el(f"notch{i}", (x, T/2, z), (w, 14, d), c), blend=1.3) for i, (x, z, w, d) in enumerate(notches)]
     kids.append(box("faces", [0, T/2, 0], [34, T, 34], c, mode="intersect", blend=soft))
     if dome:
         x, z, w, d, crown = dome
@@ -91,7 +91,7 @@ def steak():
 
 # ================================================================ pork chops
 PORK = ((-3.4, .5, 4.5), (-.7, .2, 4.7), (1.5, -.2, 3.4), (-4.9, -.6, 3.2), (-2.6, 1.3, 4.1), (1.2, -2.2, 2.4), (3.3, -2.6, 1.6), (2.7, 2.7, 1.7))
-PORK_NOTCH = [(4.9, .9, 3.4, 2.8)]
+PORK_NOTCH = [(5.4, .8, 4.2, 2.6)]
 PORK_EYE = ((-3.4, .3, 3.5), (-1.2, .1, 3.6), (-4.4, -.7, 2.5), (-2.4, 1.2, 3.1))
 RIB = [(-4.0, -3.1, .55), (-1.0, -4.0, .75), (2.2, -3.8, .85), (5.0, -3.0, .82), (7.2, -1.5, .78), (8.4, .4, .8)]
 
@@ -123,7 +123,7 @@ def chop_pork(raw):
         seam[0]["points"] = [[x, round((top(F, x, z) or T), 3), z, r] for x, y, z, r in seam[0]["points"]]
         meat.append(inlay("fat_seam", body, seam, "#e0a850", .3, 0))
     rib = [(x, 1.75+.04*x if x < 4 else 1.85, z, r) for x, z, r in RIB]
-    rib = [((x, (top(F, x, z) or y)-r+.32, z, r) if x < 3 else (x, y, z, r)) for x, y, z, r in rib]
+    rib = [((x, (top(F, x, z) or y)-r+.14, z, r) if x < 3 else (x, y, z, r)) for x, y, z, r in rib]
     bone = [tube("rib", rib, BONE),
             tube("rib_low", [(x, 1.0, z, r*.85) for x, z, r in RIB[:4]], BONE, .4),
             sub(tube("groove", [(3.4, 2.95, -3.2, .12), (5.6, 2.8, -2.25, .2), (7.2, 2.85, -.95, .12)], "#b89468"), blend=.25),
@@ -168,7 +168,7 @@ def chop_lamb(raw):
         g = inlay("g", body, [bars[0]], SEAR, .22, 0)["children"]
         meat.append(grp("grill", [grp("spots", bars), *g[1:]]))
         meat.append(inlay("strip", body, [vein("bone_meat", ((1.3, 1.6, .25), (1.2, -.2, .4), (1.2, -2.2, .25)), 2.4, MEAT)], MEAT, .16, 0))
-    y = lambda x, z, r: (top(F, x, z) or T)-r+.3
+    y = lambda x, z, r: (top(F, x, z) or T)-r+.14
     path = [(.9, 5.6, .3), (2.0, 4.3, .5), (2.1, 2.4, .62), (1.55, .4, .64), (1.25, -1.6, .6)]
     bare = [(1.25, 1.6, -1.6, .6), (1.15, 1.8, -3.4, .55), (1.25, 2.05, -5.2, .52), (1.6, 2.35, -6.5, .58)]
     pts = [(x, y(x, z, r), z, r) for x, z, r in path[:-1]]
@@ -223,18 +223,19 @@ def raw_meat():
             el("knob", (-4.2, 3.2, -1.2), (5.8, 7.4, 6.4), RED, blend=.6),
             el("heel", (1.0, 2.0, -2.6), (7.0, 4.6, 5.0), RED, blend=1.0),
             facet("cut_under", (0, .15, 0), (0, -1, 0), RED, .5),
-            facet("cut_top", (1.0, 5.4, 0), (.16, 1, .1), RED, .5),
+            facet("cut_top", (1.0, 5.7, 0), (.2, 1, .12), RED, .7),
+            el("swell", (3.4, 4.3, -.6), (4.6, 3.6, 4.4), RED, blend=.6),
             facet("cut_end", (5.6, 3, 1.0), (1, .42, .3), RED, .4),
             facet("cut_front", (0, 3, 3.9), (-.1, .5, 1), RED, .45),
             facet("cut_back", (-1, 4.2, -3.3), (-.3, .6, -1), RED, .4),
             facet("cut_left", (-6.2, 3, -.5), (-1, .2, -.25), RED, .4),
-            sub(tube("cleft", [(-2.6, 6.9, -4.4, .1), (-1.6, 6.5, -1.6, .65), (-2.6, 6.3, 1.0, .5), (-3.0, 5.4, 4.6, .1)], RED), blend=.9)]
+            sub(tube("cleft", [(-1.4, 6.6, -4.4, .2), (-.6, 5.9, -1.8, 1.15), (-1.7, 5.7, .8, .9), (-2.0, 5.0, 4.6, .15)], RED), blend=1.0)]
     F = Field(body)
     seam = [tube("seam", surface_line(F, [(5.0, -2.2, .12), (3.2, -1.6, .25), (1.4, -.2, .36), (.7, 1.6, .2), (-.9, 2.6, .3), (-2.2, 3.4, .18), (-2.6, 4.2, .2)]), FAT),
             tube("seam_fork", surface_line(F, [(1.4, -.2, .2), (-.2, -1.4, .14), (-1.0, -2.8, .06)]), FAT),
             round_line(F, "seam_down", 3.0, [(5.0, -30, .2), (4.6, 0, .2), (4.1, 40, .24), (3.6, 75, .34), (3.4, 110, .18)], FAT),
             round_line(F, "seam_side", 3.0, [(-2.6, 55, .2), (-3.0, 80, .3), (-2.4, 105, .14)], FAT)]
-    cap = [el("cap", (-.5, 2.0, -4.6), (11, 3.0, 3.6), FAT, rotate=[0, 0, 9]), el("cap2", (3.6, 3.6, -3.4), (3.0, 5.0, 4.0), FAT, rotate=[20, 0, -20])]
+    cap = [tube("cap", [(-5.6, 1.5, -3.2, .3), (-3.4, 2.6, -3.7, 1.0), (-1.2, 1.9, -4.0, .75), (1.0, 2.6, -3.9, 1.25), (3.0, 2.0, -3.3, .8), (4.6, 3.0, -2.6, .9), (5.4, 4.0, -1.4, .3)], FAT)]
     rng = random.Random(9)
     grain = []
     for i, x0 in enumerate((-5.2, -3.9, -1.9, -.4, 2.2, 3.4, 4.6)):
@@ -244,6 +245,13 @@ def raw_meat():
     for i, (x, a) in enumerate(((-3.8, 70), (-.8, 82), (1.4, 68), (-1.8, -78), (2.0, -72), (-4.4, -62))):
         grain.append(round_line(F, f"side{i}", 3.0, [(x-.7, a-22, .03), (x, a, .13), (x+.5, a+22, .08), (x+.9, a+34, .025)], GRAIN))
     grain = [g for g in grain if len(g["points"]) > 1]; seam = [g for g in seam if len(g["points"]) > 1]
+    jr = random.Random(4)
+    for g in seam:
+        q = g["points"]; new = [q[0]]
+        for a, b in zip(q, q[1:]):
+            m = [(a[i]+b[i])/2 for i in range(4)]; m[0] += jr.uniform(-.3, .3); m[2] += jr.uniform(-.3, .3); m[3] *= jr.uniform(.6, 1.35)
+            new += [[round(v, 3) for v in m], b]
+        g["points"] = new
     meat = body+[inlay("fat_cap", body, cap, FAT, .08, .3), inlay("grain", body, grain, GRAIN, .12, 0), inlay("fat", body, seam, FAT, .24, .1)]
     about = "Mass: a rough thick chunk of raw meat: unequal rounded lobes with flat knife cuts and a cleft between two muscles, a forked fat seam over the top and down the sides, a fat cap at the back and fine grain lines."
     return about, tags("raw_meat"), [lay("Meat", meat, .4)]

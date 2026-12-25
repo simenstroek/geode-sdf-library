@@ -304,6 +304,87 @@ def sheep():
     head_spot(AN+"sheep", "c02", V(at)+rot(ro)@(V(0, .200, .28)*ln), .50*ln, 1, facing(ro))
 
 
+# ================================================================ people
+from people import Person, oval_lathe
+from redo01 import dressed, torso_part, button, patch_on, shoes, swept, hs
+from redo07 import stitch, softfold, sleeve
+from redo10 import poly
+from redo18 import over_
+from redo22 import adult_head, adult_brows, spot
+PE = "everyday/props/people/"
+def star(n, r, d, c, m=5, w=.36, **k):
+    """A plain star, one point up, its rays one repeated wedge."""
+    return grp(n, [grp("ray", [poly("wedge", [(-w*r, -.30*r), (w*r, -.30*r), (0, r)], -d/2, d/2, c)], repeat=rad(m, 0, "z")), ball("boss", [0, 0, d*.3], [.62*r, .62*r, d*1.3], c)], **k)
+def police():
+    SK, LIP, SH, SD, TR, TD, BK, BL, HA, GO, CAP, CB = "#c98f69", "#ad6d59", "#4a64a0", "#334879", "#3a4a75", "#28355a", "#35323a", "#4a4650", "#3a2b26", "#e0bb5e", "#3f5388", "#293555"
+    P = Person(1.73, "m", 1.06, head_size=1.04, pelvis=dict(at=(.008, 0), drop=.006, rot=(0, 5, -2)), chest=(-2, 3, 1), head=(1, 9, 2),
+               feet=dict(L=dict(at=(.128, .030), yaw=20), R=dict(at=(-.112, -.010), yaw=-14)), knees=dict(L=(.22, 0, 1), R=(-.12, 0, 1)),
+               hands=dict(R=dict(at=(-.330, 1.335, .215), fwd=(-.10, .97, .06), palm=(.16, -.02, 1), pose="flat"), L=dict(at=(.292, .900, .060), fwd=(.02, -.98, .14), palm=(-.95, 0, -.2), pose="rest")), elbows=dict(R=(-.50, -1, -.10), L=(.55, -.1, -1)))
+    P.report(); k = P.k; head, HF, z = adult_head(SK, "#6a4a30", LIP, "m", nose=1.05, nose_w=1.10, wide=1.0, jaw=1.06, smile=1.7, lash=.2, age=0, lips=.90)
+    skin = [P.headgrp("Head", head, blend=.004), *P.neck(SK), *P.hand("R", SK), *P.hand("L", SK), *[P.arm_tube(q, 0).shape("arm"+q, SK, .012) for q in "LR"]]
+    N0 = P.on("chest", (0, .37, 0)); body = torso_part(P, SH, .014, ("Chest", "Waist", "Pelvis")); Fs = Coat(body, (0, 0)); cb = [x for x in body if x["name"] != "Pelvis"]
+    # shirt: yoke seam, placket, pockets with flaps, collar, shoulder straps, short sleeves with a sewn hem
+    tail_ = hs("tail", (0, .955, 0), (0, -1, 0), SD); folds = [softfold(Fs, "f1", [(52, 1.115), (72, 1.085), (100, 1.095)], .017, SH), softfold(Fs, "f2", [(-50, 1.13), (-74, 1.09), (-104, 1.10)], .017, SH), softfold(Fs, "f3", [(148, 1.10), (180, 1.075), (214, 1.105)], .018, SH), softfold(Fs, "f4", [(-64, 1.30), (-50, 1.255), (-36, 1.24)], .013, SH)]
+    shirt = [grp("Shirt", [*body, *folds, tail_, box("yoke", R(P.on("chest", (0, .270, -.19))), [.7, .002, .3], SD, mode="seam", blend=.003), *[stitch(Fs, f"placket{a}", [(a, y) for y in np.linspace(1.01, 1.33, 6)], .0022, SD) for a in (-11, 11)]])]
+    tubes = {}
+    for q in "LR":
+        tb, out, hem = sleeve(P, q, SH, [x*k for x in (.072, .076, .066, .060, .052)], .335, .008, 1, [(.55, 60, 230, .014, .10), (.80, -60, 100, .012, -.05)], .026); tubes[q] = tb
+        shirt.append(grp("Sleeve"+q, [*out, *hem], blend=.030))
+    region = lambda n, F_, a, y, w, h, c=SH, rd=.2: (lambda f: grp(n, [box("where", [0, 0, .030], [w, h, .110], c, round=rd)], at=f[0], rotate=f[1]))(F_.frame(a, y, 0))
+    shirt += [over_("Pockets", cb, [region(f"pocket{sg}", Fs, sg*37, 1.215, .098, .110) for sg in (1, -1)], .0065, SH, .005), over_("Pocket_flaps", cb, [region(f"flap{sg}", Fs, sg*37, 1.262, .106, .036) for sg in (1, -1)], .0115, SH, .005)]
+    lf = [(.006, 1.440), (.052, 1.342), (.090, 1.372), (.080, 1.472), (.030, 1.462)]
+    shirt.append(over_("Collar", [*cb, *P.neck(SH, .009)], [*[poly(f"leaf{sg}", [(N0[0]+sg*x_, y_) for x_, y_ in lf], -.02, .4, SH) for sg in (1, -1)], box("stand", [0, 1.450, -.06], [.25, .052, .26], SH, rotate=[8, 0, 0])], .0095, SH, .004))
+    o, M = P.chest_; strap = [put(f"strap{sg}", M, P.on("chest", (sg*.118, .33, -.012)), [box("bar", [0, 0, 0], [.105, .3, .046], SH, round=.0)]) for sg in (1, -1)]; dl = [x for x in P.torso(SH, .014) if x["name"].startswith(("Chest", "deltoid"))]
+    shirt.append(over_("Shoulder_straps", dl, [*strap], .0085, SD, .004, cuts=[hs("low", P.on("chest", (0, .285, 0)), (0, -1, 0), SH)]))
+    brass = [button(Fs, 0, y, GO, .0080, .004) for y in (1.045, 1.10)]+[button(Fs, sg*37, 1.254, GO, .0072, .012) for sg in (1, -1)]
+    for sg in (1, -1):
+        p_ = snap(SDF(dl), [P.on("chest", (sg*.085, .40, -.012))], .010)[0]; nn = unit(np.array([SDF(dl)([p_+v])[0]-SDF(dl)([p_-v])[0] for v in np.eye(3)*.004])); brass.append(put(f"strap_button{sg}", basis((0, 0, 1), nn), p_-nn*.002, [cyl("b", [0, 0, 0], .0085, .010, GO, axis="z", round=.4)]))
+    # sleeve badge: a blank shield, gold rim
+    tb = tubes["L"]; sh_ = lambda g, c: [poly("shield", [(-.030-g, .030+g), (.030+g, .030+g), (.030+g, -.008), (0, -.042-g*1.3), (-.030-g, -.008)], -.05, .05, c)]
+    pt, nn = tb.on(.52, 90); nn = nn if nn[0] > 0 else -nn; pt = tb.at(.52)[:3]+nn*tb.at(.52)[3]; T1 = [tb.shape("s", SH)]; MM = basis(-tb.dir(.52), nn)
+    shirt += [over_("Patch_rim", T1, [put("w", MM, pt, sh_(.005, GO))], .0045, GO, .002), over_("Patch", T1, [put("w", MM, pt, sh_(0, "#7d9ad0"))], .0065, "#7d9ad0", .002)]
+    # black tie with a clip
+    ty, tx = P.on("chest", (0, .366, 0))[1], P.on("chest", (0, .366, 0))[0]
+    tie = [over_("Tie", cb, [poly("blade", [(tx-.016, ty-.012), (tx+.016, ty-.012), (.033, 1.075), (.002, 1.032), (-.029, 1.075)], -.05, .4, BL)], .012, BL, .006)]; kn = Fs.at(1, ty-.002, .009)[0][0]
+    tie.append(grp("Knot", [box("knot", [0, 0, 0], [.040, .036, .028], BL, round=.45), box("s1", [.030, -.004, 0], [.030, .08, .08], BL, rotate=[0, 0, -16], mode="sub"), box("s2", [-.030, -.004, 0], [.030, .08, .08], BL, rotate=[0, 0, 16], mode="sub")], at=R(kn), rotate=[-14, 0, 0]))
+    ca, cr = Fs.frame(0, 1.205, .014); brass.append(grp("Tie_clip", [box("bar", [0, 0, 0], [.050, .0075, .008], GO, round=.3)], at=ca, rotate=cr))
+    ba, br_ = Fs.frame(36, 1.318, .008); badge = grp("Badge", [cyl("plate", [0, 0, 0], .0265, .008, GO, axis="z", round=.3), cyl("line", [0, 0, .004], .0225, .004, "#a98436", axis="z"), star("star", .031, .012, GO, at=[0, 0, .006])], at=ba, rotate=br_); brass.append(badge)
+    # trousers with a stripe down the side
+    legs = torso_part(P, TR, .012, ("Pelvis", "Waist")); lk = []; fl = [(.42, 100, 260, .013, .03), (.50, 110, 250, .014, -.03), (.56, -60, 70, .012, .03), (.89, -80, 90, .014, .02), (.93, 60, 250, .013, -.02)]
+    for q in "LR":
+        tl, a = dressed(P, q, TR, [x*k for x in (.100, .089, .072, .069, .066)], .002, "leg", fl); lk += a; lk += [tl.band("hem"+q, .968, .030, .0030, TR, round=.3), spl("crease"+q, [[*tl.on(u, 0, -.0030)[0], .0100] for u in np.linspace(.20, .92, 6)], TR, .008)]
+        s_ = 90 if tl.on(.4, 90)[1][0]*(1 if q == "L" else -1) > 0 else -90; lk.append(spl("stripe"+q, [[*tl.on(u, s_, -.0070)[0], .0110] for u in np.linspace(.14, .955, 7)], "#7d9ad0"))
+    trousers = [*legs, *lk, hs("waist", (0, 1.000, 0), (0, 1, 0), TR)]
+    # duty belt with its cases: each a box that sits on the belt and leans with the hip
+    ub = torso_part(P, BK, .016, ("Pelvis", "Waist")); by = .030; belt = [P.belt(ub, BK, by, .050, .009)]; Fb = Coat(bigger(ub, .009), (P.pelvis_[0][0], 0)); Y = P.pelvis_[0][1]+by
+    def case(n, a, w, h, d, y=0, flap=.42, c=BK):
+        at, ro = Fb.frame(a, Y+y, d/2-.004); ro = [0, a, 0]
+        kids = [box("body", [0, 0, 0], [w, h, d], c, round=.22)]
+        if flap: kids += [box("flap", [0, h*(.5-flap/2)+.003, .003], [w+.005, h*flap, d+.004], BL, round=.22), cyl("snap", [0, h*(.5-flap)+.012, d/2+.004], .0065, .006, "#c8ccd0", axis="z", round=.5)]
+        return grp(n, kids, at=at, rotate=ro)
+    belt += [case("case1", 42, .050, .085, .032, -.012), case("case2", 66, .044, .085, .032, -.012), case("case3", -44, .078, .072, .034, -.006), case("case4", 152, .092, .080, .036, -.010), case("case5", -150, .060, .085, .034, -.012)]
+    ra, _ = Fb.frame(-98, Y, .018); radio = grp("Radio", [box("holder", [0, -.030, 0], [.066, .085, .044], BL, round=.2), box("body", [0, .020, 0], [.056, .120, .034], BK, round=.2), box("grille", [0, .018, .016], [.036, .0035, .010], "#6d6975", repeat=lin(1, 4, 1, 0, .010, 0)), rod("aerial", (-.018, .070, 0), (-.018, .165, 0), .0065, BK, round=.6), cyl("knob", [.014, .084, 0], .0085, .018, BL, round=.3)], at=ra, rotate=[0, -98, 0]); belt.append(radio)
+    bz = Fb.frame(0, Y, .003); belt.append(grp("Buckle", [box("plate", [0, 0, 0], [.066, .046, .010], "#c8ccd0", round=.3), box("rim", [0, 0, .005], [.052, .033, .010], "#9ba1a8", mode="seam", blend=.003)], at=bz[0], rotate=bz[1]))
+    # hand microphone on the shoulder, its cord over the chest to the radio
+    ma, mr = Fs.frame(-43, 1.352, .016); belt.append(grp("Microphone", [box("body", [0, 0, 0], [.044, .060, .026], BK, round=.35), box("grille", [0, .008, .012], [.028, .003, .008], "#6d6975", repeat=lin(1, 4, 1, 0, .008, 0))], at=ma, rotate=mr))
+    cord = Fs.at([-46, -56, -66, -76, -84, -91], [1.325, 1.24, 1.16, 1.09, 1.045, 1.00], [.012, .012, .008, .012, .018, .030])[0]; belt.append(spl("cord", [(*q, .0100) for q in cord], BK))
+    up_, so = shoes(P, BK, "#1f1c20", BL, True)
+    # hair cut short below the cap
+    hair = [P.headgrp("Hair", [ball("cap", [0, .662, -.082], [.715, .740, .860], HA), ball("nape", [0, .40, -.215], [.575, .46, .48], HA, blend=.06), ball("face_cut", [0, .385, .440], [.640, .900, .700], HA, mode="sub", blend=.02), box("low", [0, -.29, 0], [2, 1, 2], HA, mode="sub", blend=.02), ball("ear_cut", [.36, .43, .01], [.20, .30, .26], HA, mode="sub", blend=.02, **m_), box("top", [0, 1.32, 0], [2, 1, 2], HA, mode="sub"), box("sideburn", [.300, .510, .062], [.034, .150, .060], HA, round=.5, blend=.01, **m_)]), P.headgrp("Brows", [adult_brows(HA, z, 1.35, -.3, .006)])]
+    # peaked cap: an oval band, a crown that flares and rises to the front, a curved visor
+    ov = lambda n, prof, c, d=.055, **kw: grp(n, [oval_lathe("o", prof, d, c)], rotate=[0, 90, 0], **kw); A_, C_ = .378, .433
+    crown = grp("Crown", [ov("flare", [[.372, -.02], [.385, .03], [.440, .085], [.492, .125], [.503, .143], [.492, .158], [.40, .180], [.20, .196], [.02, .200]], CAP), ov("piping", [[.499, .134], [.512, .143], [.499, .152]], "#7d9ad0"), ball("stiffener", [0, .115, .330], [.42, .17, .22], CAP, blend=.05)], at=[0, .815, -.020], rotate=[-9, 0, 0])
+    band = grp("Band", [ov("band", [[A_, .690], [A_+.004, .700], [A_+.004, .828], [A_-.004, .840]], CB), ov("inside", [[A_-.028, .60], [A_-.028, .735]], CB, mode="sub")], at=[0, 0, -.020])
+    vis = grp("Visor", [grp("shell", [grp("tilt", [cyl("o", [0, -.62, 0], .62, 2, "#2c2930", axis="z"), cyl("i", [0, -.62, 0], .592, 3, "#2c2930", axis="z", mode="sub")], at=[0, .752, .38], rotate=[24, 0, 0])]), S("cylinder", "outline", [0, .6, .255], [.700, 2, .720], "#2c2930", mode="intersect", blend=.012), S("cylinder", "head", [0, .6, -.020], [2*A_-.03, 3, 2*C_-.03], "#2c2930", mode="sub"), box("front", [0, .6, 1.155], [3, 3, 2], "#2c2930", mode="intersect")])
+    strap_ = grp("Strap", [ov("o", [[A_+.017, .700], [A_+.019, .714], [A_+.017, .728]], GO), box("front", [0, .7, 1.075], [3, 3, 2], GO, mode="intersect")], at=[0, 0, -.020])
+    emb = grp("Emblem", [cyl("disc", [0, 0, 0], .058, .030, GO, axis="z", round=.3), star("star", .070, .040, GO, at=[0, 0, .010])], at=[0, .845, .436], rotate=[8, 0, 0])
+    cap = [P.headgrp("Cap", [crown, band, vis]), ]; brass += [P.headgrp("Cap_metal", [strap_, emb, *[cyl("strap_button", [A_+.010, .714, .055], .020, .026, GO, axis="x", round=.4, **m_)]])]
+    lay = {"Ceramic": [grp("Skin", skin), *up_, *so], "Ceramic_hair": hair, "Ceramic_uniform": [*shirt, grp("Trousers", trousers)], "Ceramic_tie": tie, "Ceramic_cap": cap, "Ceramic_belt": belt, "Ceramic_brass": brass}
+    save(PE+"police_officer_figure", "c02", "Painted figurine of a friendly police officer who raises one open hand in greeting: dark blue short-sleeved shirt with shoulder straps, black tie, darker trousers with a side stripe, peaked cap, duty belt with cases and a radio whose microphone hangs on the shoulder; no weapon, no lettering, no real force. Mass: a posed body, every garment that body a little larger; the cap an oval band under a flaring crown, its visor a tilted cylinder shell. Cut: sleeve ends, seams, lids, mouth. Added: collar, pockets and straps as the shirt's own surface a little proud, folds, plain star badge. Not mirrored: the pose is not.",
+         T("figurine", ["cop", "police officer", "policeman", "policewoman"], {n: {"material": "ceramic", "finish": ["painted"]} for n in lay}, setting=["home"], depicts="police_officer"), [L(n, [grp("Figure", q, at=[0, -.009, 0])], .25) for n, q in lay.items()])
+    a = P.on("head", (0, .660, -.05))-V(0, .009, 0); f_ = P.head_[1][:, 2]; spot(PE+"police_officer_figure", "c02", a, .755*P.hs, [f_[0], 0, f_[2]])
+
+
 FUN = {k: v for k, v in list(globals().items()) if k in ("wolf", "rat", "tiger", "fox", "sheep", "police", "king", "lettuce", "raisins")}
 if __name__ == "__main__":
     for n in sys.argv[1:] or FUN: FUN[n]()

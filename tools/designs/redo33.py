@@ -300,11 +300,11 @@ def seaweed():
             for k, p in enumerate(mid[:-1]):
                 t = k/(m-1); T = unit(mid[min(k+1, m-1)]-mid[max(k-1, 0)]); F = V(*face); N = unit(F-T*(F @ T)); A = unit(np.cross(T, N))
                 wv = math.sin(2*math.pi*t*h/27+ph+(0 if s_ > 0 else 2.0)); e = min(1, 3*t, 2.6*(1-t))
-                edge.append((*(p+A*s_*(width(t)*.5+1.3*wv*e)+N*(2.6*wv*e+width(t)*.06)), .95*(1-.4*t)))
-            blade.append(tube(f"edge{i}_{'a' if s_ > 0 else 'b'}", edge+[(*mid[-1], .6)], C[i % 4], 1.6))
+                edge.append((*(p+A*s_*(width(t)*.44+1.1*wv*e)+N*(2.1*wv*e+width(t)*.05)), max(.95, 1.1*(1-.3*t))))
+            blade.append(tube(f"edge{i}_{'a' if s_ > 0 else 'b'}", edge+[(*mid[-1], 1.05)], C[i % 4], 1.6))
         weed.append(grp(f"blade{i}", blade))
         pts, _ = samples(ctrl, 11)
-        weed.append(tube(f"rib{i}", [(*p, 1.55*(1-k/14)) for k, p in enumerate(pts[:-1])], RIB if i % 3 else "#b4c64c", .4))
+        weed.append(tube(f"rib{i}", [(*(p+V(0, 0, 1.25)*(1-k/12)), 1.25*(1-k/14)) for k, p in enumerate(pts[:-1])], RIB if i % 3 else "#b4c64c", .4))
         weed.append(tube(f"root{i}", [(x*1.4, 6.5, z*1.4+2, 1.5), (x, 11, z, 1.7), (*pts[2], 1.3)], C[2], .8))
     for i in range(9):
         a = i*.7; weed.append(tube(f"hold{i}", [(0, 12, -1, 2.0), (math.cos(a)*9, 9.5, math.sin(a)*8, 1.5), (math.cos(a)*16, 7, math.sin(a)*13, 1.0)], C[2], .8))
