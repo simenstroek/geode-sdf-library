@@ -1,0 +1,445 @@
+{
+ "about": "Glass of orange juice with a striped straw and an orange slice on the rim.",
+ "tags": {
+  "schema": 1,
+  "is": "juice",
+  "aka": [
+   "orange juice",
+   "glass of juice",
+   "oj"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Food": {
+    "material": "food"
+   },
+   "Fruit": {
+    "material": "fruit"
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "Clear_glass_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.144144,
+     "children": [
+      {
+       "name": "Clear_glass_at",
+       "at": [
+        -0.08500000000000002,
+        -0.0,
+        -0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "wall",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.4,
+            0
+           ],
+           "size": [
+            0.5,
+            0.8,
+            0.5
+           ],
+           "color": "#dff4fc",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "bore",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0.4,
+            0
+           ],
+           "size": [
+            0.43,
+            1.0,
+            0.43
+           ],
+           "color": "#dff4fc",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        },
+        {
+         "name": "floor",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.03,
+          0
+         ],
+         "size": [
+          0.46,
+          0.06,
+          0.46
+         ],
+         "color": "#dff4fc",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Food",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Food_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.144144,
+     "children": [
+      {
+       "name": "Food_at",
+       "at": [
+        -0.08500000000000002,
+        -0.0,
+        -0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "juice",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.35,
+          0
+         ],
+         "size": [
+          0.47,
+          0.6,
+          0.47
+         ],
+         "color": "#ff9d14",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "top",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.66,
+          0
+         ],
+         "size": [
+          0.45,
+          0.03,
+          0.45
+         ],
+         "color": "#ffc040",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fruit",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Fruit_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.144144,
+     "children": [
+      {
+       "name": "Fruit_at",
+       "at": [
+        -0.08500000000000002,
+        -0.0,
+        -0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "slice",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.8,
+          0
+         ],
+         "size": [
+          0.34,
+          0.06,
+          0.34
+         ],
+         "color": "#ff8a10",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "flesh",
+         "brush": "cylinder",
+         "at": [
+          0.25,
+          0.8,
+          0
+         ],
+         "size": [
+          0.27,
+          0.075,
+          0.27
+         ],
+         "color": "#ffc34a",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "seg0",
+         "brush": "cube",
+         "at": [
+          0.25,
+          0.8,
+          0
+         ],
+         "size": [
+          0.27,
+          0.014,
+          0.09
+         ],
+         "color": "#fff2cc",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          0
+         ]
+        },
+        {
+         "name": "seg1",
+         "brush": "cube",
+         "at": [
+          0.25,
+          0.8,
+          0
+         ],
+         "size": [
+          0.27,
+          0.014,
+          0.09
+         ],
+         "color": "#fff2cc",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          45
+         ]
+        },
+        {
+         "name": "seg2",
+         "brush": "cube",
+         "at": [
+          0.25,
+          0.8,
+          0
+         ],
+         "size": [
+          0.27,
+          0.014,
+          0.09
+         ],
+         "color": "#fff2cc",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          90
+         ]
+        },
+        {
+         "name": "seg3",
+         "brush": "cube",
+         "at": [
+          0.25,
+          0.8,
+          0
+         ],
+         "size": [
+          0.27,
+          0.014,
+          0.09
+         ],
+         "color": "#fff2cc",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          135
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.144144,
+     "children": [
+      {
+       "name": "Plastic_at",
+       "at": [
+        -0.08500000000000002,
+        -0.0,
+        -0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "straw",
+         "brush": "cylinder",
+         "from": [
+          -0.02,
+          0.08,
+          0
+         ],
+         "to": [
+          -0.2,
+          1.08,
+          0
+         ],
+         "radius": 0.03,
+         "color": "#e8453c",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "band0",
+         "brush": "cylinder",
+         "from": [
+          -0.146,
+          0.78,
+          0
+         ],
+         "to": [
+          -0.155,
+          0.83,
+          0
+         ],
+         "radius": 0.034,
+         "color": "#ffffff",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "band1",
+         "brush": "cylinder",
+         "from": [
+          -0.1676,
+          0.9,
+          0
+         ],
+         "to": [
+          -0.1766,
+          0.95,
+          0
+         ],
+         "radius": 0.034,
+         "color": "#ffffff",
+         "blend": 0,
+         "round": 0.2
+        },
+        {
+         "name": "band2",
+         "brush": "cylinder",
+         "from": [
+          -0.1892,
+          1.02,
+          0
+         ],
+         "to": [
+          -0.1982,
+          1.07,
+          0
+         ],
+         "radius": 0.034,
+         "color": "#ffffff",
+         "blend": 0,
+         "round": 0.2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
