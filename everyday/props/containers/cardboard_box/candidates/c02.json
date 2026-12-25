@@ -1,0 +1,1050 @@
+{
+ "about": "Mass: an open corrugated carton, 40 x 29 x 30 cm. Cut: hollow inside, hand holes in the ends, fluted cut edges, creases, the bottom flap slit. Added: four flaps standing open at different angles, parcel tape with torn ends, two raised this-way-up arrows.",
+ "tags": {
+  "schema": 1,
+  "is": "cardboard_box",
+  "aka": [
+   "box",
+   "carton",
+   "moving box",
+   "package"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Cardboard": {
+    "material": "cardboard"
+   },
+   "Cardboard_flaps": {
+    "material": "cardboard"
+   }
+  },
+  "setting": [
+   "home",
+   "shop"
+  ],
+  "parts": {
+   "flaps": {
+    "layers": [
+     "Cardboard_flaps"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.289,
+     0.1455
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Cardboard",
+   "roughness": 0.92,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shell",
+     "brush": "cube",
+     "at": [
+      0,
+      0.145,
+      0
+     ],
+     "size": [
+      0.4,
+      0.29,
+      0.3
+     ],
+     "color": "#c4945a",
+     "round": 0.012,
+     "blend": 0
+    },
+    {
+     "name": "hollow",
+     "brush": "cube",
+     "at": [
+      0,
+      0.20400000000000001,
+      0
+     ],
+     "size": [
+      0.382,
+      0.39,
+      0.282
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "lap",
+     "brush": "cube",
+     "at": [
+      -0.17,
+      0.145,
+      -0.15
+     ],
+     "size": [
+      0.003,
+      0.39,
+      0.012
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0.002,
+     "mode": "seam"
+    },
+    {
+     "name": "bottom_fold",
+     "brush": "cube",
+     "at": [
+      0,
+      0.008,
+      0
+     ],
+     "size": [
+      0.5,
+      0.0028,
+      0.4
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0.0018,
+     "mode": "seam"
+    },
+    {
+     "name": "flute_f",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.29,
+      0.1455
+     ],
+     "size": [
+      0.0048,
+      0.022,
+      0.0048
+     ],
+     "color": "#8a6136",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       42,
+       1,
+       1
+      ],
+      "steps": [
+       0.009,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "name": "flutes_side",
+     "at": [
+      0.1955,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "flute",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.29,
+        0
+       ],
+       "size": [
+        0.0048,
+        0.022,
+        0.0048
+       ],
+       "color": "#8a6136",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         31
+        ],
+        "steps": [
+         0,
+         0,
+         0.009
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "flute_b",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.29,
+      -0.1455
+     ],
+     "size": [
+      0.0048,
+      0.022,
+      0.0048
+     ],
+     "color": "#8a6136",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       42,
+       1,
+       1
+      ],
+      "steps": [
+       0.009,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "name": "hand",
+     "at": [
+      0.2,
+      0.20299999999999999,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "mid",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04,
+        0.034,
+        0.066
+       ],
+       "color": "#8a6136",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "end",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.033
+       ],
+       "size": [
+        0.034,
+        0.04,
+        0.034
+       ],
+       "color": "#8a6136",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "floor_slit",
+     "brush": "cube",
+     "at": [
+      0,
+      0.009,
+      0
+     ],
+     "size": [
+      0.37,
+      0.012,
+      0.004
+     ],
+     "color": "#8a6136",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "tape_end",
+     "at": [
+      0.2006,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "strip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.045,
+        0
+       ],
+       "size": [
+        0.0022,
+        0.09,
+        0.062
+       ],
+       "color": "#a8844e",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "tear0",
+       "at": [
+        0,
+        0.09,
+        -0.022
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "t",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.0022,
+          0.0156,
+          0.0156
+         ],
+         "color": "#a8844e",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          45,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "name": "tear1",
+       "at": [
+        0,
+        0.09,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "t",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.0022,
+          0.0156,
+          0.0156
+         ],
+         "color": "#a8844e",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          45,
+          0,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "name": "tear2",
+       "at": [
+        0,
+        0.09,
+        0.022
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "t",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.0022,
+          0.0156,
+          0.0156
+         ],
+         "color": "#a8844e",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          45,
+          0,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tape_bottom",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0012,
+      0
+     ],
+     "size": [
+      0.4,
+      0.0024,
+      0.062
+     ],
+     "color": "#a8844e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tape_shine",
+     "brush": "cube",
+     "at": [
+      0.20140000000000002,
+      0.042,
+      0.012
+     ],
+     "size": [
+      0.0012,
+      0.078,
+      0.006
+     ],
+     "color": "#c7a773",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "arrow",
+     "at": [
+      0.135,
+      0.174,
+      0.1504
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       1,
+       1
+      ],
+      "steps": [
+       0.046,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "stem",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.012,
+        0.036,
+        0.003
+       ],
+       "color": "#9c7040",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "head",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.0295,
+          0.0
+         ],
+         "size": [
+          0.034,
+          0.025,
+          0.003
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -0.02243,
+          0.00847,
+          0.0
+         ],
+         "size": [
+          0.0748,
+          0.0748,
+          0.0748
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          34.2157
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          0.02243,
+          0.00847,
+          0.0
+         ],
+         "size": [
+          0.0748,
+          0.0748,
+          0.0748
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          145.7843
+         ],
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "base",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.027,
+        0
+       ],
+       "size": [
+        0.03,
+        0.007,
+        0.003
+       ],
+       "color": "#9c7040",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cardboard_flaps",
+   "roughness": 0.92,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "front",
+     "at": [
+      0.0,
+      0.289,
+      0.1455
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "leaning",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        62.0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "leaf",
+         "brush": "cube",
+         "at": [
+          0,
+          0.0735,
+          0
+         ],
+         "size": [
+          0.392,
+          0.147,
+          0.009
+         ],
+         "color": "#d3a56c",
+         "round": 0.01,
+         "blend": 0
+        },
+        {
+         "name": "flutes",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.147,
+          0
+         ],
+         "size": [
+          0.0048,
+          0.03,
+          0.0048
+         ],
+         "color": "#8a6136",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           42,
+           1,
+           1
+          ],
+          "steps": [
+           0.009,
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "name": "crease",
+         "brush": "cube",
+         "at": [
+          0,
+          0.007,
+          0
+         ],
+         "size": [
+          0.41200000000000003,
+          0.0026,
+          0.009999999999999998
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0.0018,
+         "mode": "seam"
+        },
+        {
+         "name": "tape",
+         "brush": "cube",
+         "at": [
+          0,
+          0.125,
+          0
+         ],
+         "size": [
+          0.062,
+          0.046,
+          0.010799999999999999
+         ],
+         "color": "#a8844e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "shine",
+         "brush": "cube",
+         "at": [
+          0.014,
+          0.125,
+          0
+         ],
+         "size": [
+          0.006,
+          0.044,
+          0.012
+         ],
+         "color": "#c7a773",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "back",
+     "at": [
+      0.0,
+      0.289,
+      -0.1455
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      180,
+      0
+     ],
+     "children": [
+      {
+       "name": "leaning",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        16.0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "leaf",
+         "brush": "cube",
+         "at": [
+          0,
+          0.0735,
+          0
+         ],
+         "size": [
+          0.392,
+          0.147,
+          0.009
+         ],
+         "color": "#d3a56c",
+         "round": 0.01,
+         "blend": 0
+        },
+        {
+         "name": "flutes",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.147,
+          0
+         ],
+         "size": [
+          0.0048,
+          0.03,
+          0.0048
+         ],
+         "color": "#8a6136",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           42,
+           1,
+           1
+          ],
+          "steps": [
+           0.009,
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "name": "crease",
+         "brush": "cube",
+         "at": [
+          0,
+          0.007,
+          0
+         ],
+         "size": [
+          0.41200000000000003,
+          0.0026,
+          0.009999999999999998
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0.0018,
+         "mode": "seam"
+        },
+        {
+         "name": "tape",
+         "brush": "cube",
+         "at": [
+          0,
+          0.125,
+          0
+         ],
+         "size": [
+          0.062,
+          0.046,
+          0.010799999999999999
+         ],
+         "color": "#a8844e",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "shine",
+         "brush": "cube",
+         "at": [
+          0.014,
+          0.125,
+          0
+         ],
+         "size": [
+          0.006,
+          0.044,
+          0.012
+         ],
+         "color": "#c7a773",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "at": [
+      0.1955,
+      0.289,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      90,
+      0
+     ],
+     "children": [
+      {
+       "name": "leaning",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        28.0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "leaf",
+         "brush": "cube",
+         "at": [
+          0,
+          0.07,
+          0
+         ],
+         "size": [
+          0.27399999999999997,
+          0.14,
+          0.009
+         ],
+         "color": "#c4945a",
+         "round": 0.01,
+         "blend": 0
+        },
+        {
+         "name": "flutes",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.14,
+          0
+         ],
+         "size": [
+          0.0048,
+          0.03,
+          0.0048
+         ],
+         "color": "#8a6136",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           29,
+           1,
+           1
+          ],
+          "steps": [
+           0.009,
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "name": "crease",
+         "brush": "cube",
+         "at": [
+          0,
+          0.007,
+          0
+         ],
+         "size": [
+          0.294,
+          0.0026,
+          0.009999999999999998
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0.0018,
+         "mode": "seam"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left",
+     "at": [
+      -0.1955,
+      0.289,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "leaning",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        22.0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "leaf",
+         "brush": "cube",
+         "at": [
+          0,
+          0.07,
+          0
+         ],
+         "size": [
+          0.27399999999999997,
+          0.14,
+          0.009
+         ],
+         "color": "#c4945a",
+         "round": 0.01,
+         "blend": 0
+        },
+        {
+         "name": "flutes",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.14,
+          0
+         ],
+         "size": [
+          0.0048,
+          0.03,
+          0.0048
+         ],
+         "color": "#8a6136",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           29,
+           1,
+           1
+          ],
+          "steps": [
+           0.009,
+           0,
+           0
+          ]
+         }
+        },
+        {
+         "name": "crease",
+         "brush": "cube",
+         "at": [
+          0,
+          0.007,
+          0
+         ],
+         "size": [
+          0.294,
+          0.0026,
+          0.009999999999999998
+         ],
+         "color": "#9c7040",
+         "round": 0,
+         "blend": 0.0018,
+         "mode": "seam"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
