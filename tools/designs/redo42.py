@@ -20,6 +20,11 @@ def cm(n, shapes, rough, y=0.): return L(n, [grp(n+"_g", shapes, at=[0, round(y*
 
 
 # ================================================================ oak
+def smaller(x, f=.97):
+    """The same shape at f times its size about the origin."""
+    if "points" in x: return {**x, "points": [R(V(p)*f) for p in x["points"]]}
+    if "children" in x: return {**x, "at": R(V(x["at"])*f), "size": f}
+    return {**x, "at": R(V(x["at"])*f), "size": R(V(x["size"])*f)}
 def oak_tree():
     BK, BK2, BD, G1, G2 = "#6b5039", "#7a5d44", "#4d3a2a", "#38692b", "#528a38"
     rng = random.Random(11)
@@ -42,8 +47,8 @@ def oak_tree():
         a_ = unit(f[:3]-q[:3]); m = q[:3]+a_*.22+(e-q[:3])*.30; m2 = (m+e)/2+V(rng.uniform(-.05, .05), -.05, rng.uniform(-.05, .05)); wood.append(spl(f"branch{i}", [(*q[:3], q[3]*.60), (*m, q[3]*.56), (*m2, q[3]*.42), (*e, .035)], BK2 if i % 3 else BK, .06))
     # bark: long proud ridges between furrows that follow the trunk and run on into roots and limbs
     F = SDF(wood[:12])
-    for i in range(11):
-        a = 360/11*i+rng.uniform(-6, 6); y0, y1 = rng.uniform(.28, .5), rng.uniform(1.15, 1.6); pts = []
+    for i in range(9):
+        a = 360/9*i+rng.uniform(-6, 6); y0, y1 = rng.uniform(.28, .5), rng.uniform(1.15, 1.6); pts = []
         for k in range(5):
             t = k/4; y = y0+(y1-y0)*t; b = math.radians(a+7*math.sin(3*t+i)); d = V(math.sin(b), 0, math.cos(b)); p = F.hits([V(0, y, 0)+d*3], [-d])[0][0]; pts.append((*(p+d*.012), .045*(.3, 1, 1.15, .9, .3)[k]))
         wood.append(spl(f"furrow{i}", pts, BD, .02, mode="sub"))
@@ -59,12 +64,12 @@ def oak_tree():
         return spl(n, P, c, 0, curvature=0)
     def mass(v, c, c2):
         core = [el("core", ((0, .06, -.05)[v], 0, 0), ((1.46, 1.30, 1.40)[v], .96, (1.36, 1.46, 1.24)[v]), c), el("lobe", ((.30, -.28, .12)[v], -.02, (.16, .22, -.32)[v]), (.88, .80, .84), c, blend=.12)]
-        return core+[tufts("low", 5+v, (13, 14, 13)[v], -.45, .20, .27, .165, c), tufts("high", 15+v, (14, 14, 15)[v], .16, 1.0, .25, .165, c2)]
+        return core+[tufts("low", 5+v, (12, 13, 12)[v], -.45, .20, .27, .165, c), tufts("high", 15+v, (13, 12, 13)[v], .16, 1.0, .25, .165, c2)]
     leaf = []
     for i, (c, r) in enumerate(cl):
         out = V(c[0], 0, c[2]); q = np.linalg.norm(out); ax = unit(V(0, 1, 0)+out*(.20 if q > .3 else 0)); M = facing(ax) @ rot([0, rng.uniform(0, 360), 0])
         leaf.append(grp(f"mass{i}", mass(i % 3, G1, G2), at=R(c), rotate=euler(M), size=round(r*.99, 3)))
-    plain("oak_tree", "Mass: stout flared trunk with spreading roots; five strong limbs fork into branches, each carrying one leaf mass. Crown: 22 leaf masses of three unlike kinds, a low domed core under thick pointed tufts that reach out and down, turned and sized differently, with gaps where the branches show. Cut: bark furrows, knot.", [L("Wood", [grp("tree", [*wood, box("ground", [0, -2, 0], [9, 4, 9], BD, mode="sub")], size=.97)], .9), L("Leaf", [grp("crown", leaf, size=.97)], .8)])
+    plain("oak_tree", "Mass: stout flared trunk with spreading roots; five strong limbs fork into branches, each carrying one leaf mass. Crown: 22 leaf masses of three unlike kinds, a low domed core under thick pointed tufts that reach out and down, turned and sized differently, with gaps where the branches show. Cut: bark furrows, knot.", [L("Wood", [*[smaller(x) for x in wood], box("ground", [0, -2, 0], [9, 4, 9], BD, mode="sub")], .9), L("Leaf", [{**x, "at": R(V(x["at"])*.97), "size": round(x["size"]*.97, 3)} for x in leaf], .8)])
 
 
 # ================================================================ cloud (metres)
