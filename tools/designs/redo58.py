@@ -136,8 +136,7 @@ def rooster():
 # ================================================================ peacock (1 unit = 50 cm)
 def fan_row(n, m, r0, kids, keep, half, z, tilt=0):
     """m copies of one feather round a circle (its length along y, its middle r0 from the centre), those further than `keep` degrees from upright cut away. half: turned by half a step."""
-    a = 90-keep; c = kids[0]["color"]; wedge = grp("open", [box("a", [0, -4, 0], [16, 8, 3], c), box("b", [0, 0, 0], [16, 8, 3], c, mode="intersect")], mode="sub")
-    w = [box(q, R([4*sg*cs(a)*-0-4*sg*sn(a), -4*cs(a), 0]), [16, 8, 3], c, rotate=[0, 0, -sg*a], **({"mode": "intersect"} if i else {})) for i, (q, sg) in enumerate((("a", 1), ("b", -1)))]; wedge["children"] = w
+    a = 180-keep; c = kids[0]["color"]; h = 1.75; wedge = S("prism", "open", [0, -h/2, 0], [2*h*math.tan(math.radians(a)), 1, h], c, axis="z", mode="sub")
     return grp(n, [grp("ring", [grp("feather", kids, at=[0, 0, 0], repeat=rad(m, r0, "z"))], rotate=[0, 0, 180/m if half else 0]), wedge], at=[0, 0, z])
 def peacock():
     BL, BL2, TE, GN, GN2, GOL, BR, CR, RU, LG = "#2458c4", "#1b459f", "#1f8a92", "#3f9a52", "#2f7f49", "#c9b04a", "#8a6a4a", "#e5d3ab", "#b9682f", "#b39a82"
@@ -155,6 +154,7 @@ def peacock():
     for sg in (1, -1):
         v = side(sg); br += edged(f"flank{sg}_", F, [v(z, y) for z, y in ((.20, .76), (.05, .71), (-.11, .69), (-.27, .70))], (0, -.45, -.9), .150, .19, .024, alt(shade(TE, .86), 4, 1.08, .94), BL2, 5, .5)
         br += plume(f"leg{sg}_", F, [v(z+.05*sg, y) for z, y in ((.06, .63), (-.07, .63), (.0, .54))], (0, -1, -.1), .10, .13, .022, alt(BR, 3, 1.08, .94), 7, .6)
+    br += rows_on("vent", F, [(back, .80, (-.12, 0, .12)), (back, .68, (-.17, -.06, .06, .17)), (back, .57, (-.07, .07))], lambda x: (x*.8, -1, -.35), .14, .19, .026, shade(BR, 1.25), "#5d4a37", 7, .5)
     # wings: barred shield, rust flight feathers, held a little low
     wing = [ball("wing", [.235, .915, -.095], [.15, .36, .72], CR, rotate=[4, -6, 8], blend=.03)]; Fw = B.Hide([*body, *two(wing)])
     fw = wing_rows(Fw, (.20, .925), 6, [("primary", .46, [.000, .055, .110], .085, [.38, .38, .34], .024, [RU, shade(RU, .86), RU], None, 0, .05, 0, 0, .02),
@@ -203,7 +203,7 @@ def flamingo():
     core = [ball("body", [0, 1.40, -.10], [.56, .54, .98], C, rotate=[-2, 0, 0]), ball("breast", [0, 1.42, .18], [.46, .48, .46], C, blend=.14)]
     neck = [spl("neck", [(0, 1.44, .22, .205), (0, 1.43, .44, .125), (0, 1.58, .605, .088), (0, 1.80, .600, .077), (0, 2.00, .480, .071), (0, 2.19, .385, .069), (0, 2.345, .430, .071), (0, 2.39, .54, .074)], C, .12)]
     rear = [spl("rump", [(0, 1.38, -.42, .19), (0, 1.35, -.60, .110)], C, .12)]
-    th = [spl("thighR", [(-.115, 1.26, -.06, .150), (-.095, 1.06, -.05, .085), (-.080, .93, -.045, .052)], C, .06), spl("thighL", [(.125, 1.28, -.06, .150), (.125, 1.12, -.19, .085), (.120, 1.03, -.30, .052)], C, .06)]
+    th = [spl("thighR", [(-.115, 1.26, -.06, .150), (-.095, 1.06, -.05, .085), (-.085, .93, -.060, .056), (-.080, .82, -.073, .046)], C, .06), spl("thighL", [(.125, 1.28, -.06, .150), (.125, 1.12, -.19, .085), (.120, 1.03, -.30, .052)], C, .06)]
     at, ro = (0, 2.385, .585), (34, 14, 0); HD = lambda p: V(at)+rot(ro)@V(p); H = lambda n, k: grp(n, k, at=R(at), rotate=list(ro))
     skull = [ball("skull", [0, 0, 0], [.172, .180, .250], C), ball("face", [0, -.010, .070], [.140, .140, .160], C, blend=.04)]
     body = [*core, *neck, *rear, *th]; sk = flat(skull, at, ro, 1); sk[0]["blend"] = .05; F = B.Hide([*body, *sk])
@@ -214,7 +214,7 @@ def flamingo():
     fw += [ball("bend", [.235, 1.42, .165], [.15, .32, .24], C, rotate=[-7, 14, 6], blend=.03)]
     bk = rows_on("back", F, [(over, .10, (-.09, .09)), (over, -.03, (-.16, 0, .16)), (over, -.17, (-.08, .08)), (over, -.30, (-.15, 0, .15)), (over, -.44, (-.07, .07))], lambda x: (x*.2, -.05, -1), .160, .23, .026, C, HEM, 5, .45, (1, .93))
     # long loose feathers that droop over the wing tips
-    dr = two([y for i, (x, z, sx, l) in enumerate(((.05, -.38, .06, .42), (.13, -.34, .22, .42), (.20, -.27, .38, .38))) for y in edged(f"droop{i}", Fw, [over(x, z)], (sx, -.35, -1), .100, l, .026, [(CO, C2, CO)[i]], HEM, 4, .35)])
+    dr = two([y for i, (x, z, sx, l) in enumerate(((.05, -.38, .06, .42), (.13, -.34, .22, .42), (.20, -.27, .38, .38))) for y in edged(f"droop{i}", Fw, [over(x, z)], (sx, -.45, -1), .110, l, .026, [(CO, C2, CO)[i]], HEM, 1.5, .30)])
     br = rows_on("breast", F, [(front, 1.30, (-.13, 0, .13)), (front, 1.20, (-.07, .07))], lambda x: (x*.5, -1, -.5), .15, .19, .024, C, HEM, 4, .5, (1, .94))
     for sg in (1, -1): br += edged(f"flank{sg}_", F, [side(sg)(z, y) for z, y in ((.20, 1.27), (.05, 1.215), (-.12, 1.20), (-.30, 1.22), (-.46, 1.26))], (0, -.25, -1), .150, .21, .026, alt(C, 5, 1, .94), HEM, 4, .5)
     tl = [plate(f"tail{i}", (x, 1.37-y, -.58), (sx, -.32, -1), (nx, 1, -.32), .115, l, .030, (C2, C)[i % 2], **({} if i == 0 else m_)) for i, (x, y, sx, nx, l) in enumerate(((0, 0, 0, 0, .30), (.045, .010, .12, .2, .29), (.082, .028, .25, .4, .25)))]
@@ -223,7 +223,7 @@ def flamingo():
     U = [(0, -.004, .110, .066), (0, -.004, .185, .060), (0, -.030, .255, .055), (0, -.090, .300, .048), (0, -.155, .305, .036), (0, -.200, .290, .018)]
     bill = [grp("bill", [spl("pale", U[:4], PA), spl("dark", [(0, -.054, .278, .0565), (0, -.098, .303, .052), (0, -.157, .307, .039), (0, -.206, .289, .020)], BK), {**spl("gape", [(.068, -.028, .095, .011), (.064, -.036, .175, .011), (.057, -.066, .225, .011), (.050, -.115, .262, .011), (.036, -.165, .275, .011)], "#a8605c", mode="sub"), **m_}]), ball("nostril", [.040, .032, .180], [.018, .014, .050], "#a8605c", mode="sub", **m_)]
     # legs: the right one carries, the left is drawn up, its toes hanging
-    a, claws = web_foot("legR", (-.080, .900, -.045), (-.045, .090, .02), .044, .27, 33, LG, "#de747c", "#5a3a3c", -4); legs = [*a]
+    a, claws = web_foot("legR", (-.080, .800, -.075), (-.045, .090, .02), .044, .27, 33, LG, "#de747c", "#5a3a3c", -4); legs = [*a, ball("legR_joint", [-.080, .800, -.078], [.135, .130, .135], LG, blend=.02)]
     k0, k1 = V(.120, 1.000, -.340), V(.085, .640, .115); legs += [shank("legL_shank", k0, k1, .040, LG, 9), ball("legL_hock", R(k0), [.108, .115, .118], LG), ball("legL_ankle", R(k1), [.095, .095, .095], LG)]
     for i, (x, z, l) in enumerate(((.045, .05, .185), (.0, .10, .215), (-.045, .05, .185))):
         e = k1+V(x, -l, z*.55); m = k1+V(x*.8, -l*.45, z*.75); legs += [spl(f"legL_toe{i}", [(*k1, .034), (*m, .031), (*e, .024)], LG, .02), ball(f"legL_joint{i}", R(m), [.072]*3, LG, blend=.010)]; claws.append(spl(f"legL_claw{i}", [(*(e+V(0, .01, 0)), .017), (*(e+V(x*.1, -.045, -.004)), .010)], "#5a3a3c"))

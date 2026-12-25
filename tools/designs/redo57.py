@@ -203,7 +203,7 @@ def apron():
     dots = lambda n, base, rise, x0, y0, nx, ny, extra: grp(n, [zc("a", x0, y0, .150, .150, W, 2, 4, repeat=lin(nx, ny, 1, .92, .92, 0)), zc("b", x0+.46, y0+.46, .150, .150, W, 2, 4, repeat=lin(nx, ny, 1, .92, .92, 0)), {**grp("skin", bigger(base, rise, W)), "mode": "intersect", "blend": .010}, *extra])
     PX, PY, PW, PH = .0, 3.10, 3.30, 1.90; pbase = [*form, *wv]; plow = Cloth(bigger(pbase, .075))
     pbox = lambda e, c, **k: box("pocket_area", [PX, PY, 2], [PW+2*e, PH+2*e, 4], c, round=.10 if e <= 0 else 0, **k)
-    cloth_dots = dots("Dots", full, .014, 0, 4.10, 7, 10, [pbox(.10, W, mode="sub"), {**grp("behind", bigger([*form, *wv], -.05, W)), "mode": "sub"}, *trim(.10, W)])
+    cloth_dots = dots("Dots", full, .014, 0, 4.07, 7, 10, [pbox(.10, W, mode="sub"), {**grp("behind", bigger([*form, *wv], -.05, W)), "mode": "sub"}, *trim(.10, W)])
     pocket = over_("Pocket", pbase, [pbox(0, C)], .075, C, .035); pdots = dots("Pocket_dots", pbase, .089, 0, 2.92, 5, 3, [{**grp("behind", bigger(pbase, .04, W)), "mode": "sub"}, box("keep", [PX, PY-.20, 2], [PW-.20, PH-.50, 9], W, mode="intersect")])
     phem = over_("Pocket_hem", pbase, [box("h", [PX, PY+PH/2-.13, 2], [PW+.04, .28, 4], CL2)], .110, CL2, .03)
     g = lambda n, p, w=.024, m=8, Q=F, l=.002: Q.line(n, fr, p, w, CD, l, .012, m, mode="sub")
