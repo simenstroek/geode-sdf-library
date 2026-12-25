@@ -25,6 +25,12 @@ def eye_pair(*a, **k):
         for x in g["children"]:
             if x["name"] == "opening": h = x["children"][1]["children"][1]; h["at"] = [0, round(h["at"][1]*.93, 5), 0]
     return c, e
+def head_spot(d, at, size, front_=None):
+    """Where a hat sits: the middle of the head just above the eyes, and its width there."""
+    import json
+    f = ROOT/d/"candidates/c02.json"; j = json.loads(f.read_text(encoding="utf8")); c = np.zeros(3)
+    if front_: c = V(j["layers"][1]["shapes"][0]["at"])      # `finish` has centred the animal
+    j["tags"]["sockets"] = {"head": {"takes": "head", "at": R(V(at)+c), "size": round(size, 4), **({"front": R(front_)} if front_ else {})}}; f.write_text(json.dumps(j, indent=1), encoding="utf8")
 def by_colour(shapes, cols):
     """The part of a list that is made in these colours: one felt, one layer. A group with an intersect stays whole."""
     out = []
@@ -54,9 +60,9 @@ def bull():
     h = B.Head(C)
     h.mass(ball("skull", [0, .055, .15], [.50, .44, .54], C), spl("topline", [(0, .10, .02, .165), (0, .115, .28, .150), (0, .060, .56, .120), (0, .010, .80, .105)], C, .06), spl("poll", [(0, .235, -.01, .100), (.12, .225, -.02, .085), (.20, .190, -.02, .070)], C, .05, **m_),
            ball("jowl", [.120, -.130, .190], [.185, .37, .42], C, blend=.05, **m_), spl("jawbone", [(.115, -.235, .22, .060), (.085, -.215, .45, .060), (.055, -.185, .72, .060)], C, .05, **m_), spl("middle", [(0, -.06, .20, .17), (0, -.06, .50, .145), (0, -.065, .80, .130)], C, .06),
-           spl("orbit", [(.175, .125, .20, .052), (.190, .150, .30, .050), (.165, .120, .42, .034)], C, .035, **m_), spl("cheekbone", [(.185, .010, .32, .042), (.150, -.020, .50, .032), (.115, -.035, .64, .024)], C, .03, **m_),
+           spl("orbit", [(.160, .165, .15, .040), (.182, .185, .25, .038), (.176, .172, .36, .026)], C, .035, **m_), spl("cheekbone", [(.185, .010, .32, .042), (.150, -.020, .50, .032), (.115, -.035, .64, .024)], C, .03, **m_),
            ball("muzzle", [0, -.030, .870], [.385, .265, .280], C, blend=.05), ball("nose_wing", [.095, .015, .900], [.150, .160, .190], C, blend=.04, **m_), ball("lip", [.075, -.105, .895], [.190, .150, .190], C, blend=.03, **m_), ball("chin", [0, -.190, .830], [.240, .120, .250], C, blend=.02))
-    mass = list(h.coat); ec, ey = eye_pair(h.F, (.19, .085, .33), 52, 2, .076, .056, .046, 38, "#4a2a18", C, "#1e1410", (.95, .85), .016, face=.5)
+    mass = list(h.coat); ec, ey = eye_pair(h.F, (.20, .075, .31), 60, 0, .070, .066, .058, 0, "#4a2a18", C, "#1e1410", (.95, .85), .016, face=.35)
     ring_ = patches("muzzle_ring", mass, [ball("r", [0, -.07, .97], [.60, .56, .50], M, rotate=[-12, 0, 0])], M, .008)
     pad = [patches("nose_pad", mass, [ball("p", [0, .040, 1.030], [.40, .25, .32], SK), ball("p2", [0, -.030, 1.05], [.20, .22, .20], SK)], SK, .018)]
     for k, F_ in ((h.coat, 1), (pad, 1)): pass
@@ -87,6 +93,7 @@ def bull():
     Ls = [("Beef", inflate(body, -.05, "#a8443c"), .6), ("Fur_brown", [grp("coat", [*coat, *hd["coat"], *lay_, *T_]), *socks], .8), ("Horn_horns", hd["horn"], .4), ("Skin_muzzle", [G("Muzzle", pad)], .45), ("Horn_hooves", horn, .5), ("Obsidian_eyes", [G("Eyes", ey)], .10)]
     animal_out(AN+"bull", "c02", "Brown bull standing square, the head level and a little turned. Mass: deep barrel, high neck crest and shoulders, brisket and dewlap, croup and thighs as tapered blended masses on real joints; head a broad wedge with jowl, brow and wide muzzle. Cut: lids, ears, nostrils, mouth, soft folds between the big muscles, cloven hooves flat on the ground. Added: horns that sweep out, forward and up with dark tips, curls between them, pale muzzle ring and bare nose pad, dark stockings as proud patches of the leg's own surface, tail with a thick tuft. Mirror: head; legs differ.",
                "bull", ["ox", "steer", "angus"], ["farm"], Ls, {"Beef": "beef", "Fur_brown": {"material": "fur", "hollow": True}, "Horn_horns": "horn", "Skin_muzzle": "skin", "Horn_hooves": "horn", "Obsidian_eyes": "obsidian"})
+    w = V(at)+rot(ro)@(V(0, .165, .235)*ln); head_spot(AN+"bull", w, .46*ln, [math.sin(math.radians(ro[1])), 0, math.cos(math.radians(ro[1]))])
 
 
 # ================================================================ bat (drawn in decimetres)
@@ -131,6 +138,7 @@ def bat():
     Ls = [("Meat", [U("Meat", inflate(body, -.05, "#a8443c"))], .6), ("Fur_brown", [U("Fur", [*body, *legs, *ruff, *nape, H("Head", [*skull, *ec, ears, *smile, *tuft], blend=.05)])], .85), ("Skin_wings", [U("Skin", [wing(1), tail_, *toes, H("Lining", [lining]), H("Nose", nose)])], .6), ("Obsidian_eyes", [U("Eyes", [H("Eyes", ey)])], .10), ("Wood_stand", [U("Stand", stand)], .6)]
     save(AN+"bat", "c02", "Small brown bat with its wings spread, carried by a turned wooden stand. Drawn in decimetres inside a shrunk group. Mass: plump furry body, round head with short snout and big ears. Wings: thumb hook, wrist, three long jointed fingers and forearm as raised bones; every field of skin between them is a shell of its own that hangs back and is scalloped along the open edge; tail skin between the feet. Cut: ear scoops, lids, nostrils, smile. Added: pale bib and a few large tufts, toes with claws. Mirror x.",
          T("bat", ["fruit bat", "flying fox"], {"Meat": "meat", "Fur_brown": {"material": "fur", "hollow": True}, "Skin_wings": "skin", "Obsidian_eyes": "obsidian", "Wood_stand": "wood"}, setting=["forest"]), [L(n, k, r) for n, k, r in Ls])
+    head_spot(AN+"bat", (0, .191, .012), .048)
 
 
 # ================================================================ spider (a soft toy, drawn in decimetres)
@@ -152,7 +160,7 @@ def spider():
         a = math.radians(az); d = V(math.sin(a), 0, math.cos(a)); r0 = V(.30 if i in (0, 3) else .38, .74, z0); f = lambda u, y: r0*[1, 0, 1]+d*u+V(0, y, 0)
         h0, h1, k0, k1, t1, m1, ft = f(0, .72), f(.20, .84), f(.50, kn-.06), f(.70, kn-.04), f(.98, .74), f(1.14, .30), f(reach-.06, .10)
         seg = lambda n, a, b, ra, rm, rb, c, bow=0: spl(n, [(*a, ra), (*(a+(b-a)*.35+V(0, bow, 0)), rm), (*(a+(b-a)*.72+V(0, bow, 0)), rm*.96), (*b, rb)], c)
-        k = [seg("hip", h0, h1, .115, .125, .100, K2), seg("thigh", h1, k0, .105, .148, .112, K, .02), seg("knee", k0, k1, .118, .152, .112, TN, .035), seg("shin", k1, t1, .105, .136, .100, K), seg("ankle", t1+(t1-k1)*.0, f(1.03, .58), .110, .122, .105, TN), seg("foot", f(1.03, .58), m1, .100, .112, .092, K), ball("pad", R(ft+V(0, -.005, 0)), [.27, .20, .27], TN, blend=.02)]
+        k = [seg("hip", h0, h1, .115, .125, .100, K2), seg("thigh", h1, k0, .105, .148, .112, K, .02), seg("knee", k0, k1, .118, .152, .112, TN, .035), seg("shin", k1, t1, .105, .136, .100, K), seg("ankle", t1+(t1-k1)*.0, f(1.03, .58), .110, .122, .105, TN), seg("foot", f(1.03, .58), m1, .100, .112, .092, K), ball("pad", R(ft), [.27, .20, .27], TN, blend=.02)]
         k += [spl("toe", [(*m1, .092), (*(m1*.4+ft*.6), .098), (*ft, .095)], K)]
         for j, (p, q) in enumerate(((k0, k1),)):
             u = unit(q-p); n_ = unit(V(0, 1, 0)-u*u[1]); sd = np.cross(u, n_)
@@ -171,6 +179,7 @@ def spider():
     Ls = [L("Felt_black", U("Dark", by_colour(felt, (K, K2))), .9), L("Felt_brown", U("Tan", by_colour(felt, (TN, TD, TH))), .9), L("Plastic_eyes", U("Eyes", eyes), .1)]
     save(AN+"spider", "c02", "Plush tarantula. Drawn in decimetres inside a shrunk group. Mass: round abdomen and a flatter fore body with a narrow waist. Legs: four pairs, each of padded felt pieces that pinch where they are sewn together: hip, thigh, knee, shin, ankle, foot; knees high, feet flat, so that they carry the body. Added: tan bands and foot pads, sewn-on back plate, feelers, soft fangs, bright eyes with felt rims, a few large tufts at the abdomen and on the knees. Cut: seams, creases of the back plate. Mirror x.",
          T("spider", ["tarantula", "toy spider", "plush spider"], {"Felt_black": {"material": "felt", "hollow": True}, "Felt_brown": {"material": "felt", "hollow": True}, "Plastic_eyes": "plastic"}, setting=["home"]), Ls)
+    head_spot(AN+"spider", (0, .114, .036), .056)
 
 
 # ================================================================ ladybird (true size, drawn in millimetres)
@@ -208,6 +217,7 @@ def bug():
     save(AN+"bug", "c02", "Ladybird at its true size, about one centimetre long, drawn in millimetres inside a shrunk group. Mass: high domed wing cases with shoulders and a turned-out rim, flat black belly, neck shield, small head. Cut: the seam between the wing cases, cut out for the shield, rings of the belly, mouth. Inlaid: seven black spots and the white patches are the shell's own surface a hair proud. Added: feelers with clubs, eyes, six legs with thigh, shin, jointed foot and two claws. Mirror x.",
          T("ladybird", ["insect", "beetle", "ladybug", "bug"], {"Enamel_red": {"material": "enamel", "hollow": True}, "Enamel_black": {"material": "enamel", "hollow": True}, "Enamel_white": "enamel", "Obsidian_eyes": "obsidian"}, setting=["garden"]),
          [L("Enamel_red", U("Red", up_b(wings)), .25), L("Enamel_black", U("Black", [*up_b([*belly, grp("Shield", shield_c), grp("Head", [*hd, *rim]), *fe, *inlay]), *legs]), .3), L("Enamel_white", U("White", up_b(white)), .3), L("Obsidian_eyes", U("Eyes", up_b(eyes)), .1)])
+    head_spot(AN+"bug", (0, .0026, .0040), .0019)
 
 
 # ================================================================ clothes: drawn in decimetres, each a skin of cloth round an empty form
@@ -266,7 +276,7 @@ def suit_jacket():
     F = Cloth(torso); fr, bk = F.fr, F.bk
     # the front: V down to the button, neck hole, fronts that curve away below it
     vee = grp("vee", [*poly("v", [(-.05, 3.72), (.05, 3.72), (.92, 7.6), (-.92, 7.6)], .0, 4, LD)["children"]], mode="sub", blend=.03)
-    neck = lambda c, g=0: S("cylinder", "neck_hole", [0, 7.1, -.13], [1.50-2*g, 2.6, 1.34-2*g], c, rotate=[14, 0, 0], mode="sub", blend=.03)
+    neck = lambda c, g=0: S("cylinder", "neck_hole", [0, 7.72, -.17], [1.50-2*g, 2.5, 1.32-2*g], c, mode="sub", blend=.03)
     away = grp("cutaway", [box("gap", [0, .55, 1.8], [1.96, 2.7, 3.2], N), *[S("cylinder", f"round{sg}", [sg*(1.00+off), 1.90, 1.8], [2.0, 9, 3.84], N, axis="z", mode="sub") for sg, off in ((1, -.10), (-1, -.02))]], mode="sub", blend=.03)
     hollow = {**grp("hollow", [*bigger(torso, -t, LI), *[bigger([TU[q].shape("arm", LI)], -t, LI)[0] for q in "LR"]]), "mode": "sub"}
     hem = box("hem_cut", [0, -5, 0], [20, 10, 20], N, mode="sub", blend=.02)
@@ -380,12 +390,12 @@ def boot():
     # seams with their stitches
     G = Cloth(bigger(base, .040)); sew = []
     for sg in (1, -1):
-        v = sd(sg); sew += [G.sew(f"counter_sew{sg}", v, [(-.70, .55), (-.66, .75), (-.72, 1.00), (-.90, 1.22), (-1.12, 1.29)], ST, .013, .07, .045), F.line(f"quarter{sg}", v, [(.04, .50), (.07, .72), (.17, .94), (.32, 1.08)], .026, LD, .004, .01, 4, mode="sub"), F.sew(f"quarter_sew{sg}", v, [(-.04, .52), (-.01, .74), (.09, .98), (.23, 1.13)], ST, .013, .07, .045),
+        v = sd(sg); sew += [G.sew(f"counter_sew{sg}", v, [(-.70, .55), (-.66, .75), (-.72, 1.00), (-.90, 1.22), (-1.12, 1.29)], ST, .013, .07, .045), F.line(f"quarter{sg}", v, [(.04, .50), (.07, .72), (.20, .96), (.42, 1.13)], .026, LD, .004, .01, 4, mode="sub"), F.sew(f"quarter_sew{sg}", v, [(-.04, .52), (-.01, .74), (.11, 1.01), (.32, 1.20)], ST, .013, .07, .045),
                 G.sew(f"stay_sew{sg}", up_, [(sg*.385, .66), (sg*.385, .40), (sg*.385, .12), (sg*.375, -.25), (sg*.30, -.58), (sg*.13, -.80)], ST, .013, .07, .05)]
     sew += [G.sew("cap_sew", F.dn, [(-.44, .97), (-.30, .87), (0, .785), (.30, .87), (.44, .97)], ST, .013, .07, .045), F.sew("cap_sew2", F.dn, [(-.42, .83), (-.28, .74), (0, .665), (.28, .74), (.42, .83)], ST, .013, .07, .045)]
     creases = [F.line(f"crease{i}", F.dn, p, w, LT, w*.45, w*1.2, 3, mode="sub", fade=True) for i, (p, w) in enumerate((([(-.36, .52), (0, .47), (.36, .53)], .045), ([(-.34, .36), (0, .33), (.30, .38)], .035)))]+[F.line(f"ankle{sg}{i}", sd(sg), p, .06, LT, .035, .09, 3, mode="sub", fade=True) for sg in (1, -1) for i, p in enumerate(([(-.95, 1.52), (-.62, 1.44), (-.30, 1.52)], [(-.90, 1.74), (-.55, 1.70), (-.28, 1.80)]))]
     back = over_("Back_strip", base, [box("b", [0, 1.8, -1.6], [.30, 1.75, 1.4], LL)], .062, LL, .02); bs = Cloth(bigger(base, .062)); sew += [bs.sew(f"strip_sew{sg}", bk, [(sg*.10, 1.02), (sg*.10, 1.8), (sg*.10, 2.36)], ST, .013, .07, .045) for sg in (1, -1)]
-    zb = float(F.at(bk, [(0, 2.5)])[0][0, 2]); tab = grp("Pull_tab", [box("o", [0, 2.68, zb-.01], [.22, .58, .19], LD, round=.45), box("i", [0, 2.76, zb-.01], [.5, .28, .075], LD, mode="sub", round=.5)])
+    zb = float(F.at(bk, [(0, 2.5)])[0][0, 2]); tab = grp("Pull_tab", [box("o", [0, 2.68, zb-.045], [.22, .58, .19], LD, round=.45), box("i", [0, 2.76, zb-.045], [.5, .28, .075], LD, mode="sub", round=.5)])
     # eyelets, laces
     ys = (.545, .325, .10, -.12, -.33, -.53); xw = (.285, .29, .295, .29, .275, .245); G3 = Cloth(bigger(base, .042)); eye, hole = [], []; E = {}
     for i, (y, x) in enumerate(zip(ys, xw)):
@@ -409,7 +419,7 @@ def boot():
     lace.append(ball("knot", R(k+nm*.02), [.17, .15, .15], LC, blend=.02))
     # sole: outline of the foot, welt with stitches, rubber with a heel and lugs
     def plan(n, g, y0_, y1_, c, **k):
-        h = y1_-y0_; m = (y0_+y1_)/2; return grp(n, [S("cylinder", "ball_", [.03, m, .82], [2*(.60+g), h, 2*(.86+g)], c), box("waist", [0, m, -.15], [2*(.47+g), h, 1.7], c, blend=.22), S("cylinder", "heel_", [0, m, -.88], [2*(.505+g), h, 2*(.585+g)], c, blend=.10), *[box(f"trim{i}", [0, m+sg*(h/2+1), 0], [6, 2, 6], c, mode="sub", blend=.025) for i, sg in enumerate((1, -1))]], **k)
+        h = y1_-y0_; m = (y0_+y1_)/2; return grp(n, [S("cylinder", "ball_", [.03, m, .82], [2*(.62+g), h, 2*(.93+g)], c), box("waist", [0, m, -.15], [2*(.47+g), h, 1.7], c, blend=.22), S("cylinder", "heel_", [0, m, -.88], [2*(.505+g), h, 2*(.585+g)], c, blend=.10), *[box(f"trim{i}", [0, m+sg*(h/2+1), 0], [6, 2, 6], c, mode="sub", blend=.025) for i, sg in enumerate((1, -1))]], **k)
     welt = [plan("Welt", .075, .335, .455, WL), grp("Upper_edge", [plan("bead", .030, .40, .52, LD)])]; ring_ = []; W = SDF([plan("w", .030, .2, .6, WL)]); m = 46
     from scipy.interpolate import interp1d
     pa = np.linspace(0, 2*math.pi, 400); O = np.column_stack([np.sin(pa)*4, 0*pa+.4, np.cos(pa)*4]); P, _ = W.hits(O, np.column_stack([-np.sin(pa), 0*pa, -np.cos(pa)]), 9); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; at = interp1d(d, P, axis=0)

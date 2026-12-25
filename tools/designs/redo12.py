@@ -347,68 +347,92 @@ def daisy():
 # ================================================================== MOUNTAIN
 @design("mountain", "c02")
 def mountain():
+    from scipy.spatial import Delaunay
     ROCK = ["#77726c", "#69645f", "#827c74", "#5e5a57", "#8b847a"]
-    rnd = random.Random(21)
+    WHITE = ("#eef3f8", "#f8fbff", "#dde7f2", "#e6eef7")
+    rnd = random.Random(31)
+    summits = [((0.0, -.2), 6.6, [(8, 3.9), (70, 3.7), (125, 4.0), (185, 3.4), (240, 3.9), (305, 4.1)]),
+               ((-2.5, .8), 4.3, [(335, 2.1), (265, 2.0), (30, 2.0)]),
+               ((2.35, -.8), 4.6, [(65, 2.1), (140, 2.0), (200, 1.7)]),
+               ((1.35, 1.9), 3.1, [(30, 1.5), (100, 1.6)])]
+    pts = []                                   # (x, y, z, kind, height of its summit)
+    def put_(x, y, z, kind, H, near=.42):
+        if all(math.hypot(x-q[0], z-q[2]) > near for q in pts): pts.append((x, max(.04, y), z, kind, H))
+    for (sx, sz), H, ribs in summits:
+        put_(sx, H, sz, "top", H, .2)
+    for (sx, sz), H, ribs in summits:
+        for a, ln in ribs:
+            put_(sx+.36*sn(a), H*rnd.uniform(.84, .90), sz+.36*cs(a), "ridge", H, .25)
+            for u, hf in ((.34, .62), (.74, .29)):
+                aa = a+rnd.uniform(-11, 11)
+                put_(sx+ln*u*sn(aa), H*hf*rnd.uniform(.95, 1.06), sz+ln*u*cs(aa), "ridge", H)
+        order = sorted(a for a, _ in ribs)
+        mean = sum(l for _, l in ribs)/len(ribs)
+        for i, a in enumerate(order):
+            g = a+((order[(i+1) % len(order)]-a) % 360)/2
+            for u, hf in ((.27, .46), (.62, .16)):
+                put_(sx+mean*u*sn(g), H*hf*rnd.uniform(.92, 1.06), sz+mean*u*cs(g), "gully", H)
+    for i in range(20):
+        a = i*18+rnd.uniform(-4, 4); r = rnd.uniform(.90, 1.08)
+        put_(4.55*r*sn(a), rnd.uniform(.04, .22), 3.95*r*cs(a), "foot", 4.0, .5)
+    tri = Delaunay([(q[0], q[2]) for q in pts])
     stone, snow = [], []
-    def rib(n, apex, az, length, foot_y=0.0, width=1.0, col=ROCK[0], bends=2):
-        """One ridge running down from apex: a chain of faceted wedges with a jagged crest."""
-        ax, ay, az_ = apex
-        d = (sn(az), cs(az)); s_ = (d[1], -d[0])
-        nodes = [(0.0, 0.0, ay)]           # along, sideways, height
-        for j, (u, hf) in enumerate(((.30, .60), (.60, .33), (1.0, 0.0))):
-            nodes.append((length*u, rnd.uniform(-.28, .28) if j < 2 else rnd.uniform(-.4, .4), foot_y+(ay-foot_y)*hf*rnd.uniform(.88, 1.12) if hf else .16))
-        def at(u, sd, y): return (ax+d[0]*u+s_[0]*sd, y, az_+d[1]*u+s_[1]*sd)
-        parts = []
-        for j, (p, q) in enumerate(zip(nodes, nodes[1:])):
-            pts = [at(p[0], p[1], p[2]), at(q[0], q[1], q[2])]
-            for u, sd, y in (p, q):
-                w = width*(.46+.80*(u/length)**.7)*rnd.uniform(.85, 1.2)
-                for sg in (-1, 1):
-                    pts.append(at(u+rnd.uniform(-.12, .12), sd+sg*w, 0))
-                    if sg > 0 or j == 0: pts.append(at(u+rnd.uniform(-.15, .15), sd+sg*w*.55*rnd.uniform(.8, 1.2), y*rnd.uniform(.38, .55)))
-            parts.append(hull(f"{n}_{j}", pts, ROCK[(j+len(n)) % 5], lambda m, i: ROCK[(int(math.degrees(math.atan2(m[0], m[2]))//47)+i//5) % 5]))
-        return parts
-    peaks = [((0.0, 6.3, -.2), [(8, 4.2), (68, 3.9), (122, 4.3), (178, 3.6), (232, 4.1), (303, 4.4)], 1.05),
-             ((-2.35, 4.15, .75), [(330, 2.4), (262, 2.2), (35, 2.3), (190, 1.9)], .75),
-             ((2.25, 4.55, -.7), [(58, 2.4), (135, 2.3), (200, 2.2), (345, 2.1)], .75),
-             ((1.35, 2.95, 1.85), [(20, 1.7), (100, 1.7), (285, 1.5)], .6)]
-    for p, (apex, ribs, width) in enumerate(peaks):
-        for r, (a, ln) in enumerate(ribs):
-            stone += rib(f"ridge{p}_{r}", (apex[0]+(0 if r == 0 else rnd.uniform(-.28, .28)), apex[1]-(0 if r == 0 else rnd.uniform(.05, .55)), apex[2]+(0 if r == 0 else rnd.uniform(-.25, .25))), a, ln, width=width*rnd.uniform(.9, 1.1))
-        # the inner body that fills the gullies, well below the crests
-        base = [(apex[0]+ln*.62*sn(a+30), 0, apex[2]+ln*.62*cs(a+30)) for a, ln in ribs]
-        mid = [(apex[0]+ln*.26*sn(a+30), apex[1]*.40, apex[2]+ln*.26*cs(a+30)) for a, ln in ribs]
-        stone.append(hull(f"core{p}", base+mid+[(apex[0], apex[1]-.45, apex[2])], ROCK[3], lambda m, i: ROCK[(i*3+1) % 5]))
-    # rocky foot: broken blocks
-    for i in range(24):
-        a = i*137.5; rr = rnd.uniform(2.9, 4.3)
-        cx, cz = rr*sn(a)*1.08, rr*cs(a)*.9
-        d = rnd.uniform(.2, .55)
-        pts = [(cx+rnd.uniform(-1, 1)*d, rnd.choice((0, 0, rnd.uniform(.4, 1.1)*d)), cz+rnd.uniform(-1, 1)*d) for _ in range(4)]
-        pts += [(cx-d*.6, 0, cz), (cx+d*.6, 0, cz+d*.3), (cx, 0, cz-d*.6), (cx+rnd.uniform(-.2, .2), d*1.05, cz)]
-        stone.append(hull(f"block{i}", pts, ROCK[i % 5]))
-    # snow: a summit cap and a tongue of its own in every gully, each ending at another height
-    WHITE = ("#eef3f8", "#f8fbff", "#dde7f2")
-    for p, (apex, ribs, width) in enumerate(peaks[:3]):
-        ax, ay, az_ = apex
-        order = sorted(ribs)
-        def pt(u, ang, y): return (ax+u*sn(ang), y, az_+u*cs(ang))
-        cap = [(ax, ay-.05, az_)]
-        for i, (a1, l1) in enumerate(order):
-            a2, l2 = order[(i+1) % len(order)]
-            gap = (a2-a1) % 360; g = a1+gap/2; ln = (l1+l2)/2
-            def core(u): return ay-.45+(u/.26)*(.40*ay-ay+.45) if u < .26 else .40*ay*(1-(u-.26)/.36)
-            u_end = rnd.uniform(.25, .40) if i % 2 else rnd.uniform(.33, .47)
-            tip = pt(ln*u_end, g+rnd.uniform(-6, 6), max(.6, core(u_end))+.55*ay/6.3)
-            um = ln*u_end*.60; h = ay/6.3
-            pts = [pt(.02, g, ay-.10), pt(ln*.12, g-gap*.50, ay*.79), pt(ln*.12, g+gap*.50, ay*.79), pt(ln*.12, g, ay*.88),
-                   pt(um, g-gap*.44, core(um/ln)+.65*h), pt(um, g+gap*.44, core(um/ln)+.65*h), pt(um*1.02, g, core(um/ln)+1.25*h), pt(um*.8, g, core(um/ln)-.3),
-                   tip, (tip[0], tip[1]-.3, tip[2])]
-            snow.append(hull(f"tongue{p}_{i}", pts, WHITE[i % 3], lambda m, j: WHITE[(j//2) % 3]))
-            cap += [pt(l1*.13, a1, ay*.75), pt(ln*.15, g, ay*(.70 if i % 2 else .66))]
-        snow.append(hull(f"cap{p}", cap, "#eef3f8", lambda m, j: WHITE[j % 3]))
-    about = "Mass: a main summit and three side peaks, each a fan of jagged faceted ridges with gullies between, over a lower core. Added: broken blocks round the foot, snow caps and a tongue of snow lying in every gully, each ending at another height, the rock crests showing between."
-    return about, old("mountain"), [L("Stone", [grp("rock", [grp("to_size", stone, size=.985)])], .95), L("Snow", [grp("white", [grp("to_size", snow, size=.985)])], .8)]
+    def prism(n, top, floor, col, shade=None):
+        xs, ys, zs = zip(*top)
+        cx, cz = sum(xs)/3, sum(zs)/3
+        lo = min(floor) if floor else 0.0
+        kids = [box("body", P((min(xs)+max(xs))/2, (lo+max(ys))/2, (min(zs)+max(zs))/2), P(max(xs)-min(xs)+.03, max(ys)-lo+.01, max(zs)-min(zs)+.03), col)]
+        def face(nm, a, b, c, out, colour):
+            m = nrm(crs(dif(b, a), dif(c, a)))
+            if dot(m, out) < 0: m = mul(m, -1)
+            return plane(nm, m, a, colour, 9)
+        kids.append(face("top", *top, (0, 1, 0), col))
+        if floor:
+            under = [(t[0], f, t[2]) for t, f in zip(top, floor)]
+            kids.append(face("under", *under, (0, -1, 0), col))
+        for i in range(3):
+            a, b, c = top[i], top[(i+1) % 3], top[(i+2) % 3]
+            out = (b[2]-a[2], 0, -(b[0]-a[0]))
+            if out[0]*(c[0]-a[0])+out[2]*(c[2]-a[2]) > 0: out = (-out[0], 0, -out[2])
+            o = nrm(out)
+            kids.append(plane(f"side{i}", o, (a[0]+o[0]*.012, a[1], a[2]+o[2]*.012), col, 9))
+        return grp(n, kids)
+    n_snow = 0
+    for k, ids in enumerate(tri.simplices):
+        q = [pts[i] for i in ids]
+        a, b, c = [(v[0], v[1], v[2]) for v in q]
+        area = abs((b[0]-a[0])*(c[2]-a[2])-(c[0]-a[0])*(b[2]-a[2]))/2
+        if area < .04: continue
+        stone.append(prism(f"face{k}", [a, b, c], None, ROCK[(k*3+k//5) % 5]))
+        # how far each corner stands above its snow line: hollows hold snow lower down than crests
+        H = max(v[4] for v in q if v[3] != "foot") if any(v[3] != "foot" for v in q) else 9
+        line = {"top": .30, "ridge": .55, "gully": .27, "foot": .9}
+        over = [v[1]-line[v[3]]*H for v in q]
+        if max(over) <= 0: continue
+        order = sorted(range(3), key=lambda i: -over[i])
+        t = [(a, b, c)[i] for i in order]; o = [over[i] for i in order]
+        def toward(p, r, f): return add(p, mul(dif(r, p), f))
+        if o[2] > 0: tris = [t]
+        elif o[1] > 0:
+            tris = [[t[0], t[1], toward(t[1], t[2], rnd.uniform(.35, .9))]]
+            tris.append([t[0], tris[0][2], toward(t[0], t[2], rnd.uniform(.15, .5))])
+        else:
+            tris = [[t[0], toward(t[0], t[1], rnd.uniform(.4, .85)), toward(t[0], t[2], rnd.uniform(.4, .85))]]
+        for j, tt in enumerate(tris):
+            top = [(v[0], v[1]+.075, v[2]) for v in tt]
+            ar = abs((top[1][0]-top[0][0])*(top[2][2]-top[0][2])-(top[2][0]-top[0][0])*(top[1][2]-top[0][2]))/2
+            if ar < .03: continue
+            snow.append(prism(f"snow{k}_{j}", top, [v[1]-.36 for v in top], WHITE[(k+j) % 4]))
+            n_snow += 1
+    # broken blocks at the foot
+    for i in range(10):
+        a = i*137.5; rr = rnd.uniform(.9, 1.02)
+        cx, cz = 4.4*rr*sn(a), 3.8*rr*cs(a)
+        d = rnd.uniform(.22, .5)
+        bp = [(cx-d, 0, cz), (cx+d*.8, 0, cz+d*.5), (cx+d*.3, 0, cz-d), (cx-d*.3, 0, cz+d*.9), (cx+rnd.uniform(-.2, .2), d*1.2, cz), (cx-d*.5, d*.7, cz-d*.3), (cx+d*.5, d*.5, cz)]
+        stone.append(hull(f"block{i}", bp, ROCK[i % 5]))
+    about = "Mass: a main summit and three side peaks as faceted terrain, jagged ridges running down from each summit with gullies between. Added: broken blocks round the foot, snow lying over the summits and far down the gullies, the lower crests showing as bare rock, with a ragged lower edge."
+    return about, old("mountain"), [L("Stone", [grp("rock", stone)], .95), L("Snow", [grp("white", snow)], .8)]
 
 # =================================================================== RAINBOW
 @design("rainbow", "c02")
@@ -630,9 +654,7 @@ def toast():
     def shape(n, g, th, c, rd):
         """The slice's outline grown by g (negative: inside the crust)."""
         return grp(n, [box("body", [0, 4.3+0*g, 0], [9.0+2*g, 8.6+2*g, th], c, round=rd),
-                       cyl("dome_l", [-2.15, 8.25, 0], 2.55+g, th, c, axis="z", round=rd),
-                       cyl("dome_r", [2.15, 8.25, 0], 2.55+g, th, c, axis="z", round=rd),
-                       box("crown", [0, 8.85, 0], [4.3, 3.2+2*g, th], c, round=rd)])
+                       S("cylinder", "dome", [0, 8.5, 0], [9.7+2*g, th, 4.6+2*g], c, axis="z", round=rd)])
     bread = [shape("crust", 0, TH, CR, .22)]
     bread.append(grp("crumb", [shape("face", -.62, TH+.12, CB, .08)], blend=.08))
     rnd = random.Random(14)

@@ -6,6 +6,7 @@ You remake SDF assets in this library. The present ones were made fast and are m
 
 ## Rules
 - In every shell command that builds, first `export GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never run geode.exe yourself without arguments: it opens an app on the user's screen.
+- After the LAST run of your script, build every candidate once more: a run that writes the files again makes the finished builds count as out of date.
 - Builds in the foreground, at most three side by side: other builders share the PC.
 - Your script is `tools/designs/redoNN.py`, your scratch folder `_scratch/redoNN/`. Do not touch or open the scripts of batches that are still running.
 - Each type has a picture, `_scratch/refs/<pack>/<id>.jpg`. Learn the form from it; copy no real make.

@@ -153,7 +153,7 @@ def apple():
 # ================================================================ lemon
 @piece
 def lemon():
-    Y, Y2 = "#ffe41f", "#ffdc14"
+    Y, Y2 = "#ffe41f", "#ffe016"
     prof = [(0, -4.35), (.8, -4.3), (1.65, -4.0), (2.45, -3.35), (2.98, -2.3), (3.22, -.8), (3.2, .5), (2.92, 1.75), (2.35, 2.8), (1.6, 3.55), (1.02, 3.95), (.66, 4.25), (.4, 4.4), (0, 4.48)]
     H = 3.22
     lying = lambda n, pr, c, **k: {**lathe(n, [0, H, round((pr[0][1]+pr[-1][1])/2, 4)], [[r, round(h-(pr[0][1]+pr[-1][1])/2, 4)] for r, h in pr], c, rotate=[90, 0, 0]), **k}
@@ -161,11 +161,6 @@ def lemon():
             el("belly", (.12, H-.1, -.55), (6.35, 6.2, 6.6), Y, blend=.5),
             tube("nipple", [(0, H, 3.55, 1.15), (0, H-.02, 4.2, .66), (.04, H-.08, 4.65, .52), (.08, H-.13, 4.92, .36)], Y, .4),
             tube("stem_neck", [(0, H, -3.6, 1.2), (0, H+.03, -4.4, .72)], Y, .45)]
-    # a few broad shallow dents, no pits
-    for i, (az, el_, z) in enumerate(((40, 30, .9), (-75, 5, -1.2), (150, 45, .3), (-20, -40, -.6), (100, -15, 1.6))):
-        a, e = math.radians(az), math.radians(el_); d = V(math.sin(a)*math.cos(e), math.sin(e), math.cos(a)*math.cos(e)*.0)
-        d = unit(d); r = pinterp(prof, z)
-        body.append(sub(el(f"dent{i}", V(0, H, z)+d*(r+2.93), (6, 6, 6), Y), blend=.45))
     rng = random.Random(9)
     warm = cloud(rng, (-2.2, H-1.4, -1.0), 7, (.8, .7, 1.6), 2.2)+cloud(rng, (1.6, H-2.3, 1.2), 5, (.8, .5, 1.0), 1.8)
     fruit = body+[inlay("warm", body, warm, Y2, .008), inlay("tip_brown", body, [el("t", (.09, H-.14, 5.22), (.62, .62, .5), "#000000")], "#a9852a", .02),
@@ -175,7 +170,7 @@ def lemon():
     for i in range(5):
         a = math.radians(72*i+10)
         stem.append(tube(f"sepal{i}", [(0, H+.03, -4.5, .2), (.55*math.cos(a), H+.03+.55*math.sin(a), -4.34, .09)], "#7ea62e", .08))
-    return "Lemon lying on its side: a full oval with a soft neck to a clear nipple, smooth bright skin with a few broad shallow dents, green stalk button with sepals at the other end.", \
+    return "Lemon lying on its side: a full oval with a soft neck to a clear nipple, smooth bright skin, green stalk button with sepals at the other end.", \
         tags("lemon", ["citrus", "fruit"], {"Fruit": {"material": "fruit"}, "Wood_stem": {"material": "wood"}}), \
         [lay("Fruit", fruit, .34), lay("Wood_stem", stem, .7)]
 
@@ -187,9 +182,6 @@ def orange():
     prof = [(0, .06), (1.3, .2), (2.3, .6), (3.05, 1.27), (3.67, 2.2), (3.98, 3.0), (4.08, 3.85), (3.95, 4.85), (3.52, 5.82), (2.72, 6.7), (1.75, 7.32), (.8, 7.62), (0, 7.68)]
     body = [lathe_y("body", prof, O), el("side", (.3, 3.65, .2), (7.9, 6.9, 7.9), O, blend=.5), el("side2", (-.35, 4.1, -.3), (7.7, 6.4, 7.6), O, blend=.6)]
     rng = random.Random(12)
-    for i in range(7):
-        az, e = math.radians(i*51+17), math.radians((-5, 15, 40, -5, 25, 30, 5)[i]); d = V(math.sin(az)*math.cos(e), math.sin(e), math.cos(az)*math.cos(e))
-        body.append(sub(el(f"soft{i}", V(0, 3.75, 0)+d*(4.07+3.42), (6.9, 6.9, 6.9), O), blend=.4))
     body.append(sub(el("scar_dip", (0, 8.3, 0), (2.4, 1.7, 2.4), O), blend=.5))
     for i in range(8):
         a = math.radians(45*i+rng.uniform(-9, 9)); r1 = rng.uniform(1.5, 2.2)
