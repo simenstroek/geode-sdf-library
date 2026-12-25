@@ -351,7 +351,7 @@ def poodle():
     nose = [B("nose", (0, 1.40, .895), (.095, .075, .07), k, .006), smile_(neck[2:], 1.335, .045, "#8a5a5a", .012)]
     bow = [B("bow", (.07, 1.565, .665), (.13, .085, .055), "#ff5c9c", .0, rotate=[0, 0, 22], **M), B("knot", (0, 1.555, .675), .060, "#d83a7a", 0)]
     E = eyes(neck[1:2], (0, 1.46, .50), 30, 10, .040, .3)
-    return mk("poodle", ["dog", "puppy"], "White poodle with its show clip: fluffy chest, topknot with a pink bow, puffy ears, pompom ankles and tail.",
+    return mk("poodle", ["dog"], "White poodle with its show clip: fluffy chest, topknot with a pink bow, puffy ears, pompom ankles and tail.",
               body_+mane+neck+top+ears+lg+pom+tl+nose, E, body_, mat="wool", name="Wool", extra=[("Cloth", "cloth", bow, .8)], setting="home", thick=.03)
 def bulldog():
     c, w, k, p = "#c98a50", "#f6efe4", "#221a1c", "#e8808c"
@@ -367,7 +367,7 @@ def bulldog():
     tl = [B("tail", (0, .66, -.60), (.13, .13, .16), c, .02)]
     collar = [grp("collar", [cyl("o", [0, 0, 0], .345, .08, "#d8302a"), cyl("i", [0, 0, 0], .28, .3, "#d8302a", mode="sub")], at=[0, .74, .36], rotate=[52, 0, 0])]
     E = bigeyes(head[:1], (0, .92, .50), 28, 14, .060)
-    return mk("bulldog", ["dog", "puppy"], "Chunky bulldog: broad head with droopy white jowls and two little teeth, wide bowed front legs, fawn and white coat, red collar.",
+    return mk("bulldog", ["dog"], "Chunky bulldog: broad head with droopy white jowls and two little teeth, wide bowed front legs, fawn and white coat, red collar.",
               body_+head+ears+[blaze, chest]+lg+wrinkle+nose+tl, E, body_, mat="fur", name="Fur", horn=teeth, extra=[("Leather", "leather", collar, .6)], setting="home")
 def pug():
     c, k, p = "#e6c08a", "#2c2224", "#e8808c"
@@ -381,7 +381,7 @@ def pug():
     nose = [B("nose", (0, .935, .645), (.11, .07, .06), "#120e10", .006), B("tongue", (0, .795, .615), (.085, .09, .05), p, .01), smile_(mask[:1], .84, .085, "#e8c8b0", .012)]
     collar = [grp("collar", [cyl("o", [0, 0, 0], .262, .07, "#2a62c8"), cyl("i", [0, 0, 0], .205, .3, "#2a62c8", mode="sub")], at=[0, .72, .26], rotate=[38, 0, 0])]
     E = bigeyes(head+mask[1:], (0, .98, .34), 30, 10, .075)
-    return mk("pug", ["dog", "puppy"], "Little pug: tan body, round head with black muzzle and ears, big eyes, pink tongue and a curly tail, blue collar.",
+    return mk("pug", ["dog"], "Little pug: tan body, round head with black muzzle and ears, big eyes, pink tongue and a curly tail, blue collar.",
               body_+head+mask+ears+lg+tl+wrinkle+nose, E, body_, mat="fur", name="Fur", extra=[("Leather", "leather", collar, .6)], setting="home")
 
 TYPES = {n: globals()[n] for n in DIMS}
