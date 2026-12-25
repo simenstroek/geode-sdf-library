@@ -106,7 +106,8 @@ One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`.
 - `size`: how wide the body is there from left to right, without ears; on a hat or collar the width of the opening; on a tool the thickness of the grip. What is worn is made to fit by these two numbers, what is held in a mouth or hand keeps its real size.
 - `up` and `front`: leave them out when they are +Y and +Z, else directions square to each other: the head of a dog that looks down, a fist that holds a staff at a slant (`up` runs along the staff).
 - Shirts, trousers, dresses and shoes have none: they would have to follow the body. An animal in a suit is a model of its own.
-- `python tools/spot.py <type folder> .6 1` prints how wide the model is at each height, from its pictures.
+- `python tools/spot.py <type folder> .6 1` prints how wide the model is at each height, from its pictures. The pictures are not in git: build the candidate first if they are missing.
+- A redone model has another shape: measure its spots again, and never leave them out if the old one had them. Added to a piece that exists, they go in `meta.json` and in the promoted candidate's own tags, or the next promote drops them.
 
 **Doors and windows** bring their own hole. `mount` is `opening`, and `cut` is what the game takes out of the wall, right through, however thick it is:
 
