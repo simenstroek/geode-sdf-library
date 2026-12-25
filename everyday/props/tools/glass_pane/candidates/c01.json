@@ -1,0 +1,104 @@
+{
+ "about": "Square pane of clear greenish glass in a wooden foot.",
+ "tags": {
+  "schema": 1,
+  "is": "glass_pane",
+  "aka": [
+   "glass",
+   "pane of glass",
+   "window pane",
+   "sheet of glass"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Glass": {
+    "material": "clear_glass"
+   },
+   "Wood": {
+    "material": "pine"
+   }
+  },
+  "setting": [
+   "workshop"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Glass",
+   "roughness": 0.05,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pane",
+     "brush": "cube",
+     "at": [
+      0,
+      0.29,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.012
+     ],
+     "color": "#bfe6df",
+     "round": 0.1,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bar",
+     "brush": "cube",
+     "at": [
+      0,
+      0.035,
+      0
+     ],
+     "size": [
+      0.54,
+      0.07,
+      0.05
+     ],
+     "color": "#b98a52",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "feet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.2,
+        0.015,
+        0
+       ],
+       "size": [
+        0.05,
+        0.03,
+        0.22
+       ],
+       "color": "#a67a46",
+       "round": 0.1,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
