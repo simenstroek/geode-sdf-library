@@ -321,11 +321,11 @@ def raisins():
         lx, ly, lz = ((1.95, .9, 1.15), (1.7, .95, 1.0), (2.15, .82, 1.05))[k]
         kids = [el("body", (0, 0, 0), (lx, ly, lz), col),
                 el("lump", (lx*.22, .05, r.uniform(-.1, .1)), (lx*.5, ly*1.05, lz*.9), col, blend=.25)]
-        for i in range(7):
-            a = math.radians(360/7*i+r.uniform(-12, 12)); pts = []
+        for i in range(6):
+            a = math.radians(360/6*i+r.uniform(-12, 12)); pts = []
             for j, u in enumerate((-.46, -.2, .08, .32, .47)):
                 f = math.sqrt(max(0, 1-(u*2)**2*.82))
-                aa = a+(.3 if j % 2 else -.3)+r.uniform(-.18, .18)
+                aa = a+(.13 if j % 2 else -.13)+r.uniform(-.12, .12)
                 pts.append((u*lx, ly*.5*f*math.sin(aa)*1.04, lz*.5*f*math.cos(aa)*1.04, (.02, .052, .06, .048, .02)[j]))
             kids.append(sub(tube(f"fold{i}", pts, DEEP), blend=.09))
         return kids
@@ -334,7 +334,7 @@ def raisins():
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.2, .2))/n+r
             spots.append((r*math.sin(a)*1.06, y, r*math.cos(a)*.94, math.degrees(a)+rng.uniform(-30, 30)))
-    for n, r, y in ((5, 1.8, 1.15), (1, .1, 1.3), (2, .75, 1.85)):
+    for n, r, y in ((4, 1.6, 1.15), (1, .1, 1.3), (2, .75, 1.85)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.2, .2))/n+1.3*r
             spots.append((r*math.sin(a), y, r*math.cos(a), rng.uniform(0, 180)))
@@ -343,8 +343,8 @@ def raisins():
         k = i % 3
         kids.append(put(f"raisin{i}", form(k, C2 if i % 4 == 1 else C1), (x, y, z), (rng.uniform(-40, 40) if y < 1 else rng.uniform(-90, 90), yaw, rng.uniform(-18, 18))))
     low = lowest(kids[:9], -4.5, 4.5, -4, 4, 30)
-    about = "Mass: a low heap of 22 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
-    return about, tags("raisins"), [lay("Fruit", kids, .45, -low)]
+    about = "Mass: a low heap of 21 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
+    return about, tags("raisins"), [lay("Fruit", [grp("heap", kids, size=1.14)], .45, -low*1.14)]
 
 # ================================================================ cinnamon
 @piece
@@ -388,7 +388,8 @@ def cinnamon():
         tl = [(.1*sg, 2.8, .2*sg), (ex*.45, 2.8, 1.1*sg), (ex*.75, 2.25, 1.85*sg), (ex*.95, 1.35, 2.45*sg), (ex*1.15, .3, 2.62*sg)]
         cloth.append(band(f"tail{sg}", tl, [.5, .65, .78, .88], RD2, wide=(1, 0, -.25*sg)))
     about = "Mass: three quills of bark 11 cm long, two below and one on top, each curled in from both sides into a double scroll with uneven ends; a red ribbon round all three with a knot, two loops and two tails."
-    return about, tags("cinnamon"), [lay("Spice", sticks, .85, .08), lay("Cloth", cloth, .55, .08)]
+    turned = lambda k: [grp("bundle", k, rotate=[0, -32, 0])]
+    return about, tags("cinnamon"), [lay("Spice", turned(sticks), .85, .08), lay("Cloth", turned(cloth), .55, .08)]
 
 # ================================================================ brownie
 @piece
@@ -444,10 +445,9 @@ def brownie():
 def marshmallow():
     def one(n, c, r, h, seed):
         rng = random.Random(seed)
-        kids = [lathe(n+"_body", [0, 0, 0], [[0, -h/2], [r*.72, -h/2+.02], [r*.94, -h/2+.18], [r*1.0, -h*.22], [r*.975, h*.12], [r*.95, h/2-.3], [r*.8, h/2-.09], [r*.45, h/2-.02], [0, h/2]], c),
-                el("sag", (rng.uniform(-.12, .12), -h*.14, rng.uniform(-.12, .12)), (2.02*r, h*.6, 1.98*r), c, blend=.6),
-                sub(el("dent", (r*rng.uniform(1.05, 1.2), rng.uniform(.1, .5), r*.6), (1.0, 1.1, 1.0), c), blend=.5),
-                sub(el("press", (rng.uniform(-.3, .3), h/2+.62, rng.uniform(-.3, .3)), (2.2, 1.3, 2.0), c), blend=.3)]
+        kids = [lathe(n+"_body", [0, 0, 0], [[0, -h/2], [r*.76, -h/2+.02], [r*.95, -h/2+.16], [r*1.0, -h/2+.45], [r*.985, 0], [r*1.0, h/2-.45], [r*.95, h/2-.16], [r*.76, h/2-.02], [0, h/2-.01]], c),
+                sub(el("dent", (r*rng.uniform(1.2, 1.3), rng.uniform(.1, .5), r*.6), (1.0, 1.1, 1.0), c), blend=.5),
+                sub(el("press", (rng.uniform(-.3, .3), h/2+.68, rng.uniform(-.3, .3)), (2.2, 1.3, 2.0), c), blend=.3)]
         return grp(n, kids)
     W, W2, PK = "#fbf8f1", "#f5f0e6", "#ffb3c6"
     a_t, b_t, c_t = [0, 20, 3], [0, 66, 90], [-8, 30, 19]
@@ -491,7 +491,7 @@ def raw_steak():
     streaks = [tube(f"side{i}", [(x, .25, z, .12), (x+.4, 1.7, z, .26), (x+.2, 3.05, z, .1)], FAT2) for i, (x, z) in enumerate(((-6.4, 4.7), (-3.9, 5.6), (1.3, 5.5), (4.0, 5.9), (6.2, 4.3)))]
     side = inlay("side_streaks", body, streaks, FAT2, .3, 0)
     meat = body+[red, marb, side]
-    by = T-.42
+    by = T-.24
     bone = [tube("bar", [(-6.0, by, -.9, .55), (-3.6, by, -2.85, .48), (-.2, by, -3.45, .5), (2.8, by, -3.3, .5), (4.9, by, -2.0, .66)], BONE),
             tube("stem", [(-.2, by, -3.3, .6), (-.5, by, -1.0, .46), (-.8, by, 1.2, .38), (-1.3, by, 3.0, .22)], BONE, .3),
             tube("bar_low", [(-6.0, .5, -.9, .5), (-.2, .5, -3.45, .5), (4.9, .5, -2.0, .6)], BONE),

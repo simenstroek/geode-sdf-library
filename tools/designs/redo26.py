@@ -386,8 +386,8 @@ def tomato():
     cap = [el("hub", (0, top+.08, 0), (1.35, .55, 1.35), G2)]
     for i in range(6):
         az = 60*i+40+rng.uniform(-14, 14)
-        leafy = sepal(f"sepal{i}", F, az, rng.uniform(2.6, 3.4), .36, G if i % 2 else G2, rng.uniform(.4, 1.1), wave=rng.uniform(-.35, .35))
-        leafy["children"][-1]["points"] = [[*p[:3], max(p[3], .085)] for p in leafy["children"][-1]["points"]]
+        leafy = sepal(f"sepal{i}", F, az, rng.uniform(2.6, 3.4), .38, G if i % 2 else G2, rng.uniform(.35, .9), wave=rng.uniform(-.35, .35))
+        leafy["children"][-1]["points"] = [[*p[:3], max(p[3], .125)] for p in leafy["children"][-1]["points"]]
         cap.append(leafy)
     cap.append(tube("stalk", [(0, top, 0, .34), (.02, top+.7, 0, .23), (.2, top+1.3, .03, .22), (.45, top+1.6, .06, .28)], "#5d8a2c", .15))
     return "Tomato: a soft flattened round with no straight wall, six broad ribs that show most at the top, a sunken dimple with a star of thin curling sepals and a bent knuckled stalk.", \
