@@ -786,14 +786,14 @@ def palm_tree():
     leaf = []
     def frond(n, az, a, b, Ln, col, col2, lw, droop, k=12, yaw=38, tail=0.0):
         ys = lambda s: a*s-b*s*s
-        rib = {"name": "rib", "points": [P(0, ys(s), Ln*s, max(.012, .05*(1-s)+.012)) for s in (0, .16, .32, .48, .64, .8, 1.0)], "color": col2, "blend": 0, "curvature": 1}
+        rib = {"name": "rib", "points": [P(0, ys(s), Ln*s, max(.028, .045*(1-s)+.028)) for s in (0, .16, .32, .48, .64, .8, 1.0)], "color": col2, "blend": 0, "curvature": 1}
         lv = []
         for i in range(k):
             s = .09+.88*i/(k-1); ln = lw*(.35+.65*math.sin(math.pi*min(1, s*.8+.14))); slope = (a-2*b*s)/Ln
             d = (cs(yaw)*cs(droop), -cs(yaw)*sn(droop), sn(yaw))
-            lv.append(grp(f"at{i}", [S("sphere", "leaflet", P(*[v*ln*.4 for v in d]), P(ln, .095, .16*min(1, .5+ln)), col if i % 2 else col2, rotate=[0, -yaw, -droop])],
+            lv.append(grp(f"at{i}", [S("cylinder", "leaflet", P(*[v*ln*.37 for v in d]), P(ln*.94, .075, .155*min(1, .5+ln)), col if i % 2 else col2, rotate=[0, -yaw, -droop], round=.7)],
                           at=P(0, ys(s), Ln*s), rotate=[r5(-math.degrees(math.atan(slope))), 0, 0]))
-        tip = S("sphere", "tip", P(0, ys(1.0)+(a-2*b)/Ln*.12, Ln+.1), [.11, .09, .34], col, rotate=[r5(-math.degrees(math.atan((a-2*b)/Ln))), 0, 0])
+        tip = S("sphere", "tip", P(0, ys(1.0)+(a-2*b)/Ln*.04, Ln+.04), [.13, .11, .24], col, rotate=[r5(-math.degrees(math.atan((a-2*b)/Ln))), 0, 0])
         return grp(n, [rib, grp("leaves", lv, mirror="x"), tip], at=P(cx, cy+.14, 0), rotate=[0, r5(az), 0])
     rnd = random.Random(4)
     for i in range(6):
@@ -803,6 +803,7 @@ def palm_tree():
     leaf.append(frond("shoot", 40, 2.2, 1.0, .9, LF_L, LF, .42, 8, k=7, yaw=58))
     for i, az in enumerate((60, 190, 300)):
         leaf.append(frond(f"dead{i}", az, -.45, 1.2, 1.2, DEAD, DEAD_D, .5, 62, k=10, yaw=48))
+    wood.append(bx("ground", -.7, .7, -.4, 0, -.7, .7, BK_D, mode="sub"))
     layers = [L("Wood", wood, .95), L("Leaf", leaf, .8), L("Fruit", fruit, .7)]
     return ("Coconut palm, 5.4 m: curved trunk of flared leaf-scar rings on a swollen foot, eleven drooping fronds with a rib and paired leaflets, a young shoot, three dead fronds below the crown, three coconuts.",
             tg("palm_tree", {"Wood": "wood", "Leaf": "leaf", "Fruit": "fruit"}), layers)
@@ -814,8 +815,8 @@ def cactus():
     def spline(n, pts, c, blend=0, **k): return {"name": n, "points": [P(*p) for p in pts], "color": c, "blend": blend, "curvature": 1, **k}
     def tuft(n, at, yaw, up=0.0):
         """Pale pad with three spines, facing +x turned by yaw."""
-        return grp(n, [ball("pad", [0, 0, 0], .042, SPP), rod("s0", (0, 0, 0), (.07, .02, 0), .0085, SP), rod("s1", (0, 0, 0), (.05, .02, .045), .0085, SP),
-                       rod("s2", (0, 0, 0), (.05, .02, -.045), .0085, SP)], at=P(*at), rotate=[0, yaw, up])
+        return grp(n, [ball("pad", [0, 0, 0], .042, SPP), rod("s0", (0, 0, 0), (.06, .018, 0), .012, SP), rod("s1", (0, 0, 0), (.045, .018, .04), .012, SP),
+                       rod("s2", (0, 0, 0), (.045, .018, -.04), .012, SP)], at=P(*at), rotate=[0, yaw, up])
     R = .19; H = 2.22; N = 11
     plant = [spline("core", [(0, .0, 0, R*.82), (0, .12, 0, R*.92), (0, 1.1, 0, R), (0, H-.2, 0, R*.94), (0, H-.05, 0, R*.6)], G_D)]
     rib = [spline("rib", [(R*.7, .02, 0, .045), (R*.86, .16, 0, .052), (R*.93, 1.1, 0, .058), (R*.88, H-.22, 0, .052), (R*.62, H-.03, 0, .04), (R*.12, H+.05, 0, .025)], G, blend=.016)]
@@ -847,7 +848,7 @@ def cactus():
                 d = (nx*math.cos(f), ny*math.cos(f), math.sin(f))
                 if i < 12 and math.cos(f)*nx < -.5: continue
                 p = (x+d[0]*(r*.9+.04), y+d[1]*(r*.9+.04), d[2]*(r*.9+.04))
-                th.append(grp(f"t{k}_{j}", [ball("pad", [0, 0, 0], .036, SPP), rod("s", (0, 0, 0), (d[0]*.065, d[1]*.065+.018, d[2]*.065), .0085, SP)], at=P(*p)))
+                th.append(grp(f"t{k}_{j}", [ball("pad", [0, 0, 0], .036, SPP), rod("s", (0, 0, 0), (d[0]*.055, d[1]*.055+.015, d[2]*.055), .012, SP)], at=P(*p)))
         return grp(n, parts+[grp("thorns", th)], rotate=[0, 0 if side > 0 else 180, 0])
     plant += [arm("arm_r", 1, .92, .52, 1.78, .125, 8), arm("arm_l", -1, .7, .5, 1.42, .115, 8)]
     # flower and a bud

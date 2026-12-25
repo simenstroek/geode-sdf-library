@@ -20,7 +20,7 @@
 			"resolution": 6,
 			"shapes": [
 				{
-					"name": "Cotton_fit",
+					"name": "Cotton_g",
 					"hidden": false,
 					"type": "group",
 					"position": [
@@ -34,9 +34,9 @@
 						0.0
 					],
 					"scale": [
-						0.516129,
-						0.516129,
-						0.516129
+						0.01,
+						0.01,
+						0.01
 					],
 					"color": [
 						0.8,
@@ -67,13 +67,13 @@
 					"repeat_axis": "x",
 					"children": [
 						{
-							"name": "Cotton_at",
+							"name": "shell",
 							"hidden": false,
 							"type": "group",
 							"position": [
-								-0.0,
-								-0.0,
-								-0.0050000000000000044
+								0.0,
+								0.0,
+								0.0
 							],
 							"rotation": [
 								0.0,
@@ -114,12 +114,12 @@
 							"repeat_axis": "x",
 							"children": [
 								{
-									"name": "pad",
+									"name": "outer",
 									"hidden": false,
 									"type": "shape",
 									"position": [
 										0.0,
-										0.25,
+										10.5,
 										0.0
 									],
 									"rotation": [
@@ -128,14 +128,14 @@
 										0.0
 									],
 									"scale": [
-										0.6,
-										0.5,
-										0.12
+										29.2,
+										21.0,
+										13.6
 									],
 									"color": [
-										0.9725490196078431,
-										0.9725490196078431,
-										0.984313725490196
+										0.9647058823529412,
+										0.9647058823529412,
+										0.9490196078431372
 									],
 									"mode": "add",
 									"chamfer": false,
@@ -145,7 +145,169 @@
 									"mirror_y": false,
 									"mirror_z": false,
 									"mirror_blend": 0,
-									"brush": "cube",
+									"brush": "cylinder",
+									"bevel": 0.0,
+									"round": 0.12,
+									"thickness": 1,
+									"cone": 0,
+									"star": 0,
+									"points": 6,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x"
+								},
+								{
+									"name": "padding",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										0.0,
+										6.2,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										13.5,
+										12.4,
+										15.8
+									],
+									"color": [
+										0.9647058823529412,
+										0.9647058823529412,
+										0.9490196078431372
+									],
+									"mode": "add",
+									"chamfer": false,
+									"blend": 1.6,
+									"blend_strength": 0.0,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "sphere",
+									"bevel": 0.0,
+									"round": 0,
+									"thickness": 1,
+									"cone": 0,
+									"star": 0,
+									"points": 6,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x"
+								},
+								{
+									"name": "legs",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										15.6,
+										1.2,
+										0.0
+									],
+									"rotation": [
+										1.5707963267948966,
+										0.0,
+										0.0
+									],
+									"scale": [
+										18.6,
+										30.0,
+										18.6
+									],
+									"color": [
+										0.9137254901960784,
+										0.9254901960784314,
+										0.9254901960784314
+									],
+									"mode": "sub",
+									"chamfer": false,
+									"blend": 0.5,
+									"blend_strength": 0.0,
+									"mirror_x": true,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "cylinder",
+									"bevel": 0.0,
+									"round": 0,
+									"thickness": 1,
+									"cone": 0,
+									"star": 0,
+									"points": 6,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x"
+								},
+								{
+									"name": "hollow",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										0.0,
+										13.6,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										27.0,
+										22.0,
+										11.399999999999999
+									],
+									"color": [
+										0.9137254901960784,
+										0.9254901960784314,
+										0.9254901960784314
+									],
+									"mode": "sub",
+									"chamfer": false,
+									"blend": 0.4,
+									"blend_strength": 0.0,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "cylinder",
 									"bevel": 0.0,
 									"round": 0.25,
 									"thickness": 1,
@@ -166,84 +328,7372 @@
 									"radial_repeats": 1,
 									"radius": 1.5,
 									"repeat_axis": "x"
-								},
+								}
+							]
+						},
+						{
+							"name": "cuff11",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
 								{
-									"name": "leg-1",
+									"name": "",
 									"hidden": false,
-									"type": "shape",
+									"type": "control_point",
 									"position": [
-										-0.34,
-										0.03,
-										0.0
+										13.4292,
+										10.6027,
+										2.7181
 									],
 									"rotation": [
-										1.5707963267948966,
+										0.0,
 										0.0,
 										0.0
 									],
 									"scale": [
-										0.48,
-										0.5,
-										0.48
+										1.1,
+										1.1,
+										1.1
 									],
 									"color": [
-										0.788235294117647,
-										0.8392156862745098,
-										0.8941176470588236
+										0.8,
+										0.8,
+										0.8
 									],
-									"mode": "sub",
-									"chamfer": false,
-									"blend": 0,
-									"blend_strength": 0.0,
-									"mirror_x": false,
-									"mirror_y": false,
-									"mirror_z": false,
-									"mirror_blend": 0,
-									"brush": "cylinder",
-									"bevel": 0.0,
-									"round": 0,
-									"thickness": 1,
-									"cone": 0,
-									"star": 0,
-									"points": 6,
-									"repeat_mode": "linear",
-									"linear_repeats": [
-										1,
-										1,
-										1
-									],
-									"steps": [
-										1.5,
-										1.5,
-										1.5
-									],
-									"radial_repeats": 1,
-									"radius": 1.5,
-									"repeat_axis": "x"
+									"smooth": false,
+									"tint": false
 								},
 								{
-									"name": "leg1",
+									"name": "",
 									"hidden": false,
-									"type": "shape",
+									"type": "control_point",
 									"position": [
+										11.675,
+										10.0157,
+										4.1331
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										10.065,
+										9.1048,
+										4.9759
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										8.6584,
+										7.9035,
+										5.5252
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.5068,
+										6.4558,
+										5.8823
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.6527,
+										4.815,
+										6.103
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.1273,
+										3.0413,
+										6.2222
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.95,
+										1.2,
+										6.2597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1100",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										13.1661,
+										10.5146,
+										3.0188
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										12.8627,
+										11.6756,
+										3.1971
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1101",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										12.289,
+										10.2211,
+										3.7515
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										11.7032,
+										11.8171,
+										4.0455
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1110",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										11.4335,
+										9.8791,
+										4.3088
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										10.9142,
+										10.9609,
+										4.4966
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1111",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										10.6285,
+										9.4236,
+										4.7421
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.749,
+										10.8784,
+										5.0419
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1120",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.854,
+										8.9246,
+										5.0976
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.1378,
+										9.8874,
+										5.2835
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1121",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.1507,
+										8.3239,
+										5.3786
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										8.0098,
+										9.5842,
+										5.6653
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1130",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										8.4856,
+										7.6863,
+										5.6135
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.5989,
+										8.4948,
+										5.7864
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1131",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.9099,
+										6.9625,
+										5.7956
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.5494,
+										7.9819,
+										6.0574
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1140",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.3787,
+										6.2096,
+										5.9477
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.354,
+										6.8341,
+										6.1023
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1141",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.9516,
+										5.3892,
+										6.0597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.4217,
+										6.1303,
+										6.2938
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1150",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.5739,
+										4.5489,
+										6.1517
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.4488,
+										4.9663,
+										6.2887
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1151",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.3112,
+										3.6621,
+										6.2119
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.6679,
+										4.0976,
+										6.4231
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1160",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.1007,
+										2.7651,
+										6.2579
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.9167,
+										2.9602,
+										6.3828
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1161",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.0121,
+										1.8445,
+										6.2767
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.3159,
+										1.9585,
+										6.4761
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "cuff1-1",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										13.4292,
+										10.6027,
+										-2.7181
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										11.675,
+										10.0157,
+										-4.1331
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										10.065,
+										9.1048,
+										-4.9759
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										8.6584,
+										7.9035,
+										-5.5252
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.5068,
+										6.4558,
+										-5.8823
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.6527,
+										4.815,
+										-6.103
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.1273,
+										3.0413,
+										-6.2222
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.95,
+										1.2,
+										-6.2597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-100",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										13.1661,
+										10.5146,
+										-3.0188
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										12.8627,
+										11.6756,
+										-3.1971
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-101",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										12.289,
+										10.2211,
+										-3.7515
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										11.7032,
+										11.8171,
+										-4.0455
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-110",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										11.4335,
+										9.8791,
+										-4.3088
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										10.9142,
+										10.9609,
+										-4.4966
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-111",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										10.6285,
+										9.4236,
+										-4.7421
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.749,
+										10.8784,
+										-5.0419
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-120",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.854,
+										8.9246,
+										-5.0976
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.1378,
+										9.8874,
+										-5.2835
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-121",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										9.1507,
+										8.3239,
+										-5.3786
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										8.0098,
+										9.5842,
+										-5.6653
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-130",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										8.4856,
+										7.6863,
+										-5.6135
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.5989,
+										8.4948,
+										-5.7864
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-131",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.9099,
+										6.9625,
+										-5.7956
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.5494,
+										7.9819,
+										-6.0574
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-140",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										7.3787,
+										6.2096,
+										-5.9477
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.354,
+										6.8341,
+										-6.1023
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-141",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.9516,
+										5.3892,
+										-6.0597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.4217,
+										6.1303,
+										-6.2938
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-150",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.5739,
+										4.5489,
+										-6.1517
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.4488,
+										4.9663,
+										-6.2887
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-151",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.3112,
+										3.6621,
+										-6.2119
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.6679,
+										4.0976,
+										-6.4231
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-160",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.1007,
+										2.7651,
+										-6.2579
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.9167,
+										2.9602,
+										-6.3828
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker1-161",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.0121,
+										1.8445,
+										-6.2767
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.3159,
+										1.9585,
+										-6.4761
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "cuff-11",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-13.4292,
+										10.6027,
+										2.7181
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-11.675,
+										10.0157,
+										4.1331
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-10.065,
+										9.1048,
+										4.9759
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-8.6584,
+										7.9035,
+										5.5252
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.5068,
+										6.4558,
+										5.8823
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.6527,
+										4.815,
+										6.103
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.1273,
+										3.0413,
+										6.2222
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.95,
+										1.2,
+										6.2597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1100",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-13.1661,
+										10.5146,
+										3.0188
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-12.8627,
+										11.6756,
+										3.1971
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1101",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-12.289,
+										10.2211,
+										3.7515
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-11.7032,
+										11.8171,
+										4.0455
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1110",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-11.4335,
+										9.8791,
+										4.3088
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-10.9142,
+										10.9609,
+										4.4966
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1111",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-10.6285,
+										9.4236,
+										4.7421
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.749,
+										10.8784,
+										5.0419
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1120",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.854,
+										8.9246,
+										5.0976
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.1378,
+										9.8874,
+										5.2835
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1121",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.1507,
+										8.3239,
+										5.3786
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-8.0098,
+										9.5842,
+										5.6653
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1130",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-8.4856,
+										7.6863,
+										5.6135
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.5989,
+										8.4948,
+										5.7864
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1131",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.9099,
+										6.9625,
+										5.7956
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.5494,
+										7.9819,
+										6.0574
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1140",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.3787,
+										6.2096,
+										5.9477
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.354,
+										6.8341,
+										6.1023
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1141",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.9516,
+										5.3892,
+										6.0597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.4217,
+										6.1303,
+										6.2938
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1150",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.5739,
+										4.5489,
+										6.1517
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.4488,
+										4.9663,
+										6.2887
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1151",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.3112,
+										3.6621,
+										6.2119
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.6679,
+										4.0976,
+										6.4231
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1160",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.1007,
+										2.7651,
+										6.2579
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.9167,
+										2.9602,
+										6.3828
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1161",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.0121,
+										1.8445,
+										6.2767
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.3159,
+										1.9585,
+										6.4761
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "cuff-1-1",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-13.4292,
+										10.6027,
+										-2.7181
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-11.675,
+										10.0157,
+										-4.1331
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-10.065,
+										9.1048,
+										-4.9759
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-8.6584,
+										7.9035,
+										-5.5252
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.5068,
+										6.4558,
+										-5.8823
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.6527,
+										4.815,
+										-6.103
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.1273,
+										3.0413,
+										-6.2222
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.95,
+										1.2,
+										-6.2597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.1,
+										1.1,
+										1.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-100",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-13.1661,
+										10.5146,
+										-3.0188
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-12.8627,
+										11.6756,
+										-3.1971
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-101",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-12.289,
+										10.2211,
+										-3.7515
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-11.7032,
+										11.8171,
+										-4.0455
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-110",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-11.4335,
+										9.8791,
+										-4.3088
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-10.9142,
+										10.9609,
+										-4.4966
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-111",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-10.6285,
+										9.4236,
+										-4.7421
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.749,
+										10.8784,
+										-5.0419
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-120",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.854,
+										8.9246,
+										-5.0976
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.1378,
+										9.8874,
+										-5.2835
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-121",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-9.1507,
+										8.3239,
+										-5.3786
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-8.0098,
+										9.5842,
+										-5.6653
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-130",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-8.4856,
+										7.6863,
+										-5.6135
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.5989,
+										8.4948,
+										-5.7864
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-131",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.9099,
+										6.9625,
+										-5.7956
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.5494,
+										7.9819,
+										-6.0574
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-140",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-7.3787,
+										6.2096,
+										-5.9477
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.354,
+										6.8341,
+										-6.1023
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-141",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.9516,
+										5.3892,
+										-6.0597
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.4217,
+										6.1303,
+										-6.2938
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-150",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.5739,
+										4.5489,
+										-6.1517
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.4488,
+										4.9663,
+										-6.2887
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-151",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.3112,
+										3.6621,
+										-6.2119
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.6679,
+										4.0976,
+										-6.4231
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-160",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.1007,
+										2.7651,
+										-6.2579
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.9167,
+										2.9602,
+										-6.3828
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "pucker-1-161",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9647058823529412,
+								0.9647058823529412,
+								0.9490196078431372
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0.35,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.0121,
+										1.8445,
+										-6.2767
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.6,
+										0.6,
+										0.6
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.3159,
+										1.9585,
+										-6.4761
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "fold0",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.45,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-2.86,
+										1.8,
+										7.8413
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.42,
+										4.6,
+										7.5681
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
 										0.34,
-										0.03,
-										0.0
+										0.34,
+										0.34
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.2,
+										8.2,
+										6.8041
 									],
 									"rotation": [
-										1.5707963267948966,
+										0.0,
 										0.0,
 										0.0
 									],
 									"scale": [
-										0.48,
-										0.5,
-										0.48
+										0.06,
+										0.06,
+										0.06
 									],
 									"color": [
-										0.788235294117647,
-										0.8392156862745098,
-										0.8941176470588236
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "fold1",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.45,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-1.43,
+										1.8,
+										7.923
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-2.21,
+										4.6,
+										7.7806
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.34,
+										0.34,
+										0.34
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-2.6,
+										8.2,
+										7.1413
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "fold2",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.45,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										1.485,
+										1.8,
+										7.9209
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										2.295,
+										4.6,
+										7.7752
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.34,
+										0.34,
+										0.34
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										2.7,
+										8.2,
+										7.1327
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "fold3",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.45,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										2.75,
+										1.8,
+										7.8496
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.25,
+										4.6,
+										7.5898
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.34,
+										0.34,
+										0.34
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.0,
+										8.2,
+										6.8388
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "back_fold0",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.4,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-4.2,
+										2.2,
+										-7.59
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-5.4,
+										6.0,
+										-7.0178
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.32,
+										0.32,
+										0.32
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-6.0,
+										11.0,
+										-6.5492
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "back_fold1",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.4,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-2.1,
+										2.2,
+										-7.7481
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-2.7,
+										6.0,
+										-7.3827
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.32,
+										0.32,
+										0.32
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										-3.0,
+										14.0,
+										-7.0049
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "back_fold2",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.4,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										0.28,
+										2.2,
+										-7.7991
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										0.36,
+										6.0,
+										-7.4979
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.32,
+										0.32,
+										0.32
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										0.4,
+										11.0,
+										-7.1474
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "back_fold3",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.4,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										2.38,
+										2.2,
+										-7.7333
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										3.06,
+										6.0,
+										-7.349
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.32,
+										0.32,
+										0.32
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										3.4,
+										14.0,
+										-6.963
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "back_fold4",
+							"hidden": false,
+							"type": "spline",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.9137254901960784,
+								0.9254901960784314,
+								0.9254901960784314
+							],
+							"mode": "sub",
+							"chamfer": false,
+							"blend": 0.4,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"curvature": 1,
+							"spline_behavior": "precise",
+							"children": [
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										4.34,
+										2.2,
+										-7.5756
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.1,
+										0.1,
+										0.1
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										5.58,
+										6.0,
+										-6.9838
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.32,
+										0.32,
+										0.32
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								},
+								{
+									"name": "",
+									"hidden": false,
+									"type": "control_point",
+									"position": [
+										6.2,
+										11.0,
+										-6.5064
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										0.06,
+										0.06,
+										0.06
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"smooth": false,
+									"tint": false
+								}
+							]
+						},
+						{
+							"name": "panel",
+							"hidden": false,
+							"type": "group",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.8,
+								0.8,
+								0.8
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"tint": false,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"children": [
+								{
+									"name": "p",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										0.0,
+										13.1,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										29.64,
+										5.0,
+										14.04
+									],
+									"color": [
+										0.9647058823529412,
+										0.9647058823529412,
+										0.9490196078431372
+									],
+									"mode": "add",
+									"chamfer": false,
+									"blend": 0,
+									"blend_strength": 0.0,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "cylinder",
+									"bevel": 0.0,
+									"round": 0,
+									"thickness": 1,
+									"cone": 0,
+									"star": 0,
+									"points": 6,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x"
+								},
+								{
+									"name": "p_in",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										0.0,
+										13.0,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										28.599999999999998,
+										8.0,
+										13.0
+									],
+									"color": [
+										0.9647058823529412,
+										0.9647058823529412,
+										0.9490196078431372
 									],
 									"mode": "sub",
 									"chamfer": false,
@@ -276,30 +7726,30 @@
 									"repeat_axis": "x"
 								},
 								{
-									"name": "dip",
+									"name": "p_x",
 									"hidden": false,
 									"type": "shape",
 									"position": [
 										0.0,
-										0.73,
-										0.0
+										13.0,
+										6.8
 									],
 									"rotation": [
-										1.5707963267948966,
+										0.0,
 										0.0,
 										0.0
 									],
 									"scale": [
-										0.52,
-										0.5,
-										0.52
+										16.5,
+										7.0,
+										13.6
 									],
 									"color": [
-										0.788235294117647,
-										0.8392156862745098,
-										0.8941176470588236
+										0.9647058823529412,
+										0.9647058823529412,
+										0.9490196078431372
 									],
-									"mode": "sub",
+									"mode": "intersect",
 									"chamfer": false,
 									"blend": 0,
 									"blend_strength": 0.0,
@@ -307,9 +7757,9 @@
 									"mirror_y": false,
 									"mirror_z": false,
 									"mirror_blend": 0,
-									"brush": "cylinder",
+									"brush": "cube",
 									"bevel": 0.0,
-									"round": 0,
+									"round": 0.25,
 									"thickness": 1,
 									"cone": 0,
 									"star": 0,
@@ -339,7 +7789,7 @@
 			"resolution": 6,
 			"shapes": [
 				{
-					"name": "Plastic_fit",
+					"name": "Plastic_g",
 					"hidden": false,
 					"type": "group",
 					"position": [
@@ -353,9 +7803,9 @@
 						0.0
 					],
 					"scale": [
-						0.516129,
-						0.516129,
-						0.516129
+						0.01,
+						0.01,
+						0.01
 					],
 					"color": [
 						0.8,
@@ -386,13 +7836,13 @@
 					"repeat_axis": "x",
 					"children": [
 						{
-							"name": "Plastic_at",
+							"name": "band",
 							"hidden": false,
 							"type": "group",
 							"position": [
-								-0.0,
-								-0.0,
-								-0.0050000000000000044
+								0.0,
+								0.0,
+								0.0
 							],
 							"rotation": [
 								0.0,
@@ -433,13 +7883,13 @@
 							"repeat_axis": "x",
 							"children": [
 								{
-									"name": "waist",
+									"name": "o",
 									"hidden": false,
 									"type": "shape",
 									"position": [
 										0.0,
-										0.385,
-										0.055
+										19.975,
+										0.0
 									],
 									"rotation": [
 										0.0,
@@ -447,14 +7897,14 @@
 										0.0
 									],
 									"scale": [
-										0.61,
-										0.08999999999999997,
-										0.039999999999999994
+										29.9,
+										2.75,
+										14.299999999999999
 									],
 									"color": [
-										0.4980392156862745,
-										0.7686274509803922,
-										0.9411764705882353
+										0.30980392156862746,
+										0.6235294117647059,
+										0.8784313725490196
 									],
 									"mode": "add",
 									"chamfer": false,
@@ -464,9 +7914,9 @@
 									"mirror_y": false,
 									"mirror_z": false,
 									"mirror_blend": 0,
-									"brush": "cube",
+									"brush": "cylinder",
 									"bevel": 0.0,
-									"round": 0.2,
+									"round": 0.1,
 									"thickness": 1,
 									"cone": 0,
 									"star": 0,
@@ -487,66 +7937,12 @@
 									"repeat_axis": "x"
 								},
 								{
-									"name": "back",
+									"name": "i",
 									"hidden": false,
 									"type": "shape",
 									"position": [
 										0.0,
-										0.45,
-										-0.055
-									],
-									"rotation": [
-										0.0,
-										0.0,
-										0.0
-									],
-									"scale": [
-										0.61,
-										0.09999999999999998,
-										0.039999999999999994
-									],
-									"color": [
-										0.4980392156862745,
-										0.7686274509803922,
-										0.9411764705882353
-									],
-									"mode": "add",
-									"chamfer": false,
-									"blend": 0,
-									"blend_strength": 0.0,
-									"mirror_x": false,
-									"mirror_y": false,
-									"mirror_z": false,
-									"mirror_blend": 0,
-									"brush": "cube",
-									"bevel": 0.0,
-									"round": 0.2,
-									"thickness": 1,
-									"cone": 0,
-									"star": 0,
-									"points": 6,
-									"repeat_mode": "linear",
-									"linear_repeats": [
-										1,
-										1,
-										1
-									],
-									"steps": [
-										1.5,
-										1.5,
-										1.5
-									],
-									"radial_repeats": 1,
-									"radius": 1.5,
-									"repeat_axis": "x"
-								},
-								{
-									"name": "tab",
-									"hidden": false,
-									"type": "group",
-									"position": [
-										0.0,
-										0.0,
+										19.5,
 										0.0
 									],
 									"rotation": [
@@ -555,119 +7951,16 @@
 										0.0
 									],
 									"scale": [
-										1.0,
-										1.0,
-										1.0
+										26.9,
+										9.0,
+										11.3
 									],
 									"color": [
-										0.8,
-										0.8,
-										0.8
+										0.30980392156862746,
+										0.6235294117647059,
+										0.8784313725490196
 									],
-									"mode": "add",
-									"chamfer": false,
-									"blend": 0,
-									"blend_strength": 0.0,
-									"tint": false,
-									"mirror_x": true,
-									"mirror_y": false,
-									"mirror_z": false,
-									"repeat_mode": "linear",
-									"linear_repeats": [
-										1,
-										1,
-										1
-									],
-									"steps": [
-										1.5,
-										1.5,
-										1.5
-									],
-									"radial_repeats": 1,
-									"radius": 1.5,
-									"repeat_axis": "x",
-									"children": [
-										{
-											"name": "t",
-											"hidden": false,
-											"type": "shape",
-											"position": [
-												0.24,
-												0.32,
-												0.0625
-											],
-											"rotation": [
-												0.0,
-												0.0,
-												0.0
-											],
-											"scale": [
-												0.13999999999999999,
-												0.09999999999999998,
-												0.045000000000000005
-											],
-											"color": [
-												0.1843137254901961,
-												0.5254901960784314,
-												0.8156862745098039
-											],
-											"mode": "add",
-											"chamfer": false,
-											"blend": 0,
-											"blend_strength": 0.0,
-											"mirror_x": false,
-											"mirror_y": false,
-											"mirror_z": false,
-											"mirror_blend": 0,
-											"brush": "cube",
-											"bevel": 0.0,
-											"round": 0.2,
-											"thickness": 1,
-											"cone": 0,
-											"star": 0,
-											"points": 6,
-											"repeat_mode": "linear",
-											"linear_repeats": [
-												1,
-												1,
-												1
-											],
-											"steps": [
-												1.5,
-												1.5,
-												1.5
-											],
-											"radial_repeats": 1,
-											"radius": 1.5,
-											"repeat_axis": "x"
-										}
-									]
-								},
-								{
-									"name": "dot",
-									"hidden": false,
-									"type": "shape",
-									"position": [
-										0.0,
-										0.22,
-										0.065
-									],
-									"rotation": [
-										1.5707963267948966,
-										0.0,
-										0.0
-									],
-									"scale": [
-										0.12,
-										0.03,
-										0.12
-									],
-									"color": [
-										1.0,
-										0.788235294117647,
-										0.1568627450980392
-									],
-									"mode": "add",
+									"mode": "sub",
 									"chamfer": false,
 									"blend": 0,
 									"blend_strength": 0.0,
@@ -698,7 +7991,224 @@
 									"repeat_axis": "x"
 								},
 								{
-									"name": "frill",
+									"name": "g",
+									"hidden": false,
+									"type": "group",
+									"position": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.0,
+										1.0,
+										1.0
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"mode": "sub",
+									"chamfer": false,
+									"blend": 0.3,
+									"blend_strength": 0.0,
+									"tint": false,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										9.0,
+										1.0,
+										1.0
+									],
+									"steps": [
+										1.5,
+										0.0,
+										0.0
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x",
+									"children": [
+										{
+											"name": "gather",
+											"hidden": false,
+											"type": "spline",
+											"position": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												1.0,
+												1.0,
+												1.0
+											],
+											"color": [
+												0.24705882352941178,
+												0.5254901960784314,
+												0.7843137254901961
+											],
+											"mode": "add",
+											"chamfer": false,
+											"blend": 0,
+											"blend_strength": 0.0,
+											"mirror_x": false,
+											"mirror_y": false,
+											"mirror_z": false,
+											"mirror_blend": 0,
+											"brush": "sphere",
+											"curvature": 1,
+											"spline_behavior": "precise",
+											"children": [
+												{
+													"name": "",
+													"hidden": false,
+													"type": "control_point",
+													"position": [
+														0.0,
+														18.3,
+														-7.5
+													],
+													"rotation": [
+														0.0,
+														0.0,
+														0.0
+													],
+													"scale": [
+														0.24,
+														0.24,
+														0.24
+													],
+													"color": [
+														0.8,
+														0.8,
+														0.8
+													],
+													"smooth": false,
+													"tint": false
+												},
+												{
+													"name": "",
+													"hidden": false,
+													"type": "control_point",
+													"position": [
+														0.0,
+														20.0,
+														-7.35
+													],
+													"rotation": [
+														0.0,
+														0.0,
+														0.0
+													],
+													"scale": [
+														0.32,
+														0.32,
+														0.32
+													],
+													"color": [
+														0.8,
+														0.8,
+														0.8
+													],
+													"smooth": false,
+													"tint": false
+												},
+												{
+													"name": "",
+													"hidden": false,
+													"type": "control_point",
+													"position": [
+														0.0,
+														21.7,
+														-7.5
+													],
+													"rotation": [
+														0.0,
+														0.0,
+														0.0
+													],
+													"scale": [
+														0.24,
+														0.24,
+														0.24
+													],
+													"color": [
+														0.8,
+														0.8,
+														0.8
+													],
+													"smooth": false,
+													"tint": false
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "tab1",
+							"hidden": false,
+							"type": "group",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.8,
+								0.8,
+								0.8
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"tint": false,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"children": [
+								{
+									"name": "t",
 									"hidden": false,
 									"type": "group",
 									"position": [
@@ -726,7 +8236,7 @@
 									"blend": 0,
 									"blend_strength": 0.0,
 									"tint": false,
-									"mirror_x": true,
+									"mirror_x": false,
 									"mirror_y": false,
 									"mirror_z": false,
 									"repeat_mode": "linear",
@@ -745,28 +8255,28 @@
 									"repeat_axis": "x",
 									"children": [
 										{
-											"name": "f",
+											"name": "o",
 											"hidden": false,
 											"type": "shape",
 											"position": [
-												0.1,
-												0.1,
-												0.055
+												0.0,
+												16.7,
+												0.0
 											],
 											"rotation": [
 												0.0,
 												0.0,
-												-0.6108652381980153
+												0.0
 											],
 											"scale": [
-												0.03,
-												0.17,
-												0.04
+												30.7,
+												4.6,
+												15.1
 											],
 											"color": [
-												0.4980392156862745,
-												0.7686274509803922,
-												0.9411764705882353
+												0.6627450980392157,
+												0.8392156862745098,
+												0.9568627450980393
 											],
 											"mode": "add",
 											"chamfer": false,
@@ -776,7 +8286,61 @@
 											"mirror_y": false,
 											"mirror_z": false,
 											"mirror_blend": 0,
-											"brush": "sphere",
+											"brush": "cylinder",
+											"bevel": 0.0,
+											"round": 0.05,
+											"thickness": 1,
+											"cone": 0,
+											"star": 0,
+											"points": 6,
+											"repeat_mode": "linear",
+											"linear_repeats": [
+												1,
+												1,
+												1
+											],
+											"steps": [
+												1.5,
+												1.5,
+												1.5
+											],
+											"radial_repeats": 1,
+											"radius": 1.5,
+											"repeat_axis": "x"
+										},
+										{
+											"name": "i",
+											"hidden": false,
+											"type": "shape",
+											"position": [
+												0.0,
+												16.5,
+												0.0
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												29.0,
+												9.0,
+												13.4
+											],
+											"color": [
+												0.6627450980392157,
+												0.8392156862745098,
+												0.9568627450980393
+											],
+											"mode": "sub",
+											"chamfer": false,
+											"blend": 0,
+											"blend_strength": 0.0,
+											"mirror_x": false,
+											"mirror_y": false,
+											"mirror_z": false,
+											"mirror_blend": 0,
+											"brush": "cylinder",
 											"bevel": 0.0,
 											"round": 0,
 											"thickness": 1,
@@ -797,10 +8361,486 @@
 											"radial_repeats": 1,
 											"radius": 1.5,
 											"repeat_axis": "x"
+										},
+										{
+											"name": "cut",
+											"hidden": false,
+											"type": "shape",
+											"position": [
+												11.2,
+												16.7,
+												6.8
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												6.6,
+												3.7,
+												13.6
+											],
+											"color": [
+												0.6627450980392157,
+												0.8392156862745098,
+												0.9568627450980393
+											],
+											"mode": "intersect",
+											"chamfer": false,
+											"blend": 0,
+											"blend_strength": 0.0,
+											"mirror_x": false,
+											"mirror_y": false,
+											"mirror_z": false,
+											"mirror_blend": 0,
+											"brush": "cube",
+											"bevel": 0.0,
+											"round": 0.4,
+											"thickness": 1,
+											"cone": 0,
+											"star": 0,
+											"points": 6,
+											"repeat_mode": "linear",
+											"linear_repeats": [
+												1,
+												1,
+												1
+											],
+											"steps": [
+												1.5,
+												1.5,
+												1.5
+											],
+											"radial_repeats": 1,
+											"radius": 1.5,
+											"repeat_axis": "x"
 										}
 									]
+								},
+								{
+									"name": "grip",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										8.6,
+										16.7,
+										6.20378889705845
+									],
+									"rotation": [
+										0.0,
+										0.4188790204786391,
+										0.0
+									],
+									"scale": [
+										1.3,
+										2.8,
+										0.45
+									],
+									"color": [
+										0.8470588235294118,
+										0.9333333333333333,
+										0.984313725490196
+									],
+									"mode": "add",
+									"chamfer": false,
+									"blend": 0,
+									"blend_strength": 0.0,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "cube",
+									"bevel": 0.0,
+									"round": 0.5,
+									"thickness": 1,
+									"cone": 0,
+									"star": 0,
+									"points": 6,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x"
 								}
 							]
+						},
+						{
+							"name": "tab-1",
+							"hidden": false,
+							"type": "group",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.8,
+								0.8,
+								0.8
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"tint": false,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"children": [
+								{
+									"name": "t",
+									"hidden": false,
+									"type": "group",
+									"position": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"rotation": [
+										0.0,
+										0.0,
+										0.0
+									],
+									"scale": [
+										1.0,
+										1.0,
+										1.0
+									],
+									"color": [
+										0.8,
+										0.8,
+										0.8
+									],
+									"mode": "add",
+									"chamfer": false,
+									"blend": 0,
+									"blend_strength": 0.0,
+									"tint": false,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x",
+									"children": [
+										{
+											"name": "o",
+											"hidden": false,
+											"type": "shape",
+											"position": [
+												0.0,
+												16.7,
+												0.0
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												30.7,
+												4.6,
+												15.1
+											],
+											"color": [
+												0.6627450980392157,
+												0.8392156862745098,
+												0.9568627450980393
+											],
+											"mode": "add",
+											"chamfer": false,
+											"blend": 0,
+											"blend_strength": 0.0,
+											"mirror_x": false,
+											"mirror_y": false,
+											"mirror_z": false,
+											"mirror_blend": 0,
+											"brush": "cylinder",
+											"bevel": 0.0,
+											"round": 0.05,
+											"thickness": 1,
+											"cone": 0,
+											"star": 0,
+											"points": 6,
+											"repeat_mode": "linear",
+											"linear_repeats": [
+												1,
+												1,
+												1
+											],
+											"steps": [
+												1.5,
+												1.5,
+												1.5
+											],
+											"radial_repeats": 1,
+											"radius": 1.5,
+											"repeat_axis": "x"
+										},
+										{
+											"name": "i",
+											"hidden": false,
+											"type": "shape",
+											"position": [
+												0.0,
+												16.5,
+												0.0
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												29.0,
+												9.0,
+												13.4
+											],
+											"color": [
+												0.6627450980392157,
+												0.8392156862745098,
+												0.9568627450980393
+											],
+											"mode": "sub",
+											"chamfer": false,
+											"blend": 0,
+											"blend_strength": 0.0,
+											"mirror_x": false,
+											"mirror_y": false,
+											"mirror_z": false,
+											"mirror_blend": 0,
+											"brush": "cylinder",
+											"bevel": 0.0,
+											"round": 0,
+											"thickness": 1,
+											"cone": 0,
+											"star": 0,
+											"points": 6,
+											"repeat_mode": "linear",
+											"linear_repeats": [
+												1,
+												1,
+												1
+											],
+											"steps": [
+												1.5,
+												1.5,
+												1.5
+											],
+											"radial_repeats": 1,
+											"radius": 1.5,
+											"repeat_axis": "x"
+										},
+										{
+											"name": "cut",
+											"hidden": false,
+											"type": "shape",
+											"position": [
+												-11.2,
+												16.7,
+												6.8
+											],
+											"rotation": [
+												0.0,
+												0.0,
+												0.0
+											],
+											"scale": [
+												6.6,
+												3.7,
+												13.6
+											],
+											"color": [
+												0.6627450980392157,
+												0.8392156862745098,
+												0.9568627450980393
+											],
+											"mode": "intersect",
+											"chamfer": false,
+											"blend": 0,
+											"blend_strength": 0.0,
+											"mirror_x": false,
+											"mirror_y": false,
+											"mirror_z": false,
+											"mirror_blend": 0,
+											"brush": "cube",
+											"bevel": 0.0,
+											"round": 0.4,
+											"thickness": 1,
+											"cone": 0,
+											"star": 0,
+											"points": 6,
+											"repeat_mode": "linear",
+											"linear_repeats": [
+												1,
+												1,
+												1
+											],
+											"steps": [
+												1.5,
+												1.5,
+												1.5
+											],
+											"radial_repeats": 1,
+											"radius": 1.5,
+											"repeat_axis": "x"
+										}
+									]
+								},
+								{
+									"name": "grip",
+									"hidden": false,
+									"type": "shape",
+									"position": [
+										-8.6,
+										16.7,
+										6.20378889705845
+									],
+									"rotation": [
+										0.0,
+										-0.4188790204786391,
+										0.0
+									],
+									"scale": [
+										1.3,
+										2.8,
+										0.45
+									],
+									"color": [
+										0.8470588235294118,
+										0.9333333333333333,
+										0.984313725490196
+									],
+									"mode": "add",
+									"chamfer": false,
+									"blend": 0,
+									"blend_strength": 0.0,
+									"mirror_x": false,
+									"mirror_y": false,
+									"mirror_z": false,
+									"mirror_blend": 0,
+									"brush": "cube",
+									"bevel": 0.0,
+									"round": 0.5,
+									"thickness": 1,
+									"cone": 0,
+									"star": 0,
+									"points": 6,
+									"repeat_mode": "linear",
+									"linear_repeats": [
+										1,
+										1,
+										1
+									],
+									"steps": [
+										1.5,
+										1.5,
+										1.5
+									],
+									"radial_repeats": 1,
+									"radius": 1.5,
+									"repeat_axis": "x"
+								}
+							]
+						},
+						{
+							"name": "dot",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								13.1,
+								7.04
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								3.2,
+								3.2,
+								0.7
+							],
+							"color": [
+								1.0,
+								0.8235294117647058,
+								0.10196078431372549
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"bevel": 0.0,
+							"round": 0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x"
 						}
 					]
 				}
@@ -827,7 +8867,7 @@
 				1.0,
 				1.0
 			],
-			"roughness": 0.8,
+			"roughness": 0.85,
 			"metallic": 0,
 			"emissive": 0,
 			"ior": 1,
@@ -854,7 +8894,7 @@
 				1.0,
 				1.0
 			],
-			"roughness": 0.35,
+			"roughness": 0.45,
 			"metallic": 0,
 			"emissive": 0,
 			"ior": 1,

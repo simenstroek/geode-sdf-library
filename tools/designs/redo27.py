@@ -177,8 +177,8 @@ def raisins():
             return (u*lx, ly*.5*f*math.sin(a)*g, lz*.5*f*math.cos(a)*g)
         kids = [el("body", (0, 0, 0), (lx*.95, ly*.92, lz*.92), col),
                 el("lump", (lx*r.uniform(.14, .24), r.uniform(-.05, .08), r.uniform(-.1, .1)), (lx*.55, ly*.98, lz*.86), col, blend=.14)]
-        for i in range(5):   # raised folds, wandering
-            a = 2*math.pi*i/5+r.uniform(-.3, .3); u0 = r.uniform(-.48, -.22); u1 = r.uniform(.18, .48)
+        for i in range(4):   # raised folds, wandering
+            a = 2*math.pi*i/4+r.uniform(-.3, .3); u0 = r.uniform(-.48, -.22); u1 = r.uniform(.18, .48)
             pts = [(*on(u0+(u1-u0)*j/4, a+(.32 if j % 2 else -.32)*r.uniform(.3, 1), .94), (.03, .09, .1, .085, .03)[j]) for j in range(5)]
             kids.append(tube(f"fold{i}", pts, col, .07))
         for i in range(2):
@@ -187,11 +187,11 @@ def raisins():
             kids.append(sub(tube(f"crease{i}", pts, col), blend=.1))
         return kids
     spots = []
-    for n, rr, y in ((13, 3.65, .36), (8, 2.4, .46), (3, 1.0, .55)):
+    for n, rr, y in ((12, 3.65, .36), (7, 2.4, .46), (3, 1.0, .55)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.15, .15))/n+rr
             spots.append((rr*math.sin(a), y, rr*math.cos(a), math.degrees(a)+90+rng.uniform(-45, 45), 14))
-    for n, rr, y in ((8, 2.2, .98), (2, .7, 1.18), (2, .6, 1.72)):
+    for n, rr, y in ((7, 2.2, .98), (2, .7, 1.18), (2, .6, 1.72)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.15, .15))/n+1.3*rr
             spots.append((rr*math.sin(a), y, rr*math.cos(a), math.degrees(a)+90+rng.uniform(-60, 60), 26))
@@ -204,14 +204,14 @@ def raisins():
         return float(np.linalg.norm(pa[:, None]-pb[None], axis=2).min())
     for x, y, z, yaw, tilt in sorted(spots, key=lambda q: (q[1] > .7, math.hypot(q[0], q[2]))):
         while placed and min(gap((x, y, z, yaw), q) for q in placed) > .74:
-            if math.hypot(x, z) > .15: x, z = x*.97, z*.97
-            else: y -= .04
+            q = min(placed, key=lambda q: gap((x, y, z, yaw), q))
+            x, y, z = x+(q[0]-x)*.04, y+(q[1]-y)*.04*(y > q[1]), z+(q[2]-z)*.04
         placed.append((x, y, z, yaw, tilt))
     spots = placed
     for i, (x, y, z, yaw, tilt) in enumerate(spots):
         kids.append(put(f"raisin{i}", form(i % 4, C2 if i % 3 == 1 else C1), (x, y, z), (rng.uniform(-90, 90), yaw, rng.uniform(-tilt, tilt))))
     low = -.08
-    about = "Mass: a low heap of 36 raisins at true size (1.2 to 1.5 cm), four unlike wrinkled forms turned every way, each covered in fine wandering folds and creases."
+    about = "Mass: a low heap of 33 raisins at true size (1.2 to 1.5 cm), four unlike wrinkled forms turned every way, each covered in fine wandering folds and creases."
     return about, tags("raisins"), [lay("Fruit", [grp("heap", kids)], .42, -low)]
 
 
@@ -236,19 +236,22 @@ def diaper():
             for i, a in enumerate(ang):
                 x = LX+(LR+.35)*math.cos(a); y = LY+(LR+.35)*math.sin(a)
                 if y < .7 or x > A-.3: continue
-                pts.append((sg*x, y, side*(max(zs(x), 0)+.05), .48))
+                pts.append((sg*x, y, side*(max(zs(x), 0)+.05), .55))
             cloth.append(tube(f"cuff{sg}{side}", pts, W))
             for j, (p, q) in enumerate(zip(pts, pts[1:])):
-                m = (V(*p[:3])+V(*q[:3]))/2
-                d = unit(m-V(sg*LX, LY, m[2]))
-                for k, t in enumerate((0.0,)):
-                    a_ = m-d*.45+V(0, 0, side*.45); b_ = m+d*1.5+V(0, 0, side*.3)
-                    cloth.append(sub(tube(f"gather{sg}{side}{j}", [(*a_, .13), (*((a_+b_)/2+V(0, 0, side*.12)), .2), (*b_, .04)], W2), blend=.22))
+                for h, f in enumerate((.15, .65)):
+                    m = V(*p[:3])*(1-f)+V(*q[:3])*f
+                    d = unit((m-V(sg*LX, LY, m[2]))*V(1, 1, 0))
+                    e = m+d*(1.7 if h else 1.2)
+                    e[2] = side*(zs(min(abs(e[0]), A-.2))-.02); m[2] = side*(zs(min(abs(m[0]), A-.2))+.08)
+                    cloth.append(tube(f"pucker{sg}{side}{j}{h}", [(*m, .3), (*e, .05)], W, .35))
     for i, x in enumerate((-5.2, -2.6, 2.7, 5.0)):
         cloth.append(sub(tube(f"fold{i}", [(x*.55, 1.8, zs(x*.5)+1.15, .05), (x*.85, 4.6, zs(x*.8)+1.05, .17), (x, 8.2, zs(x)+.45, .03)], W2), blend=.45))
+    for i, x in enumerate((-6.0, -3.0, 0.4, 3.4, 6.2)):
+        cloth.append(sub(tube(f"back_fold{i}", [(x*.7, 2.2, -zs(x*.6)-1.0, .05), (x*.9, 6.0, -zs(x*.9)-.7, .16), (x, 11.0+(i % 2)*3, -zs(x)-.35, .03)], W2), blend=.4))
     cloth.append(grp("panel", [oval("p", .22, 10.6, 15.6, W), oval("p_in", -.3, 9, 17, W, mode="sub"), box("p_x", [0, 13, B], [16.5, 7, B*2], W, round=.25, mode="intersect")]))
-    band = grp("band", [oval("o", .35, H-3.0, H+.35, BLUE, round=.1), oval("i", -1.15, H-6, H+3, BLUE, mode="sub"),
-                        box("gathers", [0, H-1.3, -B], [.3, 4, 3.4], "#3f86c8", mode="sub", blend=.3, repeat=lin(9, 1, 1, 2.05, 0, 0))])
+    band = grp("band", [oval("o", .35, H-2.4, H+.35, BLUE, round=.1), oval("i", -1.15, H-6, H+3, BLUE, mode="sub"),
+                        grp("g", [tube("gather", [(0, H-2.7, -B-.7, .12), (0, H-1.0, -B-.55, .16), (0, H+.7, -B-.7, .12)], "#3f86c8")], mode="sub", blend=.3, repeat=lin(9, 1, 1, 1.5, 0, 0))])
     def tab(sg):
         return grp(f"tab{sg}", [grp("t", [oval("o", .75, H-6.6, H-2.0, TAB, round=.05), oval("i", -.1, H-9, H, TAB, mode="sub"),
                                           box("cut", [sg*11.2, H-4.3, B], [6.6, 3.7, B*2], TAB, round=.4, mode="intersect")]),
@@ -260,12 +263,12 @@ def diaper():
 # ================================================================ tornado
 @piece
 def tornado():
-    G1, G2, G3 = "#8d9296", "#a7abae", "#72777d"
+    G1, G2, G3 = "#b3b9bd", "#cdd1d4", "#969da3"
     r = random.Random(5)
-    H = 2.15
+    H = 2.02
     def axis(t): return V(.30*math.sin(t*3.6+.3)*(1-t*.55)-.09, .06+H*t, .17*math.sin(t*4.6)*(1-t*.6))
     def rad_(t): return .075+.78*t**1.7
-    funnel = [tube("core", [(*axis(t), rad_(t)*.7) for t in (0, .08, .17, .27, .38, .5, .62, .74, .86, .96)], G3)]
+    funnel = [tube("core", [(*axis(t), rad_(t)*.7) for t in (0, .08, .17, .27, .38, .5, .6, .7, .76)], G3)]
     for i in range(7):
         ph = 2*math.pi*i/7; pts = []
         end = 1.0+r.uniform(-.03, .09)
@@ -284,6 +287,7 @@ def tornado():
             rr = rad_(min(t0, 1))*.78+out*u**1.5
             pts.append((*(axis(t)+V(math.cos(a)*rr, 0, -math.sin(a)*rr)), (.06, .075, .066, .052, .038, .024, .012)[j]*(1+t0*.3)))
         funnel.append(tube(f"torn{i}", pts, G2 if i % 2 else G1, .02))
+    top = axis(1.0)
     wood = []
     for i in range(13):
         t = (.06, .13, .2, .3, .38, .46, .55, .62, .7, .78, .84, .25, .5)[i]; a = i*2.4+.5
@@ -294,6 +298,9 @@ def tornado():
                         rotate=[round(r.uniform(-35, 35), 1), round(math.degrees(a)+90+r.uniform(-30, 30), 1), round(r.uniform(-30, 30), 1)]))
     base = axis(0)
     dust = [cyl("floor", [float(base[0]), .03, float(base[2])], .42, .06, "#b39d78", round=.4)]
+    for i in range(14):
+        a = r.uniform(0, 6.28); rr = r.uniform(.46, .62); d = r.uniform(.07, .13)
+        dust.append(ball(f"clump{i}", R(base*V(1, 0, 1)+V(math.cos(a)*rr, d*.22, -math.sin(a)*rr)), [round(d*1.2, 3), round(d*.8, 3), round(d, 3)], "#b39d78", blend=.03))
     for i in range(30):
         inner = i >= 19
         a = i*(2*math.pi/(11 if inner else 19))+(.3 if inner else 0)
@@ -308,7 +315,7 @@ def tornado():
 # ================================================================ meteor
 @piece
 def meteor():
-    ROCK, ROCK2, IN, IN2 = "#705a4c", "#665043", "#4b3a31", "#3e302a"
+    ROCK, ROCK2, IN, IN2 = "#8e705b", "#816552", "#66503f", "#5a4538"
     r = random.Random(8)
     C = V(0, .56, 0)
     body = [el("core", C, (1.36, 1.05, 1.22), ROCK),
@@ -317,7 +324,7 @@ def meteor():
     for i in range(14):
         y = 1-2*(i+.5)/14; a = 2.39996*i; q = math.sqrt(1-y*y)
         n = unit(V(q*math.cos(a)+r.uniform(-.2, .2), y, q*math.sin(a)+r.uniform(-.2, .2)))
-        d = float(np.linalg.norm(n*V(.71, .55, .64)))*r.uniform(.9, 1.02)
+        d = float(np.linalg.norm(n*V(.71, .55, .64)))*r.uniform(.84, 1.02)
         body.append(plane(f"facet{i}", [float(v) for v in n], [float(v) for v in C+n*d], ROCK if i % 3 else ROCK2, 4.0, blend=.035))
     F = Field([x for x in body if x.get("brush") != "cube"])
     Fp = [(unit(V(q*math.cos(2.39996*i), 1-2*(i+.5)/14, q*math.sin(2.39996*i))), 0) for i in range(14) for q in [0]]
@@ -338,12 +345,13 @@ def meteor():
         n = unit(np.cross(a-b, c-q))
         return n if n @ d > 0 else -n
     craters = []
-    for i, (d, rr, dp) in enumerate((((.25, .45, 1.0), .25, .12), ((-.7, .75, .3), .19, .09), ((.55, 1.0, -.2), .15, .06), ((1.0, .2, .25), .2, .1), ((-.6, .05, 1.0), .12, .06), ((-.1, 1.0, .35), .09, .04),
-                                     ((.8, .55, .7), .075, .04), ((-1.0, .2, -.4), .23, .1), ((.15, .55, -1.0), .2, .09), ((.9, .1, -.65), .13, .05), ((-.5, .8, -.75), .1, .045), ((-.2, .3, 1.0), .065, .03), ((-.85, .5, .75), .07, .035))):
+    for i, (d, rr, dp) in enumerate((((.3, .5, 1.0), .24, .12), ((-.75, .7, .45), .17, .085), ((.5, 1.0, -.25), .15, .06), ((1.0, .25, .1), .15, .07), ((-.55, .12, 1.0), .1, .055), ((-.15, 1.0, .35), .08, .04),
+                                     ((1.0, .75, .65), .065, .04), ((-1.0, .2, -.4), .22, .1), ((.15, .55, -1.0), .2, .09), ((.9, .1, -.75), .11, .05), ((-.5, .85, -.7), .095, .045))):
         p = surf(d); n = normal(d); M = basis_y(n)
-        craters.append(put(f"rim{i}", [el("swell", (0, 0, 0), (rr*2.75, rr*.72, rr*2.75), ROCK2 if i % 2 else ROCK)], p-n*.015, euler(M), mode="add", blend=.035))
+        craters.append(put(f"rim{i}", [el("swell", (0, 0, 0), (rr*2.9, rr*.55, rr*2.9), ROCK2 if i % 2 else ROCK)], p-n*.02, euler(M), mode="add", blend=.07))
+        dp *= .62
         sr = (rr*rr+dp*dp)/(2*dp)
-        craters.append(ball(f"bowl{i}", R(p+n*(rr*.2+sr-dp)), [round(2*sr, 4)]*3, IN if i % 3 else IN2, mode="sub", blend=.022))
+        craters.append(ball(f"bowl{i}", R(p+n*(rr*.14+sr-dp)), [round(2*sr, 4)]*3, IN if i % 3 else IN2, mode="sub", blend=.022))
     lumps = []
     for i in range(16):
         y = r.uniform(-.2, 1); a = r.uniform(0, 6.28); d = V(math.cos(a), y, math.sin(a)); p = surf(d); s = r.uniform(.07, .15)
@@ -367,19 +375,20 @@ def meteor():
 def bird_nest():
     BR = ("#7a5530", "#8f683c", "#66462a", "#a07c4a")
     r = random.Random(11)
-    def R_(y): return float(np.interp(y, [0, 1, 2.5, 4.5, 6, 7], [6.0, 8.2, 9.7, 10.1, 9.4, 8.6]))
-    core = [grp("bowl", [lathe_y("out", [(0, .25), (5.4, .3), (7.8, 1.2), (9.1, 2.7), (9.3, 4.4), (8.6, 5.6), (7.6, 5.9)], "#5c4027"),
+    def R_(y): return float(np.interp(y, [0, 1, 2.5, 4.5, 6, 7], [4.0, 6.6, 9.1, 10.2, 9.4, 8.5]))
+    core = [grp("bowl", [lathe_y("out", [(0, .25), (3.2, .4), (6.0, 1.2), (8.3, 2.7), (9.3, 4.4), (8.6, 5.6), (7.6, 5.9)], "#5c4027"),
                          sub(el("hollow", (0, 7.0, 0), (14.4, 10.6, 14.4), "#66462a"), blend=.4)])]
     twigs = []
-    for i in range(125):
+    for i in range(132):
         y = .5+6.0*((i*.618) % 1)+r.uniform(-.2, .2); a0 = r.uniform(0, 6.28); span = r.uniform(1.1, 2.3)
         r0 = R_(y); d0 = r.uniform(-1.1, .1); d1 = r.uniform(-.5, .75)
-        if i % 9 == 0: d1 = r.uniform(1.0, 1.9)
-        dy = r.uniform(-1.5, 1.5); th = r.uniform(.17, .3); pts = []
+        if i % 7 == 0: d1 = r.uniform(1.2, 2.4)
+        if i % 3 == 0: span *= .6; d0 = r.uniform(-2.0, -1.0); d1 = r.uniform(.3, 1.1)
+        dy = r.uniform(3.0, 5.0)*(1 if i % 2 else -1) if i % 3 == 0 else r.uniform(-1.8, 1.8); th = r.uniform(.17, .3); pts = []
         for j in range(5):
             u = j/4; a = a0+span*u
-            rr = r0+d0+(d1-d0)*u+r.uniform(-.15, .15)-.25
             yy = max(th*.8, min(7.0, y+dy*(u-.5)+r.uniform(-.2, .2)))
+            rr = R_(yy)+d0+(d1-d0)*u+r.uniform(-.15, .15)-.25
             if yy > 5.9: rr = max(rr, 7.6)
             pts.append((rr*math.cos(a), yy, rr*math.sin(a), th*(1-.45*u)))
         twigs.append(tube(f"twig{i}", pts, BR[i % 4]))
@@ -390,18 +399,18 @@ def bird_nest():
             pts.append((rr*math.cos(a), y+math.sin(j*2.4+i*1.7)*.45, rr*math.sin(a), .26-.03*j))
         twigs.append(tube(f"rim{i}", pts, BR[(i+1) % 4]))
     lining = []
-    for i in range(70):
-        a0 = r.uniform(0, 6.28); e = r.uniform(.05, 1.0); rr = 6.9*e**.5; pts = []
+    for i in range(84):
+        a0 = r.uniform(0, 6.28); e = r.uniform(.05, 1.0) if i < 60 else r.uniform(.8, 1.12); rr = 6.9*e**.5; pts = []
         for j in range(4):
-            a = a0+j*.5; q = min(6.6, rr+r.uniform(-.35, .35))
+            a = a0+j*.5; q = min(7.05, rr+r.uniform(-.35, .35))
             y = 7.0-5.3*math.sqrt(max(0, 1-(q/7.2)**2))+.12
             pts.append((q*math.cos(a), y, q*math.sin(a), .1))
         lining.append(tube(f"straw{i}", pts, ("#c3a46c", "#b08f5a", "#d4ba86")[i % 3]))
-    pad = [sub_ for sub_ in [el("pad", (0, 2.2, 0), (8.6, 1.3, 8.6), "#b7995f")]]
+    pad = [sub_ for sub_ in [el("pad", (0, 2.6, 0), (9.6, 1.4, 9.6), "#b7995f")]]
     prof = [(0, -1.95), (.55, -1.86), (1.05, -1.52), (1.38, -.95), (1.5, -.25), (1.38, .55), (1.05, 1.25), (.64, 1.75), (.28, 1.93), (0, 1.97)]
     eggs = []
-    for i, (x, y, z, yaw, tip) in enumerate(((-1.75, 3.9, .7, 35, 82), (1.75, 3.9, .9, -42, 84), (.05, 3.95, -1.85, 178, 80))):
-        eggs.append(put(f"egg{i}", [lathe("shell", [0, 0, 0], [[a*1.04, b*1.04] for a, b in prof], ("#a9d9e6", "#b4dfea", "#a2d3e2")[i], rotate=[tip, 0, 0])], (x, y, z), (0, yaw, 0)))
+    for i, (x, y, z, yaw, tip) in enumerate(((-2.15, 4.75, .85, 35, 82), (2.15, 4.75, 1.1, -42, 84), (.05, 4.8, -2.3, 178, 80))):
+        eggs.append(put(f"egg{i}", [lathe("shell", [0, 0, 0], [[a*1.3, b*1.3] for a, b in prof], ("#a9d9e6", "#b4dfea", "#a2d3e2")[i], rotate=[tip, 0, 0])], (x, y, z), (0, yaw, 0)))
     about = "Mass: a round cup of woven twigs, 140 strands running round, across and out in many directions over a dense core, a soft straw lining in the cup and three pale blue eggs of true egg form."
     return about, tags("bird_nest"), [lay("Wood", core+twigs+lining+pad, .9), lay("Food_eggs", eggs, .4)]
 
@@ -411,7 +420,7 @@ def olives():
     def olive(n, at, ln, w, col, yaw, pitch, stuffed, dimple):
         kids = [el("body", (0, 0, 0), (w, w*.97, ln), col), el("fat", (0, 0, -ln*.06), (w*1.02, w, ln*.78), col, blend=.12)]
         if stuffed:
-            kids += [sub(el("hole", (0, 0, ln*.5), (w*.5, w*.5, ln*.3), "#66741a"), blend=.07)]
+            kids += [sub(el("hole", (0, 0, ln*.5), (w*.5, w*.5, ln*.3), dimple or "#66741a"), blend=.07)]
         else:
             kids += [sub(el("navel", (0, 0, ln*.515), (w*.24, w*.24, ln*.09), dimple), blend=.1)]
         out = [grp("fruit", kids)]
@@ -421,16 +430,17 @@ def olives():
         return put(n, out, at, (pitch, yaw, 0))
     G1, G2, G3, K1, K2 = "#8c9a1f", "#9aa328", "#7e8c1c", "#3a1c2c", "#2a1723"
     fruit = [olive("o1", (-1.55, .93, 1.0), 2.55, 1.86, G1, -32, -6, True, None),
-             olive("o2", (.75, .88, 1.3), 2.3, 1.76, K1, 62, 4, False, "#6b4a52"),
+             olive("o2", (.75, .88, 1.3), 2.3, 1.76, K1, 62, 4, True, "#2a1420"),
              olive("o3", (1.45, .98, -.65), 2.65, 1.96, G2, 118, -10, True, None),
-             olive("o4", (-.95, .9, -.95), 2.4, 1.8, K2, -118, 8, False, "#5c4048"),
+             olive("o4", (-.95, .9, -.95), 2.4, 1.8, K2, -118, 8, True, "#1c0e15"),
              olive("o5", (.0, 2.24, .08), 2.45, 1.78, G3, 14, -18, True, None)]
     stem = [tube("twig", [(-4.2, .2, -1.2, .17), (-2.9, .3, -2.15, .19), (-1.1, .55, -2.3, .17), (.5, 1.15, -1.75, .13), (1.0, 1.55, -1.15, .08)], "#6b5a2c"),
             tube("twig_side", [(-2.9, .3, -2.15, .15), (-3.3, .35, -3.0, .1)], "#6b5a2c", .05)]
     lv = [("a", (-3.3, .36, -3.0), 158, 3, 8), ("b", (-4.15, .24, -1.25), 196, 2, -6), ("c", (-2.6, .33, -2.2), 60, 3, 12), ("d", (-1.1, .58, -2.3), 22, 6, -10)]
     leaves = [leaf("leaf_"+n, at, yaw, p, roll, 2.7, .52, "#5c7a34" if i % 2 else "#4f6e2e", "#9db572", sag=.05, fold=14, t=.16) for i, (n, at, yaw, p, roll) in enumerate(lv)]
+    stem = [grp("sprig", stem, at=[.14, 0, 0], size=.93)]; leaves = [grp("sprig_leaves", leaves, at=[.14, 0, 0], size=.93)]
     low = .03
-    about = "Mass: five olives of unlike size at true scale, three green ones with a red pimento set in the hole and two dark ones, heaped beside a small olive twig with narrow folded leaves."
+    about = "Mass: five olives of unlike size at true scale, three green and two black, each with a red pimento set in the hole,, heaped beside a small olive twig with narrow folded leaves."
     return about, tags("olives"), [lay("Vegetable", fruit, .22, low), lay("Leaf", stem+leaves, .6, low)]
 
 # ================================================================ blueberries
@@ -455,9 +465,8 @@ def blueberries():
     for i, (x, y, z) in enumerate(((-1.6, 1.8, -.2), (-.75, 1.85, 1.0), (.8, 1.8, .95), (1.6, 1.75, -.35), (.45, 1.85, -1.2), (-.8, 1.8, -1.15), (.0, 2.02, -.1), (-.55, 2.95, -.1), (.65, 2.9, .2))):
         d = r.uniform(1.38, 1.64)
         fruit.append(berry(f"t{i}", (x, y, z), d, COL[(i+1) % 3], r.uniform(5, 55) if y > 2 else r.uniform(30, 65), math.degrees(math.atan2(x, z+.01))+r.uniform(-60, 60)))
-    leaves = [leaf("leaf_a", (-2.5, .2, -1.4), 152, 4, 7, 3.6, 1.05, "#4c8a32", "#9cc668", sag=.06, fold=13, t=.2),
-              leaf("leaf_b", (-1.9, .22, -2.0), 112, 5, -9, 3.0, .9, "#3f7a2b", "#8fbb5e", sag=.07, fold=14, t=.2),
-              tube("twig", [(-2.9, .25, -1.25, .16), (-2.2, .28, -1.75, .17), (-1.2, .8, -1.6, .13)], "#6b5a2c")]
+    leaves = [leaf("leaf_a", (-2.3, .22, .25), 200, 5, 8, 3.1, 1.05, "#4c8a32", "#9cc668", sag=.06, fold=13, t=.2),
+              leaf("leaf_b", (2.15, .24, .65), -40, 6, -9, 2.7, .92, "#3f7a2b", "#8fbb5e", sag=.07, fold=14, t=.2)]
     low = 0
     about = "Mass: a little heap of 22 blueberries of slightly unlike size, each a squat sphere with a sunken eye ringed by a five-pointed star crown, with two leaves on a short twig."
     return about, tags("blueberries"), [lay("Fruit", fruit, .55, -low), lay("Leaf", leaves, .6, .05)]
@@ -481,7 +490,7 @@ def meatballs():
             y = 1-2*(k+.5)/22; a = 2.39996*k+r.uniform(-.3, .3); q = math.sqrt(1-y*y)
             n = V(q*math.cos(a), y, q*math.sin(a))
             s = r.uniform(.9, 1.6)
-            body.append(el(f"crumb{k}", P+n*(d/2-s*.34), (s, s*.82, s*.92), col, blend=.16, rotate=[r.uniform(-50, 50), r.uniform(0, 180), r.uniform(-50, 50)]))
+            body.append(el(f"crumb{k}", P+n*(d/2-s*.38), (s, s*.82, s*.92), col, blend=.16, rotate=[r.uniform(-50, 50), r.uniform(0, 180), r.uniform(-50, 50)]))
         balls.append(grp(f"meatball{i}", body))
         top = P+V(r.uniform(-.5, .5), d*.5, r.uniform(-.5, .5))
         spot = [el("cap", top, (d*r.uniform(.66, .84), d*.44, d*r.uniform(.6, .8)), SA, rotate=[0, r.uniform(0, 180), 0])]
@@ -490,7 +499,7 @@ def meatballs():
             a = out+(k-1)*1.6+r.uniform(-.4, .4); ln = r.uniform(.55, .95)
             q = lambda e: P+V(math.sin(a)*math.cos(e), math.sin(e), math.cos(a)*math.cos(e))*d*.5
             spot.append(tube(f"run{k}", [(*q(1.25), .8), (*q(1.0-ln*.6), .5), (*q(.75-ln), .42)], SA))
-        sauce.append(inlay(f"glaze{i}", [body[0]], spot, SA if i % 3 else SA2, .42, .25))
+        sauce.append(inlay(f"glaze{i}", [body[0]], spot, SA if i % 3 else SA2, 1.05, .25))
     pool = [cyl("pool", [0, 1.45, 0], 8.0, 1.1, SA, round=.35)]
     for i in range(13):
         a = i*2*math.pi/13+r.uniform(-.2, .2); rr = r.uniform(6.8, 7.9); s = r.uniform(2.6, 4.4)
@@ -523,7 +532,7 @@ def sundae():
                              box("flat", P+V(0, rad__*.75, 0), (rad__*3, rad__*2.55, rad__*3), col, mode="intersect", rotate=[turn[0], 0, turn[1]])])]
         for i in range(16):
             a = 2*math.pi*i/16+rr.uniform(-.14, .14); s = rr.uniform(1.0, 1.75)
-            q = P+V(math.sin(a)*rad__*.9, -rad__*.46+rr.uniform(-.25, .3), math.cos(a)*rad__*.9)
+            q = P+V(math.sin(a)*rad__*.84, -rad__*.46+rr.uniform(-.25, .3), math.cos(a)*rad__*.9)
             kids.append(el(f"skirt{i}", q, (s*1.15, s*.66, s), col, blend=.14, rotate=[rr.uniform(-30, 30), math.degrees(a), rr.uniform(-35, 35)]))
         for i in range(5):
             a = rr.uniform(0, 6.28); e = rr.uniform(.05, .9)
@@ -531,7 +540,7 @@ def sundae():
             q = P+nv*rad__*.93
             kids.append(el(f"curl{i}", q, (2.3, .8, 1.5), col, blend=.3, rotate=[rr.uniform(-60, 60), rr.uniform(0, 180), rr.uniform(-60, 60)]))
         return grp(n, kids)
-    S1 = ((-3.05, 16.5, 1.2), 3.45, VAN); S2 = ((3.05, 16.5, 1.0), 3.45, PINK); S3 = ((.1, 19.0, -1.5), 3.6, CHOC_ICE)
+    S1 = ((-2.75, 16.9, 1.1), 3.3, VAN); S2 = ((2.75, 16.9, .9), 3.3, PINK); S3 = ((.1, 19.4, -1.4), 3.5, CHOC_ICE)
     scoops = [scoop("vanilla", *S1, 1, (8, 10)), scoop("strawberry", *S2, 2, (6, -10)), scoop("cocoa", *S3, 3, (-8, 0))]
     choc = []
     for i, (p, rr_, _) in enumerate((S1, S2, S3)):
@@ -561,7 +570,10 @@ def sundae():
     cherry = [el("cherry", C, (2.8, 2.6, 2.8), "#cc1426"), sub(el("dip", C+V(0, 1.45, 0), (1.1, .8, 1.1), "#9c0e1c"), blend=.15),
               tube("stalk", [(*(C+V(0, .8, 0)), .15), (*(C+V(.1, 2.1, .1)), .12), (*(C+V(.75, 3.2, .35)), .13)], "#5f7a22")]
     about = "Mass: a footed fluted glass with a scalloped rim, layered ice cream inside, three scoops with rough skirts on top, thick chocolate sauce poured over and running down in drops, a waffle wafer and a cherry."
-    return about, tags("sundae"), [lay("Glass", glass, .08), lay("Food_ice_cream", fill+scoops, .7), lay("Chocolate", choc, .2), lay("Bread_wafer", [wafer], .75), lay("Fruit", cherry, .2)]
+    def inside(n, kids, g):
+        clip = lathe_y("within", [(0, 7.0), (2.5+g, 8.3), (4.05+g, 9.9), (4.95+g, 12.1), (5.45+g, 14.3), (6.15+g, 15.8), (7.1+g, 17.0), (8.6, 19.0), (8.6, 30), (0, 30.5)], VAN, mode="intersect")
+        return [grp(n, [grp("all", kids), clip])]
+    return about, tags("sundae"), [lay("Glass", glass, .08), lay("Food_ice_cream", inside("ice", fill+scoops, 0), .7), lay("Chocolate", inside("sauce", choc, .12), .2), lay("Bread_wafer", [wafer], .75), lay("Fruit", cherry, .2)]
 
 
 def count(x):

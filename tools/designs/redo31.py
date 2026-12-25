@@ -44,7 +44,7 @@ def sheet(n, fn, strands, steps, r, col, blend=.25, rmin=.45, edge=None):
 # ================================================================ pineapple
 @piece
 def pineapple():
-    GROOVE, GOLD, GOLD2, OLIVE, EYE, EYE2, TIP = "#6f5a1a", "#d8931a", "#e8a922", "#a98a22", "#b86f14", "#8c7a20", "#6a5516"
+    GROOVE, GOLD, GOLD2, OLIVE, EYE, EYE2, TIP = "#6f5a1a", "#d8931a", "#e8a922", "#a98a22", "#c47a18", "#a4882a", "#9a7422"
     prof = [(0, 0), (3.0, .15), (4.55, 1.3), (5.45, 4.0), (5.75, 8.0), (5.45, 12.0), (4.5, 15.4), (3.0, 17.4), (1.6, 18.0), (0, 18.1)]
     body = [lathe_y("body", prof, GROOVE)]
     N = 12
@@ -60,7 +60,7 @@ def pineapple():
         diamond = euler(M @ rot([0, 0, 45]))
         eye = [box("pad", R(p), R((s*.82, s*.82, .75)), OLIVE if green else GOLD, rotate=diamond, round=.45),
                el("boss", p+nr*.22, (s*.82, s*.7, .72), GOLD if green else GOLD2, rotate=euler(M), blend=.18),
-               sub(el("cup", p+nr*.68-up*.02, (s*.46, s*.36, .34), EYE2 if green else EYE, rotate=euler(M)), blend=.14),
+               sub(el("cup", p+nr*.72-up*.02, (s*.42, s*.3, .3), EYE2 if green else EYE, rotate=euler(M)), blend=.14),
                tube("bract", [(*(p+nr*.3-up*s*.2), .24), (*(p+nr*.66+up*s*.04), .15), (*(p+nr*.78+up*s*.34), .04)], TIP, .08)]
         body.append(turn(f"row{i}", eye, N, phase=i*(180/N)+i*1.5))
     # crown
@@ -91,7 +91,7 @@ def pineapple():
 # ================================================================ broccoli
 @piece
 def broccoli():
-    STEM, STEM2, CUT, HEAD, HEAD2, GRAIN, GRAIN2 = "#9dbc5c", "#8aad4b", "#c6d690", "#3f6e2a", "#497b2f", "#578a34", "#629538"
+    STEM, STEM2, CUT, HEAD, HEAD2, GRAIN, GRAIN2 = "#9dbc5c", "#8aad4b", "#c6d690", "#447530", "#4c8034", "#528634", "#5a8e37"
     rng = random.Random(3)
     trunk = [lathe_y("trunk", [(0, 0), (1.75, .03), (2.0, .3), (1.82, 1.6), (1.78, 3.6), (2.05, 5.6), (2.45, 7.0), (1.6, 8.6), (0, 9.0)], STEM),
              sub(el("heart_pit", (.15, -.22, -.1), (1.3, .7, 1.1), CUT), blend=.2),
@@ -105,10 +105,10 @@ def broccoli():
     def lump(n, d, seed, col, gc):
         r = random.Random(seed)
         kids = [el("dome", (0, 0, 0), (d, d*.82, d), col)]
-        for i in range(8):
-            a = i*2.39996+r.uniform(-.3, .3); h = 1-i/8.6; q = math.sqrt(max(0, 1-h*h))
-            g = d*r.uniform(.24, .34)
-            kids.append(el(f"grain{i}", (d*.44*q*math.cos(a), d*.37*h, d*.44*q*math.sin(a)), (g, g*.9, g), gc, blend=.06))
+        for i in range(12):
+            a = i*2.39996+r.uniform(-.5, .5); h = 1-(i+r.uniform(0, .8))/12.8; q = math.sqrt(max(0, 1-h*h))
+            g = d*r.uniform(.15, .3); o = r.uniform(.43, .49)
+            kids.append(el(f"grain{i}", (d*o*q*math.cos(a), d*o*.84*h, d*o*q*math.sin(a)), (g, g*r.uniform(.75, 1.0), g*r.uniform(.8, 1.15)), gc if i % 3 else col, blend=.13))
         return grp(n, kids)
     def floret(n, c, rr, seed, col, gc):
         c = V(c); axis = unit(c-V(0, 4.6, 0)); M = facing(axis); r = random.Random(seed)
@@ -161,17 +161,17 @@ def carrot():
             for s in (1, -1):
                 o = at(t+r.uniform(-.02, .02)); d = unit(V(.72, r.uniform(-.05, .22), .7*s)); e = o+d*ln*l
                 m = o+d*ln*l*.5
-                leafl = [tube("pinna", [(*o, .12), (*m, .3), (*e, .05)], col, 0)]
-                for k, u in enumerate((.3, .62)):
+                leafl = [tube("pinna", [(*o, .16), (*m, .32), (*e, .11)], col, 0)]
+                for k, u in enumerate((.46,)):
                     q = o+d*ln*l*u
                     for s2 in (1, -1):
                         d2 = unit(d*.6+unit(np.cross(d, V(0, 1, 0)))*s2*.8)
-                        leafl.append(tube(f"tooth{k}{s2}", [(*q, .2), (*(q+d2*ln*l*.3), .04)], col, .12))
-                kids.append(grp(f"pair{j}{s}", leafl))
+                        leafl.append(tube(f"tooth{k}{s2}", [(*q, .2), (*(q+d2*ln*l*.3), .1)], col, .12))
+                kids.append(grp(f"pair{j}{s}", leafl, blend=.05))
         e = at(1.08)
-        kids.append(tube("end", [(*at(.86), .2), (*at(.97), .34), (*e, .05)], col))
+        kids.append(tube("end", [(*at(.86), .2), (*at(.97), .34), (*e, .12)], col))
         for s in (1, -1):
-            kids.append(tube(f"end{s}", [(*at(.92), .2), (*(at(1.02)+V(0, .1, s*ln*.08)), .04)], col, .1))
+            kids.append(tube(f"end{s}", [(*at(.92), .22), (*(at(1.02)+V(0, .1, s*ln*.08)), .11)], col, .12))
         return grp(n, kids)
     base = V(9.4, 2.5, .06)
     top = [el("crown", base+V(.0, 0, 0), (1.3, 1.9, 1.9), CROWN)]
@@ -189,7 +189,7 @@ def radish():
     prof = [(0, -2.55), (.3, -2.45), (.85, -2.15), (1.65, -1.6), (2.25, -.7), (2.4, .3), (2.15, 1.25), (1.5, 1.95), (.75, 2.3), (0, 2.42)]
     body = [lathe_y("bulb", prof, RED), el("cheek", (.14, .05, .08), (4.55, 4.3, 4.45), RED, blend=.4)]
     fruit = body+[inlay("white_tip", body, [el("tipzone", (0, -2.8, 0), (3.8, 3.0, 3.8), WHITE), el("tz2", (.5, -1.9, .4), (1.4, 1.3, 1.4), WHITE)], WHITE, .012, .05),
-                  tube("root", [(0, -2.4, 0, .3), (.1, -3.1, .05, .13), (-.05, -3.8, .1, .08), (.25, -4.6, .0, .06), (.2, -5.5, .2, .025)], ROOTC, .15),
+                  tube("root", [(0, -2.4, 0, .3), (.1, -3.1, .05, .13), (-.05, -3.8, .1, .08), (.25, -4.6, .0, .06), (.2, -5.5, .2, .07)], ROOTC, .15),
                   sub(el("neck_dip", (0, 2.75, 0), (1.9, .9, 1.9), "#a0163a"), blend=.3)]
     for i, (y, a0, a1) in enumerate(((.7, 20, 75), (-.3, 190, 250), (1.3, 120, 160))):
         line = []
@@ -203,7 +203,7 @@ def radish():
     neck = ctr+M@V(0, 2.15, 0)
     tail = ctr+M@V(0, -2.4, 0)
     fruit_put = [put("lie", fruit[:-4]+[x for x in fruit[-4:] if x["name"] != "root"], ctr, TILT),
-                 tube("root", [(*(tail-M@V(0, -.25, 0)), .3), (*(tail+V(-.7, -.45, .1)), .13), (tail[0]-1.6, .16, .5, .09), (tail[0]-2.5, .12, .35, .06), (tail[0]-3.2, .14, .9, .025)], ROOTC, .15)]
+                 tube("root", [(*(tail-M@V(0, -.25, 0)), .3), (*(tail+V(-.7, -.45, .1)), .13), (tail[0]-1.6, .16, .5, .09), (tail[0]-2.5, .12, .35, .06), (tail[0]-3.2, .14, .9, .07)], ROOTC, .15)]
     plant = []
     def blade(n, ln, wd, seed, col):
         r = random.Random(seed)
@@ -213,7 +213,7 @@ def radish():
             notch = 1+(.17*math.sin(t*19+seed) if abs(q) > .7 else 0)
             x = ln*t-(.45*wd*q*q if t > .7 else 0)+(.6*wd*(1-q*q) if t > .93 else 0)*.3
             return (x, .28*w*q*q-.06*ln*t*t+(.16*math.sin(t*13+q*3+seed) if abs(q) > .6 else 0), w*q*notch)
-        kids = [sheet("blade", fn, 11, 9, .24, col, .28, .4),
+        kids = [sheet("blade", fn, 9, 7, .29, col, .3, .45),
                 tube("midrib", [(*(V(fn(0, t))+V(0, .2, 0)), .24*(1-t*.8)) for t in (0, .2, .4, .6, .8, .93)], RIB, .08)]
         for k, t in enumerate((.25, .45, .63)):
             for s in (1, -1):
@@ -242,7 +242,7 @@ def frill_leaf(n, p0, p1, p2, half, amp, strands, r, col, rib=None, ph=0.0, wrap
         o, u = bez(p0, p1, p2, tt); o2, u2 = bez(p0, p1, p2, min(1, tt+.02)); o1, u1 = bez(p0, p1, p2, max(0, tt-.02))
         d = unit(V(u2-u1, -(o2-o1)))          # outward normal in (out, up)
         w = half*(.22+.78*math.sin(math.pi*min(1, t*.62+.04))**.8)
-        wave = amp*(abs(q)**2.2*math.sin(t*14+ph+(1.9 if q > 0 else 0))*min(1, t*2) + .85*t**3*math.sin(q*5.5+ph*1.7) + .3*t*math.sin(q*3.5+t*11+ph))
+        wave = amp*(abs(q)**2.2*math.sin(t*11+ph+(1.9 if q > 0 else 0))*min(1, t*2) + .85*t**3*math.sin(q*5.5+ph*1.7) + .3*t*math.sin(q*3.5+t*11+ph))
         o_ = o+wave*d[0]; u_ = u+wave*d[1]
         if wrap:
             a = q*w/max(o, half*.85)
@@ -250,7 +250,7 @@ def frill_leaf(n, p0, p1, p2, half, amp, strands, r, col, rib=None, ph=0.0, wrap
         return (q*w, u_-cup*w*q*q*d[1], o_-cup*w*q*q*d[0])
     kids = [sheet("blade", fn, strands, steps, r, col, r*1.3, .92, edge)]
     if frill:
-        walk = [(-1, t) for t in np.linspace(.22, .9, 10)]+[(q, 1.0) for q in np.linspace(-1, 1, 25)]+[(1, t) for t in np.linspace(.9, .22, 10)]
+        walk = [(-1, t) for t in np.linspace(.25, .9, 5)]+[(q, 1.0) for q in np.linspace(-1, 1, 15)]+[(1, t) for t in np.linspace(.9, .25, 5)]
         pts = []
         for i, (q, t) in enumerate(walk):
             a = V(fn(q, t)); du = V(fn(q, min(1, t)))-V(fn(q, t-.08)); dv = V(fn(min(1, q+.08), t))-V(fn(max(-1, q-.08), t))
@@ -263,7 +263,7 @@ def frill_leaf(n, p0, p1, p2, half, amp, strands, r, col, rib=None, ph=0.0, wrap
             x, y, z = fn(q, t); l = math.hypot(x, z) or 1
             return (x+x/l*lift, y, z+z/l*lift)
         kids.append(tube("midrib", [(*on(0, t, r*.85), v) for t, v in ((.02, 1.8), (.2, 1.45), (.42, .95), (.65, .5), (.85, .18))], rib, .3))
-        for i, (t0, sg) in enumerate(((.16, 1), (.16, -1), (.34, 1), (.34, -1), (.52, 1), (.52, -1))):
+        for i, (t0, sg) in enumerate(((.18, 1), (.18, -1), (.45, 1), (.45, -1))):
             kids.append(tube(f"vein{i}", [(*on(0, t0, r*1.0), .42), (*on(sg*.34, t0+.19, r*.95), .28), (*on(sg*.66, t0+.32, r*.9), .09)], rib, .22))
     return grp(n, kids)
 
@@ -275,13 +275,13 @@ def lettuce():
     def leaf_at(n, yaw, *a, **k): return grp(n, [frill_leaf("f", *a, **k)], rotate=[0, yaw, 0])
     for i, yaw in enumerate((8, 82, 150, 224, 291)):
         h = (10.5, 13.0, 9.5, 12.0, 11.0)[i]
-        kids.append(leaf_at(f"outer{i}", yaw, (1.4, 1.2), (12.5+.4*(i % 2), 1.2), (11.0+.6*(i % 3), h), 6.4, .95, 19, .58, DARK if i % 2 else DARK2, RIB, i*2.1, edge=MID2, frill=.7))
+        kids.append(leaf_at(f"outer{i}", yaw, (1.4, 1.2), (12.5+.4*(i % 2), 1.2), (11.0+.6*(i % 3), h), 6.4, .95, 11, .8, DARK if i % 2 else DARK2, RIB, i*2.1, edge=MID2, frill=.7, steps=7))
     for i, yaw in enumerate((45, 137, 215, 320)):
-        kids.append(leaf_at(f"mid{i}", yaw, (1.2, 2.0), (10.8, 3.5), (6.3+.7*(i % 2), 16.2+.8*(i % 3)), 5.6, .85, 17, .56, MID if i % 2 else MID2, RIB, i*1.3+1, edge=PALE, frill=.65))
+        kids.append(leaf_at(f"mid{i}", yaw, (1.2, 2.0), (10.8, 3.5), (6.3+.7*(i % 2), 16.2+.8*(i % 3)), 5.6, .85, 10, .75, MID if i % 2 else MID2, RIB, i*1.3+1, edge=PALE, frill=.65, steps=7))
     for i, yaw in enumerate((5, 118, 250)):
-        kids.append(leaf_at(f"inner{i}", yaw, (.8, 3.0), (8.2, 6.0), (2.2+.5*i, 17.0-.7*i), 4.4, .65, 13, .55, PALE, RIB2, i*2.7+2, edge=HEART, frill=.5))
+        kids.append(leaf_at(f"inner{i}", yaw, (.8, 3.0), (8.2, 6.0), (2.2+.5*i, 17.0-.7*i), 4.4, .65, 8, .72, PALE, RIB2, i*2.7+2, edge=HEART, frill=.5, steps=7))
     for i, yaw in enumerate((70, 190, 305)):
-        kids.append(leaf_at(f"heart{i}", yaw, (.6, 6.0), (4.6, 10), (.7, 15.2-.6*i), 3.0, .4, 9, .55, HEART, None, i*3.1))
+        kids.append(leaf_at(f"heart{i}", yaw, (.6, 6.0), (4.6, 10), (.7, 15.2-.6*i), 3.0, .4, 7, .66, HEART, None, i*3.1, steps=6))
     about = "Mass: a round head of lettuce: a cut stem and fifteen leaves wrapping round a pale heart, the outer ones splaying open, each with waved edges and top, a broad pale mid rib and side veins."
     return about, tags("lettuce"), [lay("Vegetable", kids, .55)]
 
@@ -299,10 +299,10 @@ def salad():
     cols = (G1, G2, G3, E2)
     for i in range(12):
         a = i*30+rng.uniform(-8, 8); o = rng.uniform(5.6, 6.4); top = rng.uniform(9.8, 12.2)
-        f = frill_leaf("f", (0, 0), (rng.uniform(1.8, 3.2), 1.4), (rng.uniform(3.4, 5.4), top-6.4), rng.uniform(2.8, 3.4), .6, 11, .44, cols[i % 4], None, i*1.9, False, 9, .28, E3 if i % 2 else None)
+        f = frill_leaf("f", (0, 0), (rng.uniform(1.8, 3.2), 1.4), (rng.uniform(3.4, 5.4), top-6.4), rng.uniform(2.8, 3.4), .55, 8, .52, cols[i % 4], None, i*1.9, False, 6, .28, E3 if i % 2 else None)
         veg.append(grp(f"rim_leaf{i}", [f], at=R((o*math.sin(math.radians(a)), 6.4, o*math.cos(math.radians(a)))), rotate=[0, round(a+rng.uniform(-20, 20), 2), 0]))
     for i, (x, y, z, yaw, lift) in enumerate(((0, 7.9, -1, 20, 14), (3.0, 8.1, 1.0, 120, 22), (-3.0, 8.0, -1.5, 250, 18), (-1.0, 7.7, 3.0, 330, 10), (1.5, 8.0, -3.2, 190, 26))):
-        f = frill_leaf("f", (-3.0, 0), (0, 1.6), (3.0, lift*.08), 2.7, .55, 11, .44, cols[(i+1) % 4], None, i*2.6, False, 9, .25)
+        f = frill_leaf("f", (-3.0, 0), (0, 1.6), (3.0, lift*.08), 2.7, .5, 7, .52, cols[(i+1) % 4], None, i*2.6, False, 6, .25)
         veg.append(put(f"leaf{i}", [f], (x, y, z), (0, yaw, 0)))
     # cucumber slices
     SKIN, FLESH, CORE, SEED = "#2f6a22", "#d6e8a6", "#c3dd8c", "#eef2c8"
@@ -354,7 +354,7 @@ def mushroom():
             tube("foot_crease", [(*(2.5*math.sin(a), .95+.12*math.sin(2*a), 2.5*math.cos(a)), .06) for a in np.linspace(-1.2, 1.6, 8)], CR2, .1)]
     for i, (a, h0, h1) in enumerate(((.3, 1.0, 3.3), (1.4, 1.8, 3.6), (2.7, .8, 2.8), (3.9, 1.4, 3.5), (5.2, .9, 3.2))):
         pr = [(0, 0), (1.95, .04), (2.6, .55), (2.62, 1.5), (2.05, 3.2), (1.75, 4.8)]
-        stem.append(tube(f"fibre{i}", [(*((pinterp(pr, h)+.0)*math.sin(a), h, (pinterp(pr, h)+.0)*math.cos(a)), r) for h, r in ((h0, .03), ((h0+h1)/2, .1), (h1, .03))], CR2, .12))
+        stem.append(tube(f"fibre{i}", [(*((pinterp(pr, h)+.0)*math.sin(a), h, (pinterp(pr, h)+.0)*math.cos(a)), r) for h, r in ((h0, .02), ((h0+h1)/2, .055), (h1, .02))], CR2, .2))
     for i in range(14):
         a = 2*math.pi*i/14+rng.uniform(-.15, .15)
         stem.append(el(f"frill{i}", (2.5*math.sin(a), 4.0+rng.uniform(-.14, .1), 2.5*math.cos(a)), (rng.uniform(.5, .9), .36, rng.uniform(.5, .8)), CR2, blend=.2))
@@ -386,11 +386,11 @@ def walnut():
     for sx in (-.27, .27):
         ring = []
         for t in np.linspace(0, 2*math.pi, 26):
-            p = V(sx, (B+.01)*math.sin(t)*math.sqrt(1-(sx/A)**2), (C+.01)*math.cos(t)*math.sqrt(1-(sx/A)**2))
-            ring.append((*p, .11))
+            p = V(sx*.8, (B+.01)*math.sin(t)*math.sqrt(1-(sx/A)**2), (C+.01)*math.cos(t)*math.sqrt(1-(sx/A)**2))
+            ring.append((*p, .08))
         whole.append(sub(tube(f"furrow{sx}", ring, SHD), blend=.1))
-    seam = [(0, (B+.03)*math.sin(t), (C+.05)*math.cos(t), .17) for t in np.linspace(0, 2*math.pi, 30)]
-    whole.append(tube("seam", seam, EDGE, .08))
+    seam = [(0, (B-.01)*math.sin(t), (C+.01)*math.cos(t), .12) for t in np.linspace(0, 2*math.pi, 30)]
+    whole.append(tube("seam", seam, "#c08c50", .1))
     # half shell: the same nut cut at its equator, open upwards
     half = [el("outer", (0, 0, 0), (2*A+.1, 2*B, 2*C+.1), SH), el("tip", (0, -.1, C-.2), (.75, .6, .85), SH, blend=.3)]
     half += wrinkles("ridge", 36, -1.35, -.12, 9, SH2)
@@ -461,14 +461,14 @@ def grapefruit():
 def ice_cream():
     CONE, RIB, RIBL, PINK, PINK2, VAN, VAN2 = "#c9812f", "#e2a44c", "#eab05a", "#f58fae", "#ee7a9e", "#fbedc0", "#f5e2a8"
     def cr(y): return .32+(y-.1)*(2.95/12.4)
-    cone = [lathe_y("cone", [(0, 0), (.34, .12), (cr(6.3), 6.3), (cr(12.5), 12.5), (0, 12.6)], CONE)]
+    cone = [lathe_y("cone", [(0, 0), (.34, .12)]+[(cr(y), y) for y in (.9, 2.0, 3.6, 5.6, 7.6, 9.4, 10.8, 11.7, 12.5)]+[(0, 12.6)], CONE)]
     for sg in (1, -1):
         pts = []
         for j in range(12):
             y = 1.0+11.0*j/11
             a = sg*3.4*math.log(cr(y)/cr(1.0))
             r = cr(y)-.02
-            pts.append((r*math.sin(a), y, r*math.cos(a), .07+.17*j/11))
+            pts.append(((r+.04)*math.sin(a), y, (r+.04)*math.cos(a), .09+.11*j/11))
         cone.append(turn(f"grid{sg}", [tube("rib", pts, RIB if sg > 0 else RIBL, .08)], 10, phase=0 if sg > 0 else 3))
     r0 = cr(12.5)
     cone.append(grp("lip", [cyl("o", [0, 12.55, 0], r0+.28, 1.15, RIBL, round=.4), cyl("i", [0, 12.55, 0], r0-.45, 3, RIBL, mode="sub")]))
@@ -514,7 +514,7 @@ def poppy():
             rr = .5+L_*t*(1-.16*q*q*t)
             y = y0+lift*t**1.7+.2*W*q*q*t + (.34*math.sin(q*10+seed)+.14*math.sin(q*19+seed*2))*t**1.5 + .15*math.sin(t*11+q*4+seed)*t
             return (q*w, y, rr-(.35*math.sin(q*6+seed)*t**6))
-        return grp(n, [sheet("sheet", fn, 23, 9, .3, col, .34, .7)], rotate=[0, az, 0])
+        return grp(n, [sheet("sheet", fn, 17, 7, .37, col, .42, .75)], rotate=[0, az, 0])
     petals = [petal("front", 4, 6.6, 6.0, 2.0, 0, RED, 1), petal("back", 182, 6.6, 6.1, 4.0, 0, RED, 2.7),
               petal("right", 93, 5.9, 5.3, 4.1, .55, RED3, 4.1), petal("left", 272, 6.1, 5.5, 3.6, .55, RED3, 5.6)]
     heart = [el("base", (0, .1, 0), (3.4, 1.3, 3.4), DARK)]
@@ -542,7 +542,7 @@ def poppy():
            sub(tube("split", [(.0, -.3, 1.45, .06), (.15, -1.8, 1.5, .2), (.0, -3.4, .9, .06)], "#c42a14"), blend=.12),
            el("petal_peek", (.02, -1.8, .75), (.6, 2.6, 1.0), RED2)]
     for i, (y, r, ph) in enumerate(((-.8, 1.05, 0), (-1.8, 1.3, 30), (-2.8, 1.05, 10), (-3.6, .5, 40))):
-        bud.append(turn(f"fuzz{i}", [tube("h", [(0, y, r*.85, .08), (0, y+.35, r+.55, .02)], HAIR)], 9, phase=ph))
+        bud.append(turn(f"fuzz{i}", [tube("h", [(0, y, r*.85, .08), (0, y+.3, r+.45, .05)], HAIR)], 9, phase=ph))
     plant.append(put("bud_head", bud, (-11.1, 34.0, 1.1), (-6, 0, -5)))
     def frond(n, base, yaw, rise, ln, col, seed):
         r = random.Random(seed)
@@ -553,7 +553,7 @@ def poppy():
                 o = at(t+r.uniform(-.03, .03)); d = unit(V(.75, r.uniform(.0, .25), .72*s_)); e = o+d*ln*l
                 lobe = [tube("lobe", [(*o, wd*.7), (*(o+d*ln*l*.45), wd), (*e, .07)], col, 0)]
                 q = o+d*ln*l*.42
-                lobe.append(tube("tooth", [(*q, wd*.6), (*(q+unit(d*.35+V(1, 0, 0))*ln*l*.5), .05)], col, .3))
+                lobe.append(tube("tooth", [(*q, wd*.6), (*(q+unit(d*.2+V(1, 0, 0))*ln*l*.75), .05)], col, .3))
                 kids.append(grp(f"pair{j}{s_}", lobe))
         kids.append(tube("end", [(*at(.82), .45), (*at(.93), .75), (*at(1.1), .06)], col, .2))
         for s_ in (1, -1):
@@ -575,19 +575,19 @@ def poppy():
 # ================================================================ clover
 @piece
 def clover():
-    G1, G2, VEIN, BAND, STEM, SO, SO2 = "#3f9a30", "#369028", "#66b546", "#98cd70", "#6fa53a", "#6b4628", "#543419"
+    G1, G2, VEIN, BAND, STEM, SO, SO2 = "#3f9a30", "#369028", "#66b546", "#83c25c", "#6fa53a", "#6b4628", "#543419"
     def leaflet(n, az, ln, wd, col, seed, droop=0.0):
-        def length(q):
-            a = abs(q)
-            return ln*(1-.2*max(0, 1-a/.5)**1.4-.34*max(0, (a-.55)/.45)**2)
+        # outline of the tip half: (q, across, along): a notch, two round lobes, round shoulders
+        Q, X, Y = zip((0, 0, .8), (.14, .12, .9), (.3, .31, .985), (.48, .55, 1.0), (.66, .79, .955), (.82, .94, .85), (.92, 1.0, .74), (1, 1.0, .62))
+        def length(q): return ln*float(np.interp(abs(q), Q, Y))
         def fn(q, t):
             l = length(q)*t
-            x = q*wd*(t**.72)*(1-.1*t**5)
-            return (x, .2*abs(x)+.55*math.sin(t*1.9)-.1*l-droop*t*t+.04*math.sin(seed+q*5)*t, l+.12)
+            x = math.copysign(wd*float(np.interp(abs(q), Q, X)), q)*(t**.72)
+            return (x, .14*abs(x)+.35*math.sin(t*1.9)-.06*l-droop*t*t+.03*math.sin(seed+q*5)*t, l+.3)
         def lift(q, t, h=.2): x, y, z = fn(q, t); return (x, y+h, z)
-        kids = [sheet("blade", fn, 21, 9, .17, col, .22, .75),
-                tube("band", [(*lift(q, t, .13), r) for q, t, r in ((-.84, .5, .06), (-.6, .57, .17), (-.3, .56, .2), (0, .5, .14), (.3, .56, .2), (.6, .57, .17), (.84, .5, .06))], BAND, .12),
-                tube("rim", [(*fn(q, .985), .17) for q in np.linspace(-1, 1, 17)], col, .2),
+        kids = [sheet("blade", fn, 13, 6, .22, col, .26, .8),
+                tube("band", [(*lift(q, min(.8, ln*(.56-.14*q*q)/length(q)), .21), r) for q, r in ((-.8, .07), (-.55, .17), (-.28, .21), (0, .17), (.28, .21), (.55, .17), (.8, .07))], BAND, .12),
+                tube("rim", [(*fn(q, .985), .17) for q in np.linspace(-1, 1, 11)], col, .2),
                 tube("midrib", [(*lift(0, t, .15), .12*(1-t*.7)) for t in (0, .2, .4, .65, .92)], VEIN, .08)]
         for k, t in enumerate((.3, .55)):
             for s_ in (1, -1):
@@ -598,7 +598,7 @@ def clover():
         kids.append(el("heart", (0, .1, 0), (.75, .55, .75), STEM))
         return put(n, kids, at, tilt)
     top, top2 = V(.2, 9.6, .4), V(3.1, 5.0, 1.5)
-    leaves = [head("lucky", 4, 3.6, 2.3, top, (30, 0, -4), 43, 1), head("small", 3, 2.0, 1.3, top2, (24, 0, -22), 15, 9)]
+    leaves = [head("lucky", 4, 3.6, 2.05, top, (46, 0, -4), 43, 1), head("small", 3, 2.0, 1.18, top2, (36, 0, -22), 15, 9)]
     stems = [tube("stem", [(-.3, .9, 0, .3), (-.9, 3.4, -.3, .25), (-.8, 6.2, -.3, .23), (-.2, 8.4, .1, .23), (*(top+V(0, -.1, 0)), .27)], STEM),
              tube("stem2", [(.3, .9, .2, .24), (1.5, 2.6, .7, .18), (2.6, 4.0, 1.2, .17), (*(top2+V(0, -.08, 0)), .2)], STEM),
              tube("shoot", [(.1, 1.0, -.4, .2), (-.1, 2.3, -1.2, .13), (.2, 3.0, -1.6, .2)], "#7fb446"),
