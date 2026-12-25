@@ -5,7 +5,7 @@ You remake SDF assets in this library. The present ones were made fast and are m
 **Read first, in this order:** `_brief/REDO.md` (what must stay the same, known traps), `_brief/EVERYDAY.md`, `_brief/GUIDE.md`, `_brief/JUDGING.md`, `_brief/CONSTRUCTION.md`, `_brief/TAGS.md` (sections 0 to 3), "Form rules" and "Working" in `_brief/FANTASY.md`. **The bar:** look once at `contact_sheets/chinese.png` and at the sheets your task message names.
 
 ## Rules
-- In every shell command that builds, first `export GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never run geode.exe yourself without arguments: it opens an app on the user's screen.
+- In EVERY shell command (also for spot.py and headspot.py, which hang without it), first `export GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never run geode.exe yourself without arguments: it opens an app on the user's screen.
 - After the LAST run of your script, build every candidate once more: a run that writes the files again makes the finished builds count as out of date.
 - Builds in the foreground, at most three side by side: other builders share the PC.
 - Your script is `tools/designs/redoNN.py`, your scratch folder `_scratch/redoNN/`. Do not touch or open the scripts of batches that are still running.

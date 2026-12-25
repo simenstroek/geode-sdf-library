@@ -6,15 +6,18 @@
  "brief": "Bright lunch box with a lid, handle and latch.",
  "layers": [
   "Enamel",
+  "Steel",
   "Enamel_lid",
-  "Steel_lid"
+  "Steel_lid",
+  "Steel_handle",
+  "Plastic_handle"
  ],
  "dims_m": [
-  0.283,
-  0.267,
-  0.183
+  0.306,
+  0.271,
+  0.153
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -30,11 +33,21 @@
     "material": "enamel",
     "hollow": true
    },
+   "Steel": {
+    "material": "steel"
+   },
    "Enamel_lid": {
-    "material": "enamel"
+    "material": "enamel",
+    "hollow": true
    },
    "Steel_lid": {
     "material": "steel"
+   },
+   "Steel_handle": {
+    "material": "steel"
+   },
+   "Plastic_handle": {
+    "material": "plastic"
    }
   },
   "setting": [
@@ -48,9 +61,26 @@
     ],
     "joint": "hinge",
     "pivot": [
+     0.0,
+     0.008,
+     0.0
+    ],
+    "axis": [
+     1,
      0,
-     0.122,
-     -0.072
+     0
+    ]
+   },
+   "handle": {
+    "layers": [
+     "Steel_handle",
+     "Plastic_handle"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.204,
+     -0.03
     ],
     "axis": [
      1,
