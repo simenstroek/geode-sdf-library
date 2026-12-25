@@ -6,18 +6,23 @@
  "brief": "Yellow steamroller with a huge smooth steel drum in front, a canopy over the seat and an exhaust pipe.",
  "layers": [
   "Steel",
+  "Steel_drum",
   "Steel_cab",
+  "Steel_trim",
+  "Clear_glass",
   "Leather",
   "Plastic",
-  "Steel_drum",
-  "Steel_roller"
+  "Rubber_wheel_1",
+  "Steel_wheel_1",
+  "Rubber_wheel_2",
+  "Steel_wheel_2"
  ],
  "dims_m": [
-  2.263,
-  3.08,
-  3.772
+  2.328,
+  3.076,
+  4.407
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -30,10 +35,22 @@
   "mount": "ground",
   "layers": {
    "Steel": {
-    "material": "steel"
+    "material": "steel",
+    "hollow": true
+   },
+   "Steel_drum": {
+    "material": "steel",
+    "hollow": true
    },
    "Steel_cab": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Steel_trim": {
     "material": "steel"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
    },
    "Leather": {
     "material": "leather"
@@ -41,11 +58,21 @@
    "Plastic": {
     "material": "plastic"
    },
-   "Steel_drum": {
-    "material": "steel"
+   "Rubber_wheel_1": {
+    "material": "rubber",
+    "hollow": true
    },
-   "Steel_roller": {
-    "material": "steel"
+   "Steel_wheel_1": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Rubber_wheel_2": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Steel_wheel_2": {
+    "material": "steel",
+    "hollow": true
    }
   },
   "setting": [
@@ -59,8 +86,8 @@
     "joint": "spin",
     "pivot": [
      0.0,
-     0.6686,
-     1.1314
+     0.6324,
+     1.1346
     ],
     "axis": [
      1,
@@ -68,15 +95,33 @@
      0
     ]
    },
-   "rear_drum": {
+   "wheel_1": {
     "layers": [
-     "Steel_roller"
+     "Rubber_wheel_1",
+     "Steel_wheel_1"
     ],
     "joint": "spin",
     "pivot": [
-     0.0,
-     0.6686,
-     -1.1314
+     0.7812,
+     0.651,
+     -1.0695
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "wheel_2": {
+    "layers": [
+     "Rubber_wheel_2",
+     "Steel_wheel_2"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.7812,
+     0.651,
+     -1.0695
     ],
     "axis": [
      1,
