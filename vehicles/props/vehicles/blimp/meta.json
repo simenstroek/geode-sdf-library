@@ -7,14 +7,20 @@
  "layers": [
   "Cloth",
   "Steel",
-  "Clear_glass"
+  "Clear_glass",
+  "Cloth_rudder_top",
+  "Cloth_rudder_bottom",
+  "Cloth_elevator_left",
+  "Cloth_elevator_right",
+  "Steel_propeller_left",
+  "Steel_propeller_right"
  ],
  "dims_m": [
-  10.542,
-  11.713,
-  21.084
+  10.049,
+  10.962,
+  22.838
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -35,14 +41,137 @@
     "material": "steel",
     "finish": [
      "painted"
-    ]
+    ],
+    "hollow": true
    },
    "Clear_glass": {
     "material": "clear_glass"
+   },
+   "Cloth_rudder_top": {
+    "material": "cloth"
+   },
+   "Cloth_rudder_bottom": {
+    "material": "cloth"
+   },
+   "Cloth_elevator_left": {
+    "material": "cloth"
+   },
+   "Cloth_elevator_right": {
+    "material": "cloth"
+   },
+   "Steel_propeller_left": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_propeller_right": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
    }
   },
   "setting": [
    "street"
-  ]
+  ],
+  "parts": {
+   "rudder_top": {
+    "layers": [
+     "Cloth_rudder_top"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     7.95,
+     -9.0
+    ],
+    "axis": [
+     0,
+     0.98,
+     -0.2
+    ]
+   },
+   "rudder_bottom": {
+    "layers": [
+     "Cloth_rudder_bottom"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     3.05,
+     -9.0
+    ],
+    "axis": [
+     0,
+     -0.98,
+     -0.2
+    ]
+   },
+   "elevator_left": {
+    "layers": [
+     "Cloth_elevator_left"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -2.45,
+     5.5,
+     -9.0
+    ],
+    "axis": [
+     -0.98,
+     0,
+     -0.2
+    ]
+   },
+   "elevator_right": {
+    "layers": [
+     "Cloth_elevator_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     2.45,
+     5.5,
+     -9.0
+    ],
+    "axis": [
+     0.98,
+     0,
+     -0.2
+    ]
+   },
+   "propeller_left": {
+    "layers": [
+     "Steel_propeller_left"
+    ],
+    "joint": "spin",
+    "pivot": [
+     1.95,
+     1.35,
+     2.51
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "propeller_right": {
+    "layers": [
+     "Steel_propeller_right"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -1.95,
+     1.35,
+     2.51
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
  }
 }

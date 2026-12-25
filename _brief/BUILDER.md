@@ -6,6 +6,7 @@ You remake SDF assets in this library. The present ones were made fast and are m
 
 ## Rules
 - In every shell command that builds, first `export GEODE_EXE=C:/Dev/GeodeLibrary/_scratch/geode.exe`. Never run geode.exe yourself without arguments: it opens an app on the user's screen.
+- After the LAST run of your script, build every candidate once more: a run that writes the files again makes the finished builds count as out of date.
 - Builds in the foreground, at most three side by side: other builders share the PC.
 - Your script is `tools/designs/redoNN.py`, your scratch folder `_scratch/redoNN/`. Do not touch or open the scripts of batches that are still running.
 - Each type has a picture, `_scratch/refs/<pack>/<id>.jpg`. Learn the form from it; copy no real make.
@@ -22,6 +23,8 @@ True proportions and one strong outline first. Then real construction: how the t
 What was sent back so far, so do not repeat it:
 - soft and organic things built from perfect balls or pebbles, evenly spaced; pits like holes in cheese; cracks and creases like carved grooves; foil or cloth as jagged plates;
 - a cut (`mode: "sub"`) as the FIRST child of a group: it becomes a solid spike instead (the back of the remote control); look at all sides;
+- too heavy: aim for 150 shapes, stay under about 350 and 800 KB of .sdf even for a car or a building; never copy the whole body to colour a strip of it (limousine, mountain);
+- blotches of colour on fruit: they look like rot or bruises; two calm tones at most;
 - parts that cut into each other or stick out where they should hug (a lid through its can, a mudguard ahead of its wheel);
 - shapes good from the front only: tapering tips must taper in thickness too; look at the three-quarter view;
 - odd caps or buttons where a tip or an end should be one smooth surface;

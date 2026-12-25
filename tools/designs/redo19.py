@@ -4,7 +4,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
 import redo03
-from redo03 import P, r4, rod, span, poly, circ, cx_
+from redo03 import P, r4, rod, span, circ, cx_
+
+def poly(n, pts, plane, c, d=0., x=(-1.3, 1.3), depth=None, B=30, **k):
+    """redo03.poly with half-planes wide enough for big shapes: a convex prism, points counter-clockwise."""
+    lo0, hi0 = min(p[0] for p in pts)-.5, max(p[0] for p in pts)+.5; lo1, hi1 = min(p[1] for p in pts)-.5, max(p[1] for p in pts)+.5
+    kids = [span("stock", x[0], x[1], lo1, hi1, lo0, hi0, c) if plane == "zy" else span("stock", lo0, hi0, lo1, hi1, depth[0], depth[1], c)]
+    for i, (a, b) in enumerate(zip(pts, pts[1:]+pts[:1])):
+        du, dv = b[0]-a[0], b[1]-a[1]; l = math.hypot(du, dv); nu, nv = -dv/l, du/l
+        u, v = (a[0]+b[0])/2+nu*(B/2-d), (a[1]+b[1])/2+nv*(B/2-d)
+        if plane == "zy": kids.append(box(f"edge{i}", P(0, v, u), [B, B, B], c, rotate=[r4(math.degrees(math.atan2(-nv, nu))), 0, 0], mode="intersect"))
+        else: kids.append(box(f"edge{i}", P(u, v, 0), [B, B, B], c, rotate=[0, 0, r4(math.degrees(math.atan2(nv, nu)))], mode="intersect"))
+    return grp(n, kids, **k)
 
 FUN = {}
 def design(path):
@@ -162,7 +173,8 @@ def limousine():
         return grp(n, [*[poly(a, q, "zy", c, d) for a, q in SIDES], poly("screen", WS, "xy", c, d, depth=(.7, 2.2)), poly("rear", WB, "xy", c, d, depth=(-3.0, -1.8))], **k)
     st = [body(0, BODY, "shell")]
     st += [cyl(f"arch{i}", P(.98, R, z), .435, .64, BLACK, axis="x", mode="sub", blend=.012, mirror="x") for i, z in enumerate(ZW)]
-    st.append(grp("hollows", [body(-.05, DARK), grp("rooms", [span("room", -1, 1, .42, 1.8, -2.45, 1.62, DARK)], mode="intersect")], mode="sub"))
+    st.append(grp("hollows", [body(-.05, DARK), grp("rooms", [span("room", -1, 1, .42, 1.8, -2.45, 1.62, DARK)], mode="intersect"),
+                              *[cyl(f"tub{i}", P(.98, R, z), .47, .76, BLACK, axis="x", mode="sub", mirror="x") for i, z in enumerate(ZW)]], mode="sub"))
     st.append(windows(0, BLACK, mode="sub"))
     for i, z in enumerate(ZW):
         st.append(skin(f"lip{i}", .016, BODY, grp("ring", [cyl("o", P(.95, R, z), .485, .66, BODY, axis="x"), cyl("i", P(.95, R, z), .432, 1, BODY, axis="x", mode="sub"), span("up", .6, 1.4, .30, 1.3, z-.7, z+.7, BODY, mode="intersect")]), "f", None, mirror="x", blend=.006))
@@ -204,10 +216,10 @@ def limousine():
     al.append(skin("window_frames", .012, CHR, grp("o", frames), "g", inner=-.03, mirror="x"))
     al.append(skin("screen_frames", .010, CHR, grp("o", [grp("a", [poly("o", WS, "xy", CHR, .035, depth=(.7, 2.2)), poly("i", WS, "xy", CHR, -.002, depth=(.6, 2.3), mode="sub")]),
                                                         grp("b", [poly("o", WB, "xy", CHR, .035, depth=(-3.0, -1.8)), poly("i", WB, "xy", CHR, -.002, depth=(-3.1, -1.7), mode="sub")])]), "g", inner=-.03))
-    al += [skin("waist_line", .016, CHR, span("o", .3, 1.3, .985, 1.010, -3.0, 2.05, CHR), "f", inner=-.03, mirror="x"),
-           skin("side_strip", .02, CHR, span("o", .3, 1.3, .53, .57, ZW[1]+.50, ZW[0]-.50, CHR), "f", inner=-.03, mirror="x"),
-           skin("bumper_front", .045, CHR, span("o", -1.3, 1.3, .455, .505, 2.95, 3.9, CHR), "f", inner=-.03),
-           skin("bumper_rear", .045, CHR, span("o", -1.3, 1.3, .46, .55, -3.9, -2.95, CHR), "f", inner=-.03),
+    al += [skin("waist_line", .016, CHR, span("o", .84, 1.3, .985, 1.010, -3.0, 2.05, CHR), "f", inner=None, mirror="x"),
+           skin("side_strip", .02, CHR, span("o", .84, 1.3, .53, .57, ZW[1]+.50, ZW[0]-.50, CHR), "f", inner=None, mirror="x"),
+           skin("bumper_front", .045, CHR, span("o", -1.3, 1.3, .455, .505, 2.95, 3.9, CHR), "f", inner=None),
+           skin("bumper_rear", .045, CHR, span("o", -1.3, 1.3, .46, .55, -3.9, -2.95, CHR), "f", inner=None),
            grp("grille_frame", [poly("o", GR, "xy", CHR, .028, depth=(3.42, 3.53)), poly("i", GR, "xy", CHR, -.012, depth=(3.0, 4.0), mode="sub")]),
            grp("grille_bars", [poly("p", GR, "xy", CHR, -.01, depth=(3.43, 3.495)), grp("rows", [span("s", -1, 1, -.012, .012, 3.0, 4.0, CHR)], at=[0, .63, 0], repeat=lin(1, 4, 1, 0, .055, 0), mode="intersect")]),
            span("grille_mid", -.012, .012, .52, .74, 3.43, 3.515, CHR),
@@ -415,6 +427,7 @@ def barn():
         dx, dy = p[0]-q[0], p[1]-q[1]; l = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx)); m = max(1, round(l/.40)); s = l/m
         return grp(n, [box("deck", [l/2, -.04, 0], [l+.06, .09, 2*over], ROOF_D),
                        grp("courses", [box("c", [0, .045, 0], [r4(s+.09), .075, 2*over+.02], ROOFC, rotate=[0, 0, 4.5])], at=[r4(l/2), 0, 0], repeat=lin(m, 1, 1, r4(s), 0, 0)),
+                       grp("lips", [box("lip", [r4(s/2+.02), .095, 0], [.035, .03, 2*over+.04], ROOF_D)], at=[r4(l/2), 0, 0], repeat=lin(m, 1, 1, r4(s), 0, 0)),
                        grp("joints", [box("j", [0, .07, 0], [l+.2, .2, .03], ROOF_D, repeat=lin(1, 1, int(2*over/.55), 0, 0, .55))], at=[r4(l/2), 0, 0], mode="seam", blend=.022)],
                    at=P(q[0], q[1], 0), rotate=[0, 0, r4(a)])
     over = HD+.42
@@ -553,6 +566,187 @@ def playground_swing():
     out = [L("Steel", frame, .45, .3), L("Steel_left", parts_layers["Steel_left"], .35, .7), L("Plastic_left", parts_layers["Plastic_left"], .5),
            L("Steel_right", parts_layers["Steel_right"], .35, .7), L("Plastic_right", parts_layers["Plastic_right"], .5)]
     return ("Garden swing set. Mass: two red A frames with braces, boots and bolted feet, a yellow tube on top held in collars. Two swings, each on hanger bands, two chains of real links, yokes and a curved belt seat; the right one swung a little."), tg, out
+
+
+# ====================================================================== PART 2: small things, drawn large and shrunk
+def small(layers, k):
+    return [L(n, [grp("small", sh, size=r4(1/k))], *rest) for n, sh, *rest in layers]
+
+@design("everyday/props/toys/skateboard")
+def skateboard():
+    K = 10.0
+    MAPLE, MAPLE_L, TEAL, GRIP, GRIP_D, AL, AL_D, WHL, DK = "#c98a4b", "#efd3a3", "#1f9c9a", "#3a3d42", "#2a2c30", "#b8bfc7", "#767e88", "#f0e2b4", "#33363c"
+    W, Y = 1.03, .86          # half width, height of the deck's underside at the middle
+    ZK, ZE = 2.60, 4.02       # where the kick starts, the tip
+    def cshell(n, t0, t1, inset, c, z0, z1, round_end=False):
+        R = 3.6; cy = Y+R
+        k = [cyl("o", P(0, cy, (z0+z1)/2), R-t0, z1-z0+.6, c, axis="z"), cyl("i", P(0, cy, (z0+z1)/2), R-t1, z1-z0+1, c, axis="z", mode="sub")]
+        if round_end:
+            r = W-inset; zc = ZE-ZK-W
+            k.append(grp("plan", [span("p", -W+inset, W-inset, -1, 4, -.02, zc, c), disc("end", (0, 1.5, zc), r, 6, c)], mode="intersect"))
+        else: k.append(span("plan", -W+inset, W-inset, -1, 4, z0, z1, c, mode="intersect"))
+        return grp(n, k)
+    def deck(n, t0, t1, inset, c):
+        kick = grp("kick", [grp("tilt", [cshell("s", t0, t1, inset, c, -.0, ZE-ZK, True) | {"at": [0, 0, 0]}], at=[0, 0, 0])], at=P(0, 0, 0))
+        kick = grp("kick", [cshell("s", t0, t1, inset, c, -.02, ZE-ZK, True) | {"at": P(0, -Y, 0)}], at=P(0, Y, ZK), rotate=[-19, 0, 0])
+        return grp(n, [cshell("flat", t0, t1, inset, c, -ZK-.01, ZK+.01), grp("kicks", [kick], mirror="z")])
+    wood = [deck("ply_bottom", 0, .062, 0, TEAL), deck("ply_mid", .055, .112, .022, MAPLE_L), deck("ply_top", .105, .165, 0, MAPLE),
+            grp("stripe", [deck("s", -.004, .03, .02, "#f2f0e6"), box("band", [0, Y, 0], [.34, 2, 4.6], "#f2f0e6", mode="intersect")])]
+    grip = [deck("grip", .160, .192, .045, GRIP)]
+    steel, wheels = [], {}
+    TZ, AY = 2.15, .28
+    bolts = grp("bolts", [disc("b", (.20, Y+.186, TZ+.20), .055, .05, AL, round=.3), disc("b2", (.20, Y+.186, TZ-.20), .055, .05, AL, round=.3),
+                          disc("s", (.20, Y+.212, TZ+.20), .022, .02, DK) , disc("s2", (.20, Y+.212, TZ-.20), .022, .02, DK)], mirror="xz")
+    truck = grp("truck", [span("base", -.29, .29, Y-.07, Y+.03, TZ-.33, TZ+.33, AL, round=.3),
+                          span("riser", -.24, .24, Y-.12, Y-.06, TZ-.26, TZ+.26, DK, round=.2),
+                          span("pivot", -.16, .16, Y-.26, Y-.10, TZ-.22, TZ+.16, AL, round=.4),
+                          rod("kingpin", (0, Y-.10, TZ+.20), (0, AY+.04, TZ-.02), .065, AL_D),
+                          disc("bushing", (0, Y-.27, TZ+.10), .13, .13, "#d8452e", round=.35),
+                          span("neck", -.17, .17, AY, Y-.25, TZ-.13, TZ+.13, AL, round=.5),
+                          lathe("hanger", P(0, AY, TZ), [[.08, -.82], [.095, -.60], [.13, -.28], [.17, 0], [.13, .28], [.095, .60], [.08, .82]], AL, rotate=[0, 0, 90]),
+                          rod("axle", (-1.19, AY, TZ), (1.19, AY, TZ), .05, AL_D, rd=.1),
+                          disc("nut", (1.20, AY, TZ), .085, .08, AL, "x", round=.2), disc("nut2", (-1.20, AY, TZ), .085, .08, AL, "x", round=.2),
+                          disc("washer", (.80, AY, TZ), .11, .04, AL_D, "x"), disc("washer2", (-.80, AY, TZ), .11, .04, AL_D, "x")], mirror="z")
+    steel += [truck, bolts]
+    parts, i = {}, 0
+    for z in (TZ, -TZ):
+        for sx in (1, -1):
+            i += 1; x = sx*.99
+            prof = [[.17, -.17], [.235, -.168], [.268, -.13], [.28, -.06], [.28, .06], [.268, .13], [.235, .168], [.17, .17]]
+            wheels[f"Plastic_wheel_{i}"] = [lathe("tyre", P(x, AY, z), prof, WHL, rotate=[0, 0, 90]),
+                                            disc("dish", (x+sx*.18, AY, z), .165, .12, "#cdbd8c", "x", mode="sub"), disc("dish_in", (x-sx*.18, AY, z), .165, .12, "#cdbd8c", "x", mode="sub"),
+                                            disc("bearing", (x+sx*.09, AY, z), .13, .07, DK, "x", round=.2), disc("bearing_in", (x-sx*.09, AY, z), .13, .07, DK, "x", round=.2),
+                                            disc("race", (x+sx*.13, AY, z), .09, .03, AL, "x"), disc("core", (x, AY, z), .12, .18, "#cdbd8c", "x"),
+                                            grp("print", [disc("o", (0, 0, 0), .235, .03, TEAL, "x"), disc("i", (0, 0, 0), .205, .1, TEAL, "x", mode="sub")], at=P(x+sx*.11, AY, z))]
+            parts[f"wheel_{i}"] = {"layers": [f"Plastic_wheel_{i}"], "joint": "spin", "pivot": P(x/K, AY/K, z/K), "axis": [1, 0, 0]}
+    tg = meta_tags("everyday/props/toys/skateboard"); tg["parts"] = parts
+    out = small([("Wood", wood, .55), ("Rubber_grip", grip, .95), ("Steel", steel, .35, .7)] + [(n, sh, .35) for n, sh in wheels.items()], K)
+    return ("Skateboard, 80 cm. Mass: a concave deck of three plies with kicked, rounded ends. Cut: the plies show as grooved layers at the edge. Added: grip sheet, eight bolts, two trucks with base plate, riser, kingpin, bushing, tapered hanger and axle nuts, four wheels with bearings."), tg, out
+
+@design("everyday/props/tools/ruler")
+def ruler():
+    K = 10.0
+    Y, Y_D, INK = "#f4c326", "#d9a514", "#43330a"
+    LEN, H, T = 3.20, .46, .085
+    BV = .21; tilt = -r4(math.degrees(math.atan2(T/2+.005, BV)))
+    body = [poly("blade", [(-T/2, 0), (T/2, 0), (T/2, H-BV), (-.005, H), (-T/2, H)], "zy", Y, 0, x=(-LEN/2, LEN/2), B=8)]
+    def ticks(n, count, step, length, x0, w):      # lying on the bevel
+        zc = -.005+(T/2+.005)*(length/2)/BV
+        return grp(n, [box("t", [0, 0, 0], [w, length+.05, .022], INK, repeat=lin(count, 1, 1, step, 0, 0))], at=P(x0+(count-1)*step/2, H-length/2+.01, zc), rotate=[tilt, 0, 0], mode="sub")
+    x0 = -1.50
+    body += [ticks("cm", 31, .1, .20, x0, .017), ticks("half", 30, .1, .145, x0+.05, .014), ticks("mm", 60, .05, .095, x0+.025, .011),
+             box("base_line", [0, .07, T/2], [3.0, .014, .03], INK, mode="sub"),
+             disc("hole", (-1.42, .17, 0), .075, .5, Y_D, "z", mode="sub"),
+             grp("hole_rim", [disc("o", (-1.42, .17, T/2), .11, .03, Y_D, "z"), disc("i", (-1.42, .17, T/2), .09, .2, Y_D, "z", mode="sub")], mode="sub"),
+             box("finger_groove", [.06, .24, -T/2], [2.8, .09, .036], Y_D, mode="sub", round=.8),
+             box("back_line", [.06, .09, -T/2], [2.8, .016, .03], Y_D, mode="sub")]
+    tg = meta_tags("everyday/props/tools/ruler")
+    return ("Yellow ruler 32 cm, standing on its edge. Mass: one flat blade. Cut: bevelled upper front edge, engraved ticks in three lengths, base line, hanging hole with a countersink, finger groove on the back."), tg, small([("Plastic", body, .3)], K)
+
+@design("everyday/props/household/glue_bottle")
+def glue_bottle():
+    K = 11.0
+    WH, WH_D, LAB, BLUE, ORG, ORG_D = "#f2f0e8", "#c9c6ba", "#bfe0f2", "#2a79c4", "#f4791f", "#c25408"
+    def shell(d, c, n="body"):
+        prof = [[0.001, 0], [.40+d, .001], [.47+d, .07], [.485+d, .18], [.462+d, .48], [.452+d, .68], [.468+d, .93], [.49+d, 1.10], [.47+d, 1.21], [.38+d, 1.32], [.25+d, 1.39], [.165+d, 1.43], [.16+d, 1.52]]
+        return grp(n, [lathe("turn", [0, 0, 0], prof, c), span("flat", -.6, .6, -.1, 1.7, -.31-d, .31+d, c, mode="intersect", round=.0),
+                       cyl("cheek_f", P(0, .8, -1.25), 1.57+d, 3, c, mode="intersect", blend=.07), cyl("cheek_b", P(0, .8, 1.25), 1.57+d, 3, c, mode="intersect", blend=.07)])
+    bottle = [shell(0, WH), disc("foot_dish", (0, 0, 0), .26, .07, WH_D, mode="sub", round=.4),
+              box("part_line", [.5, .75, 0], [.6, 1.6, .001], WH_D, mode="seam", blend=.012, mirror="x"),
+              disc("neck_ring", (0, 1.50, 0), .20, .05, WH, round=.5), disc("neck", (0, 1.55, 0), .15, .10, WH)]
+    label = [grp("sheet", [shell(.014, LAB), span("area", -.31, .31, .28, 1.02, 0, 1, LAB, mode="intersect", round=.16), {**shell(-.012, LAB, "inner"), "mode": "sub"}]),
+             grp("drop", [shell(.026, BLUE), grp("shape", [disc("d", (0, .58, .3), .14, .8, BLUE, "z"), box("tipb", [0, .70, .3], [.198, .198, .8], BLUE, rotate=[0, 0, 45])], mode="intersect"), {**shell(.006, BLUE, "inner"), "mode": "sub"}]),
+             grp("bar", [shell(.024, ORG), span("shape", -.22, .22, .32, .39, 0, 1, ORG, mode="intersect", round=.5), {**shell(.006, ORG, "inner"), "mode": "sub"}])]
+    cap = [grp("collar", [disc("c", (0, 1.63, 0), .215, .22, WH, round=.1), grp("ribs", [box("r", [0, 0, 0], [.028, .20, .028], WH, round=.4)], at=[0, 1.63, 0], repeat=rad(24, .215, "y")),
+                          disc("lip", (0, 1.52, 0), .235, .035, WH_D, round=.5)]),
+           lathe("tip", [0, 0, 0], [[.001, 1.73], [.165, 1.731], [.17, 1.79], [.135, 1.81], [.10, 2.04], [.075, 2.10], [.001, 2.12]], ORG),
+           grp("ridges", [box("r", [0, 0, 0], [.026, .20, .026], ORG, round=.4, rotate=[0, 0, 0])], at=[0, 1.88, 0], repeat=rad(12, .116, "y")),
+           disc("twist_ring", (0, 1.775, 0), .185, .055, ORG_D, round=.4),
+           box("slit", [0, 2.11, 0], [.16, .10, .024], "#7c3200", mode="sub")]
+    tg = meta_tags("everyday/props/household/glue_bottle")
+    return ("School glue bottle, 21 cm. Mass: a turned body flattened front and back. Cut: dished foot, mould line, cap slit. Added: raised label with a drop and a bar, neck ring, ribbed collar, orange twist tip with ridges; cap comes off."), tg, small([("Plastic", bottle, .3), ("Paper", label, .7), ("Plastic_cap", cap, .35)], K)
+
+@design("everyday/props/tools/battery")
+def battery():
+    K = 100.0
+    BODY, COP, COP_D, ST, ST_D, WH = "#2e343d", "#c97b2e", "#8f5418", "#c6ccd3", "#868e98", "#e9e6dc"
+    R = .725
+    sleeve = [lathe("lower", [0, 0, 0], [[.55, .14], [.66, .145], [.71, .19], [R, .28], [R, 3.40]], BODY),
+              lathe("upper", [0, 0, 0], [[R, 3.385], [R, 4.62], [.71, 4.72], [.66, 4.775], [.56, 4.79]], COP),
+              grp("band_groove", [disc("o", (0, 3.39, 0), R+.1, .045, COP_D), disc("i", (0, 3.39, 0), R-.022, 1, COP_D, mode="sub")], mode="sub"),
+              grp("stripe", [disc("o", (0, 3.17, 0), R+.008, .13, WH), disc("i", (0, 3.17, 0), R-.05, 1, WH, mode="sub")]),
+              grp("plus", [grp("m", [box("h", [0, 4.0, R-.005], [.34, .085, .06], WH, round=.2), box("v", [0, 4.0, R-.005], [.085, .34, .06], WH, round=.2)])]),
+              disc("top_well", (0, 4.80, 0), .50, .16, COP_D, mode="sub"), disc("foot_well", (0, .13, 0), .53, .12, BODY, mode="sub")]
+    steel = [disc("can", (0, 2.45, 0), R-.09, 4.55, ST_D),
+             lathe("foot", [0, 0, 0], [[.50, .0], [.57, .05], [.57, .22]], ST), disc("foot_dish", (0, 0, 0), .42, .10, ST_D, mode="sub"), disc("foot_boss", (0, .06, 0), .27, .09, ST, round=.2),
+             lathe("top", [0, 0, 0], [[.54, 4.62], [.54, 4.73], [.46, 4.79]], ST), disc("top_dish", (0, 4.81, 0), .40, .10, ST_D, mode="sub"), disc("top_boss", (0, 4.75, 0), .30, .06, ST, round=.3),
+             lathe("nub", [0, 0, 0], [[.25, 4.72], [.25, 4.97], [.21, 5.03], [.001, 5.05]], ST),
+             grp("vent", [disc("o", (0, 4.80, 0), .42, .05, ST_D), disc("i", (0, 4.80, 0), .36, 1, ST_D, mode="sub")], mode="sub")]
+    tg = meta_tags("everyday/props/tools/battery")
+    return ("One AA cell, true size 14.5 x 50.5 mm. Mass: a turned steel can. Added: wrapped two-colour sleeve with crimped edges, stripe and plus mark, inset top with raised nub, dished foot."), tg, small([("Plastic", sleeve, .35), ("Steel", steel, .28, .85)], K)
+
+@design("everyday/props/tools/wrench")
+def wrench():
+    K = 10.0
+    ST, ST_L, ST_D = "#b9c1ca", "#d3d9df", "#7f8893"
+    XO, XR = .95, -1.02        # centres of the open head and the ring
+    def mypoly(n, pts, c, y0, y1, **k):
+        # plan outline (x, z), extruded upward
+        kids = [span("stock", min(p[0] for p in pts)-.3, max(p[0] for p in pts)+.3, y0, y1, min(p[1] for p in pts)-.3, max(p[1] for p in pts)+.3, c)]
+        cxm = sum(p[0] for p in pts)/len(pts); czm = sum(p[1] for p in pts)/len(pts)
+        for i, (a, b) in enumerate(zip(pts, pts[1:]+pts[:1])):
+            dx, dz = b[0]-a[0], b[1]-a[1]; l = math.hypot(dx, dz); nx, nz = dz/l, -dx/l
+            if nx*((a[0]+b[0])/2-cxm)+nz*((a[1]+b[1])/2-czm) < 0: nx, nz = -nx, -nz
+            kids.append(box(f"e{i}", P((a[0]+b[0])/2-nx*3, (y0+y1)/2, (a[1]+b[1])/2-nz*3), [6, 6, 6], c, rotate=[0, r4(math.degrees(math.atan2(-nz, nx))), 0], mode="intersect"))
+        return grp(n, kids, **k)
+    ANG = math.radians(15); u = (math.cos(ANG), math.sin(ANG)); v = (-u[1], u[0])      # the jaws' own direction
+    def at_(a, b): return (XO+u[0]*a+v[0]*b, u[1]*a+v[1]*b)
+    body = [mypoly("shank", [(XR+.20, -.105), (XO-.18, -.145), (XO-.18, .145), (XR+.20, .105)], ST, .045, .165),
+            disc("head", (XO, .11, 0), .36, .17, ST, round=.28, blend=.0),
+            disc("ring", (XR, .12, 0), .265, .21, ST, round=.3),
+            mypoly("neck_o", [(XO-.55, -.11), (XO-.15, -.26), (XO-.15, .26), (XO-.55, .11)], ST, .045, .165, blend=.04),
+            mypoly("neck_r", [(XR+.15, -.17), (XR+.48, -.09), (XR+.48, .09), (XR+.15, .17)], ST, .045, .165, blend=.04),
+            # open jaws: parallel flats with a rounded floor
+            mypoly("mouth", [at_(-.06, -.155), at_(.6, -.155), at_(.6, .155), at_(-.06, .155)], ST_D, -.2, .5, mode="sub", blend=.012),
+            disc("mouth_floor", (at_(-.05, 0)[0], .1, at_(-.05, 0)[1]), .155, .6, ST_D, mode="sub"),
+            # ring: twelve points from two hexagons
+            S("polygon", "hex_a", P(XR, .12, 0), [.31, .5, .31], ST_D, points=6, mode="sub"),
+            S("polygon", "hex_b", P(XR, .12, 0), [.31, .5, .31], ST_D, points=6, mode="sub", rotate=[0, 30, 0]),
+            grp("chamfer_r", [disc("o", (XR, .225, 0), .19, .03, ST_L), disc("i", (XR, .225, 0), .172, .2, ST_L, mode="sub")], mode="sub"),
+            grp("chamfer_r2", [disc("o", (XR, .015, 0), .19, .03, ST_L), disc("i", (XR, .015, 0), .172, .2, ST_L, mode="sub")], mode="sub"),
+            # recessed panels in the shank
+            box("panel_top", [-.05, .168, 0], [1.20, .05, .115], ST_D, mode="sub", round=.9),
+            box("panel_bot", [-.05, .042, 0], [1.20, .05, .115], ST_D, mode="sub", round=.9),
+            box("size_bar", [-.05, .143, 0], [.50, .012, .036], ST_L, round=.9)]
+    tg = meta_tags("everyday/props/tools/wrench")
+    return ("Combination wrench, 26 cm, lying flat. Mass: a forged shank with a thicker head at each end. Cut: open jaws set at 15 degrees with a round floor, twelve-point ring with chamfers, recessed panels on both faces."), tg, small([("Steel", body, .28, .85)], K)
+
+@design("everyday/props/tech/plug")
+def plug():
+    K = 10.0
+    WH, WH_D, WH_L, BR, BR_D, CORD, INS = "#eeede8", "#c4c3bd", "#f8f7f3", "#d4ac55", "#9a7a30", "#8b9097", "#3c3f45"
+    R, Y = .19, .19
+    Z0, Z1 = .08, .40       # back and front of the body
+    body = [lathe("shell", [0, Y, 0], [[.12, Z0-.015], [.165, Z0], [.182, Z0+.05], [.175, Z0+.22], [.19, Z0+.24], [R, Z1-.012], [.172, Z1]], WH, rotate=[90, 0, 0]),
+            grp("grip", [box("g", [0, 0, 0], [.035, .07, .19], WH_D, round=.9)], at=[0, Y, Z0+.13], repeat=rad(10, .188, "z"), mode="sub"),
+            grp("face_ring", [disc("o", (0, Y, Z1), .135, .022, WH_D, "z"), disc("i", (0, Y, Z1), .115, .2, WH_D, "z", mode="sub")], mode="sub"),
+            box("part", [0, Y, Z0+.245], [.6, .6, .001], WH_D, mode="seam", blend=.008),
+            disc("screw_well", (0, Y+.19, Z0+.28), .028, .05, WH_D, mode="sub")]
+    # insulated collars on the pins
+    body += [disc("collar", (.095, Y, Z1+.037), .033, .085, INS, "z", round=.1) | {"mirror": "x"}]
+    # strain relief
+    body += [lathe("relief", [0, Y, 0], [[.052, -.14], [.062, -.10], [.085, .0], [.11, .08], [.12, .11]], WH_D, rotate=[90, 0, 0]),
+             grp("rings", [disc("o", (0, 0, 0), .2, .018, "#9c9b96", "z"), disc("i", (0, 0, 0), .068, .2, "#9c9b96", "z", mode="sub")], at=[0, Y, -.01], repeat=lin(1, 1, 3, 0, 0, .04), mode="sub")]
+    r = .032
+    pts = [(0, Y, -.045), (0, Y-.015, -.13), (.02, .09, -.21), (.08, r, -.28), (.21, r, -.31), (.31, r, -.41), (.29, r, -.55), (.16, r, -.63), (-.02, r, -.63), (-.17, r, -.55), (-.22, r, -.42), (-.14, r, -.34), (-.04, r, -.36), (.01, r+.008, -.43)]
+    pts = [(0, Y, -.045), (0, Y-.015, -.10), (.02, .09, -.16), (.09, r, -.20), (.23, r, -.19), (.32, r, -.26), (.31, r, -.35), (.20, r, -.40), (0, r, -.41), (-.20, r, -.39), (-.30, r, -.30), (-.28, r, -.20), (-.19, r, -.15)]
+    body.append(spl("cord", [(x, y, z, r) for x, y, z in pts], CORD))
+    body += [rod("cord_end", (-.19, r, -.15), (-.145, r, -.128), r*1.12, INS, rd=.25), rod("cord_core", (-.15, r, -.13), (-.118, r, -.114), .013, BR, rd=.3)]
+
+    pins = [disc("pin", (.095, Y, Z1+.12), .0245, .20, BR, "z") | {"mirror": "x"}, ball("pin_tip", [.095, Y, Z1+.22], [.049, .049, .06], BR, mirror="x"),
+            grp("slot", [box("s", [.095, Y, Z1+.17], [.012, .1, .09], BR_D, mirror="x")], mode="sub")]
+    tg = meta_tags("everyday/props/tech/plug")
+    return ("White two-pin plug with its grey cord, 9 cm. Mass: a turned body. Cut: finger grooves, face ring, parting line, rings in the strain relief, pin slots. Added: two round brass pins with insulated collars, tapered strain relief, a cord lying in a loop with a clean cut end."), tg, small([("Plastic", body, .35), ("Brass", pins, .3, .85)], K)
 
 # ================================================================ write
 def main(names):
