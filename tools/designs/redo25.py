@@ -41,6 +41,19 @@ def bays(n, at, yaw, nx, sx, ny, sy, w, h, c_in, c_fr, depth=.22, cols=2, rows=2
     gl = turn([bx("pane", -w/2+.02, w/2-.02, -h/2+.02, h/2-.02, -depth-.03, -depth+.045, glass)])
     return cu, turn(fr), gl
 
+def scaled(o, k):
+    """The same shapes k times as large."""
+    if isinstance(o, list): return [scaled(v, k) for v in o]
+    if not isinstance(o, dict): return o
+    mul = lambda v: [mul(q) for q in v] if isinstance(v, (list, tuple)) else r5(v*k)
+    r = {}
+    for key, v in o.items():
+        if key in ("at", "size", "from", "to", "radius", "blend", "profile", "steps"): r[key] = mul(v)
+        elif key == "repeat": r[key] = scaled(v, k)
+        elif key == "children": r[key] = scaled(v, k)
+        else: r[key] = v
+    return r
+
 # ====================================================================== MUSEUM
 @design("everyday/architecture/buildings/museum")
 def museum():
@@ -269,7 +282,8 @@ def apartment_building():
     fy = lambda i: B+FH*i  # floor level i
     brick = [bx("block", -4.2, 4.2, 0, TOP, -2.9, 2.7, BK),
              grp("beds", [bx("c", -5, 5, -.012, .012, -4, 4, MOR)], at=[0, 6.4, 0], repeat=lin(1, 30, 1, 0, .39, 0), mode="seam", blend=.03),
-             bx("roof_well", -3.9, 3.9, TOP-.1, TOP+1, -2.6, 2.4, BK_D, mode="sub")]
+             bx("roof_well", -3.9, 3.9, TOP-.1, TOP+1, -2.6, 2.4, BK_D, mode="sub"),
+             cut("door_way", [bx("h", -.75, .75, B, B+2.7, 2.5, 3.5, BK_D)])]
     glass, wood, conc = [], [], []
     def add(t):
         brick.append(t[0]); conc.append(t[1]); glass.append(t[2])
@@ -323,7 +337,8 @@ def apartment_building():
         d = 1 if i % 2 else -1
         steel.append(grp(f"flight{i}", [rod("str_a", (-1.3*d, ya, -3.3), (1.3*d, yb, -3.3), .05, IR), rod("str_b", (-1.3*d, ya, -3.75), (1.3*d, yb, -3.75), .05, IR),
                                         *[bx(f"t{k}", -1.3*d+d*2.6*(k+.5)/10-.13, -1.3*d+d*2.6*(k+.5)/10+.13, ya+FH*(k+.5)/10-.025, ya+FH*(k+.5)/10+.025, -3.76, -3.29, IR_L) for k in range(10)],
-                                        rod("hand", (-1.3*d, ya+.9, -3.78), (1.3*d, yb+.9, -3.78), .035, IR)]))
+                                        rod("hand", (-1.3*d, ya+.9, -3.78), (1.3*d, yb+.9, -3.78), .035, IR),
+                                        *[rod(f"hp{k}", (-1.3*d+2.6*d*k/4, ya+FH*k/4, -3.76), (-1.3*d+2.6*d*k/4, ya+FH*k/4+.9, -3.78), .028, IR, rd=0) for k in range(5)]]))
     steel.append(grp("ladder", [rod("a", (1.5, 2.0, -3.75), (1.5, fy(1)+.55, -3.75), .04, IR), rod("b", (1.85, 2.0, -3.75), (1.85, fy(1)+.55, -3.75), .04, IR),
                                 grp("rungs", [rod("r", (1.5, 0, -3.75), (1.85, 0, -3.75), .025, IR, rd=0)], at=[0, 2.75, 0], repeat=lin(1, 5, 1, 0, .28, 0))]))
     # water tank on legs, stair house
@@ -611,7 +626,7 @@ def forklift():
              bx("rest_top", -.52, .52, 1.3, 1.36, .93, .975, DG, round=.2), bx("rest_side", .46, .52, .7, 1.34, .93, .975, DG, mirror="x"),
              grp("rest_bars", [bx("b", -.018, .018, .72, 1.33, .935, .965, DG)], repeat=lin(5, 1, 1, .165, 0, 0)),
              grp("tine", [bx("shank", .2, .32, .07, .78, .98, 1.045, YEL),
-                          poly("blade", [(.98, .02), (2.12, .02), (2.12, .04), (1.75, .085), (.98, .095)], "zy", YEL, x=(.2, .32)),
+                          poly("blade", [(.98, .02), (2.05, .02), (2.05, .04), (1.7, .085), (.98, .095)], "zy", YEL, x=(.2, .32)),
                           bx("hook", .2, .32, .68, .76, .93, .99, YEL_D),
                           ], mirror="x")]
     lamps = [grp("head", [bx("h", .44, .56, 1.82, 1.94, .5, .58, BLK, round=.4), cylz("lens", .57, .6, .045, "#fff3c2", x=.5, y=1.88)], mirror="x"),
@@ -734,16 +749,15 @@ def toaster():
               bx("belt", -.2, .2, .058, .062, -.2, .2, RD_D, mode="seam", blend=.003),
               cut("lever_slit", [bx("s", .12, .2, .065, .155, -.009, .009, DK2, round=.5)])]
     steel = [grp("top", [bx("plate", -.122, .122, .184, .1955, -.062, .062, ST, round=.5), *[{**s, "mode": "sub"} for s in slots(ST_D, .1)]]),
-             grp("guides", [bx("g", -.09, -.084, .12, .197, .031, .037, ST_D)], repeat=lin(5, 1, 1, .044, 0, 0), mirror="z"),
-             cyly("stem", .1, .1, .001, ST) if False else bx("lever_arm", .12, .165, .128, .14, -.005, .005, ST, round=.3),
+             cyly("stem", .1, .1, .001, ST) if False else bx("lever_arm", .12, .158, .128, .14, -.005, .005, ST, round=.3),
              cylx("dial_ring", .139, .149, .024, ST, y=.075, z=.043, round=.3)]
     plastic = [bx("base", -.15, .15, .012, .048, -.089, .089, DK, round=.45),
                grp("feet", [cyly("f", 0, .018, .013, DK2, x=.115, z=.062, round=.3), cyly("g", 0, .018, .013, DK2, x=.115, z=-.062, round=.3)], mirror="x"),
-               bx("lever", .152, .185, .122, .146, -.028, .028, DK, round=.6),
-               cylx("dial", .145, .168, .018, DK, y=.075, z=.043, round=.35), bx("dial_mark", .165, .1705, .078, .09, .040, .046, "#e8e8e8", round=.5),
+               bx("lever", .148, .175, .122, .146, -.028, .028, DK, round=.6),
+               cylx("dial", .143, .163, .018, DK, y=.075, z=.043, round=.35), bx("dial_mark", .16, .1655, .078, .09, .040, .046, "#e8e8e8", round=.5),
                grp("buttons", [cylx("b", .14, .155, .0085, DK, round=.5)], at=[0, .085, -.043], repeat=lin(1, 3, 1, 0, .022, 0)),
-               bx("tray", -.156, -.146, .02, .041, -.06, .06, DK2, round=.3), bx("tray_pull", -.166, -.152, .024, .036, -.022, .022, DK, round=.6),
-               path("cord", [(-.14, .03, -.04), (-.163, .022, -.055), (-.175, .009, -.075), (-.17, .007, -.1), (-.145, .007, -.112)], .0065, DK2),
+               bx("tray", -.156, -.146, .02, .041, -.06, .06, DK2, round=.3), bx("tray_pull", -.162, -.152, .024, .036, -.022, .022, DK, round=.6),
+               path("cord", [(-.14, .03, -.04), (-.154, .022, -.055), (-.162, .009, -.075), (-.158, .007, -.098), (-.138, .007, -.108)], .0065, DK2),
                cylx("cord_neck", -.158, -.14, .011, DK, y=.03, z=-.04, round=.3)]
     CRU, CRM, CRM_D = "#b9752f", "#f0d8a2", "#e3c282"
     def slice_(n, z, x, tilt, dy):
@@ -955,6 +969,7 @@ def dollhouse():
     chim = [bx("stack", .15, .225, .66, .86, -.09, -.02, "#e6d5b4"), bx("cap", .14, .235, .855, .88, -.1, -.01, W3, round=.2), bx("pot", .172, .203, .875, .9, -.07, -.04, ROOF_D, round=.3)]
     wood.append(grp("chimney", chim))
     wood.append(grp("gable_trim", [rod("t", (.375, F3-.005, D-.008), (0, YA-.002, D-.008), .01, W2, rd=0)], mirror="x"))
+    wood, roof, paint, paper = (scaled(x, .89) for x in (wood, roof, paint, paper))
     mats = {"Lumber": "lumber", "Wood_roof": "wood", "Plastic": "plastic", "Paper": "paper"}
     layers = [L("Lumber", wood, .65), L("Wood_roof", roof, .6), L("Plastic", paint, .45), L("Paper", paper, .85)]
     return ("Open-fronted dollhouse 0.82 m wide and 0.9 m tall. Mass: walls with thickness, two floors and an attic. Cut: windows at sides and back, doorways, ladder holes. Added: striped wallpapers, two ladders, furnished kitchen, "

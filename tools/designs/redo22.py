@@ -257,7 +257,7 @@ def frog():
     animal_out(AN+"frog", "c02", "Bright green frog sitting squat, head up, at true size: the body is about seven and a half centimetres. Drawn at twenty times its size inside a shrunk group. Mass: broad low body with an arched back, wide flat head, eyes in mounds of their own; forelegs with the elbows out, hind legs folded in three with long feet. Added: ridge over each eye, fold down the flank, ear drum, darker blots, low warts, toes with knuckles and round pads. Cut: one broad mouth line round the snout, lids, nostrils. Pale throat and belly are the body's own surface a little proud. Mirror: head; the legs differ a little.",
                "frog", ["toad", "tree frog", "froggy"], ["garden"], [("Meat", inflate(core, -.060, "#d9988a"), .6), ("Skin_green", [grp("frog", [*skin, floor])], .45), ("Skin_belly", [grp("under", [pale, cutm("#b8a878"), floor])], .5), ("Obsidian_eyes", ey, .08)],
                {"Meat": "meat", "Skin_green": FUR("skin"), "Skin_belly": FUR("skin"), "Obsidian_eyes": "obsidian"}, .05)
-    spot_in(AN+"frog", "c02", (0, 1.12, .42), .86, .05)
+    spot_in(AN+"frog", "c02", (0, 1.215, .47), 1.03, .05)
 
 
 def fish():
@@ -316,7 +316,7 @@ def fish():
     Ls = [("Fish", inflate(base, -.045, "#e39a86"), .6), ("Skin_silver", [grp("silver", [*base, belly, *sc_s, cover, *lip, *jaw, *slit, *plate_l, *mouth, rim]), pelv, pect, anal], .35), ("Skin_blue", [grp("blue", [top, *sc_b, *nost, *slit]), dorsal, adip, tail, *fleck], .4), ("Obsidian_eyes", eyes, .08), ("Wood_stand", [grp("stand", foot+[grp("post", post)])], .7)]
     animal_out(AN+"fish", "c02", "A trout on a turned wooden stand. Drawn in decimetres inside a shrunk group. Mass: a body of oval section, deepest before the back fin, narrow at the root of the tail. Added: scales as overlapping rows of round-ended plates that follow the body, blue on the back and silver on the flank; gill cover, upper and lower jaw, eye in a bony ring; fins as a thin web with a rib along every ray. Cut: gill slit, mouth, nostrils, lines of the gill cover. Mirror: everything but the fins on the middle line; the tail also top to bottom.",
                "fish", ["fishy", "trout", "salmon"], ["harbour"], Ls, {"Fish": "fish", "Skin_silver": FUR("skin"), "Skin_blue": FUR("skin"), "Obsidian_eyes": "obsidian", "Wood_stand": "wood"}, .1)
-    spot_in(AN+"fish", "c02", (0, yb+.17, 1.22), .31, .1)
+    spot_in(AN+"fish", "c02", (0, yb+.17, 1.20), .35, .1)
 
 
 def monkey():
@@ -353,7 +353,7 @@ def monkey():
     H = lambda n, k, **w: grp(n, k, at=R(at), rotate=list(ro), size=ln, **w); sk = flat(skull, at, ro, ln); sk[0]["blend"] = .05
     coat = [*core, *rest, *limbs, *sk]; F = B.Hide(coat); FU = B.Hide([*core, *rest]); tf = []
     # pale front as a proud patch, its lower edge in tufts
-    pale = patches("front", [*core, *rest], [ball("a", [0, .54, .06], [.25, .44, .26], CB), ball("b", [0, .32, .06], [.23, .40, .30], CB), ball("top", [0, .770, .12], [.17, .16, .22], CB)]+[ball(f"lock{i}", [sg*x, y, .10], [.050, .150, .30], CB, rotate=[0, 0, sg*r_]) for sg in (1, -1) for i, (x, y, r_) in enumerate(((.045, .735, 8), (.105, .690, 22), (.128, .600, 14), (.126, .490, 8), (.122, .370, 5), (.112, .250, -10)))], CB, .006, blend=.012)
+    pale = patches("front", [*core, *rest], [ball("a", [0, .54, .06], [.25, .44, .26], CB), ball("b", [0, .32, .06], [.23, .40, .30], CB), ball("top", [0, .745, .10], [.22, .22, .30], CB)]+[ball(f"lock{i}", [sg*x, y, .10], [.050, .150, .30], CB, rotate=[0, 0, sg*r_]) for sg in (1, -1) for i, (x, y, r_) in enumerate(((.045, .735, 8), (.105, .690, 22), (.128, .600, 14), (.126, .490, 8), (.122, .370, 5), (.112, .250, -10)))], CB, .006, blend=.012)
     for sg, q in ((1, "L"), (-1, "R")):
         s, e, w = J["arm"+q]; ax = unit(w-e); T_ = Tube([[*s, .05], [*e, .054], [*w, .038]], (0, 0, 1))
         for i, (u, a) in enumerate(((.49, 205), (.53, 160))): p, n = T_.on(u, a, -.012); d = V(0, -.055, 0)+n*.022; tf.append(spl(f"elbow{q}{i}", [(*p, .030), (*(p+d*.5), .024), (*(p+d*1.05), .010)], C, .02))
@@ -371,7 +371,7 @@ def monkey():
     animal_out(AN+"monkey", "c02", "Brown monkey sitting with its knees drawn up, one hand on the ground, the other over its knee, the long tail curled up beside it. Drawn at twice life size inside a shrunk group. Mass: leaning trunk, limbs from joint to joint with elbow, knee and heel; round skull in a hood of fur. Bare skin is a layer of its own: face with brow ridge, short muzzle and lips, round ears, hands and feet with four fingers and a thumb. Cut: lids, nostrils, mouth, ear bowls. Added: large tufts at cheek, fringe, elbow, flank and back, a pale front. Mirror: head; the pose is not.",
                "monkey", ["chimp", "chimpanzee", "ape", "macaque"], ["forest"], [("Meat", inflate(core, -.040, "#a8443c"), .6), ("Fur_brown", [grp("coat", [*coat, *tail, *tf, H("Hood", hood, blend=.01)])], .85), ("Fur_pale", [pale], .85), ("Skin_face_hands", [H("Face", [*face, *mk, *ec, ears]), grp("limbs", [*skin, fl])], .55), ("Obsidian_eyes", [H("Eyes", ey)], .08)],
                {"Meat": "meat", "Fur_brown": FUR(), "Fur_pale": FUR(), "Skin_face_hands": "skin", "Obsidian_eyes": "obsidian"}, .5)
-    w = V(at)+rot(ro)@(V(0, .23, .02)*ln); spot_in(AN+"monkey", "c02", w, .80*ln, .5, [math.sin(math.radians(ro[1])), 0, math.cos(math.radians(ro[1]))])
+    w = V(at)+rot(ro)@(V(0, .23, .02)*ln); spot_in(AN+"monkey", "c02", w, .84*ln, .5, [math.sin(math.radians(ro[1])), 0, math.cos(math.radians(ro[1]))])
 
 
 # ================================================================ people: painted figures of the family of the man, girl and boy
@@ -408,8 +408,8 @@ def adult_head(c, eye, lip, sex="f", nose=1.0, nose_w=1.0, wide=1.0, jaw=1.0, ch
     return m, F, z
 def adult_brows(c, z, th=1.0, tilt=0, y=0):
     return fine("Brows", [spl("eyebrow", [(x, .588+y+h+q*tilt*.01, z(x, .588+y+h)+.003, r*th) for x, h, q, r in ((.052, .000, -2, .0085), (.092, .017, -1, .0125), (.145, .025, 0, .0125), (.195, .015, 1, .0090), (.232, -.004, 1, .0042))], c, 0, **m_)], 3)
-def people_out(d, cand, about, what, aka, lay):
-    save(d, cand, about, T("figurine", aka, {n: {"material": "ceramic", "finish": ["painted"]} for n in lay}, setting=["home"], depicts=what), [L(n, [grp("Figure", k)], .25) for n, k in lay.items()])
+def people_out(d, cand, about, what, aka, lay, up=0):
+    save(d, cand, about, T("figurine", aka, {n: {"material": "ceramic", "finish": ["painted"]} for n in lay}, setting=["home"], depicts=what), [L(n, [grp("Figure", k, at=[0, up, 0])], .25) for n, k in lay.items()])
 
 def woman():
     SK, LIP, TOP, TD, SKT, SD, SHO, SO, HA, HL = "#e3ab86", "#c2604f", "#dca63c", "#a87a22", "#2f7d7c", "#205a5b", "#a85f38", "#5a3420", "#8a4326", "#9d5231"
@@ -420,8 +420,8 @@ def woman():
     AR, LG = [x*k*.90 for x in (.050, .049, .041, .042, .029)], [x*k for x in (.088, .078, .055, .057, .035)]
     skin = [P.headgrp("Head", head, blend=.004), *P.neck(SK), *[x for x in P.torso(SK, 0) if x["name"][:4] == "Ches"]]
     for q in "LR": skin += [P.arm_tube(q, 0, AR).shape("arm"+q, SK, .02), *P.hand(q, SK), P.leg_tube(q, 0, LG).shape("leg"+q, SK, 0)]
-    neckl = Coat([*P.neck(SK), *P.torso(SK, 0)[:1]], (P.J["neck"][0], P.J["neck"][2]-.02)); yn = P.on("chest", (0, .412, 0))[1]
-    skin += [fine("Chain", [neckl.lay("chain", [(a, yn-.022-.042*math.cos(math.radians(a))) for a in np.linspace(-95, 95, 11)], .0032, "#d9b252", .001)], 5), ball("pendant", R(neckl.at(0, yn-.072, .004)[0][0]), [.017, .021, .012], "#d9b252")]
+    neckl = Coat([*P.neck(SK), *P.torso(SK, 0)[:1]], (P.J["neck"][0], P.J["neck"][2]-.02)); yn = P.on("chest", (0, .436, 0))[1]
+    skin += [fine("Chain", [neckl.lay("chain", [(a, yn-.022-.042*math.cos(math.radians(a))) for a in np.linspace(-95, 95, 11)], .0021, "#d9b252", .0004)], 5), ball("pendant", R(neckl.at(0, yn-.072, .004)[0][0]), [.012, .016, .009], "#d9b252")]
     # flat shoes with a low heel, open over the instep, a strap round the ankle
     shoe = []
     for q, m in (("L", 1), ("R", -1)):
@@ -438,7 +438,7 @@ def woman():
         arms += [t.shape("sleeve"+q, TOP, .022), *[t.ring(f"fold{q}{i}", u, w, TOP, a0, a1, lift=-w*.62, slant=s_, m=5, fade=True, blend=w*1.1) for i, (u, a0, a1, w, s_) in enumerate(F_)]]
         ends += [rod("end"+q, e[:3], e[:3]+d*.14, e[3]*1.6, TOP, mode="sub"), rod("hem"+q, e[:3]-d*.022, e[:3]+d*.001, e[3]+.0035, TOP, round=.4), rod("bore"+q, e[:3]-d*.028, e[:3]+d*.06, e[3]-.007, shade(TOP, .5), mode="sub")]
     neck = lambda c, g=0, **w: put("neck", P.chest_[1]@rot((14, 0, 0)), P.on("chest", (0, .388, .030)), [ball("scoop", [0, 0, 0], [.196+2*g, .120+2*g, .185+2*g], c)], **w)
-    folds = [softfold(C_, f"tuck{i}", p, w, TOP, .26) for i, (p, w) in enumerate((([(-20, wy+.020), (-24, wy+.070), (-34, wy+.115)], .013), ([(16, wy+.018), (26, wy+.060), (44, wy+.095)], .014), ([(58, wy+.020), (66, wy+.065), (84, wy+.110)], .013), ([(-62, wy+.018), (-70, wy+.060), (-82, wy+.090)], .013), ([(-4, wy+.020), (2, wy+.060), (0, wy+.090)], .011), ([(150, wy+.02), (160, wy+.08), (176, wy+.13)], .014), ([(214, wy+.02), (206, wy+.07), (198, wy+.12)], .013)))]
+    folds = [softfold(C_, f"tuck{i}", p, w, TOP, .13) for i, (p, w) in enumerate((([(-18, wy+.012), (-24, wy+.060), (-36, wy+.115), (-50, wy+.150)], .016), ([(14, wy+.012), (24, wy+.055), (42, wy+.100), (58, wy+.125)], .017), ([(56, wy+.012), (64, wy+.060), (82, wy+.110), (94, wy+.140)], .016), ([(-58, wy+.012), (-68, wy+.055), (-82, wy+.095), (-94, wy+.12)], .016), ([(-3, wy+.012), (2, wy+.055), (-2, wy+.100), (-8, wy+.13)], .013), ([(150, wy+.012), (160, wy+.07), (176, wy+.13)], .016), ([(214, wy+.012), (206, wy+.06), (198, wy+.12)], .015)))]
     waist_cut = put("tucked", P.pelvis_[1], [W[0], wy, W[2]], [box("cut", [0, -.5, 0], [1.2, 1, 1.2], TOP)], mode="sub")
     top = grp("Top", [*body, *arms, *folds, neck(TOP, 0, mode="sub"), *ends, waist_cut]); shell = [*body, *[x for x in arms if x["name"][:6] == "sleeve"]]
     trim = grp("Neckband", [*bigger(shell, .0035, TOP), neck(TOP, .012, mode="intersect"), neck(TD, .0, mode="sub")])
@@ -460,8 +460,8 @@ def woman():
     hair = [P.headgrp("Hair", [*cap, *lk, *front_]), P.headgrp("Brows", [adult_brows("#6b3823", z, .85, .3)])]
     lay = {"Ceramic": [grp("Skin", skin), *shoe], "Ceramic_hair": hair, "Ceramic_top": [top, trim], "Ceramic_skirt": [sk_, band]}
     people_out(PE+"woman_figure", "c02", "Painted figurine of a woman standing with her weight on one leg, one hand on her hip: mustard knitted top with a wide neck, tucked into a teal A-line skirt to the knee, brown strap shoes, wavy auburn hair to the shoulder from a side parting. Mass: a posed body, every garment that body a little larger; the skirt an oval cone pushed out by hips and thigh. Cut: neck, sleeve ends, hollow skirt, lids, mouth, shoe openings. Added: folds at sleeve and waist, deep skirt folds, big overlapping locks, necklace. Not mirrored: the pose is not.",
-               "woman", ["woman", "lady", "mom", "mum", "woman figure"], lay)
-    a = P.on("head", (0, .645, -.05)); f_ = P.head_[1][:, 2]; spot(PE+"woman_figure", "c02", a, .74*P.hs, [f_[0], 0, f_[2]])
+               "woman", ["woman", "lady", "mom", "mum", "woman figure"], lay, .010)
+    a = P.on("head", (0, .660, -.085))+V(0, .010, 0); f_ = P.head_[1][:, 2]; spot(PE+"woman_figure", "c02", a, .96*P.hs, [f_[0], 0, f_[2]])
 
 
 def doctor():
@@ -504,12 +504,12 @@ def doctor():
     wf = [J.fold("waist_fold1", [(45, 1.17), (62, 1.13), (84, 1.135)], .015, CO), J.fold("waist_fold2", [(-48, 1.19), (-66, 1.14), (-86, 1.15)], .015, CO), J.fold("back_fold", [(150, 1.17), (180, 1.14), (208, 1.175)], .016, CO), J.fold("chest_fold", [(-60, 1.29), (-48, 1.25), (-34, 1.235)], .013, CO)]
     lapel = lambda x0, sg: [poly("leaf", [(x0+sg*q[0], q[1]) for q in ((.040, 1.035), (.128, 1.262), (.142, 1.300), (.052, 1.392))], -.02, .4, CO)]
     lapels = [over_("LapelL", cb, lapel(0, 1), .012, CO, .007), over_("LapelR", cb, lapel(0, -1), .012, CO, .007)]
-    turned = over_("Turned_collar", [*cb, *P.neck(CO, .020)], [*[poly(f"leaf{sg}", [(sg*x_, y_) for x_, y_ in ((.046, 1.402), (.112, 1.326), (.156, 1.352), (.128, 1.440), (.080, 1.490), (.046, 1.490))], -.05, .4, CO) for sg in (1, -1)], box("behind", [0, 1.452, -.20], [.30, .076, .36], CO, rotate=[-8, 0, 0])], .013, CO, .006)
+    turned = over_("Turned_collar", [*cb, *P.neck(CO, .020)], [*[poly(f"leaf{sg}", [(sg*x_, y_) for x_, y_ in ((.046, 1.402), (.112, 1.326), (.156, 1.352), (.128, 1.440), (.080, 1.490), (.046, 1.490))], -.05, .4, CO) for sg in (1, -1)], box("behind", [0, 1.452, -.20], [.196, .080, .36], CO, rotate=[-8, 0, 0], round=.3)], .013, CO, .006)
     coat = [grp("Coat", [grp("Body", [*cb, hem_, *wf]), *arms, {**lower, "blend": .025}, front_edge(), box("yoke", R(P.on("chest", (0, .255, -.19))), [.7, .002, .3], CD, mode="seam", blend=.003), *lapels, turned, front_edge()])]
     BL = Coat([bell(0, CO), *hang], (0, 0)); skirt_ = [bell(0, CO), *hang]
-    def region(n, a, y, w, h, F_=BL): at, ro = F_.frame(a, y, 0); return grp(n, [box("where", [0, 0, 0], [w, h, .12], CO, round=.12)], at=at, rotate=ro)
-    bulge = ball("hand", R(BL.at(46, .800, .004)[0][0]), [.115, .150, .085], CO, blend=.035, rotate=[0, 46, 0])
-    coat += [over_("Pockets", [*skirt_, bulge], [region("pocket_r", -40, .800, .135, .170), region("pocket_l", 44, .800, .140, .170)], .008, CO, .006), over_("Pocket_tops", [*skirt_, bulge], [region("top_r", -40, .876, .142, .026), region("top_l", 44, .876, .147, .026)], .013, CO, .005), over_("Breast", cb, [region("breast", 38, 1.215, .090, .098, J)], .009, CO, .005)]
+    def region(n, a, y, w, h, F_=BL): at, ro = F_.frame(a, y, 0); return grp(n, [box("where", [0, 0, .035], [w, h, .100], CO, round=.2)], at=at, rotate=ro)
+    bulge = ball("hand", R(BL.at(46, .800, .004)[0][0]), [.115, .150, .070], CO, blend=.040, rotate=[0, 46, 0])
+    coat += [over_("Pockets", [*skirt_, bulge], [region("pocket_r", -47, .800, .135, .170), region("pocket_l", 47, .800, .140, .170)], .008, CO, .006), over_("Pocket_tops", [*skirt_, bulge], [region("top_r", -47, .876, .142, .026), region("top_l", 47, .876, .147, .026)], .013, CO, .005), over_("Breast", cb, [region("breast", 38, 1.215, .090, .098, J)], .009, CO, .005)]
     pa, pr = J.frame(37, 1.272, .012); coat += [grp("Pens", [rod("pen1", (-.012, -.03, 0), (-.012, .022, 0), .0050, "#2f5fa0", round=.5), rod("pen2", (.006, -.03, .001), (.006, .016, .001), .0050, "#2b2b30", round=.5), box("clip", [-.012, .006, .006], [.003, .028, .003], "#c8ccd0")], at=pa, rotate=pr)]
     ba, br_ = J.frame(-42, 1.205, .008); coat.append(grp("Badge", [box("card", [0, 0, 0], [.050, .070, .008], "#ffffff", round=.3), box("band", [0, .022, .003], [.040, .010, .008], "#4f8fc4", round=.2), box("photo", [-.010, -.006, .003], [.017, .024, .008], "#9fb4c6", round=.2), box("lines", [.011, -.004, .003], [.014, .0035, .007], "#9aa3ab", repeat=lin(1, 3, 1, 0, .009, 0)), box("clip", [0, .040, .002], [.012, .016, .010], "#aab0b6", round=.3)], at=ba, rotate=br_))
     # stethoscope: tube round the neck over the collar, chest piece on his right, ear pieces on his left
@@ -524,8 +524,8 @@ def doctor():
     hair = [P.headgrp("Hair", [*cap, *swept(HA, SDF(cap[:3]), .15, 7, .30, -.24, .056, 76, .42), *[spl(f"side{i}", [(.285, .80-.02*i, .14-.12*i, .026), (.322, .70-.02*i, .10-.13*i, .036), (.326, .58-.03*i, .04-.14*i, .028), (.318, .49-.02*i, -.01-.14*i, .012)], tone(HA, HG, (.55, .35, .15)[i]), .016, **m_) for i in range(3)], box("sideburn", [.306, .500, .062], [.034, .170, .060], tone(HA, HG, .7), round=.5, blend=.01, **m_)]), P.headgrp("Brows", [adult_brows(HA, z, 1.35, -.4, .018)])]
     lay = {"Ceramic": [grp("Skin", skin), *up_, *so], "Ceramic_hair": hair, "Ceramic_trousers": trousers, "Ceramic_shirt": shirt, "Ceramic_tie": tie, "Ceramic_coat": coat, "Ceramic_stethoscope": tube_}
     people_out(PE+"doctor_figure", "c02", "Painted figurine of a friendly doctor of about fifty, one hand in his coat pocket, the other held out as he explains: open white coat to the knee over a blue shirt and dark red tie, grey trousers, brown shoes, round glasses, greying hair, a stethoscope round his neck. Mass: a posed body, every garment that body a little larger; the coat below the waist is an open bell with a wall. Cut: the coat's opening, cuffs, vent, seams, lids, mouth. Added: collar and lapels, pockets, badge, pens, folds. Not mirrored: the pose is not.",
-               "doctor", ["doctor", "nurse", "physician", "medic"], lay)
-    a = P.on("head", (0, .660, -.05)); f_ = P.head_[1][:, 2]; spot(PE+"doctor_figure", "c02", a, .735*P.hs, [f_[0], 0, f_[2]])
+               "doctor", ["doctor", "nurse", "physician", "medic"], lay, -.009)
+    a = P.on("head", (0, .660, -.05))-V(0, .009, 0); f_ = P.head_[1][:, 2]; spot(PE+"doctor_figure", "c02", a, .755*P.hs, [f_[0], 0, f_[2]])
 
 
 ALL = dict(woman=woman, doctor=doctor, frog=frog, fish=fish, monkey=monkey, pillow=pillow, snowball=snowball, pizza=pizza)

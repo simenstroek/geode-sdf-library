@@ -126,17 +126,17 @@ def spaceship():
                                   cyl("ankle", [0, .11, 1.33], .075, .2, STL, axis="x", round=.3)]),
                     rod("stick", (0, AY+.22, .95), (0, AY+.52, .88), .028, STL), ball("knob", (0, AY+.55, .875), .1, RD),
                     bx("dash", -.24, .24, AY+.38, AY+.52, 1.08, 1.2, DK, round=.3)]
-    seat = [bx("base", -.19, .19, AY+.18, AY+.34, .38, .74, "#7a4a2a", round=.35),
-            box("back", [0, AY+.55, .34], [.36, .56, .13], "#7a4a2a", round=.4, rotate=[-12, 0, 0]),
-            box("head", [0, AY+.82, .28], [.24, .13, .15], "#5e3820", round=.5, rotate=[-12, 0, 0]),
+    seat = [bx("base", -.19, .19, AY+.18, AY+.34, .55, .91, "#7a4a2a", round=.35),
+            box("back", [0, AY+.55, .51], [.36, .56, .13], "#7a4a2a", round=.4, rotate=[-12, 0, 0]),
+            box("head", [0, AY+.73, .45], [.24, .13, .15], "#5e3820", round=.5, rotate=[-12, 0, 0]),
             grp("pleats", [box("p", [0, 0, 0], [.016, .4, .06], "#5e3820", mode="sub")], at=[0, AY+.53, .41], rotate=[-12, 0, 0], mode="sub", repeat=lin(3, 1, 1, .09, 0, 0))]
-    seat = [seat[0], seat[1], seat[2]] + [box("stripe", [x, AY+.54, .405], [.035, .4, .03], "#5e3820", rotate=[-12, 0, 0]) for x in (-.09, 0, .09)]
+    seat = [seat[0], seat[1], seat[2]] + [box("stripe", [x, AY+.54, .575], [.035, .4, .03], "#5e3820", rotate=[-12, 0, 0]) for x in (-.09, 0, .09)]
     # canopy
     cy = AY+.5
     def cut_low(c): return bx("sill", -.6, .6, cy-.8, cy+.06, -.2, 1.7, c, mode="sub")
     glass = [oval("out", (0, cy, .7), (.72, .86, 1.34), "#8fd4f2"), oval("in", (0, cy, .7), (.66, .8, 1.28), "#8fd4f2", mode="sub"), cut_low("#8fd4f2")]
     frame = [grp("sill_ring", [oval("o", (0, cy, .7), (.82, .96, 1.46), W), oval("i", (0, cy, .7), (.62, .8, 1.22), W, mode="sub"),
-                               bx("band", -.6, .6, cy-.02, cy+.1, -.3, 1.8, W, mode="intersect")]),
+                               bx("band", -.6, .6, cy-.24, cy+.1, -.3, 1.8, W, mode="intersect")]),
              grp("hoop", [oval("o", (0, cy, .7), (.75, .89, 1.37), W), oval("i", (0, cy, .7), (.64, .78, 1.2), W, mode="sub"),
                           bx("band", -.6, .6, cy+.04, cy+.7, .88, .95, W, mode="intersect")]),
              grp("rail", [oval("o", (0, cy, .7), (.75, .89, 1.37), W), oval("i", (0, cy, .7), (.64, .78, 1.2), W, mode="sub"),
@@ -573,14 +573,18 @@ def lollipop():
     for arm, (c, a0) in enumerate(((RED, 0), (WH, 90), (RED2, 180), (WH, 270))):
         pts = []; N = 30
         for i in range(N+1):
-            t = i/N; a = a0+360*TURNS*t; rr = .001+(R-.005)*t
-            w = r_t*(.42+.58*min(1, t*2.4))
+            t = i/N; a = a0+360*TURNS*t; rr = .001+(R-.0072)*t
+            w = r_t*(.42+.58*min(1, t*2.4))*(1 if t < .78 else 1-(t-.78)*3)
             zz = .0034+.0046*(1-(rr/R)**2)
             pts.append((rr*cs(a), rr*sn(a), zz, w))
         front = [(x, y+CY, z, w) for x, y, z, w in pts]
         back = [(x, y+CY, -z, w) for x, y, z, w in pts]
         sugar.append(fine(f"arm{arm}", [spl("front", front, c, blend=.0009), spl("back", back, c, blend=.0009)], 8))
-    sugar.append(torus("rim", (0, CY, 0), R-.0042, .0042, RED, rot=(90, 0, 0)))
+    sugar.append(torus("rim", (0, CY, 0), R-.0048, .0048, RED, rot=(90, 0, 0)))
+    for i in range(12):
+        a = 30*i+8
+        p = lambda ang, z: ((R-.0009)*cs(ang), CY+(R-.0009)*sn(ang), z)
+        sugar.append(chain(f"stripe{i}", [p(a, .0034), ((R-.0001)*cs(a+7), CY+(R-.0001)*sn(a+7), 0), p(a+14, -.0034)], .00135, WH))
     sugar.append(lab("collar", [(.0062, CY-R-.0075), (.0078, CY-R-.0048), (.0074, CY-R-.0015), (.0048, CY-R+.004)], WH))
     stick = [cyl("stick", [0, (CY-.01)/2, 0], .0045, CY-.01, ST, round=.25), cyl("end_bore", [0, 0, 0], .0018, .012, "#d8d2c0", mode="sub")]
     layers = [L("Sugar", sugar, .15), L("Paper_stick", stick, .7)]
@@ -604,7 +608,7 @@ def spaghetti():
     R, H = .11, .064
     cer = bowl(BOWL, IN, IN, R, H)
     def hill(r): return .05+.04*max(0, 1-(r/.094)**2)
-    pasta = [lab("bed", [(0, .02), (.046, .022), (.07, .037), (.076, .052), (.062, .064), (.038, .072), (0, .075)], "#cf9a30")]
+    pasta = [lab("bed", [(0, .009), (.046, .013), (.07, .034), (.076, .052), (.062, .064), (.038, .072), (0, .075)], "#cf9a30")]
     strands = []
     for s in range(72):
         ang = rnd.uniform(0, 360); d = .068*math.sqrt(rnd.random()); cx, cz = d*cs(ang), d*sn(ang)
@@ -631,9 +635,9 @@ def spaghetti():
     for k, (x, y, z) in enumerate([(-.029, .105, .012), (.027, .106, .018), (.003, .108, -.03)]):
         kids = [ball("ball", (x, y, z), .041, MT)]
         for i in range(44):
-            v = norm([rnd.gauss(0, 1) for _ in range(3)]); p = [c+v[j]*.0198 for j, c in enumerate((x, y, z))]
-            if i % 2: kids.append(ball(f"lump{i}", p, r5(rnd.uniform(.0065, .0095)), rnd.choice((MT, MT, "#a45a26")), blend=.0015))
-            else: kids.append(ball(f"pit{i}", [c+v[j]*.0224 for j, c in enumerate((x, y, z))], r5(rnd.uniform(.005, .008)), MT2, mode="sub", blend=.001))
+            v = norm([rnd.gauss(0, 1) for _ in range(3)]); p = [c+v[j]*.0184 for j, c in enumerate((x, y, z))]
+            if i % 2: kids.append(ball(f"lump{i}", p, r5(rnd.uniform(.0058, .0082)), rnd.choice((MT, MT, "#a45a26")), blend=.0015))
+            else: kids.append(ball(f"pit{i}", [c+v[j]*.0222 for j, c in enumerate((x, y, z))], r5(rnd.uniform(.0042, .0064)), MT2, mode="sub", blend=.001))
         meat.append(grp(f"meatball{k}", kids))
     def leaf(n, at, rot, ln, c):
         k = [oval("blade", (0, 0, ln/2), (ln*.62, .0048, ln), c), box("tip_l", [ln*.36, 0, ln*.95], [ln*.4, .03, ln*.55], c, rotate=[0, -32, 0], mode="sub"),
@@ -641,8 +645,7 @@ def spaghetti():
              rod("midrib", (0, .0022, .002), (0, .0022, ln*.8), .0011, "#7cc450"),
              box("fold", [0, .006, ln/2], [.0016, .005, ln*.8], c, mode="sub")]
         return grp(n, k, at=P(*at), rotate=P(*rot))
-    leaves = [leaf("leaf_a", (.001, .1215, .002), (-14, 40, 8), .031, LF), leaf("leaf_b", (.001, .1215, .002), (-18, 172, -8), .027, LF2),
-              rod("stem", (.001, .095, .002), (.001, .122, .002), .0022, LF)]
+    leaves = [leaf("leaf_a", (.002, .1288, -.026), (-8, 40, 8), .031, LF), leaf("leaf_b", (.002, .1288, -.026), (-12, 132, -8), .027, LF2)]
     layers = [L("Ceramic_bowl", cer, .2), L("Food_pasta", pasta, .45), L("Food_sauce", sauce, .22), L("Meat", meat, .7), L("Leaf", leaves, .6)]
     tg = {"Ceramic_bowl": {"material": "ceramic"}, "Food_pasta": {"material": "food"}, "Food_sauce": {"material": "food"}, "Meat": {"material": "meat"}, "Leaf": {"material": "leaf"}}
     return "Blue bowl with rim and foot, a heap of looping spaghetti strands, tomato sauce pooled over them, three rough meatballs and a sprig of basil.", tg, layers, {}

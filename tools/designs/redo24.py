@@ -103,7 +103,7 @@ def dandelion():
     def jagged(n, ln, col):
         """A leaf in the x-y plane along +y: narrow blade, pointed teeth swept back toward the base, broad end tip."""
         kids = [almond("blade", [0, ln*.52, 0], ln*.055, ln*.5, .34, col),
-                almond("tip", [0, ln*.84, 0], ln*.13, ln*.18, .32, col),
+                poly("tip", [(0, ln*.66), (ln*.15, ln*.79), (0, ln*1.02)], -.16, .16, col, mirror="x"),
                 tube("rib", [(0, 0, .05, .17), (0, ln*.45, .09, .11), (0, ln*.93, .07, .04)], "#a9c46a")]
         for j, (u, reach, back, half) in enumerate(((.24, .12, .10, .075), (.40, .16, .12, .085), (.57, .20, .13, .095), (.73, .22, .12, .095))):
             y = ln*(u+rng.uniform(-.025, .025)); x = ln*reach*rng.uniform(.85, 1.1)
@@ -321,8 +321,8 @@ def raisins():
         lx, ly, lz = ((1.95, .9, 1.15), (1.7, .95, 1.0), (2.15, .82, 1.05))[k]
         kids = [el("body", (0, 0, 0), (lx, ly, lz), col),
                 el("lump", (lx*.22, .05, r.uniform(-.1, .1)), (lx*.5, ly*1.05, lz*.9), col, blend=.25)]
-        for i in range(6):
-            a = math.radians(60*i+r.uniform(-14, 14)); pts = []
+        for i in range(5):
+            a = math.radians(72*i+r.uniform(-14, 14)); pts = []
             for j, u in enumerate((-.46, -.2, .08, .32, .47)):
                 f = math.sqrt(max(0, 1-(u*2)**2*.82))
                 aa = a+r.uniform(-.28, .28)
@@ -331,11 +331,11 @@ def raisins():
         kids.append(el("stem_end", (-lx*.49, 0, 0), (.2, .22, .22), "#8a5a30", blend=.05))
         return kids
     spots = []
-    for n, r, y in ((11, 3.7, .45), (6, 1.9, .55), (1, 0, .55)):
+    for n, r, y in ((9, 2.9, .45), (5, 1.45, .55), (1, 0, .55)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.2, .2))/n+r
-            spots.append((r*math.sin(a)*1.08, y, r*math.cos(a)*.92, math.degrees(a)+rng.uniform(-55, 55)))
-    for n, r, y in ((6, 2.4, 1.25), (1, .1, 1.45), (2, .9, 2.0)):
+            spots.append((r*math.sin(a)*1.06, y, r*math.cos(a)*.94, math.degrees(a)+rng.uniform(-30, 30)))
+    for n, r, y in ((5, 1.8, 1.15), (1, .1, 1.3), (2, .75, 1.85)):
         for i in range(n):
             a = 2*math.pi*(i+rng.uniform(-.2, .2))/n+1.3*r
             spots.append((r*math.sin(a), y, r*math.cos(a), rng.uniform(0, 180)))
@@ -343,8 +343,8 @@ def raisins():
     for i, (x, y, z, yaw) in enumerate(spots):
         k = i % 3
         kids.append(put(f"raisin{i}", form(k, C2 if i % 4 == 1 else C1), (x, y, z), (rng.uniform(-40, 40) if y < 1 else rng.uniform(-90, 90), yaw, rng.uniform(-18, 18))))
-    low = lowest(kids[:11], -5, 5, -4.5, 4.5, 30)
-    about = "Mass: a low heap of 27 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
+    low = lowest(kids[:9], -4.5, 4.5, -4, 4, 30)
+    about = "Mass: a low heap of 23 raisins, three unlike forms turned every way, each flattened and drawn into deep lengthwise folds with a pale stalk end."
     return about, tags("raisins"), [lay("Fruit", kids, .45, -low)]
 
 # ================================================================ cinnamon
@@ -445,7 +445,7 @@ def brownie():
 def marshmallow():
     def one(n, c, r, h, seed):
         rng = random.Random(seed)
-        kids = [lathe(n+"_body", [0, 0, 0], [[0, -h/2], [r*.72, -h/2+.02], [r*.94, -h/2+.18], [r*1.0, -h*.22], [r*.975, h*.12], [r*.95, h/2-.3], [r*.8, h/2-.04], [r*.45, h/2], [0, h/2-.1]], c),
+        kids = [lathe(n+"_body", [0, 0, 0], [[0, -h/2], [r*.72, -h/2+.02], [r*.94, -h/2+.18], [r*1.0, -h*.22], [r*.975, h*.12], [r*.95, h/2-.3], [r*.8, h/2-.09], [r*.45, h/2-.02], [0, h/2]], c),
                 el("sag", (rng.uniform(-.12, .12), -h*.14, rng.uniform(-.12, .12)), (2.04*r, h*.62, 1.96*r), c, blend=.35),
                 sub(el("dent", (r*rng.uniform(.95, 1.15), rng.uniform(.1, .5), r*.55), (1.0, 1.1, 1.0), c), blend=.45),
                 sub(el("press", (rng.uniform(-.3, .3), h/2+.55, rng.uniform(-.3, .3)), (2.2, 1.3, 2.0), c), blend=.3)]
