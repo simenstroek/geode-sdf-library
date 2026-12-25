@@ -1,0 +1,768 @@
+{
+ "about": "Stapler: red desk stapler with its arm lifted a little on a riveted rear pin, rounded top shell with a pressing pad, steel magazine with a row of staples showing in its side windows, anvil plate with crimp grooves and rubber foot.",
+ "tags": {
+  "schema": 1,
+  "is": "stapler",
+  "aka": [
+   "staples"
+  ],
+  "setting": [
+   "office",
+   "school"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_arm": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Steel_arm": {
+    "material": "steel"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "parts": {
+   "arm": {
+    "layers": [
+     "Plastic_arm",
+     "Steel_arm"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.065,
+     0.045,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "plate",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "slab",
+         "brush": "cube",
+         "at": [
+          0,
+          1.2,
+          0
+         ],
+         "size": [
+          17.2,
+          1.5,
+          4.4
+         ],
+         "color": "#d3342b",
+         "round": 0.55,
+         "blend": 0
+        },
+        {
+         "name": "well",
+         "brush": "cube",
+         "at": [
+          5.4,
+          2.1,
+          0
+         ],
+         "size": [
+          4.2,
+          1.1,
+          2.7
+         ],
+         "color": "#86191a",
+         "round": 0.25,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "groove",
+         "brush": "cube",
+         "at": [
+          0,
+          1.25,
+          0
+         ],
+         "size": [
+          18,
+          0.16,
+          5
+         ],
+         "color": "#86191a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "tower",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "cheek",
+         "brush": "cube",
+         "at": [
+          -6.4,
+          3.3,
+          1.75
+         ],
+         "size": [
+          3.9,
+          4,
+          0.9
+         ],
+         "color": "#d3342b",
+         "round": 0.6,
+         "blend": 0,
+         "mirror": "z"
+        },
+        {
+         "name": "bridge",
+         "brush": "cube",
+         "at": [
+          -7.5,
+          2.7,
+          0
+         ],
+         "size": [
+          1.7,
+          2.4,
+          3.4
+         ],
+         "color": "#d3342b",
+         "round": 0.5,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_arm",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_arm_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "arm",
+       "at": [
+        -6.5,
+        4.5,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8
+       ],
+       "children": [
+        {
+         "name": "arm_s",
+         "at": [
+          6.5,
+          -4.5,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "top",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "shell",
+             "brush": "cube",
+             "at": [
+              0.9,
+              5.4,
+              0
+             ],
+             "size": [
+              15.8,
+              3.1,
+              4.1
+             ],
+             "color": "#d3342b",
+             "round": 0.6,
+             "blend": 0
+            },
+            {
+             "name": "top_slope",
+             "brush": "cube",
+             "at": [
+              -3.7495,
+              -143.4391,
+              0.0
+             ],
+             "size": [
+              300,
+              300,
+              300
+             ],
+             "color": "#d3342b",
+             "round": 0,
+             "blend": 0.5,
+             "rotate": [
+              180.0,
+              -0.0,
+              85.5074
+             ],
+             "mode": "intersect"
+            },
+            {
+             "name": "nose",
+             "brush": "cube",
+             "at": [
+              -108.3303,
+              -87.9043,
+              0.0
+             ],
+             "size": [
+              300,
+              300,
+              300
+             ],
+             "color": "#d3342b",
+             "round": 0,
+             "blend": 0.6,
+             "rotate": [
+              0.0,
+              -0.0,
+              38.6598
+             ],
+             "mode": "intersect"
+            },
+            {
+             "name": "channel",
+             "brush": "cube",
+             "at": [
+              1.8,
+              3.6,
+              0
+             ],
+             "size": [
+              14.6,
+              1.9,
+              2.9
+             ],
+             "color": "#86191a",
+             "round": 0,
+             "blend": 0.1,
+             "mode": "sub"
+            },
+            {
+             "name": "cap_line",
+             "brush": "cube",
+             "at": [
+              -3.6,
+              6,
+              0
+             ],
+             "size": [
+              0.16,
+              4,
+              5
+             ],
+             "color": "#86191a",
+             "round": 0,
+             "blend": 0,
+             "mode": "sub"
+            },
+            {
+             "name": "side_recess",
+             "brush": "cube",
+             "at": [
+              1.4,
+              5.1,
+              2.25
+             ],
+             "size": [
+              9.6,
+              0.5,
+              0.6
+             ],
+             "color": "#86191a",
+             "round": 0.5,
+             "blend": 0,
+             "mode": "sub",
+             "mirror": "z"
+            }
+           ]
+          },
+          {
+           "name": "grip_pad",
+           "brush": "cube",
+           "at": [
+            4.2,
+            6.75,
+            0
+           ],
+           "size": [
+            5.6,
+            0.55,
+            2.9
+           ],
+           "color": "#ab2620",
+           "round": 0.5,
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            -4.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.28,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "Steel_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "anvil",
+       "brush": "cube",
+       "at": [
+        5.4,
+        1.85,
+        0
+       ],
+       "size": [
+        3.9,
+        0.7,
+        2.4
+       ],
+       "color": "#cdd3d8",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "crimp",
+       "brush": "cube",
+       "at": [
+        5.4,
+        2.25,
+        0
+       ],
+       "size": [
+        0.5,
+        0.4,
+        1.6
+       ],
+       "color": "#8f979f",
+       "round": 0.5,
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         2,
+         1,
+         1
+        ],
+        "steps": [
+         1.3,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "name": "anvil_pin",
+       "brush": "cylinder",
+       "at": [
+        3.8,
+        2.2,
+        0
+       ],
+       "size": [
+        0.68,
+        0.25,
+        0.68
+       ],
+       "color": "#8f979f",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "pivot_pin",
+       "brush": "cylinder",
+       "at": [
+        -6.5,
+        4.5,
+        0
+       ],
+       "size": [
+        1.24,
+        4.9,
+        1.24
+       ],
+       "color": "#cdd3d8",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "rivet",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "children": [
+        {
+         "name": "head",
+         "brush": "cylinder",
+         "at": [
+          -6.5,
+          4.5,
+          2.45
+         ],
+         "size": [
+          1.6,
+          0.4,
+          1.6
+         ],
+         "color": "#cdd3d8",
+         "round": 0.5,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "dimple",
+         "brush": "cylinder",
+         "at": [
+          -6.5,
+          4.5,
+          2.7
+         ],
+         "size": [
+          0.6,
+          0.3,
+          0.6
+         ],
+         "color": "#8f979f",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_arm",
+   "roughness": 0.28,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "Steel_arm_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "magazine",
+       "at": [
+        -6.5,
+        4.5,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8
+       ],
+       "children": [
+        {
+         "name": "magazine_s",
+         "at": [
+          6.5,
+          -4.5,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "mag",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "rail",
+             "brush": "cube",
+             "at": [
+              1.3,
+              3.55,
+              0
+             ],
+             "size": [
+              13.4,
+              1.5,
+              2.45
+             ],
+             "color": "#cdd3d8",
+             "round": 0.12,
+             "blend": 0
+            },
+            {
+             "name": "trough",
+             "brush": "cube",
+             "at": [
+              0.6,
+              4.1,
+              0
+             ],
+             "size": [
+              11.4,
+              1.6,
+              1.7
+             ],
+             "color": "#8f979f",
+             "round": 0,
+             "blend": 0,
+             "mode": "sub"
+            },
+            {
+             "name": "window",
+             "brush": "cube",
+             "at": [
+              -0.2,
+              3.6,
+              1.25
+             ],
+             "size": [
+              8.4,
+              0.7,
+              0.5
+             ],
+             "color": "#26282d",
+             "round": 0.4,
+             "blend": 0,
+             "mode": "sub",
+             "mirror": "z"
+            },
+            {
+             "name": "staple",
+             "brush": "cube",
+             "at": [
+              -0.2,
+              3.6,
+              0
+             ],
+             "size": [
+              0.2,
+              0.7,
+              2.2
+             ],
+             "color": "#eef2f4",
+             "round": 0,
+             "blend": 0,
+             "repeat": {
+              "linear": [
+               22,
+               1,
+               1
+              ],
+              "steps": [
+               0.38,
+               0,
+               0
+              ]
+             }
+            },
+            {
+             "name": "nose_plate",
+             "brush": "cube",
+             "at": [
+              8.05,
+              3.9,
+              0
+             ],
+             "size": [
+              0.5,
+              2.1,
+              2.7
+             ],
+             "color": "#8f979f",
+             "round": 0.2,
+             "blend": 0
+            },
+            {
+             "name": "nose_slot",
+             "brush": "cube",
+             "at": [
+              8.35,
+              3.6,
+              0
+             ],
+             "size": [
+              0.4,
+              1.5,
+              0.3
+             ],
+             "color": "#26282d",
+             "round": 0,
+             "blend": 0,
+             "mode": "sub"
+            },
+            {
+             "name": "striker",
+             "brush": "cube",
+             "at": [
+              7.3,
+              2.75,
+              0
+             ],
+             "size": [
+              1,
+              0.45,
+              1.9
+             ],
+             "color": "#8f979f",
+             "round": 0.2,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Rubber_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "foot",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "pad",
+         "brush": "cube",
+         "at": [
+          0,
+          0.35,
+          0
+         ],
+         "size": [
+          16.6,
+          0.7,
+          4.0
+         ],
+         "color": "#26282d",
+         "round": 0.45,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
