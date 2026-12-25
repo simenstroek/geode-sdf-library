@@ -348,3 +348,5 @@ Row 8: Golf cart; Tank toy; Camper van; Ferris wheel; Roller coaster; Church; Br
 ```
 
 No types yet: make them after the redo, in this order of cells.
+
+In sheets 10 to 18: the superhero (sheet 17, row 5) may keep the look of the picture, but with another emblem on the chest (user, 25 Dec 2026) and a plain shield without the rings and star; the playing cards (15) get shapes only, no letters.
