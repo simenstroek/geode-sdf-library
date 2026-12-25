@@ -19,7 +19,7 @@ Start with about ten of different kinds (an animal, a vehicle, food, furniture, 
 ## What must stay, because the game uses it
 - The folder and `id`. Recipes, saved worlds and word lists point at them.
 - `tags.is` and the words in `aka`; adding true ones is fine.
-- Real size, within `max_dim_m`; facing +Z, standing on y = 0.
+- **Real size (user, 25 Dec 2026: "the game needs real size").** Never enlarged: no `scale` in the tags. If `max_dim_m` of a type is an enlarged size (acorn, gems, clover, raspberry and a few more), build the true size and say so in the report, so that the type is corrected. Facing +Z, standing on y = 0.
 - What each layer is made of. Animals keep their meat layer inside and the coat outside: burning and blowing up depend on it. Wood burns, metal does not, ice melts.
 - Loose, hinged and spinning `parts` as they are now, or better.
 - No lettering, digits, logos, brands or brand colour pairs, no trademark as the name (off-road car, flying disc, ice pop), nothing unsuitable for children. No liquids or flames, sockets instead.
@@ -28,4 +28,5 @@ Start with about ten of different kinds (an animal, a vehicle, food, furniture, 
 - `"mode": "paint"` does nothing: use separate shapes for colours, `patches()` in `tools/animal_kit.py` for coats.
 - Colours are kept per mesh corner in the game, so a colour border on a smooth surface looks ragged. A real edge, groove or step at the border hides that.
 - `repeat` around x or z on a cylinder that is itself turned gives wrong places: put it on a `grp` around it.
+- A `sub` group with large cutters can inflate the measured bounds and fail the size gate; a single `sub` shape does not.
 - Splines never get thinner than radius 1 cm: design small things larger inside a group with `size`.
