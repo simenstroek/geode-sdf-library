@@ -53,7 +53,7 @@ In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
 | `aka` | should | 2 to 6 other things a player might type to get this, in plain English |
 | `style`, `setting` | if clear | From `vocab.json`. Not the culture or category again: those are in `type.json` |
 | `contents` | if hidden | Material inside a closed thing that cannot be seen: `gunpowder` in a powder keg, `helium` in a balloon, `oil` in a lamp. A liquid you would see (an open pot, a glass bottle) is a socket instead, never both. Unknown or empty: leave it out |
-| `sockets` | if it has any | Where a flame, liquid or gas goes, and where walls and corner posts meet (see below) |
+| `sockets` | if it has any | Where a flame, liquid or gas goes, where walls and corner posts meet, and where a hat goes: every animal, person and hat has a `head` one (see below) |
 | `cut` | with mount `opening` | The hole a door or window makes in the wall it is placed in (see below) |
 | `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5`. The game shrinks it by this number, so keep it on the older enlarged pieces; new ones are built at real size, without it (25 Dec 2026) |
 | `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `ball`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres (`ball` turns every way: a pivot, no axis). A part carried by another moving part says so with `on`: the wheel on a safe's door is `"on": "door"`, a crane's hook is on its arm and the arm on its turning base, each panel of a folding screen is on the one before. Without `on` it sits on the body. `loose` is what lifts off and belongs to this one thing: a lid, a cork (see section 0) |
@@ -96,7 +96,7 @@ One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`.
 - Two square ends leave a notch on the outside of a corner. **The game puts a post there by itself**: the piece named under `corner_posts` for that pack in `vocab.json`. The player can swap or remove it. So a pack with walls needs at least one post: as high as the walls or a little higher, and wide enough to hide the notch (for walls .5 thick, about .85 square). The manager enters it in `vocab.json`; a pack without one uses fantasy's.
 - A wall that ends against the side of another needs nothing. Fences, roofs and floors have no sockets yet.
 
-**Worn and held** (trial since 25 Dec 2026, ten pieces; do not add these to others until this line is gone). The body has a socket that `takes`, the hat or tool one that `fits` the same spot. The game lays one on the other, so a goose with a helmet needs no model of its own.
+**Worn and held.** Every animal, person, statue of one and hat, helmet or crown gets its `head` spot from whoever builds or redoes it, except what has no head to put a hat on (jellyfish, starfish, clam). The other spots are written down but not tried in the game yet: leave them out for now. The body has a socket that `takes`, the hat or tool one that `fits` the same spot. The game lays one on the other, so a goose with a helmet needs no model of its own.
 
     "head": {"takes": "head", "at": [0, 0.775, 0.178], "size": 0.11}          the goose
     "worn": {"fits":  "head", "at": [0, 0.235, 0],     "size": 0.20}          the helmet
@@ -106,7 +106,8 @@ One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`.
 - `size`: how wide the body is there from left to right, without ears; on a hat or collar the width of the opening; on a tool the thickness of the grip. What is worn is made to fit by these two numbers, what is held in a mouth or hand keeps its real size.
 - `up` and `front`: leave them out when they are +Y and +Z, else directions square to each other: the head of a dog that looks down, a fist that holds a staff at a slant (`up` runs along the staff).
 - Shirts, trousers, dresses and shoes have none: they would have to follow the body. An animal in a suit is a model of its own.
-- `python tools/spot.py <type folder> .6 1` prints how wide the model is at each height, from its pictures.
+- `python tools/spot.py <type folder> .6 1` prints how wide the model is at each height, from its pictures. The pictures are not in git: build the candidate first if they are missing.
+- A redone model has another shape: measure its spots again, and never leave them out if the old one had them. Added to a piece that exists, they go in `meta.json` and in the promoted candidate's own tags, or the next promote drops them.
 
 **Doors and windows** bring their own hole. `mount` is `opening`, and `cut` is what the game takes out of the wall, right through, however thick it is:
 
