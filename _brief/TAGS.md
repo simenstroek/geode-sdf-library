@@ -55,7 +55,7 @@ In the candidate file `candidates/cNN.json`, beside `about` and `layers`:
 | `contents` | if hidden | Material inside a closed thing that cannot be seen: `gunpowder` in a powder keg, `helium` in a balloon, `oil` in a lamp. A liquid you would see (an open pot, a glass bottle) is a socket instead, never both. Unknown or empty: leave it out |
 | `sockets` | if it has any | Where a flame, liquid or gas goes, and where walls and corner posts meet (see below) |
 | `cut` | with mount `opening` | The hole a door or window makes in the wall it is placed in (see below) |
-| `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5` |
+| `scale` | if not life size | How many times life size it is modelled. A 12 cm oil lamp built 60 cm long: `5`. **Old pieces only: everything new, in every pack, is built at life size without `scale` (user, 25 Dec 2026). The enlarged ones in the library stay as they are** |
 | `parts` | if it moves | Per moving part: its `layers`, the `joint` (`hinge`, `spin`, `slide`, `ball`, `loose`), and unless `loose` a `pivot` point and `axis` direction in the asset's own metres (`ball` turns every way: a pivot, no axis). A part carried by another moving part says so with `on`: the wheel on a safe's door is `"on": "door"`, a crane's hook is on its arm and the arm on its turning base, each panel of a folding screen is on the one before. Without `on` it sits on the body. `loose` is what lifts off and belongs to this one thing: a lid, a cork (see section 0) |
 
 Per layer:

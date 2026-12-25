@@ -9,7 +9,8 @@ wait $tags || { echo "TAG SELF-CHECK FAILED"; cat $T/tags.txt; exit 1; }
 cat $T/tags.txt
 ok=$(cat $T/ok_* 2>/dev/null || true); [ -n "$ok" ] || { echo "nothing promoted"; exit 1; }
 cults=$(echo "$ok" | cut -d/ -f1 | sort -u)
-pids=""; for c in $cults; do python tools/contact_sheets.py $c & pids="$pids $!"; done
+pids=""; for c in $cults; do [ -f contact_sheets/$c.png ] || [ ! -f $c/types.json ] || case $c in everyday|food|vehicles) continue;; esac   # hundreds of pieces: a sheet of these would swell the repo at every landing
+  python tools/contact_sheets.py $c & pids="$pids $!"; done
 for p in $pids; do wait $p; done
 python - $ok <<'P'
 import pathlib, re, sys   # a promoted piece is no longer waiting for its redo (_brief/REDO.md)
@@ -17,7 +18,7 @@ for d in sys.argv[1:]:
     q = pathlib.Path(d, "type.json"); s = q.read_text(encoding="utf-8"); n = re.sub(r',\s*"redo": "[^"]*"', "", s)
     if n != s: q.write_text(n, encoding="utf-8", newline="\n")
 P
-git add $ok tools _brief vocab.json AGENTS.md README.md; for c in $cults; do git add contact_sheets/$c.png; done
+git add $ok tools _brief vocab.json AGENTS.md README.md; for c in $cults; do [ ! -f contact_sheets/$c.png ] || git add contact_sheets/$c.png; done
 git commit -q -m "$msg
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"

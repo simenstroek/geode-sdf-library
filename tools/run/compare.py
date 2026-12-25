@@ -17,7 +17,7 @@ def main(out, *dirs):
         if ref.exists(): im.paste(Image.open(ref).resize((S, S)), (0, Y+28))
         for x, c in enumerate(cs, 1):
             p = Image.open(c).convert("RGB"); w = p.width//4; X = x*(S+6)
-            g.text((X+6, Y+4), c.name[:3]+(" (now in the library)" if c.name[:3] == json.loads((c.parents[1] / "meta.json").read_text(encoding="utf-8")).get("candidate", "c01") else " new"), fill="white", font=font)
+            g.text((X+6, Y+4), c.name[:3]+(" (now in the library)" if c.name[:3] == json.loads((c.parents[1] / "meta.json").read_text(encoding="utf-8")).get("candidate", "c01") else " (earlier)" if c.name[:3] < json.loads((c.parents[1] / "meta.json").read_text(encoding="utf-8")).get("candidate", "c01") else " new"), fill="white", font=font)
             im.paste(p.crop((0, 0, w, p.height)).resize((S, S), Image.LANCZOS), (X, Y+28)); im.paste(p.crop((w, 0, 2*w, p.height)).resize((S//4, S//4), Image.LANCZOS), (X+S-S//4, Y+28))
     im.save(out)
 
