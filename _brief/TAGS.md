@@ -68,7 +68,7 @@ The layer name is for people, `material` is what counts: a `Tile` layer of woode
 
 Leave out every key that does not apply. No empty lists.
 
-**Sockets.** A named place on the asset where something else goes. Two kinds so far: effects (flames, liquids, gases) and wall joints. Others (wheels, pipes, mounts) are still being designed, so do not invent them.
+**Sockets.** A named place on the asset where something else goes. Three kinds so far: effects (flames, liquids, gases), wall joints, and what is worn or held. Others (wheels, pipes, mounts) are still being designed, so do not invent them.
 
     "sockets": {
      "flame": {"for": "fire", "at": [0, 0.62, 0], "size": 0.05},
@@ -95,6 +95,18 @@ One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`.
 - End a wall flush and square at that point, over its full thickness. Never mitre it: it also has to work in a straight row.
 - Two square ends leave a notch on the outside of a corner. **The game puts a post there by itself**: the piece named under `corner_posts` for that pack in `vocab.json`. The player can swap or remove it. So a pack with walls needs at least one post: as high as the walls or a little higher, and wide enough to hide the notch (for walls .5 thick, about .85 square). The manager enters it in `vocab.json`; a pack without one uses fantasy's.
 - A wall that ends against the side of another needs nothing. Fences, roofs and floors have no sockets yet.
+
+**Worn and held** (trial since 25 Dec 2026, ten pieces; do not add these to others until this line is gone). The body has a socket that `takes`, the hat or tool one that `fits` the same spot. The game lays one on the other, so a goose with a helmet needs no model of its own.
+
+    "head": {"takes": "head", "at": [0, 0.775, 0.178], "size": 0.11}          the goose
+    "worn": {"fits":  "head", "at": [0, 0.235, 0],     "size": 0.20}          the helmet
+
+- Spots: `head`, `face`, `neck`, `back`, `mouth`, `hand` (`vocab.json` says where each is). A person has `hand_left` and `hand_right`, both `"takes": "hand"`. Animals get no `hand` unless they hold things, like a monkey.
+- `at`: on the body the place itself; on a hat the middle of its opening, at the height that sits above the eyes; on a tool the middle of the grip; on a saddle or bag where it touches.
+- `size`: how wide the body is there from left to right, without ears; on a hat or collar the width of the opening; on a tool the thickness of the grip. What is worn is made to fit by these two numbers, what is held in a mouth or hand keeps its real size.
+- `up` and `front`: leave them out when they are +Y and +Z, else directions square to each other: the head of a dog that looks down, a fist that holds a staff at a slant (`up` runs along the staff).
+- Shirts, trousers, dresses and shoes have none: they would have to follow the body. An animal in a suit is a model of its own.
+- `python tools/spot.py <type folder> .6 1` prints how wide the model is at each height, from its pictures.
 
 **Doors and windows** bring their own hole. `mount` is `opening`, and `cut` is what the game takes out of the wall, right through, however thick it is:
 
