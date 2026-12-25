@@ -22,13 +22,16 @@ AN = "everyday/props/animals/"
 FUR = lambda m="skin": {"material": m, "hollow": True}
 
 
+def first(k):
+    """The first colour of a list of shapes: the flat foot keeps the colour of its layer."""
+    return next(c for x in k for c in [x["color"] if "color" in x else first(x["children"])])
 def out(d, about, is_, aka, setting, layers, mats, size=1, floor=(), head=None, cand="c02", **more):
     """layers: [(name, shapes, roughness)], drawn at 1/size of life. The layers in `floor` are cut flat at y 0. The piece is built once, measured, and centred on x and z.
     head: (point, width[, front]) in the drawing's own units."""
     def make(at):
         Ls = []
         for n, k, r in layers:
-            if n in floor: k = [grp(n, k), box("ground", [0, -5, 0], [30, 10, 30], "#8a8078", mode="sub")]
+            if n in floor: k = [grp(n, k), box("ground", [0, -5, 0], [30, 10, 30], first(k), mode="sub")]
             Ls.append(L(n, [grp(n, [grp(n, k, at=R(at))], size=size)], r))
         return Ls
     with tempfile.TemporaryDirectory() as td:

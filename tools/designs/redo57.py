@@ -33,14 +33,14 @@ def raincoat():
     flap_line = [G.line(f"flap_line{i}", fr, [(x, .02), (x, 1.6), (x, 3.2), (x, 4.8), (x, 6.35)], .024, YD, .004, .012, 5, mode="sub") for i, x in enumerate((-.42, .54))]
     pk = []
     for sg in (1, -1):
-        h = half(sg); x = sg*1.55; r_ = sg*3
-        pk += [over_(f"Pocket{sg}", h, [box("p", [x, 2.02, 1.6], [1.42, 1.66, 3.2], Y, round=.14, rotate=[0, 0, r_])], .085, Y, .035), over_(f"Pocket_flap{sg}", h, [{**poly("pf", [(-.80, .30), (.80, .30), (.80, -.20), (.66, -.36), (-.66, -.36), (-.80, -.20)], 0, 3, YL)} | {"at": [x+sg*.0, 2.82, 0], "rotate": [0, 0, r_]}], .185, YL, .045)]
+        h = half(sg); x = sg*1.72; r_ = sg*3
+        pk += [over_(f"Pocket{sg}", h, [box("p", [x, 2.02, 1.6], [1.32, 1.66, 3.2], Y, round=.14, rotate=[0, 0, r_])], .085, Y, .035), over_(f"Pocket_flap{sg}", h, [{**poly("pf", [(-.74, .30), (.74, .30), (.74, -.20), (.62, -.36), (-.62, -.36), (-.74, -.20)], 0, 3, YL)} | {"at": [x+sg*.0, 2.82, 0], "rotate": [0, 0, r_]}], .185, YL, .045)]
         H = Cloth(bigger(h, .085)); K = Cloth(bigger(h, .185)); q = lambda px, py: (x+px-py*math.radians(r_), 2.0+py+px*math.radians(r_))
-        pk += [H.line(f"pocket_line{sg}", fr, [q(-.62, .55), q(-.62, -.60), q(-.52, -.74), q(.52, -.74), q(.62, -.60), q(.62, .55)], .024, YD, .001, .01, 6, mode="sub"), K.line(f"flap_line{sg}", fr, [q(-.70, .98), q(-.70, .64), q(-.60, .56), q(.60, .56), q(.70, .64), q(.70, .98)], .024, YD, .001, .01, 6, mode="sub")]
+        pk += [H.line(f"pocket_line{sg}", fr, [q(-.57, .55), q(-.57, -.60), q(-.47, -.74), q(.47, -.74), q(.57, -.60), q(.57, .55)], .024, YD, .001, .01, 6, mode="sub"), K.line(f"flap_line{sg}", fr, [q(-.65, .98), q(-.65, .64), q(-.56, .56), q(.56, .56), q(.65, .64), q(.65, .98)], .024, YD, .001, .01, 6, mode="sub")]
     # back: a cape over the shoulder blades, a deep pleat under it
-    cape = over_("Back_cape", [x for x in trunk if x["name"].startswith("body")]+[torso[-1]], [grp("c", [zc("arc", 0, 9.8, 4.4, 4.55, Y, -2, 4), box("arms", [0, 7, -2], [4.30, 6, 4], Y, mode="intersect")])], .065, Y, .035)
+    cape = over_("Back_cape", [*torso, *sl], [zc("arc", 0, 9.8, 4.4, 4.55, Y, -2, 4)], .065, Y, .035)
     bs = [g("pleat", bk, [(0, 5.6), (0, 4), (0, 2.2), (0, .0)], .055)]
-    Q = Cloth(bigger([x for x in trunk if x["name"].startswith("body")]+[torso[-1]], .065)); bs.append(Q.line("cape_line", bk, [(x, 9.8-4.44*math.sqrt(1-(x/4.29)**2)) for x in np.linspace(-1.80, 1.80, 7)], .024, YD, .001, .01, 6, mode="sub"))
+    Q = Cloth(bigger([*torso, *sl], .065)); bs.append(Q.line("cape_line", bk, [(x, 9.8-4.44*math.sqrt(1-(x/4.29)**2)) for x in np.linspace(-2.1, 2.1, 7)], .024, YD, .001, .01, 6, mode="sub"))
     for sg in (1, -1): bs += [g(f"raglan_f{sg}", fr, [(sg*1.02, 7.75), (sg*1.45, 7.0), (sg*1.90, 6.2), (sg*2.10, 5.75)]), g(f"raglan_b{sg}", bk, [(sg*1.95, 6.3), (sg*2.05, 6.0), (sg*2.12, 5.75)])]
     bs += [box("hem_line", [0, .30, 0], [5.2, .010, 9], YD, mode="seam", blend=.018)]
     # cuffs: a turned band with a strap
@@ -48,7 +48,7 @@ def raincoat():
     for q, one, sg in zip("LR", sl, (1, -1)):
         T_ = TU[q]; b, d = T_.at(1)[:3], T_.dir(.95); cf.append(over_("Cuff"+q, [one], [rod("c", T_.at(.865)[:3], b+d*.8, 1.05, Y)], .060, Y, .035)); cf.append(over_("Cuff_strap"+q, [one], [grp("k", [rod("c", T_.at(.905)[:3], T_.at(.955)[:3], 1.05, YL), box("side", [b[0]+sg*.50, b[1]+.4, b[2]+1.0], [1.5, 3, 2], YL, mode="intersect")])], .120, YL, .03))
     ends = [rod("open"+q, TU[q].at(.985)[:3], TU[q].at(1)[:3]+TU[q].dir(1)*1.5, .90, CI, mode="sub", blend=.03) for q in "LR"]
-    vee = {**poly("vee", [(-.04, 6.25), (.12, 6.25), (.80, 8.6), (-.72, 8.6)], -.02, 4, CI), "mode": "sub", "blend": .035}; nb = zc("neck_back", 0, T0+.55, .80, .62, CI, -1.98, 4, mode="sub", blend=.03)
+    vee = {**poly("vee", [(-.04, 6.25), (.12, 6.25), (1.04, 7.95), (1.04, 9), (-.96, 9), (-.96, 7.95)], -.02, 4, CI), "mode": "sub", "blend": .035}; nb = zc("neck_back", 0, T0+.55, .80, .62, CI, -1.98, 4, mode="sub", blend=.03)
     # hood: a sack that hangs from the neck down the back, its edge runs round to the front
     H0 = [spl("cowl", [(-.20, 6.28, .60, .11), (-.52, 6.85, .60, .17), (-.90, 7.45, .56, .24), (-1.20, 7.98, .28, .33), (-1.20, 8.20, -.35, .42), (-.70, 8.22, -.86, .48), (0, 8.20, -1.02, .50), (.70, 8.22, -.86, .48), (1.20, 8.20, -.35, .42), (1.22, 7.98, .28, .33), (.94, 7.45, .56, .24), (.58, 6.85, .60, .17), (.28, 6.28, .60, .11)], Y), ball("sack", [0, 7.55, -1.00], [2.75, 2.30, 1.55], Y, blend=.35), ball("tip", [.05, 6.72, -1.10], [1.45, 1.30, .95], Y, blend=.45)]
     HF = Cloth(H0); hf = folds(HF, Y, [("h1", bk, [(-1.15, 8.0), (-.55, 7.35), (.05, 7.18), (.62, 7.38), (1.18, 8.0)], .15), ("h2", bk, [(-.95, 7.35), (-.40, 6.86), (.10, 6.76), (.55, 6.92), (.95, 7.40)], .14)], .66)
@@ -62,7 +62,7 @@ def raincoat():
         o, e = G.frame(fr, (.06, y), .15); M = rot(e)@rot([0, 0, 90+tl]); tog.append(grp(f"toggle{i}", [lathe("barrel", [0, 0, 0], [[.045, -.40], [.085, -.36], [.118, -.20], [.122, -.09], [.090, -.045], [.090, .045], [.122, .09], [.118, .20], [.085, .36], [.045, .40]], WT)], at=o, rotate=euler(M)))
         L_ = lambda pts, li: [(*p, .040) for p in G.at(fr, pts, li)[0]]
         cord += [spl(f"loop{i}", L_([(-.58, y+.07), (-.34, y+.09), (-.08, y+.12), (.10, y+.09), (.14, y), (.10, y-.09), (-.08, y-.12), (-.34, y-.09), (-.58, y-.07)], [.03, .04, .055, .06, .06, .06, .055, .04, .03]), CO), spl(f"tie{i}", L_([(.66, y), (.40, y+.01), (.20, y), (.06, y)], [.03, .035, .045, .10]), CO), spl(f"wrap{i}", [(*(V(o)+M@V(.105*math.sin(w), 0, .105*math.cos(w))), .034) for w in np.linspace(0, 2*math.pi, 7)], CO)]
-        patch += [box(f"p{i}{sg}", [sg*.80+.04, y, 2], [.42, .40, 4], YL, round=.10) for sg in (1, -1)]
+        patch += [box(f"p{i}{sg}", [sg*.77+.04, y, 2], [.36, .40, 4], YL, round=.10) for sg in (1, -1)]
     pa = over_("Patches", near(trunk, "body0", "body1", "body2", "wave1", "wave0"), patch, .165, YL, .035)
     wood, steel = hanger(T0-.10, 2.0, .60)
     coat = grp("Coat", [grp("cloth", full), flap, *flap_line, *pk, cape, *bs, *cf, pa, hollow, *ends, vee, nb, cutbox("hem_cut", Y, 0, blend=.03)])
@@ -88,9 +88,11 @@ def overalls():
     # turned-up legs: a second cloth, wider at its upper edge, the pale wrong side out
     turn = []
     for q in "LR":
-        x, _, z, _ = TU[q].at(.97); b = P[q][-1]; turn.append(grp("Turn_up"+q, [S("cylinder", "o", [b[0]*.995, .42, b[2]*.93-.0], [2*1.005, .84, 2*1.005], "#a9bccd", round=.09), S("cylinder", "gap", [b[0]*.995, 1.15, b[2]*.93], [2*.935, .8, 2*.935], DD, mode="sub"), S("cylinder", "bore", [b[0]*.995, .3, b[2]*.93], [2*.77, 3, 2*.77], IN, mode="sub"), S("cylinder", "thread", [b[0]*.995, .14, b[2]*.93], [4, .012, 4], "#6f89a3", mode="seam", blend=.022), box("seam", [b[0]*.995+(2 if q == "L" else -2), .42, b[2]*.93], [4, 3, .012], "#6f89a3", mode="seam", blend=.022)]))
+        b, sg = P[q][-1], 1 if q == "L" else -1; TP, TS = "#8ea6bf", "#5f7b99"; c0 = [b[0]*.995, 0, b[2]*.93]; ly = lambda y, h: box("l", [0, y, 0], [4, h, 4], TS)
+        turn.append(grp("Turn_up"+q, [grp("roll", [lathe("o", [0, 0, 0], [[.90, -.2], [.925, .02], [.950, .12], [.985, .45], [.995, .78], [.980, .86], [.94, .89]], TP), lathe("gap", [0, 0, 0], [[.885, .52], [.905, .7], [.945, .895], [.95, 1.4]], TS, mode="sub"), ball("dent", [.55*sg, .55, 1.12], [.85, .70, .42], TP, mode="sub", blend=.10), ball("dent2", [-.75*sg, .35, -1.0], [.8, .6, .45], TP, mode="sub", blend=.10),
+            cyl("bore", [0, .3, 0], .765, 3, TS, mode="sub"), {**ly(.16, .010), "mode": "seam", "blend": .022}, box("seam", [2*sg, .42, 0], [4, 3, .012], TS, mode="seam", blend=.022)], rotate=[2*sg, 0, 2.2*sg]), box("floor", [0, -2, 0], [9, 4, 9], TP, mode="sub")], at=c0))
     # bib and back rise out of the waist: a taller body of which only the front and a dipping back are kept
-    up = ovals("up", [(9.0, 1.72, 1.03, .0), (9.9, 1.66, 1.00, .04), (11.0, 1.60, .92, .10), (12.6, 1.55, .84, .12)], D, .45); UF = Cloth(up)
+    up = ovals("up", [(9.0, 1.78, 1.07, .0), (9.9, 1.71, 1.03, .03), (11.0, 1.60, .92, .10), (12.6, 1.55, .84, .12)], D, .45); UF = Cloth(up)
     bib_pts = [(-1.62, 9.2), (1.62, 9.2), (1.50, 9.9), (1.18, 10.7), (1.02, 11.3), (.98, 12.02), (-.98, 12.02), (-1.02, 11.3), (-1.18, 10.7), (-1.50, 9.9)]
     def panel(e, c, z0=.0): # outline with hollowed armholes: a block minus two rounds
         return grp("p", [box("b", [0, 10.4-e/2, 2+z0], [2*(1.72), 3.24-e, 4], c), grp("arm", [zc("a", 2.62+e*0, 12.02, 1.62+e, 2.40+e, c, 2, 6)], mode="sub", **m_)])
@@ -101,15 +103,15 @@ def overalls():
     hemb = over_("Bib_hem", up, [box("h", [0, 11.86, 2], [2.04, .34, 4], DL)], .050, DL, .03); hemb["children"].append(inn)
     U1 = Cloth(bigger(up, .050)); UT = Cloth([*up, *bibf])
     band = over_("Waistband", hip, [box("b", [0, top-.20, 0], [9, .44, 9], DL)], .070, DL, .045); Bn = Cloth(bigger(hip, .070)); Bh = Cloth(hip)
-    pocket = over_("Bib_pocket", up, [box("p", [0, 10.85, 2], [1.22, 1.12, 4], D, round=.10)], .060, D, .03); pflap = over_("Bib_pocket_hem", up, [box("p", [0, 11.32, 2], [1.26, .20, 4], DL)], .085, DL, .03); Pk = Cloth(bigger(up, .060))
+    pocket = over_("Bib_pocket", up, [box("p", [0, 10.85, 2], [1.22, 1.12, 4], D, round=.10)], .060, D, .03); pflap = over_("Bib_pocket_hem", up, [box("p", [0, 11.32, 2], [1.26, .20, 4], DL)], .085, DL, .03); Pk = Cloth(bigger(up, .060)); [x["children"].append(inn) for x in (pocket, pflap)]
     g = lambda n, v, p, w=.028, m=6, Q=F: Q.line(n, v, p, w, DD, .004, .015, m, mode="sub")
     s_ = [g("fly", fr, [(0, 9.3), (0, 8.7), (0, 8.0), (0, 7.36)], .034), g("seat_seam", bk, [(0, 9.3), (0, 8.7), (0, 8.0), (0, 7.3)])]; th = [thread(F, f"fly_thread{i}", fr, [(.40-x, 9.28), (.405-x, 8.8), (.38-x*.9, 8.35), (.27-x*.6, 8.02+x*.4), (.05, 7.86+x*.7)], TH) for i, x in enumerate((0, .07))]
     bt = [thread(Pk, "pocket_thread", fr, [(-.55, 11.18), (-.55, 10.42), (-.50, 10.36), (.50, 10.36), (.55, 10.42), (.55, 11.18)], TH, m=5), thread(Pk, "pocket_mid", fr, [(.24, 11.18), (.24, 10.8), (.24, 10.38)], TH), thread(U1, "hem_thread", fr, [(-.96, 11.75), (0, 11.75), (.96, 11.75)], TH, m=6), thread(U1, "hem_thread2", fr, [(-.96, 11.96), (0, 11.96), (.96, 11.96)], TH, m=6)]
-    edge = lambda e: [(2.62-(1.62+e)*math.cos(a), 12.02-(2.40+e)*math.sin(a)) for a in np.radians((13, 26, 40, 54, 68, 78))]
+    edge = lambda e: [(2.62-(1.62+e)*math.cos(a), 12.02-(2.40+e)*math.sin(a)) for a in np.radians((13, 22, 32, 42, 50))]
     for sg in (1, -1):
         q = "L" if sg > 0 else "R"; z = lambda u: TU[q].at(u)[2]; sd = rt if sg > 0 else lt
         bt.append(thread(UT, f"bib_edge{sg}", fr, [(sg*x, y) for x, y in edge(.075)][:5], TH, m=4))
-        bt.append(thread(UF, f"back_edge{sg}", bk, [(sg*(2.40-1.925*math.cos(a)), 10.75-1.295*math.sin(a)) for a in np.radians((8, 25, 42, 60))], TH, m=4))
+        bt.append(thread(UF, f"back_edge{sg}", bk, [(sg*(2.40-1.925*math.cos(a)), 10.75-1.295*math.sin(a)) for a in np.radians((8, 24, 40, 56))], TH, m=4))
         s_ += [g(f"side_seam{sg}", sd, [(-.06, 9.3), (-.08, 8.4), (z(.22)-.04, 6.8), (z(.5)-.02, 4.6), (z(.75)-.02, 2.6), (z(.95)-.02, .85)]), F.line(f"pocket_mouth{sg}", fr, [(sg*.92, 9.32), (sg*1.02, 9.0), (sg*1.26, 8.70), (sg*1.56, 8.54), (sg*1.84, 8.50)], .060, DD, .016, .02, 5, mode="sub")]
         th += [thread(F, f"pocket_thread{sg}{i}", fr, [(sg*(.82-o), 9.32), (sg*(.92-o), 8.94-o*.4), (sg*(1.20-o*.7), 8.60-o), (sg*(1.54-o*.2), 8.435-o), (sg*1.84, 8.395-o)], TH) for i, o in enumerate((0, .065))]
         v = lambda z_, y: ((0, y, z_), (sg, 0, 0)); s_.append(g(f"inseam{sg}", v, [(z(.36)+.02, 6.1), (z(.55)+.02, 4.3), (z(.75)+.02, 2.5), (z(.95)+.02, .85)]))
@@ -147,7 +149,7 @@ def overalls():
 
 # ================================================================ vest (decimetres)
 def vest():
-    C, CD, CL2, S_, SD, SL, BR, BD = "#4d7a55", "#2c4a34", "#5b8c63", "#8a9a6e", "#5b6848", "#9dad80", "#c9a24f", "#7d6128"; T0 = 5.95; HM = 1.02
+    C, CD, CL2, S_, SD, SL, BR, BD = "#4d7a55", "#2c4a34", "#5b8c63", "#b3ab8d", "#746c52", "#c6bf9f", "#c9a24f", "#7d6128"; T0 = 5.95; HM = 1.02
     rows = [(-.6, 2.20, .66, .02), (1.0, 2.14, .68, .02), (2.5, 1.98, .66, .03), (4.0, 2.22, .74, .04), (5.0, 2.06, .62, .0)]
     sh = [(0, T0+.06, -.02, .37), (.85, T0-.04, -.02, .38), (1.45, T0-.24, -.02, .38), (1.95, T0-.55, -.02, .38)]
     torso = [*flat("body", rows, C), spl("shoulder", sh, C, .28, **m_), ball("chest", [1.0, 4.0, .40], [1.7, 1.9, .85], C, blend=.35, **m_)]; F0 = Cloth(torso)
@@ -155,34 +157,34 @@ def vest():
     ff = folds(F0, C, [("p1", fr, [(.40, 2.78), (1.0, 2.98), (1.75, 3.35)], .12), ("p2", fr, [(-.42, 2.74), (-1.0, 2.90), (-1.75, 3.22)], .12), ("p3", fr, [(.45, 1.72), (1.1, 1.52), (1.8, 1.45)], .11), ("p4", fr, [(-.45, 1.68), (-1.1, 1.46), (-1.8, 1.36)], .11), ("s1", fr, [(1.35, 5.3), (1.18, 4.7), (.95, 4.1)], .13), ("s2", fr, [(-1.35, 5.3), (-1.20, 4.65), (-1.02, 3.95)], .13)], .74)
     bf = folds(F0, S_, [("g1", bk, [(.32, 2.52), (.70, 3.05), (.88, 3.75)], .13), ("g2", bk, [(-.32, 2.52), (-.66, 3.10), (-.92, 3.85)], .13), ("g3", bk, [(.30, 2.10), (.66, 1.62), (.80, 1.05)], .12), ("g4", bk, [(-.30, 2.10), (-.62, 1.66), (-.84, 1.10)], .12), ("g5", bk, [(.10, 2.55), (.14, 3.2), (.05, 4.0)], .11), ("g6", bk, [(1.75, 4.2), (1.2, 4.35), (.6, 4.7)], .12), ("g7", bk, [(-1.75, 4.1), (-1.2, 4.3), (-.6, 4.7)], .12)], .70)
     front = [*torso, *ff]; F = Cloth(front); back = [*bigger(torso, -.045, S_), *bigger(bf, -.02, S_)]; Bk = Cloth(back)
-    arm = lambda e, c: grp("armholes", [zc("a", 2.62, 4.42, .86+e, 1.12+e, c), zc("b", 2.52, 5.10, .82+e, 1.10+e, c, blend=.12)], mode="sub", blend=.03, **m_)
+    arm = lambda e, c: grp("armholes", [zc("a", 2.62, 4.42, .86+e, 1.12+e, c), zc("b", 2.54, 5.30, .84+e, 1.60+e, c, blend=.12)], mode="sub", blend=.03, **m_)
     vee = lambda e, c: {**poly("vee", [(-.04-e, 3.28-e), (.08+e, 3.28-e), (.60+e, 4.55), (.86+e, 7.2), (-.86-e, 7.2), (-.56-e, 4.55)], -.10, 4, c), "mode": "sub", "blend": .03}
     neck = lambda e, c: zc("neck_back", 0, T0+.52, .86+e, .66+e, c, -2.0, 4.2, mode="sub", blend=.03)
-    def hem(e, c, z1=4): return grp("hem", [grp("side", [{**poly("s", [(.60, -.0+e), (2.6, .98+e+.06), (4, 1.0+e), (4, -3), (.60, -3)], -.10, z1, c)}, {**poly("mid", [(-.4, .86+e), (0, .86+e), (.60, .0+e), (.60, -3), (-.4, -3)], -.10, z1, c)}], **m_), box("back", [0, HM+e-2, -2], [9, 4, 4.1], c)], mode="sub", blend=.02)
+    def hem(e, c, z1=4): return grp("hem", [grp("side", [{**poly("s", [(.60, .0+e), (2.02, HM+e), (4, HM+e), (4, -3), (.60, -3)], -.10, z1, c)}, {**poly("mid", [(-.4, .86+e), (0, .86+e), (.60, .0+e), (.60, -3), (-.4, -3)], -.10, z1, c)}], **m_), box("low", [0, e+.004-2, 2], [9, 4, 4.2], c), box("back", [0, HM+e-2, -2], [9, 4, 4.1], c)], mode="sub", blend=.02)
     g = lambda n, v, p, w=.024, m=5, Q=F, c=CD: Q.line(n, v, p, w, c, .003, .012, m, mode="sub")
     wool = [grp("cloth", front), g("front_edge", fr, [(-.20, 3.34), (-.20, 2.6), (-.20, 1.8), (-.20, 1.1), (-.22, .62)], .042)]
     for sg in (1, -1):
         wool += [g(f"dart{sg}", fr, [(sg*1.12, 3.75), (sg*1.14, 3.2), (sg*1.16, 2.62)], .026), g(f"dart_low{sg}", fr, [(sg*1.16, 2.0), (sg*1.16, 1.4), (sg*1.15, .5)], .026),
                  g(f"vee_line{sg}", fr, [(sg*.17+(0 if sg > 0 else -.02), 3.32), (sg*.44, 3.92), (sg*.69, 4.54), (sg*.82, 5.2), (sg*.92, 5.75)], .018), g(f"arm_line{sg}", fr, [(sg*(2.62-.965*math.cos(a)), 4.42-1.225*math.sin(a)) for a in np.radians((-25, 0, 20, 38, 50))], .018),
-                 g(f"hem_line{sg}", fr, [(sg*.62, .125), (sg*1.3, .455), (sg*2.0, .80)], .018)]
+                 g(f"hem_line{sg}", fr, [(sg*.62, .125), (sg*1.2, .54), (sg*1.75, .95)], .018)]
         r_ = sg*8; x, y = sg*1.16, 2.18; wool += [over_(f"Welt{sg}", near(torso, "body0", "body2" if sg > 0 else "body1", "body4" if sg > 0 else "body3"), [box("w", [x, y, 1.6], [1.10, .25, 3.2], CL2, round=.12, rotate=[0, 0, r_])], .060, CL2, .03)]
         k = math.tan(math.radians(r_)); wool.append(g(f"slit{sg}", fr, [(x-.52, y+.155-.52*k), (x, y+.155), (x+.52, y+.155+.52*k)], .040))
     keep = lambda n, z, c, **k: box(n, [0, 3, z], [9, 9.4, 8], c, mode="intersect", **k)
-    fronts = grp("Fronts", [*wool, keep("front_half", 3.86, C, blend=.03), {**grp("inside", bigger(core(torso), -.085, SD)), "mode": "sub"}, vee(0, C), arm(0, C), hem(0, C)])
+    fronts = grp("Fronts", [*wool, keep("front_half", 3.86, C, blend=.03), {**grp("inside", bigger(torso, -.085, SD)), "mode": "sub"}, vee(0, C), neck(-.02, C), arm(0, C), hem(0, C)])
     bl = lambda n, v, p, w=.024: g(n, v, p, w, 6, Bk, SD)
     strap = [over_("Buckle_strap", near(back, "body0", "body1", "body2", "body3", "body4"), [box("l", [0, 2.30, -2], [2.60, .34, 4], SL, round=.0)], .062, SL, .03)]
     Sk = Cloth(bigger(near(back, "body0", "body1", "body2", "body3", "body4"), .062))
     strap += [Sk.line(f"strap_line{i}", bk, [(-1.24, 2.30+d), (0, 2.30+d), (1.24, 2.30+d)], .014, SD, .002, .008, 6, mode="sub") for i, d in enumerate((.115, -.115))]
     lining = grp("Back_and_lining", [grp("cloth", back), bl("back_seam", bk, [(0, 5.4), (0, 4.4), (0, 3.4), (0, 2.6)]), bl("back_seam2", bk, [(0, 2.05), (0, 1.6), (0, 1.0)]), *[bl(f"back_dart{sg}{i}", bk, [(sg*1.05, a), (sg*1.03, (a+b)/2), (sg*1.05, b)]) for sg in (1, -1) for i, (a, b) in enumerate(((3.9, 2.55), (2.05, 1.0)))], *[bl(f"arm_back{sg}", bk, [(sg*(2.62-.965*math.cos(a)), 4.42-1.225*math.sin(a)) for a in np.radians((-25, 0, 20, 38, 50))], .018) for sg in (1, -1)], bl("hem_back", bk, [(-1.9, HM+.14), (0, HM+.14), (1.9, HM+.14)], .018), *strap,
-                 {**grp("inside", bigger(core(torso), -.135, SL)), "mode": "sub"}, vee(.03, SL), neck(0, S_), arm(.012, S_), hem(.03, SL)])
+                 {**grp("inside", bigger(torso, -.135, SL)), "mode": "sub"}, vee(.03, SL), neck(0, S_), arm(.012, S_), hem(.03, SL)])
     # strap: its loose end runs through a small brass buckle
-    o, e = Sk.frame(bk, (.10, 2.30), .03); buckle = grp("Buckle", [box("frame", [0, 0, 0], [.42, .52, .085], BR, round=.30), box("hole", [0, 0, 0], [.27, .36, 1], BD, mode="sub", round=.1), rod("bar", (0, -.2, 0), (0, .2, 0), .035, BR), rod("prong", (0, 0, .035), (.20, 0, .055), .028, BR, round=.6)], at=o, rotate=e)
+    o, e = Sk.frame(bk, (.10, 2.30), .03); buckle = grp("Buckle", [box("frame", [0, 0, 0], [.42, .52, .085], BR, round=.30), box("hole", [0, 0, 0], [.27, .36, 1], BD, mode="sub", round=.1), rod("prong", (-.18, 0, .045), (.20, 0, .065), .030, BR, round=.6)], at=o, rotate=e)
     tail = over_("Strap_end", near(back, "body0", "body1", "body2"), [box("t", [-.42, 2.27, -2], [1.02, .25, 4], S_, round=.05, rotate=[0, 0, 2])], .105, S_, .02)
     tail["children"].append({**grp("under", bigger(near(torso, "body0", "body1", "body2"), -.03, S_)), "mode": "sub"})
     bts, bth = [], []
     for i, y in enumerate((3.02, 2.52, 2.02, 1.52, 1.02)):
         o, e = F.frame(fr, (-.0, y), .035); a, b = btn(f"button{i}", o, e, .115, BR, CD); bts.append(a); bth.append(b)
-    wood, steel = hanger(T0-.05, 2.02, .62)
+    wood, steel = hanger(T0-.05, 1.95, .62)
     save(CL+"vest", "c02", "Green wool waistcoat on a wooden hanger, drawn in decimetres. Mass: a flat hanging body with a waist and a fuller chest; its front half is wool, its back and lining a satin body a little smaller inside it, so the wool ends in a real edge along the shoulders and sides. Cut: hollow, V neck, deep armholes, two points at the front hem, lap of the front, darts, centre seam. Laid on: two slanted welts over open slits, a strap across the back that runs through a brass buckle and gathers the satin. Added: five brass buttons.",
          T("vest", ["waistcoat", "gilet"], {"Wool": {"material": "wool", "hollow": True}, "Silk_back": {"material": "silk", "hollow": True}, "Brass": "brass", "Wood": "wood", "Steel": "steel"}, mount="wall", setting=["home", "bedroom"]),
          [L("Wool", U("Fronts", [fronts, *bth]), .95), L("Silk_back", U("Back", [lining, tail]), .35), L("Brass", U("Buttons", [*bts, buckle]), .35, 1), L("Wood", U("Hanger", [wood]), .55), L("Steel", U("Hook", [steel]), .3, 1)])
@@ -191,18 +193,18 @@ def vest():
 # ================================================================ apron (decimetres)
 def apron():
     C, CD, CL2, CI, W = "#c23a36", "#84211f", "#cf4a44", "#a8302d", "#f6f1e6"; t = .11
-    rows = [(-.9, 4.3, 1.55, -.95), (2.5, 4.1, 1.50, -.98), (4.9, 3.75, 1.38, -.98), (6.6, 3.5, 1.32, -.96), (9.2, 3.2, 1.25, -.98)]
-    form = ovals("form", rows, C); F0 = Cloth(form)
+    rows = [(-.9, 3.55, 1.55, -.95), (2.5, 3.45, 1.50, -.98), (4.9, 3.25, 1.38, -.98), (6.6, 3.05, 1.32, -.96), (9.2, 2.85, 1.25, -.98)]
+    form = flat("form", rows, C); F0 = Cloth(form)
     wv = waves(F0, C, ((fr, -2.25, 4.7, .44, -.10, .44), (fr, -1.05, 3.6, .38, -.10, .56), (fr, .25, 2.6, .36, .05, .60), (fr, 1.20, 3.9, .40, .08, .52), (fr, 2.30, 4.6, .44, .12, .44)), -.6)
     ff = folds(F0, C, [("p1", fr, [(2.55, 4.95), (1.8, 5.02), (1.0, 5.35)], .15), ("p2", fr, [(-2.55, 4.95), (-1.85, 5.08), (-1.1, 5.50)], .15), ("p3", fr, [(2.5, 4.75), (1.7, 4.55), (.9, 4.62)], .13), ("p4", fr, [(-2.5, 4.72), (-1.7, 4.48), (-.8, 4.55)], .13), ("n1", fr, [(1.12, 8.0), (.90, 7.3), (.92, 6.6)], .13), ("n2", fr, [(-1.12, 8.0), (-.95, 7.2), (-1.0, 6.4)], .13), ("n3", fr, [(-.95, 7.95), (-.2, 7.66), (.6, 7.80)], .11)], .66)
     full = [*form, *wv, *ff]; F = Cloth(full); inner = {**grp("behind", bigger([*form, *wv], -t, CI)), "mode": "sub"}
-    side = lambda e, c: grp("sides", [box("skirt", [2.86-e+2, 2.4, 0], [4, 5.4+2*e, 9], c), zc("arm", 3.00, 8.10, 1.62+e, 3.02+e, c), box("over", [3.6-e, 9.0, 0], [4.4, 1.9, 9], c)], mode="sub", blend=.03, **m_)
+    side = lambda e, c: grp("sides", [box("skirt", [2.86-e+2, 2.4, 0], [4, 5.4+2*e, 9], c), box("beyond", [2.98-e+2, 7, 0], [4, 8, 9], c), zc("arm", 3.00, 8.10, 1.62+e, 3.02+e, c), box("over", [3.6-e, 9.0, 0], [4.4, 1.9, 9], c)], mode="sub", blend=.03, **m_)
     trim = lambda e, c: [side(e, c), box("top", [0, 8.10-e+2, 0], [9, 4, 9], c, mode="sub", blend=.03), box("hem", [0, e-2, 0], [9, 4, 9], c, mode="sub", blend=.03), box("rear", [0, 4, -2.90], [12, 12, 4], c, mode="sub")]
     dots = lambda n, base, rise, x0, y0, nx, ny, extra: grp(n, [zc("a", x0, y0, .150, .150, W, 2, 4, repeat=lin(nx, ny, 1, .92, .92, 0)), zc("b", x0+.46, y0+.46, .150, .150, W, 2, 4, repeat=lin(nx, ny, 1, .92, .92, 0)), {**grp("skin", bigger(base, rise, W)), "mode": "intersect", "blend": .010}, *extra])
     PX, PY, PW, PH = .0, 3.10, 3.30, 1.90; pbase = [*form, *wv]; plow = Cloth(bigger(pbase, .075))
     pbox = lambda e, c, **k: box("pocket_area", [PX, PY, 2], [PW+2*e, PH+2*e, 4], c, round=.10 if e <= 0 else 0, **k)
-    cloth_dots = dots("Dots", full, .014, 0, 3.95, 7, 10, [pbox(.10, W, mode="sub"), {**grp("behind", bigger([*form, *wv], -.05, W)), "mode": "sub"}, *trim(.10, W)])
-    pocket = over_("Pocket", pbase, [pbox(0, C)], .075, C, .035); pdots = dots("Pocket_dots", pbase, .089, 0, 2.92, 5, 3, [{**grp("behind", bigger(pbase, .04, W)), "mode": "sub"}, box("keep", [PX, PY-.16, 2], [PW-.20, PH-.42, 9], W, mode="intersect")])
+    cloth_dots = dots("Dots", full, .014, 0, 4.10, 7, 10, [pbox(.10, W, mode="sub"), {**grp("behind", bigger([*form, *wv], -.05, W)), "mode": "sub"}, *trim(.10, W)])
+    pocket = over_("Pocket", pbase, [pbox(0, C)], .075, C, .035); pdots = dots("Pocket_dots", pbase, .089, 0, 2.92, 5, 3, [{**grp("behind", bigger(pbase, .04, W)), "mode": "sub"}, box("keep", [PX, PY-.20, 2], [PW-.20, PH-.50, 9], W, mode="intersect")])
     phem = over_("Pocket_hem", pbase, [box("h", [PX, PY+PH/2-.13, 2], [PW+.04, .28, 4], CL2)], .110, CL2, .03)
     g = lambda n, p, w=.024, m=8, Q=F, l=.002: Q.line(n, fr, p, w, CD, l, .012, m, mode="sub")
     l_ = [g("hem_line", [(-2.7, .24), (0, .24), (2.7, .24)], .022, 24), g("top_line", [(-1.32, 7.78), (0, 7.78), (1.32, 7.78)], .022, 12), g("pocket_mouth", [(-1.62, PY+PH/2+.045), (0, PY+PH/2+.045), (1.62, PY+PH/2+.045)], .055, 16)]

@@ -207,16 +207,14 @@ def mummy():
                hands=dict(L=dict(at=(.200, 1.180, .470), fwd=(.05, .62, 1), palm=(-.05, -1, .62), pose="open"), R=dict(at=(-.270, 1.345, .400), fwd=(-.10, 1, .55), palm=(.10, -.50, 1), pose="open")), elbows=dict(L=(.7, -1, -.1), R=(-.9, -1, 0)))
     P.report(); big_hands(P, 1.12, dict(L=(.7, -1, -.1), R=(-.9, -1, 0))); k = P.k; g = np.random.default_rng(7); W, pc = P.J["waist"], P.pelvis_[0]
     # head: a plain skull under the bandages, big eyes in the gap
-    full, HF, z = adult_head(EB, "#3f7f86", EB, "m", nose=1.0, nose_w=1.2, wide=1.08, jaw=1.10, smile=1.0, lash=.9, look_=(0, .001)); skull = [x for x in full if x["name"] in ("cranium", "face", "jaw", "chin", "jaw_corner", "muzzle", "cheekbone")]
-    head = face(full, (1.50, 1.50), False, ("Ear", "nostril", "wing", "bridge", "tip", "brow_ridge")); FS = SDF(skull); B1 = [*recol(skull, C1), ball("nose", [0, .345, z(0, .345)+.010], [.105, .130, .110], C1, blend=.045), ball("ear", [.318, .450, -.030], [.050, .190, .130], C1, blend=.03, **m_)]
+    full, HF, z = adult_head(EB, "#3f7f86", "#a0705a", "m", nose=1.0, nose_w=1.2, wide=1.08, jaw=1.10, smile=2.6, lash=.9, look_=(0, .001)); skull = [x for x in full if x["name"] in ("cranium", "face", "jaw", "chin", "jaw_corner", "muzzle", "cheekbone")]
+    head = face(full, (1.50, 1.50), True, ("Ear", "nostril", "wing", "bridge", "tip", "brow_ridge")); FS = SDF(skull); B1 = [*recol(skull, C1), ball("nose", [0, .345, z(0, .345)+.010], [.105, .130, .110], C1, blend=.045), ball("ear", [.318, .450, -.030], [.050, .190, .130], C1, blend=.03, **m_)]
     s_ = lambda y, zz, ax, az, w: ((0, y, zz), unit((az, 1, ax)), w, 2.0)
-    hb = bands("Head", B1, [(.012, C2, [s_(.90, 0, .10, .22, .17), s_(.265, 0, .12, .10, .165), s_(.675, -.40, -.75, .10, .16)]),
-                            (.026, C1, [((0, .27, -.46), unit((-.25, 1, .05)), .15, .80), s_(.735, 0, .16, -.10, .150), s_(.345, .1, -.10, -.20, .090), s_(.110, 0, .26, -.16, .15), s_(1.02, -.05, .20, -.50, .10)]),
-                            (.040, C3, [s_(.655, .30, .50, .12, .070), s_(.205, 0, -.30, .16, .080), ((0, .46, -.46), unit((.22, 1, .12)), .15, .80)])], .010)
+    hb = bands("Head", B1, [(.012, C2, [s_(.90, 0, .10, .22, .17), s_(.390, 0, .14, .16, .080), s_(.675, -.40, -.75, .10, .16)]),
+                            (.026, C1, [((0, .27, -.46), unit((-.25, 1, .05)), .15, .80), s_(.735, 0, .16, -.10, .150), s_(.345, .1, -.10, -.20, .090), s_(.072, 0, .20, -.10, .125), s_(1.02, -.05, .20, -.50, .10)]),
+                            (.040, C3, [s_(.655, .30, .50, .12, .070), ((0, .46, -.46), unit((.22, 1, .12)), .15, .80)])], .010)
     cut_ = lambda c: [ball(f"eye_gap{sg}", [sg*.140, .500, .45], [.262, .185, .55], IN, mode="sub", blend=.012) for sg in (1, -1)]
     hb = [{**x, "children": [*x["children"], *cut_(C1)]} for x in hb]
-    q = SDF([bb for bb in bigger(B1, .040, C3)]); zq = lambda x, y: float(q.hits([[x, y, 1.6]], [[0, 0, -1]])[0][0, 2])
-    hb.append(fine("Smile", [spl("smile", [(x, .150+.055*(x/.12)**2, zq(x, .150+.055*(x/.12)**2)-.012, w) for x, w in ((-.125, .010), (-.08, .016), (0, .018), (.08, .016), (.125, .010))], IN)], 2))
     base = [*P.torso(C0, .0), *[P.arm_tube(q_, .004).shape("arm"+q_, C0, .03) for q_ in "LR"], *[P.leg_tube(q_, .006).shape("leg"+q_, C0, .03) for q_ in "LR"]]
     body = [P.headgrp("Head", head, blend=.004), *P.neck(C0, .004), *base, *P.hand("L", C2), *P.hand("R", C2), *P.foot("L", C2, toes=False), *P.foot("R", C2, toes=False)]
     # trunk: three levels of wide bands, the last a sash over one shoulder
@@ -245,7 +243,7 @@ def mummy():
     Ft = Coat(bigger(tb, .014), (pc[0], pc[2])); h0, hn = Ft.at(152, .975, -.004); h0, hn = h0[0], hn[0]; ac = unit(np.cross((0, 1, 0), hn)); q_ = lambda y, o, s=0: h0+hn*o+ac*s+V(0, y, 0)
     ends.append(ribbon("End_back", [q_(.02, -.004), q_(-.045, .016, .004), q_(-.13, .050, .030), q_(-.22, .070, .004), q_(-.31, .120, -.022), q_(-.39, .125, .012), q_(-.46, .165, .030)], .066, C3, across=ac, r=.0110, blend=.010))
     lay = {"Ceramic": [grp("Body", body)], "Ceramic_bandage": [P.headgrp("Head_wrap", hb), *wrap, *ends]}
-    out(DE+"mummy_figure", "c02", "Painted figure of a friendly mummy in mid-step, arms held out in front, palms open: wide cream bandages that cross each other in every direction, big blue-green eyes peeping out of the gap, a smile that shows through the cloth, one loose end at the wrist and one behind the hip. Mass: a posed body and a plain skull. Bandages: the body's own surface in two or three levels, each a little prouder, where tilted slabs pass through it, so they lie flat and overlap. Cut: eye gap, lids, smile. Not mirrored: the pose is not.",
+    out(DE+"mummy_figure", "c02", "Painted figure of a friendly mummy in mid-step, arms held out in front, palms open: wide cream bandages that cross each other in every direction, big blue-green eyes peeping out of the gap, a smile in the gap below, one loose end at the wrist and one behind the hip. Mass: a posed body and a plain skull. Bandages: the body's own surface in two or three levels, each a little prouder, where tilted slabs pass through it, so they lie flat and overlap. Cut: eye gap, lids, smile. Not mirrored: the pose is not.",
         "mummy", ["mummy"], lay, up=-.009, rough=.6)
     head_at(P, DE+"mummy_figure", "c02", (0, .690, -.080), .82, -.009)
 def recol(sh, c): return bigger(sh, 0, c)
@@ -480,7 +478,7 @@ def mermaid():
     # fin: two broad lobes with rays, a soft sheet each
     e, d = tb.at(.985)[:3], tb.dir(.99); nf = unit(V(.12, .10, 1)); d = unit(d-nf*(d@nf)); Mf = basis(d, nf)
     def lobe(sg):
-        ed = [(-.010, .0), (.030, .10), (.095, .205), (.185, .290), (.250, .310)]; R_ = [spl("mass", [(0, -.02, 0, .034), (sg*.030, .070, 0, .056), (sg*.085, .160, .004, .072), (sg*.150, .235, .012, .060), (sg*.215, .300, .026, .026), (sg*.238, .335, .034, .0105)], FI), spl("mass2", [(0, .02, 0, .040), (sg*.030, .120, 0, .046), (sg*.052, .200, .006, .036), (sg*.085, .262, .014, .012)], FI, .02)]
+        ed = [(-.010, .0), (.030, .10), (.095, .205), (.185, .290), (.250, .310)]; R_ = [spl("mass", [(0, -.02, 0, .034), (sg*.030, .070, 0, .056), (sg*.085, .160, .004, .072), (sg*.150, .235, .012, .060), (sg*.215, .300, .012, .026), (sg*.238, .335, .012, .0120)], FI), spl("mass2", [(0, .02, 0, .040), (sg*.030, .120, 0, .046), (sg*.052, .200, .006, .036), (sg*.085, .262, .014, .012)], FI, .02)]
         rays = [spl(f"ray{i}", [(sg*x0, y0, 0, .012), (sg*x1, y1, .004, .0105), (sg*x2, y2, .014, .0100)], FR, .004) for i, (x0, y0, x1, y1, x2, y2) in enumerate(((.004, .03, .072, .110, .188, .238), (.004, .04, .062, .145, .140, .262), (.002, .05, .042, .150, .088, .236), (.004, .02, .090, .090, .196, .200)))]
         rf = [spl(r_["name"]+s_, [(*p[:2], p[2]+o, p[3]) for p in r_["points"]], FR, .004) for r_ in rays for s_, o in (("f", .0135), ("b", -.0135))]
         return grp(f"Lobe{sg}", [grp("sheet", [*R_, grp("flat", [box("flat2", [0, .16, .006], [1, 1, .034], FI)], mode="intersect", blend=.006)]), *rf])
