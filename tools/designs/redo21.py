@@ -126,17 +126,17 @@ def spaceship():
                                   cyl("ankle", [0, .11, 1.33], .075, .2, STL, axis="x", round=.3)]),
                     rod("stick", (0, AY+.22, .95), (0, AY+.52, .88), .028, STL), ball("knob", (0, AY+.55, .875), .1, RD),
                     bx("dash", -.24, .24, AY+.38, AY+.52, 1.08, 1.2, DK, round=.3)]
-    seat = [bx("base", -.19, .19, AY+.18, AY+.34, .38, .74, "#7a4a2a", round=.35),
-            box("back", [0, AY+.55, .34], [.36, .56, .13], "#7a4a2a", round=.4, rotate=[-12, 0, 0]),
-            box("head", [0, AY+.82, .28], [.24, .13, .15], "#5e3820", round=.5, rotate=[-12, 0, 0]),
+    seat = [bx("base", -.19, .19, AY+.18, AY+.34, .55, .91, "#7a4a2a", round=.35),
+            box("back", [0, AY+.55, .51], [.36, .56, .13], "#7a4a2a", round=.4, rotate=[-12, 0, 0]),
+            box("head", [0, AY+.73, .45], [.24, .13, .15], "#5e3820", round=.5, rotate=[-12, 0, 0]),
             grp("pleats", [box("p", [0, 0, 0], [.016, .4, .06], "#5e3820", mode="sub")], at=[0, AY+.53, .41], rotate=[-12, 0, 0], mode="sub", repeat=lin(3, 1, 1, .09, 0, 0))]
-    seat = [seat[0], seat[1], seat[2]] + [box("stripe", [x, AY+.54, .405], [.035, .4, .03], "#5e3820", rotate=[-12, 0, 0]) for x in (-.09, 0, .09)]
+    seat = [seat[0], seat[1], seat[2]] + [box("stripe", [x, AY+.54, .575], [.035, .4, .03], "#5e3820", rotate=[-12, 0, 0]) for x in (-.09, 0, .09)]
     # canopy
     cy = AY+.5
     def cut_low(c): return bx("sill", -.6, .6, cy-.8, cy+.06, -.2, 1.7, c, mode="sub")
     glass = [oval("out", (0, cy, .7), (.72, .86, 1.34), "#8fd4f2"), oval("in", (0, cy, .7), (.66, .8, 1.28), "#8fd4f2", mode="sub"), cut_low("#8fd4f2")]
     frame = [grp("sill_ring", [oval("o", (0, cy, .7), (.82, .96, 1.46), W), oval("i", (0, cy, .7), (.62, .8, 1.22), W, mode="sub"),
-                               bx("band", -.6, .6, cy-.02, cy+.1, -.3, 1.8, W, mode="intersect")]),
+                               bx("band", -.6, .6, cy-.24, cy+.1, -.3, 1.8, W, mode="intersect")]),
              grp("hoop", [oval("o", (0, cy, .7), (.75, .89, 1.37), W), oval("i", (0, cy, .7), (.64, .78, 1.2), W, mode="sub"),
                           bx("band", -.6, .6, cy+.04, cy+.7, .88, .95, W, mode="intersect")]),
              grp("rail", [oval("o", (0, cy, .7), (.75, .89, 1.37), W), oval("i", (0, cy, .7), (.64, .78, 1.2), W, mode="sub"),
@@ -180,6 +180,7 @@ def cave():
                                                   (1.2, .75, -2.02, 2.0, 1.75, 1.2), (.05, 2.15, -2.0, 2.2, 1.6, 1.2), (-2.2, .4, -1.45, 1.1, 1.05, 1.25), (2.2, .45, -1.45, 1.15, 1.1, 1.3),
                                                   (1.35, 2.75, .25, 1.15, .95, 1.2), (-1.6, 2.65, .1, 1.1, 1.0, 1.2), (-2.25, 1.15, .75, .8, 1.0, .9), (2.28, 1.05, .7, .75, .95, .9)]):
         st.append(rock(f"mass{i}", (x, y, z), (sx, sy, sz)))
+    st.append(rock("top_fill", (-1.0, 3.55, -.48), (.85, .7, .85), cuts=4, deep=(.8, .95)))
     # the tunnel: overlapping rough cutters, narrower and darker to the back
     for i, (z, w, h, x, c) in enumerate([(2.1, 2.95, 2.55, 0, "#7a7065"), (1.35, 2.8, 2.5, .05, "#6a6157"), (.65, 2.35, 2.3, -.08, DARK), (0, 1.8, 1.95, .1, "#443d35"), (-.6, 1.4, 1.65, -.05, DARKER), (-1.0, 1.0, 1.3, .05, "#24201d")]):
         st.append(rock(f"hole{i}", (x, h*.36, z), (w, h*1.34, 1.15), c, ry=rnd.uniform(-8, 8), cuts=6, deep=(.82, .98), mode="sub"))
@@ -218,6 +219,7 @@ def cave():
     for i in range(6):
         z = rnd.uniform(-.6, 2.25); x = rnd.uniform(-.9, .9)
         soil.append(box(f"pebble{i}", P(x, .09, z), P(rnd.uniform(.07, .16), .07, rnd.uniform(.06, .14)), "#8f877b", round=.3, rotate=P(rnd.uniform(-15, 15), rnd.uniform(0, 90), rnd.uniform(-15, 15))))
+    for k_ in (st, soil): k_.append(box("extent", [0, 2.3, .08], [6.3, 4.6, 6.0], DARK, mode="intersect"))
     soil.append(box("flat", [0, -1, 0], [12, 2, 12], SO, mode="sub"))
     layers = [L("Stone", st, .95), L("Soil", soil, .95)]
     tg = {"Stone": {"material": "granite", "hollow": True}, "Soil": {"material": "soil"}}
@@ -374,7 +376,7 @@ def sponge():
     y0, y1 = H-.0004, H+.0115
     pad = [bx("pad", -X-.0006, X+.0006, y0+.0006, y1, -Z-.0006, Z+.0006, GR, round=.14)]
     def grain(n, x, y, z):
-        return box(n, P(x, y, z), P(rnd.uniform(.004, .0072), rnd.uniform(.0016, .0026), rnd.uniform(.0026, .0044)), rnd.choice((GR, GR2, GR2, GR3)), round=.7,
+        return box(n, P(x, y, z), P(rnd.uniform(.0038, .0062), rnd.uniform(.0016, .0025), rnd.uniform(.0034, .0054)), rnd.choice((GR, GR, GR2)), round=1,
                    rotate=P(rnd.uniform(-22, 22), rnd.uniform(0, 180), rnd.uniform(-22, 22)), blend=.0005)
     nx, nz = 14, 9
     for i in range(nx):
@@ -417,15 +419,15 @@ def hamburger():
         bread.append(oval(f"seed{nseed}", [p[j]+normal[j]*.0002 for j in range(3)], (.0046, .0017, .0026), SEED, rotate=euler_y(normal, rnd.uniform(0, 180))))
     def lettuce(n, y, seed, waves, c1, c2, r_out):
         k = [cyl("leaf_core", [0, y, 0], .044, .0036, c1, round=.6)]
-        N = 50
+        N = 52
         for i in range(N):
             a = 360*i/N
             w = math.sin(math.radians(a*waves+seed*37)); w2 = math.sin(math.radians(a*(waves*2+3)+seed*91))
             ro = r_out+.0035*math.sin(math.radians(a*5+seed*50))+.0018*w2
-            yo = y+.0042*w+.0014*w2
+            yo = y+.0038*w+.0008*w2
             mid = (.048*cs(a), y+.0018*w, .048*sn(a))
-            k.append(rod(f"a{i}", (.037*cs(a), y, .037*sn(a)), mid, .0028, c1, blend=.0026))
-            k.append(rod(f"b{i}", mid, (ro*cs(a+3*w2), yo, ro*sn(a+3*w2)), .0022, c1 if i % 11 > 2 else c2, blend=.0024))
+            k.append(rod(f"a{i}", (.037*cs(a), y, .037*sn(a)), mid, .0034, c1, blend=.005))
+            k.append(rod(f"b{i}", mid, (ro*cs(a+w2), yo, ro*sn(a+w2)), .0029, c1 if i % 13 > 2 else c2, blend=.0045))
         return grp(n, k)
     let = [lettuce("leaf_low", .0262, 1, 11, LG, LG2, .0595), lettuce("leaf_high", .0535, 4, 9, LG2, LG, .0585)]
     meat = [cyl("patty", [0, .035, 0], .0522, .0148, MT, round=.6)]
@@ -433,11 +435,12 @@ def hamburger():
         a = 360*i/36+rnd.uniform(-2, 2); r = .0505+rnd.uniform(-.0015, .002)
         meat.append(ball(f"crust{i}", P(r*cs(a), .035+rnd.uniform(-.0045, .0045), r*sn(a)), r5(rnd.uniform(.0058, .0088)), rnd.choice((MT, MT, MT2)), blend=.0012))
     for i in range(20):
-        a = rnd.uniform(0, 360); r = .051+rnd.uniform(-.001, .004)
-        meat.append(ball(f"pit{i}", P(r*cs(a), .035+rnd.uniform(-.006, .006), r*sn(a)), r5(rnd.uniform(.0035, .0058)), MT2, mode="sub", blend=.0008))
+        a = rnd.uniform(0, 360); r = .0525+rnd.uniform(0, .003)
+        meat.append(ball(f"pit{i}", P(r*cs(a), .035+rnd.uniform(-.006, .006), r*sn(a)), r5(rnd.uniform(.0032, .0048)), MT2, mode="sub", blend=.0008))
     def flap(i, a):
-        inner = grp("droop", [box("tip", [0, 0, 0], [.0225, .0031, .0225], CH, rotate=[0, 45, 0], round=.2)], at=[.0105, -.0082, 0], rotate=[0, 0, -54])
-        return grp(f"flap{i}", [rod("fold", (-.0015, 0, -.0125), (-.0015, 0, .0125), .0019, CH), inner], at=P(.0525*cs(a), .0434, .0525*sn(a)), rotate=P(0, -a, 0))
+        droop = grp("droop", [box("sheet", [0, 0, 0], [.028, .0031, .028], CH, rotate=[0, 45, 0], round=.2),
+                              box("half", [.02, 0, 0], [.04, .02, .06], CH, mode="intersect")], at=[.0505, .0434, 0], rotate=[0, 0, -52])
+        return grp(f"flap{i}", [rod("fold", (.0505, .0434, -.0175), (.0505, .0434, .0175), .00165, CH), droop], rotate=P(0, -a, 0))
     cheese = [grp("slab", [box("sheet", [0, .0434, 0], [.0765, .0032, .0765], CH, rotate=[0, 45, 0], round=.2), cyl("trim", [0, .0434, 0], .0535, .02, CH, mode="intersect")])]
     cheese += [flap(i, a) for i, a in enumerate((0, 90, 180, 270))]
     cheese = [grp("turned", cheese, rotate=[0, 38, 0])]
@@ -455,7 +458,7 @@ def hamburger():
 @design("food/props/food/pancakes")
 def pancakes():
     rnd = random.Random(3)
-    GOLD, GOLD2, PALE, SY, SY2, BT, BT2, WH, BLUE = "#c97a22", "#b5661a", "#f3cd7c", "#9a4a0a", "#a9560f", "#ffe766", "#fff09a", "#eef2f7", "#4a8fd6"
+    GOLD, GOLD2, PALE, SY, SY2, BT, BT2, WH, BLUE = "#e8a640", "#dc9430", "#ffe4a4", "#b2580a", "#bd6712", "#ffe766", "#fff09a", "#eef2f7", "#4a8fd6"
     plate = [lab("plate", [(.062, 0), (.07, .001), (.075, .004), (.098, .0085), (.11, .013), (.1105, .0158)], WH),
              lab("well", [(.055, .0062), (.076, .0072), (.097, .0125), (.108, .018)], WH, mode="sub"),
              torus("rim", (0, .0148, 0), .108, .0022, BLUE)]
@@ -476,11 +479,11 @@ def pancakes():
         levels.append((x, z, r, y, h)); y += h-.0006
     top = y+.0006
     x3, z3 = levels[-1][0], levels[-1][1]
-    syr = [cyl("pool", [x3, top-.0004, z3], .041, .0036, SY, round=.8)]
+    syr = [cyl("pool", [x3, top-.0004, z3], .036, .0036, SY, round=.8)]
     for j, (a, d, s) in enumerate([(10, .033, .04), (75, .038, .032), (130, .03, .046), (200, .036, .036), (255, .034, .042), (320, .031, .038)]):
         syr.append(oval(f"lobe{j}", (x3+d*cs(a), top-.0006, z3+d*sn(a)), (s, .0042, s*.82), SY, blend=.004))
     # tongues: out over the top, then down the sides, ending in a fat drop
-    for j, (a, depth, w) in enumerate([(18, 3, .0062), (80, 1, .0052), (128, 2, .0058), (196, 4, .0064), (262, 1, .0048), (315, 2, .0054)]):
+    for j, (a, depth, w) in enumerate([(22, 3, .0068), (84, 1, .0058), (140, 2, .0064), (204, 4, .007), (316, 2, .0056)]):
         pts = [(x3+.036*cs(a), top, z3+.036*sn(a), w*.8), (x3+(levels[-1][2]-.015)*cs(a), top+.0002, z3+(levels[-1][2]-.015)*sn(a), w*.66)]
         for lv in range(3, 3-depth, -1):
             x, z, r, yy, h = levels[lv]; aa = a+rnd.uniform(-4, 4)
@@ -522,11 +525,11 @@ def cupcake():
     for i in range(N+1):
         t = i/N; a = 360*TURNS*t
         R = .0305*(1-t)**.85
-        yy = .0555+.040*t**1.05
+        yy = .0555+.035*t**1.05
         w = .0112*(1-t*.62) if t < .9 else .0112*(1-.9*.62)*max(.14, (1-t)/.1)
         if i < 3: w *= .55+.15*i
         main.append((R*cs(a), yy, R*sn(a), w))
-    main.append((-.0005, .1005, .0016, .0012))
+    main.append((-.0005, .0955, .0016, .0012))
     rope = [spl("rope", main, PK, blend=.0015)]
     for k in range(6):
         pts = []
@@ -551,9 +554,9 @@ def cupcake():
         used.append(p); n += 1
         t1 = norm(cross(d, [rnd.uniform(-1, 1) for _ in range(3)]))
         icing.append(rod(f"sprinkle{n}", [p[j]-t1[j]*.0027 for j in range(3)], [p[j]+t1[j]*.0027 for j in range(3)], .0012, COLS[n % len(COLS)]))
-    cherry = [ball("cherry", (0, .1085, .0005), .0205, CHR), ball("dimple", (.0015, .1195, .0005), .0075, CHR, mode="sub", blend=.0015),
-              ball("shine", (-.0052, .1135, .0068), .0042, CHR2),
-              chain("stalk", [(.0012, .1155, .0005), (.0022, .122, .0002), (.0046, .128, -.001), (.0088, .132, -.002), (.0135, .1335, -.0026)], .0012, STEM)]
+    cherry = [ball("cherry", (0, .1035, .0005), .0205, CHR), ball("dimple", (.0015, .1145, .0005), .0075, CHR, mode="sub", blend=.0015),
+              ball("shine", (-.0052, .1085, .0068), .0042, CHR2),
+              chain("stalk", [(.0012, .1105, .0005), (.0022, .117, .0002), (.0046, .123, -.001), (.0088, .127, -.002), (.0135, .1285, -.0026)], .0012, STEM)]
     layers = [L("Paper_case", case, .55), L("Bread", cake, .85), L("Sugar_icing", icing, .4), L("Fruit_cherry", cherry, .15)]
     tg = {"Paper_case": {"material": "paper"}, "Bread": {"material": "bread"}, "Sugar_icing": {"material": "sugar"}, "Fruit_cherry": {"material": "fruit"}}
     return "Cupcake: pleated blue paper case, crumbly cake dome at its rim, one ridged rope of pink icing spiralling to a tip, sprinkles lying every way, a cherry with its stalk.", tg, layers, {}
@@ -564,25 +567,24 @@ def cupcake():
 def lollipop():
     RED, RED2, WH, WH2, ST = "#e0223a", "#c5172d", "#fff6f4", "#f2e2e2", "#f4f0e2"
     CY, R, TURNS = .142, .047, 2.6
-    r_t = .0046
+    r_t = .0052
     sugar = [cyl("core", [0, CY, 0], R-.003, .0085, WH2, axis="z", round=.4)]
-    for arm, (c, a0) in enumerate(((RED, 0), (WH, 180))):
-        pts = []; N = 54
+    TURNS = 1.2
+    for arm, (c, a0) in enumerate(((RED, 0), (WH, 90), (RED2, 180), (WH, 270))):
+        pts = []; N = 30
         for i in range(N+1):
-            t = i/N; a = a0+360*TURNS*t; rr = .0015+(R-.0058)*t
-            w = r_t*(.62+.38*min(1, t*4))*(1 if t < .9 else 1-(t-.9)*4.2)
-            zz = .0036+.0042*(1-(rr/R)**2)
+            t = i/N; a = a0+360*TURNS*t; rr = .001+(R-.0072)*t
+            w = r_t*(.42+.58*min(1, t*2.4))*(1 if t < .78 else 1-(t-.78)*3)
+            zz = .0034+.0046*(1-(rr/R)**2)
             pts.append((rr*cs(a), rr*sn(a), zz, w))
         front = [(x, y+CY, z, w) for x, y, z, w in pts]
         back = [(x, y+CY, -z, w) for x, y, z, w in pts]
         sugar.append(fine(f"arm{arm}", [spl("front", front, c, blend=.0009), spl("back", back, c, blend=.0009)], 8))
-    # the twisted rope round the rim
-    n = 36
-    for i in range(n):
-        a = 360*i/n
-        c = RED if i % 4 < 2 else WH
-        p = lambda ang, z: ((R-.0028)*cs(ang), CY+(R-.0028)*sn(ang), z)
-        sugar.append(rod(f"rim{i}", p(a, .0042), p(a+17, -.0042), .0036, c))
+    sugar.append(torus("rim", (0, CY, 0), R-.0048, .0048, RED, rot=(90, 0, 0)))
+    for i in range(12):
+        a = 30*i+8
+        p = lambda ang, z: ((R-.0009)*cs(ang), CY+(R-.0009)*sn(ang), z)
+        sugar.append(chain(f"stripe{i}", [p(a, .0034), ((R-.0001)*cs(a+7), CY+(R-.0001)*sn(a+7), 0), p(a+14, -.0034)], .00135, WH))
     sugar.append(lab("collar", [(.0062, CY-R-.0075), (.0078, CY-R-.0048), (.0074, CY-R-.0015), (.0048, CY-R+.004)], WH))
     stick = [cyl("stick", [0, (CY-.01)/2, 0], .0045, CY-.01, ST, round=.25), cyl("end_bore", [0, 0, 0], .0018, .012, "#d8d2c0", mode="sub")]
     layers = [L("Sugar", sugar, .15), L("Paper_stick", stick, .7)]
@@ -602,14 +604,14 @@ def bowl(c, inner, rim, R, H):
 @design("food/props/food/spaghetti")
 def spaghetti():
     rnd = random.Random(21)
-    BOWL, IN, PA, PA2, PA3, SA, SA2, MT, MT2, LF, LF2 = "#3f86d0", "#f2f6fb", "#f4cc62", "#e9b948", "#fadb85", "#c92512", "#a81a0c", "#7a3a18", "#5c2a10", "#3f8f2c", "#5fae3c"
+    BOWL, IN, PA, PA2, PA3, SA, SA2, MT, MT2, LF, LF2 = "#3f86d0", "#f2f6fb", "#f4cc62", "#e9b948", "#fadb85", "#c92512", "#a81a0c", "#96501f", "#743813", "#3f8f2c", "#5fae3c"
     R, H = .11, .064
     cer = bowl(BOWL, IN, IN, R, H)
     def hill(r): return .05+.04*max(0, 1-(r/.094)**2)
-    pasta = [lab("bed", [(0, .02), (.05, .022), (.078, .038), (.088, .054), (.07, .066), (.04, .074), (0, .077)], PA2)]
+    pasta = [lab("bed", [(0, .009), (.046, .013), (.07, .034), (.076, .052), (.062, .064), (.038, .072), (0, .075)], "#cf9a30")]
     strands = []
-    for s in range(58):
-        ang = rnd.uniform(0, 360); d = .062*math.sqrt(rnd.random()); cx, cz = d*cs(ang), d*sn(ang)
+    for s in range(72):
+        ang = rnd.uniform(0, 360); d = .068*math.sqrt(rnd.random()); cx, cz = d*cs(ang), d*sn(ang)
         a = rnd.uniform(.016, .04); a0 = rnd.uniform(0, 360); sweep_ = rnd.uniform(160, 300)*rnd.choice((-1, 1)); sq = rnd.uniform(.55, 1); tilt = rnd.uniform(0, 180)
         pts = []; off = rnd.uniform(-.004, .006); ph = rnd.uniform(0, 360)
         for i in range(8):
@@ -621,10 +623,10 @@ def spaghetti():
             pts.append((x, y, z, .0029))
         strands.append(spl(f"strand{s}", pts, (PA, PA, PA3, PA2)[s % 4]))
     pasta.append(fine("strands", strands, 5))
-    sauce = [oval("pool", (0, .089, 0), (.072, .013, .066), SA)]
-    for i in range(22):
-        ang = rnd.uniform(0, 360); d = rnd.uniform(.012, .047); x, z = d*cs(ang), d*sn(ang)
-        sauce.append(oval(f"blob{i}", (x, hill(d)+.0015, z), (rnd.uniform(.016, .032), rnd.uniform(.007, .011), rnd.uniform(.012, .026)), SA, blend=.004,
+    sauce = [oval("pool", (0, .089, 0), (.094, .017, .086), SA)]
+    for i in range(26):
+        ang = rnd.uniform(0, 360); d = rnd.uniform(.02, .056); x, z = d*cs(ang), d*sn(ang)
+        sauce.append(oval(f"blob{i}", (x, hill(d)+.0035, z), (rnd.uniform(.02, .036), rnd.uniform(.0075, .011), rnd.uniform(.015, .028)), SA, blend=.004,
                           rotate=P(z*190, rnd.uniform(0, 180), -x*190)))
     for i in range(34):
         ang = rnd.uniform(0, 360); d = rnd.uniform(0, .045)
@@ -632,10 +634,10 @@ def spaghetti():
     meat = []
     for k, (x, y, z) in enumerate([(-.029, .105, .012), (.027, .106, .018), (.003, .108, -.03)]):
         kids = [ball("ball", (x, y, z), .041, MT)]
-        for i in range(60):
-            v = norm([rnd.gauss(0, 1) for _ in range(3)]); p = [c+v[j]*.0198 for j, c in enumerate((x, y, z))]
-            if i % 2: kids.append(ball(f"lump{i}", p, r5(rnd.uniform(.0065, .0095)), rnd.choice((MT, MT, "#8c4620")), blend=.0015))
-            else: kids.append(ball(f"pit{i}", [c+v[j]*.0224 for j, c in enumerate((x, y, z))], r5(rnd.uniform(.005, .008)), MT2, mode="sub", blend=.001))
+        for i in range(44):
+            v = norm([rnd.gauss(0, 1) for _ in range(3)]); p = [c+v[j]*.0184 for j, c in enumerate((x, y, z))]
+            if i % 2: kids.append(ball(f"lump{i}", p, r5(rnd.uniform(.0058, .0082)), rnd.choice((MT, MT, "#a45a26")), blend=.0015))
+            else: kids.append(ball(f"pit{i}", [c+v[j]*.0222 for j, c in enumerate((x, y, z))], r5(rnd.uniform(.0042, .0064)), MT2, mode="sub", blend=.001))
         meat.append(grp(f"meatball{k}", kids))
     def leaf(n, at, rot, ln, c):
         k = [oval("blade", (0, 0, ln/2), (ln*.62, .0048, ln), c), box("tip_l", [ln*.36, 0, ln*.95], [ln*.4, .03, ln*.55], c, rotate=[0, -32, 0], mode="sub"),
@@ -643,8 +645,7 @@ def spaghetti():
              rod("midrib", (0, .0022, .002), (0, .0022, ln*.8), .0011, "#7cc450"),
              box("fold", [0, .006, ln/2], [.0016, .005, ln*.8], c, mode="sub")]
         return grp(n, k, at=P(*at), rotate=P(*rot))
-    leaves = [leaf("leaf_a", (.001, .1215, .002), (-14, 40, 8), .031, LF), leaf("leaf_b", (.001, .1215, .002), (-18, 172, -8), .027, LF2),
-              rod("stem", (.001, .095, .002), (.001, .122, .002), .0022, LF)]
+    leaves = [leaf("leaf_a", (.002, .1288, -.026), (-8, 40, 8), .031, LF), leaf("leaf_b", (.002, .1288, -.026), (-12, 132, -8), .027, LF2)]
     layers = [L("Ceramic_bowl", cer, .2), L("Food_pasta", pasta, .45), L("Food_sauce", sauce, .22), L("Meat", meat, .7), L("Leaf", leaves, .6)]
     tg = {"Ceramic_bowl": {"material": "ceramic"}, "Food_pasta": {"material": "food"}, "Food_sauce": {"material": "food"}, "Meat": {"material": "meat"}, "Leaf": {"material": "leaf"}}
     return "Blue bowl with rim and foot, a heap of looping spaghetti strands, tomato sauce pooled over them, three rough meatballs and a sprig of basil.", tg, layers, {}
@@ -654,12 +655,12 @@ def spaghetti():
 @design("food/props/food/macaroni")
 def macaroni():
     rnd = random.Random(4)
-    BOWL, IN, LIP, MA, MA2, MA3, CH, CH2 = "#d8392f", "#f6efe6", "#f6efe6", "#ffc83a", "#ffd45a", "#f7b82a", "#f09a12", "#ffad1e"
+    BOWL, IN, LIP, MA, MA2, MA3, CH, CH2 = "#d8392f", "#f6efe6", "#f6efe6", "#ffd347", "#ffe06a", "#ffc636", "#f09a12", "#ffad1e"
     R, H = .094, .066
     cer = bowl(BOWL, IN, LIP, R, H)
     def hill(r): return .05+.031*max(0, 1-(r/.082)**2)
     def elbow(n, at, rot, kind, c):
-        Rm, sweep_, ro = ((.0105, 130, .0062), (.0125, 105, .0058), (.0092, 160, .0064))[kind]
+        Rm, sweep_, ro = ((.012, 130, .007), (.0142, 105, .0066), (.0105, 160, .0072))[kind]
         h = sweep_/2
         def arc(a, r): return (Rm*sn(a), 0, Rm*cs(a)-Rm*cs(h*.7), r)
         outer = spl("tube", [arc(-h-24+(sweep_+48)*i/8, ro) for i in range(9)], c)
@@ -673,14 +674,14 @@ def macaroni():
     food = []
     spots = []
     golden = 137.508
-    for i in range(46):
-        r = .077*math.sqrt((i+.5)/46); a = i*golden
+    for i in range(34):
+        r = .076*math.sqrt((i+.5)/34); a = i*golden
         x, z = r*cs(a)+rnd.uniform(-.004, .004), r*sn(a)+rnd.uniform(-.004, .004)
         d = math.hypot(x, z)
         tiltx = rnd.uniform(-32, 32)+z*230; tiltz = rnd.uniform(-32, 32)-x*230
         spots.append((x, hill(d)+rnd.uniform(-.001, .004), z, tiltx, rnd.uniform(0, 360), tiltz))
-    for i in range(14):
-        r = .05*math.sqrt((i+.5)/14); a = i*golden+60
+    for i in range(10):
+        r = .048*math.sqrt((i+.5)/10); a = i*golden+60
         spots.append((r*cs(a), hill(r)+.0085+rnd.uniform(-.001, .002), r*sn(a), rnd.uniform(-30, 30), rnd.uniform(0, 360), rnd.uniform(-30, 30)))
     for i, (x, y, z, rx, ry, rz) in enumerate(spots):
         if rnd.random() < .18: rz += 75

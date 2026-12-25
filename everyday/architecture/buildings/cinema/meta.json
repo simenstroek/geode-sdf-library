@@ -6,19 +6,25 @@
  "brief": "Cinema with a red lit canopy, double doors, two posters and a big film reel sign.",
  "layers": [
   "Plaster",
+  "Brick",
   "Concrete",
   "Steel_canopy",
+  "Steel_sign",
+  "Lamp",
   "Wood_doors",
   "Clear_glass",
   "Paper",
-  "Steel_sign"
+  "Wood_door_left",
+  "Clear_glass_door_left",
+  "Wood_door_right",
+  "Clear_glass_door_right"
  ],
  "dims_m": [
-  8.773,
-  8.01,
-  7.057
+  9.531,
+  8.207,
+  8.472
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -35,11 +41,24 @@
     "material": "plaster",
     "hollow": true
    },
+   "Brick": {
+    "material": "brick",
+    "hollow": true
+   },
    "Concrete": {
     "material": "concrete"
    },
    "Steel_canopy": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_sign": {
     "material": "steel"
+   },
+   "Lamp": {
+    "material": "lamp"
    },
    "Wood_doors": {
     "material": "wood"
@@ -50,12 +69,57 @@
    "Paper": {
     "material": "paper"
    },
-   "Steel_sign": {
-    "material": "steel"
+   "Wood_door_left": {
+    "material": "wood"
+   },
+   "Clear_glass_door_left": {
+    "material": "clear_glass"
+   },
+   "Wood_door_right": {
+    "material": "wood"
+   },
+   "Clear_glass_door_right": {
+    "material": "clear_glass"
    }
   },
   "setting": [
    "town"
-  ]
+  ],
+  "parts": {
+   "door_left": {
+    "layers": [
+     "Wood_door_left",
+     "Clear_glass_door_left"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -1.45,
+     1.3,
+     2.07
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "door_right": {
+    "layers": [
+     "Wood_door_right",
+     "Clear_glass_door_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     1.45,
+     1.3,
+     2.07
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
  }
 }

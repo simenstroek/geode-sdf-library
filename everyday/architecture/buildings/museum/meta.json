@@ -8,14 +8,16 @@
   "Marble",
   "Concrete",
   "Roof_tile",
-  "Bronze_door"
+  "Clear_glass",
+  "Bronze_door_left",
+  "Bronze_door_right"
  ],
  "dims_m": [
-  13.652,
-  9.525,
-  10.477
+  14.903,
+  8.747,
+  9.395
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -38,7 +40,13 @@
    "Roof_tile": {
     "material": "roof_tile"
    },
-   "Bronze_door": {
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Bronze_door_left": {
+    "material": "bronze"
+   },
+   "Bronze_door_right": {
     "material": "bronze"
    }
   },
@@ -46,19 +54,35 @@
    "town"
   ],
   "parts": {
-   "door": {
+   "door_left": {
     "layers": [
-     "Bronze_door"
+     "Bronze_door_left"
     ],
-    "joint": "slide",
+    "joint": "hinge",
     "pivot": [
-     0.0,
-     2.4,
-     0.9
+     -0.94,
+     2.5,
+     0.68
     ],
     "axis": [
-     1,
      0,
+     1,
+     0
+    ]
+   },
+   "door_right": {
+    "layers": [
+     "Bronze_door_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.94,
+     2.5,
+     0.68
+    ],
+    "axis": [
+     0,
+     1,
      0
     ]
    }
