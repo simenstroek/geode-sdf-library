@@ -6,61 +6,46 @@
  "brief": "House, about 8x7x7 m (width x height x depth, y up). Modern family house, pitched roof; ours are huts and cultural houses. Layers (name=material): Brick=brick; Roof_tile_roof=roof_tile; Wood_door=wood; Clear_glass_windows=clear_glass; Brick_chimney=brick. Moving or loose parts: front door (hinge).",
  "layers": [
   "Brick",
+  "Wood_siding",
   "Roof_tile_roof",
   "Brick_chimney",
   "Wood_door",
   "Wood_frames",
-  "Clear_glass_windows"
+  "Clear_glass_windows",
+  "Clear_glass_door",
+  "Steel_gutter",
+  "Concrete"
  ],
  "dims_m": [
-  8.547,
-  8.013,
-  7.479
+  8.347,
+  9.39,
+  8.695
  ],
- "candidate": "c01",
- "made": "2026-12-24",
+ "candidate": "c02",
+ "made": "2026-12-25",
  "human_checked": false,
  "tags": {
   "schema": 1,
   "is": "house",
   "aka": [
-   "home"
+   "home",
+   "family house"
   ],
   "mount": "ground",
-  "layers": {
-   "Brick": {
-    "material": "brick",
-    "hollow": true
-   },
-   "Roof_tile_roof": {
-    "material": "roof_tile"
-   },
-   "Brick_chimney": {
-    "material": "brick"
-   },
-   "Wood_door": {
-    "material": "wood"
-   },
-   "Wood_frames": {
-    "material": "wood"
-   },
-   "Clear_glass_windows": {
-    "material": "clear_glass"
-   }
-  },
   "setting": [
    "home"
   ],
   "parts": {
    "door": {
     "layers": [
-     "Wood_door"
+     "Wood_door",
+     "Clear_glass_door"
     ],
     "joint": "hinge",
     "pivot": [
-     -0.67,
-     0.28,
-     2.5500000000000003
+     0.23,
+     0.45,
+     0.72
     ],
     "axis": [
      0,
@@ -73,11 +58,57 @@
    "chimney": {
     "for": "smoke",
     "at": [
-     2.1,
-     7.35,
-     -1.1
+     3.5,
+     8.47,
+     -1.19
     ],
     "size": 0.3
+   }
+  },
+  "layers": {
+   "Brick": {
+    "material": "brick",
+    "hollow": true
+   },
+   "Wood_siding": {
+    "material": "lumber",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Roof_tile_roof": {
+    "material": "roof_tile"
+   },
+   "Brick_chimney": {
+    "material": "brick",
+    "hollow": true
+   },
+   "Wood_door": {
+    "material": "wood",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Wood_frames": {
+    "material": "wood",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Clear_glass_windows": {
+    "material": "clear_glass"
+   },
+   "Clear_glass_door": {
+    "material": "clear_glass"
+   },
+   "Steel_gutter": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Concrete": {
+    "material": "concrete"
    }
   }
  }
