@@ -31,6 +31,8 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 6. Add any missing words the builders reported to `vocab.json`, then `python tools/tags.py test`. Run `python tools/index.py` (needs a Geode with `--measure`) and look for absurd weights.
 7. Judge: `python tools/elo.py run --type <id> --pairs 20`.
 
+`"redo": "<why>"` in a `type.json` means the promoted asset is a placeholder to be made again by this loop (user, 25 Dec 2026: all of `everyday`, `food` and `vehicles` so far). List them with `git grep -l '"redo"' -- "*/type.json"`. Take the line out when the new one is promoted.
+
 ## Judging and ratings
 - `tools/elo.py` rates candidates against each other **within one type** (Haiku, blind, sides randomised). Ratings are in `elo.json`. It does not rank one type against another.
 - Haiku matched the human on 21 of 26 pairs: good enough to screen over many rounds, not to overrule the human.
