@@ -36,3 +36,4 @@ Start with about ten of different kinds (an animal, a vehicle, food, furniture, 
 - `repeat` around x or z on a cylinder that is itself turned gives wrong places: put it on a `grp` around it.
 - A `sub` group with large cutters can inflate the measured bounds and fail the size gate; a single `sub` shape does not.
 - Splines never get thinner than radius 1 cm: design small things larger inside a group with `size`.
+- Weight: a body, shell, tube, tyre or cabinet that is empty in real life needs `"hollow": true` on its layer, or it counts as solid (a race car came out at 4.4 tonnes, a shopping cart at 172 kg). Think what the thing weighs in real life.
