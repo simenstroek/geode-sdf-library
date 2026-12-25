@@ -5,19 +5,20 @@
  "category": "props/garden",
  "brief": "Elevator with its sliding silver doors half open, showing the wooden cab, with arrows above and buttons beside.",
  "layers": [
-  "Concrete",
-  "Brass",
-  "Steel_rail",
+  "Steel",
   "Lamp",
+  "Clear_glass",
   "Steel_door_l",
-  "Steel_door_r"
+  "Glass_door_l",
+  "Steel_door_r",
+  "Glass_door_r"
  ],
  "dims_m": [
-  3.318,
-  3.981,
-  2.465
+  2.45,
+  4.215,
+  2.45
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -28,24 +29,32 @@
   ],
   "mount": "ground",
   "layers": {
-   "Concrete": {
-    "material": "concrete",
+   "Steel": {
+    "material": "steel",
     "hollow": true
    },
-   "Brass": {
-    "material": "brass"
-   },
-   "Steel_rail": {
-    "material": "steel"
+   "Clear_glass": {
+    "material": "clear_glass",
+    "hollow": true
    },
    "Lamp": {
     "material": "lamp"
    },
    "Steel_door_l": {
-    "material": "steel"
+    "material": "steel",
+    "hollow": true
    },
    "Steel_door_r": {
-    "material": "steel"
+    "material": "steel",
+    "hollow": true
+   },
+   "Glass_door_l": {
+    "material": "clear_glass",
+    "hollow": true
+   },
+   "Glass_door_r": {
+    "material": "clear_glass",
+    "hollow": true
    }
   },
   "setting": [
@@ -54,13 +63,14 @@
   "parts": {
    "left_door": {
     "layers": [
-     "Steel_door_l"
+     "Steel_door_l",
+     "Glass_door_l"
     ],
     "joint": "slide",
     "pivot": [
-     -0.7296,
-     1.3173,
-     0.7448
+     -0.3125,
+     1.32,
+     0.9650000000000001
     ],
     "axis": [
      -1,
@@ -70,13 +80,14 @@
    },
    "right_door": {
     "layers": [
-     "Steel_door_r"
+     "Steel_door_r",
+     "Glass_door_r"
     ],
     "joint": "slide",
     "pivot": [
-     0.7296,
-     1.3173,
-     0.7448
+     0.3125,
+     1.32,
+     0.9650000000000001
     ],
     "axis": [
      1,
