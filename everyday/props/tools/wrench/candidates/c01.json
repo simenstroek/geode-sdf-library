@@ -1,0 +1,160 @@
+{
+ "about": "Steel open-ended wrench with a ring at the other end.",
+ "tags": {
+  "schema": 1,
+  "is": "wrench",
+  "aka": [
+   "spanner"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "workshop"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "shank",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.009,
+      0.0
+     ],
+     "size": [
+      0.18,
+      0.018,
+      0.04
+     ],
+     "color": "#d3dbe2",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "groove",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0215,
+      0.0
+     ],
+     "size": [
+      0.13,
+      0.017,
+      0.016
+     ],
+     "color": "#8d979f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "jaw",
+     "at": [
+      0.115,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      18,
+      0
+     ],
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01,
+        0
+       ],
+       "size": [
+        0.1,
+        0.02,
+        0.1
+       ],
+       "color": "#d3dbe2",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "gap",
+       "brush": "cube",
+       "at": [
+        0.035,
+        0.01,
+        0
+       ],
+       "size": [
+        0.07,
+        0.05,
+        0.038
+       ],
+       "color": "#d3dbe2",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "ring",
+     "at": [
+      -0.115,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01,
+        0
+       ],
+       "size": [
+        0.076,
+        0.02,
+        0.076
+       ],
+       "color": "#d3dbe2",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01,
+        0
+       ],
+       "size": [
+        0.042,
+        0.05,
+        0.042
+       ],
+       "color": "#d3dbe2",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "about": "Blender: red motor base with a knob, glass jug with blades, lid and handle.",
+ "tags": {
+  "schema": 1,
+  "is": "blender",
+  "aka": [
+   "mixer",
+   "smoothie maker"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.0675,
+      0
+     ],
+     "profile": [
+      [
+       0.105,
+       -0.0675
+      ],
+      [
+       0.11,
+       -0.0475
+      ],
+      [
+       0.085,
+       0.0525
+      ],
+      [
+       0.08,
+       0.0675
+      ]
+     ],
+     "color": "#e8453c",
+     "blend": 0
+    },
+    {
+     "name": "foot",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.008,
+      0
+     ],
+     "size": [
+      0.224,
+      0.016,
+      0.224
+     ],
+     "color": "#30353c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "size": [
+      0.144,
+      0.03,
+      0.144
+     ],
+     "color": "#30353c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.065,
+      0.095
+     ],
+     "size": [
+      0.064,
+      0.045,
+      0.064
+     ],
+     "color": "#d3dbe2",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "mark",
+     "brush": "cube",
+     "at": [
+      0,
+      0.083,
+      0.118
+     ],
+     "size": [
+      0.008,
+      0.022,
+      0.008
+     ],
+     "color": "#30353c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "jug",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.2525,
+      0
+     ],
+     "profile": [
+      [
+       0.065,
+       -0.1075
+      ],
+      [
+       0.092,
+       0.0975
+      ],
+      [
+       0.094,
+       0.1075
+      ]
+     ],
+     "color": "#cfeefa",
+     "blend": 0
+    },
+    {
+     "name": "in",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.2675,
+      0
+     ],
+     "profile": [
+      [
+       0.052,
+       -0.1025
+      ],
+      [
+       0.082,
+       0.1025
+      ]
+     ],
+     "color": "#cfeefa",
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "handle",
+     "at": [
+      0.092,
+      0.26,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.144,
+        0.026,
+        0.144
+       ],
+       "color": "#cfeefa",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.092,
+        0.226,
+        0.092
+       ],
+       "color": "#cfeefa",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "clip",
+       "brush": "cube",
+       "at": [
+        0.05,
+        0.0,
+        0.0
+       ],
+       "size": [
+        0.1,
+        0.2,
+        0.052
+       ],
+       "color": "#cfeefa",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "hub",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.172,
+      0
+     ],
+     "size": [
+      0.028,
+      0.04,
+      0.028
+     ],
+     "color": "#d3dbe2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "blade0",
+     "brush": "cube",
+     "at": [
+      0,
+      0.185,
+      0
+     ],
+     "size": [
+      0.095,
+      0.007,
+      0.02
+     ],
+     "color": "#d3dbe2",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      40,
+      16
+     ]
+    },
+    {
+     "name": "blade1",
+     "brush": "cube",
+     "at": [
+      0,
+      0.197,
+      0
+     ],
+     "size": [
+      0.095,
+      0.007,
+      0.02
+     ],
+     "color": "#d3dbe2",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      130,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.372,
+      0
+     ],
+     "size": [
+      0.196,
+      0.032,
+      0.196
+     ],
+     "color": "#30353c",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      0.076,
+      0.03,
+      0.076
+     ],
+     "color": "#e8453c",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

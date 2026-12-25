@@ -1,0 +1,499 @@
+{
+ "about": "Hand puppet with a smiling head and two arms, on a wooden stand.",
+ "tags": {
+  "schema": 1,
+  "is": "puppet",
+  "aka": [
+   "hand puppet",
+   "glove puppet"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "wood"
+   },
+   "Cotton": {
+    "material": "cotton"
+   },
+   "Felt": {
+    "material": "felt"
+   },
+   "Wool": {
+    "material": "wool"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "foot",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.015,
+      0
+     ],
+     "size": [
+      0.2,
+      0.03,
+      0.2
+     ],
+     "color": "#b9763c",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "peg",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.09,
+      0
+     ],
+     "size": [
+      0.036,
+      0.14,
+      0.036
+     ],
+     "color": "#b9763c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cotton",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "glove",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.195,
+      0
+     ],
+     "profile": [
+      [
+       0.082,
+       -0.095
+      ],
+      [
+       0.07,
+       -0.015
+      ],
+      [
+       0.055,
+       0.075
+      ],
+      [
+       0.03,
+       0.095
+      ]
+     ],
+     "color": "#3f8fd6",
+     "blend": 0
+    },
+    {
+     "name": "in",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.12,
+      0
+     ],
+     "profile": [
+      [
+       0.07,
+       -0.04
+      ],
+      [
+       0.035,
+       0.02
+      ],
+      [
+       0,
+       0.04
+      ]
+     ],
+     "color": "#24598f",
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "hem",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.1125,
+        0
+       ],
+       "size": [
+        0.176,
+        0.024999999999999994,
+        0.176
+       ],
+       "color": "#ffd23c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.1125,
+        0
+       ],
+       "size": [
+        0.14,
+        0.225,
+        0.14
+       ],
+       "color": "#ffd23c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "dot0",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.175,
+      0.07
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "color": "#ffd23c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "dot1",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.215,
+      0.063
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "color": "#ffd23c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm",
+     "brush": "cylinder",
+     "from": [
+      0.04,
+      0.23,
+      0
+     ],
+     "to": [
+      0.135,
+      0.27,
+      0.01
+     ],
+     "radius": 0.027,
+     "color": "#3f8fd6",
+     "blend": 0,
+     "round": 0.3,
+     "mirror": "x"
+    },
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.278,
+      0
+     ],
+     "size": [
+      0.124,
+      0.018,
+      0.124
+     ],
+     "color": "#f2f5f7",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Felt",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "head",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.355,
+      0
+     ],
+     "size": [
+      0.15,
+      0.15,
+      0.14
+     ],
+     "color": "#f7c79a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hand",
+     "brush": "sphere",
+     "at": [
+      0.14,
+      0.272,
+      0.012
+     ],
+     "size": [
+      0.048,
+      0.048,
+      0.048
+     ],
+     "color": "#f7c79a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "nose",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.345,
+      0.075
+     ],
+     "size": [
+      0.032,
+      0.032,
+      0.032
+     ],
+     "color": "#f29a80",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "eye",
+     "brush": "sphere",
+     "at": [
+      0.028,
+      0.368,
+      0.066
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "color": "#30353c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "cheek",
+     "brush": "sphere",
+     "at": [
+      0.045,
+      0.33,
+      0.058
+     ],
+     "size": [
+      0.028,
+      0.022,
+      0.016
+     ],
+     "color": "#f0807a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "mouth",
+     "at": [
+      0,
+      0.338,
+      0.064
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "m",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.064,
+          0.016,
+          0.064
+         ],
+         "color": "#a8262c",
+         "round": 0.1,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.042,
+          0.21600000000000003,
+          0.042
+         ],
+         "color": "#a8262c",
+         "round": 0,
+         "blend": 0,
+         "axis": "z",
+         "mode": "sub"
+        },
+        {
+         "name": "clip",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.029,
+          0.0
+         ],
+         "size": [
+          0.1,
+          0.042,
+          0.032
+         ],
+         "color": "#a8262c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wool",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.395,
+      -0.015
+     ],
+     "size": [
+      0.168,
+      0.11,
+      0.155
+     ],
+     "color": "#e0701f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "fringe",
+     "brush": "cube",
+     "at": [
+      0,
+      0.34,
+      0.06
+     ],
+     "size": [
+      0.2,
+      0.09,
+      0.09
+     ],
+     "color": "#e0701f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "tuft",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.455,
+      0
+     ],
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "color": "#e0701f",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "side",
+     "brush": "sphere",
+     "at": [
+      0.078,
+      0.355,
+      -0.01
+     ],
+     "size": [
+      0.055,
+      0.055,
+      0.055
+     ],
+     "color": "#e0701f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}
