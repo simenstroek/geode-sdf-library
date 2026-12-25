@@ -35,11 +35,11 @@ def samples(ctrl, n):
     t = np.linspace(0, d[-1], n)
     return np.stack([np.interp(t, d, c[:, i]) for i in range(3)], 1), d[-1]
 
-def ribbon(name, ctrl, n, width, thick, face, col, fold=0.0, ruffle=0.0, waves=5, blend=.25, phase=0.0, over=3.2):
+def ribbon(name, ctrl, n, width, thick, face, col, fold=0.0, ruffle=0.0, waves=5, blend=.25, phase=0.0, over=3.2, skip=0):
     """A leaf-like blade along a path: flattened ellipsoids, two halves folded at the middle.
     width(t), face = the side the blade looks to, fold in degrees, ruffle = edge wave height."""
     pts, ln = samples(ctrl, n); out = []; step = ln/(n-1)
-    for i, p in enumerate(pts):
+    for i, p in enumerate(pts[:n-skip]):
         t = i/(n-1); T = unit(pts[min(i+1, n-1)]-pts[max(i-1, 0)])
         F = V(*face); N = unit(F-T*(F @ T)); A = unit(np.cross(T, N)); w = width(t)
         for s in (-1, 1):
@@ -293,7 +293,7 @@ def seaweed():
         width = lambda t, wd=wd: max(3.0, wd*.95*min(1, .25+2.6*t)*(1-max(0, t-.55)/.45*.82))
         face = (math.sin(lx*.025+(i-3)*.12), 0, 1)
         n = max(18, int(h/4.5))
-        blade = ribbon(f"frond{i}", ctrl, n, width, 1.6, face, C[i % 4], fold=6, blend=1.0, over=3.0)
+        blade = ribbon(f"frond{i}", ctrl, n, width, 2.0, face, C[i % 4], fold=6, blend=1.3, over=3.0, skip=2)
         m = max(14, int(h/3.6)); mid, ln_ = samples(ctrl, m)
         for s_ in (-1, 1):
             edge = []
@@ -304,7 +304,7 @@ def seaweed():
             blade.append(tube(f"edge{i}_{'a' if s_ > 0 else 'b'}", edge+[(*mid[-1], 1.05)], C[i % 4], 1.6))
         weed.append(grp(f"blade{i}", blade))
         pts, _ = samples(ctrl, 11)
-        weed.append(tube(f"rib{i}", [(*(p+V(0, 0, 1.25)*(1-k/12)), 1.25*(1-k/14)) for k, p in enumerate(pts[:-1])], RIB if i % 3 else "#b4c64c", .4))
+        weed.append(tube(f"rib{i}", [(*(p+V(0, 0, 1.25)*(1-k/12)), max(.95, 1.4*(1-k/14))) for k, p in enumerate(pts[:-2])], RIB if i % 3 else "#b4c64c", .4))
         weed.append(tube(f"root{i}", [(x*1.4, 6.5, z*1.4+2, 1.5), (x, 11, z, 1.7), (*pts[2], 1.3)], C[2], .8))
     for i in range(9):
         a = i*.7; weed.append(tube(f"hold{i}", [(0, 12, -1, 2.0), (math.cos(a)*9, 9.5, math.sin(a)*8, 1.5), (math.cos(a)*16, 7, math.sin(a)*13, 1.0)], C[2], .8))
@@ -370,7 +370,7 @@ def easel():
     def dab(n, x, y, w, h, c, lift, ang=0):
         return cyl(n, [0, 0, 0], .5, 1, c) if False else grp(n, [ball("d", [0, 0, 0], [w, h, 1.0], c)], at=[x, y, lift], rotate=[0, 0, ang])
     paint = [box("sky", [0, 6, 0], [CW-7, CH-19, .5], SKY, round=.1), box("ground", [0, -26, .05], [CW-7, 11, .7], GRASS, round=.3),
-             dab("hill", -9, -22, 30, 9, GRASS, .0), dab("hill2", 13, -23, 26, 7, "#74a84a", .1),
+             dab("hill", -9, -22, 28, 9, GRASS, .0), dab("hill2", 11.5, -23, 23, 7, "#74a84a", .1),
              dab("cloud1", -14, 23, 13, 5, "#ffffff", .2), dab("cloud2", -9, 25, 9, 6, "#ffffff", .25),
              rod("stem", (1, -27, .5), (0, -2, .5), .9, GRN, round=.5),
              dab("leafl", -5, -15, 11, 4.4, GRN2, .5, -28), dab("leafr", 6.4, -11, 11, 4.4, GRN, .5, 30)]
@@ -411,7 +411,7 @@ def clipboard():
     def tri(n, c, half, apex, y, z0, rot, col):
         return grp(n, [grp("tri", [box("sq", [0, 0, 0], [half*1.414, .24, half*1.414], col, rotate=[0, 45, 0]),
                                   box("keep", [0, 0, half], [half*3, 1, half*2], col, mode="intersect")])], at=c, rotate=[0, 45, 0])
-    flap = [box("root", [0, 0, .45], [h*2-.5, .24, 1.2], PAP),
+    flap = [box("root", [0, 0, .4], [h*2-1.5, .24, 1.1], PAP),
             grp("tip", [grp("tri", [box("sq", [0, 0, 0], [(h-.7)*1.414*1.0+.0, .24, (h-.7)*1.414], "#e9e6dc", rotate=[0, 45, 0]),
                                     box("keep", [0, 0, 5], [20, 2, 10], "#e9e6dc", mode="intersect")])], at=[0, 0, .9], rotate=[-24, 0, 0])]
     sheet.append(grp("lift", [grp("flap", flap, rotate=[-10, 0, 0])], at=[round(mid[0], 3), 1.06, round(mid[1], 3)], rotate=[0, 45, 0]))
@@ -508,10 +508,9 @@ def spatula():
     steel = [grp("head", blade["children"]+slots) if False else blade]+slots
     # bent neck: a flat strap rising to the handle
     path = [(.31, -6.4), (.32, -4.8), (.9, -3.5), (2.3, -1.8), (3.15, -.3), (3.3, 1.2), (3.15, 3.0)]
-    widths = [4.6, 2.9, 2.0, 1.7, 1.6, 1.6]
-    for i, ((y0, z0), (y1, z1)) in enumerate(zip(path, path[1:])):
-        steel.append(beam(f"neck{i}", (0, y0, z0), (0, y1, z1), widths[i], .6, ST, face=(0, 1, 0), round=.3, blend=.15))
-    steel.append(box("fillet", [0, .31, -5.7], [6.2, .6, 1.2], ST, round=.4, blend=.6))
+    strap = [beam(f"neck{i}", (0, y0, z0), (0, y1, z1), 7, .65, ST, face=(0, 1, 0), round=.15, blend=.2) for i, ((y0, z0), (y1, z1)) in enumerate(zip(path, path[1:]))]
+    taper = hull("flare", [(x, y, z) for x, z in ((-3.1, -6.6), (3.1, -6.6), (.85, -3.8), (-.85, -3.8)) for y in (-1, 5)], ST)
+    steel.append(grp("neck", [grp("strap", strap), grp("plan", [taper, box("bar", [0, 2, -.3], [1.7, 7, 7.6], ST)], mode="intersect")]))
     # handle from z 3 to 16.5, sloping down to rest its end on the table
     a, b = V(0, 3.15, 2.6), V(0, 1.15, 16.4)
     T = unit(b-a); U = unit(V(0, 1, 0)-T*T[1]); ln = float(np.linalg.norm(b-a))
@@ -533,23 +532,23 @@ def spatula():
 @piece
 def pitchfork():
     W, W2, W3 = "#c99656", "#b07e42", "#8e5f2e"
-    IR, IR2, IR3 = "#666d75", "#848c95", "#474d54"
+    IR, IR2, IR3 = "#848d97", "#a3abb4", "#545b63"
     def sx(y): return .9*math.sin(y/34+.4)
     def sz(y): return .6*math.sin(y/26)
-    wood = [tube("shaft", [(sx(y), y, sz(y), r) for y, r in ((2.2, 2.05), (6, 2.15), (20, 1.85), (38, 1.95), (56, 1.75), (74, 1.9), (90, 1.72), (104, 1.85), (116, 1.7))], W, 0),
-            ball("butt", [sx(2.2), 2.2, sz(2.2)], 4.4, W),
+    wood = [tube("shaft", [(sx(y), y, sz(y), r) for y, r in ((2.6, 2.4), (6, 2.55), (20, 2.2), (38, 2.35), (56, 2.1), (74, 2.28), (90, 2.08), (104, 2.2), (116, 2.0))], W, 0),
+            ball("butt", [sx(2.6), 2.6, sz(2.6)], 5.2, W),
             grp("grain", [rod("g1", (sx(20)+1.9, 22, sz(20)+.4), (sx(46)+1.85, 47, sz(46)+.5), .16, W3, round=.5), rod("g2", (sx(60)-.4, 62, sz(60)+1.85), (sx(80)-.3, 80, sz(80)+1.85), .15, W3, round=.5)], mode="sub")]
     wood.append(el("knot", (sx(70)+1.45, 70, sz(70)+.9), (.9, 1.8, 1.2), W3))
     cx, cz = sx(116), sz(116)
-    iron = [lathe("socket", [cx, 118, cz], [[0, -9], [2.15, -8.9], [2.35, -8], [2.2, -6], [2.35, 2], [1.7, 7], [1.25, 10.5], [1.05, 14], [0, 14.1]], IR),
-            grp("band", [cyl("b", [cx, 110.6, cz], 2.55, 1.5, IR2, round=.25), cyl("c", [cx, 118.5, cz], 2.5, 1.2, IR2, round=.25)]),
-            box("split", [cx, 113, cz+2.3], [.35, 9, .9], IR3, mode="sub")]
-    iron += [ball(f"rivet{i}", [cx+s*2.3, y, cz], 1.5, IR2) for i, (s, y) in enumerate(((1, 114), (-1, 114), (1, 121), (-1, 121)))]
+    iron = [lathe("socket", [cx, 118, cz], [[0, -9], [2.6, -8.9], [2.85, -8], [2.65, -6], [2.8, 2], [2.2, 7], [1.75, 10.5], [1.55, 14], [0, 14.1]], IR),
+            grp("band", [cyl("b", [cx, 110.6, cz], 3.1, 1.6, IR2, round=.25), cyl("c", [cx, 118.5, cz], 3.05, 1.4, IR2, round=.25)]),
+            box("split", [cx, 113, cz+2.8], [.4, 9, .9], IR3, mode="sub")]
+    iron += [ball(f"rivet{i}", [cx+s*2.75, y, cz], 1.8, IR2) for i, (s, y) in enumerate(((1, 114), (-1, 114), (1, 121), (-1, 121)))]
     # the head: a forged bow carrying curved tapering tines
-    iron.append(tube("bow", [(cx+x, y, cz+z, r) for x, y, z, r in ((-11, 138.5, .8, .95), (-9, 133.5, .2, 1.15), (-4.5, 130.6, 0, 1.3), (0, 130, 0, 1.5), (4.5, 130.6, 0, 1.3), (9, 133.5, .2, 1.15), (11, 138.5, .8, .95))], IR, .6))
+    iron.append(tube("bow", [(cx+x, y, cz+z, r) for x, y, z, r in ((-13, 139, .8, 1.5), (-10.6, 133.5, .2, 1.7), (-5.3, 130.6, 0, 1.85), (0, 130, 0, 2.1), (5.3, 130.6, 0, 1.85), (10.6, 133.5, .2, 1.7), (13, 139, .8, 1.5))], IR, .6))
     for s, n in ((-1, "l"), (1, "r")):
-        iron.append(tube(f"tine_{n}", [(cx+s*x, y, cz+z, r) for x, y, z, r in ((10.6, 137, .6, 1.0), (11.3, 143, 1.3, .98), (11.4, 150, 2.6, .86), (11.0, 156, 4.8, .66), (10.4, 161, 8, .42), (10.0, 164, 10.8, .14))], IR, .5))
-    iron.append(tube("tine_m", [(cx, y, cz+z, r) for y, z, r in ((129, 0, 1.3), (137, .4, 1.05), (144, 1.3, .98), (151, 2.8, .86), (157, 5.1, .66), (162, 8.3, .42), (165, 11, .14))], IR, .5))
+        iron.append(tube(f"tine_{n}", [(cx+s*x, y, cz+z, r) for x, y, z, r in ((12.6, 137, .6, 1.55), (13.4, 143, 1.3, 1.5), (13.5, 150, 2.6, 1.35), (13.1, 156, 4.8, 1.15), (12.4, 161, 8, .85), (12.0, 164, 10.8, .55))], IR, .5))
+    iron.append(tube("tine_m", [(cx, y, cz+z, r) for y, z, r in ((129, 0, 1.8), (137, .4, 1.6), (144, 1.3, 1.5), (151, 2.8, 1.35), (157, 5.1, 1.15), (162, 8.3, .85), (165, 11, .55))], IR, .5))
     about = "Pitchfork: a long, slightly uneven ash shaft with a rounded butt and a knot, a split iron socket with collars and rivets, and a forged bow carrying three curved tines that taper to points."
     return about, tags("pitchfork"), [lay("Wood", wood, .65), lay("Iron", iron, .45, .7)]
 

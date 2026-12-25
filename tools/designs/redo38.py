@@ -1,11 +1,11 @@
 """REDO38: what burnt or blown-apart animals leave behind: steak and chops, raw meat and venison, roast venison (part 1: the chops and raw meat).
 Usage: python tools/designs/redo38.py [name ...]   (writes the candidate; no name: all)
 Designed in cm inside one group of size .01 per layer. Colour areas are inlaid skins (the body's own surface a hair proud).
-Part 2 (birds, fish) is in redo38b.py."""
+Part 2: roast venison, the two birds, the grilled fish and the sashimi."""
 import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import box, cyl, grp
+from sdfkit import S, box, cyl, grp
 from he01 import R, euler
 from people import unit, V
 from redo15 import Field, el, sub, tube, inlay, lay
@@ -74,8 +74,8 @@ def steak():
     # fat rim a little inside, the muscle drawn over everything but the back edge
     inner = muscle([(x, z-.35, r-.1) for x, z, r in STEAK_IN], MEAT, T)
     red = inlay("muscle", body, inner, MEAT, .1, .9)
-    bars = [grp("cross", [stripes("one", 45, [-10.4, -7.8, -5.2, -2.6, 0, 2.6, 5.2, 7.8, 10.4], .6, T, SEAR),
-                          stripes("two", -45, [-10.4, -7.8, -5.2, -2.6, 0, 2.6, 5.2, 7.8, 10.4], .6, T, SEAR)]),
+    bars = [grp("cross", [stripes("one", 45, [-5.2, -2.6, 0, 2.6, 5.2, 7.8], .6, T, SEAR),
+                          stripes("two", -45, [-5.2, -2.6, 0, 2.6, 5.2, 7.8], .6, T, SEAR)]),
             grp("only", muscle([(x, z-.5, r-.55) for x, z, r in STEAK_IN], SEAR, T), mode="intersect")]
     grill = grp("grill", [grp("spots", bars), *[s for s in inlay("g", body, [bars[0]], SEAR, .22, 0)["children"][1:]]])
     meat = body+[red, grill]
@@ -163,7 +163,7 @@ def chop_lamb(raw):
         meat.append(inlay("marbling", body, marks, PALE, .2, 0))
         meat.append(inlay("strip", body, [vein("bone_meat", ((1.2, .4, .3), (1.2, -1.0, .36), (1.2, -2.0, .2)), 2.4, MEAT)], MEAT, .18, 0))
     else:
-        bars = [grp("cross", [stripes("bars", 50, [-4.2, -2.1, 0, 2.1, 4.2], .55, T, SEAR, (-.4, 3.6)), stripes("bars2", -50, [-4.2, -2.1, 0, 2.1, 4.2], .55, T, SEAR, (-.4, 3.6))]),
+        bars = [grp("cross", [stripes("bars", 50, [-2.1, 0, 2.1, 4.2], .55, T, SEAR, (-.4, 3.6)), stripes("bars2", -50, [-2.1, 0, 2.1, 4.2], .55, T, SEAR, (-.4, 3.6))]),
                 grp("only", muscle([(x, z+.2, r-.35) for x, z, r in EYE], SEAR, T), mode="intersect")]
         g = inlay("g", body, [bars[0]], SEAR, .22, 0)["children"]
         meat.append(grp("grill", [grp("spots", bars), *g[1:]]))
@@ -231,7 +231,7 @@ def raw_meat():
             facet("cut_left", (-6.2, 3, -.5), (-1, .2, -.25), RED, .4),
             sub(tube("cleft", [(-1.4, 6.6, -4.4, .2), (-.6, 5.9, -1.8, 1.15), (-1.7, 5.7, .8, .9), (-2.0, 5.0, 4.6, .15)], RED), blend=1.0)]
     F = Field(body)
-    seam = [tube("seam", surface_line(F, [(5.0, -2.2, .12), (3.2, -1.6, .25), (1.4, -.2, .36), (.7, 1.6, .2), (-.9, 2.6, .3), (-2.2, 3.4, .18), (-2.6, 4.2, .2)]), FAT),
+    seam = [tube("seam", surface_line(F, [(5.0, -2.2, .1), (4.1, -1.4, .24), (2.9, -1.7, .2), (2.0, -.9, .36), (1.2, -.2, .3), (1.3, .9, .22), (.4, 1.7, .34), (-.6, 1.8, .2), (-1.2, 2.8, .3), (-2.3, 2.9, .2), (-2.6, 4.2, .1)]), FAT),
             tube("seam_fork", surface_line(F, [(1.4, -.2, .2), (-.2, -1.4, .14), (-1.0, -2.8, .06)]), FAT),
             round_line(F, "seam_down", 3.0, [(5.0, -30, .2), (4.6, 0, .2), (4.1, 40, .24), (3.6, 75, .34), (3.4, 110, .18)], FAT),
             round_line(F, "seam_side", 3.0, [(-2.6, 55, .2), (-3.0, 80, .3), (-2.4, 105, .14)], FAT)]
@@ -245,13 +245,6 @@ def raw_meat():
     for i, (x, a) in enumerate(((-3.8, 70), (-.8, 82), (1.4, 68), (-1.8, -78), (2.0, -72), (-4.4, -62))):
         grain.append(round_line(F, f"side{i}", 3.0, [(x-.7, a-22, .03), (x, a, .13), (x+.5, a+22, .08), (x+.9, a+34, .025)], GRAIN))
     grain = [g for g in grain if len(g["points"]) > 1]; seam = [g for g in seam if len(g["points"]) > 1]
-    jr = random.Random(4)
-    for g in seam:
-        q = g["points"]; new = [q[0]]
-        for a, b in zip(q, q[1:]):
-            m = [(a[i]+b[i])/2 for i in range(4)]; m[0] += jr.uniform(-.3, .3); m[2] += jr.uniform(-.3, .3); m[3] *= jr.uniform(.6, 1.35)
-            new += [[round(v, 3) for v in m], b]
-        g["points"] = new
     meat = body+[inlay("fat_cap", body, cap, FAT, .08, .3), inlay("grain", body, grain, GRAIN, .12, 0), inlay("fat", body, seam, FAT, .24, .1)]
     about = "Mass: a rough thick chunk of raw meat: unequal rounded lobes with flat knife cuts and a cleft between two muscles, a forked fat seam over the top and down the sides, a fat cap at the back and fine grain lines."
     return about, tags("raw_meat"), [lay("Meat", meat, .4)]
@@ -327,6 +320,134 @@ def roast_venison():
     meat = body+[inlay("seared", body, dark, DARK, .1, .5), face("browned", 3.9, 3.7, FACE, .08), face("heart", 2.9, 2.7, PINK, .16)]+string
     about = "Mass: a dark tied roast of venison: a long haunch pinched into swells by four turns of string and one along the top, knotted with two loose ends, a seared dark top and one end carved to show a pink heart."
     return about, tags("roast_venison"), [lay("Venison", meat, .45)]
+
+
+# ================================================================ birds
+def chicken(raw):
+    SKIN, TONE, FOLD, BONE, STRING = ("#eec5b0", "#e3a596", "#d99a8c", "#eadcc4", "#d9cfae") if raw else ("#d28420", "#b4620f", "#b8680f", "#ecd9ac", "#e2cf9c")
+    body = [el("main", (0, 6.4, -2.6), (14.6, 12.6, 17.0), SKIN),
+            el("breast", (2.4, 8.2, -3.8), (9.0, 9.6, 13.6), SKIN, blend=1.0, mirror="x"),
+            el("rump", (0, 4.8, 4.6), (10.0, 8.0, 9.0), SKIN, blend=1.4),
+            el("front", (0, 5.6, -9.4), (9.6, 8.2, 6.6), SKIN, blend=1.4),
+            tube("neck", [(0, 5.0, -10.6, 2.4), (0, 4.0, -12.4, 1.7), (0, 3.4, -13.2, 1.35)], SKIN, .7),
+            tube("tail", [(0, 4.4, 7.8, 2.3), (0, 4.0, 9.8, 1.5), (0, 4.8, 11.2, .7)], SKIN, .7),
+            facet("under", (0, .15, 0), (0, -1, 0), SKIN, .8),
+            sub(tube("keel", [(0, 13.6, -9.0, .1), (0, 13.45, -5.0, .42), (0, 13.3, -.4, .42), (0, 12.2, 3.4, .1)], TONE), blend=.9),
+            sub(tube("neck_hole", [(0, 3.4, -14.2, .75), (0, 3.55, -13.1, .6)], FOLD), blend=.2)]
+    # wings folded along the flanks: upper arm back to the elbow, forearm forward again, a pointed tip standing out
+    body += [tube("wing_arm", [(5.4, 8.0, -8.2, 2.3), (8.0, 6.8, -4.8, 2.1), (9.2, 4.9, -1.4, 1.6)], SKIN, .3, mirror="x"),
+             tube("wing_fore", [(9.2, 4.9, -1.4, 1.6), (9.7, 3.0, -4.6, 1.4), (9.0, 2.5, -8.0, 1.15)], SKIN, .2, mirror="x"),
+             tube("wing_tip", [(9.0, 2.5, -8.0, 1.1), (9.4, 3.2, -9.0, 1.0), (9.5, 4.3, -9.2, .55)], SKIN, .2, mirror="x"),
+             sub(tube("wing_crease", [(7.2, 6.4, -9.8, .1), (9.2, 4.7, -6.6, .5), (10.0, 4.2, -3.6, .1)], FOLD), blend=.3, mirror="x")]
+    # legs: plump thighs, club-shaped drumsticks rising behind the body and crossed over each other
+    for n, sx, hi in (("r", 1, .75), ("l", -1, -.75)):
+        leg = [tube(f"thigh_{n}", [(sx*5.2, 4.8, -1.2, 2.5), (sx*7.0, 5.4, 2.4, 3.3), (sx*6.8, 6.4, 5.6, 2.7)], SKIN),
+               tube(f"drum_{n}", [(sx*6.7, 6.4, 5.4, 2.3), (sx*5.8, 8.6+hi*.3, 8.2, 2.75), (sx*3.7, 10.6+hi*.6, 10.6, 2.0), (sx*1.2, 12.2+hi, 12.4, .95), (-sx*1.1, 12.9+hi, 13.6, .85)], SKIN, .5),
+               el(f"ankle_{n}", (-sx*1.25, 12.95+hi, 13.7), (2.0, 1.8, 1.9), SKIN, blend=.35)]
+        body.append(grp(f"leg_{n}", leg, blend=.25))
+        body.append(sub(tube(f"leg_crease_{n}", [(sx*4.0, 9.8, -1.8, .06), (sx*5.8, 9.1, 1.8, .27), (sx*4.8, 8.2, 5.0, .25), (sx*3.0, 7.0, 7.4, .05)], FOLD), blend=.6))
+    if raw:
+        body += [sub(tube("fold_side", [(5.4, 2.0, 7.6, .06), (7.6, 2.8, 4.6, .25), (8.2, 2.4, 1.6, .06)], FOLD), blend=.3, mirror="x"),
+                 sub(tube("fold_tail", [(-2.4, 6.6, 9.8, .08), (0, 6.6, 9.6, .25), (2.4, 6.6, 9.8, .08)], FOLD), blend=.3),
+                 sub(tube("fold_neck", [(-2.6, 7.4, -11.4, .08), (0, 8.6, -11.6, .28), (2.6, 7.4, -11.4, .08)], FOLD), blend=.35)]
+    spots = [el("tip_w", (9.5, 4.3, -9.2), (2.0, 1.8, 2.0), TONE, mirror="x")]
+    if not raw:
+        spots += [el("crown", (0, 14.4, -4.0), (10.5, 5.0, 14.0), TONE),
+                  el("ankles", (0, 13.2, 13.2), (6.0, 4.6, 3.6), TONE)]
+    else:
+        spots += [el("ankles", (0, 12.95, 13.7), (5.4, 3.6, 2.6), TONE)]
+    meat = body+[inlay("toasted" if not raw else "rosy", body, spots, TONE, .12, .5)]
+    # string round the crossed ankles
+    for i, z in enumerate((12.55, 13.15)):
+        pts = []
+        for j in range(13):
+            a = 2*math.pi*j/12
+            pts.append((2.35*math.cos(a), 12.75+1.85*math.sin(a), z+.25*math.sin(2*a), .24))
+        meat.append(tube(f"string{i}", pts, STRING))
+    meat += [el("knot", (0, 14.65, 12.85), (.9, .7, 1.0), STRING),
+             tube("string_end", [(0, 14.65, 12.9, .22), (.9, 14.8, 12.4, .2), (1.8, 14.2, 11.9, .17)], STRING),
+             tube("string_end2", [(0, 14.65, 12.9, .22), (-.8, 15.0, 13.3, .2), (-1.7, 14.5, 13.6, .17)], STRING)]
+    bone = []
+    for n, sx, hi in (("r", 1, .75), ("l", -1, -.75)):
+        y = 12.9+hi
+        bone += [tube(f"shaft_{n}", [(-sx*1.0, y, 13.4, .62), (-sx*2.1, y+.15, 14.6, .55), (-sx*2.6, y+.25, 15.2, .6)], BONE),
+                 el(f"condyle_{n}a", (-sx*3.0, y+.6, 15.35), (1.35, 1.25, 1.35), BONE, blend=.3),
+                 el(f"condyle_{n}b", (-sx*2.55, y-.15, 15.75), (1.35, 1.25, 1.35), BONE, blend=.3)]
+    return meat, bone
+
+def bird(name, raw, about):
+    meat, bone = chicken(raw)
+    layers = [lay("Poultry", meat, .55 if raw else .35), lay("Bone_drumsticks", bone, .5)]
+    for l in layers: l["shapes"][0]["size"] = .009   # the bird is drawn a tenth large
+    return about, tags(name), layers
+
+@piece
+def roast_chicken():
+    return bird("roast_chicken", False, "Mass: a whole roast chicken on its back: two breast swells with the keel between, wings folded along the flanks with pointed tips out, plump thighs and drumsticks raised, crossed and tied, bone knuckles showing, a tail and neck stump; golden with a deeper brown on top.")
+
+@piece
+def raw_chicken():
+    return bird("raw_chicken", True, "Mass: the uncooked twin of the roast chicken: pale skin with soft folds at the legs, tail and neck, rosier wing tips and joints, drumsticks crossed and tied with their bone knuckles showing.")
+
+# ================================================================ grilled fish
+@piece
+def grilled_fish():
+    from redo10 import poly
+    SKIN, BACK, FIN, SEAR, FLESH, EYE_W, BLACK = "#c6913f", "#8c6730", "#80521f", "#48280f", "#dcb472", "#efe2b0", "#1c1209"
+    body = [el("trunk", (.05, 1.9, 2.2), (8.2, 3.9, 16.4), SKIN),
+            el("shoulder", (-.3, 1.95, 5.4), (8.0, 4.0, 11.4), SKIN, blend=1.0),
+            el("rear", (-.1, 1.7, -3.4), (5.6, 3.2, 11.4), SKIN, blend=1.0),
+            el("wrist", (0, 1.45, -8.4), (2.3, 2.2, 7.2), SKIN, blend=.8),
+            el("head", (.1, 1.8, 9.8), (6.2, 3.5, 7.4), SKIN, blend=.8),
+            el("snout", (.35, 1.5, 12.7), (2.5, 2.2, 3.4), SKIN, blend=.7),
+            facet("under", (0, .1, 0), (0, -1, 0), SKIN, .5)]
+    F = Field(body)
+    def on(pts, lift=0.0):
+        return [(x, round((top(F, x, z) or 1.5)+lift, 3), z, r) for x, z, r in pts]
+    cuts = [sub(tube(f"score{i}", on([(-2.5, z-1.7, .08), (-1.1, z-.75, .42), (.4, z+.2, .5), (1.9, z+1.3, .1)], .1), FLESH), blend=.25) for i, z in enumerate((-3.4, .1, 3.6))]
+    face = [sub(tube("gill", on([(-2.7, 8.9, .08), (-1.4, 7.9, .26), (.3, 7.5, .3), (1.8, 8.0, .26), (2.7, 9.1, .08)], .05), SEAR), blend=.2),
+            sub(tube("mouth", [(1.75, 1.7, 11.7, .1), (1.45, 1.7, 13.2, .25), (.5, 1.6, 14.6, .22)], SEAR), blend=.15)]
+    skin = body+cuts+face
+    bars = [box(f"bar{i}", [-.1, 4.2, z], [9.5, 4.0, .45], SEAR, rotate=[0, -34, 0], round=.4) for i, z in enumerate((-5.2, -1.65, 1.85, 5.35))]
+    back = [tube("back_band", [(-4.0, 2.6, -9.5, .8), (-3.9, 2.8, -3, 1.9), (-4.0, 3.0, 3, 2.1), (-3.8, 3.0, 8, 1.9), (-1.6, 3.6, 12.5, 1.1)], BACK)]
+    meat = skin+[inlay("back", skin, back, BACK, .08, .4), inlay("grill", skin, bars, SEAR, .16, 0)]
+    def fin(n, pts, y, t, c=FIN, **k):
+        """A flat fin, outline (x, z) seen from above."""
+        return grp(n, [poly("web", pts, -t/2, t/2, c)], at=[0, y, 0], rotate=[90, 0, 0], **k)
+    tail = [grp("tail_fin", [el("lobe", (1.75, 1.35, -12.1), (2.1, 1.0, 5.6), FIN, rotate=[0, -40, 0], mirror="x"),
+                             el("web", (0, 1.35, -11.2), (2.6, .9, 2.8), FIN, blend=.5)])]
+    for i, (x, z) in enumerate(((2.7, -13.2), (1.6, -12.6), (-1.6, -12.6), (-2.7, -13.2))):
+        tail.append(sub(tube(f"ray{i}", [(x*.2, 1.95, -10.8, .1), (x, 1.9, z, .17)], SEAR), blend=.08))
+    meat += tail
+    meat += [fin("dorsal", [(-3.0, 6.4), (-6.0, 3.8), (-5.6, .2), (-2.2, -4.4), (-1.8, 1.0)], 1.5, .7),
+             fin("anal", [(1.5, -3.2), (3.9, -5.4), (3.0, -6.8), (.9, -7.4)], 1.2, .7),
+             fin("pelvic", [(2.2, 6.2), (4.3, 3.6), (3.0, 3.2), (1.8, 4.2)], .8, .7)]
+    pec = on([(.8, 7.2, .2), (1.3, 5.6, .55), (2.0, 3.8, .12)], .12)
+    meat.append(tube("pectoral", pec, FIN, .1))
+    ex, ez = -.45, 11.3; ey = top(F, ex, ez)
+    meat += [el("eye_ring", (ex, ey-.15, ez), (2.0, .85, 2.0), EYE_W),
+             el("pupil", (ex, ey+.17, ez+.05), (1.05, .55, 1.05), BLACK)]
+    about = "Mass: a whole grilled fish lying on its side, head forward: tapered body with a darker back, three scored cuts showing pale flesh, dark grill bars, gill cover, mouth, eye, forked tail and dorsal, anal, pelvic and side fins."
+    return about, tags("grilled_fish"), [lay("Fish", meat, .4)]
+
+# ================================================================ sashimi
+@piece
+def sashimi():
+    FISH, FAT = "#f2763c", "#ffbe94"
+    def one(n, at, tilt, yaw, phase):
+        halves = [box("left", [-.85, -.08, 0], [2.75, 1.15, 5.0], FISH, round=.75, rotate=[0, 0, 7]),
+                  box("right", [.85, -.08, 0], [2.75, 1.15, 5.0], FISH, round=.75, rotate=[0, 0, -7], blend=.5),
+                  S("cylinder", "plan", [0, 0, 0], [4.7, 4, 5.7], FISH, mode="intersect", blend=.35)]
+        body = [grp("cut", halves)]
+        rings = []
+        for i in range(5):
+            r = 2.3+i*.9+phase*.6
+            rings.append(grp(f"arc{i}", [cyl("o", [-4.0, 0, -.9], r+.08+.025*(i % 2), 8, FAT), cyl("i", [-4.0, 0, -.9], r-.07, 9, FAT, mode="sub")]))
+        lines = grp("fat_lines", [grp("spots", rings), *inlay("l", body, [], FAT, .14)["children"][1:]])
+        return grp(n, body+[lines], at=list(at), rotate=[0, yaw, tilt])
+    meat = [one("slice_a", (-2.25, 1.22, .05), 19, 3, 0), one("slice_b", (0, 1.34, -.1), 23, -2, .4), one("slice_c", (2.2, 1.42, .1), 24, 4, .15)]
+    about = "Mass: three slices of raw salmon leaning one on the next, each softly arched with rounded ends, pale fat lines running across in arcs flush with the surface."
+    return about, tags("sashimi"), [lay("Fish", meat, .3)]
 
 
 if __name__ == "__main__":
