@@ -459,7 +459,7 @@ def king():
 FO = "food/props/food/"
 def lettuce():
     PA, PB = "#dfe8bd", "#c9dba0"; TH = .054; g = np.random.default_rng(12); out = []
-    def leaf(n, prof, c, ci, half, top, wav, y0, seed, veins=3, tilt=(0, 0, 0), k=3, turn=0, low=-.9, reach=.60):
+    def leaf(n, prof, c, ci, half, top, wav, y0, seed, veins=3, tilt=(0, 0, 0), k=3, turn=0, low=-.9, reach=.60, TH=TH):
         """One leaf as a thin sheet: a turned body whose skin runs in and out in waves that grow to the rim, less the same body TH smaller, cut to the leaf's outline.
         Set k times round the stem. half: half width, top: height of the tip, wav: depth of the waves, y0: where they begin."""
         q = np.random.default_rng(seed); lo, hi = prof[0][1], prof[-1][1]; m = (lo+hi)/2; F = Coat([lathe("b", [0, m, 0], [[r, y-m] for r, y in prof], c)], (0, 0), 2.6); w = math.degrees(math.atan2(half, prof[len(prof)//2][0]))*1.02
@@ -481,18 +481,18 @@ def lettuce():
         cy = (top+low)/2; outline = grp("outline", [S("cylinder", "oval", [0, cy, 1.5], [2*half, 3.0, top-low], c, axis="z")], mode="intersect", blend=.012)
         nicks = [cyl(f"nick{i}", [half*1.045*math.sin(e_), cy+(top-low)/2*1.045*math.cos(e_), 1.5], .110*q.uniform(.6, 1.3), 3.2, c, axis="z", mode="sub", blend=.02) for i, e_ in enumerate(np.radians([-58, -38, -17, 9, 30, 52])+q.uniform(-.09, .09, 6))]
         # ribs run through the sheet and show on both faces: a broad pale midrib, side veins that leave it one after the other
-        S0 = Coat(solid(TH*.5, c), (0, 0), 2.6); ys = np.linspace(prof[0][1]+.045, top-.22, 6); b = q.uniform(-2, 2); rib = [S0.lay("midrib", [(b*math.sin(3*u), y) for u, y in zip(np.linspace(0, 1, 6), ys)], [.125, .098, .072, .052, .038, .028], PA, lift=[-.02, -.010, .006, .010, .012, .010])]
+        S0 = Coat(solid(min(TH*.5, .040), c), (0, 0), 2.6); ys = np.linspace(prof[0][1]+.045, top-.22, 6); b = q.uniform(-2, 2); rib = [S0.lay("midrib", [(b*math.sin(3*u), y) for u, y in zip(np.linspace(0, 1, 6), ys)], [.125, .098, .072, .052, .038, .028], PA, lift=[-.02, -.010, .006, .010, .012, .010])]
         for i in range(veins):
             for sg in (1, -1):
                 u = .16+.62*(i+(.35 if sg > 0 else 0))/veins; ya = ys[0]+(ys[-1]-ys[0])*u; e_ = sg*w*(reach-.12*i)*q.uniform(.92, 1.06); rise = (top-ya)*.46
-                rib.append(S0.lay(f"vein{i}{sg}", [(b*math.sin(3*u), ya), (e_*.36, ya+rise*.30), (e_*.55, ya+rise*.52), (e_*.74, ya+rise*.68), (e_, min(top-.16, ya+rise))], [.042, .038, .035, .031, .024], tone(PB, c, .30), lift=.012))
+                rib.append(S0.lay(f"vein{i}{sg}", [(b*math.sin(3*u), ya), (e_*.36, ya+rise*.30), (e_*.55, ya+rise*.52), (e_*.74, ya+rise*.68), (e_*.84, min(top-.16, ya+rise*.80))], [.042, .038, .035, .031, .024], tone(PB, c, .30), lift=.012))
         one = grp("leaf", [grp("sheet", [*solid(0, c), inner, box("side", [0, 0, -5], [20, 20, 10.1], c, mode="sub"), outline, *nicks]), grp("ribs", rib, blend=.012)], rotate=[tilt[0], 0, tilt[2]])
         return grp(n, [grp("ring", [one], repeat=rad(k, 0, "y"))], rotate=[0, turn, 0])
-    A = leaf("Outer_low", [[.10, .02], [.55, .10], [.93, .34], [1.10, .68], [1.16, 1.00], [1.22, 1.24], [1.36, 1.44]], "#5f9e3e", "#76b04c", .98, 1.28, .080, .62, 1, 3, (4, 0, 3), 3, 14)
-    B_ = leaf("Outer_high", [[.10, .05], [.48, .14], [.80, .43], [.955, .82], [.99, 1.14], [.96, 1.40], [.93, 1.60], [1.00, 1.76]], "#74b04a", "#8cc25c", .90, 1.60, .075, .80, 2, 3, (-1, 0, -3), 3, 76, reach=.46)
-    C = leaf("Middle", [[.10, .08], [.46, .19], [.74, .50], [.84, .90], [.80, 1.24], [.66, 1.50], [.50, 1.70], [.44, 1.88]], "#93c661", "#a9d277", .72, 1.72, .060, .95, 3, 2, (1, 0, 4), 3, 32)
-    D = leaf("Inner", [[.10, .11], [.40, .25], [.62, .55], [.69, .92], [.62, 1.22], [.46, 1.44], [.28, 1.58], [.16, 1.68]], "#b9d983", "#cbe39a", .56, 1.60, .045, 1.00, 4, 2, (2, 0, -4), 3, 88)
-    heart = grp("Heart", [lathe("core", [0, .72, 0], [[.12, -.60], [.36, -.42], [.48, -.05], [.46, .30], [.32, .56], [.12, .70], [.01, .73]], "#dfe9ab"), *[spl(f"fold{i}", [(.46*math.sin(a), .55, .46*math.cos(a), .05), (.44*math.sin(a+.5), .98, .44*math.cos(a+.5), .07), (.25*math.sin(a+1.1), 1.27, .25*math.cos(a+1.1), .07), (.04*math.sin(a+1.8), 1.36, .04*math.cos(a+1.8), .04)], "#e8efbd", .05) for i, a in enumerate((0, 1.35, 2.5, 3.9, 5.2))]])
+    A = leaf("Outer_low", [[.10, .02], [.55, .10], [.93, .34], [1.10, .68], [1.16, 1.00], [1.22, 1.24], [1.36, 1.44]], "#5f9e3e", "#76b04c", .98, 1.28, .080, .62, 1, 3, (4, 0, 3), 3, 14, reach=.50)
+    B_ = leaf("Outer_high", [[.10, .05], [.48, .14], [.80, .43], [.955, .82], [.99, 1.14], [.96, 1.40], [.93, 1.60], [1.00, 1.76]], "#74b04a", "#8cc25c", .90, 1.60, .075, .80, 2, 3, (-1, 0, -3), 3, 76, reach=.42)
+    C = leaf("Middle", [[.10, .08], [.46, .19], [.74, .50], [.84, .90], [.80, 1.24], [.66, 1.50], [.50, 1.70], [.44, 1.88]], "#93c661", "#a9d277", .72, 1.72, .060, .95, 3, 2, (1, 0, 4), 3, 32, TH=.066)
+    D = leaf("Inner", [[.10, .11], [.40, .25], [.62, .55], [.69, .92], [.62, 1.22], [.46, 1.44], [.28, 1.58], [.16, 1.68]], "#b9d983", "#cbe39a", .56, 1.60, .045, 1.00, 4, 2, (2, 0, -4), 3, 88, TH=.096)
+    heart = grp("Heart", [lathe("core", [0, .72, 0], [[.12, -.60], [.36, -.42], [.50, -.05], [.49, .36], [.32, .56], [.12, .70], [.01, .73]], "#dfe9ab"), *[spl(f"fold{i}", [(.46*math.sin(a), .55, .46*math.cos(a), .05), (.44*math.sin(a+.5), .98, .44*math.cos(a+.5), .07), (.25*math.sin(a+1.1), 1.27, .25*math.cos(a+1.1), .07), (.04*math.sin(a+1.8), 1.36, .04*math.cos(a+1.8), .04)], "#e8efbd", .05) for i, a in enumerate((0, 1.35, 2.5, 3.9, 5.2))]])
     stem = grp("Stem", [lathe("stump", [0, .06, 0], [[.21, -.06], [.225, -.03], [.20, .05], [.30, .14]], PA), cyl("ring", [0, .0, 0], .12, .02, "#c8c596", mode="seam", blend=.02)])
     save(FO+"lettuce", "c03", "Round head of lettuce, drawn in decimetres. Mass: every leaf is a sheet of half a centimetre, a turned body with waves that grow to its rim less the same body a little smaller, cut to an oval with nicks. Four unlike leaves, each set three times round the stem: two dark outer rings that open out, a lighter ring, a pale one that closes over the heart. Added: broad pale midribs and side veins that run through the sheet and show on both faces; folded heart, cut stump. Repeats: radial, one definition per ring.",
          {"schema": 1, "is": "lettuce", "aka": ["salad leaves", "cabbage", "greens"], "mount": "ground", "setting": ["kitchen"], "layers": {"Vegetable": {"material": "vegetable"}}}, [L("Vegetable", [grp("Lettuce", [grp("all", [heart, D, C, B_, A, stem]), box("floor", [0, -1, 0], [9, 2, 9], PA, mode="sub")], size=.092)], .55)])

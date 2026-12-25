@@ -453,7 +453,7 @@ def celery():
         """Three pointed lobes, each with a tooth on either side."""
         def lobe(nm, yaw, ln, w):
             a = math.radians(yaw); u = V(math.cos(a), 0, -math.sin(a)); v = V(math.sin(a), 0, math.cos(a))
-            return grp(nm, [el("mid", u*ln*.52, (ln*1.05, .5, w*.8), col, rotate=[0, yaw, 0]),
+            return grp(nm, [el("mid", u*ln*.52, (ln*1.05, .66, w*.8), col, rotate=[0, yaw, 0]),
                             tube("teeth", [(*(u*ln*.9+v*w*.5), .26), (*(u*ln*.45), .4), (*(u*ln*.9-v*w*.5), .26)], col, .2)], blend=.12)
         return put(n, [lobe("a", 0, 2.4*size, 1.4*size), lobe("b", 55, 1.8*size, 1.1*size), lobe("c", -55, 1.8*size, 1.1*size)], p, euler(M))
     for i, (at, d) in enumerate(ends):
@@ -543,9 +543,9 @@ def cauliflower():
         axis = unit(at_-V(0, 4.4, 0)); M = facing(axis)
         q = random.Random(100+i)
         kids = [el("dome", (0, 0, 0), (2*r, 1.75*r, 2*r), col)]
-        for j in range(8):
-            a = j*2.39996+q.uniform(-.3, .3); h = .93-(j+q.uniform(0, .5))/9.6; s = math.sqrt(max(0, 1-h*h))
-            g = r*q.uniform(.56, .76)
+        for j in range(7):
+            a = j*2.39996+q.uniform(-.3, .3); h = .92-(j+q.uniform(0, .5))/8.4; s = math.sqrt(max(0, 1-h*h))
+            g = r*q.uniform(.6, .8)
             kids.append(el(f"grain{j}", (r*.76*s*math.cos(a), r*.69*h, r*.76*s*math.sin(a)), (g, g*.92, g), GRAIN if j % 3 == 0 else col, blend=.14))
         return grp(f"floret{i}", kids, at=R(at_), rotate=euler(M))
     rings = ((1, 0, 3.0), (5, 35, 2.85), (8, 63, 2.45), (7, 86, 1.75))
@@ -570,7 +570,7 @@ def cauliflower():
             y += .75*abs(q)**2*math.cos(t*15+phase)*t
             ang = a0+q*hw/max(rho, 3.6)
             return V(rho*math.sin(ang), y, rho*math.cos(ang))
-        kids = [sheet("blade", at, 9, 8, .52, col, .7, .6)]
+        kids = [sheet("blade", at, 9, 7, .52, col, .7, .6)]
         kids.append(tube("midrib", [(*at(0, t, .42), r) for t, r in ((0, .7), (.2, .55), (.42, .38), (.62, .26), (.8, .17), (.94, .09))], RIB, .2))
         for j, t in enumerate((.32, .58)):
             for sg in (-1, 1):
