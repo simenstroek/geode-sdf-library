@@ -1,0 +1,655 @@
+{
+ "about": "Mass: a thin panel on a central foot. Cut: the screen opening, side parting line, vent slots and socket bay at the back, a speaker slot below. Added: glass with a diagonal sheen, chin lip and standby light, back swelling, mount screws, leaning neck and plate foot with pads.",
+ "tags": {
+  "schema": 1,
+  "is": "television",
+  "aka": [
+   "tv",
+   "telly",
+   "screen"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Clear_glass_screen": {
+    "material": "clear_glass"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "panel",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "shell",
+       "brush": "cube",
+       "at": [
+        0,
+        0.45399999999999996,
+        -0.009999999999999998
+       ],
+       "size": [
+        1.228,
+        0.712,
+        0.044
+       ],
+       "color": "#353a42",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "opening",
+       "brush": "cube",
+       "at": [
+        0,
+        0.46399999999999997,
+        0.012
+       ],
+       "size": [
+        1.188,
+        0.6519999999999999,
+        0.022
+       ],
+       "color": "#1d2026",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "part_line",
+       "brush": "cube",
+       "at": [
+        0,
+        0.45399999999999996,
+        -0.008
+       ],
+       "size": [
+        1.328,
+        0.8119999999999999,
+        0.004
+       ],
+       "color": "#1d2026",
+       "round": 0,
+       "blend": 0.003,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "chin_lip",
+     "brush": "cube",
+     "at": [
+      0,
+      0.11,
+      0.01
+     ],
+     "size": [
+      1.208,
+      0.014,
+      0.008
+     ],
+     "color": "#646c77",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "led_window",
+     "brush": "cube",
+     "at": [
+      0,
+      0.1205,
+      0.012
+     ],
+     "size": [
+      0.05,
+      0.012,
+      0.006
+     ],
+     "color": "#c9dbe8",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "bulge",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "cube",
+       "at": [
+        0,
+        0.368,
+        -0.05
+       ],
+       "size": [
+        0.9,
+        0.4,
+        0.056
+       ],
+       "color": "#353a42",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "vents",
+       "at": [
+        -0.24,
+        0.45799999999999996,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         1,
+         8,
+         1
+        ],
+        "steps": [
+         0,
+         0.022,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "v",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          -0.078
+         ],
+         "size": [
+          0.23,
+          0.011,
+          0.026
+         ],
+         "color": "#1d2026",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "vents2",
+       "at": [
+        0.24,
+        0.45799999999999996,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         1,
+         8,
+         1
+        ],
+        "steps": [
+         0,
+         0.022,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "v",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          -0.078
+         ],
+         "size": [
+          0.23,
+          0.011,
+          0.026
+         ],
+         "color": "#1d2026",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "bay",
+       "brush": "cube",
+       "at": [
+        0.27,
+        0.268,
+        -0.08
+       ],
+       "size": [
+        0.2,
+        0.12,
+        0.03
+       ],
+       "color": "#1d2026",
+       "round": 0.1,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "ports",
+       "at": [
+        0.27,
+        0.268,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         4,
+         1,
+         1
+        ],
+        "steps": [
+         0.042,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "port",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          -0.064
+         ],
+         "size": [
+          0.022,
+          0.046,
+          0.006
+         ],
+         "color": "#646c77",
+         "round": 0.2,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0.368,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       2,
+       2,
+       1
+      ],
+      "steps": [
+       0.2,
+       0.2,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "screw",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        -0.0765
+       ],
+       "size": [
+        0.032,
+        0.008,
+        0.032
+       ],
+       "color": "#646c77",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "speaker_slot",
+     "brush": "cube",
+     "at": [
+      0,
+      0.099,
+      -0.02
+     ],
+     "size": [
+      0.6,
+      0.012,
+      0.012
+     ],
+     "color": "#1d2026",
+     "round": 0.4,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "neck",
+     "brush": "cube",
+     "at": [
+      0,
+      0.083,
+      -0.052
+     ],
+     "size": [
+      0.12,
+      0.165,
+      0.026
+     ],
+     "color": "#646c77",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      12,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "neck_plate",
+     "brush": "cube",
+     "at": [
+      0,
+      0.183,
+      -0.044
+     ],
+     "size": [
+      0.19,
+      0.1,
+      0.02
+     ],
+     "color": "#353a42",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "foot",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0,
+        0.014,
+        -0.045
+       ],
+       "size": [
+        0.56,
+        0.022,
+        0.25
+       ],
+       "color": "#353a42",
+       "round": 0.45,
+       "blend": 0
+      },
+      {
+       "name": "top",
+       "brush": "cube",
+       "at": [
+        0,
+        0.028,
+        -0.045
+       ],
+       "size": [
+        0.3,
+        0.012,
+        0.15
+       ],
+       "color": "#646c77",
+       "round": 0.6,
+       "blend": 0
+      },
+      {
+       "name": "pad",
+       "brush": "cube",
+       "at": [
+        0.23,
+        0.005,
+        0.05
+       ],
+       "size": [
+        0.05,
+        0.01,
+        0.03
+       ],
+       "color": "#1d2026",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "pad_b",
+       "brush": "cube",
+       "at": [
+        0.23,
+        0.005,
+        -0.14
+       ],
+       "size": [
+        0.05,
+        0.01,
+        0.03
+       ],
+       "color": "#1d2026",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Clear_glass_screen",
+   "roughness": 0.08,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pane",
+     "brush": "cube",
+     "at": [
+      0,
+      0.46399999999999997,
+      0.0024999999999999996
+     ],
+     "size": [
+      1.188,
+      0.6519999999999999,
+      0.007
+     ],
+     "color": "#16222e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "sheen_a",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "face",
+       "brush": "cube",
+       "at": [
+        0,
+        0.46399999999999997,
+        0.004999999999999999
+       ],
+       "size": [
+        1.184,
+        0.6479999999999999,
+        0.0035
+       ],
+       "color": "#263748",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "band",
+       "brush": "cube",
+       "at": [
+        -0.3,
+        0.46399999999999997,
+        0.0034999999999999996
+       ],
+       "size": [
+        0.17,
+        1.4,
+        0.05
+       ],
+       "color": "#263748",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -38
+       ],
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "sheen_b",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "face",
+       "brush": "cube",
+       "at": [
+        0,
+        0.46399999999999997,
+        0.004999999999999999
+       ],
+       "size": [
+        1.184,
+        0.6479999999999999,
+        0.0035
+       ],
+       "color": "#263748",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "band",
+       "brush": "cube",
+       "at": [
+        -0.14,
+        0.46399999999999997,
+        0.0034999999999999996
+       ],
+       "size": [
+        0.05,
+        1.4,
+        0.05
+       ],
+       "color": "#263748",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -38
+       ],
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "glint",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "face",
+       "brush": "cube",
+       "at": [
+        0,
+        0.46399999999999997,
+        0.004999999999999999
+       ],
+       "size": [
+        1.184,
+        0.6479999999999999,
+        0.0035
+       ],
+       "color": "#4a6074",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "band",
+       "brush": "cube",
+       "at": [
+        -0.4,
+        0.46399999999999997,
+        0.0034999999999999996
+       ],
+       "size": [
+        0.02,
+        1.4,
+        0.05
+       ],
+       "color": "#4a6074",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -38
+       ],
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

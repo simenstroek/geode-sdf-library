@@ -722,7 +722,7 @@ def milk_carton():
     pa = math.degrees(math.atan2(rise, h))  # pitch of the gable faces from the level
     def walls(c, g=0, y0=0): return box("walls", [0, (y0+H)/2, 0], [W+2*g, H-y0, W+2*g], c, round=.035)
     # gable: slopes to front and back; the sides are pressed in as triangles that meet the ridge
-    big = .4; ln = math.hypot(h, rise)
+    big = .13; ln = math.hypot(h, rise)
     def plane_(n, p, nr, c, off=0, mode="sub"):
         """A big box lying beyond (sub) or behind (intersect) the plane through p with normal nr (in one of the x-y or y-z planes)."""
         l = math.sqrt(sum(v*v for v in nr)); nx, ny, nz = [v/l for v in nr]
@@ -800,30 +800,33 @@ def chocolate_bar():
     ch.append(cyl("bite", [bx_, .012, bz_], R_, .05, CH_L, mode="sub"))
     for k, a in enumerate(range(92, 189, 19)):
         ch.append(cyl(f"tooth{k}", [round(bx_+(R_-.001)*cs_(a), 5), .012, round(bz_+(R_-.001)*sn_(a), 5)], .0068, .05, CH_L, mode="sub"))
-    # ---- foil: the open wrapping under and round the bar, its torn edges standing up
-    fo = [box("sheet", [0, .0011, .022], [.097, .0022, .098], FO, round=.1),
-          box("bed", [0, .0105, .033], [.0962, .0214, .05], FO, round=.14)]
-    fo += [box(f"tear{k}", [x, .02, .008+dz], [s, .05, s], FO_D, rotate=[0, 45, 0], mode="sub") for k, (x, dz, s) in enumerate(((-.036, 0, .017), (-.012, -.004, .022), (.016, .002, .014), (.038, -.003, .019)))]
-    for k in range(16):
-        x, z = rnd.uniform(-.045, .045), rnd.uniform(.012, .034)
-        fo.append(box(f"crease{k}", [round(x, 4), .022, round(z, 4)], [round(rnd.uniform(.014, .03), 4), .004, .0009], FO_L if k % 2 else FO_D, rotate=[0, rnd.randint(-80, 80), 0], mode="seam", blend=.0009, chamfer=True))
-    for k in range(9):
-        x = -.042+k*.0105+rnd.uniform(-.003, .003)
-        fo.append(box(f"wrinkle{k}", [round(x, 4), .0212, round(rnd.uniform(.016, .029), 4)], [.009, .004, .009], FO_L if k % 2 else FO, rotate=[rnd.randint(-22, 22), rnd.randint(0, 90), rnd.randint(-22, 22)], cone=.6, round=.04))
-    def flap(n, sg, pts, lift):
-        """A peeled-back wing of foil: facets folded along the bar's side, each at its own tilt."""
-        kids = []
-        for k, (z0, z1, out, up, roll) in enumerate(pts):
-            zc, ln = (z0+z1)/2, z1-z0
-            kids.append(grp(f"f{k}", [box("leaf", [sg*out/2, 0, 0], [out, .0024, ln], FO if k % 2 else FO_L, round=.25),
-                                      box("notch", [sg*out, 0, ln*.18], [out*.5, .03, out*.5], FO_D, rotate=[0, 45, 0], mode="sub"),
-                                      box("fold", [sg*out*.45, 0, 0], [.0009, .006, ln*1.4], FO_D, rotate=[0, 24*(-1)**k, 0], mode="seam", blend=.0008)],
-                            at=[sg*.0455, up, zc], rotate=[0, 0, sg*roll]))
-        return kids
-    fo += flap("left", -1, ((-.004, .016, .017, .017, 38), (.012, .032, .026, .019, 22), (.028, .048, .019, .018, 48)), 0)
-    fo += flap("right", 1, ((.006, .024, .012, .016, 52), (.022, .044, .02, .019, 26)), 0)
-    fo += [grp("rim", [{"name": f"r{k}", "brush": "cylinder", "from": [x0, y0, z0], "to": [x1, y1, z1], "radius": .0017, "color": FO_L, "round": 1, "blend": .001}
-                       for k, (x0, y0, z0, x1, y1, z1) in enumerate(((-.048, .019, .008, -.031, .022, .0125), (-.031, .022, .0125, -.016, .0215, .005), (-.016, .0215, .005, .002, .022, .014), (.002, .022, .014, .018, .0215, .008), (.018, .0215, .008, .034, .022, .013), (.034, .022, .013, .048, .019, .007)))])]
+    # ---- foil: one crumpled cuff round the bar, its edge torn in points, two curls peeled out
+    def bite_(n, x, z, s, turn=45): return box(n, [x, .02, z], [s, .06, s], FO_D, rotate=[0, turn, 0], mode="sub")
+    cuff = [box("sheet", [0, .0118, .02], [.098, .0232, .056], FO, round=.14)]
+    for k in range(20):                                   # facets: shallow tilted planes shaved off the top
+        x, z = -.045+.09*((k*7) % 20)/19+rnd.uniform(-.004, .004), -.004+.032*((k*3) % 7)/6
+        cuff.append(box(f"facet{k}", [round(x, 4), round(.0285+rnd.uniform(-.0012, .0006), 4), round(z, 4)], [.022, .012, .022], FO_L if k % 3 == 0 else (FO_D if k % 3 == 1 else FO),
+                        rotate=[rnd.randint(-17, 17), rnd.randint(0, 89), rnd.randint(-17, 17)], mode="sub"))
+    for k, (x, z, q, t) in enumerate(((-.043, -.008, .02, 40), (-.027, -.007, .014, 52), (-.013, -.009, .024, 45), (.004, -.007, .012, 38), (.018, -.008, .021, 50), (.034, -.007, .013, 45), (.047, -.008, .022, 35))):
+        cuff.append(bite_(f"tear{k}", x, z, q, t))
+    for k in range(10):
+        x, z = rnd.uniform(-.042, .042), rnd.uniform(-.002, .024)
+        cuff.append(box(f"crease{k}", [round(x, 4), .022, round(z, 4)], [round(rnd.uniform(.016, .034), 4), .01, .0008], FO_D, rotate=[0, rnd.randint(-75, 75), 0], mode="seam", blend=.0008))
+    fo = [box("sheet", [0, .0011, .022], [.097, .0022, .098], FO, round=.1), grp("cuff", cuff)]
+    def wing(n, sg, z, ln, segs, teeth):
+        """A peeled side of the foil: flat facets folded one after another, the last with a torn edge of points."""
+        out, x, y = [], sg*.0455, .0185
+        for i, (run, ang, c) in enumerate(segs):
+            ex, ey = x+sg*run*cs_(ang), y+run*sn_(ang)
+            k = [box("leaf", [0, 0, 0], [run+.0022, .0022, ln-.004*i], c, round=.2),
+                 box("fold", [0, 0, 0], [.0008, .008, ln*1.3], FO_D, rotate=[0, 28*(-1)**i, 0], mode="seam", blend=.0007)]
+            if i == len(segs)-1:
+                k += [box(f"t{j}", [sg*(run/2+.001), 0, dz], [q, .03, q], FO_D, rotate=[0, 45, 0], mode="sub") for j, (dz, q) in enumerate(teeth)]
+            out.append(grp(f"{n}{i}", k, at=[round((x+ex)/2, 5), round((y+ey)/2, 5), z], rotate=[0, 0, round(sg*ang, 2)]))
+            x, y = ex, ey
+        return out
+    fo += wing("wing_l", -1, .008, .044, ((.011, 18, FO_L), (.01, 48, FO), (.008, 22, FO_L)), ((-.016, .011), (-.003, .008), (.01, .012), (.019, .006)))
+    fo += wing("wing_r", 1, .012, .032, ((.009, 30, FO), (.008, 62, FO_L)), ((-.01, .01), (.003, .007), (.013, .008)))
     # ---- paper wrapper: a sleeve over the near end, its end folded like an envelope
     W_, T_, z0, z1 = .1015, .0285, .025, .101
     pa = [grp("sleeve", [box("body", [0, T_/2, (z0+z1)/2], [W_, T_, z1-z0], KR, round=.12),
