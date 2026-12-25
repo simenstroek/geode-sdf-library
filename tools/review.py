@@ -17,7 +17,7 @@ def main(out, *items):
         t = json.loads((path / "type.json").read_text(encoding="utf-8"))
         x, y = i % cols*(4*S+12), i//cols*(S+LABEL)
         d.text((x+4, y+3), f"{t['culture']}/{t['id']} {c}", fill=(255, 255, 255))
-        ref = ROOT / "_scratch/refs" / t["culture"] / f"{t['cells'][0]}.jpg" if t.get("cells") else None
+        ref = ROOT / "_scratch/refs" / t["culture"] / f"{t['cells'][0] if t.get('cells') else t['id']}.jpg"   # everyday packs: a picture per id (tools/everyday_refs.py)
         if ref and ref.exists():
             sheet.paste(Image.open(ref).resize((S, S)), (x, y+LABEL))
         im = Image.open(path / "img" / f"{c}_color.png").convert("RGB")

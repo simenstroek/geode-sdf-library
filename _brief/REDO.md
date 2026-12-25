@@ -7,7 +7,7 @@ The user (25 Dec 2026): these are significantly lower in quality than the cultur
 **The bar:** the best culture pieces, such as those in `fantasy`, `norse` and `korean`. Read `_brief/JUDGING.md` and `_brief/GUIDE.md`, then `_brief/EVERYDAY.md`, `_brief/TAGS.md` and `_brief/CONSTRUCTION.md`.
 
 ## One type
-1. Look at its cell in the reference sheet if there is one (`_brief/EVERYDAY_SHEETS.md` says which; the sheets are in `GeodeLibrary/Reference/Everyday` on the shared Google Drive), and at real pictures of the thing: what gives it its outline, its proportions, how its parts meet. Only to learn from: copy no single design, brand or photo, and put no picture in git. `*.jpg` is ignored; keep them under `_scratch/`.
+1. Look at its picture: `python tools/everyday_refs.py "<that folder>"` cuts the nine sheets into `_scratch/refs/<pack>/<id>.jpg`, one for every type, and `tools/review.py` shows it beside the renders (`_brief/EVERYDAY_SHEETS.md` says which; the sheets are in `GeodeLibrary/Reference/Everyday` on the shared Google Drive), and at real pictures of the thing: what gives it its outline, its proportions, how its parts meet. Only to learn from: copy no single design, brand or photo, and put no picture in git. `*.jpg` is ignored; keep them under `_scratch/`.
 2. Look at the present asset and write down what is weak.
 3. Write several candidates that really differ, in the next free numbers (`c02` and up). Not a few more shapes on the old one. Design scripts of the old ones: `tools/designs/ev_*.py`, good for helpers, not as the bar.
 4. Build (`python tools/lib.py build <dir> cNN`) and look large at all sides in `img/cNN_color.png`, then from far off: still known at a glance?

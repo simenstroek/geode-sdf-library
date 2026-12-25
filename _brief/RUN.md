@@ -1,6 +1,8 @@
 # Unattended run: culture packs (since 23 Dec 2026; replaces the older rules below)
 
-**Where the run stands, the next batches and how to set up a new machine: `HANDOFF.md`.**
+**On hold since 25 Dec 2026, 03:40 (user): the everyday, food and vehicles redo comes first, `REDO.md`. Usage limits, number of workers and judging below hold for it too.**
+
+**Where the culture run stands, the next batches and how to set up a new machine: `HANDOFF.md`.**
 
 Goal: every type of the ten packs. The user is away: do not ask, note problems and go on.
 

@@ -1,3 +1,5 @@
+> On hold since 25 Dec 2026, 03:40: the redo of everyday, food and vehicles comes first (`REDO.md`).
+
 # Handoff of the culture run (24 Dec 2026, 15:15 local)
 
 Written when the run was going to move to another machine; the user then let it go on at the first one (24 Dec, 17:40). Do not run it on two machines at once. The table and batches are updated at the end of a round. Read this first, then `RUN.md` (how the manager works), `CULTURES.md` (the builders' brief), `REFERENCE_PACKS.md` and `TAGS.md`.
