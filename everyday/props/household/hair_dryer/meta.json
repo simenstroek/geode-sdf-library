@@ -5,14 +5,17 @@
  "category": "props/household",
  "brief": "Pink hair dryer with a nozzle, air vents and a handle.",
  "layers": [
-  "Plastic"
+  "Plastic",
+  "Plastic_nozzle",
+  "Steel",
+  "Rubber"
  ],
  "dims_m": [
+  0.245,
   0.253,
-  0.258,
-  0.127
+  0.135
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -22,15 +25,34 @@
    "hairdryer",
    "blow dryer"
   ],
-  "mount": "held",
-  "layers": {
-   "Plastic": {
-    "material": "plastic"
-   }
-  },
   "setting": [
    "home",
    "bath"
-  ]
+  ],
+  "mount": "held",
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_nozzle": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "parts": {
+   "nozzle": {
+    "layers": [
+     "Plastic_nozzle"
+    ],
+    "joint": "loose"
+   }
+  }
  }
 }

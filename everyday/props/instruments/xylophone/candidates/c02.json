@@ -1,0 +1,1496 @@
+{
+ "about": "Toy xylophone: eight rainbow metal bars growing shorter, each held by two pins on two converging wooden rails between arched end boards, and two round-headed mallets lying across the bars.",
+ "tags": {
+  "schema": 1,
+  "is": "xylophone",
+  "aka": [
+   "glockenspiel",
+   "toy xylophone"
+  ],
+  "setting": [
+   "school",
+   "home"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Lumber": {
+    "material": "lumber"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Wood_mallets": {
+    "material": "wood"
+   }
+  },
+  "parts": {
+   "mallets": {
+    "layers": [
+     "Wood_mallets"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Lumber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Lumber_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "rail_front",
+       "brush": "cube",
+       "at": [
+        0.0,
+        4.6,
+        6.1
+       ],
+       "size": [
+        41.43486189547763,
+        2.8,
+        2.0
+       ],
+       "color": "#b98243",
+       "round": 0.25,
+       "blend": 0,
+       "rotate": [
+        0,
+        8.3083,
+        0
+       ]
+      },
+      {
+       "name": "rail_back",
+       "brush": "cube",
+       "at": [
+        0.0,
+        4.6,
+        -6.1
+       ],
+       "size": [
+        41.43486189547763,
+        2.8,
+        2.0
+       ],
+       "color": "#b98243",
+       "round": 0.25,
+       "blend": 0,
+       "rotate": [
+        0,
+        -8.3083,
+        0
+       ]
+      },
+      {
+       "name": "end_low",
+       "at": [
+        -20.6,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "board",
+         "brush": "cube",
+         "at": [
+          0,
+          3.7,
+          0
+         ],
+         "size": [
+          2.8,
+          7.4,
+          26.0
+         ],
+         "color": "#d9a55f",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "foot_arch",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          6,
+          3.0,
+          19.0
+         ],
+         "color": "#8d5f2f",
+         "round": 0.6,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "pegs",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "peg",
+           "brush": "cylinder",
+           "at": [
+            -1.45,
+            4.4,
+            -9.8
+           ],
+           "size": [
+            1.8,
+            0.6,
+            1.8
+           ],
+           "color": "#8d5f2f",
+           "round": 0.3,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "peg",
+           "brush": "cylinder",
+           "at": [
+            -1.45,
+            4.4,
+            9.8
+           ],
+           "size": [
+            1.8,
+            0.6,
+            1.8
+           ],
+           "color": "#8d5f2f",
+           "round": 0.3,
+           "blend": 0,
+           "axis": "x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "end_high",
+       "at": [
+        20.6,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "board",
+         "brush": "cube",
+         "at": [
+          0,
+          3.7,
+          0
+         ],
+         "size": [
+          2.8,
+          7.4,
+          17.0
+         ],
+         "color": "#d9a55f",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "foot_arch",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          6,
+          3.0,
+          10.0
+         ],
+         "color": "#8d5f2f",
+         "round": 0.6,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "pegs",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "peg",
+           "brush": "cylinder",
+           "at": [
+            1.45,
+            4.4,
+            -5.3
+           ],
+           "size": [
+            1.8,
+            0.6,
+            1.8
+           ],
+           "color": "#8d5f2f",
+           "round": 0.3,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "peg",
+           "brush": "cylinder",
+           "at": [
+            1.45,
+            4.4,
+            5.3
+           ],
+           "size": [
+            1.8,
+            0.6,
+            1.8
+           ],
+           "color": "#8d5f2f",
+           "round": 0.3,
+           "blend": 0,
+           "axis": "x"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "Steel_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "bar0",
+       "at": [
+        -15.75,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          22.200000000000003
+         ],
+         "color": "#e23b34",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -8.4
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            8.4
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar1",
+       "at": [
+        -11.25,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          20.885714285714286
+         ],
+         "color": "#f58a26",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -7.742857142857144
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            7.742857142857144
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar2",
+       "at": [
+        -6.75,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          19.571428571428573
+         ],
+         "color": "#fbd62f",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -7.085714285714286
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            7.085714285714286
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar3",
+       "at": [
+        -2.25,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          18.25714285714286
+         ],
+         "color": "#4db848",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -6.428571428571429
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            6.428571428571429
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar4",
+       "at": [
+        2.25,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          16.942857142857143
+         ],
+         "color": "#2fb8c9",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -5.771428571428572
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            5.771428571428572
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar5",
+       "at": [
+        6.75,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          15.62857142857143
+         ],
+         "color": "#2f6fd0",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -5.114285714285715
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            5.114285714285715
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar6",
+       "at": [
+        11.25,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          14.314285714285717
+         ],
+         "color": "#8153bd",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -4.457142857142858
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            4.457142857142858
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bar7",
+       "at": [
+        15.75,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "bar",
+         "brush": "cube",
+         "at": [
+          0,
+          6.55,
+          0
+         ],
+         "size": [
+          3.8,
+          1.5,
+          13.000000000000002
+         ],
+         "color": "#ee6aa7",
+         "round": 0.35,
+         "blend": 0
+        },
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            -3.8000000000000007
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          },
+          {
+           "name": "p",
+           "at": [
+            0,
+            0,
+            3.8000000000000007
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "washer",
+             "brush": "cylinder",
+             "at": [
+              0,
+              7.4,
+              0
+             ],
+             "size": [
+              1.7,
+              0.4,
+              1.7
+             ],
+             "color": "#b4bac2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "head",
+             "brush": "sphere",
+             "at": [
+              0.0,
+              7.65,
+              0.0
+             ],
+             "size": [
+              1.25,
+              0.9,
+              1.25
+             ],
+             "color": "#dde1e6",
+             "round": 0,
+             "blend": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood_mallets",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Wood_mallets_g",
+     "at": [
+      0,
+      0.0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "stick0",
+       "brush": "cylinder",
+       "from": [
+        -9.5,
+        8.75,
+        -1.6
+       ],
+       "to": [
+        -2.5,
+        8.1,
+        15.5
+       ],
+       "radius": 0.55,
+       "color": "#e7c184",
+       "blend": 0,
+       "round": 1
+      },
+      {
+       "name": "head0",
+       "brush": "sphere",
+       "at": [
+        -9.5,
+        8.75,
+        -1.6
+       ],
+       "size": [
+        3.0,
+        3.0,
+        3.0
+       ],
+       "color": "#e23b34",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "collar0",
+       "brush": "cylinder",
+       "from": [
+        -9.0078,
+        8.7043,
+        -0.3976
+       ],
+       "to": [
+        -8.7049,
+        8.6762,
+        0.3423
+       ],
+       "radius": 0.72,
+       "color": "#8d5f2f",
+       "blend": 0,
+       "round": 0.3
+      },
+      {
+       "name": "butt0",
+       "brush": "sphere",
+       "at": [
+        -2.5,
+        8.1,
+        15.5
+       ],
+       "size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "color": "#b98243",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "stick1",
+       "brush": "cylinder",
+       "from": [
+        6.5,
+        8.75,
+        -1.0
+       ],
+       "to": [
+        11.5,
+        8.1,
+        15.0
+       ],
+       "radius": 0.55,
+       "color": "#e7c184",
+       "blend": 0,
+       "round": 1
+      },
+      {
+       "name": "head1",
+       "brush": "sphere",
+       "at": [
+        6.5,
+        8.75,
+        -1.0
+       ],
+       "size": [
+        3.0,
+        3.0,
+        3.0
+       ],
+       "color": "#2f6fd0",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "collar1",
+       "brush": "cylinder",
+       "from": [
+        6.8875,
+        8.6996,
+        0.2399
+       ],
+       "to": [
+        7.1259,
+        8.6686,
+        1.0029
+       ],
+       "radius": 0.72,
+       "color": "#8d5f2f",
+       "blend": 0,
+       "round": 0.3
+      },
+      {
+       "name": "butt1",
+       "brush": "sphere",
+       "at": [
+        11.5,
+        8.1,
+        15.0
+       ],
+       "size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "color": "#b98243",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

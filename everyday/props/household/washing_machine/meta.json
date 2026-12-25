@@ -7,14 +7,19 @@
  "layers": [
   "Steel",
   "Steel_door",
-  "Clear_glass_door"
+  "Clear_glass_door",
+  "Steel_drum",
+  "Rubber",
+  "Plastic",
+  "Plastic_drawer",
+  "Plastic_dial"
  ],
  "dims_m": [
-  0.64,
-  0.883,
-  0.64
+  0.894,
+  0.894,
+  1.04
  ],
- "candidate": "c01",
+ "candidate": "c02",
  "made": "2026-12-25",
  "human_checked": false,
  "tags": {
@@ -23,6 +28,9 @@
   "aka": [
    "washer",
    "laundry machine"
+  ],
+  "setting": [
+   "home"
   ],
   "mount": "ground",
   "layers": {
@@ -35,11 +43,23 @@
    },
    "Clear_glass_door": {
     "material": "clear_glass"
+   },
+   "Steel_drum": {
+    "material": "steel"
+   },
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_drawer": {
+    "material": "plastic"
+   },
+   "Plastic_dial": {
+    "material": "plastic"
    }
   },
-  "setting": [
-   "home"
-  ],
   "parts": {
    "door": {
     "layers": [
@@ -48,14 +68,62 @@
     ],
     "joint": "hinge",
     "pivot": [
-     -0.22,
-     0.38,
-     0.29
+     -0.23,
+     0.4,
+     0.296
     ],
     "axis": [
      0,
      1,
      0
+    ]
+   },
+   "drum": {
+    "layers": [
+     "Steel_drum"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.4,
+     0.15
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "drawer": {
+    "layers": [
+     "Plastic_drawer"
+    ],
+    "joint": "slide",
+    "pivot": [
+     -0.18,
+     0.765,
+     0.274
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "dial": {
+    "layers": [
+     "Plastic_dial"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.02,
+     0.765,
+     0.29
+    ],
+    "axis": [
+     0,
+     0,
+     1
     ]
    }
   }

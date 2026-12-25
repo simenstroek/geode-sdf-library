@@ -47,9 +47,9 @@ def washing_machine():
             zc("drum_well", [0, DY, 28], 18.2, 52, DK, mode="sub"),
             ring_z("front_bezel", (0, DY, 27), 21.5, 18.2, 1.4, W2),
             box("drawer_slot", [-18, 76.5, 27], [17.4, 9.4, 26], DK, mode="sub"),
-            grp("side_ribs", [box("rib", [30.2, 38, z], [1.4, 56, 2.6], W2, mode="sub", round=.3) for z in (-14, -1, 12)], mirror="x", mode="sub"),
+            grp("side_ribs", [box(f"rib{z}", [30.2, 38, z], [1.4, 56, 2.6], W2, round=.3) for z in (-14, -1, 12)], mirror="x", mode="sub"),
             box("back_recess", [0, 45, -29], [50, 66, 2.4], W2, mode="sub"),
-            grp("vents", [box("slot", [0, y, -28], [20, 1.4, 2], DK, mode="sub") for y in (20, 24, 28)], mode="sub"),
+            grp("vents", [box(f"slot{y}", [0, y, -27.4], [20, 1.4, 2], DK) for y in (20, 24, 28)], mode="sub"),
             grp("screws", [zc("s", [x, y, -27.9], 1.1, 1.2, GR, round=.3) for x in (-22, 22) for y in (15, 75)]),
             grp("hinge_leaves", [box("leaf", [-21.5, DY+y, 27.6], [4, 6, 2.2], CH, round=.25) for y in (-10, 10)]),
             box("latch_slot", [20.2, DY, 27.4], [2.2, 5, 1.6], DK)]
@@ -65,10 +65,9 @@ def washing_machine():
             grp("knuckles", [cyl("k", [0, y, .6], 1.6, 6, CH, round=.2) for y in (-10, 10)]),
             grp("arms", [box("a", [2.4, y, 1.2], [6, 5, 2.4], CH, round=.2) for y in (-10, 10)])]
     glass = [turned("bowl", (23, 0, 2.6), (0, 0, -1), [(14.8, 0), (14.6, 1.6), (13.0, 4.4), (10.0, 6.4), (5.0, 7.6), (0, 7.9)], "#a9d4ec"),
-             turned("hollow", (23, 0, 3.6), (0, 0, -1), [(13.6, 0), (13.4, 2.0), (11.6, 4.6), (8.6, 6.4), (4.0, 7.5), (0, 7.7)], "#8fc0dd", mode="sub"),
-             grp("glint", [spl("g", [(23+10.5*math.cos(a), 10.5*math.sin(a), 2.8-6.4, .55) for a in np.radians((105, 125, 145, 165))], "#e8f6ff")]) ]
-    door = [grp("swung", ring, at=R(pv), rotate=[0, -108, 0])]
-    gl = [grp("swung", glass[:2], at=R(pv), rotate=[0, -108, 0])]
+             turned("hollow", (23, 0, 3.6), (0, 0, -1), [(13.6, 0), (13.4, 2.0), (11.6, 4.6), (8.6, 6.4), (4.0, 7.5), (0, 7.7)], "#8fc0dd", mode="sub")]
+    door = [grp("swung", ring, at=R(pv), rotate=[0, -128, 0])]
+    gl = [grp("swung", glass, at=R(pv), rotate=[0, -128, 0])]
     # drum: perforated steel tub with three lifters
     D, H = "#c4ccd3", "#3a4148"
     drum = [zc("tub", [0, DY, 15], 17.2, 22, D, round=.04), zc("inside", [0, DY, 21], 15.6, 29, "#aab3bb", mode="sub"),
@@ -99,10 +98,10 @@ def washing_machine():
         return out
     rubber += hose("drain", [(-17, 14, -28), (-18, 20, -31.6), (-19, 40, -31.6), (-20, 62, -31.6), (-17, 68, -29.5), (-15, 66, -28)], 1.7, "#8a929a")
     rubber += [spl("inlet", [(17, 72, -28, 1.4), (18.5, 70, -31.4, 1.4), (20, 56, -31.6, 1.4), (20, 34, -31.6, 1.4), (23, 22, -31.2, 1.4), (26, 24, -28.4, 1.4)], BLUE),
-               spl("flex", [(6, 34, -28.4, .7), (7, 30, -30.4, .7), (8, 10, -30.4, .7), (9, 1, -30.6, .7), (16, .9, -31, .7), (24, .9, -30, .7)], DK),
+               spl("flex", [(13, 34, -28.4, .7), (13.5, 30, -30.4, .7), (14, 10, -30.4, .7), (15, 1, -30.6, .7), (19, .9, -31, .7), (25, .9, -30, .7)], DK),
                box("plug", [26, 1.9, -29.6], [4, 3.8, 3.8], DK, round=.3)]
     body += [zc("inlet_nut", [17, 72, -28.4], 2.4, 2.6, CH, round=.2), zc("drain_boss", [-17, 14, -28.4], 2.8, 2.4, W2, round=.2),
-             zc("cable_gland", [6, 34, -28.2], 1.6, 2.0, GR, round=.2)]
+             zc("cable_gland", [13, 34, -28.2], 1.6, 2.0, GR, round=.2)]
     drawer = [box("front", [-18, 76.5, 27.4], [16.6, 8.6, 2.6], W, round=.18),
               box("grip", [-18, 72.4, 29.4], [12, 3.4, 3], GR, round=.4, mode="sub"),
               box("tray", [-18, 76, 18], [15.4, 6.4, 18], W2, round=.05),
@@ -129,7 +128,7 @@ def washing_machine():
 # ================================================================ headphones
 @piece
 def headphones():
-    LE, LE2, CUSH, ST, PL, PL2, AL, AL2 = "#343942", "#262a31", "#454b55", "#aab2bc", "#3b424c", "#565f6b", "#c3cad2", "#8d959f"
+    LE, LE2, CUSH, ST, PL, PL2, AL, AL2 = "#454b55", "#383d46", "#565d68", "#b8c0ca", "#4a5260", "#697381", "#c3cad2", "#8d959f"
     CY = 11.0
     def oval(n, x, ry, rz, t, c, m=24):
         pts = [(x, ry*math.cos(2*math.pi*i/m), rz*math.sin(2*math.pi*i/m), t) for i in range(m+1)]
@@ -177,15 +176,14 @@ def hair_dryer():
     PK, PK2, PK3, DK, DK2, SV = "#f4699f", "#d94e86", "#ff93bc", "#33363d", "#1d1f24", "#d5dae0"
     Y = 19.5
     body = [turned("barrel", (-6.6, Y, 0), (1, 0, 0), [(3.55, 0), (3.85, 2), (4.35, 6), (4.75, 10), (4.8, 12.8), (4.45, 15), (3.55, 16.4)], PK),
-            zc("vent_dummy", [3, Y, 0], .5, .5, PK),
             spl("grip_front", [(1.6, 17.0, 0, 2.3), (2.2, 13.0, 0, 1.85), (3.6, 8.6, 0, 1.7), (4.8, 4.8, 0, 1.75)], PK, 1.0),
             spl("grip_back", [(4.0, 17.0, 0, 2.3), (3.7, 13.0, 0, 1.9), (4.8, 8.6, 0, 1.75), (5.8, 4.8, 0, 1.75)], PK, 1.0),
             box("foot_trim", [6, 2.6, 0], [10, 2.0, 8], PK, mode="sub", rotate=[0, 0, 14]),
-            torus("seam_front", (-4.4, Y, 0), 4.05, .2, PK2, (1, 0, 0), 30),
-            torus("seam_back", (6.6, Y, 0), 4.78, .25, PK2, (1, 0, 0), 30),
+            torus("seam_front", (-4.4, Y, 0), 3.98, .18, PK2, (1, 0, 0), 30),
+            torus("seam_back", (6.6, Y, 0), 4.66, .2, PK2, (1, 0, 0), 30),
             box("parting", [1, Y, 0], [20, 13, .1], PK2, mode="seam", blend=.18),
             xc("intake", [9.9, Y, 0], 3.05, 2.4, DK2, mode="sub"),
-            grp("vents", [box("slot", [x, Y, 4.75], [.55, h, 1.6], DK2, round=.4, mode="sub", rotate=[0, 0, -12]) for x, h in ((3.2, 3.6), (4.5, 4.2), (5.8, 3.6))], mirror="z", mode="sub")]
+            grp("vents", [box(f"slot{h}{x}", [x, Y, 4.75], [.55, h, 1.6], DK2, round=.4, rotate=[0, 0, -12]) for x, h in ((3.0, 3.4), (4.2, 4.2), (5.4, 3.6))], mirror="z", mode="sub")]
     steel = [torus("collar", (-6.2, Y, 0), 3.55, .45, SV, (1, 0, 0), 30), torus("back_ring", (9.7, Y, 0), 3.3, .42, SV, (1, 0, 0), 30)]
     dark = [torus("g1", (9.55, Y, 0), 1.25, .28, DK, (1, 0, 0), 18), torus("g2", (9.55, Y, 0), 2.3, .28, DK, (1, 0, 0), 24),
             grp("spokes", [box("s", [9.4, Y, 0], [.5, 6.4, .45], DK, rotate=[a, 0, 0]) for a in (0, 45, 90, 135)]),
@@ -230,7 +228,7 @@ def stop_sign():
         a, b = V(*a, 0), V(*b, 0); m = (a+b)/2; v = b-a; ang = math.degrees(math.atan2(v[1], v[0]))-90
         return grp(n, [box("mid", [m[0], m[1], 0], [2*r, float(np.linalg.norm(v)), d], c, rotate=[0, 0, ang]),
                        zc("e0", R(a), r, d, c), zc("e1", R(b), r, d, c)])
-    fingers = [bar(f"finger{i}", (x, -5), (x, top), 3.0) for i, (x, top) in enumerate(((-11.25, 13), (-3.75, 18), (3.75, 16), (11.25, 9)))]
+    fingers = [bar(f"finger{i}", (x, -5), (x, top), 2.85) for i, (x, top) in enumerate(((-11.25, 13), (-3.75, 18), (3.75, 16), (11.25, 9)))]
     palm = [grp("heel", [el("e", (0, -9, 0), (28.5, 27, 30), WH), box("keep", [0, -16, 0], [32, 14, 1.3], WH, mode="intersect")]),
             box("palm", [0, -6.2, 0], [28.5, 6.4, 1.3], WH), bar("thumb", (-10.5, -15), (-21.0, -3.0), 3.7)]
     white.append(grp("hand", fingers+palm+[box(f"gap{i}", [x, 3.5, 0], [1.5, 17, 4], RED, mode="sub") for i, x in enumerate((-7.5, 0, 7.5))], at=[X, Y, Z]))
@@ -258,7 +256,7 @@ def stop_sign():
 # ================================================================ street lamp
 @piece
 def street_lamp():
-    GN, GN2, GN3 = "#2e5247", "#223e36", "#416a5c"
+    GN, GN2, GN3 = "#376656", "#2a4d42", "#4b7d6c"
     def disc(n, y, r, h, c=GN3, rnd=.5): return cyl(n, [0, y, 0], r, h, c, round=rnd)
     def oct_(n, y0, y1, r, c): return S("polygon", n, [0, (y0+y1)/2, 0], [2*r, y1-y0, 2*r], c, points=8)
     iron = [grp("plinth", [oct_("a", 0, 9, 30, GN), oct_("b", 8, 17, 25, GN)], rotate=[0, 22.5, 0]),
@@ -281,8 +279,7 @@ def street_lamp():
         t = i/32; a = math.radians(100+t*560); r = 17-13.5*t
         scroll.append((22+r*math.cos(a), 377+r*math.sin(a), 0, 2.1-.5*t))
     iron += [spl("arm", arm, GN), grp("scroll", [spl("s0", scroll[:17], GN3), spl("s1", scroll[16:], GN3)]),
-             ball("scroll_eye", R(scroll[-1][:3]), [6]*3, GN3), ball("arm_tip", [53, 399, 0], [9]*3, GN3),
-             rod("scroll_stay", (3, 374, 0), (7, 374, 0), 1.8, GN)]
+             ball("scroll_eye", R(scroll[-1][:3]), [6]*3, GN3), rod("scroll_stay", (3, 374, 0), (7, 374, 0), 1.8, GN)]
     X = 80.0
     def lz(n, prof, c, **k): return grp(n, [lathe_y("t", prof, c)], at=[X, 0, 0], **k)
     hood = [lz("shade", [(33, 340), (32, 343), (27, 348), (19, 356), (10, 361), (7, 366)], GN),
@@ -306,14 +303,14 @@ def street_lamp():
 @piece
 def table_lamp():
     CR, CR2, SH, SH2, TR, BR, BR2, BU = "#e8dcc0", "#cdbb93", "#f7ecd4", "#fff6de", "#d9c49a", "#c79a48", "#97722f", "#fff3bf"
-    base = [lathe_y("jar", [(6.6, 2.6), (10.2, 5.2), (12.2, 9.5), (12.3, 13.5), (10.6, 18), (7.2, 21.8), (4.6, 23.4), (4.2, 24.6), (5.0, 26.0)], CR),
-            torus("neck_line", (0, 23.6, 0), 4.55, .32, CR2), torus("belly_line", (0, 18.3, 0), 10.45, .25, CR2), torus("belly_line2", (0, 17.2, 0), 11.05, .25, CR2)]
+    base = [lathe_y("jar", [(6.6, 2.6), (8.7, 3.8), (10.4, 5.4), (11.6, 7.3), (12.3, 9.5), (12.55, 11.6), (12.4, 13.8), (11.7, 16.0), (10.6, 18), (9.1, 20), (7.3, 21.7), (5.7, 22.8), (4.6, 23.6), (4.2, 24.6), (5.0, 26.0)], CR),
+            torus("neck_line", (0, 23.6, 0), 4.55, .32, CR2), torus("belly_line", (0, 18.0, 0), 10.55, .22, CR2)]
     brass = [lathe_y("foot", [(10.0, 0), (10.6, .7), (10.2, 1.6), (8.4, 2.2), (7.4, 3.2)], BR), torus("foot_bead", (0, 1.0, 0), 10.45, .5, BR2),
              lathe_y("cap", [(5.2, 25.6), (5.0, 26.6), (2.4, 27.6), (1.6, 29.0), (1.6, 30.0)], BR),
              cyl("socket", [0, 31.6, 0], 2.5, 4.4, BR, round=.15), torus("socket_ring", (0, 33.4, 0), 2.55, .35, BR2), torus("socket_ring2", (0, 30.0, 0), 2.4, .35, BR2),
-             cyl("switch_stem", [3.0, 31.0, 0], .55, 2.0, BR2, axis="x"), ball("chain_cap", [3.9, 30.9, 0], [1.3]*3, BR),
-             grp("chain", [ball(f"bead{i}", [3.9+.12*i, 29.9-.85*i, .15*i], [.95]*3, BR) for i in range(11)]),
-             cyl("pull", [5.2, 20.6, 1.6], .9, 2.2, BR2, round=.6)]
+             cyl("switch_stem", [3.0, 31.0, 0], .55, 2.0, BR2, axis="x"), rod("chain_arm", (2.5, 31.0, 0), (9.6, 30.8, 2.2), .42, BR2), ball("chain_cap", [9.6, 30.8, 2.2], [1.4]*3, BR),
+             grp("chain", [ball(f"bead{i}", [9.6, 30.6-.86*i, 2.2], [1.05]*3, BR) for i in range(11)]),
+             cyl("pull", [9.6, 20.8, 2.2], .9, 2.4, BR2, round=.6)]
     harp = [(2.2, 29.6), (6.2, 32.5), (7.4, 37.5), (6.4, 43), (2.6, 46.8), (0, 47.3)]
     brass += [grp("harp", [spl("wire", [(x, y, 0, .42) for x, y in harp], BR)], mirror="x"),
               cyl("saddle", [0, 47.8, 0], 1.3, 1.6, BR2, round=.2),
@@ -348,10 +345,10 @@ def dartboard():
     for i in range(10):
         cork += [sector(f"gd{i}", 18+36*i, 17.2, 15.4, 1.0, 2.38, GN), sector(f"gt{i}", 18+36*i, 11.2, 9.3, 1.0, 2.38, GN)]
     cork += [zc("outer_bull", [0, CY, 1.75], 3.2, 1.3, GN), zc("bull", [0, CY, 1.85], 1.45, 1.4, RD)]
-    wire = [ring_z(f"ring{i}", (0, CY, 2.35), r+.22, r-.22, .6, ST) for i, r in enumerate((1.45, 3.2, 9.3, 11.2, 15.4, 17.2, 19.9))]
+    wire = [ring_z(f"ring{i}", (0, CY, 2.35), r+.16, r-.16, .6, ST) for i, r in enumerate((1.45, 3.2, 9.3, 11.2, 15.4, 17.2, 19.9))]
     for i in range(20):
         a = math.radians(9+18*i); d = V(math.sin(a), math.cos(a), 0)
-        wire.append(rod(f"spoke{i}", V(0, CY, 2.38)+d*3.2, V(0, CY, 2.38)+d*19.9, .2, ST))
+        wire.append(rod(f"spoke{i}", V(0, CY, 2.38)+d*3.2, V(0, CY, 2.38)+d*19.9, .15, ST))
     wire += [zc("hanger", [0, CY, -2.3], 6, 1.0, ST2), zc("hanger_boss", [0, CY, -2.9], 2, 1.0, ST, round=.3),
              grp("screws", [zc("s", [x, CY+y, -2.1], 1.0, 1.0, ST, round=.4) for x, y in ((0, 14), (-12, -8), (12, -8))])]
     frame = [ring_z("frame", (0, CY, .3), 22.5, 21.2, 4.6, FR), torus("frame_lip", (0, CY, 2.6), 21.85, .62, FR, (0, 0, 1), 36)]
@@ -365,7 +362,7 @@ def dartboard():
         at = V(tip)-d*.7
         steel.append(grp(f"dart{n}", [lathe_y("point", [(.08, 0), (.3, .8), (.34, 3.6)], ST), lathe_y("barrel", [(.34, 3.4), (.78, 4.2), (.82, 7.6), (.55, 8.6)], "#b9933f"),
                                       grp("grooves", [torus(f"g{j}", (0, 4.7+.75*j, 0), .83, .17, "#8a6c2b", m=12) for j in range(4)])], at=R(at), rotate=euler(M)))
-        fin = [el("leaf", (0, 13.4, 0), (4.8, 6.2, .5), col), box("cut", [0, 8+7.0, 0], [8, 2, 2], col, mode="sub")]
+        fin = [el("leaf", (0, 13.2, 0), (4.8, 6.2, 1.0), col), box("cut", [0, 17.2, 0], [8, 3.4, 2], col, mode="sub")]
         flights.append(grp(f"flight{n}", [rod("shaft", (0, 8.2, 0), (0, 13.8, 0), .4, FR),
                                           grp("fin_a", fin), grp("fin_b", [grp("q", fin, rotate=[0, 90, 0])]),
                                           rod("end", (0, 13.6, 0), (0, 14.3, 0), .5, col, .5)], at=R(at), rotate=euler(M)))
@@ -485,19 +482,19 @@ def banjo():
                   rod(f"shoe{i}", q(14.8, -.4), q(16.1, -.4), .85, ST2, .2), rod(f"nut{i}", q(15.7, -3.4), q(15.7, -5.0), .65, ST2, .25)]
     # neck
     NUT = 79.0
-    half = lambda y: 2.95-(y-30)/49*.65
+    half = lambda y: 3.55-(y-30)/49*.75
     def tapered(n, y0, y1, z0, z1, c, grow=0.0, rnd=0):
         k = [box("b", [0, (y0+y1)/2, (z0+z1)/2], [2*(half(y0)+grow), y1-y0, z1-z0], c, round=rnd)]
-        sl = .65/49
+        sl = .75/49
         k += [halfspace("l", (-half(y0)-grow, y0, 0), (-1, sl, 0), c, 200), halfspace("r", (half(y0)+grow, y0, 0), (1, sl, 0), c, 200)]
         return grp(n, k)
-    wood += [tapered("neck", 30.5, NUT+.5, 1.9, 4.7, W2), rod("neck_back", (0, 32.5, 2.3), (0, NUT, 2.6), 2.1, W2, 1),
+    wood += [tapered("neck", 30.5, NUT+.5, 1.9, 4.7, W2), rod("neck_back", (0, 32.5, 2.3), (0, NUT, 2.6), 2.5, W2, 1),
              tapered("board", 31.6, NUT, 4.4, 5.5, EB),
              box("heel", [0, 31.6, .4], [5.2, 4.2, 5.4], W2, round=.35), box("heel_cap", [0, 32.2, -2.3], [4.2, 3.4, 1.4], W3, round=.3),
-             box("nut", [0, NUT+.45, 5.4], [4.8, .9, 1.4], PE),
-             box("head", [0, 87.0, 3.3], [7.8, 15.4, 2.2], W, round=.18),
+             box("nut", [0, NUT+.45, 5.4], [5.8, .9, 1.4], PE),
+             box("head", [0, 87.0, 3.3], [8.8, 15.4, 2.2], W, round=.18),
              zc("head_top", [0, 94.2, 3.3], 3.0, 2.2, W), grp("head_ears", [zc("e", [2.5, 94.0, 3.3], 1.5, 2.2, W)], mirror="x"),
-             box("veneer", [0, 87.4, 4.5], [6.0, 13.6, .7], EB, round=.3),
+             box("veneer", [0, 87.4, 4.5], [7.0, 13.6, .7], EB, round=.3),
              el("inlay", (0, 92.3, 4.85), (1.7, 2.8, .7), PE),
              box("neck_joint", [0, 80.2, 2.9], [5.0, 3.4, 2.4], W2, round=.3)]
     scale = NUT-12.0
@@ -516,10 +513,10 @@ def banjo():
               grp("armrest_screws", [zc("s", [x, 3.6, 5.2], .55, .5, ST2, round=.4) for x in (-1.8, 1.8)])]
     for i, (x, y, side) in enumerate(((-1.0, 83.4, -1), (-1.0, 89.4, -1), (1.0, 86.4, 1))):
         steel += [zc(f"bush{i}", [x*1.5, y, 4.9], .9, .8, ST2), zc(f"post{i}", [x*1.5, y, 5.8], .48, 2.2, ST),
-                  rod(f"shaft{i}", (side*3.6, y, 3.2), (side*6.0, y, 3.2), .55, ST), rod(f"collar{i}", (side*3.8, y, 3.2), (side*4.6, y, 3.2), 1.0, ST2, .3),
-                  el(f"button{i}", (side*6.8, y, 3.2), (2.2, 3.4, 1.4), PE)]
+                  rod(f"shaft{i}", (side*4.1, y, 3.2), (side*6.5, y, 3.2), .55, ST), rod(f"collar{i}", (side*4.3, y, 3.2), (side*5.1, y, 3.2), 1.0, ST2, .3),
+                  el(f"button{i}", (side*7.3, y, 3.2), (2.2, 3.4, 1.4), PE)]
     for i, (x, y) in enumerate(((-1.5, 83.4), (0.0, 89.4), (1.5, 86.4))):
-        xb = x*1.0
+        xb = x*1.05
         post = (-1.5, 83.4) if i == 0 else ((-1.5, 89.4) if i == 1 else (1.5, 86.4))
         steel += [rod(f"str_tail{i}", (xb*.8, 7.6, 5.2), (xb, 12, 6.0), .2, ST), rod(f"string{i}", (xb, 12, 6.0), (xb*.95, NUT+.4, 6.35), .2, ST),
                   rod(f"str_head{i}", (xb*.95, NUT+.4, 6.35), (post[0], post[1], 6.2), .2, ST)]
@@ -551,18 +548,18 @@ def tissue_box():
     card += dots
     bump = lambda u, m, w: math.exp(-((u-m)/w)**2)
     paper = [el("knot", (0, 7.4, 0), (8.6, 2.4, 2.6), WH)]
-    N = 30
-    for leaf, (sign, phase, base_top, peaks) in enumerate(((1, .6, 13.6, ((.24, .13, 3.6), (.74, .11, 5.6))), (-1, 2.5, 13.0, ((.42, .14, 5.0), (.88, .1, 2.6))))):
+    N = 28
+    for leaf, (sign, phase, base_top, peaks) in enumerate(((1, .6, 14.0, ((.24, .19, 2.8), (.73, .17, 4.6))), (-1, 2.5, 13.4, ((.42, .2, 4.0), (.92, .14, 2.2))))):
         for i in range(N+1):
             u = i/N
-            top = base_top+sum(h*bump(u, m, w) for m, w, h in peaks)-.6*math.sin(u*math.pi*5+phase)**2
-            wave = math.sin(u*math.pi*3.2+phase)
+            top = base_top+sum(h*bump(u, m, w) for m, w, h in peaks)
+            wave = math.sin(u*math.pi*3.0+phase)
             x = u-.5
-            pts = [(x*8.2, 7.2, sign*.35+.25*wave, .34),
-                   (x*8.6, 10.0, sign*.55+.75*wave, .32),
-                   (x*10.8+.4*math.sin(u*7+phase), (10.0+top)/2+.5, sign*1.1+1.45*wave, .29),
-                   (x*13.6+.3*sign, top, sign*1.9+1.9*wave, .24)]
-            paper.append(spl(f"fold{leaf}_{i}", pts, WH, .45))
+            pts = [(x*8.2, 7.2, sign*.35+.25*wave, .4),
+                   (x*8.6, 10.0, sign*.55+.7*wave, .4),
+                   (x*10.4, (10.0+top)/2+.4, sign*1.05+1.1*wave, .38),
+                   (x*12.4+.3*sign, top, sign*1.7+1.3*wave, .33)]
+            paper.append(spl(f"fold{leaf}_{i}", pts, WH, .6))
     return ("Box of tissues: teal carton with softly rounded edges, flush pale dots on every side, an oval slot with a rim, end flaps and glue line, "
             "and one white tissue pulled up in two folded leaves with waved sides and peaked edges."), \
         tags("tissue_box", {"Cardboard": "cardboard", "Paper": "paper"}, hollow=("Cardboard",)), \

@@ -299,9 +299,9 @@ def go_kart():
                             bx("notch", -.24, .24, -.1, .5, .8, 1.0, BLUE_D, mode="sub")]),
                grp("nose_stay", [rod("s", (.30, .10, .99), (.34, .11, .96), .03, BLACK)], mirror="x"),
                # front fairing with a plain number plate
-               grp("fairing", [box("panel", [0, .34, .68], [.30, .035, .40], BLUE, rotate=[-52, 0, 0], round=.5),
-                               box("tip", [0, .20, .80], [.26, .05, .16], BLUE, rotate=[-20, 0, 0], round=.5),
-                               cyl("plate", P(0, .352, .693), .095, .042, "#f4c324", rotate=[38, 0, 0], round=.2)]),
+               grp("fairing", [box("panel", [0, .34, .68], [.30, .035, .40], BLUE, rotate=[52, 0, 0], round=.5),
+                               box("tip", [0, .19, .82], [.26, .05, .14], BLUE, rotate=[25, 0, 0], round=.5),
+                               cyl("plate", P(0, .354, .698), .095, .03, "#f4c324", rotate=[52, 0, 0], round=.2)]),
                rod("fair_stay", (0, .09, .74), (0, .28, .70), .02, BLACK),
                grp("pod", [bx("p", .47, .66, .065, .22, -.30, .34, BLUE, round=.45), box("front_cut", [.6, .16, .36], [.4, .3, .2], BLUE_D, rotate=[0, 35, 0], mode="sub"),
                            bx("band", .655, .668, .12, .17, -.18, .18, "#f2f4f6", round=.3)], mirror="x")]
@@ -339,7 +339,7 @@ def ufo():
           torus("inner_ring", [0, .70, 0], .28, .035, AL_L, "y")]
     st.append(grp("legs", [rod("strut", (0, .86, -.20), (0, .09, .14), .055, AL_L, rd=.3), rod("sleeve", (0, .86, -.20), (0, .50, -.015), .078, AL_D, rd=.2),
                            rod("brace", (0, .80, -.48), (0, .40, .0), .032, AL_D), ball("hip", [0, .86, -.20], .18, AL_D), ball("ankle", [0, .11, .13], .13, AL_D),
-                           lathe("pad", [0, .045, .14], [P(0, -.045), P(.20, -.045), P(.21, -.02), P(.12, .02), P(.05, .05), P(0, .05)], AL_L),
+                           lathe("pad", [0, .045, .14], [P(0, -.047), P(.20, -.045), P(.21, -.02), P(.12, .02), P(.05, .05), P(0, .053)], AL_L),
                            box("fin", [0, .80, -.24], [.09, .16, .34], AL, round=.3)], at=[0, 0, 0], repeat=rad(3, 1.02, "y")))
     # seat and console under the dome
     seat = [cyl("floor", [0, 1.27, 0], .62, .05, AL_D), bx("base", -.11, .11, 1.27, 1.43, -.27, -.05, "#3a4048", round=.2),
@@ -420,11 +420,11 @@ def windmill():
     HY, HZ = CY+.7, 3.62
     mid = 3.1
     def bars(n, y0, y1, a):
-        m = round((y1-y0)/.42)
-        return grp(n, [bx("edge", .93, 1.01, y0-mid, y1-mid, -.04, .04, "#8a5a32"), bx("inner", .48, .54, y0-mid, y1-mid, -.04, .04, "#8a5a32"),
-                       grp("rows", [bx("bar", .05, 1.01, -.035, .035, -.035, .035, "#9b6a3e")], at=[0, (y0+y1)/2-mid, 0], repeat=lin(1, m, 1, 0, (y1-y0)/m, 0))],
+        m = max(1, round((y1-y0)/.42))
+        return grp(n, [bx("edge", .91, 1.02, y0-mid, y1-mid, -.055, .055, "#8a5a32"), bx("inner", .46, .55, y0-mid, y1-mid, -.055, .055, "#8a5a32"),
+                       grp("rows", [bx("bar", .05, .99, -.05, .05, -.05, .05, "#9b6a3e")], at=[0, (y0+y1)/2-mid, 0], repeat=lin(1, m+1, 1, 0, (y1-y0)/m, 0))],
                    at=[0, 0, 0], rotate=[0, a, 0])
-    sail = [bx("stock", -.11, .11, .0-mid, 5.95-mid, -.10, .10, "#6e4426", round=.15), bars("lat1", 1.15, 2.75, 8), bars("lat2", 2.75, 4.35, 14), bars("lat3", 4.35, 5.95, 20)]
+    sail = [bx("stock", -.11, .11, .0-mid, 5.95-mid, -.10, .10, "#6e4426", round=.15), bars("lat1", 1.15, 2.78, 6), bars("lat2", 2.72, 4.38, 10), bars("lat3", 4.32, 5.95, 14)]
     sails = [grp("sails", sail, at=[0, HY, HZ], repeat=rad(4, mid, "z")),
              cylz("hub", HZ-.2, HZ+.28, .42, "#4a3525", y=HY, round=.15), cylz("hub_cap", HZ+.2, HZ+.42, .2, "#c9a23a", y=HY, round=.4)]
     canvas = [grp("furled", [sweep("roll", [(-.16, 1.2-mid, .07, .09), (-.19, 2.4-mid, .08, .12), (-.17, 3.8-mid, .08, .10), (-.19, 5.0-mid, .08, .12), (-.15, 5.8-mid, .07, .08)], "#e8dcc0", sub=3),
@@ -447,16 +447,15 @@ def windmill():
 SN, SN_D, SN_L = "#eef4f9", "#a9c3da", "#fbfdff"
 @design("everyday/architecture/buildings/igloo")
 def igloo():
-    R, H = 1.85, 2.0
-    ys = [0, .34, .66, .96, 1.23, 1.47, 1.68, 1.85, 2.0]
-    rr = lambda y: R*math.sqrt(max(0, 1-(y/(H+.02))**2.15))
+    R, H = 1.84, 2.18
+    ys = [0, .36, .70, 1.02, 1.31, 1.57, 1.80, 1.98, 2.18]
+    rr = lambda y: R*math.sqrt(max(0, 1-(y/(H+.03))**2.1))
     prof = [P(rr(0)-.03, -.12)]
-    for i, (a, b) in enumerate(zip(ys[:-2], ys[1:-1])):
+    for a, b in zip(ys[:6], ys[1:7]):
         h = b-a
-        prof += [P(rr(a)+.012, a+h*.18), P(rr(b)-.015, b-h*.18)] if i < 6 else [P(rr((a+b)/2)+.01, (a+b)/2)]
-        prof += [P(rr(b)-.055, b)]
-    prof += [P(0, H)]
-    dome = [lathe("dome", [0, 0, 0], prof[:22] if len(prof) <= 22 else prof[:21]+[prof[-1]], SN)]
+        prof += [P(rr(a)+.004, a+h*.2), P(rr(b)+.004, b-h*.2), P(rr(b)-.02, b)]
+    prof += [P(rr(1.94)-.01, 1.93), P(.42, 2.14), P(0, H+.02)]
+    dome = [lathe("dome", [0, 0, 0], prof, SN)]
     rng = random.Random(5)
     for i, (a, b) in enumerate(zip(ys[:-2], ys[1:-1])):
         rm = rr((a+b)/2); n = max(5, round(2*math.pi*rm/.62))
@@ -468,31 +467,352 @@ def igloo():
     tunnel = arch("tunnel", .78, TZ0, TZ1, .45, SN)
     snow = [body, bx("floor_cut", -3, 3, -1, 0, -3, 3, SN, mode="sub"), tunnel,
             grp("rings", [grp("o", [bx("o", -.9, .9, -.2, .45, -.012, .012, SN_D), cylz("a", -.012, .012, .9, SN_D, y=.45)])], at=[0, 0, 2.02], repeat=lin(1, 1, 3, 0, 0, .38), mode="seam", blend=.035, chamfer=True),
-            grp("vouss", [box("j", [0, 0, 0], [.02, .42, 1.1], SN_D)], at=[0, .45, 2.3], repeat=rad(7, .68, "z"), mode="seam", blend=.03, chamfer=True),
+            grp("vouss", [box("j", [0, 0, 0], [.02, .42, .9], SN_D)], at=[0, .45, 2.3], repeat=rad(7, .68, "z"), mode="seam", blend=.03, chamfer=True),
             bx("leg_joint", -1, 1, .22, .24, 1.8, 2.8, SN_D, mode="seam", blend=.03, chamfer=True),
             grp("hollow", [lathe("d", [0, 0, 0], [P(1.52, -.1), P(rr(.34)-.3, .34), P(rr(.96)-.3, .96), P(rr(1.47)-.28, 1.45), P(0, 1.72)], SN_D)], mode="sub"),
-            arch("door", .50, .6, 3.2, .45, SN_D, mode="sub"), bx("floor_cut2", -3, 3, -1, 0, -3, 3.4, SN, mode="sub")]
+            arch("door", .50, .6, 2.72, .45, SN_D, mode="sub")]
     # snow heaped at the foot
+    drifts = []
     for i in range(11):
-        a = math.radians(38+i*28.5+rng.uniform(-6, 6)); r = R+rng.uniform(-.02, .08)
-        snow.append(oval(f"drift{i}", (r*math.sin(a), 0, r*math.cos(a)), rng.uniform(.7, 1.1), rng.uniform(.14, .26), rng.uniform(.45, .65), SN_L, rotate=[0, math.degrees(a), 0], blend=.09))
-    snow += [oval(f"door_drift{s}", (s*.88, 0, 2.15+.2*s), .5, .2, .9, SN_L, blend=.08) for s in (1, -1)]
-    snow += [bx("floor_cut3", -4, 4, -1, 0, -4, 4, SN, mode="sub"), bx("way", -.49, .49, 0, .5, 1.0, 3.2, SN_D, mode="sub")]
+        a = math.radians(38+i*28.5+rng.uniform(-6, 6)); r = R+rng.uniform(-.08, .0)
+        drifts.append(oval(f"drift{i}", (r*math.sin(a), 0, r*math.cos(a)), rng.uniform(.7, 1.1), rng.uniform(.14, .26), rng.uniform(.45, .65), SN_L, rotate=[0, math.degrees(a), 0], blend=.06))
+    drifts += [oval(f"door_drift{s}", (s*.88, 0, 2.12+.15*s), .5, .2, .8, SN_L, blend=.06) for s in (1, -1)]
+    snow.append(grp("drifts", drifts, blend=.05))
+    snow.append(bx("extent", -2.12, 2.12, -.5, 3, -2.1, 2.74, SN, mode="intersect"))
+    snow += [bx("floor_cut3", -4, 4, -1, 0, -4, 4, SN, mode="sub"), bx("way", -.49, .49, 0, .5, 1.0, 2.72, SN_D, mode="sub")]
     layers = {"Snow": snow}
     about = ("Igloo of snow blocks: pillowy courses that lean in and climb a little, staggered joints in each, a crown stone, an arched tunnel built of rings and wedge blocks, "
              "a real opening into the hollow inside, drifts at the foot.")
     return about, tags("igloo", {"Snow": "snow"}, hollow=["Snow"]), pack(layers, {"Snow": "snow"})
 
 
-def count(l): return sum(count(s["children"]) if "children" in s else 1 for s in l)
-def write(name):
-    if name not in FUN:
-        import redo35b
-    c, fn = FUN[name]
-    about, tg, layers = fn()
-    p = ROOT/DIRS[name]/"candidates"/f"{c}.json"
-    p.write_text(json.dumps(clean({"about": about, "tags": tg, "layers": layers}), indent=1, default=float), encoding="utf-8")
-    print(name, c, sum(count(l["shapes"]) for l in layers), "shapes")
+# ====================================================================== shared: shingled gable roof (ridge along z)
+def spl(n, pts, c, blend=0, **k): return {"name": n, "points": [P(*q) for q in pts], "color": c, "blend": blend, "curvature": k.pop("curvature", 1), **k}
+def shingle_roof(y_top, half, rise, length, rows, cols, tones, t=.035, over=.05):
+    """Both slopes: ridge at height y_top, eaves `half` out and `rise` below. Rows of shingles with gaps, staggered; a board deck under them; ridge cap."""
+    sl = math.hypot(half, rise); ang = math.degrees(math.atan2(rise, half)); rw = sl/rows; cw = length/cols
+    kids = [bx("deck", 0, sl, -t, .004, -length/2+.015, length/2-.015, tones[1])]
+    for i in range(rows):
+        row = [bx("row", -(.012 if i else 0), rw+.02, 0, t*.6, -length/2, length/2, tones[i % 2], round=.15)]
+        row.append(grp("slots", [bx("slot", rw*.15, rw+.2, -.001, .2, -.006, .006, tones[1])], at=[0, 0, r5(cw/4 if i % 2 else -cw/4)], repeat=lin(1, 1, cols+1, 0, 0, r5(cw)), mode="sub"))
+        kids.append(grp(f"row{i}", row, at=[r5(i*rw), r5(.002), 0], rotate=[0, 0, 3.0]))
+    cap = [rod("cap", (0, y_top+t*.9, -length/2-.005), (0, y_top+t*.9, length/2+.005), t*.95, tones[1], rd=.3)]
+    return [grp("slopes", [grp("slope", kids, at=[0, y_top, 0], rotate=[0, 0, r5(-ang)])], mirror="x"), *cap]
+def gable_block(n, halfw, y0, eave, peak, z0, z1, c, **k):
+    """Wall block with a pointed top."""
+    ang = math.degrees(math.atan2(peak-eave, halfw)); B = 6
+    cut = lambda sx: box(f"cut{sx}", P(sx*sn(ang)*B/2, peak+cs(ang)*B/2, (z0+z1)/2), [B, B, B], c, rotate=[0, 0, r5(-sx*ang)], mode="sub")
+    return grp(n, [bx("block", -halfw, halfw, y0, peak+.1, z0, z1, c), cut(1), cut(-1)], **k)
 
-if __name__ == "__main__":
-    for n in sys.argv[1:]: write(n)
+# ====================================================================== CHICKEN COOP
+WAL, WAL_D, TRIM, ROOF, ROOF_D, INSIDE, STRAW = "#c48a4d", "#8a5b2e", "#8f5f33", "#c2402f", "#8f2c22", "#4a2f1c", "#e8c35a"
+@design("everyday/architecture/buildings/chicken_coop")
+def chicken_coop():
+    Y0, EV, PK = .55, 1.36, 1.84; HW, HD, T = .62, .50, .05
+    shell = [gable_block("walls", HW, Y0, EV, PK, -HD, HD, WAL),
+             gable_block("inside", HW-T, Y0+T, EV-.02, PK-.07, -HD+T, HD-T, INSIDE, mode="sub"),
+             # board joints
+             grp("j_fb", [bx("j", -.007, .007, Y0+.02, PK+.1, -HD-.02, -HD+.012, WAL_D)], repeat=lin(9, 1, 1, .135, 0, 0), mode="sub"),
+             grp("j_fb2", [bx("j", -.007, .007, Y0+.02, PK+.1, HD-.012, HD+.02, WAL_D)], repeat=lin(9, 1, 1, .135, 0, 0), mode="sub"),
+             grp("j_side", [bx("j", -HW-.02, -HW+.012, Y0+.02, EV+.05, -.007, .007, WAL_D)], repeat=lin(1, 1, 7, 0, 0, .135), mode="sub"),
+             grp("j_side2", [bx("j", HW-.012, HW+.02, Y0+.02, EV+.05, -.007, .007, WAL_D)], repeat=lin(1, 1, 7, 0, 0, .135), mode="sub"),
+             grp("door_hole", [bx("o", -.37, -.03, Y0+.03, .93, .3, .7, INSIDE), cylz("a", .3, .7, .17, INSIDE, x=-.2, y=.93)], mode="sub"),
+             bx("front_window", .10, .48, .88, 1.20, .3, .7, INSIDE, mode="sub"),
+             bx("side_window", -.8, -.4, .90, 1.18, -.20, .20, INSIDE, mode="sub"),
+             cylz("vent_f", .3, .7, .085, INSIDE, y=1.56, mode="sub"), cylz("vent_b", -.7, -.3, .085, INSIDE, y=1.56, mode="sub")]
+    def frame(n, x0, x1, y0, y1, z0, z1, t=.035): return grp(n, [bx("o", x0-t, x1+t, y0-t, y1+t, z0, z1, TRIM, round=.1), bx("i", x0, x1, y0, y1, z0-.2, z1+.2, TRIM, mode="sub")])
+    wood = [frame("win_frame", .10, .48, .88, 1.20, .49, .53),
+            grp("side_frame", [bx("o", -HW-.03, -HW+.01, .865, 1.215, -.235, .235, TRIM, round=.1), bx("i", -1, 0, .90, 1.18, -.20, .20, TRIM, mode="sub")]),
+            grp("door_frame", [bx("o", -.41, .01, Y0, .93, .49, .53, TRIM), cylz("a", .49, .53, .21, TRIM, x=-.2, y=.93),
+                               grp("i", [bx("o", -.37, -.03, Y0-.1, .93, .3, .7, TRIM), cylz("a", .3, .7, .17, TRIM, x=-.2, y=.93)], mode="sub")]),
+            torus("vent_rim_f", [0, 1.56, HD+.008], .10, .018, TRIM, "z"), torus("vent_rim_b", [0, 1.56, -HD-.008], .10, .018, TRIM, "z"),
+            grp("corner", [bx("post", HW-.035, HW+.022, Y0-.03, EV-.01, HD-.035, HD+.022, TRIM, round=.15), bx("post_b", HW-.035, HW+.022, Y0-.03, EV-.01, -HD-.022, -HD+.035, TRIM, round=.15)], mirror="x"),
+            grp("sill", [bx("fr", -HW-.035, HW+.035, Y0-.075, Y0+.012, HD-.05, HD+.035, TRIM, round=.15), bx("bk", -HW-.035, HW+.035, Y0-.075, Y0+.012, -HD-.035, -HD+.05, TRIM, round=.15)]),
+            grp("sill_side", [bx("s", HW-.05, HW+.035, Y0-.07, Y0+.008, -HD, HD, TRIM, round=.1)], mirror="x"),
+            # legs and braces
+            grp("legs", [bx("front", HW-.11, HW-.02, .0, Y0, HD-.11, HD-.02, WAL_D, round=.1), bx("back", HW-.11, HW-.02, 0, Y0, -HD+.02, -HD+.11, WAL_D, round=.1),
+                         rod("brace_a", (HW-.065, .08, HD-.065), (HW-.065, .46, -HD+.065), .022, TRIM), rod("brace_b", (HW-.065, .46, HD-.065), (HW-.065, .08, -HD+.065), .022, TRIM)], mirror="x"),
+            rod("brace_back", (-HW+.065, .10, -HD+.065), (HW-.065, .44, -HD+.065), .022, TRIM), rod("brace_back2", (-HW+.065, .44, -HD+.065), (HW-.065, .10, -HD+.065), .022, TRIM),
+            # ramp with cleats
+            grp("ramp", [bx("plank", -.17, .17, -.022, .018, 0, 1.10, WAL, round=.1),
+                         grp("cleats", [bx("cleat", -.165, .165, .012, .045, -.022, .022, WAL_D, round=.25)], at=[0, 0, .57], repeat=lin(1, 1, 8, 0, 0, .128)),
+                         bx("joint", -.004, .004, .0, .05, -.1, 1.2, WAL_D, mode="seam", blend=.008)], at=[-.2, Y0+.015, HD+.02], rotate=[30.6, 0, 0])]
+    # nest box on the +x side
+    X0, X1 = HW-.01, HW+.34
+    nest = [bx("box", X0, X1, .62, .93, -.36, .36, WAL, round=.04),
+            box("top_cut", P((X0+X1)/2, .93+.5, 0), [1.0, 1.0, 1.2], WAL, rotate=[0, 0, -20], mode="sub") if False else box("top_cut", P(X0+.5*sn(20), .985+.5*cs(20), 0), [2, 1.0, 1.2], WAL, rotate=[0, 0, -20], mode="sub"),
+            bx("cavity", X0+.04, X1-.04, .66, 1.1, -.32, .32, INSIDE, mode="sub"),
+            grp("joints", [bx("j", X1-.012, X1+.02, .61, 1.0, -.006, .006, WAL_D)], repeat=lin(1, 1, 5, 0, 0, .135), mode="sub"),
+            bx("plank_line", X0, X1+.02, .745, .757, -.4, .4, WAL_D, mode="seam", blend=.008)]
+    shell.append(grp("nest", nest))
+    wood += [rod("nest_brace", (X1-.06, .63, .30), (HW-.02, .40, .30), .022, TRIM), rod("nest_brace2", (X1-.06, .63, -.30), (HW-.02, .40, -.30), .022, TRIM)]
+    cx, cy = (X0+X1)/2, .985-math.tan(math.radians(20))*(X1-X0)/2
+    lid_wood = [grp("lid", [bx("board", -.20, .23, -.004, .032, -.39, .39, WAL, round=.12), grp("batten", [bx("b", -.16, .20, .028, .05, -.022, .022, TRIM, round=.2)], repeat=lin(1, 1, 3, 0, 0, .28))], at=[cx, r5(cy+.003), 0], rotate=[0, 0, -20])]
+    lid_tile = [grp("lid_roof", [bx("sheet", -.205, .245, .046, .068, -.40, .40, ROOF, round=.2),
+                                 grp("rows", [bx("r", -.008, .008, .056, .10, -.45, .45, ROOF_D)], at=[.02, 0, 0], repeat=lin(3, 1, 1, .13, 0, 0), mode="sub"),
+                                 grp("cuts", [bx("c", -.3, .3, .056, .10, -.006, .006, ROOF_D)], repeat=lin(1, 1, 6, 0, 0, .125), mode="sub")], at=[cx, r5(cy+.003), 0], rotate=[0, 0, -20])]
+    roof = shingle_roof(PK+.045, HW+.13, (HW+.13)*(PK-EV)/HW, 2*HD+.22, 6, 9, (ROOF, ROOF_D), .04)
+    wire = [grp("bars_v", [bx("v", -.009, .009, .87, 1.21, .475, .495, "#9aa1a8")], at=[.29, 0, 0], repeat=lin(4, 1, 1, .085, 0, 0)),
+            grp("bars_h", [bx("h", .09, .49, -.009, .009, .48, .50, "#9aa1a8")], at=[0, 1.04, 0], repeat=lin(1, 3, 1, 0, .085, 0)),
+            grp("side_v", [bx("v", -HW+.005, -HW+.025, .89, 1.19, -.009, .009, "#9aa1a8")], at=[0, 0, 0], repeat=lin(1, 1, 3, 0, 0, .10)),
+            bx("side_h", -HW+.008, -HW+.022, 1.031, 1.049, -.21, .21, "#9aa1a8")]
+    rng = random.Random(3)
+    straw = [oval("floor_straw", (-.18, Y0+.05, .26), .5, .11, .34, STRAW)]
+    for i in range(16):
+        x = rng.uniform(-.40, .0); z = rng.uniform(.18, .42); straw.append(rod(f"s{i}", (x, Y0+.08, z), (x+rng.uniform(-.14, .14), Y0+rng.uniform(.09, .15), z+rng.uniform(-.1, .12)), .008, "#f2d478" if i % 2 else STRAW))
+    straw.append(oval("under", (0, .02, 0), 1.5, .065, 1.2, STRAW))
+    for i in range(10):
+        a = i*.63; straw.append(rod(f"u{i}", (.55*math.cos(a), .035, .42*math.sin(a)), (.86*math.cos(a+.2), .012, .70*math.sin(a+.2)), .013, STRAW))
+    layers = {"Lumber": shell, "Wood": wood, "Roof_tile": roof, "Straw": straw, "Wood_lid": lid_wood, "Roof_tile_lid": lid_tile, "Steel_wire": wire}
+    mats = {"Lumber": "lumber", "Wood": "wood", "Roof_tile": "roof_tile", "Straw": "straw", "Wood_lid": "wood", "Roof_tile_lid": "roof_tile", "Steel_wire": "steel"}
+    parts = {"lid": hinge(["Wood_lid", "Roof_tile_lid"], (X0, .99, 0), (0, 0, 1))}
+    about = ("Board chicken coop on four braced legs: gabled house, hollow, with an arched door, wired windows and round vents, red shingled roof; ramp with cleats down from the door; "
+             "nest box on the side with a sloped lid that lifts; straw inside and on the ground.")
+    return about, tags("chicken_coop", mats, parts, ["Lumber"]), pack(layers, mats)
+
+# ====================================================================== DOGHOUSE
+RD, RD_D, BL1, BL2, WHT = "#c8392e", "#8c241d", "#2f6fc0", "#21518f", "#f3efe2"
+@design("everyday/props/garden/doghouse")
+def doghouse():
+    HW, HD, EV, PK, T = .44, .50, .74, 1.08, .045
+    def arch(n, w, sp, z0, z1, c, y0=.0, **k): return grp(n, [bx("o", -w, w, y0, sp, z0, z1, c), cylz("a", z0, z1, w, c, y=sp)], **k)
+    walls = [gable_block("walls", HW, .06, EV, PK, -HD, HD, RD),
+             gable_block("inside", HW-T, .09, EV-.015, PK-.065, -HD+T, HD-T, "#5a2019", mode="sub"),
+             grp("boards", [grp("j", [bx("o", -HW-.05, HW+.05, -.006, .006, -HD-.05, HD+.05, RD_D), bx("i", -HW+.011, HW-.011, -.1, .1, -HD+.011, HD-.011, RD_D, mode="sub")])], at=[0, .565, 0], repeat=lin(1, 8, 1, 0, .122, 0), mode="sub"),
+             arch("door", .215, .42, .3, .8, "#5a2019", y0=.09, mode="sub")]
+    trim = [grp("corner", [bx("f", HW-.035, HW+.02, .06, EV-.005, HD-.035, HD+.02, RD_D, round=.2), bx("b", HW-.035, HW+.02, .06, EV-.005, -HD-.02, -HD+.035, RD_D, round=.2)], mirror="x"),
+            grp("door_trim", [arch("o", .265, .42, HD-.015, HD+.028, WHT, y0=.075), arch("i", .215, .42, .3, .8, WHT, y0=-.1, mode="sub")])]
+    bone = [rod("shaft", (-.11, .80, HD+.032), (.11, .80, HD+.032), .030, WHT, rd=.2),
+            grp("ends", [ball("u", [.115, .830, HD+.032], [.075, .072, .056], WHT), ball("l", [.115, .770, HD+.032], [.075, .072, .056], WHT, blend=.015)], mirror="x"),
+            grp("nails", [ball("n", [.065, .80, HD+.062], .02, "#8a8f94")], mirror="x")]
+    floor = [bx("deck", -HW-.035, HW+.035, .045, .095, -HD-.035, HD+.07, "#a8733f", round=.15),
+             grp("planks", [bx("j", -.005, .005, .082, .12, -HD-.1, HD+.1, "#6e4824")], repeat=lin(6, 1, 1, .13, 0, 0), mode="sub"),
+             grp("feet", [bx("f", HW-.09, HW+.01, 0, .06, HD-.08, HD+.04, "#6e4824", round=.2), bx("b", HW-.09, HW+.01, 0, .06, -HD-.01, -HD+.11, "#6e4824", round=.2)], mirror="x")]
+    hw = HW+.12
+    roof = shingle_roof(PK+.045, hw, hw*(PK-EV)/HW, 2*HD+.2, 5, 7, (BL1, BL2), .042)
+    layers = {"Lumber": walls, "Lumber_roof": roof, "Lumber_trim": trim + bone, "Lumber_floor": floor}
+    mats = {k: "lumber" for k in layers}
+    about = ("Red board doghouse: hollow, with an open arched doorway in a white surround, a white bone over it, horizontal boards, blue shingled gable roof with a ridge roll, plank floor on four feet.")
+    return about, tags("doghouse", mats, hollow=["Lumber"]), pack(layers, mats)
+
+# ====================================================================== VOLCANO
+@design("everyday/props/nature/volcano")
+def volcano():
+    prof = [(4.15, -.05), (3.75, .35), (3.0, 1.35), (2.3, 2.5), (1.8, 3.6), (1.48, 4.6), (1.36, 5.15), (1.1, 5.35), (0, 5.36)]
+    def rs(y):
+        for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
+            if y0 <= y <= y1: return r0+(r1-r0)*(y-y0)/max(y1-y0, 1e-6)
+        return prof[-2][0]
+    ROCK, ROCK_D, ROCK_L, DEEP = "#73574a", "#57423a", "#86695a", "#3a2019"
+    rng = random.Random(11)
+    def path(a, y, r_off, rad_, wob):
+        return (( rs(y)+r_off)*math.sin(math.radians(a+wob)), y, (rs(y)+r_off)*math.cos(math.radians(a+wob)), rad_)
+    cone = [lathe("cone", [0, 0, 0], [P(*q) for q in prof], ROCK)]
+    N = 9; flows = []
+    for i in range(N):
+        a = i*360/N+rng.uniform(-9, 9)
+        ridge_a = a+180/N+rng.uniform(-6, 6)
+        top = rng.uniform(3.7, 4.6)
+        ys_ = [top, top*.74, top*.5, top*.27, .12]
+        cone.append(spl(f"ridge{i}", [path(ridge_a, y, -.17-.02*j, .15+.085*j, rng.uniform(-7, 7)) for j, y in enumerate(ys_)], ROCK_L if i % 2 else ROCK, blend=.28))
+    gul = []
+    for i in range(N):
+        a = i*360/N+rng.uniform(-6, 6)
+        ys_ = [5.45, 4.5, 3.4, 2.3, 1.2, rng.uniform(.0, .5)]
+        wob = [rng.uniform(-11, 11) for _ in ys_]; wob[0] *= .3
+        pts = [path(a, y, .14+.018*j, .22+.05*j, wob[j]) for j, y in enumerate(ys_)]
+        gul.append(spl(f"gully{i}", pts, ROCK_D, blend=.22, mode="sub"))
+        if i % 2 == 0: flows.append((i, a, ys_, wob))
+        if i % 3 == 1:    # a side gully joining from halfway
+            gul.append(spl(f"fork{i}", [path(a+19, 3.0, .13, .14, 0), path(a+11, 2.2, .12, .19, wob[3]*.5), path(a, 1.2, .13, .24, wob[4])], ROCK_D, blend=.18, mode="sub"))
+    cone += gul
+    # crater: open bowl, jagged rim
+    cone.append(lathe("crater", [0, 0, 0], [P(0, 3.72), P(.45, 3.8), P(.72, 4.35), P(1.05, 5.0), P(1.38, 5.6), P(0, 5.7)], DEEP, mode="sub", blend=.12))
+    for i in range(7):
+        a = math.radians(i*51.4+rng.uniform(-14, 14))
+        cone.append(box(f"notch{i}", P(1.2*math.sin(a), 5.35+rng.uniform(.0, .22), 1.2*math.cos(a)), P(rng.uniform(.5, .85), rng.uniform(.45, .8), .9), ROCK_D, rotate=[0, r5(math.degrees(a)), 45+rng.uniform(-15, 15)], mode="sub", blend=.08, round=.3))
+    # boulders at the foot
+    for i in range(16):
+        a = math.radians(i*22.5+rng.uniform(-9, 9)); r = rng.uniform(3.75, 4.1); d = rng.uniform(.32, .72)
+        cone.append(box(f"rock{i}", P(r*math.sin(a), d*.28, r*math.cos(a)), P(d*1.2, d*.8, d), ROCK_D if i % 3 else ROCK_L, rotate=[r5(rng.uniform(-20, 20)), r5(rng.uniform(0, 90)), r5(rng.uniform(-20, 20))], round=.45, blend=.04))
+    cone.append(bx("floor", -6, 6, -2, 0, -6, 6, ROCK_D, mode="sub"))
+    lava = []
+    for i, a, ys_, wob in flows:
+        n = len(ys_)-(1 if i % 4 else 0)
+        pts = [path(a, 5.12, -.12, .15, wob[0])]+[path(a, y, -.10+.018*j, .11+.026*j, wob[j]) for j, y in enumerate(ys_[1:n], 1)]
+        col = "#d24a17" if i % 4 == 0 else "#a8361a"
+        lava.append(spl(f"flow{i}", pts, col, blend=.06))
+        if i % 4 == 0: lava.append(spl(f"branch{i}", [pts[2], path(a-10, 2.4, -.04, .11, wob[3]), path(a-17, 1.5, -.02, .08, wob[4])], col, blend=.06))
+        lava.append(spl(f"spill{i}", [path(a, 5.1, -.12, .17, 0), (.55*math.sin(math.radians(a)), 4.1, .55*math.cos(math.radians(a)), .2), (0, 3.78, 0, .3)], col, blend=.08))
+    lava.append(cyl("pool", [0, 3.82, 0], .62, .16, "#e8641c", round=.5))
+    layers = {"Scoria": cone, "Basalt_lava": lava}
+    mats = {"Scoria": "scoria", "Basalt_lava": "basalt"}
+    about = ("Scenery volcano: broad concave cone with nine uneven ridges and meandering gullies, open jagged crater, cooled lava running down the gullies with forks, boulders round the foot. No fire or smoke: sockets.")
+    return about, tags("volcano", mats), pack(layers, mats)
+
+# ====================================================================== SAND CASTLE
+SA, SA_D, SA_L, SA_K = "#e2bd74", "#b08a4a", "#ecca86", "#8a6a36"
+@design("everyday/props/nature/sand_castle")
+def sand_castle():
+    rng = random.Random(7)
+    base = [lathe("mound", [0, 0, 0], [P(.72, 0), P(.69, .045), P(.62, .075), P(0, .085)], SA)]
+    for i in range(13):
+        a = math.radians(i*27.7+rng.uniform(-8, 8)); r = rng.uniform(.62, .70)
+        base.append(oval(f"lobe{i}", (r*math.sin(a), .018, r*math.cos(a)), rng.uniform(.18, .32), rng.uniform(.06, .10), rng.uniform(.18, .30), SA, blend=.02))
+    for i in range(34):
+        a = rng.uniform(0, 6.283); r = rng.uniform(.58, .76)
+        base.append(ball(f"crumb{i}", P(r*math.sin(a), .016, r*math.cos(a)), rng.uniform(.022, .048), SA_L if i % 2 else SA))
+    base.append(bx("floor", -1.5, 1.5, -.5, 0, -1.5, 1.5, SA_D, mode="sub"))
+    W = .40; WH = .36
+    def wall(n, at, yaw, length, tilt):
+        return grp(n, [bx("w", -length/2, length/2, 0, WH, -.06, .06, SA, round=.18),
+                       bx("lip", -length/2, length/2, WH-.07, WH-.02, -.075, .075, SA, round=.4, blend=.012),
+                       grp("notch", [bx("n", -.033, .033, WH-.012, WH+.3, -.2, .2, SA_D, round=.1)], repeat=lin(5, 1, 1, .12, 0, 0), mode="sub", blend=.01),
+                       bx("slit", -.017, .017, .16, .25, .04, .2, SA_K, mode="sub", round=.3, rotate=[0, 0, 2])], at=P(*at), rotate=[0, yaw, tilt])
+    walls = [wall("back", (0, .05, -W), 180, .8, 1.2), wall("left", (-W, .05, 0), -90, .8, -1.0), wall("right", (W, .05, 0), 90, .8, .8),
+             wall("front_l", (-.28, .05, W), 0, .26, -1.5), wall("front_r", (.28, .05, W), 0, .26, 1.0)]
+    def tower(n, x, z, h, r, tilt, yaw):
+        k = [lathe("body", [0, 0, 0], [P(r*1.14, 0), P(r*1.10, .03), P(r*.93, h-.07), P(r*.92, h-.055)]+[P(r*1.05, h-.045), P(r*1.06, h+.045), P(r*1.0, h+.06), P(0, h+.061)], SA),
+             cyl("hollow", [0, h+.07, 0], r*.66, .10, SA_D, mode="sub", round=.2),
+             grp("notch", [box("n", [0, 0, 0], [r*.55, .085, r*.8], SA_D, round=.15)], at=[0, r5(h+.065), 0], repeat=rad(6, r5(r*.95), "y"), mode="sub", blend=.008),
+             torus("band", [0, h*.6, 0], r*1.0, .014, SA, "y"),
+             bx("slit", -.018, .018, h*.66, h*.83, r*.6, r*1.5, SA_K, mode="sub", round=.4),
+             bx("slit2", r*.6, r*1.5, h*.3, h*.47, -.018, .018, SA_K, mode="sub", round=.4),
+             bx("slit3", -r*1.5, -r*.6, h*.3, h*.47, -.018, .018, SA_K, mode="sub", round=.4),
+             bx("slit4", -.018, .018, h*.3, h*.47, -r*1.5, -r*.6, SA_K, mode="sub", round=.4)]
+        return grp(n, k, at=[x, .05, z], rotate=[tilt, yaw, -tilt*.6])
+    towers = [tower("t_fl", -W, W, .55, .15, 1.6, 8), tower("t_fr", W, W, .50, .158, -1.4, -12), tower("t_bl", -W, -W, .57, .148, -1.0, 24), tower("t_br", W, -W, .53, .152, 1.2, -5)]
+    # gatehouse with an arched gate
+    def arch(n, w, sp, z0, z1, c, y0=0, **k): return grp(n, [bx("o", -w, w, y0, sp, z0, z1, c), cylz("a", z0, z1, w, c, y=sp)], **k)
+    gate = [grp("gatehouse", [bx("block", -.17, .17, .04, .45, W-.09, W+.11, SA, round=.14),
+                              grp("notch", [bx("n", -.028, .028, .425, .6, W-.2, W+.2, SA_D, round=.1)], repeat=lin(3, 1, 1, .11, 0, 0), mode="sub", blend=.008),
+                              arch("rim", .125, .23, W+.09, W+.135, SA_L, y0=.05),
+                              arch("gate_cut", .085, .22, W+.02, W+.4, SA_K, y0=.07, mode="sub"),
+                              grp("planks", [bx("p", -.006, .006, .07, .31, W+.0, W+.03, SA_D)], repeat=lin(4, 1, 1, .04, 0, 0)),
+                              grp("wins", [bx("w", -.016, .016, .345, .40, W+.07, W+.3, SA_K, round=.4)], repeat=lin(2, 1, 1, .15, 0, 0), mode="sub")])]
+    # keep
+    keep = [bx("plinth", -.24, .24, .05, .46, -.30, .16, SA, round=.14),
+            grp("k_notch", [bx("n", -.032, .032, .43, .6, -.4, .3, SA_D, round=.1)], repeat=lin(4, 1, 1, .125, 0, 0), mode="sub", blend=.008),
+            grp("k_notch_s", [bx("n", -.4, .4, .43, .6, -.032, .032, SA_D, round=.1)], at=[0, 0, -.07], repeat=lin(1, 1, 4, 0, 0, .125), mode="sub", blend=.008),
+            grp("k_door", [arch("d", .055, .23, .10, .3, SA_K, y0=.12)], mode="sub"),
+            grp("k_slits", [bx("w", -.015, .015, .28, .36, .1, .3, SA_K, round=.4)], repeat=lin(2, 1, 1, .28, 0, 0), mode="sub"),
+            grp("upper", [lathe("drum", [0, 0, 0], [P(.175, .42), P(.15, .78), P(.172, .79), P(.175, .86), P(.16, .875), P(0, .876)], SA),
+                          grp("notch", [box("n", [0, 0, 0], [.07, .075, .12], SA_D, round=.15)], at=[0, .875, 0], repeat=rad(8, .165, "y"), mode="sub", blend=.006),
+                          bx("win", -.026, .026, .60, .70, .08, .3, SA_K, mode="sub", round=.4), bx("win_l", -.3, -.08, .60, .70, -.022, .022, SA_K, mode="sub", round=.4), bx("win_r", .08, .3, .60, .70, -.022, .022, SA_K, mode="sub", round=.4),
+                          bx("win_b", -.022, .022, .60, .70, -.3, -.08, SA_K, mode="sub", round=.4),
+                          lathe("turret", [0, 0, 0], [P(.11, .84), P(.098, 1.06), P(.112, 1.07), P(.112, 1.11), P(0, 1.111)], SA),
+                          bx("t_win", -.017, .017, .94, 1.02, .05, .2, SA_K, mode="sub", round=.4),
+                          lathe("spire", [0, 0, 0], [P(.135, 1.10), P(.12, 1.13), P(.05, 1.28), P(.018, 1.36), P(0, 1.37)], SA_L)], at=[0, 0, -.07], rotate=[0, 0, 1.3])]
+    # shells
+    def scallop(n, x, y, z, s_, yaw, pitch):
+        return grp(n, [cyl("fan", [0, 0, 0], s_, s_*.34, "#f4d9c4", round=.5), bx("half", -s_*1.2, s_*1.2, -s_, s_, s_*.35, s_*1.3, "#f4d9c4", mode="sub"),
+                       oval("hinge", (0, 0, s_*.36), s_*.9, s_*.26, s_*.36, "#e3b49a"),
+                       grp("ribs", [bx("r", -s_*.045, s_*.045, s_*.11, s_, -s_*1.6, s_*.1, "#d99d85", round=.2)], at=[0, 0, 0], rotate=[0, 0, 0], mode="sub") if False else grp("ribs", [grp(f"r{j}", [bx("r", -s_*.05, s_*.05, s_*.08, s_, -s_*1.6, -s_*.05, "#d99d85")], at=[0, 0, s_*.32], rotate=[0, a, 0]) for j, a in enumerate((-55, -27, 0, 27, 55))], mode="sub")],
+                   at=P(x, y, z), rotate=[pitch, yaw, 0])
+    shells = [scallop("s1", -.22, .105, .60, .072, 20, 0), scallop("s2", .30, .102, .575, .056, -35, 0), scallop("s3", .60, .095, .10, .06, 100, 0), scallop("s4", -.56, .098, -.30, .064, -130, 0),
+              scallop("s5", 0, .41, W+.128, .045, 0, 90), scallop("s6", .12, .096, -.60, .06, 165, 0)]
+    stick = [rod("pole", (0, 1.33, -.07), (-.005, 1.60, -.07), .012, "#8a5c34"), ball("knob", [-.005, 1.60, -.07], .034, "#8a5c34")]
+    flag = [grp("flag", [bx("a", .0, .09, -.055, .055, -.007, .007, "#d8362c"), box("b", [.125, -.004, .013], [.085, .10, .014], "#d8362c", rotate=[0, -18, 0]), box("c", [.195, -.01, .016], [.075, .09, .014], "#d8362c", rotate=[0, 14, 0]),
+                        box("swallow", [.245, -.01, .012], [.05, .05, .1], "#d8362c", rotate=[0, 0, 45], mode="sub")], at=[-.002, 1.535, -.07])]
+    layers = {"Sand": base+walls+towers+gate+keep, "Shell": shells, "Wood": stick, "Paper": flag}
+    mats = {"Sand": "sand", "Shell": "shell", "Wood": "wood", "Paper": "paper"}
+    about = ("Sand castle on a crumbly foot: square wall with crenels, four bucket-formed corner towers each a little askew, gatehouse with an arched gate, stepped keep with a turret and spire, "
+             "scallop shells, a paper flag on a stick.")
+    return about, tags("sand_castle", mats), pack(layers, mats)
+
+# ====================================================================== CAMPING TENT
+@design("everyday/props/camp/camping_tent")
+def camping_tent():
+    W, H = 1.12, 1.36
+    TAN, GRN, GRN_D, BASE, POLE = "#d9cda4", "#5f8a3e", "#3f6330", "#2f4553", "#c9ced4"
+    def vault(n, g, ct, cs_, **k):
+        return grp(n, [S("cylinder", "fb", [0, 0, 0], [2*(H+g), 2*(W+g), 2*(W+g)], ct, axis="x"), S("cylinder", "sides", [0, 0, 0], [2*(W+g), 2*(W+g), 2*(H+g)], cs_, axis="z", mode="intersect"),
+                       bx("ground", -2, 2, -2, 0, -2, 2, BASE, mode="sub")], **k)
+    def hz(y, g=0): return (W+g)*math.sqrt(max(0, 1-(y/(H+g))**2))
+    shell = [vault("outer", 0, TAN, GRN),
+             # panels sag between the poles
+             grp("sag_x", [oval("s", (hz(.62)+1.087, .66, 0), 2.2, 1.6, 1.5, GRN)], mirror="x", mode="sub", blend=.09),
+             oval("sag_back", (0, .66, -hz(.62)-1.087), 1.5, 1.6, 2.2, TAN, mode="sub", blend=.07),
+             vault("inner", -.035, "#b9ad87", "#7a9a5e", mode="sub"),
+             grp("door", [bx("o", -.52, .52, .07, .34, .4, 1.6, GRN_D), S("cylinder", "a", [0, .34, 1.0], [1.04, 1.2, 1.3], GRN_D, axis="z")], mode="sub"),
+             # seams round the foot and the middle of each panel
+             bx("foot_seam", -2, 2, .15, .17, -2, 2, GRN_D, mode="seam", blend=.02),
+             bx("mid_x", -2, 2, 0, 2, -.008, .008, GRN_D, mode="seam", blend=.016), bx("mid_z", -.008, .008, 0, 2, -2, .2, GRN_D, mode="seam", blend=.016)]
+    band = grp("skirt", [vault("o", .012, BASE, BASE), vault("i", -.02, BASE, BASE, mode="sub"), bx("cut", -3, 3, .14, 3, -3, 3, BASE, mode="sub"), bx("door", -.52, .52, .05, .2, .5, 1.6, BASE, mode="sub")])
+    ground = [bx("sheet", -W+.06, W-.06, 0, .03, -W+.06, W-.02, BASE, round=.2), bx("mat", -.66, -.06, .025, .085, -.7, .55, "#d8652f", round=.5), bx("pillow", -.58, -.14, .075, .15, -.66, -.44, "#f0e6cf", round=.6)]
+    # rain fly: a cap over the top with scalloped hem
+    fly = grp("fly", [vault("o", .085, GRN_D, GRN_D), vault("i", .045, GRN_D, GRN_D, mode="sub"),
+                      bx("hem", -3, 3, -1, .98, -3, 3, GRN_D, mode="sub"),
+                      grp("scallop_x", [cylx("c", -3, 3, .36, GRN_D, y=.84)], mode="sub"), grp("scallop_z", [cylz("c", -3, 3, .36, GRN_D, y=.84)], mode="sub")])
+    fly_ties = [rod(f"tie{i}", (sx*hz(1.10, .05)*.98, 1.11, sz*hz(1.10, .05)*.98), (sx*hz(1.10, 0)*.97, 1.07, sz*hz(1.10, 0)*.97), .014, "#22262b") for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
+    # poles on the four creases
+    def pole(n, sx, sz):
+        pts = []
+        for i in range(13):
+            th = math.radians(i*15); y = (H+.018)*math.sin(th); t = (W+.018)*math.cos(th)
+            pts.append((sx*t, max(y, .02), sz*t, .019))
+        return spl(n, pts, POLE, curvature=1)
+    poles = [pole("pole_a", 1, 1), pole("pole_b", 1, -1), ball("hub", [0, H+.035, 0], [.10, .06, .10], "#3a3f45"),
+             grp("feet", [grp("f", [cyl("foot", [W+.01, .035, W+.01], .035, .07, "#3a3f45", round=.3)], mirror="x")], mirror="z")]
+    pegs, ropes = [], []
+    for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1))):
+        a = (sx*hz(.80, .02), .80, sz*hz(.80, .02)); b = (sx*1.27, .07, sz*1.27)
+        ropes.append(rod(f"guy{i}", a, b, .011, "#e8e2d0"))
+        pegs += [rod(f"peg{i}", (sx*1.24, .11, sz*1.24), (sx*1.32, .012, sz*1.32), .017, POLE), ball(f"eye{i}", [sx*1.24, .11, sz*1.24], .05, "#3a3f45")]
+    a = (0, 1.0, -hz(1.0, .08)); ropes.append(rod("guy_back", a, (0, .07, -1.40), .011, "#e8e2d0")); pegs.append(rod("peg_back", (0, .11, -1.37), (0, .012, -1.46), .017, POLE))
+    # the door flap, rolled and tied at the side of the opening
+    def door_pt(x, y, r, out=.02):
+        z = min(hz(y), W*math.sqrt(max(0, 1-(x/W)**2)) if False else 9)
+        zx = math.sqrt(max(0, W*W*(1-(y/H)**2)-0)); return (x, y, zx+out, r)
+    path = [door_pt(.55, .06, .062), door_pt(.57, .30, .072), door_pt(.545, .52, .07), door_pt(.44, .74, .064), door_pt(.27, .90, .052), door_pt(.06, .965, .032)]
+    flap = [spl("roll", path, GRN, curvature=1),
+            spl("roll_edge", [(p_[0]-.035, p_[1]+.005, p_[2]+.03, p_[3]*.45) for p_ in path], TAN, curvature=1)]
+    for j, k_ in enumerate((1, 3)):
+        x, y, z, r = path[k_]
+        flap.append(grp(f"tie{j}", [torus("loop", [0, 0, 0], r+.008, .016, "#22262b", "y")], at=P(x, y, z+.004), rotate=[0, 0, 12 if k_ == 1 else 48]))
+    layers = {"Synthetic": shell+[band]+ground+[fly]+fly_ties, "Aluminium_poles": poles+pegs, "Synthetic_flap": flap, "Rope": ropes}
+    mats = {"Synthetic": "synthetic", "Aluminium_poles": "aluminium", "Synthetic_flap": "synthetic", "Rope": "rope"}
+    parts = {"flap": hinge(["Synthetic_flap"], (.55, .4, 1.0))}
+    about = ("Dome tent: two curved poles crossing, four cloth panels that sag between them in two colours, hollow with groundsheet, sleeping mat and pillow, arched door with the flap rolled aside and tied, "
+             "rain fly over the top, guy ropes and pegs.")
+    return about, tags("camping_tent", mats, parts), pack(layers, mats)
+
+# ====================================================================== PUZZLE
+@design("everyday/props/toys/puzzle", "c03")
+def puzzle():
+    C = .160                       # cell
+    TAB, NECK, OFF, GAP = .027, .026, .021, .0036
+    def outline(n, cx_, cz_, edges, inset, y0, y1, col):
+        """edges: per side (+x, -x, +z, -z) "tab", "socket" or None."""
+        h = C/2-GAP-inset; kids = [bx("square", -h, h, y0, y1, -h, h, col, round=0)]
+        dirs = {"px": (1, 0), "nx": (-1, 0), "pz": (0, 1), "nz": (0, -1)}
+        def knob(tag, ex, ez_, d, grow, **k):
+            # a neck from the edge and a round head; d: +1 outwards of the cell edge, -1 inwards
+            e = C/2; a, b = (e-.012, e+OFF) if d > 0 else (e-OFF, e+.012)
+            hx, hz_ = ex*(e+d*OFF), ez_*(e+d*OFF)
+            nw = NECK/2+grow
+            neck = bx("neck", *( (min(ex*a, ex*b), max(ex*a, ex*b)) if ex else (-nw, nw)), y0 if not k else -.1, y1 if not k else .2, *((min(ez_*a, ez_*b), max(ez_*a, ez_*b)) if ez_ else (-nw, nw)), col)
+            head = cyl("head", P(hx, (y0+y1)/2, hz_), r5(TAB+grow), r5((y1-y0) if not k else .3), col)
+            return grp(tag, [neck, head], **k)
+        for side, kind in edges.items():
+            if kind == "tab": kids.append(knob("tab_"+side, *dirs[side], 1, -inset))
+        for side, kind in edges.items():
+            if kind == "socket": kids.append(knob("socket_"+side, *dirs[side], -1, GAP*1.6+inset, mode="sub"))
+        return grp(n, kids, at=[cx_, 0, cz_])
+    y0 = .016
+    specs = [("red", -C/2, -C/2, {"px": "tab", "pz": "socket"}, "#e23b32", None),
+             ("blue", C/2, -C/2, {"nx": "socket", "pz": "tab"}, "#2b72d6", None),
+             ("yellow", -C/2, C/2, {"nz": "tab", "px": "socket"}, "#f6c21c", None),
+             ("green", C/2, C/2, {"nx": "tab", "nz": "socket"}, "#35a84a", (.022, .026, -9))]
+    pieces = []
+    for n, x, z, edges, col, move in specs:
+        g = grp(n, [outline("low", 0, 0, edges, 0, y0, y0+.016, col), outline("mid", 0, 0, edges, .0022, y0+.014, y0+.020, col), outline("top", 0, 0, edges, .0045, y0+.018, y0+.023, col)], at=[x, 0, z])
+        if move: g = grp(n, [g], at=[0, 0, 0]) and grp(n, g["children"], at=[x+move[0], 0, z+move[1]], rotate=[0, move[2], 0])
+        pieces.append(g)
+    B = .212
+    board = [bx("sheet", -B, B, 0, .017, -B, B, "#d9b98a", round=.1),
+             grp("rim", [bx("o", -B, B, .012, .022, -B, B, "#a9845a", round=.15), bx("i", -B+.016, B-.016, -.1, .1, -B+.016, B-.016, "#a9845a", mode="sub")])]
+    layers = {"Cardboard": board, "Plywood": pieces}
+    mats = {"Cardboard": "cardboard", "Plywood": "plywood"}
+    about = ("Four big jigsaw pieces, red, blue, yellow and green, each with a true round knob and socket and a stepped bevel, a clear gap round every one: three joined, the green one pushed out and turned, all on a rimmed board.")
+    return about, tags("puzzle"

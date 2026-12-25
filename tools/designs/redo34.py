@@ -5,10 +5,10 @@ import json, math, pathlib, random, sys
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import S, box, cyl, ball, grp, rad, lathe, L
+from sdfkit import S, box, cyl, ball, grp, rad, lathe, L, ring, lin
 from he01 import R, euler, rot, curve
 from people import unit, V, rod
-from redo15 import el, sub, tube, inlay, inflate, lathe_y, pinterp, leaf
+from redo15 import el, sub, tube, inlay, inflate, lathe_y, pinterp, leaf, Field
 from redo24 import lowest, basis, strip, put, turn, count
 
 NAMES = ("donut", "croissant", "hot_dog", "burrito", "cheesecake", "popsicle", "kiwi", "mango", "fig", "nachos", "ravioli", "salami")
@@ -21,6 +21,11 @@ def tags(n):
 def lay(n, shapes, rough, y=0.0, metal=0, yaw=0):
     return L(n, [grp(n+"_g", shapes, at=[0, round(y*.01, 5), 0], size=.01, rotate=[0, yaw, 0])], rough, metal)
 def cubed(n, at, size, c, **k): return box(n, R(at), R(size), c, **k)
+def facing(d, hint=(0, 0, 1)):
+    """Rotation with local y along d."""
+    y = unit(V(d)); z = V(hint); z = z-y*(z@y)
+    if np.linalg.norm(z) < 1e-4: z = V(1, 0, 0)-y*y[0]
+    z = unit(z); return np.column_stack([np.cross(y, z), y, z])
 
 # ================================================================ donut
 @piece
@@ -195,7 +200,7 @@ def burrito():
         spots.append(el(f"spot{i}", p, (d*1.5, 1.6, d*1.1) if abs(math.cos(a)) > .7 else (d*1.5, d*1.1, 1.6), TOAST2))
         if i % 3 == 0: spots2.append(el(f"dark{i}", p+V(.2, 0, 0), (d*.7, 1.6, d*.6) if abs(math.cos(a)) > .7 else (d*.7, d*.6, 1.6), TOAST))
     bread = body+[inlay("toast", body, spots, TOAST2, .02, 0), inlay("toast_dark", body, spots2, TOAST, .032, 0),
-                  cut(IN),
+                  cubed("back_end", (-16.6, CY, 0), (12, 14, 14), TOR, mode="sub"), cut(IN),
                   sub(tube("hollow", [(6.4, CY, 0, 2.2), (7.4, CY, 0, 2.85), (10.5, CY, -.1, 3.0)], IN), blend=.2), flat(TOR, .08)]
     # filling, seen in the open end
     def spot_in(x0=7.5, x1=8.7, rmax=2.75):
@@ -240,16 +245,16 @@ def burrito():
         rice.append(el(f"cream{i}", p, (1.0, 1.15, 1.35), "#fdfbf4"))
         rice.append(el(f"cream_b{i}", p+V(.15, .5, .3), (.7, .7, .8), "#fdfbf4", blend=.25))
     # foil: one thin sheet round the back end
-    crumple = [tb("outer", FOIL, .62),
-               S("polygon", "facets_a", [-6, CY, 0], [8.55, 16, 8.55], FOIL, points=11, axis="x", mode="intersect"),
-               grp("turned", [S("polygon", "facets_b", [0, 0, 0], [8.45, 18, 8.45], FOIL, points=9, axis="x")], at=[-6.4, CY+.1, -.05], rotate=[23, 7, -5], mode="intersect"),
-               grp("turned2", [S("polygon", "facets_c", [0, 0, 0], [8.5, 20, 8.5], FOIL, points=7, axis="x")], at=[-7.0, CY-.1, .1], rotate=[-31, -9, 8], mode="intersect"),
-               S("cube", "end_face", [-1.55, CY, 0], [19.0, 14, 14], FOIL, rotate=[0, 9, -6], mode="intersect", blend=.5),
+    crumple = [tb("outer", FOIL, .72),
+               S("polygon", "facets_a", [-6, CY, 0], [8.75, 16, 8.75], FOIL, points=11, axis="x", mode="intersect"),
+               grp("turned", [S("polygon", "facets_b", [0, 0, 0], [8.65, 18, 8.65], FOIL, points=9, axis="x")], at=[-6.4, CY+.1, -.05], rotate=[23, 7, -5], mode="intersect"),
+               grp("turned2", [S("polygon", "facets_c", [0, 0, 0], [8.7, 20, 8.7], FOIL, points=7, axis="x")], at=[-7.0, CY-.1, .1], rotate=[-31, -9, 8], mode="intersect"),
+               S("cube", "end_face", [-1.4, CY, 0], [19.0, 14, 14], FOIL, rotate=[0, 9, -6], mode="intersect", blend=.5),
                grp("ragged_rim", [S("cube", "base", [-9.0, CY, 0], [8.2, 14, 14], FOIL),
                                   S("cube", "r1", [-5.2, 6.4, .3], [2.6, 4, 6], FOIL, rotate=[20, 10, -24]), S("cube", "r2", [-5.0, 2.6, 3.4], [2.8, 4, 4], FOIL, rotate=[-12, -20, 18]),
                                   S("cube", "r3", [-5.4, 2.4, -3.2], [3.0, 4, 4], FOIL, rotate=[25, 15, -10]), S("cube", "r4", [-5.3, 5.0, 3.3], [1.6, 2.2, 4], FOIL, rotate=[35, 0, 30])], mode="intersect")]
     foil = [grp("sheet", crumple)]
-    for i in range(46):
+    for i in range(12):
         x = rng.uniform(-9.6, -4.9); a = rng.uniform(0, 2*math.pi)
         def pt(x, a): return V(x, CY+3.9*math.cos(a), 3.9*math.sin(a))
         dx, da = rng.uniform(-1.3, 1.3), rng.uniform(-.5, .5)
@@ -261,8 +266,13 @@ def burrito():
     for i in range(9):
         a = rng.uniform(0, 2*math.pi); r = rng.uniform(.3, 2.2)
         foil.append(S("cube", f"end_fold{i}", R((-11.05, CY-.25+r*math.cos(a), r*math.sin(a))), [.7, rng.uniform(1.2, 2.6), .06], FOILD, rotate=[rng.uniform(0, 180), rng.uniform(-30, 30), 0], mode="seam", blend=.13))
-    hole = inflate([tb("hole", FOILD)], .14, FOILD)[0]
-    foil += [sub(hole, blend=0), flat(FOIL)]
+    for i in range(56):
+        x = rng.uniform(-10.9, -5.0); a = (i*2.39996) % (2*math.pi); ro = 4.22 if x > -8.5 else 3.95
+        nr = V(0, math.cos(a), math.sin(a)); d = rng.uniform(.12, .42)
+        M = basis(nr, V(1, 0, 0)) @ rot([rng.uniform(-14, 14), rng.uniform(-14, 14), rng.uniform(0, 90)])
+        foil.append(S("cube", f"facet{i}", R(V(x, CY, 0)+nr*(ro+.55-d)), [rng.uniform(1.6, 2.8), rng.uniform(1.2, 2.2), 1.1], (FOIL, FOIL2, FOIL)[i % 3], rotate=euler(M), mode="sub", blend=0))
+    hole = grp("hole", [inflate([tb("hole", FOILD)], .14, FOILD)[0], cubed("inner_end", (0, CY, 0), (21.2, 14, 14), FOILD, mode="intersect")], mode="sub")
+    foil += [hole, flat(FOIL)]
     about = "A tortilla roll with a slanting overlap flap and a folded end, low toasted spots, one crumpled foil sheet round the back end, and a slanted cut end full of rice, minced meat, tomato, pepper, corn, lettuce and sour cream."
     lays = [lay("Bread", bread, .8, yaw=-32), lay("Rice", rice, .6, yaw=-32), lay("Meat", meat, .6, yaw=-32), lay("Vegetable", veg, .5, yaw=-32), lay("Aluminium", foil, .35, metal=.45, yaw=-32)]
     return about, tags("burrito"), lays
@@ -275,12 +285,12 @@ def dish(c, k=1.0):
 # ================================================================ cheesecake
 def heart_berry(n, at, rotate, k=1.0):
     RED, PINK, PALE = "#d61f2c", "#ee5a56", "#f9c9bd"
-    skin = grp("skin", [tube("body", [(0, -1.55*k, 0, .28*k), (0, -.6*k, 0, .95*k), (0, .45*k, 0, 1.4*k), (0, .9*k, 0, 1.05*k)], RED),
+    skin = grp("skin", [tube("body", [(0, -1.55*k, 0, .28*k), (0, -.6*k, 0, .95*k), (0, .45*k, 0, 1.4*k), (0, .8*k, 0, 1.12*k)], RED),
                         cubed("halve", (0, 0, 5), (10, 10, 10), PINK, mode="sub")])
-    face = [el("heart", (0, .15*k, .0), (1.5*k, 2.0*k, .2), PINK), el("core", (0, .35*k, .04), (.6*k, 1.3*k, .22), PALE, blend=.15)]
+    face = [el("heart", (0, .15*k, .0), (1.5*k, 2.0*k, .5), PINK), el("core", (0, .35*k, .04), (.6*k, 1.3*k, .6), PALE, blend=.15)]
     for i in range(7):
         a = math.radians(45*i+45)
-        face.append(tube(f"ray{i}", [(0, .2*k, .05, .1), (.65*k*math.sin(a), .1*k+.8*k*math.cos(a), .0, .06)], PALE, .05))
+        face.append(tube(f"ray{i}", [(0, .2*k, .25, .1), (.65*k*math.sin(a), .1*k+.8*k*math.cos(a), .18, .07)], PALE, .05))
     return grp(n, [skin, *face], at=R(at), rotate=R(rotate))
 
 @piece
@@ -381,6 +391,324 @@ def popsicle():
         wood.append(S("cube", f"fibre{i}", R((x, (y0+y1)/2, 0)), R((.04, y1-y0, .6)), WOOD2, mode="seam", blend=.05))
     about = "A three-colour ice lolly, red over orange over yellow with tongue-shaped borders, a rounded top with a bite out of one shoulder, two long grooves on both faces, on a flat wooden stick."
     return about, tags("popsicle"), [lay("Ice", ice, .22), lay("Wood", wood, .7)]
+
+# ================================================================ kiwi
+@piece
+def kiwi():
+    SKIN, SKIN2, BUTTON, NAVEL = "#b38742", "#bc924e", "#5e4020", "#7a5528"
+    FLESH, FLESH2, HEART, RAY, SEED = "#86bd32", "#a2cf4a", "#f3f3d2", "#d8ea9c", "#1f1c10"
+    rng = random.Random(11)
+    AB = V(3.35, 2.55, 2.5)
+    body = [el("fruit", (0, 0, 0), AB*2, SKIN), el("shoulder", (-.5, .05, 0), (5.4, 5.15, 5.05), SKIN, blend=.6),
+            sub(el("dimple", (3.55, 0, 0), (.9, 1.3, 1.3), NAVEL), blend=.3)]
+    whole = list(body)
+    for i in range(130):
+        h = 1-2*(i+.5)/130; q = math.sqrt(1-h*h); a = i*2.39996+rng.uniform(-.3, .3)
+        u = V(h, q*math.cos(a), q*math.sin(a))
+        if u[0] > .94: continue
+        p = AB*u; nr = unit(u/AB)
+        M = facing(nr, (1, 0, 0))
+        whole.append(el(f"fuzz{i}", p-nr*.03, (rng.uniform(.13, .2), .15, rng.uniform(.3, .5)), SKIN2 if i % 3 else SKIN, rotate=euler(M), blend=.1))
+    whole.append(el("button", (3.13, 0, 0), (.35, .72, .72), BUTTON, blend=.08))
+    whole += [el(f"button_crumb{i}", (3.27, .25*math.cos(a), .25*math.sin(a)), (.22, .26, .26), BUTTON) for i, a in enumerate((0, 1.4, 2.6, 3.9, 5.1))]
+    wpos = V(-2.3, 2.52, -1.0)
+    wg = grp("whole", whole, at=R(wpos), rotate=[0, -122, 4])
+    # the half: cut face at z = 0 looking +z, tipped back
+    RX, RY, D = 2.55, 2.7, 3.2
+    cutter = cubed("cut", (0, 0, 5), (12, 12, 10), SKIN, mode="sub")
+    shell = [el("half", (0, 0, 0), (2*RX, 2*RY, 2*D), SKIN), cutter]
+    skin = list(shell)
+    for i in range(55):
+        h = -(i+.5)/55; q = math.sqrt(1-h*h); a = i*2.39996+rng.uniform(-.3, .3)
+        u = V(q*math.cos(a), q*math.sin(a), h)
+        if u[2] > -.1: continue
+        p = V(RX, RY, D)*u; nr = unit(u/V(RX, RY, D))
+        skin.append(el(f"fuzz{i}", p-nr*.03, (rng.uniform(.13, .2), .15, rng.uniform(.3, .5)), SKIN2, rotate=euler(facing(nr)), blend=.1))
+    disc = lambda n, rx, ry, z, c, t=.2, **k: cyl(n, [0, 0, z], 1, 1, c, **k) | {"size": [2*rx, t, 2*ry], "axis": "z"}
+    flesh = [disc("flesh", RX-.17, RY-.17, -.02, FLESH), disc("inner", 1.55, 1.68, .02, FLESH2), disc("heart", .72, .9, .06, HEART)]
+    seeds = []
+    for i in range(34):
+        a = 2*math.pi*i/34+rng.uniform(-.04, .04)
+        d = V(math.cos(a), math.sin(a), 0); l = rng.uniform(1.3, 1.75) if i % 2 else rng.uniform(1.7, 2.05)
+        flesh.append(tube(f"ray{i}", [(*(d*V(.62, .78, 1)+V(0, 0, .13)), .1), (*(d*V(l*.96, l*1.02, 1)+V(0, 0, .11)), .035)], RAY, 0))
+        r = rng.uniform(1.18, 1.45)
+        p = d*V(r*.95, r*1.05, 1)+V(0, 0, .2)
+        seeds.append(el(f"seed{i}", p, (.34, .17, .16), SEED, rotate=[0, 0, round(math.degrees(a), 1)]))
+    tilt = [-24, -18, 0]; M = rot(tilt)
+    low = lowest([grp("h", shell, rotate=tilt)], -3, 3, -3.5, 2.5, 30)
+    hpos = V(2.2, -low-.02, 1.7)
+    at = lambda n, k: grp(n, k, at=R(hpos), rotate=tilt)
+    about = "A whole brown kiwi with a fine rough skin and its end button, and a half tipped back showing a skin rim, green flesh, fine pale rays, a pale heart and a ring of black seeds."
+    return about, tags("kiwi"), [lay("Fruit_skin", [wg, at("half_skin", skin)], .85), lay("Fruit_flesh", [at("face", flesh)], .4), lay("Fruit_seeds", [at("seed_ring", seeds)], .3)]
+
+# ================================================================ mango
+@piece
+def mango():
+    GOLD, ORA, REDM, PIT, STK = "#ffbe26", "#fb8c20", "#ec5030", "#c99a1c", "#7a5a24"
+    def half(n, dy, c):
+        return tube(n, [(.25, 3.75+dy*.5, -4.9, 1.45), (.1, 3.9+dy, -3.3, 3.05), (0, 4.25+dy, -.9, 3.95), (0, 4.6+dy, 1.4, 3.9), (.05, 5.0+dy, 3.1, 3.0), (.1, 5.3+dy*.5, 4.1, 1.85)], c)
+    body = [half("low", -.35, GOLD), {**half("high", .4, GOLD), "blend": .8},
+            el("beak", (.3, 3.0, -5.2), (1.5, 1.3, 1.8), GOLD, blend=.9),
+            sub(el("kidney", (0, -2.0, -3.6), (10, 5.0, 3.4), GOLD), blend=1.4),
+            sub(el("pit", (.1, 6.0, 6.05), (1.9, 1.9, 1.9), PIT), blend=.5)]
+    orange = [el("orange_zone", (1.2, 8.6, -.4), (13, 10.4, 12.6), ORA)]
+    red = [el("red_zone", (2.6, 8.8, 4.0), (9.0, 8.0, 9.6), REDM), el("red_zone2", (3.4, 7.4, 1.0), (5.0, 4.0, 6.0), REDM)]
+    low = lowest(body, -4.5, 4.5, -6.5, 6, 30)
+    fruit = body+[inlay("orange", body, orange, ORA, .015, 0), inlay("red", body, red, REDM, .03, 0)]
+    F = Field(body)
+    top, nr = F.hit(V(.1, 9.5, 7.9), unit(V(0, -.75, -.66)))
+    stalk = [tube("stalk", [(*(top-V(0, .25, .25)), .42), (*(top+V(0, .5, .45)), .34), (*(top+V(.15, .95, .75)), .4)], STK)]
+    lf = stalk+[leaf("leaf", R(top+V(.0, .6, .5)), 184, 20, 34, 5.0, 1.75, "#3b8f2e", "#80b950")]
+    about = "A plump kidney-shaped mango lying with its stalk end forward: fuller above, a shallow hollow and a small beak below, a stalk pit, golden skin with a calm orange and red blush, one folded leaf."
+    return about, tags("mango"), [lay("Fruit", fruit, .4, y=-low), lay("Leaf", lf, .55, y=-low)]
+
+# ================================================================ fig
+@piece
+def fig():
+    PUR, PUR2, PUR3, NECK, STK = "#744078", "#8d568c", "#62336a", "#7d6a48", "#8c9440"
+    CREAM, PINK, DEEP, SEED, FIB = "#f3e6bf", "#d6475a", "#9c1f36", "#f2b85e", "#ec7f80"
+    prof = [(0, 0), (1.5, .12), (2.45, .75), (2.85, 1.85), (2.65, 2.95), (1.95, 3.9), (1.15, 4.65), (.72, 5.3), (.55, 5.9), (0, 6.05)]
+    def bend(y): return .5*max(0, y-3.4)**2/4
+    def body(c):
+        return [lathe_y("low", prof[:7]+[(0, 5.1)], c), tube("neck", [(0, 3.9, 0, 1.55), (bend(4.7), 4.7, 0, .95), (bend(5.4), 5.4, 0, .66), (bend(5.95), 5.95, 0, .52)], c, .4)]
+    whole = body(PUR)
+    rng = random.Random(8)
+    for i in range(17):
+        a = 2*math.pi*i/17+rng.uniform(-.1, .1); pts = []
+        for y, r in ((.45, .05), (1.4, .13), (2.6, .14), (3.7, .12), (4.5, .09), (5.0, .04)):
+            q = pinterp(prof, y)+.02-r*.45
+            aa = a+rng.uniform(-.04, .04)
+            pts.append((q*math.sin(aa)+(bend(y) if y > 3.9 else 0), y, q*math.cos(aa), r))
+        whole.append(tube(f"rib{i}", pts, PUR2 if i % 3 else PUR3, .08))
+    whole += [tube("stalk", [(bend(5.8), 5.8, 0, .55), (bend(6.2)+.08, 6.3, 0, .34), (bend(6.4)+.2, 6.65, 0, .4)], STK, .15),
+              el("eye", (0, .02, 0), (.9, .25, .9), NECK)]
+    wg = grp("whole", whole, at=[-2.35, .03, -.7], rotate=[0, 25, 3])
+    # the half: cut face at z = 0, lying back
+    hb = body(PUR)+[cubed("cut", (0, 3, 5), (12, 12, 10), CREAM, mode="sub")]
+    def face(n, pts, c, z):
+        kids = [el("belly", (0, 2.05, 0), (pts[0]*2, pts[1]*2, .24), c), tube("up", [(0, 2.6, 0, pts[2]), (bend(4.3)*.7, 4.3, 0, pts[3])], c, .5)]
+        return grp(n, [cubed("slab", (0, 3, z), (10, 10, .12), c), grp("shape", kids, at=[0, 0, z], mode="intersect")])
+    heart = [grp("flesh", [el("belly", (0, 2.05, .0), (4.45, 3.5, .3), PINK), tube("up", [(0, 2.6, 0, 1.3), (.1, 4.25, 0, .22)], PINK, .5),
+                           cubed("slab", (0, 3, 0), (10, 10, .3), PINK, mode="intersect")]),
+             el("core", (0, 2.05, .1), (1.7, 1.9, .14), DEEP, blend=.04),
+             sub(el("hole", (.05, 2.05, .4), (.55, 1.0, .5), "#741328"), blend=.15)]
+    for i in range(22):
+        a = 2*math.pi*i/22+rng.uniform(-.1, .1); d = V(math.sin(a), math.cos(a), 0); l = rng.uniform(1.45, 1.95)
+        heart.append(tube(f"fibre{i}", [(*(V(0, 2.05, .16)+d*.4), .11), (*(V(0, 2.05, .12)+d*V(l, l*.82, 1)), .035)], FIB, 0))
+    for i in range(48):
+        a = i*2.39996; r = math.sqrt((i+4)/52)
+        p = V(1.9*r*math.sin(a), 2.05+1.52*r*math.cos(a), .17)
+        heart.append(el(f"seed{i}", p, (.17, .3, .12), SEED if i % 3 else CREAM, rotate=[0, 0, round(-math.degrees(a), 1)]))
+    stk = tube("stalk", [(bend(5.8), 5.8, -.15, .5), (bend(6.3), 6.35, -.2, .32), (bend(6.5)+.15, 6.65, -.2, .36)], STK, .1)
+    tilt = [-32, -16, -7]
+    low = lowest([grp("h", hb, rotate=tilt)], -4, 4, -5, 3, 30)
+    hg = grp("half", hb+heart+[stk], at=[2.5, R([-low])[0]-.02, 1.1], rotate=tilt)
+    about = "A whole purple fig, a drop with fine ribs, a bent neck and a stalk, and a half lying back with a pale rim round a red heart full of fibres and small seeds."
+    return about, tags("fig"), [lay("Fruit", [wg, hg], .55)]
+
+# ================================================================ nachos
+@piece
+def nachos():
+    CHIP, CHIP2, CHIP3, CHEESE, CHEESE2 = "#f2b94a", "#e8a232", "#f9c95e", "#ffbf12", "#ffd23c"
+    TOM, TOM2, PEP, PEPIN, SEED = "#d92f1c", "#e84a2a", "#3f8a22", "#a9cc55", "#f3edb8"
+    rng = random.Random(14)
+    SR, TH = 13.0, .55
+    chips = []
+    def chip(n, at, rotate, side, c):
+        h = side*.866
+        g = grp(n, [ball("outer", [0, -SR+.4, 0], 2*SR, c), ball("inner", [0, -SR+.4, 0], 2*(SR-TH), c, mode="sub"),
+                    S("polygon", "cut", [0, 0, 0], [round(side, 3), 6, round(side, 3)], c, points=3, mode="intersect", blend=.15)], at=R(at), rotate=R(rotate))
+        chips.append((g, V(at), rot(rotate), side))
+        return g
+    base, upper = [], []
+    def ringof(lst, count_, rho, y, pitch, side, phase):
+        for i in range(count_):
+            a = phase+2*math.pi*i/count_+rng.uniform(-.13, .13); r = rho+rng.uniform(-.4, .4)
+            # one corner outward, the outer edge resting low
+            M = rot([0, math.degrees(a), 0]) @ rot([pitch+rng.uniform(-5, 6), 0, rng.uniform(-9, 9)]) @ rot([0, rng.uniform(-22, 22), 0])
+            lst.append(chip(f"chip{len(chips)}", (r*math.sin(a), y+rng.uniform(-.12, .2), r*math.cos(a)), euler(M), side+rng.uniform(-.4, .5), (CHIP, CHIP2, CHIP3)[len(chips) % 3]))
+    ringof(base, 10, 8.0, 1.35, 6, 7.6, 0)
+    ringof(base, 9, 5.6, 2.0, 13, 7.0, .33)
+    ringof(upper, 8, 4.0, 2.9, 19, 6.4, .05)
+    ringof(upper, 5, 2.0, 3.6, 17, 6.0, .7)
+    ringof(upper, 2, .7, 4.0, -10, 5.6, 1.9)
+    heap = [lathe_y("heap", [(6.8, .55), (6.0, 1.2), (4.0, 2.4), (1.8, 3.4), (0, 3.6)], CHIP2)]
+    def apex(side):
+        h = side*.866; return [(0, h/2), (-side/2, -h/2), (side/2, -h/2)]
+    def height(x, z):
+        best = .6
+        for g, c, M, side in chips:
+            for y in np.arange(8.0, best, -.08):
+                q = M.T @ (V(x, y, z)-c)
+                if abs(q[2]) > side or abs(q[0]) > side: continue
+                d = np.linalg.norm(q-V(0, -SR+.4, 0))
+                h = side*.866
+                if SR-TH <= d <= SR and -h/2 <= q[2] <= h/2 and abs(q[0]) <= side/2*(h/2-q[2])/h+0:
+                    best = y; break
+        return best
+    # cheese: the skin of the upper chips inside irregular patches seen from above
+    region = []
+    def blob(n, x, z, d, e=None):
+        region.append(cyl(n, [x, 6, z], d/2, 14, CHEESE, blend=.5))
+    blob("c0", 0, 0, 5.6)
+    for i, (a, l) in enumerate(((.2, 7.6), (1.15, 6.0), (2.0, 8.2), (2.95, 5.6), (3.8, 7.9), (4.6, 6.3), (5.5, 7.2))):
+        for j, t in enumerate((.45, .65, .82, 1.0)):
+            blob(f"run{i}_{j}", l*t*math.sin(a+.08*j), l*t*math.cos(a+.08*j), 2.3-t*1.4+(.7 if j == 3 else 0))
+    all_chips = [c[0] for c in chips]
+    def swap(l, old, new):
+        out = []
+        for x in l:
+            x = dict(x)
+            if "children" in x: x["children"] = swap(x["children"], old, new)
+            if old in x and (old == "_sides" or isinstance(x[old], int)): x[new] = x.pop(old)
+            out.append(x)
+        return out
+    top_of = base[12:]+upper
+    skin = grp("skin", [grp("coat", swap(inflate(swap(top_of, "points", "_sides")+heap, .24, CHEESE), "_sides", "points")), grp("patches", region, mode="intersect", blend=.2),
+                        sub(cubed("under", (0, -4.4, 0), (30, 10.4, 30), CHEESE))])
+    cheese = [skin]
+    lumps = [(0, 0, 2.6), (1.6, -1.0, 1.9), (-1.5, .8, 2.0), (.3, 1.9, 1.6), (-.8, -1.7, 1.7)]
+    for i, (x, z, d) in enumerate(lumps):
+        cheese.append(el(f"melt{i}", (x, height(x, z), z), (d*1.25, d*.55, d*1.1), CHEESE2 if i % 2 else CHEESE, blend=.5))
+    cheese.append(sub(cubed("under", (0, -4.4, 0), (30, 10.0, 30), CHEESE)))
+    veg = []
+    spots = [(.2, .3), (2.2, 1.4), (-2.3, -.6), (-.4, -2.6), (-1.6, 2.6), (3.2, -1.5)]
+    for i, (x, z) in enumerate(spots):
+        y = height(x, z)+(.95 if i == 0 else .55)
+        e = .3
+        tilt = [round((height(x, z+e+.5)-height(x, z-e-.5))*-14, 1), rng.uniform(0, 90), round((height(x+e+.5, z)-height(x-e-.5, z))*14, 1)]
+        tilt = [max(-24, min(24, tilt[0])), tilt[1], max(-24, min(24, tilt[2]))]
+        ringg = [cyl("ring", [0, 0, 0], 1.25, .55, PEP, round=.45), sub(cyl("hole", [0, .2, 0], .8, .5, PEPIN)),
+                 cyl("pith", [0, -.05, 0], .86, .3, PEPIN), box("web_a", [0, .12, 0], [1.5, .16, .22], SEED, round=.5), box("web_b", [0, .12, 0], [.22, .16, 1.4], SEED, round=.5)]
+        ringg += [el(f"pip{j}", (.45*math.sin(j*1.57+.8), .16, .45*math.cos(j*1.57+.8)), (.3, .16, .26), SEED) for j in range(4)]
+        veg.append(grp(f"jalapeno{i}", ringg, at=R((x, y, z)), rotate=R(tilt)))
+    for i in range(34):
+        a = i*2.39996; r = 5.4*math.sqrt((i+.5)/34)
+        x, z = r*math.sin(a)+rng.uniform(-.3, .3), r*math.cos(a)+rng.uniform(-.3, .3)
+        if any((x-u)**2+(z-v)**2 < 1.9 for u, v in spots): continue
+        d = rng.uniform(.6, .95)
+        veg.append(box(f"tomato{i}", R((x, height(x, z)+d*.42, z)), R((d, d*.75, d*rng.uniform(.8, 1.2))), TOM if i % 3 else TOM2, rotate=[rng.uniform(-18, 18), rng.uniform(0, 90), rng.uniform(-18, 18)], round=.45))
+    about = "A plate heaped with curved tortilla triangles lying criss-cross in rings, melted cheese running over the upper ones and pooled on top, rings of green pepper with their seeds and diced tomato."
+    return about, tags("nachos"), [lay("Ceramic", dish("#f4f2ee", 1.18), .25), lay("Food", heap+all_chips, .7), lay("Cheese", cheese, .3), lay("Vegetable", veg, .35)]
+
+# ================================================================ ravioli
+@piece
+def ravioli():
+    PASTA, PASTA2, EDGE, SAUCE, SAUCE2, CHUNK, PARM = "#f4c552", "#f7cf66", "#f8d980", "#c92c16", "#dc4220", "#e65a2c", "#fbf0c8"
+    rng = random.Random(17)
+    def pillow(n, at, rotate, s, c):
+        h = s/2; t = .42; m = 6; p = s/m
+        flange = [box("sheet", [0, 0, 0], [s, t, s], EDGE, round=.12),
+                  grp("crimp_z", [cyl("tooth", [0, 0, 0], p*.52, t*.9, EDGE, round=.2)], at=[0, 0, h], repeat=lin(m, 1, 1, p, 0, 0), mirror="z"),
+                  grp("crimp_x", [cyl("tooth", [0, 0, 0], p*.52, t*.9, EDGE, round=.2)], at=[h, 0, 0], repeat=lin(1, 1, m, 0, 0, p), mirror="x")]
+        press = [cyl("press", [0, t*.55, h-.28], .13, p*.5, EDGE, axis="z", round=1)]
+        dome = [el("dome", (0, .1, 0), (s*.74, 1.95, s*.74), c, blend=.45), box("shoulder", [0, .2, 0], [s*.6, .85, s*.6], c, round=.9, blend=.6),
+                el("lump", (rng.uniform(-.4, .4), .7, rng.uniform(-.4, .4)), (s*.42, .65, s*.38), c, blend=.5),
+                grp("ridges_z", [box("ridge", [0, t/2, 0], [.16, .13, .62], PASTA, round=.7)], at=[0, 0, h-.12], repeat=lin(m, 1, 1, p, 0, 0), mirror="z"),
+                grp("ridges_x", [box("ridge", [0, t/2, 0], [.62, .13, .16], PASTA, round=.7)], at=[h-.12, 0, 0], repeat=lin(1, 1, m, 0, 0, p), mirror="x")]
+        return grp(n, flange+dome+[sub(cubed("under", (0, -3.2, 0), (9, 6, 9), c))], at=R(at), rotate=R(rotate))
+    S_ = 4.9
+    places = [((.4, -7.0), (4, 8, 2), .86), ((5.9, -4.2), (7, 52, -5), .86), ((7.3, 1.7), (-3, 99, 8), .86), ((3.6, 6.4), (-8, 27, 4), .86), ((-2.8, 6.8), (-7, 68, -3), .86),
+              ((-7.1, 2.4), (2, 11, -8), .86), ((-5.8, -4.0), (6, 36, -6), .86), ((-1.3, -1.6), (-4, 20, 5), 1.75), ((2.3, 1.3), (5, 63, -9), 1.85)]
+    food = []
+    pos = []
+    for i, ((x, z), r_, y) in enumerate(places):
+        food.append(pillow(f"ravioli{i}", (x, y, z), r_, S_+rng.uniform(-.2, .25), PASTA if i % 2 else PASTA2)); pos.append(V(x, y, z))
+    pool = [el("pool", (0, .66, 0), (12.5, 1.5, 11.5), SAUCE)]
+    for i, (x, z, d) in enumerate(((4.6, -1.6, 4.6), (-4.0, 2.8, 4.4), (.8, 4.3, 4.0), (-3.0, -3.9, 4.2), (2.8, -3.8, 3.8), (-5.0, -.6, 3.4))):
+        pool.append(el(f"spread{i}", (x, .7, z), (d, 1.0, d*.85), SAUCE, blend=.7))
+    food += pool
+    def spoon(n, cx, cy, cz, k, seed):
+        r = random.Random(seed)
+        kids = [el("blob", (0, 0, 0), (3.6*k, .9*k, 3.0*k), SAUCE)]
+        for i in range(5):
+            a = i*1.26+r.uniform(-.4, .4); l = r.uniform(1.3, 2.1)*k
+            kids.append(tube(f"run{i}", [(0, .05, 0, .48*k), (l*.65*math.sin(a), -.05, l*.65*math.cos(a), .4*k), (l*math.sin(a), -.45, l*math.cos(a), .28*k)], SAUCE, .3))
+        return grp(n, kids, at=R((cx, cy, cz)))
+    food += [spoon("top_sauce", .5, 3.15, -.2, 1.15, 1), spoon("side_a", -1.6, 2.85, -1.6, .7, 2), spoon("side_b", 2.4, 2.9, 1.2, .72, 3)]
+    for i in range(16):
+        a = i*2.39996; r = 3.4*math.sqrt((i+.5)/16)
+        x, z = .3+r*math.sin(a), r*math.cos(a)-.1
+        y = max(3.45-.1*r*r, 2.6)
+        food.append(box(f"chunk{i}", R((x, y, z)), R((rng.uniform(.55, .9), .5, rng.uniform(.5, .8))), CHUNK if i % 3 else SAUCE2, rotate=[rng.uniform(-20, 20), rng.uniform(0, 90), rng.uniform(-20, 20)], round=.6, blend=.12))
+    for i in range(46):
+        a = i*2.39996+.7; r = 3.2*math.sqrt((i+.5)/46)
+        x, z = -.2+r*math.sin(a), r*math.cos(a)+.3
+        y = max(3.7-.11*r*r, 2.75)+rng.uniform(-.05, .1)
+        d = unit(V(rng.uniform(-1, 1), rng.uniform(-.2, .2), rng.uniform(-1, 1)))*rng.uniform(.2, .38)
+        food.append(rod(f"parmesan{i}", V(x, y, z)-d, V(x, y, z)+d, .11, PARM, round=1))
+    basil = [leaf("basil_a", (.0, 3.75, .1), 195, 14, 14, 4.6, 1.55, "#2f8426", "#72b14a"), leaf("basil_b", (.0, 3.8, .1), -20, 10, -10, 4.2, 1.45, "#3a922c", "#7cba52"),
+             tube("basil_stem", [(0, 3.1, .1, .3), (0, 3.95, .1, .24)], "#4d8a2e")]
+    about = "A plate of nine plump square ravioli with crimped edges, seven round the rim and two on top of a thick tomato sauce, spoonfuls of sauce with chunks and shaved cheese, two basil leaves."
+    return about, tags("ravioli"), [lay("Ceramic", dish("#f4f2ee", 1.2), .25), lay("Food", food, .4), lay("Leaf", basil, .55)]
+
+# ================================================================ salami
+@piece
+def salami():
+    BOARD, BOARD2, GRAIN = "#b9793a", "#a5672c", "#9c5e26"
+    CASE, CASE2, CREASE, MEAT, MEAT2, FAT, FAT2, STRING = "#a44632", "#ae503a", "#7c2c1c", "#c8424a", "#d04e52", "#f7dcd0", "#eaaaa2", "#e8d8b0"
+    rng = random.Random(23)
+    BR, BT = 15.6, 1.9
+    board = [lathe_y("board", [(BR-.5, 0), (BR, .4), (BR, BT-.4), (BR-.35, BT)], BOARD), sub(cyl("well", [0, BT, 0], BR-1.5, .7, BOARD2, round=.3))]
+    for i, (x, w) in enumerate(((-10.5, .5), (-6, .12), (-1.5, .35), (3, .1), (7.5, .45), (11.5, .2))):
+        board.append(S("cube", f"grain{i}", [x, BT-.35, 0], [w, .8, 40], GRAIN, mode="seam", blend=.06, rotate=[0, rng.uniform(-3, 3), 0]))
+    floor = BT-.35
+    def speckle(n, centre, M, radius, count_, size):
+        """Fat pieces flush in a cut face whose normal is M's y."""
+        kids, placed, k = [], [], 0
+        while len(placed) < count_ and k < 3000:
+            k += 1
+            a = rng.uniform(0, 2*math.pi); r = (radius-.45)*math.sqrt(rng.random())
+            x, z = r*math.cos(a), r*math.sin(a)
+            w = rng.uniform(*size); d = w*rng.uniform(.34, .7)
+            if any((x-u)**2+(z-v)**2 < (.4*(w+q))**2 for u, v, q in placed): continue
+            placed.append((x, z, w))
+            spin = rng.uniform(0, 180)
+            kids.append(S("polygon", f"fat{len(placed)}", [x, 0, z], [w, .06, d], FAT if len(placed) % 3 else FAT2, points=3+len(placed) % 3, rotate=[0, round(spin, 1), 0], round=.1))
+            if len(placed) % 5 == 0:
+                kids.append(S("polygon", f"fat_side{len(placed)}", [x+w*.3, 0, z+d*.3], [w*.6, .06, d*.8], FAT, points=4, rotate=[0, round(spin+50, 1), 0]))
+        return grp(n, kids, at=R(centre), rotate=euler(M))
+    # the log: axis along x, cut end at x = 0, tied end at x = -L
+    LR, LL = 3.9, 15.0
+    log = [tube("log", [(-LL+.6, 0, 0, 2.2), (-LL+2.4, 0, 0, 3.6), (-LL*.6, .05, 0, LR+.05), (-LL*.3, 0, 0, LR-.06), (.5, 0, 0, LR), (2.5, 0, 0, LR)], CASE)]
+    for i in range(16):
+        a = rng.uniform(0, 2*math.pi); x0 = rng.uniform(-LL+1.5, -4); l = rng.uniform(1.6, 5.0); line = []
+        for j in range(4):
+            x = x0+l*j/3; aa = a+rng.uniform(-.09, .09); r = LR+.03 if x > -LL+3 else 3.3
+            line.append((x, r*math.cos(aa), r*math.sin(aa), (.03, .16, .14, .02)[j]))
+        log.append(sub(tube(f"wrinkle{i}", line, CREASE), blend=.3))
+    log += [sub(cubed("end", (5, 0, 0), (10, 14, 14), MEAT, mode="sub")),
+            cyl("face", [-.02, 0, 0], LR-.32, .14, MEAT, axis="x", round=.1)]
+    log.append(speckle("log_fat", (.05, 0, 0), rot([0, 0, -90]), LR-.3, 48, (.3, 1.1)))
+    tie = [tube("neck", [(-LL+.9, 0, 0, 1.5), (-LL, 0, 0, .75)], CASE2, .4), tube("tuft", [(-LL, 0, 0, .7), (-LL-.75, .1, .05, 1.05), (-LL-1.05, .15, .1, .75)], CASE2, .2),
+           ring("knot_ring", -.22, .22, 1.08, .6, STRING) | {"at": [-LL-.05, 0, 0], "rotate": [0, 0, 90]},
+           tube("loose_end", [(-LL, .9, .2, .2), (-LL-.7, 1.6, .5, .18), (-LL-1.5, 1.3, 1.1, .15)], STRING)]
+    for i in range(6):
+        a = math.radians(60*i+15)
+        tie.append(sub(tube(f"gather{i}", [(-LL+1.6, 2.5*math.cos(a), 2.5*math.sin(a), .03), (-LL+.3, 1.15*math.cos(a), 1.15*math.sin(a), .2)], CREASE), blend=.2))
+    yaw = -52
+    lg = grp("log_lie", log+tie, at=R((5.0, floor+LR-.08, -.6)), rotate=[0, yaw, 0])
+    # slices fanned in an arc, each resting on the one before
+    slices = []
+    path = [(-9.6, -5.0), (-9.9, -.9), (-8.2, 3.0), (-5.2, 6.0), (-1.3, 7.8), (2.9, 8.2), (6.8, 6.9)]
+    SR_ = 3.6
+    for i, (x, z) in enumerate(path):
+        nx, nz = path[min(i+1, len(path)-1)] if i < len(path)-1 else path[i]
+        px, pz = path[max(0, i-1)]
+        d = unit(V(nx-px, 0, nz-pz))
+        lift = 0 if i == 0 else 7.2
+        axis_ = np.cross(V(0, 1, 0), d)
+        # tipped so the later edge is raised over the earlier slice
+        a = math.radians(lift); M0 = basis(d, axis_)
+        up = unit(V(0, 1, 0)*math.cos(a)+d*math.sin(a)); fw = unit(np.cross(axis_, up))
+        M = np.column_stack([np.cross(up, fw), up, fw])
+        y = floor+.28+(SR_*math.sin(a) if i else 0)
+        c = V(x, y, z)
+        sl = grp(f"slice{i}", [cyl("rim", [0, 0, 0], SR_, .55, CASE, round=.25), cyl("cut", [0, .02, 0], SR_-.28, .56, MEAT if i % 2 else MEAT2, round=.1)], at=R(c), rotate=euler(M))
+        slices.append(sl)
+        slices.append(speckle(f"slice_fat{i}", c+up*.3, M, SR_-.28, 22, (.3, .95)))
+    about = "A round grooved wooden board with a thick salami log, wrinkled casing, gathered and tied at the far end, its cut face flecked with irregular pieces of fat, and seven slices fanned round the front."
+    return about, tags("salami"), [lay("Meat", [lg]+slices, .5), lay("Wood", board, .65)]
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(OUT):

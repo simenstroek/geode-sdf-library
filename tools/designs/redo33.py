@@ -46,9 +46,9 @@ def ribbon(name, ctrl, n, width, thick, face, col, fold=0.0, ruffle=0.0, waves=5
             f = math.radians(fold)
             a = unit(A*s*math.cos(f)+N*math.sin(f)); m = unit(N*math.cos(f)-A*s*math.sin(f))
             wave = ruffle*math.sin(2*math.pi*waves*t+phase+(0 if s > 0 else 2.2))
-            a2 = unit(a*(w/2)+m*wave); m2 = unit(m-a2*(m @ a2))
+            a2 = unit(a*(w/2)+m*wave*.45); m2 = unit(m-a2*(m @ a2))
             M = np.column_stack([a2, np.cross(m2, a2), m2])
-            out.append(el(f"{name}_{i}_{'a' if s > 0 else 'b'}", p+a2*w*.22, (w*.6, step*over, thick), col, rotate=turn(M), blend=blend))
+            out.append(el(f"{name}_{i}_{'a' if s > 0 else 'b'}", p+a2*w*.22+m*wave*.55, (w*.6, step*over, thick), col, rotate=turn(M), blend=blend))
     return out
 
 # ================================================================ tornado
@@ -63,7 +63,7 @@ def tornado():
     n = 14
     ts = [0.0]
     for i in range(1, n): ts.append((i/(n-1))**.86*.985)
-    core = [tube("core", [(*axis(t), rr(t)*.6) for t in (0, .09, .2, .32, .45, .58, .7, .8, .88)], G3)]
+    core = [tube("core", [(*axis(t), rr(t)*.73) for t in (0, .09, .2, .32, .45, .58, .7, .8, .88)], G3)]
     bands = []
     for i, t in enumerate(ts):
         R0 = rr(t); c = axis(t)
@@ -81,9 +81,9 @@ def tornado():
         for j in range(12):
             u = j/11; t = ts[i]+(ts[i+1]-ts[i])*u; a = a0+u*5.6
             R1 = rr(t)*(.93+.05*math.sin(u*math.pi)+.025*math.sin(a*2.3+i))
-            th = max(2.0, min(6.0, rr(t)*.085))*(.45+.55*math.sin(math.pi*(.08+.84*u)))
+            th = max(2.6, min(7.5, rr(t)*.115))*(.45+.55*math.sin(math.pi*(.08+.84*u)))
             pts.append((*(axis(t)+V(math.cos(a)*R1, 0, -math.sin(a)*R1)), th))
-        lips.append(tube(f"lip{i}", pts, (G2, G1, G3)[i % 3], .8))
+        lips.append(tube(f"lip{i}", pts, (G2, G1, G3)[i % 3], 2.6))
     # brim: a wide flat lip at the top, its top hollowed a little
     top = axis(ts[-1]); Rt = rr(ts[-1])
     pts = []
@@ -115,9 +115,8 @@ def tornado():
             pts.append((bx+math.cos(a)*q, hgt+1.2*math.sin(a*2.2), bz-math.sin(a)*q, th*(.25+.75*math.sin(math.pi*(j+.7)/17.4))))
         dust.append(tube(f"dust_swirl{k}", pts, SAND[0], 4.5))
     for i in range(16):
-        a = i*2.4; q = r.uniform(36, 48); d = r.uniform(4, 8)
+        a = i*2.4; q = r.uniform(33, 38); d = r.uniform(4, 8)
         dust.append(el(f"grit{i}", (bx+math.cos(a)*q*.92, d*.2, bz-math.sin(a)*q*.92), (d*1.5, d*.8, d), SAND[i % 2], rotate=[0, r.randrange(180), r.randrange(-20, 20)]))
-        dust.append(rod(f"trail{i}", (bx+math.cos(a)*26, 2.6, bz-math.sin(a)*26), (bx+math.cos(a)*q*.92, 1.6, bz-math.sin(a)*q*.92), 1.5, SAND[1]))
     dust.append(box("ground", [bx, 100, bz], [200, 200, 200], SAND[1], mode="intersect"))
     about = "Tornado: fourteen nearly level, uneven rounded bands stacked on a narrow bent foot and widening to a flat brim, a spiral lip winding from each into the next, a swirled eye on top, splintered boards set into the bands and a low irregular ring of dust."
     return about, tags("tornado"), [lay("Ceramic", [grp("funnel", core+bands+lips+eye)], .8), lay("Wood", wood, .8), lay("Sand", dust, .95)]
@@ -125,7 +124,7 @@ def tornado():
 # ================================================================ snowflake
 @piece
 def snowflake():
-    ICE, ICE2, ICE3, ST, ST2 = "#c6eaff", "#e6f6ff", "#7fc2ee", "#8d9197", "#70747b"
+    ICE, ICE2, ICE3, ST, ST2 = "#c6eaff", "#dcf4ff", "#7fc2ee", "#8d9197", "#70747b"
     def bar(n, a, b, w, d, c, tip=True):
         """A bevelled bar in the x-y plane from a to b, ridged front and back, pointed end."""
         a, b = np.array(a, float), np.array(b, float); v = b-a; ln = float(np.linalg.norm(v)); ang = math.degrees(math.atan2(-v[0], v[1]))
@@ -138,11 +137,10 @@ def snowflake():
         for i, (y, ln, w) in enumerate(((21, 13, 4.6), (31.5, 16, 4.8), (42, 10, 4.2))):
             for s in (-1, 1):
                 end = (s*ln*.866, y+ln*.5)
-                out.append(bar(f"twig{i}{'r' if s > 0 else 'l'}", (0, y), end, w, 5.0, (ICE2, ICE, ICE2)[i]))
+                out.append(bar(f"twig{i}{'r' if s > 0 else 'l'}", (0, y), end, w, 5.0, (ICE, ICE2, ICE)[i]))
                 if i == 1:
                     mid = (s*ln*.866*.55, y+ln*.5*.55)
                     out.append(bar(f"twiglet{'r' if s > 0 else 'l'}", mid, (mid[0], mid[1]+7), 3.2, 4.0, ICE))
-        out.append(grp("bead", [box("gem", [0, 0, 0], [4.4, 4.4, 8], ICE3, rotate=[0, 0, 45]), box("cap", [0, 0, 0], [6, 6, 6], ICE3, rotate=[45, 45, 0], mode="intersect")], at=[0, 16, 0]))
         return out
     CY = 62
     flake = []
@@ -156,7 +154,7 @@ def snowflake():
     ice = [grp("flake", flake+heart, at=[0, CY, 0])]
     stone = [lathe("foot", [0, 4, 0], [[0, -4], [24, -3.9], [24.5, -3], [24, 1], [22, 2], [18, 2.6], [17.5, 3.9], [0, 4]], ST),
              lathe("step", [0, 9, 0], [[0, -2], [14, -1.9], [13.5, 0], [9, 1.9], [0, 2]], ST2),
-             sub(box("slot", [0, 12, 0], [6.6, 4, 6.8], ST2))]
+             lathe("collar", [0, 12.5, 0], [[0, -3], [7.5, -2.9], [7, -.5], [5.4, .4], [5.6, 2.2], [4.6, 3], [0, 3.1]], ST)]
     stone.append(grp("chips", [box("c", [23.5, 1.5, 6], [3, 3, 3], ST2, rotate=[30, 30, 40], mode="sub"), box("c2", [-8, 6.6, -22], [3.4, 2.4, 3], ST2, rotate=[20, 50, 30], mode="sub")], mode="sub") if False else
                  box("seam", [0, 2.5, 0], [60, .7, 60], ST2, mode="seam", blend=.7))
     about = "Snowflake ornament: six equal arms with ridged, bevelled section and pointed side twigs, a raised hexagonal heart with a groove ring, faceted beads, its lowest arm set into a turned stone foot."
@@ -181,7 +179,12 @@ def emerald():
         return G[(a*2+row*3+(a//4)) % 6]
     stone = hull("stone", pts, "#0b7c46", shade)
     cut = [grp("cut", stone["children"], at=[0, .76, 0]),
-           grp("table_step", [box("o", [0, 1.18, 0], [.58, .016, .36], "#9dffd0"), box("i", [0, 1.18, 0], [.51, .05, .29], "#1db56b", mode="sub")])]
+           ]
+    def plate(n, sx, sz, y, c):
+        return grp(n, [box("a", [0, y, 0], [sx, .012, sz], c), box("corners", [0, y, 0], [(sx+sz)*.56, .05, (sx+sz)*.56], c, rotate=[0, 45, 0], mode="intersect")])
+    # the table mirrors the steps below it: nested panes
+    top_y = .76+.42
+    cut += [plate("pane1", .78, .46, top_y+.000, "#26c77c"), plate("pane2", .60, .31, top_y+.005, "#0c8a4e"), plate("pane3", .40, .16, top_y+.010, "#4ee6a0")]
     about = "Step-cut emerald, 1.8 cm long with cut corners: a flat table with a bright inner step, three rows of crown facets, girdle and four rows of long pavilion facets down to a small flat culet, greens facet by facet."
     return about, tags("emerald"), [L("Emerald", [grp("gem", cut, size=.01)], .05, .2)]
 
@@ -190,15 +193,15 @@ def emerald():
 def tulip():
     RED, RED2, RED3, STEM, LEAF, LEAF2, SOIL, SOIL2 = "#fa4a42", "#ea2c33", "#ff7a68", "#77b23e", "#66a838", "#8cc254", "#5a3d28", "#47301f"
     Y0 = 34.0
-    prof = [(0, 0), (2.6, .5), (4.9, 2.4), (6.0, 5.4), (5.9, 8.8), (5.1, 12), (4.3, 14.6), (4.0, 16.4), (3.9, 17.8)]
+    prof = [(0, 0), (2.6, .5), (4.9, 2.4), (6.0, 5.4), (5.9, 8.8), (5.1, 12), (4.3, 14.6), (4.2, 16.4), (4.5, 17.8)]
     def petal(n, yaw, grow, col, top, lean):
         outer = lathe("o", [0, 8.2, 0], [[round(max(0, r+grow) if r else 0, 2), round(y-8.2, 2)] for r, y in prof], col)
         inner = lathe("i", [0, 8.8, 0], [[0, -7.4], [2.0, -6.8], [4.2, -5], [5.2, -2.6], [5.1, .2], [4.3, 3.4], [3.4, 6], [3.3, 12]], col, mode="sub")
         if grow: inner["profile"] = [[r+grow if r else 0, y] for r, y in inner["profile"]]
-        a, b = 5.6, top/2
+        a, b = 4.95, top/2
         r2 = (a*a+b*b)/(2*a)
         outline = grp("outline", [cyl("arc_a", [a-r2, b, 0], r2, 30, col, axis="z"), cyl("arc_b", [r2-a, b, 0], r2, 30, col, axis="z", mode="intersect"),
-                                  box("front", [0, b, 10], [20, 30, 20], col, mode="intersect")], mode="intersect")
+                                  box("front", [0, b, 10], [20, 30, 20], col, mode="intersect"), box("tip", [0, (top-.45)/2-1, 0], [30, top-.45+2, 30], col, mode="intersect")], mode="intersect")
         kids = [outer, inner, outline]
         rib = tube("rib", [(0, y, r+grow-.22, t) for (r, y), t in zip(prof[2:7], (.3, .42, .42, .34, .22))], RED3, .5)
         return grp(n, [grp("shell", kids), rib], rotate=[0, yaw, 0])
@@ -207,9 +210,9 @@ def tulip():
     flower = [grp("head", flower, at=[0, Y0-.3, 0], size=1.3)]
     plant = [tube("stem", [(.3, 2, 0, 1.15), (0, 12, 0, 1.0), (-.15, 24, 0, .9), (0, Y0+.6, 0, .95)], STEM, 0),
              el("neck", (0, Y0+.4, 0), (3.2, 2.4, 3.2), STEM, blend=.5)]
-    w = lambda wmax: (lambda t: max(.9, wmax*(math.sin(math.pi*min(1, .2+.8*t))**.75)*(1 if t > .12 else .55+3.5*t)))
-    plant += ribbon("leafr", [(.3, 3, .5), (3.2, 9, .9), (6.0, 18, .6), (8.2, 27, .2), (12.6, 32.5, .4)], 24, w(7.4), .85, (-.9, .35, .35), LEAF, fold=24, blend=.35)
-    plant += ribbon("leafl", [(-.2, 4, -.4), (-3.4, 9, -1.0), (-6.4, 16, -.6), (-8.0, 23, .4), (-11.4, 27, 1.6)], 22, w(6.8), .85, (.9, .35, .35), LEAF2, fold=24, blend=.35)
+    w = lambda wmax: (lambda t: max(1.7, wmax*(math.sin(math.pi*min(1, .2+.8*t))**.75)*(1 if t > .12 else .55+3.5*t)))
+    plant += ribbon("leafr", [(.3, 3, .5), (3.2, 9, .9), (6.0, 18, .6), (8.2, 27, .2), (12.6, 32.5, .4)], 24, w(7.4), 1.0, (-.9, .35, .35), LEAF, fold=24, blend=.45)
+    plant += ribbon("leafl", [(-.2, 4, -.4), (-3.4, 9, -1.0), (-6.4, 16, -.6), (-8.0, 23, .4), (-11.4, 27, 1.6)], 22, w(6.8), 1.0, (.9, .35, .35), LEAF2, fold=24, blend=.45)
     plant += [tube("sheath_r", [(0, 2, .3, 1.5), (.8, 5, .6, 1.2), (3.0, 9, .8, .5)], LEAF, .5),
               tube("sheath_l", [(0, 2, -.3, 1.5), (-1.0, 6, -.7, 1.1), (-3.2, 9.5, -.9, .5)], LEAF2, .5)]
     r = random.Random(3)
@@ -229,21 +232,16 @@ def holly():
         edge = lambda x, s: s*(math.sqrt(max(0, Rr*Rr-x*x))-(Rr-b))
         Rd = ln*1.55; t = .36
         shell = [ball("dish_o", [a, Rd+t/2, 0], 2*Rd+t, col), ball("dish_i", [a, Rd+t/2, 0], 2*Rd-t, col, mode="sub")]
-        outline = [cyl("arc_a", [a, 0, -(Rr-b)], Rr, 9, col), cyl("arc_b", [a, 0, Rr-b], Rr, 9, col, mode="intersect")]
+        outline = [cyl("arc_a", [a, 0, -(Rr-b)], Rr-.1, 9, col), cyl("arc_b", [a, 0, Rr-b], Rr-.1, 9, col, mode="intersect")]
         for s in (-1, 1):
             xs = [-a*.98, -a*.62, -a*.18, a*.28, a*.66, a*.99]
             for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
                 p0, p1 = np.array([x0, edge(x0, s)]), np.array([x1, edge(x1, s)])
                 # spines: push the cusps a little out
-                if i: p0 = p0+np.array([.12, s*.28])
-                if i < 4: p1 = p1+np.array([.12, s*.28])
                 d = p1-p0; l = float(np.linalg.norm(d)); nv = np.array([-d[1], d[0]])/l
                 if nv[1]*s < 0: nv = -nv
-                h = l*.42; c = (p0+p1)/2+nv*h; rr_ = math.hypot(l/2, h)
+                h = l*.5; c = (p0+p1)/2+nv*h; rr_ = math.hypot(l/2, h)
                 outline.append(cyl(f"bite{i}{'r' if s > 0 else 'l'}", [round(a+float(c[0]), 3), 0, round(float(c[1]), 3)], rr_, 10, col, mode="sub"))
-        # spine bases widen the oval so that the bites leave sharp points
-        outline.insert(2, grp("spines", [box(f"sp{i}{j}", [round(a+x, 3), 0, round(s*(abs(edge(x, s))-.05), 3)], [.62, 9, .62], col, rotate=[0, 45, 0])
-                                         for i, x in enumerate((-a*.62, -a*.18, a*.28, a*.66)) for j, s in enumerate((-1, 1))], mode="add"))
         blade = [grp("shape", [grp("outline", outline)] + [{**shell[0], "mode": "intersect"}, shell[1]])]
         yy = lambda x: Rd+t/2-math.sqrt((Rd)**2-(x-a)**2)
         veins = [tube("midrib", [(x, yy(x)+.14, 0, r) for x, r in ((-.3, .3), (ln*.25, .24), (ln*.5, .2), (ln*.75, .15), (ln*.95, .07))], VEIN, .1)]
@@ -282,11 +280,11 @@ def seaweed():
         ph = r.uniform(0, 6.3); ctrl = []
         for j in range(9):
             u = j/8; s = math.sin(u*math.pi*3.1+ph)*sw*min(1, u*2.2)
-            ctrl.append((x+lx*u**1.5+s, 8+(h-8)*u, z+lz*u**1.4+math.cos(u*math.pi*2.3+ph)*sw*.35*u))
-        width = lambda t, wd=wd: max(3.0, wd*1.18*min(1, .25+2.6*t)*(1-max(0, t-.55)/.45*.82))
+            ctrl.append((x+lx*u**1.5+s, 8+(h*.95-8)*u, z+lz*u**1.4+math.cos(u*math.pi*2.3+ph)*sw*.35*u))
+        width = lambda t, wd=wd: max(3.4, wd*1.25*min(1, .25+2.6*t)*(1-max(0, t-.55)/.45*.82))
         face = (math.sin(lx*.025+(i-3)*.12), 0, 1)
         n = max(20, int(h/3.7))
-        weed += ribbon(f"frond{i}", ctrl, n, width, 1.9, face, C[i % 4], fold=10, ruffle=3.6, waves=h/21, blend=.8, phase=ph, over=2.8)
+        weed += ribbon(f"frond{i}", ctrl, n, width, 1.9, face, C[i % 4], fold=4, ruffle=2.3, waves=h/34, blend=1.7, phase=ph, over=3.4)
         pts, _ = samples(ctrl, 11)
         weed.append(tube(f"rib{i}", [(*p, 1.55*(1-k/14)) for k, p in enumerate(pts[:-1])], RIB if i % 3 else "#b4c64c", .4))
         weed.append(tube(f"root{i}", [(x*1.4, 6.5, z*1.4+2, 1.5), (x, 11, z, 1.7), (*pts[2], 1.3)], C[2], .8))
@@ -306,6 +304,236 @@ def seaweed():
     stone.append(grp("flat", [box("under", [0, -30, 0], [200, 60, 200], ST2)], mode="sub"))
     about = "Seaweed: eight wavy fronds of different heights with ruffled edges, folded blades and a pale mid rib, gathered in a holdfast of roots on a flat faceted rock with smaller stones beside it."
     return about, tags("seaweed"), [lay("Seaweed", weed, .45), lay("Stone", stone, .9)]
+
+# ================================================================ part 2
+def beam(n, a, b, w, d, c, face=(0, 0, 1), **k):
+    """A squared stick from a to b, w wide and d deep."""
+    a, b = V(*a), V(*b); v = b-a
+    return box(n, R((a+b)/2), [round(w, 3), round(float(np.linalg.norm(v)), 3), round(d, 3)], c, rotate=turn(basis(v, face)), round=k.pop("round", .2), **k)
+def rrect(n, w, d, r, y0, y1, c, **k):
+    """A slab with rounded plan corners."""
+    h = y1-y0; y = (y0+y1)/2
+    return grp(n, [box("a", [0, y, 0], [w-2*r, h, d], c), box("b", [0, y, 0], [w, h, d-2*r], c),
+                   grp("corner", [cyl("c", [w/2-r, y, d/2-r], r, h, c, mirror="xz")])], **k)
+
+@piece
+def easel():
+    W, W2, W3 = "#c68a48", "#b4783a", "#98602c"
+    CV, SKY, GRASS, RED, RED2, YEL, GRN, GRN2 = "#f4f1e8", "#a9d3ea", "#86b657", "#e0454a", "#c22c3c", "#f5bf2c", "#3f8a3a", "#5aa646"
+    ST = "#8d949c"
+    lean = math.radians(7)
+    def front(x, y, z=0.0): return R((x, y*math.cos(lean)+z*math.sin(lean), 17-y*math.sin(lean)+z*math.cos(lean)))
+    wood, steel = [], []
+    for s in (-1, 1):
+        n = "r" if s > 0 else "l"
+        wood.append(beam(f"leg{n}", front(s*42, 0), front(s*7, 163), 4.6, 3.2, W))
+        wood.append(box(f"shoe{n}", front(s*41.6, 2), [5.4, 4, 3.9], W3, rotate=[-7, 0, s*12.1], round=.2))
+    wood.append(box("cross", front(0, 40, 2), [72, 5, 2.4], W2, rotate=[-7, 0, 0], round=.15))
+    wood.append(box("top_bar", front(0, 162), [22, 8, 4.6], W2, rotate=[-7, 0, 0], round=.25))
+    wood.append(beam("mast", front(0, 36, 3.2), front(0, 172, 3.2), 4.4, 2.2, W))
+    # ledge
+    wood += [box("ledge", front(0, 72.5, 6.6), [78, 3.6, 9.4], W, rotate=[-7, 0, 0], round=.15),
+             box("lip", front(0, 75.2, 10.4), [78, 3, 1.8], W2, rotate=[-7, 0, 0], round=.3),
+             box("apron", front(0, 68.5, 3.6), [64, 5, 2.4], W3, rotate=[-7, 0, 0], round=.15)]
+    # canvas on its stretcher, and the clamp on the mast
+    CW, CH, Y0, ZC = 56.0, 70.0, 74.3, 7.2
+    yc = Y0+CH/2
+    wood += [box(f"str_side{i}", front(s*(CW/2-3), yc, ZC-1.2), [4, CH-1.4, 2], W2, rotate=[-7, 0, 0]) for i, s in enumerate((-1, 1))]
+    wood += [box(f"str_end{i}", front(0, y, ZC-1.2), [CW-1.4, 4, 2], W3, rotate=[-7, 0, 0]) for i, y in enumerate((Y0+2.7, yc, Y0+CH-2.7))]
+    wood += [beam(f"wedge{i}", front(sx*(CW/2-9), yc+sy*(CH/2-4.6), ZC-1.4), front(sx*(CW/2-4.6), yc+sy*(CH/2-10), ZC-1.4), 2.2, 1.8, W) for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
+    wood += [box("clamp", front(0, Y0+CH+2.6, 6.2), [13, 5.2, 7.4], W2, rotate=[-7, 0, 0], round=.3),
+             box("clamp_jaw", front(0, Y0+CH-.6, ZC+2.2), [13, 3.4, 2], W3, rotate=[-7, 0, 0], round=.3)]
+    canvas = [box("face", front(0, yc, ZC+.7), [CW, CH, 1.8], CV, rotate=[-7, 0, 0], round=.06),
+              box("edge_l", front(-CW/2+.6, yc, ZC-.9), [1.2, CH, 2.6], "#e6e1d3", rotate=[-7, 0, 0]),
+              box("edge_r", front(CW/2-.6, yc, ZC-.9), [1.2, CH, 2.6], "#e6e1d3", rotate=[-7, 0, 0]),
+              box("edge_t", front(0, Y0+CH-.6, ZC-.9), [CW, 1.2, 2.6], "#e6e1d3", rotate=[-7, 0, 0]),
+              box("edge_b", front(0, Y0+.6, ZC-.9), [CW, 1.2, 2.6], "#e6e1d3", rotate=[-7, 0, 0])]
+    # the painting, a little proud: drawn flat in the canvas plane (x, y from the canvas middle)
+    def dab(n, x, y, w, h, c, lift, ang=0):
+        return cyl(n, [0, 0, 0], .5, 1, c) if False else grp(n, [ball("d", [0, 0, 0], [w, h, 1.0], c)], at=[x, y, lift], rotate=[0, 0, ang])
+    paint = [box("sky", [0, 6, 0], [CW-7, CH-19, .5], SKY, round=.1), box("ground", [0, -26, .05], [CW-7, 11, .7], GRASS, round=.3),
+             dab("hill", -9, -22, 30, 9, GRASS, .0), dab("hill2", 13, -23, 26, 7, "#74a84a", .1),
+             dab("cloud1", -14, 23, 13, 5, "#ffffff", .2), dab("cloud2", -9, 25, 9, 6, "#ffffff", .25),
+             rod("stem", (1, -27, .5), (0, -2, .5), .9, GRN, round=.5),
+             dab("leafl", -5, -15, 11, 4.4, GRN2, .5, -28), dab("leafr", 6.4, -11, 11, 4.4, GRN, .5, 30)]
+    for i in range(7):
+        a = math.radians(90+i*360/7)
+        paint.append(dab(f"petal{i}", round(9*math.cos(a), 2), round(6+9*math.sin(a), 2), 12.6, 8.4, RED if i % 2 else RED2, .45+i*.02, round(math.degrees(a), 1)))
+    paint += [dab("heart", 0, 6, 9.6, 9.6, YEL, .9)]+[dab(f"seed{i}", round(2.4*math.cos(i*1.26), 2), round(6+2.4*math.sin(i*1.26), 2), 1.6, 1.6, "#c77d12", 1.3) for i in range(5)]
+    canvas.append(grp("painting", paint, at=front(0, yc, ZC+1.65), rotate=[-7, 0, 0]))
+    canvas.append(grp("tacks", [cyl("tack", [CW/2+.05, 0, 0], .7, .5, "#9aa0a6", axis="x")], at=front(0, yc, ZC-.9), rotate=[-7, 0, 0], mirror="x") if False else
+                  grp("tacks", [ball("tack", [s*CW/2, y, 0], [.9, 1.2, 1.2], "#9aa0a6") for s in (-1, 1) for y in (-28, -14, 0, 14, 28)], at=front(0, yc, ZC-.9), rotate=[-7, 0, 0]))
+    # back leg, hinge and stay
+    top = V(*front(0, 160, -3.6))
+    wood.append(beam("back_leg", (0, 0, -58), R(top), 4.4, 3, W2))
+    wood.append(box("hinge_block", front(0, 158, -3.0), [11, 8, 3], W3, rotate=[-7, 0, 0], round=.25))
+    steel += [cyl("barrel", R(top+V(0, .5, -.6)), 1.25, 10, ST, axis="x", round=.2), cyl("pin", R(top+V(0, .5, -.6)), .6, 12, "#6c737b", axis="x", round=.3),
+              box("leaf_a", front(0, 154, -2.0), [6, 7, .7], ST, rotate=[-7, 0, 0])]
+    steel += [ball(f"screw{i}", front(s*(42-35*y/163), y, 1.6+.2), 1.7, ST) for i, (s, y) in enumerate(((-1, 40), (1, 40), (-1, 72), (1, 72), (-1, 160), (1, 160)))]
+    bz = -58+(float(top[2])+58)*55/float(top[1])
+    steel.append(rod("stay", (0, 55, bz), front(0, 40, -.5), .8, ST))
+    about = "Easel: two splayed front legs with a mast, cross bar and top block, a lipped ledge, a sliding top clamp, a hinged back leg with a stay; on it a canvas wrapped over a braced wooden stretcher, tacked at the sides, with a flower in proud paint."
+    t = tags("easel"); t["layers"]["Steel"] = {"material": "steel"}
+    return about, t, [lay("Lumber", wood, .65), lay("Canvas", canvas, .8), lay("Steel", steel, .35, .6)]
+
+@piece
+def clipboard():
+    BR, BR2 = "#b07a46", "#96643a"
+    PAP, INK, INK2, TICK = "#f7f5ee", "#8b9097", "#555b64", "#2f9a52"
+    ST, ST2, ST3 = "#c3c9d0", "#9ba3ac", "#6f7780"
+    board = [rrect("plate", 23, 33, 1.6, 0, .6, BR), rrect("bevel", 22.5, 32.5, 1.4, .55, .85, BR2),
+             rrect("face", 22.1, 32.1, 1.3, .8, .95, BR)]
+    PW, PD, PZ, top = 19.6, 27.6, 1.4, 1.2
+    fold = 4.2
+    cx, cz = PW/2, PZ+PD/2
+    mid = (cx-fold/2, cz-fold/2)
+    sheet = [grp("sheet", [box("page", [0, 1.04, PZ], [PW, .24, PD], PAP),
+                           box("corner_off", [cx, 1.04, cz], [fold*1.414, 1, fold*1.414], PAP, rotate=[0, 45, 0], mode="sub")])]
+    h = fold/1.414
+    def tri(n, c, half, apex, y, z0, rot, col):
+        return grp(n, [grp("tri", [box("sq", [0, 0, 0], [half*1.414, .24, half*1.414], col, rotate=[0, 45, 0]),
+                                  box("keep", [0, 0, half], [half*3, 1, half*2], col, mode="intersect")])], at=c, rotate=[0, 45, 0])
+    flap = [box("root", [0, 0, .45], [h*2-.5, .24, 1.2], PAP),
+            grp("tip", [grp("tri", [box("sq", [0, 0, 0], [(h-.7)*1.414*1.0+.0, .24, (h-.7)*1.414], "#e9e6dc", rotate=[0, 45, 0]),
+                                    box("keep", [0, 0, 5], [20, 2, 10], "#e9e6dc", mode="intersect")])], at=[0, 0, .9], rotate=[-24, 0, 0])]
+    sheet.append(grp("lift", [grp("flap", flap, rotate=[-10, 0, 0])], at=[round(mid[0], 3), 1.06, round(mid[1], 3)], rotate=[0, 45, 0]))
+    ink = [box("title", [-2.6, top, -8.2], [10, .16, 1.0], INK2, round=.3)]
+    for i, (w, done) in enumerate(((11.5, 1), (9.4, 1), (12, 1), (8, 0), (10.6, 0), (9, 0), (7, 0))):
+        z = -5 + i*2.55
+        ink.append(grp(f"box{i}", [box("o", [-7, top, z], [1.4, .16, 1.4], INK2, round=.2), box("i", [-7, top, z], [.9, 1, .9], PAP, mode="sub")]))
+        ink.append(box(f"line{i}", [-5.2+w/2, top, z+.1], [w, .15, .55], INK, round=.4))
+        if done:
+            ink += [rod(f"tick_a{i}", (-7.55, 1.34, z-.05), (-7.05, 1.34, z+.45), .2, TICK, round=.6), rod(f"tick_b{i}", (-7.05, 1.34, z+.45), (-5.95, 1.34, z-.85), .2, TICK, round=.6)]
+    Z = -13.2
+    steel = [rrect("base", 11, 3.4, .9, .9, 1.55, ST2, at=[0, 0, Z-1.0]),
+             grp("rivet", [cyl("head", [4.2, 1.6, Z-1.4], .6, .5, ST, round=.5), cyl("dent", [4.2, 1.95, Z-1.4], .25, .3, ST3, mode="sub")], mirror="x"),
+             cyl("barrel", [0, 2.1, Z-.2], .72, 10.4, ST, axis="x", round=.2),
+             grp("cheek", [box("c", [5.1, 1.75, Z-.2], [.6, 1.6, 1.9], ST2, round=.3), cyl("pin", [5.5, 2.1, Z-.2], .42, .4, ST3, axis="x", round=.4)], mirror="x"),
+             box("jaw_top", [0, 2.15, Z+1.1], [9.6, .5, 2.8], ST, rotate=[20, 0, 0], round=.2),
+             cyl("jaw_lip", [0, 1.55, Z+2.55], .38, 10, ST, axis="x", round=.4),
+             box("jaw_slot", [0, 2.2, Z+1.1], [6, 1.2, .35], ST3, rotate=[20, 0, 0], mode="seam", blend=.14),
+             box("lever", [0, 2.75, Z-1.35], [5.4, .5, 2.6], ST, rotate=[20, 0, 0], round=.25),
+             cyl("grip", [0, 3.2, Z-2.55], .55, 6.2, ST, axis="x", round=.5),
+             grp("eye", [cyl("o", [0, 1.85, Z-3.1], 1.3, .6, ST2, round=.3), box("stem", [0, 1.85, Z-2.3], [2.6, .6, 1.6], ST2, round=.2), cyl("i", [0, 1.85, Z-3.2], .6, 2, ST2, mode="sub")])]
+    steel.append(box("web", [0, 1.55, Z-.6], [4, .9, 2.4], ST2, round=.2))
+    about = "Clipboard: bevelled wooden board with rounded corners, a sheet with a title bar, check boxes, ticks and lines and one corner curled up, held by a sprung steel clip with barrel, cheeks and pins, rolled grip, hanging eye and two rivets."
+    return about, tags("clipboard"), [lay("Wood", board, .55), lay("Paper", sheet+ink, .85), lay("Steel", steel, .3, .7)]
+
+@piece
+def paperclip():
+    ST = "#c9ced4"
+    def arc(cx, cz, r, a0, a1, n=13): return [(cx+r*math.cos(math.radians(a0+(a1-a0)*i/(n-1))), cz+r*math.sin(math.radians(a0+(a1-a0)*i/(n-1)))) for i in range(n)]
+    def line(p, q, step=2.2):
+        n = max(2, int(math.dist(p, q)/step)+1)
+        return [(p[0]+(q[0]-p[0])*i/n, p[1]+(q[1]-p[1])*i/n) for i in range(1, n)]
+    path = [(7.5, 1.9)]
+    path += line((7.5, 1.9), (-10, 1.9)) + arc(-10, -.45, 2.35, 90, 270)
+    path += line((-10, -2.8), (12.2, -2.8)) + arc(12.2, .7, 3.5, -90, 90)
+    path += line((12.2, 4.2), (-11.7, 4.2)) + arc(-11.7, -.1, 4.3, 90, 270)
+    path += line((-11.7, -4.4), (6.5, -4.4)) + [(6.5, -4.4)]
+    def lift(x, z):
+        u = min(1, max(0, (-x-3)/13))
+        return 1.9*u*u*(3-2*u) if z < -.9 or x < -12.6 else 0
+    # the big left loop and the last leg rise a little off the desk
+    start = next(i for i, p in enumerate(path) if p == (12.2, 4.2)) if (12.2, 4.2) in path else None
+    k0 = max(i for i, p in enumerate(path) if abs(p[0]-12.2) < .01 and abs(p[1]-4.2) < .01)
+    pts = []
+    for i, (x, z) in enumerate(path):
+        u = min(1, max(0, (2-x)/18)) if i > k0 else 0
+        pts.append((x, .62+2.0*u*u*(3-2*u), z, .6))
+    steel = [tube("wire", pts, ST, 0, curv=1)]
+    about = "Paper clip at true size, 3.3 cm: one 1.2 mm wire in three nested loops with round bends, the outer loop lifting a little off the desk."
+    return about, tags("paperclip"), [L("Steel", [grp("clip", steel, size=.001)], .25, .85)]
+
+@piece
+def corkscrew():
+    W, W2, ST, ST2, BR = "#a9672f", "#85491f", "#c8ced4", "#8f969e", "#caa24a"
+    # turned crossbar along x, drawn upright and laid over
+    prof = [(0, -5), (.75, -4.95), (1.25, -4.55), (1.3, -4.2), (.95, -3.75), (.82, -3.35), (1.05, -2.6), (1.3, -1.6), (1.45, 0), (1.3, 1.6), (1.05, 2.6), (.82, 3.35), (.95, 3.75), (1.3, 4.2), (1.25, 4.55), (.75, 4.95), (0, 5)]
+    HY = 12.6
+    wood = [grp("bar", [lathe("turned", [0, 0, 0], prof, W),
+                       grp("groove", [cyl("o", [0, 3.55, 0], 2, .16, W2), cyl("i", [0, 3.55, 0], .72, .5, W2, mode="sub")], mode="sub"),
+                       grp("groove2", [cyl("o", [0, -3.55, 0], 2, .16, W2), cyl("i", [0, -3.55, 0], .72, .5, W2, mode="sub")], mode="sub"),
+                       grp("band", [cyl("o", [0, 1.75, 0], 2, .12, W2), cyl("i", [0, 1.75, 0], 1.2, .4, W2, mode="sub")], mode="sub"),
+                       grp("band2", [cyl("o", [0, -1.75, 0], 2, .12, W2), cyl("i", [0, -1.75, 0], 1.2, .4, W2, mode="sub")], mode="sub")], at=[0, HY, 0], rotate=[0, 0, 90])]
+    steel = [cyl("shank", [0, 9.4, 0], .42, 4.4, ST, round=.1),
+             lathe("collar", [0, 10.95, 0], [[0, -.75], [.55, -.74], [.6, -.35], [1.0, -.2], [1.0, .15], [.72, .35], [.7, .75], [0, .76]], ST),
+             cyl("bead", [0, 7.7, 0], .68, .55, ST2, round=.4),
+             cyl("cap_l", [-5.05, HY, 0], .5, .3, ST, axis="x", round=.4), cyl("cap_r", [5.05, HY, 0], .5, .3, ST, axis="x", round=.4)]
+    turns, pitch, rh, y_top = 5.0, 1.32, .82, 6.9
+    pts = [(0, 7.8, 0, .34), (0, 7.35, 0, .34), (rh*.6, y_top+.12, 0, .33)]
+    n = int(turns*14)
+    for i in range(1, n+1):
+        u = i/n; a = 2*math.pi*turns*u; y = y_top-pitch*turns*u
+        taper = max(0, (u-.82)/.18)
+        pts.append((rh*(1-.15*taper)*math.cos(a), y, -rh*(1-.15*taper)*math.sin(a), .32*(1-.82*taper)))
+    low = min(p[1]-p[3] for p in pts)
+    steel.append(tube("worm", pts, ST, 0, curv=1))
+    lift = -low
+    about = "Corkscrew: a turned wooden crossbar with grooves and steel end caps, a moulded collar and shank, and an open even spiral of five turns ending in a sharp point."
+    return about, tags("corkscrew"), [lay("Wood", wood, .5, y=lift), lay("Steel", steel, .25, .8, y=lift)]
+
+@piece
+def spatula():
+    ST, ST2, ST3 = "#c6ccd2", "#a7aeb6", "#7d858e"
+    RED, RED2 = "#cf2f2a", "#a8201e"
+    def plan(n, w0, w1, z0, z1, r, col):
+        """Blade outline: width w0 at z0 (front), w1 at z1, rounded corners, 8 cm tall prism."""
+        pts = [(-w0/2+r, z0), (w0/2-r, z0), (w0/2, z0+r), (w1/2, z1-r*1.6), (w1/2-r*2, z1), (-w1/2+r*2, z1), (-w1/2, z1-r*1.6), (-w0/2, z0+r)]
+        return pts
+    pts = plan("o", 10.6, 8.4, -16.5, -5.6, .9, ST)
+    blade_pts = [(x, y, z) for x, z in pts for y in (0, .62)]
+    blade_pts = [(x, (.2 if z < -15.9 else y) if y else 0, z) for x, y, z in blade_pts]+[(x, .62, -14.3) for x in (-5.15, 5.15)]
+    blade = hull("blade", blade_pts, ST, lambda m, i: ST2 if m[1] < .9 else ST)
+    slots = [grp(f"slot{i}", [box("s", [x, .4, -10.9], [.95, 3, 6], ST3), grp("ends", [cyl("e", [x, .4, -10.9+3], .475, 3, ST3), cyl("f", [x, .4, -10.9-3], .475, 3, ST3)])], mode="sub")
+             for i, x in enumerate((-2.85, -.95, .95, 2.85))]
+    steel = [grp("head", blade["children"]+slots) if False else blade]+slots
+    # bent neck: a flat strap rising to the handle
+    path = [(.31, -6.4), (.32, -4.8), (.9, -3.5), (2.3, -1.8), (3.15, -.3), (3.3, 1.2), (3.15, 3.0)]
+    widths = [4.6, 2.9, 2.0, 1.7, 1.6, 1.6]
+    for i, ((y0, z0), (y1, z1)) in enumerate(zip(path, path[1:])):
+        steel.append(beam(f"neck{i}", (0, y0, z0), (0, y1, z1), widths[i], .6, ST, face=(0, 1, 0), round=.3, blend=.15))
+    steel.append(box("fillet", [0, .31, -5.7], [6.2, .6, 1.2], ST, round=.4, blend=.6))
+    # handle from z 3 to 16.5, sloping down to rest its end on the table
+    a, b = V(0, 3.15, 2.6), V(0, 1.15, 16.4)
+    T = unit(b-a); U = unit(V(0, 1, 0)-T*T[1]); ln = float(np.linalg.norm(b-a))
+    M = basis(T, U)    # local y along the handle, z up
+    def along(s, up=0.0): return R(a+T*s+U*up)
+    prof = [(0, 0), (1.0, .05), (1.12, .6), (1.05, 2.2), (.98, 3.6), (1.12, 6), (1.35, 9), (1.45, 11.4), (1.35, 12.8), (.95, 13.6), (0, 13.95)]
+    half = lathe("g", [0, 0, 0], [[r, y] for r, y in prof], RED)
+    handle = [grp("grip", [grp("round", [dict(half, mirror="x", at=[.35, 0, 0])]), box("flat", [0, 7, 0], [4, 15, 1.9], RED, mode="intersect", round=.45)], at=R(a), rotate=turn(M)),
+              cyl("hole", along(11.9), .55, 5, RED2, rotate=turn(basis(U, T)), mode="sub")]
+    handle.append(box("inlay", along(6.6), [.25, 9, 3], RED2, rotate=turn(M), mode="seam", blend=.001) if False else
+                  box("part_line", along(6.8), [6, 15, .12], RED2, rotate=turn(M), mode="seam", blend=.18))
+    for i, s in enumerate((2.0, 6.0)):
+        steel.append(cyl(f"rivet{i}", along(s, .9), .52, .42, ST, rotate=turn(basis(U, T)), round=.45))
+    steel.append(cyl("ferrule", along(.35), 1.22, 1.0, ST2, rotate=turn(M), round=.2))
+    steel.append(grp("eyelet", [cyl("o", along(11.9, .02), .8, 1.95, ST2, rotate=turn(basis(U, T)), round=.15), cyl("i", along(11.9), .55, 5, ST3, rotate=turn(basis(U, T)), mode="sub")]))
+    about = "Turner: a thin steel blade with a bevelled front edge and four long slots, a flat bent neck, a ferrule, and a shaped red handle with two rivets and a lined hanging hole, resting on blade and handle end."
+    return about, tags("spatula"), [lay("Steel", steel, .28, .8), lay("Plastic", handle, .35)]
+
+@piece
+def pitchfork():
+    W, W2, W3 = "#c99656", "#b07e42", "#8e5f2e"
+    IR, IR2, IR3 = "#666d75", "#848c95", "#474d54"
+    def sx(y): return .9*math.sin(y/34+.4)
+    def sz(y): return .6*math.sin(y/26)
+    wood = [tube("shaft", [(sx(y), y, sz(y), r) for y, r in ((2.2, 2.05), (6, 2.15), (20, 1.85), (38, 1.95), (56, 1.75), (74, 1.9), (90, 1.72), (104, 1.85), (116, 1.7))], W, 0),
+            ball("butt", [sx(2.2), 2.2, sz(2.2)], 4.4, W),
+            grp("grain", [rod("g1", (sx(20)+1.9, 22, sz(20)+.4), (sx(46)+1.85, 47, sz(46)+.5), .16, W3, round=.5), rod("g2", (sx(60)-.4, 62, sz(60)+1.85), (sx(80)-.3, 80, sz(80)+1.85), .15, W3, round=.5)], mode="sub")]
+    wood.append(el("knot", (sx(70)+1.45, 70, sz(70)+.9), (.9, 1.8, 1.2), W3))
+    cx, cz = sx(116), sz(116)
+    iron = [lathe("socket", [cx, 118, cz], [[0, -9], [2.15, -8.9], [2.35, -8], [2.2, -6], [2.35, 2], [1.7, 7], [1.25, 10.5], [1.05, 14], [0, 14.1]], IR),
+            grp("band", [cyl("b", [cx, 110.6, cz], 2.55, 1.5, IR2, round=.25), cyl("c", [cx, 118.5, cz], 2.5, 1.2, IR2, round=.25)]),
+            box("split", [cx, 113, cz+2.3], [.35, 9, .9], IR3, mode="sub")]
+    iron += [ball(f"rivet{i}", [cx+s*2.3, y, cz], 1.5, IR2) for i, (s, y) in enumerate(((1, 114), (-1, 114), (1, 121), (-1, 121)))]
+    # the head: a forged bow carrying curved tapering tines
+    iron.append(tube("bow", [(cx+x, y, cz+z, r) for x, y, z, r in ((-11, 138.5, .8, .95), (-9, 133.5, .2, 1.15), (-4.5, 130.6, 0, 1.3), (0, 130, 0, 1.5), (4.5, 130.6, 0, 1.3), (9, 133.5, .2, 1.15), (11, 138.5, .8, .95))], IR, .6))
+    for s, n in ((-1, "l"), (1, "r")):
+        iron.append(tube(f"tine_{n}", [(cx+s*x, y, cz+z, r) for x, y, z, r in ((10.6, 137, .6, 1.0), (11.3, 143, 1.3, .98), (11.4, 150, 2.6, .86), (11.0, 156, 4.8, .66), (10.4, 161, 8, .42), (10.0, 164, 10.8, .14))], IR, .5))
+    iron.append(tube("tine_m", [(cx, y, cz+z, r) for y, z, r in ((129, 0, 1.3), (137, .4, 1.05), (144, 1.3, .98), (151, 2.8, .86), (157, 5.1, .66), (162, 8.3, .42), (165, 11, .14))], IR, .5))
+    about = "Pitchfork: a long, slightly uneven ash shaft with a rounded butt and a knot, a split iron socket with collars and rivets, and a forged bow carrying three curved tines that taper to points."
+    return about, tags("pitchfork"), [lay("Wood", wood, .65), lay("Iron", iron, .45, .7)]
 
 # ================================================================
 def write(n):
