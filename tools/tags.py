@@ -13,6 +13,7 @@ KEYS = {"schema", "is", "depicts", "aka", "style", "setting", "mount", "contents
 LAYER_KEYS = {"material", "finish", "condition", "hollow", "mixed"}
 PART_KEYS = {"layers", "joint", "pivot", "axis", "on"}
 EFFECT_KEYS, JOINT_KEYS = {"for", "at", "dir", "size"}, {"joins", "at", "dir"}
+SPOT_KEYS = {"takes", "fits", "at", "size", "up", "front"}
 CUT_KEYS = {"shape", "at", "size", "rise"}
 CUT_SHAPES = ("rect", "arch", "pointed", "circle")
 
@@ -121,11 +122,17 @@ def check(tags, layers, legacy=False):
         if not isinstance(s, dict):
             bad.append(f"socket {n}: needs an object")
             continue
-        joint = "joins" in s
-        keys(f"socket {n}", s, JOINT_KEYS if joint else EFFECT_KEYS)
+        joint, spot = "joins" in s, "takes" in s or "fits" in s
+        keys(f"socket {n}", s, SPOT_KEYS if spot else JOINT_KEYS if joint else EFFECT_KEYS)
         if not WORD.match(n):
             bad.append(f"socket {n}: name it in lower_snake_case")
-        if joint:
+        if spot:
+            if ("takes" in s) == ("fits" in s) or s.get("takes", s.get("fits")) not in list(VOCAB["spots"]):
+                bad.append(f"socket {n}: takes (a body) or fits (what it gets), one of {', '.join(VOCAB['spots'])}")
+            up, front = s.get("up", [0, 1, 0]), s.get("front", [0, 0, 1])
+            if not (xyz(up) and xyz(front) and any(up) and any(front)) or abs(sum(a * b for a, b in zip(up, front))) > .3 * (sum(a * a for a in up) * sum(a * a for a in front)) ** .5:
+                bad.append(f"socket {n}: up and front are directions [x, y, z], square to each other")
+        elif joint:
             if not isinstance(s["joins"], str) or s["joins"] not in VOCAB["joins"]:
                 bad.append(f"socket {n}: joins is one of {', '.join(VOCAB['joins'])}")
         elif not isinstance(s.get("for"), str) or s["for"] not in VOCAB["materials"] or not effect(s["for"]):
@@ -237,7 +244,7 @@ def page():
             if "mixed" in l:
                 rows.append(row("mixed with", ", ".join(l["mixed"]), "debt"))
         rows += [row(f"part {n}", f"{q['joint']}" + (f" on {q['on']}" if "on" in q else "") + f": {', '.join(q['layers'])}") for n, q in t.get("parts", {}).items()]
-        rows += [row(f"socket {n}", f"joins {s['joins']}" + ("" if "dir" in s else " (post)") if "joins" in s else f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
+        rows += [row(f"socket {n}", f"{'takes' if 'takes' in s else 'fits'} {s.get('takes', s.get('fits'))}, {s['size']} m wide" if "takes" in s or "fits" in s else f"joins {s['joins']}" + ("" if "dir" in s else " (post)") if "joins" in s else f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
         if "cut" in t:
             rows.append(row("cuts a hole", f"{t['cut']['shape']}, {t['cut']['size'][0]} x {t['cut']['size'][1]} m"))
         a = index.get(p.parent.relative_to(ROOT).as_posix())
@@ -317,6 +324,8 @@ def test():
     wet = {**ok["layers"], "Stone": {"material": "water"}}
     assert fails(layers=wet) and not check({**ok, "layers": wet}, names, legacy=True)
     flame = {"for": "fire", "at": [0, 1, 0], "size": 0.1}
+    assert not fails(sockets={"head": {"takes": "head", "at": [0, 1, 0], "size": .1}, "worn": {"fits": "head", "at": [0, 0, 0], "size": .1, "up": [0, 1, .1]}})
+    assert fails(sockets={"head": {"takes": "tail", "at": [0, 1, 0], "size": .1}}) and fails(sockets={"head": {"takes": "head", "at": [0, 1, 0], "size": .1, "up": [0, 0, 1]}})
     assert not fails(sockets={"flame": flame, "spout": {**flame, "for": "water", "dir": [0, 0, 1]}})
     for wrong in ({"for": "oak"}, {"for": "embers"}, {"for": []}, {"at": [0, 1]}, {"dir": [0, 0, 0]}, {"size": 0}, {"color": "red"}):
         assert fails(sockets={"flame": {**flame, **wrong}}), wrong
