@@ -179,9 +179,6 @@ def tuba():
     XR, XL, YC = 9.0, -20.0, 22.0
     body = []
     # the great tube: down from the bell, round the bottom bow, up the far side, over the top bow into the valves
-    body.append(pipe("main", [(XR, 47, 0), (XR, YC-14.5, 0), (XL, YC-14.5, 0), (XL, 68, 0), (-7, 68, 0), (-7, 57, 7.5)], 14.4,
-                     lambda f: float(np.interp(f, [0, .22, .48, .68, .82, 1], [7.6, 6.9, 5.4, 3.9, 2.6, 2.1])), BR)) if False else None
-    body = []
     rm = lambda f: float(np.interp(f, [0, .3, .55, .8, 1], [7.6, 7.0, 5.6, 4.0, 3.2]))
     cx, rb = (XR+XL)/2, (XR-XL)/2
     bow = [(XR, y, 0) for y in (48, 39, 30, YC)] + [(cx+rb*math.cos(a), YC+rb*math.sin(a), 0) for a in np.linspace(0, -math.pi, 13)[1:]] + [(XL, y, 0) for y in (33, 45, 57, 66)]
@@ -225,7 +222,7 @@ def tuba():
              brace("b2", (1.8, 30, 8.8), (5.4, 30, 3), .7), brace("b3", (-9, 10.5, 2), (-9, 12.6, 9)),
              brace("b4", (-13.8, 33, 9.6), (-11.2, 33, 9.6), .5), brace("b5", (-5.8, 30, 9.6), (-1.4, 30, 9.6), .5),
              brace("b6", (XL+2.5, 64, 0), (-9.5, 62, 0), .8), brace("b7", (13, 59, 13), (13, 62, 6)),
-             brace("b8", (-3.5, 75, 0), (XR-6, 76, 0), .9) if False else brace("b8", (-7.5, 69, 2), (2.2, 69, 0), .9)]
+             brace("b8", (-7.5, 69, 2), (2.2, 69, 0), .9)]
     return ("Tuba: a great tapering tube round a true half-round bottom bow up into a huge rolled bell, a top bow into three piston valves with their caps, "
             "stems and buttons, valve slides that all return to the valves, a leadpipe with a silver cup mouthpiece, braces with round feet and ferrule bands."), \
         tags("tuba", {"Brass": "brass", "Steel": "steel"}, hollow=("Brass",)), \
@@ -308,8 +305,7 @@ def harmonica():
     def cover(n, up):
         y0 = 1.25+up*.62
         W = 9.9
-        k = [S("cylinder", "dome", [0, y0, -.12], [1.9, W, 2.5], SV, axis="x") if False else
-             grp("dome", [S("cylinder", "o", [0, 0, 0], [2*.86, W, 2*1.2], SV, rotate=[0, 0, 90]),
+        k = [grp("dome", [S("cylinder", "o", [0, 0, 0], [2*.86, W, 2*1.2], SV, rotate=[0, 0, 90]),
                           S("cylinder", "i", [0, 0, 0], [2*.68, W-.45, 2*1.02], SV3, rotate=[0, 0, 90], mode="sub"),
                           box("half", [0, up*.9, 0], [W+1, 1.8, 4], SV, mode="intersect")], at=[0, y0, -.1]),
              # flat lips at both ends where the screws hold it down
@@ -441,13 +437,10 @@ def aquarium():
     arch = [grp("arch", [cyl("outer", [0, 0, 0], 8.2, 3.0, stones[0], axis="z", round=.12), cyl("inner", [0, 0, 0], 4.2, 6, "#4d4b47", axis="z", mode="sub"),
                          box("half", [0, 5, 0], [20, 10, 6], stones[0], mode="intersect")]+[], at=[1.5, 13.6, ZG]),
             grp("piers", [box("pier", [6.2, 11.6, 0], [4.0, 4.2, 3.0], stones[1], round=.18), box("foot", [6.4, 9.4, 0], [5.0, 1.8, 3.4], stones[0], round=.35)], mirror="x", at=[1.5, 0, ZG]),
-            grp("joints", [box(f"j{i}", [6.2*math.cos(a), 6.2*math.sin(a), 0], [5.2, .2, 5], "#5c5a55", rotate=[0, 0, math.degrees(a)], mode="seam", blend=.4)
-                           for i, a in enumerate(np.radians([36, 72, 108, 144]))], at=[1.5, 13.6, ZG]) if False else None]
-    arch = arch[:2]
+    ]
     for i, a in enumerate((36, 72, 108, 144)):
         arch[0]["children"].append(box(f"joint{i}", [6.2*math.cos(math.radians(a)), 6.2*math.sin(math.radians(a)), 1.5], [4.8, .35, .9], "#55534e", rotate=[0, 0, a], mode="sub"))
     arch += [el("rock", (-12.5, 10.2, ZG), (8, 4.6, 3), stones[1]), el("rock2", (-8.8, 9.6, ZG+.2), (4.6, 3, 2.6), stones[0])]
-    y = -0.0
     return ("Aquarium on a black stand frame: moulded base and open top rim with four corner posts, a filled tank with a bright water line, a pebbled gravel bed, "
             "wavy leafy weed, a stone arch of joined blocks and rocks, and bright fish with tails, fins and eyes standing in relief through the glass."), \
         tags("aquarium", {"Plastic": "plastic", "Clear_glass": "clear_glass", "Gravel": "gravel", "Seaweed": "seaweed", "Fish": "fish", "Stone": "stone"}, hollow=("Plastic", "Clear_glass")), \
@@ -477,8 +470,6 @@ def kite():
     TK = 2.1
     cloth = [tri("tl", C, Lf, T, TK, PUR), tri("tr", C, T, Rt, TK, RED), tri("r_low", C, Rt, mr, TK, YEL),
              tri("b_right", C, mr, B, TK, LIM), tri("b_left", C, B, ml, TK, GRN), tri("l_low", C, ml, Lf, TK, BLU)]
-    pts = [T, Rt, B, Lf, T]
-    cols = [RED, YEL, BLU, PUR]
     hems = [(T, Rt, "#b92a27"), (Rt, mr, "#d99f12"), (mr, B, "#7fae22"), (B, ml, "#2a8a41"), (ml, Lf, "#1f62a8"), (Lf, T, "#69399c")]
     cloth += [rod(f"hem{i}", a, b, 1.35, c, .3) for i, (a, b, c) in enumerate(hems)]
     cloth += [ball(f"corner{i}", R(p), [3.0]*3, "#5a5d66") for i, p in enumerate((T, Rt, B, Lf))]
@@ -506,8 +497,7 @@ def kite():
         cloth.append(grp(f"bow{i}", wings+[ball("knot", R(p), [3.6, 3.0, 3.6], c)]))
     # string on a reel beside the stand
     cloth.append(cyl("wound", [-25, 7.0, 7], 5.0, 11, STR, axis="x", round=.25))
-    cloth.append(box("turns", [-25, 7, 7], [.3, 12, 12], "#d4cfc0", mode="seam", blend=.35, repeat=lin(5, 1, 1, 2.0, 0, 0)) if False else
-                 grp("turns", [torus(f"t{i}", (-29+i*2, 7, 7), 4.75, .45, "#dcd7c8", (1, 0, 0)) for i in range(5)]))
+    cloth.append(grp("turns", [torus(f"t{i}", (-29+i*2, 7, 7), 4.75, .45, "#dcd7c8", (1, 0, 0)) for i in range(5)]))
     cloth.append(spl("string", [(x, y, z, 1.05) for x, y, z in ((-23, 11.6, 7), (-20, 19, 9), (-18, 40, 10), (-12, 68, 10), (-4, 85, 9), (0, 91, 7.4))], STR))
     wood += [grp("reel", [box("cheek", [6.6, 7, 0], [2.2, 14, 6], WD, round=.6), cyl("grip", [9.4, 7, 0], 2.0, 4.4, WD2, axis="x", round=.4)], mirror="x", at=[-25, 0, 7]),
              cyl("axle", [-25, 7, 7], 1.8, 14, WD2, axis="x")]
@@ -524,9 +514,7 @@ def checkers():
     xs = lambda i: (i-3.5)*P_
     frame = [grp("rim", [box("frame", [0, 1.55, 0], [42, 2.5, 42], WD, round=.06), box("well", [0, 3, 0], [37.4, 4, 37.4], WD2, mode="sub")]),
              box("floor", [0, .9, 0], [38, 1.2, 38], WD2),
-             grp("miter", [box("m", [0, 2.9, 0], [62, .7, .16], WD3, rotate=[0, a, 0], mode="sub") for a in (45, -45)]) if False else None,
              grp("feet", [cyl("f", [18, .3, 18], 1.6, .6, WD3, round=.2)], mirror="xz")]
-    frame = [f for f in frame if f]
     frame[0]["children"] += [box(f"miter{i}", [sx*19.9, 2.8, sz*19.9], [6, .5, .18], WD3, rotate=[0, 45 if sx*sz < 0 else -45, 0], mode="sub")
                              for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
     # dark fields: two interleaved 4x4 grids (a1 dark, front left)
@@ -612,7 +600,6 @@ def puzzle():
         art = grp("art", [grp("all", pic), grp("clip", outline(key, G+.19, H0, H2+1, base), mode="intersect")])
         pieces.append(grp(nm, [low, top, art]))
     board = [box("board", [0, .5, 0], [40, 1.0, 40], "#c79a62", round=.12),
-             grp("edge", [box("frame", [0, 1.35, 0], [40, 1.1, 40], "#a87a45", round=.15), box("in", [0, 2, 0], [36.4, 4, 36.4], "#a87a45", mode="sub")]) if False else
              box("shadow_line", [0, 1.0, 0], [37, .5, 37], "#8a6238", mode="seam", blend=.35)]
     return ("Jigsaw puzzle: four bevelled pieces with true necked knobs and matching sockets and open seams between them, on a board, "
             "with one raised picture running across all four: sun, clouds, hills, a house with a path, an apple tree and flowers."), \
@@ -646,7 +633,6 @@ def crutch():
                             box("split", [0, 34.5, 1.9], [.35, 8, .8], HOLE, mode="sub")]))
     def wingnut(n, x, y, z):
         return grp(n, [cyl("washer", [x, y, z], 1.25, .5, AL3, axis="z", round=.3), cyl("hub", [x, y, z+.7], .72, 1.3, AL, axis="z", round=.3),
-                       grp("wing", [el("w", (1.45, .45, 0), (2.2, 1.5, .75), AL, rotate=[0, 0, 28])], at=[x, y, z+.9], mirror="x") if False else
                        el("w_r", (x+1.4, y+.45, z+.9), (2.3, 1.5, .8), AL, rotate=[0, 0, 28]), el("w_l", (x-1.4, y+.45, z+.9), (2.3, 1.5, .8), AL, rotate=[0, 0, -28])])
     al += [wingnut("wing_low", 0, 36, 2.1), wingnut("wing_low2", 0, 32.6, 2.1),
            cyl("bolt_back", [0, 36, -2.2], .8, 1.0, AL3, axis="z", round=.4), cyl("bolt_back2", [0, 32.6, -2.2], .8, 1.0, AL3, axis="z", round=.4)]

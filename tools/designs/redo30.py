@@ -351,9 +351,9 @@ def dress():
     # seams, darts, gathers above the band, folds at the arm
     ln_ = lambda n, v, p, w=.024: F.line(n, v, p, w, CD, .004, .02, 4, mode="sub")
     seams = [*[ln_(f"dart{sg}", fr, [(sg*.62, 6.95), (sg*.66, 7.4), (sg*.70, 7.85), (sg*.72, 8.2)]) for sg in (1, -1)], *[ln_(f"back_dart{sg}", bk, [(sg*.66, 6.95), (sg*.70, 7.5), (sg*.72, 8.2)]) for sg in (1, -1)], ln_("placket", bk, [(.14, 6.95), (.14, 7.8), (.14, 8.8), (.14, 10.1)], .030)]
-    pull = [F.line(n, v, p, w, C, -w*.62, w*.9, 3, fade=True) for n, v, p, w in (("p3", fr, [(.30, 7.05), (.36, 7.35), (.34, 7.70)], .09), ("p4", fr, [(-.28, 7.05), (-.36, 7.38), (-.36, 7.72)], .09), ("p5", bk, [(1.15, 9.2), (.95, 8.9), (.86, 8.5)], .10), ("p6", bk, [(-1.15, 9.2), (-.95, 8.9), (-.86, 8.5)], .10))]
+    pull = [F.line(n, v, p, w, C, -w*.62, w*.9, 3, fade=True) for n, v, p, w in (("p5", bk, [(1.15, 9.2), (.95, 8.9), (.86, 8.5)], .10), ("p6", bk, [(-1.15, 9.2), (-.95, 8.9), (-.86, 8.5)], .10))]
     bts, thr, bh = [], [], []
-    for i, y in enumerate((9.62, 9.05, 8.48, 7.91, 7.34)):
+    for i, y in enumerate((9.36, 8.85, 8.34, 7.83, 7.32)):
         o, e = F.frame(bk, (0, y), .03); b, h = button4(f"button{i}", o, e, .125, W, WD); bts.append(b); thr.append(h)
     U = lambda n, k: [grp(n, k, size=.1)]
     bodice = grp("Bodice", [grp("torso", [*torso, *pull]), *sl_, *seams, hollow, neck(C), box("low", [0, yw-5, 0], [20, 10, 20], C, mode="sub")], blend=.0)
@@ -362,6 +362,74 @@ def dress():
 def cuff_bore(cuffs, bores): return [grp(c["name"], [*c["children"], {**bores[3*i+1], "mode": "sub"}]) for i, c in enumerate(cuffs)]
 
 
-FUN = dict(wolf=wolf, pig=pig, shark=shark, turtle=turtle, rat=rat, dress=dress)
+# ================================================================ worm (drawn in centimetres)
+def worm():
+    C, CD, CS, CH, MO = "#df8f86", "#b9665f", "#eaa892", "#e27a78", "#7c3a3a"
+    path = [(-3.70, .20, -6.35, .150), (-2.75, .30, -6.75, .265), (-1.10, .38, -6.60, .355), (.75, .41, -5.75, .395), (1.75, .42, -4.15, .415), (1.15, .43, -2.45, .425), (-.75, .43, -1.25, .430), (-2.10, .44, .20, .435), (-1.95, .45, 2.05, .445), (-.45, .47, 3.25, .455), (.70, .58, 4.05, .450), (.95, 1.02, 4.85, .440), (.72, 1.62, 5.30, .425), (.50, 2.12, 5.62, .420), (.40, 2.40, 6.02, .410)]
+    cv = curve(path, 24); cv = cv[np.r_[True, np.linalg.norm(np.diff(cv[:, :3], axis=0), axis=1) > 1e-6]]; sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(cv[:, :3], axis=0), axis=1))]; ln = sl[-1]; at_ = lambda u: V(*[np.interp(u, sl, cv[:, i]) for i in range(4)]); dir_ = lambda u: unit(at_(min(ln, u+.06))[:3]-at_(max(0, u-.06))[:3])
+    grid = np.linspace(0, ln, 40); base = spl("body", [(*at_(u)[:3], at_(u)[3]*.93) for u in grid], CD)
+    s0, s1 = ln*.655, ln*.745; k = [base]; u, i = .10, 0                     # the saddle sits a quarter of the way down from the head
+    while u < ln-.30:
+        q, d = at_(u), dir_(u); w = max(.17, q[3]*.80)
+        if not s0-.05 < u < s1+.05: k.append(rod(f"ring{i}", q[:3]-d*w*.46, q[:3]+d*w*.46, q[3]*(1.0+.012*(i % 2)), C, round=.42, blend=.012))
+        u += w; i += 1
+    us = np.linspace(s0, s1, 7); k.append(spl("saddle", [(*at_(x)[:3], at_(x)[3]*(1.02 if j in (0, 6) else 1.15)) for j, x in enumerate(us)], CS, .02))
+    for j, x in enumerate(np.linspace(s0+.32, s1-.32, 4)): q, d = at_(x), dir_(x); k.append(rod(f"saddle_line{j}", q[:3]-d*.006, q[:3]+d*.006, q[3]*1.6, tone(CS, CD, .35), mode="seam", blend=.022))
+    # the front end: smooth, blunt, the small lobe above the mouth pulled forward
+    h, d = at_(ln)[:3], unit(V(-.06, -.02, 1)); M = basis((0, 1, 0), d); P_ = lambda x, y, z: h+M@V(x, y, z)
+    head = [spl("face", [(*at_(ln-.55)[:3], .425), (*P_(0, 0, -.05), .435), (*P_(0, -.01, .22), .400)], C, .03), ball("lobe", R(P_(0, .08, .40)), [.60, .52, .52], C, blend=.14, rotate=euler(M)), ball("lip", R(P_(0, -.18, .34)), [.52, .34, .46], C, blend=.08, rotate=euler(M)), *[ball(f"cheek{sg}", R(P_(sg*.235, -.075, .42)), [.24, .19, .22], C, blend=.10, rotate=euler(M)) for sg in (1, -1)]]
+    F = B.Hide(head); fv = lambda x, y: (P_(x, y, 3), -(M@V(0, 0, 1.)))
+    head += [line("smile", F, fv, [(-.235, -.035), (-.150, -.125), (0, -.165), (.150, -.125), (.235, -.035)], .024, MO, .034, 11), *[B.spot(f"blush{sg}", F, fv, (sg*.285, -.080), (.125, .095), CH, .010) for sg in (1, -1)]]
+    eyes, rims = [], []
+    for sg in (1, -1):
+        p, n = F.hits([fv(sg*.150, .130)]); p, n = p[0], unit(n[0]*.6+d*.4); E = np.column_stack([np.cross(unit(V(0, 1, 0)-n*n[1]), n), unit(V(0, 1, 0)-n*n[1]), n])
+        rims.append(put(f"rim{sg}", E, p, [S("cylinder", "ring", [0, 0, 0], [.225, .070, .255], CD, axis="z", round=.8)], blend=.03)); eyes.append(put(f"eye{sg}", E, p, [ball("ball", [0, 0, .010], [.180, .210, .150], "#17100f"), ball("light", [.034, .048, .068], [.050, .050, .034], "#f8f5ef")]))
+    fl = box("ground", [0, -5.005, 0], [30, 10, 30], C, mode="sub")
+    Ls = B.finish([L("Meat", [spl("core", [(*at_(u)[:3], at_(u)[3]*.62) for u in np.linspace(.4, ln-.2, 24)], "#a8443c")], .6), L("Skin", [grp("worm", [*k, grp("Head", [*head, *rims], blend=.02), fl])], .42), L("Eyes", eyes, .06)])
+    Ls = [{**l, "shapes": [grp(l["name"], l["shapes"], size=.01)]} for l in Ls]
+    save(AN+"worm", "c02", "Earthworm at its true size, about 13 cm across its bends, drawn in centimetres. Mass: one tapering body laid in an S on the ground, its front end raised. Added: a row of rounded rings over a darker core, wider where the body is thicker, a smooth pale saddle a quarter of the way down, a blunt head with a lobe above the mouth. Cut: smile, faint lines in the saddle. Two small shiny eyes. No symmetry.",
+         T("worm", ["earthworm"], {"Meat": "meat", "Skin": FUR("skin"), "Eyes": "obsidian"}, setting=["garden"]), Ls)
+    head_spot(AN+"worm", "c02", P_(0, .27, .16), .64, .01, R(d*V(1, 0, 1)))
+
+
+# ================================================================ chocolate bar: bar and sleeve of c03, a new foil (drawn in centimetres)
+def chocolate_bar():
+    D_ = "food/props/food/chocolate_bar"; j = json.loads((ROOT/D_/"candidates/c03.json").read_text(encoding="utf8"))
+    paper = {"#c8a272": "#2f9c98", "#a58052": "#1f706f", "#d8b788": "#4bb3ad"}
+    def dye(x): return {k: ([dye(q) for q in v] if k == "children" else paper.get(v, v) if k == "color" else v) for k, v in x.items()}
+    FO, FL, FD = "#dfe4ea", "#f3f6f9", "#c3cad3"; g = np.random.default_rng(4); sl = math.degrees(math.atan2(.58, 5.7)); top = lambda z: 2.06+(z+1.2)*.58/5.7
+    folds = []                                     # (point on the edge, point where the fold runs out, width, how far it is sunk, colour, up or in)
+    xs = -4.45; i = 0
+    while xs < 4.5:
+        w = g.uniform(.42, .95); x = xs+w/2; l = g.uniform(1.1, 3.6); dx = g.uniform(-.9, .9); folds.append((V(x, top(-2.2), -2.2), V(x+dx, top(-1.2+l), -1.2+l), w*1.25, g.uniform(.18, .34)*w, (FO, FL, FD)[i % 3], V(0, 1, 0))); xs += w*g.uniform(.72, 1.0); i += 1
+    for n in range(6):                             # a few that cross them, further back
+        x, z = g.uniform(-3.6, 3.6), g.uniform(.3, 1.7); a = g.uniform(-1, 1); l = g.uniform(1.0, 2.0); d = V(math.cos(a), 0, math.sin(a)); p, q = V(x, top(z), z), V(x, 0, z)+d*l; q[1] = top(q[2]); folds.append((p, q, g.uniform(.28, .42), .13, (FL, FD)[n % 2], V(0, 1, 0)))
+    for sg in (1, -1):
+        for n, y in enumerate((.35, .80, 1.25, 1.70)): y += g.uniform(-.1, .1); folds.append((V(sg*4.70, y, -3.4), V(sg*4.70, y+g.uniform(-.35, .35), g.uniform(-.2, 1.6)), g.uniform(.38, .60), g.uniform(.12, .20), (FD, FO, FL)[n % 3], V(sg, 0, 0)))
+    def solid(e, c=None):
+        """What the foil encloses, e inside its outer face: a low box with a sloping lid, its edges broken, every fold a tapering ridge."""
+        k = [box("block", [0, 1.0-e/2, .4], [2*(4.70-e), 4-e, 8.6], c or FO), box("lid", [0, top(0)-e-2, 0], [12, 4, 14], c or FO, rotate=[-sl, 0, 0], mode="intersect"), *[box(f"bevel{sg}", R([sg*(4.70-e-.13), top(0)-e*.6-.13, 0]+V(-sg, -1, 0)*2.83), [8, 8, 14], c or FO, rotate=[-sl*.7, 0, 45], mode="intersect") for sg in (1, -1)]]
+        for n, (p, q, w, sink, col, up_) in enumerate(folds):
+            a = q-p; l = np.linalg.norm(a); M = basis(a, up_)@rot((0, 45, 0)); s_ = w/math.sqrt(2)
+            k.append({**box(f"fold{n}", R((p+q)/2-up_*(sink+e)), R([s_, l, s_]), c or col, rotate=euler(M)), "cone": .94})
+        return k
+    # the torn edge: three slanting tears over the top, one down each side, and small notches of all sizes
+    tear = [box("t0", [-3.1, 5.4, -4.45], [5.0, 7.6, 6.6], FD, rotate=[0, 9, 0]), box("t1", [.4, 5.4, -4.20], [4.4, 7.6, 6.6], FD, rotate=[0, -7, 0]), box("t2", [3.6, 5.4, -4.65], [4.6, 7.6, 6.6], FD, rotate=[0, 12, 0])]
+    for n in range(13): x = -4.4+n*.735+g.uniform(-.18, .18); q = g.uniform(.22, .62); tear.append(box(f"notch{n}", R([x, 5.4, -1.02+g.uniform(-.10, .16)]), R([q, 7.6, q*g.uniform(.8, 1.5)]), FD, rotate=[0, round(g.uniform(25, 65), 1), 0]))
+    for sg in (1, -1):
+        o = .25*sg; tear += [box(f"side{sg}", [sg*4.9, .6, -5.25+o], [1.7, 5.0, 6.0], FD, rotate=[-14 if sg > 0 else -20, 0, 0])]
+        for n, y in enumerate((.25, .72, 1.12, 1.52)): q = g.uniform(.24, .42); tear.append(box(f"side_notch{sg}{n}", R([sg*4.9, y, -2.30+o+(y-.6)*.30+g.uniform(-.08, .08)]), R([1.7, q, q]), FD, rotate=[round(g.uniform(25, 65), 1), 0, 0]))
+    tear.append(box("under", [0, 0, -5.4], [8.2, 3.2, 6.6], FD, rotate=[0, 5, 0]))
+    foil = grp("foil", [grp("sheet", [grp("outer", solid(0)), {**grp("inner", solid(.115, FD)), "mode": "sub"}, box("bed", [0, .09, .9], [9.2, .18, 6.6], FD)]), *[{**t, "mode": "sub"} for t in tear], box("floor", [0, -5, 0], [30, 10, 30], FD, mode="sub"), box("rear", [0, 0, 9.0], [30, 30, 10], FD, mode="sub")], size=.01)
+    Ls = []
+    for l in j["layers"]:
+        if l["name"] == "Aluminium": l = {**l, "shapes": [foil], "roughness": .30, "metallic": .75}
+        if l["name"] == "Paper": l = {**l, "shapes": [dye(x) for x in l["shapes"]]}
+        Ls.append(l)
+    save(D_, "c04", "Mass: a slab of bevelled squares in a paper sleeve, the foil one thin sheet close round the bar. Cut: a bite with tooth scallops, the sleeve's mouth and fold lines; the foil is a low box with a sloping lid less the same shape a millimetre smaller, torn off along an uneven line. Added: every fold of the foil is one tapering ridge, repeated on its inside, so that the torn edge zigzags like a folded sheet.",
+         j["tags"], Ls)
+
+
+FUN = dict(wolf=wolf, pig=pig, shark=shark, turtle=turtle, rat=rat, dress=dress, worm=worm, chocolate_bar=chocolate_bar)
 if __name__ == "__main__":
     for n in sys.argv[1:] or FUN: FUN[n]()
