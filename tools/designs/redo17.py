@@ -36,6 +36,15 @@ def bent(n, pts, r, c, f=.05, seg=5, **k):
             path.append(tuple((1-t)**2*p[j]+2*t*(1-t)*b[j]+t*t*q[j] for j in range(3)))
     path.append(pts[-1])
     return grp(n, [rod(f"{n}{i}", a, b, r, c) for i, (a, b) in enumerate(zip(path, path[1:])) if math.dist(a, b) > 1e-4], **k)
+def sweep(n, pts, c, sub=7, blend=0, **k):
+    """A smooth tapering rod through (x, y, z, radius) points."""
+    q = [pts[0], *pts, pts[-1]]; path = []
+    for a, b, c_, d in zip(q, q[1:], q[2:], q[3:]):
+        for i in range(sub):
+            t = i/sub
+            path.append(tuple(.5*(2*b[j]+(c_[j]-a[j])*t+(2*a[j]-5*b[j]+4*c_[j]-d[j])*t*t+(3*b[j]-a[j]-3*c_[j]+d[j])*t**3) for j in range(4)))
+    path.append(pts[-1])
+    return grp(n, [rod(f"{n}{i}", a[:3], b[:3], (a[3]+b[3])/2, c, blend=blend) for i, (a, b) in enumerate(zip(path, path[1:]))], **k)
 def lx(n, at, prof, c, **k): return lathe(n, P(*at), [P(*p) for p in prof], c, rotate=[0, 0, -90], **k)
 def torus(n, at, R, t, c, axis="x"):
     """Ring of round-ish section, mean radius R, half thickness t."""
@@ -130,7 +139,7 @@ def scooter():
         prof = [P(.12, -.062), P(.17, -.058), P(.2, -.045), P(RW, -.02), P(RW, .02), P(.2, .045), P(.17, .058), P(.12, .062)]
         ty = [lx("tyre", (0, RW, z), [(a, b) for a, b in prof], DK2), cylx("bore", -.2, .2, .132, DK2, y=RW, z=z, mode="sub"),
               torus("groove", (0, RW, z), RW+.004, .009, "#101216") | {"mode": "sub"}]
-        rim = [cylx("barrel", -.044, .044, .137, CHR, y=RW, z=z), grp("dish", [cylx("d", .02, .08, .105, DK, y=RW, z=z, mode="sub")], mirror="x", mode="sub") if False else torus("lip", (.038, RW, z), .12, .012, CHR),
+        rim = [cylx("barrel", -.044, .044, .137, CHR, y=RW, z=z), torus("lip", (.038, RW, z), .12, .012, CHR),
                torus("lip2", (-.038, RW, z), .12, .012, CHR),
                cylx("hub", -.062, .062, .058, STL, y=RW, z=z, round=.25), cylx("cap", -.074, .074, .028, CHR, y=RW, z=z, round=.5),
                grp("holes", [cylx("h", -.2, .2, .02, DK2)], at=[0, RW, z], mode="sub", repeat=rad(6, .086, "x")),
@@ -156,7 +165,7 @@ def wheelchair():
             bent("arm", [(.245, .46, .21), (.262, .655, .19), (.262, .66, -.19), (.225, .66, -.215)], .013, CHR, f=.07),
             rod("caster_head", (XC, .17, ZC), (XC, .27, ZC), .026, DK, rd=.3), rod("caster_tie", (.215, .25, .2), (XC, .23, ZC), .014, STL),
             rod("fork_top", (XC-.038, .185, ZC), (XC+.038, .185, ZC), .014, DK, rd=.4),
-            grp("fork", [rod("leg", (.03, .18, 0), (.03, RC, -.02), .011, DK)], at=[XC, 0, ZC], mirror="x") if False else rod("leg_o", (XC+.033, .185, ZC), (XC+.033, RC, ZC-.01), .011, DK),
+            rod("leg_o", (XC+.033, .185, ZC), (XC+.033, RC, ZC-.01), .011, DK),
             rod("leg_i", (XC-.033, .185, ZC), (XC-.033, RC, ZC-.01), .011, DK),
             cylx("caster_axle", XC-.045, XC+.045, .011, CHR, y=RC, z=ZC-.01),
             cylx("axle", .2, XB-.02, .018, CHR, y=RB, z=ZB),
@@ -354,7 +363,6 @@ def well():
                              grp("joints", [box("j", [0, 0, 0], [.008, .3, .03], "#5a381f")], at=[0, BY+.12, .02], mode="seam", blend=.008, repeat=rad(10, .15, "y"))])]
     bh = [grp("hoops", [torus("h1", (0, BY+.035, .02), .132, .012, "#3c4046", axis="y"), torus("h2", (0, BY+.19, .02), .154, .012, "#3c4046", axis="y")]),
           bent("bail", [(-.15, BY+.22, .02), (-.11, BY+.34, .02), (0, BY+.39, .02), (.11, BY+.34, .02), (.15, BY+.22, .02)], .012, "#3c4046", f=.08)]
-    coil[0]["children"] = coil[0]["children"]
     bh.append(torus("loop", (0, BY+.385, .02), .024, .008, "#3c4046", axis="z"))
     coil[2] = rod("drop2", (.02, 1.31, .125), (0, BY+.4, .02), .017, ROPE)
     crank_i = iron
@@ -419,10 +427,7 @@ def violin():
             vio("purfling", -.0085, -.1, .1, AMD, mode="seam", blend=.0055),
             grp("centre_back", [bx("j", -.0015, .0015, 0, .4, -.1, -.01, AMD)], mode="seam", blend=.003)]
     f = [(.052, .217), (.043, .207), (.039, .192), (.041, .178), (.046, .163), (.046, .148), (.037, .138)]
-    fh = [rod(f"f{i}", (a[0], a[1], .02), (a[0], a[1], .06), 0, EB) for i, a in enumerate([])]
-    slot = [rod(f"s{i}", (a[0], a[1], .034), (b[0], b[1], .034), .0042, "#1a0c05") for i, (a, b) in enumerate(zip(f, f[1:]))]
-    slot = [bx(f"s{i}", (a[0]+b[0])/2-.0036, (a[0]+b[0])/2+.0036, min(a[1], b[1])-.003, max(a[1], b[1])+.003, .02, .07, "#1a0c05") if False else
-            box(f"s{i}", P((a[0]+b[0])/2, (a[1]+b[1])/2, .045), P(.0068, math.dist(a, b)+.005, .05), "#1a0c05", rotate=[0, 0, r5(math.degrees(math.atan2(-(b[0]-a[0]), b[1]-a[1])))], round=.3) for i, (a, b) in enumerate(zip(f, f[1:]))]
+    slot = [box(f"s{i}", P((a[0]+b[0])/2, (a[1]+b[1])/2, .045), P(.0068, math.dist(a, b)+.005, .05), "#1a0c05", rotate=[0, 0, r5(math.degrees(math.atan2(-(b[0]-a[0]), b[1]-a[1])))], round=.3) for i, (a, b) in enumerate(zip(f, f[1:]))]
     holes = slot + [cylz("eye_top", .02, .07, .0068, "#1a0c05", x=.0535, y=.218), cylz("eye_low", .02, .07, .0082, "#1a0c05", x=.0355, y=.135),
                     bx("notch", .03, .054, .1785, .1815, .02, .07, "#1a0c05")]
     body.append(grp("f_holes", holes, mode="sub", mirror="x"))
@@ -461,6 +466,222 @@ def violin():
     bridge[0]["children"] = [c for c in bridge[0]["children"] if c["name"] != "h"]
     tg = tags("violin", ["fiddle"], "ground", {"Wood": M("wood", "varnished"), "Ebony": M("ebony"), "Steel": M("steel"), "Lumber_bow": M("wood")}, setting=["home"])
     return out("Violin standing on its end pin: waisted body with corners, arched top and back with overhanging inlaid edges, f-holes, bridge, strings, fingerboard, scroll and pegs, chin rest, and its bow beside it.", tg, lay)
+
+# ====================================================================== CHAINSAW
+@design("everyday/props/tools/chainsaw")
+def chainsaw():
+    OR, ORD, DK, DK2, BK, STL, STD, CHR = "#f07a18", "#a84e0c", "#3a3f46", "#1c1f24", "#24272d", "#c3ccd4", "#6b747d", "#dfe4e8"
+    pl = [bx("body", -.34, -.04, .065, .255, -.085, .085, OR, round=.3),
+          bx("shroud", -.27, -.075, .215, .3, -.07, .07, OR, round=.45, blend=.02),
+          bx("shroud_line", -.5, .2, .232, .236, -.3, .3, ORD, mode="seam", blend=.005),
+          bx("split", -.195, -.19, -.1, .5, -.3, .3, ORD, mode="seam", blend=.004),
+          grp("top_vents", [bx("v", -.008, .008, .27, .34, -.042, .042, DK2, round=.4)], at=[-.175, 0, 0], mode="sub", repeat=lin(4, 1, 1, .033, 0, 0)),
+          grp("side_vents", [bx("v", -.006, .006, .1, .2, .065, .12, DK2, round=.4)], at=[-.285, 0, 0], mode="sub", repeat=lin(4, 1, 1, .021, 0, 0)),
+          cylz("starter_bay", .075, .2, .082, ORD, x=-.155, y=.16, mode="sub"),
+          cylz("back_vents_bay", -.2, -.078, .065, ORD, x=-.17, y=.165, mode="sub"),
+          bx("clutch_cover", -.12, -.005, .085, .2, -.108, -.07, OR, round=.35),
+          bx("tank", -.335, -.11, .045, .105, -.08, .08, DK, round=.35),
+          cylz("fuel_cap", .07, .098, .024, DK2, x=-.295, y=.095, round=.25), cylz("oil_cap", .07, .098, .019, DK2, x=-.075, y=.092, round=.25),
+          bx("cap_bar", -.317, -.273, .091, .099, .095, .108, BK, round=.4), bx("cap_bar2", -.09, -.06, .088, .096, .095, .108, BK, round=.4),
+          bx("plug_cover", -.11, -.055, .25, .29, -.05, .05, DK2, round=.4)]
+    cover = [cylz("starter", .062, .1, .074, DK, x=-.155, y=.16, round=.1), cylz("hub", .09, .112, .03, OR, x=-.155, y=.16, round=.3),
+             grp("fins", [box(f"f{k}", P(-.155+.051*cs(k*30), .16+.051*sn(k*30), .105), [.032, .009, .03], DK2, rotate=[0, 0, k*30]) for k in range(12)], mode="sub"),
+             cylz("screw", .1, .117, .009, CHR, x=-.155, y=.16)]
+    pl += cover
+    # handles: front loop with wrap, hand guard, rear handle with trigger
+    loop = [(-.075, .09, .115), (-.075, .275, .115), (-.075, .365, .07), (-.075, .365, -.07), (-.075, .275, -.115), (-.075, .09, -.105)]
+    rub = [bent("bar", loop, .016, BK, f=.05),
+           grp("wrap", [cylz("w", -.004, .004, .0205, DK, y=.365, x=-.075)], at=[0, 0, 0], repeat=lin(1, 1, 7, 0, 0, .017)),
+           grp("wrap_side", [cyly("w", -.004, .004, .0205, DK, x=-.075, z=.115)], at=[0, .2, 0], repeat=lin(1, 6, 1, 0, .018, 0)),
+           bent("rear_top", [(-.32, .225, 0), (-.38, .245, 0), (-.462, .225, 0), (-.47, .1, 0)], .021, BK, f=.035),
+           bent("rear_low", [(-.47, .1, 0), (-.455, .045, 0), (-.29, .06, 0)], .021, BK, f=.035),
+           bx("trigger_guard_pad", -.47, -.39, .012, .055, -.055, .055, BK, round=.45), bx("rear_grip", -.435, -.35, .23, .26, -.026, .026, DK, round=.6),
+           cylz("trigger_pivot", -.012, .012, .012, DK, x=-.395, y=.225),
+           bent("trigger", [(-.4, .22, 0), (-.39, .18, 0), (-.41, .16, 0)], .008, STL, f=.02),
+           grp("pull", [bent("cord", [(-.155, .235, .085), (-.165, .29, .093), (-.17, .31, .093)], .005, DK2, f=.02),
+                        rod("grip", (-.2, .318, .093), (-.14, .318, .093), .016, BK, rd=.6), bx("cord_boss", -.17, -.14, .22, .25, .07, .095, DK2, round=.4)]),
+           bent("guard_loop", [(-.02, .24, .1), (.0, .4, .095), (.012, .43, .05), (.012, .43, -.05), (.0, .4, -.095), (-.02, .24, -.1)], .015, BK, f=.05),
+           bx("guard_shield", -.008, .016, .35, .432, -.08, .08, BK, round=.4),
+           grp("guard_arms", [rod("a", (-.008, .25, .088), (-.07, .19, .088), .014, BK)], mirror="z")]
+    # guide bar and chain
+    BY, H, X0, XT = .14, .047, -.06, .41
+    bar = [bx("bar", X0, XT, BY-H, BY+H, -.008, .008, STL), cylz("nose", -.008, .008, H, STL, x=XT, y=BY),
+           bx("slot", .05, .34, BY-.006, BY+.006, -.1, .1, STD, mode="sub", round=.5),
+           bx("rail_t", X0, XT, BY+H-.013, BY+H-.01, -.03, .03, STD, mode="seam", blend=.004), bx("rail_b", X0, XT, BY-H+.01, BY-H+.013, -.03, .03, STD, mode="seam", blend=.004),
+           cylz("sprocket", -.014, .014, .018, STD, x=XT, y=BY), cylz("rivet", -.017, .017, .007, CHR, x=XT, y=BY),
+           grp("bar_nuts", [cylz("n", .08, .122, .011, CHR, x=-.085, y=.14), cylz("n2", .08, .122, .011, CHR, x=-.04, y=.14)]),
+           grp("spikes", [box("s", P(-.03, .1+k*.032, z), [.034, .022, .008], STD, rotate=[0, 0, 35]) for k in range(3) for z in (.055, -.055)]),
+           bx("spike_plate", -.055, -.035, .075, .2, -.062, .062, STD),
+           rod("muffler", (-.06, .2, -.075), (-.12, .2, -.075), .038, STD, rd=.4)]
+    pitch = .032; L1 = XT-X0; arc = math.pi*H
+    total = 2*L1+arc; n = int(total/pitch)
+    chain_ = []
+    for i in range(n):
+        d = i*total/n + .01
+        if d < L1: x, y, a = X0+d, BY+H, 0
+        elif d < L1+arc:
+            t = (d-L1)/H; x, y, a = XT+H*math.sin(t), BY+H*math.cos(t), -math.degrees(t)
+        else: x, y, a = XT-(d-L1-arc), BY-H, 180
+        ox, oy = -sn(a), cs(a); tx, ty = cs(a), sn(a)
+        chain_.append(box(f"link{i}", P(x+ox*.004, y+oy*.004, 0), [.026, .012, .02], STD, rotate=[0, 0, r5(a)], round=.3))
+        z = .0055 if i % 2 else -.0055
+        chain_.append(box(f"cut{i}", P(x+ox*.013-tx*.003, y+oy*.013-ty*.003, z), [.019, .012, .013], CHR if i % 2 == 0 else STL, rotate=[0, 0, r5(a+14)]))
+    steel = bar+chain_
+    lay = [L("Plastic", pl, .35), L("Rubber_handles", rub), L("Steel", steel, .3, .6)]
+    tg = tags("chainsaw", ["chain saw", "saw"], "ground", {"Plastic": M("plastic"), "Rubber_handles": M("rubber"), "Steel": M("steel")}, setting=["garden"])
+    return out("Chainsaw: vented engine body, starter cover with pull handle, front hand guard, wrapped loop handle, rear handle with trigger, guide bar with a chain of links and cutters.", tg, lay)
+
+# ====================================================================== TRAMPOLINE
+@design("everyday/props/toys/trampoline")
+def trampoline():
+    ST, STD, CHR, MAT, MAT2, PAD, PADD = "#aab3bc", "#6c757e", "#dfe4e8", "#24272d", "#3d434c", "#2674d9", "#144a94"
+    RF, YF = 1.4, .82
+    steel = [torus("frame", (0, YF, 0), RF, .034, ST, axis="y")]
+    for k in range(4):
+        a = k*90+45; half = 17
+        pt = lambda t, r, y: (r*sn(a+t), y, r*cs(a+t))
+        legs = [bent(f"leg{k}", [pt(-half, RF, YF), pt(-half, RF+.02, .032), pt(-half*.6, RF+.02, .032), pt(0, RF+.02, .032), pt(half*.6, RF+.02, .032), pt(half, RF+.02, .032), pt(half, RF, YF)], .03, ST, f=.09)]
+        steel += legs
+        for t in (-half, half):
+            steel.append(cyly(f"socket{k}{t}", YF-.13, YF+.01, .043, STD, x=r5(RF*sn(a+t)), z=r5(RF*cs(a+t))))
+    n = 40
+    for i in range(n):
+        a = i*360/n+4.5
+        p = lambda r, y=YF-.004: (r*sn(a), y, r*cs(a))
+        steel += [rod(f"spring{i}", p(1.15, .815), p(RF), .012, CHR), rod(f"coil{i}", p(1.21, .816), p(1.31, .817), .022, CHR, rd=.2)]
+    prof = [P(.02, -.085), P(.4, -.074), P(.75, -.048), P(1.0, -.022), P(1.17, 0)]
+    mat = [grp("sheet", [lathe("under", [0, .815, 0], prof, MAT), lathe("hollow", [0, .835, 0], prof, MAT, mode="sub")]),
+           torus("hem", (0, .822, 0), 1.155, .022, MAT2, axis="y"),
+           ]
+    padp = [P(1.27, -.025), P(1.49, -.022), P(1.505, .012), P(1.47, .045), P(1.38, .06), P(1.29, .045), P(1.255, .012)]
+    padp = sorted(padp, key=lambda q: q[1])
+    pad = [grp("ring", [lathe("p", [0, YF+.03, 0], [P(1.47, -.035), P(1.505, -.005), P(1.485, .025), P(1.42, .04)], PAD),
+                        cyly("bore", YF-.1, YF+.2, 1.265, PAD, mode="sub")]),
+           grp("seams", [box(f"s{k}", P(1.385*sn(k*45), YF+.04, 1.385*cs(k*45)), [.014, .2, .34], PADD, rotate=[0, k*45, 0]) for k in range(8)], mode="seam", blend=.022),
+           grp("piping", [torus("in", (0, YF+.052, 0), 1.3, .006, PADD, axis="y")], mode="seam", blend=.012),
+           ]
+    lay = [L("Steel", steel, .3, .6), L("Synthetic_mat", mat, .9), L("Plastic_pad", pad, .45)]
+    tg = tags("trampoline", ["bouncer", "bouncy mat"], "ground", {"Steel": M("steel"), "Synthetic_mat": M("synthetic"), "Plastic_pad": M("plastic")}, setting=["garden"])
+    return out("Round trampoline: tube frame on four bent U legs, a ring of springs, a slightly sagging mat with a hem and a padded rim in eight panels.", tg, lay)
+
+# ====================================================================== FENCE
+@design("everyday/props/garden/fence")
+def fence():
+    rng = random.Random(5)
+    WH = ["#f4efe2", "#efe9da", "#f7f3e8", "#ebe5d6"]; SH, RL, NL = "#c9c2b0", "#ddd6c4", "#6b7079"
+    wood, nails = [], []
+    for i in range(9):
+        x = -.82+i*.205+rng.uniform(-.006, .006); h = .98+rng.uniform(-.022, .016); tilt = rng.uniform(-.9, .9); c = WH[i % 4]; w = .1
+        kids = [bx("board", -w/2, w/2, .035+rng.uniform(0, .02), h, -.014, .014, c, round=.1),
+                grp("tip", [bx("top", -w/2, w/2, h-.002, h+.08, -.014, .014, c),
+                            box("cr", [w*.62, h+.066, 0], [.085, .2, .1], SH, rotate=[0, 0, 40], mode="sub"),
+                            box("cl", [-w*.62, h+.066, 0], [.085, .2, .1], SH, rotate=[0, 0, -40], mode="sub")])]
+        if i in (2, 6): kids.append(box("check", [.012, h*.55+i*.02, .015], [.004, .17, .008], SH, mode="seam", blend=.005))
+        wood.append(grp(f"picket{i}", kids, at=[r5(x), 0, .032], rotate=[0, 0, r5(tilt)]))
+        for y in (.25, .73):
+            nails.append(cylz(f"nail{i}_{int(y*100)}", .04, .054, .008, NL, x=r5(x-math.sin(math.radians(tilt))*y+rng.uniform(-.006, .006)), y=y, round=.3))
+    for s in (-1, 1):
+        x = s*1.01
+        wood += [bx(f"post{s}", x-.052, x+.052, 0, 1.07, -.055, .05, "#efe9da", round=.08),
+                 bx(f"cap{s}", x-.072, x+.072, 1.055, 1.095, -.074, .072, "#f7f3e8", round=.1),
+                 box(f"point{s}", P(x, 1.125, -.001), [.11, .065, .11], "#f4efe2", cone=.9),
+                 bx(f"collar{s}", x-.06, x+.06, .99, 1.015, -.062, .06, SH, round=.2)]
+    rails = [bx(f"rail{k}", -.985, .985, y-.042, y+.042, -.032, .02, RL, round=.12) for k, y in enumerate((.25, .73))]
+    rails += [box("wear", [.45, .77, -.035], [.12, .006, .012], SH, mode="seam", blend=.006), box("wear2", [-.3, .24, -.035], [.18, .006, .012], SH, mode="seam", blend=.006)]
+    lay = [L("Lumber", wood, .7), L("Lumber_rails", rails, .75), L("Steel", nails, .4, .6)]
+    tg = tags("fence", ["picket fence", "garden fence"], "ground", {"Lumber": M("lumber", "painted"), "Lumber_rails": M("lumber", "painted"), "Steel": M("steel")}, setting=["home"])
+    return out("White picket fence section: bevelled pickets, slightly uneven, nailed to two rails between capped posts.", tg, lay)
+
+# ====================================================================== REMOTE CONTROL
+@design("everyday/props/tech/remote_control")
+def remote_control():
+    BODY, FACE, LINE, BT, BT2, RED = "#2c3038", "#3a404a", "#15171b", "#d9dde3", "#8e97a3", "#d8362c"
+    H = .2
+    pl = [grp("shell", [bx("body", -.033, .033, 0, H, -.013, .012, BODY, round=.55),
+                        box("taper", [.064, .07, 0], [.06, .3, .06], BODY, rotate=[0, 0, -3.2], mode="sub", mirror="x"),
+                        ]),
+          grp("face_plate", [bx("f", -.0265, .0265, .012, H-.012, .0105, .03, FACE, round=.35)], mode="sub"),
+          bx("face", -.0262, .0262, .013, H-.013, .004, .0108, FACE, round=.35),
+          bx("parting", -.1, .1, -.1, .5, -.0022, -.0008, LINE, mode="seam", blend=.0015),
+          grp("cover", [bx("c", -.022, .022, .012, .088, -.04, -.004, LINE)], mode="seam", blend=.0016),
+          bx("l", -.01, .01, .077, .0805, -.03, -.0115, LINE, mode="sub"),
+          grp("latch", [bx("l2", -.008, .008, .07, .073, -.016, -.0122, "#4a505a", round=.4),
+                        ]),
+          grp("grooves", [bx("g", -.013, .013, -.0012, .0012, -.02, -.0112, LINE)], at=[0, .04, 0], mode="sub", repeat=lin(1, 5, 1, 0, .0055, 0)),
+          bx("ir", -.017, .017, H-.006, H+.004, -.009, .007, "#4a1416", round=.4)]
+    bt = []
+    Z0 = .0095
+    def rnd(n, x, y, r, c, z=.0152): return cylz(n, Z0, z, r, c, x=x, y=y, round=.35)
+    def pill(n, x, y, w, h, c, z=.0148): return bx(n, x-w/2, x+w/2, y-h/2, y+h/2, Z0, z, c, round=.6)
+    bt += [rnd("power", .015, .179, .0062, RED), rnd("a", -.015, .179, .0048, BT2), pill("b", 0, .179, .008, .006, BT2),
+           pill("c1", -.015, .165, .011, .0065, BT2), pill("c2", 0, .165, .011, .0065, BT2), pill("c3", .015, .165, .011, .0065, BT2),
+           torus("pad", (0, .135, .0122), .0165, .0034, BT, axis="z"), rnd("ok", 0, .135, .0078, BT, .0165),
+           rnd("q1", -.0185, .1535, .0036, BT2), rnd("q2", .0185, .1535, .0036, BT2), rnd("q3", -.0185, .1165, .0036, BT2), rnd("q4", .0185, .1165, .0036, BT2),
+           pill("rock_l", -.0155, .092, .0105, .033, BT, .0158), pill("rock_r", .0155, .092, .0105, .033, BT, .0158),
+           rnd("m1", 0, .102, .0046, BT2), rnd("m2", 0, .088, .0046, "#e2b12c")]
+    for j in range(4):
+        for i in range(3):
+            bt.append(pill(f"n{i}{j}", (i-1)*.0158, .064-j*.0125, .0115, .0075, BT))
+    bt += [pill("z1", -.0148, .0158, .0095, .0048, BT2), pill("z2", 0, .0158, .0095, .0048, "#3f7bd6"), pill("z3", .0148, .0158, .0095, .0048, BT2)]
+    pl.append(grp("wells", [cylz("pad_well", .0092, .03, .0222, "#22252b", x=0, y=.135), bx("rock_well", -.0225, -.0085, .073, .111, .0092, .03, "#22252b", round=.5),
+                            bx("rock_well2", .0085, .0225, .073, .111, .0092, .03, "#22252b", round=.5), bx("num_well", -.0245, .0245, .0208, .0702, .0098, .03, "#2a2e36", round=.2)], mode="sub"))
+    lay = [L("Plastic", pl, .4), L("Rubber_buttons", bt, .7)]
+    tg = tags("remote_control", ["remote", "tv remote", "clicker"], "held", {"Plastic": M("plastic"), "Rubber_buttons": M("rubber")}, setting=["home"])
+    return out("Remote control: soft tapered body with a parting line, grouped buttons of different shapes round a round pad, infrared window, battery cover with latch on the back.", tg, lay)
+
+# ====================================================================== RAZOR
+@design("everyday/props/household/razor")
+def razor():
+    BL, BLD, WH, STL, STD, GR = "#2f6fd6", "#1b4694", "#e8ecf0", "#c9d2da", "#5b646e", "#58c9a8"
+    path = [(0, .0085, .07), (0, .0075, .055), (0, .0085, .035), (0, .0125, .012), (0, .0165, -.01), (0, .019, -.026)]
+    rad_ = [.0082, .0085, .0072, .0058, .0056]
+    pl = [sweep("handle", [(0, .0085, .069, .0072), (0, .0075, .055, .0086), (0, .0085, .035, .007), (0, .0125, .012, .0058), (0, .0165, -.01, .0056), (0, .019, -.026, .0054)], BL)]
+    for i in range(9):
+        z = .064-i*.0062; y = .0085 if z > .05 else .0076 if z > .04 else .0082 if z > .034 else .0095
+        pl.append(cylz(f"rib{i}", z-.0013, z+.0013, .0092-max(0, i-3)*.00035, BLD, y=y, round=.6))
+    pl.append(oval("thumb", (0, .0185, .012), .0085, .004, .02, BLD, blend=.001))
+    steel = [bent("neck", [(0, .0188, -.024), (0, .024, -.038), (0, .027, -.052)], .0046, STL, f=.012),
+             grp("fork", [rod("f", (.001, .0215, -.033), (.012, .0265, -.056), .0032, STL)], mirror="x"),
+             cylx("pivot", -.016, .016, .0035, STD, y=.0265, z=-.056), cyly("button", .022, .028, .006, STD, z=-.034, round=.4)]
+    head = [bx("frame", -.023, .023, -.0058, .0036, -.0125, .0125, BL, round=.25),
+            bx("window", -.0188, .0188, -.001, .02, -.0068, .0068, "#10141c", mode="sub"),
+            bx("guard", -.02, .02, .0022, .0052, .0078, .0118, GR, round=.5),
+            grp("guard_ribs", [bx("g", -.0008, .0008, .003, .008, .0075, .012, "#2d8c74")], mode="sub", repeat=lin(9, 1, 1, .0042, 0, 0)),
+            bx("lube", -.02, .02, .0022, .0052, -.0118, -.0078, WH, round=.5),
+            grp("clips", [bx("c", .0185, .0212, -.001, .0048, -.0078, .0078, STL, round=.2)], mirror="x")]
+    pl.append(grp("head", head, at=[0, .031, -.058], rotate=[32, 0, 0]))
+    blades = [bx(f"blade{i}", -.0192, .0192, -.002, .0028+i*.0001, z-.001, z+.001, STL) for i, z in enumerate((-.0046, -.0015, .0016, .0047))]
+    blades += [bx("bed", -.0195, .0195, -.0035, -.0008, -.007, .007, STD)]
+    steel.append(grp("blades", blades, at=[0, .031, -.058], rotate=[32, 0, 0]))
+    lay = [L("Plastic", pl, .35), L("Steel", steel, .25, .8)]
+    tg = tags("razor", ["shaver", "safety razor"], "surface", {"Plastic": M("plastic"), "Steel": M("steel")}, setting=["home", "bath"])
+    return out("Razor: curved ribbed handle, steel neck forking to the pivot, head with four blades set in with gaps between a guard strip and a smooth strip.", tg, lay)
+
+# ====================================================================== TOOTHBRUSH
+@design("everyday/props/household/toothbrush")
+def toothbrush():
+    BL, BL2, WH, BR, BR2 = "#2f8fe0", "#1a5ea8", "#f2f6fa", "#f8fbff", "#5ab4f5"
+    pts = [(-.098, .0075, .0064), (-.085, .0063, .007), (-.06, .0057, .0064), (-.035, .0068, .0072), (-.012, .01, .0074), (.008, .0104, .0054), (.028, .0084, .0036), (.048, .0069, .0034), (.064, .0068, .0038)]
+    handle = sweep("sw", [(x, y, 0, r) for x, y, r in pts[:6]], BL, sub=12, blend=.0012)["children"] + sweep("swn", [(x, y, 0, r) for x, y, r in pts[5:]], WH, sub=12, blend=.0012)["children"]
+    pl = [grp("handle", [*handle, bx("flat", -.2, .2, -.05, .06, -.0062, .0062, BL, mode="intersect", round=0)]),
+          bx("head", .059, .101, .0028, .0108, -.0082, .0082, WH, round=.65),
+          oval("thumb", (-.012, .0158, 0), .03, .0048, .0095, BL2, blend=.001),
+          grp("thumb_ribs", [bx("r", -.0009, .0009, .015, .022, -.008, .008, WH)], at=[-.012, 0, 0], mode="sub", repeat=lin(5, 1, 1, .0047, 0, 0)),
+          grp("under_grip", [oval("g", (-.055, .0004, 0), .045, .0045, .009, BL2)]),
+          bx("stripe", -.096, -.03, .0062, .0074, -.008, .008, WH, mode="seam", blend=.0012),
+          cylz("hang", -.02, .02, .0022, BL2, x=-.09, y=.0068, mode="sub")]
+    br = []
+    for i in range(8):
+        x = .0655+i*.0045
+        for k, z in enumerate((-.0047, 0, .0047)):
+            h = [.0195, .022, .0205, .0232][(i+2*(k == 1)) % 4] + (.003 if i == 7 else 0)
+            br.append(rod(f"t{i}_{k}", (x, .0095, z), (x+(.0012 if i == 7 else 0), h, z), .0019, BR2 if (k != 1 and i % 2 == 0) or i == 7 else BR, rd=.6))
+    paste = [(.0665, .0262, 0), (.0715, .0272, .0012), (.077, .026, -.001), (.083, .0272, .0008), (.089, .0262, 0), (.0915, .0285, 0)]
+    foam = [bent("paste", paste, .0042, "#e8454a", f=.004, seg=4),
+            bent("swirl", [(x, y+.0034, z) for x, y, z in paste[:-1]]+[(.0925, .0325, .001)], .0021, "#f4fbff", f=.004, seg=4)]
+    lay = [L("Plastic", pl, .3), L("Rubber_bristles", br, .8), L("Foam", foam, .8)]
+    tg = tags("toothbrush", ["tooth brush", "toothpaste"], "held", {"Plastic": M("plastic"), "Rubber_bristles": M("rubber"), "Foam": M("foam")}, setting=["home", "bath"])
+    return out("Toothbrush: curved handle with thumb and under grips, slim neck, rows of bristle tufts of different heights and a stripe of paste.", tg, lay)
 
 if __name__ == "__main__":
     for a in sys.argv[1:]:

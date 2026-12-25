@@ -189,7 +189,7 @@ def orange():
     rng = random.Random(12)
     for i in range(7):
         az, e = math.radians(i*51+17), math.radians((-5, 15, 40, -5, 25, 30, 5)[i]); d = V(math.sin(az)*math.cos(e), math.sin(e), math.cos(az)*math.cos(e))
-        body.append(sub(el(f"soft{i}", V(0, 3.75, 0)+d*(4.02+3.4), (6.9, 6.9, 6.9), O), blend=.4))
+        body.append(sub(el(f"soft{i}", V(0, 3.75, 0)+d*(4.07+3.42), (6.9, 6.9, 6.9), O), blend=.4))
     body.append(sub(el("scar_dip", (0, 8.3, 0), (2.4, 1.7, 2.4), O), blend=.5))
     for i in range(8):
         a = math.radians(45*i+rng.uniform(-9, 9)); r1 = rng.uniform(1.5, 2.2)
@@ -256,7 +256,7 @@ def cherries():
         prof = [(0, -1.05), (.4, -.99), (.73, -.84), (.98, -.56), (1.15, -.18), (1.19, .22), (1.06, .65), (.78, .94), (.38, 1.05), (0, 1.07)]
         body = [lathe_y("body", [(r*s, y*s) for r, y in prof], c), el("cheek", (.1*s, .05*s, .06*s), (2.34*s, 2.02*s, 2.22*s), c, blend=.2),
                 sub(el("dimple", (0, 1.27*s, 0), (.95*s, .85*s, .95*s), c), blend=.28),
-                sub(tube("suture", [(0, 1.0*s, .55*s, .08*s), (.03*s, .45*s, 1.3*s, .1*s), (.02*s, -.45*s, 1.3*s, .09*s), (0, -1.0*s, .62*s, .03*s)], c), blend=.2)]
+                sub(tube("suture", [(0, 1.0*s, .55*s, .07*s), (.03*s, .45*s, 1.32*s, .08*s), (.02*s, -.45*s, 1.32*s, .07*s), (0, -1.0*s, .62*s, .03*s)], c), blend=.2)]
         rng = random.Random(seed)
         dk = cloud(rng, (-.7*s, -.6*s, -.5*s), 9, (.55*s, .55*s, .7*s), .75*s)
         lt = cloud(rng, (.78*s, .05*s, .78*s), 7, (.3*s, .4*s, .3*s), .38*s)
@@ -359,7 +359,7 @@ def bell_pepper():
 # ================================================================ potato
 @piece
 def potato():
-    SK, SK2, SK3, EYE, EYE2 = "#d2a45c", "#c4954f", "#dbb068", "#8a6030", "#80592c"
+    SK, SK2, SK3, EYE, EYE2 = "#d2a45c", "#c4954f", "#d6aa62", "#8a6030", "#80592c"
     body = [el("main", (0, 3.55, 0), (11.4, 6.9, 7.2), SK),
             el("fat_end", (-2.2, 3.7, .25), (7.4, 7.2, 7.4), SK, blend=.9),
             el("thin_end", (3.3, 3.45, -.45), (5.8, 5.4, 5.8), SK, blend=.9),
@@ -501,9 +501,9 @@ def pie():
     rng = random.Random(23)
     brown = []
     for i in range(26):
-        a = rng.uniform(0, 2*math.pi); r = rng.choice((12.4, 12.1, 11.6, 8.5, 5.0))
+        a = rng.uniform(0, 2*math.pi); r = rng.choice((12.4, 12.1, 11.6, 11.9, 12.6))
         brown.append(el(f"toast{i}", (r*math.sin(a), 5.5 if r > 10 else 4.95, r*math.cos(a)), (rng.uniform(1.0, 2.4), 1.0, rng.uniform(1.0, 2.4)), "#000000"))
-    crust.append(inlay("toasted", crust, brown, "#c07a28", .015, .2))
+    crust.append(inlay("toasted", [x for x in crust if x["name"] in ("rim", "flutes")], brown, "#c07a28", .015, .2))
     crust.append(wedge(DOUGH))
     crust += [box("never", [0, -5, 0], [1, 1, 1], CR, mode="sub")]
     # filling with whole cherries showing between the strips
@@ -531,7 +531,7 @@ def pie():
 @piece
 def cooked_meat():
     CRUST, CR2, CR3, SEAR, GOLD = "#96481a", "#b05c22", "#7a3612", "#4a1f08", "#d08a34"
-    FACE, PINK, FAT, EDGE = "#b8735a", "#c25a56", "#e2b478", "#8a3f18"
+    FACE, PINK, FAT, EDGE = "#d08a6c", "#da6a64", "#eec484", "#8a3f18"
     body = [el("loin", (-.6, 3.9, 0), (11.2, 7.6, 8.8), CRUST),
             el("shoulder", (-3.0, 3.8, -.6), (7.4, 7.4, 7.8), CRUST, blend=1.0),
             el("front", (2.0, 3.6, .6), (8.0, 6.8, 7.8), CRUST, blend=.9),
@@ -566,9 +566,8 @@ def cooked_meat():
     for i, x in enumerate((-4.7, -2.65, -.5, 1.35)):
         pts = []
         for j, z in enumerate((-2.9, -1.4, .1, 1.6, 2.9)):
-            q, nr = F.hit(V(x+z*.34, 16, z), V(0, -1, 0)); pts.append((*q, (.08, .32, .38, .3, .06)[j]))
+            q, nr = F.hit(V(x+z*.34, 16, z), V(0, -1, 0)); pts.append((*q, (.06, .26, .3, .24, .05)[j]))
         sear.append(tube(f"sear{i}", pts, SEAR))
-    body += [sub(tube(f"score{i}", [(p[0], p[1]+.36, p[2], p[3]*.45) for p in s["points"]], SEAR), blend=.45) for i, s in enumerate(sear)]
     # pinched where the string held it
     for i, x in enumerate((-3.7, -1.55, .55)):
         ring_pts = []
@@ -579,7 +578,7 @@ def cooked_meat():
     carve = next(x for x in body if x["name"] == "carve"); body.remove(carve); body.append(carve)
     meat = body+[inlay("dark", body, dark, CR3, .008, .15), inlay("light", body, lite, CR2, .012, .15), inlay("gold", body, gold, GOLD, .016, .15), inlay("sear", body, sear, SEAR, .03, 0)]
     # the cut face: crust, a ring of fat under it, browned meat, a pink heart, thin marbling; thin inlays on the face only
-    skin = list(body)
+    skin = [x for x in body if x.get("brush") in ("sphere", "cube")]
     def facein(nm, spots, c, rise):
         slab = grp("slab", [box("plane", R(c0), [13, .7, 13], c, rotate=euler(M))], mode="intersect")
         return grp(nm, [grp("spots", [{**s, "color": c, "blend": .2 if i and "points" not in s else 0} for i, s in enumerate(spots)]), grp("skin", inflate(skin, rise*.3, c), mode="intersect"), slab])
@@ -590,20 +589,21 @@ def cooked_meat():
             t = i*6.283/k
             out.append(el(f"{n_}{i}", on_face(a+(ra-size*.4)*math.cos(t)*rng.uniform(.93, 1.04), b+(rb-size*.4)*math.sin(t)*rng.uniform(.93, 1.04)), (size*rng.uniform(.85, 1.1),)*3, "#000000"))
         return out
+    def oval(n_, a, b, ra, rb, c): return el(n_, on_face(a, b), (2*rb, 3, 2*ra), c, rotate=euler(M))
     def specks(n_, a, b, sa, sb, k, size):
         return [el(f"{n_}{i}", on_face(a+rng.gauss(0, sa), b+rng.gauss(0, sb)), (size*rng.uniform(.5, 1.5),)*3, "#000000") for i in range(k)]
     marb = []
     for i, pts in enumerate((((-2.4, -.7), (-1.5, -.3), (-1.0, .35), (-.3, .45), (.1, 1.3)), ((.3, -1.9), (.6, -1.0), (1.4, -.75), (2.3, -.9)), ((.6, .5), (1.1, 1.1), (1.9, 1.0)))):
-        marb.append(tube(f"marble{i}", [(*on_face(a, b), (.03, .09, .05, .07, .02)[j % 5] if j < len(pts)-1 else .02) for j, (a, b) in enumerate(pts)], FAT))
+        marb.append(tube(f"marble{i}", [(*on_face(a, b), (.02, .07, .04, .05, .02)[j % 5] if j < len(pts)-1 else .02) for j, (a, b) in enumerate(pts)], "#e29a8a"))
     meat += [facein("face_crust", [box("all", R(c0), [13, .7, 13], EDGE, rotate=euler(M))], EDGE, .04),
              facein("face_fat", [oval("f0", 0, .12, 3.3, 2.55, FAT), oval("f1", .7, .3, 2.5, 2.35, FAT), oval("f2", -1.0, .25, 2.2, 2.2, FAT)], FAT, .05),
              facein("face_meat", [oval("m0", -.05, -.08, 3.15, 2.4, FACE), oval("m1", .7, .08, 2.4, 2.2, FACE), oval("m2", -.95, .0, 2.15, 2.05, FACE)], FACE, .06),
-             facein("face_blush", [oval("b0", -.1, -.15, 2.5, 1.85, "#be665a"), oval("b1", .9, .1, 1.7, 1.55, "#be665a")]+specks("blush", .1, -.1, 1.4, .9, 22, .45), "#be665a", .065),
+             facein("face_blush", [oval("b0", -.1, -.15, 2.5, 1.85, "#d67668"), oval("b1", .9, .1, 1.7, 1.55, "#d67668")]+specks("blush", .1, -.1, 1.4, .9, 22, .45), "#d67668", .065),
              facein("face_pink", [oval("p0", -.3, -.22, 1.85, 1.35, PINK), oval("p1", .6, .05, 1.4, 1.15, PINK)]+specks("pinks", .1, -.1, 1.0, .7, 16, .45), PINK, .07),
-             facein("face_red", [oval("r0", -.4, -.3, .95, .7, "#b4474a")]+specks("red", -.2, -.2, .7, .45, 16, .4), "#b4474a", .075),
-             facein("face_marbling", marb, "#d8a488", .08)]
+             facein("face_red", [oval("r0", -.4, -.3, .95, .7, "#cc5456")]+specks("red", -.2, -.2, .7, .45, 16, .4), "#cc5456", .075),
+             facein("face_marbling", marb, "#e29a8a", .08)]
     t = tags("meat", ["cooked meat", "roast meat", "grilled meat"], {"Meat": {"material": "meat", "condition": ["cooked"]}})
-    return "A browned roast: rounded muscle with soft folds, dark seared bars and golden patches, one end carved to show crust, a ring of fat, browned meat, a pink heart and marbling.", t, [lay("Meat", meat, .42)]
+    return "A browned tied roast: rounded muscle pinched by the string, dark seared bars and golden patches, one end carved to show crust, a ring of fat, browned meat, a pink heart and marbling.", t, [lay("Meat", meat, .42)]
 
 
 if __name__ == "__main__":
