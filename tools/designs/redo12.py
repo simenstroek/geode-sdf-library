@@ -78,6 +78,8 @@ def motorcycle():
     a = math.radians(122)
     end = (.056, RY+(Ri+.01)*math.sin(a), ZF+(Ri+.01)*math.cos(a))
     stay = find(hb, "fender_stay"); stay["from"] = P(.096, .47, .71-(.47-RY)*.555); stay["to"] = P(*end); stay["radius"] = .011
+    st_ = find(hb, "mirror_stem"); st_["radius"] = .0125; st_["to"] = P(.315, 1.212, .298)
+    glass = find(hb, "mirror")["children"][2]; glass["size"] = [.108, .06, .022]
     s["about"] += " Front mudguard: a concentric shell 16 mm clear of the tyre, stayed to the fork legs."
     return s["about"], s["tags"], s["layers"]
 
@@ -198,41 +200,43 @@ def newspaper():
 @design("chocolate_bar", "c03")
 def chocolate_bar():
     s = load("chocolate_bar", "c02")
-    FO, FO_L, FO_D = "#cbd2da", "#e9eef3", "#a4adb8"
+    FO, FO_L, FO_D = "#e2e7ee", "#f6f9fc", "#bcc4ce"
     Q = .1                                # foil drawn ten times large
     def U(*p): return P(*[q/Q for q in p])
-    def lobe(n, at, d, rot, c=FO, blend=.02, yaw=0):
-        """A rounded flap of foil: a thin lens, rolled a little at its free edge."""
-        sx, sy, sz = d
-        kids = [ball("leaf", [0, 0, 0], U(sx, sy, sz), c),
-                ball("dent_a", U(sx*.16, sy*1.05, -sz*.10), U(sx*.42, sy*1.3, sz*.36), FO_D, mode="sub", blend=.03),
-                ball("dent_b", U(-sx*.20, -sy*1.0, sz*.14), U(sx*.36, sy*1.3, sz*.42), FO_D, mode="sub", blend=.03),
-                ball("swell", U(-sx*.14, sy*.12, sz*.18), U(sx*.38, sy*.9, sz*.34), FO_L, blend=.03)]
-        inner = grp("tilted", kids, rotate=list(rot))
-        return grp(n, [inner], at=U(*at), rotate=[0, yaw, 0], blend=blend)
-    def roll(n, pts, c, blend=.02): return spl(n, [(x/Q, y/Q, z/Q, r/Q) for x, y, z, r in pts], c, blend=blend)
-    k = [box("bed", U(0, .0016, .006), U(.093, .0032, .076), FO, round=.4)]
+    def flap(n, pts, c, th=.0036, blend=.03, lift=.0018):
+        """A folded-back lobe of foil: a sheet with a rounded outline and a soft belly, so that its two slopes catch the light differently."""
+        for _ in range(2):                       # cut the corners round
+            pts = [tuple(a+(b-a)*u for a, b in zip(p, q)) for p, q in zip(pts, pts[1:]+pts[:1]) for u in (.25, .75)]
+        pts = pts[::2] + []
+        cen = [sum(p[i] for p in pts)/len(pts) for i in range(3)]
+        top = [U(*p) for p in pts]+[U(cen[0], cen[1]+lift, cen[2])]
+        bot = [U(p[0], p[1]-th, p[2]) for p in pts]
+        sheet_ = hull("sheet", top+bot, c, lambda m, i: (c, FO_L, c, FO_D, FO_L)[i % 5] if m[1] > .5 else c)
+        for f in sheet_["children"][1:]: f["blend"] = .014
+        return grp(n, [sheet_], blend=blend)
+    def roll(n, pts, c, blend=.035): return spl(n, [(x/Q, y/Q, z/Q, r/Q) for x, y, z, r in pts], c, blend=blend)
+    k = [box("bed", U(0, .0018, .006), U(.094, .0036, .078), FO, round=.4)]
+    # the collar: one thick soft roll lying round the paper's mouth, up one side, over the top and down the other
+    k.append(roll("collar", [(-.0515, .0035, .030, .0030), (-.0525, .016, .027, .0036), (-.049, .0285, .024, .0042), (-.033, .0315, .019, .0036), (-.015, .0275, .024, .0032),
+                             (.002, .0262, .027, .0030), (.019, .0292, .021, .0036), (.036, .0318, .019, .0042), (.050, .028, .025, .0040), (.0525, .015, .029, .0034), (.0515, .0035, .032, .0030)], FO, .025))
+    k.append(box("throat", U(0, .022, .032), U(.092, .010, .014), FO_D, round=.3, blend=.02))
     for sg in (-1, 1):
         nm = "r" if sg > 0 else "l"
-        # wall up beside the bar, with a soft rolled lip that rises and falls
-        k.append(box(f"wall_{nm}", U(sg*.0468, .0095, .018), U(.0042, .019, .052), FO, round=.6, blend=.03))
-        k.append(roll(f"lip_{nm}", [(sg*.0475, .0165, -.012, .0026), (sg*.050, .020, .002, .0038), (sg*.0495, .0245, .016, .0034), (sg*.052, .027, .028, .0042), (sg*.051, .025, .040, .0030)], FO_L))
-    # the collar over the paper's mouth: a thick wavy roll
-    k.append(roll("collar", [(-.051, .025, .030, .0036), (-.036, .031, .026, .0046), (-.018, .0265, .022, .0032), (.002, .0225, .024, .0028), (.022, .027, .023, .0040), (.038, .031, .028, .0046), (.051, .025, .032, .0036)], FO, .025))
-    k.append(box("over_top_l", U(-.033, .0295, .033), U(.036, .0036, .020), FO, round=.7, blend=.04))
-    k.append(box("over_top_r", U(.033, .0295, .033), U(.036, .0036, .020), FO, round=.7, blend=.04))
-    # big rounded lobes folded back
-    k += [lobe("lobe_left", (-.056, .026, .016), (.036, .0060, .048), (0, 0, 32), FO, yaw=-8),
-          lobe("lobe_right", (.057, .022, .006), (.032, .0056, .042), (0, 0, -24), FO_L, yaw=10),
-          lobe("lobe_back_l", (-.030, .035, .038), (.040, .0056, .030), (-18, 0, 12), FO_L, yaw=14),
-          lobe("lobe_back_r", (.034, .0335, .040), (.038, .0056, .028), (-10, 0, -16), FO, yaw=-18),
-          lobe("lobe_small", (.046, .012, -.012), (.022, .0050, .028), (0, 0, -34), FO, yaw=28)]
-    for i, (x, y, z, a) in enumerate(((-.040, .0308, .028, 35), (-.014, .026, .024, -50), (.026, .0305, .026, 62), (.044, .030, .034, -30))):
-        k.append(grp(f"crease{i}", [ball("c", [0, 0, 0], U(.018, .004, .005), FO_D, rotate=[0, a, 0])], at=U(x, y+.0022, z), mode="sub", blend=.018))
+        # foil still standing up round the bar, its rim turned outwards
+        k.append(box(f"wall_{nm}", U(sg*.0470, .0090, .010), U(.0044, .018, .040), FO, round=.7, blend=.035))
+        k.append(roll(f"rim_{nm}", [(sg*.0478, .0130, -.012, .0022), (sg*.0495, .0185, .002, .0030), (sg*.0505, .0200, .016, .0034), (sg*.0515, .0235, .028, .0034)], FO_L))
+    # broad lobes folded back off the chocolate: two over the wrapper in a V, two falling beside the bar
+    k += [flap("back_l", [(.000, .0318, .030), (-.012, .0326, .052), (-.040, .0340, .060), (-.060, .0322, .046), (-.064, .0285, .012), (-.040, .0312, .010)], FO, th=.0042),
+          flap("back_r", [(-.006, .0314, .028), (.036, .0318, .008), (.062, .0280, .012), (.062, .0330, .040), (.038, .0345, .056), (.012, .0328, .048)], FO, th=.0042),
+          flap("side_l", [(-.049, .0270, .032), (-.049, .0200, -.022), (-.066, .0070, -.028), (-.078, .0045, .000), (-.068, .0140, .034)], FO, th=.0040),
+          flap("side_r", [(.049, .0260, .030), (.064, .0140, .032), (.076, .0045, .006), (.066, .0050, -.016), (.049, .0200, -.010)], FO, th=.0040)]
+    for i, (x, y, z, a, l) in enumerate(((-.040, .0332, .022, 40, .018), (-.008, .0285, .027, -55, .012), (.030, .0338, .020, 65, .016), (-.0535, .019, .028, 100, .014), (.0535, .018, .030, 75, .014))):
+        k.append(grp(f"crease{i}", [ball("c", [0, 0, 0], U(l, .0034, .0035), FO_D, rotate=[0, a, 0])], at=U(x, y+.0012, z), mode="sub", blend=.014))
+    k.append(box("floor", U(0, -.02, 0), U(.4, .04, .4), FO, mode="sub"))
     foil = next(l for l in s["layers"] if l["name"] == "Aluminium")
     foil["shapes"] = [grp("foil", [grp("at_size", k, size=Q)])]
-    foil["roughness"] = .3
-    s["about"] = "Mass: a slab of bevelled squares, a paper sleeve and a collar of crumpled foil. Cut: a bite with tooth scallops, the sleeve's mouth and folds, soft dents in the foil. Added: a wavy rolled foil collar over the mouth, rolled lips beside the bar and five big rounded lobes folded back."
+    foil["roughness"] = .32; foil["metallic"] = .75
+    s["about"] = "Mass: a slab of bevelled squares, a paper sleeve and a collar of crumpled foil. Cut: a bite with tooth scallops, the sleeve's mouth and folds, soft dents in the foil. Added: a thick soft foil roll lying round the sleeve's mouth, foil turned down beside the bar and broad rounded lobes folded back."
     return s["about"], s["tags"], s["layers"]
 
 # ====================================================================== JET
@@ -270,9 +274,9 @@ def ruby():
     pts += [(x, -.015, z) for x, z in outline(1.0, 16)]             # girdle foot
     pts += [(x, -.33, z) for x, z in outline(.64, 8, .5)]           # pavilion break
     pts += [(x, -.60, z) for x, z in outline(.15, 8, .5)]           # culet
-    REDS = ["#8c0522", "#c80f3a", "#a5082c", "#e32650", "#6d021a", "#b80c34", "#f0486c", "#950628"]
+    REDS = ["#a8062a", "#ee1446", "#c90a35", "#ff3c66", "#830220", "#dc0f3e", "#ff7a98", "#b4082e"]
     def shade(m, i):
-        if m[1] > .99: return "#c91440"
+        if m[1] > .99: return "#e81848"
         a = int((math.degrees(math.atan2(m[2], m[0]))+360)/22.5+.5)
         band = int((m[1]+1)*4)
         return REDS[(a*3+band*5) % len(REDS)]
@@ -358,11 +362,10 @@ def mountain():
         for j, (p, q) in enumerate(zip(nodes, nodes[1:])):
             pts = [at(p[0], p[1], p[2]), at(q[0], q[1], q[2])]
             for u, sd, y in (p, q):
-                w = width*(.28+.95*(u/length)**.7)*rnd.uniform(.85, 1.2)
+                w = width*(.46+.80*(u/length)**.7)*rnd.uniform(.85, 1.2)
                 for sg in (-1, 1):
                     pts.append(at(u+rnd.uniform(-.12, .12), sd+sg*w, 0))
-                    pts.append(at(u+rnd.uniform(-.15, .15), sd+sg*w*.55*rnd.uniform(.8, 1.2), y*rnd.uniform(.38, .55)))
-                pts.append(at(u, sd, 0))
+                    if sg > 0 or j == 0: pts.append(at(u+rnd.uniform(-.15, .15), sd+sg*w*.55*rnd.uniform(.8, 1.2), y*rnd.uniform(.38, .55)))
             parts.append(hull(f"{n}_{j}", pts, ROCK[(j+len(n)) % 5], lambda m, i: ROCK[(int(math.degrees(math.atan2(m[0], m[2]))//47)+i//5) % 5]))
         return parts
     peaks = [((0.0, 6.3, -.2), [(8, 4.2), (68, 3.9), (122, 4.3), (178, 3.6), (232, 4.1), (303, 4.4)], 1.05),
@@ -371,47 +374,41 @@ def mountain():
              ((1.35, 2.95, 1.85), [(20, 1.7), (100, 1.7), (285, 1.5)], .6)]
     for p, (apex, ribs, width) in enumerate(peaks):
         for r, (a, ln) in enumerate(ribs):
-            stone += rib(f"ridge{p}_{r}", (apex[0]+rnd.uniform(-.05, .05), apex[1]-(0 if r == 0 else rnd.uniform(.02, .2)), apex[2]), a, ln, width=width*rnd.uniform(.9, 1.1))
+            stone += rib(f"ridge{p}_{r}", (apex[0]+(0 if r == 0 else rnd.uniform(-.28, .28)), apex[1]-(0 if r == 0 else rnd.uniform(.05, .55)), apex[2]+(0 if r == 0 else rnd.uniform(-.25, .25))), a, ln, width=width*rnd.uniform(.9, 1.1))
         # the inner body that fills the gullies, well below the crests
         base = [(apex[0]+ln*.62*sn(a+30), 0, apex[2]+ln*.62*cs(a+30)) for a, ln in ribs]
-        mid = [(apex[0]+ln*.26*sn(a+30), apex[1]*.55, apex[2]+ln*.26*cs(a+30)) for a, ln in ribs]
-        stone.append(hull(f"core{p}", base+mid+[(apex[0], apex[1]-.28, apex[2])], ROCK[3], lambda m, i: ROCK[(i*3+1) % 5]))
+        mid = [(apex[0]+ln*.26*sn(a+30), apex[1]*.40, apex[2]+ln*.26*cs(a+30)) for a, ln in ribs]
+        stone.append(hull(f"core{p}", base+mid+[(apex[0], apex[1]-.45, apex[2])], ROCK[3], lambda m, i: ROCK[(i*3+1) % 5]))
     # rocky foot: broken blocks
-    for i in range(30):
+    for i in range(24):
         a = i*137.5; rr = rnd.uniform(2.9, 4.3)
         cx, cz = rr*sn(a)*1.08, rr*cs(a)*.9
         d = rnd.uniform(.2, .55)
-        pts = [(cx+rnd.uniform(-1, 1)*d, rnd.choice((0, 0, rnd.uniform(.4, 1.1)*d)), cz+rnd.uniform(-1, 1)*d) for _ in range(9)]
+        pts = [(cx+rnd.uniform(-1, 1)*d, rnd.choice((0, 0, rnd.uniform(.4, 1.1)*d)), cz+rnd.uniform(-1, 1)*d) for _ in range(4)]
         pts += [(cx-d*.6, 0, cz), (cx+d*.6, 0, cz+d*.3), (cx, 0, cz-d*.6), (cx+rnd.uniform(-.2, .2), d*1.05, cz)]
         stone.append(hull(f"block{i}", pts, ROCK[i % 5]))
-    # snow: a faceted mantle lying between the crests, its lower edge hanging in unequal tongues down the gullies
+    # snow: a summit cap and a tongue of its own in every gully, each ending at another height
+    WHITE = ("#eef3f8", "#f8fbff", "#dde7f2")
     for p, (apex, ribs, width) in enumerate(peaks[:3]):
         ax, ay, az_ = apex
-        big = p == 0
-        low = ay*(.50 if big else .60)
         order = sorted(ribs)
-        angs = [a for a, _ in order]
-        pts = [(ax, ay+.07, az_)]
-        for i, a in enumerate(angs):
-            gap = ((angs[(i+1) % len(angs)]-a) % 360)
-            g = a+gap/2
-            for u, ang, hf in ((.20, a, .80), (.165, g, .75), (.44, a, .53), (.37, g, .50)):
-                r = order[i][1]*u
-                pts.append((ax+r*sn(ang), ay*hf, az_+r*cs(ang)))
-        keep = [box("top", [ax, (ay+low)/2+1.0, az_], [9, ay-low+2.0-.9, 9], "#eef3f8")]
-        ybase = low+.45
-        keep = [box("top", [ax, ybase+3, az_], [10, 6, 10], "#eef3f8")]
-        for i, a in enumerate(angs):
-            gap = ((angs[(i+1) % len(angs)]-a) % 360)
-            for j, (f, drop, wd) in enumerate(((.50, 1.0, .46), (.22, .55, .28), (.76, .40, .24), (.0, .30, .22))):
-                g = a+gap*f+rnd.uniform(-5, 5)
-                dp = drop*(1.5 if big else .9)*rnd.uniform(.75, 1.15)
-                w = wd*(1.6 if big else 1.0)
-                keep.append(grp(f"tongue{i}_{j}", [box("tooth", [0, 0, 2.6], [r4(dp*1.41), r4(dp*1.41), 4.8], "#dfe8f2", rotate=[0, 0, 45])], at=[ax, r4(ybase), az_], rotate=[0, r4(g), 0]))
-        snow.append(hull(f"snow{p}", pts, "#eef3f8", lambda m, i: ("#eef3f8", "#f8fbff", "#dde7f2")[i % 3], extra=[]))
-        snow[-1] = grp(f"snowcap{p}", [snow[-1], grp("ragged", keep, mode="intersect")])
-    about = "Mass: a main summit and three side peaks, each a fan of jagged faceted ridges with gullies between, over a lower core. Added: broken blocks round the foot, a snow mantle that lies in the gullies with the rock crests showing through and a ragged lower edge of tongues."
-    return about, old("mountain"), [L("Stone", [grp("rock", stone)], .95), L("Snow", snow, .8)]
+        def pt(u, ang, y): return (ax+u*sn(ang), y, az_+u*cs(ang))
+        cap = [(ax, ay-.05, az_)]
+        for i, (a1, l1) in enumerate(order):
+            a2, l2 = order[(i+1) % len(order)]
+            gap = (a2-a1) % 360; g = a1+gap/2; ln = (l1+l2)/2
+            def core(u): return ay-.45+(u/.26)*(.40*ay-ay+.45) if u < .26 else .40*ay*(1-(u-.26)/.36)
+            u_end = rnd.uniform(.25, .40) if i % 2 else rnd.uniform(.33, .47)
+            tip = pt(ln*u_end, g+rnd.uniform(-6, 6), max(.6, core(u_end))+.55*ay/6.3)
+            um = ln*u_end*.60; h = ay/6.3
+            pts = [pt(.02, g, ay-.10), pt(ln*.12, g-gap*.50, ay*.79), pt(ln*.12, g+gap*.50, ay*.79), pt(ln*.12, g, ay*.88),
+                   pt(um, g-gap*.44, core(um/ln)+.65*h), pt(um, g+gap*.44, core(um/ln)+.65*h), pt(um*1.02, g, core(um/ln)+1.25*h), pt(um*.8, g, core(um/ln)-.3),
+                   tip, (tip[0], tip[1]-.3, tip[2])]
+            snow.append(hull(f"tongue{p}_{i}", pts, WHITE[i % 3], lambda m, j: WHITE[(j//2) % 3]))
+            cap += [pt(l1*.13, a1, ay*.75), pt(ln*.15, g, ay*(.70 if i % 2 else .66))]
+        snow.append(hull(f"cap{p}", cap, "#eef3f8", lambda m, j: WHITE[j % 3]))
+    about = "Mass: a main summit and three side peaks, each a fan of jagged faceted ridges with gullies between, over a lower core. Added: broken blocks round the foot, snow caps and a tongue of snow lying in every gully, each ending at another height, the rock crests showing between."
+    return about, old("mountain"), [L("Stone", [grp("rock", [grp("to_size", stone, size=.985)])], .95), L("Snow", [grp("white", [grp("to_size", snow, size=.985)])], .8)]
 
 # =================================================================== RAINBOW
 @design("rainbow", "c02")
@@ -436,7 +433,7 @@ def rainbow():
         return grp(n, k, at=[x, 0, 0])
     xm = Ro-3.5*W
     about = "Mass: seven half rings, each a little shallower than the one outside it so the bands step. Added: a soft cloud at each foot, puffs of unlike size melted together with a flat sole."
-    return about, old("rainbow"), [L("Lumber", [grp("arch", bands)], .4), L("Cloth_clouds", [cloud("cloud_r", xm, False), cloud("cloud_l", -xm, True)], .95)]
+    return about, old("rainbow"), [L("Lumber", [grp("arch", [grp("to_size", bands, size=.84)])], .4), L("Cloth_clouds", [grp("sky", [grp("to_size", [cloud("cloud_r", xm, False), cloud("cloud_l", -xm, True)], size=.84)])], .95)]
 
 # ==================================================================== ISLAND
 @design("island", "c02")
@@ -477,16 +474,16 @@ def island():
             col = (LEAF, LEAF_D, LEAF_L)[f % 3]
             pts = [bez(c, u) for u in (0, .2, .42, .64, .84, 1.0)]
             leaves.append(spl(f"{n}_rib{f}", [(*p, r) for p, r in zip(pts, (.065, .052, .042, .032, .024, .016))], LEAF_L))
-            for j in range(11):
-                u = .10+.085*j
+            for j in range(7):
+                u = .12+.132*j
                 p = bez(c, u); t = nrm(dif(bez(c, u+.02), bez(c, u-.02)))
                 length = ln*.34*math.sin(math.pi*(.12+.82*u))**.7*rnd.uniform(.9, 1.1)
                 for sg in (-1, 1):
                     v = nrm(add(add(mul(side, sg*.80), mul(t, .62)), (0, -.34-.25*u, 0)))
                     w = nrm(crs(t, v)); w = w if w[1] > 0 else mul(w, -1)
-                    mid = add(p, mul(v, length*.46))
-                    yaw = math.degrees(math.atan2(v[0], v[2])); pitch = -math.degrees(math.asin(v[1]))
-                    leaves.append(grp(f"{n}_leaflet{f}_{j}_{sg}", [grp("p", [ball("l", [0, 0, 0], P(.15, .05, length), col)], rotate=[r4(pitch), 0, 0])], at=P(*mid), rotate=[0, r4(yaw), 0]))
+                    mid = add(add(p, mul(v, length*.5)), (0, length*.05, 0))
+                    end = add(add(p, mul(v, length)), (0, -length*.10, 0))
+                    leaves.append(spl(f"{n}_leaflet{f}_{j}_{sg}", [(*p, .045), (*mid, .062), (*end, .022)], col, blend=.015))
             leaves.append(ball(f"{n}_end{f}", P(*add(c[-1], mul(nrm(dif(c[-1], bez(c, .96))), .04))), [.05, .14, .05], col, blend=.02))
         leaves.append(spl(f"{n}_spear", [(*top, .07), (*add(top, (.06, .35, 0)), .045), (*add(top, (.18, .62, .02)), .014)], LEAF_L))
         for i, az in enumerate((20, 140, 265)):
@@ -501,20 +498,20 @@ def island():
             a = i*360/cnt+r.uniform(-18, 18); el_ = r.uniform(22, 68) if i % 3 else r.uniform(58, 80)
             ln = s_*r.uniform(.72, 1.1)
             col = (LEAF_D, LEAF, LEAF_L)[i % 3]
-            blade = [ball("b", [0, 0, ln*.5], [ln*.34, ln*.13, ln], col), ball("tip", [0, -ln*.04, ln*.9], [ln*.13, ln*.08, ln*.36], col, blend=.03),
-                     cyl("vein", [0, ln*.085, ln*.55], .012, ln*.7, LEAF_D, axis="z", mode="sub", round=1, blend=.02)]
+            blade = [ball("b", [0, 0, ln*.5], [ln*.34, ln*.13, ln], col), ball("tip", [0, -ln*.04, ln*.9], [ln*.16, ln*.13, ln*.30], col, blend=.05),
+                     cyl("vein", [0, ln*.085, ln*.45], .012, ln*.5, LEAF_D, axis="z", mode="sub", round=1, blend=.02)]
             leaves.append(grp(f"{n}{i}", [grp("lift", blade, rotate=[r4(-el_), 0, 0])], at=[x, y, z], rotate=[0, r4(a), 0]))
     bush("bush_a", -.45, .52, .02, .66, 11, 11); bush("bush_b", .15, .50, -.55, .58, 9, 12); bush("bush_c", -1.05, .42, -.55, .52, 8, 13); bush("bush_d", .72, .36, -.45, .40, 7, 14)
     # a scallop shell
     sh = [ball("fan", [0, 0, .13], [.46, .13, .40], SHELL), grp("ribs", [ball("rib", [0, .042, .14], [.05, .06, .36], SHELL_D if False else "#fcd3c4")], repeat=None) if False else box("hinge", [0, 0, -.06], [.17, .06, .07], SHELL_D, round=.4, blend=.03)]
     for i, a in enumerate(range(-48, 49, 16)):
         sh.append(grp(f"rib{i}", [ball("r", [0, .040, .19], [.038, .060, .27], "#fdd8c8")], at=[0, 0, -.04], rotate=[0, a, 0]))
-        if a < 48: sh.append(grp(f"groove{i}", [ball("g", [0, .072, .24], [.016, .045, .30], SHELL_D)], at=[0, 0, -.04], rotate=[0, a+8, 0], mode="sub"))
+        if a < 48: sh.append(grp(f"groove{i}", [ball("g", [0, .080, .22], [.016, .045, .26], SHELL_D)], at=[0, 0, -.04], rotate=[0, a+8, 0], mode="sub"))
     shell = [grp("scallop", sh, at=[.95, .31, .95], rotate=[0, 25, 0])]
     star = [ball("middle", [0, .02, 0], [.22, .12, .22], STAR)]
     for i in range(5):
         a = i*72+12
-        star.append(grp(f"arm{i}", [spl("a", [(0, .02, 0, .085), (.012, .012, .16, .058), (-.02, .0, .30, .032), (.01, -.005, .39, .018)], STAR),
+        star.append(grp(f"arm{i}", [spl("a", [(0, .02, 0, .085), (.012, .012, .16, .058), (-.02, .0, .30, .032), (.01, -.005, .37, .028)], STAR),
                                     ball("knob_a", [.006, .075, .12], [.05, .03, .05], STAR_L), ball("knob_b", [-.012, .048, .23], [.038, .026, .038], STAR_L)], rotate=[0, a, 0], blend=.04))
     shell.append(grp("starfish", star, at=[.25, .335, 1.22]))
     stones = []
@@ -522,8 +519,9 @@ def island():
         pts = [(x+d*f*cs(a)*rnd.uniform(.7, 1.1), y+h*d, z+d*f*sn(a)*rnd.uniform(.6, 1.0)) for h, f in ((-.35, 1), (.25, 1), (.62, .6)) for a in range(int(h*90), 360+int(h*90), 60)]
         stones.append(hull(f"rock{i}", pts, ROCK if i % 2 else ROCK_D))
     about = "Mass: a low sand mound with a soft irregular beach. Two leaning palms with flared ringed trunks and drooping feathered fronds, coconuts, clumps of pointed leaves, a ribbed scallop shell, a starfish and faceted rocks. No water."
-    return about, old("island"), [L("Sand", [grp("isle", sand)], .95), L("Wood", [grp("trunks", wood)], .95), L("Leaf", [grp("green", leaves)], .7),
-                                  L("Fruit", fruit, .7), L("Shell", shell, .5), L("Stone", stones, .9)]
+    K = lambda n, k: [grp(n, [grp("to_size", k, size=.92)])]
+    return about, old("island"), [L("Sand", K("isle", sand), .95), L("Wood", K("trunks", wood), .95), L("Leaf", K("green", leaves), .7),
+                                  L("Fruit", K("nuts", fruit), .7), L("Shell", K("shore", shell), .5), L("Stone", K("rocks", stones), .9)]
 
 # ================================================================ MAGIC WAND
 @design("magic_wand", "c02")
@@ -560,7 +558,7 @@ def magic_wand():
     shaft_r = interp([(.085, 1.34), (.076, 2.20), (.068, 2.90), (.070, 2.96)])
     plastic += helix("cord", .42, 1.09, 3, grip_r, .024, PU_L, 0)
     plastic += helix("stripe", 1.42, 2.86, 4.5, shaft_r, .027, WHT, 90)
-    gold = [lathe("socket", [0, 0, 0], [[.07, 2.90], [.135, 2.94], [.135, 3.00], [.095, 3.04], [.105, 3.12], [.13, 3.20], [.08, 3.30]], GOLD),
+    gold = [lathe("socket", [0, 0, 0], [[.07, 2.90], [.135, 2.94], [.135, 3.00], [.095, 3.04], [.085, 3.12], [.11, 3.24], [.085, 3.40], [.10, 3.66]], GOLD),
             cyl("socket_line", [0, 2.99, 0], .15, .012, GOLD_D, mode="seam", blend=.02)]
     cy_ = 3.80
     arms = [ball("heart", [0, 0, 0], [.62, .62, .40], GOLD)]
@@ -632,37 +630,33 @@ def toast():
     def shape(n, g, th, c, rd):
         """The slice's outline grown by g (negative: inside the crust)."""
         return grp(n, [box("body", [0, 4.3+0*g, 0], [9.0+2*g, 8.6+2*g, th], c, round=rd),
-                       cyl("dome_l", [-2.45, 8.25, 0], 2.55+g, th, c, axis="z", round=rd, blend=.35),
-                       cyl("dome_r", [2.45, 8.25, 0], 2.55+g, th, c, axis="z", round=rd, blend=.35),
-                       box("crown", [0, 8.6, 0], [4.6, 3.2+2*g, th], c, round=rd, blend=.5)])
+                       cyl("dome_l", [-2.15, 8.25, 0], 2.55+g, th, c, axis="z", round=rd),
+                       cyl("dome_r", [2.15, 8.25, 0], 2.55+g, th, c, axis="z", round=rd),
+                       box("crown", [0, 8.85, 0], [4.3, 3.2+2*g, th], c, round=rd)])
     bread = [shape("crust", 0, TH, CR, .22)]
-    bread.append(grp("crumb_bed", [shape("cut", -.55, 1.0, CB_D, .0)], at=[0, 0, TH/2+.36], mode="sub"))
-    bread.append(grp("crumb_bed_b", [shape("cut", -.55, 1.0, CB_D, .0)], at=[0, 0, -TH/2-.36], mode="sub"))
-    bread.append(grp("crumb", [shape("face", -.62, TH-.18, CB, .2)], blend=.08))
+    bread.append(grp("crumb", [shape("face", -.62, TH+.12, CB, .08)], blend=.08))
     rnd = random.Random(14)
     for sg in (1, -1):
-        z = sg*(TH-.18)/2
-        for i, (x, y, rx, ry) in enumerate(((0, 4.4, 5.4, 5.8), (-1.6, 7.0, 3.0, 2.4), (1.9, 3.0, 2.6, 3.0))):
-            bread.append(ball(f"toasted{sg}{i}", [x, y, z-sg*.20], [rx, ry, .52], GOLD if i == 0 else CB_L, blend=.1))
+        z = sg*(TH+.12)/2
+        bread.append(ball(f"swell{sg}", [0, 5.0, z-sg*.30], [7.4, 8.0, .80], "#e3a844", blend=.35))
         placed = []
         tries = 0
-        while len(placed) < 34 and tries < 900:
+        while len(placed) < 30 and tries < 900:
             tries += 1
             x, y = rnd.uniform(-3.6, 3.6), rnd.uniform(.9, 9.6)
             if y > 8.6 and abs(x) < .8: continue
-            d = rnd.uniform(.22, .62)
+            d = rnd.uniform(.22, .55)
             if any(math.hypot(x-a, y-b) < (d+c)*.62 for a, b, c in placed): continue
             placed.append((x, y, d))
-            bread.append(grp(f"pore{sg}{len(placed)}", [ball("p", [0, 0, 0], P(d*1.35, d*.8, .26), CB_D, rotate=[0, 0, rnd.randint(-70, 70)])], at=P(x, y, z+sg*.09), mode="sub", blend=.09))
+            bread.append(grp(f"pore{sg}{len(placed)}", [ball("p", [0, 0, 0], P(d*1.5, d*.7, .30), "#dc9e3c", rotate=[0, 0, rnd.randint(-70, 70)])], at=P(x, y, z+sg*.17), mode="sub", blend=.14))
     bread.append(box("foot", [0, -1.0, 0], [14, 2.0, 5], CR_D, mode="sub"))
     for i, (x, y, a) in enumerate(((-4.5, 3.0, 4), (4.5, 5.6, -6), (-3.2, 10.6, 50), (1.6, 10.9, -30))):
         bread.append(box(f"crack{i}", [x, y, 0], [.9, .10, 3], CR_D, rotate=[0, 0, a], mode="seam", blend=.07))
-    zb = TH/2
+    zb = TH/2+.06
     butter = [ball("melt", [.15, 4.5, zb-.02], [4.0, 3.3, .34], "#f7cc44"),
               ball("run", [.95, 3.05, zb-.02], [.95, 1.9, .32], "#f7cc44", blend=.3), ball("drop", [1.02, 2.2, zb+.02], [.62, .75, .36], "#f7cc44", blend=.2),
               ball("lobe", [-1.35, 5.2, zb-.02], [1.8, 1.3, .30], "#f7cc44", blend=.3),
-              grp("pat", [box("block", [0, 0, 0], [2.45, 2.25, .95], BU, round=.2), box("top", [-.1, .1, .42], [2.0, 1.8, .18], BU_L, round=.5, blend=.12),
-                          box("knife", [.3, .0, .58], [.10, 2.0, .14], "#f4d860", rotate=[0, 0, 38], mode="seam", blend=.09)], at=[-.05, 4.7, zb+.40], rotate=[0, 0, 12], blend=.28)]
+              grp("pat", [box("block", [0, 0, 0], [2.45, 2.25, .95], BU, round=.2), box("top", [-.1, .1, .42], [2.0, 1.8, .18], BU_L, round=.5, blend=.12)], at=[-.05, 4.7, zb+.40], rotate=[0, 0, 12], blend=.28)]
     g = lambda nm, k: [grp(nm, [grp("at_size", k, size=.01)])]
     about = "Mass: a slice with a domed two-lobed top, its crust a thick rim round a slightly sunk crumb. Cut: soft uneven pores of many sizes, small splits in the crust. Added: browned swells on both faces and a butter pat melting into a soft pool with one run."
     return about, old("toast"), [L("Bread", g("slice", bread), .85), L("Butter", g("butter", butter), .3)]
@@ -685,7 +679,7 @@ def rice_bowl():
     lens = [math.dist(a, b) for a, b in zip(prof, prof[1:])]
     area = [l*(a[0]+b[0])/2+1e-3 for l, a, b in zip(lens, prof, prof[1:])]
     rnd = random.Random(12)
-    N = 250
+    N = 290
     for i in range(N):
         # spread evenly over the surface by a golden-angle walk, then jostled
         t = (i+.5)/N*sum(area)
@@ -700,10 +694,13 @@ def rice_bowl():
         out = rnd.uniform(.02, .20)
         r += nr*out; y += ny*out
         lean = math.degrees(math.atan2(nr, ny))           # 0 = faces up
-        ln, th = rnd.uniform(.82, 1.02), rnd.uniform(.36, .44)
-        g_ = ball("g", [0, 0, 0], P(ln, th, th*1.05), (RI, RI2, RI, RI3)[i % 4], rotate=[0, rnd.randint(0, 179), 0])
-        tip = grp("tumble", [g_], rotate=[rnd.randint(-24, 24), 0, rnd.randint(-24, 24)])
-        rice.append(grp(f"grain{i}", [grp("face", [tip], rotate=[r4(lean), 0, 0])], at=P(r*sn(az), y, r*cs(az)), rotate=[0, r4(az), 0], blend=.05))
+        ln, th = rnd.uniform(.80, 1.0), rnd.uniform(.28, .34)
+        nvec = (nr*sn(az), ny, nr*cs(az)); t1 = nrm(crs(nvec, (0, 1, 0) if abs(ny) < .95 else (1, 0, 0))); t2 = crs(nvec, t1)
+        turn = rnd.uniform(0, 180)
+        d = nrm(add(add(mul(t1, cs(turn)), mul(t2, sn(turn))), mul(nvec, rnd.uniform(-.4, .4))))
+        c_ = (r*sn(az), y, r*cs(az))
+        half = (ln-th)/2
+        rice.append(rod(f"grain{i}", add(c_, mul(d, -half)), add(c_, mul(d, half)), th*.52, (RI, RI2, RI, RI3)[i % 4], 1.0) | {"blend": .09})
     g = lambda nm, k: [grp(nm, [grp("at_size", k, size=.01)])]
     about = "Mass: a thin-walled porcelain bowl with a foot ring, a blue rim and two blue lines, heaped with rice: a soft mound covered in elongated grains turned every way."
     return about, old("rice_bowl"), [L("Rice", g("heap", rice), .7), L("Porcelain_bowl", g("bowl", bowl), .18)]
@@ -717,7 +714,7 @@ def juice():
     GL, GL_D, GL_L, ST, ST_L, PEEL, PITH, PULP, PULP_D = "#dceef2", "#b2d2dc", "#f4fbfd", "#1f9e8a", "#e9f6f0", "#f58a0c", "#fff0d0", "#ffa81e", "#e98a08"
     # drawn in centimetres: a tall faceted-foot glass, heavier and straighter than a tumbler
     glass = [lathe("wall", [0, 0, 0], [[3.05, 0], [3.3, .25], [3.3, 1.0], [3.22, 2.2], [3.42, 5.0], [3.72, 10.0], [3.90, 14.1], [3.86, 14.3]], GL),
-             grp("flats", [box("flat", [0, 2.6, 3.92], [1.9, 6.6, 1.2], GL_D, rotate=[-4, 0, 0], round=.45)], repeat=rad(10, 0, "y"), mode="sub"),
+             grp("flats", [box("flat", [0, 2.6, 3.80], [1.8, 6.4, 1.2], GL_D, rotate=[2, 0, 0], round=.45)], repeat=rad(10, 0, "y"), mode="sub"),
              lathe("inside", [0, 0, 0], [[0, 2.5], [2.4, 2.55], [2.86, 3.0], [3.10, 5.0], [3.45, 10.0], [3.66, 14.0], [3.74, 14.6]], GL_L, mode="sub"),
              ball("punt", [0, -.35, 0], [4.2, 1.9, 4.2], GL_D, mode="sub"),
              ring_("lip", 3.95, 3.62, .34, 14.18, GL_L, 1.0)]

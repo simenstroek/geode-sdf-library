@@ -13,6 +13,7 @@ You remake SDF assets in this library. The present ones were made fast and are m
 - What the game depends on stays: id, `tags.is`, aka, facing +Z, placed as the present one, the layer names and materials of the type's brief (or of the present candidate; more layers are fine), moving and loose parts at least as good as now.
 - REAL size, within `max_dim_m`, no `scale`. Where the task message gives another size, build that; the size gate failing there is expected, leave type.json alone.
 - No lettering, digits, logos, brands or brand colours.
+- **Head spot (user, 25 Dec 2026):** every animal, person, figure, doll and statue of one, and every hat, helmet, crown or wig gets a `head` spot in the candidate's tags, so that any hat fits any head: "Worn and held" in `_brief/TAGS.md`. A body has `"head": {"takes": "head", "at": ..., "size": ...}`, a hat `"worn": {"fits": "head", ...}`. If the present asset has one, measure it again on the new shape. Measure the final shape with `python tools/spot.py <type folder> .5 1 cNN`, then look with `python tools/run/headspot.py OUT.png <type folder>:cNN ...`: the line must run just above the eyes, from side to side of the head without ears or horns. No other spots (face, neck, back, mouth, hand), none on clothes.
 - Do not promote, commit, edit votes or start other agents.
 
 ## What makes the difference
@@ -20,6 +21,7 @@ True proportions and one strong outline first. Then real construction: how the t
 
 What was sent back so far, so do not repeat it:
 - soft and organic things built from perfect balls or pebbles, evenly spaced; pits like holes in cheese; cracks and creases like carved grooves; foil or cloth as jagged plates;
+- a cut (`mode: "sub"`) as the FIRST child of a group: it becomes a solid spike instead (the back of the remote control); look at all sides;
 - parts that cut into each other or stick out where they should hug (a lid through its can, a mudguard ahead of its wheel);
 - shapes good from the front only: tapering tips must taper in thickness too; look at the three-quarter view;
 - odd caps or buttons where a tip or an end should be one smooth surface;
