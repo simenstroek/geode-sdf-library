@@ -29,6 +29,7 @@ Start with about ten of different kinds (an animal, a vehicle, food, furniture, 
 - What each layer is made of. Animals keep their meat layer inside and the coat outside: burning and blowing up depend on it. Wood burns, metal does not, ice melts.
 - Loose, hinged and spinning `parts` as they are now, or better.
 - No lettering, digits, logos, brands or brand colour pairs, no trademark as the name (off-road car, flying disc, ice pop), nothing unsuitable for children. No liquids or flames, sockets instead.
+- Animals, people, statues of them and everything worn on the head get a `head` spot in their tags, so any hat fits any head: see **Worn and held** in `_brief/TAGS.md`. Measure it with `tools/spot.py`.
 
 ## Known traps
 - `"mode": "paint"` does nothing: use separate shapes for colours, `patches()` in `tools/animal_kit.py` for coats.

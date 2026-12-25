@@ -96,7 +96,7 @@ One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`.
 - Two square ends leave a notch on the outside of a corner. **The game puts a post there by itself**: the piece named under `corner_posts` for that pack in `vocab.json`. The player can swap or remove it. So a pack with walls needs at least one post: as high as the walls or a little higher, and wide enough to hide the notch (for walls .5 thick, about .85 square). The manager enters it in `vocab.json`; a pack without one uses fantasy's.
 - A wall that ends against the side of another needs nothing. Fences, roofs and floors have no sockets yet.
 
-**Worn and held** (trial since 25 Dec 2026, ten pieces; do not add these to others until this line is gone). The body has a socket that `takes`, the hat or tool one that `fits` the same spot. The game lays one on the other, so a goose with a helmet needs no model of its own.
+**Worn and held.** Every animal, person, statue of one and hat, helmet or crown gets its `head` spot from whoever builds or redoes it. The other spots are written down but not tried in the game yet: leave them out for now. The body has a socket that `takes`, the hat or tool one that `fits` the same spot. The game lays one on the other, so a goose with a helmet needs no model of its own.
 
     "head": {"takes": "head", "at": [0, 0.775, 0.178], "size": 0.11}          the goose
     "worn": {"fits":  "head", "at": [0, 0.235, 0],     "size": 0.20}          the helmet
