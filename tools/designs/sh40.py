@@ -757,7 +757,7 @@ def tulou():
                           around("win3", [box("w", [0, 8.25, 0], [.85, 1.15, 3], "#3a281a")], 36, 19.3, 5, mode="sub"),
                           around("win2", [box("w", [0, 5.6, 0], [.7, .9, 3], "#3a281a")], 24, 19.4, 7.5, mode="sub"),
                           around("slit1", [box("w", [0, 3.0, 0], [.34, .8, 3], "#3a281a")], 24, 19.4, 7.5, mode="sub"),
-                          gate("#8f6c48")])]
+                          gate("#8f6c48")]), ringz("attic", 19.52, 18.7, H-.05, 11.2, EW)]
     frames = [around("lin3", [box("l", [0, 8.92, 0], [1.2, .2, .45], WDR_D)], 36, 19.68, 5), around("sill3", [box("l", [0, 7.6, 0], [1.1, .14, .5], WDR_D)], 36, 19.72, 5),
               around("mull3", [box("l", [0, 8.25, 0], [.12, 1.2, .2], WDR_L)], 36, 19.55, 5), around("lin2", [box("l", [0, 6.14, 0], [1.0, .18, .45], WDR_D)], 24, 19.78, 7.5)]
     cob = [grp("foot", [lathe("out", [0, 0, 0], [[20.35, 0], [20.12, 1.5]], COB), cyl("in", [0, 1, 0], RI-.05, 3, COB, mode="sub"),
@@ -787,9 +787,9 @@ def tulou():
         rails.append(ringz(f"rail{i}", 16.08, 15.86, y+.92, y+1.08, WDR_L))
         rails.append(around(f"bal{i}", [box("b", [0, y+.48, 0], [.13, .95, .12], WDR)], 180, 15.97, 1.0))
         rails.append(ringz(f"mid{i}", 16.03, 15.9, y+.34, y+.46, WDR))
-    posts.append(around("posts", [cyl("p", [0, 5.2, 0], .17, 10.2, "#8f2f26")], 48, 15.98, 3.75))
+    posts.append(around("posts", [cyl("p", [0, 5.35, 0], .17, 10.5, "#8f2f26")], 48, 15.98, 3.75))
     posts.append(around("feet", [box("p", [0, .2, 0], [.55, .4, .55], "#aaa794", round=.2)], 48, 15.98, 3.75))
-    posts.append(ringz("plate", 16.15, 15.8, 9.95, 10.22, "#6e231d"))
+    posts.append(ringz("plate", 16.2, 15.8, 10.3, 10.62, "#6e231d"))
     # room fronts behind the walks, a door and a window to each bay
     wood.append(grp("rooms", [cyl("o", [0, 5.1, 0], 17.35, 10.2, WDR), cyl("i", [0, 5.1, 0], 17.05, 11, WDR, mode="sub"),
                               around("doors", [box("d", [0, 1.15, 0], [.95, 2.15, 1.2], WDR_D)], 48, 17.2, 0, mode="sub"),
@@ -809,11 +809,14 @@ def tulou():
              grp("well", [octa("o", 1.3, .1, 1.0, "#aaa794"), octa("i", .95, .4, 2, "#3f3c34", mode="sub")]),
              grp("lip", [octa("o", 1.45, .88, 1.08, "#bbb8a4"), octa("i", .95, .4, 2, "#bbb8a4", mode="sub")])]
     # ---- the roof: one ring with two tiled slopes
-    def slopes(c): return grp("body", [lathe("out", [0, 0, 0], [[21.5, 9.85], [21.45, 10.1], [18.25, 12.25]], c), lathe("in", [0, 0, 0], [[15.1, 9.0], [15.1, 10.15], [18.25, 12.3]], c, mode="sub")])
-    roof = [grp("roof", [slopes(TG), around("rows", [box("g", [0, 11, 0], [.42, 6, 8.5], TGD)], 128, 18.25, 0, mode="seam", blend=.2),
-                         around("courses", [box("c", [0, 11, 0], [3, 6, .09], TGD)], 36, 19.0, 0) if False else grp("steps", [ringz(f"c{i}", r, r-.09, 8, 14, TGD) for i, r in enumerate((20.4, 19.35, 17.15, 16.1))], mode="seam", blend=.09)]),
+    # each slope is a flat sheet repeated round the ring (a turned profile this big renders with ghosts)
+    def sheet(n, r0, y0, r1, y1, num, w, t, lift, c, rnd=0, phase=0.0):
+        ln = math.hypot(r1-r0, y1-y0); tilt = math.degrees(math.atan2(y0-y1, r1-r0))
+        return turn(n, [grp("one", [box("s", R([0, (y0+y1)/2+lift, (r0+r1)/2]), R([w, t, ln+.05]), c, rotate=[r4(tilt), 0, 0], round=rnd)], repeat=rad(num, 0))], phase)
+    roof = [sheet("outer", 18.2, 12.2, 21.45, 10.0, 96, 1.46, .28, 0, TGD), sheet("inner", 15.1, 10.1, 18.3, 12.2, 96, 1.25, .28, 0, TGD),
+            sheet("rows_o", 18.25, 12.2, 21.45, 10.0, 112, .46, .34, .12, TG, .6), sheet("rows_i", 15.15, 10.1, 18.25, 12.2, 96, .46, .34, .12, TG, .6, 1.875),
             ringz("ridge_low", 18.55, 17.95, 12.05, 12.45, TG), ringz("ridge_top", 18.45, 18.05, 12.4, 12.65, TG2),
-            around("ends_o", [ball("e", [0, 10.03, 0], [.52, .42, .3], TG2)], 128, 21.48, 1.406), around("ends_i", [ball("e", [0, 10.1, 0], [.4, .34, .3], TG2)], 128, 15.08, 1.406),
+            around("ends_o", [ball("e", [0, 10.1, 0], [.55, .45, .32], TG2)], 112, 21.5, 0.0), around("ends_i", [ball("e", [0, 10.2, 0], [.45, .4, .3], TG2)], 96, 15.1, 1.875),
             around("ridge_k", [box("k", [0, 12.55, 0], [.3, .5, .75], TG2, round=.3)], 24, 18.25, 7.5)]
     soffit = [ringz("plate_o", 20.3, 19.4, 9.75, 10.05, WDR_D), around("raft_o", [box("r", [0, 9.86, 0], [.26, .22, 1.6], WDR)], 96, 20.4, 0), around("raft_i", [box("r", [0, 10.02, 0], [.22, .2, 1.3], WDR)], 72, 15.7, 2.5)]
     parts = {s: {"layers": [f"Wood_{s}", f"Gilt_{s}"], "joint": "hinge", "pivot": [-1.55 if s == "left" else 1.55, .12, 19.04], "axis": [0, 1, 0]} for s in ("left", "right")}
@@ -829,6 +832,9 @@ def tulou():
 
 # ================================================================ covered bridge
 LAC, LAC_D, BT, BT_D, BT_L, SG, SG_D, SG_L = "#8f2f26", "#6e231d", "#8a5a38", "#5a3822", "#a87248", "#b3b0a0", "#8b887a", "#c8c5b4"
+def xrow(n, at, r, h, c, pitch_x, m, p):
+    """A tilted rod repeated along x: the tilt is about x, so the repeat can sit on the shape itself (much cheaper than S()'s group)."""
+    return {**cyl(n, at, r, h, c, rotate=[pitch_x, 0, 0]), "repeat": lin(m, 1, 1, p)}
 def rroof(tag, Ax, Az, Ix, Iz, ye, yt, lift, gl, pitch=.32, rr=.075, ridges=True):
     """A hipped skirt roof over a rectangle: from the inner rectangle (half Ix, Iz) at yt down to the eave (Ax, Az) at ye, corners lifting."""
     c, cl, cd = gl
@@ -841,36 +847,60 @@ def rroof(tag, Ax, Az, Ix, Iz, ye, yt, lift, gl, pitch=.32, rr=.075, ridges=True
         k = [bx("slab", -hx0, hx0, y0, y1, -hz0, hz0, cd)]
         for s in (-1, 1):
             for ax, hh0, d, rot in (("z", hz0, dz, 0), ("x", hx0, dx, 90)):
-                a = math.atan2(d, h); big = 40
-                q = box(f"cut{ax}{s}", R([0, y0+h/2+math.sin(a)*3, hh0-d/2+math.cos(a)*3]), [big, 14, 6], cd, rotate=[r4(-math.degrees(a)), 0, 0], mode="sub")
+                a = math.atan2(d, h); big = 14
+                q = box(f"cut{ax}{s}", R([0, y0+h/2+math.sin(a)*3, hh0-d/2+math.cos(a)*3]), [big, 6, 6], cd, rotate=[r4(-math.degrees(a)), 0, 0], mode="sub")
                 k.append(turn(f"c{ax}{s}", [{kk: v for kk, v in q.items() if kk != "mode"}], rot+(0 if s > 0 else 180), mode="sub"))
         core.append(grp(f"{tag}core{i}", k))
     out = list(core)
     for ax, (A, I, B, J) in enumerate(((Az, Iz, Ax, Ix), (Ax, Ix, Az, Iz))):
-        # A, I: eave and top depth of this side; B, J: its eave and top half length
-        hl = lambda t: J+(B-J)*t
-        L_ = lambda x, t: lift*(abs(x)/B)**3*max(0, t)**2
-        dep = lambda t: I+(A-I)*t
-        face = []
-        n = max(1, int((B-.1)/pitch))
-        for j in range(n):
-            x = pitch*(j+.5)
-            if x > B-.18: break
-            tmin = max(0, (x-J)/(B-J))+.02
-            if 1-tmin < .08: continue
-            tt = [tmin+(1.03-tmin)*q for q in (0, .35, .68, 1.0)]
-            face.append(spl(f"row{j}", [(r4(x), r4(Y(t)+L_(x, t)+.02), r4(dep(t)), rr) for t in tt], cl if j % 2 else c))
-            face.append(ball(f"end{j}", R([x, ye+L_(x, 1)+.0, A+.05]), [rr*2.6, rr*2.6, rr*1.5], c))
-        xs = [B*q for q in (0, .35, .65, .85, 1.0)]
-        face.append(spl("eave", [(r4(x), r4(ye+L_(x, 1)-.09), r4(A-.03), .085) for x in xs], cd))
-        for s in ((0, 180) if ax == 0 else (90, 270)):
-            out.append(turn(f"{tag}s{ax}_{s}", [grp("m", face, mirror="x")], s))
+        m = int(2*(B-.12)/pitch); p = 2*(B-.12)/m
+        face = []; ts = (0, .34, .67, 1.02)
+        for i in range(3):
+            y0, y1 = Y(ts[i])+.02, Y(ts[i+1])+.02; z0, z1 = I+(A-I)*ts[i], I+(A-I)*ts[i+1]
+            d = math.hypot(z1-z0, y1-y0)
+            face.append(xrow(f"row{i}", R([0, (y0+y1)/2, (z0+z1)/2]), rr, r4(d+.06), cl, r4(90+math.degrees(math.atan2(y0-y1, z1-z0))), m, p))
+        face.append(ball("end", R([0, ye+.01, A+.05]), [rr*2.6, rr*2.6, rr*1.5], c, repeat=lin(m, 1, 1, p, 0, 0)))
+        for sx in (1, -1):              # trim the rows at the hips (the overhang is the same on both sides)
+            face.append(box(f"hipcut{sx}", R([sx*(J+9*.7071), (ye+yt)/2, I-9*.7071]), [18, 6, 30], c, rotate=[0, 45*sx, 0], mode="sub"))
+        xs = [B*q for q in (-1, -.85, -.6, 0, .6, .85, 1)]
+        face.append(spl("eave", [(r4(x), r4(ye+lift*(abs(x)/B)**3-.09), r4(A-.03), .085) for x in xs], cd))
+        for sd in ((0, 180) if ax == 0 else (90, 270)):
+            out.append(turn(f"{tag}s{ax}_{sd}", [grp("m", face)], sd))
     if ridges:
         hip = [spl("hip", [(r4(Ix+(Ax-Ix)*t), r4(Y(t)+lift*t**5+.11), r4(Iz+(Az-Iz)*t), .12) for t in (0, .3, .6, .85, 1.0)], c),
                spl("tip", [(Ax, r4(ye+lift+.11), Az, .11), (r4(Ax+.16), r4(ye+lift+.27), r4(Az+.16), .075), (r4(Ax+.2), r4(ye+lift+.5), r4(Az+.2), .04)], cl),
                ball("beast", R([Ix+(Ax-Ix)*.72, Y(.72)+.32, Iz+(Az-Iz)*.72]), [.2, .28, .2], cl)]
         out.append(grp(f"{tag}hips", hip, mirror="xz"))
     return out
+
+def mygable(tag, Wd, B, H, YE, gl, pitch=.3, r=.07):
+    """Curved two-slope tile roof, ridge along x: shell slabs, straight row lengths repeated along x, ridge and end ornaments. (tile, wood)"""
+    import sh27
+    c, cl, cd = gl
+    Y = lambda z: YE+H*max(0, 1-abs(z)/B)**1.6
+    zs = [0, B*.3, B*.62, B*1.02]
+    Y2 = lambda z: Y(z) if z <= B else YE-.02
+    m = int(2*(Wd-.14)/pitch); p = 2*(Wd-.14)/m
+    half, under = [], []
+    for i in range(3):
+        z0, z1 = zs[i], zs[i+1]; y0, y1 = Y2(z0), Y2(z1); d = math.hypot(z1-z0, y1-y0); a = math.degrees(math.atan2(y0-y1, z1-z0))
+        half.append(box(f"pan{i}", R([0, (y0+y1)/2-.05, (z0+z1)/2]), R([2*Wd, .1, d+.04]), cd, rotate=[r4(a), 0, 0]))
+        half.append(xrow(f"row{i}", R([0, (y0+y1)/2+.015, (z0+z1)/2]), r, r4(d+.06), cl, r4(90+a), m, p))
+        under.append(box(f"bd{i}", R([0, (y0+y1)/2-.13, (z0+z1)/2]), R([2*Wd-.08, .09, d+.02]), "#6e4630", rotate=[r4(a), 0, 0]))
+    half.append(ball("end", R([0, YE-.01, B*1.02+.03]), [r*2.6, r*2.6, r*1.5], c, repeat=lin(m, 1, 1, p, 0, 0)))
+    half.append(box("lip", R([0, YE-.1, B*1.02-.05]), R([2*Wd, .09, .08]), cd))
+    under.append(box("rafter", R([0, YE-.17, B*.82]), [.11, .12, B*.4], "#8f2f26", repeat=lin(int(2*Wd/.45), 1, 1, .45, 0, 0)))
+    tile = [turn(f"{tag}f", [grp("h", half)], 0), turn(f"{tag}b", [grp("h", half)], 180)]
+    wood = [turn(f"{tag}uf", [grp("h", under)], 0), turn(f"{tag}ub", [grp("h", under)], 180)]
+    tile += [cyl(f"{tag}ridge", [0, YE+H+.07, 0], .13, 2*Wd, c, axis="x", round=.1), cyl(f"{tag}ridge2", [0, YE+H+.21, 0], .075, 2*Wd-.05, cl, axis="x", round=.2)]
+    e = sh27.ridge_end("end", Wd-.17, YE+H+.1, 0, c, cl, 1.0 if Wd < 3.5 else 1.15)
+    e["children"].append(box("join", [-.09, .52, 0], [.09, .14, .07], cl, round=.3))
+    tile += [grp(f"{tag}e1", [e]), turn(f"{tag}e2", [e], 180)]
+    x = Wd-.09
+    dz = [B*t for t in (.04, .3, .62, .98)]
+    d = [spl("desc", [(r4(x), r4(Y(z)+.08), r4(z), .095) for z in dz], c), spl("tip", [(r4(x), r4(YE+.1), r4(B*.98), .085), (r4(x), r4(YE+.26), r4(B*1.04), .055), (r4(x), r4(YE+.37), r4(B*1.02), .03)], cl)]
+    tile += [grp(f"{tag}df", d, mirror="x"), turn(f"{tag}db", [grp("m", d, mirror="x")], 180)]
+    return tile, wood
 
 @design("chinese/architecture/bridges/bridge_covered")
 def bridge_covered():
@@ -894,8 +924,8 @@ def bridge_covered():
     rail += seg("top_b", .86, .11, -W2+.03, -W2+.17, LAC, .2) + seg("low_b", .14, .08, -W2+.05, -W2+.15, LAC, .1) + seg("mid_b", .58, .07, -W2+.06, -W2+.14, LAC_D, .1)
     pil = []
     for s in (-1, 1):
-        for i in range(46):
-            x = -6.75+.3*i
+        for i in range(38):
+            x = -6.75+.365*i
             pil.append(box(f"bal{s}{i}", R([x, yd(x)+.46, s*(W2-.1)]), [.075, .82, .07], LAC if i % 3 else LAC_D))
     rail.append(grp("balusters", pil))
     XS = (-6.75, -4.7, -2.45, 0, 2.45, 4.7, 6.75)
@@ -921,17 +951,17 @@ def bridge_covered():
         k = [bx("block", 5.75, 7.45, 0, top, -1.85, 1.85, SG), bx("foot", 5.65, 7.55, 0, .3, -1.95, 1.95, SG_D, .1), bx("end", 6.95, 7.5, top-.05, yd(6.9)+.02, -1.85, 1.85, SG),
              bx("cap", 6.9, 7.55, yd(6.9)-.02, yd(6.9)+.13, -1.95, 1.95, SG_L, .15),
              grp("jt", [box("bed", [6.6, .7, 0], [2.4, .03, 4.2], SG_D, repeat=lin(1, 3, 1, 0, .36, 0)), box("hd", [6.4, .9, 0], [.03, 1.5, 4.2], SG_D, repeat=lin(2, 1, 1, .7, 0, 0)), box("hz", [6.6, .9, 0], [2.4, 1.5, .03], SG_D, repeat=lin(1, 1, 5, 0, 0, .74))], mode="seam", blend=.03),
-             box("batter", [5.55, 0, 0], [.8, 1.6, 5], SG, rotate=[0, 0, -26], mode="sub")]
+             ]
         stone.append(turn(f"abut{s}", k, 0 if s > 0 else 180))
     # ---- three roofs
     import sh24
     gl = (sh27.TILE, sh27.TILE_L, sh27.TILE_D)
     tile, wood = [], []
-    t, w, _ = sh27.gable_roof(2.85, 2.05, .95, 5.6, .28, gl, pitch=.3, r=.072)
+    t, w = mygable("m", 2.85, 2.05, .95, 5.6, gl, pitch=.3, r=.08)
     tile.append(grp("mid", t)); wood.append(grp("midw", w))
     xc = (MX+EX)/2+.22; a = math.degrees(math.atan2(YM-YE_, EX-MX))
     for s in (-1, 1):
-        t, w, q = sh27.gable_roof(2.4, 1.92, .85, 0, .26, gl, pitch=.3, r=.07)
+        t, w = mygable(f"e{s}", 2.4, 1.92, .85, 0, gl, pitch=.3, r=.08)
         ybase = yd(xc)+2.55
         tile.append(turnz(f"end{s}", [grp("g", t)], r4(-a*s), at=R([s*xc, ybase, 0]))); wood.append(turnz(f"endw{s}", [grp("g", w)], r4(-a*s), at=R([s*xc, ybase, 0])))
     about = ("Mass: a timber covered bridge 14 m long on two stone piers and two abutments: a deck flat in the middle and sloping to both ends on deep girders, railings with close balusters, red columns with bracket heads carrying beams, "
@@ -946,7 +976,7 @@ def bridge_covered():
 @design("chinese/architecture/buildings/teahouse")
 def teahouse():
     import sh27
-    from sh34 import lattice, door_leaves
+    from sh34 import door_leaves
     GRY = ("#55595a", "#6d7273", "#3d4142"); MAR, MAR_D, GRN, BLU, GOLD_ = "#d3d0c8", "#aeaaa0", "#3f7a62", "#2f5d63", "#c39a3c"
     F = .7
     stone = [bx("plinth", -6.3, 6.3, 0, F-.14, -4.1, 4.1, "#b3afa5", .02), bx("edge", -6.4, 6.4, F-.16, F, -4.2, 4.2, MAR, .12),
@@ -980,7 +1010,9 @@ def teahouse():
             k = [bx("frame", x0, x1, y0+sill-.1, y1-.25, zz-.02, zz+.07, LAC_D, .05), bx("glassdark", x0+.09, x1-.09, y0+sill, y1-.34, zz-1, zz+1, LAC_D, 0, mode="sub")]
             dk = [bx("dk", x0+.06, x1-.06, y0+sill-.02, y1-.32, zz-.005, zz+.012, "#2e1d18")]
             wood.append(turn(f"{tag}f{n}{i}", [grp("g", k)], yaw)); dark.append(turn(f"{tag}d{n}{i}", dk, yaw))
-            lat.append(turn(f"{tag}l{n}{i}", [lattice("lt", x0+.07, (x0+x1)/2-.02, y0+sill-.02, y1-.32, zz+.04, "#a8452f", 3, 5), lattice("rt", (x0+x1)/2+.02, x1-.07, y0+sill-.02, y1-.32, zz+.04, "#a8452f", 3, 5)], yaw))
+            a_, b_ = y0+sill-.02, y1-.32; w_ = x1-x0-.14; nv = max(3, round(w_/.24))
+            lat.append(turn(f"{tag}l{n}{i}", [box("v", R([(x0+x1)/2, (a_+b_)/2, zz+.04]), R([.045, b_-a_, .05]), "#a8452f", repeat=lin(nv-1, 1, 1, w_/nv, 0, 0)),
+                                              box("h", R([(x0+x1)/2, (a_+b_)/2, zz+.04]), R([w_, .045, .05]), "#a8452f", repeat=lin(1, 4, 1, 0, (b_-a_)/5, 0))], yaw))
             wood.append(turn(f"{tag}p{n}{i}", [grp("g", [bx("panel", x0, x1, y0+.14, y0+sill-.18, zz-.02, zz+.05, LAC_D, .1), bx("in", x0+.16, x1-.16, y0+.3, y0+sill-.34, zz+.02, zz+.2, LAC_D, .1, mode="sub")])], yaw))
         for i, (a, b) in enumerate(bays_x):
             if not (door and a < 0 < b): face("f", a, b, hz, 0, i)
@@ -1014,7 +1046,7 @@ def teahouse():
     tile += rroof("hi", 5.6, 3.65, 3.7, 1.75, 7.95, 8.9, .5, GRY)
     rw.append(grp("rafters_hi", [box("f", [0, 7.9, 3.1], [.11, .13, 1.0], LAC, repeat=lin(23, 1, 1, .42, 0, 0)), box("b", [0, 7.9, -3.1], [.11, .13, 1.0], LAC, repeat=lin(23, 1, 1, .42, 0, 0)),
                                   box("r", [5.0, 7.9, 0], [1.0, .13, .11], LAC, repeat=lin(1, 1, 13, 0, 0, .42)), box("l", [-5.0, 7.9, 0], [1.0, .13, .11], LAC, repeat=lin(1, 1, 13, 0, 0, .42))]))
-    t, w, q = sh27.gable_roof(3.75, 1.95, 1.3, 8.8, .12, GRY, pitch=.32, r=.075, OUT=.02)
+    t, w = mygable("top", 3.75, 1.95, 1.3, 8.8, GRY, pitch=.32, r=.085)
     tile.append(grp("top", t)); rw.append(grp("topw", w))
     wood.append(grp("gable_ends", [grp("g", [bx("g", 3.3, 3.55, 8.6, 10.1, -1.75, 1.75, LAC), box("c1", [3.4, 10.15, 1.3], [1, 1.5, 3], LAC, rotate=[36, 0, 0], mode="sub"), box("c2", [3.4, 10.15, -1.3], [1, 1.5, 3], LAC, rotate=[-36, 0, 0], mode="sub")])], mirror="x"))
     mats = {"Stone": M("marble", hollow=True), "Wood": M("lumber", finish=["lacquered"], hollow=True), "Wood_rail": M("lumber", finish=["lacquered"]), "Wood_dark": M("lumber"), "Wood_lattice": M("lumber", finish=["lacquered"]),
