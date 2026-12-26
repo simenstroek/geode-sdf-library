@@ -36,12 +36,11 @@ def around(n, kids, m, a0=0):
     return [grp(f"{n}{i}", kids, rotate=[0, r4(a0+360*i/m), 0]) for i in range(m)]
 
 # ================================================================ tiered lamp
-def petal_plan(n, Ro, h, c, y, k=8, off=0, tip=.30, **q):
-    """Flat outline of k/2 crossed pointed ovals: broad petals that run out into a narrow point."""
-    kids = []
-    for i in range(k//2):
-        for t, (a, b) in enumerate(((.56*(Ro*.90), Ro*.90), (tip*Ro, Ro))):
-            Rc = (a*a+b*b)/(2*a); kids.append(grp(f"p{i}{t}", [cyl("arc", R([a-Rc, 0, 0]), r4(Rc+off), h, c, **X)], rotate=[0, 360/k*i, 0], blend=0 if t == 0 else Ro*.06))
+def petal_plan(n, Ro, h, c, y, k=8, off=0, tip=.19, **q):
+    """Flat outline of k round lobes, each drawn out into a narrow pointed lip (k/2 crossed pointed ovals)."""
+    kids = [cyl("disc", [0, 0, 0], r4(Ro*.76+off), h, c), grp("lobes", [cyl("lobe", [0, 0, 0], r4(Ro*.285+off), h, c, repeat=rad(k, r4(Ro*.565)))], blend=.02*Ro)]
+    a, b = tip*Ro, Ro; Rc = (a*a+b*b)/(2*a)
+    kids += [grp(f"lip{i}", [cyl("arc", R([a-Rc, 0, 0]), r4(Rc+off), h, c, **X)], rotate=[0, 360/k*i, 0], blend=Ro*.09) for i in range(k//2)]
     return grp(n, kids, at=R([0, y, 0]), **q)
 def bird():
     """Cast peacock, 1.6 high in its own units, standing on y 0, looking along +z, the closed train swept up behind it."""
@@ -78,17 +77,16 @@ def lamp_tiers():
     b += knots(.318, .466, 0)+knots(.496, .638, 1)+[cyl("neck_ring", [0, .222, 0], .036, .016, E, round=.5), cyl("neck_ring2", [0, .240, 0], .027, .012, D, round=.5)]
     for t, (y, Ro, k) in enumerate(tiers):
         h = .024
-        dish = grp(f"Dish{t}", [petal_plan("plan", Ro, .10, C, 0, k), trn("under", smooth([(.02, -.034), (Ro*.30, -.032), (Ro*.62, -.019), (Ro*.88, -.004), (Ro*1.03, .010), (Ro*1.05, .016)], 4)+[(Ro*1.05, .022)], C, mode="intersect"),
-                                petal_plan("well", Ro, .06, G, .034, k, off=-.0075, mode="sub"), trn("line", [(Ro*.52, .0), (Ro*.52, .01)], D, mode="seam", blend=.0022)], at=[0, y, 0])
+        dish = grp(f"Dish{t}", [petal_plan("plan", Ro, .10, C, 0, k), trn("under", smooth([(.02, -.034), (Ro*.30, -.032), (Ro*.60, -.025), (Ro*.78, -.012), (Ro*.88, .003), (Ro*1.0, .011), (Ro*1.05, .014)], 4)+[(Ro*1.05, .022)], C, mode="intersect"),
+                                petal_plan("well", Ro, .06, G, .034, k, off=-.0070, mode="sub"), trn("line", [(Ro*.52, .0), (Ro*.52, .01)], D, mode="seam", blend=.0022)], at=[0, y, 0])
         b += [dish, trn(f"calyx{t}", [(.018, -.066), (.026, -.060), (.030, -.052), (.022, -.044), (.030, -.036), (.040, -.026), (.05, -.018)], C, y), ball(f"calyx_leaf{t}", R([0, y-.034, 0]), R([.026, .030, .018]), E, repeat=rad(8, r4(.040))),
               trn(f"boss{t}", [(.036, 0), (.034, .008), (.024, .014), (.020, .022), (.026, .028), (.022, .034), (.0135, .038)], E, y)]
-        # a bead under every valley of the rim
         for i in range(k):
-            a = 360/k*i; p, q = V(*at_(a, Ro*.70, y+.010)), V(*at_(a, Ro-.012, y+.021))
+            a = 360/k*i; p, q = V(*at_(a, Ro*.70, y+.0065)), V(*at_(a, Ro-.012, y+.0215))
             w += [rod(f"wick{t}{i}", p, q, .0042, "#e8ddc0", .6), ball(f"char{t}{i}", R(q), .0095, "#3a3026")]
             if t == 0: so[f"flame_{i+1}"] = sock("fire", q+V(0, .005, 0), .012)
     b += [trn("top", [(.0135, .69), (.018, .694), (.026, .700), (.026, .706), (.017, .711), (.015, .718), (.024, .728), (.027, .736), (.021, .745), (.017, .749), (.026, .754), (.036, .760), (.036, .766), (.026, .771), (0, .773)], C)]
-    b.append(grp("Peacock", bird(), at=[-.004, .768, 0], rotate=[0, 90, 0], size=.092, blend=0))
+    b.append(grp("Peacock", bird(), at=[-.004, .768, 0], rotate=[0, 90, 0], size=.100, blend=0))
     about = ("Cast brass, .9 m high, taken apart by screws in the stem. Mass: one turned spool base that rises in a cone, a stem of turned balls and rings, three shallow dishes that get smaller upwards. "
              "Each dish: a turned bowl clipped to an outline of eight pointed petals (four crossed pointed ovals), its well cut with the same outline a rim's width smaller, so every petal is a spout; a cotton wick lies in each. "
              "Added: a calyx of eight leaves under each dish, and on top a cast peacock with a crest, cut wings and its closed train swept up. Unlit; the eight flames of the lowest ring are sockets.")
