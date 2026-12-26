@@ -6,6 +6,9 @@ The user (25 Dec 2026): these are significantly lower in quality than the cultur
 
 **The list of 559 is finished (26 Dec 2026, 02:50).**
 
+**Since 26 Dec 2026 the split below no longer holds:** the 559 are done, and anyone may take the 88 types still left. They are listed in
+`_brief/WANTED.md`, which also says how to claim a batch.
+
 **Two runs side by side (user, 25 Dec 2026):** the first machine redoes the 559 types of sheets 1 to 9, `_brief/redo_first_559.txt`; another agent does the types of the newer sheets (10 and up). Keep to your own list.
 
 **The bar:** the best culture pieces, such as those in `fantasy`, `norse` and `korean`. Read `_brief/JUDGING.md` and `_brief/GUIDE.md`, then `_brief/EVERYDAY.md`, `_brief/TAGS.md` and `_brief/CONSTRUCTION.md`.
