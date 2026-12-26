@@ -202,14 +202,14 @@ def churros_chocolate():
     inn = [(2.0, .75), (2.95, 1.4), (3.50, 2.4), (3.70, 3.5), (3.50, 4.7), (3.06, 5.7), (2.88, 6.5), (3.00, 7.5), (3.42, 8.5), (3.75, 9.1)]
     cup = [grp("Cup", [turn("pot", prof, CLAY), spl("handle", [(-2.35, 7.2, 1.8, .60), (-3.9, 7.75, 3.0, .60), (-4.9, 6.6, 3.75, .56), (-4.75, 4.6, 3.65, .54), (-3.3, 2.9, 2.55, .66)], CLAY, .35), turn("well", inn, CLAYD, mode="sub"),
                        cyl("line1", [0, 5.35, 0], 4.2, .16, CLAYD, mode="seam", blend=.10), cyl("line2", [0, 2.0, 0], 5, .16, CLAYD, mode="seam", blend=.10), cyl("foot", [0, 0, 0], 1.8, .5, CLAYD, mode="sub", round=.1)], at=P(mx, 0, mz))]
-    glaze = [grp("Glaze", [turn("band", [(4.05-.0, 7.95), (3.75, 7.96), (3.86, 8.5), (4.10, 8.98), (4.02, 9.12), (3.75, 9.13)] if False else [(3.64, 7.9), (3.86, 8.5), (4.08, 9.0), (3.98, 9.12)], CREAM), turn("bore", [(2.98, 7.5), (3.36, 8.5), (3.69, 9.2)], CREAM, mode="sub")], at=P(mx, 0, mz)),
+    glaze = [grp("Glaze", [turn("band", [(3.64, 7.9), (3.86, 8.5), (4.08, 9.0), (3.98, 9.12)], CREAM), turn("bore", [(2.98, 7.5), (3.36, 8.5), (3.69, 9.2)], CREAM, mode="sub")], at=P(mx, 0, mz)),
              grp("Dots", [S("sphere", "petal", [0, 0, 0], [.62, 1.15, .40], CREAM, repeat=rad(16, 4.02))], at=P(mx, 3.65, mz))]
     d, g = churro("dip", [(mx-1.6, 1.9, mz+.9), (mx+.8, 6.2, mz-.7), (mx+2.55, 9.9, mz-1.6), (mx+4.5, 15.2, mz-2.5)], 31, R0, up=40); D += d; G += g
     u = lambda n, s: [grp(n, s, size=.01)]
     about = ("Churros in a paper bag with a clay cup, life size (churros 19 cm long, 2.2 thick). Mass: every churro is a star section, eight ridges run along a core with a slow twist and torn blunt ends; the sugar is a rough crust on their crests. The bag is a pillowed sleeve with a real bore, a pinked mouth and a folded end; the cup is a turned pot with a well. "
              "Repeats: teeth of the mouth, stripes, petals round the belly. Two rows, three and two, lie in the bag; a sixth churro stands in the cup. The chocolate is a socket.")
     lm = {"Churro": mat("dough"), "Sugar": mat("sugar"), "Paper": mat("paper"), "Paper_print": mat("paper", "printed"), "Clay": mat("terracotta"), "Clay_glaze": mat("ceramic", "glazed")}
-    return about, tags("churros", ["churro", "fried dough", "street food", "hot chocolate", "sweet snack", "dessert"], "surface", lm, setting=["market", "festival"], sockets={"chocolate": sock("liquid", (mx*.01, .072, mz*.01), .060)}), \
+    return about, tags("churros", ["churro", "fried dough", "street food", "hot chocolate", "sweet snack", "dessert"], "surface", lm, setting=["market", "festival"], sockets={"chocolate": sock("hot_chocolate", (mx*.01, .072, mz*.01), .060)}), \
         [L("Churro", u("Churros", D), .75), L("Sugar", u("Sugar_crust", G), .55), L("Paper", u("Paper_bag", bag), .9), L("Paper_print", u("Print", stripes), .9), L("Clay", u("Clay_cup", cup), .75), L("Clay_glaze", u("Glazing", glaze), .3)]
 
 
@@ -232,10 +232,9 @@ def coin(n, x, y, z, r, tilt=(0, 0, 0)):
     return grp(n, [cyl("disc", [0, 0, 0], r, .34, AU, round=.25), cyl("dish", [0, .17, 0], r*.78, .12, AUD, mode="sub", round=.2), S("sphere", "boss", [0, .10, 0], P(r*.95, .24, r*.45), AUL, rotate=[0, 35, 0])], at=P(x, y, z), rotate=list(tilt))
 def armlet(n, at, rot_, R_, r, style, gap=34):
     b = [spl("hoop", [(R_*cs(a), 0, R_*sn(a), r*(1 if style else .86)) for a in np.linspace(gap/2, 360-gap/2, 22)], AU)]
-    if style == 1: b += [grp("ribs", [box("rib", [0, 0, 0], [.22, 5, 5], AUD, mode="add")], at=[0, 0, 0])] if False else []
     ends = []
     for s in (1, -1):
-        a = s*gap/2; ends.append(grp(f"end{s}", [turn("bulb", [(r*.95, -.7), (r*1.15, -.35), (r*1.75, .15), (r*1.80, .5), (r*1.35, .85), (0, .95)], AUL), cyl("collar", [0, -.72, 0], r*1.28, .28, AUD, round=.4)], at=P(R_*cs(a), 0, R_*sn(a)), rotate=[90*s*-1, 0, 0] if False else aim((s*sn(a)*s, 0, -s*cs(a)), (0, 1, 0))))
+        a = s*gap/2; ends.append(grp(f"end{s}", [turn("bulb", [(r*.95, -.7), (r*1.15, -.35), (r*1.75, .15), (r*1.80, .5), (r*1.35, .85), (0, .95)], AUL), cyl("collar", [0, -.72, 0], r*1.28, .28, AUD, round=.4)], at=P(R_*cs(a), 0, R_*sn(a)), rotate=aim((s*sn(a)*s, 0, -s*cs(a)), (0, 1, 0))))
     if style == 1: b.append(grp("rings", [cyl("ring", [0, 0, 0], r*1.22, .34, AUD, axis="z", round=.3, repeat=rad(12, R_, "z"))], at=[0, 0, 0]))
     return grp(n, b+ends, at=P(*at), rotate=list(rot_))
 
@@ -254,7 +253,7 @@ def cup_hoard_gold():
     F = C+d*13.4; F[1] = 7.0; E = C+d*26.; E[1] = 5.7; dc = unit_(E-F); l = 11.6
     cp = [turn("cup", [(2.5, 0), (2.9, .3), (2.5, .9), (3.3, 1.7), (4.6, 3.4), (5.0, 5.2), (4.6, 7.0), (4.3, 8.2), (4.7, 10.0), (5.4, 11.6)], AU),
           grp("bands", [cyl("rib", [0, 0, 0], 5.32, .42, AUL, round=.7, repeat=lin(1, 3, 1, 0, 1.05))], at=[0, 5.1, 0]), cyl("lipband", [0, 11.3, 0], 5.62, .6, AUL, round=.6), turn("well", [(1.8, 1.6), (4.0, 3.5), (4.4, 5.2), (4.0, 7.0), (3.7, 8.2), (4.1, 10.0), (4.9, 11.8)], AUD, mode="sub"),
-          grp("strap", [spl("handle", [(0, 10.6, 4.9, .52), (0, 10.9, 6.9, .52), (0, 8.4, 7.9, .50), (0, 5.4, 7.0, .50), (0, 3.6, 4.5, .55)], AU, mirror=None) if False else spl("handle", [(0, 10.6, 4.9, .55), (0, 10.9, 6.9, .55), (0, 8.4, 7.9, .52), (0, 5.4, 7.0, .52), (0, 3.6, 4.5, .58)], AU)], size=1)]
+          grp("strap", [spl("handle", [(0, 10.6, 4.9, .55), (0, 10.9, 6.9, .55), (0, 8.4, 7.9, .52), (0, 5.4, 7.0, .52), (0, 3.6, 4.5, .58)], AU)], size=1)]
     cup = [grp("Cup", cp, at=P(*F), rotate=aim(dc, (-.5, 1, .4)))]
     # ---- torc, leaning on the belly of the pot with both terminals on the ground
     Rt = 9.2; th = [*twist("strand", Rt, 1.28, -48, 228, 9, AU, k=2)]
@@ -352,7 +351,7 @@ def blob(n, x, y, h, size, c, turn_=0, sg=1, **k):
 def god(kind):
     """Bust in high relief, symmetric in x. kind: 0 bearded, 1 goddess, 2 antlered, 3 moustached."""
     s_, g = [], []; f = kind == 1
-    s_ += [blob("chest", 0, -.74, -.02, (1.75, .78, .56), AG), blob("neck", 0, -.36, .05, (.42, .40, .40), AG, blend=.05), blob("scalp", 0, .28, .0, (.88, .84, .50), AGD), blob("face", 0, .12, .10, ((.62 if f else .68), .92, .66), AGL, blend=.03), blob("jaw", 0, -.14, .16, ((.36 if f else .46), .34, .44), AGL, blend=.06)]
+    s_ += [blob("chest", 0, -.60, -.02, (1.75, .66, .56), AG), blob("neck", 0, -.36, .05, (.42, .40, .40), AG, blend=.05), blob("scalp", 0, .28, .0, (.88, .84, .50), AGD), blob("face", 0, .12, .10, ((.62 if f else .68), .92, .66), AGL, blend=.03), blob("jaw", 0, -.14, .16, ((.36 if f else .46), .34, .44), AGL, blend=.06)]
     s_ += [st("brow", [(.02, .24, .42, .035), (.13, .315, .42, .040), (.28, .23, .29, .034)], AGL, blend=.02, **MX), st("nose", [(0, .27, .40, .040), (0, .10, .47, .050), (0, .00, .50, .070)], AGL, blend=.03), blob("eye", .155, .165, .36, (.20, .115, .12), AG, 6, **MX), blob("pupil", .155, .165, .425, (.055, .055, .08), AGD, mode="sub", **MX),
            st("mouth", [(0, -.145, .44, .022), (.10, -.150, .41, .020)], AGD, mode="sub", **MX)]
     if f: s_ += [st("lip", [(0, -.185, .42, .035), (.08, -.170, .395, .022)], AGL, blend=.015, **MX)]
@@ -368,9 +367,9 @@ def god(kind):
     # torc
     y = -.52; g += [st("torc", [(.09, y-.11, .33, .052), (.24, y-.05, .30, .050), (.36, y+.07, .20, .048), (.38, y+.18, .08, .042)], GT, **MX), blob("torc_end", .075, y-.115, .345, (.13, .15, .15), GT, **MX)]
     # arms and what they hold
-    if kind == 1: s_ += [st("arm", [(.78, -.66, .10, .150), (.72, -.86, .20, .130), (.42, -.80, .33, .105), (.16, -.76, .38, .085)], AG, blend=.04, **MX), blob("fist", .12, -.76, .40, (.20, .17, .16), AGL, 0, blend=.02, **MX), st("sleeve", [(.60, -.98, .27, .030), (.545, -.72, .31, .030)], AGL, **MX)]
+    if kind == 1: s_ += [st("arm", [(.78, -.66, .10, .150), (.72, -.86, .20, .130), (.42, -.80, .33, .105), (.16, -.76, .38, .085)], AG, blend=.04, **MX), blob("fist", .12, -.76, .40, (.20, .17, .16), AGL, 0, blend=.02, **MX)]
     else: s_ += [st("arm", [(.74, -.62, .10, .150), (.98, -.56, .12, .125), (1.02, -.26, .14, .100), (.95, -.02, .16, .080)], AG, blend=.04, **MX), blob("fist", .94, .08, .18, (.24, .22, .22), AGL, blend=.02, **MX), st("fingers", [(.85, .10, .285, .012), (1.03, .10, .275, .012)], AGD, mode="sub", **MX), st("cuff", [(.88, -.12, .24, .028), (.98, -.13, .27, .028), (1.09, -.12, .22, .028)], AGL, **MX)]
-    if kind == 0: g += [grp("wheel", [spl("felly", [(.17*cs(a), .17*sn(a), 0, .034) for a in range(0, 361, 30)], GT), box("spoke", [0, 0, 0], [.32, .045, .05], GT), box("spoke2", [0, 0, 0], [.045, .32, .05], GT), ball("hub", [0, 0, 0], [.10, .10, .12], GT)], at=P(*on_wall(.95, .42, .13)), rotate=[-6.5, 15.8, 0], **MX) if False else st("wheel", [(.95+.18*cs(a), .40+.18*sn(a), .10, .036) for a in range(0, 361, 30)], GT, **MX), st("spoke", [(.77, .40, .10, .026), (1.13, .40, .10, .026)], GT, **MX), st("spoke2", [(.95, .22, .10, .026), (.95, .58, .10, .026)], GT, **MX), blob("hub", .95, .40, .11, (.12, .12, .13), GT, **MX)]
+    if kind == 0: g += [st("wheel", [(.95+.18*cs(a), .40+.18*sn(a), .10, .036) for a in range(0, 361, 30)], GT, **MX), st("spoke", [(.77, .40, .10, .026), (1.13, .40, .10, .026)], GT, **MX), st("spoke2", [(.95, .22, .10, .026), (.95, .58, .10, .026)], GT, **MX), blob("hub", .95, .40, .11, (.12, .12, .13), GT, **MX)]
     if kind == 2: g += [st("antler", [(.20, .56, .16, .060), (.40, .66, .13, .056), (.72, .66, .10, .050), (1.02, .84, .08, .030)], GT, **MX), st("tine1", [(.42, .66, .13, .045), (.46, .86, .09, .024)], GT, **MX), st("tine2", [(.68, .66, .10, .045), (.75, .86, .08, .024)], GT, **MX), st("tine3", [(.62, .66, .10, .042), (.72, .46, .10, .024)], GT, **MX)]
     if kind == 3: s_ += [st("branch", [(.97, .10, .12, .034), (.95, .40, .08, .032), (.86, .78, .06, .026)], AGL, **MX)]; g += [blob(f"leaf{i}", x, y, .08, (.11, .24, .10), GT, a, **MX) for i, (x, y, a) in enumerate(((1.07, .40, -38), (.82, .44, 42), (1.00, .64, -32), (.74, .68, 48), (.83, .84, 8)))]
     return s_, g
@@ -378,7 +377,7 @@ def beast(kind, sg=1):
     """A beast in profile, walking to +x (sg -1: to -x). kind: bull, stag, boar, hound."""
     A, B = [], []; q = lambda n, pts, c=AG, **k: A.append(st(n, pts, c, sg, **k))
     J = dict(bull=((-.72, .12, .36), (-.15, .06, .34), (.38, .16, .42), (.72, .36, .29), (.80, .34, .21), (1.05, .04, .125)), stag=((-.68, .06, .30), (-.15, .02, .26), (.34, .10, .32), (.62, .42, .17), (.70, .52, .15), (.98, .38, .075)),
-             boar=((-.70, .04, .32), (-.15, .10, .36), (.32, .14, .42), (.62, .06, .32), (.70, .02, .25), (1.10, -.20, .095)), hound=((-.70, .04, .25), (-.15, .00, .21), (.34, .08, .29), (.62, .32, .18), (.68, .36, .17), (1.02, .22, .075)))[kind]
+             boar=((-.70, .04, .32), (-.15, .10, .36), (.32, .14, .42), (.62, .06, .32), (.70, .02, .25), (1.10, -.20, .095)), hound=((-.70, .04, .25), (-.15, .00, .21), (.34, .08, .29), (.62, .32, .18), (.68, .36, .165), (1.10, .20, .062)))[kind]
     q("body", [(x, y, -.05 if kind != "hound" else 0, r) for x, y, r in J[:4]]); q("head", [(x, y, .10, r) for x, y, r in J[4:]], AGL, blend=.05)
     t = dict(bull=.12, stag=.085, boar=.10, hound=.085)[kind]; e = -.86; by = J[1][1]-J[1][2]
     lift = .30 if kind in ("stag", "hound") else .12
@@ -387,20 +386,18 @@ def beast(kind, sg=1):
     hx, hy, hr = J[4]; mx, my, mr = J[5]; ex, ey = hx+(mx-hx)*.32, hy+(my-hy)*.32+hr*.25
     A += [blob("eye", ex, ey, .10+hr*.72, (.10, .085, .10), AGL, 0, sg), blob("pupil", ex, ey, .10+hr*.72+.05, (.035, .035, .06), AGD, 0, sg, mode="sub"), st("mouth", [(mx+mr*.9, my-mr*.35, .15, .014), (mx-mr*.4, my-mr*.30, .10+mr, .014), (mx-mr*2, my-mr*.2, .10+mr*1.1, .012)], AGD, sg, mode="sub")]
     A.append(blob("ear", hx-hr*.55, hy+hr*1.0, .14, (.13, .26, .10), AG, 38 if kind != "bull" else 75, sg))
-    # spiral joints and mane cuts
-    for i, (x, y, r) in enumerate(((.38, .08, .15), (-.66, .06, .14))): A.append(st(f"curl{i}", [(x+r*(1-t_/16)*cs(t_*36), y+r*(1-t_/16)*sn(t_*36), J[2 if i == 0 else 0][2]-.058, .026) for t_ in range(14)], AGD, sg, mode="sub"))
+    # mane cuts
     for i in range(3): u = .15+.3*i; x, y, r = [a+(b-a)*u for a, b in zip(J[2], J[3])]; A.append(st(f"mane{i}", [(x-.10, y+r*.85, r*.42-.05, .020), (x+.02, y+r*.35, r*.90-.055, .028), (x+.05, y-r*.25, r*.95-.055, .020)], AGD, sg, mode="sub"))
     if kind == "bull": B += [st("horn", [(.76, .54, .16, .070), (.96, .66, .16, .060), (1.02, .84, .14, .030)], GT, sg), st("horn2", [(.66, .56, .06, .060), (.60, .74, .06, .050), (.70, .90, .06, .026)], GT, sg)]; q("tail", [(-1.02, .28, .02, .050), (-1.16, .52, .04, .042), (-1.02, .76, .05, .042), (-.84, .74, .06, .085)], blend=.02); q("dewlap", [(.70, .06, .04, .09), (.56, -.24, .03, .07)], blend=.05)
     if kind == "stag": B += [st("beam", [(.62, .62, .12, .046), (.42, .74, .10, .044), (.10, .72, .08, .040), (-.14, .86, .06, .022)], GT, sg), *[st(f"tine{i}", [(x, .73, .09, .036), (x+.06, .91, .06, .020)], GT, sg) for i, x in enumerate((.42, .16))], st("brow_tine", [(.66, .62, .14, .040), (.86, .80, .12, .020)], GT, sg)]; q("scut", [(-.96, .20, .02, .070), (-1.08, .10, .03, .045)], blend=.03)
     if kind == "boar": B += [st("tusk", [(.96, -.18, .22, .034), (1.06, -.06, .23, .030), (1.02, .06, .20, .014)], GT, sg)]; A += [st(f"bristle{i}", [(x, y, .06, .055), (x-.09, y+.22, .04, .022)], AGL, sg) for i, (x, y) in enumerate(((.52, .36), (.34, .50), (.14, .48), (-.06, .42), (-.27, .38), (-.48, .32)))]; q("tail", [(-1.00, .14, .02, .045), (-1.16, .24, .03, .036), (-1.12, .38, .03, .034), (-1.02, .32, .03, .022)], blend=.02)
-    if kind == "hound": B += [st("collar", [(.50, .42, .03, .040), (.55, .30, .21, .042), (.62, .13, .12, .040)], GT, sg)]; q("tail", [(-.92, .10, .02, .060), (-1.12, .30, .03, .046), (-1.08, .56, .03, .040), (-.90, .62, .03, .026)], blend=.02)
-    if kind != "hound": pass
+    if kind == "hound": B += [st("collar", [(.40, .42, .06, .040), (.49, .28, .23, .044), (.58, .08, .15, .040)], GT, sg)]; q("tail", [(-.92, .10, .02, .060), (-1.12, .30, .03, .046), (-1.08, .56, .03, .040), (-.90, .62, .03, .026)], blend=.02)
     return A, B
 
 @design("celtic/props/statues/cauldron_gundestrup")
 def cauldron_gundestrup():
-    out = [(0, 0), (1.0, .02), (1.7, .22), (2.45, .75), (3.0, 1.38), (3.28, 1.85), (3.38, 2.15), (3.48, 3.1), (3.60, 4.10)]
-    inn = [(0, .22), (.95, .24), (1.60, .42), (2.32, .92), (2.85, 1.50), (3.10, 1.92), (3.20, 2.18), (3.30, 3.1), (3.43, 4.10), (3.46, 4.5)]
+    out = [(0, 0), (.90, .01), (1.25, .07), (1.7, .20), (2.2, .41), (2.7, .73), (3.05, 1.07), (3.25, 1.41), (3.35, 1.78), (3.38, 2.15), (3.48, 3.1), (3.60, 4.10)]
+    inn = [(0, .22), (.9, .24), (1.5, .38), (2.1, .62), (2.58, .94), (2.90, 1.26), (3.10, 1.62), (3.20, 2.1), (3.30, 3.1), (3.43, 4.10), (3.46, 4.5)]
     ves = [grp("Vessel", [turn("shell", out, AG), turn("ground", [(wall_r(2.0)+.015, 2.0), (wall_r(3.0)+.015, 3.0), (wall_r(4.0)+.015, 4.0)], AGD)])]
     band_ = lambda n, y, h, t, c, **k: grp(n, [cyl("b", [0, y, 0], wall_r(y)+t, h, c, round=.5), cyl("v", [0, y, 0], wall_r(y)-.10, h+.4, AGD, mode="sub")], **k)
     ves += [band_("belt", 2.03, .13, .10, AGL), band_("top_band", 3.98, .13, .08, AGL), grp("Rim", [spl("tube", [(3.55*sn(a), 4.14, 3.55*cs(a), .135) for a in range(0, 361, 15)], AGL)]),
@@ -417,10 +414,64 @@ def cauldron_gundestrup():
     ves += [grp("Inner", [grp("scroll", [spl("s", [zi(*q, 0, .080) for q in sc[::-1]]+[zi(-.28, 3.44, 0, .085), zi(0, 3.07, 0, .10), zi(.28, 2.70, 0, .085)]+[zi(-x, 6.14-y, 0, .080) for x, y in sc], AGL), ball("boss1", P(*zi(-.12, 2.68)[:3]), [.30, .30, .20], AGL), ball("boss2", P(*zi(.12, 3.46)[:3]), [.30, .30, .20], AGL)], repeat=rad(8, 0))], rotate=[0, 22.5, 0]),
             grp("Whirl", [grp("arm", [spl("curl", [(0, .27, 0, .10), (.35, .27, .10, .10), (.62, .28, .42, .095), (.55, .30, .78, .085), (.22, .33, .92, .075), (.02, .31, .70, .065), (.18, .29, .56, .055)], AGL)], repeat=rad(3, 0)), ball("hub", [0, .26, 0], [.42, .26, .42], AGL)])]
     u = lambda n, s: [grp(n, s, size=.1)]
-    about = ("Silver relief cauldron, .73 m across the rim. Mass: one turned shell, a round bowl under an upright wall, really hollow. Eight panels between riveted straps stand round the wall: four busts of gods in high relief, each modelled as one half and mirrored (one with wheels, a goddess with plaits, one with antlers, one with leafy boughs), and between them four beasts in profile (bull, boar, hound, stag) with cut spirals on their joints. Own design. "
+    about = ("Silver relief cauldron, .73 m across the rim. Mass: one turned shell, a round bowl under an upright wall, really hollow. Eight panels between riveted straps stand round the wall: four busts of gods in high relief, each modelled as one half and mirrored (one with wheels, a goddess with plaits, one with antlers, one with leafy boughs), and between them four beasts in profile (bull, boar, hound, stag) with cut manes. Own design. "
              "Repeats: straps, beads, inner scrolls, the whirl of three on the floor. Joints: beaded belt, tube rim. Torcs, horns and antlers are gilded.")
     lm = {"Silver": mat("silver"), "Silver_gilt": mat("silver", "gilded")}
     return about, tags("cauldron", ["silver cauldron", "ritual cauldron", "gundestrup cauldron", "celtic cauldron", "relief bowl", "treasure"], "ground", lm, setting=["shrine", "tomb"], sockets={"brew": sock("potion", (0, .335, 0), .64)}), [L("Silver", u("Cauldron", ves), .35, 1), L("Silver_gilt", u("Gilding", gilt), .3, 1)]
+
+
+# ================================================================= stone warrior
+WS, WD, WL = "#989282", "#6b6659", "#aaa493"
+@design("celtic/props/statues/statue_warrior_stone")
+def statue_warrior_stone():
+    from people import SDF, Coat, lens
+    # ---- the pillar: body, skirt, legs and the slab behind them are one stone
+    body = [box("trunk", [0, 1.07, 0], [.56, .74, .37], WS, round=.8), spl("shoulders", [(0, 1.40, -.01, .165), (.20, 1.365, -.01, .150), (.275, 1.30, 0, .115)], WS, .07, **MX), box("skirt", [0, .665, .005], [.60, .46, .43], WS, round=.55, blend=.05)]
+    legs = [box("backing", [0, .36, -.07], [.46, .42, .25], WS, round=.3), spl("leg", [(.135, .52, .02, .105), (.138, .40, .045, .100), (.130, .27, .02, .078)], WS, .02, **MX), ball("foot", [.140, .250, .130], [.150, .115, .310], WS, blend=.02, **MX),
+            spl("shoe_line", [(.075, .268, .20, .010), (.14, .306, .165, .010), (.205, .268, .20, .010)], WD, mode="sub", **MX), spl("shin_band", [(.045, .40, .100, .014), (.09, .392, .138, .014), (.14, .388, .148, .014), (.19, .392, .134, .014), (.225, .40, .095, .014)], WL, **MX), spl("shin_band2", [(.055, .335, .070, .014), (.09, .328, .112, .014), (.14, .324, .126, .014), (.19, .328, .112, .014), (.215, .335, .075, .014)], WL, **MX)]
+    cloak = [box("cloak", [0, .90, -.150], [.665, 1.16, .20], WS, round=.75, blend=.03), box("hem_cut", [0, .30, -.2], [1, .14, .3], WS, mode="sub", rotate=[0, 0, 2])]
+    C = Coat(body); A = []; body.append(spl("upper", [(.292, 1.335, .0, .098), (.346, 1.18, .015, .092), (.350, 1.045, .055, .080)], WS, .045, **MX))
+    for i, (a, w) in enumerate(((13, .020), (27, .024), (42, .020), (58, .026))): A.append(C.lay(f"pleat{i}", [(a*.92, .84), (a, .66), (a*1.05, .47)], [w*.55, w, w*1.15], WD, lift=.004, mode="sub", **MX))
+    A += [grp("belt", [box("o", [0, 1.0, .002], [.592, .74, .402], WL, round=.8), box("slab", [0, .885, 0], [2, .072, 2], WL, mode="intersect")]), grp("hem", [box("o", [0, .665, .005], [.622, .60, .452], WL, round=.55), box("slab", [0, .478, 0], [2, .046, 2], WL, mode="intersect")])]
+    for i, x in enumerate((.05, .145, .235)): A.append(spl(f"fold{i}", [(x*.75, 1.36, -.262, .010), (x*.9, 1.05, -.254, .018), (x*1.05, .70, -.252, .024), (x*1.12, .34, -.250, .030)], WD, mode="sub", **MX))
+    A += [spl("cloak_edge", [(.03, 1.525, -.11, .040), (.13, 1.505, .00, .040), (.200, 1.455, .092, .038), (.238, 1.36, .140, .034), (.262, 1.24, .152, .030), (.285, 1.12, .125, .026)], WL, .010, **MX), cyl("brooch", [-.205, 1.425, .135], .058, .05, WL, axis="z", round=.3), cyl("brooch_in", [-.205, 1.425, .162], .036, .03, WD, axis="z", mode="sub"), ball("brooch_boss", [-.205, 1.425, .150], .036, WL)]
+    # sword, point down, below the arms
+    zs = .222; sw = [grp("blade", [box("flat", [0, .655, 0], [.098, .72, .050], WL), box("edge", [.049, .655, .025], [.040, .80, .040], WL, rotate=[0, 45, 0], mode="sub", **MX), box("point", [.075, .275, 0], [.10, .22, .2], WL, rotate=[0, 0, -24], mode="sub", **MX), box("fuller", [0, .70, .027], [.020, .52, .018], WD, mode="sub")], at=[0, 0, zs+.012]),
+          spl("guard", [(0, 1.015, zs+.03, .034), (.055, 1.005, zs+.03, .030), (.092, .965, zs+.03, .026)], WL, .01, **MX), ball("guard_end", [.095, .955, zs+.03], .066, WL, **MX), rod("grip", (0, 1.0, zs+.02), (0, 1.36, zs+.0), .030, WL),
+          spl("pommel", [(0, 1.345, zs+.012, .034), (.045, 1.358, zs+.012, .029), (.082, 1.400, zs+.010, .024)], WL, .01, **MX), ball("pommel_end", [.086, 1.412, zs+.010], .060, WL, **MX), ball("pommel_head", [0, 1.395, zs+.012], [.066, .075, .062], WL)]
+    # arms: the left lies below, the right across it, hands flat on the chest
+    def arm(sg, dz, dy):
+        X = lambda *p: (sg*p[0], *p[1:]); c = WS
+        up = [spl("fore", [X(.350, 1.045, .055, .082), X(.245, 1.062+dy*.3, .185+dz*.5, .070), X(.06, 1.120+dy*.8, .270+dz, .058), X(-.035, 1.150+dy, .272+dz, .050)], c, .03),
+              ball("palm", P(*X(-.095, 1.168+dy, .262+dz)), [.150, .108, .068], c, rotate=[0, sg*-14, sg*-17], blend=.02)]
+        for i in range(4): y = 1.198+dy-.027*i; up.append(spl(f"finger{i}", [X(-.095, y-.002, .272+dz, .0165), X(-.172, y+.018, .264+dz, .0155), X(-.222-.012*(i in (1, 2)), y+.032, .234+dz, .0135)], c, .010))
+        up.append(spl("thumb", [X(-.060, 1.198+dy, .285+dz, .018), X(-.090, 1.238+dy, .276+dz, .0165), X(-.128, 1.262+dy, .258+dz, .0140)], c, .008))
+        q0, q1 = np.array(X(.06, 1.120+dy*.8, .270+dz)), np.array(X(-.035, 1.150+dy, .272+dz)); t = unit_(q1-q0); e = np.array([0, 0, 1.]); e = unit_(e-t*(e@t)); g = np.cross(t, e); m = q0+(q1-q0)*.35
+        up.append(spl("cuff", [(*(m+(e*cs(a)+g*sn(a))*.058), .0135) for a in range(0, 361, 30)], WL)); up.append(spl("armring", [(sg*(.349+.097*sn(a)), 1.205, .010+.097*cs(a), .016) for a in range(0, 361, 30)], WL))
+        return grp("Arm_"+("left" if sg > 0 else "right"), up)
+    arms = [arm(1, .0, .055), arm(-1, .052, -.012)]
+    # ---- head: a big calm face, hair combed back in heavy locks, long moustache
+    y0 = 1.555; H = .46; W = lambda x, y, z: (x*H, y0+y*H, z*H)
+    m = [ball("cranium", P(*W(0, .66, -.05)), P(.66*H, .70*H, .78*H), WS), ball("face", P(*W(0, .44, .08)), P(.58*H, .86*H, .62*H), WS, blend=.03), ball("jaw", P(*W(0, .17, .12)), P(.46*H, .32*H, .46*H), WS, blend=.03), ball("chin", P(*W(0, .06, .27)), P(.20*H, .13*H, .15*H), WS, blend=.02), rod("neck", W(0, -.35, -.06), W(0, .25, -.05), .100, WS, blend=.03)]
+    G = SDF(m); z = lambda x, y: float(G.hits([[x*H, y0+y*H, 1.5]], [[0, 0, -1]])[0][0, 2])/H
+    fc = [spl("brow", [(*W(.02, .575, z(.02, .575)-.01), .013), (*W(.12, .612, z(.12, .612)-.005), .017), (*W(.22, .590, z(.22, .59)-.012), .015), (*W(.275, .530, z(.275, .53)-.02), .011)], WS, .008, **MX),
+          spl("nose", [(*W(0, .60, z(0, .60)-.03), .015), (*W(0, .47, z(0, .47)+.025), .017), (*W(0, .355, z(0, .355)+.060), .024)], WS, .010), ball("wing", P(*W(.048, .335, z(0, .335)+.025)), P(.075*H, .070*H, .10*H), WS, blend=.006, **MX),
+          grp("eye", [lens("lid", [0, 0, 0], .052, .026, .034, WL), lens("opening", [0, 0, .014], .042, .017, .030, WD, mode="sub"), ball("ball", [0, 0, -.004], [.062, .034, .036], WL), ball("pupil", [0, 0, .016], [.014, .016, .012], WD, mode="sub")], at=P(*W(.142, .492, z(.142, .492)+.006)), rotate=[0, 17, -3], blend=.004, **MX),
+          spl("mouth", [(*W(-.10, .182, z(.10, .182)+.002), .0085), (*W(0, .188, z(0, .188)+.004), .0095), (*W(.10, .182, z(.10, .182)+.002), .0085)], WD, mode="sub"), spl("lower_lip", [(*W(-.07, .150, z(.07, .15)-.008), .009), (*W(0, .145, z(0, .145)-.006), .012), (*W(.07, .150, z(.07, .15)-.008), .009)], WS, .006),
+          spl("moustache", [(*W(.012, .268, z(.012, .268)+.012), .017), (*W(.10, .240, z(.10, .24)+.012), .021), (*W(.20, .165, z(.2, .165)+.014), .018), (*W(.265, .060, .235), .014), (*W(.330, .035, .19), .011), (*W(.345, .095, .185), .010)], WL, **MX),
+          grp("ear", [ball("shell", [0, 0, 0], [.036, .100, .064], WS), ball("bowl", [.016, .004, .004], [.022, .058, .036], WD, mode="sub")], at=P(*W(.318, .43, -.02)), rotate=[0, -20, -5], **MX)]
+    for i, (x, y, zz, xt, yt) in enumerate(((.05, .80, .30, .055, .16), (.155, .775, .275, .16, .12), (.25, .71, .20, .26, .10), (.31, .60, .10, .33, .08))):
+        top = 1.045-.075*i-.03*(i == 3); fc.append(spl(f"lock{i}", [(*W(x*.95, y-.03, zz), .021), (*W(x*1.05, y+.10+(top-y-.10)*.4, zz-.06), .031), (*W(x*1.18, top, -.10), .036), (*W((x+xt)*.6, top-.10, -.33+.05*i), .037), (*W(xt*1.12, .68-.03*i, -.46+.075*i), .036), (*W(xt*1.0, .34, -.45+.06*i), .032), (*W(xt*.92, yt-.05, -.40+.05*i), .020)], (WS, WL)[i % 2], .004, **MX))
+    fc.append(ball("crown", P(*W(0, .70, -.10)), P(.70*H, .74*H, .80*H), WS))
+    # torc: a heavy twisted cable with ball ends
+    tq = grp("Torc", [*twist("cable", .172, .030, 111, 429, 9, WL, off=.62, m=60), *[ball(f"end{s}", P(.172*cs(90+s*17), .172*sn(90+s*17), 0), .078, WL) for s in (1, -1)], *[ball(f"collar{s}", P(.172*cs(90+s*27), .172*sn(90+s*27), 0), .060, WL) for s in (1, -1)]], at=[0, 1.522, -.005], rotate=[108, 0, 0])
+    # ---- rough plinth in one with the figure; a few old knocks
+    pl = [grp("Plinth", [box("block", [0, .11, .015], [.84, .22, .66], WS, round=.06), *[box(f"face{i}", at, [1.4, .9, .5], WS, rotate=r, mode="sub", blend=.006) for i, (at, r) in enumerate((([.16, .10, .592], [-10, 7, 0]), ([-.30, .16, .600], [-4, -9, 3]), ([.12, .10, -.555], [9, 5, 0]), ([-.25, .16, -.56], [4, -8, 0]), ([.668, .10, .10], [0, 82, 7]), ([.68, .16, -.2], [0, 100, 4]), ([-.668, .14, -.02], [0, 96, 7]), ([.555, .24, .50], [-22, 50, 0]), ([-.60, .10, .50], [-12, -47, 0]), ([-.555, .24, -.44], [20, 50, 0]), ([0, .665, .52], [50, 0, 2])))]])]
+    nicks = [box("nick1", [.31, .47, .20], [.07, .05, .06], WS, rotate=[30, 20, 40], mode="sub"), box("nick2", [-.325, .70, -.22], [.06, .10, .05], WS, rotate=[10, 40, 15], mode="sub"), box("nick3", [.33, .98, -.23], [.05, .08, .06], WS, rotate=[35, 10, 25], mode="sub")]
+    stone = [grp("Figure", [*legs, grp("coat", [*cloak, *body], blend=.0), *A, *nicks]), grp("Sword", sw, at=[0, -.045, 0]), *arms, grp("Head", m+fc), tq, *pl]
+    about = ("Stone warrior, 2 m: a pillar figure cut from one block, archaic, with a large head. Mass: rounded trunk, skirt, legs left in low relief before a backing slab, cloak behind. Cut: pleats, cloak folds, eyelids, mouth, blade edges, tilted faces of the rough plinth. "
+             "Added in the same stone: long sword point down with forked hilt, the right forearm crossed over the left above it, hands with fingers, twisted torc with ball ends, moustache with curled tips, heavy locks combed back. Mirrored in x but for the arms and the knocks.")
+    return about, tags("statue", ["stone warrior", "celtic warrior", "warrior statue", "stone figure", "standing stone", "pillar statue", "idol"], "ground", {"Stone": mat("sandstone", "carved")}, depicts="warrior", setting=["tomb", "ruins"], sockets={"head": {"takes": "head", "at": [0, 1.865, -.04], "size": .415}}), [L("Stone", stone, .9)]
 
 
 # ================================================================= writing
