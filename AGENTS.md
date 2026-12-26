@@ -19,6 +19,7 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - No reskins: an asset is not a recoloured copy of another.
 - Native peoples (Native American, Maori, First Nations): carved figures, masks and crest-style designs are fine, after the reference sheets (user, 23 Dec 2026). Do not copy one particular real work. Ancient cultures and major religions: symbols are fine.
 - No liquids, flames, smoke or other gases: the game draws them. Build the thing empty and unlit, and mark the place with a socket (`_brief/TAGS.md`).
+- Every model is made after Gemini reference pictures. One made fast to try something may go without, but gets a `redo` line in its `type.json` and a place in `_brief/WANTED.md`, "To make again" (user, 26 Dec 2026).
 - Reference sheets and cells made from them never go in git: they stay on the shared Google Drive (user, 24 Dec 2026; `tools/refs.py` cuts them).
 - Life size: everything new is built at its real size, no enlarged small things (user, 25 Dec 2026). Enlarged ones already here stay.
 - No textures: one material per layer, and moving parts in layers of their own (`_brief/TAGS.md`).

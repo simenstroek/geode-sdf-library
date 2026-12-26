@@ -1,4 +1,4 @@
-# Wanted by the game: 134 new models and 88 to make again
+# Wanted by the game: 134 new models and 114 to make again
 
 Written 26 Dec 2026 for whoever builds them; nobody has been given this list yet. Recipes in the Everything Game already ask for each of the
 new ones; they show up there with its next build. None of them exists in the library yet (checked against 13a0e351).
@@ -47,10 +47,20 @@ chameleon, narwhal, swordfish, electric eel, frog prince, sloth hammock, snake c
 Left out on purpose: dining set, theme park, zoo (sets of several things, put together in the game), constellation, and steam train (the same as
 steam locomotive).
 
-# To make again (88)
+# To make again (114)
 
 Quick placeholders that carry `"redo"` in their `type.json`. How: `_brief/REDO.md`. Take the `"redo"` line out when the new one is promoted,
 and the name out of this list.
+
+## Made fast for the playtest of 26 Dec 2026, without references (26)
+
+Working in the game, so keep size, origin, facing, layers and `is`. Make Gemini reference pictures first.
+
+- `everyday/props/household`: feather duster, lighter
+- `japanese/props/arms`: katana, shuriken
+- `vehicles/props/vehicles`: jetpack, hang glider
+- `everyday/props/tools`: blow torch, flamethrower, shovel, tamping rammer, sandbag, cement bag, gunpowder
+- `everyday/props/toys`: chess board, chess king white, chess king black, chess queen white, chess queen black, chess rook white, chess rook black, chess bishop white, chess bishop black, chess knight white, chess knight black, chess pawn white, chess pawn black
 
 ## everyday/architecture/buildings (1)
 
