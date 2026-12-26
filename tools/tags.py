@@ -14,6 +14,8 @@ LAYER_KEYS = {"material", "finish", "condition", "hollow", "mixed"}
 PART_KEYS = {"layers", "joint", "pivot", "axis", "on"}
 EFFECT_KEYS, JOINT_KEYS = {"for", "at", "dir", "size"}, {"joins", "at", "dir"}
 SPOT_KEYS = {"takes", "fits", "at", "size", "up", "front"}
+LEAFY_KEYS, LEAVES = {"leafy", "land", "places"}, ("oaktwig", "mapletwig", "birchtwig", "bough", "pinepad", "acaciapad", "frond", "tuft", "curtain", "blossom")
+LANDS = ("snow", "tundra", "forest", "meadow", "savanna", "desert", "badlands", "swamp", "isles", "caverns")
 CUT_KEYS = {"shape", "at", "size", "rise"}
 CUT_SHAPES = ("rect", "arch", "pointed", "circle")
 
@@ -121,6 +123,14 @@ def check(tags, layers, legacy=False):
     for n, s in sockets.items():
         if not isinstance(s, dict):
             bad.append(f"socket {n}: needs an object")
+            continue
+        if "leafy" in s:
+            keys(f"socket {n}", s, LEAFY_KEYS)
+            if s["leafy"] not in LEAVES or s.get("land") not in LANDS:
+                bad.append(f"socket {n}: leafy is one of {', '.join(LEAVES)}; land one of {', '.join(LANDS)}")
+            places = s.get("places")
+            if not isinstance(places, list) or not places or not all(isinstance(p, list) and len(p) == 7 and xyz(p[:3]) and xyz(p[3:6]) and any(p[3:6]) and positive(p[6]) for p in places):
+                bad.append(f"socket {n}: places is a list of [x, y, z, direction x, y, z, size]")
             continue
         joint, spot = "joins" in s, "takes" in s or "fits" in s
         keys(f"socket {n}", s, SPOT_KEYS if spot else JOINT_KEYS if joint else EFFECT_KEYS)
@@ -244,7 +254,7 @@ def page():
             if "mixed" in l:
                 rows.append(row("mixed with", ", ".join(l["mixed"]), "debt"))
         rows += [row(f"part {n}", f"{q['joint']}" + (f" on {q['on']}" if "on" in q else "") + f": {', '.join(q['layers'])}") for n, q in t.get("parts", {}).items()]
-        rows += [row(f"socket {n}", f"{'takes' if 'takes' in s else 'fits'} {s.get('takes', s.get('fits'))}, {s['size']} m wide" if "takes" in s or "fits" in s else f"joins {s['joins']}" + ("" if "dir" in s else " (post)") if "joins" in s else f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
+        rows += [row(f"socket {n}", f"{len(s['places'])} {s['leafy']}, {s['land']}" if "leafy" in s else f"{'takes' if 'takes' in s else 'fits'} {s.get('takes', s.get('fits'))}, {s['size']} m wide" if "takes" in s or "fits" in s else f"joins {s['joins']}" + ("" if "dir" in s else " (post)") if "joins" in s else f"{s['for']}, {s['size']} m wide") for n, s in t.get("sockets", {}).items()]
         if "cut" in t:
             rows.append(row("cuts a hole", f"{t['cut']['shape']}, {t['cut']['size'][0]} x {t['cut']['size'][1]} m"))
         a = index.get(p.parent.relative_to(ROOT).as_posix())
@@ -326,6 +336,10 @@ def test():
     flame = {"for": "fire", "at": [0, 1, 0], "size": 0.1}
     assert not fails(sockets={"head": {"takes": "head", "at": [0, 1, 0], "size": .1}, "worn": {"fits": "head", "at": [0, 0, 0], "size": .1, "up": [0, 1, .1]}})
     assert fails(sockets={"head": {"takes": "tail", "at": [0, 1, 0], "size": .1}}) and fails(sockets={"head": {"takes": "head", "at": [0, 1, 0], "size": .1, "up": [0, 0, 1]}})
+    leaves = {"leafy": "oaktwig", "land": "forest", "places": [[0, 1, 0, 0, 1, 0, 1.1]]}
+    assert not fails(sockets={"leaves": leaves})
+    for wrong in ({"leafy": "salad"}, {"land": "moon"}, {"places": []}, {"places": [[0, 1, 0, 0, 0, 0, 1]]}, {"at": [0, 1, 0]}):
+        assert fails(sockets={"leaves": {**leaves, **wrong}}), wrong
     assert not fails(sockets={"flame": flame, "spout": {**flame, "for": "water", "dir": [0, 0, 1]}})
     for wrong in ({"for": "oak"}, {"for": "embers"}, {"for": []}, {"at": [0, 1]}, {"dir": [0, 0, 0]}, {"size": 0}, {"color": "red"}):
         assert fails(sockets={"flame": {**flame, **wrong}}), wrong

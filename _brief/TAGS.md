@@ -68,7 +68,7 @@ The layer name is for people, `material` is what counts: a `Tile` layer of woode
 
 Leave out every key that does not apply. No empty lists.
 
-**Sockets.** A named place on the asset where something else goes. Three kinds so far: effects (flames, liquids, gases), wall joints, and what is worn or held. Others (wheels, pipes, mounts) are still being designed, so do not invent them.
+**Sockets.** A named place on the asset where something else goes. Four kinds so far: effects (flames, liquids, gases), wall joints, what is worn or held, and leaves. Others (wheels, pipes, mounts) are still being designed, so do not invent them.
 
     "sockets": {
      "flame": {"for": "fire", "at": [0, 0.62, 0], "size": 0.05},
@@ -95,6 +95,15 @@ One socket per flame: a candelabra with five candles has `flame_1` to `flame_5`.
 - End a wall flush and square at that point, over its full thickness. Never mitre it: it also has to work in a straight row.
 - Two square ends leave a notch on the outside of a corner. **The game puts a post there by itself**: the piece named under `corner_posts` for that pack in `vocab.json`. The player can swap or remove it. So a pack with walls needs at least one post: as high as the walls or a little higher, and wide enough to hide the notch (for walls .5 thick, about .85 square). The manager enters it in `vocab.json`; a pack without one uses fantasy's.
 - A wall that ends against the side of another needs nothing. Fences, roofs and floors have no sockets yet.
+
+**Leaves (26 Dec 2026).** Leaves are no good as an SDF. Model only the trunk, limbs and branches of a tree, and say where its twigs go. The game puts small meshes of triangles there; they fall, burn and are cut with the tree.
+
+    "sockets": {"leaves": {"leafy": "oaktwig", "land": "forest", "places": [[1.2, 3.4, 0.3, 0.8, 0.5, 0.3, 1.1], ...]}}
+
+- `leafy`: which twig: `oaktwig`, `mapletwig`, `birchtwig` (a spray of leaves, about 1 m long), `bough` (of a spruce), `pinepad`, `acaciapad`, `tuft`, `blossom` (flat or round clouds; the direction is only how they are turned, so keep it level), `frond` (of a palm, 2.1 m), `curtain` (hangs 1.9 m down, direction level).
+- `land`: whose colors: `snow`, `tundra`, `forest`, `meadow`, `savanna`, `desert`, `badlands`, `swamp`, `isles`, `caverns`.
+- `places`: for each twig the point on the end of a branch, the direction it grows and its size, all as seven numbers in the asset's own metres. A place must lie on wood: the game drops the twig when the wood there is cut away.
+- One socket per kind of twig. See `tools/designs/trees01.py`, which makes ten trees.
 
 **Worn and held.** Every animal, person, statue of one and hat, helmet or crown gets its `head` spot from whoever builds or redoes it, except what has no head to put a hat on (jellyfish, starfish, clam). The other spots are written down but not tried in the game yet: leave them out for now. The body has a socket that `takes`, the hat or tool one that `fits` the same spot. The game lays one on the other, so a goose with a helmet needs no model of its own.
 
