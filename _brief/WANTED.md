@@ -1,4 +1,4 @@
-# Wanted by the game: 135 new models and 88 to make again
+# Wanted by the game: 134 new models and 88 to make again
 
 Written 26 Dec 2026 for whoever builds them; nobody has been given this list yet. Recipes in the Everything Game already ask for each of the
 new ones; they show up there with its next build. None of them exists in the library yet (checked against 13a0e351).
@@ -11,10 +11,6 @@ new ones; they show up there with its next build. None of them exists in the lib
 - Pictures: sheets 19 and 20 of `_brief/EVERYDAY_SHEETS.md` show about a hundred of them, and 20 more that people will type (matryoshka, sphinx,
   yeti, bouncy castle and so on; build those too). Another thirty or so are on older sheets: search that file for the name.
 - The eight ball and the parking meter have no digits; the shops show what they sell by their window, not by a sign.
-
-## Taken by the game's machine (26 Dec 2026)
-
-hang glider, jetpack, feather duster, katana, shuriken, blow torch, lighter, flamethrower, shovel, tamping rammer, sandbag, cement bag, gunpowder, chess board and the twelve chess pieces
 
 ## Everyday things (28)
 
@@ -36,7 +32,7 @@ wedding cake, quesadilla, gingerbread, hot chocolate, fruit salad, cotton candy,
 
 bouquet, flower bed, corn maze, wire fence, sheep fold, treehouse, outhouse, saloon door, parking meter, parking lot, buoy
 
-## Vehicles and technology (19)
+## Vehicles and technology (18)
 
 steam locomotive, steamboat, cruise ship, houseboat, lifeboat, biplane, seaplane, food truck, ice cream truck, tow truck, cement truck, ski lift, wrecking ball, ejection seat, satellite, moon rover, space station, time machine
 
