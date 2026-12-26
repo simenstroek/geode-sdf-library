@@ -169,13 +169,13 @@ def vest():
                  g(f"hem_line{sg}", fr, [(sg*.62, .125), (sg*1.2, .54), (sg*1.75, .95)], .018)]
         r_ = sg*8; x, y = sg*1.16, 2.18; wool += [over_(f"Welt{sg}", near(torso, "body0", "body2" if sg > 0 else "body1", "body4" if sg > 0 else "body3"), [box("w", [x, y, 1.6], [1.10, .25, 3.2], CL2, round=.12, rotate=[0, 0, r_])], .060, CL2, .03)]
         k = math.tan(math.radians(r_)); wool.append(g(f"slit{sg}", fr, [(x-.52, y+.155-.52*k), (x, y+.155), (x+.52, y+.155+.52*k)], .040))
-    keep = lambda n, z, c, **k: box(n, [0, 3, z], [9, 9.4, 8], c, mode="intersect", **k)
-    fronts = grp("Fronts", [*wool, keep("front_half", 3.86, C, blend=.03), {**grp("inside", bigger(torso, -.085, SD)), "mode": "sub"}, vee(0, C), neck(-.02, C), arm(0, C), hem(0, C)])
+    keep = lambda n, z0, c, **k: box(n, [0, 3.2, (z0+1.6)/2], [5.4, 6.7, 1.6-z0], c, mode="intersect", **k)
+    fronts = grp("Fronts", [*wool, keep("front_half", -.14, C, blend=.03), {**grp("inside", bigger(torso, -.085, SD)), "mode": "sub"}, vee(0, C), neck(-.02, C), arm(0, C), hem(0, C)])
     bl = lambda n, v, p, w=.024: g(n, v, p, w, 6, Bk, SD)
     strap = [over_("Buckle_strap", near(back, "body0", "body1", "body2", "body3", "body4"), [box("l", [0, 2.30, -2], [2.60, .34, 4], SL, round=.0)], .062, SL, .03)]
     Sk = Cloth(bigger(near(back, "body0", "body1", "body2", "body3", "body4"), .062))
     strap += [Sk.line(f"strap_line{i}", bk, [(-1.24, 2.30+d), (0, 2.30+d), (1.24, 2.30+d)], .014, SD, .002, .008, 6, mode="sub") for i, d in enumerate((.115, -.115))]
-    lining = grp("Back_and_lining", [grp("cloth", back), bl("back_seam", bk, [(0, 5.4), (0, 4.4), (0, 3.4), (0, 2.6)]), bl("back_seam2", bk, [(0, 2.05), (0, 1.6), (0, 1.0)]), *[bl(f"back_dart{sg}{i}", bk, [(sg*1.05, a), (sg*1.03, (a+b)/2), (sg*1.05, b)]) for sg in (1, -1) for i, (a, b) in enumerate(((3.9, 2.55), (2.05, 1.0)))], *[bl(f"arm_back{sg}", bk, [(sg*(2.62-.965*math.cos(a)), 4.42-1.225*math.sin(a)) for a in np.radians((-25, 0, 20, 38, 50))], .018) for sg in (1, -1)], bl("hem_back", bk, [(-1.9, HM+.14), (0, HM+.14), (1.9, HM+.14)], .018), *strap,
+    lining = grp("Back_and_lining", [grp("cloth", back), bl("back_seam", bk, [(0, 5.4), (0, 4.4), (0, 3.4), (0, 2.6)]), bl("back_seam2", bk, [(0, 2.05), (0, 1.6), (0, 1.0)]), *[bl(f"back_dart{sg}{i}", bk, [(sg*1.05, a), (sg*1.03, (a+b)/2), (sg*1.05, b)]) for sg in (1, -1) for i, (a, b) in enumerate(((3.9, 2.55), (2.05, 1.0)))], *[bl(f"arm_back{sg}", bk, [(sg*(2.62-.965*math.cos(a)), 4.42-1.225*math.sin(a)) for a in np.radians((-25, 0, 20, 38, 50))], .018) for sg in (1, -1)], bl("hem_back", bk, [(-1.9, HM+.14), (0, HM+.14), (1.9, HM+.14)], .018), *strap, keep("all", -1.6, S_),
                  {**grp("inside", bigger(torso, -.135, SL)), "mode": "sub"}, vee(.03, SL), neck(0, S_), arm(.012, S_), hem(.03, SL)])
     # strap: its loose end runs through a small brass buckle
     o, e = Sk.frame(bk, (.10, 2.30), .03); buckle = grp("Buckle", [box("frame", [0, 0, 0], [.42, .52, .085], BR, round=.30), box("hole", [0, 0, 0], [.27, .36, 1], BD, mode="sub", round=.1), rod("prong", (-.18, 0, .045), (.20, 0, .065), .030, BR, round=.6)], at=o, rotate=e)
@@ -227,7 +227,7 @@ def apron():
 def bib():
     W, WD, WI, B, BD, Y_, YD, OR, K = "#f5f1e6", "#e3dccb", "#e4ddcb", "#4f86bd", "#35608c", "#f2c33c", "#c9962a", "#e58a35", "#2b2a2c"; t = .15
     rows = [(-.3, 2.20, 1.30, -1.16), (.8, 2.18, 1.30, -1.27), (1.8, 2.16, 1.30, -1.33), (2.7, 2.16, 1.30, -1.38), (3.8, 2.16, 1.30, -1.46)]; form = flat("form", rows, W); F0 = Cloth(form)
-    wv = waves(F0, W, ((fr, -.62, 1.5, .26, -.06, .66), (fr, .70, 1.25, .28, .05, .64)), -.3); base = [*form, *wv]; F = Cloth(base)
+    wv = waves(F0, W, ((fr, -.62, 1.5, .26, -.06, .84), (fr, .70, 1.25, .28, .05, .82)), -.3); base = [*form, *wv]; F = Cloth(base)
     # outline: a tongue with round corners below, a ring round the neck above
     def out(e, c): return [zc("ring", 0, 2.36, 1.09+e, 1.00+e, c, 0, 3), box("mid", [0, 1.40, 0], [2*(1.15+e), 1.2, 3], c, blend=.10), zc("low", .33, .82, .82+e, .82+e, c, 0, 3, **m_), box("foot", [0, .82, 0], [.66, 2*(.82+e), 3], c)]
     hole = lambda e, c: zc("neck", 0, 2.45, .60+e, .62+e, c, 0, 9, mode="sub", blend=.02)
@@ -246,21 +246,19 @@ def bib():
     inner = {**grp("behind", bigger(base, -t, WI)), "mode": "sub", "blend": .03}
     cloth = grp("Cloth", [grp("form", base), *q, {**grp("outline", out(0, W)), "mode": "intersect", "blend": .05}, hole(0, W), inner])
     # binding: a tape folded over the edge all the way round, stitched
-    E1 = [(.0, .0)]; th = lambda a: math.radians(a); edge = [(.33+.82*math.sin(th(a)), .82-.82*math.cos(th(a))) for a in np.linspace(0, 90, 7)]+[(1.15, 1.2), (1.15, 1.65), (1.14, 1.95)]+[(1.09*math.cos(th(a)), 2.36+1.00*math.sin(th(a))) for a in (0, 15, 30, 45, 60, 75, 90)]
+    th = lambda a: math.radians(a); edge = [(.33+.82*math.sin(th(a)), .82-.82*math.cos(th(a))) for a in np.linspace(0, 90, 7)]+[(1.15, 1.2), (1.15, 1.65), (1.14, 1.95)]+[(1.09*math.cos(th(a)), 2.36+1.00*math.sin(th(a))) for a in (0, 15, 30, 45, 60, 75, 90)]
     loop = [(0, .0)]+edge+[(-x, y) for x, y in edge[::-1][1:]]+[(0, .0)]; mid = lambda pts, l=-t/2: F.at(fr, pts, l)[0]
     neck = [(.60*math.sin(a), 2.45-.62*math.cos(a)) for a in np.radians(np.linspace(0, 360, 21))]; bd = []
     for n, pts in (("edge", loop), ("neck", neck)):
         P_ = mid(pts); bd.append(spl(n, [(*p, .106) for p in P_], B))
-        s_ = -1 if n == "neck" else 1; c_ = V(0, 1.4 if n == "edge" else 2.45); ins = [(x-(x-c_[0])*.0, y) for x, y in pts]
-    Fb = lambda pts, l: F.at(fr, pts, l)[0]
     # appliqued duckling, the plain form's surface a little proud, so the patch lies smooth over the quilting
     DX, DY = .0, .98; e_ = lambda n, x, y, a, b, c, r=0, **k: S("cylinder", n, [DX+x, DY+y, 1], [2*a, 3, 2*b], c, rotate=[90, 0, 0] if not r else None, axis=None if not r else None, **k)
     disc = lambda n, x, y, a, b, c, r=0, **k: grp(n, [S("cylinder", "d", [0, 0, 0], [2*a, 3, 2*b], c, axis="z")], at=[DX+x, DY+y, 1], rotate=[0, 0, r], **k)
     duck = lambda g, c: [disc("body", -.06, -.16, .47+g, .33+g, c, 6), disc("breast", .12, -.10, .30+g, .30+g, c, blend=.06), disc("head", .22, .30, .265+g, .255+g, c, blend=.08), disc("tail", -.47, .06, .20+g, .10+g, c, -38, blend=.06)]
-    edge_ = over_("Duck_edge", base, duck(.030, YD), .022, YD, .012); body = over_("Duck", base, duck(0, Y_), .048, Y_, .028)
-    wing = over_("Wing", base, [disc("w", -.13, -.13, .24, .15, Y_, -14), disc("w2", -.29, -.05, .13, .075, Y_, -34, blend=.05)], .078, "#f7d264", .03)
-    beak = over_("Beak", base, [disc("b", .50, .275, .13, .058, OR, 8), disc("b2", .47, .225, .10, .045, OR, -10)], .066, OR, .02); eye = over_("Eye", base, [disc("e", .285, .365, .038, .046, K)], .072, K, .015)
-    feet = over_("Feet", base, [disc("f1", .06, -.52, .11, .045, OR, -4), disc("l1", .02, -.46, .032, .08, OR), disc("f2", -.20, -.51, .11, .045, OR, 4), disc("l2", -.24, -.45, .032, .08, OR)], .034, OR, .015)
+    edge_ = over_("Duck_edge", base, duck(.030, YD), .012, YD, .008); body = over_("Duck", base, duck(0, Y_), .026, Y_, .018)
+    wing = over_("Wing", base, [disc("w", -.13, -.13, .24, .15, Y_, -14), disc("w2", -.29, -.05, .13, .075, Y_, -34, blend=.05)], .042, "#f7d264", .018)
+    beak = over_("Beak", base, [disc("b", .50, .275, .13, .058, OR, 8), disc("b2", .47, .225, .10, .045, OR, -10)], .038, OR, .014); eye = over_("Eye", base, [disc("e", .285, .365, .038, .046, K)], .042, K, .008)
+    feet = over_("Feet", base, [disc("f1", .06, -.52, .11, .045, OR, -4), disc("l1", .02, -.46, .032, .08, OR), disc("f2", -.20, -.51, .11, .045, OR, 4), disc("l2", -.24, -.45, .032, .08, OR)], .020, OR, .010)
     for x in (edge_, body, wing, beak, eye, feet): x["children"].append({**grp("under", bigger(base, -.05, x["children"][0]["children"][0]["children"][0]["color"])), "mode": "sub"})
     stitch = [F.sew("stitch_neck", fr, [(.735*math.sin(a), 2.45-.755*math.cos(a)) for a in np.radians(np.linspace(-62, 62, 7))], BD, .012, .06, .045, .0)]
     # the ring closes at the back of the neck with a popper on a lapped tab
@@ -272,10 +270,8 @@ def bib():
 # ================================================================ handbag (decimetres)
 def handbag():
     C, CD, CL2, ED, TH, BR, BD = "#b06a3c", "#6e3d20", "#bd7746", "#7f4827", "#e0bd8a", "#d0a955", "#80642c"
-    H = 2.30; Y0 = .10; dz = lambda y: .66-.26*(y/H)**1.15
+    H = 2.30; Y0 = .10
     # the bag: a soft wedge, wide at the foot; front and back sheets stand out past the gussets between them
-    zr = [(.0, .52), (.25, .665), (.8, .670), (1.5, .555), (2.1, .400), (2.30, .30)]
-    prof = lambda g, c, x, n: grp(n, [spl(f"c{i}", [(f*x, Y0+y+(.36 if y == 0 else 0)*0+.0, 0, 1) for y, _ in zr], c) for i, f in enumerate((0,))])
     bodyy = lambda g, w, c, r=.12: [box("block", [0, Y0+H/2, 0], [2*(w+g), H+2*g, 1.34+2*g], c, round=.20), {**poly("wedge", [(-.70-g, -.5), (.70+g, -.5), (.72+g, .55), (.37+g, 2.42), (.30+g, 3.2), (-.30-g, 3.2), (-.37-g, 2.42), (-.72-g, .55)], -(w+g+.02), w+g+.02, c), "rotate": [0, 90, 0], "mode": "intersect", "blend": r},
                                          ball("full", [0, .92, .03], [2.6+2*g, 1.5+2*g, 1.18+2*g], c, blend=.22), ball("full_back", [0, .92, -.03], [2.6+2*g, 1.5+2*g, 1.18+2*g], c, blend=.22)]
     side = lambda g, c: grp("taper", [{**poly("t", [(-1.60-g, 0), (1.60+g, 0), (1.44+g, 2.6), (-1.44-g, 2.6)], -1.2, 1.2, c)}], mode="intersect", blend=.10)
@@ -329,18 +325,17 @@ def sunglasses():
     def curved(z1, th_, c): return [cyl("o", [0, 2.6, z1-RC], RC, 6.6, c), cyl("i", [0, 2.6, z1-RC], RC-th_, 8, c, mode="sub")]
     region = lambda c: grp("region", [eye(.38, c), {**grp("brow", [box("b", [0, 0, 0], [6.1, 1.10, 5], c, round=.45)], at=[cx+.88, cy+1.93, 0], rotate=[0, 0, 4]), "blend": .40}], **m_)
     bridge = grp("bridge", [box("bar", [0, cy+.92, 0], [2.2, 1.12, 5], C, round=.1), zc("nose", 0, cy-.75, 1.02, 1.52, C, 0, 6, mode="sub", blend=.15), zc("dip", 0, cy+2.95, 1.5, 1.62, C, 0, 6, mode="sub", blend=.2)], blend=.30)
-    front = grp("Front", [grp("where", [region(C), bridge]), {**grp("shell", curved(0, .46, C)), "mode": "intersect", "blend": .10}, {**grp("holes", [eye(-.03, CD)], **m_), "mode": "sub", "blend": .05}, {**grp("bevel_line", [eye(.20, CD)], **m_), "mode": "seam", "blend": .0} if False else box("under", [0, -3, 0], [20, 5.6, 20], C, mode="sub", blend=.02), {**grp("ends", [box("e", [HX+.12, HY, zh-.40], [.62, 1.12, .86], C, round=.30)], **m_), "blend": .14}])
+    front = grp("Front", [grp("where", [region(C), bridge]), {**grp("shell", curved(0, .46, C)), "mode": "intersect", "blend": .10}, {**grp("holes", [eye(-.03, CD)], **m_), "mode": "sub", "blend": .05}, box("under", [0, -3, 0], [20, 5.6, 20], C, mode="sub", blend=.02), {**grp("ends", [box("e", [HX+.12, HY, zh-.40], [.62, 1.12, .86], C, round=.30)], **m_), "blend": .14}])
     lens = grp("Lenses", [grp("where", [eye(.05, G)], **m_), {**grp("shell", curved(-.15, .19, G)), "mode": "intersect", "blend": .02}])
     zf = lambda x, z1=0: z1-RC+math.sqrt(RC*RC-x*x)
     pads = grp("Nose_pads", [spl("pad", [(.50, cy+.50, zf(1)-.42, .17), (.56, cy-.05, zf(1)-.66, .27), (.80, cy-.75, zf(1)-.54, .21)], C), ], **m_)
     # arms: a cord cut flat on both sides, deep at the hinge, thin before the ear, then hooked down
     arm_ = [(0, 0, -.35, .60), (0, -.02, -1.6, .54), (0, -.10, -4.5, .43), (0, -.22, -8.0, .37), (0, -.42, -10.2, .39), (0, -1.10, -11.9, .43), (0, -2.70, -13.3, .47), (0, -4.03, -14.1, .43)]
     slab = box("flat", [0, -1.9, -7.3], [.36, 6.0, 15.6], C, mode="intersect", blend=.10)
-    temple = grp("Temple", [spl("arm", arm_, C), slab, box("mitre", [0, 0, .20], [2, 3, .6], C, mode="sub", blend=.02), S("cylinder", "line", [0, 0, 0], [.01, .01, .01], CD) if False else spl("inlay", [(.19, .0, -2.6, .045), (.19, -.06, -4.2, .045), (.19, -.14, -6.2, .045)], CD, .02, mode="sub")], at=[HX+.10, HY, zh-.32], rotate=[0, -1.6, 0])
+    temple = grp("Temple", [spl("arm", arm_, C), slab, box("mitre", [0, 0, .20], [2, 3, .6], C, mode="sub", blend=.02), spl("inlay", [(.19, .0, -2.6, .045), (.19, -.06, -4.2, .045), (.19, -.14, -6.2, .045)], CD, .02, mode="sub")], at=[HX+.10, HY, zh-.32], rotate=[0, 1.6, 0])
     # hinge: three knuckles round a pin, screwed to end piece and arm; two small studs on the front
-    hz = zh-.58; hx = HX-.20; hinge = grp("Hinge", [cyl("k", [hx-.06, HY, hz], .135, .84, ST, round=.12), *[box(f"gap{i}", [hx-.06, HY+y, hz], [.6, .035, .6], SD, mode="sub") for i, y in enumerate((.14, -.14))], cyl("pin", [hx-.06, HY, hz], .06, .92, SD), box("leaf", [hx-.01, HY, hz-.62], [.10, .52, 1.10], ST, round=.2), box("leaf_front", [hx-.30, HY, hz+.20], [.62, .52, .12], ST, round=.2), *[ball(f"screw{i}", [hx-.06, HY, hz-z], [.06, .17, .17], SD) for i, z in enumerate((.55, .92))]], **m_)
+    hz = zh-.58; hx = HX-.20; hinge = grp("Hinge", [cyl("k", [hx-.06, HY, hz], .135, .84, ST, round=.12), *[box(f"gap{i}", [hx-.06, HY+y, hz], [.6, .035, .6], SD, mode="sub") for i, y in enumerate((.14, -.14))], cyl("pin", [hx-.06, HY, hz], .06, .92, SD), box("leaf", [hx+.05, HY, hz-.62], [.16, .52, 1.10], ST, round=.2), box("leaf_front", [hx-.30, HY, hz+.20], [.62, .52, .12], ST, round=.2), *[ball(f"screw{i}", [hx-.03, HY, hz-z], [.06, .17, .17], SD) for i, z in enumerate((.55, .92))]], **m_)
     studs = grp("Studs", [ball(f"s{i}", [6.50, HY+y-.10, zf(6.50)+.0], [.20, .20, .13], ST) for i, y in enumerate((.20, -.20))], **m_)
-    k = .01; tl = [0, 0, 0]
     save(CL+"sunglasses", "c02", "Folding sunglasses at true size with the arms open, standing on the rims and the tips of the arms; drawn in centimetres. Mass: a front cut from a shell round an upright axis, so it curves round the face; its outline is the lens shape grown, with a stronger brow, corner pieces and a keyhole bridge. Cut: the two lens holes, a thin inlay line on the arms. The lenses are a second, darker shell set back in the holes. The arms are tapering cords cut flat on both sides, thin before the ear and hooked down behind it. Added: nose pads, steel hinges with three knuckles, a pin, leaves and screws, two studs on each corner.",
          T("sunglasses", ["shades", "glasses"], {"Plastic": "plastic", "Clear_glass": "clear_glass", "Steel_hinges": "steel"}, mount="surface", setting=["home"]),
          [L("Plastic", U("Frame", [front, pads, grp("Temples", [temple], **m_)], .01), .25), L("Clear_glass", U("Lenses", [lens], .01), .08), L("Steel_hinges", U("Hinges", [hinge, studs], .01), .3, 1)])
@@ -400,10 +395,8 @@ def top_hat():
     zone = lambda y0, y1, c: grp("zone", [bend("low", RB-.075-y0, 3.1, c), bend("high", RB-.075-y1, 3.3, c, mode="sub"), box("half", [0, .60, 0], [2.5, 1.4, 2.8], c, mode="intersect")])
     band = grp("Band", [zone(.0, .40, RE), {**grp("skin", cg(.040, RE)), "mode": "intersect", "blend": .025}, *[{**grp(f"pleat{i}", [bend("p", RB-.075-y, 3.2, RD)]), "mode": "seam", "blend": .018} for i, y in enumerate((.135, .27))], {**grp("core", cg(-.02, RD)), "mode": "sub"}])
     az = 58; M = rot([0, az, 0]); r_ = 1.02+oz*math.cos(math.radians(az))**2; bx = V(r_*math.sin(math.radians(az)), 0, r_*math.cos(math.radians(az))); by = yb(bx[0])+.075+.235
-    wing = grp("wings", [{**poly("wing", [(.03, .10), (.46, .205), (.49, .17), (.49, -.17), (.46, -.205), (.03, -.10)], -.045, .045, RE), "blend": .02}, spl("tuck", [(.09, .02, .05, .022), (.24, .05, .055, .018), (.36, .065, .055, .010)], RD, .015, mode="sub"), spl("tuck2", [(.09, -.03, .05, .020), (.22, -.06, .055, .016), (.33, -.08, .055, .010)], RD, .015, mode="sub")], **m_)
-    under = grp("under", [{**poly("wing", [(.0, .12), (.55, .15), (.50, .0), (.55, -.15), (.0, -.12)], -.02, .03, RD)}, ] , **m_)
     # the bow lies against the round crown: its wings lean back
-    side = lambda sg: grp(f"side{sg}", [{**poly("wing", [(0, .10), (.46*sg, .200), (.495*sg, .165), (.495*sg, -.165), (.46*sg, -.200), (0, -.10)], -.040, .040, RE)}, {**ball("pad", [.27*sg, 0, 0], [.62, .50, .17], RE), "mode": "intersect", "blend": .02} if False else spl("tuck", [(.10*sg, .02, .043, .020), (.24*sg, .05, .043, .016), (.36*sg, .065, .043, .010)], RD, .015, mode="sub"), spl("tuck2", [(.10*sg, -.03, .043, .018), (.22*sg, -.06, .043, .014), (.33*sg, -.08, .043, .010)], RD, .015, mode="sub"), {**poly("back", [(0, .13), (.56*sg, .165), (.51*sg, .0), (.56*sg, -.165), (0, -.13)], -.085, -.035, RD)}], rotate=[0, 15*sg, 0])
+    side = lambda sg: grp(f"side{sg}", [{**poly("wing", [(0, .10), (.46*sg, .200), (.495*sg, .165), (.495*sg, -.165), (.46*sg, -.200), (0, -.10)], -.040, .040, RE)}, spl("tuck", [(.10*sg, .02, .043, .020), (.24*sg, .05, .043, .016), (.36*sg, .065, .043, .010)], RD, .015, mode="sub"), spl("tuck2", [(.10*sg, -.03, .043, .018), (.22*sg, -.06, .043, .014), (.33*sg, -.08, .043, .010)], RD, .015, mode="sub"), {**poly("back", [(0, .13), (.56*sg, .165), (.51*sg, .0), (.56*sg, -.165), (0, -.13)], -.085, -.035, RD)}], rotate=[0, 15*sg, 0])
     bow = grp("Bow", [side(1), side(-1), box("knot", [0, 0, .015], [.17, .27, .15], RE, round=.45), box("knot_line", [.03, 0, .09], [.014, .20, .03], RD, mode="sub", blend=.01)], at=R(bx+V(0, by, 0)+V(math.sin(math.radians(az)), 0, math.cos(math.radians(az)))*.075), rotate=[0, az, 0], size=.90)
     # inside: leather sweatband, ivory lining with a round tip
     inner = lambda e, c, top=1.94: two("bore", [[.895+e, -.6], [.895+e, .55], [.885+e, .90], [.900+e, 1.46], [.935+e, top-.06], [.90+e, top]], c)
