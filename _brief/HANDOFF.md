@@ -1,4 +1,4 @@
-> Running again since 26 Dec 2026, 04:00, on the first machine: only the 127 open types, no new ones (user).
+> **Finished 26 Dec 2026:** all 1680 types of the ten cultures are done and pushed. Nothing is running. What follows is history; the table and batches below are those of 25 Dec.
 
 # Handoff of the culture run (24 Dec 2026, 15:15 local)
 
