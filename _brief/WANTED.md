@@ -12,10 +12,6 @@ new ones; they show up there with its next build. None of them exists in the lib
   yeti, bouncy castle and so on; build those too). Another thirty or so are on older sheets: search that file for the name.
 - The eight ball and the parking meter have no digits; the shops show what they sell by their window, not by a sign.
 
-## Taken by the game's machine (26 Dec 2026)
-
-gingerbread house, caramel apple, coconut drink, cowboy hat, chef hat, eyeglasses, crystal ball, treasure map, boombox, record player, snow globe, rubber duck
-
 ## Everyday things (28)
 
 rocking horse, horse stick, piggy bank, rocking chair, cat flap, scratching post, clothesline, baby bottle, changing table, hospital bed, operating table, waterbed, carpet, flying carpet, grocery bag, zipper, shoe horn, swiss army knife, butterfly net, bug spray, message in a bottle, ship in a bottle, spell book, cookbook, bible, sheet music, origami, wool loom
