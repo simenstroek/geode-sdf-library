@@ -1,4 +1,4 @@
-> On hold since 25 Dec 2026, 03:40: the redo of everyday, food and vehicles comes first (`REDO.md`).
+> Running again since 26 Dec 2026, 04:00, on the first machine: only the 127 open types, no new ones (user).
 
 # Handoff of the culture run (24 Dec 2026, 15:15 local)
 
