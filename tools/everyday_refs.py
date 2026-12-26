@@ -38,7 +38,7 @@ def cut(job):
 def main(folder):
     pack = {f.parent.name: f.relative_to(ROOT).parts[0] for p in ("everyday", "food", "vehicles") for f in (ROOT / p).rglob("type.json")}   # an id with no type yet goes in "new"
     text = (ROOT / "_brief/EVERYDAY_SHEETS.md").read_text(encoding="utf-8"); jobs = []
-    for name, rows in re.findall(r"^## \d+\. (\S+\.jpeg)$.*?^Types by row: (.*?)$", text, re.M | re.S):
+    for name, rows in re.findall(r"^## \d+\. (\S+\.jpeg)$(?:(?!^## ).)*?^Types by row: (.*?)$", text, re.M | re.S):
         if not (pathlib.Path(folder) / name).exists(): print("not there yet:", name); continue
         jobs.append((pathlib.Path(folder) / name, [[(pack.get(i.strip(), "new"), i.strip()) for i in r.split(",")] for r in rows.split(" / ")]))
     with ProcessPoolExecutor(5) as ex:

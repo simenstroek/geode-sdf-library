@@ -14,7 +14,7 @@ new ones; they show up there with its next build. None of them exists in the lib
 
 ## Taken by the game's machine (26 Dec 2026)
 
-dog bed, dog bowl, yarn ball, lava lamp, disco ball, horseshoe, megaphone, siren, toy chest, eight ball, music box, cuckoo clock, gingerbread house, caramel apple, coconut drink, cowboy hat, chef hat, eyeglasses, crystal ball, treasure map, boombox, record player, snow globe, rubber duck
+gingerbread house, caramel apple, coconut drink, cowboy hat, chef hat, eyeglasses, crystal ball, treasure map, boombox, record player, snow globe, rubber duck
 
 ## Everyday things (28)
 
