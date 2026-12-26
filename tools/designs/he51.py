@@ -4,6 +4,7 @@ Usage: python tools/designs/he51.py [type ...]   (writes the candidate number in
 New here: spire() a curved square temple spire cut from four big cylinders, with projecting bands and course lines;
 amalaka() a ribbed crown stone; four() the same shapes on all four sides; plan() a square course stepping out twice."""
 import json, math, pathlib, sys
+import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, almond
@@ -271,8 +272,8 @@ def gate_iwan():
 def flight(n, w, rise, run, m, c, cl, at, turn=0):
     """Straight stair of m risers going up towards -z; its foot (front edge of the first step) at `at`. One step repeated along the slope."""
     a = math.degrees(math.atan2(rise, run)); s = math.hypot(rise, run)
-    step = box("step", R([0, 0, 0]), R([w, rise*2.2, run*2.2]), c)          # nose at its upper front edge
-    y, z = rise-rise*1.1, -run*1.1                                          # middle of the first step
+    hh = rise*m; step = box("step", R([0, 0, 0]), R([w, hh, run*2.2]), c)          # nose at its upper front edge, solid down to the ground
+    y, z = rise-hh/2, -run*1.1                                          # middle of the first step
     k = grp("line", [grp("st", [grp("lv", [step], rotate=[r4(-a), 0, 0])], repeat=lin(1, 1, m, 0, 0, r4(s)))], at=R([0, y+rise*(m-1)/2, z-run*(m-1)/2]), rotate=[r4(a), 0, 0])
     k["mode"] = "intersect"; k = grp("keep", [bx("clip", -w/2, w/2, 0, rise*m, -run*m-.3, 0, c, 0), k])
     return grp(n, [k], at=R(at), **({"rotate": [0, turn, 0]} if turn else {}))
@@ -368,8 +369,8 @@ def torana():
     return sh
 def stupa():
     C, D, E, J = "#c4a27c", "#a5835f", "#d8bb98", "#8a6b4c"; B = "#bd9a78"
-    RV = 11.35; ym, Rd = 2.55, 7.75; cyd = 3.05; g = 1.62
-    sh = [cyl("floor", [0, .10, 0], 12.0, .20, D), bx("gate_floor", -2.6, 2.6, 0, .20, 10, 13.7, D), grp("floor_ring", [cyl("a", [0, .2, 0], 10.4, .3, J), ], mode="seam", blend=.03)]
+    RV = 11.60; ym, Rd = 2.55, 7.75; cyd = 3.05; g = 1.62
+    sh = [cyl("floor", [0, .10, 0], 12.25, .20, D), bx("gate_floor", -2.6, 2.6, 0, .20, 10, 13.7, D), grp("floor_ring", [cyl("a", [0, .2, 0], 10.4, .3, J), ], mode="seam", blend=.03)]
     # round terrace and the dome of coursed stone
     sh += [turned("drum", [(0, .1), (9.45, .11), (9.45, .42), (9.25, .50), (9.05, ym-.36), (0, ym-.35)], C), turned("drum_top", [(0, ym-.40), (9.12, ym-.39), (9.38, ym-.26), (9.38, ym-.08), (9.28, ym), (0, ym+.001)], E)]
     dome = [turned("dome", [(0, 1.5), (Rd, 1.501)]+[(Rd*cos(t), cyd+7.0*sin(t)) for t in (0, 8, 16, 24, 32, 40, 48, 56, 63, 69)]+[(0, cyd+7.0*sin(69)+.02)], B)]
@@ -386,24 +387,79 @@ def stupa():
     sh.append(rail("Vedika", RV, .15, 2.55, 60, .42, .36, 3, [(-1.78, 1.78, .2, 4, 8, 14)]))
     sh.append(rail("Terrace_rail", 9.0, ym-.02, 1.05, 52, .24, .22, 2, [(-1.0, 1.0, ym+.01, 5, 7, 11)]))
     # railing arms that join the gate
-    arm = [bx("p0", 1.60, 1.96, .15, 2.62, 10.95, 11.4, E), bx("p1", 1.60, 1.96, .15, 2.62, 12.3, 12.62, E), S("cube", "bars", R([1.78, 1.22, 11.8]), [.20, .34, 1.4], C, repeat=lin(1, 3, 1, 0, .62, 0)), bx("cope", 1.54, 2.02, 2.28, 2.70, 10.95, 12.62, E, .2)]
+    arm = [bx("p0", 1.60, 1.96, .15, 2.62, 11.15, 11.6, E), bx("p1", 1.60, 1.96, .15, 2.62, 12.3, 12.62, E), S("cube", "bars", R([1.78, 1.22, 11.8]), [.20, .34, 1.4], C, repeat=lin(1, 3, 1, 0, .62, 0)), bx("cope", 1.54, 2.02, 2.28, 2.70, 11.15, 12.62, E, .2)]
     sh.append(grp("Arms", arm, mirror="x"))
     # double stair against the drum in front
-    n = 14; rise = (ym-.2)/n; run = .31; zc = 9.75; wd = 1.55
+    n = 14; rise = (ym-.2)/n; run = .255; zc = 9.45; wd = 1.20
     sh += [bx("landing", -1.15, 1.15, .1, ym, 8.2, zc+wd/2, C), bx("landing_top", -1.22, 1.22, ym-.14, ym+.005, 8.2, zc+wd/2+.08, E)]
     L_ = run*n; an = math.degrees(math.atan2(ym-.2, L_)); hy = math.hypot(ym-.2, L_)
-    fl = lambda s: grp(f"stair{s}", [flight("f", wd, rise, run, n, D, E, (0, .2, L_+1.15)), grp("para", [box("p", [0, 0, 0], R([.22, .82, hy]), E), box("c", [0, .43, 0], R([.32, .14, hy+.1]), C)], at=R([wd/2*s, .2+(ym-.2)/2+.32, 1.15+L_/2]), rotate=[r4(an), 0, 0]), bx("newel", wd/2*s-.19, wd/2*s+.19, .1, 1.45, L_+.90, L_+1.28, E)], at=[0, 0, zc], rotate=[0, 90*s, 0])
+    fl = lambda s: grp(f"stair{s}", [flight("f", wd, rise, run, n, D, E, (0, .2, L_+1.15)), grp("para", [box("p", [0, 0, 0], R([.22, .82, hy]), E), box("c", [0, .43, 0], R([.32, .14, hy+.1]), C)], at=R([-wd/2*s, .2+(ym-.2)/2+.32, 1.15+L_/2]), rotate=[r4(an), 0, 0]), bx("newel", -wd/2*s-.19, -wd/2*s+.19, .1, 1.45, L_+.90, L_+1.28, E)], at=[0, 0, zc], rotate=[0, 90*s, 0])
     sh += [fl(1), fl(-1), grp("Landing_rail", [bx("p", .98, 1.22, ym-.05, ym+1.15, zc+wd/2-.14, zc+wd/2+.10, E, mirror="x"), S("cube", "b", R([0, ym+.62, zc+wd/2-.02]), [2.1, .24, .13], C, repeat=lin(1, 2, 1, 0, .42, 0)), bx("c", -1.26, 1.26, ym+1.03, ym+1.22, zc+wd/2-.17, zc+wd/2+.13, E, .2)])]
     # square railing on top, core, mast and three stone umbrellas
     a = 1.55; y = top-.12
     q = [S("cube", "posts", R([0, y+.72, a]), [.24, 1.44, .22], E, repeat=lin(5, 1, 1, r4(a/2), 0, 0)), S("cube", "bars", R([0, y+.78, a]), [2*a, .26, .13], C, repeat=lin(1, 3, 1, 0, .40, 0)), bx("cope", -a-.18, a+.18, y+1.38, y+1.62, a-.18, a+.18, E, .15)]
     sh += [sq("h_floor", y-.35, y+.14, a+.35, D), *four("Harmika", q), sq("core", y, y+.95, .72, C), sq("core2", y+.90, y+1.12, .86, E), octa("mast", y+1.0, y+4.05, .19, C)]
     for i, (yy, r) in enumerate(((y+2.05, 1.62), (y+2.90, 1.26), (y+3.68, .90))):
-        sh.append(turned(f"umbrella{i}", [(0, yy-.10), (r*.30, yy-.09), (r*.96, yy-.13), (r, yy-.08), (r, yy+.05), (r*.72, yy+.17), (r*.38, yy+.25), (.24, yy+.29), (.22, yy+.40), (0, yy+.401)], E if i % 2 == 0 else C))
+        sh.append(turned(f"umbrella{i}", [(0, yy-.14), (r*.96, yy-.139), (r, yy-.08), (r, yy+.05), (r*.72, yy+.17), (r*.38, yy+.25), (.24, yy+.29), (.22, yy+.40), (0, yy+.401)], E if i % 2 == 0 else C))
     sh.append(turned("tip", [(0, y+3.9), (.22, y+3.91), (.30, y+4.12), (.24, y+4.30), (.12, y+4.42), (.14, y+4.52), (.05, y+4.72), (0, y+4.85)], E))
     sh.append(grp("Gate", torana(), at=[0, .1, 12.95]))
     about = ("Great stupa of buff sandstone, 24 m across and 14 m high. Mass: a paved round floor, a round terrace 2.5 m high and on it a solid flattened dome with course lines. Added: a stone railing right round, posts with three lens-shaped rails and a heavy rounded coping, open only at the gate; a smaller railing on the terrace; a double stair against the terrace in front with sloping parapets; on top a square railing round a stone chest, a mast and three stone umbrellas. In front (+z) one carved gate: two square posts with rosette panels, three bowed beams with scroll ends, uprights, a wheel and two leaf points.")
     return about, tags("stupa", ["great stupa", "buddhist shrine", "buddhist monument", "relic mound", "sanchi stupa", "burial mound"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True)}, setting=["temple"]), [L("Stone", sh, .8)]
+
+def lion_quarter(P):
+    """One of four lions sitting back to back: chest, forelegs, head and mane, its back on the axis, facing +z; paws on y 0, about 1.6 m high."""
+    from he01 import Field, frame
+    C, G, D, E = P; s_ = lambda n, pts, c=C, b=.02, **k: spl(n, pts, c, **{"blend": b, **k}); b_ = lambda n, at, d, c=C, b=.03, **k: ball(n, R(at), R(d), c, blend=b, **k)
+    trunk = [b_("chest", (0, .70, .27), (.60, .84, .54)), b_("breast", (0, .82, .40), (.42, .52, .32), b=.06), b_("neck", (0, 1.10, .24), (.50, .56, .46), b=.06), b_("shoulder", (.225, .66, .30), (.22, .52, .36), b=.04, **X), b_("belly", (0, .30, .24), (.44, .50, .36), b=.05), b_("haunch", (.27, .24, .30), (.22, .46, .42), b=.03, **X)]
+    legs = [s_("leg", [(.185, .62, .44, .105), (.180, .42, .50, .088), (.178, .24, .525, .074), (.178, .10, .535, .076)], b=.03, **X), b_("knee", (.180, .40, .555), (.13, .17, .10), b=.03, **X), b_("paw", (.178, .065, .600), (.185, .135, .25), b=.02, **X),
+            *[b_(f"toe{i}", (.178+dx, .050, .700-abs(dx)*.4), (.062, .092, .105), b=.008, **X) for i, dx in enumerate((-.060, 0, .060))]]
+    hy, hz = 1.265, .40; h = lambda x, y, z: (x, hy+y, hz+z)
+    head = [b_("skull", h(0, .02, 0), (.40, .42, .42), b=.04), b_("brow_mass", h(0, .10, .13), (.31, .17, .20), b=.03), b_("cheek", h(.115, -.05, .11), (.17, .22, .24), b=.03, **X), box("muzzle", R(h(0, -.035, .215)), [.200, .125, .22], C, round=.7, blend=.03), b_("pad", h(.055, -.045, .300), (.135, .115, .13), b=.02, **X),
+            box("jaw", R(h(0, -.205, .175)), [.185, .070, .22], C, round=.7, blend=.03), b_("chin", h(0, -.215, .265), (.125, .075, .08), b=.02)]
+    det = [grp("mouth", [box("gape", R(h(0, -.135, .28)), [.25, .080, .24], G, round=.3)], mode="sub", blend=.008), s_("tongue", [h(0, -.175, .10)+(.045,), h(0, -.165, .22)+(.042,), h(0, -.160, .275)+(.028,)], D, 0),
+           s_("fang", [h(.066, -.090, .315)+(.020,), h(.066, -.130, .318)+(.012,)], E, 0, **X), s_("fang_low", [h(.055, -.185, .270)+(.018,), h(.055, -.140, .275)+(.010,)], E, 0, **X), box("teeth", R(h(0, -.100, .335)), [.085, .026, .022], E),
+           s_("bridge", [h(0, .085, .20)+(.050,), h(0, .035, .285)+(.044,), h(0, .015, .325)+(.040,)], C, .02), b_("nose", h(0, .010, .350), (.105, .070, .065), D, .008), b_("nostril", h(.030, .000, .378), (.030, .024, .03), G, .003, mode="sub", **X),
+           b_("socket", h(.092, .060, .215), (.105, .080, .09), G, .008, mode="sub", **X), b_("eye", h(.090, .056, .206), (.084, .072, .084), E, 0, **X), cyl("iris", R(h(.094, .054, .250)), .017, .03, G, axis="z", mode="sub", mirror="x"), s_("lid", [h(.045, .055, .238)+(.011,), h(.090, .104, .240)+(.015,), h(.142, .070, .195)+(.011,)], C, .004, **X),
+           s_("brow", [h(.026, .105, .240)+(.022,), h(.085, .142, .228)+(.028,), h(.150, .115, .165)+(.018,)], C, .008, **X), *[s_(f"whisker{i}", [h(.050, y, .355)+(.010,), h(.110, y+.004, .315)+(.010,), h(.135, y+.010, .26)+(.010,)], G, .003, mode="sub", **X) for i, y in enumerate((-.030, -.062))],
+           grp("ear", [ball("o", [0, 0, 0], [.13, .15, .07], C), ball("i", [0, -.005, .030], [.075, .095, .05], G, mode="sub")], at=R(h(.222, .175, .045)), rotate=[0, 22, -38], size=1.15, **X)]
+    # mane: overlapping locks laid on the surface in rows, a ruff round the face and rows down the chest
+    F = Field(trunk+head[:3]); locks = []; j = 0
+    def lock(rays, w, mid=False):          # a pointed lock through the surface points of the rays, fat above, thin at its tip
+        nonlocal j
+        pts = []
+        for (o, d), f in zip(rays, (.55, 1, .80, .22)):
+            p, nn = F.hit(np.array(o, float), np.array(d, float)/np.linalg.norm(d)); pts.append((*(p+nn*w*(.10 if f > .3 else .30)), w*f))
+        locks.append(spl(f"lock{j}", pts, D if j % 4 == 1 else C, **({} if mid else X))); j += 1
+    for i, a in enumerate((14, 40, 66, 92, 118, 144)):          # ruff: locks swept back from the face
+        rays = []
+        for t, back in enumerate((.02, -.09, -.20, -.30)):
+            d = np.array([sin(a+t*9), cos(a+t*9), 0]); o = np.array(h(0, 0, .10+back)); rays.append((o+d*(1.2 if a < 100 else .36), -d))
+        lock(rays, .068)
+    for y, xs in ((1.10, (64, 90)), (.98, (0, 20, 46, 74)), (.85, (10, 34, 60)), (.72, (0, 22, 48))):
+        for a in xs: lock([((2*sin(a+dx), y-dy, .10+2*cos(a+dx)), (-sin(a+dx), 0, -cos(a+dx))) for dy, dx in ((0, 0), (.08, 0), (.16, 2*(a > 0)), (.235, 6*(a > 0)))], .076, a == 0)
+    return [grp("Body", trunk+legs+head+det), *locks]
+def column_ashoka():
+    P = ("#cdb28d", "#8d7352", "#bd9f78", "#dfc7a4"); C, G, D, E = P; B = "#b99a74"
+    base = [sq("b0", 0, .24, 1.70, "#a88a66", .01), sq("b1", .23, .46, 1.38, B, .01), sq("b2", .45, .68, 1.06, "#a88a66", .01), sq("plinth", .67, .98, .76, B, .02),
+            grp("joints", [box("jx", R([.85, 0, 0]), [1.70, 1.35, 9], G), ], mode="seam", blend=.014), grp("joints2", [box("jz", R([0, 0, .55]), [9, 1.35, 1.10], G)], mode="seam", blend=.014)]
+    y0, y1 = .96, 6.05
+    sh = [turned("shaft", [(0, y0), (.60, y0+.001), (.62, y0+.06), (.60, y0+.13), (.515, y0+.17), (.500, y0+.24), (.475, 2.6), (.440, 4.4), (.400, y1-.10), (.400, y1+.06), (0, y1+.07)], C)]
+    # bell of hanging petals between two rope rings
+    bell = [(.40, y1+.02), (.52, y1+.05), (.60, y1+.13), (.615, y1+.23), (.575, y1+.36), (.500, y1+.50), (.430, y1+.64), (.395, y1+.76), (.385, y1+.84)]
+    sh += [turned("bell", [(0, y1+.01)]+bell+[(0, y1+.86)], G), grp("petals", [spl(f"p{i}", [(*polar(r-.026, 360*(i+.5)/16, y), w) for (r, y), w in zip(bell[1:], (.050, .092, .100, .092, .080, .068, .060, .056))], C) for i in range(4)], mirror="xz"),
+           grp("petals_low", [spl(f"q{i}", [(*polar(r-.022, 360*i/16, y), w) for (r, y), w in zip(bell[1:5], (.022, .040, .040, .018))], E) for i in range(5)], mirror="xz"),
+           turned("ring0", [(0, y1-.08), (.43, y1-.079), (.465, y1-.035), (.43, y1+.01), (0, y1+.011)], E), S("sphere", "rope", R([0, y1+.88, 0]), [.105, .105, .09], E, repeat=rad(26, .40)), cyl("rope_core", R([0, y1+.88, 0]), .40, .08, D)]
+    ya = y1+.93; yb = ya+.46; r = .70
+    sh += [turned("abacus", [(0, ya), (r-.05, ya+.001), (r+.03, ya+.03), (r+.03, ya+.07), (r-.03, ya+.09), (r-.03, yb-.09), (r+.03, yb-.07), (r+.03, yb-.02), (r+.01, yb), (0, yb+.001)], C)]
+    ym = (ya+yb)/2
+    wheel = [disc("rim", 0, ym, .165, .3, r+.045, E), disc("rim_in", 0, ym, .122, r-.015, 2, D, mode="sub"), S("cube", "spokes", R([0, ym, r-.03]), [.020, .11, .09], E, repeat=rad(12, .068, "z")), disc("hub", 0, ym, .040, .3, r+.048, E)]
+    sh += [grp(f"wheel{a}", [grp("t", wheel, rotate=[0, a, 0])]) for a in (0, 90, 180, 270)]
+    # between the wheels a standing leaf with two side leaves
+    leaf = [ball("mid", R([0, ym, r-.02]), [.10, .27, .07], E), ball("side", R([.085, ym-.03, r-.03]), [.075, .19, .07], E, rotate=[0, 0, -28], mirror="x"), ball("dot", R([.205, ym, r-.055]), [.07, .07, .06], E, mirror="x")]
+    sh.append(grp("leaves", [grp("t", leaf, rotate=[0, 45, 0])], mirror="xz"))
+    q = lion_quarter(P); sh.append(grp("Lions", [ball("core", [0, .78, 0], [.62, 1.30, .62], C)]+[grp(f"lion{a}", q, rotate=[0, a, 0]) for a in (0, 90, 180, 270)], at=R([0, yb-.004, 0])))
+    about = ("Free-standing pillar of polished buff stone, 9 m high, on three square steps. Mass: one slightly tapering round shaft on a ring foot. Capital: a bell of sixteen long hanging petals between two rings, a round drum with four twelve-spoked wheels and leaf sprays between them, and on it four lions sitting back to back, looking to +z, -z and both sides: straight forelegs with toes, open jaws, and manes of overlapping locks laid in rows. One lion is built and turned round the axis three times.")
+    return about, tags("column", ["ashoka pillar", "lion pillar", "lion capital", "victory column", "stone pillar", "monument"], "ground", {"Stone": M("sandstone", finish=["polished"]), "Stone_steps": M("sandstone")}, setting=["temple", "town"]), [L("Stone", sh, .32), L("Stone_steps", base, .8)]
 
 IA = "indian/architecture/"
 TYPES = {"temple_nagara": "buildings", "gopuram": "gates", "gate_iwan": "gates", "taj": "buildings", "stupa": "buildings", "column_ashoka": "monuments"}

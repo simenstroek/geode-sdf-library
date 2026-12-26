@@ -321,27 +321,27 @@ class Turned:
 @design("arms/talwar")
 def talwar():
     C, G, D, E = BR, DARK, BR_D, BR_L; LE, LE_D, LE_L = "#54283a", "#34161f", "#6b3547"; Rc = 2.4; yh = .772; yq = yh+.014; F = 4
-    def sweep(n, w, t, c, y0, y1, taper=.0045, square=False, **k):
-        """Oval section (half width w, half thickness t): a round tube along the blade's arc, flattened by its group; it narrows towards the point."""
-        pts = [(xc(y), y, 0, w-taper*((yh-y)/yh)**1.5) for y in np.linspace(yh+.06, -.04, 9)]; m = (y0+y1)/2
-        return grp(n, [spl("tube", pts, c), box("cut", R([xc(m), m, 0]), R([.12 if square else .40, y1-y0, .3]), c, mode="intersect", rotate=[0, 0, r4(lean(m)) if square else 0])], size=[1, 1, r4(t/w)], **k)
+    arc = lambda y0, y1, dx, r, m=9: [(xc(y)+(dx-(.004 if dx > 0 else -.004 if dx < 0 else 0)*max(0, (yh-y)/yh)**1.5)*cos(lean(y)), y+dx*sin(lean(y)), 0, r) for y in np.linspace(y1, y0, m)]
+    def sweep(n, w, t, c, y0, y1, **k):
+        """Flat section with round edges (half width w, half thickness t) swept along the blade's arc: three tubes melted together; a little narrower towards the point."""
+        return grp(n, [spl(f"tube{i}", arc(y0-.05, y1+.05, dx, t-.0016), c, 0 if i == 0 else .008) for i, dx in enumerate((0, w-t, t-w))]+[bx("cut", -.2, .4, y0, y1, -.1, .1, c, mode="intersect")], **k)
     xc = lambda y: Rc-math.sqrt(Rc*Rc-(yh-y)**2); lean = lambda y: math.degrees(math.asin((yh-y)/Rc)); w0, t0 = .0285, .0125
     def on(n, y, kids, **k): return grp(n, kids, at=R([xc(y), y, 0]), rotate=[0, 0, r4(lean(y))], **k)
-    hollow = sweep("slot", .0215, .0062, LE_D, .050, yh+.02, mode="sub")
+    hollow = grp("slot", [spl("s", arc(.052, yh+.05, 0, .0200), LE_D), box("thin", [.1, .4, 0], [1, 2, .0094], LE_D, mode="intersect")], mode="sub")
     # sheath: stamped leather near the mouth, plain below
     lt = [grp("Sheath", [sweep("body", w0, t0, LE, .050, yh), hollow])]
     top = grp("Stamped", [sweep("skin", w0+.0012, t0+.0012, LE_L, .640, yh-.004), grp("quilting", [grp(f"d{s}", [box("line", [0, 0, 0], [.0022, .2, .1], LE_D)], at=[.004, .705, 0], rotate=[0, 0, 38*s], repeat=lin(9, 1, 1, .0175, 0, 0)) for s in (1, -1)], mode="seam", blend=.0012), hollow]); top["children"][1] = grp("quilting", [grp(f"d{s}", [grp("t", [box("line", [0, 0, 0], [.0016, .3, .1], LE_D)], at=R([.003+.021*i, .705, 0]), rotate=[0, 0, 40*s]) for i in range(-3, 4)]) for s in (1, -1)], mode="seam", blend=.0016)
     lt.append(top)
     b = []
-    def band(n, y0, y1, o, c, **k): return grp(n, [sweep("b", w0+o, t0+o, c, y0, y1, square=True), hollow], **k)
+    def band(n, y0, y1, o, c, **k): m = (y0+y1)/2; w = w0-.0038*((yh-m)/yh)**1.5; return grp(n, [box("b", R([xc(m), m, 0]), R([2*(w+o), y1-y0, 2*(t0+o)]), c, bevel=1, rotate=[0, 0, r4(lean(m))]), hollow], **k)
     b += [band("mouth", yh-.012, yh+.001, .0026, C), band("mouth_edge", yh-.0045, yh-.0005, .0040, E)]
     for i, y in enumerate((.632, .420)):
         b += [band(f"band{i}", y-.017, y+.017, .0026, C), band(f"band_a{i}", y+.0135, y+.0185, .0044, E), band(f"band_b{i}", y-.0185, y-.0135, .0044, E),
-              on(f"bosses{i}", y, [ball("boss", [0, 0, t0+.0018], [.012, .015, .0065], E, mirror="z"), ball("side", [.0165, 0, t0-.0012], [.0085, .011, .006], D, **XZ)]),
+              on(f"bosses{i}", y, [ball("boss", [0, 0, t0+.0028], [.012, .015, .0065], E, mirror="z"), ball("side", [.0145, 0, t0+.0016], [.0085, .011, .006], D, **XZ)]),
               on(f"lug{i}", y, [fine("l", [spl("lug", [(w0*.93-(i*.002)+.009*cos(a)*.8+.004, .009*sin(a), 0, .0028) for a in range(-150, 151, 50)], C)], F), fine("r", [spl("ring", [(w0+.0190-(i*.002)+.0115*cos(a), -.0060, .0115*sin(a), .0024) for a in range(0, 361, 40)], E)], F)])]
     # chape: cap over the point with a cusped upper edge and a button
-    ch = sweep("chape", w0+.0024, t0+.0024, C, .020, .118, square=True); yc = .118
-    b += [grp("Chape", [ch, *[on(f"cusp{s}", yc, [cyl("c", [s*.0185, .003, 0], .0165, .1, C, axis="z")], mode="sub") for s in (1, -1)]]), on("chape_line", .062, [grp("t", [ball("leaf", [0, .012, t0+.0008], [.010, .044, .0055], E), ball("leaf2", [.0095, -.006, t0-.0002], [.007, .026, .005], D, rotate=[0, 0, -16], **X)], mirror="z")]), band("chape_ring", .026, .032, .0045, E),
+    ch = band("chape", .020, .118, .0026, C); yc = .118
+    b += [grp("Chape", [ch, *[on(f"cusp{s}", yc, [cyl("c", [s*.0185, .003, 0], .0165, .1, C, axis="z")], mode="sub") for s in (1, -1)]]), on("chape_line", .062, [grp("t", [ball("leaf", [0, .012, t0+.0026], [.010, .044, .0055], E), ball("leaf2", [.0095, -.006, t0+.0022], [.007, .026, .005], D, rotate=[0, 0, -16], **X)], mirror="z")]), band("chape_ring", .026, .032, .0045, E),
           on("foot", .0225, [ball("cap", [0, .001, 0], [.0515, .030, .0285], C), ball("button", [0, -.0165, 0], [.0125, .014, .0125], E)])]
     # sword: hilt cast in one piece, blade in the sheath
     star = lambda n, g, z, c, **k: grp(n, [box("b", R([0, -.006, 0]), R([.080-2*g, .096-3*g, z]), c), *[cyl(f"u{i}", R([sx, sy, 0]), r4(r+g), .2, c, axis="z", mode="sub", **X) for i, (sx, sy, r) in enumerate(((.043, .041, .036), (.0485, -.047, .0415)))]], **k)
@@ -353,13 +353,136 @@ def talwar():
     gf = nspline([(yq+.010, .0125), (yq+.030, .0118), (yq+.045, .0145), (yq+.064, .0178), (yq+.082, .0150), (yq+.096, .0112), (yq+.110, .0118)]); T = Turned(gf)
     hilt += [trn("grip", [(gf(y), y) for y in np.linspace(yq+.010, yq+.110, 20)], C), *[hoop(f"grip_ring{i}", yq+y, gf(yq+y), .0036, E, round=1) for i, y in enumerate((.034, .040, .090, .096))]]
     for a in (0, 90): hilt.append(grp(f"medal{a}", [fine("m", [T.line("oval", [(a+34*sin(q), yq+.064+.0195*cos(q)) for q in range(0, 361, 30)], .0014, E, .1), T.leaf("bud", a, yq+.066, .0095, .017, .005, E), T.leaf("lf", a+14, yq+.055, .0055, .013, .004, D, 28), T.leaf("lf2", a-14, yq+.055, .0055, .013, .004, D, -28)], F)], **(dict(mirror="z") if a == 0 else X)))
-    hilt.append(grp("Pommel", [trn("disc", [(.0118, -.012), (.0135, -.009), (.018, -.005), (.028, -.001), (.0365, .0025), (.0382, .0045), (.0375, .0065), (.0350, .0068), (.0300, .0052), (.0215, .0050), (.0165, .0068), (.0130, .0105), (.0085, .0130), (.0065, .0155), (.0065, .0180), (.0100, .0205), (.0105, .0235), (.0080, .0275), (.0040, .0325), (0, .0365)], C), hoop("rim", .0048, .0372, .0040, E, round=1), ball("petal", [0, .0055, 0], [.0070, .0040, .0100], E, repeat=rad(16, .0265))], at=R([0, yq+.117, 0]), rotate=[0, 0, 7]))
+    hilt.append(grp("Pommel", [trn("disc", [(.0118, -.012), (.0135, -.009), (.018, -.005), (.028, -.001), (.0365, .0025), (.0382, .0045), (.0375, .0065), (.0350, .0068), (.0300, .0052), (.0215, .0050), (.0165, .0068), (.0130, .0105), (.0085, .0130), (.0065, .0155), (.0065, .0180), (.0100, .0205), (.0105, .0235), (.0080, .0275), (.0040, .0325), (0, .0365)], C), hoop("rim", .0048, .0372, .0040, E, round=1), ball("petal", [0, .0058, 0], [.0078, .0052, .0112], E, repeat=rad(16, .0265))], at=R([0, yq+.117, 0]), rotate=[0, 0, 7]))
     hilt.append(fine("Bow", [spl("bow", [(-.0455, yq+.002, 0, .0040), (-.0560, yq+.018, 0, .0038), (-.0635, yq+.044, 0, .0036), (-.0610, yq+.074, 0, .0034), (-.0510, yq+.098, 0, .0032), (-.0465, yq+.114, 0, .0030), (-.0500, yq+.1265, 0, .0029), (-.0580, yq+.1275, 0, .0028), (-.0600, yq+.1205, 0, .0027), (-.0555, yq+.1175, 0, .0027)], E)], F))
-    bl = [grp("Blade", [spl("blade", [(xc(y)+dx, y, 0, w) for y, w, dx in ((yh+.030, .0180, 0), (.62, .0180, 0), (.46, .0178, 0), (.30, .0175, 0), (.19, .0165, .0005), (.12, .0130, .0025), (.083, .0075, .006), (.064, .0012, .010))], "#a4a9ae")], size=[1, 1, .19])]
-    about = ("Talwar in its sheath, .94 m, hilt up, broad face to the front. Sheath: one oval section swept along the blade's arc, narrower towards the point, hollowed by a slot of the blade's shape; plum leather, a stamped piece with crossed lines at the mouth. Brass on it: mouth band, two bands with a lug and a carrying ring, a chape with a cusped edge, leaf and button. "
+    pts = [(xc(y)+dx, y, 0, w) for y, w, dx in ((yh+.030, .0180, 0), (.62, .0180, 0), (.46, .0178, 0), (.30, .0175, 0), (.19, .0165, .0005), (.12, .0130, .0025), (.085, .0100, .004))]
+    bl = [grp("Blade", [spl("blade", pts, "#a4a9ae"), box("thin", [.1, .4, 0], [1, 2, .0062], "#a4a9ae", mode="intersect"), bx("top", -.1, .1, yh+.008, 1, -.1, .1, "#a4a9ae", mode="sub"), spl("fuller", [(x+.007, y, .0121, .0100) for x, y, _, r in pts[:5]], "#8b9096", mode="sub", mirror="z")])]
+    about = ("Talwar in its sheath, .94 m, hilt up, broad face to the front. Sheath: one flat section with round edges swept along the blade's arc, narrower towards the point, hollowed by a slot of the blade's shape; plum leather, a stamped piece with crossed lines at the mouth. Brass on it: mouth band, two bands with a lug and a carrying ring, a chape with a cusped edge, leaf and button. "
              "Sword: a guard plate of four hollow sides with a sunk field, ridges and a blossom, its two langets astride the sheath; knobbed cross bars, a swelling grip with ovals, a tilted dished disc with petals and a bud, a hand guard that curls outwards. The curved steel blade stands in the slot. The sword with its hilt lifts out.")
     return about, tags("sword", ["talwar", "indian sword", "curved sword", "sabre", "scimitar", "sheathed sword"], "held", {"Leather": M("leather"), "Brass": M("brass", "polished"), "Brass_sword": M("brass", "polished"), "Steel_sword": M("steel", "polished")},
                        parts={"sword": {"layers": ["Brass_sword", "Steel_sword"], "joint": "loose"}}, setting=["palace", "battlefield"]), [L("Leather", lt, .5), L("Brass", b, .32, 1), L("Brass_sword", hilt, .3, 1), L("Steel_sword", bl, .25, 1)]
+
+# ================================================================ ribbed mace
+@design("arms/gada")
+def gada():
+    C, G, D, E = BR, DARK, BR_D, BR_L; yc, Rh, Hh = .672, .130, .127
+    T = Turned(lambda y: Rh*math.sqrt(max(1e-4, 1-abs((y-yc)/Hh)**2.1))); F = 3
+    ys = [yc+Hh*q for q in (-.965, -.93, -.88, -.81, -.72, -.60, -.45, -.28, -.10, .10, .28, .45, .60, .72, .81, .88, .93, .965)]
+    head = [trn("ball", [(T.f(y), y) for y in ys], C)]; lev = [yc+Hh*q for q in (-.95, -.84, -.62, -.32, 0, .32, .62, .84, .95)]
+    q = lambda grow: [(0, y) for y in lev]
+    head.append(grp("Furrows", [T.line(f"cut{a}", [(a, y) for y in lev], [.010, .012, .0135, .0145, .015, .0145, .0135, .012, .010], D, .45) for a in (0, 45, 90)], mode="sub", **XZ))
+    head.append(grp("Ribs", [T.line(f"rib{a}", [(a, y) for y in lev], [.0058, .0068, .0078, .0084, .0086, .0084, .0078, .0068, .0058], E, -.55) for a in (0, 45, 90)], **XZ))
+    orn = []
+    for i, a in enumerate((22.5, 67.5)):
+        m = lambda n, pts, c, r, **k: [T.line(f"{n}{i}{'lr'[s > 0]}", [(a+s*x, yc+y) for x, y in pts], r, c, .15, **k) for s in (1, -1)]
+        orn += [T.line(f"stem{i}", [(a, yc-.074), (a, yc-.040), (a, yc-.010)], .0036, E), *m("leafline", [(0, -.012), (6.5, .006), (7.5, .030), (4.5, .052), (0, .074)], E, .0036), *m("curl", [(0, -.066), (6, -.060), (10.5, -.040), (9.5, -.021), (6.0, -.023), (6.4, -.036)], C, [.0040, .0042, .0042, .0040, .0037, .0036]),
+                T.leaf(f"bud{i}", a, yc+.022, .016, .040, .010, E), *[T.leaf(f"side{i}{s}", a+s*11.5, yc+.022, .010, .032, .008, D, s*16) for s in (1, -1)], *[T.leaf(f"low{i}{s}", a+s*4.4, yc-.046, .007, .020, .007, D, s*22) for s in (1, -1)], *[T.leaf(f"up{i}{s}", a+s*8.5, yc+.066, .008, .020, .007, D, -s*24) for s in (1, -1)], T.leaf(f"dot{i}", a, yc+.090, .009, .009, .008, E), T.leaf(f"dot_low{i}", a, yc-.090, .009, .009, .008, E)]
+    head.append(grp("Ornament", [fine("o", orn, F)], **XZ)); head = [grp("Head", head, rotate=[0, 22.5, 0])]
+    # collars below and above the head, spike
+    fit = [trn("collar_low", [(.026, .468), (.034, .474), (.037, .482), (.034, .490), (.030, .496), (.031, .516), (.040, .526), (.056, .534), (.061, .541), (.058, .549), (.046, .554), (.046, .566)], C), hoop("collar_ring", .4820, .0345, .008, E, round=1), hoop("collar_ring2", .5415, .0585, .009, E, round=1), ball("collar_bead", [0, .506, 0], [.009, .016, .009], E, repeat=rad(16, .0305)),
+           trn("collar_up", [(.046, .778), (.050, .790), (.064, .797), (.067, .803), (.062, .810), (.050, .815), (.045, .822), (.047, .828), (.042, .835), (.028, .842), (.021, .850), (.021, .856), (.027, .861)], C), hoop("up_ring", .8035, .0640, .009, E, round=1), hoop("up_ring2", .8275, .0445, .007, E, round=1), ball("up_leaf", [0, .7925, 0], [.0140, .0150, .0140], E, repeat=rad(20, .0600)),
+           trn("spike", [(.022, .855), (.030, .861), (.0315, .867), (.0300, .873), (.0255, .888), (.0170, .908), (.0085, .928), (0, .946)], E), hoop("spike_ring", .8650, .0300, .0050, C, round=1)]
+    # shaft: turned rod with bands; bud at the foot
+    sh = [trn("shaft", [(.0195, .080), (.0190, .100), (.0185, .200), (.0190, .300), (.0205, .400), (.0230, .470)], C)]; rs = lambda y: .0185+max(0, y-.25)*.018
+    for i, y in enumerate((.112, .124, .250, .262, .372, .384, .440, .452)): sh.append(hoop(f"band{i}", y, rs(y)+.0005, .0062, E, round=1))
+    TS = Turned(rs)
+    for k, (y0, y1, n) in enumerate(((.187, .100, 1), (.317, .095, 1))):
+        o = [w for i in range(3) for y in (y0-.032+.032*i,) for w in (TS.leaf(f"dia{k}{i}", 0 if i % 2 else 45, y, .0125, .030, .0055, E if i == 1 else D), TS.leaf(f"dib{k}{i}", 90 if i % 2 else 45, y, .0125, .030, .0055, E if i == 1 else D))[:2 if i % 2 else 1]]
+        sh.append(grp(f"Leaves{k}", o, **XZ))
+    sh += [ball("dots", [0, .118, 0], [.0052, .0052, .0052], D, repeat=rad(14, .0188)), ball("neck_leaf", [0, .418, 0], [.0100, .036, .0070], E, repeat=rad(10, .0205)),
+           trn("bud", [(0, 0), (.0070, .006), (.0150, .018), (.0235, .034), (.0275, .044), (.0265, .051), (.0200, .057), (.0175, .062), (.0215, .067), (.0290, .072), (.0300, .078), (.0265, .084), (.0195, .090)], C), hoop("bud_ring", .0760, .0285, .0060, E, round=1), ball("bud_leaf", [0, .030, 0], [.0125, .034, .0100], E, repeat=rad(8, .0195))]
+    about = ("Brass mace, .95 m, head up. Mass: a turned slender shaft and a near round head, both one profile. Head: eight furrows cut from pole to pole, a raised rib standing in each; every gore between them carries a raised bud in a leaf-shaped line with scrolls and small leaves that lie on the curve (one quarter built, folded by two mirrors). "
+             "Added: moulded collars with beads and a ring of leaves below and above, a turned spike, paired rings and raised leaves on the shaft, a leafed bud at the foot. Grip between the lower ring pairs.")
+    return about, tags("mace", ["gada", "indian mace", "hanuman mace", "club", "war mace", "royal mace"], "held", {"Brass": M("brass", "polished", hollow=True)}, setting=["palace", "temple", "battlefield"], style=["ornate"]), [L("Brass", head+fit+sh, .32, 1)]
+
+# ================================================================ door ring, elephant
+@design("hardware/knocker_elephant")
+def knocker_elephant():
+    from he44 import elephant_head
+    P = dict(C="#8f7038", G="#43320f", D="#765a28", E="#a98a4c"); C, G, D, E = P["C"], P["G"], P["D"], P["E"]
+    # y 0 is the middle of the plate while building; back on z 0
+    def star(n, g, z0, z1, c, cut=0, **k):         # eight-pointed outline: two squares and a disc, shoulders beside the four main points
+        h = .0715-g; zc, d = (z0+z1)/2, z1-z0
+        kids = [box("sq", R([0, 0, zc]), R([2*h, 2*h, d]), c), box("sq45", R([0, 0, zc]), R([2*h, 2*h, d]), c, rotate=[0, 0, 45]), cyl("disc", R([0, 0, zc]), r4(.0850-g), r4(d), c, axis="z"),
+                *[grp(f"ogee{i}", [cyl("c", R([.0150, .0790, zc]), r4(.0112-g*.5), r4(d), c, axis="z", **X)], rotate=[0, 0, 90*i]) for i in range(4)]]
+        return grp(n, kids, **k)
+    pl = [grp("Plate", [star("rim", 0, 0, .0125, C), star("sunk", .0062, .0088, .05, G, mode="sub"), star("bead", .0100, .004, .0105, E), star("inner", .0128, .0080, .05, G, mode="sub")])]
+    orn = []
+    for i, a in enumerate((0, 45, 90, 135, 180)):         # a palmette in each point, mirrored in x
+        k = X if i not in (0, 4) else {}
+        orn.append(grp(f"palm{i}", [grp("t", [ball("bud", [0, .0775, .0085], [.0125, .0215, .0100], E), ball("cut", [0, .0770, .0135], [.0055, .0120, .0040], G, mode="sub"), *[ball(f"side{s}", R([s*.0105, .0690, .0082]), [.0075, .0190, .0080], C, rotate=[0, 0, -s*28]) for s in (1, -1)]], rotate=[0, 0, -a])], **k))
+    for i, a in enumerate((22.5, 67.5, 112.5, 157.5)):
+        r = [(.0125*(1-.72*t)*cos(200-430*t)*s, .0655+.0118*(1-.72*t)*sin(200-430*t), .0086, .0027) for s in (1,) for t in np.linspace(0, 1, 9)]
+        orn.append(grp(f"scroll{i}", [grp("t", [fine("s", [spl("curl", r, C)], 4), ball("eye", [0, .0655, .0086], [.0060, .0060, .0070], E), ball("leaf", [.0, .0820, .0080], [.0065, .0090, .0070], D)][:2], rotate=[0, 0, -a])], **X))
+    pl.append(grp("Relief", orn)); pl.append(cyl("disc", [0, 0, .010], .054, .012, D, axis="z", round=.2)); pl.append(cyl("disc_bead", [0, 0, .0148], .0025, .005, E, axis="z", round=.9, repeat=rad(36, .0515, "y")))
+    # head: the carved elephant of the kit, bare, its skull sunk in the plate
+    hs = .112; hd = elephant_head(P, ear_a=4, dress=False, tusk=.95, rings=13)
+    F = Hide(hd[:8]); fr_ = lambda x, y: (V(x, y, 4.), V(0, 0, -1.))
+    wr = [groove(f"wrinkle{i}", F, fr_, [(-w, y+.012), (0, y-.010), (w, y+.012)], .0085, G, .008) for i, (y, w) in enumerate(((.20, .10), (.145, .115), (.09, .12)))]+[groove("brow_line", F, fr_, [(.030, .33), (.045, .24), (.040, .16)], .009, G, .008, **X)]
+    head = grp("Head", hd+wr, at=[0, .026, .034], size=hs); zr, yr, Rr = .0390, -.0500, .0745
+    ry = yr-Rr+.0
+    loop = grp("ring_way", [fine("w", [spl("way", [(Rr*sin(a), ry+Rr*cos(a), zr, .0125) for a in range(-60, 61, 15)], G)], 2)], mode="sub")
+    lugs = [grp("Lug", [cyl("lug", [0, yr+.002, zr-.014], .0150, .046, D, axis="z", round=.2), loop])]
+    body = grp("Body", [head, bx("back", -.2, .2, -.3, .3, -.2, .0, C, mode="sub"), loop])
+    rivets = [grp("rivets", [ball("rivet", [.0585, .0585, .0100], [.0085, .0085, .0080], E)], mirror="x")] if 0 else []
+    rg = [grp("Ring", [spl("ring", [(Rr*sin(a), ry+Rr*cos(a), zr, .0104) for a in range(0, 361, 24)], "#9a7a3e"),
+                       ball("drop", R([0, ry-Rr-.001, zr]), [.040, .044, .040], E), *[grp(f"cuffs", [cyl("cuff", R([.0225, 0, 0]), .0140, .0065, C, axis="x", round=.5), cyl("cuff2", R([.0310, .0, 0]), .0128, .0050, D, axis="x", round=.5)], at=R([0, ry-Rr+.0025, zr]), mirror="x")]])]
+    dy = -(ry-Rr-.023); mv = lambda n, k: [grp(n, k, at=R([0, dy, 0]))]
+    about = ("Cast brass door ring, .29 m high, back flat on the wall. Mass: a plate whose outline is two crossed squares, a disc and small shoulders beside the main points, with a raised rim, a bead line and a sunk ground. Carved on it: a palmette in every main point, a scroll between them, a beaded disc. Out of it comes an elephant's head in the round: domed skull with cut wrinkles, lidded eyes, veined ears, ringed trunk that hangs down and curls, two tusks. "
+             "Below the jaw, behind the trunk, a lug is bored for the ring; the ring is thick, with a ball between two pairs of cuffs, swings to the front and is a part of its own.")
+    M_ = lambda: M("brass", "polished", condition=["tarnished"])
+    return about, tags("door_knocker", ["elephant door knocker", "door ring", "elephant knocker", "door handle", "temple door ring"], "wall", {"Brass": M_(), "Brass_ring": M_()}, parts={"ring": {"layers": ["Brass_ring"], "joint": "hinge", "pivot": R([0, ry+Rr+dy, zr]), "axis": [1, 0, 0]}}, depicts="elephant", setting=["temple", "palace", "home"], style=["ornate"]), \
+        [L("Brass", mv("Mount", pl+lugs+[body]), .38, 1), L("Brass_ring", mv("Ring_at", rg), .34, 1)]
+
+# ================================================================ door ring, lion
+@design("hardware/knocker_lion_indian")
+def knocker_lion_indian():
+    P = dict(C="#a07c3a", G="#4d3712", D="#87672d", E="#b8954e"); C, G, D, E = P["C"], P["G"], P["D"], P["E"]; s_ = lambda n, pts, c=C, b=.01, **k: spl(n, pts, c, b, **k)
+    # unit: half the width of the mane; the line of the eyes at y 0, back on z 0
+    mass = [ball("skull", [0, .08, .12], [1.04, 1.02, .78], C), ball("forehead", [0, .24, .28], [.66, .44, .42], C, blend=.08), ball("cheek", [.27, -.16, .26], [.42, .60, .48], C, blend=.08, **X), ball("cheekbone", [.36, -.07, .33], [.24, .16, .24], C, blend=.08, **X),
+            box("muzzle", [0, -.36, .42], [.46, .34, .56], C, round=.8, blend=.09), s_("bridge", [(0, .16, .40, .125), (0, .0, .52, .120), (0, -.14, .62, .118), (0, -.25, .68, .110)], C, .06), ball("pad", [.150, -.455, .60], [.33, .28, .34], C, blend=.03, **X)]
+    F = Hide(mass); fr_ = lambda x, y: (V(x, y, 4.), V(0, 0, -1.)); ob = look([.2, -.1, .3], 32, 0)
+    jaw = [ball("jaw", [0, -.775, .34], [.40, .24, .52], C), ball("chin", [0, -.80, .50], [.30, .20, .24], C, blend=.05), s_("lip_low", [(0, -.722, .605, .036), (.09, -.722, .580, .036), (.155, -.700, .510, .034), (.185, -.650, .40, .030)], D, .012, **X)]
+    mouth = grp("mouth", [box("gape", [0, -.640, .52], [.40, .13, .56], G, round=.7), ball("throat", [0, -.64, .30], [.34, .17, .3], G)], mode="sub", blend=.012)
+    f = [mouth, s_("tongue", [(0, -.705, .30, .070), (0, -.700, .46, .060), (0, -.690, .55, .030)], D, .01)]
+    f += [s_("fang", [(.118, -.555, .660, .034), (.122, -.625, .665, .026), (.118, -.672, .650, .010)], E, 0, **X), s_("fang_low", [(.140, -.735, .565, .032), (.143, -.665, .580, .025), (.138, -.615, .575, .010)], E, 0, **X), *[ball(f"tooth{i}", [x, -.580, z], [.044, .055, .04], E, **X) for i, (x, z) in enumerate(((.024, .675), (.070, .672)))]]
+    f += [ball("nose", [0, -.285, .755], [.27, .155, .15], C, blend=.02), ball("wing", [.098, -.292, .725], [.145, .130, .15], C, blend=.02, **X), ball("nostril", [.085, -.318, .795], [.088, .052, .08], G, mode="sub", blend=.008, rotate=[0, 0, 24], **X)]
+    F2 = Hide(mass+f[-3:-1])
+    f += [groove("philtrum", F2, fr_, [(0, -.365), (0, -.43), (0, -.52), (0, -.60)], .013, G, .022)]
+    side_ = look([.15, -.45, .5], 42, 0); whisk = [groove(f"whisker{i}", F, side_, [(-.10, y), (.0, y+.012), (.11, y+.022), (.20, y+.05)], .0115, G, .014, **X) for i, y in enumerate((.062, .015, -.034))]
+    f += whisk+[groove("muzzle_line", F, look([.25, -.2, .4], 35, 0), [(-.13, .10), (-.06, .0), (.02, -.10), (.05, -.22)], .015, G, .014, **X), groove("cheek_line", F, look([.3, -.2, .3], 42, 0), [(-.02, .07), (.04, -.03), (.06, -.15), (.03, -.27)], .015, G, .012, **X)]
+    # eyes: a socket under a heavy brow, ball, two lids
+    v = look([.265, .0, .3], 24, 0); (p,), (nn,) = F.hits([v(0, 0)]); fr = frame(nn, (0, 1, 0))
+    f += [ball("socket", R(p+nn*.012), [.265, .150, .10], G, mode="sub", blend=.03, rotate=fr, **X),
+          grp("Eye", [ball("eyeball", [0, 0, -.030], [.150, .120, .120], E), cyl("iris", [-.006, .0, .032], .034, .03, G, axis="z", mode="sub"), ball("pupil", [-.006, 0, .020], [.036, .036, .02], E),
+                      s_("lid_up", [(-.112, -.022, -.006, .017), (-.058, .038, .024, .024), (.010, .052, .028, .025), (.075, .030, .010, .022), (.115, -.010, -.02, .015)], C, .008), s_("lid_low", [(-.112, -.024, -.006, .016), (-.050, -.050, .016, .019), (.020, -.054, .018, .019), (.080, -.034, .002, .017), (.115, -.010, -.02, .014)], C, .008)], at=R(p), rotate=fr, **X),
+          lay("brow", F, fr_, [(.075, .075), (.120, .135), (.215, .150), (.330, .125), (.420, .055)], [.042, .064, .064, .050, .024], .008, C, .035, **X), *[groove(f"frown{i}", F, fr_, q, .014, G, .014, **X) for i, q in enumerate((((.040, .10), (.045, .19), (.085, .27)), ((.150, .235), (.215, .275), (.300, .265))))], groove("under_eye", F, look([.265, .0, .3], 24, 0), [(-.10, -.105), (.0, -.125), (.10, -.095)], .012, G, .010, **X)]
+    ear = grp("ear", [ball("leaf", [0, .055, 0], [.29, .36, .17], C), ball("cup", [0, .045, .085], [.18, .245, .15], G, mode="sub"), *[s_(f"hair{i}", [(x, -.07, .045, .030), (x*1.25, .02, .045, .026), (x*.8, .10, .03, .010)], D, .004) for i, x in enumerate((-.035, .035))]], at=[.535, .355, .22], rotate=[-10, 18, -44], **X)
+    # mane: tapering locks in three rows on a dark core, leaving the face along a radius and falling with gravity; every second one parted by a line
+    core = [ball("core", [0, -.10, .02], [1.52, 1.66, .50], G), ball("core_low", [0, -.72, .08], [.92, .80, .46], G)]
+    dr = lambda a: V(sin(a), cos(a), 0)
+    def lk(n, a, sc, L, z0, z1, r, c, flip, line=False):
+        ry = .56 if a < 90 else .66; q = V(.53*sin(a)*sc, -.08+ry*cos(a)*sc, z0); g = sin(a); k = X if a > 1 and a < 179 else {}
+        dz = V(0, 0, (z1-z0)/3); p1 = q+dr(a+8*g)*L*.36+dz*.5; p2 = p1+dr(a+42*g+flip*10)*L*.36+dz; p3 = p2+dr(a+66*g-flip*26)*L*.32+dz; p4 = p3+dr(a+40*g-flip*62)*L*.18+dz*.5; pt = [q, p1, p2, p3, p4]; rr = [r*.72, r, r*.92, r*.60, .012]
+        o = [spl(n, [(*w, t) for w, t in zip(pt, rr)], c, 0, **k)]
+        if line: o.append(spl(n+"_line", [(*(w+V(0, 0, t*.98)), .010) for w, t in list(zip(pt, rr))[:4]], G, .004, mode="sub", **k))
+        return o
+    mane = []
+    for row, (angs, sc, ln, z0, z1, r) in enumerate(((np.linspace(0, 180, 14), 1.16, .46, .25, .06, .084), (np.linspace(6, 174, 13), 1.03, .42, .36, .19, .078), (np.linspace(0, 142, 11), .90, .36, .45, .33, .066))):
+        for i, a in enumerate(angs):
+            low = max(0, (a-120)/60); mane += lk(f"lock{row}_{i}", float(a), sc, ln*(1+.16*low+.05*sin(i*140)), z0-.05*low*(row > 0), z1-.04*low, r*(1+.08*cos(i*100)), (C, D, E)[(i+row) % 3] if row else (D, C)[i % 2], 1 if (i+row) % 2 else -1, True)
+    beard = [q for i, (x, y, z, ln) in enumerate(((0, -.845, .50, .34), (.075, -.835, .485, .30), (.140, -.800, .43, .27), (.040, -.795, .575, .20), (.105, -.775, .540, .18))) for q in [s_(f"beard{i}", [(x, y, z, .040), (x*1.15, y-ln*.35, z-.015, .050), (x*1.05, y-ln*.70, z-.06, .036), (x*.75, y-ln, z-.10, .010)], (E, C, D)[i % 3], 0, **(X if x else {}))]]
+    beard += [s_("beard_line", [(0, -.86, .556, .010), (0, -.98, .540, .010), (0, -1.10, .480, .010)], G, .003, mode="sub")]
+    zr, Rr, rt = .47, .515, .068; ytop = -.648; yc = ytop-Rr; k_ = .1155; dy = (-(yc-Rr-.125))*k_
+    way = grp("ring_way", [s_("way", [(Rr*sin(a), yc+Rr*cos(a), zr, rt+.012) for a in range(-75, 76, 15)], G)], mode="sub")
+    back = bx("back", -3, 3, -3, 3, -3, 0, C, mode="sub")
+    lion = grp("Lion", [grp("Mane", core+mane), ear, grp("Jaw", jaw+beard), grp("Face", mass+f), way, back], at=R([0, dy, 0]), size=k_)
+    rg = grp("Ring", [s_("ring", [(Rr*sin(a), yc+Rr*cos(a), zr, rt) for a in range(0, 361, 24)], E, 0), ball("drop", [0, yc-Rr-.005, zr], [.25, .25, .25], C), *[grp("cuffs", [cyl("cuff", [.135, 0, 0], .092, .042, C, axis="x", round=.6)], at=R([0, yc-Rr+.010, zr]), **X)]], at=R([0, dy, 0]), size=k_)
+    about = ("Cast brass door ring, .30 m high, back flat on the wall. Mass: the head of a lion in high relief: skull, brow, cheeks, broad nose bridge and two whisker pads blended as one, the lower jaw apart. Cut: open mouth, eye sockets, nostrils, whisker, cheek and frown lines that lie on the surface. "
+             "Added: lidded eyes, brows, fangs, cupped ears, a beard. Mane: three rows of tapering locks, each parted by a line, that leave the face like rays and fall downwards; built on one side and mirrored. The ring lies in the jaws, in a channel cut to its shape, has a ball between cuffs, swings to the front and is a part of its own.")
+    M_ = lambda: M("brass", "polished")
+    return about, tags("door_knocker", ["lion door knocker", "door ring", "lion knocker", "door handle", "lion head"], "wall", {"Brass": M_(), "Brass_ring": M_()}, parts={"ring": {"layers": ["Brass_ring"], "joint": "hinge", "pivot": R([0, dy+ytop*k_, zr*k_]), "axis": [1, 0, 0]}}, depicts="lion", setting=["temple", "palace", "home"], style=["ornate"]), \
+        [L("Brass", [lion], .36, 1), L("Brass_ring", [rg], .32, 1)]
 
 # ================================================================ writing
 NUM = {}

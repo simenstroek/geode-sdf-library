@@ -85,8 +85,8 @@ def plinth(W, D_, H, P, pitch=.11, dots=True):
     nx, nz = round((W-2*u)/pitch), round((D_-2*u)/pitch); px, pz = (W-1.2*u)/nx, (D_-1.2*u)/nz
     k = [b("foot", 0, 0, .27, C, .08), b("foot_line", -.1, .115, .150, G, 0, mode="seam", blend=.006), b("step", u*.8, .25, .36, D, .05), b("core", u*1.9, .34, .74, D, 0), b("top", 0, .72, 1, C, .08)]
     yp, h = .535*H, .40*H
-    k += [ball("petal_x", [0, yp, D_/2-u*1.6], R([px*1.06, h, u*2.2]), C, repeat=lin(nx, 1, 1, px, 0, 0), mirror="z"), ball("petal_z", [W/2-u*1.6, yp, 0], R([u*2.2, h, pz*1.06]), C, repeat=lin(1, 1, nz, 0, 0, pz), mirror="x"), ball("corner", [W/2-u*1.7, yp, D_/2-u*1.7], R([u*2.6, h, u*2.6]), C, mirror="xz")]
-    k += [ball("tip_x", [0, yp+h*.34, D_/2-u*.72], R([px*.34, h*.30, u*.8]), E, repeat=lin(nx, 1, 1, px, 0, 0), mirror="z"), ball("tip_z", [W/2-u*.72, yp+h*.34, 0], R([u*.8, h*.30, pz*.34]), E, repeat=lin(1, 1, nz, 0, 0, pz), mirror="x")]
+    def pet(p): return [lens("leaf", [0, 0, 0], h*.62, p*.47, u*2.4, C, rotate=[0, 0, 90]), lens("inner", [0, -h*.05, u*.95], h*.44, p*.29, u*.9, E, rotate=[0, 0, 90])]
+    k += [grp("petals_x", [grp("p", pet(px), at=R([0, yp, D_/2-u*1.5]), repeat=lin(nx, 1, 1, px, 0, 0))], mirror="z"), grp("petals_z", [grp("t", [grp("p", pet(pz), repeat=lin(nz, 1, 1, pz, 0, 0))], at=R([W/2-u*1.5, yp, 0]), rotate=[0, 90, 0])], mirror="x"), grp("corner", [grp("t", pet(px*.8), rotate=[0, 45, 0])], at=R([W/2-u*1.75, yp, D_/2-u*1.75]), mirror="xz")]
     if dots: r = H*.085; k += [ball("stud_x", [0, .86*H, D_/2], R([2*r, 2*r, r]), E, repeat=lin(nx, 1, 1, px, 0, 0), mirror="z"), ball("stud_z", [W/2, .86*H, 0], R([r, 2*r, 2*r]), E, repeat=lin(1, 1, nz, 0, 0, pz), mirror="x")]
     return grp("Plinth", k)
 
@@ -149,7 +149,7 @@ def nandi():
     head = grp("Head", hm+hd, at=[0, 1.000, .640], rotate=[14, 0, 0])
     bull = grp("Bull", [grp("cut", body+hooves+[bx("floor", -2, 2, -.02, 3, -2, 2, C, 0, mode="intersect")]), *lines, *cl, *gar, *tail, head], at=[0, HY-.002, -.085], size=.96)
     about = ("Kneeling bull carved from one block of grey granite with its plinth, looks along +z. Mass: barrel, belly, rump, shoulders, hump, neck and dewlap blended; the hind legs lie folded along the belly, the left foreleg is tucked under, the right one is set forward with its hoof down. Cut: cloven hooves, dewlap folds, creases of thigh, flank and arm, nostrils, mouth, lids. Cloth: the body a little larger, clipped, with corded hem, beads and a lotus. Added: horns with rings, ears, halter with a jewel, a string of nuts, a cord of bells with one large bell, the tail laid over the left thigh. Plinth: foot, one ring of repeated lotus petals, slab with studs. Mostly mirrored in x; forelegs and tail are not.")
-    return about, tags("statue", ["nandi", "bull statue", "stone bull", "temple bull", "kneeling bull", "sacred bull"], "ground", {"Stone": CARVED("granite")}, setting=["temple"], depicts="bull", sockets=heads((0, 1.27, .50), .27)), [L("Stone", [plinth(.98, 1.80, HY, P), bull], .8)]
+    return about, tags("statue", ["nandi", "bull statue", "stone bull", "temple bull", "kneeling bull", "sacred bull"], "ground", {"Stone": CARVED("granite")}, setting=["temple"], depicts="bull", sockets=heads((0, 1.27, .50), .27)), [L("Stone", [plinth(.98, 1.80, HY, P, .088), bull], .8)]
 
 # ================================================================ shared parts of the seated and dancing figures
 from types import SimpleNamespace
@@ -278,7 +278,7 @@ def statue_nataraja():
     h3, w3 = hand_("R", C, .186, (.10, .75, .55), grip=dg, along=(1, .12, 0), r=.021, b=.9); h4, w4 = hand_("L", C, .186, (.10, .22, .95), (-.05, 1, -.20), at=fl+V(-.005, -.03, -.09), pose="hold", b=.9)
     lim["backR"] = reach(sh(-1), w3, (-.6, -1, -.1)); lim["backL"] = reach(sh(1), w4, (.6, -1, -.1))
     skin += [t.shape(n, C, .02) for n, t in lim.items()]; skin = [grp("Skin", skin), *Q.hand("R", C), *Q.hand("L", C), *h3, *h4, *Q.foot("R", C), *Q.foot("L", C)]
-    drum = [put("Drum", basis((1, .12, 0), (0, 0, 1)), dg, [lathe("d", [0, 0, 0], [[.062, -.095], [.066, -.088], [.062, -.080], [.045, -.050], [.022, -.012], [.022, .012], [.045, .050], [.062, .080], [.066, .088], [.062, .095]], E), cyl("cord", [0, 0, 0], .030, .018, D, round=.5)])]
+    drum = [put("Drum", basis((1, .12, 0), (0, 0, 1)), dg, [lathe("d", [0, 0, 0], [[.074, -.128], [.080, -.118], [.074, -.106], [.050, -.062], [.022, -.014], [.022, .014], [.050, .062], [.074, .106], [.080, .118], [.074, .128]], E), cyl("cord", [0, 0, 0], .030, .018, D, round=.5)])]
     flame = [grp("Flame", [lathe("cup", [0, 0, 0], [[.0, -.020], [.034, -.018], [.050, .0], [.054, .014]], D), s_("tongue", [(0, .0, 0, .040), (.0, .050, 0, .040), (-.012, .100, 0, .026), (.004, .160, 0, .0105)], E, 0), s_("tongue2", [(.026, .010, 0, .024), (.044, .050, 0, .021), (.034, .100, 0, .0105)], E, .008), s_("tongue3", [(-.026, .010, 0, .024), (-.046, .045, 0, .020), (-.042, .090, 0, .0105)], E, .008)], at=R(fl+V(-.005, .012, .0)))]
     # waistcloth: hips and upper thighs a little larger, with folds, belt, sash ends
     hips = bigger([x for x in torso if x["name"] in ("Pelvis",)], .010, D); cl = [grp("Cloth", [*hips, *[spl("thigh"+q, [(*t.at(u)[:3], t.at(u)[3]+.010) for u in (0, .15, .30, .44)], D, .03) for q, t in (("R", lim["legR"]), ("L", lim["legL"]))]])]
@@ -307,7 +307,7 @@ def statue_nataraja():
     hair += [ball("curl", R([.335*sin(a), .735-.05*abs(sin(a)), -.03+.395*cos(a)]), [.080, .080, .070], D, **(X if a else {})) for a in (0, 16, 33, 51, 70)]
     hair += [turned("band", [(0, .80), (.375, .801), (.392, .82), (.392, .86), (.375, .88), (0, .881)], E), turned("jata", [(0, .86), (.335, .861), (.345, .92), (.325, .98), (.305, 1.0), (.318, 1.05), (.295, 1.12), (.262, 1.14), (.272, 1.19), (.245, 1.26), (.205, 1.28), (.212, 1.32), (.175, 1.39), (.120, 1.415), (.125, 1.45), (.07, 1.50), (0, 1.52)], D)]
     hair[-2]["at"] = R(V(*hair[-2]["at"])+V(0, 0, -.06)); hair[-1]["at"] = R(V(*hair[-1]["at"])+V(0, 0, -.07))
-    hair += [ball("groove", [0, 1.09, -.07], [.028, .60, .050], G, mode="sub", repeat=rad(16, .315), rotate=None), *[ball(f"leaf{i}", R([0, .985, -.07]), [.10, .19, .05], E, repeat=rad(9, .315)) for i in range(1)], s_("moon", [(.13+.075*cos(a), 1.17+.075*sin(a), .185, .022*(1-abs(a+45)/130*.55)) for a in range(-155, 66, 30)], E, 0), grp("Plaque", [ball("leaf", [0, .07, 0], [.13, .22, .05], E), ball("gem", [0, .04, .02], [.055, .080, .04], D)], at=[0, .86, .315])]
+    hair += [ball("groove", [0, 1.09, -.07], [.028, .60, .050], G, mode="sub", repeat=rad(16, .315), rotate=None), *[ball(f"leaf{i}", R([0, .985, -.07]), [.10, .19, .05], E, repeat=rad(9, .315)) for i in range(1)], s_("moon", [(.13+.075*cos(a), 1.17+.075*sin(a), .265, .024*(1-abs(a+45)/130*.55)) for a in range(-155, 66, 30)], E, 0), grp("Plaque", [ball("leaf", [0, .07, 0], [.13, .22, .05], E), ball("gem", [0, .04, .02], [.055, .080, .04], D)], at=[0, .86, .315])]
     fly = []
     for i, (y0, y1, y2, x2, dz) in enumerate(((.86, 1.10, .98, 1.62, 0), (.74, .86, .74, 1.86, .015), (.62, .62, .48, 1.92, 0), (.50, .38, .24, 1.78, .015), (.38, .14, .02, 1.48, 0))):
         fly.append(s_(f"lock{i}", [(.26, y0, -.30, .070), (.60, (y0+y1)/2+.05, -.29+dz, .066), (1.0, y1, -.27+dz, .062), (1.35*x2/1.8, (y1+y2)/2-.045, -.25+dz, .058), (x2, y2+.02, -.24+dz, .052), (x2+.085, y2+.100, -.24+dz, .043), (x2+.01, y2+.170, -.24+dz, .034), (x2-.055, y2+.105, -.24+dz, .026)], D, 0, **X))
@@ -327,7 +327,57 @@ def statue_nataraja():
     base = [box("slab", [0, .024, 0], [.76, .048, .72], C, round=.06), box("slab_line", [0, .024, 0], [1, .007, 1], G, mode="seam", blend=.004), box("slab2", [0, .055, 0], [.72, .020, .69], D, round=.05), lotus_seat(.350, .125, P, 14, .060)]
     about = ("Dancing Shiva (Nataraja), cast bronze, looks along +z. Mass: a posed body on the bent right leg, the left leg lifted across; the right foot stands on the dwarf who lies on the lotus base. Four arms: the front right hand raised open, the front left arm laid across the chest and pointing to the lifted foot, the back hands with the hourglass drum and a bronze flame on a dish. Calm face with lowered lids, a tall crown of matted hair with the crescent, long locks that fly out to both sides and curl. "
              "Waistcloth: hips and thighs a little larger, with cut folds, belt, clasp and a sash that reaches the ring. Ring: a disc minus a disc, a cut line, one bead and one plain flame-shaped point repeated round it. Base: slab and round double lotus of repeated petals. Not mirrored: the pose is not.")
-    return about, tags("statue", ["nataraja", "dancing shiva", "shiva statue", "hindu bronze", "temple bronze", "cosmic dancer"], "ground", {"Metal": {"material": "bronze"}}, setting=["temple"], depicts="shiva", sockets=heads((0, 1.2, 0), .13)), [L("Metal", [*base, *rg, fig], .4, .85)]
+    return about, tags("statue", ["nataraja", "dancing shiva", "shiva statue", "hindu bronze", "temple bronze", "cosmic dancer"], "ground", {"Metal": {"material": "bronze"}}, setting=["temple"], depicts="shiva", sockets=heads(Q.on("head", (0, .70, -.06))*f+V(.015, .185+.262*f, 0), .70*Q.hs*f)), [L("Metal", [*base, *rg, fig], .4, .85)]
+
+# ================================================================ seated Buddha
+SND = dict(C=BUFF, G=BUFF_J, D=BUFF_D, E=BUFF_L)
+def fade(m, o=-.004, e=-.0155): return [e, *([o-.004]+[o]*(m-4)+[o-.004]), e]
+def curls(c, h, keep, n, d, col):
+    """Snail curls as small balls spread evenly over an ellipsoid (centre c, half axes h), mirrored in x: keep(p) says where hair grows."""
+    o = []; g = math.pi*(3-math.sqrt(5))
+    for i in range(n):
+        y = 1-2*(i+.5)/n; r = math.sqrt(1-y*y); a = g*i; u = V(r*math.sin(a), y, r*math.cos(a)); p = V(*c)+u*V(*h)
+        if u[0] >= .045 and keep(p): o.append(ball(f"curl{i}", R(p), [d]*3, col, mirror="x"))
+        elif abs(u[0]) < .045 and keep(p): o.append(ball(f"curl{i}", R(p*V(0, 1, 1)), [d]*3, col))
+    return o
+def statue_buddha_indian():
+    P = SND; C, G, D, E = P["C"], P["G"], P["D"], P["E"]; s_ = lambda n, pts, c=C, b=.02, **k: spl(n, pts, c, b, **k); f = 1.25; HY = .27
+    Q = Person(1.76, "m", .98, pelvis=dict(at=(0, -.02), drop=.825), chest=(1, 0, 0), head=(5, 0, 0), head_size=1.19, feet=dict(L=dict(ankle=(-.12, .13, .30)), R=dict(ankle=(.12, .17, .32))),
+               hands=dict(L=dict(at=(.118, .250, .225), fwd=(-1, 0, .10), palm=(0, 1, -.10), pose="flat"), R=dict(at=(-.112, .285, .220), fwd=(1, 0, .10), palm=(0, 1, -.10), pose="flat")), elbows=dict(L=(1, -.45, -.25), R=(-1, -.45, -.25)))
+    Q.report(); J = Q.J; lw = .014
+    torso = Q.torso(C, lw, waist=.92); lt = Tube([(.09, .125, -.02, .118), (.24, .115, .09, .112), (.385, .095, .185, .088), (.27, .100, .285, .080), (.08, .105, .325, .066), (-.02, .110, .320, .054)]); rt = Tube([(-.09, .125, -.02, .118), (-.24, .115, .09, .112), (-.385, .095, .185, .088), (-.27, .115, .290, .080), (-.08, .145, .335, .064), (.03, .160, .325, .052)])
+    al, ar = (Q.arm_tube(q, lw+.004) for q in "LR")
+    robe = [*torso, lt.shape("leg_l", C, .035), rt.shape("leg_r", C, .025), al.shape("arm_l", C, .03), ar.shape("arm_r", C, .03)]
+    # cloth that hangs from the forearms on to the thighs
+    robe += [s_("fall0", [(.245, .40, .03, .050), (.275, .28, .07, .060), (.285, .17, .10, .070)], C, .045, **X), s_("fall1", [(.235, .30, .14, .042), (.265, .22, .16, .050), (.275, .16, .16, .060)], C, .045, **X)]
+    neck = [put("neck_cut", rot((14, 0, 0)), Q.on("chest", (0, .400, .040)), [ball("scoop", [0, 0, 0], [.170, .130, .165], C)], mode="sub", blend=.006)]
+    F = Hide(torso); v = around(-.02); ny = J["neck"][1]
+    def u_fold(i, y0, dip, half, r=.0125, side_=0, m=9):     # one hanging fold: a catenary from shoulder to shoulder
+        t = np.linspace(-1, 1, m); pts = [(side_+half*q, y0-dip*(1-abs(q)**2.2)) for q in t]; q = dense(pts, 2); return lay(f"fold{side_}_{i}", F, v, q, r, fade(len(q)), C, .010)
+    fo = [u_fold(i, ny-.055-.012*i, .050+.043*i, 36+2.6*i) for i in range(8)]
+    fo += [u_fold(i, ny-.030-.030*i, .030+.045*i, 40+2*i, side_=180) for i in range(6)]
+    ring_ = lambda n, t, us, a0, a1, sl, r=.0120: [lay(f"{n}{i}", Hide([t.shape("x", C)]), on_tube(t), dense([(u+sl*math.cos(math.radians((a-(a0+a1)/2)*.9)), a) for a in np.linspace(a0, a1, 6)], 2), r, fade(6), C, .010) for i, u in enumerate(us)]
+    fo += ring_("fl", al, (.14, .22, .30, .385, .47, .56, .65, .74, .83), -118, 118, .035)+ring_("fr", ar, (.14, .22, .30, .385, .47, .56, .65, .74, .83), -118, 118, .035)
+    fo += ring_("sl", lt, (.50, .575, .65, .725, .80), -10, 135, -.03, .0125)+ring_("sr", rt, (.50, .575, .65, .725, .80, .87), -140, 20, -.03, .0125)
+    fo += ring_("tl", lt, (.24, .315, .39), -120, 0, .02, .0125)+ring_("tr", rt, (.24, .315, .39), 0, 120, .02, .0125)
+    e = [al.cuff("cuff_l", .93, .030, .006, E, dark=G), ar.cuff("cuff_r", .93, .030, .006, E, dark=G), spl("collar", [(*p, .0145) for p in snap(SDF(torso), [Q.on("chest", (0, .392, .034))+rot((22, 0, 0))@V(.098*sin(a_), 0, .096*cos(a_)) for a_ in range(0, 421, 30)], .004)], E, .004)]
+    # the hem spread in front as a fan
+    fan = [grp("Fan", [S("cylinder", "leaf", [0, .012, .10], [.46, .034, .42], C, round=.7), *[ball(f"scallop{i}", R([.225*sin(a), .010, .10+.205*cos(a)]), [.085, .034, .085], C, blend=.012) for i, a in enumerate(range(-75, 76, 25))], *[box(f"pleat{i}", R([.12*sin(a), .036, .06+.12*cos(a)]), [.011, .020, .30], G, rotate=[0, a, 0], mode="sub", blend=.006) for i, a in enumerate((-62.5, -37.5, -12.5, 12.5, 37.5, 62.5))]], at=[0, 0, .262], size=.74)]
+    feet = [*foot_("R", C, .95, V(.035, .215, .365), basis((-.05, -.72, -.70), (1, .10, -.12)))]
+    skin = [spl('neck', [(*Q.on('chest', (0, .36, -.02)), .076), (*Q.on('chest', (0, .43, -.008)), .062), (*Q.on('head', (0, .30, -.12)), .064)], C, .02), *feet, *Q.hand("L", C), *Q.hand("R", C)]
+    # head
+    hd, z = serene(P, "m", .30, jaw=.94, wide=1.0, smile=.55, lips=1.25); hd.append(long_ear(P, 1.0)); hc, hh = (0, .665, -.080), (.372, .385, .448)
+    line = lambda p: p[1] > (.775 if p[2] > .20 else .775-(.20-p[2])*.62 if p[2] > -.08 else .60-(-.08-p[2])*1.15)
+    hair = [ball("cap", R(hc), R(2*V(*hh)-.02), D), ball("face_cut", [0, .305, .46], [.68, .93, .74], D, mode="sub", blend=.02), box("low", [0, -.30, -.1], [2, 1.05, 2], D, mode="sub"), ball("ushnisha", [0, 1.035, -.11], [.36, .27, .36], D, blend=.05)]
+    hair += curls(hc, hh, line, 190, .100, D)+curls((0, 1.035, -.11), (.175, .130, .175), lambda p: p[1] > 1.045, 40, .085, D)
+    head = Q.headgrp("Head", [*hd, grp("Hair", hair)], blend=.006)
+    nt = Tube([(*Q.on("chest", (0, .390, -.014)), .069), (*Q.on("head", (0, .06, -.12)), .064)]); nl = [t for i, u in enumerate((.30, .62)) for t in [nt.ring(f"neck{i}", u, .0100, C, -100, 100, lift=-.0045, m=7, blend=.006)]]
+    hy, hz = Q.on("head", (0, .62, 0))[1], Q.on("head", (0, .5, -.52))[2]
+    halo = [grp("Halo", [cyl("disc", [0, 0, 0], .345, .060, C, axis="z", round=.25), cyl("line", [0, 0, 0], .305, .4, G, axis="z", mode="seam", blend=.006), cyl("field", [0, 0, .050], .285, .060, D, axis="z", round=.1, mode="sub")], at=R([0, hy, hz-.010])), s_("stem", [(0, .60, -.10, .07), (0, .80, hz+.03, .045)], C, .0)]
+    fig = grp("Figure", [grp("Robe", [*robe, *neck, *fo]), *e, *fan, *skin, *nl, head, *halo], at=[0, HY-.004, -.14], size=f)
+    about = ("Seated Buddha carved from buff sandstone, looks along +z, in meditation: legs crossed, the right foot on the left thigh with its sole up, right hand laid on the left in the lap, lowered lids, calm mouth. Mass: a posed body whose thin robe is that body a little larger, over both shoulders, falling from the forearms to the thighs. Raised: the fine folds, one rounded cord each, hanging in even arcs over chest and back and running round arms and legs; the hem lies in front as a pleated fan. Cut: neckline, neck lines, eye slits, pierced ear lobes. "
+             "Added: snail curls set evenly over hair and crown knob, mark on the brow. A plain round halo with one sunk field behind the head, a rectangular lotus plinth. The body is nearly a mirror image, hands and feet are not.")
+    return about, tags("statue", ["buddha", "buddha statue", "seated buddha", "meditating buddha", "sandstone buddha"], "ground", {"Stone": CARVED("sandstone")}, setting=["temple"], depicts="buddha", sockets=heads(Q.on("head", (0, .69, -.075))*f+V(0, HY, -.14), .76*Q.hs*f)), [L("Stone", [plinth(1.36, 1.02, HY, P, .092), fig], .85)]
 
 # ================================================================ writing
 IP = "indian/props/"
