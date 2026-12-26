@@ -788,6 +788,47 @@ def fort_corner_sentry():
     return about, tags("bastion", ["fort bastion", "sentry box", "garita", "fortress corner", "colonial fort"], "ground", {"Stone": M("limestone", condition=["weathered"])}, setting=["town", "ruins"]), \
         [L("Stone", [grp("wall", body+emb_cut)]+proud+frames+cordon+par+[box_], .9)]
 
+# ================================================================ 7b intihuatana, second candidate: hewn planes
+@design("props/monuments/stone_sun_hitching_hewn")
+def stone_sun_hitching_hewn():
+    C, CD = "#aeab9f", "#a19e93"
+    def plane(n, az, el, d, c, blend=.016):
+        """Keeps what lies inside the plane whose outward normal points to azimuth az (0 front, 90 right) and elevation el, d from the group's origin."""
+        S_ = 4.0
+        q = box("cut", R([0, (d+S_/2)*sin(el), (d+S_/2)*cos(el)]), [S_+1, S_+1, S_], c, rotate=[r4(-el), 0, 0], blend=blend)
+        return turn(n, az, [q], mode="sub", blend=blend)
+    def hewn(n, at, reach, top, faces, c=C, y0=-.12):
+        """A convex block: faces = (azimuth, lean, distance at the foot); top = (height, azimuth, tilt)."""
+        h, taz, tilt = top
+        k = [box("block", R([0, (y0+h+.2)/2, 0]), R([2*reach, h+.2-y0, 2*reach]), c)]
+        k += [plane(f"face{i}", az, el, d*cos(el), c) for i, (az, el, d) in enumerate(faces)]
+        a = 90-tilt
+        k.append(plane("top", taz, a, h*sin(a), c))
+        return grp(n, k, at=R([at[0], 0, at[1]]))
+    mass = [
+        # the foot: an irregular spreading shelf of bedrock
+        hewn("foot", (0, 0), 1.2, (.24, 25, 3), [(3, 20, .80), (47, 26, 1.02), (94, 17, .97), (143, 24, 1.00), (184, 14, .76), (233, 21, 1.01), (268, 28, .98), (318, 33, 1.00)], CD),
+        # long low ledge along the front left
+        hewn("ledge", (-.34, .08), .8, (.45, 300, 4), [(352, 12, .57), (88, 8, .50), (180, 6, .55), (262, 18, .53), (310, 22, .66)]),
+        # the upper mass the post is left standing on
+        hewn("body", (-.04, -.18), 1.0, (.93, 75, 3), [(356, 17, .50), (41, 20, .84), (97, 13, .70), (152, 19, .76), (187, 9, .50), (229, 17, .78), (274, 21, .67), (325, 24, .74)]),
+        # steps climbing the front right, each of another height and angle
+        hewn("step1", (.45, .24), .6, (.37, 110, 3), [(9, 14, .43), (98, 19, .42), (186, 0, .4), (276, 3, .40), (52, 20, .54)]),
+        hewn("step2", (.47, .08), .6, (.56, 20, 2), [(2, 9, .37), (93, 16, .35), (182, 0, .4), (272, 4, .28)]),
+        hewn("shoulder", (.50, -.30), .6, (.72, 90, 6), [(354, 8, .34), (86, 17, .34), (172, 14, .36), (270, 0, .3), (128, 18, .40)])]
+    # two hewn platforms sunk into the upper corners, open to the sides
+    seats = [turn("seat_right", -7, [box("cut", [.55, 1.12, .50], [.94, .80, .80], C, rotate=[2, 0, -3], blend=.016)], at=(0, 0, 0), mode="sub", blend=.016),
+             turn("seat_left", 12, [box("cut", [-.83, 1.20, .42], [.70, .80, .76], C, rotate=[-2, 0, 4], blend=.016)], at=(0, 0, 0), mode="sub", blend=.016)]
+    post = hewn("post", (-.09, -.23), .5, (1.49, 40, 7), [(4, 4.5, .235), (97, 7, .262), (183, 6, .215), (271, 3.5, .225)], y0=.75)
+    post["rotate"] = [0, 11, 0]
+    floor = box("flat", [0, -.5, 0], [4, 1.0, 4], CD, mode="sub")
+    stone = grp("stone", [grp("mass", mass, blend=.012)]+seats+[grp("standing", [post], blend=.014), floor])
+    about = ("Mass: one block of granite hewn from the bedrock: a spreading irregular foot, a long low ledge on the front left, three steps of unlike height climbing the front right, a faceted upper mass with a platform sunk into two of its corners, "
+             "and the upright post left standing on top, its four faces tapering unequally to a crisp tilted top. All faces flat tilted planes with small rounded edges.")
+    return about, tags("sun_stone", ["intihuatana", "sun hitching post", "inca sundial", "carved rock altar", "ritual stone"], "ground", {"Stone": M("granite", condition=["weathered"])}, **RUINS), \
+        [L("Stone", [stone], .92)]
+TYPES["stone_sun_hitching_hewn"] = "latin_american/props/monuments/stone_sun_hitching"
+
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1
 def main(args):
     nf = ROOT / "_scratch/sh39/numbers.json"; nf.parent.mkdir(parents=True, exist_ok=True); nums = json.loads(nf.read_text()) if nf.exists() else {}
