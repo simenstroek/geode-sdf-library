@@ -290,14 +290,14 @@ def cup_hoard_gold():
 # ================================================================= ancient hollow yew
 YB, YD, YL, YH = "#7d4833", "#56301f", "#935c43", "#2c1711"; YG = ["#24452a", "#2c5230", "#36603a"]; YC = "#18301e"; ARIL = "#c0302a"
 def polar(az, r, y): return np.array([r*sn(az), y, r*cs(az)])
-def bough(n, p, d, l, w, c, roll=0, k=6, a=48, sag=14):
+def bough(n, p, d, l, w, c, roll=0, k=8, a=46, sag=14):
     """Flat yew bough: slender sprays set herringbone, k a side (one shape repeated and mirrored), the outer ones shorter, a sharp tip."""
     from people import basis, euler
     z = unit_(d); x = unit_(np.cross([0, 1, 0], z)); y = np.cross(z, x); x, y = x*cs(roll)+y*sn(roll), y*cs(roll)-x*sn(roll)
     def row(m, q, z0, st, a):
-        t = unit_([sn(a), -sn(sag), cs(a)]); r = min(.082, st*.47); return rod("spray", P(0, 0, z0), P(t[0]*q, t[1]*q, z0+t[2]*q), r, c, rd=1, repeat=lin(1, 1, m, 0, 0, st), mirror="x")
+        t = unit_([sn(a), -sn(sag), cs(a)]); r = min(.082, st*.46); return rod("spray", P(0, 0, z0), P(t[0]*q, t[1]*q, z0+t[2]*q), r, c, rd=1, repeat=lin(1, 1, m, 0, 0, st), mirror="x")
     h = k//2; st = l*.76/k
-    return grp(n, [row(h, w*.58, l*.06+(h-1)*st/2, st, a+4), row(h, w*.42, l*.06+(h+(h-1)/2)*st, st*.92, a-8), S("sphere", "tip", [0, -.02, l*.80], P(.17, .10, l*.36), c), S("sphere", "spine", [0, -.01, l*.44], P(.10, .10, l*.84), YC)], at=P(*p), rotate=euler(np.column_stack([x, y, z])))
+    return grp(n, [row(h, w*.58, l*.06+(h-1)*st/2, st, a+4), row(h, w*.42, l*.06+(h+(h-1)/2)*st, st*.92, a-8), rod("tip", (0, -.01, l*.70), (0, -.05, l*.93), .056, c, rd=1), rod("spine", (0, -.015, l*.08), (0, -.015, l*.78), .052, YC, rd=1)], at=P(*p), rotate=euler(np.column_stack([x, y, z])))
 
 @design("celtic/props/plants/tree_yew_ancient")
 def tree_yew_ancient():
@@ -331,13 +331,96 @@ def tree_yew_ancient():
         big = sz[0] > 1.5; hi = i >= len(pads)-3; core.append(ball(f"cushion{i}", P(*(c+[0, -.12, 0])), P(sz[0]*.66, sz[1]*.80, sz[2]*.66), YC, rotate=[rng.uniform(-6, 6), a, rng.uniform(-6, 6)]))
         fan = ((0, 80, -80, 178) if hi else (0, 52, -52, 170)) if big else (0, 78, -78)
         for j, t in enumerate(fan):
-            t = a+t+rng.uniform(-8, 8); back = abs(fan[j]) > 160; pitch = -(8 if back else rng.uniform(13, 24)); d = np.array([sn(t)*cs(pitch), sn(pitch), cs(t)*cs(pitch)]); l = rng.uniform(1.30, 1.46)*(1 if big else .84)*(1 if j == 0 or hi else .80 if back else .92)
+            t = a+t+rng.uniform(-8, 8); back = abs(fan[j]) > 160; pitch = -(8 if back else rng.uniform(13, 24)); d = np.array([sn(t)*cs(pitch), sn(pitch), cs(t)*cs(pitch)]); l = rng.uniform(1.23, 1.38)*(1 if big else .84)*(1 if j == 0 or hi else .80 if back else .92)
             p = c-np.array([sn(t), 0, cs(t)])*l*.20+[0, .22+.06*(j % 3), 0]
             fr.append(bough(f"bough{k}", p, d, l, l*rng.uniform(.70, .80), YG[k % 3], roll=rng.uniform(-9, 9))); k += 1
             if k % 4: f, u = ((.62, .17), (.74, -.10), (.50, -.20))[k % 3]; fruit.append(ball(f"aril{k}", P(*(p+d*l*f+np.array([cs(t), -.10, -sn(t)])*u+[0, .03, 0])), .135, ARIL))
     about = ("Ancient hollow yew, about 6 m across. Mass: ONE squat bole 2 m thick, a turned core with thirteen flutes blended on to it that spread into the roots and run up into the limbs. Cut: a cavity with a tall cleft in front, rolled bark lips round it, and a narrow slit behind, so that light shows through. "
              "Added: six low limbs that reach out nearly level, side boughs, three leaders, a broken snag, burrs. Crown: flat yew boughs, each one slender spray set herringbone along a spine (two rows, repeated and mirrored, the outer ones shorter); small dark cushions under them. Red arils sit on the boughs. Not symmetric.")
     return about, tags("tree", ["yew", "yew tree", "ancient yew", "hollow tree", "churchyard tree", "sacred tree", "old tree"], "ground", {"Bark": mat("bark"), "Leaf": mat("leaf"), "Fruit": mat("fruit")}, setting=["graveyard", "forest"]), [L("Bark", bole, .9), L("Leaf", core+fr, .75), L("Fruit", fruit, .4)]
+
+
+# ================================================================= silver relief cauldron (units: dm, group size .1)
+AG, AGD, AGL, GT, GTD = "#aeb3b8", "#767c83", "#c6cacd", "#c39a3c", "#8a6722"
+PY = 3.02                                                                          # middle of the panels
+def wall_r(y): return 3.36+(y-2.0)*.115
+def on_wall(x, y, h, inner=False):
+    r = wall_r(PY+y)+h; a = x/3.45; return (r*math.sin(a), PY+y, r*math.cos(a))
+def st(n, pts, c, sg=1, **k): return spl(n, [(*on_wall(sg*x, y, h), r) for x, y, h, r in pts], c, **k)
+def blob(n, x, y, h, size, c, turn_=0, sg=1, **k):
+    return ball(n, P(*on_wall(sg*x, y, h)), P(*size), c, rotate=[-6.5, math.degrees(sg*x/3.45), sg*turn_], **k)
+def god(kind):
+    """Bust in high relief, symmetric in x. kind: 0 bearded, 1 goddess, 2 antlered, 3 moustached."""
+    s_, g = [], []; f = kind == 1
+    s_ += [blob("chest", 0, -.74, -.02, (1.75, .78, .56), AG), blob("neck", 0, -.36, .05, (.42, .40, .40), AG, blend=.05), blob("scalp", 0, .28, .0, (.88, .84, .50), AGD), blob("face", 0, .12, .10, ((.62 if f else .68), .92, .66), AGL, blend=.03), blob("jaw", 0, -.14, .16, ((.36 if f else .46), .34, .44), AGL, blend=.06)]
+    s_ += [st("brow", [(.02, .24, .42, .035), (.13, .315, .42, .040), (.28, .23, .29, .034)], AGL, blend=.02, **MX), st("nose", [(0, .27, .40, .040), (0, .10, .47, .050), (0, .00, .50, .070)], AGL, blend=.03), blob("eye", .155, .165, .36, (.20, .115, .12), AG, 6, **MX), blob("pupil", .155, .165, .425, (.055, .055, .08), AGD, mode="sub", **MX),
+           st("mouth", [(0, -.145, .44, .022), (.10, -.150, .41, .020)], AGD, mode="sub", **MX)]
+    if f: s_ += [st("lip", [(0, -.185, .42, .035), (.08, -.170, .395, .022)], AGL, blend=.015, **MX)]
+    if kind in (0, 2, 3): s_.append(st("moustache", [(.015, -.085, .455, .045), (.16, -.12, .40, .050), (.33, -.20, .26, .040), (.42, -.13, .17, .022)], AG, **MX))
+    if kind in (0, 2):
+        for i, (x0, x1, y1) in enumerate(((.05, .05, -.58), (.17, .17, -.52), (.27, .32, -.42))): s_.append(st(f"beard{i}", [(x0, -.20, .36-.05*i, .065), (x0*1.05, -.38, .36-.05*i, .062), (x1, y1, .30-.05*i, .045), (x1+.07, y1-.02, .28-.05*i, .025)], AG, **MX))
+    # hair: strands combed back from the brow; the goddess has two plaits
+    for i, (x, y, dx, dy) in enumerate(((.05, .42, .02, .24), (.15, .40, .07, .22), (.24, .34, .12, .17), (.30, .24, .13, .09))): s_.append(st(f"hair{i}", [(x, y-.02, .34-.05*i, .055), (x+dx*.6, y+dy*.62, .27-.04*i, .074), (x+dx, y+dy, .13, .058)], AG, **MX))
+    if f:
+        s_ += [st("lock", [(.33, .22, .14, .085), (.42, -.04, .14, .085), (.44, -.34, .20, .080), (.40, -.62, .28, .070), (.36, -.84, .27, .045)], AG, **MX)]
+        g += [blob("plait_ring", .41, -.60, .28, (.19, .07, .19), GT, **MX), blob("plait_ring2", .435, -.30, .20, (.21, .07, .21), GT, **MX)]
+    else: s_.append(st("side_hair", [(.36, .12, .08, .070), (.43, -.06, .06, .066), (.44, -.24, .05, .050), (.52, -.30, .05, .030)], AG, **MX))
+    # torc
+    y = -.52; g += [st("torc", [(.09, y-.11, .33, .052), (.24, y-.05, .30, .050), (.36, y+.07, .20, .048), (.38, y+.18, .08, .042)], GT, **MX), blob("torc_end", .075, y-.115, .345, (.13, .15, .15), GT, **MX)]
+    # arms and what they hold
+    if kind == 1: s_ += [st("arm", [(.78, -.66, .10, .150), (.72, -.86, .20, .130), (.42, -.80, .33, .105), (.16, -.76, .38, .085)], AG, blend=.04, **MX), blob("fist", .12, -.76, .40, (.20, .17, .16), AGL, 0, blend=.02, **MX), st("sleeve", [(.60, -.98, .27, .030), (.545, -.72, .31, .030)], AGL, **MX)]
+    else: s_ += [st("arm", [(.74, -.62, .10, .150), (.98, -.56, .12, .125), (1.02, -.26, .14, .100), (.95, -.02, .16, .080)], AG, blend=.04, **MX), blob("fist", .94, .08, .18, (.24, .22, .22), AGL, blend=.02, **MX), st("fingers", [(.85, .10, .285, .012), (1.03, .10, .275, .012)], AGD, mode="sub", **MX), st("cuff", [(.88, -.12, .24, .028), (.98, -.13, .27, .028), (1.09, -.12, .22, .028)], AGL, **MX)]
+    if kind == 0: g += [grp("wheel", [spl("felly", [(.17*cs(a), .17*sn(a), 0, .034) for a in range(0, 361, 30)], GT), box("spoke", [0, 0, 0], [.32, .045, .05], GT), box("spoke2", [0, 0, 0], [.045, .32, .05], GT), ball("hub", [0, 0, 0], [.10, .10, .12], GT)], at=P(*on_wall(.95, .42, .13)), rotate=[-6.5, 15.8, 0], **MX) if False else st("wheel", [(.95+.18*cs(a), .40+.18*sn(a), .10, .036) for a in range(0, 361, 30)], GT, **MX), st("spoke", [(.77, .40, .10, .026), (1.13, .40, .10, .026)], GT, **MX), st("spoke2", [(.95, .22, .10, .026), (.95, .58, .10, .026)], GT, **MX), blob("hub", .95, .40, .11, (.12, .12, .13), GT, **MX)]
+    if kind == 2: g += [st("antler", [(.20, .56, .16, .060), (.40, .66, .13, .056), (.72, .66, .10, .050), (1.02, .84, .08, .030)], GT, **MX), st("tine1", [(.42, .66, .13, .045), (.46, .86, .09, .024)], GT, **MX), st("tine2", [(.68, .66, .10, .045), (.75, .86, .08, .024)], GT, **MX), st("tine3", [(.62, .66, .10, .042), (.72, .46, .10, .024)], GT, **MX)]
+    if kind == 3: s_ += [st("branch", [(.97, .10, .12, .034), (.95, .40, .08, .032), (.86, .78, .06, .026)], AGL, **MX)]; g += [blob(f"leaf{i}", x, y, .08, (.11, .24, .10), GT, a, **MX) for i, (x, y, a) in enumerate(((1.07, .40, -38), (.82, .44, 42), (1.00, .64, -32), (.74, .68, 48), (.83, .84, 8)))]
+    return s_, g
+def beast(kind, sg=1):
+    """A beast in profile, walking to +x (sg -1: to -x). kind: bull, stag, boar, hound."""
+    A, B = [], []; q = lambda n, pts, c=AG, **k: A.append(st(n, pts, c, sg, **k))
+    J = dict(bull=((-.72, .12, .36), (-.15, .06, .34), (.38, .16, .42), (.72, .36, .29), (.80, .34, .21), (1.05, .04, .125)), stag=((-.68, .06, .30), (-.15, .02, .26), (.34, .10, .32), (.62, .42, .17), (.70, .52, .15), (.98, .38, .075)),
+             boar=((-.70, .04, .32), (-.15, .10, .36), (.32, .14, .42), (.62, .06, .32), (.70, .02, .25), (1.10, -.20, .095)), hound=((-.70, .04, .25), (-.15, .00, .21), (.34, .08, .29), (.62, .32, .18), (.68, .36, .17), (1.02, .22, .075)))[kind]
+    q("body", [(x, y, -.05 if kind != "hound" else 0, r) for x, y, r in J[:4]]); q("head", [(x, y, .10, r) for x, y, r in J[4:]], AGL, blend=.05)
+    t = dict(bull=.12, stag=.085, boar=.10, hound=.085)[kind]; e = -.86; by = J[1][1]-J[1][2]
+    lift = .30 if kind in ("stag", "hound") else .12
+    q("fore1", [(.42, .0, .14, t*1.7), (.62, -.40, .14, t), (.62+lift*.3, -.62+lift*.4, .14, t*.8), (.74, e+lift*.6, .14, t*.9)], blend=.04); q("fore2", [(.26, -.05, .04, t*1.5), (.20, -.46, .04, t), (.26, e+.05, .04, t*.85), (.35, e+.02, .04, t*.8)], AG, blend=.04)
+    q("hind1", [(-.68, .0, .14, t*2.1), (-.66, -.34, .14, t*1.25), (-.90, -.56, .14, t*.85), (-.80, e+.04, .14, t*.85), (-.70, e+.02, .14, t*.8)], blend=.04); q("hind2", [(-.50, -.05, .04, t*1.8), (-.40, -.40, .04, t*1.1), (-.58, -.62, .04, t*.8), (-.48, e+.05, .04, t*.8), (-.38, e+.03, .04, t*.75)], AG, blend=.04)
+    hx, hy, hr = J[4]; mx, my, mr = J[5]; ex, ey = hx+(mx-hx)*.32, hy+(my-hy)*.32+hr*.25
+    A += [blob("eye", ex, ey, .10+hr*.72, (.10, .085, .10), AGL, 0, sg), blob("pupil", ex, ey, .10+hr*.72+.05, (.035, .035, .06), AGD, 0, sg, mode="sub"), st("mouth", [(mx+mr*.9, my-mr*.35, .15, .014), (mx-mr*.4, my-mr*.30, .10+mr, .014), (mx-mr*2, my-mr*.2, .10+mr*1.1, .012)], AGD, sg, mode="sub")]
+    A.append(blob("ear", hx-hr*.55, hy+hr*1.0, .14, (.13, .26, .10), AG, 38 if kind != "bull" else 75, sg))
+    # spiral joints and mane cuts
+    for i, (x, y, r) in enumerate(((.38, .08, .15), (-.66, .06, .14))): A.append(st(f"curl{i}", [(x+r*(1-t_/16)*cs(t_*36), y+r*(1-t_/16)*sn(t_*36), J[2 if i == 0 else 0][2]-.058, .026) for t_ in range(14)], AGD, sg, mode="sub"))
+    for i in range(3): u = .15+.3*i; x, y, r = [a+(b-a)*u for a, b in zip(J[2], J[3])]; A.append(st(f"mane{i}", [(x-.10, y+r*.85, r*.42-.05, .020), (x+.02, y+r*.35, r*.90-.055, .028), (x+.05, y-r*.25, r*.95-.055, .020)], AGD, sg, mode="sub"))
+    if kind == "bull": B += [st("horn", [(.76, .54, .16, .070), (.96, .66, .16, .060), (1.02, .84, .14, .030)], GT, sg), st("horn2", [(.66, .56, .06, .060), (.60, .74, .06, .050), (.70, .90, .06, .026)], GT, sg)]; q("tail", [(-1.02, .28, .02, .050), (-1.16, .52, .04, .042), (-1.02, .76, .05, .042), (-.84, .74, .06, .085)], blend=.02); q("dewlap", [(.70, .06, .04, .09), (.56, -.24, .03, .07)], blend=.05)
+    if kind == "stag": B += [st("beam", [(.62, .62, .12, .046), (.42, .74, .10, .044), (.10, .72, .08, .040), (-.14, .86, .06, .022)], GT, sg), *[st(f"tine{i}", [(x, .73, .09, .036), (x+.06, .91, .06, .020)], GT, sg) for i, x in enumerate((.42, .16))], st("brow_tine", [(.66, .62, .14, .040), (.86, .80, .12, .020)], GT, sg)]; q("scut", [(-.96, .20, .02, .070), (-1.08, .10, .03, .045)], blend=.03)
+    if kind == "boar": B += [st("tusk", [(.96, -.18, .22, .034), (1.06, -.06, .23, .030), (1.02, .06, .20, .014)], GT, sg)]; A += [st(f"bristle{i}", [(x, y, .06, .055), (x-.09, y+.22, .04, .022)], AGL, sg) for i, (x, y) in enumerate(((.52, .36), (.34, .50), (.14, .48), (-.06, .42), (-.27, .38), (-.48, .32)))]; q("tail", [(-1.00, .14, .02, .045), (-1.16, .24, .03, .036), (-1.12, .38, .03, .034), (-1.02, .32, .03, .022)], blend=.02)
+    if kind == "hound": B += [st("collar", [(.50, .42, .03, .040), (.55, .30, .21, .042), (.62, .13, .12, .040)], GT, sg)]; q("tail", [(-.92, .10, .02, .060), (-1.12, .30, .03, .046), (-1.08, .56, .03, .040), (-.90, .62, .03, .026)], blend=.02)
+    if kind != "hound": pass
+    return A, B
+
+@design("celtic/props/statues/cauldron_gundestrup")
+def cauldron_gundestrup():
+    out = [(0, 0), (1.0, .02), (1.7, .22), (2.45, .75), (3.0, 1.38), (3.28, 1.85), (3.38, 2.15), (3.48, 3.1), (3.60, 4.10)]
+    inn = [(0, .22), (.95, .24), (1.60, .42), (2.32, .92), (2.85, 1.50), (3.10, 1.92), (3.20, 2.18), (3.30, 3.1), (3.43, 4.10), (3.46, 4.5)]
+    ves = [grp("Vessel", [turn("shell", out, AG), turn("ground", [(wall_r(2.0)+.015, 2.0), (wall_r(3.0)+.015, 3.0), (wall_r(4.0)+.015, 4.0)], AGD)])]
+    band_ = lambda n, y, h, t, c, **k: grp(n, [cyl("b", [0, y, 0], wall_r(y)+t, h, c, round=.5), cyl("v", [0, y, 0], wall_r(y)-.10, h+.4, AGD, mode="sub")], **k)
+    ves += [band_("belt", 2.03, .13, .10, AGL), band_("top_band", 3.98, .13, .08, AGL), grp("Rim", [spl("tube", [(3.55*sn(a), 4.14, 3.55*cs(a), .135) for a in range(0, 361, 15)], AGL)]),
+            ball("beading", [0, 1.88, 0], .20, AGL, repeat=rad(80, 3.31)), cyl("joint", [0, 1.60, 0], 5, .5, AGD, mode="seam", blend=.02)]
+    ves.append(grp("Straps", [grp("strap", [spl("s", [(0, 2.05, wall_r(2.05)+.02, .085), (0, 3.95, wall_r(3.95)+.02, .085)], AGL), *[ball(f"rivet{i}", P(0, y, wall_r(y)+.10), [.12, .12, .09], AGL) for i, y in enumerate((2.45, 3.02, 3.60))]], repeat=rad(8, 0))], rotate=[0, 22.5, 0]))
+    # panels, clockwise from the front: gods and beasts in turn
+    gilt = []
+    for i, (n, d) in enumerate((("God_wheel", god(0)), ("Bull", beast("bull")), ("Goddess", god(1)), ("Boar", beast("boar", -1)), ("God_antler", god(2)), ("Hound", beast("hound")), ("God_branch", god(3)), ("Stag", beast("stag", -1)))):
+        ves.append(grp(n, d[0], rotate=[0, 45*i, 0])); gilt.append(grp(n+"_gilt", d[1], rotate=[0, 45*i, 0]))
+    # inside: a scroll per panel, a whirl of three on the floor
+    ves.append(turn("bore", inn, AGD, mode="sub"))
+    def zi(x, y, h=.0, r=.075): q = 3.20+(y-2.2)*.11-h; return (q*math.sin(x/3.25), y, q*math.cos(x/3.25), r)
+    sc = [(-.70+.30*(1-t_/20)*cs(90+t_*34), 3.22+.30*(1-t_/20)*sn(90+t_*34)) for t_ in range(15)]
+    ves += [grp("Inner", [grp("scroll", [spl("s", [zi(*q, 0, .080) for q in sc[::-1]]+[zi(-.28, 3.44, 0, .085), zi(0, 3.07, 0, .10), zi(.28, 2.70, 0, .085)]+[zi(-x, 6.14-y, 0, .080) for x, y in sc], AGL), ball("boss1", P(*zi(-.12, 2.68)[:3]), [.30, .30, .20], AGL), ball("boss2", P(*zi(.12, 3.46)[:3]), [.30, .30, .20], AGL)], repeat=rad(8, 0))], rotate=[0, 22.5, 0]),
+            grp("Whirl", [grp("arm", [spl("curl", [(0, .27, 0, .10), (.35, .27, .10, .10), (.62, .28, .42, .095), (.55, .30, .78, .085), (.22, .33, .92, .075), (.02, .31, .70, .065), (.18, .29, .56, .055)], AGL)], repeat=rad(3, 0)), ball("hub", [0, .26, 0], [.42, .26, .42], AGL)])]
+    u = lambda n, s: [grp(n, s, size=.1)]
+    about = ("Silver relief cauldron, .73 m across the rim. Mass: one turned shell, a round bowl under an upright wall, really hollow. Eight panels between riveted straps stand round the wall: four busts of gods in high relief, each modelled as one half and mirrored (one with wheels, a goddess with plaits, one with antlers, one with leafy boughs), and between them four beasts in profile (bull, boar, hound, stag) with cut spirals on their joints. Own design. "
+             "Repeats: straps, beads, inner scrolls, the whirl of three on the floor. Joints: beaded belt, tube rim. Torcs, horns and antlers are gilded.")
+    lm = {"Silver": mat("silver"), "Silver_gilt": mat("silver", "gilded")}
+    return about, tags("cauldron", ["silver cauldron", "ritual cauldron", "gundestrup cauldron", "celtic cauldron", "relief bowl", "treasure"], "ground", lm, setting=["shrine", "tomb"], sockets={"brew": sock("potion", (0, .335, 0), .64)}), [L("Silver", u("Cauldron", ves), .35, 1), L("Silver_gilt", u("Gilding", gilt), .3, 1)]
 
 
 # ================================================================= writing

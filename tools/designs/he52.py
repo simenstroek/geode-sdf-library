@@ -363,10 +363,34 @@ def haveli():
     about = ("Mass: a merchant's corner house, 10.4 m square in plan and 13 m high, three storeys of buff sandstone on a carved plinth. The two street sides (+z and +x) are one design mirrored across the corner; the back and left are party walls with small windows. Cut: three cusped recesses a side on the ground floor with a door in the middle and latticed windows beside it, dark openings behind the balconies. Added: pilasters, steps, on both upper floors a hanging balcony with three arches under a bowed roof, small hooded windows, two sloping stone eaves on corbels, a pierced roof parapet with posts, a stair head on the roof. Repeats: panels, corbels, joints. Four door leaves are parts.")
     return about, tags("house", ["haveli", "merchant house", "indian mansion", "town house", "corner house", "carved house"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), **{q["name"]: M("teak", finish=["carved"]) for q in Ls[1:]}}, setting=["town", "home", "palace"], parts=parts), Ls
 
+def flights(N, T, c, low=False):
+    """Stepwell stairs on the arm along x that ends at x = N, against the terrace walls: 8 risers of .3, the top step .84 wide and level with the next terrace.
+    low: also one from the well's floor. Returns (cuts that free the way of mouldings, steps, parapet posts, parapet opening)."""
+    clear, steps, w = [], [], .82
+    for i, (y0, y1, zf, run) in enumerate([(2.4, 4.8, 0, .36), (4.8, 7.2, -1.6, .36)]+([(0, 2.4, 1.6, .30)] if low else [])):
+        x0 = N-.84-7*run
+        clear.append(bx(f"clear{i}", x0, N+.5, y0+.004, y1+.02, zf+.02, zf+w+.1, c))
+        steps += [bx(f"s{i}_{k}", x0+run*k, N, y0+.3*k-(.02 if k else 0), y0+.3*(k+1), zf-.05, zf+w, T[k % 3]) for k in range(8)]
+    x = N-.84
+    return clear, steps, [bx("jamb", x-.24, x, 7.19, 8.06, -1.92, -1.56, T[0]), bx("jamb_cap", x-.28, x+.02, 8.04, 8.14, -1.96, -1.52, c)], [bx("gate", x-.02, N+.5, 7.2, 9, -2.2, -1.2, c)]
+def stepwell_side():
+    """The finished side piece of sh34 with its flights moved against the walls, so that they arrive."""
+    import sh34
+    about, tg, layers = sh34.stepwell_side(); W = 4.0; T = [sh34.SS, "#bc9a75", "#ccab85"]
+    sh = [q for q in layers[0]["shapes"] if not q["name"].startswith("flight") and q["name"] != "par"]; par = [q for q in layers[0]["shapes"] if q["name"] == "par"][0]
+    for q in sh:                                             # terraces 1.6 m deep instead of 1.5: room for a flight and a way beside it
+        i = int(q["name"][-1]); d = .1*i; q["at"] = [q["at"][0], q["at"][1], r4(q["at"][2]-(d/2 if q["name"].startswith("block") else d))]
+        if q["name"].startswith("block"): q["size"] = [*q["size"][:2], r4(q["size"][2]-d)]
+    par["at"] = [0, 0, -.2]
+    clear, steps, posts, gate = flights(W, T, sh34.SS_L)
+    sh += [grp("Clear", clear, mode="sub", mirror="x"), grp("Parapet", [par, grp("gate", gate, mode="sub", mirror="x")]), grp("Flights", steps+posts, mirror="x")]
+    about = about.replace("two flights of steps on each ledge rising from the middle to the ends so that they meet the next copy in a point, a parapet on top.", "two flights of steps on each ledge against the wall, rising from the middle to the ends so that they meet the next copy in a point; each top step, .84 m wide, is level with the terrace above and touches it, the highest one at an opening in the parapet. Terraces 1.6 m deep. The cornices are cut back over the flights; a way .8 m wide stays free along the edge.")
+    assert "touches it" in about
+    return about, tg, [{**layers[0], "shapes": sh}]
 def stepwell_corner():
     from sh34 import SS, SS_L, SS_D, SS_J
     T = [SS, "#bc9a75", "#ccab85"]; N = 5.6                  # N: where the next side piece begins, on both arms
-    lev = [(0, 2.4, 1.6), (2.4, 4.8, .1), (4.8, 7.2, -1.4)]   # as stepwell_side: foot, top, face
+    lev = [(0, 2.4, 1.6), (2.4, 4.8, 0), (4.8, 7.2, -1.6)]   # as stepwell_side: foot, top, face
     ell = lambda n, x0, y0, y1, z0, z1, c: [bx(n, x0, N, y0, y1, z0, z1, c), bx(n+"_", z0, z1, y0, y1, x0, N, c)]     # a straight bar on both arms
     body, cuts, arms, trim = [], [], [], []                  # cuts and arms: drawn on the arm along x, mirrored over x = z
     for i, (y0, y1, zf) in enumerate(lev):
@@ -383,19 +407,19 @@ def stepwell_corner():
         if w > .8:
             cuts += [pointed("n", .22, y0+1.25, .30, y0+.80, .5, SS_J, x=(xe+zf)/2+.10, z=zf)]
             arms += [grp(f"lampf{i}", [pointed("o", .30, y0+1.25, .40, y0+.70, .10, SS_L, x=(xe+zf)/2+.10, z=zf), pointed("i", .22, y0+1.25, .30, y0+.80, 1, SS_L, x=(xe+zf)/2+.10, z=zf, mode="sub")])]
-    for i, (y0, y1, zf) in enumerate(((2.4, 4.8, 1.6), (4.8, 7.2, .1))):       # flights: from full height at the joint down towards the corner
-        arms += [bx(f"s{i}_{k}", N-3.0+.36*k, N, y0+.3*k, y0+.3*(k+1), zf-.80, zf-.02, T[k % 3]) for k in range(8)]
-    trim += [grp("par", [*ell("w", -1.66, 7.19, 7.9, -1.66, -1.42, SS), two_faces("holes", [pointed("p", .12, 7.55, .18, 7.34, .6, SS_J, x=N-.25-.5*j, z=-1.54) for j in range(13)], inner=True, mode="sub")]), *ell("cap", -1.70, 7.88, 8.0, -1.70, -1.38, SS_L)]
+    clear, steps, posts, gate = flights(N, T, SS_L, low=True)
+    par = [grp("par", [*ell("w", -1.86, 7.19, 7.9, -1.86, -1.62, SS), two_faces("holes", [pointed("p", .12, 7.55, .18, 7.34, .6, SS_J, x=N-.25-.5*j, z=-1.74) for j in range(2, 13)], inner=True, mode="sub")]), *ell("cap", -1.90, 7.88, 8.0, -1.90, -1.58, SS_L)]
+    par = grp("Parapet", par+[two_faces("gate", gate, inner=True, mode="sub")])
     # floor of the well with a kerbed pool, let into the corner
-    a, b = 2.85, 5.05
-    floor = [bx("fl", -1, N, 0, .14, -1, N, T[1]), bx("k0", a-.42, b+.42, .02, .28, a-.42, b+.42, SS_D), bx("k1", a-.22, b+.22, .27, .54, a-.22, b+.22, SS_L), bx("pool", a, b, .08, 2, a, b, SS_J, mode="sub")]
+    a, b = 3.6, 5.1
+    floor = [bx("fl", -1, N, 0, .14, -1, N, T[1]), bx("k0", a-.34, b+.34, .02, .28, a-.34, b+.34, SS_D), bx("k1", a-.18, b+.18, .27, .54, a-.18, b+.18, SS_L), bx("pool", a, b, .08, 2, a, b, SS_J, mode="sub")]
     sm = dict(mode="seam", blend=.014); c0 = (N-2.6)/2           # block joints, five courses to a terrace, right round
     body += [box("beds", [c0, 3.6, c0], [12, .006, 12], SS_J, repeat=lin(1, 14, 1, 0, .48, 0), **sm)]
     for t, o in (("a", 0), ("b", .41)):
         y = 3.6+(.24 if o else -.24)
         body += [box("hx"+t, [c0+o, y, c0], [.006, .48, 12], SS_J, repeat=lin(9, 7, 1, .82, .96, 0), **sm), box("hz"+t, [c0, y, c0+o], [12, .48, .006], SS_J, repeat=lin(1, 7, 9, 0, .96, .82), **sm)]
-    sh = [grp("Body", body+[two_faces("Cuts", cuts, inner=True, mode="sub")]), *trim, two_faces("Arms", arms, inner=True)]
-    about = ("Mass: the inner corner of a stepwell, 8.2 x 8.2 m in plan and 8 m high. Both arms carry the exact section of the straight side piece (three terraces 2.4 m high, niches on 2 m centres, cornices, parapet). The arms end flat at x 4.1 and z 4.1: a side piece goes on with its origin at (8.1, 0, -1.5), another, turned 90 degrees to face +x, at (-1.5, 0, 8.1). The flights on the ledges fall from the joint towards the corner, so that with the neighbour's flight they form one of the zigzag points. Joints: seams. Added: corner piers, lamp niches, a low floor with a kerbed pool. One arm is built and mirrored over the diagonal.")
+    sh = [grp("Body", body+[two_faces("Cuts", cuts, inner=True, mode="sub")]), *trim, two_faces("Arms", arms, inner=True), two_faces("Clear", clear, inner=True, mode="sub"), par, two_faces("Flights", steps+posts, inner=True)]
+    about = ("Mass: the inner corner of a stepwell, 8.2 x 8.2 m in plan and 8 m high. Both arms carry the exact section of the straight side piece (three terraces 2.4 m high, niches on 2 m centres, cornices, parapet). The arms end flat at x 4.1 and z 4.1: a side piece goes on with its origin at (8.1, 0, -1.5), another, turned 90 degrees to face +x, at (-1.5, 0, 8.1). The flights lie against the walls and fall from the joint towards the corner, so that with the neighbour's flight they form one of the zigzag points; each top step, .84 m wide, is level with the terrace above and touches it, the highest one at an opening in the parapet, the lowest flight ends beside the pool. The cornices are cut back over the flights; a way .8 m wide stays free along the edge of each terrace. Joints: seams. Added: corner piers, lamp niches, a low floor with a kerbed pool. One arm is built and mirrored over the diagonal.")
     tg = tags("stepwell", ["stepwell corner", "baori", "vav", "stepped tank", "terraced well", "step well"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True)}, setting=["town", "temple", "village"], sockets={"pool": {"for": "water", "at": R([(a+b)/2-1.5, .42, (a+b)/2-1.5]), "size": r4(b-a)}})
     return about, tg, [L("Stone", [grp("Corner", sh+floor, at=[-1.5, 0, -1.5])], .8)]
 
@@ -502,8 +526,8 @@ def rath_chariot():
 
 # ================================================================
 IA = "indian/architecture/"
-TYPES = {"gate_fort": IA+"gates", "gate_chhatris": IA+"gates", "palace_pavilion": IA+"buildings", "haveli": IA+"buildings", "stepwell_corner": IA+"town", "ghat_pavilion": IA+"town", "rath_chariot": "indian/props/vehicles"}
-NUM = {}
+TYPES = {"gate_fort": IA+"gates", "gate_chhatris": IA+"gates", "palace_pavilion": IA+"buildings", "haveli": IA+"buildings", "stepwell_corner": IA+"town", "stepwell_side": IA+"town", "ghat_pavilion": IA+"town", "rath_chariot": "indian/props/vehicles"}
+NUM = {"stepwell_corner": "c02", "stepwell_side": "c02"}      # the first corner, c01, had its flights standing free
 def main(args):
     for t in args or [q for q in TYPES if q in globals()]:
         about, tg, layers = globals()[t]()
