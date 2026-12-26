@@ -9,7 +9,7 @@ sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 import he38, he40
 from he38 import (Des, Post, S, box, cyl, ball, grp, lin, L, spl, R, bx, sin, cos, count, Mt, W, WL, WD, GR, BLK, RED, TEAL, CRM, YEL, CEDAR, PAINTED, put, tg, LL, flat_layers)
 from he38 import eagle_head, raven_head, small_man
-from he40 import eye2, tan
+from he40 import eye2, tan, roof, barge, man_face
 from sdfkit import lathe, rad
 FN, MA = "first_nations/", "maori/architecture/"
 TYPES = {"pole_mortuary": FN+"props/monuments", "statue_bear_mother": FN+"props/statues", "canoe_grave_house": FN+"props/monuments", "cache_carved_legs": FN+"architecture/buildings",
@@ -155,15 +155,140 @@ def statue_bear_mother():
     st = [grp("carving", [grp("bear", out), grp("base", base)], size=.42)]
     lay = {"Stone": st}
     t = tg("statue", ["argillite carving", "bear statue", "slate carving", "bear mother", "stone bear", "northwest coast carving"], "surface", lay, depicts="bear")
-    t["layers"] = {"Stone": Mt("slate", finish=["carved", "polished"])}; t["sockets"] = {"head": {"takes": "head", "at": R([.004, .372, .030]), "size": .150}}
+    t["layers"] = {"Stone": Mt("slate", finish=["carved", "polished"])}; t["sockets"] = {"head": {"takes": "head", "at": R([.003, .378, .018]), "size": .152}}
     return ("Bear with a small person, cut from one block of black argillite and polished, 40 cm. Mass: a heavy sitting bear, one blended body: haunches, knees drawn up, hump behind the neck; the broad paws close round the waist of a small person who stands in its lap. Cut: open mouth with teeth, lidded eyes with drilled pupils, ear bowls, ovoid joints with U lines on shoulder and hip, ribs off a beaded spine down the back, claws. Rounded plinth with a band of ovoids on all sides. The head is turned a little. A carving of our own.",
             t, [L("Stone", st, .34)])
+
+
+# ================================================================ 3. small grave house with a standing raven
+def d_grave():
+    """Right half of the front, metres, y from the foot of the wall; wall top 1.50-.52x: a round sun face with rays."""
+    d = Des(); k = "black"; cy = .735
+    ci = lambda r, w, c, a0=-90, a1=90, n=11, **q: d.st(c, [(r*cos(a0+(a1-a0)*i/(n-1)), cy+r*sin(a0+(a1-a0)*i/(n-1)), w) for i in range(n)], **q)
+    ci(.405, .030, k)
+    eye2(d, .165, cy+.105, .285, .190, -5, t=.12)
+    d.st(k, [(.040, cy+.215, .010), (.11, cy+.262, .022), (.20, cy+.262, .026), (.285, cy+.205, .010)]); d.st("red", [(0, cy+.20, .026), (0, cy+.30, .020)])
+    d.st(k, [(.030, cy+.13, .008), (.022, cy+.05, .013), (.055, cy-.015, .020), (.050, cy-.058, .018), (0, cy-.066, .015)], m=2)
+    d.st("red", [(0, cy-.135, .018), (.09, cy-.132, .021), (.17, cy-.150, .018), (.215, cy-.180, .010)]); d.st("red", [(0, cy-.245, .021), (.09, cy-.240, .021), (.17, cy-.212, .017), (.215, cy-.185, .010)]); d.st(k, [(0, cy-.190, .016), (.09, cy-.188, .016), (.165, cy-.182, .010)])
+    d.st("red", [(.27, cy-.02, .010), (.310, cy-.10, .026), (.275, cy-.20, .010)])
+    for i, (a, l, w) in enumerate(((90, .20, .17), (58, .225, .185), (28, .30, .20), (0, .415, .215), (-30, .41, .215), (-61, .235, .19), (-90, .150, .16))):
+        d.u(.458*cos(a), cy+.458*sin(a), l, w, a, t=.15, fill=("red", "blue")[i % 2], split=l > .19)
+    return d
+def raven(k=1.0):
+    """Standing carved raven, feet on y 0, 1 high, face to +z: {layer key: shapes}."""
+    from beasts import side, front, muscle, mark, spot, lay as onto, groove, back
+    from he27 import Skin2
+    m = dict(mirror="x"); C = BLK; o = {q: [] for q in "wkrbc"}
+    b = [spl("trunk", [(0, .31, -.215, .085), (0, .43, -.075, .160), (0, .58, .035, .172), (0, .73, .070, .125), (0, .83, .075, .115)], C), ball("head", [0, .880, .095], [.235, .220, .285], C, blend=.05),
+         muscle("thigh", (.085, .40, .01), (.100, .20, .045), .125, .165, C, .04, **m)]
+    F = Skin2(b); o["k"] += b
+    # wing: one folded blade from the shoulder to beside the tail, three long feathers stepped under it
+    wing = [muscle("blade", (.168, .650, .035), (.150, .375, -.120), .085, .235, C, 0, long=1.15)]
+    for i, (z, y, l) in enumerate(((-.290, .165, 1.06), (-.225, .160, 1.05), (-.150, .190, 1.04))): wing.append(muscle(f"feather{i}", (.172-.006*i, .52-.03*i, -.050+.035*i), (.128+.010*i, y, z), .044, .082, C, .006, long=l))
+    o["k"] += [grp("wing", wing, **m), box("tail", [0, .215, -.335], [.185, .36, .050], C, rotate=[38, 0, 0], round=.3, blend=.02), grp("tail_cuts", [grp("t", [box("c", [0, -.05, -.026], [.010, .30, .022], "#0e0d0c", repeat=lin(3, 1, 1, .048, 0, 0))], at=[0, .215, -.335], rotate=[38, 0, 0])], mode="sub")]
+    G = Skin2(b+[grp("wing", wing, **m)]); sd = side(1)
+    # paint on the wing: ovoid eye in the shoulder, red splits down the feathers
+    o["b"] += [mark("shoulder", G, sd, [(.055, .585), (.020, .625), (-.030, .605), (-.040, .555), (-.005, .520), (.040, .540), (.055, .585)], .0145, TEAL, .010, **m)]; o["r"] += [mark("shoulder_heart", G, sd, [(-.008, .575), (.020, .572)], [.018, .018], RED, .010, **m)]
+    for i, q in enumerate((((-.105, .455), (-.170, .335), (-.250, .235)), ((-.060, .425), (-.110, .320), (-.185, .225)), ((-.010, .425), (-.055, .325), (-.118, .240)))): o["r"].append(mark(f"split{i}", G, sd, q, [.006, .0165, .005], RED, .010, **m))
+    # bare breast with red chevrons
+    o["w"].append(onto("breast", F, front, [(0, .72), (0, .62), (0, .51), (0, .42)], [.045, .088, .086, .035], [-.036, -.074, -.072, -.028], WL))
+    B = Skin2(b+o["w"]); o["r"] += [mark(f"chevron{i}", B, front, [(0, y), (.034, y+.022), (.058, y+.056)], [.013, .012, .005], RED, .009, **m) for i, y in enumerate((.60, .53, .46))]
+    # head: straight long beak just dipping at the tip, red gape, eye in a blue-green socket
+    o["k"].append(grp("beak", [spl("upper", [(0, .885, .175, .072), (0, .885, .300, .058), (0, .872, .420, .042), (0, .845, .500, .026), (0, .800, .535, .011)], C), box("cheeks", [0, .8, .3], [.098, 1, 1], C, mode="intersect", blend=.01), ball("nostril", [.050, .895, .290], [.030, .024, .055], RED, mode="sub", **m)]))
+    o["r"] += [spl("lower", [(0, .822, .170, .040), (0, .815, .300, .032), (0, .812, .400, .022), (0, .812, .455, .010)], RED), mark("gape", F, sd, [(.190, .835), (.145, .822), (.085, .805), (.040, .780)], [.020, .024, .018, .008], RED, .012, **m)]
+    az = lambda x, y: (np.array([.6, y, .165+x+.35]), np.array([-.86, 0, -.51]))
+    from beasts import look
+    lk = look([.0, .905, .090], 62, 0)
+    o["b"].append(spot("socket", F, lk, (.0, .0), (.140, .090), TEAL, .006, 6, **m)); E = Skin2(b+o["b"]); o["c"].append(spot("white", E, lk, (.0, .0), (.094, .050), CRM, .007, 4, **m)); E = Skin2(b+o["b"]+o["c"]); o["k"].append(spot("iris", E, lk, (.004, .0), (.040, .044), C, .007, **m))
+    o["k"].append(onto("brow", F, lk, [(-.085, .020), (-.040, .058), (.020, .064), (.075, .030)], [.012, .021, .022, .010], .004, C, 0, **m))
+    # feet
+    o["w"].append(grp("foot", [spl("shank", [(.100, .235, .040, .040), (.100, .120, .035, .029), (.100, .040, .040, .031)], WL)]+[spl(f"toe{i}", [(.100, .040, .040, .027), (.100+.070*sin(a), .038, .040+.075*cos(a), .025), (.100+.120*sin(a), .020, .040+.125*cos(a), .020)], WL, .006) for i, a in enumerate((-28, 4, 36, 180))], **m))
+    o["k"].append(grp("claws", [spl(f"claw{i}", [(.100+.115*sin(a), .028, .040+.120*cos(a), .017), (.100+.150*sin(a), .010, .040+.158*cos(a), .010)], C) for i, a in enumerate((-28, 4, 36, 180))], **m))
+    return o
+def low_ridge(g, y, x, w, t):
+    """Ridge boards of he40.roof brought down to a small roof."""
+    for q in g["children"]:
+        if q["name"].startswith("ridge_board"): q["at"] = R([math.copysign(x, q["at"][0]), y, q["at"][2]]); q["size"] = R([w, t, q["size"][2]])
+    return g
+def canoe_grave_house():
+    X, Z, E, PK = 1.00, .84, .98, 1.50; zf = Z; FR = "#8a5d38"; FL = "#9c7147"; y0 = .10
+    A = math.degrees(math.atan2(PK-E, X)); cl = lambda up, c: [box("slope", R([-s*10*sin(A), PK+up-10*cos(A), 0]), [30, 20, 40], c, rotate=R([0, 0, -s*A]), mode="intersect") for s in (1, -1)]
+    w = [grp("walls", [bx("mass", -X, X, .04, PK, -Z, Z, W), *cl(0, W), box("boards", [0, 1, 0], [.012, 9, 9], GR, mode="seam", repeat=lin(7, 1, 1, .287, 0, 0)) | {"blend": .010}, box("side_boards", [0, .55, 0], [9, .012, .01], GR, mode="seam") | {"blend": .010}]),
+         grp("lap_boards", [box("lap", [X, .28+i*.27, 0], [.05+.02*(i % 2), .262, 2*Z-.1], ("#94623a", "#8a5a35")[i % 2], round=.08, rotate=[0, 0, -2]) for i in range(3)], mirror="x"),
+         bx("sill_f", -X-.10, X+.10, 0, .13, Z-.08, Z+.09, FL, .15, mirror="z"), bx("sill_s", X-.08, X+.09, 0, .12, -Z, Z, FL, .15, mirror="x"),
+         grp("corner_posts", [cyl("post", [X-.02, .46, Z-.02], .095, .90, FR, round=.08), cyl("band", [X-.02, .30, Z-.02], .105, .06, WL, round=.3), cyl("band2", [X-.02, .78, Z-.02], .105, .06, WL, round=.3)], mirror="xz"),
+         cyl("plate", [X-.02, E-.02, 0], .070, 2*Z+.62, FL, axis="z", round=.15, mirror="x"), cyl("ridge", [0, PK-.05, 0], .085, 2*Z+.62, FL, axis="z", round=.15),
+         barge(X, E, PK, Z+.235, .24, .15, .055, FR, dy=.015), barge(X, E, PK, -Z-.235, .24, .15, .055, FR, dy=.015),
+         low_ridge(roof(X, E, PK, -Z-.27, Z+.27, .24, 3, 5, w=.25, t=.042, pal=("#8b6f55", "#7c624a", "#977a5e", "#846850")), PK+.062, .13, .30, .045)]
+    for s in (1, -1):                                               # weight poles over the boards, tied over the ridge
+        (u, v), a = he40.on_slope(X, E, PK, .62, .082); w.append(cyl(f"weight{s}", R([s*u, v, 0]), .040, 2*Z+.74, FR, axis="z", round=.2))
+    # the raven stands on a block astride the ridge at the front
+    yb = PK+.30; zb = .50; w += [grp("saddle", [box("block", [0, PK+.17, zb-.02], [.42, .26, .52], FL, round=.12), *[box("seat", R([s*10*sin(A), PK+.06-10*cos(A), 0]), [30, 20, 40], FL, rotate=R([0, 0, -s*A])) for s in ()]])]
+    lay = {"Wood": w}; put(lay, raven(), at=R([0, yb-.006, zb]), size=.90)
+    for n, g in flat_layers(d_grave(), 0, {"black": .022, "red": .016, "blue": .013, "cream": .013}).items(): lay.setdefault(n, []).append(grp("both", [grp("on_wall", g, at=[0, 0, zf])], mirror="x"))
+    t = tg("grave_house", ["grave house", "memorial house", "spirit house", "small plank house", "shrine", "raven carving"], "ground", lay, depicts="raven")
+    t["layers"]["Wood"] = {**CEDAR, "hollow": True}
+    return ("Small grave house, 2.4 m high with its raven. Mass: a low closed cedar house cut by two roof planes; upright boards in front as seams, lapped boards on the long sides, no door. Added: sill logs, round corner posts with two bands, wall plates and ridge pole that run out under the bargeboards, three courses of roof boards held by weight poles. The front carries a round sun face of our own with a ring of red and blue-green rays, half and mirrored, thin raised paint. On a block astride the ridge stands a carved raven: folded wings with an ovoid in the shoulder and split feathers, bare breast with chevrons, long straight beak. Mirror x.",
+            t, LL(lay))
+
+
+# ================================================================ 4. log cache on four carved legs
+STAIN, STD = "#a2553a", "#6e3524"
+def frog_tier(P, y):
+    """Crouching frog: broad head with a mouth from side to side, bulging eyes, hands on the ground. 1.0 high."""
+    P.R = .30; P.body(y+.02, .46)
+    P.bands("w", "thigh", [[(96, y+.10, .070), (88, y+.32, .085), (66, y+.36, .080), (52, y+.20, .062), (56, y+.06, .050)]], .050, STAIN); P.bands("w", "arm", [[(40, y+.42, .055), (30, y+.27, .058), (24, y+.12, .050)]], .058, STAIN)
+    P.bands("w", "fingers", [[(12+i*12, y+.10, .024), (10+i*13, y+.028, .024)] for i in range(3)], .080, "#b96c4c")
+    P.bands("w", "belly", [[(0, y+.38, .08), (0, y+.16, .08)]], .010, STAIN)
+    h = y+.46; r = P.R = .330; w = P.l["w"]; w.append(cyl("head", [0, h+.24, 0], r, .52, STAIN, round=.34))
+    w.append(grp("jaw", [S("cylinder", "muzzle", [0, h+.165, .02], [.74, .30, .78], STAIN, round=.55), box("slit", [0, h+.165, .5], [2, .050, 1.1], STD, mode="sub"), ball("nostril", [.055, h+.265, .385], [.036, .030, .06], STD, mode="sub", mirror="x")]))
+    P.bands("w", "gape", [[(0, h+.165, .05), (40, h+.165, .05), (80, h+.165, .05)]], .012, STD)
+    P.R = r; P.socket(42, h+.40, (.22, .18, .18)); P.l["b"].clear(); P.eyes.append((42, h+.400, .080, .058, 6, r+.030))
+    P.bands("k", "brow", [[(14, h+.455, .018), (28, h+.505, .032), (46, h+.520, .036), (66, h+.480, .026), (80, h+.41, .010)]], .046, BLK)
+def carved_leg():
+    P = Post(.30); f = .50; w = P.l["w"]; H = f+2.06
+    w += [cyl("log", [0, H/2, 0], .30, H, STAIN), cyl("butt", [0, f/2, 0], .335, f-.02, "#b07a52", round=.06), cyl("collar", [0, f-.03, 0], .345, .05, STD, round=.2)]
+    frog_tier(P, f); y = f+1.0
+    # a person above, arms round the drawn-up knees
+    P.R = .30; P.body(y+.0, .46)
+    P.bands("w", "arm", [[(94, y+.40, .062), (88, y+.22, .068), (66, y+.15, .062), (38, y+.20, .054)]], .054, STAIN); P.bands("w", "leg", [[(66, y+.05, .058), (50, y+.30, .068), (30, y+.34, .064), (22, y+.14, .052), (22, y+.05, .046)]], .034, "#ad5f43")
+    P.bands("w", "fingers", [[(38-i*8, y+.235-.0*i, .022), (30-i*8, y+.150, .021)] for i in range(4)], .074, "#b96c4c")
+    man_face(P, y+.46); o = P.done(); o.pop("b")
+    return {k: recol(v, {W: STAIN, WL: "#b96c4c", WD: STD, TEAL: STD}) for k, v in o.items()}
+def cache_carved_legs():
+    X, Z = 1.34, 1.36; LX, LZ, k = 1.10, 1.12, .60; FL = "#9c7550"; LG = ("#a87a4c", "#9a6d43"); yb = 1.52; yf = 1.93; E, PK = yf+1.36, yf+2.30; r = .098; pt = .176
+    A = math.degrees(math.atan2(PK-E, X)); dw, dh = .80, 1.42; y0 = yf+.02
+    under = lambda c, up=0: [box("slope", R([-s*10*sin(A), PK+up-10*cos(A), 0]), [30, 20, 40], c, rotate=R([0, 0, -s*A]), mode="intersect") for s in (1, -1)]
+    n1 = 7; n2 = 13
+    w = [  # legs carry two bearers, these two joists, then the floor
+        cyl("bearer", [0, yb+.115, LZ], .125, 2*X+.62, FL, axis="x", round=.10, mirror="z"),cyl("joist", [LX, yb+.28, 0], .110, 2*Z+.60, "#8c6642", axis="z", round=.10, mirror="x"),
+        bx("floor", -X-.20, X+.20, yf-.075, yf, -Z-.22, Z+.22, "#a98058", .04), box("floor_joints", [0, yf, 0], [9, .035, .014], GR, mode="sub", repeat=lin(1, 1, 11, 0, 0, .262))]
+    # gable walls: logs along x up into the gable; long walls half a log higher, their ends cross at the corners
+    front = [grp("logs_x", [cyl("log", [0, 0, 0], r, 2*X+.40, LG[0], axis="x", round=.12)], at=[0, yf+.09+pt*(n2-1)/2, 0], repeat=lin(1, n2, 1, 0, pt, 0)), bx("chink", -X+.02, X-.02, yf, PK, -.055, .055, "#6d4a2e")]
+    w += [grp("gables", [grp("wall", front, at=[0, 0, Z-.12]), *under(LG[0], -.05)], mirror="z")]
+    w += [grp("doorway", [bx("hole", -dw/2, dw/2, y0, y0+dh, Z-.5, Z+.5, WD)], mode="sub"),
+          grp("long_walls", [grp("logs_z", [cyl("log", [0, 0, 0], r, 2*Z+.40, LG[1], axis="z", round=.12)], at=[X-.12, yf+.09+pt/2+pt*(n1-1)/2, 0], repeat=lin(1, n1, 1, 0, pt, 0)), bx("chink", X-.17, X-.065, yf, E-.04, -Z+.1, Z-.1, "#6d4a2e")], mirror="x")]
+    w += [bx("jamb", dw/2-.01, dw/2+.115, y0, y0+dh+.02, Z-.24, Z+.045, "#b08a60", .06, mirror="x"), bx("lintel", -dw/2-.16, dw/2+.16, y0+dh, y0+dh+.12, Z-.24, Z+.06, "#b08a60", .06), bx("threshold", -dw/2-.115, dw/2+.115, yf-.01, y0+.03, Z-.24, Z+.10, "#b08a60", .06)]
+    # purlins and ridge log show their ends under the roof
+    for i, x in enumerate((0, .62)):
+        w.append(cyl(f"purlin{i}", R([x, PK-x*(PK-E)/X-.125, 0]), .085, 2*Z+.74, FL, axis="z", round=.10, **({"mirror": "x"} if x else {})))
+    w += [barge(X, E, PK, Z+.40, .42, .13, .05, "#8a6340", dy=.0), barge(X, E, PK, -Z-.40, .42, .13, .05, "#8a6340", dy=.0),
+          low_ridge(roof(X, E, PK, -Z-.44, Z+.44, .42, 4, 8, w=.27, t=.05, pal=("#8b7053", "#7c6348", "#977b5c", "#84694c")), PK+.072, .14, .34, .05)]
+    rider = lambda s: {"name": f"rider{s}", "brush": "cylinder", "from": R([-s*.13, PK+.215, s*.045]), "to": R([s*.52, PK+.215-.65*tan(A), s*.045]), "radius": .036, "color": FL, "blend": 0, "round": .2}
+    w.append(grp("riders", [rider(1), rider(-1)], repeat=lin(1, 1, 7, 0, 0, .46)))
+    lay = {"Wood": w}
+    for q, g in put({}, carved_leg(), size=k).items(): lay.setdefault(q, []).append(grp("legs", [grp("leg", g, at=[LX, 0, LZ])], mirror="xz"))
+    t = tg("storehouse", ["cache", "food cache", "raised cabin", "log cache", "granary", "hut on stilts"], "ground", lay, parts={"door": {"layers": ["Wood_door"], "joint": "hinge", "pivot": R([-dw/2, 0, Z]), "axis": [0, 1, 0]}})
+    t["layers"]["Wood_door"] = CEDAR
+    from sh19 import door
+    return ("Log cache on four carved legs, 4.3 m high. Mass: a small cabin of whole logs whose ends cross at the corners, long walls half a log higher than the gables; hollow and bare inside. It stands on two round bearers and two joists over four round cedar legs, stained red-brown: each is carved into a crouching frog below and a sitting person above, bodies sunk, limbs left standing, faces outward, on a plain butt. Cut: the doorway. Added: door frame, purlin ends under the gables, four courses of roof boards, ridge boards held by crossed riders. Moving: plank door. No ladder: that is a piece of its own. Mirror x and z.",
+            t, LL(lay)+[L("Wood_door", door(0, Z-.02, dw-.02, dh-.045, y0+.035), .82)])
 
 
 # ================================================================ main
 def flat():
     from PIL import Image
-    ims = [d_chest().raster(2.36, 1.36, 400)]+([globals()[n]().raster(*a) for n, a in (("d_grave", (2.0, 1.5, 400)),) if n in globals()])
+    ims = [d_chest().raster(2.36, 1.36, 400)]+([globals()[n]().raster(*a) for n, a in (("d_grave", (2.0, 3.0, 400)),) if n in globals()])
     o = Image.new("RGB", (max(i.shape[1] for i in ims), sum(i.shape[0]+10 for i in ims))); y = 0
     for i in ims: o.paste(Image.fromarray(i), (0, y)); y += i.shape[0]+10
     o.save(ROOT/"_scratch/he53/flat.png")
@@ -176,7 +301,7 @@ def main(args):
             i = 1
             while (d/f"c{i:02d}.json").exists(): i += 1
             nums[t] = f"c{i:02d}"
-        (d/f"{nums[t]}.json").write_text(json.dumps({"about": about, "tags": tag, "layers": layers}, default=float))
+        (d/f"{nums[t]}.json").write_text(json.dumps({"about": about, "tags": tag, "layers": layers}, separators=(",", ":"), default=float))
         print(f"{TYPES[t]}/{t}:{nums[t]}", sum(count(x) for l in layers for x in l["shapes"]))
     nf.write_text(json.dumps(nums))
 if __name__ == "__main__": main(sys.argv[1:])

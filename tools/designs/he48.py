@@ -501,9 +501,9 @@ def horned(n, pts, th, c): return fine(n, [spl("p", [(x, y, 0, r) for x, y, r in
 @design("arms/guandao")
 def guandao():
     A, B, T = (1.585, .040), (1.900, .135), (2.205, -.040)       # the edge: heel, belly, tip (y, x)
-    cy, cx, Rb = circle3(A, B, T); by, bx_, Ra = circle3((2.215, -.034), (2.045, .026), (1.850, -.040))
+    cy, cx, Rb = circle3(A, B, T); by, bx_, Ra = circle3((2.215, -.050), (2.045, .022), (1.850, -.040))
     a = math.radians
-    disc = {"name": "disc", "brush": "lathe", "at": R([cx, cy, 0]), "rotate": [90, 0, 0], "profile": [R(p) for p in ((Rb-.060, -.0105), (Rb-.052, -.0092), (Rb-.001, -.0024), (Rb-.001, .0024), (Rb-.052, .0092), (Rb-.060, .0105))], "color": ST_L, "blend": 0}
+    disc = {"name": "disc", "brush": "lathe", "at": R([cx, cy, 0]), "rotate": [90, 0, 0], "profile": [R(p) for p in ((Rb-.060, -.0105), (Rb-.052, -.0092), (Rb-.001, -.0034), (Rb-.001, .0034), (Rb-.052, .0092), (Rb-.060, .0105))], "color": ST_L, "blend": 0}
     blade = [disc, cyl("flat", [cx, cy, 0], Rb-.052, .1, ST, axis="z", mode="seam", blend=.0022), cyl("back", [bx_, by, 0], Ra, 1, ST_D, axis="z", mode="sub"), bx("behind", -3, -.036, 0, 1.852, -1, 1, ST_D, mode="sub"), bx("below", -3, 3, 0, 1.535, -1, 1, ST_D, mode="sub"), bx("point", -1, 1, 2.186, 3, -1, 1, ST_D, mode="sub"), bx("far", -3, -.0405, 1.8, 3, -1, 1, ST_D, mode="sub"),
              horned("Spur", [(.004, 1.790, .034), (-.034, 1.800, .030), (-.072, 1.826, .021), (-.092, 1.868, .012), (-.090, 1.908, .002)], .018, ST), horned("Spur_low", [(.0, 1.710, .026), (-.036, 1.712, .018), (-.060, 1.732, .010), (-.064, 1.758, .002)], .018, ST),
              cyl("ring_hole", [-.046, 1.812, 0], .0095, 1, ST_D, axis="z", mode="sub")]
@@ -515,7 +515,7 @@ def guandao():
     P = dict(C=BR, G=BR_D, D=BR_L, E="#e2c373", F=BR_D)
     hd = [q for q in dhead(P, whisker=False) if not q["name"].startswith(("tongue", "molar", "incisor", "beard3"))]
     for q in hd:
-        if q["name"] in ("horn", "tine", "tine_front"): q["points"][-1][3] = .020
+        if q["name"] in ("horn", "tine", "tine_front"): a_, b_ = q["points"][-2:]; q["points"][-1] = R([*(np.array(a_[:3])*.4+np.array(b_[:3])*.6), .034]); q["points"] = [[*v[:3], round(v[3]*1.25, 4)] for v in q["points"]]
     brass = [grp("Head", [grp("h", hd, rotate=[0, 90, 0])], at=[-.010, 1.515, 0], rotate=[0, 0, 90], size=.205)]
     brass += [lathe("socket", [0, 1.40, 0], [R(p) for p in ((.026, -.105), (.030, -.098), (.030, -.080), (.0265, -.074), (.0265, -.030), (.033, -.022), (.036, -.008), (.033, .006), (.034, .040), (.044, .075), (.046, .105))], BR), *[cyl(f"collar{i}", [0, y, 0], r, .012, BR_L, round=.45) for i, (y, r) in enumerate(((1.302, .0335), (1.350, .0315), (1.394, .041)))],
               lathe("guard", [0, 1.425, 0], [(.030, -.014), (.060, -.008), (.066, 0), (.060, .008), (.030, .014)], BR), grp("petals", [ball("petal", [0, 0, 0], [.030, .012, .024], BR_L)], at=[0, 1.425, 0], repeat=rad(10, .062))]
@@ -527,6 +527,51 @@ def guandao():
              "A brass dragon head in profile holds the heel of the blade between its jaws, horns and mane swept down along the socket; flat lobed guard, collars, a pointed butt. Cord grip from one tilted turn, repeated. Stands on its butt, broad face to the front, edge to the right.")
     return about, tags("polearm", ["guandao", "glaive", "dragon blade", "chinese halberd", "crescent blade", "reclining moon blade"], "held", {"Steel": M("steel", finish=["polished"]), "Brass": M("brass", hollow=True), "Wood": M("lumber", finish=["lacquered"]), "Cord": M("rope")}, style=["military", "ornate"], setting=["battlefield", "palace"]), \
         [L("Steel", blade, .28, 1), L("Brass", brass, .35, 1), L("Wood", shaft, .35), L("Cord", cord, .8)]
+
+# ================================================================ tiger shield
+def tiger(P):
+    """A snarling tiger's face in high relief, about 1 wide and 1.05 high, centred between nose and brow, on the plane z 0."""
+    C, G, D, E = P["C"], P["G"], P["D"], P["E"]; s = lambda n, p, c=C, b=.015, **k: spl(n, p, c, b, **k)
+    k = [ball("skull", [0, .10, -.02], [.80, .78, .50], C), ball("forehead", [0, .25, .08], [.56, .36, .34], C, blend=.05), ball("cheek", [.255, -.10, .06], [.32, .46, .34], C, blend=.05, **X), ball("jowl", [.235, -.29, .04], [.26, .38, .30], C, blend=.05, **X),
+         ball("muzzle", [.105, -.115, .235], [.27, .20, .24], C, blend=.04, **X), box("bridge", [0, .07, .22], [.17, .34, .20], C, round=.7, blend=.05, rotate=[14, 0, 0]), ball("chin", [0, -.455, .15], [.32, .16, .26], C, blend=.04), s("jaw", [(.245, -.27, .08, .075), (.215, -.40, .11, .070), (.10, -.475, .15, .062), (0, -.485, .16, .060)], C, .04, **X)]
+    k += [grp("mouth", [ball("gape", [0, -.300, .24], [.37, .27, .34], G), box("gape_top", [0, -.255, .28], [.33, .11, .24], G, round=.5, blend=.02)], mode="sub", blend=.012), s("tongue", [(0, -.36, .10, .065), (0, -.375, .17, .065), (0, -.385, .215, .040)], D),
+          s("lip", [(0, -.185, .350, .022), (.06, -.200, .350, .026), (.135, -.205, .310, .028), (.190, -.235, .240, .030), (.210, -.310, .195, .028), (.180, -.385, .205, .026), (.10, -.425, .235, .025), (0, -.432, .245, .025)], C, .010, **X),
+          s("fang", [(.118, -.215, .295, .034), (.121, -.285, .300, .026), (.116, -.350, .285, .010)], E, 0, **X), s("fang_low", [(.092, -.415, .235, .030), (.095, -.355, .250, .023), (.092, -.305, .245, .010)], E, 0, **X),
+          *[ball(f"tooth{i}", [x, -.222, .318-.010*i], [.036, .052, .034], E, **X) for i, x in enumerate((.020, .058))], *[ball(f"tooth_low{i}", [x, -.408, .240], [.034, .050, .034], E, **X) for i, x in enumerate((.018, .053))]]
+    k += [ball("nose", [0, -.045, .335], [.185, .110, .13], D, blend=.012), s("nose_top", [(0, .015, .325, .040), (.045, -.005, .330, .034), (.082, -.030, .315, .026)], D, .010, **X), ball("nostril", [.050, -.068, .385], [.060, .040, .06], G, mode="sub", blend=.005, **X), s("philtrum", [(0, -.095, .385, .010), (0, -.18, .368, .010)], G, .004, mode="sub"),
+          *[ball(f"pit{i}", p, [.020]*3, G, mode="sub", **X) for i, p in enumerate(([.095, -.105, .355], [.135, -.090, .340], [.120, -.135, .348], [.165, -.120, .318]))]]
+    # eyes under a frowning brow
+    k += [ball("socket", [.160, .100, .225], [.200, .120, .14], G, mode="sub", blend=.014, rotate=[0, 0, 18], **X), ball("eyeball", [.162, .098, .185], [.118]*3, E, **X), cyl("iris", [.158, .095, .245], .022, .03, G, axis="z", mode="sub", **X),
+          s("lid_up", [(.062, .062, .262, .012), (.110, .125, .268, .021), (.170, .160, .250, .022), (.250, .150, .195, .014)], C, .008, **X), s("lid_low", [(.062, .060, .265, .012), (.115, .047, .262, .017), (.180, .066, .235, .018), (.250, .125, .190, .012)], C, .008, **X),
+          s("brow", [(.030, .120, .310, .030), (.080, .195, .300, .048), (.160, .245, .270, .052), (.250, .235, .200, .042), (.320, .270, .110, .018)], D, .014, **X),
+          *[s(f"frown{i}", [(0, y, z, r), (.055, y+.030, z-.008, r), (.130, y+.010, z-.030, r*.95), (.215, y+.035, z-.085, r*.45)], D, .008, **X) for i, (y, z, r) in enumerate(((.265, .262, .024), (.330, .240, .024), (.392, .200, .020), (.446, .145, .016)))],
+          s("crease", [(.055, .030, .310, .012), (.105, -.005, .310, .013), (.180, -.020, .265, .012), (.240, -.080, .215, .009)], G, .006, mode="sub", **X)]
+    # cheek folds and ruff: long tapering strokes that sweep round the face
+    k += [s(f"fold{i}", p, D, .010, **X) for i, p in enumerate(([(.225, .020, .220, .020), (.300, -.040, .205, .032), (.320, -.150, .190, .030), (.280, -.255, .180, .014)], [(.300, .060, .165, .020), (.375, -.020, .140, .034), (.390, -.170, .120, .032), (.340, -.320, .110, .014)]))]
+    k += [s(f"ruff{i}", p, C, .010, **X) for i, p in enumerate(([(.330, .180, .06, .045), (.425, .140, .05, .042), (.475, .040, .035, .030), (.485, -.050, .02, .010)], [(.370, .020, .05, .045), (.450, -.050, .045, .042), (.480, -.160, .03, .030), (.465, -.250, .02, .010)], [(.350, -.140, .05, .045), (.430, -.215, .045, .042), (.430, -.320, .03, .030), (.390, -.400, .02, .010)], [(.300, -.280, .05, .045), (.365, -.365, .045, .040), (.340, -.460, .03, .028), (.280, -.520, .02, .010)]))]
+    k += [grp("ear", [ball("shell", [0, .055, 0], [.215, .275, .130], C), ball("tip", [.010, .150, 0], [.110, .150, .09], C, blend=.03), ball("cup", [0, .050, .060], [.135, .195, .110], G, mode="sub", blend=.006), *[s(f"tuft{i}", [(x, -.045, .035, .024), (x*.8, .030, .050, .020), (x*.4+.01, .100, .040, .009)], D, 0) for i, x in enumerate((-.032, .028))]], at=[.325, .375, .055], rotate=[-10, 16, -34], **X)]
+    return k
+@design("arms/shield_tiger")
+def shield_tiger():
+    C, D, G, E, F = "#a5823a", "#bd9a4c", "#4f3b18", "#cfb067", "#59441f"; R0 = .40; P = dict(C=C, D=D, G=G, E=E, F=F); lp = lambda *p: [R(q) for q in p]
+    turn = lambda n, prof, c, **k: grp(n, [lathe("t", [0, 0, 0], prof, c)], rotate=[90, 0, 0], **k)
+    # turned about z: radius against depth; the dish is hollow behind
+    dish = [turn("Dish", lp((.398, -.040), (.400, -.030), (.340, .000), (.300, .010), (.150, .026), (0, .030)), F), turn("Rim", lp((.352, -.045), (.400, -.041), (.4035, -.030), (.4035, -.004), (.398, .006), (.350, .010)), C), torus("edge", [0, 0, .004], .393, .0105, D, "xy", k=24), torus("inner", [0, 0, .010], .335, .0095, D, "xy", k=24),
+            cyl("rim_line", [0, 0, 0], .378, 1, G, axis="z", mode="seam", blend=.003)]
+    dish += [grp("Studs", [cyl("stud", [0, .3625, .010], .0145, .018, D, axis="z", round=.6)])] if 0 else [grp("Studs", [ball("stud", [0, 0, 0], [.030, .030, .022], E)], at=[0, 0, .011], repeat=rad(16, .3645, "z")), grp("Stud_rings", [cyl("seat", [0, 0, 0], .0185, .010, C, axis="z", round=.3)], at=[0, 0, .009], repeat=rad(16, .3645, "z"))]
+    # flame scrolls round the face on the sunk ground
+    fl = lambda a, r, h: (r*sin(a), r*cos(a), .018, h); band = []
+    for i, a in enumerate((9, 24, 76, 92, 112, 130, 147, 160, 173)):
+        t = 1 if i % 2 else -1; band.append(spl(f"flame{i}", [fl(a-6*t, .248 if a < 100 else .262, .010), fl(a+3*t, .272, .0120), fl(a+5.5*t, .300, .0090), fl(a-.5*t, .312, .0065), fl(a-2*t, .294, .0050)], D, **X))
+    face = grp("Tiger", tiger(P), at=[0, -.006, .000], size=.505)
+    back = [turn("Hollow", lp((.36, -.3), (.352, -.10), (.345, -.036), (.300, -.012), (.150, .004), (0, .008)), F, mode="sub")]
+    # behind: two leather straps on riveted plates
+    grip = [spl("arm_strap", [(-.085, -.13, -.002, .014), (-.092, -.06, -.062, .013), (-.092, .04, -.066, .013), (-.085, .13, -.002, .014)], "#6e3d22"), spl("hand_strap", [(.105, -.10, -.002, .014), (.108, -.05, -.056, .013), (.108, .05, -.056, .013), (.105, .10, -.002, .014)], "#6e3d22")]
+    plates = [grp(f"plate{i}", [box("p", [0, 0, 0], [.060, .044, .016], C, round=.3), cyl("r", [0, 0, -.008], .009, .010, E, axis="z", round=.5)], at=[x, y, .000]) for i, (x, y) in enumerate(((-.085, .13), (-.085, -.13), (.105, .10), (.105, -.10)))]
+    about = ("Mass: a round bronze dish turned about its middle, hollow behind, with a heavy rolled rim, an inner bead and a sunk line. Repeats: sixteen domed studs in the rim. On the sunk ground a tiger's face in high relief: smooth masses blended into one head, then eye sockets, nostrils, ears and a deep open mouth cut in, "
+             "fangs, frowning brow with three folds, cheek folds and a ruff of long strokes, one half mirrored; flame scrolls round it. Behind: two leather straps on riveted plates. Stands on its lower edge, face to +z.")
+    return about, tags("shield", ["tiger shield", "round shield", "chinese shield", "bronze shield", "beast shield"], "held", {"Bronze": M("bronze", hollow=True), "Leather": M("leather")}, style=["military", "ornate"], setting=["battlefield", "palace"], depicts="tiger"), \
+        [L("Bronze", [grp("Shield", dish+band+[face]+back+plates, at=[0, R0+.0035, .045])], .4, 1), L("Leather", [grp("Straps", grip, at=[0, R0+.0035, .045])], .7)]
 
 # ================================================================ writing
 def main(args):

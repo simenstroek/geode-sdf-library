@@ -8,7 +8,8 @@ VIEWS = "iso,front,side,back"
 
 def find_geode():
     near = [ROOT.parent / d / "target/release/geode.exe" for d in ("Geode", "geode", "_Noiser")]
-    for p in [os.environ.get("GEODE_EXE"), *near, shutil.which("geode")]:
+    own = ROOT / "_scratch/geode.exe"   # a copy of its own, so no run touches the app the user has open
+    for p in [os.environ.get("GEODE_EXE"), own, *near, shutil.which("geode")]:
         if p and pathlib.Path(p).exists():
             return pathlib.Path(p)
     sys.exit("geode not found: build https://github.com/simenstroek/Geode (cargo build --release) and set GEODE_EXE")

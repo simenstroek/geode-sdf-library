@@ -141,7 +141,7 @@ def kiosk(y, hw, hc, C, D, E, J, base=.35, rib=0):
     """Square domed kiosk standing on y: hw half width to the column axes, hc column height. Returns (stone, brass)."""
     f = y+base; t = f+hc; b = hw+.20
     q = [post_col("c", hw, f-.01, t, hw, .095, C, E)]
-    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
+    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.62, hw-.16, .20, C, E, 3)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
           bx("pier", hw-.12, hw+.12, t-.05, t+.28, hw-.12, hw+.12, E)]
     sh = [bx("base0", -b-.06, b+.06, y, y+.08, -b-.06, b+.06, D), bx("base1", -b, b, y+.07, f-.07, -b, b, C), bx("base2", -b-.07, b+.07, f-.08, f, -b-.07, b+.07, E), grp("bays", q, mirror="xz"),
           bx("roof", -hw-.16, hw+.16, t+.24, t+.38, -hw-.16, hw+.16, E), hood("eave", t+.30, hw+.12, hw+.12, .44, .22, .06, C, E), octa("drum", t+.50, t+.74, hw+.13, C), octa("drum1", t+.72, t+.80, hw+.19, E)]
