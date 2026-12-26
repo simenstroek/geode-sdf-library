@@ -10,6 +10,7 @@ from sh29 import (RED, RED_D, RED_L, RED_J, BUFF, BUFF_D, BUFF_L, BUFF_J, MAR, M
 from sh32 import spl, polar, bud, dome, lotus_cap, post_col
 from he41 import clean
 X, Z, XZ = dict(mirror="x"), dict(mirror="z"), dict(mirror="xz")
+NUDGE = {}                                           # springing heights: moved a little where the validator's coarse grid loses single cells at cusp tips
 RT = [RED, "#a15246", "#b05e50"]                     # block tones of wall_fort_red
 DARK = "#3a211d"
 
@@ -141,7 +142,7 @@ def kiosk(y, hw, hc, C, D, E, J, base=.35, rib=0):
     """Square domed kiosk standing on y: hw half width to the column axes, hc column height. Returns (stone, brass)."""
     f = y+base; t = f+hc; b = hw+.20
     q = [post_col("c", hw, f-.01, t, hw, .095, C, E)]
-    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.62, hw-.16, .20, C, E, 2)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
+    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.62, hw-.16, .20, C, E, 3)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
           bx("pier", hw-.12, hw+.12, t-.05, t+.28, hw-.12, hw+.12, E)]
     sh = [bx("base0", -b-.06, b+.06, y, y+.08, -b-.06, b+.06, D), bx("base1", -b, b, y+.07, f-.07, -b, b, C), bx("base2", -b-.07, b+.07, f-.08, f, -b-.07, b+.07, E), grp("bays", q, mirror="xz"),
           bx("roof", -hw-.16, hw+.16, t+.24, t+.38, -hw-.16, hw+.16, E), hood("eave", t+.30, hw+.12, hw+.12, .44, .22, .06, C, E), octa("drum", t+.50, t+.74, hw+.13, C), octa("drum1", t+.72, t+.80, hw+.19, E)]
@@ -190,7 +191,7 @@ def gate_chhatris():
            hood("eave", 7.02, H, F, .62, .26, .07, C, E), bx("roof", -H-.05, H+.05, 7.1, 7.42, B-.05, F+.05, C)]
     # merlons between the kiosks, a curb round the rest
     sh += [grp("curb", [bx("o", -H, H, 7.38, 7.62, B, F, C), bx("i", -H+.30, H-.30, 7.44, 8, B+.30, F-.30, D, mode="sub")]), grp("mer", [row("f", merlon(.54, .80, .28, C, D, J), 3, .60, [.90, 7.58, F-.15])], mirror="xz")]
-    ks, kb = kiosk(7.40, .84, 1.62, C, D, E, J); sh.append(grp("Kiosks", [grp("k", ks, at=[3.17, 0, .17])], mirror="x"))
+    ks, kb = kiosk(7.40, .86, 1.68, C, D, E, J); sh.append(grp("Kiosks", [grp("k", ks, at=[3.17, 0, .17])], mirror="x"))
     # window balconies on the flanks
     y = 3.62
     jb = [bx("c0", -.30, .30, y-.62, y-.44, -.1, .22, D, .1), bx("c1", -.42, .42, y-.46, y-.28, -.1, .42, C, .1), bx("c2", -.54, .54, y-.30, y-.12, -.1, .60, D, .1), bx("fl", -.64, .64, y-.13, y, -.1, .72, E),
@@ -220,8 +221,8 @@ def pierced(n, w, y0, y1, d, c, cl, cd, p=.24, r=.085):
     return grp(n, [grp("f", [bx("fld", -w/2, w/2, y0, y1, -d*.35, d*.35, c), turnrep("h", [0, ym, 0], 2*r, 1, cd, m, 2, p, p*1.02, mode="sub"), turnrep("h2", [0, ym, 0], r*.95, 1, cd, max(1, m-1), 3, p, p*1.02, mode="sub")]),
                    bx("low", -w/2, w/2, y0-.09, y0+.01, -d/2, d/2, cl), bx("top", -w/2, w/2, y1-.01, y1+.08, -d/2-.03, d/2+.03, cl)])
 def palace_pavilion():
-    C, D, E, J = BUFF, BUFF_D, BUFF_L, BUFF_J; RF, RFD = "#dccdaa", "#bfae88"
-    X1, Z1, f1, s1, t1 = 6.0, 3.6, 1.05, 3.30, 4.62          # ground floor: column axes, floor, springing, top of the arches; bays 2.4
+    C, D, E, J = BUFF, BUFF_D, BUFF_L, BUFF_J; RF, RFD, EV, EVL = "#dccdaa", "#bfae88", "#c79473", "#d6a988"
+    X1, Z1, f1, s1, t1 = 6.0, 3.6, 1.05, NUDGE.get("palace", 3.24), 4.62          # ground floor: column axes, floor, springing, top of the arches; bays 2.4
     X2, Z2, f2, s2, t2 = 5.5, 3.3, 5.18, 7.05, 8.18          # upper floor: bays 2.2
     sh = [bx("p0", -6.5, 6.5, 0, .20, -4.1, 4.1, D), bx("p1", -6.38, 6.38, .19, .88, -3.98, 3.98, C), bx("p2", -6.52, 6.52, .86, f1, -4.12, 4.12, E), bx("p3", -6.42, 6.42, .20, .28, -4.02, 4.02, E)]
     sh.append(grp("plinth_cut", [box("f", [0, .57, 0], [.98, .34, 2*3.98-.10], D, repeat=lin(11, 1, 1, 1.15, 0, 0)), ] if False else [box("f", [0, .57, 3.98], [.98, .36, .10], D, repeat=lin(11, 1, 1, 1.15, 0, 0)), box("b", [0, .57, -3.98], [.98, .36, .10], D, repeat=lin(11, 1, 1, 1.15, 0, 0)), box("s", [6.38, .57, 0], [.10, .36, .98], D, repeat=lin(1, 1, 7, 0, 0, 1.12)), box("t", [-6.38, .57, 0], [.10, .36, .98], D, repeat=lin(1, 1, 7, 0, 0, 1.12))], mode="sub"))
@@ -252,7 +253,7 @@ def palace_pavilion():
     sh.append(grp("Stair", [bx(f"s{i}", xs0+run*i, xs0+run*n, f1+rs*i-.01, f1+rs*(i+1), -1.24, -.30, D if i % 2 else C) for i in range(n)]))
     # floor between the storeys, lower eave
     hole = lambda c: bx("hole", -.9, xs0+run*n+.01, 4.0, 9, -1.23, -.30, c, mode="sub")
-    sh += [grp("Floor", [bx("beam", -X1-.18, X1+.18, t1-.02, t1+.18, -Z1-.18, Z1+.18, E), hood("eave", t1-.02, X1+.10, Z1+.10, 1.15, .52, .08, C, E), bx("deck", -6.2, 6.2, t1+.1, f2, -3.95, 3.95, C),
+    sh += [grp("Floor", [bx("beam", -X1-.18, X1+.18, t1-.02, t1+.18, -Z1-.18, Z1+.18, E), hood("eave", t1-.02, X1+.10, Z1+.10, 1.15, .52, .08, EV, EVL), bx("deck", -6.2, 6.2, t1+.1, f2, -3.95, 3.95, C),
                          box("ej", [0, t1+.2, 0], [.004, 1.2, 12], J, mode="seam", blend=.018, repeat=lin(13, 1, 1, 1.0, 0, 0)), box("ejs", [0, t1+.2, 0], [20, 1.2, .004], J, mode="seam", blend=.018, repeat=lin(1, 1, 9, 0, 0, 1.0)), hole(D)]),
            grp("well_curb", [bx("o", -1.02, xs0+run*n+.01, f2-.02, f2+.55, -1.35, -.18, C), bx("i", -.90, 9, 4, 9, -1.23, -.30, C, mode="sub")])]
     # balustrade round the upper floor
@@ -262,14 +263,14 @@ def palace_pavilion():
     rail += [post("p0", pw/2, zr2), post("p1", pw*1.5, zr2), post("p2", xr2, zr2), post("p3", xr2, pz/2)]
     sh.append(grp("Rail", rail, mirror="xz"))
     # upper eave, cornice and vaulted roof
-    y = t2; yb = y+.62; A, B, H, rx = 5.35, 3.15, 1.72, 2.1
-    sh += [bx("beam2", -X2-.18, X2+.18, y-.02, y+.18, -Z2-.18, Z2+.18, E), hood("eave2", y-.02, X2+.10, Z2+.10, .95, .42, .08, C, E), bx("cor0", -A-.12, A+.12, y+.30, yb-.10, -B-.12, B+.12, C), bx("cor1", -A-.24, A+.24, yb-.12, yb+.02, -B-.24, B+.24, E)]
+    y = t2; yb = y+.62; A, B, H, rx = 5.35, 3.15, 2.0, 1.9
+    sh += [bx("beam2", -X2-.18, X2+.18, y-.02, y+.18, -Z2-.18, Z2+.18, E), grp("Eave2", [hood("eave2", y-.02, X2+.10, Z2+.10, .95, .42, .08, EV, EVL), box("ej", [0, y+.1, 0], [.004, 1.2, 12], J, mode="seam", blend=.018, repeat=lin(13, 1, 1, 1.0, 0, 0)), box("ejs", [0, y+.1, 0], [20, 1.2, .004], J, mode="seam", blend=.018, repeat=lin(1, 1, 9, 0, 0, 1.0))]), bx("cor0", -A-.12, A+.12, y+.30, yb-.10, -B-.12, B+.12, C), bx("cor1", -A-.24, A+.24, yb-.12, yb+.02, -B-.24, B+.24, E)]
     def ends(g, c): return grp("ends", [bx("m", -A+rx, A-rx, 0, 20, -9, 9, c), S("cylinder", "e", [A-rx, yb, 0], R([2*(rx+g), 20, 2*(H+g)]), c, axis="z", mirror="x")], mode="intersect")
     def rolls(n, at, d1, d2, w, k, p, turn, c):   # flat elliptic discs side by side along x (turn 0) or z
         return {"name": n, "brush": "cylinder", "at": R(at), "size": R([d1, w, d2]), "color": c, "round": .35, "blend": 0, "rotate": [0, 0, 90] if turn == 0 else [90, 0, 0], "repeat": {"linear": [1, k, 1], "steps": R([0, p, 0])}}
     g = .055; px = 2*A/27
-    roof = [grp("long", [S("cylinder", "v", [0, yb, 0], R([2*A+1, 2*H, 2*B]), RF, axis="x"), rolls("ribs", [0, yb, 0], 2*(H+g), 2*(B+g), px*.74, 27, px, 0, RF), ends(g*.2, RF)])]
-    roof += [grp("short", [grp("e", [S("cylinder", "v", [A-rx, yb, 0], R([2*rx, 2*B, 2*H]), RF, axis="z"), rolls("ribs", [A-rx, yb, 0], 2*(rx+g), 2*(H+g), .29, 15, .395, 1, RF), S("cylinder", "cl", [0, yb, 0], R([2*A+4, 2*(H+g*.2), 2*(B+g*.2)]), RF, axis="x", mode="intersect")])], mirror="x")]
+    roof = [grp("long", [S("cylinder", "v", [0, yb, 0], R([2*H, 2*A+1, 2*B]), RF, axis="x"), rolls("ribs", [0, yb, 0], 2*(H+g), 2*(B+g), px*.84, 27, px, 0, RF), ends(g*.2, RF)])]
+    roof += [grp("short", [grp("e", [S("cylinder", "v", [A-rx, yb, 0], R([2*rx, 2*B, 2*H]), RF, axis="z"), rolls("ribs", [A-rx, yb, 0], 2*(rx+g), 2*(H+g), .335, 15, .395, 1, RF), S("cylinder", "cl", [0, yb, 0], R([2*(H+g*.2), 2*A+4, 2*(B+g*.2)]), RF, axis="x", mode="intersect")])], mirror="x")]
     sh.append(grp("Roof", [*roof, bx("flat", -9, 9, 0, yb, -9, 9, RF, mode="sub")]))
     sh.append(grp("roof_foot", [bx("o", -A-.10, A+.10, yb, yb+.16, -B-.10, B+.10, RFD), bx("i", -A+.3, A-.3, yb+.01, yb+1, -B+.3, B-.3, RFD, mode="sub")]))
     top = yb+H
@@ -279,6 +280,124 @@ def palace_pavilion():
     about = ("Mass: a garden palace of buff sandstone, 14.6 m across the lower eave, 10 m deep, 11.8 m high. A panelled plinth with steps to the middle bay; a ground floor of 5 x 3 cusped arches on turned columns round a walled room with a stair; a deep sloping stone eave on brackets; an upper floor open all round with 5 x 3 smaller arches behind a pierced balustrade; a second eave; a long vaulted roof, ribbed on all four sides, with a ridge and three brass finials. One quarter of every storey is built and mirrored; panels, holes, ribs and joints are repeats. Bare inside.")
     return about, tags("palace", ["garden palace", "pavilion", "baradari", "summer palace", "indian palace", "garden house"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), "Brass": M("brass", hollow=True)}, setting=["palace", "garden"]), \
         [L("Stone", sh, .8), L("Brass", [kalash(top+.17, 1.15), grp("m", [kalash(top+.17, 1., x=2.7)], mirror="x")], .25, 1)]
+
+def two_faces(n, shapes, inner=False, **k):
+    """Shapes drawn on the front (+z), mirrored across the diagonal x = z onto the right side (+x). Keep them where z > x. inner: x > z, for an inside corner."""
+    a = 45 if inner else 225
+    return grp(n, [grp("fold", [grp("back", shapes, rotate=[0, 360-a, 0])], mirror="x")], rotate=[0, a, 0], **k)
+def haveli():
+    C, D, E, J = "#cda880", "#ab8561", "#dfc09a", "#85644a"; P, PD, PL = "#b98565", "#96684c", "#cc9c7d"; V = "#46332a"; RFC = "#c39272"
+    H = 5.2; f = .95; m1 = 4.90; f2 = 5.25; f3 = 8.55; top = 11.60          # half width, floors, lower eave, roof
+    # ---- body with its recesses
+    rec = lambda x: [cusped("r", .98, 3.05, 1.14, f, 4, 1.10, D, x=x, z=H)]
+    cuts = [grp("mid", rec(0)), grp("side", rec(3.35), mirror="x"), bx("door", -.72, .72, f, 3.30, H-.95, H, V),
+            grp("wins", [bx("w", 3.35-.58, 3.35+.58, 2.0, 3.25, H-.75, H, V), *[bx(f"u{i}", 3.45-.36, 3.45+.36, y+.95, y+2.15, H-.30, H+.2, V) for i, y in enumerate((f2, f3))]], mirror="x"),
+            *[bx(f"b{i}", -1.30, 1.30, y+.05, y+2.25, H-.40, H+.2, V) for i, y in enumerate((f2, f3))]]
+    body = [bx("block", -H, H, .8, top, -H, H, C), box("beds", [0, 5.9, 0], [30, .006, 30], J, mode="seam", blend=.020, repeat=lin(1, 20, 1, 0, .55, 0)), two_faces("Cuts", cuts, mode="sub"),
+            grp("party", [box("w", [0, 8.55, -H], [.70, 1.2, .5], V, repeat=lin(3, 2, 1, 3.0, 3.3, 0)), box("w2", [-H, 8.55, 0], [.5, 1.2, .70], V, repeat=lin(1, 2, 3, 0, 3.3, 3.0))], mode="sub")]
+    sh = [grp("Body", body)]
+    sh += [bx("p0", -H-.24, H+.24, 0, .16, -H-.24, H+.24, D), bx("p1", -H-.16, H+.16, .15, .80, -H-.16, H+.16, C), bx("p2", -H-.26, H+.26, .78, f, -H-.26, H+.26, E)]
+    lattice_ = lambda n, x, y0, y1, z, w, k, c: grp(n, [box("v", [x, (y0+y1)/2, z], [.045, y1-y0, .05], c, repeat=lin(k, 1, 1, w/(k+1), 0, 0)), box("h", [x, (y0+y1)/2, z], [w, .045, .05], c, repeat=lin(1, max(2, round((y1-y0)/.22)), 1, 0, .22, 0))])
+    # party walls: sills and heads, a lattice in every window
+    sh += [grp("party_trim", [box("s", [0, 7.90, -H], [.96, .10, .22], E, repeat=lin(3, 2, 1, 3.0, 3.3, 0)), box("h", [0, 9.20, -H], [.96, .10, .26], E, repeat=lin(3, 2, 1, 3.0, 3.3, 0)), box("b", [0, 8.55, -H+.12], [.06, 1.2, .06], E, repeat=lin(3, 2, 1, 3.0, 3.3, 0)), box("c", [0, 8.55, -H+.12], [.70, .06, .06], E, repeat=lin(3, 2, 1, 3.0, 3.3, 0)),
+                              box("s2", [-H, 7.90, 0], [.22, .10, .96], E, repeat=lin(1, 2, 3, 0, 3.3, 3.0)), box("h2", [-H, 9.20, 0], [.26, .10, .96], E, repeat=lin(1, 2, 3, 0, 3.3, 3.0)), box("b2", [-H+.12, 8.55, 0], [.06, 1.2, .06], E, repeat=lin(1, 2, 3, 0, 3.3, 3.0)), box("c2", [-H+.12, 8.55, 0], [.06, .06, .70], E, repeat=lin(1, 2, 3, 0, 3.3, 3.0))])]
+    # ---- ground floor front
+    g = [grp("plinth_frieze", [box("dia", [0, .47, H+.15], [.26, .26, .08], E, rotate=[0, 0, 45]), box("rail", [0, .20, H+.16], [2*H+.3, .06, .10], E), box("rail2", [0, .74, H+.16], [2*H+.3, .06, .10], E)])]
+    g[0]["children"][0] = grp("dias", [box("dia", [0, 0, 0], [.24, .24, .09], E, rotate=[0, 0, 45])], at=[0, .47, H+.155], repeat=lin(17, 1, 1, .62, 0, 0))
+    rim = lambda x: grp("rim", [cusped("o", 1.06, 3.05, 1.26, f, 4, .10, E, x=x, z=H+.01), cusped("i", .98, 3.05, 1.14, f-.2, 4, 1, E, x=x, z=H, mode="sub")])
+    side = [rim(3.35), bx("apron", 3.35-.96, 3.35+.96, f, 1.90, H-.50, H-.10, P), bx("apron_top", 3.35-.98, 3.35+.98, 1.88, 1.98, H-.50, H-.04, PL), grp("ap_cut", [bx("c", 3.35-.80, 3.35+.80, 1.12, 1.74, H-.13, H, PD)], mode="add"),
+            grp("wf", [bx("o", 3.35-.68, 3.35+.68, 1.95, 3.36, H-.56, H-.46, PL), bx("i", 3.35-.56, 3.35+.56, 2.05, 3.24, H-1, H, PL, mode="sub")]), lattice_("lat", 3.35, 2.0, 3.25, H-.62, 1.16, 4, PL), bx("hood", 3.35-.76, 3.35+.76, 3.34, 3.43, H-.56, H-.30, PL)]
+    side[3] = bx("ap_field", 3.35-.78, 3.35+.78, 1.14, 1.72, H-.12, H-.07, PL)
+    pil = lambda x, w: [bx("b", x-w-.05, x+w+.05, f, f+.30, H-.1, H+.17, E), bx("s", x-w, x+w, f+.29, 4.30, H-.1, H+.10, C), bx("k", x-w-.05, x+w+.05, 4.28, 4.42, H-.1, H+.17, E)]
+    g += [rim(0), grp("sides", side+pil(1.70, .22)+pil(4.96, .24), mirror="x"),
+          grp("door_frame", [bx("o", -.90, .90, f, 3.46, H-.58, H-.42, PL), bx("i", -.70, .70, f-1, 3.28, H-1, H, PL, mode="sub")])]
+    g += [bx(f"st{i}", -1.15-.22*(4-i)*0, 1.15, 0, .19*(i+1), H+.1, H+.34+.30*(4-i), (D, C)[i % 2]) for i in range(5)]+[grp("cheeks", [bx("c", 1.14, 1.42, 0, .55, H+.1, H+1.30, C), bx("cc", 1.11, 1.45, .54, .64, H+.1, H+1.34, E)], mirror="x")]
+    # ---- balcony of three arches
+    def balcony(y, w, o, hc, vh=1.36, fins=True):
+        a = w/2; t = y+hc; k = w/3
+        half = [bx("br0", k/2-.10, k/2+.10, y-.62, y-.38, -.05, o*.40, PD, .1), bx("br1", k/2-.09, k/2+.09, y-.42, y-.18, -.05, o*.78, P, .1), bx("bs0", a-.16, a+.04, y-.62, y-.38, -.05, o*.40, PD, .1), bx("bs1", a-.15, a+.03, y-.42, y-.18, -.05, o*.78, P, .1),
+                post_col("c0", k/2, y+.55, t, o-.10, .060, PL, P), post_col("c1", a-.10, y, t, o-.10, .066, PL, P), post_col("c2", a-.10, y, t, .06, .060, PL, P),
+                seg("sa", [lintel("l", o-.10, t-.05, t+.46, o*.30, t-.03, o*.36, .10, P, PL, 2, .03)], [a-.10, 0, (o-.04)/2], 90)]
+        ar = [seg(f"fa{i}", [lintel("l", k+.01, t-.05, t+.46, k/2-.15, t-.03, .36, .10, P, PL, 2, .03)], [x, 0, o-.10]) for i, x in enumerate((0, k-.02))]
+        return [bx("sl0", -a, a, y-.20, y-.10, -.05, o*.92, P), bx("sl", -a-.08, a+.08, y-.11, y+.02, -.05, o+.05, PL),
+                grp("par", [bx("o", -a, a, y, y+.52, -.05, o, P), bx("i", -a+.10, a-.10, y+.01, y+1, -.2, o-.10, PD, mode="sub"), box("p", [0, y+.27, o], [.20, .30, .07], PD, mode="sub", repeat=lin(10, 1, 1, w/10.4, 0, 0)), box("ps", [0, y+.27, o/2], [w, .30, .16], PD, repeat=lin(1, 1, 3, 0, 0, o/3.6), mode="sub") if False else box("ps", [a, y+.27, o/2], [.07, .30, .18], PD, mode="sub", mirror="x", repeat=lin(1, 1, 3, 0, 0, o/3.4))]),
+                bx("rail", -a-.04, a+.04, y+.50, y+.58, -.05, o+.04, PL), grp("inn", [bx("i", -a+.12, a-.12, y+.45, y+.65, -.2, o-.12, PD)], mode="sub"), grp("half", half+ar, mirror="x"),
+                bx("beam", -a-.06, a+.06, t+.42, t+.54, -.05, o+.04, PL), grp("roof", [hood("eave", t+.50, a, o, .30, .17, .05, RFC, PL), bx("w", -9, 9, 0, 30, -9, -.05, C, mode="sub")]),
+                grp("vault", [ball("v", [0, t+.64, 0], R([w+.04, vh, 2*o+.02]), RFC), box("ribs", [0, t+.8, 0], [.04, 2, 4], PD, mode="seam", blend=.016, repeat=lin(9, 1, 1, w/9, 0, 0)), bx("cl", -4, 4, t+.60, 40, -.05, 4, RFC, mode="intersect")]),
+                bx("foot", -a+.02, a-.02, t+.62, t+.70, -.05, o-.02, PL), *[bud(f"fin{i}", t+1.28-(.10 if i else 0), .065, .28, PL, z=.12, x=x) for i, x in enumerate((0, .55, -.55) if fins else ())]]
+    up = [grp("bal2", balcony(f2+.30, 3.1, .95, 1.62), at=[0, 0, H]), grp("bal3", balcony(f3+.30, 3.1, .95, 1.62, .74, False), at=[0, 0, H])]
+    # small windows on both floors, under hoods, with hanging sills
+    win = []
+    for i, y in enumerate((f2, f3)):
+        win += [grp(f"wf{i}", [bx("o", 3.45-.48, 3.45+.48, y+.83, y+2.27, H-.05, H+.10, P), cusped("i", .27, y+1.62, .34, y+.98, 2, 1, PD, x=3.45, z=H, mode="sub")]), lattice_(f"lt{i}", 3.45, y+.95, y+2.1, H-.12, .70, 2, PL),
+                bx(f"sill{i}", 3.45-.58, 3.45+.58, y+.70, y+.84, H-.05, H+.24, PL), bx(f"sl{i}", 3.45-.44, 3.45+.44, y+.56, y+.71, H-.05, H+.15, P),
+                grp(f"hd{i}", [seg("h", [hood("h", y+2.27, .48, .10, .20, .15, .05, RFC, PL)], [3.45, 0, H]), ball("v", [3.45, y+2.40, H], [.92, .56, .34], RFC), bx("cl", 0, 9, 0, 30, H-.05, 9, RFC, mode="intersect")])]
+    up += [grp("wins", win+[bx("corner", H-.34, H+.05, f2, top-.3, H-.34, H+.05, E), bx("pil", 2.05, 2.30, f2, top-.3, H-.05, H+.05, E)], mirror="x")]
+    sh += [two_faces("Fronts", g+up)]
+    # ---- eaves and bands: square, all round
+    band = lambda n, y0, y1, gg, c: bx(n, -H-gg, H+gg, y0, y1, -H-gg, H+gg, c)
+    def eave(tag, y, out, drop):          # sloping stone eave on the two street sides, a plain band on the party walls
+        e = [box("slope", [0, y+drop/2, 0], R([2*(H+out), drop, 2*(H+out)]), RFC, cone=r4(out/(H+out))), bx("lip", -H-out-.03, H+out+.03, y-.07, y+.015, -H-out-.03, H+out+.03, PL),
+             box("j1", [0, y, 0], [.004, 2, 30], PD, mode="seam", blend=.016, repeat=lin(13, 1, 1, .95, 0, 0)), box("j2", [0, y, 0], [30, 2, .004], PD, mode="seam", blend=.016, repeat=lin(1, 1, 13, 0, 0, .95)), bx("cl", -H-.12, 9, 0, 40, -H-.12, 9, C, mode="intersect")]
+        return [grp(tag, e), grp(tag+"_corb", [box("a", [0, y-.13, H+.05], [.13, .20, .60], P, repeat=lin(15, 1, 1, .70, 0, 0)), box("b", [H+.05, y-.13, 0], [.60, .20, .13], P, repeat=lin(1, 1, 15, 0, 0, .70))]), band(tag+"_b", y-.34, y-.22, .07, E)]
+    sh += eave("Eave1", m1, .72, .34)+eave("Eave2", top-.02, .85, .38)+[band("str", f3-.10, f3+.02, .08, E), band("deck", top-.1, top+.38, -.02, C)]
+    # ---- roof parapet with pierced panels on the street sides, plain on the others, a stair head
+    y = top+.36; r = H-.10; k = 2*r/5
+    rail = [seg("p", [pierced("p", 2*r, y+.14, y+.86, .15, C, E, J, .26, .10)], [0, 0, r])]
+    post = [box("posts", [0, y+.50, r], [.26, 1.08, .26], E, repeat=lin(6, 1, 1, r4(k), 0, 0)), box("caps", [0, y+1.05, r], [.33, .07, .33], PL, repeat=lin(6, 1, 1, r4(k), 0, 0)), ball("knobs", [0, y+1.17, r], [.22, .28, .22], PL, repeat=lin(6, 1, 1, r4(k), 0, 0))]
+    sh += [two_faces("Parapet", rail+post), grp("plain", [bx("a", -H+.02, H-.02, y-.05, y+.80, -H+.02, -H+.25, C), bx("b", -H+.02, -H+.25, y-.05, y+.80, -H+.02, H-.02, C), bx("ac", -H-.04, H-.0, y+.78, y+.88, -H-.04, -H+.31, E), bx("bc", -H-.04, -H+.31, y+.78, y+.88, -H-.04, H, E)]),
+           grp("Stairhead", [bx("b", -3.6, -1.4, y-.1, y+2.0, -3.6, -1.2, C), bx("d", -2.95, -2.05, y, y+1.80, -1.55, 0, V, mode="sub")]), bx("sh_top", -3.75, -1.25, y+1.98, y+2.10, -3.75, -1.0, E),
+           ]
+    # ---- doors, front and side
+    def leaves(tag):
+        dl, dr = [], []
+        for s, o in ((-1, dl), (1, dr)):
+            a, b = sorted((s*.006, s*.715)); xm = s*.36
+            o += [bx("board", a, b, f+.02, 3.29, -.055, .025, "#6e4630"), grp("rails", [bx("o", a, b, f+.02, 3.27, .02, .06, "#8a5c3e"), box("p", R([xm, f+1.15, .05]), [.50, .42, .2], "#6e4630", mode="sub", repeat=lin(1, 4, 1, 0, .56, 0))]), box("boss", R([xm, f+1.15, .03]), [.24, .20, .07], "#8a5c3e", repeat=lin(1, 4, 1, 0, .56, 0)), ball("knob", R([s*.10, f+1.05, .075]), [.08, .08, .08], "#4a2f20")]
+        return dl, dr
+    dl, dr = leaves("f"); z = H-.60
+    place = lambda q, a: [grp("leaf", [grp("t", q, at=[0, 0, z])], rotate=[0, a, 0])]
+    Ls = [L("Stone", sh, .8), L("Wood_front_l", place(dl, 0), .65), L("Wood_front_r", place(dr, 0), .65), L("Wood_side_l", place(dl, 90), .65), L("Wood_side_r", place(dr, 90), .65)]
+    hg = lambda lay, x, zz: {"layers": [lay], "joint": "hinge", "pivot": R([x, f, zz]), "axis": [0, 1, 0]}
+    parts = {"front_l": hg("Wood_front_l", -.715, z-.015), "front_r": hg("Wood_front_r", .715, z-.015), "side_l": hg("Wood_side_l", z-.015, .715), "side_r": hg("Wood_side_r", z-.015, -.715)}
+    about = ("Mass: a merchant's corner house, 10.4 m square in plan and 13 m high, three storeys of buff sandstone on a carved plinth. The two street sides (+z and +x) are one design mirrored across the corner; the back and left are party walls with small windows. Cut: three cusped recesses a side on the ground floor with a door in the middle and latticed windows beside it, dark openings behind the balconies. Added: pilasters, steps, on both upper floors a hanging balcony with three arches under a bowed roof, small hooded windows, two sloping stone eaves on corbels, a pierced roof parapet with posts, a stair head on the roof. Repeats: panels, corbels, joints. Four door leaves are parts.")
+    return about, tags("house", ["haveli", "merchant house", "indian mansion", "town house", "corner house", "carved house"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), **{q["name"]: M("teak", finish=["carved"]) for q in Ls[1:]}}, setting=["town", "home", "palace"], parts=parts), Ls
+
+def stepwell_corner():
+    from sh34 import SS, SS_L, SS_D, SS_J
+    T = [SS, "#bc9a75", "#ccab85"]; N = 5.6                  # N: where the next side piece begins, on both arms
+    lev = [(0, 2.4, 1.6), (2.4, 4.8, .1), (4.8, 7.2, -1.4)]   # as stepwell_side: foot, top, face
+    ell = lambda n, x0, y0, y1, z0, z1, c: [bx(n, x0, N, y0, y1, z0, z1, c), bx(n+"_", z0, z1, y0, y1, x0, N, c)]     # a straight bar on both arms
+    body, cuts, arms, trim = [], [], [], []                  # cuts and arms: drawn on the arm along x, mirrored over x = z
+    for i, (y0, y1, zf) in enumerate(lev):
+        body += ell(f"block{i}", -2.6, y0, y1, -2.6, zf, T[i])
+        xs = [N-1-2*j for j in range(int((N-zf+.01)//2))]; xe = xs[-1]-1
+        cuts += [pointed("p", .62, y0+1.30, .80, y0+.16, 1.4, SS_J, x=x, z=zf) for x in xs]
+        rim = [pointed("o", .72, y0+1.30, .93, y0+.16, .12, SS_L, z=zf), pointed("i", .62, y0+1.30, .80, y0, .5, SS_L, z=zf, mode="sub")]
+        col = [bx("s", -.09, .09, y0+.1, y0+1.35, zf-.36, zf-.14, SS_L), bx("c", -.17, .17, y0+1.25, y0+1.42, zf-.42, zf-.08, SS_L), bx("beam", -.66, .66, y0+1.41, y0+1.55, zf-.36, zf-.14, SS_L)]
+        arms += [grp(f"bay{i}_{j}", [grp("rim", rim), *col], at=[x, 0, 0]) for j, x in enumerate(xs)]
+        arms += [bx(f"pier{i}_{j}", x-.10, x+.10, y0, y1-.2, zf-.05, zf+.10, SS_L) for j, x in enumerate([x-1 for x in xs if x-1-zf > .15])]
+        arms += [bx(f"end{i}", N-.10, N, y0, y1-.2, zf-.05, zf+.10, SS_L)]
+        trim += [bx(f"nook{i}", zf-.1, zf+.24, y0, y1-.2, zf-.1, zf+.24, SS_L), *ell(f"corn{i}", zf-.3, y1-.22, y1, zf-.3, zf+.20, SS_L), *ell(f"corn_low{i}", zf-.3, y1-.34, y1-.21, zf-.3, zf+.10, SS_D)]
+        w = xe-zf                                            # plain wall left between the last bay and the corner: a lamp niche
+        if w > .8:
+            cuts += [pointed("n", .22, y0+1.25, .30, y0+.80, .5, SS_J, x=(xe+zf)/2+.10, z=zf)]
+            arms += [grp(f"lampf{i}", [pointed("o", .30, y0+1.25, .40, y0+.70, .10, SS_L, x=(xe+zf)/2+.10, z=zf), pointed("i", .22, y0+1.25, .30, y0+.80, 1, SS_L, x=(xe+zf)/2+.10, z=zf, mode="sub")])]
+    for i, (y0, y1, zf) in enumerate(((2.4, 4.8, 1.6), (4.8, 7.2, .1))):       # flights: from full height at the joint down towards the corner
+        arms += [bx(f"s{i}_{k}", N-3.0+.36*k, N, y0+.3*k, y0+.3*(k+1), zf-.80, zf-.02, T[k % 3]) for k in range(8)]
+    trim += [grp("par", [*ell("w", -1.66, 7.19, 7.9, -1.66, -1.42, SS), two_faces("holes", [pointed("p", .12, 7.55, .18, 7.34, .6, SS_J, x=N-.25-.5*j, z=-1.54) for j in range(13)], inner=True, mode="sub")]), *ell("cap", -1.70, 7.88, 8.0, -1.70, -1.38, SS_L)]
+    # floor of the well with a kerbed pool, let into the corner
+    a, b = 2.85, 5.05
+    floor = [bx("fl", -1, N, 0, .14, -1, N, T[1]), bx("k0", a-.42, b+.42, .02, .28, a-.42, b+.42, SS_D), bx("k1", a-.22, b+.22, .27, .54, a-.22, b+.22, SS_L), bx("pool", a, b, .08, 2, a, b, SS_J, mode="sub")]
+    sm = dict(mode="seam", blend=.014); c0 = (N-2.6)/2           # block joints, five courses to a terrace, right round
+    body += [box("beds", [c0, 3.6, c0], [12, .006, 12], SS_J, repeat=lin(1, 14, 1, 0, .48, 0), **sm)]
+    for t, o in (("a", 0), ("b", .41)):
+        y = 3.6+(.24 if o else -.24)
+        body += [box("hx"+t, [c0+o, y, c0], [.006, .48, 12], SS_J, repeat=lin(9, 7, 1, .82, .96, 0), **sm), box("hz"+t, [c0, y, c0+o], [12, .48, .006], SS_J, repeat=lin(1, 7, 9, 0, .96, .82), **sm)]
+    sh = [grp("Body", body+[two_faces("Cuts", cuts, inner=True, mode="sub")]), *trim, two_faces("Arms", arms, inner=True)]
+    about = ("Mass: the inner corner of a stepwell, 8.2 x 8.2 m in plan and 8 m high. Both arms carry the exact section of the straight side piece (three terraces 2.4 m high, niches on 2 m centres, cornices, parapet). The arms end flat at x 4.1 and z 4.1: a side piece goes on with its origin at (8.1, 0, -1.5), another, turned 90 degrees to face +x, at (-1.5, 0, 8.1). The flights on the ledges fall from the joint towards the corner, so that with the neighbour's flight they form one of the zigzag points. Joints: seams. Added: corner piers, lamp niches, a low floor with a kerbed pool. One arm is built and mirrored over the diagonal.")
+    tg = tags("stepwell", ["stepwell corner", "baori", "vav", "stepped tank", "terraced well", "step well"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True)}, setting=["town", "temple", "village"], sockets={"pool": {"for": "water", "at": R([(a+b)/2-1.5, .42, (a+b)/2-1.5]), "size": r4(b-a)}})
+    return about, tg, [L("Stone", [grp("Corner", sh+floor, at=[-1.5, 0, -1.5])], .8)]
 
 # ================================================================
 IA = "indian/architecture/"
