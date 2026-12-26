@@ -12,6 +12,10 @@ new ones; they show up there with its next build. None of them exists in the lib
   yeti, bouncy castle and so on; build those too). Another thirty or so are on older sheets: search that file for the name.
 - The eight ball and the parking meter have no digits; the shops show what they sell by their window, not by a sign.
 
+## Taken by the game's machine (26 Dec 2026)
+
+hang glider, jetpack, feather duster, katana, shuriken, blow torch, lighter, flamethrower, shovel, tamping rammer, sandbag, cement bag, gunpowder, chess board and the twelve chess pieces
+
 ## Everyday things (28)
 
 rocking horse, horse stick, piggy bank, rocking chair, cat flap, scratching post, clothesline, baby bottle, changing table, hospital bed, operating table, waterbed, carpet, flying carpet, grocery bag, zipper, shoe horn, swiss army knife, butterfly net, bug spray, message in a bottle, ship in a bottle, spell book, cookbook, bible, sheet music, origami, wool loom
@@ -34,7 +38,7 @@ bouquet, flower bed, corn maze, wire fence, sheep fold, treehouse, outhouse, sal
 
 ## Vehicles and technology (19)
 
-steam locomotive, steamboat, cruise ship, houseboat, lifeboat, biplane, seaplane, hang glider, food truck, ice cream truck, tow truck, cement truck, ski lift, wrecking ball, ejection seat, satellite, moon rover, space station, time machine
+steam locomotive, steamboat, cruise ship, houseboat, lifeboat, biplane, seaplane, food truck, ice cream truck, tow truck, cement truck, ski lift, wrecking ball, ejection seat, satellite, moon rover, space station, time machine
 
 ## Buildings, plain and modern (13)
 
