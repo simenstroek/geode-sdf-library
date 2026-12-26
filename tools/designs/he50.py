@@ -4,7 +4,7 @@ import json, math, pathlib, sys
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
+from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, almond
 from he01 import spl, R, frame, curve, rot, euler
 from beasts import Hide, lay, groove, front, side, back, over, look, unit, shade, tone
 from he44 import elephant, elephant_head, rings_on, ear, beads, DOWN, CARVED, tags, bx, turned, sq, sin, cos, count
@@ -235,7 +235,7 @@ def statue_ganesha():
     fig = grp("Figure", [grp("Body", [*body, *legs, *arms]), *feet, *h1, *h2, *h3, *h4, *pl, *bands, *belt, *nk, *ax, *lotus, *bowl, head], at=[0, HY-.004, -.075])
     about = ("Seated Ganesha carved from one block of dark schist, looks along +z. Mass: round belly, chest and shoulders blended with plump limbs; the left leg lies folded, the right knee is drawn up. Elephant head with domed brow, veined ears and a ringed trunk that turns to his left and rests at the bowl of sweets; one tusk whole, the other broken off flat. Four arms: the front right hand raised open, the front left one holds the bowl, behind them an axe and a lotus bud. "
              "Cut: pleats of the waistcloth, trunk rings, navel, eye folds. Added: tiered crown with rows of leaves, collar, pearls, thread over the left shoulder, armlets, bangles, anklets, beaded belt. Seat: a round double lotus, each row one repeated petal. Not mirrored: the pose is not.")
-    return about, tags("statue", ["ganesha", "ganesh statue", "elephant god", "hindu statue", "temple statue", "stone idol"], "ground", {"Stone": CARVED("stone")}, setting=["temple", "home"], depicts="ganesha", sockets=heads((0, 1.24, -.03), .27)), [L("Stone", [lotus_seat(.56, HY, P, 18), fig], .75)]
+    return about, tags("statue", ["ganesha", "ganesh statue", "elephant god", "hindu statue", "temple statue", "stone idol"], "ground", {"Stone": CARVED("stone")}, setting=["temple", "home"], depicts="ganesha", sockets=heads((0, 1.24, -.03), .27)), [L("Stone", [lotus_seat(.56, HY, P, 28), fig], .75)]
 
 # ================================================================ a calm carved face
 from redo22 import adult_head
@@ -324,7 +324,7 @@ def statue_nataraja():
     rc, Ri, Ro = .765, .600, .648; n = 31
     rg = [grp("Ring", [cyl("o", [0, 0, 0], Ro, .046, C, axis="z", round=.15), cyl("i", [0, 0, 0], Ri, .2, C, axis="z", mode="sub"), cyl("line", [0, 0, 0], .624, .3, G, axis="z", mode="seam", blend=.005)], at=[0, rc, -.012]),
           grp("Points", [grp("ring", [ball("bead", [0, 0, 0], [.032, .032, .060], E, repeat=rad(62, .624, "z"))]), grp("fl", [grp("f", [lens("mid", [0, .036, 0], .058, .024, .034, E, rotate=[0, 0, 90]), grp("side", [lens("s", [.022, .018, 0], .034, .014, .028, C, rotate=[0, 0, 58])], mirror="x")], at=[0, Ro, 0])], repeat=rad(n, 0, "z"))], at=[0, rc, -.012])]
-    base = [box("slab", [0, .024, 0], [.76, .048, .72], C, round=.06), box("slab_line", [0, .024, 0], [1, .007, 1], G, mode="seam", blend=.004), box("slab2", [0, .055, 0], [.72, .020, .69], D, round=.05), lotus_seat(.350, .125, P, 14, .060)]
+    base = [box("slab", [0, .024, 0], [.76, .048, .72], C, round=.06), box("slab_line", [0, .024, 0], [1, .007, 1], G, mode="seam", blend=.004), box("slab2", [0, .055, 0], [.72, .020, .69], D, round=.05), lotus_seat(.350, .130, P, 30, .055)]
     about = ("Dancing Shiva (Nataraja), cast bronze, looks along +z. Mass: a posed body on the bent right leg, the left leg lifted across; the right foot stands on the dwarf who lies on the lotus base. Four arms: the front right hand raised open, the front left arm laid across the chest and pointing to the lifted foot, the back hands with the hourglass drum and a bronze flame on a dish. Calm face with lowered lids, a tall crown of matted hair with the crescent, long locks that fly out to both sides and curl. "
              "Waistcloth: hips and thighs a little larger, with cut folds, belt, clasp and a sash that reaches the ring. Ring: a disc minus a disc, a cut line, one bead and one plain flame-shaped point repeated round it. Base: slab and round double lotus of repeated petals. Not mirrored: the pose is not.")
     return about, tags("statue", ["nataraja", "dancing shiva", "shiva statue", "hindu bronze", "temple bronze", "cosmic dancer"], "ground", {"Metal": {"material": "bronze"}}, setting=["temple"], depicts="shiva", sockets=heads(Q.on("head", (0, .70, -.06))*f+V(.015, .185+.262*f, 0), .70*Q.hs*f)), [L("Metal", [*base, *rg, fig], .4, .85)]
@@ -360,7 +360,7 @@ def statue_buddha_indian():
     fo += ring_("fl", al, (.14, .22, .30, .385, .47, .56, .65, .74, .83), -118, 118, .035)+ring_("fr", ar, (.14, .22, .30, .385, .47, .56, .65, .74, .83), -118, 118, .035)
     fo += ring_("sl", lt, (.50, .575, .65, .725, .80), -10, 135, -.03, .0125)+ring_("sr", rt, (.50, .575, .65, .725, .80, .87), -140, 20, -.03, .0125)
     fo += ring_("tl", lt, (.24, .315, .39), -120, 0, .02, .0125)+ring_("tr", rt, (.24, .315, .39), 0, 120, .02, .0125)
-    e = [al.cuff("cuff_l", .93, .030, .006, E, dark=G), ar.cuff("cuff_r", .93, .030, .006, E, dark=G), spl("collar", [(*p, .0145) for p in snap(SDF(torso), [Q.on("chest", (0, .392, .034))+rot((22, 0, 0))@V(.098*sin(a_), 0, .096*cos(a_)) for a_ in range(0, 421, 30)], .004)], E, .004)]
+    e = [al.cuff("cuff_l", .93, .030, .006, E, dark=G), ar.cuff("cuff_r", .93, .030, .006, E, dark=G), spl("collar", [(*p, .0112) for p in snap(SDF(torso), [Q.on("chest", (0, .392, .034))+rot((22, 0, 0))@V(.098*sin(a_), 0, .096*cos(a_)) for a_ in range(0, 421, 30)], .001)], C, .004)]
     # the hem spread in front as a fan
     fan = [grp("Fan", [S("cylinder", "leaf", [0, .012, .10], [.46, .034, .42], C, round=.7), *[ball(f"scallop{i}", R([.225*sin(a), .010, .10+.205*cos(a)]), [.085, .034, .085], C, blend=.012) for i, a in enumerate(range(-75, 76, 25))], *[box(f"pleat{i}", R([.12*sin(a), .036, .06+.12*cos(a)]), [.011, .020, .30], G, rotate=[0, a, 0], mode="sub", blend=.006) for i, a in enumerate((-62.5, -37.5, -12.5, 12.5, 37.5, 62.5))]], at=[0, 0, .262], size=.74)]
     feet = [*foot_("R", C, .95, V(.035, .215, .365), basis((-.05, -.72, -.70), (1, .10, -.12)))]
@@ -378,6 +378,190 @@ def statue_buddha_indian():
     about = ("Seated Buddha carved from buff sandstone, looks along +z, in meditation: legs crossed, the right foot on the left thigh with its sole up, right hand laid on the left in the lap, lowered lids, calm mouth. Mass: a posed body whose thin robe is that body a little larger, over both shoulders, falling from the forearms to the thighs. Raised: the fine folds, one rounded cord each, hanging in even arcs over chest and back and running round arms and legs; the hem lies in front as a pleated fan. Cut: neckline, neck lines, eye slits, pierced ear lobes. "
              "Added: snail curls set evenly over hair and crown knob, mark on the brow. A plain round halo with one sunk field behind the head, a rectangular lotus plinth. The body is nearly a mirror image, hands and feet are not.")
     return about, tags("statue", ["buddha", "buddha statue", "seated buddha", "meditating buddha", "sandstone buddha"], "ground", {"Stone": CARVED("sandstone")}, setting=["temple"], depicts="buddha", sockets=heads(Q.on("head", (0, .69, -.075))*f+V(0, HY, -.14), .76*Q.hs*f)), [L("Stone", [plinth(1.36, 1.02, HY, P, .092), fig], .85)]
+
+# ================================================================ temple dancer
+from people import skirt
+RST = dict(C="#b0614f", G="#743a30", D="#9a5243", E="#c67a66")
+def statue_apsara():
+    P = RST; C, G, D, E = P["C"], P["G"], P["D"], P["E"]; s_ = lambda n, pts, c=C, b=.02, **k: spl(n, pts, c, b, **k); f = .72; HY = .165
+    Q = Person(1.66, "f", .96, pelvis=dict(at=(-.050, .005), drop=.075, rot=(0, -6, -9)), chest=(-2, 8, 9), head=(3, 14, -12), head_size=1.10,
+               feet=dict(R=dict(at=(-.075, .010), yaw=-32), L=dict(at=(.150, .090), yaw=40, heel=24)), knees=dict(R=(-.7, 0, 1), L=(.9, 0, 1)),
+               hands=dict(R=dict(at=(-.215, 1.640, .055), fwd=(.93, .30, .10), palm=(-.25, .93, .25), pose="open"), L=dict(at=(.430, 1.030, .120), fwd=(.62, -.70, .30), palm=(-.55, -.62, -.30), pose="rest")), elbows=dict(R=(-1, .15, -.1), L=(1, -.3, -.55)))
+    Q.report(); J = Q.J; torso = Q.torso(D, .006, waist=.94); al, ar = Q.arm_tube("L"), Q.arm_tube("R"); o, M = Q.pelvis_
+    top = [grp("Bodice", [*torso, *[Tube([(*t.at(u)[:3], t.at(u)[3]+.008) for u in (0, .15, .28, .40)]).shape("sleeve", D, .02) for t in (al, ar)]])]; FT = Hide(torso)
+    skin = [*Q.neck(C), al.shape("arm_l", C), ar.shape("arm_r", C), *Q.hand("L", C), *Q.hand("R", C), *Q.foot("L", C), *Q.foot("R", C)]
+    sl = [t.band(n, .400, .026, .013, E, round=.7) for n, t in (("hem_l", al), ("hem_r", ar))]+[t.band(n, .355, .012, .012, C, round=.9) for n, t in (("hem2_l", al), ("hem2_r", ar))]
+    # skirt: pleats from the hips to the ankles, the thighs press through
+    lt, rt = Q.leg_tube("L", .010), Q.leg_tube("R", .010); kn = [s_("press"+q, [(*t.at(u)[:3], t.at(u)[3]) for u in (.10, .28, .44, .56)]+[(*(V(*t.at(.72)[:3])-V(0, 0, .02)), t.at(.72)[3]*.85), (*(V(*t.at(.88)[:3])-V(0, 0, .03)), t.at(.88)[3])], C, .05) for q, t in (("l", lt), ("r", rt))]
+    wy = o[1]+.045
+    sk = [skirt("Skirt", C, (o[0]+.005, wy, o[2]-.002, .158, .118), (.030, .075, .020, .285, .215), folds=30, r=(.0115, .030), depth=.004, drift=0, seed=4, press_blend=.022, ease=1.05, press=kn, inner=.03, blend=.010, mids=(.33, .68))]
+    HS = Hide([*bigger([x for x in torso if x["name"] in ("Pelvis", "Waist")], .012, C), *kn]); v = around(o[2], o[0])
+    hipy = lambda a: wy-.045+.018*math.sin(math.radians(a))
+    girdle = [grp("Yoke", [*bigger([x for x in torso if x["name"] in ("Pelvis", "Waist")], .016, D), put("slab", M, o+M@V(0, .030, 0), [box("slab", [0, 0, 0], [1.2, .10, 1.2], D)], mode="intersect")])]
+    ring_ = lambda dy: [(a, wy+dy-.028*math.sin(math.radians(a))*-1) for a in range(-180, 181, 24)]
+    girdle += [lay("belt", HS, v, ring_(.022), .015, .001, E), lay("belt_low", HS, v, ring_(-.040), .013, .008, E), *string("stud", HS, v, [(a, y) for a, y in ring_(-.009) if abs(a) <= 100], .032, E, 17, .012)]
+    # a long pleated panel in front, its hem cut in steps, and two strings of beads that swing over the hips
+    px, pz = o[0]+.012, .0; pan = []
+    for i, (x, y1) in enumerate(((-.054, .30), (-.027, .24), (0, .19), (.027, .24), (.054, .30))): pan.append(s_(f"pan{i}", [(px+x*.55, wy-.03, o[2]+.128, .013), (px+x*.8+.012, .62, .185, .0175), (px+x+.024, .42, .210, .0195), (px+x*1.25+.034, y1, .236, .021)], E if i == 2 else D, .006))
+    HK = Hide([kn[0], kn[1], *bigger([x for x in torso if x["name"] == "Pelvis"], .016, C)])
+    swing = []
+    for sg in (1, -1):
+        for j, (dip, m) in enumerate(((.10, 11), (.17, 14))):
+            pts = [(o[0]+sg*(.035+.135*t), wy-.055-dip*4*t*(1-t)-.01*t) for t in np.linspace(0, 1, 7)]; Pp, Nn = HK.hits([front(*p) for p in pts]); l = Tube([(*(p+n*(.014+.012*j)), .01) for p, n in zip(Pp, Nn)])
+            swing += [ball(f"sw{sg}{j}{i}", R(l.at((i+.5)/m)[:3]), [.028]*3, E) for i in range(m)]
+    # shawl ends that fly out behind on both sides
+    sh = []
+    for sg, pts in ((1, [(.13, wy+.01, -.06), (.27, wy-.05, -.09), (.37, wy-.20, -.08), (.42, wy-.36, -.05), (.52, wy-.44, -.03)]), (-1, [(-.18, wy+.02, -.06), (-.31, wy-.03, -.09), (-.40, wy-.17, -.08), (-.44, wy-.33, -.05), (-.54, wy-.40, -.03)])):
+        sh.append(grp(f"Shawl{sg}", [s_(f"s{i}", [(x+dx*sg*t, y+dx*(.8 if t < .5 else .3), z, .0170) for (x, y, z), t in zip(pts, (.1, .5, 1, 1, 1))], (D, E, D)[i], .006) for i, dx in enumerate((-.028, 0, .028))]))
+    # jewels
+    c0 = Q.on("chest", (0, .1, 0)); vc = around(c0[2], c0[0]); cy = J["neck"][1]; orn = []
+    ncol = lambda n, dy, dip, r_, c, off=.004: lay(n, FT, vc, dense([(a, cy-dy-dip*(1+math.cos(math.radians(a)))/2) for a in range(-180, 181, 30)], 3), r_, off, c)
+    orn += [spl("neckline", [(*p, .0110) for p in snap(SDF(torso), [Q.on("chest", (0, .366, .030))+Q.chest_[1]@rot((26, 0, 0))@V(.100*sin(a), 0, .100*cos(a)) for a in range(0, 421, 30)], .002)], E, .002), *string("pearl", FT, vc, [(-50, cy-.050), (-30, cy-.092), (0, cy-.112), (30, cy-.092), (50, cy-.050)], .025, E, 15, .004)]
+    cp = [Q.on("chest", (x, y, .3)) for x, y in ((.075, .335), (.052, .27), (.012, .20), (0, .13), (0, .10))]; ds = -Q.chest_[1][:, 2]
+    for sg in (1, -1):
+        q = [Q.on("chest", (sg*x, y, .3)) for x, y in ((.085, .325), (.060, .255), (.018, .175), (0, .125))]; Pp, Nn = FT.hits([(p, ds) for p in q]); l = Tube([(*(p+n*.005), .01) for p, n in zip(Pp, Nn)]); orn += [ball(f"long{sg}{i}", R(l.at((i+.5)/9)[:3]), [.022]*3, C) for i in range(9)]
+    (p,), (nn,) = FT.hits([(Q.on("chest", (0, .115, .3)), ds)]); orn.append(ball("pendant", R(p+nn*.006), [.044, .060, .026], E, rotate=frame(nn, (0, 1, 0))))
+    for n, t in (("l", al), ("r", ar)): orn += [t.band(f"bangle_{n}{i}", u, .014, .007, (E, D, E)[i], round=.8) for i, u in enumerate((.865, .900, .935))]
+    for n, t in (("l", Q.leg_tube("L")), ("r", Q.leg_tube("R"))): orn += [t.band(f"anklet_{n}", .955, .026, .010, E, round=.7)]
+    # head: hair combed back into a large side knot with a ring of blossoms, a band with a leaf in front
+    hd, z = serene(P, "f", .85, smile=1.0, lips=1.2); hd.append(long_ear(P, 1.0, jewel=True)); X_ = V(0, .650, -.080)
+    hair = [ball("cap", R(X_), [.745, .78, .90], D), ball("nape", [0, .36, -.24], [.58, .56, .50], D, blend=.06), ball("face_cut", [0, .305, .45], [.60, .92, .72], D, mode="sub", blend=.02), box("low", [0, -.40, 0], [2, 1.1, 2], D, mode="sub")]
+    FH = Hide(hair[:2]); lines = []
+    for i, a in enumerate((14, 32, 50, 68, 86)):
+        pts = []
+        for ph in np.linspace(30-3*i, 150, 6): d = V(sin(a), cos(a)*sin(ph), cos(a)*cos(ph)); pts.append((X_+d*2, -d))
+        Pp, Nn = FH.hits(pts); lines.append(spl(f"comb{i}", [(*(p+n*.006), .014) for p, n in zip(Pp, Nn)], G, .006, mode="sub", **X))
+    kc = V(.10, .80, -.60); knot = [grp("Knot", [ball("bun", [0, 0, 0], [.48, .46, .40], D), *[s_(f"coil{i}", [((.19-.055*i)*cos(a), (.185-.055*i)*sin(a), .115+.045*i, .030) for a in range(0, 361, 45)], D, .008) for i in range(3)], ball("blossom", [0, 0, -.075], [.115, .115, .100], E, repeat=rad(13, .250, "z")), ball("pin", [0, 0, .24], [.09, .09, .08], E)], at=R(kc), rotate=[-28, 172, 0])]
+    band = [lay("band", FH, lambda a, y: (X_*V(1, 0, 1)+V(3*sin(a), y, 3*cos(a)), V(-sin(a), 0, -cos(a))), dense([(a, .845-.0011*abs(a)) for a in range(-105, 106, 30)], 3), .026, .008, E), *[ball(f"bs{i}", R(p+n*.022), [.052]*3, C) for i, (p, n) in enumerate(zip(*FH.hits([(X_*V(1, 0, 1)+V(3*sin(a), .845-.0011*abs(a), 3*cos(a)), V(-sin(a), 0, -cos(a))) for a in (-90, -72, -54, -36, -18, 18, 36, 54, 72, 90)])))]]
+    (p,), (nn,) = FH.hits([(V(0, .86, 3), V(0, 0, -1))]); band.append(grp("Leaf", [ball("leaf", [0, .06, 0], [.15, .25, .06], E), ball("gem", [0, .035, .022], [.062, .085, .05], D), *[ball(f"side{sg}", [sg*.095, .02, -.012], [.10, .15, .05], E, rotate=[0, 0, -sg*30]) for sg in (1, -1)], ball("drop", [0, -.095, .012], [.042, .070, .040], E)], at=R(p), rotate=frame(nn, (0, 1, 0))))
+    head = Q.headgrp("Head", [*hd, grp("Hair", [*hair, *lines]), *knot, *band], blend=.006)
+    fig = grp("Figure", [*top, *skin, *sl, *sk, *girdle, *pan, *swing, *sh, *orn, head], at=[.020, HY-.004, -.015], size=f)
+    about = ("Dancing temple figure carved from red sandstone on a round lotus base, looks along +z. Mass: a posed body in the threefold bend: weight on the right foot, the left heel lifted, the right hand turned up over the head, the left arm swung out to the side with a falling hand. She wears a fitted bodice with short sleeves down to the waist and a long skirt to the ankles: an oval bell of thirty pleats, each one tapering fold, hollow below, the thighs pressing through. "
+             "Added: hip belts with studs, a stepped pleated panel, swags of beads, shawl ends that fly out, necklaces, bangles, anklets, disc earrings, a side knot with a ring of blossoms, a leaf on the brow band. Cut: combed lines, eye slits, mouth. Not mirrored: the pose is not.")
+    return about, tags("statue", ["apsara", "temple dancer", "dancing woman statue", "celestial dancer", "indian dancer statue"], "ground", {"Stone": CARVED("sandstone")}, setting=["temple", "palace"], depicts="dancer", sockets=heads(Q.on("head", (0, .70, -.075))*f+V(.020, HY, -.015), .75*Q.hs*f)), [L("Stone", [lotus_seat(.34, HY, P, 24), fig], .85)]
+
+# ================================================================ lion throne
+from beasts import lock
+GLD = dict(C="#c39a3c", G="#6d4f19", D="#a67f2c", E="#dbb65a")
+def lion(P):
+    """A standing Indian lion, soles on y 0, shoulder .62 high, facing +z: broad chest, flame-lock mane, calm closed jaws."""
+    C, G, D, E = P["C"], P["G"], P["D"], P["E"]; s_ = lambda n, pts, c=C, b=.03, **k: spl(n, pts, c, b, **k)
+    body = [ball("chest", [0, .480, .200], [.235, .330, .270], C), s_("barrel", [(0, .50, .16, .115), (0, .490, -.08, .098), (0, .50, -.28, .112)], C, .04), ball("rump", [0, .485, -.285], [.215, .270, .255], C, blend=.04), ball("mane", [0, .665, .235], [.255, .370, .290], C, blend=.05),
+            s_("fore", [(.062, .470, .205, .070), (.072, .270, .235, .048), (.072, .075, .235, .040)], C, .03, **X), s_("hind", [(.068, .44, -.290, .086), (.080, .270, -.225, .058), (.082, .165, -.350, .037), (.082, .070, -.320, .037)], C, .03, **X)]
+    feet = []
+    for n, z in (("fore", .270), ("hind", -.285)):
+        feet += [ball(n+"_paw", [.074, .036, z], [.104, .076, .150], C, blend=.018, **X), *[s_(f"{n}_toe{i}", [(.074+dx, .046, z+.030, .020), (.074+dx*1.1, .026, z+.076-abs(dx)*.3, .019)], C, .006, **X) for i, dx in enumerate((-.033, 0, .033))]]
+    F = Hide(body); sd = side(1)
+    ln = [groove(f"rib{i}", F, sd, dense([(z, .56), (z-.012, .49), (z+.004, .43)], 2), .0100, G, .008, blend=.004, **X) for i, z in enumerate((-.02, -.075, -.13))]+[groove("haunch", F, sd, dense([(-.185, .39), (-.165, .47), (-.21, .56), (-.29, .60)], 2), .0105, G, .010, blend=.004, **X)]
+    tail = [s_("tail", [(0, .56, -.390, .030), (0, .47, -.440, .024), (.0, .32, -.445, .021), (0, .22, -.400, .020)], C, .012), s_("tuft", [(0, .235, -.405, .020), (0, .180, -.385, .040), (0, .125, -.385, .030), (0, .085, -.40, .011)], D, .01)]
+    # mane: pointed locks in rows, from the back rows to the front
+    rv = lambda a, y: (V(2*sin(a), y+.0, .22+2*cos(a)), V(-sin(a), 0, -cos(a))); mane = []; j = 0
+    for y0, dy, As, rr in ((.560, .150, (0, 24, 50, 78, 106, 136, 166), .032), (.665, .140, (12, 38, 66, 94, 122, 152, 180), .033), (.765, .130, (28, 56, 84, 112, 142, 170), .033)):
+        for a in As:
+            sw = 7*(-1)**j; j += 1; k = X if 2 < a < 178 else {}
+            mane.append(lock(f"lock{j}", F, rv, [(a, y0), (a+sw*(a > 2), y0-dy*.5), (a-sw*.3*(a > 2), y0-dy)], rr, (D, C)[j % 2], .30, .004, .003, **k))
+    # head, .24 wide
+    hm = [ball("skull", [0, .02, .0], [.200, .185, .210], C), ball("brow", [.045, .055, .065], [.085, .060, .080], C, blend=.02, **X), box("muzzle", [0, -.022, .110], [.112, .090, .130], C, round=.75, blend=.025), ball("pad", [.032, -.034, .155], [.072, .062, .060], C, blend=.012, **X), ball("chin", [0, -.074, .125], [.080, .050, .080], C, blend=.014), ball("cheek", [.070, -.030, .040], [.080, .110, .110], C, blend=.02, **X)]
+    HF = Hide(hm); g = lambda n, pts, w=.0100, d=.008, **k: groove(n, HF, front, pts, w, G, d, blend=.002, **k)
+    (p,), (nn,) = HF.hits([look([.052, .026, .095], 24, 0)(0, 0)]); fr = frame(nn, (0, 1, 0)); up = 4
+    hd = [*hm, grp("Eye", [ball("socket", [0, 0, 0], [.056, .036, .012], G), ball("ball", [0, -.001, .002], [.040, .026, .020], E), ball("pupil", [0, -.001, .012], [.011, .011, .006], G)], at=R(p), rotate=fr, **X), lay("lid", HF, front, [(.026, .024), (.050, .046), (.080, .032)], .0105, .003, C, .003, **X),
+          ball("nose", [0, .008, .172], [.058, .036, .036], D, blend=.004), g("lip_mid", [(0, -.008), (0, -.045)], .0100, .006), g("lip", [(0, -.050), (.026, -.056), (.052, -.050), (.066, -.032)], .0100, .010, **X), *[ball(f"dot{i}", R(q), [.010]*3, G, mode="sub", **X) for i, q in enumerate(((.040, -.028, .182), (.050, -.040, .172), (.034, -.042, .184)))],
+          grp("Ear", [ball("shell", [0, .02, 0], [.070, .090, .040], C), ball("cup", [0, .022, .018], [.040, .056, .026], G, mode="sub")], at=[.088, .096, -.020], rotate=[-8, 24, -28], **X)]
+    ruff = [ball(f"ruff{i}", R([.118*sin(a), .012+.118*cos(a), -.018]), [.056, .100, .064], (D, E)[i % 2], rotate=[0, 0, -a], **(X if 0 < a < 180 else {})) for i, a in enumerate((0, 26, 72, 98, 124, 150, 180))]
+    return [grp("Body", [*body, *feet, *ln, *tail])]+mane+[grp("Head", [*ruff, *hd], at=[0, .775, .345], rotate=[3, 0, 0], size=1.08)]
+def throne_lion_indian():
+    W_, WD, WL = "#6b3d24", "#4a2918", "#865034"; A = GLD; C, G, D, E = A["C"], A["G"], A["D"], A["E"]; RD, RDD, RDL = "#a5302a", "#6f1c1a", "#bb463c"
+    zb, th = -.395, .090
+    # ---- wood: platform, seat box, back board
+    b = lambda n, x, y0, y1, z0, z1, c, rd=.03, **k: bx(n, -x, x, y0, y1, z0, z1, c, rd, **k)
+    wood = [b("foot", .665, 0, .040, -.50, .50, W_, .1), b("foot2", .640, .038, .085, -.475, .475, WD), b("floor", .665, .083, .120, -.50, .50, W_, .1)]
+    wood += [grp("Seat", [b("box", .385, .11, .430, -.42, .345, W_), grp("panels", [box("p", [0, .270, .345], [.205, .185, .030], WD)], repeat=lin(3, 1, 1, .250, 0, 0), mode="sub"), box("side", [.385, .270, 0], [.030, .185, .50], WD, mode="sub", mirror="x"), box("line", [0, .405, -.03], [2, .010, 2], WD, mode="seam", blend=.005)]), b("rim", .405, .428, .462, -.42, .370, WL, .15)]
+    def arch(n, w, y0, ya, bb, z0, z1, c, **k): return grp(n, [bx("low", -w, w, y0, ya, z0, z1, c, 0), almond("top", [0, ya, (z0+z1)/2], w, bb, z1-z0, c)], **k)
+    ya = 1.045; board = [arch("board", .395, .11, ya, .500, zb-th/2, zb+th/2, W_), arch("back_field", .300, .34, ya, .385, zb-th, zb-th/2+.018, WD, mode="sub"), arch("front_field", .290, .50, ya, .370, zb+th/2-.022, zb+th, WD, mode="sub"), arch("edge", .372, -.2, ya, .472, -2, 2, WD, mode="seam", blend=.005)]
+    wood += [grp("Back", board), *[grp(f"Post{i}", [turned("post", [(0, .11), (.046, .111), (.046, .200), (.034, .215), (.034, .30), (.044, .32), (.034, .34), (.031, .70), (.030, .98), (.043, 1.00), (.043, 1.03), (.030, 1.05), (.036, 1.10), (.046, 1.12), (0, 1.121)], W_)], at=[.440, 0, zb], mirror="x") for i in range(1)]]
+    wood.append(box("arm", [.505, .744, -.140], [.105, .044, .520], WL, round=.5, mirror="x"))
+    # ---- gilded: lions, frame mouldings, leaves round the arch, crest, finials, bead rows
+    lions = grp("Lions", [grp("lion", lion(A), at=[.505, .117, .040])], mirror="x")
+    R_ = lambda a_, b_: (a_*a_+b_*b_)/(2*a_)
+    def on_arch(w, bb, t):        # t 0 at the springing, 1 at the point: place on the right-hand arc and its outward angle
+        q = R_(w, bb); an = math.asin(bb/q)*t; return V(w-q+q*math.cos(an), ya+q*math.sin(an)), math.degrees(an)
+    fz = zb+th/2; gilt = [lions]
+    for nm, w, bb, rr in (("in", .300, .383, .0130), ("out", .378, .479, .0115)):
+        for sgz, zz in (("f", fz+.002), ("b", zb-th/2-.002)): 
+            pts = [(w, .47 if nm == "in" and sgz == "f" else .34 if nm == "in" else .47, zz, rr), (w, .75, zz, rr)]+[(*on_arch(w, bb, t)[0], zz, rr) for t in (0, .25, .5, .75, .97)]+[(0, ya+bb-.004, zz, rr)]; gilt.append(spl(f"mould_{nm}_{sgz}", pts, E if nm == "in" else D, 0, **X))
+    for i, t in enumerate((.06, .22, .38, .54, .70, .86)):
+        q, an = on_arch(.395, .500, t); gilt.append(grp(f"leaf{i}", [ball("a", [.026, 0, 0], [.110, .080, .056], C), ball("b", [.030, 0, 0], [.066, .036, .076], E)], at=R([*q, zb]), rotate=[0, 0, r4(an)], **X))
+    for i, y in enumerate((.56, .66, .76, .86, .96)): gilt.append(grp(f"ros{i}", [ball("p", [0, 0, 0], [.020, .030, .018], C, repeat=rad(6, .016, "z")), ball("h", [0, 0, .004], [.020]*3, E)], at=R([.339, y, fz+.004]), **X))
+    for i, t in enumerate((.02, .22, .42, .62, .82)): q, an = on_arch(.339, .431, t); gilt.append(grp(f"rosa{i}", [ball("p", [0, 0, 0], [.020, .030, .018], C, repeat=rad(6, .016, "z")), ball("h", [0, 0, .004], [.020]*3, E)], at=R([*q, fz+.004]), **X))
+    # crest: a lotus sun with a kalasha on top
+    gilt += [grp("Crest", [cyl("disc", [0, 0, 0], .070, .110, D, axis="z", round=.2), ball("ray", [0, 0, 0], [.046, .080, .076], C, repeat=rad(12, .078, "z")), ball("petal", [0, 0, 0], [.034, .056, .128], E, repeat=rad(8, .040, "z")), ball("heart", [0, 0, 0], [.044, .044, .150], C)], at=[0, 1.500, zb]), grp("Kalash", [turned("k", [(0, 0), (.030, .001), (.022, .020), (.042, .040), (.050, .062), (.040, .086), (.018, .098), (.024, .108), (.016, .118), (.012, .150), (0, .178)], E)], at=[0, 1.590, zb])]
+    gilt += [grp("Finial", [turned("k", [(0, 0), (.046, .001), (.050, .014), (.026, .024), (.050, .046), (.060, .074), (.050, .102), (.022, .118), (.030, .130), (.018, .142), (.014, .175), (0, .205)], C), cyl("ring0", [0, -.105, 0], .049, .020, E, round=.6), cyl("ring1", [0, -.800, 0], .050, .020, E, round=.6)], at=[.440, 1.118, zb], mirror="x")]
+    gilt += [grp("Rosettes", [ball("p", [0, .270, .334], [.034, .062, .030], C, repeat=rad(8, .040, "z")), ball("h", [0, .270, .338], [.040, .040, .034], E)], repeat=lin(3, 1, 1, .250, 0, 0)), box("frieze", [0, .144, .345], [.77, .020, .020], D, round=.3), ball("bead_f", [0, .446, .370], [.022, .022, .018], E, repeat=lin(23, 1, 1, .034, 0, 0))]
+    gilt += [ball("stud_f", [0, .062, .475], [.034, .034, .024], E, repeat=lin(21, 1, 1, .060, 0, 0), mirror="z"), ball("stud_s", [.640, .062, 0], [.024, .034, .034], E, repeat=lin(1, 1, 15, 0, 0, .060), mirror="x")]
+    gilt += [grp("Back_flower", [ball("p", [0, 0, 0], [.052, .110, .026], C, repeat=rad(10, .078, "z")), ball("q", [0, 0, -.006], [.034, .060, .030], E, repeat=rad(10, .036, "z")), ball("h", [0, 0, -.010], [.044]*3, D)], at=[0, .98, zb-th/2+.016])]
+    gilt += [box("arm_cap", [.505, .752, .125], [.112, .046, .024], E, round=.5, mirror="x"), box("arm_cap2", [.505, .752, -.335], [.112, .046, .024], E, round=.5, mirror="x")]
+    # ---- red: padded back with buttons, loose cushion with piping and tassels
+    pad = [grp("Pad", [arch("pad", .278, .505, ya, .352, fz-.024, fz+.018, RD), grp("puff", [ball("t", [0, 0, 0], [.200, .200, .070], RD, repeat=lin(3, 5, 1, .165, .165, 0))], at=[0, .87, fz+.012], blend=.02), arch("clip", .280, .505, ya, .355, -1, 1, RD, mode="intersect"), grp("buttons", [ball("d", [0, 0, 0], [.040, .040, .050], RDD, repeat=lin(2, 4, 1, .165, .165, 0))], at=[0, .87, fz+.034], mode="sub", blend=.018)]), ball("button", [0, .87, fz+.014], [.028, .028, .022], RDL, repeat=lin(2, 4, 1, .165, .165, 0))]
+    cu = [box("cushion", [0, .518, .000], [.755, .120, .700], RD, round=.75), ball("crown", [0, .548, .0], [.70, .130, .65], RD, blend=.04)]
+    H = Hide(cu); cu += [box("seam", [0, .518, 0], [2, .004, 2], RDD, mode="seam", blend=.006)]+[groove(f"crease{i}", H, over, q, .012, RDD, .007, blend=.012, **X) for i, q in enumerate(([(.33, .29), (.27, .235), (.20, .20)], [(.33, -.27), (.27, -.22), (.21, -.19)], [(.35, .20), (.29, .17)]))]
+    tas = [grp("Tassel", [ball("knot", [0, 0, 0], [.036, .036, .036], E), lathe("fringe", [0, -.050, 0], [[.026, -.040], [.023, -.010], [.013, .035]], D)], at=[.370, .505, .345], mirror="x")]
+    lay_ = [L("Wood", wood, .55), L("Wood_gilded", gilt, .35, .9), L("Cloth", pad, .9), L("Cloth_cushion", cu, .9), L("Cloth_tassels", tas, .7)]
+    about = ("Lion throne, 1.77 m high, seat at .57, looks along +z. Mass: a stepped platform, a seat box with a rim, a tall back board with a pointed arch. Two gilded lions stand on the platform, one body mirrored in x: blended chest, barrel and rump, legs with haunch and hock, a mane of pointed locks, calm closed jaws; their backs carry the arm rests. Cut: sunk panels in the seat front and sides, sunk fields in both faces of the back. "
+             "Added: gilded mouldings along the arch, leaves on its edge, rows of rosettes and studs, turned posts with kalash finials, a lotus sun as crest, a flower on the back. Red: a padded back with drawn-in buttons, and a loose cushion with seam, creases and corner tassels.")
+    return about, tags("throne", ["lion throne", "royal chair", "maharaja throne", "king's chair", "golden throne"], "ground", {"Wood": {"material": "teak", "finish": ["polished"]}, "Wood_gilded": {"material": "lumber", "finish": ["gilded"]}, "Cloth": {"material": "cloth"}, "Cloth_cushion": {"material": "cloth"}, "Cloth_tassels": {"material": "cloth"}}, setting=["palace"], parts={"cushion": {"layers": ["Cloth_cushion", "Cloth_tassels"], "joint": "loose"}}), lay_
+
+# ================================================================ howdah
+SLV = dict(C="#b4b8bc", G="#6f747a", D="#9ea3a9", E="#cdd1d4")
+def howdah():
+    W_, WD = "#6b3d24", "#4a2918"; C, G, D, E = (SLV[q] for q in "CGDE"); c, g, d, e = (GLD[q] for q in "CGDE"); RD, RDD, RDL = "#a5302a", "#6f1c1a", "#bb463c"
+    b = lambda n, x, y0, y1, z, col, rd=.03, **k: bx(n, -x, x, y0, y1, -z, z, col, rd, **k); HX, HZ = .46, .64; y1 = .335
+    # ---- the frame it stands on: two arched trestles and runners that sit over the elephant's back
+    wood = [grp("Trestle", [bx("beam", -.43, .43, .0, .285, -.055, .055, W_, .06), S("cylinder", "arch", [0, -.015, 0], [.62, 1, .47], WD, axis="z", mode="sub"), box("line", [0, .262, 0], [2, .008, 2], WD, mode="seam", blend=.004)], at=[0, 0, .47], mirror="z"),
+            *[bx(f"runner{i}", x0, x1, ya, yb, -.60, .60, W_, .12, mirror="x") for i, (x0, x1, ya, yb) in enumerate(((.335, .445, 0, .070), (.345, .430, .200, .285)))], bx("mid", .355, .420, .05, .22, -.04, .04, W_, .05, mirror="x"), b("deck", .455, .275, .312, .635, W_, .05)]
+    # ---- silver: tray, walls with beaten panels, columns, canopy
+    def side_wall(x, n):       # high at the back, dipping towards the front
+        return grp(n, [bx("wall", x-.020, x+.020, y1-.02, .735, -HZ+.03, HZ-.03, C, .10), cyl("dip", [x, 1.205, .215], .640, .3, C, axis="x", mode="sub"), bx("front_low", x-.1, x+.1, .575, 1, .215, 1, C, 0, mode="sub"),
+                        *[grp(f"pan{i}", [bx("out", x+.010, x+.1, .385, .535, z-.115, z+.115, G, .06)], mode="sub") for i, z in enumerate((-.42, -.14, .14, .42))], *[grp(f"pin{i}", [bx("in", x-.1, x-.010, .385, .535, z-.115, z+.115, G, .06)], mode="sub") for i, z in enumerate((-.42, -.14, .14, .42))]])
+    sil = [b("tray", HX+.035, .300, y1, HZ+.035, C, .15), b("tray_line", HX+.045, .312, .322, HZ+.045, G, 0, mode="seam", blend=.003), grp("Side_walls", [side_wall(HX-.01, "side")], mirror="x")]
+    sil += [grp("Front_wall", [bx("w", -HX+.02, HX-.02, y1-.02, .575, HZ-.035, HZ+.005, C, .10), *[bx(f"p{i}", -w, w, .385, .535, z0, z1, G, .06, **k) for i, (w, z0, z1, k) in enumerate(((.115, HZ-.005, 1, dict(mode="sub")),))], box("p1", [.285, .460, HZ+.045], [.230, .150, .100], G, round=.06, mode="sub", mirror="x")]),
+            grp("Back_wall", [bx("w", -HX+.02, HX-.02, y1-.02, .735, -HZ-.005, -HZ+.035, C, .10), cyl("crown", [0, .720, -HZ+.015], .200, .040, C, axis="z", round=.1), box("p0", [0, .500, -HZ-.045], [.230, .230, .100], G, round=.06, mode="sub"), box("p1", [.285, .500, -HZ-.045], [.230, .230, .100], G, round=.06, mode="sub", mirror="x")])]
+    # rosettes beaten in the panels
+    ros = lambda n, k=1.: [ball(n+"p", [0, 0, 0], R([.036*k, .062*k, .030]), E, repeat=rad(8, r4(.036*k), "z")), ball(n+"h", [0, 0, .006], R([.034*k]*3), e)]
+    sil += [grp("Side_ros", [grp("t", [grp(f"r{i}", ros("a"), at=[-z, .460, 0]) for i, z in enumerate((-.42, -.14, .14, .42))], at=[HX-.004, 0, 0], rotate=[0, 90, 0])], mirror="x"), grp("Front_ros", [grp("m", ros("a"), at=[0, .460, HZ-.008]), grp("s", ros("b"), at=[.285, .460, HZ-.008], mirror=None)], at=[0, 0, 0]), grp("Front_ros2", [grp("s", ros("b"), at=[.285, .460, HZ-.008])], mirror="x"), grp("Back_ros", [grp("m", [*ros("a", 1.4)], at=[0, .500, -HZ+.006])]), grp("Back_ros2", [grp("s", ros("b", 1.4), at=[.285, .500, -HZ+.006])], mirror="x")]
+    sil = [q for q in sil if q["name"] != "Front_ros"]+[grp("Front_ros", ros("a"), at=[0, .460, HZ-.008])]
+    yc = 1.265; cx_, cz_ = HX-.015, HZ-.015
+    prof = [(0, y1-.02), (.046, y1-.019), (.046, .400), (.032, .415), (.040, .435), (.048, .465), (.040, .500), (.026, .520), (.024, .560), (.030, .585), (.030, .600), (.022, .620), (.0205, 1.080), (.028, 1.095), (.028, 1.110), (.021, 1.125), (.030, 1.165), (.044, 1.195), (.046, yc), (0, yc+.001)]
+    sil += [grp("Column", [turned("col", prof, C), box("flute", [0, .850, .026], [.008, .420, .012], G, mode="sub")], at=[cx_, 0, cz_], mirror="xz")]
+    top = [b("plate", HX+.030, yc-.005, yc+.050, HZ+.030, C, .10), b("plate_line", 2, yc+.012, yc+.018, 2, G, 0, mode="seam", blend=.003)]
+    dome = [S("sphere", "dome", [0, yc+.045, 0], [.860, .620, 1.200], C), b("clip", 1, yc+.045, 3, 1, C, 0, mode="intersect")]
+    HD = Hide(dome[:1]); O = V(0, yc+.045, 0); rayd = lambda a, t: (lambda u: (O+u*3, -u))(V(cos(t)*sin(a), sin(t), cos(t)*cos(a)))
+    sil += [grp("Canopy", top), grp("Dome", dome)]
+    for i, a in enumerate((0, 24, 45, 63, 78, 90)):
+        kk = {} if a == 0 else X; pts = dense([(a, t) for t in (2, 24, 46, 66, 82)], 2)
+        ln = lay(f"rib{i}", HD, rayd, pts, spread([.020, .019, .015, .011], len(pts)), .002, E, .004); xs = "z" if a == 0 else "x" if a == 90 else "xz"; ln["points"] = [[max(0, p[0]) if a else 0, p[1], max(0, p[2]) if a != 90 else 0, p[3]] for p in ln["points"]]; ln["mirror"] = xs; sil.append(ln)
+    # ---- gold: rails, mouldings, finials, rings for the girth ropes
+    def rail(z): return .735 if z < -.19 else None
+    q = [(-HZ+.02, .738), (-.30, .738)]+[(.215+.640*math.sin(math.radians(t)), 1.205-.640*math.cos(math.radians(t))+.004) for t in (-43, -32, -20, -10, 0)]+[(.42, .579), (HZ-.02, .579)]
+    gold = [spl("side_rail", [(HX-.01, y, z, .026) for z, y in q], c, 0, mirror="x"), cyl("front_rail", [0, .579, HZ-.015], .026, 2*HX-.04, c, axis="x"), spl("back_rail", [(x, y, -HZ+.015, .026) for x, y in ((0, .925), (.075, .910), (.140, .865), (.185, .800), (.235, .748), (.330, .738), (HX-.02, .738))], c, 0, mirror="x")]
+    gold += [grp("Sun", [ball("p", [0, 0, 0], [.036, .064, .070], c, repeat=rad(10, .046, "z")), ball("h", [0, 0, 0], [.048, .048, .080], e)], at=[0, .800, -HZ+.015])]
+    gold += [grp("Tray_edge", [bx("f", -HX-.045, HX+.045, .286, .304, -HZ-.045, HZ+.045, d, .3), ball("bx_", [0, .295, HZ+.045], [.030, .030, .022], e, repeat=lin(21, 1, 1, .048, 0, 0), mirror="z"), ball("bz_", [HX+.045, .295, 0], [.022, .030, .030], e, repeat=lin(1, 1, 28, 0, 0, .048), mirror="x")])]
+    gold += [grp("Col_gold", [cyl("r0", [0, .400, 0], .050, .018, e, round=.5), cyl("r1", [0, .592, 0], .034, .018, e, round=.5), cyl("r2", [0, 1.102, 0], .032, .018, e, round=.5), ball("leaf", [0, 1.180, 0], [.028, .066, .026], c, repeat=rad(8, .036)), ball("knob", [0, .465, 0], [.026, .056, .024], c, repeat=rad(8, .040))], at=[cx_, 0, cz_], mirror="xz")]
+    fin = [turned("k", [(0, 0), (.052, .001), (.054, .012), (.030, .024), (.052, .046), (.062, .074), (.052, .102), (.024, .118), (.034, .130), (.022, .142), (.032, .160), (.022, .178), (.014, .215), (0, .250)], c), ball("leaf", [0, .010, 0], [.050, .030, .070], e, repeat=rad(10, .055))]
+    gold += [grp("Finial", fin, at=[0, yc+.340, 0], size=1.0), grp("Corner_finial", [grp("f", fin[:1], size=.50)], at=[HX-.010, yc+.046, HZ-.010], mirror="xz")]
+    gold += [grp("Eave", [bx("m", -HX-.042, HX+.042, yc+.024, yc+.042, -HZ-.042, HZ+.042, d, .4), bx("m2", -HX-.038, HX+.038, yc-.014, yc+.004, -HZ-.038, HZ+.038, c, .4)])]
+    gold += [grp("Dome_foot", [S("cylinder", "o", [0, yc+.062, 0], [.900, .026, 1.240], c, round=.5)]), ball("stud", [0, .238, .528], [.040, .040, .022], c, repeat=lin(3, 1, 1, .200, 0, 0), mirror="z")]
+    gold += [grp("Ring", [cyl("plate", [.440, .110, 0], .046, .026, d, axis="x", round=.4), grp("loop", [cyl("o", [.462, .070, 0], .048, .024, e, axis="x", round=.7), cyl("i", [.462, .070, 0], .025, .1, e, axis="x", mode="sub")])], at=[0, 0, .24], repeat=None)]
+    gold[-1] = grp("Rings", [grp("a", gold[-1]["children"], at=[-.012, 0, .47])], mirror="xz")
+    # ---- cloth: scalloped valance with tassels, cushions
+    val = [grp("Val_f", [bx("band", -HX, HX, yc-.040, yc-.004, HZ-.012, HZ+.012, RD, .2), cyl("sc", [0, yc-.045, HZ], .048, .024, RD, axis="z", round=.3, repeat=lin(10, 1, 1, .092, 0, 0))], mirror="z"), grp("Val_s", [bx("band", HX-.012, HX+.012, yc-.040, yc-.004, -HZ, HZ, RD, .2), cyl("sc", [HX, yc-.045, 0], .0475, .024, RD, axis="x", round=.3, repeat=lin(1, 1, 14, 0, 0, .0914))], mirror="x")]
+    gold += [ball("tas_f", [0, yc-.098, HZ], [.022, .036, .022], e, repeat=lin(10, 1, 1, .092, 0, 0), mirror="z"), ball("tas_s", [HX, yc-.098, 0], [.022, .036, .022], e, repeat=lin(1, 1, 14, 0, 0, .0914), mirror="x")]
+    def cushion(n, at, sz, col=RD, **k): x, y, z = sz; return grp(n, [box("core", [0, 0, 0], sz, col, round=.8), ball("puff", [0, y*.12, 0], R([x*.92, y*1.12, z*.92]), col, blend=.03), box("seam", [0, -y*.05, 0], [2, .004, 2], RDD, mode="seam", blend=.005)], at=at, **k)
+    cu = [cushion("Seat", [0, .395, .215], [.800, .135, .720]), cushion("Rear_seat", [0, .385, -.440], [.780, .115, .300]), grp("Backrest", [box("core", [0, 0, 0], [.760, .400, .110], RD, round=.75), ball("puff", [0, 0, .012], [.70, .38, .14], RD, blend=.03), *[box(f"tuft{i}", [x, 0, .06], [.010, .30, .032], RDD, mode="sub", blend=.022, mirror="x") for i, x in enumerate((.125,))]], at=[0, .620, -.205], rotate=[-10, 0, 0]), S("cylinder", "Bolster", [.325, .505, .20], [.120, .420, .120], RDL, axis="z", round=.35, mirror="x")]
+    trim = [grp("Bolster_end", [cyl("disc", [.325, .505, .405], .040, .030, e, axis="z", round=.4), ball("heart", [.325, .505, .422], [.030, .030, .024], c)], mirror="x")]
+    lay_ = [L("Wood", wood, .6), L("Silver", sil, .35, .9), L("Gold", gold, .3, .95), L("Cloth", val, .9), L("Cloth_cushion", cu, .9), L("Gold_cushion", trim, .35, .9)]
+    about = ("Howdah, the saddle seat of a royal elephant, 1.86 m high, front to +z, standing on its own frame. Mass: two arched trestles on runners that fit over the elephant's back, a deck, a silver tray with walls that stand high at the back and dip towards the front, four turned columns, a flat plate and an oval ribbed dome. Cut: the arch of the trestles, sunk panels on every wall, flutes, plate lines. "
+             "Added: beaten rosettes, gilded rails that follow the walls, bead rows, a sun on the back, kalash finials, rope rings on the frame, a scalloped red valance with gilded drops. Loose: seat cushions, a backrest between front and rear seat, two bolsters. Mirrored in x; columns, ribs and rings also in z.")
+    return about, tags("howdah", ["elephant saddle", "elephant seat", "elephant carriage", "royal litter", "hathi howdah"], "ground", {"Wood": {"material": "teak"}, "Silver": {"material": "silver", "hollow": True}, "Gold": {"material": "gold", "hollow": True}, "Cloth": {"material": "cloth"}, "Cloth_cushion": {"material": "velvet"}, "Gold_cushion": {"material": "gold", "hollow": True}}, setting=["palace"], parts={"cushions": {"layers": ["Cloth_cushion", "Gold_cushion"], "joint": "loose"}}), lay_
 
 # ================================================================ writing
 IP = "indian/props/"

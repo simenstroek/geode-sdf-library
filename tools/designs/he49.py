@@ -449,7 +449,7 @@ def knocker_lion_indian():
     f += [ball("nose", [0, -.285, .755], [.27, .155, .15], C, blend=.02), ball("wing", [.098, -.292, .725], [.145, .130, .15], C, blend=.02, **X), ball("nostril", [.085, -.318, .795], [.088, .052, .08], G, mode="sub", blend=.008, rotate=[0, 0, 24], **X)]
     F2 = Hide(mass+f[-3:-1])
     f += [groove("philtrum", F2, fr_, [(0, -.365), (0, -.43), (0, -.52), (0, -.60)], .013, G, .022)]
-    side_ = look([.15, -.45, .5], 42, 0); whisk = [groove(f"whisker{i}", F, side_, [(-.10, y), (.0, y+.012), (.11, y+.022), (.20, y+.05)], .0115, G, .014, **X) for i, y in enumerate((.062, .015, -.034))]
+    side_ = look([.15, -.45, .5], 42, 0); whisk = [groove(f"whisker{i}", F, side_, [(-.10, y), (.0, y+.012), (.11, y+.022), (.155, y+.035)], .0115, G, .014, **X) for i, y in enumerate((.062, .015, -.034))]
     f += whisk+[groove("muzzle_line", F, look([.25, -.2, .4], 35, 0), [(-.13, .10), (-.06, .0), (.02, -.10), (.05, -.22)], .015, G, .014, **X), groove("cheek_line", F, look([.3, -.2, .3], 42, 0), [(-.02, .07), (.04, -.03), (.06, -.15), (.03, -.27)], .015, G, .012, **X)]
     # eyes: a socket under a heavy brow, ball, two lids
     v = look([.265, .0, .3], 24, 0); (p,), (nn,) = F.hits([v(0, 0)]); fr = frame(nn, (0, 1, 0))
@@ -457,20 +457,21 @@ def knocker_lion_indian():
           grp("Eye", [ball("eyeball", [0, 0, -.030], [.150, .120, .120], E), cyl("iris", [-.006, .0, .032], .034, .03, G, axis="z", mode="sub"), ball("pupil", [-.006, 0, .020], [.036, .036, .02], E),
                       s_("lid_up", [(-.112, -.022, -.006, .017), (-.058, .038, .024, .024), (.010, .052, .028, .025), (.075, .030, .010, .022), (.115, -.010, -.02, .015)], C, .008), s_("lid_low", [(-.112, -.024, -.006, .016), (-.050, -.050, .016, .019), (.020, -.054, .018, .019), (.080, -.034, .002, .017), (.115, -.010, -.02, .014)], C, .008)], at=R(p), rotate=fr, **X),
           lay("brow", F, fr_, [(.075, .075), (.120, .135), (.215, .150), (.330, .125), (.420, .055)], [.042, .064, .064, .050, .024], .008, C, .035, **X), *[groove(f"frown{i}", F, fr_, q, .014, G, .014, **X) for i, q in enumerate((((.040, .10), (.045, .19), (.085, .27)), ((.150, .235), (.215, .275), (.300, .265))))], groove("under_eye", F, look([.265, .0, .3], 24, 0), [(-.10, -.105), (.0, -.125), (.10, -.095)], .012, G, .010, **X)]
-    ear = grp("ear", [ball("leaf", [0, .055, 0], [.29, .36, .17], C), ball("cup", [0, .045, .085], [.18, .245, .15], G, mode="sub"), *[s_(f"hair{i}", [(x, -.07, .045, .030), (x*1.25, .02, .045, .026), (x*.8, .10, .03, .010)], D, .004) for i, x in enumerate((-.035, .035))]], at=[.535, .355, .22], rotate=[-10, 18, -44], **X)
+    ear = grp("ear", [ball("leaf", [0, .065, 0], [.35, .43, .18], C), ball("cup", [0, .055, .090], [.225, .300, .16], G, mode="sub"), *[s_(f"hair{i}", [(x, -.07, .045, .030), (x*1.25, .02, .045, .026), (x*.8, .10, .03, .010)], D, .004) for i, x in enumerate((-.035, .035))]], at=[.520, .360, .36], rotate=[-8, 20, -46], **X)
     # mane: tapering locks in three rows on a dark core, leaving the face along a radius and falling with gravity; every second one parted by a line
     core = [ball("core", [0, -.10, .02], [1.52, 1.66, .50], G), ball("core_low", [0, -.72, .08], [.92, .80, .46], G)]
     dr = lambda a: V(sin(a), cos(a), 0)
     def lk(n, a, sc, L, z0, z1, r, c, flip, line=False):
         ry = .56 if a < 90 else .66; q = V(.53*sin(a)*sc, -.08+ry*cos(a)*sc, z0); g = sin(a); k = X if a > 1 and a < 179 else {}
-        dz = V(0, 0, (z1-z0)/3); p1 = q+dr(a+8*g)*L*.36+dz*.5; p2 = p1+dr(a+42*g+flip*10)*L*.36+dz; p3 = p2+dr(a+66*g-flip*26)*L*.32+dz; p4 = p3+dr(a+40*g-flip*62)*L*.18+dz*.5; pt = [q, p1, p2, p3, p4]; rr = [r*.72, r, r*.92, r*.60, .012]
+        dz = V(0, 0, (z1-z0)/3); p1 = q+dr(a+8*g)*L*.36+dz*.5; p2 = p1+dr(a+42*g+flip*10)*L*.36+dz; p3 = p2+dr(a+66*g-flip*20)*L*.32+dz; p4 = p3+dr(a+44*g-flip*46)*L*.18+dz*.5; pt = [q, p1, p2, p3, p4]; rr = [r*.34, r*.86, r*.95, r*.62, .012]; pt[0] = pt[0]-V(0, 0, r*.35)
         o = [spl(n, [(*w, t) for w, t in zip(pt, rr)], c, 0, **k)]
-        if line: o.append(spl(n+"_line", [(*(w+V(0, 0, t*.98)), .010) for w, t in list(zip(pt, rr))[:4]], G, .004, mode="sub", **k))
+        if line: o.append(spl(n+"_line", [(*(w+V(0, 0, t*z)), .010) for w, t, z in zip(pt[:4], rr, (1.6, 1.0, .97, 1.45))], G, .004, mode="sub", **k))
         return o
     mane = []
-    for row, (angs, sc, ln, z0, z1, r) in enumerate(((np.linspace(0, 180, 14), 1.16, .46, .25, .06, .084), (np.linspace(6, 174, 13), 1.03, .42, .36, .19, .078), (np.linspace(0, 142, 11), .90, .36, .45, .33, .066))):
+    for row, (angs, sc, ln, z0, z1, r) in enumerate(((np.linspace(0, 180, 14), 1.16, .37, .25, .06, .084), (np.linspace(6, 174, 13), 1.05, .39, .36, .19, .078), (np.r_[0, 13, 26, 72, 84, 97, 110, 124, 139], .97, .36, .44, .32, .066))):
         for i, a in enumerate(angs):
-            low = max(0, (a-120)/60); mane += lk(f"lock{row}_{i}", float(a), sc, ln*(1+.16*low+.05*sin(i*140)), z0-.05*low*(row > 0), z1-.04*low, r*(1+.08*cos(i*100)), (C, D, E)[(i+row) % 3] if row else (D, C)[i % 2], 1 if (i+row) % 2 else -1, True)
+            if row == 1 and 38 < a < 62: continue          # room for the ear
+            low = max(0, (a-120)/60); mane += lk(f"lock{row}_{i}", float(a), sc, ln*(1+.16*low+.05*sin(i*140)), z0-.05*low*(row > 0), z1-.04*low, r*(1+.08*cos(i*100)), (C, D, E)[(i+row) % 3] if row else (D, C)[i % 2], 0 if a in (0, 180) else 1 if (i+row) % 2 else -1, True)
     beard = [q for i, (x, y, z, ln) in enumerate(((0, -.845, .50, .34), (.075, -.835, .485, .30), (.140, -.800, .43, .27), (.040, -.795, .575, .20), (.105, -.775, .540, .18))) for q in [s_(f"beard{i}", [(x, y, z, .040), (x*1.15, y-ln*.35, z-.015, .050), (x*1.05, y-ln*.70, z-.06, .036), (x*.75, y-ln, z-.10, .010)], (E, C, D)[i % 3], 0, **(X if x else {}))]]
     beard += [s_("beard_line", [(0, -.86, .556, .010), (0, -.98, .540, .010), (0, -1.10, .480, .010)], G, .003, mode="sub")]
     zr, Rr, rt = .47, .515, .068; ytop = -.648; yc = ytop-Rr; k_ = .1155; dy = (-(yc-Rr-.125))*k_
@@ -483,6 +484,73 @@ def knocker_lion_indian():
     M_ = lambda: M("brass", "polished")
     return about, tags("door_knocker", ["lion door knocker", "door ring", "lion knocker", "door handle", "lion head"], "wall", {"Brass": M_(), "Brass_ring": M_()}, parts={"ring": {"layers": ["Brass_ring"], "joint": "hinge", "pivot": R([0, dy+ytop*k_, zr*k_]), "axis": [1, 0, 0]}}, depicts="lion", setting=["temple", "palace", "home"], style=["ornate"]), \
         [L("Brass", [lion], .36, 1), L("Brass_ring", [rg], .32, 1)]
+
+# ================================================================ swing seat
+@design("furniture/jhoola")
+def jhoola():
+    C, G, D, E = "#7a4a2c", "#3f2414", "#5f3820", "#96603a"; w, st, br, sb = [], [], [], []
+    def turned_at(n, x, z, y0, y1, r, c, k=None):      # turned post: vase below, slender shaft, rings
+        h = y1-y0; t = [(.78, 0), (.80, .03), (.55, .05), (.62, .075), (.95, .13), (1.0, .18), (.80, .25), (.52, .30), (.50, .32), (.72, .34), (.72, .36), (.52, .38), (.60, .50), (.60, .62), (.50, .70), (.72, .725), (.72, .745), (.50, .77), (.66, .84), (.90, .90), (.60, .95), (.80, 1)]
+        return lathe(n, R([x, (y0+y1)/2, z]), [R((r*a, (b-.5)*h)) for a, b in t], c)
+    def lotus(n, at, r, c, e, d=.02, k=8, **q): return grp(n, [cyl("disc", [0, 0, 0], r4(r), r4(d), c, axis="z", round=.2), ball("petal", [0, 0, r4(d*.5)], R([r*.50, r*.82, d*1.1]), e, repeat=rad(k, r4(r*.56), "z")), ball("heart", [0, 0, r4(d*.6)], R([r*.46, r*.46, d*1.4]), c)], at=R(at), **q)
+    # ---- frame, one side built and mirrored: foot, legs, post, bracket
+    px = 1.02; sd = [bx("foot", px-.065, px+.065, 0, .115, -.50, .50, C, .06), bx("foot_line", px+.050, px+.2, .038, .076, -.40, .40, G, 0, mode="sub"), bx("foot_line_in", px-.2, px-.050, .038, .076, -.40, .40, G, 0, mode="sub"), bx("foot_top", px-.052, px+.052, .11, .140, -.34, .34, E, .2),
+                     *[cyl(f"foot_scroll{q}", R([px, .080, q*.500]), .080, .124, C, axis="x", round=.06) for q in (1, -1)], *[ball(f"foot_rose{q}{t}", R([px+t*.062, .080, q*.500]), [.020, .082, .082], E) for q in (1, -1) for t in (1, -1)]]
+    sd = [grp("Foot", sd)]
+    for q in (1, -1):
+        sd.append(grp(f"leg{q}", [cyl("o", R([px, .638, q*.545]), .535, .062, C, axis="x"), cyl("i", R([px, .663, q*.565]), .478, .2, D, axis="x", mode="sub"), bx("clip", px-.1, px+.1, .10, .665, *sorted((q*.02, q*.43)), C, 0, mode="intersect")]))
+        sd.append(cyl(f"leg_roll{q}", R([px, .668, q*.075]), .034, .074, E, axis="x", round=.2)); sd.append(cyl(f"leg_toe{q}", R([px, .150, q*.428]), .040, .076, E, axis="x", round=.2))
+    sd += [grp("Base", [bx("block", px-.066, px+.066, .12, .56, -.066, .066, C, .05), bx("panel", px-.036, px+.036, .20, .48, .052, .2, G, 0, mode="sub"), bx("panel_b", px-.036, px+.036, .20, .48, -.2, -.052, G, 0, mode="sub")]), bx("panel_in", px-.026, px+.026, .215, .465, -.0595, .0595, E, .1),
+           bx("cap", px-.078, px+.078, .555, .590, -.078, .078, E, .15), turned_at("shaft", px, 0, .585, 1.72, .064, C), *[ball(f"petals{y}", R([px, y, 0]), [.030, .10, .024], E, repeat=rad(12, .0555)) for y in (.775,)],
+           bx("head_cap", px-.076, px+.076, 1.715, 1.750, -.076, .076, E, .15), grp("Head", [bx("block", px-.064, px+.064, 1.745, 2.06, -.064, .064, C, .05)]), lotus("head_rose", [px, 1.875, .060], .050, D, E), lotus("head_rose_b", [px, 1.875, -.060], .050, D, E, rotate=[0, 180, 0]), grp("side_rose", [lotus("r", [0, 0, 0], .050, D, E)], at=[px+.060, 1.875, 0], rotate=[0, 90, 0]),
+           grp("Bracket", [cyl("o", [.752, 1.835, 0], .215, .052, C, axis="z"), cyl("i", [.735, 1.815, 0], .172, .2, D, axis="z", mode="sub"), bx("clip", .752, 1.0, 1.835, 2.06, -.1, .1, C, 0, mode="intersect")]), cyl("bracket_roll", [.958, 1.832, 0], .024, .062, E, axis="z", round=.2),
+           lathe("finial", R([px, 2.29, 0]), [R(q) for q in ((.052, -.085), (.056, -.070), (.036, -.055), (.030, -.045), (.048, -.030), (.058, -.008), (.052, .020), (.032, .045), (.018, .060), (.022, .068), (.016, .078), (0, .105))], C), ball("finial_leaf", R([px, 2.272, 0]), [.024, .062, .018], E, repeat=rad(10, .050))]
+    w.append(grp("Side", sd, **X))
+    # ---- beam with its hanging border and crest
+    w += [grp("Beam", [bx("beam", -1.16, 1.16, 2.05, 2.185, -.072, .072, C, .05), bx("line", -.93, .93, 2.085, 2.150, .060, .2, G, 0, mode="sub", mirror="z")]), bx("beam_top", -1.18, 1.18, 2.180, 2.208, -.086, .086, E, .2), ball("beam_dot", [0, 2.1175, .061], [.050, .040, .020], E, repeat=lin(19, 1, 1, .098, 0, 0)), ball("beam_dot_b", [0, 2.1175, -.061], [.050, .040, .020], E, repeat=lin(19, 1, 1, .098, 0, 0)),
+          grp("ends", [grp("t", [lotus("r", [0, 0, 0], .054, D, E)], at=[1.158, 2.1175, 0], rotate=[0, 90, 0])], **X),
+          grp("Valance", [bx("board", -.70, .70, 1.965, 2.055, -.016, .016, C), grp("scallops", [cyl("c", [0, 1.950, 0], .056, .2, D, axis="z")], repeat=lin(11, 1, 1, .1273, 0, 0), mode="sub")]), ball("valance_drop", [0, 1.962, 0], [.026, .048, .030], E, repeat=lin(12, 1, 1, .1273, 0, 0)), ball("valance_eye", [0, 2.028, 0], [.030, .024, .044], E, repeat=lin(11, 1, 1, .1273, 0, 0))]
+    cr = [grp("board", [cyl("arch", [0, 2.195, 0], .165, .040, C, axis="z"), cyl("wing", [.165, 2.195, 0], .095, .040, C, axis="z", **X), cyl("wing2", [.325, 2.195, 0], .065, .040, C, axis="z", **X), box("tip", [0, 2.345, 0], [.060, .060, .040], C, rotate=[0, 0, 45]), bx("clip", -1, 1, 2.2, 3, -1, 1, C, 0, mode="intersect")])]
+    for q in (1, -1): cr.append(grp(f"face{q}", [lotus("rose", [0, 2.285, .016], .068, D, E, .018), *[spl(f"scroll{i}", [(x+r*(1-.72*t)*cos(a0-hand*400*t), y+r*(1-.72*t)*sin(a0-hand*400*t), .020, .0100) for t in np.linspace(0, 1, 10)], E, 0, **X) for i, (x, y, r, a0, hand) in enumerate(((.178, 2.236, .042, 200, 1), (.325, 2.226, .026, 200, 1)))], spl("rim", [(.150*sin(a), 2.198+.150*cos(a), .020, .0100) for a in range(-78, 79, 26)], E)], **({} if q > 0 else dict(rotate=[0, 180, 0]))))
+    w.append(grp("Crest", cr))
+    # ---- the seat
+    ys = .46; sx, sz = .69, .275
+    st += [grp("Rails", [bx("long", -.805, .805, ys-.085, ys, sz-.032, sz+.032, C, .08, mirror="z"), bx("cut", -.62, .62, ys-.062, ys-.024, sz+.022, sz+.1, G, 0, mode="sub", mirror="z")]), bx("cross", sx-.035, sx+.035, ys-.075, ys-.005, -sz, sz, C, .05, **X), bx("cross_mid", -.03, .03, ys-.080, ys-.02, -sz, sz, D),
+           grp("Seat", [bx("boards", -.725, .725, ys-.012, ys+.022, -.300, .312, E, .25), *[bx(f"gap{i}", -1, 1, ys-.1, ys+.1, z-.001, z+.001, G, 0, mode="seam", blend=.005) for i, z in enumerate((-.147, .006, .159))]]),
+           ball("rail_dot", [0, ys-.043, sz+.023], [.052, .030, .018], E, repeat=lin(13, 1, 1, .094, 0, 0)), ball("rail_dot_b", [0, ys-.043, -sz-.023], [.052, .030, .018], E, repeat=lin(13, 1, 1, .094, 0, 0)), grp("rail_ends", [ball("knob", [.812, ys-.043, sz], [.045, .070, .055], E)], **XZ),
+           grp("Skirt", [bx("board", -.655, .655, ys-.160, ys-.080, sz-.012, sz+.012, C), grp("scallops", [cyl("c", [0, ys-.170, sz], .050, .2, D, axis="z")], repeat=lin(11, 1, 1, .1191, 0, 0), mode="sub")], mirror="z"), grp("skirt_drops", [ball("d", [0, ys-.158, sz], [.024, .042, .032], E, repeat=lin(12, 1, 1, .1191, 0, 0))], mirror="z")]
+    # arms: front post, rail with a rolled end, three spindles
+    ya = .735; arm = [turned_at("front_post", sx, .262, ys+.018, ya, .034, C), bx("rail", sx-.036, sx+.036, ya-.008, ya+.034, -.275, .285, C, .35), cyl("roll", R([sx, ya+.004, .292]), .036, .084, C, axis="x", round=.15), ball("roll_rose", R([sx+.040, ya+.004, .292]), [.016, .044, .044], E), ball("roll_rose_in", R([sx-.040, ya+.004, .292]), [.016, .044, .044], E),
+                      *[turned_at(f"spindle{i}", sx, z, ys+.018, ya, .022, E) for i, z in enumerate((-.140, -.005, .130))], bx("back_post", sx-.034, sx+.034, ys-.05, 1.015, -.300, -.232, C, .08), bx("post_cap", sx-.042, sx+.042, 1.008, 1.032, -.308, -.224, E, .2),
+                      lathe("post_bud", R([sx, 1.065, -.266]), [R(q) for q in ((.026, -.036), (.018, -.024), (.030, -.010), (.034, .004), (.022, .024), (.008, .038), (0, .050))], C)]
+    st.append(grp("Arm", arm, **X))
+    # back: rails, stiles, lattice at the sides, a pierced lotus in the middle, a cusped crest
+    zb = -.266; f = lambda n, x0, x1, y0, y1, c, d=.022, **k: bx(n, x0, x1, y0, y1, zb-d, zb+d, c, .12, **k)
+    st += [f("low_rail", -sx, sx, .545, .590, C), f("top_rail", -sx, sx, .925, .975, C, .026), f("stile", .200, .235, .58, .94, C, **X), f("top_bead", -.655, .655, .905, .927, E, .018), f("low_bead", -.655, .655, .588, .608, E, .018)]
+    lat = [grp(f"slats{q}", [grp("t", [box("slat", R([.0+(i-4)*.082, 0, q*.004]), [.0165, .80, .017], E if q > 0 else C)], rotate=[0, 0, q*42]) for i in range(9)]) for q in (1, -1)]
+    st.append(grp("Lattice", [grp("l", lat, at=[.445, .757, zb]), bx("clip", .228, .662, .60, .915, zb-.05, zb+.05, C, 0, mode="intersect")], **X))
+    st.append(grp("lattice_roses", [ball("r", [.445, .757, zb], [.090, .090, .046], C), ball("petal", [.445, .757, zb], [.034, .050, .040], E, repeat=rad(8, .040, "z"))], **X))
+    wheel_ = [grp("ring", [cyl("o", [0, 0, 0], .152, .036, C, axis="z", round=.2), cyl("i", [0, 0, 0], .128, .2, D, axis="z", mode="sub")]), ball("petal", [0, 0, 0], [.056, .104, .030], E, repeat=rad(8, .083, "z")), cyl("hub", [0, 0, 0], .038, .042, C, axis="z", round=.3), ball("heart", [0, 0, 0], [.040, .040, .060], E), ball("bead", [0, 0, 0], [.018, .018, .046], E, repeat=rad(24, .140, "z")),
+              grp("corner", [ball("leaf", [.150, .118, 0], [.036, .118, .028], C, rotate=[0, 0, -52]), ball("leaf2", [.175, .070, 0], [.026, .070, .026], E, rotate=[0, 0, -20])], mirror="xy")]
+    st.append(grp("Lotus", wheel_, at=[0, .757, zb]))
+    crest = [grp("board", [cyl("arch", [0, .975, 0], .150, .036, C, axis="z"), cyl("w1", [.180, .965, 0], .090, .036, C, axis="z", **X), cyl("w2", [.340, .965, 0], .068, .036, C, axis="z", **X), cyl("w3", [.470, .965, 0], .050, .036, C, axis="z", **X), box("tip", [0, 1.115, 0], [.050, .050, .036], C, rotate=[0, 0, 45]), bx("clip", -1, 1, .965, 2, -1, 1, C, 0, mode="intersect")])]
+    for q in (1, -1): crest.append(grp(f"face{q}", [lotus("rose", [0, 1.050, .014], .052, D, E, .016), *[spl(f"scroll{i}", [(x+r*(1-.7*t)*cos(200-400*t), y+r*(1-.7*t)*sin(200-400*t), .017, .0100) for t in np.linspace(0, 1, 9)], E, 0, **X) for i, (x, y, r) in enumerate(((.186, 1.006, .034), (.342, .997, .023)))]], **({} if q > 0 else dict(rotate=[0, 180, 0]))))
+    st.append(grp("Back_crest", crest, at=[0, 0, zb]))
+    # ---- one chain, folded to four: turned links between rings, leaning in towards the beam
+    cx = .757; p0, p1 = V(cx, ys-.0, sz), V(cx, 2.005, .052); ln = np.linalg.norm(p1-p0); tilt = -math.degrees(math.atan2(p0[2]-p1[2], p1[1]-p0[1])); n = 6; stp = (ln-.075)/n; ch = []
+    ch += [ball("socket", [0, .004, 0], [.052, .028, .052], BR_D), cyl("stem", [0, .022, 0], .0105, .05, BR)]
+    tor = lambda nm, y, ax, r=.0205, c=BR_L: spl(nm, [((r*sin(a) if ax else 0), y+r*cos(a), (0 if ax else r*sin(a)), .0100) for a in range(0, 361, 45)], c)
+    for i in range(n):
+        y = .055+i*stp; ch.append(tor(f"ring{i}", y+.004, i % 2)); h = stp-.030
+        ch.append(lathe(f"link{i}", R([0, y+.004+.0165+h/2, 0]), [R((a, b*h)) for a, b in ((.0105, -.5), (.0120, -.43), (.0095, -.36), (.0095, -.20), (.0170, -.15), (.0110, -.11), (.0240, -.03), (.0240, .03), (.0110, .11), (.0170, .15), (.0095, .20), (.0095, .36), (.0120, .43), (.0105, .5))], BR if i % 2 else BR_L))
+    ch.append(tor("ring_top", .055+n*stp+.004, 0))
+    sb.append(grp("Chains", [grp("t", ch, at=R(p0), rotate=[r4(tilt), 0, 0])], **XZ))
+    br.append(grp("Hooks", [spl("eye", [(cx, 2.026+.021*cos(a), .049+.021*sin(a), .0100) for a in range(0, 361, 45)], BR), cyl("plate", [cx, 2.050, .046], .024, .016, BR_D, round=.2)], **XZ))
+    lum = lambda: M("teak", "carved", "polished")
+    about = ("Indoor swing of carved teak, 2.36 m wide, 2.4 m high. Frame: two sledge feet with rolled ends, each with two curved legs against a post (square foot with sunk panels, turned shaft, square head with lotus roses); one beam on top with a sunk bead line, a scalloped hanging border and a cusped crest. "
+             "Seat: rails with a skirt, four boards with joints, arms of turned spindles with rolled ends, a back of crossed lattice, a pierced lotus wheel and a cusped crest. Side, arm and chain are built once and mirrored. Four chains of turned brass links and rings go from the rail ends to eyes under the beam, leaning in. Seat and chains are one part that swings about the beam. Bare: no cushions.")
+    return about, tags("swing", ["jhoola", "indian swing", "swing seat", "porch swing", "hanging bench", "oonjal"], "ground", {"Wood": lum(), "Brass": M("brass", "polished"), "Wood_seat": lum(), "Brass_seat": M("brass", "polished")},
+                       parts={"seat": {"layers": ["Wood_seat", "Brass_seat"], "joint": "hinge", "pivot": [0, 2.02, 0], "axis": [1, 0, 0]}}, setting=["home", "palace", "garden"], style=["ornate"]), [L("Wood", w, .5), L("Brass", br, .32, 1), L("Wood_seat", st, .5), L("Brass_seat", sb, .32, 1)]
 
 # ================================================================ writing
 NUM = {}

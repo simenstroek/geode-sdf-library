@@ -427,24 +427,32 @@ def feather(n, x, y, a, l, r, c, z=.004, bow=10): return spl(n, [(x, y, z, r*.7)
 def wing(y0, up, C, D, F):
     """One spread wing of a flying crane that heads for +x: arm, two rows of feathers."""
     s = up; wx, wy = .030, y0+s*.100
-    k = [feather(f"quill{j}", wx-.004*j, wy-s*.010*j, s*(82+15*j), .125-.009*j, .0098, F if j < 3 else D) for j in range(6)]
+    k = [feather(f"quill{j}", wx-.004*j, wy-s*.010*j, s*(82+18*j), .125-.010*j, .0108, F if j < 3 else D) for j in range(5)]
     k += [feather(f"second{j}", .012-.006*j, y0+s*(.066-.022*j), s*(158+5*j), .085-.006*j, .0098, D) for j in range(3)]
     return k+[spl("arm", [(-.004, y0, .006, .018), (.034, y0+s*.050, .006, .015), (wx+.002, wy+s*.006, .006, .010), (.026, wy+s*.050, .005, .004)], C)]
 def crane_fly(P=GO):
     C, D, G, F = P["C"], P["D"], P["G"], P["F"]
     return wing(.010, 1, C, D, F)+wing(-.010, -1, C, D, F)+[feather(f"tail{j}", -.050, .004-.006*j, 172+9*j, .075, .0095, F) for j in range(3)]+[spl("legs", [(-.05, -.002, .004, .0052), (-.13, -.010, .004, .0044), (-.205, -.020, .003, .0034)], C), spl("legs2", [(-.05, .008, .004, .0052), (-.13, .008, .004, .0044), (-.200, .0, .003, .0034)], C),
-        spl("body", [(-.070, .002, .002, .014), (-.020, .0, .004, .027), (.040, .002, .004, .022), (.085, .014, .006, .0125), (.125, .020, .006, .0095), (.160, .030, .006, .0095)], C), ball("head", [.170, .033, .007], [.030, .024, .022], D), ball("crown", [.172, .044, .008], [.018, .010, .014], "#a8382a"), spl("beak", [(.180, .032, .006, .0055), (.225, .034, .005, .0026)], F), ball("eye", [.174, .035, .018], [.006]*3, G)]
+        spl("body", [(-.070, .002, .002, .014), (-.020, .0, .004, .027), (.040, .002, .004, .022), (.085, .014, .006, .0125), (.125, .020, .006, .0095), (.160, .030, .006, .0095)], C), ball("head", [.170, .033, .007], [.030, .024, .022], D), ball("crown", [.172, .044, .008], [.018, .010, .014], "#a8382a"), spl("beak", [(.180, .032, .006, .0055), (.225, .034, .005, .0026)], F)]
 def crane_stand(P=GO, low=False):
     C, D, G, F = P["C"], P["D"], P["G"], P["F"]
     neck = [(.040, .232, .004, .018), (.078, .275, .006, .0125), (.066, .325, .006, .0100), (.082, .368, .006, .0098)] if not low else [(.040, .232, .004, .018), (.088, .240, .006, .0125), (.118, .200, .006, .0100), (.128, .150, .006, .0098)]
     hx_, hy, b = (.090, .376, (.140, .366)) if not low else (.130, .140, (.140, .092))
-    return [spl("leg_a", [(-.006, .205, .003, .0060), (.004, .105, .004, .0046), (-.004, .004, .003, .0042)], F), spl("leg_b", [(.016, .205, .003, .0060), (.040, .110, .004, .0046), (.026, .004, .003, .0042)], F), *[spl(f"toe{j}", [(x-.018, .003, .003, .003), (x, .006, .004, .0040), (x+.026, .002, .003, .003)], F) for j, x in enumerate((-.004, .026))],
-            *[feather(f"tail{j}", -.035, .215-.004*j, 188+13*j, .100-.008*j, .0115, F) for j in range(4)], spl("body", [(-.062, .205, .0, .016), (-.012, .222, .002, .036), (.044, .238, .002, .022)], C), *[feather(f"cover{j}", .020-.012*j, .236-.013*j, 186+5*j, .080, .0100, D, z=.026-.002*j) for j in range(3)],
-            spl("neck", neck, C), ball("head", [hx_, hy, .007], [.028, .024, .022], D), ball("crown", [hx_-.002 if not low else hx_+.008, hy+.011, .008], [.018, .010, .014], "#a8382a"), spl("beak", [(hx_+.004, hy-.002, .006, .0055), (*b, .005, .0026)], F), ball("eye", [hx_+.004, hy+.002, .018], [.006]*3, G)]
+    return [spl("leg_a", [(-.006, .205, .003, .0060), (.004, .105, .004, .0046), (-.004, .004, .003, .0042)], F), spl("leg_b", [(.016, .205, .003, .0060), (.040, .110, .004, .0046), (.026, .004, .003, .0042)], F), ball("toes", [.014, .004, .003], [.062, .010, .010], F),
+            *[feather(f"tail{j}", -.035, .215-.004*j, 190+16*j, .100-.008*j, .0125, F) for j in range(3)], spl("body", [(-.062, .205, .0, .016), (-.012, .222, .002, .036), (.044, .238, .002, .022)], C), *[feather(f"cover{j}", .020-.012*j, .236-.013*j, 186+5*j, .080, .0100, D, z=.026-.002*j) for j in range(3)],
+            spl("neck", neck, C), ball("head", [hx_, hy, .007], [.028, .024, .022], D), ball("crown", [hx_-.002 if not low else hx_+.008, hy+.011, .008], [.018, .010, .014], "#a8382a"), spl("beak", [(hx_+.004, hy-.002, .006, .0055), (*b, .005, .0026)], F)]
 def pine_fan(n, x, y, r, turn=0, P=GO):
     """A pad of pine needles: a fan on a flat foot, cut into needles."""
     return grp(n, [cyl("pad", [0, 0, 0], r, .016, P["C"], axis="z", round=.35), box("needles", [0, 0, .010], [.0042, r*.92, .012], P["G"], mode="sub", repeat=rad(18, r*.62, "z")), cyl("bud", [0, 0, .004], r*.20, .016, P["D"], axis="z", round=.5), bx("foot", -1, 1, -1, -r*.28, -1, 1, P["G"], mode="sub")], at=R([x, y, 0]), rotate=[0, 0, turn])
-def limb(n, pts, P=GO): return bands(n, [pts], .011, P["F"], m=None)
+def limb(n, pts, P=GO):
+    q = bands(n, [pts], .011, P["F"], m=None); q["children"][-1]["size"][:2] = [.42, 1.8]; q["children"][-1]["at"] = [0, .5, 0]; return q
+def cloud2(n, x, y, s, P, tail=True, th=.085):
+    """The lucky cloud in one flat group, lower: three round curls and a tail."""
+    cs_ = ((-.105, 0, .095, 1, -60), (.105, 0, .095, -1, 240), (0, .115, .088, 1, 200)); k = [cyl("boss", [a, b, 0], r, th, P["C"], axis="z", round=.35) for a, b, r, *_ in cs_]
+    k += [spl("curl", [(a+r*(1.02-.72*i/7)*cos(q+h*430*i/7), b+r*(1.02-.72*i/7)*sin(q+h*430*i/7), th/2+.004, r*.17*(1-.25*i/7)) for i in range(8)], P["G"], .004, mode="sub") for a, b, r, h, q in cs_]
+    if tail: k.append(spl("tail", [(.02, -.04, .0, .062), (-.05, -.13, .0, .048), (-.20, -.17, .0, .037), (-.34, -.12, .0, .014)], P["C"]))
+    return grp(n, k, at=R([x, y, 0]), size=s)
+BEHIND = lambda c: box("behind", [0, 0, -.044], [2, 3, .08], c, mode="sub")
 def rocks(P, pts):
     return [q for i, (x, y, a, b, t) in enumerate(pts) for q in (ball(f"rock{i}", [x, y, -.004], [a, b, .040], P["F"], rotate=[0, 0, t]), spl(f"crack{i}", [(x-a*.16, y+b*.40, .013, .0032), (x+a*.02, y+b*.12, .0165, .0036), (x-a*.05, y-b*.2, .0165, .0030)], P["G"], mode="sub"))]
 def ripple(P, x0, x1, y, m):
@@ -454,40 +462,71 @@ def screen_lacquer():
     P = GO; W, WL, BK, BKL = "#7a261b", "#96382a", "#211819", "#38292a"; w, H, t, th = .488, 1.92, .036, 16; hw = w/2; fw = .195
     Y = dict(low=(.175, .455), main=(.505, 1.525), top=(1.575, 1.835))
     def panel():
-        k = [grp("Leaf", [bx("board", -hw, hw, .10, H-.035, -t/2, t/2, W, .10), *[bx(f"field_{n}{s}", -fw, fw, a, b, *((t/2-.008, 1) if s > 0 else (-1, -t/2+.008)), BK, mode="sub") for n, (a, b) in Y.items() for s in (1, -1)]]),
-             *[grp(f"bead_{n}", [bx("o", -fw+.006, fw-.006, a+.006, b-.006, -t/2+.0035, t/2-.0035, WL), bx("i", -fw+.013, fw-.013, a+.013, b-.013, -1, 1, BK, mode="sub")]) for n, (a, b) in Y.items()]]
-        k += [bx("core", -fw-.01, fw+.01, .15, 1.86, -t/2+.0085, t/2-.0085, BK), bx("top_rail", -hw, hw, H-.045, H, -t/2-.007, t/2+.007, W, .35), bx("foot", hw-.050, hw, 0, .14, -t/2-.004, t/2+.004, W, .12, mirror="x"),
+        k = [grp("Leaf", [bx("board", -hw, hw, .10, H-.035, -t/2, t/2, W, .10), *[bx(f"field_{n}", -fw, fw, a, b, t/2-.008, 1, BK, mode="sub", mirror="z") for n, (a, b) in Y.items()]])]
+        k[0]["children"] += [bx(f"line_{n}", -fw-.011, fw+.011, a-.011, b+.011, -1, 1, "#4a130c", mode="seam", blend=.004) for n, (a, b) in Y.items()]
+        k += [bx("top_rail", -hw, hw, H-.045, H, -t/2-.007, t/2+.007, W, .35), bx("foot", hw-.050, hw, 0, .14, -t/2-.004, t/2+.004, W, .12, mirror="x"),
               grp("Apron", [bx("a", 0, hw-.03, .050, .13, -.010, .010, W), cyl("c0", [0, .030, 0], .062, 1, W, axis="z", mode="sub"), cyl("c1", [.108, .034, 0], .052, 1, W, axis="z", mode="sub", blend=.004), bx("c2", 0, .160, -.1, .060, -1, 1, W, mode="sub")], mirror="x")]
         return k
     zf = t/2-.009
     # the picture runs over the four main fields: (x, y) of each field from its lower middle
-    cl = lambda n, x, y, s, turn=0, tail=True: cloud(n, x, y, s, P, turn, tail=tail)
+    cl = lambda n, x, y, s, turn=0, tail=True: cloud2(n, x, y, s, P, tail)
     p1 = [*rocks(P, [(-.125, .060, .17, .15, 8), (.02, .035, .20, .085, -4), (.13, .030, .14, .070, 6)]), limb("trunk", [(-.115, .09, .040), (-.085, .25, .034), (-.120, .42, .030), (-.050, .58, .026), (.040, .70, .020), (.120, .79, .013), (.186, .815, .008)]), limb("branch", [(-.095, .47, .018), (.02, .475, .014), (.10, .52, .009), (.15, .515, .006)]), limb("branch2", [(-.045, .59, .018), (-.110, .70, .013), (-.145, .80, .008)]),
-          *[spl(f"bark{i}", [(x-.014, y-.014, .013, .003), (x+.002, y, .013, .0036), (x-.010, y+.018, .013, .003)], P["G"], mode="sub") for i, (x, y) in enumerate(((-.100, .16), (-.080, .25), (-.108, .36), (-.090, .50)))],
-          *[pine_fan(f"fan{i}", x, y, r, a) for i, (x, y, r, a) in enumerate(((-.135, .845, .056, 0), (-.060, .800, .050, -8), (.035, .775, .052, 6), (.075, .885, .055, 0), (.140, .845, .050, -6), (.115, .575, .054, 0), (.030, .535, .046, 6), (-.150, .620, .042, 10)))], grp("Crane", crane_stand(P, True), at=[.050, .068, .002], size=1.0)]
+          *[pine_fan(f"fan{i}", x, y, r, a) for i, (x, y, r, a) in enumerate(((-.135, .845, .056, 0), (-.060, .800, .050, -8), (.035, .775, .052, 6), (.075, .885, .055, 0), (.140, .845, .050, -6), (.115, .575, .054, 0), (.030, .535, .046, 6), (-.150, .620, .042, 10)))], grp("Crane", crane_stand(P, True), at=[.028, .068, .002], size=1.0)]
     p2 = [limb("branch", [(-.190, .835, .010), (-.12, .86, .009), (-.05, .84, .006)]), *[pine_fan(f"fan{i}", x, y, r, a) for i, (x, y, r, a) in enumerate(((-.130, .915, .052, 0), (-.045, .880, .050, -8)))],
           grp("Crane", crane_fly(P), at=[.005, .560, .002], rotate=[0, 0, 24], size=.92), cl("cloud0", .090, .270, .42), cl("cloud1", -.095, .165, .36, 0, False), *ripple(P, -.180, .180, .030, 5)]
-    p3 = [cyl("sun", [.075, .860, 0], .072, .018, P["D"], axis="z", round=.3), cyl("sun_ring", [.075, .860, .004], .056, 1, P["G"], axis="z", mode="seam", blend=.0035), cl("cloud0", -.060, .800, .46), cl("cloud1", .110, .420, .38, 0, False), grp("Crane", [grp("c", crane_fly(P), rotate=[0, 0, -20])], at=[-.015, .580, .002], size=.86), cl("cloud2", -.090, .245, .40), *ripple(P, -.180, .180, .030, 5)]
+    p3 = [cyl("sun", [.075, .860, 0], .072, .018, P["D"], axis="z", round=.3), cyl("sun_ring", [.075, .860, .004], .056, 1, P["G"], axis="z", mode="seam", blend=.0035), cl("cloud0", -.030, .800, .42), grp("Crane", [grp("c", crane_fly(P), rotate=[0, 0, -20])], at=[-.015, .580, .002], size=.86), cl("cloud2", -.045, .245, .38), *ripple(P, -.180, .180, .030, 5)]
     p4 = [*rocks(P, [(.110, .075, .19, .19, -8), (-.05, .035, .22, .085, 4)]), limb("trunk", [(.130, .12, .032), (.095, .26, .027), (.135, .41, .023), (.080, .55, .018), (-.010, .65, .012), (-.090, .67, .007)]), limb("branch", [(.110, .46, .013), (.150, .58, .010), (.150, .68, .006)]),
-          *[spl(f"bark{i}", [(x-.012, y-.012, .013, .003), (x+.002, y, .013, .0036), (x-.008, y+.016, .013, .003)], P["G"], mode="sub") for i, (x, y) in enumerate(((.110, .19), (.110, .30), (.124, .42)))],
-          *[pine_fan(f"fan{i}", x, y, r, a) for i, (x, y, r, a) in enumerate(((-.115, .710, .054, 4), (-.030, .705, .052, -4), (.045, .640, .046, 0), (.140, .735, .054, 0), (.070, .800, .052, 6)))], grp("Crane", crane_stand(P), at=[-.075, .066, .002], size=1.02), cl("cloud0", -.075, .895, .40)]
-    low = [fine("Low", [grp("q", [spl("frame", [(0, .098, .001, .0045), (.120, .098, .001, .0045), (.150, .070, .001, .0045), (.150, 0, .001, .0045)], P["C"]), spl("c0", [(.022, .0, .001, .0050), (.050, .040, .001, .0055), *[(x, y, .001, r) for x, y, z, r in spiral(.088, .034, .024, 130, 1.3, -1, .0055)]], P["D"]), ball("petal", [.0, .030, .001], [.026, .048, .014], P["C"]), ball("side", [.030, 0, .001], [.048, .022, .014], P["C"])], mirror="xy"), ball("heart", [0, 0, .003], [.022, .022, .016], P["D"])])]
+          *[pine_fan(f"fan{i}", x, y, r, a) for i, (x, y, r, a) in enumerate(((-.115, .710, .054, 4), (-.030, .705, .052, -4), (.045, .640, .046, 0), (.140, .735, .054, 0), (.070, .800, .052, 6)))], grp("Crane", crane_stand(P), at=[-.075, .066, .002], size=1.02), cl("cloud0", -.045, .895, .38)]
+    low = [fine("Low", [grp("q", [spl("frame", [(0, .098, .001, .0045), (.120, .098, .001, .0045), (.150, .070, .001, .0045), (.150, 0, .001, .0045)], P["C"]), spl("c0", [(.022, .0, .001, .0050), (.050, .040, .001, .0055), *[(x, y, .001, r) for x, y, z, r in spiral(.088, .034, .024, 130, 1.3, -1, .0055, k=6)]], P["D"]), ball("petal", [.0, .030, .001], [.026, .048, .014], P["C"]), ball("side", [.030, 0, .001], [.048, .022, .014], P["C"])], mirror="xy"), ball("heart", [0, 0, .003], [.022, .022, .016], P["D"])])]
     low[0]["children"][0]["children"][0]["curvature"] = .25
     G4 = []
     for i, pic in enumerate((p1, p2, p3, p4)):
-        up4 = [grp("Picture", [fine("f", pic)], at=[0, Y["main"][0]+.012, zf]), grp("Low_field", low, at=[0, sum(Y["low"])/2, zf]), grp("Top_field", [cloud("a", -.075, -.012, .56, P, 0), {**cloud("b", .085, .020, .46, P, 0, tail=False)}], at=[0, sum(Y["top"])/2, zf]),
-               grp("Back", [fine("m", [grp("ring", [cyl("o", [0, 0, 0], .118, .012, P["F"], axis="z", round=.3), cyl("i", [0, 0, 0], .104, 1, P["F"], axis="z", mode="sub")]), grp("q", [spl("c", [(.010, .078, .001, .005), (.044, .070, .001, .0065), *[(x, y, .001, r) for x, y, z, r in spiral(.046, .036, .024, 60, 1.25, -1, .0062)]], P["C"])], mirror="xy"), ball("h", [0, 0, 0], [.040, .040, .016], P["D"])])], at=[0, 1.05, -zf], rotate=[0, 180, 0])]
+        up4 = [grp("Picture", up([*pic, BEHIND(P["F"])], 4), at=[0, Y["main"][0]+.012, zf], size=.25), grp("Low_field", low, at=[0, sum(Y["low"])/2, zf]), grp("Top_field", [grp("pair", [cloud2("a", .092, -.004, .58, P, False)]+[spl("tail", [(.012, -.068, .006, .008), (.050, -.066, .008, .018), (.120, -.068, .008, .020), (.172, -.048, .006, .009)], P["C"])], mirror="x"), ball("pearl", [0, .020, .004], [.050, .050, .028], P["D"]), BEHIND(P["F"])], at=[0, sum(Y["top"])/2, zf]),
+               grp("Back", [fine("m", [grp("ring", [cyl("o", [0, 0, 0], .118, .012, P["F"], axis="z", round=.3), cyl("i", [0, 0, 0], .104, 1, P["F"], axis="z", mode="sub")]), grp("q", [spl("c", [(.010, .078, .001, .005), (.044, .070, .001, .0065), *[(x, y, .001, r) for x, y, z, r in spiral(.046, .036, .024, 60, 1.25, -1, .0062, k=6)]], P["C"])], mirror="xy"), ball("h", [0, 0, 0], [.040, .040, .016], P["D"])])], at=[0, 1.05, -zf], rotate=[0, 180, 0])]
         G4.append(up4)
     step = .5; Ls, lt, parts = [], {}, {}; xz = [(step*cos(th)*(i-2), step*sin(th)*(.5 if i % 2 else -.5)) for i in range(5)]
     for i in range(4):
         (x0, z0), (x1, z1) = xz[i], xz[i+1]; a = -math.degrees(math.atan2(z1-z0, x1-x0)); place = lambda k: [grp("Panel", k, at=R([(x0+x1)/2, 0, (z0+z1)/2]), rotate=R([0, a, 0]))]
         n = i+1; Ls += [L(f"Wood_{n}", place(panel()), .3), L(f"Gilt_{n}", place(G4[i]), .35, .9)]; lt.update({f"Wood_{n}": M("lumber", finish=["lacquered"]), f"Gilt_{n}": M("lumber", finish=["gilded", "carved"])})
         if i:
-            Ls.append(L(f"Brass_{n}", [grp("Hinges", [cyl("barrel", [0, 0, 0], .0125, .085, BR, round=.15, repeat=lin(1, 3, 1, 0, .72, 0)), cyl("line", [0, 0, 0], .0140, .010, BR_L, repeat=lin(1, 3, 1, 0, .72, 0), round=.3)], at=R([x0, 1.0, z0]))], .35, 1)); lt[f"Brass_{n}"] = M("brass")
+            Ls.append(L(f"Brass_{n}", [grp("Hinges", [cyl("barrel", [0, 0, 0], .0125, .085, BR, round=.15, repeat=lin(1, 3, 1, .1, .72, .1)), cyl("line", [0, 0, 0], .0140, .010, BR_L, repeat=lin(1, 3, 1, .1, .72, .1), round=.3)], at=R([x0, 1.0, z0]))], .35, 1)); lt[f"Brass_{n}"] = M("brass")
             parts[f"panel_{n}"] = part([f"Wood_{n}", f"Gilt_{n}", f"Brass_{n}"], "hinge", [x0, 0, z0], [0, 1, 0], **({"on": f"panel_{i}"} if i > 1 else {}))
     about = ("Four leaves of red lacquer, 1.92 m high, set in a zigzag of 16 degrees and joined by three brass hinge barrels each; one leaf drawn. Leaf: a board with a thick top rail and two feet, an apron with an ogee edge between them, three black fields sunk in front and back with a moulding let into each. Gold relief runs over the four tall fields: a bent pine on rocks with a feeding crane, "
              "two cranes in flight between clouds, a sun, waves along the foot, a second pine with a standing crane. Pine needles are cut into round pads, feathers laid one by one. Clouds in the top fields, mirrored scrolls below, a round medallion on each back. Every leaf after the first is a part hinged to the one before.")
     return about, tags("folding_screen", ["lacquer screen", "room divider", "chinese screen", "crane screen", "coromandel screen", "screen"], "ground", lt, parts=parts, setting=["palace", "home"], depicts="crane"), Ls
+
+# ================================================================ crescent-blade polearm
+ST, ST_L, ST_D = "#9aa0a6", "#c3c8cc", "#5f666c"
+def horned(n, pts, th, c): return fine(n, [spl("p", [(x, y, 0, r) for x, y, r in pts], c), box("flat", [pts[0][0], pts[0][1], 0], [.6, .6, th], c, mode="intersect")])
+@design("arms/guandao")
+def guandao():
+    A, B, T = (1.585, .040), (1.900, .135), (2.205, -.040)       # the edge: heel, belly, tip (y, x)
+    cy, cx, Rb = circle3(A, B, T); by, bx_, Ra = circle3((2.215, -.034), (2.045, .026), (1.850, -.040))
+    a = math.radians
+    disc = {"name": "disc", "brush": "lathe", "at": R([cx, cy, 0]), "rotate": [90, 0, 0], "profile": [R(p) for p in ((Rb-.060, -.0105), (Rb-.052, -.0092), (Rb-.001, -.0024), (Rb-.001, .0024), (Rb-.052, .0092), (Rb-.060, .0105))], "color": ST_L, "blend": 0}
+    blade = [disc, cyl("flat", [cx, cy, 0], Rb-.052, .1, ST, axis="z", mode="seam", blend=.0022), cyl("back", [bx_, by, 0], Ra, 1, ST_D, axis="z", mode="sub"), bx("behind", -3, -.036, 0, 1.852, -1, 1, ST_D, mode="sub"), bx("below", -3, 3, 0, 1.535, -1, 1, ST_D, mode="sub"), bx("point", -1, 1, 2.186, 3, -1, 1, ST_D, mode="sub"), bx("far", -3, -.0405, 1.8, 3, -1, 1, ST_D, mode="sub"),
+             horned("Spur", [(.004, 1.790, .034), (-.034, 1.800, .030), (-.072, 1.826, .021), (-.092, 1.868, .012), (-.090, 1.908, .002)], .018, ST), horned("Spur_low", [(.0, 1.710, .026), (-.036, 1.712, .018), (-.060, 1.732, .010), (-.064, 1.758, .002)], .018, ST),
+             cyl("ring_hole", [-.046, 1.812, 0], .0095, 1, ST_D, axis="z", mode="sub")]
+    # sunk line inside the edge and a sunk cloud scroll, both faces
+    ln = [(cx+(Rb-.066)*math.cos(t), cy+(Rb-.066)*math.sin(t), .0030) for t in np.linspace(math.asin((1.66-cy)/Rb), math.asin((2.10-cy)/Rb), 9)]
+    sc = [[(.010, 1.690, .0040), (.030, 1.735, .0042), *[(x, y, .0040) for x, y, *_ in spiral(.020, 1.775, .021, -10, 1.25, 1, 1, k=8)]], [(.036, 1.785, .0030), (.050, 1.835, .0042), *[(x, y, .0040) for x, y, *_ in spiral(.030, 1.885, .023, -20, 1.25, 1, 1, k=8)]]]
+    blade.append({**fine("Engraving", [spl(f"cut{i}", [(x, y, .0118 if i else .0112, r) for x, y, r in p], ST_D, mirror="z") for i, p in enumerate([ln, *sc])]), "mode": "sub"})
+    # dragon head: jaws round the heel of the blade, back of the head to the back of the blade
+    P = dict(C=BR, G=BR_D, D=BR_L, E="#e2c373", F=BR_D)
+    hd = [q for q in dhead(P, whisker=False) if not q["name"].startswith(("tongue", "molar", "incisor", "beard3"))]
+    for q in hd:
+        if q["name"] in ("horn", "tine", "tine_front"): q["points"][-1][3] = .020
+    brass = [grp("Head", [grp("h", hd, rotate=[0, 90, 0])], at=[-.010, 1.515, 0], rotate=[0, 0, 90], size=.205)]
+    brass += [lathe("socket", [0, 1.40, 0], [R(p) for p in ((.026, -.105), (.030, -.098), (.030, -.080), (.0265, -.074), (.0265, -.030), (.033, -.022), (.036, -.008), (.033, .006), (.034, .040), (.044, .075), (.046, .105))], BR), *[cyl(f"collar{i}", [0, y, 0], r, .012, BR_L, round=.45) for i, (y, r) in enumerate(((1.302, .0335), (1.350, .0315), (1.394, .041)))],
+              lathe("guard", [0, 1.425, 0], [(.030, -.014), (.060, -.008), (.066, 0), (.060, .008), (.030, .014)], BR), grp("petals", [ball("petal", [0, 0, 0], [.030, .012, .024], BR_L)], at=[0, 1.425, 0], repeat=rad(10, .062))]
+    brass += [lathe("butt", [0, 0, 0], [R(p) for p in ((.002, 0), (.012, .018), (.021, .050), (.027, .078), (.024, .100), (.028, .112), (.033, .122), (.033, .140), (.0275, .150), (.0275, .232), (.031, .238), (.031, .252), (.026, .258))], BR), *[cyl(f"butt_ring{i}", [0, y, 0], .0305, .010, BR_L, round=.45) for i, y in enumerate((.170, .190, .210))]]
+    shaft = [cyl("shaft", [0, .78, 0], .0225, 1.10, "#6e2d1e"), *[cyl(f"band{i}", [0, y, 0], .0238, .012, "#3d1b10", round=.3) for i, y in enumerate((.300, .322, 1.232, 1.254))]]
+    # cord grip: one tilted turn, repeated
+    cord = [grp("wrap", [cyl("turn", [0, 0, 0], .0262, .0155, RED, round=.7, rotate=[0, 0, 9])], at=[0, .80, 0], repeat=lin(1, 15, 1, 0, .0172, 0)), cyl("core", [0, .80, 0], .0238, .262, RED_D), *[cyl(f"end{i}", [0, y, 0], .0280, .014, RED_D, round=.5) for i, y in enumerate((.665, .935))]]
+    about = ("Mass: a straight round shaft with a broad crescent blade. Blade: a disc turned with a bevelled rim gives the whole curved edge; its back is cut by a second circle, a hooked spur with a hole and a lower prong stand out behind. Sunk line and two cloud scrolls on both faces. "
+             "A brass dragon head in profile holds the heel of the blade between its jaws, horns and mane swept down along the socket; flat lobed guard, collars, a pointed butt. Cord grip from one tilted turn, repeated. Stands on its butt, broad face to the front, edge to the right.")
+    return about, tags("polearm", ["guandao", "glaive", "dragon blade", "chinese halberd", "crescent blade", "reclining moon blade"], "held", {"Steel": M("steel", finish=["polished"]), "Brass": M("brass", hollow=True), "Wood": M("lumber", finish=["lacquered"]), "Cord": M("rope")}, style=["military", "ornate"], setting=["battlefield", "palace"]), \
+        [L("Steel", blade, .28, 1), L("Brass", brass, .35, 1), L("Wood", shaft, .35), L("Cord", cord, .8)]
 
 # ================================================================ writing
 def main(args):

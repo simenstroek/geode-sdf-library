@@ -129,6 +129,87 @@ def gate_fort():
     return about, tags("gate", ["fort gate", "castle gate", "gatehouse", "spiked door gate", "red fort gate", "city gate"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), **LW, **LM}, setting=["fortress", "palace"], sockets=walls(6.5), parts=parts), \
         [L("Stone", sh, .85), L("Wood_door_l", wl, .65), L("Metal_door_l", ml, .5, 1), L("Wood_door_r", wr, .65), L("Metal_door_r", mr, .5, 1)]
 
+def hood(n, y, hx, hz, out, drop, t, c, cl, cz=0.):
+    """Four sided sloping stone eave with a lip; y is its lower edge."""
+    ax, az = hx+out, hz+out
+    return grp(n, [box("slope", [0, r4(y+drop/2), 0], R([2*ax, drop, 2*az]), c, cone=r4(out/max(ax, az))), bx("lip", -ax-.03, ax+.03, y-t, y+.015, -az-.03, az+.03, cl), bx("under", -hx-out*.55, hx+out*.55, y-t-1, y-t*.35, -az+out*.45, az-out*.45, c, mode="sub")], at=R([0, 0, cz]))
+def lintel(n, w, y0, y1, a, sp, rise, d, c, cl, lobes=2, rim=.045):
+    """Slab with a cusped arch, facing z: w wide, from y0 up to y1; the arch springs at sp."""
+    k = [bx("slab", -w/2, w/2, y0, y1, -d/2, d/2, c), cusped("cut", a, sp, rise, y0-.5, lobes, d+1, c, mode="sub")]
+    return grp(n, k+[grp("rim", [cusped("o", a+rim, sp, rise+rim*1.3, y0-.5, lobes, d+.05, cl), cusped("i", a, sp, rise, y0-.6, lobes, d+1, cl, mode="sub"), bx("cl", -w/2, w/2, y0, y1, -1, 1, cl, mode="intersect")])])
+def kiosk(y, hw, hc, C, D, E, J, base=.35, rib=0):
+    """Square domed kiosk standing on y: hw half width to the column axes, hc column height. Returns (stone, brass)."""
+    f = y+base; t = f+hc; b = hw+.20
+    q = [post_col("c", hw, f-.01, t, hw, .095, C, E)]
+    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
+          bx("pier", hw-.12, hw+.12, t-.05, t+.28, hw-.12, hw+.12, E)]
+    sh = [bx("base0", -b-.06, b+.06, y, y+.08, -b-.06, b+.06, D), bx("base1", -b, b, y+.07, f-.07, -b, b, C), bx("base2", -b-.07, b+.07, f-.08, f, -b-.07, b+.07, E), grp("bays", q, mirror="xz"),
+          bx("roof", -hw-.16, hw+.16, t+.24, t+.38, -hw-.16, hw+.16, E), hood("eave", t+.30, hw+.12, hw+.12, .44, .22, .06, C, E), octa("drum", t+.50, t+.74, hw+.13, C), octa("drum1", t+.72, t+.80, hw+.19, E)]
+    R0, y0 = hw+.05, t+.78; H = R0*1.12
+    pr = [(.90, 0), (.97, .10), (1.0, .22), (.98, .36), (.91, .50), (.79, .64), (.62, .78), (.42, .90), (.20, .975)]
+    sh += [turned("dome", [(0, y0-.02)]+[(R0*r, y0+H*v) for r, v in pr]+[(0, y0+H)], C), turned("dome_foot", [(0, y0-.02), (R0*.98, y0-.01), (R0*1.03, y0+.03), (R0*.98, y0+.08), (0, y0+.081)], E),
+           grp("leaves", [ball("lf", [0, y0+.13, 0], [.12, .19, .05], E, repeat=rad(24, r4(R0*.965)))]),
+           lotus_cap("cap", y0+H*.93, R0*.46, .15, 12, E, C)]
+    k = y0+H+.10
+    br = [turned("kalash", [(0, k-.06), (.06, k-.05), (.05, k+.02), (.115, k+.09), (.12, k+.14), (.05, k+.22), (.045, k+.25), (.085, k+.30), (.04, k+.37), (.03, k+.45), (.012, k+.62), (0, k+.63)], "#b98f3c")]
+    return sh, br
+def gate_chhatris():
+    C, D, E, J = RED, RED_D, RED_L, RED_J; BF, BFD = BUFF, BUFF_D
+    H, F, B = 4.2, 1.5, -1.5; h = .46; ya = .6; yt = ya+14*h                 # 7.04
+    a, sp, rise = 1.85, 3.05, 2.15; zf = F-.16
+    # wings: fort wall height, buff panels, a doorway
+    wing = [masonry("w", 3.9, 6.0, .6, h, 8, -.5, .5, .70, RT, J, 8, 4, sides=False),
+            bx("s0", 3.9, 6.0, 0, .22, -.64, .66, D), bx("s1", 3.9, 6.0, .22, .42, -.57, .59, C), bx("s2", 3.9, 6.0, .42, .62, -.52, .54, D), bx("up", 3.9, 6.0, 4.28, 5.0, -.5, .5, C)]
+    xw = 5.08
+    wing += [grp("wing_cuts", [bx("panel", xw-.62, xw+.62, 2.82, 4.14, .47, .7, BF), bx("panel_b", xw-.62, xw+.62, 2.82, 4.14, -.7, -.47, BF), pointed("door", .46, 1.72, .60, -.1, 3, D, x=xw), pointed("rec", .60, 1.72, .78, -.1, .4, D, x=xw, z=.62)], mode="sub"),
+             grp("door_rim", [pointed("o", .70, 1.72, .90, 0, .1, E, x=xw, z=.50), pointed("i", .60, 1.72, .78, -.1, 1, E, x=xw, z=.50, mode="sub"), bx("i2", xw-.60, xw+.60, -.2, .3, 0, 2, E, mode="sub")]),
+             grp("pframe", [bx("o", xw-.70, xw+.70, 2.74, 4.20, .40, .54, E), bx("i", xw-.62, xw+.62, 2.82, 4.12, 0, 1, E, mode="sub")]),
+             bx("b0", 3.9, 6.0, 4.24, 4.34, -.55, .55, E), bx("b1", 3.9, 6.0, 4.96, 5.06, -.55, .58, E), bx("par", 3.9, 6.0, 5.0, 5.32, .14, .5, C), bx("curb", 3.9, 6.0, 5.0, 5.2, -.5, -.36, D),
+             row("mer", merlon(.42, .72, .36, C, D, J), 4, .45, [5.10+.225*0+.005, 5.28, .32])]
+    win = [cusped("sink", .34, 3.42, .42, 2.98, 3, .4, BFD, x=xw, z=.52), ]
+    wing += [grp("wn", win, mode="sub"), grp("wn_rim", [cusped("o", .41, 3.42, .50, 2.92, 3, .08, BUFF_L, x=xw, z=.48), cusped("i", .34, 3.42, .42, 2.98, 3, 1, BUFF_L, x=xw, z=.48, mode="sub")]),
+             grp("jali", [box("d1", R([xw, 3.42, .40]), [2.2, .05, .05], BUFF_L, rotate=[0, 0, 45], repeat=lin(1, 7, 1, 0, .165, 0)), box("d2", R([xw, 3.42, .40]), [2.2, .05, .05], BUFF_L, rotate=[0, 0, -45], repeat=lin(1, 7, 1, 0, .165, 0)), cusped("cl", .36, 3.42, .44, 2.96, 3, 2, BUFF_L, x=xw, mode="intersect")])]
+    sh = [grp("Wings", wing, mirror="x")]
+    # tower
+    cuts = [bx("field", -2.42, 2.42, -1, 5.90, zf, F+1, C), pointed("o1", a+.30, sp+.03, rise+.36, -1, .6, C, z=zf+.02), cusped("o2", 1.60, sp, 1.88, -1, 4, .9, C, z=F-.75), pointed("o3", a+.10, sp, rise+.12, -1, 4.0, C, z=F-.80-2.0),
+            bx("fieldb", -2.42, 2.42, -1, 5.90, B-1, B+.10, C), grp("m", [bx("low", 2.86, 3.74, 1.25, 2.92, F-.05, F+1, BF), cusped("low_n", .30, 2.10, .36, 1.40, 2, .5, BFD, x=3.30, z=F-.05), pointed("jdoor", .36, 4.50, .46, 3.72, .9, DARK, x=3.30, z=F),
+                 bx("lowb", 2.86, 3.74, 1.25, 2.92, B-1, B+.05, BF), bx("upb", 2.86, 3.74, 3.70, 5.20, B-1, B+.05, BF), cusped("upb_n", .30, 4.40, .36, 3.88, 2, .5, BFD, x=3.30, z=B+.05), grp("wd", [grp("t", [pointed("d", .42, 6.0, .54, 5.06, .7, DARK)], at=[H, 0, 0], rotate=[0, 90, 0])])], mirror="x"),
+            grp("pan", [box("p", [0, 6.42, F], [.40, .30, .12], D, repeat=lin(11, 1, 1, .72, 0, 0)), box("q", [0, 6.42, B], [.40, .30, .12], D, repeat=lin(11, 1, 1, .72, 0, 0))])]
+    sh.append(grp("Tower", [masonry("walls", -H, H, ya, h, 14, B, F, .70, RT, J, 4, 9, top=12), bx("foot", -H, H, 0, ya+.01, B, F, D), grp("Cuts", cuts, mode="sub")]))
+    sh += [grp("rim1", [pointed("o", a+.42, sp+.03, rise+.51, 0, .14, E, z=zf), pointed("i", a+.30, sp+.03, rise+.36, -1, 1, E, z=zf, mode="sub")]),
+           grp("rim2", [cusped("o", 1.68, sp, 1.98, 0, 4, .10, E, z=zf-.26), cusped("i", 1.60, sp, 1.88, -1, 4, 1, E, z=zf-.26, mode="sub"), pointed("cl", a+.30, sp+.03, rise+.36, -1, 1, E, z=zf-.26, mode="intersect")]),
+           grp("rimb", [pointed("o", a+.24, sp, rise+.29, 0, .10, E, z=B+.10), pointed("i", a+.10, sp, rise+.12, -1, 1, E, z=B+.10, mode="sub")]),
+           grp("frames", [bx("o", -2.62, 2.62, 0, 6.08, B-.07, F+.08, E), bx("i", -2.42, 2.42, -1, 5.90, -3, 3, E, mode="sub")])]
+    # engaged shafts beside the opening
+    sh.append(grp("shafts", [grp("s", [turned("t", [(0, .9), (.13, .901), (.13, 1.0), (.09, 1.06), (.105, 1.2), (.085, 2.62), (.12, 2.68), (.085, 2.74), (.14, 2.94), (.14, 3.02), (0, 3.021)], E), sq("b", 0, .92, .15, C), sq("c", 3.0, 3.12, .16, C)], at=R([a+.10, 0, zf-.16]))], mirror="x"))
+    def plinth(x0, x1, z0, z1): return [bx("p0", x0-.15, x1+.15, 0, .22, z0-.15, z1+.15, D), bx("p1", x0-.10, x1+.10, .22, .72, z0-.10, z1+.10, C), bx("p2", x0-.14, x1+.14, .72, .82, z0-.14, z1+.14, E), bx("p3", x0-.06, x1+.06, .82, .92, z0-.06, z1+.06, D)]
+    sh.append(grp("bases", plinth(2.72, H, B, F)+[bx("sunk", 2.86, 3.98, .32, .62, F+.07, F+1, D, mode="sub"), bx("sunkb", 2.86, 3.98, .32, .62, B-1, B-.07, D, mode="sub")], mirror="x"))
+    def band(n, y0, y1, g, c): return bx(n, -H-g, H+g, y0, y1, B-g, F+g, c)
+    sh += [band("s0", 6.10, 6.18, .06, E), band("s1", 6.66, 6.74, .06, E), band("c0", 6.96, 7.08, .10, C),
+           grp("corbels", [box("f", [0, 6.92, 0], [.13, .22, 2*(F+.34)], D, repeat=lin(17, 1, 1, .53, 0, 0)), box("s", [0, 6.92, 0], [2*(H+.34), .22, .13], D, repeat=lin(1, 1, 6, 0, 0, .53)), box("f2", [0, 6.82, 0], [.10, .16, 2*(F+.20)], E, repeat=lin(17, 1, 1, .53, 0, 0)), box("s2", [0, 6.82, 0], [2*(H+.20), .16, .10], E, repeat=lin(1, 1, 6, 0, 0, .53))]),
+           hood("eave", 7.02, H, F, .62, .26, .07, C, E), bx("roof", -H-.05, H+.05, 7.1, 7.42, B-.05, F+.05, C)]
+    # merlons between the kiosks, a curb round the rest
+    sh += [grp("curb", [bx("o", -H, H, 7.38, 7.62, B, F, C), bx("i", -H+.30, H-.30, 7.44, 8, B+.30, F-.30, D, mode="sub")]), grp("mer", [row("f", merlon(.54, .80, .28, C, D, J), 3, .60, [.90, 7.58, F-.15])], mirror="xz")]
+    ks, kb = kiosk(7.40, .84, 1.62, C, D, E, J); sh.append(grp("Kiosks", [grp("k", ks, at=[3.17, 0, .17])], mirror="x"))
+    # window balconies on the flanks
+    y = 3.62
+    jb = [bx("c0", -.30, .30, y-.62, y-.44, -.1, .22, D, .1), bx("c1", -.42, .42, y-.46, y-.28, -.1, .42, C, .1), bx("c2", -.54, .54, y-.30, y-.12, -.1, .60, D, .1), bx("fl", -.64, .64, y-.13, y, -.1, .72, E),
+          grp("bud", [bud("b", 0, .07, .20, E)], at=[0, y-.60, .10], rotate=[180, 0, 0]), grp("cols", [post_col("f", .50, y, y+1.12, .58, .052, C, E), post_col("w", .50, y, y+1.12, .06, .052, C, E)], mirror="x"),
+          grp("par", [bx("o", -.54, .54, y, y+.42, 0, .62, C), bx("i", -.44, .44, y-.01, y+.6, -.2, .53, D, mode="sub"), box("h", [0, y+.21, .60], [.13, .20, .06], D, mode="sub", repeat=lin(5, 1, 1, .19, 0, 0)), box("hs", [.54, y+.21, .30], [.06, .20, .13], D, mode="sub", repeat=lin(1, 1, 3, 0, 0, .17))]), bx("rail", -.58, .58, y+.40, y+.47, 0, .66, E),
+          grp("rin", [bx("i", -.42, .42, y+.3, y+.6, -.2, .51, D)], mode="sub"),
+          seg("arch", [lintel("l", 1.0, y+.80, y+1.34, .34, y+.82, .38, .10, C, E, 2, .03)], [0, 0, .58]), grp("sides", [seg("t", [lintel("l", .52, y+.92, y+1.34, .17, y+.96, .24, .10, C, E, 1, .03)], [.50, 0, .32], 90)], mirror="x"),
+          bx("top", -.60, .60, y+1.30, y+1.40, -.1, .68, E), grp("roof", [hood("eave", y+1.38, .58, .66, .22, .13, .04, C, E), bx("back", -3, 3, 0, 9, -3, -.05, C, mode="sub")]),
+          grp("vault", [ball("v", [0, y+1.46, .0], [1.16, .86, 1.24], C), box("ribs", [0, y+1.5, 0], [.03, 1.4, 2], E, mode="seam", blend=.012, repeat=lin(7, 1, 1, .15, 0, 0)), bx("cl", -1, 1, y+1.44, 9, -.05, 2, C, mode="intersect")]), grp("fin", [bud("f", y+1.84, .075, .30, E)], at=[0, 0, .24])]
+    sh.append(grp("Balconies", [grp("j", jb, at=R([3.30, 0, F]))], mirror="x"))
+    # marble: line inlay round the frame, stars in the spandrels, line on the frieze
+    def star(n, x, y, r, z): return grp(n, [box("a", [0, 0, 0], R([r*1.42, r*1.42, .05]), MAR), box("b", [0, 0, 0], R([r*1.42, r*1.42, .05]), MAR, rotate=[0, 0, 45]), cyl("hole", [0, 0, 0], r4(r*.52), 1, MAR, axis="z", mode="sub"), cyl("eye", [0, 0, 0], r4(r*.30), .06, MAR, axis="z")], at=R([x, y, z]))
+    mar = [grp("line", [bx("o", -2.56, 2.56, 0.02, 6.02, F+.05, F+.095, MAR), bx("i", -2.49, 2.49, -1, 5.95, 0, 3, MAR, mode="sub")]), grp("stars", [star("s", 1.88, 5.18, .30, zf+.01), star("t", 1.88, 5.18, .30, B+.09)], mirror="x"),
+           grp("arch_line", [pointed("o", a+.52, sp+.03, rise+.63, .02, .06, MAR, z=zf+.005), pointed("i", a+.46, sp+.03, rise+.56, -1, 1, MAR, z=zf, mode="sub")]),
+           box("dia", [0, 6.42, F-.045], [.15, .15, .06], MAR, repeat=lin(11, 1, 1, .72, 0, 0)), box("dib", [0, 6.42, B+.045], [.15, .15, .06], MAR, repeat=lin(11, 1, 1, .72, 0, 0))]
+    about = ("Mass: a red sandstone gate block 8.4 m wide, 3 m deep and 7.4 m high between two wings 1 m thick with the profile of the 6 m fort wall, 12 m from end to end and 11.6 m to the finials. Cut: a sunk front field, a pointed arch with a cusped inner arch and an open passage, buff panels with cusped niches, a small doorway and a pierced window in each wing. Repeats: corbels, frieze panels, merlons, joints as seams. Added: two hanging window balconies with bowed roofs, a deep sloping eave on corbels, two open domed kiosks on four columns with brass finials, white marble line inlay and stars. Mirror symmetric in x. Wall sockets at x +-6.")
+    return about, tags("gate", ["palace gate", "city gate", "archway", "rajput gate", "chhatri gate", "gateway"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), "Marble": M("marble"), "Brass": M("brass", hollow=True)}, setting=["palace", "town", "fortress"], sockets=walls(6.0)), \
+        [L("Stone", sh, .85), L("Marble", mar, .4), L("Brass", [grp("k", [grp("t", kb, at=[3.17, 0, .17])], mirror="x")], .25, 1)]
+
 # ================================================================
 IA = "indian/architecture/"
 TYPES = {"gate_fort": IA+"gates", "gate_chhatris": IA+"gates", "palace_pavilion": IA+"buildings", "haveli": IA+"buildings", "stepwell_corner": IA+"town", "ghat_pavilion": IA+"town", "rath_chariot": "indian/props/vehicles"}
