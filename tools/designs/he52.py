@@ -399,6 +399,46 @@ def stepwell_corner():
     tg = tags("stepwell", ["stepwell corner", "baori", "vav", "stepped tank", "terraced well", "step well"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True)}, setting=["town", "temple", "village"], sockets={"pool": {"for": "water", "at": R([(a+b)/2-1.5, .42, (a+b)/2-1.5]), "size": r4(b-a)}})
     return about, tg, [L("Stone", [grp("Corner", sh+floor, at=[-1.5, 0, -1.5])], .8)]
 
+def ghat_pavilion():
+    from sh34 import SS, SS_L, SS_D, SS_J
+    T = [SS, "#bc9a75", "#cfae88"]; C, E, D = "#c9a783", "#dbbe99", "#a58664"; W, X, F, rise, run, n = 4.0, 2.6, .90, .26, .38, 12; top = n*rise
+    sh = []
+    for k in range(n):                                       # the ghat's own steps, seen on both sides of the platform
+        z1 = 2.6-run*k
+        sh += [bx(f"s{k}", -W, W, rise*k, rise*(k+1), -2.6, z1, T[k % 3]), bx(f"nose{k}", -W, W, rise*(k+1)-.07, rise*(k+1)+.012, z1-.10, z1+.05, SS_L)]
+    sh.append(grp("joints", [box("j", [3.32, 1.6, 0], [.022, 4.0, 6], SS_J, mirror="x")], mode="seam", blend=.022))
+    # platform of ashlar
+    pl = [bx("p", -X, X, 0, top-.16, -2.6, F, SS)]; sm = dict(mode="seam", blend=.018)
+    pl += [bx(f"tone{i}", x0, x1, .1+.52*r, .1+.52*(r+1), F-.2, F+.006, c, mirror="x") for i, (r, x0, x1, c) in enumerate(((0, 1.3, 2.17, T[1]), (2, 2.17, 2.6, T[2]), (4, 1.3, 2.17, T[2]), (3, 1.73, 2.6, T[1])))]
+    pl += [box("beds", [0, 1.40, 0], [12, .006, 12], SS_J, repeat=lin(1, 6, 1, 0, .52, 0), **sm), box("ha", [0, 1.40, 0], [.006, .52, 12], SS_J, repeat=lin(7, 3, 1, .867, 1.04, 0), **sm), box("hb", [0, 1.40, 0], [.006, .52, 12], SS_J, repeat=lin(6, 2, 1, .867, 1.04, 0), **sm), box("hs", [0, 1.40, -.85], [12, .52, .006], SS_J, repeat=lin(1, 3, 4, 0, 1.04, .867), **sm)]
+    pl.append(grp("shrines", [cusped("n", .30, 2.10, .38, 1.52, 2, .56, SS_J, x=1.80, z=F)], mode="sub", mirror="x"))
+    sh += [grp("Platform", pl), bx("plat_foot", -X-.08, X+.08, 0, .16, -2.6, F+.10, SS_D), bx("plat_lip", -X-.09, X+.09, top-.17, top+.012, -2.6, F+.10, SS_L), bx("plat_under", -X-.04, X+.04, top-.27, top-.16, -2.6, F+.05, SS_D),
+           grp("shrine_frames", [grp("f", [cusped("o", .39, 2.10, .49, 1.45, 2, .12, SS_L, x=1.80, z=F), cusped("i", .30, 2.10, .38, 1.52, 2, 1, SS_L, x=1.80, z=F, mode="sub")]), bx("sill", 1.32, 2.28, 1.36, 1.47, F-.1, F+.16, SS_L)], mirror="x")]
+    # middle flight standing out into the river
+    fl = []
+    for k in range(n-1):
+        z1 = F+run*(n-1-k); fl += [bx(f"m{k}", -1.0, 1.0, rise*k, rise*(k+1), F-.1, z1, T[(k+1) % 3]), bx(f"mn{k}", -1.0, 1.0, rise*(k+1)-.07, rise*(k+1)+.012, z1-.10, z1+.05, SS_L)]
+    zp = F+run*(n-1)-.55
+    pier = [sq("a", 0, .20, .30, SS_D, 0), sq("b", .19, 1.02, .24, SS, 0), sq("c", 1.0, 1.10, .30, SS_L, 0), octa("d", 1.09, 1.20, .22, SS), turned("bud", [(0, 1.19), (.14, 1.195), (.13, 1.22), (.205, 1.30), (.215, 1.38), (.16, 1.50), (.07, 1.58), (.04, 1.64), (.055, 1.68), (0, 1.73)], SS_L)]
+    sh += [*fl, grp("piers", [grp("p", pier, at=R([1.23, 0, zp]))], mirror="x")]
+    # pavilion: 4 x 2 columns
+    f = top+.30; hc = 2.42; t = f+hc; x0, zf, zb = 2.05, .40, -2.10; zc = (zf+zb)/2; hz = (zf-zb)/2; px = 2*x0/3; u = .90
+    q = [post_col("c0", x0, f-.01, t, hz, .14, C, E), post_col("c1", px/2, f-.01, t, hz, .14, C, E),
+         seg("a0", [lintel("l", px+.01, t-.02, t+u, px/2-.21, t+.02, .60, .17, C, E, 3)], [0, 0, hz]), seg("a1", [lintel("l", px+.01, t-.02, t+u, px/2-.21, t+.02, .60, .17, C, E, 3)], [px, 0, hz]),
+         seg("s", [lintel("l", 2*hz+.01, t-.38, t+u, .86, t-.35, .93, .17, C, E, 4)], [x0, 0, 0], 90),
+         bx("corner", x0-.14, x0+.14, t-.02, t+u, hz-.14, hz+.14, E), bx("strip", px/2-.09, px/2+.09, t-.02, t+u, hz, hz+.13, E)]
+    q += [grp(f"br{i}", [bx("a", -.06, .06, t+u-.24, t+u, 0, .32, C), bx("b", -.05, .05, t+u-.10, t+u+.04, 0, .56, E)], at=R([x, 0, hz])) for i, x in enumerate((px/2, x0-.03))]+[grp("brs", [bx("a", 0, .32, t+u-.24, t+u, -.06, .06, C), bx("b", 0, .56, t+u-.10, t+u+.04, -.05, .05, E)], at=R([x0, 0, hz-.03]))]
+    y = t+u
+    pav = [bx("base0", -x0-.32, x0+.32, top, top+.09, -hz-.32, hz+.32, D), bx("base1", -x0-.26, x0+.26, top+.08, f-.07, -hz-.26, hz+.26, C), bx("base2", -x0-.33, x0+.33, f-.08, f, -hz-.33, hz+.33, E), grp("bays", q, mirror="xz"),
+           bx("beam", -x0-.17, x0+.17, y-.03, y+.12, -hz-.17, hz+.17, E),
+           grp("eave", [hood("h", y+.02, x0+.10, hz+.10, .78, .32, .07, "#c99f7c", E), box("j", [0, y, 0], [.004, 2, 12], SS_J, repeat=lin(7, 1, 1, .85, 0, 0), **sm), box("jz", [0, y, 0], [12, 2, .004], SS_J, repeat=lin(1, 1, 5, 0, 0, .85), **sm)]),
+           grp("attic", [bx("o", -x0-.10, x0+.10, y+.28, y+.76, -hz-.10, hz+.10, C), bx("i", -x0+.12, x0-.12, y+.48, y+2, -hz+.12, hz-.12, D, mode="sub"),
+                         grp("pn", [box("f", [0, y+.57, hz+.10], [.44, .20, .06], D, repeat=lin(7, 1, 1, .58, 0, 0), mirror="z"), box("s", [x0+.10, y+.57, 0], [.06, .20, .44], D, repeat=lin(1, 1, 4, 0, 0, .58), mirror="x")], mode="sub")]),
+           grp("coping", [bx("o", -x0-.18, x0+.18, y+.75, y+.86, -hz-.18, hz+.18, E), bx("i", -x0+.08, x0-.08, y, y+2, -hz+.08, hz-.08, E, mode="sub")]), bx("att_foot", -x0-.16, x0+.16, y+.30, y+.40, -hz-.16, hz+.16, E)]
+    sh.append(grp("Pavilion", pav, at=R([0, 0, zc])))
+    about = ("Mass: an 8 m stretch of the river steps (the ghat's own twelve steps, rise .26, run .38, top at 3.12 m, back flat at z -2.6) with an ashlar platform standing out over them in the middle, and from it a flight of eleven more steps down into the river. On the platform an open flat-roofed pavilion of 4 x 2 columns with cusped arches, a sloping stone eave on brackets and a low panelled attic. Cut: two small shrine niches in the platform. Added: two bud piers at the foot of the flight. The sides are flat at x +-4: the ghat steps go on there with their origin at x +-6.5. Mirror symmetric in x.")
+    return about, tags("pavilion", ["ghat pavilion", "bathing pavilion", "river steps", "ghat", "riverside shelter", "bathing ghat"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True)}, setting=["town", "temple", "village"]), [L("Stone", sh, .85)]
+
 # ================================================================
 IA = "indian/architecture/"
 TYPES = {"gate_fort": IA+"gates", "gate_chhatris": IA+"gates", "palace_pavilion": IA+"buildings", "haveli": IA+"buildings", "stepwell_corner": IA+"town", "ghat_pavilion": IA+"town", "rath_chariot": "indian/props/vehicles"}

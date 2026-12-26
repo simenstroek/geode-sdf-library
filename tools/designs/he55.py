@@ -243,8 +243,8 @@ def armlet(n, at, rot_, R_, r, style, gap=34):
 def cup_hoard_gold():
     # ---- the pot on its side: it lies on belly and lip, mouth to the front right
     y_ = math.radians(41); t_ = math.radians(16); d = np.array([math.cos(t_)*math.cos(y_), -math.sin(t_), math.cos(t_)*math.sin(y_)]); C = np.array([-14., 16.3, -11.])
-    out = [(6.8, -16.2), (8.2, -15.9), (11.6, -12.6), (14.8, -7.6), (16.4, -1.8), (16.2, 3.0), (14.2, 8.2), (11.2, 11.6), (10.0, 13.6), (10.4, 15.2), (12.0, 16.7), (12.4, 17.5)]
-    inn = [(6.0, -14.6), (10.6, -11.6), (13.7, -7.0), (15.2, -1.6), (15.0, 3.0), (13.0, 7.8), (10.0, 11.0), (8.6, 13.6), (8.9, 15.4), (10.1, 17.2), (10.6, 18.2)]
+    out = [(6.8, -16.2), (8.2, -15.9), (11.6, -12.6), (14.8, -7.6), (16.4, -1.8), (16.2, 3.0), (14.2, 8.2), (11.2, 11.6), (10.0, 13.6), (10.4, 15.2), (12.0, 16.7), (12.4, 17.5), (11.6, 18.0), (0, 18.3)]
+    inn = [(6.0, -14.6), (10.6, -11.6), (13.7, -7.0), (15.2, -1.6), (15.0, 3.0), (13.0, 7.8), (10.0, 11.0), (8.6, 13.6), (8.9, 15.4), (10.2, 17.2), (11.6, 21)]
     pot = [turn("jar", out, POT), cyl("cordon1", [0, 11.3, 0], 12.1, .9, POTL, round=.6), cyl("cordon2", [0, 7.4, 0], 15.1, .9, POTL, round=.6), cyl("foot", [0, -16.2, 0], 7.3, 1.1, POT, round=.4), turn("bore", inn, POTD, mode="sub"),
            cyl("line", [0, 1.0, 0], 20, .5, POTD, mode="seam", blend=.28), grp("combed", [box("stroke", [0, 0, 0], [.55, 6.2, 2.2], POTD, rotate=[0, 0, 32], round=.5)], at=[0, 4.3, 0], repeat=rad(13, 16.4), mode="sub"),
            grp("combed2", [box("stroke", [0, 0, 0], [.55, 6.2, 2.2], POTD, rotate=[0, 0, -32], round=.5)], at=[0, 4.3, 0], repeat=rad(13, 16.4), mode="sub"),
@@ -252,8 +252,8 @@ def cup_hoard_gold():
     clay = [grp("Pot", pot, at=P(*C), rotate=aim(d, (0, 1, 0)))]
     # ---- cup, half out of the mouth
     F = C+d*13.4; F[1] = 7.0; E = C+d*26.; E[1] = 5.7; dc = unit_(E-F); l = 11.6
-    cp = [turn("cup", [(2.5, 0), (2.9, .3), (2.5, .9), (3.3, 1.7), (4.6, 3.4), (5.0, 5.2), (4.6, 7.0), (4.3, 8.2), (4.7, 10.0), (5.4, 11.6)], AU), turn("well", [(1.8, 1.6), (4.0, 3.5), (4.4, 5.2), (4.0, 7.0), (3.7, 8.2), (4.1, 10.0), (4.9, 11.8)], AUD, mode="sub"),
-          grp("bands", [cyl("rib", [0, 0, 0], 5.32, .42, AUL, round=.7, repeat=lin(1, 3, 1, 0, 1.05))], at=[0, 5.1, 0]), cyl("lipband", [0, 11.3, 0], 5.62, .6, AUL, round=.6), turn("well2", [(4.0, 3.5), (4.4, 5.2), (4.0, 7.0), (3.7, 8.2), (4.1, 10.0), (4.9, 11.8)], AUD, mode="sub"),
+    cp = [turn("cup", [(2.5, 0), (2.9, .3), (2.5, .9), (3.3, 1.7), (4.6, 3.4), (5.0, 5.2), (4.6, 7.0), (4.3, 8.2), (4.7, 10.0), (5.4, 11.6)], AU),
+          grp("bands", [cyl("rib", [0, 0, 0], 5.32, .42, AUL, round=.7, repeat=lin(1, 3, 1, 0, 1.05))], at=[0, 5.1, 0]), cyl("lipband", [0, 11.3, 0], 5.62, .6, AUL, round=.6), turn("well", [(1.8, 1.6), (4.0, 3.5), (4.4, 5.2), (4.0, 7.0), (3.7, 8.2), (4.1, 10.0), (4.9, 11.8)], AUD, mode="sub"),
           grp("strap", [spl("handle", [(0, 10.6, 4.9, .52), (0, 10.9, 6.9, .52), (0, 8.4, 7.9, .50), (0, 5.4, 7.0, .50), (0, 3.6, 4.5, .55)], AU, mirror=None) if False else spl("handle", [(0, 10.6, 4.9, .55), (0, 10.9, 6.9, .55), (0, 8.4, 7.9, .52), (0, 5.4, 7.0, .52), (0, 3.6, 4.5, .58)], AU)], size=1)]
     cup = [grp("Cup", cp, at=P(*F), rotate=aim(dc, (-.5, 1, .4)))]
     # ---- torc, leaning on the belly of the pot with both terminals on the ground
@@ -268,7 +268,7 @@ def cup_hoard_gold():
     def hull(g, c, dy, y0): return [S("sphere", "port", P(0, y0, -o), P(2*(q+g), dy, 2*(q+g)), c), S("sphere", "star", P(0, y0, o), P(2*(q+g), dy, 2*(q+g)), c, mode="intersect")]
     ends = math.sqrt(q*q-o*o)
     bt = [grp("hull", [*hull(0, AU, 22, 6.4), cyl("sheer", [0, 38, 0], 32.6, 40, AU, axis="z", mode="sub"), grp("inside", [*hull(-.62, AUD, 21, 7.0), box("floor", [0, 1.2-10, 0], [60, 20, 60], AUD, mode="sub")], mode="sub"), box("flat", [0, -5, 0], [80, 10, 80], AU, mode="sub")]),
-          grp("benches", [box("bench", [0, 4.0, 0], [.95, .5, 7.3], AUL, repeat=lin(2, 1, 1, 5.2)), box("bench2", [7.4, 4.3, 0], [.95, .5, 5.0], AUL, mirror="x")]),
+          grp("benches", [box("bench", [0, 4.0, 0], [.95, .5, 6.0], AUL, repeat=lin(2, 1, 1, 5.2)), box("bench2", [7.4, 4.3, 0], [.95, .5, 3.6], AUL, mirror="x")]),
           rod("mast", (0, 1, 0), (0, 14.4, 0), .52, AU, rd=.5), rod("yard", (-6.4, 9.0, -1.8), (6.4, 11.6, 1.8), .46, AU, rd=.6), rod("sail", (-4.9, 8.75, -1.4), (4.9, 10.75, 1.4), .95, AUL, rd=.9), grp("ties", [cyl("tie", [0, 0, 0], 1.08, .5, AUD, round=.4, repeat=lin(1, 3, 1, 0, 3.4))], at=P(0, 9.7, 0), rotate=aim((9.8, 2.0, 2.8))), ball("masthead", [0, 14.5, 0], 1.5, AUL), cyl("maststep", [0, 1.6, 0], 1.1, .8, AUL, round=.3)]
     oars = [grp("oar", [rod("loom", (0, 6.6, 1.6), (0, .8, 8.6), .36, AU, rd=.5), S("sphere", "blade", [0, 1.05, 8.4], [1.35, .55, 3.4], AUL, rotate=[40, 0, 0])], at=P(x, 0, 0), **{}) for x in (0,)]
     bt.append(grp("Oars", [grp("side", [rod("loom", (0, 6.3, 1.4), (0, .7, 8.5), .38, AU, rd=.5), S("sphere", "blade", [0, 1.10, 8.0], [1.5, .75, 3.6], AUL, rotate=[38, 0, 0])], at=[0, 0, 0], repeat=lin(3, 1, 1, 5.2))], mirror="z"))
