@@ -8,23 +8,29 @@ new ones; they show up there with its next build. None of them exists in the lib
 - The groups are only for batches. Within a group the order is free; the first four groups are the quickest to do.
 - Take a name out of this list when its model is promoted, and push, so two machines never build the same one. Before a batch, write `(taken, <who>, <date>)` behind
   its heading and push that first.
+- Pictures: sheets 19 and 20 of `_brief/EVERYDAY_SHEETS.md` show about a hundred of them, and 20 more that people will type (matryoshka, sphinx,
+  yeti, bouncy castle and so on; build those too). Another thirty or so are on older sheets: search that file for the name.
 - The eight ball and the parking meter have no digits; the shops show what they sell by their window, not by a sign.
 
-## Everyday things (38)
+## Taken by the game's machine (26 Dec 2026)
 
-rocking horse, horse stick, piggy bank, rocking chair, dog bed, dog bowl, cat flap, scratching post, yarn ball, clothesline, lava lamp, disco ball, cuckoo clock, music box, baby bottle, changing table, hospital bed, operating table, waterbed, carpet, flying carpet, grocery bag, zipper, shoe horn, horseshoe, swiss army knife, butterfly net, bug spray, siren, megaphone, message in a bottle, ship in a bottle, spell book, cookbook, bible, sheet music, origami, wool loom
+dog bed, dog bowl, yarn ball, lava lamp, disco ball, horseshoe, megaphone, siren, toy chest, eight ball, music box, cuckoo clock, gingerbread house, caramel apple, coconut drink, cowboy hat, chef hat, eyeglasses, crystal ball, treasure map, boombox, record player, snow globe, rubber duck
 
-## Clothing (12)
+## Everyday things (28)
 
-cowboy hat, hard hat, chef hat, party hat, high heel, ballet shoes, rocket boots, kimono, leather apron, eyeglasses, life jacket, penguin suit
+rocking horse, horse stick, piggy bank, rocking chair, cat flap, scratching post, clothesline, baby bottle, changing table, hospital bed, operating table, waterbed, carpet, flying carpet, grocery bag, zipper, shoe horn, swiss army knife, butterfly net, bug spray, message in a bottle, ship in a bottle, spell book, cookbook, bible, sheet music, origami, wool loom
 
-## Play and sport (13)
+## Clothing (9)
 
-toy car, toy chest, balloon dog, water balloon, hula hoop, tennis racket, bowling ball, eight ball, pool table, ping pong table, monkey bars, ferris wheel, roller coaster
+hard hat, party hat, high heel, ballet shoes, rocket boots, kimono, leather apron, life jacket, penguin suit
 
-## Food (11)
+## Play and sport (11)
 
-wedding cake, quesadilla, gingerbread, gingerbread house, hot chocolate, caramel apple, fruit salad, cotton candy, chewing gum, coconut drink, barbecue
+toy car, balloon dog, water balloon, hula hoop, tennis racket, bowling ball, pool table, ping pong table, monkey bars, ferris wheel, roller coaster
+
+## Food (8)
+
+wedding cake, quesadilla, gingerbread, hot chocolate, fruit salad, cotton candy, chewing gum, barbecue
 
 ## Garden and street (11)
 

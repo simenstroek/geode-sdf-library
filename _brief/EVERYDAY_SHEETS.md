@@ -349,4 +349,36 @@ Row 8: Golf cart; Tank toy; Camper van; Ferris wheel; Roller coaster; Church; Br
 
 No types yet: make them after the redo, in this order of cells.
 
+## 19. everyday_wanted_things_19.jpeg
+
+```text
+One square image, 2048 x 2048: a contact sheet of exactly 64 separate everyday objects, clothes, toys and foods in an even grid of 8 columns and 8 rows, plain flat dark grey background (#333333). Each object is whole, alone and centred in its own cell with clear space around it, about the same size as the others, seen from the front and slightly above at a three-quarter angle. Style, the same for all: high-quality realistic 3D product render, true proportions, real materials and believable construction, clean crisp shapes with clear large, medium and small detail, soft even studio light, no cast shadows on the background. No text, letters, numbers, labels, logos or brands anywhere, no grid lines, no people unless listed, no scenery. Books have blank covers with a simple picture. Clothes stand by themselves, without a person. The objects, row by row from left to right:
+Row 1: Stick hobby horse toy; Dog bed; Dog bowl; Door with a cat flap; Cat scratching post; Ball of yarn; Lava lamp; Mirrored disco ball.
+Row 2: Cuckoo clock; Music box with ballerina; Baby bottle; Baby changing table; Hospital bed; Operating table; Waterbed; Rolled-out carpet.
+Row 3: Flying carpet with wavy edges; Paper grocery bag with food; Metal zipper; Shoehorn; Horseshoe; Pocket knife with many tools; Butterfly net; Bug spray can.
+Row 4: Alarm siren; Megaphone; Message in a bottle; Ship in a bottle; Magic spell book; Cookbook; Old bible with a clasp; Music stand with sheet music.
+Row 5: Origami crane; Weaving loom with wool; Clothesline with clothes; Toy chest; Balloon dog; Black eight ball without a number; Monkey bars; Gingerbread house.
+Row 6: Caramel apple; Bowl of fruit salad; Pack of chewing gum; Coconut drink with straw; Cowboy hat; Chef hat; High heel shoe; Pair of ballet shoes.
+Row 7: Rocket boots; Kimono; Leather apron; Eyeglasses; Penguin in a suit; Crystal ball on a stand; Magic oil lamp; Rolled treasure map.
+Row 8: Nesting doll; Boombox; Record player; Pocket watch; Snow globe; Rubber duck; Sewing machine; Bag of glass marbles.
+```
+
+Types by row: horse_stick, dog_bed, dog_bowl, cat_flap, scratching_post, yarn_ball, lava_lamp, disco_ball / cuckoo_clock, music_box, baby_bottle, changing_table, hospital_bed, operating_table, waterbed, carpet / flying_carpet, grocery_bag, zipper, shoe_horn, horseshoe, swiss_army_knife, butterfly_net, bug_spray / siren, megaphone, message_in_a_bottle, ship_in_a_bottle, spell_book, cookbook, bible, sheet_music / origami, wool_loom, clothesline, toy_chest, balloon_dog, eight_ball, monkey_bars, gingerbread_house / caramel_apple, fruit_salad, chewing_gum, coconut_drink, cowboy_hat, chef_hat, high_heel, ballet_shoes / rocket_boots, kimono, leather_apron, eyeglasses, penguin_suit, crystal_ball, magic_lamp, treasure_map / matryoshka, boombox, record_player, pocket_watch, snow_globe, rubber_duck, sewing_machine, marbles
+
+## 20. everyday_wanted_places_20.jpeg
+
+```text
+One square image, 2048 x 2048: a contact sheet of exactly 64 separate vehicles, buildings, outdoor things, animals and figures in an even grid of 8 columns and 8 rows, plain flat dark grey background (#333333). Each object is whole, alone and centred in its own cell with clear space around it, about the same size as the others, seen from the front and slightly above at a three-quarter angle. Style, the same for all: high-quality realistic 3D product render, true proportions, real materials and believable construction, clean crisp shapes with clear large, medium and small detail, soft even studio light, no cast shadows on the background. No text, letters, numbers, labels, logos or brands anywhere, no grid lines, no people unless listed, no scenery. Vehicles and buildings are generic designs of no real maker; shops show what they sell in their window, without a sign; buildings stand free, without ground. The objects, row by row from left to right:
+Row 1: Steam locomotive; Paddle steamboat; Houseboat; Lifeboat; Biplane; Seaplane; Hang glider; Food truck.
+Row 2: Ice cream truck; Tow truck; Ski lift chair; Wrecking ball crane; Ejection seat; Satellite with solar panels; Moon rover; Space station.
+Row 3: Brass time machine; Fire station; Post office building; Power plant; Pharmacy shop; Barber shop; Jewelry store; Flower shop.
+Row 4: Pet store; Butcher shop; Toy store; Car wash; Haunted house; French chateau; Bouquet of flowers; Flower bed with a border.
+Row 5: Corn maze; Wire fence panel; Stone sheep fold; Treehouse in a tree; Wooden outhouse; Saloon swing doors; Parking meter; Small parking lot.
+Row 6: Red buoy; Narwhal; Electric eel; Frog with a crown; Sloth in a hammock; Snake charmer basket with cobra; Angel figurine; Warrior with a big shield.
+Row 7: Statue of a queen; Wax figure of a gentleman; Great sphinx; Beach hut; Lemonade stand; Bouncy castle; Water slide; Monster truck.
+Row 8: Robot dog; Pegasus; Phoenix bird; Yeti; Venus flytrap plant; Four-leaf clover; Griffin; Observatory with telescope dome.
+```
+
+Types by row: steam_locomotive, steamboat, houseboat, lifeboat, biplane, seaplane, hang_glider, food_truck / ice_cream_truck, tow_truck, ski_lift, wrecking_ball, ejection_seat, satellite, moon_rover, space_station / time_machine, fire_station, post_office, power_plant, pharmacy, barber_shop, jewelry_store, florist / pet_store, butcher, toy_store, car_wash, haunted_house, chateau, bouquet, flower_bed / corn_maze, wire_fence, sheep_fold, treehouse, outhouse, saloon_door, parking_meter, parking_lot / buoy, narwhal, electric_eel, frog_prince, sloth_hammock, snake_charmer_basket, angel_figure, shield_bearer / statue_queen, wax_statue, sphinx, beach_hut, lemonade_stand, bouncy_castle, water_slide, monster_truck / robot_dog, pegasus, phoenix, yeti, venus_flytrap, four_leaf_clover, griffin, observatory
+
 In sheets 10 to 18: the superhero (sheet 17, row 5) may keep the look of the picture, but with another emblem on the chest (user, 25 Dec 2026) and a plain shield without the rings and star; the playing cards (15) get shapes only, no letters.
