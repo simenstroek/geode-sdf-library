@@ -4,6 +4,8 @@ The user (25 Dec 2026): these are significantly lower in quality than the cultur
 
 **What:** every type with a `"redo"` line in `type.json`. **Order:** `_brief/redo_order.txt`, the words players want most first. Types without a `redo` line are somebody else's; the game's agent still adds new ones and does not touch these.
 
+**The list of 559 is finished (26 Dec 2026, 02:50).**
+
 **Two runs side by side (user, 25 Dec 2026):** the first machine redoes the 559 types of sheets 1 to 9, `_brief/redo_first_559.txt`; another agent does the types of the newer sheets (10 and up). Keep to your own list.
 
 **The bar:** the best culture pieces, such as those in `fantasy`, `norse` and `korean`. Read `_brief/JUDGING.md` and `_brief/GUIDE.md`, then `_brief/EVERYDAY.md`, `_brief/TAGS.md` and `_brief/CONSTRUCTION.md`.
