@@ -30,11 +30,10 @@ def seam(q, b=.02): return {**q, "mode": "seam", "blend": b}
 # ================================================================ folding
 def octo(n, kids):
     """All eight faces from the half face 0 <= x <= z tan 22.5 (facing +z): three nested mirrors."""
-    f = lambda a, q: grp("turn", q, rotate=[0, a, 0]); m = lambda q, ax: grp("fold", q, mirror=ax)
-    return grp(n, [m([f(-135, [m([f(-22.5, [m([f(157.5, kids)], "x")])], "x")])], "xz")])
+    return grp(n, [grp("fold2", [grp("fold3", kids, mirror="x", rotate=[0, 157.5, 0])], mirror="x", rotate=[0, -22.5, 0])], mirror="xz", rotate=[0, -135, 0])
 def quad(n, kids):
     """All four faces of a square from the half face 0 <= x <= z."""
-    return grp(n, [grp("fold", [grp("turn", [grp("fold", [grp("turn", kids, rotate=[0, 135, 0])], mirror="x")], rotate=[0, -135, 0])], mirror="xz")])
+    return grp(n, [grp("fold2", kids, mirror="x", rotate=[0, 135, 0])], mirror="xz", rotate=[0, -135, 0])
 def both(n, f, a, b): return [grp(n+"_fb", f(*a), mirror="z"), grp(n+"_lr", [turn("turned", f(*b), 90)], mirror="x")]
 
 # ================================================================ roofs
@@ -64,6 +63,16 @@ def slope(Wd, B, H, YE, LIFT, step, clip, gl, zi=0, wood=None, OUT=.16, raft=.30
              fins("rafters", .12, raft, .27, .10, c0, B-.22, min(B*.6, 1.4)), fins("tips", .135, raft, .28, .10, c1, B-.18, .05)]
     return dict(tile=tile, wood=w, ys=ys, ell=ell, zeave=zeave)
 
+def lean_slope(Wd, B, H, YE, LIFT, step, gl, zi=0, wood=None, raft=.36, course=.40):
+    """The same slope for a fold: straight eave in plan, sides left to the fold's mirrors; 13 shapes with rafters."""
+    c, cl, cd = gl; sag = .066*math.hypot(B, H); zc, yc, RS = _arc(B, H, sag); k0 = RS*RS-(B-zc)**2; ax = RS*Wd/math.sqrt(k0-(math.sqrt(k0)-LIFT)**2)
+    ys = lambda x, z, g=0: YE+yc-math.sqrt(max(0, (RS+g)**2*(1-x*x/(ax+g)**2)-(z-zc)**2)); ell = lambda n, g, col, **k: ball(n, [0, YE+yc, zc], [2*(ax+g), 2*(RS+g), 2*(RS+g)], col, **k)
+    nr = 2*round(Wd/step)+1; pit = 2*Wd/nr; m = math.ceil((B-zi)/course); yt = ys(0, zi)+LIFT+.25; ym = (YE-.5+yt)/2; hh = yt-YE+.5
+    def fins(n, w, n_, q, g0, g1, col, z0, z1, bl=0): return [box("slabs", [0, ym, (z0+z1)/2], [w, hh, z1-z0], col, repeat=lin(n_, 1, 1, q)), ell("top", g0, col, mode="intersect", blend=bl), ell("under", g1, col, mode="sub", blend=bl)]
+    nf = 2*round(Wd/raft)+1
+    return dict(ys=ys, tile=[grp("shell", [ell("low", .10, cd), ell("up", 0, cd, mode="sub"), bx("b", -Wd-.1, Wd+.1, ym-hh/2, ym+hh/2, zi, B, cd, mode="intersect")]), grp("rolls", fins("rolls", pit*.56, nr, pit, .03, -.36*pit, c, zi, B, pit*.20)+[box("courses", [0, ym, (zi+B)/2], [2*Wd+1, 8, .006], cd, mode="seam", blend=.024, repeat=lin(1, 1, m, 0, 0, course))]),
+                             grp("discs", fins("discs", pit*.72, nr, pit, .37*pit, -.38*pit, cl, B-.06, B+.06, pit*.36))], wood=[grp("rafters", fins("rafters", .13, nf, 2*Wd/nf, .27, .09, wood, max(zi, B-1.5), B-.16))])
+
 def chiwen(n, gl, s, p=(0, 0, 0)):
     """Ridge-end dragon 1 unit high: bites the ridge toward -x, the tail curls over inward."""
     c, cl, cd = gl; Z = dict(mirror="z")
@@ -74,8 +83,8 @@ def chiwen(n, gl, s, p=(0, 0, 0)):
 def beast(n, y, z, s, gl, big=False):
     """Little seated figure on a hip ridge, looking out along +z; the big one is the horned guardian."""
     c, cl, cd = gl
-    k = [spl("body", [(0, .02, -.16, .15), (0, .28, -.06, .17), (0, .58, .02, .13), (0, .74, .13, .12), (0, .72, .27, .07)], cl)]
-    k.append(spl("tail", [(0, .06, -.26, .09), (0, .40, -.36, .08), (0, .66, -.30, .04)], c) if not big else spl("horn", [(.07, .80, .06, .08), (.14, 1.02, -.08, .06), (.15, 1.10, -.26, .03)], cl, mirror="x"))
+    k = [spl("body", [(0, .02, -.16, .15), (0, .28, -.06, .19), (0, .55, .0, .16), (0, .72, .12, .15), (0, .68, .33, .085)], cl)]
+    k.append(spl("tail", [(0, .06, -.26, .09), (0, .40, -.36, .08), (0, .66, -.30, .04)], c) if not big else spl("horn", [(.08, .82, .10, .07), (.13, .93, -.08, .06), (.14, .90, -.28, .03)], cl, mirror="x"))
     return grp(n, k, at=R([0, y, z]), size=s)
 def hip_ridge(hy, d0, d1, gl, k=1., beasts=0, sp=.36):
     """Ridge on the diagonal, in the plane x = 0, from d0 out to the eave corner at d1; hy(d) is the height of the tiles there. Ends in an upturned horn."""
@@ -294,7 +303,7 @@ def octa(n, y0, y1, ap, c, **k): return S("polygon", n, R([0, (y0+y1)/2, 0]), R(
 def band8(X, Z, y, n, k=1.):
     """Painted beam and one row of two-step brackets on a face of an octagon; everything runs past the corner and is mitred by the fold. Top at y + 1.18 k, reach .52 k."""
     q = 2*X/n; W = 2*X+3; m = 3*n; h = lin(m+1, 1, 1, 2*X/m); a = min(2*X/m*.66, .6*k)
-    return [box("beam", [0, y+.17*k, Z], [W, .34*k, .26*k], GRN), box("panel", [0, y+.17*k, Z], [q*.52, .20*k, .30*k], BLUE, repeat=lin(n, 1, 1, q), bevel=.1), box("plate", [0, y+.38*k, Z], [W, .09*k, .40*k], GRN_D), box("core", [0, y+.80*k, Z-.25], [W, .80*k, .5], "#7a2b23"),
+    return [box("beam", [0, y+.17*k, Z], [W, .34*k, .26*k], GRN), box("panel", [0, y+.17*k, Z], [q*.52, .20*k, .30*k], BLUE, repeat=lin(n, 1, 1, q), bevel=.1), box("core", [0, y+.76*k, Z-.23], [W, .88*k, .5], "#7a2b23"),
             box("arm", [0, y+.58*k, Z+.12*k], [.13*k, .16*k, .50*k], GRN, repeat=h), box("cross", [0, y+.76*k, Z+.24*k], [a, .13*k, .13*k], BLUE, repeat=h), box("arm2", [0, y+.90*k, Z+.24*k], [.13*k, .15*k, .80*k], GRN, repeat=h), box("purlin", [0, y+1.09*k, Z+.52*k], [W, .18*k, .16*k], GRN, bevel=.1)], \
            [box("line", [0, y+.30*k, Z], [W, .035*k, .29*k], GOLD), box("nose", [0, y+.90*k, Z+.65*k], [.14*k, .16*k, .05*k], GOLD, repeat=h)]
 @design("buildings/pagoda_seven")
@@ -302,11 +311,11 @@ def pagoda_seven():
     sc = 1.5; stone, wood, beam, gilt, tile = [], [], [], [], []; F, BL, CR = [], [], []; fold_w, fold_b, fold_g, fold_t, fold_s = [], [], [], [], []
     def roof8(B, zi, H, top, z0, lift, hip=True, step=.29):
         """Roof over all eight sides; its underside meets the point (z0, top). Returns the height function."""
-        b = B/sc; r = slope(b*T8, b, H/sc, 0, lift/sc, step, lambda c: [], YEL, zi/sc, (GRN, GRN_L, None), OUT=.10, raft=.36, course=.40); YE = top+.12*sc-r["ys"](0, z0/sc)*sc+.14*sc; ys = r["ys"]
+        b = B/sc; r = lean_slope(b*T8, b, H/sc, 0, lift/sc, step, YEL, zi/sc, GRN); YE = top+.12*sc-r["ys"](0, z0/sc)*sc+.14*sc; ys = r["ys"]
         hy = lambda d: ys(d*sin(22.5), d*cos(22.5)); d0 = max(zi/sc-.1, .10)/cos(22.5)
-        hipk = hip_ridge(hy, d0, b/cos(22.5), YEL, 1.0, 0); q = b/cos(22.5)-.62; hipk += [beast("beast", hy(q)+.33, q, .42, YEL), beast("beast2", hy(q-.42)+.33, q-.42, .52, YEL, True)]
+        hipk = [q_ for q_ in hip_ridge(hy, d0, b/cos(22.5), YEL, 1.0, 0) if q_["name"] not in ("hip_line", "hip_disc_in")]; q = b/cos(22.5)-.80; hipk.append(beast("beast", hy(q)+.33, q, .55, YEL, True))
         fold_t.append(at_("roof", r["tile"]+[turn("hip", hipk, 22.5)], (0, YE, 0), size=sc)); fold_w.append(at_("eaves", r["wood"], (0, YE, 0), size=sc))
-        fold_g.append(turn("bell", [lathe("bell", R([0, YE+(hy(b/cos(22.5))-.42)*sc, (b/cos(22.5)-.10)*sc]), [[.17, -.22], [.13, -.12], [.11, .06], [.05, .13], [.04, .30]], GOLD)], 22.5))
+        fold_g.append(turn("bell", [lathe("bell", R([0, YE+(hy(b/cos(22.5))-.36)*sc, (b/cos(22.5)-.10)*sc]), [[.17, -.22], [.13, -.12], [.11, .06], [.05, .13], [.04, .30]], GOLD)], 22.5))
         return lambda z: YE+ys(0, z/sc)*sc
     # terrace with a stair on every side
     HT = 1.44; AT = 8.3
@@ -321,15 +330,15 @@ def pagoda_seven():
     walls = [4.35, 4.05, 3.75, 3.45, 3.15, 2.85]; top = yb+1.18; Z = ZC; B = 8.1; decks = []
     for i, zw in enumerate(walls):
         zd = zw+.85; ys = roof8(B, zd-.45, B*.52, top, Z+.52, .62); y = ys(zd-.30)+.10; k = .84
-        decks += [octa(f"deck{i}", y-.05, y+.16, zd, LAC_D)]; fold_b.append(box(f"edge{i}", [0, y+.02, zd-.06], [9, .20, .24], GRN)); y += .16; decks.append(octa(f"core{i}", y-1.0, y, zd-.4, LAC_D))
+        decks += [octa(f"deck{i}", y-.25, y+.16, zd, LAC_D)]; fold_b.append(box(f"edge{i}", [0, y+.02, zd-.06], [9, .20, .24], GRN)); y += .16
         Xr = (zd-.12)*T8; Xw = zw*T8; h = 1.72; p = 2*Xr/3
-        fold_w += [box(f"r_post{i}", R([0, y+.44, zd-.12]), [.14, .92, .14], LAC, repeat=lin(4, 1, 1, r4(p))), box(f"r_hand{i}", R([0, y+.82, zd-.12]), [9, .10, .13], LAC), box(f"r_mid{i}", R([0, y+.55, zd-.12]), [9, .07, .08], LAC), box(f"r_foot{i}", R([0, y+.12, zd-.12]), [9, .08, .08], LAC), box(f"r_bars{i}", R([0, y+.34, zd-.12]), [.06, .44, .06], LAC, repeat=lin(15, 1, 1, r4(p/5)))]
-        s_ = screen(Xw, zw, y, y+h+.35, 3, None, 2); fold_w += [grp(f"wall{i}", [s_[0], s_[1], s_[2], s_[3], s_[4]])]+columns(Xw, zw, y, y+h+.3, 3, .15)
+        fold_w += [box(f"r_post{i}", R([0, y+.44, zd-.12]), [.14, .92, .14], LAC, repeat=lin(4, 1, 1, r4(p))), box(f"r_hand{i}", R([0, y+.82, zd-.12]), [9, .10, .13], LAC), box(f"r_mid{i}", R([0, y+.335, zd-.12]), [9, .075, .08], LAC, repeat=lin(1, 2, 1, 0, .43)), box(f"r_bars{i}", R([0, y+.34, zd-.12]), [.06, .44, .06], LAC, repeat=lin(15, 1, 1, r4(p/5)))]
+        s_ = screen(Xw, zw, y, y+h+.35, 3, None, 2); fold_w += [grp(f"wall{i}", [s_[0], s_[1], s_[3], s_[4]])]+columns(Xw, zw, y, y+h+.3, 3, .15)
         b_, g_ = band8(Xw, zw, y+h, 3, k); fold_b += b_; fold_g += g_[:1] if i % 2 == 9 else g_; top = y+h+1.18*k; Z = zw; B = zw+2.45
     ys = roof8(B, .0, 3.9, top, Z+.52*k, .60); yt = ys(.0)
     prof = lambda q: [[max(0, r_), h_] for r_, h_ in q]
-    gilt += [octa("seat", yt-.45, yt+.20, .62, OCH), lathe("lotus", [0, yt+.18, 0], prof([(.66, 0), (.72, .10), (.50, .24), (.36, .36), (.58, .52), (.66, .72), (.52, .94), (.26, 1.06), (.20, 1.20)]), GOLD), lathe("mast", [0, yt+1.2, 0], prof([(.18, -.1), (.13, 2.6), (.10, 3.3), (.24, 3.42), (.30, 3.62), (.20, 3.86), (.07, 4.05), (.05, 4.6), (0, 4.9)]), GOLD)]
-    gilt += [cyl(f"ring{i}", R([0, yt+1.45+.31*i, 0]), .50-.032*i, .13, GOLD, round=.5) for i in range(8)]+[cyl("canopy", R([0, yt+4.12, 0]), .40, .09, GOLD, round=.5)]
+    gilt += [octa("seat", yt-.45, yt+.20, .62, OCH), lathe("lotus", [0, yt+.18, 0], [[.66, 0], [.72, .10], [.50, .24], [.36, .36], [.58, .52], [.66, .72], [.52, .94], [.26, 1.06], [.20, 1.20]], GOLD), lathe("pearl", [0, yt+4.0, 0], [[.42, 0], [.40, .10], [.10, .16], [.24, .32], [.30, .52], [.20, .76], [.07, .95], [.05, 1.5], [0, 1.8]], GOLD),
+             lathe("rings", [0, yt+1.3, 0], [q for i in range(8) for q in ([.13, .33*i], [.50-.035*i, .33*i+.13], [.48-.035*i, .33*i+.21])][:22], GOLD), cyl("mast", [0, yt+2.7, 0], .12, 3.2, GOLD)]
     # front door: the lattice of the front face is opened, two leaves on hinges
     dw, dh = .80, 2.35; cut = lambda n: bx(n, -dw, dw, y0+.10, y0+dh, ZW-.5, ZW+.5, DARK, mode="sub"); jamb = [bx("jamb", dw-.02, dw+.13, y0, y0+dh+.1, ZW-.12, ZW+.16, LAC_D, mirror="x"), bx("head", -dw-.13, dw+.13, y0+dh-.02, y0+dh+.13, ZW-.12, ZW+.16, LAC_D), bx("sill", -dw-.05, dw+.05, y0, y0+.11, ZW-.12, ZW+.2, LAC_D)]
     layers, mats, parts = leaves(dw, y0+.12, y0+dh-.03, ZW+.02)

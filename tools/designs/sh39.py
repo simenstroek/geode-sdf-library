@@ -792,19 +792,20 @@ def fort_corner_sentry():
 @design("props/monuments/stone_sun_hitching_hewn")
 def stone_sun_hitching_hewn():
     C, CD = "#aeab9f", "#a19e93"
+    K = .92
     def plane(n, az, el, d, c, blend=.016):
         """Keeps what lies inside the plane whose outward normal points to azimuth az (0 front, 90 right) and elevation el, d from the group's origin."""
-        S_ = 4.0
+        S_ = 4.0; d *= K
         q = box("cut", R([0, (d+S_/2)*sin(el), (d+S_/2)*cos(el)]), [S_+1, S_+1, S_], c, rotate=[r4(-el), 0, 0], blend=blend)
         return turn(n, az, [q], mode="sub", blend=blend)
     def hewn(n, at, reach, top, faces, c=C, y0=-.12):
         """A convex block: faces = (azimuth, lean, distance at the foot); top = (height, azimuth, tilt)."""
         h, taz, tilt = top
-        k = [box("block", R([0, (y0+h+.2)/2, 0]), R([2*reach, h+.2-y0, 2*reach]), c)]
+        k = [box("block", R([0, K*(y0+h+.2)/2, 0]), R([2*reach, K*(h+.2-y0), 2*reach]), c)]
         k += [plane(f"face{i}", az, el, d*cos(el), c) for i, (az, el, d) in enumerate(faces)]
         a = 90-tilt
         k.append(plane("top", taz, a, h*sin(a), c))
-        return grp(n, k, at=R([at[0], 0, at[1]]))
+        return grp(n, k, at=R([K*at[0], 0, K*at[1]]))
     mass = [
         # the foot: an irregular spreading shelf of bedrock
         hewn("foot", (0, 0), 1.2, (.24, 25, 3), [(3, 20, .80), (47, 26, 1.02), (94, 17, .97), (143, 24, 1.00), (184, 14, .76), (233, 21, 1.01), (268, 28, .98), (318, 33, 1.00)], CD),
@@ -812,14 +813,18 @@ def stone_sun_hitching_hewn():
         hewn("ledge", (-.34, .08), .8, (.45, 300, 4), [(352, 12, .57), (88, 8, .50), (180, 6, .55), (262, 18, .53), (310, 22, .66)]),
         # the upper mass the post is left standing on
         hewn("body", (-.04, -.18), 1.0, (.93, 75, 3), [(356, 17, .50), (41, 20, .84), (97, 13, .70), (152, 19, .76), (187, 9, .50), (229, 17, .78), (274, 21, .67), (325, 24, .74)]),
+        # a lower platform left on the back
+        hewn("back_shelf", (-.22, -.44), .8, (.53, 250, 3), [(178, 16, .42), (222, 20, .50), (268, 22, .66), (140, 12, .42), (0, 0, .3), (88, 14, .40)]),
         # steps climbing the front right, each of another height and angle
         hewn("step1", (.45, .24), .6, (.37, 110, 3), [(9, 14, .43), (98, 19, .42), (186, 0, .4), (276, 3, .40), (52, 20, .54)]),
         hewn("step2", (.47, .08), .6, (.56, 20, 2), [(2, 9, .37), (93, 16, .35), (182, 0, .4), (272, 4, .28)]),
         hewn("shoulder", (.50, -.30), .6, (.72, 90, 6), [(354, 8, .34), (86, 17, .34), (172, 14, .36), (270, 0, .3), (128, 18, .40)])]
     # two hewn platforms sunk into the upper corners, open to the sides
-    seats = [turn("seat_right", -7, [box("cut", [.55, 1.12, .50], [.94, .80, .80], C, rotate=[2, 0, -3], blend=.016)], at=(0, 0, 0), mode="sub", blend=.016),
-             turn("seat_left", 12, [box("cut", [-.83, 1.20, .42], [.70, .80, .76], C, rotate=[-2, 0, 4], blend=.016)], at=(0, 0, 0), mode="sub", blend=.016)]
-    post = hewn("post", (-.09, -.23), .5, (1.49, 40, 7), [(4, 4.5, .235), (97, 7, .262), (183, 6, .215), (271, 3.5, .225)], y0=.75)
+    def seat(n, x0, x1, y0, z0, z1, yaw, pitch, roll):
+        return grp(n, [box("cut", R([K*(x0+x1)/2, K*(y0+.3), K*(z0+z1)/2]), R([K*(x1-x0), K*.6, K*(z1-z0)]), C, rotate=[pitch, yaw, roll] if False else [pitch, 0, roll], blend=.016)], mode="sub", blend=.016)
+    seats = [seat("seat_right", .06, .98, .70, -.04, .9, 0, 2, -3), seat("seat_left", -1.0, -.34, .73, -.14, .7, 0, -2, 4),
+             seat("seat_back", .22, 1.0, .54, -1.1, -.55, 0, -3, 2)]
+    post = hewn("post", (-.09, -.23), .5, (1.49, 40, 7), [(4, 4.5, .28), (97, 7, .31), (183, 6, .255), (271, 3.5, .265)], y0=.62)
     post["rotate"] = [0, 11, 0]
     floor = box("flat", [0, -.5, 0], [4, 1.0, 4], CD, mode="sub")
     stone = grp("stone", [grp("mass", mass, blend=.012)]+seats+[grp("standing", [post], blend=.014), floor])

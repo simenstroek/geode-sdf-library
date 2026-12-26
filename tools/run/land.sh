@@ -2,7 +2,7 @@
 # land.sh "message" dir:cNN ...  : promote (4 at a time), tag self-check alongside, redraw touched sheets in parallel, commit, merge origin/main, push
 set -e
 cd "$(dirname "$0")/../.."   # GEODE_EXE, or a Geode clone next to this repo (tools/render.py)
-msg="$1"; shift; T=_scratch/land_$$; mkdir -p $T
+msg="$1"; shift; T=_scratch/land_$$; mkdir -p $T; rm -f $T/ok_*   # a process id can come back: no names of an earlier landing
 python tools/tags.py test > $T/tags.txt 2>&1 & tags=$!
 printf '%s\n' "$@" | xargs -P 4 -I{} bash -c 'it="{}"; if python tools/lib.py promote "${it%:*}" "${it##*:}"; then echo "${it%:*}" > "'$T'/ok_$(echo "${it%:*}" | tr / _)"; else echo "NOT PROMOTED $it"; fi' || true
 wait $tags || { echo "TAG SELF-CHECK FAILED"; cat $T/tags.txt; exit 1; }

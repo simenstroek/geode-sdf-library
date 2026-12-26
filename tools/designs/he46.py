@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, almond
 from sh29 import (RED, RED_D, RED_L, RED_J, BUFF, BUFF_D, BUFF_L, BUFF_J, MAR, MAR_D, MAR_L, TEAK, TEAK_D, TEAK_L, BRASS, CARVED, M, tags, bx, disc, turned, sq, octa, sin, cos, count, R, r4, pointed, cx, ringz)
-from sh32 import spl, spiral, polar, bud
+from sh32 import spl, spiral, polar, bud, dome, lotus_cap, post_col
 from he41 import clean
 X, Z, XZ = dict(mirror="x"), dict(mirror="z"), dict(mirror="xz")
 
@@ -63,9 +63,10 @@ def doorway_cusped_red():
     a = lambda n, g, z0, z1, c, jamb=None, **k: arch(n, *q, z1-z0, c, g=g, jamb=jamb, ybot=-.2, z=(z0+z1)/2, **k)
     body = [bx("frame", -W, W, 0, H, -h, h, C, .01), bx("band_v", 1.055, 1.245, -.1, H-.055, h-.035, h+.2, D, 0, mode="sub", **XZ), bx("band_h", -1.245, 1.245, Ht+.055, H-.055, h-.035, h+.2, D, 0, mode="sub", **Z),
             bx("step", -F, F, -.1, Ht, h-.040, h+.2, C, 0, mode="sub", **Z), bx("step2", -F+.035, F-.035, -.1, Ht-.035, h-.075, h+.2, D, 0, mode="sub", **Z), a("opening", 0, -1, 1, C, .80, mode="sub")]
-    v = vine("v", 2.72, .095, 7, E, J, th=.046)
-    face = [grp("vine_side", [v, bx("foot", -.2, .2, -1.6, -1.355, -1, 1, D, 0, mode="sub")], at=[1.15, 1.36, h-.030], **X), grp("vine_top", [vine("t", 2.12, .095, 6, E, J, th=.046)], at=[0, 2.75, h-.030], rotate=[0, 0, 90]), flower("corner", 1.15, 2.75, .095, E, J, 8, h-.030)]
+    v = vine("v", 2.34, .095, 6, E, J, th=.046)
+    face = [grp("vine_side", [v], at=[1.15, 1.55, h-.030], **X), grp("vine_top", [vine("t", 2.12, .095, 6, E, J, th=.046)], at=[0, 2.75, h-.030], rotate=[0, 0, 90]), flower("corner", 1.15, 2.75, .095, E, J, 8, h-.030)]
     face[2]["mirror"] = "x"
+    face.append(grp("border_foot", [bx("block", 1.0, W, 0, .375, .2, h, C, 0), bx("sunk", 1.06, 1.24, .06, .315, h-.012, 1, D, 0, mode="sub"), flower("f", 1.15, .1875, .080, E, J, 8, h-.016, .036)], **X))
     # mouldings of the arch: a broad band and a thin bead on its edge
     face += [grp("arch_band", [a("o", .060, .2, .300, C), bx("up", -1, 1, 1.24, 2.56, 0, 1, C, mode="intersect"), a("i", -.002, -1, 1, C, .80, mode="sub")]),
              grp("arch_bead", [a("o", .024, .2, .325, E), bx("up", -1, 1, 1.24, 2.56, 0, 1, E, mode="intersect"), a("i", -.004, -1, 1, E, .80, mode="sub")])]
@@ -90,9 +91,10 @@ def door_panelled_indian():
     C, D, E, J = "#70432a", "#4a2c1b", "#8a5735", "#3a2215"; W, H, F, Ft, h = .90, 2.60, .62, 2.31, .345; bm = (.69+.855)/2; bt = (Ft+.07+H-.045)/2
     fr = [bx("frame", -W, W, 0, H, -h, h, C, .012), bx("opening", -F, F, -.1, Ft, -1, 1, C, 0, mode="sub"), bx("band_v", .69, .855, -.1, H-.045, h-.035, 1, D, 0, mode="sub", **XZ), bx("band_h", -.855, .855, Ft+.07, H-.045, h-.035, 1, D, 0, mode="sub", **Z),
           bx("rebate", -F-.030, F+.030, -.1, Ft+.030, h-.045, 1, C, 0, mode="sub", **Z), bx("groove", -F-.050, F+.050, -.1, Ft+.050, h-.012, 1, C, 0, mode="sub", **Z)]
-    wv = vine("v", 2.42, .078, 7, E, J, w=.0145, th=.044)
-    face = [grp("vine_side", [wv, bx("foot", -.2, .2, -1.6, -1.205, -1, 1, D, 0, mode="sub")], at=[r4(bm), 1.21, h-.030], **X), grp("vine_top", [vine("t", 1.50, .078, 4, E, J, w=.0145, th=.044)], at=[0, r4(bt), h-.030], rotate=[0, 0, 90]), flower("corner", bm, bt, .080, E, J, 8, h-.030)]
+    wv = vine("v", 2.08, .078, 6, E, J, w=.0145, th=.044)
+    face = [grp("vine_side", [wv], at=[r4(bm), 1.40, h-.030], **X), grp("vine_top", [vine("t", 1.50, .078, 4, E, J, w=.0145, th=.044)], at=[0, r4(bt), h-.030], rotate=[0, 0, 90]), flower("corner", bm, bt, .080, E, J, 8, h-.030)]
     face[2]["mirror"] = "x"
+    face.append(grp("border_foot", [bx("block", F+.050, W, 0, .375, .2, h, C, 0), bx("sunk", .695, .850, .06, .315, h-.012, 1, D, 0, mode="sub"), flower("f", bm, .1875, .066, E, J, 8, h-.016, .036)], **X))
     face += [grp("beads", [bx("v", F-.004, F+.024, 0, Ft+.024, h-.075, h-.030, E, .4, mirror="x"), bx("h", -F, F, Ft-.004, Ft+.024, h-.075, h-.030, E, .4)])]
     fr += [grp("Faces", face, mirror="z"), bx("stop", F-.030, F+.01, 0, Ft+.01, -.02, .088, C, .05, mirror="x"), bx("stop_top", -F-.01, F+.01, Ft-.030, Ft+.01, -.02, .088, C, .05)]
     # leaves: x .004 .. .615, hung in the front half of the frame
@@ -117,6 +119,50 @@ def door_panelled_indian():
     parts = {"leaf_l": {"layers": ["Wood_leaf_l", "Bronze_leaf_l"], "joint": "hinge", "pivot": [-.614, 0, .09], "axis": [0, 1, 0]}, "leaf_r": {"layers": ["Wood_leaf_r", "Bronze_leaf_r"], "joint": "hinge", "pivot": [.614, 0, .09], "axis": [0, 1, 0]}}
     return about, tags("door", ["double door", "carved wooden door", "palace door", "studded door", "panelled door", "haveli door"], "opening", lay, setting=["palace", "home", "temple"], cut={"shape": "rect", "at": [0, 0, 0], "size": [1.55, 2.47]}, parts=parts), \
         [L("Wood", fr, .65), L("Wood_leaf_l", wl, .65), L("Wood_leaf_r", wr, .65), L("Bronze_leaf_l", ml, .3, 1), L("Bronze_leaf_r", mr, .3, 1)]
+
+def lattice(n, w, h, t, c, p=.13, b=.030):
+    """Pierced screen of crossing bars, w x h, centred on the origin, t thick, facing z."""
+    k = int((w+h)/p*1.0)+1; ln = (w+h)*1.0
+    return grp(n, [*[grp(f"d{a}", [box("bar", [0, 0, 0], R([ln, b, t]), c, repeat=lin(1, k, 1, 0, r4(p*.7071), 0))], rotate=[0, 0, a]) for a in (45, -45)], ball("knot", [0, 0, 0], R([b*2.0, b*2.0, t*1.35]), c, repeat=lin(int(w/p)+1, int(h/p)+1, 1, p, p, 0)),
+                   box("clip", [0, 0, 0], R([w, h, t*2]), c, mode="intersect")])
+def jharokha():
+    C, D, E, J = BUFF, BUFF_D, BUFF_L, BUFF_J; zf = .76; xc = .74; fl = .99
+    sh = [turned("bowl", [(0, .20), (.10, .205), (.19, .235), (.30, .29), (.40, .36), (.475, .44), (.515, .53), (.52, .62), (0, .621)], D)]
+    # ribs of the bowl: one lobe a spline down the bowl
+    tab = [(.10, .215), (.21, .25), (.32, .31), (.42, .39), (.485, .48), (.515, .57), (.52, .62)]
+    sh.append(grp("bowl_ribs", [spl(f"rib{i}", [(*polar(r-.012, a, y), .1*r/.52+.008) for r, y in tab], C) for i, a in enumerate((0, 22.5, 45, 67.5, 90))], mirror="x"))
+    sh += [turned("drop", [(0, 0), (.018, .008), (.030, .030), (.022, .052), (.050, .066), (.072, .095), (.066, .125), (.040, .142), (.040, .156), (.098, .172), (.098, .196), (.070, .212), (.12, .235), (0, .236)], E),
+           bx("s0", -.60, .60, .60, .665, -.1, .60, E, .1), bx("s1", -.66, .66, .660, .735, -.1, .66, C), bx("s2", -.74, .74, .730, .790, -.1, .74, E, .15), bx("s3", -.70, .70, .785, .850, -.1, .70, D),
+           bx("s4", -.86, .86, .845, .925, -.1, .87, C, .03), bx("floor", -.90, .90, .920, fl, -.1, .91, E, .08)]
+    tooth = lambda n, **k: grp(n, [ball("t", [0, .80, .815], [.085, .125, .07], C), ball("b", [0, .735, .815], [.034, .05, .034], E)], **k)
+    sh += [tooth("fringe", repeat=lin(17, 1, 1, .100, 0, 0)), grp("fringe_side", [grp("t", [tooth("u", repeat=lin(8, 1, 1, .100, 0, 0))], at=[-.01, 0, .43], rotate=[0, 90, 0])], mirror="x")]
+    sh += [grp("drops", [grp("d", [bud("b", 0, .05, .13, E)], at=[.80, .85, .81], rotate=[180, 0, 0])], mirror="x")]
+    # columns, parapet, back
+    sh += [grp("cols", [post_col("front", xc, fl, 2.10, zf, .066, C, E), post_col("back", xc, fl, 2.10, .09, .062, C, E)], mirror="x"), bx("back", -.72, .72, fl-.02, 2.6, -.1, .06, D)]
+    def rail(n, w):
+        return [bx("low", -w/2, w/2, fl-.01, fl+.075, -.045, .045, E, .1), bx("top", -w/2, w/2, 1.405, 1.475, -.060, .060, E, .2), bx("under", -w/2, w/2, 1.36, 1.41, -.040, .040, C, .1),
+                bx("end", w/2-.09, w/2, fl, 1.40, -.036, .036, C, 0, mirror="x"), grp("jali", [lattice("l", w-.16, .31, .040, C, .115, .026)], at=[0, 1.215, 0])]
+    sh += [grp("rail_front", rail("f", 1.40), at=[0, 0, zf+.01]), grp("rails_side", [grp("r", rail("s", .62), at=[xc+.01, 0, .425], rotate=[0, 90, 0])], mirror="x")]
+    # arches under the curved eave: all clipped by its inside
+    Ro, yc = 1.222, 1.598; inside = lambda c: cyl("under_eave", [0, yc, .5], Ro-.03, 3, c, axis="z", mode="intersect")
+    af = lambda n, g, z0, z1, c, **k: arch(n, .47, .32, 2.10, 3, z1-z0, c, g=g, z=(z0+z1)/2, tip=.10, t1=70, **k)
+    as_ = lambda n, g, d, c, **k: arch(n, .165, .27, 2.10, 2, d, c, g=g, tip=.075, t1=62, **k)
+    front = [bx("slab", -.80, .80, 2.075, 2.82, .70, .82, C), bx("legs", -.60, .60, 2, 2.12, 0, 2, D, mode="sub"), af("cut", 0, .3, 1.2, D, mode="sub"), grp("rim", [af("o", .040, .6, .845, E), af("i", 0, 0, 2, E, mode="sub"), bx("l", -.7, .7, 2.12, 2.9, .6, 1, E, mode="intersect")])]
+    side = [bx("slab", -.41, .40, 2.075, 2.72, -.06, .06, C), as_("cut", 0, 1, D, mode="sub"), grp("rim", [as_("o", .034, .165, E), as_("i", 0, 1, E, mode="sub"), bx("l", -.33, .33, 2.12, 2.9, 0, 1, E, mode="intersect")])]
+    sp = [flower("rose", .60, 2.40, .062, E, J, 8, .82, .036), *frond("lf", .50, 2.50, .12, 172, -1, E, .82, .018, 2, 34), *frond("lg", .655, 2.30, .11, 262, 1, E, .82, .017, 2, 30)]
+    sh.append(grp("Arches", [*front, grp("sides", [grp("s", side, at=[xc, 0, .425], rotate=[0, 90, 0])], mirror="x"), grp("spandrel", sp, mirror="x"), bx("ceiling", -.76, .76, 2.60, 2.9, -.1, .78, D), inside(C)]))
+    ring = lambda n, r0, r1, z0, z1, c: grp(n, [disc("o", 0, yc, r1, z0, z1, c), disc("i", 0, yc, r0, z0-1, z1+1, D, mode="sub"), bx("clip", -1.09, 1.09, 2.13, 3, -1, 2, c, mode="intersect")])
+    eave = [ring("shell", Ro-.045, Ro+.025, -.1, 1.02, C), ring("lip", Ro-.062, Ro+.045, .975, 1.055, E), ring("rib0", Ro, Ro+.045, .52, .58, E), ring("rib1", Ro, Ro+.040, .06, .12, E)]
+    eave.append(grp("ends", [grp("e", [cyl("roll", [0, 0, .478], .045, 1.155, E, axis="z", round=.1)], at=R([Ro*sin(63.3), yc+Ro*cos(63.3), 0]))], mirror="x"))
+    sh += [grp("Eave", eave), grp("consoles", [spl("c", [(xc, 2.10, .80, .045), (xc, 2.24, .86, .042), (xc, 2.38, .93, .040), (xc, 2.47, .955, .040)], E)], mirror="x")]
+    # drum and half dome against the wall
+    sh += [turned("drum", [(0, 2.45), (.76, 2.451), (.76, 2.90), (0, 2.901)], C), turned("cornice", [(0, 2.885), (.79, 2.886), (.835, 2.91), (.835, 2.945), (.80, 2.965), (0, 2.966)], E),
+           grp("leaves", [ball("leaf", [0, 2.80, 0], [.105, .135, .05], E, repeat=rad(28, .762))]),
+           dome("dome", 2.955, .54, .845, 24, E, J, mid=.36), lotus_cap("cap", 3.455, .33, .12, 16, C, E),
+           turned("finial", [(0, 3.55), (.075, 3.56), (.055, 3.60), (.105, 3.635), (.105, 3.66), (.05, 3.69), (.045, 3.71), (.075, 3.745), (.065, 3.79), (.030, 3.84), (.012, 3.89), (0, 3.91)], E)]
+    sh = [grp("all", sh), bx("wall_side", -2, 2, -1, 5, -2, 0, D, 0, mode="sub")]
+    about = ("Hanging window box, back flat on z 0, 2.2 wide, 3.9 high, 1.05 deep. Mass: half a ribbed bowl with a turned drop, a corbel of moulded slabs stepping out, a floor slab with a fringe of hanging buds. On it four turned columns, a parapet with pierced screens on three sides, and three cusped arches: a wide one in front, a small one on each side. Added: a bow shaped eave curved over the front like a bamboo roof, on two consoles, a drum with a leaf ring and half a ribbed dome with a lotus cap and finial against the wall. Open inside; the back is a plain slab.")
+    return about, tags("window", ["jharokha", "oriel window", "window balcony", "bay window", "palace window", "balcony"], "wall", {"Stone": CARVED("sandstone")}, setting=["palace", "home", "town"]), [L("Stone", sh, .75)]
 
 # ================================================================ writing
 IA = "indian/architecture/"

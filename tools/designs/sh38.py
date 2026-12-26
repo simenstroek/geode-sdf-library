@@ -538,7 +538,7 @@ def house_earth_lodge():
     dome[0] = lathe("earth", [0, 0, 0], [[2.82, 0], [2.86, Y0]]+[[r4(dr(Y0+(TOP-Y0)*t)), r4(Y0+(TOP-Y0)*t)] for t in (.15, .3, .45, .6, .72, .83, .91, .97, 1.0)], SOD)
     for i, (ang, r, w) in enumerate(((20, 1.9, 1.7), (85, 2.2, 1.4), (150, 1.7, 1.8), (215, 2.1, 1.5), (285, 1.8, 1.6), (335, 2.25, 1.3))):
         q = math.radians(ang)                                                   # slight unevenness, same green
-        dome.append(ball(f"rise{i}", R([r*math.sin(q), sy(r)-.20, r*math.cos(q)]), R([w, .48, w]), SOD, blend=.3))
+        dome.append(ball(f"rise{i}", R([r*math.sin(q), sy(r)-.225, r*math.cos(q)]), R([w*.75, .46, w*.75]), SOD, blend=.14))
     # bare earth round the smoke hole, with a ragged border
     edge = [cyl("mid", [0, 3, 0], .78, 2, BARE)]
     for i in range(11):
@@ -546,10 +546,16 @@ def house_earth_lodge():
         edge.append(cyl(f"bite{i}", R([r*math.sin(q), 3, r*math.cos(q)]), r4(rn.uniform(.17, .38)), 2, BARE, blend=.12))
     dome.append(grp("bare", [lathe("skin", [0, .016, 0], [[r4(dr(Y0+(TOP-Y0)*t)), r4(Y0+(TOP-Y0)*t)] for t in (.4, .6, .72, .83, .91, .97, 1.0)], BARE),
                              grp("outline", edge, mode="intersect")], blend=.05))
+    thin = [cyl("mid", [0, 3, 0], .98, 2, "#7c7640")]
+    for i in range(13):
+        q = 2*math.pi*(i+rn.uniform(-.3, .3))/13; r = rn.uniform(.86, 1.12)
+        thin.append(cyl(f"bite{i}", R([r*math.sin(q), 3, r*math.cos(q)]), r4(rn.uniform(.1, .28)), 2, "#7c7640", blend=.1))
+    dome.insert(-1, grp("worn", [lathe("skin", [0, .008, 0], [[r4(dr(Y0+(TOP-Y0)*t)), r4(Y0+(TOP-Y0)*t)] for t in (.4, .6, .72, .83, .91, .97, 1.0)], "#7c7640"),
+                                 grp("outline", thin, mode="intersect")], blend=.05))
     # the sod's edge: long overlapping strips along the eaves
     for i in range(1, N):
         lift = .05 if i % 2 else .0
-        dome.append(turn(f"eave{i}", 360/N*i+rn.uniform(-2, 2), [box("strip", R([rn.uniform(-.08, .08), 1.56+lift, 2.76+lift*.4]), R([rn.uniform(1.75, 2.0), .17, .52]), SOD, rotate=[r4(rn.uniform(18, 26)), 0, r4(rn.uniform(-2.5, 2.5))], round=.7)]))
+        dome.append(turn(f"eave{i}", 360/N*i+rn.uniform(-2, 2), [box("strip", R([rn.uniform(-.08, .08), 1.60+lift, 2.88+lift*.3]), R([rn.uniform(1.8, 2.05), .16, .50]), SOD, rotate=[r4(rn.uniform(26, 34)), 0, r4(rn.uniform(-3, 3))], round=.7)]))
     dome += [bx("porch_sod", -.82, .82, 1.78, 2.00, 2.4, 3.98, SOD, .6, blend=.12),
              ball("porch_rise", [.1, 1.94, 3.2], [1.3, .24, 1.3], SOD, blend=.15),
              bx("floor_cut", -5, 5, -2, 0, -5, 5, SOIL, mode="sub"),
@@ -558,15 +564,15 @@ def house_earth_lodge():
              post("smoke_hole", 0, 2.2, 3.8, 0, .27, "#241a12", mode="sub")]
     # thick tufts, each leaning its own way
     grass = []
-    spots = [(r, (i+rn.uniform(-.3, .3))*360/m) for r, m in ((2.55, 11), (2.0, 8), (1.35, 5)) for i in range(m)]
+    spots = [(r, (i+rn.uniform(-.3, .3))*360/m) for r, m in ((2.6, 11), (2.05, 8), (1.4, 5)) for i in range(m)]
     for j, (r, ang) in enumerate(spots):
         q = math.radians(ang); r += rn.uniform(-.14, .14); x, z = r*math.sin(q), r*math.cos(q)
         if abs(x) < .9 and z > 2.2: continue
         lx, lz = rn.uniform(-24, 24), rn.uniform(-24, 24)
-        for k, (dx, dz, tx, tz) in enumerate(((0, 0, 0, 0), (.09, .03, 4, -22), (-.07, .06, 21, 13), (-.01, -.09, -23, 4))):
-            h = rn.uniform(.27, .4) if k == 0 else rn.uniform(.2, .3)
+        for k, (dx, dz, tx, tz) in enumerate(((0, 0, 0, 0), (.13, .04, 4, -26), (-.1, .09, 24, 15), (-.01, -.13, -26, 4))):
+            h = rn.uniform(.38, .52) if k == 0 else rn.uniform(.28, .42)
             base = sy(math.hypot(x+dx, z+dz))-.09
-            grass.append(box(f"blade{j}_{k}", R([x+dx, base+h/2, z+dz]), R([.11, h, .09]), "#8b9c4e", cone=.85, rotate=R([lx+tx, 0, lz+tz])))
+            grass.append(box(f"blade{j}_{k}", R([x+dx, base+h/2, z+dz]), R([.16, h, .13]), "#90a152", cone=.86, rotate=R([lx+tx, 0, lz+tz])))
     wood = []
     for i in range(N):
         a = 360/N*(i+.5); ar = math.radians(a)
@@ -648,22 +654,22 @@ def courtyard_adobe():
     def wavy(n, a, b, y, r, c, k, amp=.045):
         """Rounded wall top from a to b (x, z) with a slightly wavy line."""
         pts = [(a[0]+(b[0]-a[0])*i/k, y+(rn.uniform(-amp, amp) if 0 < i < k else -.01), a[1]+(b[1]-a[1])*i/k) for i in range(k+1)]
-        return spl(n, pts, c, r, blend=.07)
+        return spl(n, pts, c, r, blend=.04)
     ad = [bx("floor", -3.0, 3.0, 0, .10, -2.5, 2.35, "#b4895f", .2),
           # back wall, side walls, front walls: body, wavy rounded top, thicker foot
           bx("back", -3.02, 3.02, .02, 2.72, -2.53, -2.02, AD, .12),
-          wavy("back_top", (-2.77, -2.275), (2.77, -2.275), 2.69, .255, AD, 7),
+          wavy("back_top", (-2.77, -2.275), (2.77, -2.275), 2.70, .245, AD, 7),
           bx("left", -2.99, -2.53, .02, 1.38, -2.2, 2.40, AD, .2, blend=.04), bx("right", 2.53, 2.99, .02, 1.38, -2.2, 2.40, AD, .2, blend=.04),
-          wavy("left_top", (-2.76, -2.15), (-2.76, 2.16), 1.37, .23, AD, 6), wavy("right_top", (2.76, -2.15), (2.76, 2.16), 1.37, .23, AD, 6),
+          wavy("left_top", (-2.76, -2.15), (-2.76, 2.16), 1.37, .22, AD, 6), wavy("right_top", (2.76, -2.15), (2.76, 2.16), 1.37, .22, AD, 6),
           bx("front_l", -2.97, -.9, .02, 1.36, 1.94, 2.40, AD, .2, blend=.04), bx("front_r", .9, 2.97, .02, 1.36, 1.94, 2.40, AD, .2, blend=.04),
-          wavy("front_l_top", (-2.76, 2.17), (-1.0, 2.17), 1.35, .23, AD, 3), wavy("front_r_top", (1.0, 2.17), (2.76, 2.17), 1.35, .23, AD, 3),
+          wavy("front_l_top", (-2.76, 2.17), (-1.0, 2.17), 1.35, .22, AD, 3), wavy("front_r_top", (1.0, 2.17), (2.76, 2.17), 1.35, .22, AD, 3),
           # the gateway is one block with the opening cut in it: no seams
           grp("gate", [bx("block", -1.14, 1.14, .02, 2.46, 1.84, 2.52, AD_L, .12),
-                       wavy("gate_top", (-.90, 2.18), (.90, 2.18), 2.36, .28, AD_L, 4, .03),
+                       wavy("gate_top", (-.84, 2.18), (.84, 2.18), 2.30, .30, AD_L, 4, .03),
                        bx("opening", -.62, .62, .09, 2.12, 1.0, 3.2, AD, .04, mode="sub")]),
-          bx("foot_b", -3.09, 3.09, 0, .55, -2.63, -1.98, AD_D, .5, blend=.28),
-          bx("foot_l", -3.07, -2.47, 0, .46, -2.3, 2.47, AD_D, .5, blend=.26), bx("foot_r", 2.47, 3.07, 0, .46, -2.3, 2.47, AD_D, .5, blend=.26),
-          bx("foot_fl", -3.05, -.84, 0, .42, 1.89, 2.48, AD_D, .5, blend=.24), bx("foot_fr", .84, 3.05, 0, .42, 1.89, 2.48, AD_D, .5, blend=.24),
+          bx("foot_b", -3.05, 3.05, 0, .50, -2.59, -2.00, AD_D, .3, blend=.13),
+          bx("foot_l", -3.03, -2.50, 0, .42, -2.25, 2.43, AD_D, .3, blend=.11), bx("foot_r", 2.50, 3.03, 0, .42, -2.25, 2.43, AD_D, .3, blend=.11),
+          bx("foot_fl", -3.0, -.9, 0, .40, 1.91, 2.44, AD_D, .3, blend=.11), bx("foot_fr", .9, 3.0, 0, .40, 1.91, 2.44, AD_D, .3, blend=.11),
           bx("foot_cut", -.62, .62, .10, .8, 1.0, 3.2, AD_D, .04, mode="sub")]
     # a small window through each side wall
     for x in (-2.76, 2.76):
@@ -675,8 +681,8 @@ def courtyard_adobe():
            grp("niche", [bx("b", .85, 1.4, 1.05, 1.5, -2.25, -1.6, AD_HOLE, .15), cyl("h", [1.125, 1.5, -1.92], .275, .65, AD_HOLE, axis="z")], mode="sub")]
     wood = [bx("door_lintel", -1.62, -.28, 1.94, 2.10, -2.2, -1.92, LOG, .25), bx("door_jamb_l", -1.50, -1.40, .08, 1.96, -2.14, -1.96, LOG_D, .2),
             bx("door_jamb_r", -.50, -.40, .08, 1.96, -2.14, -1.96, LOG_D, .2), bx("door_sill", -1.48, -.42, .06, .17, -2.2, -1.92, LOG_D, .2),
-            bx("gate_lintel", -1.02, 1.02, 2.0, 2.18, 1.90, 2.57, LOG, .2), bx("gate_jamb_l", -.68, -.55, .05, 2.02, 2.04, 2.28, LOG_D, .25),
-            bx("gate_jamb_r", .55, .68, .05, 2.02, 2.04, 2.28, LOG_D, .25)]
+            bx("gate_lintel", -1.02, 1.02, 2.0, 2.18, 1.90, 2.57, LOG, .2), bx("gate_jamb_l", -.66, -.50, .05, 2.02, 2.04, 2.28, LOG_D, .25),
+            bx("gate_jamb_r", .50, .66, .05, 2.02, 2.04, 2.28, LOG_D, .25)]
     for i, x in enumerate((-2.25, -1.55, -.6, .25, 1.15, 2.1)):
         y = 2.42+rn.uniform(-.02, .02); z1 = -1.55+rn.uniform(-.05, .05)
         wood += [crod(f"viga{i}", (x, y, -2.35), (x, y, z1), .095, LOG), crod(f"viga_end{i}", (x, y, z1-.02), (x, y, z1+.012), .062, LOG_L, round=0)]
