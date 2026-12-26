@@ -1,12 +1,13 @@
-# Wanted by the game: 135 models
+# Wanted by the game: 135 new models and 88 to make again
 
-Written 26 Dec 2026 for whoever has time to build. Recipes in the Everything Game already ask for each of these, so every one can be found
-in the game as soon as it is pushed. None of them exists in the library yet (checked against 13a0e351).
+Written 26 Dec 2026 for whoever builds them; nobody has been given this list yet. Recipes in the Everything Game already ask for each of the
+new ones; they show up there with its next build. None of them exists in the library yet (checked against 13a0e351).
 
 - Build them as `_brief/EVERYDAY.md` and `_brief/REDO.md` say: real size, plain default, no writing, logos or brands, `is` = the name below, tags.
 - Add the type to `everyday/types.json`, `food/types.json` or `vehicles/types.json` first. Use references, and more than one candidate for a keeper.
 - The groups are only for batches. Within a group the order is free; the first four groups are the quickest to do.
-- Take a name out of this list when its model is promoted, and push, so two machines never build the same one.
+- Take a name out of this list when its model is promoted, and push, so two machines never build the same one. Before a batch, write `(taken, <who>, <date>)` behind
+  its heading and push that first.
 - The eight ball and the parking meter have no digits; the shops show what they sell by their window, not by a sign.
 
 ## Everyday things (38)
@@ -42,4 +43,61 @@ fire station, post office, power plant, pharmacy, barber shop, jewelry store, fl
 chameleon, narwhal, swordfish, electric eel, frog prince, sloth hammock, snake charmer basket, knight figure, queen figure, prince figure, firefighter figure, pirate figure, angel figure, clown, jester, shield bearer, statue queen, wax statue
 
 Left out on purpose: dining set, theme park, zoo (sets of several things, put together in the game), constellation, and steam train (the same as
-steam locomotive). Also open, but kept by the first machine for now: the types that still carry `"redo"`.
+steam locomotive).
+
+# To make again (88)
+
+Quick placeholders that carry `"redo"` in their `type.json`. How: `_brief/REDO.md`. Take the `"redo"` line out when the new one is promoted,
+and the name out of this list.
+
+## everyday/architecture/buildings (1)
+
+bunker
+
+## everyday/props/clothing (2)
+
+barrette, moustache
+
+## everyday/props/decor (5)
+
+curtain, lampshade, paperweight, picture_frame, wallpaper_roll
+
+## everyday/props/furniture (1)
+
+tablecloth
+
+## everyday/props/garden (4)
+
+crosswalk, maze, road, sidewalk
+
+## everyday/props/household (10)
+
+bandage, chain, clothespin, hairbrush, hanger, perfume_bottle, photo_album, postcard, quilt, stickers
+
+## everyday/props/kitchen (6)
+
+cleaver, funnel, napkin, nutcracker, thermos, toothpicks
+
+## everyday/props/nature (19)
+
+amber, anthill, bamboo, buttercup, coal, dirt_pile, gravel_pile, iceberg, jade, moss_rock, mud_puddle, puddle, sand_pile, seeds, snow_pile, spider_web, thorn_branch, vine, violet
+
+## everyday/props/tech (2)
+
+cassette, thermometer
+
+## everyday/props/tools (3)
+
+ratchet, screw, wire
+
+## everyday/props/toys (12)
+
+baton, beanbag, confetti, finger_puppet, fishing_rod, handcuffs, kaleidoscope, kazoo, pinwheel, pogo_stick, sparkler, yo_yo
+
+## food/props/food (22)
+
+almonds, applesauce, asparagus, blackberry, caramel, chestnut, coleslaw, crackers, cranberries, flour_sack, fruitcake, fudge, ginger, gumdrops, peas, pecans, peppermint, pepperoni, pistachios, sprouts, sugar_cubes, taffy
+
+## vehicles/props/vehicles (1)
+
+train_track
