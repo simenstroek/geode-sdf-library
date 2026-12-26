@@ -599,7 +599,7 @@ def cloister_corner():
 BRK, BRK_J = "#a8654a", "#7d4a38"
 @design("architecture/buildings/house_corner_balcony")
 def house_corner_balcony():
-    W, EY, AY = 3.0, 6.0, 7.75
+    W, EY, AY = 3.0, 6.0, 7.45
     CH = 4.2          # chamfer: x + z <= CH
     R2 = math.sqrt(2)
     dc = CH/R2        # distance of the chamfer face from the axis
@@ -625,7 +625,7 @@ def house_corner_balcony():
         for s_ in (-1, 1):
             cx = u+s_*w/4
             if door:
-                for j, (a_, b_) in enumerate(((.08, .34), (.39, .66), (.71, .95))):
+                for j, (a_, b_) in enumerate(((.08, .45), (.55, .93))):
                     lf.append(B(f"p{s_}{j}", cx-w/4+.09, cx+w/4-.07, y0+h*a_, y0+h*b_, -.15, -.10, WD_L, round=.15))
             else:
                 lf += [B(f"v{s_}", cx-.02, cx+.02, y0, y0+h, -.15, -.10, WD_L), B(f"h{s_}", cx-w/4, cx+w/4, y0+h*.36, y0+h*.36+.04, -.15, -.10, WD_L), B(f"i{s_}", cx-w/4, cx+w/4, y0+h*.68, y0+h*.68+.04, -.15, -.10, WD_L)]
@@ -667,21 +667,21 @@ def house_corner_balcony():
     bc = [half("floor", Y-.14, Y, 1.55, WD), half("mould", Y-.30, Y-.12, 1.44, WD_D, round=.1), half("lip", Y-.05, Y+.03, 1.60, WD_D),
           half("under", Y-.48, Y-.28, 1.16, WD), half("under2", Y-.64, Y-.46, .80, WD_D),
           ringh("rail", Y+.90, Y+1.02, 1.56, 1.42, WD_D), ringh("kick", Y, Y+.09, 1.54, 1.44, WD_D),
-          ringh("head", 5.30, 5.46, 1.54, 1.38, WD_D)]
-    for i in range(17):
-        t = -90+180*(i+.5)/17
+          ringh("head", 5.14, 5.30, 1.54, 1.38, WD_D)]
+    for i in range(13):
+        t = -90+180*(i+.5)/13
         bc.append(cyl(f"bal{i}", R([1.49*sin(t), Y+.46, 1.49*cos(t)]), .035, .90, WD))
     for i, t in enumerate((-84, -38, 0, 38, 84)):
-        if i != 2: bc.append(cyl(f"post{i}", R([1.46*sin(t), (Y+5.34)/2, 1.46*cos(t)]), .075, r4(5.34-Y), WD, round=.1))
+        if i != 2: bc.append(cyl(f"post{i}", R([1.46*sin(t), (Y+5.18)/2, 1.46*cos(t)]), .075, r4(5.18-Y), WD, round=.1))
     for i, t in enumerate((-62, 0, 62)):
         bc.append(turn(f"corbel{i}", t, [B("c1", -.08, .08, Y-.52, Y-.14, .2, 1.34, WD_D, round=.1), B("c2", -.08, .08, Y-.86, Y-.5, .1, .66, WD_D, round=.2)]))
     wood.append(onf("round_balcony", 45, dc, bc))
     # its own little tiled roof
-    cone = [front("roof", [lathe("c", [0, 5.68, 0], [[1.80, -.26], [1.74, -.14], [.95, .14], [.25, .30]], TC_D)])]
+    cone = [front("roof", [lathe("c", [0, 5.52, 0], [[1.76, -.26], [1.70, -.14], [.95, .12], [.25, .26]], TC_D)])]
     pitch = math.degrees(math.atan2(.56, 1.55))
-    for i in range(15):
-        t = -84+168*i/14
-        cone.append(rod(f"rib{i}", (.2*sin(t), 6.01, .2*cos(t)), (1.82*sin(t), 5.45, 1.82*cos(t)), .085, TC if i % 2 else TC_L))
+    for i in range(13):
+        t = -83+166*i/12
+        cone.append(rod(f"rib{i}", (.2*sin(t), 5.81, .2*cos(t)), (1.78*sin(t), 5.29, 1.78*cos(t)), .085, TC if i % 2 else TC_L))
     tile.append(onf("balcony_roof", 45, dc, cone))
     # ---- hip roof with the corner taken off
     E, DC = W+.48, dc+.48

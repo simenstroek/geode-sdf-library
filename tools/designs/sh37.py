@@ -3,7 +3,7 @@ Usage: python tools/designs/sh37.py type ...   (writes candidates/cNN.json; reus
 import json, math, pathlib, random, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
-from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L
+from sdfkit import S, box, cyl, ball, lathe, grp, lin, rad, L, almond
 from ar04 import tags, R, rod, spl, pinnacle, MUD, MUD_D, MUD_L, DARK, PALM, PALM_D, PALM_L
 
 FUN, TYPES = {}, {}
@@ -32,6 +32,11 @@ def parch(n, cx, y0, w, spring, rise, z, d, c, **k):
     head = grp("head", [cyl("l", [cx+a-r, spring, z], r, d, c, axis="z"), cyl("r", [cx+r-a, spring, z], r, d, c, axis="z", mode="intersect"),
                         B("top", cx-a, cx+a, spring, top+.05, z-d/2, z+d/2, c, mode="intersect")])
     return grp(n, [B("body", cx-a, cx+a, y0, spring+.01, z-d/2, z+d/2, c), head], **k)
+def lancet(n, cx, y0, w, spring, rise, z, d, c, **k):
+    """Pointed arch with no shared or touching faces: a box up to the springing and the whole lens of the two arcs over it."""
+    a = w/2; r = (a*a+rise*rise)/(2*a)
+    return grp(n, [B("body", cx-a, cx+a, y0, spring, z-d/2, z+d/2, c),
+                   grp("lens", [cyl("l", [cx+a-r, spring, z], r, d, c, axis="z"), cyl("r", [cx+r-a, spring, z], r, d, c, axis="z", mode="intersect")])], **k)
 def horn(n, x, z, y, h, r, c=MUD, **k): return pinnacle(n, x, y, y+h, r, c, z=z, **k)
 def plank_door(n, x0, x1, y0, y1, z, t=.08, panels=0, hinge_left=True):
     """Leaf facing +z: planks cut by seams, three rails with nail heads, a ring."""
@@ -267,11 +272,11 @@ def gate_earth_towers():
              box("lip2", [0, TH+.45, 0], [1.6, .1, 1.22], MUD_L, round=.4),
              lathe("spike", [0, TH+1.65, 0], [[.40, -.78], [.34, -.35], [.22, .15], [.11, .55], [0, .80]], MUD, blend=.04)]
     mud.append(grp("towers", tower, at=[tx, 0, 0], mirror="x"))
-    mud += [B("jamb", .82, 1.2, 0, 2.5, -.55, .55, MUD, round=.3, mirror="x", blend=.05),
-            parch("surround", 0, 0, 2.1, 2.05, 1.2, 0, 1.0, MUD, blend=.04),
-            parch("passage", 0, -.2, 1.7, 1.95, 1.0, 0, 3.0, MUD_D, mode="sub"),
-            parch("rim_f", 0, -.2, 1.9, 2.0, 1.12, .52, .14, MUD_D, mode="sub"),
-            parch("rim_b", 0, -.2, 1.9, 2.0, 1.12, -.52, .14, MUD_D, mode="sub"),
+    mud += [B("jamb", .9, 1.2, 0, 2.5, -.55, .55, MUD, round=.3, mirror="x", blend=.05),
+            lancet("surround", 0, 0, 2.1, 2.05, 1.2, 0, 1.0, MUD),
+            lancet("passage", 0, -.3, 1.7, 1.95, 1.0, 0, 3.0, MUD_D, mode="sub"),
+            lancet("rim_f", 0, -.3, 1.94, 1.95, 1.14, .56, .24, MUD_D, mode="sub"),
+            lancet("rim_b", 0, -.3, 1.94, 1.95, 1.14, -.56, .24, MUD_D, mode="sub"),
             B("floor", -9, 9, -2, 0, -3, 3, MUD, mode="sub")]
     wood = []
     for i, y in enumerate((1.3, 2.0, 2.7, 3.4, 4.1, 4.8)):
@@ -369,20 +374,58 @@ def gate_ornate_earth():
 # ================================================================ 6 pinnacle with an egg
 @design("roofs/pinnacle_egg")
 def pinnacle_egg():
-    prof = [[.385, 0], [.43, .04], [.43, .14], [.415, .31], [.383, .49], [.33, .69], [.255, .89], [.175, 1.05], [.10, 1.16], [0, 1.19]]
-    mud = [lathe("cone", [0, .595, 0], [[r, y-.595] for r, y in prof], "#c08c55")]
-    mud.append(cyl("swell", [0, .055, 0], .438, .11, "#b98550", round=.9, blend=.04))
+    rnd = random.Random(12)
+    C, CL_, CD, CR = "#bd8953", "#d0a16a", "#a4713f", "#80532c"
+    prof = [[.385, 0], [.43, .045], [.425, .14], [.40, .31], [.365, .49], [.31, .69], [.235, .89], [.162, 1.05], [.098, 1.155], [0, 1.19]]
+    def pr(y): return next(r0+(r1-r0)*(y-y0)/(y1-y0) for (r0, y0), (r1, y1) in zip(prof, prof[1:]) if y0 <= y <= y1)
+    body = lambda n, grow, c, dx=0, dz=0, **k: lathe(n, [dx, .595, dz], [[max(0, r+grow), y-.595] for r, y in prof], c, **k)
+    def at(a, y, out=0): r = pr(y)+out; return [r*math.sin(a), y, r*math.cos(a)]
+    mud = [body("cone", 0, C),
+           body("lean_a", -.022, C, .03, .008, blend=.03), body("lean_b", -.024, C, -.022, .025, blend=.03), body("lean_c", -.028, C, -.016, -.032, blend=.03)]
+    # later coats of mud: two lifts with ragged lower and upper edges, and a few patches; crisp, a tone apart
+    def shard(n, a_, y, w, h, tilt, col):
+        return box(n, R(at(a_, y)), R([w, h, w]), col, rotate=[0, round(math.degrees(a_), 1), tilt], round=.55)
+    for i, (y0, y1, col) in enumerate(((.36, .52, "#c59159"), (.80, .93, "#b5824f"))):
+        band = [box("band", [0, (y0+y1)/2, 0], [1.2, y1-y0, 1.2], col, rotate=[3-7*i, 0, -4+6*i])]
+        band += [shard(f"t{j}", j*.483+rnd.uniform(-.1, .1), (y0 if j % 2 else y1)+rnd.uniform(-.025, .025), rnd.uniform(.08, .17), rnd.uniform(.06, .13), rnd.uniform(-40, 40), col) for j in range(13)]
+        mud.append(grp(f"lift{i}", [body("skin", .013, col), grp("edge", band, mode="intersect")]))
+    for i, (a_, y, w, col) in enumerate(((.3, .66, .15, "#c59159"), (2.4, .24, .19, "#b5824f"), (4.2, .65, .17, "#c59159"), (5.6, .25, .15, "#b5824f"))):
+        cut = [shard(f"s{j}", a_+rnd.uniform(-.25, .25), y+rnd.uniform(-.07, .07), w*rnd.uniform(.6, 1.0), w*rnd.uniform(.45, .85), rnd.uniform(-45, 45), col) for j in range(5)]
+        mud.append(grp(f"patch{i}", [body("skin", .0165, col), grp("edge", cut, mode="intersect")]))
+    # drying cracks: narrow, shallow, forked
+    cracks = []
+    def crack(n, a, y, steps, dy, wid):
+        pts = [(a, y)]
+        for j in range(steps): pts.append((pts[-1][0]+(1 if j % 2 else -1)*rnd.uniform(.02, .11), pts[-1][1]+dy*.62*rnd.uniform(.6, 1.3)))
+        for j, (p, q) in enumerate(zip(pts, pts[1:])):
+            w = wid*(1-.55*j/steps)
+            cracks.append(rod(f"{n}_{j}", at(*p, .009), at(*q, .009), w, CR, mode="sub", round=1))
+        return pts
+    for i, (a, y, steps, dy) in enumerate(((.05, .13, 6, .09), (.75, .78, 6, -.085), (2.5, .2, 5, .1), (3.9, .95, 6, -.095), (5.3, .14, 6, .085), (1.55, .55, 4, -.08))):
+        pts = crack(f"crack{i}", a, y, steps, dy, .0095)
+        if i % 2 == 0: crack(f"fork{i}", pts[2][0], pts[2][1], 3, dy*.6, .007)
+    mud += cracks
+    # soft uneven foot
+    for i in range(11):
+        a = i*.571+rnd.uniform(-.15, .15); rr = .385+rnd.uniform(-.01, .02)
+        mud.append(box(f"foot{i}", R([rr*math.sin(a), .04, rr*math.cos(a)]), R([rnd.uniform(.17, .28), rnd.uniform(.08, .15), rnd.uniform(.10, .15)]), C, rotate=[0, round(math.degrees(a)+rnd.uniform(-8, 8), 1), 0], round=.7, blend=.055))
     mud += [box("flat", [0, -.5, 0], [2, 1, 2], "#94602f", mode="sub")]
-    CUP, CUP_D = "#b39a5c", "#8c7642"
-    cup = [lathe("seat", [0, 1.19, 0], [[.085, -.06], [.11, -.025], [.11, .005], [.075, .03], [0, .032]], CUP_D),
-           cyl("band", [0, 1.17, 0], .113, .028, CUP, round=.5)]
-    for i in range(9):
-        cup.append(grp(f"p{i}", [spl("petal", [(0, 1.175, .07, .03), (0, 1.215, .105, .026), (0, 1.255, .12, .017), (0, 1.285, .136, .007)], CUP, .0)], rotate=[0, 40*i, 0]))
-    cup.append(ball("hollow", [0, 1.29, 0], [.148, .19, .148], CUP_D, mode="sub"))
-    egg = [lathe("egg", [0, 1.305, 0], [[0, -.095], [.04, -.085], [.067, -.057], [.078, -.019], [.077, .016], [.064, .056], [.042, .086], [.02, .099], [0, .102]], "#eee6cf")]
-    about = ("Mass: a hand patted mud cone 1.16 m high on a swollen flat foot. On its blunt tip a collar of nine pointed palm leaf petals holding one ostrich egg.")
-    return (about, tags("finial", ["ostrich egg pinnacle", "mud spire", "roof finial", "mosque pinnacle", "egg finial"], "roof", {"Mud": MUDL, "Straw": "straw", "Shell": {"material": "shell", "hollow": True}}, setting=["temple", "town"]),
-            [L("Mud", mud, .97), L("Straw", cup, .7), L("Shell", egg, .25)])
+    # cup of clay leaves hugging the egg, and the egg
+    CUP, CUP_D, CUP_L = "#bfa06a", "#96794a", "#cdb07a"
+    ey = 1.31
+    shell = [[0, -.095], [.04, -.085], [.067, -.057], [.078, -.019], [.077, .016], [.064, .056], [.042, .086], [.02, .099], [0, .102]]
+    cup_prof = [[.09, 1.16], [.082, 1.18], [.08, 1.20], [.092, 1.23], [.101, 1.26], [.114, 1.285], [.136, 1.315]]
+    bore = lambda: lathe("bore", [0, ey, 0], [[r*.965, y] for r, y in shell], CUP_D, mode="sub")
+    cuplathe = lambda n, c: lathe(n, [0, 1.2375, 0], [[r, y-1.2375] for r, y in cup_prof], c)
+    cup = [grp("seat", [cuplathe("s", CUP_D), bore(), B("low", -.2, .2, 1.1, 1.212, -.2, .2, CUP_D, mode="intersect")]),
+           cyl("collar", [0, 1.172, 0], .094, .03, CUP_D, round=.6)]
+    for i in range(8):
+        petal = [cuplathe("leaf", CUP if i % 2 else CUP_L), bore(), almond("point", [0, 1.17, .12], .048, .14, .2, CUP, mode="intersect"), B("tip", -.2, .2, 1.0, 1.297, -.2, .2, CUP, mode="intersect")]
+        cup.append(grp(f"petal{i}", [grp("p", petal)], rotate=[0, 45*i+10, 0]))
+    egg = [lathe("egg", [0, ey, 0], shell, "#eee6cf")]
+    about = ("Mass: a hand patted mud cone 1.16 m high with a soft uneven foot, later coats of mud with ragged edges and forked drying cracks. On its blunt tip a cup of eight pointed clay leaves gripping one ostrich egg.")
+    return (about, tags("finial", ["ostrich egg pinnacle", "mud spire", "roof finial", "mosque pinnacle", "egg finial"], "roof", {"Mud": MUDL, "Clay": "clay", "Shell": {"material": "shell", "hollow": True}}, setting=["temple", "town"]),
+            [L("Mud", mud, .97), L("Clay", cup, .7), L("Shell", egg, .25)])
 
 
 # ================================================================ 7 batammariba tower house
