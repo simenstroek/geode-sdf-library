@@ -453,8 +453,7 @@ def cloud2(n, x, y, s, P, tail=True, th=.085):
     if tail: k.append(spl("tail", [(.02, -.04, .0, .062), (-.05, -.13, .0, .048), (-.20, -.17, .0, .037), (-.34, -.12, .0, .014)], P["C"]))
     return grp(n, k, at=R([x, y, 0]), size=s)
 BEHIND = lambda c: box("behind", [0, 0, -.044], [2, 3, .08], c, mode="sub")
-def rocks(P, pts):
-    return [q for i, (x, y, a, b, t) in enumerate(pts) for q in (ball(f"rock{i}", [x, y, -.004], [a, b, .040], P["F"], rotate=[0, 0, t]), spl(f"crack{i}", [(x-a*.16, y+b*.40, .013, .0032), (x+a*.02, y+b*.12, .0165, .0036), (x-a*.05, y-b*.2, .0165, .0030)], P["G"], mode="sub"))]
+def rocks(P, pts): return [ball(f"rock{i}", [x, y, -.004], [a, b, .040], P["F"] if i % 2 else P["C"], rotate=[0, 0, t]) for i, (x, y, a, b, t) in enumerate(pts)]
 def ripple(P, x0, x1, y, m):
     p = (x1-x0)/m; return [grp(f"wave{y}", [cyl("o", [0, 0, 0], p*.56, .013, P["C"], axis="z", round=.3), cyl("i", [0, 0, .008], p*.42, .010, P["G"], axis="z", mode="sub"), cyl("c", [0, 0, 0], p*.27, .013, P["D"], axis="z", round=.3)], at=[(x0+x1)/2, y, 0], repeat=lin(m, 1, 1, p, 0, 0))]
 @design("furniture/screen_lacquer")

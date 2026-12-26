@@ -25,7 +25,7 @@ def leaf(n, x, y, a, l, w, z, c, g, bend=25, line=True, **k):
     for i, r in enumerate((.42, .92, 1.0, .66, .0)):
         pts.append((*p, z, max(.010, w*r))); b = a+bend*i/4; p = (p[0]+st*cs(b), p[1]+st*sn(b))
     out = [spl(n, pts, c, **k)]
-    if line: out.append(spl(n+"_rib", [(q[0], q[1], z+q[3]+.004, .0105) for q in pts[:4]], g, mode="sub", **k))
+    if line: out.append(spl(n+"_rib", [(q[0], q[1], z+q[3]+.0065, .0105) for q in pts[:4]], g, mode="sub", **k))
     return out
 def swirl(n, cx, cy, r, a0, hand, t, z, c, lead=(), turns=1.3, t1=None, core=.2, per=10):
     return spl(n, [(x, y, z, w) for x, y, w in sp(cx, cy, r, turns, a0, hand, t, lead=lead, t1=t1 or t*.8, core=core, per=per)], c)
@@ -45,12 +45,12 @@ def arch_lobed():
     tip = 2.31
     lob = []
     for a, b in zip(cusp, cusp[1:]):
-        a, b = np.array(a), np.array(b); ch = np.linalg.norm(b-a); r = .56*ch; u = (b-a)/ch; nn = np.array([-u[1], u[0]])   # to the inside
+        a, b = np.array(a), np.array(b); ch = np.linalg.norm(b-a); r = .60*ch; u = (b-a)/ch; nn = np.array([-u[1], u[0]])   # to the inside
         lob.append((*((a+b)/2+nn*math.sqrt(r*r-ch*ch/4)), r))
     def opening(n, g, z0, z1, c, **k):
         """The lobed shape grown by g, between z0 and z1, from the impost up."""
         dz, zm = z1-z0, (z0+z1)/2
-        kids = [trap(f"t{i}", 2*(xa+g*.6), 2*(xb+g*.6), ya-(.004 if i else 0), yb+.004, dz, c, z=zm) for i, ((xa, ya), (xb, yb)) in enumerate(zip(cusp, cusp[1:]))]
+        kids = [trap(f"t{i}", 2*(xa+g*.6), 2*(xb+g*.6), ya-(.012 if i else 0), yb+.012, dz, c, z=zm) for i, ((xa, ya), (xb, yb)) in enumerate(zip(cusp, cusp[1:]))]
         kids += [cyl(f"lobe{i}", R([x, y, zm]), r+g, dz, c, axis="z", **M) for i, (x, y, r) in enumerate(lob)]
         # the ogee point: a block bitten by two circles through the last cusp and the tip
         p, q = np.array([.28+g*.75, 2.0+g*.62]), np.array([0, tip+1.7*g]); Rr = np.linalg.norm(q-p)*.80; mid = (p+q)/2; e = (q-p)/np.linalg.norm(q-p); no = np.array([-e[1], e[0]])
@@ -59,12 +59,12 @@ def arch_lobed():
         kids.append(grp("point", [bx("b", -p[0], p[0], 1.9, q[1], z0, z1, c), cyl("bite", R([*cc, zm]), Rr, dz+.2, c, axis="z", mode="sub", **M)]))
         return grp(n, kids+[bx("sill", -2, 2, imp, 5, z0-.1, z1+.1, c, mode="intersect")], **k)
     body = [bx("mass", -W2, W2, 0, H, -d, d, CO, .05), bx("ledge", .70, .86, imp-.095, imp, -d-.012, d+.012, CO_L, .2, **M), grp("low_hole", [bx("low", -.755, .755, -1, imp-.10, -1, 1, CO_D)], mode="sub")]
-    body += [bx("gap", -.69, .69, -1, imp+.01, -1, 1, CO_D, mode="sub")]
+    gap = bx("gap", -.695, .695, -1, imp+.02, -1, 1, CO_D, mode="sub")
     zf = d-fl
     # front face; the group is mirrored to the back
-    f = [bx("rim_o", -px-.075, px+.075, imp-.02, py+.075, .10, d+.012, CO_L, .06), bx("rim_step", -px-.035, px+.035, imp-.1, py+.035, d-.015, 1, CO_D, mode="sub"), bx("field", -px, px, imp-.1, py, zf, 1, CO_D, mode="sub")]
+    f = [bx("rim_o", -px-.075, px+.075, imp-.02, py+.075, .10, d+.012, CO_L, .06), bx("rim_step", -px-.035, px+.035, imp-.1, py+.035, d-.015, 1, CO_D, mode="sub"), bx("field", -px, px, imp-.1, py, .05, 1, CO_D, mode="sub")]
+    body.append(bx("sink", -px, px, imp+.0, py, zf, 1, CO_D, mode="sub", mirror="z"))
     f = [grp("panel", f+[bx("foot", -2, 2, imp, 5, -1, 1, CO, mode="intersect")])]
-    face_cut = bx("sink", -px, px, imp+.0, py, zf, 1, CO_D, mode="sub", mirror="z")
     f += [opening("a1", .135, .1, d-.002, CO_L), opening("a2", .100, d-.030, 1, CO_D, mode="sub"), opening("a3", .062, .1, d-.012, CO_L), opening("a4", .030, d-.040, 1, CO_D, mode="sub")]
     v = []; z = zf+.006; t = .021
     # roundel in the corner
@@ -73,13 +73,13 @@ def arch_lobed():
     # stem along the top into the middle
     v += [swirl("top1", .635, 2.42, .105, 0, 1, t, z, CO_L, lead=[(.79, 2.25), (.765, 2.33)]), swirl("top2", .40, 2.455, .080, 180, -1, t, z, CO_L, lead=[(.53, 2.24), (.40, 2.25), (.33, 2.34)]),
           swirl("top3", .205, 2.505, .050, 0, 1, t*.9, z, CO_L, lead=[(.29, 2.37), (.27, 2.43)], turns=1.0)]
-    v += leaf("l1", .50, 2.31, 75, .20, .026, z, CO_L, CO_D, 30)+leaf("l2", .66, 2.28, 200, .17, .026, z, CO_L, CO_D, -35)+leaf("l3", .30, 2.44, 90, .11, .022, z, CO_L, CO_D, 40, False)+leaf("l4", .765, 2.44, 60, .12, .022, z, CO_L, CO_D, 40, False)
+    v += leaf("l1", .50, 2.29, 78, .24, .036, z, CO_L, CO_D, 30)+leaf("l2", .55, 2.265, 5, .22, .036, z, CO_L, CO_D, 30)+leaf("l3", .30, 2.42, 85, .14, .026, z, CO_L, CO_D, 45)+leaf("l4", .765, 2.42, 65, .15, .028, z, CO_L, CO_D, 40)+leaf("l5", .36, 2.235, 160, .16, .030, z, CO_L, CO_D, -45)
     # down the side
     v += [swirl("s1", 1.085, 2.00, .095, 90, -1, t, z, CO_L, lead=[(.86, 1.99), (.93, 2.09), (1.02, 2.115)]), swirl("s2", 1.075, 1.675, .095, 180, 1, t, z, CO_L, lead=[(1.17, 1.90), (1.06, 1.83), (.985, 1.77)]),
           swirl("s3", 1.110, 1.375, .080, 0, -1, t, z, CO_L, lead=[(1.03, 1.58), (1.13, 1.535), (1.185, 1.46)]), swirl("s4", 1.115, 1.10, .072, 180, 1, t, z, CO_L, lead=[(1.18, 1.30), (1.09, 1.245), (1.045, 1.17)]),
           swirl("s5", 1.100, .895, .062, 0, -1, t, z, CO_L, lead=[(1.09, 1.03), (1.155, .98)], turns=1.1)]
-    v += leaf("m1", .90, 1.90, 60, .16, .026, z, CO_L, CO_D, 45)+leaf("m2", 1.18, 1.83, 250, .13, .022, z, CO_L, CO_D, -30, False)+leaf("m3", .965, 1.70, 100, .16, .024, z, CO_L, CO_D, -40)+leaf("m4", 1.01, 1.50, 80, .13, .022, z, CO_L, CO_D, -40, False)\
-        +leaf("m5", 1.19, 1.26, 250, .11, .020, z, CO_L, CO_D, -30, False)+leaf("m6", 1.02, .87, 95, .15, .022, z, CO_L, CO_D, -30, False)
+    v += leaf("m1", .90, 1.97, 285, .20, .036, z, CO_L, CO_D, 25)+leaf("m2", 1.185, 1.87, 262, .15, .026, z, CO_L, CO_D, -25)+leaf("m3", .995, 1.76, 250, .17, .034, z, CO_L, CO_D, 40)+leaf("m4", 1.045, 1.56, 265, .15, .030, z, CO_L, CO_D, 30)\
+        +leaf("m5", 1.19, 1.29, 262, .13, .024, z, CO_L, CO_D, -25)+leaf("m6", 1.075, 1.24, 262, .12, .026, z, CO_L, CO_D, 25)+leaf("m7", 1.02, .84, 100, .17, .026, z, CO_L, CO_D, -20)+leaf("m8", 1.19, 1.62, 262, .13, .022, z, CO_L, CO_D, -20)
     faces = grp("faces", f+[grp("vine", v, **M)], mirror="z")
     joints = [bx(f"j{i}", x0, x1, y-.005, y+.005, -1, 1, CO_J, mode="seam", blend=.014, chamfer=True, **M) for i, (x0, x1, y) in enumerate(((.5, 2, imp-.05-.045), (px+.078, 2, 1.86)))]
     chips = [box(f"chip{i}", R(p), R(s), CO_D, rotate=R(a), mode="sub") for i, (p, s, a) in enumerate((((1.39, 1.87, .28), (.09, .10, .07), (20, 35, 40)), ((-1.39, 2.76, .27), (.14, .10, .12), (30, 20, 40)), ((-.73, .02, .29), (.13, .10, .08), (35, 25, 15)), ((1.40, .60, .27), (.07, .16, .07), (10, 45, 12)),
@@ -91,7 +91,7 @@ def arch_lobed():
     about = ("Mass: a square stone frame on two plain piers. Cut: a many-lobed opening that ends in an ogee point (one circle per lobe), the same outline grown four times as stepped mouldings, a sunk spandrel field inside a moulded border. "
              "Added: roundel with a rosette in each corner, a vine of curls and grooved leaves down to the impost ledge. Joints at the imposts and in the border; chips and coral pores. Mirror x, both faces alike.")
     return about, tags("arch", ["lobed arch", "cusped arch", "scalloped arch", "carved archway", "swahili arch", "coral stone arch"], "opening", {"Stone": LIME}, cut={"shape": "rect", "at": [0, 0, 0], "size": [2.16, 2.52]}, setting=["home", "palace"]), \
-        [L("Stone", body+[faces, opening("hole", 0, -1, 1, CO_D, mode="sub"), *joints, *chips, *pore], .92)]
+        [L("Stone", body+[faces, opening("hole", 0, -1, 1, CO_D, mode="sub"), gap, *joints, *chips, *pore], .92)]
 
 
 WD, WD_L, WD_D = "#85593a", "#9a6a46", "#4f3120"
@@ -99,7 +99,7 @@ TEAK = {"material": "teak", "finish": ["carved"]}
 DW, DH = 1.28, 2.08                                        # what stands in the frame: the door
 def fret(n, at, pitch, w, l, m, z, c, along="y", hand=1, b=.026, h=.05):
     """Row of m square hooks, each a bar bent four times. One repeated box a bar."""
-    u, v = w/2-b/2, l/2-b/2; q = [(-u, 0, b, l), (0, v, w, b), (u, .0+b*.0, b, l), (b*1.0, -v, w-2*b, b), (b*-.0, -.13*l, b, l*.62)]
+    u, v = w/2-b/2, l/2-b/2; q = [(-u, 0, b, l), (0, v, w, b), (u, .0+b*.0, b, l), ((w/2-b/2)/2, -v, w/2+b/2, b), (0, -.13*l, b, l*.62)]
     out = []
     for i, (x, y, a, d_) in enumerate(q):
         x *= hand; X, Y, A_, D_ = (x, y, a, d_) if along == "y" else (y, x, d_, a)
@@ -129,16 +129,16 @@ def doorframe_swahili():
     for k in range(m):
         s = 1 if k % 2 else -1; yy = y0+q*(k+.5)            # the wave bends to -s*... on this step
         side_ = 1 if k % 2 == 0 else -1; x = xm-side_*.030
-        v.append(swirl(f"curl{k}", x, yy-.004, .088, 90 if side_ > 0 else 90, side_, .017, z, WD_L, turns=.95, core=.52, per=9))
+        v.append(swirl(f"curl{k}", x, yy, .092, 0 if side_ > 0 else 180, side_, .017, z, WD_L, turns=1.05, core=.50, per=9))
         v.append(rosette(f"rose{k}", x, yy-.004, .042, z+.004, WD_L, WD_D, 5, .034))
-        v += leaf(f"lf{k}", xm-side_*.112, yy-q*.36, 90-side_*8, .105, .018, z, WD_L, WD_D, side_*50, False)
-        v += leaf(f"lg{k}", xm+side_*.118, yy+q*.47, 262+side_*10, .080, .015, z, WD_L, WD_D, -side_*40, False)
+        for u in (1, -1): v += leaf(f"lf{k}{u}", xm-side_*.015, yy+u*q*.43, 90+side_*(90-u*-22), .118, .021, z, WD_L, WD_D, u*side_*25)
     vt = []; ym = (t0+H-.045)/2; xe = xm; m = 4; q = xe/m
     vt.append(spl("stem", [(q*(k/4), ym-a*math.sin(math.pi*(k/4)), z, .019) for k in range(4*m+1)], WD_L))
     for k in range(m):
         side_ = -1 if k % 2 == 0 else 1; yy = ym-side_*.030; x = q*(k+.5)
-        vt.append(swirl(f"curl{k}", x, yy, .088, 0, -side_, .017, z, WD_L, turns=.95, core=.52, per=9)); vt.append(rosette(f"rose{k}", x, yy, .042, z+.004, WD_L, WD_D, 5, .034))
-        vt += leaf(f"lf{k}", x-q*.36, ym-side_*.112, side_*8, .105, .018, z, WD_L, WD_D, -side_*50, False)+leaf(f"lg{k}", x+q*.47, ym+side_*.118, 188-side_*10+180-180, .080, .015, z, WD_L, WD_D, side_*40, False)
+        vt.append(swirl(f"curl{k}", x, yy, .092, 90*side_, -side_, .017, z, WD_L, turns=1.05, core=.50, per=9)); vt.append(rosette(f"rose{k}", x, yy, .042, z+.004, WD_L, WD_D, 5, .034))
+        for u in (1, -1):
+            if k < m-1 or u < 0: vt += leaf(f"lf{k}{u}", x+u*q*.43, ym-side_*.015, -side_*90-side_*u*22*-1, .118, .021, z, WD_L, WD_D, -u*side_*25)
     # corner flower where the bands meet
     vt.append(rosette("corner", xm, ym+.005, .098, z+.006, WD_L, WD_D, 8, .05))
     # frieze: large scrolls in pairs beside a middle flower
@@ -147,7 +147,7 @@ def doorframe_swahili():
     for k in range(3):
         x = .245+.215*k; s = 1 if k % 2 else -1
         fm += [swirl(f"f{k}", x, fy, .088, 90*s+180, s, .019, zz, WD_L, lead=[(x-.155, fy+s*.055), (x-.075, fy+s*-.0+s*.092*-0+s*.098)] if 0 else (), turns=1.15, core=.42, per=9), rosette(f"fr{k}", x, fy, .034, zz+.004, WD_L, WD_D, 5, .034)]
-        fm += leaf(f"fl{k}", x-.105, fy-s*.09, 90*s, .15, .018, zz, WD_L, WD_D, -30*s, False)
+        fm += leaf(f"fl{k}", x-.107, fy-s*.085, 90*s, .165, .024, zz, WD_L, WD_D, -30*s)
     fv.append(grp("pairs", fm, **M))
     front_ = grp("faces", cuts and [*beads, *foot, *fr, grp("vine_side", v, **M), grp("vine_top", vt, **M), *fv], mirror="z")
     joints = [bx("mitre", W2-.4, W2+.1, t0-.021, t0-.015, -1, 1, WD_D, mode="seam", blend=.006, chamfer=True, **M)] if 0 else []
@@ -181,7 +181,7 @@ def door_swahili():
         yy = yb+P*j; b0, b1 = yy+.115, yy+P-.045; hb = b1-b0; bm = (b0+b1)/2
         post += [bx(f"blk{j}", -.068, .068, b0, b1, zl1, zc+.040, WD, .16), bx(f"pan{j}", -.046, .046, b0+.024, b1-.024, zc+.022, 1, WD_D, mode="sub")]
         if j % 2: post += [almond(f"seed{j}", R([0, bm, zc+.018]), .026, hb/2-.036, .040, WD_L), *[bx(f"bar{j}{k}", -.044, .044, bm+k*hb*.21-.006, bm+k*hb*.21+.006, zc+.0, zc+.036, WD_L, .3) for k in (-1, 1)]]
-        else: post += [box(f"slat{j}", R([0, bm, zc+.020]), R([.014, hb-.075, .036]), WD_L, round=.3, repeat=lin(3, 1, 1, .029, 0, 0)), ball(f"bud{j}", R([0, bm, zc+.026]), [.052, .052, .052], WD_L)]
+        else: post += [rh(f"loz{j}", .040, hb/2-.030, .034, WD_L, at=R([0, bm, zc+.018])), rh(f"loz_in{j}", .024, hb/2-.062, .05, WD_D, at=R([0, bm, zc+.030]), mode="sub"), ball(f"bud{j}", R([0, bm, zc+.024]), [.034, .050, .040], WD_L)]
         post += [bx(f"collar{j}", -.070, .070, b1-.002, b1+.018, zl1, zc+.048, WD_L, .45), bx(f"foot{j}", -.070, .070, b0-.018, b0+.002, zl1, zc+.048, WD_L, .45)]
         # cup of leaves between two blocks
         c0, c1 = yy-.030, b0-.014

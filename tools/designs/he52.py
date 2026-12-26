@@ -141,7 +141,7 @@ def kiosk(y, hw, hc, C, D, E, J, base=.35, rib=0):
     """Square domed kiosk standing on y: hw half width to the column axes, hc column height. Returns (stone, brass)."""
     f = y+base; t = f+hc; b = hw+.20
     q = [post_col("c", hw, f-.01, t, hw, .095, C, E)]
-    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.62, hw-.16, .20, C, E, 3)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
+    q += [seg("lf", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.62, hw-.16, .20, C, E, 2)], [0, 0, hw]), seg("ls", [lintel("l", 2*hw, t-.68, t+.28, hw-.22, t-.66, hw-.17, .14, C, E, 3)], [hw, 0, 0], 90),
           bx("pier", hw-.12, hw+.12, t-.05, t+.28, hw-.12, hw+.12, E)]
     sh = [bx("base0", -b-.06, b+.06, y, y+.08, -b-.06, b+.06, D), bx("base1", -b, b, y+.07, f-.07, -b, b, C), bx("base2", -b-.07, b+.07, f-.08, f, -b-.07, b+.07, E), grp("bays", q, mirror="xz"),
           bx("roof", -hw-.16, hw+.16, t+.24, t+.38, -hw-.16, hw+.16, E), hood("eave", t+.30, hw+.12, hw+.12, .44, .22, .06, C, E), octa("drum", t+.50, t+.74, hw+.13, C), octa("drum1", t+.72, t+.80, hw+.19, E)]
@@ -209,6 +209,76 @@ def gate_chhatris():
     about = ("Mass: a red sandstone gate block 8.4 m wide, 3 m deep and 7.4 m high between two wings 1 m thick with the profile of the 6 m fort wall, 12 m from end to end and 11.6 m to the finials. Cut: a sunk front field, a pointed arch with a cusped inner arch and an open passage, buff panels with cusped niches, a small doorway and a pierced window in each wing. Repeats: corbels, frieze panels, merlons, joints as seams. Added: two hanging window balconies with bowed roofs, a deep sloping eave on corbels, two open domed kiosks on four columns with brass finials, white marble line inlay and stars. Mirror symmetric in x. Wall sockets at x +-6.")
     return about, tags("gate", ["palace gate", "city gate", "archway", "rajput gate", "chhatri gate", "gateway"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), "Marble": M("marble"), "Brass": M("brass", hollow=True)}, setting=["palace", "town", "fortress"], sockets=walls(6.0)), \
         [L("Stone", sh, .85), L("Marble", mar, .4), L("Brass", [grp("k", [grp("t", kb, at=[3.17, 0, .17])], mirror="x")], .25, 1)]
+
+def kalash(k, s=1., x=0., z=0.):
+    """Brass pot finial standing at height k."""
+    q = [(0, -.08), (.10, -.07), (.10, 0), (.06, .04), (.055, .08), (.15, .16), (.175, .25), (.13, .34), (.055, .40), (.05, .43), (.11, .49), (.05, .57), (.04, .66), (.07, .71), (.03, .77), (.012, 1.02), (0, 1.03)]
+    return grp("kalash", [turned("k", [(r*s, k+v*s) for r, v in q], "#b98f3c")], at=R([x, 0, z]))
+def pierced(n, w, y0, y1, d, c, cl, cd, p=.24, r=.085):
+    """Pierced parapet panel facing z, centred on x 0: rails, a field of staggered round holes."""
+    m = max(1, round((w-.10)/p)); p = (w-.10)/m; ym = (y0+y1)/2
+    return grp(n, [grp("f", [bx("fld", -w/2, w/2, y0, y1, -d*.35, d*.35, c), turnrep("h", [0, ym, 0], 2*r, 1, cd, m, 2, p, p*1.02, mode="sub"), turnrep("h2", [0, ym, 0], r*.95, 1, cd, max(1, m-1), 3, p, p*1.02, mode="sub")]),
+                   bx("low", -w/2, w/2, y0-.09, y0+.01, -d/2, d/2, cl), bx("top", -w/2, w/2, y1-.01, y1+.08, -d/2-.03, d/2+.03, cl)])
+def palace_pavilion():
+    C, D, E, J = BUFF, BUFF_D, BUFF_L, BUFF_J; RF, RFD = "#dccdaa", "#bfae88"
+    X1, Z1, f1, s1, t1 = 6.0, 3.6, 1.05, 3.30, 4.62          # ground floor: column axes, floor, springing, top of the arches; bays 2.4
+    X2, Z2, f2, s2, t2 = 5.5, 3.3, 5.18, 7.05, 8.18          # upper floor: bays 2.2
+    sh = [bx("p0", -6.5, 6.5, 0, .20, -4.1, 4.1, D), bx("p1", -6.38, 6.38, .19, .88, -3.98, 3.98, C), bx("p2", -6.52, 6.52, .86, f1, -4.12, 4.12, E), bx("p3", -6.42, 6.42, .20, .28, -4.02, 4.02, E)]
+    sh.append(grp("plinth_cut", [box("f", [0, .57, 0], [.98, .34, 2*3.98-.10], D, repeat=lin(11, 1, 1, 1.15, 0, 0)), ] if False else [box("f", [0, .57, 3.98], [.98, .36, .10], D, repeat=lin(11, 1, 1, 1.15, 0, 0)), box("b", [0, .57, -3.98], [.98, .36, .10], D, repeat=lin(11, 1, 1, 1.15, 0, 0)), box("s", [6.38, .57, 0], [.10, .36, .98], D, repeat=lin(1, 1, 7, 0, 0, 1.12)), box("t", [-6.38, .57, 0], [.10, .36, .98], D, repeat=lin(1, 1, 7, 0, 0, 1.12))], mode="sub"))
+    def storey(X, Z, f, sp, t, nx, nz, r):
+        """One quarter of an arcade: columns, cusped arches, a strip and a bracket over every column."""
+        px, pz = 2*X/nx, 2*Z/nz; q = []; xs = [X-px*i for i in range(nx//2+1) if X-px*i > .1]; zs = [Z-pz*i for i in range(nz//2+1) if Z-pz*i > .1]
+        spots = [(x, Z, 0) for x in xs]+[(X, z, 90) for z in zs[1:]]
+        for i, (x, z, a) in enumerate(spots):
+            q.append(post_col(f"col{i}", x, f-.01, sp+.02, z, r, C, E))
+            if i: q.append(seg(f"over{i}", [bx("strip", -.13, .13, sp, t+.02, 0, .15, E), bx("b0", -.07, .07, t-.20, t+.04, .1, .34, C), bx("b1", -.06, .06, t-.06, t+.08, .1, .60, E)], [x, 0, z], a))
+        q.append(bx("corner", X-.16, X+.16, sp, t+.02, Z-.16, Z+.16, E))
+        q.append(grp("cbr", [bx("b0", -.07, .07, t-.20, t+.04, .1, .44, C), bx("b1", -.06, .06, t-.06, t+.08, .1, .84, E)], at=R([X, 0, Z]), rotate=[0, 45, 0]))
+        ax, az = px/2-.33, pz/2-.33; rise = t-sp-.34
+        for i in range(nx//2+1): q.append(seg(f"af{i}", [lintel("l", px+.01, sp, t, ax, sp+.02, rise, .20, C, E, 3)], [px*i, 0, Z]))
+        for i in range(nz//2+1): q.append(seg(f"as{i}", [lintel("l", pz+.01, sp, t, az, sp+.02, rise, .20, C, E, 3)], [X, 0, pz*i], 90))
+        return grp(f"storey{f}", q, mirror="xz")
+    sh += [storey(X1, Z1, f1, s1, t1, 5, 3, .17), storey(X2, Z2, f2, s2, t2, 5, 3, .14)]
+    # walled room behind the ground floor arcade, a stair in it
+    xr, zr = 3.6, 1.5
+    room = [bx("w", -xr, xr, f1-.02, t1+.1, -zr, zr, C), bx("in", -xr+.28, xr-.28, f1-.01, t1+.02, -zr+.28, zr-.28, D, mode="sub"),
+            grp("ways", [cusped("d", .55, 2.70, .68, f1, 3, 4, D), grp("sd", [grp("t", [cusped("d", .55, 2.70, .68, f1, 3, 9, D)], rotate=[0, 90, 0])])], mode="sub")]
+    room += [grp("wins", [bx("w", 2.4-.50, 2.4+.50, 1.75, 3.15, zr-.10, zr+1, D), bx("wb", 2.4-.50, 2.4+.50, 1.75, 3.15, -zr-1, -zr+.10, D)], mode="sub", mirror=None) if False else
+             grp("wins", [grp("m", [bx("w", 1.92, 2.88, 1.75, 3.15, zr-.09, zr+1, D)], mirror="xz")], mode="sub")]
+    sh.append(grp("Room", room))
+    sh.append(grp("room_trim", [bx("fr", 1.80, 3.0, 1.63, 1.75, zr-.05, zr+.10, E), bx("hd", 1.80, 3.0, 3.15, 3.27, zr-.05, zr+.12, E), box("bar", [2.4, 2.45, zr-.07], [.05, 1.4, .06], E, repeat=lin(5, 1, 1, .19, 0, 0)), box("bar2", [2.4, 2.45, zr-.07], [.98, .05, .06], E, repeat=lin(1, 6, 1, 0, .23, 0)),
+                                 grp("dr", [cusped("o", .63, 2.70, .78, f1, 3, .10, E, z=zr), cusped("i", .55, 2.70, .68, 0, 3, 1, E, z=zr, mode="sub")]), bx("base", 0, xr+.05, f1, f1+.22, zr-.1, zr+.05, E), bx("bases", xr-.1, xr+.05, f1, f1+.22, 0, zr+.05, E), bx("cut", -1, .56, 0, 1.4, zr-.5, zr+.5, E, mode="sub"), bx("cut2", xr-.5, xr+.5, 0, 1.4, -1, .56, E, mode="sub")], mirror="xz"))
+    n = 21; rs = (f2-f1)/n; run = .275; xs0 = -2.95
+    sh.append(grp("Stair", [bx(f"s{i}", xs0+run*i, xs0+run*n, f1+rs*i-.01, f1+rs*(i+1), -1.24, -.30, D if i % 2 else C) for i in range(n)]))
+    # floor between the storeys, lower eave
+    hole = lambda c: bx("hole", -.9, xs0+run*n+.01, 4.0, 9, -1.23, -.30, c, mode="sub")
+    sh += [grp("Floor", [bx("beam", -X1-.18, X1+.18, t1-.02, t1+.18, -Z1-.18, Z1+.18, E), hood("eave", t1-.02, X1+.10, Z1+.10, 1.15, .52, .08, C, E), bx("deck", -6.2, 6.2, t1+.1, f2, -3.95, 3.95, C),
+                         box("ej", [0, t1+.2, 0], [.004, 1.2, 12], J, mode="seam", blend=.018, repeat=lin(13, 1, 1, 1.0, 0, 0)), box("ejs", [0, t1+.2, 0], [20, 1.2, .004], J, mode="seam", blend=.018, repeat=lin(1, 1, 9, 0, 0, 1.0)), hole(D)]),
+           grp("well_curb", [bx("o", -1.02, xs0+run*n+.01, f2-.02, f2+.55, -1.35, -.18, C), bx("i", -.90, 9, 4, 9, -1.23, -.30, C, mode="sub")])]
+    # balustrade round the upper floor
+    xr2, zr2 = 6.08, 3.83; pw = 2*xr2/5; pz = 2*zr2/3
+    rail = [seg(f"f{i}", [pierced("p", pw, f2+.14, f2+.74, .16, C, E, J)], [pw*i, 0, zr2]) for i in range(3)]+[seg(f"s{i}", [pierced("p", pz, f2+.14, f2+.74, .16, C, E, J)], [xr2, 0, pz*i], 90) for i in range(2)]
+    post = lambda n, x, z: grp(n, [bx("p", -.12, .12, f2-.06, f2+.92, -.12, .12, C), bx("c", -.16, .16, f2+.90, f2+.98, -.16, .16, E), bud("b", f2+.96, .10, .22, E)], at=R([x, 0, z]))
+    rail += [post("p0", pw/2, zr2), post("p1", pw*1.5, zr2), post("p2", xr2, zr2), post("p3", xr2, pz/2)]
+    sh.append(grp("Rail", rail, mirror="xz"))
+    # upper eave, cornice and vaulted roof
+    y = t2; yb = y+.62; A, B, H, rx = 5.35, 3.15, 1.72, 2.1
+    sh += [bx("beam2", -X2-.18, X2+.18, y-.02, y+.18, -Z2-.18, Z2+.18, E), hood("eave2", y-.02, X2+.10, Z2+.10, .95, .42, .08, C, E), bx("cor0", -A-.12, A+.12, y+.30, yb-.10, -B-.12, B+.12, C), bx("cor1", -A-.24, A+.24, yb-.12, yb+.02, -B-.24, B+.24, E)]
+    def ends(g, c): return grp("ends", [bx("m", -A+rx, A-rx, 0, 20, -9, 9, c), S("cylinder", "e", [A-rx, yb, 0], R([2*(rx+g), 20, 2*(H+g)]), c, axis="z", mirror="x")], mode="intersect")
+    def rolls(n, at, d1, d2, w, k, p, turn, c):   # flat elliptic discs side by side along x (turn 0) or z
+        return {"name": n, "brush": "cylinder", "at": R(at), "size": R([d1, w, d2]), "color": c, "round": .35, "blend": 0, "rotate": [0, 0, 90] if turn == 0 else [90, 0, 0], "repeat": {"linear": [1, k, 1], "steps": R([0, p, 0])}}
+    g = .055; px = 2*A/27
+    roof = [grp("long", [S("cylinder", "v", [0, yb, 0], R([2*A+1, 2*H, 2*B]), RF, axis="x"), rolls("ribs", [0, yb, 0], 2*(H+g), 2*(B+g), px*.74, 27, px, 0, RF), ends(g*.2, RF)])]
+    roof += [grp("short", [grp("e", [S("cylinder", "v", [A-rx, yb, 0], R([2*rx, 2*B, 2*H]), RF, axis="z"), rolls("ribs", [A-rx, yb, 0], 2*(rx+g), 2*(H+g), .29, 15, .395, 1, RF), S("cylinder", "cl", [0, yb, 0], R([2*A+4, 2*(H+g*.2), 2*(B+g*.2)]), RF, axis="x", mode="intersect")])], mirror="x")]
+    sh.append(grp("Roof", [*roof, bx("flat", -9, 9, 0, yb, -9, 9, RF, mode="sub")]))
+    sh.append(grp("roof_foot", [bx("o", -A-.10, A+.10, yb, yb+.16, -B-.10, B+.10, RFD), bx("i", -A+.3, A-.3, yb+.01, yb+1, -B+.3, B-.3, RFD, mode="sub")]))
+    top = yb+H
+    sh += [bx("ridge", -A+rx-.25, A-rx+.25, top-.10, top+.10, -.30, .30, E), bx("ridge2", -A+rx-.32, A-rx+.32, top+.09, top+.17, -.36, .36, C)]
+    # steps up to the middle bay
+    sh.append(grp("Steps", [bx(f"s{i}", -1.0, 1.0, .175*i, .175*(i+1), 3.9, 4.12+.32*(5-i), E if i % 2 else C) for i in range(6)]+[bx("ch0", 1.0, 1.28, 0, .50, 3.9, 5.75, D, mirror="x"), bx("ch1", 1.0, 1.28, .4, .86, 3.9, 4.80, D, mirror="x"), bx("cc0", .97, 1.31, .48, .57, 4.75, 5.80, E, mirror="x")]))
+    about = ("Mass: a garden palace of buff sandstone, 14.6 m across the lower eave, 10 m deep, 11.8 m high. A panelled plinth with steps to the middle bay; a ground floor of 5 x 3 cusped arches on turned columns round a walled room with a stair; a deep sloping stone eave on brackets; an upper floor open all round with 5 x 3 smaller arches behind a pierced balustrade; a second eave; a long vaulted roof, ribbed on all four sides, with a ridge and three brass finials. One quarter of every storey is built and mirrored; panels, holes, ribs and joints are repeats. Bare inside.")
+    return about, tags("palace", ["garden palace", "pavilion", "baradari", "summer palace", "indian palace", "garden house"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True), "Brass": M("brass", hollow=True)}, setting=["palace", "garden"]), \
+        [L("Stone", sh, .8), L("Brass", [kalash(top+.17, 1.15), grp("m", [kalash(top+.17, 1., x=2.7)], mirror="x")], .25, 1)]
 
 # ================================================================
 IA = "indian/architecture/"
