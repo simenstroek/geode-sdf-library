@@ -85,6 +85,39 @@ def doorway_cusped_red():
     about = ("Mass: one red sandstone frame 2.6 x 2.9 x .69 m. Cut right through: a round arch of nine lobes (four a flank and an ogee tip) on straight jambs, 1.6 wide. Cut in both faces: a sunk border and a stepped, sunk spandrel field. Carved: a running vine with curls, buds and leaves round the border, a blossom in each corner, a moulded band and bead that follow the lobes, spandrels with a big blossom and a stem of scrolls, slim jamb pilasters with caps and feet. Both faces alike; the wall's cut runs behind the border.")
     return about, tags("door", ["cusped arch", "scalloped arch", "mughal arch", "red sandstone doorway", "archway", "palace gate"], "opening", {"Stone": CARVED("sandstone")}, setting=["palace", "temple"], cut={"shape": "rect", "at": [0, 0, 0], "size": [2.30, 2.75]}), [L("Stone", sh, .8)]
 
+BRONZE, BRONZE_L, BRONZE_D = "#8a6d3a", "#a5854a", "#5e4926"
+def door_panelled_indian():
+    C, D, E, J = "#70432a", "#4a2c1b", "#8a5735", "#3a2215"; W, H, F, Ft, h = .90, 2.60, .62, 2.31, .345; bm = (.69+.855)/2; bt = (Ft+.07+H-.045)/2
+    fr = [bx("frame", -W, W, 0, H, -h, h, C, .012), bx("opening", -F, F, -.1, Ft, -1, 1, C, 0, mode="sub"), bx("band_v", .69, .855, -.1, H-.045, h-.035, 1, D, 0, mode="sub", **XZ), bx("band_h", -.855, .855, Ft+.07, H-.045, h-.035, 1, D, 0, mode="sub", **Z),
+          bx("rebate", -F-.030, F+.030, -.1, Ft+.030, h-.045, 1, C, 0, mode="sub", **Z), bx("groove", -F-.050, F+.050, -.1, Ft+.050, h-.012, 1, C, 0, mode="sub", **Z)]
+    wv = vine("v", 2.42, .078, 7, E, J, w=.0145, th=.044)
+    face = [grp("vine_side", [wv, bx("foot", -.2, .2, -1.6, -1.205, -1, 1, D, 0, mode="sub")], at=[r4(bm), 1.21, h-.030], **X), grp("vine_top", [vine("t", 1.50, .078, 4, E, J, w=.0145, th=.044)], at=[0, r4(bt), h-.030], rotate=[0, 0, 90]), flower("corner", bm, bt, .080, E, J, 8, h-.030)]
+    face[2]["mirror"] = "x"
+    face += [grp("beads", [bx("v", F-.004, F+.024, 0, Ft+.024, h-.075, h-.030, E, .4, mirror="x"), bx("h", -F, F, Ft-.004, Ft+.024, h-.075, h-.030, E, .4)])]
+    fr += [grp("Faces", face, mirror="z"), bx("stop", F-.030, F+.01, 0, Ft+.01, -.02, .088, C, .05, mirror="x"), bx("stop_top", -F-.01, F+.01, Ft-.030, Ft+.01, -.02, .088, C, .05)]
+    # leaves: x .004 .. .615, hung in the front half of the frame
+    x0, x1, y0, y1, zb, zf = .003, .614, .008, 2.304, .090, .205; n = 4; rl = .115; pw = x1-x0-.19; ph = (y1-y0-rl*(n+1))/n; pt = ph+rl; xm, ym = (x0+x1)/2+.0, (y0+y1)/2; up = lin(1, n, 1, 0, r4(pt), 0)
+    def leaf(sg):
+        x0, x1 = (.003, .614) if sg > 0 else (-.614, -.003); xm = (x0+x1)/2
+        w = [bx("slab", x0, x1, y0, y1, zb, zf, C, .02), box("sink", R([xm, ym, zf]), R([pw, ph, .10]), D, mode="sub", repeat=up), box("sink_back", R([xm, ym, zb]), R([pw, ph, .040]), D, mode="sub", repeat=up),
+             box("lip", R([xm, ym, zf]), R([pw+.036, ph+.036, .026]), E, mode="sub", repeat=up)]
+        w.append(grp("fields", [grp("f", [box("raised", [0, 0, 0], R([pw-.05, .034, ph-.05]), C, cone=.14)], at=[0, 0, r4(zf-.050+.014)], rotate=[90, 0, 0])], at=R([xm, ym, 0]), repeat=up))
+        rails = lin(1, n+1, 1, 0, r4(pt), 0)
+        # carved straps on the rails, tips pointed over the stiles
+        w.append(grp("straps", [bx("bar", -.215, .215, -.026, .026, 0, .022, E, .15), box("point", [.215, 0, .011], [.0368, .0368, .022], E, rotate=[0, 0, 45], mirror="x"), box("cut", [0, 0, .024], [.34, .010, .012], J, mode="sub"), ball("lozenge", [0, 0, .016], [.085, .040, .026], E)], at=R([xm, ym, zf-.004]), repeat=rails))
+        w.append(grp("hinge_line", [bx("groove", sg*.579-.004, sg*.579+.004, .13, 2.18, zf-.012, zf+.1, J, 0)], mode="sub"))
+        m = [grp("bosses", [grp("boss", [turned("b", [(0, 0), (.098, .001), (.100, .008), (.092, .016), (.078, .018), (.074, .026), (.066, .030), (.055, .031), (.050, .034), (.049, .046), (.043, .060), (.030, .072), (.014, .078), (0, .079)], BRONZE_L), ball("bead", [0, .018, 0], [.020, .018, .020], BRONZE, repeat=rad(14, .085))], at=[0, 0, r4(zf-.022)], rotate=[90, 0, 0])], at=R([xm, ym, 0]), repeat=up)]
+        for i, dx in enumerate((-.262, .262)): m.append(grp(f"studs{i}", [ball("s", [0, 0, 0], [.040, .040, .034], BRONZE_L), cyl("rose", [0, 0, -.004], .027, .012, BRONZE, axis="z")], at=R([xm+dx, ym, zf]), repeat=rails))
+        if sg > 0:
+            w += [bx("cover", -.026, .034, y0, y1, zf-.006, zf+.030, E, .25), box("notch", R([.004, ym, zf+.032]), [.030, .10, .012], J, mode="sub", repeat=lin(1, 15, 1, 0, .150, 0))]
+        return w, m
+    wr, mr = leaf(1); wl, ml = leaf(-1)
+    about = ("Mass: a teak frame 1.8 x 2.6 x .69 m round an opening 1.24 x 2.31, and two leaves each cut from one plank slab. Cut: a border band in both faces of the frame, four square panels in each leaf, sunk on front and back with a stepped lip and a bevelled raised field. Carved: a running vine with curls, buds and leaves in the band, a blossom in the corners. Added: straps with pointed ends on the rails, a notched cover strip on the right leaf, a turned bronze boss in every panel and studs on every rail end. The leaves are parts that swing on their outer edges.")
+    lay = {"Wood": CARVED("teak"), "Wood_leaf_l": CARVED("teak"), "Wood_leaf_r": CARVED("teak"), "Bronze_leaf_l": M("bronze"), "Bronze_leaf_r": M("bronze")}
+    parts = {"leaf_l": {"layers": ["Wood_leaf_l", "Bronze_leaf_l"], "joint": "hinge", "pivot": [-.614, 0, .09], "axis": [0, 1, 0]}, "leaf_r": {"layers": ["Wood_leaf_r", "Bronze_leaf_r"], "joint": "hinge", "pivot": [.614, 0, .09], "axis": [0, 1, 0]}}
+    return about, tags("door", ["double door", "carved wooden door", "palace door", "studded door", "panelled door", "haveli door"], "opening", lay, setting=["palace", "home", "temple"], cut={"shape": "rect", "at": [0, 0, 0], "size": [1.55, 2.47]}, parts=parts), \
+        [L("Wood", fr, .65), L("Wood_leaf_l", wl, .65), L("Wood_leaf_r", wr, .65), L("Bronze_leaf_l", ml, .3, 1), L("Bronze_leaf_r", mr, .3, 1)]
+
 # ================================================================ writing
 IA = "indian/architecture/"
 TYPES = {"doorway_cusped_red": "doors", "door_panelled_indian": "doors", "jharokha": "windows", "chhatri": "buildings", "dome_marble": "roofs", "panel_peacock": "reliefs", "roof_temple_tiers": "roofs", "spout_makara": "carvings"}
