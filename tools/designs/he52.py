@@ -410,7 +410,7 @@ def ghat_pavilion():
     # platform of ashlar
     pl = [bx("p", -X, X, 0, top-.16, -2.6, F, SS)]; sm = dict(mode="seam", blend=.018)
     pl += [bx(f"tone{i}", x0, x1, .1+.52*r, .1+.52*(r+1), F-.2, F+.006, c, mirror="x") for i, (r, x0, x1, c) in enumerate(((0, 1.3, 2.17, T[1]), (2, 2.17, 2.6, T[2]), (4, 1.3, 2.17, T[2]), (3, 1.73, 2.6, T[1])))]
-    pl += [box("beds", [0, 1.40, 0], [12, .006, 12], SS_J, repeat=lin(1, 6, 1, 0, .52, 0), **sm), box("ha", [0, 1.40, 0], [.006, .52, 12], SS_J, repeat=lin(7, 3, 1, .867, 1.04, 0), **sm), box("hb", [0, 1.40, 0], [.006, .52, 12], SS_J, repeat=lin(6, 2, 1, .867, 1.04, 0), **sm), box("hs", [0, 1.40, -.85], [12, .52, .006], SS_J, repeat=lin(1, 3, 4, 0, 1.04, .867), **sm)]
+    pl += [box("beds", [0, 1.40, 0], [12, .006, 12], SS_J, repeat=lin(1, 6, 1, 0, .52, 0), **sm), box("ha", [0, 1.40, 0], [.006, .52, 12], SS_J, repeat=lin(5, 3, 1, .867, 1.04, 0), **sm), box("hb", [0, 1.40, 0], [.006, .52, 12], SS_J, repeat=lin(6, 2, 1, .867, 1.04, 0), **sm), box("hs", [0, 1.40, -.85], [12, .52, .006], SS_J, repeat=lin(1, 3, 4, 0, 1.04, .867), **sm)]
     pl.append(grp("shrines", [cusped("n", .30, 2.10, .38, 1.52, 2, .56, SS_J, x=1.80, z=F)], mode="sub", mirror="x"))
     sh += [grp("Platform", pl), bx("plat_foot", -X-.08, X+.08, 0, .16, -2.6, F+.10, SS_D), bx("plat_lip", -X-.09, X+.09, top-.17, top+.012, -2.6, F+.10, SS_L), bx("plat_under", -X-.04, X+.04, top-.27, top-.16, -2.6, F+.05, SS_D),
            grp("shrine_frames", [grp("f", [cusped("o", .39, 2.10, .49, 1.45, 2, .12, SS_L, x=1.80, z=F), cusped("i", .30, 2.10, .38, 1.52, 2, 1, SS_L, x=1.80, z=F, mode="sub")]), bx("sill", 1.32, 2.28, 1.36, 1.47, F-.1, F+.16, SS_L)], mirror="x")]
@@ -422,7 +422,7 @@ def ghat_pavilion():
     pier = [sq("a", 0, .20, .30, SS_D, 0), sq("b", .19, 1.02, .24, SS, 0), sq("c", 1.0, 1.10, .30, SS_L, 0), octa("d", 1.09, 1.20, .22, SS), turned("bud", [(0, 1.19), (.14, 1.195), (.13, 1.22), (.205, 1.30), (.215, 1.38), (.16, 1.50), (.07, 1.58), (.04, 1.64), (.055, 1.68), (0, 1.73)], SS_L)]
     sh += [*fl, grp("piers", [grp("p", pier, at=R([1.23, 0, zp]))], mirror="x")]
     # pavilion: 4 x 2 columns
-    f = top+.30; hc = 2.42; t = f+hc; x0, zf, zb = 2.05, .40, -2.10; zc = (zf+zb)/2; hz = (zf-zb)/2; px = 2*x0/3; u = .90
+    f = top+.30; hc = NUDGE.get("ghat", 2.45); t = f+hc; x0, zf, zb = 2.05, .40, -2.10; zc = (zf+zb)/2; hz = (zf-zb)/2; px = 2*x0/3; u = .90
     q = [post_col("c0", x0, f-.01, t, hz, .14, C, E), post_col("c1", px/2, f-.01, t, hz, .14, C, E),
          seg("a0", [lintel("l", px+.01, t-.02, t+u, px/2-.21, t+.02, .60, .17, C, E, 3)], [0, 0, hz]), seg("a1", [lintel("l", px+.01, t-.02, t+u, px/2-.21, t+.02, .60, .17, C, E, 3)], [px, 0, hz]),
          seg("s", [lintel("l", 2*hz+.01, t-.38, t+u, .86, t-.35, .93, .17, C, E, 4)], [x0, 0, 0], 90),
@@ -438,6 +438,67 @@ def ghat_pavilion():
     sh.append(grp("Pavilion", pav, at=R([0, 0, zc])))
     about = ("Mass: an 8 m stretch of the river steps (the ghat's own twelve steps, rise .26, run .38, top at 3.12 m, back flat at z -2.6) with an ashlar platform standing out over them in the middle, and from it a flight of eleven more steps down into the river. On the platform an open flat-roofed pavilion of 4 x 2 columns with cusped arches, a sloping stone eave on brackets and a low panelled attic. Cut: two small shrine niches in the platform. Added: two bud piers at the foot of the flight. The sides are flat at x +-4: the ghat steps go on there with their origin at x +-6.5. Mirror symmetric in x.")
     return about, tags("pavilion", ["ghat pavilion", "bathing pavilion", "river steps", "ghat", "riverside shelter", "bathing ghat"], "ground", {"Stone": M("sandstone", finish=["carved"], hollow=True)}, setting=["town", "temple", "village"]), [L("Stone", sh, .85)]
+
+def eighth(n, shapes, **k):
+    """Shapes drawn on the right half of the front (0 < x < z), mirrored to all four sides of a square plan."""
+    return grp(n, [two_faces("f", shapes)], mirror="xz", **k)
+def rath_chariot():
+    from he46 import flower
+    from fantasy_kit import wheel
+    W, WD, WL, WR = TEAK, TEAK_D, TEAK_L, "#8f3a2a"; RD, YL, GD, GN = "#a8362a", "#dba23a", "#c08a2c", "#2f6a55"
+    wd, cl, br = [], [], []
+    # ---- undercarriage: two axles under long beams, cross beams, a draw beam in front
+    R0, xw, zw = 1.16, 1.80, 1.30
+    wd += [grp("axles", [cyl("a", [0, R0, zw], .095, 2*xw+.10, WD, axis="x"), bx("bed", -1.42, 1.42, R0-.13, R0+.16, zw-.15, zw+.15, W)], mirror="z"),
+           grp("beams", [bx("long", .80, 1.12, R0+.12, R0+.44, -2.35, 2.35, WD), bx("nose", .77, 1.15, R0+.09, R0+.47, 2.28, 2.40, WL)], mirror="xz"), box("cross", [0, R0+.30, 0], [2.6, .22, .20], W, repeat=lin(1, 1, 5, 0, 0, .95)),
+           bx("draw", -1.30, 1.30, R0+.14, R0+.38, 2.40, 2.62, W)]
+    br += [grp("draw_rings", [ringz("r", .70, R0+.12, .15, .095, 2.60, 2.67, BRASS), disc("p", .70, R0+.26, .10, 2.55, 2.68, BRASS, round=.3)], mirror="x"), grp("caps", [cyl("c", [1.36, R0+.26, 2.51], .16, .10, BRASS, axis="x", round=.3)], mirror="x")]
+    # ---- carved body: it stays between the wheels, then steps out over them
+    y = R0+.42
+    wd += [sq("b0", y, y+.12, 1.36, WD, 0), sq("b1", y+.11, y+.62, 1.28, W, 0), sq("b2", y+.61, y+.72, 1.37, WL, 0), sq("b3", y+.71, y+.82, 1.46, WR, 0)]
+    wd += [eighth("panels", [bx("f0", -.27, .27, y+.18, y+.55, 1.2, 1.32, WD), bx("f1", .35, .89, y+.18, y+.55, 1.2, 1.32, WD), flower("r0", 0, y+.365, .15, YL, WR, 8, 1.33, .06), flower("r1", .62, y+.365, .15, YL, WR, 8, 1.33, .06), bx("pil", .97, 1.24, y+.10, y+.64, 1.2, 1.34, WL), box("dia", [1.105, y+.37, 1.34], [.13, .13, .05], YL, rotate=[0, 0, 45])])]
+    y1 = y+.82                                               # 2.26: above the wheels
+    wd += [grp("corbels", [box("cx", [0, y1+.10, 0], [.13, .22, 3.84], WD, repeat=lin(8, 1, 1, .47, 0, 0)), box("cz", [0, y1+.10, 0], [3.84, .22, .13], WD, repeat=lin(1, 1, 8, 0, 0, .47))]), sq("c0", y1-.02, y1+.12, 1.66, W, 0),
+           sq("c1", y1+.18, y1+.30, 1.98, WR, 0), sq("deck", y1+.29, y1+.40, 2.10, WL, 0), box("dj", [0, y1+.40, 0], [.004, .3, 4.0], WD, mode="add")]
+    wd[-1] = grp("deck_line", [box("teeth", [0, y1+.24, 0], [.10, .07, 4.02], YL, repeat=lin(19, 1, 1, .21, 0, 0)), box("teeth2", [0, y1+.24, 0], [4.02, .07, .10], YL, repeat=lin(1, 1, 19, 0, 0, .21))])
+    d = y1+.40                                               # 2.66 deck
+    rail = eighth("r", [bx("low", -2.0, 2.0, d+.06, d+.13, 1.88, 1.98, WL), bx("top", -2.0, 2.0, d+.54, d+.62, 1.85, 2.01, WL), cyl("bal", [0, d+.33, 1.93], .040, .44, WR, repeat=lin(17, 1, 1, .225, 0, 0)), ball("belly", [0, d+.30, 1.93], [.11, .16, .11], YL, repeat=lin(17, 1, 1, .225, 0, 0)), bx("post", 1.84, 2.02, d-.02, d+.70, 1.84, 2.02, W), turned("pb", [(0, d), (.01, d+.01), (0, d+.02)], W)])
+    rail["children"][0]["children"][0]["children"][0]["children"].pop()
+    wd += [grp("Rail", [rail, bx("gate", -.48, .48, d+.02, d+1, 1.5, 2.5, W, mode="sub")]), grp("newels", [bx("n", .44, .60, d-.02, d+.72, 1.85, 2.01, W), bud("b", d+.71, .09, .20, YL, z=1.93, x=.52)], mirror="x"), grp("corner_buds", [bud("b", d+.69, .10, .22, YL, z=1.93, x=1.93)], mirror="xz")]
+    # ---- open shrine: 4 x 4 posts, cusped arches, an empty throne
+    h = 1.42; t = d+1.62; k = 2*h/3
+    wd += [eighth("shrine", [post_col("c0", h, d-.01, t, h, .085, WR, YL), post_col("c1", k/2, d-.01, t, h, .075, WR, YL), seg("a0", [lintel("l", k+.01, t-.34, t+.34, k/2-.14, t-.32, .40, .10, W, YL, 2, .035)], [0, 0, h]), seg("a1", [lintel("l", k+.01, t-.34, t+.34, k/2-.14, t-.32, .40, .10, W, YL, 2, .035)], [k, 0, h]),
+                              bx("cn", h-.10, h+.10, t-.03, t+.34, h-.10, h+.10, WL)]), sq("ceiling", t+.24, t+.42, h+.16, WD, 0),
+           sq("th0", d-.01, d+.16, .78, WD, 0), sq("th1", d+.15, d+.42, .66, WR, 0), sq("th2", d+.41, d+.52, .74, WL, 0)]
+    br += [grp("throne", [ball("lp", [0, d+.52, 0], [.20, .10, .30], BRASS, repeat=rad(14, .46)), cyl("seat", [0, d+.54, 0], .48, .10, BRASS, round=.3)])]
+    # ---- cloth tower: puffed tiers of gathered stripes on wooden frames, each with a scalloped valance
+    def tier(i, yb, B, H, n, val):
+        p = 2*B/n; e = .035; mr = n//4 if n//4 % 2 else n//4+1; my = mr+1      # red flaps on the axis, yellow ones between
+        roll = lambda nm, c, m: {"name": nm, "brush": "cylinder", "at": R([0, yb, 0]), "size": R([2*(H+e), p*.96, 2*(B+e)]), "color": c, "round": .5, "blend": 0, "rotate": [0, 0, 90], "repeat": {"linear": [1, m, 1], "steps": R([0, 2*p, 0])}}
+        return eighth(f"tier{i}", [grp("t", [S("cylinder", "v", R([0, yb, 0]), R([2*H, 2*B+1, 2*B]), YL, axis="x"), roll("red", RD, n//2+1), roll("yel", YL, n//2), bx("flat", -9, 9, yb-9, yb, -9, 9, YL, mode="sub")]),
+                                   bx("band", -B-.05, B+.05, yb-.10, yb+.05, B-.12, B+.075, GN),
+                                   box("flap", [0, yb-.10-val*.30, B+.02], R([p*1.94, val*.62, .06]), RD, repeat=lin(mr, 1, 1, r4(4*p), 0, 0)), turnrep("lobe", [0, yb-.10-val*.60, B+.02], p*1.94, .06, RD, mr, 1, 4*p, 1),
+                                   box("flap_y", [0, yb-.10-val*.30, B+.015], R([p*1.98, val*.62, .055]), YL, repeat=lin(my, 1, 1, r4(4*p), 0, 0)), turnrep("lobe_y", [0, yb-.10-val*.60, B+.015], p*1.98, .055, YL, my, 1, 4*p, 1),
+                                   ball("tassel", [0, yb-.12-val*.60-p, B+.02], [.07, .13, .07], GD, repeat=lin(n//2+1, 1, 1, r4(2*p), 0, 0))])
+    T = [(t+.62, 2.02, 1.20, 20, .34), (t+1.50, 1.46, 1.02, 16, .26), (t+2.26, 1.02, .88, 12, .20)]
+    cl += [tier(i, *q) for i, q in enumerate(T)]
+    wd += [sq("fr0", t+.36, t+.60, 1.92, W, 0)]
+    yt = T[2][0]+.64
+    cl += [turned("neck", [(0, yt-.2), (.72, yt-.19), (.72, yt+.02), (.60, yt+.07), (0, yt+.08)], GN), dome("dome", yt+.05, .98, .74, 16, RD, YL, mid=.34), grp("hem", [ball("p", [0, yt-.12, 0], [.20, .24, .07], YL, repeat=rad(18, .72))])]
+    k0 = yt+.99
+    br += [lotus_cap("cap", k0-.06, .34, .12, 12, BRASS, "#b98f3c"), kalash(k0+.08, 1.05)]
+    # hanging side cloths tied back at the corner posts
+    cl += [eighth("drapes", [spl("dr", [(h-.13, t+.30, h+.10, .10), (h-.17, t-.10, h+.11, .095), (h-.11, t-.55, h+.10, .055), (h-.13, t-.95, h+.10, .085), (h-.12, t-1.22, h+.10, .10)], YL), ball("tie", [h-.11, t-.55, h+.10], [.16, .09, .16], RD)])]
+    layers = [L("Wood", wd, .7), L("Cloth", cl, .9), L("Brass", br, .3, 1)]; parts = {}; lt = {"Wood": M("teak", finish=["carved", "painted"]), "Cloth": M("cotton", hollow=True), "Brass": M("brass", hollow=True)}
+    for nm, sx, sz in (("front_l", -1, 1), ("front_r", 1, 1), ("back_l", -1, -1), ("back_r", 1, -1)):
+        a, b = wheel("wheel", R([sx*xw, R0, sz*zw]), R0, .24, 12, True, WR, "#565a5f")
+        for q in a["children"]:
+            if q["name"] == "spokes": q["children"][0].update(color=YL, size=[.12, .81, .15])
+            if q["name"] == "hub": q["color"] = YL
+        layers += [L("Wood_wheel_"+nm, [a], .7), L("Metal_wheel_"+nm, [b], .5, 1)]; lt["Wood_wheel_"+nm] = M("teak", finish=["painted"]); lt["Metal_wheel_"+nm] = M("iron")
+        parts["wheel_"+nm] = {"layers": ["Wood_wheel_"+nm, "Metal_wheel_"+nm], "joint": "spin", "pivot": R([sx*xw, R0, sz*zw]), "axis": [1, 0, 0]}
+    about = ("Mass: a temple procession chariot of painted teak, 4.3 m square and 9.2 m high. Two axles under long beams carry a carved body that stays between the wheels and steps out over them on corbels to a railed deck; on it an open shrine of posts and cusped arches with an empty lotus throne; above it a tower of three puffed tiers of gathered red and yellow cloth, each on a green band with a scalloped valance and tassels, and a ribbed cloth dome with a brass pot finial. Built as one eighth of the square plan and mirrored to all sides; stripes, balusters, corbels and flaps are repeats. Four spoked wheels with iron tyres spin; brass rings on the draw beam take the ropes.")
+    return about, tags("chariot", ["temple chariot", "rath", "ratha", "temple car", "juggernaut", "festival chariot"], "ground", lt, setting=["temple", "town"], parts=parts), layers
 
 # ================================================================
 IA = "indian/architecture/"

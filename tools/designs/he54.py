@@ -449,9 +449,9 @@ def arch_baroque():
 def capital_twisted():
     C, CL, G, D = CR, CR_L, CR_J, CR_D; H = 1.40
     # twisted shaft: four thick strands
-    hel = [spl(f"strand{i}", [(.163*cs(90*i+230*y), y, .163*sn(90*i+230*y), .142) for y in np.linspace(-.12, .68, 9)], C if i % 2 else "#cdc1a8", 0) for i in range(4)]
-    shaft = [grp("shaft", [cyl("core", [0, .28, 0], .20, .56, D), *hel, box("cut", [0, .285, 0], [1, .57, 1], C, mode="intersect")])]
-    neck = [cyl("fillet", [0, .575, 0], .305, .040, C, round=.2), cyl("torus", [0, .640, 0], .350, .105, CL, round=.9), cyl("fillet2", [0, .700, 0], .300, .040, C, round=.3)]
+    hel = [spl(f"strand{i}", [(.195*cs(90*i+240*y), y, .195*sn(90*i+240*y), .114) for y in np.linspace(-.12, .68, 9)], C if i % 2 else "#cdc1a8", 0) for i in range(4)]
+    shaft = [grp("shaft", [cyl("core", [0, .28, 0], .185, .56, D), *hel, box("cut", [0, .285, 0], [1, .57, 1], C, mode="intersect")])]
+    neck = [cyl("fillet", [0, .575, 0], .322, .042, C, round=.2), cyl("torus", [0, .640, 0], .350, .105, CL, round=.9), cyl("fillet2", [0, .700, 0], .300, .040, C, round=.3)]
     bell = [lathe("bell", [0, .94, 0], [[.262, -.25], [.258, -.12], [.262, 0], [.280, .10], [.315, .19], [.365, .25]], D)]
     # lower leaves: eight, tips bent outwards; ry: points in (sideways, height, distance from the axis)
     def acan(n, y0, y1, r0, out, w, lobes=3):
@@ -476,14 +476,14 @@ def capital_twisted():
     # small curls that meet under the flowers
     small = grp("small_curls", [grp(f"s{i}", [spl("c", [(x, y, .325+.10*max(0, y-1.0), w) for x, y, w in sp(.088, 1.085, .052, 1.2, 180-20, -1, .020, lead=[(.150, .90), (.120, .98), (.060, 1.03)] if 0 else [(.165, .90), (.150, .99)], t1=.015, core=.22, per=9)], CL, mirror="x")], rotate=[0, 90*i, 0]) for i in range(4)])
     # top slab: hollow-sided square with cut corners, three steps
-    def slab(n, y0, y1, a, sag, cc, c, rd=.1):
-        Q = (a*a+sag*sag)/(2*sag); return grp(n, [box("sq", [0, (y0+y1)/2, 0], R([2*a, y1-y0, 2*a]), c, round=rd), cyl("side", [0, (y0+y1)/2, 0], Q, 1, c, mode="sub", repeat=rad(4, a-sag+Q)), box("corner", [0, (y0+y1)/2, 0], R([2*cc, 2, 2*cc]), c, rotate=[0, 45, 0], mode="intersect")])
-    ab = [slab("ab1", 1.150, 1.205, .455, .085, .565, C), slab("ab2", 1.200, 1.270, .485, .085, .605, D, .3), slab("ab3", 1.262, 1.400, .530, .085, .665, CL, .06)]
+    def slab(n, y0, y1, a, sag, cc, c, e):
+        """e: how far the edges are rounded, on the hollow sides and cut corners too."""
+        Q = (a*a+sag*sag)/(2*sag); h = y1-y0; return grp(n, [box("sq", [0, (y0+y1)/2, 0], R([2*a, h, 2*a]), c, round=min(1, 2*e/h)), cyl("side", [0, (y0+y1)/2, 0], Q, 1, c, mode="sub", repeat=rad(4, a-sag+Q), blend=2*e), box("corner", [0, (y0+y1)/2, 0], R([2*cc, 2, 2*cc]), c, rotate=[0, 45, 0], mode="intersect", blend=2*e)])
+    ab = [slab("ab1", 1.150, 1.192, .432, .085, .540, C, .006), slab("ab2", 1.184, 1.246, .468, .085, .583, CL, .022), slab("ab3", 1.238, 1.284, .484, .085, .602, D, .005), slab("ab4", 1.278, 1.400, .530, .085, .665, CL, .014)]
     fl = grp("flowers", [grp(f"fl{i}", [rosette("r", 0, 1.215, .088, .435, CL, D, 6, .07)], rotate=[0, 90*i, 0]) for i in range(4)])
-    cut = [box("crack", [.20, 1.33, .45], [.009, .30, .5], G, mode="seam", blend=.010, chamfer=True), box("chip", [.47, 1.40, .47], [.10, .06, .10], D, mode="sub", rotate=[25, 45, 0]), box("chip2", [-.30, 1.27, .47], [.12, .05, .05], D, mode="sub", rotate=[40, 5, 8])]
     about = ("Top of a twisted column, 1.4 high; flat below, to stand on a twisted shaft .30 in radius. Mass: four thick strands turned round one another, a ring, a turned bell. Added: eight acanthus leaves with bent tips and four above them, on the diagonals stalks that roll up into paired curls, small curls and a flower in the middle of each side. "
-             "Top: a hollow-sided square with cut corners in three steps. Alike on four sides.")
-    return about, tags("capital", ["column top", "twisted column", "corinthian capital", "baroque column", "carved capital", "salomonic column"], "surface", {"Stone": {"material": "limestone", "finish": ["carved"]}}, **TOWN), [L("Stone", shaft+neck+bell+[low, high, *[corner(i) for i in range(4)], small, fl]+ab+cut, .85)]
+             "Top: a hollow-sided square with cut corners, moulded in four steps with rounded edges. Alike on four sides.")
+    return about, tags("capital", ["column top", "twisted column", "corinthian capital", "baroque column", "carved capital", "salomonic column"], "surface", {"Stone": {"material": "limestone", "finish": ["carved"]}}, **TOWN), [L("Stone", shaft+neck+bell+[low, high, *[corner(i) for i in range(4)], small, fl]+ab, .85)]
 
 
 IR, IR_L = "#585a5f", "#74777e"

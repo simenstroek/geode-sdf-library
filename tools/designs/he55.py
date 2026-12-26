@@ -287,6 +287,59 @@ def cup_hoard_gold():
         [L("Clay", u("Jar", clay), .85), L("Gold_boat", u("Golden_boat", boat), .3, 1), L("Gold_torc", u("Golden_torc", torc), .3, 1), L("Gold_cup", u("Golden_cup", cup), .3, 1), L("Gold_armlets", u("Golden_armlets", arms), .3, 1), L("Gold_coins", u("Golden_coins", coins), .35, 1)]
 
 
+# ================================================================= ancient hollow yew
+YB, YD, YL, YH = "#7d4833", "#56301f", "#935c43", "#2c1711"; YG = ["#24452a", "#2c5230", "#36603a"]; YC = "#18301e"; ARIL = "#c0302a"
+def polar(az, r, y): return np.array([r*sn(az), y, r*cs(az)])
+def bough(n, p, d, l, w, c, roll=0, k=6, a=48, sag=14):
+    """Flat yew bough: slender sprays set herringbone, k a side (one shape repeated and mirrored), the outer ones shorter, a sharp tip."""
+    from people import basis, euler
+    z = unit_(d); x = unit_(np.cross([0, 1, 0], z)); y = np.cross(z, x); x, y = x*cs(roll)+y*sn(roll), y*cs(roll)-x*sn(roll)
+    def row(m, q, z0, st, a):
+        t = unit_([sn(a), -sn(sag), cs(a)]); r = min(.082, st*.47); return rod("spray", P(0, 0, z0), P(t[0]*q, t[1]*q, z0+t[2]*q), r, c, rd=1, repeat=lin(1, 1, m, 0, 0, st), mirror="x")
+    h = k//2; st = l*.76/k
+    return grp(n, [row(h, w*.58, l*.06+(h-1)*st/2, st, a+4), row(h, w*.42, l*.06+(h+(h-1)/2)*st, st*.92, a-8), S("sphere", "tip", [0, -.02, l*.80], P(.17, .10, l*.36), c), S("sphere", "spine", [0, -.01, l*.44], P(.10, .10, l*.84), YC)], at=P(*p), rotate=euler(np.column_stack([x, y, z])))
+
+@design("celtic/props/plants/tree_yew_ancient")
+def tree_yew_ancient():
+    rng = random.Random(7); hol = 24                                              # the hollow looks to azimuth 24
+    # ---- one bole: core and flutes that run from the roots up into the limbs
+    env = lambda y: np.interp(y, [0, .22, .6, 1.1, 1.6, 2.1], [1.10, .84, .68, .60, .60, .66]); sq = lambda p: np.array([p[0]*1.12, p[1], p[2]*.94])
+    bole = [turn("core", [(.95, -.1), (.80, .3), (.70, .8), (.66, 1.3), (.66, 1.8), (.55, 2.15), (0, 2.35)], YB)]
+    az = [0, 28, 52, 84, 112, 140, 170, 196, 226, 252, 283, 310, 336]
+    for i, a in enumerate(az):
+        r = (.17, .23, .15, .20, .25, .16)[i % 6]; tw = rng.uniform(-9, 9); f = rng.uniform(1.05, 1.32); pts = []
+        for y in (-.05, .16, .5, 1.0, 1.5, 2.0): pts.append((*sq(polar(a+tw*y, env(y)*(f if y < .1 else 1+(f-1)*.45 if y < .3 else 1), y)), r*(1.15 if y < .1 else 1.1 if y < .3 else 1 if y < 1.8 else .85)))
+        bole.append(spl(f"flute{i}", pts, (YB, YL, YB, YD)[i % 4], .055))
+    # limbs: azimuth, reach, height at the shoulder, height at the end, thickness
+    LB = [(92, 2.40, 2.25, 2.20, .27), (148, 2.15, 2.45, 2.75, .23), (205, 2.25, 2.30, 2.30, .25), (268, 2.45, 2.20, 2.05, .28), (322, 1.95, 2.55, 2.70, .22), (38, 1.80, 2.85, 3.00, .20)]
+    pads = []
+    for i, (a, l, y1, y2, r) in enumerate(LB):
+        b = rng.uniform(-14, 14); pts = [(*sq(polar(a, .30, 1.35)), r*1.15), (*sq(polar(a, .72, 1.92)), r), (*polar(a+b*.4, l*.52, y1), r*.74), (*polar(a+b, l*.78, (y1+y2)/2+.10), r*.50), (*polar(a+b*1.2, l, y2), r*.30)]
+        bole.append(spl(f"limb{i}", pts, (YB, YL)[i % 2], .10)); pads.append((polar(a+b*1.1, l*.93, y2+.16), (1.75, .55, 1.45), a+b))
+        q = polar(a+b*.4, l*.52, y1); e = polar(a-24*(1 if i % 2 else -1), l*.80, y1+.62); bole.append(spl(f"bough{i}", [(*q, r*.55), (*((q+e)/2+[0, .16, 0]), r*.42), (*e, r*.24)], YB, .05))
+        if i in (0, 2, 3, 4): pads.append((e+[0, .1, 0], (1.35, .50, 1.2), a-20))
+    for i, (a, l, y) in enumerate(((60, .80, 4.05), (185, .95, 3.85), (300, .80, 4.45))):
+        e = polar(a, l, y); bole.append(spl(f"leader{i}", [(*polar(a, .22, 1.7), .27), (*polar(a+20, .42, 2.5), .20), (*polar(a+5, l*.7, 3.2), .14), (*e, .07)], YB, .10)); pads.append((e+[0, .02, 0], (1.75, .62, 1.6), a))
+    bole += [spl("snag", [(*sq(polar(118, .5, 1.25)), .17), (*sq(polar(116, .95, 1.42)), .13), (*sq(polar(112, 1.22, 1.62)), .085)], YL, .07), ball("burr", P(*sq(polar(-62, .80, .95))), [.34, .44, .34], YL, blend=.08), ball("burr2", P(*sq(polar(168, .78, 1.15))), [.38, .32, .32], YB, blend=.08)]
+    # the hollow: a cavity, a tall cleft in front, a narrow one behind it, rolled lips round the front one
+    lip = lambda s: spl(f"lip{s}", [(*sq(polar(hol+s*25, 1.05, -.05)), .13), (*sq(polar(hol+s*28, .84, .35)), .125), (*sq(polar(hol+s*25, .78, .85)), .12), (*sq(polar(hol+s*15, .78, 1.35)), .115), (*sq(polar(hol+s*3, .78, 1.68)), .10)], YL, .05)
+    bole += [lip(1), lip(-1), grp("hollow", [ball("cavity", [0, .72, 0], [1.02, 2.1, .92], YH), grp("cleft", [S("sphere", "front", [0, .30, .8], [.62, 2.55, 1.9], YH), S("sphere", "back", [.06, .35, -.8], [.34, 1.9, 1.9], YH)], rotate=[0, hol, 0])], mode="sub", blend=.03),
+             box("ground", [0, -1, 0], [12, 2, 12], YB, mode="sub")]
+    # ---- foliage: flat herringbone boughs, laid from the outside in like shingles, over dark cushions
+    core, fr, fruit = [], [], []; k = 0
+    for i, (c, sz, a) in enumerate(pads):
+        big = sz[0] > 1.5; hi = i >= len(pads)-3; core.append(ball(f"cushion{i}", P(*(c+[0, -.12, 0])), P(sz[0]*.66, sz[1]*.80, sz[2]*.66), YC, rotate=[rng.uniform(-6, 6), a, rng.uniform(-6, 6)]))
+        fan = ((0, 80, -80, 178) if hi else (0, 52, -52, 170)) if big else (0, 78, -78)
+        for j, t in enumerate(fan):
+            t = a+t+rng.uniform(-8, 8); back = abs(fan[j]) > 160; pitch = -(8 if back else rng.uniform(13, 24)); d = np.array([sn(t)*cs(pitch), sn(pitch), cs(t)*cs(pitch)]); l = rng.uniform(1.30, 1.46)*(1 if big else .84)*(1 if j == 0 or hi else .80 if back else .92)
+            p = c-np.array([sn(t), 0, cs(t)])*l*.20+[0, .22+.06*(j % 3), 0]
+            fr.append(bough(f"bough{k}", p, d, l, l*rng.uniform(.70, .80), YG[k % 3], roll=rng.uniform(-9, 9))); k += 1
+            if k % 4: f, u = ((.62, .17), (.74, -.10), (.50, -.20))[k % 3]; fruit.append(ball(f"aril{k}", P(*(p+d*l*f+np.array([cs(t), -.10, -sn(t)])*u+[0, .03, 0])), .135, ARIL))
+    about = ("Ancient hollow yew, about 6 m across. Mass: ONE squat bole 2 m thick, a turned core with thirteen flutes blended on to it that spread into the roots and run up into the limbs. Cut: a cavity with a tall cleft in front, rolled bark lips round it, and a narrow slit behind, so that light shows through. "
+             "Added: six low limbs that reach out nearly level, side boughs, three leaders, a broken snag, burrs. Crown: flat yew boughs, each one slender spray set herringbone along a spine (two rows, repeated and mirrored, the outer ones shorter); small dark cushions under them. Red arils sit on the boughs. Not symmetric.")
+    return about, tags("tree", ["yew", "yew tree", "ancient yew", "hollow tree", "churchyard tree", "sacred tree", "old tree"], "ground", {"Bark": mat("bark"), "Leaf": mat("leaf"), "Fruit": mat("fruit")}, setting=["graveyard", "forest"]), [L("Bark", bole, .9), L("Leaf", core+fr, .75), L("Fruit", fruit, .4)]
+
+
 # ================================================================= writing
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1
 def main(args):
