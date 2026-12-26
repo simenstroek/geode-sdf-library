@@ -195,16 +195,16 @@ def junk():
     def wale(n, d0, d1, g, c):   # a rubbing strake that follows the sheer, from d0 to d1 above it
         return grp(n, [hull("o", g, c, lim=True), hull("in", -.05, c, mode="sub"), grp("band", [cyl("lo", R([0, YS+RS+d0, ZS]), RS, 9, c, axis="x"), above(d1, c)], mode="intersect")])
     Y1, YP, YF = 1.22, 2.80, 1.72; ZP, ZF = -2.35, 3.75
-    well = grp("well", [grp("rooms", [bx("mid", -4, 4, Y1-.04, 9, ZP, ZF+.01, DK), bx("fore", -4, 4, YF-.04, 9, ZF, 9, DK), bx("aft", -4, 4, YP-.04, 9, -9, ZP+.01, DK)]), grp("in", [hull("i", -.11, DK)], mode="intersect")], mode="sub")
+    well = grp("well", [grp("rooms", [bx("mid", -4, 4, Y1-.04, 9, ZP, ZF+.01, DK), bx("fore", -4, 4, YF-.04, 9, ZF, 9, DK), bx("aft", -4, 4, YP-.04, 9, -9, ZP+.01, DK), bx("cabin", -.34, .34, Y1-.04, Y1+1.35, ZP-1.0, ZP+.02, "#2c1b12"), bx("cabin_w", -1.12, 1.12, Y1+.62, Y1+1.14, ZP-.10, ZP+.02, "#2c1b12")]), grp("in", [hull("i", -.11, DK)], mode="intersect")], mode="sub")
     lines = [cyl(f"line{i}", R([0, YS+RS-d, ZS]), RS, 9, HD, axis="x", mode="seam", blend=.018) for i, d in enumerate((.48, .72, .96, 1.20))]
     wood = [grp("Hull", [hull("shell", 0, H1, lim=True), above(0, H1), *lines, well]), wale("wale", -.36, -.20, .075, H2), wale("wale2", -.88, -.76, .05, HD)]
-    rail = grp("gunwale", [hull("o", .07, H2, lim=True), hull("i", -.15, H2, mode="sub"), grp("band", [cyl("lo", R([0, YS+RS-.05, ZS]), RS, 9, H2, axis="x"), above(.07, H2)], mode="intersect")]); wood.append(rail)
-    wood.append(grp("deck_lines", [bx("d", -2, 2, Y1-.08, Y1, ZP, ZF, DK), bx("df", -2, 2, YF-.08, YF, ZF, 6, DK), box("g", [0, Y1, 0], [.014, .05, 7.5], HD, mode="sub", repeat=lin(13, 1, 1, .235)), box("gf", [0, YF, 5], [.014, .05, 2.5], HD, mode="sub", repeat=lin(13, 1, 1, .235)), hull("fit", -.10, DK, ends=False, mode="intersect")]))
+    rail = grp("gunwale", [hull("o", .07, H2, lim=True), hull("i", -.15, H2, mode="sub"), grp("band", [cyl("lo", R([0, YS+RS-.13, ZS]), RS, 9, H2, axis="x"), above(.07, H2)], mode="intersect")]); wood.append(rail)
+    wood.append(grp("deck_lines", [bx("d", -2, 2, Y1-.08, Y1, ZP, ZF, DK), bx("df", -2, 2, YF-.08, YF, ZF, 6, DK), box("g", [0, Y1, 0], [.014, .05, 7.5], HD, mode="sub", repeat=lin(13, 1, 1, .235)), box("gf", [0, YF, 5], [.014, .05, 2.5], HD, mode="sub", repeat=lin(13, 1, 1, .235)), hull("fit", -.10, DK, mode="intersect")]))
     # frames showing inside the bulwark
     wood.append(grp("frames", [box("f", [0, 1.6, .75], [5, 1.2, .10], H2, repeat=lin(1, 1, 8, 0, 0, .74)), hull("fit", -.09, H2, mode="intersect"), hull("in", -.20, H2, mode="sub"), above(-.03, H2)]))
     # after house: its sides stand on the sheer, a doorway and windows to the deck, the poop deck over it
-    house = [grp("house", [bx("h", -4, 4, Y1-.05, YP-.08, -5.3, ZP-.02, "#8a5a3a"), hull("fit", -.115, "#8a5a3a", mode="intersect"), bx("door", -.34, .34, Y1, Y1+1.35, ZP-1.0, ZP+.2, "#2c1b12", mode="sub"),
-                           box("win", R([.86, Y1+.88, ZP]), [.52, .52, .16], "#2c1b12", mode="sub", mirror="x"), box("winside", R([0, 2.42, -3.05]), [6, .32, .46], "#2c1b12", mode="sub", repeat=lin(1, 1, 2, 0, 0, .8)) if False else box("vj", [0, 2, ZP], [.012, 3, .3], HD, mode="seam", blend=.012, repeat=lin(9, 1, 1, .30))]),
+    house = [grp("house", [bx("h", -4, 4, Y1-.05, YP-.08, -5.3, ZP+.04, "#8a5a3a"), hull("fit", -.115, "#8a5a3a", mode="intersect"), bx("door", -.34, .34, Y1, Y1+1.35, ZP-1.0, ZP+.2, "#2c1b12", mode="sub"),
+                           box("win", R([.86, Y1+.88, ZP]), [.52, .52, .20], "#2c1b12", mode="sub", mirror="x"), box("winside", R([0, 2.42, -3.05]), [6, .32, .46], "#2c1b12", mode="sub", repeat=lin(1, 1, 2, 0, 0, .8)) if False else box("vj", [0, 2, ZP], [.012, 3, .3], HD, mode="seam", blend=.012, repeat=lin(9, 1, 1, .30))]),
              grp("lat", [box("lv", R([.86, Y1+.88, ZP-.04]), [.035, .54, .05], H2, repeat=lin(3, 1, 1, .13)), box("lh", R([.86, Y1+.88, ZP-.04]), [.54, .035, .05], H2, repeat=lin(1, 3, 1, 0, .13))], mirror="x"),
              grp("poopdeck", [bx("p", -4, 4, YP-.12, YP, -5.45, ZP+.32, DK), box("g", [0, YP, -4], [.014, .05, 6], HD, mode="sub", repeat=lin(13, 1, 1, .235)), hull("fit", .02, DK, ends=False, mode="intersect")])]
     wood += house
@@ -219,7 +219,7 @@ def junk():
     # hatch, windlass, mast steps, bitts, stem beam
     wood += [bx("coam", -.62, .62, Y1-.02, Y1+.24, -1.35, -.05, H2, .05), box("hatch", [0, Y1+.27, -.70], [1.36, .10, 1.42], "#8f6540", round=.1), box("hbat", [0, Y1+.33, -.70], [1.30, .05, .07], HD, repeat=lin(1, 1, 3, 0, 0, .44)),
              cyl("windlass", [0, YF+.42, 4.55], .13, 1.30, DK, axis="x", round=.1), grp("wbars", [box("wb", [0, YF+.42, 4.55], [.05, .62, .05], H2, rotate=[a, 0, 0]) for a in (20, 110)], repeat=lin(2, 1, 1, .74)), bx("wcheek", .60, .74, YF-.05, YF+.66, 4.38, 4.72, H2, .15, mirror="x"),
-             box("bow_beam", R([0, 2.62, 5.36]), [2.1, .17, .22], H2, round=.2), rod("bitt", (.52, 2.4, 5.2), (.52, 2.98, 5.2), .07, HD, .3, mirror="x")]
+             box("stern_beam", R([0, 3.93, -5.86]), [2.22, .20, .24], H2, round=.2), box("bow_beam", R([0, 2.62, 5.36]), [2.1, .17, .22], H2, round=.2), rod("bitt", (.52, 2.4, 5.2), (.52, 2.98, 5.2), .07, HD, .3, mirror="x")]
     # painted trim: bow panel, eyes, stern board
     bowp = tilt("bowp", [grp("t", [S("prism", "x", [0, 0, 0], [1, 1, 1], RED)]) if False else box("pan", [0, -.62, .0], [1.16, .72, .07], RED, round=.05), box("pin", [0, -.62, .02], [.96, .52, .07], GR2, round=.05), cyl("sun", [0, -.62, .03], .19, .09, "#d9b45a", axis="z", round=.2)], (32, 0, 0), (0, 2.5, 5.62))
     zs = -5.72; stern = tilt("sternp", [box("frame", [0, -.72, 0], [1.62, 1.10, .08], RED, round=.05), box("field", [0, -.72, -.02], [1.40, .88, .08], GR2, round=.04), cyl("disc", [0, -.72, -.03], .33, .10, "#d9b45a", axis="z", round=.1), cyl("disc2", [0, -.72, -.04], .25, .10, RED, axis="z"),

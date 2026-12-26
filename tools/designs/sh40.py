@@ -225,11 +225,11 @@ def marae_terrace():
     coping("cb", -X-.03, X+.03, -Z-.03, -Z+.38, "x")
     coping("cl", -X-.03, -X+.38, -Z+.38, Z+.03, "z"); coping("cr", X-.38, X+.03, -Z+.38, Z+.03, "z")
     coping("cfl", -X+.38, -SW, Z-.36, Z+.03, "x"); coping("cfr", SW, X-.38, Z-.36, Z+.03, "x")
-    # steps: three treads sunk into the platform and standing out in front
-    for i in range(3):
-        y1 = H-.2*(i+1); z0 = Z-.64; z1 = Z-.1+.38*i
-        for j, (p, q) in enumerate(((-SW+.01, -.51), (-.49, .50), (.52, SW-.01))):
-            paving.append(bx(f"step{i}_{j}", p, q, 0, y1+.004*j, z0, z1, PAVE if (i+j) % 2 else PAVE2, .06))
+    # steps: three treads rising to the terrace, the top one level with the coping and lapped under the flags; solid behind
+    for i, y1 in enumerate((H+.046, (H+.046)*2/3, (H+.046)/3)):
+        z1 = Z+.03+.38*i
+        for j, (p, q) in enumerate(((-SW-.005, -.505), (-.495, .505), (.515, SW+.005))):
+            paving.append(bx(f"step{i}_{j}", p, q, 0, y1+.003*j, Z-.64, z1, PAVE if (i+j) % 2 else PAVE2, .06))
     # moss in the lower joints
     moss = []
     for i, (x, z, w) in enumerate([(-2.5, Z, .6), (-1.75, Z, .34), (2.2, Z, .75), (X, 1.6, .5), (X, -.9, .7), (-X, .4, .55), (-X, -1.8, .4), (.7, -Z, .8), (-1.9, -Z, .5)]):
@@ -269,7 +269,7 @@ def marae_terrace():
         k[3] = grp("field", stretch)
         k += [box(f"gap{j}", R([x*f, .60, 0]), [.11, .86, .08], "#98442e", round=.15) for j, x in enumerate((-.63, -.415, -.115, .115, .415, .63))]
         wood.append(turn(f"rail{s}", k, 90, at=R([s*(X-.24), H+.02, 0])))
-    about = ("Mass: a raised stone courtyard 6 m by 5 m, 80 cm high. Cut and fitted: coursed face stones, coping, flagged floor, three broad steps let into the front, moss at the foot. "
+    about = ("Mass: a raised stone courtyard 6 m by 5 m, 80 cm high. Cut and fitted: coursed face stones, coping, flagged floor, three broad steps up to the terrace at the front, moss at the foot. "
              "Added: four carved red-brown posts with two tiers of faces with shell eyes, hands and spirals, and pierced koru railings down both sides. Front and back stay open. Bare.")
     tg = tags("marae", ["marae courtyard", "stone terrace", "carved platform", "ceremonial courtyard", "maori courtyard", "raised platform"], "ground",
               {"Stone": M("granite", hollow=True), "Stone_paving": M("granite"), "Moss": M("moss"), "Wood": he18.CARVED, "Shell": he18.TAG_EYE}, setting=["town"])
@@ -909,50 +909,57 @@ def bridge_covered():
     ang = math.degrees(math.atan2(YM-YE_, EX-MX)); sl = math.hypot(EX-MX, YM-YE_)
     yd = lambda x: YM if abs(x) <= MX else YM-(abs(x)-MX)*(YM-YE_)/(EX-MX)
     deck, rail, cols, stone = [], [], [], []
-    def seg(n, y_off, h, z0, z1, c, rd=0, ext=0.0):
-        # a member that follows the deck: flat in the middle, sloping to both ends
-        return [bx(n+"m", -MX-.03, MX+.03, YM+y_off, YM+y_off+h, z0, z1, c, rd),
-                grp(n+"s", [turnz("t", [bx("b", -.02, sl+ext, y_off, y_off+h, z0, z1, c, rd)], r4(-ang), at=[MX, YM, 0])], mirror="x")]
-    for i in range(10):
-        z0 = -W2+2*W2*i/10
-        deck += seg(f"plank{i}", -.12, .12, z0+.008, z0+2*W2/10-.008, [BT, BT_L][i % 2])
-    deck += seg("girder_f", -.42, .32, W2-.12, W2+.06, BT_L, .03) + seg("girder_b", -.42, .32, -W2-.06, -W2+.12, BT_L, .03)
-    deck += seg("girder_mid", -.38, .28, -.14, .14, BT_D)
-    deck += seg("lip_f", -.14, .09, W2-.1, W2+.12, BT_D, .1) + seg("lip_b", -.14, .09, -W2-.12, -W2+.1, BT_D, .1)
-    deck.append(grp("cross", [bx("c", x-.1, x+.1, yd(x)-.55, yd(x)-.3, -W2-.2, W2+.2, BT_D, .1) for x in (-5.7, -4.2, -2.5, -.85, .85, 2.5, 4.2, 5.7)]))
-    rail += seg("top_f", .86, .11, W2-.17, W2-.03, LAC, .2) + seg("low_f", .14, .08, W2-.15, W2-.05, LAC, .1) + seg("mid_f", .58, .07, W2-.14, W2-.06, LAC_D, .1)
-    rail += seg("top_b", .86, .11, -W2+.03, -W2+.17, LAC, .2) + seg("low_b", .14, .08, -W2+.05, -W2+.15, LAC, .1) + seg("mid_b", .58, .07, -W2+.06, -W2+.14, LAC_D, .1)
-    pil = []
-    for s in (-1, 1):
-        for i in range(38):
-            x = -6.75+.365*i
-            pil.append(box(f"bal{s}{i}", R([x, yd(x)+.46, s*(W2-.1)]), [.075, .82, .07], LAC if i % 3 else LAC_D))
-    rail.append(grp("balusters", pil))
-    XS = (-6.75, -4.7, -2.45, 0, 2.45, 4.7, 6.75)
-    for x in XS:
-        if x == 0: continue
+    LX = 7.6                                        # the level landings run out to here over the abutments
+    # repeats and mirrors throughout: each sloped run is one turned group per layer, mirrored once
+    slopes = {"d": [], "r": [], "c": []}
+    def run_(key, out, n, y_off, h, z0, z1, c, rd=0, land=True, rep=None):
+        k = {"repeat": rep} if rep else {}
+        out.append(bx(n+"m", -MX-.03, MX+.03, YM+y_off, YM+y_off+h, z0, z1, c, rd, **k))
+        slopes[key].append(bx(n+"s", -.02, sl, y_off, y_off+h, z0, z1, c, rd, **k))
+        if land: out.append(bx(n+"l", EX-.04, LX, YE_+y_off, YE_+y_off+h, z0, z1, c, rd, mirror="x", **k))
+    def sloped(key, n):
+        return grp(n, [turnz("t", slopes[key], r4(-ang), at=[MX, YM, 0])], mirror="x")
+    pw = 2*W2/10
+    for i, col in enumerate((BT, BT_L)):            # ten planks, two colours, each a repeat across
+        z0 = -W2+pw*i
+        run_("d", deck, f"plank{i}", -.12, .12, z0+.008, z0+pw-.008, col, rep=lin(1, 1, 5, 0, 0, 2*pw))
+    # repeats are centred: move the first plank of each colour to the middle of its run
+    for q in deck+slopes["d"]:
+        q["at"][2] = r4(q["at"][2]+4*pw)
+    run_("d", deck, "girder_f", -.42, .32, W2-.12, W2+.06, BT_L, .03)
+    run_("d", deck, "girder_b", -.42, .32, -W2-.06, -W2+.12, BT_L, .03)
+    run_("d", deck, "girder_mid", -.38, .28, -.14, .14, BT_D)
+    run_("d", deck, "lip_f", -.14, .09, W2-.1, W2+.12, BT_D, .1)
+    run_("d", deck, "lip_b", -.14, .09, -W2-.12, -W2+.1, BT_D, .1)
+    deck.append(sloped("d", "slope_deck"))
+    deck.append(grp("cross", [bx("c", x-.1, x+.1, yd(x)-.55, yd(x)-.3, -W2-.2, W2+.2, BT_D, .1) for x in (.85, 2.5, 4.2, 5.7)], mirror="x"))
+    for n, y0, h, a_, b_, c, rd in (("top", .86, .11, .17, .03, LAC, .2), ("low", .14, .08, .15, .05, LAC, .1), ("mid", .58, .07, .14, .06, LAC_D, .1)):
+        run_("r", rail, n+"_f", y0, h, W2-a_, W2-b_, c, rd, land=False)
+        run_("r", rail, n+"_b", y0, h, -W2+b_, -W2+a_, c, rd, land=False)
+    rail.append(sloped("r", "slope_rail"))
+    pil = [box(f"bal{i}", R([.18+.365*i, yd(.18+.365*i)+.46, W2-.1]), [.075, .82, .07], LAC if i % 3 else LAC_D) for i in range(19)]
+    rail.append(grp("balusters", [grp("h", pil, mirror="x")], mirror="z"))
+    posts = []
+    for x in (2.45, 4.7, 6.75):
         top = 5.5 if abs(x) < 3 else yd(x)+2.45
-        cols.append(grp(f"col{x}", [cyl("c", [x, (yd(x)-.2+top)/2, W2-.14], .14, top-yd(x)+.2, LAC, round=.05), cyl("base", [x, yd(x)+.07, W2-.14], .19, .14, "#4a1b16", round=.3),
-                                     box("brkt", [x, top-.1, W2-.14], [.6, .1, .14], LAC_D, round=.2), box("brkt2", [x, top+.0, W2-.14], [.3, .12, .34], "#3f7a62", round=.15)], mirror="z"))
-        cols.append(bx(f"tie{x}", x-.08, x+.08, top-.02, top+.16, -W2+.1, W2-.1, LAC_D, .1))
-    for n, x0, x1, y in (("mid", -2.6, 2.6, 5.55),):
-        cols.append(grp("plate_mid", [bx("p", x0, x1, y-.08, y+.14, W2-.24, W2-.04, LAC, .1), bx("fr", x0+.15, x1-.15, y-.34, y-.12, W2-.18, W2-.1, "#3f7a62", .1)], mirror="z"))
-    def side_plate(n, y_off, h, c, z0, z1):
-        a = math.degrees(math.atan2(YM-YE_, EX-MX))
-        return grp(n, [grp("t", [turnz("u", [bx("b", -.1, sl+.05, y_off, y_off+h, z0, z1, c, .05)], r4(-a), at=[MX, YM, 0])], mirror="x")], mirror="z")
-    cols += [side_plate("plate_side", 2.38, .2, LAC, W2-.24, W2-.04), side_plate("frieze_side", 2.14, .18, "#3f7a62", W2-.18, W2-.1)]
-    # ---- piers and abutments
-    for x in (-MX, MX):
-        top = yd(x)-.55
-        stone.append(grp(f"pier{x}", [bx("foot", -.55, .55, 0, .35, -1.95, 1.95, SG_D, .08), bx("shaft", -.34, .34, .3, top-.2, -1.6, 1.6, SG),
-                                       bx("cap", -.5, .5, top-.24, top+.02, -1.78, 1.78, SG_L, .08), box("bed", [0, .9, 0], [1.3, .03, 4], SG_D, repeat=lin(1, 2, 1, 0, .45, 0), mode="seam", blend=.03)], at=[x, 0, 0]))
-    for s in (-1, 1):
-        top = yd(6.6)-.45
-        k = [bx("block", 5.75, 7.45, 0, top, -1.85, 1.85, SG), bx("foot", 5.65, 7.55, 0, .3, -1.95, 1.95, SG_D, .1), bx("end", 6.95, 7.5, top-.05, yd(6.9)+.02, -1.85, 1.85, SG),
-             bx("cap", 6.9, 7.55, yd(6.9)-.02, yd(6.9)+.13, -1.95, 1.95, SG_L, .15),
-             grp("jt", [box("bed", [6.6, .7, 0], [2.4, .03, 4.2], SG_D, repeat=lin(1, 3, 1, 0, .36, 0)), box("hd", [6.4, .9, 0], [.03, 1.5, 4.2], SG_D, repeat=lin(2, 1, 1, .7, 0, 0)), box("hz", [6.6, .9, 0], [2.4, 1.5, .03], SG_D, repeat=lin(1, 1, 5, 0, 0, .74))], mode="seam", blend=.03),
-             ]
-        stone.append(turn(f"abut{s}", k, 0 if s > 0 else 180))
+        posts += [cyl(f"c{x}", [x, (yd(x)-.2+top)/2, W2-.14], .14, top-yd(x)+.2, LAC, round=.05), cyl(f"base{x}", [x, yd(x)+.07, W2-.14], .19, .14, "#4a1b16", round=.3),
+                  box(f"brkt{x}", [x, top-.1, W2-.14], [.6, .1, .14], LAC_D, round=.2), box(f"brkt2{x}", [x, top+.0, W2-.14], [.3, .12, .34], "#3f7a62", round=.15)]
+    cols.append(grp("posts", [grp("h", posts, mirror="x")], mirror="z"))
+    for x in (2.45, 4.7, 6.75):
+        top = 5.5 if abs(x) < 3 else yd(x)+2.45
+        cols.append(bx(f"tie{x}", x-.08, x+.08, top-.02, top+.16, -W2+.1, W2-.1, LAC_D, .1, mirror="x"))
+    cols.append(grp("plate_mid", [bx("p", -2.6, 2.6, 5.47, 5.69, W2-.24, W2-.04, LAC, .1), bx("fr", -2.45, 2.45, 5.21, 5.43, W2-.18, W2-.1, "#3f7a62", .1)], mirror="z"))
+    for y_off, h, c, z0, z1 in ((2.38, .2, LAC, W2-.24, W2-.04), (2.14, .18, "#3f7a62", W2-.18, W2-.1)):
+        slopes["c"].append(bx(f"plate{y_off}", -.1, sl+.05, y_off, y_off+h, z0, z1, c, .05, mirror="z"))
+    cols.append(sloped("c", "plate_side"))
+    # ---- piers and abutments: the abutment tops lie under the landings, nothing stands in the way of the deck
+    top = yd(MX)-.55
+    stone.append(grp("piers", [grp("p", [bx("foot", -.55, .55, 0, .35, -1.95, 1.95, SG_D, .08), bx("shaft", -.34, .34, .3, top-.2, -1.6, 1.6, SG),
+                                         bx("cap", -.5, .5, top-.24, top+.02, -1.78, 1.78, SG_L, .08), box("bed", [0, .9, 0], [1.3, .03, 4], SG_D, repeat=lin(1, 2, 1, 0, .45, 0), mode="seam", blend=.03)], at=[MX, 0, 0])], mirror="x"))
+    top = YE_-.1
+    stone.append(grp("abut", [grp("a", [bx("block", 5.75, LX, 0, top, -1.85, 1.85, SG), bx("foot", 5.65, LX+.1, 0, .3, -1.95, 1.95, SG_D, .1),
+             bx("cheek", 6.95, LX+.02, top-.05, YE_+.1, 1.72, 1.92, SG, mirror="z"), bx("cap", 6.9, LX+.05, YE_+.08, YE_+.23, 1.7, 1.97, SG_L, .15, mirror="z"),
+             grp("jt", [box("bed", [6.7, .7, 0], [2.4, .03, 4.2], SG_D, repeat=lin(1, 3, 1, 0, .36, 0)), box("hd", [6.45, .9, 0], [.03, 1.5, 4.2], SG_D, repeat=lin(2, 1, 1, .7, 0, 0)), box("hz", [6.7, .9, 0], [2.4, 1.5, .03], SG_D, repeat=lin(1, 1, 5, 0, 0, .74))], mode="seam", blend=.03)])], mirror="x"))
     # ---- three roofs
     import sh24
     gl = (sh27.TILE, sh27.TILE_L, sh27.TILE_D)
@@ -964,7 +971,7 @@ def bridge_covered():
         t, w = mygable(f"e{s}", 2.4, 1.92, .85, 0, gl, pitch=.3, r=.08)
         ybase = yd(xc)+2.55
         tile.append(turnz(f"end{s}", [grp("g", t)], r4(-a*s), at=R([s*xc, ybase, 0]))); wood.append(turnz(f"endw{s}", [grp("g", w)], r4(-a*s), at=R([s*xc, ybase, 0])))
-    about = ("Mass: a timber covered bridge 14 m long on two stone piers and two abutments: a deck flat in the middle and sloping to both ends on deep girders, railings with close balusters, red columns with bracket heads carrying beams, "
+    about = ("Mass: a timber covered bridge 15 m long on two stone piers and two abutments: a deck flat in the middle and sloping down on deep girders to a level open landing over each abutment, so it is walked on and off at both ends, railings with close balusters, red columns with bracket heads carrying beams, "
              "and three grey tiled roofs, the middle one raised, with curved slopes and upturned ridge ends. Open below and through.")
     tg = tags("bridge", ["covered bridge", "roofed bridge", "chinese bridge", "wind and rain bridge", "wooden bridge", "gallery bridge"], "ground",
               {"Stone": M("granite"), "Wood": M("lumber", hollow=True), "Wood_rail": M("lumber", finish=["lacquered"]), "Wood_column": M("lumber", finish=["lacquered"]), "Wood_roof": M("lumber", finish=["lacquered"]), "Tile": M("roof_tile", hollow=True)},
