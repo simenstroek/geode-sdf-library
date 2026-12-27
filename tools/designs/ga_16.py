@@ -126,7 +126,36 @@ def fuel_pump():
          {"Painted_steel": "steel", "Cream_steel": "steel", "Iron": "iron", "Chrome": "steel", "Face": "plastic", "Marks": "plastic", "Glass": "glass", "Rubber": "rubber"}, 1.98, hollow=("Painted_steel",), mount="ground", setting=["street"])
 
 
-DIRS = {"grow_ray": E+"toys/", "shrink_ray": E+"toys/", "freeze_ray": E+"toys/", "jerry_can": E+"tools/", "fuel_pump": E+"street/"}
+# ================================================================= ice floe
+def ice_floe():
+    """After a Gemini sheet: broad blocks around a middle, each a little bevelled, with snow in the middle and white cracks."""
+    C1, C2, C3, SN, CK = "#a9d8ea", "#9acde3", "#b9e2f0", "#f4fbff", "#e2f5fc"
+    H, n = .30, 11
+    out = [2.20, 2.08, 2.26, 2.12, 2.24, 2.05, 2.18, 2.28, 2.10, 2.22, 2.12]    # how far each corner lies out
+    turn = [0, .06, -.05, .04, -.06, .05, 0, -.04, .06, -.03, .02]
+    at = lambda r, a: (r*math.cos(a), r*math.sin(a))
+    corner = [(out[i], 2*math.pi*i/n+turn[i]) for i in range(n)]
+    blocks, cracks = [], []
+    for i in range(n):
+        (r0, a0), (r1, a1) = corner[i], corner[(i+1) % n]
+        a1 += 2*math.pi*(i == n-1)
+        g = .012    # the gap beside a block
+        mid = (a0+a1)/2
+        pts = lambda d: [at(.35, a0), at(r0-d-.04, a0+g), at(r0-d+.03, a0+.06), at((r0+r1)/2+.07-d, mid), at(r1-d+.03, a1-.06), at(r1-d-.04, a1-g), at(.35, a1)]
+        c = (C1, C2, C3)[i*2 % 3]
+        blocks += [ext(f"block{i}", pts(0), .045, H-.05-.012*(i % 3), c, axis="y"), ext(f"bevel{i}", pts(.075), 0, H-.010*(i % 3), (C3, C1, C3, C1, C2)[i % 5], axis="y")]
+        # a crack runs in from every second gap
+        if i % 2 == 0:
+            p = [at(r0-.06, a0), at(1.55, a0+.07), at(1.25, a0-.05), at(.95, a0+.04)]
+            cracks += [rod(f"crack{i}{j}", (a[0], H-.006, a[1]), (b[0], H-.006, b[1]), .016, CK) for j, (a, b) in enumerate(zip(p, p[1:]))]
+    middle = [cyl("middle", [0, H/2-.012, 0], 1.72, H-.024, CK, round=.05)]
+    snow = [ball(f"snow{i}", [x, H-.01, z], [w, h, d], SN, blend=.025) for i, (x, z, w, h, d) in enumerate([(0, 0, 1.7, .13, 1.3), (.70, .34, .95, .10, .75), (-.68, -.30, 1.0, .11, .80), (.22, -.68, .85, .09, .70), (-.34, .66, .90, .09, .70), (-1.05, .22, .60, .08, .50), (1.02, -.30, .60, .08, .50), (.35, .85, .45, .07, .40), (-.40, -.90, .42, .07, .36)])]
+    make(E+"nature/ice_floe", "Ice floe after a Gemini sheet: eleven bevelled blocks of pale blue ice around a flat middle, white cracks and a thin patch of snow.",
+         "Ice floe", "Flat floating patch of sea ice, pale blue with a broken edge, white cracks and a little snow in the middle.", ["patch of ice", "ice patch", "ice sheet", "sheet of ice", "floe", "drift ice", "sea ice"],
+         [L("Ice", middle+blocks+cracks, .35), L("Snow", snow, .85)], {"Ice": "ice", "Snow": "snow"}, 4.5, mount="water", setting=["mountain"])
+
+
+DIRS = {"ice_floe": E+"nature/", "grow_ray": E+"toys/", "shrink_ray": E+"toys/", "freeze_ray": E+"toys/", "jerry_can": E+"tools/", "fuel_pump": E+"street/"}
 if __name__ == "__main__":
     for a in sys.argv[1:] or DIRS:
         globals()[a]()
