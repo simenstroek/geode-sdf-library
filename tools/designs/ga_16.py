@@ -129,7 +129,7 @@ def fuel_pump():
 # ================================================================= ice floe
 def ice_floe():
     """After a Gemini sheet: broad blocks around a middle, each a little bevelled, with snow in the middle and white cracks."""
-    C1, C2, C3, SN, CK = "#a9d8ea", "#9acde3", "#b9e2f0", "#f4fbff", "#e2f5fc"
+    C1, C2, C3, SN, CK = "#7fc4df", "#6cb6d6", "#96d2e8", "#f4fbff", "#e2f5fc"
     H, n = .30, 11
     out = [2.20, 2.08, 2.26, 2.12, 2.24, 2.05, 2.18, 2.28, 2.10, 2.22, 2.12]    # how far each corner lies out
     turn = [0, .06, -.05, .04, -.06, .05, 0, -.04, .06, -.03, .02]
