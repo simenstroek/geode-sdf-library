@@ -19,12 +19,10 @@ def gopher():
     from ga_03 import settle, scatter, A, R
     from he01 import euler
     def pelt(n, F, fl, tone, seed=1, cover=.5, skip=None, **_):
-        """Soft colour on a smooth coat, and slim tufts that lie in the skin and break the outline; the face stays smooth."""
+        """A smooth coat with slim tufts that lie in the skin and break the outline; the face stays smooth."""
         if n == "facefur": return []
         big = lambda P: (lambda d, l, r, s: (d, l*1.5, r*1.5, s))(*fl(P))
-        soft = lambda n, at, size, c, b: ball(n, at, size, c, mode="paint", blend=b)
-        out = [soft("chest", [0, .95, .42], [.62, 1.35, .62], "#cda978", .16), soft("belly_pale", [0, .45, .42], [.74, .85, .60], "#cda978", .16),
-               soft("back", [0, 1.02, -.86], [.95, 1.75, .80], "#96703f", .22), soft("tail_dark", [.06, .12, -1.35], [.4, .35, 1.0], "#8d6840", .12)]
+        out = []
         near_ = {"#d3b384": "#d0ad7c", "#dabd91": "#d3b384", "#c9a673": "#c8a572", "#946c42": "#94703f", "#845e39": "#8b663b", "#a67c4e": "#9f7647"}
         g = np.random.default_rng(seed); P = scatter(F, big, seed, 1.0, lambda P: skip(P) | ((P[:, 2] > .20) & (P[:, 1] > .70) & (P[:, 1] < 1.22)))
         D, l, r, _ = big(P); N = F.normal(P)
