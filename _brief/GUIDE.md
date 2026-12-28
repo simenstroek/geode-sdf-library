@@ -30,6 +30,15 @@ Shape: `{"name", "brush": "sphere|cube|cylinder|prism|polygon|lathe", "at", "siz
 - `lathe` (vases, column shafts, bowls): `{"brush":"lathe","at":[0,mid,0],"profile":[[radius,height],...]}`, 2 to 22 points, heights strictly increasing and relative to `at`. Radius 0 at an end closes it. Make sharp rings and mouldings as separate thin cylinders.
 - `round` is a fraction. A short wide disc with round near 1 becomes a ball: keep discs at 0.05 to 0.2.
 
+## How many shapes, and when a spline (measured in the game, 28 Dec 2026)
+The game turns every model into triangles while people walk, so heavy models make it stutter. `lib.py build` prints each candidate's **points**: a shape is 1, every stretch of a spline between two points is 7 (that is what it costs), and each copy made by `repeat` or a group's `mirror` counts again.
+- **Aim below 1,000 points** (three quarters of the library are below 720). Above 2,000 say why in `about`. Only whole buildings and large vehicles may go to 4,000; above that a third of all models is slow.
+- **A spline only where a thing bends and changes in thickness, and one shape cannot do it:** tails, horns, necks, limbs, curved stems, hoses. Use as few points as the bend needs, mostly 3 or 4.
+- **No spline for** anything straight (cylinder with `from`/`to`; `cone` when it tapers), short tufts, petals, leaves and scales (one stretched sphere, box or prism each), round things (`lathe`), or arcs of a circle (a ring clipped by a cube).
+- **Never scatter a texture out of shapes.** Fur, straw, grain, knit, weave and pebbles come from colour and from the noise the game adds. Model the clean form, then 20 to 150 larger tufts, wisps or lumps where they break the outline. The first gopher had 1,000 locks of 4 stretches each (29,700 points, 1.4 MB); the one with a smooth coat has about 900.
+- **Small and apart is cheap, wide and overlapping is dear.** The game skips shapes that are far from the spot it works on. It cannot skip an `intersect`, and a large `blend` makes everything around it count. Keep both inside small groups, and group shapes by where they are.
+- Thin parts still follow the 2% rule: thinner ones break up in the distance.
+
 ## Layers: one per material, moving parts apart
 Read `_brief/TAGS.md`: it has the layer rules and the `tags` block that every new spec needs.
 Textures are added per layer later. Names: Stone, Marble, Brick, Concrete, Plaster, Terracotta, Wood, Metal, Tile, Glass, Cloth, Rope, Paper and so on: the material, never "Accent". A moving part: `Wood_lid`. Faces of two layers must never coincide (the render speckles): let trim stand 1 cm proud.

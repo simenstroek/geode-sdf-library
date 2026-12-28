@@ -22,6 +22,7 @@ Goal: a large library of static, solid SDF assets covering anything a player mig
 - Every model is made after Gemini reference pictures. One made fast to try something may go without, but gets a `redo` line in its `type.json` and a place in `_brief/WANTED.md`, "To make again" (user, 26 Dec 2026).
 - Reference sheets and cells made from them never go in git: they stay on the shared Google Drive (user, 24 Dec 2026; `tools/refs.py` cuts them).
 - Life size: everything new is built at its real size, no enlarged small things (user, 25 Dec 2026). Enlarged ones already here stay.
+- Few shapes: aim below 1,000 points, and splines only for what bends. `_brief/GUIDE.md`, "How many shapes, and when a spline" (user, 28 Dec 2026).
 - No textures: one material per layer, and moving parts in layers of their own (`_brief/TAGS.md`).
 
 ## The loop for one type

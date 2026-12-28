@@ -4,7 +4,7 @@
   python tools/lib.py build DIR [cNN ...]         build, validate, gate (tags too, see _brief/TAGS.md) and render every candidate (or those named, colour only) -> status.json
   python tools/lib.py contact DIR                 one labelled sheet of all candidates -> DIR/contact.png
   python tools/lib.py promote DIR cNN             make cNN the library asset (asset.sdf, spec.json, thumb.png, meta.json)"""
-import datetime, json, pathlib, re, shutil, subprocess, sys
+import datetime, json, math, pathlib, re, shutil, subprocess, sys
 from PIL import Image, ImageChops, ImageDraw
 import tags as asset_tags
 from render import GEODE, ROOT, render
@@ -28,6 +28,15 @@ def untagged(d, n):
         src = d / "build" / f"{n}.spec.json"
         src.write_text(json.dumps(spec), encoding="utf-8")
     return src, tags, why
+
+
+def points(s, m=1):
+    """What a shape costs the game: 1, or 7 for each stretch of a spline, for every copy of it. See _brief/GUIDE.md, "How many shapes"."""
+    r = s.get("repeat") or {}
+    m *= math.prod(r["linear"]) if "linear" in r else r.get("radial", 1)
+    if "children" in s:
+        return sum(points(k, m * 2 ** len(s.get("mirror") or "")) for k in s["children"])
+    return 7 * m * max(len(s["points"]) - 1, 1) if isinstance(s.get("points"), list) else m
 
 
 def build(d, *only):
@@ -55,6 +64,8 @@ def build(d, *only):
         if dims and lo_hi and not lo_hi[0] <= max(dims) <= lo_hi[1]:
             why.append(f"size {max(dims):.2f} m outside {lo_hi}")
         st[n] = {"ok": not why, "why": "; ".join(why), "tags": bad_tags, "dims": dims, "warn": [l for l in txt.splitlines() if l.startswith("warning")]}
+        n_points = sum(points(s) for l in json.loads(src.read_text(encoding="utf-8")).get("layers", []) for s in l["shapes"])
+        print(n, n_points, "points" + (": more than 2,000 is slow in the game, see _brief/GUIDE.md" if n_points > 2000 else ""))
         render(sdf, d / "img", clay=not only)
     json.dump(st, open(d / "status.json", "w"), indent=1)
     for n, v in st.items():
