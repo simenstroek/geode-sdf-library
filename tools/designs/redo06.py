@@ -560,7 +560,7 @@ def facet(n, c, yaw, pitch, dist, col, blend=.025, size=3.0, mode="sub"):
     """Cuts away everything beyond the plane at `dist` from c towards (yaw, pitch from up)."""
     return grp(n, [grp("t", [box("b", [0, dist+size/2, 0], [size, size, size], col)], rotate=[pitch, 0, 0])], at=P(*c), rotate=[0, yaw, 0], mode=mode, blend=blend)
 
-@design("everyday/props/nature/rock", "c03")
+@design("everyday/props/nature/rock", "c04")
 def rock():
     C = (0, .46, 0)
     st = [ball("core", [0, .48, 0], [1.66, 1.12, 1.34], "#b0ab9f"), ball("shoulder", [-.34, .56, -.08], [.96, .98, 1.0], "#b0ab9f", blend=.06),
@@ -572,7 +572,7 @@ def rock():
         st.append(facet(f"face{i}", C, yaw, pitch, d, cols[i % len(cols)], blend=.018 if i % 3 else .035))
     for i, (yaw, pitch, d) in enumerate(((14, 40, .57), (80, 76, .73), (330, 70, .66), (115, 66, .70), (240, 74, .68), (2, 66, .66), (200, 45, .62), (290, 80, .73), (50, 70, .66), (165, 62, .65))):
         st.append(facet(f"small{i}", C, yaw, pitch, d, cols[(i+2) % len(cols)], blend=.012))
-    # one deep jagged crack: points found on the surface of the cut boulder, joined by a tapering sharp-cornered groove
+    # points on the surface of the cut boulder, for the rough breaks
     blobs = [((0, .48, 0), (.83, .56, .67)), ((-.34, .56, -.08), (.48, .49, .50)), ((.46, .34, .16), (.45, .36, .48))]
     planes = []
     for g in st:
@@ -587,26 +587,15 @@ def rock():
         while q > .1 and not any(sum(((C[i]+d[i]*q-c[i])/h[i])**2 for i in range(3)) <= 1 for c, h in blobs): q -= .005
         return [C[i]+d[i]*(q+.004) for i in range(3)]
     rnd = random.Random(21)
-    for i in range(22):                      # rough breaks: small tilted flats all over, clear of the crack
+    for i in range(22):                      # rough breaks: small tilted flats all over, but for a stretch of the front
         yaw = 360*i/22*3.0+rnd.uniform(-8, 8); pitch = 22+88*((i*7) % 22)/21+rnd.uniform(-5, 5)
         if -30 < (yaw+180) % 360-180 < 45 and pitch < 95: continue
         ny_, np_ = yaw+rnd.uniform(-7, 7), pitch+rnd.uniform(-7, 7)
         nv = (sn(ny_)*sn(np_), cs(np_), cs(ny_)*sn(np_))
         far = max(sum(nv[k]*(q_[k]-C[k]) for k in range(3)) for q_ in [surf(yaw+a_, pitch+b_) for a_ in (-20, 0, 20) for b_ in (-20, 0, 20)])
         st.append(facet(f"rough{i}", C, ny_, np_, far-rnd.uniform(.02, .04), cols[i % len(cols)], blend=.008))
-    def crack(n, path, r0, r1):
-        pts = []
-        for i, (yaw, pitch) in enumerate(path):
-            r = r0+(r1-r0)*i/(len(path)-1)
-            pts.append((*surf(yaw, pitch), r))
-        return spl(n, pts, "#57534b", mode="sub", blend=.012) | {"curvature": .15}
-    main_ = [(140, 30), (110, 20), (60, 14), (25, 22), (31, 30), (16, 37), (22, 45), (9, 51), (13, 58), (2, 66), (8, 73), (-2, 80), (1, 88), (-6, 96)]
-    st.append(crack("crack", main_[:8], .019, .034))
-    st.append(crack("crack_low", main_[7:], .034, .0105))
-    st.append(crack("fork", [(16, 37), (2, 40), (-4, 47), (-15, 50), (-20, 56)], .022, .0105))
-    st.append(crack("fork2", [(9, 51), (22, 57), (24, 65), (32, 69)], .02, .0105))
     tg = meta_tags("rock")
-    about = "Mass: a lumpy boulder of three blended masses. Cut: twenty tilted planes give broad worn faces with soft edges, small chips on the edges, one deep V crack down the front and over the top."
+    about = "Mass: a lumpy boulder of three blended masses. Cut: twenty tilted planes give broad worn faces with soft edges, small chips on the edges."
     return about, tg, [L("Stone", st, .95)]
 
 # ============================================================ BONE
