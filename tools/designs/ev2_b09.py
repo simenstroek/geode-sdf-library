@@ -363,7 +363,7 @@ def seaplane():
                 parts={"propeller": spin(["Steel_propeller"], (0, FY, 3.05), (0, 0, 1))}, hollow=("Aluminium",), painted=("Aluminium",))
 
 # ====================================================================== STEAM LOCOMOTIVE
-def spoked(x, z, R, n=10, W=.14, tyre="#3b3f46", spoke="#6b717a", hub="#b88a35"):
+def spoked(x, z, R, n=10, W=.14, tyre="#4a4f58", spoke="#8b929c", hub="#b88a35"):
     s = 1 if x > 0 else -1
     return [grp("rim", [cylx("o", -W/2, W/2, R, tyre, round=.1), cylx("i", -W, W, R*.80, tyre, mode="sub")], at=P(x, R, z)),
             grp("flange", [cylx("o", -.025, .025, R+.001, spoke), cylx("i", -.1, .1, R*.76, spoke, mode="sub")], at=P(x-s*W*.42, R, z)),
@@ -373,7 +373,7 @@ def spoked(x, z, R, n=10, W=.14, tyre="#3b3f46", spoke="#6b717a", hub="#b88a35")
 
 @design
 def steam_locomotive():
-    BK, BK2, GY, DK, BR, GO, GO_D, WD, WD_D, RED, LAMP, GL = "#50555e", "#3d4149", "#7a818b", "#292b30", "#7d5030", "#daa838", "#aa7d25", "#8f5a35", "#6a4128", "#a8372a", "#ffe9a3", "#4c6470"
+    BK, BK2, GY, DK, BR, GO, GO_D, WD, WD_D, RED, LAMP, GL = "#626873", "#4c515a", "#959da8", "#33363c", "#7d5030", "#daa838", "#aa7d25", "#8f5a35", "#6a4128", "#a8372a", "#ffe9a3", "#4c6470"
     BY = 2.25
     body, brass, cab, glass = [], [], [], []
     def along(n, z0, z1, r, c, y=BY, **k): return cylz(n, z0, z1, r, c, y=y, **k)
@@ -471,7 +471,7 @@ def steam_locomotive():
 # ====================================================================== STEAMBOAT
 @design
 def steamboat():
-    WH, WH_D, CR, RED, RED_D, BK, BK2, DECK, DECK_D, GL, GL_F, GO, IRN = "#ece8de", "#cbc5b6", "#f6f2e8", "#a23a2c", "#762a22", "#24262b", "#17181c", "#b48a5e", "#8f6b45", "#3b5263", "#4a3b32", "#d0892c", "#3a3d43"
+    WH, WH_D, CR, RED, RED_D, BK, BK2, DECK, DECK_D, GL, GL_F, GO, IRN = "#f8f5ec", "#ded8c8", "#fffcf2", "#c8503a", "#9c3a2c", "#33363d", "#24262c", "#b48a5e", "#8f6b45", "#3b5263", "#4a3b32", "#d0892c", "#3a3d43"
     hull, house, deck, rail, stack, wheel, glass, flag, trim = [], [], [], [], [], [], [], [], []
     def plan(d): return [(-3.3+d, -11.0+d), (3.3-d, -11.0+d), (3.7-d, -7.0), (3.7-d, 5.0), (3.05-d, 8.6), (1.7-d*.7, 11.4-d*.6), (.0, 13.0-d*1.6), (-1.7+d*.7, 11.4-d*.6), (-3.05+d, 8.6), (-3.7+d, 5.0), (-3.7+d, -7.0)]
     hull += [planxz("top", plan(0), .75, 1.75, BK), planxz("mid", plan(.35), .35, .8, BK), planxz("low", plan(.85), 0, .4, BK2),
@@ -519,14 +519,14 @@ def steamboat():
     # stacks with crowns and a brace
     for sx in (1, -1):
         x = sx*1.95; z = 4.3
-        stack += [cyl(f"stack{sx}", [x, 8.6, z], .36, 4.4, BK), cyl(f"stack_base{sx}", [x, 6.85, z], .5, .4, BK2, round=.2),
-                  cyl(f"stack_band{sx}", [x, 10.15, z], .385, .34, GO), cyl(f"stack_ring{sx}", [x, 10.8, z], .42, .16, BK2, round=.3),
-                  bowl(f"crown{sx}", [x, 10.8, z], .56, .65, .12, BK2)]
-    stack += [cylx("brace", -1.95, 1.95, .09, IRN, y=10.4, z=4.3)]
+        stack += [cyl(f"stack{sx}", [x, 9.2, z], .5, 5.6, BK), cyl(f"stack_base{sx}", [x, 6.85, z], .66, .4, BK2, round=.2),
+                  cyl(f"stack_band{sx}", [x, 11.0, z], .53, .46, GO), cyl(f"stack_ring{sx}", [x, 11.95, z], .58, .2, BK2, round=.3),
+                  bowl(f"crown{sx}", [x, 11.95, z], .8, .85, .16, BK2)]
+    stack += [cylx("brace", -1.95, 1.95, .12, IRN, y=11.4, z=4.3)]
     # bow mast, boom and stays
     trim += [cyl("mast", [0, 5.5, 9.4], .13, 7.6, CR), ball("mast_ball", [0, 9.35, 9.4], .36, GO), rod("boom", (0, 3.6, 9.4), (0, 5.4, 12.4), .09, CR),
-             rod("stay_a", (0, 9.2, 9.4), (0, 1.8, 12.7), .03, IRN), rod("stay_b", (0, 9.0, 9.4), (0, 5.4, 12.4), .03, IRN),
-             rod("stay_l", (0, 8.4, 9.4), (2.6, 1.8, 8.6), .03, IRN, mirror="x"),
+             rod("stay_a", (0, 9.2, 9.4), (0, 1.8, 12.7), .09, "#9aa0a8"), rod("stay_b", (0, 9.0, 9.4), (0, 5.4, 12.4), .09, "#9aa0a8"),
+             rod("stay_l", (0, 8.4, 9.4), (2.6, 1.8, 8.6), .09, "#9aa0a8", mirror="x"),
              cyl("flag_pole", [0, 9.4, -6.2], .07, 2.6, CR), ball("flag_knob", [0, 10.75, -6.2], .2, GO),
              cyl("bitt", [.9, 2.1, 10.7], .13, .45, BK, mirror="x", round=.2), bx("stair", .2, 1.2, 1.9, 2.2, 5.0, 5.5, DECK_D),
              bx("stair2", .2, 1.2, 1.9, 2.5, 5.0, 5.25, DECK_D), bx("door", -.5, .5, 1.9, 3.7, 4.98, 5.06, RED_D), bx("door2", -.45, .45, 4.38, 6.0, 3.98, 4.06, RED_D),
@@ -534,9 +534,9 @@ def steamboat():
              cyl("barrel", [2.0, 2.3, 6.7], .42, .9, DECK_D, round=.25), cyl("barrel2", [1.35, 2.25, 7.5], .38, .8, DECK_D, round=.25)]
     flag += [bx("cloth", -.03, .03, 9.75, 10.6, -7.55, -6.22, CR), bx("s1", -.04, .04, 9.92, 10.08, -7.56, -6.22, RED), bx("s2", -.04, .04, 10.26, 10.42, -7.56, -6.22, RED)]
     # stern paddle wheel: axle across, rims, spokes and boards, carried by two beams
-    WZ, WY, WR = -13.4, 2.45, 2.45
+    WZ, WY, WR = -13.4, 2.6, 2.45
     for sx in (1, -1):
-        trim += [bx(f"beam{sx}", sx*3.1-.18, sx*3.1+.18, 1.55, 1.95, WZ-.3, -10.6, RED_D), rod(f"hog{sx}", (sx*3.1, 4.3, -10.0), (sx*3.1, 1.9, WZ), .06, IRN),
+        trim += [bx(f"beam{sx}", sx*3.1-.18, sx*3.1+.18, 1.55, 1.95, WZ-.3, -10.6, RED_D), rod(f"hog{sx}", (sx*3.1, 4.3, -10.0), (sx*3.1, 1.9, WZ), .08, IRN),
                  cylx(f"bearing{sx}", sx*3.1-.22, sx*3.1+.22, .35, IRN, y=WY, z=WZ, round=.3), bx(f"bear_post{sx}", sx*3.1-.14, sx*3.1+.14, 1.8, WY, WZ-.18, WZ+.18, IRN)]
     wheel.append(cylx("axle", -3.3, 3.3, .2, IRN, y=WY, z=WZ))
     for i, x in enumerate((-2.6, 0, 2.6)):
@@ -556,7 +556,7 @@ def steamboat():
 # ====================================================================== TIME MACHINE
 @design
 def time_machine():
-    BR, BR_L, BR_D, BR_DD, BLUE, BLUE_L, CRY, LE, LE_D, WD, WD_D = "#b8893e", "#d9b262", "#8a6329", "#5e431d", "#6f9fae", "#9ec3cc", "#59d6ee", "#7c4a2e", "#5d341f", "#6e4a2c", "#4f331e"
+    BR, BR_L, BR_D, BR_DD, BLUE, BLUE_L, CRY, LE, LE_D, WD, WD_D = "#cd9d4a", "#efca78", "#9f7431", "#6e5024", "#6f9fae", "#9ec3cc", "#59d6ee", "#7c4a2e", "#5d341f", "#6e4a2c", "#4f331e"
     base, brass, chair, glass, gem, trim = [], [], [], [], [], []
     base += [planxz("plat", [(-1.35, -.55), (-.95, -1.0), (.95, -1.0), (1.35, -.55), (1.35, .65), (.95, 1.1), (-.95, 1.1), (-1.35, .65)], .09, .2, WD),
              planxz("plat_low", [(-1.27, -.5), (-.9, -.93), (.9, -.93), (1.27, -.5), (1.27, .6), (.9, 1.02), (-.9, 1.02), (-1.27, .6)], 0, .1, WD_D)]
@@ -638,7 +638,7 @@ def sweep_leg(n, x, z, sx, c):
 # ====================================================================== WRECKING BALL
 @design
 def wrecking_ball():
-    YE, YE_D, YE_L, DK, DK2, GY, GY_L, GL, IR, IR_D = "#e7a91f", "#b67f10", "#f4bd3a", "#33363c", "#1e2024", "#6b7077", "#a9afb7", "#41627c", "#54565c", "#3c3e43"
+    YE, YE_D, YE_L, DK, DK2, GY, GY_L, GL, IR, IR_D = "#f8ba26", "#d09618", "#ffd04a", "#50545c", "#383b42", "#8b9199", "#c2c8d0", "#5a84a4", "#787a82", "#5a5c63"
     steel, boom, tracks, glass, ballr = [], [], [], [], []
     # crawler tracks
     for sx in (1, -1):
@@ -701,12 +701,12 @@ def wrecking_ball():
         steel += [rod(f"af_f{sx}", (sx*.85, 3.2, -.2), (sx*.5, 5.6, -1.6), .11, YE, rd=.2), rod(f"af_b{sx}", (sx*.95, 2.9, -2.9), (sx*.5, 5.6, -1.6), .11, YE, rd=.2),
                   rod(f"af_m{sx}", (sx*.75, 3.3, -1.55), (sx*.55, 5.0, -1.5), .08, YE_D)]
         ballr_top = None
-        boom.append(rod(f"stay{sx}", (sx*.42, 5.65, -1.6), (sx*.34, B1[1]+.05, B1[2]-.1), .045, DK2))
+        boom.append(rod(f"stay{sx}", (sx*.42, 5.65, -1.6), (sx*.34, B1[1]+.05, B1[2]-.1), .065, DK2))
     steel += [cylx("af_top", -.7, .7, .2, DK, y=5.6, z=-1.6, round=.3), cylx("af_mid", -.6, .6, .09, YE_D, y=4.4, z=-.9), cylx("drum", -.75, .75, .42, GY, y=3.45, z=.55, round=.2),
               cylx("drum_end", -.88, -.72, .55, DK, y=3.45, z=.55, round=.2), cylx("drum_end2", .72, .88, .55, DK, y=3.45, z=.55, round=.2),
               bx("drum_stand", .55, .72, 2.9, 3.5, .1, .7, YE_D, mirror="x")]
     steel = [s for s in steel if s["name"] != "drum_stand"] + [bx("drum_stand", .55, .72, 1.7, 3.5, .35, .75, YE_D, mirror="x")]
-    boom.append(rod("hoist", (0, 3.86, .55), (0, B1[1]+.3, B1[2]+.2), .04, DK2))
+    boom.append(rod("hoist", (0, 3.86, .55), (0, B1[1]+.3, B1[2]+.2), .065, DK2))
     # the ball and what it hangs from
     ZB = B1[2]+.75; BY = 4.3
     ballr += [ball("ball", [0, BY, ZB], 2.0, IR),
@@ -714,7 +714,7 @@ def wrecking_ball():
               torus("eye", (0, BY+1.34, ZB), .2, .075, IR_D, axis="z"),
               torus("shackle", (0, BY+1.66, ZB), .18, .065, IR_D, axis="x"),
               bx("block", -.22, .22, BY+1.8, BY+2.2, ZB-.14, ZB+.14, IR_D, round=.4),
-              rod("drop_a", (.12, BY+2.1, ZB), (.12, B1[1], B1[2]+.75), .04, DK2), rod("drop_b", (-.12, BY+2.1, ZB), (-.12, B1[1], B1[2]+.75), .04, DK2),
+              rod("drop_a", (.12, BY+2.1, ZB), (.12, B1[1], B1[2]+.75), .06, DK2), rod("drop_b", (-.12, BY+2.1, ZB), (-.12, B1[1], B1[2]+.75), .06, DK2),
               ball("seam_dot", [0, BY-1.0, ZB], [.5, .14, .5], IR_D)]
     layers = {"Steel": steel, "Steel_boom": boom, "Steel_track": tracks, "Clear_glass": glass, "Iron_ball": ballr}
     mats = {"Steel": "steel", "Steel_boom": "steel", "Steel_track": "steel", "Clear_glass": "clear_glass", "Iron_ball": "cast_iron"}

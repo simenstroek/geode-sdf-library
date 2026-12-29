@@ -284,7 +284,7 @@ def corn_maze():
         kids = [cyl("stalk", [0, .80, 0], .085, 1.45, g2)]
         for k, (h, a, t) in enumerate(((.55, 0, 34), (.95, 180, 46), (1.22, 85, 55), (1.28, 265, 58))):
             a += yaw; r = .19; t_ = math.radians(t)
-            kids.append(ball(f"leaf{k}", [math.sin(math.radians(a))*r*math.cos(t_), h+r*math.sin(t_), math.cos(math.radians(a))*r*math.cos(t_)], [.17, .13, .58], g if k % 2 else g2, rotate=[-t, a, 0]))
+            kids.append(box(f"leaf{k}", [math.sin(math.radians(a))*r*math.cos(t_), h+r*math.sin(t_), math.cos(math.radians(a))*r*math.cos(t_)], [.16, .13, .50], g if k % 2 else g2, rotate=[-t, a, 0], round=.9))
         kids += [ball("tassel", [0, 1.68, 0], [.17, .42, .17], tas)]
         return grp(n, kids, at=[round(x, 3), rng.uniform(-.02, .08), round(z, 3)])
     # walls on a grid of .74 m paths: concentric squares with staggered openings and a few cross walls
@@ -335,11 +335,11 @@ def flower_bed():
         for k in range(5):
             a = math.tau*k/5+i*.7; r = .0 if k == 0 else .09
             bx, bz = x+math.sin(a)*r, z+math.cos(a)*r; by = .25+h*(.85 if k == 0 else .66)+rng.uniform(-.02, .04)
-            greens.append(rod(f"s{i}_{k}", (x, .24, z), (bx, by, bz), .010, g))
+            greens.append(rod(f"s{i}_{k}", (x, .24, z), (bx, by, bz), .018, g))
             if spike:
-                blooms.append(ball(f"spike{i}_{k}", [bx, by+.045, bz], [.044, .13, .044], c))
+                blooms.append(ball(f"spike{i}_{k}", [bx, by+.045, bz], [.058, .14, .058], c))
             else:
-                blooms.append(ball(f"b{i}_{k}", [bx, by+.008, bz], [.085, .045, .085], c))
+                blooms.append(ball(f"b{i}_{k}", [bx, by+.008, bz], [.085, .056, .085], c))
                 blooms.append(ball(f"e{i}_{k}", [bx, by+.028, bz+.004], [.034, .024, .034], "#f6c62e" if c != "#f6c62e" else "#b96a1a"))
     i = 0
     for r, z in enumerate((-.34, -.115, .115, .34)):
@@ -528,7 +528,7 @@ def saloon_door():
                 box("rail_low", [cx, .67, 0], [2*X-.06, .09, .045], w, round=.1), box("rail_top", [cx, 1.49, 0], [2*X-.06, .09, .045], w, round=.1),
                 grp("crest", [cyl("arc", [0, -.20, 0], .33, .044, w, axis="z"), box("clip", [0, .09, 0], [.45, .12, .1], w, mode="intersect")], at=[cx-sx*.02, 1.49, 0]),
                 grp("skirt", [cyl("arc", [0, .20, 0], .30, .044, w, axis="z"), box("clip", [0, -.09, 0], [.40, .12, .1], w, mode="intersect")], at=[cx+sx*.01, .67, 0]),
-                grp("slats", [box("slat", [0, 0, 0], [2*X-.10, .062, .012], w3, rotate=[38, 0, 0])], at=[cx, 1.08, 0], repeat=lin(1, 14, 1, 0, .056, 0))]
+                grp("slats", [box("slat", [0, 0, 0], [2*X-.10, .066, .016], "#97612f", rotate=[38, 0, 0])], at=[cx, 1.08, 0], repeat=lin(1, 14, 1, 0, .056, 0))]
         return kids
     metal = lambda sx: [grp(f"hinge{i}", [cyl("pin", [sx*.612, y, 0], .016, .13, br, round=.2), box("strap", [sx*.565, y, 0], [.09, .045, .062], br, round=.2)]) for i, y in enumerate((.80, 1.36))]
     write("garden/saloon_door", "Saloon swing doors: two louvred leaves with shaped top and bottom on sprung hinges in a timber frame.",
@@ -553,7 +553,7 @@ def sheep_fold():
         for i, wd in enumerate(widths):
             da = span*wd/total; m = a+da/2; a += da
             L_ = da*R+.035; t = .46-.04*c
-            stones.append(box(f"s{c}_{i}", [math.sin(m)*R, y+h/2-.012, math.cos(m)*R], [L_, h+.03, t+rng.uniform(-.03, .04)], cols[rng.randrange(4)], round=.55,
+            stones.append(box(f"s{c}_{i}", [math.sin(m)*R, y+h/2-.012, math.cos(m)*R], [L_+rng.uniform(.0, .03), h+rng.uniform(.02, .055), t+rng.uniform(-.04, .06)], cols[rng.randrange(4)], round=.8,
                               rotate=[0, round(math.degrees(m), 2), rng.uniform(-3, 3)]))
         y += h-.006
     n = round((math.tau-2*g)*R/.24)
@@ -639,8 +639,8 @@ def treehouse():
 def venus_flytrap():
     pot, pot2, soil, lf, lf2, red, tooth = "#b5623c", "#a15232", "#4a3424", "#7cb23c", "#629a30", "#b92d3a", "#d5e47a"
     pots = [grp("pot", [lathe("o", [0, .052, 0], [[.040, -.052], [.046, -.048], [.062, .032], [.064, .034], [.070, .036], [.070, .052]], pot),
-                       lathe("i", [0, .066, 0], [[.0, -.052], [.040, -.050], [.058, .030], [.059, .050]], pot2, mode="sub")])]
-    earth = [lathe("soil", [0, .068, 0], [[0, -.054], [.038, -.052], [.0575, .012], [.04, .022], [0, .024]], soil)]
+                       lathe("i", [0, .066, 0], [[.0, -.050], [.034, -.047], [.052, .030], [.053, .050]], pot2, mode="sub")])]
+    earth = [lathe("soil", [0, .068, 0], [[0, -.052], [.033, -.050], [.0525, .012], [.04, .022], [0, .024]], soil)]
     leaves, traps = [], []
     specs = [(0, .085, .160), (62, .100, .118), (-68, .098, .125), (140, .080, .190), (-135, .078, .200), (200, .050, .240), (25, .045, .215)]
     for i, (az, r, y) in enumerate(specs):
@@ -679,13 +679,14 @@ def water_slide():
     red, ye, bl, gr, st, st2, pool_c, con = "#e0453c", "#f6c22c", "#2f86d6", "#4fb060", "#aab2ba", "#7f8993", "#4ab4e6", "#d8cdb4"
     TX, TZ, H = .55, -1.3, 3.4
     def T(x, y, z): return (TX+x, y, TZ+z)
-    steel = [grp("legs", [rod("l", (.72, .1, .72), (.62, H+1.15, .62), .065, st)], at=[TX, 0, TZ], mirror="xz"),
+    mir = lambda n, kids, m: grp(n, [grp(n+"_m", kids, mirror=m)], at=[TX, 0, TZ])
+    steel = [mir("legs", [rod("l", (.72, .1, .72), (.62, H+1.15, .62), .065, st)], "xz"),
              box("deck", [TX, H, TZ], [1.55, .12, 1.55], st2, round=.1)]
     for y0, y1 in ((.35, 1.85), (1.85, 3.3)):
         a0, a1 = .71, .65
-        steel += [grp("brace_fb", [rod("a", (-a0, y0, a0), (a1, y1, a1), .03, st2), rod("b", (a0, y0, a0), (-a1, y1, a1), .03, st2)], at=[TX, 0, TZ], mirror="z"),
-                  grp("brace_side", [rod("a", (a0, y0, -a0), (a1, y1, a1), .03, st2), rod("b", (a0, y0, a0), (a1, y1, -a1), .03, st2)], at=[TX, 0, TZ], mirror="x"),
-                  grp("ring_fb", [rod("r", (-a1, y1, a1), (a1, y1, a1), .04, st)], at=[TX, 0, TZ], mirror="z"), grp("ring_s", [rod("r", (a1, y1, -a1), (a1, y1, a1), .04, st)], at=[TX, 0, TZ], mirror="x")]
+        steel += [mir("brace_fb", [rod("a", (-a0, y0, a0), (a1, y1, a1), .03, st2), rod("b", (a0, y0, a0), (-a1, y1, a1), .03, st2)], "z"),
+                  mir("brace_side", [rod("a", (a0, y0, -a0), (a1, y1, a1), .03, st2), rod("b", (a0, y0, a0), (a1, y1, -a1), .03, st2)], "x"),
+                  mir("ring_fb", [rod("r", (-a1, y1, a1), (a1, y1, a1), .04, st)], "z"), mir("ring_s", [rod("r", (a1, y1, -a1), (a1, y1, a1), .04, st)], "x")]
     steel += [grp("rail_back", [rod("r", (-.66, H+.65, -.66), (.66, H+.65, -.66), .035, st), rod("p", (0, H, -.68), (0, H+.65, -.66), .03, st)], at=[TX, 0, TZ])]
     # stairs on the +x side of the tower, climbing from the front
     x0 = TX+1.05
@@ -698,19 +699,19 @@ def water_slide():
         stair += [rod(f"string{sx}", (x0+sx, .02, TZ+1.98), (x0+sx, H, TZ-.34), .045, st), rod(f"hand{sx}", (x0+sx, .85, TZ+1.95), (x0+sx, H+.85, TZ-.34), .035, st),
                   rod(f"post{sx}a", (x0+sx, .05, TZ+1.95), (x0+sx, .87, TZ+1.95), .035, st), rod(f"post{sx}b", (x0+sx, H/2, TZ+.80), (x0+sx, H/2+.87, TZ+.80), .03, st), rod(f"post{sx}c", (x0+sx, H, TZ-.34), (x0+sx, H+.87, TZ-.34), .035, st)]
     stair += [box("landing", [TX+.95, H-.02, TZ-.45], [.90, .10, .62], st2, round=.1)]
-    roof = [S("polygon", "cap", [TX, H+1.45, TZ], [2.2, .62, 2.2], red, points=4, cone=.95, rotate=[0, 45, 0], round=.02),
+    roof = [box("cap", [TX, H+1.45, TZ], [1.56, .62, 1.56], red, cone=.95),
             box("eave", [TX, H+1.13, TZ], [1.62, .08, 1.62], ye, round=.3), ball("finial", [TX, H+1.80, TZ], .16, ye)]
     slides, supports = [], []
     def slide(n, pts, cols, r=.34):
+        from he01 import curve
+        line = curve([list(p) for p in pts], 9); step = 8
         for k in range(len(pts)-1):
-            seg = pts[max(0, k):k+2]
-            pre = [pts[k-1]] if k else []
-            post = [pts[k+2]] if k+2 < len(pts) else []
-            slides.append(spl(f"{n}{k}", [(*p, r) for p in seg], cols[k % len(cols)]))
-        d = np.array(pts[0])-np.array(pts[1]); d[1] = 0; d /= np.linalg.norm(d)
+            i = k*step
+            slides.append(spl(f"{n}{k}", [(*line[i+j], r) for j in (0, 3, 5, 8)], cols[k % len(cols)]))
+        d = np.array(pts[0])-np.array(pts[1]); d /= np.linalg.norm(d)
         e = np.array(pts[-1])-np.array(pts[-2]); e /= np.linalg.norm(e)
-        path = [tuple(np.array(pts[0])+d*.45)]+pts+[tuple(np.array(pts[-1])+e*.5)]
-        slides.append(spl(f"{n}_bore", [(p[0], p[1]+.17, p[2], r-.065) for p in path], "#8fd4f0", mode="sub"))
+        for nm, p, u in (("in", np.array(pts[0]), d), ("out", np.array(pts[-1]), e)):
+            slides.append(grp(f"{n}_{nm}", [rod("lip", p-u*.06, p+u*.16, r+.04, cols[0 if nm == "in" else (len(pts)-2) % len(cols)], round=.15), rod("mouth", p-u*.45, p+u*.45, r-.08, "#25506e", mode="sub")]))
     A = [T(-.65, H+.28, .15), T(-1.55, H-.15, .25), T(-2.55, H-.85, .75), T(-2.55, H-1.45, 1.9), T(-1.55, H-1.95, 2.45), T(-.85, H-2.55, 2.4), T(-.75, .62, 3.15)]
     B = [T(.0, H+.28, .75), T(.0, H-.20, 1.45), T(.45, H-.85, 2.15), T(1.25, H-1.35, 2.45), T(1.50, H-1.90, 3.05), T(.75, H-2.55, 3.45), T(.25, .55, 3.75)]
     slide("a", A, [red, ye])

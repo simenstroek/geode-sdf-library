@@ -322,8 +322,8 @@ def cement_truck():
             cyl("water", P(0, 2.62, 1.68), .36, 1.5, WH, axis="x", round=.35), slab("water_post", -.45, -.3, 2.0, 2.4, 1.6, 1.75, YE), slab("water_post2", .3, .45, 2.0, 2.4, 1.6, 1.75, YE),
             cyl("water_cap", P(.76, 2.62, 1.68), .12, .06, FR_D, axis="x"), cyl("pipe", P(-.5, 2.98, 1.68), .05, .12, FR_D)]
     # chute trough at the back
-    chute = grp("chute", [cyl("o", [0, 0, 0], .3, 1.1, CH, axis="z", round=.1), cyl("i", [0, .05, 0], .2, 1.4, FR, axis="z", mode="sub"), box("open", [0, .33, 0], [.8, .5, 1.3], FR, mode="sub")], at=P(0, 2.3, -4.35), rotate=[-33, 0, 0])
-    chute = [chute, rod("chute_arm", (0, 1.25, -3.95), (0, 2.14, -4.37), .07, FR_D, 1)]
+    chute = grp("chute", [box("floor", [0, -.18, 0], [.34, .1, 1.1], CH, round=.3), box("side", [.2, -.06, 0], [.1, .3, 1.1], CH, round=.3, rotate=[0, 0, -24], mirror="x")], at=P(0, 2.3, -4.35), rotate=[-33, 0, 0])
+    chute = [chute, rod("chute_arm", (0, 1.25, -3.95), (0, 2.12, -4.4), .07, FR_D, 1)]
     # the drum: a lathe leaning back, mouth at the top rear
     tilt = 13.0; L_ = 4.75
     ax = (0, sn(tilt), -cs(tilt)); base = (0, 1.98, 1.28)
@@ -463,6 +463,279 @@ def ejection_seat():
     tl = {"Steel": M("steel", "painted", hollow=True), "Leather": M("leather"), "Plastic_box": M("plastic", hollow=True), "Cloth_harness": M("canvas"), "Steel_handles": M("steel", "painted")}
     tg = tags("ejection_seat", ["ejector seat", "jet seat", "pilot seat", "fighter jet seat"], "ground", tl, setting=["factory", "spaceship"])
     about = "A jet ejection seat: grey bucket and rails leaning back, olive padded cushions with side wings, black parachute box as headrest with two yellow tipped canopy breakers, tan harness with buckles, yellow firing handle and two leg restraint loops."
+    return about, tg, layers
+
+# ============================================================ BIPLANE
+def planview(n, pts, y0, y1, c, **k):
+    """Convex outline [(x, z)] extruded from y0 to y1."""
+    return grp(n, [poly("plan", pts, -y1, -y0, c)], rotate=[90, 0, 0], **k)
+@design
+def biplane():
+    RED, RED_D, CR, CR_D, WD, DK, CH, RB = "#c22f24", "#8e1f18", "#f0e8d2", "#cfc5a8", "#a8733c", "#2a2d33", "#c3c9cf", "#26282c"
+    AY = 1.5
+    prof = [[.07, 0], [.2, .7], [.42, 2.2], [.58, 3.5], [.64, 4.4], [.62, 5.3]]
+    def fus(n, off, c, **k): return lathe(n, [0, AY, -3.6], [[r+off, h] for r, h in prof], c, rotate=[90, 0, 0], **k)
+    pit = lambda c, z: cyl("cockpit", P(0, AY+.65, z), .3, .75, c, mode="sub", round=.15)
+    body = [fus("fuselage", 0, RED), pit(DK, -.35), pit(DK, -1.4),
+            grp("stripe", [fus("skin", .014, CR), box("band", [0, AY+.03, -.9], [2, .2, 3.6], CR, mode="intersect"), box("core", [0, AY, -.9], [.3, 2, 5], CR, mode="sub")]),
+            *[grp(f"coaming{i}", [cyl("o", [0, 0, 0], .37, .1, DK, round=.7), cyl("i", [0, 0, 0], .29, .3, DK, mode="sub")], at=P(0, AY+r, z), rotate=[5, 0, 0]) for i, (r, z) in enumerate(((.56, -.35), (.49, -1.4)))],
+            box("headrest", [0, AY+.55, -1.85], [.26, .24, .5], RED, round=.8)]
+    seats = [box("seat", [0, AY+.18, z], [.4, .1, .4], WD, repeat=lin(1, 1, 1, 0, 0, 0)) if False else box(f"seat{i}", [0, AY+.3, z], [.56, .1, .3], "#6b4426", round=.3) for i, z in enumerate((-.45, -1.5))]
+    cowl = [grp("ring", [lathe("cowl", [0, 0, 0], [[.62, 0], [.72, .14], [.73, .45], [.66, .62], [.56, .68]], RED), cyl("open", P(0, .68, 0), .55, .7, DK, mode="sub")], at=P(0, AY, 1.66), rotate=[90, 0, 0])]
+    engine = [cyl("case", P(0, AY, 2.02), .22, .5, CH, axis="z", round=.3),
+              grp("heads", [cyl("barrel", [0, .34, 0], .11, .4, "#585e66", round=.3)], at=P(0, AY, 2.08), repeat=rad(7, 0, "z")) if False else
+              grp("heads", [grp(f"cyl{i}", [cyl("barrel", [0, .34, 0], .11, .42, "#6a7078", round=.35), box("cap", [0, .5, 0], [.13, .08, .2], DK, round=.4)], rotate=[0, 0, i*360/7]) for i in range(7)], at=P(0, AY, 2.08))]
+    def wing(n, span, z, chord, y, col):
+        return grp(n, [rrect("plan", span, chord, .55, -y-.065, -y+.065, col)], at=P(0, 0, z), rotate=[90, 0, 0])
+    upper = wing("upper", 8.2, .75, 1.35, 2.72, CR)
+    lower = wing("lower", 7.4, .3, 1.2, 1.0, CR)
+    wings = [upper, lower,
+             box("aileron_u", [2.9, 2.72, .3], [1.9, .2, .025], CR_D, mode="seam", blend=.02, mirror="x"), box("aileron_l", [2.55, 1.0, -.1], [1.7, .2, .025], CR_D, mode="seam", blend=.02, mirror="x"),
+             ]
+    marks = [grp("roundel", [cyl("red", P(0, 2.795, 0), .44, .02, RED), cyl("white", P(0, 2.808, 0), .26, .02, "#f7f3e6"), cyl("dot", P(0, 2.82, 0), .11, .02, RED),
+                             cyl("red_under", P(0, 2.645, 0), .44, .02, RED), cyl("white_under", P(0, 2.632, 0), .26, .02, "#f7f3e6")], at=[3.15, 0, .75], mirror="x")]
+    struts = []
+    for i, (z0, z1) in enumerate(((.55, 1.1), (-.05, .4))):
+        struts += [rod(f"inter{i}", (2.7, 1.02, z0), (2.8, 2.7, z1), .05, RED, 1, mirror="x"),
+                   rod(f"cabane{i}", (.4, AY+.45, z0+.1), (.62, 2.7, z1+.05), .045, RED, 1, mirror="x")]
+    struts += [rod("n_brace", (2.7, 1.02, .55), (2.8, 2.7, .4), .032, RED, 1, mirror="x"),
+               rod("wire_a", (.5, 1.02, .35), (2.8, 2.7, .75), .042, CH, 1, mirror="x"), rod("wire_b", (2.7, 1.02, .35), (.62, 2.7, .75), .042, CH, 1, mirror="x"),
+               rod("cab_x", (.4, AY+.45, .65), (-.62, 2.7, .75), .042, CH, 1, mirror="x")]
+    tail = [planview("stab", [(-.2, -2.85), (.2, -2.85), (1.45, -3.2), (1.5, -3.5), (1.35, -3.7), (-1.35, -3.7), (-1.5, -3.5), (-1.45, -3.2)], AY+.11, AY+.21, CR),
+            box("tip", [1.34, AY+.16, -3.45], [.3, .12, .5], RED, round=.6, mirror="x")]
+    side = lambda n, pts, c, **k: grp(n, [poly("p", pts, -.06, .06, c)], rotate=[0, -90, 0], **k)
+    fin = [side("fin", [(-3.45, AY+.08), (-2.4, AY+.3), (-3.05, AY+.82), (-3.4, AY+1.25), (-3.55, AY+1.25)], CR)]
+    rudder = [side("rudder", [(-4.02, AY+.18), (-3.52, AY), (-3.5, AY+1.28), (-3.8, AY+1.35), (-4.02, AY+1.05)], RED),
+              side("rudder_band", [(-3.8, AY+.3), (-3.68, AY+.3), (-3.68, AY+1.2), (-3.8, AY+1.2)], CR) | {"at": [0, 0, 0]},
+              ]
+    rudder[1] = grp("band", [box("b", [0, AY+.72, -3.76], [.14, .8, .12], CR, round=.2)])
+    gear = [rod("leg", (.3, 1.1, 1.3), (.82, .42, 1.3), .065, RED, .5, mirror="x"), rod("leg_back", (.3, 1.05, .5), (.82, .42, 1.3), .05, RED, .5, mirror="x"),
+            rod("axle", (-.98, .42, 1.3), (.98, .42, 1.3), .045, DK, .3),
+            rod("skid", (0, AY-.1, -3.05), (0, .88, -3.35), .05, DK, 1), box("shoe", [0, .86, -3.4], [.14, .07, .26], DK, round=.6)]
+    prop = [grp("blades", [box("hub", [0, 0, 0], [.24, .24, .14], WD, round=.6), grp("blade", [ball("b", [0, .62, 0], [.24, 1.15, .07], WD), ball("tip", [0, 1.08, 0], [.17, .3, .075], CR)], rotate=[0, 0, 0]),
+                           grp("blade2", [ball("b", [0, -.62, 0], [.24, 1.15, .07], WD), ball("tip", [0, -1.08, 0], [.17, .3, .075], CR)])], at=P(0, AY, 2.52), rotate=[0, 0, 35]),
+            lathe("spinner", [0, AY, 2.5], [[.19, 0], [.17, .12], [.09, .22], [.0, .26]], CH, rotate=[90, 0, 0]), cyl("shaft", P(0, AY, 2.38), .09, .28, CH, axis="z")]
+    glass = [grp(f"screen{i}", [rrect("p", .46, .26, .1, -.02, .02, "#7da3bb")], at=P(0, AY+y, z), rotate=[-22, 0, 0]) for i, (y, z) in enumerate(((.7, .02), (.63, -1.03)))]
+    def plane_wheel(i, x):
+        s = 1 if x > 0 else -1
+        t = [cyl("tyre", [0, 0, 0], .42, .2, RB, axis="x", round=.8), cyl("bore", [0, 0, 0], .25, .5, DK, axis="x", mode="sub")]
+        r = [cyl("disc", [0, 0, 0], .27, .14, RED, axis="x", round=.3), cyl("cap", P(s*.08, 0, 0), .09, .08, CH, axis="x", round=.6)]
+        return [L(f"Rubber_wheel_{i}", [grp("wheel", t, at=P(x, .42, 1.3))], .9), L(f"Steel_wheel_{i}", [grp("wheel", r, at=P(x, .42, 1.3))], .4, .8)]
+    layers = [L("Canvas_fuselage", body, .55), L("Leather_seats", seats, .7), L("Steel_cowl", cowl, .35, .7), L("Steel_engine", engine, .4, .9),
+              L("Canvas_wings", wings, .6), L("Canvas_marks", marks, .6), L("Steel_struts", struts, .4, .6), L("Canvas_tail", tail+fin, .6), L("Canvas_rudder", rudder, .6),
+              L("Steel_gear", gear, .4, .6), L("Wood_prop", prop[:1], .35), L("Steel_spinner", prop[1:], .3, .9), L("Clear_glass", glass, .05)]
+    spots = ((.98, 1.3), (-.98, 1.3))
+    layers += plane_wheel(1, .98) + plane_wheel(2, -.98)
+    cv = lambda h=False: M("canvas", "painted", **({"hollow": True} if h else {}))
+    tl = {"Canvas_fuselage": cv(True), "Leather_seats": M("leather"), "Steel_cowl": M("aluminium", "painted", hollow=True), "Steel_engine": M("steel"), "Canvas_wings": cv(True), "Canvas_marks": cv(), "Steel_struts": M("steel", "painted"),
+          "Canvas_tail": cv(True), "Canvas_rudder": cv(True), "Steel_gear": M("steel", "painted"), "Wood_prop": M("lumber", "varnished"), "Steel_spinner": M("aluminium"), "Clear_glass": M("clear_glass")}
+    parts = {"propeller": {"layers": ["Wood_prop", "Steel_spinner"], "joint": "spin", "pivot": [0, AY, 2.52], "axis": [0, 0, 1]},
+             "rudder": {"layers": ["Canvas_rudder"], "joint": "hinge", "pivot": [0, AY+.6, -3.52], "axis": [0, 1, 0]}}
+    tg = tags("biplane", ["old plane", "propeller plane", "stunt plane", "vintage airplane"], "ground", tl, setting=["road", "farm"], parts=parts)
+    wheeltags(tg, spots, .42); 
+    for i, (x, z) in enumerate(spots): tg["parts"][f"wheel_{i+1}"]["pivot"] = [x, .42, z]
+    about = "A two-wing propeller plane: red fuselage with a cream stripe and two open cockpits, ringed radial engine with seven cylinders, wooden propeller, cream wings with red and white roundels, struts and bracing wires, fin and rudder, spoked legs with two wheels and a tail skid."
+    return about, tg, layers
+
+# ============================================================ LIFEBOAT (rigid inflatable)
+@design
+def lifeboat():
+    OR, OR_D, BK, WH, GR, GR_D, CH, SEAT, GL, LAMP = "#f0621d", "#b84710", "#222428", "#ecebe5", "#8b9299", "#555b63", "#c9ced4", "#2b2f36", "#6d94ad", "#e8632a"
+    ty = .98
+    half = [(1.2, ty-.04, -3.0), (1.28, ty-.02, -1.2), (1.25, ty, .6), (1.02, ty+.05, 2.0), (.62, ty+.12, 2.95)]
+    path = half + [(0, ty+.17, 3.35)] + [(-x, y, z) for x, y, z in half[::-1]]
+    tube_ = [spl("tube", [(x, y, z, .34) for x, y, z in []] or path, OR)]
+    tube_[0].update({"radius": .34} if False else {})
+    tube_[0]["points"] = [[r4(x), r4(y), r4(z), .34] for x, y, z in path]
+    ends = [lathe("endcap", [0, 0, 0], [[.34, 0], [.3, .14], [.18, .42], [.07, .5]], GR_D, rotate=[-90, 0, 0]) | {"at": [1.2, ty-.04, -2.98]}]
+    ends = [grp("caps", ends, mirror="x")]
+    def off(d, dy): 
+        out = []
+        for x, y, z in path:
+            n = math.hypot(x, max(z-.6, 0)*.62) or 1
+            out.append([r4(x + d*x/n), r4(y+dy), r4(z + d*(max(z-.6, 0)*.62)/n), .085])
+        return out
+    strake = [{**spl("strake", path, BK), "points": off(.31, -.04)}]
+    grips = [box("patch", [1.0, ty+.31, z], [.14, .07, .42], BK, round=.6, mirror="x") for z in (-2.2, -1.1, .0, 1.1)] if False else [box("patch", [1.26, ty+.3, -.6], [.16, .08, .44], BK, round=.6, repeat=lin(1, 1, 4, 0, 0, 1.0), mirror="x")]
+    # hard V hull under the tube
+    hull = [grp("vee", [poly("section", [(-1.08, .78), (-.82, .42), (0, .08), (.82, .42), (1.08, .78)], -2.95, 3.1, WH),
+                        side_view("keel", [(-2.95, 0), (1.3, 0), (3.1, .78), (3.1, 1.0), (-2.95, 1.0)], 1.3, WH, mode="intersect"),
+                        planview("plan", [(-1.15, -2.95), (1.15, -2.95), (1.15, .9), (.6, 2.55), (0, 3.15), (-.6, 2.55), (-1.15, .9)], 0, 1.0, WH, mode="intersect")])]
+    deck = [planview("floor", [(-1.05, -2.95), (1.05, -2.95), (1.05, .8), (.55, 2.45), (0, 2.9), (-.55, 2.45), (-1.05, .8)], .72, .82, GR),
+            planview("transom", [(-1.05, -2.98), (1.05, -2.98), (1.05, -2.76), (-1.05, -2.76)], .5, 1.22, OR_D),
+            box("locker", [0, .97, 1.9], [.8, .32, .7], GR_D, round=.3), box("locker_lid", [0, 1.15, 1.9], [.7, .06, .6], WH, round=.4)]
+    console = [grp("con", [poly("body", [(-.1, .8), (.95, .8), (.95, 1.55), (.6, 1.95), (-.1, 1.95)], -.42, .42, OR)], rotate=[0, -90, 0]),
+               box("panel", [0, 1.55, -.11], [.6, .42, .05], BK, round=.15), box("hatch", [0, 1.25, .96], [.5, .5, .04], BK, round=.2),
+               grp("wheel", [cyl("o", [0, 0, 0], .22, .05, BK, axis="z", round=.7), cyl("i", [0, 0, 0], .17, .2, BK, axis="z", mode="sub"), box("spoke", [0, 0, 0], [.38, .035, .04], BK), box("spoke2", [0, -.09, 0], [.035, .18, .04], BK)], at=P(0, 1.68, -.27), rotate=[22, 0, 0]),
+               rod("column", (0, 1.66, -.25), (0, 1.55, -.08), .04, BK, 1)]
+    rail = [tube("screen_frame", [(-.38, 1.92, .5), (-.38, 2.46, .34), (.38, 2.46, .34), (.38, 1.92, .5)], .035, CH)]
+    glass = [grp("screen", [rrect("p", .74, .5, .06, -.012, .012, GL)], at=P(0, 2.2, .42), rotate=[-16, 0, 0])]
+    seats = [grp("seat", [box("post", [0, 1.02, 0], [.36, .46, .42], OR_D, round=.15), box("pad", [0, 1.3, .02], [.44, .14, .5], SEAT, round=.55), box("back", [0, 1.64, -.24], [.44, .56, .14], SEAT, round=.55)], at=[.35, 0, -.9], mirror="x")]
+    arch = [tube("legs", [(.95, .85, -1.75), (.82, 2.25, -2.05), (.55, 2.75, -2.15)], .06, CH, mirror="x"), tube("legs_b", [(.95, .85, -2.6), (.82, 2.25, -2.5), (.55, 2.75, -2.35)], .06, CH, mirror="x"),
+            rod("top_f", (-.6, 2.75, -2.15), (.6, 2.75, -2.15), .055, CH, 1), rod("top_b", (-.6, 2.75, -2.35), (.6, 2.75, -2.35), .055, CH, 1),
+            box("rungs", [.89, 1.45, -2.28], [.07, .06, .64], CH, repeat=lin(1, 1, 1, 0, 0, 0), mirror="x"), box("rung2", [.83, 2.0, -2.28], [.07, .06, .52], CH, mirror="x"),
+            box("plate", [0, 2.78, -2.25], [.5, .08, .28], CH, round=.3), cyl("beacon", P(0, 2.89, -2.25), .11, .18, LAMP, round=.6), cyl("dome", P(.3, 2.85, -2.25), .13, .12, WH, round=.6),
+            rod("aerial", (.55, 2.75, -2.25), (.55, 3.8, -2.3), .02, BK, 1, mirror="x")]
+    motor = [box("cowl", [0, 1.45, -3.35], [.56, .5, .72], GR, round=.6), box("cowl_top", [0, 1.7, -3.37], [.46, .2, .58], GR_D, round=.8), box("band", [0, 1.3, -3.35], [.59, .07, .75], BK, round=.5),
+             box("mid", [0, .95, -3.3], [.22, .7, .36], GR_D, round=.3), box("bracket", [0, 1.1, -3.03], [.42, .42, .2], BK, round=.2),
+             box("leg", [0, .46, -3.32], [.11, .62, .24], GR_D, round=.3), box("plate", [0, .46, -3.34], [.44, .05, .42], GR_D, round=.4),
+             cyl("gear", P(0, .24, -3.34), .12, .46, GR_D, axis="z", round=.6), box("skeg", [0, .08, -3.3], [.05, .18, .24], GR_D, round=.3)]
+    screw = [cyl("hub", P(0, .24, -3.62), .07, .14, CH, axis="z", round=.5), grp("blades", [ball("b", [0, .13, 0], [.14, .2, .04], CH, rotate=[0, 28, 0])], at=P(0, .24, -3.62), repeat=rad(3, 0, "z")) if False else
+             grp("blades", [grp(f"bl{i}", [ball("b", [0, .13, 0], [.15, .22, .045], CH, rotate=[0, 28, 0])], rotate=[0, 0, i*120]) for i in range(3)], at=P(0, .24, -3.62))]
+    layers = [L("Rubber_tube", tube_+ends, .6), L("Rubber_strake", strake+grips, .85), L("Plastic_hull", hull, .35), L("Plastic_deck", deck, .6),
+              L("Plastic_console", console, .45), L("Aluminium_screen", rail, .35, .9), L("Clear_glass", glass, .05), L("Leather_seats", seats, .7),
+              L("Aluminium_arch", arch, .35, .8), L("Steel_motor", motor, .4, .5), L("Steel_screw", screw, .3, .9)]
+    tl = {"Rubber_tube": M("rubber", hollow=True), "Rubber_strake": M("rubber"), "Plastic_hull": M("plastic", hollow=True), "Plastic_deck": M("plastic", hollow=True),
+          "Plastic_console": M("plastic", hollow=True), "Aluminium_screen": M("aluminium"), "Clear_glass": M("clear_glass"), "Leather_seats": M("leather"),
+          "Aluminium_arch": M("aluminium"), "Steel_motor": M("aluminium", "painted", hollow=True), "Steel_screw": M("steel")}
+    parts = {"motor": {"layers": ["Steel_motor", "Steel_screw"], "joint": "hinge", "pivot": [0, 1.1, -3.05], "axis": [0, 1, 0]},
+             "screw": {"layers": ["Steel_screw"], "joint": "spin", "pivot": [0, .24, -3.62], "axis": [0, 0, 1], "on": "motor"}}
+    parts["motor"]["layers"] = ["Steel_motor"]
+    tg = tags("lifeboat", ["rescue boat", "inflatable boat", "dinghy", "rib"], "water", tl, setting=["harbour", "ship"], parts=parts)
+    about = "A rigid inflatable rescue boat: fat orange tube with a black rubbing strake and grab patches over a white V hull, grey deck, orange steering console with wheel and windscreen, two seats, aluminium arch with beacon and aerials, outboard motor with a three bladed screw."
+    return about, tg, layers
+
+# ============================================================ HOUSEBOAT
+@design
+def houseboat():
+    WH, TRIM, GR, GR_D, WOOD, WOOD_D, FR, GL, IN, CH, CUSH, BLUE = "#eeeae0", "#9aa1a9", "#9aa3ad", "#6b737c", "#c08d55", "#8a5f36", "#3d434b", "#587e99", "#4b4f56", "#c9ced4", "#e6e1d2", "#8ec3da"
+    pont = [grp("pontoon", [cyl("tube", P(0, .6, -.5), .6, 10.0, GR, axis="z", round=.12), lathe("nose", [0, .6, 4.45], [[.6, 0], [.56, .4], [.42, .85], [.2, 1.2], [.06, 1.3]], GR, rotate=[90, 0, 0]),
+                             cyl("cap", P(0, .6, -5.55), .5, .25, GR_D, axis="z", round=.4),
+                             grp("bands", [cyl("o", [0, 0, 0], .63, .1, GR_D, axis="z"), cyl("i", [0, 0, 0], .55, .4, GR_D, axis="z", mode="sub")], at=[0, .6, -.5], repeat=lin(1, 1, 5, 0, 0, 2.2))], at=[1.55, 0, 0], mirror="x")]
+    DY = 1.36   # deck top
+    deck = [top_view("slab", 2.4, -5.9, 5.9, .7, GR, y0=1.1, y1=1.3),
+            box("brace", [0, 1.14, -.2], [3.0, .14, .3], GR_D, repeat=lin(1, 1, 5, 0, 0, 2.2))]
+    planks = [top_view("boards", 2.28, -5.78, 5.78, .6, WOOD, y0=1.28, y1=DY),
+              box("seam", [0, DY, 0], [.022, .04, 12], WOOD_D, mode="seam", blend=.015, repeat=lin(13, 1, 1, .34, 0, 0))]
+    # cabin
+    Z0, Z1, HW, TOP = -3.9, 2.4, 1.72, 3.78
+    def wall_hole(n, x, z, w, y0, y1): return box(n, P(x, (y0+y1)/2, z), [.4, r4(y1-y0), w], IN, mode="sub")
+    def end_hole(n, x, z, w, y0, y1): return box(n, P(x, (y0+y1)/2, z), [w, r4(y1-y0), .4], IN, mode="sub")
+    side_w = [(-2.95, 1.0, 2.25, 3.2), (-1.35, 1.3, 2.15, 3.2), (.35, 1.0, 2.15, 3.2), (1.6, .8, 2.15, 3.2)]
+    cabin = [box("walls", [0, (1.34+TOP)/2, (Z0+Z1)/2], [2*HW, TOP-1.34, Z1-Z0], WH, round=.03),
+             box("hollow", [0, (1.34+TOP)/2, (Z0+Z1)/2], [2*HW-.16, TOP-1.54, Z1-Z0-.16], IN, mode="sub"),
+             *[wall_hole(f"w{i}{s}", s*HW, z, w, y0, y1) for i, (z, w, y0, y1) in enumerate(side_w) for s in (1, -1)],
+             end_hole("door_hole", 0, Z1, 1.3, DY, 3.35), end_hole("front_win", 1.2, Z1, .68, 2.0, 3.3), end_hole("front_win2", -1.2, Z1, .68, 2.0, 3.3),
+             end_hole("back_win", .7, Z0, 1.1, 2.2, 3.2), end_hole("back_door", -.9, Z0, .8, DY, 3.2),
+             box("skirt", [0, 1.46, (Z0+Z1)/2], [2*HW+.06, .2, Z1-Z0+.06], TRIM, round=.05) if False else grp("skirt", [box("o", [0, 1.45, (Z0+Z1)/2], [2*HW+.07, .2, Z1-Z0+.07], TRIM), box("i", [0, 1.45, (Z0+Z1)/2], [2*HW-.1, .5, Z1-Z0-.1], TRIM, mode="sub"), end_hole("dg", 0, Z1, 1.3, 1.3, 1.7), end_hole("bg", -.9, Z0, .8, 1.3, 1.7)]),
+             # inside: a berth, a counter and a table seen through the windows
+             box("bed", [-1.0, 1.7, -2.9], [1.2, .6, 1.7], CUSH, round=.3), box("counter", [1.3, 1.85, -1.0], [.6, 1.0, 1.8], WOOD_D, round=.05), box("sofa", [-1.3, 1.65, .7], [.6, .55, 1.6], "#5d7f96", round=.3)]
+    frames, glass = [], []
+    for i, (z, w, y0, y1) in enumerate(side_w):
+        frames += [grp(f"fr{i}", [box("o", [0, (y0+y1)/2, z], [.07, y1-y0+.14, w+.14], FR, round=.1), box("i", [0, (y0+y1)/2, z], [.3, y1-y0-.04, w-.04], FR, mode="sub")], at=[HW+.01, 0, 0], mirror="x")]
+        glass += [box(f"g{i}", [HW-.05, (y0+y1)/2, z], [.03, y1-y0+.02, w+.02], GL, mirror="x")]
+    for n, x, z, w, y0, y1 in (("fa", 1.2, Z1+.01, .68, 2.0, 3.3), ("fb", -1.2, Z1+.01, .68, 2.0, 3.3), ("ba", .7, Z0-.01, 1.1, 2.2, 3.2)):
+        frames += [grp(n, [box("o", [x, (y0+y1)/2, z], [w+.14, y1-y0+.14, .07], FR, round=.1), box("i", [x, (y0+y1)/2, z], [w-.04, y1-y0-.04, .3], FR, mode="sub")])]
+        glass += [box("g"+n, [x, (y0+y1)/2, z + (-.06 if z > 0 else .06)], [w+.02, y1-y0+.02, .03], GL)]
+    def door(n, x, z, w, y1):
+        leaf = [grp("frame", [box("o", [x, (DY+y1)/2, z], [w, y1-DY, .07], FR), box("i", [x, (DY+y1)/2+.04, z], [w-.2, y1-DY-.3, .3], FR, mode="sub")]),
+                box("handle", [x+w*.32, 2.2, z+(.06 if z > 0 else -.06)], [.05, .3, .05], CH, round=.5)]
+        return leaf, [box("pane", [x, (DY+y1)/2+.04, z], [w-.18, y1-DY-.28, .03], GL)]
+    d1, g1 = door("front", -.33, Z1-.02, .66, 3.35); d2, g2 = door("fixed", .33, Z1-.05, .66, 3.35); d3, g3 = door("back", -.9, Z0+.02, .8, 3.2)
+    frames += d2 + d3; glass += g2 + g3
+    roof = [top_view("roof", 2.08, -4.35, 3.05, .45, TRIM, y0=TOP-.02, y1=TOP+.14)]
+    rdeck = [top_view("boards", 1.96, -4.23, 2.93, .36, WOOD, y0=TOP+.12, y1=TOP+.2), box("seam", [0, TOP+.2, -.6], [.022, .04, 7.4], WOOD_D, mode="seam", blend=.015, repeat=lin(11, 1, 1, .34, 0, 0))]
+    def posts(n, a, b, k, y0, y1):
+        (ax, az), (bx, bz) = a, b
+        step = [(bx-ax)/(k-1), (bz-az)/(k-1)]
+        return grp(n, [rod("post", (0, y0, 0), (0, y1, 0), .035, CH, .3)], at=P((ax+bx)/2, 0, (az+bz)/2), repeat={"linear": [k if abs(step[0]) > 1e-6 else 1, 1, k if abs(step[0]) <= 1e-6 else 1], "steps": [r4(step[0]), 0, r4(step[1])]})
+    def railing(n, path, counts, y0, h):
+        out = []
+        for i, (a, b) in enumerate(zip(path, path[1:])):
+            out += [posts(f"{n}p{i}", a, b, counts[i], y0-.02, y0+h), rod(f"{n}top{i}", (a[0], y0+h, a[1]), (b[0], y0+h, b[1]), .045, CH, 1), rod(f"{n}mid{i}", (a[0], y0+h*.52, a[1]), (b[0], y0+h*.52, b[1]), .022, CH, 1)]
+        return out
+    rails = railing("front", [(.55, 5.65), (2.15, 5.3), (2.2, 2.4), (2.2, -3.9), (2.15, -5.3), (.5, -5.65)], [3, 4, 7, 3, 3], DY, .95)
+    rails = [grp("main_rail", rails, mirror="x")]
+    ry = TOP+.2
+    rails += [grp("roof_rail", railing("roof", [(0, 2.85), (1.86, 2.85), (1.86, -4.15), (.45, -4.15)], [3, 7, 3], ry, .9), mirror="x")]
+    screen = [box("windbreak", [0, ry+.38, 2.8], [3.5, .55, .04], BLUE)]
+    furn = [cyl("table_top", P(.0, ry+.66, -.4), .55, .07, WH, round=.4), cyl("table_leg", P(0, ry+.32, -.4), .06, .66, CH), cyl("table_foot", P(0, ry+.03, -.4), .3, .06, CH, round=.5),
+            *[grp(f"chair{i}", [box("seat", [0, ry+.42, 0], [.46, .08, .46], CUSH, round=.4), box("back", [0, ry+.72, -.21], [.46, .46, .08], CUSH, round=.4), box("legs", [.18, ry+.2, .18], [.05, .42, .05], CH, mirror="xz") if False else box("leg", [0, ry+.2, 0], [.05, .42, .05], CH, repeat=lin(2, 1, 2, .36, 0, .36))], at=P(x, 0, z), rotate=[0, a, 0]) for i, (x, z, a) in enumerate(((-.9, -.4, 90), (.9, -.4, -90), (0, -1.3, 0)))],
+            grp("lounger", [box("bed", [0, ry+.3, 0], [.7, .12, 1.5], CUSH, round=.4), box("rest", [0, ry+.55, -.82], [.7, .12, .62], CUSH, round=.4, rotate=[52, 0, 0]), box("leg", [0, ry+.13, 0], [.06, .28, .06], CH, repeat=lin(2, 1, 2, .56, 0, 1.2))], at=[.9, 0, -2.7], mirror="x")]
+    ladder = [rod("side_a", (1.0, DY, -4.75), (1.0, ry+.9, -4.28), .045, CH, 1), rod("side_b", (1.5, DY, -4.75), (1.5, ry+.9, -4.28), .045, CH, 1),
+              grp("rungs", [cyl("rung", [0, 0, 0], .032, .5, CH, axis="x", repeat={"linear": [1, 8, 1], "steps": [0, .3, .0535]})], at=P(1.25, 2.75, -4.5))]
+    layers = [L("Aluminium_pontoons", pont, .35, .8), L("Aluminium_deck", deck, .4, .7), L("Wood_deck", planks, .7), L("Wood_cabin", cabin, .6),
+              L("Aluminium_frames", frames, .4, .6), L("Aluminium_door", d1, .4, .6), L("Clear_glass", glass, .05), L("Clear_glass_door", g1, .05),
+              L("Aluminium_roof", roof, .5, .4), L("Wood_roofdeck", rdeck, .7), L("Aluminium_rails", rails+ladder, .35, .8), L("Clear_glass_windbreak", screen, .1), L("Plastic_furniture", furn, .5)]
+    al = lambda **k: M("aluminium", **k)
+    tl = {"Aluminium_pontoons": al(hollow=True), "Aluminium_deck": al(hollow=True), "Wood_deck": M("teak"), "Wood_cabin": M("plywood", "painted", hollow=True),
+          "Aluminium_frames": al(), "Aluminium_door": al(), "Clear_glass": M("clear_glass"), "Clear_glass_door": M("clear_glass"), "Aluminium_roof": al(hollow=True),
+          "Wood_roofdeck": M("teak"), "Aluminium_rails": al(), "Clear_glass_windbreak": M("clear_glass"), "Plastic_furniture": M("plastic")}
+    parts = {"door": {"layers": ["Aluminium_door", "Clear_glass_door"], "joint": "slide", "pivot": [-.33, 2.3, r4(Z1-.02)], "axis": [1, 0, 0]}}
+    tg = tags("houseboat", ["house boat", "pontoon boat", "floating home", "party boat"], "water", tl, setting=["harbour", "home"], parts=parts)
+    about = "A pontoon houseboat: two grey floats, a planked deck with railings, a white cabin with framed windows and a sliding glass door, berth, counter and sofa inside, and a railed sun deck on the roof with a glass windbreak, table, chairs, loungers and a ladder."
+    return about, tg, layers
+
+# ============================================================ CRUISE SHIP
+@design
+def cruise_ship():
+    WH, WH2, BLUE, DK, GL, OR, DECK, CH, TILE, RED = "#eef1f2", "#d3dbe0", "#1d4f95", "#2e3b4c", "#4d7a9d", "#ee6a22", "#b9936a", "#aab3bb", "#77c6dc", "#c73a2c"
+    HB = 14.0
+    outline = [(-12, -90), (12, -90), (HB, -80), (HB, 38), (12.2, 58), (8, 76), (3, 88), (0, 91), (-3, 88), (-8, 76), (-12.2, 58), (-HB, 38), (-HB, -80)]
+    def hullform(c, y0, y1, grow=0):
+        return [planview("plan", [(x*(1+grow), z) for x, z in outline], y0, y1, c),
+                side_view("profile", [(-87, 0), (80, 0), (92.5, 17), (-90.5, 17), (-90.5, 8)], 16, c, mode="intersect")]
+    def row(n, x, y, z0, count, step, w, h, c, depth=1.6, m="x"):
+        return box(n, P(x, y, z0+step*(count-1)/2), [depth, h, w], c, mode="sub", repeat=lin(1, 1, count, 0, 0, step), mirror=m)
+    white = [*hullform(WH, 0, 17),
+             row("ports_low", HB, 7.2, -76, 36, 3.1, 1.3, 1.3, DK), row("ports_high", HB, 11.2, -76, 36, 3.1, 1.4, 1.7, DK),
+             box("rail_line", [0, 15.2, -5], [40, .45, 190], WH2, mode="seam", blend=.3)]
+    blue = [grp("waterline", [*hullform(BLUE, 0, 3.4, .012), ])]
+    # superstructure decks: (rear z, front z, half width)
+    decks = [(-82, 62, 13.4), (-78, 57, 13.6), (-66, 52, 13.6), (-62, 47, 13.0), (-52, 38, 12.0), (-40, 24, 10.0)]
+    H = 3.4
+    def rplan(n, hw, z0, z1, y0, y1, c, **k):
+        return planview(n, [(-hw+1.5, z0), (hw-1.5, z0), (hw, z0+2.5), (hw, z1-10), (hw*.78, z1-3.5), (hw*.4, z1), (-hw*.4, z1), (-hw*.78, z1-3.5), (-hw, z1-10), (-hw, z0+2.5)], y0, y1, c, **k)
+    sup, glass = [], []
+    for i, (z0, z1, hw) in enumerate(decks):
+        y = 17+H*i
+        sup += [rplan(f"deck{i}", hw, z0, z1, y-.05, y+H, WH), rplan(f"slab{i}", hw+.8, z0-.8, z1+.8, y+H-.5, y+H, WH)]
+    n_top = len(decks)
+    for i, (z0, z1, hw) in enumerate(decks):
+        y = 17+H*i
+        k = int((z1-z0-18)/2.9)
+        if i == 0:
+            continue
+        sup += [row(f"cabins{i}", hw, y+1.4, z0+5, k, 2.9, 1.9, 2.1, DK, depth=2.0)]
+        # windows across the curved front
+        sup += [box(f"front{i}", [0, y+1.45, z1], [hw*.7, 1.6, 1.2], DK, mode="sub", repeat=lin(1, 1, 1, 0, 0, 0))]
+        glass += [box(f"frontglass{i}", [0, y+1.45, z1-.75], [hw*.72, 1.8, .3], GL)]
+    # the boat deck: a deep recess along the first deck with the lifeboats in it
+    sup += [box("boat_bay", [13.4, 19.6, -12], [4.4, 4.6, 92], WH2, mode="sub", mirror="x"), row("end_cab_a", 13.4, 18.6, -75, 6, 2.9, 1.9, 1.6, DK), row("end_cab_f", 13.4, 18.6, 38, 5, 2.9, 1.9, 1.6, DK)]
+    boats = [grp("boat", [ball("hull", [0, 0, 0], [3.6, 3.0, 9.4], OR), box("low", [0, -1.0, 0], [3.7, 1.4, 9.0], WH2, round=.6) if False else ball("keel", [0, -.45, 0], [3.3, 2.6, 8.6], WH2),
+                          box("win", [1.62, .45, 0], [.35, .55, 4.6], DK, round=.5), box("davit", [-1.0, 1.9, 3.0], [2.2, .7, .7], CH, repeat=lin(1, 1, 2, 0, 0, -6) ) if False else box("davit", [-.9, 1.7, 0], [2.2, 1.0, .8], CH, repeat=lin(1, 1, 2, 0, 0, 6.0))],
+                 at=[0, 0, 0], repeat=lin(1, 1, 8, 0, 0, 11.3))]
+    boats = [grp("lifeboats", boats, at=[13.0, 19.4, -12], mirror="x")]
+    ytop = 17+H*n_top
+    # bridge wings
+    sup += [box("bridge", [0, 17+H*3+1.7, 45], [31, 3.2, 4.0], WH, round=.2), box("bridge_win", [0, 17+H*3+2.0, 47.2], [30, 1.5, 1.6], DK, mode="sub")]
+    glass += [box("bridge_glass", [0, 17+H*3+2.0, 46.3], [29.8, 1.6, .4], GL)]
+    # pool deck aft of the third deck
+    y2 = 17+H*2
+    pool = [box("surround", [0, y2+.2, -71], [20, .5, 13], DECK), box("rim", [0, y2+.7, -71], [11, 1.0, 8], WH, round=.2), box("basin", [0, y2+1.0, -71], [9.4, 1.2, 6.4], TILE, mode="sub"),
+            box("lounger", [-8, y2+.8, -75], [1.6, .9, 3.4], "#e8b23c", round=.3, repeat=lin(2, 1, 3, 16, 0, 4.0)) if False else grp("loungers", [box("l", [0, 0, 0], [3.2, .9, 1.5], "#e8b23c", round=.3, repeat=lin(1, 1, 4, 0, 0, 3.0))], at=[8.2, y2+.85, -71], mirror="x"),
+            box("top_deck", [0, ytop+.1, -9], [17, .3, 54], DECK)]
+    funnel = [grp("stack", [poly("side", [(-36, ytop-.5), (-18, ytop-.5), (-24, ytop+13), (-33, ytop+13)], -4.6, 4.6, WH)], rotate=[0, -90, 0]) if False else
+              grp("stack", [poly("side", [(-34, ytop-.5), (-18, ytop-.5), (-25, ytop+12), (-33, ytop+12)], -4.4, 4.4, WH)], rotate=[0, -90, 0]),
+              grp("blue_top", [poly("side", [(-33.4, ytop+7), (-22.2, ytop+7), (-25, ytop+12), (-33, ytop+12)], -4.55, 4.55, BLUE)], rotate=[0, -90, 0]),
+              cyl("pipe", P(-1.8, ytop+13.2, -31.3), 1.1, 3.2, DK, repeat=lin(1, 1, 2, 0, 0, 3.4)), cyl("pipe2", P(1.8, ytop+13.2, -31.3), 1.1, 3.2, DK, repeat=lin(1, 1, 2, 0, 0, 3.4)),
+              box("fin", [0, ytop+3, -36], [12, 1.0, 5], BLUE, round=.3)]
+    mast = [grp("mast", [poly("side", [(14, ytop-.5), (21, ytop-.5), (17, ytop+13), (15, ytop+13)], -.9, .9, WH)], rotate=[0, -90, 0]),
+            box("yard", [0, ytop+8, 16.6], [12, .9, 1.2], WH, round=.3), box("yard2", [0, ytop+11.5, 16], [7, .8, 1.0], WH, round=.3), cyl("pole", P(0, ytop+15, 16), .45, 5, CH),
+            box("radar", [0, ytop+14, 16], [4.5, .7, .9], CH, round=.3), ball("lamp", [0, ytop+17.8, 16], 1.3, RED),
+            ball("dome", [6, ytop+2.3, 4], [5, 5, 5], WH, mirror="x"), cyl("dome_foot", P(6, ytop+.5, 4), 1.4, 1.4, WH, mirror="x"),
+            ball("dome2", [0, ytop+2, -45], [4, 4, 4], WH), cyl("dome2_foot", P(0, ytop-1.0, -45), 1.0, 3.0, WH)]
+    mast += [box("dome2_base", [0, ytop-H-.2, -45], [2, 1, 2], WH)] if False else []
+    bow = [planview("foredeck", [(-10.6, 62), (10.6, 62), (7, 76), (2.4, 87), (0, 89), (-2.4, 87), (-7, 76)], 16.8, 17.25, DECK),
+           cyl("winch", P(3, 17.8, 72), 1.0, 1.6, CH, axis="x", round=.3, mirror="x"), rod("jackstaff", (0, 17, 87), (0, 24, 88), .4, CH, 1)]
+    anchors = [box("anchor_well", [9.3, 13, 70], [1.6, 3.6, 3.0], DK, round=.4, mirror="x")]
+    layers = [L("Steel_hull", white+anchors[:0], .4, .3), L("Steel_waterline", blue, .4, .3), L("Steel_super", sup, .4, .2), L("Clear_glass", glass, .05),
+              L("Plastic_boats", boats, .45), L("Wood_decking", pool+bow[:1], .7), L("Steel_funnel", funnel, .4, .3), L("Steel_mast", mast+bow[1:], .35, .4)]
+    tl = {"Steel_hull": steel(), "Steel_waterline": steel(), "Steel_super": steel(), "Clear_glass": M("clear_glass"), "Plastic_boats": M("plastic", hollow=True),
+          "Wood_decking": M("teak", hollow=True), "Steel_funnel": steel(), "Steel_mast": M("steel", "painted", hollow=True)}
+    tg = tags("cruise_ship", ["cruise liner", "ocean liner", "passenger ship", "big ship"], "water", tl, setting=["harbour", "ship"],
+              sockets={"pool": {"for": "water", "at": [0, r4(y2+.9), -71], "size": 8.0}, "smoke": {"for": "smoke", "at": [0, r4(ytop+15), -30], "size": 3.0}})
+    about = "A large white cruise ship: raked bow and blue waterline, two rows of portholes, six stepped decks with balcony cabins cut in rows, sixteen orange lifeboats in the boat bay, bridge wings, pool deck with loungers, a blue topped funnel, radar mast and white domes."
     return about, tg, layers
 
 def count(x): return sum(count(q) for q in x["children"]) if "children" in x else 1
