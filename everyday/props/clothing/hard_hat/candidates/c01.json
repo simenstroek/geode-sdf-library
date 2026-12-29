@@ -1,0 +1,374 @@
+{
+ "about": "Mass: an egg-shaped dome on a flat flange with a tilted peak. Cut: hollow inside, slots in the side lugs. Added: three raised ribs that follow the dome front to back (mirrored side pair), accessory lugs, front pad.",
+ "tags": {
+  "schema": 1,
+  "is": "hard_hat",
+  "aka": [
+   "construction helmet",
+   "builders helmet",
+   "safety helmet"
+  ],
+  "mount": "ground",
+  "setting": [
+   "street"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "sockets": {
+   "worn": {
+    "fits": "head",
+    "at": [
+     0,
+     0.035,
+     0
+    ],
+    "size": 0.205
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "helmet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "dome",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.022,
+          -0.004
+         ],
+         "size": [
+          0.222,
+          0.262,
+          0.258
+         ],
+         "color": "#f4bd12",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "rib_mid",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "skin",
+           "brush": "sphere",
+           "at": [
+            0,
+            0.022,
+            -0.004
+           ],
+           "size": [
+            0.239,
+            0.279,
+            0.275
+           ],
+           "color": "#f4bd12",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "slab",
+           "brush": "cube",
+           "at": [
+            0,
+            0.2,
+            0
+           ],
+           "size": [
+            0.026,
+            0.4,
+            0.5
+           ],
+           "color": "#f4bd12",
+           "round": 0.2,
+           "blend": 0,
+           "mode": "intersect"
+          }
+         ]
+        },
+        {
+         "name": "rib_side",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "skin",
+           "brush": "sphere",
+           "at": [
+            0,
+            0.022,
+            -0.004
+           ],
+           "size": [
+            0.23500000000000001,
+            0.275,
+            0.271
+           ],
+           "color": "#f4bd12",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "slab",
+           "brush": "cube",
+           "at": [
+            0.048,
+            0.2,
+            -0.008
+           ],
+           "size": [
+            0.017,
+            0.4,
+            0.198
+           ],
+           "color": "#f4bd12",
+           "round": 0.3,
+           "blend": 0,
+           "mode": "intersect"
+          }
+         ]
+        },
+        {
+         "name": "peak",
+         "at": [
+          0,
+          0.024999999999999998,
+          0.089
+         ],
+         "blend": 0,
+         "rotate": [
+          7,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "lip",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.205,
+            0.012,
+            0.2
+           ],
+           "color": "#f4bd12",
+           "round": 0.45,
+           "blend": 0
+          }
+         ]
+        },
+        {
+         "name": "flange",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.027999999999999997,
+          0
+         ],
+         "size": [
+          0.246,
+          0.012,
+          0.282
+         ],
+         "color": "#f4bd12",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "lug",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mirror": "x",
+         "children": [
+          {
+           "name": "plate",
+           "brush": "cube",
+           "at": [
+            0.112,
+            0.057,
+            -0.006
+           ],
+           "size": [
+            0.012,
+            0.032,
+            0.05
+           ],
+           "color": "#f4bd12",
+           "round": 0.35,
+           "blend": 0
+          },
+          {
+           "name": "slot",
+           "brush": "cube",
+           "at": [
+            0.12,
+            0.062,
+            -0.006
+           ],
+           "size": [
+            0.01,
+            0.012,
+            0.026
+           ],
+           "color": "#8a6a08",
+           "round": 0.2,
+           "blend": 0,
+           "mode": "sub"
+          },
+          {
+           "name": "lug2",
+           "brush": "cube",
+           "at": [
+            0.098,
+            0.052,
+            -0.084
+           ],
+           "size": [
+            0.016,
+            0.026,
+            0.03
+           ],
+           "color": "#f4bd12",
+           "round": 0.35,
+           "blend": 0,
+           "rotate": [
+            0,
+            40,
+            0
+           ]
+          }
+         ]
+        },
+        {
+         "name": "front_pad",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "skin",
+           "brush": "sphere",
+           "at": [
+            0,
+            0.022,
+            -0.004
+           ],
+           "size": [
+            0.23,
+            0.27,
+            0.266
+           ],
+           "color": "#f4bd12",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "slab",
+           "brush": "cube",
+           "at": [
+            0,
+            0.048,
+            0.1
+           ],
+           "size": [
+            0.058,
+            0.022,
+            0.1
+           ],
+           "color": "#f4bd12",
+           "round": 0.4,
+           "blend": 0,
+           "mode": "intersect"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "hollow",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.022,
+        -0.004
+       ],
+       "size": [
+        0.20600000000000002,
+        0.246,
+        0.242
+       ],
+       "color": "#dca40c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "ground",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.984,
+        0
+       ],
+       "size": [
+        6,
+        2,
+        6
+       ],
+       "color": "#777777",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

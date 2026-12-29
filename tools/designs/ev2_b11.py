@@ -381,9 +381,9 @@ def wallpaper_roll():
         for x in ((-.10, .10) if j % 2 == 0 else (-.20+.04, 0, .20-.04)):
             pat.append(flower(f"f{i}", x, z+.0, .0066)); i += 1
     # flowers and line rings on the roll
-    for j, (x, a) in enumerate([(-.15, 20), (-.05, 75), (.05, 15), (.15, 70), (-.10, 135), (.0, 150), (.11, 128), (-.16, 215), (-.02, 230), (.13, 220), (-.09, 300), (.06, 295)]):
+    for j, (x, a) in enumerate([(-.15, 20), (-.05, 75), (.05, 15), (.15, 70), (-.10, 125), (.11, 118), (-.16, 250), (.13, 245), (-.09, 300), (.06, 295), (.0, -35)]):
         t = math.radians(a)
-        fl = flower("fl", 0, 0, rr-.0013, .78)
+        fl = flower("fl", 0, 0, rr-.0016, .66)
         pat.append(grp(f"rf{j}", [fl], at=[x, cy, Zr], rotate=[a, 0, 0]))
     tags = T("wallpaper_roll", ["wallpaper", "roll of wallpaper"], {"Paper": "paper", "Cardboard": "cardboard"}, "surface", ["home"])
     save(D+"wallpaper_roll", "c02", "Roll of cream wallpaper partly unrolled on the floor, printed with a gold trellis and peach flowers, its end curled; the rolled turns and cardboard core show at both ends.",
@@ -407,7 +407,7 @@ def tablecloth():
         for n_, ax, at in (("hem_f", "z", [0, -.035, .50]), ("hem_b", "z", [0, -.035, -.50]), ("hem_r", "x", [.50, -.035, 0]), ("hem_l", "x", [-.50, -.035, 0])):
             k.append(cyl(n_, at, .462-g, .34, col, axis=ax, mode="sub"))
         for sx in (-1, 1):
-            for sz in (-1, 1): k.append(ball(f"trim{sx}{sz}", [sx*.385, .235, sz*.388], .085, col, mode="sub"))
+            for sz in (-1, 1): k.append(ball(f"trim{sx}{sz}", [sx*.397, .205, sz*.400], .11, col, mode="sub"))
         k.append(box("hem_low", [0, -.82, 0], [3, 2.0, 3], col, mode="sub"))
         k.append(lathe("hollow", [0, .50, 0], [[.530-g, -.36], [.480-g, -.10], [.432-g, .12], [.405-g, .225-g], [.0, .232-g]], col, mode="sub"))
         return k
@@ -652,7 +652,8 @@ def feather_duster():
             for m, (u, side_) in enumerate(((.62, 1), (.80, -1))):
                 wa = a+side_*.40+g.uniform(-.15, .15); el = g.uniform(-.25, .55) if j > 1 else g.uniform(-.45, .15)
                 d = np.array([math.sin(wa)*math.cos(el), math.sin(el), math.cos(wa)*math.cos(el)])
-                e = np.array([s*q*u, y0+(yy-y0)*u+.018, c*q*u])+d*.016
+                root = np.array(pts[1][:3]) if side_ > 0 else (np.array(pts[1][:3])*.55+np.array(pts[2][:3])*.45+np.array([0, .006, 0]))
+                e = root+d*.022
                 yaw, pit = math.degrees(math.atan2(d[0], d[2])), -math.degrees(math.asin(d[1]))
                 plumes.append(ball(f"barb{k}_{m}", list(e/U), [.0135/U, .0115/U, .072/U], F[int(g.integers(1, 5))], rotate=[round(pit, 1), round(yaw, 1), 0]))
             k += 1
