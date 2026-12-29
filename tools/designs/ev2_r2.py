@@ -14,22 +14,23 @@ def bez(a, c, b, n):
 
 def sickle(n, lead, trail, tip, th, c, segs=6, x=0):
     """Curved pointed blade in the plane x: lead and trail are (base, control) in (z, y), both curves end at tip. Built of triangles."""
-    L_, T_ = bez(lead[0], lead[1], tip, segs), bez(trail[0], trail[1], tip, segs)
+    L_, T_ = bez(lead[0], lead[1], tip, segs), bez(trail[0], trail[1], (tip[0]+.022, tip[1]), segs)
     tris = []
     for i in range(segs):
         tris.append((L_[i], L_[i+1], T_[i]))
-        if i < segs-1: tris.append((L_[i+1], T_[i+1], T_[i]))
+        tris.append((L_[i+1], T_[i+1], T_[i]))
     kids = []
     for j, t in enumerate(tris):
         cx, cy = sum(p[0] for p in t)/3, sum(p[1] for p in t)/3
         big = [(p[0]+(p[0]-cx)*.05+math.copysign(.002, p[0]-cx), p[1]+(p[1]-cy)*.05+math.copysign(.002, p[1]-cy)) for p in t]
-        w = th*(1-.55*(j/len(tris))**2)
+        w = th*(1-.3*(j/len(tris))**2)
         kids.append(poly(f"t{j}", big, -w/2, w/2, c))
-    return grp(n, [grp("flat", kids, rotate=[0, -90, 0])], at=[x, 0, 0])
+    edge = [(0, q[1], q[0], th*(.36-.18*i/3)) for i, q in enumerate(bez(lead[0], lead[1], tip, 3))]
+    return grp(n, [grp("flat", kids, rotate=[0, -90, 0]), T("edge", edge, c)], at=[x, 0, 0])
 
 
 def swordfish():
-    top, mid, sil, fin, dk = "#3f78ad", "#86b4d8", "#eef3f5", "#6676c4", "#4a6488"
+    top, mid, sil, fin, dk = "#3f78ad", "#86b4d8", "#eef3f5", "#7688d2", "#4a6488"
     y = .66
     core = [B("body", (0, y, .14), (.28, .44, 1.35), mid), B("chest", (0, y+.01, .38), (.28, .43, .78), mid, .08),
             T("rear", [(0, y, -.18, .125), (0, y, -.60, .070), (0, y, -.98, .034)], mid, .07),
@@ -82,7 +83,7 @@ def snake_charmer_basket():
             sring("c0", .000, .020, .160, .122, wk, round=.6), sring("c1", .004, .025, .116, .080, wkl, round=.6), sring("c2", .008, .029, .074, .038, wk, round=.6),
             cyl("boss", [0, .022, 0], .032, .022, wkl, round=.8),
             sring("edge", -.020, .016, .194, .160, braid, round=.8)]
-    lid = [grp("lid", disc, at=[.254, .192, .03], rotate=[0, 0, -68])]
+    lid = [grp("lid", disc, at=[.240, .190, .03], rotate=[0, 0, -68])]
     layers = [("Wicker", "wicker", body, .85), ("Wicker_lid", "wicker", lid, .85)] + [l for l in got["layers"] if not l[0].startswith("Wicker")]
     b3.make(got["t"], layers, got["aka"], got["about"].replace("Round wicker basket with a braided rim", "Round-bellied basket of calm rope rings with a braided rim"), **got["k"])
 

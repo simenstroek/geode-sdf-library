@@ -6,6 +6,7 @@ from sdfkit import S, box, cyl, ball, grp, lin, rad, lathe, L
 
 PR, KI, NA = "everyday/props/household/", "everyday/props/kitchen/", "everyday/props/nature/"
 def R(v): return [round(float(x), 5) for x in v]
+def R4(p): return [R(q) for q in p]
 def spl(n, pts, c, blend=0, **k): return {"name": n, "points": [R(p) for p in pts], "color": c, "blend": blend, "curvature": 1, **k}
 def rod(n, a, b, r, c, **k): return {"name": n, "brush": "cylinder", "from": R(a), "to": R(b), "radius": round(r, 5), "color": c, "blend": k.pop("blend", 0), "round": k.pop("round", 0), **k}
 def T(is_, aka, mats, mount, setting, **k):
@@ -431,8 +432,8 @@ def toothpicks():
         lx, lz = x*.42+rnd.uniform(-.0035, .0035), z*.30+rnd.uniform(-.0035, .0035)
         top = .083+rnd.uniform(-.004, .004)-r*.30
         p0 = (x*.85, .010, z*.85); p1 = (x+lx, top, z+lz); c = W1 if i % 3 else W2
-        m = [p0[j]+(p1[j]-p0[j])*.82 for j in range(3)]
-        wood.append(rod(f"pick{i}", p0, m, .00125, c)); wood.append(rod(f"point{i}", p1, m, .00125, c, cone=.92))
+        d = [p1[j]-p0[j] for j in range(3)]; h = math.sqrt(sum(v*v for v in d))
+        wood.append(lathe(f"pick{i}", [(p0[j]+p1[j])/2 for j in range(3)], R4([[.00080, -h/2], [.00130, -h*.36], [.00130, h*.26], [.00012, h/2]]), c, rotate=euler_to(d)))
     tags = T("toothpicks", ["toothpick", "cocktail sticks"], {"Ceramic": "ceramic", "Lumber": "lumber"}, "surface", ["kitchen"])
     save(KI+"toothpicks", "Small blue holder with a lip, thread ring and foot band, packed with pointed wooden toothpicks that fan out above the rim.",
          tags, [L("Ceramic", pot, .2), L("Lumber", wood, .7)])
@@ -441,7 +442,7 @@ def toothpicks():
 # ================================================================ amber
 @piece
 def amber():
-    A, A2, A3, A4 = "#fca414", "#e8890a", "#ffc63e", "#ffeab0"
+    A, A2, A3, A4 = "#fca414", "#e8890a", "#ffad18", "#ffeab0"
     f = .0235
     def mass(d=0, c=A):
         e = lambda n, at, size, **k: ball(n, at, [s+2*d for s in size], c, **k)
