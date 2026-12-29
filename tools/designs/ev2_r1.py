@@ -16,14 +16,14 @@ def rod(n, a, b, r, c, **k): return {"name": n, "brush": "cylinder", "from": R(a
 # ================================================================ piggy bank
 @design("everyday/props/toys/piggy_bank")
 def piggy_bank():
-    P, PD, DK = "#f9b7c6", "#e78ea4", "#3a1f27"
+    P, PD, DK = "#ffb6c8", "#e87f98", "#3a1f27"
     s = [ball("body", [0, .78, -.05], [1.46, 1.34, 1.66], P), ball("brow", [0, .90, .38], [1.02, .95, .9], P, blend=.12),
          cyl("snout", [0, .72, .80], .29, .34, P, axis="z", round=.4, blend=.05)]
     s.append(grp("legs", [lathe("leg", [.40, .19, 0], [[0, -.19], [.14, -.188], [.175, -.15], [.19, 0], [.19, .12], [.10, .24]], P, blend=.08)], at=[0, 0, .39], mirror="x", blend=.08))
     s.append(grp("legs_hind", [lathe("leg", [.42, .19, 0], [[0, -.19], [.14, -.188], [.175, -.15], [.19, 0], [.19, .12], [.10, .24]], P, blend=.08)], at=[0, 0, -.50], mirror="x", blend=.08))
-    ear = [ball("a", [-.075, 0, 0], [.60, .60, .26], P), ball("b", [.075, 0, 0], [.60, .60, .26], P, mode="intersect"),
-           ball("hollow", [0, .0, .14], [.27, .38, .14], PD, mode="sub")]
-    s.append(grp("ears", [grp("ear", ear, at=[.40, 1.34, .36], rotate=[16, 18, -34])], mirror="x", blend=.035))
+    ear = [ball("a", [-.12, 0, 0], [.64, .66, .24], P), ball("b", [.12, 0, 0], [.64, .66, .24], P, mode="intersect"),
+           ball("hollow", [0, -.02, .13], [.22, .36, .10], PD, mode="sub")]
+    s.append(grp("ears", [grp("ear", ear, at=[.39, 1.34, .38], rotate=[10, 6, -30])], mirror="x", blend=.035))
     s += [ball("nostril", [.105, .73, .975], [.09, .15, .13], PD, mode="sub"), ball("nostril2", [-.105, .73, .975], [.09, .15, .13], PD, mode="sub"),
           grp("eyes", [ball("eye", [.27, 1.03, .775], [.11, .13, .09], DK)], mirror="x"),
           spl("smile", [(-.15, .40, .76, .018), (0, .36, .785, .022), (.15, .40, .76, .018)], PD, mode="sub"),
@@ -38,10 +38,10 @@ def piggy_bank():
 @design("everyday/props/toys/marbles")
 def marbles():
     C, CL, CD, ROPE = "#cfb285", "#c7a877", "#8d7450", "#94713f"
-    bag = [lathe("sack", [0, 0, 0], [[0, 0], [.48, .004], [.64, .05], [.73, .22], [.74, .42], [.68, .62], [.54, .83], [.37, 1.0], [.29, 1.10], [.29, 1.18], [0, 1.181]], C)]
+    bag = [lathe("sack", [0, 0, 0], [[0, 0], [.52, .004], [.65, .05], [.70, .18], [.69, .48], [.64, .70], [.50, .90], [.35, 1.03], [.29, 1.10], [.29, 1.18], [0, 1.181]], C)]
     for i in range(11):   # long soft gathers running down from the cord
         a = math.tau*(i+.5)/11; long = .50+.12*((i*4) % 3)/2
-        bag.append(grp(f"gather{i}", [ball("fold", [0, -long*.46, .085], [.105, long, .12], C, rotate=[-34, 0, 0])], at=[.29*math.sin(a), 1.10, .29*math.cos(a)], rotate=[0, math.degrees(a), 0], blend=.09))
+        bag.append(grp(f"gather{i}", [ball("fold", [0, -long*.45, .15], [.11, long, .14], C, rotate=[-31, 0, 0])], at=[.29*math.sin(a), 1.10, .29*math.cos(a)], rotate=[0, math.degrees(a), 0], blend=.09))
     bag.append(grp("mouth", [lathe("frill", [0, 0, 0], [[0, 1.08], [.29, 1.10], [.36, 1.22], [.55, 1.43], [.54, 1.47], [0, 1.471]], CL),
                              lathe("inside", [0, 0, 0], [[0, 1.19], [.30, 1.24], [.49, 1.47], [.53, 1.56], [0, 1.561]], CD, mode="sub"),
                              grp("scallops", [ball("s", [0, 0, 0], [.17, .20, .17], CL)], at=[0, 1.50, 0], repeat=rad(9, .54), mode="sub", blend=.03)], blend=.03))
@@ -63,9 +63,9 @@ def marbles():
     for i in range(4):
         a = math.tau*i/4+.9; marble(f"top{i}", [.14*math.sin(a), 1.52+.02*(i % 2), .14*math.cos(a)], .26, i+3)
     marble("peak", [.01, 1.67, 0], .24, 1)
-    for i, (x, z, d) in enumerate([(.60, .55, .30), (.87, .45, .27), (.34, .76, .28), (.66, .80, .25), (.90, .17, .26), (-.45, .70, .27)]):
+    for i, (x, z, d) in enumerate([(.58, .55, .31), (.86, .42, .28), (.80, .70, .24), (.93, .14, .25)]):
         marble(f"loose{i}", [x, d/2, z], d, i)
-    for i, (x, z) in enumerate([(.60, .55), (-.45, .70)]):
+    for i, (x, z) in enumerate([(.58, .55), (.93, .14)]):
         bag.append(ball(f"foot{i}", [x*.78, .05, z*.78], [.3, .1, .3], C, blend=.04))
     about = "Open burlap drawstring pouch with soft gathers, heaped with bright glass marbles, several more rolled out beside it."
     tg = b7.tags("marbles", ["bag of marbles", "glass marbles", "marble pouch"], "surface", {"Cloth": "linen", "Rope": "rope", "Glass": "glass"}, ["home"])
@@ -74,12 +74,12 @@ def marbles():
 # ================================================================ toy car
 @design("everyday/props/toys/toy_car")
 def toy_car():
-    RED, RD, GL, K, CH, LAMP = "#d8241d", "#9a1812", "#141a22", "#1d1e21", "#d5dae0", "#e6f2fa"
+    RED, RD, GL, K, CH, LAMP = "#e8302a", "#a81c16", "#2b3a4c", "#1d1e21", "#d5dae0", "#e6f2fa"
     _, tg, old = b7.toy_car()
     wheels = [l for l in old if "wheel" in l["name"]]
     WX, WZ, WY, WR = .235, .365, .112, .112
     def cabin(e, c):
-        return grp("cabin", [ball("dome", [0, .235, -.085], [.50+2*e, .47+2*e, .90+2*e], c), box("base", [0, .46, -.085], [.8, .50, 1.3], c, mode="intersect")])
+        return grp("cabin", [ball("dome", [0, .235, -.085], [.50+2*e, .45+2*e, .99+2*e], c), box("base", [0, .46, -.085], [.8, .50, 1.3], c, mode="intersect")])
     shell = [box("lower", [0, .178, 0], [.50, .17, 1.18], RED, round=.6),
              ball("bonnet", [0, .212, .29], [.49, .17, .62], RED, blend=.03),
              ball("boot", [0, .222, -.38], [.49, .17, .42], RED, blend=.03),
@@ -91,7 +91,7 @@ def toy_car():
               *[cyl(f"well{i}", [0, WY, z], WR+.02, .9, K, axis="x", mode="sub") for i, z in enumerate((WZ, -WZ))]]
     body = [grp("shell", shell),
             box("axle_f", [0, WY, WZ], [.42, .035, .035], K), box("axle_r", [0, WY, -WZ], [.42, .035, .035], K), box("floor", [0, .115, 0], [.30, .06, 1.0], K),
-            box("grille", [0, .19, .590], [.20, .045, .02], K, round=.4), box("intake", [0, .118, .575], [.34, .035, .04], K, round=.4),
+            box("grille", [0, .19, .590], [.20, .045, .02], K, round=.4), box("intake", [0, .108, .570], [.28, .026, .04], K, round=.4),
             box("plate", [0, .19, -.592], [.16, .05, .016], CH, round=.2)]
     for sx in (1, -1):
         body += [ball(f"mirror{sx}", [sx*.29, .305, .17], [.085, .06, .055], RED), rod(f"stalk{sx}", [sx*.21, .28, .17], [sx*.28, .30, .17], .016, RD),
@@ -135,13 +135,17 @@ def shoe_horn():
         """Keeps what lies under the straight line from (x0, y0) to (x1, y1)."""
         ang = math.atan2(y1-y0, x1-x0); h = 1.0; mx, my = (x0+x1)/2, (y0+y1)/2
         return box("under", [mx+math.sin(ang)*h/2, my-math.cos(ang)*h/2, 0], [3.4, h, 1], c, mode="intersect", rotate=[0, 0, math.degrees(ang)], **k)
-    outline = grp("outline", [spl("o", [(tip+.235, .06, 0, .235), (-.45, .06, 0, .19), (.05, .06, 0, .115), (.45, .06, 0, .098), (end-.12, .06, 0, .125)], BL),
-                              cyl("eye_end", [end-.02, .06, 0], .145, .4, BL)], mode="intersect")
-    horn = [grp("blade", [cyl("outer", [-.05, .30, 0], .30, 1.9, BR, axis="x"),
-                          cyl("inner", [-.05, .345, 0], .30, 2.4, BL, axis="x", mode="sub"),
-                          tilt(tip, .185, .42, .045, BL),
+    xa = tip+.235
+    ang = math.degrees(math.atan2(.235-.095, .30-xa)); c_, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    mx, mz = (xa+.30)/2, (.235+.095)/2
+    outline = grp("outline", [cyl("round", [xa, .1, 0], .235, .5, BL),
+                              grp("taper", [box("mid", [(xa+.34)/2, .1, 0], [.34-xa, .5, .47], BL),
+                                            grp("cuts", [box("c", [mx+s_*.3, .1, mz+c_*.3], [1.7, .7, .6], BL, rotate=[0, round(ang, 2), 0])], mirror="z", mode="sub")])], mode="intersect")
+    horn = [grp("blade", [cyl("outer", [-.06, .30, 0], .30, 1.9, BR, axis="x"),
+                          ball("inner", [-.355, .345, 0], [1.20, .61, .45], BL, mode="sub"),
+                          tilt(tip, .19, .30, .045, BL),
                           outline]),
-            box("flat", [.60, .0225, 0], [.62, .045, .29], BR, round=.3, blend=.02) | {"size": [.56, .045, .19]},
+            box("flat", [.56, .0225, 0], [.60, .045, .19], BR, round=.2, blend=.015),
             cyl("palm", [end-.02, .0225, 0], .145, .045, BR, round=.3, blend=.05),
             cyl("hole", [end, .02, 0], .062, .3, "#8f7134", mode="sub")]
     about = "Mass: a long brass shoehorn lying flat: one smooth curved scoop with a round tip, narrowing evenly into a flat rounded handle with a hanging hole."
@@ -195,11 +199,11 @@ def four_leaf_clover():
         a = math.pi/4+math.pi/2*i
         d = [up[j]*math.cos(a)+side[j]*math.sin(a) for j in range(3)]
         t = .040+.002*(i % 2)
-        kids = [disc("lobe_r", [.089, 0, .285], .245, t, .50, g, 21), disc("lobe_l", [-.089, 0, .285], .245, t, .50, g, -21, blend=.006),
+        kids = [disc("lobe_r", [.088, 0, .300], .235, t, .49, g, 12), disc("lobe_l", [-.088, 0, .300], .235, t, .49, g, -12, blend=.012),
                 ball("base", [0, 0, .09], [.07, t*.8, .19], g, blend=.02)]
         for sx in (1, -1):
-            kids.append(disc(f"band{sx}", [sx*.075, t/2-.006, .315], .060, .018, .20, pale, sx*56))
-        kids.append(box("midrib", [0, t/2+.001, .22], [.010, .012, .34], "#77b04c"))
+            kids.append(disc(f"band{sx}", [sx*.068, t/2-.006, .300], .050, .018, .18, pale, sx*54))
+        kids.append(box("midrib", [0, t/2, .22], [.008, .012, .30], "#6ea848"))
         leaves.append(b5.put(f"leaflet{i}", b5.basis(n, d), [centre[j]+d[j]*.012+n[j]*.004*(i % 2) for j in range(3)], kids))
     stem = [spl("stalk", [(.24, .036, .05, .033), (.085, .32, -.02, .033), (0, .60, -.06, .03), (-.005, .835, -.025, .028)], st),
             ball("heart", R([centre[j]+n[j]*.008 for j in range(3)]), .085, "#7db84a")]
@@ -211,26 +215,26 @@ def four_leaf_clover():
 # ================================================================ corn maze
 @design("everyday/props/garden/corn_maze")
 def corn_maze():
-    core, core2, leaf, leaf2, tas = "#4f7d26", "#67992f", "#7cab36", "#98c247", "#e6c766"
+    core, core2, leaf, leaf2, tas = "#6a982c", "#7fae36", "#93bb3c", "#b0cc52", "#ecd272"
     H = 4.6
     walls = []   # (axis, fixed, from, to)
     def seg(x0, z0, x1, z1): walls.append(("x", z0, min(x0, x1), max(x0, x1)) if z0 == z1 else ("z", x0, min(z0, z1), max(z0, z1)))
-    a, b, c = 4.3, 2.9, 1.5
+    a, b, c = 4.0, 2.7, 1.4
     seg(-a, a, -.7, a); seg(.7, a, a, a); seg(-a, -a, a, -a); seg(-a, -a, -a, a); seg(a, -a, a, a)
     seg(-b, b, b, b); seg(-b, -b, -.7, -b); seg(.7, -b, b, -b); seg(-b, -b, -b, b); seg(b, -b, b, -.7); seg(b, .7, b, b)
     seg(-c, c, c, c); seg(-c, -c, c, -c); seg(-c, -c, -c, -.45); seg(-c, .75, -c, c); seg(c, -c, c, c)
-    seg(1.5, b, 1.5, a); seg(-a, 0, -b, 0); seg(0, -a, 0, -b); seg(c, -.2, b, -.2); seg(-.4, -.4, c, -.4)
+    seg(1.4, b, 1.4, a); seg(-a, 0, -b, 0); seg(0, -a, 0, -b); seg(c, -.2, b, -.2); seg(-.4, -.4, c, -.4)
     plants = []
     for i, (ax, f, p0, p1) in enumerate(walls):
         ln = p1-p0; m = max(2, round(ln/.40)+1); st = ln/(m-1); mid = (p0+p1)/2
         at = (lambda u, y, o=0: [u, y, f+o]) if ax == "x" else (lambda u, y, o=0: [f+o, y, u])
         sz = (lambda l, h, t: [l, h, t]) if ax == "x" else (lambda l, h, t: [t, h, l])
         plants.append(box(f"hedge{i}", at(mid, .46), sz(ln+.30, .72, .30), core, round=.5))
-        kids = [ball("blade_a", [0, .72, 0], [.11, .70, .20], leaf, rotate=[34, 40, 0]), ball("blade_b", [0, .80, 0], [.11, .68, .20], leaf2, rotate=[-36, 40, 0]),
-                ball("blade_c", [0, .62, 0], [.11, .62, .19], core2, rotate=[0, 40, 38]), cyl("spike", [0, 1.06, 0], .050, .34, leaf2, cone=.55),
-                ball("tassel", [0, 1.27, 0], [.085, .22, .085], tas)]
+        kids = [ball("blade_a", [0, .72, 0], [.19, .72, .30], leaf, rotate=[34, 40, 0]), ball("blade_b", [0, .80, 0], [.19, .70, .30], leaf2, rotate=[-36, 40, 0]),
+                ball("blade_c", [0, .62, 0], [.19, .66, .28], core2, rotate=[0, 40, 38]), cyl("spike", [0, 1.04, 0], .100, .36, leaf2, cone=.45),
+                ball("tassel", [0, 1.24, 0], [.17, .38, .17], tas)]
         plants.append(grp(f"row{i}", kids, at=at(mid, 0), repeat=lin(m if ax == "x" else 1, 1, 1 if ax == "x" else m, st if ax == "x" else 0, 0, 0 if ax == "x" else st)))
-    W = 9.4
+    W = 8.8
     soil = [box("ground", [0, .06, 0], [W, .12, W], "#d8b47a", round=.05)]
     for i, (ax, f, p0, p1) in enumerate(walls):
         mid = (p0+p1)/2; l = p1-p0+.40
@@ -245,7 +249,7 @@ def corn_maze():
 # ================================================================ parking meter
 @design("everyday/props/garden/parking_meter")
 def parking_meter():
-    st, st2, st3, dk = "#b4bac1", "#8b9299", "#d3d8dd", "#33363b"
+    st, st2, st3, dk = "#d4dae0", "#aab1b8", "#eef1f4", "#3a3e44"
     def shield(n, grow, depth, z, c, **k):
         return grp(n, [box("mid", [0, 1.27, z], [.40+2*grow, .26, depth], c),
                        grp("sides", [box("cut", [.335+grow, 1.27, z], [.30, .8, depth+.1], c, rotate=[0, 0, -9])], mirror="x", mode="sub"),
@@ -253,7 +257,7 @@ def parking_meter():
     head = grp("head", [box("low", [0, 1.215, 0], [.36, .19, .15], st),
                         grp("flank_cut", [box("c", [.287, 1.24, 0], [.24, .6, .3], st, rotate=[0, 0, -10])], mirror="x", mode="sub"),
                         cyl("dome", [0, 1.305, 0], .170, .15, st, axis="z", round=.12)])
-    body = [lathe("foot", [0, 0, 0], [[0, 0], [.15, 0], [.15, .025], [.11, .045], [.055, .065], [.048, .09], [0, .09]], st2),
+    body = [lathe("foot", [0, 0, 0], [[0, 0], [.15, .002], [.15, .025], [.11, .045], [.055, .065], [.048, .09], [0, .091]], st2),
             cyl("post", [0, .50, 0], .042, .90, st), cyl("collar", [0, .925, 0], .062, .06, st2, round=.3),
             cyl("drum", [0, 1.055, 0], .130, .15, st, axis="z", round=.3), cyl("drum_ring", [0, 1.055, .072], .105, .02, st2, axis="z", round=.3),
             head,
@@ -284,9 +288,9 @@ def lemonade_stand():
     Y = .963
     def vessel(n, x, z, outer, rin, floor, top):
         return grp(n, [lathe("wall", [0, 0, 0], outer, GL), cyl("in", [0, (floor+top+.1)/2, 0], rin, top+.1-floor, GL2, mode="sub")], at=[x, Y, z])
-    jar = [vessel("jar", -.40, .06, [[0, 0], [.115, 0], [.135, .025], [.135, .27], [.105, .31], [.103, .34], [0, .34]], .09, .03, .34),
+    jar = [vessel("jar", -.40, .06, [[0, 0], [.115, .002], [.135, .025], [.135, .27], [.105, .31], [.103, .34], [0, .341]], .09, .03, .34),
            ring("jar_thread", Y+.315, Y+.345, .117, .092, GL2, at=[-.40, 0, .06], round=.4)]
-    jug = [vessel("jug", .36, .06, [[0, 0], [.10, 0], [.135, .05], [.138, .13], [.095, .24], [.085, .28], [.108, .37], [0, .37]], .072, .03, .37),
+    jug = [vessel("jug", .36, .06, [[0, 0], [.10, .002], [.135, .05], [.138, .13], [.095, .24], [.085, .28], [.108, .37], [0, .371]], .072, .03, .37),
            spl("handle", [(.44, Y+.32, .06, .018), (.555, Y+.29, .06, .018), (.56, Y+.17, .06, .018), (.47, Y+.10, .06, .018)], GL2),
            ball("spout", [.265, Y+.358, .06], [.09, .035, .065], GL2)]
     lem = []
@@ -296,7 +300,7 @@ def lemonade_stand():
     for i, (x, z, yw) in enumerate([(-.70, .15, 20), (-.60, .18, -35), (-.65, .06, 70), (-.20, .27, -15), (-.09, .30, 40), (.62, .24, -30), (.73, .22, 25), (.68, .12, 80)]):
         lemon(f"lemon{i}", x, Y+.038, z, yw)
     lemon("lemon_top", -.65, Y+.105, .12, 10); lemon("lemon_top2", .675, Y+.105, .19, -5)
-    cups = [lathe(f"cup{i}", [.06, Y+i*.036, .12], [[0, 0], [.038, 0], [.054, .085], [.060, .09], [.060, .10], [.046, .10], [0, .06]], "#f8f4ea" if i % 2 == 0 else "#e9e2d0") for i in range(5)]
+    cups = [lathe(f"cup{i}", [.06, Y+i*.036, .12], [[0, 0], [.038, .002], [.054, .085], [.061, .092], [.058, .10], [0, .101]], "#f8f4ea" if i % 2 == 0 else "#e9e2d0") for i in range(5)]
     layers = got["layers"]+[L("Glass", jar+jug, .08, .1), L("Food", lem, .5), L("Paper", cups, .8)]
     mats = dict(got["mats"]) | {"Glass": {"material": "glass"}, "Food": {"material": "food"}, "Paper": {"material": "paper"}}
     about = "Lemonade stand: a plank counter with two glass jugs, lemons and a stack of paper cups, a striped scalloped awning, yellow bunting, a painted lemon slice, a cart wheel and a crate."

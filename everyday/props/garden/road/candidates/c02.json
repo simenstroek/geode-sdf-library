@@ -1,0 +1,240 @@
+{
+ "about": "Straight piece of two lane road: dark asphalt with slightly worn wheel tracks and chamfered sides, solid white edge lines, a dashed yellow centre line and a course of bedding stones under it. Runs along Z and repeats end to end.",
+ "tags": {
+  "schema": 1,
+  "is": "road",
+  "aka": [
+   "highway",
+   "street",
+   "driveway",
+   "road piece"
+  ],
+  "mount": "ground",
+  "setting": [
+   "street",
+   "road"
+  ],
+  "layers": {
+   "Asphalt": {
+    "material": "asphalt"
+   },
+   "Plaster": {
+    "material": "plaster"
+   },
+   "Stone": {
+    "material": "stone"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Asphalt",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bed",
+     "brush": "cube",
+     "at": [
+      0,
+      0.14,
+      0
+     ],
+     "size": [
+      6.4,
+      0.11,
+      8.0
+     ],
+     "color": "#4b4e52",
+     "round": 0.01,
+     "blend": 0
+    },
+    {
+     "name": "chamfer",
+     "brush": "cube",
+     "at": [
+      3.2,
+      0.195,
+      0
+     ],
+     "size": [
+      0.09,
+      0.09,
+      9.0
+     ],
+     "color": "#424549",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "rotate": [
+      0,
+      0,
+      45
+     ],
+     "mirror": "x"
+    },
+    {
+     "name": "track",
+     "brush": "cube",
+     "at": [
+      1.05,
+      0.196,
+      0
+     ],
+     "size": [
+      0.52,
+      0.006,
+      8.0
+     ],
+     "color": "#424549",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "track2",
+     "brush": "cube",
+     "at": [
+      2.15,
+      0.196,
+      0
+     ],
+     "size": [
+      0.52,
+      0.006,
+      8.0
+     ],
+     "color": "#424549",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plaster",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "edge",
+     "brush": "cube",
+     "at": [
+      2.8600000000000003,
+      0.201,
+      0
+     ],
+     "size": [
+      0.15,
+      0.016,
+      8.0
+     ],
+     "color": "#e8e6de",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "dash",
+     "brush": "cube",
+     "at": [
+      0,
+      0.202,
+      0
+     ],
+     "size": [
+      0.15,
+      0.018,
+      1.2
+     ],
+     "color": "#e6b52e",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       4
+      ],
+      "steps": [
+       0,
+       0,
+       2.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stone",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "cube",
+     "at": [
+      0,
+      0.045,
+      0
+     ],
+     "size": [
+      6.300000000000001,
+      0.09,
+      8.0
+     ],
+     "color": "#8a6a52",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "joint",
+     "brush": "cube",
+     "at": [
+      0,
+      0.045,
+      0
+     ],
+     "size": [
+      6.5,
+      0.09,
+      0.025
+     ],
+     "color": "#5f4636",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       11
+      ],
+      "steps": [
+       0,
+       0,
+       0.7
+      ]
+     }
+    },
+    {
+     "name": "core",
+     "brush": "cube",
+     "at": [
+      0,
+      0.045,
+      0
+     ],
+     "size": [
+      6.2,
+      0.09,
+      7.94
+     ],
+     "color": "#8a6a52",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

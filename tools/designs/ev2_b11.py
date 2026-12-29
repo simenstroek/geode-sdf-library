@@ -382,9 +382,9 @@ def wallpaper_roll():
             pat.append(flower(f"f{i}", x, z+.0, .0066)); i += 1
     # flowers and line rings on the roll
     for j, (x, a) in enumerate([(-.15, 20), (-.05, 75), (.05, 15), (.15, 70), (-.10, 125), (.11, 118), (-.16, 250), (.13, 245), (-.09, 300), (.06, 295), (.0, -35)]):
-        t = math.radians(a)
-        fl = flower("fl", 0, 0, rr-.0016, .66)
-        pat.append(grp(f"rf{j}", [fl], at=[x, cy, Zr], rotate=[a, 0, 0]))
+        bloom = [ball("bloom", [0, rr-.0012, 0], [.026, .0060, .026], FL), ball("eye", [0, rr+.0008, 0], [.011, .0046, .011], FL2),
+                 ball("leaf", [.015, rr-.0018, .007], [.016, .0046, .008], LF, rotate=[0, -30, 0]), ball("leaf2", [-.015, rr-.0018, -.007], [.016, .0046, .008], LF, rotate=[0, -30, 0])]
+        pat.append(grp(f"rf{j}", bloom, at=[x, cy, Zr], rotate=[a, 0, 0]))
     tags = T("wallpaper_roll", ["wallpaper", "roll of wallpaper"], {"Paper": "paper", "Cardboard": "cardboard"}, "surface", ["home"])
     save(D+"wallpaper_roll", "c02", "Roll of cream wallpaper partly unrolled on the floor, printed with a gold trellis and peach flowers, its end curled; the rolled turns and cardboard core show at both ends.",
          tags, [L("Paper", [*roll, *sheet, *pat], .8), L("Cardboard", core, .9)])
@@ -422,6 +422,7 @@ def tablecloth():
             rep = lin(7, 1, 1, .184, 0, 0) if sx else lin(1, 1, 7, 0, 0, .184)
         return grp(n, [grp("bars", cells, repeat=rep), grp("skin", cloth_shapes(col, rise), mode="intersect")])
     checks = [stripes("warp", RD, .0016, True, False), stripes("weft", RD, .0024, False, True), stripes("cross", DR, .0032, True, True)]
+    checks.append(grp("bands", [grp("bars", [box("y", [0, .545, 0], [1.6, .064, 1.6], RD)], repeat=lin(1, 2, 1, 0, .184, 0)), grp("skin", cloth_shapes(RD, .0020), mode="intersect")]))
     wood = [cyl("top", [0, TY-.052, 0], .395, .045, WD, round=.2), lathe("leg", [0, .38, 0], [[.085, -.36], [.052, -.28], [.040, -.18], [.070, -.02], [.042, .14], [.036, .25], [.070, .32]], WD),
             grp("feet", [spl("foot", [(0, .135, .045, .034), (0, .070, .17, .030), (0, .028, .29, .028)], WD2), ball("pad", [0, .022, .31], [.075, .044, .09], WD2)], repeat=rad(4, 0), rotate=[0, 45, 0])]
     tags = T("tablecloth", ["table cloth", "picnic cloth"], {"Cotton": "cotton", "Wood": "wood"}, "ground", ["home"])
@@ -646,16 +647,16 @@ def feather_duster():
             a = 2*math.pi*(i+off)/n+g.uniform(-.15, .15); s, c = math.sin(a), math.cos(a); q = rr*g.uniform(.84, 1.12); yy = y1+g.uniform(-.022, .022)
             tw = g.uniform(-.25, .25); s2, c2 = math.sin(a+tw), math.cos(a+tw)
             droop = .028 if j < 2 else .006
-            pts = [(s*.012, y0-.012, c*.012, .0032), (s*q*.72, (y0+yy)/2+.030, c*q*.72, .0105), (s2*q*1.14, yy-droop, c2*q*1.14, .0021)]
+            pts = [(s*.012, y0-.012, c*.012, .0032), (s*q*.72, (y0+yy)/2+.030, c*q*.72, .0105), (s2*q*1.14, yy-droop, c2*q*1.14, .0036)]
             col = F[int(g.integers(3))] if j < 3 else F[int(g.integers(1, 5))]
             plumes.append(spl(f"plume{k}", [(x/U, y/U, z/U, r/U) for x, y, z, r in pts], col, .003/U))
             for m, (u, side_) in enumerate(((.62, 1), (.80, -1))):
                 wa = a+side_*.40+g.uniform(-.15, .15); el = g.uniform(-.25, .55) if j > 1 else g.uniform(-.45, .15)
                 d = np.array([math.sin(wa)*math.cos(el), math.sin(el), math.cos(wa)*math.cos(el)])
                 root = np.array(pts[1][:3]) if side_ > 0 else (np.array(pts[1][:3])*.55+np.array(pts[2][:3])*.45+np.array([0, .006, 0]))
-                e = root+d*.022
+                e = root+d*.017
                 yaw, pit = math.degrees(math.atan2(d[0], d[2])), -math.degrees(math.asin(d[1]))
-                plumes.append(ball(f"barb{k}_{m}", list(e/U), [.0135/U, .0115/U, .072/U], F[int(g.integers(1, 5))], rotate=[round(pit, 1), round(yaw, 1), 0]))
+                plumes.append(ball(f"barb{k}_{m}", list(e/U), [.016/U, .014/U, .064/U], F[int(g.integers(1, 5))], rotate=[round(pit, 1), round(yaw, 1), 0]))
             k += 1
     tags = T("feather_duster", ["duster", "dusting brush"], {"Wood": "wood", "Brass": "brass", "Feather": "feather"}, "surface", ["home"])
     save(PR+"feather_duster", "c02", "Feather duster standing on its turned wooden handle with a hanging hole: a brass ferrule and a full head of curved, drooping ostrich plumes in browns.",
