@@ -288,15 +288,14 @@ def corn_maze():
         kids += [ball("tassel", [0, 1.68, 0], [.17, .42, .17], tas)]
         return grp(n, kids, at=[round(x, 3), rng.uniform(-.02, .08), round(z, 3)])
     # walls on a grid of .74 m paths: concentric squares with staggered openings and a few cross walls
-    u = .66
+    u = .69
     walls = []
     def seg(x0, z0, x1, z1): walls.append((x0*u, z0*u, x1*u, z1*u))
-    # outer ring r=5 with a way in at the front
+    # outer ring r=5 with a way in at the front, two inner rings with staggered openings, a few cross walls
     seg(-5, 5, -1, 5); seg(1, 5, 5, 5); seg(-5, -5, 5, -5); seg(-5, -5, -5, 5); seg(5, -5, 5, 5)
-    seg(-3.6, 3.6, 3.6, 3.6); seg(-3.6, -3.6, -1, -3.6); seg(.8, -3.6, 3.6, -3.6); seg(-3.6, -3.6, -3.6, 3.6); seg(3.6, -3.6, 3.6, -.8); seg(3.6, .9, 3.6, 3.6)
-    seg(-2.2, 2.2, -.9, 2.2); seg(.6, 2.2, 2.2, 2.2); seg(-2.2, -2.2, 2.2, -2.2); seg(-2.2, -2.2, -2.2, -.7); seg(-2.2, .7, -2.2, 2.2); seg(2.2, -2.2, 2.2, 2.2)
-    seg(-.9, .9, .9, .9); seg(-.9, -.9, .9, -.9); seg(-.9, -.9, -.9, .9)
-    seg(2.2, 3.6, 2.2, 4.0) ; seg(-5, -1.2, -3.6, -1.2); seg(1.4, -5, 1.4, -3.6); seg(3.6, 1.8, 5, 1.8)
+    seg(-3.3, 3.3, 3.3, 3.3); seg(-3.3, -3.3, -1, -3.3); seg(.8, -3.3, 3.3, -3.3); seg(-3.3, -3.3, -3.3, 3.3); seg(3.3, -3.3, 3.3, -.8); seg(3.3, .9, 3.3, 3.3)
+    seg(-1.6, 1.6, -.8, 1.6); seg(.8, 1.6, 1.6, 1.6); seg(-1.6, -1.6, 1.6, -1.6); seg(-1.6, -1.6, -1.6, 1.6); seg(1.6, -1.6, 1.6, 1.6)
+    seg(1.2, 3.3, 1.2, 5); seg(-5, -1.2, -3.3, -1.2); seg(1.2, -5, 1.2, -3.3); seg(1.6, .2, 3.3, .2)
     pts = []
     for x0, z0, x1, z1 in walls:
         n = max(1, round(math.hypot(x1-x0, z1-z0)/.55))
@@ -331,16 +330,16 @@ def flower_bed():
         g = ("#4a8433", "#5b9a3c", "#3d7130")[i % 3]
         greens.append(ball(f"bush{i}", [x, .23+h*.22, z], [.19, h*.75, .19], g))
         for k in range(5):
-            a = math.tau*k/5+i; greens.append(ball(f"up{i}_{k}", [x+math.sin(a+.6)*.085, .25+h*.55, z+math.cos(a+.6)*.085], [.045, .022, .10], ("#69a842", "#4a8433")[(k+i) % 2], rotate=[-45, round(math.degrees(a+.6)), 0])); greens.append(ball(f"leaf{i}_{k}", [x+math.sin(a)*.115, .255+(k % 2)*.04, z+math.cos(a)*.115], [.065, .028, .13], ("#5b9a3c", "#4a8433")[k % 2], rotate=[-25, round(math.degrees(a)), 0]))
+            a = math.tau*k/5+i; greens.append(ball(f"up{i}_{k}", [x+math.sin(a+.6)*.085, .25+h*.55, z+math.cos(a+.6)*.085], [.052, .040, .095], ("#69a842", "#4a8433")[(k+i) % 2], rotate=[-45, round(math.degrees(a+.6)), 0])); greens.append(ball(f"leaf{i}_{k}", [x+math.sin(a)*.115, .255+(k % 2)*.04, z+math.cos(a)*.115], [.068, .040, .125], ("#5b9a3c", "#4a8433")[k % 2], rotate=[-25, round(math.degrees(a)), 0]))
         for k in range(5):
             a = math.tau*k/5+i*.7; r = .0 if k == 0 else .09
             bx, bz = x+math.sin(a)*r, z+math.cos(a)*r; by = .25+h*(.85 if k == 0 else .66)+rng.uniform(-.02, .04)
             greens.append(rod(f"s{i}_{k}", (x, .24, z), (bx, by, bz), .018, g))
             if spike:
-                blooms.append(ball(f"spike{i}_{k}", [bx, by+.045, bz], [.058, .14, .058], c))
+                blooms.append(ball(f"spike{i}_{k}", [bx, by+.045, bz], [.072, .145, .072], c))
             else:
-                blooms.append(ball(f"b{i}_{k}", [bx, by+.008, bz], [.085, .056, .085], c))
-                blooms.append(ball(f"e{i}_{k}", [bx, by+.028, bz+.004], [.034, .024, .034], "#f6c62e" if c != "#f6c62e" else "#b96a1a"))
+                blooms.append(ball(f"b{i}_{k}", [bx, by+.008, bz], [.084, .068, .084], c))
+                blooms.append(ball(f"e{i}_{k}", [bx, by+.034, bz+.004], [.036, .026, .036], "#f6c62e" if c != "#f6c62e" else "#b96a1a"))
     i = 0
     for r, z in enumerate((-.34, -.115, .115, .34)):
         for k in range(6):

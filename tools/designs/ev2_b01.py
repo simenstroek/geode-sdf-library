@@ -47,6 +47,8 @@ def tags(is_, aka, mats, parts=None, hollow=(), sockets=None, setting=("street",
 def write(d, cand, about, tg, layers):
     p = ROOT / d / "candidates"; p.mkdir(parents=True, exist_ok=True)
     tg["layers"] = {n: tg["layers"][n] for n in [l["name"] for l in layers]}
+    clean = lambda x: {k: ([clean(q) for q in v] if k == "children" else v) for k, v in x.items() if v is not None}
+    layers = [{**l, "shapes": [clean(x) for x in l["shapes"]]} for l in layers]
     json.dump({"about": about, "tags": tg, "layers": layers}, open(p / f"{cand}.json", "w"), indent=1)
     print(d.split("/")[-1], cand, "written")
 
@@ -153,7 +155,7 @@ def riser(bag, x, zf, w, y0, y1, color, dark, layer="Lumber", name="riser"):
 def awning_on(bag, x0, x1, yt, zf, ca, cb, depth=.85, drop=.5, layer="Canvas", name="awn", valance=.16, w=.30):
     bag.add(layer, face(name, 0, 0, zf, 0, awning(name, x0, x1, yt, depth, drop, ca, cb, w=w, valance=valance)))
     for x in (x0+.04, x1-.04):
-        bag.add("Steel", rod(f"{name}_arm{int(x > 0)}{round(x*10)}", (x, yt-drop-.42, zf+.06), (x, yt-drop+.02, zf+depth-.05), .028, "#3b4046"))
+        bag.add("Steel", rod(f"{name}_arm{int(x > 0)}{round(x*10)}", (x, yt-drop-.42, zf-.14), (x, yt-drop+.02, zf+depth-.05), .028, "#3b4046"))
 
 
 def steps(bag, x, zf, w, y1=.14, color="#c4bfb3"):
@@ -182,7 +184,7 @@ def roof_units(bag, y, spots, metal="#b9c0c6", dark="#6a7077"):
 
 
 def pot(bag, name, x, y, z, color, r=.22, h=.38, layer="Terracotta"):
-    bag.add(layer, grp(name, [lathe("pot", [0, h/2, 0], [[r*.68, -h/2], [r*.95, h*.32], [r*1.1, h*.34], [r*1.1, h/2], [0, h/2]], color),
+    bag.add(layer, grp(name, [lathe("pot", [0, h/2, 0], [[r*.68, -h/2], [r*.95, h*.32], [r*1.1, h*.34], [r*1.1, h/2], [0, h/2+.004]], color),
                               cyl("hole", [0, h-.02, 0], r*.85, .12, "#4a3326", mode="sub")], at=P(x, y, z)))
 
 
@@ -225,7 +227,7 @@ def barber_shop():
         h, m = y1-y0, (y0+y1)/2
         def stripes(nm, col, off):
             return grp(nm, [cyl("core", [0, m, 0], r+.006, h, col),
-                            grp("slabs", [grp("s", [box("slab", [0, 0, 0], [r*3, .075, r*4], col, rotate=[0, 0, 32])], at=[0, y0-.05+off, 0], repeat=lin(1, int((h+.2)/.30)+1, 1, 0, .30, 0))], mode="intersect")])
+                            grp("slabs", [grp("s", [box("slab", [0, 0, 0], [r*3, .075, r*4], col, rotate=[0, 0, 32])], at=[0, m+off-.07, 0], repeat=lin(1, int((h+.2)/.30)+1, 1, 0, .30, 0))], mode="intersect")])
         return grp(n, [cyl("white", [0, m, 0], r, h, "#f6f3ea"), stripes("red", "#c4382f", 0), stripes("blue", "#2f5f9e", .15),
                        cyl("cap_lo", [0, y0-.04, 0], r+.035, .10, "#c3cbd2", round=.3), cyl("cap_hi", [0, y1+.04, 0], r+.035, .10, "#c3cbd2", round=.3),
                        ball("knob_hi", [0, y1+.11, 0], r*1.5, "#c3cbd2"), ball("knob_lo", [0, y0-.11, 0], r*1.2, "#c3cbd2")], at=P(x, 0, z))
@@ -266,7 +268,7 @@ def beach_hut():
     b.add("Lumber", box("inner_core", P(0, FL+WH/2, (ZB+ZF)/2), P(2*HW-.10, WH-.02, ZF-ZB-.10), "#b9a78a"),
           box("corner", P(HW, FL+WH/2, ZF), [.10, WH, .10], "#eceee4", mirror="x"), box("corner_b", P(HW, FL+WH/2, ZB), [.10, WH, .10], "#eceee4", mirror="x"))
     # ---- door
-    b.add("Wood_door", box("leaf", P(0, FL+.82, ZF-.035), [.78, 1.62, .07], SALMON), box("v_grooves", P(-.13, FL+.82, ZF+.005), [.018, 1.5, .03], "#b34e43", mode="sub", repeat=lin(2, 1, 1, .26, 0, 0)),
+    b.add("Wood_door", box("leaf", P(0, FL+.82, ZF-.035), [.78, 1.62, .07], SALMON), box("v_grooves", P(0, FL+.82, ZF+.005), [.018, 1.5, .03], "#b34e43", mode="sub", repeat=lin(2, 1, 1, .26, 0, 0)),
           ball("knob", P(.27, FL+.8, ZF+.02), .08, "#e6c060"))
     b.add("Lumber", grp("door_frame", [box("o", P(0, FL+.87, ZF+.01), [.96, 1.74, .07], BLUE), box("i", P(0, FL+.80, ZF), [.80, 1.66, .4], BLUE_D, mode="sub")]))
     # ---- gable ends: horizontal boards cut to the roof slope
@@ -302,9 +304,9 @@ def beach_hut():
         x = s*(HW-.06)
         b.add("Lumber", box(f"porch_post{int(s > 0)}", P(x, FL+.96, ZP-.06), [.11, 1.94, .11], BLUE),
               grp(f"rail_side{int(s > 0)}", [box("top", P(x, FL+.72, (ZF+ZP)/2-.03), P(.08, .07, ZP-ZF), BLUE), box("low", P(x, FL+.12, (ZF+ZP)/2-.03), P(.06, .06, ZP-ZF), BLUE),
-                                             box("bal", P(x, FL+.42, ZF+.14), [.05, .56, .05], BLUE, repeat=lin(1, 1, 4, 0, 0, .17))]),
+                                             box("bal", P(x, FL+.42, (ZF+ZP)/2-.03), [.05, .56, .05], BLUE, repeat=lin(1, 1, 4, 0, 0, .17))]),
               grp(f"rail_front{int(s > 0)}", [box("top", P(s*.74, FL+.72, ZP-.06), [.62, .07, .08], BLUE), box("low", P(s*.74, FL+.12, ZP-.06), [.62, .06, .06], BLUE),
-                                              box("bal", P(s*.54, FL+.42, ZP-.06), [.05, .56, .05], BLUE, repeat=lin(3, 1, 1, s*.14, 0, 0)),
+                                              box("bal", P(s*.72, FL+.42, ZP-.06), [.05, .56, .05], BLUE, repeat=lin(3, 1, 1, s*.14, 0, 0)),
                                               box("newel", P(s*.44, FL+.42, ZP-.06), [.09, .80, .09], BLUE)]))
     b.add("Lumber", box("beam", P(0, top-.05, ZP-.06), [2*HW, .13, .11], BLUE), box("beam_side", P(HW-.06, top-.05, (ZF+ZP)/2-.03), P(.09, .11, ZP-ZF), BLUE, mirror="x"))
     # ---- steps
@@ -362,7 +364,7 @@ def butcher():
         else:
             b.add("Pork", grp(f"chops{i}", [ball("a", [-.13, .10, 0], [.36, .13, .30], "#dd8b86"), ball("c", [.12, .12, .05], [.36, .13, .30], "#e39a92"),
                                             rod("bone", (.10, .16, .08), (.30, .17, .20), .035, "#f2e6d4")], at=P(x, 1.02, ZF-.30)))
-        b.add("Pork", grp(f"roast{i}", [ball("r", [0, .14, 0], [.46, .26, .28], "#c96a5c"), grp("strings", [cyl("s", [0, .14, 0], .145, .022, "#efe3c8", axis="x")], mode="add", repeat=lin(3, 1, 1, .11, 0, 0), at=[-.11, 0, 0])], at=P(x, 1.69, ZF-.62)))
+        b.add("Pork", grp(f"roast{i}", [ball("r", [0, .14, 0], [.46, .26, .28], "#c96a5c"), grp("strings", [cyl("s", [0, .14, 0], .145, .022, "#efe3c8", axis="x")], mode="add", repeat=lin(3, 1, 1, .11, 0, 0), at=[0, 0, 0])], at=P(x, 1.69, ZF-.62)))
     for i, x in enumerate((-.55, -.1, 1.9, 2.55)):
         pts = []
         for j in range(4):
@@ -408,7 +410,7 @@ def car_wash():
             b.add("Clear_glass", box(f"spane{int(s > 0)}{i}", P(x, 2.30, zc), P(.035, 1.86, d-.06), "#7fb0c6"))
     # back and front portal headers
     b.add("Steel", box("head_f", P(0, H-1.05, ZF-.3), [2*HW-.9, .40, .24], BLUE), box("head_b", P(0, H-1.05, ZB+.3), [2*HW-.9, .40, .24], BLUE),
-          grp("flaps", [box("flap", [0, 0, 0], [.42, .50, .07], "#2a6fae")], at=[-2.3, H-1.45, ZF-.3], repeat=lin(11, 1, 1, .46, 0, 0)))
+          grp("flaps", [box("flap", [0, 0, 0], [.42, .34, .07], "#2a6fae")], at=[0, H-1.38, ZF-.3], repeat=lin(11, 1, 1, .46, 0, 0)))
     # roof with red band
     b.add("Concrete", grp("roof", [box("slab", P(0, H-.36, (ZF+ZB)/2), P(2*HW+.3, 1.05, ZF-ZB+.3), WH), box("well", P(0, H+.2, (ZF+ZB)/2), P(2*HW-.2, .3, ZF-ZB-.2), "#7d8287", mode="sub"),
                                   box("under", P(0, H-1.0, (ZF+ZB)/2), P(2*HW-1.0, .9, ZF-ZB-1.0), WH2, mode="sub")]))
@@ -422,8 +424,8 @@ def car_wash():
         fins[1]["children"][0]["repeat"] = rad(7, 0)
         core = [cyl("core", [0, 0, 0], r*.42, h, col2), cyl("axle", [0, 0, 0], .08, h+.3, "#c3cbd2"), cyl("cap", [0, h/2+.03, 0], r*.5, .08, "#c3cbd2"), cyl("cap2", [0, -h/2-.03, 0], r*.5, .08, "#c3cbd2")]
         return grp(n, core+fins, at=at, **({"rotate": [0, 0, 90]} if axis else {}))
-    b.add("Plastic_brush_left", brush("bl", [-2.05, 1.75, 1.5], 2.6, .55, BLUE, "#e8772e"))
-    b.add("Plastic_brush_right", brush("br", [2.05, 1.75, 1.5], 2.6, .55, BLUE, "#e8772e"))
+    b.add("Plastic_brush_left", brush("bl", [-2.05, 1.75, 1.5], 2.6, .66, BLUE, "#e8772e"))
+    b.add("Plastic_brush_right", brush("br", [2.05, 1.75, 1.5], 2.6, .66, BLUE, "#e8772e"))
     b.add("Plastic_brush_top", brush("bt", [0, 2.55, -1.6], 4.4, .42, BLUE, "#eef2f4", axis="x"))
     for s in (-1, 1):
         b.add("Steel", rod(f"top_arm{int(s > 0)}", (s*2.45, 2.55, -1.6), (s*2.95, 2.55, -1.6), .08, "#c3cbd2"),
@@ -432,7 +434,7 @@ def car_wash():
               rod(f"brush_foot{int(s > 0)}", (s*2.05, .42, 1.5), (s*2.95, .42, 1.5), .07, "#c3cbd2"))
     # spray arch at the back and dryer
     b.add("Steel", rod("arch_l", (-2.2, .15, -3.3), (-2.2, 3.0, -3.3), .09, BLUE), rod("arch_r", (2.2, .15, -3.3), (2.2, 3.0, -3.3), .09, BLUE),
-          box("dryer", [0, 3.02, -3.3], [4.6, .42, .5], BLUE), grp("nozzles", [cyl("n", [0, 0, 0], .11, .16, "#c3cbd2")], at=[-1.65, 2.76, -3.3], repeat=lin(6, 1, 1, .66, 0, 0)))
+          box("dryer", [0, 3.02, -3.3], [4.6, .42, .5], BLUE), grp("nozzles", [cyl("n", [0, 0, 0], .11, .16, "#c3cbd2")], at=[0, 2.76, -3.3], repeat=lin(6, 1, 1, .66, 0, 0)))
     # drums by the entrance, as in the picture
     for i, s in enumerate((-1, 1)):
         b.add("Plastic", grp(f"drum{i}", [cyl("body", [0, 0, 0], .30, .95, "#2f7fc4", round=.3), cyl("band", [0, -.05, 0], .315, .34, "#e8772e"), cyl("lid", [0, .52, 0], .23, .10, "#c3cbd2", round=.3),
@@ -556,7 +558,7 @@ def jewelry_store():
         b.add("Gold", grp(f"ring{i}", [cyl("o", [0, 0, 0], .17, .08, GOLD, axis="z", round=.4), cyl("i", [0, 0, 0], .11, .5, GOLD, axis="z", mode="sub")], at=P(x, 1.11+h+.24, zi)))
         b.add("Gemstone", gem(f"stone{i}", P(x, 1.11+h+.46, zi), .11, col))
     for i, x in enumerate((.0, 2.16)):
-        b.add("Steel", grp(f"lamp{i}", [rod("stem", (0, 0, 0), (0, -.14, 0), .025, "#c3cbd2"), lathe("hood", [0, -.24, 0], [[0, .13], [.07, .11], [.18, -.08], [.19, -.10], [0, -.09]], GOLD)], at=P(x, 3.14, zi+.1)))
+        b.add("Steel", grp(f"lamp{i}", [rod("stem", (0, 0, 0), (0, -.14, 0), .025, "#c3cbd2"), lathe("hood", [0, -.24, 0], [[0, -.11], [.19, -.10], [.18, -.08], [.07, .11], [0, .13]], GOLD)], at=P(x, 3.14, zi+.1)))
         b.add("Lamp", ball(f"bulb{i}", P(x, 2.79, zi+.1), [.18, .10, .18], "#fff2bf"))
     # a ring on the door panel, a boxwood pot either side
     for s in (-1, 1):
@@ -605,13 +607,13 @@ def chateau():
                                       box("jamb", P(w/2+.09, 0, .02), P(.17, h, .10), STL, mirror="x")]))
     # front: ground and first floor
     for y, h, tag in ((2.75, 2.5, "g"), (7.15, 2.4, "f")):
-        win("c"+tag, 0, 4.3, y, CZ1, 1.25, h, cnt=4, step=2.05, mirror="x")
-        win("p"+tag, 0, 14.0, y, PZ1, 1.3, h, cnt=2, step=2.6, mirror="x")
-        win("s"+tag, 90, PW1, y, 2.2, 1.3, h, cnt=3, step=3.0, mirror="x")
-        win("b"+tag, 180, -9.6, y, CZ0, 1.3, h, cnt=9, step=2.4)
-        win("pb"+tag, 180, -16.6, y, PZ0, 1.3, h, cnt=2, step=2.6)
-        win("pc"+tag, 180, 14.0, y, PZ0, 1.3, h, cnt=2, step=2.6)
-    win("mf", 0, -1.6, 7.3, MZ1, 1.05, 2.4, cnt=3, step=1.6)
+        win("c"+tag, 0, 7.375, y, CZ1, 1.25, h, cnt=4, step=2.05, mirror="x")
+        win("p"+tag, 0, 15.3, y, PZ1, 1.3, h, cnt=2, step=2.6, mirror="x")
+        win("s"+tag, 90, PW1, y, -.5, 1.3, h, cnt=3, step=3.0, mirror="x")
+        win("b"+tag, 180, 0, y, CZ0, 1.3, h, cnt=9, step=2.4)
+        win("pb"+tag, 180, -15.3, y, PZ0, 1.3, h, cnt=2, step=2.6)
+        win("pc"+tag, 180, 15.3, y, PZ0, 1.3, h, cnt=2, step=2.6)
+    win("mf", 0, 0, 7.3, MZ1, 1.05, 2.4, cnt=3, step=1.6)
     # plinth, floor bands, cornices, quoins
     def around(n, x0, x1, z0, z1, y, h, out, col, **k):
         return grp(n, [box("o", P((x0+x1)/2, y, (z0+z1)/2), P(x1-x0+2*out, h, z1-z0+2*out), col), box("i", P((x0+x1)/2, y, (z0+z1)/2), P(x1-x0-.3, h+.2, z1-z0-.3), col, mode="sub")], **k)
@@ -622,7 +624,7 @@ def chateau():
     b.add("Limestone_trim", *trim)
     quoins = []
     for i, (x, z) in enumerate(((PW0+.25, PZ1), (PW1-.25, PZ1), (MW-.25, MZ1))):
-        quoins.append(grp(f"quoin{i}", [box("q", P(x, 1.35, z), [.66, .40, .16], STL, repeat=lin(1, 11, 1, 0, .76, 0))], mirror="x"))
+        quoins.append(grp(f"quoin{i}", [box("q", P(x, 5.15, z), [.66, .40, .16], STL, repeat=lin(1, 11, 1, 0, .76, 0))], mirror="x"))
     b.add("Limestone_trim", *quoins)
     # door, arch and steps
     cuts.append(grp("doorway", [box("hole", P(0, 1.95, MZ1), [2.3, 3.0, .8], "#3a3f4a"), cyl("arch", P(0, 3.45, MZ1), 1.15, .8, "#3a3f4a", axis="z")]))
@@ -638,20 +640,20 @@ def chateau():
     def seams(y0, n, step, col=SLD): return box("courses", P(0, y0, 0), [60, .05, 30], col, mode="seam", blend=.03, repeat=lin(1, n, 1, 0, step, 0))
     b.add("Slate", grp("roof_centre", [box("m", P(0, CH+2.6, (CZ0+CZ1)/2), P(2*CW+.5, 5.2, CZ1-CZ0+.1), SL, cone=0),
                                        plane("front", (0, .55, 1), (0, CH, CZ1+.15), SL, 70), plane("back", (0, .55, -1), (0, CH, CZ0-.15), SL, 70),
-                                       grp("lines", [box("c", P(0, 0, (CZ0+CZ1)/2), P(30, .06, CZ1-CZ0+1), SLD, repeat=lin(1, 11, 1, 0, .46, 0))], at=[0, CH+.45, 0], mode="seam", blend=.03)]))
+                                       grp("lines", [box("c", P(0, 0, (CZ0+CZ1)/2), P(30, .06, CZ1-CZ0+1), SLD, repeat=lin(1, 11, 1, 0, .46, 0))], at=[0, CH+2.75, 0], mode="seam", blend=.03)]))
     mz = (1.2+MZ1)/2
     b.add("Slate", grp("roof_middle", [box("m", P(0, MH+2.5, mz), P(2*MW+.3, 5.0, MZ1-1.2+.3), SL2, cone=.62),
-                                       grp("lines", [box("c", P(0, 0, mz), [9, .06, 6], SLD, repeat=lin(1, 10, 1, 0, .46, 0))], at=[0, MH+.45, 0], mode="seam", blend=.03)]))
+                                       grp("lines", [box("c", P(0, 0, mz), [9, .06, 6], SLD, repeat=lin(1, 10, 1, 0, .46, 0))], at=[0, MH+2.52, 0], mode="seam", blend=.03)]))
     pz = (PZ0+PZ1)/2
     for s in (-1, 1):
         px = s*(PW0+PW1)/2
         b.add("Slate", grp(f"roof_pav{int(s > 0)}", [box("m", P(px, PH+3.9, pz), P(PW1-PW0+.6, 7.8, 8.0), SL, cone=.93),
-                                                     grp("lines", [box("c", P(px, 0, pz), [8, .06, 10], SLD, repeat=lin(1, 15, 1, 0, .48, 0))], at=[0, PH+.45, 0], mode="seam", blend=.03)]))
+                                                     grp("lines", [box("c", P(px, 0, pz), [8, .06, 10], SLD, repeat=lin(1, 15, 1, 0, .48, 0))], at=[0, PH+3.81, 0], mode="seam", blend=.03)]))
     # lead ridges and finials
     b.add("Lead", box("ridge_m", P(0, MH+5.02, mz), [2.6, .22, 1.5], LEAD), box("ridge_c", P(0, CH+5.2, (CZ0+CZ1)/2-0), [2*CW, .2, .3], LEAD) if False else box("ridge_c", P(0, CH+4.72, (CZ0+CZ1)/2), [2*CW, .24, .9], LEAD),
           grp("finials_m", [cyl("rod", [0, .7, 0], .07, 1.4, LEAD), ball("orb", [0, .55, 0], .34, LEAD), ball("tip", [0, 1.4, 0], .2, LEAD)], at=P(1.2, MH+5.05, mz), mirror=None),
           grp("finials_m2", [cyl("rod", [0, .7, 0], .07, 1.4, LEAD), ball("orb", [0, .55, 0], .34, LEAD), ball("tip", [0, 1.4, 0], .2, LEAD)], at=P(-1.2, MH+5.05, mz)),
-          grp("crest", [cyl("s", [0, .3, 0], .06, .6, LEAD), ball("b", [0, .65, 0], .2, LEAD)], at=P(-8.0, CH+4.8, (CZ0+CZ1)/2), repeat=lin(9, 1, 1, 2.0, 0, 0)))
+          grp("crest", [cyl("s", [0, .3, 0], .06, .6, LEAD), ball("b", [0, .65, 0], .2, LEAD)], at=P(0, CH+4.8, (CZ0+CZ1)/2), repeat=lin(9, 1, 1, 2.0, 0, 0)))
     for s in (-1, 1):
         b.add("Lead", grp(f"finial_p{int(s > 0)}", [box("cap", [0, -.15, 0], [.62, .5, .66], LEAD), cyl("rod", [0, .8, 0], .08, 1.6, LEAD), ball("orb", [0, .5, 0], .42, LEAD), ball("tip", [0, 1.6, 0], .24, LEAD)],
                           at=P(s*(PW0+PW1)/2, PH+7.7, pz)))
@@ -700,8 +702,8 @@ def ferris_wheel():
     for s, nm in ((1, "f"), (-1, "b")):
         z = s*ZW
         b.add("Steel_wheel", hoop("rim_"+nm, z, R, .24, WHITE, .46), hoop("mid_"+nm, z, 7.6, .14, GREY, .26))
-        b.add("Steel_wheel", grp("spokes_"+nm, [grp("one", [box("s", [R/2, 0, 0], [R, .26, .20], WHITE)], at=[0, CY, z], repeat=rad(N, 0, "z"))]))
-        b.add("Steel_wheel", grp("braces_"+nm, [grp("one", [box("s", [(R+7.6)/2, 0, 0], [R-7.6, .16, .14], GREY)], rotate=[0, 0, 10])], at=[0, CY, z]))
+        b.add("Steel_wheel", grp("spokes_"+nm, [grp("one", [box("s", [R/2, 0, 0], [R, .32, .28], WHITE)], at=[0, CY, z], repeat=rad(N, 0, "z"))]))
+        b.add("Steel_wheel", grp("braces_"+nm, [grp("one", [box("s", [(R+7.6)/2, 0, 0], [R-7.6, .30, .28], GREY)], rotate=[0, 0, 10])], at=[0, CY, z]))
         b.d["Steel_wheel"][-1]["children"][0]["children"][0]["repeat"] = rad(N, 0, "z")
         b.add("Steel_wheel", cyl("hubplate_"+nm, [0, CY, s*(ZW+.05)], 1.35, .35, WHITE, axis="z", round=.2), cyl("hubboss_"+nm, [0, CY, s*(ZW+.28)], .55, .3, GREY, axis="z", round=.3))
     b.add("Steel_wheel", cyl("axle", [0, CY, 0], .42, 2*ZW+1.6, GREY, axis="z"))
@@ -721,7 +723,7 @@ def ferris_wheel():
     # ---- A-frame supports, both sides, ties and platform
     for s, nm in ((1, "f"), (-1, "b")):
         z = s*(ZW+1.35)
-        b.add("Steel", rod("leg_l_"+nm, (-7.0, .4, z+s*.9), (0, CY, s*(ZW+.55)), .42, WHITE), rod("leg_r_"+nm, (7.0, .4, z+s*.9), (0, CY, s*(ZW+.55)), .42, WHITE),
+        b.add("Steel", rod("leg_l_"+nm, (-7.0, .75, z+s*.9), (0, CY, s*(ZW+.55)), .42, WHITE), rod("leg_r_"+nm, (7.0, .75, z+s*.9), (0, CY, s*(ZW+.55)), .42, WHITE),
               rod("tie_"+nm, (-4.4, 6.0, z+s*.45), (4.4, 6.0, z+s*.45), .2, GREY), rod("tie2_"+nm, (-2.4, 10.4, s*(ZW+1.1)), (2.4, 10.4, s*(ZW+1.1)), .16, GREY),
               cyl("bearing_"+nm, [0, CY, s*(ZW+.62)], .85, .6, DK, axis="z", round=.3))
         for x in (-7.0, 7.0):
@@ -730,7 +732,7 @@ def ferris_wheel():
           box("step1", [0, .42, 2.1], [2.6, .4, .7], "#c4c0b6"), box("step2", [0, .30, 2.7], [2.6, .24, .7], "#c4c0b6"))
     rail = []
     for s in (-1, 1):
-        rail += [box(f"post{int(s > 0)}", P(s*3.1, 1.35, -1.7), [.14, 1.0, .14], "#d5483a", repeat=lin(1, 1, 3, 0, 0, 1.7)),
+        rail += [box(f"post{int(s > 0)}", P(s*3.1, 1.35, 0), [.14, 1.0, .14], "#d5483a", repeat=lin(1, 1, 3, 0, 0, 1.7)),
                  box(f"top{int(s > 0)}", P(s*3.1, 1.85, 0), [.14, .14, 3.54], "#d5483a")]
     b.add("Steel", *rail)
     mats = {"Steel_wheel": {"material": "steel", "finish": ["painted"]}, "Plastic_cabins": "plastic", "Steel": {"material": "steel", "finish": ["painted"]}, "Concrete": "concrete"}
@@ -767,10 +769,10 @@ def fire_station():
         b.add("Concrete", grp(n+"_arch", [shape("o", .28, ZF-.02, ZF+.14, ST), shape("i", 0, ZF-.6, ZF+.6, ST, mode="sub"), box("foot", P(x, -.3, ZF), P(w+1, .8, 1), ST, mode="sub")]),
               box(n+"_key", P(x, .1+h+.72, ZF+.12), [.34, .48, .16], ST2))
         leaf = [shape("slab", -.02, ZF-.24, ZF-.12, RED),
-                box("rows", P(x, .65, ZF-.12), P(w-.05, .035, .06), REDD, mode="sub", repeat=lin(1, 4, 1, 0, .52, 0)),
-                box("win_hole", P(x-1.11, 2.55, ZF-.12), [.50, .48, .10], REDD, mode="sub", repeat=lin(4, 1, 1, .74, 0, 0))]
+                box("rows", P(x, 1.43, ZF-.12), P(w-.05, .035, .06), REDD, mode="sub", repeat=lin(1, 4, 1, 0, .52, 0)),
+                box("win_hole", P(x, 2.55, ZF-.12), [.50, .48, .10], REDD, mode="sub", repeat=lin(4, 1, 1, .74, 0, 0))]
         b.add("Steel_door_"+n, grp(n+"_leaf", leaf), box(n+"_bar", P(x, .1+h-.02, ZF-.1), P(w-.1, .12, .06), REDD), box(n+"_handle", P(x, .55, ZF-.1), [.5, .07, .07], "#2b2d31"))
-        b.add("Clear_glass_"+n, box(n+"_panes", P(x-1.11, 2.55, ZF-.20), [.52, .50, .05], "#3d5a74", repeat=lin(4, 1, 1, .74, 0, 0)))
+        b.add("Clear_glass_"+n, box(n+"_panes", P(x, 2.55, ZF-.20), [.52, .50, .05], "#3d5a74", repeat=lin(4, 1, 1, .74, 0, 0)))
         return {"layers": ["Steel_door_"+n, "Clear_glass_"+n], "joint": "slide", "pivot": P(x, 1.6, ZF-.18), "axis": [0, 1, 0]}
     parts = {"door_left": bay("left", -4.4), "door_right": bay("right", -.35)}
     # ---- upper windows with stone arches
@@ -805,7 +807,7 @@ def fire_station():
                                    grp("open_s", [box("lo", [0, TH+1.0, -.57], [4, 1.1, .80], ST2), cyl("hi", [0, TH+1.55, -.57], .40, 4, ST2, axis="x")], mode="sub"),
                                    grp("open_s2", [box("lo", [0, TH+1.0, .57], [4, 1.1, .80], ST2), cyl("hi", [0, TH+1.55, .57], .40, 4, ST2, axis="x")], mode="sub")], at=P(cx, 0, tz)),
           box("lantern_cornice", P(cx, TH+2.18, tz), [3.2, .22, 3.3], ST))
-    b.add("Brass", lathe("bell", P(cx, TH+1.45, tz), [[0, .40], [.22, .34], [.30, .0], [.46, -.30], [.48, -.40], [0, -.38]], "#c99b3c"))
+    b.add("Brass", lathe("bell", P(cx, TH+1.45, tz), [[0, -.41], [.48, -.40], [.46, -.30], [.30, .0], [.22, .34], [0, .40]], "#c99b3c"))
     b.add("Steel", cyl("bell_bar", P(cx, TH+1.95, tz), .07, 2.6, "#2b2d31", axis="x"))
     b.add("Slate", box("tower_roof", P(cx, TH+3.05, tz), [4.0, 1.55, 4.1], SL, cone=.82), box("roof_lip", P(cx, TH+2.33, tz), [4.1, .16, 4.2], "#434b5a"),
           box("roof_cap", P(cx, TH+3.95, tz), [.82, .36, .84], "#434b5a"))
@@ -832,8 +834,8 @@ def haunted_house():
     def mass(n, x0, x1, z0, z1, y1, cl):
         b.add("Lumber", grp(n, [box("block", P((x0+x1)/2, y1/2+.02, (z0+z1)/2), P(x1-x0, y1, z1-z0), WD), grp("openings", cl, mode="sub")]))
         b.add("Lumber", box(n+"_boards", P((x0+x1)/2, y1/2, (z0+z1)/2), P(.035, y1-.1, z1-z0+.04), WD2, repeat=lin(int((x1-x0)/.55), 1, 1, .55, 0, 0)) if False else
-              grp(n+"_boards", [box("f", P((x0+x1)/2-(x1-x0)/2+.3, y1/2+.02, (z0+z1)/2), P(.045, y1-.1, z1-z0+.05), WD2, repeat=lin(int((x1-x0-.3)/.6)+1, 1, 1, .6, 0, 0)),
-                                box("s", P((x0+x1)/2, y1/2+.02, z0+.3), P(x1-x0+.05, y1-.1, .045), WD2, repeat=lin(1, 1, int((z1-z0-.3)/.6)+1, 0, 0, .6)),
+              grp(n+"_boards", [box("f", P((x0+x1)/2, y1/2+.02, (z0+z1)/2), P(.045, y1-.1, z1-z0+.05), WD2, repeat=lin(int((x1-x0-.3)/.6)+1, 1, 1, .6, 0, 0)),
+                                box("s", P((x0+x1)/2, y1/2+.02, (z0+z1)/2), P(x1-x0+.05, y1-.1, .045), WD2, repeat=lin(1, 1, int((z1-z0-.3)/.6)+1, 0, 0, .6)),
                                 grp("keep", cl, mode="sub")]))
         for i, (x, z) in enumerate(((x0, z0), (x1, z0), (x0, z1), (x1, z1))):
             b.add("Lumber", box(f"{n}_corner{i}", P(x, y1/2+.02, z), P(.22, y1, .22), WD3))
@@ -858,7 +860,7 @@ def haunted_house():
                               at=P(cx+s*ex/2, (ry+ey)/2, (z0+z1)/2+.1), rotate=[0, 0, r4(-s*ang)]))
             b.add("Lumber_trim", box(f"{n}_barge{int(s > 0)}", P(cx+s*ex/2, (ry+ey)/2-.12, z1+.36), P(sl+.1, .24, .14), TRIM, rotate=[0, 0, r4(-s*ang)]))
         b.add("Iron", box(n+"_ridge", P(cx, ry+.10, (z0+z1)/2+.1), P(.14, .14, z1-z0+.6), IRON),
-              box(n+"_spikes", P(cx, ry+.42, z0+.1), [.09, .62, .09], IRON, cone=.7, repeat=lin(1, 1, int((z1-z0)/.55)+1, 0, 0, .55)),
+              box(n+"_spikes", P(cx, ry+.42, (z0+z1)/2+.1), [.09, .62, .09], IRON, cone=.7, repeat=lin(1, 1, int((z1-z0)/.55)+1, 0, 0, .55)),
               grp(n+"_finial", [cyl("rod", [0, .55, 0], .07, 1.1, IRON), ball("orb", [0, .5, 0], .26, IRON), box("tip", [0, 1.22, 0], [.2, .4, .2], IRON, cone=.95)], at=P(cx, ry, z1+.36)))
     gable("lg", LX0, LX1, ZB, LZ1, 6.6, 2.9)
     gable("rg", RX0, RX1, ZB, RZ1, 6.2, 2.6)
@@ -867,12 +869,12 @@ def haunted_house():
     tcx, tcz = -.1, .35
     b.add("Lumber_trim", box("tower_cornice", P(tcx, 9.65, tcz), [4.15, .28, 4.45], TRIM), box("tower_band", P(tcx, 6.75, tcz), [3.85, .22, 4.15], TRIM))
     b.add("Slate", grp("mansard", [box("body", [0, 11.55, 0], [4.0, 3.6, 4.3], RF, cone=.56),
-                                   grp("courses", [box("c", [0, 0, 0], [6, .05, 6], RF2, repeat=lin(1, 7, 1, 0, .48, 0))], at=[0, 10.1, 0], mode="seam", blend=.03)], at=P(tcx, 0, tcz)))
+                                   grp("courses", [box("c", [0, 0, 0], [6, .05, 6], RF2, repeat=lin(1, 7, 1, 0, .48, 0))], at=[0, 11.54, 0], mode="seam", blend=.03)], at=P(tcx, 0, tcz)))
     b.add("Iron", grp("cresting", [box("rail", [0, 13.42, 0], [1.9, .14, 2.0], IRON), box("hole", [0, 13.42, 0], [1.6, .5, 1.7], IRON, mode="sub")], at=P(tcx, 0, tcz)),
-          grp("crest_front", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(5, 1, 1, .43, 0, 0))], at=P(tcx-.86, 13.75, tcz+.93)),
-          grp("crest_back", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(5, 1, 1, .43, 0, 0))], at=P(tcx-.86, 13.75, tcz-.93)),
-          grp("crest_sides", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(1, 1, 3, 0, 0, .46))], at=P(tcx-.86, 13.75, tcz-.46)),
-          grp("crest_sides2", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(1, 1, 3, 0, 0, .46))], at=P(tcx+.86, 13.75, tcz-.46)),
+          grp("crest_front", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(5, 1, 1, .43, 0, 0))], at=P(tcx, 13.75, tcz+.93)),
+          grp("crest_back", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(5, 1, 1, .43, 0, 0))], at=P(tcx, 13.75, tcz-.93)),
+          grp("crest_sides", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(1, 1, 3, 0, 0, .46))], at=P(tcx-.86, 13.75, tcz)),
+          grp("crest_sides2", [box("p", [0, 0, 0], [.09, .72, .09], IRON, cone=.6, repeat=lin(1, 1, 3, 0, 0, .46))], at=P(tcx+.86, 13.75, tcz)),
           grp("spire", [cyl("rod", [0, .7, 0], .09, 1.5, IRON), ball("orb", [0, .6, 0], .36, IRON), box("tip", [0, 1.7, 0], [.3, .6, .3], IRON, cone=.95)], at=P(tcx-.86, 13.6, tcz+.93), mirror=None),
           grp("spire2", [cyl("rod", [0, .7, 0], .09, 1.5, IRON), ball("orb", [0, .6, 0], .36, IRON), box("tip", [0, 1.7, 0], [.3, .6, .3], IRON, cone=.95)], at=P(tcx+.86, 13.6, tcz+.93)))
     # round-topped dormer window on the mansard
@@ -911,7 +913,7 @@ def haunted_house():
     # ---- porch across the front: deck, posts, slate lean-to roof, railing, steps, door
     PZ = 3.7
     b.add("Lumber_deck", box("deck", P(-2.3, FL-.1, 2.3), [8.2, .2, 2.9], WD2), box("skirt", P(-2.3, (FL-.2)/2, 2.3), [8.0, FL-.2, 2.6], WD3),
-          box("skirt_slats", P(-6.0, (FL-.2)/2, 3.62), [.09, FL-.24, .08], "#3b352f", repeat=lin(17, 1, 1, .47, 0, 0)))
+          box("skirt_slats", P(-2.3, (FL-.2)/2, 3.62), [.09, FL-.24, .08], "#3b352f", repeat=lin(17, 1, 1, .47, 0, 0)))
     for i, x in enumerate((-6.25, -4.6, -2.9, -1.35, .9, 1.65)):
         b.add("Lumber_trim", grp(f"post{i}", [box("shaft", [0, FL+1.25, 0], [.17, 2.5, .17], TRIM), box("foot", [0, FL+.2, 0], [.27, .4, .27], TRIM), box("cap", [0, FL+2.32, 0], [.28, .2, .28], TRIM),
                                              box("brace", [.24, FL+2.18, 0], [.5, .09, .07], TRIM, rotate=[0, 0, 38]), box("brace2", [-.24, FL+2.18, 0], [.5, .09, .07], TRIM, rotate=[0, 0, -38])], at=P(x, 0, PZ-.15)))
@@ -923,8 +925,8 @@ def haunted_house():
     for x0, x1 in ((-6.25, -2.9), (.9, 1.65)):
         w = x1-x0; n = max(2, int(w/.32))
         b.add("Lumber_trim", box(f"rail{round(x0*10)}", P((x0+x1)/2, FL+.82, PZ-.15), P(w, .09, .1), TRIM),
-              box(f"bal{round(x0*10)}", P(x0+w/n, FL+.42, PZ-.15), [.07, .82, .07], TRIM, repeat=lin(n-1, 1, 1, w/n, 0, 0)))
-    b.add("Lumber_trim", box("rail_end", P(-6.25, FL+.82, 2.75), [.1, .09, 1.5], TRIM), box("bal_end", P(-6.25, FL+.42, 2.2), [.07, .82, .07], TRIM, repeat=lin(1, 1, 4, 0, 0, .34)))
+              box(f"bal{round(x0*10)}", P((x0+x1)/2, FL+.42, PZ-.15), [.07, .82, .07], TRIM, repeat=lin(n-1, 1, 1, w/n, 0, 0)))
+    b.add("Lumber_trim", box("rail_end", P(-6.25, FL+.82, 2.75), [.1, .09, 1.5], TRIM), box("bal_end", P(-6.25, FL+.42, 2.75), [.07, .82, .07], TRIM, repeat=lin(1, 1, 4, 0, 0, .34)))
     for i in range(4):
         h = FL*(4-i)/4
         b.add("Stone_steps", box(f"step{i}", P(-.9, h/2, PZ+.1+.34*i), P(2.3+.12*i, h, .38), "#7d7a73" if i % 2 else "#8d8a82"))
@@ -932,7 +934,7 @@ def haunted_house():
     dx = tcx-.8
     tcuts.append(grp("doorway", [box("h", P(dx, FL+1.0, 2.3), [1.25, 2.0, .5], "#1e2025"), cyl("a", P(dx, FL+2.0, 2.3), .625, .5, "#1e2025", axis="z")]))
     b.add("Wood_door", grp("leaf", [box("slab", [dx, FL+1.0, 2.15], [1.2, 1.98, .1], "#4a352a"), cyl("top", [dx, FL+1.98, 2.15], .6, .1, "#4a352a", axis="z"),
-                                    box("planks", [dx-.3, FL+1.3, 2.21], [.03, 2.6, .05], "#2e2019", mode="sub", repeat=lin(3, 1, 1, .3, 0, 0))]),
+                                    box("planks", [dx, FL+1.3, 2.21], [.03, 2.6, .05], "#2e2019", mode="sub", repeat=lin(3, 1, 1, .3, 0, 0))]),
           ball("knob", P(dx+.4, FL+1.0, 2.23), .11, "#b08d46"), box("strap", P(dx-.3, FL+1.55, 2.215), [.62, .09, .03], IRON), box("strap2", P(dx-.3, FL+.5, 2.215), [.62, .09, .03], IRON))
     b.add("Lumber_trim", grp("door_surround", [box("lo", [0, 1.0, 0], [1.55, 2.0, .16], TRIM), cyl("hi", [0, 2.0, 0], .775, .16, TRIM, axis="z"),
                                                grp("in", [box("lo", [0, .9, 0], [1.25, 2.2, .6], TRIM), cyl("hi", [0, 2.0, 0], .625, .6, TRIM, axis="z")], mode="sub")], at=P(dx, FL, 2.33)))
