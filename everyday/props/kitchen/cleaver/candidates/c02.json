@@ -1,0 +1,480 @@
+{
+ "about": "Butcher's cleaver: a broad blade with a curved belly, a bright ground edge, a rounded tip corner and hanging hole, a bolster, a full tang between two shaped wooden scales held by three brass rivets.",
+ "tags": {
+  "schema": 1,
+  "is": "cleaver",
+  "aka": [
+   "meat cleaver",
+   "chopper",
+   "butcher's knife"
+  ],
+  "mount": "held",
+  "setting": [
+   "kitchen"
+  ],
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Wood": {
+    "material": "wood"
+   },
+   "Brass": {
+    "material": "brass"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.28,
+   "metallic": 0.85,
+   "shapes": [
+    {
+     "name": "blade",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        -0.105,
+        0.056,
+        0
+       ],
+       "size": [
+        0.19,
+        0.106,
+        0.0068
+       ],
+       "color": "#c4cbd2",
+       "round": 0.02,
+       "blend": 0
+      },
+      {
+       "name": "belly",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "arc",
+         "brush": "cylinder",
+         "at": [
+          -0.1,
+          0.32,
+          0
+         ],
+         "size": [
+          0.64,
+          0.1,
+          0.64
+         ],
+         "color": "#c4cbd2",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      },
+      {
+       "name": "tip_cut",
+       "brush": "cube",
+       "at": [
+        -0.2,
+        0.114,
+        0
+       ],
+       "size": [
+        0.04,
+        0.04,
+        0.05
+       ],
+       "color": "#c4cbd2",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      },
+      {
+       "name": "tip_round",
+       "brush": "cylinder",
+       "at": [
+        -0.184,
+        0.093,
+        0
+       ],
+       "size": [
+        0.032,
+        0.0068,
+        0.032
+       ],
+       "color": "#c4cbd2",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "choil",
+       "brush": "cube",
+       "at": [
+        -0.008,
+        0.012,
+        0
+       ],
+       "size": [
+        0.02,
+        0.03,
+        0.05
+       ],
+       "color": "#c4cbd2",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        -0.176,
+        0.085,
+        0
+       ],
+       "size": [
+        0.019,
+        0.05,
+        0.019
+       ],
+       "color": "#aab2ba",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "edge",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "arc",
+       "brush": "cylinder",
+       "at": [
+        -0.1,
+        0.3195,
+        0
+       ],
+       "size": [
+        0.6392,
+        0.0072,
+        0.6392
+       ],
+       "color": "#eef3f7",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        -0.1,
+        0.342,
+        0
+       ],
+       "size": [
+        0.647,
+        0.03,
+        0.647
+       ],
+       "color": "#eef3f7",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "crop",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "k",
+         "brush": "cube",
+         "at": [
+          -0.105,
+          0.02,
+          0
+         ],
+         "size": [
+          0.172,
+          0.05,
+          0.02
+         ],
+         "color": "#eef3f7",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bolster",
+     "brush": "cube",
+     "at": [
+      -0.004,
+      0.078,
+      0
+     ],
+     "size": [
+      0.022,
+      0.038,
+      0.016
+     ],
+     "color": "#aab2ba",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "tang",
+     "brush": "cube",
+     "at": [
+      0.062,
+      0.078,
+      0
+     ],
+     "size": [
+      0.125,
+      0.024,
+      0.0075
+     ],
+     "color": "#aab2ba",
+     "round": 0.1,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "left",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "grip",
+       "brush": "cube",
+       "at": [
+        0.058,
+        0.078,
+        0.0083
+       ],
+       "size": [
+        0.108,
+        0.033,
+        0.01
+       ],
+       "color": "#7a4524",
+       "round": 0.35,
+       "blend": 0
+      },
+      {
+       "name": "butt",
+       "brush": "sphere",
+       "at": [
+        0.112,
+        0.072,
+        0.0083
+       ],
+       "size": [
+        0.04,
+        0.045,
+        0.0105
+       ],
+       "color": "#7a4524",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "finger",
+       "brush": "sphere",
+       "at": [
+        0.02,
+        0.068,
+        0.0083
+       ],
+       "size": [
+        0.022,
+        0.024,
+        0.0095
+       ],
+       "color": "#7a4524",
+       "round": 0,
+       "blend": 0.008
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "grip",
+       "brush": "cube",
+       "at": [
+        0.058,
+        0.078,
+        -0.0083
+       ],
+       "size": [
+        0.108,
+        0.033,
+        0.01
+       ],
+       "color": "#7a4524",
+       "round": 0.35,
+       "blend": 0
+      },
+      {
+       "name": "butt",
+       "brush": "sphere",
+       "at": [
+        0.112,
+        0.072,
+        -0.0083
+       ],
+       "size": [
+        0.04,
+        0.045,
+        0.0105
+       ],
+       "color": "#7a4524",
+       "round": 0,
+       "blend": 0.012
+      },
+      {
+       "name": "finger",
+       "brush": "sphere",
+       "at": [
+        0.02,
+        0.068,
+        -0.0083
+       ],
+       "size": [
+        0.022,
+        0.024,
+        0.0095
+       ],
+       "color": "#7a4524",
+       "round": 0,
+       "blend": 0.008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.3,
+   "metallic": 0.85,
+   "shapes": [
+    {
+     "name": "rivet0",
+     "brush": "cylinder",
+     "at": [
+      0.03,
+      0.078,
+      0
+     ],
+     "size": [
+      0.011,
+      0.029,
+      0.011
+     ],
+     "color": "#e2b95c",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "rivet1",
+     "brush": "cylinder",
+     "at": [
+      0.068,
+      0.078,
+      0
+     ],
+     "size": [
+      0.011,
+      0.029,
+      0.011
+     ],
+     "color": "#e2b95c",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "rivet2",
+     "brush": "cylinder",
+     "at": [
+      0.11,
+      0.074,
+      0
+     ],
+     "size": [
+      0.011,
+      0.029,
+      0.011
+     ],
+     "color": "#e2b95c",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

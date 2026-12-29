@@ -1,0 +1,255 @@
+{
+ "about": "Mass: a long brass shoehorn lying flat: one smooth curved scoop with a round tip, narrowing evenly into a flat rounded handle with a hanging hole.",
+ "tags": {
+  "schema": 1,
+  "is": "shoe_horn",
+  "aka": [
+   "shoehorn",
+   "shoe spoon"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Brass": {
+    "material": "brass",
+    "finish": [
+     "polished"
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Brass",
+   "roughness": 0.22,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "fit",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "blade",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          -0.06,
+          0.3,
+          0
+         ],
+         "size": [
+          0.6,
+          1.9,
+          0.6
+         ],
+         "color": "#c6a14e",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "inner",
+         "brush": "sphere",
+         "at": [
+          -0.355,
+          0.345,
+          0
+         ],
+         "size": [
+          1.2,
+          0.61,
+          0.45
+         ],
+         "color": "#d9bb6c",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "under",
+         "brush": "cube",
+         "at": [
+          -0.39628066136164497,
+          -0.3793223899510728,
+          0
+         ],
+         "size": [
+          3.4,
+          1.0,
+          1
+         ],
+         "color": "#d9bb6c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect",
+         "rotate": [
+          0,
+          0,
+          -6.462985770321914
+         ]
+        },
+        {
+         "name": "outline",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "round",
+           "brush": "cylinder",
+           "at": [
+            -0.745,
+            0.1,
+            0
+           ],
+           "size": [
+            0.47,
+            0.5,
+            0.47
+           ],
+           "color": "#d9bb6c",
+           "round": 0,
+           "blend": 0
+          },
+          {
+           "name": "taper",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "mid",
+             "brush": "cube",
+             "at": [
+              -0.20249999999999999,
+              0.1,
+              0
+             ],
+             "size": [
+              1.085,
+              0.5,
+              0.47
+             ],
+             "color": "#d9bb6c",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "cuts",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "mirror": "z",
+             "mode": "sub",
+             "children": [
+              {
+               "name": "c",
+               "brush": "cube",
+               "at": [
+                -0.1826645123735058,
+                0.1,
+                0.46234346121204584
+               ],
+               "size": [
+                1.7,
+                0.7,
+                0.6
+               ],
+               "color": "#d9bb6c",
+               "round": 0,
+               "blend": 0,
+               "rotate": [
+                0,
+                7.63,
+                0
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0.56,
+        0.0225,
+        0
+       ],
+       "size": [
+        0.6,
+        0.045,
+        0.19
+       ],
+       "color": "#c6a14e",
+       "round": 0.2,
+       "blend": 0.015
+      },
+      {
+       "name": "palm",
+       "brush": "cylinder",
+       "at": [
+        0.91,
+        0.0225,
+        0
+       ],
+       "size": [
+        0.29,
+        0.045,
+        0.29
+       ],
+       "color": "#c6a14e",
+       "round": 0.3,
+       "blend": 0.05
+      },
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        0.93,
+        0.02,
+        0
+       ],
+       "size": [
+        0.124,
+        0.3,
+        0.124
+       ],
+       "color": "#8f7134",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

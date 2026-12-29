@@ -1,0 +1,473 @@
+{
+ "about": "Brushed metal flip-top lighter standing open: rounded case, the hollow lid swung back on its knuckle hinge, a pierced wind guard with the wick in it, a toothed spark wheel on its axle above the flint tube. No flame: a socket on the wick.",
+ "tags": {
+  "schema": 1,
+  "is": "lighter",
+  "aka": [
+   "cigarette lighter",
+   "pocket lighter",
+   "flip lighter"
+  ],
+  "mount": "surface",
+  "setting": [
+   "home"
+  ],
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Lid": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Wick": {
+    "material": "cotton"
+   }
+  },
+  "parts": {
+   "lid": {
+    "layers": [
+     "Lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.019,
+     0.0388,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "sockets": {
+   "flame": {
+    "for": "fire",
+    "at": [
+     -0.0014,
+     0.063,
+     0
+    ],
+    "size": 0.006
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0195,
+      0
+     ],
+     "size": [
+      0.038,
+      0.039,
+      0.0135
+     ],
+     "color": "#c6cbd0",
+     "round": 0.22,
+     "blend": 0
+    },
+    {
+     "name": "lip",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0387,
+      0
+     ],
+     "size": [
+      0.0345,
+      0.0014,
+      0.011
+     ],
+     "color": "#dde1e5",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "hinge_barrel",
+     "brush": "cube",
+     "at": [
+      -0.0192,
+      0.037,
+      0
+     ],
+     "size": [
+      0.0028,
+      0.011,
+      0.006
+     ],
+     "color": "#8e949b",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "guard",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "shell",
+       "brush": "cube",
+       "at": [
+        -0.0022,
+        0.048,
+        0
+       ],
+       "size": [
+        0.023,
+        0.019,
+        0.0108
+       ],
+       "color": "#dde1e5",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "cavity",
+       "brush": "cube",
+       "at": [
+        -0.0022,
+        0.055,
+        0
+       ],
+       "size": [
+        0.0196,
+        0.02,
+        0.0076
+       ],
+       "color": "#3b3f44",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "hole",
+       "at": [
+        -0.0022,
+        0.048,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         2,
+         1
+        ],
+        "steps": [
+         0.0068,
+         0.0068,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.0038,
+          0.03,
+          0.0038
+         ],
+         "color": "#3b3f44",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "post",
+     "brush": "cube",
+     "at": [
+      0.0118,
+      0.044,
+      0
+     ],
+     "size": [
+      0.0045,
+      0.012,
+      0.0085
+     ],
+     "color": "#8e949b",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "wheel",
+     "at": [
+      0.0122,
+      0.0515,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0112,
+        0.0062,
+        0.0112
+       ],
+       "color": "#3b3f44",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "tooth",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0012,
+        0.0022,
+        0.0064
+       ],
+       "color": "#8e949b",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "radial": 14,
+        "radius": 0.0056,
+        "axis": "z"
+       }
+      },
+      {
+       "name": "axle",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0034,
+        0.0096,
+        0.0034
+       ],
+       "color": "#dde1e5",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "flint_tube",
+     "brush": "cylinder",
+     "at": [
+      0.0128,
+      0.0405,
+      0
+     ],
+     "size": [
+      0.0056,
+      0.006,
+      0.0056
+     ],
+     "color": "#b8933e",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "rivet",
+     "brush": "cylinder",
+     "at": [
+      -0.0155,
+      0.0412,
+      0
+     ],
+     "size": [
+      0.0052,
+      0.009,
+      0.0052
+     ],
+     "color": "#8e949b",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Lid",
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "lid",
+     "at": [
+      -0.019,
+      0.0388,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      112
+     ],
+     "children": [
+      {
+       "name": "lid_body",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "shell",
+         "brush": "cube",
+         "at": [
+          0.019,
+          0.0105,
+          0
+         ],
+         "size": [
+          0.038,
+          0.021,
+          0.0135
+         ],
+         "color": "#c6cbd0",
+         "round": 0.25,
+         "blend": 0
+        },
+        {
+         "name": "inside",
+         "brush": "cube",
+         "at": [
+          0.019,
+          0.0015,
+          0
+         ],
+         "size": [
+          0.0346,
+          0.032,
+          0.0104
+         ],
+         "color": "#3b3f44",
+         "round": 0.1,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "knuckle",
+     "brush": "cylinder",
+     "at": [
+      -0.0196,
+      0.0392,
+      0
+     ],
+     "size": [
+      0.0054,
+      0.009,
+      0.0054
+     ],
+     "color": "#8e949b",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "cam",
+     "brush": "cube",
+     "at": [
+      -0.0165,
+      0.0412,
+      0
+     ],
+     "size": [
+      0.007,
+      0.0028,
+      0.004
+     ],
+     "color": "#8e949b",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wick",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wick",
+     "brush": "cylinder",
+     "from": [
+      -0.0022,
+      0.044,
+      0.0
+     ],
+     "to": [
+      -0.0014,
+      0.0615,
+      0.0
+     ],
+     "radius": 0.00165,
+     "color": "#e9dcc0",
+     "blend": 0,
+     "round": 0.6
+    },
+    {
+     "name": "char",
+     "brush": "sphere",
+     "at": [
+      -0.0014,
+      0.0615,
+      0
+     ],
+     "size": [
+      0.0036,
+      0.0036,
+      0.0036
+     ],
+     "color": "#5a4a3c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "about": "Pink paddle hairbrush lying bristles up: an oval head with a raised lip, a dark rubber cushion, rows of bristles with white balls on the tips, a waisted handle with a hanging hole.",
+ "tags": {
+  "schema": 1,
+  "is": "hairbrush",
+  "aka": [
+   "hair brush",
+   "brush"
+  ],
+  "mount": "surface",
+  "setting": [
+   "home",
+   "bath"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Plastic_bristles": {
+    "material": "plastic"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.012,
+        -0.052
+       ],
+       "size": [
+        0.09,
+        0.024,
+        0.122
+       ],
+       "color": "#e8589a",
+       "round": 0.75,
+       "blend": 0
+      },
+      {
+       "name": "throat",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0.01
+       ],
+       "size": [
+        0.04,
+        0.02,
+        0.06
+       ],
+       "color": "#e8589a",
+       "round": 0,
+       "blend": 0.022
+      },
+      {
+       "name": "neck",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0.04
+       ],
+       "size": [
+        0.024,
+        0.018,
+        0.075
+       ],
+       "color": "#e8589a",
+       "round": 0,
+       "blend": 0.016
+      },
+      {
+       "name": "grip",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0.092
+       ],
+       "size": [
+        0.038,
+        0.022,
+        0.086
+       ],
+       "color": "#e8589a",
+       "round": 0,
+       "blend": 0.022
+      }
+     ]
+    },
+    {
+     "name": "hang_hole",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.012,
+      0.114
+     ],
+     "size": [
+      0.013,
+      0.08,
+      0.013
+     ],
+     "color": "#c93f80",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0.024,
+      -0.052
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.076,
+        0.006,
+        0.106
+       ],
+       "color": "#c93f80",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.068,
+        0.02,
+        0.098
+       ],
+       "color": "#c93f80",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pad",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.0255,
+      -0.052
+     ],
+     "size": [
+      0.07,
+      0.011,
+      0.1
+     ],
+     "color": "#4a3f4c",
+     "round": 0.8,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_bristles",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "field",
+     "at": [
+      0,
+      0,
+      -0.052
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "a",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "pins",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "linear": [
+           6,
+           1,
+           9
+          ],
+          "steps": [
+           0.0112,
+           0,
+           0.0108
+          ]
+         },
+         "children": [
+          {
+           "name": "pin",
+           "brush": "cylinder",
+           "from": [
+            0.0,
+            0.027,
+            0.0
+           ],
+           "to": [
+            0.0,
+            0.047,
+            0.0
+           ],
+           "radius": 0.0023,
+           "color": "#5b5560",
+           "blend": 0,
+           "round": 0
+          },
+          {
+           "name": "tip",
+           "brush": "sphere",
+           "at": [
+            0,
+            0.0475,
+            0
+           ],
+           "size": [
+            0.0066,
+            0.0066,
+            0.0066
+           ],
+           "color": "#fbf7f2",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "clip",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "e",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.04,
+          0
+         ],
+         "size": [
+          0.064,
+          0.06,
+          0.093
+         ],
+         "color": "#fbf7f2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

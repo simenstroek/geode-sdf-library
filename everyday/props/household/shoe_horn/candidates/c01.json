@@ -1,0 +1,217 @@
+{
+ "about": "Mass: a long brass shoehorn lying flat: a thin curved trough with a round tip, narrowing through a neck to a flat handle with a hanging eye.",
+ "tags": {
+  "schema": 1,
+  "is": "shoe_horn",
+  "aka": [
+   "shoehorn",
+   "shoe spoon"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Brass": {
+    "material": "brass",
+    "finish": [
+     "polished"
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Brass",
+   "roughness": 0.25,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "scoop",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        -0.02,
+        0.03,
+        0
+       ],
+       "size": [
+        0.06,
+        0.16,
+        0.06
+       ],
+       "color": "#c6a14e",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        -0.02,
+        0.0306,
+        0
+       ],
+       "size": [
+        0.0528,
+        0.2,
+        0.0528
+       ],
+       "color": "#d9bb6c",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      },
+      {
+       "name": "under",
+       "brush": "cube",
+       "at": [
+        -0.02,
+        0.0058,
+        0
+       ],
+       "size": [
+        0.2,
+        0.0116,
+        0.08
+       ],
+       "color": "#c6a14e",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "outline",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "o",
+         "points": [
+          [
+           -0.064,
+           0.008,
+           0,
+           0.023
+          ],
+          [
+           -0.02,
+           0.008,
+           0,
+           0.0165
+          ],
+          [
+           0.038,
+           0.008,
+           0,
+           0.01
+          ]
+         ],
+         "color": "#c6a14e",
+         "blend": 0,
+         "curvature": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0.06,
+        0.0024,
+        0
+       ],
+       "size": [
+        0.08,
+        0.0048,
+        0.04
+       ],
+       "color": "#c6a14e",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "outline",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "h",
+         "points": [
+          [
+           0.032,
+           0.0024,
+           0,
+           0.01
+          ],
+          [
+           0.058,
+           0.0024,
+           0,
+           0.01
+          ],
+          [
+           0.082,
+           0.0024,
+           0,
+           0.0132
+          ]
+         ],
+         "color": "#c6a14e",
+         "blend": 0,
+         "curvature": 1
+        }
+       ]
+      },
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        0.083,
+        0.002,
+        0
+       ],
+       "size": [
+        0.012,
+        0.03,
+        0.012
+       ],
+       "color": "#8f7134",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
