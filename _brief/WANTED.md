@@ -6,6 +6,8 @@ new ones; they show up there with its next build. None of them exists in the lib
 **All of this file is taken: the culture machine, 29 Dec 2026 (user: "do all of them"), and after it sheets 13 to 18 of `_brief/EVERYDAY_SHEETS.md`.
 What is still open: every `type.json` in `everyday`, `food` and `vehicles` without an `asset.sdf` beside it, or with a `redo` line.**
 
+Not being made: `flamethrower`, `gunpowder`, `katana`, `shuriken`. Gemini declines a picture of them, so they keep their quick version and `redo` line until there is one.
+
 - Build them as `_brief/EVERYDAY.md` and `_brief/REDO.md` say: real size, plain default, no writing, logos or brands, `is` = the name below, tags.
 - Add the type to `everyday/types.json`, `food/types.json` or `vehicles/types.json` first. Use references, and more than one candidate for a keeper.
 - The groups are only for batches. Within a group the order is free; the first four groups are the quickest to do.
