@@ -1,4 +1,14 @@
-# How a builder of the everyday redo works
+# How a builder of the everyday, food and vehicle pieces works
+
+**Newest rules (28 and 29 Dec 2026), they win over everything below:**
+- **Points: aim below 1,000, never above 2,000** (only whole buildings and large vehicles up to 4,000). `lib.py build` prints them: a shape is 1, every stretch of a spline 7, times all copies by `repeat` and `mirror`. Small food, tools and kitchen things need 20 to 300.
+- **Splines only for what bends and changes in thickness** (tail, horn, neck, limb, hose), 3 or 4 points each. Straight things are cylinders or cones, petals, leaves and tufts one stretched sphere or prism each, round things a `lathe`.
+- **Never build a texture out of shapes:** no fur, straw, knit, weave, crumbs, bark, stone pits. Model the clean form; show coats and weaves with a few flat shapes of another colour in the surface (`patches()` in `tools/animal_kit.py`), and at most a few large tufts where they break the outline.
+- Large `blend` and `intersect` only inside small groups.
+- Trees and bushes: only wood, leaves by a `leafy` socket ("Leaves" in `_brief/TAGS.md`, `tools/designs/trees01.py`).
+- A **new** type (no `asset.sdf` yet) has no old piece to compare with: write `candidates/c01.json`; `brief`, `aka` and `max_dim_m` stand in its `type.json`. `is` is the id for a thing (`rocking_horse`), for a person the word without `_figure` when `vocab.json` knows it.
+- Drinks, soups and the like: the dish is built, the liquid is a socket; copy the way of `food/props/food/juice` and `coffee_mug`.
+- `ANIMALS` are lifelike and stand or sit still; people are plain painted figurines like `everyday/props/people/*`.
 
 You remake SDF assets in this library. The present ones were made fast and are much weaker than the rest; the user wants each made again properly, **quality before number**. Your task message names your batch (`redoNN`), your types and hints for each.
 
@@ -23,7 +33,7 @@ True proportions and one strong outline first. Then real construction: how the t
 What was sent back so far, so do not repeat it:
 - soft and organic things built from perfect balls or pebbles, evenly spaced; pits like holes in cheese; cracks and creases like carved grooves; foil or cloth as jagged plates;
 - a cut (`mode: "sub"`) as the FIRST child of a group: it becomes a solid spike instead (the back of the remote control); look at all sides;
-- too heavy: aim for 150 shapes, stay under about 350 and 800 KB of .sdf even for a car or a building; never copy the whole body to colour a strip of it (limousine, mountain);
+- too heavy (see the points above); never copy the whole body to colour a strip of it (limousine, mountain);
 - blotches of colour on fruit: they look like rot or bruises; two calm tones at most;
 - parts that cut into each other or stick out where they should hug (a lid through its can, a mudguard ahead of its wheel);
 - shapes good from the front only: tapering tips must taper in thickness too; look at the three-quarter view;
@@ -33,6 +43,6 @@ What was sent back so far, so do not repeat it:
 ## Practical
 - Helpers: `tools/sdfkit.py`, `tools/animal_kit.py`, the finished `tools/designs/redo*.py` (may be read and imported), `sh25.py` to `sh33b.py` (props), `sh32.py`, `sh34.py` (buildings), `he16.py` (`fine`, `up` for thin curves). `ev_*.py` are the old scripts of these packs: helpers only, not the bar.
 - Splines are never thinner than radius 1 cm: design small things larger inside a group with `size`.
-- About 150 shapes (vehicles, buildings, figures 300) where they earn their place; build time under 40 s on a quiet PC.
+- Build time under 40 s on a quiet PC.
 - Work in two parts: design, build, look large from all sides in `img/cNN_color.png` and beside the picture with `tools/review.py`, fix, look again; then the next part. Check with `python tools/gates.py <dir>:cNN`. Look at the final version of every piece before you report.
 - Finish with one report of at most 20 short lines: candidate, shape count, what is still weak.

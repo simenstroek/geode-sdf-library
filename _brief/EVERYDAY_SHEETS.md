@@ -252,7 +252,7 @@ Row 7: Egg carton; Picnic basket; Oven mitt; Wedding cake; Paper cup with lid; W
 Row 8: Ceiling fan; Standing fan; Radiator; Fireplace; Sewing machine; Clothes iron; Ironing board; Laundry basket.
 ```
 
-No types yet: make them after the redo, in this order of cells.
+Types by row: sofa, double_bed, bunk_bed, desk, bookshelf, wardrobe, chest_of_drawers, nightstand / armchair, rocking_chair, office_chair, bar_stool, dining_table, coffee_table, standing_mirror, rug / step_stool, kitchen_cabinet, kitchen_sink, bathroom_sink, coat_rack, shoe_rack, filing_cabinet, safe / frying_pan, cooking_pot, kettle, teapot, plate, mixing_bowl, drinking_glass, glass_jar / fork, spoon, table_knife, cutting_board, rolling_pin, whisk, grater, can_opener / waffle_iron, food_processor, water_cooler, barbecue, measuring_cup, pepper_mill, colander, ladle / egg_carton, picnic_basket, oven_mitt, wedding_cake, paper_cup, water_bottle, fruit_bowl, cookie_jar / ceiling_fan, standing_fan, radiator, fireplace, sewing_machine, clothes_iron, ironing_board, laundry_basket
 
 ## 14. everyday_house_office_tools_7.jpeg
 
@@ -271,7 +271,7 @@ Row 7: Wheelbarrow; Watering can; Garden hose; Hand trowel; Garden shears; Tape 
 Row 8: Blowtorch; Hard hat; Traffic cone; Fire extinguisher; Smoke alarm; Shopping bag; Trash bag; Clothesline with clothes.
 ```
 
-No types yet: make them after the redo, in this order of cells.
+Types by row: toilet_paper, plunger, dustpan, bucket, bathroom_scale, shampoo_bottle, toothpaste, comb / nail_clippers, tweezers, bath_mat, rubber_duck, hot_water_bottle, first_aid_kit, pill_bottle, syringe / wall_clock, key, padlock, doorknob, doorbell, light_bulb, extension_cord, candle / scissors, pen, fountain_pen, notebook, pencil_sharpener, binder, calendar, rubber_stamp / whiteboard, corkboard, magnifying_glass, calculator, book, book_stack, envelope, diploma / hammer, nail, pliers, drill, axe, shovel, rake, ladder / wheelbarrow, watering_can, garden_hose, trowel, garden_shears, tape_measure, paint_palette, sandpaper / blow_torch, hard_hat, traffic_cone, fire_extinguisher, smoke_alarm, shopping_bag, trash_bag, clothesline
 
 ## 15. everyday_sport_play_tech_8.jpeg
 
@@ -290,7 +290,7 @@ Row 7: Radio; Record player; Video game controller; Arcade machine; Old telephon
 Row 8: Desktop computer; Video camera; Satellite dish; Walkie talkie; Binoculars; Compass; Magnet; Robot vacuum cleaner.
 ```
 
-No types yet: make them after the redo, in this order of cells.
+Types by row: tennis_racket, tennis_ball, bowling_ball, bowling_pin, boxing_gloves, baseball_glove, football_helmet, bicycle_helmet / hockey_stick, ice_skate, skis, snorkel, swim_fins, life_jacket, basketball_hoop, barbell / dumbbell, treadmill, punching_bag, jump_rope, hula_hoop, pool_table, ping_pong_table, trophy / rocking_horse, building_blocks, spinning_top, toy_car, stuffed_bunny, chess_board, dice, playing_cards / balloon, balloon_bunch, party_hat, pinata, piggy_bank, bubble_wand, water_balloon, snow_globe / acoustic_guitar, drum, flute, harp, bagpipes, french_horn, triangle, maracas / radio, record_player, game_controller, arcade_machine, telephone, tablet, keyboard, computer_mouse / computer, video_camera, satellite_dish, walkie_talkie, binoculars, compass, magnet, robot_vacuum
 
 ## 16. everyday_food_9.jpeg
 
@@ -309,7 +309,7 @@ Row 7: Papaya; Pomegranate; Apricot; Star fruit; Dragon fruit; Dates; Cashews; H
 Row 8: Cotton candy; Candy cane; Gingerbread man; Easter egg; Macarons; Eclair; Flan; Tiramisu.
 ```
 
-No types yet: make them after the redo, in this order of cells.
+Types by row: bread, baguette, cheese_slice, cheese_wheel, butter, milk_glass, water_glass, tea / hot_chocolate, olive_oil, maple_syrup, peanut_butter, mayonnaise, soy_sauce, sugar_bowl, salt_pile / taco, quesadilla, tamale, empanada, arepa, guacamole, enchiladas, churros / spring_rolls, dumplings, ramen, curry, falafel, hummus, kebab, paella / fried_chicken, fish_and_chips, mashed_potatoes, baked_potato, scrambled_eggs, boiled_egg, sausages, ham / artichoke, leek, beet, cabbage, brussels_sprouts, green_beans, sweet_potato, turnip / papaya, pomegranate, apricot, star_fruit, dragon_fruit, dates, cashews, hazelnuts / cotton_candy, candy_cane, gingerbread, easter_egg, macarons, eclair, flan, tiramisu
 
 ## 17. everyday_people_10.jpeg
 
@@ -328,7 +328,7 @@ Row 7: Boxer; Skier; Baker; Waiter; Butcher; Barber; Tailor; Carpenter.
 Row 8: Old man; Old woman; Bride; Groom; Student with books; Businesswoman; Janitor; Lifeguard.
 ```
 
-No types yet: make them after the redo, in this order of cells.
+Types by row: farmer_figure, chef_figure, firefighter_figure, nurse_figure, teacher_figure, mail_carrier_figure, builder_figure, mechanic_figure / painter_figure, scientist_figure, pilot_figure, sailor_figure, ship_captain_figure, soldier_figure, judge_figure, detective_figure / clown, pirate_figure, cowboy_figure, cowgirl_figure, ninja_figure, knight_figure, viking_figure, samurai_figure / prince_figure, queen_figure, emperor_figure, caveman_figure, pharaoh_figure, gladiator_figure, archer_figure, jester / superhero_figure, spy_figure, thief_figure, prisoner_figure, sheriff_figure, bodyguard_figure, explorer_figure, scuba_diver_figure / ballerina_figure, singer_figure, rock_musician_figure, magician_figure, acrobat_figure, cheerleader_figure, football_player_figure, surfer_figure / boxer_figure, skier_figure, baker_figure, waiter_figure, butcher_figure, barber_figure, tailor_figure, carpenter_figure / old_man_figure, old_woman_figure, bride_figure, groom_figure, student_figure, businesswoman_figure, janitor_figure, lifeguard_figure
 
 ## 18. everyday_animals_nature_places_11.jpeg
 
@@ -347,7 +347,7 @@ Row 7: Rowboat; Speedboat; Cruise ship; Canoe; Raft; Jet ski; Cement mixer truck
 Row 8: Golf cart; Tank toy; Camper van; Ferris wheel; Roller coaster; Church; Bridge; Solar panel.
 ```
 
-No types yet: make them after the redo, in this order of cells.
+Types by row: dog_husky, dog_collie, dog_beagle, dog_dachshund, kitten, puppy, armadillo, aardvark / baboon, chimpanzee, lemur, meerkat, mongoose, jaguar, cheetah, bison / toucan, vulture, puffin, pheasant, quail, cockatoo, woodpecker, condor / newt, chameleon, cobra, manatee, orca, swordfish, pufferfish, sea_urchin / praying_mantis, firefly, worm, snail_shell, pine_tree, apple_tree, banana_plant, bush / sunflower, lavender, ivy, fern, bonsai_tree, tree_stump, log, pine_cone / rowboat, speedboat, cruise_ship, canoe, raft, jet_ski, cement_truck, excavator / golf_cart, tank_toy, camper_van, ferris_wheel, roller_coaster, church, bridge, solar_panel
 
 ## 19. everyday_wanted_things_19.jpeg
 
@@ -380,5 +380,19 @@ Row 8: Robot dog; Pegasus; Phoenix bird; Yeti; Venus flytrap plant; Four-leaf cl
 ```
 
 Types by row: steam_locomotive, steamboat, houseboat, lifeboat, biplane, seaplane, hang_glider, food_truck / ice_cream_truck, tow_truck, ski_lift, wrecking_ball, ejection_seat, satellite, moon_rover, space_station / time_machine, fire_station, post_office, power_plant, pharmacy, barber_shop, jewelry_store, florist / pet_store, butcher, toy_store, car_wash, haunted_house, chateau, bouquet, flower_bed / corn_maze, wire_fence, sheep_fold, treehouse, outhouse, saloon_door, parking_meter, parking_lot / buoy, narwhal, electric_eel, frog_prince, sloth_hammock, snake_charmer_basket, angel_figure, shield_bearer / statue_queen, wax_statue, sphinx, beach_hut, lemonade_stand, bouncy_castle, water_slide, monster_truck / robot_dog, pegasus, phoenix, yeti, venus_flytrap, four_leaf_clover, griffin, observatory
+
+## 21. everyday_playtest_things_21.jpeg
+
+```text
+One square image, 2048 x 2048: a contact sheet of exactly 16 separate everyday objects in an even grid of 4 columns and 4 rows, plain flat dark grey background (#333333). Each object is whole, alone and centred in its own cell with clear space around it, about the same size as the others, seen from the front and slightly above at a three-quarter angle. Style, the same for all: high-quality realistic 3D product render, true proportions, real materials and believable construction, clean crisp shapes with clear large, medium and small detail, soft even studio light, no cast shadows on the background. No text, letters, numbers, labels, logos or brands anywhere, no grid lines, no people, no scenery. The objects, row by row from left to right:
+Row 1: Big gentle shaggy dog with pale fur and long chestnut hair in two loose braids, standing, friendly; Feather duster with a turned wooden handle and brown feathers; Flip-top metal pocket lighter with its lid open, unlit; Paper cement sack standing upright, sewn shut at the top, plain grey bands.
+Row 2: Filled burlap sandbag tied at the neck; Upright tamping rammer soil compactor with a flat shoe, black bellows, small engine and yellow handle frame; Jetpack with two silver tanks, red nose cones, flared nozzles, straps and two control grips; Handheld plumber's blow torch with a brass nozzle on a blue gas bottle, unlit.
+Row 3: Garden shovel with a wooden shaft and D-shaped grip, lying diagonally; Empty wooden chessboard with a moulded frame; Chess king in pale boxwood, classic tournament shape; Chess queen in pale boxwood.
+Row 4: Chess rook in pale boxwood; Chess bishop in pale boxwood; Chess knight with a carved horse head in pale boxwood; Chess pawn in pale boxwood.
+```
+
+Types by row: chimera, feather_duster, lighter, cement_bag / sandbag, tamping_rammer, jetpack, blow_torch / shovel, chess_board, chess_king_white, chess_queen_white / chess_rook_white, chess_bishop_white, chess_knight_white, chess_pawn_white
+
+The black chess pieces are the same shapes in dark wood.
 
 In sheets 10 to 18: the superhero (sheet 17, row 5) may keep the look of the picture, but with another emblem on the chest (user, 25 Dec 2026) and a plain shield without the rings and star; the playing cards (15) get shapes only, no letters.

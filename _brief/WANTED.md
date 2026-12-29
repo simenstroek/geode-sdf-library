@@ -3,6 +3,9 @@
 Written 26 Dec 2026 for whoever builds them; nobody has been given this list yet. Recipes in the Everything Game already ask for each of the
 new ones; they show up there with its next build. None of them exists in the library yet (checked against 13a0e351).
 
+**All of this file is taken: the culture machine, 29 Dec 2026 (user: "do all of them"), and after it sheets 13 to 18 of `_brief/EVERYDAY_SHEETS.md`.
+What is still open: every `type.json` in `everyday`, `food` and `vehicles` without an `asset.sdf` beside it, or with a `redo` line.**
+
 - Build them as `_brief/EVERYDAY.md` and `_brief/REDO.md` say: real size, plain default, no writing, logos or brands, `is` = the name below, tags.
 - Add the type to `everyday/types.json`, `food/types.json` or `vehicles/types.json` first. Use references, and more than one candidate for a keeper.
 - The groups are only for batches. Within a group the order is free; the first four groups are the quickest to do.
