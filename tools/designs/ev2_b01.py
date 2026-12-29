@@ -278,8 +278,9 @@ def beach_hut():
         kids = []
         m = 4; gh = rise/m
         for i in range(m):
-            w = 2*half*(1-(i+.5)/m)
-            kids.append(box(f"g{i}", P(0, top+gh*(i+.5), z), P(w-.02, gh-.012, .08), COLS[(i+sh) % len(COLS)]))
+            lo, hi = half*(1-i/m), max(.02, half*(1-(i+1)/m))
+            y0_, y1_ = top+gh*i, top+gh*(i+1)-.012
+            kids.append(poly(f"g{i}", [(-lo, y0_), (lo, y0_), (hi, y1_), (-hi, y1_)], z-.04, z+.04, COLS[(i+sh) % len(COLS)]))
         b.add("Lumber", grp(nm, kids))
     # ---- roof: striped planks running down both slopes
     ex, ey = HW+.28, top-.19     # eave
@@ -402,12 +403,14 @@ def car_wash():
         x = s*(HW-.25)
         for i, z in enumerate((ZF-.3, 0.2, ZB+.3)):
             b.add("Concrete", box(f"pier{int(s > 0)}{i}", P(x, (H-.9)/2+.2, z), P(.55, H-.9, .6), WH), box(f"pfoot{int(s > 0)}{i}", P(x, .40, z), P(.68, .46, .74), WH2))
-        b.add("Concrete", grp(f"side{int(s > 0)}", [box("low", P(x, .72, (ZF+ZB)/2), P(.24, 1.15, ZF-ZB-.8), WH), box("band", P(x, 1.32, (ZF+ZB)/2), P(.30, .10, ZF-ZB-.8), WH2)]))
-        for i, (z0, z1) in enumerate(((ZB+.55, -.1), (.5, ZF-.55))):
-            zc, d = (z0+z1)/2, z1-z0
-            b.add("Steel", grp(f"sframe{int(s > 0)}{i}", [box("o", P(x, 2.30, zc), P(.14, 1.95, d+.06), BLUE), box("i", P(x, 2.30, zc), P(.6, 1.78, d-.12), BLUE_D, mode="sub"),
-                                                         box("mull", P(x, 2.30, zc), [.10, 1.85, .07], BLUE)]))
-            b.add("Clear_glass", box(f"spane{int(s > 0)}{i}", P(x, 2.30, zc), P(.035, 1.86, d-.06), "#7fb0c6"))
+        # the back bay is glazed over a low wall, the front bay is open with a guard rail
+        z0, z1 = ZB+.55, -.1
+        zc, d = (z0+z1)/2, z1-z0
+        b.add("Concrete", grp(f"side{int(s > 0)}", [box("low", P(x, .72, zc), P(.24, 1.15, d+.3), WH), box("band", P(x, 1.32, zc), P(.30, .10, d+.3), WH2)]))
+        b.add("Steel", grp(f"sframe{int(s > 0)}", [box("o", P(x, 2.30, zc), P(.14, 1.95, d+.06), BLUE), box("i", P(x, 2.30, zc), P(.6, 1.78, d-.12), BLUE_D, mode="sub"),
+                                                  box("mull", P(x, 2.30, zc), [.10, 1.85, .07], BLUE)]),
+              rod(f"guard{int(s > 0)}", (x, .85, .4), (x, .85, ZF-.5), .06, YEL), rod(f"guard_post{int(s > 0)}", (x, .1, 1.5), (x, .85, 1.5), .06, YEL))
+        b.add("Clear_glass", box(f"spane{int(s > 0)}", P(x, 2.30, zc), P(.035, 1.86, d-.06), "#8cc4da"))
     # back and front portal headers
     b.add("Steel", box("head_f", P(0, H-1.05, ZF-.3), [2*HW-.9, .40, .24], BLUE), box("head_b", P(0, H-1.05, ZB+.3), [2*HW-.9, .40, .24], BLUE),
           grp("flaps", [box("flap", [0, 0, 0], [.42, .34, .07], "#2a6fae")], at=[0, H-1.38, ZF-.3], repeat=lin(11, 1, 1, .46, 0, 0)))
@@ -496,7 +499,7 @@ def florist():
                                           (1.18, ZF+.74, "#c4764c", .22, .40), (1.90, ZF+.62, "#e9eef2", .20, .34), (2.60, ZF+.72, "#c4764c", .24, .42), (3.40, ZF+.60, "#c4764c", .30, .56))):
         pot(b, f"sp{i}", x, .12, z, pc, r=r, h=h)
         if i == 0:
-            b.add("Leaf", grp("spikes", [ball(f"b{j}", P(.14*math.cos(j*1.05), .30+.05*(j % 2), .14*math.sin(j*1.05)), [.10, .72, .10], "#4f9440" if j % 2 else "#66a84c",
+            b.add("Leaf", grp("spikes", [ball(f"b{j}", P(.14*math.cos(j*1.05), .30+.05*(j % 2), .14*math.sin(j*1.05)), [.14, .64, .14], "#4f9440" if j % 2 else "#66a84c",
                                               rotate=P(26*math.sin(j*1.05), 0, -26*math.cos(j*1.05))) for j in range(6)], at=P(x, .12+h, z)))
         else:
             bunch(f"sb{i}", x, .12+h+.04, z, PET[(i*2+1) % len(PET)], r=r*.95)
@@ -703,8 +706,6 @@ def ferris_wheel():
         z = s*ZW
         b.add("Steel_wheel", hoop("rim_"+nm, z, R, .24, WHITE, .46), hoop("mid_"+nm, z, 7.6, .14, GREY, .26))
         b.add("Steel_wheel", grp("spokes_"+nm, [grp("one", [box("s", [R/2, 0, 0], [R, .32, .28], WHITE)], at=[0, CY, z], repeat=rad(N, 0, "z"))]))
-        b.add("Steel_wheel", grp("braces_"+nm, [grp("one", [box("s", [(R+7.6)/2, 0, 0], [R-7.6, .30, .28], GREY)], rotate=[0, 0, 10])], at=[0, CY, z]))
-        b.d["Steel_wheel"][-1]["children"][0]["children"][0]["repeat"] = rad(N, 0, "z")
         b.add("Steel_wheel", cyl("hubplate_"+nm, [0, CY, s*(ZW+.05)], 1.35, .35, WHITE, axis="z", round=.2), cyl("hubboss_"+nm, [0, CY, s*(ZW+.28)], .55, .3, GREY, axis="z", round=.3))
     b.add("Steel_wheel", cyl("axle", [0, CY, 0], .42, 2*ZW+1.6, GREY, axis="z"))
     cols = ["#d5483a", "#e8972e", "#f0c93c", "#3f86c4", "#5fae6a"]
@@ -945,7 +946,7 @@ def haunted_house():
     b.add("Lumber_deck", box("nailed1", P(3.8, 2.45, RZ1+.14), [1.5, .2, .07], "#7a5c40", rotate=[0, 0, 24]), box("nailed2", P(3.8, 2.15, RZ1+.17), [1.45, .2, .07], "#6d5138", rotate=[0, 0, -18]))
     for i, (x, z, y) in enumerate(((-5.2, -1.6, 9.9), (4.6, -2.2, 9.3))):
         b.add("Brick", box(f"chim{i}", P(x, y-1.6, z), [.66, 3.2, .66], "#6e4a42"), box(f"chimcap{i}", P(x, y+.05, z), [.86, .2, .86], "#54362f"), cyl(f"chimpot{i}", P(x, y+.35, z), .2, .5, "#3b2a26"))
-    for i, (x, z, s) in enumerate(((-6.6, 3.9, 1.0), (-5.5, 4.05, .7), (2.4, 3.3, 1.1), (3.6, 2.4, .8), (5.5, 2.3, 1.0), (1.0, 4.4, .6))):
+    for i, (x, z, s) in enumerate(((-6.6, 3.9, 1.0), (-5.5, 4.05, .7), (2.4, 2.0, 1.1), (3.6, 1.95, .8), (5.5, 1.9, 1.0), (1.0, 4.4, .6))):
         b.add("Leaf", grp(f"weed{i}", [ball("a", [0, .22*s, 0], P(.8*s, .5*s, .6*s), "#6d7a3c"), ball("b", [.34*s, .16*s, .08], P(.5*s, .34*s, .4*s), "#7f8a47"), ball("c", [-.3*s, .14*s, .1], P(.45*s, .3*s, .4*s), "#5b6832")], at=P(x, 0, z)))
     mats = {"Lumber": {"material": "lumber", "condition": ["weathered"]}, "Lumber_trim": {"material": "lumber", "condition": ["weathered"]}, "Lumber_deck": "lumber", "Slate": "slate", "Iron": "iron",
             "Clear_glass": "clear_glass", "Stone_steps": "stone", "Wood_door": "wood", "Brick": "brick", "Leaf": "leaf"}

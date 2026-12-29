@@ -21,10 +21,11 @@ def eyes(coat, centre, az, el, r, iris="#171210", pupil=None, sink=.45, mirror="
     e.append(B("glint", q+n*r*1.02+A([0, r*.36, 0]), r*.42, "#f6f6f0", **k))
     return e
 
+def solid(sh): return [({**x, "children": solid(x["children"])} if "children" in x else x) for x in sh if x["name"] != "spots"]
 def make(t, layers, aka, about, is_=None, k=1.0, head=None, parts=None, hollow=(), setting=("forest",), ground=False):
     """layers: [(name, material, shapes, roughness[, metallic])]; head: (at, size) in design units."""
     layers = [l for l in layers if l[2]]
-    lo, hi = zip(*[bounds(l[2]) for l in layers]); lo, hi = np.min(lo, 0), np.max(hi, 0)
+    lo, hi = zip(*[bounds(solid(l[2])) for l in layers]); lo, hi = np.min(lo, 0), np.max(hi, 0)
     off = A([-(lo[0]+hi[0])/2, -lo[1] if ground else 0, -(lo[2]+hi[2])/2])
     lt = {l[0]: {"material": l[1], **({"hollow": True} if l[0] in hollow else {})} for l in layers}
     extra = {"setting": list(setting)}
@@ -40,26 +41,26 @@ def meat(core, d, c="#a8443c"): return inflate(core, -d, c)
 
 # ------------------------------------------------------------------ swordfish (design = metres)
 def swordfish():
-    top, mid, sil, fin, dk = "#3a70a4", "#6a9cc4", "#e4ebf0", "#6f80c4", "#3a5474"
+    top, mid, sil, fin, dk = "#4a86bc", "#7fb0d6", "#f2f6f8", "#8f9fe0", "#55749a"
     y = .66
     core = [B("body", (0, y, .12), (.34, .54, 1.45), mid), B("chest", (0, y+.01, .40), (.33, .52, .80), mid, .08),
             T("rear", [(0, y, -.20, .15), (0, y, -.62, .085), (0, y+.01, -.98, .042)], mid, .07),
             T("snout", [(0, y+.02, .62, .17), (0, y+.03, .86, .095), (0, y+.035, 1.02, .048)], mid, .07)]
-    bill = [T("sword", [(0, y+.045, .96, .045), (0, y+.05, 1.40, .022), (0, y+.052, 1.90, .010)], dk, .02),
+    bill = [T("sword", [(0, y+.045, .96, .056), (0, y+.05, 1.40, .032), (0, y+.052, 1.90, .014)], dk, .02),
             T("jaw", [(0, y-.085, .66, .07), (0, y-.075, .88, .035), (0, y-.05, 1.08, .012)], sil, .015)]
     skin = core+[]
     back = patches("back", core, [B("u", (0, y+.34, .0), (.8, .5, 2.4), top)], top, .004)
     belly = patches("belly", core, [B("d", (0, y-.27, .22), (.8, .42, 1.75), sil), B("cheek", (0, y-.08, .66), (.6, .26, .42), sil)], sil, .007)
-    band = patches("band", core, [T("s", [(.17, y+.04, .48, .030), (.17, y+.035, -.05, .028), (.11, y+.02, -.55, .022)], "#eae4cc", mirror="x")], "#eae4cc", .009)
-    fins = [F("dorsal", (0, y+.20, .42), (0, y+.62, .10), .17, 0.051, fin), F("dorsal_tip", (0, y+.45, .22), (0, y+.66, .02), .07, 0.042, fin),
-            F("dorsal_back", (0, y+.22, .24), (0, y+.33, -.02), .13, 0.044, fin), F("dorsal_low", (0, y+.23, .05), (0, y+.22, -.30), .06, 0.038, fin),
-            F("dorsal2", (0, y+.06, -.66), (0, y+.15, -.78), .05, 0.038, fin), F("anal", (0, y-.20, -.20), (0, y-.40, -.42), .14, 0.046, fin),
-            F("anal2", (0, y-.06, -.66), (0, y-.15, -.78), .05, 0.038, fin),
-            F("tail_up", (0, y, -.95), (0, y+.34, -1.17), .15, 0.048, fin), F("tail_up2", (0, y+.27, -1.13), (0, y+.56, -1.34), .07, 0.042, fin),
-            F("tail_dn", (0, y, -.95), (0, y-.34, -1.17), .15, 0.048, fin), F("tail_dn2", (0, y-.27, -1.13), (0, y-.54, -1.32), .07, 0.042, fin),
+    band = patches("band", core, [B(f"s{i}", (.17-.004*i*i*.5, y+.045+.018*(i % 2), .46-.11*i), (.14, .042, .075), "#f4ecd2", mirror="x") for i in range(10)], "#f4ecd2", .009, blend=0)
+    fins = [F("dorsal", (0, y+.20, .42), (0, y+.64, .10), .25, 0.051, fin), F("dorsal_tip", (0, y+.45, .22), (0, y+.66, .02), .07, 0.050, fin),
+            F("dorsal_back", (0, y+.22, .24), (0, y+.33, -.02), .13, 0.050, fin), F("dorsal_low", (0, y+.23, .05), (0, y+.22, -.30), .06, 0.050, fin),
+            F("dorsal2", (0, y+.06, -.66), (0, y+.15, -.78), .05, 0.050, fin), F("anal", (0, y-.20, -.20), (0, y-.40, -.42), .14, 0.050, fin),
+            F("anal2", (0, y-.06, -.66), (0, y-.15, -.78), .05, 0.050, fin),
+            F("tail_up", (0, y, -.95), (0, y+.34, -1.17), .15, 0.050, fin), F("tail_up2", (0, y+.27, -1.13), (0, y+.56, -1.34), .07, 0.050, fin),
+            F("tail_dn", (0, y, -.95), (0, y-.34, -1.17), .15, 0.050, fin), F("tail_dn2", (0, y-.27, -1.13), (0, y-.54, -1.32), .07, 0.050, fin),
             B("keel", (0, y, -.90), (.16, .045, .22), top, .02),
-            F("pec", (.13, y-.12, .38), (.34, y-.48, .02), .15, 0.046, fin, nrm=(1, .5, 0), mirror="x"), F("pec_tip", (.25, y-.32, .18), (.39, y-.60, -.10), .085, 0.040, fin, nrm=(1, .5, 0), mirror="x"),
-            F("pelvic", (.05, y-.24, .26), (.10, y-.50, .00), .06, 0.038, fin, mirror="x")]
+            F("pec", (.13, y-.12, .38), (.34, y-.53, -.02), .17, .095, fin, nrm=(1, .5, 0), long=1.0, mirror="x"),
+            F("pelvic", (.05, y-.22, .28), (.085, y-.43, .08), .09, .09, fin, long=.94, mirror="x")]
     head = [B("gill", (.158, y-.02, .46), (.05, .34, .10), "#7d9bb0", .0, rotate=[0, 0, 0], mirror="x"), B("gill_in", (.15, y-.02, .49), (.06, .33, .10), sil, .0, mirror="x")]
     E = eyes(core, (0, y+.06, .70), 72, 6, .052, "#d9cf9a", "#14100c")
     make("swordfish", [("Fish", "fish", meat(core, .03), .6), ("Skin", "skin", [grp("coat", [*core, back, belly, band, *fins, *bill, *head])], .35), ("Eyes", "obsidian", E, .12)],
@@ -87,7 +88,7 @@ def narwhal():
     E = eyes(core, (0, .72, 1.28), 68, -2, .045, "#151a20", None)
     tusk = [rod("tusk", (0, .74, 1.55), (0, 1.06, 2.20), .058, "#cdb58c", .2), rod("tusk2", (0, 1.04, 2.16), (0, 1.33, 2.76), .040, "#d8c49c", .1),
             rod("tip", (0, 1.31, 2.72), (0, 1.46, 3.02), .022, "#e6d7b4", .9)]
-    tusk += [B(f"twist{i}", (0, .74+.72*u, 1.55+1.47*u), (.135-.085*u, .030, .135-.085*u), "#a98f68", rotate=[64, 0, 20]) for i, u in enumerate((.08, .17, .26, .35, .44, .53, .62, .71, .80))]
+    tusk += [B(f"twist{i}", (0, .74+.72*u, 1.55+1.47*u), (.124-.085*u, .026, .124-.085*u), "#a98f68", rotate=[64, 0, 20]) for i, u in enumerate((.08, .17, .26, .35, .44, .53, .62, .71, .80))]
     make("narwhal", [("Fish", "meat", meat(core, .05), .6), ("Skin", "skin", [grp("coat", [*core, belly, back, mott, *fins, *mouth])], .4), ("Ivory", "ivory", tusk, .4), ("Eyes", "obsidian", E, .1)],
          ["unicorn whale", "tusked whale", "arctic whale"], "Narwhal: plump grey whale with a round forehead, pale belly, mottled flanks, two flippers, wide tail flukes and one long twisted tusk.",
          head=((0, .87, 1.28), .58), hollow=("Skin",), setting=("harbour",), ground=True)
@@ -114,7 +115,7 @@ def electric_eel():
         E += [B(f"rim{sg}", p-n*.012, .042, "#c8b98c"), B(f"eye{sg}", p+n*.001, .027, "#101418"), B(f"glint{sg}", p+n*.012+A([0, .010, 0]), .009, "#f4f4ee")]
     make("electric_eel", [("Fish", "fish", meat(core, .022), .6), ("Skin", "skin", [grp("coat", [*core, bel, ridge, anal, paddle, spots, *pec, *face])], .3), ("Eyes", "obsidian", E, .12)],
          ["eel", "shock eel", "knifefish"], "Electric eel lying in an S bend with its tail tip raised: long grey-blue body, broad flat head, tan throat and belly, a long ribbon fin below and small side fins.",
-         k=.92, head=((.066, .185, 1.04), .20), hollow=("Skin",), setting=("harbour",), ground=True)
+         k=.92, head=((.066, .192, 1.04), .20), hollow=("Skin",), setting=("harbour",), ground=True)
 
 # ------------------------------------------------------------------ chameleon (design in decimetres: k = .1)
 def chameleon():
@@ -127,7 +128,7 @@ def chameleon():
             F("casque", (0, by+.85, 1.20), (0, by+1.48, .72), .52, .20, g, blend=.10), B("brow", (.22, by+1.00, 1.32), (.20, .12, .50), "#a8a046", .03, rotate=[22, 0, 0], mirror="x")]
     stripes = patches("bands", core, [B(f"s{i}", (0, by+.7, z), (1.4, 1.9, w), yl, rotate=[-12, 0, 0]) for i, (z, w) in enumerate(((.50, .15), (.08, .19), (-.34, .19), (-.76, .16)))], yl, .012, blend=0)
     dark = patches("dark", core, [B(f"d{i}", (0, by+.75, z), (1.4, 1.4, .13), gd, rotate=[-12, 0, 0]) for i, z in enumerate((.29, -.13, -.55))], gd, .008, blend=0)
-    line = patches("line", core, [T("l", [(.3, by+.72, .72, .045), (.34, by+.76, .2, .045), (.30, by+.73, -.35, .04), (.24, by+.58, -.85, .03)], wh, mirror="x")], wh, .016, blend=0)
+    line = patches("line", core, [B(f"l{i}", (.3, y_, z), (.3, .085, ln), wh, mirror="x") for i, (y_, z, ln) in enumerate(((by+.73, .55, .30), (by+.76, .16, .34), (by+.72, -.25, .30), (by+.63, -.62, .24)))], wh, .009, blend=0)
     tail = [T("tail", [(0, by+.45, -1.05, .27), (0, by+.22, -1.52, .20), (0, by-.38, -1.72, .16), (0, by-.98, -1.55, .135), (0, by-1.10, -1.08, .12), (0, by-.78, -.82, .105),
                        (0, by-.45, -.98, .09), (0, by-.50, -1.28, .078), (0, by-.72, -1.32, .066), (0, by-.78, -1.17, .058)], g, .08)]
     tband = [B(f"tb{i}", p, d, yl) for i, (p, d) in enumerate((((0, by+.20, -1.53), (.6, .15, .6)), ((0, by-.45, -1.71), (.6, .14, .6)), ((0, by-1.14, -1.33), (.13, .5, .5))))]
@@ -208,19 +209,19 @@ def wing(n, sg, root, wrist, tip, trail, nrm, cols, th=.05, nprim=9, nsec=7, wp=
     """arm root-wrist-tip is the leading edge; trail: the direction secondaries point. cols: (bone, coverts, mid, flight)"""
     root, wrist, tip, trail, nrm = [A(v)*[sg, 1, 1] for v in (root, wrist, tip, trail, nrm)]; trail = unit(trail); nrm = unit(nrm)
     bone, cov, md, fl = cols; hand = unit(tip-wrist); reach = np.linalg.norm(tip-wrist)
-    out = [T(n+"_arm", [(*root, th*1.5), (*mix(root, wrist, .55)-trail*.04, th*1.3), (*wrist, th*1.1), (*mix(wrist, tip, .55), th*.55)], bone, .03)]
+    th = max(th, .054); out = [T(n+"_arm", [(*root, th*1.5), (*mix(root, wrist, .55)-trail*.04, th*1.3), (*wrist, th*1.1), (*mix(wrist, tip, .55), th*.55)], bone, .03)]
     for i in range(nsec):
         u = (i+.3)/nsec; a = mix(root, wrist, u)+trail*.02; d = unit(mix(trail, unit(trail*.8+hand*.6), u)); l = lens*reach*(.55+.18*u)
-        out += [F(f"{n}_sec{i}", a+nrm*.004*(i % 2), a+d*l, wp, th*.45, fl, nrm=nrm), F(f"{n}_mid{i}", a+nrm*th*.35, a+d*l*.62+nrm*th*.35, wp*.95, th*.5, md, nrm=nrm), F(f"{n}_cov{i}", a+nrm*th*.6-trail*.03, a+d*l*.30+nrm*th*.6, wp*.9, th*.6, cov, nrm=nrm)]
+        out += [F(f"{n}_sec{i}", a+nrm*.004*(i % 2), a+d*l, wp, th*.66, fl, nrm=nrm), F(f"{n}_mid{i}", a+nrm*th*.35, a+d*l*.62+nrm*th*.35, wp*.95, th*.7, md, nrm=nrm), F(f"{n}_cov{i}", a+nrm*th*.6-trail*.03, a+d*l*.30+nrm*th*.6, wp*.9, th*.8, cov, nrm=nrm)]
     for i in range(nprim):
         u = i/(nprim-1); a = mix(wrist, tip, u*.82); d = unit(mix(unit(trail*.8+hand*.6), hand, u**.8)); l = lens*reach*(.78-.16*u+.14*math.sin(u*3))
-        out.append(F(f"{n}_pri{i}", a+nrm*.006*(i % 2), a+d*l, wp*.86, th*.42, fl, nrm=nrm))
-        out.append(F(f"{n}_pmid{i}", a+nrm*th*.35, a+d*l*.55+nrm*th*.35, wp*.8, th*.5, md, nrm=nrm))
+        out.append(F(f"{n}_pri{i}", a+nrm*.006*(i % 2), a+d*l, wp*.86, th*.62, fl, nrm=nrm, long=1.04))
+        out.append(F(f"{n}_pmid{i}", a+nrm*th*.35, a+d*l*.55+nrm*th*.35, wp*.8, th*.7, md, nrm=nrm))
     return out
 
 # ------------------------------------------------------------------ griffin
 def griffin():
-    tn, tl, br, bd, wh, yl, dk = "#c08a4a", "#e0bc80", "#8a6038", "#6b4a2c", "#f3efe4", "#eeb020", "#3a2a1c"
+    tn, tl, br, bd, wh, yl, dk = "#e0ac66", "#f4d8a0", "#b08254", "#8a6440", "#faf7ee", "#ffc428", "#4a3626"
     core = [B("chest", (0, .98, .38), (.62, .74, .80), tn), B("belly", (0, .93, -.05), (.48, .52, .85), tn, .18), B("hips", (0, 1.00, -.52), (.50, .60, .62), tn, .18)]
     ruff = [T("neck", [(0, 1.02, .52, .28), (0, 1.38, .72, .19), (0, 1.62, .82, .145)], wh, .10), B("bib", (0, 1.05, .70), (.44, .54, .28), wh, .10),
             B("skull", (0, 1.70, .87), (.36, .34, .42), wh, .08), B("cheek", (0, 1.62, .92), (.34, .26, .36), wh, .08)]
@@ -257,13 +258,13 @@ def griffin():
             F("tassel2", (0, 1.03, -1.50), (0, 1.28, -1.60), .10, .07, bd, blend=.03)]
     wings = []
     for sg in (1, -1):
-        wings += wing("w"+("r" if sg > 0 else "l"), sg, (.20, 1.28, .26), (.62, 1.95, -.02), (.94, 2.36, -.42), (.20, -.22, -1.0), (.75, -.35, .45), ("#7a5332", "#6b4628", "#8f6a44", "#b08a62"), th=.07, nsec=6, nprim=8, wp=.19)
+        wings += wing("w"+("r" if sg > 0 else "l"), sg, (.20, 1.28, .26), (.62, 1.95, -.02), (.94, 2.36, -.42), (.20, -.22, -1.0), (.75, -.35, .45), ("#a4744a", "#96663c", "#bc9062", "#d8b488"), th=.07, nsec=6, nprim=8, wp=.19)
     E = eyes(ruff+brow, (0, 1.71, .93), 52, 2, .040, "#e8a81c", "#120d08")
     make("griffin", [("Meat", "meat", meat(core, .08), .6), ("Fur", "fur", [grp("coat", [*core, light, body_feather, *hind, *tail])], .85),
                      ("Feather", "feather", [*ruff, *tufts, *ears, *brow, *front_, *scall], .7), ("Feather_wings", "feather", wings, .7),
                      ("Horn", "horn", [*beak, *claws], .4), ("Eyes", "obsidian", E, .12)],
          ["gryphon", "eagle lion", "mythical beast"], "Griffin standing: eagle head with a hooked yellow beak, ear tufts and a white feather ruff, yellow taloned front feet, tawny lion hind body with a tufted tail, and two raised brown wings.",
-         head=((0, 1.79, .90), .33), hollow=("Fur",), setting=("castle",), ground=True)
+         k=.94, head=((0, 1.79, .90), .33), hollow=("Fur",), setting=("castle",), ground=True)
 
 # ------------------------------------------------------------------ pegasus
 def pegasus():
@@ -298,7 +299,7 @@ def pegasus():
         mane.append(T(f"tail{i}", [(0, 1.30, -.74, .065), (dx*.7, 1.32+dy*.4, -1.00, .080), (dx*1.4, 1.05+dy, -1.20+dz, .066), (dx*1.7, .70+dy, -1.22+dz*2, .040), (dx*2.0, .52+dy, -1.40+dz*2, .012)], (mn, w)[i % 2], .02))
     wings = []
     for sg in (1, -1):
-        wings += wing("w"+("r" if sg > 0 else "l"), sg, (.20, 1.52, .16), (.64, 2.20, -.12), (.98, 2.62, -.52), (.22, -.25, -1.0), (.75, -.35, .45), (w, w, ws, "#f7f6f2"), th=.07, nsec=7, nprim=9, wp=.18)
+        wings += wing("w"+("r" if sg > 0 else "l"), sg, (.20, 1.52, .16), (.64, 2.20, -.12), (.98, 2.62, -.52), (.22, -.25, -1.0), (.75, -.35, .45), (w, w, ws, "#f7f6f2"), th=.095, nsec=7, nprim=9, wp=.18)
     E = eyes(headm, (0, 1.91, .85), 72, 6, .034, "#2a1c14")
     lid = [T("lid", [(.095, 1.94, .91, .018), (.128, 1.96, .86, .022), (.13, 1.935, .80, .016)], ws, .008, mirror="x")]
     make("pegasus", [("Meat", "meat", meat(core, .08), .6), ("Fur", "fur", [grp("coat", [*core, *neck, *headm, *ears, *legs, *lid, *cuts])], .8),
@@ -325,7 +326,7 @@ def phoenix():
     beak = [T("beak", [(0, .965, .25, .038), (0, .962, .31, .028), (0, .935, .345, .016), (0, .905, .342, .010)], "#f2b01c", .006), T("lower", [(0, .932, .25, .026), (0, .920, .31, .012)], "#d08c10", .004)]
     wings = []
     for sg in (1, -1):
-        wings += wing("w"+("r" if sg > 0 else "l"), sg, (.09, .69, .03), (.42, .93, -.03), (.64, 1.21, -.10), (.28, -1.0, -.18), (0, -.1, 1.0), (red, red, orn, gold), th=.040, nsec=7, nprim=9, wp=.098, lens=1.02)
+        wings += wing("w"+("r" if sg > 0 else "l"), sg, (.09, .69, .03), (.42, .93, -.03), (.64, 1.21, -.10), (.28, -1.0, -.18), (0, -.1, 1.0), (red, red, orn, gold), th=.060, nsec=7, nprim=9, wp=.098, lens=1.02)
     tail = []
     for i, (sx, c, ty, tz, up) in enumerate(((0, red, .03, -.78, .14), (.13, orn, .035, -.68, .03), (-.13, orn, .035, -.68, .03), (.27, gold, .09, -.55, .12), (-.27, gold, .09, -.55, .12))):
         tail += [T(f"tail{i}", [(sx*.2, .46, -.14, .055), (sx*.55, .26, -.34, .044), (sx*.9, .09+up*.2, -.52, .032), (sx*1.1, ty, tz, .022), (sx*1.35, ty+up, tz-.12, .012)], c, .02),
@@ -424,24 +425,24 @@ def sloth_hammock():
                            ("Skin", "skin", [*nose, *smile], .5), ("Horn", "horn", claws, .45), ("Eyes", "obsidian", E, .12),
                            ("Cloth", "cotton", ham, .9), ("Rope", "rope", ropes, .9), ("Wood", "wood", posts, .8)],
          ["sloth", "lazy sloth", "hammock", "sleeping sloth"], "Smiling sloth lying back in a striped hammock slung by cords between two wooden posts: cream face with dark eye stripes, long limbs with pale claws.",
-         head=((hx, hy+.07, hz), .31), hollow=("Fur",), setting=("forest", "home"), ground=False)
+         k=.9, head=((hx, hy+.07, hz), .31), hollow=("Fur",), setting=("forest", "home"), ground=False)
 
 # ------------------------------------------------------------------ snake charmer basket
 def snake_charmer_basket():
-    wk, wkl, wkd, sk, skd, pale, red = "#b98a4a", "#cda060", "#8a6030", "#9a7a48", "#4e3a22", "#e6d29a", "#c03040"
+    wk, wkl, wkd, sk, skd, pale, red = "#d0a05c", "#e2b874", "#a87a40", "#9a7a48", "#4e3a22", "#e6d29a", "#c03040"
     # basket: swollen lathe with coil ridges, hollowed
     prof = [(0, .150), (.012, .175), (.040, .205), (.062, .216), (.070, .212), (.092, .228), (.100, .224), (.122, .231), (.130, .226), (.152, .227), (.160, .221), (.182, .213), (.190, .206), (.208, .195), (.220, .186)]
     body = [lathe("wall", [0, 0, 0], [[r, y] for y, r in prof], wk), lathe("hollow", [0, 0, 0], [[.10, .025], [.170, .05], [.197, .12], [.180, .19], [.163, .25]], wkd, mode="sub"),
-            grp("staves", [box("stave", [0, .115, 0], [.012, .19, .016], wkd)], repeat=rad(26, .229))]
-    def torus(n, y, r, t, c, m=32): return grp(n, [ball("bead", [0, 0, 0], [t*1.25, t, t*2.2], c, rotate=[0, 35, 0])], at=[0, y, 0], repeat=rad(m, r))
-    body += [cyl("lip", [0, .222, 0], .196, .030, wkl, round=1), cyl("lip_in", [0, .222, 0], .166, .06, wkl, mode="sub"), torus("braid", .234, .182, .026, wkd, 30),
+            grp("staves", [box("stave", [0, .115, 0], [.010, .15, .012], wk, round=.5)], repeat=rad(28, .2215))]
+    def torus(n, y, r, t, c, m=32): return grp(n, [ball("bead", [0, 0, 0], [t*1.1, t*.9, t*2.4], c, rotate=[38, 0, 0])], at=[0, y, 0], repeat=rad(m, r))
+    body += [cyl("lip", [0, .222, 0], .196, .030, wkl, round=1), cyl("lip_in", [0, .222, 0], .166, .06, wkl, mode="sub"), torus("braid", .234, .182, .024, "#a87a3e", 40),
              cyl("base_ring", [0, .012, 0], .178, .024, wkd, round=1)]
     # lid leaning on the basket's side
     disc = [lathe("disc", [0, 0, 0], [[.166, -.018], [.174, -.004], [.166, .008], [.10, .020], [0, .030]], wk),
             sring("coil0", .002, .022, .146, .124, wkl, round=.5), sring("coil1", .006, .030, .104, .082, wkl, round=.5), sring("coil2", .010, .038, .060, .040, wkl, round=.5),
             cyl("boss", [0, .030, 0], .018, .018, wkd, round=.8), box("strap", [0, .028, 0], [.32, .014, .022], wkd, round=.5), box("strap2", [0, .028, 0], [.022, .014, .32], wkd, round=.5),
-            torus("rim", -.002, .170, .030, wkd, 28)]
-    lid = [grp("lid", disc, at=[.268, .165, .03], rotate=[0, 0, -68])]
+            torus("rim", -.002, .170, .026, "#a87a3e", 40)]
+    lid = [grp("lid", disc, at=[.254, .186, .03], rotate=[0, 0, -68])]
     # cobra
     path = [(-.10, .052, .00, .034), (.02, .050, -.11, .040), (.11, .055, .01, .042), (.00, .070, .09, .044), (-.05, .13, .01, .046), (-.02, .26, -.03, .044), (-.03, .40, -.01, .042), (-.04, .50, .00, .037), (-.04, .565, .03, .032)]
     core = [T("body", path, sk)]
