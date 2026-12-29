@@ -277,7 +277,7 @@ def beach_hut():
         m = 4; gh = rise/m
         for i in range(m):
             w = 2*half*(1-(i+.5)/m)
-            kids.append(box(f"g{i}", P(0, top+gh*(i+.5), z), P(w+.16, gh-.012, .08), COLS[(i+sh) % len(COLS)]))
+            kids.append(box(f"g{i}", P(0, top+gh*(i+.5), z), P(w-.02, gh-.012, .08), COLS[(i+sh) % len(COLS)]))
         b.add("Lumber", grp(nm, kids))
     # ---- roof: striped planks running down both slopes
     ex, ey = HW+.28, top-.19     # eave
@@ -352,7 +352,7 @@ def butcher():
     # ---- the window: two shelves, trays of cuts, sausages and hams on a rail
     back = ZF-1.0
     b.add("Steel", box("shelf", P(1.05, 1.66, ZF-.62), [3.95, .06, .52], "#c3cbd2"), box("counter", P(1.05, .98, ZF-.45), [3.95, .10, .80], "#e9edf0"),
-          rod("rail", (-.93, 2.90, ZF-.45), (3.03, 2.90, ZF-.45), .03, "#c3cbd2"))
+          rod("rail", (-.93, 2.67, ZF-.45), (3.03, 2.67, ZF-.45), .03, "#c3cbd2"))
     for i, x in enumerate((-.45, .55, 1.55, 2.55)):
         t = grp(f"tray{i}", [cyl("dish", [0, .04, 0], .43, .08, "#c3cbd2", round=.3), cyl("well", [0, .09, 0], .36, .06, "#9aa3ab", mode="sub")], at=P(x, 1.02, ZF-.30))
         b.add("Steel", t)
@@ -367,10 +367,10 @@ def butcher():
         pts = []
         for j in range(4):
             pts.append(ball(f"s{j}", [.04*(j % 2), -.14-.19*j, 0], [.14, .23, .14], "#a8443a"))
-        b.add("Pork", grp(f"links{i}", pts+[rod("string", (0, 0, 0), (0, -.1, 0), .02, "#efe3c8")], at=P(x, 2.92, ZF-.45)))
+        b.add("Pork", grp(f"links{i}", pts+[rod("string", (0, 0, 0), (0, -.1, 0), .02, "#efe3c8")], at=P(x, 2.68, ZF-.45)))
     for i, x in enumerate((.55, 1.2)):
         b.add("Pork", grp(f"ham{i}", [lathe("meat", [0, -.55, 0], [[0, -.30], [.20, -.24], [.25, -.08], [.17, .12], [.06, .25], [0, .26]], "#b8664a"),
-                                      cyl("shank", [0, -.24, 0], .045, .18, "#f2e6d4"), ball("knuckle", [0, -.17, 0], .12, "#f2e6d4"), rod("hook", (0, 0, 0), (0, -.14, 0), .022, "#c3cbd2")], at=P(x, 2.92, ZF-.45)))
+                                      cyl("shank", [0, -.24, 0], .045, .18, "#f2e6d4"), ball("knuckle", [0, -.17, 0], .12, "#f2e6d4"), rod("hook", (0, 0, 0), (0, -.14, 0), .022, "#c3cbd2")], at=P(x, 2.68, ZF-.45)))
     side_back(b, cuts, -HW+.06, HW-.06, ZB, H, frame=CREAM, zs=(-.3, -2.0))
     for i, z in enumerate((-.3, -2.0)):
         window(b, cuts, 90, HW-.06, 5.35, z, .85, 1.2, CREAM, "#e6ded0", name=f"ur{i}")
@@ -523,8 +523,9 @@ def jewelry_store():
     shopfront(b, 2*HW+.04, ZF, 4.34, CR, CRL, CRD, sign=CRL, pil=.50, fascia_h=.74)
     riser(b, 1.08, ZF, 3.9, .14, .86, CR, CRD)
     b.add("Lumber", box("mid_post", P(-1.22, 1.8, ZF+.06), [.24, 3.3, .14], CR), box("head_rail", P(.14, 3.33, ZF+.07), [6.4, .13, .16], CRL))
-    b.d["Clear_glass"][0]["children"][0]["color"] = "#3f4a78"
-    for x in b.d["Clear_glass"][0]["children"][1:]: x["color"] = "#6d79a8"
+    pane = [x for x in b.d["Clear_glass"] if x["name"] == "display"][0]["children"]
+    pane[0]["color"] = "#3f4a78"
+    for x in pane[1:]: x["color"] = "#6d79a8"
     # ---- arched crest above the cornice with a big gem
     b.add("Limestone", box("crest_base", P(0, H+.22, ZF-.12), [3.4, .36, .34], CR),
           grp("crest_arch", [cyl("o", [0, -.55, 0], 1.45, .30, CRL, axis="z"), box("clip", [0, .65, 0], [3.2, .7, .6], CRL, mode="intersect")], at=P(0, H+.08, ZF-.13)),

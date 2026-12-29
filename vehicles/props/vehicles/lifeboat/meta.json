@@ -1,0 +1,121 @@
+{
+ "id": "lifeboat",
+ "name": "Lifeboat",
+ "culture": "vehicles",
+ "category": "props/vehicles",
+ "brief": "Lifeboat.",
+ "layers": [
+  "Rubber_tube",
+  "Rubber_strake",
+  "Plastic_hull",
+  "Plastic_deck",
+  "Plastic_console",
+  "Aluminium_screen",
+  "Clear_glass",
+  "Leather_seats",
+  "Aluminium_arch",
+  "Steel_motor",
+  "Steel_screw"
+ ],
+ "dims_m": [
+  3.624,
+  4.271,
+  7.636
+ ],
+ "candidate": "c01",
+ "made": "2026-12-29",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "lifeboat",
+  "aka": [
+   "rescue boat",
+   "inflatable boat",
+   "dinghy",
+   "rib"
+  ],
+  "mount": "water",
+  "layers": {
+   "Rubber_tube": {
+    "material": "rubber",
+    "hollow": true
+   },
+   "Rubber_strake": {
+    "material": "rubber"
+   },
+   "Plastic_hull": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_deck": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_console": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Aluminium_screen": {
+    "material": "aluminium"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Leather_seats": {
+    "material": "leather"
+   },
+   "Aluminium_arch": {
+    "material": "aluminium"
+   },
+   "Steel_motor": {
+    "material": "aluminium",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_screw": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "harbour",
+   "ship"
+  ],
+  "parts": {
+   "motor": {
+    "layers": [
+     "Steel_motor"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     1.1,
+     -3.05
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "screw": {
+    "layers": [
+     "Steel_screw"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0,
+     0.24,
+     -3.62
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "motor"
+   }
+  }
+ }
+}
