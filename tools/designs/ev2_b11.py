@@ -98,8 +98,8 @@ def chimera():
     h.mass(ball("cranium", [0, .10, .24], [.64, .58, .62], C), ball("cheek", [.15, -.06, .32], [.32, .34, .40], C, blend=.07, **M),
            ball("muzzle", [0, -.09, .68], [.40, .32, .48], W, blend=.09), ball("flew", [.10, -.13, .74], [.24, .24, .30], W, blend=.04, **M),
            ball("jaw", [0, -.25, .56], [.30, .15, .44], W, blend=.03))
-    for i, (x, y, z, sx, sy, sz, rz) in enumerate([(.17, .235, .50, .22, .085, .12, -22), (.24, -.20, .52, .15, .26, .16, 25), (.07, -.175, .86, .18, .11, .12, -20)]):
-        h.coat.append(ball(f"brow{i}", [x, y, z], [sx, sy, sz], W, blend=.025, rotate=[0, 0, rz], **M))
+    for i, (x, y, z, sx, sy, sz, rz) in enumerate([(.19, .205, .475, .18, .060, .09, -28), (.24, -.20, .52, .15, .28, .16, 25), (.07, -.175, .86, .18, .11, .12, -20), (.15, -.20, .76, .12, .24, .14, 14)]):
+        h.coat.append(ball(f"brow{i}", [x, y, z], [sx, sy, sz], W if i else C, blend=.025, rotate=[0, 0, rz], **M))
     h.coat.append(ball("chin_tuft", [0, -.36, .66], [.20, .26, .20], W, blend=.05))
     # open smiling mouth with a tongue
     h.coat.append(ball("mouth", [0, -.225, .80], [.24, .12, .34], "#5a2a28", mode="sub", blend=.01))
@@ -108,17 +108,17 @@ def chimera():
     h.coat.append(ball("socket", [ex, eyy, ez+.035], [.15, .14, .12], C2, mode="sub", blend=.02, **M))
     ey.append(grp("eyes", [ball("eyeball", [ex, eyy, ez-.025], .125, "#4a2a16"), ball("pupil", [ex-.004, eyy, ez+.033], [.072, .076, .022], "#140d0a"),
                            ball("glint", [ex+.018, eyy+.022, ez+.043], [.028, .028, .016], "#f4f6f8")], mirror="x"))
-    tongue = [spl("tongue", [(0, -.215, .70, .052), (0, -.235, .85, .062), (0, -.31, .91, .055)], "#e07a80", .02),
+    tongue = [ball("tongue", [0, -.265, .85], [.13, .07, .22], "#e07a80", rotate=[28, 0, 0]),
               ball("nose", [0, -.005, .925], [.19, .14, .14], "#231b19"), ball("nostril", [.047, -.01, .99], [.05, .045, .05], "#0c0908", mode="sub", **M)]
     # soft hanging ears with a long tuft
     for sg in (1, -1):
-        h.coat.append(grp(f"ear{sg}", [spl("root", [(sg*.22, .28, .18, .11), (sg*.42, .24, .19, .11)], C2),
+        h.coat.append(grp(f"ear{sg}", [ball("root", [sg*.33, .25, .17], [.34, .23, .26], C2, rotate=[0, 0, -sg*14]),
                                        ball("flap", [sg*.485, -.01, .19], [.18, .58, .40], C2, blend=.05, rotate=[0, 0, sg*12]),
                                        ball("tuft", [sg*.54, -.27, .21], [.13, .30, .23], C2, blend=.03, rotate=[0, 0, sg*22]),
                                        ball("tuft2", [sg*.50, -.27, .10], [.10, .24, .14], C, blend=.02, rotate=[10, 0, sg*5]),
                                        ball("tuft3", [sg*.50, -.25, .30], [.10, .22, .14], C, blend=.02, rotate=[-10, 0, sg*9])], blend=.015))
     for i, (x, y, z, rz, rx, s) in enumerate([(0, .42, .36, 0, 35, 1.1), (.09, .41, .30, -30, 15, 1.0), (-.09, .41, .30, 30, 15, 1.0), (.05, .39, .42, -20, 55, .8)]):
-        h.coat.append(ball(f"crown{i}", [x, y, z], [.13*s, .20*s, .12*s], W, blend=.035, rotate=[rx, 0, rz]))
+        h.coat.append(ball(f"crown{i}", [x, y, z], [.13*s, .20*s, .12*s], C if i else W, blend=.035, rotate=[rx, 0, rz]))
     at, ro, ln = (0, .838, .325), [6, 0, 0], .325
     hd = h.place(at, ro, ln, .035)
     hd["eyes"] = [grp("Head", ey, at=R(at), rotate=ro, size=ln)]
@@ -136,18 +136,19 @@ def chimera():
         up = np.asarray(J["elb" if front else "sti"], float)
         chest.append(tuft("feather_"+q, ((a[0]+up[0])/2, (a[1]+up[1])/2-.01, (a[2]+up[2])/2-.040), (.050, .17, .07), C, (18 if front else -15, 0, 0), .025))
         chest.append(tuft("cuff_"+q, (f[0], .085, f[2]+.002), (.108, .10, .112), W, (0, 0, 0), .025))
-    saddle = K.patches("saddle", b.core+neck, [K.patch("back", (0, .66, -.08), (.40, .18, .46))], C2, .003, blend=.03)
     bib = K.patches("bib", b.core+neck, [K.patch("breast", (0, .55, .30), (.24, .34, .24))], W, .004, blend=.03)
-    coat = [*b.coat, *neck, *hd["coat"], *tl, *chest, saddle, bib]
-    # braids from under the ears, down beside the chest
+    coat = [*b.coat, *neck, *hd["coat"], *tl, *chest, bib]
+    # braids from under the ears, down over the chest
     hair, rib = [], []
     for sg in (1, -1):
-        pts = [(sg*.118, .895, .400), (sg*.135, .82, .425), (sg*.132, .73, .440), (sg*.128, .655, .450)]
-        hair.extend(B.plait(f"braid{sg}", pts, [.022, .030, .027, .022], 9, HA, HA2))
-        hair.append(spl(f"root{sg}", [(sg*.050, .985, .375, .022), (sg*.105, .945, .39, .024), (sg*.118, .875, .405, .024)], HA, .006))
-        hair.append(grp(f"end{sg}", [ball("t0", [0, -.030, 0], [.040, .100, .038], HA), ball("t1", [sg*.015, -.026, 0], [.022, .082, .024], HA2, rotate=[0, 0, sg*16]), ball("t2", [-sg*.012, -.026, .004], [.022, .078, .024], HA2, rotate=[0, 0, -sg*14])], at=[sg*.126, .618, .452]))
-        rib.append(grp(f"tie{sg}", [cyl("band", [0, 0, 0], .0215, .030, RB, round=.4), ball("loop", [.026, .002, .012], [.040, .024, .018], RB, rotate=[0, 0, 24], mirror="x")], at=[sg*.127, .646, .451]))
+        pts = [(sg*.105, .875, .415), (sg*.112, .80, .455), (sg*.098, .70, .462), (sg*.090, .575, .448)]
+        hair.extend(B.plait(f"braid{sg}", pts, [.022, .031, .028, .022], 10, HA, HA2))
+        hair.append(ball(f"root{sg}", [sg*.078, .945, .398], [.052, .125, .055], HA, rotate=[0, 0, sg*38]))
+        hair.append(grp(f"end{sg}", [ball("t0", [0, -.030, 0], [.042, .100, .040], HA), ball("t1", [sg*.015, -.026, 0], [.022, .082, .024], HA2, rotate=[0, 0, sg*16]), ball("t2", [-sg*.012, -.026, .004], [.022, .078, .024], HA2, rotate=[0, 0, -sg*14])], at=[sg*.089, .540, .450]))
+        rib.append(grp(f"tie{sg}", [cyl("band", [0, 0, 0], .0220, .030, RB, round=.4), ball("loop", [.026, .002, .012], [.040, .024, .018], RB, rotate=[0, 0, 24], mirror="x")], at=[sg*.090, .566, .449]))
     hair.append(ball("forelock", [0, .985, .402], [.10, .040, .075], HA, rotate=[20, 0, 0]))
+    for i, (x, y, z, dy, rx) in enumerate([(.115, .365, .12, .11, 20), (.11, .355, .02, .13, 5), (.11, .37, -.08, .11, -15), (.10, .56, -.33, .15, 30), (.06, .51, -.35, .17, 18)]):
+        chest.append(ball(f"shag{i}", [x, y, z], [.065, dy, .10], C, rotate=[rx, 0, -8], blend=.022, mirror="x"))
     meat = K.inflate(b.core, -.022, "#a8443c")
     Ls = [("Meat", meat, .6), ("Fur", [grp("coat", coat)], .85), ("Skin", [face], .45), ("Horn", b.horn, .45), ("Eyes", hd["eyes"], .12), ("Hair", hair, .6), ("Ribbon", rib, .7)]
     lay = K.finish([L(n, s, r) for n, s, r in Ls])
@@ -275,24 +276,22 @@ def paperweight():
     dome = lathe("dome", [0, .030/U, 0], [[r/U, (y-.030)/U] for r, y in prof], "#d8edf2")
     cols = ["#2f7fc4", "#e0672e", "#3f9b57", "#f2c230", "#c8324f", "#7a4fb0"]
     fl = []
-    for i in range(12):
-        a = 2*math.pi*i/12; c, s = math.sin(a), math.cos(a); big = i % 2 == 0
-        h, rr = (.043, .022) if big else (.031, .027)
-        pts = [(c*.002, .012, s*.002, .0016), (c*.007, h*.80, s*.007, .0030), (c*rr*.72, h, s*rr*.72, .0040), (c*rr, h-.012 if big else h-.008, s*rr, .0022)]
-        fl.append(spl(f"plume{i}", q(pts), cols[i % 6], .001/U))
+    for i in range(18):
+        a = 2*math.pi*i/18; c, s = math.sin(a), math.cos(a); tier = i % 3
+        h, rr = ((.046, .019), (.036, .027), (.024, .029))[tier]
+        sw = a+.45; c2, s2 = math.sin(sw), math.cos(sw)
+        pts = [(c*.0015, .012, s*.0015, .0012), (c*.005, h*.80, s*.005, .0022), (c2*rr*.70, h+.002, s2*rr*.70, .0024), (c2*rr, h-.011, s2*rr, .0011)]
+        fl.append(spl(f"plume{i}", q(pts), cols[i % 6], .0006/U))
     for i in range(6):
         a = 2*math.pi*(i+.5)/6; fl.append(ball(f"petal{i}", [math.sin(a)*.0125/U, .0125/U, math.cos(a)*.0125/U], [.0095/U, .0050/U, .018/U], "#e8558a", rotate=[0, round(math.degrees(a), 1), 0]))
-    fl += [ball("heart", [0, .015/U, 0], [.012/U, .010/U, .012/U], "#f2c230"), rod("stem", (0, .0045/U, 0), (0, .016/U, 0), .0022/U, "#2f7a44"),
+    fl += [ball("heart", [0, .0135/U, 0], [.015/U, .010/U, .015/U], "#f2c230"), rod("stem", (0, .0045/U, 0), (0, .016/U, 0), .0022/U, "#2f7a44"),
            ball("bud", [0, .046/U, 0], [.0075/U, .011/U, .0075/U], "#e8558a"), rod("stalk", (0, .014/U, 0), (0, .043/U, 0), .0016/U, "#3f9b57")]
-    for i in range(14):
-        a = i*2.39996; rr = .016+.013*((i*7) % 5)/5; y = .014+.030*((i*3) % 7)/7
-        fl.append(ball(f"bubble{i}", [math.sin(a)*rr/U, y/U, math.cos(a)*rr/U], .0028/U, "#f4fbff"))
     felt = [cyl("felt", [0, .0022/U, 0], .0310/U, .0048/U, "#2f5a44", round=.15)]
     hollow = lathe("hollow", [0, .030/U, 0], [[max(r-.0028, 0)/U, (y-.030)/U] for r, y in [(.0300, .0062), (.0362, .0105), (.0380, .0190), (.0368, .0300), (.0322, .0410), (.0225, .0495), (.0115, .0530), (0, .0540)]], "#c4dde4", mode="sub")
     window = ball("window", [.010/U, .034/U, .040/U], [.052/U, .052/U, .050/U], "#eef8fa", mode="sub")
     glass = L("Clear_glass", [grp("g", [dome, hollow, window], size=U)], .05, .1); glass["transparency"] = .72
     tags = T("paperweight", ["paper weight", "glass weight"], {"Clear_glass": "clear_glass", "Flower": "flower", "Felt": "felt"}, "surface", ["office"])
-    save(D+"paperweight", "c02", "Clear glass dome paperweight with a fountain flower inside: coloured glass-like plumes springing from a ring of pink petals round a yellow heart, a bud on top and small bubbles; green felt disc underneath.",
+    save(D+"paperweight", "c02", "Clear glass dome paperweight with a fountain flower inside: coloured glass-like plumes springing from a ring of pink petals round a yellow heart, a bud on top; green felt disc underneath.",
          tags, [glass, L("Flower", [grp("f", fl, size=U)], .5), L("Felt", [grp("f", felt, size=U)])])
 
 
@@ -384,7 +383,7 @@ def wallpaper_roll():
     # flowers and line rings on the roll
     for j, (x, a) in enumerate([(-.15, 20), (-.05, 75), (.05, 15), (.15, 70), (-.10, 135), (.0, 150), (.11, 128), (-.16, 215), (-.02, 230), (.13, 220), (-.09, 300), (.06, 295)]):
         t = math.radians(a)
-        fl = flower("fl", 0, 0, rr-.0004, 1.0)
+        fl = flower("fl", 0, 0, rr-.0013, .78)
         pat.append(grp(f"rf{j}", [fl], at=[x, cy, Zr], rotate=[a, 0, 0]))
     tags = T("wallpaper_roll", ["wallpaper", "roll of wallpaper"], {"Paper": "paper", "Cardboard": "cardboard"}, "surface", ["home"])
     save(D+"wallpaper_roll", "c02", "Roll of cream wallpaper partly unrolled on the floor, printed with a gold trellis and peach flowers, its end curled; the rolled turns and cardboard core show at both ends.",
@@ -405,8 +404,10 @@ def tablecloth():
             s, c = math.sin(a), math.cos(a)
             k.append(spl(f"fold{i}", [(s*.385, TY-.030, c*.385, .024+g), (s*(.455+.015*diag), .57, c*(.455+.015*diag), rr*.82+g), (s*(r1-.015), .24, c*(r1-.015), rr+g)], col, .040))
         # the hem: a square cloth hangs lowest at its corners
-        for n_, ax, at in (("hem_f", "z", [0, .030, .50]), ("hem_b", "z", [0, .030, -.50]), ("hem_r", "x", [.50, .030, 0]), ("hem_l", "x", [-.50, .030, 0])):
+        for n_, ax, at in (("hem_f", "z", [0, -.035, .50]), ("hem_b", "z", [0, -.035, -.50]), ("hem_r", "x", [.50, -.035, 0]), ("hem_l", "x", [-.50, -.035, 0])):
             k.append(cyl(n_, at, .462-g, .34, col, axis=ax, mode="sub"))
+        for sx in (-1, 1):
+            for sz in (-1, 1): k.append(ball(f"trim{sx}{sz}", [sx*.385, .235, sz*.388], .085, col, mode="sub"))
         k.append(box("hem_low", [0, -.82, 0], [3, 2.0, 3], col, mode="sub"))
         k.append(lathe("hollow", [0, .50, 0], [[.530-g, -.36], [.480-g, -.10], [.432-g, .12], [.405-g, .225-g], [.0, .232-g]], col, mode="sub"))
         return k
@@ -645,16 +646,15 @@ def feather_duster():
             a = 2*math.pi*(i+off)/n+g.uniform(-.15, .15); s, c = math.sin(a), math.cos(a); q = rr*g.uniform(.84, 1.12); yy = y1+g.uniform(-.022, .022)
             tw = g.uniform(-.25, .25); s2, c2 = math.sin(a+tw), math.cos(a+tw)
             droop = .028 if j < 2 else .006
-            pts = [(s*.012, y0-.012, c*.012, .0030), (s*q*.55, (y0+yy)/2+.022, c*q*.55, .0100), (s*q*.93, yy+.010, c*q*.93, .0070), (s2*q*1.14, yy-droop, c2*q*1.14, .0021)]
+            pts = [(s*.012, y0-.012, c*.012, .0032), (s*q*.72, (y0+yy)/2+.030, c*q*.72, .0105), (s2*q*1.14, yy-droop, c2*q*1.14, .0021)]
             col = F[int(g.integers(3))] if j < 3 else F[int(g.integers(1, 5))]
             plumes.append(spl(f"plume{k}", [(x/U, y/U, z/U, r/U) for x, y, z, r in pts], col, .003/U))
-            deg = math.degrees(a)
-            for m, (u, side_) in enumerate(((.55, 1), (.78, -1))):
-                px, py, pz = s*q*u, y0+(yy-y0)*u+.016, c*q*u
-                wa = a+side_*.75; el = g.uniform(-.5, .5)
+            for m, (u, side_) in enumerate(((.62, 1), (.80, -1))):
+                wa = a+side_*.40+g.uniform(-.15, .15); el = g.uniform(-.25, .55) if j > 1 else g.uniform(-.45, .15)
                 d = np.array([math.sin(wa)*math.cos(el), math.sin(el), math.cos(wa)*math.cos(el)])
-                p = np.array([px, py, pz]); e = p+d*.042
-                plumes.append(rod(f"wisp{k}_{m}", p/U, e/U, .0062/U, F[int(g.integers(1, 5))], cone=.85))
+                e = np.array([s*q*u, y0+(yy-y0)*u+.018, c*q*u])+d*.016
+                yaw, pit = math.degrees(math.atan2(d[0], d[2])), -math.degrees(math.asin(d[1]))
+                plumes.append(ball(f"barb{k}_{m}", list(e/U), [.0135/U, .0115/U, .072/U], F[int(g.integers(1, 5))], rotate=[round(pit, 1), round(yaw, 1), 0]))
             k += 1
     tags = T("feather_duster", ["duster", "dusting brush"], {"Wood": "wood", "Brass": "brass", "Feather": "feather"}, "surface", ["home"])
     save(PR+"feather_duster", "c02", "Feather duster standing on its turned wooden handle with a hanging hole: a brass ferrule and a full head of curved, drooping ostrich plumes in browns.",

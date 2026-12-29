@@ -103,17 +103,17 @@ def hard_hat():
 @design(CL+"high_heel")
 def high_heel():
     RED, RED2, TAN, SOLE = "#c4101c", "#a00c16", "#d8b08a", "#3a2a24"
-    upper = [(0, .104, -.092, .026), (0, .092, -.078, .034), (0, .072, -.042, .027), (0, .046, -.004, .027), (0, .033, .040, .035), (0, .024, .080, .028), (0, .015, .120, .016), (0, .011, .142, .0105)]
-    opening = [(0, .142, -.082, .029), (0, .112, -.052, .030), (0, .083, -.018, .025), (0, .063, .020, .027), (0, .052, .048, .019)]
+    upper = [(0, .118, -.090, .025), (0, .104, -.076, .033), (0, .082, -.042, .025), (0, .050, -.004, .025), (0, .033, .040, .035), (0, .024, .080, .028), (0, .015, .120, .016), (0, .011, .142, .0105)]
+    opening = [(0, .156, -.080, .028), (0, .124, -.050, .029), (0, .090, -.018, .023), (0, .068, .018, .025), (0, .058, .044, .0165)]
     shoe = [spline("body", upper, RED),
-            box("counter_top", [0, .200, -.09], [.2, .124, .2], RED, mode="sub", rotate=[-8, 0, 0])]
+            box("counter_top", [0, .214, -.09], [.2, .124, .2], RED, mode="sub", rotate=[-8, 0, 0])]
     lining = spline("foot_hole", opening, TAN, mode="sub")
     insole = [grp("sock", [spline("floor", [(x, y-.004, z, r-.004) for x, y, z, r in upper[:6]], TAN), spline("gap", opening, TAN, mode="sub")])]
     sole = [grp("sole", [spline("under", [(x, y-.0045, z, max(.0102, r-.0022)) for x, y, z, r in upper], SOLE),
                          spline("above", [(x, y+.006, z, r+.0005) for x, y, z, r in upper], SOLE, mode="sub"), under()])]
     body = [grp("upper", shoe+[lining, under(.0015)])]
-    heel = [lathe("stiletto", [0, .044, -.096], [[.0085, -.044], [.0062, -.038], [.0052, -.012], [.0078, .016], [.0145, .034], [.022, .044]], RED),
-            cyl("tip", [0, .003, -.096], .009, .006, SOLE, round=.2)]
+    heel = [lathe("stiletto", [0, .050, -.092], [[.0085, -.050], [.0062, -.043], [.0052, -.014], [.0078, .018], [.0145, .038], [.022, .050]], RED),
+            cyl("tip", [0, .003, -.092], .009, .006, SOLE, round=.2)]
     about = "Mass: one smooth tube along the line of the foot, from the heel cup down the arch to a pointed toe. Cut: the foot opening with a tan lining, the heel top. Added: thin dark sole under it, turned stiletto heel with its tip."
     tg = T("high_heel", ["high heels", "stiletto", "pump"], {"Leather": {"material": "leather", "finish": ["lacquered"]}, "Leather_sole": "leather", "Plastic": "plastic"}, setting=["home"])
     return about, tg, [layer("Leather", body+[grp("heel", [heel[0]])], .18), layer("Leather_sole", sole, .7), layer("Plastic", [heel[1]], .5)]
@@ -121,15 +121,15 @@ def high_heel():
 # ================================================================= BALLET SHOES
 @design(CL+"ballet_shoes")
 def ballet_shoes():
-    PINK, DEEP, LIN, RIB = "#eab3ae", "#d89a98", "#f2cfc2", "#f0bdb8"
+    PINK, DEEP, LIN, RIB = "#f0bab2", "#cf8a8a", "#d9a590", "#f6cbc4"
     path = [(0, .027, -.084, .030), (0, .022, -.040, .028), (0, .020, .005, .031), (0, .022, .048, .035), (0, .018, .086, .027), (0, .017, .104, .0225)]
-    opening = [(0, .056, -.078, .025), (0, .047, -.042, .025), (0, .043, -.004, .0245), (0, .044, .034, .019)]
-    body = grp("slipper", [spline("body", path, PINK), box("lid", [0, .297, 0], [.2, .5, .4], PINK, mode="sub", round=0),
+    opening = [(0, .054, -.078, .026), (0, .042, -.040, .028), (0, .038, .005, .028), (0, .040, .048, .022)]
+    body = grp("slipper", [spline("body", path, PINK), box("lid", [0, .292, 0], [.2, .5, .4], PINK, mode="sub", round=0),
                            box("square_toe", [0, .022, -.022], [.069, .066, .270], PINK, mode="intersect", round=.55, bevel=.6),
                            spline("hole", opening, LIN, mode="sub"), under()])
-    binding = grp("binding", [spline("lip", [(x, .042, z, max(.0103, r+.0022)) for x, y, z, r in opening], DEEP),
-                              spline("in", [(x, .0435, z, r-.001) for x, y, z, r in opening], DEEP, mode="sub"),
-                              box("top", [0, .097, 0], [.2, .1, .4], DEEP, mode="sub"), box("bot", [0, -.006, 0], [.2, .09, .4], DEEP, mode="sub")])
+    binding = grp("binding", [spline("lip", [(x, .037, z, max(.0103, r+.0022)) for x, y, z, r in opening], DEEP),
+                              spline("in", [(x, .0385, z, r-.001) for x, y, z, r in opening], DEEP, mode="sub"),
+                              box("top", [0, .092, 0], [.2, .1, .4], DEEP, mode="sub"), box("bot", [0, -.006, 0], [.2, .09, .4], DEEP, mode="sub")])
     pleats = grp("toe_pleats", [rod("p", (.004, .0455, .074), (.016, .042, .098), .0017, DEEP, 1)], mirror="x")
     def strap(n, a, b, c, w=.014):
         a, b, c = np.array(a), np.array(b), np.array(c); pts = [(1-t)**2*a+2*t*(1-t)*c+t*t*b for t in np.linspace(0, 1, 7)]
@@ -215,7 +215,7 @@ def patch_(n, skin, spots, c, rise, **k):
 def kimono():
     PEACH, CORAL, ROSE, OBI, OBI2, CORD, WHITE, GOLD, DARK = "#efc9a2", "#d9685c", "#e58f7e", "#e3c077", "#cfa65a", "#8d5a34", "#f6f1e6", "#c9962f", "#8a5a4a"
     def body(g, c, n="body"):
-        return box(n, [0, .72, 0], [.46+2*g, 1.40+2*g, .25+2*g], c, bevel=.9, round=.12)
+        return box(n, [0, .72, 0], [.45+2*g, 1.40+2*g, .25+2*g], c, bevel=.9, round=.28)
     low = [box("ground", [0, -.5, 0], [3, 1, 3], PEACH, mode="sub")]
     neck = [box("vee", [0, 1.43, .12], [.15, .15, .22], WHITE, rotate=[0, 0, 45], mode="sub"), cyl("neck_hole", [0, 1.42, -.005], .074, .16, DARK, mode="sub")]
     inner = body(-.016, DARK, "hollow") | {"mode": "sub"}
@@ -226,10 +226,10 @@ def kimono():
     def sleeve(g, c, n):
         k = poly("shape", [(.17, 1.405), (.30, 1.385), (.615, .835), (.565, .690), (.335, .660), (.20, .90)], -.062, .062, c)
         return grp(n, [k, box("soft", [.39, 1.02, 0], [.50, .80, .124], c, mode="intersect", round=.45)])
-    OUT = [(.17, 1.40), (.30, 1.375), (.47, 1.06), (.505, .66), (.34, .62), (.20, .93)]
+    OUT = [(.17, 1.405), (.27, 1.385), (.36, 1.31), (.47, 1.06), (.525, .74), (.515, .66), (.47, .61), (.36, .59), (.28, .63), (.23, .73), (.19, .93)]
     def sl():
         k = [poly("shape", OUT, -.055, .055, PEACH),
-             poly("in", [(.19, 1.33), (.29, 1.33), (.45, 1.04), (.485, .70), (.355, .66), (.215, .94)], -.038, .038, DARK, mode="sub"),
+             poly("in", [(.19, 1.33), (.29, 1.33), (.45, 1.02), (.50, .72), (.43, .64), (.31, .66), (.215, .93)], -.038, .038, DARK, mode="sub"),
              box("mouth", [.50, .80, 0], [.07, .20, .076], DARK, mode="sub", round=.3),
              cyl("crease", [.335, .90, .068], .018, .55, PEACH, mode="sub", blend=.02, rotate=[0, 0, 17])]
         return grp("sleeve", k)
@@ -390,7 +390,7 @@ def yeti():
             ball("crest", [0, 2.36, .06], [.34, .30, .34], FUR, blend=.09),
             ball("jaw", [0, 2.02, .17], [.46, .34, .40], FUR, blend=.07)]
     body = core+legs+arms+[grp("headm", head, blend=.07), under()]
-    face_cut = ball("face_hole", [0, 2.12, .40], [.36, .375, .21], BLUE, mode="sub", blend=.03)
+    face_cut = ball("face_hole", [0, 2.11, .415], [.40, .42, .23], BLUE, mode="sub", blend=.03)
     mask = [ball("mask", [0, 2.11, .265], [.34, .36, .19], BLUE),
             grp("brow", [ball("b", [.070, 2.195, .345], [.150, .070, .085], BLUE2, rotate=[0, 0, 12])], mirror="x", blend=.025),
             ball("muzzle", [0, 2.045, .335], [.245, .165, .125], BLUE, blend=.035),
@@ -423,7 +423,7 @@ def yeti():
         flow = np.array(flow, float); flow -= N*flow.dot(N); flow /= np.linalg.norm(flow)
         d = flow+N*lift; d /= np.linalg.norm(d); y = -d; z = N-y*N.dot(y); z /= np.linalg.norm(z); x = np.cross(y, z)
         ctr = P_+d*l*.20-N*w*.22
-        tufts.append(lathe(f"lock{len(tufts)}", V(*ctr), [[.006, r4(-l*.66)], [r4(w*.18), r4(-l*.34)], [r4(w*.44), r4(l*.08)], [r4(w*.46), r4(l*.26)], [.012, r4(l*.45)]], c, rotate=V(*euler(np.column_stack([x, y, z]))), blend=.035))
+        tufts.append(lathe(f"lock{len(tufts)}", V(*ctr), [[.010, r4(-l*.58)], [r4(w*.24), r4(-l*.32)], [r4(w*.44), r4(l*.08)], [r4(w*.46), r4(l*.26)], [.012, r4(l*.45)]], c, rotate=V(*euler(np.column_stack([x, y, z]))), blend=.035))
     def ring_(centre, az, n, l, w, c=FUR2, lift=.2, flow=(0, -1, 0), jit=.035):
         rays = []
         for i in range(n):
@@ -432,10 +432,10 @@ def yeti():
             rays.append((o+d*1.5, -d))
         P_, N = F.hits(rays)
         for i in range(n): tuft(P_[i], N[i], flow, l*rng.uniform(.85, 1.15), w*rng.uniform(.9, 1.1), c if i % 3 else FUR, lift)
-    ring_((0, 1.84, .0), (-55, 55), 7, .24, .13, lift=.12)               # ruff under the chin
+    ring_((0, 1.80, .0), (-55, 55), 7, .21, .14, lift=.08)               # ruff under the chin
     ring_((0, 1.62, .0), (-38, 38), 3, .24, .13, lift=.10)
     ring_((0, 1.85, 0), (130, 230), 4, .32, .15, lift=.10); ring_((0, 1.55, 0), (140, 220), 3, .30, .15, lift=.10)
-    ring_((0, .97, 0), (-70, 70), 5, .26, .12); ring_((0, .97, 0), (110, 250), 5, .26, .12)
+    ring_((0, .99, 0), (-70, 70), 5, .25, .12, jit=.09); ring_((0, .97, 0), (110, 250), 5, .26, .12, jit=.08)
     for sx in (1, -1):
         out = (20, 160) if sx > 0 else (200, 340)
         ring_((sx*.52, 1.86, -.04), out, 4, .28, .13, lift=.22)
@@ -448,12 +448,12 @@ def yeti():
     for i, (x, y, z) in enumerate(((0, 2.42, .10), (.09, 2.40, .12), (-.09, 2.40, .12), (0, 2.43, -.01), (.07, 2.37, .22), (-.07, 2.37, .22))):
         P_, N = F.hits([(np.array([x, 3.4, z]), np.array([0, -1., 0]))])
         tuft(P_[0], N[0], (x*2.5, -.2, (z-.1)*2+(0 if i else -.5)), .17, .085, FUR2, .9)
-    coat = grp("fur", [grp("mass", core+legs+arms+[grp("headm", head, blend=.07)]), face_cut, grp("locks", tufts), grp("face_clear", [ball("c", [0, 2.125, .455], [.33, .33, .22], BLUE)], mode="sub", blend=.02), under(.02)])
+    coat = grp("fur", [grp("mass", core+legs+arms+[grp("headm", head, blend=.07)]), face_cut, grp("locks", tufts), grp("face_clear", [ball("c", [0, 2.11, .475], [.37, .37, .24], BLUE)], mode="sub", blend=.02), under(.02)])
     meat = [*inflate(core+legs+arms+[grp("headm", head, blend=.07)], -.045, "#a8443c"), face_cut, under()]
     about = "A big friendly yeti standing upright. Mass: barrel chest over narrower hips, short legs, long heavy arms, domed head, meat inside one fur coat. Cut: face opening, eye sockets, nostrils, smiling mouth. Added: blue-grey face, ears, blue eyes, small teeth, big hands and toed feet, large locks of hair along shoulders, arms, sides, shins and head."
     tg = T("yeti", ["abominable snowman", "snow monster"], {"Meat": "meat", "Fur": "fur", "Skin": "skin", "Bone": "bone", "Eyes": "obsidian"}, hollow=["Fur"], setting=["mountain"],
            sockets={"head": {"takes": "head", "at": [0, 2.23, .10], "size": .53}})
-    big = lambda n, k: grp(n, k, at=[0, r4(-2.10*.10), r4(-.27*.10)]) | {"size": 1.10}
+    big = lambda n, k: grp(n, k, at=[0, r4(-2.10*.22), r4(-.27*.22)]) | {"size": 1.22}
     return about, tg, [layer("Meat", [grp("flesh", meat)], .6), layer("Fur", [coat], .9), layer("Skin", [big("face", mask+[smile_lip]), *ears, *hands, *feet], .6), layer("Bone", [big("teeth", teeth)], .4), layer("Eyes", [big("eyes", eyes)], .12)]
 
 
