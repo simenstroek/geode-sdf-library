@@ -1,4 +1,5 @@
-"""Light standing figurines: well-proportioned people from a few measures, 500 to 1,300 points dressed.
+"""Light standing figurines: well-proportioned people from a few measures, 150 to 400 points dressed.
+Examples of every part: tools/designs/ev2_b10.py (ten dressed figures and a stone queen).
 
 Metres, y up, the figure faces +z, so its LEFT side is +x (m = +1) and its right side -x (m = -1). Feet stand on y = 0; `save(base=...)`
 lifts everything onto a round base by itself. A naked body is never built under clothes: trousers, shirt and sleeves ARE the body.
@@ -16,11 +17,13 @@ lifts everything onto a round base by itself. A naked body is never built under 
     f.belt(DARK, buckle=GOLD)
     f.save("everyday/props/people/man_figure", "c01", "about ...", ["man figure"], depicts="man", base=dict(r=.45, h=.07))
 
-Poses: hand(pose="rest"|"open"|"flat"|"fist") at the wrist of its arm, or f.grip("R", skin, at, axis) = a fist round a handle that goes
-through `at` along `axis` (axis points to the thumb side); build the arm so that its wrist ends near at - .06*H*knuckle direction.
+Poses: hand(pose="rest"|"open"|"wave"|"flat"|"fist") at the wrist of its arm. To hold a thing: wr = f.wrist_for("R", at, axis, r, knuckle, size),
+f.arm("R", ..., wrist=wr), f.grip("R", skin, at, axis, r=r, knuckle=knuckle, size=size) = a fist round a handle through `at` along `axis`
+(axis points to the thumb side, knuckle = the way the back of the fist points).
 f.pt(x, y, z) takes heights and widths as parts of H. f.J has the joints: neck, shoulderL/R, hipL/R, waist_y, hip_y, chest_y.
-Clothes: shirt, jacket (open front, lapels), coat (to the knees, flared, open), skirt, dress (to the floor), apron, cape, collar, belt, boots,
-gloves (= hand with a glove colour + cuff), buttons, strap. Hats: crown, tiara, tophat, cap, hardhat, cone_hat, brim_hat, hood.
+Clothes: shirt, jacket (open front, lapels; a coat is hem=.30), skirt (a dress is shirt + skirt(hem=0)), apron, cape, collar, belt, boots,
+buttons, strap; gloves are a hand in the glove colour. Hats: crown, tiara, tophat, cap, hardhat, cone_hat, brim_hat, hood, tricorn, helmet
+(use hair("under_hat", c) below a hat).
 Everything returns nothing and appends to f.L[layer]; add own shapes with f.add(layer, shape) (body coordinates, ground 0).
 A "prism" is a triangle in its XY plane (apex +y) extruded along z: size [width, height, thickness].
 Head units (f.hg(name, shapes)): chin y 0, crown y 1, eyes y .47, ears x +-.40; f.zf(x, y) = z of the face surface there."""
@@ -363,7 +366,7 @@ class Fig:
                 pts = [(x+q*(gap*H+.006*H), y, (s.front(y, g, gap*H+.006*H) if y > y1 else z+b*1.0+g)) for y in (J["sh_y"]-.01*H, J["chest_y"], y1-.01*H, y0+.01*H)]
                 s.add("Ceramic_trim", *[cap(f"edge{i}", pts[i], pts[i+1], .009*H, trim) for i in range(3)])
 
-    def skirt(s, c, hem, top=None, flare=1.0, folds=10, layer="Ceramic_skirt", r=None, seed=1, deep=1.0, depth=.80):
+    def skirt(s, c, hem, top=None, flare=1.0, folds=10, layer="Ceramic_skirt", r=None, seed=1, deep=1.0, depth=.80, clear=0):
         """A skirt or long dress part from the waist to `hem` (part of H, 0 = the floor): a turned bell with `folds` rounded ridges that fade in from the waist.
         r = radius at the hem (part of H); depth = front-to-back of the bell against its width."""
         H, J = s.H, s.J; x, z = s.x, s.z; wa, wb = s.dim["waist"]; a, _ = s.dim["hips"]; y1 = J["waist_y"] if top is None else top*H; y0 = hem*H
@@ -375,6 +378,7 @@ class Fig:
         for i in range(folds):
             th = 2*math.pi*(i+.5)/folds+rng.uniform(-.2, .2)*2*math.pi/folds; q = rng.uniform(.8, 1.15)*deep
             d = V(math.sin(th), 0, math.cos(th)); rb = .022*H*q
+            if abs(math.degrees(math.atan2(d[0], d[2]))) < clear: continue                      # a calm front for a panel or apron
             p0 = d*(at(.72)-rb*1.0)+V(0, y0+.72*n, 0); p1 = d*(at(.30)-rb*.70)+V(0, y0+.30*n, 0); p2 = d*(Re-rb*.45)+V(0, y0+.004, 0)
             kids += [cap(f"fold_hi{i}", p0, p1, rb*.8, c, blend=.018*H), cap(f"fold_lo{i}", p1, p2, rb, c, blend=.018*H)]
         kids.append(box("floor", [0, y0-1, 0], [4, 2, 4], c, mode="sub"))
@@ -398,11 +402,11 @@ class Fig:
         k = lambda d: lathe("cone", [0, y0, 0], R_([[max(p-d, .001), q] for p, q in prof]), c)
         kids = [k(0), {**k(t), "mode": "sub", "color": lining or c},
                 box("open_front", [0, y0+n*.45, cb*.30+1], [4, n*1.5, 2], lining or c, mode="sub", blend=.02*H),
-                box("back_flat", [0, y0+n/2, -(cb+.11*H*spread)-1], [4, n*2, 2], c, mode="sub", blend=.09*H)]
+                box("back_flat", [0, y0+n/2, -(cb+.13*H*spread)-1], [4, n*2, 2], c, mode="sub", blend=.035*H)]
         for i in range(folds):
             th = math.radians(115+130*i/(folds-1)); d = V(math.sin(th), 0, math.cos(th))
             def p(u, rb, o):
-                q = d*(at(u)-rb*o)+V(0, y0+u*n, 0); q[2] = max(q[2], -(cb+.11*H*spread)+rb*.5); return q
+                q = d*(at(u)-rb*o)+V(0, y0+u*n, 0); q[2] = max(q[2], -(cb+.13*H*spread)+rb*.5); return q
             kids.append(cap(f"fold{i}", p(.70, .016*H, 1.0), p(.012, .022*H, .55), .018*H, c, blend=.02*H))
         kids.append(box("floor", [0, y0-1, 0], [4, 2, 4], c, mode="sub"))
         s.add(layer, grp("cape", kids, at=R([x, 0, z])))
@@ -461,6 +465,16 @@ class Fig:
         if drape: kids.insert(1, limb("fall", [(0, .45, -.20), (0, .05, -.24), (0, -.30, -.22)], [.40, .35, .26], c, blend=.10))
         s.add(layer, s.hg("Hood", kids))
 
+    def tricorn(s, c, edge="#d8a93a", layer="Ceramic_hat"):
+        flaps = [grp(f"flap{i}", [grp("tip", [box("wall", [0, .12, 0], [1.22, .30, .060], c, round=.45), oval("swell", (0, .20, 0), .36, .035, .24, c, round=1), cap("edge_l", (-.57, .265, 0), (-.20, .325, 0), .030, edge), cap("edge_m", (-.20, .325, 0), (.20, .325, 0), .030, edge), cap("edge_r", (.20, .325, 0), (.57, .265, 0), .030, edge)], at=[0, 0, .335], rotate=[16, 0, 0])], rotate=[0, a, 0]) for i, a in enumerate((60, 180, 300))]
+        s.add(layer, s.hg("Hat", [grp("tricorn", [S("prism", "brim", [0, 0, .17], [1.20, 1.03, .060], c, rotate=[90, 0, 0]), ell("crown", (0, .06, 0), (.80, .58, .84), c), box("low", [0, -.53, 0], [2, 1, 2], c, mode="sub"), *flaps],
+                                      at=[0, .84, -.05], rotate=[-10, 0, 0], size=1.08)]))
+
+    def helmet(s, c, rim=None, layer="Ceramic_helm"):
+        """A conical helmet with a nose guard."""
+        s.add(layer, s.hg("Helmet", [grp("helmet", [lathe("cone", [0, .26, 0], [[.455, -.26], [.415, -.08], [.30, .11], [.13, .23], [.0, .30]], c), cyl("band", [0, .02, 0], .470, .10, rim or c, round=.3),
+                                                  box("nasal", [0, -.16, .455], [.095, .34, .050], rim or c, round=.5), ell("finial", (0, .57, 0), (.10, .13, .10), rim or c)], at=[0, .71, -.045], rotate=[-4, 0, 0])]))
+
     # ------------------------------------------------------------ base and file
     def head_spot(s, base_h=0.0, y=.66, size=None):
         p = s.head_point((0, y, -.035)); d = {"takes": "head", "at": [round(float(p[0]), 3), round(float(p[1]+base_h), 3), round(float(p[2]), 3)], "size": round(float((size or .78)*s.h), 3)}
@@ -469,12 +483,16 @@ class Fig:
             if s.turn[0] or s.turn[2]: d["up"] = [round(float(v), 3) for v in M@V(0, 1, 0)]
         return d
 
-    def save(s, d, cand, about, aka, depicts=None, is_="figurine", base=None, material="ceramic", finish=("painted",), spot=None, sockets=None, rough=.35, metal=None, setting=("home",), extra_tags=None):
-        """base: dict(r=radius, h=height, c=colour, square=(w, d) optional); everything else is lifted onto it. metal: {layer: metallic}."""
+    def save(s, d, cand, about, aka, depicts=None, is_="figurine", base=None, material="ceramic", finish=("painted",), spot=None, sockets=None, rough=.35, metal=None, setting=("home",), extra_tags=None, mono=None, prefix=None):
+        """base: dict(r=radius, h=height, c=colour, square=(w, d) optional); everything else is lifted onto it. metal: {layer: metallic}.
+        mono = colour of a figure carved or cast in one stuff (eyes, brows and lips a shade darker by themselves); prefix = the material word of the
+        layer names instead of "Ceramic" (Stone, Wax)."""
         bh = base["h"] if base else 0.0; layers = []
         for n, shapes in s.L.items():
+            if not shapes: continue
             shapes = [grp("figure", shapes, at=[0, round(bh, 5), 0])] if bh else shapes
-            layers.append(L(n, shapes, rough, (metal or {}).get(n, 0)))
+            if mono: shapes = [_mono(x, mono) for x in shapes]
+            layers.append(L(n.replace("Ceramic", prefix) if prefix else n, shapes, rough, (metal or {}).get(n, 0)))
         if base:
             c = base.get("c", "#d9c4a0"); r = base.get("r", .25*s.H)
             if "square" in base:
@@ -482,7 +500,7 @@ class Fig:
                 shapes = [box("slab", [0, bh*.42, 0], [w, bh*.84, dp], c, round=.06), box("top", [0, bh*.88, 0], [w*.9, bh*.24, dp*.9], c, round=.15)]
             else:
                 shapes = [cyl("disc", [s.x*0, bh*.5, 0], r, bh, c, round=.28), cyl("step", [0, bh*.93, 0], r*.90, bh*.14, c, round=.3)]
-            layers.append(L("Ceramic_base", shapes, rough, 0))
+            layers.append(L((prefix or "Ceramic")+"_base", shapes, rough, 0))
         mats = {l["name"]: ({"material": material, "finish": list(finish)} if finish else {"material": material}) for l in layers}
         kw = dict(setting=list(setting)) if setting else {}
         if depicts: kw["depicts"] = depicts
@@ -491,4 +509,12 @@ class Fig:
         save(d, cand, about, tags, layers)
 
 
+def _mono(x, c):
+    y = dict(x)
+    if "color" in y:
+        o = y["color"].lstrip("#"); lum = sum(int(o[i:i+2], 16)*w for i, w in ((0, .3), (2, .59), (4, .11)))
+        k = .66 if lum < 110 else 1.0
+        y["color"] = "#"+"".join(f"{int(int(c[i:i+2], 16)*k):02x}" for i in (1, 3, 5))
+    if "children" in y: y["children"] = [_mono(z, c) for z in y["children"]]
+    return y
 def R_(prof): return [[round(float(a), 5), round(float(b), 5)] for a, b in prof]
