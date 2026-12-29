@@ -17,6 +17,15 @@ def ring(n, at, ro, ri, h, c, axis="y", rnd=0, **k):
     q = {} if axis == "y" else {"axis": axis}
     return grp(n, [cyl("o", [0, 0, 0], ro, h, c, round=rnd, **q), cyl("i", [0, 0, 0], ri, h*3, c, mode="sub", **q)], at=list(at), **k)
 def inter(n, kids, **k): return grp(n, kids, mode="intersect", **k)
+def tri_flat(n, pts, y, h, c):
+    """Flat triangle lying on the table (x, z points)."""
+    (x0, z0), (x1, z1), (x2, z2) = pts
+    P = pts if (x1-x0)*(z2-z0)-(x2-x0)*(z1-z0) > 0 else pts[::-1]
+    kids = [box("base", [(x0+x1+x2)/3, y, (z0+z1+z2)/3], [.04, h, .04], c)]
+    for i in range(3):
+        (ax, az), (bx, bz) = P[i], P[(i+1) % 3]; a = math.atan2(bz-az, bx-ax); nx, nz = math.sin(a), -math.cos(a)
+        kids.append(box(f"cut{i}", [(ax+bx)/2+nx*.03, y, (az+bz)/2+nz*.03], [.12, .03, .06], c, mode="sub", rotate=[0, -math.degrees(a), 0]))
+    return grp(n, kids)
 OUT = {}
 def piece(f): OUT[f.__name__] = f; return f
 
@@ -178,7 +187,7 @@ def postcard():
            grp("island", [disc("sand", -.033, cy-.012, .036, .011, "#f2d58a", .0030), disc("green", -.035, cy-.006, .028, .015, "#3f9a4a", .0033),
                           inter("crop", [box("r", [0, cy+.04, z], [.3, .11, .05], "#3f9a4a")])]),
            rod("trunk", (-.040, cy+.000, z+.0020), (-.030, cy+.028, z+.0020), .0024, "#8a5a2e"),
-           *[S("cylinder", f"frond{i}", [-.030+dx, cy+.028+dy, z+.0022], [.024, .0036, .0086], "#2f8a3c", axis="z", rotate=[0, 0, a]) for i, (dx, dy, a) in enumerate([(-.010, .001, -12), (.010, .001, 16), (-.006, .007, 40), (.007, -.006, -40)])],
+           *[S("cylinder", f"frond{i}", [-.030+dx, cy+.028+dy, z+.0022], [.024, .0036, .0086], "#2f8a3c", rotate=[90, 0, a]) for i, (dx, dy, a) in enumerate([(-.010, .001, -12), (.010, .001, 16), (-.006, .007, 40), (.007, -.006, -40)])],
            tri("sail", [(.032, cy-.014), (.032, cy+.022), (.054, cy-.014)], "#ffffff", .0034), tri("jib", [(.028, cy-.014), (.028, cy+.012), (.014, cy-.014)], "#e8453c", .0036),
            flat("mast", .030, cy+.004, .0024, .040, "#6a4a30", .0032),
            tri("hull", [(.008, cy-.017), (.062, cy-.017), (.035, cy-.040)], "#8a4a2a", .0030)]
@@ -204,43 +213,49 @@ def postcard():
 # ================================================================ quilt
 @piece
 def quilt():
-    CR, CR2 = "#f3e7cc", "#d9c7a2"
+    CR, CR2 = "#f3e7cc", "#cdb78e"
     W, D = .54, .40
     def body(d=0, c=CR):
         x = lambda n, at, size, **k: box(n, at, [s+2*d for s in size], c, **k)
-        return [x("low", [.01, .045, 0], [W-.02, .086, D], round=.55), x("high", [.0, .128, -.006], [W-.03, .084, D-.022], round=.6, blend=.004),
-                S("cylinder", "fold", [-W/2+.075, .086, -.003], [.150+2*d, D-.006+2*d, .170+2*d], c, axis="z", round=.22, blend=.004)]
+        return [x("low", [.030, .042, 0], [W-.06, .082, D], round=.62), x("high", [.022, .126, -.004], [W-.07, .082, D-.016], round=.68),
+                x("core", [-.02, .084, -.002], [W-.14, .030, D-.075]),
+                S("cylinder", "fold", [-W/2+.086, .084, -.002], [.168+2*d, D-.008+2*d, .168+2*d], c, axis="z", round=.3, blend=.004)]
     cloth = [*body(),
-             box("layer_low", [.06, .046, D/2], [W-.14, .006, .016], CR2, mode="sub", round=.8), box("layer_high", [.05, .128, D/2-.018], [W-.15, .006, .016], CR2, mode="sub", round=.8),
-             box("layer_low_b", [.06, .046, -D/2], [W-.14, .006, .016], CR2, mode="sub", round=.8), box("layer_high_b", [.05, .128, -D/2+.006], [W-.15, .006, .016], CR2, mode="sub", round=.8),
-             box("end_low", [W/2, .046, 0], [.016, .006, D-.08], CR2, mode="sub", round=.8), box("end_high", [W/2-.012, .128, -.006], [.016, .006, D-.1], CR2, mode="sub", round=.8)]
-    cols = ["#c8545a", "#6f93bd", "#8fae7c", "#e2b254", "#d98fa6"]
-    nx, nz = 6, 5; px, pz = .091, .083
-    order = [[0, 9, 1, 9, 3], [9, 2, 9, 4, 9], [1, 9, 0, 9, 2], [9, 3, 9, 1, 9], [4, 9, 2, 9, 0], [9, 0, 9, 3, 9]]
+             ring("curl", [-W/2+.092, .084, D/2], .044, .034, .020, CR2, axis="z", rnd=.6, mode="sub"),
+             ring("curl_b", [-W/2+.092, .084, -D/2], .044, .034, .020, CR2, axis="z", rnd=.6, mode="sub"),
+             box("curl_tail", [-W/2+.16, .0845, D/2], [.11, .0085, .022], CR2, mode="sub", round=.7),
+             box("curl_tail_b", [-W/2+.16, .0845, -D/2], [.11, .0085, .022], CR2, mode="sub", round=.7)]
+    cols = ["#c96a6c", "#8aa6c2", "#a9b89a", "#dcc08a"]
+    nx, nz = 6, 5; px, pz = .090, .0815
     pieces = []
     for k, col in enumerate(cols):
-        cells = [box(f"sq{i}{j}", [(i-(nx-1)/2)*px, .1, (j-(nz-1)/2)*pz], [px-.002, .4, pz-.002], col) for i in range(nx) for j in range(nz) if order[i][j] == k]
-        pieces.append(grp(f"patch{k}", [grp("squares", cells), grp("skin", body(.0016, col), mode="intersect")]))
-    # a few cream squares get a smaller sprig square
-    small = [box(f"d{i}{j}", [(i-(nx-1)/2)*px, .1, (j-(nz-1)/2)*pz], [.030, .4, .030], "#b9685f", rotate=[0, 45, 0]) for i in range(nx) for j in range(nz) if order[i][j] == 9]
-    pieces.append(grp("sprigs", [grp("s", small), grp("skin", body(.0012, "#b9685f"), mode="intersect")]))
+        cells = []
+        for i in range(nx):
+            for j in range(nz):
+                for h, yy in enumerate((.042, .126)):
+                    t = (i+j+h) % 2
+                    if t == 0 and ((i+2*j+3*h)//2) % 4 == k:
+                        cells.append(box(f"sq{i}{j}{h}", [(i-(nx-1)/2)*px, yy, (j-(nz-1)/2)*pz], [px, .084, pz], col))
+        pieces.append(grp(f"patch{k}", [grp("squares", cells), grp("skin", body(.0009, col), mode="intersect")]))
+    small = [box(f"d{i}{j}", [(i-(nx-1)/2)*px, .17, (j-(nz-1)/2)*pz], [.026, .05, .026], "#b9685f", rotate=[0, 45, 0]) for i in range(nx) for j in range(nz) if (i+j) % 2 == 0]
+    pieces.append(grp("sprigs", [grp("s", small), grp("skin", body(.0006, "#b9685f"), mode="intersect")]))
     tags = T("quilt", ["blanket", "patchwork quilt", "comforter"], {"Cotton": "cotton"}, "surface", ["home", "bedroom"])
-    save(PR+"quilt", "Patchwork quilt folded into a soft stack: two thick rounded folds joined by a rolled edge on one side, the layer creases on the open sides, squares of five colours and cream squares with a small diamond.",
-         tags, [L("Cotton", [grp("quilt", cloth), *pieces], .9)])
+    save(PR+"quilt", "Patchwork quilt folded double into a soft stack: two puffy layers joined by a round fold with the curl showing at its ends, a patchwork of rose, blue, sage and straw squares between cream ones, small diamonds on the top cream squares.",
+         tags, [L("Cotton", [grp("quilt", cloth), *pieces], .92)])
 
 
 # ================================================================ stickers
 @piece
 def stickers():
     WH, PA = "#fbfaf6", "#e9e5da"
-    paper = [box("sheet", [0, .0022, 0], [.132, .0044, .180], PA, round=.06)]
+    paper = [box("sheet", [0, .0022, 0], [.130, .0044, .176], PA, round=.06)]
     y0 = .0046
     def star(r, c, h, y):
         ri = r*.50
         kids = [S("polygon", "core", [0, y, 0], [2*ri*1.02, h, 2*ri*1.02], c, points=5, rotate=[0, 36, 0])]
         for i in range(5):
-            a = i*72
-            kids.append(grp(f"pt{i}", [S("prism", "p", [0, y, -(ri*.81+(r-ri*.81)/2)], [2*ri*.60, h, r-ri*.81], c, rotate=[0, 180, 0])], rotate=[0, a, 0]))
+            pt = lambda rr, deg: (rr*math.sin(math.radians(deg)), -rr*math.cos(math.radians(deg)))
+            kids.append(tri_flat(f"pt{i}", [pt(r, i*72), pt(ri*.92, i*72+40), pt(ri*.92, i*72-40)], y, h, c))
         return kids
     def heart(r, c, h, y):
         return [cyl("l", [-r*.45, y, -r*.2], r*.55, h, c), cyl("rr", [r*.45, y, -r*.2], r*.55, h, c), box("v", [0, y, r*.15], [r*.99, h, r*.99], c, rotate=[0, 45, 0])]
@@ -253,7 +268,7 @@ def stickers():
         return out
     def cat(r, c, h, y):
         return [ball("x", [0, y, 0], [.0001]*3, c), S("cylinder", "body", [0, y, r*.34], [r*.95, h, r*1.2], c), cyl("head", [0, y, -r*.34], r*.42, h, c),
-                S("prism", "earl", [-r*.27, y, -r*.72], [r*.34, h, r*.42], c, rotate=[0, 180, 0]), S("prism", "earr", [r*.27, y, -r*.72], [r*.34, h, r*.42], c, rotate=[0, 180, 0]),
+                tri_flat("earl", [(-r*.42, -r*.55), (-r*.06, -r*.60), (-r*.34, -r*1.05)], y, h, c), tri_flat("earr", [(r*.42, -r*.55), (r*.06, -r*.60), (r*.34, -r*1.05)], y, h, c),
                 box("tail", [r*.55, y, r*.70], [r*.75, h, r*.22], c, round=.9, rotate=[0, 35, 0]),
                 cyl("eyel", [-r*.15, y+.0004, -r*.36], r*.07, h, "#2c2430"), cyl("eyer", [r*.15, y+.0004, -r*.36], r*.07, h, "#2c2430")]
     spots = [(-.042, -.064, star, .020, "#3fa9e0"), (.001, -.065, star, .021, "#f6c22c"), (.043, -.063, flower, .019, "#8a5cc4"),
@@ -323,22 +338,39 @@ def funnel():
 # ================================================================ napkin
 @piece
 def napkin():
-    RD, RD2, RD3, WH, GO = "#d8392f", "#bd2b24", "#e65247", "#f6f1e8", "#e0b64c"
+    RD, RD2, RD3, WH, GO = "#d8392f", "#b3241e", "#ee5c50", "#f6f1e8", "#e8bc4e"
+    # a folded peak: a block sliced by four sloping planes
+    y0, apex = .020, (-.012, .165, -.008)
+    feet = {"l": (-.112, 0), "r": (.104, 0), "f": (0, .072), "b": (0, -.078)}
     def tent(d=0, c=RD):
-        # a standing pointed fold: cone-shaped cloth, flatter front to back
-        P = [[.066+d, -.075], [.064+d, -.066], [.046+d, -.022], [.028+d, .020], [.012+d, .058], [.0055+d, .072], [0, .076+d]]
-        return [lathe("front_cone", [0, .097, .004], P, c), lathe("back_cone", [-.006, .091, -.016], [[.060+d, -.069], [.040+d, -.020], [.018+d, .036], [.006+d, .058], [0, .062+d]], c)]
-    base = [box("pad1", [0, .0060, 0], [.208, .012, .200], RD2, round=.45), box("pad2", [-.003, .0160, -.003], [.196, .010, .188], RD, round=.45)]
-    t = tent(); t[1]["blend"] = .010
-    flap = [grp("front_folds", [rod("fold_l", (-.052, .030, .050), (-.004, .158, .014), .0085, RD3, round=.8),
-                                rod("fold_r", (.058, .030, .040), (-.004, .158, .014), .0085, RD3, round=.8)]),
-            rod("seam_groove", (.004, .022, .071), (-.004, .160, .016), .0042, RD2, mode="sub")]
-    def stripe(n, y, h, c, d): return grp(n, [box("band", [0, y, 0], [.3, h, .3], c), grp("skin", tent(d, c), mode="intersect")])
-    cloth = [*base, grp("tent", [*t, *flap]), stripe("stripe_lo", .036, .006, WH, .0014), stripe("stripe_hi", .048, .006, WH, .0014),
-             box("hem", [0, .0165, .087], [.180, .0112, .0055], WH, round=.4), box("hem_side", [.092, .0165, -.003], [.0055, .0112, .176], WH, round=.4, mirror="x")]
-    gold = [stripe("ring", .070, .016, GO, .0050), ]
+        kids = [box("core", [0, y0+.09-.006, 0], [.30, .18, .24], c)]
+        for n, (fx, fz) in feet.items():
+            if fz == 0:
+                dx, dy = apex[0]-fx, apex[1]-y0; a = math.atan2(dy, dx); nx, ny = -math.sin(a), math.cos(a)
+                if ny < 0: nx, ny = -nx, -ny
+                kids.append(box("cut_"+n, [(apex[0]+fx)/2+nx*(.15+d), (apex[1]+y0)/2+ny*(.15+d), 0], [.7, .30, .5], c, mode="sub", blend=.014, rotate=[0, 0, math.degrees(math.atan2(-nx, ny))]))
+            else:
+                dz, dy = apex[2]-fz, apex[1]-y0; L_ = math.hypot(dz, dy); ny, nz = abs(dz)/L_, (1 if fz > 0 else -1)*dy/L_
+                kids.append(box("cut_"+n, [0, (apex[1]+y0)/2+ny*(.15+d), (apex[2]+fz)/2+nz*(.15+d)], [.6, .30, .5], c, mode="sub", blend=.014, rotate=[math.degrees(math.atan2(nz, ny)), 0, 0]))
+        return kids
+    def side_of(n, p0, p1, right, c):
+        """Half space beside the line p0..p1 (seen from the front), as an intersect box."""
+        a = math.atan2(p1[1]-p0[1], p1[0]-p0[0]); nx, ny = math.sin(a), -math.cos(a)
+        if (nx > 0) != right: nx, ny = -nx, -ny
+        return inter(n, [box("k", [(p0[0]+p1[0])/2+nx*.2, (p0[1]+p1[1])/2+ny*.2, 0], [.8, .4, .4], c, rotate=[0, 0, math.degrees(a)])])
+    A = (apex[0]+.002, apex[1]+.004)
+    e1, e2 = (-.040, .018), (.030, .018)
+    flap_r = grp("flap_right", [*tent(.0075, RD3), side_of("edge", e1, A, True, RD3), inter("low", [box("k", [0, .12, 0], [.5, .202, .5], RD3)])])
+    flap_l = grp("flap_left", [*tent(.0038, RD2), side_of("edge", e2, (A[0]-.020, A[1]), False, RD2), inter("low", [box("k", [0, .12, 0], [.5, .202, .5], RD2)])])
+    base = [box("pad1", [0, .0065, 0], [.262, .013, .178], RD2, round=.45), box("pad2", [-.003, .0170, -.002], [.250, .010, .168], RD, round=.45)]
+    def stripe(n, y, h, c, d): return grp(n, [box("band", [0, y, 0], [.4, h, .4], c), grp("skin", tent(d, c), mode="intersect")])
+    cloth = [*base, grp("tent", tent(), blend=0), flap_l, flap_r, stripe("stripe_lo", .038, .0065, WH, .0086), stripe("stripe_hi", .051, .0065, WH, .0086),
+             box("hem", [0, .0175, .0815], [.232, .0108, .0060], WH, round=.4), box("hem_side", [.121, .0175, -.002], [.0060, .0108, .156], WH, round=.4, mirror="x")]
+    a = math.atan2(A[1]-e1[1], A[0]-e1[0])
+    gold = [grp("band", [grp("skin", tent(.0094, GO)), inter("strip", [box("k", [(e1[0]+A[0])/2+math.sin(a)*.006, (e1[1]+A[1])/2-math.cos(a)*.006, .05], [.4, .012, .11], GO, rotate=[0, 0, math.degrees(a)])]),
+                          inter("low", [box("k", [0, .12, .05], [.5, .200, .11], GO)])])]
     tags = T("napkin", ["serviette", "cloth napkin"], {"Cloth": "cloth", "Brass": "brass"}, "surface", ["kitchen"])
-    save(KI+"napkin", "Red cloth napkin folded into a standing peak on a folded square: two overlapping front folds with a crease, two white stripes, a white hem and a golden band round the fold.",
+    save(KI+"napkin", "Red cloth napkin folded into a peak on a folded base: two overlapping front flaps with clean fold edges, a golden band along the outer flap, two white stripes and a white hem.",
          tags, [L("Cloth", cloth, .9), L("Brass", gold, .3, .85)])
 
 
@@ -386,7 +418,7 @@ def thermos():
 # ================================================================ toothpicks
 @piece
 def toothpicks():
-    B, B2, B3, W1, W2 = "#2f7fd6", "#1f5fa8", "#6fb0ee", "#e7c58c", "#d4ab6c"
+    B, B2, B3, W1, W2 = "#2f7fd6", "#1f5fa8", "#6fb0ee", "#f6dcae", "#eac88e"
     pot = [lathe("pot", [0, .022, 0], [[.0220, -.022], [.0245, -.019], [.0245, .019], [.0235, .022]], B),
            cyl("bore", [0, .030, 0], .0205, .050, B2, mode="sub"),
            ring("lip", [0, .0435, 0], .0258, .0205, .0042, B3, rnd=.6), ring("thread", [0, .0375, 0], .0253, .0240, .0022, B3, rnd=.6),
@@ -396,11 +428,11 @@ def toothpicks():
     for i in range(46):
         r = .0178*math.sqrt((i+.5)/46); a = i*2.39996
         x, z = r*math.cos(a), r*math.sin(a)
-        lx, lz = x*.30+rnd.uniform(-.0035, .0035), z*.30+rnd.uniform(-.0035, .0035)
-        top = .069+rnd.uniform(-.004, .004)-r*.18
+        lx, lz = x*.42+rnd.uniform(-.0035, .0035), z*.30+rnd.uniform(-.0035, .0035)
+        top = .083+rnd.uniform(-.004, .004)-r*.30
         p0 = (x*.85, .010, z*.85); p1 = (x+lx, top, z+lz); c = W1 if i % 3 else W2
-        m = [p0[j]+(p1[j]-p0[j])*.86 for j in range(3)]
-        wood.append(rod(f"pick{i}", p0, m, .00125, c)); wood.append(rod(f"point{i}", m, p1, .00125, c, cone=.8))
+        m = [p0[j]+(p1[j]-p0[j])*.82 for j in range(3)]
+        wood.append(rod(f"pick{i}", p0, m, .00125, c)); wood.append(rod(f"point{i}", p1, m, .00125, c, cone=.92))
     tags = T("toothpicks", ["toothpick", "cocktail sticks"], {"Ceramic": "ceramic", "Lumber": "lumber"}, "surface", ["kitchen"])
     save(KI+"toothpicks", "Small blue holder with a lip, thread ring and foot band, packed with pointed wooden toothpicks that fan out above the rim.",
          tags, [L("Ceramic", pot, .2), L("Lumber", wood, .7)])
@@ -409,7 +441,7 @@ def toothpicks():
 # ================================================================ amber
 @piece
 def amber():
-    A, A2, A3, A4 = "#f09a12", "#d97e08", "#ffbe38", "#ffe09a"
+    A, A2, A3, A4 = "#fca414", "#e8890a", "#ffc63e", "#ffeab0"
     f = .0235
     def mass(d=0, c=A):
         e = lambda n, at, size, **k: ball(n, at, [s+2*d for s in size], c, **k)
@@ -419,12 +451,12 @@ def amber():
                         box("front_face", [0, .05, f+.05], [.2, .2, .1], A3, mode="sub"),
                         box("floor", [0, -.05, 0], [.3, .104, .3], A2, mode="sub")])
     am = [lump,
-          grp("clear_window", [cyl("w", [.000, .040, f-.0010], .0285, .0026, A3, axis="z", round=.8), S("cylinder", "w2", [-.012, .050, f-.0009], [.036, .0026, .030], A3, axis="z", round=.8)]),
-          grp("glint", [S("cylinder", "g", [-.029, .060, f-.0006], [.007, .0026, .020], A4, axis="z", rotate=[0, 0, -38], round=.8), cyl("g2", [-.035, .046, f-.0006], .0028, .0026, A4, axis="z", round=.8)])]
+          grp("clear_window", [S("cylinder", "w", [.001, .042, f-.0010], [.064, .0026, .044], A3, rotate=[90, 0, 10], round=.8)]),
+          grp("glint", [S("cylinder", "g", [-.029, .060, f-.0006], [.007, .0026, .020], A4, rotate=[90, 0, -38], round=.8), cyl("g2", [-.035, .046, f-.0006], .0028, .0026, A4, axis="z", round=.8)])]
     I, I2, WG = "#4a1f08", "#6e3110", "#c9701c"
     z = f+.0008
-    bug = [S("cylinder", "wing1", [.008, .055, f+.0003], [.013, .0022, .030], WG, axis="z", rotate=[0, 0, -38], round=.5),
-           S("cylinder", "wing2", [.018, .047, f+.0001], [.011, .0022, .028], WG, axis="z", rotate=[0, 0, -64], round=.5),
+    bug = [S("cylinder", "wing1", [.008, .055, f+.0003], [.016, .0022, .038], WG, rotate=[90, 0, -38], round=.5),
+           S("cylinder", "wing2", [.018, .047, f+.0001], [.014, .0022, .034], WG, rotate=[90, 0, -64], round=.5),
            ball("abdomen", [.011, .035, z], [.022, .010, .0050], I2, rotate=[0, 0, -20]),
            ball("thorax", [-.002, .040, z], [.012, .010, .0055], I), ball("head", [-.0105, .0425, z], [.0082, .0082, .0050], I),
            ball("eye", [-.0125, .0442, z+.0020], .0028, "#20100a")]
@@ -432,7 +464,7 @@ def amber():
         for j in range(2): bug.append(rod(f"leg{i}{j}", (*pts[j], z), (*pts[j+1], z), .00105, I, round=.6))
     tags = T("amber", ["amber stone", "fossil", "bug in amber"], {"Amber": "amber", "Shell_insect": "shell"}, "surface", ["home", "forest"])
     save(NA+"amber", "Polished lump of amber standing on a flat base, a flattened clear face with a glint, and a winged insect with legs and feelers showing in it.",
-         tags, [L("Amber", am, .08, .1), L("Shell_insect", bug, .3)])
+         tags, [L("Amber", [grp("real_size", am, size=.7)], .08, .1), L("Shell_insect", [grp("real_size", bug, size=.7)], .3)])
 
 
 # ================================================================ anthill
@@ -448,7 +480,7 @@ def anthill():
                           ball("skirt", [.11, .0, .10], [.34, .07, .30], S1, blend=.04), ball("skirt2", [-.15, .0, -.07], [.30, .06, .34], S1, blend=.04),
                           ball("skirt3", [.10, .0, -.15], [.26, .055, .24], S1, blend=.04), ball("bulge", [-.075, .07, .06], [.16, .10, .15], S1, blend=.05),
                           box("floor", [0, -.1, 0], [1, .2, 1], S2, mode="sub")]),
-            ring("rim", [0, .236, 0], .066, .030, .022, S3, rnd=.9, blend=.01),
+            ring("rim", [0, .232, 0], .074, .032, .028, S3, rnd=.9, blend=.028),
             lathe("hole", [0, .238, 0], [[.012, -.070], [.024, -.030], [.040, .030]], "#3a2415", mode="sub"),
             ]
     rnd = random.Random(3)
@@ -488,7 +520,7 @@ def blade(n, at, d, length, width, thick, c, **k):
 @piece
 def bamboo():
     rnd = random.Random(11)
-    canes = [(-.02, .02, 3.05, .048, -.02, 0), (-.24, .08, 2.45, .040, -.13, .04), (.22, -.04, 2.70, .043, .10, -.03), (.34, .14, 1.95, .032, .24, .08), (-.16, -.22, 2.20, .035, -.07, -.12), (.10, .24, 1.45, .028, .06, .12), (-.36, -.06, 1.30, .026, -.20, -.02)]
+    canes = [(-.02, .02, 3.05, .055, -.02, 0), (-.24, .08, 2.45, .047, -.13, .04), (.22, -.04, 2.70, .050, .10, -.03), (.34, .14, 1.95, .032, .24, .08), (-.16, -.22, 2.20, .035, -.07, -.12), (.10, .24, 1.45, .028, .06, .12), (-.36, -.06, 1.30, .026, -.20, -.02)]
     cane, leaf = [], []
     greens, nodec = ["#86b833", "#74a82c", "#94c23c"], "#d3dd8c"
     for i, (x, z, h, r, lx, lz) in enumerate(canes):
@@ -513,7 +545,7 @@ def bamboo():
             for q, (side, up, ln) in enumerate([(-.95, .10, .30), (-.35, -.55, .34), (.30, .55, .32), (.90, -.20, .36), (.05, .02, .38)]):
                 if q == 4 and j % 2: continue
                 d = (ox*.75+(-oz)*side*.75, up*.8+rnd.uniform(-.12, .12), oz*.75+ox*side*.75)
-                leaf.append(blade(f"leaf{i}_{k}_{q}", tip, d, ln*rnd.uniform(.9, 1.15), .058, .012, ["#4f9a2c", "#64ac33", "#3f8426"][(q+j) % 3]))
+                leaf.append(blade(f"leaf{i}_{k}_{q}", [tip[c_]-unit(d)[c_]*.035 for c_ in range(3)], d, ln*1.3*rnd.uniform(.9, 1.15), .085, .022, ["#4f9a2c", "#64ac33", "#3f8426"][(q+j) % 3]))
     soil = [lathe("mound", [0, .045, 0], [[.55, -.045], [.46, -.010], [.28, .025], [0, .045]], "#8a5a34")]
     for i, (x, z, h) in enumerate([(.02, -.10, .28), (-.30, .20, .18)]):
         cane.append(lathe(f"shoot{i}", [x, .02+h/2, z], [[.038, -h/2], [.040, -h/6], [.024, h/4], [0, h/2]], "#b59a58"))
@@ -580,13 +612,13 @@ def coal():
             a = [rnd.uniform(20, 70), rnd.uniform(0, 90), rnd.uniform(20, 70)]
             kids.append(inter(f"cut{i}", [box("k", [0, 0, 0], [2*r*rnd.uniform(1.08, 1.30)*sq[0], 2*r*rnd.uniform(1.08, 1.30)*sq[1], 2*r*rnd.uniform(1.10, 1.32)*sq[2]], c, rotate=R(a))]))
         return grp(n, kids, at=at, rotate=rot)
-    C1, C2, C3 = "#2b2d34", "#35373f", "#222329"
+    C1, C2, C3 = "#3c404a", "#4a4e59", "#32353d"
     co = [lump("big", [-.02, .072, -.012], .068, [8, 24, -6], C1), lump("right", [.098, .042, .020], .045, [0, -30, 12], C2), lump("front", [.026, .036, .082], .039, [-10, 50, 4], C3),
           lump("left", [-.112, .037, .040], .041, [6, -15, -10], C2), lump("back", [.052, .038, -.092], .042, [0, 65, 8], C3), lump("on_top", [.034, .116, .016], .034, [20, 40, 25], C2),
           lump("small", [-.070, .022, .100], .025, [12, 10, 30], C1), lump("small2", [.118, .019, .082], .021, [0, 35, 15], C1)]
     tags = T("coal", ["coal lumps", "lump of coal", "charcoal lumps", "coals"], {"Coal": "coal"}, "surface", ["home", "town"])
     save(NA+"coal", "Small heap of angular black coal lumps with broken flat faces: one big lump, one resting on it and smaller ones round the foot.",
-         tags, [L("Coal", co, .28, .25)])
+         tags, [L("Coal", co, .2, .35)])
 
 
 # ================================================================ dirt pile
@@ -600,13 +632,13 @@ def dirt_pile():
                          box("floor", [0, -.2, 0], [3, .4, 3], S2, mode="sub")])]
     rnd = random.Random(5)
     for i, (a, r, y, s) in enumerate([(8, .47, .03, .11), (40, .36, .10, .085), (75, .58, .02, .075), (110, .30, .17, .07), (150, .50, .035, .09), (188, .22, .27, .075), (215, .56, .02, .10), (262, .38, .09, .08),
-                                      (295, .57, .02, .065), (330, .26, .22, .09), (355, .63, .016, .055), (130, .62, .016, .05), (245, .66, .014, .045), (20, .13, .355, .07)]):
+                                      (295, .57, .02, .065), (330, .26, .22, .09), (355, .53, .016, .055), (130, .55, .016, .05), (245, .57, .014, .045), (20, .13, .355, .07)]):
         t = math.radians(a)
         soil.append(grp(f"clod{i}", [ball("a", [0, 0, 0], [s, s*.72, s*.85], S3 if i % 3 == 0 else S1 if i % 3 == 1 else S2), ball("b", [s*.30, s*.12, s*.12], [s*.62, s*.55, s*.6], S1, blend=s*.08)],
                         at=R([r*math.sin(t), y, r*math.cos(t)]), rotate=[0, rnd.uniform(0, 180), rnd.uniform(-20, 20)]))
     stones = []
     for i, (x, y, z, s) in enumerate([(.30, .09, .30, .085), (-.42, .05, .26, .07), (-.16, .20, .27, .055), (.50, .03, -.10, .075), (-.30, .12, -.31, .065)]):
-        stones.append(grp(f"stone{i}", [ball("s", [0, 0, 0], [s*1.2, s*.75, s], "#9d978c" if i % 2 else "#878178"), box("flat", [0, s*.55, 0], [s*2, s*.55, s*2], "#9d978c", mode="sub", rotate=[0, 0, 14])], at=[x, y, z], rotate=[0, i*50, 0]))
+        stones.append(grp(f"stone{i}", [ball("s", [0, 0, 0], [s*1.2, s*.75, s], "#948878" if i % 2 else "#7f7466"), box("flat", [0, s*.55, 0], [s*2, s*.55, s*2], "#948878", mode="sub", rotate=[0, 0, 14])], at=[x, y, z], rotate=[0, i*50, 0]))
     tags = T("dirt_pile", ["pile of dirt", "soil pile", "heap of earth", "mound"], {"Soil": "soil", "Stone": "stone"}, "ground", ["garden", "farm"])
     save(NA+"dirt_pile", "Heap of dark brown earth with a pointed top and uneven shoulders spreading into a low skirt, clods of different sizes down its sides and a few small stones half bedded in it.",
          tags, [L("Soil", soil, .97), L("Stone", stones, .85)])

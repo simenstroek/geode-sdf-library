@@ -274,7 +274,7 @@ def observatory():
           seg("finder", 1.2, 4.0, .22, DK) if False else {"name": "finder", "brush": "cylinder", "from": [1.2, py+dy*1.2+.6, pz+dz*1.2-.4], "to": [1.2, py+dy*4.0+.6, pz+dz*4.0-.4], "radius": .2, "color": DK, "blend": 0},
           cyl("finder_arm", [1.0, py+dy*2.4+.5, pz+dz*2.4-.35], .09, .5, GRD, axis="x"))
     n_ = at(5.75)
-    b.add("Clear_glass", ball("lens", n_, [2.1, 2.1, .7], "#3f8fd6", rotate=[-el, 0, 0]), ball("glint", P(-.35, n_[1]+.35+dy*.34, n_[2]-.25+dz*.34), [.4, .4, .16], "#d8f0ff", rotate=[-el, 0, 0]))
+    b.add("Clear_glass", ball("lens", n_, [2.1, 2.1, .7], "#3f8fd6", rotate=[-el, 0, 0]), ball("glint", P(-.35, n_[1]+.55+dy*.12, n_[2]-.55+dz*.12), [.34, .5, .2], "#d8f0ff", rotate=[-el, 0, 0]))
     b.add("Steel_scope", cyl("axle", [0, py, pz], .36, 3.3, GRD, axis="x"), box("yoke", [1.45, 7.0, pz], [.35, 1.9, .9], GR, round=.2, mirror="x"),
           box("cradle", [0, 6.45, pz], [3.2, .45, 1.3], GR, round=.15), cyl("pier", [0, 6.3, pz], .9, .5, GRD))
     # ---- entrance porch and steps
@@ -384,11 +384,281 @@ def post_office():
     b.d["Concrete"][-1]["name"] = "pavement_back"
     roof_units(b, 7.72, [(-3.0, -1.6, 1.3, 1.0), (2.6, -.4, .9, .8)])
     mats = {"Brick": "brick", "Concrete": "concrete", "Lumber": {"material": "lumber", "finish": ["painted"]}, "Wood_door": {"material": "wood", "finish": ["painted"]},
-            "Wood_door_r": {"material": "wood", "finish": ["painted"]}, "Clear_glass": "clear_glass", "Steel": "steel", "Steel_roof": "steel", "Lamp": "clear_glass", "Terracotta": "terracotta", "Moss": "moss"}
+            "Wood_door_r": {"material": "wood", "finish": ["painted"]}, "Clear_glass": "clear_glass", "Steel": "steel", "Steel_roof": "steel", "Lamp": "lamp", "Terracotta": "terracotta", "Moss": "moss"}
     tg = tags("post_office", ["post office", "mail office", "postal building"], mats, parts={"door_left": part_l, "door_right": part_r}, hollow=("Brick", "Concrete", "Steel_roof", "Steel"), setting=("town",))
     write(D, "c01", "Post office: two-storey brick block with stone quoins, base, string course and cornice, stone porch with blue double door and fanlight up five steps, arched lower windows, envelope crest, blue mail box.", tg, b.layers())
 
 
+# ================================================================= power plant
+def power_plant():
+    D = B+"power_plant"
+    CO, COD, BR, BRD, MORT, RED, WH, ST, STD, RF, DK, FR = "#cbc5b3", "#a9a392", "#a4563a", "#7e3f2b", "#c49a82", "#bf4a38", "#eee9dc", "#a7adb3", "#6c737b", "#7a8086", "#333a42", "#565d66"
+    b = Bag()
+    b.add("Concrete", box("ground", [0, .35, 0], [56, .7, 40], "#a8a398"),
+          box("joints", [0, .7, 0], [.1, .14, 42], "#8b877d", mode="sub", repeat=lin(7, 1, 1, 7, 0, 0)), box("joints_z", [0, .7, 0], [58, .14, .1], "#8b877d", mode="sub", repeat=lin(1, 1, 5, 0, 0, 7)))
+    # ---- cooling tower: a waisted shell on slanted legs, open at the top
+    cx, cz, y0 = -15.0, -3.0, .6
+    outer = [[11.0, 1.6], [9.6, 6], [8.0, 12], [7.1, 17], [6.9, 21], [7.3, 25], [7.9, 28.5]]
+    inner = [[r-.55, y] for r, y in outer]
+    inner[0] = [10.45, 1.4]; inner[-1] = [7.35, 29.5]
+    b.add("Concrete_tower", grp("tower", [lathe("shell", [0, 0, 0], [[11.0, 1.55]]+outer[1:]+[[0, 28.51]], CO), lathe("hole", [0, 0, 0], inner, "#6f6a5e", mode="sub"),
+                                          cyl("floor_cut", [0, 1.5, 0], 10.4, 1.0, "#6f6a5e", mode="sub")], at=[cx, y0, cz]))
+    b.add("Concrete_tower", lathe("lip", [cx, y0+28.4, cz], [[8.2, -.35], [8.25, .2], [0, .201]], COD) if False else grp("lip", [cyl("o", [0, 0, 0], 8.25, .6, COD), cyl("i", [0, 0, 0], 7.3, 1.2, "#6f6a5e", mode="sub")], at=[cx, y0+28.5, cz]),
+          grp("foot", [cyl("o", [0, 0, 0], 11.3, .5, COD), cyl("i", [0, 0, 0], 10.3, 1.0, COD, mode="sub")], at=[cx, y0+1.6, cz]),
+          grp("legs", [rod("leg_a", (0, -1.55, 11.2), (1.5, .15, 10.75), .3, COD), rod("leg_b", (0, -1.55, 11.2), (-1.5, .15, 10.75), .3, COD)], at=[cx, y0+1.6, cz], repeat=rad(16, 0, "y")),
+          grp("basin", [cyl("o", [0, 0, 0], 11.9, .5, COD), cyl("i", [0, 0, 0], 11.3, 1.0, COD, mode="sub")], at=[cx, y0+.3, cz]))
+    # ---- boiler hall in brick
+    hx, hz, HW, HD, HH = 8.0, -4.0, 9.0, 7.5, 13.0
+    top = .7+HH
+    cuts = []
+    def tall(turn, x, y, z, w, h, nm):
+        put = lambda kids: face(nm, x, y, z, turn, kids)
+        cuts.append(put([box("h", [0, 0, 0], [w, h, .9], DK)]))
+        b.add("Steel_frame", put([grp("ring", [box("o", [0, 0, -.2], [w+.04, h+.04, .3], FR), box("i", [0, 0, 0], [w-.36, h-.36, 1.2], FR, mode="sub")]),
+                                  box("mv", [0, 0, -.24], [.14, h-.3, .16], FR), box("mh", [0, h*.18, -.24], [w-.3, .14, .162], FR), box("mh2", [0, -h*.18, -.24], [w-.3, .14, .158], FR)]))
+        b.add("Clear_glass", put([box("p", [0, 0, -.38], [w-.2, h-.2, .08], GLASS), box("glint", [-w*.2, 0, -.33], [w*.1, h*.6, .02], GLINT, rotate=[0, 0, -20])]))
+        b.add("Concrete", put([box("sill", [0, -h/2-.14, .1], [w+.4, .28, .5], COD), box("lintel", [0, h/2+.18, .08], [w+.4, .36, .36], COD)]))
+    zf, zb = hz+HD, hz-HD
+    for i, x in enumerate((-6.3, -2.1, 2.1, 6.3)):
+        tall(0, hx+x, 8.6, zf, 2.2, 6.0, f"wf{i}"); tall(180, hx+x, 7.4, zb, 2.2, 8.0, f"wb{i}")
+    for i, z in enumerate((-4.2, 0, 4.2)):
+        tall(90, hx+HW, 8.0, hz+z, 2.2, 7.0, f"wr{i}"); tall(-90, hx-HW, 8.0, hz+z, 2.2, 7.0, f"wl{i}")
+    b.add("Brick", grp("hall", [box("block", [hx, .7+HH/2-.05, hz], [2*HW, HH+.1, 2*HD], BR), box("well", [hx, top, hz], [2*HW-.9, 1.6, 2*HD-.9], RF, mode="sub"), grp("openings", cuts, mode="sub")]),
+          box("courses", [hx, 7.2, hz], [2*HW+.6, .05, 2*HD+.6], BRD, mode="seam", blend=.05, repeat=lin(1, 16, 1, 0, .75, 0)),
+          box("pilaster_f", [hx, 7.2, zf+.12], [.8, 13.0, .34], BRD, repeat=lin(5, 1, 1, 4.2, 0, 0)), box("pilaster_b", [hx, 7.2, zb-.12], [.8, 13.0, .34], BRD, repeat=lin(5, 1, 1, 4.2, 0, 0)),
+          box("pil_side", [hx+HW+.12, 7.2, hz], [.34, 13.0, .8], BRD, repeat=lin(1, 1, 4, 0, 0, 4.2)), box("pil_side_l", [hx-HW-.12, 7.2, hz], [.34, 13.0, .8], BRD, repeat=lin(1, 1, 4, 0, 0, 4.2)))
+    def rect(n, x0, x1, z0, z1, y, h, out, c, lay="Concrete"):
+        b.add(lay, grp(n, [box("o", [(x0+x1)/2, y, (z0+z1)/2], [x1-x0+2*out, h, z1-z0+2*out], c), box("i", [(x0+x1)/2, y, (z0+z1)/2], [x1-x0-.9, h+1, z1-z0-.9], c, mode="sub")]))
+    rect("cornice", hx-HW, hx+HW, zb, zf, top-.1, .55, .45, COD)
+    rect("plinthband", hx-HW, hx+HW, zb, zf, 1.3, 1.2, .25, COD)
+    # roof rail and roof plant
+    for n_, z in (("f", zf-.6), ("b", zb+.6)):
+        b.add("Steel", box(f"rail_{n_}", [hx, top+1.3, z], [2*HW-1.0, .14, .14], STD), box(f"rail2_{n_}", [hx, top+.7, z], [2*HW-1.0, .1, .1], STD),
+              box(f"post_{n_}", [hx, top+.55, z], [.14, 1.6, .14], STD, repeat=lin(10, 1, 1, 1.87, 0, 0)))
+    for n_, x in (("l", hx-HW+.6), ("r", hx+HW-.6)):
+        b.add("Steel", box(f"rail_{n_}", [x, top+1.3, hz], [.14, .14, 2*HD-1.0], STD), box(f"rail2_{n_}", [x, top+.7, hz], [.1, .1, 2*HD-1.0], STD),
+              box(f"post_{n_}", [x, top+.55, hz], [.14, 1.6, .14], STD, repeat=lin(1, 1, 7, 0, 0, 2.3)))
+    ry = top-.8
+    b.add("Steel", box("plant", [hx-3.5, ry+1.2, hz+2.0], [7.0, 2.4, 4.0], ST, round=.04), box("plant_louvre", [hx-3.5, ry+1.2, hz+4.0], [6.0, .14, .2], DK, mode="sub", repeat=lin(1, 4, 1, 0, .42, 0)),
+          box("plant_lid", [hx-3.5, ry+2.5, hz+2.0], [7.3, .22, 4.3], STD), cyl("drum", [hx-4.0, ry+1.0, hz-3.6], 1.1, 6.0, ST, axis="x", round=.2),
+          box("drum_saddle", [hx-4.0, ry+.3, hz-3.6], [.5, .8, 2.0], STD, repeat=lin(2, 1, 1, 3.6, 0, 0)),
+          cyl("vent", [hx-7.2, ry+2.6, hz-.8], .22, 5.2, STD, repeat=lin(3, 1, 1, .7, 0, 0)), box("vent_tie", [hx-6.5, ry+4.4, hz-.8], [1.8, .2, .2], STD))
+    # ---- two striped chimneys rising through the roof
+    sockets = {"steam": {"for": "steam", "at": [cx, y0+28.8, cz], "size": 14.0}}
+    for i, (x, z, H) in enumerate(((hx+1.6, hz-1.0, 31.0), (hx+6.0, hz-2.6, 29.0))):
+        y = ry; k = 0
+        b.add("Concrete", box(f"chim_base{i}", [x, ry+1.0, z], [3.6, 2.0, 3.6], COD, round=.05))
+        hsec = (H-(ry+2.0))/7.0
+        y = ry+2.0
+        for j in range(7):
+            r = 1.35-.05*j
+            b.add("Brick_chimney", cyl(f"ch{i}_{j}", [x, y+hsec/2, z], r, hsec+.02, RED if j % 2 == 0 else WH))
+            y += hsec
+        b.add("Steel", grp(f"crown{i}", [cyl("o", [0, 0, 0], 1.24, .6, DK), cyl("i", [0, 0, 0], .8, 1.4, "#15181c", mode="sub")], at=[x, y-.1, z]),
+              grp(f"walk{i}", [cyl("o", [0, 0, 0], 1.75, .18, STD), cyl("i", [0, 0, 0], 1.0, .6, STD, mode="sub")], at=[x, y-1.8, z]))
+        b.add("Brick_chimney", cyl(f"flue{i}", [x, y-1.0, z], .9, 1.8, "#2a2220", mode="sub"))
+        sockets[f"smoke_{i+1}"] = {"for": "smoke", "at": [r4(x), r4(y+.2), r4(z)], "size": 1.6}
+    # ---- front sheds with pitched tin roofs
+    def shed(n, x, z, w, d, h, c=BR):
+        b.add("Brick", grp(f"{n}_walls", [box("block", [x, .7+h/2, z], [w, h, d], c), box("door_hole", [x, .7+1.3, z+d/2], [w*.42, 2.6, .6], DK, mode="sub")]),
+              box(f"{n}_ribs", [x, .7+h/2, z], [.08, h+.2, d+.2], BRD, mode="seam", blend=.05, repeat=lin(max(2, int(w/1.0)), 1, 1, w/max(2, int(w/1.0)), 0, 0)))
+        b.add("Steel_door", box(f"{n}_door", [x, 1.98, z+d/2-.22], [w*.42+.04, 2.58, .14], FR), box(f"{n}_slats", [x, 2.0, z+d/2-.14], [w*.42, .06, .06], DK, repeat=lin(1, 6, 1, 0, .4, 0)))
+        b.add("Steel_roof", box(f"{n}_roof", [x, .7+h+.22, z+.1], [w+.5, .28, d+.8], STD, rotate=[7, 0, 0]),
+              grp(f"{n}_ribs_r", [box("r", [0, .2, 0], [.14, .14, d+.8], "#5c636b", repeat=lin(int(w/.9), 1, 1, .9, 0, 0))], at=[x, .7+h+.22, z+.1], rotate=[7, 0, 0]))
+    for i, x in enumerate((1.6, 5.4, 9.2)):
+        shed(f"shed{i}", x, zf+2.6, 3.5, 5.0, 4.2)
+    shed("shed_r", 15.5, zf+1.0, 6.0, 4.6, 5.4, "#96503a")
+    # steps to the middle shed, roof boxes, bins and drums
+    for i in range(3):
+        b.add("Concrete", box(f"step{i}", [5.4, .7+.14*(3-i), zf+5.4+.5*i], [2.6, .28*(3-i), .55], COD))
+    b.add("Steel", cyl("bin", [12.3, 1.6, zf+4.2], .75, 1.9, FR, round=.1), cyl("bin_lid", [12.3, 2.6, zf+4.2], .82, .18, DK),
+          cyl("drum1", [-1.6, 1.45, zf+5.0], .55, 1.5, "#4f6f8f", round=.08), cyl("drum2", [-2.9, 1.45, zf+5.3], .55, 1.5, "#8a5a3a", round=.08),
+          box("hatch", [14.0, .75, zf+6.0], [1.4, .14, 1.4], STD, repeat=lin(3, 1, 1, 2.2, 0, 0)))
+    # ---- two big elbow pipes from the hall's right wall into the ground
+    for i, (z, r, out, yy) in enumerate(((hz+2.2, 1.05, 22.4, 10.2), (hz-1.6, 1.05, 24.8, 11.6))):
+        x0 = hx+HW
+        b.add("Steel_pipe", rod(f"pipe_h{i}", (x0-.3, yy, z), (out-1.6, yy, z), r, ST, .05), spl(f"elbow{i}", [(out-1.6, yy, z, r), (out-.47, yy-.47, z, r), (out, yy-1.6, z, r)], ST),
+              rod(f"pipe_v{i}", (out, yy-1.6, z), (out, .6, z), r, ST, .05))
+        for j, yf in enumerate((2.2, 5.2, yy-2.0)):
+            b.add("Steel_pipe", cyl(f"flange{i}_{j}", [out, yf, z], r+.18, .28, STD))
+        b.add("Steel_pipe", cyl(f"flange_w{i}", [x0+.25, yy, z], r+.2, .3, STD, axis="x"), cyl(f"flange_e{i}", [out-1.7, yy, z], r+.18, .28, STD, axis="x"))
+    # ---- fence round the tower side
+    def fence(n, a, c_, cnt):
+        ax, az = a; bx, bz = c_
+        mx, mz = (ax+bx)/2, (az+bz)/2; L_ = math.hypot(bx-ax, bz-az); ang = math.degrees(math.atan2(-(bz-az), bx-ax))
+        b.add("Steel_fence", grp(n, [box("top", [0, 1.7, 0], [L_, .16, .16], FR), box("low", [0, .6, 0], [L_, .14, .14], FR), box("post", [0, 1.0, 0], [.18, 2.0, .18], FR, repeat=lin(cnt, 1, 1, L_/cnt, 0, 0)),
+                                    box("end", [L_/2, 1.0, 0], [.3, 2.2, .3], DK, mirror="x")], at=[mx, .6, mz], rotate=[0, ang, 0]))
+    fence("fence_front", (-27.2, 13.0), (-5.0, 13.0), 20); fence("fence_left", (-27.2, 13.0), (-27.2, -18.5), 28); fence("fence_back", (-27.2, -18.5), (-2.0, -18.5), 22)
+    # transformer yard at the back right
+    for i, x in enumerate((16.0, 21.0)):
+        b.add("Steel", box(f"trafo{i}", [x, 2.2, -15.0], [3.0, 3.0, 2.6], "#7f8b86", round=.08), box(f"fins{i}", [x, 2.0, -13.55], [.16, 2.4, .5], "#68736f", repeat=lin(7, 1, 1, .4, 0, 0)),
+              cyl(f"bush{i}", [x, 4.3, -15.0], .2, 1.4, DK, repeat=lin(3, 1, 1, .8, 0, 0)), cyl(f"insul{i}", [x, 4.4, -15.0], .36, .14, "#d8d2c0", repeat=lin(3, 1, 1, .8, 0, 0)))
+    mats = {"Concrete": "concrete", "Concrete_tower": "concrete", "Brick": "brick", "Brick_chimney": "brick", "Clear_glass": "clear_glass", "Steel_frame": "steel", "Steel": "steel",
+            "Steel_door": "steel", "Steel_roof": "steel", "Steel_pipe": "steel", "Steel_fence": "iron"}
+    tg = tags("power_plant", ["power plant", "power station", "cooling tower", "factory"], mats, sockets=sockets,
+              hollow=("Concrete_tower", "Brick", "Brick_chimney", "Steel", "Steel_pipe", "Steel_door"), setting=("town",))
+    write(D, "c01", "Power plant: waisted concrete cooling tower on slanted legs, brick boiler hall with tall windows and two striped chimneys, three tin-roofed sheds, elbow pipes, fence and transformers on one ground slab.", tg, b.layers())
+
+
+# ================================================================= roller coaster
+def roller_coaster():
+    D = B+"roller_coaster"
+    TR, TRD, SUP, WOOD, WOODD, OR, ORD, NAVY, YEL = "#c9ced6", "#8e96a2", "#5d6878", "#b98a52", "#8f6434", "#f29a22", "#c46a10", "#27324a", "#ffd23c"
+    RED = "#d2483a"
+    b = Bag()
+    def smooth(e): return e*e*(3-2*e)
+    def line(p0, p1, n, ease=True):
+        return [(p0[0]+(p1[0]-p0[0])*i/n, p0[1]+(p1[1]-p0[1])*(smooth(i/n) if ease else i/n), p0[2]+(p1[2]-p0[2])*i/n) for i in range(n+1)]
+    def turn(cx, z0, z1, y0, y1, d, n):
+        r = (z1-z0)/2; zm = (z0+z1)/2
+        return [(cx+d*abs(r)*math.sin(math.pi*i/n), y0+(y1-y0)*smooth(i/n), zm-r*math.cos(math.pi*i/n)) for i in range(n+1)]
+    pieces = []
+    pieces.append(("station", line((-13, 3.0, 11), (15, 3.0, 11), 3)))
+    pieces.append(("turn_a", turn(15, 11, -9, 3.0, 3.6, 1, 10)[:]))           # front to back, right end
+    pieces.append(("lift", [(15, 3.6, -9), (11, 4.2, -9), (6, 6.8, -9), (-4, 13.0, -9), (-13, 18.6, -9), (-16, 19.6, -9)]))
+    pieces.append(("turn_top", turn(-16, -9, -2.5, 19.6, 18.6, -1, 8)))
+    loopx, R = 0.0, 6.4
+    pieces.append(("drop", [(-16, 18.6, -2.5), (-13.5, 17.2, -2.7), (-9, 7.0, -3.0), (-6.5, 3.0, -3.2), (-4, 2.2, -3.4)]))
+    lp = []
+    N = 20
+    for i in range(N+1):
+        t = 2*math.pi*i/N
+        x = -4+8*i/N + R*math.sin(t)*(1-.10*(1-math.cos(t))/2)
+        lp.append((x, 2.2+R*.95*(1-math.cos(t)), -3.4+3.2*i/N))
+    pieces.append(("loop", lp))
+    pieces.append(("out", [(4, 2.2, -.2), (8, 2.6, -.2), (13, 6.4, -.2), (17, 5.0, -.2)]))
+    pieces.append(("turn_b", turn(17, -.2, 4.8, 5.0, 5.0, 1, 6)))
+    pieces.append(("hills", [(17, 5.0, 4.8), (12, 3.4, 4.8), (6, 7.6, 4.8), (0, 3.0, 4.8), (-6, 6.4, 4.8), (-12, 3.2, 4.8), (-17, 3.0, 4.8)]))
+    pieces.append(("turn_c", turn(-17, 4.8, 11, 3.0, 3.0, -1, 7)[:]))
+    pieces.append(("back_in", [(-17, 3.0, 11), (-15, 3.0, 11), (-13, 3.0, 11)]))
+    def norm(v):
+        l = math.sqrt(sum(c*c for c in v)) or 1
+        return tuple(c/l for c in v)
+    W = .85
+    ties = []
+    for nm, pts in pieces:
+        sides, downs = [], []
+        for i, p in enumerate(pts):
+            a, c = pts[max(i-1, 0)], pts[min(i+1, len(pts)-1)]
+            t = norm(tuple(c[k]-a[k] for k in range(3)))
+            if nm == "loop": sd = (0, 0, -1)
+            else:
+                sd = norm((-t[2], 0, t[0]))
+            sides.append(sd)
+            # down = toward the underside of the track (away from the riders)
+            dn = (sd[1]*t[2]-sd[2]*t[1], sd[2]*t[0]-sd[0]*t[2], sd[0]*t[1]-sd[1]*t[0])
+            if nm != "loop" and dn[1] > 0: dn = tuple(-c for c in dn)
+            if nm == "loop":
+                dn = (t[1], -t[0], 0) if True else dn
+                if i == 0 or i == len(pts)-1: dn = (0, -1, 0)
+                elif t[0] < 0: pass
+            downs.append(norm(dn))
+        # loop: travelling +x at the bottom, the underside points out of the circle
+        rails = [[tuple(p[k]+s*W*sides[i][k] for k in range(3)) for i, p in enumerate(pts)] for s in (-1, 1)]
+        spine = [tuple(p[k]+.75*downs[i][k] for k in range(3)) for i, p in enumerate(pts)]
+        for j, r in enumerate(rails):
+            b.add("Steel_track", spl(f"rail_{nm}_{j}", [(*q, .2) for q in r], TR))
+        b.add("Steel_track", spl(f"spine_{nm}", [(*q, .38) for q in spine], RED))
+        # ties every ~1.3 m along the piece
+        acc = .6
+        for i in range(len(pts)-1):
+            p, q = pts[i], pts[i+1]; l = math.dist(p, q)
+            while acc < l:
+                f = acc/l
+                mix = lambda u: tuple(u[i][k]*(1-f)+u[i+1][k]*f for k in range(3))
+                c, sd, dn = mix(pts), norm(mix(sides)), norm(mix(downs))
+                sp = tuple(c[k]+.75*dn[k] for k in range(3))
+                ties.append((c, sd, sp))
+                acc += 1.45
+            acc -= l
+    for i, (c, sd, sp) in enumerate(ties):
+        a = tuple(c[k]-(W+.05)*sd[k] for k in range(3)); z = tuple(c[k]+(W+.05)*sd[k] for k in range(3))
+        b.add("Steel_track", rod(f"tie{i}", a, z, .11, TRD))
+        b.add("Steel_track", rod(f"web{i}", sp, c, .13, TRD))
+    # ---- supports
+    pads = []
+    def post(n, x, y, z, lay="Steel", r=.34, c=SUP):
+        b.add(lay, rod(n, (x, .2, z), (x, y, z), r, c, .1)); pads.append((x, z))
+    def aframe(n, x, y, z, spread, r=.3):
+        for j, s in enumerate((-1, 1)):
+            b.add("Steel", rod(f"{n}_{j}", (x, .2, z+s*spread), (x, y, z+s*.25), r, SUP, .1)); pads.append((x, z+s*spread))
+    # lift hill: a wooden trestle
+    def lift_y(x):
+        pts = pieces[2][1]
+        for (x0, y0, _), (x1, y1, _) in zip(pts, pts[1:]):
+            if x1 <= x <= x0: return y0+(y1-y0)*(x0-x)/(x0-x1)
+        return pts[-1][1]
+    xs = [11.5, 8, 4.5, 1, -2.5, -6, -9.5, -13, -16]
+    for i, x in enumerate(xs):
+        y = lift_y(x)-.75
+        for j, s in enumerate((-1, 1)):
+            b.add("Lumber", rod(f"bent{i}_{j}", (x, .2, -9+s*(1.0+y*.09)), (x, y, -9+s*.6), .26, WOOD, .05)); pads.append((x, -9+s*(1.0+y*.09)))
+        b.add("Lumber", box(f"cap{i}", P(x, y-.1, -9), [.45, .4, 2.2], WOODD))
+        for k in range(1, int(y/4)+1):
+            h = k*4.0
+            if h < y-1.0:
+                half = (1.0+y*.09)-(.4+y*.09)*(h-.2)/(y-.2)
+                b.add("Lumber", box(f"girt{i}_{k}", P(x, h, -9), P(.3, .3, 2*half+.3), WOODD))
+    for i, (x0, x1) in enumerate(zip(xs, xs[1:])):
+        for j, s in enumerate((-1, 1)):
+            h0, h1 = lift_y(x0)-.75, lift_y(x1)-.75
+            off = lambda y_, h: -9+s*((1.0+(h+.75-.75)*.09)-(.4+h*.09)*(y_-.2)/(h-.2))
+            for k in range(int(h0/4)+1):
+                ya, yb = max(k*4.0, .4), min(k*4.0+4.0, h0-.1)
+                if yb-ya < 1.5: continue
+                b.add("Lumber", rod(f"brace{i}_{j}_{k}", (x0, ya, off(ya, h0)), (x1, min(yb, h1-.1), off(min(yb, h1-.1), h1)), .2, WOOD, 0))
+    # other supports: steel
+    for i, (x, y, z) in enumerate(((-13.5, 15.6, -2.7), (-9.6, 6.6, -3.0), (15, 2.0, -9), (20, 2.1, -6.5), (25, 2.4, 1), (20, 2.2, 8.5),
+                                   (-20, 18.6, -5.75), (13, 5.4, -.2), (19.5, 4.2, 2.3), (6, 6.8, 4.8), (-6, 5.6, 4.8),
+                                   (12, 2.6, 4.8), (0, 2.2, 4.8), (-12, 2.4, 4.8), (-20.1, 2.2, 7.9))):
+        near = min(ties, key=lambda t: math.hypot(t[2][0]-x, t[2][2]-z)+abs(t[2][1]-y)*.3)[2]
+        post(f"post{i}", r4(near[0]), r4(near[1]), r4(near[2]))
+    for i, x in enumerate((-10, -2, 6, 13)):
+        post(f"st_post{i}", x, 2.2, 11)
+    # loop supports: two tall legs leaning in to the crown of the loop, and two at its sides
+    top = 2.2+R*.95*2+.75
+    for j, z in enumerate((-6.6, 3.0)):
+        b.add("Steel", rod(f"loop_leg{j}", (0, .2, z), (0, top, -1.8+(z+1.8)*.12), .36, SUP, .1)); pads.append((0, z))
+    b.add("Steel", rod("loop_head", (0, top-.15, -2.5), (0, top-.15, -1.1), .36, SUP, .2), rod("loop_tie", (0, 8.5, -4.45), (0, 8.5, .9), .2, SUP))
+    for j, (x, z) in enumerate(((-7.0, -1.9), (7.0, -1.6))):
+        pass
+    aframe("turn_top_frame", -18.2, 17.6, -5.75, 3.4)
+    for i, (x, z) in enumerate(sorted(set((round(x, 2), round(z, 2)) for x, z in pads))):
+        b.add("Concrete", box(f"pad{i}", P(x, .2, z), [1.1, .4, 1.1], "#b7b2a6", round=.08))
+    # ---- station: deck, rails, roof
+    b.add("Lumber", box("deck", P(1, 1.95, 13.1), [23, .35, 2.4], WOOD), box("deck_gaps", P(1, 2.13, 13.1), [.05, .1, 2.5], WOODD, mode="sub", repeat=lin(20, 1, 1, 1.1, 0, 0)),
+          box("deck_beam", P(1, 1.65, 13.1), [23.1, .3, 2.0], WOODD), box("deck_post", P(1, 1.0, 14.0), [.35, 1.6, .35], WOODD, repeat=lin(9, 1, 1, 2.8, 0, 0)),
+          box("deck_post_in", P(1, 1.0, 12.3), [.35, 1.6, .35], WOODD, repeat=lin(9, 1, 1, 2.8, 0, 0)),
+          box("fence_top", P(1, 3.25, 14.2), [22.6, .2, .2], RED), box("fence_bar", P(1, 2.65, 14.2), [.18, 1.2, .18], RED, repeat=lin(21, 1, 1, 1.12, 0, 0)))
+    for i in range(6):
+        b.add("Lumber", box(f"stair{i}", P(13.0+.5*i, (2.1-.35*i)/2, 13.3), P(.55, 2.1-.35*i, 1.8), WOOD if i % 2 else WOODD))
+    b.add("Steel", cyl("roof_post", P(1, 4.45, 14.1), .16, 4.8, "#eee9dc", repeat=lin(4, 1, 1, 6.6, 0, 0)), cyl("roof_post_b", P(1, 3.55, 9.3), .16, 6.7, "#eee9dc", repeat=lin(4, 1, 1, 6.6, 0, 0)))
+    b.add("Steel", box("eave_f", P(1, 6.85, 14.1), [21, .25, .3], TRD), box("eave_b", P(1, 6.85, 9.3), [21, .25, .3], TRD))
+    for i in range(14):
+        x = -9.4+1.6*i
+        for j, (z, a) in enumerate(((13.1, 17), (10.3, -17))):
+            b.add("Canvas", box(f"roof{i}_{j}", P(x, 7.35, z+(.0)), [1.6, .14, 3.0], RED if i % 2 == 0 else "#f4ecd4", rotate=[a, 0, 0]))
+    b.add("Canvas", box("ridge", P(1, 7.8, 11.7), [22.6, .3, .4], YEL, round=.3))
+    # ---- the train: five cars climbing the lift hill
+    slope = math.degrees(math.atan2(6.2, -10))  # direction of travel on the middle of the lift
+    ang = math.atan2(13.0-6.8, 10.0)
+    for i in range(5):
+        x = .9-2.9*math.cos(ang)*i*1.0 + 2.0
+        x = 2.8-2.75*math.cos(ang)*i
+        y = lift_y(x)
+        col = OR
+        k = [box("floor", [0, .42, 0], [2.4, .34, 2.1], NAVY, round=.3), box("tub", [0, .90, 0], [2.3, .80, 2.0], col, round=.35),
+             box("well", [-.05, 1.40, 0], [1.6, .9, 1.55], NAVY, mode="sub"), box("stripe", [0, .84, 1.0], [2.0, .16, .06], YEL, mirror="z"),
+             box("seat", [.55, 1.45, .42], [.28, .95, .62], NAVY, round=.3, mirror="z"), box("headrest", [.56, 2.0, .42], [.3, .34, .40], ORD, round=.4, mirror="z"),
+             cyl("lapbar", [-.35, 1.45, 0], .09, 1.7, TR, axis="z"), cyl("wheel", [.7, .24, .98], .24, .22, "#20242c", axis="z", mirror="z"), cyl("wheel_b", [-.7, .24, .98], .24, .22, "#20242c", axis="z", mirror="z")]
+        if i == 4:
+            k += [box("nose", [-1.35, .82, 0], [.8, .62, 1.8], col, round=.8), ball("lamp_", [-1.74, .86, .5], .24, "#fff2c0", mirror="z")]
+        b.add("Steel_train", grp(f"car{i}", k, at=P(x, y+.05, -9), rotate=[0, 0, r4(-math.degrees(ang))]))
+    mats = {"Steel_track": "steel", "Steel": "steel", "Lumber": {"material": "lumber", "finish": ["painted"]}, "Concrete": "concrete", "Canvas": "canvas", "Steel_train": {"material": "steel", "finish": ["painted"]}}
+    tg = tags("roller_coaster", ["roller coaster", "rollercoaster", "coaster", "theme park ride"], mats, hollow=("Steel_track", "Steel", "Steel_train"), setting=("town",))
+    write(D, "c01", "Roller coaster: red-spined silver track with a wooden-trestle lift hill, high turn and drop, a full loop, two camelback hills and a covered station; five orange cars climb the lift.", tg, b.layers())
+
+
 if __name__ == "__main__":
-    ALL = {f.__name__: f for f in (pet_store, pharmacy, toy_store, observatory, post_office)}
+    ALL = {f.__name__: f for f in (pet_store, pharmacy, toy_store, observatory, post_office, power_plant, roller_coaster)}
     for n in sys.argv[1:] or ALL: ALL[n]()

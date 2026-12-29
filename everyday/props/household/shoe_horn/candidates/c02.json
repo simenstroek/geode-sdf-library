@@ -61,29 +61,133 @@
          "axis": "x"
         },
         {
-         "name": "inner",
-         "brush": "sphere",
+         "name": "hollow",
          "at": [
-          -0.355,
-          0.345,
+          0,
+          0,
           0
          ],
-         "size": [
-          1.2,
-          0.61,
-          0.45
-         ],
-         "color": "#d9bb6c",
-         "round": 0,
          "blend": 0,
-         "mode": "sub"
+         "mode": "sub",
+         "children": [
+          {
+           "name": "floor",
+           "brush": "cylinder",
+           "at": [
+            -0.3,
+            0.345,
+            0
+           ],
+           "size": [
+            0.6,
+            2.0,
+            0.6
+           ],
+           "color": "#d9bb6c",
+           "round": 0,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "plan",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "mode": "intersect",
+           "children": [
+            {
+             "name": "round",
+             "brush": "cylinder",
+             "at": [
+              -0.745,
+              0.2,
+              0
+             ],
+             "size": [
+              0.4,
+              0.8,
+              0.4
+             ],
+             "color": "#d9bb6c",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "taper",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "children": [
+              {
+               "name": "mid",
+               "brush": "cube",
+               "at": [
+                -0.20249999999999999,
+                0.2,
+                0
+               ],
+               "size": [
+                1.085,
+                0.8,
+                0.4
+               ],
+               "color": "#d9bb6c",
+               "round": 0,
+               "blend": 0
+              },
+              {
+               "name": "cuts",
+               "at": [
+                0,
+                0,
+                0
+               ],
+               "blend": 0,
+               "mirror": "z",
+               "mode": "sub",
+               "children": [
+                {
+                 "name": "c",
+                 "brush": "cube",
+                 "at": [
+                  -0.18731198592993015,
+                  0.2,
+                  0.4276533907373072
+                 ],
+                 "size": [
+                  1.7,
+                  1.0,
+                  0.6
+                 ],
+                 "color": "#d9bb6c",
+                 "round": 0,
+                 "blend": 0,
+                 "rotate": [
+                  0,
+                  7.63,
+                  0
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
         },
         {
          "name": "under",
          "brush": "cube",
          "at": [
-          -0.39628066136164497,
-          -0.3793223899510728,
+          -0.39052135606448835,
+          -0.3874410443272702,
           0
          ],
          "size": [
@@ -98,7 +202,30 @@
          "rotate": [
           0,
           0,
-          -6.462985770321914
+          -5.7992176290984165
+         ]
+        },
+        {
+         "name": "under",
+         "brush": "cube",
+         "at": [
+          -0.6273732026129053,
+          -0.35172603922063816,
+          0
+         ],
+         "size": [
+          3.4,
+          1.0,
+          1
+         ],
+         "color": "#d9bb6c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect",
+         "rotate": [
+          0,
+          0,
+          16.57400775690899
          ]
         },
         {

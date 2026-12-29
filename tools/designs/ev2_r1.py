@@ -31,7 +31,7 @@ def piggy_bank():
           box("slot", [0, 1.45, -.12], [.10, .28, .50], DK, mode="sub", round=.1)]
     about = "Glazed pale pink pottery pig with a coin slot in its back, two small triangular ears, round snout, four short feet and a curled tail."
     tg = b7.tags("piggy_bank", ["money box", "pig bank", "coin bank"], "surface", {"Ceramic": {"material": "ceramic", "finish": ["glazed"], "hollow": True}}, ["home"],
-                 sockets={"head": {"takes": "head", "at": [0, .13, .035], "size": .11}})
+                 sockets={"head": {"takes": "head", "at": [0, .127, .035], "size": .115}})
     return about, tg, b7.scaled([L("Ceramic", s, .15)], .1)
 
 # ================================================================ marbles
@@ -142,8 +142,12 @@ def shoe_horn():
                               grp("taper", [box("mid", [(xa+.34)/2, .1, 0], [.34-xa, .5, .47], BL),
                                             grp("cuts", [box("c", [mx+s_*.3, .1, mz+c_*.3], [1.7, .7, .6], BL, rotate=[0, round(ang, 2), 0])], mirror="z", mode="sub")])], mode="intersect")
     horn = [grp("blade", [cyl("outer", [-.06, .30, 0], .30, 1.9, BR, axis="x"),
-                          ball("inner", [-.355, .345, 0], [1.20, .61, .45], BL, mode="sub"),
-                          tilt(tip, .19, .30, .045, BL),
+                          grp("hollow", [cyl("floor", [-.3, .345, 0], .30, 2.0, BL, axis="x"),
+                                         grp("plan", [cyl("round", [xa, .2, 0], .200, .8, BL),
+                                                      grp("taper", [box("mid", [(xa+.34)/2, .2, 0], [.34-xa, .8, .40], BL),
+                                                                    grp("cuts", [box("c", [mx+s_*.265, .2, mz+c_*.265], [1.7, 1.0, .6], BL, rotate=[0, round(ang, 2), 0])], mirror="z", mode="sub")])], mode="intersect")], mode="sub"),
+                          tilt(tip, .175, .30, .045, BL),
+                          tilt(tip, .065, tip+.42, .19, BL),
                           outline]),
             box("flat", [.56, .0225, 0], [.60, .045, .19], BR, round=.2, blend=.015),
             cyl("palm", [end-.02, .0225, 0], .145, .045, BR, round=.3, blend=.05),
@@ -199,11 +203,11 @@ def four_leaf_clover():
         a = math.pi/4+math.pi/2*i
         d = [up[j]*math.cos(a)+side[j]*math.sin(a) for j in range(3)]
         t = .040+.002*(i % 2)
-        kids = [disc("lobe_r", [.088, 0, .300], .235, t, .49, g, 12), disc("lobe_l", [-.088, 0, .300], .235, t, .49, g, -12, blend=.012),
-                ball("base", [0, 0, .09], [.07, t*.8, .19], g, blend=.02)]
+        kids = [disc("lobe_r", [.066, 0, .310], .25, t, .46, g, 13), disc("lobe_l", [-.066, 0, .310], .25, t, .46, g, -13, blend=.006),
+                disc("heart", [0, 0, .250], .26, t, .36, g, 0, blend=.02), ball("base", [0, 0, .09], [.07, t*.8, .19], g, blend=.02)]
         for sx in (1, -1):
-            kids.append(disc(f"band{sx}", [sx*.068, t/2-.006, .300], .050, .018, .18, pale, sx*54))
-        kids.append(box("midrib", [0, t/2, .22], [.008, .012, .30], "#6ea848"))
+            kids.append(disc(f"band{sx}", [sx*.068, t/2+.001, .300], .046, .016, .18, pale, sx*54))
+        kids.append(box("midrib", [0, t/2+.001, .22], [.008, .012, .30], "#6ea848"))
         leaves.append(b5.put(f"leaflet{i}", b5.basis(n, d), [centre[j]+d[j]*.012+n[j]*.004*(i % 2) for j in range(3)], kids))
     stem = [spl("stalk", [(.24, .036, .05, .033), (.085, .32, -.02, .033), (0, .60, -.06, .03), (-.005, .835, -.025, .028)], st),
             ball("heart", R([centre[j]+n[j]*.008 for j in range(3)]), .085, "#7db84a")]
