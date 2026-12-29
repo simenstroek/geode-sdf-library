@@ -1,0 +1,1120 @@
+{
+ "about": "Mass: an old hand-crank machine: black cast arm on a flat bed in a wooden case, throat arch cut out, steel face plate, needle bar, presser foot and thread tension, red cotton spool, spoked hand wheel with a wooden crank grip, a little gilt.",
+ "tags": {
+  "schema": 1,
+  "is": "sewing_machine",
+  "aka": [
+   "sewing",
+   "tailor machine",
+   "stitching machine"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "mahogany",
+    "finish": [
+     "polished"
+    ],
+    "hollow": true
+   },
+   "Iron_bed": {
+    "material": "cast_iron",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Iron": {
+    "material": "cast_iron",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "polished"
+    ]
+   },
+   "Gold": {
+    "material": "gold"
+   },
+   "Cotton_thread": {
+    "material": "cotton"
+   },
+   "Wood_spool": {
+    "material": "lumber"
+   },
+   "Iron_wheel": {
+    "material": "cast_iron",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_wheel": {
+    "material": "steel"
+   },
+   "Wood_wheel": {
+    "material": "lumber",
+    "finish": [
+     "polished"
+    ]
+   }
+  },
+  "parts": {
+   "wheel": {
+    "layers": [
+     "Iron_wheel",
+     "Steel_wheel",
+     "Wood_wheel"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.185,
+     0.218,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "spool": {
+    "layers": [
+     "Wood_spool"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "chest",
+     "brush": "cube",
+     "at": [
+      0,
+      0.035,
+      0
+     ],
+     "size": [
+      0.41,
+      0.07,
+      0.21
+     ],
+     "color": "#86492a",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "plinth",
+     "brush": "cube",
+     "at": [
+      0,
+      0.008,
+      0
+     ],
+     "size": [
+      0.422,
+      0.016,
+      0.222
+     ],
+     "color": "#5c2f19",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "groove",
+     "brush": "cube",
+     "at": [
+      0,
+      0.048,
+      0
+     ],
+     "size": [
+      0.5,
+      0.005,
+      0.3
+     ],
+     "color": "#5c2f19",
+     "round": 0,
+     "blend": 0.0025,
+     "mode": "seam"
+    },
+    {
+     "name": "lock",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.034,
+      0.106
+     ],
+     "size": [
+      0.014,
+      0.004,
+      0.014
+     ],
+     "color": "#c9a24a",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Iron_bed",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bed",
+     "brush": "cube",
+     "at": [
+      0,
+      0.076,
+      0
+     ],
+     "size": [
+      0.38,
+      0.014,
+      0.17
+     ],
+     "color": "#1c1c20",
+     "round": 0.25,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "casting",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.014,
+     "children": [
+      {
+       "name": "pillar",
+       "brush": "cube",
+       "at": [
+        0.115,
+        0.16,
+        0
+       ],
+       "size": [
+        0.07,
+        0.17,
+        0.07
+       ],
+       "color": "#1c1c20",
+       "round": 0.35,
+       "blend": 0
+      },
+      {
+       "name": "arm",
+       "brush": "cube",
+       "at": [
+        -0.01,
+        0.228,
+        0
+       ],
+       "size": [
+        0.29,
+        0.064,
+        0.06
+       ],
+       "color": "#1c1c20",
+       "round": 0.45,
+       "blend": 0
+      },
+      {
+       "name": "head",
+       "brush": "cube",
+       "at": [
+        -0.145,
+        0.2,
+        0
+       ],
+       "size": [
+        0.062,
+        0.12,
+        0.068
+       ],
+       "color": "#1c1c20",
+       "round": 0.35,
+       "blend": 0
+      },
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.115,
+        0.092,
+        0
+       ],
+       "size": [
+        0.11,
+        0.026,
+        0.1
+       ],
+       "color": "#1c1c20",
+       "round": 0.45,
+       "blend": 0
+      },
+      {
+       "name": "throat",
+       "brush": "cylinder",
+       "at": [
+        0.06,
+        0.178,
+        0
+       ],
+       "size": [
+        0.08,
+        0.09,
+        0.08
+       ],
+       "color": "#1c1c20",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "arch",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "round",
+       "brush": "cylinder",
+       "at": [
+        0.02,
+        0.162,
+        0
+       ],
+       "size": [
+        0.116,
+        0.2,
+        0.116
+       ],
+       "color": "#1c1c20",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "open",
+       "brush": "cube",
+       "at": [
+        -0.05,
+        0.137,
+        0
+       ],
+       "size": [
+        0.14,
+        0.098,
+        0.2
+       ],
+       "color": "#1c1c20",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "axle",
+     "brush": "cylinder",
+     "at": [
+      0.158,
+      0.218,
+      0
+     ],
+     "size": [
+      0.038,
+      0.03,
+      0.038
+     ],
+     "color": "#2a2a30",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.25,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "face_plate",
+     "brush": "cube",
+     "at": [
+      -0.179,
+      0.198,
+      0
+     ],
+     "size": [
+      0.01,
+      0.105,
+      0.052
+     ],
+     "color": "#c3c8cc",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "needle_bar",
+     "brush": "cylinder",
+     "at": [
+      -0.15,
+      0.132,
+      0.012
+     ],
+     "size": [
+      0.009,
+      0.05,
+      0.009
+     ],
+     "color": "#c3c8cc",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "needle",
+     "brush": "cylinder",
+     "at": [
+      -0.15,
+      0.1,
+      0.012
+     ],
+     "size": [
+      0.0044,
+      0.03,
+      0.0044
+     ],
+     "color": "#8a9096",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "presser_bar",
+     "brush": "cylinder",
+     "at": [
+      -0.135,
+      0.122,
+      -0.006
+     ],
+     "size": [
+      0.008,
+      0.045,
+      0.008
+     ],
+     "color": "#c3c8cc",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "presser",
+     "brush": "cube",
+     "at": [
+      -0.143,
+      0.087,
+      0.006
+     ],
+     "size": [
+      0.028,
+      0.006,
+      0.03
+     ],
+     "color": "#c3c8cc",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "tension",
+     "brush": "cylinder",
+     "at": [
+      -0.145,
+      0.185,
+      0.038
+     ],
+     "size": [
+      0.028,
+      0.01,
+      0.028
+     ],
+     "color": "#c3c8cc",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "tension_pin",
+     "brush": "cylinder",
+     "at": [
+      -0.145,
+      0.185,
+      0.048
+     ],
+     "size": [
+      0.008,
+      0.014,
+      0.008
+     ],
+     "color": "#8a9096",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "take_up",
+     "brush": "cylinder",
+     "at": [
+      -0.186,
+      0.23,
+      0.008
+     ],
+     "size": [
+      0.011,
+      0.012,
+      0.011
+     ],
+     "color": "#8a9096",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "spool_pin",
+     "brush": "cylinder",
+     "at": [
+      0.02,
+      0.272,
+      0
+     ],
+     "size": [
+      0.006,
+      0.03,
+      0.006
+     ],
+     "color": "#c3c8cc",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "screw",
+     "brush": "cylinder",
+     "at": [
+      -0.186,
+      0.165,
+      0
+     ],
+     "size": [
+      0.012,
+      0.006,
+      0.012
+     ],
+     "color": "#8a9096",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "screw2",
+     "brush": "cylinder",
+     "at": [
+      -0.186,
+      0.24,
+      -0.012
+     ],
+     "size": [
+      0.01,
+      0.006,
+      0.01
+     ],
+     "color": "#8a9096",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "bobbin_winder",
+     "brush": "cylinder",
+     "at": [
+      0.14,
+      0.268,
+      0
+     ],
+     "size": [
+      0.024,
+      0.012,
+      0.024
+     ],
+     "color": "#c3c8cc",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "winder_post",
+     "brush": "cylinder",
+     "at": [
+      0.135,
+      0.262,
+      0
+     ],
+     "size": [
+      0.01,
+      0.016,
+      0.01
+     ],
+     "color": "#8a9096",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "needle_plate",
+     "brush": "cube",
+     "at": [
+      -0.13,
+      0.083,
+      0.005
+     ],
+     "size": [
+      0.07,
+      0.004,
+      0.07
+     ],
+     "color": "#c3c8cc",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "slide",
+     "brush": "cube",
+     "at": [
+      -0.08,
+      0.0835,
+      0.005
+     ],
+     "size": [
+      0.028,
+      0.003,
+      0.06
+     ],
+     "color": "#8a9096",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "guide",
+     "brush": "cylinder",
+     "at": [
+      -0.145,
+      0.262,
+      0.022
+     ],
+     "size": [
+      0.008,
+      0.016,
+      0.008
+     ],
+     "color": "#8a9096",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Gold",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "band",
+     "brush": "cube",
+     "at": [
+      -0.015,
+      0.228,
+      0.0305
+     ],
+     "size": [
+      0.17,
+      0.006,
+      0.002
+     ],
+     "color": "#c9a24a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "band2",
+     "brush": "cube",
+     "at": [
+      -0.015,
+      0.214,
+      0.0305
+     ],
+     "size": [
+      0.12,
+      0.0035,
+      0.002
+     ],
+     "color": "#c9a24a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "sprig",
+     "at": [
+      0.105,
+      0.17,
+      0.0355
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "leaf",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.036,
+        0.014,
+        0.004
+       ],
+       "color": "#c9a24a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        40
+       ]
+      },
+      {
+       "name": "leaf2",
+       "brush": "sphere",
+       "at": [
+        0.022,
+        -0.006,
+        0
+       ],
+       "size": [
+        0.032,
+        0.012,
+        0.004
+       ],
+       "color": "#c9a24a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -35
+       ]
+      },
+      {
+       "name": "bud",
+       "brush": "cylinder",
+       "at": [
+        0.01,
+        0.012,
+        0
+       ],
+       "size": [
+        0.016,
+        0.003,
+        0.016
+       ],
+       "color": "#c9a24a",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "diamond",
+     "at": [
+      0.115,
+      0.128,
+      0.0355
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "d",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.022,
+        0.022,
+        0.002
+       ],
+       "color": "#c9a24a",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        45
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bed_line",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0835,
+      0.072
+     ],
+     "size": [
+      0.33,
+      0.0016,
+      0.004
+     ],
+     "color": "#c9a24a",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Cotton_thread",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "thread",
+     "brush": "cylinder",
+     "at": [
+      0.02,
+      0.288,
+      0
+     ],
+     "size": [
+      0.032,
+      0.03,
+      0.032
+     ],
+     "color": "#c8452f",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "th1",
+     "brush": "cylinder",
+     "from": [
+      0.02,
+      0.29,
+      0.015
+     ],
+     "to": [
+      -0.145,
+      0.265,
+      0.026
+     ],
+     "radius": 0.0012,
+     "color": "#c8452f",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "th2",
+     "brush": "cylinder",
+     "from": [
+      -0.145,
+      0.265,
+      0.026
+     ],
+     "to": [
+      -0.145,
+      0.19,
+      0.045
+     ],
+     "radius": 0.0012,
+     "color": "#c8452f",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_spool",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "end_a",
+     "brush": "cylinder",
+     "at": [
+      0.02,
+      0.304,
+      0
+     ],
+     "size": [
+      0.037,
+      0.005,
+      0.037
+     ],
+     "color": "#d3a86a",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "end_b",
+     "brush": "cylinder",
+     "at": [
+      0.02,
+      0.273,
+      0
+     ],
+     "size": [
+      0.037,
+      0.005,
+      0.037
+     ],
+     "color": "#d3a86a",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron_wheel",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wheel",
+     "at": [
+      0.185,
+      0.218,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "rim",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.13,
+          0.022,
+          0.13
+         ],
+         "color": "#1c1c20",
+         "round": 0.4,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.102,
+          0.066,
+          0.102
+         ],
+         "color": "#1c1c20",
+         "round": 0,
+         "blend": 0,
+         "axis": "x",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "spoke",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.01,
+        0.11,
+        0.012
+       ],
+       "color": "#1c1c20",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "spoke2",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.01,
+        0.012,
+        0.11
+       ],
+       "color": "#1c1c20",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "hub",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.036,
+        0.03,
+        0.036
+       ],
+       "color": "#2a2a30",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "cap",
+       "brush": "cylinder",
+       "at": [
+        0.016,
+        0,
+        0
+       ],
+       "size": [
+        0.016,
+        0.006,
+        0.016
+       ],
+       "color": "#c3c8cc",
+       "round": 0.5,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_wheel",
+   "roughness": 0.25,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "crank",
+     "brush": "cylinder",
+     "from": [
+      0.199,
+      0.218,
+      0
+     ],
+     "to": [
+      0.201,
+      0.174,
+      0.03
+     ],
+     "radius": 0.006,
+     "color": "#c3c8cc",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "pin",
+     "brush": "cylinder",
+     "at": [
+      0.213,
+      0.174,
+      0.03
+     ],
+     "size": [
+      0.007,
+      0.03,
+      0.007
+     ],
+     "color": "#c3c8cc",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_wheel",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "brush": "cylinder",
+     "from": [
+      0.211,
+      0.174,
+      0.03
+     ],
+     "to": [
+      0.243,
+      0.174,
+      0.03
+     ],
+     "radius": 0.011,
+     "color": "#a5622f",
+     "round": 0.8,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
