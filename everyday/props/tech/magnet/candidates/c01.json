@@ -1,0 +1,237 @@
+{
+ "about": "Horseshoe magnet lying flat: a square U bar, one half red, one blue, bare steel pole tips, open end to the front.",
+ "tags": {
+  "schema": 1,
+  "is": "magnet",
+  "aka": [
+   "horseshoe magnet",
+   "fridge magnet",
+   "bar magnet"
+  ],
+  "mount": "surface",
+  "setting": [
+   "home",
+   "school"
+  ],
+  "layers": {
+   "Iron_north": {
+    "material": "iron",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Iron_south": {
+    "material": "iron",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Iron_north",
+   "roughness": 0.35,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "bend",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.012,
+        -0.02
+       ],
+       "size": [
+        0.1,
+        0.024,
+        0.1
+       ],
+       "color": "#c4312c",
+       "round": 0.18,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.012,
+        -0.02
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#c4312c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "half",
+       "brush": "cube",
+       "at": [
+        -0.035,
+        0.02,
+        -0.055
+       ],
+       "size": [
+        0.07,
+        0.06,
+        0.07
+       ],
+       "color": "#c4312c",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      -0.036,
+      0.012,
+      0.011
+     ],
+     "size": [
+      0.028,
+      0.024,
+      0.064
+     ],
+     "color": "#c4312c",
+     "round": 0.233,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron_south",
+   "roughness": 0.35,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "bend",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.012,
+        -0.02
+       ],
+       "size": [
+        0.1,
+        0.024,
+        0.1
+       ],
+       "color": "#2d63a8",
+       "round": 0.18,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.012,
+        -0.02
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#2d63a8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "half",
+       "brush": "cube",
+       "at": [
+        0.035,
+        0.02,
+        -0.055
+       ],
+       "size": [
+        0.07,
+        0.06,
+        0.07
+       ],
+       "color": "#2d63a8",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      0.036,
+      0.012,
+      0.011
+     ],
+     "size": [
+      0.028,
+      0.024,
+      0.064
+     ],
+     "color": "#2d63a8",
+     "round": 0.233,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "tip",
+     "brush": "cube",
+     "at": [
+      0.036,
+      0.012,
+      0.056
+     ],
+     "size": [
+      0.0286,
+      0.0246,
+      0.028
+     ],
+     "color": "#cfd2d4",
+     "round": 0.244,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

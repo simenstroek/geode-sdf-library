@@ -252,12 +252,11 @@ def tablet():
     sw, sh, sy = .214, .168, H/2
     def scr(n, z, kids): return grp(n, kids + [slab("clip", -sw/2, sw/2, sy - sh/2, sy + sh/2, F - .004, F + .01, "#000000", mode="intersect")])
     front = [rrect("glass", [0, H/2, F - .0014], W - .006, H - .006, .0028, .015, "#1c1d21", plane="xy"),
-             box("sky", [0, sy, F], [sw, sh, .0012], "#c4e0ee"),
-             box("sky_top", [0, sy + sh*.33, F + .0002], [sw, sh*.34, .0012], "#aed2ec"),
-             box("sky_low", [0, sy - sh*.22, F + .0002], [sw, sh*.52, .0012], "#e6f0e6"),
-             scr("far", 0, [cyl("h1", [-.06, sy - .112, F + .0004], .098, .0012, "#a9cf9a", axis="z"), cyl("h2", [.066, sy - .128, F + .0004], .112, .0012, "#a9cf9a", axis="z")]),
-             scr("mid", 0, [cyl("h3", [.04, sy - .2, F + .0007], .17, .0012, "#86b866", axis="z"), cyl("h4", [-.105, sy - .14, F + .0007], .11, .0012, "#86b866", axis="z")]),
-             scr("near", 0, [cyl("h5", [-.07, sy - .29, F + .001], .235, .0012, "#6c9c45", axis="z"), cyl("h6", [.13, sy - .17, F + .001], .12, .0012, "#6c9c45", axis="z")]),
+             box("sky", [0, sy, F], [sw, sh, .0012], "#e9f1e4"),
+             *[box(f"sky{i}", [0, sy + sh/2 - sh*(.05 + .04*i), F + .0007 - .00009*i], [sw, sh*(.1 + .08*i), .0012], c) for i, c in reversed(list(enumerate(["#a6cdec", "#b4d5ee", "#c2deec", "#d0e6ea", "#dcece8", "#e3efe6"])))],
+             scr("far", 0, [cyl("h1", [-.06, sy - .197, F + .0012], .184, .0012, "#b4d3a8", axis="z"), cyl("h2", [.08, sy - .219, F + .0012], .205, .0012, "#b4d3a8", axis="z")]),
+             scr("mid", 0, [cyl("h3", [.03, sy - .33, F + .0015], .31, .0012, "#94c170", axis="z"), cyl("h4", [-.11, sy - .22, F + .0015], .196, .0012, "#94c170", axis="z")]),
+             scr("near", 0, [cyl("h5", [-.08, sy - .46, F + .0018], .418, .0012, "#76a64c", axis="z"), cyl("h6", [.13, sy - .3, F + .0018], .252, .0012, "#76a64c", axis="z")]),
              torus("home", [W/2 - .012, H/2, F - .0003], .0055, .001, "#6a6e74", axis="z"),
              cyl("camera", [-W/2 + .012, H/2, F - .0004], .0028, .0015, "#2b3b55", axis="z")]
     lean = math.radians(12)
@@ -275,7 +274,7 @@ def tablet():
 
 # ------------------------------------------------------------------ telephone
 def telephone():
-    BK, BK2, SV = "#393b40", "#474a50", "#c9ccd0"
+    BK, BK2, SV = "#4c4f56", "#5a5e66", "#d5d8dc"
     th = 43
     P = (0, .048, .083)
     taper = lambda nm: grp(nm, [box("s", [.092 - .25*math.cos(math.radians(11)) , .048 - .25*math.sin(math.radians(11)), 0], [.5, .5, .5], BK, rotate=[0, 0, 11])])
@@ -296,7 +295,7 @@ def telephone():
     pos = [(.031*math.cos(math.radians(q)), .031*math.sin(math.radians(q))) for q in holes]
     back_plate = grp("number_plate", [cyl("disc", [0, 0, .001], .046, .006, "#d8d6cc", axis="z")] +
                      [cyl(f"num{i}", [x, y, .0042], .0035, .0016, "#3b3c3e", axis="z") for i, (x, y) in enumerate(pos)], at=at(0), rotate=[-th, 0, 0])
-    wheel = grp("finger_wheel", [cyl("disc", [0, 0, .008], .043, .006, "#33353a", axis="z", round=.35)] +
+    wheel = grp("finger_wheel", [cyl("disc", [0, 0, .008], .043, .006, "#565a61", axis="z", round=.35)] +
                 [cyl(f"hole{i}", [x, y, .008], .0082, .03, "#202226", axis="z", mode="sub") for i, (x, y) in enumerate(pos)] +
                 [torus(f"rim{i}", [x, y, .011], .0084, .0011, "#aeb2b6", axis="z") for i, (x, y) in enumerate(pos)], at=at(0), rotate=[-th, 0, 0])
     trim = [grp("dial_trim", [torus("ring", [0, 0, .003], .0485, .0032, SV, axis="z"), cyl("centre", [0, 0, .012], .0185, .006, SV, axis="z", round=.35),
@@ -318,9 +317,9 @@ def telephone():
         acc += math.dist(last, p); 
         if acc >= .0078:
             d = [p[k]-last[k] for k in range(3)]; m = math.sqrt(sum(q*q for q in d)) or 1; d = [q/m*.0024 for q in d]
-            cord.append(rod(f"coil{j}", [p[k]-d[k] for k in range(3)], [p[k]+d[k] for k in range(3)], .0092, "#222327", round=.9)); j += 1; acc = 0
+            cord.append(rod(f"coil{j}", [p[k]-d[k] for k in range(3)], [p[k]+d[k] for k in range(3)], .0092, "#45484e", round=.9)); j += 1; acc = 0
         last = p
-    core = [rod(f"core{i}", dense[i*15], dense[(i+1)*15], .005, "#18191c") for i in range(20)]
+    core = [rod(f"core{i}", dense[i*15], dense[(i+1)*15], .005, "#34363b") for i in range(20)]
     layers = [L("Bakelite", base + feet, .25), L("Plastic_plate", [back_plate], .4), L("Bakelite_dial", [wheel], .3), L("Steel", trim, .28, .85), L("Bakelite_handset", handset, .25), L("Plastic_cord", core + cord, .45)]
     tg = tags("telephone", ["phone", "rotary phone", "old phone", "landline"], {"Bakelite": "bakelite", "Plastic_plate": "plastic", "Bakelite_dial": "bakelite", "Steel": "steel", "Bakelite_handset": "bakelite", "Plastic_cord": "plastic"}, setting=("home", "office"), hollow=("Bakelite",),
               parts={"handset": loose("Bakelite_handset"), "dial": spin(at(.008), r5(n_), "Bakelite_dial")})
@@ -329,7 +328,7 @@ def telephone():
 
 # ------------------------------------------------------------------ video camera
 def video_camera():
-    BK, GY, RB = "#4d5056", "#8a8e94", "#2c2d31"
+    BK, GY, RB = "#6c7178", "#a6abb1", "#35363b"
     body = [rrect("body", [-.002, .056, -.015], .084, .11, .165, .024, BK, plane="xz", e=0, rotate=[90, 0, 0])]
     body = [box("body", [0, .057, -.018], [.086, .11, .166], BK, round=.42),
             rbox("side_plate", [-.04, .056, -.02], [.016, .085, .12], "#43464c", .008),
@@ -366,7 +365,7 @@ def video_camera():
 
 # ------------------------------------------------------------------ walkie talkie
 def walkie_talkie():
-    BK, BK2, RB = "#565a61", "#44474d", "#34363a"
+    BK, BK2, RB = "#686d75", "#555960", "#43464b"
     W, H, D = .072, .15, .038
     f = D/2
     body = [rrect("body", [0, H/2, 0], W, H, D, .012, BK, plane="xy", e=.006),
@@ -484,6 +483,11 @@ def baseball_glove():
     web += [rod("strap_v", (-.082, .165, .01), (-.084, .262, .016), .0095, TAN, round=.6),
             spl("web_top", [(-.122, .242, .026, .0115), (-.082, .266, .016, .0115), (-.04, .278, .012, .0115)], TAN)]
     lace = [spl("web_lace", [(-.122, .252, .033, .01), (-.082, .278, .023, .01), (-.042, .294, .018, .01)], LACE)]
+    WELT = "#e0a25c"
+    for i, p in enumerate(fingers + [thumb]):
+        side = -.5 if i == 4 else .5
+        e = [(q[0] + q[3]*side, q[1], q[2] + q[3]*.8) for q in p[1:]]
+        lace += [rod(f"welt{i}_{j}", e[j], e[j+1], .0028, WELT, round=.9) for j in range(len(e) - 1)]
     for i in range(6):
         t = i/5
         x, y, z = -.122 + .08*t, .252 + .042*t + .012*math.sin(math.pi*t), .034 - .016*t
@@ -558,15 +562,15 @@ def basketball_hoop():
 def bicycle_helmet():
     BL, BLD, BK = "#2680da", "#1c62a8", "#2e3034"
     y0 = .118
-    dome = lambda n, c, w, h, l, **k: ball(n, [0, y0 + .012, -.004], [w, h, l], c, **k)
+    dome = lambda n, c, w, h, l, **k: ball(n, [0, y0 + .012, -.006], [w, h*1.08, l*1.03], c, **k)
     under = lambda c: box("under", [0, y0 + .022 - .2, 0], [.6, .4, .6], c, rotate=[-7, 0, 0], mode="sub")
     vents = []
     def slot(n, x, z, w, l, yaw=0):
         return rbox(n, [x, y0 + .12, z], [w, .14, l], "#123a66", w/2, mode="sub", rotate=[0, yaw, 0])
-    vents += [slot("c_front", 0, .062, .017, .062), slot("c_back", 0, -.045, .017, .085)]
+    vents += [slot("c_front", 0, .058, .02, .085), slot("c_back", 0, -.056, .02, .1)]
     for s in (-1, 1):
-        vents += [slot(f"m_front{s}", s*.036, .055, .018, .07, s*8), slot(f"m_back{s}", s*.038, -.045, .018, .08, -s*8),
-                  slot(f"o_front{s}", s*.069, .03, .016, .06, s*14), slot(f"o_back{s}", s*.068, -.055, .016, .062, -s*14)]
+        vents += [slot(f"m_front{s}", s*.038, .048, .022, .095, s*10), slot(f"m_back{s}", s*.041, -.06, .021, .095, -s*10),
+                  slot(f"o_front{s}", s*.073, .026, .019, .08, s*16), slot(f"o_back{s}", s*.072, -.062, .019, .075, -s*16)]
     side = []
     for i, (z, yy, ln) in enumerate([(.062, .058, .05), (-.01, .062, .058), (-.082, .056, .042)]):
         side.append(rbox(f"side{i}", [.11, y0 + yy, z], [.09, .022, ln], "#123a66", .011, mode="sub", rotate=[-8 + i*9, 0, 0], mirror="x"))
@@ -576,8 +580,9 @@ def bicycle_helmet():
             box("channel", [0, y0 + .12, .062], [.016, .14, .05], "#101113", mode="sub"), box("channel_b", [0, y0 + .12, -.045], [.016, .14, .07], "#101113", mode="sub")]
     rim = [grp("rim", [dome("o", BK, .226, .216, .286), dome("i", BK, .196, .186, .254, mode="sub"),
                        box("band", [0, y0 + .03, 0], [.6, .018, .6], BK, rotate=[-7, 0, 0], mode="intersect")])]
-    visor = [grp("visor", [S("cylinder", "plate", [0, y0 + .044, .11], [.172, .01, .096], "#5a5e66", rotate=[17, 0, 0], round=.3),
-                           ball("fit", [0, y0 + .012, -.004], [.216, .206, .276], "#5a5e66", mode="sub")])]
+    visor = [grp("visor", [S("cylinder", "plate", [0, y0 + .037, .108], [.19, .012, .12], "#646973", rotate=[15, 0, 0], round=.3),
+                           box("notch", [.075, y0 + .03, .175], [.06, .08, .05], "#646973", rotate=[0, 40, 0], mode="sub", mirror="x"),
+                           ball("fit", [0, y0 + .012, -.006], [.216, .222, .282], "#646973", mode="sub")])]
     def strap(n, a, b, w=.011):
         return rod(n, a, b, w/2 + .0004, "#3c3e43", round=.5)
     bx, by, bz = 0, .012, .035
@@ -682,7 +687,7 @@ def building_blocks():
             cube("yellow_low", .0525, .0225, 0, YE, -2), cube("green_up", .0525, .0672, 0, GR),
             arch("natural_arch", .089, .156, .036, NA, "#b98f58"),
             arch("blue_arch", .1385, .11, .027, BL, "#245089"),
-            S("prism", "roof", [0, .214, 0], [.114, .043, .055], RE, rotate=[-90, 0, 0], round=.06),
+            S("prism", "roof", [0, .214, 0], [.114, .055, .043], RE, round=.06),
             cube("blue_front", -.0975, .0225, .03, BL, 8), cube("natural_front", -.022, .0225, .0445, NA, -4),
             cube("red_front", .052, .0225, .0445, RE, 14), cube("green_side", .0985, .0225, -.008, GR, -18)]
     tg = tags("building_blocks", ["toy blocks", "wooden blocks", "blocks", "toy bricks"], {"Wood": {"material": "lumber", "finish": ["painted"]}}, setting=("home",))

@@ -132,11 +132,11 @@ def wheelbarrow():
                          grp("inner", [tub("i", .035, .63, .30, .89, G2), front("nose_in", .035, G2, mode="sub")], mode="sub"),
                          box("top", [0, .45, 0], [1.4, .6, 1.4], G2, mode="sub")], at=[0, .50, .02]),
             grp("rim", [rrect("o", [0, 0, 0], .71, .028, .97, .13, G2), rrect("i", [0, 0, 0], .63, .1, .89, .10, G2, mode="sub")], at=[0, .652, .02])]
-    frame = [grp("side", [spl("rail", [[.27, .70, -.78, .017], [.245, .57, -.52, .017], [.205, .375, -.22, .017], [.165, .31, .12, .017], [.125, .23, .40, .017], [.095, .2, .52, .017]], G, blend=0),
-                          spl("bumper", [[.19, .33, .10, .016], [.21, .235, .46, .016], [.19, .21, .66, .016], [.11, .21, .76, .016], [0, .21, .78, .016]], G),
+    frame = [grp("side", [spl("rail", [[.27, .70, -.78, .017], [.245, .57, -.52, .017], [.205, .355, -.22, .017], [.165, .30, .12, .017], [.125, .23, .40, .017], [.095, .2, .52, .017]], G, blend=0),
+                          spl("bumper", [[.19, .32, .10, .016], [.21, .235, .46, .016], [.19, .21, .66, .016], [.11, .21, .76, .016], [0, .21, .78, .016]], G),
                           spl("leg", [[.215, .42, -.30, .016], [.235, .05, -.34, .016], [.235, .022, -.46, .016], [.235, .06, -.52, .016], [.22, .45, -.40, .016]], G),
-                          rod("strut", [.12, .23, .40], [.21, .46, .30], .013, G),
-                          rod("strut2", [.165, .31, .12], [.2, .42, .06], .013, G)], mirror="x"),
+                          rod("strut", [.12, .23, .40], [.17, .385, .23], .013, G),
+                          rod("strut2", [.165, .31, .12], [.19, .368, .05], .013, G)], mirror="x"),
              rod("cross_back", [-.235, .04, -.40], [.235, .04, -.40], .014, G), rod("cross_mid", [-.19, .345, -.08], [.19, .345, -.08], .016, G),
              rod("axle", [-.11, .2, .50], [.11, .2, .50], .012, "#9aa0a4")]
     grips = [rod("grip", [.268, .698, -.775], [.295, .755, -.90], .024, BK, round=.5, mirror="x")]
@@ -307,7 +307,7 @@ def flute():
     for i, (u, w) in enumerate(((-28.5, 2.6), (-24.5, 3.2), (-21.8, 1.5))):
         fl.append(rbox(f"foot_key{i}", [u, .7, 1.05], [w, .55, 1.0], SV2, .25))
     fl.append(rod("foot_rod", [-30, .5, .9], [-22, .5, .9], .28, SV3))
-    flute_g = grp("turned", [grp("fat", up_r(fl, 1.22))], at=[cx, cy, 0], rotate=[0, 0, ang])
+    flute_g = grp("turned", [grp("fat", up_r(fl, 1.45))], at=[cx, cy, 0], rotate=[0, 0, ang])
     stand = [rbox("base", [2, .9, 0], [30, 1.8, 9], ST, .5)]
     for i, u in enumerate((-8, 13)):
         x, y = pos(u, -2.0)
@@ -368,16 +368,16 @@ def harp():
     dx, dy = a1[0] - a0[0], a1[1] - a0[1]; ang = -math.degrees(math.atan2(dx, dy)); ln = math.hypot(dx, dy)
     mid = [(a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2, 0]
     h = ln / 2 + .02
-    sbox = grp("soundbox", [grp("back", [lathe("shell", [0, 0, 0], [[.17, -h], [.135, -h * .4], [.092, h * .4], [.062, h]], "#c98a4c"),
-                                         box("half", [.2, 0, 0], [.4, 2.4, .5], "#c98a4c", mode="intersect")]),
-                            box("board", [-.004, 0, 0], [.022, ln + .02, .31], "#f0c98a", cone=.63),
+    sbox = grp("soundbox", [grp("back", [lathe("shell", [0, 0, 0], [[.17, -h], [.135, -h * .4], [.092, h * .4], [.062, h]], "#e6ad68"),
+                                         box("half", [.2, 0, 0], [.4, 2.4, .5], "#e6ad68", mode="intersect")]),
+                            box("board", [-.004, 0, 0], [.022, ln + .02, .31], "#ffdda2", cone=.63),
                             box("strip", [-.017, 0, 0], [.012, ln - .02, .045], RW3, cone=.4),
                             grp("edge", [rod("e", [.0, -h, .166], [.0, h, .062], .014, RW2)], mirror="z"),
                             rod("spine", [.17, -h, 0], [.062, h, 0], .016, RW)], at=mid, rotate=[0, 0, ang])
     N = [[colx, 1.675, .062], [-.18, 1.64, .06], [-.04, 1.47, .05], [.14, 1.36, .044], [.29, 1.335, .046], [.40, 1.385, .052], [.47, 1.34, .048], [.445, 1.25, .05]]
     def neck_shape(n, c, shrink, depth):
         return grp(n, [spl("curve", [[x, y, 0, r - shrink] for x, y, r in N], c), box("slab", [.08, 1.48, 0], [1.2, .8, depth], c, mode="intersect")])
-    neck = [neck_shape("neck", RW, 0, .062), neck_shape("inlay", GOLD, .017, .074),
+    neck = [neck_shape("neck", RW, 0, .062), neck_shape("inlay", "#e0bd62", .011, .074),
             grp("scroll", [cyl("eye", [.455, 1.355, 0], .028, .084, GOLD, axis="z", round=.5), cyl("eye2", [.455, 1.355, 0], .012, .10, RW2, axis="z", round=.5)])]
     def neck_y(x):
         low = [(px, py - r) for px, py, r in N[:6]]
@@ -566,10 +566,10 @@ def compass():
 # ------------------------------------------------------------------ computer
 def computer():
     AL, AL2, BK, KEY, WH, DG = "#cbd0d5", "#aeb3b9", "#111214", "#f2f3f4", "#eef0f2", "#8d9298"
-    W, yb, H, z = .56, .125, .42, -.03
+    W, yb, H, z = .57, .125, .42, -.03
     body = [rrect_z("case", [0, yb + H / 2, z], W, H, .030, .016, AL),
             rbox("back_bulge", [0, yb + H / 2 + .02, z - .018], [W * .7, H * .6, .034], AL, .016),
-            box("neck", [0, .09, z - .055], [.13, .20, .016], AL, cone=.12, rotate=[10, 0, 0], round=.3),
+            grp("neck", [box("plate", [0, .095, 0], [.20, .18, .016], AL, round=.25), cyl("curve", [.242, .11, 0], .18, .1, AL, axis="z", mode="sub", mirror="x")], at=[0, 0, z - .055], rotate=[9, 0, 0]),
             rbox("hinge", [0, .175, z - .03], [.12, .05, .04], AL2, .012),
             rbox("foot", [0, .006, z - .01], [.20, .012, .19], AL, .005)]
     front = z + .015
@@ -610,15 +610,15 @@ def rrect_z(n, at, w, h, d, rc, c, **k):
 
 # ------------------------------------------------------------------ computer mouse
 def computer_mouse():
-    BK, BK2, SIDE, GY, RB = "#474a52", "#17181b", "#2a2c30", "#6a6e76", "#222327"
+    BK, BK2, SIDE, GY, RB = "#585c65", "#17181b", "#2a2c30", "#6a6e76", "#222327"
     shell = [grp("body", [ball("main", [0, .2, .2], [6.3, 7.2, 11.6], BK),
                           ball("hump", [0, .2, 1.6], [6.7, 8.0, 7.8], BK, blend=1.6),
                           ball("nose", [0, .2, -3.4], [5.5, 5.0, 4.8], BK, blend=1.5),
                           ball("waist", [4.6, 2.0, -.5], [3.0, 3.6, 6.5], BK, mode="sub", blend=1.2, mirror="x"),
                           box("floor", [0, 5.2, 0], [20, 10, 24], BK2, mode="intersect", round=.04),
-                          box("split", [0, 3.5, -3.6], [.16, 3.5, 5.4], BK2, mode="seam", blend=.12),
-                          grp("across", [cyl("arc", [0, 0, -6.6], 7.0, 10, BK2, round=0)], mode="seam", blend=.12),
-                          box("waistline", [0, 0, 0], [14, 1.5, 22], BK2, mode="seam", blend=.1),
+                          box("split", [0, 3.5, -3.6], [.16, 3.5, 5.4], BK2, mode="seam", blend=.2),
+                          grp("across", [cyl("arc", [0, 0, -6.6], 7.0, 10, BK2, round=0)], mode="seam", blend=.2),
+                          box("waistline", [0, 0, 0], [14, 2.4, 22], BK2, mode="seam", blend=.18),
                           box("slot", [0, 3.5, -2.9], [.95, 2.6, 2.5], BK2, mode="sub", round=.4)])]
     wheel = [grp("wheel", [cyl("tyre", [0, 0, 0], 1.05, .72, GY, axis="x", round=.45),
                            grp("grip", [box("g", [0, 1.05, 0], [.8, .16, .14], BK2)], repeat=rad(16, 0, "x"), mode="sub")], at=[0, 2.85, -2.9]),
