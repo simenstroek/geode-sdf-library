@@ -1,0 +1,1150 @@
+{
+ "about": "Large hiking backpack: top lid, front and side pockets, compression straps with buckles, padded shoulder straps and hip belt",
+ "tags": {
+  "schema": 1,
+  "is": "backpack_large",
+  "aka": [
+   "hiking backpack"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Canvas": {
+    "material": "canvas",
+    "hollow": true
+   },
+   "Canvas_shade": {
+    "material": "canvas",
+    "hollow": true
+   },
+   "Cloth_padding": {
+    "material": "cloth",
+    "hollow": true
+   },
+   "Cloth_webbing": {
+    "material": "cloth"
+   },
+   "Plastic_buckles": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "camp",
+   "forest"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Canvas",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "m0",
+     "points": [
+      [
+       0.0,
+       0.15,
+       0.005,
+       0.12
+      ],
+      [
+       0.0,
+       0.33,
+       0.01,
+       0.135
+      ],
+      [
+       0.0,
+       0.57,
+       -0.005,
+       0.11
+      ]
+     ],
+     "color": "#94a06c",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "m1",
+     "points": [
+      [
+       0.055,
+       0.14,
+       0.0,
+       0.11
+      ],
+      [
+       0.065,
+       0.34,
+       0.0,
+       0.115
+      ],
+      [
+       0.045,
+       0.57,
+       -0.01,
+       0.095
+      ]
+     ],
+     "color": "#94a06c",
+     "blend": 0.05,
+     "curvature": 1
+    },
+    {
+     "name": "m2",
+     "points": [
+      [
+       -0.055,
+       0.14,
+       0.0,
+       0.11
+      ],
+      [
+       -0.065,
+       0.34,
+       0.0,
+       0.115
+      ],
+      [
+       -0.045,
+       0.57,
+       -0.01,
+       0.095
+      ]
+     ],
+     "color": "#94a06c",
+     "blend": 0.05,
+     "curvature": 1
+    },
+    {
+     "name": "flat",
+     "brush": "cube",
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "size": [
+      0.6,
+      0.09,
+      0.6
+     ],
+     "color": "#94a06c",
+     "round": 0,
+     "blend": 0.03,
+     "mode": "sub"
+    },
+    {
+     "name": "lid",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "top",
+       "brush": "cube",
+       "at": [
+        0,
+        0.655,
+        -0.005
+       ],
+       "size": [
+        0.27,
+        0.13,
+        0.22
+       ],
+       "color": "#a6b07e",
+       "round": 0.75,
+       "blend": 0
+      },
+      {
+       "name": "brim",
+       "brush": "cube",
+       "at": [
+        0,
+        0.6,
+        -0.002
+       ],
+       "size": [
+        0.285,
+        0.036,
+        0.235
+       ],
+       "color": "#a6b07e",
+       "round": 0.6,
+       "blend": 0.02
+      },
+      {
+       "name": "zip",
+       "brush": "cube",
+       "at": [
+        0,
+        0.66,
+        0.112
+       ],
+       "size": [
+        0.19,
+        0.006,
+        0.03
+       ],
+       "color": "#a6b07e",
+       "round": 0,
+       "blend": 0.004,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Canvas_shade",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "front",
+     "brush": "cube",
+     "at": [
+      0,
+      0.185,
+      0.135
+     ],
+     "size": [
+      0.23,
+      0.2,
+      0.09
+     ],
+     "color": "#748052",
+     "round": 0.55,
+     "blend": 0
+    },
+    {
+     "name": "fflap",
+     "brush": "cube",
+     "at": [
+      0,
+      0.272,
+      0.145
+     ],
+     "size": [
+      0.235,
+      0.06,
+      0.095
+     ],
+     "color": "#a6b07e",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "upper",
+     "brush": "cube",
+     "at": [
+      0,
+      0.44,
+      0.106
+     ],
+     "size": [
+      0.19,
+      0.23,
+      0.05
+     ],
+     "color": "#94a06c",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "side",
+     "brush": "cube",
+     "at": [
+      0.16,
+      0.19,
+      0.0
+     ],
+     "size": [
+      0.075,
+      0.19,
+      0.16
+     ],
+     "color": "#748052",
+     "round": 0.55,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "shem",
+     "brush": "cube",
+     "at": [
+      0.163,
+      0.285,
+      0
+     ],
+     "size": [
+      0.078,
+      0.022,
+      0.165
+     ],
+     "color": "#41453b",
+     "round": 0.5,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Cloth_padding",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wing",
+     "points": [
+      [
+       0.1,
+       0.11,
+       -0.08,
+       0.045
+      ],
+      [
+       0.19,
+       0.1,
+       -0.02,
+       0.042
+      ],
+      [
+       0.2,
+       0.09,
+       0.09,
+       0.03
+      ]
+     ],
+     "color": "#5c6252",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "shoulder",
+     "points": [
+      [
+       0.075,
+       0.6,
+       -0.1,
+       0.024
+      ],
+      [
+       0.1,
+       0.55,
+       -0.17,
+       0.028
+      ],
+      [
+       0.11,
+       0.36,
+       -0.17,
+       0.028
+      ],
+      [
+       0.12,
+       0.18,
+       -0.12,
+       0.018
+      ]
+     ],
+     "color": "#5c6252",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "backpad",
+     "brush": "cube",
+     "at": [
+      0,
+      0.37,
+      -0.105
+     ],
+     "size": [
+      0.2,
+      0.38,
+      0.05
+     ],
+     "color": "#5c6252",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cloth_webbing",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "vert",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "vert0",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.66,
+        0.098
+       ],
+       "to": [
+        0.065,
+        0.62683,
+        0.11458
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert1",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.62683,
+        0.11458
+       ],
+       "to": [
+        0.065,
+        0.61323,
+        0.12068
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert2",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.61323,
+        0.12068
+       ],
+       "to": [
+        0.065,
+        0.59926,
+        0.12554
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert3",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.59926,
+        0.12554
+       ],
+       "to": [
+        0.065,
+        0.58492,
+        0.12917
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert4",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.58492,
+        0.12917
+       ],
+       "to": [
+        0.065,
+        0.57021,
+        0.13157
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert5",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.57021,
+        0.13157
+       ],
+       "to": [
+        0.065,
+        0.52979,
+        0.13643
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert6",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.52979,
+        0.13643
+       ],
+       "to": [
+        0.065,
+        0.51488,
+        0.13809
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert7",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.51488,
+        0.13809
+       ],
+       "to": [
+        0.065,
+        0.49996,
+        0.13952
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert8",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.49996,
+        0.13952
+       ],
+       "to": [
+        0.065,
+        0.48501,
+        0.14071
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert9",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.48501,
+        0.14071
+       ],
+       "to": [
+        0.065,
+        0.47005,
+        0.14166
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert10",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.47005,
+        0.14166
+       ],
+       "to": [
+        0.065,
+        0.34995,
+        0.14834
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert11",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.34995,
+        0.14834
+       ],
+       "to": [
+        0.065,
+        0.33548,
+        0.15035
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert12",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.33548,
+        0.15035
+       ],
+       "to": [
+        0.065,
+        0.32202,
+        0.15472
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert13",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.32202,
+        0.15472
+       ],
+       "to": [
+        0.065,
+        0.30958,
+        0.16145
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert14",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.30958,
+        0.16145
+       ],
+       "to": [
+        0.065,
+        0.29814,
+        0.17055
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert15",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.29814,
+        0.17055
+       ],
+       "to": [
+        0.065,
+        0.29186,
+        0.17645
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert16",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.29186,
+        0.17645
+       ],
+       "to": [
+        0.065,
+        0.28043,
+        0.18529
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert17",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.28043,
+        0.18529
+       ],
+       "to": [
+        0.065,
+        0.26799,
+        0.19127
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert18",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.26799,
+        0.19127
+       ],
+       "to": [
+        0.065,
+        0.25454,
+        0.19437
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert19",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.25454,
+        0.19437
+       ],
+       "to": [
+        0.065,
+        0.2401,
+        0.19461
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "vert20",
+       "brush": "cylinder",
+       "from": [
+        0.065,
+        0.2401,
+        0.19461
+       ],
+       "to": [
+        0.065,
+        0.12,
+        0.185
+       ],
+       "radius": 0.0095,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "comp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "comp0",
+       "brush": "cylinder",
+       "from": [
+        0.1,
+        0.46,
+        0.125
+       ],
+       "to": [
+        0.14672,
+        0.46,
+        0.07828
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "comp1",
+       "brush": "cylinder",
+       "from": [
+        0.14672,
+        0.46,
+        0.07828
+       ],
+       "to": [
+        0.15897,
+        0.46,
+        0.06341
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "comp2",
+       "brush": "cylinder",
+       "from": [
+        0.15897,
+        0.46,
+        0.06341
+       ],
+       "to": [
+        0.16743,
+        0.46,
+        0.04708
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "comp3",
+       "brush": "cylinder",
+       "from": [
+        0.16743,
+        0.46,
+        0.04708
+       ],
+       "to": [
+        0.17211,
+        0.46,
+        0.0293
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "comp4",
+       "brush": "cylinder",
+       "from": [
+        0.17211,
+        0.46,
+        0.0293
+       ],
+       "to": [
+        0.173,
+        0.46,
+        0.01005
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "comp5",
+       "brush": "cylinder",
+       "from": [
+        0.173,
+        0.46,
+        0.01005
+       ],
+       "to": [
+        0.17,
+        0.46,
+        -0.05
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "haul",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "haul0",
+       "brush": "cylinder",
+       "from": [
+        -0.04,
+        0.7,
+        -0.06
+       ],
+       "to": [
+        -0.03424,
+        0.72592,
+        -0.06576
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul1",
+       "brush": "cylinder",
+       "from": [
+        -0.03424,
+        0.72592,
+        -0.06576
+       ],
+       "to": [
+        -0.03113,
+        0.73427,
+        -0.06762
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul2",
+       "brush": "cylinder",
+       "from": [
+        -0.03113,
+        0.73427,
+        -0.06762
+       ],
+       "to": [
+        -0.02606,
+        0.74023,
+        -0.06894
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul3",
+       "brush": "cylinder",
+       "from": [
+        -0.02606,
+        0.74023,
+        -0.06894
+       ],
+       "to": [
+        -0.01901,
+        0.74381,
+        -0.06974
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul4",
+       "brush": "cylinder",
+       "from": [
+        -0.01901,
+        0.74381,
+        -0.06974
+       ],
+       "to": [
+        -0.01,
+        0.745,
+        -0.07
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul5",
+       "brush": "cylinder",
+       "from": [
+        -0.01,
+        0.745,
+        -0.07
+       ],
+       "to": [
+        0.01,
+        0.745,
+        -0.07
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul6",
+       "brush": "cylinder",
+       "from": [
+        0.01,
+        0.745,
+        -0.07
+       ],
+       "to": [
+        0.01901,
+        0.74381,
+        -0.06974
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul7",
+       "brush": "cylinder",
+       "from": [
+        0.01901,
+        0.74381,
+        -0.06974
+       ],
+       "to": [
+        0.02606,
+        0.74023,
+        -0.06894
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul8",
+       "brush": "cylinder",
+       "from": [
+        0.02606,
+        0.74023,
+        -0.06894
+       ],
+       "to": [
+        0.03113,
+        0.73427,
+        -0.06762
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul9",
+       "brush": "cylinder",
+       "from": [
+        0.03113,
+        0.73427,
+        -0.06762
+       ],
+       "to": [
+        0.03424,
+        0.72592,
+        -0.06576
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "haul10",
+       "brush": "cylinder",
+       "from": [
+        0.03424,
+        0.72592,
+        -0.06576
+       ],
+       "to": [
+        0.04,
+        0.7,
+        -0.06
+       ],
+       "radius": 0.009,
+       "color": "#41453b",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_buckles",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "b1",
+     "brush": "cube",
+     "at": [
+      0.065,
+      0.545,
+      0.143
+     ],
+     "size": [
+      0.034,
+      0.04,
+      0.022
+     ],
+     "color": "#41453b",
+     "round": 0.25,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "b2",
+     "brush": "cube",
+     "at": [
+      0.065,
+      0.235,
+      0.202
+     ],
+     "size": [
+      0.034,
+      0.04,
+      0.022
+     ],
+     "color": "#41453b",
+     "round": 0.25,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

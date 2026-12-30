@@ -1,0 +1,714 @@
+{
+ "about": "Diving board: long sprung plank with tread strips, roller fulcrum on a pedestal, back anchor, two hand rails",
+ "tags": {
+  "schema": 1,
+  "is": "diving_board",
+  "mount": "ground",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Stainless": {
+    "material": "stainless_steel"
+   }
+  },
+  "setting": [
+   "garden"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "board",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.475,
+      0.3
+     ],
+     "size": [
+      0.48,
+      0.07,
+      3.0
+     ],
+     "color": "#8fd4e6",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "grip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       1,
+       6
+      ],
+      "steps": [
+       0,
+       0,
+       0.09
+      ]
+     },
+     "children": [
+      {
+       "name": "g",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.516,
+        1.2175
+       ],
+       "size": [
+        0.4,
+        0.028,
+        0.035
+       ],
+       "color": "#72bfd6",
+       "round": 0,
+       "blend": 0,
+       "mode": "add"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0225,
+      -0.2
+     ],
+     "size": [
+      0.54,
+      0.045,
+      0.6
+     ],
+     "color": "#e8e9e6",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "pedestal",
+     "brush": "cube",
+     "at": [
+      0,
+      0.2,
+      -0.2
+     ],
+     "size": [
+      0.36,
+      0.32,
+      0.34
+     ],
+     "color": "#e8e9e6",
+     "round": 0.06,
+     "blend": 0,
+     "cone": 0.3
+    },
+    {
+     "name": "saddle",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.365,
+      -0.2
+     ],
+     "size": [
+      0.42,
+      0.07,
+      0.16
+     ],
+     "color": "#e8e9e6",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "roller",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.405,
+      -0.2
+     ],
+     "size": [
+      0.08,
+      0.54,
+      0.08
+     ],
+     "color": "#c6ccd1",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      0.28,
+      0.405,
+      -0.2
+     ],
+     "size": [
+      0.13,
+      0.03,
+      0.13
+     ],
+     "color": "#8d9398",
+     "round": 0.25,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "anchor_base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0175,
+      -1.17
+     ],
+     "size": [
+      0.58,
+      0.035,
+      0.22
+     ],
+     "color": "#e8e9e6",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "anchor_post",
+     "brush": "cube",
+     "at": [
+      0.14,
+      0.225,
+      -1.16
+     ],
+     "size": [
+      0.08,
+      0.45,
+      0.08
+     ],
+     "color": "#e8e9e6",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "anchor_pin",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.44,
+      -1.16
+     ],
+     "size": [
+      0.06,
+      0.5,
+      0.06
+     ],
+     "color": "#c6ccd1",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Stainless",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "rail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "rail0",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        0.47,
+        -0.62
+       ],
+       "to": [
+        0.29,
+        1.06021,
+        -0.58766
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail1",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.06021,
+        -0.58766
+       ],
+       "to": [
+        0.29,
+        1.12527,
+        -0.57891
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail2",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.12527,
+        -0.57891
+       ],
+       "to": [
+        0.29,
+        1.18065,
+        -0.56031
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail3",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.18065,
+        -0.56031
+       ],
+       "to": [
+        0.29,
+        1.22636,
+        -0.53188
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail4",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.22636,
+        -0.53188
+       ],
+       "to": [
+        0.29,
+        1.2624,
+        -0.4936
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail5",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.2624,
+        -0.4936
+       ],
+       "to": [
+        0.29,
+        1.2676,
+        -0.4864
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail6",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.2676,
+        -0.4864
+       ],
+       "to": [
+        0.29,
+        1.2949,
+        -0.45735
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail7",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.2949,
+        -0.45735
+       ],
+       "to": [
+        0.29,
+        1.3144,
+        -0.4566
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail8",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.3144,
+        -0.4566
+       ],
+       "to": [
+        0.29,
+        1.3261,
+        -0.48415
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail9",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.3261,
+        -0.48415
+       ],
+       "to": [
+        0.29,
+        1.33,
+        -0.54
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail10",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.33,
+        -0.54
+       ],
+       "to": [
+        0.29,
+        1.33,
+        -0.91
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail11",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.33,
+        -0.91
+       ],
+       "to": [
+        0.29,
+        1.3237,
+        -0.97575
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail12",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.3237,
+        -0.97575
+       ],
+       "to": [
+        0.29,
+        1.3048,
+        -1.033
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail13",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.3048,
+        -1.033
+       ],
+       "to": [
+        0.29,
+        1.2733,
+        -1.08175
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail14",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.2733,
+        -1.08175
+       ],
+       "to": [
+        0.29,
+        1.2292,
+        -1.122
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail15",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.2292,
+        -1.122
+       ],
+       "to": [
+        0.29,
+        1.2208,
+        -1.128
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail16",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.2208,
+        -1.128
+       ],
+       "to": [
+        0.29,
+        1.16804,
+        -1.16076
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail17",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.16804,
+        -1.16076
+       ],
+       "to": [
+        0.29,
+        1.11056,
+        -1.18704
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail18",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.11056,
+        -1.18704
+       ],
+       "to": [
+        0.29,
+        1.04837,
+        -1.20684
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail19",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        1.04837,
+        -1.20684
+       ],
+       "to": [
+        0.29,
+        0.98146,
+        -1.22015
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "rail20",
+       "brush": "cylinder",
+       "from": [
+        0.29,
+        0.98146,
+        -1.22015
+       ],
+       "to": [
+        0.29,
+        0.02,
+        -1.36
+       ],
+       "radius": 0.024,
+       "color": "#c6ccd1",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "mid",
+     "brush": "cylinder",
+     "from": [
+      0.29,
+      0.85,
+      -1.245
+     ],
+     "to": [
+      0.29,
+      0.85,
+      -0.6
+     ],
+     "radius": 0.018,
+     "color": "#c6ccd1",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "fix_front",
+     "brush": "cylinder",
+     "from": [
+      0.21,
+      0.475,
+      -0.62
+     ],
+     "to": [
+      0.29,
+      0.475,
+      -0.62
+     ],
+     "radius": 0.024,
+     "color": "#c6ccd1",
+     "round": 1,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "fix_back",
+     "brush": "cylinder",
+     "from": [
+      0.14,
+      0.4,
+      -1.16
+     ],
+     "to": [
+      0.29,
+      0.4,
+      -1.25
+     ],
+     "radius": 0.022,
+     "color": "#c6ccd1",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "foot",
+     "brush": "cylinder",
+     "at": [
+      0.29,
+      0.012,
+      -1.36
+     ],
+     "size": [
+      0.1,
+      0.024,
+      0.1
+     ],
+     "color": "#c6ccd1",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

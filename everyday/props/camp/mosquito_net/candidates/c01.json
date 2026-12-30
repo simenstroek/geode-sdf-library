@@ -1,0 +1,422 @@
+{
+ "about": "Bed canopy mosquito net: pointed cap on a hoop, cloth falling in broad folds, open slit at the front",
+ "tags": {
+  "schema": 1,
+  "is": "mosquito_net",
+  "mount": "ceiling",
+  "layers": {
+   "Cloth_net": {
+    "material": "linen",
+    "hollow": true
+   },
+   "Rope": {
+    "material": "rope"
+   }
+  },
+  "setting": [
+   "home",
+   "camp"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Cloth_net",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "canopy",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "cone",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.77,
+         0.0
+        ],
+        [
+         0.66,
+         0.25
+        ],
+        [
+         0.47,
+         0.8
+        ],
+        [
+         0.33,
+         1.35
+        ],
+        [
+         0.24,
+         1.9
+        ],
+        [
+         0.23,
+         1.96
+        ]
+       ],
+       "color": "#e8e9e4",
+       "blend": 0
+      },
+      {
+       "name": "folds",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.07,
+       "repeat": {
+        "radial": 11,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "f",
+         "points": [
+          [
+           0.0,
+           0.045,
+           0.775,
+           0.055
+          ],
+          [
+           0.0,
+           0.55,
+           0.53,
+           0.04
+          ],
+          [
+           0.0,
+           1.25,
+           0.33,
+           0.022
+          ],
+          [
+           0.0,
+           1.9,
+           0.232,
+           0.012
+          ]
+         ],
+         "color": "#e8e9e4",
+         "blend": 0,
+         "curvature": 1
+        }
+       ]
+      },
+      {
+       "name": "floor",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.2,
+        0
+       ],
+       "size": [
+        3,
+        0.4,
+        3
+       ],
+       "color": "#e8e9e4",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "inside",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.745,
+         -0.05
+        ],
+        [
+         0.635,
+         0.25
+        ],
+        [
+         0.445,
+         0.8
+        ],
+        [
+         0.305,
+         1.35
+        ],
+        [
+         0.215,
+         1.9
+        ],
+        [
+         0.205,
+         2.0
+        ]
+       ],
+       "color": "#d6d8d2",
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "opening",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.575,
+          0.65
+         ],
+         "size": [
+          0.22,
+          1.35,
+          1.1
+         ],
+         "color": "#d6d8d2",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -4.92766,
+          0.18361,
+          0.65
+         ],
+         "size": [
+          10.0,
+          10.0,
+          10.0
+         ],
+         "color": "#d6d8d2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -175.5104
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge3",
+         "brush": "cube",
+         "at": [
+          4.92766,
+          0.18361,
+          0.65
+         ],
+         "size": [
+          10.0,
+          10.0,
+          10.0
+         ],
+         "color": "#d6d8d2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -4.4896
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "cap",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.245,
+       1.955
+      ],
+      [
+       0.19,
+       2.03
+      ],
+      [
+       0.09,
+       2.09
+      ],
+      [
+       0.015,
+       2.15
+      ]
+     ],
+     "color": "#e8e9e4",
+     "blend": 0
+    },
+    {
+     "name": "band",
+     "at": [
+      0.0,
+      1.955,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.23582,
+         -0.02167
+        ],
+        [
+         0.24756,
+         -0.01556
+        ],
+        [
+         0.254,
+         0.0
+        ],
+        [
+         0.24756,
+         0.01556
+        ],
+        [
+         0.23582,
+         0.02167
+        ]
+       ],
+       "color": "#d6d8d2",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.42088000000000003,
+        0.088,
+        0.42088000000000003
+       ],
+       "color": "#d6d8d2",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rope",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "loop",
+     "at": [
+      0.0,
+      2.19,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.04726,
+         -0.0128
+        ],
+        [
+         0.05419,
+         -0.00919
+        ],
+        [
+         0.058,
+         0.0
+        ],
+        [
+         0.05419,
+         0.00919
+        ],
+        [
+         0.04726,
+         0.0128
+        ]
+       ],
+       "color": "#b7aa90",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.06452,
+        0.052,
+        0.06452
+       ],
+       "color": "#b7aa90",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

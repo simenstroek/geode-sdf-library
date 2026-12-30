@@ -63,14 +63,14 @@ def bunny():   # baby rabbit crouching, 22 cm to the ear tips
 # ------------------------------------------------------------------ bear cub
 @piece("bear_cub")
 def bear_cub():   # brown bear cub sitting, 50 cm
-    br, dk, tan, pad, cl = "#6a4732", "#533624", "#bd9a72", "#3c2a22", "#b09a80"
-    core = [B("body_hip", (0, 1.55, -.55), (3.1, 2.9, 2.9), br), T("body_torso", [(0, 1.8, -.4, 1.35), (0, 2.8, -.05, 1.17), (0, 3.6, .2, .95)], br, .7), B("body_chest", (0, 3.0, .15), (2.45, 2.2, 1.95), br, .4)]
+    br, dk, tan, pad, cl = "#7c553a", "#62412c", "#bd9a72", "#3c2a22", "#b09a80"
+    core = [B("body_hip", (0, 1.55, -.65), (3.3, 3.0, 3.1), br), T("body_torso", [(0, 1.8, -.4, 1.35), (0, 2.8, -.05, 1.17), (0, 3.6, .2, .95)], br, .7), B("body_chest", (0, 3.0, .15), (2.45, 2.2, 1.95), br, .4)]
     hc = A([0, 4.75, .45])
     head = [B("head_skull", hc, (2.9, 2.6, 2.5), br, .35), B("head_cheek", (.66, 4.35, .8), (1.55, 1.4, 1.5), br, .4, mirror="x"),
             T("head_muzzle", [(0, 4.2, 1.3, .72), (0, 3.95, 2.05, .48)], tan, .14), B("head_jaw", (0, 3.6, 1.65), (.80, .45, .8), tan, .15)]
     limbs = []; paws = []; horn = []; pads = []
     for sx, n in ((1, "r"), (-1, "l")):
-        limbs += [T(f"leg_f{n}", [(sx*.95, 3.35, .25, .66), (sx*1.08, 1.9, .95, .50), (sx*.86, .48, 1.55, .46)], br, .3),
+        limbs += [T(f"leg_f{n}", [(sx*.95, 3.35, .25, .74), (sx*1.06, 1.9, .95, .60), (sx*.86, .52, 1.53, .54)], br, .3),
                   T(f"leg_h{n}", [(sx*1.0, 1.25, -.55, .92), (sx*1.85, .85, .2, .62), (sx*2.1, .80, .95, .46)], br, .3)]
         paws += paw(f"paw_f{n}", sx*.86, 1.78, 1.05, dk); horn += claws(f"f{n}", sx*.86, 1.78, 1.05, cl)
         sole = [M2("sole", (0, 0, 0), (1.15, 1.45, .62), br, (0, 0, 0))]
@@ -79,7 +79,7 @@ def bear_cub():   # brown bear cub sitting, 50 cm
         pl = [M2("pad", (0, -.12, .27), (.66, .72, .20), pad, (0, 0, 0))]+[B(f"p{i}", (x, y, .30), (.24, .27, .17), pad) for i, (x, y) in enumerate(((-.45, .55), (-.16, .73), (.16, .74), (.45, .57)))]
         pads.append(grp(f"pads{n}", pl, at=[sx*2.15, .86, 1.18], rotate=[-14, sx*16, -sx*16]))
     ears = [grp("head_ear", [M2("shell", (0, 0, 0), (1.0, 1.0, .56), br, (0, 0, 0)), M2("cup", (0, -.06, .28), (.56, .58, .30), "#3e2a1e", (0, 0, 0), .03, mode="sub")], at=[1.18, 5.92, .25], rotate=[0, 12, -20], blend=.18, mirror="x")]
-    face = patches("face", head, [B("f", (0, 4.6, 1.8), (1.35, 1.6, 1.3), "#8a6244")], "#8a6244", .014, blend=0, only=["head_sk", "head_ch"])
+    face = patches("face", head, [B("f", (0, 4.6, 1.8), (1.35, 1.6, 1.3), "#9a7050")], "#9a7050", .014, blend=0, only=["head_sk", "head_ch"])
     eyes = eye(head, hc, 24, 5, .19, "#2a170c", rim="#3a2416", sink=.5)
     nose = [B("nose", (0, 4.13, 2.53), (.54, .36, .32), "#2a1c18", .03), fline("philtrum", head, ((0, 4.02), (0, 3.78)), .04, "#3c241a", False),
             fline("mouth", head, ((0, 3.78), (.18, 3.69), (.38, 3.73)), .04, "#3c241a")]
@@ -94,7 +94,7 @@ def cat_cub(tiger):
     hc = A([0, 4.75, .6])
     hw = 2.95 if tiger else 2.75
     head = [B("head_skull", hc, (hw, 2.5, 2.4), og, .3), B("head_cheek", (.70 if tiger else .60, 4.35, 1.0), (1.55 if tiger else 1.4, 1.35, 1.5), og, .4, mirror="x"),
-            T("head_muzzle", [(0, 4.55, 1.35, .58), (0, 4.20, 2.05, .46)], og, .25), B("head_lip", (.27, 4.02, 2.18), (.68, .54, .62), cr, .08, mirror="x"), B("head_chin", (0, 3.68, 1.85), (.80, .48, .80), cr, .14)]
+            T("head_muzzle", [(0, 4.55, 1.35, .58), (0, 4.20, 2.05, .46)], og, .25), B("head_lip", (.27, 4.02, 2.18), (.68, .54, .62), cr, .08, mirror="x"), B("head_chin", (0, 3.72, 1.76), (.70, .42, .70), cr, .14)]
     limbs = []; paws = []; horn = []
     for sx, n in ((1, "r"), (-1, "l")):
         limbs += [T(f"leg_f{n}", [(sx*.82, 3.1, .3, .66), (sx*.80, 1.65, 1.0, .49), (sx*.84, .45, 1.45, .46)], og, .28),
@@ -107,8 +107,8 @@ def cat_cub(tiger):
     else: tailp = [(0, 1.2, -2.4, .40), (.8, .34, -3.1, .30), (2.1, .30, -3.0, .25), (3.4, .28, -2.55, .23), (4.0, .28, -2.2, .20)]
     tail = [T("tail", tailp, og, .2)]
     belly = patches("cream", core+limbs, [B("bib", (0, 2.6, 1.5), (1.55, 2.7, 1.7), cr), B("under", (0, .8, -.2), (1.9, 1.5, 2.6), cr)], cr, .024, blend=.3, only=["body_"])
-    jaw = patches("facecream", head, [B("m", (.5, 4.0, 2.0), (1.3, .9, 1.4), cr, mirror="x"), B("c", (0, 3.6, 1.8), (1.6, .8, 1.6), cr),
-                  *([B("brow", (.66, 5.3, 1.65), (.85, .55, 1.0), cr, mirror="x", rotate=[0, 0, 18]), B("chk", (1.35, 4.05, 1.3), (1.0, 1.0, 1.4), cr, mirror="x")] if tiger else [])], cr, .03, blend=.08, only=["head_"])
+    jaw = patches("facecream", head, [B("m", (.4, 3.95, 2.1), (1.0, .7, 1.0), cr, mirror="x"), B("c", (0, 3.6, 1.8), (1.3, .7, 1.4), cr),
+                  *([B("brow", (.66, 5.33, 1.7), (.8, .44, 1.0), cr, mirror="x", rotate=[0, 0, 18]), B("chk", (1.25, 3.95, 1.45), (1.2, .85, 1.3), cr, mirror="x")] if tiger else [])], cr, .03, blend=.08, only=["head_"])
     eyes = eye(head, hc, 24, 5, .27, iris, rim="#2e1c10", pr=.55, sink=.62, rs=.92)
     nose = [B("nose", (0, 4.36, 2.50), (.56, .28, .26), "#b06a60", .02), B("nose_b", (0, 4.22, 2.52), (.20, .24, .18), "#8a4c44", .05),
             fline("philtrum", head, ((0, 4.16), (0, 3.94)), .045, "#3a2216", False), fline("mouth", head, ((0, 3.94), (.22, 3.82), (.48, 3.90)), .045, "#3a2216")]
@@ -116,10 +116,12 @@ def cat_cub(tiger):
     if tiger:
         Hf = Hide(head)
         st = []
-        for i, (x0, y0, x1, y1, w) in enumerate(((0, 6.0, 0, 5.45, .17), (.30, 5.97, .14, 5.50, .14), (.60, 5.85, .42, 5.60, .13), (.95, 5.62, .55, 5.35, .12), (.20, 5.3, .05, 5.12, .10),
-                                                  (1.40, 4.9, .92, 4.78, .13), (1.45, 4.45, 1.0, 4.42, .13), (1.3, 4.05, .95, 4.12, .12))):
-            q, nn = Hf.hits([fray(x0, y0), fray((x0+x1)/2, (y0+y1)/2), fray(x1, y1)])
-            st.append(T(f"hs{i}", [(*q[0], w), (*q[1], w*.9), (*q[2], w*.3)], dk, mirror="x" if x0 else None))
+        def at(az, el):
+            e, z = np.radians(el), np.radians(az); d = A([np.sin(z)*np.cos(e), np.sin(e), np.cos(z)*np.cos(e)]); return (hc+d*4, -d)
+        for i, (a0, e0, a1, e1, w) in enumerate(((0, 72, 0, 36, .11), (13, 66, 8, 40, .09), (27, 62, 19, 40, .09), (44, 52, 30, 38, .085), (50, 66, 46, 58, .10),
+                                                 (72, 24, 46, 16, .09), (76, 4, 48, -2, .09), (72, -16, 50, -18, .08), (130, 40, 80, 40, .11))):
+            q, nn = Hf.hits([at(a0, e0), at((a0+a1)/2, (e0+e1)/2), at(a1, e1)])
+            st.append(T(f"hs{i}", [(*q[0], w), (*q[1], w*.85), (*q[2], w*.25)], dk, mirror="x" if a0 else None))
         marks.append(patches("headstripes", head, st, dk, .045, blend=0, only=["head_sk", "head_ch"]))
         bs = [B(f"b{i}", (s*1.35, y, z), (1.9, .25, 2.1), dk, rotate=[r, 0, s*t]) for i, (s, y, z, r, t) in enumerate(
               [(s, y, z, r, t) for s in (1, -1) for y, z, r, t in ((3.0, -.55, 50, -22), (2.55, -1.35, 55, -12), (1.9, -2.0, 65, -5), (1.15, -2.3, 78, 0))])]
@@ -134,8 +136,8 @@ def cat_cub(tiger):
     else:
         Hf = Hide(head+core+limbs)
         dots = []
-        for i, (x, y) in enumerate(((0, 5.85), (.28, 5.72), (.55, 5.85), (.16, 5.45), (.42, 5.5), (.72, 5.55), (0, 5.2))):
-            q, _ = Hf.hits([fray(x, y)]); dots.append(B(f"d{i}", q[0], (.17, .26, .3), "#a8763e", mirror="x" if x else None))
+        for i, (x, y) in enumerate(((0, 5.8), (.34, 5.68), (.2, 5.4), (.6, 5.55))):
+            q, _ = Hf.hits([fray(x, y)]); dots.append(B(f"d{i}", q[0], (.12, .20, .3), "#b4864a", mirror="x" if x else None))
         marks.append(patches("dots", head, dots, "#a8763e", .03, blend=0, only=["head_sk"]))
         marks.append(patches("tailtip", tail, [B("t", tailp[-1][:3], 1.1, "#6e4a2a")], "#6e4a2a", .02, blend=0))
         marks.append(patches("legmarks", [x for x in limbs if x["name"].startswith("leg_f")], [B(f"l{i}", (1.25, y, z), (.8, .17, 1.5), "#bc8844", mirror="x", rotate=[0, 0, 22]) for i, (y, z) in enumerate(((2.0, .9), (1.45, 1.1)))], "#bc8844", .02, blend=0))
@@ -151,22 +153,22 @@ def tiger_cub(): return cat_cub(True)   # 45 cm sitting
 # ------------------------------------------------------------------ wolf pup
 @piece("wolf_pup")
 def wolf_pup():   # standing, 45 cm to the ear tips
-    gr, dk, cr, tan = "#9b8c7a", "#766654", "#ddcdb2", "#c6a37a"
-    core = [B("body_chest", (0, 3.05, .85), (2.1, 2.25, 2.1), gr), T("body_barrel", [(0, 3.1, .8, 1.02), (0, 3.15, -.6, .88), (0, 3.2, -1.75, .92)], gr, .5), B("body_hip", (0, 3.2, -1.9), (1.95, 2.0, 1.9), gr, .3),
+    gr, dk, cr, tan = "#aa9b88", "#837260", "#e8dac0", "#cfac82"
+    core = [B("body_chest", (0, 3.05, .85), (2.1, 2.25, 2.1), gr), T("body_barrel", [(0, 3.1, .8, 1.02), (0, 3.1, -.6, 1.04), (0, 3.2, -1.75, 1.04)], gr, .5), B("body_hip", (0, 3.2, -1.9), (1.95, 2.0, 1.9), gr, .3),
             T("body_neck", [(0, 3.4, 1.15, .95), (0, 4.5, 1.9, .72)], gr, .45), B("body_ruff", (0, 3.35, 1.45), (1.85, 1.9, 1.5), gr, .45)]
     hc = A([0, 4.8, 2.1])
     head = [B("head_skull", hc, (2.2, 1.95, 1.95), gr, .3), B("head_cheek", (.66, 4.42, 2.35), (1.25, 1.1, 1.3), gr, .3, mirror="x"),
-            T("head_muzzle", [(0, 4.55, 2.7, .62), (0, 4.20, 3.65, .37)], gr, .25), T("head_jaw", [(0, 4.05, 2.65, .40), (0, 3.85, 3.5, .24)], cr, .12)]
+            T("head_muzzle", [(0, 4.52, 2.7, .66), (0, 4.22, 3.42, .42)], gr, .25), T("head_jaw", [(0, 4.05, 2.65, .42), (0, 3.9, 3.3, .28)], cr, .12)]
     limbs = []; paws = []
     for sx, n in ((1, "r"), (-1, "l")):
         dz = .35*sx
-        limbs += [T(f"leg_f{n}", [(sx*.72, 3.1, .95, .60), (sx*.70, 1.7, 1.0+dz*.4, .39), (sx*.70, .42, 1.15+dz, .35)], gr, .25),
+        limbs += [T(f"leg_f{n}", [(sx*.72, 3.1, .95, .68), (sx*.70, 1.7, 1.0+dz*.4, .48), (sx*.70, .45, 1.15+dz, .43)], gr, .25),
                   M(f"leg_th{n}", (sx*.66, 3.35, -1.75), (sx*.82, 2.05, -1.35-dz*.3), .90, 1.45, gr, .3, long=1.3),
-                  T(f"leg_h{n}", [(sx*.82, 2.15, -1.4-dz*.3, .50), (sx*.80, 1.15, -2.2-dz*.8, .31), (sx*.80, .40, -1.9-dz, .32)], gr, .2)]
-        paws += paw(f"paw_f{n}", sx*.70, 1.33+dz, .90, cr) + paw(f"paw_h{n}", sx*.80, -1.72-dz, .84, cr)
+                  T(f"leg_h{n}", [(sx*.82, 2.15, -1.4-dz*.3, .60), (sx*.80, 1.15, -2.15-dz*.8, .41), (sx*.80, .45, -1.9-dz, .40)], gr, .2)]
+        paws += paw(f"paw_f{n}", sx*.70, 1.36+dz, 1.08, cr) + paw(f"paw_h{n}", sx*.80, -1.70-dz, 1.0, cr)
     tailp = [(0, 3.45, -2.55, .42), (0, 2.6, -3.2, .48), (0, 1.55, -3.3, .34), (0, 1.0, -3.4, .12)]
     tail = [T("tail", tailp, gr, .25)]
-    ears = [pointed_ear((.74, 5.45, 1.95), [-6, 14, -22], 1.45, 1.30, "#8a745c", "#e0d0bc", blend=.14)]
+    ears = [pointed_ear((.74, 5.45, 1.95), [-6, 14, -24], 1.18, 1.18, "#8a745c", "#e0d0bc", blend=.14)]
     cream = patches("cream", core+limbs+head, [B("chest", (0, 2.55, 2.0), (1.9, 2.1, 1.6), cr), B("belly", (0, 2.15, -.3), (1.6, .8, 3.0), cr), B("socks", (0, .5, -.3), (4, 2.6, 6.5), cr),
                     B("chk", (.85, 4.2, 2.6), (1.05, .9, 1.5), cr, mirror="x"), B("lip", (0, 3.95, 3.5), (1.1, .6, 1.3), cr), B("brow", (.40, 5.2, 3.0), (.36, .34, .6), cr, mirror="x", rotate=[0, 0, 30])],
                     cr, .022, blend=.12, only=["body_c", "body_b", "body_ruff", "leg", "head_"])
@@ -180,7 +182,7 @@ def wolf_pup():   # standing, 45 cm to the ear tips
 # ------------------------------------------------------------------ baby elephant
 @piece("baby_elephant")
 def baby_elephant():   # calf standing, 1.2 m to the top of the head
-    g, ear, inn, nail = "#9d948c", "#978d85", "#a89890", "#cbbfae"
+    g, ear, inn, nail = "#b0a79f", "#a89e96", "#bba9a0", "#d8ccba"
     core = [B("body_chest", (0, 3.45, .5), (2.75, 2.9, 2.6), g), T("body_barrel", [(0, 3.5, .4, 1.35), (0, 3.45, -.8, 1.42), (0, 3.65, -1.7, 1.25)], g, .5), B("body_hip", (0, 3.8, -1.75), (2.45, 2.75, 2.2), g, .4),
             T("body_neck", [(0, 4.0, 1.0, 1.15), (0, 4.5, 1.8, .95)], g, .4)]
     hc = A([0, 4.75, 2.15])
@@ -188,7 +190,7 @@ def baby_elephant():   # calf standing, 1.2 m to the top of the head
     trunk_ = [T("head_trunk", [(0, 4.55, 2.85, .66), (0, 3.55, 3.45, .46), (0, 2.6, 3.85, .34), (0, 2.25, 4.65, .25), (0, 2.85, 5.05, .23)], g, .35)]
     hole = [B("head_nostril", (0, 3.02, 5.12), (.26, .3, .22), "#5a4640", .03, mode="sub")]
     ears = [grp("head_ear", [M2("flap", (.95, -.05, 0), (2.0, 2.65, .34), ear, (0, 0, -8)), M2("lobe", (.85, -1.05, .02), (1.0, 1.2, .28), ear, (0, 0, 25), .3),
-                             M2("hollow", (1.02, -.1, .25), (1.45, 2.05, .26), inn, (0, 0, -8), .08, mode="sub")], at=[.75, 5.05, 1.75], rotate=[-4, 28, 0], blend=.16, mirror="x")]
+                             M2("hollow", (1.02, -.1, .25), (1.45, 2.05, .26), inn, (0, 0, -8), .08, mode="sub")], at=[.78, 5.05, 1.75], rotate=[-4, 16, 0], blend=.16, mirror="x")]
     limbs = []; nails = []
     for sx, n in ((1, "r"), (-1, "l")):
         dz = .35*sx
@@ -202,7 +204,7 @@ def baby_elephant():   # calf standing, 1.2 m to the top of the head
     creases = [T(f"wr{i}", [(-r, y, z, .05), (0, y+dy, z+dz_, .05), (r, y, z, .05)], "#837a73") for i, (y, z, r, dy, dz_) in enumerate(())]
     q, nn = F.hits([(A([0, y, 9]), A([0, 0, -1.])) for y in (3.85, 3.45, 3.05)])
     creases = [T(f"wr{i}", [(-.30, p[1], p[2]-.20, .045), (0, p[1], p[2]-.0, .045), (.30, p[1], p[2]-.20, .045)], "#857b73") for i, p in enumerate(q)]
-    eyes = eye(head, hc, 42, -2, .17, "#2a1a10", rim="#776c65", sink=.55)
+    eyes = eye(head, hc, 40, -2, .22, "#2a1a10", rim="#776c65", sink=.55)
     mouth = [B("head_lip", (0, 3.6, 2.6), (.75, .5, .95), g, .15)]
     return done("Elephant calf standing: domed head with large fan ears, trunk held forward with the tip curled up, sturdy column legs with toenails and a thin tufted tail.",
                 core+head, [*core, *limbs, *head, *mouth, *trunk_, *hole, *ears, *tail, *creases], (0, 5.75, 2.1), .20, eyes=eyes, horn=nails, hsize=2.3,
@@ -211,7 +213,7 @@ def baby_elephant():   # calf standing, 1.2 m to the top of the head
 # ------------------------------------------------------------------ baby seal
 @piece("baby_seal")
 def baby_seal():   # harp seal pup lying, 90 cm long, chest raised
-    wh, shade_, muz = "#efece3", "#dcd6c8", "#cbc5ba"
+    wh, shade_, muz = "#fdfbf5", "#ece6d8", "#dcd5c8"
     core = [T("body_trunk", [(0, 2.0, .9, 1.30), (0, 1.45, -.3, 1.40), (0, 1.05, -1.6, 1.02), (0, .68, -2.8, .66), (0, .45, -3.55, .40)], wh, 0), B("body_chest", (0, 1.9, .9), (2.8, 2.9, 2.5), wh, .5),
             T("body_neck", [(0, 2.2, 1.1, 1.18), (0, 3.0, 1.55, 1.02)], wh, .5)]
     hc = A([0, 3.3, 1.7])
@@ -238,14 +240,13 @@ def baby_seal():   # harp seal pup lying, 90 cm long, chest raised
 # ------------------------------------------------------------------ baby penguin
 @piece("baby_penguin")
 def baby_penguin():   # emperor penguin chick standing, 45 cm
-    g, wh, blk, ft = "#b7b5b1", "#f3f1ec", "#2a2425", "#57504c"
+    g, wh, blk, ft = "#cfccc6", "#fdfcf8", "#2a2425", "#57504c"
     core = [B("body_low", (0, 2.05, 0), (3.45, 3.3, 3.0), g), T("body_torso", [(0, 2.2, 0, 1.62), (0, 3.4, .05, 1.28), (0, 4.4, .1, .88)], g, .6)]
     hc = A([0, 5.25, .2])
     head = [B("head_skull", hc, (2.25, 2.15, 2.05), blk, .12)]
-    face = patches("face", head, [B("e", (.55, 5.25, 1.15), (1.02, 1.28, 1.2), wh, mirror="x", rotate=[0, 0, -14]), B("t", (0, 4.45, 1.0), (1.7, .85, 1.5), wh)], wh, .025, blend=.04)
-    flips = [grp("leg_flip", [M2("f", (0, 0, 0), (.42, 2.95, 1.15), "#a8a6a3", (0, 0, 0))], at=[1.68, 2.72, -.05], rotate=[0, 0, 15], blend=.14, mirror="x"),
-             T("leg_shoulder", [(1.0, 4.0, 0, .36), (1.45, 3.55, -.05, .28)], "#a8a6a3", .35, mirror="x")]
-    bib = patches("pale", core, [B("b", (0, 3.7, 1.3), (2.5, 2.0, 1.9), "#dedcd7")], "#dedcd7", .012, blend=0)
+    face = patches("face", head, [B("e", (.62, 5.12, 1.05), (1.18, 1.52, 1.3), wh, mirror="x", rotate=[0, 0, -18]), B("t", (0, 4.42, 1.0), (1.9, .95, 1.6), wh)], wh, .025, blend=.04)
+    flips = [grp("leg_flip", [M2("f", (0, 0, 0), (.42, 2.95, 1.15), "#8f8c88", (0, 0, 0))], at=[1.68, 2.72, -.05], rotate=[0, 0, 15], blend=.14, mirror="x"),
+             T("leg_shoulder", [(1.0, 4.0, 0, .36), (1.45, 3.55, -.05, .28)], "#8f8c88", .35, mirror="x")]
     feet = []; horn = []
     for sx, n in ((1, "r"), (-1, "l")):
         feet.append(T(f"ankle{n}", [(sx*.78, .85, .35, .40), (sx*.92, .30, .65, .30)], ft, .1))
@@ -257,12 +258,12 @@ def baby_penguin():   # emperor penguin chick standing, 45 cm
     q, n = Hide(head).hits([look(hc, 30, 3)(0, 0)])
     eyes = eye(head, hc, 30, 3, .15, "#140e0c", rim=None, sink=.4)
     return done("Emperor penguin chick standing: fluffy grey egg-shaped body, black head with white face patches, small dark beak, short flippers and clawed feet.",
-                core+head, [*core, *head, face, bib, *flips], (0, 5.9, .2), .072, skin=[*beak, *feet], eyes=eyes, horn=horn, hsize=2.2, coat_mat="feather", coat_name="Feathers", setting=("harbour",), thick=.22)
+                core+head, [*core, *head, face, *flips], (0, 5.9, .2), .072, skin=[*beak, *feet], eyes=eyes, horn=horn, hsize=2.2, coat_mat="feather", coat_name="Feathers", setting=("harbour",), thick=.22)
 
 # ------------------------------------------------------------------ baby giraffe
 @piece("baby_giraffe")
 def baby_giraffe():   # calf standing, 1.9 m
-    cr, br, hoof, mane = "#e9d5ae", "#a86530", "#8a7256", "#8a5228"
+    cr, br, hoof, mane = "#f2e0ba", "#b06c34", "#8a7256", "#8a5228"
     core = [B("body_chest", (0, 3.25, .45), (1.35, 1.7, 1.35), cr), T("body_barrel", [(0, 3.3, .35, .68), (0, 3.2, -.5, .62), (0, 3.1, -1.2, .58)], cr, .35), B("body_hip", (0, 3.1, -1.2), (1.2, 1.35, 1.2), cr, .25),
             T("body_neck", [(0, 3.5, .55, .60), (0, 4.6, 1.15, .33), (0, 5.75, 1.55, .25)], cr, .3)]
     hc = A([0, 5.95, 1.68])
@@ -283,16 +284,14 @@ def baby_giraffe():   # calf standing, 1.9 m
     rng = np.random.default_rng(4); taken = []
     rays = body_rays(core, (-1.8, 1.9), (2.6, 5.7), .6, 26, 30)
     spots = []
-    for i, (p, n) in enumerate(surface(core, rays, lambda p: .29 if p[1] > 4.0 else .40, taken, lambda p: p[1] > 2.75 and np.linalg.norm(p-hc) > .55, rng)):
-        d = .29 if p[1] > 4.0 else .41
-        spots.append(box(f"s{i}", R(p), [d, d, d], br, round=.45, rotate=R(frame(n, (0, 1, 0)))))
+    def tile(n, p, nn, d):
+        spots.append(box(n, R(p), [d*rng.uniform(.92, 1.02), d*rng.uniform(.92, 1.02), d], br, round=.5, rotate=R(frame(nn, (0, 1, 0)))))
+    for i, (p, n) in enumerate(surface(core, rays, lambda p: .33 if p[1] > 4.0 else .47, taken, lambda p: p[1] > 2.75 and np.linalg.norm(p-hc) > .55, rng)): tile(f"s{i}", p, n, .34 if p[1] > 4.0 else .49)
     lr = []
     for y in np.linspace(1.3, 2.9, 14):
         for z in np.linspace(-1.8, 1.0, 22): lr += [sray(1)(z, y), sray(-1)(z, y)]
         for x in np.linspace(-.7, .7, 9): lr.append(fray(x, y))
-    for i, (p, n) in enumerate(surface(limbs, lr, lambda p: .26 if p[1] > 2.0 else .2, taken, lambda p: p[1] > 1.35, rng)):
-        d = .26 if p[1] > 2.0 else .17
-        spots.append(box(f"l{i}", R(p), [d, d, d], br, round=.45, rotate=R(frame(n, (0, 1, 0)))))
+    for i, (p, n) in enumerate(surface(limbs, lr, lambda p: .28 if p[1] > 2.0 else .22, taken, lambda p: p[1] > 1.5, rng)): tile(f"l{i}", p, n, .28 if p[1] > 2.0 else .21)
     dots = patches("spots", core+limbs, spots, br, .022, blend=0)
     face = patches("face", head, [B("f", (0, 6.2, 2.0), (.62, .8, .9), "#b8743c"), B("c", (.40, 5.8, 1.7), (.4, .45, .5), "#b8743c", mirror="x")], "#b8743c", .012, blend=.05)
     eyes = eye(head, hc, 52, 8, .11, "#22140c", rim="#f2e6cc", sink=.45)
@@ -303,7 +302,7 @@ def baby_giraffe():   # calf standing, 1.9 m
 # ------------------------------------------------------------------ joey
 @piece("joey")
 def joey():   # young kangaroo sitting up on its long feet, 65 cm
-    tan, cr, dk, ear = "#bd9a76", "#e8dcc6", "#6e5340", "#8a7266"
+    tan, cr, dk, ear = "#c7a47e", "#eee3ce", "#6e5340", "#8a7266"
     core = [B("body_hip", (0, 2.05, -.65), (2.05, 2.35, 2.3), tan), T("body_torso", [(0, 2.2, -.55, 1.05), (0, 3.2, -.05, .72), (0, 3.95, .2, .52)], tan, .55),
             T("body_neck", [(0, 3.8, .15, .52), (0, 4.8, .55, .36)], tan, .3)]
     hc = A([0, 5.1, .7])
@@ -322,7 +321,7 @@ def joey():   # young kangaroo sitting up on its long feet, 65 cm
     tailp = [(0, 1.5, -1.55, .46), (.35, .42, -2.35, .34), (1.5, .24, -2.75, .23), (3.0, .22, -2.5, .17), (4.1, .34, -2.1, .10)]
     tail = [T("tail", tailp, tan, .25)]
     ears = [grp("head_ear", [T("shell", [(0, -.15, 0, .20), (0, .5, 0, .44), (0, 1.15, 0, .32), (0, 1.55, 0, .09)], tan),
-                             M2("cup", (0, .68, .36), (.52, 1.12, .40), ear, (0, 0, 0), .02, mode="sub")], at=[.45, 5.55, .5], rotate=[-4, 14, -27], blend=.1, mirror="x")]
+                             M2("cup", (0, .66, .29), (.54, 1.05, .34), ear, (0, 0, 0), .02)], at=[.45, 5.55, .5], rotate=[-4, 14, -27], blend=.1, mirror="x")]
     bib = patches("cream", core+limbs, [B("b", (0, 3.0, .85), (1.15, 2.6, 1.3), cr), B("belly", (0, 1.5, .5), (1.3, 1.5, 1.3), cr)], cr, .016, blend=.15, only=["body_"])
     muz = patches("muzzle", head, [B("m", (0, 4.4, 1.55), (1.0, .65, 1.2), cr), B("e", (.45, 5.2, 1.2), (.55, .55, .7), cr, mirror="x")], cr, .012, blend=0)
     shins = patches("shins", limbs+tail, [B("s", (0, .2, .6), (4, .9, 3.2), dk), B("tt", tailp[-1][:3], 1.5, dk)], "#8a6c52", .014, blend=0, only=["leg_foot", "tail"])
@@ -334,7 +333,7 @@ def joey():   # young kangaroo sitting up on its long feet, 65 cm
 # ------------------------------------------------------------------ fawn
 @piece("fawn")
 def fawn():   # spotted deer calf standing, 75 cm
-    tan, dk, wh, hoof = "#bd7a3e", "#99602e", "#f1e8d8", "#2c221c"
+    tan, dk, wh, hoof = "#c9874a", "#a86a34", "#f1e8d8", "#2c221c"
     core = [B("body_chest", (0, 3.15, .55), (1.45, 1.75, 1.6), tan), T("body_barrel", [(0, 3.15, .5, .73), (0, 3.25, -.55, .66), (0, 3.3, -1.45, .68)], tan, .4), B("body_hip", (0, 3.3, -1.5), (1.4, 1.55, 1.45), tan, .3),
             T("body_neck", [(0, 3.45, .85, .62), (0, 4.45, 1.45, .34), (0, 4.95, 1.62, .32)], tan, .35)]
     hc = A([0, 5.15, 1.75])
@@ -347,7 +346,7 @@ def fawn():   # spotted deer calf standing, 75 cm
         for m, z in (("f", .82+dz), ("h", -1.63-dz)):
             hoofs.append(T(f"hoof{m}{n}", [(sx*.49, .30, z, .11), (sx*.49, .10, z+.10, .16)], hoof, .02))
     ears = [grp("head_ear", [T("shell", [(0, -.15, 0, .18), (0, .45, 0, .46), (0, .95, 0, .36), (0, 1.38, 0, .08)], tan),
-                             M2("cup", (0, .58, .36), (.58, .98, .42), "#dfb4a4", (0, 0, 0), .02, mode="sub")], at=[.42, 5.55, 1.6], rotate=[-4, 14, -46], blend=.1, mirror="x")]
+                             M2("cup", (0, .56, .30), (.58, .92, .34), "#dfb4a4", (0, 0, 0), .02)], at=[.42, 5.55, 1.6], rotate=[-4, 14, -46], blend=.1, mirror="x")]
     tail = [T("tail", [(0, 3.7, -2.05, .24), (0, 3.45, -2.42, .22), (0, 3.05, -2.55, .06)], wh, .12)]
     rng = np.random.default_rng(7); spots = []; k = 0
     Hb = Hide(core)
@@ -388,7 +387,7 @@ def baby_monkey():   # macaque infant sitting, 30 cm
     capc = patches("cap", head, [B("c", (0, 6.0, .7), (2.3, 1.2, 2.2), cap), T("peak", [(0, 5.9, 1.5, .34), (0, 5.55, 1.65, .10)], cap)], cap, .015, blend=.15, only=["head_sk"])
     bib = patches("bib", core, [B("b", (0, 2.6, .9), (1.3, 2.2, 1.4), cr)], cr, .016, blend=0, only=["body_t", "body_n"])
     rim_ = patches("facerim", head, [B("r", (.40, 5.0, 1.4), (1.35, 1.4, 1.3), cr, mirror="x"), B("r2", (0, 4.3, 1.4), (1.6, 1.2, 1.2), cr)], cr, .02, blend=.1, only=["head_sk"])
-    eyes = eye(fc, (0, 4.9, .7), 24, 6, .30, "#6a3a16", rim="#8a5448", sink=.45)
+    eyes = eye(fc, (0, 4.9, .7), 24, 6, .30, "#4a2a12", rim="#b47466", sink=.5, rs=.9)
     mouth = [fline("mouth", fc, ((0, 4.12), (.2, 4.11), (.38, 4.16)), .04, "#9a564e"), fline("nostril", fc, ((.07, 4.52), (.15, 4.55)), .055, "#8a4c44"),
              fline("lid", fc, ((.16, 5.42), (.4, 5.52), (.66, 5.42)), .045, "#c08478")]
     return done("Baby macaque sitting: big head with a brown cap, pink face with large eyes, big pink ears, pale chest, pink hands and feet and a curled tail.",
@@ -397,7 +396,7 @@ def baby_monkey():   # macaque infant sitting, 30 cm
 # ------------------------------------------------------------------ baby turtle
 @piece("baby_turtle")
 def baby_turtle():   # young tortoise walking, 12 cm long
-    sk, skd, shl, pl, pl2, belly = "#8a7c50", "#6e6040", "#5e452c", "#96723e", "#bd9654", "#c9a45c"
+    sk, skd, shl, pl, pl2, belly = "#9a8c58", "#776844", "#70542e", "#a88448", "#d0aa62", "#d8b468"
     sc = A([0, 1.75, -.55])
     dome = [B("dome", sc, (4.0, 3.5, 4.5), shl)]
     cutter = box("cut", [0, .1, -.55], [6, 2.5, 6], shl, mode="sub", round=0)
@@ -420,10 +419,10 @@ def baby_turtle():   # young tortoise walking, 12 cm long
     rimp = []
     for i, az in enumerate(range(12, 360, 24)):
         a = np.radians(az); p = (2.08*np.sin(a), 1.52, -.55+2.33*np.cos(a))
-        rimp.append(box(f"m{i}", R(p), [.82, .52, .5], pl, round=.4, rotate=[0, az, 0]))
+        rimp.append(box(f"m{i}", R((p[0]*.97, p[1], -.55+(p[2]+.55)*.97)), [.95, .46, .44], "#8e6c3c", round=.7, rotate=[0, az, 0]))
     relief = [patches("plates", dome, plates, pl, .09, blend=0), patches("centres", dome, centres, pl2, .15, blend=0)]
     hc = A([0, 2.7, 3.05])
-    head = [T("head_neck", [(0, 1.7, 1.0, .72), (0, 2.25, 2.0, .52), (0, 2.65, 2.75, .50)], sk, .25), B("head_skull", hc, (1.42, 1.25, 1.55), sk, .25), T("head_muzzle", [(0, 2.62, 3.3, .50), (0, 2.5, 3.85, .29)], sk, .2)]
+    head = [T("head_neck", [(0, 1.7, 1.0, .72), (0, 2.25, 2.0, .52), (0, 2.65, 2.75, .50)], sk, .25), B("head_skull", hc, (1.62, 1.42, 1.72), sk, .25), T("head_muzzle", [(0, 2.62, 3.3, .50), (0, 2.5, 3.85, .29)], sk, .2)]
     limbs = []; horn = []
     for sx, n in ((1, "r"), (-1, "l")):
         limbs += [T(f"leg_f{n}", [(sx*1.05, 1.45, .75, .56), (sx*2.25, 1.15, 1.35+.2*sx, .46), (sx*2.35, .34, 2.0+.3*sx, .42)], sk, .15),
@@ -467,13 +466,13 @@ def baby_dragon():   # small friendly dragon sitting, 45 cm
     horns = [T("horn", [(.55, 4.95, .65, .32), (.85, 5.65, .25, .22), (.95, 6.05, -.35, .04)], horn_c, .02, mirror="x"),
              T("horn_s", [(.18, 5.1, 1.1, .14), (.2, 5.45, .85, .03)], horn_c, .02, mirror="x")]
     spikes = []
-    for i, (y, z, s) in enumerate(((5.25, .45, .24), (5.0, -.15, .22), (3.55, -.05, .22), (2.95, -.55, .25), (2.45, -1.25, .28), (2.2, -1.85, .28))):
+    for i, (y, z, s) in enumerate(((5.25, .45, .24), (5.0, -.15, .22), (3.55, -.05, .22), (2.68, -.55, .25), (2.4, -1.2, .28), (2.2, -1.85, .28))):
         spikes.append(T(f"sp{i}", [(0, y-.15, z+.08, s*.75), (0, y+s*1.5, z-.18, .035)], spike, .02))
     pt = curve(tailp, 20)
     for i, u in enumerate((.18, .32, .46, .60, .73)):
         p = pt[int(u*(len(pt)-1))]; r = p[3]; spikes.append(T(f"tsp{i}", [(p[0], p[1]+r*.75, p[2], r*.36), (p[0], p[1]+r+.28, p[2]-.08, .03)], spike, .02))
-    frill = [grp("head_frill", [poly("a", [(0, -.1), (1.0, .35), (.25, .55)], -.06, .06, memb), poly("b", [(0, -.2), (.85, -.35), (1.0, .35)], -.06, .06, memb), poly("c", [(0, -.45), (.85, -.35), (0, -.1)], -.06, .06, memb),
-                                T("r1", [(0, .1, 0, .13), (1.0, .35, 0, .05)], g), T("r2", [(0, -.2, 0, .13), (.85, -.35, 0, .05)], g)], at=[1.0, 4.15, .35], rotate=[0, 38, 8], mirror="x")]
+    frill = [grp("head_frill", [poly("a", [(0, -.1), (.8, .3), (.2, .45)], -.06, .06, memb), poly("b", [(0, -.2), (.68, -.28), (.8, .3)], -.06, .06, memb), poly("c", [(0, -.4), (.68, -.28), (0, -.1)], -.06, .06, memb),
+                                T("r1", [(0, .1, 0, .13), (.8, .3, 0, .05)], g), T("r2", [(0, -.2, 0, .13), (.68, -.28, 0, .05)], g)], at=[.98, 4.1, .35], rotate=[0, 60, 8], mirror="x")]
     # wing in its own plane: u outwards, v up; wrist at (.9, 1.5)
     W = (.85, 1.45); tips = [(2.85, 1.35), (2.3, .25), (1.35, -.25)]; root = [(0, 0), (.45, -.35)]
     tri = [[W, tips[1], tips[0]], [W, tips[2], tips[1]], [W, root[1], tips[2]], [W, root[0], root[1]]]
@@ -483,10 +482,10 @@ def baby_dragon():   # small friendly dragon sitting, 45 cm
     for i, (a, b) in enumerate(((tips[0], tips[1]), (tips[1], tips[2]))):
         m = ((a[0]+b[0])/2, (a[1]+b[1])/2); du, dv = b[0]-a[0], b[1]-a[1]; l = (du*du+dv*dv)**.5; nu, nv = dv/l, -du/l
         if nu*(m[0]-W[0])+nv*(m[1]-W[1]) < 0: nu, nv = -nu, -nv
-        web.append(B(f"sc{i}", (m[0]+nu*l*.22, m[1]+nv*l*.22, 0), (l*.78, l*.78, .6), memb, mode="sub"))
-    bones = [T("arm", [(0, 0, 0, .25), (.30, .95, 0, .18), (*W, 0, .17)], g, .05), *[T(f"fg{i}", [(*W, 0, .12), (W[0]*.45+t[0]*.55, W[1]*.45+t[1]*.55+(.28 if i == 0 else .15), 0, .09), (*t, 0, .045)], g, .03) for i, t in enumerate(tips)],
+        web.append(B(f"sc{i}", (m[0]+nu*l*.30, m[1]+nv*l*.30, 0), (l*.80, l*.80, .6), memb, mode="sub"))
+    bones = [T("arm", [(0, 0, 0, .25), (.30, .95, 0, .18), (*W, 0, .17)], g, .05), *[T(f"fg{i}", [(*W, 0, .12), (W[0]*.45+t[0]*.55, W[1]*.45+t[1]*.55+(.28 if i == 0 else .15), 0, .09), (*t, 0, .085)], g, .03) for i, t in enumerate(tips)],
              T("thumb", [(*W, 0, .11), (W[0]-.1, W[1]+.45, 0, .025)], horn_c, .02)]
-    wings = [grp("wing", [grp("w", [*web, *bones], at=[.45, 2.55, -.55], rotate=[0, 32, 6])], mirror="x")]
+    wings = [grp("wing", [grp("w", [*web, *bones], at=[.4, 2.3, -1.05], rotate=[0, 68, 6])], mirror="x")]
     eyes = eye(head, hc, 33, 9, .42, "#e0961c", rim="#3c4a24", pr=.64, sink=.62, rs=.9)
     face = [B("nostril", (.23, 3.82, 2.82), (.17, .13, .14), "#3a4422", .02, mirror="x"), fline("mouth", head, ((0, 3.33), (.30, 3.35), (.55, 3.52)), .045, "#465228")]
     return done("Small friendly dragon sitting: big head with large amber eyes, two curved horns and ear frills, ridged back spikes, banded tan belly, little bat wings and a curled tail.",
@@ -496,7 +495,7 @@ def baby_dragon():   # small friendly dragon sitting, 45 cm
 # ------------------------------------------------------------------ ox
 @piece("ox")
 def ox():   # draught ox standing, 1.45 m at the shoulder, 1.8 m to the horn tips
-    br, dk, muz, hoof, horn_c = "#73402a", "#4c2a1c", "#8a6a5e", "#4a3a30", "#d8ccb4"
+    br, dk, muz, hoof, horn_c = "#8a5034", "#5a3222", "#9a786c", "#4a3a30", "#d8ccb4"
     core = [B("body_chest", (0, 3.6, .85), (2.4, 2.75, 2.4), br), T("body_barrel", [(0, 3.65, .7, 1.22), (0, 3.55, -.7, 1.28), (0, 3.75, -2.0, 1.15)], br, .45), B("body_hip", (0, 3.85, -2.05), (2.3, 2.35, 2.0), br, .35),
             B("body_withers", (0, 4.5, .55), (1.7, 1.45, 2.0), br, .5), T("body_neck", [(0, 3.95, 1.3, 1.02), (0, 4.45, 2.35, .72)], br, .4), T("body_dewlap", [(0, 3.75, 2.15, .42), (0, 2.85, 1.75, .30), (0, 2.45, 1.0, .22)], br, .35)]
     hc = A([0, 4.65, 2.75])
@@ -512,7 +511,7 @@ def ox():   # draught ox standing, 1.45 m at the shoulder, 1.8 m to the horn tip
     horns = [T("horn", [(.50, 5.15, 2.65, .25), (1.20, 5.20, 2.62, .20), (1.70, 5.55, 2.66, .14), (1.82, 6.30, 2.74, .045)], horn_c, .03, mirror="x")]
     htips = []
     ears = [grp("head_ear", [M2("s", (.45, 0, 0), (1.05, .62, .28), br, (0, 0, 0)), M2("cup", (.50, -.02, .16), (.70, .38, .20), "#a8705c", (0, 0, 0), .03, mode="sub")], at=[.65, 4.9, 2.55], rotate=[0, 8, -14], blend=.12, mirror="x")]
-    forelock = [B("head_lock", (0, 5.22, 2.9), (1.0, .55, .75), "#7e3e22", .2)]
+    forelock = [B("head_lock", (0, 5.22, 2.9), (1.0, .55, .75), "#94492a", .2)]
     tail = [T("tail", [(0, 4.55, -2.9, .22), (0, 3.6, -3.25, .13), (0, 1.9, -3.2, .10)], br, .2), T("tuft", [(0, 2.1, -3.2, .11), (0, 1.55, -3.2, .25), (0, .95, -3.18, .04)], dk, .06)]
     shade_ = patches("dark", core+limbs+head, [B("knees", (0, .9, 0), (4, 2.4, 7), dk), B("neck", (0, 3.0, 2.0), (1.6, 2.2, 1.6), dk), B("nosedark", (0, 4.0, 3.55), (1.0, .8, .9), dk)], dk, .012, blend=.25, only=["leg", "body_dewlap", "head_face"])
     ringm = patches("lip", head, [B("l", (0, 3.55, 4.0), (1.3, .9, .7), "#a88878")], "#a88878", .014, blend=0, only=["head_muzzle"])
@@ -524,7 +523,7 @@ def ox():   # draught ox standing, 1.45 m at the shoulder, 1.8 m to the horn tip
 # ------------------------------------------------------------------ merino ram
 @piece("merino_ram")
 def merino_ram():   # standing, 1.05 m to the top of the horns
-    wool, face, hoof, horn_c = "#d9c9a8", "#f0ebe0", "#8a745c", "#b8936e"
+    wool, face, hoof, horn_c = "#e6d7b6", "#f6f2e8", "#8a745c", "#b8936e"
     core = [B("body_chest", (0, 3.5, .65), (2.85, 2.85, 2.5), wool), T("body_barrel", [(0, 3.6, .5, 1.45), (0, 3.65, -.8, 1.52), (0, 3.7, -1.7, 1.35)], wool, .4), B("body_hip", (0, 3.75, -1.75), (2.7, 2.7, 2.3), wool, .35),
             T("body_neck", [(0, 3.9, 1.2, 1.15), (0, 4.8, 2.0, .80)], wool, .35), B("body_brisket", (0, 2.95, 1.35), (2.1, 1.85, 1.6), wool, .4)]
     hc = A([0, 5.15, 2.4])
@@ -546,7 +545,7 @@ def merino_ram():   # standing, 1.05 m to the top of the horns
         j = int(u*(len(pt)-1)); d = unit(pt[j+1][:3]-pt[j][:3]); r = pt[j][3]
         ridges.append(B(f"ridge{i}", pt[j][:3], (2.2*r, 2.2*r, .16), "#a07c5a", rotate=R(frame(d, (0, 0, 1) if abs(d[1]) > .8 else (0, 1, 0))), mirror="x"))
     ears = [grp("head_ear", [M2("s", (.35, 0, 0), (.80, .40, .22), face, (0, 0, 0)), M2("cup", (.38, -.02, .12), (.55, .24, .16), "#dcab9a", (0, 0, 0), .02, mode="sub")], at=[.50, 5.20, 2.55], rotate=[0, 6, -20], blend=.1, mirror="x")]
-    tail = [T("body_tail", [(0, 4.0, -2.75, .45), (0, 3.1, -3.05, .32)], wool, .2)]
+    tail = [T("body_tail", [(0, 4.0, -2.75, .45), (0, 3.1, -3.05, .32)], wool, .2), B("body_ham", (.72, 3.55, -1.95), (1.55, 2.0, 1.7), wool, .2, mirror="x"), B("body_shoulder", (.78, 3.7, .75), (1.45, 2.1, 1.6), wool, .2, mirror="x")]
     eyes = eye(head, hc, 37, 4, .15, "#6a4418", rim="#6a4a38", sink=.5)
     nose = [fline("nose", head, ((0, 4.28), (.12, 4.36), (.22, 4.45)), .06, "#c4968a"), fline("split", head, ((0, 4.28), (0, 4.08)), .03, "#8a6a5e", False),
             fline("mouth", head, ((0, 4.06), (.14, 4.01), (.27, 4.06)), .03, "#8a6a5e")]

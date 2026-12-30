@@ -1,0 +1,656 @@
+{
+ "about": "Striped beach umbrella with scalloped canopy on a white pole, tilted",
+ "tags": {
+  "schema": 1,
+  "is": "beach_umbrella",
+  "mount": "ground",
+  "layers": {
+   "Cloth_white": {
+    "material": "canvas",
+    "hollow": true
+   },
+   "Cloth_blue": {
+    "material": "canvas",
+    "hollow": true
+   },
+   "Aluminium": {
+    "material": "aluminium",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "garden"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Cloth_white",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "w",
+     "at": [
+      0.19,
+      0.0,
+      -0.17
+     ],
+     "blend": 0,
+     "rotate": [
+      12,
+      0,
+      11
+     ],
+     "children": [
+      {
+       "name": "white",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.905,
+           1.56
+          ],
+          [
+           0.9,
+           1.7
+          ],
+          [
+           0.87,
+           1.755
+          ],
+          [
+           0.66,
+           1.9
+          ],
+          [
+           0.35,
+           2.01
+          ],
+          [
+           0.04,
+           2.07
+          ]
+         ],
+         "color": "#f1f0ea",
+         "blend": 0
+        },
+        {
+         "name": "inner",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.875,
+           1.5
+          ],
+          [
+           0.872,
+           1.7
+          ],
+          [
+           0.84,
+           1.735
+          ],
+          [
+           0.64,
+           1.872
+          ],
+          [
+           0.34,
+           1.978
+          ],
+          [
+           0.02,
+           2.04
+          ]
+         ],
+         "color": "#f1f0ea",
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "gaps",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 16,
+          "radius": 0,
+          "axis": "y"
+         },
+         "mode": "sub",
+         "children": [
+          {
+           "name": "g",
+           "brush": "cylinder",
+           "at": [
+            0,
+            1.56,
+            0.9
+           ],
+           "size": [
+            0.11,
+            0.3,
+            0.11
+           ],
+           "color": "#f1f0ea",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cloth_blue",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "b",
+     "at": [
+      0.19,
+      0.0,
+      -0.17
+     ],
+     "blend": 0,
+     "rotate": [
+      12,
+      0,
+      11
+     ],
+     "children": [
+      {
+       "name": "blue",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "wedges",
+         "at": [
+          0,
+          1.9,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 8,
+          "radius": 0,
+          "axis": "y"
+         },
+         "children": [
+          {
+           "name": "one",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "w",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "blend": 0,
+             "rotate": [
+              90,
+              0,
+              0
+             ],
+             "children": [
+              {
+               "name": "stock",
+               "brush": "cube",
+               "at": [
+                0.65,
+                0.0,
+                0.0
+               ],
+               "size": [
+                1.3,
+                0.5172,
+                1.2
+               ],
+               "color": "#4d8ccc",
+               "round": 0,
+               "blend": 0
+              },
+              {
+               "name": "edge0",
+               "brush": "cube",
+               "at": [
+                1.66452,
+                4.97077,
+                0.0
+               ],
+               "size": [
+                10.4,
+                10.4,
+                10.4
+               ],
+               "color": "#4d8ccc",
+               "round": 0,
+               "blend": 0,
+               "rotate": [
+                0,
+                0,
+                78.7494
+               ],
+               "mode": "intersect"
+              },
+              {
+               "name": "edge2",
+               "brush": "cube",
+               "at": [
+                1.66452,
+                -4.97077,
+                0.0
+               ],
+               "size": [
+                10.4,
+                10.4,
+                10.4
+               ],
+               "color": "#4d8ccc",
+               "round": 0,
+               "blend": 0,
+               "rotate": [
+                0,
+                0,
+                -78.7494
+               ],
+               "mode": "intersect"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "skin",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "outer",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.911,
+             1.554
+            ],
+            [
+             0.906,
+             1.7
+            ],
+            [
+             0.876,
+             1.755
+            ],
+            [
+             0.666,
+             1.906
+            ],
+            [
+             0.356,
+             2.0159999999999996
+            ],
+            [
+             0.04,
+             2.0759999999999996
+            ]
+           ],
+           "color": "#4d8ccc",
+           "blend": 0
+          },
+          {
+           "name": "inner",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.875,
+             1.5
+            ],
+            [
+             0.872,
+             1.7
+            ],
+            [
+             0.84,
+             1.735
+            ],
+            [
+             0.64,
+             1.872
+            ],
+            [
+             0.34,
+             1.978
+            ],
+            [
+             0.02,
+             2.04
+            ]
+           ],
+           "color": "#4d8ccc",
+           "blend": 0,
+           "mode": "sub"
+          },
+          {
+           "name": "gaps",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "repeat": {
+            "radial": 16,
+            "radius": 0,
+            "axis": "y"
+           },
+           "mode": "sub",
+           "children": [
+            {
+             "name": "g",
+             "brush": "cylinder",
+             "at": [
+              0,
+              1.56,
+              0.9
+             ],
+             "size": [
+              0.11,
+              0.3,
+              0.11
+             ],
+             "color": "#4d8ccc",
+             "round": 0,
+             "blend": 0,
+             "axis": "z"
+            }
+           ]
+          }
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aluminium",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "p",
+     "at": [
+      0.19,
+      0.0,
+      -0.17
+     ],
+     "blend": 0,
+     "rotate": [
+      12,
+      0,
+      11
+     ],
+     "children": [
+      {
+       "name": "pole",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.05,
+        0
+       ],
+       "size": [
+        0.044,
+        2.1,
+        0.044
+       ],
+       "color": "#e3e4e4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "spike",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.12,
+        0
+       ],
+       "size": [
+        0.054,
+        0.24,
+        0.054
+       ],
+       "color": "#e3e4e4",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "finial",
+       "brush": "sphere",
+       "at": [
+        0,
+        2.1,
+        0
+       ],
+       "size": [
+        0.07,
+        0.07,
+        0.07
+       ],
+       "color": "#e3e4e4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "spokes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "s",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          1.73,
+          0.02
+         ],
+         "to": [
+          0.0,
+          1.73,
+          0.855
+         ],
+         "radius": 0.011,
+         "color": "#e3e4e4",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "struts",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "t",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          1.5,
+          0.02
+         ],
+         "to": [
+          0.0,
+          1.735,
+          0.42
+         ],
+         "radius": 0.01,
+         "color": "#e3e4e4",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hub",
+       "brush": "cylinder",
+       "from": [
+        0.0,
+        2.04,
+        0.0
+       ],
+       "to": [
+        0.0,
+        1.75,
+        0.0
+       ],
+       "radius": 0.028,
+       "color": "#e3e4e4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "c",
+     "at": [
+      0.19,
+      0.0,
+      -0.17
+     ],
+     "blend": 0,
+     "rotate": [
+      12,
+      0,
+      11
+     ],
+     "children": [
+      {
+       "name": "runner",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.5,
+        0
+       ],
+       "size": [
+        0.076,
+        0.07,
+        0.076
+       ],
+       "color": "#9aa0a6",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "clamp",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.82,
+        0
+       ],
+       "size": [
+        0.064,
+        0.09,
+        0.064
+       ],
+       "color": "#9aa0a6",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,987 @@
+{
+ "about": "Army canteen: ribbed screw cap, canvas pouch with snap flaps and a small pocket, shoulder strap",
+ "tags": {
+  "schema": 1,
+  "is": "canteen",
+  "mount": "ground",
+  "layers": {
+   "Canvas": {
+    "material": "canvas",
+    "hollow": true
+   },
+   "Canvas_shade": {
+    "material": "canvas"
+   },
+   "Plastic_cap": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "camp",
+   "battlefield"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Canvas",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "p0",
+     "points": [
+      [
+       0.0,
+       0.075,
+       0.0,
+       0.046
+      ],
+      [
+       0.0,
+       0.115,
+       0.0,
+       0.048
+      ],
+      [
+       0.0,
+       0.165,
+       0.0,
+       0.03
+      ]
+     ],
+     "color": "#a5a474",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "p1",
+     "points": [
+      [
+       0.045,
+       0.048,
+       0.0,
+       0.045
+      ],
+      [
+       0.05,
+       0.1,
+       0.0,
+       0.047
+      ],
+      [
+       0.042,
+       0.165,
+       0.0,
+       0.04
+      ]
+     ],
+     "color": "#a5a474",
+     "blend": 0.03,
+     "curvature": 1
+    },
+    {
+     "name": "p2",
+     "points": [
+      [
+       -0.045,
+       0.048,
+       0.0,
+       0.045
+      ],
+      [
+       -0.05,
+       0.1,
+       0.0,
+       0.047
+      ],
+      [
+       -0.042,
+       0.165,
+       0.0,
+       0.04
+      ]
+     ],
+     "color": "#a5a474",
+     "blend": 0.03,
+     "curvature": 1
+    },
+    {
+     "name": "fill",
+     "brush": "cube",
+     "at": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      0.15,
+      0.17,
+      0.082
+     ],
+     "color": "#a5a474",
+     "round": 0.6,
+     "blend": 0.025
+    },
+    {
+     "name": "seam",
+     "brush": "cube",
+     "at": [
+      0,
+      0.12,
+      0.047
+     ],
+     "size": [
+      0.006,
+      0.14,
+      0.012
+     ],
+     "color": "#a5a474",
+     "round": 0,
+     "blend": 0.004,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Canvas_shade",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flap",
+     "brush": "cube",
+     "at": [
+      0.042,
+      0.178,
+      0.04
+     ],
+     "size": [
+      0.055,
+      0.05,
+      0.016
+     ],
+     "color": "#87885a",
+     "round": 0.45,
+     "blend": 0,
+     "rotate": [
+      -14,
+      0,
+      -22
+     ],
+     "mirror": "x"
+    },
+    {
+     "name": "pocket",
+     "brush": "cube",
+     "at": [
+      0.038,
+      0.065,
+      0.048
+     ],
+     "size": [
+      0.062,
+      0.07,
+      0.022
+     ],
+     "color": "#87885a",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "pflap",
+     "brush": "cube",
+     "at": [
+      0.038,
+      0.095,
+      0.054
+     ],
+     "size": [
+      0.068,
+      0.026,
+      0.022
+     ],
+     "color": "#a5a474",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "strap",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "strap0",
+       "brush": "cylinder",
+       "from": [
+        0.082,
+        0.14,
+        0.0
+       ],
+       "to": [
+        0.10128,
+        0.11858,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap1",
+       "brush": "cylinder",
+       "from": [
+        0.10128,
+        0.11858,
+        0.0
+       ],
+       "to": [
+        0.10872,
+        0.10889,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap2",
+       "brush": "cylinder",
+       "from": [
+        0.10872,
+        0.10889,
+        0.0
+       ],
+       "to": [
+        0.11431,
+        0.09842,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap3",
+       "brush": "cylinder",
+       "from": [
+        0.11431,
+        0.09842,
+        0.0
+       ],
+       "to": [
+        0.11807,
+        0.08714,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap4",
+       "brush": "cylinder",
+       "from": [
+        0.11807,
+        0.08714,
+        0.0
+       ],
+       "to": [
+        0.11998,
+        0.07508,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap5",
+       "brush": "cylinder",
+       "from": [
+        0.11998,
+        0.07508,
+        0.0
+       ],
+       "to": [
+        0.12302,
+        0.03692,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap6",
+       "brush": "cylinder",
+       "from": [
+        0.12302,
+        0.03692,
+        0.0
+       ],
+       "to": [
+        0.12252,
+        0.02592,
+        -0.00075
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap7",
+       "brush": "cylinder",
+       "from": [
+        0.12252,
+        0.02592,
+        -0.00075
+       ],
+       "to": [
+        0.11903,
+        0.01783,
+        -0.00299
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap8",
+       "brush": "cylinder",
+       "from": [
+        0.11903,
+        0.01783,
+        -0.00299
+       ],
+       "to": [
+        0.11256,
+        0.01266,
+        -0.00672
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap9",
+       "brush": "cylinder",
+       "from": [
+        0.11256,
+        0.01266,
+        -0.00672
+       ],
+       "to": [
+        0.1031,
+        0.01041,
+        -0.01195
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap10",
+       "brush": "cylinder",
+       "from": [
+        0.1031,
+        0.01041,
+        -0.01195
+       ],
+       "to": [
+        0.0919,
+        0.00959,
+        -0.01805
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap11",
+       "brush": "cylinder",
+       "from": [
+        0.0919,
+        0.00959,
+        -0.01805
+       ],
+       "to": [
+        0.08076,
+        0.0089,
+        -0.02328
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap12",
+       "brush": "cylinder",
+       "from": [
+        0.08076,
+        0.0089,
+        -0.02328
+       ],
+       "to": [
+        0.06923,
+        0.0084,
+        -0.02701
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap13",
+       "brush": "cylinder",
+       "from": [
+        0.06923,
+        0.0084,
+        -0.02701
+       ],
+       "to": [
+        0.05731,
+        0.0081,
+        -0.02925
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap14",
+       "brush": "cylinder",
+       "from": [
+        0.05731,
+        0.0081,
+        -0.02925
+       ],
+       "to": [
+        0.045,
+        0.008,
+        -0.03
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap15",
+       "brush": "cylinder",
+       "from": [
+        0.045,
+        0.008,
+        -0.03
+       ],
+       "to": [
+        -0.045,
+        0.008,
+        -0.03
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap16",
+       "brush": "cylinder",
+       "from": [
+        -0.045,
+        0.008,
+        -0.03
+       ],
+       "to": [
+        -0.05731,
+        0.0081,
+        -0.02925
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap17",
+       "brush": "cylinder",
+       "from": [
+        -0.05731,
+        0.0081,
+        -0.02925
+       ],
+       "to": [
+        -0.06923,
+        0.0084,
+        -0.02701
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap18",
+       "brush": "cylinder",
+       "from": [
+        -0.06923,
+        0.0084,
+        -0.02701
+       ],
+       "to": [
+        -0.08076,
+        0.0089,
+        -0.02328
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap19",
+       "brush": "cylinder",
+       "from": [
+        -0.08076,
+        0.0089,
+        -0.02328
+       ],
+       "to": [
+        -0.0919,
+        0.00959,
+        -0.01805
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap20",
+       "brush": "cylinder",
+       "from": [
+        -0.0919,
+        0.00959,
+        -0.01805
+       ],
+       "to": [
+        -0.1031,
+        0.01041,
+        -0.01195
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap21",
+       "brush": "cylinder",
+       "from": [
+        -0.1031,
+        0.01041,
+        -0.01195
+       ],
+       "to": [
+        -0.11256,
+        0.01266,
+        -0.00672
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap22",
+       "brush": "cylinder",
+       "from": [
+        -0.11256,
+        0.01266,
+        -0.00672
+       ],
+       "to": [
+        -0.11903,
+        0.01783,
+        -0.00299
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap23",
+       "brush": "cylinder",
+       "from": [
+        -0.11903,
+        0.01783,
+        -0.00299
+       ],
+       "to": [
+        -0.12252,
+        0.02592,
+        -0.00075
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap24",
+       "brush": "cylinder",
+       "from": [
+        -0.12252,
+        0.02592,
+        -0.00075
+       ],
+       "to": [
+        -0.12302,
+        0.03692,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap25",
+       "brush": "cylinder",
+       "from": [
+        -0.12302,
+        0.03692,
+        0.0
+       ],
+       "to": [
+        -0.11998,
+        0.07508,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap26",
+       "brush": "cylinder",
+       "from": [
+        -0.11998,
+        0.07508,
+        0.0
+       ],
+       "to": [
+        -0.11807,
+        0.08714,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap27",
+       "brush": "cylinder",
+       "from": [
+        -0.11807,
+        0.08714,
+        0.0
+       ],
+       "to": [
+        -0.11431,
+        0.09842,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap28",
+       "brush": "cylinder",
+       "from": [
+        -0.11431,
+        0.09842,
+        0.0
+       ],
+       "to": [
+        -0.10872,
+        0.10889,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap29",
+       "brush": "cylinder",
+       "from": [
+        -0.10872,
+        0.10889,
+        0.0
+       ],
+       "to": [
+        -0.10128,
+        0.11858,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "strap30",
+       "brush": "cylinder",
+       "from": [
+        -0.10128,
+        0.11858,
+        0.0
+       ],
+       "to": [
+        -0.082,
+        0.14,
+        0.0
+       ],
+       "radius": 0.008,
+       "color": "#87885a",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "lug",
+     "brush": "cube",
+     "at": [
+      0.082,
+      0.14,
+      0
+     ],
+     "size": [
+      0.022,
+      0.035,
+      0.03
+     ],
+     "color": "#87885a",
+     "round": 0.3,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_cap",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.205,
+      0
+     ],
+     "size": [
+      0.052,
+      0.04,
+      0.052
+     ],
+     "color": "#6c7448",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.243,
+      0
+     ],
+     "size": [
+      0.066,
+      0.042,
+      0.066
+     ],
+     "color": "#6c7448",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "ribs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 14,
+      "radius": 0,
+      "axis": "y"
+     },
+     "mode": "sub",
+     "children": [
+      {
+       "name": "rib",
+       "brush": "cube",
+       "at": [
+        0,
+        0.243,
+        0.033
+       ],
+       "size": [
+        0.006,
+        0.03,
+        0.007
+       ],
+       "color": "#6c7448",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "lanyard",
+     "at": [
+      0.04,
+      0.226,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.01678,
+         -0.00443
+        ],
+        [
+         0.01918,
+         -0.00318
+        ],
+        [
+         0.0205,
+         0.0
+        ],
+        [
+         0.01918,
+         0.00318
+        ],
+        [
+         0.01678,
+         0.00443
+        ]
+       ],
+       "color": "#6c7448",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.02318,
+        0.018,
+        0.02318
+       ],
+       "color": "#6c7448",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "snap",
+     "brush": "cylinder",
+     "at": [
+      0.045,
+      0.176,
+      0.05
+     ],
+     "size": [
+      0.017,
+      0.012,
+      0.017
+     ],
+     "color": "#cfcdbb",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "z",
+     "mirror": "x"
+    },
+    {
+     "name": "psnap",
+     "brush": "cylinder",
+     "at": [
+      0.038,
+      0.09,
+      0.067
+     ],
+     "size": [
+      0.016,
+      0.008,
+      0.016
+     ],
+     "color": "#cfcdbb",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}
