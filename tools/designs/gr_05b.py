@@ -2,7 +2,6 @@
 import math, pathlib, sys
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
-from he01 import euler
 import numpy as np
 
 SIGN = {"setting": ["home"]}
@@ -45,7 +44,7 @@ def puzzle_piece():
     C = "#d2443c"; h = .14; D = .07
     def knob(n, dx, dy, at, mode="add"):
         x, y = at
-        neck = quad("neck", (x-dy*.036-dx*.02, y+dx*.036-dy*.02), (x+dy*.036-dx*.02, y-dx*.036-dy*.02), (x+dy*.033+dx*.07, y-dx*.033+dy*.07), (x-dy*.033+dx*.07, y+dx*.033+dy*.07), -D/2, D/2, C, blend=0)
+        neck = box("neck", [x+dx*.028, y+dy*.028, 0], [.1 if dx else .068, .1 if dy else .068, D], C, round=.22)
         head = cyl("head", [x+dx*.078, y+dy*.078, 0], .058, D, C, axis="z", round=.3, blend=.012)
         return grp(n, [neck, head], mode=mode, blend=.012)
     cy = h
@@ -79,11 +78,11 @@ def recycling_symbol():
         u, n, L = side(P0, Vk); v, m, _ = side(Vk, P1); h = w/2
         inner = Vk - Vk/np.linalg.norm(Vk)*w
         outer = Vk + Vk/np.linalg.norm(Vk)*w
-        a0 = P0+u*L*.47; o1 = outer-u*.05; o2 = outer+v*.05
-        tail = poly_any(f"tail{k}", [a0-n*h, a0+n*h, inner, o2, o1], -.026, .024, C)
+        a0 = P0+u*L*.398; o1 = outer-u*.085; o2 = outer+v*.085; om = outer+(v-u)*.019
+        tail = poly_any(f"tail{k}", [a0-n*h, a0+n*h, inner, o2, om, o1], -.026, .024, C)
         b0 = Vk+v*L*.235
         fold = poly_any(f"fold{k}", [inner, b0+m*h, b0-m*h, o2], -.030, .032, C2)
-        hb = Vk+v*L*.22; tip = Vk+v*L*.405
+        hb = Vk+v*L*.22; tip = Vk+v*L*.41
         head = poly_any(f"head{k}", [hb+m*w*.98, hb-m*w*.98, tip], -.030, .032, C2)
         arrows += [tail, fold, head]
     low = -R/2 - w/2
@@ -97,13 +96,13 @@ def poly_any(n, pts, z0, z1, c, soft=.005):
 def radioactive_barrel_sign():
     # small yellow drum 46 cm high, 31 across, trefoil bent round the front
     Y, K = "#e8b81e", "#2c2a28"; R = .150
-    prof = [[R-.006, 0], [R+.008, .006], [R+.008, .018], [R, .024], [R, .136], [R+.009, .146], [R+.009, .160], [R, .170], [R, .290], [R+.009, .300], [R+.009, .314], [R, .324], [R, .436], [R+.008, .442], [R+.008, .454], [R-.002, .46]]
+    prof = [[R-.006, 0], [R+.008, .006], [R+.008, .018], [R, .024], [R, .108], [R+.009, .118], [R+.009, .132], [R, .142], [R, .328], [R+.009, .338], [R+.009, .352], [R, .362], [R, .436], [R+.008, .442], [R+.008, .454], [R-.002, .46]]
     drum = [lathe("drum", [0, 0, 0], prof, Y), cyl("recess", [0, .46, 0], R-.014, .03, Y, mode="sub", round=0),
             cyl("bung", [.075, .449, .02], .030, .012, Y, round=.3), cyl("bung2", [-.08, .448, -.03], .018, .010, Y, round=.3)]
     cy, z0, z1 = .230, 0, .2
     wedges = grp("wedges", [poly(f"w{i}", [(0, cy), pt(a-30, .11, 0, cy), pt(a+30, .11, 0, cy)], z0-.01, z1+.01, K) for i, a in enumerate((270, 30, 150))], mode="intersect")
     blades = grp("blades", [cyl("o", [0, cy, .1], .068, .2, K, axis="z"), cyl("i", [0, cy, .1], .027, .3, K, axis="z", mode="sub"), wedges])
-    decal = grp("sign", [grp("ring", [cyl("o", [0, cy, .1], .098, .2, K, axis="z"), cyl("i", [0, cy, .1], .083, .3, K, axis="z", mode="sub")]),
+    decal = grp("sign", [grp("ring", [cyl("o", [0, cy, .1], .090, .2, K, axis="z"), cyl("i", [0, cy, .1], .076, .3, K, axis="z", mode="sub")]),
                          blades, cyl("dot", [0, cy, .1], .018, .2, K, axis="z"),
                          cyl("skin", [0, cy, 0], R+.004, .3, K, mode="intersect"), cyl("core", [0, cy, 0], R-.012, .4, K, mode="sub")])
     return "Yellow drum with rolling hoops, two bungs and a radiation trefoil", [layer("Steel", "steel", drum, finish="painted", hollow=True), layer("Steel_black", "steel", [decal], finish="painted")], SIGN
@@ -113,7 +112,7 @@ def stop_hand_sign():
     # open right hand 46 cm: four fingers of different length, thumb out to +x, one bevelled body
     C = "#d8603f"; D = .06; t = .0265
     def finger(n, x0, y0, x1, y1, r=t): return rod(n, [x0, y0, 0], [x1, y1, 0], r, C, round_=1, blend=.006)
-    palm = [cyl("heel", [-.012, .108, 0], .108, D, C, axis="z"), box("mid", [-.014, .165, 0], [.214, .12, D], C, round=.2, blend=.02),
+    palm = [cyl("heel", [-.012, .108, 0], .108, D+.03, C, axis="z"), box("mid", [-.014, .165, 0], [.214, .12, D+.03], C, blend=.02),
             finger("index", .064, .21, .070, .425), finger("middle", .010, .22, .010, .46, .027), finger("ring", -.045, .22, -.050, .438), finger("little", -.097, .19, -.110, .375, .0245),
             spl("thumb", [[.03, .075, 0, .045], [.085, .12, 0, .041], [.128, .185, 0, .031], [.150, .255, 0, .028]], C, blend=.028),
             box("slab", [0, .25, 0], [.6, .6, D-.006], C, mode="intersect", round=.0, blend=.012),
@@ -159,7 +158,7 @@ def book(W, D, T, C, ct=.005, soft=.3, sw=None, lines=5):
     pages = [bx("block", sx, px, ct-.0004, T-ct+.0004, -D/2+ov, D/2-ov, PAGE),
              cyl("hollow", [px+.5*T-.0025, T/2, 0], .5, D, LINE, axis="z", mode="sub") | {"size": [T, D, T*1.15]}]
     step = (T-2*ct)/(lines+1)
-    pages.append(grp("leaves", [bx("leaf", -W, W, -.0006, .0006, -D, D, LINE)], at=[0, ct+step, 0], repeat=lin(1, lines, 1, 0, step, 0), mode="seam", blend=.0016))
+    pages.append(grp("leaves", [bx("leaf", -W, W, -.0006, .0006, -D, D, LINE)], at=[0, T/2, 0], repeat=lin(1, lines, 1, 0, step, 0), mode="seam", blend=.0016))
     return [back, spine], front, grp("pages", pages), sx
 
 def hinged(mat, W, D, T, C, ct=.005, soft=.3, deco=(), case_extra=(), more=(), finish=None, **bk):
@@ -224,8 +223,8 @@ def open_book():
             cyl("back", [0, .0045, 0], .012, D, C, axis="z", round=.1) | {"size": [.03, D, .009]}]
     prof = [(0, .011), (.008, .020), (.022, .0285), (.045, .032), (.075, .030), (.11, .026), (.156, .022)]
     z = D/2-.008
-    blocks = [quad(f"q{i}", (a, ct-.0006), (b if i < 5 else W-.006, ct-.0006), (b, hb), (a, ha), -z, z, P_) for i, ((a, ha), (b, hb)) in enumerate(zip(prof, prof[1:]))]
-    leaves = grp("leaves", [bx("leaf", -.01, .2, -.0006, .0006, -D, D, LINE)], at=[0, .0095, 0], repeat=lin(1, 4, 1, 0, .0033, 0), mode="seam", blend=.0014)
+    blocks = [quad(f"q{i}", (a, ct-.0006), (b if i < 5 else W-.006, ct-.0006), (b, hb), (a, ha), -z, z, P_, blend=.008 if i else 0) for i, ((a, ha), (b, hb)) in enumerate(zip(prof, prof[1:]))]
+    leaves = grp("leaves", [bx("leaf", -.01, .2, -.0006, .0006, -D, D, LINE)], at=[0, .01445, 0], repeat=lin(1, 4, 1, 0, .0033, 0), mode="seam", blend=.0014)
     half = grp("half", blocks+[leaves], mirror="x")
     return "Open book: case showing all round, two curved page blocks meeting in the gutter", [layer("Cloth", "cloth", case), layer("Paper", "paper", [half])], {"mount": "surface", "setting": ["home", "library", "school"]}
 
@@ -234,7 +233,7 @@ def comic_book():
     # 17 x 26 cm, 8 mm, stapled; a burst and a blank title panel
     W, D, T = .17, .26, .008; x0 = -W/2
     cov = [bx("back", x0+.004, W/2, 0, .0022, -D/2, D/2, "#c23a2e", round=.2), cyl("fold", [x0+.004, T/2, 0], .004, D, "#c23a2e", axis="z", round=.1)]
-    pages = [bx("block", x0+.004, W/2-.0035, .0018, .0062, -D/2+.003, D/2-.003, PAGE), grp("leaves", [bx("leaf", -W, W, -.0004, .0004, -D, D, LINE)], at=[0, .0033, 0], repeat=lin(1, 2, 1, 0, .0016, 0), mode="seam", blend=.0011)]
+    pages = [bx("block", x0+.004, W/2-.0035, .0018, .0062, -D/2+.003, D/2-.003, PAGE), grp("leaves", [bx("leaf", -W, W, -.0004, .0004, -D, D, LINE)], at=[0, .0041, 0], repeat=lin(1, 2, 1, 0, .0016, 0), mode="seam", blend=.0011)]
     front = [bx("front", x0+.004, W/2, .0058, T, -D/2, D/2, "#2f4f8a", round=.2)]
     def star(n, r0, r1, pts, c, z1):
         tri = [poly(f"{n}{i}", [(0, 0), pt(a-200/pts, r0), pt(a, r1[i % len(r1)]), pt(a+200/pts, r0)], 0, z1, c) for i, a in enumerate(360*j/pts+90 for j in range(pts))]
@@ -277,7 +276,7 @@ def atlas():
 def encyclopedia_set():
     # three standing volumes, spines to the front: 29 high, 21 deep, 6.6 thick
     W, D, T = .21, .29, .066; C, G, K = "#27365a", "#c9a45a", "#1c2238"
-    rot = euler(np.array([[0, -1, 0], [0, 0, 1], [-1, 0, 0]]))
+    rot = [-90, 90, 0]
     case, pages, gilt = [], [], []
     for i in range(3):
         c, f, p, sx = book(W, D, T, C, ct=.0062, lines=4)
@@ -296,7 +295,7 @@ def notepad():
     # 14 x 21 cm pad, the used sheets rolled over the top
     W, D = .14, .21; P_, B = "#f4ecd4", "#c7a272"; x = W/2
     back = [bx("board", -x, x, 0, .003, -D/2, D/2, B, round=.3)]
-    block = [bx("block", -x+.002, x-.002, .0026, .016, -D/2+.008, D/2-.004, P_, round=.05), grp("leaves", [bx("leaf", -W, W, -.0005, .0005, -D, D, LINE)], at=[0, .006, 0], repeat=lin(1, 3, 1, 0, .0034, 0), mode="seam", blend=.0014)]
+    block = [bx("block", -x+.002, x-.002, .0026, .016, -D/2+.008, D/2-.004, P_, round=.05), grp("leaves", [bx("leaf", -W, W, -.0005, .0005, -D, D, LINE)], at=[0, .0094, 0], repeat=lin(1, 3, 1, 0, .0034, 0), mode="seam", blend=.0014)]
     roll = grp("roll", [cyl("o", [0, .026, -D/2+.014], .0125, W-.004, P_, axis="x", round=.08), cyl("i", [0, .026, -D/2+.014], .0075, W, LINE, axis="x", mode="sub")])
     neck = bx("neck", -x+.002, x-.002, .014, .020, -D/2+.008, -D/2+.022, P_, round=.3)
     lines = rules("r", -x+.008, x-.008, [-.052+.017*i for i in range(9)], .016, "#9db6cc")+[bx("margin", -x+.022, -x+.0236, .0154, .0166, -.066, D/2-.008, "#d58a80")]
@@ -306,15 +305,14 @@ def notepad():
 def spiral_notebook():
     # 15 x 21 cm, wire binding through punched holes
     W, D, T = .15, .21, .016; C, S_ = "#2f446b", "#aeb4bb"
-    R, t = .0105, .0017; yc = R+t; y0, y1 = yc-T/2, yc+T/2; x0 = -W/2; rx = x0+.002; hx = x0+.0088
+    R, t = .0108, .0025; yc = R+t; y0, y1 = yc-T/2, yc+T/2; x0 = -W/2; rx = x0+.002; hx = rx+.0083
     n, p = 14, .0136
     def punched(name, a, b, c):
-        return grp(name, [bx("plate", x0, W/2, a, b, -D/2, D/2, c, round=.25), grp("punch", [cyl("hole", [hx, (a+b)/2, 0], .0027, .03, c)], at=[0, 0, -p*(n-1)/2], repeat=lin(1, 1, n, 0, 0, p), mode="sub")])
+        return grp(name, [bx("plate", x0, W/2, a, b, -D/2, D/2, c, round=.25), grp("punch", [cyl("hole", [hx, (a+b)/2, 0], .0032, .03, c)], at=[0, 0, 0], repeat=lin(1, 1, n, 0, 0, p), mode="sub")])
     back = punched("back", y0, y0+.0028, "#8a8f98"); front = punched("front", y1-.0028, y1, C)
     pages = [bx("block", x0+.0005, W/2-.003, y0+.0024, y1-.0024, -D/2+.003, D/2-.003, PAGE),
-             grp("punch", [cyl("hole", [hx, yc, 0], .0027, .03, LINE)], at=[0, 0, -p*(n-1)/2], repeat=lin(1, 1, n, 0, 0, p), mode="sub"),
-             grp("leaves", [bx("leaf", -W, W, -.0005, .0005, -D, D, LINE)], at=[0, y0+.0055, 0], repeat=lin(1, 3, 1, 0, .0026, 0), mode="seam", blend=.0012)]
-    wire = grp("wire", [torus("loop", [rx, yc, 0], R, t, S_, axis="z")], at=[0, 0, -p*(n-1)/2], repeat=lin(1, 1, n, 0, 0, p))
+             grp("leaves", [bx("leaf", -W, W, -.0005, .0005, -D, D, LINE)], at=[0, yc, 0], repeat=lin(1, 3, 1, 0, .0026, 0), mode="seam", blend=.0012)]
+    wire = grp("wire", [torus("loop", [rx, yc, 0], R, t, S_, axis="z")], at=[0, 0, 0], repeat=lin(1, 1, n, 0, 0, p))
     return "Spiral notebook: blue cover, wire loops through punched holes, grey back", [layer("Cardboard", "cardboard", [back]), layer("Cardboard_cover", "cardboard", [front]), layer("Paper", "paper", [grp("pages", pages)]), layer("Steel", "steel", [wire])], {"mount": "surface", "setting": ["office", "school", "home"], "parts": {"cover": part(["Cardboard_cover"], "hinge", [hx, y1-.0014, 0], [0, 0, 1])}}
 
 @piece("library_card")
@@ -346,9 +344,9 @@ def bookmark():
 def sticky_notes():
     # 7.6 cm square pad, 2.2 cm high, top sheet curling up at the front
     Y, Y2, Y3 = "#f6e27a", "#d9c25a", "#f9ea94"; h = .038
-    pad = [bx("pad", -h, h, 0, .019, -h, h, Y, round=.04), grp("leaves", [bx("leaf", -.1, .1, -.0005, .0005, -.1, .1, Y2)], at=[0, .0035, 0], repeat=lin(1, 5, 1, 0, .0031, 0), mode="seam", blend=.0014)]
+    pad = [bx("pad", -h, h, 0, .019, -h, h, Y, round=.04), grp("leaves", [bx("leaf", -.1, .1, -.0005, .0005, -.1, .1, Y2)], at=[0, .0097, 0], repeat=lin(1, 5, 1, 0, .0031, 0), mode="seam", blend=.0014)]
     path = [(-h, .0196), (.004, .0196), (.018, .0214), (.028, .0250), (.037, .0318)]   # (z, y)
-    top = [quad(f"s{i}", (a, ya-.001), (b, yb-.001), (b, yb+.0012), (a, ya+.0012), -h+.0005, h-.0005, Y3) for i, ((a, ya), (b, yb)) in enumerate(zip(path, path[1:]))]
+    top = [quad(f"s{i}", (a, ya-.001), (b, yb-.001), (b, yb+.0012), (a, ya+.0012), -h+.0005, h-.0005, Y3, blend=.002 if i else 0) for i, ((a, ya), (b, yb)) in enumerate(zip(path, path[1:]))]
     return "Sticky note pad with the top note curling up", [layer("Paper", "paper", [grp("pad", pad), grp("sheet", top, rotate=[0, -90, 0])])], {"mount": "surface", "setting": ["office", "home"]}
 
 @piece("index_cards")
@@ -371,7 +369,7 @@ def file_folder_stack():
     for i, tab in enumerate((-.095, .0, .095)):
         z = (i-1)*.022
         back = [bx("back", -W/2, W/2, .001, .228, -.009, -.005, M2, round=.2), bx("tab", tab-.045, tab+.045, .215, .248, -.009, -.0051, M2, round=.3)]
-        front = bx("front", -W/2, W/2, .001, .208+.004*i, .006, .010, M, round=.2)
+        front = bx("front", -W/2, W/2, .001, .190+.006*i, .006, .010, M, round=.2)
         fold = cyl("fold", [0, .0065, .0005], .5, W, M2, axis="x", round=.05) | {"size": [.013, W, .0235]}
         lean = (i-1)*3.0
         folders.append(grp(f"folder{i}", [*back, front, fold], at=[0, 0, z], rotate=[lean, 0, 0]))

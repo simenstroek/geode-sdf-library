@@ -72,8 +72,8 @@ HEART = "#cf2430"
 def heart_shapes():
     """Two leaning eggs that cross at the tip: 46 cm wide, 42 high, 21 deep, thickest in the middle."""
     # the outline of two circles and the wedge that touches both, swollen by an ellipsoid
-    plan = [cyl("lobe_r", [.100, .290, 0], .115, .3, HEART, axis="z"), cyl("lobe_l", [-.100, .290, 0], .115, .3, HEART, axis="z", blend=.006), poly("wedge", [(0, .010), (.1845, .212), (.100, .300), (-.100, .300), (-.1845, .212)], -.15, .15, HEART)]
-    return [grp("heart", [*plan, ball("swell", [0, .225, 0], [.640, .660, .225], HEART, mode="intersect", blend=.050)])]
+    plan = [cyl("lobe_r", [.100, .290, 0], .115, .3, HEART, axis="z"), cyl("lobe_l", [-.100, .290, 0], .115, .3, HEART, axis="z", blend=.006), poly("wedge", [(0, .010), (.1845, .212), (.100, .300), (-.100, .300), (-.1845, .212)], -.15, .15, HEART, blend=.010)]
+    return [grp("heart", [*plan, ball("swell", [0, .225, 0], [.490, .500, .235], HEART, mode="intersect", blend=.045)])]
 
 
 @piece("heart_red_solid")

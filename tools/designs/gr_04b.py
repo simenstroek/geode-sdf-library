@@ -66,7 +66,7 @@ def health_potion():
     gold += [torus("foot_band", [0, .006, 0], .035, .0028, Au), torus("low_band", [0, .024, 0], .0535, .0024, Au)]
     return ("Health potion: round red glass flask with flared lip, gold heart scrollwork round its belly, cork",
             [layer("Glass", "clear_glass", [glass]), layer("Brass", "brass", gold), layer("Cork", "cork", cork(.134, .180, .0145))],
-            {"mount": "surface", "sockets": {"drink": {"for": "potion", "at": [0, .084, 0], "size": .106}}, "parts": {"cork": part(["Cork"], "loose")}})
+            {"mount": "surface", "sockets": {"drink": {"for": "potion", "at": [0, .084, 0], "size": .100}}, "parts": {"cork": part(["Cork"], "loose")}})
 
 HEART = [((0, .014, .007), (.020, .040, .026), (.028, .072, .034), (.018, .088, .028))]
 def heart_shape(n, grow, c, **k):
@@ -104,7 +104,7 @@ def love_potion():
            tube("end", [(.017, .119, .004), (.032, .112, .008), (.042, .103, .008)], .0024, Rope)]
     return ("Love potion: heart-shaped pink glass bottle, raised gold-rimmed heart, twine tie with a loop, cork",
             [layer("Glass", "clear_glass", [body]), layer("Glass_heart", "clear_glass", inner), layer("Brass", "brass", trim), layer("Rope", "rope", tie), layer("Cork", "cork", cork(.132, .172, .0135))],
-            {"mount": "surface", "sockets": {"drink": {"for": "potion", "at": [0, .092, 0], "size": .095}}, "parts": {"cork": part(["Cork"], "loose")}})
+            {"mount": "surface", "sockets": {"drink": {"for": "potion", "at": [0, .088, 0], "size": .046}}, "parts": {"cork": part(["Cork"], "loose")}})
 
 def the_skull():
     """The skull of gr_02a (20 cm), its bone and teeth shapes."""
@@ -152,11 +152,11 @@ def magic_mirror():
     crest = [ball("crest", [0, Y+b+.008, 0], [.026, .030, .014], M, blend=.004)]
     scroll = []
     for s in (1, -1):
-        scroll += [tube(f"top{s}", [(s*x, y, 0) for x, y in ((.004, Y+b+.016), (.022, Y+b+.008), (.040, Y+b-.002), (.040, Y+b-.014), (.029, Y+b-.010))], [.0045, .0042, .004, .0036, .003], M),
-                   tube(f"side{s}", [(s*x, y, 0) for x, y in ((a-.004, Y+.022), (a+.007, Y+.012), (a+.006, Y), (a+.007, Y-.012), (a-.004, Y-.022))], .0045, M),
-                   tube(f"neck{s}", [(s*x, y, 0) for x, y in ((.008, .095), (.020, .116), (.034, .132), (.036, .146), (.024, .148))], [.005, .0045, .004, .0036, .003], M)]
-    handle = [stack("grip", [(0, hx(.006, .006)), (.014, hx(.030, .012)), (.040, hx(.040, .013)), (.062, hx(.020, .012)), (.090, hx(.018, .012)), (.118, hx(.022, .012)), (.140, hx(.016, .012))], M),
-              torus("knop", [0, .066, 0], .010, .0042, D)]
+        scroll += [tube(f"top{s}", [(s*x, y, 0) for x, y in ((.003, Y+b+.014), (.018, Y+b+.006), (.032, Y+b-.006), (.030, Y+b-.014))], [.0055, .006, .0055, .004], M, blend=.003),
+                   tube(f"side{s}", [(s*x, y, 0) for x, y in ((a-.010, Y+.024), (a+.001, Y+.012), (a+.002, Y), (a+.001, Y-.012), (a-.010, Y-.024))], [.004, .0055, .0065, .0055, .004], M, blend=.003),
+                   tube(f"neck{s}", [(s*x, y, 0) for x, y in ((.006, .112), (.016, .124), (.028, .136), (.040, .144))], [.006, .0058, .005, .0038], M, blend=.004)]
+    handle = [stack("grip", [(0, hx(.006, .006)), (.016, hx(.034, .012)), (.042, hx(.046, .013)), (.066, hx(.022, .012)), (.096, hx(.020, .012)), (.118, hx(.028, .012)), (.138, hx(.052, .014))], M),
+              torus("knop", [0, .068, 0], .0108, .0042, D)]
     rose = lambda n, y, r: [ball(n, [0, y, .0065], [r, r, .006], D, mirror="z")] + [ball(f"{n}p{i}", [r*.85*cs(i*72+90), y+r*.85*sn(i*72+90), .0055], [r*.8, r*.8, .006], D, mirror="z") for i in range(5)]
     return ("Magic mirror: silver-framed oval hand mirror, beaded rim, scrolled crest, carved flat handle",
             [layer("Silver", "silver", [frame, grp("h", handle+crest)]+beads+lip+scroll+rose("rose", .036, .010)+rose("rose_top", Y+b+.008, .008), rough=.45),
@@ -186,17 +186,17 @@ def magic_ring():
     R = .0108; cy = .0128
     half = lambda s: [(s*R*sn(t), cy-R*cs(t), 0) for t in range(0, 181, 30)]
     rr = [.0016, .0017, .0019, .0022, .0028, .0031, .0030]
-    band = [tube(f"band{s}", half(s), rr, Au, blend=.0008) for s in (1, -1)]
+    band = [tube(f"band{s}", half(s), rr, Au) for s in (1, -1)]
     Y = cy+R
     bezel = [lathe("cup", [0, 0, 0], [[.0030, Y-.001], [.0058, Y+.0018], [.0068, Y+.0036], [.0062, Y+.0044]], Au, blend=.0012)]
     claws = [ball(f"claw{i}", [.0061*cs(i*60+30), Y+.0046, .0061*sn(i*60+30)], .0021, Au2) for i in range(6)]
-    side = []
-    for s in (1, -1):
-        for k, t in enumerate((128, -128)):
-            p = (R*sn(t), cy-R*cs(t))
-            side += [torus(f"set{s}{k}", [p[0], p[1], s*.0028], .0019, .0006, Au2, axis="z")]
-    stones = [ball(f"side{k}", [R*sn(t), cy-R*cs(t), 0], [.0031, .0031, .0068], Bl) for k, t in enumerate((128, -128))]
-    scrolls = [tube(f"fil{s}{k}", [(s*(R+d)*sn(t), cy-(R+d)*cs(t), k*.0028) for t, d in ((98, -.0006), (112, .0012), (143, .0012), (162, -.0004))], .00055, Au2) for s in (1, -1) for k in (1, -1)]
+    side, stones = [], []
+    for k, t in enumerate((122, -122)):
+        px, py = R*sn(t), cy-R*cs(t)
+        for s in (1, -1):
+            side.append(torus(f"set{s}{k}", [px, py, s*.0030], .0026, .0007, Au2, axis="z"))
+        stones.append(ball(f"side{k}", [px, py, 0], [.0044, .0044, .0080], Bl))
+    scrolls = []
     return ("Magic ring: gold band thickening to the shoulders, claw-set violet stone, blue side stones, filigree",
             [layer("Gold", "gold", band+bezel+claws+side+scrolls), layer("Gemstone", "gemstone", [ball("stone", [0, Y+.0046, 0], [.0112, .0088, .0112], St)]+stones)], {"mount": "surface"})
 
@@ -204,16 +204,17 @@ def magic_ring():
 def magic_beans():
     # drawstring pouch 14 cm lying on its side, beans 28 mm spilling from its mouth
     Cl, Rp = "#b7a58c", "#8d6a45"
-    pr = [[.006, 0], [.034, .005], [.053, .020], [.061, .048], [.056, .075], [.040, .098], [.027, .108], [.031, .117], [.045, .134], [.049, .141]]
-    sack = shell("sack", pr, .0045, Cl, at=(.085, .052, 0), floor=.008, inside="#8f7f69", rotate=[0, 0, 90])
-    def rim(x, a, lift): r = prof_r(pr, .085-x)+lift; return (x, .052+r*sn(a), r*cs(a))
-    folds = [tube(f"fold{i}", [rim(x, a, .0018) for x in (-.012, .012, .040)], [.001, .0034, .001], Cl, mode="sub", blend=.006) for i, a in enumerate((20, 55, 90, 125, 160))]
-    frill = [ball(f"frill{i}", [-.055, .052+.048*sn(i*45), .048*cs(i*45)], [.012, .016, .016], Cl, mode="sub", blend=.006) for i in range(8)]
-    sackg = grp("pouch", [sack, *folds, *frill, bx("ground", -.2, .2, -.1, 0, -.2, .2, Cl, mode="sub")])
+    belly = lambda g, **k: [ball("belly", [.040, .043, 0], [.108+g, .094+g, .114+g], Cl, **k), ball("sag", [.078, .034, 0], [.062+g, .070+g, .096+g], Cl, **k | {"blend": .02})]
+    neckp = [[.034, 0], [.024, .022], [.029, .032], [.041, .048], [.044, .054]]
+    throat = lathe("throat", [-.002, .043, 0], neckp, Cl, rotate=[0, 0, 90], blend=.014)
+    inner = grp("inside", [ball("in", [.040, .043, 0], [.098, .084, .104], "#8f7f69"), lathe("bore", [.004, .043, 0], [[.027, 0], [.019, .026], [.025, .040], [.037, .055], [.042, .070]], "#8f7f69", rotate=[0, 0, 90], blend=.006)], mode="sub")
+    folds = [tube(f"fold{i}", [(-.012, .043+.025*sn(a), .025*cs(a)), (.006, .043+.043*sn(a+6), .043*cs(a+6)), (.040, .043+.046*sn(a+14), .054*cs(a+14))], [.0022, .0042, .001], Cl, blend=.008) for i, a in enumerate((15, 55, 95, 135, 175))]
+    frill = [ball(f"frill{i}", [-.057, .043+.045*sn(i*45), .045*cs(i*45)], [.012, .016, .016], Cl, mode="sub", blend=.006) for i in range(8)]
+    sackg = grp("pouch", [*belly(0), throat, *folds, inner, *frill, bx("ground", -.2, .2, -.1, 0, -.2, .2, Cl, mode="sub")])
     neck = -.022
-    cord = [torus("cord1", [neck, .052, 0], .030, .0028, Rp, axis="x"), torus("cord2", [neck+.006, .052, 0], .030, .0028, Rp, axis="x")]
+    cord = [torus("cord1", [neck, .043, 0], .0265, .0028, Rp, axis="x"), torus("cord2", [neck+.006, .043, 0], .027, .0028, Rp, axis="x")]
     for s in (1, -1):
-        cord += [tube(f"tail{s}", [(neck, .040, s*.027), (neck+.004, .012, s*.042), (neck+.020, .0035, s*.062), (neck+.040, .0035, s*.072)], .0028, Rp),
+        cord += [tube(f"tail{s}", [(neck, .036, s*.025), (neck+.004, .012, s*.042), (neck+.020, .0035, s*.062), (neck+.040, .0035, s*.072)], .0028, Rp),
                  ball(f"knot{s}", [neck+.040, .0050, s*.072], .0100, Rp)]
     cols = ["#5fc4b4", "#9b7fd1", "#d9719c", "#d8d58a", "#6aa9d8"]
     spots = [(-.052, .010, .000, 20, 0), (-.070, .009, .018, -40, 1), (-.072, .009, -.012, 75, 4), (-.092, .009, .004, 10, 2), (-.093, .009, .027, 60, 0),
@@ -221,7 +222,7 @@ def magic_beans():
     beans = [[] for _ in cols]
     for k, (x, y, z, a, c) in enumerate(spots):
         u, v = (cs(a), sn(a)), (-sn(a), cs(a))
-        pts = [(x+u[0]*l+v[0]*w, y, z+u[1]*l+v[1]*w) for l, w in ((-.008, -.0015), (0, .0030), (.008, -.0015))]
+        pts = [(x+u[0]*l+v[0]*w, y, z+u[1]*l+v[1]*w) for l, w in ((-.0065, -.0015), (0, .0030), (.0065, -.0015))]
         beans[c].append(tube(f"bean{k}", pts, [.0082, .0074, .0082], cols[c]))
     turn = lambda shapes: [grp("turn", shapes, rotate=[0, 42, 0])]
     return ("Magic beans: cloth drawstring pouch lying open, a little heap of coloured kidney beans spilling out",
@@ -247,7 +248,7 @@ def crystal_sword():
     # 1.05 m, broad six-sided blade with a long chisel point
     Bd, Mid, Gd, Gr = "#d3c6f2", "#a5e0e0", "#b9c4f0", "#c5d3e6"
     blade = [stack("blade", wide([(.255, hx(.096, .022, f=.45)), (.34, hx(.076, .022, f=.45)), (.91, hx(.070, .017, f=.45)), (1.05, dia(.003, .004))], 1.3), Bd)]
-    mid = [stack("mid", [(.27, dia(.052, .030)), (.70, dia(.034, .024)), (.90, dia(.004, .012))], Mid)]
+    mid = [stack("mid", [(.27, dia(.052, .038)), (.70, dia(.036, .032)), (.90, dia(.004, .012))], Mid)]
     guard = [arm("arm_r", 1, .242, .155, Gd, .046, .032, 14, 1.0), arm("arm_l", -1, .242, .155, Gd, .046, .032, 14, 1.0),
              stack("heart", [(.19, dia(.012, .016)), (.245, dia(.075, .044)), (.31, dia(.010, .018))], Gd)]
     grip = [lathe("core", [0, 0, 0], [[.015, .07], [.018, .14], [.016, .22]], Gr)] + wraps("w", .078, .205, .0165, .0042, "#aab9d2", 6)
@@ -277,7 +278,7 @@ def fire_sword():
     # 1.05 m, orange steel, brass cross with leaf ends
     Bd, Li, Br, Gr, Gr2, Or = "#d96a22", "#f7b04a", "#b99147", "#7a4326", "#4e2a18", "#c5732c"
     blade = [grp("wider", [stack("blade2", wide([(.255, hx(.084, .022, f=.3)), (.36, hx(.062, .021, f=.3)), (.72, hx(.072, .019, f=.3)), (.91, hx(.062, .016, f=.3)), (1.05, dia(.003, .004))], 1.3), Bd)])]
-    mid = [stack("mid", [(.27, dia(.040, .030)), (.90, dia(.020, .022)), (1.0, dia(.003, .008))], Li)]
+    mid = [stack("mid", [(.27, dia(.040, .038)), (.90, dia(.022, .028)), (1.0, dia(.003, .008))], Li)]
     guard = [arm("arm_r", 1, .242, .155, Br, .030, .026, -8, 1.7), arm("arm_l", -1, .242, .155, Br, .030, .026, -8, 1.7),
              stack("block", [(.205, dia(.030, .026)), (.245, dia(.078, .036)), (.295, dia(.022, .026))], Br),
              ball("jewel", [0, .247, .017], [.022, .030, .012], "#c23a20", mirror="z")]
@@ -319,8 +320,7 @@ def rapier():
     St, I, G, G2 = "#d6dbe0", "#a9afb6", "#4b2b22", "#77706a"
     blade = [stack("blade", [(.165, hx(.026, .016, f=.8)), (.275, hx(.026, .016, f=.8)), (.29, dia(.025, .015)), (.90, dia(.017, .0125)), (1.18, dia(.003, .004))], St)]
     cup = grp("cup", [lathe("bowl", [0, 0, 0], [[.064, .168], [.062, .186], [.049, .204], [.028, .214], [.006, .217]], I),
-                      lathe("inside", [0, 0, 0], [[.060, .14], [.0575, .184], [.045, .198], [.026, .207], [.010, .209]], I, mode="sub"),
-                      grp("flutes", [ball("fl", [0, .198, .060], [.010, .034, .016], I, mode="sub", blend=.003, repeat=rad(10, 0))], mode="sub")] )
+                      lathe("inside", [0, 0, 0], [[.060, .14], [.0575, .184], [.045, .198], [.026, .207], [.010, .209]], I, mode="sub")])
     hilt = [cup, torus("rim", [0, .170, 0], .063, .0058, I), rod("quillons", [-.115, .158, 0], [.115, .158, 0], .0068, I, round_=.5),
             ball("end", [.116, .158, 0], .022, I, mirror="x"), cyl("socket", [0, .163, 0], .014, .026, I, round=.2),
             tube("bow", [(.066, .158, 0), (.070, .11, 0), (.056, .055, 0), (.030, .028, 0), (.008, .024, 0)], .0063, I),
@@ -339,6 +339,7 @@ def cutlass():
     st = [(y, (e+b)/2+(e-b)*f/2, (e+b)/2-(e-b)*f/2, t) for (y, e, b, t), f in zip(st, (1.15, 1.2, 1.3, 1.4, 1.5, 1.55, 1.6, 1.45, 1))]   # broad, as pictured
     sec = lambda e, b, t: [(e, 0), (e-(e-b)*.45, t/2), (b, t*.42), (b, -t*.42), (e-(e-b)*.45, -t/2)]
     blade = [stack("blade", [(y, sec(e, b, t)) for y, e, b, t in st], St)]
+    for q in blade[0]["children"][1:]: q["blend"] = .0012
     fuller = [tube("fuller", [(-.008, .20, .0085), (-.014, .34, .0082), (-.027, .46, .0082), (-.048, .57, .008)], .004, St, mode="sub")]
     blade = [grp("b", blade+fuller+[grp("fb", [tube("fuller2", [(-.008, .20, -.0085), (-.014, .34, -.0082), (-.027, .46, -.0082), (-.048, .57, -.008)], .004, St)], mode="sub")])]
     guard = [tube("bow", [(.010, .162, 0), (.060, .150, 0), (.074, .095, 0), (.058, .038, 0), (.012, .020, 0)], [.009, .0085, .0085, .0075, .007], Br),

@@ -15,27 +15,49 @@ def world(x, z, ry, lx, ly, lz):
 
 
 def arched(a, w, sp, bottom, z0, z1, c, pointed=False):
-    """Children filling an arched outline of half width a (opening width w, springing height sp)."""
-    out = [bx("low", -a, a, bottom, sp, z0, z1, c)]
-    if not pointed: return out + [cyl("round", [0, sp, (z0+z1)/2], a, z1-z0, c, axis="z")]
-    R_ = w/2+a
-    return out + [grp("point", [cyl("l", [-w/2, sp, (z0+z1)/2], R_, z1-z0, c, axis="z"), cyl("r", [w/2, sp, (z0+z1)/2], R_, z1-z0+.02, c, axis="z", mode="intersect"),
-                                bx("half", -a-.1, a+.1, sp-.02, sp+2*w, z0-.1, z1+.1, c, mode="intersect")])]
+    """Children filling an arched outline of half width a, springing at sp. Pointed: a square on its corner, tangent to the round."""
+    out = [bx("low", -a, a, bottom, sp, z0, z1, c), cyl("round", [0, sp, (z0+z1)/2], a, z1-z0, c, axis="z")]
+    if pointed: out.append(box("point", P(0, sp+a*.7071, (z0+z1)/2), P(a, a, z1-z0-.004), c, rotate=[0, 0, 45]))
+    return out
+
+
+def slab(n, a, b, t, l0, l1, c, **k):
+    """Thin plate from point a to b in (x, y), t thick on its upper side, l0 to l1 along z: one box, no cutters."""
+    du, dv = b[0]-a[0], b[1]-a[1]; l = math.hypot(du, dv)
+    nu, nv = -dv/l, du/l
+    if nv < 0: nu, nv = -nu, -nv
+    ang = math.degrees(math.atan2(dv, du))
+    return box(n, P((a[0]+b[0])/2+nu*t/2, (a[1]+b[1])/2+nv*t/2, (l0+l1)/2), P(l, t, l1-l0), c, rotate=[0, 0, round((ang+90) % 180-90, 3)], **k)
+
+
+def gable(h, x, z, L, D, e, Hh, axis, roof, wall=None, ov=.45, vo=.35, tv=.16, n=5, mat="stone", rl="Stone_roof", barge=WHITE):
+    """gr_03a's gable roof with box courses, which build far faster."""
+    ry = 90 if axis == "x" else 0; s = Hh/D; U = D+ov
+    line = lambda u: Hh-u*s
+    kids = [slab("course", (sd*(U*k/n-.02), line(U*k/n-.02)), (sd*U*(k+1)/n, line(U*(k+1)/n)+.05), tv, -L/2-vo-.004*k, L/2+vo+.004*k, roof[k % 2]) for sd in (1, -1) for k in range(n)]
+    kids.append(rod("ridge", (0, Hh+tv, -L/2-vo-.03), (0, Hh+tv, L/2+vo+.03), max(.12, tv*.7), roof[1]))
+    h.put(rl, mat, turned("roof", kids, x, e, z, ry))
+    if barge:
+        h.put("Wood_trim", "lumber", turned("barge", [slab("board", (0, Hh-.08), (sd*U, line(U)-.08), tv+.08, w-.07, w+.07, barge) for sd in (1, -1) for w in (-L/2-vo, L/2+vo)], x, e, z, ry))
+    if wall:
+        g = grp("gable", [quad("tri", [(-D, -.03), (D, -.03), (0, Hh+.02)], -L/2, L/2, wall[2])])
+        h.put(wall[0], wall[1], turned("gable", [g], x, e, z, ry))
 
 
 def arch(h, into, x, z, ry, y, w, hh, rc=("#c9bfae", "#b5ab9b"), pane=GLASS, pointed=False, b=.25, n=7, deep=.8, r=.3, t=.09,
          fc=WHITE, sill=True, proud=.08, trim="Stone_trim", tm="stone", frame="Wood_frame", fm="lumber", glass=("Glass", "glass"), bars=True):
     """Arched opening: hole in every (group, colour) of `into`, ring of voussoirs, jambs, sill, set-back frame and pane."""
-    sp = hh-(.866*w if pointed else w/2)
+    sp = hh-(.7071*w if pointed else w/2)
     for g, c in into:
         g["children"].append(turned("cut", [grp("hole", arched(w/2, w, sp, 0, -deep, .5, c, pointed))], x, y, z, ry, mode="sub"))
     st = []
     if pointed:
-        m = max(2, n//2); R_ = w+b/2-.02
+        R_ = w/2+b/2-.02; q = R_*cs(45), sp+R_*sn(45); top = sp+R_*1.4142
         for side in (1, -1):
-            for k in range(m):
-                a = 60*(k+.5)/m
-                st.append(box("stone", P(side*(-w/2+R_*cs(a)), sp+R_*sn(a), -.08+.004*(k % 2)), P(b, R_*math.pi/3/m*1.02, .16+proud), rc[(k+(side < 0)) % 2], rotate=[0, 0, round(a if side > 0 else 180-a, 2)]))
+            for k in range(2):
+                a = 45*(k+.5)/2
+                st.append(box("stone", P(side*R_*cs(a), sp+R_*sn(a), proud/2-.1+.008*k), P(b, R_*math.pi/8*1.05, .2+proud), rc[k % 2], rotate=[0, 0, round(side*a, 2)]))
+            st.append(box("stone", P(side*q[0]/2, (q[1]+top)/2, proud/2-.09+.004*side), P(math.hypot(q[0], top-q[1])+b*.3, b, .2+proud), rc[side > 0], rotate=[0, 0, -45*side]))
     else:
         R_ = w/2+b/2-.02
         for k in range(n):
@@ -54,7 +76,7 @@ def arch(h, into, x, z, ry, y, w, hh, rc=("#c9bfae", "#b5ab9b"), pane=GLASS, poi
 def door(h, into, x, z, ry, y, w, hh, name="door", c=OAK, pointed=False, r=.25, mat="lumber", **k):
     """Arched plank door in a stone arch, hinged at its left, with iron straps and a ring."""
     arch(h, into, x, z, ry, y, w, hh, pane=None, pointed=pointed, sill=False, **k)
-    sp = hh-(.866*w if pointed else w/2); a = w/2-.01; t = max(.05, w*.05)
+    sp = hh-(.7071*w if pointed else w/2); a = w/2-.01; t = max(.05, w*.05)
     leaf = [grp("boards", arched(a, w, sp, .02, -r-.09, -r, c, pointed))]
     leaf += [bx("groove", i*w/5-t*.2, i*w/5+t*.2, -.1, hh+.1, -r-.02, -r+.2, c, mode="sub") for i in (-1.5, -.5, .5, 1.5)]
     h.put(f"Wood_{name}", mat, turned("leaf", [grp("leaf", leaf)], x, y, z, ry))
@@ -65,9 +87,9 @@ def door(h, into, x, z, ry, y, w, hh, name="door", c=OAK, pointed=False, r=.25, 
 
 
 def pyramid(n, x, z, A, y0, y1, c, top=.05, B=None, **k):
+    """Square frustum as one tapered box."""
     B = A if B is None else B
-    return grp(n, [quad("x", [(-A, y0), (A, y0), (top, y1), (-top, y1)], -B-.1, B+.1, c),
-                   grp("z", [quad("z", [(-B, y0-.05), (B, y0-.05), (top, y1+.05), (-top, y1+.05)], -A-.1, A+.1, c)], rotate=[0, 90, 0], mode="intersect")], at=P(x, 0, z), **k)
+    return box(n, P(x, (y0+y1)/2, z), P(2*A, y1-y0, 2*B), c, cone=round(1-max(top, .02)/A, 4), **k)
 
 
 def pyroof(h, x, z, A, y0, y1, cols, layer="Stone_roof", mat="stone", courses=5, lip=.1):
@@ -201,7 +223,7 @@ def doll_palace():
     hip(h, 0, 0, 6, 3.5, 13.1, 4.4, ROOF, n=4, mat="plastic", rl="Plastic_roof", ov=.5)
     g = grp("gablet", [quad("front", [(-2.6, 13.0), (2.6, 13.0), (0, 16.4)], 2.4, 3.55, PK)])
     h.put("Plastic", "plastic", g)
-    for s in (1, -1): h.put("Plastic_roof", "plastic", quad("verge", [(s*3.0, 12.9), (0, 16.8), (0, 17.3), (s*3.0, 13.4)], 2.3, 3.95, ROOF[0]))
+    for s in (1, -1): h.put("Plastic_roof", "plastic", slab("verge", (s*3.0, 12.9), (0, 16.8), .42, 2.3, 3.95+.004*s, ROOF[0]))
     h.put("Plastic_gold", "plastic", torus("rose", [0, 14.4, 3.56], .72, .18, GD, axis="z"), ball("gem", [0, 14.4, 3.55], [.9, .9, .35], "#e48aa0"))
     finial(h, 0, 17.1, 3.1, .9, layer="Plastic_gold", mat="plastic")
     for s in (1, -1):
@@ -446,7 +468,7 @@ def water_tower():
     h.put("Wood", "lumber", grp("tank", tank), *[box("stave", P(3.24*sn(i*15), 13.95, 3.24*cs(i*15)), [.5, 5.3, .12], STV2, rotate=[0, i*15, 0]) for i in range(0, 24, 2)])
     for y in (11.7, 12.5, 13.5, 14.7, 16.2): h.put("Iron", "iron", ring("hoop", y-.11, y+.11, 3.42, 3.1, HOOP))
     h.put("Wood", "lumber", ring("chime", 16.5, 16.75, 3.4, 2.9, STV2))
-    h.put("Steel_roof", "steel", lathe("roof", [0, 0, 0], [[3.85, 16.6], [3.88, 16.75], [.25, 18.8]], RF[0]))
+    h.put("Steel_roof", "steel", cyl("eaves", [0, 16.72, 0], 3.88, .16, RF[1]), cyl("roof", [0, 17.8, 0], 3.82, 2.1, RF[0], cone=.93))
     for i in range(12):
         a = i*30
         h.put("Steel_roof", "steel", rod("seam", (3.8*sn(a), 16.8, 3.8*cs(a)), (.2*sn(a), 18.82, .2*cs(a)), .1, RF[1]))
@@ -526,7 +548,7 @@ def bell_tower():
     h.put("Stone_trim", "stone", bx("top", -2.7, 2.7, 18.5, 18.85, -2.7, 2.7, C3), bx("top2", -2.85, 2.85, 18.83, 19.15, -2.85, 2.85, C2))
     h.put("Wood_beam", "oak", bx("beam", -1.9, 1.9, 16.55, 16.9, -.18, .18, "#5e4330"))
     h.put("Bronze_bell", "bronze", shell("bell", [[.82, 14.9], [.72, 15.0], [.55, 15.35], [.46, 16.0], [.3, 16.2], [.12, 16.3]], .1, "#93713f", floor=-1),
-          cyl("hanger", [0, 16.45, 0], .12, .35, "#93713f"), rod("clapper", (0, 16.2, 0), (0, 14.95, 0), .055, IRON), ball("tongue", [0, 14.95, 0], .24, IRON))
+          cyl("hanger", [0, 16.4, 0], .17, .5, "#93713f"), rod("clapper", (0, 16.3, 0), (0, 14.95, 0), .055, IRON), ball("tongue", [0, 14.95, 0], .24, IRON))
     h.parts["bell"] = part(["Bronze_bell"], "hinge", [0, 16.6, 0], [1, 0, 0])
     h.put("Stone_roof", "stone", lathe("dome", [0, 0, 0], [[2.55, 19.1], [2.5, 19.7], [2.15, 20.7], [1.45, 21.55], [.7, 22.05], [.15, 22.3]], RF[0]))
     for i in range(8):
@@ -535,7 +557,7 @@ def bell_tower():
         h.put("Stone_roof", "stone", *[rod("rib", p, q, .11, RF[1], round_=1) for p, q in zip(pts, pts[1:])])
     for x in (-2.5, 2.5):
         for z in (-2.5, 2.5): h.put("Stone_trim", "stone", bx("urn_base", x-.25, x+.25, 19.1, 19.55, z-.25, z+.25, C2), ball("urn", [x, 19.85, z], .55, C2), ball("tip", [x, 20.2, z], .25, C3))
-    finial(h, 0, 22.2, 0, .7, kind="cross", layer="Iron", mat="iron", c=IRON)
+    finial(h, 0, 22.2, 0, 1.15, kind="cross", layer="Iron", mat="iron", c=IRON)
     return h.done("Bell tower 24 m: stone campanile with arched door, round windows, open arched belfry with a swinging bronze bell, domed cap and cross")
 
 
@@ -544,7 +566,7 @@ def bell_tower():
 @piece("chapel")
 def chapel():
     # country chapel 7.5 x 13 m, ridge 8 m, steeple 15.5 m
-    WH, ST, RF, RD = "#ece6d8", ("#bdb3a0", "#a39985"), ("#615a54", "#6e665f"), "#b5433a"
+    WH, ST, RF, RD = "#ece6d8", ("#bdb3a0", "#a39985"), ("#7d756d", "#8c847b"), "#b5433a"
     h = H()
     base = walls(h, "Stone_base", "stone", -3.6, 3.6, -6.6, 5.1, 0, .8, ST[1])
     W = walls(h, "Plaster", "plaster", -3.5, 3.5, -6.5, 5.0, .75, 4.6, WH, t=.35)
@@ -574,7 +596,7 @@ def chapel():
     h.put("Bronze_bell", "bronze", shell("bell", [[.36, 10.8], [.3, 10.9], [.22, 11.35], [.08, 11.55]], .06, "#93713f", floor=-1, at=(0, 0, 3.75)), rod("hanger", (0, 11.5, 3.75), (0, 12.3, 3.75), .06, IRON))
     h.put("Wood_trim", "lumber", bx("eave", -1.22, 1.22, 12.3, 12.55, 2.53, 4.97, "#cfc6b2"))
     pyroof(h, 0, 3.75, 1.3, 12.5, 16.0, RF, courses=5, lip=.1)
-    finial(h, 0, 15.9, 3.75, .5, kind="cross", layer="Iron", mat="iron", c=IRON)
+    finial(h, 0, 15.9, 3.75, .85, kind="cross", layer="Iron", mat="iron", c=IRON)
     return h.done("Country chapel 13 m: white walls with red pointed windows, slate gable roof, porch, belfry with bell and a slate spire with cross")
 
 
@@ -680,7 +702,7 @@ def temple():
     for z in (-10.75, 10.75):
         h.put("Marble", "marble", grp("pediment", [quad("tri", [(-6.9, top), (6.9, top), (0, top+2.45)], z-.25, z+.25, M)]))
         s = math.copysign(1, z)
-        h.put("Marble_trim", "marble", *[quad("raking", [(sd*7.45, top-.02), (0, top+2.62), (0, top+3.0), (sd*7.45, top+.36)], min(z-s*.3, z+s*.65), max(z-s*.3, z+s*.65), M2) for sd in (1, -1)],
+        h.put("Marble_trim", "marble", *[slab("raking", (sd*7.45, top-.02), (0, top+2.62), .36, min(z-s*.3, z+s*.65)-.004*sd, max(z-s*.3, z+s*.65)+.004*sd, M2) for sd in (1, -1)],
               bx("acroterion", -.35, .35, top+2.85, top+3.5, z+s*.0-.3, z+s*.0+.3, M3, round=.3), ball("palm", [0, top+3.75, z], [.9, .8, .4], M3))
         for x in (-7.2, 7.2): h.put("Marble_trim", "marble", bx("corner", x-.3, x+.3, top, top+.6, z-.3, z+.3, M3, round=.2), ball("knob", [x, top+.8, z], .5, M3))
         h.put("Marble_trim", "marble", torus("shield", [0, top+.85, z+s*.27], .5, .13, M3, axis="z"), ball("boss", [0, top+.85, z+s*.25], [.5, .5, .3], M3))
@@ -688,7 +710,7 @@ def temple():
         for k in range(5):
             u0, u1 = 7.6*k/5, 7.6*(k+1)/5
             yy = lambda u: top+.3+2.55*(1-u/7.45)
-            h.put("Terracotta_roof", "terracotta", quad("course", [(sd*u0, yy(u0)-.2), (sd*u1, yy(u1)-.2), (sd*u1, yy(u1)+.2), (sd*u0, yy(u0)+.06)], -10.5, 10.5, TL[k % 2]))
+            h.put("Terracotta_roof", "terracotta", slab("course", (sd*(u0-.03), yy(u0)-.14), (sd*u1, yy(u1)-.08), .22, -10.5-.004*k, 10.5+.004*k, TL[k % 2]))
         for i in range(15):
             z = -9.8+i*1.4
             h.put("Terracotta_roof", "terracotta", rod("imbrex", (sd*.1, top+2.95, z), (sd*7.4, top+.47, z), .11, TL[1]))
@@ -731,7 +753,7 @@ def synagogue():
     for k in range(3): h.put("Stone_step", "stone", bx("step", -3.8+k*.3, 3.8-k*.3, 0, .8-.26*k, 6.9, 7.9+k*.5, C3))
     for dx in (-1.3, 0, 1.3): arch(h, [(G["g"], C2)], dx, 7.0, 0, 6.0, .95, 2.7+(dx == 0)*.7, rc=ST, b=.2, n=6, deep=1.0)
     h.put("Stone", "stone", quad("gable", [(-3.3, 10.2), (3.3, 10.2), (0, 12.1)], 6.2, 7.0, C2))
-    h.put("Stone_trim", "stone", *[quad("raking", [(s*3.65, 10.1), (0, 12.2), (0, 12.55), (s*3.65, 10.45)], 6.0, 7.3, C3) for s in (1, -1)], bx("base_cornice", -3.55, 3.55, 9.95, 10.3, 5.4, 7.25, C3))
+    h.put("Stone_trim", "stone", *[slab("raking", (s*3.65, 10.1), (0, 12.2), .32, 6.0, 7.3+.004*s, C3) for s in (1, -1)], bx("base_cornice", -3.55, 3.55, 9.95, 10.3, 5.4, 7.25, C3))
     # star of David and the two tablets
     for a in (0, 180):
         pts = [(0+.62*sn(a+i*120), 10.95+.62*cs(a+i*120), 7.05) for i in range(3)]
@@ -740,7 +762,7 @@ def synagogue():
     for x in (-.33, .33):
         h.put("Stone_trim", "stone", bx("tablet", x-.31, x+.31, 12.6, 13.45, 6.6, 6.9, C2), cyl("top", [x, 13.45, 6.75], .31, .3, C2, axis="z"))
     for s in (1, -1):
-        h.put("Lead_roof", "lead", quad("slope", [(s*3.3, 10.3), (0, 12.2), (0, 12.45), (s*3.55, 10.45)], 1.8, 6.25, LD))
+        h.put("Lead_roof", "lead", slab("slope", (s*3.5, 10.2), (0, 12.2), .24, 1.8, 6.25+.004*s, LD))
     h.put("Lead_roof", "lead", bx("flat", -7.9, 7.9, 9.15, 9.45, -6.8, 6.3, LD2))
     Z = -.5
     h.put("Stone", "stone", bx("podium", -4.6, 4.6, 9.2, 10.9, Z-4.6, Z+4.6, C))
@@ -796,7 +818,7 @@ def monastery():
             wall["children"].append(grp("hole", [bx("low", u-w/2, u+w/2, .9, 2.9-w/2, -.6, .6, C2), cyl("top", [u, 2.9-w/2, 0], w/2, 1.2, C2, axis="z")], mode="sub"))
             h.put("Stone_trim", "stone", turned("capital", [bx("cap", u-step/2-.3, u-step/2+.3, 2.9-w/2-.25, 2.9-w/2+.02, -.4, .4, C3)], cx, 0, cz, ry))
         h.put("Stone", "stone", turned("walk", [wall], cx, 0, cz, ry))
-        h.put("Terracotta_roof", "terracotta", turned("lean", [quad("slope", [(0, 3.2), (.75, 3.2), (-back, 4.5), (-back-.1, 4.2)], -L/2-.1, L/2+.1, TL[0], rotate=[0, -90, 0])], cx, 0, cz, ry))
+        h.put("Terracotta_roof", "terracotta", turned("lean", [grp("s", [slab("slope", (.8, 3.15), (-back, 4.45), .2, -L/2-.1, L/2+.1, TL[0])], rotate=[0, -90, 0])], cx, 0, cz, ry))
     h.put("Stone_base", "stone", bx("court", -9, 9, 0, .12, -7.2, 9.4, "#b9ad97"))
     h.put("Grass", "grass", *[bx("lawn", x-2.3, x+2.3, .08, .24, z-2.1, z+2.1, "#76914f", round=.1) for x in (-2.9, 2.9) for z in (-1.5, 3.7)])
     h.put("Stone_trim", "stone", ring("well", 0, 1.0, 1.0, .7, C3, at=[0, 0, 1.1]))
@@ -895,10 +917,10 @@ def army_base_tent():
     hw, hl, e, rg = 2.5, 4.0, 1.6, 3.3
     T = "Canvas"
     for s in (1, -1):
-        h.put(T, "canvas", quad("roof_low", [(s*(hw+.12), e-.02), (s*hw*.52, 2.3), (s*hw*.52, 2.41), (s*(hw+.14), e+.09)], -hl-.12, hl+.12, C),
-              quad("roof_high", [(s*hw*.53, 2.29), (0, rg-.1), (0, rg+.04), (s*hw*.53, 2.4)], -hl-.12, hl+.12, C),
-              quad("wall", [(s*(hw+.14), .02), (s*(hw+.06), e+.05), (s*(hw-.05), e+.05), (s*(hw+.03), .02)], -hl, hl, C2),
-              quad("flap_edge", [(s*(hw+.19), e-.22), (s*(hw+.18), e+.06), (s*(hw+.08), e+.06), (s*(hw+.09), e-.22)], -hl-.1, hl+.1, C3))
+        h.put(T, "canvas", slab("roof_low", (s*(hw+.13), e-.02), (s*hw*.52, 2.3), .1, -hl-.12, hl+.12, C),
+              slab("roof_high", (s*hw*.54, 2.288), (0, rg-.06), .1, -hl-.125, hl+.125, C),
+              slab("wall", (s*(hw+.1), .02), (s*hw, e+.05), .1, -hl, hl, C2),
+              slab("flap_edge", (s*(hw+.14), e-.22), (s*(hw+.13), e+.06), .08, -hl-.1, hl+.1, C3))
         for z in (-2.7, -1.35, 0, 1.35, 2.7):
             h.put(T, "canvas", rod("fold", (s*(hw+.1), .05, z), (s*(hw+.08), e-.1, z+.1*s), .055, C, round_=1))
         for z in (-hl, -1.33, 1.33, hl):
@@ -918,7 +940,7 @@ def army_base_tent():
         h.put(T, "canvas", quad("flap", [(s*.9, .03), (s*1.55, .15), (s*.14, 2.4), (s*.02, 2.55)], hl+.0, hl+.13, C3),
               rod("roll", (s*.95, .06, hl+.1), (s*.05, 2.5, hl+.1), .075, C, round_=1))
         h.put("Rope", "rope", rod("tie", (s*1.0, .95, hl+.15), (s*1.55, 1.0, hl+.05), .055, RP))
-    for z in (-hl+.2, 0, hl-.2): h.put("Wood", "lumber", rod("pole", (0, 0, z), (0, rg+.22, z), .07, WD))
+    for z in (-hl+.2, 0, hl-.6): h.put("Wood", "lumber", rod("pole", (0, 0, z), (0, rg+.22, z), .07, WD))
     for x in (-hw, hw):
         for z in (-hl+.05, -1.33, 1.33, hl-.05): h.put("Wood", "lumber", rod("side_pole", (x*.98, 0, z), (x*.98, e, z), .055, WD))
     for s in (1, -1):
@@ -927,8 +949,12 @@ def army_base_tent():
             h.put("Rope", "rope", rod("guy", a, b, .055, RP))
             h.put("Wood_peg", "lumber", rod("peg", (b[0]-s*.08, .34, b[2]), (b[0]+s*.14, 0, b[2]), .065, WD))
     for z, d in ((hl, 1), (-hl, -1)):
-        h.put("Rope", "rope", rod("main_guy", (0, rg+.18, z-d*.2), (0, .18, z+d*1.5), .055, RP))
-        h.put("Wood_peg", "lumber", rod("peg", (0, .34, z+d*1.42), (0, 0, z+d*1.64), .07, WD))
+        for x in (-2.1, 2.1):
+            h.put("Rope", "rope", rod("main_guy", (0, rg+.18, z-d*.2), (x, .18, z+d*1.6), .045, RP))
+            h.put("Wood_peg", "lumber", rod("peg", (x, .34, z+d*1.52), (x, 0, z+d*1.74), .065, WD))
+    DK = "#2b2c20"
+    h.put("Canvas_floor", "canvas", bx("groundsheet", -hw+.05, hw-.05, 0, .06, -hl+.05, hl-.08, DK),
+          quad("lining", [(-hw+.1, 0), (hw-.1, 0), (0, rg-.2)], -hl+.03, -hl+.1, DK))
     about, layers, tags = h.done("Army tent 8 m long: olive canvas on poles, open front with tied back flaps, side walls, guy ropes and pegs")
     for l in layers: l["_tag"].pop("hollow", None)
     return about, layers, tags

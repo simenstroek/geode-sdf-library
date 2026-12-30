@@ -24,15 +24,12 @@ class Top:
     def __init__(s, C, S=6.6, hw=1.85, ww=1.72, cw=1.95, d=.80, slv="long", r=(.55, .36), end=.9, out=3.05, wall_=.11):
         s.C, s.S, s.d, s.t, s.cw = C, S, d, wall_, cw
         rows = [(-.7, hw, d, .02), ((S-1.6)*.5, ww, d*.96, .02), (S-1.7, cw, d*1.06, .02), (S-.75, cw-.14, d*.90, -.04)]
-        s.torso = [*ovals("body", rows, C, .45), spl("shoulder", [(.35, S+.02, -.10, .40), (1.05, S-.16, -.09, .42), (1.66, S-.45, -.07, .45)], C, .30, **m_)]
-        s.TU, s.sleeves = {}, []
+        s.torso = [*ovals("body", rows, C, .45), spl("shoulder", [(.35, S+.02, -.10, .40), (1.05, S-.16, -.09, .42), (1.66, S-.45, -.07, .45)], C, .30, **m_), ball("chest", [cw*.47, S-1.75, d*.60], [cw*.77, 1.8, d*.98], C, blend=.35, **m_), ball("blade", [cw*.46, S-1.55, -d*.60], [cw*.77, 1.9, d*1.03], C, blend=.35, **m_)]
+        s.roll, s.TU, s.sleeves = [], {}, []
         if slv:
             for q, sg in (("L", 1), ("R", -1)):
-                if slv == "short":
-                    p = [(1.55, S-.70, -.04, .56), (2.10, S-1.20, -.02, .60), (2.55, S-1.75, .0, .57), (2.90, end, .03, .55)]
-                else:
-                    a, b, h = S-.70, end, out
-                    p = [(1.60, a, -.05, r[0]*.98), (2.14, a-(a-b)*.17, -.04, r[0]), (2.14+(h-2.14)*.55, a-(a-b)*.58, .0, (r[0]+r[1])/2), (h, b, .10, r[1])]
+                a, b, h, r0, r1 = (S-.70, end, 2.90, .60, .52) if slv == "short" else (S-.65, end, out, r[0]*1.02, r[1])
+                p = [(1.55+(h-1.55)*t, a+(b-a)*t, -.05+.35*t, r0+(r1-r0)*t) for t in (0, .2, .6, 1)]
                 s.TU[q] = Tube([(sg*x, y, z, rr) for x, y, z, rr in p]); s.sleeves.append(s.TU[q].shape("sleeve"+q, C, .10))
         s.base = [*s.torso, *s.sleeves]
         s.F = Cloth(s.base); s.fr, s.bk = Cloth.fr, Cloth.bk
@@ -41,14 +38,17 @@ class Top:
         """A groove (sewn seam) along the surface."""
         return s.F.line(n, v or s.fr, pts, w, c or shade(s.C, .66), lift, .015, m, mode="sub", **k)
 
+    def vline(s, n, x, y0, y1, c=None, back=False, tilt=0, w=.035):
+        """An upright seam, a thin box that only reaches one side."""
+        return box(n, [x, (y0+y1)/2, -2 if back else 2], [w, y1-y0, 4], c or shade(s.C, .66), rotate=[0, 0, tilt], mode="seam", blend=.017)
+
+    def hline(s, n, x, y, l, c=None, back=False, tilt=0, w=.035):
+        return box(n, [x, y, -2 if back else 2], [l, w, 4], c or shade(s.C, .66), rotate=[0, 0, tilt], mode="seam", blend=.017)
+
     def seams(s, c=None):
         """Armholes, so that the sleeves read as sleeves."""
-        S, out = s.S, []
-        if not s.sleeves: return out
-        for sg in (1, -1):
-            for v, n in ((s.fr, "f"),):
-                out.append(s.line(f"arm{n}{sg}", [(sg*1.35, S-.15), (sg*1.66, S-.9), (sg*(s.cw-.22), S-2.05)], c, .055, v))
-        return out
+        if not s.sleeves: return []
+        return [S("cylinder", f"armhole{sg}", [sg*(s.cw+2.65), s.S-1.45, 0], [2*2.86, 8, 2*2.0], c or shade(s.C, .66), axis="z", mode="seam", blend=.018) for sg in (1, -1)]
 
     def folds(s, rows):
         """Soft raised folds: (view 'f' or 'b', points, width)."""
@@ -56,8 +56,7 @@ class Top:
 
     def soft(s):
         S = s.S
-        return s.folds([("f", [(-1.6, S-2.1), (-1.0, S-2.9), (-.55, S-3.7)], .15), ("f", [(1.55, 1.9), (.95, 1.5), (.35, 1.45)], .15),
-                        ("b", [(1.5, S-2.0), (1.0, S-3.0), (.8, S-4.0)], .16), ("b", [(-1.5, 1.7), (-.7, 1.35), (.1, 1.55)], .16)])
+        return s.folds([("f", [(-1.6, S-2.1), (-1.0, S-2.9), (-.55, S-3.7)], .15), ("b", [(1.5, S-2.0), (1.0, S-3.0), (.8, S-4.0)], .16), ("b", [(-1.5, 1.7), (-.7, 1.35), (.1, 1.55)], .16)])
 
     def band(s, n, y0, y1, c, rise=.045, on=None, x=9, edge=.02, cuts=()):
         return over_(n, on or s.torso, [box("b", [0, (y0+y1)/2, 4.5 if x < 1 else 0], [x*2, y1-y0, 9], c)], rise, c, edge, cuts)
@@ -80,10 +79,9 @@ class Top:
     def ends(s, c):
         return [rod("open"+q, T_.at(1)[:3]-T_.dir(1)*.12, T_.at(1)[:3]+T_.dir(1)*1.4, 1.1, c, mode="sub", blend=.02) for q, T_ in s.TU.items()]
 
-    def outline(s, n, x, y0, y1, w, c=None, v=None):
-        """A sewn on pocket as a groove round it."""
-        a, b = x-w/2, x+w/2
-        return [s.line(n+"s", [(a, y1), (a, (y0+y1)/2), (a, y0)], c, .045, v), s.line(n+"b", [(a, y0), (x, y0-.05), (b, y0)], c, .045, v), s.line(n+"t", [(b, y0), (b, (y0+y1)/2), (b, y1)], c, .045, v)]
+    def outline(s, n, x, y0, y1, w, c=None):
+        """A sewn on pocket as a seam round it."""
+        return [s.vline(n+"l", x-w/2, y0, y1, c), s.vline(n+"r", x+w/2, y0, y1, c), s.hline(n+"b", x, y0, w, c)]
 
     def strap(s, n, pts, w, c, v=None):
         """A strap lying on the cloth."""
@@ -102,9 +100,9 @@ class Top:
     def done(s, extra=(), cloth=(), collar=(), neck=None, vee=(), inside=None, hem=(), hollow_neck=True):
         """The garment: cloth with its additions, hollowed and cut; the collar is cut by the same hole."""
         CI = inside or shade(s.C, .72)
-        hollow = wall(s.base, s.t, CI)
+        hollow = wall(getattr(s, "core", s.base), s.t, CI)
         cuts = [neck(CI)] if neck else []
-        return [grp("body", [grp("cloth", [*s.base, *cloth], blend=.03), *extra, *collar, hollow, *s.ends(CI), *vee, *cuts, *hem, cutbox("hem_cut", s.C, 0, blend=.03)], blend=.02)]
+        return [grp("body", [grp("cloth", [*s.base, *cloth], blend=.03), *extra, *collar, hollow, *s.ends(CI), *vee, *cuts, *hem, cutbox("hem_cut", s.C, 0, blend=.03)], blend=.02), *s.roll]
 
 
 def vee_cut(T, y0, w, c=None, name="vee"):
@@ -120,6 +118,7 @@ def point_collar(T, c, w=.62, front=None, drop=.75, reach=1.22, rise=.075):
     leaf = [(.07, f+.02), (.80, f-drop), (reach-.05, f+.50), (.98, S+.75), (.40, S+.75)]
     shapes = [T.patch("leaves", [poly("r", leaf, .02, 4, c), poly("l", [(-x, y) for x, y in reversed(leaf)], .02, 4, c),
                                  poly("b", [(-1.0, S-.25), (1.0, S-.25), (1.0, S+.8), (-1.0, S+.8)], -4, -.02, c)], c, rise)]
+    T.roll = [spl("stand", [(x, y, z, .12) for x, y, z in [*rim, rim[0]]], c, .02)]
     return shapes, neck
 
 
@@ -167,8 +166,8 @@ def shirt():
     # dress shirt 72 cm long: collar with points, buttoned placket, cuffs, curved tail
     C = "#eef4fa"; T = Top(C, end=.95, hw=1.78, ww=1.66)
     col, neck = point_collar(T, shade(C, 1.06))
-    tail = [S("cylinder", f"tail{sg}", [sg*2.0, -.2, 0], [2.3, 9, 1.3], C, axis="z", mode="sub", blend=.03) for sg in (1, -1)]
-    seams = [*T.seams(), *[T.line(f"plk{sg}", [(sg*.19, T.S-1.0), (sg*.19, 3.0), (sg*.19, .1)], w=.05) for sg in (1, -1)], *T.outline("pocket", 1.0, 3.55, 4.75, .95)]
+    tail = [box(f"tail{sg}", [sg*1.8, -.05, 0], [2.2, 1.0, 5], C, rotate=[0, 0, sg*24], mode="sub", blend=.05) for sg in (1, -1)]
+    seams = [*T.seams(), *[T.vline(f"plk{sg}", sg*.19, 0, T.S-.9) for sg in (1, -1)], *T.outline("pocket", 1.0, 3.55, 4.75, .95)]
     body = T.done(seams, T.soft(), col, neck, hem=tail)
     bt = [T.button(f"b{i}", 0, y, "#8fa2b8", .11, .055) for i, y in enumerate((5.15, 4.2, 3.25, 2.3, 1.35, .45))]
     return "Dress shirt 72 cm: turned collar with points, buttoned placket, breast pocket, long sleeves with cuffs, curved tail", layers("Cotton", "cotton", [*body, grp("cuffs", [*T.cuffs(shade(C, 1.05), .6), *T.ends(shade(C, .72))])], [metal("Plastic_buttons", "plastic", bt)]), WARM
@@ -180,7 +179,7 @@ def long_sleeve_shirt():
     C = "#3f8a6b"; T = Top(C, end=.75, r=(.55, .33))
     rim, neck = T.neck(.80, T.S-.55)
     col = [spl("roll", [(*p, .14) for p in [*rim, rim[0]]], shade(C, .78), .02)]
-    body = T.done([*T.seams(), T.line("hemline", [(-1.6, .3), (0, .3), (1.6, .3)]), T.line("hemline_b", [(-1.6, .3), (0, .3), (1.6, .3)], v=T.bk)], T.soft(), col, neck)
+    body = T.done([*T.seams(), T.hline("hemline", 0, .3, 3.6), T.hline("hemline_b", 0, .3, 3.6, back=True)], T.soft(), col, neck)
     return "Long sleeved T-shirt 72 cm: ribbed crew neck, ribbed cuffs, plain body", layers("Cotton", "cotton", [*body, grp("cuffs", [*T.cuffs(shade(C, .78), .45), *T.ends(shade(C, .65))])]), WARM
 
 
@@ -189,8 +188,8 @@ def polo_shirt():
     # polo 72 cm: soft flat collar, two button placket, short banded sleeves
     C = "#3d6db5"; T = Top(C, slv="short", end=3.9)
     col, neck = point_collar(T, shade(C, .80), w=.64, drop=.55, reach=1.20, rise=.08)
-    seams = [*T.seams(), *[T.line(f"plk{sg}", [(sg*.22, T.S-.9), (sg*.22, T.S-1.5), (sg*.22, T.S-2.0)], w=.04) for sg in (1, -1)]]
-    body = T.done([*seams, T.line("plk_end", [(-.22, T.S-2.0), (0, T.S-2.02), (.22, T.S-2.0)], w=.05)], T.soft(), col, neck)
+    seams = [*T.seams(), *[T.vline(f"plk{sg}", sg*.22, T.S-2.0, T.S-.9) for sg in (1, -1)]]
+    body = T.done([*seams, T.hline("plk_end", 0, T.S-2.0, .48)], T.soft(), col, neck)
     bt = [T.button(f"b{i}", 0, y, "#eee9dc", .11, .055) for i, y in enumerate((T.S-.95, T.S-1.6))]
     return "Polo shirt 72 cm: flat knitted collar, short two-button placket, short sleeves with ribbed bands", layers("Cotton", "cotton", [*body, grp("cuffs", [*T.cuffs(shade(C, .80), .34), *T.ends(shade(C, .65))])], [metal("Plastic_buttons", "plastic", bt)]), WARM
 
@@ -226,8 +225,8 @@ def hawaiian_shirt():
         dab(f"h{i}", x, y, b, .24, .24, LF, .02)
     for i, (x, y, a, b) in enumerate(((-.55, 3.55, 55, 0), (.65, 4.1, -50, 0), (1.25, 1.85, 60, 0), (-1.3, 2.4, -55, 0), (-.15, .6, 70, 0), (-.9, 4.4, -60, 1), (.8, 1.8, 45, 1))):
         dab(f"leaf{i}", x, y, b, .28, .8, "#a6d37c", -.01, a)
-    pl = T.line("front", [(.16, T.S-1.85), (.16, 2.0), (.16, .1)])
-    body = T.done([*prints, pl, *T.seams()], T.soft()[1:3], col, neck, vee=[vee_cut(T, T.S-1.75, .62)])
+    pl = T.vline("front", .16, 0, T.S-1.8)
+    body = T.done([*prints, pl, *T.seams()], T.soft()[1:], col, neck, vee=[vee_cut(T, T.S-1.75, .62)])
     bt = [T.button(f"b{i}", 0, y, "#f3e9d2", .12, .05) for i, y in enumerate((4.3, 3.1, 1.9, .75))]
     return "Hawaiian shirt 72 cm: open camp collar, short wide sleeves, buttons, big flowers and leaves", layers("Cotton", "cotton", [*body, grp("cuffs", [*T.cuffs(shade(C, 1.12), .22, .03), *T.ends(shade(C, .7))])], [metal("Plastic_buttons", "plastic", bt)]), WARM
 
@@ -240,8 +239,8 @@ def flannel_shirt():
     bands = [box("h", [0, 3.0, 0], [9, .46, 9], D, repeat=lin(1, 5, 1, 0, 1.15, 0)), box("v", [0, 3.6, 0], [.46, 9, 9], D, repeat=lin(4, 1, 1, 1.15, 0, 0))]
     stripes = [over_("check", T.base, bands, .022, D, .006)]
     pk = [T.strap(f"flap{sg}", [(sg*.55, 4.75), (sg*.98, 4.72), (sg*1.42, 4.75)], .16, shade(D, 1.3)) for sg in (1, -1)]
-    pl = T.line("front", [(.18, T.S-1.0), (.18, 3.0), (.18, .1)], D, .06)
-    tail = [S("cylinder", f"tail{sg}", [sg*2.0, -.25, 0], [2.3, 9, 1.2], C, axis="z", mode="sub", blend=.03) for sg in (1, -1)]
+    pl = T.vline("front", .18, 0, T.S-.9, D)
+    tail = [box(f"tail{sg}", [sg*1.8, -.05, 0], [2.2, 1.0, 5], C, rotate=[0, 0, sg*24], mode="sub", blend=.05) for sg in (1, -1)]
     body = T.done([*stripes, pl, *pk, *T.seams(D)], T.soft(), col, neck, hem=tail)
     bt = [T.button(f"b{i}", 0, y, "#efe6d0", .11, .065) for i, y in enumerate((5.15, 4.2, 3.25, 2.3, 1.35, .45))]
     bt += [T.button(f"p{sg}", sg*.98, 4.66, "#efe6d0", .10, .09) for sg in (1, -1)]
@@ -284,7 +283,7 @@ def coat():
     col = lapels(T, shade(C, 1.13), y0, w=1.35, rise=.10, top_w=1.12)
     pk = [pair(T, "flaps", 1.22, 3.75, 1.20, .42, shade(C, 1.10), .09)]
     welt = flap(T, "welt", 1.05, 7.45, .85, shade(C, 1.12), .06, tilt=8, h=.2)
-    front = [T.line("front", [(-.22, y0), (-.22, 3.0), (-.22, .1)], w=.07), T.line("vent", [(0, 2.6), (0, 1.3), (0, .1)], v=T.bk, w=.07), T.line("back", [(0, 8.9), (0, 6.0), (0, 2.8)], v=T.bk)]
+    front = [T.vline("front", -.22, 0, y0, w=.05), T.vline("vent", .03, 0, 2.6, back=True, w=.07), T.vline("back", 0, 2.6, 8.9, back=True)]
     soft = T.folds([("f", [(-1.2, 2.9), (-1.35, 1.7), (-1.55, .4)], .17), ("f", [(1.1, 2.9), (1.25, 1.7), (1.4, .4)], .17)])
     body = T.done([*pk, welt, *front, *T.seams()], soft, col, T.neck(.68, 9.2)[1], vee=[vee_cut(T, y0, .68, "#5c432b")], inside="#5c432b")
     bt = [T.button(f"b{i}", .05, y, "#3a2a1c", .17, .05) for i, y in enumerate((5.9, 4.75, 3.6))]
@@ -302,7 +301,7 @@ def trench_coat():
     C = "#c59c5e"; T = Top(C, S=9.9, hw=2.55, ww=1.55, cw=2.02, d=.88, r=(.60, .42), end=3.9, out=3.15, wall_=.15)
     y0 = 7.0
     col = lapels(T, shade(C, 1.08), y0, w=1.65, rise=.11, top_w=1.35)
-    storm = [T.line("storm", [(-1.85, 7.9), (-1.2, 7.45), (-.55, 8.1)], w=.07), T.line("cape", [(-1.8, 8.0), (0, 7.5), (1.8, 8.0)], w=.07, v=T.bk)]
+    storm = [T.hline("storm", -1.2, 7.7, 1.4, tilt=12), T.hline("cape", 0, 7.6, 3.4, back=True)]
     belt = T.band("belt", 4.55, 5.15, shade(C, .80), .13)
     ep = [T.strap(f"epaulette{sg}", [(sg*.9, 9.95), (sg*1.35, 9.75), (sg*1.75, 9.5)], .24, shade(C, .78)) for sg in (1, -1)]
     pk = [T.line(f"pocket{sg}", [(sg*1.15, 3.7), (sg*1.45, 3.1), (sg*1.7, 2.55)], w=.14) for sg in (1, -1)]
@@ -322,10 +321,12 @@ def fur_coat():
     C, L_, D = "#a5784f", "#cfa97e", "#6e4a30"; T = Top(C, S=8.0, hw=2.35, ww=2.15, cw=2.25, d=1.10, r=(.82, .68), end=2.6, out=3.35, wall_=.18)
     y0 = 4.6
     tuft = lambda n, x, y, z, d, c: ball(n, [x, y, z], [d*1.15, d*1.3, d*.8], c, blend=.22)
-    collar = [tuft(f"col{sg}{i}", sg*x, y, float(T.F.at(T.fr, [(sg*x, y)])[0][0, 2])+.02, d, L_) for sg in (1, -1) for i, (x, y, d) in enumerate(((.25, 5.0, .5), (.55, 5.7, .75), (.85, 6.5, .95), (1.05, 7.35, 1.0), (.85, 8.1, .9)))]
-    collar += [tuft(f"nape{i}", x, 8.35, -.7, .95, L_) for i, x in enumerate((-.55, 0, .55))]
-    hem = [tuft(f"hem{i}", 2.02*sn(a), .42, .98*cs(a), .80, shade(C, 1.15)) for i, a in enumerate(range(0, 360, 30))]
-    cuffs = [grp("cuff"+q, [tuft(f"c{i}", float(e[0])+.55*sn(a), float(e[1])+.15, float(e[2])+.55*cs(a), .66, L_) for i, a in enumerate(range(0, 360, 60))]) for q, e in ((q, t.at(.95)[:3]) for q, t in T.TU.items())]
+    z = lambda x, y: float(T.F.at(T.fr, [(x, y)])[0][0, 2])
+    collar = [spl(f"shawl{sg}", [(sg*x, y, z(sg*x, y)+dz, r) for x, y, dz, r in ((.12, y0, .0, .18), (.55, 5.7, .06, .40), (1.0, 6.9, .08, .62), (.95, 7.8, -.05, .55))]+[(sg*.45, 8.3, -.60, .50)], L_, .1) for sg in (1, -1)]
+    collar.append(spl("shawl_back", [(.5, 8.3, -.60, .50), (0, 8.4, -.80, .52), (-.5, 8.3, -.60, .50)], L_, .1))
+    collar += [tuft(f"col{sg}{i}", sg*x, y, z(sg*x, y)+.15, d, L_) for sg in (1, -1) for i, (x, y, d) in enumerate(((.8, 6.3, .55), (1.25, 7.2, .65)))]
+    hem = [spl("hem_roll", [(2.08*sn(a), .40, 1.02*cs(a), .36) for a in range(0, 361, 45)], shade(C, 1.18), .1)]
+    cuffs = [t.ring("cuff"+q, .93, .30, L_, 0, 359, lift=-.06, m=7, blend=.1) for q, t in T.TU.items()]
     front = [T.line("front", [(0, y0), (0, 2.4), (0, .5)], D, .14)]
     body = T.done(front, [], vee=[vee_cut(T, y0, .7, D)], neck=T.neck(.68, 7.6)[1], inside=D)
     return "Fur coat 85 cm: thick soft body, big tufted collar, tufted cuffs and hem", layers("Fur", "fur", [*body, grp("tufts", [grp("collar_fur", collar), grp("hem_fur", hem), *cuffs])]), WARM
@@ -334,18 +335,17 @@ def fur_coat():
 @piece("leather_jacket")
 def leather_jacket():
     # biker jacket 64 cm: wide lapels, slanting zip, zip pockets, epaulettes, belted hem
-    C, ST = "#34302f", "#cfd3d8"; T = Top(C, S=6.2, hw=1.80, ww=1.70, cw=2.02, d=.86, r=(.62, .38), end=.55, out=3.05, wall_=.12)
+    C, ST = "#534a48", "#cfd3d8"; T = Top(C, S=6.2, hw=1.80, ww=1.70, cw=2.02, d=.86, r=(.62, .38), end=.55, out=3.05, wall_=.12)
     y0 = 3.0
     col = lapels(T, shade(C, 1.45), y0, w=1.62, rise=.11, top_w=1.35)
     belt = T.band("belt", .05, .75, shade(C, 1.3), .08)
     ep = [T.strap(f"epaulette{sg}", [(sg*.95, 6.45), (sg*1.3, 6.3), (sg*1.65, 6.08)], .2, shade(C, 1.6)) for sg in (1, -1)]
     fl = T.strap("coin_flap", [(.6, 2.15), (1.0, 2.15), (1.4, 2.15)], .15, shade(C, 1.5))
     z = [zipper(T, [(.05, y0+.1), (-.22, 2.0), (-.40, 1.0), (-.45, .15)], ST, .085, n="main"),
-         zipper(T, [(.55, 3.2), (1.1, 3.65), (1.65, 4.1)], ST, .07, n="chest"), zipper(T, [(-1.0, 2.6), (-1.18, 1.95), (-1.35, 1.3)], ST, .07, n="sideL"), zipper(T, [(1.25, 1.55), (1.4, 1.2), (1.55, .95)], ST, .07, n="sideR")]
+         zipper(T, [(-1.0, 2.6), (-1.18, 1.95), (-1.35, 1.3)], ST, .07, n="sideL"), zipper(T, [(1.25, 1.55), (1.4, 1.2), (1.55, .95)], ST, .07, n="sideR")]
     zb = [T.button(f"snap{i}", x, y, ST, .11, .13) for i, (x, y) in enumerate(((-.95, 4.75), (.95, 4.75), (1.0, 1.9)))]
     zz = float(T.F.at(T.fr, [(-.45, .4)])[0][0, 2])+.10
     zb.append(grp("buckle", [box("frame", [-.45, .40, zz], [.62, .55, .18], ST, round=.3), box("hole", [-.45, .40, zz], [.36, .30, .6], ST, mode="sub")]))
-    zb.append(box("pull", [.62, 3.02, float(T.F.at(T.fr, [(.55, 3.15)])[0][0, 2])+.05], [.16, .42, .10], ST, rotate=[0, 0, 40], round=.3))
     creases = T.folds([("f", [(-1.6, 3.9), (-1.1, 3.5), (-.6, 3.55)], .13)])
     body = T.done([belt, *ep, fl, *T.seams(shade(C, 2.0))], creases, col, T.neck(.68)[1], vee=[vee_cut(T, y0+.3, .62, "#201c1b")], inside="#201c1b")
     return "Black leather biker jacket 64 cm: wide notched lapels with snaps, slanting zip, zipped pockets, epaulettes, belted hem", layers("Leather", "leather", [*body, grp("cuffs", [*T.cuffs(shade(C, 1.3), .5), *T.ends("#201c1b")])], [metal("Steel_zip", "steel", [*z, *zb])]), WARM
@@ -359,10 +359,9 @@ def denim_jacket():
     belt = T.band("waistband", .0, .68, shade(C, 1.14), .07)
     pk = [T.patch("flaps", [s_ for sg in (1, -1) for s_ in (box(f"f{sg}", [sg*1.08, 4.05, 1.5], [1.05, .34, 3], shade(C, 1.18)), poly(f"p{sg}", [(sg*1.08-.52, 3.9), (sg*1.08, 3.6), (sg*1.08+.52, 3.9)], .02, 3, shade(C, 1.18)))], shade(C, 1.18), .09)]
     st = []
-    g = lambda n, p, v=None: T.F.line(n, v or T.fr, p, .065, TH, .048, .006, 2)
     for sg in (1, -1):
-        st += [g(f"plk{sg}", [(sg*.20, 5.1), (sg*.20, 3.0), (sg*.20, .75)]), g(f"yoke{sg}", [(sg*.24, 4.45), (sg*1.0, 4.45), (sg*1.75, 4.5)]), g(f"v_out{sg}", [(sg*1.58, 3.75), (sg*1.42, 2.3), (sg*1.30, .75)]), g(f"v_in{sg}", [(sg*.60, 3.55), (sg*.72, 2.3), (sg*.82, .75)]),
-               g(f"yoke_b{sg}", [(0, 4.6), (sg*.9, 4.6), (sg*1.75, 4.65)], T.bk), ]
+        st += [T.hline(f"yoke{sg}", sg*1.0, 4.47, 1.6, TH, w=.05), T.vline(f"v_out{sg}", sg*1.44, .7, 3.75, TH, tilt=-sg*5, w=.05), T.vline(f"v_in{sg}", sg*.71, .7, 3.55, TH, tilt=sg*4, w=.05),
+               T.vline(f"plk{sg}", sg*.20, .7, 5.1, TH, w=.05), T.hline(f"yoke_b{sg}", sg*.9, 4.6, 1.8, TH, True, w=.05)]
     body = T.done([belt, *pk, *st, *T.seams(shade(C, .6))], [], col, neck)
     bt = [T.button(f"b{i}", 0, y, "#c99a4a", .14, .075) for i, y in enumerate((4.95, 4.0, 3.05, 2.1, 1.2, .35))]
     bt += [T.button(f"p{sg}", sg*1.08, 3.85, "#c99a4a", .12, .11) for sg in (1, -1)]
@@ -388,13 +387,15 @@ def winter_jacket():
     # quilted parka 80 cm with a fur edged hood: wide quilted bands, big flap pockets, storm placket
     C, F_, ST = "#4c6356", "#c8ab82", "#c6c9cd"; T = Top(C, S=7.4, hw=2.10, ww=2.02, cw=2.20, d=1.05, r=(.78, .56), end=1.6, out=3.2, wall_=.16)
     ys = (1.15, 2.35, 3.55, 4.75, 5.9)
-    quilt = [box(f"q{i}", [0, y, 0], [9, .10, 9], shade(C, .62), mode="seam", blend=.14) for i, y in enumerate(ys)]
+    rows_q = [box(f"q{i}", [0, y, 0], [9, .10, 9], shade(C, .62), mode="seam", blend=.14) for i, y in enumerate(ys)]
+    T.core = T.base
+    T.base = [grp("trunk", [*T.torso, *rows_q])]
     for q, t in T.TU.items():
-        quilt += [grp(f"aq{q}{i}", [box("cut", [float(v) for v in t.at(u)[:3]], [1.9, .08, 2.4], shade(C, .62), rotate=euler(basis_y(t.dir(u))))], mode="seam", blend=.13) for i, u in enumerate((.3, .5, .7, .87))]
+        T.base.append(grp("arm"+q, [t.shape("a", C, .10), *[grp(f"aq{q}{i}", [box("cut", [float(v) for v in t.at(u)[:3]], [1.9, .08, 2.4], shade(C, .62), rotate=euler(basis_y(t.dir(u))))], mode="seam", blend=.13) for i, u in enumerate((.3, .5, .7, .87))]]))
     pl = T.band("placket", .1, T.S-.35, shade(C, .86), .12, x=.26)
     pk = [pair(T, "pockets", 1.22, 1.52, 1.25, 1.85, shade(C, 1.10), .14), pair(T, "flaps", 1.22, 2.55, 1.35, .42, shade(C, 1.22), .20)]
-    body = T.done([*quilt, pl, *pk], [], neck=T.neck(.70)[1])
-    hd = [hood(T.S, C, "#35453c"), hood_edge(T.S, F_, .27)]
+    body = T.done([pl, *pk], [], neck=T.neck(.70)[1])
+    hd = [grp("hood_big", [hood(T.S, C, "#35453c")], at=[0, T.S*(1-1.18), 0], size=1.18), grp("fur_big", [hood_edge(T.S, F_, .30)], at=[0, T.S*(1-1.18), 0], size=1.18)]
     cf = grp("cuffs", [*T.cuffs("#2e3a34", .4, .02), *T.ends("#2e3a34")])
     bt = [T.button(f"s{i}", .02, y, ST, .12, .13) for i, y in enumerate((6.3, 4.9, 3.5, 2.1, .7))] + [T.button(f"p{sg}", sg*1.22, 2.5, ST, .11, .22) for sg in (1, -1)]
     return "Quilted winter jacket 85 cm: hood with fur edge, wide padded bands, two big flap pockets, snap placket, knit cuffs", [layer("Synthetic", "synthetic", U("Jacket", [*body, hd[0], cf]), hollow=True), layer("Fur_hood", "fur", U("Fur", [hd[1]])), metal("Steel_snaps", "steel", bt)], WARM
