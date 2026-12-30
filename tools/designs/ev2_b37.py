@@ -165,12 +165,12 @@ def apple_tree():
     t.trunk([(0, -.05, 0, .32), (0, .25, 0, .22), (.02, .70, 0, .175), (0, 1.15, .01, .175), (0, 1.45, 0, .185)], 6, .10, .55)
     for h, a, o, u, r in ((1.22, 1.55, 1.30, 1.25, .12), (1.22, 4.75, 1.30, 1.20, .12), (1.30, .25, 1.05, 1.55, .11), (1.30, 3.35, 1.05, 1.65, .11), (1.38, 2.3, .75, 2.1, .11), (1.38, 5.6, .7, 2.15, .10), (1.42, 1.0, .15, 2.35, .13)): t.limb(h, a, o, u, r, 0, .08)
     M = (0, 2.45, 0); ends = []
-    for p in sphere(34, (0, 2.65, 0), (1.75, 1.25), -.62):
+    for p in sphere(27, (0, 2.65, 0), (1.75, 1.25), -.62):
         l = t.branch(p, .065, .4, .028); ends.append(l); t.spread("oaktwig", "meadow", l, .68, M, side=1)
     t.grooves(8, .2, 1.15, .025)
     red = []; k = 0
     low = sorted(range(len(ends)), key=lambda i: ends[i][-1][1])
-    for i in [j for j in range(34) if j % 3 != 2]:
+    for i in [j for j in range(27) if j % 4 != 2]:
         e = V(*ends[i][-1][:3]); o = unit(V(e[0], 0, e[2])+V(1e-3, 0, 0)); c = e+o*.035-UP*.092
         red += [ball(f"apple{k}", R(c), [.17, .16, .17], ("#b8241e", "#c93a26")[k % 2]),
                 ball(f"dimple{k}", R(c+UP*.082), [.055, .035, .055], "#7a1c14", mode="sub", blend=.01)]
@@ -195,7 +195,7 @@ def banana_plant():
         arc = lambda u, up=0.: (c/2+(Rr+up)*math.sin((u-.5)*b), cy+(Rr+up)*math.cos((u-.5)*b))
         outline = grp("outline", [ball("oval", [c*.50, 0, 0], [c*1.01, 6, wide], col),
                                   ball("oval2", [c*.66, 0, 0], [c*.70, 6, wide*.93], col, blend=.05)], mode="intersect")
-        kids = [cyl("outer", [c/2, cy, 0], Rr+.028, wide+.2, col, axis="z"), cyl("inner", [c/2, cy, 0], Rr-.028, wide+.4, col, axis="z", mode="sub"),
+        kids = [cyl("outer", [c/2, cy, 0], Rr+.034, wide+.2, col, axis="z"), cyl("inner", [c/2, cy, 0], Rr-.034, wide+.4, col, axis="z", mode="sub"),
                 box("above", [c/2, 2+min(0, sag)-.12, 0], [c+.4, 4, wide+.3], col, mode="intersect"), outline]
         for j, (u, sd) in enumerate(((.36, 1), (.60, -1), (.74, 1))[:3]):
             u += .05*((i % 3)-1); x, y = arc(u)
@@ -203,9 +203,9 @@ def banana_plant():
         rb = spl("midrib", [(*arc(u, .030), 0, r) for u, r in ((0, .040), (.3, .030), (.62, .022), (.96, .012))], rib, .012)
         rb["points"] = [[*arc(u, .022), 0, r] for u, r in ((0, .042), (.3, .033), (.62, .024), (.95, .012))]
         tilt = e0-bend/2
-        leaves.append(grp(f"leaf{i}", [grp("blade", [grp("shell", kids), rb], rotate=[0, 0, tilt])], at=R(start), rotate=[0, az, 0]))
+        leaves.append(grp(f"leaf{i}", [grp("blade", [grp("roll", [grp("turn", [grp("shell", kids), rb], rotate=[0, 0, -bend/2])], rotate=[44*math.cos(math.radians(az))*(1-e0/160), 0, 0])], rotate=[0, 0, e0])], at=R(start), rotate=[0, az, 0]))
         mid = V(0, base, 0)+(d*math.cos(e0r)*.45+UP*math.sin(e0r)*.62)*pet
-        stem.append(spl(f"petiole{i}", [(0, base-.30, 0, .055), (*mid, .040), (*(start+(d*math.cos(e0r)+UP*math.sin(e0r))*.08), .030)], rib if i % 2 else st2, .03))
+        stem.append(spl(f"petiole{i}", [(0, base-.30, 0, .055), (*mid, .040), (*(start+(d*math.cos(e0r)+UP*math.sin(e0r))*.22), .030)], rib if i % 2 else st2, .03))
     for i, q in enumerate(((8, 1.90, 74, 52, 1.55, .56, leaf1, .42), (172, 1.88, 76, 56, 1.62, .62, leaf1, .46),
                            (-22, 1.82, 46, 56, 1.66, .56, leaf2, .42), (203, 1.80, 48, 60, 1.68, .58, leaf1, .46),
                            (14, 1.70, 24, 66, 1.45, .50, leaf1, .40), (164, 1.68, 24, 62, 1.55, .54, leaf2, .44),
@@ -218,7 +218,7 @@ def banana_plant():
             a = math.tau*(j+.5*(tier % 2))/n; d = V(math.sin(a), 0, math.cos(a)); o = V(sx, y, sz)
             fruit.append(spl(f"banana{tier}_{j}", [(*(o+d*.035), .030), (*(o+d*.135-UP*.035), .060), (*(o+d*.185+UP*ln*.32), .057), (*(o+d*.165+UP*ln*.68), .022)], ("#f0cc30", "#e6b824")[(j+tier) % 2], .006))
     bud = [ball("bud", [sx, .80, sz], [.13, .20, .13], "#9a2c34"), ball("bud_tip", [sx, .71, sz], [.07, .12, .07], "#c4582e", blend=.03),
-           *[ball(f"floret{j}", R(V(sx, .90, sz)+V(math.sin(j*1.26), 0, math.cos(j*1.26))*.055), [.06, .07, .06], "#d8a028", blend=.008) for j in range(5)]]
+           *[ball(f"floret{j}", R(V(sx, .90, sz)+V(math.sin(j*1.26), 0, math.cos(j*1.26))*.055), [.085, .08, .085], "#d8a028", blend=.008) for j in range(5)]]
     make("banana_plant", [("Stem", "plant", stem+[ground("#6a5024")], .7), ("Leaf", "leaf", leaves, .55), ("Fruit", "fruit", fruit+bud, .45)], ["banana tree", "bananas", "banana palm"],
          "Banana plant: a layered green-brown false stem, a fan of broad torn leaves with pale midribs, and a hanging bunch of yellow bananas with a red bud.",
          pack=NAT, setting=("garden", "farm"), centre=(0, 0))
@@ -247,11 +247,12 @@ def bonsai_tree():
     def pad(x, y, z, w, ax=0., seed=1):
         "a flat cloud: twigs fanned from the end of a limb, each on its own little fork"
         g = random.Random(seed); o = V(x, y, z)
-        for i in range(5):
-            a = math.tau*i/5+seed; d = V(math.sin(a), 0, math.cos(a)); q = o+d*w*.40+UP*g.uniform(.02, .12)
-            wood.append(T(f"twig{seed}_{i}", [(*o, .040), (*((o+q)/2-UP*.02), .030), (*q, .018)], ba2, .02))
-            pads.append((q, d+UP*.12, w*.105*g.uniform(.9, 1.1)))
-        q = o+UP*w*.20; wood.append(T(f"top{seed}", [(*o, .036), (*q, .018)], ba2, .02)); pads.append((q, V(1, .1, .3), w*.12))
+        for i in range(4):
+            a = math.tau*i/4+seed+g.uniform(-.4, .4); d = V(math.sin(a), 0, math.cos(a)*.75); q = o+d*w*g.uniform(.26, .36)+UP*g.uniform(.06, .26); m = (o+q)/2+UP*g.uniform(-.05, .09)
+            wood.append(T(f"twig{seed}_{i}", [(*o, .044), (*m, .032), (*q, .020)], ba2, .03))
+            sd = V(d[2], 0, -d[0])*(1 if i % 2 else -1); f = m+sd*w*.13+UP*.10; wood.append(T(f"fk{seed}_{i}", [(*m, .028), (*f, .018)], ba, .02))
+            pads.append((q, d+UP*.12, w*.11*g.uniform(.9, 1.1))); pads.append((f, sd+UP*.1, w*.08))
+        q = o+V(w*.05, w*.19, w*.03); wood.append(T(f"top{seed}", [(*o, .045), (*((o+q)/2+V(.05, 0, 0)), .030), (*q, .019)], ba2, .03)); pads.append((q, V(1, .1, .3), w*.12))
     pad(-1.42, 2.36, .06, 1.30, seed=1); pad(1.50, 2.30, .02, 1.30, seed=2); pad(-.92, 3.28, .06, 1.20, seed=3); pad(1.04, 3.30, -.04, 1.15, seed=4)
     pad(.05, 3.05, -.95, 1.0, seed=5); pad(.16, 3.95, 0, 1.45, seed=6)
     body = [box("body", [0, .52, 0], [2.80, .70, 1.85], pot, round=.45), box("upper", [0, .72, 0], [2.90, .40, 1.95], pot, round=.25, blend=.12),
@@ -266,48 +267,48 @@ def bonsai_tree():
 
 def bush():
     t = Tree(31, "#6e5138", "#7d5e42", "#4a3628")
-    t.wood.append(ball("stool", [0, .02, 0], [.34, .20, .34], "#4a3628"))
+    t.wood.append(ball("stool", [0, .02, 0], [.22, .16, .22], "#4a3628"))
     g = random.Random(5); n = 0
     def stem(pts, c): t.wood.append(spl(f"stem{len(t.wood)}", pts, c, .015))
-    for i, p in enumerate(sphere(26, (0, .50, 0), (.52, .36), -.55)):
-        d = unit(V(p[0], 0, p[2])+V(1e-4, 0, 0)); e = V(*p); a = d*.07+UP*.06
-        m1 = a+(e-a)*.34+UP*.07; m2 = a+(e-a)*.70+UP*.05
-        stem([(*(d*.03+UP*.02), .034), (*m1, .024), (*m2, .018), (*e, .013)], t.c[i % 2])
-        side = unit(np.cross(d, UP))*(1 if i % 2 else -1); f = m2+side*.13+d*.06+UP*.05
-        stem([(*m1, .018), (*((m1+f)/2+UP*.02), .014), (*f, .011)], t.c[(i+1) % 2])
-        o = unit(e-V(0, .35, 0)); t.leaf("oaktwig", "meadow", e, o+UP*.45, .27*g.uniform(.9, 1.1)); t.leaf("oaktwig", "meadow", f, unit(f-V(0, .3, 0))+UP*.3, .23)
+    for i, p in enumerate(sphere(15, (0, .52, 0), (.50, .34), -.50)):
+        d = unit(V(p[0], 0, p[2])+V(1e-4, 0, 0)); e = V(*p); a = d*.06+UP*.05; side = unit(np.cross(d, UP))*(1 if i % 2 else -1)
+        m1 = a+(e-a)*.30+UP*.09+side*.06; m2 = a+(e-a)*.66+UP*.02-side*.04
+        stem([(*(d*.03+UP*.02), .040), (*m1, .028), (*m2, .020), (*e, .012)], t.c[i % 2])
+        for k, (o0, sg, ln, up) in enumerate(((m1, 1, .24, .13), (m2, -1, .18, .10), (m1, -1, .15, .20))):
+            f = o0+side*sg*ln*.6+d*ln*.45+UP*up; mid = o0+(f-o0)*.5+side*sg*.04-UP*.01
+            stem([(*o0, .019), (*mid, .014), (*f, .011)], t.c[(i+k) % 2])
+            t.leaf("oaktwig", "meadow", f, unit(f-V(0, .3, 0))+UP*.3, .22*g.uniform(.85, 1.1))
+        t.leaf("oaktwig", "meadow", e, unit(e-V(0, .35, 0))+UP*.45, .28*g.uniform(.9, 1.1))
+    for i in range(6):
+        a = math.tau*i/6+.3; d = V(math.sin(a), 0, math.cos(a)); stem([(*(d*.05+UP*.08), .050), (*(d*.15+UP*.035), .035), (*(d*.26+UP*.0), .016)], t.c[i % 2])
     make("bush", [("Wood", "wood", t.wood+[ground("#4a3628", 4)], .9)], ["shrub", "hedge bush", "plant"], "Round bush: many short forking stems from one stool, filling a low dome.",
          pack=NAT, leafy=leafy_of(t), setting=("garden", "forest"), centre=(0, 0))
 
 def fern():
     """design in decimetres: arching fronds of paired leaflets in a grey pot"""
-    greens = ("#4f9632", "#63ad3a", "#417f2e")
-    pot = [lathe("pot", [0, 1.35, 0], [[.95, -1.35], [1.22, -1.20], [1.52, -.20], [1.50, .55], [1.34, 1.05], [1.42, 1.20], [1.36, 1.35]], "#8f887f"),
+    greens = ("#4f9632", "#66b23c", "#428230")
+    pot = [lathe("pot", [0, 1.35, 0], [[.82, -1.35], [1.06, -1.20], [1.36, -.20], [1.36, .55], [1.26, 1.05], [1.36, 1.20], [1.32, 1.35]], "#8f887f"),
            cyl("hollow", [0, 2.55, 0], 1.20, .9, "#6c665e", mode="sub", round=.1)]
     soil = [cyl("soil", [0, 2.16, 0], 1.26, .24, "#4a3624", round=.3)]
     frond = []; g = random.Random(11)
     def one(i, az, out, up, drop, c):
-        d = V(math.sin(az), 0, math.cos(az)); side = V(math.cos(az), 0, -math.sin(az))
-        P = [V(0, 2.2, 0)+d*.35, d*out*.36+UP*(2.2+up*.86), d*out*.72+UP*(2.2+up), d*out+UP*(2.2+up-drop)]
-        def at(u):
-            v = 1-u; return P[0]*v**3+P[1]*3*v*v*u+P[2]*3*v*u*u+P[3]*u**3
-        kids = [T("rib", [(*at(u), r) for u, r in ((0, .085), (.34, .065), (.68, .045), (1, .022))], "#6f9c38", 0)]
-        m = 11
-        for j in range(m):
-            u = .17+.80*j/(m-1); p = at(u); tg = unit(at(min(1, u+.02))-at(u-.02)); w = .82*math.sin(math.pi*(.16+.80*(1-j/(m-.2))))**.8*min(1, (j+2)/4)
-            nrm = unit(np.cross(side, tg)); nrm = nrm if nrm[1] > 0 else -nrm
-            for sg in (1, -1):
-                v = unit(side*sg+tg*.55-nrm*.18); tip = p+v*w
-                kids.append(F(f"l{j}{'ab'[sg > 0]}", p, tip, .25*min(1, .45+w), .075, c, nrm=nrm, long=1.12))
-        kids.append(F("end", at(.95), at(.95)+unit(at(1)-at(.92))*.38, .15, .07, c, nrm=UP))
-        frond.append(grp(f"frond{i}", kids))
+        "an arched blade (ring) with a pointed outline, sawn into leaflets by one repeated cut on each side"
+        a_, b_ = V(0, 2.2, 0), V(out, 2.2+up-drop, 0); ch = b_-a_; cl = np.linalg.norm(ch); tilt = math.degrees(math.atan2(ch[1], ch[0]))
+        sag = min(cl*.42, up*.80+drop*.20); Rr = (cl*cl/4+sag*sag)/(2*sag); cy = sag-Rr; w = g.uniform(.95, 1.15); n = 11; dx = cl*.92/n
+        outline = grp("outline", [ball("oval", [cl*.53, 0, 0], [cl*1.08, 9, w], c), ball("point", [cl*.34, 0, 0], [cl*1.45, 9, w*1.05], c, mode="intersect")])
+        saw = grp("saw", [grp("cut", [box("v", [0, 0, w*.50], [dx*.36, 6, w*.80], c, rotate=[0, 36, 0])], mirror="z")], at=[cl*.11, 0, 0], mode="sub", repeat=lin(n, 1, 1, dx, 0, 0))
+        shell = grp("shell", [cyl("outer", [cl/2, cy, 0], Rr+.065, w+.3, c, axis="z"), cyl("inner", [cl/2, cy, 0], Rr-.065, w+.6, c, axis="z", mode="sub"),
+                              box("above", [cl/2, 3-.25, 0], [cl+.5, 6, w+.4], c, mode="intersect"), outline, saw])
+        arc = lambda u: (cl/2+(Rr+.05)*math.sin((u-.5)*2*math.asin(min(1, cl/2/Rr))), cy+(Rr+.05)*math.cos((u-.5)*2*math.asin(min(1, cl/2/Rr))), 0)
+        rb = T("rib", [(*arc(u), r) for u, r in ((0, .085), (.36, .062), (.70, .045), (.97, .025))], "#79a83e", .02)
+        frond.append(grp(f"frond{i}", [grp("tilted", [shell, rb], rotate=[0, 0, tilt])], at=R(a_), rotate=[0, math.degrees(az)-90, 0]))
     spec = [(0, 2.6, 2.5, 1.8), (1, 3.3, 1.7, 2.6), (2, 2.9, 2.6, 1.5)]
-    for i in range(9): one(i, math.tau*i/9+.25, g.uniform(3.2, 3.7), g.uniform(1.35, 1.9), g.uniform(2.2, 3.0), greens[i % 3])
-    for i in range(7): one(9+i, math.tau*i/7+.6, g.uniform(2.3, 2.9), g.uniform(2.7, 3.3), g.uniform(1.1, 1.8), greens[(i+1) % 3])
-    for i in range(3): one(16+i, math.tau*i/3+1.1, g.uniform(.8, 1.3), g.uniform(3.4, 3.9), g.uniform(.35, .8), greens[1])
+    for i in range(9): one(i, math.tau*i/9+.25, g.uniform(3.9, 4.4), g.uniform(1.6, 2.2), g.uniform(2.3, 3.1), greens[i % 3])
+    for i in range(7): one(9+i, math.tau*i/7+.6, g.uniform(2.8, 3.4), g.uniform(3.0, 3.7), g.uniform(1.1, 1.8), greens[(i+1) % 3])
+    for i in range(3): one(16+i, math.tau*i/3+1.1, g.uniform(.8, 1.3), g.uniform(3.9, 4.4), g.uniform(.35, .8), greens[1])
     make("fern", [("Plant", "plant", frond, .65), ("Pot", "ceramic", pot, .5), ("Soil", "soil", soil, .95)], ["boston fern", "potted fern", "house plant"],
          "Fern in a grey pot: a fountain of arching fronds with paired leaflets that hang over the rim.",
-         pack=NAT, k=.092, setting=("home", "garden"), centre=(0, 0))
+         pack=NAT, k=.073, setting=("home", "garden"), centre=(0, 0))
 
 
 TYPES = {f.__name__: f for f in (mongoose, orca, puppy, apple_tree, banana_plant, bonsai_tree, bush, fern)}
