@@ -189,10 +189,10 @@ def train_track():
 def armchair():
     TEAL, TEAL2, WOOD = "#6e969a", "#5d8286", "#8a5530"
     cloth = [rbox("base", [0, .285, .02], [.66, .17, .66], TEAL, .045),
-             rbox("seat", [0, .41, .07], [.58, .12, .6], TEAL, .04),
+             rbox("seat", [0, .41, .07], [.6, .12, .6], TEAL, .035),
              grp("seat_piping", [box("p", [0, .372, .07], [1, .008, .9], TEAL2)], mode="seam", blend=.008),
-             grp("arm", [grp("a", [rbox("slab", [0, .41, .02], [.11, .42, .7], TEAL, .045),
-                                   rbox("top", [.008, .6, .025], [.118, .06, .7], TEAL, .028, blend=.045)], at=[.34, 0, 0], rotate=[0, 0, -6])], mirror="x"),
+             grp("arm", [grp("a", [rbox("slab", [0, .39, .01], [.105, .38, .72], TEAL, .045),
+                                   rod("top", [0, .575, .318], [0, .645, -.3], .053, TEAL, round=1, blend=.07)], at=[.342, 0, 0], rotate=[0, 0, -5])], mirror="x"),
              grp("back", [rbox("slab", [0, .25, 0], [.62, .55, .15], TEAL, .068),
                           ball("swell", [0, .27, .045], [.56, .46, .1], TEAL, blend=.05),
                           grp("dimple", [ball("d", [.115, .37, .098], [.075, .075, .04], TEAL2, mode="sub", blend=.012)], mirror="x"),
@@ -343,7 +343,7 @@ def bunk_bed():
                                     ball("fold1", [-.55, top + .012, .08], [.5, .08, .7], LINEN, blend=.07),
                                     ball("fold2", [0, top + .01, -.1], [.3, .07, .6], LINEN, blend=.07),
                                     rbox("turn", [.33, top + .018, 0], [.15, .075, 2 * B - .02], FOLD, .035)]),
-                  pillow(f"pillow{i}", [.7, top + .03, 0], .42, .66, .14, FOLD)]
+                  pillow(f"pillow{i}", [.7, top + .06, .03], .42, .66, .2, FOLD, 7)]
     t = tags("bunk_bed", [], {"Wood": "lumber", "Cloth": "cotton"}, setting=["home", "bedroom"])
     write(FUR / "bunk_bed", "c01", "Wooden bunk bed: four posts, arched spindle ends, side rails and slats, a guard rail round the top bunk, a leaning ladder, two made beds with duvet, turned edge and pillow.",
           t, [L("Wood", wood, .55), L("Cloth", cloth, .95)])
@@ -585,8 +585,9 @@ def office_chair():
     mesh = [grp("mesh", [shell("s", .02, MESH), outline("out", .41, .51, MESH, mode="intersect")])]
     lumbar = grp("lumbar", [shell("s", .022, BK, -.016), rbox("band", [0, .72, -.27], [.43, .075, .3], BK, .025, mode="intersect")])
     support = grp("support", [shell("s", .018, BK, .012),
-                              grp("shape", [rbox("belt", [0, .685, -.25], [.42, .06, .3], BK, .028), ball("wing", [.085, .715, -.25], [.17, .12, .5], BK, mirror="x", blend=.03),
-                                            rbox("stem", [0, .62, -.25], [.055, .12, .3], BK, .025)], mode="intersect")])
+                              grp("shape", [rbox("belt", [0, .7, -.25], [.42, .055, .3], BK, .026),
+                                            rbox("wing", [.075, .72, -.25], [.17, .05, .3], BK, .024, mirror="x", rotate=[0, 0, 22]),
+                                            rbox("stem", [0, .62, -.25], [.055, .17, .3], BK, .025)], mode="intersect")])
     seat += [frame, lumbar, support,
              spl("spine", [[0, .425, -.11], [0, .44, -.25], [0, .53, -.308], [0, .72, -.297]], BK, .026),
              grp("yoke", [rod("y", [0, .52, -.3], [.14, .62, -.292], .018, BK)], mirror="x")]

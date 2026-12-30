@@ -206,7 +206,7 @@ def step_stool():
 
 # ------------------------------------------------------------------ wardrobe
 def wardrobe():
-    OAK, OAK2, OAK3, DK = "#a06c41", "#8f5e37", "#b07b4e", "#5b3a22"
+    OAK, OAK2, OAK3, DK = "#b58055", "#a3714a", "#bd8a5e", "#6b472c"
     W, H, D = 1.04, 1.95, .56
     zf = D / 2 - .02
     case = [rbox("body", [0, (.11 + H - .045) / 2, -.012], [W - .03, H - .155, D - .044], OAK2, .006),
@@ -227,8 +227,8 @@ def wardrobe():
         wood = [rbox("leaf", [cx, cy, zf + .002], [dw, h, .03], OAK, .004),
                 box("panel", [cx, cy, zf + .019], [dw - .13, h - .15, .02], OAK2, mode="sub"),
                 rbox("field", [cx, cy, zf + .002], [dw - .15, h - .17, .024], OAK3, .004)]
-        for i, (x, hh, yy) in enumerate(((-.09, .9, .05), (.02, 1.06, -.04), (.1, .7, -.2))):
-            wood.append(rbox(f"grain{i}", [cx + sx * x, cy + yy, zf + .0135], [.012, hh, .004], OAK2, .002))
+        for i, (x, hh, yy) in enumerate(((-.06, .5, .25), (.05, .7, -.15))):
+            wood.append(rbox(f"grain{i}", [cx + sx * x, cy + yy, zf + .0135], [.012, hh, .004], "#b27d52", .002))
         hx = sx * .045
         metal = handle("h", hx, cy - .12, zf + .016, .16, "#6b6660", vert=True, r=.009)
         layers += [L(f"Wood_door_{n}", wood, .55), L(f"Metal_door_{n}", metal, .35, .8)]
@@ -259,36 +259,36 @@ def handle(n, x, y, z, w, c, vert=False, r=.01):
 
 # ------------------------------------------------------------------ bathroom sink
 def bathroom_sink():
-    W_, W2, HOLE = "#eceeee", "#dfe2e3", "#4b4f52"
-    top, D, W = .86, .5, .66
+    W_, W2, HOLE = "#fbfcfc", "#eef1f2", "#4b4f52"
+    top, D, W = .793, .5, .66
     def plan(n, y0, y1, w, d, rc, c, z=0, **k):
         return rrect(n, [0, (y0 + y1) / 2, z], w, y1 - y0, d, rc, c, **k)
     china = [plan("foot_base", 0, .045, .27, .23, .05, W_, z=-.04), plan("foot_step", .04, .1, .235, .2, .055, W_, z=-.04),
-             lathe("column", [0, 0, -.04], [[.098, .09], [.08, .16], [.072, .42], [.078, .6], [.1, .68], [.125, .73]], W_),
-             plan("under", .715, .755, .42, .32, .12, W_, z=-.04), plan("under2", .748, .785, .56, .42, .12, W_, z=-.012),
-             plan("rim_low", .776, .8, W - .035, D - .028, .1, W2, z=-.002),
-             plan("rim", .795, top, W, D, .09, W_),
+             lathe("column", [0, 0, -.04], [[.098, .09], [.08, .16], [.072, .4], [.078, .57], [.1, .65], [.125, .7]], W_),
+             grp("belly", [plan("under", .66, .715, .3, .24, .1, W_, z=-.04), plan("under2", .71, .755, .52, .39, .14, W_, z=-.015, blend=.045), plan("under3", .73, .775, .6, .45, .11, W_, z=-.005, blend=.03)]),
+             plan("rim_low", .725, .745, W - .035, D - .028, .1, W2, z=-.002),
+             plan("rim", .743, top, W, D, .09, W_),
              grp("back_ledge", [rbox("l", [0, top + .012, -D / 2 + .065], [W - .012, .05, .12], W_, .022)]),
              ball("bowl", [0, top + .03, .05], [.52, .26, .31], W2, mode="sub"),
              cyl("overflow", [0, top - .045, -.096], .016, .08, HOLE, axis="z", mode="sub")]
-    chrome = [cyl("drain", [0, .767, .05], .03, .012, CHROME, round=.3), cyl("drain_hole", [0, .773, .05], .012, .006, HOLE)]
+    chrome = [cyl("drain", [0, .712, .05], .03, .012, CHROME, round=.3), cyl("drain_hole", [0, .718, .05], .012, .006, HOLE)]
     y = top + .035
     chrome += [cyl("spout_base", [0, y + .012, -.19], .027, .03, CHROME, round=.3),
-               spl("spout", [[0, y, -.19], [0, y + .14, -.19], [0, y + .175, -.135], [0, y + .14, -.075], [0, y + .1, -.07]], CHROME, .0135),
-               cyl("nozzle", [0, y + .093, -.07], .017, .028, CHROME2, round=.2),
+               spl("spout", [[0, y, -.19], [0, y + .12, -.19], [0, y + .15, -.135], [0, y + .12, -.075], [0, y + .085, -.07]], CHROME, .0135),
+               cyl("nozzle", [0, y + .078, -.07], .017, .028, CHROME2, round=.2),
                grp("tap", [cyl("base", [.11, y + .008, -.19], .027, .022, CHROME, round=.35), cyl("stem", [.11, y + .042, -.19], .016, .06, CHROME, round=.2),
                            ball("hub", [.11, y + .075, -.19], .04, CHROME), rod("lever", [.11, y + .077, -.19], [.165, y + .09, -.17], .009, CHROME, round=.8, cone=-.25)], mirror="x"),
                rod("valve", [-.07, .56, -.04], [-.155, .56, -.04], .016, CHROME2), cyl("valve_wheel", [-.158, .56, -.04], .034, .016, CHROME, axis="x", round=.4)]
     t = tags("bathroom_sink", ["washbasin", "basin", "pedestal sink", "sink", "wash basin"], {"Porcelain": "porcelain", "Steel": "stainless_steel"}, setting=["home"],
              sockets={"water": {"for": "water", "at": [0, r4([y + .08])[0], -.07], "dir": [0, -1, 0], "size": .02},
-                      "basin": {"for": "water", "at": [0, .82, .05], "size": .34}})
+                      "basin": {"for": "water", "at": [0, .765, .05], "size": .34}})
     write(HH / "bathroom_sink", "White pedestal washbasin: rounded rectangular basin with a stepped underside, oval bowl with overflow and drain, raised tap ledge, chrome gooseneck spout and two lever taps, waisted pedestal on a squared foot.",
           t, [L("Porcelain", china, .12), L("Steel", chrome, .15, .9)])
 
 
 # ------------------------------------------------------------------ ceiling fan
 def ceiling_fan():
-    NI, NI2, BL, BL2, SHADE = "#b4ada1", "#8f887d", "#a99a89", "#998a79", "#f4ead2"
+    NI, NI2, BL, BL2, SHADE = "#cfc9be", "#a9a297", "#c4b6a4", "#b4a592", "#fff6dc"
     H = .56
     body = [lathe("canopy", [0, H, 0], [[0, -.085], [.05, -.084], [.078, -.06], [.088, -.02], [.082, -.001], [0, 0]], NI),
             cyl("canopy_ring", [0, H - .014, 0], .092, .018, NI2, round=.4),
@@ -321,8 +321,13 @@ def ceiling_fan():
 
 
 # ------------------------------------------------------------------ clothes iron
+def lens():
+    """Keeps a lens in plan: rounded sides that narrow toward the back."""
+    return [cyl(f"side{i}", [x, .15, 0], .204, .6, "#98a1a9", mode="intersect") for i, x in enumerate((-.137, .137))]
+
+
 def clothes_iron():
-    WH, GR, PLATE, HOLE, CORD = "#e9eaea", "#8d949b", "#b9bec3", "#4a4e53", "#dfdfdc"
+    WH, GR, PLATE, HOLE, CORD = "#fafaf8", "#98a1a9", "#d3d7da", "#4a4e53", "#e8e8e4"
     def outline(n, a, heel, ys, tip, z, depth, c, **k):
         """Soleplate outline facing +z: half width a, heel at y=heel, straight to ys, pointed at y=tip."""
         h = tip - ys; R = (h * h + a * a) / (2 * a)
@@ -338,19 +343,23 @@ def clothes_iron():
               box("groove", [0, .085, .045], [.004, .1, .006], HOLE, mode="sub")]
     body = [outline("skirt", .067, .004, .112, .303, .017, .032, WH),
             grp("shell", [outline("s", .062, .004, .105, .292, -.04, .1, WH),
-                          box("slant", [0, .3, -.135], [.3, .34, .12], WH, mode="sub", rotate=[30, 0, 0]),
-                          grp("round_sides", [box("r", [.09, .15, -.11], [.06, .5, .09], WH, rotate=[0, 45, 0])], mode="sub", mirror="x")]),
+                          cyl("curve", [0, .07, .2045], .3145, .3, WH, axis="x", mode="intersect"),
+                          *[dict(x, color=WH) for x in lens()]]),
             rbox("heel", [0, .028, -.048], [.128, .052, .12], WH, .022),
             grp("window", [box("w", [0, .12, -.052], [.3, .09, .05], GR), cyl("top", [0, .165, -.052], .025, .3, GR, axis="x"), cyl("bot", [0, .075, -.052], .025, .3, GR, axis="x")], mode="sub")]
     grip = [grp("cheek", [box("c", [0, .128, -.045], [.135, .14, .075], GR, round=.6), box("w", [0, .12, -.052], [.3, .1, .052], GR, mode="sub", round=.9),
-                          outline("clip", .0645, .004, .105, .298, -.042, .1, GR, mode="intersect")]),
-            rbox("button", [0, .182, -.078], [.03, .045, .024], GR, .01),
+                          outline("clip", .0645, .004, .105, .298, -.042, .1, GR, mode="intersect"),
+                          cyl("curve", [0, .07, .2045], .318, .3, GR, axis="x", mode="intersect"),
+                          grp("lens", [cyl(f"s{i}", [x, .15, 0], .207, .6, GR, mode="intersect") for i, x in enumerate((-.137, .137))], mode="intersect")]),
+            rbox("button", [0, .2, -.066], [.03, .045, .024], GR, .01),
             rbox("button2", [0, .14, -.092], [.024, .026, .022], "#5f87a8", .008),
-            rbox("badge", [0, .03, -.11], [.075, .02, .008], GR, .003)]
+            rbox("badge", [0, .03, -.108], [.075, .02, .008], GR, .003)]
     def big(pts): return [[2 * q for q in p] for p in pts]
     cord = [grp("cord", [spl("c", big([[.045, .035, -.07], [.085, .022, -.065], [.125, .012, -.035], [.15, .012, .0]]), CORD, .016)], size=.5),
             rod("boot", [.045, .036, -.07], [.082, .023, -.066], .012, GR),
             rod("plug", [.148, .012, -.004], [.162, .012, .022], .013, CORD)]
+    for l in (body, grip, plate, cord):
+        l[:] = [grp("fit", list(l), size=.955)]
     t = tags("iron", ["clothes iron", "steam iron", "flat iron"], {"Plastic": "plastic", "Grey": "plastic", "Steel": "stainless_steel", "Cord": "rubber"}, mount="surface", hollow=["Plastic"])
     write(HH / "clothes_iron", "Steam iron standing on its heel: pointed steel soleplate with rows of steam holes, white body with an open handle and grey grip panels, temperature buttons and a short flex with a boot.",
           t, [L("Plastic", body, .25), L("Grey", grip, .3), L("Steel", plate, .2, .85), L("Cord", cord, .6)])
@@ -358,7 +367,7 @@ def clothes_iron():
 
 # ------------------------------------------------------------------ fireplace
 def fireplace():
-    MORT, BR = "#b9ab97", ("#a98466", "#b39172", "#9a755a", "#b79a7c")
+    MORT, BR = "#d3c7b3", ("#bf9a79", "#caa888", "#ad8768", "#d0b395")
     WOOD, WOOD2, IRON = "#7c4f30", "#69422a", "#2a2a2c"
     CH, BED, y0 = .076, .011, .095
     brick, core, extra = [], [], []
@@ -386,7 +395,7 @@ def fireplace():
         course(i, y0 + i * CH, 1.34, -.19, .17); i += 1
     ym = y0 + i * CH
     j = 0
-    while ym + j * CH < 1.82:
+    while ym + j * CH < 1.65:
         y = ym + j * CH
         w = max(.86, 1.26 - max(0, y - ym - .06) * 1.02)
         course(i + j, y, w, -.19, .1 if w > .86 else .08); j += 1
