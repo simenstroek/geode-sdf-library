@@ -19,7 +19,7 @@ def money_bag():
         a = k*72+15
         mouth.append(ball(f"dip{k}", [.074*sn(a), .312, .074*cs(a)], [.050, .040, .050], C, mode="sub", blend=.012))
         b = a+36
-        mouth.append(rod(f"fold{k}", [.035*sn(b), .235, .035*cs(b)], [.078*sn(b), .31, .078*cs(b)], .006, "#b59b70", round_=1, mode="sub", blend=.008))
+        mouth.append(rod(f"fold{k}", [.035*sn(b), .235, .035*cs(b)], [.060*sn(b), .278, .060*cs(b)], .0045, "#b59b70", round_=1, mode="sub", blend=.008))
     cord = [torus("turn1", [0, .223, 0], .0355, .0055, R_), torus("turn2", [0, .234, 0], .0345, .0052, R_),
             ball("knot", [.012, .228, .039], .019, R_), bent("end1", [[.012, .228, .040], [.034, .215, .058], [.042, .165, .086]], .0045, R_, f=.02),
             bent("end2", [[.012, .228, .040], [.02, .20, .058], [.016, .168, .082]], .0045, R_, f=.02),
@@ -92,7 +92,7 @@ def treasure_chest():
             bx("strap", .150, .185, .012, .25, .176, .187, I, mirror="x"), bx("strap_b", .150, .185, .012, .25, -.187, -.176, I, mirror="x"),
             bx("corner", .268, .309, 0, .25, .148, .189, I, mirror="xz", round=.08), bx("corner_cut", -.296, .296, -.02, .3, -.176, .176, I, mode="sub"),
             bx("foot", .255, .312, 0, .03, .135, .192, I, mirror="xz", round=.15),
-            ball("riv", [.1675, .065, .188], .013, "#9a9ea3", mirror="x", repeat=lin(1, 3, 1, 0, .07, 0)),
+            ball("riv", [.1675, .135, .188], .013, "#9a9ea3", mirror="x", repeat=lin(1, 3, 1, 0, .07, 0)),
             bx("lockplate", -.038, .038, .150, .225, .176, .190, I, round=.1), cyl("keyhole", [0, .185, .19], .008, .008, "#1d1d1f", axis="z"), bx("slot", -.0035, .0035, .162, .184, .187, .1925, "#1d1d1f"),
             grp("handle", [torus("loop", [.312, .155, 0], .045, .0075, I, axis="x"), bx("half", .28, .34, .08, .158, -.07, .07, I, mode="intersect")], mirror="x"),
             bx("lug", .298, .319, .148, .172, .034, .056, I, mirror="xz")]
@@ -225,7 +225,8 @@ def shell_():
             s.append(fine(f"{n}_{i}", [spl("s", [[u, r0*cs(a), r0*sn(a), r*.95], [u+du*.6, (r0+r1)*.5*cs(a), (r0+r1)*.5*sn(a), r*.55], [u+du, (r1-.002)*cs(a), (r1-.002)*sn(a), .0012]], K)], 8))
             s[-1]["blend"] = .006
     s.append(grp("stripes", [lathe("skin", [0, 0, 0], [[.030, -.084], [.045, -.052], [.059, -.016], [.065, .014], [.059, .034]], O, rotate=turn),
-                             bx("slab", -.0026, .0026, -.2, .2, -.2, .2, O, mode="intersect", repeat=lin(4, 1, 1, .024, 0, 0))]))
+                             bx("slab", -.0026, .0026, -.2, .2, -.2, .2, O, mode="intersect", repeat=lin(4, 1, 1, .024, 0, 0)),
+                             bx("upper", -.3, .3, .012, .3, -.3, .3, O, mode="intersect")]))
     s.append(ball("lip", [-.022, -.022, .030], [.158, .098, .046], K, rotate=[0, 0, 13], blend=.010))
     s.append(ball("lip_wing", [.020, -.042, .030], [.080, .068, .028], K, blend=.012))
     for i, (x, y) in enumerate(((-.070, -.062), (-.046, -.073), (-.020, -.077), (.008, -.078), (.034, -.072))):
@@ -245,20 +246,20 @@ def skull():
             ball("face", [0, .091, .048], [.082, .082, .068], C, blend=.014),
             ball("brow", [.028, .137, .064], [.056, .020, .032], C, blend=.012, mirror="x"),
             ball("glabella", [0, .134, .066], [.030, .022, .030], C, blend=.012),
-            ball("cheek", [.045, .094, .050], [.036, .030, .040], C, blend=.012, mirror="x"),
+            ball("cheek", [.044, .095, .051], [.036, .029, .040], C, blend=.012, mirror="x"),
             ball("orbit_side", [.050, .116, .058], [.020, .050, .028], C, blend=.012, mirror="x"),
             lathe("maxilla", [0, 0, 0], [[.031, .056], [.033, .066], [.030, .080], [.022, .092]], C, blend=.012),
             ]
     head[-1]["at"] = [0, 0, .044]
     for s, sx in (("r", 1), ("l", -1)):
         head.append(box(f"orbit_{s}", [sx*.0285, .1145, .082], [.041, .034, .070], D, round=.75, rotate=[0, sx*10, -sx*11], mode="sub", blend=.005))
-        head.append(ball(f"temple_{s}", [sx*.083, .108, .016], [.042, .080, .082], J, mode="sub", blend=.014))
+        head.append(ball(f"temple_{s}", [sx*.078, .112, .008], [.060, .074, .078], J, mode="sub", blend=.014))
         head.append(ball(f"fossa_{s}", [sx*.040, .070, .072], [.022, .020, .022], J, mode="sub", blend=.008))
     head += [ball("nose_low", [0, .0815, .082], [.027, .020, .044], D, mode="sub", blend=.002),
              ball("nose_high", [0, .0925, .084], [.014, .028, .040], D, mode="sub", blend=.004),
              bx("septum", -.0014, .0014, .070, .100, .052, .068, J)]
     for s, sx in (("r", 1), ("l", -1)):
-        head.append(spl(f"arch_{s}", [[sx*.052, .092, .050, .0075], [sx*.066, .095, .024, .0055], [sx*.065, .098, -.004, .0055], [sx*.058, .100, -.022, .007]], C, blend=.005))
+        head.append(spl(f"arch_{s}", [[sx*.053, .095, .052, .0085], [sx*.0645, .094, .024, .0052], [sx*.0645, .096, -.004, .0052], [sx*.058, .100, -.026, .007]], C, blend=.005))
     jaw = []
     for s, sx in (("r", 1), ("l", -1)):
         jaw.append(spl(f"body_{s}", [[sx*.049, .033, .000, .0095], [sx*.041, .018, .030, .0105], [sx*.024, .014, .063, .011], [0, .0135, .072, .0115]], C, blend=.008))
@@ -284,7 +285,9 @@ def cage():
     frame = [bx("pan", -.31, .31, 0, .045, -.28, .28, F, round=.08), bx("tray", -.285, .285, .03, .08, -.255, .255, "#5c5f63", mode="sub"),
              cyl("post", [W2-.004, .32, D2-.004], .012, .60, M, mirror="xz")]
     for n, y in (("mid", .33), ("top", .61)):
-        frame += [rod(n+"f", [-W2+.004, y, D2-.004], [W2-.004, y, D2-.004], .010, M, mirror="z"), rod(n+"s", [W2-.004, y, -D2+.004], [W2-.004, y, D2-.004], .010, M, mirror="x")]
+        frame += [rod(n+"b", [-W2+.004, y, -D2+.004], [W2-.004, y, -D2+.004], .010, M),
+                  *([rod(n+"f", [.15, y, D2-.004], [W2-.004, y, D2-.004], .010, M, mirror="x")] if n == "mid" else [rod(n+"f", [-W2+.004, y, D2-.004], [W2-.004, y, D2-.004], .010, M)]),
+                  rod(n+"s", [W2-.004, y, -D2+.004], [W2-.004, y, D2-.004], .010, M, mirror="x")]
     bars = []
     for i, x in enumerate((-.247, -.19, -.133, -.076, -.019, .038, .095, .152, .209, .266)):
         x -= .0095
@@ -309,7 +312,7 @@ def cage():
 @piece("trap")
 def trap():
     # open bear trap .46 m across with its chain ring
-    M, D, L_ = "#6e6a66", "#55514e", "#85807a"
+    M, D, L_ = "#8b867f", "#6e6963", "#a7a199"
     R0, t = .175, .011
     def jaw(n, sg):
         half = bx("half", -.3, .3, -.1, .2, .006 if sg > 0 else -.3, .3 if sg > 0 else -.006, M, mode="intersect")

@@ -26,11 +26,11 @@ def stub(n, a, b, r, wall, c, inside):
     return rod(n, A(b)-d*1.2, A(b)+d*.6, r-wall, inside, mode="sub")
 
 # ------------------------------------------------------------------ hands
-SKIN, NAIL, CREASE = "#e2ab89", "#eec3b8", "#cf9273"
-def nail(n, J, rr, back):
+SKIN, NAIL, CREASE = "#f2c09c", "#fbd6cc", "#e0a283"
+def nail(n, J, rr, back, wide=1.45):
     a, b = A(J[-2]), A(J[-1]); d = U(b-a); nn = U(A(back)-d*np.dot(A(back), d)); r = rr[-1]
-    w, L = r*1.45, min(r*2.1, np.linalg.norm(b-a)*.8)
-    at = b - d*(L*.5 - r*.35) + nn*(r*.80)
+    w, L = r*wide, min(r*2.1, np.linalg.norm(b-a)*.8)
+    at = b - d*(L*.5 - r*.35) + nn*(r*.86)
     return aimed(n, at, [w, L, r*.55], d, nn, NAIL)
 def crease(n, p, axis, palm, r, t=.11):
     """Short soft cut across a finger on its palm side."""
@@ -58,9 +58,7 @@ def hand(fingers, thumb, T=lambda p: A(p), extra=(), spread=()):
     for k, (J_, rr_, back_, cr) in enumerate(fingers):
         for i, palm in cr:
             sh.append(crease(f"cr{k}_{i}", T(J_[i]), V(A(J_[i+1])-A(J_[i-1])), V(palm), rr_[i]))
-    sh += [rod("wrist_line", T([-2.3, 3.0, 2.15]), T([2.3, 3.0, 2.15]), .13, CREASE, mode="sub", blend=.2, round_=1),
-           rod("wrist_line2", T([-2.0, 2.1, 2.2]), T([2.0, 2.2, 2.2]), .10, CREASE, mode="sub", blend=.2, round_=1),
-           tube("life_line", [[*T([.2, 3.9, 2.2]), .13], [*T([1.0, 6.4, 2.25]), .16], [*T([2.6, 8.4, 1.75]), .13]], CREASE, .25, mode="sub"),
+    sh += [tube("life_line", [[*T([.3, 4.2, 2.5]), .04], [*T([1.0, 6.4, 2.5]), .08], [*T([2.6, 8.4, 2.05]), .04]], CREASE, .5, mode="sub"),
            *extra]
     d = U(V([0, 1, 0])); side = U(np.cross(d, [0, 0, 1])); M = np.column_stack([side, d, np.cross(side, d)])
     sh.append(box("cut", P(*(T([0, 0, 0])-d*4)), [11, 8, 11], SKIN, mode="sub", rotate=euler(M)))
@@ -79,7 +77,7 @@ def straight(k, tip):
 @piece("fist")
 def fist():
     # fist with a short wrist, 14 cm
-    th = ([(2.2, 4.6, .6), (4.3, 7.9, 1.2), (3.4, 10.3, 3.5), (1.0, 10.7, 4.4)], [1.8, 1.5, 1.2, 1.0], (.2, .7, 1))
+    th = ([(2.2, 4.6, .6), (4.5, 7.8, 1.4), (3.3, 9.9, 4.0), (.3, 10.2, 4.8)], [1.9, 1.65, 1.35, 1.1], (.1, .5, 1))
     return done("Right fist: fingers curled, thumb wrapped across, short wrist with a flat cut", "skin", hand([curled(k) for k in range(4)], th), at=(-.3, 0, -.6))
 
 @piece("thumbs_up")
@@ -91,7 +89,7 @@ def thumbs_up():
         return A([x*c-y*s, x*s+y*c, z])
     low = min(T0(p)[1]-r for p, r in [((-2.9, 9, 3), 1.1), ((-3.0, 10.3, -.2), 1.1), ((-3.2, 0, 0), 2.1), ((-2.4, 4, 0), 2.1), ((-2.9, 12, 2), 1.0)])
     T = lambda p: T0(p)+A([-6.2, -low, -.6])
-    th = ([(2.2, 4.4, .4), (4.2, 7.4, .6), (7.0, 8.9, .7), (9.6, 8.8, .7)], [1.9, 1.55, 1.25, 1.0], (.0, -1, .15))
+    th = ([(2.2, 4.4, .4), (4.2, 7.4, .6), (7.0, 8.9, .7), (9.6, 8.8, .7)], [1.9, 1.55, 1.25, 1.0], (.0, -.6, .8))
     lines = [crease("th_ip", T((7.0, 8.9, .7)), T0((2.7, .7, 0)), T0((-.1, 1, .5)), 1.25)]
     return done("Thumbs up: curled fingers, thumb upright, short wrist with a flat cut", "skin", hand([curled(k) for k in range(4)], th, T, lines))
 
@@ -105,11 +103,11 @@ def peace():
 @piece("finger")
 def finger():
     # one finger, 9 cm, standing on its flat cut; nail to the front
-    J = [(0, -1, 0), (0, 3.6, .1), (0, 6.3, .05), (0, 8.45, 0)]; rr = [1.12, 1.08, .95, .85]
-    sh = [chain("body", J, rr, SKIN, .4), ball("knuckle", [0, 3.55, .28], [2.2, 1.7, 1.9], SKIN, blend=.5), ball("pad", [0, 7.7, -.28], [1.6, 2.0, 1.4], SKIN, blend=.4),
-          nail("nail", [A(J[2]), A(J[3])], rr, (0, 0, 1))]
-    for i, (y, z, w) in enumerate([(3.3, 1.25, .7), (3.7, 1.27, .8), (4.1, 1.2, .55), (6.2, .99, .6), (6.5, .98, .45)]):
-        sh.append(tube(f"fold{i}", [[-w, y-.05, z-.22, .09], [0, y+.07, z, .1], [w, y-.05, z-.22, .09]], CREASE, .15, mode="sub"))
+    J = [(0, -1, 0), (0, 3.6, .1), (0, 6.3, .05), (0, 8.45, 0)]; rr = [1.14, 1.07, .98, .9]
+    sh = [chain("body", J, rr, SKIN, .4), ball("knuckle", [0, 3.55, .14], [1.95, 1.6, 1.9], SKIN, blend=.4), ball("pad", [0, 7.7, -.28], [1.6, 2.0, 1.4], SKIN, blend=.4),
+          nail("nail", [A(J[2]), A(J[3])], rr, (0, 0, 1), 1.65)]
+    for i, (y, z, w) in enumerate([(3.4, 1.19, .55), (3.85, 1.18, .5), (6.3, 1.01, .55)]):
+        sh.append(tube(f"fold{i}", [[-w, y-.05, z-.22, .08], [0, y+.07, z, .1], [w, y-.05, z-.22, .08]], CREASE, .15, mode="sub"))
     for i, (y, z) in enumerate([(3.4, -1.02), (6.3, -.95)]):
         sh.append(rod(f"under{i}", (-.8, y, z), (.8, y, z), .11, CREASE, mode="sub", blend=.2, round_=1))
     sh.append(bx("cut", -3, 3, -4, 0, -3, 3, SKIN, mode="sub"))
@@ -119,13 +117,13 @@ def finger():
 @piece("nose")
 def nose():
     # nose 6 cm high, flat at the back
-    S_, D = "#e6b192", "#8e4f40"
-    sh = [ball("patch", [0, 3.1, -.1], [4.3, 6.2, 1.5], S_),
+    S_, D = "#f2bf9e", "#8e4f40"
+    sh = [tube("patch", [[0, 5.7, -.55, 1.0], [0, 3.6, -.75, 1.35], [0, 1.9, -.6, 1.85]], S_),
           tube("bridge", [[0, 5.9, .1, .75], [0, 4.2, .75, .62], [0, 2.8, 1.45, .66], [0, 2.0, 1.8, .8]], S_, .9),
           ball("tip", [0, 1.85, 1.85], [1.85, 1.65, 1.8], S_, blend=.55),
           ball("ala", [1.12, 1.55, 1.05], [1.55, 1.55, 1.8], S_, blend=.35, mirror="x"),
           ball("septum", [0, 1.2, 1.55], [.65, .8, 1.5], S_, blend=.2),
-          tube("ala_fold", [[1.0, 2.45, 1.75, .12], [1.8, 2.1, 1.3, .14], [2.0, 1.35, .9, .12]], "#d39577", .3, mode="sub", mirror="x"),
+          tube("ala_fold", [[1.0, 2.45, 1.75, .12], [1.8, 2.1, 1.3, .14], [2.0, 1.35, .9, .12]], "#e2a486", .3, mode="sub", mirror="x"),
           ball("nostril", [.7, .95, 1.75], [.85, .6, 1.3], D, mode="sub", blend=.15, rotate=[-22, 22, 16], mirror="x"),
           bx("back", -4, 4, -2, 8, -3, -.25, S_, mode="sub")]
     return done("A nose: bridge, round tip, two nostrils, flat back", "skin", sh, at=(0, -.3, -.9))
@@ -133,29 +131,29 @@ def nose():
 @piece("mouth")
 def mouth():
     # lips on a patch of face, 9 cm wide
-    S_, L, L2 = "#e6b192", "#c3706b", "#cd7d75"
+    S_, L, L2 = "#f2bf9e", "#d97a74", "#e28a81"
     patch = [ball("patch", [0, 3.0, -.3], [8.8, 6.0, 2.6], S_), ball("chin", [0, 1.3, .3], [3.6, 1.6, 1.3], S_, blend=.8),
-             tube("philtrum", [[0, 4.1, 1.15, .28], [0, 5.6, .9, .22]], "#dca284", .35, mode="sub"),
-             tube("part", [[-2.9, 3.05, .9, .25], [0, 3.0, 1.35, .5], [2.9, 3.05, .9, .25]], "#7a3a38", .2, mode="sub"),
-             tube("under_lip", [[-1.5, 1.7, 1.1, .2], [0, 1.55, 1.3, .28], [1.5, 1.7, 1.1, .2]], "#d8a083", .5, mode="sub"),
+             tube("philtrum", [[0, 4.1, 1.15, .28], [0, 5.6, .9, .22]], "#ecb292", .35, mode="sub"),
+             tube("part", [[-2.9, 3.05, .9, .25], [0, 3.0, 1.35, .62], [2.9, 3.05, .9, .25]], "#7a3a38", .2, mode="sub"),
+             tube("under_lip", [[-1.5, 1.7, 1.1, .2], [0, 1.55, 1.3, .28], [1.5, 1.7, 1.1, .2]], "#e8b092", .5, mode="sub"),
              bx("back", -6, 6, -1, 8, -4, -.3, S_, mode="sub")]
     upper = [tube("up", [[0, 3.5, 1.18, .5], [.95, 3.78, 1.1, .5], [2.0, 3.38, .95, .34], [3.05, 3.1, .65, .13]], L, mirror="x"),
              ball("tubercle", [0, 3.32, 1.3], [1.3, .8, .9], L, blend=.4),
-             rod("lip_seam", (-3.2, 2.98, 1.75), (3.2, 2.98, 1.75), .09, "#8c4644", mode="sub", blend=.1)]
+             ]
     lower = [tube("low", [[0, 2.45, 1.15, .66], [1.4, 2.5, 1.1, .56], [3.0, 3.03, .65, .12]], L2, mirror="x")]
-    teeth = [bx("tooth", .04, .66, 2.85, 3.2, .85, 1.3, "#f2ece0", round=.3, mirror="x")]
+    teeth = [bx("tooth", .04, .66, 2.8, 3.25, .85, 1.5, "#f2ece0", round=.3, mirror="x"), bx("tooth2", .72, 1.3, 2.82, 3.2, .8, 1.35, "#f2ece0", round=.3, mirror="x")]
     return done("Closed smiling lips with a glimpse of teeth on a soft patch of face", "skin", patch+[grp("upper", upper), grp("lower", lower)]+teeth, at=(0, 0, -.5))
 
 @piece("tongue")
 def tongue():
     # tongue 10 cm, held up tip down, top side to the front
-    C = "#cc6a70"
+    C = "#e5777d"
     sh = [ball("lobe", [1.6, 7.7, 0], [4.0, 4.4, 2.1], C, mirror="x"),
           ball("mid", [0, 5.6, 0], [6.6, 6.6, 2.3], C, blend=1.0),
           ball("low", [0, 3.2, 0], [4.8, 5.0, 2.0], C, blend=1.2),
           ball("tip", [0, 1.4, 0], [3.0, 2.8, 1.6], C, blend=.8),
           ball("notch", [0, 10.55, 0], [1.6, 1.5, 4], C, mode="sub", blend=.7),
-          tube("groove", [[0, 10.0, .75, .22], [0, 7.6, 1.18, .2], [0, 4.6, 1.22, .18], [0, 2.3, 1.05, .06]], "#b4545d", .45, mode="sub"),
+          tube("groove", [[0, 10.0, .85, .16], [0, 7.6, 1.26, .12], [0, 4.6, 1.3, .1], [0, 2.3, 1.08, .04]], "#c9626a", .45, mode="sub"),
           bx("back", -5, 5, -1, 12, -3, -.7, C, mode="sub", blend=.4)]
     return done("A tongue: two soft lobes, a middle furrow, round tip", "flesh", sh, at=(0, 0, -.2))
 
@@ -170,8 +168,8 @@ def gyri(n, centre, ax, count, seed, c, r, side_only=True, flow=None):
         th = rnd.uniform(0, math.pi) if flow is None else flow+rnd.uniform(-.25, .25)
         e1 = u*math.cos(th)+v*math.sin(th); e2 = np.cross(d, e1); bend = rnd.choice((-1, 1))*rnd.uniform(.5, .75)
         pts = []
-        for t, s, rr in ((-1.45, -bend*.55, r*.8), (-.45, bend*.6, r), (.5, -bend*.5, r), (1.45, bend*.5, r*.8)):
-            p = C_+ax*d + e1*t + e2*s
+        for t, s, rr in ((-1.7, -bend*.6, r*.85), (-.55, bend*.7, r), (.6, -bend*.6, r), (1.7, bend*.6, r*.85)):
+            p = C_+ax*d*.98 + e1*t + e2*s
             m = (p-C_)/ax; m = U([m[0], m[1], max(m[2], .04)]); p = C_+ax*m
             pts.append([*p, rr])
         out.append(tube(f"{n}{i}", pts, c, .12))
@@ -180,26 +178,26 @@ def gyri(n, centre, ax, count, seed, c, r, side_only=True, flow=None):
 @piece("brain")
 def brain():
     # brain 17 cm long, seen from its left side as pictured; front to -x
-    C, C2, D = "#dca596", "#b9786c", "#b57466"
+    C, C2, D = "#f0bbaa", "#d08b7e", "#d69a8c"
     core = [ball("cerebrum", [-.3, 8.6, 0], [15.4, 9.6, 10.6], D, mirror="z")]
-    wr = gyri("g", [-.3, 8.6, .9], [7.7, 4.8, 4.9], 46, 4, C, .66)
+    wr = gyri("g", [-.3, 8.6, .9], [7.7, 4.8, 4.9], 29, 4, C, .78)
     temporal = [ball("temporal", [-1.0, 5.3, 2.8], [9.4, 3.8, 5.0], D, rotate=[0, 0, 8])]
     tg = [tube(f"tg{i}", p, C, .12) for i, p in enumerate([
         [[-5.4, 4.9, 3.6, .55], [-3.4, 5.9, 5.0, .7], [-1.2, 5.3, 5.3, .7], [1.8, 6.3, 5.0, .65]],
         [[-4.8, 3.9, 3.6, .55], [-2.4, 4.2, 5.0, .7], [.4, 4.0, 4.9, .7], [3.2, 5.0, 4.2, .6]],
         [[-3.6, 3.6, 2.2, .55], [-.8, 3.2, 3.4, .7], [1.8, 3.9, 3.0, .6]]])]
     half = core+temporal+wr+tg+[tube("sylvian", [[-5.0, 6.0, 5.0, .25], [-2.2, 6.9, 5.9, .42], [.6, 7.2, 6.0, .4], [2.6, 8.4, 5.4, .2]], D, .1, mode="sub"),
-                                bx("fissure", -10, 10, 6, 16, -.3, .0, D, mode="sub", blend=.2)]
-    cer = [ball("cerebellum", [4.6, 4.4, 0], [5.8, 3.8, 8.0], C2)] + [bx(f"fold{i}", 0, 9, y-.09, y+.09, -5, 5, D, mode="sub", blend=.12) for i, y in enumerate((3.3, 3.95, 4.6, 5.25))]
-    stem = [tube("stem", [[1.0, 6.0, 0, 1.6], [2.4, 4.0, 0, 1.25], [3.1, 1.9, 0, .72], [3.3, -.4, 0, .66]], "#d9ac94", .0),
-            bx("cut", -2, 8, -3, 0, -3, 3, "#d9ac94", mode="sub")]
+                                bx("fissure", -10, 10, 9, 16, -.2, .0, D, mode="sub", blend=.2)]
+    cer = [ball("cerebellum", [4.6, 4.4, 0], [5.8, 3.8, 8.0], C2)] + [bx(f"fold{i}", 0, 9, y-.06, y+.06, -5, 5, D, mode="sub", blend=.15) for i, y in enumerate((3.3, 3.95, 4.6, 5.25))]
+    stem = [tube("stem", [[1.0, 6.0, 0, 1.6], [2.4, 4.0, 0, 1.25], [3.1, 1.9, 0, .72], [3.3, -.4, 0, .66]], "#ecc0a6", .0),
+            bx("cut", -2, 8, -3, 0, -3, 3, "#ecc0a6", mode="sub")]
     return done("Human brain from the side: winding folds, striped cerebellum, brain stem", "flesh",
                 [grp("hemispheres", half, mirror="z"), grp("cerebellum", cer), grp("stem", stem)])
 
 @piece("human_heart")
 def heart():
     # anatomical heart, 14 cm
-    M, AT, RED, BLUE, FAT, DK = "#a9433c", "#bc6a68", "#c13a30", "#4d6fb0", "#d98f4a", "#5e1f22"
+    M, AT, RED, BLUE, FAT, DK = "#c44f45", "#d67f7b", "#db4539", "#5f85cc", "#eea452", "#5e1f22"
     body = [tube("ventricles", [[-.6, 6.0, .2, 3.5], [.5, 4.6, .4, 3.3], [1.9, 2.6, .5, 2.2], [3.1, 1.2, .5, .9]], M),
             ball("right_v", [-1.3, 5.3, .5], [6.0, 6.2, 5.6], M, blend=1.0), ball("left_v", [1.6, 5.2, -.2], [5.6, 6.0, 5.4], M, blend=.8),
             tube("sulcus", [[.7, 8.2, 3.0, .2], [1.0, 5.8, 3.55, .24], [2.0, 3.6, 3.0, .2], [3.0, 1.6, 1.6, .12]], FAT, .3, mode="sub")]
@@ -207,6 +205,7 @@ def heart():
              ball("back", [0, 8.0, -1.3], [6.0, 3.6, 3.4], AT, blend=.6)]
     fat = [tube("fat_up", [[-3.0, 5.6, 2.55, .45], [-1.4, 7.1, 2.8, .75], [.4, 7.6, 2.9, .85], [2.7, 6.8, 2.6, .45]], FAT),
            tube("fat_mid", [[.6, 7.4, 2.9, .55], [.9, 5.6, 3.05, .42], [2.0, 3.6, 2.65, .3], [2.9, 2.0, 1.6, .2]], FAT, .25)]
+    fat += [tube("fat_low", [[-3.2, 5.0, 2.4, .3], [-2.0, 3.6, 2.6, .55], [.0, 2.5, 2.5, .3]], FAT, .3), tube("fat_side", [[2.3, 6.4, 2.8, .3], [3.3, 4.8, 2.1, .5], [3.4, 2.9, 1.3, .25]], FAT, .3)]
     cor = []
     def vessel(n, pts, c=BLUE): cor.append(tube(n, pts, c, 0))
     vessel("lad", [[.4, 8.0, 3.3, .24], [1.0, 5.9, 3.7, .22], [1.8, 4.0, 3.35, .18], [2.8, 2.1, 2.1, .13]])
@@ -218,7 +217,7 @@ def heart():
           tube("aorta_down", [[2.2, 10.6, -1.0, 1.1], [2.2, 7.6, -1.8, 1.0]], RED, .2)]
     for i, (x, tx) in enumerate(((-.6, -1.3), (.45, .3), (1.45, 1.9))):
         ao += [rod(f"branch{i}", (x, 11.6, -.2), (tx, 14.0, -.2), .52, RED, round_=.15), rod(f"bore{i}", (tx-(tx-x)*.3, 13.3, -.2), (tx+(tx-x)*.3, 14.7, -.2), .28, DK, mode="sub")]
-    cava = [tube("cava_up", [[-2.7, 13.2, -.2, .9], [-2.8, 10.5, .2, .95], [-2.6, 8.0, .3, 1.1]], BLUE), tube("cava_down", [[-2.3, 6.0, -1.2, 1.1], [-2.6, 3.0, -1.0, .9], [-2.7, .2, -1.0, .85]], BLUE),
+    cava = [tube("cava_up", [[-2.6, 13.2, -.2, .75], [-3.0, 10.5, .2, .8], [-2.6, 8.0, .3, 1.0]], BLUE), tube("cava_down", [[-2.3, 6.0, -1.2, 1.1], [-2.6, 3.0, -1.0, .9], [-2.7, .2, -1.0, .85]], BLUE),
             rod("cava_side", (-2.7, 10.2, 0), (-4.7, 10.0, 0), .55, BLUE, round_=.15),
             rod("bore_up", (-2.7, 12.5, -.2), (-2.68, 14.5, -.2), .55, DK, mode="sub"), rod("bore_side", (-4.1, 10.03, 0), (-5.4, 9.96, 0), .3, DK, mode="sub"),
             bx("cut_down", -5, 0, -2, .2, -3, 1, BLUE, mode="sub")]
@@ -233,15 +232,15 @@ def heart():
 @piece("lungs")
 def lungs():
     # pair of lungs with windpipe, 30 cm
-    C, D, W, WD = "#d2857f", "#b3625f", "#dfc3ae", "#c4a18c"
+    C, D, W, WD = "#eb9a93", "#c9706c", "#dfc3ae", "#c4a18c"
     def lung(n, s, notch):
         kids = [tube("body", [[s*4.2, 19.0, 0, 1.7], [s*6.3, 14.5, 0, 3.8], [s*7.2, 9.0, 0, 5.2], [s*7.8, 4.0, 0, 5.3]], C),
                 tube("inner", [[s*3.9, 16.0, 0, 2.2], [s*4.9, 10.0, 0, 3.2], [s*4.6, 3.6, 0, 3.0]], C, 1.6),
                 ball("flat", [0, 10, 0], [34, 30, 9.0], C, mode="intersect", blend=1.0),
                 ball("dome", [s*6.5, -2.6, 0], [13, 11, 14], D, mode="sub", blend=.6)]
-        if notch: kids.append(ball("cardiac", [s*1.6, 6.0, 3.5], [6.6, 8.0, 7.0], D, mode="sub", blend=1.0))
-        kids.append(tube("fiss1", [[s*1.5, 9.8, 3.6, .22], [s*6.0, 8.6, 4.75, .28], [s*10, 6.0, 4.0, .28], [s*12.6, 3.5, 1.6, .22]], D, .2, mode="sub"))
-        if not notch: kids.append(tube("fiss2", [[s*1.5, 11.2, 3.6, .22], [s*6.0, 11.4, 4.55, .28], [s*9.8, 11.6, 3.5, .28], [s*11.8, 12.4, 1.0, .22]], D, .2, mode="sub"))
+        if notch: kids.append(ball("cardiac", [s*-.6, 6.0, 1.0], [8.8, 8.4, 16], D, mode="sub", blend=1.0))
+        kids.append(tube("fiss1", [[s*1.5, 9.8, 3.6, .22], [s*6.0, 8.6, 4.7, .42], [s*10, 6.0, 4.0, .42], [s*12.6, 3.5, 1.6, .22]], D, .2, mode="sub"))
+        if not notch: kids.append(tube("fiss2", [[s*1.5, 11.2, 3.6, .22], [s*6.0, 11.4, 4.5, .42], [s*9.8, 11.6, 3.5, .42], [s*11.8, 12.4, 1.0, .22]], D, .2, mode="sub"))
         return grp(n, kids)
     pipe = [rod("trachea", (0, 14.6, 0), (0, 26.2, 0), 1.15, W), grp("rings", [torus("ring", [0, 0, 0], 1.17, .27, WD)], at=[0, 20.3, 0], repeat=lin(1, 11, 1, 0, 1.0, 0)),
             tube("bronchus", [[0, 15.2, 0, 1.0], [2.0, 13.4, 0, .8], [4.8, 11.8, 0, .7]], W, .3, mirror="x"),
@@ -253,23 +252,23 @@ def lungs():
 @piece("stomach_organ")
 def stomach():
     # stomach, 26 cm
-    C, D = "#dd9488", "#8c4a44"
+    C, D = "#f0a89b", "#8c4a44"
     sh = [tube("gullet", [[-.5, 26.0, 0, 1.6], [.2, 22.5, 0, 1.55], [2.4, 19.5, 0, 1.8]], C),
           tube("sack", [[4.6, 17.0, 0, 4.4], [5.2, 12.5, 0, 5.4], [1.6, 8.0, 0, 4.8], [-3.4, 7.4, 0, 2.9]], C, 1.6),
           ball("fundus", [6.0, 17.3, 0], [9.6, 9.8, 9.0], C, blend=2.0),
           tube("pylorus", [[-3.0, 7.4, 0, 2.9], [-5.6, 8.6, 0, 1.85], [-8.0, 8.9, 0, 2.3]], C, .8),
           tube("duodenum", [[-7.6, 8.9, 0, 2.3], [-10.6, 6.8, 0, 2.2], [-10.9, 3.4, 0, 1.85], [-10.6, .2, 0, 1.8]], C, .5),
-          rod("mouth_bore", (-.35, 24.6, 0), (-.7, 27.8, 0), 1.0, D, mode="sub"),
+          rod("mouth_bore", (-.35, 24.6, 0), (-.6, 27.0, 0), 1.0, D, mode="sub"),
           rod("end_bore", (-10.6, 1.4, 0), (-10.55, -.8, 0), 1.1, D, mode="sub"),
-          torus("lip", [-.45, 25.8, 0], 1.38, .34, C),
+          torus("lip", [-.45, 25.9, 0], 1.32, .36, C),
           bx("cut", -14, -6, -2, 0, -4, 4, C, mode="sub"),
-          tube("fold1", [[-3.6, 10.4, 2.2, .2], [-3.0, 8.4, 3.2, .24], [-3.4, 5.2, 2.2, .2]], "#c97c72", .5, mode="sub")]
+          bx("top_cut", -5, 4, 26.3, 32, -4, 4, C, mode="sub")]
     return done("Stomach: cut gullet, big fundus, curved body, pylorus and the first bend of the gut", "flesh", sh, at=(0, 0, 0))
 
 @piece("kidney")
 def kidney():
     # kidney with its vessels, 13 cm
-    C, RED, BLUE, TAN, DK = "#8f3b3c", "#c03c33", "#4d70b2", "#d7a878", "#5a2024"
+    C, RED, BLUE, TAN, DK = "#ab494a", "#db4539", "#5f85cc", "#d7a878", "#5a2024"
     bean = [tube("bean", [[.2, 11.2, 0, 2.3], [2.7, 10.2, 0, 2.9], [3.8, 7.6, 0, 2.7], [2.8, 4.8, 0, 2.9]], C),
             ball("top", [1.2, 10.5, 0], [5.6, 5.4, 4.6], C, blend=1.2), ball("bottom", [2.0, 4.8, 0], [5.8, 5.6, 4.6], C, blend=1.4),
             ball("hilum", [-.8, 7.6, 1.0], [3.4, 3.4, 4.8], DK, mode="sub", blend=1.0),
@@ -285,35 +284,36 @@ def kidney():
 @piece("liver")
 def liver():
     # liver, 26 cm wide: thick right lobe to -x, left lobe thinning to a point at +x
-    C, TAN, G = "#8e4038", "#d9b183", "#7d9448"
+    C, TAN, G = "#b8574b", "#d9b183", "#7d9448"
     lobes = [ball("right", [-6.5, 9.2, 0], [12.5, 13.0, 9.0], C), ball("right_low", [-8.8, 5.0, 0], [7.0, 9.0, 7.0], C, blend=2.5),
              tube("tail_low", [[-10.2, 3.2, 0, 1.6], [-6.0, 5.4, 0, 2.2], [0, 7.6, 0, 2.6]], C, 2.0),
              tube("left", [[-2.0, 11.4, 0, 3.8], [3.5, 11.0, 0, 3.4], [8.0, 11.3, 0, 1.9], [12.8, 12.4, 0, .5]], C, 2.0),
              tube("left_low", [[0, 8.6, 0, 2.4], [5.0, 9.2, 0, 1.8], [12.2, 12.2, 0, .45]], C, 1.4),
              ball("flat", [0, 9, 0], [34, 22, 8.4], C, mode="intersect", blend=1.2),
              tube("fissure", [[1.4, 17.0, .6, .3], [1.0, 13.8, 3.6, .35], [.6, 10.0, 4.0, .35], [1.0, 5.0, 2.2, .3]], "#6b2b28", .3, mode="sub")]
-    lig = [tube("ligament", [[1.4, 15.2, .8, .22], [1.05, 13.5, 3.4, .36], [.65, 10.2, 3.85, .4], [.9, 7.2, 3.0, .3]], TAN), tube("round_lig", [[.85, 7.8, 3.0, .4], [1.0, 6.0, 2.4, .35], [1.6, 3.9, 2.2, .3]], TAN, .2)]
+    lig = [tube("ligament", [[1.4, 15.2, .6, .22], [1.05, 13.5, 3.15, .36], [.65, 10.2, 3.6, .42], [.9, 7.2, 2.8, .3]], TAN), tube("round_lig", [[.85, 7.8, 3.0, .4], [1.0, 6.0, 2.4, .35], [1.6, 3.9, 2.2, .3]], TAN, .2)]
     gall = [tube("gall", [[-2.0, 7.2, 1.4, 1.0], [-3.3, 5.0, 2.0, 1.5], [-4.4, 3.6, 2.2, 1.55]], G)]
     low = 3.2-1.9
-    return done("Liver: large right lobe, pointed left lobe, pale ligament between them and the green gall bladder below", "flesh", [grp("lobes", lobes), *lig, *gall], at=(-1.2, -low, -.3))
+    return done("Liver: large right lobe, pointed left lobe, pale ligament between them and the green gall bladder below", "flesh", [grp("lobes", lobes), grp("ligament", lig, blend=.45), *gall], at=(-1.2, -low, -.3))
 
 @piece("teeth")
 def teeth():
     # dentist's jaw model, 9.6 cm wide, held open a little
-    BASE, GUM, W = "#e6dabb", "#d5807c", "#f4f0e3"
+    BASE, GUM, W = "#f2e7c8", "#e8918c", "#fff5d8"
     def arch(t, rx, rz, z0): return (rx*math.sin(t), z0+rz*math.cos(t))
     def jaw(n, up):
-        s = 1 if up else -1; ye = 4.0+s*.95  # gum line
+        s = 1 if up else -1; ye = 4.0+s*1.6  # gum line
         base = [ball("core", [0, 0, 0], [1, 1, 1], BASE)]
-        yb0, yb1 = sorted((ye+s*.95, ye+s*2.15))
+        yb0, yb1 = sorted((ye+s*1.4, ye+s*2.45))
         pts = [(-4.8, -2.4), (4.8, -2.4), (4.8, .6), (3.3, 2.5), (1.2, 3.2), (-1.2, 3.2), (-3.3, 2.5), (-4.8, .6)]
         plate = poly("plate", pts[::1], -(yb1-yb0)/2, (yb1-yb0)/2, BASE)
         plate["at"] = [0, (yb0+yb1)/2, 0]
         plate = grp("plate", [poly("p", [(x, -z) for x, z in pts][::-1], yb0, yb1, BASE)], rotate=[-90, 0, 0])
-        g = [tube("gum", [[*((x), ye+s*.62, z), .62] for x, z in (arch(t, 3.75, 4.5, -2.0) for t in (math.radians(a) for a in a3))], GUM, .5) for a3 in ((0, -30, -60, -92), (0, 30, 60, 92))]
+        g = [tube("gum", [[*((x), ye+s*.7, z), .66] for x, z in (arch(t, 3.75, 4.5, -2.0) for t in (math.radians(a) for a in a3))], GUM, .5) for a3 in ((0, -30, -60, -92), (0, 30, 60, 92))]
+        g.append(tube("gum2", [[x, ye+s*1.25, z, .6] for x, z in (arch(math.radians(a), 3.6, 4.4, -2.0) for a in (-80, -40, 0, 40, 80))], GUM, .5))
         g += [bx("palate", -3.2, 3.2, min(ye+s*.5, ye+s*1.1), max(ye+s*.5, ye+s*1.1), -2.2, .6, GUM, round=.4, blend=.4)]
         tt = []; widths = (.95, .78, .82, .78, .78, .98, .95)
-        L = [1.25, 1.1, 1.2, 1.0, .92, .85, .82]
+        L = [1.5, 1.35, 1.45, 1.22, 1.1, 1.0, .95]
         a = 0
         for i, w in enumerate(widths):
             # walk the arch by arc length
@@ -322,11 +322,11 @@ def teeth():
                 x, z = arch(ang, 3.8, 4.55, -2.0); ds = math.hypot(3.8*math.cos(ang), 4.55*math.sin(ang)); ang = a+(w/2)/ds
             x, z = arch(ang, 3.8, 4.55, -2.0); nx, nz = math.sin(ang)/3.8, math.cos(ang)/4.55; yaw = math.degrees(math.atan2(nx, nz))
             a = 2*ang-a
-            tt.append(box(f"tooth{i}", P(x, ye-s*(L[i]/2-.22), z), P(w*.93, L[i], .62 if i < 3 else .85), W, round=.55, rotate=[0, round(yaw, 2), 0], mirror="x"))
+            tt.append(box(f"tooth{i}", P(x, ye-s*(L[i]/2-.22), z), P(w*.93, L[i], .62 if i < 3 else .85), W, round=.85, rotate=[0, round(yaw, 2), 0], mirror="x"))
         return [plate, grp(n+"_gum", g), grp(n+"_teeth", tt)]
-    posts = [rod("post", (2.9, 1.0, -1.8), (2.9, 7.0, -1.8), .3, "#b9b39c", mirror="x"), rod("pin", (0, 1.2, -.6), (0, 6.8, -.6), .14, "#8d8d88")]
+    posts = [rod("post", (2.9, .2, -1.8), (2.9, 7.8, -1.8), .3, "#b9b39c", mirror="x"), rod("pin", (0, .4, -.6), (0, 7.6, -.6), .14, "#8d8d88")]
     up, low = jaw("upper", True), jaw("lower", False)
-    return done("Dentist's model of the teeth: two jaws with pink gums and fourteen teeth each, on posts, slightly open", "porcelain", up+low, at=(0, -.9, -.3), more=[("Steel", "steel", posts)])
+    return done("Dentist's model of the teeth: two jaws with pink gums and fourteen teeth each, on posts, slightly open", "porcelain", up+low, at=(0, .15, -.3), more=[("Steel", "steel", posts)])
 
 # ------------------------------------------------------------------ bones
 B, B2, CART = "#e4d5b4", "#d6c39d", "#ece5d2"

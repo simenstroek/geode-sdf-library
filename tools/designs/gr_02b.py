@@ -23,13 +23,11 @@ def ribbon():
     # bow 17 cm wide, 13 cm high, ribbon 3 mm
     R, D = "#cc2a30", "#b31f27"; Y = .092; T = .0042
     def loop(n, s):
-        zs = lambda x: .0235*math.sin(math.pi*min(x/.083, 1))**.7
-        front = [(x, zs(x) + (.004 if x < .01 else 0)) for x in (0, .006, .016, .028, .04, .052, .064, .074, .08, .083)]
-        pts = front + [(x, -z) for x, z in front[::-1][1:]]
-        walls = []
-        for i, (a, b) in enumerate(zip(pts, pts[1:])):
-            L = math.dist(a, b); ang = -math.degrees(math.atan2(b[1]-a[1], s*(b[0]-a[0])))
-            walls.append(box(f"w{i}", P(s*(a[0]+b[0])/2, 0, (a[1]+b[1])/2), P(L+T*.8, .12, T), R, rotate=[0, round(ang, 2), 0], round=.3, blend=.0015))
+        zs = lambda x: .0235*math.sin(math.pi*min(max(x/.083, .06), .94))**.8
+        half, deep = .0425, .0235; Rr = (half*half+deep*deep)/(2*deep)
+        def lens(nm, r, **k):
+            return grp(nm, [cyl("front", [s*(half-.001), 0, deep-Rr], r, .12, R), cyl("back", [s*(half-.001), 0, Rr-deep], r, .12, R, mode="intersect")], **k)
+        walls = [lens("outer", Rr), lens("inner", Rr-T, mode="sub")]
         # outline seen from the front: narrow at the knot, round and full at the end
         trim = grp("trim", [poly("neck", [(0, -.008), (s*.052, -.027), (s*.052, .034), (0, .008)][::s], -.05, .05, D),
                             cyl("end", [s*.053, .0035, 0], .0305, .1, D, axis="z", blend=.006)], mode="intersect")
@@ -62,7 +60,7 @@ def big_red_button():
             lathe("collar", [0, .083, 0], [[.062, 0], [.062, .012], [.057, .0185], [.052, .019]], L)]
     screws = [grp("screw", [cyl("head", [.064, .086, .064], .0095, .007, L, round=.4), bx("slot", .056, .072, .088, .1, .0625, .0655, Dk, mode="sub")], mirror="xz")]
     dome = [lathe("cap", [0, .09, 0], [[.041, 0], [.042, .016], [.052, .019], [.054, .026], [.050, .036], [.038, .044], [.020, .049], [.002, .0505]], R)]
-    return "Big red push button on a steel box with a screwed lid", [layer("Steel", "steel", body+screws, finish="painted"), layer("Plastic", "plastic", dome, rough=.2)], {"mount": "surface", "is": "button", "aka": ["push button"]}
+    return "Big red push button on a steel box with a screwed lid", [layer("Steel", "steel", body+screws, finish="painted"), layer("Plastic", "plastic", dome, rough=.2)], {"mount": "surface"}
 
 
 @piece("pipe")
@@ -79,9 +77,9 @@ def pipe():
 def tube():
     # cardboard tube 40 cm long, 11 cm across, lying along z
     C = "#d4b083"
-    body = grp("tube", [lathe("wall", [0, 0, 0], [[.055, -.20], [.055, .20]], C), cyl("bore", [0, 0, 0], .0505, .5, "#b39066", mode="sub"),
-                        grp("seams", [box(f"s{i}", [0, y, 0], [.16, .003, .16], "#a2805a", rotate=[0, 0, 38]) for i, y in enumerate((-.13, -.02, .09))], mode="seam", blend=.0016)],
-               at=[0, .055, 0], rotate=[90, 0, 0])
+    body = grp("tube", [lathe("wall", [0, 0, 0], [[.056, -.20], [.056, .20]], C), cyl("bore", [0, 0, 0], .049, .5, "#b39066", mode="sub"),
+                        grp("seams", [box(f"s{i}", [0, y, 0], [.16, .0045, .16], "#a2805a", rotate=[0, 0, 38]) for i, y in enumerate((-.13, -.02, .09))], mode="seam", blend=.002)],
+               at=[0, .056, 0], rotate=[90, 0, 0])
     return "Cardboard tube 40 cm, thin wall, spiral seam, open ends", [layer("Cardboard", "cardboard", [body])], {"mount": "surface"}
 
 
@@ -125,7 +123,7 @@ def wheel():
 @piece("propeller")
 def propeller():
     # three-blade light aircraft propeller, 1.9 m across; spins about z
-    A, T, S_ = "#77797c", "#e4e1d8", "#c3c6ca"; Y = .53
+    A, T, S_ = "#77797c", "#e4e1d8", "#c3c6ca"; Y = .50
     def blade(i):
         a = i*120
         shape = lambda c: [ell("paddle", [0, .60, 0], [.17, .74, .042], c, rotate=[0, 22, 0]), ell("shank", [0, .34, 0], [.085, .50, .05], c, blend=.05, rotate=[0, 30, 0])]
@@ -141,7 +139,7 @@ def propeller():
     hub[0]["children"][1].update(mode="sub", at=[0, 0, .045])
     bolts = [ball(f"b{i}", P(.138*sn(i*45+22), Y+.138*cs(i*45+22), .025), .024, "#8a8d92") for i in range(8)]
     bore = cyl("bore", [0, Y, -.12], .028, .08, "#4a4c50", axis="z", mode="sub")
-    return "Three-blade propeller 1.9 m: pale tips, domed spinner, bolted hub", [layer("Aluminium", "aluminium", [b[0] for b in bl]+[b[2] for b in bl]+hub+bolts+[bore]), layer("Aluminium_tips", "aluminium", [b[1] for b in bl], finish="painted")], {"mount": "surface", "parts": {"propeller": part(["Aluminium", "Aluminium_tips"], "spin", [0, Y, 0], [0, 0, 1])}}
+    return "Three-blade propeller 1.9 m: pale tips, domed spinner, bolted hub", [layer("Aluminium", "aluminium", [b[0] for b in bl]+[b[2] for b in bl]+hub+bolts+[bore]), layer("Aluminium_tips", "aluminium", [b[1] for b in bl], finish="painted")], {"parts": {"propeller": part(["Aluminium", "Aluminium_tips"], "spin", [0, Y, 0], [0, 0, 1])}}
 
 
 @piece("sail")
@@ -181,15 +179,14 @@ def hand_shapes():
     palm += [ell("thenar", [-.022, .038, .006], [.034, .062, .027], blend=.01, rz=27), ell("hypo", [.024, .040, .004], [.028, .068, .025], blend=.01, rz=-10),
              ell("pads", [.004, .088, .005], [.070, .022, .018], blend=.008, rz=-6),
              ell("hollow", [.001, .056, .028], [.034, .046, .026], CREASE, blend=.012, mode="sub"),
-             spl("life", [[-.031, .082, .0125, .0008], [-.009, .068, .0110, .0009], [-.001, .044, .0130, .0009], [-.004, .018, .0170, .0008]], CREASE, blend=.0045, mode="sub"),
-             spl("head_line", [[-.030, .080, .0135, .0008], [-.004, .066, .0115, .001], [.028, .060, .0125, .001]], CREASE, blend=.0045, mode="sub"),
-             spl("heart", [[.042, .072, .012, .0008], [.016, .080, .0135, .001], [-.012, .087, .0135, .001]], CREASE, blend=.0045, mode="sub")]
+             spl("life", [[-.031, .082, 0.0129, .0006], [-.009, .068, 0.0114, .0006], [-.001, .044, 0.0134, .0006], [-.004, .018, 0.0174, .0006]], CREASE, blend=.0022, mode="sub"),
+             spl("head_line", [[-.030, .080, 0.0139, .0006], [-.004, .066, 0.0119, .0006], [.028, .060, 0.0129, .0006]], CREASE, blend=.0022, mode="sub"),
+             spl("heart", [[.042, .072, 0.0124, .0006], [.016, .080, 0.0139, .0006], [-.012, .087, 0.0139, .0006]], CREASE, blend=.0022, mode="sub")]
     fs = [finger(f"f{i}", b, t, r0, r1) for i, (b, t, r0, r1) in enumerate(fingers)]
     thumb = grp("thumb", [spl("bone", [[-.016, .026, .002, .016], [-.037, .051, .008, .0128], [-.050, .068, .012, .0118], [-.062, .096, .013, .0092]], SKIN),
                           rod("crease", [-.056, .064, .0235], [-.042, .074, .0235], .001, CREASE, mode="sub", blend=.0012, round_=1),
                           ell("nail", [-.0647, .092, .0075], [.012, .019, .007], NAIL, rz=27)], blend=.008)
-    web = spl("web", [[-.040, .056, .004, .007], [-.028, .068, .001, .006], [-.027, .082, 0, .007]], SKIN, blend=.01)
-    return [grp("palm", palm), web, thumb, *fs]
+    return [grp("palm", palm), thumb, *fs]
 
 def toes():
     out = []
@@ -229,7 +226,7 @@ def foot():
 @piece("arm")
 def arm():
     # adult arm 70 cm, hanging slantwise, palm forward
-    hand = grp("hand", hand_shapes(), at=[0, .185, 0], rotate=[0, 0, 180])
+    hand = grp("hand", [flip(q) for q in hand_shapes()], at=[0, .185, 0], rotate=[0, 0, 180])
     limb = grp("limb", [spl("fore", [[0, .200, 0, .0265], [0, .235, 0, .0260], [.002, .330, -.002, .034], [.006, .385, -.004, .036], [.008, .435, -.008, .030]], SKIN),
                         spl("upper", [[.008, .435, -.008, .030], [.010, .490, -.003, .037], [.014, .575, 0, .042], [.022, .66, 0, .047], [.030, .74, -.004, .050]], SKIN, blend=.012),
                         ell("flexor", [-.008, .365, .004], [.060, .13, .052], blend=.02, rz=4), ell("brach", [.026, .385, -.006], [.040, .13, .045], blend=.02, rz=-6),
@@ -240,7 +237,7 @@ def arm():
     g = big("arm", [hand, limb, cut], rotate=[0, 0, -28])
     # lift and centre so the lowest fingertip rests on the ground
     s, c = sn(-28), cs(-28)
-    low = min(x*s+y*c for x, y in ((.008, .005), (-.022, .015), (-.049, .045), (.040, .021), (.064, .089)))
+    low = min(x*s+y*c for x, y in ((-.008, .005), (.022, .015), (.049, .045), (-.040, .021), (-.064, .089)))
     g["at"] = P(-.13, -low+.0002, 0)
     return "Human arm from shoulder to fingertips: biceps, elbow, forearm, open hand, clean cut at the shoulder", [layer("Skin", "skin", [g], rough=.6)], {"mount": "surface"}
 
@@ -256,6 +253,17 @@ def leg():
                         ell("back_knee", [0, .475, -.122], [.042, .06, .024], CREASE, blend=.018, mode="sub")], blend=.014)
     g = big("leg", foot_shapes() + [limb, bx("cut", -.2, .2, .88, 1.1, -.25, .15, FLAT, mode="sub")])
     return "Human leg from thigh to toes: knee, shin, calf, ankle and foot, clean cut at the top", [layer("Skin", "skin", [g], rough=.6)]
+
+
+def flip(q):
+    """The same shape reflected in x."""
+    y = dict(q)
+    for k in ("at", "from", "to"):
+        if k in y: y[k] = [-y[k][0], *y[k][1:]]
+    if "points" in y: y["points"] = [[-v[0], *v[1:]] for v in y["points"]]
+    if "rotate" in y: y["rotate"] = [y["rotate"][0], -y["rotate"][1], -y["rotate"][2]]
+    if "children" in y: y["children"] = [flip(c) for c in y["children"]]
+    return y
 
 
 def ear_shapes(c=SKIN, dark=CREASE):
@@ -287,30 +295,31 @@ def head():
     skull = [spl("neck", [[0, -.02, -.014, .060], [0, .04, -.016, .052], [0, .11, -.010, .052]], C),
              ell("cranium", [0, .205, -.012], [.156, .186, .192], C, blend=.02),
              ell("face", [0, .162, .022], [.128, .160, .128], C, blend=.022),
-             spl("jaw", [[-.058, .150, .004, .018], [-.044, .112, .040, .016], [0, .092, .068, .017], [.044, .112, .040, .016], [.058, .150, .004, .018]], C, blend=.018),
+             spl("jaw", [[-.054, .150, .004, .017], [-.040, .112, .040, .015], [0, .092, .068, .017], [.040, .112, .040, .015], [.054, .150, .004, .017]], C, blend=.018),
+             ell("muzzle", [0, .122, .060], [.056, .046, .046], C, blend=.018),
              ell("chin", [0, .094, .072], [.044, .030, .028], C, blend=.012),
-             ell("cheek", [.038, .148, .058], [.042, .040, .036], C, blend=.022, mirror="x"),
+             ell("cheek", [.038, .148, .058], [.034, .036, .030], C, blend=.022, mirror="x"),
              spl("brow", [[-.060, .185, .056, .006], [-.032, .196, .079, .007], [0, .190, .080, .008], [.032, .196, .079, .007], [.060, .185, .056, .006]], C, blend=.018),
              ell("socket", [.031, .178, .092], [.038, .024, .024], C, blend=.012, mode="sub", mirror="x"),
              ell("eye", [.031, .1755, .0732], [.031, .019, .022], C, blend=.004, mirror="x"),
              spl("lid", [[.017, .173, .0835, .0012], [.031, .1715, .0852, .0014], [.046, .174, .0817, .0012]], D, blend=.001, mode="sub", mirror="x"),
-             spl("nose", [[0, .188, .080, .0068], [0, .165, .093, .0072], [0, .147, .105, .0098]], C, blend=.008),
+             spl("nose", [[0, .188, .080, .0068], [0, .165, .093, .0072], [0, .1455, .1035, .0092]], C, blend=.008),
              ell("wing", [.011, .1435, .092], [.017, .014, .018], C, blend=.005, mirror="x"),
              ell("nostril", [.0065, .1365, .099], [.006, .004, .009], D, blend=.001, mode="sub", mirror="x"),
-             spl("lip_up", [[-.022, .1185, .0815, .0025], [-.006, .1225, .0910, .0048], [0, .1212, .0910, .0045], [.006, .1225, .0910, .0048], [.022, .1185, .0815, .0025]], C, blend=.004),
-             spl("lip_low", [[-.019, .1155, .0815, .0028], [0, .1100, .0895, .0062], [.019, .1155, .0815, .0028]], C, blend=.004),
-             spl("mouth", [[-.025, .117, .085, .0011], [-.010, .1170, .0945, .0015], [0, .1158, .0945, .0015], [.010, .1170, .0945, .0015], [.025, .117, .085, .0011]], D, blend=.001, mode="sub")]
+             spl("lip_up", [[-.022, .1185, 0.0787, .0025], [-.006, .1225, 0.0868, .0038], [0, .1212, 0.0868, .0036], [.006, .1225, 0.0868, .0038], [.022, .1185, 0.0787, .0025]], C, blend=.004),
+             spl("lip_low", [[-.019, .1155, 0.0787, .0028], [0, .1100, 0.0855, .0048], [.019, .1155, 0.0787, .0028]], C, blend=.004),
+             spl("mouth", [[-.025, .117, 0.0822, .0011], [-.010, .1170, 0.0896, .0015], [0, .1158, 0.0896, .0015], [.010, .1170, 0.0896, .0015], [.025, .117, 0.0822, .0011]], D, blend=.001, mode="sub")]
     e = grp("ear", ear_shapes(C, D), at=[.076, .137, -.008], rotate=[0, 72, 0])
     ears = grp("ears", [e], mirror="x", blend=.004)
     g = big("head", skull+[ears, bx("cut", -.2, .2, -.2, 0, -.2, .2, D, mode="sub")])
-    return "Mannequin head with neck: brow, closed eyes, nose, lips, chin and ears", [layer("Plastic", "plastic", [g], rough=.55)], {"mount": "surface", "is": "head", "aka": ["mannequin head"]}
+    return "Mannequin head with neck: brow, closed eyes, nose, lips, chin and ears", [layer("Plastic", "plastic", [g], rough=.55, hollow=True)], {"mount": "surface", "sockets": {"head": {"takes": "head", "at": [0, .2, -.012], "size": .156}}}
 
 
 @piece("eye")
 def eye():
     # eyeball 2.4 cm, iris to the front, muscles and optic nerve behind
     W, I, Ir, M, T = "#f1ece6", "#5f7f9e", "#3f5670", "#c65f58", "#e9b9a8"
-    R = .012; Y = .0128
+    R = .012; Y = .0145
     def on(az, el, r): return [r*cs(el)*sn(az), Y+r*sn(el), r*cs(el)*cs(az)]
     ballg = [ball("sclera", [0, Y, 0], 2*R, W)]
     def cap(n, rr, z, c): return grp(n, [ball("s", [0, Y, 0], 2*rr, c), bx("front", -.02, .02, -.01, .04, z, .03, c, mode="intersect")])
