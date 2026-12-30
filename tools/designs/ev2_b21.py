@@ -5,8 +5,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
 from sdfkit import box, cyl, ball, grp, lin, rad, lathe, L
 from redo10 import rod, poly, plane
-from ev2_b04 import under, inflate
+from ev2_b04 import under, inflate, euler
 from ev2_b11 import T
+from beasts import Hide
 
 PR, TO = "everyday/props/household/", "everyday/props/tools/"
 OUT = {}
@@ -48,7 +49,7 @@ def magnifying_glass():
 # ================================================================ nail clippers
 @piece(PR)
 def nail_clippers():
-    CH, CH2, CH3, DK = "#cfd4da", "#aab0b8", "#e8ecf0", "#5c6068"
+    CH, CH2, CH3, DK = "#e6eaee", "#c4cad1", "#fbfcfd", "#5c6068"
     plan = lambda n, y0, y1, c, x0=-4.1, x1=4.2, w=1.5: grp(n, [box("b", [(x0+x1)/2, (y0+y1)/2, 0], [x1-x0, y1-y0, w], c, bevel=.85, round=.25)])
     low = [plan("base", .05, .42, CH2)]
     top = [rod("spring", (-3.7, 1.05, 0), (3.2, .50, 0), .16, CH2) | {"name": "spring"}]
@@ -61,7 +62,7 @@ def nail_clippers():
     pin = [cyl("post", [-2.45, 1.25, 0], .26, 2.3, CH2, round=.2), tube("loop", [-2.45, 2.25, 0], .55, .27, .34, CH, axis="z", rnd=.4),
            cyl("foot", [-2.45, .12, 0], .42, .20, CH2, round=.3)]
     rivets = [cyl("rivet", [3.4, .72, 0], .34, .28, CH3, round=.5), cyl("eye", [3.4, .88, 0], .13, .1, DK), cyl("rivet2", [2.3, .86, 0], .2, .16, CH3, round=.5)]
-    a, b = np.array((-2.75, 2.25, 0.)), np.array((3.7, 4.55, 0.))
+    a, b = np.array((-2.75, 2.2, 0.)), np.array((3.1, 5.6, 0.))
     d = b-a; l = float(np.linalg.norm(d)); ang = math.degrees(math.atan2(d[1], d[0])); m = (a+b)/2
     lever = [grp("lever", [box("bar", [0, 0, 0], [l, .42, 1.25], CH, bevel=.8, round=.35), box("pad", [l/2-.9, .02, 0], [1.9, .50, 1.46], CH3, bevel=.85, round=.35),
                            box("grip", [l/2-.9, .30, 0], [.14, .16, 1.6], CH2, mode="sub", repeat=lin(4, 1, 1, .36, 0, 0)),
@@ -192,7 +193,7 @@ def smoke_alarm():
 # ================================================================ syringe
 @piece(PR)
 def syringe():
-    CL, CL2, WH, BK, MK = "#eaf4f8", "#cfdfe8", "#f8fbfc", "#4a4e57", "#3d4450"
+    CL, CL2, WH, BK, MK = "#f6fdff", "#dcecf4", "#ffffff", "#4a4e57", "#3d4450"
     y = 1.75
     barrel = [along_x("barrel", 0, [[1.05, -4.0], [1.12, -3.8], [1.12, 4.6], [1.22, 4.8]], CL, y=y),
               along_x("nose", -4.0, [[.34, -1.9], [.40, -.95], [.62, -.85], [.62, -.25], [1.05, .05]], CL2, y=y),
@@ -201,7 +202,7 @@ def syringe():
     marks = [grp("scale", [box("tick", [0, y+1.12, .12], [.09, .12, .75], MK)], repeat=lin(11, 1, 1, .5, 0, 0), at=[1.1, 0, 0]),
              grp("long", [box("tick", [0, y+1.12, -.05], [.11, .12, 1.15], MK)], repeat=lin(3, 1, 1, 2.5, 0, 0), at=[1.1, 0, 0]),
              box("scale_line", [1.1, y+1.12, -.48], [5.1, .12, .09], MK)]
-    stopper = [along_x("seal", -1.9, [[1.0, -.75], [1.17, -.6], [1.17, -.3], [1.12, -.15], [1.12, .15], [1.17, .3], [1.17, .55], [.9, .7]], BK, y=y)]
+    stopper = [along_x("seal", -1.9, [[1.0, -.6], [1.17, -.45], [1.17, .3], [.9, .55]], BK, y=y)]
     rodp = [box("blade_h", [3.3, y, 0], [9.4, .28, 1.15], WH, round=.2), box("blade_v", [3.3, y, 0], [9.4, 1.15, .28], WH, round=.2),
             cyl("web", [5.5, y, 0], .75, .24, WH, axis="x"), cyl("pad", [8.15, y, 0], 1.45, .48, WH, axis="x", round=.4)]
     tg = T("syringe", ["needle-less syringe", "injection syringe", "medical syringe"], {"Plastic": "plastic", "Rubber": "rubber", "Plastic_plunger": "plastic"}, "surface", ["hospital", "laboratory"])
@@ -221,18 +222,18 @@ def toilet_paper():
             tube("wind1", [4.98, y, 0], 4.3, 4.18, .12, WH2, axis="x", mode="sub"), tube("wind2", [4.98, y, 0], 3.35, 3.23, .12, WH2, axis="x", mode="sub"),
             tube("wind3", [-4.98, y, 0], 4.0, 3.88, .12, WH2, axis="x", mode="sub")]
     def sheet():
-        ctl = np.array([(y+R-.14, 0), (y+R*.90, R*.52), (y+R*.55, R*.88), (y, R+.02), (y*.45, R+.25), (1.3, R+.7), (.25, R+1.6), (.18, R+3.1)], float)
+        ctl = np.array([(y+.02, R+.02), (y*.62, R+.08), (y*.3, R+.4), (1.0, R+.95), (.25, R+1.8), (.18, R+3.1)], float)
         pts = []
         for i in range(len(ctl)-1):
             q = [ctl[max(i-1, 0)], ctl[i], ctl[i+1], ctl[min(i+2, len(ctl)-1)]]
-            for t in (0, .34, .67):
+            for t in np.linspace(0, 1, 7)[:-1]:
                 pts.append(.5*((2*q[1]) + (-q[0]+q[2])*t + (2*q[0]-5*q[1]+4*q[2]-q[3])*t*t + (-q[0]+3*q[1]-3*q[2]+q[3])*t**3))
         pts.append(ctl[-1])
-        k = []
+        k = [grp("over", [cyl("o", [0, 0, 0], R+.16, 9.7, WH, axis="x"), cyl("i", [0, 0, 0], R-.14, 12, WH, axis="x", mode="sub"), box("quarter", [0, 4, 4], [12, 8, 8], WH, mode="intersect")], at=[0, y, 0])]
         for i, ((y0, z0), (y1, z1)) in enumerate(zip(pts, pts[1:])):
             dy, dz = y1-y0, z1-z0; l = math.hypot(dy, dz)
-            k.append(box(f"seg{i}", [0, (y0+y1)/2, (z0+z1)/2], [9.7, .30, l+.12], WH, rotate=[math.degrees(math.atan2(-dy, dz)), 0, 0]))
-        return grp("sheet", k, blend=.12)
+            k.append(box(f"seg{i}", [0, (y0+y1)/2, (z0+z1)/2], [9.7, .30, l+.1], WH, rotate=[math.degrees(math.atan2(-dy, dz)), 0, 0]))
+        return grp("sheet", k, blend=.1)
     paper = [sheet(), grp("tear", [box("notch", [0, .2, R+3.15], [.85, 2, .85], WH, rotate=[0, 45, 0])], repeat=lin(9, 1, 1, 1.15, 0, 0), mode="sub"),
              box("perforation", [0, .2, R+1.9], [10, 1, .07], WH2, mode="seam", blend=.12)]
     core = [tube("tube", [0, y, 0], 2.27, 1.85, 9.9, BR, axis="x"), tube("edge", [4.9, y, 0], 2.27, 2.05, .14, BR2, axis="x")]
@@ -275,25 +276,35 @@ def toothpaste():
 # ================================================================ trash bag
 @piece(PR)
 def trash_bag():
-    BK, BK2, BK3 = "#3b3e47", "#767d8b", "#4a4e59"
-    body = [ball("belly", [0, 19, 0], [50, 44, 46], BK), ball("sag_a", [-11, 12, 5], [30, 26, 28], BK, blend=6), ball("sag_b", [12, 11, -3], [31, 24, 30], BK, blend=6),
-            ball("sag_c", [3, 10, 10], [28, 22, 24], BK, blend=6), ball("shoulder", [1, 34, 0], [31, 28, 29], BK, blend=7),
-            lathe("neck", [0, 49, 0], [[11, -7], [6.5, -2], [3.4, 2.5], [3.0, 4.5], [3.5, 6]], BK, blend=4)]
+    BK, BK2, BK3 = "#3b3e47", "#666d7b", "#4c505c"
+    prof = [(18.5, 0), (23.5, 1.5), (26.0, 6), (26.2, 12), (24.6, 21), (21.6, 30), (17.0, 37), (11.0, 42.5), (5.6, 47), (3.4, 51), (3.6, 55.5)]
+    body = [lathe("sack", [0, 27.75, 0], [[r, h-27.75] for r, h in prof], BK),
+            ball("sag_a", [-10, 11, 6], [34, 24, 34], BK, blend=4), ball("sag_b", [11, 10, -5], [34, 22, 34], BK, blend=4)]
     R_ = random.Random(6)
+    def on(a, h, out=0.0):
+        r = float(np.interp(h, [q[1] for q in prof], [q[0] for q in prof])) + out
+        return (r*math.sin(a), h, r*math.cos(a))
     folds = []
-    for i in range(17):
-        a = math.radians(i*360/17 + R_.uniform(-8, 8)); s, c = math.sin(a), math.cos(a)
-        ln = R_.uniform(15, 29)
-        folds.append(spl(f"fold{i}", [(2.6*s, 53, 2.6*c, .5), (9.5*s, 45, 9.5*c, R_.uniform(1.3, 2.3)), (17*s, 48-ln, 17*c, .5)], BK2, mode="sub", blend=1.6))
-    for i, (p, q) in enumerate((((-22, 4, 11), (-8, 11, 22)), ((9, 3, 20), (21, 13, 12)), ((-6, 5, 22), (4, 16, 23)), ((23, 6, -8), (16, 20, -17)), ((-18, 6, -16), (-9, 19, -20)))):
-        folds.append(rod(f"crease{i}", p, q, .7, BK2, mode="sub", blend=2.4))
-    skirt = [ball(f"ear{i}", [22*math.sin(a), 1.6, 20*math.cos(a)], [13, 3.6, 7], BK3, rotate=[0, math.degrees(a)-90, 0], blend=4) for i, a in enumerate((.9, 2.3, 4.0, 5.3))]
+    def pleat(n, a, tw, h0, h1, r, c, sub):
+        pts = []
+        for k, t in enumerate(np.linspace(0, 1, 6)):
+            q = r*(.45, .8, 1.0, 1.0, .75, .3)[k]
+            pts.append((*on(a+tw*t, h0+(h1-h0)*t, .25*q if sub else -.55*q), q))
+        folds.append(spl(n, pts, c, mode="sub" if sub else "add", blend=1.0))
+    for i in range(14):
+        a = i*math.tau/14 + R_.uniform(-.06, .06); end = R_.uniform(26, 34) if i % 2 else R_.uniform(34, 40); tw = R_.uniform(-.2, .2)
+        pleat(f"ridge{i}", a, tw, 50, end, R_.uniform(1.6, 2.4), BK3, False)
+        pleat(f"groove{i}", a+math.pi/14, tw, 50, end+R_.uniform(-6, 4), 1.7, BK2 if i % 3 == 0 else BK3, True)
+    for i, (a, h, da, dh) in enumerate(((-.95, 26, .35, -15), (-.1, 19, .45, -11), (1.15, 25, -.3, -16), (2.1, 20, .4, -11), (-2.0, 25, -.4, -13), (3.0, 22, .35, -12))):
+        pleat(f"fold{i}", a, da, h, h+dh, 1.3, BK3, True)
+    skirt = [ball(f"ear{i}", [20*math.sin(a), 1.2, 18*math.cos(a)], [17, 3.0, 9], BK3, rotate=[0, math.degrees(a)-90, 0], blend=5) for i, a in enumerate((.9, 2.3, 4.0, 5.3))]
     knot = [ball("knot", [0, 56, 0], [8.4, 5.2, 8], BK, blend=1)]
-    for i, (a, tilt, ln) in enumerate(((0, 34, 11), (52, 55, 9), (105, 28, 12), (160, 50, 10), (215, 32, 11.5), (270, 60, 8.5), (320, 24, 12.5))):
+    for i, (a, tilt, ln) in enumerate(((0, 40, 10), (36, 62, 9), (72, 30, 11), (108, 55, 10), (144, 36, 11.5), (180, 62, 9), (216, 28, 11), (252, 58, 10), (288, 34, 11.5), (324, 60, 9), (40, 12, 9), (220, 14, 10))):
         t = math.radians(tilt); aa = math.radians(a)
         d = np.array((math.sin(t)*math.sin(aa), math.cos(t), math.sin(t)*math.cos(aa)))
         q = np.array((0, 56.5, 0.))
-        knot.append(spl(f"tuft{i}", [(*q, 1.6), (*(q+d*ln*.55), 2.3), (*(q+d*ln), .55)], BK3 if i % 2 else BK, blend=.5))
+        y_ = d; z_ = np.array((math.sin(aa+1.3), 0, math.cos(aa+1.3))); z_ = z_-y_*z_.dot(y_); z_ /= np.linalg.norm(z_)
+        knot.append(ball(f"tuft{i}", rv(q+d*ln*.5), [4.4, round(ln*1.15, 2), 1.7], BK3 if i % 2 else BK2, rotate=rv(euler(np.column_stack([np.cross(y_, z_), y_, z_]))), blend=.5))
     tg = T("trash_bag", ["garbage bag", "bin bag", "rubbish bag"], {"Plastic": "plastic"}, "ground", ["home", "street"])
     tg["layers"]["Plastic"]["hollow"] = True
     return "Full black plastic trash bag: a sagging lumpy belly with soft creases, folds gathered into a tied neck and a tuft of loose plastic on top.", tg, \
@@ -310,17 +321,17 @@ def tweezers():
         pts = []
         for i in range(len(ctl)-1):
             q = [ctl[max(i-1, 0)], ctl[i], ctl[i+1], ctl[min(i+2, len(ctl)-1)]]
-            for t in (0, .25, .5, .75):
+            for t in (0, .17, .33, .5, .67, .83):
                 pts.append(.5*((2*q[1]) + (-q[0]+q[2])*t + (2*q[0]-5*q[1]+4*q[2]-q[3])*t*t + (-q[0]+3*q[1]-3*q[2]+q[3])*t**3))
         pts.append(ctl[-1])
         k = []
         for i, ((x0, z0, w0), (x1, z1, w1)) in enumerate(zip(pts, pts[1:])):
             dx, dz = x1-x0, z1-z0; l = math.hypot(dx, dz)
-            k.append(box(f"a{i}", [(x0+x1)/2, y, s*(z0+z1)/2], [l+.06, (w0+w1)/2, .26], ST, rotate=[0, s*math.degrees(math.atan2(-dz, dx)), 0], round=.15))
+            k.append(box(f"a{i}", [(x0+x1)/2, y, s*(z0+z1)/2], [l+.14, (w0+w1)/2, .26], ST, rotate=[0, s*math.degrees(math.atan2(-dz, dx)), 0]))
         for j in range(7):
             x = .9-j*.34; z = .42+(.92-.42)*(2.6-x)/3.6
             k.append(box(f"ridge{j}", [x, y, s*(z+.13)], [.15, .86, .12], ST2, rotate=[0, s*-8, 0], round=.4))
-        return [grp("arm", k, blend=.05)]
+        return [grp("arm", k, blend=.08)]
     joint = [box("heel", [5.15, y, 0], [1.1, .98, .66], ST, bevel=.9, round=.35)]
     tg = T("tweezers", ["tweezer", "pincers"], {"Steel": "stainless_steel"}, "surface", ["bath", "laboratory"])
     return "Steel tweezers lying: two sprung arms joined at a rounded heel, bowing apart and closing toward flat angled tips, with ridged finger grips.", tg, \
@@ -358,13 +369,13 @@ def axe():
               box("end", [29.4, y, .2], [.7, 3.0, 3.2], WD2, round=.5)]
     # head in plan view (x, z): eye round the handle, blade flaring to +z with a curved edge
     def plan(n, pts, c, hy): return grp(n, [poly("p", [(x, -z) for x, z in pts], -hy, hy, c)], rotate=[-90, 0, 0])
-    head_pts = lambda: [plan("eye", [(25.4, -3.9), (31.8, -3.9), (31.8, 2.6), (25.4, 2.6)], IR, 2.4),
-                        plan("cheek", [(25.4, 1.6), (31.8, 1.6), (33.2, 7.0), (23.6, 7.0)], IR, 2.4),
-                        plan("blade", [(23.6, 6.8), (33.2, 6.8), (36.0, 12.6), (20.4, 12.6)], IR, 2.4)]
-    def wedge(n, c): return [plane("up", (0, 1, .165), (0, 2.35, 3.0), c, 80), plane("down", (0, -1, .165), (0, -2.35, 3.0), c, 80),
-                             cyl("curve", [28.2, 0, -.8], 14.6, 9, c, mode="intersect")]
-    head = [grp("head", [grp("outline", head_pts()), *wedge("w", IR), box("poll", [28.6, 0, -3.9], [6.8, 4.4, 1.0], IR2, round=.3)])]
-    edge = grp("edge", [grp("band", [cyl("o", [28.2, 0, -.8], 16, 9, ED), cyl("i", [28.2, 0, -.8], 12.2, 12, ED, mode="sub")]),
+    head_pts = lambda: [plan("eye", [(25.4, -3.9), (31.8, -3.9), (31.8, 2.6), (25.4, 2.6)], IR, 1.7),
+                        plan("cheek", [(25.4, 1.6), (31.8, 1.6), (33.2, 7.0), (23.6, 7.0)], IR, 1.7),
+                        plan("blade", [(23.6, 6.8), (33.2, 6.8), (37.0, 12.9), (19.0, 12.9)], IR, 1.7)]
+    def wedge(n, c): return [plane("up", (0, 1, .11), (0, 1.68, 3.0), c, 80), plane("down", (0, -1, .11), (0, -1.68, 3.0), c, 80),
+                             cyl("curve", [28.2, 0, .9], 12.2, 9, c, mode="intersect")]
+    head = [grp("head", [grp("outline", head_pts()), *wedge("w", IR), box("poll", [28.6, 0, -3.9], [6.8, 3.2, 1.0], IR2, round=.3)])]
+    edge = grp("edge", [grp("band", [cyl("o", [28.2, 0, .9], 16, 9, ED), cyl("i", [28.2, 0, .9], 10.0, 12, ED, mode="sub")]),
                         grp("skin", [grp("outline", inflate(head_pts(), .05, ED)), *wedge("w", ED)], mode="intersect")])
     # the head, half as large again about its eye
     head = [grp("big", [grp("back", head+[edge], at=[-28.6, 0, 0])], at=[24.0, y, 0], size=1.4)]
@@ -377,7 +388,7 @@ def axe():
 # ================================================================ binder
 @piece(TO)
 def binder():
-    GR, GR2, WH, PG, ST, DK = "#1f6b4c", "#175239", "#f2f1ec", "#e8e5da", "#c2c7ce", "#20221f"
+    GR, GR2, WH, PG, ST, DK = "#2b8a62", "#1c664a", "#f2f1ec", "#e8e5da", "#c2c7ce", "#20221f"
     H, W, D = 31.8, 7.6, 28.0
     covers = [grp("side", [box("board", [W/2-.22, H/2, 0], [.44, H, D], GR, round=.3)], mirror="x"),
               box("spine", [0, H/2, D/2-.3], [W, H, .6], GR, round=.3),
@@ -399,7 +410,7 @@ def binder():
 # ================================================================ open book
 @piece(TO)
 def book():
-    LE, LE2, PG, PG2, PG3 = "#7a3f31", "#5f2e24", "#f3ecd9", "#e3d9c0", "#cfc3a5"
+    LE, LE2, PG, PG2, PG3 = "#8a4434", "#6a3226", "#fbf3dd", "#e8dcc0", "#cdbf9c"
     D = 19.0
     cover = [grp("board", [box("b", [6.75, .28, 0], [13.3, .56, D+.9], LE, round=.3)], mirror="x"),
              box("spine", [0, .25, 0], [1.5, .5, D+.9], LE2, round=.4)]
@@ -414,7 +425,6 @@ def book():
                            box("line2", [12.5, 1.45, 0], [1.6, .06, D+1], PG3, mode="seam", blend=.09)], mirror="x", mode="seam", blend=.09),
              box("edge_front", [0, 1.1, D/2], [26, .06, .5], PG3, mode="seam", blend=.09), box("edge_front2", [0, 1.65, D/2], [26, .06, .5], PG3, mode="seam", blend=.09),
              box("edge_front3", [0, 2.2, D/2], [26, .06, .5], PG3, mode="seam", blend=.09)]
-    ribbon = [box("ribbon", [.0, 2.15, D/2+.05], [.55, .14, 2.4], "#b3362c", rotate=[22, 0, 0], round=.3)]
     tg = T("book", ["open book", "novel", "tome"], {"Leather": "leather", "Paper": "paper"}, "surface", ["library", "school", "home"])
     return "Open book lying flat: brown leather boards and spine, two page blocks arching out of the gutter, with leaf lines along the edges.", tg, \
         [lay("Leather", cover, .55), lay("Paper", pages, .92)]
@@ -431,11 +441,11 @@ def book_stack():
     for i, (c, w, d, h, dx, dz, ry) in enumerate(books):
         t = .42
         k = [box("low", [0, t/2, 0], [w, t, d], c, round=.3), box("top", [0, h-t/2, 0], [w, t, d], c, round=.3),
-             grp("spine", [cyl("s", [0, 0, 0], 1, w, c, axis="x", round=.04) | {"size": [w, h, 2.0]}, box("half", [0, 0, 5], [w+2, h+2, 10], c, mode="intersect")], at=[0, h/2, d/2-.75]),
+             grp("spine", [cyl("s", [0, 0, 0], 1, w, c, axis="x", round=.04) | {"size": [h, w, 2.0]}, box("half", [0, 0, 5], [w+2, h+2, 10], c, mode="intersect")], at=[0, h/2, d/2-.75]),
              box("back", [0, h/2, d/2-.75], [w, h, .4], c)]
         p = [box("leaves", [0, h/2, -.35], [w-.8, h-2*t+.04, d-1.5], PG),
              box("lines", [0, h/2, -.35], [w+1, .06, d+1], PG2, mode="seam", blend=.1, repeat=lin(1, 3, 1, 0, (h-2*t)/4, 0))]
-        g = [grp(f"band{j}", [cyl("s", [0, 0, 0], 1, .45, GO, axis="x") | {"size": [.45, h+.06, 2.1]}, box("half", [0, 0, 5], [2, h+2, 10], GO, mode="intersect")],
+        g = [grp(f"band{j}", [cyl("s", [0, 0, 0], 1, .45, GO, axis="x") | {"size": [h+.06, .45, 2.1]}, box("half", [0, 0, 5], [2, h+2, 10], GO, mode="intersect")],
                  at=[x, h/2, d/2-.75]) for j, x in enumerate((-w/2+2.2, -w/2+3.2, w/2-2.2))]
         for tgt, shapes in ((cov, k), (pag, p), (gold, g)):
             tgt.append(grp(f"book{i}", shapes, at=[dx, round(y, 3), dz], rotate=[0, ry, 0]))
