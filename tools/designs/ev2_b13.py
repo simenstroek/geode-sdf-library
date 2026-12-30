@@ -94,7 +94,7 @@ def iceberg():
             l = math.hypot(nx, nz); tilt = bev*rnd.uniform(.5, 1.4)
             kids.append(plane(f"side{i}", [nx/l, tilt, nz/l], [(a[0]+b[0])/2, (y0+y1)/2, (a[1]+b[1])/2], c, 9))
         return grp(n, kids)
-    ICE, MID, DEEP, SNOW = "#d9f2fb", "#bfe6f7", "#9fd4ee", "#f4fcff"
+    ICE, MID, DEEP, SNOW = "#e6f8ff", "#bde9fc", "#8fd0f2", "#fbfeff"
     shelf.append(slab("shelf", [(2.7, .5), (1.6, 1.85), (-.4, 2.1), (-2.2, 1.45), (-2.85, -.1), (-1.9, -1.65), (.3, -2.0), (2.2, -1.25)], 0, .42, DEEP, .35))
     shelf.append(slab("step", [(2.1, .3), (1.1, 1.45), (-.8, 1.6), (-2.1, .7), (-2.0, -.8), (-.4, -1.5), (1.5, -1.2)], .38, .72, MID, .45))
     body = [peak("shoulder", (-.6, .55, .3), 1.05, 2.05, 6, ICE, 1.1), peak("shoulder2", (.45, .55, -.1), 1.1, 2.4, 6, SNOW, 2.0), peak("main", (-.15, .55, -.15), 1.55, 3.05, 7, ICE), peak("top", (-.02, 1.85, -.2), .72, 1.85, 6, SNOW, .4),
@@ -109,17 +109,20 @@ def iceberg():
 @piece
 def jade():
     def stone(g, c):
-        return [ball("a", [-.008, .110, 0], P(.175+g, .125+g, .122+g), c), ball("b", [.028, .098, .004], P(.16+g, .11+g, .12+g), c, blend=.03),
-                ball("t", [-.026, .140, -.004], P(.105+g, .09+g, .095+g), c, blend=.035)]
+        return [ball("a", [-.004, .102, 0], P(.196+g, .104+g, .132+g), c), ball("b", [.040, .094, .006], P(.13+g, .090+g, .118+g), c, blend=.03),
+                ball("t", [-.022, .126, -.004], P(.112+g, .096+g, .098+g), c, blend=.04)]
     kids = stone(0, "#3c9a58")
     rnd = random.Random(31)
-    for j, (c, g, m, lo, hi) in enumerate((("#4fae68", .0008, 9, .022, .055), ("#2f8449", .0012, 8, .02, .05), ("#86cc92", .0016, 9, .007, .022))):
+    for j, (c, g, m, lo, hi) in enumerate((("#56b472", .0008, 8, .04, .08), ("#2b7c44", .0012, 7, .035, .07))):
         where = []
         for i in range(m):
-            yy = rnd.uniform(-.7, .9); a = i*2.4+j; q = math.sqrt(1-yy*yy)
-            where.append(ball(f"w{i}", P(.084*q*math.cos(a), .112+.064*yy, .062*q*math.sin(a)), P(rnd.uniform(lo, hi), rnd.uniform(lo, hi)*.55, rnd.uniform(lo, hi)), c,
-                              rotate=P(rnd.uniform(-40, 40), rnd.uniform(0, 180), rnd.uniform(20, 70))))
+            yy = rnd.uniform(-.6, .9); a = i*2.4+j; q = math.sqrt(1-yy*yy)
+            where.append(ball(f"w{i}", P(.09*q*math.cos(a), .112+.056*yy, .066*q*math.sin(a)), P(rnd.uniform(lo, hi), rnd.uniform(lo, hi)*.35, rnd.uniform(lo, hi)*.7), c,
+                              rotate=P(rnd.uniform(-40, 40), rnd.uniform(0, 180), rnd.uniform(25, 60)), blend=.012 if i else 0))
         kids.append(grp(f"mottle{j}", stone(g, c)+[grp("where", where, mode="intersect")]))
+    for i, (at, size, rot) in enumerate((((.01, .14, .05), (.11, .0032, .08), (0, 20, 34)), ((-.035, .12, .06), (.06, .0028, .07), (0, -10, -48)),
+                                         ((.05, .10, .055), (.05, .0026, .07), (0, 30, 62)), ((-.01, .14, -.055), (.12, .003, .08), (0, 0, -28)), ((.0, .165, .0), (.10, .10, .0026), (0, 55, 0)))):
+        kids.append(grp(f"vein{i}", stone(.0018, "#a6dcae")+[box("slab", P(*at), P(*size), "#a6dcae", rotate=P(*rot), mode="intersect")]))
     W, W2 = "#7a4526", "#935a32"
     wood = [lathe("foot", [0, .014, 0], [[.085, -.014], [.093, -.006], [.082, .004], [.074, .014]], W),
             cyl("waist", [0, .033, 0], .066, .014, W2, round=.3),
@@ -144,11 +147,11 @@ def moss_rock():
         return grp(n, [grp("coat", rock(g, c)), grp("where", [ball(f"w{i}", P(*p), P(*s), c, rotate=P(*q)) for i, (p, s, q) in enumerate(blobs)], mode="intersect")])
     moss = [area("cap", [((-.12, .86, -.04), (1.05, .52, .85), (0, 10, 8)), ((.22, .72, .22), (.56, .44, .6), (20, 0, -30)), ((-.52, .66, .1), (.4, .5, .42), (0, 0, 35)),
                          ((.1, .55, .46), (.2, .48, .34), (0, 0, 12)), ((.48, .53, .2), (.42, .3, .5), (0, 0, -20)), ((-.3, .7, -.35), (.46, .36, .34), (0, 30, 20)), ((.3, .66, -.3), (.5, .3, .36), (0, -30, -25))], MOSS, .036),
-            area("foot", [((.62, .03, .36), (.55, .2, .5), (0, 30, 0)), ((-.4, .02, .40), (.66, .22, .40), (0, -20, 0)), ((-.2, .25, -.52), (.6, .55, .4), (0, 0, 25))], "#4d6c1c", .038),
+            area("foot", [((.62, .03, .36), (.55, .2, .5), (0, 30, 0)), ((-.2, .25, -.52), (.6, .55, .4), (0, 0, 25))], "#4d6c1c", .038),
             area("light", [((-.2, .93, .06), (.6, .24, .44), (0, -25, 6)), ((.28, .76, .3), (.3, .22, .3), (0, 0, -30)), ((-.5, .72, .2), (.22, .2, .22), (0, 0, 0))], "#83a32c", .048)]
     rnd = random.Random(3)
-    for i, p in enumerate([(-.3, .86, .12), (.02, .9, -.1), (-.08, .86, .2), (.18, .82, .08), (-.46, .74, -.02), (-.3, .84, -.2), (.34, .66, .28), (.13, .6, .45), (.5, .56, .25), (.6, .08, .40), (-.4, .07, .40)]):
-        moss.append(ball(f"tuft{i}", P(*p), P(rnd.uniform(.16, .24), rnd.uniform(.05, .075), rnd.uniform(.14, .2)), MOSS, blend=.03))
+    for i, p in enumerate([(-.3, .86, .12), (.02, .9, -.1), (-.08, .86, .2), (.18, .82, .08), (-.46, .74, -.02), (-.3, .84, -.2), (.34, .66, .28), (.13, .6, .45), (.5, .56, .25), (.6, .08, .40), (-.4, .07, .40), (-.27, .06, .46), (-.52, .08, .34)]):
+        moss.append(ball(f"tuft{i}", P(*p), P(rnd.uniform(.16, .24), rnd.uniform(.038, .055), rnd.uniform(.14, .2)), MOSS, blend=.05))
     moss.append(box("floor", [0, -.5, 0], [3, 1, 3], MOSS, mode="sub"))
     save("moss_rock", "Grey boulder of three faceted masses with a thick ragged cap of moss hugging its top and creeping up from the foot.",
          [L("Stone", [grp("Rock", [grp("all", stone)], size=.97)], .9), L("Moss", [grp("Cover", [grp("all", moss)], size=.97)], .95)])
@@ -190,20 +193,24 @@ def mud_puddle():
 def puddle():
     BASE, EDGE, HI, DEEP = "#8cc4e4", "#b9def4", "#eefaff", "#76b2d8"
     lobes = [(0, 0, .46), (.40, .08, .30), (-.42, -.02, .32), (-.14, .32, .24), (.20, -.30, .28), (.62, .22, .14), (-.66, .12, .13),
-             (.34, .36, .15), (-.34, -.36, .15), (.60, -.24, .11)]
-    bays = [(.56, -.02, .055), (-.60, -.24, .12), (.02, -.66, .13), (.10, .62, .12), (-.52, .36, .13)]
+             (.34, .36, .15), (-.34, -.36, .15), (.60, -.24, .11), (.50, -.06, .14)]
+    bays = [(-.60, -.24, .12), (.02, -.66, .13), (.10, .62, .12), (-.52, .36, .13)]
     sheet = lambda n, c, g, y, h: blob(n, lobes, y, h, c, .09, bays, rd=.08, grow=g)
     kids = [sheet("water", BASE, 0, 0, .030),
-            grp("rim", [sheet("outer", EDGE, 0, .004, .034), sheet("inner", EDGE, -.038, -.02, .2) | {"mode": "sub"}])]
-    for i, (ro, w, c) in enumerate(((.31, .03, EDGE), (.21, .028, HI), (.11, .026, EDGE))):
-        kids.append(grp(f"ripple{i}", [cyl("o", [0, .036, 0], ro, .012, c, round=.8), cyl("i", [0, .036, 0], ro-w, .06, c, mode="sub")], at=[.04, 0, .02]))
-    kids.append(ball("drop_mid", [.04, .036, .02], [.055, .018, .055], HI))
-    for i, (x, z, sx, sz, a) in enumerate(((-.40, -.14, .24, .055, 28), (-.50, .04, .07, .04, 28), (.40, .26, .14, .04, -20))):
-        kids.append(ball(f"glint{i}", P(x, .034, z), P(sx, .012, sz), HI, rotate=[0, a, 0]))
-    for i, (x, z, d, fx, fz) in enumerate(((-.90, -.14, .14, -.66, .0), (-.72, -.36, .08, -.55, -.12), (.86, -.30, .15, .62, -.22), (.66, -.50, .075, .45, -.36), (.90, .10, .06, .7, .14))):
-        kids.append(ball(f"drop{i}", P(x, .012, z), P(d*1.2, .05, d), BASE))
-        kids.append(ball(f"drop_gl{i}", P(x-d*.18, .034, z-d*.1), P(d*.4, .012, d*.2), HI))
-        kids.append(rod(f"film{i}", (x, 0, z), (fx*.6, 0, fz*.6), .0045, BASE))
+            grp("rim", [sheet("outer", EDGE, 0, .004, .034), sheet("inner", EDGE, -.026, -.02, .2) | {"mode": "sub"}])]
+    for i, (ro, w, c) in enumerate(((.34, .034, HI), (.23, .030, EDGE), (.12, .028, HI))):
+        kids.append(grp(f"ripple{i}", [cyl("o", [0, .034, 0], ro, .014, c, round=.8), cyl("i", [0, .034, 0], ro-w, .06, c, mode="sub")], at=[.02, 0, .02]))
+    kids.append(ball("drop_mid", [.02, .034, .02], [.06, .022, .06], HI))
+    for i, (x, z, sx, sz, a) in enumerate(((-.46, -.08, .20, .045, 28), (.46, .20, .14, .04, -20))):
+        kids.append(ball(f"glint{i}", P(x, .033, z), P(sx, .012, sz), HI, rotate=[0, a, 0]))
+    def edge(a):
+        ux, uz = math.cos(a), math.sin(a); t = 1.2
+        while t > 0 and not (any(math.hypot(t*ux-x, t*uz-z) < r for x, z, r in lobes) and not any(math.hypot(t*ux-x, t*uz-z) < r for x, z, r in bays)): t -= .004
+        return ux, uz, t
+    for i, (deg, d) in enumerate(((188, .15), (222, .09), (-22, .16), (-55, .09), (14, .065), (128, .08))):
+        ux, uz, t = edge(math.radians(deg)); q = t+d*.42; x, z = ux*q, uz*q
+        kids.append(ball(f"drop{i}", P(x, .010, z), P(d*1.15, .052, d), BASE))
+        kids.append(ball(f"drop_gl{i}", P(x-d*.16, .033, z-d*.1), P(d*.42, .012, d*.22), HI))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], BASE, mode="sub"))
     save("puddle", "Flat blue puddle with a wavy outline of bays and lobes, a rounded rim, three ripple rings, glints and a few drops.",
          [L("Clear_glass", [grp("Water", [grp("all", kids)], size=.89)], .08, .1)])
@@ -217,8 +224,8 @@ def sand_pile():
         return lathe(n, [at[0], at[1]+h/2, at[2]], [[r4(a*r), r4(b*h-h/2)] for a, b in pr], c, **k)
     kids = [cone("main", (-.08, 0, -.04), .66, .56, SAND), cone("shoulder", (.12, 0, .06), .50, .33, SAND, blend=.07),
             cone("spur", (-.34, 0, .14), .36, .24, SAND, blend=.06), cone("small", (.54, 0, .34), .30, .23, LIGHT, blend=.035)]
-    kids.append(blob("skirt", [(-.08, -.04, .68), (.34, .2, .42), (-.55, .18, .25), (.62, .40, .24), (.30, -.42, .24), (-.45, -.42, .26), (.80, .18, .10), (-.78, -.1, .10), (-.12, .62, .15), (.2, -.68, .08)], 0, .022, DARK, .04, rd=.4))
-    for i, (x, z, d) in enumerate(((-.86, .22, .06), (.88, .44, .05), (.56, -.50, .055), (-.55, .55, .045))):
+    kids.append(blob("skirt", [(-.08, -.04, .68), (.34, .2, .42), (-.55, .18, .25), (.62, .40, .24), (.30, -.42, .24), (-.45, -.42, .26), (.80, .18, .10), (-.78, -.1, .10), (-.12, .62, .15), (.2, -.68, .08)], 0, .022, "#d6b06c", .04, rd=.4))
+    for i, (x, z, d) in enumerate(((-.80, .20, .07), (.80, .40, .06), (.50, -.46, .065), (-.51, .50, .055))):
         kids.append(ball(f"spill{i}", P(x, d*.15, z), P(d*1.5, d*.55, d*1.2), SAND))
         kids.append(rod(f"tie{i}", (x, .004, z), (x*.55, .004, z*.55), .0045, DARK))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], SAND, mode="sub"))
@@ -257,15 +264,15 @@ def seeds():
 def snow_pile():
     W, B = "#f4f8fc", "#e2ecf6"
     def m(n, at, r, h, c=W, **k):
-        pr = [(1.0, 0), (.90, .17), (.66, .42), (.42, .66), (.22, .87), (0, 1)]
+        pr = [(1.0, 0), (.84, .17), (.58, .43), (.34, .68), (.15, .89), (0, 1)]
         return lathe(n, [at[0], h/2, at[2]], [[r4(a*r), r4(b*h-h/2)] for a, b in pr], c, **k)
     kids = [m("main", (-.04, 0, -.04), .66, .66), m("right", (.34, 0, .08), .46, .40, blend=.08), m("left", (-.40, 0, .12), .40, .33, blend=.07),
             m("front", (.02, 0, .36), .36, .26, blend=.07), m("back", (.10, 0, -.38), .40, .34, blend=.07)]
     for i, (p, s) in enumerate((((-.16, .42, .16), (.34, .22, .3)), ((.14, .36, .22), (.30, .2, .28)), ((.12, .46, -.12), (.26, .24, .26)), ((-.3, .24, .3), (.3, .18, .26)),
                                 ((.46, .2, .24), (.28, .18, .24)), ((-.36, .3, -.18), (.3, .22, .28)), ((.3, .24, -.3), (.3, .2, .26)), ((-.05, .6, -.03), (.2, .16, .2)))):
-        kids.append(ball(f"lump{i}", P(*p), P(*s), W, blend=.045))
+        kids.append(ball(f"lump{i}", P(*p), P(s[0]*1.08, s[1]*.72, s[2]*1.08), W, blend=.09))
     kids.append(blob("skirt", [(0, 0, .70), (.46, .2, .32), (-.52, .06, .30), (.1, .52, .24), (-.3, -.48, .24), (.42, -.40, .22), (.80, .06, .12), (-.82, -.12, .11), (-.42, .50, .14)], 0, .05, B, .05, rd=.7))
-    for i, (x, z, d) in enumerate(((.93, .28, .12), (-.82, .42, .14), (.58, -.60, .11), (.40, .72, .10), (-.90, -.30, .08), (-.16, .83, .07))):
+    for i, (x, z, d) in enumerate(((.84, .24, .12), (-.74, .38, .14), (.52, -.54, .11), (.36, .66, .10), (-.80, -.27, .08), (-.15, .75, .07))):
         kids.append(ball(f"clod{i}", P(x, d*.25, z), P(d*1.2, d*.75, d), W))
         kids.append(rod(f"tie{i}", (x, .006, z), (x*.55, .006, z*.55), .006, B))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], B, mode="sub"))
@@ -313,7 +320,8 @@ def thorn_branch():
     def thorn(n, base, d, l, r=.019):
         d = unit(d); tip = add(base, mul(d, l))
         if tip[1] < .008: tip[1] = .008
-        wood.append(rod(n, base, tip, r, THORN, cone=.93, rd=0))
+        u = [tip[j]-base[j] for j in range(3)]; ln = math.sqrt(sum(x*x for x in u))
+        wood.append(cyl(n, P(*add(base, mul(u, .5))), r, ln, THORN, cone=.96, rotate=along(u)))
         wood.append(ball(n+"_root", P(*add(base, mul(d, .022))), [r*2.1]*3, "#a5744a"))
     path = main
     k = 0
@@ -323,7 +331,7 @@ def thorn_branch():
             p = [a[j]+(b[j]-a[j])*f for j in range(3)]
             q = [u[j]*math.cos(math.radians(ang))+v[j]*math.sin(math.radians(ang)) for j in range(3)]
             if q[1] < -.35: q = [q[0], -.1, q[2]]
-            thorn(f"thorn{k}", p, add(q, mul(t, rnd.uniform(.2, .55))), rnd.uniform(.11, .16)); k += 1
+            thorn(f"thorn{k}", p, add(q, mul(t, rnd.uniform(.2, .55))), rnd.uniform(.13, .18), .022); k += 1
     for i, tw in enumerate(twigs):
         thorn(f"tip{i}", tw[2], [tw[2][j]-tw[1][j] for j in range(3)], .09, .012)
         thorn(f"mid{i}", tw[1], [(-1)**i, .8, .4], .09, .015)
@@ -334,12 +342,12 @@ def thorn_branch():
 
 def ivy_leaf(n, at, normal, down, s, c, vein):
     """Ivy leaf of height about s: three pointed lobes, hanging tip along `down`, its face to `normal`; local y is up to the stalk."""
-    th = .022
+    th = .030
     def lobe(nm, pts): return poly(nm, [(x*s, y*s) for x, y in pts], -th/2, th/2, c)
-    kids = [lobe("tip", [(-.22, -.08), (0, -.64), (.22, -.08), (.10, .22), (-.10, .22)]),
-            lobe("right", [(.0, -.14), (.60, -.12), (.26, .16), (.14, .36), (0, .24)]),
-            lobe("left", [(.0, -.14), (-.60, -.12), (-.26, .16), (-.14, .36), (0, .24)])]
-    for i, (x, y) in enumerate(((0, -.56), (.50, -.11), (-.50, -.11))):
+    kids = [lobe("tip", [(-.22, -.08), (-.05, -.60), (.05, -.60), (.22, -.08), (.10, .22), (-.10, .22)]),
+            lobe("right", [(.0, -.14), (.56, -.16), (.57, -.06), (.26, .16), (.14, .36), (0, .24)]),
+            lobe("left", [(.0, -.14), (-.56, -.16), (-.57, -.06), (-.26, .16), (-.14, .36), (0, .24)])]
+    for i, (x, y) in enumerate(((0, -.52), (.48, -.11), (-.48, -.11))):
         kids.append(rod(f"vein{i}", (0, .16*s, th/2), (x*s*.84, y*s*.84, th/2), .0058, vein))
     return grp(n, kids, at=P(*at), rotate=facing(normal, mul(down, -1)))
 
@@ -378,12 +386,13 @@ def vine():
             o = [math.cos(a), 0, math.sin(a)]; side = [-o[2], 0, o[0]]; sg = 1 if k % 2 else -1
             y = p[1]+rnd.uniform(-.03, .05)
             young = y > 1.55
-            s = rnd.uniform(.17, .23)*(1-.35*max(0, y-1.35))
-            q = add([p[0], y, p[2]], mul(o, .075+rnd.uniform(0, .04)), mul(side, sg*.055))
+            s = rnd.uniform(.21, .28)*(1-.35*max(0, y-1.35))
+            q = add([p[0], y, p[2]], mul(o, .09+rnd.uniform(0, .04)), mul(side, sg*.055))
             q[1] = max(q[1], .12)
             down = unit(add([0, -1, 0], mul(side, sg*.6), mul(o, .25)))
             normal = unit(add(o, [0, rnd.uniform(.25, .7), 0], mul(side, sg*.25)))
             c = rnd.choice(["#78b038", "#8cc044"]) if young else rnd.choice(greens)
+            if n == 11: s *= .93; q = add(q, mul(o, -.012))      # this one left a one-cell sliver for the validator
             d2 = sum(a_*b_ for a_, b_ in zip(down, normal)); down = unit([down[j]-d2*normal[j] for j in range(3)])
             stalk = add(q, mul(down, -.19*s))
             stems.append(rod(f"stalk{n}", p[:3], stalk, .010, "#76803a", rd=.8))
@@ -409,14 +418,14 @@ def violet():
         soil.append(ball(f"clod{i}", P(*V(x, .006, z)), P(*V(d, d*.6, d)), "#6b4a30"))
     leaves, flowers = [], []
     def heart(n, at, normal, tip, s, c):
-        th = .0042*S
+        th = .0058*S
         kids = []
         for m in (1, -1):
             kids.append(ball(f"half{'r' if m > 0 else 'l'}", P(m*.19*s, .06*s, 0), P(.58*s, .76*s, th), c, rotate=P(0, 0, m*28)))
-        kids.append(poly("point", [(-.43*s, -.04*s), (0, -.56*s), (.43*s, -.04*s), (.2*s, .14*s), (-.2*s, .14*s)], -th*.42, th*.42, c))
-        kids.append(rod("rib", (0, .26*s, th*.42), (0, -.42*s, th*.42), .0014*S, "#93bc58"))
+        kids.append(poly("point", [(-.43*s, -.04*s), (-.08*s, -.50*s), (.08*s, -.50*s), (.43*s, -.04*s), (.2*s, .14*s), (-.2*s, .14*s)], -th*.42, th*.42, c))
+        kids.append(rod("rib", (0, .22*s, th*.36), (0, -.36*s, th*.36), .0013*S, "#93bc58"))
         for m in (1, -1):
-            kids.append(rod(f"vein{m+1}", (0, .06*s, th*.42), (m*.27*s, -.06*s, th*.42), .0011*S, "#93bc58"))
+            kids.append(rod(f"vein{m+1}", (0, .18*s, th*.36), (m*.29*s, .02*s, th*.36), .0011*S, "#93bc58"))
         return grp(n, kids, at=P(*at), rotate=facing(normal, mul(tip, -1)))
     specs = [(10, .066, .040, .046, "#3f7d30"), (62, .060, .052, .042, "#4f9038"), (118, .068, .036, .046, "#356e2a"), (170, .058, .060, .040, "#4f9038"),
              (225, .064, .045, .044, "#3f7d30"), (292, .062, .050, .042, "#356e2a"), (338, .052, .068, .038, "#57993c"), (92, .030, .050, .036, "#57993c"), (262, .032, .064, .034, "#4f9038")]
@@ -561,11 +570,11 @@ def cement_bag():
     cement = [grp("fill", body(-.007, GREY)), box("fill_top", [0, .8, 0], [1, .5, 1], GREY, mode="sub")]
     pr = [grp(f"band_{n}", body(.0022, GREY)+[box("range", [0, y, 0], [.30, h, .4], GREY, mode="intersect")]) for n, y, h in (("top", .455, .075), ("low", .095, .062))]
     pr.append(grp("band_mid", body(.0022, "#a8906a")+[box("range", [0, .140, 0], [.30, .008, .4], "#a8906a", mode="intersect")]))
-    tape = [rod("seam_thread", (-.196, .566, .0148), (.196, .566, .0148), .0030, THREAD), rod("seam_back", (-.196, .566, -.0148), (.196, .566, -.0148), .0030, THREAD)]
+    tape = [rod("seam_thread", (-.196, .566, .0262), (.196, .566, .0262), .0030, THREAD), rod("seam_back", (-.196, .566, -.0262), (.196, .566, -.0262), .0030, THREAD)]
     for i in range(24):
         x = -.184+i*.016
-        for m, z in ((1, .0152), (-1, -.0152)):
-            tape.append(rod(f"stitch{i}_{m+1}", (x-.0055, .558, z), (x+.0055, .575, z), .0032, THREAD))
+        for m, z in ((1, .0274), (-1, -.0274)):
+            tape.append(rod(f"stitch{i}_{m+1}", (x-.0055, .556, z+m*.0008), (x+.0055, .576, z-m*.0012), .0036, THREAD))
     for m in (1, -1):
         tape += [ball(f"knot{m+1}", [m*.198, .566, 0], [.022, .018, .034], THREAD),
                  rod(f"tail{m+1}a", (m*.200, .566, .004), (m*.214, .510, .012), .0036, THREAD, rd=.9), rod(f"tail{m+1}b", (m*.200, .566, -.002), (m*.207, .500, -.010), .0036, THREAD, rd=.9),

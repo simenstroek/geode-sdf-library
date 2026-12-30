@@ -88,22 +88,22 @@ def yeti():
 # ================================================================ kimono
 @piece
 def kimono():
-    PEACH, PINK, CORAL, ROSE, OBI, OBI2, CORD, WHITE, GOLD, IN = "#f4d2b4", "#eeaa9c", "#dd7b70", "#d98577", "#ecd29a", "#dcb870", "#a9603c", "#fbf5ea", "#cf9a35", "#a8605c"
+    PEACH, PINK, CORAL, ROSE, OBI, OBI2, CORD, WHITE, GOLD, IN = "#f4d2b4", "#eeaa9c", "#dd7b70", "#d98577", "#dfb44e", "#bd8a30", "#a9603c", "#fbf5ea", "#cf9a35", "#a8605c"
     A, B_ = .30, .130
     def zf(x): return B_*math.sqrt(1-(x/A)**2)
     def body(g, c, n="body"):
         lo = [(-.270-g, -g), (.270+g, -g), (.205+g, 1.06), (-.205-g, 1.06)]
         up = [(-.205-g, 1.0), (.205+g, 1.0), (.232+g, 1.27), (.212+g, 1.40+g), (.085+g, 1.465+g), (-.085-g, 1.465+g), (-.212-g, 1.40+g), (-.232-g, 1.27)]
-        return grp(n, [grp("front", [poly("lo", lo, -.2, .2, c), poly("up", up, -.2, .2, c)]), cyl("oval", [0, .74, 0], 1, 1.5+2*g, c, mode="intersect") | {"size": [2*(A+g), 1.5+2*g, 2*(B_+g)]}])
+        return grp(n, [grp("front", [poly("lo", lo, -.2, .2, c), poly("up", up, -.2, .2, c)]), cyl("oval", [0, .74, 0], 1, 1.5+2*g, c, mode="intersect", blend=.025) | {"size": [2*(A+g), 1.5+2*g, 2*(B_+g)]}])
     ground = box("ground", [0, -.5, 0], [3, 1, 3], PEACH, mode="sub")
     neck = [poly("vee", [(-.072, 1.50), (.072, 1.50), (.0, 1.33)], .0, .3, IN, mode="sub"), cyl("neck_hole", [0, 1.46, -.005], .070, .16, IN, mode="sub")]
     inner = body(-.018, IN, "hollow") | {"mode": "sub"}
     main = grp("robe", [body(0, PEACH), inner, *neck, box("front_edge", [.075, .46, .13], [.006, .92, .06], ROSE, mode="seam", blend=.007), ground])
-    SL = dict(at=[.380, .995, 0], size=[.29, .81, .115], rot=[0, 0, 15])
+    OUTL = [(.10, 1.455), (.20, 1.425), (.285, 1.375), (.345, 1.305), (.40, 1.18), (.575, .71), (.568, .65), (.525, .615), (.37, .585), (.318, .60), (.28, .66), (.10, 1.42)]
     def sleeve(g, c, n):
-        bag = box("bag", SL["at"], [SL["size"][0]+2*g, SL["size"][1]+2*g, SL["size"][2]+2*g], c, rotate=SL["rot"], round=.55, cone=.22)
-        return grp(n, [bag])
-    mouth = lambda: box("mouth", [.515, .985, 0], [.075, .34, .055], IN, rotate=[0, 0, 15], mode="sub", round=.5)
+        k = poly("shape", [(x+g*(1 if x > .3 else -.2), y+g*(1 if y > 1.0 else -1)) for x, y in OUTL], -.09, .09, c)
+        return grp(n, [k, cyl("soft", [.22, 1.0, 0], 1, 2, c, mode="intersect", blend=.03) | {"size": [.86+2*g, 2, .135+2*g]}])
+    mouth = lambda: poly("mouth", [(.385, 1.19), (.47, 1.22), (.595, .76), (.51, .73)], -.03, .03, IN, mode="sub")
     sleeves = grp("sleeves", [grp("sleeve", [sleeve(0, PEACH, "s"), mouth()])], mirror="x")
     def dyed(n, c, spots, rise):
         return grp(n, [patch_("p", [body(0, c)], spots, c, rise), inner, box("fe", [.075, .46, .13], [.006, .92, .06], ROSE, mode="seam", blend=.007), ground])
@@ -127,7 +127,7 @@ def kimono():
               band("band_r", [(-.090, 1.462, .090), (-.062, 1.37, .122), (-.020, 1.27, .131), (.035, 1.18, .130), (.085, 1.085, .126)], .050, .012, "#f9e4cb"),
               band("band_l", [(.090, 1.462, .090), (.062, 1.37, .127), (.020, 1.27, .137), (-.035, 1.18, .136), (-.085, 1.085, .132)], .050, .012, "#f9e4cb"),
               grp("nape", [cyl("o", [0, 1.458, -.008], 1, .030, "#f9e4cb") | {"size": [.20, .030, .20]}, cyl("i", [0, 1.46, -.005], .072, .2, IN, mode="sub"), box("front", [0, 1.46, .16], [.5, .1, .22], IN, mode="sub")])]
-    def belt(n, y, h, g, c): return grp(n, [cyl("o", [0, y, 0], 1, h, c, round=.12) | {"size": [.432+2*g, h, .262+2*g]}, cyl("i", [0, y, 0], 1, h+.1, c, mode="sub") | {"size": [.38, h+.1, .21]}])
+    def belt(n, y, h, g, c): return grp(n, [body(g, c, "o"), box("slab", [0, y, 0], [.8, h, .6], c, mode="intersect", blend=.008), body(-.012, c, "i") | {"mode": "sub"}])
     obi = [belt("obi", .995, .21, .010, OBI), belt("fold", .918, .040, .016, OBI2), belt("cord", 1.005, .020, .020, CORD),
            cyl("clasp", [0, 1.005, .155], .026, .018, GOLD, axis="z", round=.4),
            box("drum", [0, 1.02, -.170], [.29, .19, .080], OBI, round=.55), box("drum_top", [0, 1.11, -.155], [.27, .07, .07], OBI2, round=.7), box("drum_tie", [0, 1.005, -.208], [.30, .025, .025], CORD, round=.5)]
@@ -140,29 +140,29 @@ def kimono():
 @piece
 def ballet_shoes():
     PINK, DEEP, LIN, RIB = "#f3bdb6", "#d98f92", "#d9a58f", "#f8cfc8"
-    plan = [(0, .012, -.085, .031), (0, .012, -.045, .029), (0, .012, .000, .030), (0, .012, .048, .038), (0, .012, .085, .030), (0, .012, .106, .0235)]
+    plan = [(0, .007, -.085, .033), (0, .006, -.045, .030), (0, .005, .000, .031), (0, .006, .048, .039), (0, .006, .085, .030), (0, .006, .108, .0215)]
     side = [[(-.125, -.01), (-.020, -.01), (-.020, .029), (-.070, .045), (-.105, .052), (-.125, .050)],
-            [(-.025, -.01), (.040, -.01), (.040, .031), (-.025, .029)], [(.035, -.01), (.120, -.01), (.120, .028), (.075, .037), (.035, .031)]]
+            [(-.025, -.01), (.040, -.01), (.040, .031), (-.025, .029)], [(.035, -.01), (.120, -.01), (.120, .019), (.070, .037), (.035, .031)]]
     def profile(c): return grp("side", [grp("p", [poly(f"s{i}", [(-z, y) for z, y in pts], -.08, .08, c) for i, pts in enumerate(side)], rotate=[0, 90, 0])], mode="intersect")
     hole = [(0, .040, -.083, .0245), (0, .036, -.045, .0225), (0, .031, .000, .0235), (0, .036, .040, .0260)]
-    toe = box("toe_end", [0, .03, -.012], [.12, .12, .245], PINK, mode="intersect", round=.12)
-    body = grp("slipper", [spline("body", plan, PINK), profile(PINK), toe, spline("hole", hole, LIN, mode="sub"), under()])
+    toe = box("toe_end", [0, .03, -.008], [.12, .12, .246], PINK, mode="intersect", round=.2)
+    body = grp("slipper", [spline("body", plan, PINK), profile(PINK), toe, grp("tuck", [spline("s", [(x, .020, z, r+.0022) for x, y, z, r in plan], PINK)], mode="intersect", blend=.004), spline("hole", hole, LIN, mode="sub"), under()])
     rim = grp("rim", [spline("lip", [(x, y, z, r+.0022) for x, y, z, r in hole], DEEP), spline("in", [(x, y+.002, z, r-.0006) for x, y, z, r in hole], DEEP, mode="sub"),
                       grp("shell", [spline("s", plan, DEEP), profile(DEEP)], mode="intersect"), under(.006)])
     def ribbon(n, a, mid, b, w=.017, up=(0, 1, 0)):
         a, m, b = np.array(a), np.array(mid), np.array(b)
-        pts = [(1-t)**2*a+2*t*(1-t)*m+t*t*b for t in np.linspace(0, 1, 13)]; out = []
+        pts = [(1-t)**2*a+2*t*(1-t)*m+t*t*b for t in np.linspace(0, 1, 5)]; out = []
         for i, (p, q) in enumerate(zip(pts, pts[1:])):
-            out.append(box(f"b{i}", [r4(v) for v in (p+q)/2], [w, .0032, r4(np.linalg.norm(q-p)+.0012)], RIB, rotate=turn(np.cross(q-p, np.cross(up, q-p)), q-p)))
+            out.append(box(f"b{i}", [r4(v) for v in (p+q)/2], [w, .0036, r4(np.linalg.norm(q-p)+.002)], RIB, rotate=turn(np.cross(q-p, np.cross(up, q-p)), q-p), blend=.0015 if i else 0, round=.2))
         return grp(n, out)
     top = [(.027*math.sin(a), .094+.004*math.cos(a), -.072+.030*math.cos(a)) for a in np.linspace(0, 2*math.pi, 17)]
     band = strip("ankle", top, .003, .016, RIB, up=(0, 1, 0)) if False else grp("ankle", [cyl("o", [0, 0, 0], 1, .017, RIB, round=.3) | {"size": [.058, .017, .064]}, cyl("i", [0, 0, 0], 1, .05, LIN, mode="sub") | {"size": [.049, .05, .055]}], at=[0, .083, -.074], rotate=[-8, 0, 0])
     straps = [ribbon("cross_a", (.029, .029, -.010), (.002, .072, -.022), (-.018, .083, -.048)), ribbon("cross_b", (-.029, .029, -.010), (-.002, .080, -.022), (.018, .083, -.048)),
               ribbon("back", (0, .046, -.111), (0, .064, -.110), (0, .082, -.103), .014, (0, 0, -1))]
     Z, Y = .047, .0365
-    def cord(n, pts): return grp(n, [rod(f"c{i}", a, b, .0016, DEEP, 1) for i, (a, b) in enumerate(zip(pts, pts[1:]))])
-    bow = [cord(f"loop{s}", [(0, Y, Z), (s*.012, Y+.004, Z-.007), (s*.019, Y+.001, Z+.001), (s*.010, Y, Z+.006), (0, Y, Z)]) for s in (1, -1)]
-    bow += [cord(f"tail{s}", [(0, Y, Z), (s*.007, Y, Z+.018), (s*.013, Y-.004, Z+.030)]) for s in (1, -1)] + [ball("knot", [0, Y, Z], .006, DEEP)]
+    def cord(n, pts): return grp(n, [rod(f"c{i}", a, b, .0021, DEEP, 1) for i, (a, b) in enumerate(zip(pts, pts[1:]))])
+    bow = [cord(f"loop{s}", [(0, Y, Z), (s*.015, Y+.005, Z-.010), (s*.025, Y+.001, Z+.001), (s*.013, Y, Z+.008), (0, Y, Z)]) for s in (1, -1)]
+    bow += [cord(f"tail{s}", [(0, Y, Z), (s*.009, Y, Z+.022), (s*.018, Y-.006, Z+.036)]) for s in (1, -1)] + [ball("knot", [0, Y, Z], .006, DEEP)]
     one = lambda kids: [grp("pair", [grp("shoe", kids, at=[.052, 0, 0], rotate=[0, 4, 0])], mirror="x")]
     trail = strip("trail", [(-.048, .004, -.102), (-.020, .003, -.122), (.020, .003, -.122), (.048, .004, -.102)], .016, .004, RIB, up=(0, 1, 0))
     tg = T4("ballet_shoes", ["ballet slippers", "pointe shoes"], {"Cloth": "silk", "Cloth_ribbon": "silk"}, hollow=[])
@@ -252,21 +252,22 @@ def chimera():
 @piece
 def barrette():
     A, A2, A3, ST = "#8c4214", "#4a220d", "#b96a22", "#c3cad2"
-    U = .2   # splines are at least .01 thick: draw five times as large
+    U = .1   # splines are at least .01 thick: draw ten times as large
     def q(*p): return [(x/U, y/U, z/U, r/U) for x, y, z, r in p]
+    def arch(x): return .036-.0100*(x/.040)**2
     jaws = []
     for sg in (1, -1):                       # the teeth of one jaw close between those of the other
-        kids = [spl("spine", q((-.040, .027, sg*.0110, .0030), (-.022, .033, sg*.0110, .0034), (.022, .033, sg*.0110, .0034), (.040, .027, sg*.0110, .0030)), A, .003/U)]
-        for i in range(6):
-            x = -.035+.0140*i+sg*.0033; top = .0325 if abs(x) < .027 else .0290
-            kids.append(spl(f"tooth{i}", q((x, top, sg*.0115, .0026), (x, .021, sg*.0245, .0023), (x, .0068, sg*.0170, .0021), (x, .0028, -sg*.0030, .0020)), (A, A3, A, A2, A3, A)[(i+(sg > 0)*3) % 6]))
-        for x in (-.017, .017):
-            kids.append(spl(f"stem{x}", q((x, .033, sg*.0105, .0032), (x, .043, -sg*.001, .0028), (x*1.05, .0495, -sg*.0090, .0026)), A, .002/U))
-        kids.append(ball("plate", [0, .0505/U, -sg*.0110/U], [.046/U, .0050/U, .0165/U], A3 if sg > 0 else A, blend=.003/U, rotate=[sg*32, 0, 0]))
-        kids.append(ball("mark", [-sg*.008/U, .0505/U, -sg*.0112/U], [.016/U, .0054/U, .010/U], A2, rotate=[sg*32, 0, 0]))
+        kids = [spl("spine", q(*[(x, arch(x), sg*.0110, r) for x, r in ((-.040, .0020), (-.022, .0028), (.0, .0030), (.022, .0028), (.040, .0020))]), A, .001/U)]
+        for i in range(7):
+            x = -.0345+.0112*i+sg*.0028; top = arch(x)
+            kids.append(spl(f"tooth{i}", q((x, top, sg*.0110, .0017), (x, top*.68, sg*.0232, .0016), (x, top*.27, sg*.0195, .0015), (x, .0030, sg*.0040, .0014), (x, .0046, -sg*.0050, .0012)), A3 if (i*2+(sg > 0)) % 5 == 0 else A2 if (i+2*(sg > 0)) % 4 == 1 else A))
+        for x in (-.012, .012):
+            kids.append(spl(f"stem{x}", q((x, arch(x), sg*.0105, .0026), (x, .0430, -sg*.001, .0022), (x*1.1, .0485, -sg*.0085, .0020)), A))
+        kids.append(ball("plate", [0, .0500/U, -sg*.0115/U], [.042/U, .0036/U, .0160/U], A, blend=.002/U, rotate=[sg*32, 0, 0]))
+        kids.append(ball("mark", [-sg*.007/U, .0502/U, -sg*.0118/U], [.018/U, .0040/U, .009/U], A3 if sg > 0 else A2, rotate=[sg*32, 0, 0]))
         jaws.append(grp(f"jaw{sg}", kids))
-    coil = [cyl("pin", [0, .040/U, 0], .0022/U, .046/U, ST, axis="x", round=.3)]
-    coil += [ring(f"turn{i}", [(i-2)*.0036/U, .040/U, 0], .0056/U, .0028/U, .0026/U, ST, axis="x", rnd=.5) for i in range(5)]
+    coil = [cyl("pin", [0, .040/U, 0], .0019/U, .040/U, ST, axis="x", round=.3)]
+    coil += [ring(f"turn{i}", [(i-2)*.0036/U, .040/U, 0], .0047/U, .0024/U, .0026/U, ST, axis="x", rnd=.5) for i in range(5)]
     coil += [rod(f"arm{s}", (s*.0085/U, .040/U, s*.003/U), (s*.010/U, .033/U, s*.011/U), .0012/U, ST) for s in (1, -1)]
     tags = T("barrette", ["hair clip", "hair slide", "hairclip"], {"Plastic": "plastic", "Steel": "steel"}, "surface", ["home", "bedroom"])
     return "c03", "Tortoiseshell claw clip: two smooth curved combs of slim teeth closing into each other, two small finger plates on top, a steel coil spring between them.", tags, [L("Plastic", [grp("clip", jaws, size=U)], .18), L("Steel", [grp("spring", coil, size=U)], .3, .8)]
@@ -283,15 +284,15 @@ def clothespin():
         return grp(n, [poly("jaw", up, -.0055, .0055, c), poly("tail", low, -.0055, .0055, c),
                        cyl("grip", [0, .0615, 0], .0034, .03, WD3, axis="z", mode="sub"),
                        box("mouth", [0, H, 0], [.0036, .0036, .03], WD3, mode="sub", rotate=[0, 0, 45]),
-                       cyl("notch", [sg*.0092, .0505, 0], .0019, .03, WD3, axis="z", mode="sub"),
+                       cyl("notch", [sg*.0088, .0625, 0], .0019, .03, WD3, axis="z", mode="sub"),
                        box("split", [0, .057, 0], [.0006, .040, .03], WD3, mode="sub")])
     k = [ring(f"face{s}", [0, piv, s*.0063], .0056, .0026, .0022, ST, axis="z", rnd=.5) for s in (1, -1)]
     k += [ring(f"turn{i}", [0, piv, z], .0052, .0024, .0020, ST, axis="z", rnd=.5) for i, z in enumerate((-.0028, 0, .0028))]
     k.append(cyl("axle", [0, piv, 0], .0027, .0135, "#8b939a", axis="z"))
     for s in (1, -1):
         z = s*.0066
-        k += [rod(f"arm{s}", (s*.0040, piv+.0028, z), (s*.0086, .0510, z), .0011, ST, 1),
-              rod(f"hook{s}", (s*.0086, .0510, z), (s*.0086, .0505, s*.0040), .0011, ST, 1)]
+        k += [rod(f"arm{s}", (s*.0026, piv+.0044, z), (s*.0072, .0628, z), .0012, ST, 1),
+              rod(f"hook{s}", (s*.0072, .0628, z), (s*.0072, .0625, s*.0035), .0012, ST, 1)]
     tags = T("clothespin", ["clothes pin", "clothes peg", "peg"], {"Wood": "wood", "Wood_leg": "wood", "Steel": "steel"}, "surface", ["home"],
              parts={"leg": {"layers": ["Wood_leg"], "joint": "hinge", "pivot": [0.0, piv, 0.0], "axis": [0, 0, 1]}})
     return "c03", "Wooden clothes peg standing on its finger ends, jaws closed at the top: two mirrored legs tapered at the grip with a round bite hole and spring notch, one steel coil spring with its two arms.", tags, [L("Wood", [leg("left", -1, WD)], .6), L("Wood_leg", [leg("right", 1, WD2)], .6), L("Steel", k, .3, .8)]
@@ -305,29 +306,26 @@ def feather_duster():
             cyl("bead", [0, .178, 0], .0175, .010, W2, round=.5), cyl("bead2", [0, .033, 0], .0175, .007, W2, round=.5), cyl("hole", [0, .020, 0], .0075, .08, W2, axis="z", mode="sub")]
     brass = [lathe("ferrule", [0, .220, 0], [[.0135, -.022], [.017, -.016], [.0165, .012], [.024, .030]], BR), cyl("rim", [0, .245, 0], .025, .007, BR, round=.3)]
     g = np.random.default_rng(7)
-    a_, b_, cy = .052, .090, .355
-    heart = [ball("heart", [0, cy, 0], [a_*2.1, b_*2.05, a_*2.1], "#4c392c"), lathe("neck", [0, .262, 0], [[.0, -.030], [.020, -.024], [.040, .010], [.030, .040]], "#4c392c")]
-    plumes = []; k = 0
-    #        latitude, how many, length, width, colour, tip, flare
-    rows = ((-58, 8, .105, .056, "#5c4534", "#8d735c", .75), (-27, 9, .120, .064, "#6c523e", "#a08669", .66), (6, 9, .118, .064, "#7a5f48", "#b39a7c", .58), (38, 8, .108, .058, "#8a6e55", "#c4ad8e", .50), (66, 5, .092, .050, "#957a60", "#d2bd9e", .30))
-    for j, (lat, n, ln, w, col, tip, flare) in enumerate(rows):
+    base = np.array([0, .270, 0])
+    base = np.array([0, .255, 0])
+    plumes = [ball("heart", [0, .318, 0], [.085, .125, .085], "#4e3a2c"), lathe("neck", [0, .262, 0], [[.0, -.028], [.020, -.022], [.032, .010], [.024, .040]], "#4e3a2c")]
+    k = 0
+    #     rising angle, how many, length, colours from root to tip, bend at each joint
+    rows = ((30, 13, .170, ("#5c4535", "#765b46", "#ab8f74"), 17), (52, 12, .200, ("#634b39", "#83664f", "#c0a488"), 19), (70, 9, .220, ("#6b523e", "#8f725a", "#d4bb9c"), 17), (86, 4, .220, ("#72583f", "#9a7d63", "#e0c9a9"), 12))
+    for j_, (el0, n, ln, cols, bend) in enumerate(rows):
         for i in range(n):
-            a = 2*math.pi*(i+(j % 2)*.5)/n+g.uniform(-.09, .09); el = math.radians(lat+g.uniform(-6, 6))
-            rad_ = np.array([math.sin(a), 0, math.cos(a)])
-            p = np.array([0, cy, 0])+rad_*a_*math.cos(el)+np.array([0, b_*math.sin(el), 0])
-            nv = unit(rad_*math.cos(el)/a_+np.array([0, math.sin(el)/b_, 0]))
-            t = unit(-rad_*a_*math.sin(el)+np.array([0, b_*math.cos(el), 0]))
-            d = unit(t+nv*flare*g.uniform(.75, 1.25)); l = ln*g.uniform(.9, 1.1); ro = turn(d, nv)
-            c = p+d*l*.30
-            plumes.append(ball(f"f{k}", [r4(v) for v in c], [r4(w), r4(l), .012], col, rotate=ro, blend=.004))
-            plumes.append(ball(f"t{k}", [r4(v) for v in c+d*l*.34], [r4(w*.56), r4(l*.40), .0135], tip, rotate=ro))
-            k += 1
-    for i, (x, z) in enumerate(((.0, .0), (.020, .008), (-.018, .012), (.002, -.022))):
-        d = unit((x*14, 1, z*14)); c = np.array([x*.8, cy+b_+.010, z*.8])
-        plumes.append(ball(f"top{i}", [r4(v) for v in c], [.038, .092, .012], "#a58b70", rotate=turn(d, (z, 0, 1) if i % 2 else (1, 0, x)), blend=.004))
-        plumes.append(ball(f"toptip{i}", [r4(v) for v in c+d*.030], [.022, .040, .0135], "#d9c6a8", rotate=turn(d, (z, 0, 1) if i % 2 else (1, 0, x))))
+            a = 2*math.pi*(i+(j_ % 2)*.5)/n+g.uniform(-.15, .15); el = math.radians(el0+g.uniform(-6, 6))
+            rad_ = np.array([math.sin(a), 0, math.cos(a)]); side_ = np.array([math.cos(a), 0, -math.sin(a)])
+            tw = g.uniform(-1.1, 1.1); l = ln*g.uniform(.9, 1.1); at_ = base+rad_*.012; curl = g.uniform(-.2, .2); kids = []
+            for m, (part, wide) in enumerate(((.40, .040), (.36, .060), (.30, .040))):
+                e = el-math.radians(bend)*m
+                d = unit(rad_*math.cos(e)+np.array([0, math.sin(e), 0])+side_*curl*m)
+                up = unit(-rad_*math.sin(e)+np.array([0, math.cos(e), 0])); face = up*math.cos(tw)+side_*math.sin(tw)
+                kids.append(ball(f"s{m}", [r4(v) for v in at_+d*l*part*.5], [wide, r4(l*part*1.45), .022], cols[m], rotate=turn(d, face), blend=.012 if m else 0))
+                at_ = at_+d*l*part
+            plumes.append(grp(f"f{k}", kids, blend=.002)); k += 1
     tags = T("feather_duster", ["duster", "dusting brush"], {"Wood": "wood", "Brass": "brass", "Feather": "feather"}, "surface", ["home"])
-    return "c03", "Feather duster standing on its turned wooden handle: brass ferrule and a full soft round head of broad overlapping feathers, dark below and inside, pale at the tips.", tags, [L("Wood", wood, .45), L("Brass", brass, .3, .9), L("Feather", [grp("head", heart+plumes)], .9)]
+    return "c03", "Feather duster standing on its turned wooden handle: brass ferrule and a full soft round head of broad overlapping feathers, dark below and inside, pale at the tips.", tags, [L("Wood", wood, .45), L("Brass", brass, .3, .9), L("Feather", [grp("head", plumes)], .9)]
 
 
 # ================================================================ paperweight
