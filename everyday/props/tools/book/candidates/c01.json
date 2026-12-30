@@ -1,0 +1,332 @@
+{
+ "about": "Open book lying flat: brown leather boards and spine, two page blocks arching out of the gutter, with leaf lines along the edges.",
+ "tags": {
+  "schema": 1,
+  "is": "book",
+  "aka": [
+   "open book",
+   "novel",
+   "tome"
+  ],
+  "mount": "surface",
+  "setting": [
+   "library",
+   "school",
+   "home"
+  ],
+  "layers": {
+   "Leather": {
+    "material": "leather"
+   },
+   "Paper": {
+    "material": "paper"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Leather",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Leather_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "board",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "b",
+         "brush": "cube",
+         "at": [
+          6.75,
+          0.28,
+          0
+         ],
+         "size": [
+          13.3,
+          0.56,
+          19.9
+         ],
+         "color": "#8a4434",
+         "round": 0.3,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "spine",
+       "brush": "cube",
+       "at": [
+        0,
+        0.25,
+        0
+       ],
+       "size": [
+        1.5,
+        0.5,
+        19.9
+       ],
+       "color": "#6a3226",
+       "round": 0.4,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Paper",
+   "roughness": 0.92,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Paper_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "leaves",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mirror": "x",
+       "children": [
+        {
+         "name": "block",
+         "brush": "cube",
+         "at": [
+          6.4,
+          1.9,
+          0
+         ],
+         "size": [
+          12.8,
+          3.8,
+          19.0
+         ],
+         "color": "#fbf3dd",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "arch",
+         "at": [
+          5.3,
+          0.55,
+          0
+         ],
+         "blend": 0.5,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "a",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            17.6,
+            21.0,
+            4.9
+           ],
+           "color": "#fbf3dd",
+           "round": 0,
+           "blend": 0,
+           "axis": "z"
+          },
+          {
+           "name": "g",
+           "brush": "sphere",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.01,
+            0.01,
+            0.01
+           ],
+           "color": "#fbf3dd",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        },
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0,
+          -4.45,
+          0
+         ],
+         "size": [
+          40,
+          10,
+          40
+         ],
+         "color": "#fbf3dd",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "gutter",
+         "brush": "cube",
+         "at": [
+          0,
+          3.15,
+          0
+         ],
+         "size": [
+          1.1,
+          1.1,
+          21.0
+         ],
+         "color": "#e8dcc0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          45
+         ],
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "edges",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.09,
+       "mirror": "x",
+       "mode": "seam",
+       "children": [
+        {
+         "name": "line",
+         "brush": "cube",
+         "at": [
+          12.5,
+          1.0,
+          0
+         ],
+         "size": [
+          1.2,
+          0.06,
+          20.0
+         ],
+         "color": "#cdbf9c",
+         "round": 0,
+         "blend": 0.09,
+         "mode": "seam"
+        },
+        {
+         "name": "line2",
+         "brush": "cube",
+         "at": [
+          12.5,
+          1.45,
+          0
+         ],
+         "size": [
+          1.6,
+          0.06,
+          20.0
+         ],
+         "color": "#cdbf9c",
+         "round": 0,
+         "blend": 0.09,
+         "mode": "seam"
+        }
+       ]
+      },
+      {
+       "name": "edge_front",
+       "brush": "cube",
+       "at": [
+        0,
+        1.1,
+        9.5
+       ],
+       "size": [
+        26,
+        0.06,
+        0.5
+       ],
+       "color": "#cdbf9c",
+       "round": 0,
+       "blend": 0.09,
+       "mode": "seam"
+      },
+      {
+       "name": "edge_front2",
+       "brush": "cube",
+       "at": [
+        0,
+        1.65,
+        9.5
+       ],
+       "size": [
+        26,
+        0.06,
+        0.5
+       ],
+       "color": "#cdbf9c",
+       "round": 0,
+       "blend": 0.09,
+       "mode": "seam"
+      },
+      {
+       "name": "edge_front3",
+       "brush": "cube",
+       "at": [
+        0,
+        2.2,
+        9.5
+       ],
+       "size": [
+        26,
+        0.06,
+        0.5
+       ],
+       "color": "#cdbf9c",
+       "round": 0,
+       "blend": 0.09,
+       "mode": "seam"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

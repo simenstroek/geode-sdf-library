@@ -1,0 +1,508 @@
+{
+ "about": "Medical syringe without needle lying on its flange: clear barrel with a printed scale, stepped nozzle, black rubber seal, cross-shaped plunger and thumb pad.",
+ "tags": {
+  "schema": 1,
+  "is": "syringe",
+  "aka": [
+   "needle-less syringe",
+   "injection syringe",
+   "medical syringe"
+  ],
+  "mount": "surface",
+  "setting": [
+   "hospital",
+   "laboratory"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Plastic_plunger": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "plunger": {
+    "layers": [
+     "Plastic_plunger",
+     "Rubber"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0,
+     0.0175,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.1,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "barrel",
+       "at": [
+        0,
+        1.75,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "turn",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           1.05,
+           -4.0
+          ],
+          [
+           1.12,
+           -3.8
+          ],
+          [
+           1.12,
+           4.6
+          ],
+          [
+           1.22,
+           4.8
+          ]
+         ],
+         "color": "#f6fdff",
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "nose",
+       "at": [
+        -4.0,
+        1.75,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "turn",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.34,
+           -1.9
+          ],
+          [
+           0.4,
+           -0.95
+          ],
+          [
+           0.62,
+           -0.85
+          ],
+          [
+           0.62,
+           -0.25
+          ],
+          [
+           1.05,
+           0.05
+          ]
+         ],
+         "color": "#dcecf4",
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "flange",
+       "at": [
+        4.95,
+        1.75,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "disc",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          3.7,
+          0.4,
+          3.7
+         ],
+         "color": "#ffffff",
+         "round": 0.3,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "trim",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          1,
+          2.5,
+          4
+         ],
+         "color": "#ffffff",
+         "round": 0,
+         "blend": 0.4,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "bore",
+       "at": [
+        5.1,
+        1.75,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          2.0,
+          0.25,
+          2.0
+         ],
+         "color": "#dcecf4",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          1.1,
+          0.75,
+          1.1
+         ],
+         "color": "#dcecf4",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "axis": "x"
+        }
+       ]
+      },
+      {
+       "name": "scale",
+       "at": [
+        1.1,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         11,
+         1,
+         1
+        ],
+        "steps": [
+         0.5,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "tick",
+         "brush": "cube",
+         "at": [
+          0,
+          2.87,
+          0.12
+         ],
+         "size": [
+          0.09,
+          0.12,
+          0.75
+         ],
+         "color": "#3d4450",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "long",
+       "at": [
+        1.1,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         3,
+         1,
+         1
+        ],
+        "steps": [
+         2.5,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "tick",
+         "brush": "cube",
+         "at": [
+          0,
+          2.87,
+          -0.05
+         ],
+         "size": [
+          0.11,
+          0.12,
+          1.15
+         ],
+         "color": "#3d4450",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "scale_line",
+       "brush": "cube",
+       "at": [
+        1.1,
+        2.87,
+        -0.48
+       ],
+       "size": [
+        5.1,
+        0.12,
+        0.09
+       ],
+       "color": "#3d4450",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Rubber_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "seal",
+       "at": [
+        -1.9,
+        1.75,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "turn",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           1.0,
+           -0.6
+          ],
+          [
+           1.17,
+           -0.45
+          ],
+          [
+           1.17,
+           0.3
+          ],
+          [
+           0.9,
+           0.55
+          ]
+         ],
+         "color": "#4a4e57",
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_plunger",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_plunger_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "blade_h",
+       "brush": "cube",
+       "at": [
+        3.3,
+        1.75,
+        0
+       ],
+       "size": [
+        9.4,
+        0.28,
+        1.15
+       ],
+       "color": "#ffffff",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "blade_v",
+       "brush": "cube",
+       "at": [
+        3.3,
+        1.75,
+        0
+       ],
+       "size": [
+        9.4,
+        1.15,
+        0.28
+       ],
+       "color": "#ffffff",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "web",
+       "brush": "cylinder",
+       "at": [
+        5.5,
+        1.75,
+        0
+       ],
+       "size": [
+        1.5,
+        0.24,
+        1.5
+       ],
+       "color": "#ffffff",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "pad",
+       "brush": "cylinder",
+       "at": [
+        8.15,
+        1.75,
+        0
+       ],
+       "size": [
+        2.9,
+        0.48,
+        2.9
+       ],
+       "color": "#ffffff",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

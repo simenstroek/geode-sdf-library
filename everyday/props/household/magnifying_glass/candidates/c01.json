@@ -1,0 +1,462 @@
+{
+ "about": "Magnifying glass lying flat: chrome rim round a convex lens with a glint, chrome ferrule and a long black handle with a chrome end.",
+ "tags": {
+  "schema": 1,
+  "is": "magnifying_glass",
+  "aka": [
+   "magnifier",
+   "loupe",
+   "lens"
+  ],
+  "mount": "surface",
+  "setting": [
+   "office",
+   "library"
+  ],
+  "layers": {
+   "Glass": {
+    "material": "clear_glass"
+   },
+   "Steel": {
+    "material": "stainless_steel"
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Glass",
+   "roughness": 0.05,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Glass_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "lens",
+       "brush": "sphere",
+       "at": [
+        6.0,
+        1.15,
+        0
+       ],
+       "size": [
+        9.9,
+        0.9,
+        9.9
+       ],
+       "color": "#9fbcc6",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "glint",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "marks",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "moon",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "a",
+             "brush": "cylinder",
+             "at": [
+              6.0,
+              0,
+              0
+             ],
+             "size": [
+              8.4,
+              8,
+              8.4
+             ],
+             "color": "#e4f0f2",
+             "round": 0,
+             "blend": 0
+            },
+            {
+             "name": "b",
+             "brush": "cylinder",
+             "at": [
+              5.1,
+              0,
+              0.8
+             ],
+             "size": [
+              8.4,
+              9,
+              8.4
+             ],
+             "color": "#e4f0f2",
+             "round": 0,
+             "blend": 0,
+             "mode": "sub"
+            },
+            {
+             "name": "half",
+             "brush": "cube",
+             "at": [
+              8.5,
+              0,
+              -2.5
+             ],
+             "size": [
+              5,
+              9,
+              5
+             ],
+             "color": "#e4f0f2",
+             "round": 0,
+             "blend": 0,
+             "mode": "intersect"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "name": "skin",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "mode": "intersect",
+         "children": [
+          {
+           "name": "l",
+           "brush": "sphere",
+           "at": [
+            6.0,
+            1.15,
+            0
+           ],
+           "size": [
+            10.0,
+            1.0,
+            10.0
+           ],
+           "color": "#e4f0f2",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.25,
+   "metallic": 0.85,
+   "shapes": [
+    {
+     "name": "Steel_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "rim",
+       "at": [
+        6.0,
+        1.15,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          11.8,
+          1.25,
+          11.8
+         ],
+         "color": "#c9ced4",
+         "round": 0.3,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          9.7,
+          3.75,
+          9.7
+         ],
+         "color": "#c9ced4",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "lip",
+       "at": [
+        6.0,
+        1.7,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          10.9,
+          0.35,
+          10.9
+         ],
+         "color": "#9ba1a9",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          9.7,
+          1.0499999999999998,
+          9.7
+         ],
+         "color": "#9ba1a9",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "ferrule",
+       "at": [
+        -1.0,
+        1.15,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "turn",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.55,
+           -1.3
+          ],
+          [
+           0.95,
+           -1.0
+          ],
+          [
+           0.95,
+           -0.55
+          ],
+          [
+           0.7,
+           -0.35
+          ],
+          [
+           0.7,
+           0.55
+          ],
+          [
+           1.0,
+           0.9
+          ],
+          [
+           1.0,
+           1.25
+          ]
+         ],
+         "color": "#c9ced4",
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "end_cap",
+       "at": [
+        -13.3,
+        1.15,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "turn",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.45,
+           -0.45
+          ],
+          [
+           1.05,
+           -0.1
+          ],
+          [
+           1.12,
+           0.45
+          ]
+         ],
+         "color": "#c9ced4",
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "grip",
+       "at": [
+        -7.6,
+        1.15,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "turn",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.92,
+           -5.4
+          ],
+          [
+           1.12,
+           -5.0
+          ],
+          [
+           1.08,
+           -1.0
+          ],
+          [
+           0.98,
+           3.0
+          ],
+          [
+           0.82,
+           4.8
+          ],
+          [
+           0.7,
+           5.4
+          ]
+         ],
+         "color": "#1f2024",
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
