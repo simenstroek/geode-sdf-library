@@ -7,7 +7,7 @@ from grow_kit import *
 EYE = "#16130f"
 
 
-def head_tag(at, size): return {"head": {"takes": "head", "at": P(*at), "size": round(size, 5)}}
+def head_tag(at, size): return {"sockets": {"head": {"takes": "head", "at": P(*at), "size": round(size, 5)}}}
 
 
 # ------------------------------------------------------------------ insects
@@ -82,7 +82,7 @@ def antennae(c, root, mid, end, r=.015, club=.05):
 @piece("beetle")
 def beetle():
     # black ground beetle, 25 mm body
-    C, C2, D = "#2b3038", "#383e48", "#1b1e23"
+    C, C2, D = "#48505e", "#5a6372", "#30353e"
     sh = [elytra("cases", -.24, .22, .52, .24, .64, C), shield("pronotum", .17, .29, .38, .13, .3, C2, C),
           belly(D), ball("head", (0, .25, .39), [.24, .15, .2], C), ball("snout", (0, .22, .48), [.14, .09, .12], D),
           grp("jaws", [spl("jaw", [[.04, .2, .50, .024], [.085, .19, .57, .018], [.03, .18, .62, .012]], D)], mirror="x"),
@@ -93,7 +93,7 @@ def beetle():
 @piece("stag_beetle")
 def stag_beetle():
     # stag beetle 70 mm with the jaws
-    W_, N, D, J = "#5c2620", "#3b3431", "#241815", "#6b221c"
+    W_, N, D, J = "#8a3a2a", "#5d5450", "#44302a", "#93332a"
     jaws = grp("antlers", [spl("jaw", [[.09, .25, .55, .05], [.24, .28, .72, .044], [.22, .27, .92, .032], [.06, .25, 1.02, .016]], J, blend=.01),
                            spl("tooth_in", [[.22, .28, .80, .026], [.11, .27, .80, .012]], J),
                            spl("tooth_mid", [[.22, .28, .70, .024], [.13, .27, .67, .012]], J),
@@ -109,7 +109,7 @@ def stag_beetle():
 @piece("rhinoceros_beetle")
 def rhinoceros_beetle():
     # rhinoceros beetle 55 mm with the horn
-    W_, N, D = "#63281f", "#3a1d1a", "#22130f"
+    W_, N, D = "#96402a", "#66332a", "#46291f"
     horn_ = spl("nose_horn", [[0, .26, .46, .085], [0, .40, .64, .055], [0, .60, .66, .034], [0, .73, .54, .014]], D, blend=.02)
     thorax = grp("thorax", [shield("pronotum", .13, .33, .48, .18, .36, N, D),
                             spl("thorax_horn", [[0, .45, .10, .07], [0, .54, .18, .034], [0, .57, .25, .016]], N, blend=.05),
@@ -124,11 +124,11 @@ def rhinoceros_beetle():
 @piece("scarab_beetle")
 def scarab_beetle():
     # jewel scarab 30 mm
-    G, G2, GOLD, D = "#2f8f4e", "#4aa53f", "#b9a234", "#17422c"
+    G, G2, GOLD, D = "#33a058", "#5cba45", "#d2b23a", "#1f5a3a"
     sh = [elytra("cases", -.22, .22, .60, .30, .66, G),
           shield("pronotum", .18, .30, .47, .17, .32, G2, G),
-          ball("sheen", (0, .385, .19), [.30, .17, .22], GOLD),
-          grp("shoulder", [ball("glint", (.14, .43, -.10), [.19, .14, .3], GOLD)], mirror="x"),
+          grp("sheen", [ball("skin", (0, .30, .18), [.478, .312, .328], GOLD), ball("where", (0, .46, .17), [.28, .2, .24], GOLD, mode="intersect")]),
+          grp("shoulder", [grp("glint", [ball("skin", (0, .2564, -.22), [.607, .535, .667], "#9dbb34"), ball("where", (.16, .50, -.14), [.19, .24, .40], "#9dbb34", mode="intersect")])], mirror="x"),
           belly(D, -.14, .2, .5, .64), ball("head", (0, .25, .41), [.23, .14, .18], G2),
           bx("clypeus", -.085, .085, .19, .235, .45, .54, GOLD, round=.6),
           beetle_legs("#1f6b3a", "#2f9c45", .029), antennae(D, (.09, .25, .46), (.2, .31, .53), (.28, .29, .56), .015, .07)]
@@ -138,7 +138,7 @@ def scarab_beetle():
 @piece("dung_beetle")
 def dung_beetle():
     # dung beetle 28 mm, pushing its ball (36 mm) with the hind legs; head down, tail up
-    C, C2, D = "#3a3b3d", "#4a4b4e", "#232325"
+    C, C2, D = "#606368", "#74777c", "#404245"
     body = grp("tipped", [elytra("cases", -.2, .0, .56, .28, .56, C), shield("pronotum", .2, .08, .52, .18, .34, C2, C),
                           ball("under", (0, -.01, -.06), [.46, .2, .64], D),
                           grp("head", [ball("skull", (0, .03, .43), [.26, .15, .2], C2),
@@ -147,13 +147,13 @@ def dung_beetle():
                at=(0, .41, .04), rotate=[22, 0, 0])
     lg = legs([((.14, .27, .30), (.38, .30, .46), (.43, .09, .56), (.50, .024, .66)),
                ((.18, .28, .08), (.45, .34, .06), (.50, .10, .02), (.60, .024, .03)),
-               ((.17, .34, -.12), (.42, .56, -.28), (.40, .48, -.52), (.27, .45, -.66))], .033, D, C, spurs=3)
+               ((.17, .34, -.12), (.46, .58, -.28), (.50, .50, -.50), (.40, .45, -.66))], .033, D, C, spurs=3)
     feel = antennae(D, (.11, .27, .53), (.23, .30, .62), (.29, .25, .66), .015, .06)
-    ballz = lathe("ball", (0, 0, -.70), [[.10, 0], [.27, .07], [.36, .22], [.38, .37], [.33, .57], [.20, .70], [.04, .755]], "#6e573b")
+    ballz = lathe("ball", (0, 0, -.70), [[.10, 0], [.27, .07], [.36, .22], [.38, .37], [.33, .57], [.20, .70], [.04, .755]], "#86693f")
     s = .032; zc = -.20
-    dung = layer("Soil", "soil", mm("dung", [grp("lumps", [ball("core", (0, .37, -.70), .74, "#6e573b"),
-                  ball("lump_a", (.2, .55, -.78), .28, "#6e573b", blend=.06), ball("lump_b", (-.24, .34, -.83), .3, "#6e573b", blend=.06),
-                  ball("lump_c", (.1, .2, -.95), .26, "#6e573b", blend=.06), bx("flat", -1, 1, -1, 0, -2, 1, "#6e573b", mode="sub")])], s, zc), rough=.95)
+    dung = layer("Soil", "soil", mm("dung", [grp("lumps", [ball("core", (0, .37, -.70), .74, "#86693f"),
+                  ball("lump_a", (.2, .55, -.78), .28, "#86693f", blend=.06), ball("lump_b", (-.24, .34, -.83), .3, "#86693f", blend=.06),
+                  ball("lump_c", (.1, .2, -.95), .26, "#86693f", blend=.06), bx("flat", -1, 1, -1, 0, -2, 1, "#86693f", mode="sub")])], s, zc), rough=.95)
     eyes = [grp("eyes_t", [ball("eye", (.12, .045, .42), .07, EYE, mirror="x")], at=(0, .41, .04), rotate=[22, 0, 0])]
     return insect(s, zc, [body, lg, feel], eyes, more=[dung], rough=.34, head=((0, .34, .44), .27),
                   about="Dung beetle 28 mm: head down, toothed shovel face, hind legs rolling its round ball of dung")
@@ -206,21 +206,21 @@ def termite():
           legs([((.07, .19, .14), (.24, .22, .24), (.30, .07, .33), (.38, .022, .41)),
                 ((.08, .19, .06), (.29, .23, .05), (.36, .07, .03), (.47, .022, .02)),
                 ((.08, .19, -.02), (.27, .24, -.17), (.32, .07, -.30), (.41, .022, -.42))], .027, C2, C),
-          grp("antennae", [ball(f"bead{i}", (.12+.042*i, .30+.012*i-.004*i*i*.5, .42+.043*i), .05-.001*i, C2) for i in range(8)], mirror="x")]
+          grp("antennae", [ball(f"bead{i}", (.12+.042*i, .30+.012*i-.004*i*i*.5, .42+.043*i), .05-.001*i, C2) for i in range(8)] + [rod("thread", (.12, .30, .42), (.414, .325, .72), .013, C2, round_=1)], mirror="x")]
     return insect(.006, .0, sh, eyes2((.15, .27, .37), .05, "#4a3520"), rough=.45, head=((0, .31, .32), .33),
                   about="Termite 6 mm: pale soft ringed abdomen without a waist, big round head, short jaws, beaded feelers")
 
 @piece("fire_ant")
 def fire_ant():
     # fire ant 5 mm: big head, humped middle, two waist knots, pointed gaster
-    R_, R2, G, D = "#9c3a1c", "#86321a", "#4a2316", "#541e10"
+    R_, R2, G, D = "#c04a22", "#ab4020", "#6b3420", "#7a2c16"
     head = grp("head", [ball("skull", (0, .34, .34), [.31, .27, .27], R_), ball("face", (0, .28, .43), [.19, .16, .17], R_, blend=.07),
                         bx("notch", -.012, .012, .44, .55, .2, .4, D, mode="sub")])
     sh = [head, grp("jaws", [spl("jaw", [[.075, .24, .48, .04], [.1, .2, .57, .029], [.015, .19, .60, .015]], D)], mirror="x"),
           grp("thorax", [ball("front", (0, .31, .13), [.17, .18, .2], R2), ball("back", (0, .29, -.01), [.13, .15, .2], R2, blend=.05)]),
           rod("waist", (0, .27, -.08), (0, .27, -.28), .028, R2, round_=1),
           ball("node_a", (0, .30, -.14), [.09, .13, .075], R2), ball("node_b", (0, .29, -.22), [.11, .115, .075], R2),
-          banded("gaster", (0, .31, -.43), (.31, .28, .38), (-10, 0, 0), [0, .36, .60, .82, 1], [G, "#3a1a10"], .008),
+          banded("gaster", (0, .31, -.43), (.31, .28, .38), (-10, 0, 0), [0, .36, .60, .82, 1], [G, "#54261a"], .008),
           legs([((.06, .25, .16), (.25, .39, .26), (.34, .10, .38), (.44, .02, .50)),
                 ((.06, .25, .07), (.34, .42, .06), (.44, .10, .04), (.60, .02, .02)),
                 ((.06, .25, -.01), (.30, .48, -.22), (.40, .11, -.40), (.52, .02, -.62))], .022, R2, D, fat=1.5),
@@ -249,7 +249,7 @@ def stick_insect():
 @piece("cricket")
 def cricket():
     # field cricket 25 mm: round black head, saddle, folded brown wings, great hind legs, long feelers, two tail spikes
-    C, C2, W_, V, D = "#35261c", "#4a3424", "#5d442c", "#9a7a52", "#1d1510"
+    C, C2, W_, V, D = "#5e4532", "#76553a", "#8c6b45", "#c09c6a", "#3f2e22"
     sh = [ball("head", (0, .31, .34), [.29, .30, .24], D),
           ball("mouth", (0, .185, .41), [.13, .12, .11], C2),
           grp("palps", [bent("palp", [(.06, .17, .44), (.11, .12, .52), (.09, .05, .54)], .016, C2, f=.04, seg=3)], mirror="x"),
@@ -268,8 +268,8 @@ def cricket():
 @piece("cicada")
 def cicada():
     # cicada 40 mm body, wings past the tail; broad blunt head with eyes far apart, wings held like a roof
-    K, G, Y, B = "#26251d", "#66723a", "#b3a045", "#7a5a2c"
-    abdo = banded("abdomen", (0, .24, -.23), (.33, .25, .50), (-5, 0, 0), [0, .18, .32, .46, .60, .74, 1], [K, "#4c5030"], .012)
+    K, G, Y, B = "#47452f", "#8a9a4a", "#d0bb50", "#9a7234"
+    abdo = banded("abdomen", (0, .24, -.23), (.33, .25, .50), (-5, 0, 0), [0, .18, .32, .46, .60, .74, 1], [K, "#72743e"], .012)
     sh = [grp("head", [bx("bar", -.19, .19, .22, .35, .27, .38, K, round=.8), ball("nose", (0, .26, .36), [.19, .16, .14], G, blend=.04),
                        ball("brow", (0, .33, .34), [.17, .07, .12], Y)]),
           ball("thorax", (0, .29, .15), [.42, .27, .30], K),
@@ -288,7 +288,7 @@ def cicada():
 @piece("fly")
 def fly():
     # housefly 7 mm: two huge red eyes, grey striped thorax, one pair of wings
-    K, G, G2, D, RED = "#3c3b3a", "#77746e", "#5b5954", "#242322", "#86281c"
+    K, G, G2, D, RED = "#55534f", "#928e86", "#74716a", "#3a3836", "#a8321f"
     sh = [ball("head", (0, .34, .34), [.27, .28, .19], G2), ball("face", (0, .31, .415), [.09, .19, .06], "#c9c2b0"),
           rod("proboscis", (0, .23, .40), (0, .12, .44), .03, D, round_=1), ball("sucker", (0, .11, .45), [.09, .05, .08], D),
           grp("feelers", [ball("stub", (.035, .38, .455), [.045, .09, .045], B_) for B_ in ["#8a5a30"]], mirror="x"),
@@ -300,7 +300,7 @@ def fly():
                 ((.10, .26, .11), (.33, .34, .12), (.41, .09, .09), (.54, .022, .09)),
                 ((.10, .26, .01), (.29, .34, -.14), (.36, .09, -.29), (.46, .022, -.44))], .024, D, K)]
     wings = [grp("pair", [wing("blade", (.08, .49, .09), .68, .26, .014, "#b9bcbc", "#57534c", yaw=-30, pitch=13, roll=4, veins=4),
-                          ball("haltere", (.19, .37, .0), .055, "#c9bc8e")], mirror="x")]
+                          ball("haltere", (.122, .37, .0), .06, "#c9bc8e")], mirror="x")]
     return insect(.0075, -.03, sh, [ball("eye", (.103, .375, .365), [.15, .20, .15], RED, mirror="x")], wings, rough=.4, head=((0, .45, .35), .31),
                   about="Housefly 7 mm: two large red eyes, striped grey thorax, banded abdomen, one pair of clear veined wings, sucking mouth")
 
@@ -327,7 +327,7 @@ def carapace(C, A, base, groove, scute, ring_=None, inner=None, y0=None, rim=Non
     spots = [(0, c*q, a*.66, c*.37) for q in (.70, .36, 0, -.36, -.70)]
     spots += [(s*a*.66, c*q, a*.55, c*.40) for s in (-1, 1) for q in (.52, .17, -.19, -.54)]
     for i, (x, z, w, d) in enumerate(spots):
-        kids.append(plate(f"scute{i}", C, A, x, z, w, d, t, scute, turn=30))
+        kids.append(plate(f"scute{i}", C, A, x, z, w*1.17, d*1.05, t, scute, turn=30))
         if inner: kids.append(plate(f"ring{i}", C, A, x, z, w*.55, d*.55, t*1.6, inner, turn=30))
         if ring_: kids.append(plate(f"core{i}", C, A, x, z, w*.25, d*.25, t*2.2, ring_, turn=30))
     kids.append(bx("under", -a*2, a*2, C[1]-b*2, y0, C[2]-c*2, C[2]+c*2, groove, mode="sub"))
@@ -370,14 +370,14 @@ def turtle_head(at, s, c, c2, jaw, mouth="#3c2f22", hook=.0, rot=(0, 0, 0)):
 @piece("galapagos_tortoise")
 def galapagos_tortoise():
     # giant tortoise: shell 1.0 m long, 0.75 m high, head held out and up
-    SK, SK2, J, CL = "#81735f", "#746652", "#98896f", "#4a4034"
+    SK, SK2, J, CL = "#a29278", "#93836a", "#b5a488", "#5a4e3e"
     C, A = (0, .36, -.10), (.41, .39, .50)
-    shell_ = carapace(C, A, "#3d372e", "#37312a", "#5b5244", ring_="#655b4b", inner="#4a4338", y0=.31, rim="#5b5244")
-    head, eyes = turtle_head((0, .60, .66), .24, SK, SK2, J, rot=(4, 0, 0))
-    skin = [grp("torso", [ball("body", (0, .31, -.10), [.66, .30, .80], SK2)]),
+    shell_ = carapace(C, A, "#453e33", "#3a342a", "#7a6e59", ring_="#8c7f68", inner="#665b4a", y0=.31, rim="#76694f")
+    head, eyes = turtle_head((0, .60, .66), .27, SK, SK2, J, rot=(4, 0, 0))
+    skin = [grp("torso", [ball("body", (0, .31, -.10), [.66, .30, .80], SK2), ball("plastron", (0, .30, -.10), [.76, .20, .94], "#82745c")]),
             spl("neck", [[0, .33, .24, .125], [0, .39, .45, .09], [0, .55, .57, .068], [0, .595, .63, .07]], SK, blend=.04), head,
-            grp("front", [turtle_leg("fore", (.22, .33, .22), (.40, .23, .36), (.36, .43), .095, SK, CL)], mirror="x"),
-            grp("rear", [turtle_leg("hind", (.23, .32, -.38), (.39, .21, -.45), (.37, -.44), .095, SK, CL)], mirror="x"),
+            grp("front", [turtle_leg("fore", (.23, .35, .22), (.34, .24, .32), (.34, .40), .11, SK, CL)], mirror="x"),
+            grp("rear", [turtle_leg("hind", (.23, .33, -.38), (.34, .22, -.43), (.35, -.43), .11, SK, CL)], mirror="x"),
             spl("tail", [[0, .30, -.48, .06], [0, .23, -.62, .022]], SK2)]
     layers = [layer("Shell", "shell", [shell_], rough=.55), layer("Skin", "skin", [grp("flesh", skin, at=(0, 0, -.06))], rough=.85),
               layer("Obsidian", "obsidian", [grp("e", [eyes], at=(0, 0, -.06))])]
@@ -387,24 +387,24 @@ def galapagos_tortoise():
 @piece("box_turtle")
 def box_turtle():
     # box turtle: shell 15 cm, dark brown with orange blotches, yellow underside
-    DK, Y, SK, SK2, J, CL = "#46301c", "#d99b30", "#8a6630", "#6d4c24", "#d8a840", "#43311f"
+    DK, Y, SK, SK2, J, CL = "#5a3e22", "#eaa932", "#a67c38", "#8a6230", "#e8bc50", "#54402a"
     C, A = (0, .052, -.012), (.062, .060, .076)
-    shell_ = carapace(C, A, DK, "#2e2014", "#503720", y0=.041, rim="#7d5626")
+    shell_ = carapace(C, A, DK, "#2a1e12", "#664626", y0=.041, rim="#9a6e30")
     a, b, c = A; blot = []
     spots = [(0, c*.70), (0, c*.36), (0, 0), (0, -c*.36), (0, -c*.70)] + [(s*a*.66, c*q) for s in (-1, 1) for q in (.52, .17, -.19, -.54)]
     for i, (x, z) in enumerate(spots):
-        for j, (dx, dz, w, d, turn) in enumerate([(0, .10, .34, .07, 25), (-.10, -.06, .08, .17, 20), (.11, -.08, .075, .13, -35)]):
+        for j, (dx, dz, w, d, turn) in enumerate([(0, .0, .085, .25, 8), (-.14, -.02, .065, .18, 38), (.14, -.03, .06, .16, -42)]):
             f = 1 if (i+j) % 2 else -1
-            blot.append(plate(f"blot{i}_{j}", C, A, x+a*dx*f, z+c*dz, a*w, c*d, b*.052, Y, sides=4, turn=turn*f))
+            blot.append(plate(f"blot{i}_{j}", C, A, x+a*dx*f, z+c*dz, a*w, c*d, b*.052, Y, turn=turn*f))
     plast = [ball("plastron", (0, .037, -.01), [.112, .03, .142], "#c99c48"), bx("seam_mid", -.0012, .0012, 0, .08, -.1, .1, "#8a6a30", mode="seam", blend=.0015)]
     head, eyes = turtle_head((0, .067, .102), .043, SK, SK2, J, hook=.02, rot=(3, 0, 0))
     spot = [ball("cheek", (.0125, .062, .100), [.007, .008, .012], Y), ball("crown", (.006, .078, .098), [.006, .004, .011], Y)]
     skin = [ball("body", (0, .045, -.008), [.095, .045, .12], SK2),
             spl("neck", [[0, .046, .040, .018], [0, .054, .072, .0135], [0, .065, .095, .0125]], SK, blend=.004), head,
             grp("marks", spot, mirror="x"),
-            grp("front", [turtle_leg("fore", (.035, .045, .040), (.066, .036, .057), (.063, .073), .0135, SK, CL),
-                          ball("scale_a", (.074, .034, .065), [.014, .016, .014], Y)], mirror="x"),
-            grp("rear", [turtle_leg("hind", (.036, .044, -.050), (.064, .032, -.065), (.064, -.064), .0135, SK, CL)], mirror="x"),
+            grp("front", [turtle_leg("fore", (.035, .046, .042), (.056, .034, .058), (.058, .074), .0148, SK, CL),
+                          ball("scale_a", (.064, .034, .068), [.014, .016, .014], Y)], mirror="x"),
+            grp("rear", [turtle_leg("hind", (.036, .045, -.050), (.056, .032, -.062), (.058, -.064), .0148, SK, CL)], mirror="x"),
             spl("tail", [[0, .042, -.072, .009], [0, .030, -.095, .0035]], SK2)]
     layers = [layer("Shell", "shell", [shell_, grp("blotches", blot), grp("under", plast)], rough=.4),
               layer("Skin", "skin", [fine("flesh", skin, 10)], rough=.75), layer("Obsidian", "obsidian", [eyes])]
@@ -413,24 +413,24 @@ def box_turtle():
 @piece("snapping_turtle")
 def snapping_turtle():
     # common snapping turtle: shell 34 cm, 62 cm with the tail; low rough shell with three keels, big hooked head, saw tail
-    SH, G, SK, SK2, J, CL = "#6a573a", "#453724", "#8a785c", "#73624a", "#a49070", "#3b3024"
+    SH, G, SK, SK2, J, CL = "#8c7650", "#3e301f", "#a2906e", "#8c795a", "#baa582", "#4a3c2c"
     C, A = (0, .095, -.03), (.135, .085, .165)
     a, b, c = A
-    shell_ = carapace(C, A, G, G, SH, inner="#5e4c32", y0=.085, rim="#77633f")
+    shell_ = carapace(C, A, G, G, SH, inner="#77633f", y0=.085, rim="#97804f")
     keel = []
-    for x, zs, h in [(0, (.60, .24, -.14, -.52), .030), (a*.52, (.40, .02, -.38), .024), (-a*.52, (.40, .02, -.38), .024)]:
+    for x, zs, h in [(0, (.60, .24, -.14, -.52), .017), (a*.52, (.40, .02, -.38), .014), (-a*.52, (.40, .02, -.38), .014)]:
         for i, q in enumerate(zs):
             (px, py, pz), _ = on_dome(C, A, x, c*q)
-            keel.append(spl(f"keel{len(keel)}", [[px, py-.008, pz+.022, .017], [px*1.04, py+h*.55, pz-.012, .011], [px*1.06, py+h*.8, pz-.040, .004]], "#806b45", blend=.004))
+            keel.append(spl(f"keel{len(keel)}", [[px, py-.006, pz+.018, .019], [px*1.02, py+h*.6, pz-.006, .013], [px*1.03, py+h, pz-.024, .005]], "#a58c5c", blend=.004))
     saw = []
     for i in range(7):
         q = math.radians(198+i*24); x, z = a*1.03*math.cos(q), c*1.02*math.sin(q)
-        saw.append(spl(f"saw{i}", [[x*.93, .092, C[2]+z*.93, .014], [x*1.12, .09, C[2]+z*1.13, .003]], "#77633f"))
+        saw.append(spl(f"saw{i}", [[x*.93, .092, C[2]+z*.93, .014], [x*1.16, .09, C[2]+z*1.17, .003]], "#77633f"))
     head, eyes = turtle_head((0, .105, .218), .115, SK, SK2, J, hook=.045, rot=(2, 0, 0))
     skin = [ball("body", (0, .083, -.02), [.21, .085, .27], SK2),
             spl("neck", [[0, .083, .09, .055], [0, .092, .15, .040], [0, .104, .20, .038]], SK, blend=.012), head,
-            grp("front", [turtle_leg("fore", (.075, .085, .09), (.165, .060, .115), (.158, .170), .030, SK, "#c3b28c", 5)], mirror="x"),
-            grp("rear", [turtle_leg("hind", (.080, .080, -.13), (.168, .060, -.165), (.165, -.135), .032, SK, "#c3b28c", 5)], mirror="x"),
+            grp("front", [turtle_leg("fore", (.075, .085, .09), (.142, .062, .112), (.148, .166), .030, SK, "#c3b28c", 5)], mirror="x"),
+            grp("rear", [turtle_leg("hind", (.080, .080, -.13), (.148, .062, -.16), (.155, -.135), .032, SK, "#c3b28c", 5)], mirror="x"),
             spl("tail", [[0, .082, -.17, .036], [0, .060, -.26, .024], [.016, .035, -.34, .015], [.045, .016, -.40, .007]], SK2, blend=.006)]
     for i, (x, y, z, r) in enumerate([(0, .102, -.215, .018), (.004, .078, -.265, .016), (.016, .058, -.31, .013), (.029, .040, -.35, .010)]):
         skin.append(spl(f"spike{i}", [[x, y-.006, z, r*.7], [x*1.05, y+r*.75, z-r*.7, .002]], "#806b45"))
@@ -449,19 +449,14 @@ def coral_snake():
     path = []
     n = 520
     for i in range(n+1):   # from the tail inside, outward, ending at the front right
-        u = i/n; th = math.radians(100 - 835*(1-u))
-        r = .048+.072*u
+        u = i/n; th = math.radians(80 + 835*(1-u))
+        r = .048+.072*u   # turning clockwise, so the outer end runs to the front
         x, z = r*1.12*math.sin(th), r*.90*math.cos(th)-.008*(1-u)
         path.append((x, z))
     x0, z0 = path[-1]
-    for i in range(1, 41):   # the neck leaves the coil and turns forward
-        t = i/40
-        p1, p2, p3 = (x0+.012, z0-.055), (x0-.01, z0-.075), (x0-.062, z0-.050)
-    # head end: out of the outer loop towards the front
-    th = math.radians(100); r = .12
-    dx, dz = 1.12*math.cos(th)*r, -.90*math.sin(th)*r; l = math.hypot(dx, dz); dx, dz = dx/l, dz/l
-    q0 = (x0, z0); q1 = (x0+dx*.07, z0+dz*.07); q2 = (.115, -.005+.11); q3 = (.055, .140)
-    q1 = (x0+dx*.06, z0+dz*.06); q2 = (.15, .07); q3 = (.085, .137)
+    th = math.radians(80); r = .12
+    dx, dz = -1.12*math.cos(th)*r, .90*math.sin(th)*r; l = math.hypot(dx, dz); dx, dz = dx/l, dz/l
+    q0 = (x0, z0); q1 = (x0+dx*.06, z0+dz*.06); q2 = (.135, .140); q3 = (.060, .150)
     for i in range(1, 61):
         t = i/60
         path.append(tuple((1-t)**3*q0[j]+3*(1-t)**2*t*q1[j]+3*(1-t)*t*t*q2[j]+t**3*q3[j] for j in range(2)))
