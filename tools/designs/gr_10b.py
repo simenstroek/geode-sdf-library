@@ -91,15 +91,15 @@ def mini_skirt():
 def tutu():
     # ballet tutu 72 cm across, 30 cm high: three ruffled tulle layers on a satin waistband
     layers_ = []
-    for k, (C, y0, rin, rout, droop, n, ph) in enumerate((("#f2a5c0", 2.75, 1.1, 3.75, 42, 34, 0), ("#f7bcd0", 2.95, 1.1, 3.35, 33, 32, 5), ("#fdd6e2", 3.1, 1.1, 2.75, 26, 28, 3))):
-        cz = lambda a: cs(a)
-        pet = []
+    for k, (C, y0, rin, rout, low, n) in enumerate((("#f08fb2", 2.75, 1.1, 3.55, .55, 26), ("#f8b4cb", 2.95, 1.1, 3.0, 1.15, 23), ("#fdd6e2", 3.15, 1.08, 2.35, 1.8, 19))):
+        flutes = []
         for i in range(n):
-            a = 360*i/n+ph; l = (rout-rin)*(1.0 if i % 2 else .9)/cs(droop)
-            w0, w1 = math.pi*rin/n*1.15, math.pi*rout/n*1.18
-            pet.append(grp(f"p{k}_{i}", [grp("tilt", [grp("roll", [box("t", [0, 0, l*.5], [2*w1*1.2, .12, l], C, round=.6)], rotate=[0, 0, 13 if i % 2 else -13])], at=[0, 0, rin*.95], rotate=[droop, 0, 0])], at=[0, y0, 0], rotate=[0, round(a, 2), 0]))
-        layers_.append(grp(f"layer{k}", pet))
-    band = [shell("yoke", [[1.28, 2.45], [1.18, 3.05], [1.08, 3.3]], .14, "#fdd6e2", floor=-1), ring("band", 3.05, 3.55, 1.16, .98, "#d9628c", round=.2)]
+            a = 360*i/n+7*k; f = 1.06 if i % 2 else .97
+            flutes.append(spl(f"f{k}_{i}", [(rin*sn(a), y0, rin*cs(a), .1), (rout*f*sn(a), low-(f-1)*1.5, rout*f*cs(a), .3)], C, .42))
+        rr = lambda y: rin+(y0-y)*(rout-rin)/(y0-low)
+        inner = lathe("in", [0, 0, 0], [[rr(low-.7)-.3, low-.7], [rr(y0+.3)-.3, y0+.3]], C, mode="sub")
+        layers_.append(grp(f"layer{k}", [lathe("cone", [0, 0, 0], [[rout*.94, low], [rin, y0+.05]], C), *flutes, inner]))
+    band = [shell("yoke", [[1.28, 2.45], [1.18, 3.05], [1.08, 3.3]], .14, "#fdd6e2", floor=-1), ring("band", 3.2, 3.82, 1.16, .98, "#d9628c", round=.2)]
     return "Ballet tutu 72 cm across: three flared layers of ruffled pink tulle under a satin waistband", cloth("Cloth", "cloth", [*layers_, *band]), WARM
 
 
@@ -108,23 +108,37 @@ def plaid_skirt():
     # pleated school skirt 40 cm: 18 knife pleats, red tartan bands built into each pleat (metres)
     C, D, G, W, N = "#b8333d", "#5a1c2c", "#2f6b55", "#f2e3c2", 18
     r0, r1, H = .128, .235, .37; tilt = math.degrees(math.atan2(r1-r0, H)); l = math.hypot(r1-r0, H)
-    w = 1.22*math.pi*(r0+r1)/N
-    bar = lambda n, y, h, c, t: box(n, [0, y, 0], [2*w*(1-y*.9), h, 2*t], c)
+    w0, w1 = 1.24*math.pi*r0/N, 1.24*math.pi*r1/N
+    wd = lambda y: w1+(w0-w1)*(y+l/2)/l
+    bar = lambda n, y, h, c, t: box(n, [0, y, 0], [2*wd(y+h/2), h, 2*t], c)
     strips = [bar("g1", -.085, .042, G, .0058), bar("g2", .075, .042, G, .0058), bar("w1", -.135, .011, W, .0064), bar("w2", .025, .011, W, .0064),
-              box("v", [-.006, 0, 0], [.012, l*.99, .0122], D), box("v2", [.011, 0, 0], [.004, l*.99, .0128], W)]
-    panel = grp("panel", [grp("yaw", [box("cloth", [0, 0, 0], [2*w, l, .0096], C), *strips], rotate=[0, 13, 0])], rotate=[-tilt, 0, 0])
+              box("v", [-.019, -.005, 0], [.011, l*.95, .0122], D), box("v2", [-.006, 0, 0], [.004, l*.98, .0128], W)]
+    panel = grp("panel", [grp("yaw", [poly("cloth", [(-w1, -l/2), (w1, -l/2), (w0, l/2), (-w0, l/2)], -.0048, .0048, C), *strips], rotate=[0, 13, 0])], rotate=[-tilt, 0, 0])
     pleats = grp("pleats", [panel], at=[0, H/2+.001, 0], repeat=rad(N, (r0+r1)/2-.003), blend=.0012)
     band = [ring("band", H-.012, H+.035, .139, .122, C, round=.15), ring("stripe", H+.006, H+.016, .1405, .130, W), cyl("button", [.05, H+.012, .131], .009, .008, "#e8c56a", axis="z", round=.3)]
     return "Pleated plaid skirt 40 cm: eighteen knife pleats in red tartan with green and cream bands, fitted waistband", [layer("Wool", "wool", [pleats, *band], hollow=True)], WARM
 
 
 # ================================================================ dresses
-def gores(C, rows, n, blend=.3, phase=0):
+def short_ends(T):
+    """Cutters that open short sleeves without biting into the body (Top.ends is made for long ones)."""
+    def cut(c):
+        out = []
+        for q, t in T.TU.items():
+            e, d, rr = t.at(1)[:3], t.dir(1), float(t.at(1)[3])
+            out.append(rod("open"+q, e-d*.12, e+d*(rr+.2), rr+(.19 if t.len < 1 else .11), c, mode="sub", blend=.02))
+        return out
+    return cut
+
+
+def gores(C, rows, n, blend=.13, phase=0, arc=True):
     """A skirt of deep folds: rows (y, half width, half depth, z, fold radius), waist first."""
     core = ovals("skirt", [(y, a-r*.6, b-r*.6, z) for y, a, b, z, r in rows], C, .4)
     out = []
+    deg = np.linspace(0, 360, 721); a1, b1 = rows[-1][1], rows[-1][2]
+    ln = np.r_[0, np.cumsum(np.hypot(np.diff(a1*np.sin(np.radians(deg))), np.diff(b1*np.cos(np.radians(deg)))))]
     for k in range(n):
-        t = 360*(k+.5)/n+phase+7*sn(k*137); f = 1+.18*sn(k*83)
+        t = (float(np.interp((k+.5)/n*ln[-1], ln, deg)) if arc else 360*(k+.5)/n)+phase+(3 if arc else 7)*sn(k*137); f = 1+.18*sn(k*83)
         out.append(spl(f"gore{k}", [((a-r*.62)*sn(t), y, z+(b-r*.62)*cs(t), max(.12, r*f)) for y, a, b, z, r in rows], C, blend))
     return [*core, *out]
 
@@ -141,6 +155,7 @@ class Dress(Top):
             for q, sg in (("L", 1), ("R", -1)):
                 s.TU[q] = Tube([(sg*(cw-.4), S-.45, -.05, .40), (sg*(cw-.02), S-.7, -.03, end[2]), (sg*end[0], end[1], 0, end[3])]); s.sleeves.append(s.TU[q].shape("sleeve"+q, C, .10))
         s.base = [*s.torso, *skirt, *s.sleeves]
+        if slv: s.ends = short_ends(s)
         s.F = Cloth(s.base); s.fr, s.bk = Cloth.fr, Cloth.bk
 
     def holes(s, x=None, w=1.2, h=1.75, y=None):
@@ -155,7 +170,7 @@ class Dress(Top):
 def sundress():
     # summer dress 92 cm: wide straps, scoop neck, gathered waist with a tie, short flared skirt; yellow with daisies
     C = "#f4bf2e"
-    sk = gores(C, [(5.7, 1.22, .66, 0, .2), (3.0, 1.85, 1.15, 0, .44), (-.4, 2.55, 1.6, 0, .6)], 12, .18)
+    sk = gores(C, [(5.7, 1.22, .66, 0, .2), (3.0, 1.85, 1.15, 0, .44), (-.4, 2.55, 1.6, 0, .6)], 12, .13)
     T = Dress(C, 8.9, 5.7, sk)
     gathers = [T.F.line(f"g{i}", v, [(x, 6.0), (x*1.05, 6.55), (x*1.1, 7.0)], .1, C, -.05, .08, 2, fade=True) for i, (v, x) in enumerate([(v, x) for v in (T.fr, T.bk) for x in (-.7, -.25, .25, .7)])]
     dais = []
@@ -172,9 +187,9 @@ def sundress():
 def evening_gown():
     # floor length gown 1.48 m: deep V, ruched diagonal drape to one hip, slim to the knee, then flaring into a short train
     C = "#14806a"
-    sk = gores(C, [(10.3, 1.18, .68, 0, .14), (8.8, 1.70, .98, -.05, .18), (4.6, 1.16, .80, -.02, .22), (2.2, 1.55, 1.15, -.15, .36), (-.4, 3.0, 2.45, -.6, .68)], 9, .3)
+    sk = gores(C, [(10.3, 1.18, .68, 0, .14), (8.8, 1.70, .98, -.05, .18), (4.6, 1.16, .80, -.02, .22), (2.2, 1.55, 1.15, -.15, .36), (-.4, 3.0, 2.45, -.6, .7)], 8, .3, arc=False)
     T = Dress(C, 14.5, 10.6, sk)
-    drape = [T.F.line(f"drape{i}", T.fr, [(1.15-.1*i, y0+.45), (.1, y0-.35), (-1.3 if y1 < 9.6 else -.95, y1)], .14, shade(C, 1.12), -.04, .08, 2, fade=True) for i, (y0, y1) in enumerate(((12.3, 10.8), (11.5, 10.1), (10.8, 9.4), (10.0, 8.7), (9.2, 8.0)))]
+    drape = [T.F.line(f"drape{i}", T.fr, [(1.15-.1*i, y0+.45), (.1, y0-.35), (-1.3 if y1 < 9.6 else -.95, y1)], .14, shade(C, 1.12), -.04, .08, 2, fade=True) for i, (y0, y1) in enumerate(((12.3, 10.8), (11.5, 10.1), (10.8, 9.4), (10.0, 8.7)))]
     cross = [T.F.line("wrap1", T.fr, [(-1.0, 13.9), (-.25, 12.9), (.9, 12.0)], .16, shade(C, 1.12), -.03, .05, 2), T.F.line("wrap2", T.fr, [(1.0, 13.9), (.55, 13.2), (.2, 12.9)], .16, shade(C, 1.12), -.03, .05, 2)]
     body = T.done([*drape, *cross], [], vee=[vee_cut(T, 12.9, .62)], neck=T.neck(.6, 13.6, 13.0)[1], hem=T.holes(w=1.2, h=1.9))
     o, e = T.F.frame(T.fr, (-1.15, 9.5), .1)
@@ -186,7 +201,7 @@ def evening_gown():
 def wedding_dress():
     # white wedding gown 1.45 m: cap sleeves, sweetheart seam, very wide ball skirt with a train, flower lace at hem and waist
     C, A, SA = "#f3f0ea", "#ffffff", "#d9cbb4"
-    sk = gores(C, [(9.8, 1.25, .75, 0, .2), (5.6, 3.3, 2.7, -.25, .72), (-.4, 5.8, 5.0, -.9, 1.1)], 12, .4)
+    sk = gores(C, [(9.8, 1.25, .75, 0, .2), (5.6, 3.3, 2.7, -.25, .72), (-.4, 5.8, 5.0, -.9, 1.1)], 12, .15)
     T = Dress(C, 13.9, 10.0, sk, slv="cap")
     lace = []
     def flower(n, v, x, y, r):
@@ -207,9 +222,9 @@ def wedding_dress():
 def prom_dress():
     # ankle length prom dress 1.2 m: thin straps, sweetheart top, fitted bodice, full satin A skirt; coral pink
     C = "#e8487a"
-    sk = gores(C, [(7.9, 1.17, .68, 0, .16), (6.0, 2.0, 1.45, 0, .42), (-.4, 3.75, 3.0, 0, .85)], 11, .3)
+    sk = gores(C, [(7.9, 1.17, .68, 0, .16), (6.0, 2.0, 1.45, 0, .42), (-.4, 3.75, 3.0, 0, .85)], 11, .13)
     T = Dress(C, 11.6, 8.1, sk)
-    top = [box("top_off", [0, 16.0, 0], [8, 10.9, 8], shade(C, .75), mode="sub", blend=.03), *[cyz(f"scoop{sg}", sg*.75, 10.75, 1.7, 1.0, shade(C, .75), z=2, l=4, mode="sub", blend=.03) for sg in (1, -1)]]
+    top = [grp("sweetheart", [box("above", [0, 15.35, 0], [8, 10, 8], shade(C, .75)), *[cyz(f"hump{sg}", sg*.68, 10.35, 1.5, 1.0, shade(C, .75), mode="sub") for sg in (1, -1)]], mode="sub", blend=.03)]
     seams = [T.line(f"prin{sg}", [(sg*.65, 10.0), (sg*.6, 9.2), (sg*.5, 8.3)]) for sg in (1, -1)]
     body = T.done([*seams, T.sash(8.15, .55, shade(C, .82))], [], hem=top)
     F = Cloth(T.torso); straps = []
@@ -235,7 +250,7 @@ def lbd():
 def maternity():
     # calf length dress 1.1 m: crossed V top, high band under the bust, round belly, soft folds, short sleeves; lilac
     C, D = "#8d73c4", "#6a5299"
-    sk = [*gores(C, [(7.5, 1.28, .72, 0, .18), (5.0, 1.85, 1.15, .1, .34), (-.4, 2.5, 1.55, 0, .46)], 14, .3),
+    sk = [*gores(C, [(7.5, 1.28, .72, 0, .18), (5.0, 1.85, 1.15, .1, .34), (-.4, 2.5, 1.55, 0, .46)], 14, .13),
           ball("belly", [0, 6.0, .62], [2.3, 3.0, 2.2], C, blend=.55)]
     T = Dress(C, 10.9, 7.9, sk, cw=1.62, ww=1.28, slv="short")
     cross = [T.F.line("wrapR", T.fr, [(-.72, 10.8), (-.25, 9.7), (.45, 8.8), (1.1, 8.2)], .14, D, .0, .03, 3), T.F.line("wrapL", T.fr, [(.72, 10.8), (.42, 9.9), (.05, 9.35)], .14, D, .0, .03, 3)]
@@ -289,6 +304,8 @@ def onesie():
     # baby bodysuit 46 cm: wide neck with envelope shoulders, short sleeves, high leg openings, three snaps; mint with bound edges
     C, D = "#8fd3c4", "#f6f1e4"
     T = Top(C, S=4.3, hw=1.55, ww=1.45, cw=1.55, d=.66, slv="long", end=2.8, out=2.25, r=(.55, .45), wall_=.1)
+    T.torso[:3] = ovals("body", [(.68, 1.36, .66, .02), (1.35, 1.45, .64, .02), (2.6, 1.55, .70, .02), (3.55, 1.41, .59, -.04)], C, .45)
+    T.base = [*T.torso, *T.sleeves]; T.F = Cloth(T.base); T.ends = short_ends(T)
     rim, neck = T.neck(.85, 3.55, 4.1)
     holes = lambda c, g: [cyz(f"leg{sg}", sg*1.75, -.1, 2*(1.2+g), 2*(1.75+g), c) for sg in (1, -1)]
     bind = grp("bind", [grp("where", holes(D, .2)), {**grp("skin", bigger(T.torso, .045, D)), "mode": "intersect", "blend": .02}])
@@ -319,7 +336,7 @@ def baby_clothes():
     collar = []
     for sg in (1, -1):
         o, e = T.F.frame(T.fr, (sg*.52, 2.83), .03); collar.append(grp(f"leaf{sg}", [ball("c", [0, 0, 0], [.95, .62, .22], D)], at=o, rotate=[e[0], e[1], e[2]]))
-    pk = [box(f"pocket{sg}", [sg*.88, 1.0, float(T.F.at(T.fr, [(sg*.88, 1.0)])[0][0, 2])+.0], [.95, .95, .24], "#a9d2f2", round=.3, rotate=[0, sg*14, 0]) for sg in (1, -1)]
+    pk = [box(f"pocket{sg}", [sg*.88, 1.0, float(T.F.at(T.fr, [(sg*.88, 1.0)])[0][0, 2])+.0], [.95, .95, .15], "#a9d2f2", round=.3, rotate=[0, sg*14, 0]) for sg in (1, -1)]
     body = T.done([T.band("hem", 0, .42, "#a9d2f2", .05), *pk, T.vline("front", .17, 0, 3.0, "#5f94bd"), *T.seams("#5f94bd")], [], collar, neck)
     bt = [T.button(f"b{i}", 0, y, B_, .14, .09) for i, y in enumerate((2.3, 1.65, 1.0, .35))]
     at = [0, 3.0, 0]
@@ -331,8 +348,8 @@ def swim_trunks():
     # swim shorts 44 cm: gathered waist with a white drawstring, wide legs, bright blue with orange side stripes
     C, D, O, W = "#1f86c9", "#14608f", "#f58a2a", "#fbf6ea"
     hip, legs, F, done = shorty(C)
-    side = [over_(f"stripe{sg}", [*hip, legs[0 if sg > 0 else 1]], [box("a", [sg*2.6, 2.2, 0], [2.6, 7, .75], O)], .035, O, .02) for sg in (1, -1)]
-    band = over_("waistband", hip, [box("b", [0, 4.12, 0], [9, .62, 9], D)], .08, D, .03, [grp("gathers", [box("g", [0, 4.12, 0], [.09, .7, 9], shade(D, .7), repeat=lin(15, 1, 1, .26, 0, 0))], mode="sub", blend=.04)])
+    side = [over_(f"stripe{sg}", [*hip, legs[0 if sg > 0 else 1]], [box("a", [sg*2.6, 1.9, 0], [2.6, 3.8, .75], O)], .035, O, .02) for sg in (1, -1)]
+    band = over_("waistband", hip, [box("b", [0, 4.12, 0], [9, .62, 9], D)], .08, D, .03, [grp("gathers", [box("g", [0, 4.12, 0], [.09, .7, 9], shade(D, .7), repeat=lin(13, 1, 1, .26, 0, 0))], mode="sub", blend=.04)])
     ex = [*side, band, over_("hems", legs, [box("h", [0, .14, 0], [9, .34, 9], D)], .04, D, .025), groove(F, "fly", [(0, 3.7), (0, 3.0), (0, 2.3)], D)]
     cord = bow(Cloth(bigger(hip, .12)), 4.05, W)
     return "Swim trunks 44 cm: gathered waistband with a tied white drawstring, wide legs, blue with orange side stripes", cloth("Synthetic", "synthetic", [done(ex), *cord]), WARM
@@ -351,9 +368,9 @@ def bikini():
     band = [spl("band", [(-2.0, 3.7, -.5, .09), (-1.55, 3.76, .15, .09), (-.82, 3.76, .56, .09), (0, 3.78, .25, .09), (.82, 3.76, .56, .09), (1.55, 3.76, .15, .09), (2.0, 3.7, -.5, .09)], W, .02)]
     halter = [spl(f"halter{sg}", [(sg*.86, 5.38, .24, .08), (sg*.55, 6.0, .0, .08), (0, 6.35, -.15, .08)], W, .02) for sg in (1, -1)]
     halter += [spl(f"neck_end{sg}", [(0, 6.35, -.15, .08), (sg*.42, 6.55, -.15, .08), (sg*.5, 6.2, -.15, .08), (0, 6.32, -.15, .08)], W, .02) for sg in (1, -1)]+[ball("neck_knot", [0, 6.35, -.15], [.3, .26, .24], W)]
-    ties = [spl(f"long{sg}", [(sg*2.0, 2.4, -.5, .08), (sg*2.1, 2.05, -.2, .08), (sg*1.75, 1.62, .02, .08)], W, .02) for sg in (1, -1)]
-    upper = grp("upper", [*cups, *band, *halter], at=[0, -1.3, 0])
-    hip = ovals("hip", [(-.4, 1.25, .7, 0), (.6, 1.55, .85, -.04), (1.65, 1.74, .9, -.04), (2.2, 1.70, .86, 0)], C, .4)
+    ties = [spl(f"long{sg}", [(sg*2.0, 3.15, -.5, .08), (sg*2.12, 2.5, -.2, .08), (sg*1.75, 1.62, .02, .08)], W, .02) for sg in (1, -1)]
+    upper = grp("upper", [*cups, *band, *halter], at=[0, -.55, 0])
+    hip = ovals("hip", [(.72, 1.25, .7, 0), (1.1, 1.52, .82, -.04), (1.65, 1.74, .9, -.04), (2.2, 1.70, .86, 0)], C, .4)
     br = grp("briefs", [grp("cloth", hip, blend=.03), wall(hip, .11, I), box("top", [0, 6.65, 0], [20, 10, 20], I, mode="sub", blend=.03),
                         *[cyz(f"leg{sg}", sg*1.9, -.25, 3.0, 2.9, I, mode="sub", blend=.04) for sg in (1, -1)], cutbox("low", C, -.0, blend=.02)])
     F = Cloth(hip)
@@ -381,6 +398,7 @@ def fur_coat():
         for i, a in enumerate(angs):
             if y > 2.5 and 62 < abs((a+180) % 360-180) < 112: continue
             if y > 6.5 and abs(a) < 60: continue
+            if j in (5, 6) and abs((a+180) % 360-180) > 145 or (j == 4 and abs(a) > 160): continue
             P_, N = Fb.at(Fb.az((0, 0)), [(a, y)])
             tufts.append(tuft(f"t{j}_{i}", P_[0], N[0], (C, D)[(j+i//2) % 2]))
     for q, t in T.TU.items():
@@ -396,6 +414,13 @@ def fur_coat():
             collar.append(ball(f"col{sg}{i}", [sg*x, y, z(sg*x, y)+dz], [w*1.25, w*1.5, w*.7], L_, blend=.35, rotate=[0, sg*14, -sg*(22+i*4)]))
     collar += [ball(f"colb{i}", [x, 8.35, -.75-.1*(i == 1)], [1.0, .85, .85], L_, blend=.2) for i, x in enumerate((-.6, 0, .6))]
     cuffs = [t.ring("cuff"+q, .95, .34, L_, 0, 360, lift=-.06, m=7, blend=.1) for q, t in T.TU.items()]
+    for sg in (1, -1):
+        for i in range(7):
+            u = i/6*(len(pts)-1); k = min(int(u), len(pts)-2); x, y, dz, w = [pts[k][m]+(pts[k+1][m]-pts[k][m])*(u-k) for m in range(4)]
+            collar.append(ball(f"edge{sg}{i}", [sg*(x+w*.62), y-.12, z(sg*x, y)+dz-.02], [.36, .68, .34], L_, rotate=[0, 0, sg*48], blend=.05))
+    for q, t in T.TU.items():
+        for i in range(6):
+            p, n = t.on(.96, 60*i+20, .24); collar.append(ball(f"cf{q}{i}", [float(v) for v in p+n*.08-t.dir(.96)*.2], [.3, .66, .3], L_, rotate=euler(basis_y(t.dir(.96))), blend=.04))
     front = [T.line("front", [(0, y0), (0, 2.4), (0, .2)], "#5a3a22", .16)]
     body = T.done([grp("tufts", tufts, blend=.03), *front], [], vee=[vee_cut(T, y0, .65, "#5a3a22")], neck=T.neck(.66, 7.6)[1], inside="#5a3a22")
     bt = [T.button(f"b{i}", .25, y, "#4a2c18", .2, .42) for i, y in enumerate((4.2, 3.0))]

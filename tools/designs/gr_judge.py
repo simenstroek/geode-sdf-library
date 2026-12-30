@@ -114,4 +114,27 @@ def fingerprint():
     return "Fingerprint: nested leaning loops raised on an oval slab", [layer("Stone", "sandstone", slab), layer("Plastic", "plastic", [print_])], {}
 
 
+@piece("recycling_symbol")
+def recycling():
+    # three bent bands chasing each other clockwise round a triangle, 46 cm wide; thin struts behind hold them together
+    G, G2, W, Q = "#3f9e46", "#2f7f38", .076, .200
+    def leg(n, side_, a, b, c, z):   # a band from the corner along one side; side_ 1 runs down to the right
+        dx, dy = side_*.5, -.8660254; m = (a+b)/2
+        return grp(n, [box("band", [0, 0, 0], [W, b-a, .036], c, round=.12)], at=P(dx*m, Q+dy*m, z), rotate=[0, 0, side_*30])
+    tip = grp("tip", [poly("head", [(-.074, 0), (0, -.092), (.074, 0)], -.018, .018, G, soft=.004)], at=P(.5*.138, Q-.8660254*.138, .004), rotate=[0, 0, 30])
+    unit = [grp("arrow", [grp("bend", [leg("tail", -1, -.03, .072, G2, 0), leg("run", 1, -.03, .142, G, .004), bx("flat", -.3, .3, -.3, Q+.020, -.3, .3, G, mode="intersect")]), tip]), rod("strut", [0, Q, -.024], [.1732, -Q/2, -.024], .0085, G2)]
+    return "Recycling symbol: three folded arrows chasing clockwise", [layer("Plastic", "plastic", [grp(f"turn{i}", unit, at=[0, .175, 0], rotate=[0, 0, -120*i]) for i in range(3)])], {}
+
+
+@piece("crumpled_paper")
+def crumpled():
+    # a sheet squeezed into a ball of 8 cm: sharp folds stand out all round, two whites
+    import random
+    r = random.Random(11); C, C2 = "#f1efe8", "#dedbd1"; sheets = [ball("core", [0, .040, 0], .060, C2)]
+    for i in range(46):
+        a, h = i*137.508, 1-2*(i+.5)/46; q = math.sqrt(1-h*h); d = (q*cs(a), h, q*sn(a)); o = r.uniform(.015, .021); s = r.uniform(.024, .034)
+        sheets.append(box(f"fold{i}", P(d[0]*o, .040+d[1]*o, d[2]*o), P(s, s*r.uniform(.6, 1), s*r.uniform(.45, .8)), C if i % 3 else C2, rotate=[round(r.uniform(0, 180), 1) for _ in range(3)]))
+    return "Crumpled sheet of paper: a ball of sharp folds", [layer("Paper", "paper", [*sheets, bx("ground", -.2, .2, -.2, .0035, -.2, .2, C2, mode="sub")], hollow=True)], {"mount": "surface"}
+
+
 run(__file__)

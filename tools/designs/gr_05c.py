@@ -24,6 +24,10 @@ def along(n, a, b, kids, **k):
     y = unit(V(*b)-V(*a)); h = V(0, 0, 1) if abs(y[2]) < .9 else V(1, 0, 0); x = unit(np.cross(y, h)); z = np.cross(x, y)
     return grp(n, kids, at=P(*a), rotate=[float(q) for q in euler(np.column_stack([x, y, z]))], **k)
 def wire(n, pts, r, c, **k): return grp(n, [rod(f"{n}{i}", a, b, r, c, round_=1) for i, (a, b) in enumerate(zip(pts, pts[1:])) if math.dist(a, b) > 1e-5], **k)
+def smooth(pts, m=4):
+    """Catmull-Rom through the points, m steps a span."""
+    q = [V(*pts[0]), *(V(*a) for a in pts), V(*pts[-1])]
+    return [tuple(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3)) for a, b, c, d in zip(q, q[1:], q[2:], q[3:]) for t in (k/m for k in range(m))]+[tuple(q[-2])]
 def hexa(n, y0, y1, r, c, **k): return S("polygon", n, [0, (y0+y1)/2, 0], [2*r, y1-y0, 2*r], c, points=6, **k)
 
 def pencil(n, a, b, r, c, tipc=None):
@@ -40,10 +44,10 @@ def pencil_case():
     body = [grp("bag", [poly("p", sect, -.103, .103, C, soft=.008)], rotate=[0, 90, 0]),
             box("ends", [0, .032, 0], [.206, .08, .080], C, round=.45, mode="intersect", blend=.006),
             box("room", [0, .028, 0], [.188, .046, .036], D, round=.6, mode="sub"),
-            ball("mouth", [0, .060, 0], [.176, .044, .034], D, mode="sub"),
+            ball("mouth", [0, .060, 0], [.176, .044, .022], D, mode="sub"),
             grp("seams", [box("s", [.086, .03, 0], [.0016, .09, .09], C)], mode="seam", blend=.0012, mirror="x")]
-    edge = [(.086*math.cos(t), .0622, .0165*math.sin(t)) for t in (2*math.pi*i/20 for i in range(21))]
-    zipper = [wire("tape", edge, .0018, M), wire("tail", [(-.086, .0622, 0), (-.101, .056, 0)], .0018, M)]
+    edge = [(.086*math.cos(t), .0615, .0115*math.sin(t)) for t in (2*math.pi*i/20 for i in range(21))]
+    zipper = [wire("tape", edge, .0018, M), wire("tail", [(-.086, .0615, 0), (-.101, .056, 0)], .0018, M)]
     pull = [wire("tab", [(-.101, .056, 0), (-.108, .042, .006), (-.108, .030, .008)], .0024, M), torus("eye", [-.108, .026, .008], .0045, .0014, M, axis="z")]
     p1 = pencil("p1", (-.028, .0095, -.004), (.098, .122, -.008), .0042, "#e8b02c", "#555050"); p2 = pencil("p2", (-.006, .0095, .006), (.118, .104, .009), .0042, "#b84460", "#555050")
     return "Canvas pencil case, zip open, two pencils standing out", [layer("Canvas", "canvas", body), layer("Steel", "steel", zipper+pull), layer("Wood", "lumber", [p1[0], p1[1], p2[0], p2[1]], finish="painted")], DESK
@@ -86,8 +90,8 @@ def highlighter():
     # 12 cm long, flat rounded barrel 2.8 x 1.8 cm, black collar, chisel tip, lying flat
     Y, K, T = "#e6e83c", "#2c2b2e", "#d6e020"
     body = [box("barrel", [.022, .009, 0], [.080, .018, .028], Y, round=.75), box("endgroove", [.052, .009, 0], [.0008, .022, .032], Y, mode="sub")]
-    neck = [grp("neck", [lathe("cone", [0, 0, 0], [[.0058, 0], [.0064, .004], [.0075, .009], [.0115, .016], [.0122, .021]], K, at_=None) if False else lathe("cone", [0, 0, 0], [[.0054, 0], [.0064, .002], [.0060, .006], [.0075, .011], [.0118, .018], [.0122, .0215]], K),
-                         box("flat", [0, .011, 0], [.04, .04, .018], K, round=.5, mode="intersect", blend=.002)], at=[-.038, .009, 0], rotate=[0, 0, -90]),
+    neck = [grp("neck", [lathe("cone", [0, 0, 0], [[.0054, 0], [.0064, .002], [.0060, .006], [.0075, .011], [.0130, .018], [.0140, .0215]], K),
+                         box("flat", [0, .011, 0], [.018, .04, .04], K, round=.5, mode="intersect", blend=.002)], at=[-.038, .009, 0], rotate=[0, 0, -90]),
             cyl("lip", [-.040, .009, 0], .0058, .006, K, axis="x", round=.3)]
     tip = [poly("chisel", [(-.052, .0062), (-.038, .0058), (-.038, .0125), (-.046, .012)], -.0035, .0035, T)]
     return "Yellow highlighter with chisel tip, lying", [layer("Plastic", "plastic", body), layer("Plastic_black", "plastic", neck), layer("Felt", "felt", tip)], DESK
@@ -98,11 +102,11 @@ def feather_pen():
     Lx = [-.055, -.030, -.005, .030, .065, .095, .120, .140, .150]
     mid = lambda x: .022*math.sin((x+.15)/.30*math.pi)
     up_ = [.003, .016, .024, .027, .027, .025, .020, .012, .002]; dn = [.003, .012, .022, .030, .033, .030, .024, .014, .002]
-    cols = ["#d9d0c2", "#c6b49c", "#ab9379", "#937a62", "#80664f", "#6e5543", "#5e4738", "#4f3b30"]
+    cols = ["#b9a58c"]*2+["#8d755f"]*4+["#75604d"]*2
     vane = [poly(f"v{i}", [(Lx[i], mid(Lx[i])-dn[i]), (Lx[i+1]+.0006, mid(Lx[i+1])-dn[i+1]), (Lx[i+1]+.0006, mid(Lx[i+1])+up_[i+1]), (Lx[i], mid(Lx[i])+up_[i])], 0, .0032, cols[i]) for i in range(8)]
     for i, (x, s, l) in enumerate(((.030, 1, .020), (.085, 1, .016), (-.012, -1, .018), (.055, -1, .022), (.108, -1, .015))):
         e = mid(x)+(.027 if s > 0 else -.031)
-        vane.append(poly(f"cut{i}", [(x+.008, e+s*.010), (x-l-.004, e-s*.023), (x-.008, e+s*.010)] if s < 0 else [(x-l-.004, e-s*.023), (x+.008, e+s*.010), (x-.008, e+s*.010)], -.01, .02, "#937a62", mode="sub"))
+        vane.append(poly(f"cut{i}", [(x+.008, e+s*.010), (x-l-.004, e-s*.023), (x-.008, e+s*.010)] if s < 0 else [(x-l-.004, e-s*.023), (x+.008, e+s*.010), (x-.008, e+s*.010)], -.01, .02, "#8d755f", mode="sub"))
     for i, (x, v, a) in enumerate(((-.060, .014, 150), (-.067, .008, 163), (-.056, -.012, 214), (-.068, -.004, 195), (-.048, .019, 138), (-.045, -.015, 225))):
         vane.append(ball(f"down{i}", P(x, mid(x)+v*.85, .0017), [.030, .0075, .0032], "#ece7dd", rotate=[0, 0, a]))
     sh = [(x, mid(x), .0028) for x in (-.085, -.055, -.02, .02, .06, .10, .135)]
@@ -121,7 +125,7 @@ def ink_bottle():
     B, K = "#25306e", "#232326"
     glass = [shell("bottle", [[.026, 0], [.0300, .004], [.0305, .040], [.0285, .047], [.0200, .052], [.0180, .0555], [.0180, .062]], .0026, B, floor=.007),
              torus("bead", [0, .0535, 0], .0188, .0014, B)]
-    cap = [shell("cap", [[.0215, 0], [.0218, .016], [.0208, .0185]], .0028, K, at=(0, .053, 0), floor=0) if False else cyl("cap", [0, .063, 0], .0215, .019, K, round=.12),
+    cap = [cyl("cap", [0, .063, 0], .0215, .019, K, round=.12),
            cyl("under", [0, .055, 0], .0185, .012, K, mode="sub", round=0),
            box("rib", [0, .0615, 0], [.0013, .0135, .0016], K, mode="sub", repeat=rad(36, .0217))]
     return "Ink bottle: dark blue glass, screw cap with ribs", [layer("Clear_glass", "clear_glass", glass), layer("Plastic_lid", "plastic", cap)], {**DESK, "parts": {"cap": part(["Plastic_lid"], "loose")}}
@@ -132,13 +136,14 @@ def hole_punch():
     N, D, S_ = "#335a8a", "#45474c", "#b9bcc0"
     PV = (0, .033, -.030)
     base = [box("tray", [0, .004, .002], [.134, .008, .098], D, round=.5)]
-    deck = [box("deck", [0, .010, .001], [.126, .008, .090], N, round=.5), cyl("hole", [.034, .012, -.008], .0036, .02, "#111418", mirror="x", mode="sub", round=0),
+    deck = [box("deck", [0, .010, .001], [.126, .008, .090], N, round=.5), cyl("hole", [.040, .012, -.008], .0036, .02, "#111418", mirror="x", mode="sub", round=0),
             grp("ear", [grp("turn", [poly("e", [(-.045, .012), (-.010, .012), (-.022, .040), (-.038, .040)], -.061, -.053, N, soft=.001)], rotate=[0, -90, 0])], mirror="x"),
             cyl("boss", [.057, .034, -.030], .0085, .008, N, axis="x", mirror="x", round=.2)]
     bow = grp("bow", [box("plate", [0, .008, .036], [.106, .014, .090], N, round=.35), box("window", [0, .008, .043], [.060, .08, .034], N, round=.3, mode="sub"),
-                      box("skirt", [.047, -.001, .006], [.012, .022, .030], N, round=.35, mirror="x", blend=.003)], at=PV, rotate=[-17, 0, 0])
-    pins = [cyl("pin", [.059, PV[1], PV[2]], .0038, .012, S_, axis="x", mirror="x", round=.3), cyl("punch", [.034, .027, -.008], .0034, .034, S_, mirror="x"),
-            cyl("collar", [.034, .0165, -.008], .0056, .005, S_, mirror="x", round=.2)]
+                      box("under", [0, .000, .037], [.092, .016, .078], N, round=.2, mode="sub"),
+                      box("skirt", [.0495, -.001, .006], [.008, .022, .030], N, round=.35, mirror="x", blend=.003)], at=PV, rotate=[-17, 0, 0])
+    pins = [cyl("pin", [.059, PV[1], PV[2]], .0038, .012, S_, axis="x", mirror="x", round=.3), cyl("punch", [.040, .0305, -.008], .0034, .037, S_, mirror="x"),
+            cyl("collar", [.040, .0165, -.008], .0056, .005, S_, mirror="x", round=.2)]
     return "Two hole punch: tray, deck with two holes, hinged bow lever over two punches", [layer("Plastic", "plastic", base), layer("Steel", "steel", deck, finish="painted"),
             layer("Steel_lever", "steel", [bow], finish="painted"), layer("Stainless_steel", "stainless_steel", pins)], {**DESK, "parts": {"lever": part(["Steel_lever"], "hinge", PV, [1, 0, 0])}}
 
@@ -146,7 +151,6 @@ def hole_punch():
 def tape_dispenser():
     # desk dispenser 17 cm long, 8 high, 6 wide: low nose with cutter at -x, saddle for the roll, high back
     K, K2, T, S_ = "#35353a", "#222226", "#e6dfc0", "#b4b8bc"
-    out = [(-.085, 0), (.080, 0), (.088, .020), (.078, .068), (.052, .072)]
     body = [poly("back", [(.005, 0), (.080, 0), (.088, .022), (.076, .068), (.050, .072), (.005, .040)], -.030, .030, K, soft=.003),
             poly("mid", [(-.050, 0), (.010, 0), (.010, .040), (-.050, .034)], -.030, .030, K, soft=.003),
             poly("nose", [(-.085, 0), (-.048, 0), (-.048, .035), (-.063, .052), (-.079, .052)], -.030, .030, K, soft=.003),
@@ -159,7 +163,7 @@ def tape_dispenser():
             cyl("axle", [.016, .062, 0], .0126, .034, "#55565c", axis="z", round=.15)]
     a, b = (.006, .0978), (-.073, .0535)
     strip = [plate("strip", [(a[0], a[1], -.0095), (a[0], a[1], .0095), (b[0], b[1], .0095), (b[0], b[1], -.0095)], .0012, T)]
-    cut = [box("blade", [-.0735, .0515, 0], [.008, .0035, .040], S_), box("tooth", [-.0785, .0518, -.0175], [.0045, .0045, .0018], S_, rotate=[0, 0, 45], repeat=lin(1, 1, 11, 0, 0, .0035))]
+    cut = [box("blade", [-.0735, .0515, 0], [.008, .0035, .040], S_), box("tooth", [-.0785, .0518, 0], [.0045, .0045, .0018], S_, rotate=[0, 0, 45], repeat=lin(1, 1, 11, 0, 0, .0035))]
     return "Desk tape dispenser with roll, tape pulled to the toothed cutter", [layer("Plastic", "plastic", body+[core[1]]), layer("Plastic_roll", "plastic", roll+[core[0]]), layer("Plastic_tape", "plastic", strip), layer("Steel", "steel", cut)], {**DESK, "parts": {"roll": part(["Plastic_roll"], "spin", (.016, .062, 0), [0, 0, 1])}}
 
 @piece("paper_clip_chain")
@@ -172,9 +176,9 @@ def paper_clip_chain():
     path = [(-.0075, .0017)] + arc(.0125, .0017, -.0023, 1) + arc(-.0128, -.0023, .0038, -1) + arc(.0124, .0038, -.0040, 1) + [(-.0085, -.0040)]
     clips = []
     for k in range(6):
-        a = math.radians(60*k+90); ap = .0282; y = r+(.0013 if k % 2 else 0)
+        a = math.radians(60*k+90); ap = .0243; roll = math.radians(-18 if k % 2 else 18); y = r+.0041*math.sin(abs(roll))
         c, t = V(ap*math.cos(a), y, ap*math.sin(a)), V(-math.sin(a), 0, math.cos(a)); n = V(math.cos(a), 0, math.sin(a))
-        clips.append(wire(f"clip{k}", [tuple(c+t*u+n*v) for u, v in path], r, S_))
+        clips.append(wire(f"clip{k}", [tuple(c+t*u+n*v*math.cos(roll)+V(0, v*math.sin(roll), 0)) for u, v in path], r, S_))
     return "Six paper clips linked in a ring", [layer("Steel", "steel", clips, rough=.3)], DESK
 
 @piece("binder_clip")
@@ -186,7 +190,7 @@ def binder_clip():
             grp("corner", [rod("c", (-w, .0009, D), (w, .0009, D), .0009, K)], mirror="z"),
             grp("rolls", [cyl("tube", [0, H+.0012, .0024], .0023, 2*w, K, axis="x", round=.1), cyl("bore", [0, H+.0012, .0024], .0011, .05, K, axis="x", mode="sub", round=0)], mirror="z")]
     shape = [(-.0125, 0), (-.0170, 0), (-.0166, .003), (-.0080, .021), (-.0094, .026), (-.0070, .0305), (-.003, .032), (.003, .032), (.0070, .0305), (.0094, .026), (.0080, .021), (.0166, .003), (.0170, 0), (.0125, 0)]
-    def handle(n, z, ang): return wire(n, [(x, H+.0012+l*cs(ang), z+l*sn(ang)) for x, l in shape], .00085, S_)
+    def handle(n, z, ang): return wire(n, [(x, H+.0012+l*cs(ang), z+l*sn(ang)) for x, l, _ in smooth([(x, l, 0) for x, l in shape], 3)], .00085, S_)
     hand = [handle("up", .0024, 14), handle("back", -.0024, -118)]
     return "Binder clip: black sprung sheet with rolled jaws, two wire handles", [layer("Steel", "steel", body, finish="painted"), layer("Stainless_steel", "stainless_steel", hand)], DESK
 
@@ -216,9 +220,10 @@ def safety_pin():
     coil = [torus("c1", [-.0205, r, 0], .0038, r, S_), torus("c2", [-.0205, r*2.6, 0], .0038, r, S_)]
     arms = [wire("fixed", [(-.0205, r*2.6, -.0038), (-.012, y, -.0046), (.019, y, -.0062)], r, S_), wire("pin", [(-.0205, r, .0038), (-.012, y, .0046), (.0168, y, .0054)], r, S_)]
     O = [(.0140, -.0078), (.0200, -.0082), (.0238, -.0056), (.0248, 0), (.0238, .0046), (.0205, .0066), (.0165, .0062)]
-    hood = [wire("rim", [(x, .0022, z) for x, z in O], .0017, S_),
-            grp("sheet", [poly("p", [(.0145, -.0040), (.0180, -.0050), (.0242, -.0020), (.0240, .0050), (.0205, .0080), (.0145, .0075)], -.0036, -.0008, S_, soft=.0008)], rotate=[90, 0, 0]),
-            box("fold", [.0150, .0022, .0050], [.0050, .0042, .0052], S_, round=.7)]
+    hood = [wire("rim", smooth([(x, .0022, z) for x, z in O], 3), .0009, S_),
+            grp("sheet", [poly("p", [(.0145, -.0040), (.0180, -.0050), (.0242, -.0020), (.0240, .0050), (.0205, .0080), (.0145, .0075)], -.0034, -.0010, S_, soft=.0008)], rotate=[90, 0, 0]),
+            box("fold", [.0150, .0022, .0050], [.0050, .0036, .0052], S_, round=.5),
+            box("back", [.0165, .0022, -.0060], [.0062, .0036, .0040], S_, round=.5)]
     head = [grp("clasp", hood)]
     return "Safety pin: coil, two arms, folded clasp", [layer("Stainless_steel", "stainless_steel", coil+arms+head, rough=.25)], DESK
 
@@ -235,7 +240,7 @@ def staples():
 def letter_opener():
     # 22 cm lying: two edged blade with a centre ridge, neck collar, flat handle with a rounded end
     S_, S2 = "#c6cace", "#a9adb2"
-    outline = [(-.112, 0), (-.078, -.0112), (.005, -.0095), (.005, .0095), (-.078, .0112)]
+    outline = [(-.112, 0), (-.050, -.0112), (.005, -.0095), (.005, .0095), (-.050, .0112)]
     blade = grp("blade", [grp("plan", [poly("p", outline, -.01, .001, S_)], rotate=[90, 0, 0]),
                           grp("section", [poly("s", [(-.0120, 0), (.0120, 0), (.0120, .0010), (0, .0052), (-.0120, .0010)], -.13, .02, S_)], rotate=[0, 90, 0], mode="intersect")])
     hand = grp("handle", [ball("neck", [.010, .0031, 0], [.022, .0064, .022], S2), box("waist", [.026, .0028, 0], [.024, .0052, .012], S_, round=.8),
@@ -265,7 +270,7 @@ def paper_airplane():
         on = lambda a, b: tuple(o+e1*a+e2*b)
         tip = on(0, 1)
         s += [plate("keel"+sd, [N, B, T], t, W2),
-              plate("wing"+sd, [N, T, tip, on(0, .80)], t, W),
+              plate("wing"+sd, [N, T, tip, on(-.13, .83)], t, W),
               plate("flap"+sd, [N, on(.46, .03), on(.10, .52)], .0016, W3, lift=.0018),
               wire("fold"+sd, [N, T], t*.55, W3), wire("edge"+sd, [N, B], t*.55, W2)]
     return "Paper dart: folded keel, two wings, corner folds", [layer("Paper", "paper", s)], {"setting": ["home"], "mount": "surface"}
@@ -279,9 +284,9 @@ def paper_boat():
         b0, b1, mid = (B0[0], B0[1], m*.004), (B1[0], B1[1], m*.004), (0, .040, m*.032)
         s += [plate("a"+n, [T0, b0, mid], t, W2), plate("b"+n, [b0, b1, mid], t, W), plate("c"+n, [b1, T1, mid], t, W3),
               wire("g"+n, [T0, mid, T1], t*.6, W), wire("k"+n, [T0, b0, b1, T1], t*.6, W2),
-              plate("peak"+n, [(-.043, .008, m*.012), (.043, .008, m*.012), (0, .087, m*.0008)], t, W if m > 0 else W2),
-              wire("p"+n, [(-.043, .008, m*.012), (0, .087, 0), (.043, .008, m*.012)], t*.6, W3)]
-    s.append(box("floor", [0, .0016, 0], [.094, .003, .008], W2))
+              plate("peak"+n, [(-.032, .014, m*.007), (.032, .014, m*.007), (0, .087, m*.0008)], t, W if m > 0 else W2),
+              wire("p"+n, [(-.032, .014, m*.007), (0, .087, 0), (.032, .014, m*.007)], t*.6, W3)]
+    s.append(box("floor", [0, .0016, 0], [.094, .003, .006], W2))
     return "Folded paper boat with its middle peak", [layer("Paper", "paper", s)], {"setting": ["home"], "mount": "surface"}
 
 @piece("origami_frog")
@@ -308,38 +313,31 @@ def origami_frog():
 
 @piece("crumpled_paper")
 def crumpled_paper():
-    # paper ball 8 cm: a jittered icosphere of flat facets, so ridges and hollows are sharp
-    rnd = random.Random(11); f = (1+5**.5)/2
+    # paper ball 8 cm: 80 flat creased facets, the edge points pushed hard in or out so ridges and hollows are sharp
+    rnd = random.Random(4); f = (1+5**.5)/2
     v = [unit(q) for q in [(-1, f, 0), (1, f, 0), (-1, -f, 0), (1, -f, 0), (0, -1, f), (0, 1, f), (0, -1, -f), (0, 1, -f), (f, 0, -1), (f, 0, 1), (-f, 0, -1), (-f, 0, 1)]]
     tri = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
-    mids = {}
+    R = [.040*rnd.uniform(.88, 1.10) for _ in v]; mids = {}
     def mid(a, b):
         k = (min(a, b), max(a, b))
-        if k not in mids: mids[k] = len(v); v.append(unit(v[a]+v[b]+V(rnd.uniform(-.25, .25), rnd.uniform(-.25, .25), rnd.uniform(-.25, .25))))
+        if k not in mids:
+            mids[k] = len(v); v.append(unit(v[a]+v[b]+V(*(rnd.uniform(-.35, .35) for _ in range(3))))); R.append(.040*rnd.choice([.84, .90, 1.06, 1.14]))
         return mids[k]
     faces = []
     for a, b, c in tri:
         ab, bc, ca = mid(a, b), mid(b, c), mid(c, a); faces += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
-    R = [.040*rnd.uniform(.80, 1.14) for _ in v]; p = [v[i]*R[i] for i in range(len(v))]
-    tris = []
-    for n_, q in enumerate(faces):   # every third face folds once more, round a point pushed in or out: sharp ridges and hollows
-        if n_ % 3: tris.append(tuple(p[i] for i in q)); continue
-        m = sum(p[i] for i in q)/3; m = m*rnd.choice([.74, .80, 1.18])
-        tris += [(p[q[i]], p[q[(i+1) % 3]], m) for i in range(3)]
-    low = min(q[1] for t_ in tris for q in t_); c = V(0, -low, 0)
-    s = [ball("core", list(c), .044, "#d6d6d3")]
-    for k, t_ in enumerate(tris):
-        a, b, d = (q+c for q in t_); nr = unit(np.cross(b-a, d-a))
+    p = [v[i]*R[i] for i in range(len(v))]; c = V(0, -min(q[1] for q in p), 0); s = [ball("core", list(c), .058, "#dededb")]
+    for k, q in enumerate(faces):
+        a, b, d = (p[i]+c for i in q); nr = unit(np.cross(b-a, d-a))
         up_n = -1 if (nr[1] < -1e-6 or (abs(nr[1]) <= 1e-6 and nr[2] < 0)) else 1
         out = 1 if np.dot(nr*up_n, (a+b+d)/3-c) > 0 else -1
-        s.append(plate(f"f{k}", [a, b, d], .006, rnd.choice(["#f6f6f3", "#eeeeeb", "#e2e2df"]), lift=-out*.0028))
+        s.append(plate(f"f{k}", [a, b, d], .007, rnd.choice(["#f8f8f5", "#ececea", "#dededb"]), lift=-out*.0033))
     return "Crumpled ball of paper", [layer("Paper", "paper", s)], {"setting": ["home"], "mount": "surface"}
 
 @piece("envelope_letter")
 def envelope_letter():
     # C6 envelope 16 x 11.4 cm lying, back up: glued flaps and the pointed top flap with a blunt tip
     W, W2, W3 = "#f2f1ec", "#e6e5df", "#faf9f5"; a, b = .081, .057
-    def tri(n, pts, y0, y1, c): return grp(n, [poly("p", [(x, -z) for x, z in pts][::1], y0, y1, c, soft=.0006)], rotate=[-90, 0, 0])
     def ccw(pts):
         q = [(x, -z) for x, z in pts]
         if sum(u[0]*v[1]-v[0]*u[1] for u, v in zip(q, q[1:]+q[:1])) < 0: q = q[::-1]
@@ -356,8 +354,7 @@ def package():
     # carton 32 x 24 x 24 cm: two top flaps meeting, packing tape along the seam and down the ends
     K, T = "#d2a474", "#e6cc9c"
     body = [box("carton", [0, .12, 0], [.32, .24, .24], K, round=.04),
-            box("seam", [0, .24, 0], [.34, .006, .0022], "#8f6a45", mode="sub"),
-            grp("flapline", [box("l", [0, .222, 0], [.34, .0022, .26], K)], mode="seam", blend=.0018)]
+            box("seam", [0, .24, 0], [.34, .006, .0022], "#8f6a45", mode="sub")]
     tape = [box("top", [0, .2402, 0], [.3224, .0022, .05], T), box("end", [.1602, .207, 0], [.0024, .068, .05], T, mirror="x")]
     return "Cardboard parcel, taped along the top", [layer("Cardboard", "cardboard", body, hollow=True), layer("Plastic", "plastic", tape, rough=.2)], {"setting": ["office"]}
 
@@ -371,12 +368,12 @@ def mail_bag():
                         rod("f1", (-.028, .40, .052), (-.075, .24, .125), .009, C, round_=1, mode="sub", blend=.022),
                         rod("f2", (.024, .39, .056), (.040, .27, .108), .008, C, round_=1, mode="sub", blend=.02),
                         rod("f3", (.038, .40, -.04), (.090, .23, -.118), .009, C, round_=1, mode="sub", blend=.022),
-                        rod("f4", (.15, .14, .09), (.10, .02, .115), .007, C, round_=1, mode="sub", blend=.02),
+                        rod("b1", (-.04, .39, -.055), (-.08, .22, -.115), .009, C, round_=1, mode="sub", blend=.022),
+                        rod("b2", (.012, .39, -.058), (.03, .25, -.118), .008, C, round_=1, mode="sub", blend=.02),
                         ball("gather", [0, .392, 0], [.012, .085, .012], C2, mode="sub", blend=.012, repeat=rad(12, .047))])
     mouth = grp("mouth", [shell("cup", [[.036, .43], [.042, .46], [.066, .495], [.092, .54]], .007, C, floor=.004),
                           ball("pleat", [0, .515, 0], [.024, .11, .024], C2, mode="sub", repeat=rad(10, .092), blend=.012),
-                          ball("scallop", [0, .552, 0], [.038, .034, .038], C, mode="sub", repeat=rad(10, .088))])
-    ribs = [rod("pl", (.040, .405, 0), (.047, .462, 0), .006, C, round_=1, repeat=rad(11, 0))] if False else []
+                          ball("scallop", [0, .553, 0], [.034, .018, .034], C, mode="sub", repeat=rad(10, .088))])
     cord = [torus("tie", [0, .432, 0], .043, .007, R_), torus("tie2", [0, .444, 0], .042, .006, R_),
             wire("endL", [(-.035, .435, .028), (-.075, .405, .066), (-.11, .33, .092), (-.125, .25, .112)], .006, R_),
             wire("endR", [(.035, .435, .028), (.078, .40, .064), (.112, .33, .090), (.132, .27, .108)], .006, R_),
@@ -388,14 +385,13 @@ def blackboard_eraser():
     # 15 x 5.5 cm, 5 high: wooden back with rounded top edges over a thick felt pad in two layers
     W, F, F2 = "#e0b47e", "#524c48", "#68605a"
     felt = [box("pad", [0, .011, 0], [.150, .022, .054], F, round=.3), box("layer", [0, .0110, 0], [.17, .0016, .07], F2, mode="seam", blend=.0016)]
-    wood = [box("back", [0, .035, 0], [.152, .027, .056], W, round=.55), box("flat", [0, .026, 0], [.152, .009, .056], W, round=.2),
-            box("grip", [0, .033, .029], [.14, .006, .004], W, round=.8, mode="sub", mirror="z")]
+    wood = [box("back", [0, .0355, 0], [.152, .029, .056], W, round=.22)]
     return "Blackboard eraser: wooden back, felt pad", [layer("Wood", "lumber", wood, finish="varnished"), layer("Felt", "felt", felt)], DESK
 
 @piece("recycling_symbol")
 def recycling_symbol():
     # 57 cm wide: three flat bands, one rounded fold each, chasing clockwise (seen from +z), clear gaps, on a pale plate
-    C, C2, BG = "#54a848", "#74c862", "#f7f4e8"; R, w, rc = .225, .058, .055; h = w/2
+    C, C2, BG = "#3b8432", "#86d670", "#d8d5c8"; R, w, rc = .225, .072, .058; h = w/2
     Vt = [V(R*cs(90-120*k), R*sn(90-120*k)) for k in range(3)]     # top, lower right, lower left: clockwise
     def pl(n, pts, z0, z1, c):
         p = [(float(a[0]), float(a[1])) for a in pts]
@@ -416,9 +412,9 @@ def recycling_symbol():
     base, tip = K+v*L*.30, K+v*L*.30+v*.072
     one.append(pl("fold", [B+perp(v)*h-v*.004, B-perp(v)*h-v*.004, base-perp(v)*h, base+perp(v)*h], -.008, .019, C2))
     one.append(pl("head", [base+perp(v)*w*1.05-v*.001, base-perp(v)*w*1.05-v*.001, tip], -.008, .019, C2))
-    Rp = R+.075; low = Rp*.5+.012
+    Rp = R-.012; low = R*.5+w*.5
     arrows = [grp(f"arrow{k}", one, rotate=[0, 0, -120*k]) for k in range(3)]
-    plate_ = pl("plate", [V(Rp*cs(a), Rp*sn(a)) for a in (80, 100, 200, 220, 320, 340)], -.022, -.006, BG)
+    plate_ = pl("plate", [V(Rp*cs(a), Rp*sn(a)) for a in (84, 96, 204, 216, 324, 336)], -.022, -.006, BG)
     return "Recycling sign: three folded green arrows chasing clockwise on a pale plate", [layer("Plastic", "plastic", [grp("sign", [plate_, *arrows], at=[0, low, 0])])], {"setting": ["home"]}
 
 run(__file__)
