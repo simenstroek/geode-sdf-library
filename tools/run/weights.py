@@ -1,6 +1,6 @@
 """Weights of promoted things, from measures.json (tools/index.py makes it).
   python tools/run/weights.py id ...                  per layer: material, (h) for hollow, kg
-  python tools/run/weights.py id+Layer id-Layer ...   make a layer hollow (+) or solid (-) in meta.json and the newest candidate, and print old and new weight; id+* takes all metal layers; id@old=new gives every layer of material old the material new"""
+  python tools/run/weights.py id+Layer id-Layer ...   make a layer hollow (+) or solid (-) in meta.json and the newest candidate, and print old and new weight; id+* takes all metal layers, id+** also glass, plastic and rubber (vehicles); id@old=new gives every layer of material old the material new"""
 import hashlib, json, pathlib, re, sys
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 import index as I, tags as T
@@ -17,7 +17,7 @@ for i, todo in jobs.items():
                 if s == "@":
                     if q["material"] == l.split("=")[0]: q["material"] = l.split("=")[1]
                     continue
-                if s and (n == l or l == "*" and q["material"] in METAL): q.update(hollow=True) if s == "+" else q.pop("hollow", None)
+                if s and (n == l or l == "*" and q["material"] in METAL or l == "**" and q["material"] in METAL | {"clear_glass", "glass", "plastic", "rubber"}): q.update(hollow=True) if s == "+" else q.pop("hollow", None)
     if todo[0][0]:
         for g in (f, sorted((d / "candidates").glob("c*.json"))[-1]):
             s = g.read_text(encoding="utf-8"); o = json.loads(s); fix(o["tags"]); k = re.match(r"\{\n( +)", s)
