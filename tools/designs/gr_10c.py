@@ -79,14 +79,14 @@ def rash_guard():
 def underwear():
     # briefs 27 cm high, 35 cm wide: broad navy waistband, high bound leg openings, Y front seams
     C, N, I = "#9fd0f0", "#2c4b7c", "#7fa9c8"
-    hip = ovals("hip", [(-.1, .85, .55, .04), (1.0, 1.42, .82, -.02), (2.0, 1.76, .92, -.04), (2.9, 1.68, .86, 0)], C, .4)
+    hip = ovals("hip", [(.56, .85, .55, .04), (1.0, 1.42, .82, -.02), (2.0, 1.76, .92, -.04), (2.9, 1.68, .86, 0)], C, .4)
     holes = lambda c, g, **k: [cyz(f"leg{sg}", sg*2.05, -.05, 2*(1.45+g), 2*(1.75+g), c, **k) for sg in (1, -1)]
     bind = grp("bind", [grp("where", holes(N, .17)), {**grp("skin", bigger(hip, .04, N)), "mode": "intersect", "blend": .02}])
     band = over_("waistband", hip, [box("b", [0, 2.45, 0], [9, .65, 9], N)], .07, N, .03)
     F = Cloth(hip)
     fly_ = [F.line(n, Cloth.fr, p, .06, "#5d8fb8", .012, .01, 2) for n, p in (("yl", [(-.62, 2.1), (-.32, 1.2), (0, .72)]), ("yr", [(.62, 2.1), (.32, 1.2), (0, .72)]), ("ys", [(0, .72), (0, .4), (0, .15)]))]
     br = grp("briefs", [grp("cloth", hip, blend=.03), bind, band, *fly_, wall(hip, .11, I), box("top", [0, 12.75, 0], [20, 20, 20], I, mode="sub", blend=.03),
-                        *holes(I, 0, mode="sub", blend=.04), cutbox("low", C, 0, blend=.02)], blend=.02)
+                        *holes(I, 0, mode="sub", blend=.04)], blend=.02)
     return "Briefs 27 cm: sky blue with a broad navy waistband, bound high leg openings and Y-front seams", cloth("Cotton", "cotton", [br]), WARM
 
 
@@ -113,11 +113,13 @@ def bra():
         cups.append(grp(f"cup{sg}", [ball("o", [x, .86, .48], [1.66, 1.52, 1.4], C), ball("i", [x, .88, .42], [1.46, 1.32, 1.18], I, mode="sub"), box("behind", [x, 1, -1.52], [3, 4, 4], I, mode="sub"),
                                      {**poly("edge", pts if sg > 0 else [(-a, b) for a, b in reversed(pts)], -2, 2, C), "mode": "intersect", "blend": .05}]))
     wire = [spl(f"wire{sg}", [(sg*a, b, .52, .095) for a, b in ((.1, .86), (.3, .34), (.84, .11), (1.4, .32), (1.66, .84))], D, .02) for sg in (1, -1)]
-    band = spl("band", [(0, .62, .5, .09), (.3, .3, .5, .12), (1.0, .17, .55, .15), (1.62, .45, .42, .17), (1.9, .5, -.2, .17), (1.55, .45, -.85, .16), (.6, .42, -1.08, .15), (0, .42, -1.1, .15)], C, .02, mirror="x")
-    straps = [spl(f"strap{sg}", [(sg*1.28, 1.68, .50, .085), (sg*1.16, 2.55, .22, .085), (sg*1.06, 2.95, -.3, .085), (sg*.98, 2.3, -.82, .085), (sg*.9, .45, -1.06, .085)], D, .03) for sg in (1, -1)]
+    band = grp("band", [S("cylinder", "o", [0, .42, -.3], [3.8, .46, 1.66], C), S("cylinder", "i", [0, .42, -.3], [3.56, 2, 1.42], C, mode="sub"),
+                        box("open", [0, .42, 1.3], [1.2, 2, 2.2], C, mode="sub")])
+    bridge = spl("bridge", [(-.3, .34, .5, .11), (0, .62, .5, .09), (.3, .34, .5, .11)], C, .02)
+    straps = [spl(f"strap{sg}", [(sg*1.27, 1.36, .50, .085), (sg*1.2, 1.9, .48, .085), (sg*1.16, 2.55, .22, .085), (sg*1.06, 2.95, -.3, .085), (sg*.98, 2.3, -.82, .085), (sg*.9, .45, -1.06, .085)], D, .03) for sg in (1, -1)]
     rings = [box(f"slide{sg}", [sg*1.19, 2.42, .29], [.3, .2, .22], "#f5d98a", round=.4) for sg in (1, -1)]
     hook = box("hooks", [0, .42, -1.12], [.5, .42, .2], D, round=.35)
-    return "Bra 36 cm: two moulded rose cups with underwire, centre bridge, band closed at the back with hooks, two adjustable straps", cloth("Synthetic", "synthetic", [*cups, *wire, band, *straps, hook], [metal("Gold_sliders", "gold", rings)]), WARM
+    return "Bra 36 cm: two moulded rose cups with underwire, centre bridge, band closed at the back with hooks, two adjustable straps", cloth("Synthetic", "synthetic", [*cups, *wire, band, bridge, *straps, hook], [metal("Gold_sliders", "gold", rings)]), WARM
 
 
 @piece("undershirt")
@@ -142,7 +144,7 @@ def slip_dress():
     sk = ovals("skirt", [(5.6, 1.18, .68, 0), (3.8, 1.60, .90, -.05), (2.0, 1.74, .96, -.02), (-.5, 2.15, 1.12, 0)], C, .45)
     T = Dress(C, 8.9, 5.7, sk, cw=1.52, ww=1.14)
     vee = {**poly("v", [(-.05, 6.6), (.05, 6.6), (.75, 7.5), (-.75, 7.5)], 0, 4, C), "mode": "sub", "blend": .03}
-    lace = [T.band("hem_lace", 0, .45, L_, .04), *[T.F.line(f"trim{sg}", T.fr, [(sg*.03, 6.55), (sg*.62, 7.25), (sg*1.1, 7.3)], .1, L_, .01, .01, 2) for sg in (1, -1)],
+    lace = [T.band("hem_lace", 0, .45, L_, .04, on=sk), *[T.F.line(f"trim{sg}", T.fr, [(sg*.03, 6.55), (sg*.62, 7.25), (sg*1.1, 7.3)], .1, L_, .01, .01, 2) for sg in (1, -1)],
             T.F.line("trim_b", T.bk, [(-1.1, 7.3), (0, 7.3), (1.1, 7.3)], .1, L_, .01, .01, 2)]
     folds_ = [T.F.line(f"fold{i}", v, p, .17, C, -.1, .12, 2, fade=True) for i, (v, p) in enumerate(((T.fr, [(-.5, 4.6), (-.85, 2.6), (-1.1, .6)]), (T.fr, [(.6, 4.3), (.75, 2.5), (.65, .7)]), (T.bk, [(0, 4.5), (.2, 2.5), (.15, .7)])))]
     body = T.done([*lace, *folds_], [], vee=[vee], hem=[cut_at(C, 7.35, True)])
@@ -196,11 +198,11 @@ def christmas_sweater():
     for x in (-1.05, 0, 1.05):
         trees += [poly(f"t{x}", [(x-.44, 2.55), (x+.44, 2.55), (x, 3.45)], -4, 4, G), poly(f"u{x}", [(x-.33, 3.15), (x+.33, 3.15), (x, 3.98)], -4, 4, G), box(f"k{x}", [x, 2.4, 0], [.2, .34, 8], G)]
     tr = over_("trees", T.torso[:3], trees, .08, G, .02)
-    stars = [star(f"star{n}{i}", T, v, x, 5.35, .24, K) for v, n in ((T.fr, "f"), (T.bk, "b")) for i, x in enumerate((-1.0, 0, 1.0)) if x]
+    stars = [star(f"star{n}{i}", T, v, x, 5.35, .24, K) for v, n in ((T.fr, "f"),) for i, x in enumerate((-1.0, 1.0))]
     green = over_("stripes_hem", T.torso[:3], [box(f"s{i}", [0, y, 0], [12, h, 9], G) for i, (y, h) in enumerate(((.3, .6), (1.65, .28)))], .06, G, .02)
     rim, neck = T.neck(.74, 6.15)
     col = [spl("roll", [(*p, .17) for p in [*rim, rim[0]]], G, .02)]
-    body = T.done([band, green, tr, *stars, *T.seams()], [], col, neck)
+    body = T.done([band, green, tr, *stars], [], col, neck)
     return "Christmas sweater 72 cm: red knit with a cream band of green fir trees, a green stripe, white stars and ribbed green edges", cloth("Wool", "wool", [*body, grp("cuffs", [*T.cuffs(G, .55, .05), *T.ends(shade(C, .65))])]), WARM
 
 
@@ -213,7 +215,8 @@ def football_jersey():
     v_ = vee_cut(T, 5.35, .62)
     trim = [T.F.line(f"v{sg}", T.fr, [(sg*.02, 5.22), (sg*.37, 5.9), (sg*.74, 6.65)], .11, K, -.025, .01, 2) for sg in (1, -1)]
     back = spl("neck_back", [(*p, .13) for p in rim[len(rim)//2:]], K, .02)
-    emblem = star("emblem", T, T.fr, 0, 3.6, .65, G)
+    at = lambda a, q: (q*sn(a), 3.6+q*cs(a))
+    emblem = T.patch("emblem", [poly(f"ray{i}", [at(72*i, .75), at(72*i-50, .28), at(72*i+50, .28)], .02, 4, G) for i in range(5)]+[box("mid", [0, 3.6, 2], [.36, .36, 4], G)], G, .04, edge=.008)
     body = T.done([*trim, emblem], [], neck=neck, vee=[v_])
     cf = grp("cuffs", [*T.cuffs(K, .42, .03), *T.cuffs(C, .25, .05), *T.ends(shade(C, .65))])
     return "Football jersey 74 cm: royal blue with white V collar, banded short sleeves and a gold star", cloth("Synthetic", "synthetic", [*body, back, cf]), WARM
@@ -293,7 +296,7 @@ def one_sock(rows, C, K, stripes, ribs_top):
     foot = [ball("heel", [0, .42, -.69], [.84, .84, .90], C, blend=.25), box("sole", [0, .33, .05], [.76, .64, 1.70], C, round=.85, blend=.20), spl("instep", [(0, 1.02, -.42, .36), (0, .74, -.02, .385), (0, .52, .42, .40), (0, .44, .88, .385)], C, .25),
             ball("ball", [.02, .37, .78], [.98, .72, 1.10], C, blend=.22), ball("toe", [.03, .36, 1.14], [.88, .68, .82], C, blend=.18)]
     base = [*leg, *foot]
-    heel = over_("Heel", foot, [grp("pocket", [S("cylinder", "c", [0, .20, -1.02], [1.62, 3, 1.42], K, axis="x"), box("behind", [0, 0, -1.32], [3, 3, 1.9], K, mode="intersect", blend=.10)])], .034, K, .012)
+    heel = over_("Heel", base, [grp("pocket", [S("cylinder", "c", [0, .20, -1.02], [1.62, 3, 1.42], K, axis="x"), box("behind", [0, 0, -1.32], [3, 3, 1.9], K, mode="intersect", blend=.10)])], .034, K, .012)
     toe = over_("Toe", foot, [box("t", [0, .4, 1.78], [3, 3, 1.70], K, rotate=[-6, 0, 0])], .034, K, .012)
     bands = [over_(f"stripes{i}", leg, [box(f"s{j}", [0, y, 0], [3, h, 3], c) for j, (y, h) in enumerate(ys)], .025, c, .012) for i, (c, ys) in enumerate(stripes)]
     cuff = grp("Cuff", [*bigger(leg, .06, ribs_top), box("strip", [0, top-.27, ax], [3, .62, 3], ribs_top, mode="intersect", blend=.05),
