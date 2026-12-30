@@ -1,0 +1,256 @@
+{
+ "about": "Ink bottle: dark blue glass, screw cap with ribs",
+ "tags": {
+  "schema": 1,
+  "is": "ink_bottle",
+  "aka": [
+   "ink"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "office"
+  ],
+  "parts": {
+   "cap": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "bottle",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.026,
+         0
+        ],
+        [
+         0.03,
+         0.004
+        ],
+        [
+         0.0305,
+         0.04
+        ],
+        [
+         0.0285,
+         0.047
+        ],
+        [
+         0.02,
+         0.052
+        ],
+        [
+         0.018,
+         0.0555
+        ],
+        [
+         0.018,
+         0.062
+        ]
+       ],
+       "color": "#25306e",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.027441666666666663,
+         0.007
+        ],
+        [
+         0.0279,
+         0.04
+        ],
+        [
+         0.0259,
+         0.047
+        ],
+        [
+         0.0174,
+         0.052
+        ],
+        [
+         0.015399999999999999,
+         0.0555
+        ],
+        [
+         0.015399999999999999,
+         0.0646
+        ]
+       ],
+       "color": "#25306e",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "bead",
+     "at": [
+      0.0,
+      0.0535,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.01904,
+         -0.00138
+        ],
+        [
+         0.01979,
+         -0.00099
+        ],
+        [
+         0.0202,
+         0.0
+        ],
+        [
+         0.01979,
+         0.00099
+        ],
+        [
+         0.01904,
+         0.00138
+        ]
+       ],
+       "color": "#25306e",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.034856,
+        0.0056,
+        0.034856
+       ],
+       "color": "#25306e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.063,
+      0
+     ],
+     "size": [
+      0.043,
+      0.019,
+      0.043
+     ],
+     "color": "#232326",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "under",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.055,
+      0
+     ],
+     "size": [
+      0.037,
+      0.012,
+      0.037
+     ],
+     "color": "#232326",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "rib",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0615,
+      0
+     ],
+     "size": [
+      0.0013,
+      0.0135,
+      0.0016
+     ],
+     "color": "#232326",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "radial": 36,
+      "radius": 0.0217,
+      "axis": "y"
+     }
+    }
+   ]
+  }
+ ]
+}

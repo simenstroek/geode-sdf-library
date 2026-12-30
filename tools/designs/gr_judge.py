@@ -114,4 +114,42 @@ def fingerprint():
     return "Fingerprint: nested leaning loops raised on an oval slab", [layer("Stone", "sandstone", slab), layer("Plastic", "plastic", [print_])], {}
 
 
+@piece("recycling_symbol")
+def recycling():
+    # three bent bands chasing each other clockwise round a triangle, 46 cm wide; thin struts behind hold them together
+    G, G2, W, Q = "#3f9e46", "#2f7f38", .076, .200
+    def leg(n, side_, a, b, c, z):   # a band from the corner along one side; side_ 1 runs down to the right
+        dx, dy = side_*.5, -.8660254; m = (a+b)/2
+        return grp(n, [box("band", [0, 0, 0], [W, b-a, .036], c, round=.12)], at=P(dx*m, Q+dy*m, z), rotate=[0, 0, side_*30])
+    tip = grp("tip", [poly("head", [(-.074, 0), (0, -.092), (.074, 0)], -.018, .018, G, soft=.004)], at=P(.5*.138, Q-.8660254*.138, .004), rotate=[0, 0, 30])
+    unit = [grp("arrow", [grp("bend", [leg("tail", -1, -.03, .072, G2, 0), leg("run", 1, -.03, .142, G, .004), bx("flat", -.3, .3, -.3, Q+.020, -.3, .3, G, mode="intersect")]), tip]), rod("strut", [0, Q, -.024], [.1732, -Q/2, -.024], .0085, G2)]
+    return "Recycling symbol: three folded arrows chasing clockwise", [layer("Plastic", "plastic", [grp(f"turn{i}", unit, at=[0, .175, 0], rotate=[0, 0, -120*i]) for i in range(3)])], {}
+
+
+@piece("crumpled_paper")
+def crumpled():
+    # a sheet squeezed into a ball of 8 cm: sharp folds stand out all round, two whites
+    import random
+    r = random.Random(11); C, C2 = "#f1efe8", "#dedbd1"; sheets = [ball("core", [0, .040, 0], .060, C2)]
+    for i in range(46):
+        a, h = i*137.508, 1-2*(i+.5)/46; q = math.sqrt(1-h*h); d = (q*cs(a), h, q*sn(a)); o = r.uniform(.015, .021); s = r.uniform(.024, .034)
+        sheets.append(box(f"fold{i}", P(d[0]*o, .040+d[1]*o, d[2]*o), P(s, s*r.uniform(.6, 1), s*r.uniform(.45, .8)), C if i % 3 else C2, rotate=[round(r.uniform(0, 180), 1) for _ in range(3)]))
+    return "Crumpled sheet of paper: a ball of sharp folds", [layer("Paper", "paper", [*sheets, bx("ground", -.2, .2, -.2, .0035, -.2, .2, C2, mode="sub")], hollow=True)], {"mount": "surface"}
+
+
+@piece("tutu")
+def tutu():
+    # ballet skirt 76 cm across: four thin sheets of tulle, pleated, each a little shorter and steeper than the one above; satin band
+    out = []
+    for i, (r, y, c) in enumerate(((.380, .245, "#f7cfe0"), (.365, .205, "#f3bcd3"), (.345, .165, "#eda9c6"), (.315, .125, "#e697ba"))):
+        n = 34; yo = .292-.006*i; a = math.degrees(math.atan2(yo-y, r-.115)); l = math.hypot(yo-y, r-.115); m = (r+.115)/2; ym = (yo+y)/2
+        sheet = lathe("sheet", [0, 0, 0], [[r-.012, y-.0045], [r, y], [.120, yo], [.105, yo+.0045]], c)
+        under = lathe("under", [0, 0, 0], [[r-.030, y-.012], [.100, yo-.0085]], c, mode="sub")
+        pleat = grp("pleats", [grp("tilt", [box("p", [0, 0, 0], [.0085, .0105, l*.97], c, rotate=[0, 0, 0])], rotate=[a, 0, 0])], at=[0, ym-.0005, 0], repeat=rad(n, m))
+        wave = grp("wave", [cyl("w", [0, 0, 0], .0165, .2, c)], at=[0, y, 0], repeat=rad(n, r+.0095), mode="sub", rotate=[0, 180/n, 0])
+        out.append(grp(f"tulle{i}", [sheet, under, pleat, wave], rotate=[0, 3.1*i, 0]))
+    band = [ring("band", .270, .318, .128, .112, "#c94f86", round=.2)]
+    return "Ballet tutu: four pleated sheets of tulle under a satin band", [layer("Cloth", "cloth", out), layer("Silk_band", "silk", band, rough=.45)], {"setting": ["theatre"]}
+
+
 run(__file__)
