@@ -299,7 +299,7 @@ def komodo():
     # 2.5 m
     c, dk, pale, band = "#a8967a", "#6a5844", "#c6b598", "#b88c60"
     trunk_ = [B("hip", (0, 1.45, -1.3), (1.75, 1.50, 2.0), c), B("belly_", (0, 1.38, -.1), (2.05, 1.55, 2.6), c, .5), B("chest", (0, 1.58, 1.15), (1.85, 1.55, 1.95), c, .5),
-              T("neck", [(0, 1.75, 1.5, .70), (0, 2.25, 2.35, .50), (0, 2.58, 2.95, .40)], c, .4)]
+              T("neck", [(0, 1.75, 1.5, .70), (0, 2.55, 2.30, .52), (0, 3.10, 2.85, .42)], c, .4)]
     tailp = [(0, 1.40, -1.8, .66), (0, .98, -3.0, .50), (.20, .62, -4.1, .38), (.85, .40, -5.0, .29), (1.85, .30, -5.25, .21), (2.75, .34, -4.80, .14), (3.20, .50, -4.15, .065)]
     tail = [T("tail", tailp, c, .35)]
     legs = []
@@ -314,14 +314,14 @@ def komodo():
               T("fork", [(0, -.52, 2.09, .052), (.09, -.66, 2.20, .045), (.20, -.72, 2.32, .035)], "#d8b860", mirror="x")]
     lid = [T("lid", [(.33, .26, 1.03, .05), (.48, .33, .80, .075), (.50, .22, .55, .05)], dk, .02, mirror="x")]
     ear = [B("ear", (.50, -.05, .16), (.10, .24, .18), "#3a2e24", mirror="x")]
-    at, rot = (0, 2.62, 2.88), [7, 0, 0]
+    at, rot = (0, 3.14, 2.76), [9, 0, 0]
     H = lambda n, s: place(n, s, at, rot)
     eyes = eyepair((.43, .17, .80), .24, "#b08030", (.85, .12, .45))
     body = trunk_+tail
     folds = [T(f"fold{i}", [(x, y, z, .10) for x, y, z in ((.0, 1.75+.0, 0), (0, 0, 0))][:0] or [(.66, 2.00, z, .07), (.86, 1.55, z+.05, .085), (.70, 1.0, z+.08, .06)], c, .09, mirror="x") for i, z in enumerate(())]
-    dewlap = [T("throat", [(0, 2.20, 3.2, .26), (0, 1.90, 2.55, .34), (0, 1.45, 1.95, .40)], pale, .3)]
+    dewlap = [T("throat", [(0, 2.68, 3.1, .26), (0, 2.20, 2.50, .35), (0, 1.45, 1.95, .40)], pale, .3)]
     side_fold = [T("side_fold", [(.86, 1.40, 1.1, .09), (1.02, 1.22, .1, .11), (.80, 1.30, -1.0, .08)], c, .07, mirror="x")]
-    neck_fold = [T(f"nf{i}", [(0, y+r*.96, z, .045), (r*.93, y+r*.2, z+.04, .055), (r*.62, y-r*.75, z+.08, .04)], dk, .04, mirror="x") for i, (y, z, r) in enumerate(((2.02, 1.98, .56), (2.34, 2.50, .47)))]
+    neck_fold = [T(f"nf{i}", [(0, y+r*.96, z, .045), (r*.93, y+r*.2, z+.04, .055), (r*.62, y-r*.75, z+.08, .04)], dk, .04, mirror="x") for i, (y, z, r) in enumerate(((2.18, 1.96, .57), (2.68, 2.46, .49)))]
     path = Path(tailp)
     bands = []
     for i, u in enumerate((.34, .50, .66, .82)):
@@ -351,7 +351,7 @@ def gecko():
     nose = [B("nostril", (.19, .03, 1.69), (.09, .08, .09), dk, mirror="x")]
     ear = [B("ear", (.74, -.04, .20), (.10, .22, .15), dk, mirror="x")]
     at, rot = (0, 1.94, 2.25), [4, 0, 0]
-    H = lambda n, s: place(n, s, at, rot, 1.14)
+    H = lambda n, s: place(n, s, at, rot, 1.30)
     eyes = [B("rim", (.57, .25, .86), .62, "#f0d060", mirror="x")]+eyepair((.62, .26, .90), .56, "#8c7430", (.80, .18, .55), pw=.34, ph=.82)
     body = trunk_+tail
     belly = [box("under", [0, .30, 0], [3.6, 1.45, 8], pale, round=.4)]
@@ -374,7 +374,7 @@ def gecko():
             paint("tail_end", tail, end, "#d8c4d0", .010), paint("spots", trunk_+tail, spots, dk, .022),
             H("headpaint", [paint("hbelly", head[:5], [box("u", [0, -.55, .9], [2.4, .65, 2.4], pale, round=.4)], pale, .008), paint("hspots", head, hsp, dk, .016)])]
     return done("Leopard gecko standing: yellow lizard with black spots, white belly, big head with large eyes, pink padded toes and a fat carrot-shaped tail.",
-                .22/9.0, skin, [H("eyes", eyes)], wpt((0, .5, .7), at, rot, 1.14), 1.75, setting=("home",))
+                .22/9.3, skin, [H("eyes", eyes)], wpt((0, .5, .7), at, rot, 1.30), 2.0, setting=("home",))
 
 @piece("bearded_dragon")
 def bearded():
@@ -595,8 +595,8 @@ def bullfrog():
     g, dk, pale, ol = "#94a440", "#566428", "#f4e8aa", "#a8a248"
     body, legs, face, eyes, under, hp = frog(g, pale, dict(girth=1.14, hw=1.10, hy=-.1, leg=1.08, limb=ol, toe="#b0a058", tr=.27, eye=1.65, iris="#d8b428", pw=.70, ph=.34, lip="#2c3010", eup=-.1))
     Fb = Hide(body)
-    P, N = Fb.hits([side(1)(1.35, 5.0)]); n = N[0]; rot = R(frame(n, (0, 1, 0)))
-    drum = [B("drum_rim", P[0]-n*.14, (1.55, 1.55, .50), dk, rotate=rot, mirror="x"), B("drum", P[0]-n*.04, (1.10, 1.10, .50), "#a08c48", rotate=rot, mirror="x")]
+    P, N = Fb.hits([side(1)(1.05, 4.95)]); n = N[0]; rot = R(frame(n, (0, 1, 0)))
+    drum = [B("drum_rim", P[0]-n*.14, (2.05, 2.05, .55), dk, rotate=rot, mirror="x"), B("drum", P[0]-n*.04, (1.45, 1.45, .60), "#c4ae5c", rotate=rot, mirror="x")]
     ridge = [T("ridge", [(1.9, 6.05, 1.8, .20), (2.25, 5.95, .7, .24), (2.15, 4.9, -.7, .17)], ol, .2, mirror="x")]
     bl = rays(body, [("o", .7, -.6, 1.25), ("o", 1.5, -1.9, 1.1), ("o", .3, -2.6, .9), ("o", 1.4, .2, 1.0), ("s", -.6, 3.9, 1.1), ("s", -2.6, 3.0, .9)], dk)
     bl += [B(f"lg{sx}{i}", (sx*x, y, z), (3.0, 3.0, .62), dk, rotate=[0, sx*40, 0]) for sx in (1, -1) for i, (x, y, z) in enumerate(((3.2, 2.6, -1.4), (3.9, 2.4, -.6), (3.9, 1.6, -2.6), (3.1, 1.8, 1.6)))]
