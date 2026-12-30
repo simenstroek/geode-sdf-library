@@ -31,15 +31,13 @@ def board_game():
     cards, faces = [], []
     for j, (x, z, c, turn) in enumerate([(-.30, .12, RED, 8), (-.30, -.09, GREEN, -6), (.30, -.12, YELLOW, 5), (.30, .09, BLUE, -9)]):
         cards.append(grp(f"pile{j}", [bx("stack", -.04, .04, 0, .018, -.056, .056, WHITE, round=.004), grp("cuts", [bx("c", -.05, .05, .0055, .0067, -.07, .07, WHITE)], mode="sub"),
-                                     bx("back", -.033, .033, .015, .0195, -.049, .049, c, round=.001), bx("mid", -.019, .019, .018, .0212, -.031, .031, WHITE, round=.001)], at=[x+(.03 if x < 0 else -.03), 0, z], rotate=[0, turn, 0]))
+                                     bx("back", -.033, .033, .015, .0195, -.049, .049, c, round=.001), bx("mid", -.019, .019, .018, .0212, -.031, .031, WHITE, round=.001)], at=[x+(.045 if x < 0 else -.045), 0, z], rotate=[0, turn, 0]))
     men = []
     for j, c in enumerate([YELLOW, RED, GREEN, BLUE]):
-        x, z = -.045+j*.052, .262-.006*(j % 2)
-        men.append(grp(f"man{j}", [poly("body", [(-.019, 0), (-.005, 0), (0, .006), (.005, 0), (.019, 0), (.008, .032), (-.008, .032)][:2]+[(.019, .0), (.008, .034), (-.008, .034)][1:], -.007, .007, c) if False else lathe("body", [0, 0, 0], [[.015, 0], [.016, .006], [.008, .03], [.006, .036]], c),
+        x, z = -.045+j*.052, .205-.006*(j % 2)
+        men.append(grp(f"man{j}", [poly("body", [(-.019, 0), (-.005, 0), (0, .006), (.005, 0), (.019, 0), (.008, .032), (-.008, .032)][:2]+[(.019, .0), (.008, .034), (-.008, .034)][1:], -.007, .007, c) if False else lathe("body", [0, .012, 0], [[.015, 0], [.016, .006], [.008, .03], [.006, .036]], c),
                                    rod("arms", [-.018, .022, 0], [.018, .022, 0], .006, c, round_=1, blend=.006), ball("head", [0, .044, 0], .019, c, blend=.002)], at=[x, 0, z]))
-    link = [bx("tabs", -.06, .13, 0, .004, .22, .27, "#4a453f", round=.001)]
-    link += [bx(f"mat{j}", min(x, 0), max(x, 0), 0, .003, z-.02, z+.02, "#4a453f") for j, (x, z) in enumerate([(-.27, .12), (-.27, -.09), (.27, -.12), (.27, .09)])]
-    return "Race board game 46 cm: winding coloured track, four card piles, four playing figures", [layer("Cardboard", "cardboard", base+link), layer("Paper", "paper", face), layer("Paper_cards", "paper", cards), layer("Plastic", "plastic", tiles+men)], {"mount": "surface"}
+    return "Race board game 46 cm: winding coloured track, four card piles, four playing figures", [layer("Cardboard", "cardboard", base), layer("Paper", "paper", face), layer("Paper_cards", "paper", cards), layer("Plastic", "plastic", tiles+men)], {"mount": "surface"}
 
 
 @piece("letter_tile_game")
@@ -69,7 +67,7 @@ def backgammon():
     base = half(-.135, .135); floor = [bx("floor", -.186, .186, .006, .0135, -.121, .121, IN)]
     inl = points(-.120, .120, .0155)
     def lidg(n, kids): return grp(n, kids, at=[0, .044, -.135], rotate=[-103, 0, 0])
-    lid = [lidg("lidcase", [bx("case", -.20, .20, -.002, .036, 0, .27, W, round=.004), bx("well", -.184, .184, -.05, .024, .016, .254, W, mode="sub")])]
+    lid = [lidg("lidcase", [bx("case", -.20, .20, -.002, .036, 0, .27, W, round=.004), bx("well", -.184, .184, -.05, .024, .016, .254, W, mode="sub"), bx("panel", -.172, .172, .034, .0395, .028, .242, "#a7623a", round=.002)])]
     lfloor = [lidg("lidfloor", [bx("floor", -.186, .186, .0225, .030, .014, .256, IN)])]
     linl = [lidg("lidinl", [grp(f"a{i}", [poly("tri", [(-.023, 0), (.023, 0), (.002, .098), (-.002, .098)], .0, .006, DK if i % 2 == 0 else "#b4673a")], at=[-.150+i*.060, .0205+.006, .015], rotate=[90, 0, 0]) for i in range(6)]
                            + [grp(f"b{i}", [poly("tri", [(-.023, 0), (.023, 0), (.002, .098), (-.002, .098)], -.006, 0, "#b4673a" if i % 2 == 0 else DK)], at=[-.150+i*.060, .0205+.006, .255], rotate=[-90, 0, 0]) for i in range(6)])]
@@ -97,7 +95,8 @@ def chess_set():
         base = lambda r: [[r, 0], [r, .006], [r*.82, .009], [r*.8, .013]]
         pawn = grp("pawns", [grp("p", [lathe("b", [0, 0, 0], base(.015)+[[.0065, .026], [.0062, .032], [.011, .034], [.005, .037]], c), ball("h", [0, .044, 0], .019, c)], repeat=lin(1, 1, 8, 0, 0, s))], at=[xp, top-.001, 0])
         rook = piece_("rook", base(.018)+[[.0115, .02], [.0105, .040], [.016, .044], [.016, .058]], 3.5*s, [cyl("in", [0, .058, 0], .009, .012, c, mode="sub"), bx("n1", -.003, .003, .052, .07, -.03, .03, c, mode="sub"), bx("n2", -.03, .03, .052, .07, -.003, .003, c, mode="sub")])
-        horse = poly("head", [(-.012, .016), (.012, .016), (.013, .045), (.008, .060), (-.004, .064), (-.017, .046), (-.019, .038), (-.006, .036)][::1], -.0075, .0075, c, soft=.002)
+        horse = grp("head", [poly("neck", [(-.012, .016), (.012, .016), (.013, .045), (.008, .060), (-.004, .064), (-.007, .040)], -.0075, .0075, c),
+                             poly("muzzle", [(-.019, .038), (-.003, .036), (.006, .058), (-.004, .064), (-.017, .048)], -.0068, .0068, c)])
         knight = grp("knight", [lathe("b", [0, 0, 0], base(.018)+[[.010, .019]], c), horse if side > 0 else grp("h2", [horse], rotate=[0, 180, 0]), poly("ear", [(-.002, .058), (.009, .056), (.006, .072)], -.0055, .0055, c)], at=[xb, top-.001, 2.5*s], mirror="z")
         bishop = piece_("bishop", base(.018)+[[.0075, .034], [.007, .042], [.013, .045], [.007, .048], [.0115, .058], [.008, .068], [.002, .074]], 1.5*s, [ball("tip", [0, .076, 0], .008, c)])
         queen = piece_("queen", base(.020)+[[.008, .040], [.0075, .056], [.015, .060], [.0085, .064], [.012, .076], [.015, .082], [.007, .083], [.003, .088]], .5*s, [ball("tip", [0, .089, 0], .010, c)], mirror=False)
@@ -133,7 +132,7 @@ def wooden_block_tower_game():
             off = (i-1)*.0251; push = .006 if (L, i) in ((5, 2), (10, 0), (15, 1)) else 0
             sx, sz = (.0249, .075) if L % 2 == 0 else (.075, .0249)
             x, z = (off, push) if L % 2 == 0 else (push, off)
-            blocks.append(box(f"b{L}_{i}", [x, .015*L+.0075, z], [sx, .0151, sz], C[(L*2+i) % 3], round=.0012))
+            blocks.append(box(f"b{L}_{i}", [x, .015*L+.0075, z], [sx, .0151, sz], ("#e8c590" if L % 2 == 0 else "#cf9f66"), round=.0017))
     loose = [grp("l1", [box("b", [0, .0075, 0], [.025, .015, .075], C[1], round=.0012)], at=[.052, 0, .028], rotate=[0, 28, 0]),
              grp("l2", [box("b", [0, .0075, 0], [.025, .015, .075], C[0], round=.0012)], at=[.075, 0, .004], rotate=[0, -20, 0])]
     return "Tower of wooden blocks, several pulled out, two lying at its foot", [layer("Wood", "lumber", blocks+loose)], {"mount": "surface"}
@@ -159,13 +158,14 @@ def bingo_card():
 def tic_tac_toe():
     # wooden board 25 cm with grooves, rings and crosses
     B, P_ = "#e5c696", "#a86c3f"
-    board = [bx("board", -.125, .125, 0, .022, -.125, .125, B, round=.006), bx("gx", -.111, .111, .018, .04, -.0405, -.0365, B, mode="sub", mirror="z"), bx("gz", -.0405, -.0365, .018, .04, -.111, .111, B, mode="sub", mirror="x")]
+    board = [bx("board", -.125, .125, 0, .022, -.125, .125, B, round=.006)]
+    lines = [bx("gx", -.111, .111, .018, .0226, -.041, -.036, "#9a6b42", mirror="z"), bx("gz", -.041, -.036, .018, .0229, -.111, .111, "#9a6b42", mirror="x")]
     g = .077
     men = [torus(f"o{i}", [x, .0275, z], .022, .0065, P_) for i, (x, z) in enumerate([(-g, -g), (0, 0), (g, g)])]
     for i, (x, z) in enumerate([(g, -g), (-g, 0), (0, g)][:3]):
         x, z = [(g, -g), (-g, .0), (-g, g)][i]
         men.append(grp(f"x{i}", [box("a", [0, 0, 0], [.064, .012, .014], P_, round=.003), box("b", [0, .0002, 0], [.014, .012, .064], P_, round=.003)], at=[x, .027, z], rotate=[0, 45, 0]))
-    return "Tic tac toe: grooved wooden board with three rings and three crosses", [layer("Wood", "lumber", board), layer("Wood_men", "lumber", men)], {"mount": "surface"}
+    return "Tic tac toe: grooved wooden board with three rings and three crosses", [layer("Wood", "lumber", board), layer("Wood_lines", "lumber", lines), layer("Wood_men", "lumber", men)], {"mount": "surface"}
 
 
 @piece("foosball_table")
@@ -187,8 +187,8 @@ def foosball_table():
         step = {1: 0, 2: .11, 3: .095, 4: .074}[m]
         steel = [rod("rod", [x, y, -.215*(1 if side < 0 else 1.0)], [x, y, .215], .0055, "#c9ccd0"), ]
         steel = [rod("rod", [x, y, -.205 if side > 0 else -.25], [x, y, .25 if side > 0 else .205], .0055, "#c9ccd0")]
-        grip = cyl("grip", [x, y, side*.265], .0125, .07, DK, axis="z", round=.25)
-        man = grp("man", [box("body", [0, -.012, 0], [.018, .036, .012], col, round=.004), ball("head", [0, .013, 0], .018, col), box("foot", [0, -.040, 0], [.022, .022, .011], col, round=.003)], at=[x, y, 0], **({} if m == 1 else {}))
+        grip = cyl("grip", [x, y, side*.282], .0145, .095, DK, axis="z", round=.25)
+        man = grp("man", [box("body", [0, -.012, 0], [.024, .038, .016], col, round=.004), ball("head", [0, .014, 0], .023, col), box("foot", [0, -.040, 0], [.027, .022, .014], col, round=.003)], at=[x, y, 0], **({} if m == 1 else {}))
         if m > 1: man = grp("men", [grp("one", man["children"], repeat=lin(1, 1, m, 0, 0, step))], at=[x, y, 0])
         lay += [layer(f"Steel_rod_{k}", "steel", steel), layer(f"Plastic_rod_{k}", "plastic", [grip, man])]
         parts[f"rod_{k}"] = part([f"Steel_rod_{k}", f"Plastic_rod_{k}"], "spin", [x, y, 0], [0, 0, 1])
@@ -200,7 +200,7 @@ def air_hockey_table():
     # table-top .80 x .44, 12 cm high
     W, DK = "#a8663a", "#2c2c2e"
     body = [bx("cab", -.40, .40, .022, .110, -.22, .22, W, round=.012), bx("well", -.375, .375, .094, .2, -.195, .195, W, mode="sub")]
-    corner = [grp("corner", [box("c", [0, .066, 0], [.085, .098, .085], DK, round=.028), box("in", [-.052, .15, -.052], [.085, .12, .085], DK, mode="sub")], at=[.366, 0, .186], mirror="xz"),
+    corner = [grp("corner", [box("c", [0, .066, 0], [.085, .098, .085], DK, round=.028)], at=[.366, 0, .186], mirror="xz"),
               grp("foot", [cyl("f", [0, .014, 0], .026, .028, DK, round=.2)], at=[.355, 0, .175], mirror="xz"),
               grp("goal", [box("g", [.402, .075, 0], [.022, .046, .17], DK, round=.008), box("slot", [.415, .075, 0], [.02, .016, .12], DK, mode="sub")], mirror="x")]
     face = [bx("surface", -.377, .377, .085, .097, -.197, .197, "#eef0ee")]
@@ -327,6 +327,8 @@ def jukebox():
             grp("window", [cyl("a", [0, 1.14, .26], .255, .12, D, axis="z"), bx("b", -.255, .255, 1.05, 1.14, .20, .32, D)], mode="sub")]
     feet = [grp("foot", [cyl("f", [0, .045, 0], .072, .09, CH, round=.12), cyl("g", [0, .045, 0], .078, .022, CH, round=.2)], at=[.345, 0, .22], mirror="x"), bx("plinth", -.34, .34, .02, .09, -.27, .23, D, round=.01)]
     posts = [grp("post", [cyl("base", [0, .19, 0], .072, .22, D, round=.1)], at=[.345, 0, .22], mirror="x")]
+    body += [bx("sidepanel", .362, .382, .20, 1.05, -.22, .13, "#8a4c2e", round=.008, mirror="x"), bx("backpanel", -.27, .27, .20, 1.05, -.292, -.27, "#8a4c2e", round=.008)]
+    body_trim = [bx("sidestrip", .368, .388, y, y+.022, -.235, .145, CH, round=.005, mirror="x") for y in (.17, 1.06)]
     Z = .235
     def seg(n, a, b, c, r=.056): return rod(n, [a[0], a[1], Z], [b[0], b[1], Z], r, c, round_=1)
     tubes = [seg("g", (-.345, .31), (-.345, .50), "#8fd07a"), seg("y", (-.345, .52), (-.345, .76), "#f0d25a"), seg("p", (-.345, .78), (-.345, top), "#ee8fb0"),
@@ -350,7 +352,7 @@ def jukebox():
     utube = [bent("u", [(x, y, .262) for x, y in u], .030, "#f0d25a", f=.02)]
     teal = [cyl("teal", [.15, .55, .27], .034, .25, "#5fc4c0", round=.25, mirror="x"), grp("medal", [cyl("o", [0, .24, .285], .058, .04, CH, axis="z", round=.2), cyl("i", [0, .24, .307], .030, .016, "#c9453d", axis="z", round=.2)])]
     return "Arched jukebox: coloured tube arch and pillars, record window, title cards, keys and latticed speaker front", [
-        layer("Wood", "lumber", body+posts, hollow=True, finish="varnished"), layer("Plastic", "plastic", tubes+utube+teal), layer("Plastic_parts", "plastic", deck+cards+keys), layer("Steel", "steel", feet+bands+crest+inner+strips+lattice, finish="plated"), layer("Cloth", "cloth", grille)]
+        layer("Wood", "lumber", body+posts, hollow=True, finish="varnished"), layer("Plastic", "plastic", tubes+utube+teal), layer("Plastic_parts", "plastic", deck+cards+keys), layer("Steel", "steel", feet+body_trim+bands+crest+inner+strips+lattice, finish="plated"), layer("Cloth", "cloth", grille)]
 
 
 @piece("lottery_ticket")
@@ -370,8 +372,8 @@ def lottery_ticket():
 @piece("fortune_ball_toy")
 def fortune_ball_toy():
     # black ball 11 cm; window tilted up with a blue triangle point down
-    R = .055; K = "#1f1f23"
-    def face(n, kids): return grp(n, kids, at=[0, R-.001, 0], rotate=[-24, 0, 0])
+    R = .055; K = "#35353d"
+    def face(n, kids): return grp(n, kids, at=[0, R-.001, 0], rotate=[-27, 24, 0])
     shell_ = [ball("ball", [0, R-.001, 0], 2*R, K), bx("flat", -.1, .1, -.05, 0, -.1, .1, K, mode="sub"), face("well", [cyl("w", [0, 0, R], .027, .016, K, axis="z")])]
     shell_[2]["mode"] = "sub"
     lip = [face("lip", [torus("r", [0, 0, .0478], .0272, .0026, "#34343a", axis="z")])]

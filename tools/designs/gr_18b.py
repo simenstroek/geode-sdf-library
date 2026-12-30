@@ -910,7 +910,8 @@ def radio_station():
     dx, dz = -.2, .9
     h.put("Steel_dish_post", "steel", cyl("foot", [dx, base+.12, dz], .55, .24, DK, round=.3), rod("post", (dx, base+.1, dz), (dx, base+1.5, dz-.1), .14, DK), rod("neck", (dx, base+1.45, dz-.1), (dx+.05, base+1.7, dz+.05), .14, DK, round_=1))
     R_ = 1.1
-    bowl = grp("bowl", [lathe("back", [0, 0, 0], [[.3, -.2], [.72, -.06], [1.02, .18], [R_, .42]], "#e6e8ea"), lathe("in", [0, 0, 0], [[.1, .02], [.55, .12], [.82, .27], [R_-.16, .6]], "#d3d8dc", mode="sub"),
+    bowl = grp("bowl", [ball("back", [0, .3, 0], [2.3, 1.1, 2.3], "#e6e8ea"), bx("trim", -2, 2, .36, 2, -2, 2, "#e6e8ea", mode="sub"),
+                        ball("in", [0, .52, 0], [1.9, .8, 1.9], "#d3d8dc", mode="sub"),
                         rod("feed", (0, -.05, 0), (0, .85, 0), .1, DK, round_=1), ball("horn", [0, .88, 0], .34, DK)], at=P(dx+.1, base+1.95, dz+.2), rotate=[55, 0, -22])
     h.put("Steel_dish", "steel", bowl)
     big = enlarged(h, 1.28, (3.4, 6.7, -.4)); big.__enter__()

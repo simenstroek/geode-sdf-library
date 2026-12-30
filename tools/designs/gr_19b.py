@@ -32,12 +32,12 @@ def bread_box():
     C, D, S_ = "#e8e3d4", "#cfc9b8", "#b9bdc0"
     def profile(n, x0, x1, g, c):
         L, m = x1-x0, (x0+x1)/2
-        return grp(n, [bx("low", x0, x1, 0, .055+g*0, -.13-g, .13+g, c),
-                       grp("front", [cyl("f", [m, .055, -.012], .142+g, L, c, axis="x"), bx("fk", x0-.01, x1+.01, .055, .3, -.012, .3, c, mode="intersect")]),
-                       grp("rear", [cyl("r", [m, .115, -.055], .082+g, L, c, axis="x"), bx("rk", x0-.01, x1+.01, .115, .3, -.3, -.055, c, mode="intersect")]),
-                       bx("mid", x0, x1, .05, .197+g, -.055, -.012, c), bx("back", x0, x1, .05, .115, -.137-g, -.05, c)])
-    ends = [grp("end", [profile("e", .192, .210, .004, C), profile("field", .207, .23, -.018, C) | {"mode": "sub"}]),
-            grp("end2", [profile("e", -.210, -.192, .004, C), profile("field", -.23, -.207, -.018, C) | {"mode": "sub"}])]
+        return grp(n, [bx("low", x0, x1, max(0, -g), .062, -.13-g, .13+g, c),
+                       grp("front", [cyl("f", [m, .055, -.012], .142+g, L, c, axis="x"), bx("fk", x0-.01, x1+.01, .050, .3, -.02, .3, c, mode="intersect")]),
+                       grp("rear", [cyl("r", [m, .115, -.055], .082+g, L, c, axis="x"), bx("rk", x0-.01, x1+.01, .108, .3, -.3, -.047, c, mode="intersect")]),
+                       bx("mid", x0, x1, .045, .197+g, -.06, -.006, c), bx("back", x0, x1, .045, .121, -.137-g, -.045, c)])
+    ends = [grp("end", [profile("e", .192, .210, .004, C), profile("field", .205, .23, -.014, C) | {"mode": "sub"}]),
+            grp("end2", [profile("e", -.210, -.192, .004, C), profile("field", -.23, -.205, -.014, C) | {"mode": "sub"}])]
     shellb = grp("shell", [profile("o", -.195, .195, 0, C), profile("i", -.19, .19, -.012, D) | {"mode": "sub"},
                            bx("mouth", -.19, .19, .040, .25, .01, .2, D, mode="sub")])
     def arc(n, r0, r1, w, c, z0=.015):
@@ -60,11 +60,11 @@ def spice_rack():
     glass, caps, spice = [], [], {}
     hues = ["#c8983c", "#a85a2a", "#8a7a3a", "#b4402a"]
     for t, y in enumerate((.018, .124)):
-        glass.append(ring8(f"jars{t}", y, [grp("jar", [cyl("o", [0, .036, 0], .0215, .072, G, round=.15), cyl("i", [0, .040, 0], .0182, .072, G, mode="sub")])]))
+        glass.append(ring8(f"jars{t}", y, [cyl("foot", [0, .006, 0], .0215, .012, G, round=.2), cyl("shoulder", [0, .067, 0], .0215, .012, G, round=.3)]))
         caps.append(ring8(f"caps{t}", y, [cyl("cap", [0, .0805, 0], .0205, .019, M, round=.15), cyl("neck", [0, .072, 0], .0175, .006, M)]))
         for j in range(8):
             a = math.radians(22.5+45*j); h = hues[(j+t*2) % 4]
-            spice.setdefault(h, []).append(cyl(f"fill{t}{j}", [.064*math.sin(a), y+.028, .064*math.cos(a)], .0188, .048, h, round=.2))
+            spice.setdefault(h, []).append(cyl(f"fill{t}{j}", [.064*math.sin(a), y+.0365, .064*math.cos(a)], .0208, .053, h, round=.08))
     return "Spice carousel: two tiers of eight glass jars with steel caps, knob on top", [layer("Stainless_steel", "stainless_steel", frame+caps), layer("Clear_glass", "clear_glass", glass),
             layer("Spice", "spice", [s for v in spice.values() for s in v])], {**SURF, "setting": ["kitchen"]}
 
@@ -73,8 +73,8 @@ def spice_rack():
 def egg_cup():
     # porcelain egg cup, 5 cm across, 6.5 cm high, empty
     W = "#f2efe8"
-    cup = grp("cup", [lathe("body", [0, 0, 0], [[.0215, 0], [.023, .004], [.019, .008], [.0095, .016], [.0085, .022], [.012, .027], [.021, .033], [.0255, .044], [.027, .065]], W),
-                      lathe("hollow", [0, 0, 0], [[.008, .034], [.0185, .040], [.0225, .048], [.0242, .065], [.025, .072]], W, mode="sub")])
+    cup = grp("cup", [lathe("body", [0, 0, 0], [[.022, 0], [.0235, .004], [.020, .008], [.0105, .015], [.0088, .021], [.0115, .026], [.019, .0295], [.0238, .036], [.0262, .044], [.027, .054], [.0268, .065]], W),
+                      lathe("hollow", [0, 0, 0], [[.006, .033], [.0165, .036], [.0215, .043], [.0235, .052], [.0238, .065], [.0242, .072]], W, mode="sub")])
     return "Egg cup on a turned foot, empty", [layer("Porcelain", "porcelain", [cup])], {**SURF, "setting": ["kitchen"]}
 
 
@@ -99,22 +99,21 @@ def gravy_ladle():
     M = "#c3c7ca"
     bowl = grp("bowl", [lathe("o", [0, 0, 0], [[.016, 0], [.031, .006], [.040, .018], [.0435, .034], [.044, .042]], M),
                         lathe("i", [0, 0, 0], [[.014, .0045], [.028, .009], [.037, .020], [.040, .034], [.0405, .050]], M, mode="sub")], at=[-.095, 0, 0])
-    pts = [(-.056, .034), (-.040, .062), (-.012, .098), (.035, .142), (.095, .186), (.128, .208)]
-    wid = [.015, .012, .013, .018, .026]
-    seg = []
-    for i, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
-        l = math.hypot(x1-x0, y1-y0); a = math.degrees(math.atan2(y1-y0, x1-x0))
-        seg.append(box(f"s{i}", P((x0+x1)/2, (y0+y1)/2, 0), P(l+.006, .0062, wid[i]), M, rotate=[0, 0, round(a, 2)], round=.6, blend=.004))
-    a = math.atan2(.208-.186, .128-.095)
+    A_, B_, C_ = (-.056, .034), (.012, .122), (.128, .208)
+    d = 2*(A_[0]*(B_[1]-C_[1])+B_[0]*(C_[1]-A_[1])+C_[0]*(A_[1]-B_[1])); q = [x*x+y*y for x, y in (A_, B_, C_)]
+    ox = (q[0]*(B_[1]-C_[1])+q[1]*(C_[1]-A_[1])+q[2]*(A_[1]-B_[1]))/d; oy = (q[0]*(C_[0]-B_[0])+q[1]*(A_[0]-C_[0])+q[2]*(B_[0]-A_[0]))/d; R_ = math.hypot(A_[0]-ox, A_[1]-oy)
+    bar = grp("bar", [cyl("o", [ox, oy, 0], R_+.0034, .05, M, axis="z"), cyl("i", [ox, oy, 0], R_-.0034, .1, M, axis="z", mode="sub"),
+                      poly("plan", [(-.060, -.0058), (.1285, -.0135), (.1285, .0135), (-.060, .0058)], -.3, .02, M, rotate=[90, 0, 0], mode="intersect")])
+    a = math.atan2(ox-.128, .208-oy)
     tip = grp("tip", [cyl("end", [0, 0, 0], .0135, .0062, M, round=.5), cyl("hole", [0, 0, 0], .0055, .03, M, mode="sub")], at=[.128, .208, 0], rotate=[0, 0, round(math.degrees(a), 2)], blend=.003)
     root = box("root", [-.053, .037, 0], [.016, .014, .016], M, rotate=[0, 0, 55], round=.8, blend=.006)
-    return "Gravy ladle: deep bowl, long flat handle with a hanging hole", [layer("Stainless_steel", "stainless_steel", [bowl, grp("handle", [root, *seg, tip])])], {**SURF, "setting": ["kitchen"]}
+    return "Gravy ladle: deep bowl, long flat handle with a hanging hole", [layer("Stainless_steel", "stainless_steel", [bowl, grp("handle", [root, bar, tip])])], {**SURF, "setting": ["kitchen"]}
 
 
 @piece("serving_tray")
 def serving_tray():
     # bamboo tray 46 x 31 cm, sides 4.5 cm, end handles 6.5 cm
-    A, D = "#c8955a", "#b07f48"
+    A, D = "#dcaa6c", "#c69255"
     base = grp("floor", [bx("plate", -.222, .222, .004, .016, -.148, .148, A), bx("p", -.23, .23, .0155, .0175, -.052, -.049, D, mode="sub", mirror="z")])
     sides = bx("side", -.23, .23, 0, .045, .141, .155, D, round=.1, mirror="z")
     ends = grp("ends", [grp("end", [bx("wall", .216, .232, 0, .045, -.155, .155, D, round=.1),
@@ -144,8 +143,8 @@ def plastic_container():
     def tub(n, w, d, y0, y1, r, c, **k):
         g = rrect(n, w, d, y0, y1, r, c)
         return g | k
-    body = grp("tub", [tub("low", .196, .136, 0, .03, .024, T), tub("mid", .204, .144, .028, .058, .026, T), tub("high", .212, .152, .056, .083, .028, T),
-                       tub("rim", .222, .162, .078, .086, .030, T), tub("hollow", .198, .138, .006, .12, .023, T, mode="sub")], blend=0)
+    body = grp("tub", [tub("foot", .196, .136, 0, .016, .026, T), tub("wall", .210, .150, .010, .083, .030, T), tub("rim", .222, .162, .076, .086, .032, T),
+                       tub("hollow", .198, .138, .006, .12, .025, T, mode="sub")])
     lid = [rrect("plate", .230, .170, .0855, .098, .032, B), grp("top", [rrect("o", .180, .120, .097, .104, .022, B), rrect("i", .164, .104, .101, .12, .016, B, mode="sub")]),
            rrect("centre", .150, .090, .098, .104, .012, B)]
     clips = [grp("long", [bx("flap", -.055, .055, .062, .097, .0835, .0915, BD, round=.25), bx("s", -.035, .035, .070, .076, .089, .10, BD, mode="sub")], mirror="z"),
@@ -237,9 +236,9 @@ def poker_chips():
             t = len(cols)*STEP-STEP+H; mark = WHITE if cols[-1] != WHITE else BLUE
             lay[mark].append(grp(f"{n}dash", [box("d", [0, 0, 0], [.0042, .0008, .0016], mark)], at=P(x, t, z), repeat=rad(12, .0125)))
     stack("tall", .000, -.028, [BLUE, RED, BLUE, RED, RED, BLUE, RED, BLUE, RED, BLUE, RED, RED])
-    stack("left", -.040, .000, [BLUE, BLUE, RED, BLUE, RED, RED])
-    stack("right", .041, -.004, [BLUE, RED, BLUE, BLUE, BLUE, BLUE, BLUE])
-    stack("front", .001, .014, [WHITE])
+    stack("left", -.0335, -.009, [BLUE, BLUE, RED, BLUE, RED, RED])
+    stack("right", .0335, -.009, [BLUE, RED, BLUE, BLUE, BLUE, BLUE, BLUE])
+    stack("front", .001, .0105, [WHITE])
     return "Poker chips: three stacks of red and blue chips and a white one in front", [layer("Plastic_red", "plastic", lay[RED]), layer("Plastic_blue", "plastic", lay[BLUE]), layer("Plastic_white", "plastic", lay[WHITE])], {**SURF, "setting": ["home"]}
 
 
@@ -282,7 +281,9 @@ def slot_machine():
                        bx("ledge", -.228, .228, .275, .325, -.165, .205, M, round=.15), bx("upper", -.22, .22, .32, .70, -.165, FZ, M, round=.04),
                        bx("crown", -.232, .232, .695, .718, -.172, FZ+.012, M, round=.3),
                        bx("window", -.185, .185, .345, .535, .0, .3, MD, mode="sub"),
-                       bx("tray_cut", -.12, .12, .018, .060, .12, .3, MD, mode="sub")])
+                       bx("tray_cut", -.12, .12, .018, .060, .12, .3, MD, mode="sub"),
+                       grp("back_door", [bx("o", -.17, .17, .09, .66, -.19, -.157, MD), bx("i", -.158, .158, .102, .648, -.3, .0, MD, mode="sub")], mode="sub"),
+                       grp("sides", [bx("s", .214, .25, .09, .25, -.12, .11, MD, round=.1)], mode="sub", mirror="x"), cyl("key", [.12, .38, -.165], .012, .02, K, axis="z", mode="sub")])
     trim = [grp("win", [bx("o", -.197, .197, .333, .547, FZ-.006, FZ+.008, M, round=.1), bx("i", -.180, .180, .350, .530, 0, .3, M, mode="sub")]),
             grp("posts", [bx("p", .056, .066, .345, .535, .12, FZ+.004, M)], mirror="x"),
             bx("lip", -.135, .135, .012, .030, .18, .215, MD, round=.3)]
@@ -322,7 +323,7 @@ def slot_machine():
 @piece("blackjack_table")
 def blackjack_table():
     # half-round casino table 1.85 m wide, 1.10 m deep, playing surface .90 m
-    WD, WM, F, LN, K, BR = "#7d4027", "#5f2f1d", "#2c7a4c", "#e6d998", "#3a2018", "#c9a455"
+    WD, WM, F, LN, K, BR = "#9a5432", "#7d4027", "#2c8452", "#ece0a0", "#6e3620", "#c9a455"
     Z0 = -.52; A, B = .925, 1.06
     def half(n, a, b, y0, y1, c, z0=Z0, **k):
         return grp(n, [S("cylinder", "e", [0, (y0+y1)/2, Z0], [2*a, y1-y0, 2*b], c, round=k.pop("round", 0)), bx("k", -2, 2, y0-.1, y1+.1, z0, 2, c, mode="intersect")], **k)
