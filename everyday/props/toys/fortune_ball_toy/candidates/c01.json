@@ -1,0 +1,316 @@
+{
+ "about": "Fortune ball toy: black ball with a round window and a blue triangle",
+ "tags": {
+  "schema": 1,
+  "is": "fortune_ball_toy",
+  "aka": [
+   "magic eight ball",
+   "magic 8 ball"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "finish": [
+     "polished"
+    ]
+   },
+   "Plastic_window": {
+    "material": "plastic"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.12,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "ball",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "size": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "color": "#35353d",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "flat",
+     "brush": "cube",
+     "at": [
+      0.0,
+      -0.025,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "color": "#35353d",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "well",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -27,
+      24,
+      0
+     ],
+     "children": [
+      {
+       "name": "w",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.055
+       ],
+       "size": [
+        0.054,
+        0.016,
+        0.054
+       ],
+       "color": "#35353d",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ],
+     "mode": "sub"
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -27,
+      24,
+      0
+     ],
+     "children": [
+      {
+       "name": "r",
+       "at": [
+        0.0,
+        0.0,
+        0.0478
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.02765,
+           -0.00256
+          ],
+          [
+           0.02904,
+           -0.00184
+          ],
+          [
+           0.0298,
+           0.0
+          ],
+          [
+           0.02904,
+           0.00184
+          ],
+          [
+           0.02765,
+           0.00256
+          ]
+         ],
+         "color": "#34343a",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.049304,
+          0.0104,
+          0.049304
+         ],
+         "color": "#34343a",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ],
+       "rotate": [
+        90,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_window",
+   "roughness": 0.2,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "window",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -27,
+      24,
+      0
+     ],
+     "children": [
+      {
+       "name": "d",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.0455
+       ],
+       "size": [
+        0.0524,
+        0.004,
+        0.0524
+       ],
+       "color": "#10142c",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    },
+    {
+     "name": "tri",
+     "at": [
+      0,
+      0.054,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -27,
+      24,
+      0
+     ],
+     "children": [
+      {
+       "name": "t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.0031,
+          0.04775
+         ],
+         "size": [
+          0.0344,
+          0.0298,
+          0.0025
+         ],
+         "color": "#2f55c4",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge0",
+         "brush": "cube",
+         "at": [
+          -0.05376,
+          0.03289,
+          0.04775
+         ],
+         "size": [
+          0.144,
+          0.144,
+          0.144
+         ],
+         "color": "#2f55c4",
+         "round": 0,
+         "blend": 0.0012,
+         "rotate": [
+          0,
+          0,
+          150.0073
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          0.05376,
+          0.03289,
+          0.04775
+         ],
+         "size": [
+          0.144,
+          0.144,
+          0.144
+         ],
+         "color": "#2f55c4",
+         "round": 0,
+         "blend": 0.0012,
+         "rotate": [
+          0,
+          0,
+          29.9927
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

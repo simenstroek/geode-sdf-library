@@ -1,0 +1,431 @@
+{
+ "about": "Tic tac toe: grooved wooden board with three rings and three crosses",
+ "tags": {
+  "schema": 1,
+  "is": "tic_tac_toe",
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Wood_lines": {
+    "material": "lumber"
+   },
+   "Wood_men": {
+    "material": "lumber"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "board",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.011,
+      0.0
+     ],
+     "size": [
+      0.25,
+      0.022,
+      0.25
+     ],
+     "color": "#e5c696",
+     "round": 0.25,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_lines",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "gx",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.021,
+      0.0385
+     ],
+     "size": [
+      0.222,
+      0.006,
+      0.005
+     ],
+     "color": "#9a6b42",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "gz",
+     "brush": "cube",
+     "at": [
+      0.0385,
+      0.02115,
+      0.0
+     ],
+     "size": [
+      0.005,
+      0.0063,
+      0.222
+     ],
+     "color": "#9a6b42",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_men",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "o0",
+     "at": [
+      -0.077,
+      0.0275,
+      -0.077
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02313,
+         -0.0064
+        ],
+        [
+         0.0266,
+         -0.0046
+        ],
+        [
+         0.0285,
+         0.0
+        ],
+        [
+         0.0266,
+         0.0046
+        ],
+        [
+         0.02313,
+         0.0064
+        ]
+       ],
+       "color": "#a86c3f",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.031259999999999996,
+        0.026,
+        0.031259999999999996
+       ],
+       "color": "#a86c3f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "o1",
+     "at": [
+      0.0,
+      0.0275,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02313,
+         -0.0064
+        ],
+        [
+         0.0266,
+         -0.0046
+        ],
+        [
+         0.0285,
+         0.0
+        ],
+        [
+         0.0266,
+         0.0046
+        ],
+        [
+         0.02313,
+         0.0064
+        ]
+       ],
+       "color": "#a86c3f",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.031259999999999996,
+        0.026,
+        0.031259999999999996
+       ],
+       "color": "#a86c3f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "o2",
+     "at": [
+      0.077,
+      0.0275,
+      0.077
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02313,
+         -0.0064
+        ],
+        [
+         0.0266,
+         -0.0046
+        ],
+        [
+         0.0285,
+         0.0
+        ],
+        [
+         0.0266,
+         0.0046
+        ],
+        [
+         0.02313,
+         0.0064
+        ]
+       ],
+       "color": "#a86c3f",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.031259999999999996,
+        0.026,
+        0.031259999999999996
+       ],
+       "color": "#a86c3f",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "x0",
+     "at": [
+      0.077,
+      0.027,
+      -0.077
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      45,
+      0
+     ],
+     "children": [
+      {
+       "name": "a",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.064,
+        0.012,
+        0.014
+       ],
+       "color": "#a86c3f",
+       "round": 0.003,
+       "blend": 0
+      },
+      {
+       "name": "b",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0002,
+        0
+       ],
+       "size": [
+        0.014,
+        0.012,
+        0.064
+       ],
+       "color": "#a86c3f",
+       "round": 0.003,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "x1",
+     "at": [
+      -0.077,
+      0.027,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      45,
+      0
+     ],
+     "children": [
+      {
+       "name": "a",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.064,
+        0.012,
+        0.014
+       ],
+       "color": "#a86c3f",
+       "round": 0.003,
+       "blend": 0
+      },
+      {
+       "name": "b",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0002,
+        0
+       ],
+       "size": [
+        0.014,
+        0.012,
+        0.064
+       ],
+       "color": "#a86c3f",
+       "round": 0.003,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "x2",
+     "at": [
+      -0.077,
+      0.027,
+      0.077
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      45,
+      0
+     ],
+     "children": [
+      {
+       "name": "a",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.064,
+        0.012,
+        0.014
+       ],
+       "color": "#a86c3f",
+       "round": 0.003,
+       "blend": 0
+      },
+      {
+       "name": "b",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0002,
+        0
+       ],
+       "size": [
+        0.014,
+        0.012,
+        0.064
+       ],
+       "color": "#a86c3f",
+       "round": 0.003,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

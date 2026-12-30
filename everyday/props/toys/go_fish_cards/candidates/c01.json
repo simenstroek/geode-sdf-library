@@ -1,0 +1,380 @@
+{
+ "about": "Go fish cards: a squared deck, the top card with a fish",
+ "tags": {
+  "schema": 1,
+  "is": "go_fish_cards",
+  "aka": [
+   "card game"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Cardboard": {
+    "material": "cardboard"
+   },
+   "Paper": {
+    "material": "paper",
+    "finish": [
+     "printed"
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Cardboard",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stack",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.012,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.024,
+      0.064
+     ],
+     "color": "#f1ede2",
+     "round": 0.004,
+     "blend": 0
+    },
+    {
+     "name": "cuts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "c0",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.00525,
+        0.0
+       ],
+       "size": [
+        0.12,
+        0.0009,
+        0.1
+       ],
+       "color": "#c9c4b8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c1",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.01005,
+        0.0
+       ],
+       "size": [
+        0.12,
+        0.0009,
+        0.1
+       ],
+       "color": "#c9c4b8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c2",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.01485,
+        0.0
+       ],
+       "size": [
+        0.12,
+        0.0009,
+        0.1
+       ],
+       "color": "#c9c4b8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "c3",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.01945,
+        0.0
+       ],
+       "size": [
+        0.12,
+        0.0009,
+        0.1
+       ],
+       "color": "#c9c4b8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "keep",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.045,
+        0.0
+       ],
+       "size": [
+        0.0884,
+        0.11,
+        0.0624
+       ],
+       "color": "#c9c4b8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "card",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0241,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.0018,
+      0.064
+     ],
+     "color": "#f1ede2",
+     "round": 0.0006,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Paper",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "field",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0249,
+      0.0
+     ],
+     "size": [
+      0.08,
+      0.0018,
+      0.054
+     ],
+     "color": "#3f7fb8",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "slot",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0275,
+      0.0
+     ],
+     "size": [
+      0.07,
+      0.005,
+      0.044
+     ],
+     "color": "#3f7fb8",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "panel",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.02505,
+      0.0
+     ],
+     "size": [
+      0.066,
+      0.0021,
+      0.04
+     ],
+     "color": "#5796c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "body",
+     "brush": "sphere",
+     "at": [
+      -0.005,
+      0.0262,
+      0
+     ],
+     "size": [
+      0.032,
+      0.003,
+      0.019
+     ],
+     "color": "#f2a33c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tail",
+     "at": [
+      0,
+      0.0262,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0145,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.015,
+          0.019,
+          0.0024
+         ],
+         "color": "#f2a33c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge0",
+         "brush": "cube",
+         "at": [
+          0.06158,
+          0.06959,
+          0.0
+         ],
+         "size": [
+          0.176,
+          0.176,
+          0.176
+         ],
+         "color": "#f2a33c",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          57.6526
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          0.06158,
+          -0.06959,
+          0.0
+         ],
+         "size": [
+          0.176,
+          0.176,
+          0.176
+         ],
+         "color": "#f2a33c",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -57.6526
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eye",
+     "brush": "sphere",
+     "at": [
+      -0.014,
+      0.0276,
+      -0.003
+     ],
+     "size": [
+      0.004,
+      0.0022,
+      0.004
+     ],
+     "color": "#2a2a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "b1",
+     "brush": "sphere",
+     "at": [
+      -0.026,
+      0.0262,
+      -0.008
+     ],
+     "size": [
+      0.005,
+      0.0022,
+      0.005
+     ],
+     "color": "#f1ede2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "b2",
+     "brush": "sphere",
+     "at": [
+      -0.028,
+      0.0262,
+      -0.015
+     ],
+     "size": [
+      0.0035,
+      0.002,
+      0.0035
+     ],
+     "color": "#f1ede2",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
