@@ -122,27 +122,35 @@ def kimono():
 def pecans():
     rnd = random.Random(4)
     COL = ["#cc7a3a", "#b4672e", "#de9148", "#bf7034"]
-    DEEP = ["#7d3f18", "#6c3512", "#8c4a1e", "#723a15"]
+    DEEP = ["#8a4a1e", "#7a3e18", "#9a5626", "#82431b"]
+    MID = ["#ad6029", "#984f22", "#bd7232", "#a25826"]
     def half(i, at, rot):
-        c, d = COL[i % 4], DEEP[i % 4]; k = []
+        c, d, mid = COL[i % 4], DEEP[i % 4], MID[i % 4]
+        k = [ball("body", [0, 0, 0], [3.75, 1.50, 2.15], c),
+             ball("shoulder", [-.45, -.02, 0], [2.60, 1.46, 2.22], c, blend=.10),
+             spl("groove", [(-1.95, .14, 0, .14), (-.95, .66, .05, .20), (.1, .80, -.04, .22), (1.05, .64, .04, .18), (1.95, .10, 0, .12)], d, mode="sub", blend=.14)]
+        def top(x, z): return .75*math.sqrt(max(0.0, 1-(x/1.875)**2-(z/1.075)**2))
         for s, sn in ((1, "a"), (-1, "b")):
-            k += [ball(sn+"lobe", [0, .06, s*.66], [3.55, 1.10, .98], c, rotate=[0, s*3, 0], blend=.02),
-                  ball(sn+"flank", [.0, -.08, s*1.03], [3.10, .64, .54], c, rotate=[0, -s*2, 0], blend=.025),
-                  ball(sn+"skirt", [.0, -.26, s*1.25], [2.45, .42, .40], c, rotate=[0, -s*4, 0], blend=.025)]
-        k += [ball("core", [0, -.14, 0], [3.4, .60, 1.6], d, blend=.02),
-              box("flat", [0, -1.42, 0], [6, 2, 4], c, mode="sub", blend=.10)]
+            for nm, z0, z1, r in (("furrow", .46, .60, .10), ("seam", .76, .92, .085)):
+                xs = (-1.62, -.95, 0, .95, 1.62) if nm == "furrow" else (-1.35, -.8, 0, .8, 1.35)
+                pts = []
+                for n_, x in enumerate(xs):
+                    z = z0 + (z1-z0)*(1-(x/1.62)**2)
+                    pts.append((x, top(x, z)+.035, s*(z+(.035 if n_ % 2 else -.035)), r*(.55 if n_ in (0, 4) else 1)))
+                k.append(spl(sn+nm, pts, mid, mode="sub", blend=.08))
+        k += [box("flat", [0, -1.50, 0], [6, 2, 4], c, mode="sub", blend=.12)]
         return grp(f"nut{i}", k, at=rv(at), rotate=rv(rot))
     nuts = []
     # (x, z, heading): outer ones tip their grooved tops outwards and up
-    ring = [(-4.3, -.5, 80), (-2.9, 2.5, 34), (.4, 3.2, -6), (3.5, 2.1, -44), (4.3, -1.2, 72), (1.5, -3.0, 16), (-2.0, -2.8, -34)]
+    ring = [(-4.1, -.3, 82), (-2.3, 2.7, 32), (1.4, 3.0, -20), (4.1, .7, -72), (2.4, -2.6, 40), (-1.4, -2.9, -16)]
     for i, (x, z, a) in enumerate(ring):
         out = unit((x, 0, z)); ax = np.array((math.cos(math.radians(a)), 0, -math.sin(math.radians(a))))
-        side = np.cross(ax, (0, 1, 0)); tilt = math.radians(34)*(1 if side.dot(out) > 0 else -1)
-        nuts.append(half(i, (x, .65, z), (math.degrees(tilt), a, rnd.uniform(-6, 6))))
-    nuts.append(half(7, (-.2, .60, .1), (0, 55, 0)))
-    top = [(-2.0, 1.55, .6, 58, 30, 16), (.5, 1.65, 1.5, -10, 30, -4), (2.1, 1.60, -.6, 56, -26, -14), (-.6, 1.65, -1.3, -24, -28, 8), (-.1, 2.55, .1, 22, 22, 6)]
-    for i, (x, y, z, a, p, r) in enumerate(top): nuts.append(half(8+i, (x, y, z), (p, a, r)))
-    return "Heap of thirteen pecan halves, each two plump ridged lobes with one deep soft groove down the middle and a flat underside.", \
+        side = np.cross(ax, (0, 1, 0)); tilt = math.radians(22)*(1 if side.dot(out) > 0 else -1)
+        nuts.append(half(i, (x, .66, z), (math.degrees(tilt), a, rnd.uniform(-5, 5))))
+    nuts.append(half(6, (.0, .55, .1), (0, 58, 0)))
+    top = [(-2.1, 1.55, .5, 56, 24, 12), (.2, 1.70, 1.5, -8, 26, -4), (2.0, 1.55, -.4, 64, -18, -16), (-.3, 1.70, -1.3, -22, -22, 8), (-.1, 2.55, .1, 24, 18, 5)]
+    for i, (x, y, z, a, p, r) in enumerate(top): nuts.append(half(7+i, (x, y, z), (p, a, r)))
+    return "Heap of twelve plump pecan halves, each with one deep soft groove down the middle, shallow lengthwise furrows and a flat underside.", \
         [L("Food", [grp("Heap", nuts, size=.01)], .45)]
 
 
@@ -199,7 +207,7 @@ def sprouts():
 def moss_rock():
     ST, ST2, MO, MO2, MO3 = "#8f908a", "#72736e", "#63832a", "#769831", "#4f6c22"
     def rock(g=0, c=ST):
-        k = [ball("main", [-.02, .34, 0], [1.22+2*g, .86+2*g, .94+2*g], c),
+        k = [ball("main", [-.02, .34, 0], [1.26+2*g, .82+2*g, .96+2*g], c),
              box("shoulder", [-.20, .36, -.02], [.72+2*g, .68+2*g, .68+2*g], c, round=.6, rotate=[8, 18, 16], blend=.10),
              box("right", [.33, .24, .06], [.60+2*g, .50+2*g, .66+2*g], c, round=.55, rotate=[-6, -24, -18], blend=.09),
              box("crown", [.02, .60, -.02], [.56+2*g, .30+2*g, .52+2*g], c, round=.6, rotate=[4, 34, -8], blend=.11),
@@ -225,10 +233,18 @@ def moss_rock():
                          *crack("c", [(-.50, .36, 1), (-.40, .24, 1), (-.42, .08, 1)]),
                          floor(ST)])
     def B(n, p, s, rz=0, ry=0): return ball(n, p, s, MO, rotate=[0, ry, rz], blend=.035)
-    where = [B("cap", [-.08, .86, -.03], [1.12, .58, .96], 8), B("cap_r", [.26, .72, .02], [.62, .42, .80], -24), B("cap_l", [-.42, .70, .0], [.50, .42, .72], 30),
-             B("back", [-.02, .60, -.34], [.70, .56, .44]), B("back_low", [.24, .38, -.44], [.30, .52, .30], -14),
-             B("drip_a", [-.30, .48, .34], [.22, .50, .38], 14), B("drip_b", [-.14, .58, .40], [.30, .34, .36]), B("drip_c", [.10, .50, .42], [.15, .46, .34], -8),
-             B("drip_d", [.38, .56, .28], [.34, .26, .36], -30), B("drip_e", [.50, .40, .12], [.24, .36, .34], -16), B("drip_f", [-.52, .48, .06], [.26, .34, .46], 22), ]
+    where = [B("cap", [-.08, .86, -.01], [1.10, .60, .96], 8), B("cap_f", [-.04, .72, .24], [.60, .34, .44]), B("cap_r", [.26, .72, .02], [.56, .38, .74], -24), B("cap_l", [-.42, .70, .0], [.46, .40, .66], 30),
+             B("back", [-.02, .64, -.34], [.66, .48, .44])]
+    # ragged lower edge: cushions of uneven size set on the surface round the rock, some hanging lower
+    R_ = random.Random(8)
+    low_y = [.42, .52, .47, .57, .41, .55, .50, .58, .46, .53, .56, .46, .40, .55, .50, .57, .48, .42, .55, .52, .58, .45]
+    for i, h in enumerate(low_y):
+        a = 2*math.pi*i/len(low_y)
+        for k_, (up, w) in enumerate(((0.0, .17), (.11, .25))):
+            y = h+up
+            P_, N = F.hits([(np.array((2*math.sin(a), y, 2*math.cos(a))), np.array((-math.sin(a), 0, -math.cos(a))))])
+            d = w*R_.uniform(.8, 1.2)
+            where.append(ball(f"rag{i}_{k_}", rv(P_[0]), [round(d, 3), round(d*R_.uniform(.8, 1.3), 3), round(d, 3)], MO, blend=.03))
     coat = grp("blanket", [grp("skin", rock(.026, MO)), grp("where", where, mode="intersect", blend=.018), floor(MO)])
     def cushion(n, p, s, c=MO, ry=0): return ball(n, p, s, c, rotate=[0, ry, 0], blend=.03)
     puffs = [cushion("p0", [-.30, .745, .10], [.34, .15, .30], MO2), cushion("p1", [.02, .775, -.04], [.40, .14, .36]), cushion("p2", [.24, .66, .14], [.28, .15, .26], MO2),
@@ -239,8 +255,13 @@ def moss_rock():
         return grp(n, [grp("spots", [ball(f"s{i}_{j}", [round(p[0]+dx*s_[0], 3), round(p[1]+dy*s_[1], 3), round(p[2]+dz*s_[2], 3)], [round(v*k, 3) for v in s_], c) for i, (p, s_) in enumerate(spots) for j, (dx, dy, dz, k) in enumerate(((0, 0, 0, .85), (.34, -.12, .1, .62), (-.32, .12, -.12, .66)))]), grp("skin", inflate(rock(), rise, c), mode="intersect", blend=.012)])
     puffs += [tone("light", MO2, (((-.26, .80, .12), [.40, .30, .34]), ((.16, .76, -.10), [.30, .26, .30]), ((.38, .62, .24), [.22, .22, .24]), ((-.40, .60, -.24), [.26, .26, .26])), .0274),
               tone("shade", MO3, (((.04, .70, .36), [.34, .22, .26]), ((-.52, .56, .08), [.24, .26, .3]), ((.22, .66, -.36), [.34, .26, .3])), .0270)]
-    foot = [tone("foot", MO3, (((.46, .03, .34), [.40, .20, .34]), ((-.46, .04, .30), [.44, .26, .36]), ((-.56, .02, .02), [.26, .18, .4]), ((.10, .01, .46), [.36, .10, .2]),
-                               ((.22, .03, -.44), [.50, .22, .3]), ((-.30, .02, -.40), [.34, .16, .3]), ((.60, .02, -.06), [.24, .18, .4])), .030)]
+    spots = []
+    for i, (a, y) in enumerate(((10, .03), (22, .06), (33, .02), (-35, .05), (-47, .09), (-60, .03), (62, .03), (120, .04), (150, .07), (165, .02), (205, .03), (255, .05), (-20, .01))):
+        a = math.radians(a)
+        P_, N = F.hits([(np.array((2*math.sin(a), y+.01, 2*math.cos(a))), np.array((-math.sin(a), 0, -math.cos(a))))])
+        d = R_.uniform(.14, .24)
+        spots.append(((float(P_[0][0]), y, float(P_[0][2])), [round(d, 3), round(d*R_.uniform(.55, .9), 3), round(d, 3)]))
+    foot = [tone("foot", MO3, spots, .028)]
     moss = grp("Cover", [coat, *puffs, *foot, floor(MO)])
     return "A rounded weathered grey boulder with soft broken faces and two cracks, under one soft thick blanket of moss with an uneven edge running down the front and low cushions at its foot.", \
         [L("Stone", [stone], .9), L("Moss", [moss], .97)]

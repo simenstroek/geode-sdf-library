@@ -1,0 +1,331 @@
+{
+ "about": "Blue ballpoint pen lying down: chrome tip cone, soft grip, smooth barrel with a chrome clip and a push button.",
+ "tags": {
+  "schema": 1,
+  "is": "pen",
+  "aka": [
+   "ballpoint pen",
+   "ballpoint",
+   "biro",
+   "writing pen"
+  ],
+  "mount": "surface",
+  "setting": [
+   "office",
+   "school"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Steel_button": {
+    "material": "steel"
+   }
+  },
+  "parts": {
+   "button": {
+    "layers": [
+     "Steel_button"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.07,
+     0.0062,
+     0.0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.18,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "barrel",
+     "brush": "cylinder",
+     "from": [
+      -0.014,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      0.058,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0058,
+     "color": "#1f48ad",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "cap_top",
+     "brush": "cylinder",
+     "from": [
+      0.046,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      0.062,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0061,
+     "color": "#1f48ad",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "brush": "cylinder",
+     "from": [
+      -0.053,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      -0.015,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0062,
+     "color": "#1a3b8e",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "grip_lip",
+     "brush": "cylinder",
+     "from": [
+      -0.054,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      -0.051,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0058,
+     "color": "#1a3b8e",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.22,
+   "metallic": 0.95,
+   "shapes": [
+    {
+     "name": "cone",
+     "at": [
+      -0.061,
+      0.0062,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0.0,
+      0.0,
+      90.0
+     ],
+     "children": [
+      {
+       "name": "cone",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0058,
+         -0.009
+        ],
+        [
+         0.0016,
+         0.009
+        ]
+       ],
+       "color": "#d4d8dc",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "ball_tip",
+     "at": [
+      -0.0725,
+      0.0062,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0.0,
+      0.0,
+      90.0
+     ],
+     "children": [
+      {
+       "name": "cone",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0017,
+         -0.0035
+        ],
+        [
+         0.0006,
+         0.0035
+        ]
+       ],
+       "color": "#8f959c",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "waist",
+     "brush": "cylinder",
+     "from": [
+      -0.0165,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      -0.013,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0064,
+     "color": "#d4d8dc",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "end",
+     "brush": "cylinder",
+     "from": [
+      0.061,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      0.066,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0056,
+     "color": "#d4d8dc",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "clip_root",
+     "brush": "cube",
+     "at": [
+      0.053,
+      0.0134,
+      0.0
+     ],
+     "size": [
+      0.008,
+      0.0042,
+      0.0046
+     ],
+     "color": "#d4d8dc",
+     "round": 0.476,
+     "blend": 0
+    },
+    {
+     "name": "clip",
+     "brush": "cube",
+     "at": [
+      0.031,
+      0.0148,
+      0.0
+     ],
+     "size": [
+      0.044,
+      0.0018,
+      0.0034
+     ],
+     "color": "#d4d8dc",
+     "round": 0.889,
+     "blend": 0
+    },
+    {
+     "name": "clip_tip",
+     "brush": "sphere",
+     "at": [
+      0.01,
+      0.014100000000000001,
+      0
+     ],
+     "size": [
+      0.007,
+      0.0036,
+      0.0044
+     ],
+     "color": "#d4d8dc",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_button",
+   "roughness": 0.22,
+   "metallic": 0.95,
+   "shapes": [
+    {
+     "name": "button",
+     "brush": "cylinder",
+     "from": [
+      0.065,
+      0.0062,
+      0.0
+     ],
+     "to": [
+      0.076,
+      0.0062,
+      0.0
+     ],
+     "radius": 0.0036,
+     "color": "#b9bec3",
+     "round": 0.4,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
