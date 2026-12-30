@@ -1,0 +1,686 @@
+{
+ "about": "Wind turbine: tapering tower with a door, nacelle and three-bladed rotor",
+ "tags": {
+  "schema": 1,
+  "is": "wind_turbine",
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Plastic_rotor": {
+    "material": "plastic",
+    "hollow": true
+   }
+  },
+  "parts": {
+   "rotor": {
+    "layers": [
+     "Plastic_rotor"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     80.5,
+     5.4
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "foot",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       4.6,
+       0
+      ],
+      [
+       4.6,
+       1.2
+      ],
+      [
+       3.6,
+       2.0
+      ]
+     ],
+     "color": "#c6cace",
+     "blend": 0
+    },
+    {
+     "name": "tower",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       2.9,
+       1.5
+      ],
+      [
+       2.45,
+       30
+      ],
+      [
+       1.75,
+       79
+      ]
+     ],
+     "color": "#e6e8ea",
+     "blend": 0
+    },
+    {
+     "name": "joint1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        26.25,
+        0
+       ],
+       "size": [
+        5.24,
+        0.5,
+        5.24
+       ],
+       "color": "#c6cace",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        26.25,
+        0
+       ],
+       "size": [
+        4.4,
+        0.7,
+        4.4
+       ],
+       "color": "#c6cace",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "joint2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        52.25,
+        0
+       ],
+       "size": [
+        4.54,
+        0.5,
+        4.54
+       ],
+       "color": "#c6cace",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        52.25,
+        0
+       ],
+       "size": [
+        3.6,
+        0.7,
+        3.6
+       ],
+       "color": "#c6cace",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "door",
+     "brush": "cube",
+     "at": [
+      0.0,
+      3.6,
+      2.75
+     ],
+     "size": [
+      1.8,
+      3.2,
+      0.5
+     ],
+     "color": "#8d949b",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "nacelle",
+     "brush": "cube",
+     "at": [
+      0,
+      80.6,
+      -1.8
+     ],
+     "size": [
+      5.0,
+      4.6,
+      10.5
+     ],
+     "color": "#e6e8ea",
+     "round": 0.55,
+     "blend": 0.3
+    },
+    {
+     "name": "yaw",
+     "brush": "cylinder",
+     "at": [
+      0,
+      78.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      4.0
+     ],
+     "color": "#c6cace",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      80.5,
+      3.6
+     ],
+     "size": [
+      3.4,
+      1.0,
+      3.4
+     ],
+     "color": "#c6cace",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_rotor",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "spinner",
+     "brush": "lathe",
+     "at": [
+      0,
+      80.5,
+      4.0
+     ],
+     "profile": [
+      [
+       2.1,
+       0
+      ],
+      [
+       2.15,
+       1.6
+      ],
+      [
+       1.5,
+       3.2
+      ],
+      [
+       0.15,
+       4.2
+      ]
+     ],
+     "color": "#e6e8ea",
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "blade0",
+     "at": [
+      0,
+      80.5,
+      5.4
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "root",
+       "brush": "cylinder",
+       "at": [
+        0,
+        3.0,
+        0
+       ],
+       "size": [
+        2.1,
+        4.0,
+        2.1
+       ],
+       "color": "#e6e8ea",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "foil",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          1.0,
+          24.75,
+          0.0
+         ],
+         "size": [
+          4.6,
+          42.5,
+          1.4
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -175.93027,
+          53.85431,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          165.4889
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          -181.48196,
+          13.63037,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          -175.2085
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge4",
+         "brush": "cube",
+         "at": [
+          183.03025,
+          24.94216,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          -1.2637
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blade1",
+     "at": [
+      0,
+      80.5,
+      5.4
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      120
+     ],
+     "children": [
+      {
+       "name": "root",
+       "brush": "cylinder",
+       "at": [
+        0,
+        3.0,
+        0
+       ],
+       "size": [
+        2.1,
+        4.0,
+        2.1
+       ],
+       "color": "#e6e8ea",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "foil",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          1.0,
+          24.75,
+          0.0
+         ],
+         "size": [
+          4.6,
+          42.5,
+          1.4
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -175.93027,
+          53.85431,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          165.4889
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          -181.48196,
+          13.63037,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          -175.2085
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge4",
+         "brush": "cube",
+         "at": [
+          183.03025,
+          24.94216,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          -1.2637
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "blade2",
+     "at": [
+      0,
+      80.5,
+      5.4
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      240
+     ],
+     "children": [
+      {
+       "name": "root",
+       "brush": "cylinder",
+       "at": [
+        0,
+        3.0,
+        0
+       ],
+       "size": [
+        2.1,
+        4.0,
+        2.1
+       ],
+       "color": "#e6e8ea",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "foil",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          1.0,
+          24.75,
+          0.0
+         ],
+         "size": [
+          4.6,
+          42.5,
+          1.4
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -175.93027,
+          53.85431,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          165.4889
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          -181.48196,
+          13.63037,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          -175.2085
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge4",
+         "brush": "cube",
+         "at": [
+          183.03025,
+          24.94216,
+          0.0
+         ],
+         "size": [
+          368.0,
+          368.0,
+          368.0
+         ],
+         "color": "#e6e8ea",
+         "round": 0,
+         "blend": 0.6,
+         "rotate": [
+          0,
+          0,
+          -1.2637
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

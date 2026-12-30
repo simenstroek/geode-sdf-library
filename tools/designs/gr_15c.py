@@ -146,7 +146,7 @@ def vending_machine():
 @piece("oil_pump")
 def oil_pump():
     # pumpjack 9.6 m long, 8 m high; horsehead to -x, gearbox and counterweights to +x
-    G, G2, G3, RU, RD = "#66737f", "#515c66", "#8c969e", "#8a5a3c", "#a63d2f"
+    G, G2, G3, RU, RD = "#7d8b98", "#68757f", "#a3adb5", "#8a5a3c", "#a63d2f"
     PX, PY = -.6, 6.1   # walking beam pivot
     skid = [bx("pad", -2.6, 4.8, 0, .22, -1.15, 1.15, RU, round=.1), bx("rail", -2.6, 4.8, .2, .46, .72, .96, G2, mirror="z"),
             bx("cross", 1.0, 1.3, .2, .42, -.9, .9, G2, repeat=rep(5, 1.7, 0, 0)), bx("well_pad", -5.4, -3.8, 0, .2, -.8, .8, RU, round=.1),
@@ -218,8 +218,8 @@ def toxic_waste_barrel():
         return poly(n, [p(.026, a-30), p(.084, a-30), p(.092, a), p(.084, a+30), p(.026, a+30)], 0, .4, K)
     sign = [on_drum("border", [tri("t", .215, K)], .004, K), on_drum("field", [tri("t", .172, "#f4cf2d")], .0065, "#f4cf2d")]
     mark = [on_drum(f"leaf{i}", [blade("b", a)], .009, K) for i, a in enumerate((90, 210, 330))] + [on_drum("dot", [cyl("d", [0, cy-.012, .2], .017, .4, K, axis="z", round=0)], .009, K)]
-    sign = [grp("sign_turn", sign[:1], rotate=[0, 28, 0]), *[grp(f"field_turn{i}", [q], rotate=[0, 28, 0]) for i, q in enumerate(sign[1:])]]
-    mark = [grp("mark_turn", mark, rotate=[0, 28, 0])]
+    sign = [grp("sign_turn", sign[:1], rotate=[0, 0, 0]), *[grp(f"field_turn{i}", [q], rotate=[0, 0, 0]) for i, q in enumerate(sign[1:])]]
+    mark = [grp("mark_turn", mark, rotate=[0, 0, 0])]
     return "Yellow drum with rolling ribs, rusty rims, two bungs and a trefoil warning sign", [
         layer("Steel", "steel", drum + sign[1:], hollow=True, finish="painted"), layer("Steel_rim", "steel", rims + bungs), layer("Plastic", "plastic", sign[:1] + mark, rough=.6)]
 
@@ -333,10 +333,10 @@ def tongs():
         bar = rod("bar", [.118, .009, k*.007], [-.055, .009, k*.050], .0048, INOX)
         strip = rod("strip", [.112, .009, k*.0085], [-.02, .009, k*.0415], .0058, INOX2)
         neck = rod("neck", [-.05, .009, k*.049], [-.095, .009, k*.050], .0045, INOX)
-        pad = grp("pad", [ball("oval", [0, 0, 0], [.072, .016, .040], INOX),
+        pad = grp("pad", [ball("oval", [0, 0, 0], [.086, .016, .048], INOX),
                           bx("slice", -.05, .05, -.0028, .0028, -.03, .03, INOX, mode="intersect"),
-                          cyl("wave", [-.0327, 0, -.011], .0055, .02, INOX, mode="sub", round=0, repeat=rep(3, -.0062, 0, .0085)),
-                          cyl("wave2", [-.0265, 0, .0195], .0055, .02, INOX, mode="sub", round=0)], at=[-.114, .009, k*.050], rotate=[0, k*4, 0])
+                          cyl("wave", [-.039, 0, -.0145], .0055, .02, INOX, mode="sub", round=0, repeat=rep(3, -.0072, 0, .0102)),
+                          cyl("wave2", [-.031, 0, .0235], .0055, .02, INOX, mode="sub", round=0)], at=[-.114, .009, k*.050], rotate=[0, k*4, 0])
         arms[s] = [bar, strip, neck, pad]
     hinge = [cyl("pin", [.122, .009, 0], .011, .018, INOX2, round=.25), bx("yoke", .105, .128, .003, .015, -.012, .012, INOX2, round=.4), torus("ring", [.141, .009, 0], .013, .0028, INOX)]
     return "Kitchen tongs: two sprung steel arms with scalloped ends and a hanging ring", [layer("Steel", "stainless_steel", arms["a"] + hinge), layer("Steel_arm", "stainless_steel", arms["b"])], {

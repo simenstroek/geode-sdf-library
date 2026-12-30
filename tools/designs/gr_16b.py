@@ -285,14 +285,14 @@ def baby_giraffe():   # calf standing, 1.9 m
     spots = []
     for i, (p, n) in enumerate(surface(core, rays, lambda p: .29 if p[1] > 4.0 else .40, taken, lambda p: p[1] > 2.75 and np.linalg.norm(p-hc) > .55, rng)):
         d = .29 if p[1] > 4.0 else .41
-        spots.append(box(f"s{i}", R(p), [d, d, d], br, round=.45, rotate=euler(frame(n, (0, 1, 0)))))
+        spots.append(box(f"s{i}", R(p), [d, d, d], br, round=.45, rotate=R(frame(n, (0, 1, 0)))))
     lr = []
     for y in np.linspace(1.3, 2.9, 14):
         for z in np.linspace(-1.8, 1.0, 22): lr += [sray(1)(z, y), sray(-1)(z, y)]
         for x in np.linspace(-.7, .7, 9): lr.append(fray(x, y))
     for i, (p, n) in enumerate(surface(limbs, lr, lambda p: .26 if p[1] > 2.0 else .2, taken, lambda p: p[1] > 1.35, rng)):
         d = .26 if p[1] > 2.0 else .17
-        spots.append(box(f"l{i}", R(p), [d, d, d], br, round=.45, rotate=euler(frame(n, (0, 1, 0)))))
+        spots.append(box(f"l{i}", R(p), [d, d, d], br, round=.45, rotate=R(frame(n, (0, 1, 0)))))
     dots = patches("spots", core+limbs, spots, br, .022, blend=0)
     face = patches("face", head, [B("f", (0, 6.2, 2.0), (.62, .8, .9), "#b8743c"), B("c", (.40, 5.8, 1.7), (.4, .45, .5), "#b8743c", mirror="x")], "#b8743c", .012, blend=.05)
     eyes = eye(head, hc, 52, 8, .11, "#22140c", rim="#f2e6cc", sink=.45)
@@ -322,7 +322,7 @@ def joey():   # young kangaroo sitting up on its long feet, 65 cm
     tailp = [(0, 1.5, -1.55, .46), (.35, .42, -2.35, .34), (1.5, .24, -2.75, .23), (3.0, .22, -2.5, .17), (4.1, .34, -2.1, .10)]
     tail = [T("tail", tailp, tan, .25)]
     ears = [grp("head_ear", [T("shell", [(0, -.15, 0, .20), (0, .5, 0, .44), (0, 1.15, 0, .32), (0, 1.55, 0, .09)], tan),
-                             M2("cup", (0, .72, .36), (.55, 1.35, .40), ear, (0, 0, 0), .02, mode="sub")], at=[.45, 5.55, .5], rotate=[-4, 14, -27], blend=.1, mirror="x")]
+                             M2("cup", (0, .68, .36), (.52, 1.12, .40), ear, (0, 0, 0), .02, mode="sub")], at=[.45, 5.55, .5], rotate=[-4, 14, -27], blend=.1, mirror="x")]
     bib = patches("cream", core+limbs, [B("b", (0, 3.0, .85), (1.15, 2.6, 1.3), cr), B("belly", (0, 1.5, .5), (1.3, 1.5, 1.3), cr)], cr, .016, blend=.15, only=["body_"])
     muz = patches("muzzle", head, [B("m", (0, 4.4, 1.55), (1.0, .65, 1.2), cr), B("e", (.45, 5.2, 1.2), (.55, .55, .7), cr, mirror="x")], cr, .012, blend=0)
     shins = patches("shins", limbs+tail, [B("s", (0, .2, .6), (4, .9, 3.2), dk), B("tt", tailp[-1][:3], 1.5, dk)], "#8a6c52", .014, blend=0, only=["leg_foot", "tail"])
@@ -347,7 +347,7 @@ def fawn():   # spotted deer calf standing, 75 cm
         for m, z in (("f", .82+dz), ("h", -1.63-dz)):
             hoofs.append(T(f"hoof{m}{n}", [(sx*.49, .30, z, .11), (sx*.49, .10, z+.10, .16)], hoof, .02))
     ears = [grp("head_ear", [T("shell", [(0, -.15, 0, .18), (0, .45, 0, .46), (0, .95, 0, .36), (0, 1.38, 0, .08)], tan),
-                             M2("cup", (0, .62, .36), (.60, 1.15, .42), "#dfb4a4", (0, 0, 0), .02, mode="sub")], at=[.42, 5.55, 1.6], rotate=[-4, 14, -46], blend=.1, mirror="x")]
+                             M2("cup", (0, .58, .36), (.58, .98, .42), "#dfb4a4", (0, 0, 0), .02, mode="sub")], at=[.42, 5.55, 1.6], rotate=[-4, 14, -46], blend=.1, mirror="x")]
     tail = [T("tail", [(0, 3.7, -2.05, .24), (0, 3.45, -2.42, .22), (0, 3.05, -2.55, .06)], wh, .12)]
     rng = np.random.default_rng(7); spots = []; k = 0
     Hb = Hide(core)
@@ -408,11 +408,11 @@ def baby_turtle():   # young tortoise walking, 12 cm long
         q, n = D.hits([look(sc, az, el)(0, 0)]); return q[0], n[0]
     plates = []; centres = []
     def plate(i, az, el, w, h):
-        p, n = on(az, el); T_ = euler(frame(n, (0, 0, -1) if el > 70 else (0, 1, 0)))
+        p, n = on(az, el); T_ = R(frame(n, (0, 0, -1) if el > 70 else (0, 1, 0)))
         plates.append(box(f"p{i}", R(p), [w, h, 1.0], pl, round=.35, rotate=T_))
         centres.append(box(f"c{i}", R(p), [w*.52, h*.52, 1.0], pl2, round=.6, rotate=T_))
     for i, z in enumerate((1.25, .12, -1.05, -2.15)):
-        q, n = D.hits([over(0, z)]); T_ = euler(frame(n[0], (0, 0, -1)))
+        q, n = D.hits([over(0, z)]); T_ = R(frame(n[0], (0, 0, -1)))
         plates.append(box(f"v{i}", R(q[0]), [1.25, 1.05, 1.0], pl, round=.35, rotate=T_)); centres.append(box(f"vc{i}", R(q[0]), [.66, .56, 1.0], pl2, round=.6, rotate=T_))
     k = 0
     for sg in (1, -1):
@@ -544,7 +544,7 @@ def merino_ram():   # standing, 1.05 m to the top of the horns
     pt = curve(hp, 30); ridges = []
     for i, u in enumerate((.10, .18, .26, .34, .42, .50, .58)):
         j = int(u*(len(pt)-1)); d = unit(pt[j+1][:3]-pt[j][:3]); r = pt[j][3]
-        ridges.append(B(f"ridge{i}", pt[j][:3], (2.2*r, 2.2*r, .16), "#a07c5a", rotate=R(frame(d, (0, 1, 0))), mirror="x"))
+        ridges.append(B(f"ridge{i}", pt[j][:3], (2.2*r, 2.2*r, .16), "#a07c5a", rotate=R(frame(d, (0, 0, 1) if abs(d[1]) > .8 else (0, 1, 0))), mirror="x"))
     ears = [grp("head_ear", [M2("s", (.35, 0, 0), (.80, .40, .22), face, (0, 0, 0)), M2("cup", (.38, -.02, .12), (.55, .24, .16), "#dcab9a", (0, 0, 0), .02, mode="sub")], at=[.50, 5.20, 2.55], rotate=[0, 6, -20], blend=.1, mirror="x")]
     tail = [T("body_tail", [(0, 4.0, -2.75, .45), (0, 3.1, -3.05, .32)], wool, .2)]
     eyes = eye(head, hc, 37, 4, .15, "#6a4418", rim="#6a4a38", sink=.5)
