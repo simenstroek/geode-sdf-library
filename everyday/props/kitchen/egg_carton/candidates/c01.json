@@ -1,0 +1,508 @@
+{
+ "about": "A pressed pulp carton for ten, empty: tapered cups, cones between them, the lid swung open.",
+ "tags": {
+  "schema": 1,
+  "is": "egg_carton",
+  "aka": [
+   "egg box",
+   "egg tray"
+  ],
+  "mount": "surface",
+  "setting": [
+   "kitchen"
+  ],
+  "layers": {
+   "Cardboard": {
+    "material": "cardboard"
+   },
+   "Cardboard_lid": {
+    "material": "cardboard"
+   }
+  },
+  "parts": {
+   "lid": {
+    "layers": [
+     "Cardboard_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.037,
+     -0.06
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Cardboard",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cup",
+     "at": [
+      0,
+      0,
+      0.0262
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.052,
+       0,
+       0
+      ]
+     },
+     "mirror": "z",
+     "children": [
+      {
+       "name": "o",
+       "brush": "lathe",
+       "at": [
+        0.0,
+        0.02,
+        0.0
+       ],
+       "profile": [
+        [
+         0.0155,
+         -0.02
+        ],
+        [
+         0.0185,
+         -0.014
+        ],
+        [
+         0.0265,
+         0.02
+        ]
+       ],
+       "color": "#ddceb0",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "deck",
+     "at": [
+      0.0,
+      0.033,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "x",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.278,
+        0.012,
+        0.092
+       ],
+       "color": "#ddceb0",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "z",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.254,
+        0.012,
+        0.116
+       ],
+       "color": "#ddceb0",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "corner",
+       "brush": "cylinder",
+       "at": [
+        0.127,
+        0.0,
+        0.046
+       ],
+       "size": [
+        0.024,
+        0.012,
+        0.024
+       ],
+       "color": "#ddceb0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "xz"
+      }
+     ]
+    },
+    {
+     "name": "spine",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.022,
+      0.0
+     ],
+     "size": [
+      0.258,
+      0.03,
+      0.02
+     ],
+     "color": "#ddceb0",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "seats",
+     "at": [
+      0,
+      0.042,
+      0.0262
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.052,
+       0,
+       0
+      ]
+     },
+     "mode": "sub",
+     "mirror": "z",
+     "children": [
+      {
+       "name": "seat",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.046,
+        0.064,
+        0.046
+       ],
+       "color": "#d2c1a0",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "posts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       1
+      ],
+      "steps": [
+       0.052,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "post",
+       "brush": "lathe",
+       "at": [
+        0.0,
+        0.048,
+        0.0
+       ],
+       "profile": [
+        [
+         0.0135,
+         -0.018
+        ],
+        [
+         0.0095,
+         -0.002
+        ],
+        [
+         0.0068,
+         0.014
+        ],
+        [
+         0.0001,
+         0.018
+        ]
+       ],
+       "color": "#e8dcc2",
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "corner_knobs",
+     "at": [
+      0,
+      0.039,
+      0.054
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       1
+      ],
+      "steps": [
+       0.052,
+       0,
+       0
+      ]
+     },
+     "mirror": "z",
+     "children": [
+      {
+       "name": "knob",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.012,
+        0.014,
+        0.012
+       ],
+       "color": "#e8dcc2",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "lip",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.034,
+      0.061
+     ],
+     "size": [
+      0.258,
+      0.006,
+      0.012
+     ],
+     "color": "#e8dcc2",
+     "round": 0.833,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cardboard_lid",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "swing",
+     "at": [
+      0,
+      0.037,
+      -0.06
+     ],
+     "blend": 0,
+     "rotate": [
+      -104,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "shell",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.058
+       ],
+       "size": [
+        0.278,
+        0.08,
+        0.116
+       ],
+       "color": "#ddceb0",
+       "round": 0.4,
+       "blend": 0
+      },
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.04,
+        0.058
+       ],
+       "size": [
+        0.378,
+        0.08,
+        0.21600000000000003
+       ],
+       "color": "#d2c1a0",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "hollow",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.058
+       ],
+       "size": [
+        0.266,
+        0.068,
+        0.104
+       ],
+       "color": "#d2c1a0",
+       "round": 0.353,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "rim",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.003,
+          0.058
+         ],
+         "size": [
+          0.285,
+          0.007,
+          0.123
+         ],
+         "color": "#e8dcc2",
+         "round": 0.857,
+         "blend": 0
+        },
+        {
+         "name": "i",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.003,
+          0.058
+         ],
+         "size": [
+          0.264,
+          0.03,
+          0.102
+         ],
+         "color": "#e8dcc2",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "window",
+       "brush": "cube",
+       "at": [
+        0.072,
+        0.036,
+        0.0858
+       ],
+       "size": [
+        0.022,
+        0.03,
+        0.011
+       ],
+       "color": "#d2c1a0",
+       "round": 0.727,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "x"
+      },
+      {
+       "name": "tab",
+       "brush": "sphere",
+       "at": [
+        0.14,
+        0.007,
+        0.06380000000000001
+       ],
+       "size": [
+        0.01,
+        0.012,
+        0.03
+       ],
+       "color": "#e8dcc2",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "hinge_fold",
+     "brush": "cylinder",
+     "from": [
+      -0.121,
+      0.036,
+      -0.059
+     ],
+     "to": [
+      0.121,
+      0.036,
+      -0.059
+     ],
+     "radius": 0.0045,
+     "color": "#d2c1a0",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

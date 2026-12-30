@@ -1,0 +1,413 @@
+{
+ "about": "A takeaway coffee cup: white paper cup, brown card sleeve and a snap-on lid with a sip hole.",
+ "tags": {
+  "schema": 1,
+  "is": "paper_cup",
+  "aka": [
+   "coffee cup",
+   "takeaway cup",
+   "coffee to go"
+  ],
+  "mount": "surface",
+  "setting": [
+   "kitchen"
+  ],
+  "layers": {
+   "Paper": {
+    "material": "paper",
+    "hollow": true
+   },
+   "Cardboard": {
+    "material": "cardboard",
+    "hollow": true
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Paper",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cup",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.057,
+      0.0
+     ],
+     "profile": [
+      [
+       0.0285,
+       -0.057
+      ],
+      [
+       0.031,
+       -0.053
+      ],
+      [
+       0.0379,
+       0.003
+      ],
+      [
+       0.0446,
+       0.057
+      ]
+     ],
+     "color": "#eeebe4",
+     "blend": 0
+    },
+    {
+     "name": "base_in",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      0.05,
+      0.008,
+      0.05
+     ],
+     "color": "#dcd8d0",
+     "round": 0.2,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Cardboard",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "sleeve",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.059,
+      0.0
+     ],
+     "profile": [
+      [
+       0.0346,
+       -0.037
+      ],
+      [
+       0.0397,
+       0.001
+      ],
+      [
+       0.0438,
+       0.037
+      ]
+     ],
+     "color": "#d4ac7c",
+     "blend": 0
+    },
+    {
+     "name": "low_edge",
+     "at": [
+      0.0,
+      0.023,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ring",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0341,
+         -0.0012
+        ],
+        [
+         0.0351,
+         -0.0006
+        ],
+        [
+         0.0351,
+         0.0006
+        ],
+        [
+         0.0341,
+         0.0012
+        ]
+       ],
+       "color": "#ad8658",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0654991150442478,
+        0.0048,
+        0.0654991150442478
+       ],
+       "color": "#ad8658",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "high_edge",
+     "at": [
+      0.0,
+      0.095,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ring",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0428,
+         -0.0012
+        ],
+        [
+         0.0441,
+         -0.0006
+        ],
+        [
+         0.0441,
+         0.0006
+        ],
+        [
+         0.0428,
+         0.0012
+        ]
+       ],
+       "color": "#ad8658",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.08333982300884955,
+        0.0048,
+        0.08333982300884955
+       ],
+       "color": "#ad8658",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "skirt",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.1155,
+      0.0
+     ],
+     "profile": [
+      [
+       0.0478,
+       -0.0075
+      ],
+      [
+       0.0492,
+       -0.0035
+      ],
+      [
+       0.047,
+       0.0045
+      ],
+      [
+       0.0455,
+       0.0075
+      ]
+     ],
+     "color": "#f7f5f0",
+     "blend": 0
+    },
+    {
+     "name": "bead",
+     "at": [
+      0.0,
+      0.111,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ring",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0485,
+         -0.0028
+        ],
+        [
+         0.0503,
+         -0.0014
+        ],
+        [
+         0.0503,
+         0.0014
+        ],
+        [
+         0.0485,
+         0.0028
+        ]
+       ],
+       "color": "#f7f5f0",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.08940000000000001,
+        0.0112,
+        0.08940000000000001
+       ],
+       "color": "#f7f5f0",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "top",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.1283,
+      0.0
+     ],
+     "profile": [
+      [
+       0.0448,
+       -0.0073
+      ],
+      [
+       0.0425,
+       0.0038
+      ],
+      [
+       0.04,
+       0.0073
+      ]
+     ],
+     "color": "#f7f5f0",
+     "blend": 0
+    },
+    {
+     "name": "well",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.1372,
+      -0.003
+     ],
+     "size": [
+      0.067,
+      0.008,
+      0.067
+     ],
+     "color": "#eeebe4",
+     "round": 0.5,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "spout",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.1345,
+      0.029
+     ],
+     "size": [
+      0.03,
+      0.01,
+      0.017
+     ],
+     "color": "#f7f5f0",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "sip",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.1395,
+      0.029
+     ],
+     "size": [
+      0.012,
+      0.006,
+      0.006
+     ],
+     "color": "#55524d",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "food_processor",
+ "name": "Food processor",
+ "culture": "everyday",
+ "category": "props/kitchen",
+ "brief": "Food processor.",
+ "layers": [
+  "Plastic",
+  "Steel",
+  "Plastic_bowl",
+  "Plastic_lid",
+  "Plastic_knob"
+ ],
+ "dims_m": [
+  0.287,
+  0.475,
+  0.246
+ ],
+ "candidate": "c01",
+ "made": "2026-12-30",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "food_processor",
+  "aka": [
+   "mixer",
+   "chopper"
+  ],
+  "mount": "surface",
+  "setting": [
+   "kitchen"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "stainless_steel",
+    "hollow": true
+   },
+   "Plastic_bowl": {
+    "material": "plastic"
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   },
+   "Plastic_knob": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "bowl": {
+    "layers": [
+     "Plastic_bowl"
+    ],
+    "joint": "loose"
+   },
+   "lid": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "loose",
+    "on": "bowl"
+   },
+   "knob": {
+    "layers": [
+     "Plastic_knob"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.092,
+     0.101
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ }
+}

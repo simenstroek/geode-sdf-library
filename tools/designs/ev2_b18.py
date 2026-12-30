@@ -266,8 +266,8 @@ def bathroom_sink():
     china = [plan("foot_base", 0, .045, .27, .23, .05, W_, z=-.04), plan("foot_step", .04, .1, .235, .2, .055, W_, z=-.04),
              lathe("column", [0, 0, -.04], [[.098, .09], [.08, .16], [.072, .4], [.078, .57], [.1, .65], [.125, .7]], W_),
              grp("belly", [plan("under", .66, .715, .3, .24, .1, W_, z=-.04), plan("under2", .71, .755, .52, .39, .14, W_, z=-.015, blend=.045), plan("under3", .73, .775, .6, .45, .11, W_, z=-.005, blend=.03)]),
-             plan("rim_low", .725, .745, W - .035, D - .028, .1, W2, z=-.002),
-             plan("rim", .743, top, W, D, .09, W_),
+             plan("rim_low", .71, .732, W - .035, D - .028, .1, W2, z=-.002),
+             plan("rim", .729, top, W, D, .09, W_),
              grp("back_ledge", [rbox("l", [0, top + .012, -D / 2 + .065], [W - .012, .05, .12], W_, .022)]),
              ball("bowl", [0, top + .022, .05], [.5, .19, .3], W2, mode="sub"),
              cyl("overflow", [0, top - .045, -.096], .016, .08, HOLE, axis="z", mode="sub")]
@@ -444,8 +444,298 @@ def fireplace():
           t, [L("Brick", body, .9), L("Stone", hearth, .8), L("Wood", wood, .6), L("Iron", iron, .5, .6), L("Wood_logs", logs, .9)])
 
 
+# ------------------------------------------------------------------ ironing board
+def ironing_board():
+    COVER, PIPE, MET, MET2, BK = "#e8eaea", "#a9aeb2", "#b9bec3", "#8f959b", "#26282b"
+    Y, W = .9, .37
+    def oval(n, grow, y, t, c):
+        nose = S("cylinder", "oval", [-.21, y, 0], r4([.92 + 2 * grow, t, W + 2 * grow]), c, round=.25)
+        return [rbox(n + "flat", [.16 + grow / 2, y, 0], [.78 + grow, t, W + 2 * grow], c, min(t / 2, .016)),
+                grp(n + "nose", [nose, box("keep", [-.68, y, 0], r4([1.0, .2, 1]), c, mode="intersect")])]
+    cover = oval("c", 0, Y - .02, .04, COVER) + oval("p", .006, Y - .03, .012, PIPE)
+    flecks = [(-.55, .02), (-.46, -.07), (-.4, .08), (-.31, -.02), (-.22, .1), (-.18, -.1), (-.08, .03), (0, -.08), (.05, .11), (.12, -.01), (.2, -.11), (.24, .07), (.33, -.05), (.4, .1), (.46, .0), (.5, -.1), (-.5, -.02), (-.13, -.03)]
+    for i, (x, z) in enumerate(flecks):
+        cover.append(ball(f"fleck{i}", [x, Y - .0005, z], [.022, .0026, .016], "#cdd0d2"))
+    tray = [rbox("tray", [.1, Y - .048, 0], [.82, .022, W - .09], MET2, .006)]
+    rest = [rod(f"r{i}", [.45, Y - .045, z], [.74, Y - .032, z], .011, MET, round=1) for i, z in enumerate((-.1, .1))]
+    rest += [rod("end", [.74, Y - .032, -.11], [.74, Y - .032, .11], .012, MET, round=1),
+             rod("mid", [.64, Y - .037, -.1], [.64, Y - .037, .1], .008, MET2),
+             rod("lat", [.54, Y - .045, -.03], [.74, Y - .032, -.03], .007, MET2), rod("lat2", [.54, Y - .045, .03], [.74, Y - .032, .03], .007, MET2),
+             rbox("pad", [.6, Y - .03, 0], [.1, .012, .14], MET2, .004)]
+    legs, caps = [], []
+    for n, a, b, za, zf in (("a", (-.12, Y - .056), (.47, .07), .085, .2), ("b", (.33, Y - .056), (-.43, .07), .115, .17)):
+        d = .05 if b[0] > 0 else -.05
+        for j, s_ in enumerate((-1, 1)):
+            legs.append(rod(f"{n}{j}", [a[0], a[1], s_ * za], [b[0], b[1], s_ * za], .015, MET, round=.5))
+            legs.append(spl(f"{n}{j}f", [[b[0], b[1], s_ * za], [b[0] + d * .7, .036, s_ * (za + zf) / 2], [b[0] + d, .028, s_ * zf]], MET, .015))
+        legs += [rod(f"{n}foot", [b[0], b[1], -za], [b[0], b[1], za], .013, MET),
+                 rod(f"{n}top", [a[0], a[1], -za], [a[0], a[1], za], .012, MET2)]
+        caps.append(grp(f"{n}caps", [ball("cap", [b[0] + d, .026, zf], [.05, .052, .05], BK)], mirror="z"))
+    legs += [rod("axle", [.035, .65, -.13], [.035, .65, .13], .012, MET2),
+             rbox("lock", [-.04, Y - .066, 0], [.16, .022, .2], MET2, .006)]
+    t = tags("ironing_board", ["iron board", "ironing table"], {"Cloth": "cotton", "Steel": "steel", "Rubber": "rubber"}, hollow=["Steel"])
+    write(HH / "ironing_board", "Ironing board: rounded-nose padded cover with a piping edge and flecks over a steel tray, wire iron rest at the square end, crossed tube legs with splayed feet and black caps.",
+          t, [L("Cloth", cover, .95), L("Steel", tray + rest + legs, .35, .75), L("Rubber", caps, .8)])
+
+
+# ------------------------------------------------------------------ kitchen sink
+def kitchen_sink():
+    ST, ST2, IN, DK = "#c2c7cb", "#aab0b5", "#9ea4aa", "#45494e"
+    Y, W, D = .18, 1.0, .5
+    bowls = (("big", -.25, .035, .36, .34, .172), ("small", .045, .0, .15, .27, .11))
+    kids = [rrect("deck", [0, Y - .006, 0], W, .012, D, .025, ST),
+            grp("lip", [rrect("o", [0, Y + .003, 0], W, .012, D, .025, ST2), rrect("i", [0, Y + .003, 0], W - .03, .05, D - .03, .016, ST2, mode="sub")])]
+    for n, x, z, w, d, h in bowls:
+        kids += [rbox(n + "_shell", [x, Y - h / 2 - .004, z], [w + .016, h + .006, d + .016], ST2, .055), rrect(n + "_neck", [x, Y - .035, z], w + .016, .06, d + .016, .055, ST2)]
+    for n, x, z, w, d, h in bowls:
+        kids.append(rbox(n + "_hole", [x, Y - h + .06, z], [w, .12, d], IN, .05, mode="sub"))
+        kids.append(rrect(n + "_walls", [x, Y - h / 2 + .03, z], w, h - .04, d, .05, IN, mode="sub"))
+    kids.append(box("board_well", [.305, Y + .006, .0], [.31, .016, .4], IN, mode="sub"))
+    ribs = [grp("ribs", [rod("rib", [.175, Y - .002, 0], [.43, Y - .002, 0], .0085, ST, round=1)], repeat=lin(1, 1, 7, 0, 0, .053))]
+    fit = []
+    for n, x, z, w, d, h in bowls:
+        fit += [cyl(n + "_drain", [x, Y - h + .002, z], .04 if n == "big" else .026, .008, "#d6dade", round=.3),
+                cyl(n + "_plug", [x, Y - h + .006, z], .022 if n == "big" else .014, .006, DK)]
+    fx, fz = -.045, -.21
+    tap = [cyl("base", [fx, Y + .02, fz], .028, .05, CHROME, round=.2), cyl("body", [fx, Y + .085, fz], .021, .1, CHROME, round=.1),
+           spl("neck", [[fx, Y + .12, fz], [fx, Y + .31, fz], [fx - .03, Y + .375, fz + .05], [fx - .08, Y + .345, fz + .12], [fx - .095, Y + .28, fz + .14]], CHROME, .0145),
+           cyl("nozzle", [fx - .095, Y + .272, fz + .14], .019, .036, CHROME2, round=.2),
+           rod("lever_hub", [fx, Y + .09, fz], [fx + .045, Y + .09, fz], .017, CHROME), rod("lever", [fx + .04, Y + .09, fz], [fx + .09, Y + .135, fz], .0075, CHROME, round=1)]
+    t = tags("kitchen_sink", ["sink", "steel sink", "washing up sink"], {"Steel": "stainless_steel", "Chrome": "stainless_steel"}, mount="surface", hollow=["Steel"],
+             sockets={"water": {"for": "water", "at": r4([fx - .095, Y + .25, fz + .14]), "dir": [0, -1, 0], "size": .025},
+                      "bowl": {"for": "water", "at": [-.25, r4([Y - .04])[0], .035], "size": .32}})
+    write(HH / "kitchen_sink", "Drop-in steel kitchen sink: deck with a raised lip, a deep main bowl and a small half bowl with strainers, a ribbed drainboard and a gooseneck mixer tap with a lever.",
+          t, [L("Steel", kids + ribs + fit, .32, .8), L("Chrome", tap, .15, .9)])
+
+
+# ------------------------------------------------------------------ laundry basket
+def laundry_basket():
+    W1, W2, W3, IN = "#c7a678", "#b39165", "#d4b789", "#977850"
+    Wt, Dt, H = .46, .36, .5
+    Wb, Db = .39, .29
+    hw = lambda y: Wb / 2 + (Wt - Wb) / 2 * y / H
+    hd = lambda y: Db / 2 + (Dt - Db) / 2 * y / H
+    def tapered(n, shrink, y0, y1, c, rc, steps=14, **k):
+        """Tapering rounded rectangle as a stack of thin ones."""
+        h = (y1 - y0) / steps
+        return grp(n, [rrect(f"s{i}", [0, y0 + (i + .5) * h, 0], 2 * (hw(min(H, y0 + (i + .5) * h)) - shrink), h + .002, 2 * (hd(min(H, y0 + (i + .5) * h)) - shrink), rc, c) for i in range(steps)], **k)
+    body = [tapered("shell", .006, 0, H, W2, .07), tapered("cavity", .03, .035, H + .03, IN, .055, mode="sub")]
+    weave = []
+    rows, RC = 13, .07
+    for i in range(rows):
+        y = .032 + i * (H - .06) / (rows - 1)
+        x, z = hw(y) - .013, hd(y) - .013
+        c = (W1, W3)[i % 2]
+        weave += [grp(f"rowf{i}", [rod("f", [-x + RC * .7, y, z], [x - RC * .7, y, z], .0185, c, round=1)], mirror="z"),
+                  grp(f"rows{i}", [rod("s", [x, y, -z + RC * .7], [x, y, z - RC * .7], .0185, c, round=1)], mirror="x"),
+                  grp(f"rowc{i}", [rod("c", [x - RC, y, z], [x - RC * .27, y, z - RC * .27], .0185, c, round=1),
+                                   rod("d", [x - RC * .27, y, z - RC * .27], [x, y, z - RC], .0185, c, round=1)], mirror="xz")]
+    for k in range(-3, 4):
+        weave.append(grp(f"stake_f{k}", [rod("s", [k * .048, .02, hd(.02) - .002], [k * .058, H - .02, hd(H - .02) - .002], .0095, W3, round=1)], mirror="z"))
+    for k in range(-2, 3):
+        weave.append(grp(f"stake_s{k}", [rod("s", [hw(.02) - .002, .02, k * .046], [hw(H - .02) - .002, H - .02, k * .058], .0095, W3, round=1)], mirror="x"))
+    weave.append(grp("stake_c", [rod("s", [hw(.02) - .024, .02, hd(.02) - .024], [hw(H - .02) - .024, H - .02, hd(H - .02) - .024], .011, W3, round=1)], mirror="xz"))
+    x, z, rc = Wt / 2 - .008, Dt / 2 - .008, .06
+    rim = [grp("rim_f", [rod("f", [-x + rc, H, z], [x - rc, H, z], .023, W3, round=1)], mirror="z"),
+           grp("rim_s", [rod("s", [x, H, -z + rc], [x, H, z - rc], .023, W3, round=1)], mirror="x"),
+           grp("rim_c", [spl("c", [[x - rc, H, z], [x - rc * .29, H, z - rc * .29], [x, H, z - rc]], W3, .023)], mirror="xz")]
+    for i in range(-6, 7):
+        rim.append(grp(f"twist_f{i}", [box("t", [i * .026, H + .022, z], [.006, .016, .06], W2, rotate=[0, 35, 0])], mode="sub", mirror="z"))
+    for i in range(-4, 5):
+        rim.append(grp(f"twist_s{i}", [box("t", [x, H + .022, i * .026], [.06, .016, .006], W2, rotate=[0, 35, 0])], mode="sub", mirror="x"))
+    handles = [grp("handles", [spl("h", [[x - .004, H, -.085], [x + .008, H + .055, -.066], [x + .014, H + .082, 0], [x + .008, H + .055, .066], [x - .004, H, .085]], W1, .0145),
+                               grp("wrap", [rod("w", [x - .004, H - .012, .083], [x - .002, H + .022, .08], .022, W2, round=.6)], mirror="z")], mirror="x")]
+    foot = [tapered("foot", .002, 0, .028, W2, .07, steps=1)]
+    foot[0]["children"].append(rrect("in", [0, .01, 0], Wb - .08, .02, Db - .08, .05, IN, mode="sub"))
+    t = tags("laundry_basket", ["basket", "hamper", "wicker basket", "washing basket"], {"Wicker": "wicker"}, hollow=["Wicker"])
+    write(HH / "laundry_basket", "Wicker laundry basket: tapered rounded-rectangle body woven in rows over upright stakes, a twisted rolled rim and two loop handles with wrapped feet. Empty.",
+          t, [L("Wicker", body + weave + foot + rim + handles, .8)])
+
+
+# ------------------------------------------------------------------ radiator
+def radiator():
+    WH, WH2, BRASS, BR2 = "#e7e8e6", "#d3d5d3", "#a8905f", "#8a744b"
+    n, p = 12, .068
+    y0, y1 = .15, .7
+    x0 = -(n - 1) * p / 2
+    sect = grp("sections", [grp("col", [cyl("c", [0, (y0 + y1) / 2, .055], .021, y1 - y0, WH)], mirror="z"),
+                            cyl("mid", [0, (y0 + y1) / 2, 0], .017, y1 - y0, WH2),
+                            rbox("head", [0, y1, 0], [.052, .09, .166], WH, .026),
+                            rbox("foot", [0, y0, 0], [.052, .085, .166], WH, .026)], repeat=lin(n, 1, 1, p, 0, 0))
+    xe = -x0
+    iron = [sect, rod("hub_top", [x0, y1, 0], [xe, y1, 0], .026, WH2), rod("hub_low", [x0, y0, 0], [xe, y0, 0], .026, WH2),
+            grp("plugs", [cyl("plug", [xe + .03, y1, 0], .03, .022, WH, axis="x", round=.35), cyl("nut", [xe + .045, y1, 0], .016, .016, WH2, axis="x", round=.2),
+                          cyl("plug_low", [xe + .03, y0, 0], .03, .022, WH, axis="x", round=.35)], mirror="x"),
+            grp("legs", [grp("leg", [spl("l", [[xe, .14, .045, .022], [xe, .075, .062, .018], [xe, .02, .082, .02]], WH, .02)], mirror="z")], mirror="x")]
+    brass = [grp("valves", [rod("union", [xe + .03, y0, 0], [xe + .085, y0, 0], .018, BRASS), ball("body", [xe + .09, y0, 0], .052, BRASS),
+                            rod("pipe", [xe + .09, 0, 0], [xe + .09, y0, 0], .014, BR2, round=0), cyl("floor_collar", [xe + .09, .008, 0], .026, .016, BRASS, round=.3),
+                            cyl("collar", [xe + .09, .105, 0], .022, .022, BRASS, round=.2), rod("spindle", [xe + .09, y0, 0], [xe + .09, y0 + .065, 0], .01, BRASS),
+                            grp("wheel", [torus("ring", [0, 0, 0], .028, .007, BRASS), box("s1", [0, 0, 0], [.056, .008, .009], BRASS), box("s2", [0, 0, 0], [.009, .008, .056], BRASS)], at=[xe + .09, y0 + .068, 0])], mirror="x")]
+    t = tags("radiator", ["heater", "cast iron radiator", "heating"], {"Iron": "cast_iron", "Brass": "brass"}, hollow=["Iron"])
+    write(HH / "radiator", "Cast-iron column radiator painted white: twelve sections of three columns with rounded heads, end plugs, four curved feet and two brass valves with hand wheels on their pipes.",
+          t, [L("Iron", iron, .35, .2), L("Brass", brass, .35, .85)])
+
+
+# ------------------------------------------------------------------ rug
+def rug():
+    CREAM, TAN, BEIGE, DARK, LIGHT = "#ddd0b4", "#a98a66", "#c6ae8a", "#8d7255", "#eae0c8"
+    bands = [(.9, TAN), (.855, CREAM), (.79, BEIGE), (.73, TAN), (.66, LIGHT), (.57, BEIGE), (.5, CREAM), (.43, TAN), (.36, BEIGE), (.29, LIGHT), (.21, TAN), (.14, CREAM), (.075, BEIGE)]
+    shapes = [cyl(f"band{i}", [0, (.02 + i * .0004) / 2, 0], r, .02 + i * .0004, c, round=.6 if i == 0 else 0) for i, (r, c) in enumerate(bands)]
+    for i, (r, c) in enumerate(bands[1:], 1):
+        shapes.append(torus(f"groove{i}", [0, .0245 + i * .0004, 0], r, .006, "#9b825f", mode="sub"))
+    def braid(n, r, count, c, tilt):
+        return grp(n, [ball("k", [0, 0, 0], [.04, .007, .017], c, rotate=[0, tilt, 0])], at=[0, .0205 + .0004 * 12, 0], repeat=rad(count, r, "y"))
+    shapes += [braid("b0", .877, 100, CREAM, 55), braid("b2", .76, 80, LIGHT, 125), braid("b4", .695, 72, BEIGE, 55), braid("b5", .615, 64, DARK, 125),
+               braid("b7", .465, 48, DARK, 55), braid("b9", .325, 34, TAN, 125), braid("b11", .175, 18, LIGHT, 55)]
+    t = tags("rug", ["carpet", "round rug", "mat", "braided rug"], {"Cloth": "jute"})
+    write(HH / "rug", "Round braided rug in concentric bands of cream, beige and tan, with grooves between the coils and rows of braid stitches.",
+          t, [L("Cloth", shapes, .97)])
+
+
+def small(n, pts, c, radius, **k):
+    """A spline thinner than 1 cm: drawn twice as large inside a group of half size."""
+    return grp(n, [spl(n + "s", [[2 * q for q in p] for p in pts], c, 2 * radius, **k)], size=.5)
+
+
+# ------------------------------------------------------------------ standing fan
+def standing_fan():
+    WH, WH2, BL, GRY = "#e9eaea", "#cfd2d4", "#dadde0", "#a9aeb3"
+    HY, R = 1.12, .265
+    stand = [lathe("base", [0, 0, 0], [[0, 0], [.215, .0001], [.232, .012], [.232, .034], [.215, .047], [.08, .058], [.04, .075], [0, .076]], WH),
+             cyl("pole_low", [0, .34, 0], .023, .56, WH, round=0), cyl("foot_collar", [0, .09, 0], .034, .06, WH2, round=.3),
+             cyl("clamp", [0, .625, 0], .032, .06, WH, round=.3), rod("clamp_knob", [.02, .625, 0], [.058, .625, 0], .014, GRY, round=.5),
+             cyl("pole_up", [0, .71, 0], .016, .2, WH2, round=0),
+             lathe("panel", [0, 0, .004], [[0, .74], [.024, .745], [.033, .8], [.037, .97], [.026, 1.015], [0, 1.02]], WH),
+             rbox("face", [0, .9, .037], [.044, .12, .016], WH2, .005),
+             grp("buttons", [cyl("b", [0, 0, 0], .009, .01, GRY, axis="z", round=.4)], at=[0, .9, .047], repeat=lin(1, 4, 1, 0, .026, 0)),
+             cyl("neck", [0, 1.04, -.02], .026, .07, WH2), rod("neck2", [0, 1.05, -.02], [0, HY, -.07], .026, WH)]
+    motor = [cyl("motor", [0, HY, -.075], .072, .11, WH, axis="z", round=.35), cyl("motor_back", [0, HY, -.14], .052, .05, WH2, axis="z", round=.6),
+             cyl("oscillate", [0, HY + .072, -.095], .014, .035, GRY, round=.5), cyl("shaft", [0, HY, .0], .014, .06, GRY, axis="z")]
+    def circle(n, r, z, t, c):
+        return grp(n, [cyl("o", [0, 0, 0], r + t, 2 * t, c, axis="z", round=.3), cyl("i", [0, 0, 0], r - t, 4 * t, c, axis="z", mode="sub")], at=[0, HY, z])
+    cage = [circle("rim_f", R, .042, .008, WH), circle("rim_b", R, .012, .008, WH), circle("band", R + .002, .027, .006, WH2),
+            circle("mid_f", .17, .078, .0055, WH), circle("mid_b", .16, -.038, .0055, WH2),
+            cyl("badge", [0, HY, .093], .058, .016, WH, axis="z", round=.3), cyl("hub_back", [0, HY, -.027], .08, .012, WH2, axis="z", round=.2)]
+    def wires(nm, count, z_rim, z_mid, z_hub, c, off=0):
+        out = []
+        for i in range(count):
+            a = 2 * math.pi * (i + off) / count
+            at = lambda r, z: [r * math.cos(a), HY + r * math.sin(a), z]
+            out += [rod(f"{nm}{i}a", at(.05, z_hub), at(.17, z_mid), .0062, c, round=0), rod(f"{nm}{i}b", at(.17, z_mid), at(R, z_rim), .0062, c, round=.5)]
+        return out
+    cage += wires("f", 28, .042, .078, .092, WH) + wires("b", 20, .012, -.038, -.027, WH2, .5)
+    blades = [cyl("hub", [0, HY, .025], .048, .05, BL, axis="z", round=.3)]
+    for i in range(3):
+        blades.append(grp(f"blade{i}", [grp("pitch", [cyl("b", [0, 0, 0], .5, 1, BL)], at=[0, 0, 0])], at=[0, HY, .025], rotate=[0, 0, 120 * i]))
+        blades[-1]["children"] = [grp("p", [ball("petal", [0, 0, 0], [.185, .2, .022], BL), ball("heel", [-.035, -.065, 0], [.075, .12, .022], BL, blend=.02)], at=[.012, .126, 0], rotate=[0, 24, -12])]
+    t = tags("standing_fan", ["fan", "pedestal fan", "electric fan"], {"Plastic": "plastic", "Steel": "steel", "Plastic_blades": "plastic"},
+             parts={"blades": {"layers": ["Plastic_blades"], "joint": "spin", "pivot": [0, HY, .025], "axis": [0, 0, 1]}})
+    write(HH / "standing_fan", "Pedestal fan: round weighted base, two-stage pole with clamp, control panel with buttons, motor housing with oscillation pin and a domed wire cage round three broad blades. The blades spin.",
+          t, [L("Plastic", stand + motor, .35), L("Steel", cage, .35, .5), L("Plastic_blades", blades, .3)])
+
+
+# ------------------------------------------------------------------ can opener
+def can_opener():
+    ST, ST2, ST3, DK = "#cbcfd3", "#aab0b6", "#8b9298", "#33363a"
+    handles, head = [], []
+    for i, s_ in enumerate((-1, 1)):
+        y = .013 + (.001 if s_ > 0 else 0)
+        a, b = [-.13, y, s_ * .04], [-.016, y, s_ * .014]
+        u = [(q - p) for p, q in zip(a, b)]; l = math.hypot(u[0], u[2]); u = [v / l for v in u]
+        handles += [rod(f"grip{i}", a, b, .0105, ST, round=.7),
+                    rod(f"ferrule{i}", [b[k] - u[k] * .006 for k in range(3)], [b[k] + u[k] * .006 for k in range(3)], .0092, ST3, round=.2),
+                    box(f"eye{i}", [a[0] + .013, y, a[2] - s_ * .003], [.014, .06, .009], DK, mode="sub", round=.0, rotate=[0, s_ * 13, 0]),
+                    rod(f"neck{i}", b, [.026, .012, -s_ * .006], .0075, ST2, round=.3)]
+    def plate(n, x, z, w, d, rot, y=.012, h=.01, c=ST, r=.004):
+        return rbox(n, [x, y, z], [w, h, d], c, r, rotate=[0, rot, 0])
+    head += [plate("jaw_low", .03, -.008, .075, .026, -12, .01, .01, ST2), plate("jaw_up", .034, .006, .072, .028, 14, .019, .009, ST),
+             plate("nose", .07, .02, .032, .03, 14, .019, .009, ST),
+             cyl("tip_round", [.084, .019, .023], .016, .009, ST, round=.3), cyl("tip_hole", [.085, .019, .024], .0062, .05, DK, mode="sub"),
+             box("notch", [.07, .019, .04], [.012, .03, .016], ST2, mode="sub", rotate=[0, 40, 0]),
+             cyl("pivot", [.012, .026, 0], .0085, .007, ST3, round=.4), cyl("pivot_pin", [.012, .031, 0], .004, .004, DK, round=.3),
+             cyl("wheel", [.047, .027, -.004], .0125, .006, ST2, round=.3), cyl("wheel_hub", [.047, .032, -.004], .0065, .006, ST, round=.4),
+             grp("teeth", [box("tooth", [.014, 0, 0], [.005, .005, .004], ST3)], at=[.047, .02, -.026], repeat=rad(10, 0, "y")),
+             cyl("gear", [.047, .02, -.026], .0135, .006, ST3, round=.1),
+             cyl("key_boss", [.047, .036, -.004], .007, .012, ST, round=.3),
+             plate("key", .057, -.007, .066, .017, 6, .043, .009, ST, .0042), plate("key_end", .087, -.01, .016, .022, 6, .043, .01, ST2, .005)]
+    lift = .0
+    t = tags("can_opener", ["tin opener", "bottle opener"], {"Steel": "stainless_steel"}, mount="surface")
+    shapes = [grp("opener", handles + head, at=[0, lift, 0])]
+    write(KIT / "can_opener", "Hand can opener lying flat: two round steel grips with hanging holes, riveted jaws, cutting wheel, feed gear, turning key and a bottle-opener tip.",
+          t, [L("Steel", shapes, .25, .9)])
+
+
+# ------------------------------------------------------------------ colander
+def colander():
+    ST, ST2, IN, DK = "#dde1e4", "#c8cdd2", "#c3c9ce", "#3d4146"
+    outer = [[0, .026], [.055, .028], [.088, .042], [.112, .066], [.128, .1], [.136, .14], [0, .1401]]
+    inner = [[0, .032], [.052, .034], [.083, .047], [.106, .07], [.122, .102], [.131, .142], [0, .1421]]
+    holes = []
+    def wall_r(y):
+        for (r0, y0), (r1, y1) in zip(outer[1:6], outer[2:6]):
+            if y0 <= y <= y1: return r0 + (r1 - r0) * (y - y0) / (y1 - y0)
+        return .1
+    pattern = [(0, 0)] + [(.014 * math.cos(math.radians(a)), .012 * math.sin(math.radians(a))) for a in range(0, 360, 60)] + [(.027 * math.cos(math.radians(a)), .023 * math.sin(math.radians(a))) for a in range(15, 360, 36)]
+    for k, ang in enumerate((15, 105, 195, 285)):
+        for i, (u, v) in enumerate(pattern):
+            y = .079 + v
+            r = wall_r(y); a = math.radians(ang) + u / r
+            d = lambda rr, yy: [rr * math.sin(a), yy, rr * math.cos(a)]
+            holes.append(rod(f"h{k}_{i}", d(r - .022, y + .012), d(r + .018, y - .011), .0036, DK, mode="sub", round=0))
+    for i, (x, z) in enumerate([(0, 0)] + [(.022 * math.cos(math.radians(a)), .022 * math.sin(math.radians(a))) for a in range(0, 360, 60)]):
+        holes.append(cyl(f"hb{i}", [x, .03, z], .0042, .03, DK, mode="sub"))
+    bowl = grp("bowl", [lathe("o", [0, 0, 0], outer, ST), lathe("i", [0, 0, 0], inner, IN, mode="sub")] + holes)
+    foot = [lathe("foot", [0, 0, 0], [[0, 0], [.074, .0001], [.077, .005], [.064, .014], [.057, .028], [0, .0281]], ST2),
+            cyl("foot_hollow", [0, 0, 0], .064, .012, IN, mode="sub"), torus("foot_bead", [0, .0055, 0], .071, .0055, ST)]
+    handles = [torus("rim", [0, .14, 0], .136, .0065, ST)]
+    for i, sx in enumerate((-1, 1)):
+        handles.append(small(f"handle{i}", [[sx * .128, .131, -.055], [sx * .158, .136, -.047], [sx * .17, .139, 0], [sx * .158, .136, .047], [sx * .128, .131, .055]], ST2, .0068))
+        handles += [cyl(f"rivet{i}{j}", [sx * .133, .126, z], .0055, .012, ST, axis="x", round=.5) for j, z in enumerate((-.055, .055))]
+    t = tags("colander", ["strainer", "sieve", "pasta strainer"], {"Steel": "stainless_steel"}, mount="surface", hollow=["Steel"])
+    write(KIT / "colander", "Steel colander: deep bowl with rosettes of drain holes on four sides and in the bottom, rolled rim, two riveted loop handles and a flared foot ring.",
+          t, [L("Steel", foot + [bowl] + handles, .25, .85)])
+
+
+# ------------------------------------------------------------------ cookie jar
+def cookie_jar():
+    CR, CR2 = "#f4eddc", "#ece3cd"
+    jar = [grp("jar", [lathe("body", [0, 0, 0], [[0, 0], [.072, .0001], [.085, .006], [.091, .022], [.092, .09], [.092, .166], [.088, .184], [.076, .199], [.071, .208], [.071, .218], [0, .2181]], CR),
+                       lathe("cavity", [0, 0, 0], [[0, .012], [.074, .016], [.083, .04], [.083, .17], [.064, .2], [.063, .23], [0, .231]], CR2, mode="sub")]),
+           torus("foot", [0, .011, 0], .083, .007, CR2), torus("lip", [0, .216, 0], .071, .0065, CR)]
+    lid = [lathe("lid", [0, 0, 0], [[0, .218], [.076, .2185], [.081, .226], [.078, .234], [.06, .245], [.035, .253], [.016, .256], [.014, .262], [.017, .268], [.026, .275], [.027, .284], [.02, .292], [0, .295]], CR),
+           cyl("plug", [0, .212, 0], .058, .018, CR2)]
+    for l in (jar, lid):
+        l[:] = [grp("fit", list(l), size=.96)]
+    t = tags("cookie_jar", ["biscuit jar", "jar", "biscuit tin"], {"Ceramic": "stoneware", "Ceramic_lid": "stoneware"}, mount="surface", hollow=["Ceramic", "Ceramic_lid"],
+             parts={"lid": {"layers": ["Ceramic_lid"], "joint": "loose"}})
+    write(KIT / "cookie_jar", "Cream stoneware cookie jar: rounded shoulders, a short neck with a rolled lip and a domed lid with a round knob. Empty; the lid lifts off.",
+          t, [L("Ceramic", jar, .15), L("Ceramic_lid", lid, .15)])
+
+
+# ------------------------------------------------------------------ cooking pot
+def cooking_pot():
+    ST, ST2, IN, GL = "#dadee1", "#c1c6cb", "#b9bfc4", "#d9e6ea"
+    body = [grp("pot", [lathe("o", [0, 0, 0], [[0, 0], [.108, .0001], [.124, .006], [.13, .02], [.13, .145], [0, .1451]], ST),
+                        lathe("i", [0, 0, 0], [[0, .012], [.11, .014], [.123, .03], [.124, .147], [0, .1471]], IN, mode="sub")]),
+            torus("rim", [0, .144, 0], .129, .0055, ST), torus("base_band", [0, .024, 0], .128, .0042, ST2)]
+    for i, sx in enumerate((-1, 1)):
+        body.append(small(f"handle{i}", [[sx * .126, .122, -.055], [sx * .162, .126, -.05], [sx * .177, .127, 0], [sx * .162, .126, .05], [sx * .126, .122, .055]], ST2, .0085))
+        body += [rbox(f"tab{i}{j}", [sx * .131, .12, z], [.012, .03, .028], ST, .004) for j, z in enumerate((-.055, .055))]
+    glass = [lathe("dome", [0, 0, 0], [[0, .15], [.12, .1501], [.11, .158], [.08, .17], [.045, .177], [0, .18]], GL)]
+    lid = [torus("lid_rim", [0, .151, 0], .125, .0075, ST),
+           cyl("knob_base", [0, .18, 0], .034, .01, ST2, round=.4),
+           small("knob", [[-.046, .174, 0], [-.041, .205, 0], [-.024, .212, 0], [.024, .212, 0], [.041, .205, 0], [.046, .174, 0]], ST, .0075),
+           cyl("foot_l", [-.046, .175, 0], .011, .012, ST2, round=.3), cyl("foot_r", [.046, .175, 0], .011, .012, ST2, round=.3)]
+    t = tags("cooking_pot", ["pot", "saucepan", "stock pot", "stew pot"], {"Steel": "stainless_steel", "Glass_lid": "clear_glass", "Steel_lid": "stainless_steel"}, mount="surface", hollow=["Steel", "Glass_lid"],
+             parts={"lid": {"layers": ["Glass_lid", "Steel_lid"], "joint": "loose"}}, sockets={"inside": {"for": "water", "at": [0, .11, 0], "size": .24}})
+    write(KIT / "cooking_pot", "Stainless cooking pot with two loop handles on riveted tabs and a domed glass lid with a steel rim and loop grip. Empty; the lid lifts off.",
+          t, [L("Steel", body, .25, .85), L("Glass_lid", glass, .05, .2), L("Steel_lid", lid, .25, .85)])
+
+
 ALL = {f.__name__: f for f in (safe, shoe_rack, sofa, standing_mirror, step_stool)}
 ALL.update({f.__name__: f for f in (wardrobe, bathroom_sink, ceiling_fan, clothes_iron, fireplace)})
+ALL.update({f.__name__: f for f in (ironing_board, kitchen_sink, laundry_basket, radiator, rug)})
+ALL.update({f.__name__: f for f in (standing_fan, can_opener, colander, cookie_jar, cooking_pot)})
 # MORE
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

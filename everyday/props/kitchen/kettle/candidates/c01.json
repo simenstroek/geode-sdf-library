@@ -1,0 +1,630 @@
+{
+ "about": "An electric kettle: brushed steel jug with a pointed spout, water window, black lid and looping grip, on its round power base.",
+ "tags": {
+  "schema": 1,
+  "is": "kettle",
+  "aka": [
+   "electric kettle",
+   "water boiler"
+  ],
+  "mount": "surface",
+  "setting": [
+   "kitchen"
+  ],
+  "layers": {
+   "Plastic_base": {
+    "material": "plastic"
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "stainless_steel",
+    "hollow": true
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   },
+   "Plastic_window": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.052,
+     0.222,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  "sockets": {
+   "steam": {
+    "for": "steam",
+    "at": [
+     -0.102,
+     0.212,
+     0
+    ],
+    "dir": [
+     -0.6,
+     0.8,
+     0
+    ],
+    "size": 0.02
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic_base",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "disc",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.0135,
+      0.0
+     ],
+     "profile": [
+      [
+       0.092,
+       -0.0135
+      ],
+      [
+       0.098,
+       -0.0075
+      ],
+      [
+       0.097,
+       0.0085
+      ],
+      [
+       0.088,
+       0.0135
+      ]
+     ],
+     "color": "#232427",
+     "blend": 0
+    },
+    {
+     "name": "lamp_red",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.042,
+      0.093
+     ],
+     "size": [
+      0.026,
+      0.008,
+      0.006
+     ],
+     "color": "#b8302a",
+     "round": 0.667,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "collar",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.0435,
+      0.0
+     ],
+     "profile": [
+      [
+       0.086,
+       -0.0165
+      ],
+      [
+       0.092,
+       -0.0115
+      ],
+      [
+       0.09,
+       0.0125
+      ],
+      [
+       0.087,
+       0.0165
+      ]
+     ],
+     "color": "#3a3c40",
+     "blend": 0
+    },
+    {
+     "name": "grip",
+     "points": [
+      [
+       0.04,
+       0.222,
+       0.0,
+       0.014
+      ],
+      [
+       0.098,
+       0.232,
+       0.0,
+       0.015
+      ],
+      [
+       0.128,
+       0.2,
+       0.0,
+       0.0145
+      ],
+      [
+       0.13,
+       0.125,
+       0.0,
+       0.014
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#232427",
+     "blend": 0
+    },
+    {
+     "name": "foot",
+     "points": [
+      [
+       0.13,
+       0.128,
+       0.0,
+       0.014
+      ],
+      [
+       0.11,
+       0.078,
+       0.0,
+       0.016
+      ],
+      [
+       0.078,
+       0.06,
+       0.0,
+       0.018
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#232427",
+     "blend": 0
+    },
+    {
+     "name": "top_bridge",
+     "brush": "cube",
+     "at": [
+      0.052,
+      0.212,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.026,
+      0.04
+     ],
+     "color": "#232427",
+     "round": 0.692,
+     "blend": 0
+    },
+    {
+     "name": "switch",
+     "brush": "cube",
+     "at": [
+      0.122,
+      0.066,
+      0.0
+     ],
+     "size": [
+      0.036,
+      0.012,
+      0.022
+     ],
+     "color": "#c9cbcd",
+     "round": 0.667,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.135,
+      0.0
+     ],
+     "profile": [
+      [
+       0.0865,
+       -0.077
+      ],
+      [
+       0.0875,
+       -0.05
+      ],
+      [
+       0.082,
+       0.005
+      ],
+      [
+       0.069,
+       0.06
+      ],
+      [
+       0.063,
+       0.077
+      ]
+     ],
+     "color": "#dcddd9",
+     "blend": 0
+    },
+    {
+     "name": "top_seam",
+     "at": [
+      0.0,
+      0.211,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "ring",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0618,
+         -0.003
+        ],
+        [
+         0.064,
+         -0.0015
+        ],
+        [
+         0.064,
+         0.0015
+        ],
+        [
+         0.0618,
+         0.003
+        ]
+       ],
+       "color": "#e0e1de",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.11599999999999999,
+        0.012,
+        0.11599999999999999
+       ],
+       "color": "#e0e1de",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "spout",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "beak",
+       "brush": "cube",
+       "at": [
+        -0.074,
+        0.19,
+        0
+       ],
+       "size": [
+        0.064,
+        0.048,
+        0.044
+       ],
+       "color": "#dcddd9",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "under",
+       "brush": "cube",
+       "at": [
+        -0.085,
+        0.147,
+        0
+       ],
+       "size": [
+        0.12,
+        0.07,
+        0.1
+       ],
+       "color": "#dcddd9",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        0,
+        -42
+       ]
+      },
+      {
+       "name": "side",
+       "brush": "cube",
+       "at": [
+        -0.075,
+        0.19,
+        0.033
+       ],
+       "size": [
+        0.12,
+        0.09,
+        0.032
+       ],
+       "color": "#dcddd9",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        -20,
+        0
+       ],
+       "mirror": "z"
+      },
+      {
+       "name": "gutter",
+       "brush": "cube",
+       "at": [
+        -0.086,
+        0.218,
+        0
+       ],
+       "size": [
+        0.05,
+        0.012,
+        0.018
+       ],
+       "color": "#77787a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "lathe",
+     "at": [
+      0.0,
+      0.225,
+      0.0
+     ],
+     "profile": [
+      [
+       0.064,
+       -0.013
+      ],
+      [
+       0.062,
+       -0.003
+      ],
+      [
+       0.048,
+       0.007
+      ],
+      [
+       0.024,
+       0.012
+      ],
+      [
+       0.0001,
+       0.013
+      ]
+     ],
+     "color": "#45474a",
+     "blend": 0
+    },
+    {
+     "name": "catch",
+     "brush": "cube",
+     "at": [
+      -0.02,
+      0.238,
+      0.0
+     ],
+     "size": [
+      0.038,
+      0.014,
+      0.034
+     ],
+     "color": "#232427",
+     "round": 1,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_window",
+   "roughness": 0.15,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0.128,
+      0.073
+     ],
+     "blend": 0,
+     "rotate": [
+      -6,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "o",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04,
+        0.112,
+        0.03
+       ],
+       "color": "#d8dad8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0.012
+       ],
+       "size": [
+        0.026,
+        0.096,
+        0.03
+       ],
+       "color": "#565d66",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "window",
+     "at": [
+      0,
+      0.128,
+      0.077
+     ],
+     "blend": 0,
+     "rotate": [
+      -6,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "w",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.028,
+        0.098,
+        0.016
+       ],
+       "color": "#6c747e",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "tick",
+       "brush": "cube",
+       "at": [
+        0,
+        0.022,
+        0.008
+       ],
+       "size": [
+        0.011,
+        0.0028,
+        0.004
+       ],
+       "color": "#d9dcdf",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "tick2",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.022,
+        0.008
+       ],
+       "size": [
+        0.011,
+        0.0028,
+        0.004
+       ],
+       "color": "#d9dcdf",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
