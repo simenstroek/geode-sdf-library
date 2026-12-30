@@ -40,15 +40,15 @@ class Top:
 
     def vline(s, n, x, y0, y1, c=None, back=False, tilt=0, w=.035):
         """An upright seam, a thin box that only reaches one side."""
-        return box(n, [x, (y0+y1)/2, -2 if back else 2], [w, y1-y0, 4], c or shade(s.C, .66), rotate=[0, 0, tilt], mode="seam", blend=.017)
+        return box(n, [x, (y0+y1)/2, -2 if back else 2], [w, y1-y0, 4], c or shade(s.C, .66), rotate=[0, 0, tilt], mode="seam", blend=.035)
 
     def hline(s, n, x, y, l, c=None, back=False, tilt=0, w=.035):
-        return box(n, [x, y, -2 if back else 2], [l, w, 4], c or shade(s.C, .66), rotate=[0, 0, tilt], mode="seam", blend=.017)
+        return box(n, [x, y, -2 if back else 2], [l, w, 4], c or shade(s.C, .66), rotate=[0, 0, tilt], mode="seam", blend=.035)
 
     def seams(s, c=None):
         """Armholes, so that the sleeves read as sleeves."""
         if not s.sleeves: return []
-        return [S("cylinder", f"armhole{sg}", [sg*(s.cw+2.65), s.S-1.45, 0], [2*2.86, 8, 2*2.0], c or shade(s.C, .66), axis="z", mode="seam", blend=.018) for sg in (1, -1)]
+        return [S("cylinder", f"armhole{sg}", [sg*(s.cw+2.65), s.S-1.45, 0], [2*2.86, 8, 2*2.0], c or shade(s.C, .66), axis="z", mode="seam", blend=.032) for sg in (1, -1)]
 
     def folds(s, rows):
         """Soft raised folds: (view 'f' or 'b', points, width)."""
@@ -324,7 +324,6 @@ def fur_coat():
     z = lambda x, y: float(T.F.at(T.fr, [(x, y)])[0][0, 2])
     collar = [spl(f"shawl{sg}", [(sg*x, y, z(sg*x, y)+dz, r) for x, y, dz, r in ((.12, y0, .0, .18), (.55, 5.7, .06, .40), (1.0, 6.9, .08, .62), (.95, 7.8, -.05, .55))]+[(sg*.45, 8.3, -.60, .50)], L_, .1) for sg in (1, -1)]
     collar.append(spl("shawl_back", [(.5, 8.3, -.60, .50), (0, 8.4, -.80, .52), (-.5, 8.3, -.60, .50)], L_, .1))
-    collar += [tuft(f"col{sg}{i}", sg*x, y, z(sg*x, y)+.15, d, L_) for sg in (1, -1) for i, (x, y, d) in enumerate(((.8, 6.3, .55), (1.25, 7.2, .65)))]
     hem = [spl("hem_roll", [(2.08*sn(a), .40, 1.02*cs(a), .36) for a in range(0, 361, 45)], shade(C, 1.18), .1)]
     cuffs = [t.ring("cuff"+q, .93, .30, L_, 0, 359, lift=-.06, m=7, blend=.1) for q, t in T.TU.items()]
     front = [T.line("front", [(0, y0), (0, 2.4), (0, .5)], D, .14)]

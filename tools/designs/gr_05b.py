@@ -25,18 +25,18 @@ def spiral():
     for i in range(109):
         s = i/108; a = -90-360*turns*(1-s); r = R0+(R1-R0)*s; pts.append((r*cs(a), r*sn(a)))
     low = min(p[1] for p in pts)-t
-    return "Spiral sign 45 cm: one steel tube wound three turns", [layer("Steel", "stainless_steel", [chain("coil", [(x, y-low, 0) for x, y in pts], t, "#b9bec4")], rough=.3)], SIGN
+    return "Spiral sign 45 cm: one steel tube wound three turns", [layer("Steel", "steel", [chain("coil", [(x, y-low, 0) for x, y in pts], t, "#7b5bc4")], rough=.3, finish="painted")], SIGN
 
 @piece("infinity_symbol")
 def infinity_symbol():
     # 60 x 29 cm tube figure eight; one strand passes over the other
-    a, t = .272, .027
+    a, t = .33, .030
     pts = []
     for i in range(73):
         u = math.radians(i*5); d = 1+math.sin(u)**2
-        pts.append((a*math.cos(u)/d, a*1.3*math.sin(u)*math.cos(u)/d, t*.95*math.sin(u)))
+        pts.append((a*math.cos(u)/d, a*1.45*math.sin(u)*math.cos(u)/d, t*.95*math.sin(u)))
     low = min(p[1] for p in pts)-t
-    return "Infinity sign 60 cm: steel tube, over and under at the crossing", [layer("Steel", "stainless_steel", [chain("loop", [(x, y-low, z) for x, y, z in pts], t, "#b9bec4")], rough=.3)], SIGN
+    return "Infinity sign 72 x 40 cm: painted steel tube, over and under at the crossing", [layer("Steel", "steel", [chain("loop", [(x, y-low, z) for x, y, z in pts], t, "#2fa9b5")], rough=.3, finish="painted")], SIGN
 
 @piece("puzzle_piece")
 def puzzle_piece():
@@ -44,20 +44,21 @@ def puzzle_piece():
     C = "#d2443c"; h = .14; D = .07
     def knob(n, dx, dy, at, mode="add"):
         x, y = at
-        neck = box("neck", [x+dx*.028, y+dy*.028, 0], [.1 if dx else .068, .1 if dy else .068, D], C, round=.22)
-        head = cyl("head", [x+dx*.078, y+dy*.078, 0], .058, D, C, axis="z", round=.3, blend=.012)
+        neck = box("neck", [x+dx*.028, y+dy*.028, 0], [.1 if dx else .068, .1 if dy else .068, D+.06], C)
+        head = cyl("head", [x+dx*.078, y+dy*.078, 0], .058, D+.06, C, axis="z", blend=.012)
         return grp(n, [neck, head], mode=mode, blend=.012)
     cy = h
-    body = [box("body", [0, cy, 0], [2*h, 2*h, D], C, round=.22),
+    body = [box("body", [0, cy, 0], [2*h, 2*h, D+.06], C),
             knob("top", 0, 1, (0, cy+h)), knob("left", -1, 0, (-h, cy)), knob("right", 1, 0, (h, cy)),
+            box("slab", [0, cy, 0], [.8, .8, D], C, mode="intersect", blend=.014),
             grp("socket", [box("neck", [0, .03, 0], [.068, .09, .2], C), cyl("head", [0, .08, 0], .058, .2, C, axis="z")], mode="sub", blend=.014)]
     return "Puzzle piece 41 cm: three tabs, one socket, bevelled", [layer("Plastic", "plastic", [grp("piece", body)])], SIGN
 
 @piece("target_sign_crosshair")
 def target_sign_crosshair():
     # 49 cm: stepped rings, crosshair bars in front
-    K, W = "#3b3b3e", "#eceae4"; R = .245; y = R
-    rings = [cyl(f"r{i}", [0, y, z], r, .03, c, axis="z", round=.25) for i, (r, z, c) in enumerate(((.205, 0, K), (.174, .006, W), (.128, .012, K), (.084, .018, W), (.038, .024, K)))]
+    K, W, Q = "#35353c", "#f4efe4", "#d9433b"; R = .245; y = R
+    rings = [cyl(f"r{i}", [0, y, z], r, .03, c, axis="z", round=.25) for i, (r, z, c) in enumerate(((.205, 0, Q), (.174, .006, W), (.128, .012, Q), (.084, .018, W), (.038, .024, Q)))]
     bars = [box("h", [0, y, .040], [2*R, .024, .018], K, round=.3), box("v", [0, y, .040], [.024, 2*R, .0184], K, round=.3),
             box("feet", [0, y-.222, .016], [.022, .046, .03], K, round=.3), box("ends", [.222, y, .016], [.046, .022, .03], K, round=.3, mirror="x"), box("tip", [0, y+.222, .016], [.022, .046, .03], K, round=.3),
             cyl("dot", [0, y, .045], .026, .016, K, axis="z", round=.4)]
@@ -66,7 +67,7 @@ def target_sign_crosshair():
 @piece("recycling_symbol")
 def recycling_symbol():
     # 47 cm wide: three folded arrows chasing round a triangle
-    C, C2 = "#4e9e45", "#62b455"; R, w = .235, .088
+    C, C2 = "#4e9e45", "#62b455"; R, w = .235, .076
     V = [np.array(pt(90+120*k, R)) for k in range(3)]
     arrows = []
     for k in range(3):
@@ -78,14 +79,14 @@ def recycling_symbol():
         u, n, L = side(P0, Vk); v, m, _ = side(Vk, P1); h = w/2
         inner = Vk - Vk/np.linalg.norm(Vk)*w
         outer = Vk + Vk/np.linalg.norm(Vk)*w
-        a0 = P0+u*L*.398; o1 = outer-u*.085; o2 = outer+v*.085; om = outer+(v-u)*.019
+        a0 = P0+u*L*.55; o1 = outer-u*.085; o2 = outer+v*.085; om = outer+(v-u)*.019
         tail = poly_any(f"tail{k}", [a0-n*h, a0+n*h, inner, o2, om, o1], -.026, .024, C)
-        b0 = Vk+v*L*.235
+        b0 = Vk+v*L*.375
         fold = poly_any(f"fold{k}", [inner, b0+m*h, b0-m*h, o2], -.030, .032, C2)
-        hb = Vk+v*L*.22; tip = Vk+v*L*.41
+        hb = Vk+v*L*.36; tip = Vk+v*L*.565
         head = poly_any(f"head{k}", [hb+m*w*.98, hb-m*w*.98, tip], -.030, .032, C2)
         arrows += [tail, fold, head]
-    low = -R/2 - w/2
+    low = -R/2 - w*.98
     return "Recycling sign: three folded green arrows", [layer("Plastic", "plastic", [grp("arrows", arrows, at=[0, -low, 0])])], SIGN
 def poly_any(n, pts, z0, z1, c, soft=.005):
     p = [(float(a[0]), float(a[1])) for a in pts]
@@ -111,9 +112,9 @@ def radioactive_barrel_sign():
 def stop_hand_sign():
     # open right hand 46 cm: four fingers of different length, thumb out to +x, one bevelled body
     C = "#d8603f"; D = .06; t = .0265
-    def finger(n, x0, y0, x1, y1, r=t): return rod(n, [x0, y0, 0], [x1, y1, 0], r, C, round_=1, blend=.006)
-    palm = [cyl("heel", [-.012, .108, 0], .108, D+.03, C, axis="z"), box("mid", [-.014, .165, 0], [.214, .12, D+.03], C, blend=.02),
-            finger("index", .064, .21, .070, .425), finger("middle", .010, .22, .010, .46, .027), finger("ring", -.045, .22, -.050, .438), finger("little", -.097, .19, -.110, .375, .0245),
+    def finger(n, x0, y0, x1, y1, r=t-.0012): return grp(n, [box("shaft", [(x0+x1)/2, (y0+y1)/2, 0], [2*r, math.dist((x0, y0), (x1, y1)), D+.03], C, rotate=[0, 0, -math.degrees(math.atan2(x1-x0, y1-y0))]), cyl("tip", [x1, y1, 0], r, D+.03, C, axis="z")], blend=.004)
+    palm = [cyl("heel", [-.012, .108, 0], .108, D+.03, C, axis="z"), box("mid", [-.012, .157, 0], [.214, .105, D+.03], C, blend=.02),
+            finger("index", .0613, .17, .070, .425), finger("middle", .010, .17, .010, .46, .0258), finger("ring", -.0428, .17, -.050, .438), finger("little", -.0956, .17, -.110, .375, .0235),
             spl("thumb", [[.03, .075, 0, .045], [.085, .12, 0, .041], [.128, .185, 0, .031], [.150, .255, 0, .028]], C, blend=.028),
             box("slab", [0, .25, 0], [.6, .6, D-.006], C, mode="intersect", round=.0, blend=.012),
             spl("crease", [[-.01, .045, .030, .006], [.012, .12, .030, .0065], [.055, .165, .030, .006], [.10, .172, .030, .005]], C, mode="sub", blend=.008)]
@@ -156,7 +157,7 @@ def book(W, D, T, C, ct=.005, soft=.3, sw=None, lines=5):
     back = board("back_board", 0, ct, -.0012); front = board("front_board", T-ct, T, T+.0012)
     px = x1-ov
     pages = [bx("block", sx, px, ct-.0004, T-ct+.0004, -D/2+ov, D/2-ov, PAGE),
-             cyl("hollow", [px+.5*T-.0025, T/2, 0], .5, D, LINE, axis="z", mode="sub") | {"size": [T, D, T*1.15]}]
+             cyl("hollow", [px+.5*T-.0025, T/2, 0], .5, D, PAGE, axis="z", mode="sub") | {"size": [T, D, T*1.15]}]
     step = (T-2*ct)/(lines+1)
     pages.append(grp("leaves", [bx("leaf", -W, W, -.0006, .0006, -D, D, LINE)], at=[0, T/2, 0], repeat=lin(1, lines, 1, 0, step, 0), mode="seam", blend=.0016))
     return [back, spine], front, grp("pages", pages), sx
@@ -223,7 +224,7 @@ def open_book():
             cyl("back", [0, .0045, 0], .012, D, C, axis="z", round=.1) | {"size": [.03, D, .009]}]
     prof = [(0, .011), (.008, .020), (.022, .0285), (.045, .032), (.075, .030), (.11, .026), (.156, .022)]
     z = D/2-.008
-    blocks = [quad(f"q{i}", (a, ct-.0006), (b if i < 5 else W-.006, ct-.0006), (b, hb), (a, ha), -z, z, P_, blend=.008 if i else 0) for i, ((a, ha), (b, hb)) in enumerate(zip(prof, prof[1:]))]
+    blocks = [poly_any("page", [(0, ct-.0006), (W-.006, ct-.0006)]+prof[::-1], -z, z, P_, soft=.004)]
     leaves = grp("leaves", [bx("leaf", -.01, .2, -.0006, .0006, -D, D, LINE)], at=[0, .01445, 0], repeat=lin(1, 4, 1, 0, .0033, 0), mode="seam", blend=.0014)
     half = grp("half", blocks+[leaves], mirror="x")
     return "Open book: case showing all round, two curved page blocks meeting in the gutter", [layer("Cloth", "cloth", case), layer("Paper", "paper", [half])], {"mount": "surface", "setting": ["home", "library", "school"]}
@@ -265,11 +266,11 @@ def atlas():
     W, D, T = .27, .36, .036; C, G, L = "#3a6597", "#8fb3d4", "#3a6597"
     y = T-.0003; cx = .012; R = .085
     disc = cyl("sea", [cx, y+.0006, 0], R, .0018, G)
-    def land(n, pts): return grp(n, [cyl(f"{n}{i}", [cx+x, y+.0014, z], .5, .0018, L) | {"size": [2*a, .0018, 2*b]} for i, (x, z, a, b) in enumerate(pts)])
-    lands = [land("america", [(-.040, -.040, .030, .022), (-.026, -.020, .014, .016), (-.022, .006, .008, .016), (-.006, .028, .019, .018), (-.008, .050, .009, .018)]),
-             land("africa", [(.047, .008, .023, .022), (.052, .034, .012, .022), (.038, -.040, .020, .012), (.062, -.028, .012, .020)]), land("ice", [(.006, -.070, .014, .008)])]
-    ring_ = torus("rim", [cx, y+.0008, 0], R+.007, .0014, G)
-    ls, tg = hinged("Cloth", W, D, T, C, ct=.0062, soft=.2, deco=[disc, ring_, *lands], case_extra=[ribbon(W, D, T, "#2b4a70", x=-.075)], lines=4)
+    def bar(n, x, z, w, d): return bx(n, cx+x-w/2, cx+x+w/2, y+.0002, y+.0024, z-d/2, z+d/2, L)
+    def oval(n, rx): return grp(n, [cyl("o", [cx, y+.0012, 0], .5, .0022, L) | {"size": [2*rx+.005, .0022, 2*R]}, cyl("i", [cx, y+.0012, 0], .5, .02, L, mode="sub") | {"size": [2*rx-.005, .02, 2*R-.01]}])
+    lines = [bar("equator", 0, 0, 2*R, .005), bar("north", 0, -.046, 2*.0715, .0045), bar("south", 0, .046, 2*.0715, .0045), bar("axis", 0, 0, .005, 2*R), oval("m1", .034), oval("m2", .062)]
+    ring_ = torus("rim", [cx, y+.0008, 0], R+.007, .0018, G)
+    ls, tg = hinged("Cloth", W, D, T, C, ct=.0062, soft=.2, deco=[disc, ring_, *lines], case_extra=[ribbon(W, D, T, "#2b4a70", x=-.075)], lines=4)
     return "Atlas: big blue cloth book with a globe on the cover and a ribbon", ls, tg
 
 @piece("encyclopedia_set")
@@ -305,7 +306,7 @@ def notepad():
 def spiral_notebook():
     # 15 x 21 cm, wire binding through punched holes
     W, D, T = .15, .21, .016; C, S_ = "#2f446b", "#aeb4bb"
-    R, t = .0108, .0025; yc = R+t; y0, y1 = yc-T/2, yc+T/2; x0 = -W/2; rx = x0+.002; hx = rx+.0083
+    R, t = .0108, .0019; yc = R+t; y0, y1 = yc-T/2, yc+T/2; x0 = -W/2; rx = x0+.002; hx = rx+.0083
     n, p = 14, .0136
     def punched(name, a, b, c):
         return grp(name, [bx("plate", x0, W/2, a, b, -D/2, D/2, c, round=.25), grp("punch", [cyl("hole", [hx, (a+b)/2, 0], .0032, .03, c)], at=[0, 0, 0], repeat=lin(1, 1, n, 0, 0, p), mode="sub")])
@@ -344,9 +345,9 @@ def bookmark():
 def sticky_notes():
     # 7.6 cm square pad, 2.2 cm high, top sheet curling up at the front
     Y, Y2, Y3 = "#f6e27a", "#d9c25a", "#f9ea94"; h = .038
-    pad = [bx("pad", -h, h, 0, .019, -h, h, Y, round=.04), grp("leaves", [bx("leaf", -.1, .1, -.0005, .0005, -.1, .1, Y2)], at=[0, .0097, 0], repeat=lin(1, 5, 1, 0, .0031, 0), mode="seam", blend=.0014)]
-    path = [(-h, .0196), (.004, .0196), (.018, .0214), (.028, .0250), (.037, .0318)]   # (z, y)
-    top = [quad(f"s{i}", (a, ya-.001), (b, yb-.001), (b, yb+.0012), (a, ya+.0012), -h+.0005, h-.0005, Y3, blend=.002 if i else 0) for i, ((a, ya), (b, yb)) in enumerate(zip(path, path[1:]))]
+    pad = [bx("pad", -h, h, 0, .019, -h, h, Y, round=.04), grp("leaves", [bx("leaf", -.1, .1, -.0005, .0005, -.1, .1, Y2)], at=[0, .0097, 0], repeat=lin(1, 3, 1, 0, .0045, 0), mode="seam", blend=.0006)]
+    path = [(-h, .0196)]+[(.004+.033*i/8, .0196+.012*(i/8)**2) for i in range(9)]   # (z, y)
+    top = [quad(f"s{i}", (a, ya-.001), (b, yb-.001), (b, yb+.0012), (a, ya+.0012), -h+.0005, h-.0005, Y3) for i, ((a, ya), (b, yb)) in enumerate(zip(path, path[1:]))]
     return "Sticky note pad with the top note curling up", [layer("Paper", "paper", [grp("pad", pad), grp("sheet", top, rotate=[0, -90, 0])])], {"mount": "surface", "setting": ["office", "home"]}
 
 @piece("index_cards")

@@ -10,6 +10,28 @@ from grow_kit import *
 GOLD, IRON, OAK = "#d3ad4e", "#4a4a4e", "#7a5232"
 
 
+def near(shapes, cell, **k):
+    """The same shapes in groups by where they are, so the renderer can pass over the far ones."""
+    cells = {}
+    for q in shapes: cells.setdefault(tuple(math.floor(v/cell) for v in q.get("at") or q.get("from")), []).append(q)
+    return [v[0] if len(v) == 1 and not k else grp("near", v, **k) for v in cells.values()]
+
+
+def _done(s, about, **tags):
+    def cuts(g):
+        kids = g.get("children", [])
+        i = next((i for i in range(len(kids), 0, -1) if kids[i-1].get("mode") != "sub"), 0)
+        if len(kids)-i > 6: g["children"] = kids[:i]+near([{x: y for x, y in q.items() if x != "mode"} for q in kids[i:]], 4, mode="sub")
+        for q in kids[:i]: cuts(q)
+    for name, (m, kw, sh) in s.L.items():
+        for q in sh: cuts(q)
+        if len(sh) > 8 and not any(q.get("mode") for q in sh): sh[:] = near(sh, 4)
+    return _plain(s, about, **tags)
+
+
+_plain, H.done = H.done, _done
+
+
 def world(x, z, ry, lx, ly, lz):
     return [x+lx*cs(ry)+lz*sn(ry), ly, z-lx*sn(ry)+lz*cs(ry)]
 
@@ -30,6 +52,11 @@ def slab(n, a, b, t, l0, l1, c, **k):
     return box(n, P((a[0]+b[0])/2+nu*t/2, (a[1]+b[1])/2+nv*t/2, (l0+l1)/2), P(l, t, l1-l0), c, rotate=[0, 0, round((ang+90) % 180-90, 3)], **k)
 
 
+def tri(n, hw, y0, y1, z0, z1, c, x=0, **k):
+    """Gable triangle: the prism brush, no cutters."""
+    return S("prism", n, P(x, (y0+y1)/2, (z0+z1)/2), P(2*hw, y1-y0, z1-z0), c, **k)
+
+
 def gable(h, x, z, L, D, e, Hh, axis, roof, wall=None, ov=.45, vo=.35, tv=.16, n=5, mat="stone", rl="Stone_roof", barge=WHITE):
     """gr_03a's gable roof with box courses, which build far faster."""
     ry = 90 if axis == "x" else 0; s = Hh/D; U = D+ov
@@ -40,12 +67,12 @@ def gable(h, x, z, L, D, e, Hh, axis, roof, wall=None, ov=.45, vo=.35, tv=.16, n
     if barge:
         h.put("Wood_trim", "lumber", turned("barge", [slab("board", (0, Hh-.08), (sd*U, line(U)-.08), tv+.08, w-.07, w+.07, barge) for sd in (1, -1) for w in (-L/2-vo, L/2+vo)], x, e, z, ry))
     if wall:
-        g = grp("gable", [quad("tri", [(-D, -.03), (D, -.03), (0, Hh+.02)], -L/2, L/2, wall[2])])
+        g = grp("gable", [tri("tri", D, -.03, Hh+.02, -L/2, L/2, wall[2])])
         h.put(wall[0], wall[1], turned("gable", [g], x, e, z, ry))
 
 
 def arch(h, into, x, z, ry, y, w, hh, rc=("#c9bfae", "#b5ab9b"), pane=GLASS, pointed=False, b=.25, n=7, deep=.8, r=.3, t=.09,
-         fc=WHITE, sill=True, proud=.08, trim="Stone_trim", tm="stone", frame="Wood_frame", fm="lumber", glass=("Glass", "glass"), bars=True):
+         fc=WHITE, sill=True, proud=.08, trim="Stone_trim", tm="stone", frame="Wood_frame", fm="lumber", glass=("Glass", "glass"), bars=True, rim=True):
     """Arched opening: hole in every (group, colour) of `into`, ring of voussoirs, jambs, sill, set-back frame and pane."""
     sp = hh-(.7071*w if pointed else w/2)
     for g, c in into:
@@ -68,9 +95,9 @@ def arch(h, into, x, z, ry, y, w, hh, rc=("#c9bfae", "#b5ab9b"), pane=GLASS, poi
     h.put(trim, tm, turned("surround", st, x, y, z, ry))
     if pane:
         h.put(*glass, turned("pane", [grp("pane", arched(w/2+.02, w, sp, 0, -r-.08, -r, pane, pointed))], x, y, z, ry))
-        fr = [grp("rim", [grp("o", arched(w/2+.03, w, sp, -.02, -r-.03, -r+.07, fc, pointed)), grp("i", arched(w/2-t, w, sp, t, -r-.5, -r+.5, fc, pointed), mode="sub")])]
+        fr = [grp("rim", [grp("o", arched(w/2+.03, w, sp, -.02, -r-.03, -r+.07, fc, pointed)), grp("i", arched(w/2-t, w, sp, t, -r-.5, -r+.5, fc, pointed), mode="sub")])] if rim else []
         if bars: fr += [bx("mullion", -t*.4, t*.4, t*.5, hh-t*.6, -r-.02, -r+.05, fc), bx("transom", -w/2+t*.5, w/2-t*.5, sp-t*.4, sp+t*.4, -r-.02, -r+.045, fc)]
-        h.put(frame, fm, turned("frame", fr, x, y, z, ry))
+        if fr: h.put(frame, fm, turned("frame", fr, x, y, z, ry))
 
 
 def door(h, into, x, z, ry, y, w, hh, name="door", c=OAK, pointed=False, r=.25, mat="lumber", **k):
@@ -221,7 +248,7 @@ def doll_palace():
     h.put("Plastic_trim", "plastic", bx("balcony", -2.6, 2.6, 5.75, 6.15, 3.4, 4.7, CR, round=.15), bx("rail", -2.6, 2.6, 7.15, 7.45, 4.35, 4.65, CR, round=.3))
     for i in range(9): h.put("Plastic_trim", "plastic", cyl("baluster", [-2.35+i*.587, 6.65, 4.5], .17, 1.1, CR))
     hip(h, 0, 0, 6, 3.5, 13.1, 4.4, ROOF, n=4, mat="plastic", rl="Plastic_roof", ov=.5)
-    g = grp("gablet", [quad("front", [(-2.6, 13.0), (2.6, 13.0), (0, 16.4)], 2.4, 3.55, PK)])
+    g = grp("gablet", [tri("front", 2.6, 13.0, 16.4, 2.4, 3.55, PK)])
     h.put("Plastic", "plastic", g)
     for s in (1, -1): h.put("Plastic_roof", "plastic", slab("verge", (s*3.0, 12.9), (0, 16.8), .42, 2.3, 3.95+.004*s, ROOF[0]))
     h.put("Plastic_gold", "plastic", torus("rose", [0, 14.4, 3.56], .72, .18, GD, axis="z"), ball("gem", [0, 14.4, 3.55], [.9, .9, .35], "#e48aa0"))
@@ -285,7 +312,7 @@ def ice_castle():
     for f, us in (("f", (-4.3, 4.3)), ("b", (-3.6, 3.6)), ("l", (0,)), ("r", (0,))):
         for u in us:
             x, z, ry = face(A, f, u)
-            h.put("Ice", "ice", turned("gablet", [quad("g", [(-1.5, 10.9), (1.5, 10.9), (0, 14.4)], -.55, .25, I2)], x, 0, z, ry))
+            h.put("Ice", "ice", turned("gablet", [tri("g", 1.5, 10.9, 14.4, -.55, .25, I2)], x, 0, z, ry))
     B = block(-4.3, 4.3, -3.8, 3.8, 10.8, 17.5, I2, 0)
     for f, u in (("f", -2), ("f", 2), ("b", -2), ("b", 2), ("l", 0), ("r", 0)):
         arch(h, [(B["g"], I2)], *face(B, f, u), 12.4, 1.1, 3.8, deep=1.2, **kw)
@@ -630,11 +657,11 @@ def mosque():
     W = walls(h, "Stone", "stone", OX-7, OX+7, -7, 6, 0, 8, C, t=.6)
     into = [(W["g"], C)]
     h.put("Stone_trim", "stone", bx("plinth", OX-7.3, OX+7.3, 0, .7, -7.3, 6.3, C3), bx("string", OX-7.2, OX+7.2, 4.2, 4.5, -7.2, 6.2, C3), bx("cornice", OX-7.4, OX+7.4, 7.7, 8.25, -7.4, 6.4, C2))
-    for f, us in (("f", (-5.6, -3.9, 3.9, 5.6)), ("b", (-5, -2.5, 0, 2.5, 5)), ("l", (-5, -2.5, 0, 2.5)), ("r", (-5, -2.5, 0, 2.5))):
+    for f, us in (("f", (-5.6, -3.9, 3.9, 5.6)), ("b", (-4.6, 0, 4.6)), ("l", (-4.4, -1.2, 2.0)), ("r", (-4.4, -1.2, 2.0))):
         for u in us:
             uu = OX+u if f in "fb" else u-.0
-            arch(h, into, *face(W, f, uu), 1.5, .85, 2.1, rc=ST, b=.2, n=5)
-            arch(h, into, *face(W, f, uu), 5.0, .85, 1.9, rc=ST, pointed=True, b=.2, n=4)
+            arch(h, into, *face(W, f, uu), 1.5, .85, 2.1, rc=ST, b=.2, n=3, bars=False, rim=False, sill=False)
+            arch(h, into, *face(W, f, uu), 5.0, .85, 1.9, rc=ST, pointed=True, b=.2, bars=False, rim=False, sill=False)
     # portal
     G = walls(h, "Stone", "stone", OX-2.8, OX+2.8, 5.6, 7.4, 0, 9.2, C2, t=.6)
     into2 = [(G["g"], C2), (W["g"], C)]
@@ -646,12 +673,12 @@ def mosque():
     Z = -.8
     h.put("Stone", "stone", bx("podium", OX-5.2, OX+5.2, 7.9, 9.3, Z-5.2, Z+5.2, C))
     h.put("Stone_trim", "stone", bx("podium_top", OX-5.4, OX+5.4, 9.2, 9.5, Z-5.4, Z+5.4, C3))
-    drum(h, OX, Z, 9.4, 12.2, 4.6, C2, ST, 14, .7)
-    dome(h, OX, Z, 12.4, 4.5, LD, LD2, ribs=20, k=1.02, fin="crescent", fs=1.0)
+    drum(h, OX, Z, 9.4, 12.2, 4.6, C2, ST, 10, .8)
+    dome(h, OX, Z, 12.4, 4.5, LD, LD2, ribs=12, k=1.02, fin="crescent", fs=1.0)
     for x in (-5.4, 5.4):
         for z in (-5.4, 4.4):
-            drum(h, OX+x, z, 8.15, 9.3, 1.45, C2, ST, 6, .35, t=.35)
-            dome(h, OX+x, z, 9.45, 1.5, LD, LD2, ribs=8, fin="ball")
+            drum(h, OX+x, z, 8.15, 9.3, 1.45, C2, ST, 4, .4, t=.35)
+            dome(h, OX+x, z, 9.45, 1.5, LD, LD2, ribs=6, fin="ball")
     # minaret
     mx, mz = OX+9.0, 2.5
     h.put("Stone", "stone", bx("base", mx-1.6, mx+1.6, 0, 8.4, mz-1.6, mz+1.6, C))
@@ -682,8 +709,7 @@ def temple():
     cols = [(x, z) for x in (-6.25+i*2.5 for i in range(6)) for z in (-10.2, 10.2)]+[(x, z) for x in (-6.25, 6.25) for z in (-10.2+i*(20.4/8) for i in range(1, 8))]
     for x, z in cols:
         h.put("Marble", "marble", grp("column", [lathe("shaft", [0, 0, 0], [[.64, y0], [.62, y0+2.4], [.48, y0+hc-.5]], M2),
-                                                  grp("flute", [cyl("cut", [0, y0+hc/2, .68], .12, hc+1, M, mode="sub")], repeat=rad(12, 0)) if False else
-                                                  grp("flutes", [cyl("cut", [.66*sn(i*36), y0+hc/2, .66*cs(i*36)], .13, hc+1, M, mode="sub") for i in range(10)]),
+                                                  *[cyl("flute", [.64*sn(i*45), y0+hc/2-.2, .64*cs(i*45)], .1, hc-.4, M, mode="sub") for i in range(8)],
                                                   lathe("echinus", [0, 0, 0], [[.47, y0+hc-.55], [.74, y0+hc-.25], [.75, y0+hc-.18]], M2),
                                                   bx("abacus", -.8, .8, y0+hc-.2, y0+hc+.1, -.8, .8, M)], at=P(x, 0, z)))
     e = y0+hc+.08
@@ -700,7 +726,7 @@ def temple():
             h.put("Marble_trim", "marble", grp("triglyph", [bx("t", x-.12, x+.12, e+.93, e+1.78, z-.27, z+.27, M3), *[bx("g", x+s*.06, x+s*.3, e+.9, e+1.65, z+d-.05, z+d+.05, M3, mode="sub") for d in (-.09, .09)]]))
     top = e+2.1
     for z in (-10.75, 10.75):
-        h.put("Marble", "marble", grp("pediment", [quad("tri", [(-6.9, top), (6.9, top), (0, top+2.45)], z-.25, z+.25, M)]))
+        h.put("Marble", "marble", grp("pediment", [tri("tri", 6.9, top, top+2.45, z-.25, z+.25, M)]))
         s = math.copysign(1, z)
         h.put("Marble_trim", "marble", *[slab("raking", (sd*7.45, top-.02), (0, top+2.62), .36, min(z-s*.3, z+s*.65)-.004*sd, max(z-s*.3, z+s*.65)+.004*sd, M2) for sd in (1, -1)],
               bx("acroterion", -.35, .35, top+2.85, top+3.5, z+s*.0-.3, z+s*.0+.3, M3, round=.3), ball("palm", [0, top+3.75, z], [.9, .8, .4], M3))
@@ -737,12 +763,12 @@ def synagogue():
     into = [(W["g"], C)]
     h.put("Stone_trim", "stone", bx("plinth", -7.9, 7.9, 0, .8, -6.8, 6.3, C3), bx("string", -7.8, 7.8, 4.6, 4.9, -6.7, 6.2, C3), bx("cornice", -8.0, 8.0, 8.7, 9.25, -6.9, 6.4, C2))
     for x in (-5.3, 5.3):
-        for dx in (-.85, .85): arch(h, into, x+dx, 6, 0, 1.6, .95, 2.4, rc=ST, b=.22, n=5)
-        for dx in (-1.0, 0, 1.0): arch(h, into, x+dx, 6, 0, 5.4, .7, 2.3+(dx == 0)*.45, rc=ST, b=.16, n=5, bars=False)
-    for f, us in (("l", (-4.2, -.3, 3.6)), ("r", (-4.2, -.3, 3.6)), ("b", (-5.2, -1.9, 1.9, 5.2))):
+        for dx in (-.85, .85): arch(h, into, x+dx, 6, 0, 1.6, .95, 2.4, rc=ST, b=.22, n=3, rim=False)
+        for dx in (-1.0, 0, 1.0): arch(h, into, x+dx, 6, 0, 5.4, .7, 2.3+(dx == 0)*.45, rc=ST, b=.16, n=3, bars=False, rim=False)
+    for f, us in (("l", (-3.6, 2.4)), ("r", (-3.6, 2.4)), ("b", (-4.4, 0, 4.4))):
         for u in us:
-            arch(h, into, *face(W, f, u), 1.6, .95, 2.4, rc=ST, b=.22, n=5)
-            arch(h, into, *face(W, f, u), 5.4, 1.1, 2.7, rc=ST, b=.22, n=6)
+            arch(h, into, *face(W, f, u), 1.6, .95, 2.4, rc=ST, b=.22, n=3, bars=False, rim=False)
+            arch(h, into, *face(W, f, u), 5.4, 1.1, 2.7, rc=ST, b=.22, n=5, rim=False)
     # central bay with gable, three-arched porch and doors
     G = walls(h, "Stone", "stone", -3.3, 3.3, 5.4, 7.0, 0, 10.3, C2, t=.6)
     for x, w, hh in ((-2.15, 1.5, 3.2), (2.15, 1.5, 3.2)):
@@ -752,7 +778,7 @@ def synagogue():
           *[bx("foot", x-.3, x+.3, .75, 1.0, 7.15, 7.75, C2) for x in (-3.0, -1.25, 1.25, 3.0)], bx("hood", -3.45, 3.45, 4.75, 5.1, 6.8, 7.8, C3))
     for k in range(3): h.put("Stone_step", "stone", bx("step", -3.8+k*.3, 3.8-k*.3, 0, .8-.26*k, 6.9, 7.9+k*.5, C3))
     for dx in (-1.3, 0, 1.3): arch(h, [(G["g"], C2)], dx, 7.0, 0, 6.0, .95, 2.7+(dx == 0)*.7, rc=ST, b=.2, n=6, deep=1.0)
-    h.put("Stone", "stone", quad("gable", [(-3.3, 10.2), (3.3, 10.2), (0, 12.1)], 6.2, 7.0, C2))
+    h.put("Stone", "stone", tri("gable", 3.3, 10.2, 12.1, 6.2, 7.0, C2))
     h.put("Stone_trim", "stone", *[slab("raking", (s*3.65, 10.1), (0, 12.2), .32, 6.0, 7.3+.004*s, C3) for s in (1, -1)], bx("base_cornice", -3.55, 3.55, 9.95, 10.3, 5.4, 7.25, C3))
     # star of David and the two tablets
     for a in (0, 180):
@@ -767,14 +793,14 @@ def synagogue():
     Z = -.5
     h.put("Stone", "stone", bx("podium", -4.6, 4.6, 9.2, 10.9, Z-4.6, Z+4.6, C))
     h.put("Stone_trim", "stone", bx("podium_top", -4.8, 4.8, 10.75, 11.05, Z-4.8, Z+4.8, C3))
-    drum(h, 0, Z, 10.95, 13.8, 3.9, C2, ST, 12, .75)
-    dome(h, 0, Z, 14.0, 3.85, LD, LD2, ribs=20, k=1.05, fin="ball", fs=1.0)
+    drum(h, 0, Z, 10.95, 13.8, 3.9, C2, ST, 10, .85)
+    dome(h, 0, Z, 14.0, 3.85, LD, LD2, ribs=12, k=1.05, fin="ball", fs=1.0)
     for x in (-6.3, 6.3):
         for z in (-5.2, 4.7):
             T = walls(h, "Stone", "stone", x-1.3, x+1.3, z-1.3, z+1.3, 9.2, 12.2, C, t=.35)
-            for f in "frbl": arch(h, [(T["g"], C)], *face(T, f, x if f in "fb" else z), 9.8, .9, 1.9, rc=ST, b=.17, n=5, pane=GLASS, bars=False)
+            for f in "frbl": arch(h, [(T["g"], C)], *face(T, f, x if f in "fb" else z), 9.8, .9, 1.9, rc=ST, b=.17, n=3, pane=GLASS, bars=False)
             h.put("Stone_trim", "stone", bx("turret_cap", x-1.5, x+1.5, 12.1, 12.45, z-1.5, z+1.5, C3))
-            dome(h, x, z, 12.4, 1.3, LD, LD2, ribs=8, k=1.1, fin="ball", fs=.5)
+            dome(h, x, z, 12.4, 1.3, LD, LD2, ribs=6, k=1.1, fin="ball", fs=.5)
     return h.done("Synagogue 16 m wide: arched windows, three doors under a gable with a Star of David and the two tablets, ribbed central dome, four turrets")
 
 
@@ -793,7 +819,7 @@ def monastery():
         return W
 
     def win(W, f, u, y, w=.8, hh=1.5):
-        arch(h, [(W["g"], C)], *face(W, f, u), y, w, hh, rc=ST, b=.18, n=3, bars=False, sill=False, pane="#3f4c57", proud=.1, t=.14)
+        arch(h, [(W["g"], C)], *face(W, f, u), y, w, hh, rc=ST, b=.18, n=3, bars=False, rim=False, sill=False, pane="#3f4c57", proud=.1)
 
     B = rng(-14.5, 14.5, -14, -7, 9, 3.2, "x")
     for x in (-12, -8.5, -5, 5, 8.5, 12):
@@ -868,7 +894,7 @@ def hindu_temple_small():
     # shikhara: curving tiers with a projecting spine on every side
     y = 5.92
     for k in range(13):
-        t = k/13; a = 2.35*(1-t**1.7)+1.05*t**1.7
+        t = k/13; a = 2.35*(1-t**1.6)+.82*t**1.6
         hh = .44-.006*k
         cross(y, y+hh*.72, a, S1 if k % 2 else S2, zc)
         sq(y+hh*.68, y+hh+.02, a*.9, S3, zc)
@@ -931,7 +957,7 @@ def army_base_tent():
         g = grp("end", [quad("lower", [pts[0], pts[1], pts[2], pts[6]], z-.055, z+.055, C2), quad("upper", [(-hw-.03, e-.02), (hw+.03, e-.02), (hw*.52, 2.34), (-hw*.52, 2.34)], z-.055, z+.055, C2),
                         quad("peak", [(-hw*.52, 2.32), (hw*.52, 2.32), (0, rg)], z-.055, z+.055, C2)])
         if door_:
-            g["children"].append(quad("doorway", [(-.95, -.2), (.95, -.2), (0, 2.6)], z-.4, z+.4, C2, mode="sub"))
+            g["children"].append(tri("doorway", .95, -.2, 2.6, z-.4, z+.4, C2, mode="sub"))
         else:
             g["children"].append(bx("vent", -.3, .3, 2.45, 2.75, z-.4, z+.4, C2, mode="sub"))
             h.put(T, "canvas", bx("vent_flap", -.42, .42, 2.66, 2.86, z-.14, z-.03, C3), bx("window_flap", -1.0, 1.0, .75, 1.5, z-.11, z-.02, C3, round=.1))
@@ -954,7 +980,7 @@ def army_base_tent():
             h.put("Wood_peg", "lumber", rod("peg", (x, .34, z+d*1.52), (x, 0, z+d*1.74), .065, WD))
     DK = "#2b2c20"
     h.put("Canvas_floor", "canvas", bx("groundsheet", -hw+.05, hw-.05, 0, .06, -hl+.05, hl-.08, DK),
-          quad("lining", [(-hw+.1, 0), (hw-.1, 0), (0, rg-.2)], -hl+.03, -hl+.1, DK))
+          tri("lining", hw-.1, 0, rg-.2, -hl+.03, -hl+.1, DK))
     about, layers, tags = h.done("Army tent 8 m long: olive canvas on poles, open front with tied back flaps, side walls, guy ropes and pegs")
     for l in layers: l["_tag"].pop("hollow", None)
     return about, layers, tags
