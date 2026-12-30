@@ -19,7 +19,7 @@ def cotton_swabs():
     tray = [bx("tray", -.045, .045, 0, .022, -.030, .030, G, round=.25), bx("in", -.0425, .0425, .0025, .05, -.0275, .0275, G, round=.2, mode="sub")]
     sticks, tips = [], []
     for row, (y, n) in enumerate(((.0055, 8), (.0113, 8), (.0171, 8), (.0229, 8), (.0285, 6))):
-        z0 = -(n-1)*.0033
+        z0 = 0
         sticks.append(grp(f"sticks{row}", [rod("stick", [-.033, y, z0], [.033, y, z0], .0012, WOOD)], repeat=lin(1, 1, n, 0, 0, .0066)))
         tips.append(grp(f"tips{row}", [ball("tip", [.0345, y, z0], [.013, .0062, .0062], W, mirror="x")], repeat=lin(1, 1, n, 0, 0, .0066)))
     return "Cotton swabs: open clear tray heaped with wooden swabs, a white tip at both ends", [layer("Clear_plastic", "plastic", tray, rough=.1),
@@ -34,7 +34,7 @@ def deodorant():
     wheel = [bx("tab", -.0095, .0095, .001, .0085, .012, .0205, TE, round=.4)]
     body = [grp("body", [oval("o", .021, .100, .064, .040, W, round=.05), cyl("waist", [.180, .058, 0], .150, .08, W, axis="z", mode="sub", mirror="x")]),
             oval("neck", .018, .024, .058, .034, W)]
-    cap = [grp("cap", [oval("o", .101, .140, .064, .040, CAP), front("dome", [(-.033, .09), (.033, .09), (.031, .122), (.022, .134), (0, .137), (-.022, .134), (-.031, .122)], .03, CAP, soft=.012, mode="intersect")])]
+    cap = [grp("cap", [oval("o", .101, .140, .064, .040, CAP, round=.22), front("dome", [(-.033, .09), (.033, .09), (.031, .122), (.022, .134), (0, .137), (-.022, .134), (-.031, .122)], .03, CAP, soft=.012, mode="intersect")])]
     band = [oval("band", .096, .101, .0655, .0415, TE)]
     zf = .0208
     leaf = [grp("leaf", [cyl("a", [-.009, .062, zf-.001], .018, .0022, TE, axis="z"), cyl("b", [.009, .062, zf-.001], .018, .0022, TE, axis="z", mode="intersect")], at=[0, 0, 0]),
@@ -48,10 +48,10 @@ def sunscreen():
     CR, OR, Y, SUN = "#f4e6c6", "#e8863c", "#f3b23c", "#e8702c"
     prof = [[.025, 0], [.0275, .006], [.0295, .040], [.032, .095], [.0315, .122], [.027, .140], [.019, .148], [.018, .152]]
     def depth(c, e=0): return S("cylinder", "depth", [0, .08, 0], [.09+e, .2, .037+e], c, mode="intersect")
-    body = [grp("body", [lathe("l", [0, 0, 0], prof, CR), depth(CR)])]
+    body = [grp("body", [lathe("l", [0, 0, 0], prof, CR), depth(CR), grp("taper", [poly("p", [(-.014, -.02), (.014, -.02), (.0188, .012), (.0188, .095), (.0125, .165), (-.0125, .165), (-.0188, .095), (-.0188, .012)], -.06, .06, CR, soft=.008)], rotate=[0, -90, 0], mode="intersect")])]
     cap = [grp("cap", [lathe("l", [0, 0, 0], [[.0205, .153], [.0205, .172], [.018, .176]], OR), depth(OR, .001)]), bx("thumb", -.008, .008, .170, .18, .012, .03, OR, round=.5, mode="sub")]
     foot = [grp("band", [lathe("l", [0, 0, 0], [[.0285, .012], [.0300, .030]], OR), depth(OR, .0012)])]
-    z = .0188
+    z = .0187
     sign = [cyl("disc", [0, .086, z-.0012], .0115, .0034, SUN, axis="z", round=.3)]
     for i in range(8):
         a = math.radians(45*i)
@@ -95,14 +95,16 @@ def laundry_detergent():
     W, BL, L = "#eef0f2", "#2f74b8", "#8cc6e0"
     out = [(-.082, 0), (.082, 0), (.092, .040), (.090, .180), (.070, .232), (.030, .250), (-.046, .250), (-.078, .215), (-.092, .120), (-.092, .040)]
     body = [grp("jug", [front("f", out, .052, W, soft=.022), bx("depth", -.12, .12, -.01, .30, -.047, .047, W, round=.55, mode="intersect"),
+                        grp("shoulders", [poly("p", [(-.047, -.02), (.047, -.02), (.047, .185), (.028, .252), (-.028, .252), (-.047, .185)], -.12, .12, W, soft=.022)], rotate=[0, -90, 0], mode="intersect"),
                         grp("hole", [S("cylinder", "h", [0, 0, 0], [.036, .2, .086], W, axis="x" if False else "z")], at=[.045, .177, 0], rotate=[0, 0, 28], mode="sub", blend=.009),
                         bx("panel", -.072, .022, .025, .155, .043, .08, W, round=.3, mode="sub")]),
             cyl("neck", [-.028, .255, 0], .026, .018, W, round=.1)]
     cap = [cyl("cap", [-.028, .279, 0], .029, .034, BL, round=.15), grp("ribs", [cyl("r", [0, 0, 0], .0022, .026, BL, round=.5, repeat=rad(24, .0288))], at=[-.028, .277, 0])]
     label = [bx("card", -.068, .018, .030, .150, .0405, .0448, BL, round=.2)]
     x, y, z = -.025, .088, .0440
-    shirt = [bx("body", x-.019, x+.019, y-.032, y+.022, z, z+.0022, W, round=.15),
-             rod("arm_r", [x+.014, y+.018, z+.0006], [x+.031, y+.002, z+.0006], .0085, W), rod("arm_l", [x-.014, y+.018, z+.0006], [x-.031, y+.002, z+.0006], .0085, W),
+    shirt = [poly("body", [(x-.018, y-.032), (x+.018, y-.032), (x+.018, y+.022), (x-.018, y+.022)], z, z+.0022, W, soft=.003),
+             poly("arm_r", [(x+.012, y+.001), (x+.033, y-.004), (x+.036, y+.008), (x+.015, y+.022), (x+.012, y+.022)], z, z+.0022, W, soft=.002),
+             poly("arm_l", [(x-.033, y-.004), (x-.012, y+.001), (x-.012, y+.022), (x-.015, y+.022), (x-.036, y+.008)], z, z+.0022, W, soft=.002),
              cyl("neck", [x, y+.024, z+.001], .0095, .01, W, axis="z", mode="sub")]
     swoosh = [ball(f"bubble{i}", [bx_, by_, .0446], [s, s, .004], L) for i, (bx_, by_, s) in enumerate(((-.050, .130, .018), (-.030, .140, .011), (.002, .128, .014)))]
     return "Laundry detergent jug: white with a grip hole, ribbed blue cap, blue label with a shirt and bubbles", [layer("Plastic", "plastic", body, hollow=True),
@@ -111,7 +113,7 @@ def laundry_detergent():
 @piece("clothes_hamper")
 def clothes_hamper():
     # wicker hamper 42 cm across the rim, 55 cm high, two loop handles
-    C, D = "#cdbda2", "#b7a386"
+    C, D = "#e6dccb", "#cfc2ab"
     r = lambda y: .160+(.203-.160)*y/.52
     body = [shell("tub", [[.152, 0], [.162, .012], [r(.52), .52]], .014, D)]
     staves = [rod(f"stave{i}", [r(.015)*math.cos(a), .015, r(.015)*math.sin(a)], [r(.515)*math.cos(a), .515, r(.515)*math.sin(a)], .009, C, round_=.5)
@@ -128,7 +130,7 @@ def clothes_hamper():
 def drying_rack():
     # winged clothes airer 1.7 m long, 55 cm deep, 95 cm high
     G, D, F = "#c4c8cc", "#9aa0a6", "#4b4f55"
-    R, H = .0095, .92
+    R, H = .011, .92
     deck = [rod("end", [.50, H, -.28], [.50, H, .28], .012, G, round_=1, mirror="x")]
     deck += [rod(f"rail{i}", [-.50, H, z], [.50, H, z], R, G) for i, z in enumerate((-.28, -.187, -.093, 0, .093, .187, .28))]
     def wing(s):
@@ -156,7 +158,7 @@ def washboard():
             bx("shelf", -.136, .136, .468, .572, -.012, .004, D), bx("ledge", -.136, .136, .450, .472, -.014, .018, W, round=.2),
             bx("low", -.136, .136, .112, .142, -.014, .014, W, round=.2)]
     zinc = [bx("sheet", -.138, .138, .138, .452, -.006, .002, M)]
-    zinc.append(grp("ribs", [cyl("rib", [0, .157, .0025], .0085, .272, M, axis="x", round=.1)], repeat=lin(1, 16, 1, 0, .0185, 0)))
+    zinc.append(grp("ribs", [cyl("rib", [0, .2955, .0025], .0085, .272, M, axis="x", round=.1)], repeat=lin(1, 16, 1, 0, .0185, 0)))
     return "Washboard: wooden frame on two legs, soap ledge and a ribbed zinc rubbing panel", [layer("Wood", "lumber", wood), layer("Zinc", "steel", zinc, rough=.35, metal=.7)], T(aka=["scrubbing board"])
 
 @piece("bleach_bottle")
@@ -189,12 +191,12 @@ def trigger(y, W, C):
 def spray_bottle():
     # 27 cm: white trigger bottle with a ridged grip neck and a swelling belly
     W, H, C, GR, L = "#eef0ec", "#f4f5f2", "#4f9e6e", "#6cb07e", "#dfeeda"
-    prof = [[.040, 0], [.046, .008], [.047, .060], [.045, .095], [.036, .120], [.022, .140], [.018, .160], [.019, .180], [.015, .190], [.015, .196]]
+    prof = [[.044, 0], [.051, .009], [.055, .045], [.051, .085], [.036, .118], [.022, .140], [.018, .160], [.019, .180], [.015, .190], [.015, .196]]
     body = [grp("body", [lathe("l", [0, 0, 0], prof, W), bx("depth", -.06, .06, -.01, .21, -.030, .030, W, round=.7, mode="intersect"),
                          grp("grip", [torus("g", [0, .150, 0], .021, .0035, W)], repeat=lin(1, 3, 1, 0, .011, 0), mode="sub")])]
     head, lever = trigger(.196, H, C)
     z = .030
-    card = [grp("card", [lathe("o", [0, 0, 0], [[rr+.0008, yy] for rr, yy in ((.0468, .030), (.047, .060), (.045, .092))], L), bx("depth", -.031, .031, .02, .1, -.0308, .0308, L, round=.3, mode="intersect")])]
+    card = [grp("card", [lathe("o", [0, 0, 0], [[rr+.0008, yy] for rr, yy in ((.0541, .030), (.0548, .055), (.0508, .088))], L), bx("depth", -.031, .031, .02, .1, -.0308, .0308, L, round=.3, mode="intersect")])]
     leaf = [grp("leaf", [cyl("a", [-.014, 0, 0], .025, .0036, GR, axis="z"), cyl("b", [.014, 0, 0], .025, .0036, GR, axis="z", mode="intersect")], at=[0, .064, z+.0002], rotate=[0, 0, -30]),
             rod("stalk", [-.016, .037, z+.0004], [.002, .067, z+.0014], .0016, GR)]
     return "Spray bottle 28 cm: white bottle with a ridged grip neck, trigger head with a green lever, a leaf label", [layer("Plastic", "plastic", body, hollow=True),
@@ -236,7 +238,7 @@ def scrub_brush():
     # 16 x 6.5 cm back, 3 cm bristles, a high open handle rising at the left end
     W, B, BR = "#eef0ec", "#5fb0ac", "#cfd6d6"
     block = [grp("back", [S("cylinder", "oval", [0, .040, 0], [.190, .022, .068], W, round=.3), bx("len", -.078, .086, .02, .06, -.04, .04, W, round=.5, mode="intersect")])]
-    tufts = [grp("tufts", [grp("t", [lathe("t", [0, 0, 0], [[.0055, 0], [.0038, .031]], BR)], at=[-.0665, .001, -.0225])], repeat=lin(10, 1, 4, .0148, 0, .015))]
+    tufts = [grp("tufts", [grp("t", [lathe("t", [0, 0, 0], [[.0068, 0], [.0046, .031]], BR)], at=[.004, .001, 0])], repeat=lin(11, 1, 4, .0142, 0, .0152))]
     handle = [spl("arch", [[-.058, .046, 0, .012], [-.050, .086, 0, .0105], [-.008, .096, 0, .0095], [.055, .093, 0, .0105]], B, blend=.008),
               bx("end", .044, .080, .086, .101, -.015, .015, B, round=.8, blend=.008), cyl("hole", [.066, .093, 0], .0062, .05, B, mode="sub"),
               ball("root", [-.056, .049, 0], [.044, .016, .032], B, blend=.012)]
@@ -248,13 +250,13 @@ def broom_and_dustpan():
     # broom 1.2 m standing on its bristles, handle leaning right; dustpan 30 cm on the floor beside it
     G, D, BR, PAN = "#b9bfc4", "#6f767d", "#8b9299", "#8fa9b8"
     bx0 = -.17
-    bristles = [grp("tufts", [grp("t", [lathe("t", [0, 0, 0], [[.0135, 0], [.009, .13]], BR)], at=[bx0-.143, .001, -.028])], repeat=lin(12, 1, 3, .026, 0, .028))]
+    bristles = [grp("tufts", [grp("t", [lathe("t", [0, 0, 0], [[.0145, 0], [.0105, .13]], BR)], at=[bx0, .001, 0])], repeat=lin(13, 1, 3, .0238, 0, .026))]
     head = [bx("clamp", bx0-.165, bx0+.165, .120, .162, -.045, .045, D, round=.35),
             grp("neck", [poly("p", [(-.11, .155), (.11, .155), (.025, .235), (-.025, .235)], -.025, .025, D, soft=.012)], at=[bx0, 0, 0])]
     a, b = (bx0, .215, 0), (bx0+.33, 1.22, 0)
     stick = [rod("stick", a, b, .0135, G, round_=1), rod("socket", a, (bx0+.033, .316, 0), .020, D, round_=.3),
              rod("grip", (bx0+.29, 1.098, 0), b, .019, D, round_=.8), torus("loop", [b[0]+.008, b[1]+.024, 0], .018, .0065, D, axis="z")]
-    x0, x1 = -.01, .29
+    x0, x1 = -.018, .29
     pan = [bx("floor", x0, x1, 0, .010, -.11, .14, PAN, round=.2),
            bx("lip", x0, x1, 0, .006, .13, .165, PAN, round=.3),
            grp("wall_l", [poly("p", [(-.12, 0), (.12, 0), (-.06, .085), (-.12, .085)], -.007, .007, PAN, soft=.004)], at=[x0+.007, .002, 0], rotate=[0, -90, 0]),
@@ -271,27 +273,24 @@ def broom_and_dustpan():
 def mop_and_bucket():
     # bucket 32 cm across, 30 cm high with wringer; string mop 1.25 m leaning on its rim
     BK, DK, M, C, C2 = "#8fb0c4", "#5d7d92", "#b9bfc4", "#e9e4d6", "#d6cfbd"
-    X = .17
+    X = .075
     tub = [shell("tub", [[.118, 0], [.128, .010], [.158, .290]], .010, BK, at=(X, 0, 0)), torus("rim", [X, .290, 0], .157, .0095, BK), torus("band", [X, .235, 0], .150, .0065, BK)]
     wr = [grp("wringer", [lathe("cone", [0, 0, 0], [[.075, .215], [.149, .298]], DK), lathe("in", [0, 0, 0], [[.062, .214], [.140, .300], [.150, .312]], DK, mode="sub"),
                           bx("half", .005, .2, .1, .4, -.2, .2, DK, mode="intersect"),
                           grp("slots", [bx("s", -.2, .2, .235, .280, -.008, .008, DK)], mode="sub", repeat=lin(1, 1, 5, 0, 0, .036))], at=[X, 0, 0])]
     bail = [bent("bail", [(X, .262, .158), (X+.03, .215, .185), (X+.135, .175, .135), (X+.175, .165, 0), (X+.135, .175, -.135), (X+.03, .215, -.185), (X, .262, -.158)], .0075, M, f=.05),
             cyl("lug", [X, .262, .154], .014, .02, M, axis="z", mirror="z")]
-    hx = -.25
+    hx = -.22
     strands = []
     for i in range(22):
-        a = 2*math.pi*i/22; l = .135 if i % 2 else .112; ux, uz = math.cos(a), math.sin(a)
-        strands.append(spl(f"s{i}", [[hx+.015*ux, .105, .015*uz, .014], [hx+.060*ux, .070, .060*uz, .013], [hx+.085*ux, .016, .085*uz, .012], [hx+l*ux, .012, l*uz, .011]], C if i % 2 else C2))
-    knot_ = [ball("core", [hx, .06, 0], [.13, .10, .13], C2, blend=.02)]
-    a = (hx, .11, 0); b = (.130, 1.24, -.0)
-    t = (.290-a[1])/(b[1]-a[1]); xr = a[0]+(b[0]-a[0])*t
+        a = 2*math.pi*i/22; l = .175 if i % 2 else .148; ux, uz = math.cos(a), math.sin(a)
+        strands.append(spl(f"s{i}", [[hx+.015*ux, .105, .015*uz, .014], [hx+.070*ux, .072, .070*uz, .014], [hx+.110*ux, .018, .110*uz, .013], [hx+l*ux, .013, l*uz, .012]], C if i % 2 else C2))
+    knot_ = [ball("core", [hx, .06, 0], [.15, .11, .15], C2, blend=.02)]
+    a = (hx, .11, 0); b = (.150, 1.24, 0)
     hold = [cyl("ferrule", [hx, .120, 0], .030, .045, DK, round=.3), rod("socket", a, (a[0]+(b[0]-a[0])*.09, a[1]+(b[1]-a[1])*.09, 0), .020, DK, round_=.4)]
     stick = [rod("stick", a, b, .013, M, round_=1)]
     grip = [rod("grip", (a[0]+(b[0]-a[0])*.86, a[1]+(b[1]-a[1])*.86, 0), b, .019, DK, round_=.8)]
-    # the stick passes the rim: a clip on the wringer side joins them
-    clip = [rod("clip", (xr, .290, 0), (X-.152, .290, 0), .012, DK, round_=1)]
-    return "Mop and bucket: tapered bucket with wringer and bail, a string mop leaning against it", [layer("Plastic", "plastic", tub), layer("Plastic_wringer", "plastic", wr+clip),
+    return "Mop and bucket: tapered bucket with wringer and bail, a string mop leaning against it", [layer("Plastic", "plastic", tub), layer("Plastic_wringer", "plastic", wr),
         layer("Steel_bail", "steel", bail), layer("Cotton", "cotton", strands+knot_), layer("Steel", "steel", stick, finish="painted"), layer("Plastic_grip", "plastic", hold+grip)], T(FLOOR, aka=["mop", "mop bucket"])
 
 
