@@ -173,6 +173,7 @@ def teacup(h, x, y, z, s, c, rim, saucer=True):
 # ---------------- shops ----------------
 
 def plinth_(h, w, d, c, hh=.55, layer="Brick_base", mat="brick", **k):
+    """Base course a little proud of the walls, from the ground up to hh; put it in the cut list of doors."""
     return body(h, layer, mat, w+.16, d+.16, 0, hh, c, **k)
 
 
@@ -325,7 +326,7 @@ def sushi_restaurant():
         h.put("Rice", "rice", turned("rice", [box("rice", [0, .48, 0], [2.6, .95, 1.35], WH, round=.9)], x, 4.53, z, ry))
         h.put("Fish", "fish", turned("salmon", [spl("s", [[-1.55, .72, 0, .26], [-.7, 1.08, 0, .34], [.7, 1.08, 0, .34], [1.55, .72, 0, .26]], "#ee7b45", blend=.1),
                                                  box("flesh", [0, .98, 0], [2.7, .45, 1.3], "#ee7b45", round=.9)], x, 4.53, z, ry))
-        h.put("Fish_stripe", "fish", turned("stripes", [rod("s", (a-.2, 1.415, -.4), (a+.2, 1.415, .4), .06, "#f8c9a8", round_=1) for a in (-.85, -.4, .65, 1.05)], x, 4.53, z, ry))
+        h.put("Fish_stripe", "fish", turned("stripes", [rod("s", (a-.2, 1.34, -.4), (a+.2, 1.34, .4), .065, "#f8c9a8", round_=1) for a in (-.85, -.4, .65, 1.05)], x, 4.53, z, ry))
         h.put("Herb", "herb", turned("nori", [grp("band", [box("o", [.1, .8, 0], [.6, 1.45, 1.48], "#263f2e", round=.3), box("i", [.1, .6, 0], [1, 1.25, 1.2], "#263f2e", mode="sub")])], x, 4.53, z, ry))
     big = enlarged(h, 1.22, (0, 4.53, 0)); big.__enter__()
     nigiri(-1.7, -.9, 18)
@@ -341,7 +342,7 @@ def sushi_restaurant():
 @piece("bar")
 def bar():
     # old west saloon 10 x 8 m: two storeys, porch and gallery, false front 7.6 m, hat to 9.6 m
-    W1, W2, W3, DK, ROOF = "#a9713f", "#8b5a31", "#bd8a52", "#5c3b24", "#97673c"
+    W1, W2, W3, DK, ROOF = "#c08a52", "#9e6c3d", "#d3a268", "#6b472c", "#ab7a4a"
     h = H(); w, d = 10.0, 7.6
     W = body(h, "Wood", "lumber", w, d, .5, 6.3, W1); B_ = body(h, "Wood_base", "lumber", w+.14, d+.14, 0, .55, DK); Ws = (W, B_); F = faces(w, d)
     for f, L in (("f", w), ("b", w), ("l", d), ("r", d)):
@@ -383,12 +384,14 @@ def bar():
     h.put("Iron", "iron", on("shoe", F["f"], [grp("shoe", [plate("o", 0, 5.0, .2, .55, "#4a4a4c", .14), plate("i", 0, 5.0, .2, .32, "#4a4a4c", .5) | {"mode": "sub"}, bx("gap", -.25, .25, 4.3, 4.85, 0, .5, "#4a4a4c", mode="sub")])]))
     # the hat on the roof
     def tip(n, kids): return grp(n, kids, at=[0, 7.93, 2.3], rotate=[9, 0, 6])
+    big = enlarged(h, 1.2, (0, 7.93, 2.3)); big.__enter__()
     h.put("Wood", "lumber", bx("stand", -.6, .6, 6.4, 8.0, 1.7, 2.9, W2))
     h.put("Leather", "leather", tip("hat", [lathe("brim", [0, 0, 0], [[1.6, 0], [2.15, .14], [2.3, .42], [2.18, .46], [1.6, .47]], "#8a5a33"),
                                            grp("top", [lathe("crown", [0, 0, 0], [[1.2, .05], [1.12, .7], [1.0, 1.35], [.7, 1.65], [.1, 1.72]], "#8a5a33"),
                                                        spl("dent", [[0, 1.9, -1.2, .28], [0, 1.72, 0, .36], [0, 1.9, 1.2, .28]], "#7a4e2c") | {"mode": "sub", "blend": .25}]),
                                            lathe("inner", [0, 0, 0], [[1.6, 0], [1.62, .3]], "#8a5a33")]))
     h.put("Leather_band", "leather", tip("band", [ring("band", .28, .56, 1.21, 1.0, "#4a2f1e"), plate("buckle", 0, .42, 1.2, .14, "#4a2f1e", .12)]))
+    big.__exit__(None, None, None)
     return h.done("Old west saloon 11 m: two storeys of boards, false front, porch with posts and rails, batwing doors, a great cowboy hat on the roof")
 
 
@@ -515,9 +518,9 @@ def music_store():
     # acoustic guitar leaning to the right
     big = enlarged(h, 1.18, (-.8, 4.1, .2)); big.__enter__()
     def g(n, kids): return grp(n, kids, at=[-1.5, 5.85, .2], rotate=[0, 0, -52])
-    h.put("Wood_guitar", "lumber", g("body", [grp("b", [plate("lower", 0, 0, 0, 1.65, WOOD, .7), plate("upper", 0, 1.9, 0, 1.2, WOOD, .7), plate("waist", 0, 1.15, 0, .95, WOOD, .7),
+    h.put("Wood_guitar", "lumber", g("body", [grp("b", [plate("lower", 0, 0, 0, 1.65, WOOD, .7), plate("upper", 0, 1.9, 0, 1.2, WOOD, .7) | {"blend": .2}, plate("waist", 0, 1.15, 0, 1.05, WOOD, .7) | {"blend": .2},
                                                      plate("hole", 0, 1.1, .5, .5, WOOD, .6) | {"mode": "sub"},
-        *[plate("pinch", a*1.55, 1.3, 0, .72, WOOD, 1.2) | {"mode": "sub", "blend": .12} for a in (-1, 1)]])]))
+        *[plate("pinch", a*1.68, 1.3, 0, .66, WOOD, 1.2) | {"mode": "sub", "blend": .3} for a in (-1, 1)]])]))
     h.put("Wood_neck", "lumber", g("neck", [bx("neck", -.2, .2, 2.7, 5.6, 0, .42, NECK), bx("head", -.34, .34, 5.5, 6.6, 0, .34, NECK, round=.3), bx("board", -.17, .17, 1.65, 2.9, .3, .46, NECK),
                                             plate("rose", 0, 1.1, .22, .52, "#3b2417", .14), bx("bridge", -.6, .6, -.62, -.34, .3, .5, NECK, round=.3)]))
     h.put("Steel_string", "steel", g("strings", [rod("s", (x, -.48, .52), (x*.75, 5.9, .48), .03, "#e8e6df") for x in (-.12, 0, .12)] +
@@ -548,7 +551,7 @@ def video_game_store():
         h.put("Plastic"+tag, "plastic", g("pad", [grp("shell", [box("mid", [0, .08*s, 0], P(1.9*s, .95*s, .5*s), WH if not tag else LB, round=.8),
             *[ball("grip", P(a*.95*s, -.05*s, 0), P(1.05*s, 1.15*s, .56*s), WH if not tag else LB) | {"blend": .25*s} for a in (-1, 1)],
             *[spl("horn", [P(a*.95*s, -.1*s, 0)+[.42*s], P(a*1.25*s, -.75*s, 0)+[.27*s]], WH if not tag else LB, blend=.2*s) for a in (-1, 1)]])]))
-        h.put("Plastic_keys"+tag, "plastic", g("keys", [box("dpad_h", P(-.85*s, .15*s, .28*s), P(.55*s, .18*s, .14*s), PU2, round=.2), box("dpad_v", P(-.85*s, .15*s, .281*s), P(.18*s, .55*s, .14*s), PU2, round=.2),
+        h.put("Plastic_keys"+tag, "plastic", g("keys", [box("dpad_h", P(-.85*s, .15*s, .32*s), P(.6*s, .2*s, .14*s), "#3d3b4a", round=.2), box("dpad_v", P(-.85*s, .15*s, .321*s), P(.2*s, .6*s, .14*s), "#3d3b4a", round=.2),
             *[cyl("stick", P(a*.32*s, -.18*s, .3*s), .17*s, .2*s, "#3d3b4a", axis="z", round=.3) for a in (-1, 1)]]))
         h.put("Enamel_buttons"+tag, "enamel", g("btns", [cyl("b", P((.9+a)*s, (.15+b)*s, .28*s), .12*s, .14*s, c, axis="z", round=.3) for a, b, c in ((0, .26, "#e4b93f"), (.26, 0, "#d5504a"), (0, -.26, "#4f9fd8"), (-.26, 0, "#63b063"))]))
     pad("sign", 0, 3.85, 4.95, .52, "_sign")
