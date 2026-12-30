@@ -238,43 +238,56 @@ def shell_():
 
 @piece("skull")
 def skull():
-    # adult human skull with jaw: 14.6 wide, 21.5 high, 19 cm deep
-    C, J, D, T = "#e6dabc", "#ded0ae", "#66533d", "#f1e9d2"
-    head = [ball("vault", [0, .142, -.022], [.136, .146, .170], C),
-            ball("parietal", [0, .146, -.040], [.147, .128, .128], C, blend=.02),
-            ball("forehead", [0, .153, .018], [.120, .118, .118], C, blend=.035),
-            ball("face", [0, .091, .048], [.082, .082, .068], C, blend=.014),
-            ball("brow", [.028, .137, .064], [.056, .020, .032], C, blend=.012, mirror="x"),
-            ball("glabella", [0, .134, .066], [.030, .022, .030], C, blend=.012),
-            ball("cheek", [.044, .095, .051], [.036, .029, .040], C, blend=.012, mirror="x"),
-            ball("orbit_side", [.050, .116, .058], [.020, .050, .028], C, blend=.012, mirror="x"),
-            lathe("maxilla", [0, 0, 0], [[.031, .056], [.033, .066], [.030, .080], [.022, .092]], C, blend=.012),
-            ]
-    head[-1]["at"] = [0, 0, .044]
-    for s, sx in (("r", 1), ("l", -1)):
-        head.append(box(f"orbit_{s}", [sx*.0285, .1145, .082], [.041, .034, .070], D, round=.75, rotate=[0, sx*10, -sx*11], mode="sub", blend=.005))
-        head.append(ball(f"temple_{s}", [sx*.078, .112, .008], [.060, .074, .078], J, mode="sub", blend=.014))
-        head.append(ball(f"fossa_{s}", [sx*.040, .070, .072], [.022, .020, .022], J, mode="sub", blend=.008))
-    head += [ball("nose_low", [0, .0815, .082], [.027, .020, .044], D, mode="sub", blend=.002),
-             ball("nose_high", [0, .0925, .084], [.014, .028, .040], D, mode="sub", blend=.004),
-             bx("septum", -.0014, .0014, .070, .100, .052, .068, J)]
-    for s, sx in (("r", 1), ("l", -1)):
-        head.append(spl(f"arch_{s}", [[sx*.053, .095, .052, .0085], [sx*.0645, .094, .024, .0052], [sx*.0645, .096, -.004, .0052], [sx*.058, .100, -.026, .007]], C, blend=.005))
-    jaw = []
-    for s, sx in (("r", 1), ("l", -1)):
-        jaw.append(spl(f"body_{s}", [[sx*.049, .033, .000, .0095], [sx*.041, .018, .030, .0105], [sx*.024, .014, .063, .011], [0, .0135, .072, .0115]], C, blend=.008))
-        jaw.append(box(f"ramus_{s}", [sx*.0515, .057, -.001], [.010, .060, .031], C, round=.35, rotate=[7, 0, sx*-4], blend=.01))
-        jaw.append(box(f"coronoid_{s}", [sx*.0525, .086, .011], [.008, .030, .014], C, round=.6, rotate=[14, 0, 0], blend=.007))
-        jaw.append(ball(f"condyle_{s}", [sx*.0545, .090, -.012], [.016, .013, .013], C, blend=.007))
-    jaw += [ball("chin", [0, .013, .072], [.038, .026, .018], C, blend=.009),
-            grp("gum", [cyl("o", [0, .0265, .044], .0315, .019, C, round=.2), cyl("i", [0, .03, .044], .022, .06, J, mode="sub"), bx("front", -.06, .06, 0, .06, .040, .1, C, mode="intersect")], blend=.006)]
-    dark = [rod(f"mastoid_{n}", [sx*.052, .097, -.028], [sx*.050, .070, -.022], .010, C, cone=.6, round_=.8, blend=.008) for n, sx in (("r", 1), ("l", -1))]
+    # adult human skull with jaw, after the front and side plates of Gray's Anatomy (188, 190): 14.2 wide, 20 high, 18.5 cm deep
+    C, J, D, T = "#e8dcc0", "#d9caa8", "#5d4a36", "#f3ecd8"
+    X = dict(mirror="x")
+    def pair(n, pts, c=C, bl=.006): return [spl(f"{n}_{s}", [[k*p[0], *p[1:]] for p in pts], c, blend=bl) for s, k in (("r", 1), ("l", -1))]
+    head = [ball("vault", [0, .1325, -.010], [.137, .141, .150], C), ball("parietal", [0, .1345, -.036], [.142, .122, .116], C, blend=.035), ball("occiput", [0, .100, -.057], [.108, .086, .080], C, blend=.022),
+            ball("forehead", [0, .152, .020], [.112, .092, .096], C, blend=.035), ball("frontal", [0, .132, .028], [.102, .052, .084], C, blend=.02),
+            ball("face", [0, .088, .040], [.080, .080, .058], C, blend=.010),
+            S("cylinder", "maxilla", [0, .0615, .047], [.0665, .034, .0835], C, round=.35, blend=.009)]
+    # frame of the socket: brow, outer rim, cheekbone, lower rim, side of the nose
+    head += pair("brow", [[.004, .133, .0665, .0070], [.028, .1365, .0620, .0058], [.0485, .127, .049, .0058], [.0540, .108, .043, .0060]], bl=.010)
+    head += pair("cheek", [[.0540, .109, .043, .0060], [.0540, .0925, .043, .0100], [.0440, .0800, .054, .0098], [.0290, .0740, .064, .0085]], bl=.007)
+    head += pair("rim", [[.045, .090, .054, .0065], [.028, .0880, .0655, .0060], [.0160, .0960, .0710, .0062], [.0105, .1200, .0670, .0062]], bl=.006)
+    head += [spl("nasal", [[0, .1265, .0670, .0075], [0, .1170, .0735, .0062], [0, .1080, .0785, .0050]], C, blend=.007)]
+    for s, k in (("r", 1), ("l", -1)):
+        head += [box(f"orbit_{s}", [k*.0315, .1090, .058], [.0355, .0315, .066], D, round=.72, rotate=[0, k*17, -k*9], mode="sub", blend=.004),
+                 ball(f"temple_{s}", [k*.0745, .116, .021], [.050, .072, .054], C, mode="sub", blend=.013),
+                 ball(f"canine_fossa_{s}", [k*.0265, .0665, .090], [.017, .020, .020], C, mode="sub", blend=.008)]
+    head += [ball("nose_low", [0, .0725, .088], [.0245, .025, .052], D, mode="sub", blend=.002), ball("nose_high", [0, .0820, .088], [.0190, .036, .052], D, mode="sub", blend=.012),
+             bx("septum", -.0011, .0011, .060, .100, .050, .074, J), ball("spine", [0, .0615, .0860], [.005, .005, .009], C, blend=.004)]
+    # cheek arch from the cheekbone back to the ear, clear of the temple; mastoid behind the ear hole
+    head += pair("arch", [[.0545, .0885, .040, .0090], [.0590, .0868, .026, .0062], [.0605, .0858, .008, .0046], [.0560, .0848, -.012, .0062]], bl=.009)
+    head += [ball("arch_root", [.0530, .0815, -.012], [.022, .018, .032], C, blend=.008, **X)]
+    head += pair("mastoid", [[.0530, .080, -.032, .0145], [.0530, .061, -.028, .0115], [.0490, .046, -.022, .0062]], bl=.010)
+    for s, k in (("r", 1), ("l", -1)): head.append(cyl(f"ear_{s}", [k*.0640, .0695, -.0150], .0042, .022, D, axis="x", mode="sub", blend=.002))
+    # jaw: deep body under the teeth, broad upright branch with its two horns
+    jaw = [spl("chin_edge", [[-.018, .0090, .0780, .0088], [0, .0090, .0825, .0090], [.018, .0090, .0780, .0088]], C)]
+    jaw += pair("edge", [[.018, .0090, .0780, .0088], [.0345, .0130, .052, .0072], [.0470, .0215, .018, .0070]], bl=.009)
+    jaw += pair("alveolar", [[0, .0178, .0790, .0070], [.019, .0178, .0715, .0070], [.0290, .0185, .0520, .0072], [.0370, .0230, .0280, .0072]], bl=.011)
+    jaw += [ball("chin", [0, .0085, .0875], [.030, .016, .013], C, blend=.008)]
+    for s, k in (("r", 1), ("l", -1)):
+        jaw += [box(f"branch_{s}", [k*.0490, .0430, .0145], [.0100, .053, .0320], C, round=.45, rotate=[-13, 0, k*-2], blend=.008)]
+    jaw += pair("condyle", [[.0500, .055, .002, .0070], [.0510, .068, -.002, .0052], [.0515, .0755, -.003, .0068]], bl=.005)
+    jaw += pair("coronoid", [[.0490, .055, .0235, .0070], [.0490, .068, .0235, .0050], [.0490, .0790, .0205, .0032]], bl=.005)
+    # teeth on a half ellipse, each as wide as the real one
     teeth = []
-    for i in range(-5, 6):
-        a = i*13.2; w = .0074 if abs(i) > 1 else .0080; h = .0125 if abs(i) < 3 else .0105
-        for n, r, y0, y1 in (("u", .0322, .0468, .0468+h+.001), ("l", .0312, .0456-h, .0456)):
-            teeth.append(box(f"{n}{i+5}", [r*sn(a), (y0+y1)/2, .044+r*cs(a)], [w*.94, y1-y0, .0072], T, round=.55, rotate=[0, round(a, 2), 0]))
-    return "Human skull: braincase, brow, sockets, cheek arches, nose hole, hinged jaw with teeth", [layer("Bone", "bone", head+jaw+dark+teeth, rough=.6)], {"mount": "surface", "setting": ["tomb"], "sockets": {"head": {"takes": "head", "at": [0, .14, 0], "size": .146}}}
+    for row, a, b, y0, y1 in (("u", .0308, .0390, .0335, .0475), ("l", .0290, .0368, .0215, .0333)):
+        widths = [.0084, .0066, .0076, .0069, .0067, .0098, .0092] if row == "u" else [.0056, .0060, .0070, .0070, .0071, .0106, .0100]
+        t, i = 0., 0
+        for w in widths:
+            step = lambda t_: w/2/math.hypot(a*cs(t_), b*sn(t_))*180/math.pi
+            t += step(t); yaw = math.degrees(math.atan2(sn(t)/a, cs(t)/b)); tall = (y1-y0)*(1 if i < 3 else .86); deep = .0062 if i < 3 else .0092
+            ym = (y0+tall/2) if row == "u" else (y1-tall/2)
+            for k in (1, -1): teeth.append(box(f"{row}{i}{'r' if k > 0 else 'l'}", [k*a*sn(t), ym, .0460+b*cs(t)], [w*.95, tall, deep], T, round=.5, rotate=[0, round(k*yaw, 2), 0]))
+            t += step(t); i += 1
+    return "Human skull after Gray's plates: braincase, brow, framed sockets, nasal bones, cheekbones with free arches, mastoids and ear holes, deep jaw with two horns, 28 teeth", [
+        layer("Bone", "bone", [*head, grp("jaw", jaw, blend=.002)], rough=.6), layer("Bone_teeth", "bone", teeth, rough=.35)], {"mount": "surface", "setting": ["tomb"], "sockets": {"head": {"takes": "head", "at": [0, .146, -.012], "size": .142}}}
+
+
+
+
 
 
 @piece("cage")

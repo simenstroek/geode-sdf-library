@@ -8,10 +8,10 @@
       return "Stool 45 cm high: turned seat, four splayed legs", [layer("Wood", "lumber", [seat, leg])]
   run(__file__)
 
-  python tools/designs/gr_01a.py [id ...]     writes candidates/c01.json, builds (3 side by side), prints points, size and problems,
-                                              and joins picture | iso | front | back of each in _scratch/gr_01a/look.png (look_2.png ... per 6 things)
+  python tools/designs/gr_01a.py [id ...]     writes candidates/c01.json, builds (2 side by side), prints points, size and problems,
+                                              and joins picture | iso | front | side | back of each in _scratch/gr_01a/look.png (look_2.png ... per 6 things)
 A piece returns (about, layers) or (about, layers, tags); tags adds to or overrules what is filled in: is, aka, mount ("ground"), setting, parts, sockets, cut, contents, depicts, style."""
-import json, math, pathlib, sys
+import json, math, os, pathlib, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools/designs")]
@@ -46,15 +46,15 @@ def torus(n, at, R, t, c, axis="y", **k):
     g = grp(n, [lathe("out", [0, 0, 0], prof, c), cyl("in", [0, 0, 0], R-t*.98, 4*t, c, mode="sub", round=0)], at=P(*at), **k)
     if axis != "y": g["rotate"] = [0, 0, -90] if axis == "x" else [90, 0, 0]
     return g
-def poly(n, pts, z0, z1, c, **k):
-    """Convex plate or wedge: corner points (x, y) counter-clockwise, from z0 to z1. Turn it with rotate=[...]."""
+def poly(n, pts, z0, z1, c, soft=0, **k):
+    """Convex plate or wedge: corner points (x, y) counter-clockwise, from z0 to z1. Turn it with rotate=[...]. soft: how far its corners are rounded."""
     B = 8*max(max(abs(q) for p in pts for q in p), 1e-3); xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     kids = [bx("stock", min(xs), max(xs), min(ys), max(ys), z0, z1, c)]
     for i, (a, b) in enumerate(zip(pts, pts[1:]+pts[:1])):
         du, dv = b[0]-a[0], b[1]-a[1]; l = math.hypot(du, dv)
         if min(abs(du), abs(dv)) < 1e-9: continue
         nu, nv = -dv/l, du/l
-        kids.append(box(f"edge{i}", P((a[0]+b[0])/2+nu*B/2, (a[1]+b[1])/2+nv*B/2, (z0+z1)/2), P(B, B, B), c, rotate=[0, 0, round(math.degrees(math.atan2(nv, nu)), 4)], mode="intersect"))
+        kids.append(box(f"edge{i}", P((a[0]+b[0])/2+nu*B/2, (a[1]+b[1])/2+nv*B/2, (z0+z1)/2), P(B, B, B), c, rotate=[0, 0, round(math.degrees(math.atan2(nv, nu)), 4)], mode="intersect", blend=soft))
     return grp(n, kids, **k)
 def shell(n, profile, wall, c, at=(0, 0, 0), floor=None, inside=None, **k):
     """Open round vessel: outside profile [[radius, height], ...] from the foot up, hollowed to an even wall."""
@@ -78,6 +78,7 @@ def part(layers, joint="loose", pivot=None, axis=None, on=None):
     if on: d["on"] = on
     return d
 
+LIMIT = 90   # seconds for one build, check or picture
 DIRS = {}
 def folder(i):
     if not DIRS: DIRS.update({q.parent.name: q.parent for p in ("everyday", "food", "vehicles") for q in (ROOT / p).glob("*/*/*/type.json")})
@@ -99,34 +100,56 @@ def write(i, cand="c01"):
     (d / "candidates" / f"{cand}.json").write_text(json.dumps(clean({"about": about, "tags": tags, "layers": [{k: v for k, v in l.items() if k != "_tag"} for l in layers]}), indent=1, default=float), encoding="utf-8")
     return d
 def look(out, items, cand="c01", S=300, cols=2):
-    """Per thing: its picture, then the render from iso, front and back."""
+    """Per thing: its picture, then the render from iso, front, side and back."""
     from PIL import Image, ImageDraw
-    sheet = Image.new("RGB", (cols*(4*S+10), (len(items)+cols-1)//cols*(S+18)), (10, 12, 16)); dr = ImageDraw.Draw(sheet)
+    sheet = Image.new("RGB", (cols*(5*S+10), (len(items)+cols-1)//cols*(S+18)), (10, 12, 16)); dr = ImageDraw.Draw(sheet)
     for k, d in enumerate(items):
-        t = json.loads((d / "type.json").read_text(encoding="utf-8")); st = json.loads((d / "status.json").read_text(encoding="utf-8")).get(cand, {}); x, y = k % cols*(4*S+10), k//cols*(S+18)
+        t = json.loads((d / "type.json").read_text(encoding="utf-8")); st = json.loads((d / "status.json").read_text(encoding="utf-8")).get(cand, {}); x, y = k % cols*(5*S+10), k//cols*(S+18)
         dr.text((x+4, y+3), f"{t['id']}   {' x '.join(f'{q:.3g}' for q in st.get('dims') or [])} m   {st.get('points', '')} points   {'' if st.get('ok') and not st.get('tags') else 'FAILS'}", fill=(255, 255, 255))
         ref = ROOT / "_scratch/refs" / t["culture"] / f"{t['id']}.jpg"; im = d / "img" / f"{cand}_color.png"
         if ref.exists(): sheet.paste(Image.open(ref).resize((S, S)), (x, y+18))
         if im.exists():
             im = Image.open(im).convert("RGB"); w = im.width//4
-            for j, p in enumerate((0, 1, 3)): sheet.paste(im.crop((p*w, 0, (p+1)*w, im.height)).resize((S, S), Image.LANCZOS), (x+(j+1)*S, y+18))
+            for j, p in enumerate((0, 1, 2, 3)): sheet.paste(im.crop((p*w, 0, (p+1)*w, im.height)).resize((S, S), Image.LANCZOS), (x+(j+1)*S, y+18))
     out.parent.mkdir(parents=True, exist_ok=True); sheet.save(out); return out
+def gentle():
+    """Below normal priority for this process and the Geodes it starts: people use this computer."""
+    if sys.platform == "win32":
+        import ctypes; k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x4000)
+        n = os.cpu_count() or 1
+        if n >= 8: k.SetProcessAffinityMask(ctypes.c_void_p(k.GetCurrentProcess()), ctypes.c_size_t(((1 << n)-1) ^ ((1 << n//2)-1)))   # the upper half of the processors
+class Slot:
+    """One of three places for a build, shared by all builders on this computer."""
+    def __enter__(s):
+        import msvcrt, time, random
+        while True:
+            for i in range(3):
+                s.f = open(ROOT / f"_scratch/slot_{i}", "a+")
+                try: s.f.seek(0); msvcrt.locking(s.f.fileno(), msvcrt.LK_NBLCK, 1); return s
+                except OSError: s.f.close()
+            time.sleep(.3+random.random()*.4)
+    def __exit__(s, *a):
+        import msvcrt; s.f.seek(0); msvcrt.locking(s.f.fileno(), msvcrt.LK_UNLCK, 1); s.f.close()
 def run(script, cand="c01"):
-    import lib, io, contextlib
+    import lib, render, io, contextlib
+    gentle(); real = subprocess.run
+    subprocess.run = lambda *a, **k: real(*a, **{"timeout": LIMIT, **k})   # lib.py and render.py start Geode through this
     ids = [a for a in sys.argv[1:]] or list(OUT); bad = [i for i in ids if i not in OUT]
     if bad: sys.exit(f"no such piece here: {bad}")
     def one(i):
         try: d = write(i, cand)
         except Exception as e:
             import traceback; return i, None, "SCRIPT: " + "".join(traceback.format_exception_only(e)).strip() + f" (line {traceback.extract_tb(e.__traceback__)[-1].lineno} of {pathlib.Path(traceback.extract_tb(e.__traceback__)[-1].filename).name})"
-        try: lib.build(d, cand)
+        try:
+            with Slot(): lib.build(d, cand)
+        except subprocess.TimeoutExpired: return i, d, f"TOO HEAVY: more than {LIMIT} s for one step. Use far fewer shapes, small blends, no big intersect"
         except Exception as e: return i, d, f"BUILD: {e}"
         sp = json.loads((d / "candidates" / f"{cand}.json").read_text(encoding="utf-8")); n = sum(lib.points(s) for l in sp["layers"] for s in l["shapes"])
         st = json.loads((d / "status.json").read_text(encoding="utf-8")); s = st[cand]; s["points"] = n; (d / "status.json").write_text(json.dumps(st, indent=1), encoding="utf-8")
         why = "; ".join([s["why"], *map(str, s.get("tags") or []), *s.get("warn", [])]).strip("; ")
         return i, d, f"{'x'.join(f'{q:.3g}' for q in s.get('dims') or [])} m, {n} points{'  TOO MANY POINTS' if n > 2000 else ''}  {'ok' if s['ok'] and not s.get('tags') else 'FAILS'} {why}"
     hush = io.StringIO()
-    with contextlib.redirect_stdout(hush), ThreadPoolExecutor(3) as ex: res = list(ex.map(one, ids))
+    with contextlib.redirect_stdout(hush), ThreadPoolExecutor(2) as ex: res = list(ex.map(one, ids))
     for i, d, msg in res: print(i, "|", msg)
     done = [d for _, d, m in res if d and (d / "img" / f"{cand}_color.png").exists()]; name = pathlib.Path(script).stem
     for k in range(0, len(done), 6): print(look(ROOT / "_scratch" / name / f"look{'' if k == 0 else f'_{k//6+1}'}.png", done[k:k+6], cand).relative_to(ROOT).as_posix())

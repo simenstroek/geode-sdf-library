@@ -16,6 +16,7 @@ def stroke(n, pts, w, c, caps=False, smooth=True):
     """Even flat stroke along a curve through the points."""
     if smooth: pts = [(float(q[0]), float(q[1])) for q in curve([(x, y, 0) for x, y in pts], 5)]
     pts = [p for i, p in enumerate(pts) if not i or math.dist(p, pts[i-1]) > 1e-4]
+    pts = [pts[0], *[p for p in pts[1:-1] if min(math.dist(p, pts[0]), math.dist(p, pts[-1])) > w/2], pts[-1]]
     ends = pts if caps else pts[1:-1]
     return grp(n, [seg(f"s{i}", a, b, w, c) for i, (a, b) in enumerate(zip(pts, pts[1:]))] + [cir(f"j{i}", x, y, w/2, c) for i, (x, y) in enumerate(ends)])
 def slab(n, outline, c, t=T, soft=.014, more=()):
@@ -34,7 +35,7 @@ def femur():
     C = "#e8dcc0"
     bone = [spl("shaft", [[-.16, .042, .004, .026], [-.07, .034, -.004, .019], [.05, .034, -.004, .019], [.15, .045, .002, .028]], C, blend=.015),
             ball("flare", [.152, .045, 0], [.075, .062, .055], C, blend=.025), ball("trochanter", [.176, .040, -.030], [.06, .05, .06], C, blend=.015),
-            rod("neck", [.158, .048, 0], [.198, .082, .046], .02, C, round_=1, blend=.018), ball("head", [.208, .096, .056], .066, C, blend=.004),
+            rod("neck", [.158, .048, 0], [.197, .066, .055], .02, C, round_=1, blend=.018), ball("head", [.206, .072, .068], .066, C, blend=.004),
             ball("flare2", [-.170, .043, 0], [.07, .06, .078], C, blend=.025),
             grp("condyles", [ball("a", [-.200, .040, .027], [.068, .08, .048], C), ball("b", [-.200, .040, -.027], [.068, .08, .048], C)], blend=.012)]
     return "Femur 46 cm: shaft, ball head on a neck, two knuckles at the knee end", [layer("Bone", "bone", bone)], {}
@@ -53,7 +54,7 @@ def finger(n, a, b, r, deep=.018):
 
 @piece("footprint")
 def footprint():
-    sole = [press("heel", -.008, .10, .11, .12), press("ball", .004, .275, .16, .13), press("m1", .016, .155, .08, .12), press("m2", .03, .20, .09, .12), press("m3", .026, .24, .115, .11)]
+    sole = [press("heel", -.008, .10, .11, .12), press("ball", .004, .275, .16, .13), press("m1", .016, .155, .08, .12)]
     for q in sole: del q["mode"]; q["blend"] = .03
     heel = [grp("sole", sole, mode="sub", blend=.004)]
     toes = [press("t1", -.048, .385, .068, .078)] + [press(f"t{i+2}", x, y, d, d*1.15) for i, (x, y, d) in enumerate([(.012, .398, .044), (.052, .385, .038), (.086, .364, .034), (.114, .337, .031)])]
@@ -62,9 +63,11 @@ def footprint():
 
 @piece("handprint")
 def handprint():
-    cuts = [press("palm", .0, .15, .15, .15, deep=.022), press("thenar", -.035, .13, .075, .12, -20, .026), finger("thumb", (-.05, .14), (-.122, .235), .024),
+    hand = [press("palm", .0, .15, .15, .15, deep=.022), press("thenar", -.035, .13, .075, .12, -20, .026), finger("thumb", (-.05, .14), (-.122, .235), .024),
             finger("index", (-.042, .205), (-.064, .375), .019), finger("middle", (.0, .21), (.002, .40), .02), finger("ring", (.038, .205), (.059, .378), .019),
             finger("little", (.064, .175), (.114, .312), .017)]
+    for q in hand: del q["mode"]; q["blend"] = .012
+    cuts = [grp("hand", hand, mode="sub", blend=.004)]
     return sign("Handprint pressed into an upright clay tablet 47 cm", [tablet("tablet", cuts)], "terracotta", depicts="hand")
 
 
@@ -76,7 +79,7 @@ def fingerprint():
     def ridge(n, pts, r=.0065): return spl(n, [[x, cy+y, .045, r] for x, y in pts], R)
     ridges = [ridge("core", [(-.004, -.04), (-.004, .012), (.012, .02), (.02, -.02)])]
     # nested loops round the core, then arches above and below
-    for i, (w, top, foot) in enumerate([(.033, .050, -.062), (.056, .082, -.085), (.079, .114, -.095)]):
+    for i, (w, top, foot) in enumerate([(.033, .050, -.055), (.056, .082, -.065), (.079, .114, -.070)]):
         ridges.append(ridge(f"loop{i}", [(-w*.9, foot), (-w, 0), (-w*.7, top*.8), (.004, top), (w*.75, top*.75), (w, 0), (w*1.05, foot*.8)]))
     ridges += [ridge("outer", [(-.125, -.065), (-.108, .07), (-.06, .14), (.008, .155), (.075, .13), (.118, .06), (.125, -.04)]),
                ridge("top", [(-.09, .155), (-.04, .19), (.03, .192), (.085, .16)]),
@@ -166,7 +169,8 @@ def heart_outline(c):
     a0 = math.atan2(ty-cy, tx-lx); a1 = math.acos(-lx/r)
     arc = [(lx+r*math.cos(a0+(a1-a0)*i/14), cy+r*math.sin(a0+(a1-a0)*i/14)) for i in range(15)]
     half = [(0, -.004), *arc, (-.09, cy-.02)]
-    return [poly("right", half, -D/2, D/2, c), poly("left", [(-x, y) for x, y in half[::-1]], -D/2, D/2, c)]
+    return [poly("right", half, -D/2, D/2, c), poly("left", [(-x, y) for x, y in half[::-1]], -D/2, D/2, c),
+            poly("low", [(0, -.004), (tx*.97, ty*.97), (-tx*.97, ty*.97)], -D/2, D/2, c), cir("lobe_r", lx, cy, r, c), cir("lobe_l", -lx, cy, r, c)]
 def puffy(n, outline, c):
     return grp(n, [grp("outline", outline), ball("puff", [0, .25, 0], [.62, .74, .14], c, mode="intersect", blend=.04)])
 

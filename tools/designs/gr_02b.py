@@ -288,6 +288,12 @@ def ear():
 
 
 @piece("head")
+def head_():
+    # mannequin head 23 cm from chin to crown, on 7.5 cm of neck; proportions and planes in tools/human_kit.py
+    from human_kit import head
+    C = "#e9dfcb"
+    return "Mannequin head from real proportions: one base form, features carved into it", [layer("Plastic", "plastic", [grp("head", [*head(C), bx("cut", -.2, .2, -.3, -.070, -.2, .2, C, mode="sub")], at=[0, .070, 0])], hollow=True)], {"mount": "surface", "setting": ["shop"], "depicts": "head", "sockets": {"head": {"takes": "head", "at": [0, .215, 0], "size": .152}}}
+
 def head():
     # mannequin head with neck, 30 cm high
     C, D = "#e7ddcb", "#c9bca6"

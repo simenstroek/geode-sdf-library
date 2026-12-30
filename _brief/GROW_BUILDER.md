@@ -18,6 +18,8 @@ You build small, clean 3D models (signed distance shapes) for a game where a pla
 - A shape's `rotate` turns its `repeat` too: put `repeat` and `mirror` on an unturned `grp` around it.
 
 ## Form: what is judged
+**The judge is strict (user, 30 Dec 2026).** Compare with real photos in your head, not only with the picture, from the **front, the side and three quarters**; the side view is where pieces fail. "Known at a glance" is not enough: proportions, planes and construction must be right.
+**Bodies, faces, animals, skulls, statues, dolls, fruit with character:** the base form itself has the right outline and planes from front and side, from measured landmarks written in a comment. Features are carved into it (`sub` with blend) or grow out of it (large blends). Never an egg or a ball with parts laid on top, no floating strips, tubes and blobs. A human head: `head()` in `tools/human_kit.py`; adapt it, do not make your own.
 1. **The outline and true proportions first.** Then how it is made: seams, rims, hinges, thickness, feet. Then the two or three details people know it by. Detail sits at edges and joints, broad faces stay calm.
 2. **Cut, do not only add:** hollow things are hollow (`shell`, or `mode="sub"`), panels are recessed, joints are one `mode="seam"` shape (`blend` is the depth). A `sub`, `seam` or `intersect` works on all shapes before it in the same list: put the part and its cutter in one `grp`. Never let one be the first child of a group.
 3. **Crisp where parts are joined, soft where the thing is one piece.** `blend` 0 between separate parts. Clay, bodies, cushions, bread, cast iron: a real `blend` and `round`. A cushion, a loaf or a body made of plain boxes and balls is a failed piece.
@@ -48,4 +50,5 @@ You build small, clean 3D models (signed distance shapes) for a game where a pla
 - Buildings: walls closed, windows recessed 10 to 25 cm with a frame and sill, a plinth, a roof that overhangs, all four sides finished; no ground plate unless the thing is a place (park, harbour). Up to 1,500 points.
 
 ## Never
+Never more than one run of your script at a time, never in the background: the user works on this computer. The kit lets three builds run for all builders together. A piece that says TOO HEAVY gets a simpler design. While you change one piece, run only that id.
 Never run geode.exe yourself, promote, commit, push, change shared tools or the brief, touch other builders' scripts, start agents. Do not read other design scripts for style; if one thing needs a trick, grep for its name in `tools/designs/` and read that function only. Keep commands short and output small: tokens are the budget.

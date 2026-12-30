@@ -18,7 +18,7 @@ def slab(n, outline, c, t=T, soft=.014, more=()):
     """Outline shapes trimmed to a plate standing on y = 0, every edge softly bevelled."""
     return grp(n, [grp("outline", outline), box("plate", [0, 1, 0], [2, 2, t], c, mode="intersect", blend=soft), *more])
 def sign(about, shapes, material="plastic", **tags):
-    return about, [layer(material.capitalize(), material, shapes)], tags
+    return about, [layer(material.capitalize(), material, shapes, hollow=material in ("gold", "brass", "copper", "bronze"))], tags
 def px(x, y, s=.00215, x0=150, y0=252):
     """Point of a 300 px reference picture in metres."""
     return (round((x-x0)*s, 4), round((y0-y)*s, 4))
@@ -79,6 +79,7 @@ def star():
             ix, iy = math.sin(math.radians(a+36*s)), math.cos(math.radians(a+36*s)); nx, ny = iy, -ix
             if nx*math.sin(math.radians(a)) + ny*math.cos(math.radians(a)) > 0: nx, ny = -nx, -ny
             planes.append(((nx, ny, 0), (0, cy, 0)))
+        planes.append(((0, -1, 0), (0, .006, 0)))
         arms.append(solid(f"arm{i}", planes, C, .002, (0, cy, 0)))
     return sign("Gold star 48 cm with ridged points, standing on two of them", arms, "gold")
 
@@ -88,9 +89,7 @@ def lightning():
     C = "#ffcb1f"
     def q(*pts): return [((x-151)*.0024, (252-y)*.0024) for x, y in pts]
     def part_(n, pts): return poly(n, pts, -D/2, D/2, C)
-    out = [part_("upper", q((90, 165), (138, 163), (165, 127), (200, 52), (130, 52))),
-           part_("lower", q((103, 252), (212, 127), (165, 127), (138, 163))),
-           part_("glue", q((100, 160), (140, 172), (182, 133), (162, 92), (118, 122)))]
+    out = [part_("upper", q((90, 165), (148, 165), (200, 52), (130, 52))), part_("lower", q((103, 252), (212, 127), (152, 127)))]
     return sign("Yellow lightning flash 48 cm", [slab("flash", out, C)])
 
 
@@ -106,7 +105,7 @@ def speech():
 def thought():
     C = "#f6f6f4"
     lumps = [cir(f"l{i}", x, y, r, C) for i, (x, y, r) in enumerate([(-.15, .30, .083), (-.085, .375, .082), (.03, .40, .095), (.135, .365, .082), (.175, .29, .08), (.11, .225, .08), (0, .215, .085), (-.095, .225, .075), (0, .30, .14)])] + [S("cylinder", "middle", [.01, .305, 0], [.40, D, .25], C, rotate=[90, 0, 0])]
-    drops = [slab("drop1", [cir("d", -.13, .112, .044, C)], C, t=.075, soft=.03), slab("drop2", [cir("d", -.185, .041, .030, C)], C, t=.055, soft=.022)]
+    drops = [slab("drop1", [cir("d", -.125, .098, .05, C)], C, t=.075, soft=.03), slab("drop2", [cir("d", -.168, .033, .034, C)], C, t=.055, soft=.022)]
     return sign("White thought cloud 47 cm with two little bubbles under it", [slab("cloud", lumps, C, t=.11, soft=.04), *drops])
 
 
@@ -148,7 +147,7 @@ def cone():
 def torus_():
     C = "#1fa3ac"
     R, t = .16, .065
-    ring_ = spl("torus", [[R*math.cos(math.radians(a)), R+t+R*math.sin(math.radians(a)), 0, t] for a in range(-120, 301, 30)], C)
+    ring_ = spl("torus", [[R*math.cos(math.radians(a)), R+t+R*math.sin(math.radians(a)), 0, t] for a in range(-150, 331, 15)], C)
     return "Teal ring 45 cm, round all through, standing on edge", [layer("Plastic", "plastic", [ring_], rough=.2)], {}
 
 
@@ -174,10 +173,9 @@ def tile():
 
 @piece("hexagon")
 def hexagon():
-    C, I = "#f0a020", "#d9861a"
-    def hexa(n, R, z0, z1, c, **k): return poly(n, [(R*math.cos(math.radians(a)), .217+R*math.sin(math.radians(a))) for a in range(0, 360, 60)], z0, z1, c, **k)
-    plate = slab("hex", [hexa("h", .25, -D/2, D/2, C)], C, t=.10, soft=.014)
-    return sign("Amber hexagon plate 50 cm with a raised rim", [grp("plate", [plate, hexa("front", .20, .035, .2, I, mode="sub", blend=.004), hexa("back", .20, -.2, -.035, I, mode="sub", blend=.004)])])
+    C = "#f0a020"
+    h = poly("h", [(.25*math.cos(math.radians(a)), .217+.25*math.sin(math.radians(a))) for a in range(0, 360, 60)], -D/2, D/2, C)
+    return sign("Amber hexagon block 50 cm", [slab("hex", [h], C, t=.10, soft=.014)])
 
 
 run(__file__)
