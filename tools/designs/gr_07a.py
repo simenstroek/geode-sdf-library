@@ -128,7 +128,7 @@ def gauntlet_shapes():
 def gauntlet():
     # right gauntlet 35 cm, lying palm down on its cuff rim and fingers: fingers to +x, thumb to +z
     skin, steel = gauntlet_shapes()
-    skin.append(cyl("sleeve", [0, -.016, 0], .029, .04, LE, round=.3))
+    skin.append(cyl("sleeve", [0, -.016, 0], .0245, .04, LE, round=.3))
     lay = lambda n, s: grp(n, s, at=[-.025, .0595, 0], rotate=[90, 90, 0])
     return ("Plate gauntlet 35 cm: flared cuff with turned edge and rivets, wrist and hand lames, studded knuckle plate, four plates to a finger, leather glove",
             [layer("Steel", "steel", [lay("steel", steel)]), layer("Leather", "leather", [lay("glove", skin)])], {"mount": "surface"})
@@ -289,7 +289,7 @@ def voodoo_doll():
     thread.append(stitch("back", [0, .085, -.0425], .060, .008, -6, pitch=4))
     heart = [ball("patch", [.012, .098, .0255], [.022, .022, .012], "#9c3b32")]
     pins, heads = [], []
-    for i, (a, b, col) in enumerate((((.040, .110, .012), (.085, .150, .040), "#c43b30"), ((-.035, .108, .012), (-.084, .146, .036), "#e8e4da"), ((.022, .050, .028), (.068, .040, .085), "#e8e4da"),
+    for i, (a, b, col) in enumerate((((.040, .110, .012), (.085, .150, .040), "#c43b30"), ((-.035, .108, .012), (-.084, .146, .036), "#e8e4da"), ((.022, .050, .028), (.084, .068, .108), "#e8e4da"),
                                      ((.012, .097, .028), (.018, .112, .078), "#c43b30"))):
         pins.append(rod(f"pin{i}", a, b, .0016, "#c8ccd2")); heads.append(ball(f"pinhead{i}", b, .010, col))
     return ("Voodoo doll 25 cm: stitched sacking doll sitting with legs forward, button eyes, sewn mouth, straw tuft, red heart patch and coloured pins",
@@ -305,7 +305,7 @@ def point_crystal(n, base, rx, rz, r, h, cols, turn=0):
     for i in range(6):
         a = math.radians(i*60+30); t = math.radians(52)
         pl.append(plane(f"p{i}", (math.sin(a)*math.sin(t), math.cos(t), math.cos(a)*math.sin(t)), math.cos(t)*h, cols[i % len(cols)], size=2*h))
-    return grp(n, [S("polygon", "shaft", [0, h/2-.01, 0], [2*r, h+.02, 2*r], cols[0], points=6), *pl], at=P(*base), rotate=[rx, turn, rz])
+    return grp(n, [grp("yaw", [S("polygon", "shaft", [0, h/2-.01, 0], [2*r, h+.02, 2*r], cols[0], points=6), *pl], rotate=[0, turn, 0])], at=P(*base), rotate=[rx, 0, rz])
 
 
 @piece("amethyst")
@@ -323,14 +323,14 @@ def amethyst():
     return "Amethyst cluster 17 cm: violet six-sided points fanning out of a quartz bed on a lump of grey rock", [layer("Crystal", "crystal", big+small), layer("Stone", "stone", rock)], {"mount": "surface"}
 
 
-def brilliant(n, R, cols, at=(0, 0, 0), rotate=None, fine_=True, table=.33):
+def brilliant(n, R, cols, at=(0, 0, 0), rotate=None, fine_=True, table=.33, fold=8):
     """Round brilliant of radius R: table, crown facets, a thin girdle, pavilion to the culet. y 0 is the girdle."""
     pl = [plane("table", (0, 1, 0), table*R, cols[1], size=2*R)]
     def ring_(tag, k, off, tilt, rho, y0, up, shade):
         for i in range(k):
             a = math.radians(360/k*i+off); t = math.radians(tilt); g = (math.sin(t)*math.sin(a), up*math.cos(t), math.sin(t)*math.cos(a))
             pl.append(plane(f"{tag}{i}", g, R*(math.sin(t)*rho+math.cos(t)*y0), cols[(i+shade) % len(cols)], size=2*R))
-    ring_("c", 8, 0, 36, 1.0, .03, 1, 0); ring_("p", 8, 0, 41, 1.0, .03, -1, 2)
+    ring_("c", fold, 0, 36, 1.0, .03, 1, 0); ring_("p", fold, 0, 41, 1.0, .03, -1, 2)
     if fine_: ring_("s", 8, 22.5, 24, .84, .19, 1, 1); ring_("g", 16, 11.25, 42, 1.0, .02, 1, 2); ring_("q", 16, 11.25, 44, .99, .03, -1, 0)
     g = grp(n, [S("polygon", "stock", [0, -.2*R, 0], [2*R, 1.5*R, 2*R], cols[0], points=16), *pl], at=P(*at))
     if rotate: g["rotate"] = rotate
@@ -380,7 +380,7 @@ def pile_of_gems():
              (-.074, .008, .032, "red", .013), (-.046, .010, .042, "green", .015), (-.008, .010, .046, "violet", .015), (.018, .009, .050, "red", .013), (.044, .009, .044, "yellow", .014), (-.020, .008, .062, "white", .012)]
     rnd = random.Random(2); stones = []
     for i, (x, y, z, h, r) in enumerate(spots):
-        stones.append(brilliant(f"gem{i}", r, HUE[h], at=(x*.86, max(y, r*.62), z*.86), rotate=[rnd.randint(-24, 34), rnd.randint(0, 90), rnd.randint(-28, 28)], fine_=False, table=.38))
+        stones.append(brilliant(f"gem{i}", r, HUE[h], at=(x*.86, max(y, r*.62), z*.86), rotate=[rnd.randint(-24, 34), rnd.randint(0, 90), rnd.randint(-28, 28)], fine_=False, table=.38, fold=6))
     return "Pile of gems 17 cm: twenty cut stones, red, green, blue, violet, yellow and clear, heaped", [layer("Gemstone", "gemstone", stones)], {"mount": "surface"}
 
 
@@ -464,17 +464,20 @@ def hook_hand():
     for i in range(1, 7):
         u = i/6; way.append((.060*u*u*(3-2*u), .175+.075*u, .012))
     way += [(.006+.056*cs(a), .250+.058*sn(a), .012-.0095*max(0, a-60)/150) for a in range(15, 211, 15)]
-    hook = [{**rod(f"h{i}", (p[0], p[1], 0), (q[0], q[1], 0), (p[2]+q[2])/2, H, round_=1), "blend": .003 if i else 0} for i, (p, q) in enumerate(zip(way, way[1:]))]
+    hook = []
+    for i, (p, q) in enumerate(zip(way, way[1:])):
+        r = (p[2]+q[2])/2; l = math.dist(p[:2], q[:2]); e = [(q[j]-p[j])/l*r*.9 for j in (0, 1)]   # round ends sit inside a rod's length: reach past both
+        hook.append(rod(f"h{i}", (p[0]-e[0], p[1]-e[1], 0), (q[0]+e[0], q[1]+e[1], 0), r, H, round_=1))
     hook.append(ball("foot", [0, .150, 0], [.032, .018, .032], H))
     return "Hook hand 31 cm: hollow brass wrist cup with rolled mouth and a polished steel hook", [layer("Brass", "brass", brass, hollow=True), layer("Steel", "steel", hook, rough=.25)], {"mount": "surface"}
 
 
 # ---------------------------------------------------------------- ships
 def lens(n, hb, zs, zb, y0, y1, c, **k):
-    """Deck outline of a hull: half beam hb, transom at zs (negative), bow point at zb."""
-    pts = [(-hb*.50, zs), (hb*.50, zs), (hb*.82, zs*.72), (hb*.98, zs*.34), (hb, zb*.02), (hb*.94, zb*.34), (hb*.72, zb*.64), (hb*.40, zb*.85), (.12, zb),
-           (-.12, zb), (-hb*.40, zb*.85), (-hb*.72, zb*.64), (-hb*.94, zb*.34), (-hb, zb*.02), (-hb*.98, zs*.34), (-hb*.82, zs*.72)]
-    return plan(n, pts, y0, y1, c, **k)
+    """Deck outline of a hull from two large circles: half beam hb, bow point at zb, cut square at the transom zs."""
+    R = (zb*zb+hb*hb)/(2*hb)
+    cur = lambda nm, x, **m: cyl(nm, [x, (y0+y1)/2, 0], R, y1-y0, c, **m)
+    return grp(n, [cur("a", R-hb), cur("b", hb-R, mode="intersect"), bx("transom", -hb-.5, hb+.5, y0-1, y1+1, zs, zb+1, c, mode="intersect")], **k)
 
 
 def strakes(cols, hb, zs, zb, height, n, sheer_at, sheer_r, keel_r, t=.0):
@@ -494,16 +497,16 @@ def strakes(cols, hb, zs, zb, height, n, sheer_at, sheer_r, keel_r, t=.0):
 def noahs_ark():
     # ark 25 m: deep curved planked hull, raised posts at both ends, a gabled deck house, door with a ramp down the right side
     W0, W1, W2, DKW, RF = "#9c6b40", "#8a5a35", "#aa7849", "#3f2a1c", "#7d4f2c"
-    HB, ZS, ZB, H = 4.2, -12.0, 12.2, 5.4
-    hull = strakes((W0, W1), HB, ZS, ZB, H, 11, 3.55, 40, 26)
+    HB, ZS, ZB, H = 5.0, -12.0, 12.2, 5.4
+    hull = strakes((W0, W1), HB, ZS, ZB, H, 9, 3.55, 40, 26)
     deck = 3.0
     hull["children"] += [grp("hold", [lens("in", HB-.35, ZS+.6, ZB-.9, deck, 9, W2)], mode="sub"),
-                       bx("door", 2.6, 5, 1.1, 2.95, -1.0, .6, DKW, mode="sub"),
-                       *[bx(f"port{i}", 2.6, 6, 2.25, 2.85, z-.3, z+.3, DKW, mode="sub", mirror="x") for i, z in enumerate((-6.0, -4.2, 3.2, 5.0))]]
+                       bx("door", 2.9, 7, 1.75, 3.4, -1.0, .6, DKW, mode="sub"),
+                       *[bx(f"port{i}", 3.3, 6, 2.25, 2.85, z-.3, z+.3, DKW, mode="sub", mirror="x") for i, z in enumerate((-6.0, -4.2, 3.2, 5.0))]]
     posts = [spl("stem", [[0, 1.0, 9.6, .34], [0, 2.6, 11.7, .34], [0, 4.6, 12.35, .33], [0, 6.0, 12.1, .36]], W1),
              spl("stern", [[0, 1.0, -9.4, .34], [0, 2.6, -11.5, .34], [0, 4.6, -12.15, .33], [0, 6.0, -11.9, .36]], W1),
-             ball("knob_f", [0, 6.15, 12.08], [.9, .7, .9], W2), ball("knob_a", [0, 6.15, -11.88], [.9, .7, .9], W2), spl("keel", [[0, .2, -8, .24], [0, .1, 0, .24], [0, .2, 8, .24]], W1)]
-    hw, z0, z1, y0, y1, ridge = 2.7, -6.4, 4.6, deck-.1, 5.6, 7.6
+             ball("knob_f", [0, 6.15, 12.08], [.9, .7, .9], W2), ball("knob_a", [0, 6.15, -11.88], [.9, .7, .9], W2), spl("keel", [[0, 1.0, -9.2, .24], [0, .15, -4, .24], [0, .15, 4, .24], [0, 1.0, 9.2, .24]], W1)]
+    hw, z0, z1, y0, y1, ridge = 3.2, -6.4, 4.6, deck-.1, 5.6, 7.6
     house = [grp("walls", [bx("o", -hw, hw, y0, y1, z0, z1, W2), poly("gable", [(-hw, y1-.01), (hw, y1-.01), (0, ridge-.1)], z0, z1, W2),
                            *[bx(f"board{i}", -hw-.1, -hw+.04, y0, y1, z0+.55+i*.66, z0+.61+i*.66, W1, mode="sub", mirror="x") for i in range(16)],
                            *[bx(f"gboard{i}", -2.25+i*.75, -2.19+i*.75, y0, ridge, z1-.04, z1+.1, W1, mode="sub") for i in range(7)],
@@ -520,9 +523,9 @@ def noahs_ark():
         slab += [box(f"course{i}", [-k*(rl/2-.28-i*(rl/5.4))*1.0, .11, 0], [rl/5.4*.62, .09, z1-z0+.92], (RF, "#6e4426")[i % 2]) for i in range(5)]
         roof.append(grp(f"roof{k}", slab, at=P(k*(hw+.55)/2, ridge-(hw+.55)/2*math.tan(math.radians(slope))+.05, (z0+z1)/2), rotate=[0, 0, round(-k*slope, 2)]))
     roof.append(rod("ridge", [0, ridge+.14, z0-.5], [0, ridge+.14, z1+.5], .17, "#6e4426"))
-    ang = math.degrees(math.atan2(1.15, 3.9)); Lr = math.hypot(1.15+.0, 3.9)
-    ramp = [grp("ramp", [box("plank", [0, 0, 0], [Lr, .16, 1.5], W0), *[box(f"cleat{i}", [-Lr/2+.4+i*.55, .11, 0], [.16, .1, 1.45], W1) for i in range(7)]],
-                at=[3.55+1.9, .62, -.2], rotate=[0, 0, round(-ang, 2)])]
+    ang = math.degrees(math.atan2(1.7, 4.6)); Lr = math.hypot(1.7, 4.6)
+    ramp = [grp("ramp", [box("plank", [0, 0, 0], [Lr, .16, 1.5], W0), *[box(f"cleat{i}", [-Lr/2+.4+i*.6, .09, 0], [.16, .1, 1.45], W1) for i in range(7)]],
+                at=[3.3+2.3, .93, -.2], rotate=[0, 0, round(-ang, 2)])]
     rail = [bx("deckline", -.0, .0, 0, 0, 0, 0, W0)][:0]
     return ("Noah's ark 25 m: deep planked hull curving up to carved stem and stern posts, gabled deck house with shingle courses and windows, side door with a cleated ramp",
             [layer("Wood", "lumber", [hull, *posts], hollow=True), layer("Wood_house", "plywood", house, hollow=True), layer("Wood_roof", "oak", roof), layer("Wood_ramp", "pine", ramp)],
@@ -545,9 +548,9 @@ def sail(n, w, h, z, y, c, belly=.9, holes=()):
 @piece("ghost_ship")
 def ghost_ship():
     # wreck-grey galleon 25 m hull, 22 m to the truck: tumbled planks, raised stern castle, gun ports, bowsprit, three masts, torn square sails
-    H0, H1, TR, DKW, KEEL, CL, CL2 = "#6f7770", "#5d655f", "#8d8c7a", "#232825", "#6f9a93", "#cfc9b4", "#bdb7a2"
+    H0, H1, TR, DKW, KEEL, CL, CL2 = "#8b948b", "#737c74", "#a9a790", "#232825", "#6f9a93", "#cfc9b4", "#bdb7a2"
     HB, ZS, ZB, H = 3.7, -11.6, 12.0, 6.6
-    hull = strakes((H0, H1), HB, ZS, ZB, H, 13, 3.7, 24, 24)
+    hull = strakes((H0, H1), HB, ZS, ZB, H, 9, 3.7, 24, 24)
     hull["children"] += [grp("waist", [lens("in", HB-.5, ZS+.5, ZB-1.2, 3.1, 12, H1)], mode="sub")]
     for i, z in enumerate((-7.6, -5.8, -4.0, -2.2, -.4, 1.4, 3.2, 5.0)):
         hull["children"].append(bx(f"port{i}", 2.4, 6, 2.1, 2.8, z-.36, z+.36, DKW, mode="sub", mirror="x"))
@@ -560,15 +563,15 @@ def ghost_ship():
               grp("aftrim_in", [bx("o", -2.8, 2.8, 6.6, 7.2, -11.4, -6.6, H1), bx("i", -2.55, 2.55, 6.4, 8, -11.15, -6.85, H1, mode="sub")]),
               *[ball(f"lantern{i}", [x, 7.55, -11.25], [.55, .7, .55], TR) for i, x in enumerate((-2.2, 2.2))], *[rod(f"lpost{i}", [x, 6.9, -11.25], [x, 7.4, -11.25], .13, TR) for i, x in enumerate((-2.2, 2.2))]]
     trim = [bent("wale", [(k*x, y, z) for x, y, z in ((1.9, 4.6, -10.6), (3.55, 3.9, -6), (3.78, 3.45, 0), (3.2, 3.85, 6), (.3, 4.75, 11.3))], .16, TR, f=1.2) for k in (1, -1)]
-    bow = [rod("bowsprit", [0, 4.0, 9.6], [0, 7.0, 16.0], .22, DKW), spl("stem", [[0, .6, 8.6, .25], [0, 2.4, 11.2, .25], [0, 4.9, 12.0, .28]], H1), bx("rudder", -.16, .16, .5, 3.4, -11.3, -10.2, H1),
+    bow = [rod("bowsprit", [0, 4.0, 9.6], [0, 7.0, 16.0], .22, DKW), spl("stem", [[0, .6, 8.6, .25], [0, 2.4, 11.2, .25], [0, 4.9, 12.0, .28]], H1), bx("rudder", -.16, .16, 1.1, 3.4, -11.3, -10.2, H1),
            ball("figure", [0, 4.6, 12.0], [.7, 1.1, .9], TR)]
     masts, sails = [], []
     for name, z, top, sl in (("main", -.8, 21.0, ((8.6, 4.6, 8.6), (6.8, 3.8, 13.9), (4.6, 2.4, 17.9))), ("fore", 6.2, 17.8, ((7.4, 4.0, 8.0), (5.6, 3.4, 12.7), (3.8, 2.0, 16.0))), ("mizzen", -7.6, 16.0, ((5.6, 3.6, 10.0), (4.0, 2.6, 13.8)))):
         masts.append(lathe(f"mast_{name}", [0, 0, z], [[.30, 2.8], [.24, top*.6], [.14, top]], DKW))
         for i, (w, h, y) in enumerate(sl):
-            masts.append(rod(f"yard_{name}{i}", [-w/2-.4, y+h/2, z+.3], [w/2+.4, y+h/2, z+.3], .14, DKW))
+            masts.append(grp(f"brace_{name}{i}", [rod("yard", [-w/2-.4, y+h/2, .3], [w/2+.4, y+h/2, .3], .14, DKW)], at=[0, 0, z], rotate=[0, 28, 0]))
             holes = ((-w*.22, .3, .45), (w*.26, -.5, .3)) if (i+len(name)) % 2 == 0 else ((w*.1, -.2, .35),)
-            sails.append(grp(f"set_{name}{i}", [sail("s", w, h, .05, 0, CL if i % 2 == 0 else CL2, belly=.75+w*.04, holes=holes)], at=P(0, y, z+.3)))
+            sails.append(grp(f"set_{name}{i}", [grp("at", [sail("s", w, h, .05, 0, CL if i % 2 == 0 else CL2, belly=.75+w*.04, holes=holes)], at=P(0, y, .3))], at=[0, 0, z], rotate=[0, 28, 0]))
     stays = [rod("stay_f", [0, 17.6, 6.2], [0, 7.0, 15.9], .13, DKW), rod("stay_m", [0, 20.6, -.8], [0, 14.0, 6.2], .13, DKW), rod("stay_a", [0, 15.8, -7.6], [0, 7.0, -11.2], .13, DKW),
              rod("shroud_m", [0, 16.0, -.8], [3.6, 3.7, -1.6], .13, DKW, mirror="x"), rod("shroud_f", [0, 13.0, 6.2], [3.0, 3.9, 5.6], .13, DKW, mirror="x")]
     flag = [grp("flag", [poly("f", [(0, 0), (2.4, .2), (1.6, .55), (2.6, .95), (0, 1.1)][:2]+[(2.6, .95), (0, 1.1)], -.13, .13, "#4a4f4c"), box("notch", [2.6, .55, 0], [.8, .8, 1], "#4a4f4c", mode="sub", rotate=[0, 0, 45])], at=[0, 20.0, -.8], rotate=[0, 90, 0])]

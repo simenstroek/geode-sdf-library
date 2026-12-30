@@ -196,7 +196,7 @@ def boulders(seed, spots, size, squash=.8):
     for i, (x, y, z, *k) in enumerate(spots):
         d = size*(k[0] if k else 1)
         dim = P(d*rnd.uniform(.85, 1.2), d*rnd.uniform(.7, 1.0)*squash/.8, d*rnd.uniform(.8, 1.15))
-        out.append(box("rock", P(x, max(y, max(dim)*.7), z), dim, ROCKS[i % 3], rotate=[rnd.randint(-32, 32), rnd.randint(-45, 45), rnd.randint(-32, 32)], round=.12, blend=.08))
+        out.append(box("rock", P(x, max(y, max(dim)*.7), z), dim, ROCKS[i % 3], rotate=[rnd.randint(-32, 32), rnd.randint(-45, 45), rnd.randint(-32, 32)], round=.35, blend=.08))
     return out
 
 
@@ -252,7 +252,7 @@ def tunnel():
     lumps = [crag("main", 21, (0, 0, 0), (6.9, 8.6, 7.4), 56, depth=(.82, .97)), crag("l", 22, (-4.6, 1.0, 1.6), (2.6, 5.0, 3.4), 24), crag("r", 23, (4.6, .8, -1.4), (2.7, 4.6, 3.6), 24),
              crag("top", 24, (-1.6, 6.8, -.8), (3.2, 2.2, 3.2), 22), crag("top2", 25, (2.4, 6.4, 1.6), (2.4, 2.0, 2.6), 20)]
     for g in lumps: g["blend"] = .12
-    hill = grp("hill", lumps+[bx("clip", -9, 9, 0, 12, -4.55, 4.55, ROCKS[1], mode="intersect"), arch_cut("way", A+.25, SP, -8, 8, IN, mode="sub")])
+    hill = grp("hill", [grp("heart", [bx("core", -4.6, 4.6, 0, 7.0, -4.5, 4.5, ROCKS[1], round=.35), *facets(31, (0, 0, 0), (5.7, 8.3, 7.0), 34, ROCKS, depth=(.92, .99))]), bx("saddle", -3.5, 3.5, 4.5, 6.9, -4.5, 4.5, ROCKS[1], round=.25), *lumps, bx("clip", -9, 9, 0, 12, -4.55, 4.55, ROCKS[1], mode="intersect"), arch_cut("way", A+.25, SP, -8, 8, IN, mode="sub")])
     stone = []
     for s in (-1, 1):
         z0, z1 = sorted((s*4.2, s*5.0))
@@ -275,9 +275,8 @@ def tunnel():
     sl, rails = track(-7.0, 7.0, .06, 0, 1.5, ax="z", sleeper=.6)
     gravel = [bx("bed", -2.75, 2.75, 0, .1, -7.0, 7.0, "#8d877d")]
     cap = crag("turf", 21, (0, .14, 0), (6.9, 8.6, 7.4), 56, depth=(.82, .97))
-    grass = [grp("cap", [cap, bx("keep", -9, 9, 7.0, 12, -4.3, 4.3, "#7d8f4a", mode="intersect")])]
+    grass = [grp("cap", [cap, bx("keep", -9, 9, 6.3, 12, -4.3, 4.3, "#7d8f4a", mode="intersect")])]
     for q in [cap["children"][0]]+cap["children"][1:]: q["color"] = "#7d8f4a"
-    grass += [ball("tuft", [s*6.2, .31, z], [1.6, .6, 2.2], "#7d8f4a") for s in (-1, 1) for z in (-2.2, 2.4)]
     return "Rail tunnel through a rocky hill: dressed stone portals with voussoir arches, pilasters and coping at both ends, lined bore, track", [
         layer("Stone", "stone", [hill]), layer("Stone_portal", "stone", stone+lining), layer("Gravel", "gravel", gravel), layer("Oak_sleepers", "oak", sl), layer("Iron", "iron", rails), layer("Grass", "grass", grass)]
 

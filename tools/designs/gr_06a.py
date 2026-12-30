@@ -24,7 +24,7 @@ def sockets(t):
     return {("leaves" if len(t.leaves) == 1 else f"leaves_{i+1}"): {"leafy": k, "land": l, "places": p} for i, ((k, l), p) in enumerate(t.leaves.items())}
 
 def done(t, about, fruit=(), wide=20, mat="log", cond=None, fmat="fruit"):
-    cut = bx("ground", -wide/2, wide/2, -4, 0, -wide/2, wide/2, t.c[2], mode="sub")
+    cut = bx("ground", -wide/2, wide/2, -10, 0, -wide/2, wide/2, t.c[2], mode="sub")
     layers = [layer("Wood", mat, t.wood+[cut], condition=cond)]
     if fruit: layers.append(layer("Fruit", fmat, list(fruit)))
     return about, layers, ({"sockets": sockets(t), "setting": ["forest"]} if t.leaves else {"setting": ["forest"]})
@@ -169,9 +169,9 @@ def cypress_tree():
 def redwood():
     # 40 m: great fluted red trunk bare to 17 m, short boughs high up
     t = Tree(19, "#a4583a", "#b06644", "#6e3826")
-    t.trunk([(0, -1.2, 0, 2.8), (0, 1.0, 0, 1.85), (0, 4.5, 0, 1.45), (0, 16, 0, 1.12), (0, 28, 0, .72), (0, 38.6, 0, .22)])
+    t.trunk([(0, -1.2, 0, 3.0), (0, 1.0, 0, 2.2), (0, 4.5, 0, 1.75), (0, 16, 0, 1.4), (0, 28, 0, .9), (0, 38.6, 0, .24)])
     for i in range(7):
-        d = flat(math.tau*i/7+.3); t.wood.append(line(f"buttress{i}", [(*(d*2.35), .42), (*(d*1.6+UP*1.3), .42), (*(d*1.0+UP*3.6), .3)], t.c[i % 2], .5))
+        d = flat(math.tau*i/7+.3); t.wood.append(line(f"buttress{i}", [(*(d*3.1), .35), (*(d*1.95+UP*1.5), .5), (*(d*1.2+UP*4.4), .35)], t.c[i % 2], .35))
     t.grooves(11, .5, 22, .2)
     for i in range(40):
         u = i/39; y = 17+21*u; a = GA*i; d = flat(a); q = t.at(y)[:3]; long = (6.2*(1-u)**.7+1.4)*t.r.uniform(.8, 1.15)
@@ -236,7 +236,7 @@ def bole(t, trunk, buttresses, reach):
     t.trunk(trunk)
     for i in range(buttresses):
         d = flat(math.tau*i/buttresses+t.r.uniform(-.25, .25)); r = trunk[1][3]; l = reach*t.r.uniform(.85, 1.15)
-        t.wood.append(line(f"foot{i}", [(*(d*(r+l)), .07), (*(d*(r+l*.4)+UP*.12), .13), (*(d*r*.55+UP*.8), .15)], t.c[i % 2], .2))
+        t.wood.append(line(f"foot{i}", [(*(d*(r+l)), .05), (*(d*(r+l*.35)+UP*.09), .1), (*(d*r*.55+UP*.75), .13)], t.c[i % 2], .09))
 
 
 @piece("hollow_tree")
@@ -263,8 +263,8 @@ def hollow_tree():
 @piece("burnt_tree")
 def burnt_tree():
     # 5 m: charred bare tree
-    t = Tree(47, "#3b3430", "#4b403a", "#1d1917")
-    bole(t, [(0, -.1, 0, .58), (0, .3, 0, .38), (.08, 1.0, 0, .28), (-.04, 1.8, .03, .23), (.02, 2.6, 0, .19)], 6, .55)
+    t = Tree(47, "#5a504a", "#6e625a", "#302925")
+    bole(t, [(0, -.1, 0, .58), (0, .3, 0, .38), (.08, 1.0, 0, .28), (-.04, 1.8, .03, .23), (.02, 2.6, 0, .19)], 5, .75)
     for h, d, long, r, dep in ((1.55, (-1, .65, .2), 1.15, .13, 2), (2.1, (1, .75, .1), 1.05, .13, 2), (2.5, (-.5, 1, -.4), 1.05, .13, 3), (2.55, (.35, 1, .2), 1.1, .15, 3), (1.1, (.8, .5, -.7), .65, .085, 1)):
         fork(t, t.at(h)[:3], V(*d), long, r, dep, .028)
     q = t.at(1.3)[:3]; t.wood.append(line("broken", [(*q, .09), (*(q+V(.12, .08, .42)), .055)], t.c[1], .03))
@@ -441,21 +441,22 @@ def prickly_pear():
 @piece("barrel_cactus")
 def barrel_cactus():
     # golden barrel 55 cm high: 18 ribs, spine clusters on their crests
-    G, G2, S_ = "#5d8c3e", "#6b9b47", "#efdc9a"
-    prof = [(.14, .0), (.235, .09), (.275, .23), (.265, .34), (.215, .44), (.13, .505), (.04, .525)]
-    body = [lathe("core", [0, 0, 0], [[.12, 0], [.2, .08], [.235, .23], [.228, .33], [.185, .43], [.11, .49], [.02, .505]], "#4a7432")]
-    rib = [line("rib", [(0, .012, .125, .026), (0, .1, .222, .034), (0, .24, .246, .036), (0, .36, .228, .034), (0, .455, .16, .028), (0, .505, .05, .022)], G, .008)]
-    body.append(grp("ribs", rib, repeat=rad(18, 0)))
-    pts = ((.07, .243), (.15, .281), (.235, .284), (.32, .276), (.4, .243), (.466, .183), (.512, .09))
-    cl = []
-    for k, (y, r) in enumerate(pts):
-        o = V(0, (y-.24)*1.5, r).copy(); nz = unit(V(0, (y-.23)*1.6, r)); p = V(0, y, r-.008)
-        for j, (sx, sy) in enumerate(((1, .5), (-1, .5), (.25, -1))):
-            d = unit(nz*.75+V(sx*.7, sy*.6, 0))
-            cl.append(rod(f"s{k}_{j}", P(*p), P(*(p+d*(.05 if k < 6 else .06))), .0038, S_))
-    spines = [grp("spines", cl, repeat=rad(18, 0))]
+    G, S_ = "#5d8c3e", "#efdc9a"
+    body = [ball("core", [0, .23, 0], [.465, .54, .465], "#4a7432")]
+    body += [ball(f"rib{i}", [0, .235, 0], [.56, .575, .115], G, rotate=[0, 30*i, 0], blend=.012) for i in range(6)]
+    body.append(bx("under", -.5, .5, -.4, 0, -.5, .5, G, mode="sub"))
+    spines = []
+    for i in range(12):
+        d0 = flat(math.pi/2+math.radians(30*i)); one = []; side = np.cross(UP, d0)
+        for k, t_ in enumerate((-36, -10, 16, 42, 66)):
+            t_ = t_+4*(i % 2); o = d0*cs(t_)*.277+UP*(.235+sn(t_)*.285); nz = unit(d0*cs(t_)/.28+UP*sn(t_)/.29); up_ = np.cross(nz, side)
+            if up_[1] < 0: up_ = -up_
+            for j, (sx, sy) in enumerate(((1, .45), (-1, .45), (.15, -1))):
+                d = unit(nz*.75+side*sx*.7+up_*sy*.6)
+                one.append(rod(f"s{i}_{k}_{j}", P(*(o-nz*.012)), P(*(o-nz*.012+d*.062)), .0042, S_))
+        spines.append(grp(f"rib_spines{i}", one))
     crown = [ball("wool", [0, .502, 0], [.13, .055, .13], "#e2d3a0")]+[rod(f"c{i}", [0, .49, 0], P(*(flat(GA*i)*(.03+.004*i)+UP*(.575-.002*i))), .0038, S_) for i in range(16)]
-    return "Golden barrel cactus 55 cm: ribbed dome, clusters of pale spines, woolly crown", [layer("Herb", "herb", body, rough=.6), layer("Horn", "horn", spines+crown)], {"setting": ["desert"]}
+    return "Golden barrel cactus 55 cm: dome of twelve ribs, clusters of pale spines, woolly crown", [layer("Herb", "herb", body, rough=.6), layer("Horn", "horn", spines+crown)], {"setting": ["desert"]}
 
 
 # ------------------------------------------------------------ leaves
@@ -494,13 +495,13 @@ def oak_leaf():
     G, V_, T = "#7d8f30", "#c2b35a", "#7a5a2e"
     th = .0028
     def half(side):
-        sh = [lens("spine", (0, -.052), (0, .086), .03, th, G)]
-        for i, (z0, x, z1, w) in enumerate(((-.035, .026, -.022, .022), (-.012, .047, .012, .029), (.022, .046, .048, .027), (.048, .03, .074, .022))):
+        sh = [lens("spine", (0, -.052), (0, .088), .044, th, G)]
+        for i, (z0, x, z1, w) in enumerate(((-.036, .027, -.026, .019), (-.014, .05, .01, .027), (.019, .049, .047, .026), (.05, .031, .074, .02))):
             a, b = V(0, 0, z0), V(x, 0, z1); d = b-a; l = float(np.linalg.norm(d)); yaw = round(math.degrees(math.atan2(d[0], d[2])), 2)
-            sh.append(grp(f"lobe{i}", [ball("blade", [0, 0, l*.6], [w, th*2.2, l*.85], G), cyl("root", [0, 0, l*.3], w*.34, th, G)], at=P(*a), rotate=[0, yaw, 0], blend=.004))
+            sh.append(grp(f"lobe{i}", [ball("blade", [0, 0, l*.6], [w, th*2.2, l*.85], G), cyl("root", [0, 0, l*.3], w*.34, th, G)], at=P(*a), rotate=[0, yaw, 0], blend=.003))
         sh.append(cyl("tip", [0, 0, .082], .013, th, G, blend=.006))
         sh.append(bx("keep", -.001, .2, -.05, .05, -.12, .2, G, mode="intersect"))
-        veins = [rod(f"vein{i}", [0, th*.45, z0], [x*.8, th*.45, z1], .0011, V_) for i, (z0, x, z1) in enumerate(((-.035, .026, -.022), (-.012, .047, .012), (.022, .046, .048), (.048, .03, .074)))]
+        veins = [rod(f"vein{i}", [0, th*.45, z0], [x*.8, th*.45, z1], .0011, V_) for i, (z0, x, z1) in enumerate(((-.036, .027, -.026), (-.014, .05, .01), (.019, .049, .047), (.05, .031, .074)))]
         return sh, veins
     s, v = half(1)
     one = grp("half", [grp("blade", s)]+v, rotate=[0, 0, 9])
@@ -515,23 +516,22 @@ def oak_leaf():
 @piece("bird_nest_eggs")
 def bird_nest_eggs():
     # nest 24 cm across, 9 cm high, three eggs
-    T, T2, T3, IN = "#9a7448", "#b58e5a", "#7a5836", "#6e5034"
-    bowl = shell("bowl", [[.05, 0], [.078, .012], [.098, .038], [.102, .062], [.094, .074]], .028, T3, floor=.022, inside=IN)
+    T, T2, T3, IN = "#a98253", "#c49d66", "#8a653f", "#7d5c3b"
+    bowl = shell("bowl", [[.045, .004], [.07, .012], [.09, .038], [.093, .062], [.087, .072]], .024, T3, floor=.02, inside=IN)
     q = random.Random(2); sticks = [bowl]
-    def arc(n, rr, y, a0, span, dy, c, th):
-        pts = []
-        for j in range(4):
-            a = a0+span*j/3; k = j/3
-            r = rr+q.uniform(-.004, .004)+(.008 if j in (0, 3) else 0)
-            pts.append((math.sin(a)*r, y+dy*(k-.5)+q.uniform(-.003, .003), math.cos(a)*r, th))
-        sticks.append(line(n, pts, c))
-    for i in range(30):
-        y = .012+.064*((i*.618) % 1); rr = float(np.interp(y, [0, .012, .038, .062, .08], [.052, .08, .1, .103, .092]))
-        arc(f"t{i}", rr, y, GA*i, q.uniform(1.5, 2.4), q.uniform(-.022, .022), (T, T2, T3)[i % 3], .0036)
-    for i in range(9): arc(f"rim{i}", .079+.008*(i % 3), .074+.003*(i % 2), math.tau*i/9, 1.7, q.uniform(-.012, .012), (T2, T)[i % 2], .0038)
-    for i in range(14):
-        a = GA*i+.4; y = .025+.05*((i*.618) % 1)
-        sticks.append(rod(f"poke{i}", P(math.sin(a)*.08, y, math.cos(a)*.08), P(math.sin(a+.5)*.126, y+q.uniform(-.012, .022), math.cos(a+.5)*.126), .0026, (T, T2)[i % 2]))
+    R_ = lambda y: float(np.interp(y, [0, .012, .038, .062, .085], [.055, .078, .1, .103, .09]))
+    for i in range(52):
+        y = .014+.064*((i*.618) % 1); a0 = GA*i; span = q.uniform(1.1, 1.9); dy = q.uniform(.018, .042)*(1 if i % 2 else -1); pts = []
+        for k in (0, .5, 1):
+            a = a0+span*k; h = min(max(y+dy*(k-.5), .006), .084); r = R_(h)+(.012 if k != .5 else -.002)+q.uniform(-.004, .004)
+            pts.append((math.sin(a)*r, h, math.cos(a)*r, .0028))
+        sticks.append(line(f"t{i}", pts, (T, T2, T, T3)[i % 4]))
+    for i in range(10):
+        a0 = math.tau*i/10; y = .072+.004*(i % 3)
+        sticks.append(line(f"rim{i}", [(math.sin(a0+k*.55)*r, y+dy, math.cos(a0+k*.55)*r, .0028) for k, r, dy in ((0, .098, -.006), (1, .082+.006*(i % 2), .005), (2, .096, .002*(i % 3)))], (T2, T)[i % 2]))
+    for i in range(12):
+        a = GA*i+.4; y = .022+.055*((i*.618) % 1)
+        sticks.append(rod(f"poke{i}", P(math.sin(a)*.085, y, math.cos(a)*.085), P(math.sin(a+.55)*.13, y+q.uniform(-.008, .024), math.cos(a+.55)*.13), .0022, (T2, T)[i % 2]))
     sticks = [fine("f", [grp("all", sticks)], 10)]
     egg = [[.004, -.033], [.016, -.029], [.0235, -.016], [.0245, -.002], [.021, .015], [.013, .028], [.004, .033]]
     eggs = []

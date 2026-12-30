@@ -99,8 +99,10 @@ def hacksaw():
     nut = [cylx("boss", -.217, -.204, .0085, ST2, round=.2), pl("wing", [(-.218, .004), (-.206, .004), (-.210, .024), (-.224, .022)], .005, ST2, soft=.002),
            pl("wing2", [(-.218, -.004), (-.206, -.004), (-.210, -.024), (-.224, -.022)], .005, ST2, soft=.002)]
     blade = [box("blade", [-.035, -.001, 0], [.30, .015, .005], DK), teeth("t", -.035, -.0085, 0, .27, .0065, .005, DK)]
-    grip = [fine("grip", [spl("g", [[.135, .110, 0, .013], [.170, .088, 0, .016], [.190, .040, 0, .017], [.198, -.012, 0, .014]], BLK)], 1),
-            bar("yoke", (.105, .100), (.150, .104), .026, .022, BLK, round=.3), bar("foot", (.120, .006), (.188, .012), .014, .016, BLK, round=.3)]
+    grip = [pl("cap", [(.108, .094), (.168, .090), (.176, .118), (.116, .117)], .024, BLK, soft=.008),
+            pl("hand", [(.146, .100), (.176, .118), (.208, -.004), (.176, -.016)], .026, BLK, soft=.008, blend=.006),
+            pl("lip", [(.176, -.016), (.208, -.004), (.218, -.020), (.180, -.028)], .026, BLK, soft=.006, blend=.006),
+            bar("foot", (.120, .006), (.188, .004), .014, .016, BLK, round=.3)]
     return "Hacksaw 43 cm: steel bow, toothed blade on pins, wing nut, pistol grip", [
         layer("Steel", "steel", [flat("f", frame+nut, .018)]), layer("Steel_blade", "steel", [flat("b", blade, .018)], rough=.5),
         layer("Plastic", "plastic", [flat("g", grip, .018)])], {"mount": "surface"}
@@ -139,14 +141,12 @@ def mallet():
     # 34 cm joiner's mallet: tapered beech head, handle right through it and wedged at the top
     head = [pl("head", [(-.175, -.080), (-.085, -.062), (-.085, .062), (-.175, .080)], .088, WD3, soft=.008),
             box("socket", [-.180, 0, 0], [.012, .046, .030], WD3, mode="sub")]
-    handle = [pl("shaft", [(-.176, -.0215), (.02, -.0155), (.02, .0155), (-.176, .0215)], .028, WD, soft=.009),
-              turn("grip", [[.0150, .000], [.0165, .080], [.0195, .140], [.0205, .158], [.012, .168]], WD, blend=.006),
-              box("slot", [-.178, 0, 0], [.016, .0055, .05], WD, mode="sub")]
+    handle = [turn("h", [[.0205, -.179], [.0165, -.110], [.0145, -.040], [.0148, .020], [.0165, .080], [.0195, .140], [.0205, .158], [.012, .168]], WD),
+              box("slot", [-.178, 0, 0], [.016, .007, .05], WD, mode="sub")]
     wedge = [pl("wedge", [(-.1795, -.004), (-.150, -.0012), (-.150, .0012), (-.1795, .004)], .0285, WD2)]
-    handle.append(pl("end", [(-.179, -.0215), (-.170, -.0212), (-.170, .0212), (-.179, .0215)], .028, WD, soft=.002))
-    handle.append(box("slot2", [-.178, 0, 0], [.016, .007, .05], WD, mode="sub"))
+    def back(n, shapes): return grp(n, [flat("f", shapes, .044)], rotate=[0, 180, 0])
     return "Joiner's mallet 34 cm: tapered head, through handle, wedge", [
-        layer("Wood", "oak", [flat("h", head, .044)]), layer("Wood_handle", "lumber", [flat("s", handle, .044)]), layer("Wood_wedge", "oak", [flat("w", wedge, .044)])], {"mount": "surface"}
+        layer("Wood", "oak", [back("h", head)]), layer("Wood_handle", "lumber", [back("s", handle)]), layer("Wood_wedge", "oak", [back("w", wedge)])], {"mount": "surface"}
 
 
 @piece("rubber_mallet")
@@ -167,8 +167,8 @@ def rubber_mallet():
 def pickaxe():
     # stands on its head, handle up: 90 cm ash handle swelling into the eye, forged head 62 cm, one point, one chisel end
     D = "#77736e"
-    head = [spl("pick", [[-.015, .040, 0, .027], [-.14, .048, 0, .019], [-.24, .082, 0, .013], [-.325, .150, 0, .0055]], D),
-            spl("adze", [[.015, .040, 0, .027], [.13, .047, 0, .018], [.22, .074, 0, .015]], D),
+    head = [fine("tips", [spl("pick", [[-.015, .040, 0, .027], [-.14, .048, 0, .019], [-.24, .082, 0, .013], [-.325, .150, 0, .0042]], D),
+            spl("adze", [[.015, .040, 0, .027], [.13, .047, 0, .018], [.22, .074, 0, .015]], D)], 10),
             pl("chisel", [(.195, .052), (.232, .070), (.295, .132), (.283, .142), (.200, .086)], .044, D, soft=.002),
             cyl("eye", [0, .052, 0], .034, .092, D, round=.2, blend=.012),
             box("socket", [0, .006, 0], [.026, .03, .02], D, mode="sub")]
@@ -183,7 +183,7 @@ def hoe():
     # lies on its back, blade up: 1.45 m, ash shaft, socket ferrule, swan neck, broad blade with a ground edge
     wood = [turn("shaft", [[.0165, -.52], [.0175, .60], [.020, .70], [.017, .72]], WD3, v=.021)]
     metal = [lathe("socket", [-.53, .021, 0], [[.012, -.065], [.021, .035], [.021, .06]], DK, rotate=[0, 0, -90]),
-             spl("neck", [[-.57, .021, 0, .013], [-.66, .026, 0, .0115], [-.695, .075, 0, .011], [-.668, .130, 0, .011]], DK),
+             fine("neck", [spl("n", [[-.57, .021, 0, .013], [-.66, .026, 0, .0115], [-.695, .075, 0, .011], [-.668, .128, 0, .0068]], DK)], 10),
              grp("blade", [pl("plate", [(-.105, -.040), (.105, -.040), (.085, .062), (-.085, .062)], .014, "#6f757c", soft=.006)], at=[-.668, .172, 0], rotate=[180, 90, 0])]
     edge = [grp("edge", [pl("e", [(-.105, -.040), (.105, -.040), (.099, -.066), (-.099, -.066)], .010, ST, soft=.002),
                          box("bevel", [0, -.066, .0085], [.3, .03, .012], ST, mode="sub", rotate=[-18, 0, 0])], at=[-.668, .172, 0], rotate=[180, 90, 0])]
@@ -194,7 +194,8 @@ def hoe():
 def garden_fork():
     # 1.05 m digging fork lying on the ground: four square tines, strapped socket, ash shaft, D grip
     Y = .022
-    tines = [spl(f"tine{i}", [[-.235, Y, z*.82, .0105], [-.30, Y, z, .0095], [-.43, Y, z, .0085], [-.525, Y+.022, z, .0055]], DK) for i, z in enumerate((-.084, -.028, .028, .084))]
+    tines = [fine(f"tine{i}", [spl("t", [[x0, Y, z*.985 if x0 < -.25 else z, r0], [-.34, Y, z, .0092], [-.45, Y, z, .0080], [-.530, Y+.022, z, .0040]], DK)], 10)
+             for i, (z, x0, r0) in enumerate(((-.084, -.264, .0118), (-.028, -.208, .0105), (.028, -.208, .0105), (.084, -.264, .0118)))]
     iron = tines + [bent("yoke", [(-.265, Y, -.082), (-.215, Y, -.05), (-.20, Y, 0), (-.215, Y, .05), (-.265, Y, .082)], .012, DK, f=.03),
                     turn("socket", [[.012, -.21], [.015, -.14], [.0205, -.06], [.0205, -.035]], DK, v=Y)]
     wood = [turn("shaft", [[.017, -.05], [.018, .36], [.020, .40]], WD, v=Y)]
@@ -236,22 +237,25 @@ def pruning_shears():
     # 21 cm bypass secateurs: curved cutting blade, hooked counter blade, pivot nut, coil spring, red grips, wire latch
     Z = .0085
     # half A: cutting blade up-left, its handle lower
-    a = [pl("blade", [(.000, .014), (-.034, .030), (-.060, .044), (-.075, .058), (-.052, .028), (-.030, .006), (.000, -.012)], .006, ST, t=.0028, soft=.002),
-         box("grind", [-.040, .012, .0085], [.09, .012, .006], ST, mode="sub", rotate=[0, 0, -38]),
+    a = [pl("blade", [(.000, .014), (-.042, .037), (-.031, .007), (.000, -.012)], .006, ST, t=.0028, soft=.002),
+         pl("tip", [(-.042, .037), (-.064, .056), (-.076, .059), (-.060, .037), (-.031, .007)], .006, ST, t=.0028, soft=.001, blend=.002),
+         box("grind", [-.054, .0315, .0064], [.085, .010, .005], "#eef1f4", mode="sub", rotate=[30, 0, -49]),
          disc("hub", 0, 0, .0165, .006, ST, t=.0028), pl("tang", [(.000, -.014), (.045, -.036), (.052, -.022), (.012, .006)], .006, ST, t=.0028, soft=.002)]
-    ga = [spl("gripA", [[.040, -.030, 0, .0085], [.075, -.050, 0, .0095], [.110, -.049, 0, .0088], [.142, -.040, 0, .0075]], RED)]
+    ga = [fine("gripA", [spl("g", [[.040, -.030, 0, .0085], [.075, -.050, 0, .0095], [.110, -.049, 0, .0088], [.142, -.040, 0, .0075]], RED)], 10)]
     b = [horn("hook", [-.042, .026, -.0028], .050, .004, .017, 228, 332, .006, ST2),
          pl("root", [(-.012, -.012), (.008, -.014), (.014, .008), (.000, .016)], .006, ST2, t=-.0028, soft=.003),
          disc("hub", 0, 0, .0165, .006, ST2, t=-.0028), pl("tang", [(.000, .014), (.045, .034), (.052, .018), (.010, -.008)], .006, ST2, t=-.0028, soft=.002)]
-    gb = [spl("gripB", [[.040, .027, 0, .0085], [.078, .033, 0, .0095], [.112, .024, 0, .0088], [.145, .016, 0, .0075]], RED)]
+    gb = [fine("gripB", [spl("g", [[.040, .027, 0, .0085], [.078, .033, 0, .0095], [.112, .024, 0, .0088], [.145, .016, 0, .0075]], RED)], 10)]
     pivot = [disc("washer", 0, 0, .0095, .004, DK, t=.007, round=.2), disc("nut", 0, 0, .005, .005, ST, t=.010, round=.3), disc("pin", 0, 0, .004, .014, DK)]
     spring = [grp("coil", [ring("turn", -.0014, .0014, .0085, .0045, DK)], at=[.052, -.0055, 0], repeat=lin(1, 9, 1, 0, .0044, 0)),
               cylv("core", -.030, .020, .0032, DK, x=.052)]
-    latch = [bent("latch", [(.140, -.040, 0), (.162, -.036, 0), (.165, -.020, 0), (.156, -.012, 0)], .0022, DK, f=.008)]
+    latch = [bent("latch", [(.140, -.040, 0), (.162, -.030, 0), (.164, .006, 0), (.143, .016, 0)], .0022, DK, f=.008)]
+    k, H = .73, (Z+.001)*.73
+    def small(n, shapes): return up([flat(n, shapes, Z+.001)], k)
     return "Pruning shears 21 cm: curved bypass blades, coil spring, red grips, latch loop", [
-        layer("Steel", "steel", [flat("a", a+pivot+spring+latch, Z+.001)]), layer("Plastic", "plastic", [flat("g", ga, Z+.001)]),
-        layer("Steel_half", "steel", [flat("b", b, Z+.001)]), layer("Plastic_half", "plastic", [flat("gb", gb, Z+.001)])], {
-        "mount": "surface", "parts": {"half": part(["Steel_half", "Plastic_half"], "hinge", [0, Z+.001, 0], [0, 1, 0])}}
+        layer("Steel", "steel", small("a", a+pivot+spring+latch)), layer("Plastic", "plastic", small("g", ga)),
+        layer("Steel_half", "steel", small("b", b)), layer("Plastic_half", "plastic", small("gb", gb))], {
+        "mount": "surface", "parts": {"half": part(["Steel_half", "Plastic_half"], "hinge", [0, H, 0], [0, 1, 0])}}
 
 
 @piece("watering_can_metal")
@@ -262,14 +266,15 @@ def watering_can_metal():
     drum = [shell("drum", [[R, 0], [R, .270]], .006, G, floor=.010),
             torus("foot", [0, .009, 0], R, .006, G2), torus("band", [0, .175, 0], R, .0045, G2), torus("rim", [0, .270, 0], R-.002, .0065, G2),
             grp("lid", [cyl("cover", [0, .267, 0], R-.003, .007, G), box("keep", [-.075, .267, 0], [.12, .05, .3], G, mode="intersect")])]
-    spout = [spl("spout", [[-.095, .045, 0, .030], [-.165, .105, 0, .0215], [-.245, .200, 0, .0150], [-.300, .262, 0, .0135]], G),
+    spout = [grp("pipe", [spl("spout", [[-.095, .045, 0, .030], [-.165, .105, 0, .0215], [-.245, .200, 0, .0150], [-.300, .262, 0, .0135]], G),
+                          cyl("trim", [0, .14, 0], R-.003, .30, G, mode="sub")]),
              rod("stay", [-.108, .215, 0], [-.232, .186, 0], .0055, G2)]
     d = 45
     rose = [grp("rose", [lathe("cup", [0, 0, 0], [[.013, -.006], [.048, .032], [.048, .040]], G), cyl("face", [0, .043, 0], .044, .007, G2),
                          cyl("hole", [0, .046, 0], .0045, .012, BLK, mode="sub"),
                          grp("holes", [cyl("h", [0, .046, 0], .0042, .012, BLK)], repeat=rad(6, .017), mode="sub"),
                          grp("holes2", [cyl("h", [0, .046, 0], .0042, .012, BLK)], repeat=rad(12, .033), mode="sub")], at=[-.297, .258, 0], rotate=[0, 0, d])]
-    bail = [bent("bail", [(-.030, .266, 0), (-.030, .385, 0), (.075, .392, 0), (.098, .268, 0)], .0085, G2, f=.065, seg=6),
+    bail = [bent("bail", [(-.030, .266, 0), (-.030, .385, 0), (.085, .392, 0), (.113, .268, 0)], .0085, G2, f=.065, seg=6),
             bent("grip", [(.108, .235, 0), (.185, .262, 0), (.190, .150, 0), (.110, .050, 0)], .0085, G2, f=.06, seg=6)]
     return "Galvanised watering can: drum with rims, spout with rose, top bail and back handle", [
         layer("Steel", "steel", drum+spout+rose+bail, rough=.5, finish="plated")], {"sockets": {"drink": {"for": "water", "at": [0, .20, 0], "size": .21}}}
@@ -296,22 +301,23 @@ def wood_plane():
     # No. 4 bench plane 25 cm: cast sole with rounded cheeks and mouth, frog, iron at 45 degrees, lever cap, adjuster, knob and tote
     I, I2 = "#76797e", "#4d5055"
     W = .070
-    body = [box("sole", [0, .008, 0], [.186, .016, W], I), cyl("toe", [-.090, .008, 0], W/2, .016, I), cyl("heel", [.090, .008, 0], W/2, .016, I),
+    body = [box("sole", [0, .003, 0], [.186, .006, W], I), cyl("toe", [-.090, .003, 0], W/2, .006, I), cyl("heel", [.090, .003, 0], W/2, .006, I),
             grp("cheek", [pl("c", [(-.085, .012), (.075, .012), (.030, .052), (-.050, .052)], .007, I, soft=.006)], at=[0, 0, W/2-.0035]),
             grp("cheek2", [pl("c", [(-.085, .012), (.075, .012), (.030, .052), (-.050, .052)], .007, I, soft=.006)], at=[0, 0, -W/2+.0035]),
-            box("mouth", [-.026, .008, 0], [.012, .05, .056], I, mode="sub"),
+            box("mouth", [-.018, .008, 0], [.012, .05, .056], I, mode="sub"),
             pl("frog", [(-.014, .014), (.045, .014), (.040, .040), (.012, .040)], .052, I2, soft=.002)]
-    iron = [bar("iron", (-.026, .006), (.062, .100), .006, .052, ST, ext=0), disc("top", .062, .100, .001, .001, ST)][:1]
+    iron = [bar("iron", (-.017, .016), (.073, .112), .006, .052, ST, ext=0), disc("top", .062, .100, .001, .001, ST)][:1]
     cap = [bar("chipbreaker", (-.018, .020), (.053, .096), .005, .050, ST2, ext=0),
            bar("cap", (-.012, .033), (.044, .093), .008, .044, BR, ext=0), bar("lever", (.020, .072), (.046, .100), .007, .022, BR, ext=.006),
            disc("boss", .012, .060, .007, .030, BR)]
-    adj = [disc("wheel", .062, .048, .016, .012, BR, round=.2), rod("stud", [.035, .030, 0], [.062, .048, 0], .005, I2)]
-    tote = [spl("tote", [[.072, .018, 0, .016], [.093, .050, 0, .0135], [.092, .085, 0, .0125], [.074, .112, 0, .010]], "#8a4a32"),
-            box("foot", [.080, .020, 0], [.060, .012, .026], "#8a4a32", round=.4, blend=.012),
-            box("horn", [.066, .112, 0], [.022, .014, .018], "#8a4a32", round=.8, blend=.01)]
+    adj = [cyl("wheel", [.062, .048, 0], .016, .010, BR, axis="x", round=.2), rod("stud", [.035, .030, 0], [.062, .048, 0], .005, I2)]
+    tote = [fine("tote", [spl("t", [[.092, .016, 0, .016], [.113, .050, 0, .0135], [.112, .085, 0, .0125], [.095, .112, 0, .010]], "#8a4a32")], 10),
+            box("foot", [.092, .019, 0], [.056, .012, .026], "#8a4a32", round=.4, blend=.012),
+            box("horn", [.087, .112, 0], [.022, .014, .018], "#8a4a32", round=.8, blend=.01)]
     knob = [lathe("knob", [-.088, .015, 0], [[.014, 0], [.017, .006], [.011, .018], [.012, .030], [.021, .044], [.020, .056], [.010, .064]], "#8a4a32")]
+    def low(n, shapes): return grp(n, shapes, at=[0, -.010, 0])
     return "Bench plane 25 cm: cast sole and cheeks, iron with cap, brass lever cap and adjuster, knob and tote", [
-        layer("Iron", "cast_iron", body), layer("Steel", "steel", iron+cap[:1]), layer("Brass", "brass", cap[1:]+adj), layer("Wood", "lumber", knob+tote, finish="varnished")], {"mount": "surface"}
+        layer("Iron", "cast_iron", body[:4]+[low("f", body[4:])]), layer("Steel", "steel", [low("i", iron+cap[:1])]), layer("Brass", "brass", [low("b", cap[1:]+adj)]), layer("Wood", "lumber", [low("w", knob+tote)], finish="varnished")], {"mount": "surface"}
 
 
 @piece("file_tool")
@@ -332,14 +338,14 @@ def file_tool():
 def clamp():
     # 23 cm G-clamp lying flat: cast C frame of T section, anvil, threaded screw with swivel pad and sliding tommy bar
     B = "#4a5f80"
-    def C(w, th): return [bar("top", (-.040, .060), (.030, .060), w, th, B, ext=0, blend=.006), arc("bend", .030, .025, .035, w, th, 0, 90, B),
-                         bar("spine", (.065, .025), (.065, -.025), w, th, B, ext=.004, blend=.006), arc("bend2", .030, -.025, .035, w, th, -90, 0, B),
-                         bar("low", (.030, -.060), (-.040, -.060), w, th, B, ext=0, blend=.006)]
+    def C(w, th): return [bar("top", (-.040, .060), (.030, .060), w, th, B, ext=0), arc("bend", .030, .025, .035, w, th, 0, 90, B),
+                         bar("spine", (.065, .025), (.065, -.025), w, th, B, ext=0), arc("bend2", .030, -.025, .035, w, th, -90, 0, B),
+                         bar("low", (.030, -.060), (-.040, -.060), w, th, B, ext=0)]
     frame = [grp("web", C(.022, .010)), grp("flange", C(.009, .026)),
              disc("anvilboss", -.040, .056, .0125, .026, B, round=.25), cylv("anvil", .036, .054, .010, B, x=-.040, round=.15),
              cylv("boss", -.076, -.046, .0145, B, x=-.040, round=.2), cylv("bore", -.1, -.02, .0072, B, x=-.040, mode="sub")]
     screw = [cylv("screw", -.135, .012, .0080, ST2, x=-.040),
-             grp("thread", [ring("g", -.0013, .0013, .012, .0060, ST2)], at=[-.040, -.039, 0], repeat=lin(1, 13, 1, 0, .0064, 0), mode="sub"),
+             grp("thread", [ring("g", -.0013, .0013, .012, .0060, ST2)], at=[-.040, -.060, 0], repeat=lin(1, 20, 1, 0, .0062, 0), mode="sub"),
              ball("swivel", [-.040, .012, 0], .017, ST2), cylv("pad", .015, .024, .0125, ST2, x=-.040, round=.2),
              cylv("head", -.146, -.128, .0110, ST, x=-.040, round=.3),
              cylx("tommy", -.098, .012, .0048, ST, v=-.137), ball("knob", [-.098, -.137, 0], .015, ST), ball("knob2", [.012, -.137, 0], .015, ST)]
@@ -359,20 +365,17 @@ def vise():
     fixed = [box("body", [.052, .072, 0], [.078, .072, .074], B, round=.12, blend=.008),
              pl("throat", [(.013, .09), (.062, .09), (.048, .150), (.013, .150)], .110, B, soft=.006, blend=.008),
              box("anvil", [.085, .106, 0], [.050, .016, .060], B, round=.15, blend=.006),
-             box("way", [.02, .070, 0], [.20, .030, .032], B, mode="sub")]
-    move = [pl("jawbody", [(-.078, .048), (-.040, .048), (-.040, .150), (-.066, .150)], .110, B, soft=.006),
-            box("nose", [-.066, .066, 0], [.030, .048, .060], B, round=.2, blend=.008),
-            box("slide", [.020, .070, 0], [.170, .028, .030], B2),
-            cyl("boss", [-.084, .066, 0], .022, .022, B, axis="x", round=.2, blend=.004)]
-    screw = [cyl("screw", [-.014, .041, 0], .0095, .070, ST2, axis="x"),
-             grp("thread", [ring("g", -.0016, .0016, .015, .0070, ST2)], at=[-.038, .041, 0], rotate=[0, 0, -90], mode="sub"),
-             grp("threads", [box("c", [0, 0, 0], [.0032, .03, .03], ST2), cyl("k", [0, 0, 0], .0070, .006, ST2, axis="x", mode="sub")], at=[-.013, .041, 0], repeat=lin(7, 1, 1, .007, 0, 0), mode="sub")]
-    handle = [cyl("hub", [-.100, .066, 0], .016, .018, ST, axis="x", round=.25),
-              cyl("tommy", [-.103, .052, .0], .0062, .150, ST, rotate=[0, 0, 0]), ball("k", [-.103, .127, 0], .019, ST), ball("k2", [-.103, -.023, 0], .019, ST)]
-    # the bar hangs through the hub: lifted so that its lower knob clears the bench
-    handle = [handle[0], cyl("tommy", [-.103, .066, .030], .0062, .150, ST, rotate=[62, 0, 0]),
-              ball("k", [-.103, .066+.075*cs(62), .030+.075*sn(62)], .019, ST), ball("k2", [-.103, .066-.075*cs(62), .030-.075*sn(62)], .019, ST)]
-    handle[1]["at"] = [-.103, .066, 0]; handle[2]["at"] = [-.103, round(.066+.075*cs(62), 5), round(.075*sn(62), 5)]; handle[3]["at"] = [-.103, round(.066-.075*cs(62), 5), round(-.075*sn(62), 5)]
+             box("way", [.02, .082, 0], [.20, .030, .032], B, mode="sub")]
+    move = [pl("jawbody", [(-.078, .030), (-.040, .030), (-.040, .150), (-.066, .150)], .110, B, soft=.006),
+            box("nose", [-.066, .052, 0], [.030, .048, .060], B, round=.2, blend=.008),
+            box("slide", [.020, .082, 0], [.170, .028, .030], B2),
+            cyl("boss", [-.084, .050, 0], .022, .022, B, axis="x", round=.2, blend=.004)]
+    screw = [cyl("screw", [-.014, .050, 0], .0095, .070, ST2, axis="x"),
+             grp("thread", [ring("g", -.0016, .0016, .015, .0070, ST2)], at=[-.038, .050, 0], rotate=[0, 0, -90], mode="sub"),
+             grp("threads", [box("c", [0, 0, 0], [.0032, .03, .03], ST2), cyl("k", [0, 0, 0], .0070, .006, ST2, axis="x", mode="sub")], at=[-.013, .050, 0], repeat=lin(7, 1, 1, .007, 0, 0), mode="sub")]
+    hy, ha = .050, 62
+    handle = [cyl("hub", [-.100, hy, 0], .016, .018, ST, axis="x", round=.25), cyl("tommy", [-.103, hy, 0], .0062, .150, ST, rotate=[ha, 0, 0]),
+              ball("k", [-.103, hy+.075*cs(ha), .075*sn(ha)], .019, ST), ball("k2", [-.103, hy-.075*cs(ha), -.075*sn(ha)], .019, ST)]
     def plate(n, x, face):
         return grp(n, [box("p", [x, .137, 0], [.014, .028, .118], DK), grp("serr", [box("c", [x+face*.007, 0, 0], [.004, .0024, .13], DK)], at=[0, .137, 0], repeat=lin(1, 4, 1, 0, .0062, 0), mode="sub")])
     def front(n, shapes): return [grp(n, shapes, rotate=[0, 90, 0])]
@@ -439,7 +442,8 @@ def utility_knife():
     cap = [pl("cap", [(.068, -.0185), (.094, -.013), (.096, .008), (.085, .019), (.068, .019)], .0195, "#e8b62c", soft=.004), disc("hole", .083, .001, .006, .05, "#e8b62c", mode="sub")]
     slider = [box("thumb", [.026, .004, .0075], [.030, .016, .0075], BLK, round=.2),
               grp("ribs", [box("r", [0, .004, .0115], [.0025, .02, .003], BLK)], at=[.026, 0, 0], repeat=lin(4, 1, 1, .007, 0, 0), mode="sub")]
-    blade = [pl("blade", [(-.096, -.0055), (-.080, .0135), (.000, .0135), (.000, -.0055)], .0034, "#d3d7dc"),
+    blade = [pl("blade", [(-.096, -.0055), (-.080, .0135), (.000, .0135), (.000, -.0055)], .0042, "#d3d7dc"),
+             box("edge", [-.050, -.0058, .0026], [.12, .006, .003], "#eef1f4", mode="sub", rotate=[36, 0, 0]),
              grp("snaps", [box("s", [0, .004, .0017], [.0012, .030, .0018], DK, rotate=[0, 0, -32])], at=[-.070, 0, 0], repeat=lin(3, 1, 1, .0135, 0, 0), mode="sub")]
     nose = [pl("nose", [(-.068, -.009), (-.052, -.019), (-.052, .019), (-.068, .016)], .0178, ST, soft=.002), box("slit", [-.057, .004, 0], [.02, .021, .0042], ST, mode="sub")]
     return "Snap-off knife 19 cm: red body, yellow cap, thumb slider, scored blade", [
@@ -480,7 +484,7 @@ def caulking_gun():
             grp("notch", [box("n", [0, .0072, 0], [.004, .004, .02], ST, rotate=[0, 0, 45])], at=[.122, 0, 0], repeat=lin(5, 1, 1, .008, 0, 0), mode="sub"),
             bent("hook", [(.142, 0, 0), (.172, 0, 0), (.184, -.018, 0), (.176, -.040, 0), (.160, -.038, 0)], .0063, ST, f=.018, seg=5),
             cylx("piston", -.076, -.064, .022, DK, round=.2)]
-    trig = [spl("trigger", [[.066, -.008, 0, .0095], [.058, -.040, 0, .0085], [.066, -.072, 0, .0078], [.084, -.100, 0, .0075]], DK),
+    trig = [fine("trigger", [spl("t", [[.066, -.008, 0, .0095], [.058, -.040, 0, .0085], [.066, -.072, 0, .0078], [.084, -.100, 0, .0075]], DK)], 10),
             disc("pin", .068, -.010, .0065, .030, ST2)]
     return "Caulking gun 38 cm: skeleton cradle, push rod with hook, piston, pistol grip and trigger", [
         layer("Steel", "steel", [flat("c", cradle, H)], finish="painted"), layer("Steel_rod", "steel", [flat("p", push, H)]), layer("Steel_trigger", "steel", [flat("t", trig, H)])], {
