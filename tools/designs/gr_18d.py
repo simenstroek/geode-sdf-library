@@ -4,6 +4,7 @@ sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
 from gr_03a import H, turned, walls, window, door, cut, hip, chimney, steps, rail, quad, attic, WHITE, GLASS
 from gr_03b import slab, gable, arched
+OUT.clear()   # only the pieces of this script, not those of the imported helpers
 
 
 def mesh(u0, u1, v0, v1, step, to3d, r, c):
