@@ -16,15 +16,15 @@ def turn(p, rot):
 def add(a, b): return P(*[p+q for p, q in zip(a, b)])
 
 
-def leaf(n, base, L, W, c, pitch=0, yaw=0, roll=0, dome=None, t=.0028, teeth=0, rib=None):
+def leaf(n, base, L, W, c, pitch=0, yaw=0, roll=0, dome=None, t=.004, teeth=0, rib=None, notch=.055):
     """Curved pointed leaf from its base along +z (after yaw), arched up; pitch<0 lifts the tip."""
     d = L*.14 if dome is None else dome; a, h = W/2, L/2
     R = (h*h+d*d)/(2*d); Rc = (a*a+h*h)/(2*a)
     kids = [ball("skin", [0, d-R, h], 2*R, c), ball("under", [0, d-R, h], 2*(R-t), c, mode="sub"),
-            cyl("left", [Rc-a, 0, h], Rc, 4*(d+.01), c, mode="intersect"), cyl("right", [a-Rc, 0, h], Rc, 4*(d+.01), c, mode="intersect"),
-            bx("keep", -W, W, -W, d+.01, -.01, L+.01, c, mode="intersect")]
+            cyl("left", [Rc-a, 0, h], Rc+.0009, 4*(d+.01), c, mode="intersect", blend=.0018), cyl("right", [a-Rc, 0, h], Rc+.0009, 4*(d+.01), c, mode="intersect", blend=.0018),
+            bx("keep", -W, W, -W, d+.01, 0, L*.93, c, mode="intersect", blend=.0025)]
     for i in range(teeth):
-        z = L*(.2+.62*i/max(1, teeth-1)); x = math.sqrt(Rc*Rc-(z-h)**2)-(Rc-a); r = L*.065
+        z = L*(.24+.5*i/max(1, teeth-1)) if teeth > 1 else L*.55; x = math.sqrt(Rc*Rc-(z-h)**2)-(Rc-a); r = L*notch
         kids.append(cyl(f"notch{i}", [x+r*.55, 0, z+r*.25], r, 4*(d+.01), c, mode="sub", mirror="x"))
     g = [grp("blade", kids)]
     if rib:
@@ -40,7 +40,7 @@ def seeds(n, spots, z, c, l, w):
 
 def halfsquash(prof, at, tilt, yaw, rind, flesh, pulp, seed, cav, skin=.004):
     """Half of a turned fruit, its cut face towards +z, leaning back by tilt. cav: (y centre, width, height) of the seed hollow."""
-    inner = [P(max(r-skin, .002), y+(skin if i == 0 else -skin if i == len(prof)-1 else 0)) for i, (r, y) in enumerate(prof)]
+    inner = [P(max(r-skin, .002), skin+y*(prof[-1][1]-2*skin)/prof[-1][1]) for r, y in prof]
     big = max(r for r, _ in prof)+.01; top = prof[-1][1]
     cut = lambda n, z, col: bx(n, -big, big, -.02, top+.02, -big, z, col, mode="intersect")
     cy, cw, ch = cav
@@ -87,9 +87,9 @@ def cherry_tomatoes():
 @piece("butternut_squash")
 def butternut_squash():
     # whole one 27 cm high, 13 cm at the bulb; a half beside it showing flesh and seeds
-    S0, S1, ST = "#e2b274", "#e9a02e", "#8f8250"
-    prof = [[.028, 0], [.055, .008], [.066, .038], [.065, .072], [.054, .11], [.040, .14], [.038, .175], [.041, .215], [.036, .245], [.018, .262], [.008, .265]]
-    whole = grp("whole", [lathe("body", [0, 0, 0], prof, S0)] + [rod(f"groove{i}", [.0675*math.cos(a), .012, .0675*math.sin(a)], [.0665*math.cos(a), .085, .0665*math.sin(a)], .0022, "#d3a064", mode="sub", blend=.004) for i, a in enumerate(math.tau*k/10 for k in range(10))], at=[-.055, 0, -.015])
+    S0, S1, ST = "#eabd80", "#f2a62c", "#8f8250"
+    prof = [[.028, 0], [.055, .008], [.066, .038], [.065, .072], [.056, .11], [.046, .14], [.043, .175], [.046, .215], [.040, .245], [.018, .262], [.008, .265]]
+    whole = grp("whole", [lathe("body", [0, 0, 0], prof, S0)], at=[-.055, 0, -.015])
     stem = [grp("stem0", [lathe("s", [0, 0, 0], [[.014, .260], [.009, .268], [.008, .286], [.011, .292]], ST)], at=[-.055, 0, -.015])]
     hp = [[r*.95, y*.88] for r, y in prof]
     a, b, c, d = halfsquash(hp, [.068, 0, .03], 22, -8, "#d9a466", S1, "#cf761c", "#f3dca0", (.055, .074, .083), .004)
@@ -110,15 +110,15 @@ def ribbed(n, H, R, k, c, c2=None, off=.42, w=.62, lean=8, blend=.004, start=0):
 @piece("acorn_squash")
 def acorn_squash():
     # 14 cm high, 15 cm across, dark green with an orange flank; half with seeds beside it
-    G, OR, Y, ST = "#2f4a2c", "#c4761f", "#f0b834", "#9a9058"
+    G, OR, Y, ST = "#3d5e36", "#d8862a", "#f0b834", "#9a9058"
     H, R = .128, .074
-    body = ribbed("body", H, R, 10, G, "#38562f", off=.45, w=.6, start=10)
+    body = ribbed("body", H, R, 10, G, "#47693a", off=.45, w=.6, start=10)
     tip = lathe("tip", [0, 0, 0], [[.006, -.004], [.045, .022]], G, blend=.012)
     patch = grp("patch", [ribbed("over", H, R*1.008, 10, OR, "#b9801f", off=.45, w=.6, start=10), ball("where", [.052, .040, .052], [.085, .070, .085], OR, mode="intersect")])
     whole = grp("whole", [grp("b", [body, tip]), patch], at=[-.05, .006, -.025])
     stem = [grp("stem0", [lathe("s", [0, 0, 0], [[.019, H-.016], [.009, H-.004], [.008, H+.018], [.011, H+.026]], ST)], at=[-.05, .006, -.025], rotate=[0, 0, -5])]
     prof = [[.006, 0], [.032, .016], [.055, .045], [.061, .072], [.052, .100], [.032, .114], [.008, .117]]
-    a, b, c, d = halfsquash(prof, [.064, 0, .045], 38, -12, "#2f4a2c", Y, "#d98a1e", "#f5e2ac", (.062, .060, .068), .004, skin=.0045)
+    a, b, c, d = halfsquash(prof, [.064, 0, .045], 38, -12, "#3d5e36", Y, "#d98a1e", "#f5e2ac", (.062, .060, .068), skin=.0045)
     st = grp("half_stem", [lathe("s", [0, 0, -.005], [[.008, .110], [.006, .126], [.008, .131]], ST)], at=a["at"], rotate=a["rotate"])
     return "Acorn squash, ribbed and dark green with an orange flank, and one half", [layer("Vegetable", "vegetable", [whole, a], rough=.45), layer("Vegetable_flesh", "vegetable", [b, c]), layer("Vegetable_seeds", "vegetable", [d]), layer("Vegetable_stem", "vegetable", stem+[st], rough=.8)], KITCHEN
 
@@ -126,7 +126,7 @@ def acorn_squash():
 @piece("portobello_mushroom")
 def portobello_mushroom():
     # cap 12 cm, lying tipped on its rim so the gills show; a cut slice beside it
-    CAP, GILL, DARK, ST, CUT = "#9a6d4b", "#6b4a3a", "#4a3228", "#d9c3a2", "#efe3cc"
+    CAP, GILL, DARK, ST, CUT = "#b4855c", "#7a5644", "#4a3228", "#d9c3a2", "#efe3cc"
     out = [[.058, 0], [.062, .008], [.058, .022], [.044, .036], [.022, .044], [.004, .046]]
     cap = grp("cap", [lathe("dome", [0, 0, 0], out, CAP), lathe("under", [0, 0, 0], [[.054, -.004], [.050, .008], [.034, .020], [.012, .025], [.002, .026]], CAP, mode="sub")])
     gills = grp("gills", [grp("fin", [bx("blade", .012, .053, .005, .030, -.0011, .0011, GILL)], rotate=[0, 360*i/34, 0]) for i in range(34)] +
@@ -138,12 +138,12 @@ def portobello_mushroom():
     # the slice: the section of a half mushroom, lying back with its face up
     def section(n, z0, z1, c, shrink=0):
         s = shrink
-        return grp(n, [grp("head", [lathe("d", [0, 0, 0], [[.042-s, s], [.045-s, .007], [.040-s, .020], [.028-s, .029-s], [.004, .034-s]], c), lathe("u", [0, 0, 0], [[.035, -.004], [.030, .008], [.016, .015], [.002, .016]], c, mode="sub")]),
+        return grp(n, [grp("head", [lathe("d", [0, 0, 0], [[.042-s, s], [.045-s, .007], [.040-s, .020], [.028-s, .029-s], [.004, .034-s]], c), lathe("u", [0, 0, 0], [[.032, -.004], [.026, .005], [.016, .009], [.002, .010]], c, mode="sub")]),
                        lathe("foot", [0, 0, 0], [[.011-s, -.038+s], [.0135-s, -.032], [.010-s, -.008], [.0125-s, .020]], c),
                        bx("slab", -.06, .06, -.05, .05, z0, z1, c, mode="intersect")])
-    sl = [section("skin", -.012, 0, CAP), section("meat", -.010, .0016, CUT, .0032),
-          grp("gill_l", [rod("g", [-.033, .003, .0012], [-.012, .016, .0012], .0035, GILL, round_=1), rod("g2", [.033, .003, .0012], [.012, .016, .0012], .0035, GILL, round_=1)])]
-    w2 = lambda n, g: grp(n, g, at=[.056, .0265, .040], rotate=[-52, -18, 42])
+    sl = [section("skin", -.022, 0, CAP), section("meat", -.020, .0016, CUT, .0032),
+          grp("gill_l", [rod("g", [-.029, .002, .0012], [-.010, .0105, .0012], .0028, GILL, round_=1), rod("g2", [.029, .002, .0012], [.010, .0105, .0012], .0028, GILL, round_=1)])]
+    w2 = lambda n, g: grp(n, g, at=[.040, .030, .030], rotate=[-34, -12, 28])
     return "Portobello mushroom tipped to show its gills, with a cut slice", [
         layer("Vegetable_cap", "vegetable", [w("cap0", [cap]), w2("slice_skin", [sl[0]])], rough=.65),
         layer("Vegetable_gills", "vegetable", [w("gills0", [gills, bed]), w2("slice_gills", [sl[2]])], rough=.8),
@@ -172,13 +172,13 @@ def basil():
     top = [0, .055, 0]
     stem = [stalk("stem", [(.004, .003, .012), (-.002, .028, -.002), top], .0038, ST), stalk("tip", [top, (.002, .074, .002)], .0026, ST)]
     lv = []
-    for i, (yaw, L, W, p) in enumerate(((-58, .088, .056, 24), (66, .090, .054, 22), (-132, .074, .046, -4), (142, .078, .048, 2))):
+    for i, (yaw, L, W, p) in enumerate(((-58, .088, .062, 24), (66, .090, .060, 22), (-132, .074, .052, -8), (142, .078, .054, -2))):
         base = add(top, turn([0, 0, .012], [0, yaw, 0]))
         stem.append(rod(f"pet{i}", top, base, .0024, ST, round_=1))
-        lv.append(leaf(f"leaf{i}", base, L, W, A if i < 2 else B, pitch=p, yaw=yaw, dome=L*.16, rib=V))
+        lv.append(leaf(f"leaf{i}", base, L, W, A if i < 2 else B, pitch=p, yaw=yaw, dome=L*.2, rib=V))
     for i, yaw in enumerate((12, 196)):
         lv.append(leaf(f"young{i}", [0, .072, 0], .042, .027, C, pitch=-24, yaw=yaw, dome=.009, rib=V))
-    loose = leaf("loose", [.012, .001, .064], .050, .029, C, pitch=-4, yaw=62, dome=.010, rib=V)
+    loose = leaf("loose", [.004, .001, .012], .050, .029, C, pitch=-4, yaw=62, dome=.010, rib=V)
     return "Basil sprig with domed oval leaves and one loose leaf", [layer("Herb", "herb", lv+[loose], rough=.5), layer("Herb_stem", "herb", stem)], KITCHEN
 
 
@@ -190,22 +190,22 @@ def mint():
     for s, (base, top, turn0) in enumerate((((.0, .003, .01), (-.030, .070, -.006), 35), ((.006, .003, .008), (.045, .052, -.022), 80))):
         mid = [(base[0]+top[0])/2, top[1]*.55, (base[2]+top[2])/2]
         stem.append(stalk(f"stem{s}", [base, mid, top], .003, ST))
-        for tier, (at, L, pitch, col) in enumerate(((mid, .056, 16, A), (top, .046, -4, B), (top, .028, -42, C))):
+        for tier, (at, L, pitch, col) in enumerate(((mid, .064, 14, A), (top, .054, -8, B), (top, .032, -44, C))):
             n = 4 if s == 0 else 3 if tier < 2 else 2
             for i in range(n):
                 yaw = turn0+360*i/n+tier*47
                 p = add(at, turn([0, 0, .008], [0, yaw, 0]))
                 stem.append(rod(f"pet{s}{tier}{i}", at, p, .0019, ST, round_=1))
-                lv.append(leaf(f"leaf{s}{tier}{i}", p, L, L*.6, col, pitch=pitch+(6 if i % 2 else -3), yaw=yaw, dome=L*.11, teeth=5, rib=V))
-    lv += [leaf("loose0", [.020, .001, .058], .038, .024, B, yaw=110, dome=.005, teeth=5, rib=V), leaf("loose1", [-.010, .001, .066], .032, .020, C, yaw=38, dome=.004, teeth=5, rib=V)]
+                lv.append(leaf(f"leaf{s}{tier}{i}", p, L, L*.66, col, pitch=pitch+(6 if i % 2 else -3), yaw=yaw, dome=L*.13, teeth=5, rib=V, notch=.052))
+    lv += [leaf("loose0", [.006, .001, .008], .038, .024, B, yaw=110, dome=.005, teeth=5, rib=V), leaf("loose1", [.000, .001, .010], .032, .020, C, yaw=38, dome=.004, teeth=5, rib=V)]
     return "Mint sprigs with pointed toothed leaves", [layer("Herb", "herb", lv, rough=.6), layer("Herb_stem", "herb", stem)], KITCHEN
 
 
-def lobes(n, base, size, c, pitch, yaw, roll=0, curl=.16, teeth=2, fan=58, round_=.78):
+def lobes(n, base, size, c, pitch, yaw, roll=0, curl=.16, teeth=2, fan=58, round_=.78, notch=.055):
     """Leaf in three lobes from one point, each notched at the tip end."""
     kids = []
     for i, (a, f) in enumerate(((0, 1.0), (-fan, .82), (fan, .82))):
-        L = size*f; kids.append(leaf(f"lobe{i}", [0, i*.0003, 0], L, L*round_, c, yaw=a, pitch=-6 if i else 0, dome=L*curl, teeth=teeth, t=.0028))
+        L = size*f; kids.append(leaf(f"lobe{i}", [0, i*.0003, 0], L, L*round_, c, yaw=a, pitch=-6 if i else 0, dome=L*curl, teeth=teeth, t=.0042, notch=notch))
     return grp(n, kids, at=P(*base), rotate=[pitch, yaw, roll])
 
 
@@ -229,12 +229,12 @@ def parsley():
     stems = bunch(tips, foot, rnd, ST)
     lv = []
     for i, t in enumerate(tips):
-        for k in range(3):
+        for k in (0, 1+i % 2):
             yaw = 135+(k-1)*105+rnd.uniform(-30, 30)
-            lv.append(lobes(f"l{i}_{k}", add(t, [0, (k-1)*.004-.002, 0]), rnd.uniform(.024, .029), (A, B, C)[(i+k) % 3], rnd.uniform(-46, -12) if k else -58, yaw, rnd.uniform(-20, 20), curl=.3, teeth=3, fan=52))
+            lv.append(lobes(f"l{i}_{k}", add(t, [0, (k-1)*.004-.002, 0]), rnd.uniform(.024, .029), (A, B, C)[(i+k) % 3], rnd.uniform(-46, -12) if k else -58, yaw, rnd.uniform(-20, 20), curl=.2, teeth=1, fan=55, round_=.68, notch=.1))
     # loose sprig in front
-    stems += [stalk("sprig", [(.030, .0022, .078), (.058, .006, .062), (.082, .006, .052)], .002, ST)]
-    lv += [lobes(f"s{i}", p, .022, B, -10, yaw, curl=.24, teeth=3) for i, (p, yaw) in enumerate((([.082, .002, .052], 100), ([.064, .003, .060], 160), ([.066, .003, .060], 30)))]
+    stems += [stalk("sprig", [(-.034, .009, .036), (.030, .004, .072), (.082, .006, .052)], .002, ST)]
+    lv += [lobes(f"s{i}", p, .022, B, -10, yaw, curl=.18, teeth=1, round_=.68, notch=.1) for i, (p, yaw) in enumerate((([.082, .002, .052], 100), ([.064, .003, .060], 160), ([.066, .003, .060], 30)))]
     tie = [grp("tie", [torus(f"band{i}", [0, 0, i*.0045], .0125, .0022, TIE, axis="z") for i in range(2)], at=[-.040, .0125, .033], rotate=[-8, 128, 0])]
     return "Bunch of curly parsley, tied, with a loose sprig", [layer("Herb", "herb", lv, rough=.7), layer("Herb_stem", "herb", stems), layer("Rope", "rope", tie)], KITCHEN
 
@@ -249,14 +249,15 @@ def cilantro():
     stems = bunch(tips, foot, rnd, ST, .0019)
     lv = []
     for i, t in enumerate(tips):
-        lv.append(lobes(f"a{i}", t, .030, (A, B, C)[i % 3], -18, 130+rnd.uniform(-35, 35), rnd.uniform(-15, 15), curl=.09, teeth=2, fan=72, round_=.9))
-        u = [t[0]-.024+rnd.uniform(-.008, .008), t[1]*.82, t[2]+.018+rnd.uniform(-.008, .008)]
+        lv.append(lobes(f"a{i}", t, .034, (A, B, C)[i % 3], -30, 130+rnd.uniform(-35, 35), rnd.uniform(-15, 15), curl=.1, teeth=2, fan=66, round_=.72, notch=.085))
+        m = (foot[0]*.55, .010, foot[2]*.55); u = [m[j]+(t[j]-m[j])*.68 for j in range(3)]
         side = 1 if i % 2 else -1
-        v = [u[0]+side*.022, u[1]+.004, u[2]+side*.018]
+        if i > 5: continue
+        v = [u[0]+side*.022, u[1]+.008, u[2]+side*.018]
         stems.append(rod(f"twig{i}", u, v, .0014, ST, round_=1))
-        lv.append(lobes(f"b{i}", v, .024, (B, C, A)[i % 3], -8, 130+side*75, side*14, curl=.09, teeth=2, fan=72, round_=.9))
-    stems += [stalk("sprig", [(.024, .0022, .084), (.052, .005, .070), (.076, .005, .060)], .0018, ST)]
-    lv += [lobes(f"s{i}", p, .023, B, -6, yaw, curl=.08, teeth=2, fan=72, round_=.9) for i, (p, yaw) in enumerate((([.076, .002, .060], 108), ([.058, .002, .068], 165), ([.060, .002, .068], 40)))]
+        lv.append(lobes(f"b{i}", v, .028, (B, C, A)[i % 3], -20, 130+side*75, side*14, curl=.1, teeth=2, fan=66, round_=.72, notch=.085))
+    stems += [stalk("sprig", [(-.038, .009, .038), (.028, .003, .078), (.076, .005, .060)], .0019, ST)]
+    lv += [lobes(f"s{i}", p, .027, B, -6, yaw, curl=.08, teeth=2, fan=66, round_=.72, notch=.085) for i, (p, yaw) in enumerate((([.076, .002, .060], 108), ([.058, .002, .068], 165), ([.060, .002, .068], 40)))]
     return "Bunch of cilantro with flat rounded three-lobed leaves and a loose sprig", [layer("Herb", "herb", lv, rough=.65), layer("Herb_stem", "herb", stems)], KITCHEN
 
 
@@ -284,9 +285,9 @@ def rosemary():
                 needles.append(rod(f"n_{n}_{j}_{sgn}", at, e, .0019, A if (j+sgn) % 3 else B, round_=1))
         d = [q-p for p, q in zip(pts[-2], pts[-1])]; l = math.hypot(*d)
         needles.append(rod(f"tip_{n}", pts[-1], [pts[-1][i]+d[i]/l*ln*.6 for i in range(3)], .0019, A, round_=1))
-    sprig("a", [(-.085, .004, .062), (-.040, .009, .030), (.008, .013, -.020), (.050, .016, -.078)], 24, .026, .14)
-    sprig("b", [(-.060, .006, .044), (-.012, .010, .030), (.040, .010, .004), (.088, .012, -.034)], 20, .025, .1)
-    sprig("c", [(.000, .0035, .082), (.036, .006, .064), (.078, .007, .048)], 12, .021, .08)
+    sprig("a", [(-.085, .004, .062), (-.040, .009, .030), (.008, .013, -.020), (.050, .016, -.078)], 24, .030, .14)
+    sprig("b", [(-.060, .006, .044), (-.012, .010, .030), (.040, .010, .004), (.088, .012, -.034)], 20, .029, .1)
+    sprig("c", [(-.030, .006, .040), (.018, .006, .064), (.070, .007, .056)], 13, .023, .2)
     return "Rosemary sprigs with needle leaves", [layer("Herb", "herb", needles, rough=.7), layer("Herb_stem", "herb", wood)], KITCHEN
 
 
@@ -309,7 +310,7 @@ def gourd():
     whole = grp("whole", [body]+warts, at=at)
     stem = [grp("stem0", [stalk("s", [(0, H-.012, 0), (.001, H+.016, 0), (.012, H+.030, .002), (.028, H+.032, .002)], .0055, ST), lathe("base", [0, 0, 0], [[.016, H-.016], [.006, H-.002]], ST)], at=at)]
     prof = [[.012, 0], [.038, .012], [.054, .038], [.052, .062], [.036, .084], [.018, .097], [.006, .100]]
-    a, b, c, d = halfsquash(prof, [.060, 0, .042], 34, -14, "#4c6e34", FL, "#d8921f", "#f7e6b4", (.047, .052, .060), .004, skin=.0045)
+    a, b, c, d = halfsquash(prof, [.060, 0, .042], 34, -14, "#4c6e34", FL, "#d8921f", "#f7e6b4", (.047, .052, .060), skin=.0045)
     hw = grp("half_warts", [ball(f"w{i}", [r*math.cos(math.radians(q)), y, r*math.sin(math.radians(q))], .0095, W if i % 2 else Y) for i, (r, y, q) in enumerate(((.052, .042, -8), (.050, .062, -35), (.036, .020, -25), (.052, .040, -172), (.048, .066, -148), (.034, .084, -30), (.036, .018, -160), (.050, .038, -90)))], at=a["at"], rotate=a["rotate"])
     st = grp("half_stem", [stalk("s", [(0, .096, -.006), (.002, .114, -.007), (.012, .124, -.007)], .0042, ST)], at=a["at"], rotate=a["rotate"])
     return "Striped warty ornamental gourd and one half with seeds", [layer("Vegetable", "vegetable", [whole, a, hw], rough=.5), layer("Vegetable_flesh", "vegetable", [b, c]), layer("Vegetable_seeds", "vegetable", [d]), layer("Vegetable_stem", "vegetable", stem+[st], rough=.8)], KITCHEN
@@ -349,7 +350,7 @@ def mixed_nuts():
     for i, ((r, a, y), k) in enumerate(zip(spots, order)):
         a_ = math.radians(a)
         ns.append(nut(f"nut{i}", k, [r*math.cos(a_), y, r*math.sin(a_)], [rnd.uniform(-18, 18), rnd.uniform(0, 360), rnd.uniform(-18, 18)]))
-    ns += [nut("out_cashew", "cashew", [.046, .0058, .082], [0, 160, 0]), nut("out_pecan", "pecan", [.082, .006, .052], [0, -35, 0])]
+    ns += [nut("out_cashew", "cashew", [.020, .0058, .046], [0, 160, 0]), nut("out_pecan", "pecan", [.041, .006, .045], [0, -35, 0])]
     return "Bowl of mixed nuts: walnuts, almonds, pecans, cashews, hazelnuts", [layer("Ceramic", "ceramic", bowl, finish="glazed"), layer("Nut", "nut", [heap]+ns, rough=.6)], KITCHEN
 
 
@@ -362,7 +363,7 @@ def berry(n, at, rot, seeds_=True):
     cal.append(rod("stem", [0, .041, 0], [.002, .053, 0], .0022, G, round_=1))
     pips = []
     if seeds_:
-        for i, (y, r, a0) in enumerate(((.013, .0145, 0), (.023, .0188, 25), (.033, .0200, 5))):
+        for i, (y, r, a0) in enumerate(((.013, .0153, 0), (.023, .0196, 25), (.033, .0208, 5))):
             for k_ in range(7):
                 a = math.radians(a0+51.4*k_)
                 pips.append(ball(f"pip{i}_{k_}", [r*math.sin(a), y, r*math.cos(a)], .0027, Y))
@@ -386,10 +387,10 @@ def strawberry_basket():
     for i, (x, y, z, rx, ry, rz) in enumerate(((-.030, .057, .028, 8, 0, 22), (.026, .055, .030, 16, 30, -20), (-.032, .058, -.022, -16, 50, 20), (.031, .058, -.024, -14, 10, -24), (.000, .077, -.004, -6, 20, 5), (.001, .050, .020, 30, 70, 4), (.0, .048, -.032, -20, 0, 0))):
         berries.append(berry(f"berry{i}", [x, y, z], [rx, ry, rz]))
     # half a berry, cut face up and towards the front
-    prof = lambda s: [[.0025, s], [.011-s*.7, .008+s*.5], [.019-s, .022], [.0205-s, .032], [.016-s, .040-s*.5], [.006, .043-s]]
+    prof = lambda s: [[.0025, s], [.011-s*.7, .008+s*.5], [.019-s, .022], [.0205-s, .032], [.016-s, .040-s*.5], [.006, .043-s*.3]]
     half = lambda n, s, z, c: grp(n, [lathe("b", [0, 0, 0], prof(s), c), bx("cut", -.03, .03, -.01, .05, -.03, z, c, mode="intersect")])
     hp = [half("skin", 0, -.0008, R_), half("pale", .0022, .0004, F), half("red", .0065, .0012, FL), grp("core", [ball("c", [0, .028, .0006], [.007, .022, .0018], "#f8d8cc")])]
-    hw = lambda n, g: grp(n, g, at=[.072, .0185, .072], rotate=[-66, -25, -28])
+    hw = lambda n, g: grp(n, g, at=[.060, .0185, .064], rotate=[-66, -25, -28])
     hcal = [leaf(f"hsep{i}", [0, .042, -.006], .018, .0085, "#4c8a2c", yaw=a, pitch=8, dome=.0035) for i, a in enumerate((-90, -40, 30, 90, 180))]
     return "Punnet of strawberries with half a berry", [
         layer("Wood", "pine", [body, liner, rim]),
@@ -408,7 +409,7 @@ def crate_of_oranges():
         crate.append(grp(f"long{i}", [bx("slat", -.162, .162, y0, y1, .122, .133, W, round=.08)], mirror="z"))
         crate.append(grp(f"short{i}", [bx("slat", .150, .161, y0, y1, -.1225, .1225, W, round=.08)], mirror="x"))
     fruit, stems = [], []
-    for i, (x, y, z) in enumerate(((-.094, .100, .040), (.008, .105, .066), (.094, .100, .020), (-.048, .100, -.056), (.060, .100, -.060), (-.006, .172, -.006), (-.090, .055, -.05), (.06, .055, .05), (-.04, .055, .05))):
+    for i, (x, y, z) in enumerate(((-.094, .100, .040), (.008, .105, .066), (.094, .100, .020), (-.048, .100, -.056), (.060, .100, -.060), (-.006, .160, -.006), (-.090, .055, -.05), (.06, .055, .05), (-.04, .055, .05))):
         fruit.append(ball(f"o{i}", [x, y, z], [.088, .084, .088], OR if i % 2 else "#f59a1c"))
         if i < 6: stems.append(grp(f"nib{i}", [cyl("n", [0, .0415, 0], .0055, .005, G, round=.4)] + [rod(f"p{k}", [0, .0412, 0], [.011*math.cos(k*1.26), .0405, .011*math.sin(k*1.26)], .0022, G, round_=1) for k in range(5)], at=[x, y, z], rotate=[14 if z > 0 else -8, 0, -x*120]))
     def disc(n, r, z0, z1, c, **k): return cyl(n, [0, 0, (z0+z1)/2], r, z1-z0, c, axis="z", **k)
@@ -426,20 +427,20 @@ def crate_of_oranges():
 @piece("cassava")
 def cassava():
     # two tapering roots, 30 and 22 cm, brown bark-like skin, the front one cut to the white
-    SK, SK2, PA, WH, RIM = "#7a5236", "#8c6342", "#b6926c", "#f4eee0", "#cfa98a"
+    SK, SK2, PA, WH, RIM = "#7a5236", "#96704e", "#c9a880", "#f4eee0", "#cfa98a"
     def root(n, prof, patches, rings):
         k = [lathe("body", [0, 0, 0], prof, SK, axis="y")]
         def rad_at(y): return next((a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]) for a, b in zip(prof, prof[1:]) if a[1] <= y <= b[1]), prof[-1][0])
         extra = [torus(f"ring{i}", [0, y, 0], rad_at(y)-.0006, .0016, SK2) for i, y in enumerate(rings)]
-        pale = [grp(f"p{i}", [ball("s", [0, 0, rad_at(y)-.0022], [.011, .026, .0062], PA)], at=[0, y, 0], rotate=[0, a, 0]) for i, (y, a) in enumerate(patches)]
+        pale = [grp(f"p{i}", [ball("s", [0, 0, rad_at(y)-.0019], [.015, .03, .0062], PA)], at=[0, y, 0], rotate=[0, a, 0]) for i, (y, a) in enumerate(patches)]
         return k+extra, pale
     p1 = [[.022, 0], [.029, .02], [.036, .09], [.035, .16], [.029, .23], [.018, .265], [.012, .285], [.015, .297]]
     a, ap = root("a", p1, [(.05, 20), (.09, -30), (.14, 35), (.17, -5), (.21, 55), (.11, 60), (.23, -40)], [.035, .075, .125, .185, .235])
     p2 = [[.035, 0], [.038, .03], [.036, .09], [.028, .15], [.016, .175], [.012, .195], [.014, .205]]
     b, bp = root("b", p2, [(.04, 25), (.08, -20), (.11, 45), (.14, 0)], [.028, .065, .105, .148])
     face = [cyl("rim", [0, -.0008, 0], .0345, .004, RIM, round=.1), cyl("white", [0, -.0018, 0], .0305, .0045, WH, round=.1), cyl("core", [0, -.0036, 0], .0045, .003, "#d8c9a8", round=.2)]
-    wa = lambda n, g: grp(n, g, at=[-.105, .037, .060], rotate=[0, 36, -90])
-    wb = lambda n, g: grp(n, g, at=[.012, .037, .090], rotate=[0, 42, -90])
+    wa = lambda n, g: grp(n, [grp("lie", g, rotate=[0, 0, -90])], at=[-.130, .036, .040], rotate=[0, 46, 0])
+    wb = lambda n, g: grp(n, [grp("lie", g, rotate=[0, 0, -90])], at=[-.050, .038, .060], rotate=[0, 46, 0])
     nib = [cyl("end", [0, -.001, 0], .019, .006, RIM, round=.3)]
     return "Two cassava roots, one cut showing the white inside", [
         layer("Vegetable", "vegetable", [wa("a", a), wb("b", b)], rough=.85), layer("Vegetable_patches", "vegetable", [wa("ap", ap), wb("bp", bp)], rough=.85),
@@ -466,23 +467,23 @@ def fennel():
     BU, B2, LN, ST, FR = "#e9edd6", "#dde6bf", "#b9cc8a", "#9fc065", "#5d8c34"
     rnd = random.Random(5)
     bulb = grp("bulb", [ball("heart", [0, .048, 0], [.088, .096, .062], BU),
-                        ball("sheath_l", [-.023, .045, .004], [.060, .090, .060], B2, blend=.002), ball("sheath_r", [.024, .048, -.002], [.058, .094, .058], BU, blend=.002),
+                        ball("sheath_l", [-.027, .043, .006], [.058, .086, .060], B2, blend=.0005), ball("sheath_r", [.028, .046, .000], [.056, .090, .058], B2, blend=.0005),
                         lathe("neck", [0, 0, 0], [[.030, .06], [.020, .105]], BU, blend=.012), cyl("foot", [0, .006, 0], .022, .012, "#d8cfa8", round=.3, blend=.004)] +
                [grp(f"vein{i}", [torus("t", [0, 0, 0], .046, .0014, LN, axis="x")], at=[x, .048, 0], rotate=[0, 0, 0]) for i, x in enumerate(())])
     veins = [bent(f"vein{i}", [(x*.45, .010, .023), (x, .030, z), (x*1.02, .055, z+.001), (x*.62, .088, z*.72)], .0014, LN, f=.015) for i, (x, z) in enumerate(((-.030, .0295), (-.012, .0300), (.008, .0305), (.028, .0285)))]
     stalks, tufts = [], []
     for i, (bx_, tx, ty, tz) in enumerate(((-.022, -.050, .165, .002), (-.006, -.014, .185, -.012), (.012, .022, .175, -.004), (.024, .050, .150, .006))):
         stalks.append(rod(f"stalk{i}", [bx_, .080, 0], [tx, ty, tz], .0095 if i % 3 else .0085, ST, round_=.15))
-    tufts += frond("a", [-.006, .100, .008], FR, rnd, 1.25) + frond("b", [.012, .112, -.008], FR, rnd, 1.0)
+    tufts += frond("a", [-.006, .100, .008], FR, rnd, 1.7) + frond("b", [.012, .110, -.008], FR, rnd, 1.45)
     at = [-.042, 0, -.022]
     w = lambda n, g: grp(n, g, at=at)
     # half bulb: cut face towards the front, its layers as nested arches
     def half(n, w_, h, y, z, c):
         return grp(n, [ball("o", [0, y, 0], [w_, h, .050], c), lathe("neck", [0, 0, 0], [[w_*.30, y+h*.15], [w_*.20, y+h*.62]], c, blend=.010), bx("cut", -.06, .06, -.01, .14, -.04, z, c, mode="intersect")])
     layers_ = [half("h0", .076, .088, .044, 0, BU), half("h1", .058, .070, .039, .0012, LN), half("h2", .050, .064, .037, .0022, BU), half("h3", .032, .046, .030, .0032, LN), half("h4", .024, .040, .028, .0042, "#f2f2dc")]
-    hs = [rod("hs0", [-.008, .060, -.010], [-.022, .128, -.012], .0075, ST, round_=.15), rod("hs1", [.008, .060, -.010], [.030, .118, -.012], .0075, ST, round_=.15), cyl("core", [0, .008, .001], .011, .012, "#d8cfa8", round=.3)]
+    hs = [rod("hs0", [-.008, .060, -.010], [-.022, .128, -.012], .0075, ST, round_=.15), rod("hs1", [.008, .060, -.010], [.030, .118, -.012], .0075, ST, round_=.15), cyl("core", [0, .012, .001], .011, .012, "#d8cfa8", round=.3)]
     hf = frond("c", [0, .072, -.006], FR, rnd, .9)
-    wh = lambda n, g: grp(n, g, at=[.062, .006, .040], rotate=[-20, -12, -10])
+    wh = lambda n, g: grp(n, g, at=[.044, .006, .028], rotate=[-20, -12, -10])
     return "Fennel bulb with cut stalks and feathery fronds, and a halved bulb", [
         layer("Vegetable", "vegetable", [w("bulb0", [bulb]), wh("half0", layers_)], rough=.55),
         layer("Vegetable_stem", "vegetable", [w("veins", veins), w("stalks", stalks), wh("half_stalks", hs)], rough=.6),
