@@ -35,12 +35,12 @@ def toes(n, x, y, z, c, r, L, spread, sx, k=(-1, 0, 1), yb=None):
     return [T(f"{n}{i}", [(x, yb, z, r*1.15), (x+sx*.0+a*spread*.6, y*.8, z+L*.6, r), (x+a*spread, r, z+L-abs(a)*L*.18, r*.75)], c, r*.5) for i, a in enumerate(k)]
 
 # ================================================================== whales: 10 units long, nose at +z
-def fluke(y, z, span, chord, th, c, tilt=18, under=None, notch=.0):
+def fluke(y, z, span, chord, th, c, tilt=18, under=None, tip=.04):
     "two swept lobes at the end of the tail"
     up = (0, math.cos(math.radians(tilt)), math.sin(math.radians(tilt)))
     d = math.tan(math.radians(tilt))
     P = lambda x, back, r: (x, y+back*d, z-back, r)
-    out = [blade("fluke", [P(0, -.15, .38*chord), P(.30*span, .25*chord, .34*chord), P(.66*span, .62*chord, .20*chord), P(span, 1.08*chord, .04*chord)], th, c, up, blend=.14, mirror="x")]
+    out = [blade("fluke", [P(0, -.15, .38*chord), P(.30*span, .25*chord, .34*chord), P(.66*span, .62*chord, .20*chord), P(span, 1.08*chord, tip*chord)], th, c, up, blend=.14, mirror="x")]
     if under: out.append(blade("fluke_under", [(p[0], p[1]-th*.33, p[2], p[3]*.72) for p in (P(.12, .02*chord, .38*chord), P(.30*span, .28*chord, .34*chord), P(.66*span, .65*chord, .2*chord))], th*.55, under, up, blend=0, mirror="x"))
     return out
 
@@ -72,7 +72,7 @@ def mottle(core, spots, c, n="mottle"):
 
 @piece("blue_whale")
 def blue_whale():   # 25 m: long and slender, flat broad head, tiny fin far back
-    bl, lt, pale, dk = "#5f7d99", "#d3dbe0", "#8aa3b9", "#2e4257"
+    bl, lt, pale, dk = "#6c8ba8", "#dbe2e6", "#9ab2c6", "#34495f"
     core = [T("body_trunk", [(0, 1.62, 3.0, .76), (0, 1.66, 1.6, .91), (0, 1.62, .0, .86), (0, 1.75, -1.6, .58), (0, 2.15, -2.9, .34), (0, 2.75, -3.95, .18), (0, 3.0, -4.45, .12)], bl)]
     head = [E("head_upper", (0, 1.76, 3.05), (1.68, .88, 3.9), bl, .25),
             E("head_splash", (0, 2.16, 3.05), (.62, .34, .9), bl, .25),
@@ -96,7 +96,7 @@ def blue_whale():   # 25 m: long and slender, flat broad head, tiny fin far back
 
 @piece("humpback_whale")
 def humpback():   # 14 m: stocky, knobbed head, very long white-edged flippers, ragged flukes
-    g, wh, dk = "#3c4a5c", "#e4e7e6", "#1c242e"
+    g, wh, dk = "#566880", "#e8ebea", "#26303c"
     core = [T("body_trunk", [(0, 2.35, 2.8, .88), (0, 2.45, 1.4, 1.20), (0, 2.38, -.2, 1.10), (0, 2.45, -1.7, .72), (0, 2.80, -3.0, .40), (0, 3.40, -3.95, .21), (0, 3.65, -4.4, .15)], g)]
     head = [E("head_upper", (0, 2.40, 3.20), (1.50, .92, 3.5), g, .3),
             E("head_splash", (0, 2.82, 2.75), (.66, .42, .9), g, .25),
@@ -114,9 +114,9 @@ def humpback():   # 14 m: stocky, knobbed head, very long white-edged flippers, 
     flip = [blade("leg_flipper", fl, .22, g, nrm, blend=.14, mirror="x"),
             blade("leg_flipper_under", [(p[0], p[1]-.08, p[2], p[3]*.82) for p in fl], .13, wh, nrm, blend=0, mirror="x")]
     lead = [(1.25, 1.62, 1.58), (1.85, 1.16, 1.34), (2.38, .80, .86), (2.80, .50, .14), (3.10, .30, -.52)]
-    flip += [B(f"leg_bump{i}", p, .24-.018*i, wh, .03, mirror="x") for i, p in enumerate(lead)]
+    flip += [T("leg_edge", [(*p, .12-.012*i) for i, p in enumerate(lead)], wh, .03, mirror="x")]
+    flip += [B(f"leg_bump{i}", p, .29-.022*i, wh, .08, mirror="x") for i, p in enumerate(lead[:-1])]
     tail = fluke(3.66, -4.32, 1.75, .95, .18, g, 22, under=wh)
-    tail += [B(f"notch{i}", (x, 3.66+(b)*.40, -4.32-b), .19, g, .04, mirror="x") for i, (x, b) in enumerate(((.45, .66), (.80, .84), (1.15, 1.0)))]
     grooves = [line(f"groove{i}", hb, [sray(1)(z, y) for z, y in pts], .042, "#939ca2", .0, mirror="x") for i, pts in enumerate((
         ((4.5, 1.74), (3.5, 1.52), (2.2, 1.50), (.9, 1.55)), ((4.2, 1.52), (3.2, 1.25), (2.0, 1.22), (1.0, 1.35)), ((3.7, 1.28), (2.9, 1.04), (1.8, 1.02))))]
     grooves += [line("groove_mid", hb, [(A([0, -5, z]), A([0, 1., 0])) for z in (4.2, 3.0, 1.8, .8)], .042, "#939ca2", .0)]
@@ -126,11 +126,11 @@ def humpback():   # 14 m: stocky, knobbed head, very long white-edged flippers, 
     flank = patches("flank", core, [E("f", (.9, 1.55, -1.15), (.9, .75, 1.9), wh, mirror="x", rot=(-12, 0, 0))], wh, .01, only=["body_"], blend=0)
     blow = [E("blowhole", (0, 3.02, 2.72), (.10, .14, .30), dk, .01, mode="sub", mirror="x")]
     return done("Humpback whale swimming: dark slate back, white grooved throat, knobs on the head and jaw, very long flippers with white knobbed front edges, a small humped fin and broad ragged flukes.",
-                hb, [*core, *head, *knobs, *fin, *flip, *tail, flank, *grooves, *mouth, *blow], (0, 2.9, 3.2), 1.4, eyes=eyes, hsize=1.6, coat_mat="skin", coat_name="Skin", thick=.2, setting=("harbour",))
+                hb, [*core, *head, *knobs, *fin, *flip, *tail, *grooves, *mouth, *blow], (0, 2.9, 3.2), 1.4, eyes=eyes, hsize=1.6, coat_mat="skin", coat_name="Skin", thick=.2, setting=("harbour",))
 
 @piece("sperm_whale")
 def sperm_whale():   # 16 m: square head a third of the length, thin underslung jaw
-    g, dk, pale, pk = "#6b6f73", "#3c4044", "#868a8d", "#c99c98"
+    g, dk, pale, pk = "#8b9094", "#4c5155", "#a2a6a9", "#d8a8a2"
     skull = grp("head_block", [E("case", (0, 2.55, 3.05), (2.0, 2.45, 4.9), g),
                                box("trim", [0, 2.58, 2.55], [1.72, 2.12, 4.6], g, mode="intersect", round=.55, blend=.25)], blend=.35)
     core = [T("body_trunk", [(0, 2.45, 2.2, .98), (0, 2.38, .6, 1.12), (0, 2.38, -.9, .94), (0, 2.55, -2.2, .60), (0, 2.95, -3.2, .34), (0, 3.45, -4.0, .20), (0, 3.66, -4.4, .15)], g),
@@ -141,22 +141,22 @@ def sperm_whale():   # 16 m: square head a third of the length, thin underslung 
     teeth = [B(f"tooth{i}", (.11, 1.40-.012*i, 2.85+.23*i), (.09, .16, .10), "#efe9da", .01, mirror="x") for i in range(6)]
     hump = [E("hump", (0, 3.20, -1.15), (.60, .72, 1.4), g, .3), E("knuckle1", (0, 3.03, -2.15), (.34, .36, .55), g, .15), E("knuckle2", (0, 3.15, -2.75), (.26, .28, .45), g, .12)]
     flip = [blade("leg_flipper", [(.82, 1.65, 1.35, .30), (1.40, 1.15, 1.02, .44), (1.95, .80, .50, .28)], .24, g, (.45, .89, .05), blend=.14, mirror="x")]
-    tail = fluke(3.68, -4.30, 1.60, 1.02, .19, g, 20)
+    tail = fluke(3.68, -4.30, 1.55, 1.02, .21, g, 20, tip=.09)
     hb = core+[skull["children"][0], jaw[0]]
     H = Hide([E("case", (0, 2.55, 3.05), (2.0, 2.3, 4.8), g), core[0], core[1]])
     q, n = H.hits([sray(1)(2.35, 1.95)])
     eyes = [E("eyering", q[0]-n[0]*.04, (.18, .30, .38), dk, mirror="x"), B("eye", q[0]+n[0]*.02, .17, "#0c0e10", mirror="x"), B("glint", q[0]+n[0]*.10+A([0, .04, .02]), .045, "#ffffff", mirror="x")]
-    wr = [line(f"wrinkle{i}", [core[0], core[1]], [sray(1)(z, y) for z, y in pts], .035, "#575b5f", -.15, mirror="x") for i, pts in enumerate((
+    wr = [line(f"wrinkle{i}", [core[0], core[1]], [sray(1)(z, y) for z, y in pts], .035, "#72777b", -.15, mirror="x") for i, pts in enumerate((
         ((.7, 2.55), (-.3, 2.45), (-1.3, 2.50)), ((.5, 2.1), (-.4, 2.0), (-1.2, 2.12)), ((.6, 1.7), (-.3, 1.65))))]
     scuff = patches("scuff", [E("case", (0, 2.55, 3.05), (1.95, 2.3, 4.8), pale)], [E("s", (0, 2.7, 5.4), (1.5, 1.6, 1.0), pale)], pale, .012, blend=0)
     blow = [E("blowhole", (.28, 3.62, 4.6), (.14, .24, .36), dk, .02, mode="sub", rot=(0, 30, 0))]
     return done("Sperm whale swimming: huge square blunt head, narrow toothed lower jaw, small eye and short round flippers, a low hump with knuckles behind it and broad triangular flukes.",
-                core+[E("head_core", (0, 2.55, 3.0), (1.75, 2.1, 4.4), g)], [*core, *head, *jaw, *mouth, *teeth, *hump, *flip, *tail, scuff, *wr, *blow], (0, 3.55, 3.4), 1.6, eyes=eyes, hsize=1.9, coat_mat="skin", coat_name="Skin", thick=.2, setting=("harbour",))
+                core+[E("head_core", (0, 2.55, 2.6), (1.7, 2.05, 3.8), g)], [*core, *head, *jaw, *mouth, *teeth, *hump, *flip, *tail, *wr, *blow], (0, 3.55, 3.4), 1.6, eyes=eyes, hsize=1.9, coat_mat="skin", coat_name="Skin", thick=.2, setting=("harbour",))
 
 # ================================================================== elephant seal
 @piece("elephant_seal")
 def elephant_seal():   # male, 4.2 m long, head held 1.8 m up
-    br, dk, lt, nose = "#8a7360", "#5d4b3e", "#a89380", "#937a68"
+    br, dk, lt, nose = "#a68d78", "#766050", "#c2ac97", "#ae927d"
     core = [E("body_chest", (0, 1.62, .85), (2.6, 2.9, 2.5), br), T("body_barrel", [(0, 1.6, .8, 1.32), (0, 1.35, -.6, 1.30), (0, .90, -2.0, .88), (0, .48, -3.25, .42), (0, .34, -3.8, .28)], br, .4),
             T("body_neck", [(0, 2.1, 1.15, 1.12), (0, 2.9, 1.75, .82), (0, 3.55, 2.15, .66)], br, .45)]
     hc = A([0, 3.78, 2.35])
@@ -167,13 +167,13 @@ def elephant_seal():   # male, 4.2 m long, head held 1.8 m up
     mouth = [mouthline(head, [(3.12, 3.22), (2.90, 3.25), (2.65, 3.36)], r=.04, c="#3c2e26")]
     nost = [E("nostril", (.14, 3.0, 3.70), (.14, .10, .12), "#2e221c", .02, mirror="x")]
     nk = core
-    rolls = [line(f"roll{i}", nk, [(A([4*math.sin(a), y0-.42*math.cos(a), 1.6+4*math.cos(a)]), -A([math.sin(a), 0, math.cos(a)])) for a in (math.radians(q) for q in (-105, -65, -30, 0, 30, 65, 105))], .045, "#735f4f", -.1) for i, y0 in enumerate((3.25, 2.78, 2.30))]
+    rolls = [line(f"roll{i}", nk, [(A([4*math.sin(a), y0-.42*math.cos(a), 1.6+4*math.cos(a)]), -A([math.sin(a), 0, math.cos(a)])) for a in (math.radians(q) for q in (-105, -65, -30, 0, 30, 65, 105))], .045, "#8d7563", -.1) for i, y0 in enumerate((3.25, 2.78, 2.30))]
     arms, nails = [], []
     for sx, n in ((1, "r"), (-1, "l")):
         arms += [T(f"leg_arm{n}", [(sx*1.0, 1.45, 1.2, .55), (sx*1.45, .68, 1.65, .36), (sx*1.55, .30, 1.90, .26)], br, .3),
-                 blade(f"leg_hand{n}", [(sx*1.45, .24, 1.85, .34), (sx*2.0, .18, 2.15, .40), (sx*2.60, .14, 2.30, .24), (sx*2.95, .12, 2.34, .10)], .24, dk, (0, 1, 0), blend=.15),
-                 blade(f"tail_{n}", [(sx*.12, .38, -3.55, .28), (sx*.45, .24, -4.15, .36), (sx*.85, .18, -4.80, .20)], .22, dk, (0, 1, 0), blend=.14)]
-        nails += [T(f"rib{n}{i}", [(sx*1.6, .30, 1.95+dz*.4, .055), (sx*2.55, .22, 2.28+dz, .055)], "#6d5a4a", .02) for i, dz in enumerate((-.2, .04, .28))]
+                 blade(f"leg_hand{n}", [(sx*1.45, .24, 1.85, .34), (sx*2.0, .18, 2.15, .40), (sx*2.60, .14, 2.30, .24), (sx*2.95, .12, 2.34, .10)], .24, dk, (.04, 1, .12), blend=.15),
+                 blade(f"tail_{n}", [(sx*.12, .38, -3.55, .28), (sx*.45, .24, -4.15, .36), (sx*.85, .18, -4.80, .20)], .22, dk, (.04, 1, .12), blend=.14)]
+        nails += [T(f"rib{n}{i}", [(sx*1.65, .27, 1.98+dz*.4, .05), (sx*2.40, .19, 2.24+dz*.7, .045)], "#6d5a4a", .02) for i, dz in enumerate((-.2, .04, .28))]
     belly = patches("belly", core, [E("b", (0, .3, .4), (2.6, 2.2, 5.2), lt)], lt, .012, blend=.2)
     eyes = eye(head, hc, 46, 16, .15, "#1c100a", pupil="#060403", rim="#4a382c", sink=.45)
     return done("Bull elephant seal: heavy wrinkled brown body with the chest and head raised, a thick drooping trunk-like nose, small dark eyes, two front flippers on the ground and hind flippers spread behind.",
@@ -182,7 +182,7 @@ def elephant_seal():   # male, 4.2 m long, head held 1.8 m up
 # ================================================================== sea otter
 @piece("sea_otter")
 def sea_otter():   # lying on its belly, head up: 1.15 m with tail
-    br, mid, cr, dk = "#544034", "#8d765d", "#d9c9a6", "#2a201b"
+    br, mid, cr, dk = "#77594a", "#ad9376", "#e8dab8", "#3a2c25"
     core = [E("body_chest", (0, 1.62, 1.05), (2.45, 2.55, 2.3), br), T("body_barrel", [(0, 1.55, 1.0, 1.20), (0, 1.45, -.7, 1.25), (0, 1.40, -2.0, 1.20)], br, .4),
             E("body_hip", (0, 1.45, -2.15), (2.55, 2.45, 2.4), br, .4), T("body_neck", [(0, 2.2, 1.4, 1.05), (0, 3.05, 1.85, .90)], br, .4)]
     hc = A([0, 3.60, 2.05])
@@ -209,7 +209,7 @@ def sea_otter():   # lying on its belly, head up: 1.15 m with tail
 # ================================================================== wombat
 @piece("wombat")
 def wombat():   # 1 m long, 40 cm high: a barrel on short legs, broad flat head, big bare nose
-    c, lt, dk, ft = "#8b7a68", "#ad9d89", "#5c4c3f", "#4c3e34"
+    c, lt, dk, ft = "#a99681", "#c8b8a2", "#6e5b4c", "#66544a"
     core = [E("body_chest", (0, 2.45, .75), (3.2, 3.0, 2.8), c), T("body_barrel", [(0, 2.45, .7, 1.45), (0, 2.6, -1.0, 1.75), (0, 2.4, -2.2, 1.55)], c, .6),
             E("body_hip", (0, 2.35, -2.3), (3.4, 3.2, 2.7), c, .5), T("body_neck", [(0, 2.6, 1.3, 1.30), (0, 2.75, 2.3, 1.05)], c, .5)]
     hc = A([0, 2.82, 2.55])
@@ -235,7 +235,7 @@ def wombat():   # 1 m long, 40 cm high: a barrel on short legs, broad flat head,
 # ================================================================== wallaby
 @piece("wallaby")
 def wallaby():   # adult sitting up on its hind feet, 90 cm to the ear tips, long tail on the ground
-    c, lt, dk = "#ab9074", "#e7ddca", "#4e3c2e"
+    c, lt, dk = "#c4a88a", "#f0e8d6", "#63503e"
     core = [E("body_hip", (0, 2.30, -.85), (2.05, 2.65, 2.45), c), T("body_torso", [(0, 2.35, -.75, 1.05), (0, 3.35, -.05, .76), (0, 4.20, .35, .55)], c, .55),
             T("body_neck", [(0, 4.05, .30, .52), (0, 4.75, .72, .36), (0, 5.25, .90, .34)], c, .3)]
     hc = A([0, 5.45, 1.05])
@@ -259,7 +259,7 @@ def wallaby():   # adult sitting up on its hind feet, 90 cm to the ear tips, lon
                              E("cup", (0, .70, .26), (.44, 1.15, .32), "#76594c", .02)], at=[.38, 5.88, .82], rotate=[-4, 16, -21], blend=.1, mirror="x")]
     bib = patches("cream", core, [E("b", (0, 3.3, .95), (1.15, 2.9, 1.5), lt), E("belly", (0, 1.7, .55), (1.5, 1.9, 1.5), lt)], lt, .016, blend=.15, only=["body_"])
     cheek = patches("stripe", head, [E("m", (.40, 5.06, 1.80), (.40, .26, 1.0), lt, rot=(24, 0, 0), mirror="x"), E("chin", (0, 4.75, 1.85), (.55, .40, .8), lt)], lt, .012, blend=0)
-    brow = patches("face", head, [E("f", (0, 5.55, 1.85), (.36, .42, 1.2), "#80674f", rot=(24, 0, 0))], "#80674f", .014, blend=0, only=["head_muzzle", "head_skull"])
+    brow = patches("face", head, [E("f", (0, 5.55, 1.85), (.36, .42, 1.2), "#9c8065", rot=(24, 0, 0))], "#80674f", .014, blend=0, only=["head_muzzle", "head_skull"])
     ends = patches("ends", limbs[2:4]+limbs[6:8]+tail, [E("s", (0, .1, 1.0), (4, .65, 2.0), "#8a725c"), B("tt", tailp[-1][:3], 1.5, "#8a725c")], "#8a725c", .012, blend=0, only=["leg_foot", "tail"])
     eyes = eye(head, hc, 44, 10, .17, "#22140c", rim="#3a2a1e", sink=.45)
     nose = [E("nose", (0, 5.04, 2.38), (.34, .25, .22), "#2e201a", .03), fline("mouth", head, ((0, 4.83), (.12, 4.80)), .03, "#4a3024")]
@@ -269,7 +269,7 @@ def wallaby():   # adult sitting up on its hind feet, 90 cm to the ear tips, lon
 # ================================================================== tasmanian devil
 @piece("tasmanian_devil")
 def devil():   # 80 cm with tail, 30 cm at the shoulder: big head, black, white chest band
-    c, wh, pk, mz = "#2b2829", "#eee6d6", "#b96a68", "#8a6058"
+    c, wh, pk, mz = "#48434a", "#f4eddd", "#d08280", "#a8776c"
     core = [E("body_chest", (0, 2.70, .85), (2.25, 2.35, 2.2), c), T("body_barrel", [(0, 2.70, .8, 1.10), (0, 2.65, -.6, .92), (0, 2.60, -1.6, .95)], c, .45),
             E("body_hip", (0, 2.55, -1.65), (1.95, 2.0, 2.0), c, .35), T("body_neck", [(0, 2.95, 1.3, 1.02), (0, 3.40, 2.1, .84)], c, .4)]
     hc = A([0, 3.55, 2.35])
@@ -287,7 +287,7 @@ def devil():   # 80 cm with tail, 30 cm at the shoulder: big head, black, white 
         for m, x, z in (("f", sx*.86, 1.66+dz), ("h", sx*.90, -1.60-dz)):
             limbs += paw(f"paw_{m}{n}", x, z, .70, "#7d524c"); horn += claws(f"claw_{m}{n}", x, z, .70, "#d5c6b4")
     tail = [T("tail", [(0, 3.05, -2.35, .46), (0, 2.55, -3.25, .36), (.30, 1.95, -3.95, .30), (.85, 1.80, -4.50, .14)], c, .3)]
-    band = patches("band", core, [T("s", [(-1.45, 3.20, 1.35, .14), (-.95, 2.60, 2.0, .27), (0, 2.28, 2.20, .34), (.95, 2.60, 2.0, .27), (1.45, 3.20, 1.35, .14)], wh)], wh, .016, blend=0, only=["body_chest", "body_neck"])
+    band = patches("band", core+limbs, [T("s", [(-1.55, 3.0, 1.3, .16), (-.95, 2.45, 1.85, .30), (0, 2.12, 1.95, .38), (.95, 2.45, 1.85, .30), (1.55, 3.0, 1.3, .16)], wh)], wh, .03, blend=0, only=["body_chest", "body_neck", "leg_f"])
     rump = patches("rump", core, [B("r", (.9, 3.05, -2.1), .62, wh)], wh, .016, blend=0, only=["body_hip"])
     face = patches("muzzle", head, [E("m", (0, 3.0, 4.0), (1.05, .95, 1.05), mz)], mz, .014, blend=0, only=["head_muzzle", "head_jaw", "head_cheek"])
     eyes = eye(head, hc, 33, 10, .18, "#3a1c10", pupil="#060403", rim="#7a5048", sink=.45)
@@ -297,7 +297,7 @@ def devil():   # 80 cm with tail, 30 cm at the shoulder: big head, black, white 
 # ================================================================== echidna
 @piece("echidna")
 def echidna():   # 48 cm with snout: dome of spines, long beak, short clawed legs
-    c, dk, face, sp1, sp2 = "#5b4130", "#3a2a20", "#76553c", "#e3cb92", "#c9a466"
+    c, dk, face, sp1, sp2 = "#7a573e", "#4c372a", "#98704f", "#efd9a2", "#d8b274"
     core = [E("body_dome", (0, 2.55, -.55), (3.9, 3.2, 4.8), c), E("body_front", (0, 2.20, .95), (2.7, 2.4, 2.6), c, .5)]
     hc = A([0, 2.10, 2.20])
     head = [E("head_skull", hc, (1.85, 1.65, 1.80), face, .4), T("head_beak", [(0, 2.05, 2.75, .56), (0, 1.62, 3.75, .25), (0, 1.22, 4.75, .17)], face, .3)]
@@ -326,7 +326,7 @@ def echidna():   # 48 cm with snout: dome of spines, long beak, short clawed leg
     for i in order:
         p, n = P[i], N[i]
         if p[1] < 1.55 or (p[2] > 1.15 and p[1] < 3.55) or p[2] > 1.75: continue
-        if any(np.linalg.norm(p-q) < .52 for q in taken): continue
+        if any(np.linalg.norm(p-q) < .44 for q in taken): continue
         taken.append(p)
     for i, p in enumerate(taken[:140]):
         n = Hide(shell_).normal(p[None])[0]
@@ -342,7 +342,7 @@ def echidna():   # 48 cm with snout: dome of spines, long beak, short clawed leg
 # ================================================================== shrew
 @piece("shrew")
 def shrew():   # 12 cm with tail: long pointed pink snout, tiny eye, small low ears
-    c, bel, pk, dk = "#826b59", "#b9a892", "#d79a93", "#5a3430"
+    c, bel, pk, dk = "#a08670", "#cfc0aa", "#e8aca4", "#6a403a"
     core = [E("body_hip", (0, 2.05, -1.15), (2.55, 2.70, 2.9), c), T("body_barrel", [(0, 2.0, -.9, 1.25), (0, 1.75, .35, .98), (0, 1.75, 1.0, .85)], c, .5)]
     hc = A([0, 1.95, 1.60])
     head = [E("head_skull", hc, (1.80, 1.65, 1.95), c, .35), T("head_muzzle", [(0, 1.95, 1.9, .70), (0, 1.62, 3.05, .33), (0, 1.56, 3.85, .15)], c, .25)]
@@ -363,7 +363,7 @@ def shrew():   # 12 cm with tail: long pointed pink snout, tiny eye, small low e
 # ================================================================== field mouse
 @piece("field_mouse")
 def field_mouse():   # 19 cm with tail: big round ears, big black eyes, blunt nose, hunched back
-    c, bk, cr, pk, dk = "#a27e59", "#85654a", "#e8ddca", "#dca298", "#5a3430"
+    c, bk, cr, pk, dk = "#c0996e", "#a27c5a", "#f2e8d6", "#e8b0a6", "#6a403a"
     core = [E("body_hip", (0, 2.30, -1.20), (2.85, 3.15, 3.1), c), T("body_barrel", [(0, 2.25, -.9, 1.35), (0, 1.95, .35, 1.10), (0, 2.05, 1.05, .95)], c, .55)]
     hc = A([0, 2.55, 1.55])
     head = [E("head_skull", hc, (2.15, 1.95, 2.05), c, .35), E("head_cheek", (.40, 2.12, 1.95), (1.05, .95, 1.2), c, .25, mirror="x"),
@@ -386,7 +386,7 @@ def field_mouse():   # 19 cm with tail: big round ears, big black eyes, blunt no
 # ================================================================== musk ox
 @piece("musk_ox")
 def musk_ox():   # 2.3 m long, 1.45 m at the shoulder hump
-    c, sk, dk, pale, leg, horn_c = "#4f3a2e", "#3d2c24", "#2b201b", "#c9b69a", "#b7a48a", "#cfc0a0"
+    c, sk, dk, pale, leg, horn_c = "#70543f", "#5e4535", "#2b201b", "#d8c6aa", "#cbb89c", "#dfd1b0"
     core = [E("body_hump", (0, 4.10, .55), (3.05, 3.55, 3.0), c), T("body_barrel", [(0, 3.90, .6, 1.45), (0, 3.60, -1.0, 1.40), (0, 3.55, -2.3, 1.35)], c, .7),
             E("body_hip", (0, 3.55, -2.35), (2.8, 2.9, 2.3), c, .5), T("body_neck", [(0, 3.9, 1.5, 1.25), (0, 3.70, 2.55, .90)], c, .5)]
     hc = A([0, 3.80, 2.95])
@@ -397,7 +397,7 @@ def musk_ox():   # 2.3 m long, 1.45 m at the shoulder hump
     skirt = []
     for sx, n in ((1, "r"), (-1, "l")):
         for i, (z, x, top, low, r, col) in enumerate(((1.35, 1.30, 3.9, 1.50, .66, sk), (.30, 1.42, 4.0, 1.75, .70, c), (-.75, 1.35, 3.8, 1.55, .68, sk), (-1.80, 1.30, 3.7, 1.80, .66, c), (-2.70, 1.00, 3.7, 1.70, .62, sk))):
-            skirt.append(T(f"skirt{n}{i}", [(sx*x*.85, top, z, r*.95), (sx*x, (top+low)/2, z-.08, r*.78), (sx*x*.92, low, z-.16, r*.32)], col, .28))
+            skirt.append(T(f"skirt{n}{i}", [(sx*x*.85, top, z, r*1.05), (sx*x, (top+low)/2, z-.08, r*.90), (sx*x*.92, low, z-.16, r*.34)], c, .38))
     skirt += [T("skirt_chest", [(0, 3.3, 1.85, .95), (0, 2.4, 2.05, .72), (0, 1.55, 1.95, .28)], sk, .35),
               T("skirt_side", [(.62, 3.2, 1.90, .72), (.72, 2.3, 1.95, .55), (.70, 1.70, 1.90, .25)], c, .25, mirror="x"),
               T("skirt_rear", [(.55, 3.3, -3.0, .75), (.65, 2.5, -3.15, .55), (.62, 1.90, -3.05, .25)], c, .3, mirror="x")]
@@ -408,7 +408,7 @@ def musk_ox():   # 2.3 m long, 1.45 m at the shoulder hump
                      T(f"leg_sock_{m}{n}", [(sx*.87, 1.15, z+.04, .335), (sx*.88, .45, z+.06, .285)], leg, .02)]
             hoofs += [lathe(f"hoof_{m}{n}", R((sx*.88, 0, z+.12)), [[.38, 0], [.36, .20], [.27, .50]], "#2a211d"), E(f"cleft_{m}{n}", (sx*.88, .08, z+.52), (.09, .5, .35), "#140f0c", mode="sub")]
     mane = [E("mane_top", (0, 5.35, .85), (2.0, 1.55, 2.2), c, .55), E("mane_neck", (0, 4.75, 1.85), (1.9, 1.7, 1.6), sk, .45)]
-    saddle = patches("saddle", core+mane[:1], [E("s", (0, 5.6, -.55), (2.2, 2.3, 1.7), "#bda486")], "#bda486", .018, blend=.1, only=["body_", "mane_top"])
+    saddle = patches("saddle", core+mane[:1], [E("s", (0, 5.2, -1.0), (1.5, 2.0, 2.8), "#b29a7c")], "#b29a7c", .018, blend=.1, only=["body_", "mane_top"])
     boss = [E("boss", (.50, 4.66, 3.22), (1.05, .46, .80), horn_c, .05, rot=(0, 0, -10), mirror="x"),
             T("horn", [(.70, 4.66, 3.22, .29), (1.22, 4.05, 3.20, .24), (1.45, 3.20, 3.28, .185), (1.85, 2.98, 3.45, .13), (2.18, 3.42, 3.55, .05)], horn_c, .08, mirror="x")]
     ridge = [E("boss_split", (0, 4.78, 3.35), (.10, .40, 1.2), "#8d7c60", mode="sub")]
@@ -447,7 +447,7 @@ def polar_cub():   # standing, 75 cm long, 45 cm at the shoulder
 # ================================================================== hare
 @piece("hare")
 def hare():   # sitting on its haunches, 60 cm to the tips of the very long ears
-    c, bk, cr, tip, pk = "#a9845a", "#8c6c4a", "#ece2cd", "#2e231c", "#b98a7c"
+    c, bk, cr, tip, pk = "#c6a072", "#a9865e", "#f4ecd8", "#3a2c22", "#d4a292"
     core = [E("body_hip", (0, 2.20, -1.35), (2.25, 2.75, 2.85), c), T("body_back", [(0, 2.45, -1.25, 1.12), (0, 3.05, -.05, .95), (0, 3.20, .75, .82)], c, .55),
             E("body_chest", (0, 3.05, .75), (1.65, 2.15, 1.65), c, .45), T("body_neck", [(0, 3.5, .90, .72), (0, 4.60, 1.35, .52)], c, .35)]
     hc = A([0, 4.95, 1.55])
@@ -467,7 +467,7 @@ def hare():   # sitting on its haunches, 60 cm to the tips of the very long ears
                   T(f"leg_foot{n}", [(sx*1.10, .30, -1.60, .25), (sx*1.14, .24, -.45, .21), (sx*1.16, .22, .30, .21)], c, .08)]
         limbs += paw(f"paw_f{n}", sx*.56, 1.62+dz, .55, c) + paw(f"paw_h{n}", sx*1.16, .48, .60, c)
     tail = [T("tail", [(0, 1.70, -2.55, .42), (0, 2.05, -3.05, .36), (0, 2.45, -3.20, .20)], "#f4f0e6", .08)]
-    cream = patches("cream", core+limbs, [E("bib", (0, 2.2, 1.6), (1.3, 2.0, 1.2), cr), E("under", (0, 1.0, -.7), (2.4, 1.0, 2.6), cr)], cr, .018, blend=.2, only=["body_", "leg_thigh"])
+    cream = patches("cream", core+limbs, [E("bib", (0, 2.6, 1.55), (1.25, 3.0, 1.4), cr), E("under", (0, 1.0, -.7), (2.4, 1.0, 2.6), cr)], cr, .018, blend=.2, only=["body_", "leg_thigh"])
     back = patches("back", core+head, [E("b", (0, 4.15, -.9), (1.8, 1.9, 3.6), bk), E("cap", (0, 5.75, 1.45), (.8, .7, 1.4), bk)], bk, .014, blend=.2, only=["body_", "head_skull"])
     hH = Hide(head); q, n = hH.hits([look(hc, 56, 10)(0, 0)])
     ring_ = patches("eyering", head, [B("e", q[0], .82, cr, mirror="x")], cr, .014, blend=0, only=["head_skull", "head_cheek"])
@@ -479,7 +479,7 @@ def hare():   # sitting on its haunches, 60 cm to the tips of the very long ears
 # ================================================================== honey badger
 @piece("badger_honey")
 def honey_badger():   # 95 cm with tail, 28 cm at the shoulder: low, broad, grey-white mantle over black
-    c, mant, cap, dk, claw = "#27231f", "#bdb8ac", "#e6e1d3", "#171311", "#b9ae9e"
+    c, mant, cap, dk, claw = "#453e38", "#c8c3b6", "#eeeadc", "#2a2421", "#d0c6b4"
     core = [E("body_chest", (0, 2.35, .90), (2.30, 2.25, 2.3), c), T("body_barrel", [(0, 2.35, .8, 1.10), (0, 2.45, -.8, 1.15), (0, 2.45, -1.8, 1.08)], c, .5),
             E("body_hip", (0, 2.45, -1.9), (2.25, 2.2, 2.2), c, .4), T("body_neck", [(0, 2.6, 1.4, 1.05), (0, 2.95, 2.35, .85)], c, .45)]
     hc = A([0, 3.05, 2.65])
@@ -498,7 +498,7 @@ def honey_badger():   # 95 cm with tail, 28 cm at the shoulder: low, broad, grey
             horn += [T(f"claw{m}{n}{i}", [(x+d*w*.3, .30, z+.45*w-abs(d)*.12, .085), (x+d*w*.36, .20, z+.45*w+L*.6-abs(d)*.12, .065), (x+d*w*.40, .045, z+.45*w+L-abs(d)*.14, .032)], claw) for i, d in enumerate((-1, 0, 1))]
     tail = [T("tail", [(0, 2.85, -2.70, .48), (0, 2.45, -3.55, .40), (0, 1.90, -4.20, .15)], c, .3)]
     over_ = core+head
-    mantle = patches("mantle", over_, [E("back", (0, 4.05, -1.0), (3.6, 2.15, 4.8), mant, rot=(2, 0, 0)), E("nape", (0, 4.20, 1.3), (2.9, 2.1, 3.0), mant)], mant, .02, blend=.25, only=["body_", "head_skull"])
+    mantle = patches("mantle", over_, [E("back", (0, 3.9, -.85), (4.2, 2.55, 5.4), mant, rot=(2, 0, 0)), E("nape", (0, 4.05, 1.4), (3.2, 2.3, 3.2), mant)], mant, .02, blend=.25, only=["body_", "head_skull"])
     crown = patches("crown", head+core[3:], [E("top", (0, 4.15, 2.55), (2.5, 1.55, 3.1), cap, rot=(14, 0, 0))], cap, .04, blend=0, only=["head_skull", "head_muzzle", "body_neck"])
     rump = [E("tail_top", (0, 3.0, -3.0), (.7, .55, 1.3), mant, .12, rot=(-25, 0, 0))]
     eyes = eye(head, hc, 33, 6, .15, "#2a1408", pupil="#060403", rim="#4a3c36", sink=.4)
@@ -508,14 +508,14 @@ def honey_badger():   # 95 cm with tail, 28 cm at the shoulder: low, broad, grey
 # ================================================================== reindeer with a red nose (toy figure)
 @piece("reindeer_with_red_nose")
 def reindeer():   # young reindeer figure: back at 55 cm, 1.1 m to the antler tips
-    c, dk, wh, hoof, au = "#cd8e52", "#a96c38", "#f3e8d4", "#3a2820", "#80502e"
+    c, dk, wh, hoof, au = "#e2a466", "#bd7e46", "#fbf2e0", "#4a342a", "#9a6238"
     body_ = [E("body_chest", (0, 4.35, .75), (1.70, 2.05, 1.75), c), T("body_barrel", [(0, 4.40, .7, .86), (0, 4.50, -.4, .80), (0, 4.55, -1.15, .84)], c, .35),
              E("body_hip", (0, 4.55, -1.20), (1.70, 1.85, 1.65), c, .3), T("body_neck", [(0, 4.75, 1.05, .62), (0, 5.90, 1.55, .40), (0, 6.90, 1.75, .40)], c, .28)]
     legs, hoofs = [], []
     for sx, n in ((1, "r"), (-1, "l")):
         dz = .16*sx
         legs += [T(f"leg_f{n}", [(sx*.55, 4.2, .90, .42), (sx*.57, 2.95, .98+dz*.4, .215), (sx*.57, 1.85, 1.0+dz*.7, .215), (sx*.57, .45, 1.05+dz, .165)], c, .12),
-                 T(f"leg_h{n}", [(sx*.55, 4.35, -1.30, .55), (sx*.60, 3.05, -.95-dz*.3, .29), (sx*.60, 1.95, -1.68-dz*.7, .20), (sx*.60, .45, -1.45-dz, .165)], c, .14),
+                 T(f"leg_h{n}", [(sx*.55, 4.35, -1.30, .55), (sx*.60, 3.05, -1.05-dz*.3, .29), (sx*.60, 1.95, -1.58-dz*.7, .20), (sx*.60, .45, -1.45-dz, .165)], c, .14),
                  B(f"knee{n}", (sx*.57, 1.95, 1.0+dz*.7), .46, c, .14)]
         for m, z in (("f", 1.10+dz), ("h", -1.40-dz)):
             hoofs += [lathe(f"hoof_{m}{n}", R((sx*(.57 if m == "f" else .60), 0, z)), [[.27, 0], [.25, .18], [.185, .55]], hoof), E(f"cleft_{m}{n}", (sx*(.57 if m == "f" else .60), .1, z+.28), (.06, .5, .25), "#1c120e", mode="sub")]
