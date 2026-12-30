@@ -380,7 +380,7 @@ def pile_of_gems():
              (-.074, .008, .032, "red", .013), (-.046, .010, .042, "green", .015), (-.008, .010, .046, "violet", .015), (.018, .009, .050, "red", .013), (.044, .009, .044, "yellow", .014), (-.020, .008, .062, "white", .012)]
     rnd = random.Random(2); stones = []
     for i, (x, y, z, h, r) in enumerate(spots):
-        stones.append(brilliant(f"gem{i}", r, HUE[h], at=(x, max(y, r*.62), z), rotate=[rnd.randint(-24, 34), rnd.randint(0, 90), rnd.randint(-28, 28)], fine_=False, table=.38))
+        stones.append(brilliant(f"gem{i}", r, HUE[h], at=(x*.86, max(y, r*.62), z*.86), rotate=[rnd.randint(-24, 34), rnd.randint(0, 90), rnd.randint(-28, 28)], fine_=False, table=.38))
     return "Pile of gems 17 cm: twenty cut stones, red, green, blue, violet, yellow and clear, heaped", [layer("Gemstone", "gemstone", stones)], {"mount": "surface"}
 
 
@@ -399,7 +399,7 @@ def gold_pile():
         coins.append(grp(f"coin{i}", [cyl("disc", [0, 0, 0], .0215, .0075, G3 if i % 3 else G, round=.15), cyl("field", [0, .0045, 0], .0172, .0035, G2, mode="sub"),
                                       cyl("boss", [0, .0022, 0], .0085, .0028, G3)], at=P(x, y, z), rotate=[rx, i*37, rz]))
     for i, (x, y, z, rx, rz) in enumerate(((.085, .004, .060, 0, 0), (.090, .011, .058, 3, -4), (.045, .004, .075, 0, 0), (.052, .011, .070, -8, 6), (.000, .004, .080, 0, 0), (-.055, .004, .072, 0, 0),
-                                           (-.100, .004, .062, 0, 0), (.125, .004, .020, 0, 0), (.120, .004, -.040, 0, 0), (.115, .012, -.035, 4, 8), (.030, .010, .056, 24, 10), (-.030, .010, .052, 28, -14),
+                                           (-.100, .004, .062, 0, 0), (.108, .004, .012, 0, 0), (.120, .004, -.040, 0, 0), (.115, .012, -.035, 4, 8), (.030, .010, .056, 24, 10), (-.030, .010, .052, 28, -14),
                                            (.070, .020, .032, 18, -26), (-.078, .010, .045, 20, 22), (.012, .017, .046, 34, 0), (-.125, .004, -.005, 0, 0), (.065, .004, .100, 0, 0), (-.012, .004, .110, 0, 0))):
         coin(i, x, y, z, rx, rz)
     floor = box("floor", [0, -.05, 0], [.6, .1, .6], G2, mode="sub")
@@ -459,10 +459,13 @@ def hook_hand():
     cup["children"].append(cyl("close", [0, .2, 0], .004, .02, B, mode="sub"))
     brass = [cup, lathe("cap", [0, 0, 0], [[.040, .102], [.030, .118], [.018, .128], [.017, .136]], B), torus("mouth", [0, .006, 0], .0615, .0058, B2), torus("band", [0, .030, 0], .060, .0042, B2),
              torus("shoulder", [0, .100, 0], .045, .0046, B2), cyl("socket", [0, .140, 0], .020, .018, B2, round=.2)]
-    pts = [[0, .135, 0, .013], [.002, .178, 0, .012], [.030, .212, 0, .012], [.062, .250, 0, .0115]]
-    pts2 = [[.062, .250, 0, .0115], [.050, .292, 0, .0108], [.008, .310, 0, .0098], [-.035, .290, 0, .008]]
-    pts3 = [[-.035, .290, 0, .008], [-.048, .270, 0, .0055], [-.052, .252, 0, .0025]]
-    hook = [fine("hook", [spl("a", pts, H), spl("b", pts2, H), spl("c", pts3, H)], 10), ball("foot", [0, .150, 0], [.032, .018, .032], H)]
+    # straight shank, a swan neck into the curve, then the bend over to the point
+    way = [(0, .140, .0125), (0, .175, .012)]
+    for i in range(1, 7):
+        u = i/6; way.append((.060*u*u*(3-2*u), .175+.075*u, .012))
+    way += [(.006+.056*cs(a), .250+.058*sn(a), .012-.0095*max(0, a-60)/150) for a in range(15, 211, 15)]
+    hook = [{**rod(f"h{i}", (p[0], p[1], 0), (q[0], q[1], 0), (p[2]+q[2])/2, H, round_=1), "blend": .003 if i else 0} for i, (p, q) in enumerate(zip(way, way[1:]))]
+    hook.append(ball("foot", [0, .150, 0], [.032, .018, .032], H))
     return "Hook hand 31 cm: hollow brass wrist cup with rolled mouth and a polished steel hook", [layer("Brass", "brass", brass, hollow=True), layer("Steel", "steel", hook, rough=.25)], {"mount": "surface"}
 
 
