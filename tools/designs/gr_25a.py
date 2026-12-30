@@ -49,9 +49,9 @@ def stage():
     frame = [grp("column", [bx("base", 2.42, 3.0, .6, 1.05, .35, .9, W, round=.025), bx("shaft", 2.5, 2.92, 1.0, 3.9, .42, .82, W, round=.02),
                             bx("flute", 2.62, 2.8, 1.3, 3.6, .78, .9, WD, mode="sub"), bx("capital", 2.42, 3.0, 3.8, 3.98, .35, .9, WL, round=.025)], mirror="x"),
              bx("beam", -3.0, 3.0, 3.95, 4.38, .34, .88, W, round=.02), bx("cornice", -3.12, 3.12, 4.34, 4.52, .28, .98, WD, round=.035), bx("moulding", -3.02, 3.02, 3.95, 4.05, .34, .93, WL, round=.02),
-             bx("back_wall", -2.85, 2.85, .6, 4.1, -1.6, -1.46, WD), rod("side_tie", [2.75, 4.1, -1.5], [2.75, 4.1, .6], .06, WD, mirror="x")]
+             bx("back_wall", -2.85, 2.85, .6, 4.1, -1.62, -1.46, "#7c4e2e"), bx("back_panel", -2.35, -1.25, .9, 3.8, -1.7, -1.585, WD, mode="sub", repeat=lin(4, 1, 1, 1.2)), rod("side_tie", [2.75, 4.1, -1.5], [2.75, 4.1, .6], .06, WD, mirror="x")]
     back = [grp("back_cloth", [bx("sheet", -2.75, 2.75, .62, 4.0, -1.48, -1.36, RD),
-                               rod("fold", [-2.55, .66, -1.36], [-2.55, 4.0, -1.36], .15, R_, round_=.1, blend=.1, repeat=lin(11, 1, 1, .51))])]
+                               rod("fold", [-2.4, .66, -1.42], [-2.4, 4.0, -1.42], .24, R_, round_=.1, blend=.16, repeat=lin(7, 1, 1, .8))])]
     side = []
     for j, (x0, xw, xb, z) in enumerate(((2.42, 2.45, 2.52, .34), (2.1, 2.38, 2.4, .27), (1.78, 2.3, 2.3, .32), (1.46, 2.22, 2.19, .25))):
         side.append(spl(f"drape{j}", [[x0, 4.0, z, .17], [x0+.25*(xw-x0), 3.0, z, .16], [xw, 2.0, z, .075], [xb, .72, z, .15]], R_ if j % 2 == 0 else "#97202a", blend=.06))
@@ -77,7 +77,9 @@ def dance_floor():
     base = [grp("frame", [bx("plate", -2.1, 2.1, 0, .11, -2.1, 2.1, K, round=.04), bx("well", -.475, .475, .06, .3, -.475, .475, KL, mode="sub", repeat=lin(4, 1, 4, 1.0), at_=0)])]
     base[0]["children"][1] = bx("well", -1.975, -1.025, .06, .3, -1.975, -1.025, KL, mode="sub", repeat=lin(4, 1, 4, 1.0))
     tiles = [bx(f"tile{i}{j}", -1.965+i, -1.035+i, .045, .14, -1.965+j, -1.035+j, c, round=.04) for j, row in enumerate(cols) for i, c in enumerate(row.split())]
-    lamps = [cyl("led", [-1.5, .055, 2.1], .025, .03, "#c9d2e0", axis="z", repeat={"linear": [4, 1, 1], "steps": [1, 0, 0]})]
+    light = {"#d94fd0": "#ee8ae8", "#36c6e8": "#86e4f7", "#f0962f": "#ffbd6a", "#3f78e8": "#7aa6fa", "#f4c93a": "#ffe482", "#e64a70": "#f8849e", "#8f55dc": "#b68cf0", "#2fd3c0": "#82ece0"}
+    tiles += [bx(f"mid{i}{j}", -1.76+i, -1.24+i, .1, .146, -1.76+j, -1.24+j, light[c], round=.02) for j, row in enumerate(cols) for i, c in enumerate(row.split())]
+    lamps = [cyl("led", [0, .055, 2.1], .025, .03, "#c9d2e0", axis="z", repeat={"linear": [4, 1, 1], "steps": [1, 0, 0]})]
     return "Dance floor 4 m: coloured tiles in a dark frame", [layer("Plastic_frame", "plastic", base, hollow=True), layer("Plastic_tiles", "plastic", tiles, rough=.18, hollow=True), layer("Aluminium", "aluminium", [bx("trim", -2.115, 2.115, .085, .105, 2.085, 2.115, "#aeb4bd", mirror="z"), bx("trim_s", 2.085, 2.115, .085, .105, -2.115, 2.115, "#aeb4bd", mirror="x")])], T()
 
 
@@ -163,7 +165,7 @@ def bubble_machine():
 @piece("balloon_arch")
 def balloon_arch():
     # real size 2.5 m wide, 2.45 m high, balloons 23 to 30 cm
-    cols = ["#f28fb0", "#f7d154", "#82cfe6", "#f58a74", "#96dcb8", "#b99be0", "#f6eef0"]
+    cols = ["#ff9fc4", "#ffdf55", "#8fe2fb", "#ff9a80", "#a6f2cb", "#cbabf6", "#fff6fa"]
     H, R = 1.35, .95; L = 2*(H-.14)+math.pi*R; n = 27
     def at(s):
         h = H-.14
@@ -186,21 +188,21 @@ def balloon_arch():
 @piece("ice_sculpture")
 def ice_sculpture():
     # real size .75 w x .34 d x .92 h: a swan seen from its side, head to the left, wings raised, on a block
-    I, I2 = "#cde8f4", "#b4d8ec"
+    I, I2 = "#e0f4fd", "#c4e6f7"
     base = [bx("block", -.34, .34, 0, .13, -.17, .17, I, round=.018), bx("groove", -.36, .36, .085, .097, .164, .2, I2, mode="sub"), bx("groove_b", -.36, .36, .085, .097, -.2, -.164, I2, mode="sub"),
             bx("plinth", -.27, .27, .12, .17, -.12, .12, I, round=.015)]
     body = [spl("body", [[-.17, .32, 0, .08], [-.07, .29, 0, .15], [.09, .3, 0, .14], [.2, .36, 0, .075], [.3, .44, 0, .014]], I, blend=.05),
-            ball("breast", [-.11, .31, 0], [.24, .27, .24], I, blend=.07), bx("seat", -.14, .14, .15, .22, -.08, .08, I, round=.05, blend=.05),
+            ball("breast", [-.11, .31, 0], [.24, .27, .24], I, blend=.07),
             spl("neck", [[-.15, .34, 0, .09], [-.24, .48, 0, .05], [-.15, .64, 0, .034], [-.11, .76, 0, .03], [-.16, .84, 0, .033], [-.23, .835, 0, .04]], I, blend=.035),
             ball("head", [-.24, .825, 0], [.11, .085, .08], I, blend=.02),
             spl("beak", [[-.27, .815, 0, .03], [-.31, .775, 0, .02], [-.335, .73, 0, .011]], I2, blend=.008),
             ball("eye", [-.255, .84, .037], .022, I2, mirror="z")]
-    wing = [spl("arm", [[-.08, .37, .1, .045], [-.02, .52, .13, .035], [.08, .68, .14, .025], [.18, .82, .15, .014]], I, blend=.02),
-            poly("web", [(-.08, .36), (.16, .36), (.26, .5), (.14, .72), (.01, .58)], .105, .14, I, soft=.012, blend=.03)]
-    tips = [(.2, .88), (.27, .82), (.32, .73), (.355, .63), (.37, .53), (.36, .43)]
-    for k, (tx, ty) in enumerate(tips):
-        sx, sy = -.03+.035*k, .5-.028*k
-        wing.append(spl(f"feather{k}", [[sx, sy, .12, .034], [(sx+tx)/2-.01, (sy+ty)/2+.025, .14+.002*k, .033], [tx, ty, .15, .011]], I if k % 2 == 0 else I2, blend=.008))
+    wing = [spl("arm", [[-.08, .37, .1, .045], [-.02, .52, .128, .034], [.08, .69, .128, .026], [.185, .86, .128, .016]], I, blend=.02),
+            poly("web", [(-.08, .35), (.16, .34), (.3, .42), (.33, .54), (.3, .68), (.19, .84), (.06, .7), (-.04, .52)], .11, .146, I, soft=.014, blend=.02)]
+    for k, (tx, ty) in enumerate(((.218, .798), (.258, .736), (.292, .672), (.306, .606), (.312, .54), (.304, .476), (.29, .42))):
+        wing.append(cyl(f"scallop{k}", [tx, ty, .128], .037, .036, I, axis="z", round=.35, blend=.004))
+    for k, (a, b) in enumerate(((.225, .775), (.285, .68), (.315, .575), (.325, .475), (.29, .4))):
+        wing.append(spl(f"groove{k}", [[-.02+.028*k, .5-.028*k, .152, .011], [a*.55, b*.6+.19, .152, .011], [a+.03, b+.015, .146, .012]], I2, mode="sub", blend=.006))
     return "Ice sculpture: swan with raised wings on a block of ice", [layer("Ice", "ice", base+body+[grp("wings", wing, mirror="z")])], T()
 
 
@@ -209,9 +211,10 @@ def party_table():
     # real size table 1.6 x .9, .75 high; cloth hanging with dipped corners; plates, cups and a flower jug
     C, CD, W = "#f4ecd8", "#e2d6bc", "#a8713f"
     cloth = [bx("drape", -.84, .84, .46, .775, -.49, .49, C, round=.03), bx("under", -.815, .815, .2, .752, -.465, .465, CD, mode="sub"),
-             poly("hem_f", [(-.76, .2), (.76, .2), (.76, .49), (0, .585), (-.76, .49)], -.7, .7, C, mode="sub"),
-             grp("hem_s", [poly("h", [(-.42, .2), (.42, .2), (.42, .49), (0, .585), (-.42, .49)], -1.1, 1.1, C)], rotate=[0, 90, 0], mode="sub"),
-             cyl("fold", [-.42, .57, .525], .05, .28, CD, mode="sub", blend=.03, repeat=lin(3, 1, 1, .42)), cyl("fold_b", [-.42, .57, -.525], .05, .28, CD, mode="sub", blend=.03, repeat=lin(3, 1, 1, .42))]
+             poly("hem_f", [(-.79, .2), (.79, .2), (.6, .56), (-.6, .56)], -.7, .7, C, mode="sub"),
+             grp("hem_s", [poly("h", [(-.44, .2), (.44, .2), (.27, .56), (-.27, .56)], -1.1, 1.1, C)], rotate=[0, 90, 0], mode="sub"),
+             rod("fold", [-.62, .73, .478], [-.66, .56, .495], .022, C, round_=1, blend=.035, mirror="xz"), rod("fold_m", [0, .72, .475], [0, .58, .49], .022, C, round_=1, blend=.035, mirror="z"),
+             rod("fold_s", [.828, .72, .2], [.845, .57, .22], .022, C, round_=1, blend=.035, mirror="xz")]
     legs = [bx("leg", .66, .74, 0, .74, .31, .39, W, round=.012, mirror="xz"), bx("apron", -.72, .72, .66, .75, .33, .36, W, mirror="z"), bx("apron_s", .68, .71, .66, .75, -.35, .35, W, mirror="x")]
     dots = []
     for k, (x, y, c) in enumerate(((-.66, .66, "#ef8d8d"), (-.45, .7, "#79c4c0"), (-.21, .66, "#f2c14e"), (0, .69, "#ef8d8d"), (.21, .65, "#79c4c0"), (.45, .7, "#f2c14e"), (.66, .66, "#ef8d8d"))):
@@ -284,7 +287,7 @@ def shoe(n, x, yaw):
     kids = [bent("u", [(a, b, 0) for a, b in pts], .019, C, f=.06, seg=4),
             bx("calk", -.085, -.042, 0, .026, -.022, .03, C, round=.006, mirror="x"), bx("toe", -.022, .022, .2, .24, -.02, .026, C, round=.006)]
     kids += [ball(f"nail{k}", [a, b, .019], .014, D) for k, (a, b) in enumerate(((-.09, .075), (-.091, .12), (-.076, .165), (.076, .165), (.091, .12), (.09, .075)))]
-    return grp(n, kids, at=[x, .006, .575], rotate=[-33, yaw, 0])
+    return grp(n, up(kids, 1.35), at=[x, .008, .605], rotate=[-33, yaw, 0])
 
 
 @piece("horseshoes_game")
@@ -296,7 +299,7 @@ def horseshoes_game():
     sand = [bx("sand", -.44, .44, 0, .072, -.44, .44, S_), ball("heap", [-.2, .06, -.02], [.38, .07, .4], S_, blend=.03), ball("heap2", [.22, .06, .1], [.34, .06, .34], S_, blend=.03),
             ball("dip", [.19, .09, -.14], [.18, .05, .18], S_, mode="sub", blend=.02)]
     stakes = [rod("stake", [.19, .03, -.14], [.19, .62, -.14], .016, I, mirror="x"), cyl("head", [.19, .62, -.14], .025, .028, I, round=.3, mirror="x")]
-    shoes = [shoe("shoe_l", -.2, 8), shoe("shoe_r", .22, -8)]
+    shoes = [shoe("shoe_l", -.23, 10), shoe("shoe_r", .24, -10)]
     return "Horseshoes game: boarded sand pit with two iron stakes, two horseshoes leaning on the front", [layer("Wood", "lumber", frame), layer("Sand", "sand", sand, rough=.95), layer("Iron", "iron", stakes), layer("Steel", "steel", shoes)], T(setting=["garden"])
 
 
@@ -321,10 +324,10 @@ def croquet_set():
     lie = [rod("lying", [-.04, .026, .27], [.52, .026, -.06], .026, W, round_=.4)]
     lp = [rod(f"lb{k}", [-.04+.56*t, .026, .27-.33*t], [-.04+.56*(t+.07), .026, .27-.33*(t+.07)], .029, c) for k, (t, c) in enumerate(((.62, B), (.72, R_)))]
     hoops = []
-    for k, (x, z, yaw) in enumerate(((-.17, -.06, 5), (.21, -.09, -15), (-.01, .0, 30))):
+    for k, (x, z, yaw) in enumerate(((-.25, -.2, 8), (.2, -.24, -10), (-.02, -.08, 4))):
         a = (cs(yaw)*.11, -sn(yaw)*.11)
         hoops.append(bent(f"hoop{k}", [(x-a[0], .008, z-a[1]), (x-a[0], .34-.05*(k == 2), z-a[1]), (x+a[0], .34-.05*(k == 2), z+a[1]), (x+a[0], .008, z+a[1])], .01, M, f=.035))
-    tie = [rod("ground_a", [-.28, .01, -.065], [.38, .01, -.06], .009, M), rod("ground_b", [-.01, .01, -.065], [-.01, .026, .25], .009, M)]
+    tie = [rod("ground_a", [-.359, .01, -.185], [.308, .01, -.221], .009, M), rod("ground_c", [.308, .01, -.221], [.38, .02, -.06], .009, M), rod("ground_d", [-.13, .01, -.072], [-.02, .01, -.075], .009, M), rod("ground_b", [-.02, .01, -.203], [-.02, .026, .25], .009, M)]
     balls = [ball("red", [.02, .047, .22], .094, R_), ball("yellow", [.12, .047, .14], .094, Y)]
     return ("Croquet set: two crossed mallets, striped stake, steel hoops, two balls", [layer("Wood", "lumber", w1+w2+stake+lie, finish="varnished"), layer("Wood_paint", "lumber", p1+p2+bands+lp, finish="painted"),
             layer("Steel", "steel", hoops+tie, finish="painted"), layer("Plastic", "plastic", balls, rough=.2)], T(setting=["garden"]))
@@ -345,15 +348,17 @@ def bocce_balls():
 @piece("whoopee_cushion")
 def whoopee_cushion():
     # real size 22 cm across plus the neck: .29 long, .05 high
-    P1, P2 = "#ee8292", "#dd6a7d"
+    P1, P2 = "#f68d9e", "#de6c80"
     bag_ = [lathe("pillow", [0, 0, 0], [[.075, 0], [.098, .006], [.108, .016], [.1, .024], [.075, .038], [.04, .046], [.004, .048]], P1)]
     for k in range(13):
         a = math.radians(k*360/13+8)
         bag_.append(ball(f"frill{k}", [round(.101*math.cos(a), 4), .013, round(.101*math.sin(a), 4)], [.052, .016, .052], P1, blend=.008))
-    neck = grp("neck", [poly("flat", [(-.02, -.012), (.02, -.012), (.031, .012), (-.031, .012)], 0, .014, P1, soft=.004, rotate=[90, 0, 0], at=[0, 0, 0])])
-    neck = [bx("root", -.026, .026, .004, .022, .085, .145, P1, round=.008, blend=.012),
-            bx("lip", -.04, .04, .002, .015, .135, .178, P1, round=.006, blend=.012),
-            bx("notch", -.006, .006, -.01, .05, .158, .2, P2, mode="sub")]
+    for k in range(13):
+        a = math.radians((k+.5)*360/13+8)
+        bag_.append(rod(f"crease{k}", [round(.075*math.cos(a), 4), .044, round(.075*math.sin(a), 4)], [round(.11*math.cos(a), 4), .024, round(.11*math.sin(a), 4)], .004, P1, round_=1, mode="sub", blend=.012))
+    neck = [poly("flat", [(-.019, .085), (.019, .085), (.017, .135), (-.017, .135)], -.019, -.004, P1, soft=.005, rotate=[90, 0, 0], blend=.014),
+            poly("mouth", [(-.017, .128), (.017, .128), (.042, .183), (-.042, .183)], -.013, -.003, P1, soft=.003, rotate=[90, 0, 0], blend=.008),
+            poly("notch", [(-.001, .168), (.001, .168), (.006, .2), (-.006, .2)], -.05, .01, P2, rotate=[90, 0, 0], mode="sub")]
     seam = [torus("seam", [0, .016, 0], .091, .0028, P2)]
     body = [grp("all", bag_+[grp("tail", neck[:2], blend=.012), neck[2]], rotate=[0, -38, 0])]
     return "Whoopee cushion: flat pink rubber bag with a frilled edge and a split neck", [layer("Rubber", "rubber", body, rough=.45, hollow=True)], T(mount="surface", setting=["home"])

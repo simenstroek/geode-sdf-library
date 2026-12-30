@@ -114,7 +114,7 @@ def rubber_gloves():
                spl("ring", [[-.014, .192, 0, 0.0146], [-.022, .252, 0, 0.0132], [-.026, .298, 0, 0.0121]], C, blend=.008),
                spl("middle", [[.008, .195, 0, 0.0149], [.008, .260, 0, 0.0134], [.009, .314, 0, 0.0123]], C, blend=.008),
                spl("index", [[.029, .188, 0, 0.0146], [.038, .245, 0, 0.0132], [.043, .293, 0, 0.0121]], C, blend=.008),
-               spl("thumb", [[.022, .125, .004, .022], [.055, .165, .006, .0145], [.076, .215, .006, .012]], C, blend=.014)]
+               spl("thumb", [[.022, .125, .004, .022], [.055, .165, .006, .0145], [.076, .215, .006, .012]], C, blend=.010)]
     band = [spl(f"r{k}", [[x*.0315, -.015, 0, .0278], [x*.0295, .010, 0, .0265]], C, blend=.02) for k, x in enumerate((-1, 0, 1))]
     hollow = grp("hollow", sleeve(.0040, D), mode="sub")
     floor = bx("floor", -.2, .2, -.2, 0, -.2, .2, C, mode="sub")
@@ -152,16 +152,13 @@ def air_freshener():
 def shower_cap():
     # 29 cm across, 14 cm high
     C = "#e6ecef"
-    out = [[.112, .018], [.135, .032], [.148, .060], [.142, .092], [.115, .120], [.070, .136], [.010, .142]]
-    cap = [lathe("dome", [0, 0, 0], out, C), lathe("inside", [0, 0, 0], [[.103, .0], [.121, .032], [.133, .060], [.128, .088], [.104, .110], [.062, .124], [.006, .130]], C, mode="sub")]
-    def rr(y):
-        for (r0, h0), (r1, h1) in zip(out, out[1:]):
-            if h0 <= y <= h1: return r0+(r1-r0)*(y-h0)/(h1-h0)
-        return out[-1][0]
+    out = [[.112, .018], [.128, .032], [.138, .062], [.132, .094], [.108, .120], [.068, .135], [.010, .141]]
+    cap = [lathe("dome", [0, 0, 0], out, C)]
+    # gathered lobes swelling out of the sides, long and short by turns: the folds lie between them
     for i, a in enumerate(range(0, 360, 20)):
-        p = lambda y, t: [(rr(y)+.001)*sn(a+t), y, (rr(y)+.001)*cs(a+t)]
-        hi = (.105, .128, .078)[i % 3]
-        cap += [rod("w1", p(.022, 0), p(.055, 3), .0065, C, mode="sub", blend=.014, round_=1), rod("w2", p(.055, 3), p(hi, 9 if i % 2 else -7), .0052, C, mode="sub", blend=.016, round_=1)]
+        lo = i % 2
+        cap.append(grp("lobe", [ball("l", [0, .058 if lo else .068, .119], [.040, .080 if lo else .104, .042], C, rotate=[-4, 0, (i % 3-1)*14], blend=.006)], rotate=[0, a, 0], blend=.006))
+    cap.append(lathe("inside", [0, 0, 0], [[.103, .0], [.119, .032], [.128, .062], [.122, .090], [.100, .112], [.062, .126], [.006, .132]], C, mode="sub"))
     frill = [lathe("frill", [0, 0, 0], [[.128, 0], [.114, .020]], C), lathe("fin", [0, 0, 0], [[.119, -.004], [.104, .024]], C, mode="sub")]
     frill += [ball("pleat", [.123*sn(a), .006, .123*cs(a)], [.012, .016, .012], C, blend=.004) for a in range(0, 360, 10)]
     band = [torus("elastic", [0, .020, 0], .112, .006, C)]
@@ -190,13 +187,13 @@ def feather_duster_pink():
     P1, P2, H = "#ff68aa", "#ff86bd", "#efe2e0"
     Y = .082
     head = [lx("core", [0, Y, 0], [[.014, -.075], [.044, -.040], [.054, .060], [.056, .200], [.042, .268], [.008, .292]], P1)]
-    prof = [[.010, 0], [.0095, .018], [.0065, .033]]
+    prof = [[.0105, 0], [.0095, .028], [.0055, .056]]
     for i, x in enumerate((-.048, -.022, .004, .030, .056, .082, .108, .134, .160, .186, .212, .238, .262)):
         n = 9 if i in (0, 12) else 13
         for j in range(n):
-            a = 360*j/n+i*17+(j % 3)*5; r = .022 if i in (0, 12) else .041
-            head.append(grp("t", [lathe("tuft", [0, r, 0], prof, P1 if (i+j) % 3 else P2, rotate=[(j % 4-1.5)*9, 0, -38-(j*7+i*5) % 22])], at=[x, Y, 0], rotate=[a, 0, 0], blend=.013))
-    head += [grp("tip", [lathe("tuft", [0, .022, 0], prof, P2, rotate=[0, 0, -68])], at=[.268, Y, 0], rotate=[a, 0, 0], blend=.013) for a in range(0, 360, 45)]
+            a = 360*j/n+i*17+(j % 3)*5; r = .020 if i in (0, 12) else .038
+            head.append(grp("t", [lathe("tuft", [0, r, 0], prof, P1 if (i+j) % 3 else P2, rotate=[(j % 4-1.5)*9, 0, -52-(j*7+i*5) % 26])], at=[x, Y, 0], rotate=[a, 0, 0], blend=.010))
+    head += [grp("tip", [lathe("tuft", [0, .022, 0], prof, P2, rotate=[0, 0, -68])], at=[.268, Y, 0], rotate=[a, 0, 0], blend=.010) for a in range(0, 360, 45)]
     hand = [rod("shaft", [-.300, .012, 0], [-.055, Y, 0], .0095, H, round_=1), grp("neck", [rod("n", [-.105, .0645, 0], [-.050, .0793, 0], .0135, H, round_=.5)]),
             torus("eye", [-.311, .009, 0], .012, .0065, H)]
     T = lambda s: [grp("turn", s, rotate=[0, 32, 0])]
@@ -289,9 +286,9 @@ def jigsaw_tool():
             grp("lips", [bx("lip", -.125, .085, .078, .088, .032, .040, METAL, round=.2)], mirror="z"),
             bx("mount", -.05, .05, .078, .10, -.025, .025, METAL)]
     body = [bx("motor", -.085, .082, .092, .160, -.034, .034, G, round=.42),
-            bx("nose", -.098, -.045, .105, .195, -.030, .030, G, round=.38, blend=.014),
-            spl("top", [[-.075, .180, 0, .024], [-.045, .212, 0, .021], [.005, .220, 0, .018]], G, blend=.014),
-            spl("rear", [[.055, .215, 0, .019], [.082, .195, 0, .022], [.078, .140, 0, .030]], G, blend=.014),
+            bx("nose", -.098, -.045, .105, .195, -.030, .030, G, round=.38, blend=.010),
+            spl("top", [[-.075, .180, 0, .024], [-.045, .212, 0, .021], [.005, .220, 0, .018]], G, blend=.010),
+            spl("rear", [[.055, .215, 0, .019], [.082, .195, 0, .022], [.078, .140, 0, .030]], G, blend=.010),
             grp("vents", [bx("v", .022, .029, .103, .148, .028, .06, DARK)], mode="sub", repeat=lin(4, 1, 1, .013, 0, 0)),
             grp("vents_b", [bx("v", .022, .029, .103, .148, -.06, -.028, DARK)], mode="sub", repeat=lin(4, 1, 1, .013, 0, 0)),
             grp("seam", [bx("s", -.1, .1, .1185, .121, -.05, .05, DARK)], mode="seam", blend=.0016)]
@@ -327,7 +324,7 @@ def table_saw():
             torus("wheel", [.05, .13, .262], .050, .011, BLACK, axis="z"), cz("hub", [.05, .13, .255], .018, .07, BLACK),
             rod("s1", [.0, .13, .262], [.10, .13, .262], .006, BLACK), rod("s2", [.05, .08, .262], [.05, .18, .262], .006, BLACK), cz("crank", [.05, .18, .285], .010, .04, BLACK),
             rod("lever", [.125, .20, .22], [.165, .24, .275], .010, BLACK, round_=1)]
-    switch = [bx("box", -.215, -.140, .12, .23, .248, .265, F, round=.2)]
+    switch = [bx("box", -.215, -.140, .12, .23, .235, .265, F, round=.2)]
     orange = [bx("button", -.195, -.160, .135, .175, .262, .280, "#d8743a", round=.3)]
     fence = [bx("bar", .185, .230, .325, .385, -.285, .285, T, round=.08), bx("face_groove", .183, .192, .351, .359, -.29, .29, M),
              bx("clamp", .175, .240, .28, .392, .275, .315, BLACK, round=.25), rod("handle", [.21, .345, .31], [.235, .30, .355], .011, BLACK, round_=1),

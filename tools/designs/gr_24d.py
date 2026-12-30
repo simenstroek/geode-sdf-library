@@ -40,12 +40,18 @@ def sander():
             grp("head", [box("top", [.008, .122, 0], [.11, .044, .064], DARK, round=.75),
                          spl("grip", [[.02, .127, 0, .023], [.07, .132, -.008, .019], [.125, .124, -.018, .018]], DARK, blend=.012)], blend=.012)]
     trim = [box("nose", [-.046, .123, 0], [.018, .03, .038], LIGHT, round=.3), box("band", [.012, .112, 0], [.085, .014, .068], LIGHT, round=.5),
-            cyl("duct", [.052, .052, .03], .025, .045, GREY, axis="x", rotate=[0, -32, 0], round=.2)]
-    bag = [grp("can", [cyl("c", [0, 0, 0], .034, .085, BLACK, axis="x", round=.3), ring_x("lip", -.035, .037), cyl("end", [.045, 0, 0], .028, .012, BLACK, axis="x", round=.3)], at=[.108, .052, .065], rotate=[0, -32, 0])]
+            rod("duct", [.035, .052, 0], [.085, .052, .008], .025, GREY, round_=.2)]
+    bag = [grp("can", [cyl("c", [0, 0, 0], .034, .085, BLACK, axis="x", round=.3), ring_x("lip", -.035, .037), cyl("end", [.045, 0, 0], .028, .012, BLACK, axis="x", round=.3)], at=[.115, .052, .012], rotate=[0, -8, 0])]
     btn = [ball("button", [-.028, .144, 0], [.016, .009, .016], RED)]
     cord = [bent("cord", [(.12, .124, -.018), (.165, .118, -.024), (.19, .07, -.03), (.2, .008, -.035), (.16, .008, -.085), (.1, .008, -.09)], .0055, BLACK, f=.03)]
     return "Random orbital sander: paper disc, pad, vented skirt, grip with button, dust canister, cord", [
         layer("Paper", "paper", paper), layer("Rubber", "rubber", pad+cord), layer("Plastic", "plastic", skirt+trim), layer("Plastic_dark", "plastic", body+bag), layer("Plastic_button", "plastic", btn)], {"mount": "surface"}
+
+
+def turned(layers):
+    """The working end to +x, where the iso view looks into it."""
+    for l in layers: l["shapes"] = [grp("turned", l["shapes"], rotate=[0, 180, 0])]
+    return layers
 
 
 def ring_x(n, x, r):
@@ -102,23 +108,24 @@ def welding_torch():
 @piece("welding_mask")
 def welding_mask():
     # welding helmet 25 cm wide, 31 cm high, open at back and below
-    C = "#3b3f43"
-    out = [[.072, 0], [.102, .022], [.12, .075], [.127, .17], [.12, .235], [.095, .282], [.055, .305], [.008, .314]]
-    inn = [[.062, -.02], [.092, .022], [.11, .075], [.117, .17], [.11, .232], [.087, .272], [.05, .294], [.006, .302]]
-    face = grp("face", [lathe("o", [0, 0, 0], out, C), lathe("i", [0, 0, 0], inn, C, mode="sub"),
-                        bx("flat", -.2, .2, -.1, .4, .112, .3, C, mode="sub"),
-                        box("chin", [0, 0, .14], [.4, .1, .1], C, rotate=[-35, 0, 0], mode="sub"),
+    C = "#545a61"
+    out = [[.074, 0], [.102, .02], [.12, .07], [.128, .17], [.122, .232], [.098, .28], [.06, .304], [.008, .315]]
+    inn = [[.06, -.02], [.086, .02], [.102, .07], [.108, .17], [.104, .228], [.085, .265], [.05, .29], [.006, .298]]
+    face = grp("face", [lathe("o", [0, 0, 0], out, C), bx("flat", -.2, .2, -.1, .4, .12, .3, C, mode="sub"),
+                        lathe("i", [0, 0, 0], inn, C, mode="sub"),
                         box("back", [0, .08, -.15], [.4, .36, .2], C, rotate=[20, 0, 0], mode="sub")])
-    plate = [bx("frame", -.078, .078, .135, .235, .096, .122, BLACK, round=.15),
-             bx("well", -.064, .064, .149, .221, .114, .14, BLACK, mode="sub")]
-    frame = [grp("fr", plate)]
-    glass = [bx("window", -.065, .065, .148, .222, .104, .116, "#6a5a9a")]
-    knobs = [cyl("knob", [.128, .185, 0], .021, .026, BLACK, axis="x", round=.25, mirror="x"), cyl("hub", [.14, .185, 0], .009, .012, DARK, axis="x", mirror="x", round=.3),
-             torus("seam", [0, .185, 0], .1245, .0045, BLACK)]
-    knobs[-1] = grp("band", [knobs[-1], bx("front", -.2, .2, .1, .3, -.015, .3, BLACK, mode="sub")])
-    return "Welding helmet: dark shell, framed tinted window, side pivot knobs", [
-        layer("Plastic", "plastic", [face], hollow=True), layer("Plastic_dark", "plastic", frame+knobs), layer("Clear_glass_window", "clear_glass", glass)], {
-        "mount": "surface", "worn": {"fits": "head", "at": [0, .14, -.01], "size": .2}}
+    ridge = [grp("crest", [lathe("o", [0, 0, 0], [[r+.006, h] for r, h in out[3:]], C), lathe("i", [0, 0, 0], [[.1, .14], [.122, .19], [.115, .235], [.09, .278], [.05, .301], [.006, .308]], C, mode="sub"),
+                           bx("band", -.028, .028, .232, .4, -.04, .2, C, mode="intersect", round=.2)])]
+    plate = [grp("plate", [lathe("o", [0, 0, 0], [[r+.007, h] for r, h in out[:6]], C), bx("front", -.092, .092, .02, .255, .06, .128, C, mode="intersect", round=.25),
+                           lathe("i", [0, 0, 0], inn, C, mode="sub"), bx("gap", -.066, .066, .147, .223, .09, .2, C, mode="sub")])]
+    ridge += plate
+    frame = [grp("fr", [bx("frame", -.082, .082, .132, .238, .1, .132, BLACK, round=.2), bx("well", -.066, .066, .147, .223, .124, .15, BLACK, mode="sub")])]
+    glass = [bx("window", -.067, .067, .146, .224, .11, .126, "#7563ad")]
+    chin = [box("vent", [0, .062, .114], [.085, .022, .02], BLACK, round=.5, rotate=[14, 0, 0])]
+    knobs = [cyl("knob", [.128, .185, 0], .022, .026, BLACK, axis="x", round=.25, mirror="x"), cyl("hub", [.14, .185, 0], .01, .012, GREY, axis="x", mirror="x", round=.3)]
+    return "Welding helmet: dark shell with crest, framed tinted window, chin vent, side pivot knobs", [
+        layer("Plastic", "plastic", [face]+ridge, hollow=True), layer("Plastic_dark", "plastic", frame+knobs+chin), layer("Clear_glass_window", "clear_glass", glass)], {
+        "mount": "surface", "sockets": {"worn": {"fits": "head", "at": [0, .14, -.01], "size": .2}}}
 
 
 @piece("air_compressor")
@@ -156,8 +163,8 @@ def generator():
     feet = [bx("foot", .25, .31, 0, .042, .2, .26, BLACK, mirror="xz", round=.3)]
     tank = [box("tank", [0, .475, 0], [.6, .13, .45], LIGHT, round=.35), box("lip", [0, .455, 0], [.62, .018, .465], LIGHT, round=.2)]
     cap = [cyl("cap", [-.03, .548, .02], .052, .032, BLACK, round=.25), cyl("cap_top", [-.03, .565, .02], .03, .012, BLACK, round=.3)]
-    engine = [bx("block", -.28, -.02, .09, .36, -.17, .14, DARK, round=.15), bx("airbox", -.29, -.19, .2, .37, .1, .2, BLACK, round=.2),
-              cyl("alt", [.13, .19, -.02], .11, .3, DARK, axis="x", round=.15), bx("mount", -.27, .27, .07, .11, -.06, .06, DARK)]
+    engine = [bx("block", -.28, -.02, .09, .36, -.17, .14, "#5a5f64", round=.15), bx("airbox", -.29, -.19, .2, .37, .1, .2, BLACK, round=.2),
+              cyl("alt", [.13, .19, -.02], .11, .3, "#7b8085", axis="x", round=.15), bx("mount", -.27, .27, .07, .11, -.06, .06, DARK)]
     starter = [grp("starter", [cyl("s", [-.1, .185, .165], .098, .09, GREY, axis="z", round=.3),
                                 box("slot", [-.1, .185, .215], [.012, .034, .03], GREY, mode="sub", repeat=rad(16, .06, "z")),
                                 cyl("dimple", [-.1, .185, .215], .028, .02, GREY, axis="z", mode="sub")]),
@@ -182,14 +189,14 @@ def water_pump():
                             cyl("bore", [-.21, cy, 0], .033, .09, LIGHT, axis="x", mode="sub")]),
               grp("outlet", [lathe("out", [-.095, cy+.07, 0], [[.037, 0], [.034, .055], [.042, .058], [.042, .09]], LIGHT),
                              cyl("bore", [-.095, cy+.15, 0], .027, .1, LIGHT, mode="sub")])]
-    bolts = [grp("bolts", [cyl("bolt", [0, 0, 0], .009, .035, STEEL, axis="x", repeat=rad(8, .102, "x"))], at=[-.055, cy, 0]), cyl("plug", [-.155, cy-.045, 0], .012, .02, STEEL, axis="x")]
+    bolts = [grp("bolts", [cyl("bolt", [0, 0, 0], .009, .035, STEEL, axis="x")], at=[-.055, cy, 0], repeat=rad(8, .102, "x")), cyl("plug", [-.155, cy-.045, 0], .012, .02, STEEL, axis="x")]
     motor = [cyl("motor", [.095, cy, 0], .076, .18, GREY, axis="x"), grp("fins", [box("fin", [0, 0, 0], [.17, .016, .008], GREY, repeat=rad(24, .08, "x"))], at=[.09, cy, 0]),
              cyl("endbell", [.2, cy, 0], .097, .055, GREY, axis="x", round=.35), cyl("endcap", [.232, cy, 0], .07, .016, GREY, axis="x", round=.3)]
     box_ = [bx("terminal", .03, .15, cy+.07, cy+.135, -.055, .055, DARK, round=.15), bx("lid", .025, .155, cy+.133, cy+.15, -.06, .06, DARK, round=.25),
             cyl("gland", [.08, cy+.1, .06], .016, .02, BLACK, axis="z", round=.3)]
     base = [bx("foot", .02, .17, 0, .014, -.095, .095, STEEL, round=.2), bx("web", .05, .14, .01, .06, -.055, .055, STEEL), bx("toe", -.12, -.07, 0, .03, -.05, .05, STEEL, round=.2)]
-    return "Water pump: round pump housing with inlet and outlet pipes, bolted flange, finned motor, terminal box, foot", [
-        layer("Stainless_steel", "stainless_steel", volute), layer("Steel", "steel", bolts+base), layer("Aluminium", "aluminium", motor, finish="painted"), layer("Plastic", "plastic", box_)]
+    return "Water pump: round pump housing with inlet and outlet pipes, bolted flange, finned motor, terminal box, foot", turned([
+        layer("Stainless_steel", "stainless_steel", volute), layer("Steel", "steel", bolts+base), layer("Aluminium", "aluminium", motor, finish="painted"), layer("Plastic", "plastic", box_)])
 
 
 @piece("leaf_blower")
@@ -199,14 +206,14 @@ def leaf_blower():
             rod("collar", [-.07, .1115, 0], [.02, .127, 0], .057, BLACK, round_=.3), rod("lip", [-.45, .047, 0], [-.42, .052, 0], .05, BLACK, round_=.3)]
     house = [grp("housing", [spl("nose", [[-.02, .12, 0, .05], [.08, .13, 0, .072], [.18, .13, 0, .082], [.27, .14, 0, .06]], LIGHT),
                              box("belly", [.16, .11, 0], [.16, .1, .13], LIGHT, round=.6, blend=.03),
-                             bent("handle", [(.08, .17, 0), (.12, .25, 0), (.28, .25, 0), (.31, .17, 0)], .025, LIGHT, f=.05, blend=.012),
+                             bent("handle", [(.06, .17, 0), (.11, .278, 0), (.29, .278, 0), (.31, .17, 0)], .023, LIGHT, f=.05, blend=.012),
                              box("vent", [.15, .12, 0], [.012, .055, .2], LIGHT, mode="sub", repeat=lin(5, 1, 1, .025), round=.3)]),
              cyl("core", [.16, .12, 0], .05, .11, DARK, axis="z")]
-    grip = [rod("grip", [.14, .25, 0], [.26, .25, 0], .028, BLACK, round_=.5), poly("trigger", [(.21, .195), (.235, .2), (.24, .235), (.215, .235)], -.012, .012, BLACK)]
-    batt = [bx("battery", .29, .385, .075, .235, -.065, .065, DARK, round=.3), bx("clip", .3, .37, .23, .25, -.03, .03, DARK, round=.3)]
-    red = [box("button", [.13, .275, 0], [.03, .014, .024], RED, round=.4)]
-    return "Leaf blower: long black nozzle, rounded motor housing with vents, loop handle with trigger, battery", [
-        layer("Plastic_tube", "plastic", tube+grip), layer("Plastic", "plastic", house), layer("Plastic_battery", "plastic", batt), layer("Plastic_button", "plastic", red)], {"mount": "surface"}
+    grip = [rod("grip", [.14, .278, 0], [.26, .278, 0], .028, BLACK, round_=.5), poly("trigger", [(.21, .228), (.232, .232), (.238, .265), (.213, .265)], -.012, .012, BLACK)]
+    batt = [bx("battery", .29, .385, .075, .235, -.065, .065, DARK, round=.3), bx("clip", .3, .37, .23, .248, -.03, .03, DARK, round=.3)]
+    red = [box("button", [.12, .296, 0], [.03, .014, .024], RED, round=.4)]
+    return "Leaf blower: long black nozzle, rounded motor housing with vents, loop handle with trigger, battery", turned([
+        layer("Plastic_tube", "plastic", tube+grip), layer("Plastic", "plastic", house), layer("Plastic_battery", "plastic", batt), layer("Plastic_button", "plastic", red)]), {"mount": "surface"}
 
 
 @piece("hedge_trimmer")
@@ -226,8 +233,8 @@ def hedge_trimmer():
              box("guard", [-.008, y+.04, 0], [.014, .11, .19], BLACK, rotate=[0, 0, 12], round=.4)]
     red = [rod("switch", [.047, y+.165, -.045], [.047, y+.165, .045], .012, RED, round_=.5)]
     cord = [bent("cord", [(.43, y+.04, 0), (.49, y+.03, 0), (.5, .02, .02)], .009, BLACK, f=.04)]
-    return "Hedge trimmer: long toothed blade, motor housing, front loop handle and guard, rear grip, cord", [
-        layer("Steel_blade", "stainless_steel", blade), layer("Steel", "steel", spine), layer("Plastic", "plastic", body), layer("Plastic_handle", "plastic", front), layer("Plastic_switch", "plastic", red), layer("Rubber", "rubber", cord)], {"mount": "surface"}
+    return "Hedge trimmer: long toothed blade, motor housing, front loop handle and guard, rear grip, cord", turned([
+        layer("Steel_blade", "stainless_steel", blade), layer("Steel", "steel", spine), layer("Plastic", "plastic", body), layer("Plastic_handle", "plastic", front), layer("Plastic_switch", "plastic", red), layer("Rubber", "rubber", cord)]), {"mount": "surface"}
 
 
 @piece("weed_whacker")
@@ -239,7 +246,7 @@ def weed_whacker():
     grip = [rod("foam", on(.73), on(.93), .027, BLACK, round_=.4), rod("joint", on(.5), on(.54), .027, BLACK, round_=.3),
             torus("loop", [on(.63)[0]-.02, on(.63)[1]+.02, 0], .085, .017, BLACK, rotate=[0, 0, -45], axis="y") if False else
             bent("loop", [(on(.63)[0], on(.63)[1], .02), (on(.63)[0]-.1, on(.63)[1]+.1, .085), (on(.63)[0]-.1, on(.63)[1]+.1, -.085), (on(.63)[0], on(.63)[1], -.02)], .018, BLACK, f=.07),
-            cyl("clamp", on(.63), .032, .06, BLACK, axis="x", rotate=[0, 0, 45], round=.2)]
+            rod("clamp", on(.605), on(.655), .032, BLACK, round_=.2)]
     top = [grp("motor", [box("m", [0, .06, 0], [.11, .2, .1], LIGHT, round=.45), box("batt", [-.045, .1, 0], [.07, .13, .09], LIGHT, round=.35),
                          box("recess", [0, .07, .055], [.06, .09, .02], LIGHT, mode="sub", round=.2)], at=list(B), rotate=[0, 0, -45]),
            poly("trigger", [(.27, .815), (.31, .8), (.35, .845), (.33, .865)], -.01, .01, LIGHT)]
@@ -264,7 +271,7 @@ def riding_lawn_mower():
                            cyl("arch", [.47, .27, -.55], .29, .3, LIGHT, axis="x", mode="sub", mirror="x")]),
               bx("floor", -.42, .42, .34, .39, -.3, .12, LIGHT, round=.3), bx("dash", -.2, .2, .6, .82, -.24, -.12, LIGHT, round=.3)]
     grille = [grp("bars", [bx("bar", -.2, .2, -.012, .012, -.02, .02, BLACK, round=.4)], at=[0, .56, .855], repeat=lin(1, 4, 1, 0, .038)),
-              bx("chassis", -.2, .2, .27, .45, -.75, .72, DARK), rod("axle_f", [-.4, .17, .6], [.4, .17, .6], .03, DARK), rod("axle_r", [-.45, .25, -.55], [.45, .25, -.55], .035, DARK),
+              bx("chassis", -.2, .2, .27, .45, -.75, .72, DARK), bx("pivot", -.08, .08, .15, .3, .55, .65, DARK), rod("axle_f", [-.4, .17, .6], [.4, .17, .6], .03, DARK), rod("axle_r", [-.45, .25, -.55], [.45, .25, -.55], .035, DARK),
               bx("bumper", -.25, .25, .34, .4, .8, .93, DARK, round=.3)]
     lamps = [box("lamp", [.14, .67, .85], [.13, .055, .06], "#f4efd8", round=.45, rotate=[-20, 0, 0], mirror="x")]
     stripe = [bx("stripe", .268, .286, .66, .71, .3, .76, BLACK, mirror="x", round=.4)]
@@ -294,7 +301,7 @@ def wood_chipper():
     frame = [bx("beam", -1.2, .4, .45, .53, -.07, .07, STEEL, round=.2), bx("cross", -.04, .16, .34, .5, -.36, .36, STEEL), rod("axle", [.06, .3, -.48], [.06, .3, .48], .035, STEEL),
              bx("drop", .0, .12, .28, .48, -.25, .25, STEEL), rod("jack", [-.82, .03, 0], [-.82, .5, 0], .033, STEEL), cyl("pad", [-.82, .018, 0], .08, .036, STEEL, round=.2),
              grp("eye", [torus("e", [-1.25, .49, 0], .05, .022, STEEL)]), rod("strut", [.3, .5, 0], [.55, .82, 0], .035, STEEL)]
-    bolt = [cyl("hub", [.08, .82, .23], .055, .05, BLACK, axis="z", round=.3), grp("bolts", [cyl("b", [0, 0, 0], .018, .04, BLACK, axis="z", repeat=rad(6, .13, "z"))], at=[.08, .82, .215])]
+    bolt = [cyl("hub", [.08, .82, .23], .055, .05, BLACK, axis="z", round=.3), grp("bolts", [cyl("b", [0, 0, 0], .018, .04, BLACK, axis="z")], at=[.08, .82, .22], repeat=rad(6, .13, "z"))]
     wl, parts = wheels([([.06, .3, .46], .3, .17), ([.06, .3, -.46], .3, .17)], axis="z")
     return "Wood chipper on a trailer: feed hopper, cutting drum, curved discharge chute, drawbar with jack, two wheels", [
         layer("Steel", "steel", hopper+lip+drum+chute, finish="painted", hollow=True), layer("Steel_frame", "steel", frame), layer("Cast_iron", "cast_iron", bolt)]+wl, {"parts": parts}
@@ -344,8 +351,8 @@ def pressure_washer():
             rod("axle", [-.2, .11, -.13], [.2, .11, -.13], .016, BLACK)]
     frame = [bent("frame", [(.11, .42, -.1), (.11, .88, -.14), (-.11, .88, -.14), (-.11, .42, -.1)], .018, BLACK, f=.05),
              rod("cross", [-.11, .6, -.12], [.11, .6, -.12], .015, BLACK)]
-    reel = [cyl("drum", [0, .67, -.085], .045, .11, BLACK, axis="z"), cyl("flange", [0, .67, -.02], .11, .016, BLACK, axis="z", round=.3),
-            cyl("flange2", [0, .67, -.12], .11, .016, BLACK, axis="z", round=.3), cyl("knob", [0, .67, -.005], .028, .035, DARK, axis="z", round=.3)]
+    reel = [cyl("drum", [0, .67, -.085], .045, .11, BLACK, axis="z"), cyl("flange", [0, .67, -.022], .062, .018, "#5a5f65", axis="z", round=.3),
+            cyl("flange2", [0, .67, -.12], .11, .016, BLACK, axis="z", round=.3), cyl("knob", [0, .67, -.005], .025, .035, LIGHT, axis="z", round=.3)]
     wound = [torus(f"coil{i}", [0, .67, z], R, .011, BLACK, axis="z") for i, (z, R) in enumerate([(-.042, .085), (-.07, .09), (-.098, .085), (-.056, .065), (-.085, .065)])]
     hose = [bent("hose", [(.085, .66, -.07), (.22, .55, -.05), (.25, .15, 0), (.28, .012, .02), (.34, .012, .06)], .011, BLACK, f=.08, seg=5),
             torus("floor1", [.34, .012, -.05], .11, .012, BLACK), torus("floor2", [.345, .033, -.045], .1, .012, BLACK)]
@@ -362,9 +369,10 @@ def pressure_washer():
 def cement_mixer():
     # site mixer 1.4 m high, 0.95 wide; drum mouth tipped up toward +z
     tilt, C = 52, (0, .9, 0)
-    prof = [[.14, -.34], [.27, -.28], [.34, -.1], [.35, .04], [.23, .3], [.205, .33]]
-    drum = [grp("drum", [shell("pot", prof, .022, LIGHT, floor=.03, inside=GREY),
-                         torus("lip", [0, .33, 0], .2, .02, LIGHT), torus("belt", [0, -.02, 0], .35, .018, LIGHT)], at=list(C), rotate=[tilt, 0, 0])]
+    prof = [[.14, -.34], [.27, -.28], [.34, -.1], [.35, .04], [.27, .28], [.25, .33]]
+    drum = [grp("drum", [shell("pot", prof, .022, LIGHT, floor=.03, inside="#4d5156"),
+                         torus("lip", [0, .33, 0], .245, .022, LIGHT), torus("belt", [0, -.02, 0], .35, .018, LIGHT),
+                         bx("paddle", .2, .33, -.2, .18, -.012, .012, GREY, mirror="x"), bx("paddle2", -.012, .012, -.2, .18, .2, .33, GREY, mirror="z")], at=list(C), rotate=[tilt, 0, 0])]
     yoke = [bent("yoke", [(.43, .9, 0), (.4, .56, -.08), (0, .46, -.2), (-.4, .56, -.08), (-.43, .9, 0)], .028, STEEL, f=.12),
             rod("trunnion", [.3, .9, 0], [.53, .9, 0], .028, STEEL), rod("trunnion2", [-.45, .9, 0], [-.3, .9, 0], .028, STEEL),
             rod("shaft", [0, .46, -.2], [0, .71, -.24], .035, STEEL)]
