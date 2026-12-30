@@ -1,0 +1,958 @@
+{
+ "about": "Eggs benedict: muffin, ham, poached egg and hollandaise",
+ "tags": {
+  "schema": 1,
+  "is": "egg_benedict",
+  "mount": "surface",
+  "layers": {
+   "Porcelain_plate": {
+    "material": "porcelain",
+    "finish": [
+     "glazed"
+    ]
+   },
+   "Bread": {
+    "material": "bread"
+   },
+   "Pork_ham": {
+    "material": "pork"
+   },
+   "Food_egg": {
+    "material": "food"
+   },
+   "Food_hollandaise": {
+    "material": "food"
+   },
+   "Spice_pepper": {
+    "material": "spice"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Porcelain_plate",
+   "roughness": 0.2,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "dish",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0534,
+         0.0
+        ],
+        [
+         0.06052,
+         0.004
+        ],
+        [
+         0.08633,
+         0.0135
+        ],
+        [
+         0.089,
+         0.016
+        ]
+       ],
+       "color": "#efede8",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.06408,
+         0.006
+        ],
+        [
+         0.06942,
+         0.0075
+        ],
+        [
+         0.08455,
+         0.0155
+        ],
+        [
+         0.08811,
+         0.022
+        ]
+       ],
+       "color": "#efede8",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bread",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "muffin",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.036,
+       0.0062
+      ],
+      [
+       0.045,
+       0.009
+      ],
+      [
+       0.047,
+       0.016
+      ],
+      [
+       0.044,
+       0.025
+      ],
+      [
+       0.038,
+       0.027
+      ]
+     ],
+     "color": "#f8d48c",
+     "blend": 0
+    },
+    {
+     "name": "split",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0175,
+      0
+     ],
+     "size": [
+      0.2,
+      0.0014,
+      0.2
+     ],
+     "color": "#b97a34",
+     "round": 0,
+     "blend": 0.0012,
+     "mode": "seam"
+    },
+    {
+     "name": "toasted",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.04,
+       0.0245
+      ],
+      [
+       0.0435,
+       0.0265
+      ],
+      [
+       0.038,
+       0.0285
+      ]
+     ],
+     "color": "#e0a250",
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Pork_ham",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "ham0",
+     "at": [
+      -0.014,
+      0.0305,
+      0.004
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      20,
+      7
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.074,
+        0.0042,
+        0.074
+       ],
+       "color": "#dd7f78",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "fold",
+       "brush": "sphere",
+       "at": [
+        0.026,
+        0.0015,
+        0.016
+       ],
+       "size": [
+        0.04,
+        0.008,
+        0.026
+       ],
+       "color": "#e8948a",
+       "round": 0,
+       "blend": 0.005
+      },
+      {
+       "name": "fold2",
+       "brush": "sphere",
+       "at": [
+        -0.024,
+        -0.001,
+        0.022
+       ],
+       "size": [
+        0.03,
+        0.007,
+        0.024
+       ],
+       "color": "#dd7f78",
+       "round": 0,
+       "blend": 0.005
+      }
+     ]
+    },
+    {
+     "name": "ham1",
+     "at": [
+      0.016,
+      0.0335,
+      -0.004
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -35,
+      -8
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.074,
+        0.0042,
+        0.074
+       ],
+       "color": "#e8948a",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "fold",
+       "brush": "sphere",
+       "at": [
+        0.026,
+        0.0015,
+        0.016
+       ],
+       "size": [
+        0.04,
+        0.008,
+        0.026
+       ],
+       "color": "#e8948a",
+       "round": 0,
+       "blend": 0.005
+      },
+      {
+       "name": "fold2",
+       "brush": "sphere",
+       "at": [
+        -0.024,
+        -0.001,
+        0.022
+       ],
+       "size": [
+        0.03,
+        0.007,
+        0.024
+       ],
+       "color": "#dd7f78",
+       "round": 0,
+       "blend": 0.005
+      }
+     ]
+    },
+    {
+     "name": "ham2",
+     "at": [
+      0.002,
+      0.036,
+      0.01
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      65,
+      4
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.074,
+        0.0042,
+        0.074
+       ],
+       "color": "#d97870",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "fold",
+       "brush": "sphere",
+       "at": [
+        0.026,
+        0.0015,
+        0.016
+       ],
+       "size": [
+        0.04,
+        0.008,
+        0.026
+       ],
+       "color": "#e8948a",
+       "round": 0,
+       "blend": 0.005
+      },
+      {
+       "name": "fold2",
+       "brush": "sphere",
+       "at": [
+        -0.024,
+        -0.001,
+        0.022
+       ],
+       "size": [
+        0.03,
+        0.007,
+        0.024
+       ],
+       "color": "#dd7f78",
+       "round": 0,
+       "blend": 0.005
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Food_egg",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "egg",
+     "brush": "sphere",
+     "at": [
+      0.0,
+      0.048,
+      0.0
+     ],
+     "size": [
+      0.068,
+      0.042,
+      0.064
+     ],
+     "color": "#f6f3ea",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "bulge",
+     "brush": "sphere",
+     "at": [
+      0.018,
+      0.045,
+      0.006
+     ],
+     "size": [
+      0.04,
+      0.032,
+      0.04
+     ],
+     "color": "#f6f3ea",
+     "round": 0,
+     "blend": 0.008
+    },
+    {
+     "name": "bulge2",
+     "brush": "sphere",
+     "at": [
+      -0.02,
+      0.044,
+      0.008
+     ],
+     "size": [
+      0.034,
+      0.028,
+      0.036
+     ],
+     "color": "#f6f3ea",
+     "round": 0,
+     "blend": 0.008
+    }
+   ]
+  },
+  {
+   "name": "Food_hollandaise",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "s",
+       "brush": "sphere",
+       "at": [
+        0.0,
+        0.048,
+        0.0
+       ],
+       "size": [
+        0.0712,
+        0.0452,
+        0.0672
+       ],
+       "color": "#fce27c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "sb",
+       "brush": "sphere",
+       "at": [
+        0.018,
+        0.045,
+        0.006
+       ],
+       "size": [
+        0.0428,
+        0.0348,
+        0.0428
+       ],
+       "color": "#fce27c",
+       "round": 0,
+       "blend": 0.008
+      },
+      {
+       "name": "sl",
+       "brush": "sphere",
+       "at": [
+        -0.02,
+        0.044,
+        0.008
+       ],
+       "size": [
+        0.0368,
+        0.0308,
+        0.0388
+       ],
+       "color": "#fce27c",
+       "round": 0,
+       "blend": 0.008
+      },
+      {
+       "name": "keep",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.0015,
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "top",
+         "brush": "cube",
+         "at": [
+          0,
+          0.108,
+          0
+         ],
+         "size": [
+          0.2,
+          0.1,
+          0.2
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "tongue0",
+         "brush": "sphere",
+         "at": [
+          0.00459,
+          0.048,
+          0.0307
+         ],
+         "size": [
+          0.018,
+          0.032,
+          0.018
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0.006
+        },
+        {
+         "name": "tongue1",
+         "brush": "sphere",
+         "at": [
+          -0.02528,
+          0.052,
+          0.01993
+         ],
+         "size": [
+          0.017,
+          0.024,
+          0.017
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0.006
+        },
+        {
+         "name": "tongue2",
+         "brush": "sphere",
+         "at": [
+          0.02799,
+          0.054,
+          0.01643
+         ],
+         "size": [
+          0.016,
+          0.02,
+          0.016
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0.006
+        },
+        {
+         "name": "tongue3",
+         "brush": "sphere",
+         "at": [
+          0.02991,
+          0.051,
+          -0.0131
+         ],
+         "size": [
+          0.018,
+          0.026,
+          0.018
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0.006
+        },
+        {
+         "name": "tongue4",
+         "brush": "sphere",
+         "at": [
+          -0.02991,
+          0.053,
+          -0.0131
+         ],
+         "size": [
+          0.018,
+          0.022,
+          0.018
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0.006
+        },
+        {
+         "name": "tongue5",
+         "brush": "sphere",
+         "at": [
+          0.0,
+          0.055,
+          -0.031
+         ],
+         "size": [
+          0.018,
+          0.018,
+          0.018
+         ],
+         "color": "#fce27c",
+         "round": 0,
+         "blend": 0.006
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bead",
+     "brush": "sphere",
+     "at": [
+      0.0048,
+      0.034,
+      0.0322
+     ],
+     "size": [
+      0.011,
+      0.012,
+      0.009
+     ],
+     "color": "#fce27c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Spice_pepper",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "p0",
+     "brush": "sphere",
+     "at": [
+      -0.00661,
+      0.07065,
+      -0.00919
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p1",
+     "brush": "sphere",
+     "at": [
+      0.01003,
+      0.06914,
+      -0.01835
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p2",
+     "brush": "sphere",
+     "at": [
+      0.00271,
+      0.06932,
+      -0.01805
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p3",
+     "brush": "sphere",
+     "at": [
+      0.01391,
+      0.07136,
+      0.00162
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p4",
+     "brush": "sphere",
+     "at": [
+      0.01621,
+      0.07108,
+      -0.00403
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p5",
+     "brush": "sphere",
+     "at": [
+      0.00758,
+      0.07198,
+      -0.00229
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p6",
+     "brush": "sphere",
+     "at": [
+      -0.00264,
+      0.07183,
+      0.00116
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p7",
+     "brush": "sphere",
+     "at": [
+      -0.00731,
+      0.07134,
+      -0.00284
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p8",
+     "brush": "sphere",
+     "at": [
+      0.01027,
+      0.0718,
+      0.00046
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p9",
+     "brush": "sphere",
+     "at": [
+      0.00031,
+      0.06864,
+      0.01752
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p10",
+     "brush": "sphere",
+     "at": [
+      0.00452,
+      0.07192,
+      -0.00469
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p11",
+     "brush": "sphere",
+     "at": [
+      0.00544,
+      0.07196,
+      -0.00418
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p12",
+     "brush": "sphere",
+     "at": [
+      0.00053,
+      0.07182,
+      -0.0028
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p13",
+     "brush": "sphere",
+     "at": [
+      0.02223,
+      0.06954,
+      0.00018
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p14",
+     "brush": "sphere",
+     "at": [
+      0.00558,
+      0.07151,
+      0.00539
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "p15",
+     "brush": "sphere",
+     "at": [
+      0.02215,
+      0.06962,
+      -0.00179
+     ],
+     "size": [
+      0.0021,
+      0.0021,
+      0.0021
+     ],
+     "color": "#4c4a2c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

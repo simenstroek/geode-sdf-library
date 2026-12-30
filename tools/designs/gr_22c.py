@@ -4,7 +4,7 @@ sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
 
 WHITE, WHITE_D = "#f1efe9", "#d8d4c9"
-CRUST, CRUMB, TOAST, TOAST_D, INSIDE = "#a8631f", "#e8b566", "#d18f35", "#b97526", "#f2dcae"
+CRUST, CRUMB, TOAST, TOAST_D, INSIDE = "#d0903c", "#f8d68e", "#f4bb58", "#dd9d40", "#f2dcae"
 
 
 def G(n, kids, at=(0, 0, 0), yaw=0, **k):
@@ -71,18 +71,18 @@ def granola():
 
 def oats(n, w, h, d, seed):
     """Block of pressed oats standing on y 0, length along x: a core with rows of flat grains."""
-    rnd = random.Random(seed); cols = ("#d7a14e", "#c3873a", "#e4b86a", "#b97c33")
-    kids = [bx("core", -w/2, w/2, 0, h-.002, -d/2, d/2, "#c08a40", round=.18)]
+    rnd = random.Random(seed); cols = ("#e2ae58", "#d49c48", "#ecc070", "#cb9140")
+    kids = [bx("core", -w/2, w/2, 0, h-.002, -d/2, d/2, "#cf9848", round=.18)]
     nx, nz = max(2, round(w/.0095)), max(2, round(d/.0095))
     def grain(nm, q, s): kids.append(ball(nm, P(*q), P(*s), cols[rnd.randrange(4)], rotate=[0, rnd.randint(0, 179), 0], blend=.0006))
     for i in range(nx):
         x = -w/2+(i+.5)*w/nx
-        for j in range(nz): grain(f"t{i}_{j}", (x+rnd.uniform(-.001, .001), h-.0025, -d/2+(j+.5)*d/nz), (.0115, .0062, .0095))
+        for j in range(nz): grain(f"t{i}_{j}", (x+rnd.uniform(-.001, .001), h-.0025+rnd.uniform(-.001, .0012), -d/2+(j+.5)*d/nz), (.0115, .0062, .0095))
         for s in (-1, 1):
-            for j, y in enumerate((.0048, .0118)): grain(f"s{i}_{j}_{s+1}", (x+(j*.003), y, s*(d/2-.0008)), (.0105, .0072, .0048))
+            for j, y in enumerate((.0048, h*.5, h-.0062)): grain(f"s{i}_{j}_{s+1}", (x+(j*.003), y, s*(d/2-.0008)), (.0105, .0072, .0048))
     for s in (-1, 1):
         for j in range(nz):
-            for k, y in enumerate((.0048, .0118)): grain(f"e{j}_{k}_{s+1}", (s*(w/2-.0008), y, -d/2+(j+.5)*d/nz), (.0048, .0072, .0105))
+            for k, y in enumerate((.0048, h*.5, h-.0062)): grain(f"e{j}_{k}_{s+1}", (s*(w/2-.0008), y, -d/2+(j+.5)*d/nz), (.0048, .0072, .0105))
     for i in range(max(3, int(w*60))):
         kids.append(ball(f"raisin{i}", P(rnd.uniform(-w/2+.008, w/2-.008), h-.001, rnd.uniform(-d/2+.006, d/2-.006)), [.008, .0045, .006], "#5a2f1c", rotate=[0, rnd.randint(0, 179), 0]))
     return grp(n, kids)
@@ -91,10 +91,11 @@ def oats(n, w, h, d, seed):
 @piece("granola_bar")
 def granola_bar():
     # bar 11 x 3.5 x 1.9 cm, a broken-off end and three oats
-    bar = G("bar", [oats("long", .108, .018, .036, 5)], (-.008, 0, -.012), yaw=30)
-    end = G("broken", [oats("short", .040, .018, .034, 9)], (.040, 0, .022), yaw=-14)
+    bar = G("bar", [oats("long", .108, .022, .036, 5)], (-.008, 0, -.012), yaw=30)
+    end = G("broken", [oats("short", .040, .022, .034, 9)], (.035, 0, .013), yaw=-14)
     crumbs = [ball(f"crumb{i}", [x, .0022, z], [.010, .0046, .0085], "#d7a14e", rotate=[0, a, 0]) for i, (x, z, a) in enumerate(((.0085, .024, 20), (.016, .0285, 75), (.0125, .0350, -30)))]
     crumbs += [rod("touch", [.0085, .0016, .024], [.022, .0016, .022], .0016, "#c3873a"), rod("touch2", [.0085, .0016, .024], [.016, .0016, .0285], .0016, "#c3873a"), rod("touch3", [.016, .0016, .0285], [.0125, .0016, .0350], .0016, "#c3873a")]
+    crumbs.append(rod("touch4", [.0085, .0016, .024], [.022, .006, .012], .0016, "#d49c48"))
     return "Granola bar with a broken-off end, pressed oats and raisins, a few loose flakes", [layer("Food", "food", [bar, end, *crumbs], rough=.75)], {"mount": "surface", "setting": ["kitchen"]}
 
 
@@ -119,12 +120,12 @@ def oatmeal():
 
 def cookie(n, seed, at, yaw=0, tilt=0):
     """Chocolate chip cookie 8.4 cm, centred on its underside; tilt lifts the -x edge."""
-    rnd = random.Random(seed); c = "#cf9145"
+    rnd = random.Random(seed); c = "#dca053"
     dough = [cyl("disc", [0, .0065, 0], .040, .013, c, round=.3)]
     for i in range(9):
         a = i*40+rnd.uniform(-8, 8)
         dough.append(cyl(f"edge{i}", P(*polar(.030, a, .0058)), rnd.uniform(.010, .0125), .0116, c, round=.4, blend=.004))
-    dough += [ball("dome", [0, .011, 0], [.060, .008, .058], "#d99c50", blend=.004)]
+    dough += [ball("dome", [0, .011, 0], [.060, .008, .058], "#e4aa5e", blend=.004)]
     chips = [ball(f"chip{i}", P(*polar(r, a+seed*31, .0138 if r < .022 else .0122)), [d, .0062, d*.82], "#4a2614", rotate=[0, a*3, 0]) for i, (r, a, d) in
              enumerate(((.004, 0, .012), (.019, 40, .010), (.020, 150, .012), (.021, 265, .009), (.031, 5, .010), (.030, 95, .009), (.031, 205, .010), (.030, 320, .0085)))]
     make = lambda kids: G(n, [grp("tip", kids, rotate=[0, 0, -tilt])], at, yaw)
@@ -144,7 +145,7 @@ def milk_and_cookies():
 
 def fried_egg(n, at, yaw, seed):
     rnd = random.Random(seed)
-    W, Y = "#fbf8ee", "#f7a912"
+    W, Y = "#fbf8ee", "#ffbf1c"
     white = [cyl("mid", [0, .0035, 0], .036, .007, W, round=.6)]
     for i in range(8):
         a = i*45+rnd.uniform(-10, 10)
@@ -159,16 +160,16 @@ def bacon_and_eggs():
     # plate 27 cm
     w1, y1 = fried_egg("back", (.006, .0068, -.058), 0, 3)
     w2, y2 = fried_egg("front", (-.050, .0074, .022), 20, 8)
-    rashers = [bacon("rasher0", (.036, .0062, .040), 58), bacon("rasher1", (.058, .0062, .060), 56, L=.125)]
+    rashers = [bacon("rasher0", (.044, .0062, .036), -54, L=.125), bacon("rasher1", (.065, .0062, .065), -56, L=.115)]
     return "Plate of two fried eggs and two wavy rashers of bacon", [layer("Ceramic", "ceramic", [plate(.135)]), layer("Food_white", "food", [w1, w2], rough=.35), layer("Food_yolk", "food", [y1, y2], rough=.2), layer("Pork", "pork", rashers, rough=.4)], {"mount": "surface", "setting": ["kitchen"]}
 
 
 def tri_slice(n, at, yaw):
-    """Half a toast slice cut corner to corner."""
-    s = slice_("whole", toasted=True)
-    s["children"] = [outline("crust", 0, 0, .013, CRUST), outline("golden", .0055, .002, .0138, "#dfa044"), ball("brown", [-.012, .013, -.014], [.055, .0040, .044], TOAST_D)]
-    s["children"].append(box("cut", [.0495, .008, .0495], [.3, .05, .14], INSIDE, mode="sub", rotate=[0, 45, 0]))
-    return G(n, [s], at, yaw)
+    """Half a toast slice cut corner to corner, its right angle at the back right."""
+    def tri(nm, g, y0, y1, c):
+        a, b = .050-g, .050-g*2.4
+        return poly(nm, [(-b, -a), (a, -a), (a, b)], -(y1-y0)/2, (y1-y0)/2, c, rotate=[90, 0, 0], at=[0, (y0+y1)/2, 0], soft=.004)
+    return G(n, [tri("crust", 0, 0, .013, CRUST), tri("crumb", .0050, .002, .0138, CRUMB), tri("golden", .0105, .004, .0144, TOAST)], at, yaw)
 
 
 @piece("breakfast_plate")
@@ -183,8 +184,8 @@ def breakfast_plate():
     for i in range(34):
         r = .040*math.sqrt((i+.5)/34); a = i*137.5; d = rnd.uniform(.017, .024)
         egg.append(ball(f"curd{i}", P(-.040+1.15*r*cs(a), .011+.015*(1-(r/.040)**2)+rnd.uniform(-.002, .002), .055+.85*r*sn(a)), [d, d*.65, d*.85], ("#f8d548", "#fbe47a", "#efc434")[i % 3], rotate=[0, rnd.randint(0, 179), 0], blend=.0035))
-    rashers = [bacon("rasher0", (.022, .0062, .032), -38, L=.12, w=.026), bacon("rasher1", (.045, .0064, .022), -40, L=.115, w=.026)]
-    toast = [tri_slice("under", (.078, .0068, -.030), 12), tri_slice("over", (.050, .0196, -.052), -6)]
+    rashers = [bacon("rasher0", (.022, .0062, .040), 40, L=.12, w=.026), bacon("rasher1", (.046, .0064, .030), 42, L=.115, w=.026)]
+    toast = [tri_slice("under", (.056, .0068, -.024), 4), tri_slice("over", (.040, .0196, -.048), -12)]
     return "Cooked breakfast: sausages, scrambled egg, bacon and toast on a plate", [layer("Ceramic", "ceramic", [plate(.14)]), layer("Pork", "pork", sausages+rashers, rough=.4), layer("Food", "food", egg, rough=.55), layer("Bread", "bread", toast, rough=.85)], {"mount": "surface", "setting": ["kitchen"]}
 
 
@@ -195,10 +196,10 @@ def spread(n, blobs, y, c, th=.0046, blend=.005):
 @piece("toast_with_jam")
 def toast_with_jam():
     rnd = random.Random(2)
-    jam = spread("jam", ((-.016, -.018, .022), (.014, -.022, .021), (.022, .002, .019), (-.022, .006, .018), (0, 0, .026), (-.018, .026, .019), (.006, .030, .017), (.024, .026, .015), (.028, -.032, .011), (-.030, -.034, .010)), .0185, "#a8101c")
+    jam = spread("jam", ((-.016, -.018, .022), (.014, -.022, .021), (.022, .002, .019), (-.022, .006, .018), (0, 0, .026), (-.018, .026, .019), (.006, .030, .017), (.024, .026, .015), (.028, -.032, .011), (-.030, -.034, .010)), .0185, "#bc1622")
     for i in range(16):
         r = .030*math.sqrt((i+.5)/16); a = i*137.5
-        jam.append(ball(f"lump{i}", P(r*cs(a)+rnd.uniform(-.004, .004), .0196, r*sn(a)+rnd.uniform(-.004, .004)), [rnd.uniform(.010, .016), .0062, rnd.uniform(.009, .013)], "#c01a26" if i % 3 else "#86081a", rotate=[0, rnd.randint(0, 179), 0], blend=.0025))
+        jam.append(ball(f"lump{i}", P(r*cs(a)+rnd.uniform(-.004, .004), .0196, r*sn(a)+rnd.uniform(-.004, .004)), [rnd.uniform(.010, .016), .0062, rnd.uniform(.009, .013)], "#d8222e" if i % 3 else "#9c0e1e", rotate=[0, rnd.randint(0, 179), 0], blend=.0025))
     return "Slice of golden toast spread with red jam", [layer("Bread", "bread", [slice_("slice", th=.017)], rough=.85), layer("Fruit_jam", "fruit", jam, rough=.12)], {"mount": "surface", "setting": ["kitchen"]}
 
 
@@ -211,47 +212,48 @@ def avocado_toast():
         mash.append(ball(f"lump{i}", P(r*cs(a), .0208+rnd.uniform(-.0006, .0012), r*sn(a)*1.04+.002), [.013, .0075, .011], ("#b5cb55", "#94ac38", "#c7d86c")[i % 3], rotate=[0, rnd.randint(0, 179), 0], blend=.0022))
     skin, flesh = [], []
     for i, (x, z, a, tz, y) in enumerate(((-.004, -.016, 100, 6, .0262), (.020, -.020, 15, -5, .0270), (-.012, .010, 155, 8, .0272), (.004, .008, 60, 0, .0262), (.020, .012, -45, -8, .0270))):
-        def half(n, ro, t, c): return grp(n, [cyl("disc", [0, 0, 0], ro, t, c, round=.15), box("cut", [0, 0, .02-.0035], [.06, .03, .04], c, mode="sub")])
+        def half(n, ro, t, c): return grp(n, [cyl("disc", [0, 0, 0], ro, t, c, round=.15)])
         place = lambda kid, nm: G(nm, [grp("tilt", [kid], rotate=[0, 0, tz])], (x, y, z), yaw=a)
-        flesh.append(place(half("white", .0150, .0040, "#f4f1e4"), f"white{i}"))
-        skin.append(place(grp("rim", [half("red", .0170, .0032, "#c4314a"), cyl("bore", [0, 0, 0], .0146, .02, "#c4314a", mode="sub")]), f"rind{i}"))
+        flesh.append(place(half("white", .0110, .0040, "#f4f1e4"), f"white{i}"))
+        skin.append(place(grp("rim", [half("red", .0126, .0032, "#c4314a"), cyl("bore", [0, 0, 0], .0106, .02, "#c4314a", mode="sub")]), f"rind{i}"))
     return "Toast with mashed avocado and radish slices", [layer("Bread", "bread", [slice_("slice", th=.017)], rough=.85), layer("Fruit_avocado", "fruit", mash, rough=.55), layer("Vegetable_radish", "vegetable", flesh+skin, rough=.4)], {"mount": "surface", "setting": ["kitchen"]}
 
 
 @piece("peanut_butter_toast")
 def peanut_butter_toast():
-    PB, PB_L = "#c6883f", "#d39a50"
-    butter = spread("pb", ((-.016, -.018, .023), (.016, -.020, .022), (.022, .006, .021), (-.022, .006, .020), (0, 0, .029), (-.018, .028, .019), (.008, .030, .019), (.025, .027, .014), (-.028, -.033, .010)), .0188, PB, th=.0056)
+    PB, PB_L = "#c08450", "#e3b074"
+    butter = spread("pb", ((-.016, -.018, .023), (.016, -.020, .022), (.022, .006, .021), (-.022, .006, .020), (-.018, .028, .019), (.008, .030, .019), (.025, .027, .014), (-.028, -.033, .010)) , .0188, PB, th=.0056)
     def swirl(n, cx, cz, r0, r1, a0, a1, m=5):
         pts = []
         for i in range(m):
             t = i/(m-1); r = r0+(r1-r0)*t; a = a0+(a1-a0)*t
-            pts.append([cx+r*cs(a), .0212, cz+r*sn(a), .0050 if 0 < i < m-1 else .0050])
-        return spl(n, pts, PB_L, blend=.0035)
-    butter += [swirl("swirl_in", .002, .002, .008, .019, 70, 320), swirl("swirl_out", -.002, .002, .030, .034, 100, 250, 4), swirl("swirl_low", .0, .004, .031, .027, 20, 95, 3)]
-    butter.append(box("level", [0, .030, 0], [.2, .012, .2], PB_L, mode="sub"))
+            pts.append([cx+r*cs(a), .0204, cz+r*sn(a), .0050])
+        return spl(n, pts, PB_L, blend=.005)
+    butter += [swirl("swirl_in", .002, .002, .006, .018, 70, 320), swirl("swirl_out", -.002, .002, .029, .033, 100, 250, 4), swirl("swirl_low", .0, .004, .030, .027, 10, 100, 3), swirl("swirl_top", .002, .0, .028, .031, 275, 345, 3)]
+    butter.append(box("level", [0, .032, 0], [.2, .012, .2], PB_L, mode="sub"))
     return "Toast spread thick with swirled peanut butter", [layer("Bread", "bread", [slice_("slice", th=.017)], rough=.85), layer("Food_nut", "nut", butter, rough=.3)], {"mount": "surface", "setting": ["kitchen"]}
 
 
 @piece("grilled_cheese")
 def grilled_cheese():
     CH = "#f5bb22"
-    def cutter(c): return box("cut", [.15*cs(45), .02, .15*sn(45)], [.3, .09, .4], c, mode="sub", rotate=[0, -45, 0])
+    def cutter(c): return box("cut", [.162*cs(45), .02, .162*sn(45)], [.3, .09, .4], c, mode="sub", rotate=[0, -45, 0])
     def half_bread(n):
         kids = []
-        for i, y in enumerate((0, .0205)):
-            kids += [grp(f"slice{i}", [outline("crust", 0, y, y+.0140, CRUST), outline("golden", .0055, y-.0008, y+.0148, "#e0a246"),
-                                       ball("brown", [-.014, y+.0143, -.016], [.060, .0040, .048], "#bd7826"), ball("brown2", [-.026, y+.0142, .016], [.030, .0036, .040], "#c5812c")])]
+        for i, y in enumerate((0, .025)):
+            kids += [grp(f"slice{i}", [outline("crust", .0, y, y+.0170, CRUST), outline("golden", .0065, y+.002, y+.0180, "#f0b552"),
+                                       ball("brown", [-.014, y+.0173, -.016], [.060, .0040, .048], "#d38c30"), ball("brown2", [-.026, y+.0172, .016], [.030, .0036, .040], "#da9636")])]
         return grp(n, [*kids, cutter(INSIDE)])
     def half_cheese(n):
-        body = grp("slab", [outline("cheese", .002, .0130, .0215, CH), cutter(CH)])
+        body = grp("slab", [outline("cheese", .002, .0160, .0262, CH), cutter(CH)])
         # melted run bulging from the cut, which lies along x + z = 0 (local)
-        drips = [ball(f"ooze{i}", P(t*.7071+.0015, y, -t*.7071+.0015), [d, h, d*.55], CH, rotate=[0, 45, 0], blend=.004) for i, (t, y, d, h) in
-                 enumerate(((-.040, .0165, .022, .010), (-.018, .0155, .026, .013), (.004, .0140, .024, .017), (.026, .0165, .024, .010), (.046, .0165, .018, .009)))]
+        q = lambda t, y, o=.014: [t*.7071+o, y, -t*.7071+o]
+        drips = [rod("seam", q(-.044, .0210, .0124), q(.056, .0210, .0124), .0062, CH, round_=1)]
+        drips += [ball(f"ooze{i}", P(*q(t, y)), [d, h, .016], CH, rotate=[0, 45, 0], blend=.011) for i, (t, y, d, h) in enumerate(((-.022, .0165, .036, .020), (.012, .0140, .030, .027), (.040, .0200, .028, .014)))]
         return grp(n, [body, *drips])
     # local: the cut faces +x+z; yaw turns it towards the front
-    left = lambda f, n: G(n, [f("half")], (-.038, 0, .006), yaw=8)
-    right = lambda f, n: G(n, [grp("tip", [f("half")], rotate=[0, 0, 12])], (.040, .017, .004), yaw=-84)
+    left = lambda f, n: G(n, [grp("tip", [G("turn", [f("half")], yaw=-24)], rotate=[14, 0, 0])], (-.050, .012, .010))
+    right = lambda f, n: G(n, [grp("tip", [G("turn", [f("half")], yaw=-68)], rotate=[17, 0, -21])], (.032, .029, .004))
     return "Grilled cheese cut in two, golden bread with melted cheese at the cut", [layer("Bread", "bread", [left(half_bread, "left"), right(half_bread, "right")], rough=.8),
             layer("Cheese", "cheese", [left(half_cheese, "left"), right(half_cheese, "right")], rough=.3)], {"mount": "surface", "setting": ["kitchen"]}
 
@@ -266,11 +268,11 @@ def pancakes_with_syrup():
         y = .007+i*.0150
         cakes += [cyl(f"cake{i}", [x, y+.0080, z], .066-.001*(i % 2), .0160, SIDE, round=.75), cyl(f"face{i}", [x, y+.0128, z], .058, .0068, FACE, round=.45)]
     top = .007+n*.0150+.0012
-    syrup = [cyl("cap", [0, top, -.001], .040, .0042, SY, round=.5)]
-    for i, (a, drop) in enumerate(((95, .058), (60, .026), (135, .032), (185, .046), (20, .040), (270, .030), (325, .022))):
-        out = .0655
-        syrup += [rod(f"run{i}", polar(.030, a, top), polar(out-.003, a, top-.0012), .0062, SY, round_=1, blend=.004),
-                  spl(f"drip{i}", [[*polar(out-.004, a, top-.001), .0055], [*polar(out, a, top-.010), .0050], [*polar(out+.0002, a, top-drop), .0062]], SY, blend=.003)]
+    syrup = [cyl("cap", [0, top, -.001], .046, .0042, SY, round=.5)]
+    for i, (a, drop, w) in enumerate(((95, .052, .016), (58, .024, .013), (140, .034, .012), (188, .044, .014), (18, .036, .015), (270, .030, .013), (325, .022, .012))):
+        out = .0650
+        syrup += [rod(f"run{i}", polar(.034, a, top), polar(out-.004, a, top-.0012), .0042, SY, round_=1, blend=.006),
+                  grp(f"drip{i}", [ball("sheet", [0, 0, 0], [.0075, drop, w], SY), ball("drop", [.0006, -drop*.36, 0], [.0085, .011, w*.75], SY, blend=.004)], at=P(*polar(out-.0008, a, top-drop*.45)), rotate=[0, -a, 0], blend=.004)]
     syrup += [cyl(f"pool{i}", polar(r, a, .0078), q, .0032, SY, round=.5, blend=.006 if i else 0) for i, (a, r, q) in enumerate(((95, .066, .019), (130, .068, .013), (60, .068, .010)))]
     syrup.append(cyl("pool_side", polar(.066, 185, .0078), .014, .0032, SY, round=.5))
     butter = [G("pat", [box("block", [0, 0, 0], [.032, .013, .030], "#fbe589", round=.22)], (.002, top+.0080, -.004), yaw=25)]
@@ -280,22 +282,21 @@ def pancakes_with_syrup():
 @piece("croquembouche")
 def croquembouche():
     # cream puffs 5.4 cm glued with caramel, 22 cm high
-    PUFF, PALE, CAR = "#d89a44", "#ecc275", "#b86c12"
+    PUFF, PALE, CAR = "#eeb24e", "#f8d78e", "#d67a0e"
     rnd = random.Random(7)
     puffs, caramel, k = [], [], 0
-    for t, (m, r, o) in enumerate(((10, .082, 0), (8, .061, 20), (5, .040, 0), (3, .024, 30), (1, 0, 0))):
-        y = .028+t*.040
+    for t, (m, r, o) in enumerate(((8, .068, 0), (6, .050, 22), (4, .036, 0), (3, .028, 30), (1, 0, 0))):
+        y = .028+t*.043
         for i in range(m):
             a = i*360/m+o+90; q = polar(r, a, y)
-            puffs.append(G(f"puff{k}", [ball("shell", [0, 0, 0], [.054, .051, .054], PUFF), ball("bump", P(.008*cs(k*77), .012, .008*sn(k*77)), [.034, .032, .034], PUFF, blend=.006),
-                                        ball("pale", P(.014*cs(a+25), -.009, .014*sn(a+25)), [.030, .030, .030], PALE, blend=.004)], q))
-            lean = .007 if r else 0
-            caramel.append(ball(f"glaze{k}", P(q[0]+lean*cs(a), y+.0175, q[2]+lean*sn(a)), [.038, .020, .038], CAR, blend=.004))
-            if k % 3 == 0: caramel.append(rod(f"run{k}", [q[0]+.020*cs(a), y+.017, q[2]+.020*sn(a)], [q[0]+.0262*cs(a), y-.002, q[2]+.0262*sn(a)], .0036, CAR, round_=1, blend=.003))
+            puffs.append(G(f"puff{k}", [ball("shell", [0, 0, 0], [.052, .049, .052], PUFF if k % 3 else "#e29a30"),
+                                        ball("pale", P(.013*cs(a+(35 if k % 2 else -35)), -.006, .013*sn(a+(35 if k % 2 else -35))), [.030, .032, .030], PALE, blend=.005)], q))
+            caramel.append(ball(f"glaze{k}", P(q[0], y+.0205, q[2]), [.036, .012, .034], CAR, rotate=[0, k*53, 0], blend=.003))
+            caramel.append(rod(f"run{k}", [q[0]+.012*cs(a), y+.023, q[2]+.012*sn(a)], [q[0]+.0245*cs(a+(k % 3-1)*22), y+.006-.004*(k % 3), q[2]+.0245*sn(a+(k % 3-1)*22)], .0038, CAR, round_=1, blend=.004))
             k += 1
-        if t < 3: puffs.append(cyl(f"core{t}", [0, y+.010, 0], max(r-.012, .02), .040, PUFF, round=.3))
-    caramel += [cyl("base", [0, .0025, 0], .082, .005, CAR, round=.4)]
-    caramel += [cyl(f"spill{i}", polar(.100, i*47+10, .0022), rnd.uniform(.012, .019), .0044, CAR, round=.5, blend=.006) for i in range(8)]
+        if t < 3: puffs.append(cyl(f"core{t}", [0, y+.012, 0], max(r-.018, .016), .040, PUFF, round=.3))
+    caramel += [cyl("base", [0, .0025, 0], .074, .005, CAR, round=.4)]
+    caramel += [cyl(f"spill{i}", polar(.086, i*47+10, .0022), rnd.uniform(.012, .019), .0044, CAR, round=.5, blend=.006) for i in range(8)]
     return "Croquembouche: a cone of cream puffs glazed with caramel", [layer("Bread", "bread", puffs, rough=.55), layer("Sugar_caramel", "sugar", caramel, rough=.08)], {"mount": "surface", "setting": ["kitchen"]}
 
 
@@ -318,15 +319,15 @@ def bread_basket():
     CL, CL2 = "#f4f1e8", "#e6e1d3"
     cloth = [shell("lining", [[.100, .034], [.1215, .090], [.129, .098]], .0045, CL2, floor=.004)]
     for i, a in enumerate((-55, 42, 130, 225)):
-        flap = poly("flap", [(-.070, 0), (0, -.080), (.070, 0)], -.0022, .0022, CL if i % 2 == 0 else CL2)
-        cloth.append(G(f"corner{i}", [grp("hang", [flap], at=[0, .097, .1235], rotate=[-68, 0, 0])], yaw=a))
-    bed = [cyl("heap", [0, .058, 0], .105, .050, "#c98a3c", round=.6)]
-    breads = [loaf("left", (-.075, .118, .012), (0, 62, 24), .150, .062, .056, "#d09244", "#f0d196"),
-              loaf("right", (.077, .120, .014), (0, -52, -24), .150, .064, .058, "#c98636", "#f0d196"),
-              loaf("back_l", (-.036, .128, -.056), (0, 8, 48), .140, .060, .058, "#b9793a", "#e8c488"),
-              loaf("back_r", (.036, .134, -.060), (0, -10, -55), .135, .066, .062, "#9c5c24", "#dcae6c"),
-              loaf("middle", (.0, .112, -.012), (0, 80, 18), .130, .068, .060, "#d7a05a", "#f0d196")]
-    roll = [ball("dome", [0, 0, 0], [.086, .066, .086], "#d59440")]
+        flap = poly("flap", [(-.064, 0), (0, -.056), (.064, 0)], -.0022, .0022, CL if i % 2 == 0 else CL2)
+        cloth.append(G(f"corner{i}", [grp("hang", [flap], at=[0, .097, .1235], rotate=[-42, 0, 0])], yaw=a))
+    bed = [cyl("heap", [0, .058, 0], .105, .050, "#d99c4a", round=.6)]
+    breads = [loaf("left", (-.075, .118, .012), (0, 62, 24), .150, .062, .056, "#e2a654", "#f0d196"),
+              loaf("right", (.077, .120, .014), (0, -52, -24), .150, .064, .058, "#d99a46", "#f0d196"),
+              loaf("back_l", (-.036, .128, -.056), (0, 8, 48), .140, .060, .058, "#c98a48", "#e8c488"),
+              loaf("back_r", (.036, .134, -.060), (0, -10, -55), .135, .066, .062, "#b06e30", "#dcae6c"),
+              loaf("middle", (.0, .112, -.012), (0, 80, 18), .130, .068, .060, "#e8b46c", "#f0d196")]
+    roll = [ball("dome", [0, 0, 0], [.086, .066, .086], "#e5a650")]
     for i in range(5):
         a = i*72
         roll.append(spl(f"seam{i}", [[*polar(.003, a, .0345), .0050], [*polar(.022, a+25, .0300), .0050], [*polar(.040, a+60, .0130), .0050]], "#f0d196", mode="sub", blend=.002))
@@ -337,7 +338,7 @@ def bread_basket():
 @piece("pie_crust")
 def pie_crust():
     # pie 25 cm in a tin, one slice out at the front right
-    CR, CR_L, CR_D, FILL = "#dea24e", "#ebbd6c", "#c4822f", "#d9a22e"
+    CR, CR_L, CR_D, FILL = "#ebb25c", "#f5cc7c", "#d5943c", "#e8b43a"
     A0, A1 = 32, 80   # the missing slice, degrees from +x towards +z
     def gap(c):
         h = lambda nm, n, **k: box(nm, P(.2*cs(n), .05, .2*sn(n)), [.4, .2, .4], c, rotate=[0, -n, 0], **k)
@@ -367,12 +368,12 @@ def stack_of_toast():
 @piece("green_apple")
 def green_apple():
     # apple 8.4 cm with a cut wedge beside it
-    GR, GR_L, FL, BR = "#8fbe2c", "#b4d24a", "#f1eec4", "#6b4a22"
-    prof = [[.012, .003], [.022, 0], [.031, .004], [.0385, .016], [.0420, .034], [.0420, .048], [.0385, .062], [.031, .072], [.021, .0765], [.010, .077]]
+    GR, GR_L, FL, BR = "#9ccc33", "#b4d24a", "#f7f4cc", "#7a5628"
+    prof = [[.010, 0], [.022, .0018], [.0305, .0075], [.037, .017], [.0410, .029], [.0425, .042], [.0405, .054], [.0355, .0645], [.028, .072], [.018, .0768], [.008, .0775]]
     ax = -.026
     body = [lathe("flesh", [ax, 0, -.008], prof, GR), ball("dimple", [ax, .081, -.008], [.028, .019, .028], "#a9b83c", mode="sub", blend=.008),
-            ball("eye", [ax, -.001, -.008], [.014, .012, .014], BR, mode="sub", blend=.003), ball("blush", [ax+.006, .040, .0165], [.052, .050, .022], GR, blend=.006)]
-    stem = [spl("stalk", [[ax, .067, -.008, .0050], [ax+.001, .082, -.008, .0050], [ax+.007, .095, -.008, .0050]], BR)]
+            ball("eye", [ax, -.001, -.008], [.014, .012, .014], BR, mode="sub", blend=.003)]
+    stem = [rod("stalk", [ax, .068, -.008], [ax+.002, .084, -.008], .0024, BR, round_=.3), rod("stalk_tip", [ax+.002, .083, -.008], [ax+.007, .095, -.008], .0024, BR, round_=.6)]
     # wedge: apple axis along x, skin down, one cut face up to the front
     wprof = [[r, h-.0385] for r, h in prof]
     half = lambda nm, n, **k: box(nm, P(0, .15*sn(n), .15*cs(n)), [.3, .3, .3], FL, rotate=[-n, 0, 0], mode="intersect", **k)
@@ -387,7 +388,7 @@ def green_apple():
     d2 = math.radians(296)  # direction in the plane of the upper face
     for i, x in enumerate((-.008, .006)):
         core.append(ball(f"seed{i}", P(x, .0085*math.sin(d2), .0085*math.cos(d2)), [.0085, .0042, .0052], "#5a3716"))
-    lay = lambda kids, nm: G(nm, [grp("lean", kids, at=[0, .040, 0], rotate=[-26, 0, 0])], (.036, 0, .030), yaw=28)
+    lay = lambda kids, nm: G(nm, [grp("lean", kids, at=[0, .040, 0], rotate=[-26, 0, 0])], (.017, 0, .021), yaw=28)
     return "Green apple with its stalk and a cut wedge beside it", [layer("Fruit", "fruit", body+[lay(wedge, "wedge")], rough=.28), layer("Fruit_flesh", "fruit", [lay([inner, *core], "cut")], rough=.5), layer("Wood_stem", "lumber", stem, rough=.8)], {"mount": "surface", "setting": ["kitchen"]}
 
 
