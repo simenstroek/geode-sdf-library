@@ -131,6 +131,7 @@ class Slot:
     def __exit__(s, *a):
         import msvcrt; s.f.seek(0); msvcrt.locking(s.f.fileno(), msvcrt.LK_UNLCK, 1); s.f.close()
 def run(script, cand="c01"):
+    if pathlib.Path(getattr(sys.modules["__main__"], "__file__", "") or "").resolve() != pathlib.Path(script).resolve(): return   # only imported for its helpers
     import lib, render, io, contextlib
     gentle(); real = subprocess.run
     subprocess.run = lambda *a, **k: real(*a, **{"timeout": LIMIT, **k})   # lib.py and render.py start Geode through this

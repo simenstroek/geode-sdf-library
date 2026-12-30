@@ -15,6 +15,8 @@ You build small, clean 3D models (signed distance shapes) for a game where a pla
 - **Nothing thinner than 1% of the longest side** (better 2%): thinner walls, wires and blades break up or vanish in the render. Make them a little too thick.
 - `size` is the full extent; `cyl(n, at, r, h, c)`, `ball(n, at, diameter or [x,y,z], c)`; `cyl`, `lathe` and prisms run along y, `axis="x"` or `"z"` turns them. Angles in degrees. `rotate=[a,0,0]` tips the +z end down.
 - Lathe heights must rise strictly. `mirror="x"|"z"|"xz"`: put the shape on the positive side only.
+- `cone` tapers a box or prism, not a cylinder: a tapering round thing is a two-point `lathe`. A lathe with many points comes out rounded.
+- Helpers of other batches may be imported (`from gr_03a import window`): houses `gr_03a`, castles and towers `gr_03b`, blades `gr_04b`, books `gr_05b`, clothes `gr_10a`.
 - A shape's `rotate` turns its `repeat` too: put `repeat` and `mirror` on an unturned `grp` around it.
 
 ## Form: what is judged
