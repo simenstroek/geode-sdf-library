@@ -1,0 +1,736 @@
+{
+ "about": "Hairspray: tall silver aerosol can with a press nozzle, violet band with hair and spray dots",
+ "tags": {
+  "schema": 1,
+  "is": "hairspray",
+  "aka": [
+   "hair spray"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Aluminium": {
+    "material": "aluminium",
+    "hollow": true
+   },
+   "Plastic_nozzle": {
+    "material": "plastic"
+   },
+   "Paper_label": {
+    "material": "paper"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "nozzle": {
+    "layers": [
+     "Plastic_nozzle"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.0,
+     0.256,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Aluminium",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "can",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.027,
+       0
+      ],
+      [
+       0.031,
+       0.006
+      ],
+      [
+       0.031,
+       0.222
+      ],
+      [
+       0.0322,
+       0.226
+      ],
+      [
+       0.0322,
+       0.231
+      ],
+      [
+       0.029,
+       0.236
+      ],
+      [
+       0.024,
+       0.246
+      ],
+      [
+       0.015,
+       0.251
+      ],
+      [
+       0.014,
+       0.252
+      ]
+     ],
+     "color": "#c3c7cb",
+     "blend": 0
+    },
+    {
+     "name": "dish",
+     "brush": "cylinder",
+     "at": [
+      0,
+      -0.002,
+      0
+     ],
+     "size": [
+      0.048,
+      0.016,
+      0.048
+     ],
+     "color": "#c3c7cb",
+     "round": 0.4,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "seam",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01075,
+        0
+       ],
+       "size": [
+        0.0644,
+        0.0035000000000000014,
+        0.0644
+       ],
+       "color": "#a7adb3",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01075,
+        0
+       ],
+       "size": [
+        0.058,
+        0.20350000000000001,
+        0.058
+       ],
+       "color": "#a7adb3",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "valve",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.253,
+        0
+       ],
+       "size": [
+        0.031,
+        0.006000000000000005,
+        0.031
+       ],
+       "color": "#a7adb3",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.253,
+        0
+       ],
+       "size": [
+        0.012,
+        0.20600000000000002,
+        0.012
+       ],
+       "color": "#a7adb3",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_nozzle",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.259,
+      0
+     ],
+     "size": [
+      0.011,
+      0.012,
+      0.011
+     ],
+     "color": "#f3f4f2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "button",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.0095,
+       0.261
+      ],
+      [
+       0.0105,
+       0.266
+      ],
+      [
+       0.012,
+       0.279
+      ],
+      [
+       0.0095,
+       0.282
+      ]
+     ],
+     "color": "#f3f4f2",
+     "blend": 0
+    },
+    {
+     "name": "jet",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.272,
+      0.012
+     ],
+     "size": [
+      0.0072,
+      0.006,
+      0.0072
+     ],
+     "color": "#4a4d55",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Paper_label",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "band",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.0317,
+       0.05
+      ],
+      [
+       0.0317,
+       0.18
+      ]
+     ],
+     "color": "#8a6fb0",
+     "blend": 0
+    },
+    {
+     "name": "hair0",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "hair00",
+       "brush": "cylinder",
+       "from": [
+        -0.014,
+        0.075,
+        0.02844
+       ],
+       "to": [
+        -0.01048,
+        0.0875,
+        0.02992
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair01",
+       "brush": "cylinder",
+       "from": [
+        -0.01048,
+        0.0875,
+        0.02992
+       ],
+       "to": [
+        -0.00962,
+        0.1,
+        0.03021
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair02",
+       "brush": "cylinder",
+       "from": [
+        -0.00962,
+        0.1,
+        0.03021
+       ],
+       "to": [
+        -0.01208,
+        0.1125,
+        0.02931
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair03",
+       "brush": "cylinder",
+       "from": [
+        -0.01208,
+        0.1125,
+        0.02931
+       ],
+       "to": [
+        -0.01599,
+        0.125,
+        0.02737
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair04",
+       "brush": "cylinder",
+       "from": [
+        -0.01599,
+        0.125,
+        0.02737
+       ],
+       "to": [
+        -0.0184,
+        0.1375,
+        0.02581
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair05",
+       "brush": "cylinder",
+       "from": [
+        -0.0184,
+        0.1375,
+        0.02581
+       ],
+       "to": [
+        -0.01748,
+        0.15,
+        0.02645
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "hair1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "hair10",
+       "brush": "cylinder",
+       "from": [
+        -0.0075,
+        0.075,
+        0.0308
+       ],
+       "to": [
+        -0.00398,
+        0.0875,
+        0.03145
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair11",
+       "brush": "cylinder",
+       "from": [
+        -0.00398,
+        0.0875,
+        0.03145
+       ],
+       "to": [
+        -0.00312,
+        0.1,
+        0.03155
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair12",
+       "brush": "cylinder",
+       "from": [
+        -0.00312,
+        0.1,
+        0.03155
+       ],
+       "to": [
+        -0.00558,
+        0.1125,
+        0.03121
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair13",
+       "brush": "cylinder",
+       "from": [
+        -0.00558,
+        0.1125,
+        0.03121
+       ],
+       "to": [
+        -0.00949,
+        0.125,
+        0.03025
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair14",
+       "brush": "cylinder",
+       "from": [
+        -0.00949,
+        0.125,
+        0.03025
+       ],
+       "to": [
+        -0.0119,
+        0.1375,
+        0.02938
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair15",
+       "brush": "cylinder",
+       "from": [
+        -0.0119,
+        0.1375,
+        0.02938
+       ],
+       "to": [
+        -0.01098,
+        0.15,
+        0.02974
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "hair2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "hair20",
+       "brush": "cylinder",
+       "from": [
+        -0.001,
+        0.075,
+        0.03168
+       ],
+       "to": [
+        0.00252,
+        0.0875,
+        0.0316
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair21",
+       "brush": "cylinder",
+       "from": [
+        0.00252,
+        0.0875,
+        0.0316
+       ],
+       "to": [
+        0.00338,
+        0.1,
+        0.03152
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair22",
+       "brush": "cylinder",
+       "from": [
+        0.00338,
+        0.1,
+        0.03152
+       ],
+       "to": [
+        0.00092,
+        0.1125,
+        0.03169
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair23",
+       "brush": "cylinder",
+       "from": [
+        0.00092,
+        0.1125,
+        0.03169
+       ],
+       "to": [
+        -0.00299,
+        0.125,
+        0.03156
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair24",
+       "brush": "cylinder",
+       "from": [
+        -0.00299,
+        0.125,
+        0.03156
+       ],
+       "to": [
+        -0.0054,
+        0.1375,
+        0.03124
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "hair25",
+       "brush": "cylinder",
+       "from": [
+        -0.0054,
+        0.1375,
+        0.03124
+       ],
+       "to": [
+        -0.00448,
+        0.15,
+        0.03138
+       ],
+       "radius": 0.0017,
+       "color": "#f6efff",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "mist0",
+     "brush": "sphere",
+     "at": [
+      0.012,
+      0.152,
+      0.02934
+     ],
+     "size": [
+      0.006,
+      0.006,
+      0.0035
+     ],
+     "color": "#f6efff",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mist1",
+     "brush": "sphere",
+     "at": [
+      0.018,
+      0.166,
+      0.02609
+     ],
+     "size": [
+      0.0048,
+      0.0048,
+      0.0035
+     ],
+     "color": "#f6efff",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mist2",
+     "brush": "sphere",
+     "at": [
+      0.008,
+      0.166,
+      0.03067
+     ],
+     "size": [
+      0.004,
+      0.004,
+      0.0035
+     ],
+     "color": "#f6efff",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mist3",
+     "brush": "sphere",
+     "at": [
+      0.017,
+      0.14,
+      0.02676
+     ],
+     "size": [
+      0.004,
+      0.004,
+      0.0035
+     ],
+     "color": "#f6efff",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

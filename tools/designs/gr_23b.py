@@ -5,9 +5,18 @@ from grow_kit import *
 from gr_23a import side, plan, tumble, slab, clamp, wheels, Car, closed, hexa, mirrors, DK, BLK, CHR, GLS, RED, AMB, LENS
 OUT.clear()
 import gr_23a
-gr_23a.BIG = 22.0      # its cutting planes are 9 m boxes, too short for long vehicles: they clip both ends
+gr_23a.BIG = 14.0      # its cutting planes are 9 m boxes, too short for cars over 4.5 m: they clip both ends
 
 
+def long_side(n, pts, c, g=0, soft=0, BIG=32.0, **k):
+    """gr_23a.side for a 12 m coach: its sloped planes must reach from end to end."""
+    cz = sum(p[0] for p in pts)/len(pts); cy = sum(p[1] for p in pts)/len(pts); kids = [box("stock", [0, cy, cz], [BIG, BIG, BIG], c)]
+    for i, (a, b) in enumerate(zip(pts, pts[1:]+pts[:1])):
+        dz, dy = b[0]-a[0], b[1]-a[1]; l = math.hypot(dz, dy); nz, ny = dy/l, -dz/l
+        if nz*((a[0]+b[0])/2-cz)+ny*((a[1]+b[1])/2-cy) < 0: nz, ny = -nz, -ny
+        o = BIG/2-g
+        kids.append(box(f"e{i}", P(0, (a[1]+b[1])/2-ny*o, (a[0]+b[0])/2-nz*o), [BIG, BIG, BIG], c, rotate=[round(math.degrees(math.atan2(nz, ny)), 3), 0, 0], mode="intersect", blend=soft))
+    return grp(n, kids, **k)
 def B(x0, x1, y0, y1, z0, z1, c, r=.03, n="b", **k):
     """Box from its faces with corners rounded on radius r."""
     sx, sy, sz = x1-x0, y1-y0, z1-z0
@@ -307,11 +316,11 @@ def tour_bus():
     W, BL, K = "#f0f2f4", "#2463b8", "#232529"; R = .52
     prof = [(5.95, .45), (6.06, 1.35), (5.72, 3.15), (5.25, 3.52), (-5.85, 3.55), (-6.05, 3.30), (-6.05, .45)]
     def body(g, c, n="body"):
-        return grp(n, [side("p", prof, c, g, .18), B(-1.27-g, 1.27+g, .3, 3.7, -6.1-g, 6.1+g, c, .22, mode="intersect")] + arches((4.1, -3.3), R, K))
+        return grp(n, [long_side("p", prof, c, g, .18), B(-1.27-g, 1.27+g, .3, 3.7, -6.1-g, 6.1+g, c, .22, mode="intersect")] + arches((4.1, -3.3), R, K))
     lines = grp("lines", [B(-1.4, 1.4, .5, 1.35, z-.012, z+.012, K, .004) for z in (-1.9, -.55, .8, 2.15)] + [B(-1.4, 1.4, 1.338, 1.362, -2.0, 2.2, K, .004)], mode="seam", blend=.022)
-    band = [grp("glassband", [body(.012, GLS), side("w", [(-5.55, 1.98), (5.05, 1.70), (5.62, 1.72), (5.38, 3.02), (-5.1, 3.05)], GLS, 0, .06, mode="intersect")])]
+    band = [grp("glassband", [body(.012, GLS), long_side("w", [(-5.55, 1.98), (5.05, 1.70), (5.62, 1.72), (5.38, 3.02), (-5.1, 3.05)], GLS, 0, .06, mode="intersect")])]
     pillars = [grp("pillars", [body(.02, K), grp("set", [B(-1.5, 1.5, 1.6, 3.2, z-.035, z+.035, K, .01) for z in (-4.0, -2.55, -1.1, .35, 1.8, 3.25, 4.5)], mode="intersect"),
-                               side("w", [(-5.55, 1.98), (5.05, 1.70), (5.62, 1.72), (5.38, 3.02), (-5.1, 3.05)], K, 0, 0, mode="intersect")])]
+                               long_side("w", [(-5.55, 1.98), (5.05, 1.70), (5.62, 1.72), (5.38, 3.02), (-5.1, 3.05)], K, 0, 0, mode="intersect")])]
     screen = [slab("screen", (6.075, 1.42), (5.745, 3.14), 2.28, GLS, .07)]
     rim = [slab("frame", (6.055, 1.34), (5.735, 3.20), 2.42, K, .06)]
     rear = zwin(-6.05, -1, -.9, .9, 2.3, 2.95)

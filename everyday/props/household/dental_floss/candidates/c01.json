@@ -1,0 +1,341 @@
+{
+ "about": "Dental floss: flip case with its lid closed, white spool showing, thread led to a small cutter",
+ "tags": {
+  "schema": 1,
+  "is": "dental_floss",
+  "aka": [
+   "floss"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Clear_plastic": {
+    "material": "plastic"
+   },
+   "Clear_plastic_lid": {
+    "material": "plastic"
+   },
+   "Plastic_spool": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Clear_plastic_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.051,
+     -0.0125
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Clear_plastic",
+   "roughness": 0.1,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.026,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.048,
+      0.026
+     ],
+     "color": "#c4dde6",
+     "round": 0.45,
+     "blend": 0
+    },
+    {
+     "name": "waist",
+     "brush": "cube",
+     "at": [
+      0.03425,
+      0.033,
+      0.0
+     ],
+     "size": [
+      0.0115,
+      0.014,
+      0.04
+     ],
+     "color": "#c4dde6",
+     "round": 0.8,
+     "blend": 0.003,
+     "mode": "sub",
+     "mirror": "x"
+    },
+    {
+     "name": "well",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.026,
+      0.0105
+     ],
+     "size": [
+      0.052,
+      0.04,
+      0.039
+     ],
+     "color": "#c4dde6",
+     "round": 0.45,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "feet",
+     "brush": "cube",
+     "at": [
+      0.0155,
+      0.003,
+      0.0
+     ],
+     "size": [
+      0.007,
+      0.006,
+      0.012
+     ],
+     "color": "#c4dde6",
+     "round": 0.4,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "axle",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.026,
+      -0.004
+     ],
+     "size": [
+      0.009,
+      0.016,
+      0.009
+     ],
+     "color": "#c4dde6",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Clear_plastic_lid",
+   "roughness": 0.1,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.05955,
+      0.0
+     ],
+     "size": [
+      0.057,
+      0.0189,
+      0.025
+     ],
+     "color": "#b0cfdb",
+     "round": 0.55,
+     "blend": 0
+    },
+    {
+     "name": "lip",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0515,
+      0.01225
+     ],
+     "size": [
+      0.022,
+      0.009,
+      0.0045
+     ],
+     "color": "#b0cfdb",
+     "round": 0.6,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_spool",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "roll",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.026,
+      -0.001
+     ],
+     "size": [
+      0.037,
+      0.014,
+      0.037
+     ],
+     "color": "#f6f6f2",
+     "round": 0.12,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "eye",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.026,
+      0.004
+     ],
+     "size": [
+      0.015,
+      0.02,
+      0.015
+     ],
+     "color": "#f6f6f2",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "core",
+     "at": [
+      0,
+      0.026,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0002500000000000002,
+        0
+       ],
+       "size": [
+        0.0156,
+        0.0165,
+        0.0156
+       ],
+       "color": "#8fa4ae",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0002500000000000002,
+        0
+       ],
+       "size": [
+        0.0092,
+        0.21650000000000003,
+        0.0092
+       ],
+       "color": "#8fa4ae",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "thread",
+     "brush": "cylinder",
+     "from": [
+      -0.017,
+      0.033,
+      0.0062
+     ],
+     "to": [
+      0.002,
+      0.0485,
+      0.008
+     ],
+     "radius": 0.0008,
+     "color": "#f6f6f2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tail",
+     "brush": "cylinder",
+     "from": [
+      0.002,
+      0.0485,
+      0.008
+     ],
+     "to": [
+      0.008,
+      0.0505,
+      0.0125
+     ],
+     "radius": 0.0008,
+     "color": "#f6f6f2",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "blade",
+     "brush": "cube",
+     "at": [
+      0.0085,
+      0.0485,
+      0.01075
+     ],
+     "size": [
+      0.011,
+      0.004,
+      0.0055
+     ],
+     "color": "#c3c7ca",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

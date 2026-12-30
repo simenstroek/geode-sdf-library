@@ -241,6 +241,12 @@ def head(x, y, z, r, c=LENS): return grp("head", [cyl("h", [x, y, z], r, .08, c,
 def lbox(n, x, y, z, sx, sy, sz, c, r=.02): return grp(n, [xz("b", x, y, z, sx, sy, sz, c, r)], mirror="x")
 
 
+def rsec(n, y, w, h, rr, z, ln, c, **k):
+    """Rounded rectangle (w x h, corner radius rr) drawn out along z: canvas tilts and folding hoods."""
+    return grp(n, [bx("wide", -w/2, w/2, y-h/2+rr, y+h/2-rr, z-ln/2, z+ln/2, c), bx("tall", -w/2+rr, w/2-rr, y-h/2, y+h/2, z-ln/2, z+ln/2, c),
+                   *[cyl(f"c{i}", P(sx*(w/2-rr), y+sy*(h/2-rr), z), rr, ln, c, axis="z") for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]], **k)
+
+
 # ================================================================== mail truck
 @piece("mail_truck")
 def mail_truck():
@@ -408,8 +414,8 @@ def army_truck():
     bed = [grp("bed", [bx("floor", -1.2, 1.2, 1.20, 1.34, -3.45, .02, G), bx("front", -1.2, 1.2, 1.3, 1.95, -.08, .02, G), lbox("wall", 1.16, 1.63, -1.72, .08, .66, 3.46, G),
                        bx("tail", -1.2, 1.2, 1.3, 1.95, -3.45, -3.36, G), lbox("stake", 1.22, 1.62, -.25, .05, .7, .1, D), lbox("stake2", 1.22, 1.62, -1.2, .05, .7, .1, D), lbox("stake3", 1.22, 1.62, -2.3, .05, .7, .1, D), lbox("stake4", 1.22, 1.62, -3.25, .05, .7, .1, D)])]
     z0, z1 = -3.45, .02; zm = (z0+z1)/2
-    tilt = [grp("tilt", [xz("o", 0, 2.34, zm, 2.40, 1.20, z1-z0, CV, .42), xz("i", 0, 2.22, zm, 2.28, 1.30, z1-z0+.2, D, .38, mode="sub"), bx("cut", -2, 2, 1.90, 4, z0-1, z1+1, CV, mode="intersect")]),
-            grp("ribs", [grp("rib", [xz("o", 0, 2.34, 0, 2.43, 1.23, .07, CV, .43), xz("i", 0, 2.22, 0, 2.30, 1.30, .3, D, .38, mode="sub"), bx("cut", -2, 2, 1.93, 4, -1, 1, CV, mode="intersect")], at=[0, 0, zm], repeat=lin(1, 1, 4, 0, 0, (z1-z0-.1)/3))]),
+    tilt = [grp("tilt", [rsec("o", 2.34, 2.40, 1.20, .42, zm, z1-z0, CV), rsec("i", 2.22, 2.28, 1.30, .38, zm, z1-z0+.2, D, mode="sub"), bx("cut", -2, 2, 1.90, 4, z0-1, z1+1, CV, mode="intersect")]),
+            grp("ribs", [grp("rib", [rsec("o", 2.34, 2.43, 1.23, .435, 0, .07, CV), rsec("i", 2.22, 2.26, 1.30, .38, 0, .3, D, mode="sub"), bx("cut", -2, 2, 1.93, 4, -1, 1, CV, mode="intersect")], at=[0, 0, zm], repeat=lin(1, 1, 4, 0, 0, (z1-z0-.1)/3))]),
             bx("flap", -1.15, 1.15, 1.93, 2.86, z0+.03, z0+.07, CV, round=.2)]
     tr = [xz("bumper", 0, 1.02, 3.36, 2.42, .24, .20, D, .03), chassis(.55, .75, 1.22, -3.3, 3.3), xz("grille", 0, 1.48, 3.06, 1.0, .82, .08, DK, .02),
           grp("bars", [bx("b", -.035, .035, 1.10, 1.86, 3.08, 3.14, G)], repeat=lin(7, 1, 1, .135, 0, 0)),
@@ -595,7 +601,7 @@ def leaf(n, x, y, z, l, c): return grp(n, [bent("leaf", [(x, y+.10, z-l/2), (x, 
 @piece("horse_carriage")
 def horse_carriage():
     # body 1.9 m, 3.9 m with shafts, 2.3 m high: open black buggy, leather seats, folding hood, two shafts
-    K, BR, LE, IR = "#2c2b2e", "#8f4f2c", "#7a4526", "#333234"; RF, RR = .50, .66
+    K, BR, LE, IR = "#4a484f", "#a8633a", "#99572f", "#55524f"; RF, RR = .50, .66
     tub = grp("tub", [hull("o", [(.45, .80), (.45, 1.12), (-.95, 1.20), (-.95, .72), (.15, .72)], .62, K, .06), bx("in", -.55, .55, .82, 1.6, -.88, .38, K, mode="sub", round=.05)])
     front = [xz("floor", 0, .80, .72, 1.18, .07, .62, K, .02), xz("dash", 0, 1.04, 1.04, 1.18, .50, .06, K, .02), lbox("dside", .58, .88, .72, .05, .18, .62, K, .01)]
     mud = [fender(-.62, RR, RR+.04, RR+.10, .68, .90, K, low=.15), lbox("stay", .66, 1.02, -.62, .14, .05, .08, K)]
@@ -657,8 +663,8 @@ def covered_wagon():
     rim = [lbox("rail", .68, 1.55, -.10, .09, .07, 2.98, WD2), grp("stakes", [xz("s", .70, 1.22, -.10, .05, .64, .09, WD2, .01)], mirror="x", repeat=lin(1, 1, 4, 0, 0, .87))]
     seat = [box("footboard", [0, 1.02, 1.55], [1.28, .06, .46], WD, round=.2), xz("frontboard", 0, 1.16, 1.78, 1.28, .30, .06, WD, .01), xz("seat", 0, 1.62, 1.22, 1.36, .07, .34, WD2, .02), xz("toolbox", .82, 1.14, .1, .26, .30, .55, WD2, .02)]
     zm, L_ = -.12, 2.80
-    def arch_(n, z, ln, w, h, c, iw, ih): return grp(n, [xz("o", 0, 1.88, 0, w, h, ln, c, .60), xz("i", 0, 1.80, 0, iw, ih, ln+.3, DK, .55, mode="sub"), bx("cut", -2, 2, 1.54, 4, -2, 2, c, mode="intersect")], at=[0, 0, z])
-    canvas = [arch_("cover", zm, L_, 1.50, 1.62, CV, 1.38, 1.62), grp("hoops", [arch_("h", 0, .14, 1.57, 1.69, CV, 1.38, 1.62)], at=[0, 0, zm], repeat=lin(1, 1, 5, 0, 0, (L_-.2)/4))]
+    def arch_(n, z, ln, w, h, c, iw, ih): return grp(n, [rsec("o", 1.88, w, h, .60*w/1.5, 0, ln, c), rsec("i", 1.80, iw, ih, .55, 0, ln+.3, DK, mode="sub"), bx("cut", -2, 2, 1.54, 4, -2, 2, c, mode="intersect")], at=[0, 0, z])
+    canvas = [arch_("cover", zm, L_, 1.50, 1.62, CV, 1.36, 1.62), grp("hoops", [arch_("h", 0, .14, 1.57, 1.69, CV, 1.38, 1.60)], at=[0, 0, zm], repeat=lin(1, 1, 5, 0, 0, (L_-.2)/4))]
     run_ = [pole("axle_f", (-.82, RF, .90), (.82, RF, .90), .055, WD2), pole("axle_r", (-.86, RR, -1.05), (.86, RR, -1.05), .06, WD2), pole("reach", (0, RF, .9), (0, RR, -1.05), .055, WD2),
             xz("bol_f", 0, .76, .90, 1.0, .34, .14, WD2, .02), xz("bol_r", 0, .84, -1.05, 1.1, .20, .16, WD2, .02), pole("tongue", (0, RF, .90), (0, .36, 3.55), .06, WD),
             grp("hounds", [pole("h", (.45, RF, .9), (0, .45, 2.3), .04, WD2)], mirror="x"), pole("yoke", (-.45, .38, 3.45), (.45, .38, 3.45), .045, WD)]
@@ -674,12 +680,12 @@ def covered_wagon():
 @piece("rickshaw")
 def rickshaw():
     # hand-pulled: wheels 1.24 m, 2.9 m with shafts, 2.1 m high: red seat, black folding hood, two shafts and a cross bar
-    K, RD, CR, BR, CH = "#2b2a2e", "#a32e28", "#c24a38", "#6c3b25", "#c3c7cc"; R = .62; Z = -.25
+    K, RD, CR, BR, CH = "#514f57", "#a32e28", "#c24a38", "#6c3b25", "#c3c7cc"; R = .62; Z = -.25
     tub = grp("tub", [hull("o", [(.30, .70), (.30, 1.00), (-.55, 1.20), (-.66, .74), (-.2, .64)], .44, RD, .05), bx("in", -.37, .37, .86, 1.6, -.56, .36, K, mode="sub", round=.05)])
     floor = [box("floor", [0, .60, .50], [.80, .06, .50], BR, round=.2), grp("fside", [pole("s", (.40, .60, .72), (.40, .74, .22), .035, K)], mirror="x"), xz("lip", 0, .66, .74, .82, .14, .05, RD, .01)]
     seat = [xz("cushion", 0, .96, -.22, .74, .18, .50, CR, .08), box("back", [0, 1.30, -.52], [.78, .56, .14], CR, rotate=[-10, 0, 0], round=.6), lbox("side", .40, 1.12, -.34, .09, .24, .46, RD, .04)]
-    hood = [grp("hood", [xz("o", 0, 1.80, -.38, 1.04, .50, .94, K, .25), xz("i", 0, 1.71, -.38, .93, .54, 1.2, DK, .23, mode="sub"), bx("cut", -1, 1, 1.78, 3, -2, 1, K, mode="intersect")]),
-            grp("ribs", [grp("rib", [xz("o", 0, 1.80, 0, 1.07, .53, .05, "#1b1a1e", .26), xz("i", 0, 1.71, 0, .95, .54, .2, DK, .23, mode="sub"), bx("cut", -1, 1, 1.78, 3, -1, 1, K, mode="intersect")], at=[0, 0, -.38], repeat=lin(1, 1, 4, 0, 0, .28))]),
+    hood = [grp("hood", [rsec("o", 1.80, 1.04, .50, .25, -.38, .94, K), rsec("i", 1.71, .93, .54, .23, -.38, 1.2, DK, mode="sub"), bx("cut", -1, 1, 1.78, 3, -2, 1, K, mode="intersect")]),
+            grp("ribs", [grp("rib", [rsec("o", 1.80, 1.07, .53, .26, 0, .05, "#232226"), rsec("i", 1.71, .91, .54, .23, 0, .2, DK, mode="sub"), bx("cut", -1, 1, 1.78, 3, -1, 1, K, mode="intersect")], at=[0, 0, -.38], repeat=lin(1, 1, 4, 0, 0, .28))]),
             xz("flap", 0, 1.50, -.82, .96, .62, .05, K, .02)]
     bows = [grp("bows", [pole("a", (.47, 1.12, -.55), (.50, 1.80, -.82), .016, K), pole("b", (.47, 1.12, -.52), (.50, 1.80, -.36), .016, K), pole("c", (.47, 1.12, -.49), (.50, 1.80, .06), .016, K)], mirror="x")]
     shafts = [grp("shaft", [bent("s", [(.40, .66, -.30), (.40, .58, .60), (.38, .60, 1.10), (.36, .46, 1.95), (.36, .34, 2.20)], .032, K, f=.25)], mirror="x"), pole("cross", (-.36, .45, 1.95), (.36, .45, 1.95), .026, K),

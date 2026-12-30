@@ -135,7 +135,7 @@ def dental_floss():
     thread = [rod("thread", [-.017, .033, .0062], [.002, .0485, .008], .0008, W), rod("tail", [.002, .0485, .008], [.008, .0505, .0125], .0008, W)]
     cutter = [bx("blade", .003, .014, .0465, .0505, .008, .0135, M, round=.2)]
     return "Dental floss: flip case with its lid closed, white spool showing, thread led to a small cutter", [layer("Clear_plastic", "plastic", case, rough=.1),
-        layer("Clear_plastic_lid", "plastic", lid, rough=.1), layer("Nylon", "plastic", spool+thread), layer("Steel", "steel", cutter)], T({"lid": part(["Clear_plastic_lid"], "hinge", [0, .051, -.0125], [1, 0, 0])}, aka=["floss"])
+        layer("Clear_plastic_lid", "plastic", lid, rough=.1), layer("Plastic_spool", "plastic", spool+thread), layer("Steel", "steel", cutter)], T({"lid": part(["Clear_plastic_lid"], "hinge", [0, .051, -.0125], [1, 0, 0])}, aka=["floss"])
 
 @piece("mouthwash")
 def mouthwash():
@@ -247,7 +247,9 @@ def electric_razor():
     prof = [[.022, 0], [.029, .006], [.031, .022], [.026, .056], [.0245, .072], [.028, .098], [.033, .116], [.031, .126]]
     def flat(e, c): return side([(-.014-e, -.004), (.013+e, -.004), (.022+e, .040), (.022+e, .108), (.015+e, .134), (-.008-e, .134), (-.020-e, .100), (-.023-e, .045)], .06, c, soft=.014, mode="intersect")
     body = [grp("shell", [lathe("l", [0, 0, 0], prof, S_), flat(0, S_)]), ]
-    front = [grp("face", [lathe("l", [0, 0, 0], [[r*.64, h] for r, h in prof[1:]], K), grp("f", [flat(.0012, K), bx("fr", -.05, .05, 0, .2, .004, .05, K, mode="intersect")], mode="intersect")])]
+    front = [grp("face", [flat(.0014, K), grp("outline", [poly("lo", [(-.011, .014), (.011, .014), (.009, .070), (-.009, .070)], -.05, .05, K, soft=.008),
+             poly("hi", [(-.009, .066), (.009, .066), (.021, .118), (.019, .134), (-.019, .134), (-.021, .118)], -.05, .05, K, soft=.008)], mode="intersect"),
+             bx("fr", -.05, .05, 0, .2, .004, .05, K, mode="intersect")])]
     front += [ring("btn", -.003, .003, .0095, .0062, S2, at=[0, .079, .0222], rotate=[90, 0, 0]), ball("knob", [0, .079, .0212], [.012, .012, .006], K),
               ball("lamp1", [0, .042, .0215], [.006, .006, .004], S2), S("cylinder", "neck", [0, .130, .001], [.046, .026, .032], K, rotate=[22, 0, 0])]
     def disc(n, x, z):
@@ -278,13 +280,11 @@ def cotton_balls():
            bx("lip", -.084, .084, .006, .034, .022, .033, G, round=.8, blend=.008),
            cyl("hole", [0, .226, -.025], .0055, .03, G, axis="z", mode="sub", round=0), bx("slot", -.014, .014, .2235, .2285, -.05, 0, G, mode="sub", round=.5),
            bent("seam", [(.078, .012, .026), (.090, .050, .024), (.092, .110, .022), (.084, .170, .004), (.083, .208, -.022)], .0045, G, f=.03),
-           bent("seam2", [(-.078, .012, .026), (-.090, .050, .024), (-.092, .110, .022), (-.084, .170, .004), (-.083, .208, -.022)], .0045, G, f=.03),
-           bent("fold", [(.090, .045, .020), (.088, .030, -.022)], .004, G), bent("fold2", [(-.090, .045, .020), (-.088, .030, -.022)], .004, G),
-           bent("fold3", [(.091, .120, .018), (.086, .125, -.022)], .004, G), bent("fold4", [(-.091, .120, .018), (-.086, .125, -.022)], .004, G)]
+           bent("seam2", [(-.078, .012, .026), (-.090, .050, .024), (-.092, .110, .022), (-.084, .170, .004), (-.083, .208, -.022)], .0045, G, f=.03)]
     zipper = [bx("zip", -.084, .084, .200, .206, -.024, -.017, G2, round=.5), bx("zip2", -.084, .084, .190, .1945, -.024, -.018, G2, round=.5)]
     rows = [(.030, (-.060, -.020, .020, .060)), (.064, (-.048, -.006, .040)), (.097, (-.064, -.023, .019, .060)), (.130, (-.045, -.003, .042)), (.162, (-.022, .020))]
-    balls = [ball(f"c{j}{i}", [x, y, .016 if (i+j) % 2 else .008], [.043, .041, .042], W) for j, (y, xs) in enumerate(rows) for i, x in enumerate(xs)]
-    balls += [ball(f"b{j}{i}", [x, y, -.010], .042, W) for j, (y, xs) in enumerate(((.047, (-.042, 0, .042)), (.112, (-.040, .002, .042)), (.147, (-.022, .022)))) for i, x in enumerate(xs)]
+    balls = [ball(f"c{j}{i}", [x, y, .017 if (i+j) % 2 else .010], [.043, .041, .042], W) for j, (y, xs) in enumerate(rows) for i, x in enumerate(xs)]
+    balls += [ball(f"b{j}{i}", [x, y, -.002], .040, W) for j, (y, xs) in enumerate(((.047, (-.042, 0, .042)), (.112, (-.040, .002, .042)), (.147, (-.022, .022)))) for i, x in enumerate(xs)]
     return "Bag of cotton balls: clear zip bag with a hang hole, filled with soft white balls", [layer("Clear_plastic", "plastic", bag, hollow=True, rough=.1),
         layer("Plastic_zip", "plastic", zipper), layer("Cotton", "cotton", balls)], T(aka=["cotton wool balls"])
 
