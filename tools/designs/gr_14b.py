@@ -134,7 +134,8 @@ def powder_puff():
     # 8.5 cm across, 2 cm thick, lying with the ribbon up
     C, R_ = "#fbe0cc", "#f5bcae"
     pad = [lathe("pad", [0, 0, 0], [[.030, 0], [.040, .003], [.043, .009], [.040, .015], [.031, .0175], [.010, .0180]], C), torus("seam", [0, .0095, 0], .0432, .0016, "#f2cdb8", blend=.001)]
-    band = [grp("strap", [bx("flat", -.06, .06, .0140, .0215, -.009, .009, R_, round=.2), cyl("trim", [0, .015, 0], .0445, .03, R_, mode="intersect", blend=.001)])]
+    band = [grp("strap", [lathe("skin", [0, 0, 0], [[.033, .001], [.043, .004], [.046, .0095], [.043, .0165], [.032, .0195], [.010, .0200]], R_),
+                          bx("strip", -.06, .06, .0100, .03, -.009, .009, R_, mode="intersect", blend=.001)])]
     return "Powder puff: round velour pad with a welted edge and a satin finger ribbon across the top", [layer("Velvet", "velvet", pad, rough=.95), layer("Silk_ribbon", "silk", band, rough=.3)], tg()
 
 
@@ -276,8 +277,8 @@ def superhero_costume():
              box("floor", [0, -.5, 0], [2, 1, 2], O, mode="sub")]
     cuffs = [torus("cuff", [.3615, .805, .029], .026, .0075, SD, mirror="x")]
     collar = [torus("collar", [0, 1.492, -.017], .062, .009, SD)]
-    cape = cloak("cape", O, cape_path(.34, .76, 1.45, -.135, .045), folds=19, r=(.012, .026), blend=.025, hem_y=.22)
-    yoke = [tube_("yoke", [(.075, 1.475, -.02, .016), (.15, 1.448, -.045, .018), (.165, 1.42, -.11, .016)], O, .01, **m)]
+    cape = cloak("cape", O, cape_path(.34, .76, 1.45, -.175, .045), folds=19, r=(.012, .026), blend=.025, hem_y=.22)
+    yoke = [tube_("yoke", [(.075, 1.475, -.02, .016), (.15, 1.448, -.06, .018), (.165, 1.42, -.15, .016)], O, .01, **m)]
     return "Superhero costume: teal muscle suit on an invisible body, orange trunks, boots and cape, broad gold belt with a round buckle", [
         layer("Cloth", "cloth", [suit, *collar, *cuffs], hollow=True, rough=.6), layer("Cloth_trunks", "cloth", [trunks], hollow=True), layer("Cloth_cape", "cloth", [cape, *yoke], hollow=True, rough=.55),
         layer("Leather_belt", "leather", [belt, *buckle], hollow=True), layer("Leather_boots", "leather", boots, hollow=True, rough=.4)], {"mount": "ground", "setting": ["home", "shop"]}

@@ -322,7 +322,7 @@ def porcelain_doll():
     eyes = loc("eyes", [ball("white", [.0322, .1115, .0795], [.031, .029, .027], "#f8f6f1", **X), ball("iris", [.0318, .1115, .0925], [.0158, .0158, .0050], IRIS, **X), ball("pupil", [.0318, .1115, .0947], [.0072, .0072, .0024], "#1d1a1a", **X),
                         ball("spark", [.0345, .1145, .0955], [.0034, .0034, .002], "#ffffff", **X), rod("brow", [.0150, .1365, .0975], [.0470, .1370, .0860], .0022, BROW, round_=1, **X)])
     # hair: cap over the skull, fringe, ringlets to the shoulders
-    cap = grp("cap", [ball("c", [0, .148, -.014], [.172, .178, .204], HAIR), ball("face_open", [0, .085, .095], [.142, .180, .140], HAIR, mode="sub", blend=.006), bx("low", -.2, .2, -.1, .055, -.2, .2, HAIR, mode="sub", round=.02)])
+    cap = grp("cap", [ball("c", [0, .148, -.014], [.172, .178, .204], HAIR), ball("face_open", [0, .085, .108], [.140, .172, .140], HAIR, mode="sub", blend=.006), bx("low", -.2, .2, -.1, .055, -.2, .2, HAIR, mode="sub", round=.02)])
     fringe = [ball(f"lock{i}", [x, y, z], [.048, .040, .024], HAIR, blend=.014) for i, (x, y, z) in enumerate([(0, .166, .092), (.028, .163, .086), (-.028, .163, .086), (.052, .148, .068), (-.052, .148, .068)])]
     curls = []
     for i, (x, y, z, d) in enumerate([(.076, .100, .020, .040), (.082, .064, .018, .044), (.090, .028, .012, .046), (.080, -.002, .020, .040), (.066, .045, -.045, .056), (.060, .008, -.050, .052), (.022, .030, -.072, .060), (.022, -.004, -.066, .050)]):
@@ -340,10 +340,10 @@ def porcelain_doll():
     skirt = grp("skirt", skirt+[yaw(f"fold{k}", k*30+15, [rod("g", [0, .110, .068], [0, .016, .160], .012, DRESS, round_=1)], mode="sub", blend=.014) for k in range(12)])
     hem = [ball(f"h{k}", [.140*math.sin(math.radians(k*15)), .011, .140*math.cos(math.radians(k*15))], [.038, .022, .038], DRESS, blend=.003) for k in range(24)]
     trim = [torus("hemline", [0, .026, 0], .1155, .0040, TRIM), torus("waist", [0, .122, 0], .041, .0062, TRIM)]
-    bodice = [lathe("bodice", [0, 0, 0], [[.038, .118], [.043, .150], [.050, .182], [.045, .200], [.022, .216]], DRESS),
+    bodice = [lathe("bodice", [0, 0, 0], [[.038, .118], [.043, .150], [.050, .182], [.045, .202], [.030, .216], [.022, .230]], DRESS),
               spl("arm", [[.040, .192, 0, .022], [.068, .162, .006, .030], [.075, .130, .022, .019], [.076, .108, .044, .010]], DRESS, blend=.006, mirror="x"),
               ball("puff", [.050, .185, 0], [.046, .050, .046], DRESS, blend=.008, mirror="x"), torus("cuff", [.0765, .108, .046], .010, .0048, DRESS, mirror="x")]
-    collar = [ball(f"col{i}", [.028*math.sin(math.radians(a)), .212-.012*max(0, math.cos(math.radians(a))), .028*math.cos(math.radians(a))], [.024, .012, .024], DRESS, blend=.003) for i, a in enumerate(range(0, 360, 36))]
+    collar = [ball(f"col{i}", [.028*math.sin(math.radians(a)), .226-.012*max(0, math.cos(math.radians(a))), .028*math.cos(math.radians(a))], [.024, .012, .024], DRESS, blend=.003) for i, a in enumerate(range(0, 360, 36))]
     buttons = [ball(f"btn{i}", [0, y, z], .009, TRIM) for i, (y, z) in enumerate([(.190, .048), (.168, .048), (.146, .043)])]
     hands = [grp("hand", [ball("palm", [.077, .093, .054], [.018, .028, .016], SKIN), *[rod(f"f{j}", [.072+j*.005, .088, .056], [.071+j*.0055, .068, .066], .0033, SKIN, round_=1, blend=.002) for j in range(3)],
                           rod("thumb", [.070, .095, .058], [.062, .082, .068], .0038, SKIN, round_=1, blend=.002)], mirror="x")]
