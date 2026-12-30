@@ -410,8 +410,193 @@ def coffee_table():
           t, [L("Wood", wood, .5), L("Metal", frame, .45, .6)])
 
 
-ALL = {f.__name__: f for f in (hang_glider, jetpack, train_track, armchair, bar_stool, bookshelf, bunk_bed, chest_of_drawers, coat_rack, coffee_table)}
-# MORE
+# ------------------------------------------------------------------ desk
+def desk():
+    W, D, H = 1.42, .68, .76
+    zf = D / 2 - .03
+    PX, PW = .45, .42
+    wood = [rbox("top", [0, H - .022, 0], [W, .044, D], OAK, .008),
+            box("grain", [-.25, H - .0005, .08], [.7, .008, .008], "#85582f", mode="sub"), box("grain2", [.2, H - .0005, -.14], [.6, .008, .008], "#85582f", mode="sub"),
+            grp("pedestal", [rbox("body", [PX, .39, 0], [PW, .66, 2 * zf], OAK, .004)] +
+                            [box(f"cav{i}", [PX, y + h / 2, .08], [PW - .06, h, 2 * zf - .08], OAK3, mode="sub") for i, (y, h) in enumerate([(.52, .17), (.33, .17), (.1, .21)])]),
+            grp("ped_feet", [rbox("f", [.18, .032, zf - .03], [.06, .068, .06], OAK2, .006, mirror="z")], at=[PX, 0, 0], mirror=None) if False else
+            grp("ped_feet", [rbox("f", [.18, .033, zf - .035], [.06, .07, .06], OAK2, .006, mirror="xz")], at=[PX, 0, 0]),
+            rbox("left", [-W / 2 + .06, .37, 0], [.05, .74, 2 * zf], OAK, .006),
+            box("modesty", [-.205, .5, -zf + .03], [.92, .42, .022], OAK2),
+            box("apron", [-.205, .675, zf - .025], [.9, .09, .024], OAK)]
+    layers, parts = [], []
+    for i, (y, h) in enumerate([(.52, .17), (.33, .17), (.1, .21)], 1):
+        ls, p = drawer(i, PX, y, PW - .06, h, zf - .01, .5, hw=.1)
+        layers += ls; parts.append(p)
+    mats, parts = drawer_tags({"Wood": "lumber"}, parts)
+    t = tags("desk", [], mats, setting=["office", "home"], parts=parts)
+    write(FUR / "desk", "c01", "Desk: overhanging top, a pedestal with three real sliding drawers on the right, a panel leg on the left, an apron and a modesty panel behind.",
+          t, [L("Wood", wood, .55)] + layers)
+
+
+# ------------------------------------------------------------------ dining table
+def dining_table():
+    W, D, H = 1.65, .95, .76
+    x, z = W / 2 - .09, D / 2 - .09
+    wood = [rbox("top", [0, H - .022, 0], [W, .045, D], OAK, .01)]
+    wood += [box(f"plank{i}", [0, H + .0005, zz], [W + .2, .01, .01], "#80542e", mode="sub") for i, zz in enumerate((-.237, 0, .237))]
+    wood += [grp("legs", [box("l", [x, (H - .13) / 2, z], [.082, H - .13, .082], OAK, cone=.36, rotate=[180, 0, 0]),
+                          rbox("block", [x, H - .09, z], [.09, .11, .09], OAK, .008)], mirror="xz"),
+             box("apron_long", [0, H - .09, z + .012], [2 * x, .09, .028], OAK2, mirror="z"),
+             box("apron_short", [x + .012, H - .09, 0], [.028, .09, 2 * z], OAK2, mirror="x")]
+    t = tags("dining_table", ["table"], {"Wood": "lumber"}, setting=["home"])
+    write(FUR / "dining_table", "c01", "Plain dining table: plank top with fine joints, apron, four tapered legs with square blocks at the joints.",
+          t, [L("Wood", wood, .5)])
+
+
+# ------------------------------------------------------------------ double bed
+def double_bed():
+    W, LN = 1.6, 2.12
+    x, z0, z1 = W / 2 - .035, -LN / 2 + .035, LN / 2 - .035
+    wood = [grp("headposts", [rbox("p", [x, .52, 0], [.07, 1.04, .07], OAK, .01)], at=[0, 0, z0], mirror="x"),
+            rbox("headboard", [0, .77, z0], [W - .09, .46, .04], OAK, .008),
+            rbox("headcap", [0, 1.035, z0], [W + .02, .045, .09], OAK2, .012),
+            box("headgroove", [0, .9, z0 + .022], [W - .12, .008, .012], OAK3, mode="sub"),
+            rbox("headlow", [0, .34, z0], [W - .09, .14, .035], OAK2, .006),
+            grp("footposts", [rbox("p", [x, .2, 0], [.075, .4, .075], OAK, .012)], at=[0, 0, z1], mirror="x"),
+            rbox("footrail", [0, .27, z1], [W - .08, .16, .045], OAK, .01),
+            rbox("side", [x, .27, 0], [.04, .15, LN - .1], OAK, .008, mirror="x"),
+            box("slats", [0, .3, 0], [W - .1, .03, .12], OAK3, repeat=lin(1, 1, 8, 0, 0, .25))]
+    WHITE, DUV, FOLD = "#e9e6de", "#f4f1ea", "#dcd8cf"
+    cloth = [rbox("mattress", [0, .42, .005], [1.49, .22, 1.97], WHITE, .06),
+             grp("duvet", [rbox("top", [0, .55, .29], [1.58, .1, 1.46], DUV, .048),
+                           grp("flank", [rbox("f", [.765, .45, .3], [.07, .26, 1.4], DUV, .033, blend=.04)], mirror="x"),
+                           rbox("end", [0, .46, 1.0], [1.5, .24, .08], DUV, .037, blend=.04),
+                           ball("fold1", [-.28, .575, .6], [1.05, .085, .2], DUV, rotate=[0, -32, 0], blend=.08),
+                           ball("fold2", [.38, .575, .42], [.72, .075, .17], DUV, rotate=[0, 48, 0], blend=.08),
+                           ball("fold3", [-.3, .575, .08], [.66, .065, .15], DUV, rotate=[0, 12, 0], blend=.07),
+                           ball("corner_l", [-.7, .45, .93], [.24, .34, .26], DUV, blend=.09), ball("corner_r", [.7, .45, .93], [.24, .34, .26], DUV, blend=.09),
+                           rbox("turn", [0, .578, -.4], [1.585, .09, .2], FOLD, .044)]),
+             pillow("pillow_l", [-.37, .605, -.73], .66, .42, .19, DUV, 4), pillow("pillow_r", [.37, .605, -.73], .66, .42, .19, DUV, -4)]
+    t = tags("double_bed", ["bed"], {"Wood": "lumber", "Cloth": "cotton"}, setting=["bedroom", "home"])
+    write(FUR / "double_bed", "c01", "Double bed: panelled headboard with a cap rail, low foot rail, side rails, slats, mattress, a draped duvet with a few broad folds and turned-down edge, two plump pillows.",
+          t, [L("Wood", wood, .55), L("Cloth", cloth, .95)])
+
+
+# ------------------------------------------------------------------ filing cabinet
+def filing_cabinet():
+    W, D, H = .47, .62, 1.32
+    zf = D / 2
+    GR, GR2, GR3 = "#cdd0d0", "#b9bdbe", "#7d8285"
+    ys = [.07, .475, .88]; h = .39
+    body = [grp("case", [rbox("body", [0, (H - .02) / 2 + .01, -.006], [W, H - .02, D - .012], GR, .012)] +
+                        [box(f"cav{i}", [0, y + h / 2, .06], [W - .05, h, D - .08], GR3, mode="sub") for i, y in enumerate(ys)]),
+            rbox("cap", [0, H - .012, 0], [W + .008, .024, D + .004], GR, .006),
+            cyl("lock", [W / 2 - .05, H - .03, zf - .012], .012, .016, GR3, axis="z", round=.2),
+            box("plinth", [0, .01, -.02], [W - .04, .025, D - .08], GR3)]
+    layers, parts, mats = [], {}, {"Metal": "steel"}
+    for i, y in enumerate(ys, 1):
+        cy = y + h / 2
+        front = [rbox("front", [0, cy, zf - .006], [W - .03, h - .012, .024], GR, .005),
+                 box("floor", [0, y + .006, .02], [W - .07, .016, D - .1], GR2),
+                 box("side", [(W - .08) / 2, y + .12, .02], [.012, .23, D - .1], GR2, mirror="x"),
+                 box("back", [0, y + .12, -D / 2 + .08], [W - .08, .23, .012], GR2)]
+        hw = [rbox("label", [0, cy + .085, zf + .008], [.13, .062, .012], GR3, .004),
+              box("card", [0, cy + .085, zf + .016], [.102, .038, .01], "#f1efe8")]
+        hw += handle("h", 0, cy - .02, zf + .005, .11, "#8f969c")
+        layers += [L(f"Metal_drawer{i}", front, .45, .4), L(f"Metal_grip{i}", hw, .3, .85)]
+        mats[f"Metal_drawer{i}"] = "steel"; mats[f"Metal_grip{i}"] = "steel"
+        parts[f"drawer{i}"] = {"layers": [f"Metal_drawer{i}", f"Metal_grip{i}"], "joint": "slide", "pivot": [0, round(cy, 3), round(zf, 3)], "axis": [0, 0, 1]}
+    t = tags("filing_cabinet", [], mats, setting=["office"], hollow=["Metal"] + [k for k in mats if k.startswith("Metal_drawer")], parts=parts)
+    write(FUR / "filing_cabinet", "c01", "Three-drawer steel filing cabinet: each drawer a sliding tray with a blank card holder and a bow handle, a lock at the top, recessed plinth.",
+          t, [L("Metal", body, .45, .4)] + layers)
+
+
+# ------------------------------------------------------------------ kitchen cabinet
+def kitchen_cabinet():
+    W, H, D = 1.6, .76, .36
+    zf = D / 2 - .02
+    PALE, PALE2, IN = "#d8cab0", "#c9b99c", "#a8967a"
+    wood = [grp("case", [rbox("body", [0, H / 2, -.015], [W, H, D - .03], PALE2, .006),
+                         box("cav_l", [-.394, H / 2, .03], [.752, H - .07, D - .06], IN, mode="sub"),
+                         box("cav_r", [.394, H / 2, .03], [.752, H - .07, D - .06], IN, mode="sub")]),
+            box("shelf", [0, H * .5, -.015], [W - .05, .024, D - .07], PALE2)]
+    layers, parts, mats = [], {}, {"Wood": "lumber"}
+    dw, dh = .394, H - .012
+    for i in range(4):
+        cx = -W / 2 + .006 + dw / 2 + i * (dw + .004)
+        side = 1 if i % 2 == 0 else -1          # where the handle is
+        door = [rbox("leaf", [cx, H / 2, zf + .014], [dw, dh, .03], PALE, .005),
+                grp("groove", [box("o", [cx, H / 2, zf + .03], [dw - .11, dh - .12, .022], IN), box("i", [cx, H / 2, zf + .03], [dw - .14, dh - .15, .1], IN, mode="sub")], mode="sub"),
+                rbox("panel", [cx, H / 2, zf + .027], [dw - .17, dh - .18, .016], PALE, .007)]
+        hx = cx + side * (dw / 2 - .032)
+        grip = handle("h", hx, .2, zf + .024, .13, "#8d9398", vert=True, r=.009)
+        layers += [L(f"Wood_door{i + 1}", door, .55), L(f"Metal_door{i + 1}", grip, .3, .85)]
+        mats[f"Wood_door{i + 1}"] = "lumber"; mats[f"Metal_door{i + 1}"] = "steel"
+        parts[f"door{i + 1}"] = {"layers": [f"Wood_door{i + 1}", f"Metal_door{i + 1}"], "joint": "hinge", "pivot": [round(cx - side * dw / 2, 3), H / 2, round(zf + .014, 3)], "axis": [0, 1, 0]}
+    t = tags("kitchen_cabinet", ["cabinet", "cupboard"], mats, mount="wall", setting=["kitchen", "home"], parts=parts)
+    write(FUR / "kitchen_cabinet", "c01", "Kitchen wall cabinet in pale washed wood: two pairs of raised-panel doors with upright bow handles, hinged, two compartments with a shelf.",
+          t, [L("Wood", wood, .6)] + layers)
+
+
+# ------------------------------------------------------------------ nightstand
+def nightstand():
+    W, D, H = .5, .43, .62
+    zf = D / 2
+    wood = [grp("posts", [rbox("post", [W / 2 - .025, (H - .03) / 2, D / 2 - .025], [.05, H - .03, .05], OAK, .006)], mirror="xz"),
+            rbox("top", [0, H - .018, .004], [W + .05, .036, D + .045], OAK, .008),
+            grp("case", [rbox("box", [0, .495, -.004], [W - .06, .18, D - .02], OAK, .003), box("cav", [0, .495, .05], [W - .11, .14, D - .05], OAK3, mode="sub")]),
+            rbox("shelf", [0, .15, 0], [W - .06, .03, D - .03], OAK, .004),
+            box("side", [W / 2 - .03, .29, 0], [.022, .27, D - .08], OAK2, mirror="x"),
+            box("back", [0, .29, -D / 2 + .025], [W - .08, .27, .016], OAK3),
+            box("lip", [0, .112, zf - .028], [W - .08, .05, .022], OAK2)]
+    layers, p = drawer(1, 0, .425, W - .11, .14, zf - .012, .34, knob=True)
+    mats, parts = drawer_tags({"Wood": "lumber"}, [p])
+    t = tags("nightstand", ["bedside table"], mats, setting=["bedroom", "home"], parts=parts)
+    write(FUR / "nightstand", "c01", "Bedside table on four post legs: overhanging top, one sliding drawer with a round knob, an open niche with sides, back and shelf below.",
+          t, [L("Wood", wood, .55)] + layers)
+
+
+# ------------------------------------------------------------------ office chair
+def office_chair():
+    BK, FAB, FAB2, MESH, MET = "#4a4e54", "#3a3d43", "#2d3035", "#72777f", "#b4babf"
+    base = [lathe("hub", [0, 0, 0], [[0, .085], [.06, .0851], [.062, .14], [.04, .165], [0, .1651]], BK)]
+    casters = []
+    for i in range(5):
+        a = math.radians(90 + 72 * i + 36); c, s = math.cos(a), math.sin(a)
+        R = .33
+        base += [rod(f"spoke{i}", [.03 * c, .14, .03 * s], [R * c, .092, R * s], .03, BK, round=.6, cone=.15),
+                 rod(f"pin{i}", [R * c, .05, R * s], [R * c, .098, R * s], .016, BK)]
+        yaw = round(-math.degrees(a), 2)
+        casters.append(grp(f"caster{i}", [cyl("wheel", [0, .033, .023], .033, .02, "#1e1f22", axis="z", round=.35, mirror="z"),
+                                          cyl("cap", [0, .033, .036], .012, .008, MET, axis="z", mirror="z"),
+                                          rbox("hood", [0, .06, 0], [.05, .022, .044], BK, .01)], at=[round(R * c, 4), 0, round(R * s, 4)], rotate=[0, yaw, 0]))
+    base += casters
+    base += [cyl("column_low", [0, .24, 0], .034, .18, BK, round=.1), cyl("piston", [0, .37, 0], .022, .1, MET)]
+    seat = [rbox("mech", [0, .425, -.02], [.22, .05, .24], BK, .012),
+            rod("lever", [.08, .42, 0], [.25, .405, .03], .011, BK), rbox("lever_tab", [.265, .405, .033], [.06, .022, .032], BK, .009)]
+    cushion = [rbox("pan", [0, .462, .02], [.47, .035, .45], FAB2, .016),
+               rbox("cushion", [0, .5, .025], [.5, .075, .48], FAB, .037),
+               ball("swell", [0, .515, .05], [.42, .07, .38], FAB, blend=.04)]
+    # arm supports and pads
+    seat += [grp("arm", [rod("low", [.19, .43, -.03], [.295, .44, -.04], .022, BK), rod("up", [.295, .43, -.04], [.3, .66, -.03], .024, BK),
+                         rbox("pad", [.3, .675, .01], [.075, .035, .26], "#2a2b2f", .016)], mirror="x")]
+    # curved back: a shallow cylinder shell, outline cut by rounded boxes
+    R, zc = .75, .75 - .27
+    def shell(n, t, c, dz=0): return grp(n, [cyl("o", [0, .84, zc + dz], R + t / 2, .8, c), cyl("i", [0, .84, zc + dz], R - t / 2, 1, c, mode="sub")])
+    def outline(n, w, h, c, **k): return rbox(n, [0, .83, -.25], [w, h, .3], c, min(.11, w / 2), **k)
+    def outer(n, c): return cyl(n, [0, 0, 0], .001, .001, c)
+    frame = grp("frame", [shell("s", .036, BK), outline("out", .46, .56, BK, mode="intersect"), outline("in", .39, .49, BK, mode="sub")])
+    mesh = [grp("mesh", [shell("s", .02, MESH), outline("out", .41, .51, MESH, mode="intersect")])]
+    lumbar = grp("lumbar", [shell("s", .022, BK, -.016), rbox("band", [0, .72, -.27], [.43, .075, .3], BK, .025, mode="intersect")])
+    support = grp("support", [shell("s", .018, BK, .012),
+                              grp("shape", [rbox("belt", [0, .685, -.25], [.42, .06, .3], BK, .028), ball("wing", [.085, .715, -.25], [.17, .12, .5], BK, mirror="x", blend=.03),
+                                            rbox("stem", [0, .62, -.25], [.055, .12, .3], BK, .025)], mode="intersect")])
+    seat += [frame, lumbar, support,
+             spl("spine", [[0, .425, -.11], [0, .44, -.25], [0, .53, -.308], [0, .72, -.297]], BK, .026),
+             grp("yoke", [rod("y", [0, .52, -.3], [.14, .62, -.292], .018, BK)], mirror="x")]
+    parts = {"seat": {"layers": ["Plastic_seat", "Cloth_seat", "Cloth_back"], "joint": "spin", "pivot": [0, .42, 0], "axis": [0, 1, 0]}}
+    t = tags("office_chair", ["desk chair"], {"Plastic": "plastic", "Plastic_seat": "plastic", "Cloth_seat": "cloth", "Cloth_back": "cloth"}, setting=["office"], parts=parts, hollow=["Plastic"])
+    write(FUR / "office_chair", "c01", "Task chair: five-spoke base with twin-wheel casters, gas column, lever, padded seat, two armrests, a curved open frame with a mesh panel, lumbar band and spine.",
+          t, [L("Plastic", base, .55), L("Plastic_seat", seat, .55), L("Cloth_seat", cushion, .95), L("Cloth_back", mesh, .85)])
+
+
+ALL = {f.__name__: f for f in (hang_glider, jetpack, train_track, armchair, bar_stool, bookshelf, bunk_bed, chest_of_drawers, coat_rack, coffee_table, desk, dining_table, double_bed, filing_cabinet, kitchen_cabinet, nightstand, office_chair)}
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:
         ALL[n]()

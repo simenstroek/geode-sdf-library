@@ -104,7 +104,7 @@ def finger_puppet():
             grp("eyes", [ball("eye", [.72, HY+.34, 1.65], [.46, .54, .34], DK), ball("glint", [.8, HY+.46, 1.81], [.15, .15, .1], "#ffffff")], mirror="x")]
     write("finger_puppet", "A felt finger puppet of a lion: open tube body with a cream belly, two raised paws, a round face in a two-tone tufted mane.",
           [L("Felt", [sized("puppet", .0103, [body, belly, arms, *mane, *face])], rough=.95)],
-          sockets={"head": {"takes": "head", "at": [0, .0815, .002], "size": .034}})
+          sockets={"head": {"takes": "head", "at": [0, .0752, .004], "size": .036}})
 
 # ------------------------------------------------------------------ fishing rod
 @type_

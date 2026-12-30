@@ -66,7 +66,7 @@ def gravel_pile():
     kids.append(blob("foot", [(0, 0, .66), (.50, .08, .20), (-.48, -.14, .20), (.2, .48, .20), (-.3, .4, .19), (.36, -.37, .18), (-.52, .12, .19)], 0, .018, "#9c9a93", .05))
     low = [box("floor", [0, -.5, 0], [3, 1, 3], "#9c9a93", mode="sub")]
     save("gravel_pile", "Low cone of gravel: a mound covered in rounded grey and tan stones, a few rolled off at the foot.",
-         [L("Gravel", [grp("Heap", kids+low)], .92)])
+         [L("Gravel", [grp("Heap", [grp("all", kids+low)], size=.97)], .92)])
 
 
 @piece
