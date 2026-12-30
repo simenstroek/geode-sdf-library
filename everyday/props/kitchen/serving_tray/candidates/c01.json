@@ -1,0 +1,201 @@
+{
+ "about": "Serving tray of bamboo with raised ends and hand slots, empty",
+ "tags": {
+  "schema": 1,
+  "is": "serving_tray",
+  "aka": [
+   "tray"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Bamboo": {
+    "material": "bamboo",
+    "finish": [
+     "varnished"
+    ]
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Bamboo",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "floor",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.01,
+        0.0
+       ],
+       "size": [
+        0.444,
+        0.012,
+        0.296
+       ],
+       "color": "#dcaa6c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "p",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0165,
+        -0.0505
+       ],
+       "size": [
+        0.46,
+        0.002,
+        0.003
+       ],
+       "color": "#c69255",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "z"
+      }
+     ]
+    },
+    {
+     "name": "side",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0225,
+      0.148
+     ],
+     "size": [
+      0.46,
+      0.045,
+      0.014
+     ],
+     "color": "#c69255",
+     "round": 0.1,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "ends",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "end",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.224,
+          0.0225,
+          0.0
+         ],
+         "size": [
+          0.016,
+          0.045,
+          0.31
+         ],
+         "color": "#c69255",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "hump",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.012,
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            0.224,
+            -0.115,
+            0
+           ],
+           "size": [
+            0.364,
+            0.016,
+            0.364
+           ],
+           "color": "#c69255",
+           "round": 0,
+           "blend": 0,
+           "axis": "x"
+          },
+          {
+           "name": "k",
+           "brush": "cube",
+           "at": [
+            0.225,
+            0.0675,
+            0.0
+           ],
+           "size": [
+            0.03,
+            0.065,
+            0.21
+           ],
+           "color": "#c69255",
+           "round": 0,
+           "blend": 0,
+           "mode": "intersect"
+          }
+         ]
+        },
+        {
+         "name": "slot",
+         "brush": "cube",
+         "at": [
+          0.224,
+          0.045,
+          0
+         ],
+         "size": [
+          0.05,
+          0.019,
+          0.092
+         ],
+         "color": "#c69255",
+         "round": 1,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
