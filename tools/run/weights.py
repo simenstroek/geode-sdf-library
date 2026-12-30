@@ -1,6 +1,6 @@
 """Weights of promoted things, from measures.json (tools/index.py makes it).
   python tools/run/weights.py id ...                  per layer: material, (h) for hollow, kg
-  python tools/run/weights.py id+Layer id-Layer ...   make a layer hollow (+) or solid (-) in meta.json and the newest candidate, and print old and new weight; id+* takes all metal layers"""
+  python tools/run/weights.py id+Layer id-Layer ...   make a layer hollow (+) or solid (-) in meta.json and the newest candidate, and print old and new weight; id+* takes all metal layers; id@old=new gives every layer of material old the material new"""
 import hashlib, json, pathlib, re, sys
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 import index as I, tags as T
@@ -8,12 +8,15 @@ ms = json.loads((I.ROOT / "measures.json").read_text(encoding="utf-8")); where =
 METAL = {"steel", "stainless_steel", "iron", "aluminium", "brass", "copper", "silver", "bronze"}
 jobs = {}
 for a in sys.argv[1:]:
-    i, s, l = re.match(r"([a-z0-9_]+)([+-]?)(.*)", a).groups(); jobs.setdefault(i, []).append((s, l))
+    i, s, l = re.match(r"([a-z0-9_]+)([+@-]?)(.*)", a).groups(); jobs.setdefault(i, []).append((s, l))
 for i, todo in jobs.items():
     d = where[i]; x = ms[hashlib.sha256((d / "asset.sdf").read_bytes()).hexdigest()]; f = d / "meta.json"; m = json.loads(f.read_text(encoding="utf-8")); a = I.weigh(m["tags"], x)[0]
     def fix(t):
         for s, l in todo:
             for n, q in t["layers"].items():
+                if s == "@":
+                    if q["material"] == l.split("=")[0]: q["material"] = l.split("=")[1]
+                    continue
                 if s and (n == l or l == "*" and q["material"] in METAL): q.update(hollow=True) if s == "+" else q.pop("hollow", None)
     if todo[0][0]:
         for g in (f, sorted((d / "candidates").glob("c*.json"))[-1]):

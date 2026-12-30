@@ -1,0 +1,540 @@
+{
+ "about": "Child's life vest: orange foam vest with a thick head collar, front zip, two buckled belts and a crotch strap",
+ "tags": {
+  "schema": 1,
+  "is": "life_vest_child",
+  "aka": [
+   "arm floaties"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Cloth": {
+    "material": "cloth",
+    "hollow": true
+   },
+   "Cloth_strap": {
+    "material": "cloth"
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "harbour",
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Cloth",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "foam",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.22,
+      0.002
+     ],
+     "size": [
+      0.324,
+      0.37,
+      0.168
+     ],
+     "color": "#ff8a34",
+     "round": 0.22,
+     "blend": 0
+    },
+    {
+     "name": "core",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.25,
+      0.0
+     ],
+     "size": [
+      0.26,
+      0.7,
+      0.096
+     ],
+     "color": "#2e3442",
+     "round": 0.4,
+     "blend": 0.02,
+     "mode": "sub"
+    },
+    {
+     "name": "arm",
+     "brush": "cylinder",
+     "at": [
+      0.165,
+      0.35,
+      0
+     ],
+     "size": [
+      0.184,
+      0.13,
+      0.184
+     ],
+     "color": "#ff8a34",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x",
+     "mode": "sub"
+    },
+    {
+     "name": "neck",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "stock",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.3425,
+        0.1
+       ],
+       "size": [
+        0.136,
+        0.185,
+        0.2
+       ],
+       "color": "#2e3442",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "edge0",
+       "brush": "cube",
+       "at": [
+        1.59917,
+        0.9428,
+        0.1
+       ],
+       "size": [
+        3.48,
+        3.48,
+        3.48
+       ],
+       "color": "#2e3442",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        20.1818
+       ],
+       "mode": "intersect"
+      },
+      {
+       "name": "edge1",
+       "brush": "cube",
+       "at": [
+        -1.59917,
+        0.9428,
+        0.1
+       ],
+       "size": [
+        3.48,
+        3.48,
+        3.48
+       ],
+       "color": "#2e3442",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        159.8182
+       ],
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "zip",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0925,
+      0.115
+     ],
+     "size": [
+      0.012,
+      0.385,
+      0.17
+     ],
+     "color": "#2e3442",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "seam",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.006,
+     "mode": "seam",
+     "children": [
+      {
+       "name": "l",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.156,
+        0.135
+       ],
+       "size": [
+        0.4,
+        0.006,
+        0.13
+       ],
+       "color": "#ff8a34",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "collar",
+     "points": [
+      [
+       0.058,
+       0.32,
+       0.072,
+       0.03
+      ],
+      [
+       0.1,
+       0.41,
+       0.04,
+       0.042
+      ],
+      [
+       0.085,
+       0.44,
+       -0.055,
+       0.046
+      ],
+      [
+       0.0,
+       0.45,
+       -0.078,
+       0.048
+      ]
+     ],
+     "color": "#ff9c4a",
+     "blend": 0.012,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "zipline",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.1225,
+      0.057
+     ],
+     "size": [
+      0.012,
+      0.245,
+      0.01
+     ],
+     "color": "#23272e",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cloth_strap",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "b1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.118,
+        0.002
+       ],
+       "size": [
+        0.34,
+        0.026,
+        0.184
+       ],
+       "color": "#23272e",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.155,
+        0.002
+       ],
+       "size": [
+        0.308,
+        0.3,
+        0.152
+       ],
+       "color": "#23272e",
+       "round": 0.2,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "b2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.228,
+        0.002
+       ],
+       "size": [
+        0.34,
+        0.026,
+        0.184
+       ],
+       "color": "#23272e",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.265,
+        0.002
+       ],
+       "size": [
+        0.308,
+        0.3,
+        0.152
+       ],
+       "color": "#23272e",
+       "round": 0.2,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      0.0585,
+      0.0275,
+      0.048
+     ],
+     "size": [
+      0.027,
+      0.055,
+      0.016
+     ],
+     "color": "#23272e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "leg2",
+     "brush": "cube",
+     "at": [
+      -0.0585,
+      0.0275,
+      0.048
+     ],
+     "size": [
+      0.027,
+      0.055,
+      0.016
+     ],
+     "color": "#23272e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crotch",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.009,
+      0.048
+     ],
+     "size": [
+      0.144,
+      0.018,
+      0.016
+     ],
+     "color": "#23272e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tab",
+     "brush": "cube",
+     "at": [
+      0.082,
+      0.075,
+      0.088
+     ],
+     "size": [
+      0.024,
+      0.07,
+      0.016
+     ],
+     "color": "#23272e",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "cross",
+     "brush": "cube",
+     "at": [
+      0.105,
+      0.12,
+      0.091
+     ],
+     "size": [
+      0.014,
+      0.05,
+      0.01
+     ],
+     "color": "#23272e",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "bk1",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.118,
+      0.098
+     ],
+     "size": [
+      0.072,
+      0.04,
+      0.02
+     ],
+     "color": "#14161a",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "bk2",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.228,
+      0.098
+     ],
+     "size": [
+      0.072,
+      0.04,
+      0.02
+     ],
+     "color": "#14161a",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "slot1",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.118,
+      0.108
+     ],
+     "size": [
+      0.008,
+      0.04,
+      0.008
+     ],
+     "color": "#3a3f48",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "slot2",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.228,
+      0.108
+     ],
+     "size": [
+      0.008,
+      0.04,
+      0.008
+     ],
+     "color": "#3a3f48",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "clip",
+     "brush": "cube",
+     "at": [
+      0.082,
+      0.0675,
+      0.097
+     ],
+     "size": [
+      0.028,
+      0.025,
+      0.018
+     ],
+     "color": "#14161a",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
