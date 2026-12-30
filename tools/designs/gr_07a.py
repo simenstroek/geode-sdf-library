@@ -25,7 +25,7 @@ def plane(n, g, d, c, size=1.0, at=(0, 0, 0), **k):
 # eye slit y .19, brow y .22, pivot at the temple (y .17), crown y .30, comb .318. front: .22 wide at the pivots, .19 at the jaw.
 def helm(slit=.010, breath=.0075):
     dome = ball("dome", [0, .175, -.008], [.212, .254, .252], ST)
-    lower = grp("low", [side("prof", [(-.092, .035), (.060, .035), (.112, .085), (.118, .180), (-.124, .180), (-.108, .10)], .12, ST),
+    lower = grp("low", [side("prof", [(-.092, .035), (.096, .035), (.114, .085), (.118, .180), (-.124, .180), (-.108, .10)], .12, ST),
                         poly("front", [(-.078, .035), (.078, .035), (.098, .09), (.104, .182), (-.104, .182), (-.098, .09)], -.2, .2, ST, soft=.01, mode="intersect", blend=.012),
                         ell("round", [0, .11, -.004], [.208, .20, .252], ST, mode="intersect", blend=.012)], blend=.022)
     upper = grp("up", [dome, box("cut", [0, .075, 0], [.4, .2, .4], ST, mode="sub")])
@@ -35,7 +35,7 @@ def helm(slit=.010, breath=.0075):
                           ])
     # the comb must not reach below the dome: clip it in its own group
     skull["children"] = [upper, lower, grp("comb", [ell("disc", [0, .176, -.006], [.276, .014, .262], ST, axis="x"), box("foot", [0, .065, 0], [.05, .24, .4], ST, mode="sub")], blend=.006),
-                       box("face", [0, .185, .13], [.15, .066, .12], DK, mode="sub", round=.2),
+                       box("face", [0, .161, .13], [.15, .114, .12], DK, mode="sub", round=.2),
                        ball("cavity", [0, .165, -.006], [.186, .226, .220], DK, mode="sub"),
                        cyl("neck", [0, .06, -.004], .072, .16, DK, mode="sub")]
     collar = [grp("collar", [lathe("flare", [0, 0, .006], [[.128, 0], [.122, .012], [.100, .034], [.092, .058], [.090, .070]], ST),
@@ -45,13 +45,13 @@ def helm(slit=.010, breath=.0075):
               *[ball(f"rivet{i}", P(.104*sn(a), .036, .006+.104*cs(a)), .011, ST2) for i, a in enumerate((30, 75, 130, 230, 285, 330))],
               *[cyl(f"boss{i}", [k*.108, .170, 0], .013, .016, ST2, axis="x", round=.3) for i, k in enumerate((-1, 1))]]
     # visor: side profile (z, y) and plan (a blunt keel), less the head inside it
-    visor = [grp("visor", [side("prof", [(-.016, .118), (.090, .082), (.156, .128), (.136, .178), (.118, .224), (.070, .242), (-.016, .195)], .14, ST),
+    visor = [grp("visor", [side("prof", [(-.016, .118), (.090, .082), (.156, .128), (.136, .178), (.120, .220), (.060, .222), (-.016, .195)], .14, ST),
                            plan("keel", [(-.115, -.03), (.115, -.03), (.110, .055), (.074, .114), (.005, .160), (-.005, .160), (-.074, .114), (-.110, .055)], .0, .4, ST, soft=.012, mode="intersect", blend=.008),
                            ball("round", [0, .165, -.01], [.244, .28, .356], ST, mode="intersect", blend=.008),
                            ball("cavity", [0, .165, -.004], [.200, .236, .244], DK, mode="sub"),
                            box("sight", [0, .192, .11], [.160, slit, .18], DK, mode="sub"),
                            *[box(f"breath{i}", [x, .138, .14], [breath, .046-.12*abs(x-.02), .09], DK, mode="sub", round=.3, mirror="x") for i, x in enumerate((.016, .033, .050, .067))]]),
-             grp("brow", [side("prof", [(-.016, .118), (.094, .082), (.161, .130), (.142, .178), (.123, .228), (.070, .247), (-.016, .199)], .14, ST2),
+             grp("brow", [side("prof", [(-.016, .118), (.094, .082), (.161, .130), (.142, .178), (.125, .221), (.060, .222), (-.016, .199)], .14, ST2),
                           plan("keel", [(-.119, -.03), (.119, -.03), (.115, .058), (.078, .118), (.006, .164), (-.006, .164), (-.078, .118), (-.115, .058)], .0, .4, ST2, soft=.012, mode="intersect", blend=.008),
                           ball("round", [0, .165, -.01], [.252, .288, .362], ST2, mode="intersect"),
                           bx("band", -.2, .2, .207, .221, -.02, .25, ST2, mode="intersect"),
@@ -81,10 +81,10 @@ def along(a, b):
     return [round(math.degrees(math.asin(max(-1, min(1, d[2])))), 2), 0, round(math.degrees(math.atan2(-d[0], d[1])), 2)]
 
 
-def lamella(n, p, q, r0, r1, c, extra=.0035, keep=.7, lip=.004):
+def lamella(n, p, q, r0, r1, c, extra=.0035, keep=.7, lip=.004, flare=.0022):
     """Plate over a finger bone: covers the back, its far edge raised; the palm side is cut away."""
     l = math.dist(p, q)
-    return grp(n, [lathe("l", [0, 0, 0], [[r0+extra-.0012, -.002], [r1+extra, l*.55], [r1+extra+.0022, l+lip]], c),
+    return grp(n, [lathe("l", [0, 0, 0], [[r0+extra-.0012, -.002], [r1+extra, l*.55], [r1+extra+flare, l+lip]], c),
                    box("palm", [0, l/2, r0*keep+.02], [.06, l+.05, .04], c, mode="sub")], at=P(*p), rotate=along(p, q))
 
 
@@ -97,7 +97,7 @@ def gauntlet_shapes():
             a += bend; d = (sn(spread)*cs(a), cs(spread)*cs(a), sn(a)); p = [p[i]+d[i]*l for i in range(3)]; pts.append(p)
         mid = [(pts[0][i]+pts[1][i])/2 for i in range(3)]; chain = [(pts[0], mid, rad[0]+.0006, rad[0]), (mid, pts[1], rad[0], rad[1]), (pts[1], pts[2], rad[1], rad[2]), (pts[2], pts[3], rad[2], rad[3])]
         for j, (s, e, r0, r1) in enumerate(chain):
-            steel.append(lamella(f"{name}{j}", s, e, r0, r1, ST if j % 2 == 0 else "#aeb3b9", extra=.0044+(0 if j != 3 else -.0006), lip=.0035))
+            steel.append(lamella(f"{name}{j}", s, e, r0, r1, ST if j % 2 == 0 else "#aeb3b9", extra=.0044+(0 if j != 3 else -.0006), lip=.0035 if j < 3 else .001, flare=.0022 if j < 3 else -.001))
         steel.append(ball(f"tip_{name}", P(*[pts[3][i]-(pts[3][i]-pts[2][i])*.1 for i in range(3)]), [2*rad[3]+.006]*3, ST))
         steel.append(ball(f"gad_{name}", [at[0], at[1]-.004, at[2]-.0175], [.019, .024, .016], ST, blend=0))
         steel.append(ball(f"gadstud_{name}", [at[0], at[1]-.004, at[2]-.0255], .0055, BR))
@@ -280,7 +280,7 @@ def voodoo_doll():
         return grp(n, [rod("run", [0, -l/2, 0], [0, l/2, 0], .0016, TH), *[rod(f"x{i}", [-w, y-.003, 0], [w, y+.003, 0], .0016, TH) for i, y in enumerate((-l*.3, 0, l*.3))]], at=at, rotate=[pitch, yaw, rz])
     thread = [stitch("seam", [-.003, .078, .0335], .058, .008, 8, pitch=-8), stitch("armL", [.064, .095, .0195], .022, .008, 62), stitch("armR", [-.064, .095, .0195], .022, .008, -62),
               stitch("legL", [.053, .052, .048], .024, .010, 75, pitch=-60), stitch("legR", [-.053, .052, .048], .024, .010, -75, pitch=-60),
-              rod("mouth", [-.022, .158, .0405], [0, .156, .0442], .0017, TH, mirror="x"), *[rod(f"m{i}", [x, .151, .0405], [x, .164, .0410], .0016, TH) for i, x in enumerate((-.015, -.005, .005, .015))]]
+              rod("mouth", [-.022, .1575, .0425], [0, .1565, .0462], .0019, TH, mirror="x"), *[rod(f"m{i}", [x, .151, .0405], [x, .164, .0410], .0016, TH) for i, x in enumerate((-.015, -.005, .005, .015))]]
     for x in (-.021, .021):
         thread += [cyl(f"button{x}", [x, .187, .0410], .0125, .006, "#5a3c28", axis="z", round=.3), torus(f"brim{x}", [x, .187, .044], .0095, .0022, TH, axis="z"),
                    box(f"cross{x}", [x, .187, .0448], [.010, .0025, .002], C2, rotate=[0, 0, 45]), box(f"cross2{x}", [x, .187, .0448], [.010, .0025, .002], C2, rotate=[0, 0, -45])]
@@ -320,7 +320,7 @@ def amethyst():
            point_crystal("c6", (-.052, .022, .020), 26, 50, .012, .040, P2, 33), point_crystal("c7", (.004, .028, -.038), -34, -6, .016, .058, P2, 11), point_crystal("c8", (-.036, .024, -.028), -30, 36, .013, .046, V, 3),
            point_crystal("c9", (.040, .024, -.030), -28, -38, .013, .048, V, 20)]
     small = [point_crystal(f"s{i}", (.060*math.sin(i*.55), .018, .042*math.cos(i*.55)), 38*math.cos(i*.55), -38*math.sin(i*.55), .0085, .030+.006*(i % 2), (V, P2)[i % 2], i*13) for i in range(11)]
-    return "Amethyst cluster 17 cm: violet six-sided points fanning out of a quartz bed on a lump of grey rock", [layer("Crystal", "crystal", big+small), layer("Stone", "stone", rock)], {"mount": "surface"}
+    return "Amethyst cluster 17 cm: violet six-sided points fanning out of a quartz bed on a lump of grey rock", [layer("Crystal", "crystal", [grp("cluster", big+small+[box("floor", [0, -.05, 0], [.4, .1, .4], "#8a58b8", mode="sub")])]), layer("Stone", "stone", rock)], {"mount": "surface"}
 
 
 def brilliant(n, R, cols, at=(0, 0, 0), rotate=None, fine_=True, table=.33, fold=8):
@@ -352,15 +352,15 @@ def opal():
     # oval cabochon 20 x 14 x 8 mm with a flat back, patches of fire in the surface
     W = "#bfe0e0"
     body = grp("stone", [ball("dome", [0, .0018, 0], [.020, .0124, .0142], W), box("back", [0, -.01, 0], [.04, .02, .03], W, mode="sub")])
-    rnd = random.Random(7); patches = []
-    for k, col in enumerate(("#f39a4a", "#7fd86a", "#4aa8e8", "#f2d95a")):
-        spots = []
-        for i in range(8):
-            u, v = rnd.uniform(-.85, .85), rnd.uniform(-.85, .85)
-            if u*u+v*v > .8: u, v = u*.6, v*.6
-            y = .0018+.0062*math.sqrt(max(0, 1-u*u-v*v))
-            spots.append(ball(f"s{i}", P(u*.010, y, v*.0071), [rnd.uniform(.0018, .0032), .0022, rnd.uniform(.0016, .0028)], col))
-        patches.append(grp(f"fire{k}", spots+[ball("skin", [0, .0018, 0], [.0203, .0127, .0145], col, mode="intersect")]))
+    patches = []
+    # patches: (degrees round the stone, degrees up from the girdle, length, width in tenths of mm)
+    for k, (col, spots) in enumerate((("#efb98a", ((20, 62, 34, 18), (150, 28, 30, 16), (265, 45, 36, 14))), ("#a9dfa6", ((75, 30, 34, 15), (200, 60, 30, 17), (325, 22, 28, 14))),
+                                      ("#86c2e6", ((55, 75, 30, 20), (110, 50, 26, 14), (300, 55, 34, 16), (230, 20, 30, 13))), ("#eee1a2", ((350, 48, 28, 14), (175, 72, 24, 13), (100, 16, 30, 12))))):
+        marks = []
+        for i, (az, el, lx, wz) in enumerate(spots):
+            y = .0018+.0062*sn(el); x, z = .010*cs(el)*cs(az), .0071*cs(el)*sn(az)
+            marks += [ball(f"s{i}", P(x, y, z), [lx/10000, .0034, wz/11000], col, rotate=[0, az*1.7 % 180, 0]), ball(f"t{i}", P(x+.0014*cs(az+70), y-.0002, z+.0012*sn(az+70)), [wz/11000, .003, wz/15000], col)]
+        patches.append(grp(f"fire{k}", marks+[ball("skin", [0, .0018, 0], [.02008, .01248, .01428], col, mode="intersect")]))
     return "Opal 20 mm: pale blue oval cabochon with patches of orange, green, blue and yellow fire", [layer("Gemstone", "gemstone", [body, *patches])], {"mount": "surface"}
 
 
@@ -381,7 +381,7 @@ def pile_of_gems():
     rnd = random.Random(2); stones = []
     for i, (x, y, z, h, r) in enumerate(spots):
         stones.append(brilliant(f"gem{i}", r, HUE[h], at=(x*.86, max(y, r*.62), z*.86), rotate=[rnd.randint(-24, 34), rnd.randint(0, 90), rnd.randint(-28, 28)], fine_=False, table=.38, fold=6))
-    return "Pile of gems 17 cm: twenty cut stones, red, green, blue, violet, yellow and clear, heaped", [layer("Gemstone", "gemstone", stones)], {"mount": "surface"}
+    return "Pile of gems 17 cm: twenty cut stones, red, green, blue, violet, yellow and clear, heaped", [layer("Gemstone", "gemstone", [grp("heap", stones+[box("floor", [0, -.05, 0], [.6, .1, .6], "#c0203c", mode="sub")])])], {"mount": "surface"}
 
 
 @piece("gold_pile")
@@ -403,7 +403,7 @@ def gold_pile():
                                            (.070, .020, .032, 18, -26), (-.078, .010, .045, 20, 22), (.012, .017, .046, 34, 0), (-.125, .004, -.005, 0, 0), (.065, .004, .100, 0, 0), (-.012, .004, .110, 0, 0))):
         coin(i, x, y, z, rx, rz)
     floor = box("floor", [0, -.05, 0], [.6, .1, .6], G2, mode="sub")
-    return "Gold pile 30 cm: rough nuggets heaped with rimmed gold coins spilling in front", [layer("Gold", "gold", [grp("nuggets", nuggets+[floor]), *coins])], {"mount": "surface"}
+    return "Gold pile 30 cm: rough nuggets heaped with rimmed gold coins spilling in front", [layer("Gold", "gold", [grp("heap", nuggets+coins+[floor])])], {"mount": "surface"}
 
 
 @piece("silver_bar")
@@ -426,7 +426,7 @@ def mine_cart():
         if cav: kids.append(poly("in", [(-.21, .435), (.21, .435), (.365, .615), (.385, 1.1), (-.385, 1.1), (-.365, .615)], -.58, .58, R2, mode="sub"))
         return grp(n, kids)
     tub = [tub_("shell", 0, 0, R_)]
-    def band(n, z0, z1, c, g=.014): return grp(n, [poly("o", outline(g), z0, z1, c), poly("i", outline(-.02), -1, 1, c, mode="sub")])
+    def band(n, z0, z1, c, g=.014): return grp(n, [poly("o", outline(g), z0, z1, c), poly("i", outline(-.02)[:3]+[(.40, 1.2), (-.40, 1.2), outline(-.02)[5]], -1, 1, c, mode="sub")])
     iron = [band(f"strap{i}", z-.028, z+.028, IR) for i, z in enumerate((-.595, -.2, .2, .595))]
     iron += [grp("rim", [bx("o", -.445, .445, .985, 1.055, -.645, .645, IR, round=.05), bx("i", -.385, .385, .9, 1.2, -.58, .58, IR, mode="sub")])]
     for i, z in enumerate((-.595, -.2, .2, .595)):
@@ -494,23 +494,23 @@ def strakes(cols, hb, zs, zb, height, n, sheer_at, sheer_r, keel_r, t=.0):
 def noahs_ark():
     # ark 25 m: deep curved planked hull, raised posts at both ends, a gabled deck house, door with a ramp down the right side
     W0, W1, W2, DKW, RF = "#9c6b40", "#8a5a35", "#aa7849", "#3f2a1c", "#7d4f2c"
-    HB, ZS, ZB, H = 5.0, -12.0, 12.2, 5.4
-    hull = strakes((W0, W1), HB, ZS, ZB, H, 9, 3.55, 40, 26)
-    deck = 3.0
+    HB, ZS, ZB, H = 5.0, -12.0, 12.2, 6.9
+    hull = strakes((W0, W1), HB, ZS, ZB, H, 9, 5.05, 40, 26)
+    deck = 4.5
     hull["children"] += [grp("hold", [lens("in", HB-.35, ZS+.6, ZB-.9, deck, 9, W2)], mode="sub"),
-                       bx("door", 2.9, 7, 1.75, 3.4, -1.0, .6, DKW, mode="sub"),
-                       *[bx(f"port{i}", 3.3, 6, 2.25, 2.85, z-.3, z+.3, DKW, mode="sub", mirror="x") for i, z in enumerate((-6.0, -4.2, 3.2, 5.0))]]
-    posts = [spl("stem", [[0, 1.0, 9.6, .34], [0, 2.6, 11.7, .34], [0, 4.6, 12.35, .33], [0, 6.0, 12.1, .36]], W1),
-             spl("stern", [[0, 1.0, -9.4, .34], [0, 2.6, -11.5, .34], [0, 4.6, -12.15, .33], [0, 6.0, -11.9, .36]], W1),
-             ball("knob_f", [0, 6.15, 12.08], [.9, .7, .9], W2), ball("knob_a", [0, 6.15, -11.88], [.9, .7, .9], W2), spl("keel", [[0, 1.0, -9.2, .24], [0, .15, -4, .24], [0, .15, 4, .24], [0, 1.0, 9.2, .24]], W1)]
-    hw, z0, z1, y0, y1, ridge = 3.2, -6.4, 4.6, deck-.1, 5.6, 7.6
+                       bx("door", 2.9, 7, 3.25, 4.9, -1.0, .6, DKW, mode="sub"),
+                       *[bx(f"port{i}", 3.3, 6, 3.75, 4.35, z-.3, z+.3, DKW, mode="sub", mirror="x") for i, z in enumerate((-6.0, -4.2, 3.2, 5.0))]]
+    posts = [spl("stem", [[0, 2.1, 9.8, .34], [0, 3.6, 11.7, .34], [0, 6.1, 12.35, .33], [0, 7.5, 12.1, .36]], W1),
+             spl("stern", [[0, 2.1, -9.6, .34], [0, 3.6, -11.5, .34], [0, 6.1, -12.15, .33], [0, 7.5, -11.9, .36]], W1),
+             ball("knob_f", [0, 7.65, 12.08], [.9, .7, .9], W2), ball("knob_a", [0, 7.65, -11.88], [.9, .7, .9], W2), spl("keel", [[0, 1.75, -9.4, .24], [0, .34, -4.2, .24], [0, .34, 4.2, .24], [0, 1.75, 9.4, .24]], W1)]
+    hw, z0, z1, y0, y1, ridge = 3.2, -6.4, 4.6, deck-.1, 7.1, 9.1
     house = [grp("walls", [bx("o", -hw, hw, y0, y1, z0, z1, W2), poly("gable", [(-hw, y1-.01), (hw, y1-.01), (0, ridge-.1)], z0, z1, W2),
                            *[bx(f"board{i}", -hw-.1, -hw+.04, y0, y1, z0+.55+i*.66, z0+.61+i*.66, W1, mode="sub", mirror="x") for i in range(16)],
-                           *[bx(f"gboard{i}", -2.25+i*.75, -2.19+i*.75, y0, ridge, z1-.04, z1+.1, W1, mode="sub") for i in range(7)],
-                           *[bx(f"win{i}", hw-.3, hw+.3, 4.45, 5.15, z-.35, z+.35, DKW, mode="sub", mirror="x") for i, z in enumerate((-4.8, -2.9, 1.1, 2.9))],
-                           bx("frontwin", -.45, .45, 5.6, 6.4, z1-.3, z1+.3, DKW, mode="sub"), bx("frontdoor", -.6, .6, y0, 4.9, z1-.25, z1+.3, DKW, mode="sub"),
-                           bx("sidedoor", hw-.35, hw+.3, y0, 4.9, -1.5, -.3, DKW, mode="sub")]),
-             *[grp(f"frame{i}", [bx("o", hw-.02, hw+.09, 4.33, 5.27, z-.47, z+.47, W0), bx("i", hw-.1, hw+.2, 4.45, 5.15, z-.35, z+.35, W0, mode="sub")], mirror="x") for i, z in enumerate((-4.8, -2.9, 1.1, 2.9))],
+                           *[bx(f"gboard{i}", -2.25+i*.75, -2.19+i*.75, y0, ridge, z1-.04, z1+.1, W1, mode="sub") for i in range(10)],
+                           *[bx(f"win{i}", hw-.3, hw+.3, 5.95, 6.65, z-.35, z+.35, DKW, mode="sub", mirror="x") for i, z in enumerate((-4.8, -2.9, 1.1, 2.9))],
+                           bx("frontwin", -.45, .45, 7.1, 7.9, z1-.3, z1+.3, DKW, mode="sub"), bx("frontdoor", -.6, .6, y0, 6.4, z1-.25, z1+.3, DKW, mode="sub"),
+                           bx("sidedoor", hw-.35, hw+.3, y0, 6.4, -1.5, -.3, DKW, mode="sub")]),
+             *[grp(f"frame{i}", [bx("o", hw-.02, hw+.09, 5.83, 6.77, z-.47, z+.47, W0), bx("i", hw-.1, hw+.2, 5.95, 6.65, z-.35, z+.35, W0, mode="sub")], mirror="x") for i, z in enumerate((-4.8, -2.9, 1.1, 2.9))],
              *[bx(f"corner{i}", hw-.12, hw+.1, y0, y1, z-.14, z+.14, W0, mirror="x") for i, z in enumerate((z0, z1))]]
     slope = math.degrees(math.atan2(ridge-y1, hw)); rl = math.hypot(hw+.55, (hw+.55)*math.tan(math.radians(slope)))
     roof = []
@@ -520,9 +520,9 @@ def noahs_ark():
         slab += [box(f"course{i}", [-k*(rl/2-.28-i*(rl/5.4))*1.0, .11, 0], [rl/5.4*.62, .09, z1-z0+.92], (RF, "#6e4426")[i % 2]) for i in range(5)]
         roof.append(grp(f"roof{k}", slab, at=P(k*(hw+.55)/2, ridge-(hw+.55)/2*math.tan(math.radians(slope))+.05, (z0+z1)/2), rotate=[0, 0, round(-k*slope, 2)]))
     roof.append(rod("ridge", [0, ridge+.14, z0-.5], [0, ridge+.14, z1+.5], .17, "#6e4426"))
-    ang = math.degrees(math.atan2(1.7, 4.6)); Lr = math.hypot(1.7, 4.6)
-    ramp = [grp("ramp", [box("plank", [0, 0, 0], [Lr, .16, 1.5], W0), *[box(f"cleat{i}", [-Lr/2+.4+i*.6, .09, 0], [.16, .1, 1.45], W1) for i in range(7)]],
-                at=[3.3+2.3, .93, -.2], rotate=[0, 0, round(-ang, 2)])]
+    ang = math.degrees(math.atan2(3.2, 6.6)); Lr = math.hypot(3.2, 6.6)
+    ramp = [grp("ramp", [box("plank", [0, 0, 0], [Lr, .16, 1.5], W0), *[box(f"cleat{i}", [-Lr/2+.4+i*.7, .09, 0], [.16, .1, 1.45], W1) for i in range(10)]],
+                at=[3.6+3.3, 1.68, -.2], rotate=[0, 0, round(-ang, 2)])]
     rail = [bx("deckline", -.0, .0, 0, 0, 0, 0, W0)][:0]
     return ("Noah's ark 25 m: deep planked hull curving up to carved stem and stern posts, gabled deck house with shingle courses and windows, side door with a cleated ramp",
             [layer("Wood", "lumber", [hull, *posts], hollow=True), layer("Wood_house", "plywood", house, hollow=True), layer("Wood_roof", "oak", roof), layer("Wood_ramp", "pine", ramp)],
@@ -560,7 +560,7 @@ def ghost_ship():
               grp("aftrim_in", [bx("o", -2.8, 2.8, 6.6, 7.2, -11.4, -6.6, H1), bx("i", -2.55, 2.55, 6.4, 8, -11.15, -6.85, H1, mode="sub")]),
               *[ball(f"lantern{i}", [x, 7.55, -11.25], [.55, .7, .55], TR) for i, x in enumerate((-2.2, 2.2))], *[rod(f"lpost{i}", [x, 6.9, -11.25], [x, 7.4, -11.25], .13, TR) for i, x in enumerate((-2.2, 2.2))]]
     trim = [bent("wale", [(k*x, y, z) for x, y, z in ((1.9, 4.6, -10.6), (3.55, 3.9, -6), (3.78, 3.45, 0), (3.2, 3.85, 6), (.3, 4.75, 11.3))], .16, TR, f=1.2) for k in (1, -1)]
-    bow = [rod("bowsprit", [0, 4.0, 9.6], [0, 7.0, 16.0], .22, DKW), spl("stem", [[0, .6, 8.6, .25], [0, 2.4, 11.2, .25], [0, 4.9, 12.0, .28]], H1), bx("rudder", -.16, .16, 1.1, 3.4, -11.3, -10.2, H1),
+    bow = [rod("bowsprit", [0, 4.0, 9.6], [0, 7.0, 16.0], .22, DKW), spl("stem", [[0, 1.6, 8.8, .25], [0, 2.9, 11.0, .25], [0, 4.9, 12.0, .28]], H1), bx("rudder", -.16, .16, 1.1, 3.4, -11.3, -10.2, H1),
            ball("figure", [0, 4.6, 12.0], [.7, 1.1, .9], TR)]
     masts, sails = [], []
     for name, z, top, sl in (("main", -.8, 21.0, ((8.6, 4.6, 8.6), (6.8, 3.8, 13.9), (4.6, 2.4, 17.9))), ("fore", 6.2, 17.8, ((7.4, 4.0, 8.0), (5.6, 3.4, 12.7), (3.8, 2.0, 16.0))), ("mizzen", -7.6, 16.0, ((5.6, 3.6, 10.0), (4.0, 2.6, 13.8)))):
@@ -584,13 +584,13 @@ def allen_key():
     C = "#c5c9ce"; r = .0052; y = .0045
     def hexbar(n, a, b):
         l = math.dist(a, b); yaw = math.degrees(math.atan2(b[0]-a[0], b[2]-a[2]))
-        return grp(n, [S("polygon", "h", [0, 0, 0], [2*r, l, 2*r], C, points=6, rotate=[90, 0, 0])], at=P((a[0]+b[0])/2, y, (a[2]+b[2])/2), rotate=[0, round(yaw, 2), 0])
+        return grp(n, [S("polygon", "h", [0, 0, 0], [2*r, l+(.0006 if n.startswith("bend") else 0), 2*r], C, points=6, rotate=[90, 0, 0])], at=P((a[0]+b[0])/2, y, (a[2]+b[2])/2), rotate=[0, round(yaw, 2), 0])
     pts = [(-.062, y, .050), (.022, y, -.034)]
     d, e = (.707, -.707), (.707, .707); R = .012
     p0 = pts[1]; c = (p0[0]+e[0]*R, p0[2]+e[1]*R)
     arc = [(c[0]+R*math.sin(math.radians(a)), y, c[1]+R*math.cos(math.radians(a))) for a in (225, 202.5, 180, 157.5, 135)]
     end = arc[-1]; tip = (end[0]+.707*.030, y, end[2]+.707*.030)
-    shapes = [hexbar("long", pts[0], arc[0]), *[hexbar(f"bend{i}", a, b) for i, (a, b) in enumerate(zip(arc, arc[1:]))], *[ball(f"joint{i}", p, r*1.86, C) for i, p in enumerate(arc)], hexbar("short", end, tip)]
+    shapes = [hexbar("long", pts[0], arc[0]), *[hexbar(f"bend{i}", a, b) for i, (a, b) in enumerate(zip(arc, arc[1:]))], *[ball(f"joint{i}", p, r*1.66, C) for i, p in enumerate(arc)], hexbar("short", end, tip)]
     return "Hex key 14 cm: six-sided steel bar bent to a short end, lying flat", [layer("Steel", "steel", shapes, rough=.3)], {"mount": "surface"}
 
 

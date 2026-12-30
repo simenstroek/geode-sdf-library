@@ -7,6 +7,7 @@ from gr_03b import slab, tri
 from gr_06a import done, orchard
 import grow_kit
 from people import V, unit
+import numpy as np
 grow_kit.OUT.clear()
 
 DARK = "#3d3833"
@@ -50,12 +51,12 @@ def colosseum():
     # 188 x 156 m, outer wall 48 m: three storeys of arches and an attic; half the outer ring has fallen
     C, C2, CR, IN, SEAT, SEAT2 = "#cdb08a", "#bfa07a", "#dcc7a4", "#8a7258", "#b59a78", "#a68b6b"
     outer, inner, seats, arena = [], [], [], []
-    bays = ellipse(94, 78, 60)
+    bays = ellipse(94, 78, 44)
     kept = [i for i, q in enumerate(bays) if 130 <= q[4] % 360 <= 325]
     for i in kept:
         x, z, ry, L, _ = bays[i]; h = L/2+.35
         kids = [bx("wall", -h, h, 0, 47.2, -3, 0, C if i % 2 else "#c9ab85")]
-        for y in (0, 11.2, 22.8): kids += arch_holes(y+(0 if y == 0 else 1.4), 5.4, 8.2 if y == 0 else 8.0, IN)
+        for y in (0, 11.2, 22.8): kids += arch_holes(y+(0 if y == 0 else 1.4), 7.0, 8.2 if y == 0 else 8.0, IN)
         kids += [bx("cornice", -h, h, y, y+1.3, -3.2, .8, CR) for y in (10.0, 21.4, 33.0)]
         kids += [bx("top", -h, h, 46.6, 48, -3.4, .9, CR), bx("window", -1.1, 1.1, 37.5, 41, -1.2, 1, DARK, mode="sub")]
         kids += [bx("half_column", -L/2-.8, -L/2+.8, 0, 46.8, -.5, .7, CR)]
@@ -63,19 +64,19 @@ def colosseum():
     for end, sgn in ((kept[0], -1), (kept[-1], 1)):   # the brick buttresses where the ring breaks off
         x, z, ry, L, _ = bays[end]
         outer.append(turn("buttress", [poly("wedge", [(sgn*L/2, 0), (sgn*(L/2+11), 0), (sgn*(L/2+2), 44), (sgn*L/2, 47)][::sgn], -3, .2, "#b88f6c")], x, 0, z, ry))
-    for i, (x, z, ry, L, t) in enumerate(ellipse(84, 68, 60)):
+    for i, (x, z, ry, L, t) in enumerate(ellipse(84, 68, 44)):
         h = L/2+.35; top = 33 if 120 <= t % 360 <= 335 else 30.5
         kids = [bx("wall", -h, h, 0, top, -2.6, 0, C2 if i % 2 else "#b89872")]
-        for y in (0, 11.2, 21.6): kids += arch_holes(y+(0 if y == 0 else 1.2), 4.6, 8.0 if y == 0 else 7.2, IN)
+        for y in (0, 11.2, 21.6): kids += arch_holes(y+(0 if y == 0 else 1.2), 6.0, 8.0 if y == 0 else 7.2, IN)
         kids += [bx("cornice", -h, h, y, y+1.1, -2.8, .5, CR) for y in (10.0, 20.4)]
         inner.append(turn(f"ring{i}", kids, x, 0, z, ry))
         if i % 2 == 0: inner.append(turn("spoke", [bx("spoke_wall", -1, 1, 0, 9.5, -.5, 10.5, C2)], x, 0, z, ry))
-    n = 5
+    n = 3
     for k in range(n):
         f = k/(n-1); a, b = 77-f*27, 61-f*27; hh = 26-f*20.5
-        for i, (x, z, ry, L, t) in enumerate(ellipse(a, b, 40)):
-            seats.append(turn(f"seat{k}_{i}", [bx("step", -L/2-.5, L/2+.5, 0, hh, -4.2, 4.2, SEAT if k % 2 else SEAT2)], x, 0, z, ry))
-    for i, (x, z, ry, L, t) in enumerate(ellipse(60, 44, 32)):   # radial walls of the fallen seating
+        for i, (x, z, ry, L, t) in enumerate(ellipse(a, b, 28)):
+            seats.append(turn(f"seat{k}_{i}", [bx("step", -L/2-.5, L/2+.5, 0, hh, -7.4, 7.4, SEAT if k % 2 else SEAT2)], x, 0, z, ry))
+    for i, (x, z, ry, L, t) in enumerate(ellipse(60, 44, 24)):   # radial walls of the fallen seating
         if i % 2: seats.append(turn("radial", [bx("radial_wall", -1, 1, 0, 14.5, -13, 16, "#bda27e")], x, 0, z, ry))
     for k in range(-6, 7):
         z = k*4.3; w = 46*math.sqrt(max(0, 1-(z/30)**2))
@@ -83,14 +84,14 @@ def colosseum():
         if abs(k) < 5 and k % 2 == 0: arena += [bx("cellar_wall", -w*.85, w*.25, 1, 4.6, z-1, z+1, "#9d8466")]
     arena.append(bx("boards", 14, 40, 1, 2.2, -14, 14, "#a98a62"))
     return "Colosseum 188 x 156 m: elliptical ring of arcades, half the outer wall (48 m) still standing with its buttressed ends, stepped seating, arena with cellar walls", [
-        layer("Stone", "stone", outer), layer("Stone_inner", "stone", inner), layer("Stone_seats", "stone", stacked(seats, 45)), layer("Sand", "sand", arena)], {"setting": ["city"], "is": "colosseum"}
+        layer("Stone", "stone", stacked(outer, 50)), layer("Stone_inner", "stone", stacked(inner, 50)), layer("Stone_seats", "stone", stacked(seats, 45)), layer("Sand", "sand", arena)], {"setting": ["town"], "is": "colosseum"}
 
 
 # ------------------------------------------------------------------------------------------------ Stonehenge
 @piece("stonehenge")
 def stonehenge():
     # sarsen ring 33 m across, stones 4.1 m with lintels; five trilithons 6 to 7.3 m in a horseshoe open to the front
-    r = random.Random(4); G = ("#918e86", "#85827a", "#9c988e", "#7e7b74")
+    r = random.Random(4); G = ("#b0ada4", "#a3a097", "#bbb7ac", "#999690")
     def stone(n, x, z, ry, w, h, d, c, lean=0, y=-.1):
         kids = [bx("block", -w/2, w/2, 0, h, -d/2, d/2, c, round=.35)]
         for s in (-1, 1):
@@ -117,7 +118,7 @@ def stonehenge():
     for i, (x, z, ry, lx) in enumerate(((2.5, 3.0, 20, 4.2), (-3.5, 10.5, 70, 2.6), (6.5, 20, -35, 3.6), (-13, 17, 10, 2.4))):
         stones.append(turn(f"fallen{i}", [bx("slab", -lx/2, lx/2, 0, .8, -.9, .9, G[i], round=.3)], x, 0, z, ry))
     grass = [lathe("turf", [0, 0, 0], [[19.5, 0], [19.3, .2], [18.8, .32]], "#748a48"), lathe("altar_earth", [0, .3, 0], [[6, 0], [5.6, .05]], "#8a8456")]
-    return "Stonehenge: ring of sarsens with lintels (some fallen), bluestones, five trilithons in a horseshoe, turf", [layer("Stone", "stone", stones), layer("Grass", "grass", grass)], {"setting": ["ancient"]}
+    return "Stonehenge: ring of sarsens with lintels (some fallen), bluestones, five trilithons in a horseshoe, turf", [layer("Stone", "stone", stones), layer("Grass", "grass", grass)], {"setting": ["ruins"]}
 
 
 # ------------------------------------------------------------------------------------------------ pyramid
@@ -144,7 +145,7 @@ def pyramid_():
     for k in range(4): door_.append(bx("stair", -9, 9, 0, y-k*y/4, z+k*4-1, z+(k+1)*4, C[k % 3], round=.4))
     rubble = []
     for i in range(34):
-        x = r.gauss(-82, 14); z_ = A+r.uniform(-2, 9)-(3 if i % 3 else 0); s = r.uniform(3, 6.5)
+        x = max(-108, min(-55, r.gauss(-82, 14))); z_ = A+r.uniform(-1.5, 2); s = r.uniform(3, 6.5)
         rubble.append(box(f"block{i}", P(x, s*.4, z_), [s*1.3, s*.85, s], C[i % 3], rotate=[r.uniform(-12, 12), r.uniform(0, 90), r.uniform(-12, 12)], round=.5))
     return "Egyptian pyramid 230 m: stepped limestone courses, smooth casing at the top, entrance with gable stones and stair, fallen blocks", [
         layer("Sandstone", "stone", stone+door_+rubble, hollow=True), layer("Limestone", "stone", cap)], {"setting": ["desert"], "is": "pyramid"}
@@ -188,7 +189,7 @@ def empire_state_building():
     mast += [lathe("dome", [0, 373, 0], [[9, 0], [8.8, 4], [7, 9], [4.4, 13], [3.2, 18]], M), cyl("ring", [0, 374, 0], 9.8, 3, CR),
              lathe("antenna", [0, 390, 0], [[3.2, 0], [2.6, 18], [2.4, 19], [2.3, 36], [1.8, 37], [1.6, 53]], "#868d94"), cyl("collar", [0, 408, 0], 3.8, 2.5, M), cyl("collar2", [0, 426, 0], 3.0, 2.5, M)]
     return "Empire State Building 443 m: five-storey base, stepped setbacks, limestone shaft with window strips and recessed centre, mooring mast and antenna", [
-        layer("Stone", "stone", stone, hollow=True), layer("Aluminium", "aluminium", mast, hollow=True)], {"setting": ["city"], "is": "empire_state_building"}
+        layer("Stone", "stone", stone, hollow=True), layer("Aluminium", "aluminium", mast, hollow=True)], {"setting": ["town"], "is": "empire_state_building"}
 
 
 # ------------------------------------------------------------------------------------------------ miniatures
@@ -396,7 +397,7 @@ LAND = {
           (36,138,2.6),(34,133,1.8),(40,141,2),(43,143,2.2),(23.5,121,1.3),(8,81,1.5),(16,121,2),(8,125,2),(1,114,4.5),(0,102,2.4),(-3,104,2.2),(-7,110,1.8),(-7.5,113,1.4),(-2,121,2),(-5,141,3.5),(-4,136,2.6),(-7,146,2.6)],
  "australia": [(-22,118,6),(-28,119,6),(-19,130,6),(-25,133,9),(-31,135,4),(-22,143,8),(-29,146,8),(-36,146,3.5),(-14,133,3),(-14,143,2.4),(-42,147,1.6),(-38,176,1.8),(-42,173,1.8),(-44,170,1.6)],
 }
-DESERT = [(23,0,8),(24,14,8),(23,27,7),(19,-8,6),(24,47,6),(19,50,4),(32,58,5),(42,62,6),(42,88,6),(42,103,6.5),(-24,128,8),(-27,138,5),(-23,121,4),(-22,22,4.5),(34,-112,4),(26,-104,3),(-23,-69,2.6),(-43,-69,2.5),(31,71,3)]
+DESERT = [(23,-1,7.5),(23,7,7),(22,15,8),(23,23,7.5),(22,29,6),(24,47,6),(19,50,4),(32,58,5),(42,62,6),(42,88,6),(42,103,6.5),(-24,128,8),(-27,138,5),(-23,121,4),(-22,22,4.5),(34,-112,4),(26,-104,3),(-23,-69,2.6),(-43,-69,2.5),(31,71,3)]
 ICE = [(76,-40,9),(70,-38,8),(65,-44,4.5),(81,-45,6),(81,-30,5),(61,-45,2.2),(79,16,2.4),(80,60,2.4),(75,58,2),(76,100,3),(-90,0,20),(-76,0,8),(-74,45,9),(-72,90,10),(-74,135,10),(-76,-170,9),(-74,-110,10),(-70,-64,4),(-66,-62,2.6)]
 
 
@@ -408,13 +409,13 @@ def earth_globe_planet():
         kids = []
         for i, (la, lo, rad_) in enumerate(spots):
             d = lo-LON0; p = (R*cs(la)*sn(d), R+R*sn(la), R*cs(la)*cs(d))
-            kids.append(ball(f"p{i}", P(*p), round(2*R*math.radians(rad_)*1.06, 4), c, blend=.008))
+            kids.append(ball(f"p{i}", P(*p), round(2*R*math.radians(rad_)*1.06, 4), c, blend=.022))
         return grp(n, kids+[ball("skin", [0, R, 0], 2*(R+lift), c, mode="intersect", blend=.003)])
     sea = [ball("sea", [0, R, 0], 2*R, "#2e6da3")]
     land = [patches(k, v, "#6f9448" if k != "europe" else "#789a4c", .007) for k, v in LAND.items()]
     return "Globe of the Earth 1 m across: raised green continents, tan deserts, white Greenland and Antarctica", [
         layer("Plastic_sea", "plastic", sea, finish="painted"), layer("Plastic_land", "plastic", land, finish="painted"),
-        layer("Plastic_desert", "plastic", [patches("desert", DESERT, "#d3b376", .0095)], finish="painted"), layer("Plastic_ice", "plastic", [patches("ice", ICE, "#eef2f4", .0115)], finish="painted")], {"mount": "ground", "is": "earth_globe_planet"}
+        layer("Plastic_desert", "plastic", [patches("desert", DESERT, "#c4ae72", .0085)], finish="painted"), layer("Plastic_ice", "plastic", [patches("ice", ICE, "#eef2f4", .0115)], finish="painted")], {"mount": "ground", "is": "earth_globe_planet"}
 
 
 # ------------------------------------------------------------------------------------------------ railway tunnel
@@ -458,7 +459,7 @@ def railway_tunnel():
     ties = [bx("tie", -1.3, 1.3, .2, .36, z-.14, z+.14, "#6b4a33", round=.02) for z in (-5.6+i*.62 for i in range(19))]
     rails = [bx("rail", s*.75-.07, s*.75+.07, .34, .52, -5.9, 5.9, "#7b7672") for s in (-1, 1)]
     return "Railway tunnel: brick portals with stone voussoir arch, pilasters, coping and stepped wing walls at both ends, bushy hill top, track through", [
-        layer("Brick", "brick", brick+hill, hollow=True), layer("Stone", "stone", stone), layer("Brick_lining", "brick", lining), layer("Soil", "soil", bed), layer("Oak", "oak", ties), layer("Iron", "iron", rails), layer("Grass", "grass", grass)], {"is": "railway_tunnel", "setting": ["countryside"]}
+        layer("Brick", "brick", brick+hill, hollow=True), layer("Stone", "stone", stone), layer("Brick_lining", "brick", lining), layer("Soil", "soil", bed), layer("Oak", "oak", ties), layer("Iron", "iron", rails), layer("Grass", "grass", grass)], {"is": "railway_tunnel", "setting": ["village"]}
 
 
 # ------------------------------------------------------------------------------------------------ poles
@@ -482,7 +483,7 @@ def telephone_pole():
     iron += [rod("peg", [0, y, 0], [s*.34, y, 0], .03, IR) for y, s in ((2.8, 1), (3.3, -1), (3.8, 1), (4.3, -1), (4.8, 1), (5.3, -1))]
     iron += [cyl("band", [0, y, 0], r_, .07, IR) for y, r_ in ((6.5, .165), (7.0, .162))]
     return "Telephone pole 10 m: two crossarms with glass insulators and braces, transformer can, climbing pegs", [
-        layer("Wood", "log", wood), layer("Steel", "steel", iron+can), layer("Clear_glass", "ceramic", ins)], {"setting": ["city", "countryside"], "is": "telephone_pole"}
+        layer("Wood", "log", wood), layer("Steel", "steel", iron+can), layer("Clear_glass", "ceramic", ins)], {"setting": ["road", "village"], "is": "telephone_pole"}
 
 
 @piece("radio_mast")
@@ -503,7 +504,7 @@ def radio_mast():
     conc = [bx("foot", sx*W(0)-.5, sx*W(0)+.5, 0, .4, sz*W(0)-.5, sz*W(0)+.5, CO, round=.08) for sx in (-1, 1) for sz in (-1, 1)]
     for sx in (-1, 1):
         for sz in (-1, 1):
-            a = (sx*8.6, .3, sz*8.6); st.append(rod("guy", list(a), [sx*.72, 15.2 if sz > 0 else 16.8, sz*.72], .075, "#8b9298"))
+            a = (sx*8.6, .3, sz*8.6); st.append(rod("guy", list(a), [sx*.72, 15.2 if sz > 0 else 16.8, sz*.72], .14, "#8b9298"))
             conc.append(bx("anchor", a[0]-.45, a[0]+.45, 0, .4, a[2]-.45, a[2]+.45, CO, round=.08))
     for y, h, rr_ in ((19.4, 2.4, 1.55), (15.9, 1.7, 1.6)):
         for k, ang in enumerate((0, 120, 240)):
@@ -513,7 +514,7 @@ def radio_mast():
     st[-1] = grp("dish", [lathe("bowl", [0, 0, 0], [[.2, 0], [.55, .16], [.62, .28]], PN)], at=[0, 12.3, 1.05], rotate=[90, 0, 0])
     st.append(rod("dish_arm", [0, 12.3, 1.1], [0, 12.3, .4], .11, ST))
     return "Radio mast 25 m: tapered lattice on concrete footings, two rings of panel antennas, whips, dish, guy wires to anchors", [
-        layer("Steel", "steel", st, finish="painted"), layer("Plastic", "plastic", ant), layer("Concrete", "concrete", conc)], {"setting": ["city", "countryside"], "is": "radio_mast"}
+        layer("Steel", "steel", st, finish="painted"), layer("Plastic", "plastic", ant), layer("Concrete", "concrete", conc)], {"setting": ["road", "village"], "is": "radio_mast"}
 
 
 # ------------------------------------------------------------------------------------------------ junkyard
@@ -551,7 +552,7 @@ def junkyard():
         fence += [bx("side_rib", -5.82, -5.73, .1, h-.03, z+d-.045, z+d+.045, "#777e82") for d in (-.22, .22)]
     posts = [rod("post", [-5.82, .1, -4.86], [-5.82, 2.7, -4.86], .11, "#6b5a4a"), rod("post", [6.0-.12, .1, -4.86], [5.88, 2.6, -4.86], .11, "#6b5a4a"), rod("post", [-5.82, .1, 3.7], [-5.82, 2.3, 3.7], .11, "#6b5a4a")]
     cars = [wreck("red", "#b4503e", 2.9, .1, 2.6, -24), wreck("teal", "#5d8a8c", -3.6, .1, 2.2, 66, open_=True), wreck("white", "#c3bcab", -.9, .02, -1.9, 8, wheels=False),
-            wreck("blue", "#53718f", -.7, 1.45, -2.0, -14, wheels=False, lean=9), wreck("rust", "#96603f", 3.5, -.12, -2.8, 160, wheels=False)]
+            wreck("blue", "#53718f", -.7, 1.15, -2.0, -14, wheels=False, lean=9), wreck("rust", "#96603f", 3.5, -.12, -2.8, 160, wheels=False)]
     tyres = []
     for x, z, n in ((-4.7, -3.5, 4), (5.0, -.2, 3), (4.3, -.9, 1), (.3, 1.0, 1)):
         for i in range(n): tyres.append(torus("tyre", [x+r.uniform(-.08, .08), .23+i*.23, z+r.uniform(-.08, .08)], .28, .13, "#2c2e30"))
@@ -570,7 +571,7 @@ def junkyard():
     scrap += [torus("wheel_rim", [2.2, .18, -.7], .24, .07, "#9aa0a3"), box("door_panel", [-5.55, .65, -1.2], [.12, 1.2, 1.1], "#5d8a8c", rotate=[0, 0, 12], round=.3)]
     return "Scrapyard corner 12 x 10 m: corrugated fence, car wrecks (two stacked), tyre stacks, oil drums, a dumped fridge and scrap", [
         layer("Soil", "soil", ground), layer("Steel_fence", "iron", fence+posts, hollow=True), layer("Steel_cars", "steel", cars, hollow=True, finish="painted", condition=None), layer("Rubber", "rubber", tyres),
-        layer("Steel", "steel", drums+fridge, hollow=True), layer("Iron", "iron", stacked(scrap, 2.5))], {"is": "junkyard", "setting": ["city"]}
+        layer("Steel", "steel", drums+fridge, hollow=True), layer("Iron", "iron", stacked(scrap, 2.5))], {"is": "junkyard", "setting": ["town"]}
 
 
 # ------------------------------------------------------------------------------------------------ roof
@@ -592,18 +593,18 @@ def roof():
         for f in (.35, .7): wood.append(bx("purlin", s*hw*(1-f)-.09, s*hw*(1-f)+.09, eave+(top-eave)*f-.2, eave+(top-eave)*f-.02, -L+.02, L-.02, T2))
     ex = hw+.3; ey = eave-.3*k
     tiles += [slab("deck", (-ex, ey), (0, top), .1, -L, L, "#8c3d2c"), slab("deck", (0, top), (ex, ey), .1, -L, L, "#8c3d2c")]
-    run_, n = math.hypot(ex, top-ey), 9; ux, uy = ex/run_, (top-ey)/run_
+    run_, n = math.hypot(ex, top-ey), 5; ux, uy = ex/run_, (top-ey)/run_
     for s in (-1, 1):
         nx, ny = s*uy, ux
         for i in range(n):   # courses: each a plank of tiles whose lower edge stands proud
             d = (i+.5)*run_/n
             cx, cy = s*(ex-ux*d), ey+uy*d
-            tiles.append(box("course", P(cx+nx*.17, cy+ny*.17, 0), [run_/n+.06, .08, 2*L], TL if i % 2 else TL2, rotate=[0, 0, round(-s*(deg-4), 3)]))
-        for j in range(22):
-            z = -L+.2+j*(2*L-.4)/21
+            tiles.append(box("course", P(cx+nx*.17, cy+ny*.17, 0), [run_/n+.08, .08, 2*L], TL if i % 2 else TL2, rotate=[0, 0, round(-s*(deg-4), 3)]))
+        for j in range(18):
+            z = -L+.2+j*(2*L-.4)/17
             for i in range(n):
                 d0, d1 = i*run_/n, (i+1)*run_/n+.04
-                tiles.append(rod("tile", [s*(ex-ux*d0)+nx*.27, ey+uy*d0+ny*.27, z], [s*(ex-ux*d1)+nx*.2, ey+uy*d1+ny*.2, z], .11, TL if (i+j) % 5 else "#c2644a"))
+                tiles.append(rod("tile", [s*(ex-ux*d0)+nx*.27, ey+uy*d0+ny*.27, z], [s*(ex-ux*d1)+nx*.2, ey+uy*d1+ny*.2, z], .13, TL if (i+j) % 5 else "#c2644a"))
     for i in range(20):
         z = -L+i*2*L/20
         tiles.append(rod("ridge", [0, top+.32, z+.02], [0, top+.29, z+2*L/20+.02], .17, "#b05038"))

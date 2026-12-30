@@ -51,7 +51,7 @@ def lemon_tree():
     def fr(l, i, o):
         out = []
         for k, j in enumerate((-2, -7) if i % 3 == 0 else (-3,)):
-            q = l[j]; out.append(ball(f"lemon{i}_{k}", P(*(q[:3]-UP*(q[3]+.045)+o*.02)), [.09, .125, .09], ("#f2cc22", "#f7da3c")[(i+k) % 2]))
+            q = l[j]; out.append(ball(f"lemon{i}_{k}", P(*(q[:3]-UP*(q[3]+.058)+o*.02)), [.112, .155, .112], ("#f2cc22", "#f7da3c")[(i+k) % 2]))
         return out
     t, f = orchard(21, "oaktwig", "meadow", .62, fr)
     return done(t, "Lemon tree 3.2 m: short flared trunk, limbs forking low, lemons hanging under the twigs; leaves oaktwig", f)
@@ -62,7 +62,7 @@ def cherry_tree():
     def fr(l, i, o):
         if i % 2: return []
         q = l[-3]; c = q[:3]-UP*(q[3]+.03)
-        return [ball(f"cherry{i}_{k}", P(*(c+V(*d))), .072, ("#b3172f", "#c9243a", "#9c1029")[k]) for k, d in enumerate(((-.03, 0, 0), (.034, -.02, .01), (0, -.035, -.028)))]
+        return [ball(f"cherry{i}_{k}", P(*(c+V(*d))), .085, ("#b3172f", "#c9243a", "#9c1029")[k]) for k, d in enumerate(((-.035, 0, 0), (.04, -.024, .012), (0, -.042, -.033)))]
     t, f = orchard(34, "blossom", "meadow", .55, fr)
     return done(t, "Cherry tree 3.3 m in blossom with clusters of cherries; leaves blossom (pink, meadow)", f)
 
@@ -72,9 +72,9 @@ def peach_tree():
     def fr(l, i, o):
         out = []
         for k, j in enumerate((-2, -7) if i % 4 == 0 else (-3,)):
-            q = l[j]; c = q[:3]-UP*(q[3]+.038)+o*.03
-            out.append(grp(f"peach{i}_{k}", [ball("body", [0, 0, 0], [.115, .108, .11], ("#f08a5c", "#ee7a56", "#f6a066")[i % 3]),
-                                             box("crease", [0, 0, .062], [.008, .1, .022], "#d9603f", mode="sub", blend=.012)], at=P(*c), rotate=[0, round(math.degrees(math.atan2(o[0], o[2]))), 0]))
+            q = l[j]; c = q[:3]-UP*(q[3]+.05)+o*.03
+            out.append(grp(f"peach{i}_{k}", [ball("body", [0, 0, 0], [.148, .14, .142], ("#f08a5c", "#ee7a56", "#f6a066")[i % 3]),
+                                             box("crease", [0, 0, .08], [.01, .13, .028], "#d9603f", mode="sub", blend=.012)], at=P(*c), rotate=[0, round(math.degrees(math.atan2(o[0], o[2]))), 0]))
         return out
     t, f = orchard(55, "oaktwig", "meadow", .64, fr)
     return done(t, "Peach tree 3.2 m: peaches hanging under the twigs; leaves oaktwig", f)
@@ -242,7 +242,7 @@ def bole(t, trunk, buttresses, reach):
 @piece("hollow_tree")
 def hollow_tree():
     # 5 m: dead old tree, great twisted trunk with a hole facing front
-    t = Tree(41, "#8a6e52", "#7a604a", "#33261d")
+    t = Tree(41, "#a88a6a", "#93775a", "#4a382a")
     bole(t, [(0, -.1, 0, .9), (0, .3, 0, .66), (.04, 1.1, 0, .55), (-.02, 1.9, 0, .48), (0, 2.5, 0, .42)], 7, .45)
     for k in range(6):  # cords twisting up the trunk
         a0 = math.tau*k/6+.55; p = []
@@ -442,20 +442,20 @@ def prickly_pear():
 def barrel_cactus():
     # golden barrel 55 cm high: 18 ribs, spine clusters on their crests
     G, S_ = "#5d8c3e", "#efdc9a"
-    body = [ball("core", [0, .23, 0], [.465, .54, .465], "#4a7432")]
-    body += [ball(f"rib{i}", [0, .235, 0], [.56, .575, .115], G, rotate=[0, 30*i, 0], blend=.012) for i in range(6)]
+    body = [ball("core", [0, .23, 0], [.475, .545, .475], "#4a7432")]
+    body += [ball(f"rib{i}", [0, .235, 0], [.56, .575, .16], G, rotate=[0, 30*i, 0], blend=.008) for i in range(6)]
     body.append(bx("under", -.5, .5, -.4, 0, -.5, .5, G, mode="sub"))
     spines = []
     for i in range(12):
         d0 = flat(math.pi/2+math.radians(30*i)); one = []; side = np.cross(UP, d0)
-        for k, t_ in enumerate((-36, -10, 16, 42, 66)):
+        for k, t_ in enumerate((-30, 2, 34, 64)):
             t_ = t_+4*(i % 2); o = d0*cs(t_)*.277+UP*(.235+sn(t_)*.285); nz = unit(d0*cs(t_)/.28+UP*sn(t_)/.29); up_ = np.cross(nz, side)
             if up_[1] < 0: up_ = -up_
-            for j, (sx, sy) in enumerate(((1, .45), (-1, .45), (.15, -1))):
+            for j, (sx, sy) in enumerate(((1, .25), (-1, -.25))):
                 d = unit(nz*.75+side*sx*.7+up_*sy*.6)
-                one.append(rod(f"s{i}_{k}_{j}", P(*(o-nz*.012)), P(*(o-nz*.012+d*.062)), .0042, S_))
+                one.append(rod(f"s{i}_{k}_{j}", P(*(o-nz*.012)), P(*(o-nz*.012+d*.075)), .0055, S_))
         spines.append(grp(f"rib_spines{i}", one))
-    crown = [ball("wool", [0, .502, 0], [.13, .055, .13], "#e2d3a0")]+[rod(f"c{i}", [0, .49, 0], P(*(flat(GA*i)*(.03+.004*i)+UP*(.575-.002*i))), .0038, S_) for i in range(16)]
+    crown = [ball("wool", [0, .515, 0], [.16, .06, .16], "#e2d3a0")]+[rod(f"c{i}", [0, .49, 0], P(*(flat(GA*i)*(.03+.004*i)+UP*(.575-.002*i))), .0038, S_) for i in range(10)]
     return "Golden barrel cactus 55 cm: dome of twelve ribs, clusters of pale spines, woolly crown", [layer("Herb", "herb", body, rough=.6), layer("Horn", "horn", spines+crown)], {"setting": ["desert"]}
 
 
@@ -521,7 +521,7 @@ def bird_nest_eggs():
     q = random.Random(2); sticks = [bowl]
     R_ = lambda y: float(np.interp(y, [0, .012, .038, .062, .085], [.055, .078, .1, .103, .09]))
     for i in range(52):
-        y = .014+.064*((i*.618) % 1); a0 = GA*i; span = q.uniform(1.1, 1.9); dy = q.uniform(.018, .042)*(1 if i % 2 else -1); pts = []
+        y = .006+.072*((i*.618) % 1); a0 = GA*i; span = q.uniform(1.1, 1.9); dy = q.uniform(.018, .042)*(1 if i % 2 else -1); pts = []
         for k in (0, .5, 1):
             a = a0+span*k; h = min(max(y+dy*(k-.5), .006), .084); r = R_(h)+(.012 if k != .5 else -.002)+q.uniform(-.004, .004)
             pts.append((math.sin(a)*r, h, math.cos(a)*r, .0028))
