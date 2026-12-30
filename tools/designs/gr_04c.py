@@ -64,13 +64,15 @@ def axe_blade(n, centre, R, outline, hollows, t, c, r0=.04, side=1):
 def battle_axe():
     # 78 cm: bearded main bit to +x, a smaller bit behind, iron eye and langets
     H = .66
-    wood = [haft("haft", [(0, -.022, .026, .017), (.035, -.020, .024, .016), (.09, -.006, .018, .0135), (.28, .006, .0175, .0135), (.50, .000, .0185, .014), (.62, 0, .021, .0155), (.76, 0, .021, .0155)])]
+    wood = [haft("haft", [(0, -.022, .026, .017), (.035, -.020, .024, .016), (.09, -.006, .018, .0135), (.18, .002, .0176, .0135), (.28, .006, .0175, .0135), (.36, .004, .0178, .0137), (.50, .000, .0185, .014), (.62, 0, .021, .0155), (.76, 0, .021, .0155)])]
     wood[0] = grp("haftg", [wood[0], cyl("hole", [-.020, .030, 0], .007, .08, DK, axis="z", mode="sub")])
-    grip = [torus(f"wr{i}", [-.014+.0017*i, .075+.019*i, 0], .0158, .0046, LE2) for i in range(10)]
-    main = axe_blade("bit", (0, H), .220, [(.020, H-.055), (.10, H-.21), (.25, H-.17), (.25, H+.17), (.10, H+.19), (.020, H+.052)],
-                     [(.070, H+.155, .100), (.065, H-.175, .120)], .030, ST2)
-    back = axe_blade("back", (0, H), .105, [(-.13, H-.12), (-.020, H-.042), (-.020, H+.042), (-.13, H+.12)],
-                     [(-.058, H-.098, .052), (-.058, H+.098, .052)], .026, ST2, r0=.03)
+    hx_at = lambda y: float(np.interp(y, [.09, .18, .28], [-.006, .002, .006]))
+    grip = [haft("sleeve", [(y, hx_at(y), .0192, .0148) for y in (.09, .18, .268)], LE),
+            *[torus(f"wr{i}", [hx_at(.096+.0128*i), .096+.0128*i, 0], .0162, .0046, LE2) for i in range(14)]]
+    main = axe_blade("bit", (0, H-.03), .220, [(.020, H-.055), (.10, H-.25), (.25, H-.21), (.25, H+.13), (.10, H+.15), (.020, H+.052)],
+                     [(.070, H+.150, .108), (.060, H-.195, .134)], .030, ST2)
+    back = axe_blade("back", (0, H+.01), .118, [(-.15, H-.09), (-.020, H-.034), (-.020, H+.040), (-.15, H+.12)],
+                     [(-.052, H-.096, .064), (-.050, H+.118, .072)], .024, ST2, r0=.03)
     eye = [bx("eye", -.032, .032, H-.058, H+.052, -.024, .024, ST, round=.18), bx("lip0", -.035, .035, H-.058, H-.042, -.027, .027, ST2, round=.2),
            bx("lip1", -.035, .035, H+.036, H+.052, -.027, .027, ST2, round=.2), rivet("boss", (0, H, .024), .022, ST2, mirror="z"),
            *langets("lang", H-.185, H-.050, .0150, count=2, w=.019),
@@ -141,7 +143,7 @@ def morning_star():
     return held("Morning star flail: wooden handle with leather grip, iron chain, spiked ball", [layer("Wood", "lumber", wood), layer("Leather", "leather", grip), layer("Steel", "steel", steel)])
 
 # ================================================================ pole arms
-def pole(top, r=.017): return [lathe("shaft", [0, 0, 0], [[r*.92, .02], [r*1.05, top*.5], [r, top]], WD)]
+def pole(top, r=.017): return [lathe("shaft", [0, 0, 0], [[r*.92, .05], [r*1.05, top*.5], [r, top]], WD)]
 def butt(r=.017): return [lathe("shoe", [0, 0, 0], [[.006, 0], [r*1.2, .05], [r*1.2, .09], [r*1.08, .095]], ST2), torus("shoe_r", [0, .09, 0], r*1.1, .005, DK)]
 def socket(y0, y1, r, rt): return [lathe("socket", [0, 0, 0], [[r*1.18, y0], [r*1.05, y0+.012], [rt, y1]], ST2), torus("so0", [0, y0+.006, 0], r*1.12, .007, ST), torus("so1", [0, y1-.02, 0], rt*1.12, .007, ST)]
 
@@ -270,10 +272,11 @@ def plate(n, st, wall, c, cuts=()):
         if all(abs(f-w) < .012 and abs(b-w) < .012 for y, w, f, b, x, z in st):
             a = np.array((x0, y0, z0)); d = np.array((x1, y1, z1))-a; H_ = float(np.linalg.norm(d))
             pr = [[(w+f+b)/3-t, H_*(y-y0)/(y1-y0)] for y, w, f, b, x, z in st]
-            pr = [[pr[0][0], -ext], *pr[1:-1], [pr[-1][0], H_+ext]] if ext else pr
+            pr = [[pr[0][0], -ext], *pr, [pr[-1][0], H_+ext]] if ext else pr
             return [lathe("l", P(*a), pr, c, rotate=aim(d))]
-        pr = [[w-t, y] for y, w, f, b, x, z in st]
-        if ext: pr[0][1] -= ext; pr[-1][1] += ext
+        deep = max(s[2] for s in st) > max(s[1] for s in st)   # deeper than wide: turn the depth, cut the width
+        pr = [[(f if deep else w)-t, y] for y, w, f, b, x, z in st]
+        if ext: pr = [[pr[0][0], pr[0][1]-ext], *pr, [pr[-1][0], pr[-1][1]+ext]]
         W = max(s[1] for s in st)-t; F = max(s[2] for s in st)-t; B = max(s[3] for s in st)-t
         return [lathe("l", [x0, 0, z0], pr, c), cyl("oval", [x0, (y0+y1)/2, z0+(F-B)/2], 1, y1-y0+.1, c, mode="intersect")|{"size": [2*W, y1-y0+.1, F+B]}]
     return grp(n, [grp("o", turned_(0, 0)), grp("i", turned_(wall, .02), mode="sub"), *cuts])
@@ -285,19 +288,19 @@ def helmet_shapes():
                 grp("cheek", [lathe("l", [0, 0, -.006], [[.092-t, .055], [.108-t, .12], [.112-t, .19]], c), cyl("oval", [0, .12, -.006], 1, .2, c, mode="intersect")|{"size": [.224-2*t, .2, .256-2*t]}])]
     body = grp("skull", [grp("o", sk(0, ST)), grp("i", sk(.009, DK), mode="sub"), bx("open", -.082, .082, .085, .195, .03, .2, DK, mode="sub")])
     comb = grp("comb", [ball("c", [0, .187, -.004], [.022, .282, .280], ST2), ball("in", [0, .185, -.004], [.3, .248, .248], ST2, mode="sub"), bx("keep", -.02, .02, .17, .4, -.2, .14, ST2, mode="intersect")])
-    gorget = [plate("g0", [(.000, .150, .150, .140, 0, 0), (.030, .112, .130, .118, 0, 0), (.058, .096, .112, .112, 0, 0)], .008, ST),
-              plate("g1", [(.040, .104, .122, .120, 0, 0), (.078, .097, .112, .114, 0, 0)], .008, ST2),
-              *[rivet(f"gr{i}", (.134*cs(a), .016, .138*sn(a)), .012, DK) for i, a in enumerate((35, 90, 145))]]
+    gorget = [plate("g0", [(.000, .142, .142, .142, 0, 0), (.030, .118, .118, .118, 0, 0), (.058, .109, .109, .109, 0, 0)], .008, ST),
+              plate("g1", [(.040, .114, .114, .114, 0, 0), (.078, .107, .107, .107, 0, 0)], .008, ST2),
+              *[rivet(f"gr{i}", (.130*cs(a), .016, .130*sn(a)), .012, DK) for i, a in enumerate((35, 90, 145))]]
     pivots = [cyl("rose", [.112, .170, .012], .022, .014, ST2, axis="x", mirror="x", round=.3), rivet("pin", (.120, .170, .012), .012, DK, mirror="x")]
     # visor: a pointed snout, its plan two arcs that meet in a ridge, its side a beak
     def snout(t, c):
-        prof = [(-.01, .072+t), (.135-t*.5, .070+t), (.192-t*1.3, .150), (.140-t, .216-t), (-.01, .228-t)]
+        prof = [(-.01, .072+t), (.108-t*.5, .072+t), (.180-t*1.3, .148), (.130-t, .220-t), (-.01, .232-t)]
         return [poly("side", prof, -.14, .14, c, rotate=[0, -90, 0]),
-                *[cyl(f"arc{k}", [k*.069, .15, 0], .188-t, .2, c, mode="intersect", round=0) for k in (-1, 1)]]
+                *[cyl(f"arc{k}", [k*.069, .15, 0], .188-t, .2, c, mode="intersect", round=0) for k in (-1, 1)], ball("round", [0, .150, 0], [.244-2*t, .240-2*t, .44], c, mode="intersect")]
     slots = [bx("sight", .008, .092, .168, .181, .03, .25, DK, mode="sub", mirror="x")]
     slots += [bx(f"breath{i}", .018+.020*i, .027+.020*i, .090, .143, .05, .25, DK, mode="sub", mirror="x") for i in range(4)]
     visor = grp("visor", [grp("o", snout(0, ST)), grp("i", snout(.008, DK), mode="sub"), bx("back", -.2, .2, 0, .3, -.1, .028, DK, mode="sub"), *slots])
-    edge = bent("brow", [(x, .204, min(.150, math.sqrt(.188**2-(abs(x)+.069)**2))) for x in (-.108, -.085, -.055, 0, .055, .085, .108)], .0055, ST2, f=.02)
+    edge = grp("brow", [grp("o", snout(-.004, ST2)), grp("i", snout(.008, DK), mode="sub"), bx("band", -.2, .2, .196, .210, .028, .3, ST2, mode="intersect")])
     return [body, comb, *gorget, *pivots], [visor, edge]
 
 @piece("knight_helmet")
@@ -314,16 +317,18 @@ def gauntlet():
     G = "#5d3a28"
     def lame(n, x0, x1, ry0, rz0, ry1, rz1, y0, y1, c, open_below=True, t=.0045):
         """Curved plate from x0 to x1: half sections (ry, rz) round a centre height y0..y1."""
-        def sec(cy, ry, rz): return [(-(cy)+ry*cs(a), rz*sn(a)) for a in range(0, 360, 20)]   # local x = -world y
-        k = [stack("o", [(x0, sec(y0, ry0, rz0)), (x1, sec(y1, ry1, rz1))], c),
-             stack("i", [(x0-.006, sec(y0, ry0-t, rz0-t)), (x0, sec(y0, ry0-t, rz0-t)), (x1, sec(y1, ry1-t, rz1-t)), (x1+.006, sec(y1, ry1-t, rz1-t))], c, mode="sub")]
-        return along_x(n, k)
+        a = np.array((x0, y0, 0)); d = np.array((x1-x0, y1-y0, 0)); L_ = float(np.linalg.norm(d)); rot = aim(d); mid = P(*(a+d/2))
+        def turned_(t, e):
+            pr = [[rz0-t, 0], [rz1-t, L_]]
+            if e: pr = [[rz0-t, -e], *pr, [rz1-t, L_+e]]
+            return [lathe("l", P(*a), pr, c, rotate=rot), S("cylinder", "oval", mid, [2*(max(ry0, ry1)-t), L_+2*e+.01, 2*(max(rz0, rz1)-t)], c, rotate=rot, mode="intersect")]
+        return grp(n, [grp("o", turned_(0, 0)), grp("i", turned_(t, .006), mode="sub")])
     steel = [lame("cuff", .030, .165, .037, .053, .066, .084, .058, .072, ST), lame("cuff_rim", .152, .170, .068, .087, .072, .091, .071, .074, ST2),
              lame("w0", .008, .046, .035, .054, .040, .058, .055, .058, ST2), lame("w1", -.014, .022, .033, .056, .037, .058, .052, .055, ST),
              lame("back", -.072, .000, .028, .060, .035, .056, .046, .053, ST), lame("knuckle", -.092, -.062, .029, .064, .031, .062, .043, .047, ST2)]
     steel += [rivet(f"gad{i}", (-.078, .071-.001*i, z), [.018, .012, .016], ST) for i, z in enumerate((-.043, -.015, .015, .043))]
-    steel += [rivet(f"rv{i}", (.150, .072+.069*cs(a), .089*sn(a)), .010, DK) for i, a in enumerate((-70, -35, 0, 35, 70))]
-    glove = [ball("palm", [-.030, .040, 0], [.11, .036, .10], G), rod("wrist", [-.02, .047, 0], [.07, .060, 0], .030, G, round_=1)]
+    steel += [rivet(f"rv{i}", (.161, .0725+r*cs(a), r*sn(a)), .011, DK) for i, a in enumerate((-70, -35, 0, 35, 70)) for r in [min(.089, 1/math.hypot(cs(a)/.072, sn(a)/.091))]]
+    glove = [ball("palm", [-.030, .040, 0], [.11, .036, .10], G), rod("wrist", [-.03, .045, 0], [.005, .050, 0], .026, G, round_=1)]
     for i, (z, L) in enumerate(((-.043, .80), (-.015, 1.0), (.015, 1.05), (.043, .92))):
         P_ = [(-.082, .046), (-.082-.040*L, .044), (-.082-.072*L, .030), (-.082-.092*L, .013)]
         for j in range(3):
@@ -363,21 +368,25 @@ def suit_of_armor():
     for i, (y, w) in enumerate(((.935, .190), (.985, .180), (1.035, .168))):
         st.append(plate(f"fauld{i}", [(y, w, .132-i*.005, .132-i*.005, 0, 0), (y+.068, w-.016, .118-i*.004, .118-i*.004, 0, 0)], T, ST if i % 2 == 0 else ST2))
     for s in (1, -1):
-        for i, (y, w) in enumerate(((.89, .080), (.835, .076), (.775, .070))):
-            st.append(plate(f"tas{s}{i}", [(y, w+.006, .110, .060, .100*s, .006), (y+.075, w, .102, .060, .098*s, .006)], T, ST if i % 2 == 0 else ST2,
-                            cuts=[bx("front", -.4, .4, y-.1, y+.2, -.4, .035, DK, mode="sub")]))
+        for i, (y, w, f) in enumerate(((.875, .088, .132), (.815, .092, .136), (.755, .094, .138))):
+            st.append(plate(f"tas{s}{i}", [(y, w+.006, f+.008, .060, .104*s, .006), (y+.082, w-.002, f-.008, .060, .100*s, .006)], T, ST if i % 2 == 0 else ST2,
+                            cuts=[bx("front", -.4, .4, y-.1, y+.2, -.4, .045, DK, mode="sub")]))
+            st.append(rivet(f"tr{s}{i}", (.104*s, y+.035, f+.004), .018, DK))
+        st.append(rod(f"shin{s}", [.111*s, .17, .048], [.110*s, .39, .062], .006, ST2, round_=1))
+        st.append(rod(f"thigh{s}", [.106*s, .66, .070], [.101*s, .90, .089], .006, ST2, round_=1))
     # breast and back
     def chest(t, c, ext):
-        pr = [[.152-t, 1.085-ext], [.150-t, 1.14], [.178-t, 1.27], [.192-t, 1.37], [.178-t, 1.45], [.092-t, 1.53+ext]]
-        side_ = [(-.108+t, 1.06-ext), (.112-t, 1.06-ext), (.150-t, 1.28), (.146-t, 1.37), (.078-t, 1.55+ext), (-.092+t, 1.55+ext), (-.124+t, 1.37)]
-        return [lathe("l", [0, 0, 0], pr, c), poly("side", side_, -.25, .25, c, rotate=[0, -90, 0], mode="intersect", soft=.02)]
+        pr = [[.158-t, 1.085], [.156-t, 1.14], [.190-t, 1.27], [.205-t, 1.37], [.190-t, 1.45], [.092-t, 1.53]]
+        if ext: pr = [[pr[0][0], 1.085-ext], *pr, [pr[-1][0], 1.53+ext]]
+        side_ = [(x, y-1.3) for x, y in ((-.108+t, 1.06), (.112-t, 1.06), (.150-t, 1.28), (.146-t, 1.37), (.078-t, 1.55), (.030-t, 1.61), (-.050+t, 1.61), (-.092+t, 1.55), (-.124+t, 1.37))]
+        return [lathe("l", [0, 0, 0], pr, c), poly("side", side_, -.25, .25, c, at=[0, 1.3, 0], rotate=[0, -90, 0], mode="intersect", soft=.03)]
     st.append(grp("cuirass", [grp("o", chest(0, ST, 0)), grp("i", chest(.010, DK, .02), mode="sub")]))
-    st.append(plate("belt", [(1.092, .160, .122, .117, 0, 0), (1.122, .159, .125, .117, 0, 0)], T, DK))
-    st.append(rod("crease", [0, 1.135, .119], [0, 1.285, .148], .007, ST2, round_=1))
-    st.append(rod("crease2", [0, 1.285, .148], [0, 1.45, .110], .007, ST2, round_=1))
+    st.append(plate("belt", [(1.092, .160, .122, .117, 0, 0), (1.122, .159, .125, .117, 0, 0)], T, ST2))
+    for i, (a, b) in enumerate((((1.135, .119), (1.28, .148)), ((1.28, .148), (1.37, .144)), ((1.37, .144), (1.48, .103)))):
+        st.append(rod(f"crease{i}", [0, a[0], a[1]], [0, b[0], b[1]], .007, ST2, round_=1))
     for s in (1, -1):
         sh = (.215*s, 1.425)
-        for i, (dx, dy, w, h) in enumerate(((.000, .022, .150, .135), (.026, -.026, .130, .110), (.040, -.066, .112, .092))):
+        for i, (dx, dy, w, h) in enumerate(((.004, .024, .190, .165), (.032, -.030, .160, .128), (.046, -.074, .132, .104))):
             c = [sh[0]+dx*s, sh[1]+dy, -.004]
             st.append(grp(f"pauld{s}{i}", [ball("o", c, [w, h, w*1.12+.02], ST if i % 2 == 0 else ST2), ball("i", c, [w-2*T, h-2*T, w*1.12+.02-2*T], DK, mode="sub"), bx("cut", c[0]-.2, c[0]+.2, c[1]-.3, c[1]-h*.12, -.3, .3, DK, mode="sub")]))
         E = .292*s; W = .318*s
@@ -434,7 +443,7 @@ def cannon():
              cyl("hub", [x+.045*s, r, z], r*.32, .05, W2, axis="x", round=.2),
              *[bx(f"j{k}", x+.0405*s-.003, x+.0405*s+.003, r+dy-.004, r+dy+.004, z-r*.9, z+r*.9, W2, mode="sub") for k, dy in enumerate((-r*.45, r*.45))]]
         h = [cyl("boss", [x+.072*s, r, z], r*.16, .03, IR2, axis="x", round=.3), rod("pin", [x+.085*s, r-r*.2, z], [x+.085*s, r+r*.2, z], .009, DK, round_=1),
-             torus("tyre", [x, r, z], r-.008, .012, DK, axis="x"), torus("band", [x+.066*s, r, z], r*.33, .009, DK, axis="x")]
+             grp("tyre", [cyl("o", [x, r, z], r+.003, .072, DK, axis="x"), cyl("i", [x, r, z], r-.014, .2, DK, axis="x", mode="sub")]), torus("band", [x+.066*s, r, z], r*.33, .009, DK, axis="x")]
         wheels += [layer(f"Wood_wheel_{i}", "oak", w), layer(f"Iron_wheel_{i}", "iron", h)]
         parts[f"wheel_{i}"] = part([f"Wood_wheel_{i}", f"Iron_wheel_{i}"], "spin", [x, r, z], [1, 0, 0])
     iron += [cyl(f"axle{i}", [0, r, z], .030, .72, DK, axis="x") for i, (z, r) in enumerate(((.27, .185), (-.38, .150)))]
@@ -445,8 +454,7 @@ def cannon():
 @piece("cannonball")
 def cannonball():
     R = .06   # a 12 cm iron shot: casting seam, the sprue ground flat on top
-    b = grp("shot", [ball("b", [0, R, 0], 2*R, "#5a5d63"), torus("seam", [0, R, 0], R-.0012, .0022, "#666a71", axis="z", blend=.002),
-                     bx("sprue", -.03, .03, 2*R-.0022, .2, -.03, .03, "#5e6166", mode="sub")])
+    b = grp("shot", [ball("b", [0, R, 0], 2*R, "#5a5d63"), torus("seam", [0, R, 0], R-.0012, .0022, "#666a71", axis="z", blend=.002)])
     return "Cannonball 12 cm: cast iron with its mould seam", [layer("Cast_iron", "cast_iron", [b])]
 
 # ================================================================ the returned three
@@ -562,7 +570,7 @@ def sewing_kit_basket():
 def hut():
     # round mud hut 6 m across, 5.4 m high: bulging wall 2.2 m, steep thatch in seven ragged layers, bound tuft
     MUD, MUD2, TH, TH2, TH3, WO, WO2 = "#bd9262", "#a67c50", "#cbaa62", "#b8964f", "#d6b872", "#77522f", "#5f4024"
-    rnd = random.Random(7)
+    rnd = random.Random(11)
     wall = grp("wall", [lathe("o", [0, 0, 0], [[2.34, 0], [2.50, .35], [2.56, .9], [2.48, 1.55], [2.34, 2.1], [2.28, 2.45]], MUD),
                         lathe("i", [0, 0, 0], [[2.08, .12], [2.24, .4], [2.30, .9], [2.22, 1.55], [2.08, 2.1], [2.02, 2.5]], "#7b5a3a", mode="sub"),
                         bx("door", -.55, .55, .05, 1.90, 1.5, 3.2, MUD2, mode="sub", round=.12),
@@ -581,15 +589,14 @@ def hut():
     for i, (y, r) in enumerate(L):
         rn = L[i+1][1] if i+1 < len(L) else .45
         yn = L[i+1][0] if i+1 < len(L) else 5.10
-        prof = [[r-.06, y], [r, y+.07], [r-.33, y+.30], [max(rn-.36, .06), yn+.27]]
+        prof = [[r-.05, y], [r, y+.04], [max(r-.52, .12), y+.47], [max(r-.78, .06), y+.72]]
         col = (TH, TH3)[i % 2]
         kids = [lathe("c", [0, 0, 0], prof, col)]
         if i == 0: kids.append(lathe("u", [0, 0, 0], [[2.85, 1.80], [2.3, 2.25], [1.5, 2.8]], "#8f7340", mode="sub"))
-        n = max(8, int(round(2*math.pi*r/.46)))
-        for k in range(n):
-            a = 360*(k+rnd.uniform(-.3, .3))/n
-            w = rnd.uniform(.07, .16); h = rnd.uniform(.16, .42)
-            kids.append(grp(f"n{k}", [poly("v", [(-w, y-.12), (w, y-.12), (rnd.uniform(-.06, .06), y+h)], r-.45, r+.2, "#86693a")], rotate=[0, round(a, 2), 0], mode="sub"))
+        n = int(round(2*math.pi*r/.27))
+        for k in range(n):   # loose ends of the bundles hang over the edge, long and short
+            a = math.radians(360*(k+rnd.uniform(-.3, .3))/n); ca, sa = math.cos(a), math.sin(a); h = rnd.choice((.06, .13, .19, .28))+rnd.uniform(-.03, .03)
+            kids.append(rod(f"e{k}", [(r-.10)*ca, y+.11, (r-.10)*sa], [(r+.02+h*.35)*ca, y+.05-h, (r+.02+h*.35)*sa], rnd.uniform(.075, .12), col, round_=1))
         straw.append(grp(f"layer{i}", kids))
     tuft = [lathe("knot", [0, 0, 0], [[.26, 4.95], [.15, 5.22], [.17, 5.32]], TH2), torus("tie", [0, 5.22, 0], .165, .045, WO)]
     for k in range(11):

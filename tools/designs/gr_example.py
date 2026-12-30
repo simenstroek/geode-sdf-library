@@ -36,4 +36,4 @@ def box_():
     return "Box: joined boards, hinged lid stands open", [layer("Wood", "lumber", body), layer("Wood_lid", "lumber", lid), layer("Steel", "steel", hinge)], {"mount": "surface", "parts": {"lid": part(["Wood_lid"], "hinge", [0, .141, -.134], [1, 0, 0])}}
 
 
-run(__file__)
+# run(__file__)   # your script ends with this line; off here, because cup, lamp and box are finished pieces by now

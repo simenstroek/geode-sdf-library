@@ -1,0 +1,120 @@
+{
+ "about": "Cannonball 12 cm: cast iron with its mould seam",
+ "tags": {
+  "schema": 1,
+  "is": "cannonball",
+  "aka": [
+   "cannonballs"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Cast_iron": {
+    "material": "cast_iron"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Cast_iron",
+   "roughness": 0.6,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "shot",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.06,
+        0
+       ],
+       "size": [
+        0.12,
+        0.12,
+        0.12
+       ],
+       "color": "#5a5d63",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "seam",
+       "at": [
+        0.0,
+        0.06,
+        0.0
+       ],
+       "blend": 0.002,
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.05918,
+           -0.00217
+          ],
+          [
+           0.06036,
+           -0.00156
+          ],
+          [
+           0.061,
+           0.0
+          ],
+          [
+           0.06036,
+           0.00156
+          ],
+          [
+           0.05918,
+           0.00217
+          ]
+         ],
+         "color": "#666a71",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.113288,
+          0.0088,
+          0.113288
+         ],
+         "color": "#666a71",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ],
+       "rotate": [
+        90,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
