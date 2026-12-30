@@ -191,8 +191,10 @@ def water_skis():
                        grp("heel", [cyl("cup", [0, .11, -.11], .065, .14, K, round=.2), cyl("in", [0, .125, -.11], .044, .15, K, mode="sub", round=.1),
                                     bx("open", -.1, .1, .03, .3, -.11, .02, K, mode="sub", blend=.02)]),
                        bx("strap", -.058, .058, .146, .166, .035, .085, "#9aa0a6", round=.4)], at=[x, 0, z])
+    def splay(side, g):   # tails touch, tips spread
+        return grp(g["name"] + "_", [grp("o", [g], at=[0, 0, .83])], at=[side * .072, 0, -.83], rotate=[0, side * 3.5, 0])
     return "Pair of water skis: rounded tails, turned-up tips, painted stripes, open rubber boot bindings", [
-        layer("Plastic", "plastic", [one("ski1", -.0835, -.06), one("ski2", .0835, .06)], hollow=True), layer("Rubber", "rubber", [bind("b1", -.0835, -.12), bind("b2", .0835, 0)])], {"mount": "water"}
+        layer("Plastic", "plastic", [splay(-1, one("ski1", 0, 0)), splay(1, one("ski2", 0, 0))], hollow=True), layer("Rubber", "rubber", [splay(-1, bind("b1", 0, -.06)), splay(1, bind("b2", 0, -.06))])], {"mount": "water"}
 
 
 @piece("canoe_paddle")

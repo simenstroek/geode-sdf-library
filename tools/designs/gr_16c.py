@@ -154,9 +154,9 @@ def draft_horse():
     feather = []
     for n, j in b.J.items():
         x, z = j["foot"][0], j["foot"][2]
-        feather.append(spl(f"{n}_feather", [(x, .32, z-.05, .074), (x, .21, z-.05, .118), (x, .12, z-.02, .140)], W, .03))
+        feather.append(spl(f"{n}_feather", [(x, .26, z-.05, .070), (x, .17, z-.05, .112), (x, .11, z-.02, .135)], W, .03))
         for i, (dx, dz) in enumerate(((.10, .05), (-.10, .05), (0, -.14))):
-            feather.append(spl(f"{n}_lock{i}", [(x+dx*.4, .23, z+dz*.4-.03, .070), (x+dx*1.2, .08, z+dz*1.2, .020)], W, .04))
+            feather.append(spl(f"{n}_lock{i}", [(x+dx*.4, .19, z+dz*.4-.03, .064), (x+dx*1.2, .08, z+dz*1.2, .020)], W, .04))
     mane = [spl(f"mane{i}", [(0, y+.02, z, .075), (-.13, y-.12, z-.06, .065), (-.19, y-.36, z-.14, .016)], K, .03) for i, (y, z) in enumerate(((2.19, 1.08), (2.11, .94), (2.01, .80), (1.90, .66), (1.79, .52)))]
     mane += [spl("mane_ridge", [(0, 2.25, 1.15, .045), (0, 2.14, .92, .060), (0, 1.88, .60, .055), (0, 1.70, .40, .03)], K, .03),
              spl("forelock", [(0, 2.29, 1.17, .055), (.01, 2.26, 1.32, .052), (.03, 2.10, 1.40, .014)], K, .02)]
@@ -213,8 +213,8 @@ def donkey_foal():
 def piglet():
     # 30 cm at the back, 45 cm long (built three times as large): round barrel, short legs, long snout with a disc, big ears, pale stripes along the body
     C, D, LT, P = "#a5743f", "#644024", "#e6c588", "#c08878"
-    b = body(H=.82, L=1.10, belly=.40, r=.27, t=.068, c=C, hoof=dict(r=.050, h=.065, horn="#3a2a20", cloven=True), step=.12, chest=.98)
-    neck = [spl("neck", [(0, .60, .34, .24), (0, .70, .52, .20), (0, .76, .64, .17)], C, .08)]
+    b = body(H=.82, L=.92, belly=.40, r=.30, t=.068, c=C, hoof=dict(r=.050, h=.065, horn="#3a2a20", cloven=True), step=.12, chest=.98)
+    neck = [spl("neck", [(0, .60, .28, .26), (0, .70, .44, .22), (0, .76, .54, .19)], C, .08)]
     h = Head(C)
     h.mass(spl("topline", [(0, .04, .10, .27), (0, .02, .38, .215), (0, -.06, .70, .125), (0, -.09, .94, .105)], C), ab("jowl", [.10, -.11, .26], [.28, .38, .46], C, blend=.08, **MX),
            spl("jaw", [(0, -.18, .34, .13), (0, -.17, .62, .085), (0, -.16, .84, .060)], C, .07))
@@ -222,19 +222,19 @@ def piglet():
     h.coat += disc
     h.coat.append(ab("nostril", [.052, -.085, 1.052], [.050, .075, .06], "#4a241e", mode="sub", blend=.012, **MX))
     h.line("mouth", [(.90, -.19), (.76, -.20), (.60, -.19), (.50, -.16)], .014, "#4a2a20", deep=.012)
-    h.eye((.14, .08, .38), 58, .068, .056, -6, sink=.10, iris="#150c08", el=6, brow=.5)
+    h.eye((.14, .07, .40), 50, .090, .074, -4, sink=.04, iris="#2c180c", el=6)
     h.ear((.17, .19, .14), (-6, 24, -32), .44, .37, inner="#b98877")
     h.mass(patches("face", h.coat[:4], [patch("cheek", (.20, -.10, .46), (.22, .20, .46), mirror="x"), patch("chin", (0, -.20, .70), (.22, .14, .42))], LT, .008, blend=.03))
-    hd = h.place((0, .76, .60), (20, 0, 0), .46)
+    hd = h.place((0, .78, .50), (20, 0, 0), .50)
     pale = []
-    for i, (y, z, l, r) in enumerate(((.775, -.20, .50, 4), (.77, .22, .34, -3), (.655, -.08, 1.05, 3), (.53, -.24, .46, -2), (.52, .24, .42, 5), (.41, -.30, .34, 0))):
+    for i, (y, z, l, r) in enumerate(((.775, -.16, .44, 4), (.77, .20, .28, -3), (.655, -.08, .88, 3), (.53, -.20, .40, -2), (.52, .20, .36, 5), (.41, -.24, .30, 0))):
         pale.append(patch(f"p{i}", (0, y, z), (.9, .082, l*1.15), rotate=[r, 0, 0]))
     under = [*b.coat, *neck]
     s2 = patches("stripes_pale", under, pale, LT, .009, blend=.02, only=("barrel", "topline", "belly", "neck", *names("thigh")))
     recolour(b.coat, ("topline",), D); recolour(b.coat, ("_cannon", "_pastern", "_joint"), "#74502e")
     tail = [spl("tail", [(0, .70, -.53, .035), (0, .62, -.62, .022), (0, .46, -.63, .018)], C, .02), spl("tip", [(0, .48, -.63, .022), (0, .40, -.63, .030), (0, .33, -.62, .012)], D, .01)]
     return done("Striped wild boar piglet: round little body on short legs with cloven hooves, long snout ending in a pink disc, big pointed ears, brown coat with pale and dark stripes along the back and flanks.",
-                b.core[:1], [*under, *hd["coat"], s2, *tail], (0, .90, .78), .30, k=1/3, g=.7, meat="pork", eyes=hd["eyes"], horn=b.horn, thick=.05, setting=("forest",), aka=["wild boar piglet", "boarlet", "marcassin", "baby boar"])
+                b.core[:1], [*under, *hd["coat"], s2, *tail], (0, .92, .68), .32, k=1/3, g=.7, meat="pork", eyes=hd["eyes"], horn=b.horn, thick=.05, setting=("forest",), aka=["wild boar piglet", "boarlet", "marcassin", "baby boar"])
 
 
 # ====================================================================== dogs
@@ -340,7 +340,7 @@ def cat_family():
     for i, (x, x1, y1) in enumerate(((0, 0, .26), (.26, .22, .32), (-.26, -.22, .32), (.54, .44, .30), (-.54, -.44, .30))):
         fore.append(M(f"h{i}", s(x, .88, .25), s(x1, y1, .86), .20, .5, D, long=1.0))
     for i, sx in enumerate((1, -1)):
-        fore += [M(f"c{i}a", s(.66*sx, -.24, .72), s(1.10*sx, -.26, .22), .12, .45, D, long=1.05), M(f"c{i}b", s(.66*sx, -.48, .72), s(1.04*sx, -.54, .20), .11, .45, D, long=1.05)]
+        fore += [M(f"c{i}a", s(.70*sx, -.26, .70), s(1.10*sx, -.28, .22), .08, .24, D, long=1.05), M(f"c{i}b", s(.70*sx, -.50, .68), s(1.04*sx, -.56, .20), .08, .22, D, long=1.05)]
     hstripes = patches("headstripes", head, fore, D, .016, blend=0, only=("head_skull", "head_cheek"))
     pt = e.curve(tailp, 20)
     rings = []
