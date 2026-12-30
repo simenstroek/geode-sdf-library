@@ -82,7 +82,7 @@ def dreamcatcher_small():
 def potted_plant():
     # terracotta pot 18 cm across, the plant 42 cm high
     T, T2, S_, G1, G2, ST = "#b9693f", "#a85a34", "#4f3626", "#3f8a3a", "#5aa544", "#54813a"
-    pot = [lathe("saucer", [0, 0, 0], [[.075, 0], [.092, .006], [.096, .022], [.088, .022], [.084, .014]], T2),
+    pot = [lathe("saucer", [0, 0, 0], [[.075, 0], [.092, .006], [.096, .022], [.088, .023]], T2),
            shell("pot", [[.058, .012], [.064, .03], [.082, .15], [.092, .152], [.093, .178]], .009, T, floor=.012)]
     soil = [cyl("soil", [0, .150, 0], .077, .022, S_, round=.3)]
     stems, leaves = [], []
@@ -114,13 +114,13 @@ def hanging_plant():
     for k, (m, off, y, r, tilt) in enumerate([(9, 0, y0+.16, .085, 95), (7, 20, y0+.19, .060, 60), (5, 0, y0+.215, .030, 40), (1, 0, y0+.23, 0, 5)]):
         for i in range(m):
             q = off+i*360/m; x, z = r*sn(q), r*cs(q)
-            leaves += [rod(f"s{k}_{i}", [0, y0+.13, 0], [x, y, z], .0046, ST), leaf(f"l{k}_{i}", [x, y, z], .033, .045, .009, G1 if (i+k) % 2 else G2, tilt+(i % 2)*14, q, roll=(i % 3-1)*25)]
+            leaves += [rod(f"s{k}_{i}", [0, y0+.13, 0], [x, y, z], .0046, ST), leaf(f"l{k}_{i}", [x, y, z], .027, .052, .009, G1 if (i+k) % 2 else G2, tilt+(i % 2)*14, q, roll=(i % 3-1)*25)]
     for v, (q, end, out) in enumerate([(100, .02, .19), (-95, .06, .20), (70, .20, .155), (-55, .14, .16), (180, .10, .17)]):
         u = lambda r, y, d=0: (r*sn(q+d), y, r*cs(q+d))
         pts = [u(.05, y0+.155), u(.125, y0+.165), u(out*.86, y0+.06), u(out*.8, (y0+end)/2, 9), u(out, end, -5)]
         leaves.append(bent(f"vine{v}", pts, .0045, ST, f=.04))
         for j, p in enumerate([pts[2], pts[3], pts[4]]+[tuple((pts[2][t]+pts[3][t])/2 for t in range(3)), tuple((pts[3][t]+pts[4][t])/2 for t in range(3))]):
-            leaves.append(leaf(f"v{v}_{j}", p, .022, .028, .009, G2 if j % 2 else G1, 120 if j % 2 else 100, q+(65 if j % 2 else -65)))
+            leaves.append(leaf(f"v{v}_{j}", p, .017, .033, .009, G2 if j % 2 else G1, 120 if j % 2 else 100, q+(65 if j % 2 else -65)))
     return "Trailing plant in a cream pot in a knotted rope hanger", [layer("Ceramic", "ceramic", pot, finish="glazed"), layer("Soil", "soil", soil), layer("Rope", "rope", cords), layer("Leaf", "leaf", leaves, rough=.55)], {"mount": "ceiling", "setting": ["home"]}
 
 @piece("terrarium")
@@ -195,16 +195,18 @@ def artificial_flowers():
            torus("band", [0, .136, 0], .0815, .0042, TR), torus("lip", [0, .162, 0], .074, .0055, TR), torus("low", [0, .042, 0], .0815, .0042, TR)]
     motif = [leaf("m0", [0, .065, .089], .008, .022, .004, TR, 0, 0)]
     for i, s in enumerate((-1, 1)): motif += [leaf(f"m{i+1}", [0, .068, .0885], .008, .020, .004, TR, 0, 0) | {"rotate": [0, 0, 50*s]}, ball(f"md{i}", [.028*s, .10, .0855], [.014, .014, .007], TR)]
-    heads = [("a", (-.095, .275, .015), .062, "#aab4dd", "#c3c6e8"), ("b", (0, .315, -.025), .068, "#e9ead2", "#f4f2e2"), ("c", (.092, .272, .01), .064, "#e4e7c6", "#f2f1da"),
+    heads = [("a", (-.095, .275, .015), .062, "#a3addc", "#c2c8ee"), ("b", (0, .315, -.025), .068, "#e9ead2", "#f4f2e2"), ("c", (.092, .272, .01), .064, "#e4e7c6", "#f2f1da"),
              ("d", (.0, .235, .075), .060, "#eff0dc", "#dfe3bc"), ("e", (-.02, .255, -.085), .060, "#b8c0e0", "#d4d6ea")]
     fl, stems = [], []
     for n, o, r, c, c2 in heads:
-        fl.append(ball(f"{n}core", list(o), 1.6*r, c))
-        N = 30
+        dark = "#8f98c0" if int(c[5:], 16) > int(c[1:3], 16) else "#b9bf8c"
+        fl.append(ball(f"{n}core", list(o), 1.75*r, dark))
+        N = 20
         for i in range(N):
-            uy = 1-1.7*(i+.5)/N; q = i*137.508; tilt = math.degrees(math.acos(uy)); h = math.sqrt(1-uy*uy)
-            p = [o[0]+r*.92*h*sn(q), o[1]+r*.92*uy, o[2]+r*.92*h*cs(q)]; col = c if i % 3 else c2
-            fl.append(grp(f"{n}{i}", [ball("p", [0, 0, 0], [.033, .010, .017], col), ball("q", [0, .0008, 0], [.017, .010, .033], col)], at=P(*p), rotate=[round(tilt, 2), round(q % 360, 2), 0]))
+            uy = 1-1.65*(i+.5)/N; q = i*137.508; tilt = math.degrees(math.acos(uy)); h = math.sqrt(1-uy*uy)
+            p = [o[0]+r*.96*h*sn(q), o[1]+r*.96*uy, o[2]+r*.96*h*cs(q)]; col = c2 if i % 3 else c
+            fl.append(grp(f"{n}{i}", [grp("petals", [ball("p", [.0095, 0, 0], [.019, .009, .0165], col)], repeat=rad(4, 0)), ball("eye", [0, .004, 0], [.007, .006, .007], dark)],
+                          at=P(*p), rotate=[round(tilt, 2), round(q % 360, 2), 0]))
         stems.append(rod(f"st{n}", [o[0]*.2, .13, o[2]*.2], list(o), .0055, G))
     for i, (yaw, tilt, y, rr) in enumerate([(75, 95, .185, .065), (-80, 100, .18, .065), (30, 110, .18, .06), (-35, 105, .185, .06), (130, 80, .19, .06), (-135, 75, .19, .06), (180, 90, .19, .06), (105, 60, .20, .07), (-108, 62, .20, .07)]):
         stems += [rod(f"ls{i}", [0, .13, 0], [rr*sn(yaw), y, rr*cs(yaw)], .0048, G), leaf(f"lf{i}", [rr*sn(yaw), y, rr*cs(yaw)], .042, .056, .008, G if i % 2 else G2, tilt, yaw, rib="#7ca85a")]
@@ -288,7 +290,7 @@ def portrait_painting():
     bg = [bx("canvas", -.198, .198, .062, .578, .001, .014, "#453a28"), disc("light", .01, .34, .27, .38, .008, .0148, "#5d4d30")]
     z = .019
     her = [disc("dress", 0, .085, .34, .28, .010, z, "#6e2a26"), disc("shawl", .09, .09, .15, .25, .010, z+.0014, "#8b7336"),
-           poly("neckline", [(-.06, .20), (0, .14), (.06, .20), (.05, .24), (-.05, .24)], .010, z+.0022, "#d6ab88"), disc("trim", 0, .145, .085, .022, .010, z+.0030, "#e6dcc4"),
+           poly("neckline", [(-.06, .20), (0, .14), (.06, .20), (.05, .24), (-.05, .24)], .010, z+.0022, "#d6ab88"), rod("trimr", [.0, .141, z+.0016], [.052, .192, z+.0016], .0034, "#cdbf9c"), rod("triml", [.0, .141, z+.0016], [-.052, .192, z+.0016], .0034, "#cdbf9c"),
            disc("neck", -.005, .262, .060, .12, .010, z+.0036, "#d6ab88"), disc("bun", .055, .405, .085, .09, .010, z+.0010, "#4a3122"),
            disc("hair", -.008, .375, .148, .182, .010, z+.0044, "#54382a"), disc("head", -.008, .355, .106, .150, .010, z+.0056, "#e0b794"),
            disc("sweepl", -.043, .415, .085, .045, .010, z+.0068, "#54382a"), disc("sweepr", .027, .415, .085, .045, .010, z+.0076, "#54382a")]

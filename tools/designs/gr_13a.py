@@ -242,17 +242,17 @@ def wastebasket():
     # wire mesh bin 30 cm high, 26 cm across the top, 20 cm at the foot
     M, D, R = "#8b9096", "#767b81", "#b4b9bf"
     r = lambda y: .100+(y/.30)*.030
-    wall = [lathe("o", [0, 0, 0], [[r(.0), 0], [r(.3), .30]], M), lathe("i", [0, 0, 0], [[r(.008)-.004, .008], [r(.31)-.004, .31]], M, mode="sub")]
-    N, turn, ys = 30, 16, (.032, .092, .152, .212, .272)
-    holes = []
+    floor = cyl("floor", [0, .007, 0], r(.007)-.002, .006, D)
+    N, turn, ys = 24, 15, (.020, .089, .158, .227, .297)
+    wires = []
     for i in range(N):
         for s in (1, -1):
             pts = []
             for k, y in enumerate(ys):
-                a = i*360/N + s*turn*(k-2); rr = r(y)-.002
+                a = i*360/N + s*turn*(k-2); rr = r(y)-.003
                 pts.append([rr*cs(a), y, rr*sn(a)])
-            holes.append(bent(f"h{i}_{s}", pts, .0049, D, f=.001, seg=1))
-    mesh = grp("mesh", wall+[grp("holes", holes, mode="sub")])
+            wires.append(bent(f"w{i}_{s}", pts, .0032, M, f=.001, seg=1))
+    mesh = grp("mesh", [floor]+wires)
     bands = [torus("rim", [0, .299, 0], r(.30)-.001, .0065, R), lathe("foot", [0, 0, 0], [[r(0)+.001, 0], [r(.028)+.0015, .028]], R),
              ]
     foot = [grp("base", [bands[1], lathe("in", [0, 0, 0], [[r(0)-.006, .008], [r(.04)-.006, .04]], D, mode="sub")])]

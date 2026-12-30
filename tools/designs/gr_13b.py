@@ -117,15 +117,15 @@ def spotlight():
 
 @piece("stage_light")
 def stage_light():
-    # par can under a piece of box truss, 60 cm long, 56 cm high in all
+    # par can under a piece of box truss, 36 cm long, 56 cm high in all
     y = .132; A, S_ = "#c3c7cc", "#6c7079"
     lo, hi = .43, .53
-    truss = [rod("chord_lo", [-.29, lo, .055], [.29, lo, .055], .013, A, mirror="z"), rod("chord_hi", [-.29, hi, .055], [.29, hi, .055], .013, A, mirror="z")]
-    for k in range(5):
-        x0, x1 = -.28+.112*k, -.28+.112*(k+1)
+    truss = [rod("chord_lo", [-.178, lo, .055], [.178, lo, .055], .013, A, mirror="z"), rod("chord_hi", [-.178, hi, .055], [.178, hi, .055], .013, A, mirror="z")]
+    for k in range(3):
+        x0, x1 = -.168+.112*k, -.168+.112*(k+1)
         truss += [rod(f"d{k}", [x0, lo, .055], [x1, hi, .055], .0065, A, mirror="z"), rod(f"e{k}", [x0, hi, .055], [x1, lo, .055], .0065, A, mirror="z")]
-    for k in range(6):
-        x = -.28+.112*k
+    for k in range(4):
+        x = -.168+.112*k
         truss += [rod(f"v{k}", [x, lo, .055], [x, hi, .055], .0065, A, mirror="z"), rod(f"t{k}", [x, hi, -.055], [x, hi, .055], .0065, A)]
     body, refl, bulb = can((0, y+.0, 0), 28)
     top = .335
@@ -180,7 +180,7 @@ def scented_candle():
     jar = [shell("jar", [[.037, 0], [.040, .004], [.040, .100]], .0035, "#dfe4e2", floor=.012)]
     wax = [cyl("wax", [0, .0415, 0], .0372, .061, WAX, round=.0015)]
     wick = [rod("wick", [0, .068, 0], [.001, .083, 0], .0013, WICK, round_=.001)]
-    lid = [grp("lid", [grp("disc", [cyl("plate", [0, 0, 0], .0425, .014, "#ddb683", round=.003), cyl("plug", [0, -.008, 0], .034, .006, "#a67b4a", round=.001)], at=[.0584, .0432, 0], rotate=[0, 0, -75])], rotate=[0, -18, 0])]
+    lid = [grp("lid", [grp("disc", [cyl("plate", [0, 0, 0], .0425, .014, "#ddb683", round=.003), cyl("plug", [0, -.008, 0], .034, .006, "#a67b4a", round=.001)], at=[.0584, .0432, 0], rotate=[0, 0, -75])], rotate=[0, 198, 0])]
     return "Scented candle in a frosted glass jar, unlit, the wooden lid leaning beside it", [layer("Clear_glass", "clear_glass", jar, rough=.4), layer("Wax", "wax", wax), layer("Cotton", "cotton", wick), layer("Wood_lid", "lumber", lid)], {"mount": "surface", "parts": {"lid": part(["Wood_lid"], "loose")}, "sockets": {"flame": flame([0, .085, 0], .012)}}
 
 
@@ -250,7 +250,7 @@ def salt_lamp():
         rock.append(grp(f"facet{i}", [box("cut", P(dist+.06*u, y+.06*v, 0), [.12, .15, .22], A, rotate=[0, 0, tilt])], rotate=[0, az, 0], mode="sub", blend=.0012))
     rock += [bx("flat", -.12, .12, 0, .032, -.12, .12, A, mode="sub"), cyl("cavity", [0, .055, 0], .030, .07, A, mode="sub", round=.012)]
     foot = [lathe("foot", [0, 0, 0], [[.070, 0], [.082, .006], [.084, .018], [.074, .022], [.076, .033]], "#7a4a2e")]
-    return "Salt lamp 25 cm: faceted pink salt rock on a turned wooden foot, bulb inside", [layer("Crystal", "crystal", [grp("rock", rock)], rough=.35, metal=0), layer("Wood", "lumber", foot), layer("Lamp", "lamp", [ball("bulb", [0, .060, 0], .045, "#fff3cf"), cyl("neck", [0, .034, 0], .012, .024, "#fff3cf")])], {"mount": "surface", "setting": ["home"]}
+    return "Salt lamp 25 cm: faceted pink salt rock on a turned wooden foot, bulb inside", [layer("Salt", "rock_salt", [grp("rock", rock)], rough=.35, metal=0), layer("Wood", "lumber", foot), layer("Lamp", "lamp", [ball("bulb", [0, .060, 0], .045, "#fff3cf"), cyl("neck", [0, .034, 0], .012, .024, "#fff3cf")])], {"mount": "surface", "setting": ["home"]}
 
 
 run(__file__)
