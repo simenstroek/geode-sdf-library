@@ -12,15 +12,13 @@ def add(a, b): return [a[i]+b[i] for i in range(3)]
 
 def leaf(n, base, yaw, pitch, L, W, c, t=.0075, curl=1.1, notch=False):
     """Broad pointed leaf from base along +x, its outer half bent down; turned by yaw, raised by pitch."""
-    def half(q, x0, x1, ox):
-        k = [almond("shape", [L/2-ox, 0, 0], W/2, L/2, t, c, grow=.0025, rotate=[90, 90, 0]),
-             bx("keep", x0-ox, x1-ox, -.02, .02, -W, W, c, mode="intersect")]
-        if notch: k += [cyl("bite", [L*u-ox, 0, s*(W*.5+W*.04)], L*.105, L, c, mode="sub") for u in (.33, .67) for s in (-1, 1)]
-        k += [rod("rib", [max(x0, 0)-ox, t*.3, 0], [min(x1, L*.8)-ox, t*.3, 0], t*.45, c, round_=1)]
-        return k
-    inner = grp("inner", half("a", -.01, L*.56, 0))
-    outer = grp("outer", half("b", L*.5, L+.01, L*.53), at=P(L*.53, 0, 0), rotate=[0, 0, P(-18/curl)[0]])
-    return grp(n, [grp("tilt", [inner, outer], rotate=[0, 0, pitch])], at=P(*base), rotate=[0, yaw, 0])
+    def blade(tag, x0, x1, w):
+        return almond(tag, [(x0+x1)/2, 0, 0], w/2, (x1-x0)/2, t, c, grow=.0025, rotate=[90, 90, 0])
+    inner = [blade("inner", 0, L*.72, W), rod("rib", [0, t*.3, 0], [L*.5, t*.3, 0], t*.45, c, round_=1)]
+    if notch: inner += [cyl("bite", [L*u, 0, s*(W*.5+W*.04)], L*.105, L, c, mode="sub") for u in (.3, .6) for s in (-1, 1)]
+    bend = P(-18/curl)[0]
+    outer = grp("outer", [blade("tip", -L*.16, L*.53, W*.76)], at=P(L*.47, 0, 0), rotate=[0, 0, bend])
+    return grp(n, [grp("tilt", [grp("inner_half", inner), outer], rotate=[0, 0, pitch])], at=P(*base), rotate=[0, yaw, 0])
 
 
 def bow(n, at, s, c, dk, tail=1.0):
@@ -402,12 +400,11 @@ def snow_fort():
         if side == 0:
             k += [bx("door", -.55, .55, -.1, .72, 1.2, 2.1, S2, mode="sub"), cyl("arch", [0, .72, half], .55, .9, S2, axis="z", mode="sub")]
         walls.append(grp(f"wall{side}", k, rotate=[0, yaw, 0]))
-    arch = [grp(f"vous{i}", [bx("s", -.11, .11, -.13, .14, -T/2-.015, T/2+.015, (S3, S1)[i % 2], round=.3)], at=P(.66*cs(a), .72+.66*sn(a), half), rotate=[0, 0, a-90]) for i, a in enumerate((12, 46, 90, 134, 168))]
     ground = [cyl("pad", [0, .07, 0], 2.05, .14, BASE, round=.5)]
     for i in range(14):
         a = i*360/14
         ground.append(ball(f"drift{i}", [2.0*cs(a)+rnd.uniform(-.1, .1), .045, 2.0*sn(a)+rnd.uniform(-.1, .1)], [1.1+rnd.uniform(-.2, .2), .18, 1.1+rnd.uniform(-.2, .2)], BASE, blend=.2))
-    return "Snow fort: square walls of packed snow blocks with battlements and an arched doorway", [layer("Snow", "snow", walls+arch), layer("Snow_ground", "snow", [grp("patch", ground)])], {"setting": ["garden", "playground"], "aka": ["snow castle"]}
+    return "Snow fort: square walls of packed snow blocks with battlements and an arched doorway", [layer("Snow", "snow", walls), layer("Snow_ground", "snow", [grp("patch", ground)])], {"setting": ["garden", "playground"], "aka": ["snow castle"]}
 
 
 @piece("carved_pumpkin")

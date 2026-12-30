@@ -85,9 +85,11 @@ def porcupine():
         for x in np.linspace(0, 1.6, 6): rays.append((A([x, 9., z]), A([0, -1., 0])))
     for y in np.linspace(1.9, 4.2, 6):
         for x in np.linspace(0, 1.4, 4): rays.append((A([x, y, -9.]), A([0, 0, 1.])))
-    pts = surface(skin, rays, lambda p: .55, [], lambda p: p[1] > 1.75 and p[0] > -.05 and not (p[2] > 1.4 and p[1] < 3.5), rng)[:112]
-    quills, tips = [], []
+    pts = surface(skin, rays, lambda p: .46, [], lambda p: p[1] > 1.7 and p[0] > -.05 and not (p[2] > 1.4 and p[1] < 3.5), rng)
+    quills, tips, forms = [], [], 0
     for i, (p, n) in enumerate(pts):
+        forms += 2 if p[0] > .25 else 1
+        if forms > 196: break
         back = A([0, .18, -1.]); d = unit(n*(.55 if p[2] < 1 else .35)+back*.85+rng.uniform(-.12, .12, 3))
         L = 1.55+rng.uniform(-.25, .45)+(.25 if p[2] < -.5 else 0)-(.55 if p[2] > .8 else 0)
         nn = unit(np.cross(d, (1, 0, 0))); rot_ = R(frame(nn, d)); b = p-n*.12; mir = "x" if p[0] > .25 else None
@@ -124,7 +126,7 @@ def chinchilla():
     face = cface(head, hc, 1.0, 1.3, -.50, nose_c="#c58a8a", line="#6a5052")
     belly = sp("belly", core+limbs+head, [B("b", (0, 1.0, 1.0), (3.4, 2.8, 3.8), wh), B("t", (0, 2.2, 2.6), (2.0, 2.4, 1.6), wh), B("j", P(0, -1.15, .9), (2.0, 1.1, 1.8), wh)], wh, only=["body_", "head_", "leg_f"], rise=.03, blend=.3)
     back = sp("back", core+head, [B("b", (0, 4.9, -1.3), (3.0, 1.6, 3.6), "#94959e"), B("c", P(0, 1.45, -.1), (1.5, .9, 1.8), "#94959e")], "#94959e", only=["body_", "head_sk"], rise=.012, blend=.3)
-    stripe = sp("tailstripe", tail, [T("s", [(0, 1.9, -3.5, .42), (0, 2.8, -3.7, .42), (0, 3.7, -3.5, .38)], dk)], dk, rise=.03)
+    stripe = sp("tailstripe", tail, [T("s", [(.82, 1.35, -3.85, .34), (.95, 2.6, -4.4, .40), (.80, 3.85, -4.05, .34), (.45, 4.35, -3.4, .14)], dk, mirror="x")], "#74757e", rise=.03)
     return done("Chinchilla standing: a round soft grey body with a white belly, very large round thin ears, big black eyes, small pale feet and a bushy tail curled up.",
                 .026, core+head, [*core, *limbs, *head, ears, *tail, back, belly, stripe, *whisk(P, .3, -.55, 1.45, 1.55, .032)], P(0, 1.0, 0), 2.9, skin=[*face, *paws], eyes=eyes, setting=("home",), thick=.18)
 
@@ -285,7 +287,7 @@ def red_panda():
 @piece("black_bear")
 def black_bear():
     # 92 cm at the shoulder, 1.6 m long: heavy body, rump as high as the shoulder, thick legs, flat feet, tan muzzle
-    blk, tan, dk = "#5e5862", "#cc9e70", "#2a2428"
+    blk, tan, dk = "#6a646e", "#d2a476", "#2a2428"
     core = [B("body_chest", (0, 4.3, 1.25), (3.6, 3.8, 3.6), blk), T("body_barrel", [(0, 4.35, 1.2, 1.75), (0, 4.3, -.7, 1.80), (0, 4.5, -2.3, 1.80)], blk, .8), B("body_hip", (0, 4.6, -2.5), (3.7, 3.9, 3.4), blk, .6),
             B("body_shoulder", (0, 5.0, 1.2), (2.9, 2.6, 2.6), blk, .7), T("body_neck", [(0, 4.8, 2.2, 1.50), (0, 5.0, 3.5, 1.12)], blk, .7)]
     hc = A([0, 5.1, 4.05]); P = lambda x, y, z: hc+A([x, y, z])
@@ -295,8 +297,8 @@ def black_bear():
     for sx, n in ((1, "r"), (-1, "l")):
         dz = .5*sx
         limbs += [T(f"leg_f{n}", [(sx*1.15, 4.6, 1.55, 1.12), (sx*1.40, 2.7, 1.55+dz*.4, .80), (sx*1.35, .65, 1.95+dz, .68)], blk, .4),
-                  M(f"leg_th{n}", (sx*1.05, 4.9, -2.5), (sx*1.35, 2.3, -2.1-dz*.3), 1.7, 2.8, blk, .55, long=1.2),
-                  T(f"leg_h{n}", [(sx*1.35, 2.5, -2.1-dz*.3, 1.02), (sx*1.38, 1.3, -2.8-dz*.8, .72), (sx*1.38, .60, -2.45-dz, .66)], blk, .35)]
+                  M(f"leg_th{n}", (sx*1.05, 4.9, -2.5), (sx*1.35, 2.1, -2.2-dz*.3), 1.85, 2.9, blk, .55, long=1.2),
+                  T(f"leg_h{n}", [(sx*1.35, 2.7, -2.2-dz*.3, 1.10), (sx*1.38, 1.5, -2.55-dz*.8, .85), (sx*1.38, .65, -2.45-dz, .75)], blk, .35)]
         for m, x, z in (("f", sx*1.36, 2.30+dz), ("h", sx*1.40, -2.10-dz)):
             paws += paw(f"paw_{m}{n}", x, z, 1.55, blk); horn += claws(f"{m}{n}", x, z, 1.55, "#cbb89a", long=.9)
     ears = rear("head_ear", P(.90, .72, -.40), (-6, 16, -25), 1.05, 1.15, blk, "#6a5250", deep=.45, blend=.2, cup=.62)
@@ -325,7 +327,7 @@ def catpaws(x, front_, hind_, pw, step, c="#e8dcc8"):
 def cat_face(head, hc, s, iris, rim, pale, line, nose_c, P):
     eyes = eye(head, hc, 27, 8, .23*s, iris, rim=rim, pr=.55, sink=.62, rs=.95)
     face = cface(head, hc, s, 1.3, -.56, nose_c=nose_c, line=line)
-    wk = [rod(f"wh{i}", tuple(P(.36, -.66-.03*i, 1.22)), tuple(P(1.75, -.52-i*.30, .92)), .03, "#f4efe4", mirror="x") for i in range(3)]
+    wk = [rod(f"wh{i}", tuple(P(.36, -.66-.03*i, 1.22)), tuple(P(1.65, -.52-i*.30, .95)), .05, "#f4efe4", mirror="x") for i in range(3)]
     return eyes, face, wk
 
 def spotfield(skin, zr, yr, xr, spacing, seed, keep, size, col, prefix, stretch=1.0, centre=None, cc=None):
@@ -406,7 +408,7 @@ def bobcat(): return bob("bobcat")
 @piece("black_panther")
 def black_panther():
     # 70 cm at the shoulder, 2 m with tail: long sleek muscular cat, small round ears, amber eyes
-    c, c2 = "#605c6e", "#767284"
+    c, c2 = "#6c687a", "#837f92"
     hc = A([0, 6.55, 4.6]); core = cat_base(c, 1.95, -2.5, 4.9, 4.95, 1.45, 1.35, 1.12, 1.18, hc)
     core += [B("body_shoulder", (.62, 5.4, 1.9), (1.3, 2.2, 1.7), c, .35, mirror="x")]
     x, pw, step = 1.0, 1.28, (1.5, 1.7)
@@ -419,7 +421,7 @@ def black_panther():
     eyes = eye(head, hc, 26, 10, .23, "#f0b428", rim="#18141a", pr=.6, sink=.55, rs=.92)
     face = cface(head, hc, 1.02, 1.4, -.50, nose_c="#211b20", line="#141014")
     pads = [B("head_pad", P(.28, -.60, 1.24), (.62, .46, .46), c2, .06, mirror="x"), B("head_chin2", P(0, -.93, 1.05), (.62, .36, .55), c2, .08)]
-    wk = [rod(f"wh{i}", tuple(P(.36, -.62, 1.32)), tuple(P(1.65, -.52-i*.30, 1.0)), .03, "#c8c4d0", mirror="x") for i in range(3)]
+    wk = [rod(f"wh{i}", tuple(P(.36, -.62, 1.32)), tuple(P(1.55, -.52-i*.30, 1.05)), .05, "#c8c4d0", mirror="x") for i in range(3)]
     horn = [{**h, "color": "#1c181e"} for h in catpaws(x, 2.6, -2.9, pw, step)]
     return done("Black panther standing: long sleek black cat with a muscular chest, broad head, small round ears, amber eyes and a long tail curved up at the tip.",
                 .105, core+head, [*core, *cl, *head, *pads, ears, *tail, *paws, *wk], P(0, .7, 0), 2.5, skin=face, eyes=eyes, horn=horn, setting=WOODS)
