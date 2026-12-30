@@ -1,0 +1,562 @@
+{
+ "about": "Water pump: round pump housing with inlet and outlet pipes, bolted flange, finned motor, terminal box, foot",
+ "tags": {
+  "schema": 1,
+  "is": "water_pump",
+  "aka": [
+   "pump"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Stainless_steel": {
+    "material": "stainless_steel"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Aluminium": {
+    "material": "aluminium",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stainless_steel",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "turned",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      180,
+      0
+     ],
+     "children": [
+      {
+       "name": "volute",
+       "brush": "cylinder",
+       "at": [
+        -0.095,
+        0.12,
+        0
+       ],
+       "size": [
+        0.21,
+        0.07,
+        0.21
+       ],
+       "color": "#c6c9cb",
+       "round": 0.45,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "face",
+       "brush": "cylinder",
+       "at": [
+        -0.135,
+        0.12,
+        0
+       ],
+       "size": [
+        0.15,
+        0.03,
+        0.15
+       ],
+       "color": "#c6c9cb",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "flange",
+       "brush": "cylinder",
+       "at": [
+        -0.055,
+        0.12,
+        0
+       ],
+       "size": [
+        0.224,
+        0.022,
+        0.224
+       ],
+       "color": "#c6c9cb",
+       "round": 0.2,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "neck",
+       "brush": "cylinder",
+       "at": [
+        -0.02,
+        0.12,
+        0
+       ],
+       "size": [
+        0.14,
+        0.06,
+        0.14
+       ],
+       "color": "#c6c9cb",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "inlet",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "in",
+         "brush": "lathe",
+         "at": [
+          -0.14,
+          0.12,
+          0
+         ],
+         "profile": [
+          [
+           0.048,
+           0
+          ],
+          [
+           0.04,
+           0.012
+          ],
+          [
+           0.04,
+           0.055
+          ],
+          [
+           0.05,
+           0.058
+          ],
+          [
+           0.05,
+           0.09
+          ]
+         ],
+         "color": "#c6c9cb",
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          90
+         ]
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          -0.21,
+          0.12,
+          0
+         ],
+         "size": [
+          0.066,
+          0.09,
+          0.066
+         ],
+         "color": "#c6c9cb",
+         "round": 0,
+         "blend": 0,
+         "axis": "x",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "outlet",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          -0.095,
+          0.19,
+          0
+         ],
+         "profile": [
+          [
+           0.037,
+           0
+          ],
+          [
+           0.034,
+           0.055
+          ],
+          [
+           0.042,
+           0.058
+          ],
+          [
+           0.042,
+           0.09
+          ]
+         ],
+         "color": "#c6c9cb",
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          -0.095,
+          0.27,
+          0
+         ],
+         "size": [
+          0.054,
+          0.1,
+          0.054
+         ],
+         "color": "#c6c9cb",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "turned",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      180,
+      0
+     ],
+     "children": [
+      {
+       "name": "bolts",
+       "at": [
+        -0.055,
+        0.12,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 8,
+        "radius": 0.102,
+        "axis": "x"
+       },
+       "children": [
+        {
+         "name": "bolt",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.018,
+          0.035,
+          0.018
+         ],
+         "color": "#8c9196",
+         "round": 0,
+         "blend": 0,
+         "axis": "x"
+        }
+       ]
+      },
+      {
+       "name": "plug",
+       "brush": "cylinder",
+       "at": [
+        -0.155,
+        0.075,
+        0
+       ],
+       "size": [
+        0.024,
+        0.02,
+        0.024
+       ],
+       "color": "#8c9196",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.095,
+        0.007,
+        0.0
+       ],
+       "size": [
+        0.15,
+        0.014,
+        0.19
+       ],
+       "color": "#8c9196",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "web",
+       "brush": "cube",
+       "at": [
+        0.095,
+        0.035,
+        0.0
+       ],
+       "size": [
+        0.09,
+        0.05,
+        0.11
+       ],
+       "color": "#8c9196",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "toe",
+       "brush": "cube",
+       "at": [
+        -0.095,
+        0.015,
+        0.0
+       ],
+       "size": [
+        0.05,
+        0.03,
+        0.1
+       ],
+       "color": "#8c9196",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aluminium",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "turned",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      180,
+      0
+     ],
+     "children": [
+      {
+       "name": "motor",
+       "brush": "cylinder",
+       "at": [
+        0.095,
+        0.12,
+        0
+       ],
+       "size": [
+        0.152,
+        0.18,
+        0.152
+       ],
+       "color": "#a9adb0",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "fins",
+       "at": [
+        0.09,
+        0.12,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "fin",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.17,
+          0.016,
+          0.008
+         ],
+         "color": "#a9adb0",
+         "round": 0,
+         "blend": 0,
+         "repeat": {
+          "radial": 24,
+          "radius": 0.08,
+          "axis": "x"
+         }
+        }
+       ]
+      },
+      {
+       "name": "endbell",
+       "brush": "cylinder",
+       "at": [
+        0.2,
+        0.12,
+        0
+       ],
+       "size": [
+        0.194,
+        0.055,
+        0.194
+       ],
+       "color": "#a9adb0",
+       "round": 0.35,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "endcap",
+       "brush": "cylinder",
+       "at": [
+        0.232,
+        0.12,
+        0
+       ],
+       "size": [
+        0.14,
+        0.016,
+        0.14
+       ],
+       "color": "#a9adb0",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "turned",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      180,
+      0
+     ],
+     "children": [
+      {
+       "name": "terminal",
+       "brush": "cube",
+       "at": [
+        0.09,
+        0.2225,
+        0.0
+       ],
+       "size": [
+        0.12,
+        0.065,
+        0.11
+       ],
+       "color": "#44484c",
+       "round": 0.15,
+       "blend": 0
+      },
+      {
+       "name": "lid",
+       "brush": "cube",
+       "at": [
+        0.09,
+        0.2615,
+        0.0
+       ],
+       "size": [
+        0.13,
+        0.017,
+        0.12
+       ],
+       "color": "#44484c",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "gland",
+       "brush": "cylinder",
+       "at": [
+        0.08,
+        0.22,
+        0.06
+       ],
+       "size": [
+        0.032,
+        0.02,
+        0.032
+       ],
+       "color": "#2c2f32",
+       "round": 0.3,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
