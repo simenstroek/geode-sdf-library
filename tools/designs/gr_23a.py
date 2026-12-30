@@ -108,7 +108,9 @@ class Car:
         out = [side(f"w{i}", w, c, grow, .012) for i, w in enumerate(s.side_win)]
         out += [slab(f"s{i}", a, b, w+2*grow, c) for i, (a, b, w) in enumerate(s.screens)]
         return grp("panes", out, **k)
+    arch_in = None   # half width inside which a low bonnet stays whole
     def arch(s, c=DK, extra=0):
+        if s.arch_in: return [cyl(f"arch{i}", P(s.arch_in+.6, y, z), r+extra, 1.2, c, axis="x", mode="sub", mirror="x") for i, (z, y, r) in enumerate(s.arches)]
         return [cyl(f"arch{i}", P(0, y, z), r+extra, 5, c, axis="x", mode="sub") for i, (z, y, r) in enumerate(s.arches)]
     def body(s, g=0, c=None, win=True, cuts=True, n="body"):
         c = c or s.paint; kids = [s.low(g, c)]
@@ -183,6 +185,7 @@ def sports_car():
             [(2.26, .62), (1.9, .88), (1.2, .975), (-1.7, .975), (-2.27, .86)], cab=[(1.08, .72), (.02, 1.19), (-.45, 1.225), (-1.0, 1.17), (-2.0, .92), (-2.0, .7)], roofw=(.82, .84, 1.22, .55), soft=.12, csoft=.09,
             arches=((1.38, R, .40), (-1.28, R, .41)), side_win=([(.66, .88), (.05, 1.13), (-.45, 1.16), (-1.02, 1.06), (-.82, .93)],),
             screens=(((1.0, .80), (.08, 1.17), 1.28), ((-1.1, 1.14), (-1.6, 1.015), .9)))
+    s.arch_in = .62
     s.cuts = [grp("intake", [ball("i", [.99, .60, -.68], [.24, .26, .72], BLK)], mirror="x", mode="sub", blend=.03),
               grp("mouths", [xz("m", .46, .27, 2.28, .50, .17, .3, BLK, .07)], mirror="x", mode="sub"), xz("mid", 0, .22, 2.3, .26, .07, .2, BLK, .03, mode="sub"),
               xz("tailcut", 0, .62, -2.32, 1.5, .24, .2, BLK, .05, mode="sub"),
@@ -536,11 +539,11 @@ def hot_rod():
 def dragster():
     # 7.4 m long: needle nose, spindly front wheels, driver ahead of a blown V8, giant slicks, high wing
     C, K = "#6a2fb0", "#17181b"; Rf, Rr = .29, .56
-    hullk = [side("p", [(3.55, .24), (3.55, .34), (-.10, .80), (-1.35, .86), (-2.10, .66), (-2.10, .34), (-.5, .18), (3.45, .18)], C, 0, .05)] + plan([(3.62, .07), (1.8, .17), (-.10, .38), (-2.1, .36)], C, 0, .07)
+    hullk = [side("p", [(3.55, .22), (3.55, .32), (-.10, .80), (-1.35, .86), (-2.10, .66), (-2.10, .34), (-.5, .16), (3.45, .16)], C, 0, .02)] + plan([(3.60, .10), (1.8, .18), (-.10, .38), (-2.1, .36)], C, 0, .02)
     hull = grp("hull", hullk + [xz("cockpit", 0, 1.0, -.42, .46, .62, .70, K, .15, mode="sub"), seam([(1.2, .2), (1.2, .9), (1.19, .9), (1.19, .2)], C)])
     body = [hull, grp("cage", [bent("hoop", [(.26, .66, -.86), (.20, 1.26, -.92), (-.20, 1.26, -.92), (-.26, .66, -.86)], .035, C, f=.12), bent("front", [(.25, .66, -.05), (.17, 1.0, -.20), (-.17, 1.0, -.20), (-.25, .66, -.05)], .03, C, f=.1),
                               grp("bars", [rod("b", (.17, 1.0, -.20), (.18, 1.25, -.90), .028, C)], mirror="x")]),
-            xz("wing_f", 0, .19, 3.44, 1.50, .07, .34, C, .02), grp("end_f", [xz("e", .76, .20, 3.45, .04, .17, .42, C, .012)], mirror="x"),
+            xz("pylon_f", 0, .22, 3.35, .14, .08, .40, C, .03), xz("wing_f", 0, .19, 3.44, 1.50, .07, .34, C, .02), grp("end_f", [xz("e", .76, .20, 3.45, .04, .17, .42, C, .012)], mirror="x"),
             xz("wing_r", 0, 2.02, -2.78, 1.75, .07, .66, C, .03, rotate=[9, 0, 0]), grp("end_r", [xz("e", .89, 1.99, -2.78, .05, .34, .76, C, .015)], mirror="x")]
     engine = [xz("block", 0, .80, -1.48, .46, .40, .68, "#868b91", .05), grp("heads", [box("h", P(.24, 1.0, -1.48), [.22, .18, .64], CHR, rotate=[0, 0, -36], round=.3)], mirror="x"),
               xz("blower", 0, 1.16, -1.48, .36, .22, .52, "#b0b6bc", .08), grp("ribs", [xz("rb", 0, 1.16, -1.66, .41, .24, .04, CHR, .012)], repeat=lin(1, 1, 5, 0, 0, .09)), xz("hat", 0, 1.35, -1.44, .34, .17, .36, "#3a3d42", .08), xz("mouth", 0, 1.36, -1.25, .26, .09, .05, K, .02),
@@ -592,31 +595,35 @@ def feather_boa():
     pts = [(-.27, -.36), (-.04, -.43), (.22, -.39), (.34, -.25), (.24, -.11), (.02, -.07), (-.21, -.02), (-.34, .13), (-.26, .30), (-.03, .37), (.20, .35), (.36, .29)]
     q = curve([(x, 0, z) for x, z in pts], 30)
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; total = d[-1]
-    at = lambda u: np.array([np.interp(u, d, q[:, 0]), .082, np.interp(u, d, q[:, 2])])
+    at = lambda u: np.array([np.interp(u, d, q[:, 0]), .092, np.interp(u, d, q[:, 2])])
     V_, PI, OR, TE, YL = "#7256c8", "#da3a8e", "#f2922a", "#2a9fb4", "#f8c03a"
     cols = [V_, PI, YL, TE, V_, PI, OR, TE, OR, PI, TE]
     rings = int(total/.058); groups = [[] for _ in cols]
     def frame(u_, a_):
         a_ = a_/np.linalg.norm(a_); x = np.cross(a_, u_); x /= np.linalg.norm(x); z = np.cross(x, a_)
         return euler(np.column_stack([x, a_, z]))
+    def tuft(k, name, p, t, r, L, lean, c):
+        a1 = r+t*lean; a1 /= np.linalg.norm(a1); a2 = r*.42+t; a2 /= np.linalg.norm(a2)
+        b0 = p+r*.016; b1 = b0+a1*.040*L; b2 = b1+a2*.045*L
+        groups[k].append(box("a"+name, P(*((b0+b1)/2)), P(.060, .046*L, .025), c, cone=.32, rotate=frame(t, a1), blend=.008))
+        groups[k].append(box("b"+name, P(*((b1+b2)/2-a2*.009)), P(.041, .054*L, .020), c, cone=.78, rotate=frame(t, a2), blend=.008))
     for i in range(rings):
         u = total*(i+.5)/rings; p = at(u); t = at(min(total, u+.012))-at(max(0, u-.012)); t /= np.linalg.norm(t)
         n = np.cross([0, 1, 0], t); up_ = np.array([0, 1., 0]); k = min(len(cols)-1, int(u/total*len(cols)))
         for j in range(6):
-            ph = math.radians(j*60+(30 if i % 2 else 0)+12*math.sin(i*2.3))
+            ph = math.radians(j*60+i*31+14*math.sin(i*2.3+j))
             r = math.cos(ph)*n+math.sin(ph)*up_
-            L = 1.0+.14*math.sin(i*3.1+j*1.7)
-            a1 = r*1.0+t*.55; a1 /= np.linalg.norm(a1); a2 = r*.45+t*1.0; a2 /= np.linalg.norm(a2)
-            b0 = p+r*.018; b1 = b0+a1*.040*L; b2 = b1+a2*.044*L
-            c = cols[k] if j % 3 else hexa(cols[k], 1.12)
-            groups[k].append(box(f"a{i}_{j}", P(*((b0+b1)/2)), P(.050, .044*L, .022), c, cone=.32, rotate=frame(t, a1), blend=.006))
-            groups[k].append(box(f"b{i}_{j}", P(*((b1+b2)/2-a2*.005)), P(.033, .055*L, .017), c, cone=.94, rotate=frame(t, a2), blend=.006))
+            L = 1.0+.30*math.sin(i*3.1+j*1.7)
+            tuft(k, f"{i}_{j}", p, t, r, L, .55+.25*math.sin(i*1.9+j*2.9), hexa(cols[k], 1.14) if j % 2 else cols[k])
+    for j in range(5):   # the tail end, which would otherwise show the cord
+        t = at(.012)-at(0); t /= np.linalg.norm(t); n = np.cross([0, 1, 0], t); ph = math.radians(j*72+18)
+        tuft(0, f"end{j}", at(.01), -t, math.cos(ph)*n+math.sin(ph)*np.array([0, 1., 0]), 1.0, 1.1, cols[0])
     # the first ring of the far end points back so both ends close
     core = []
     m = 36
     for i in range(m):
         a, b = at(total*i/m), at(total*(i+1)/m); k = min(len(cols)-1, int((i+.5)/m*len(cols)))
-        groups[k].insert(0, rod(f"core{i}", a, b, .04, cols[k], round_=1))
+        groups[k].insert(0, rod(f"core{i}", a, b, .041, cols[k], round_=1))
     boa = grp("boa", [grp(f"seg{i}", g) for i, g in enumerate(groups)] + [bx("floor", -.8, .8, -.3, 0, -.8, .8, cols[0], mode="sub")])
     return "Feather boa laid in an S: a cord ringed with pointed, curled tufts all swept one way, in bands of violet, pink, yellow, teal and orange", [layer("Feather", "feather", [boa], rough=.9)], {"mount": "surface", "setting": ["home", "shop"]}
 
