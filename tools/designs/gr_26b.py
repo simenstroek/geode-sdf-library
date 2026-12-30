@@ -26,11 +26,10 @@ def uhead(c, mz=None, w=1.0, mw=1.0, deep=1.0, ear=(.34, .16), inner="#8a6450", 
 
 from he01 import rot as rot_
 def put(h, at, pitch, ln): return h.place(at, (pitch, 0, 0), ln), (lambda x, y, z: A(at)+rot_([pitch, 0, 0]) @ (A([x, y, z])*ln))
-from he01 import rot as rot_
 
 def rel(p, pts): return [(p[0]+x, p[1]+y, p[2]+z, r) for x, y, z, r in pts]
 def tine(n, pts, c="#b49a78"): return spl(n, pts, c, .015, **MX)
-def rings(n, pts, us, c, fat=1.22, width=.018):
+def rings(n, pts, us, c, fat=1.16, width=.03):
     """raised ridges round a horn spline at the shares us of its length"""
     pt = curve(pts, 30); out = []
     for i, u in enumerate(us):
@@ -90,8 +89,6 @@ def hyrax():
     h.line("mouth", [(.93, -.18), (.78, -.19), (.64, -.16)], .014, F, deep=.012)
     h.eye((.14, .06, .50), 48, .085, .072, 4, sink=.08, iris="#1a0c06", el=5)
     h.ear((.24, .24, .16), (-5, 25, -35), .20, .24, c=D, inner="#4a362a", kind="round")
-    for i, (y, z) in enumerate(((-.07, .88), (-.11, .86))):
-        h.coat.append(spl(f"whisk{i}", [(.07, y, z, .012), (.24, y-.01-.02*i, z-.02, .011), (.38, y-.05-.03*i, z-.09, .010)], "#3a2e28", .005, **MX))
     hd, _ = put(h, (0, 1.06, .66), 10, .70)
     back = patches("back", core+neck, [patch("b", (0, 1.36, -.4), (.95, .50, 1.6))], D, .008, blend=.1)
     under = patches("under", core+neck+limbs, [patch("u", (0, .24, .1), (1.0, .55, 1.6)), patch("bib", (0, .60, .82), (.56, .60, .40))], LT, .011, blend=.1)
@@ -138,7 +135,7 @@ def water_buffalo():
     hd, P = put(h, (0, 1.46, 1.08), 42, .66)
     o = P(0, .17, .12)
     hp = rel(o, [(.05, 0, 0, .092), (.28, .03, -.04, .082), (.52, .10, -.13, .064), (.62, .27, -.20, .046), (.52, .42, -.24, .016)])
-    boss = [spl("boss", rel(o, [(-.14, .01, 0, .058), (0, .045, .01, .070), (.14, .01, 0, .058)]), H, .02), spl("horn", hp, H, .025, **MX), *rings("ridge", hp, (.12, .20, .28, .36, .44), "#665a4c", 1.10, .022)]
+    boss = [spl("boss", rel(o, [(-.14, .01, 0, .058), (0, .045, .01, .070), (.14, .01, 0, .058)]), H, .02), spl("horn", hp, H, .025, **MX), *rings("ridge", hp, (.12, .20, .28, .36, .44), "#665a4c", 1.08, .035)]
     tail = [spl("tail", [(0, 1.38, -.90, .06), (0, 1.15, -1.03, .042), (0, .70, -1.02, .034)], C, .03), spl("switch", [(0, .76, -1.02, .044), (0, .58, -1.02, .085), (0, .34, -1.00, .018)], "#2a2422", .015)]
     return done("Water buffalo standing: massive slate-black bovine with wide ridged horns sweeping out, back and up in a crescent, broad muzzle, drooping side ears and a tufted tail.",
                 b.core[:1], [*b.coat, *neck, *hd["coat"], *tail], P(0, .17, .30), .36, meat="beef", eyes=hd["eyes"], horn=[*b.horn, *boss], thick=.09, g=.9, setting=("farm",))
@@ -223,7 +220,7 @@ def ibex():
     hd, P = put(h, (0, 1.17, .61), 38, .33)
     o = P(0, .19, .20)
     hp = rel(o, [(.040, -.02, 0, .040), (.085, .24, -.05, .036), (.15, .36, -.24, .030), (.21, .30, -.45, .022), (.24, .16, -.52, .009)])
-    horns = [spl("horn", hp, H, .015, **MX), *rings("knob", hp, (.10, .18, .26, .34, .42, .50, .58, .66, .74), "#9e8a72", 1.24, .022)]
+    horns = [spl("horn", hp, H, .015, **MX), *rings("knob", hp, (.10, .18, .26, .34, .42, .50, .58, .66, .74), "#9e8a72", 1.20, .03)]
     chin = P(0, -.17, .72)
     bd = [beard("beard", chin+A([0, .02, 0]), .17, .030, D)]
     recolour(b.coat, ("_forearm", "_gaskin", "_joint", "_cannon", "_pastern"), D)
@@ -266,7 +263,7 @@ def bighorn_sheep():
     hd, P = put(h, (0, 1.22, .66), 30, .34)
     o = P(0, .17, .20)
     hp = rel(o, [(.055, -.01, 0, .066), (.150, .045, -.10, .066), (.215, -.035, -.20, .058), (.240, -.19, -.15, .048), (.245, -.24, .00, .037), (.265, -.17, .12, .026), (.34, -.08, .15, .008)])
-    horns = [spl("horn", hp, H, .012, **MX), *rings("ridge", hp, (.08, .15, .22, .29, .36, .43, .50, .57), "#9c7e5a", 1.10, .016)]
+    horns = [spl("horn", hp, H, .012, **MX), *rings("ridge", hp, (.08, .15, .22, .29, .36, .43, .50, .57), "#9c7e5a", 1.06, .03)]
     recolour(b.coat, ("_forearm", "_gaskin", "_joint", "_cannon", "_pastern"), D)
     pale = patches("pale", b.coat[:10], [patch("rump", (0, .86, -.58), (.40, .40, .24)), patch("belly", (0, .50, -.04), (.34, .10, .62))], W, .007, blend=0, only=(*TRUNK, "hl_ham", "hr_ham"))
     tail = [spl("tail", [(0, .86, -.53, .032), (0, .76, -.60, .022)], D, .015)]
