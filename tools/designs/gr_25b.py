@@ -73,10 +73,11 @@ def gift_basket():
     basket += [grp(f"stake{i}", [rod("s", [.134, .012, 0], [.180, .140, 0], .0065, Wk)], rotate=[0, i*22.5, 0]) for i in range(16)]
     pts = [(.172*math.cos(math.radians(a)), .140+.245*math.sin(math.radians(a)), -.012) for a in range(0, 181, 15)]
     basket += [bent("handle", pts, .011, Wk)]
-    straw = [cyl("bed", [0, .100, 0], .158, .05, "#e2c878", round=.3)]
-    fr = [("a1", (-.095, .160, .062), .078, Rd), ("lemon", (.005, .166, .100), .074, Ye), ("a2", (.090, .155, .070), .066, "#d8622c"), ("pear", (-.115, .175, -.025), .072, Gr),
+    straw = [cyl("bed", [0, .112, 0], .158, .05, "#e2c878", round=.3)]
+    fr = [("a1", (-.095, .160, .062), .078, Rd), ("lemon", (.005, .150, .098), .074, Ye), ("a2", (.090, .155, .070), .066, "#d8622c"), ("pear", (-.115, .175, -.025), .072, Gr),
           ("l2", (-.035, .210, .030), .070, Ye), ("a3", (.050, .205, .030), .068, Rd), ("a4", (-.080, .200, .040), .060, Gr)]
-    fruit = [el(n, p, (d, d*.95, d), c) for n, p, d, c in fr] + [el("neck", (-.115, .213, -.025), (.038, .05, .038), Gr, blend=.014)] + [rod(f"stalk_{n}", [p[0], p[1]+d*.4, p[2]], [p[0]+.006, p[1]+d*.6, p[2]], .0042, "#6a4a28") for n, p, d, c in fr[:3]]
+    fr = [(n, (p[0], p[1]+.018, p[2]), d, c) for n, p, d, c in fr]
+    fruit = [el(n, p, (d, d*.95, d), c) for n, p, d, c in fr] + [el("neck", (-.115, .231, -.025), (.038, .05, .038), Gr, blend=.014)] + [rod(f"stalk_{n}", [p[0], p[1]+d*.4, p[2]], [p[0]+.006, p[1]+d*.6, p[2]], .0042, "#6a4a28") for n, p, d, c in fr[:3]]
     jar = [cyl("jar", [.108, .187, -.010], .033, .11, "#a83a48", round=.3)]
     lid = [cyl("lid", [.108, .247, -.010], .035, .022, "#e0b848", round=.2)]
     gift = [grp("present", [box("carton", [0, 0, 0], [.11, .13, .06], "#3f7a54", round=.06), box("band", [0, 0, 0], [.022, .136, .066], Cr)], at=[-.035, .215, -.068], rotate=[0, 8, 7]),
@@ -85,7 +86,7 @@ def gift_basket():
     bow = [spl("loop", [(0, .385, .002, .012), (.050, .420, .006, .013), (.082, .395, .008, .012), (.055, .370, .006, .012), (0, .385, .002, .012)], Rd, 0, mirror="x"),
            spl("tail", [(.008, .382, .004, .012), (.030, .345, .016, .012), (.052, .300, .014, .011)], Rd, mirror="x"), el("knot", (0, .385, .004), (.040, .036, .036), Rd)]
     return "Gift basket: round wicker basket with a high handle, full of fruit, a jar and presents, red bow and cellophane frill", [layer("Wicker", "wicker", basket), layer("Straw", "straw", straw), layer("Fruit", "fruit", fruit, rough=.4), layer("Ceramic_jar", "ceramic", jar, hollow=True),
-        layer("Tin_lid", "tin", lid), layer("Cardboard", "cardboard", gift, hollow=True), layer("Plastic_wrap", "plastic", wrap, rough=.1), layer("Silk_bow", "silk", bow)], {"mount": "surface", "setting": ["home", "shop"]}
+        layer("Tin_lid", "tin", lid), layer("Cardboard", "cardboard", gift, hollow=True), layer("Plastic_wrap", "plastic", wrap, rough=.1), layer("Silk_bow", "silk", bow)], {"mount": "surface", "setting": ["home"]}
 
 
 @piece("red_carpet")
@@ -94,9 +95,9 @@ def red_carpet():
     Rd, Rr, G = "#b51f28", "#8e1420", "#d9ad45"
     carpet = [box("runner", [0, .022, 0], [1.5, .044, 4.2], Rd, round=.012), grp("hem", [box("l", [.66, .044, 0], [.03, .02, 3.98], Rd, mirror="x"), box("e", [0, .044, 1.99], [1.35, .02, .03], Rd, mirror="z")], mode="seam", blend=.007)]
     zs = (-1.7, 0, 1.7)
-    posts = [grp("post", [lathe("p", [0, 0, 0], [[.17, 0], [.172, .03], [.14, .055], [.05, .08], [.032, .12], [.030, .90], [.048, .915], [.048, .94], [.025, .96], [.022, .985]], G), ball("knob", [0, 1.03, 0], .10, G)], at=[1.0, 0, z], mirror="x") for z in zs]
-    ropes = [bent(f"rope{i}", [(1.0, .925, a+(b-a)*t/8) if t in (0, 8) else (1.0, .925-.30*4*(t/8)*(1-t/8), a+(b-a)*t/8) for t in range(9)], .030, Rr, mirror="x") for i, (a, b) in enumerate(zip(zs, zs[1:]))]
-    return "Red carpet: long runner flanked by brass posts with sagging velvet ropes", [layer("Velvet", "velvet", carpet, rough=.95), layer("Brass", "brass", posts, hollow=True, finish="polished"), layer("Rope_velvet", "velvet", ropes, rough=.85)], {"setting": ["city", "theatre"]}
+    posts = [grp("post", [lathe("p", [0, 0, 0], [[.17, 0], [.172, .03], [.14, .055], [.05, .08], [.040, .12], [.038, .90], [.048, .915], [.048, .94], [.025, .96], [.022, .985]], G), ball("knob", [0, 1.03, 0], .10, G)], at=[.89, 0, z], mirror="x") for z in zs]
+    ropes = [bent(f"rope{i}", [(.89, .925, a+(b-a)*t/8) if t in (0, 8) else (.89, .925-.30*4*(t/8)*(1-t/8), a+(b-a)*t/8) for t in range(9)], .035, Rr, mirror="x") for i, (a, b) in enumerate(zip(zs, zs[1:]))]
+    return "Red carpet: long runner flanked by brass posts with sagging velvet ropes", [layer("Velvet", "velvet", carpet, rough=.95), layer("Brass", "brass", posts, hollow=True, finish="polished"), layer("Rope_velvet", "velvet", ropes, rough=.85)], {"setting": ["home"]}
 
 
 @piece("ballroom_floor")
@@ -112,7 +113,7 @@ def ballroom_floor():
             for k in range(4):
                 o = -s/2+w*(k+.5); c = tones[(k+i*3+j) % 4]
                 slats.append(box(f"s{i}{j}{k}", P(x+(o if ax else 0), .09, z+(0 if ax else o)), P(w-.006 if ax else s-.006, .02, s-.006 if ax else w-.006), c, round=.02))
-    return "Ballroom floor: square section of basket-weave parquet in a dark wooden frame", [layer("Oak", "oak", slats, finish="varnished", rough=.3), layer("Wood_frame", "lumber", base+frame_, finish="varnished", rough=.35)], {"setting": ["home", "theatre"]}
+    return "Ballroom floor: square section of basket-weave parquet in a dark wooden frame", [layer("Oak", "oak", slats, finish="varnished", rough=.3), layer("Wood_frame", "lumber", base+frame_, finish="varnished", rough=.35)], {"setting": ["home"]}
 
 
 def star5(n, at, R_, r, t, c):
@@ -127,41 +128,42 @@ def star5(n, at, R_, r, t, c):
 def christmas_tree():
     # 2 m to the top of the star, lowest boughs 1.4 m across
     G, G2, Dk, Au, Rd = "#3f7a3a", "#356a34", "#2c5630", "#e7bc48", "#c4302c"
-    tiers = [(.34, .70, 11), (.56, .61, 10), (.78, .52, 9), (.99, .43, 9), (1.19, .35, 8), (1.38, .27, 7), (1.55, .19, 6)]   # tip height, reach, boughs
+    tiers = [(.36, .70, 9), (.62, .59, 8), (.87, .49, 8), (1.11, .39, 7), (1.34, .29, 6), (1.54, .20, 5)]   # tip height, reach, boughs
     boughs, tips = [], []
     for i, (y, r, n) in enumerate(tiers):
         l = r/math.cos(math.radians(24)); root = y+l*math.sin(math.radians(24))
         for k in range(n):
             a = 360*k/n+i*17; c = G if (k+i) % 2 else G2
-            kids = [el("spray", (0, 0, l*.50), (l*.40, l*.17, l*.95), c), el("lobe", (l*.15, -.012, l*.56), (l*.17, l*.11, l*.50), c, rotate=[0, 30, 0], blend=.012, mirror="x"),
-                    el("tip", (0, .012, l*.90), (l*.14, l*.10, l*.30), c, rotate=[-18, 0, 0], blend=.02)]
+            kids = [el("spray", (0, 0, l*.52), (l*.48, l*.22, l*.98), c), el("lobe", (l*.17, -.014, l*.56), (l*.22, l*.15, l*.56), c, rotate=[0, 30, 0], mirror="x")]
             boughs.append(grp(f"bough{i}_{k}", kids, at=[0, round(root, 4), 0], rotate=[24, round(a, 1), 0]))
-            tips.append((i, k, P(sn(a)*r*.93, y-.012, cs(a)*r*.93)))
+            tips.append((i, k, P(sn(a)*r*.99, y-.006, cs(a)*r*.99)))
     core = [lathe("core", [0, 0, 0], [[.20, .36], [.42, .46], [.24, .90], [.15, 1.25], [.06, 1.60], [.022, 1.82]], Dk)]
     trunk = [cyl("trunk", [0, .22, 0], .055, .42, "#6a4428"), box("foot", [0, .035, 0], [.52, .07, .08], "#6a4428", round=.1), box("foot2", [0, .035, 0], [.08, .07, .52], "#6a4428", round=.1)]
     balls_red, balls_gold = [], []
     for i, k, p in tips:
-        if i < 6 and (k+i) % 2 == 0:
-            (balls_red if (k//2+i) % 2 else balls_gold).append(ball(f"b{i}_{k}", [p[0], p[1]-.028, p[2]], .075 if i < 4 else .062, Rd if (k//2+i) % 2 else Au))
+        if i < 5 and (k+i) % 2 == 0:
+            (balls_red if (k//2+i) % 2 else balls_gold).append(ball(f"b{i}_{k}", [p[0], p[1]-.034, p[2]], .096 if i < 3 else .080, Rd if (k//2+i) % 2 else Au))
     env = lambda y: next((a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]) for a, b in zip(tiers, tiers[1:]) if y <= b[0]), tiers[-1][1])
-    N, gar = 96, []
+    N, gar = 44, []
     for k in range(N+1):
-        t = k/N; y = .48+1.05*t; a = math.radians(20+360*3.6*t); r = env(y+.06)*.90+.012
-        gar.append((r*math.sin(a), y+.018*math.sin(k*math.pi/4), r*math.cos(a)))
-    garland = [bent("garland", gar, .013, Au, f=.03, seg=1)]
+        t = k/N; y = .48+1.05*t; a = math.radians(20+360*3.2*t); r = env(y+.06)*.90+.012
+        gar.append((r*math.sin(a), y+.018*math.sin(k*math.pi/2), r*math.cos(a)))
+    garland = [bent("garland", gar, .014, Au, f=.02, seg=1)]
     star = [star5("star", [0, 1.89, 0], .125, .055, .035, Au), cyl("socket", [0, 1.78, 0], .024, .07, Au)]
     return "Christmas tree: layered drooping boughs, red and gold baubles, a gold bead garland and a gold star, on a cross foot", [layer("Leaf", "leaf", boughs+core, rough=.85), layer("Log", "log", trunk), layer("Plastic_red", "plastic", balls_red, hollow=True, finish="glazed", rough=.15),
-        layer("Plastic_gold", "plastic", balls_gold+garland, hollow=True, finish="gilded", rough=.25, metal=.6), layer("Tin_star", "tin", star, finish="gilded", metal=.7)], {"setting": ["home", "city"]}
+        layer("Plastic_gold", "plastic", balls_gold+garland, hollow=True, finish="gilded", rough=.25, metal=.6), layer("Tin_star", "tin", star, finish="gilded", metal=.7)], {"setting": ["home"]}
 
 
 @piece("christmas_ornament")
 def christmas_ornament():
     # glass bauble 8 cm, gold cap, loop and hook, 14 cm over all
     Gl, Au = "#dfeaee", "#d9ac44"
-    glass = [shell("bauble", [[.004, 0], [.020, .004], [.033, .014], [.040, .033], [.040, .047], [.033, .066], [.020, .076], [.010, .080]], .0016, Gl)]
+    glass = [ball("bauble", [0, .040, 0], .080, Gl), ball("air", [0, .040, 0], .0768, Gl, mode="sub"), cyl("neck", [0, .0785, 0], .011, .006, Gl)]
     stars = []
-    for i, (az, el_, s) in enumerate(((0, 8, .016), (38, -28, .010), (-42, 30, .011), (75, 14, .013), (-80, -18, .014), (130, 20, .012), (185, -5, .016), (232, 28, .010), (285, 2, .012), (20, 42, .008), (-18, -35, .008))):
-        stars.append(grp(f"star{i}", [grp("s", [el("a", (0, 0, .0400), (s, s*.22, .0016), Au), el("b", (0, 0, .0400), (s*.22, s, .0016), Au), el("d", (0, 0, .0400), (s*.42, s*.42, .0016), Au)])], at=[0, .040, 0], rotate=[-el_, az, 0]))
+    for i, (az, el_, s) in enumerate(((0, 6, .024), (38, -28, .015), (-42, 28, .017), (72, 12, .020), (-80, -18, .021), (130, 20, .018), (185, -5, .022), (232, 28, .015), (285, 2, .018), (20, 40, .012), (-20, -36, .013))):
+        tri = [el("a", (0, 0, .039), (s, s*.22, .012), Au), el("b", (0, 0, .039), (s*.22, s, .012), Au), el("d", (0, 0, .039), (s*.42, s*.42, .012), Au),
+               ball("out", [0, 0, 0], .0813, Au, mode="intersect"), ball("in", [0, 0, 0], .0790, Au, mode="sub")]
+        stars.append(grp(f"star{i}", [grp("s", tri)], at=[0, .040, 0], rotate=[-el_, az, 0]))
     cap = [lathe("cap", [0, 0, 0], [[.0135, .0775], [.0135, .091], [.011, .093]], Au), grp("crimp", [box("cut", [0, .0775, .0135], [.0035, .008, .008], Au)], mode="sub", repeat=rad(1, 0))]
     cap = [cap[0]] + [cyl(f"scallop{i}", [.0128*sn(i*36), .079, .0128*cs(i*36)], .0036, .006, Au, round=1) for i in range(10)]
     hook = [torus("loop", [0, .0995, 0], .0075, .0012, Au, axis="z"), bent("hook", [(0, .106, 0), (0, .132, 0), (.002, .138, 0), (.008, .139, 0), (.011, .134, 0)], .0011, Au, f=.004)]
@@ -174,7 +176,7 @@ def christmas_lights():
     Cd = "#26452f"
     N = 110; pts = []
     for k in range(N+1):
-        t = k/N; a = 2*math.pi*2.25*t; r = .235-.125*t+.008*math.sin(5*a)
+        t = k/N; a = 2*math.pi*2.6*t; r = .245-.175*t+.008*math.sin(5*a)
         pts.append((r*math.sin(a), .013+.004*math.sin(3*a), r*math.cos(a)))
     cord = [bent("cord", pts, .0062, Cd, f=.03, seg=1), bent("end", [pts[0], (.05, .011, .262), (.11, .011, .265)], .0062, Cd), box("plug", [.125, .014, .266], [.042, .028, .030], Cd, round=.3, rotate=[0, 6, 0])]
     cols = ["#f0c02c", "#d8332c", "#2faa4a", "#2a7fd8"]
@@ -182,8 +184,8 @@ def christmas_lights():
     for i in range(22):
         k = int(2+i*(N-4)/21); p = pts[k]; q = pts[k+1]
         out = math.degrees(math.atan2(p[0], p[2])); yaw = out+(28 if i % 2 else -28)
-        socks.append(grp(f"sock{i}", [cyl("s", [0, 0, .014], .009, .022, Cd, axis="z", round=.2)], at=[p[0], .0135, p[2]], rotate=[0, round(yaw, 1), 0]))
-        bulbs[i % 4].append(grp(f"bulb{i}", [small("g", [(0, 0, .026, .0095), (0, 0, .040, .0135), (0, 0, .054, .009), (0, 0, .066, .0022)], cols[i % 4])], at=[p[0], .0135, p[2]], rotate=[0, round(yaw, 1), 0]))
+        socks.append(grp(f"sock{i}", [cyl("s", [0, 0, .014], .009, .022, Cd, axis="z", round=.2)], at=[p[0], .0175, p[2]], rotate=[0, round(yaw, 1), 0]))
+        bulbs[i % 4].append(grp(f"bulb{i}", [small("g", [(0, 0, .026, .012), (0, 0, .044, .0175), (0, 0, .062, .011), (0, 0, .078, .0025)], cols[i % 4])], at=[p[0], .0175, p[2]], rotate=[0, round(yaw, 1), 0]))
     return "Christmas lights: coiled green string with red, yellow, green and blue bulbs, unlit", [layer("Plastic_cord", "plastic", cord+socks, rough=.5), layer("Plastic_bulbs", "plastic", sum(bulbs, []), hollow=True, rough=.08)], {"mount": "surface", "setting": ["home"]}
 
 
@@ -196,8 +198,8 @@ def christmas_stocking():
     def zone(n, shapes, g=.0022): return grp(n, [sock("skin", W, g), grp("keep", shapes, mode="intersect")])
     mouth = lambda: cyl("mouth", [-.050, .44, 0], .056, .16, Rd, mode="sub")
     red = [grp("red", [sock("s", Rd), cyl("top", [-.050, .50, 0], .2, .16, Rd, mode="sub"), mouth()])]
-    zig = [box(f"d{i}", P(-.13+i*.030, .268+(.010 if i % 2 else -.010), 0), [.020, .020, .3], W, rotate=[0, 0, 45]) for i in range(9)]
-    zig += [box(f"e{i}", P(-.13+i*.026, .172, 0), [.013, .013, .3], W, rotate=[0, 0, 45]) for i in range(10)]
+    zig = [box(f"d{i}", P(-.13+i*.030, .268+(.010 if i % 2 else -.010), 0), [.020, .020, .3], W, rotate=[0, 0, 45]) for i in range(1, 6)]
+    zig += [box(f"e{i}", P(-.13+i*.026, .172, 0), [.013, .013, .3], W, rotate=[0, 0, 45]) for i in range(1, 8)]
     white = [zone("toe", [cyl("t", [.160, .070, 0], .072, .3, W, axis="z")]), zone("heel", [cyl("h", [-.098, .068, 0], .064, .3, W, axis="z")]),
              zone("stripe", [box("a", [0, .315, 0], [.5, .018, .3], W), box("b", [0, .221, 0], [.5, .018, .3], W)]), zone("zig", zig)]
     cuff = [grp("cuff", [cyl("band", [0, 0, 0], .5, 1, W), ]) ]
@@ -215,8 +217,15 @@ def christmas_star():
     Au, Au2 = "#e2b74e", "#c99a34"
     rays = []
     for i in range(8):
-        L, w = (.160, .060) if i % 2 == 0 else (.122, .050)
-        rays.append(grp(f"ray{i}", [S("polygon", "r", [0, L/2, 0], [w, L, .046 if i % 2 == 0 else .036], Au if i % 2 == 0 else Au2, points=4, cone=.93)], at=[0, .160, 0], rotate=[0, 0, i*45]))
+        L, w, t = (.162, .036, .030) if i % 2 == 0 else (.122, .030, .022)
+        c = Au if i % 2 == 0 else Au2
+        kids = [bx("stock", -w, w, -.004, L, -t, t, c)]
+        for sx in (1, -1):
+            for sz in (1, -1):
+                n = np.array([sx*L*t, t*w, sz*L*w]); n /= np.linalg.norm(n)
+                B_ = .5; mid = np.array([sx*w/3, L/3, sz*t/3])
+                kids.append(box(f"f{sx}{sz}", P(*(mid-n*B_/2)), [B_, B_, B_], c, rotate=P(-math.degrees(math.asin(n[1])), math.degrees(math.atan2(n[0], n[2])), 0), mode="intersect"))
+        rays.append(grp(f"ray{i}", kids, at=[0, .160, 0], rotate=[0, 0, i*45]))
     hang = [torus("ring", [0, .329, 0], .012, .0035, Au, axis="z")]
     return "Christmas star: gold tree topper with eight ridged rays and a hanging ring", [layer("Tin", "tin", rays+hang, finish="gilded", metal=.75, rough=.3)], {"mount": "surface", "setting": ["home"]}
 
@@ -236,8 +245,8 @@ def christmas_wreath():
     def on(a, r=Rr, z=.105): return (r*sn(a), C[1]+r*cs(a), z)
     cones = []
     for i, a in enumerate((62, 108, 222, 262, 305)):
-        kids = [lathe("c", [0, 0, 0], [[.012, -.040], [.028, -.026], [.022, -.017], [.032, -.006], [.024, .004], [.028, .014], [.018, .023], [.020, .028], [.006, .040]], Br)]
-        cones.append(grp(f"cone{i}", kids, at=P(*on(a, z=.100)), rotate=[0, 0, 30 if i % 2 else -35]))
+        kids = [lathe("c", [0, 0, 0], [[.012, -.042], [.035, -.028], [.024, -.020], [.032, -.010], [.019, -.002], [.025, .008], [.012, .016], [.017, .025], [.004, .045]], Br)]
+        cones.append(grp(f"cone{i}", kids, size=1.25, at=P(*on(a, z=.100)), rotate=[0, 0, 30 if i % 2 else -35]))
     berries = []
     for i, a in enumerate((45, 90, 160, 200, 243, 285)):
         x, y, z = on(a, Rr+(.022 if i % 2 else -.022), .108)
@@ -253,23 +262,20 @@ def christmas_wreath():
 def christmas_cracker():
     # 32 cm long, 6 cm thick, lying at a slant
     Rd, Au, In = "#c42b30", "#dcae46", "#f2ece0"
-    def L(n, x, prof, c, **k): return lathe(n, [x, .031, 0], prof, c, axis="x", **k)
-    mid = [cyl("body", [0, .031, 0], .031, .150, Rd, axis="x", round=.08)]
+    def L(n, x, prof, c, **k): return lathe(n, [x, .037, 0], prof, c, axis="x", **k)
+    mid = [cyl("body", [0, .037, 0], .0325, .150, Rd, axis="x", round=.08)]
     ends = []
     for s, x in ((-1, -.132), (1, .132)):
-        ends += [grp(f"end{s}", [cyl("tube", [x, .031, 0], .029, .060, Rd, axis="x", round=.06), cyl("bore", [x+s*.02, .031, 0], .0245, .06, In, axis="x", mode="sub")])]
-    neck = [cyl("neck", [s*.088, .031, 0], .012, .040, Rd, axis="x") for s in (-1, 1)]
+        ends += [grp(f"end{s}", [cyl("tube", [x, .037, 0], .029, .060, Rd, axis="x", round=.06), cyl("bore", [x+s*.02, .037, 0], .0245, .06, In, axis="x", mode="sub")])]
+    neck = [cyl("neck", [s*.088, .037, 0], .012, .040, Rd, axis="x") for s in (-1, 1)]
     for s in (-1, 1):
         for x, big in ((s*.078, -s), (s*.099, s)):
-            neck.append(L(f"pleat{s}{int(x*1000)}", x, [[.011, -.011], [.029, .011]] if big > 0 else [[.029, -.011], [.011, .011]], Rd))
-    gold = [ring_ for s in (-1, 1) for ring_ in (torus(f"rim{s}", [s*.160, .031, 0], .0272, .0030, Au, axis="x"), torus(f"hoop{s}", [s*.116, .031, 0], .0290, .0024, Au, axis="x"), torus(f"mid{s}", [s*.062, .031, 0], .0310, .0022, Au, axis="x"),
-                                                     torus(f"tie{s}", [s*.0885, .031, 0], .0128, .0030, Au, axis="x"))]
-    gold += [grp(f"fr{s}{i}", [grp("f", [poly("p", [(0, -.004), (.034, -.011), (.030, 0), (.034, .011), (0, .004)] if False else [(0, -.004), (.036, -.010), (.036, .010), (0, .004)], -.0022, .0022, Au)], rotate=[0, 0, 0])], at=[s*.0885, .031, 0], rotate=[a, 0, 90 if s > 0 else 90]) for s in (-1, 1) for i, a in enumerate(())]
-    for s in (-1, 1):
-        for a in (-35, 35, 145, 215):
-            gold.append(grp(f"rib{s}{a}", [box("r", [0, .030, 0], [.009, .046, .0035], Au, rotate=[0, 0, s*-22])], at=[s*.0885, .031, 0], rotate=[a, 0, 0]))
+            neck.append(L(f"pleat{s}{int(x*1000)}", x, [[.011, -.011], [.0365, .011]] if big > 0 else [[.0365, -.011], [.011, .011]], Rd))
+    gold = [ring_ for s in (-1, 1) for ring_ in (torus(f"rim{s}", [s*.160, .037, 0], .0272, .0030, Au, axis="x"), torus(f"hoop{s}", [s*.116, .037, 0], .0290, .0024, Au, axis="x"), torus(f"mid{s}", [s*.062, .037, 0], .0325, .0024, Au, axis="x"),
+                                                     torus(f"tie{s}", [s*.0885, .037, 0], .0128, .0030, Au, axis="x"))]
+    gold += [torus(f"frill{s}{int(x*1000)}", [x, .037, 0], .0340, .0028, Au, axis="x") for s in (-1, 1) for x in (s*.0680, s*.1090)]
     for a in (0, 70, 180, 290):
-        gold.append(grp(f"star{a}", [star5("s", [0, 0, .0308], .022, .010, .0035, Au)], at=[0, .031, 0], rotate=[a-25, 0, 0]))
+        gold.append(grp(f"star{a}", [star5("s", [0, 0, .0326], .023, .0105, .0035, Au)], at=[0, .037, 0], rotate=[a-25, 0, 0]))
     turn = lambda n, s: [grp(n, s, rotate=[0, 32, 0])]
     return "Christmas cracker: red paper tube with pinched, frilled necks, gold bands and stars", [layer("Paper_red", "paper", turn("r", mid+ends+neck), hollow=True, rough=.45), layer("Paper_gold", "paper", turn("g", gold), finish="gilded", metal=.6, rough=.35)], {"mount": "surface", "setting": ["home"]}
 
@@ -300,13 +306,13 @@ def sleigh():
     runners += [bent(f"strut{int(z*10)}{i}", [(a, .04, z), (a+.02, .20, z), (b, .40, z)], .026, G) for z in (-.38, .38) for i, (a, b) in enumerate(((-.54, -.46), (-.05, -.05), (.44, .34)))]
     runners += [rod(f"cross{i}", [u, .22, -.38], [u, .22, .38], .022, G) for i, u in enumerate((-.52, .46))]
     turn = lambda n, s: [grp(n, s, rotate=[0, -90, 0], at=[0, -.005, -.04])]
-    return "Sleigh: red carved sleigh with a high tufted seat, curled front, gold trim and curled runners, empty", [layer("Wood", "lumber", turn("b", body), hollow=True, finish="varnished", rough=.3), layer("Velvet", "velvet", turn("s", seat), hollow=True), layer("Brass", "brass", turn("t", trim+runners), finish="polished")], {"setting": ["winter", "outdoors"]}
+    return "Sleigh: red carved sleigh with a high tufted seat, curled front, gold trim and curled runners, empty", [layer("Wood", "lumber", turn("b", body), hollow=True, finish="varnished", rough=.3), layer("Velvet", "velvet", turn("s", seat), hollow=True), layer("Brass", "brass", turn("t", trim+runners), finish="polished")], {"setting": ["home"]}
 
 
 @piece("reindeer_with_red_nose")
 def reindeer():
     # young reindeer figure, 55 cm at the shoulder, about 1.15 m to the antler tips
-    C, D, W, H, Au = "#c07c44", "#8a5430", "#f2e6d0", "#3a2a22", "#7a4c2c"
+    C, D, W, H, Au = "#d6955a", "#8a5430", "#f2e6d0", "#3a2a22", "#7a4c2c"
     b = hbody(H=.56, L=.50, belly=.31, r=.135, t=.070, c=C, hoof=dict(r=.040, h=.055, horn=H, cloven=True), step=.07)
     neck = [spl("neck", [(0, .47, .15, .098), (0, .62, .23, .070), (0, .74, .27, .062)], C, .045)]
     h = Head(C)
@@ -332,7 +338,7 @@ def reindeer():
     ls = [l for l in ls if l[2]]
     lo, hi = zip(*[bounds(l[2]) for l in ls]); lo, hi = np.min(lo, 0), np.max(hi, 0); off = A([0, -lo[1], -(lo[2]+hi[2])/2])
     out = [layer(n, m, [grp(n, s, at=R(off))], rough=r, hollow=hl, finish="painted") for n, m, s, r, hl in ls]
-    return "Reindeer with a red nose: friendly toy figure of a young reindeer with big eyes, small antlers, pale bib and spots, upturned tail", out, {"depicts": "reindeer", "setting": ["home", "winter"], "sockets": {"head": {"takes": "head", "at": R(A((0, .86, .24))+off), "size": .23}}}
+    return "Reindeer with a red nose: friendly toy figure of a young reindeer with big eyes, small antlers, pale bib and spots, upturned tail", out, {"depicts": "reindeer", "setting": ["home"], "sockets": {"head": {"takes": "head", "at": R(A((0, .86, .24))+off), "size": .23}}}
 
 
 @piece("nutcracker_soldier")
