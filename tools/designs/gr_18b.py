@@ -841,6 +841,7 @@ def science_lab():
     steps(h, "Stone_step", "stone", 4.0, 6.4, 2.8, .48, 3, "#c5cbd0")
     h.put("Steel_vent", "steel", *[bx("duct", x-.45, x+.45, 7.05, 7.7, -4.2, -3.3, "#9ba3ab", round=.2) for x in (-1.0, 4.8)])
     base = 7.08
+    big = enlarged(h, 1.22, (-3.6, base, .2)); big.__enter__()
     mx, mz = -3.6, .2
     WM, DK = "#e3e6e9", "#3a3e46"
     h.put("Steel_scope", "steel", bx("foot", mx-1.6, mx+1.5, base, base+.45, mz-1.15, mz+1.15, WM, round=.4), bx("foot_up", mx-1.45, mx-.4, base+.4, base+.75, mz-.6, mz+.6, WM, round=.4),
@@ -850,6 +851,8 @@ def science_lab():
     h.put("Iron_scope", "iron", rod("eyepiece", (mx-.5, base+4.26, mz), (mx-.95, base+5.07, mz), .29, DK, round_=.2), rod("collar", (mx-.9, base+4.98, mz), (mx-1.02, base+5.2, mz), .37, DK, round_=.2),
           bx("stage", mx-.45, mx+1.3, base+1.5, base+1.72, mz-.9, mz+.9, DK, round=.2), *[rod("objective", (mx+.35, base+2.65, mz+z), (mx+.55, base+2.0, mz+z*2.2), .15, DK, round_=.2) for z in (-.12, .12)],
           *[cyl("focus", [mx-1.45, base+1.45, mz+s*.48], .42, .22, DK, axis="z", round=.3) for s in (-1, 1)], cyl("lamp", [mx+.5, base+.55, mz], .45, .22, DK, round=.3))
+    big.__exit__(None, None, None)
+    big = enlarged(h, 1.22, (3.4, base, -.4)); big.__enter__()
     ax, ay, az = 3.4, base+2.9, -.4
     h.put("Steel_atom_post", "steel", cyl("foot", [ax, base+.14, az], .65, .28, "#9ba3ab", round=.3), rod("post", (ax, base+.1, az), (ax, ay-1.93, az), .12, "#9ba3ab"))
     orbits, balls_ = [], []
@@ -863,6 +866,7 @@ def science_lab():
     h.put("Plastic_electron", "plastic", *balls_)
     h.put("Plastic_nucleus", "plastic", ball("core", [ax, ay, az], 1.0, "#d8503c"))
     h.put("Steel_hub", "steel", rod("spoke", (ax, ay-2.05, az), (ax, ay, az), .08, "#9ba3ab"))
+    big.__exit__(None, None, None)
     return h.done("Science lab 15 m: white two storey laboratory with strip windows and a glazed entrance bay, a giant microscope and atom model on the roof")
 
 
@@ -906,9 +910,10 @@ def radio_station():
     dx, dz = -.2, .9
     h.put("Steel_dish_post", "steel", cyl("foot", [dx, base+.12, dz], .55, .24, DK, round=.3), rod("post", (dx, base+.1, dz), (dx, base+1.5, dz-.1), .14, DK), rod("neck", (dx, base+1.45, dz-.1), (dx+.05, base+1.7, dz+.05), .14, DK, round_=1))
     R_ = 1.1
-    bowl = grp("bowl", [lathe("back", [0, 0, 0], [[.18, -.12], [.6, .0], [.93, .2], [R_, .4]], "#e6e8ea"), lathe("in", [0, 0, 0], [[.1, -.02], [.55, .1], [.87, .27], [R_+.02, .55]], "#d3d8dc", mode="sub"),
-                        rod("feed", (0, -.05, 0), (0, .85, 0), .05, DK), ball("horn", [0, .88, 0], .24, DK)], at=P(dx+.1, base+1.95, dz+.2), rotate=[55, 0, -22])
+    bowl = grp("bowl", [lathe("back", [0, 0, 0], [[.3, -.2], [.72, -.06], [1.02, .18], [R_, .42]], "#e6e8ea"), lathe("in", [0, 0, 0], [[.1, .02], [.55, .12], [.82, .27], [R_-.16, .6]], "#d3d8dc", mode="sub"),
+                        rod("feed", (0, -.05, 0), (0, .85, 0), .1, DK, round_=1), ball("horn", [0, .88, 0], .34, DK)], at=P(dx+.1, base+1.95, dz+.2), rotate=[55, 0, -22])
     h.put("Steel_dish", "steel", bowl)
+    big = enlarged(h, 1.28, (3.4, 6.7, -.4)); big.__enter__()
     # studio microphone on a heavy round foot
     mx, mz = 3.4, -.4
     CR = "#c3c9cf"
@@ -919,6 +924,7 @@ def radio_station():
     head_ += [bx("groove", -2, 2, y-.045, y+.045, -2, 2, DK, mode="seam", blend=.09) for y in (-.72, -.42, -.12, .42, .72)]
     head_ += [bx("spine", -.06, .06, -2, 2, -2, 2, DK, mode="seam", blend=.08)]
     h.put("Steel_mic", "stainless_steel", grp("capsule", head_, at=P(mx, base+3.3, mz)), grp("belt", [box("belt", [0, 0, 0], [1.92, .26, 1.42], "#8f979f", round=.6)], at=P(mx, base+3.4, mz)))
+    big.__exit__(None, None, None)
     return h.done("Radio station 12 m: two storey brick house with white flat roof and door canopies, a lattice mast, a dish and a giant studio microphone on the roof")
 
 
