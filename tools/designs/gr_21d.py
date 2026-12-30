@@ -20,7 +20,7 @@ def sheepskin():
     # sheepskin rug 1.05 x .68 m, pile 5 cm; neck end to -x
     W, W2 = "#f2e8d0", "#ece0c4"
     def pad(n, x, z, dx, dz, h=.05, a=0, c=W, b=.045): return E(n, (x, .006, z), (dx, h*1.7, dz), c, b, rotate=[0, a, 0])
-    body = [pad("mid", .02, 0, .56, .34, .058), pad("chest", -.20, 0, .28, .30), pad("rump", .24, 0, .32, .38), pad("neck", -.40, -.01, .26, .17, .045, b=.03),
+    body = [pad("mid", .02, 0, .66, .40, .058), pad("chest", -.20, 0, .34, .35), pad("rump", .24, 0, .38, .44), pad("neck", -.40, -.01, .26, .17, .045, b=.03),
             pad("legfl", -.27, .22, .32, .11, .042, -46, b=.03), pad("legfr", -.26, -.22, .30, .11, .042, 42, b=.03), pad("legbl", .34, .23, .36, .14, .042, 38, b=.03), pad("legbr", .35, -.23, .34, .14, .042, -44, b=.03),
             pad("tail", .45, 0, .18, .13, .042, b=.03)]
     rnd = random.Random(4); locks = []
@@ -28,7 +28,7 @@ def sheepskin():
              (.52, .05), (.53, -.04), (.41, -.11), (.42, -.19), (.47, -.27), (.45, -.34), (.34, -.29), (.23, -.22), (.12, -.17), (0, -.16), (-.11, -.16), (-.20, -.21), (-.30, -.28), (-.39, -.31), (-.35, -.23), (-.31, -.16), (-.37, -.09), (-.47, -.09)]
     for i, (x, z) in enumerate(ring_):
         a = math.degrees(math.atan2(-z, x*.6))+rnd.uniform(-22, 22)
-        locks.append(E(f"lock{i}", (x*.98, .006, z*.98), (rnd.uniform(.075, .10), .052, rnd.uniform(.052, .066)), W, .016, rotate=[0, a, 0]))
+        locks.append(E(f"lock{i}", (x*.90, .006, z*.90), (rnd.uniform(.085, .11), .052, rnd.uniform(.06, .075)), W, .028, rotate=[0, a, 0]))
     tufts = [E(f"tuft{i}", (x, .046, z), (.14, .04, .09), W, .022, rotate=[0, a, 0]) for i, (x, z, a) in enumerate(((-.30, .04, 15), (-.20, -.08, -25), (-.08, .06, 30), (.0, -.07, -10), (.10, .05, -20), (.18, -.06, 25), (.28, .09, 30), (.31, -.10, -30), (-.42, -.01, 5), (.41, .02, -5), (-.27, .19, -46), (-.26, -.19, 42), (.33, .20, 38), (.34, -.20, -44), (-.14, .09, -5), (.08, -.02, 40)))]
     g = grp("fleece", [*body, *locks, *tufts, bx("floor", -.8, .8, -.2, 0, -.6, .6, W, mode="sub")])
     return "Sheepskin rug: cream fleece in the outline of the hide, neck, four leg flaps and tail, shaggy lobed edge", [layer("Wool", "wool", [g])], {"setting": ["home"]}
@@ -178,9 +178,8 @@ def wooden_toy_horse():
     joints = [grp("shoulder", [torus("j", [-.122, .385, .074], .050, .0025, K, axis="z")], mode="seam", blend=.004, mirror="z"),
               grp("haunch", [torus("j", [.135, .405, .074], .056, .0025, K, axis="z")], mode="seam", blend=.004, mirror="z")]
     R = .72
-    rock = [horn("rocker", [0, R, .067], R, .042, .042, 237, 303, .030, D, mirror="z", round=.2),
+    rock = [grp("rocker", [cyl("o", [0, R, 0], R, .030, D, axis="z", round=.1), cyl("i", [0, R, 0], R-.042, .06, D, axis="z", mode="sub"), bx("keep", -.39, .39, 0, .2, -.02, .02, D, mode="intersect")], at=[0, 0, .067], mirror="z"),
             bx("slatf", -.215, -.135, .038, .062, -.075, .075, C, round=.004), bx("slatb", .165, .245, .040, .064, -.075, .075, C, round=.004)]
-    rock[0] = grp("rk", [rock[0], bx("clip", -.40, .40, 0, .2, -.09, .09, D, mode="intersect")])
     tips = [cyl("knob", [s*.385, R-math.sqrt((R-.021)**2-.385**2), .067], .023, .036, K, axis="z", round=.3, mirror="z") for s in (1, -1)]
     tips[1]["name"] = "knob2"
     pegs = [cyl("peg", [s*.19, .052 if s < 0 else .054, .084], .007, .006, K, axis="z", mirror="z") for s in (1, -1)]; pegs[1]["name"] = "peg2"

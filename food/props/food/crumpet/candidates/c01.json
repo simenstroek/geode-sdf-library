@@ -1,0 +1,268 @@
+{
+ "about": "Crumpet: round griddle cake full of holes on top with a square of butter",
+ "tags": {
+  "schema": 1,
+  "is": "crumpet",
+  "mount": "surface",
+  "layers": {
+   "Bread": {
+    "material": "bread"
+   },
+   "Butter": {
+    "material": "butter"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Bread",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "c",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "cake",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "body",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.042,
+           0
+          ],
+          [
+           0.0455,
+           0.004
+          ],
+          [
+           0.0455,
+           0.02
+          ],
+          [
+           0.042,
+           0.024
+          ]
+         ],
+         "color": "#f8dea0",
+         "blend": 0
+        },
+        {
+         "name": "top",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          0.0232,
+          0.0
+         ],
+         "size": [
+          0.081,
+          0.003,
+          0.081
+         ],
+         "color": "#ecb254",
+         "round": 0.001,
+         "blend": 0
+        },
+        {
+         "name": "r1",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.026,
+          0
+         ],
+         "size": [
+          0.0085,
+          0.016,
+          0.0085
+         ],
+         "color": "#c4852f",
+         "round": 0,
+         "blend": 0.001,
+         "mode": "sub",
+         "repeat": {
+          "radial": 7,
+          "radius": 0.0125,
+          "axis": "y"
+         }
+        },
+        {
+         "name": "r2",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.026,
+          0
+         ],
+         "size": [
+          0.0082,
+          0.016,
+          0.0082
+         ],
+         "color": "#c4852f",
+         "round": 0,
+         "blend": 0.001,
+         "mode": "sub",
+         "repeat": {
+          "radial": 13,
+          "radius": 0.0235,
+          "axis": "y"
+         }
+        },
+        {
+         "name": "r3",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.026,
+          0
+         ],
+         "size": [
+          0.008,
+          0.016,
+          0.008
+         ],
+         "color": "#c4852f",
+         "round": 0,
+         "blend": 0.001,
+         "mode": "sub",
+         "repeat": {
+          "radial": 19,
+          "radius": 0.0342,
+          "axis": "y"
+         }
+        }
+       ]
+      },
+      {
+       "name": "foot_line",
+       "at": [
+        0.0,
+        0.0045,
+        0.0
+       ],
+       "blend": 0.001,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.04641,
+           -0.00118
+          ],
+          [
+           0.04705,
+           -0.00085
+          ],
+          [
+           0.0474,
+           0.0
+          ],
+          [
+           0.04705,
+           0.00085
+          ],
+          [
+           0.04641,
+           0.00118
+          ]
+         ],
+         "color": "#d9a455",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.09004799999999999,
+          0.0048,
+          0.09004799999999999
+         ],
+         "color": "#d9a455",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Butter",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pat",
+     "at": [
+      0.002,
+      0.0232,
+      0.001
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      28,
+      0
+     ],
+     "children": [
+      {
+       "name": "butter",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0045,
+        0.0
+       ],
+       "size": [
+        0.029,
+        0.009,
+        0.029
+       ],
+       "color": "#fae48f",
+       "round": 0.003,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

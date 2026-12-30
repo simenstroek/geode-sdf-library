@@ -28,9 +28,9 @@ def breadstick():
         return grp(n, kids)
     a = stick("long_a", [(-.115, .012, .050), (-.040, .0125, .020), (.040, .0125, -.012), (.115, .012, -.048)], [.0110, .0126, .0130, .0114], (.18, .39, .61, .82))
     b = stick("long_b", [(-.082, .012, .074), (-.028, .028, .030), (.030, .028, -.020), (.086, .012, -.074)], [.0110, .0128, .0125, .0112], (.2, .4, .6, .8))
-    short = stick("broken", [(-.030, .0125, .072), (.012, .013, .058), (.056, .0126, .041), (.096, .012, .024)], [.0122, .0130, .0126, .0112], (.3, .55, .8))
-    pith = ball("pith", [-.030, .0125, .072], [.014, .021, .022], "#f8e3ae", rotate=[0, 18, 0])
-    pits = [ball(f"pit{i}", P(-.0375, y, z), .006, "#f8e3ae", mode="sub", blend=.001) for i, (y, z) in enumerate([(.016, .071), (.009, .077)])]
+    short = stick("broken", [(-.038, .0125, .064), (.004, .013, .050), (.048, .0126, .033), (.088, .012, .016)], [.0122, .0130, .0126, .0112], (.3, .55, .8))
+    pith = ball("pith", [-.038, .0125, .064], [.014, .021, .022], "#f8e3ae", rotate=[0, 18, 0])
+    pits = [ball(f"pit{i}", P(-.0455, y, z-.008), .006, "#f8e3ae", mode="sub", blend=.001) for i, (y, z) in enumerate([(.016, .071), (.009, .077)])]
     return "Three breadsticks, two crossed and a broken short one, pale score marks", [bread([a, b, grp("end", [short, pith, *pits])])], FOOD
 
 
@@ -73,16 +73,17 @@ def challah():
     loaf = turn("loaf", [braid], [0, 0, -.025], 12)
     def outline(n, y0, y1, g, c):
         y = (y0+y1)/2; h = y1-y0
-        return grp(n, [disc("o", [0, y, 0], .056+g, h, .033+g, c, r=.002 if g == 0 else 0),
-                       *[cyl(f"notch{i}", [x, y, z], .009-g, .05, c, mode="sub", round=0, blend=.005) for i, (x, z) in enumerate([(-.020, .038), (.020, .037), (-.004, -.039)])]])
-    sl = turn("slice", [outline("crust", 0, .018, 0, "#c0742a"), outline("crumb", .004, .0194, -.0055, "#fbe7a8")], [.050, 0, .064], 14)
+        return grp(n, [disc("o", [0, y, 0], .064+g, h, .041+g, c, r=.002 if g == 0 else 0),
+                       *[cyl(f"notch{i}", [x, y, z], .011-g, .05, c, mode="sub", round=0, blend=.006) for i, (x, z) in enumerate([(-.022, .047), (.022, .046), (-.004, -.048)])]])
+    slab = grp("slab", [outline("crust", -.009, .009, 0, "#c0742a"), outline("crumb", -.005, .0104, -.0062, "#fbe7a8")])
+    sl = grp("slice", [grp("tilt", [slab], rotate=[30, 0, 0])], at=[.052, .028, .056], rotate=[0, 16, 0])
     return "Challah: three braided strands with a glossy brown crust, one slice with pale yellow crumb", [bread([loaf, sl])], FOOD
 
 
 @piece("cinnamon_roll")
 def cinnamon_roll():
     # 10 cm across, 6 cm high: baked side, spiral band on top with cinnamon in its gap, thick set icing with runs
-    W = "#faf2e6"
+    W = "#f4e3d2"
     side = lathe("side", [0, 0, 0], [[.040, 0], [.0485, .008], [.051, .022], [.049, .036], [.044, .042]], "#e8ac58")
     fill = disc("filling", [0, .0415, 0], .043, .007, .043, "#9c5026", r=.002)
     def spiral(n, r0, r1, turns, y0, y1, rr0, rr1, c, m):
@@ -93,15 +94,17 @@ def cinnamon_roll():
         return fine(n, [spl(n+"s", pts, c)], 10)
     seam_ = dict(fine("outer_wrap", [spl("w", [[.051*cs(a), y, .051*sn(a), .0022] for a, y in ((-20, .040), (40, .032), (100, .024), (150, .012), (175, .004))], "#a85c28")], 10), mode="sub", blend=.002)
     coil = spiral("coil", .004, .041, 2.35, .052, .043, .0068, .0074, "#dc9440", 22)
-    ice = spiral("icing_coil", .002, .034, 1.9, .0585, .0515, .0056, .0050, W, 18)
-    edge = [torus("glaze_ring", [0, .0440, 0], .0455, .0052, W)]
+    skin = spiral("icing_skin", .004, .041, 2.35, .0530, .0440, .0069, .0075, W, 22)
+    blobs = grp("where", [ball(f"b{i}", P(x, .052, z), P(dx, .03, dz), W) for i, (x, z, dx, dz) in enumerate([(.024, .020, .050, .044), (-.030, .008, .034, .052), (.004, -.034, .050, .028), (.034, -.014, .030, .036), (-.006, .004, .024, .022), (-.014, .034, .036, .026)])], mode="intersect", blend=.002)
+    ice = grp("icing", [skin, blobs])
+    edge = [lathe("shoulder", [0, 0, 0], [[.0475, .0385], [.0490, .0430], [.0470, .0470], [.0420, .0490]], W)]
     drips = []
     for i, (a, low, w) in enumerate([(15, .022, .0085), (62, .008, .0080), (105, .030, .0095), (150, .018, .0075), (215, .026, .0085), (300, .024, .0090)]):
         x, z = cs(a), sn(a)
         drips.append(fine(f"drip{i}", [spl("d", [[x*.040, .0460, z*.040, w*.8], [x*.0475, .038, z*.0475, w*.85], [x*.0490, (low+.038)/2, z*.0490, w*.45], [x*.0495, low, z*.0495, w*.6]], W, blend=.003)], 10))
         drips[-1]["blend"] = .004
     spoke = [ball(f"flow{i}", P(.026*cs(a), .0515, .026*sn(a)), [.030, .009, .016], W, rotate=[0, -a, 0], blend=.004) for i, a in enumerate((40, 135, 250, 330))]
-    return "Cinnamon roll: spiral of dough with cinnamon between the turns, thick white icing running down", [bread([grp("base", [side, seam_]), fill, coil]), layer("Sugar", "sugar", [ice, *edge, *spoke, *drips], rough=.35)], FOOD
+    return "Cinnamon roll: spiral of dough with cinnamon between the turns, thick white icing running down", [bread([grp("base", [side, seam_]), fill, coil]), layer("Sugar", "sugar", [ice, *edge, *drips], rough=.35)], FOOD
 
 
 @piece("danish_pastry")
@@ -206,25 +209,27 @@ def turnover():
 @piece("scone")
 def scone():
     # two wedges 8 cm, 5 cm high, craggy domed golden tops, chocolate chips
-    I, T = "#f4d898", "#e0a048"
-    def wedge(n, pts, lumps, chips):
-        low = triangle("body", pts, .038, I, .012)
-        mound = [ball(f"m{i}", P(x, y, z), P(d, d*.66, d), I, blend=.010) for i, (x, y, z, d) in enumerate(lumps)]
-        crust_ = grp("crust", [triangle("c", [(x*1.03, z*1.03) for x, z in pts], .065, T, .012),
-                               *[ball(f"t{i}", P(x, y+.0016, z), P(d*1.02, d*.66, d*1.02), T, blend=.010) for i, (x, y, z, d) in enumerate(lumps)],
-                               grp("ragged", [bx("cap", -.1, .1, .040, .1, -.1, .1, T),
-                                              *[ball(f"r{i}", P(x*.95, .040, z*.95), [.022, .014, .022], T, blend=.005) for i, (x, z) in enumerate([pts[0], ((pts[0][0]+pts[1][0])/2+.008, (pts[0][1]+pts[1][1])/2), pts[1], (pts[2][0]*.5+pts[1][0]*.5, pts[2][1]*.5+pts[1][1]*.5)])]], mode="intersect", blend=.003)])
-        nicks = [ball(f"n{i}", P(x, y, z), P(d, d*.55, d), "#e8c680", mode="sub", blend=.004) for i, (x, y, z, d) in enumerate(
-            [((pts[0][0]+pts[1][0])/2-.006, .024, (pts[0][1]+pts[1][1])/2+.003, .013), ((pts[0][0]+pts[1][0])/2+.012, .012, (pts[0][1]+pts[1][1])/2+.002, .012),
-             (pts[1][0]*.5+pts[2][0]*.5+.004, .016, pts[1][1]*.5+pts[2][1]*.5, .013), (.008, .056, .010, .010), (-.014, .053, .002, .009)])]
-        dots = [ball(f"chip{i}", P(*p), [.0095, .0085, .0095], "#4a261a") for i, p in enumerate(chips)]
+    I, T = "#f6dc9e", "#e4a44a"
+    def wedge(n, pts, chips):
+        def slab(nm, k, y0, c):
+            return grp(nm, [triangle("p", [(x*k, z*k) for x, z in pts], .06, c, .006),
+                            ball("dome", [0, y0, 0], [.150*k, .070*k, .150*k], c, mode="intersect", blend=.008)])
+        low = slab("body", 1, .002, I)
+        humps = [(-.012, .030, .008, .028), (.012, .032, -.006, .026), (.004, .029, .016, .024)]
+        mound = [ball(f"m{i}", P(x, y, z), P(d, d*.45, d), I, blend=.006) for i, (x, y, z, d) in enumerate(humps)]
+        crust_ = grp("crust", [slab("c", 1.02, .0026, T),
+                               *[ball(f"t{i}", P(x, y+.0012, z), P(d*1.04, d*.47, d*1.04), T, blend=.006) for i, (x, y, z, d) in enumerate(humps)],
+                               grp("ragged", [bx("cap", -.1, .1, .027, .1, -.1, .1, T),
+                                              *[ball(f"r{i}", P(x*.6, .027, z*.6), [.022, .012, .022], T, blend=.005) for i, (x, z) in enumerate(pts)]], mode="intersect", blend=.002)])
+        nicks = [ball(f"n{i}", P(x, y, z), P(d, d*.55, d), "#eac882", mode="sub", blend=.003) for i, (x, y, z, d) in enumerate(
+            [((pts[0][0]+pts[1][0])/2-.008, .016, (pts[0][1]+pts[1][1])/2, .012), ((pts[0][0]+pts[1][0])/2+.014, .009, (pts[0][1]+pts[1][1])/2, .010),
+             (pts[1][0]*.5+pts[2][0]*.5, .012, pts[1][1]*.5+pts[2][1]*.5, .012), (.006, .0405, .006, .009), (-.014, .038, -.004, .008)])]
+        dots = [ball(f"chip{i}", P(*c_), [.0095, .0075, .0095], "#4a261a") for i, c_ in enumerate(chips)]
         return grp(n, [grp("dough", [low, *mound, crust_, *nicks, under(0)]), *dots])
-    a = [(-.048, .030), (.040, .034), (.006, -.046)]
-    A = turn("big", [wedge("a", a, [(-.016, .034, .010, .046), (.014, .038, .006, .050), (.004, .036, -.018, .040)],
-             [(-.020, .014, .0318), (.012, .028, .0328), (-.002, .012, .0322), (.026, .015, .0332), (-.030, .046, .016), (.020, .0535, .012), (-.004, .050, .024)])], [-.030, 0, -.014], -6)
-    b = [(-.034, .026), (.036, .022), (.004, -.040)]
-    B = turn("small", [wedge("b", b, [(-.008, .030, .006, .040), (.012, .033, .000, .040)],
-             [(-.012, .016, .0248), (.016, .026, .0238), (.004, .009, .0243), (.014, .0475, .002), (-.012, .043, .012)])], [.028, 0, .034], 26)
+    a = [(-.056, .036), (.048, .040), (.008, -.056)]
+    A = turn("big", [wedge("a", a, [(-.024, .012, .0370), (.012, .021, .0385), (-.004, .009, .0380), (.028, .013, .0390), (-.014, .0355, .014), (.018, .0365, -.004), (-.002, .033, .027), (.002, .037, -.022)])], [-.030, 0, -.006], 6)
+    b = [(-.042, .030), (.042, .026), (.004, -.048)]
+    B = turn("small", [wedge("b", b, [(-.016, .012, .0285), (.018, .020, .0272), (.003, .008, .0280), (.012, .0355, -.002), (-.012, .034, .010), (.002, .034, -.018)])], [.033, 0, .030], 34)
     return "Two craggy triangle scones with chocolate chips and golden tops", [bread([A, B])], FOOD
 
 
@@ -294,15 +299,15 @@ def blueberry_muffin():
                 ball("knob", [.008, .066, -.004], [.034, .018, .032], "#e2ae5a", blend=.006)]
     def berries(pts, d=.0105): return [ball(f"berry{i}", P(*p), [d, d*.9, d], B) for i, p in enumerate(pts)]
     A = turn("whole", [case_("case"), *top_("t"), *berries([(-.004, .072, .016), (.020, .068, .006), (-.026, .060, .026), (.030, .044, .028), (.004, .074, -.002), (-.020, .066, .012), (.016, .063, .022), (-.006, .055, .0375), (.031, .056, -.004), (-.033, .052, .012), (.024, .049, .030), (-.012, .068, -.018), (.010, .050, -.038), (-.034, .051, -.016)])],
-             [-.022, 0, -.018], 0)
+             [-.030, 0, .008], 40)
     face = "#fbe4aa"
     halfbody = grp("cut_body", [lathe("lower", [0, 0, 0], [[.025, 0], [.033, .038]], "#c9853a"), *top_("h"), bx("knife", -.07, .07, -.01, .1, .004, .07, face, mode="sub")])
     inner = grp("crumb_face", [lathe("lc", [0, 0, 0], [[.022, .004], [.029, .038]], face), lathe("dc", [0, 0, 0], [[.029, .036], [.037, .042], [.037, .048], [.031, .058], [.020, .065], [.006, .069]], face),
                                bx("slab", -.06, .06, -.01, .1, .001, .0052, face, mode="intersect")])
     dots = berries([(-.012, .018, .0045), (.012, .028, .0045), (-.020, .042, .0045), (.004, .047, .0045), (.022, .048, .0045), (-.006, .060, .0045), (.008, .012, .0045), (-.008, .033, .0045)], .0085)
     dots = [dict(d, size=[d["size"][0], d["size"][1], .0045]) for d in dots]
-    H = turn("half", [halfbody, inner, *dots], [.026, 0, .024], 14)
-    return "Blueberry muffin in a pleated paper case, with a cut half showing crumb and berries", [bread([grp("whole_b", [A["children"][1], A["children"][2], A["children"][3], *A["children"][4:]], at=A["at"]), H]), layer("Paper", "paper", [grp("liner", [A["children"][0]], at=A["at"])])], FOOD
+    H = turn("half", [halfbody, inner, *dots], [.024, 0, -.002], 44)
+    return "Blueberry muffin in a pleated paper case, with a cut half showing crumb and berries", [bread([grp("whole_b", A["children"][1:], at=A["at"], rotate=A["rotate"]), H]), layer("Paper", "paper", [grp("liner", [A["children"][0]], at=A["at"], rotate=A["rotate"])])], FOOD
 
 
 @piece("oatmeal_cookie")
@@ -320,7 +325,7 @@ def oatmeal_cookie():
                at=[-.020, 0, -.014])
     brk = grp("broken", [*cookie("h", .040), bx("snap", -.09, -.004, -.01, .05, -.09, .09, "#eec070", mode="sub"), ball("jag", [-.004, .008, .010], [.016, .03, .022], "#eec070", mode="sub", blend=.003),
                          *cracks([[(.000, .000), (.014, -.004), (.026, .008)], [(.004, .022), (.016, .016), (.018, .030)]])],
-              at=[.022, 0, .030], rotate=[0, -22, 0])
+              at=[.014, 0, .020], rotate=[0, -22, 0])
     return "Oatmeal cookie with cracks, a bite out of it, and a broken half beside", [bread([main, brk])], FOOD
 
 
@@ -350,16 +355,15 @@ def sandwich_cookie():
 
 @piece("fortune_cookie")
 def fortune_cookie():
-    # 7 cm wide, 4.5 cm high: a disc folded in half and bent, two plump wings meeting in a sharp crease; a broken tip beside
+    # 7 cm wide, 4.5 cm high: a disc folded in half and bent, two plump pointed wings meeting in a sharp crease; a broken tip beside
     C, D = "#eeb45c", "#c98a38"
-    arch = fine("arch", [spl("w", [[-.030, .007, .016, .0065], [-.025, .022, .004, .0160], [-.011, .032, -.003, .0160], [0, .030, -.005, .0115], [.011, .032, -.003, .0160], [.025, .022, .004, .0160], [.030, .007, .016, .0065]], C)], 10)
-    crease = dict(fine("crease", [spl("c", [[0, .020, .018, .0030], [0, .036, .010, .0030], [0, .046, -.004, .0026], [0, .040, -.018, .0030]], D)], 10), mode="sub", blend=.003)
-    lips = [dict(fine(f"lip{i}", [spl("f", [[s*.030, .006, .022, .0020], [s*.022, .016, .019, .0020], [s*.010, .020, .012, .0020]], D)], 10), mode="sub", blend=.001) for i, s in enumerate((-1, 1))]
-    hollow = ball("belly", [0, .002, .014], [.030, .040, .05], D, mode="sub", blend=.004)
-    main = grp("cookie", [arch, crease, *lips, hollow, under(0)], at=[-.012, 0, -.006])
-    tip = grp("tip", [grp("c", [grp("cone", [lathe("o", [0, 0, 0], [[.0155, 0], [.013, .008], [.003, .028]], C), lathe("i", [0, 0, 0], [[.0122, -.004], [.0095, .007], [.001, .022]], "#c98a38", mode="sub")],
-                          at=[0, .0130, -.008], rotate=[78, 0, 0]), under(0)])], at=[.023, 0, .017], rotate=[0, 25, 0])
-    crumb = box("flake", [.012, .0016, .034], [.012, .0032, .009], C, rotate=[0, 25, 0], round=.001)
+    def wing(i, s):
+        return fine(f"wing{i}", [spl("w", [[s*.022, .004, .024, .0028], [s*.0245, .016, .012, .0125], [s*.018, .031, -.001, .0172], [s*.002, .032, -.010, .0105]], C)], 10)
+    lips = [dict(fine(f"lip{i}", [spl("f", [[s*.022, .003, .028, .0020], [s*.022, .017, .024, .0022], [s*.012, .030, .012, .0020]], D)], 10), mode="sub", blend=.001) for i, s in enumerate((-1, 1))]
+    main = grp("cookie", [wing(0, -1), wing(1, 1), *lips, under(0)], at=[-.012, 0, -.006], rotate=[0, 12, 0])
+    mouth = poly("mouth", [(-.0095, .0015), (.0095, .0015), (0, .019)], -.004, .03, "#c98a38", soft=.001, mode="sub")
+    tip = grp("tip", [grp("t", [poly("wafer", [(-.0145, 0), (.0145, 0), (0, .028)], -.008, .008, C, soft=.003), mouth], rotate=[-22, 0, 0]), under(0)], at=[.020, 0, .016], rotate=[0, 30, 0])
+    crumb = box("flake", [.010, .0016, .036], [.012, .0032, .009], C, rotate=[0, 25, 0], round=.001)
     return "Fortune cookie: folded wafer with two wings and a crease, a broken tip beside it", [bread([main, tip])], FOOD
 
 
