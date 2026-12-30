@@ -19,7 +19,7 @@ def string():
         return grp(n, kids, at=[0, R, 0], rotate=rot)
     ball_ = [ball("core", [0, R, 0], 2*R, C2), turns("wound", R-.0006, 15, .0030, [0, 0, 38], .0385, C), turns("over", R+.0012, 5, .0026, [35, 20, -48], .0105, C),
              cyl("mouth", [0, 2*R, 0], .010, .030, C2, mode="sub", round=.3)]
-    tail = fine("tail", [spl("end", [[.026, .020, .036, .0024], [.040, .004, .050, .0024], [.056, .0026, .046, .0024], [.072, .0026, .056, .0022]], C)], 10)
+    tail = fine("tail", [spl("end", [[.026, .020, .030, .0030], [.040, .005, .042, .0030], [.056, .0030, .044, .0030], [.070, .0030, .054, .0028]], C)], 10)
     return "Ball of twine 9 cm: one dense winding, five last turns across, hole in the top, loose end", [layer("Rope", "rope", [grp("ball", ball_), tail])], {"mount": "surface"}
 
 
@@ -276,8 +276,7 @@ def coin():
     G, G2, R = "#d8ab3a", "#b98a24", .0135
     disc = [cyl("disc", [0, .0017, 0], R, .0034, G, round=.12), grp("reeds", [box("cut", [0, 0, 0], [.0007, .02, .0007], G2)], at=[0, .0017, 0], repeat=rad(48, R), mode="sub"),
             cyl("field", [0, .0034, 0], R*.84, .0010, G2, mode="sub"), cyl("field_low", [0, 0, 0], R*.84, .0010, G2, mode="sub")]
-    star = lambda n, y: grp(n, [grp("ray", [box("r", [0, 0, 0], [.0036, .0010, .0036], G, rotate=[0, 45, 0])], at=[0, 0, 0], repeat=rad(5, .0030)), cyl("mid", [0, 0, 0], .0030, .0010, G)], at=[0, y, 0])
-    ray = lambda n, y: grp(n, [grp("point", [poly("tip", [(-.0021, 0), (.0021, 0), (0, .0072)], -.0005, .0005, G)], rotate=[-90, 0, 72*i]) for i in range(5)], at=[0, y, 0])
+    ray = lambda n, y: grp(n, [grp("turn", [grp("point", [poly("tip", [(-.0021, 0), (.0021, 0), (0, .0072)], -.0005, .0005, G)], rotate=[-90, 0, 0])], rotate=[0, 72*i, 0]) for i in range(5)], at=[0, y, 0])
     beads = [grp(f"beads{i}", [ball("bead", [0, 0, 0], [.0011, .0008, .0011], G)], at=[0, y, 0], repeat=rad(24, R*.74)) for i, y in enumerate((.0030, .0004))]
     return "Gold coin 27 mm: raised rim, reeded edge, star in a ring of beads on both faces", [layer("Gold", "gold", [*disc, ray("star", .0032), ray("star_low", .0002), *beads])], {"mount": "surface"}
 

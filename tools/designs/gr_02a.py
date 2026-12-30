@@ -186,7 +186,7 @@ def stone():
     C = "#a3a29b"
     s = [ball("a", [-.012, .058, 0], [.19, .125, .15], C), ball("b", [.045, .056, .005], [.13, .115, .13], C, blend=.035), ball("c", [-.052, .050, .006], [.12, .095, .13], C, blend=.045),
          box("cut_top", [.05, .165, 0], [.3, .11, .3], C, rotate=[0, 0, -16], mode="sub", blend=.02), box("cut_front", [.03, .1, .115], [.3, .25, .1], C, rotate=[-24, 18, 0], mode="sub", blend=.018),
-         bx("flat", -.2, .2, -.1, .004, -.2, .2, C, mode="sub", blend=.012)]
+         bx("flat", -.2, .2, -.1, .001, -.2, .2, C, mode="sub", blend=.012)]
     return "Stone: one smooth grey stone with two worn faces", [layer("Stone", "stone", s)], {"setting": ["mountain"]}
 
 
@@ -213,7 +213,7 @@ def shell_():
     # conch 27 cm lying on its back, spire up to the right, the long mouth to the front
     C, O, K, Pk, Pd = "#ecdcc0", "#e0ad7c", "#f3e6cf", "#efb4a0", "#d48477"
     turn = [0, 0, -90]  # lathe height runs along +x
-    body = lathe("body", [0, 0, 0], [[.005, -.140], [.013, -.112], [.021, -.082], [.040, -.052], [.058, -.016], [.064, .014], [.058, .034], [.040, .046], [.012, .052]], C, rotate=turn)
+    body = lathe("body", [0, 0, 0], [[.011, -.136], [.024, -.116], [.029, -.084], [.044, -.052], [.058, -.016], [.064, .014], [.058, .034], [.040, .046], [.012, .052]], C, rotate=turn)
     spire = lathe("spire", [0, 0, 0], [[.044, .032], [.043, .050], [.031, .054], [.032, .069], [.022, .072], [.022, .085], [.013, .088], [.013, .099], [.007, .106], [.001, .134]], C, rotate=turn, blend=.004)
     s = [body, spire]
     for u, r in ((.051, .040), (.070, .029), (.086, .020), (.100, .012)):
@@ -224,7 +224,7 @@ def shell_():
             if n == "k0" and 40 < a % 360 < 140: continue
             s.append(fine(f"{n}_{i}", [spl("s", [[u, r0*cs(a), r0*sn(a), r*.95], [u+du*.6, (r0+r1)*.5*cs(a), (r0+r1)*.5*sn(a), r*.55], [u+du, (r1-.002)*cs(a), (r1-.002)*sn(a), .0012]], K)], 8))
             s[-1]["blend"] = .006
-    s.append(grp("stripes", [lathe("skin", [0, 0, 0], [[.022, -.082], [.041, -.052], [.059, -.016], [.065, .014], [.059, .034]], O, rotate=turn),
+    s.append(grp("stripes", [lathe("skin", [0, 0, 0], [[.030, -.084], [.045, -.052], [.059, -.016], [.065, .014], [.059, .034]], O, rotate=turn),
                              bx("slab", -.0026, .0026, -.2, .2, -.2, .2, O, mode="intersect", repeat=lin(4, 1, 1, .024, 0, 0))]))
     s.append(ball("lip", [-.022, -.022, .030], [.158, .098, .046], K, rotate=[0, 0, 13], blend=.010))
     s.append(ball("lip_wing", [.020, -.042, .030], [.080, .068, .028], K, blend=.012))
@@ -232,7 +232,7 @@ def shell_():
         s.append(ball(f"scallop{i}", [x, y+.004, .032], [.026, .022, .018], K, blend=.006))
     s.append(ball("mouth", [-.024, -.020, .066], [.136, .060, .076], Pk, rotate=[0, 0, 15], mode="sub", blend=.006))
     s.append(ball("throat", [-.008, -.008, .040], [.092, .028, .060], Pd, rotate=[0, 0, 24], mode="sub", blend=.008))
-    return "Conch: stepped knobbed spire, banded body, flared lip round a long pink mouth", [layer("Shell", "shell", [grp("conch", s, at=[0, .085, -.008], rotate=[-14, -8, 22])])], {"mount": "surface", "setting": ["harbour"]}
+    return "Conch: stepped knobbed spire, banded body, flared lip round a long pink mouth", [layer("Shell", "shell", [grp("conch", s, at=[0, .091, -.008], rotate=[-14, -8, 30])])], {"mount": "surface", "setting": ["harbour"]}
 
 
 @piece("skull")

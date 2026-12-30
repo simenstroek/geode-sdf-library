@@ -21,22 +21,24 @@ def big(n, shapes, f=10, **k):
 @piece("ribbon")
 def ribbon():
     # bow 17 cm wide, 13 cm high, ribbon 3 mm
-    R, D = "#cc2a30", "#b31f27"; Y = .092; T = .0034
+    R, D = "#cc2a30", "#b31f27"; Y = .092; T = .0042
     def loop(n, s):
-        pts = [(0, .004), (.016, .013), (.038, .023), (.06, .024), (.076, .015), (.082, 0), (.076, -.015), (.06, -.022), (.038, -.02), (.016, -.012), (0, -.004)]
-        band = [rod(f"s{i}", [s*a[0], 0, a[1]], [s*b[0], 0, b[1]], T/2, R) for i, (a, b) in enumerate(zip(pts, pts[1:]))]
-        # thin rods stacked give a flat ribbon
+        zs = lambda x: .0235*math.sin(math.pi*min(x/.083, 1))**.7
+        front = [(x, zs(x) + (.004 if x < .01 else 0)) for x in (0, .006, .016, .028, .04, .052, .064, .074, .08, .083)]
+        pts = front + [(x, -z) for x, z in front[::-1][1:]]
         walls = []
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             L = math.dist(a, b); ang = -math.degrees(math.atan2(b[1]-a[1], s*(b[0]-a[0])))
-            walls.append(box(f"w{i}", P(s*(a[0]+b[0])/2, 0, (a[1]+b[1])/2), P(L+T*.8, .12, T), R, rotate=[0, round(ang, 2), 0], round=.3, blend=.001))
-        trim = poly("trim", [(0, -.009), (s*.09, -.028), (s*.09, .042), (0, .009)][::s], -.05, .05, D, mode="intersect")
-        fold = rod("fold", [s*.006, .002, .028], [s*.055, .012, .028], .006, D, mode="sub", blend=.006, round_=1)
-        return grp(n, [*walls, trim, fold], at=[0, Y, 0])
+            walls.append(box(f"w{i}", P(s*(a[0]+b[0])/2, 0, (a[1]+b[1])/2), P(L+T*.8, .12, T), R, rotate=[0, round(ang, 2), 0], round=.3, blend=.0015))
+        # outline seen from the front: narrow at the knot, round and full at the end
+        trim = grp("trim", [poly("neck", [(0, -.008), (s*.052, -.027), (s*.052, .034), (0, .008)][::s], -.05, .05, D),
+                            cyl("end", [s*.053, .0035, 0], .0305, .1, D, axis="z", blend=.006)], mode="intersect")
+        pleats = [spl(f"pleat{j}", [[s*.008, q*.25, zs(.008)+.001, .0022], [s*.024, q*.75, zs(.024)+.001, .0017], [s*.042, q, zs(.042)+.0002, .0008]], D, blend=.002) for j, q in enumerate((-.009, .010))]
+        return grp(n, [*walls, trim, big(f"p{n}", pleats)], at=[0, Y, 0], rotate=[0, 0, s*9])
     def tail(n, s):
         a = [(s*.002, .0), (s*.066, -.070), (s*.036, -.092), (s*.0, -.006)]
         pl = poly("strip", a[::-s], -T/2, T/2, R)
-        notch = poly("notch", [(s*.030, -.100), (s*.070, -.066), (s*.043, -.066)][::s], -.01, .01, D, mode="sub")
+        notch = poly("notch", [(s*.0635, -.0715), (s*.0445, -.0715), (s*.0385, -.0900), (s*.050, -.110), (s*.078, -.092)][::s], -.01, .01, D, mode="sub")
         return grp(n, [pl, notch], at=[0, Y, -.001 + .0016*s])
     knot = [box("knot", [0, Y, .004], [.022, .030, .022], R, round=.8), box("crease", [.004, Y, .018], [.002, .04, .006], D, mode="sub", blend=.002, mirror="x")]
     return "Red satin bow 17 cm: two open loops, a wrapped knot, two notched tails", [layer("Cloth", "silk", [loop("loop_l", -1), loop("loop_r", 1), tail("tail_l", -1), tail("tail_r", 1), grp("knot_g", knot)], rough=.4)], {"mount": "surface"}
@@ -48,7 +50,7 @@ def button():
     C, B = "#dcc9a2", "#855c39"
     disc = [lathe("disc", [0, 0, 0], [[.0125, 0], [.0142, .0012], [.0142, .0036]], C)]
     disc += [cyl("hole", [.0036, .002, .0036], .0021, .02, "#a8906a", mode="sub", mirror="xz")]
-    rim = [grp("rim", [lathe("o", [0, 0, 0], [[.0138, .0006], [.0152, .0024], [.015, .0045], [.0132, .0058], [.012, .0058]], B), cyl("i", [0, .004, 0], .0108, .02, B, mode="sub", round=0)])]
+    rim = [grp("rim", [lathe("o", [0, 0, 0], [[.0138, .0008], [.0152, .0024], [.015, .0038], [.0138, .0046], [.0124, .0047]], B), cyl("i", [0, .004, 0], .0116, .02, B, mode="sub", round=0)])]
     return "Coat button 30 mm: dished face, raised darker rim, four holes", [layer("Wood", "lumber", disc+rim, rough=.45)], {"mount": "surface"}
 
 
@@ -57,16 +59,16 @@ def big_red_button():
     # push button box 16 x 14 x 16 cm
     G, Dk, L, R = "#57565a", "#3c3b3f", "#8d8c8e", "#d8261f"
     body = [bx("case", -.08, .08, 0, .066, -.08, .08, G, round=.08), bx("lid", -.084, .084, .066, .084, -.084, .084, "#66656a", round=.1),
-            lathe("collar", [0, .083, 0], [[.062, 0], [.062, .012], [.057, .019], [.052, .019]], L)]
+            lathe("collar", [0, .083, 0], [[.062, 0], [.062, .012], [.057, .0185], [.052, .019]], L)]
     screws = [grp("screw", [cyl("head", [.064, .086, .064], .0095, .007, L, round=.4), bx("slot", .056, .072, .088, .1, .0625, .0655, Dk, mode="sub")], mirror="xz")]
-    dome = [lathe("cap", [0, .09, 0], [[.046, 0], [.048, .006], [.048, .032], [.044, .042], [.032, .050], [.012, .054], [.002, .0545]], R)]
+    dome = [lathe("cap", [0, .09, 0], [[.041, 0], [.042, .016], [.052, .019], [.054, .026], [.050, .036], [.038, .044], [.020, .049], [.002, .0505]], R)]
     return "Big red push button on a steel box with a screwed lid", [layer("Steel", "steel", body+screws, finish="painted"), layer("Plastic", "plastic", dome, rough=.2)], {"mount": "surface", "is": "button", "aka": ["push button"]}
 
 
 @piece("pipe")
 def pipe():
     # steel pipe piece 60 cm long, 13 cm across, with a socket collar at each end, lying along z
-    C = "#9a9da1"
+    C = "#b4b7bb"
     prof = [[.063, -.30], [.068, -.294], [.068, -.232], [.063, -.226], [.056, -.222], [.056, .222], [.063, .226], [.068, .232], [.068, .294], [.063, .30]]
     body = grp("pipe", [lathe("wall", [0, 0, 0], prof, C), cyl("bore", [0, 0, 0], .047, .7, "#6d7074", mode="sub"),
                         hoop("g1", [0, .222, 0], .0575, .003, C, mode="sub"), hoop("g2", [0, -.222, 0], .0575, .003, C, mode="sub")], at=[0, .068, 0], rotate=[90, 0, 0])
@@ -76,8 +78,8 @@ def pipe():
 @piece("tube")
 def tube():
     # cardboard tube 40 cm long, 11 cm across, lying along z
-    C = "#c29c6c"
-    body = grp("tube", [lathe("wall", [0, 0, 0], [[.055, -.20], [.055, .20]], C), cyl("bore", [0, 0, 0], .0505, .5, "#9c7a50", mode="sub"),
+    C = "#d4b083"
+    body = grp("tube", [lathe("wall", [0, 0, 0], [[.055, -.20], [.055, .20]], C), cyl("bore", [0, 0, 0], .0505, .5, "#b39066", mode="sub"),
                         grp("seams", [box(f"s{i}", [0, y, 0], [.16, .003, .16], "#a2805a", rotate=[0, 0, 38]) for i, y in enumerate((-.13, -.02, .09))], mode="seam", blend=.0016)],
                at=[0, .055, 0], rotate=[90, 0, 0])
     return "Cardboard tube 40 cm, thin wall, spiral seam, open ends", [layer("Cardboard", "cardboard", [body])], {"mount": "surface"}
@@ -108,7 +110,7 @@ def hose():
 @piece("wheel")
 def wheel():
     # wooden cart wheel 1.0 m, standing; spins about z
-    W, Wd, I = "#9a6a42", "#7f5433", "#55504c"; Y = .5
+    W, Wd, I = "#ab784c", "#8c5e3a", "#55504c"; Y = .5
     def band(n, ro, ri, d, c, rd=0): return grp(n, [cyl("o", [0, 0, 0], ro, d, c, axis="z", round=rd), cyl("i", [0, 0, 0], ri, d+.2, c, axis="z", mode="sub")], at=[0, Y, 0])
     felloe = band("felloe", .482, .418, .066, W, .12)
     felloe["children"].append(grp("joints", [box("j", [0, .45, 0], [.004, .1, .2], Wd, rotate=[0, 0, 0]), box("j2", [.39, -.225, 0], [.004, .1, .2], Wd, rotate=[0, 0, 60]), box("j3", [-.39, -.225, 0], [.004, .1, .2], Wd, rotate=[0, 0, -60])], mode="seam", blend=.004))
@@ -126,9 +128,9 @@ def propeller():
     A, T, S_ = "#77797c", "#e4e1d8", "#c3c6ca"; Y = .53
     def blade(i):
         a = i*120
-        shape = lambda c: [ell("paddle", [0, .60, 0], [.17, .74, .03], c, rotate=[0, 22, 0]), ell("shank", [0, .34, 0], [.085, .50, .05], c, blend=.05, rotate=[0, 30, 0])]
+        shape = lambda c: [ell("paddle", [0, .60, 0], [.17, .74, .042], c, rotate=[0, 22, 0]), ell("shank", [0, .34, 0], [.085, .50, .05], c, blend=.05, rotate=[0, 30, 0])]
         metal = grp("metal", shape(A)+[bx("cut", -.2, .2, .85, 1.1, -.1, .1, A, mode="sub")])
-        tip = grp("tip", [ell("paddle", [0, .60, 0], [.17, .74, .03], T, rotate=[0, 22, 0]), bx("keep", -.2, .2, .85, 1.1, -.1, .1, T, mode="intersect")])
+        tip = grp("tip", [ell("paddle", [0, .60, 0], [.17, .74, .042], T, rotate=[0, 22, 0]), bx("keep", -.2, .2, .85, 1.1, -.1, .1, T, mode="intersect")])
         root = cyl("root", [0, .14, 0], .047, .14, S_, round=.15)
         return (grp(f"blade{i}", [metal], at=[0, Y, 0], rotate=[0, 0, a]), grp(f"tip{i}", [tip], at=[0, Y, 0], rotate=[0, 0, a]), grp(f"root{i}", [root], at=[0, Y, 0], rotate=[0, 0, a]))
     bl = [blade(i) for i in range(3)]
@@ -165,7 +167,7 @@ def finger(n, base, tip, r0, r1, back=True):
     kids = [spl("bone", [[*at(0), r0], [*at(.36), r0*.90], [*at(.45), r0*.94], [*at(.70), r1*.99], [*at(.77), r1*1.03], [*at(1), r1]], SKIN)]
     for j, t in enumerate((.40, .73)):
         r = r0*.93 if t < .5 else r1*1.02; p = at(t)
-        kids.append(rod(f"crease{j}", [p[0]-r*.8, p[1], p[2]+r+.0002], [p[0]+r*.8, p[1], p[2]+r+.0002], .0011, CREASE, mode="sub", blend=.0012, round_=1))
+        kids.append(rod(f"crease{j}", [p[0]-r*.8, p[1], p[2]+r+.0002], [p[0]+r*.8, p[1], p[2]+r+.0002], .0008, CREASE, mode="sub", blend=.0016, round_=1))
     nail = ell("nail", [*at(.93)[:2], at(.93)[2]-r1*.72], [r1*1.3, r1*2.1, r1*.75], NAIL, rz=round(rz, 1))
     return grp(n, kids+[nail], blend=.004)
 
@@ -179,9 +181,9 @@ def hand_shapes():
     palm += [ell("thenar", [-.022, .038, .006], [.034, .062, .027], blend=.01, rz=27), ell("hypo", [.024, .040, .004], [.028, .068, .025], blend=.01, rz=-10),
              ell("pads", [.004, .088, .005], [.070, .022, .018], blend=.008, rz=-6),
              ell("hollow", [.001, .056, .028], [.034, .046, .026], CREASE, blend=.012, mode="sub"),
-             spl("life", [[-.031, .082, .0125, .0011], [-.009, .068, .0110, .0012], [-.001, .044, .0125, .0012], [-.004, .018, .0165, .001]], CREASE, blend=.0016, mode="sub"),
-             spl("head_line", [[-.030, .080, .0135, .001], [-.004, .066, .0115, .001], [.028, .060, .0125, .001]], CREASE, blend=.0014, mode="sub"),
-             spl("heart", [[.042, .072, .012, .001], [.016, .080, .0135, .001], [-.012, .087, .0135, .001]], CREASE, blend=.0014, mode="sub")]
+             spl("life", [[-.031, .082, .0125, .0008], [-.009, .068, .0110, .0009], [-.001, .044, .0130, .0009], [-.004, .018, .0170, .0008]], CREASE, blend=.0045, mode="sub"),
+             spl("head_line", [[-.030, .080, .0135, .0008], [-.004, .066, .0115, .001], [.028, .060, .0125, .001]], CREASE, blend=.0045, mode="sub"),
+             spl("heart", [[.042, .072, .012, .0008], [.016, .080, .0135, .001], [-.012, .087, .0135, .001]], CREASE, blend=.0045, mode="sub")]
     fs = [finger(f"f{i}", b, t, r0, r1) for i, (b, t, r0, r1) in enumerate(fingers)]
     thumb = grp("thumb", [spl("bone", [[-.016, .026, .002, .016], [-.037, .051, .008, .0128], [-.050, .068, .012, .0118], [-.062, .096, .013, .0092]], SKIN),
                           rod("crease", [-.056, .064, .0235], [-.042, .074, .0235], .001, CREASE, mode="sub", blend=.0012, round_=1),
@@ -228,12 +230,12 @@ def foot():
 def arm():
     # adult arm 70 cm, hanging slantwise, palm forward
     hand = grp("hand", hand_shapes(), at=[0, .185, 0], rotate=[0, 0, 180])
-    limb = grp("limb", [spl("fore", [[0, .200, 0, .0240], [0, .235, 0, .0235], [.002, .330, -.002, .034], [.006, .385, -.004, .036], [.008, .435, -.008, .030]], SKIN),
+    limb = grp("limb", [spl("fore", [[0, .200, 0, .0265], [0, .235, 0, .0260], [.002, .330, -.002, .034], [.006, .385, -.004, .036], [.008, .435, -.008, .030]], SKIN),
                         spl("upper", [[.008, .435, -.008, .030], [.010, .490, -.003, .037], [.014, .575, 0, .042], [.022, .66, 0, .047], [.030, .74, -.004, .050]], SKIN, blend=.012),
                         ell("flexor", [-.008, .365, .004], [.060, .13, .052], blend=.02, rz=4), ell("brach", [.026, .385, -.006], [.040, .13, .045], blend=.02, rz=-6),
                         ell("biceps", [.008, .545, .018], [.066, .14, .060], blend=.016), ell("triceps", [.022, .555, -.022], [.064, .16, .058], blend=.018),
                         ell("delt", [.040, .650, 0], [.088, .14, .092], blend=.018, rz=-12), ell("elbow", [.010, .430, -.028], [.034, .040, .026], blend=.012),
-                        ell("pit", [.006, .435, .034], [.040, .045, .022], CREASE, blend=.014, mode="sub")], blend=.012)
+                        ell("pit", [.006, .440, .036], [.030, .060, .016], CREASE, blend=.014, mode="sub")], blend=.012)
     cut = bx("cut", -.2, .2, .71, .9, -.2, .2, FLAT, mode="sub")
     g = big("arm", [hand, limb, cut], rotate=[0, 0, -28])
     # lift and centre so the lowest fingertip rests on the ground
@@ -266,7 +268,7 @@ def ear_shapes(c=SKIN, dark=CREASE):
             spl("anti", [[0, .017, .004, .0036], [.008, .025, .006, .0040], [.0095, .037, .0065, .0038], [.005, .048, .005, .0032], [.001, .056, .003, .0022]], c, blend=.003),
             spl("crus", [[.008, .040, .005, .003], [.001, .044, .004, .0025], [-.007, .046, .004, .0018]], c, blend=.003),
             ell("concha", [-.003, .029, .008], [.018, .025, .015], dark, blend=.003, mode="sub"),
-            ell("canal", [-.007, .028, .001], [.008, .009, .012], "#8a5443", blend=.002, mode="sub"),
+            ell("canal", [-.007, .028, .0035], [.008, .009, .008], "#8a5443", blend=.002, mode="sub"),
             ell("tragus", [-.0125, .027, .0045], [.009, .015, .009], c, blend=.003),
             ell("antitragus", [.000, .0155, .0045], [.012, .009, .009], c, blend=.003)]
 
@@ -288,10 +290,10 @@ def head():
              spl("jaw", [[-.058, .150, .004, .018], [-.044, .112, .040, .016], [0, .092, .068, .017], [.044, .112, .040, .016], [.058, .150, .004, .018]], C, blend=.018),
              ell("chin", [0, .094, .072], [.044, .030, .028], C, blend=.012),
              ell("cheek", [.038, .148, .058], [.042, .040, .036], C, blend=.022, mirror="x"),
-             spl("brow", [[-.060, .186, .058, .008], [-.032, .198, .080, .009], [0, .192, .080, .008], [.032, .198, .080, .009], [.060, .186, .058, .008]], C, blend=.012),
+             spl("brow", [[-.060, .185, .056, .006], [-.032, .196, .079, .007], [0, .190, .080, .008], [.032, .196, .079, .007], [.060, .185, .056, .006]], C, blend=.018),
              ell("socket", [.031, .178, .092], [.038, .024, .024], C, blend=.012, mode="sub", mirror="x"),
-             ell("eye", [.031, .1755, .0745], [.031, .019, .022], C, blend=.004, mirror="x"),
-             spl("lid", [[.017, .173, .0848, .0012], [.031, .1715, .0865, .0014], [.046, .174, .083, .0012]], D, blend=.001, mode="sub", mirror="x"),
+             ell("eye", [.031, .1755, .0732], [.031, .019, .022], C, blend=.004, mirror="x"),
+             spl("lid", [[.017, .173, .0835, .0012], [.031, .1715, .0852, .0014], [.046, .174, .0817, .0012]], D, blend=.001, mode="sub", mirror="x"),
              spl("nose", [[0, .188, .080, .0068], [0, .165, .093, .0072], [0, .147, .105, .0098]], C, blend=.008),
              ell("wing", [.011, .1435, .092], [.017, .014, .018], C, blend=.005, mirror="x"),
              ell("nostril", [.0065, .1365, .099], [.006, .004, .009], D, blend=.001, mode="sub", mirror="x"),
@@ -314,15 +316,12 @@ def eye():
     def cap(n, rr, z, c): return grp(n, [ball("s", [0, Y, 0], 2*rr, c), bx("front", -.02, .02, -.01, .04, z, .03, c, mode="intersect")])
     iris = [cap("limbus", R+.00012, .0100, Ir), cap("iris", R+.00024, .0104, I), cap("ring", R+.00034, .01137, "#b59a5a"), cap("pupil", R+.00046, .01163, "#141418")]
     mus = []
-    for n, (az, el) in enumerate(((0, 90), (90, 0), (0, -90), (-90, 0))):
-        d = [sn(az)*cs(el), sn(el), 0]
-        def p(t, spread=0, r=R+.0001):
-            side = [-d[1], d[0]]
-            x = [d[0]*sn(t)*r + side[0]*spread, Y+d[1]*sn(t)*r + side[1]*spread, cs(t)*r]
-            return x
-        mus.append(spl(f"m{n}", [[*p(148), .0022], [*p(118, 0, R+.0006), .0025], [*p(88, 0, R+.0005), .0019], [*p(58, 0, R), .0010]], M, blend=.001))
-        for s, spread in enumerate((-.0028, .0028)):
-            mus.append(spl(f"f{n}{s}", [[*p(128), .0018], [*p(92, spread*.6, R+.0002), .0012], [*p(58, spread, R-.0001), .0006]], T, blend=.0008))
+    for n, (dx, dy) in enumerate(((0, 1), (1, 0), (0, -1), (-1, 0))):
+        def p(t, spread, r): return [dx*sn(t)*r - dy*spread, Y+dy*sn(t)*r + dx*spread, cs(t)*r]
+        mus.append(spl(f"m{n}", [p(150, 0, R), p(122, 0, R+.0002), p(95, 0, R-.0002), p(72, 0, R-.0006)], M, blend=.001))
+        for q, v in enumerate(mus[-1]["points"]): v.append([.0022, .0017, .0013, .0008][q])
+        for s_, spread in enumerate((-.0030, -.0015, 0, .0015, .0030)):
+            mus.append(spl(f"f{n}{s_}", [[*p(112, spread*.25, R), .0011], [*p(82, spread*.7, R-.0002), .0007], [*p(52, spread, R-.0004), .00055]], "#d5857a" if s_ % 2 else M, blend=.0012))
     nerve = [spl("root", [[0, Y, -.0105, .0052], [0, Y, -.0155, .0034]], M, blend=.001), spl("nerve", [[0, Y, -.013, .0028], [0, Y-.0006, -.019, .0027], [0, Y-.003, -.025, .0026]], "#e8cf72", blend=.001)]
     g = big("eye", ballg+iris+mus+nerve+[bx("cut", -.02, .02, -.01, .04, -.06, -.0245, "#d9b85a", mode="sub")])
     return "Eyeball: blue iris and black pupil, four muscles and the optic nerve behind", [layer("Flesh", "flesh", [g], rough=.25)], {"mount": "surface"}
