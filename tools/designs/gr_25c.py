@@ -10,14 +10,17 @@ def H(**k): return {**HALL, **k}
 def add(a, b): return [a[i]+b[i] for i in range(3)]
 
 
-def leaf(n, base, yaw, pitch, L, W, c, t=.0062, curl=1.1, notch=False):
-    """Broad pointed leaf from base along +x, curving down to its tip; turned by yaw, raised by pitch."""
-    R_ = L*curl
-    k = [ball("out", [L/2, -R_, 0], 2*R_, c), ball("in", [L/2, -R_, 0], 2*R_-2*t, c, mode="sub"),
-         almond("shape", [L/2, 0, 0], W/2, L/2, L*.7, c, grow=.0022, rotate=[90, 90, 0], mode="intersect")]
-    if notch: k += [cyl("bite", [L*q, 0, s*(W*.5+W*.04)], L*.105, L, c, mode="sub") for q in (.33, .67) for s in (-1, 1)]
-    k += [rod("rib", [0, 0, 0], [L*.55, -.002, 0], t*.55, c)]
-    return grp(n, [grp("tilt", k, rotate=[0, 0, pitch])], at=P(*base), rotate=[0, yaw, 0])
+def leaf(n, base, yaw, pitch, L, W, c, t=.0075, curl=1.1, notch=False):
+    """Broad pointed leaf from base along +x, its outer half bent down; turned by yaw, raised by pitch."""
+    def half(q, x0, x1, ox):
+        k = [almond("shape", [L/2-ox, 0, 0], W/2, L/2, t, c, grow=.0025, rotate=[90, 90, 0]),
+             bx("keep", x0-ox, x1-ox, -.02, .02, -W, W, c, mode="intersect")]
+        if notch: k += [cyl("bite", [L*u-ox, 0, s*(W*.5+W*.04)], L*.105, L, c, mode="sub") for u in (.33, .67) for s in (-1, 1)]
+        k += [rod("rib", [max(x0, 0)-ox, t*.3, 0], [min(x1, L*.8)-ox, t*.3, 0], t*.45, c, round_=1)]
+        return k
+    inner = grp("inner", half("a", -.01, L*.56, 0))
+    outer = grp("outer", half("b", L*.5, L+.01, L*.53), at=P(L*.53, 0, 0), rotate=[0, 0, P(-18/curl)[0]])
+    return grp(n, [grp("tilt", [inner, outer], rotate=[0, 0, pitch])], at=P(*base), rotate=[0, yaw, 0])
 
 
 def bow(n, at, s, c, dk, tail=1.0):
@@ -168,8 +171,8 @@ def poinsettia():
     for i, h in enumerate(heads):
         stems.append(fine(f"stem{i}", [spl("s", [[h[0]*.2, .14, h[2]*.2, .007], [h[0]*.6, (h[1]+.15)/2, h[2]*.6, .0055], [h[0], h[1], h[2], .005]], G1)], 4))
         tx, tz = h[0]*170, h[2]*170
-        star = [leaf(f"b{k}", [0, 0, 0], k*60+i*17, 13, .098, .048, R1 if k % 2 else R2, t=.0064, curl=.9) for k in range(6)]
-        star += [leaf(f"u{k}", [0, .008, 0], k*90+i*31+20, 30, .058, .03, R1, t=.0064, curl=.9) for k in range(4)]
+        star = [leaf(f"b{k}", [0, 0, 0], k*60+i*17, 13, .098, .048, R1 if k % 2 else R2, t=.0075, curl=.9) for k in range(6)]
+        star += [leaf(f"u{k}", [0, .008, 0], k*90+i*31+20, 30, .058, .03, R1, t=.0075, curl=.9) for k in range(4)]
         red.append(grp(f"head{i}", star, at=P(*h), rotate=[tz*1.3+16, 0, -tx*1.1]))
         centre.append(grp(f"eye{i}", [ball("y", [0, .016, 0], .013, Y)]+[ball(f"y{k}", [.011*cs(k*72), .014, .011*sn(k*72)], .01, Y if k % 2 else "#7f9a35") for k in range(5)], at=P(*h), rotate=[tz*1.3+16, 0, -tx*1.1]))
     for i in range(10):
@@ -283,8 +286,8 @@ def yule_log():
                        grp("cap", [ball("dome", [0, .033*s, 0], [.046*s, .04*s, .046*s], TAN), bx("under", -.04, .04, -.02, .032*s, -.04, .04, W, mode="sub")]),
                        ball("dot", [.008*s, .051*s, .009*s], .009*s, W), ball("dot2", [-.012*s, .048*s, -.002], .008*s, W), ball("dot3", [.002, .046*s, .019*s], .007*s, W)], at=P(*at), rotate=tilt)
     shrooms = [shroom("m1", [-.07, .12, .012], 1.0, [0, 0, 7]), shroom("m2", [-.028, .125, -.01], 1.18, [0, 0, -5]), shroom("m3", [.085, .018, .078], 1.15, [14, 0, -8])]
-    hl = [leaf("h1", [.055, .128, 0], 150, 36, .08, .045, G, t=.0055, notch=True), leaf("h2", [.062, .128, 0], 12, 22, .085, .048, "#4d8040", t=.0055, notch=True),
-          leaf("h3", [.09, .02, .075], -28, 8, .08, .044, G, t=.0055, notch=True), leaf("h4", [.075, .016, .075], 208, 2, .07, .04, "#4d8040", t=.0055, notch=True),
+    hl = [leaf("h1", [.055, .128, 0], 150, 36, .08, .045, G, t=.007, notch=True), leaf("h2", [.062, .128, 0], 12, 22, .085, .048, "#4d8040", t=.007, notch=True),
+          leaf("h3", [.09, .02, .075], -28, 8, .08, .044, G, t=.007, notch=True), leaf("h4", [.075, .016, .075], 208, 2, .07, .04, "#4d8040", t=.007, notch=True),
           rod("twig", [.06, .12, 0], [.055, .134, 0], .006, G), rod("twig2", [.085, .02, .05], [.085, .02, .08], .007, G)]
     berries = [ball(f"b{i}", p, .02, RD) for i, p in enumerate(([.05, .138, .006], [.068, .139, .012], [.06, .139, -.01], [.062, .03, .083], [.073, .019, .09]))]
     return "Yule log: chocolate roll cake with bark ridges, a cream swirl on the cut end, mushrooms and holly", [
@@ -391,6 +394,7 @@ def snow_fort():
             w = (end-x)/n
             xs = [x+i*w for i in range(n+1)] if c % 2 == 0 else [x]+[x+(i+.5)*w for i in range(n)]+[end]
             for i, (a, b) in enumerate(zip(xs, xs[1:])):
+                if side == 0 and c < 2 and abs(a+b) < .6: continue
                 k.append(bx(f"b{c}_{i}", a-.004, b+.004, y, y+H_+.012, half-T/2+rnd.uniform(-.005, .005), half+T/2+rnd.uniform(-.005, .005), (S1, S2, S3)[rnd.randrange(3)], round=.3))
         for i, x in enumerate((-1.25, -.625, 0, .625, 1.25)):
             k.append(bx(f"merlon{i}", x-.17, x+.17, .12+5*H_-.01, .12+5*H_+.31, half-T/2+.02, half+T/2-.02, (S1, S3)[i % 2], round=.35))

@@ -367,9 +367,8 @@ def leprechaun_hat():
 def valentine_heart():
     # puffy stitched heart cushion 30 cm
     C, C2 = "#c9202c", "#9c141f"
-    outline = grp("outline", [cyl("lobes", [.072, .190, 0], .085, .2, C, axis="z", mirror="x"),
-                              plate("point", [(0, .012), (.1265, .1245), (.072, .19), (-.072, .19), (-.1265, .1245)], -.1, .1, C, soft=.014)])
-    parts = [outline, E("puff", (0, .150, 0), (.43, .41, .110), C, .048, mode="intersect")]
+    half = lambda m: T("half_r" if m > 0 else "half_l", [(0, .030, 0, .016), (.036*m, .072, 0, .044), (.064*m, .128, 0, .068), (.076*m, .186, 0, .078)], C, .030)
+    parts = [half(1), half(-1), E("fill", (0, .112, 0), (.115, .140, .150), C, .045), E("flatten", (0, .150, 0), (.52, .50, .118), C, .035, mode="intersect")]
     parts.append(bx("seam", -.25, .25, -.05, .35, -.0012, .0012, C2, mode="seam", blend=.004))
     return "Puffy red velvet heart with a stitched seam round its edge", [layer("Velvet", "velvet", [grp("heart", parts)], rough=.65, hollow=True)], {
         "mount": "surface", "setting": ["home"], "aka": ["heart box", "heart", "heart cushion"]}
