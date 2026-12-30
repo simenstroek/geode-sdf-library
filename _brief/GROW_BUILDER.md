@@ -43,7 +43,8 @@ You build small, clean 3D models (signed distance shapes) for a game where a pla
 - The name counts, the picture shows the shape. Leave out what the picture adds: roots under trees, drinks, steam, glow, letters, a real maker's design. Clothes: choose a friendly colour instead of beige.
 - **A pair is built once**: one shoe, one glove, one earring, one sock; ice skates and slippers too. Wedding rings, chopsticks, drumsticks and dice, which lie together, are two, touching.
 - **No goods in the furniture:** shelf, market stall, wardrobe, plate rack and tool belt are empty. What cannot be taken out stays: coins heaped in the treasure chest, books glued by a relief, food on its own plate.
-- Clothes hang empty on an invisible body, with thickness, open neck, sleeves and hems, `hollow=True`. They must look like cloth: a soft body from a few blended tapered masses, then cut folds and seams.
+- **Clothes** hang empty on an invisible body, with thickness, open neck, sleeves and hems, `hollow=True`. The bar are the ones by `tools/designs/redo43.py` (`t_shirt`, `jeans`, `jacket`, `glove`, `sock`), `redo18.py` (`suit_jacket`, `shorts`) and `redo50.py` (`pajamas`, `sweater`): read the one nearest to your piece and its small helpers (`Cloth`, `folds`, `dents`, `wall`, `over_`, `ovals`, `U`), import them, and change cut, length, collar, closure and colour. Sleeves hang straight down at a slant, never bowed like balloons; shoulders slope; cloth shows a few soft folds. One base per kind of garment in your script, several garments from it.
+- Portraits, maps and prints in the picture: a plain sign instead (a star, a few hills), or nothing. Never a crude face.
 - Buildings: walls closed, windows recessed 10 to 25 cm with a frame and sill, a plinth, a roof that overhangs, all four sides finished; no ground plate unless the thing is a place (park, harbour). Up to 1,500 points.
 
 ## Never

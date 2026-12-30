@@ -1,0 +1,158 @@
+{
+ "about": "Cardboard tube 40 cm, thin wall, spiral seam, open ends",
+ "tags": {
+  "schema": 1,
+  "is": "tube",
+  "aka": [
+   "cardboard tube"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Cardboard": {
+    "material": "cardboard"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Cardboard",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tube",
+     "at": [
+      0,
+      0.056,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "wall",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.056,
+         -0.2
+        ],
+        [
+         0.056,
+         0.2
+        ]
+       ],
+       "color": "#d4b083",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.098,
+        0.5,
+        0.098
+       ],
+       "color": "#b39066",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "seams",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.002,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "s0",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.13,
+          0
+         ],
+         "size": [
+          0.16,
+          0.0045,
+          0.16
+         ],
+         "color": "#a2805a",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          38
+         ]
+        },
+        {
+         "name": "s1",
+         "brush": "cube",
+         "at": [
+          0,
+          -0.02,
+          0
+         ],
+         "size": [
+          0.16,
+          0.0045,
+          0.16
+         ],
+         "color": "#a2805a",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          38
+         ]
+        },
+        {
+         "name": "s2",
+         "brush": "cube",
+         "at": [
+          0,
+          0.09,
+          0
+         ],
+         "size": [
+          0.16,
+          0.0045,
+          0.16
+         ],
+         "color": "#a2805a",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          38
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

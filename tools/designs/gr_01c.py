@@ -80,8 +80,8 @@ def statue():
     # white marble bust on a turned socle, 56 cm
     M = "#ebe7de"
     socle = lathe("socle", [0, 0, 0], [[.105, 0], [.11, .012], [.108, .03], [.08, .04], [.058, .075], [.066, .10], [.092, .11], [.095, .128], [.075, .135]], M)
-    chest = grp("chest", [ball("c", [0, .23, 0], [.20, .22, .13], M), spl("sh", [[-.09, .23, -.008, .028], [-.05, .28, -.008, .035], [0, .295, -.008, .042], [.05, .28, -.008, .035], [.09, .23, -.008, .028]], M, .04),
-                          slab("low", -.3, .3, .13, .5, -.2, .2, M, mode="intersect", blend=.01), cyl("curve", [.13, .12, 0], .075, .5, M, axis="z", mode="sub", blend=.006, mirror="x")], blend=.02)
+    chest = grp("chest", [ball("c", [0, .235, 0], [.26, .22, .14], M), spl("sh", [[-.125, .235, -.008, .03], [-.07, .285, -.008, .038], [0, .298, -.008, .043], [.07, .285, -.008, .038], [.125, .235, -.008, .03]], M, .04),
+                          slab("low", -.3, .3, .13, .5, -.2, .2, M, mode="intersect", blend=.01), cyl("curve", [.17, .12, 0], .09, .5, M, axis="z", mode="sub", blend=.006, mirror="x")], blend=.02)
     neck = spl("neck", [[0, .27, -.005, .045], [0, .35, .0, .038], [0, .40, .005, .042]], M, .03)
     head = grp("head", [ball("skull", [0, .452, -.008], [.142, .16, .16], M), ball("face", [0, .425, .022], [.114, .15, .12], M, blend=.025), ball("chin", [0, .368, .058], [.05, .036, .042], M, blend=.022),
                         spl("nose", [[0, .448, .077, .008], [0, .425, .089, .009], [0, .410, .094, .012]], M, .008), rod("brow", [.010, .452, .074], [.046, .455, .060], .009, M, round_=1, blend=.012, mirror="x"),
@@ -206,9 +206,9 @@ def shirt():
     neck = lambda: cyl("neck", [0, .75, .008], .062, .2, B, mode="sub", round=0)
     hem = [grp("tail", [slab("low", -.25, .25, -.1, .09, -.2, .2, C), cyl("arc", [0, .34, 0], .34, .6, C, axis="z", mode="sub")], mode="sub"), slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub")]
     hollow = lambda: cut("hollow", [upper("h", "#cdd2d8", R, a, 0, y1, sh, sl, t)])
-    cloth = grp("cloth", [body("b", 0, C), grp("yoke", [slab("l", -.19, .19, .565, .568, -.2, 0, B)], mode="seam", blend=.004), grp("armhole", [rod("l", [.155, .66, .09], [.175, .48, .09], .003, B)], mode="seam", blend=.004, mirror="xz"), hollow(), neck(), *hem])
+    cloth = grp("cloth", [body("b", 0, C), grp("yoke", [slab("l", -.19, .19, .565, .568, -.2, 0, B)], mode="seam", blend=.004), grp("armhole", [rod("l", [.155, .60, .08], [.175, .46, .082], .003, B)], mode="seam", blend=.004, mirror="xz"), hollow(), neck(), *hem])
     placket = grp("placket", [body("p", .004, F), slab("k", -.017, .017, .002, .655, 0, .2, F, mode="intersect"), hollow(), neck()])
-    stand = grp("stand", [cyl("o", [0, .714, .008], .074, .07, C, round=.1), cyl("i", [0, .72, .008], .062, .2, B, mode="sub", round=0), slab("v", -.02, .02, .66, .8, .04, .2, C, mode="sub")])
+    stand = grp("stand", [cyl("o", [0, .702, .008], .074, .048, C, round=.1), cyl("i", [0, .72, .008], .062, .2, B, mode="sub", round=0), slab("v", -.02, .02, .66, .8, .04, .2, C, mode="sub")])
     collar = [grp("flaps", [poly("flap_r", [(.004, .015), (.052, -.063), (.098, -.017), (.062, .027)], -.007, .007, C), poly("flap_l", [(-.052, -.063), (-.004, .015), (-.062, .027), (-.098, -.017)], -.007, .007, C)], at=[0, .692, .087], rotate=[-20, 0, 0])]
     pocket = [grp("pk", [body("p", .0035, F), slab("k", .055, .135, .41, .50, 0, .2, F, mode="intersect"), hollow()])]
     btn = [cyl(f"btn{i}", [0, .09+i*.105, R+.006], .0085, .007, B, axis="z") for i in range(6)]
@@ -237,7 +237,7 @@ def coat():
             tri = [(s*x, y) for x, y in tri]
             if s < 0: tri = tri[::-1]
             lapel.append(poly(f"{n}{s}", tri, R-.004, R+.014, L))
-    collar = grp("stand", [cyl("o", [0, .995, .0], .084, .085, L, round=.2), cyl("i", [0, 1.0, .012], .068, .2, S_, mode="sub", round=0), slab("v", -.05, .05, .9, 1.1, .035, .2, L, mode="sub")])
+    collar = grp("stand", [cyl("o", [0, .984, .0], .084, .066, L, round=.2), cyl("i", [0, 1.0, .012], .068, .2, S_, mode="sub", round=0), slab("v", -.05, .05, .9, 1.1, .035, .2, L, mode="sub")])
     flaps = [grp(f"flap", [body("p", .009, L), slab("k", .055, .165, .365, .41, 0, .3, L, mode="intersect"), hollow()], mirror="x")]
     btn = [cyl(f"btn{i}", [-.016, y, R+.006], .016, .012, B, axis="z", round=.3) for i, y in enumerate((.61, .49, .37))]+[cyl("sbtn", [.372, .36, .018], .009, .014, B, axis="x", mirror="x")]
     return "Long green wool coat on an invisible body: notched lapels and collar, three buttons, flap pockets, back seam and vent", [layer("Wool", "wool", [cloth, *lapel, collar, *flaps, cuffs("cuff", C, sl, .05, t), *btn], hollow=True)], {"setting": ["home", "shop"]}
