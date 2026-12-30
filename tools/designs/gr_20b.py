@@ -22,7 +22,7 @@ def leaf(n, base, L, W, c, pitch=0, yaw=0, roll=0, dome=None, t=.0046, teeth=0, 
     R = (h*h+d*d)/(2*d); Rc = (a*a+h*h)/(2*a)
     kids = [ball("skin", [0, d-R, h], 2*R, c), ball("under", [0, d-R, h], 2*(R-t), c, mode="sub"),
             cyl("left", [Rc-a, 0, h], Rc+.0009, 4*(d+.01), c, mode="intersect", blend=.0018), cyl("right", [a-Rc, 0, h], Rc+.0009, 4*(d+.01), c, mode="intersect", blend=.0018),
-            bx("keep", -W, W, -W, d+.01, 0, L*.93, c, mode="intersect", blend=.0025)]
+            bx("keep", -W, W, -W, d+.01, -.003, L*.93, c, mode="intersect", blend=.0025)]
     for i in range(teeth):
         z = L*(.24+.5*i/max(1, teeth-1)) if teeth > 1 else L*.55; x = math.sqrt(Rc*Rc-(z-h)**2)-(Rc-a); r = L*notch
         kids.append(cyl(f"notch{i}", [x+r*.55, 0, z+r*.25], r, 4*(d+.01), c, mode="sub", mirror="x"))
@@ -209,6 +209,17 @@ def lobes(n, base, size, c, pitch, yaw, roll=0, curl=.16, teeth=2, fan=58, round
     return grp(n, kids, at=P(*base), rotate=[pitch, yaw, roll])
 
 
+def curly(n, base, size, c, pitch, yaw, roll=0):
+    """Parsley leaf: three crinkled lobes, each a thick oval with a notched tip, curled up its own way."""
+    kids = []
+    for i, (a, f, tilt, r) in enumerate(((0, 1.0, -28, 0), (-62, .85, -6, -34), (62, .85, -10, 34))):
+        L = size*f
+        lobe = [ball("oval", [0, 0, L*.52], [L*.72, .022, L*1.04], c), bx("flat", -L, L, -.0036, .0036, -.01, L*1.2, c, mode="intersect", blend=.0016), cyl("v", [0, 0, L*1.06], L*.14, .03, c, mode="sub", blend=.0025),
+                cyl("side", [L*.38, 0, L*.58], L*.1, .03, c, mode="sub", mirror="x", blend=.0025)]
+        kids.append(grp(f"lobe{i}", lobe, rotate=[tilt, a, r], blend=.0025 if i else 0))
+    return grp(n, kids, at=P(*base), rotate=[pitch, yaw, roll])
+
+
 def bunch(tips, foot, rnd, c, r=.0021):
     """Stems from near `foot` to each tip."""
     out = []
@@ -229,12 +240,12 @@ def parsley():
     stems = bunch(tips, foot, rnd, ST)
     lv = []
     for i, t in enumerate(tips):
-        for k in (0, 1+i % 2):
+        for k in range(3):
             yaw = 135+(k-1)*105+rnd.uniform(-30, 30)
-            lv.append(lobes(f"l{i}_{k}", add(t, [0, (k-1)*.004-.002, 0]), rnd.uniform(.024, .029), (A, B, C)[(i+k) % 3], rnd.uniform(-46, -12) if k else -58, yaw, rnd.uniform(-20, 20), curl=.2, teeth=1, fan=55, round_=.68, notch=.1))
+            lv.append(curly(f"l{i}_{k}", add(t, [0, (k-1)*.004-.002, 0]), rnd.uniform(.021, .026), (A, B, C)[(i+k) % 3], rnd.uniform(-46, -12) if k else -55, yaw, rnd.uniform(-20, 20)))
     # loose sprig in front
     stems += [stalk("sprig", [(-.034, .009, .036), (.030, .004, .072), (.082, .006, .052)], .002, ST)]
-    lv += [lobes(f"s{i}", p, .022, B, -10, yaw, curl=.18, teeth=1, round_=.68, notch=.1) for i, (p, yaw) in enumerate((([.082, .002, .052], 100), ([.064, .003, .060], 160), ([.066, .003, .060], 30)))]
+    lv += [curly(f"s{i}", p, .020, B, -4, yaw) for i, (p, yaw) in enumerate((([.082, .006, .052], 100), ([.064, .006, .060], 160), ([.066, .006, .060], 30)))]
     tie = [grp("tie", [torus(f"band{i}", [0, 0, i*.0045], .0125, .0022, TIE, axis="z") for i in range(2)], at=[-.040, .0125, .033], rotate=[-8, 128, 0])]
     return "Bunch of curly parsley, tied, with a loose sprig", [layer("Herb", "herb", lv, rough=.7), layer("Herb_stem", "herb", stems), layer("Rope", "rope", tie)], KITCHEN
 
@@ -359,7 +370,7 @@ def berry(n, at, rot, seeds_=True):
     R_, G, Y = "#cc2222", "#4c8a2c", "#e9c25a"
     body = lathe("body", [0, 0, 0], [[.0025, 0], [.011, .008], [.019, .022], [.0205, .032], [.016, .040], [.006, .043]], R_)
     k = [body]
-    cal = [leaf(f"sep{i}", [0, .0422, 0], .019, .0085, G, yaw=60*i+10, pitch=-6 if i % 2 else 10, dome=.0036, t=.0024) for i in range(6)]
+    cal = [leaf(f"sep{i}", [0, .0422, 0], .019, .0085, G, yaw=60*i+10, pitch=-6 if i % 2 else 10, dome=.0024, t=.0042) for i in range(6)]
     cal.append(rod("stem", [0, .041, 0], [.002, .053, 0], .0022, G, round_=1))
     pips = []
     if seeds_:
@@ -391,7 +402,7 @@ def strawberry_basket():
     half = lambda n, s, z, c: grp(n, [lathe("b", [0, 0, 0], prof(s), c), bx("cut", -.03, .03, -.01, .05, -.03, z, c, mode="intersect")])
     hp = [half("skin", 0, -.0008, R_), half("pale", .0022, .0004, F), half("red", .0065, .0012, FL), grp("core", [ball("c", [0, .028, .0006], [.007, .022, .0018], "#f8d8cc")])]
     hw = lambda n, g: grp(n, g, at=[.060, .0185, .064], rotate=[-66, -25, -28])
-    hcal = [leaf(f"hsep{i}", [0, .042, -.006], .018, .0085, "#4c8a2c", yaw=a, pitch=8, dome=.0035) for i, a in enumerate((-90, -40, 30, 90, 180))]
+    hcal = [leaf(f"hsep{i}", [0, .042, -.006], .018, .0085, "#4c8a2c", yaw=a, pitch=8, dome=.0022, t=.0042) for i, a in enumerate((-90, -40, 30, 90, 180))]
     return "Punnet of strawberries with half a berry", [
         layer("Wood", "pine", [body, liner, rim]),
         layer("Fruit", "fruit", [b[0] for b in berries]+[hw("half", hp)], rough=.35),
@@ -483,7 +494,7 @@ def fennel():
     layers_ = [half("h0", .076, .088, .044, 0, BU), half("h1", .058, .070, .039, .0012, LN), half("h2", .050, .064, .037, .0022, BU), half("h3", .032, .046, .030, .0032, LN), half("h4", .024, .040, .028, .0042, "#f2f2dc")]
     hs = [rod("hs0", [-.008, .060, -.010], [-.022, .128, -.012], .0075, ST, round_=.15), rod("hs1", [.008, .060, -.010], [.030, .118, -.012], .0075, ST, round_=.15), cyl("core", [0, .012, .001], .011, .012, "#d8cfa8", round=.3)]
     hf = frond("c", [0, .072, -.006], FR, rnd, .9)
-    wh = lambda n, g: grp(n, g, at=[.044, .006, .028], rotate=[-20, -12, -10])
+    wh = lambda n, g: grp(n, g, at=[.028, .006, .026], rotate=[-20, -12, -10])
     return "Fennel bulb with cut stalks and feathery fronds, and a halved bulb", [
         layer("Vegetable", "vegetable", [w("bulb0", [bulb]), wh("half0", layers_)], rough=.55),
         layer("Vegetable_stem", "vegetable", [w("veins", veins), w("stalks", stalks), wh("half_stalks", hs)], rough=.6),

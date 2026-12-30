@@ -1,0 +1,350 @@
+{
+ "about": "Pilgrim hat: tall felt crown, flat round brim, band and square buckle",
+ "tags": {
+  "schema": 1,
+  "is": "pilgrim_hat",
+  "mount": "surface",
+  "layers": {
+   "Felt": {
+    "material": "felt",
+    "hollow": true
+   },
+   "Leather": {
+    "material": "leather"
+   },
+   "Brass": {
+    "material": "brass"
+   }
+  },
+  "sockets": {
+   "worn": {
+    "fits": "head",
+    "at": [
+     0,
+     0.02,
+     0
+    ],
+    "size": 0.185
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Felt",
+   "roughness": 0.95,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "hat",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "brim",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.17,
+         0
+        ],
+        [
+         0.18,
+         0.006
+        ],
+        [
+         0.172,
+         0.014
+        ],
+        [
+         0.11,
+         0.017
+        ]
+       ],
+       "color": "#6b4e3a",
+       "blend": 0
+      },
+      {
+       "name": "crown",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.108,
+         0.006
+        ],
+        [
+         0.102,
+         0.05
+        ],
+        [
+         0.085,
+         0.165
+        ],
+        [
+         0.08,
+         0.178
+        ],
+        [
+         0.066,
+         0.185
+        ],
+        [
+         0.003,
+         0.188
+        ]
+       ],
+       "color": "#6b4e3a",
+       "blend": 0.006
+      },
+      {
+       "name": "inside",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.092,
+         -0.01
+        ],
+        [
+         0.09,
+         0.05
+        ],
+        [
+         0.073,
+         0.165
+        ],
+        [
+         0.003,
+         0.17
+        ]
+       ],
+       "color": "#4a362a",
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "stitch",
+       "at": [
+        0.0,
+        0.0145,
+        0.0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.16561,
+           -0.00345
+          ],
+          [
+           0.16747,
+           -0.00247
+          ],
+          [
+           0.1685,
+           0.0
+          ],
+          [
+           0.16747,
+           0.00247
+          ],
+          [
+           0.16561,
+           0.00345
+          ]
+         ],
+         "color": "#7d5e48",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.32314000000000004,
+          0.014,
+          0.32314000000000004
+         ],
+         "color": "#7d5e48",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Leather",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "band",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.1085,
+         0.018
+        ],
+        [
+         0.108,
+         0.024
+        ],
+        [
+         0.101,
+         0.06
+        ]
+       ],
+       "color": "#93654a",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.1,
+         0.0
+        ],
+        [
+         0.09,
+         0.08
+        ]
+       ],
+       "color": "#93654a",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "buckle",
+     "at": [
+      0,
+      0.04,
+      0.1085
+     ],
+     "blend": 0,
+     "rotate": [
+      -9,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "size": [
+        0.064,
+        0.056,
+        0.012
+       ],
+       "color": "#e2b84c",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "size": [
+        0.04,
+        0.034,
+        0.04
+       ],
+       "color": "#e2b84c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "pin",
+     "brush": "cylinder",
+     "from": [
+      0.0,
+      0.04,
+      0.112
+     ],
+     "to": [
+      0.03,
+      0.04,
+      0.113
+     ],
+     "radius": 0.0036,
+     "color": "#e2b84c",
+     "round": 1,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
