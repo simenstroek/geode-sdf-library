@@ -1,0 +1,363 @@
+{
+ "about": "The little table bottle of soy sauce: a flaring glass flask of dark sauce with a red two-spouted cap.",
+ "tags": {
+  "schema": 1,
+  "is": "soy_sauce",
+  "aka": [
+   "soya sauce",
+   "soy sauce bottle",
+   "shoyu"
+  ],
+  "mount": "surface",
+  "setting": [
+   "kitchen"
+  ],
+  "layers": {
+   "Clear_glass": {
+    "material": "clear_glass",
+    "hollow": true
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "sockets": {
+   "sauce": {
+    "for": "soy_sauce",
+    "at": [
+     0.0,
+     0.094,
+     0.0
+    ],
+    "size": 0.03
+   }
+  },
+  "parts": {
+   "cap": {
+    "layers": [
+     "Plastic"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Clear_glass",
+   "roughness": 0.06,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "Clear_glass_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "belly",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         2.9,
+         0
+        ],
+        [
+         3.5,
+         0.4
+        ],
+        [
+         3.65,
+         1.2
+        ],
+        [
+         3.5,
+         3.0
+        ],
+        [
+         2.7,
+         6.0
+        ],
+        [
+         1.9,
+         8.6
+        ],
+        [
+         1.62,
+         9.4
+        ]
+       ],
+       "color": "#361a0e",
+       "blend": 0
+      },
+      {
+       "name": "foot",
+       "at": [
+        0,
+        0.75,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          7.24,
+          0.34,
+          7.24
+         ],
+         "color": "#5a2c14",
+         "round": 0.8,
+         "blend": 0,
+         "axis": "y"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          6.5600000000000005,
+          1.02,
+          6.5600000000000005
+         ],
+         "color": "#5a2c14",
+         "round": 0,
+         "blend": 0,
+         "axis": "y",
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "meniscus",
+       "brush": "cylinder",
+       "at": [
+        0,
+        9.45,
+        0
+       ],
+       "size": [
+        3.36,
+        0.3,
+        3.36
+       ],
+       "color": "#5a2c14",
+       "round": 0.4,
+       "blend": 0
+      },
+      {
+       "name": "neck",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         1.6,
+         9.55
+        ],
+        [
+         1.4,
+         10.6
+        ],
+        [
+         1.42,
+         12.6
+        ],
+        [
+         1.6,
+         13.1
+        ]
+       ],
+       "color": "#d4e2e2",
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "Plastic_cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "collar",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         1.6,
+         12.9
+        ],
+        [
+         1.85,
+         13.2
+        ],
+        [
+         2.05,
+         14.8
+        ],
+        [
+         2.1,
+         15.0
+        ]
+       ],
+       "color": "#d8281c",
+       "blend": 0
+      },
+      {
+       "name": "top",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         2.3,
+         14.95
+        ],
+        [
+         2.5,
+         15.2
+        ],
+        [
+         2.4,
+         15.75
+        ],
+        [
+         1.9,
+         16.0
+        ]
+       ],
+       "color": "#ec4432",
+       "blend": 0
+      },
+      {
+       "name": "spout",
+       "brush": "cylinder",
+       "from": [
+        1.9,
+        15.35,
+        0.0
+       ],
+       "to": [
+        3.0,
+        15.6,
+        0.0
+       ],
+       "radius": 0.5,
+       "color": "#ec4432",
+       "blend": 0,
+       "round": 0.3,
+       "cone": 0.4
+      },
+      {
+       "name": "spout2",
+       "brush": "cylinder",
+       "from": [
+        -1.9,
+        15.35,
+        0.0
+       ],
+       "to": [
+        -2.7,
+        15.5,
+        0.0
+       ],
+       "radius": 0.45,
+       "color": "#ec4432",
+       "blend": 0,
+       "round": 0.3,
+       "cone": 0.3
+      },
+      {
+       "name": "band",
+       "at": [
+        0,
+        13.5,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "o",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          3.9800000000000004,
+          0.28,
+          3.9800000000000004
+         ],
+         "color": "#a81c14",
+         "round": 0.8,
+         "blend": 0,
+         "axis": "y"
+        },
+        {
+         "name": "i",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          3.42,
+          0.8400000000000001,
+          3.42
+         ],
+         "color": "#a81c14",
+         "round": 0,
+         "blend": 0,
+         "axis": "y",
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

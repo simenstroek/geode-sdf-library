@@ -367,7 +367,7 @@ def maple_syrup():
     emit("maple_syrup", "A flat oval glass flask of amber maple syrup with a little ring handle at the neck and a cork stopper.",
          "maple_syrup", ["syrup", "maple syrup bottle", "syrup jug"], {"Clear_glass": "clear_glass", "Cork": "cork"},
          [cm("Clear_glass", body, .06, .1), cm("Cork", cork, .9)], hollow=("Clear_glass",),
-         sockets={"syrup": {"for": "juice", "at": [0, 13.9, 0], "size": 3.0}},
+         sockets={"syrup": {"for": "syrup", "at": [0, 13.9, 0], "size": 3.0}},
          parts={"cork": {"layers": ["Cork"], "joint": "loose"}})
 
 
@@ -460,7 +460,7 @@ def soy_sauce():
     emit("soy_sauce", "The little table bottle of soy sauce: a flaring glass flask of dark sauce with a red two-spouted cap.",
          "soy_sauce", ["soya sauce", "soy sauce bottle", "shoyu"], {"Clear_glass": "clear_glass", "Plastic": "plastic"},
          [cm("Clear_glass", glass, .06, .1), cm("Plastic", cap, .35)], hollow=("Clear_glass",),
-         sockets={"sauce": {"for": "juice", "at": [0, 9.4, 0], "size": 3.0}},
+         sockets={"sauce": {"for": "soy_sauce", "at": [0, 9.4, 0], "size": 3.0}},
          parts={"cap": {"layers": ["Plastic"], "joint": "loose"}})
 
 
@@ -488,7 +488,7 @@ def salt_pile():
             r += d*.8
     heap.append(box("floor", [0, -2, 0], [30, 4, 30], W, mode="sub"))
     emit("salt_pile", "A small cone-shaped heap of coarse white salt with stray grains around its foot.",
-         "salt_pile", ["salt", "salt pile", "pile of salt", "heap of salt"], {"Food": "food"}, [cm("Food", heap, .8, k=1.0)])
+         "salt_pile", ["salt", "salt pile", "pile of salt", "heap of salt"], {"Food": "salt"}, [cm("Food", heap, .8, k=1.0)])
 
 
 # ------------------------------------------------------------------ sugar bowl
@@ -529,7 +529,7 @@ def tea():
     emit("tea", "A cream cup on a saucer with a lemon slice; a tea bag string hangs over the rim to a blank paper tag.",
          "tea", ["cup of tea", "teacup", "hot tea", "tea cup"], {"Ceramic": "porcelain", "Fruit": "fruit", "Cotton": "cotton", "Paper": "paper"},
          [cm("Ceramic", saucer + cup, .25), cm("Fruit", [slice_], .45), cm("Cotton", string, .9), cm("Paper", tag, .8)],
-         sockets={"drink": {"for": "water", "at": [0, 6.3, 0], "size": 8.4}, "steam": {"for": "steam", "at": [0, 7.2, 0], "size": 5.0}})
+         sockets={"drink": {"for": "tea", "at": [0, 6.3, 0], "size": 8.4}, "steam": {"for": "steam", "at": [0, 7.2, 0], "size": 5.0}})
 
 
 # ------------------------------------------------------------------ water glass
