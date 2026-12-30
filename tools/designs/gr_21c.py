@@ -200,7 +200,7 @@ def dog_toy():
     bone = grp("bone", [rod("shaft", (-.055, .026, 0), (.055, .026, 0), .018, TAN, blend=0)] +
                [ball(f"e{i}", [sx*.068, .027, sz*.022], [.05, .052, .05], TAN, blend=.018) for i, (sx, sz) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1)))] +
                [box(f"rib{i}", [x, .046, 0], [.008, .012, .05], TAN, round=.5, rotate=[0, 30, 0], mode="sub", blend=.004) for i, x in enumerate((-.028, 0, .028))],
-               at=[-.045, 0, -.008], rotate=[0, 20, 0])
+               at=[-.045, 0, -.027], rotate=[0, 20, 0])
     cols = ("#e8e0cc", "#d08a48", "#7d8798")
     def strand(k, c):
         pts = []
