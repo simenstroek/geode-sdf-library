@@ -1,0 +1,342 @@
+{
+ "about": "Squeegee: white handle with a hanging hole, flaring to a wide channel that holds a black rubber blade",
+ "tags": {
+  "schema": 1,
+  "is": "squeegee",
+  "aka": [
+   "window squeegee"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_band": {
+    "material": "plastic"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "channel",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.013,
+      -0.086
+     ],
+     "size": [
+      0.26,
+      0.018,
+      0.024
+     ],
+     "color": "#eef0ee",
+     "round": 0.35,
+     "blend": 0
+    },
+    {
+     "name": "groove",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.013,
+      -0.101
+     ],
+     "size": [
+      0.28,
+      0.008,
+      0.018
+     ],
+     "color": "#eef0ee",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "yoke",
+     "at": [
+      0,
+      0.013,
+      -0.05
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "p",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.092,
+          0.06,
+          0.015
+         ],
+         "color": "#eef0ee",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -0.13108,
+          0.09071,
+          0.0
+         ],
+         "size": [
+          0.368,
+          0.368,
+          0.368
+         ],
+         "color": "#eef0ee",
+         "round": 0,
+         "blend": 0.005,
+         "rotate": [
+          0,
+          0,
+          150.4612
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge3",
+         "brush": "cube",
+         "at": [
+          0.13108,
+          0.09071,
+          0.0
+         ],
+         "size": [
+          0.368,
+          0.368,
+          0.368
+         ],
+         "color": "#eef0ee",
+         "round": 0,
+         "blend": 0.005,
+         "rotate": [
+          0,
+          0,
+          29.5388
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "grip",
+     "points": [
+      [
+       0.0,
+       0.013,
+       -0.028,
+       0.011
+      ],
+      [
+       0.0,
+       0.013,
+       0.02,
+       0.0095
+      ],
+      [
+       0.0,
+       0.013,
+       0.065,
+       0.012
+      ],
+      [
+       0.0,
+       0.013,
+       0.098,
+       0.0125
+      ]
+     ],
+     "color": "#eef0ee",
+     "blend": 0.006,
+     "curvature": 1
+    },
+    {
+     "name": "end",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0125,
+      0.106
+     ],
+     "size": [
+      0.028,
+      0.019,
+      0.032
+     ],
+     "color": "#eef0ee",
+     "round": 0.9,
+     "blend": 0.006
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.013,
+      0.108
+     ],
+     "size": [
+      0.0116,
+      0.05,
+      0.0116
+     ],
+     "color": "#eef0ee",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_band",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "band",
+     "at": [
+      0.0,
+      0.013,
+      0.03
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.01129,
+         -0.00276
+        ],
+        [
+         0.01278,
+         -0.00198
+        ],
+        [
+         0.0136,
+         0.0
+        ],
+        [
+         0.01278,
+         0.00198
+        ],
+        [
+         0.01129,
+         0.00276
+        ]
+       ],
+       "color": "#aab2b8",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.016112,
+        0.0112,
+        0.016112
+       ],
+       "color": "#aab2b8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "rubber",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.013,
+      -0.101
+     ],
+     "size": [
+      0.266,
+      0.005,
+      0.022
+     ],
+     "color": "#2b2d31",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cube",
+     "at": [
+      0.1325,
+      0.013,
+      -0.0855
+     ],
+     "size": [
+      0.009,
+      0.02,
+      0.027
+     ],
+     "color": "#2b2d31",
+     "round": 0.4,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

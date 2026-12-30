@@ -1,0 +1,233 @@
+{
+ "about": "Scrub brush: oval back with chunky bristle tufts and a high open hand grip",
+ "tags": {
+  "schema": 1,
+  "is": "scrub_brush",
+  "aka": [
+   "scrubbing brush"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_handle": {
+    "material": "plastic"
+   },
+   "Nylon": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "back",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "oval",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.04,
+        0
+       ],
+       "size": [
+        0.19,
+        0.022,
+        0.068
+       ],
+       "color": "#eef0ec",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "len",
+       "brush": "cube",
+       "at": [
+        0.004,
+        0.04,
+        0.0
+       ],
+       "size": [
+        0.164,
+        0.04,
+        0.08
+       ],
+       "color": "#eef0ec",
+       "round": 0.5,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_handle",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "arch",
+     "points": [
+      [
+       -0.058,
+       0.046,
+       0.0,
+       0.012
+      ],
+      [
+       -0.05,
+       0.086,
+       0.0,
+       0.0105
+      ],
+      [
+       -0.008,
+       0.096,
+       0.0,
+       0.0095
+      ],
+      [
+       0.055,
+       0.093,
+       0.0,
+       0.0105
+      ]
+     ],
+     "color": "#5fb0ac",
+     "blend": 0.008,
+     "curvature": 1
+    },
+    {
+     "name": "end",
+     "brush": "cube",
+     "at": [
+      0.062,
+      0.0935,
+      0.0
+     ],
+     "size": [
+      0.036,
+      0.015,
+      0.03
+     ],
+     "color": "#5fb0ac",
+     "round": 0.8,
+     "blend": 0.008
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      0.066,
+      0.093,
+      0
+     ],
+     "size": [
+      0.0124,
+      0.05,
+      0.0124
+     ],
+     "color": "#5fb0ac",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "root",
+     "brush": "sphere",
+     "at": [
+      -0.056,
+      0.049,
+      0
+     ],
+     "size": [
+      0.044,
+      0.016,
+      0.032
+     ],
+     "color": "#5fb0ac",
+     "round": 0,
+     "blend": 0.012
+    }
+   ]
+  },
+  {
+   "name": "Nylon",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tufts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       11,
+       1,
+       4
+      ],
+      "steps": [
+       0.0142,
+       0,
+       0.0152
+      ]
+     },
+     "children": [
+      {
+       "name": "t",
+       "at": [
+        0.004,
+        0.001,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "t",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0068,
+           0
+          ],
+          [
+           0.0046,
+           0.031
+          ]
+         ],
+         "color": "#cfd6d6",
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

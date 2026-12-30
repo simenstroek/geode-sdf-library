@@ -1,0 +1,329 @@
+{
+ "about": "Wet wipes: soft pale pack with crimped ends, flip lid standing open, a blue panel with a drop",
+ "tags": {
+  "schema": 1,
+  "is": "wet_wipes",
+  "aka": [
+   "baby wipes"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic_pack": {
+    "material": "plastic"
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   },
+   "Paper_label": {
+    "material": "paper"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.0535,
+     -0.029
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic_pack",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pack",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.024,
+      0.0
+     ],
+     "size": [
+      0.166,
+      0.048,
+      0.104
+     ],
+     "color": "#cfe4e2",
+     "round": 0.75,
+     "blend": 0
+    },
+    {
+     "name": "seal",
+     "brush": "cube",
+     "at": [
+      0.087,
+      0.02,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.008,
+      0.094
+     ],
+     "color": "#cfe4e2",
+     "round": 0.3,
+     "blend": 0.014,
+     "mirror": "x"
+    },
+    {
+     "name": "crimp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.0016,
+     "mode": "seam",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "c",
+       "brush": "cube",
+       "at": [
+        0.09425,
+        0.02,
+        0.0
+       ],
+       "size": [
+        0.0025,
+        0.02,
+        0.12
+       ],
+       "color": "#cfe4e2",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "frame",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0485,
+      0.0
+     ],
+     "size": [
+      0.08,
+      0.009,
+      0.06
+     ],
+     "color": "#f6f7f5",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "mouth",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.06025,
+      0.001
+     ],
+     "size": [
+      0.056,
+      0.0195,
+      0.038
+     ],
+     "color": "#f6f7f5",
+     "round": 0.6,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "at": [
+      0,
+      0.0535,
+      -0.029
+     ],
+     "blend": 0,
+     "rotate": [
+      -108,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "plate",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.004,
+        0.029
+       ],
+       "size": [
+        0.08,
+        0.008,
+        0.058
+       ],
+       "color": "#f6f7f5",
+       "round": 0.4,
+       "blend": 0
+      },
+      {
+       "name": "inner",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -0.001,
+        0.029
+       ],
+       "size": [
+        0.056,
+        0.006,
+        0.038
+       ],
+       "color": "#f6f7f5",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "tab",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0035,
+        0.059
+       ],
+       "size": [
+        0.022,
+        0.007,
+        0.014
+       ],
+       "color": "#f6f7f5",
+       "round": 0.5,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "hinge",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.0525,
+      -0.029
+     ],
+     "size": [
+      0.007,
+      0.05,
+      0.007
+     ],
+     "color": "#f6f7f5",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Paper_label",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "panel",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.025,
+      0.05115
+     ],
+     "size": [
+      0.076,
+      0.032,
+      0.0033
+     ],
+     "color": "#3f8fbe",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "d1",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.021,
+      0.0527
+     ],
+     "size": [
+      0.016,
+      0.016,
+      0.004
+     ],
+     "color": "#f6f7f5",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "d2",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.0265,
+      0.0527
+     ],
+     "size": [
+      0.01,
+      0.012,
+      0.004
+     ],
+     "color": "#f6f7f5",
+     "round": 0,
+     "blend": 0.002
+    },
+    {
+     "name": "d3",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.032,
+      0.0527
+     ],
+     "size": [
+      0.003,
+      0.007,
+      0.004
+     ],
+     "color": "#f6f7f5",
+     "round": 0,
+     "blend": 0.002
+    }
+   ]
+  }
+ ]
+}

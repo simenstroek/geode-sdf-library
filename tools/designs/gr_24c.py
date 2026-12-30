@@ -54,9 +54,9 @@ def garbage_bag():
         y1 = (.30, .42, .36)[i % 3]; t = (10, -8, 6, -12)[i % 4]
         sq.append(crease("c", [(a, .605, .0), (a+t*.3, (.60+y1)/2, .012), (a+t, y1, .030)], .022, .006, 0))
     for a, t in ((15, 22), (-40, -18), (75, 14), (-100, 20), (150, -15), (-160, 18)):
-        sq.append(crease("f", [(a, .02, .0), (a+t*.5, .11, .014), (a+t, .21, .032)], .024, .006, 0))
+        sq.append(crease("f", [(a, .02, .016), (a+t*.5, .11, .018), (a+t, .21, .034)], .022, .006, 0))
     tie = [torus("tie", [0, .622, 0], .030, .016, C, blend=.008), cyl("neck", [0, .63, 0], .030, .05, C)]
-    ears = grp("ears", [grp("ear", [ball("petal", [0, .058, 0], [.062+.012*(i % 2), .125, .024], C, blend=.006), box("tip", [.02, .125, 0], [.05, .045, .06], C, rotate=[0, 0, 38], mode="sub")],
+    ears = grp("ears", [grp("ear", [ball("petal", [0, .072, 0], [.090+.016*(i % 2), .160, .030], C, blend=.006), box("tip", [.03, .160, 0], [.07, .060, .08], C, rotate=[0, 0, 38], mode="sub")],
                         at=[0, .625, 0], rotate=[0, 51*i, 0] if False else [0, 51*i, -(28+9*(i % 3))], blend=.006) for i in range(7)], blend=0)
     return "Tied full garbage bag 75 cm high: slumped wide foot, creases fanning from the knot, gathered ears", [layer("Plastic", "plastic", sq+tie+[ears], rough=.22, hollow=True)], {"setting": ["home", "street"]}
 
@@ -105,8 +105,8 @@ def wheelie_bin():
 def rubber_gloves():
     # one glove 33 cm long, standing on its cuff, fingers up
     C, D = "#ffe03a", "#e6c42a"
-    def tube(n, y0, y1, w0, w1, d0, d1, c, **k): return S("polygon", n, [0, (y0+y1)/2, 0], [w1, y1-y0, d1], c, points=20, cone=1-(w0/w1+d0/d1)/2, rotate=[180, 0, 0], **k)
-    hand = [tube("cuff", 0, .148, .108, .074, .050, .040, C, blend=.012)]
+    def sleeve(shrink, col): return [spl(f"s{k}", [[x*.031, -.035, 0, .025-shrink], [x*.023, .035, 0, .022-shrink], [x*.016, .088, 0, .020-shrink], [x*.019, .140, 0, .021-shrink]], col, blend=.02) for k, x in enumerate((-1, 0, 1))]
+    hand = [grp("cuff", sleeve(0, C), blend=.012)]
     flat = [spl("p0", [[-.018, .12, 0, .022], [-.026, .16, 0, .021], [-.028, .197, 0, .016]], C, blend=.022),
             spl("p1", [[0, .115, 0, .024], [0, .16, 0, .022], [.002, .20, 0, .017]], C, blend=.022),
             spl("p2", [[.018, .12, 0, .022], [.026, .155, 0, .021], [.028, .19, 0, .016]], C, blend=.022)]
@@ -115,9 +115,10 @@ def rubber_gloves():
                spl("middle", [[.008, .195, 0, 0.0149], [.008, .260, 0, 0.0134], [.009, .314, 0, 0.0123]], C, blend=.008),
                spl("index", [[.029, .188, 0, 0.0146], [.038, .245, 0, 0.0132], [.043, .293, 0, 0.0121]], C, blend=.008),
                spl("thumb", [[.022, .125, .004, .022], [.055, .165, .006, .0145], [.076, .215, .006, .012]], C, blend=.014)]
-    rim = grp("rim", [box("r", [0, .004, 0], [.110, .008, .052], C, round=1)])
-    hollow = grp("hollow", [tube("lower", -.02, .06, .102, .086, .044, .040, D), tube("upper", .05, .115, .085, .050, .036, .018, D)], mode="sub")
-    g = grp("glove", hand+flat+fingers+[rim, hollow])
+    band = [spl(f"r{k}", [[x*.0315, -.015, 0, .0278], [x*.0295, .010, 0, .0265]], C, blend=.02) for k, x in enumerate((-1, 0, 1))]
+    hollow = grp("hollow", sleeve(.0040, D), mode="sub")
+    floor = bx("floor", -.2, .2, -.2, 0, -.2, .2, C, mode="sub")
+    g = grp("glove", hand+flat+fingers+[grp("rim", band), hollow, floor])
     return "Yellow rubber glove standing on its flared cuff: four fingers, thumb out to the side, rolled edge", [layer("Rubber", "rubber", [g], rough=.35, hollow=True)], {"mount": "surface", "setting": ["kitchen", "home"], "aka": []}
 
 
@@ -153,10 +154,14 @@ def shower_cap():
     C = "#e6ecef"
     out = [[.112, .018], [.135, .032], [.148, .060], [.142, .092], [.115, .120], [.070, .136], [.010, .142]]
     cap = [lathe("dome", [0, 0, 0], out, C), lathe("inside", [0, 0, 0], [[.103, .0], [.121, .032], [.133, .060], [.128, .088], [.104, .110], [.062, .124], [.006, .130]], C, mode="sub")]
+    def rr(y):
+        for (r0, h0), (r1, h1) in zip(out, out[1:]):
+            if h0 <= y <= h1: return r0+(r1-r0)*(y-h0)/(h1-h0)
+        return out[-1][0]
     for i, a in enumerate(range(0, 360, 20)):
-        p = lambda r, y, t: [r*sn(a+t), y, r*cs(a+t)]
-        hi = (.092, .118, .075)[i % 3]
-        cap += [rod("w1", p(.122, .022, 0), p(.153, .048, 2), .006, C, mode="sub", blend=.012, round_=1), rod("w2", p(.153, .048, 2), p(.150, hi, 8 if i % 2 else -6), .005, C, mode="sub", blend=.014, round_=1)]
+        p = lambda y, t: [(rr(y)+.001)*sn(a+t), y, (rr(y)+.001)*cs(a+t)]
+        hi = (.105, .128, .078)[i % 3]
+        cap += [rod("w1", p(.022, 0), p(.055, 3), .0065, C, mode="sub", blend=.014, round_=1), rod("w2", p(.055, 3), p(hi, 9 if i % 2 else -7), .0052, C, mode="sub", blend=.016, round_=1)]
     frill = [lathe("frill", [0, 0, 0], [[.128, 0], [.114, .020]], C), lathe("fin", [0, 0, 0], [[.119, -.004], [.104, .024]], C, mode="sub")]
     frill += [ball("pleat", [.123*sn(a), .006, .123*cs(a)], [.012, .016, .012], C, blend=.004) for a in range(0, 360, 10)]
     band = [torus("elastic", [0, .020, 0], .112, .006, C)]
@@ -185,13 +190,13 @@ def feather_duster_pink():
     P1, P2, H = "#ff68aa", "#ff86bd", "#efe2e0"
     Y = .082
     head = [lx("core", [0, Y, 0], [[.014, -.075], [.044, -.040], [.054, .060], [.056, .200], [.042, .268], [.008, .292]], P1)]
-    prof = [[.010, 0], [.0075, .020], [.0032, .040]]
+    prof = [[.010, 0], [.0095, .018], [.0065, .033]]
     for i, x in enumerate((-.048, -.022, .004, .030, .056, .082, .108, .134, .160, .186, .212, .238, .262)):
         n = 9 if i in (0, 12) else 13
         for j in range(n):
             a = 360*j/n+i*17+(j % 3)*5; r = .022 if i in (0, 12) else .041
-            head.append(grp("t", [lathe("tuft", [0, r, 0], prof, P1 if (i+j) % 3 else P2, rotate=[(j % 4-1.5)*9, 0, -38-(j*7+i*5) % 22])], at=[x, Y, 0], rotate=[a, 0, 0], blend=.009))
-    head += [grp("tip", [lathe("tuft", [0, .022, 0], prof, P2, rotate=[0, 0, -68])], at=[.268, Y, 0], rotate=[a, 0, 0], blend=.009) for a in range(0, 360, 45)]
+            head.append(grp("t", [lathe("tuft", [0, r, 0], prof, P1 if (i+j) % 3 else P2, rotate=[(j % 4-1.5)*9, 0, -38-(j*7+i*5) % 22])], at=[x, Y, 0], rotate=[a, 0, 0], blend=.013))
+    head += [grp("tip", [lathe("tuft", [0, .022, 0], prof, P2, rotate=[0, 0, -68])], at=[.268, Y, 0], rotate=[a, 0, 0], blend=.013) for a in range(0, 360, 45)]
     hand = [rod("shaft", [-.300, .012, 0], [-.055, Y, 0], .0095, H, round_=1), grp("neck", [rod("n", [-.105, .0645, 0], [-.050, .0793, 0], .0135, H, round_=.5)]),
             torus("eye", [-.311, .009, 0], .012, .0065, H)]
     T = lambda s: [grp("turn", s, rotate=[0, 32, 0])]
@@ -234,7 +239,7 @@ def electric_drill():
             lx("ring", [0, Y, 0], [[.033, -.062], [.037, -.056], [.037, -.030], [.034, -.028]], BLACK),
             grp("knurl", [bx("k", -.058, -.034, Y+.034, Y+.05, -.003, .003, BLACK)] , mode="sub"),
             bx("switch", .004, .038, Y+.042, Y+.053, -.011, .011, BLACK, round=.4),
-            spl("trigger", [[.022, .158, 0, .0105], [.012, .143, 0, .010], [.016, .128, 0, .008]], BLACK),
+            spl("trigger", [[.022, .158, 0, .0105], [.010, .143, 0, .0105], [.014, .126, 0, .008]], "#a2a7ad"),
             lx("collar", [0, Y, 0], [[.022, -.096], [.026, -.090], [.026, -.062]], BLACK)]
     bit = [lx("jaw", [0, Y, 0], [[.011, -.118], [.014, -.114], [.020, -.100], [.019, -.094]], METAL), lx("bit", [0, Y, 0], [[.003, -.156], [.0058, -.148], [.0058, -.112]], METAL)]
     batt = [bx("pack", -.018, .102, 0, .042, -.040, .040, BLACK, round=.25), bx("top", -.002, .092, .036, .056, -.034, .034, BLACK, round=.3)]
@@ -322,7 +327,7 @@ def table_saw():
             torus("wheel", [.05, .13, .262], .050, .011, BLACK, axis="z"), cz("hub", [.05, .13, .255], .018, .07, BLACK),
             rod("s1", [.0, .13, .262], [.10, .13, .262], .006, BLACK), rod("s2", [.05, .08, .262], [.05, .18, .262], .006, BLACK), cz("crank", [.05, .18, .285], .010, .04, BLACK),
             rod("lever", [.125, .20, .22], [.165, .24, .275], .010, BLACK, round_=1)]
-    switch = [bx("box", -.215, -.140, .12, .23, .235, .265, F, round=.2)]
+    switch = [bx("box", -.215, -.140, .12, .23, .248, .265, F, round=.2)]
     orange = [bx("button", -.195, -.160, .135, .175, .262, .280, "#d8743a", round=.3)]
     fence = [bx("bar", .185, .230, .325, .385, -.285, .285, T, round=.08), bx("face_groove", .183, .192, .351, .359, -.29, .29, M),
              bx("clamp", .175, .240, .28, .392, .275, .315, BLACK, round=.25), rod("handle", [.21, .345, .31], [.235, .30, .355], .011, BLACK, round_=1),
@@ -330,16 +335,16 @@ def table_saw():
     fence = [fence[0], grp("g", [fence[1]]), *fence[2:]]
     fence[1]["mode"] = "sub"
     fence[1]["children"][0]["at"][0] = .185
-    blade = [cx("disc", [0, .235, 0], .137, .007, METAL)]
+    blade = [cx("disc", [0, .248, 0], .137, .007, METAL)]
     for i in range(24):
         w = .033
-        blade.append(grp("tooth", [poly("t", [(-w*.6, .132), (w*.4, .132), (-w*.4, .151)], -.0042, .0042, METAL)], at=[0, .235, 0], rotate=[0, 0, 360*i/24]))
-    blade = [grp("blade", [grp("turned", [grp("flat", [cz("disc", [0, 0, 0], .137, .007, METAL)] + [grp("tooth", t["children"], rotate=t["rotate"]) for t in blade[1:]])], rotate=[0, 90, 0])], at=[0, .235, 0])]
+        blade.append(grp("tooth", [poly("t", [(-w*.6, .132), (w*.4, .132), (-w*.4, .151)], -.0042, .0042, METAL)], at=[0, .248, 0], rotate=[0, 0, 360*i/24]))
+    blade = [grp("blade", [grp("turned", [grp("flat", [cz("disc", [0, 0, 0], .137, .007, METAL)] + [grp("tooth", t["children"], rotate=t["rotate"]) for t in blade[1:]])], rotate=[0, 90, 0])], at=[0, .248, 0])]
     knife = [poly("knife", [(-.13, .28), (-.105, .28), (-.10, .385), (-.125, .40)], -.004, .004, METAL)]
     knife = [grp("k", [grp("t", knife, rotate=[0, 90, 0])], at=[0, 0, -.035])]
     return "Bench table saw: aluminium top with slots, toothed blade and riving knife, rip fence, open frame on rubber feet, motor, height wheel and switch", [
         layer("Aluminium", "aluminium", top+[grp("fence", fence)]), layer("Steel", "steel", frame+motor+switch, finish="painted"), layer("Rubber", "rubber", dark), layer("Plastic", "plastic", orange), layer("Steel_blade", "steel", blade, metal=.7)], {
-        "setting": ["workshop"], "parts": {"blade": part(["Steel_blade"], "spin", [0, .235, 0], [1, 0, 0])}}
+        "setting": ["workshop"], "parts": {"blade": part(["Steel_blade"], "spin", [0, .248, 0], [1, 0, 0])}}
 
 
 @piece("angle_grinder")
@@ -357,14 +362,14 @@ def angle_grinder():
             grp("slots", [bx("s", .140, .147, Y-.018, Y+.018, .022, .06, BLACK)], mode="sub", repeat=lin(3, 1, 1, .012, 0, 0))]
     side = [rod("stem", [X, Y, .03], [X, Y, .06], .012, DARK), cz("collar", [X, Y, .062], .023, .014, DARK, round=.3),
             lz("handle", [X, Y, 0], [[.018, .064], [.023, .085], [.020, .120], [.025, .155], [.024, .165]], DARK), cz("bore", [X, Y, .17], .011, .03, BLACK, mode="sub")]
-    cord = [lx("boot", [0, Y, 0], [[.014, .190], [.008, .222]], BLACK), spl("cord", [[.215, Y, 0, .0054], [.245, .062, 0, .0054], [.258, .025, -.01, .0054], [.275, .0055, -.025, .0054]], BLACK)]
-    guard = [grp("guard", [cyl("o", [X, .026, 0], .069, .034, BLACK), cyl("i", [X, .014, 0], .064, .034, BLACK, mode="sub"), bx("half", X-.012, X+.2, -.1, .2, -.2, .2, BLACK, mode="intersect")])]
-    disc = [cyl("disc", [X, .012, 0], .066, .006, "#9a7565", round=.2)]
+    cord = [lx("boot", [0, Y, 0], [[.014, .190], [.008, .222]], BLACK), spl("cord", [[.215, Y, 0, .0054], [.232, .060, 0, .0054], [.240, .025, -.006, .0054], [.252, .0055, -.016, .0054]], BLACK)]
+    guard = [grp("guard", [cyl("o", [X, .026, 0], .078, .034, BLACK), cyl("i", [X, .014, 0], .073, .034, BLACK, mode="sub"), bx("half", X-.012, X+.2, -.1, .2, -.2, .2, BLACK, mode="intersect")])]
+    disc = [cyl("disc", [X, .012, 0], .075, .007, "#a98270", round=.2)]
     nut = [cyl("spindle", [X, .022, 0], .010, .03, METAL), cyl("washer", [X, .0075, 0], .020, .007, METAL, round=.2), cyl("nut", [X, .004, 0], .011, .008, METAL)]
-    gear, motor, rear, side, cord, guard, disc, nut = [[grp("turn", q, rotate=[0, 40, 0])] for q in (gear, motor, rear, side, cord, guard, disc, nut)]
+    gear, motor, rear, side, cord, guard, disc, nut = [[grp("turn", q, rotate=[0, 62, 0])] for q in (gear, motor, rear, side, cord, guard, disc, nut)]
     return "Angle grinder: metal gear head with disc and half guard, grey motor barrel, black rear grip with vents, side handle and cord", [
         layer("Aluminium", "aluminium", gear), layer("Plastic", "plastic", motor), layer("Rubber", "rubber", rear+side+cord), layer("Steel", "steel", guard, finish="painted"), layer("Stone_disc", "stone", disc), layer("Steel_spindle", "steel", nut, metal=.7)], {
-        "mount": "surface", "setting": ["workshop"], "parts": {"disc": part(["Stone_disc", "Steel_spindle"], "spin", [X*.766, .012, -X*.643], [0, 1, 0])}}
+        "mount": "surface", "setting": ["workshop"], "parts": {"disc": part(["Stone_disc", "Steel_spindle"], "spin", [X*.469, .012, -X*.883], [0, 1, 0])}}
 
 
 run(__file__)

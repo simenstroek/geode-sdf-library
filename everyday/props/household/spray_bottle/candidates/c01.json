@@ -1,0 +1,606 @@
+{
+ "about": "Spray bottle 28 cm: white bottle with a ridged grip neck, trigger head with a green lever, a leaf label",
+ "tags": {
+  "schema": 1,
+  "is": "spray_bottle",
+  "aka": [
+   "spritz bottle"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_head": {
+    "material": "plastic"
+   },
+   "Plastic_trigger": {
+    "material": "plastic"
+   },
+   "Paper_label": {
+    "material": "paper"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "trigger": {
+    "layers": [
+     "Plastic_trigger"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.024,
+     0.244,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "l",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.044,
+         0
+        ],
+        [
+         0.051,
+         0.009
+        ],
+        [
+         0.055,
+         0.045
+        ],
+        [
+         0.051,
+         0.085
+        ],
+        [
+         0.036,
+         0.118
+        ],
+        [
+         0.022,
+         0.14
+        ],
+        [
+         0.018,
+         0.16
+        ],
+        [
+         0.019,
+         0.18
+        ],
+        [
+         0.015,
+         0.19
+        ],
+        [
+         0.015,
+         0.196
+        ]
+       ],
+       "color": "#eef0ec",
+       "blend": 0
+      },
+      {
+       "name": "depth",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.1,
+        0.0
+       ],
+       "size": [
+        0.12,
+        0.22,
+        0.06
+       ],
+       "color": "#eef0ec",
+       "round": 0.7,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "grip",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         3,
+         1
+        ],
+        "steps": [
+         0,
+         0.011,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "g",
+         "at": [
+          0.0,
+          0.15,
+          0.0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "out",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.02161,
+             -0.00345
+            ],
+            [
+             0.02347,
+             -0.00247
+            ],
+            [
+             0.0245,
+             0.0
+            ],
+            [
+             0.02347,
+             0.00247
+            ],
+            [
+             0.02161,
+             0.00345
+            ]
+           ],
+           "color": "#eef0ec",
+           "blend": 0
+          },
+          {
+           "name": "in",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "size": [
+            0.035140000000000005,
+            0.014,
+            0.035140000000000005
+           ],
+           "color": "#eef0ec",
+           "round": 0,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_head",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.20800000000000002,
+      0
+     ],
+     "size": [
+      0.038,
+      0.026,
+      0.038
+     ],
+     "color": "#f4f5f2",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "ribs",
+     "at": [
+      0,
+      0.20800000000000002,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "r",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0032,
+        0.022,
+        0.0032
+       ],
+       "color": "#f4f5f2",
+       "round": 0.5,
+       "blend": 0,
+       "repeat": {
+        "radial": 20,
+        "radius": 0.0188,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.23,
+      0
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "color": "#f4f5f2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "housing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stock",
+       "brush": "cube",
+       "at": [
+        -0.009,
+        0.257,
+        0.0
+       ],
+       "size": [
+        0.086,
+        0.038,
+        0.029
+       ],
+       "color": "#f4f5f2",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "edge0",
+       "brush": "cube",
+       "at": [
+        0.05867,
+        1.34075,
+        0.0
+       ],
+       "size": [
+        2.208,
+        2.208,
+        2.208
+       ],
+       "color": "#f4f5f2",
+       "round": 0,
+       "blend": 0.006,
+       "rotate": [
+        0,
+        0,
+        85.6013
+       ],
+       "mode": "intersect"
+      },
+      {
+       "name": "edge1",
+       "brush": "cube",
+       "at": [
+        -0.33412,
+        1.29035,
+        0.0
+       ],
+       "size": [
+        2.208,
+        2.208,
+        2.208
+       ],
+       "color": "#f4f5f2",
+       "round": 0,
+       "blend": 0.006,
+       "rotate": [
+        0,
+        0,
+        108.4349
+       ],
+       "mode": "intersect"
+      },
+      {
+       "name": "edge2",
+       "brush": "cube",
+       "at": [
+        -1.01535,
+        0.60312,
+        0.0
+       ],
+       "size": [
+        2.208,
+        2.208,
+        2.208
+       ],
+       "color": "#f4f5f2",
+       "round": 0,
+       "blend": 0.006,
+       "rotate": [
+        0,
+        0,
+        161.5651
+       ],
+       "mode": "intersect"
+      },
+      {
+       "name": "edge3",
+       "brush": "cube",
+       "at": [
+        -0.70846,
+        -0.55714,
+        0.0
+       ],
+       "size": [
+        2.208,
+        2.208,
+        2.208
+       ],
+       "color": "#f4f5f2",
+       "round": 0,
+       "blend": 0.006,
+       "rotate": [
+        0,
+        0,
+        -131.6335
+       ],
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "nozzle",
+     "brush": "cube",
+     "at": [
+      -0.059,
+      0.265,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.024,
+      0.023
+     ],
+     "color": "#4f9e6e",
+     "round": 0.25,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_trigger",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "trigger",
+     "points": [
+      [
+       -0.026,
+       0.246,
+       0.0,
+       0.0065
+      ],
+      [
+       -0.031,
+       0.22,
+       0.0,
+       0.006
+      ],
+      [
+       -0.04,
+       0.2,
+       0.0,
+       0.0055
+      ],
+      [
+       -0.052,
+       0.184,
+       0.0,
+       0.005
+      ]
+     ],
+     "color": "#4f9e6e",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Paper_label",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "card",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.054900000000000004,
+         0.03
+        ],
+        [
+         0.055600000000000004,
+         0.055
+        ],
+        [
+         0.0516,
+         0.088
+        ]
+       ],
+       "color": "#dfeeda",
+       "blend": 0
+      },
+      {
+       "name": "depth",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.06,
+        0.0
+       ],
+       "size": [
+        0.062,
+        0.08,
+        0.0616
+       ],
+       "color": "#dfeeda",
+       "round": 0.3,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "leaf",
+     "at": [
+      0,
+      0.064,
+      0.030199999999999998
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -30
+     ],
+     "children": [
+      {
+       "name": "a",
+       "brush": "cylinder",
+       "at": [
+        -0.014,
+        0,
+        0
+       ],
+       "size": [
+        0.05,
+        0.0036,
+        0.05
+       ],
+       "color": "#6cb07e",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "b",
+       "brush": "cylinder",
+       "at": [
+        0.014,
+        0,
+        0
+       ],
+       "size": [
+        0.05,
+        0.0036,
+        0.05
+       ],
+       "color": "#6cb07e",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "stalk",
+     "brush": "cylinder",
+     "from": [
+      -0.016,
+      0.037,
+      0.0304
+     ],
+     "to": [
+      0.002,
+      0.067,
+      0.0314
+     ],
+     "radius": 0.0016,
+     "color": "#6cb07e",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

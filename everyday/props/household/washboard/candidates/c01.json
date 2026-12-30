@@ -1,0 +1,182 @@
+{
+ "about": "Washboard: wooden frame on two legs, soap ledge and a ribbed zinc rubbing panel",
+ "tags": {
+  "schema": 1,
+  "is": "washboard",
+  "aka": [
+   "scrubbing board"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Zinc": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "post",
+     "brush": "cube",
+     "at": [
+      0.1495,
+      0.2875,
+      0.0
+     ],
+     "size": [
+      0.031,
+      0.575,
+      0.032
+     ],
+     "color": "#c9a878",
+     "round": 0.15,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "top",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.585,
+      0.0
+     ],
+     "size": [
+      0.356,
+      0.03,
+      0.044
+     ],
+     "color": "#c9a878",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "shelf",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.52,
+      -0.004
+     ],
+     "size": [
+      0.272,
+      0.104,
+      0.016
+     ],
+     "color": "#b39163",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "ledge",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.461,
+      0.002
+     ],
+     "size": [
+      0.272,
+      0.022,
+      0.032
+     ],
+     "color": "#c9a878",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "low",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.127,
+      0.0
+     ],
+     "size": [
+      0.272,
+      0.03,
+      0.028
+     ],
+     "color": "#c9a878",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Zinc",
+   "roughness": 0.35,
+   "metallic": 0.7,
+   "shapes": [
+    {
+     "name": "sheet",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.295,
+      -0.002
+     ],
+     "size": [
+      0.276,
+      0.314,
+      0.008
+     ],
+     "color": "#b9c0c5",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "ribs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       16,
+       1
+      ],
+      "steps": [
+       0,
+       0.0185,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "rib",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.2955,
+        0.0025
+       ],
+       "size": [
+        0.017,
+        0.272,
+        0.017
+       ],
+       "color": "#b9c0c5",
+       "round": 0.1,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

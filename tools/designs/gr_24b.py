@@ -257,15 +257,15 @@ def broom_and_dustpan():
     stick = [rod("stick", a, b, .0135, G, round_=1), rod("socket", a, (bx0+.033, .316, 0), .020, D, round_=.3),
              rod("grip", (bx0+.29, 1.098, 0), b, .019, D, round_=.8), torus("loop", [b[0]+.008, b[1]+.024, 0], .018, .0065, D, axis="z")]
     x0, x1 = -.018, .29
-    pan = [bx("floor", x0, x1, 0, .010, -.11, .14, PAN, round=.2),
-           bx("lip", x0, x1, 0, .006, .13, .165, PAN, round=.3),
-           grp("wall_l", [poly("p", [(-.12, 0), (.12, 0), (-.06, .085), (-.12, .085)], -.007, .007, PAN, soft=.004)], at=[x0+.007, .002, 0], rotate=[0, -90, 0]),
-           grp("wall_r", [poly("p", [(-.12, 0), (.12, 0), (-.06, .085), (-.12, .085)], -.007, .007, PAN, soft=.004)], at=[x1-.007, .002, 0], rotate=[0, -90, 0]),
-           bx("back", x0, x1, 0, .087, -.125, -.108, PAN, round=.3), bx("deck", x0, x1, .074, .087, -.125, -.055, PAN, round=.3)]
+    pan = [bx("floor", x0, x1, 0, .010, -.155, .17, PAN, round=.2),
+           bx("lip", x0, x1, 0, .006, .16, .195, PAN, round=.3),
+           grp("wall_l", [poly("p", [(-.16, 0), (.12, 0), (-.05, .085), (-.16, .085)], -.007, .007, PAN, soft=.004)], at=[x0+.007, .002, 0], rotate=[0, -90, 0]),
+           grp("wall_r", [poly("p", [(-.16, 0), (.12, 0), (-.05, .085), (-.16, .085)], -.007, .007, PAN, soft=.004)], at=[x1-.007, .002, 0], rotate=[0, -90, 0]),
+           bx("back", x0, x1, 0, .087, -.165, -.148, PAN, round=.3), bx("deck", x0, x1, .074, .087, -.165, -.112, PAN, round=.3)]
     cx = (x0+x1)/2
-    ph = [spl("arm", [[cx, .080, -.105, .019], [cx+.01, .15, -.145, .016], [cx+.02, .24, -.175, .017]], D, blend=.008),
-          torus("eye", [cx+.023, .272, -.186], .027, .012, D, axis="z")]
-    dust = lambda n, k: grp(n, k, at=[cx, 0, 0], rotate=[0, -22, 0])
+    ph = [spl("arm", [[cx, .080, -.145, .019], [cx+.01, .15, -.180, .016], [cx+.02, .24, -.210, .017]], D, blend=.008),
+          torus("eye", [cx+.023, .272, -.221], .027, .012, D, axis="z")]
+    dust = lambda n, k: grp(n, k, at=[cx+.012, 0, 0], rotate=[0, -22, 0])
     pan = [dust("pan", [grp("shift", pan, at=[-cx, 0, 0])])]; ph = [dust("pan_grip", [grp("shift", ph, at=[-cx, 0, 0])])]
     return "Broom and dustpan: broom with flat bristle head and long leaning handle, a dustpan with an upright grip beside it", [layer("Plastic_bristles", "plastic", bristles, rough=.6),
         layer("Plastic_head", "plastic", head), layer("Steel", "steel", stick[:1], finish="painted"), layer("Plastic_grip", "plastic", stick[1:]),
