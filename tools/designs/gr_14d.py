@@ -16,10 +16,10 @@ def cloth(mat, n, kids, rough=.9, lay=None): return layer(lay or n, mat, [dm(n, 
 
 # ---------------------------------------------------------------- garments (decimetres)
 def jacket_base(c, hem, rows=None, sleeve_end=8.4, fat=1.0):
-    rows = rows or [(hem-.3, 1.92, 1.05, 0), (9.8, 1.80, 1.02, 0), (11.4, 1.90, 1.08, .02), (12.8, 2.10, 1.10, 0), (13.6, 1.98, .94, -.05)]
+    rows = rows or [(hem-.3, 1.92, 1.05, 0), (10.2, 1.80, 1.03, 0), (12.8, 2.10, 1.10, 0), (13.6, 1.98, .94, -.05)]
     torso = [*ovals("body", rows, c), spl("shoulder", [(.35, 14.32, -.08, .45), (1.05, 14.15, -.08, .47), (1.78, 13.80, -.08, .50)], c, .3, mirror="x")]
     E = sleeve_end
-    TU = {q: Tube([(s*1.90, 13.72, -.08, .60*fat), (s*2.38, 12.60, -.06, .62*fat), (s*2.66, 11.15, .02, .55*fat), (s*2.82, (11.15+E)/2, .16, .50*fat), (s*2.90, E, .30, .45*fat)]) for q, s in SG}
+    TU = {q: Tube([(s*1.95, 13.72, -.08, .58*fat), (s*2.55, 12.60, -.06, .58*fat), (s*2.95, 11.15, .02, .52*fat), (s*3.15, (11.15+E)/2, .16, .48*fat), (s*3.28, E, .30, .44*fat)]) for q, s in SG}
     return torso, TU, [TU[q].shape("sleeve"+q, c, .12) for q, _ in SG]
 def open_ends(TU, c): return [rod("open"+q, TU[q].at(.95)[:3], TU[q].at(1)[:3]+TU[q].dir(1)*1.2, .95, c, mode="sub", blend=.02) for q, _ in SG]
 def front(F, x, y, lift=0):
@@ -43,7 +43,7 @@ def creases(F, c, rows, deep=.4):
 @piece("army_uniform")
 def army_uniform():
     # real size about 1.5 m from trouser hem to collar, 0.65 m across the sleeves
-    C, D, B, T_, IN = "#80835a", "#4f5a37", "#86704c", "#aaa678", "#5c6040"
+    C, D, B, T_, IN = "#999c6c", "#636e45", "#86734f", "#bcb384", "#6a6e48"
     torso, TU, sl = jacket_base(C, 8.3, fat=1.08)
     F = Cloth(torso)
     hip, legs = trousers_base(C, ankle=.56)
@@ -52,7 +52,7 @@ def army_uniform():
     def blobs(n, col, seed):
         r = random.Random(seed); ja, tr = [], []
         def add(lst, p, k=1.0):
-            lst.append(ball(f"{n}{len(lst)}", P(*p), [r.uniform(.55, 1.15)*k, r.uniform(.3, .62)*k, r.uniform(.5, 1.1)*k], col, rotate=[0, 0, r.uniform(-40, 40)]))
+            lst.append(ball(f"{n}{len(lst)}", P(*p), [r.uniform(1.1, 2.0)*k, r.uniform(.55, .95)*k, r.uniform(1.0, 1.7)*k], col, rotate=[0, 0, r.uniform(-40, 40)], blend=.22))
         for side, v in enumerate((F.fr, F.bk)):
             for y0 in (9.1, 11.0, 12.8):
                 add(ja, F.at(v, [(r.uniform(-1.5, -.15), y0+r.uniform(-.45, .45))])[0][0])
@@ -63,7 +63,7 @@ def army_uniform():
             for y0 in (1.2, 3.3, 5.6, 7.9):
                 for s in (1, -1): add(tr, G.at(v, [(s*r.uniform(.7, 1.35), y0+r.uniform(-.5, .5))])[0][0], .9)
         return ja, tr
-    sets = [(D, blobs("d", D, 1)), (B, blobs("b", B, 2)), (T_, blobs("t", T_, 3))]
+    sets = [(D, blobs("d", D, 1)), (B, blobs("b", B, 5))]
     jp = [over_(f"Camo{i}", [*torso, *sl], s[0], .018+i*.004, col, .02) for i, (col, s) in enumerate(sets)]
     tp = [over_(f"Camo_t{i}", [*hip, *legs], s[1], .018+i*.004, col, .02) for i, (col, s) in enumerate(sets)]
     # jacket: four pockets with flaps, placket, fold down collar
@@ -73,7 +73,7 @@ def army_uniform():
     placket = over_("placket", torso, [box("p", [0, 11, 1.2], [.34, 6, 2.4], C)], .085, C, .02)
     collar = over_("collar", torso, [poly("c", [(.04, 13.35), (1.0, 13.05), (1.20, 14.2), (1.0, 15.6), (.2, 15.6)], -2, 2, D, mirror="x")], .17, D, .05)
     vee = poly("vee", [(0, 13.55), (.52, 14.6), (.6, 16), (-.6, 16), (-.52, 14.6)], .0, 3, IN, mode="sub", blend=.03)
-    neck = cyl("neck", [0, 15.0, -.05], 1.25, 1.6, IN, mode="sub", round=.1)
+    neck = cyl("neck", [0, 15.0, -.05], .66, 1.6, IN, mode="sub", round=.1)
     cuffs = [TU[q].band("cuffband"+q, .94, .30, .06, D) for q, _ in SG]
     eps = [rod(f"strap{s}", (s*.62, 14.78, -.08), (s*1.6, 14.40, -.08), .13, D, round_=.5) for s in (1, -1)]
     jk = grp("Jacket", [*torso, *sl, *jp, *pk, placket, collar, *cuffs, *eps, wall([*torso, *sl], .11, IN), neck, vee, *open_ends(TU, IN), cutbox("hem", C, 8.3, blend=.02)], blend=0)
@@ -83,8 +83,7 @@ def army_uniform():
     cargo = [over_("cargo", legs, [box(f"c{s}", [s*2.2, 5.3, .05], [2.0, 1.45, 1.15], C, round=.1) for s in (1, -1)], .14, C, .04),
              over_("cargoflap", legs, [box(f"c{s}", [s*2.2, 6.05, .05], [2.05, .36, 1.25], D, round=.1) for s in (1, -1)], .19, D, .03)]
     ankle = over_("ankle", legs, [box("a", [0, .50, 0], [9, .50, 9], D)], .05, C, .06)
-    fold = creases(G, C, [("k1", G.fr, [(.55, 4.3), (1.0, 4.0), (1.5, 4.25)], .14), ("k2", G.fr, [(-1.5, 4.1), (-1.0, 3.85), (-.55, 4.15)], .14), ("a1", G.fr, [(.6, 1.35), (1.1, 1.05), (1.55, 1.3)], .13), ("a2", G.fr, [(-1.55, 1.25), (-1.1, 1.0), (-.6, 1.3)], .13), ("h1", G.fr, [(.2, 7.9), (.8, 8.4), (1.4, 8.6)], .12), ("h2", G.fr, [(-.2, 7.9), (-.8, 8.4), (-1.4, 8.6)], .12)])
-    tr = grp("Trousers", [*hip, *legs, *fold, *tp, belt, *cargo, ankle, wall([*hip, *legs], .11, IN), cutbox("cut", C, .15, waist_top, blend=.02) if False else cutbox("cut", C, .15, 10.15, blend=.02)])
+    tr = grp("Trousers", [*hip, *legs, *tp, belt, *cargo, ankle, wall([*hip, *legs], .11, IN), cutbox("cut", C, .15, waist_top, blend=.02) if False else cutbox("cut", C, .15, 10.15, blend=.02)])
     return "Camouflage army uniform: jacket with four flap pockets and fold-down collar, cargo trousers, patches of three colours", [cloth("cotton", "Cotton_jacket", [jk]), cloth("cotton", "Cotton_trousers", [tr]), layer("Plastic_buttons", "plastic", [dm("b", bts)])], {"is": "army_uniform", "setting": ["camp", "battlefield"], "parts": {"jacket": part(["Cotton_jacket", "Plastic_buttons"], "loose")}}
 
 
@@ -95,7 +94,7 @@ def chef_uniform():
     torso, TU, sl = jacket_base(W, 8.1)
     F = Cloth(torso)
     lap = grp("lap", [F.line("edge", F.fr, [(-.95, 8.15), (-.95, 10.5), (-.95, 12.5), (-.78, 13.5), (-.35, 14.25)], .045, IN, .0, .02, 4, mode="sub")])
-    neck = cyl("neck", [0, 15.1, -.08], 1.16, 1.8, IN, mode="sub", round=.1)
+    neck = cyl("neck", [0, 15.1, -.08], .62, 1.8, IN, mode="sub", round=.1)
     cuffs = [TU[q].band("cuff"+q, .90, .62, .085, W) for q, _ in SG]
     fold = creases(F, W, [("f1", F.fr, [(1.6, 12.6), (1.3, 11.4), (1.45, 10.3)], .10), ("f2", F.fr, [(-1.6, 12.6), (-1.35, 11.4), (-1.5, 10.3)], .10), ("f3", F.bk, [(-1.3, 10.8), (0, 10.4), (1.3, 10.8)], .12)])
     over = over_("breast", torso, [poly("p", [(-.95, 8.0), (1.05, 8.0), (1.05, 13.2), (.45, 14.45), (-.45, 14.45), (-.95, 13.2)], 0, 3, W)], .06, W, .03)
@@ -110,9 +109,10 @@ def chef_uniform():
     cuff = over_("turnup", legs, [box("a", [0, .47, 0], [9, .60, 9], GD)], .06, GD, .03)
     tr = grp("Trousers", [*hip, *legs, *tfold, *press, cuff, wall([*hip, *legs], .11, GD), cutbox("cut", G, .15, 10.05, blend=.02)])
     # toque: tall band round the collar, soft puffed crown
-    band = [lathe("band", [0, 14.75, -.08], [[.82, 0], [.86, .5], [.88, 1.05]], W), grp("pleats", [box("p", [0, 0, .90], [.07, .80, .16], WD, repeat=rad(22, 0))], at=[0, 15.3, -.08], mode="sub", blend=.05)]
-    crown = [ball("puff", [0, 16.25, -.08], [2.35, 1.15, 2.2], W)]+[ball(f"lobe{i}", [1.02*sn(a), 16.28, -.08+.94*cs(a)], [1.0, 1.05, 1.0], W, blend=.16) for i, a in enumerate(range(0, 360, 45))]+[ball("top", [0, 16.6, -.08], [1.6, .75, 1.5], W, blend=.25)]
-    hat = grp("Toque", [*band, *crown, cyl("in", [0, 15.0, -.08], .62, 2.2, IN, mode="sub", round=.1)])
+    hx, hz = 2.65, .45
+    band = [lathe("band", [0, 14.75, -.08], [[.84, 0], [.88, .7], [.92, 1.75]], W), grp("pleats", [box("p", [0, 0, .90], [.07, 1.3, .18], WD, repeat=rad(22, 0))], at=[0, 15.65, -.08], mode="sub", blend=.05)]
+    crown = [ball("puff", [0, 16.85, -.08], [2.35, 1.15, 2.2], W)]+[ball(f"lobe{i}", [1.02*sn(a), 16.88, -.08+.94*cs(a)], [1.0, 1.05, 1.0], W, blend=.16) for i, a in enumerate(range(0, 360, 45))]+[ball("top", [0, 17.2, -.08], [1.6, .75, 1.5], W, blend=.25)]
+    hat = grp("Toque", [*band, *crown, cyl("in", [0, 15.0, -.08], .66, 2.2, IN, mode="sub", round=.1)], at=[hx, -14.75, hz+.08])
     return "Chef uniform: white double-breasted jacket with ten dark buttons and turned cuffs, grey trousers, tall pleated toque on the collar", [cloth("cotton", "Cotton_jacket", [jk, collar]), cloth("cotton", "Cotton_trousers", [tr]), cloth("cotton", "Cotton_hat", [hat]), layer("Plastic_buttons", "plastic", [dm("b", bts)])], {"is": "chef_uniform", "setting": ["kitchen"], "parts": {"hat": part(["Cotton_hat"], "loose")}}
 
 
@@ -133,7 +133,7 @@ def bathrobe():
     hem = box("hemline", [0, .42, 0], [9, .05, 9], CD, mode="seam", blend=.03)
     collar = over_("collar", torso, [poly("c", [(.02, 6.6), (.55, 7.2), (1.22, 8.7), (1.20, 9.9), (.9, 11.2), (.15, 11.2)], -2, 2, CL_, mirror="x")], .20, CL_, .07)
     vee = poly("vee", [(0, 7.45), (.62, 9.6), (.68, 12), (-.68, 12), (-.62, 9.6)], .0, 3, IN, mode="sub", blend=.05)
-    neck = cyl("neck", [0, 10.8, -.08], 1.2, 1.9, IN, mode="sub", round=.1)
+    neck = cyl("neck", [0, 10.8, -.08], .64, 1.9, IN, mode="sub", round=.1)
     cuffs = [TU[q].band("cuff"+q, .91, .60, .11, CL_) for q, _ in SG]
     robe = grp("Robe", [*torso, *sl, *fold, edge, *pockets, *lips, hem, collar, belt, *cuffs, wall([*torso, *sl], .12, IN), neck, vee, *open_ends(TU, IN), cutbox("cut", C, 0, blend=.02)])
     z = front(F, .25, 5.25, .16)[2]
@@ -163,7 +163,7 @@ def pompom():
 def plate_shape(n, w, h, z0, z1, c, r, **k):
     """A flat plate with rounded corners, centred on x, y."""
     return [bx(n+"a", -w/2+r, w/2-r, -h/2, h/2, z0, z1, c), bx(n+"b", -w/2, w/2, -h/2+r, h/2-r, z0, z1, c),
-            cyl(n+"c", [w/2-r, h/2-r, (z0+z1)/2], 2*r, z1-z0, c, axis="z", mirror="x"), cyl(n+"d", [w/2-r, -h/2+r, (z0+z1)/2], 2*r, z1-z0, c, axis="z", mirror="x")]
+            cyl(n+"c", [w/2-r, h/2-r, (z0+z1)/2], r, z1-z0, c, axis="z", mirror="x"), cyl(n+"d", [w/2-r, -h/2+r, (z0+z1)/2], r, z1-z0, c, axis="z", mirror="x")]
 
 def chain(n, pts, r, gap, c):
     """A ball chain: a thin core and beads along a smooth path."""
@@ -179,7 +179,7 @@ def dog_tag():
     S_, E, CH = "#c3c6c6", "#dadddc", "#aeb2b5"
     def tag(n, x, y, a, z):
         rim = grp(n+"rim", [*plate_shape("o", .029, .050, -.0012, .0022, E, .011), *[{**s, "mode": "sub"} for s in plate_shape("i", .0245, .0455, .0004, .004, E, .009)]])
-        g = grp(n, [*plate_shape("p", .027, .048, -.0012, .001, S_, .010), rim, ball("boss", [0, .0185, .0008], [.009, .009, .003], E), cyl("hole", [0, .0185, 0], .0036, .02, S_, axis="z", mode="sub")], at=[x, y, z], rotate=[0, 0, a])
+        g = grp(n, [*plate_shape("p", .027, .048, -.0012, .001, S_, .010), rim, ball("boss", [0, .0185, .0008], [.009, .009, .003], E), cyl("hole", [0, .0185, 0], .0019, .02, S_, axis="z", mode="sub")], at=[x, y, z], rotate=[0, 0, a])
         return g
     t1 = tag("tag1", -.0150, .0278, -27, .0014); t2 = tag("tag2", .0150, .0278, 27, -.0014)
     h1 = (-.0150+.0185*sn(27), .0278+.0185*cs(27)); h2 = (.0150-.0185*sn(27), .0278+.0185*cs(27))
@@ -202,7 +202,7 @@ def lanyard():
               bx("tail", -.014, .014, .088, .135, -.006, .006, C, round=.2),
               *[bx(f"st{i}", -.015, .015, y, y+.004, -.0068, .0068, CD) for i, y in enumerate((.096, .122))]]
     metal = [bx("crimp", -.014, .014, .078, .092, -.007, .007, M, round=.3), torus("eye", [0, .072, 0], .0085, .0028, M, axis="z"),
-             cyl("neckpin", [0, .058, 0], .009, .016, MD, round=.2), ball("swivel", [0, .048, 0], .012, M),
+             cyl("neckpin", [0, .058, 0], .0055, .016, MD, round=.2), ball("swivel", [0, .048, 0], .012, M),
              bent("hook", [(0, .048, 0), (.012, .040, 0), (.020, .018, 0), (.014, .004, 0), (-.004, .004, 0), (-.018, .014, 0), (-.013, .030, 0), (0, .044, 0)], .0036, M, f=.008),
              rod("gate", (.0005, .043, .001), (.0135, .015, .001), .0022, MD, round_=1)]
     return "Lanyard: flat woven ribbon loop with a swivel snap hook", [layer("Cloth", "cloth", ribbon), layer("Steel", "steel", metal, rough=.3, metal=.8)], {"is": "lanyard", "mount": "surface", "setting": ["office", "school"]}
@@ -214,13 +214,13 @@ def name_tag():
     PL, PE, W, M, MD = "#8f9598", "#b9bec0", "#f4f4f0", "#b7bbbe", "#6d7276"
     holder = grp("holder", [*plate_shape("f", .104, .070, -.002, .002, PL, .006), *[{**s, "mode": "sub"} for s in plate_shape("w", .098, .050, .0008, .01, PL, .002)]], at=[0, .035, 0])
     holder["children"] = holder["children"]
-    cut = [cyl(f"hole{s}", [s*.027, .064, 0], .0055, .02, PL, axis="z", mode="sub") for s in (1, -1)] + [bx("slot", -.008, .008, .0615, .0655, -.01, .01, PL, mode="sub", round=.5)]
+    cut = [cyl(f"hole{s}", [s*.027, .064, 0], .0028, .02, PL, axis="z", mode="sub") for s in (1, -1)] + [bx("slot", -.008, .008, .0615, .0655, -.01, .01, PL, mode="sub", round=.5)]
     lip = [*[bx(f"lip{i}", -.049, .049, y-.0008, y+.0008, .0, .0028, PE) for i, y in enumerate((.0605, .0095))]]
     body = grp("sleeve", [holder, *cut])
     card = grp("card", plate_shape("c", .096, .048, .0002, .0018, W, .002), at=[0, .035, 0])
     strap = grp("strap", [bx("s", -.0065, .0065, .0630, .098, .002, .0048, PE, round=.3), bx("back", -.0065, .0065, .0630, .076, -.0048, -.002, PE, round=.3), bx("bridge", -.0065, .0065, .0625, .0655, -.0048, .0048, PE)])
     clip = [bx("jaw", -.008, .008, .084, .112, .0035, .008, M, round=.4), bx("jawb", -.008, .008, .088, .112, -.0015, .0035, MD, round=.3), bx("slot", -.0035, .0035, .104, .108, .005, .02, MD, mode="sub"),
-            cyl("snap", [0, .0755, .0058], .0095, .004, M, axis="z", round=.3), cyl("snap2", [0, .093, .009], .0085, .003, MD, axis="z", round=.3), cyl("snapdot", [0, .093, .0102], .0045, .002, M, axis="z", round=.4)]
+            cyl("snap", [0, .0755, .0058], .0048, .004, M, axis="z", round=.3), cyl("snap2", [0, .093, .009], .0043, .003, MD, axis="z", round=.3), cyl("snapdot", [0, .093, .0102], .0023, .002, M, axis="z", round=.4)]
     return "Name badge: clear sleeve with a blank white card, clip on a short strap", [layer("Plastic", "plastic", [body, *lip, strap], rough=.15), layer("Paper", "paper", [card]), layer("Steel", "steel", clip, rough=.3, metal=.8)], {"is": "name_tag", "mount": "surface", "setting": ["office", "school"]}
 
 
@@ -231,7 +231,7 @@ def toilet_brush():
     pot = [shell("pot", [[.064, 0], [.069, .004], [.070, .016], [.066, .019], [.056, .118], [.059, .122], [.059, .130], [.056, .133]], .005, C, floor=.008)]
     handle = [lathe("guard", [0, 0, 0], [[.030, .112], [.033, .118], [.022, .127], [.010, .134]], BR), lathe("stem", [0, 0, 0], [[.009, .12], [.0075, .24], [.0085, .26], [.0105, .266], [.008, .272], [.0085, .34], [.0115, .395]], C),
               grp("loop", [bx("plate", -.0125, .0125, .37, .412, -.0065, .0065, C, round=.9), bx("eye", -.0045, .0045, .388, .404, -.02, .02, C, mode="sub", round=.9)], blend=0)]
-    head = [cyl("core", [0, .065, 0], .012, .10, BR)] + [cyl(f"disc{i}", [0, y, 0], r, .008, BR, round=.8) for i, (y, r) in enumerate(((.024, .068), (.042, .080), (.060, .084), (.078, .084), (.096, .078), (.111, .064)))]
+    head = [cyl("core", [0, .065, 0], .007, .10, BR)] + [cyl(f"disc{i}", [0, y, 0], r, .008, BR, round=.8) for i, (y, r) in enumerate(((.024, .034), (.042, .040), (.060, .042), (.078, .042), (.096, .039), (.111, .030)))]
     head += [grp("tufts", [box("t", [0, 0, .045], [.006, .11, .02], BR, repeat=rad(18, 0))], at=[0, .067, 0], mode="sub")]
     return "Toilet brush: tapered holder, brush with long handle and hanging loop", [layer("Plastic", "plastic", pot, hollow=True), layer("Plastic_brush", "plastic", [*handle, *head], rough=.5)], {"is": "toilet_brush", "setting": ["bath", "home"], "parts": {"brush": part(["Plastic_brush"], "loose")}}
 
@@ -242,14 +242,14 @@ def shower_head():
     S_, SD, FC = "#c9ced2", "#8c9399", "#dfe2e3"
     hc = np.array([-.075, .43, .105]); n = unit([-.20, -.18, 1]); u = unit(np.cross([0, 1, 0], n)); v = np.cross(n, u)
     def at(a, b=0, d=0): return [float(q) for q in hc+u*a+v*b+n*d]
-    head = [rod("cup", at(0, 0, -.038), at(0, 0, -.012), .040, S_, round_=1), rod("rim", at(0, 0, -.016), at(0, 0, .008), .062, S_, round_=.35)]
-    face = [rod("plate", at(0, 0, .004), at(0, 0, .012), .051, FC, round_=.2)]
-    for k, (rr, m) in enumerate(((.014, 6), (.027, 12), (.040, 18))):
+    head = [rod("cup", at(0, 0, -.038), at(0, 0, -.012), .040, S_, round_=1), rod("rim", at(0, 0, -.016), at(0, 0, .008), .069, S_, round_=.35)]
+    face = [rod("plate", at(0, 0, .004), at(0, 0, .012), .057, FC, round_=.2)]
+    for k, (rr, m) in enumerate(((.024, 10), (.042, 18))):
         face += [rod(f"noz{k}_{i}", at(rr*math.cos(6.283*i/m), rr*math.sin(6.283*i/m), .006), at(rr*math.cos(6.283*i/m), rr*math.sin(6.283*i/m), .0165), .0038, SD, round_=.5) for i in range(m)]
     neck = [spl("neck", [(*at(0, -.015, -.028), .030), (-.040, .365, .078, .019), (-.010, .295, .085, .0165), (.020, .215, .085, .0175), (.038, .160, .085, .0135)], S_, .012)]
     grip = [spl("grip", [(-.020, .315, .097, .009), (.000, .265, .102, .012), (.022, .205, .100, .008)], FC, .003)]
-    holder = [rod("cradle", (.008, .236, .085), (.026, .188, .085), .026, S_, round_=.3), rod("arm", (.022, .208, .08), (.080, .222, .040), .015, S_, round_=.5),
-              rod("stub", (.080, .222, .045), (.080, .222, .008), .022, S_, round_=.3), cyl("rosette", [.080, .222, .008], .085, .016, S_, axis="z", round=.3), cyl("cap", [.080, .222, .018], .044, .012, SD, axis="z", round=.6)]
+    holder = [rod("cradle", (.008, .236, .085), (.026, .188, .085), .019, S_, round_=.3), rod("arm", (.022, .208, .08), (.080, .222, .040), .011, S_, round_=.5),
+              rod("stub", (.080, .222, .045), (.080, .222, .008), .016, S_, round_=.3), cyl("rosette", [.080, .222, .008], .043, .016, S_, axis="z", round=.3), cyl("cap", [.080, .222, .018], .022, .012, SD, axis="z", round=.6)]
     nuts = [rod("nut", (.036, .166, .085), (.044, .144, .085), .0155, SD, round_=.2), rod("outlet", (.078, .212, .035), (.080, .170, .040), .013, S_, round_=.3), rod("nut2", (.080, .180, .040), (.080, .160, .040), .0155, SD, round_=.2)]
     pts = [(.042, .150, .085), (.050, .090, .085), (.058, .035, .080), (.076, .008, .068), (.092, .030, .052), (.086, .100, .042), (.080, .163, .040)]
     hose = [spl("hose", [(*p, .0085) for p in pts], S_)]
@@ -275,12 +275,12 @@ def shower_curtain():
     hem = [box(f"h{i}", [(a+b)/2, .075, (z(a)+z(b))/2], [math.hypot(b-a, z(b)-z(a))+.012, .05, th+.008], CD, rotate=[0, -math.degrees(math.atan2(z(b)-z(a), b-a)), 0], round=.3) for i, (a, b) in enumerate(zip(xs, xs[1:]))]
     hem = [{**h, "at": [h["at"][0], .0 + .05, h["at"][2]]} for h in hem]
     top = [bx("tape", -W/2, W/2, 1.775, 1.815, z(-W/2)-.001, z(-W/2)+.001, CD)]
-    bar = [cyl("rod", [0, 1.89, z(-W/2)], .030, 1.74, M, axis="x"), cyl("end", [.875, 1.89, z(-W/2)], .055, .035, MD, axis="x", round=.3, mirror="x"), cyl("sleeve", [.33, 1.89, z(-W/2)], .036, .02, MD, axis="x")]
+    bar = [cyl("rod", [0, 1.89, z(-W/2)], .015, 1.74, M, axis="x"), cyl("end", [.875, 1.89, z(-W/2)], .028, .035, MD, axis="x", round=.3, mirror="x"), cyl("sleeve", [.33, 1.89, z(-W/2)], .018, .02, MD, axis="x")]
     rings = []
     for i in range(folds+1):
         x = -W/2+W*i/folds; x = max(-W/2+.012, min(W/2-.012, x))
-        rings.append(torus(f"ring{i}", [x, 1.852, z(-W/2)], .045, .0085, MD, axis="x"))
-        rings.append(cyl(f"eye{i}", [x, 1.800, z(-W/2)], .045, th+.016, M, axis="z", round=.3))
+        rings.append(torus(f"ring{i}", [x, 1.858, z(-W/2)], .032, .006, MD, axis="x"))
+        rings.append(cyl(f"eye{i}", [x, 1.808, z(-W/2)], .022, th+.016, M, axis="z", round=.3))
     return "Shower curtain: folded cream curtain hung on rings from a chrome rod", [layer("Cloth", "cloth", [*panel, *hem], rough=.8), layer("Steel", "steel", [*bar, *rings], rough=.3, metal=.8)], {"is": "shower_curtain", "setting": ["bath", "home"]}
 
 
@@ -306,11 +306,11 @@ def bathroom_cabinet():
 def towel_rack():
     # empty chrome towel rail 66 cm on two round wall flanges; back on z = 0
     S_, SD = "#c6cbd0", "#8e959b"
-    post = [cyl("flange", [.27, .045, .007], .090, .014, S_, axis="z", round=.3, mirror="x"), cyl("step", [.27, .045, .018], .062, .014, SD, axis="z", round=.3, mirror="x"),
+    post = [cyl("flange", [.27, .045, .007], .045, .014, S_, axis="z", round=.3, mirror="x"), cyl("step", [.27, .045, .018], .031, .014, SD, axis="z", round=.3, mirror="x"),
             lathe("neck", [.27, .045, .012], [[.024, 0], [.015, .022], [.014, .050], [.018, .066]], S_, rotate=[90, 0, 0], mirror="x"),
             ball("hub", [.27, .045, .082], .044, S_, mirror="x")]
-    bar = [cyl("bar", [0, .045, .082], .024, .60, S_, axis="x"), lathe("finial", [.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, -90]),
-           lathe("finial2", [-.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, 90]), cyl("collar", [.235, .045, .082], .032, .012, SD, axis="x", round=.3, mirror="x")]
+    bar = [cyl("bar", [0, .045, .082], .012, .60, S_, axis="x"), lathe("finial", [.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, -90]),
+           lathe("finial2", [-.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, 90]), cyl("collar", [.235, .045, .082], .016, .012, SD, axis="x", round=.3, mirror="x")]
     return "Towel rail: chrome bar with turned ends between two round wall mounts, empty", [layer("Stainless_steel", "stainless_steel", [*post, *bar], rough=.2, metal=.85)], {"is": "towel_rack", "mount": "wall", "setting": ["bath", "home"]}
 
 
@@ -319,15 +319,12 @@ def stack():
     # two bath towels 42 x 30 cm and a hand towel on top, folded; 24 cm high
     C, C2, CD = "#e4d9c6", "#ece3d2", "#c8bba3"
     def towel(n, w, d, h, x, y, z, ry, c):
-        # the fold is at the left end: two thick layers meet round it, their open edges at front and right
-        body = [bx("slab", -w/2, w/2, 0, h, -d/2, d/2, c, round=.55),
-                box("gap", [.035, h*.50, 0], [w, .010, d+.05], CD, mode="sub", round=.6, blend=.006),
-                grp("front_lines", [bx("l1", -w, w, h*.25-.0012, h*.25+.0012, d/2-.004, d/2+.01, CD), bx("l2", -w, w, h*.75-.0012, h*.75+.0012, d/2-.004, d/2+.01, CD)], mode="seam", blend=.004),
-                ]
-        band = [grp("band", [bx("b", w*.20, w*.33, -.0, h*.5-.004, -d/2-.002, d/2+.002, c, round=.45), bx("b2", w*.20, w*.33, h*.5+.004, h, -d/2-.002, d/2+.002, c, round=.45),
-                             grp("lines", [bx("a", w*.215, w*.223, -.1, .2, -d, d, CD), bx("z", w*.307, w*.315, -.1, .2, -d, d, CD)], mode="seam", blend=.004)])]
-        roll = [grp("rolls", [cyl(f"eye{i}", [-w/2+h*.28, yy, 0], h*.10, d+.05, CD, axis="z") for i, yy in enumerate((h*.27, h*.73))], mode="sub", blend=.004)]
-        return grp(n, [*body, *band, *roll], at=[x, y, z], rotate=[0, ry, 0])
+        # two soft layers, rolled round at the left end; a woven band near the right one
+        body = [bx("lo", -w/2+h*.3, w/2, 0, h*.53, -d/2, d/2, c, round=.8), bx("hi", -w/2+h*.3, w/2-.006, h*.47, h, -d/2, d/2-.005, c, round=.8, blend=.004),
+                cyl("nose", [-w/2+h*.5, h*.5, 0], h*.5, d, c, axis="z", round=.3, blend=.006),
+                grp("eye", [cyl("e", [-w/2+h*.55, h*.5, d/2], h*.13, .02, CD, axis="z")], mode="sub", blend=.008),
+                grp("lines", [bx("a", w*.22, w*.232, -.1, .3, -d, d, CD), bx("z", w*.33, w*.342, -.1, .3, -d, d, CD)], mode="seam", blend=.006)]
+        return grp(n, body, at=[x, y, z], rotate=[0, ry, 0])
     t = [towel("big1", .42, .30, .085, 0, 0, 0, 0, C), towel("big2", .41, .29, .085, -.005, .083, 0, 2, C2), towel("hand", .27, .22, .068, -.035, .165, .01, -3, C)]
     return "Stack of folded towels: two bath towels and a hand towel with woven bands", [layer("Cotton", "cotton", t, rough=.97)], {"is": "stack_of_towels", "mount": "surface", "setting": ["bath", "home"]}
 
@@ -337,18 +334,15 @@ def loofah():
     # mesh bath pouf 13 cm with a cord loop, 23 cm in all
     C, C2, CR = "#f1e7cc", "#f8f0da", "#e2d3b0"
     R_ = .066; c = np.array([0, .066, 0]); ruff = []
-    rng = random.Random(5); n = 46
+    rng = random.Random(5); n = 70
     for i in range(n):
         y = 1-2*(i+.5)/n; r = math.sqrt(1-y*y); a = i*2.39996
         d = np.array([r*math.cos(a), y, r*math.sin(a)])
         u = unit(np.cross(d, [0, 1, 0] if abs(d[1]) < .9 else [1, 0, 0])); v = np.cross(d, u); t = rng.uniform(0, math.pi); u, v = u*math.cos(t)+v*math.sin(t), v*math.cos(t)-u*math.sin(t)
-        # a wavy open frill standing out of the ball
-        pts = []
-        for k in range(5):
-            s = (k-2)/2; q = c+d*(R_*(.93+.07*(k % 2)))+u*(.024*s)+v*(.009*(1 if k % 2 else -1))
-            pts.append((*[float(w) for w in q], .0052))
-        ruff.append(spl(f"f{i}", pts, (C, C2)[i % 2], .003))
-    core = ball("core", P(*c), .100, CR)
+        ax = unit(u+d*rng.uniform(-.5, .5)); e1 = unit(np.cross(ax, d)); e2 = np.cross(ax, e1)
+        g = torus(f"f{i}", [0, 0, 0], rng.uniform(.015, .019), .0028, (C, C2)[i % 2])
+        ruff.append(grp(f"r{i}", [g], at=P(*(c+d*.051)), rotate=euler(np.column_stack([e2, ax, e1]))))
+    core = ball("core", P(*c), .098, CR)
     cord = [bent("cord", [(0, .12, 0), (-.020, .165, 0), (-.022, .212, 0), (0, .232, 0), (.022, .212, 0), (.020, .165, 0), (.004, .12, 0)], .0042, CR, f=.02), ball("tie", [0, .130, 0], [.026, .016, .026], CR)]
     return "Loofah: puffy bath pouf of frilled mesh with a cord loop", [layer("Plastic", "plastic", [core, *ruff, *cord], rough=.7)], {"is": "loofah", "mount": "surface", "setting": ["bath", "home"]}
 
@@ -368,7 +362,7 @@ def bath_bomb():
                 reg.append(ball(f"{n}{k}_{j}", P(*p), rng.uniform(.13, .24), col))
         return grp(n, [grp("where", reg), {**grp("skin", [ball("s", c, 2*(R_+g), col)]), "mode": "intersect", "blend": .01}])
     base = [ball("body", c, 2*R_, PK), torus("seam", [0, .37, 0], .392, .032, "#e3b4cc"), bx("flat", -1, 1, -1, .008, -1, 1, PK, mode="sub", blend=.02)]
-    col = [cloud("yellow", YE, [(25, 55), (75, 30), (230, 45)], .004), cloud("blue", BL, [(10, 20), (45, 0), (165, 15), (290, 30)], .007), cloud("lilac", LI, [(-45, -35), (120, -30), (215, -10)], .010)]
+    col = [cloud("yellow", YE, [(5, 62), (35, 45), (62, 30), (200, 55)], .002), cloud("blue", BL, [(-35, 30), (-5, 18), (25, 2), (55, -14), (185, 15), (215, -5)], .003), cloud("lilac", LI, [(-50, -28), (-20, -42), (150, -30), (110, 25)], .004)]
     return "Bath bomb: round fizz ball in pink, blue and yellow with a middle ridge", [layer("Soap", "foam", [dm("bomb", [*base, *col])], rough=.95)], {"is": "bath_bomb", "mount": "surface", "setting": ["bath", "home"]}
 
 
