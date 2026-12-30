@@ -216,13 +216,15 @@ def hawaiian_shirt():
     C, FL, LF = "#1f8f98", "#f0705a", "#f4d77a"; T = Top(C, slv="short", end=3.75, hw=1.98, ww=1.9, cw=2.02)
     rim, neck = T.neck(.66)
     col = [*lapels(T, shade(C, 1.18), T.S-1.85, w=1.15, rise=.07, top_w=1.05)]
-    petals, hearts, leaves = [], [], []
-    for i, (x, y, b) in enumerate(((-1.15, 4.5, 0), (1.05, 2.9, 0), (-.85, 1.35, 0), (1.2, .7, 0), (.9, 4.4, 1), (-1.0, 2.7, 1), (.6, 1.2, 1))):
-        petals += [S("cylinder", f"p{i}_{j}", [x+.27*cs(72*j+i*25), y+.27*sn(72*j+i*25), -1.5 if b else 1.5], [.36, 3, .36], FL, axis="z") for j in range(5)]
-        hearts.append(S("cylinder", f"h{i}", [x, y, -1.5 if b else 1.5], [.22, 3, .22], LF, axis="z"))
-    for i, (x, y, a, b) in enumerate(((-.55, 3.55, 35, 0), (.6, 4.1, -40, 0), (1.35, 1.75, 30, 0), (-1.45, 2.4, -25, 0), (-.15, .6, 70, 0), (0, 4.0, 40, 1), (-1.1, 4.6, -30, 1), (1.1, 2.6, 25, 1), (-.6, .8, -50, 1))):
-        leaves.append(box(f"leaf{i}", [x, y, -1.5 if b else 1.5], [.85, .28, 3], "#a6d37c", rotate=[0, 0, a]))
-    prints = [T.patch("leaves", leaves, "#a6d37c", .022), T.patch("petals", petals, FL, .035), T.patch("hearts", hearts, LF, .06)]
+    prints = []
+    def dab(n, x, y, b, w, h, c, lift=-.015, a=0, d=.09):
+        o, e = T.F.frame(T.bk if b else T.fr, (x, y), lift, (sn(a), cs(a), 0))
+        prints.append(S("sphere", n, o, [w, h, d], c, rotate=e))
+    for i, (x, y, b) in enumerate(((-1.15, 4.5, 0), (1.05, 2.9, 0), (-.85, 1.35, 0), (1.05, .9, 0), (.8, 4.4, 1), (-.9, 2.7, 1), (.5, 1.2, 1))):
+        for j in range(5): dab(f"p{i}_{j}", x+.23*cs(72*j+i*25), y+.23*sn(72*j+i*25), b, .34, .34, FL)
+        dab(f"h{i}", x, y, b, .24, .24, LF, .02)
+    for i, (x, y, a, b) in enumerate(((-.55, 3.55, 55, 0), (.65, 4.1, -50, 0), (1.25, 1.85, 60, 0), (-1.3, 2.4, -55, 0), (-.15, .6, 70, 0), (0, 4.0, 40, 1), (-.9, 4.5, -60, 1), (.9, 2.6, 45, 1), (-.6, .8, -50, 1))):
+        dab(f"leaf{i}", x, y, b, .28, .8, "#a6d37c", -.01, a)
     pl = T.line("front", [(.16, T.S-1.85), (.16, 2.0), (.16, .1)])
     body = T.done([*prints, pl, *T.seams()], T.soft()[1:3], col, neck, vee=[vee_cut(T, T.S-1.75, .62)])
     bt = [T.button(f"b{i}", 0, y, "#f3e9d2", .12, .05) for i, y in enumerate((4.3, 3.1, 1.9, .75))]
@@ -235,10 +237,11 @@ def flannel_shirt():
     C, D, L_ = "#b3433b", "#53282c", "#ecd9b4"; T = Top(C, end=.95, r=(.58, .39), hw=1.85, ww=1.75)
     col, neck = point_collar(T, shade(C, .9), drop=.6)
     bands = [box("h", [0, 3.0, 0], [9, .46, 9], D, repeat=lin(1, 5, 1, 0, 1.15, 0)), box("v", [0, 3.6, 0], [.46, 9, 9], D, repeat=lin(4, 1, 1, 1.15, 0, 0))]
-    thin = [box("h", [0, 3.55, 0], [9, .08, 9], L_, repeat=lin(1, 5, 1, 0, 1.15, 0)), box("v", [0, 3.6, 0], [.08, 9, 9], L_, repeat=lin(3, 1, 1, 1.15, 0, 0))]
-    rings = [put_(f"r{q}{i}", t.at(u)[:3], t.dir(u), .42, D) for q, t in T.TU.items() for i, u in enumerate((.35, .6, .82))]
-    stripes = [over_("check", T.base, [*bands, *rings], .02, D, .006), over_("lines", T.torso, thin, .034, L_, .006)]
-    pk = [pair(T, "flaps", .98, 4.72, 1.03, .34, shade(D, 1.1), .08), *T.outline("pocketR", .98, 3.55, 4.75, .95, L_), *T.outline("pocketL", -.98, 3.55, 4.75, .95, L_)]
+    stripes = [over_("check", T.torso, bands, .022, D, .006)]
+    for q, t in T.TU.items():
+        stripes += [t.ring(f"band{q}{i}", u, .17, D, 0, 359, lift=-.14, m=5, blend=.01) for i, u in enumerate((.35, .6, .82))]
+    pk = [T.strap(f"flap{sg}", [(sg*.55, 4.75), (sg*.98, 4.72), (sg*1.42, 4.75)], .16, shade(D, 1.3)) for sg in (1, -1)]
+    pk += [*T.outline("pocketR", .98, 3.55, 4.65, .95, L_), *T.outline("pocketL", -.98, 3.55, 4.65, .95, L_)]
     pl = T.line("front", [(.18, T.S-1.0), (.18, 3.0), (.18, .1)], D, .06)
     tail = [S("cylinder", f"tail{sg}", [sg*2.0, -.25, 0], [2.3, 9, 1.2], C, axis="z", mode="sub", blend=.03) for sg in (1, -1)]
     body = T.done([*stripes, pl, *pk, *T.seams(D)], T.soft(), col, neck, hem=tail)

@@ -177,8 +177,8 @@ def log_cabin():
     W = walls(h, "Log", "log", -4.2, 4.2, -2.95, 2.95, .65, 3.6, "#6e4a2c", t=.28)
     g = W["g"]["children"]
     logs = []
-    for z in (-2.98, 2.98): logs.append(grp("course", [rod("log", (-4.6, .8, z), (4.6, .8, z), .165, L1, round_=.15)], repeat=lin(1, 10, 1, 0, .3, 0)))
-    for x in (-4.23, 4.23): logs.append(grp("course", [rod("log", (x, .95, -3.35), (x, .95, 3.35), .165, L2, round_=.15)], repeat=lin(1, 9, 1, 0, .3, 0)))
+    for z in (-2.98, 2.98): logs.append(grp("course", [rod("log", (-4.6, .8, z), (4.6, .8, z), .165, L1, round_=.15)], at=[0, 1.35, 0], repeat=lin(1, 10, 1, 0, .3, 0)))
+    for x in (-4.23, 4.23): logs.append(grp("course", [rod("log", (x, .95, -3.35), (x, .95, 3.35), .165, L2, round_=.15)], at=[0, 1.2, 0], repeat=lin(1, 9, 1, 0, .3, 0)))
     g.insert(1, grp("logs", logs))
     Wf = dict(W, z0=-3.13, z1=3.13, x0=-4.38, x1=4.38)
     base = walls(h, "Stone_base", "stone", -4.45, 4.45, -3.22, 3.22, 0, .7, ST)
@@ -264,7 +264,7 @@ def farmhouse():
     F = walls(h, "Wood_siding", "lumber", -3.5, .6, -1, 2.8, .6, 5.8, WW)
     base2 = walls(h, "Stone_base", "stone", -3.57, .67, 1.45, 2.87, 0, .65, ST)
     gable(h, .5, -.75, 8, 2.25, 5.8, 2.2, "x", MT, ("Wood_siding", "lumber", WW), rl="Steel_roof", mat="steel", vo=.3, n=1)
-    gable(h, -1.45, .9, 3.8, 2.05, 5.8, 2.05, "z", MT, ("Wood_siding", "lumber", WW), rl="Steel_roof", mat="steel", vo=.3, ov=.4, n=1)
+    gable(h, -1.45, 1.175, 3.25, 2.05, 5.8, 2.05, "z", MT, ("Wood_siding", "lumber", WW), rl="Steel_roof", mat="steel", vo=.3, ov=.4, n=1)
     for x in (-3.0, -2.45, -1.9, -1.0, -.45, .1):
         u = abs(x+1.45)
         h.put("Steel_roof", "steel", rod("seam", (x, 5.8+2.05*(1-u/2.05)+.24, -.6), (x, 5.8+2.05*(1-u/2.05)+.24, 3.1), .05, "#868f94"))
@@ -520,7 +520,6 @@ def hut():
     prof = [[3.05, 1.95], [2.98, 2.1], [2.35, 2.62], [2.52, 2.62], [1.78, 3.2], [1.95, 3.2], [1.2, 3.8], [1.34, 3.8], [.58, 4.38], [.7, 4.38], [.22, 4.78]]
     prof = [[3.05, 1.95], [3.0, 2.05], [2.38, 2.6], [2.52, 2.62], [1.78, 3.19], [1.93, 3.21], [1.2, 3.79], [1.34, 3.81], [.55, 4.39], [.68, 4.41], [.18, 4.8]]
     thatch = shell("thatch", prof, .3, TH, floor=-1, inside=T2) if False else grp("thatch", [lathe("cone", [0, 0, 0], prof, TH), lathe("under", [0, 0, 0], [[2.6, 1.8], [2.2, 2.3], [.3, 3.9]], T2, mode="sub")])
-    h.put("Straw", "straw", *[ball("end", [0, y, 0], [.24, .38, .24], c, repeat=rad(m, rr)) for rr, y, m, c in ((2.96, 2.0, 52, TH), (2.42, 2.66, 42, "#cfae6a"), (1.82, 3.25, 32, TH), (1.23, 3.84, 22, "#cfae6a"), (.6, 4.44, 11, TH))])
     h.put("Straw", "straw", thatch, *[ring("band", y, y+.09, r+.04, r-.3, T2) for r, y in ((2.42, 2.55), (1.82, 3.14), (1.23, 3.74), (.58, 4.34))],
           lathe("tuft", [0, 0, 0], [[.2, 4.7], [.14, 4.95], [.28, 5.35]], TH), ring("tie", 4.9, 5.0, .2, .02, "#8a6c3c"))
     return h.done("Round mud hut 6 m: clay wall with doorway and window, layered thatch cone tied at the top")
@@ -585,6 +584,8 @@ def stone_house():
         x, z, ry = face(W, f, 0)
         for i in range(14):
             u, y = lo+(hi-lo)*((i*5) % 14+r.random())/15, .3+4.1*r.random()
+            holes = {"f": ((-3, 1, 2.3), (-1.4, 1, 2.3), (-2.4, 3, 4.3), (1.4, 3, 4.3), (.6, 0, 2.7)), "l": ((0, 1, 2.3), (0, 3, 4.3)), "b": ((-2.6, 1, 2.3), (.9, 1, 2.3), (-.8, 3, 4.3))}
+            if any(abs(u-hu) < .95 and y0-.3 < y < y1+.15 for hu, y0, y1 in holes[f]): continue
             h.put("Stone_quoin", "stone", turned("stone", [box("s", [0, 0, -.06], [.38+.2*r.random(), .24, .16], Q if i % 2 else "#8f8575", round=.45)], u if f != "l" else x, y, u if f == "l" else z, ry))
     for u, y in ((-3.0, 1.0), (-1.4, 1.0), (-2.4, 3.0), (1.4, 3.0)):
         window(h, W, "f", u, y, .85, 1.05, tc="#5f4a37", lintel="#8a7358", deep=.8, trim="Wood_frame")
@@ -601,7 +602,7 @@ def stone_house():
         y = lambda u: 3.35-(u-2.9)*.47
         h.put("Stone_roof", "stone", quad("lean", [(u0, y(u0)), (u1, y(u1)), (u1, y(u1)+.2), (u0, y(u0)+.13)], -1.65, 3.3, SH[k % 2]))
     window(h, S_, "r", .2, .9, .9, .9, tc="#5f4a37", deep=.5, trim="Wood_frame")
-    window(h, S2, "f", 3.95, 1.0, .7, .7, tc="#5f4a37", deep=.3, trim="Wood_frame")
+    window(h, S2, "f", 3.95, 1.0, .7, .7, tc="#5f4a37", deep=.6, also=(S_,), trim="Wood_frame")
     chimney(h, 2.6, 0, 6.2, 8.3, ST, .8, 1.0, "Stone", "stone")
     return h.done("Stone house 9 m: rubble walls with quoins, stone-tiled gable roof, chimney, lean-to shed")
 
@@ -631,6 +632,11 @@ def modern_house_glass():
     h.put("Steel", "steel", grp("skyframe", [bx("o", -2.6, 1.0, 6.7, 7.15, -1.6, 1.2, FR), bx("i", -2.45, .85, 6.8, 7.4, -1.45, 1.05, FR, mode="sub")]))
     h.put("Glass", "clear_glass", bx("sky", -2.5, .9, 7.02, 7.08, -1.5, 1.1, "#b9d6e2"))
     h.put("Concrete", "concrete", bx("core", -1.2, -.2, .35, 6.45, -2.6, -1.6, "#c9c5bb"))
+    hole = lambda: bx("way", -.43, .63, .3, 2.82, 2.0, 2.8, FR, mode="sub")
+    for n in ("Glass", "Steel"):
+        for q in h.L[n][2]:
+            if q.get("children") and q["name"] in ("glass", "rail"): q["children"].append(hole())
+    h.L["Steel"][2][:] = [q for q in h.L["Steel"][2] if not (q["name"] == "mull" and -.45 < q["at"][0] < .65 and 2.2 < q["at"][2] < 2.6 and q["at"][1] < 3)]
     # front door: a glazed leaf standing just proud of the curtain wall
     h.put("Steel_door", "steel", grp("leaf", [bx("l", -.45, .65, .37, 2.8, 2.43, 2.53, FR), bx("o", -.33, .53, .5, 2.68, 2.3, 2.7, FR, mode="sub")]), bx("pull", .4, .48, 1.2, 1.9, 2.52, 2.62, "#c2c6ca"))
     h.put("Glass_door", "clear_glass", bx("pane", -.35, .55, .48, 2.7, 2.46, 2.5, "#b9d6e2"))
@@ -651,7 +657,7 @@ def abandoned_house():
     g = gable(h, 0, -.2, 7, 2.5, 4.7, 2.7, "x", SH, ("Wood_siding", "lumber", WW), barge=W2, n=6, vo=.3)
     F = walls(h, "Wood_siding", "lumber", .1, 3.55, 0, 2.55, .45, 4.7, WW, hollow=False)
     F["g"]["children"].append(bx("room", .35, 3.3, .6, 4.5, .25, 2.3, WW, mode="sub"))
-    gf = gable(h, 1.82, .9, 3.3, 1.72, 4.7, 2.0, "z", SH, ("Wood_siding", "lumber", WW), barge=W2, n=5, vo=.3, ov=.35)
+    gf = gable(h, 1.82, 1.325, 2.45, 1.72, 4.7, 2.0, "z", SH, ("Wood_siding", "lumber", WW), barge=W2, n=5, vo=.3, ov=.35)
     for k in [c for c in h.L["Stone_roof"][2]][:1]:
         k["children"] += [bx("hole", a, b, p, q, m, n, "#2f2a25", mode="sub") for a, b, p, q, m, n in ((-2.0, -.9, .8, 2.3, -2.7, -1.5), (-1.3, -.6, 1.4, 2.6, -1.6, -1.0), (-1.1, -.3, .5, 1.6, -.5, -.05))]
     for x, u, w in ((-2.9, 2.2, .9), (-2.45, 2.4, .5), (-.5, 1.0, .5), (-.2, 1.2, .35)):

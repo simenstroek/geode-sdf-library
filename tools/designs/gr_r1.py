@@ -26,13 +26,13 @@ def side(n, pts, half, c, **k):
 
 @piece("knife")
 def knife():
-    # chef's knife 34 cm lying flat: tip to -x, edge to +z. Spine 7.6 mm thick, edge 2.4 mm, tip 3 mm (a little thicker than real)
+    # chef's knife 37 cm lying flat: tip to -x, edge to +z. Spine 7.6 mm thick, edge 2.4 mm, tip 3 mm (a little thicker than real)
     St, K, Y = "#d3d7da", "#262626", .0105
     outline = plan("plan", [(-.170, -.011), (-.135, -.0195), (-.085, -.022), (.045, -.022), (.045, .029), (.005, .028), (-.045, .024), (-.095, .014), (-.140, .001)], -.1, .1, St)
-    section = side("section", [(-.030, Y-.0060), (.004, Y-.0051), (.032, Y-.0029), (.032, Y+.0029), (.004, Y+.0051), (-.030, Y+.0060)], .25, St, mode="intersect")
+    section = side("section", [(-.030, Y-.0060), (.004, Y-.0051), (.032, Y-.0029), (.032, Y+.0029), (.004, Y+.0051), (-.030, Y+.0060)], .125, St, at=[-.066, 0, 0], mode="intersect")
     taper = poly("taper", [(-.172, Y-.0032), (-.02, Y-.0059), (.05, Y-.0062), (.05, Y+.0062), (-.02, Y+.0059), (-.172, Y+.0032)], -.1, .1, St, mode="intersect")
     for q in (section,): q["blend"] = 0
-    blade = fine("blade", [outline, section, taper], 10)
+    blade = grp("blade", [outline, section, taper])
     # bolster: a swelling collar with a finger guard running down to the heel
     bolster = grp("bolster", [spl("b", [[.040, Y, .012, .0085], [.052, Y, .001, .0125], [.064, Y, .000, .0140]], St, blend=.004),
                               box("finger", [.043, Y, .010], [.012, .0095, .038], St, round=.4, blend=.006),
@@ -85,11 +85,11 @@ def shoe():
               spl("end", [[0, by, -.033, .0018], [.020, by-.005, -.018, .0018], [.031, by-.017, -.006, .0018]], D, mirror="x"), ball("knot", [0, by+.001, -.034], [.009, .007, .008], D)]
     laces = [fine("thin", laces, 6)]
     welt = grp("welt", [grp("top", [under("a", .0015, S_), bx("front", -.2, .2, -.06, .0075, -.2, .2, S_)]),
-                        outline("trim", .0032, S_), under("below", -.0065, S_),
+                        outline("trim", .0012, S_), under("below", -.0065, S_),
                         bx("ground", -.2, .2, 0, .2, -.3, .3, S_, mode="intersect")])
     welt["children"][0]["children"][0].pop("mode")
     welt["children"][0]["children"][0]["name"] = "slope"
-    heel = grp("heel", [bx("block", -.06, .06, 0, .0265, -.16, -.062, D), outline("trim", .0030, D), box("lift", [0, .013, -.1], [.2, .0018, .2], D, mode="seam", blend=.0015)])
+    heel = grp("heel", [bx("block", -.06, .06, 0, .0265, -.16, -.062, D), outline("trim", -.0040, D), box("lift", [0, .013, -.1], [.2, .0018, .2], D, mode="seam", blend=.0015)])
     return "Brown leather lace-up shoe: low toe box with cap seam, sloping instep, laced facings, padded collar, thin welted sole and stacked heel", [
         layer("Leather", "leather", [upper, collar], rough=.42), layer("Leather_sole", "leather", [welt, heel, lining], rough=.55), layer("Leather_laces", "leather", laces)], {"mount": "surface", "setting": ["home", "shop"]}
 
@@ -148,8 +148,8 @@ def iron():
 def phone():
     # bakelite desk phone: base 23 x 18 cm, body to 12 cm, handset 28 cm across at 19 cm
     K, K2, C, Wh = "#3b3a3f", "#2f2e33", "#c9ccd0", "#ece7d8"
-    upper = grp("upper", [poly("front", [(-.082, .030), (.082, .030), (.060, .120), (-.060, .120)], -.09, .10, K),
-                          side("profile", [(-.070, .030), (.092, .030), (.082, .054), (.012, .122), (-.046, .122), (-.066, .095)], .2, K, mode="intersect", blend=.016)])
+    upper = grp("upper", [poly("front", [(-.082, .030), (.082, .030), (.060, .120), (-.060, .120)], -.09, .10, K, soft=.015),
+                          side("profile", [(-.070, .030), (.092, .030), (.082, .054), (.012, .122), (-.046, .122), (-.066, .095)], .2, K, mode="intersect", blend=.016)], blend=.030)
     base = grp("base", [box("plinth", [0, .030, .006], [.226, .036, .180], K, round=.35), upper], blend=.028)
     feet = [cyl("foot", [.088, .008, .068], .013, .016, K2, round=.3, mirror="x"), cyl("foot_b", [.088, .008, -.055], .013, .016, K2, round=.3, mirror="x")]
     prongs = grp("prongs", [grp("p", [box("post", [.038, .140, -.018], [.020, .060, .038], K, round=.5), box("horn", [.038, .170, .000], [.020, .020, .014], K, round=.6, blend=.008),
@@ -162,9 +162,9 @@ def phone():
     hub = [cyl("hub", [0, 0, .014], .0155, .008, C, axis="z", round=.4), box("stop", [.031, -.024, .015], [.022, .006, .006], C, round=.5, rotate=[0, 0, -40])]
     face = dict(at=[0, .0875, .0475], rotate=[-a, 0, 0])
     seat = grp("seat", [cyl("s", [0, 0, -.002], .050, .014, K, axis="z", round=.2)], **face)
-    cup = [[.012, .0], [.037, .002], [.041, .012], [.036, .022], [.022, .036], [.012, .046]]
+    cup = [[.012, .0], [.039, .002], [.044, .012], [.043, .026], [.033, .038], [.016, .046]]
     hand = grp("handset", [spl("grip", [[-.104, .158, -.018, .0150], [-.055, .190, -.018, .0130], [.000, .194, -.018, .0125], [.055, .190, -.018, .0130], [.104, .158, -.018, .0150]], K),
-                           lathe("cup_l", [-.108, .122, -.018], cup, K, rotate=[0, 0, -14], blend=.014), lathe("cup_r", [.108, .122, -.018], cup, K, rotate=[0, 0, 14], blend=.014)])
+                           lathe("cup_l", [-.108, .122, -.018], cup, K, rotate=[0, 0, -14], blend=.007), lathe("cup_r", [.108, .122, -.018], cup, K, rotate=[0, 0, 14], blend=.007)])
     path = curve([(-.136, .130, -.018), (-.158, .085, -.020), (-.160, .030, .005), (-.140, .009, .050), (-.118, .012, .030), (-.104, .030, -.020)], 10)
     pts = [path[0]]
     for q in path:
@@ -231,7 +231,7 @@ def shell_():
     while q < 2.6:
         p, r, a = whorl(q); radial = np.array([0, math.cos(a), math.sin(a)])
         d = unit(radial*.78+np.array([.62, 0, 0])); base = p+d*r*.82; tip = p+d*r*1.42
-        s.append(fine(f"knob{i}", [spl("s", [P(*base, r*.34), P(*((base+tip)/2), r*.19), P(*tip, max(r*.09, .0019))], K)], 8)); s[-1]["blend"] = .010*G**-q
+        if i not in (0, 7): s.append(fine(f"knob{i}", [spl("s", [P(*base, r*.34), P(*((base+tip)/2), r*.19), P(*tip, max(r*.09, .0019))], K)], 8)); s[-1]["blend"] = .010*G**-q
         q += .125; i += 1
     # the body runs out into the canal; the lip flares from the last whorl
     s.append(spl("canal", [[-.030, -.004, .000, .045], [-.070, -.016, .004, .029], [-.105, -.028, .008, .016], [-.136, -.030, .016, .009]], C, blend=.022))
@@ -250,16 +250,15 @@ def statue():
     M, M2 = "#ebe7de", "#e2ddd2"
     k, CY, CZ = .92, .348, .002
     socle = lathe("socle", [0, 0, 0], [[.105, 0], [.11, .012], [.108, .03], [.080, .040], [.054, .078], [.062, .102], [.090, .113], [.094, .130], [.060, .138], [.048, .165]], M)
-    chest = grp("chest", [ball("ribs", [0, .215, -.006], [.230, .200, .128], M), spl("sh_l", [[0, .292, -.014, .046], [-.070, .272, -.016, .042], [-.128, .228, -.014, .038]], M, .035),
+    chest = grp("chest", [ball("ribs", [0, .215, .006], [.230, .200, .132], M), spl("sh_l", [[0, .292, -.014, .046], [-.070, .272, -.016, .042], [-.128, .228, -.014, .038]], M, .035),
                           spl("sh_r", [[0, .292, -.014, .046], [.070, .272, -.016, .042], [.128, .228, -.014, .038]], M, .035),
-                          ball("pec", [.052, .232, .034], [.110, .072, .048], M, blend=.022, rotate=[0, 14, 8], **X),
+                          ball("pec", [.052, .232, .046], [.112, .076, .050], M, blend=.022, rotate=[0, 14, 8], **X),
                           rod("clavicle", [.008, .282, .042], [.100, .278, .010], .0075, M, round_=1, blend=.016, **X),
-                          rod("sternum", [0, .272, .066], [0, .17, .072], .0045, M, round_=1, mode="sub", blend=.012),
-                          cyl("curve", [0, .345, 0], .200, .5, M, axis="z", mode="intersect", blend=.008),
+                          cyl("scoop", [.185, .120, 0], .125, .5, M, axis="z", mode="sub", blend=.008, **X),
                           bx("arms", -.150, .150, 0, .5, -.2, .2, M, mode="intersect", blend=.02),
                           ball("back_hollow", [0, .170, -.088], [.17, .16, .070], M, mode="sub", blend=.012)])
     neck = grp("neck", [spl("n", [[0, .265, -.016, .056], [0, .330, -.014, .047], [0, .405, -.008, .048]], M), rod("scm", [.038, .410, -.006], [.008, .292, .036], .0095, M, round_=1, blend=.020, **X),
-                        ball("apple", [0, .340, .026], [.018, .026, .016], M, blend=.012)])
+                        ball("apple", [0, .340, .026], [.018, .026, .016], M, blend=.012)], blend=.030)
     hair = [ball("cap", [0, .158, -.011], [.172, .172, .212], M), ball("face_window", [0, .092, .092], [.138, .190, .120], M, mode="sub", blend=.006),
             box("nape", [0, .020, 0], [.3, .13, .3], M, mode="sub", blend=.02), ball("ear_hole", [.090, .100, .000], [.050, .072, .052], M, mode="sub", blend=.006, **X)]
     j = 0
@@ -277,7 +276,7 @@ def statue():
     for i, (x, y) in enumerate(((-.052, .185), (-.030, .198), (-.006, .200), (.018, .196), (.042, .188))):
         hair.append(spl(f"lock{i}", [[x-.012, y+.012, .060, .011], [x+.002, y+.004, .080, .0095], [x+.014, y-.004, .078, .0055]], M2, .003))
     full = [ball("cheek", [.034, .066, .062], [.052, .062, .052], M, blend=.024, **X), ball("jaw", [.036, .034, .044], [.046, .040, .070], M, blend=.022, **X)]
-    face = grp("head", head(M, neck=False)+full, at=[0, CY, CZ], size=k)
+    face = grp("head", head(M, neck=False)+full, at=[0, CY, CZ], size=k, blend=.006)
     locks = grp("hair", hair, at=[0, CY, CZ], size=k)
     return "White marble bust of a young man with a cap of curls, neck and shoulders cut off in a curve, on a turned socle", [layer("Marble", "marble", [socle, chest, neck, face, locks], rough=.35)], {
         "is": "statue", "depicts": "man", "setting": ["garden", "home"], "sockets": {"head": {"takes": "head", "at": [0, round(CY+.124*k, 3), CZ-.008], "size": round(.15*k, 3)}}}
@@ -420,10 +419,10 @@ def fingerprint():
     C, R = "#ecdcbc", "#a98466"
     cy = .235
     plate = grp("plate", [ball("oval", [0, cy, 0], [.34, .47, 2.0], C), box("slab", [0, cy, 0], [1, 1, .090], C, mode="intersect", blend=.022)])
-    ridges = [spl("core", [[-.008, cy-.034, .046, .0054], [-.008, cy+.006, .046, .0054], [.000, cy+.016, .046, .0054], [.008, cy+.006, .046, .0054], [.008, cy-.022, .046, .0054]], R)]
+    ridges = [spl("core", [[-.008, cy-.034, .046, .0048], [-.008, cy+.006, .046, .0048], [.000, cy+.016, .046, .0048], [.008, cy+.006, .046, .0048], [.008, cy-.022, .046, .0048]], R)]
     for k in range(1, 10):
-        a, b = .0055+.0164*k, .016+.0218*k; y0 = cy-.004*(9-k)/9; gap = -96+22*math.sin(k*1.9)
-        pts = [[a*cs(q), y0+b*sn(q), .046, .0054] for q in (gap+14+i*332/10 for i in range(11))]
+        a, b = .0055+.0164*k, .016+.0218*k; y0 = cy-.004*(9-k)/9
+        pts = [[a*cs(q), y0+b*sn(q), .046, .0048] for q in (-90+i*360/11 for i in range(12))]
         ridges.append(spl(f"ring{k}", [P(*p) for p in pts], R))
     return sign("Big fingerprint: ten concentric loop ridges over an upright oval plate 47 cm", [plate, grp("ridges", ridges)], depicts="fingerprint")
 

@@ -48,7 +48,7 @@ def torus(n, at, R, t, c, axis="y", **k):
     return g
 def poly(n, pts, z0, z1, c, soft=0, **k):
     """Convex plate or wedge: corner points (x, y) counter-clockwise, from z0 to z1. Turn it with rotate=[...]. soft: how far its corners are rounded."""
-    B = 8*max(max(abs(q) for p in pts for q in p), 1e-3); xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    B = 8*max(max(abs(q) for p in pts for q in p), z1-z0, 1e-3); xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     kids = [bx("stock", min(xs), max(xs), min(ys), max(ys), z0, z1, c)]
     for i, (a, b) in enumerate(zip(pts, pts[1:]+pts[:1])):
         du, dv = b[0]-a[0], b[1]-a[1]; l = math.hypot(du, dv)

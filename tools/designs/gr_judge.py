@@ -68,4 +68,48 @@ def teeth():
     return "Dental model: two tooth arches with gums on plaster bases, hinged behind", [layer("Plaster", "plaster", [base("base_low", .0, .0175), base("base_top", .0655, .083)]), layer("Plastic_gum", "plastic", gums, rough=.45), layer("Bone_teeth", "bone", bone, rough=.25), layer("Steel", "steel", hinge)], {"mount": "surface", "setting": ["hospital"]}
 
 
+HEART = "#cf2430"
+def heart_shapes():
+    """Two leaning eggs that cross at the tip: 46 cm wide, 42 high, 21 deep, thickest in the middle."""
+    return [ball("lobe", [.0640, .2470, 0], [.2450, .3900, .2100], HEART, rotate=[0, 0, -38], mirror="x"), spl("tip", [[0, .200, 0, .075], [0, .095, 0, .050], [0, .022, 0, .021]], HEART, blend=.045)]
+
+
+@piece("heart_red_solid")
+def heart():
+    return "Red heart: one puffy smooth form", [layer("Plastic", "plastic", heart_shapes(), rough=.25, hollow=True)], {"is": "heart"}
+
+
+@piece("broken_heart")
+def broken():
+    # a jagged gap from the notch down, closing above the tip where the halves still touch
+    z = [(.006, .46), (-.030, .345), (.028, .275), (-.024, .205), (.020, .145), (-.006, .085)]
+    gap = [grp(f"gap{i}", [box("cut", [0, 0, 0], [.017-.0018*i, math.dist(a, b)+.012, .5], "#8e1620")], at=[(a[0]+b[0])/2, (a[1]+b[1])/2, 0], rotate=[0, 0, round(-math.degrees(math.atan2(b[0]-a[0], b[1]-a[1])), 2)]) for i, (a, b) in enumerate(zip(z, z[1:]))]
+    return "Broken heart: a puffy heart split by a jagged gap", [layer("Plastic", "plastic", [*heart_shapes(), grp("crack", gap, mode="sub")], rough=.25, hollow=True)], {}
+
+
+@piece("skirt")
+def skirt():
+    # knee length, 52 cm; sixteen knife pleats, each lapping over the next, on a waistband 26 cm across
+    C, C2, N = "#34508f", "#2a4178", 16
+    r0, r1, H = .128, .262, .475; tilt = math.degrees(math.atan2(r1-r0, H)); L_ = math.hypot(r1-r0, H)
+    panel = grp("panel", [grp("yaw", [poly("cloth", [(-.0640, -L_/2), (.0640, -L_/2), (.0315, L_/2), (-.0315, L_/2)], -.0045, .0045, C)], rotate=[0, 13, 0])], rotate=[-tilt, 0, 0])
+    pleats = grp("pleats", [panel], at=[0, H/2, 0], repeat=rad(N, (r0+r1)/2-.004), blend=.0015)
+    band = [ring("band", .468, .515, .141, .124, C2, round=.15), cyl("button", [0, .492, .1415], .0085, .006, "#d8c9a4", axis="z", round=.3)]
+    return "Pleated skirt: sixteen flat knife pleats that lap one over the other, waistband with a button", [layer("Cloth", "wool", [pleats, *band])], {"setting": ["home"]}
+
+
+@piece("fingerprint")
+def fingerprint():
+    # an oval slab 40 x 55 cm with the loop pattern of a finger tip: nested loops that lean, their legs running out to the lower edge
+    B, R = "#d9cdb0", "#8d5a44"; T = .011
+    loops = []
+    for i in range(10):
+        r = .0135+.0215*i; w = .0100
+        loops.append(grp(f"loop{i}", [grp("arc", [cyl("o", [0, 0, 0], r+w/2, T, R, axis="z"), cyl("i", [0, 0, 0], max(r-w/2, .001), 1, R, axis="z", mode="sub"), bx("upper", -1, 1, 0, 1, -1, 1, R, mode="intersect")]),
+                                      grp("leg", [box("l", [0, -.175, 0], [w, .352, T], R)], at=[r, 0, 0], rotate=[0, 0, 4+1.6*i]), grp("leg2", [box("l", [0, -.175, 0], [w, .352, T], R)], at=[-r, 0, 0], rotate=[0, 0, -4-1.6*i])]))
+    print_ = grp("print", [grp("lean", [*loops, grp("core", [box("c", [0, -.09, 0], [.0100, .16, T], R)])], at=[.006, .285, .0615], rotate=[0, 0, -11]), S("cylinder", "edge", [0, .275, .06], [.355, .2, .505], R, axis="z", mode="intersect")])
+    slab = [S("cylinder", "slab", [0, .275, 0], [.400, .115, .550], B, axis="z", round=.12), bx("foot", -.09, .09, 0, .02, -.0575, .0575, B, round=.1)]
+    return "Fingerprint: nested leaning loops raised on an oval slab", [layer("Stone", "sandstone", slab), layer("Plastic", "plastic", [print_])], {}
+
+
 run(__file__)
