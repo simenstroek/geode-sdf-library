@@ -339,10 +339,11 @@ def loofah():
         y = 1-2*(i+.5)/n; r = math.sqrt(1-y*y); a = i*2.39996
         d = np.array([r*math.cos(a), y, r*math.sin(a)])
         u = unit(np.cross(d, [0, 1, 0] if abs(d[1]) < .9 else [1, 0, 0])); v = np.cross(d, u); t = rng.uniform(0, math.pi); u, v = u*math.cos(t)+v*math.sin(t), v*math.cos(t)-u*math.sin(t)
-        ax = unit(u+d*rng.uniform(-.5, .5)); e1 = unit(np.cross(ax, d)); e2 = np.cross(ax, e1)
-        g = torus(f"f{i}", [0, 0, 0], rng.uniform(.015, .019), .0028, (C, C2)[i % 2])
-        ruff.append(grp(f"r{i}", [g], at=P(*(c+d*.051)), rotate=euler(np.column_stack([e2, ax, e1]))))
-    core = ball("core", P(*c), .098, CR)
+        ax = unit(d+u*rng.uniform(-.8, .8)); e1 = unit(np.cross(ax, d)); e2 = np.cross(ax, e1)
+        rr = rng.uniform(.017, .021); col = (C, C2)[i % 2]
+        g = grp(f"f{i}", [cyl("o", [0, 0, 0], rr, .018, col, round=.35), cyl("i", [0, 0, 0], rr-.0036, .04, col, mode="sub", blend=.002)])
+        ruff.append(grp(f"r{i}", [g], at=P(*(c+d*.052)), rotate=euler(np.column_stack([e2, ax, e1]))))
+    core = ball("core", P(*c), .104, CR)
     cord = [bent("cord", [(0, .12, 0), (-.020, .165, 0), (-.022, .212, 0), (0, .232, 0), (.022, .212, 0), (.020, .165, 0), (.004, .12, 0)], .0042, CR, f=.02), ball("tie", [0, .130, 0], [.026, .016, .026], CR)]
     return "Loofah: puffy bath pouf of frilled mesh with a cord loop", [layer("Plastic", "plastic", [core, *ruff, *cord], rough=.7)], {"is": "loofah", "mount": "surface", "setting": ["bath", "home"]}
 
