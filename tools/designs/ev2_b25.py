@@ -148,14 +148,14 @@ def spinning_top():
 
 # ------------------------------------------------------------------ dumbbell
 def dumbbell():
-    BK, CH = "#404349", "#d6d9dc"
+    BK, CH = "#4d5058", "#dde0e3"
     R = .0815; y = R*.866
     def hexa(n, x, t, d, c, **k): return S("polygon", n, [x, 0, 0], [d, t, d], c, points=6, axis="x", **k)
     def head(sx):
         n = "l" if sx < 0 else "r"
         h = .046; e = 1.0*R
         chamfer = lathe("chamfer", [0, 0, 0], [[.8*R, -h], [1.06*R, -h+.024], [1.06*R, h-.024], [.8*R, h]], BK, rotate=[0, 0, 90], mode="intersect")
-        return [grp(n+"_head", [hexa("hex", 0, 2*h, 2*R, BK, round=.02), chamfer, hexa("out_face", h, .004, 1.3*R, "#45484e"), hexa("in_face", -h, .004, 1.3*R, "#45484e")], at=[sx*.122, y, 0])]
+        return [grp(n+"_head", [hexa("hex", 0, 2*h, 2*R, BK, round=.02), chamfer, hexa("out_face", h, .004, 1.3*R, "#5a5e66"), hexa("in_face", -h, .004, 1.3*R, "#5a5e66")], at=[sx*.122, y, 0])]
     bar = [cyl("shaft", [0, y, 0], .0165, .17, CH, axis="x"),
            cyl("grip", [0, y, 0], .0185, .07, "#b9bdc1", axis="x", round=.15),
            ell("swell", [0, y, 0], [.1, .042, .042], "#b9bdc1"),
@@ -204,7 +204,7 @@ def playing_cards():
 
 # ------------------------------------------------------------------ punching bag
 def punching_bag():
-    BK, BK2, ST = "#3a3b40", "#292a2e", "#cfd4d8"
+    BK, BK2, ST = "#494b52", "#303136", "#cfd4d8"
     r, y1 = .175, 1.06
     leather = [lathe("bag", [0, .53, 0], [[0, -.53], [.12, -.525], [.162, -.505], [.174, -.47], [.176, -.2], [.176, .46], [.170, .505], [.150, .525], [0, .53]], BK),
                torus("seam_low", [0, .095, 0], .176, .004, BK2, mode="sub"),
@@ -216,7 +216,7 @@ def punching_bag():
     top = 1.50
     for i, a in enumerate((45, 135, 225, 315)):
         ux, uz = sin(rd(a)), cos(rd(a))
-        straps.append(grp(f"strap{i}", [rbox("web", [0, .985, r+.002], [.05, .17, .012], BK2, .005),
+        straps.append(grp(f"strap{i}", [rbox("web", [0, .975, r+.003], [.066, .2, .014], BK2, .005),
                                          rbox("fold", [0, 1.07, r-.004], [.05, .028, .026], BK2, .01),
                                          cyl("rivet_a", [0, .93, r+.008], .009, .006, ST, axis="z"),
                                          cyl("rivet_b", [0, .97, r+.008], .009, .006, ST, axis="z")], rotate=[0, a, 0]))
@@ -235,26 +235,26 @@ def punching_bag():
 
 # ------------------------------------------------------------------ hockey stick
 def hockey_stick():
-    BK, WH, TAPE = "#3b3d42", "#eef0f2", "#222327"
+    BK, WH, TAPE = "#4c4f57", "#f4f5f6", "#2a2b31"
     ang = 50; ux, uy = cos(rd(ang)), sin(rd(ang))
-    Ro = .16; xc = -.43; hx, hy, L_ = xc + Ro*cos(rd(320)) - .019*.766, Ro + Ro*sin(rd(320)) + .019*.643, 1.40
+    Ro = .16; xc = -.43; hx, hy, L_ = xc + Ro*cos(rd(320)) - .023*.766, Ro + Ro*sin(rd(320)) + .023*.643, 1.40
     at = lambda d, off=0.0, z=0.0: r5([hx + ux*d - uy*off, hy + uy*d + ux*off, z])
     def bar(n, d0, d1, w, t, c, off=0.0, **k):
         return box(n, at((d0+d1)/2, off), [d1-d0, w, t], c, rotate=[0, 0, ang], **k)
-    stick = [bar("shaft", -.006, L_, .038, .028, BK, round=.1)]
-    stripes = grp("graphic", [box(f"stripe{i}", at(d), [w, .075, .0292], WH, rotate=[0, 0, ang - 46]) for i, (d, w) in enumerate([(.76, .006), (.80, .012), (.86, .03), (.915, .01), (.975, .04), (1.035, .012), (1.075, .028), (1.115, .01)])]
-                  + [bar("keep", .03, L_, .0385, .0295, WH, round=.1, mode="intersect")])
+    stick = [bar("shaft", -.006, L_, .046, .032, BK, round=.15)]
+    stripes = grp("graphic", [box(f"stripe{i}", at(d), [w, .085, .0332], WH, rotate=[0, 0, ang - 46]) for i, (d, w) in enumerate([(.76, .006), (.80, .012), (.86, .03), (.915, .01), (.975, .04), (1.035, .012), (1.075, .028), (1.115, .01)])]
+                  + [bar("keep", .03, L_, .0465, .0335, WH, round=.15, mode="intersect")])
     stick.append(stripes)
-    heel = [horn("heel_bend", [xc, Ro, 0], Ro, .068, .038, 270, 320, .026, BK, round=.1)]
-    blade = [rrect("blade", [xc - .12, .034, 0], .25, .068, .022, .016, BK, plane="xy", e=.006),
-             box("toe_rise", [xc - .235, .045, 0], [.07, .064, .022], BK, rotate=[0, 0, -20], round=.3),
-             cyl("toe", [xc - .258, .051, 0], .037, .022, BK, axis="z", round=.2),
-             box("tape", [xc - .14, .04, 0], [.005, .11, .03], "#56595f", mode="seam", blend=.0026, rotate=[0, 0, -14], repeat=lin(9, 1, 1, .021, 0, 0))]
-    grip = [bar("wrap", L_ - .19, L_, .043, .035, TAPE, round=.45), bar("knob", L_ - .012, L_ + .016, .05, .041, TAPE, round=.5),
+    heel = [horn("heel_bend", [xc, Ro, 0], Ro, .08, .046, 270, 320, .03, BK, round=.1)]
+    blade = [rrect("blade", [xc - .12, .04, 0], .25, .08, .024, .016, BK, plane="xy", e=.006),
+             box("toe_rise", [xc - .235, .052, 0], [.07, .076, .024], BK, rotate=[0, 0, -20], round=.3),
+             cyl("toe", [xc - .256, .059, 0], .043, .024, BK, axis="z", round=.2),
+             box("tape", [xc - .14, .045, 0], [.005, .13, .032], "#56595f", mode="seam", blend=.0026, rotate=[0, 0, -14], repeat=lin(9, 1, 1, .021, 0, 0))]
+    grip = [bar("wrap", L_ - .19, L_, .052, .04, TAPE, round=.45), bar("knob", L_ - .012, L_ + .016, .06, .048, TAPE, round=.5),
             box("turns", at(L_ - .1), [.004, .07, .045], "#3a3c40", rotate=[0, 0, ang - 20], mode="seam", blend=.0018, repeat=lin(7, 1, 1, .022, 0, 0))]
-    pz = .0485
-    puck = [cyl("puck", [xc - .08, .013, pz + .003], .042, .026, "#3a3c41", round=.18),
-            torus("edge_top", [xc - .08, .019, pz + .003], .042, .0016, "#111214", mode="sub"), torus("edge_low", [xc - .08, .007, pz + .003], .042, .0016, "#111214", mode="sub")]
+    pz = .05
+    puck = [cyl("puck", [xc - .08, .016, pz + .006], .046, .032, "#484b52", round=.18),
+            torus("edge_top", [xc - .08, .024, pz + .006], .046, .0016, "#111214", mode="sub"), torus("edge_low", [xc - .08, .008, pz + .006], .046, .0016, "#111214", mode="sub")]
     layers = [L("Wood", stick + heel + blade, .4), L("Cloth", grip, .85), L("Rubber_puck", puck, .7)]
     tg = tags("hockey_stick", ["ice hockey stick", "puck", "hockey puck", "stick"], {"Wood": painted("plywood"), "Cloth": "cloth", "Rubber_puck": "rubber"}, mount="ground",
               parts={"puck": loose("Rubber_puck")})
@@ -268,7 +268,6 @@ def ice_skate():
             ell("instep", [0, .108, -.012], [.097, .092, .17], BK, blend=.022),
             ell("toe", [0, .1, .08], [.094, .076, .16], BK, blend=.02),
             box("ankle", [0, .19, -.074], [.09, .17, .108], BK, bevel=.9, round=.25, blend=.022, rotate=[5, 0, 0]),
-            box("vamp", [0, .161, .012], [.076, .07, .15], BK, bevel=.6, round=.2, blend=.02, rotate=[45, 0, 0]),
             slab("sole_cut", -.1, .1, .076, .4, -.17, .17, BK, mode="intersect"),
             box("throat", [0, .275, -.012], [.056, .12, .07], TAN, round=.4, rotate=[20, 0, 0], mode="sub"),
             ell("opening", [0, .292, -.07], [.064, .12, .08], TAN, mode="sub"),
@@ -276,14 +275,24 @@ def ice_skate():
             box("toe_seam", [0, .1, .088], [.2, .2, .0001], "#18181b", mode="seam", blend=.0022, rotate=[-22, 0, 0]),
             ell("ankle_seam", [0, .12, -.13], [.14, .17, .11], "#111114", mode="seam", blend=.0022)]
     sole = [rbox("sole", [0, .079, -.082], [.078, .012, .11], "#161618", .004), rbox("sole_front", [0, .079, .048], [.078, .012, .14], "#161618", .004)]
-    A, B = (.262, -.022), (.133, .105)   # (y, z) of the lacing slope
-    dy, dz = B[0]-A[0], B[1]-A[1]; ln = math.hypot(dy, dz); ny, nz = dz/ln, -dy/ln
-    tilt = math.degrees(math.atan2(-dy, dz))
-    on = lambda t, off: (A[0]+dy*t+ny*off, A[1]+dz*t+nz*off)
-    def strip(n, x, t0, t1, off, w, h, c, **k):
-        y, z = on((t0+t1)/2, off)
-        return rbox(n, [x, y, z], [w, h, ln*(t1-t0)], c, .004, rotate=[tilt, 0, 0], **k)
-    boot += [strip("facing", .027, -.02, 1.02, -.006, .022, .02, BK2, mirror="x"), strip("lace_bed", 0, .0, 1.0, -.012, .045, .02, BK)]
+    P = [(.262, -.022), (.172, .032), (.132, .108)]   # (y, z) of the lacing line: steep at the ankle, flatter to the toe
+    seg = [math.hypot(b[0]-a[0], b[1]-a[1]) for a, b in zip(P, P[1:])]
+    def frame_at(t):
+        d = t * sum(seg); i = 0
+        while i < len(seg)-1 and d > seg[i]: d -= seg[i]; i += 1
+        a, b = P[i], P[i+1]; uy, uz = (b[0]-a[0])/seg[i], (b[1]-a[1])/seg[i]
+        return a[0]+uy*d, a[1]+uz*d, uz, -uy
+    def on(t, off):
+        y, z, ny, nz = frame_at(t)
+        return y+ny*off, z+nz*off
+    for j, (a, b) in enumerate(zip(P, P[1:])):
+        dy, dz = b[0]-a[0], b[1]-a[1]; ln = math.hypot(dy, dz); ny, nz = dz/ln, -dy/ln
+        tilt = math.degrees(math.atan2(-dy, dz)); my_, mz = (a[0]+b[0])/2, (a[1]+b[1])/2
+        def strip(n, x, off, w, h, c, **k):
+            return rbox(n, [x, my_+ny*off, mz+nz*off], [w, h, ln+.012], c, .004, rotate=[tilt, 0, 0], **k)
+        boot += [strip(f"facing{j}", .027, -.006, .022, .02, BK2, mirror="x"), strip(f"lace_bed{j}", 0, -.012, .045, .022, BK),
+                 box(f"fill{j}", [0, my_-ny*.035, mz-nz*.035], [.07, .055, ln+.02], BK, rotate=[tilt, 0, 0], bevel=.5, round=.3, blend=.014)]
+    boot += [slab("sole_trim", -.1, .1, .076, .4, -.17, .17, BK, mode="intersect")]
     boot += [box("pull_tab", [0, .278, -.122], [.03, .075, .012], TAN, round=.8, bevel=.6, rotate=[-7, 0, 0]),
              box("tongue_front", [0, .262, -.008], [.054, .09, .014], BK2, round=.6, bevel=.5, rotate=[14, 0, 0])]
     tongue = [box("felt", [0, .264, -.02], [.068, .105, .018], WH, round=.8, bevel=.7, rotate=[14, 0, 0])]
@@ -294,7 +303,7 @@ def ice_skate():
         laces += [rod(f"cross{i}a", (-.028, y0, z0), (.028, y1, z1), .0038, WH), rod(f"cross{i}b", (.028, y0, z0), (-.028, y1, z1), .0038, WH),
                   ball(f"eye{i}", [.029, y0-.001, z0-.001], .011, "#b7bcc1", mirror="x")]
     yb, zb = on(0.0, .012)
-    laces += [torus("bow", [.014, yb+.002, zb+.002], .012, .0034, WH, axis="z", mirror="x"),
+    laces += [rod("loop_a", (.002, yb, zb+.004), (.033, yb+.012, zb+.003), .0036, WH, mirror="x"), rod("loop_b", (.033, yb+.012, zb+.003), (.028, yb-.004, zb+.008), .0036, WH, mirror="x"), rod("loop_c", (.028, yb-.004, zb+.008), (.002, yb, zb+.004), .0036, WH, mirror="x"),
               rod("tail", (.004, yb, zb), (.036, yb-.045, zb+.028), .0036, WH, mirror="x"), ball("knot", [0, yb, zb+.002], .012, WH)]
     holder = [rbox("plate_back", [0, .067, -.085], [.052, .016, .1], WH, .006), rbox("plate_front", [0, .067, .055], [.052, .016, .13], WH, .006)]
     body = grp("frame", [box("web", [0, .045, 0], [.03, .056, .274], WH, round=.1),
@@ -445,19 +454,23 @@ def snorkel():
     NV, SIL, SIL2, LENS = "#26365a", "#dde4e8", "#c4ced4", "#8fa6b4"
     my = .192
     def lens(n, sx, grow, depth, c, z=0.0, **k):
-        return box(n, [sx*.043, my, z], [.076 + 2*grow, depth, .066 + 2*grow], c, rotate=[90, 0, 0], bevel=.62, round=.0, **k)
+        mode = k.pop("mode", "add")
+        nx, ny = -sx*.6, -.8
+        px, py = sx*.024 + nx*grow, my-.022 + ny*grow
+        return grp(n, [box("glass", [sx*.043, my, z], [.078 + 2*grow, depth, .07 + 2*grow], c, rotate=[90, 0, 0], bevel=.75),
+                       box("nose_cut", [px + nx*.04, py + ny*.04, z], [.08, .08, depth+.01], c, rotate=[0, 0, math.degrees(math.atan2(ny, nx))], mode="sub")], mode=mode)
     frame = [lens("o", -1, .008, .03, NV), lens("o2", 1, .008, .03, NV),
-             box("bridge", [0, my+.016, 0], [.03, .022, .03], NV),
-             lens("i", -1, -.001, .1, NV, mode="sub"), lens("i2", 1, -.001, .1, NV, mode="sub"),
-             ell("nose_notch", [0, my-.047, 0], [.036, .058, .1], NV, mode="sub")]
+             box("bridge", [0, my+.014, 0], [.03, .022, .03], NV),
+             lens("i", -1, -.001, .1, NV, mode="sub"), lens("i2", 1, -.001, .1, NV, mode="sub")]
     buckles = [rbox("buckle", [.092, my+.002, -.012], [.016, .044, .026], NV, .005, mirror="x"),
                rbox("bar", [.102, my+.002, -.012], [.008, .03, .016], "#3c4f78", .002, mirror="x"),
                rbox("clip", [.114, my+.002, -.012], [.026, .03, .022], NV, .005)]
     glass = [lens("glass_l", -1, .001, .005, LENS, .002), lens("glass_r", 1, .001, .005, LENS, .002)]
-    skirt = [lens("s", -1, .011, .04, SIL, -.03), lens("s2", 1, .011, .04, SIL, -.03), box("mid", [0, my+.008, -.03], [.05, .066, .04], SIL, round=.3),
+    skirt = [lens("s", -1, .012, .04, SIL, -.028), lens("s2", 1, .012, .04, SIL, -.028), box("mid", [0, my+.004, -.028], [.06, .074, .04], SIL, round=.3),
+             ell("brow", [0, my+.026, -.033], [.17, .066, .042], SIL), ell("cheek", [0, my-.028, -.033], [.11, .07, .042], SIL),
              lens("h", -1, -.004, .1, SIL2, -.03, mode="sub"), lens("h2", 1, -.004, .1, SIL2, -.03, mode="sub"),
-             grp("nose", [ell("bulb", [0, my-.038, -.004], [.05, .046, .046], SIL),
-                          box("ridge", [0, my-.012, -.004], [.022, .06, .026], SIL, round=.8, rotate=[-18, 0, 0], blend=.012)]),
+             grp("nose", [ell("bulb", [0, my-.043, -.004], [.046, .04, .046], SIL),
+                          box("ridge", [0, my-.018, -.004], [.02, .062, .026], SIL, round=.8, rotate=[-18, 0, 0], blend=.014)]),
              grp("strap", [cyl("o", [0, my, -.045], .098, .03, SIL2), cyl("i", [0, my, -.045], .09, .05, SIL2, mode="sub"),
                            slab("back_half", -.2, .2, 0, .4, -.3, -.04, SIL2, mode="intersect")])]
     tx, tz, r = .132, -.012, .0125
@@ -486,7 +499,7 @@ def snorkel():
 
 # ------------------------------------------------------------------ stuffed bunny
 def stuffed_bunny():
-    TAN, CREAM, PINK, EYE, ST = "#cfae8a", "#ecdcc2", "#d79386", "#1b1512", "#7a5a44"
+    TAN, CREAM, PINK, EYE, ST = "#d9bb98", "#f2e4cc", "#d79386", "#1b1512", "#7a5a44"
     body = [ell("belly", [0, .088, -.008], [.142, .15, .122], TAN),
             ell("chest", [0, .138, -.002], [.11, .11, .095], TAN, blend=.03),
             box("belly_seam", [0, .08, .06], [.0001, .14, .08], "#a98766", mode="seam", blend=.0022)]
@@ -497,17 +510,17 @@ def stuffed_bunny():
             ell("cheek", [.028, .228, .028], [.076, .064, .07], TAN, blend=.02, mirror="x"),
             ell("muzzle", [0, .226, .052], [.05, .036, .032], TAN, blend=.012)]
     def ear_shape(n, c, dz, k):
-        return [ell("top", [.06, .308, -.004+dz], [.072*k, .046*k, .03], c, rotate=[0, 0, -28]),
-                ell("flap", [.104, .252, -.004+dz], [.062*k, .14*k, .03], c, blend=.022, rotate=[0, 0, 22]),
+        return [ell("top", [.062, .29, -.004+dz], [.074*k, .042*k, .03], c, rotate=[0, 0, -38]),
+                ell("flap", [.101, .245, -.004+dz], [.062*k, .132*k, .03], c, blend=.022, rotate=[0, 0, 22]),
                 ell("tip", [.123, .208, -.004+dz], [.052*k, .07*k, .028], c, blend=.018, rotate=[0, 0, 12])]
     ears = grp("ear", ear_shape("outer", TAN, 0, 1.0), mirror="x")
     nose = [ell("nose", [0, .236, .0695], [.019, .013, .012], PINK),
             rod("mouth_v", (0, .231, .072), (0, .218, .068), .0017, ST),
             rod("mouth_s", (0, .2185, .068), (.012, .212, .064), .0017, ST, mirror="x")]
     main = [grp("Body", body), grp("Legs", leg, mirror="x"), grp("Arms", arm, mirror="x"), grp("Head", head), ears] + nose
-    cream = [grp("inner_ear", [ell("flap_in", [.108, .244, .0075], [.036, .104, .014], CREAM, rotate=[0, 0, 22]),
+    cream = [grp("inner_ear", [ell("flap_in", [.105, .238, .0075], [.036, .098, .014], CREAM, rotate=[0, 0, 22]),
                                ell("tip_in", [.123, .214, .0072], [.03, .05, .012], CREAM, blend=.012, rotate=[0, 0, 12])], mirror="x"),
-             ell("pad", [.096, .05, .132], [.052, .064, .011], CREAM, mirror="x"),
+             ell("pad", [.096, .05, .135], [.052, .064, .011], CREAM, mirror="x"),
              ell("tail", [0, .055, -.07], [.052, .05, .042], CREAM)]
     eyes = [ell("eye", [.032, .262, .0585], [.0155, .017, .012], EYE, mirror="x"),
             ball("glint", [.0345, .266, .0642], .0042, "#f4f4f0", mirror="x")]
@@ -535,14 +548,14 @@ def pinata():
             m = max(6, round(drops*q))
             for j in range(m):
                 t = 2*math.pi*(j + .5*(i % 2))/m
-                out.append(ell(f"{n}{i}_t{j}", [cx + (a*q+g-.003)*sin(t), yy-.004, cz + (c*q+g-.003)*cos(t)], [d, d*1.35, d], col))
+                out.append(ell(f"{n}{i}_t{j}", [cx + (a*q+g-.003)*sin(t), yy-.004, cz + (c*q+g-.003)*cos(t)], [d*.8, d*1.75, d*.8], col))
         return out
     paper = []
     # body
-    paper += bands("body", (0, .228, -.035), (.15, .15, .27), [.152, .177, .201, .225, .249, .273, .304], [YE, BL, PI, PU, BL, PI], drops=26, d=.022)
+    paper += bands("body", (0, .228, -.035), (.15, .15, .27), [.152, .177, .201, .225, .249, .273, .304], [YE, YE, PI, PI, BL, PI], drops=26, d=.022)
     # neck and head
-    paper += bands("neck", (0, .305, .072), (.098, .16, .092), [.23, .262, .294, .326, .358, .39], [PI, BL, YE, PI, YE], drops=12, d=.019)
-    paper += bands("head", (0, .392, .11), (.108, .108, .122), [.337, .364, .391, .418, .447], [YE, YE, PI, BL], drops=11, d=.015)
+    paper += bands("neck", (0, .305, .072), (.098, .16, .092), [.23, .262, .294, .326, .358, .39], [PI, BL, PU, PI, YE], drops=12, d=.019)
+    paper += bands("head", (0, .392, .11), (.108, .108, .122), [.337, .364, .391, .418, .447], [YE, YE, YE, BL], drops=11, d=.015)
     # legs
     for i, (x, z) in enumerate([(.044, .05), (-.044, .05), (.044, -.12), (-.044, -.12)]):
         for j, col in enumerate([PU, BL, YE, PI]):
@@ -585,7 +598,7 @@ def pinata():
 
 # ------------------------------------------------------------------ swim fins
 def swim_fins():
-    BK, BK2, BLUE, NV = "#3a3c42", "#4a4d55", "#2f8be0", "#1f2733"
+    BK, BK2, BLUE, NV = "#4b4e56", "#62666f", "#2f8be0", "#1f2733"
     z0, z1, w0, w1 = -.05, .29, .052, .108
     def side_cut(n, a, b, c, B=.3):
         """Cuts away what lies outside the line a -> b (x, z) on the +x side, both sides."""
@@ -599,9 +612,9 @@ def swim_fins():
                    box("corner", [w1, .011, z1], [.035, .05, .035], BLUE, rotate=[0, 45, 0], mirror="x", mode="sub"))]
     trim = []
     trim += [rod("rail", (w0-.002, .012, z0), (w1-.008, .012, z1-.022), .0095, BK, round=.8, mirror="x"),
-             rod("channel", (.018, .018, z0+.02), (.05, .018, z1-.05), .0085, BK, round=1, mirror="x"),
-             rod("arch", (.0, .018, z0+.1), (.02, .018, z0+.02), .0085, BK, round=1, mirror="x"),
-             plate("throat", .045, .014, z0-.01, z0+.09, .019, .006, BK)]
+             rod("slit", (.028, .0175, z0+.11), (.062, .0175, z1-.045), .0048, BK, round=1, mirror="x"),
+             grp("centre", [plate("panel", .006, .05, z0+.14, z1-.035, .0176, .004, BK), cyl("head", [0, .0176, z0+.14], .007, .004, BK)]),
+             plate("throat", .045, .02, z0-.01, z0+.075, .019, .006, BK)]
     shell = [ell("hull", [0, .026, -.145], [.108, .098, .24], BK),
              ell("neck", [0, .016, -.055], [.11, .05, .11], BK, blend=.02),
              slab("floor", -.1, .1, .0, .2, -.262, .02, BK, mode="intersect"),
@@ -619,7 +632,7 @@ def swim_fins():
 
 # ------------------------------------------------------------------ treadmill
 def treadmill():
-    FR, DK, DK2, BLT, BK, SV = "#777c83", "#3b3e44", "#50545b", "#232427", "#26272b", "#c9ced3"
+    FR, DK, DK2, BLT, BK, SV = "#9aa0a8", "#474a51", "#5f646c", "#232427", "#26272b", "#c9ced3"
     z0, z1 = -.50, .82
     deck = [rbox("rail", [.34, .12, (z0+z1)/2], [.1, .11, z1-z0], DK, .018, mirror="x"),
             rbox("trim", [.345, .178, (z0+z1)/2+.02], [.066, .012, z1-z0-.08], FR, .004, mirror="x"),

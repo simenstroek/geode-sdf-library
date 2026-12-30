@@ -94,14 +94,15 @@ def taco():
             out.append(box(f"wall{s}", [0, 6.55, s*(3.05 - t/2 + .6)], [22, 7.1, t + grow*2], c, rotate=[s*10, 0, 0]))
         return out
     def half_disc(c, r): return cyl("outline", [0, .1, 0], r, 14, c, axis="z", mode="intersect")
-    shell = [grp("u", walls(SH, .55)), half_disc(SH2, 9.3)]
+    shell = [grp("u", walls(SH, .55)), half_disc(SH2, 9.3),
+             grp("trim", [box("front", [0, 9, 6.2], [23, 16, 11], SH2), cyl("keep", [0, -.3, 6], 8.7, 14, SH2, axis="z", mode="sub")], mode="sub")]
     specks = []
     for s in (1, -1):
         for i, (x, y, d) in enumerate([(-6, 3.6, .55), (-3.6, 6.4, .4), (-1.2, 3.1, .35), (.8, 7.2, .5), (2.6, 4.4, .6), (4.7, 5.9, .4), (6.5, 2.7, .45), (-4.8, 2.0, .3), (1.6, 1.9, .3)]):
             x, y = x*s, y + .2*((i*s) % 3)
             z = s*(3.05 + max(y - 3.1, 0)*.176) if y > 3.1 else s*math.sqrt(max(3.05**2 - (3.1 - y)**2, .5))
             specks.append(ball(f"speck{s}{i}", [x, y, z], [d*1.4, d, d], SPOT))
-    shell_l = [grp("shell", shell), clip("specks", specks, [grp("u", walls(SPOT, .65, .06)), half_disc(SPOT, 9.25)])]
+    shell_l = [grp("shell", shell), clip("specks", specks, [grp("u", walls(SPOT, .65, .06)), half_disc(SPOT, 9.25), grp("trim", [box("front", [0, 9, 6.2], [23, 16, 11], SPOT), cyl("keep", [0, -.3, 6], 8.65, 14, SPOT, axis="z", mode="sub")], mode="sub")])]
     meat = [box("bed", [0, 3.4, 0], [13, 3.4, 3.6], "#6e3a1c", round=.8)]
     for i in range(30):
         x = rnd.uniform(1.0, 7.6) if i < 20 else rnd.uniform(-7, 1)
@@ -195,10 +196,10 @@ def apricot():
     tilt = lambda kids: turned("tip", kids, [-30, 0, 8])
     fruit = w + [place([tilt(half)])]
     stone = [place([tilt(pit)])]
-    leaf = [turned("leaf", [turned("flat", [almond("blade", [0, 0, 0], 1.15, 2.0, .24, "#5e9a2c")], [90, 0, 0]),
-                            tube("rib", [0, .12, -2.0], [0, .12, 1.5], .08, "#a8c860"),
-                            *[tube(f"v{s}{i}", [0, .11, z], [s*.75, .11, z + .65], .06, "#8cb848") for s in (-1, 1) for i, z in enumerate((-1.1, -.2, .7))]],
-                   [-18, 62, 32], at=[-.25, 5.68, .42]),
+    leaf = [turned("leaf", [almond("blade", [0, 0, 0], 1.15, 1.9, .24, "#62a22e"),
+                            tube("rib", [0, -1.9, .12], [0, 1.4, .12], .09, "#a8c860"),
+                            *[tube(f"v{s}{i}", [0, z, .11], [s*.75, z + .65, .11], .06, "#8cb848") for s in (-1, 1) for i, z in enumerate((-1.1, -.2, .6))]],
+                   [-30, 0, -68], at=[-.15, 5.65, -.4]),
             spl("stalk", [(-2.25, 4.3, -.4, .2), (-2.15, 4.9, -.4, .18), (-1.75, 5.15, -.4, .15)], "#6e4a22")]
     emit("apricot", "A whole velvety apricot with its crease and a leaf, beside a cut half showing the deep orange flesh and the brown pit.",
          "apricot", ["apricots", "fresh apricot"], {"Fruit": "fruit", "Fruit_pit": "fruit", "Leaf": "leaf"},
@@ -210,12 +211,13 @@ def artichoke():
     G = ["#a2c466", "#92b456", "#b0d076"]
     TIP, STEM = "#e2e494", "#aac45e"
     def scale(n, yaw, y, R, w, h, tilt, c):
-        a, b = w/2, h/2
-        sh = [almond("outline", [0, 0, 0], a, b, 3, c),
+        a, b = w*.52, h*.8
+        low = -h*.22
+        sh = [almond("outline", [0, low, 0], a, b, 3, c),
               ball("cup", [0, .1, -.35], [w*1.2, h*1.55, 1.7], c, mode="intersect"),
               ball("hollow", [0, .1, -1.55], [w*1.0, h*1.15, 2.3], c, mode="sub"),
-              grp("pale", [almond("o", [0, 0, 0], a, b, 3, "#c6dc86"), ball("cup2", [0, .1, -.35], [w*1.22, h*1.57, 1.74], "#c6dc86", mode="intersect"), ball("hollow2", [0, .1, -1.55], [w*1.0, h*1.15, 2.26], "#c6dc86", mode="sub"), ball("top", [0, b*1.05, 0], [w*1.3, h*.55, 4], "#c6dc86", mode="intersect")]),
-              tube("rib", [0, -b*.6, .42], [0, b*.68, .3], .13, "#a9c06e", round=.5)]
+              grp("pale", [almond("o", [0, low, 0], a, b, 3, "#c6dc86"), ball("cup2", [0, .1, -.35], [w*1.22, h*1.57, 1.74], "#c6dc86", mode="intersect"), ball("hollow2", [0, .1, -1.55], [w*1.0, h*1.15, 2.26], "#c6dc86", mode="sub"), ball("top", [0, low + b, 0], [w*1.3, h*.6, 4], "#c6dc86", mode="intersect")]),
+              tube("rib", [0, -h*.3, .42], [0, h*.4, .3], .13, "#a9c06e", round=.5)]
         return yawed(n, [0, 0, 0], yaw, [turned("s", sh, [tilt + 9, 0, 0], at=[0, y, R + .12])])
     rows = [(5.3, 2.55, 2.9, 2.9, 34, 7, 0), (6.4, 3.25, 3.4, 3.7, 17, 8, 22), (7.9, 3.4, 3.5, 4.1, 3, 8, 0),
             (9.35, 3.05, 3.2, 4.0, -12, 8, 22), (10.55, 2.35, 2.8, 3.6, -22, 7, 0), (11.45, 1.45, 2.0, 2.9, -22, 6, 30), (12.0, .65, 1.3, 2.2, -12, 4, 0)]
@@ -228,6 +230,155 @@ def artichoke():
             *[scale(f"bract{i}", a, y, R, 2.0, 2.4, 40, G[0]) for i, (a, y, R) in enumerate([(20, 3.7, 1.55), (150, 3.3, 1.45), (265, 3.9, 1.65)])]]
     emit("artichoke", "Globe artichoke standing on its cut stalk: rows of thick pointed scales with pale tips closing into a crown.",
          "artichoke", ["globe artichoke", "artichokes"], {"Vegetable": "vegetable"}, [cm("Vegetable", [grp("head", body), grp("stem", stem)], .65)])
+
+
+# ------------------------------------------------------------------ beet
+def beet():
+    B, B2, B3, ST, LG, LG2, VN = "#8e1f4e", "#a12c5a", "#a87a50", "#c22c60", "#5f9a32", "#72ac3a", "#b83466"
+    bulb = [grp("body", [ball("bulb", [0, 4.8, 0], [9.6, 9.4, 9.2], B), ball("shoulder", [1.8, 5.6, 0], [6.6, 6.8, 6.8], B, blend=1.2),
+                         ball("nose", [-3.6, 3.6, .3], [4.6, 4.4, 4.4], B, blend=1.4)]),
+            clip("crown", [ball("c", [5.2, 7.6, 0], [4.6, 5.0, 8], B3)], [ball("bulb", [0, 4.8, 0], [9.7, 9.5, 9.3], B3), ball("shoulder", [1.8, 5.6, 0], [6.7, 6.9, 6.9], B3, blend=1.2)]),
+            clip("blush", [ball("s1", [-2, 7, 3.6], [5, 4, 4], B2), ball("s2", [-1, 7.4, -3.4], [4, 3.6, 4], B2)], [ball("bulb", [0, 4.8, 0], [9.68, 9.48, 9.28], B2)]),
+            spl("root", [(-4.6, 3.2, .3, 1.15), (-7.6, 1.2, 1.0, .5), (-10.8, .55, 2.6, .3), (-13.6, .5, 1.6, .2)], B)]
+    stalks, leaves = [], []
+    def blade(n, base, rz, rx, length, w, c, seed):
+        rnd = random.Random(seed)
+        body = [ball("main", [0, length*.55, 0], [w, length*.95, .55], c)]
+        for i in range(10):
+            t = .18 + .8*(i//2)/4; sx = 1 if i % 2 else -1
+            x = sx*w*.5*math.sin(math.pi*min(.93, t*.9 + .05))*.82
+            body.append(ball(f"lobe{i}", [x, length*t, rnd.uniform(-.2, .2)], [w*.34, length*.26, .5], c, blend=.25))
+        rib = [tube("mid", [0, -.4, 0], [0, length*.85, 0], .27, VN, round=.5)]
+        for s_ in (-1, 1):
+            for i, t in enumerate((.3, .5, .68)):
+                rib.append(tube(f"v{s_}{i}", [0, length*t, 0], [s_*w*.33, length*(t + .15), 0], .13, VN, round=.5))
+        leaves.append(turned(n, [grp("blade", body), grp("veins", rib, at=[0, 0, .24]), grp("veins_back", rib, at=[0, 0, -.24])], [rx, 0, rz], at=base))
+    spec = [  # leaf base, rz, rx, length, width
+        ((6.6, 12.4, -1.0), 18, -8, 10.5, 7.6), ((9.0, 11.6, -2.2), -12, -18, 11.5, 8.0), ((11.0, 9.6, -.4), -40, -10, 11.8, 8.2),
+        ((11.2, 6.0, 1.4), -82, -34, 11.0, 6.8), ((7.4, 10.6, 1.2), -8, 6, 6.8, 5.0)]
+    for i, (base, rz, rx, ln, w) in enumerate(spec):
+        blade(f"leaf{i}", list(base), rz, rx, ln, w, LG2 if i % 2 else LG, i)
+        x, y, z = base
+        a = math.radians(rz)
+        stalks.append(spl(f"stalk{i}", [(3.6, 7.6, (i - 2)*.4, .65), (3.9 + (x - 3.6)*.5, 7.6 + (y - 7.6)*.72, z*.5 + (i - 2)*.2, .45), (x - .6*math.sin(a), y + .6*math.cos(a), z, .34)], ST))
+    place = lambda kids: [yawed("beet", [0, 0, 0], 34, kids)]
+    emit("beet", "Round purple-red beetroot with a curling taproot, crimson stalks and wavy green leaves veined in red.",
+         "beet", ["beetroot", "red beet"], {"Vegetable": "vegetable", "Leaf": "leaf"},
+         [cm("Vegetable", place(bulb + stalks), .55), cm("Leaf", place(leaves), .7)])
+
+
+# ------------------------------------------------------------------ brussels sprouts
+def brussels_sprouts():
+    rnd = random.Random(5)
+    CORE, L1, L2, L3, STEM, VEIN = "#b4dc56", "#84b834", "#98c840", "#6ea22c", "#f0edb4", "#d2ea8c"
+    out = []
+    def sprout(i, at, d, rot):
+        r = d/2
+        def shell(c, g): return S("sphere", "cap", [0, 0, 0], [d*(.94 + g), d*(1.1 + g), d*(.94 + g)], c)
+        kids = [shell(CORE, 0)]
+        a0 = rnd.uniform(0, 360)
+        for j, (a, c, g, lift) in enumerate([(0, L1, .06, .2), (130, L2, .1, .05), (250, L3, .08, .15), (65, L2, .025, .65)]):
+            aa = math.radians(a0 + a); dx, dz = math.cos(aa), math.sin(aa)
+            at_ = [dx*r*.95, r*(lift - .25), dz*r*.95]
+            edge = lambda c_: ball("edge", r2(at_), [d*1.12, d*1.34, d*1.12], c_, mode="intersect")
+            kids.append(grp(f"leaf{j}", [shell(c, g), edge(c)]))
+            if j < 3:   # pale rib and side veins up the middle of each outer leaf
+                yaw = math.degrees(math.atan2(dx, dz))
+                veins = [turned("v", [box("mid", [0, -r*.35, r], [.17, d*.95, d], VEIN),
+                                      box("s1", [r*.25, -r*.2, r], [.11, d*.5, d], VEIN, rotate=[0, 0, -38]),
+                                      box("s2", [-r*.25, -r*.05, r], [.11, d*.5, d], VEIN, rotate=[0, 0, 38])], [0, yaw, 0])]
+                kids.append(grp(f"vein{j}", [grp("on", [shell(VEIN, g + .025), edge(VEIN)]), grp("lines", veins, mode="intersect")]))
+        kids.append(cyl("stalk", [0, -r*1.06, 0], r*.42, r*.3, STEM, round=.3))
+        out.append(grp(f"sprout{i}", kids, at=at, rotate=rot))
+    # front three lie with the cut stalk outward, the back ones lean on them
+    sprout(0, [-3.9, 2.0, 1.0], 4.0, [68, -55, 0])
+    sprout(1, [.5, 2.05, 2.5], 4.1, [72, 30, 0])
+    sprout(2, [4.3, 2.0, .3], 3.9, [70, 68, 0])
+    sprout(3, [-2.5, 2.1, -2.6], 3.9, [12, 40, 18])
+    sprout(4, [1.9, 2.1, -2.3], 3.9, [-18, 200, -14])
+    sprout(5, [-.5, 5.0, .1], 4.0, [62, -40, 0])
+    emit("brussels_sprouts", "A small pile of firm brussels sprouts, tight overlapping leaves with pale veins and cream cut stalks.",
+         "brussels_sprouts", ["brussel sprouts", "brussels sprout", "brussel sprout"], {"Vegetable": "vegetable"},
+         [cm("Vegetable", out, .6)])
+
+
+# ------------------------------------------------------------------ cabbage
+def cabbage():
+    HEAD, W1, W2, VEIN, D1, D2, DV = "#b2d870", "#c4e484", "#9ecb5c", "#e2f2b4", "#4e8a48", "#62a052", "#a6d088"
+    C = [0, 9.6, 0]
+    def ballc(c, g, n="b"): return ball(n, C, [16.4 + g, 16.0 + g, 16.4 + g], c)
+    def cap(n, c, g, a, lift, mc=None):
+        aa = math.radians(a); at_ = [math.sin(aa)*7.6, 9.6 + lift, math.cos(aa)*7.6]
+        return grp(n, [ballc(c, g), ball("edge", r2(at_), [17.5, 18.5, 17.5], mc or c, mode="intersect")])
+    def fan(a, y0, c):
+        """Vein boxes spreading upward from low on the side that faces azimuth a."""
+        return turned("fan", [box("mid", [0, 2, 8], [.3, 15, 9], c),
+                              *[box(f"s{s_}{i}", [s_*(1.9 + .25*i), y0 - 9.6 + 1.6*i + 1.0, 8], [.2, 4.8, 9], c, rotate=[0, 0, -s_*48]) for s_ in (-1, 1) for i in range(4)]], [0, a, 0], at=C)
+    head = [ballc(HEAD, 0, "core"), cap("wrap1", W1, .5, 25, 1.0), cap("wrap2", W2, .85, -105, -1.4), cap("wrap3", W2, .7, 150, -.6)]
+    for i, (a, g, lift) in enumerate([(25, .5, 1.0), (-105, .85, -1.4), (150, .7, -.6)]):
+        aa = math.radians(a); at_ = [math.sin(aa)*7.6, 9.6 + lift, math.cos(aa)*7.6]
+        head.append(grp(f"veins{i}", [grp("on", [ballc(VEIN, g + .18), ball("edge", r2(at_), [17.5, 18.5, 17.5], VEIN, mode="intersect")]),
+                                      grp("lines", [fan(a + 8, 3.5, VEIN)], mode="intersect")]))
+    outer = []
+    for i, (a, top, wide, col) in enumerate([(8, 8.5, 15, D2), (-68, 11.5, 15, D1), (74, 11.0, 15, D1), (-138, 16.0, 15, D2), (142, 15.0, 15, D1), (182, 17.6, 14, D1)]):
+        aa = math.radians(a); ux, uz = math.sin(aa), math.cos(aa)
+        cx, cz = ux*1.0, uz*1.0; R = 9.7 + (i % 3)*.2
+        def shell(c, g=0):
+            return [ball("o", [cx, 10.1, cz], [2*R + g, 20.0 + g, 2*R + g], c), ball("i", [cx - ux*.25, 10.4, cz - uz*.25], [2*R - 1.3 - g, 18.6 - g, 2*R - 1.3 - g], c, mode="sub")]
+        side = lambda s_, y, d: ball("m", r2([ux*9 - uz*s_, y, uz*9 + ux*s_]), [d, d*1.05, d], col)
+        h = (top - 0)/2
+        mask = [ball("m0", r2([ux*9, h - .6, uz*9]), [wide, top + 1.6, wide], col), side(3.4, top - 4.4, 7.0), side(-3.4, top - 4.6, 7.4), side(0, top - 2.6, 5.6)]
+        leaf = [grp("shell", shell(col)), grp("mask", mask, mode="intersect")]
+        veins = grp("veins", [grp("on", shell(DV, .16)), grp("mask", [{**m, "color": DV} for m in mask], mode="intersect"),
+                              grp("lines", [fan(a, 2.5, DV) | {"at": [cx, 9.6, cz], "size": 1.2}], mode="intersect")])
+        outer.append(grp(f"outer{i}", [grp("leaf", leaf), veins]))
+    emit("cabbage", "Tight pale green cabbage head with overlapping veined leaves, sitting in a ruff of dark outer leaves.",
+         "cabbage", ["green cabbage", "cabbage head"], {"Vegetable": "vegetable"},
+         [cm("Vegetable", [grp("head", head), grp("outer", outer)], .6)])
+
+
+# ------------------------------------------------------------------ candy cane
+def candy_cane():
+    W, RED = "#fbf6ee", "#dc1f2c"
+    R, H = .82, 2.7
+    def tube_(c, g=0):
+        arc = [(3.6, 0, 0)] + [(3.6 + H*math.sin(math.radians(a)), 0, -H + H*math.cos(math.radians(a))) for a in (30, 65, 100, 135, 170)] + [(2.3, 0, -2*H + .02)]
+        return [tube("shaft", [-9.2, 0, 0], [3.7, 0, 0], R + g, c, round=.35), spl("hook", [(x, y, z, R + g) for x, y, z in arc], c)]
+    bars = []
+    for i in range(8):
+        x = -8.4 + i*1.6
+        bars += [turned(f"a{i}", [box("b", [0, 0, 0], [.66, 3.2, 3.2], RED)], [0, 40, 30], at=[x, 0, 0]), turned(f"t{i}", [box("b", [0, 0, 0], [.2, 3.2, 3.2], RED)], [0, 40, 30], at=[x + .8, 0, 0])]
+    for i, a in enumerate(range(16, 180, 34)):
+        for w, off, n in ((.66, 0, "a"), (.2, 17, "t")):
+            t = math.radians(a + off)
+            bars.append(turned(f"h{n}{i}", [turned("tl", [box("b", [0, 0, 0], [w, 3.0, 2.7], RED)], [28, 28, 0])], [0, math.degrees(t), 0], at=r2([3.6 + H*math.sin(t), 0, -H + H*math.cos(t)])))
+    bars.append(turned("end", [box("b", [0, 0, 0], [.6, 3.2, 2.4], RED)], [0, -30, 30], at=[2.8, 0, -2*H]))
+    cane = [grp("body", tube_(W)), grp("stripes", [grp("bars", bars), grp("skin", tube_(RED, .05), mode="intersect")])]
+    emit("candy_cane", "Red and white striped candy cane lying flat, broad and thin twisted stripes round the whole stick.",
+         "candy_cane", ["candy canes", "christmas candy", "peppermint stick"], {"Sugar": "sugar"},
+         [cm("Sugar", [yawed("cane", [-1.0, R + .06, 0], 62, cane)], .25)])
+
+
+# ------------------------------------------------------------------ cashews
+def cashews():
+    rnd = random.Random(8)
+    COL = ["#f0bc6a", "#e6ac58", "#f8ca7c", "#dc9e4c"]
+    nuts = []
+    def nut(i, x, y, z, yaw, pitch=0, roll=0):
+        c = COL[i % 4]
+        k = [spl("kidney", [(-1.15, 0, -.45, .48), (-.62, 0, .35, .7), (.48, 0, .42, .72), (1.12, 0, -.28, .55)], c)]
+        nuts.append(turned(f"nut{i}", [turned("lay", k, [roll, 0, pitch])], [0, yaw, 0], at=[x, y, z]))
+    i = 0
+    for x, z, a in [(-4.6, .3, 70), (-3.0, 2.6, 25), (-.3, 3.3, 185), (2.6, 2.8, -40), (4.7, .8, 100), (3.8, -1.9, 30), (1.2, -3.0, 190), (-1.8, -2.9, -15), (-3.9, -1.9, 55),
+                    (-1.8, .2, 120), (.8, .6, -10), (2.3, -.6, 75)]:
+        nut(i, x, .74, z, a, rnd.randint(-5, 5)); i += 1
+    for x, y, z, a in [(-3.0, 2.0, .2, 20), (-1.0, 2.1, 1.8, -30), (1.6, 2.1, 1.7, 40), (3.0, 2.0, .1, -75), (1.2, 2.1, -1.5, 10), (-1.4, 2.1, -1.4, 100)]:
+        nut(i, x, y, z, a, rnd.randint(-18, 18), rnd.randint(-20, 20)); i += 1
+    for x, y, z, a in [(-1.4, 3.35, .1, 60), (.9, 3.45, .4, -20), (.0, 3.3, -1.0, 170)]:
+        nut(i, x, y, z, a, rnd.randint(-14, 14), rnd.randint(-15, 15)); i += 1
+    nut(i, -.2, 4.45, -.1, 15, 8, 0)
+    emit("cashews", "A heap of golden roasted cashew nuts, each a plump curved kidney shape.",
+         "cashews", ["cashew", "cashew nuts", "nuts"], {"Nuts": "food"}, [cm("Nuts", nuts, .6)])
 
 
 ALL = {}
