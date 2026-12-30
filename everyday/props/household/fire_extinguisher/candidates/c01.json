@@ -1,0 +1,678 @@
+{
+ "about": "Red extinguisher with a domed tank and black band, silver valve with a gauge, black carry and squeeze levers, pull pin, and a hose with nozzle down the side.",
+ "tags": {
+  "schema": 1,
+  "is": "fire_extinguisher",
+  "aka": [
+   "extinguisher",
+   "fire safety"
+  ],
+  "mount": "ground",
+  "setting": [
+   "office",
+   "school",
+   "factory",
+   "home"
+  ],
+  "layers": {
+   "Steel_tank": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ],
+    "hollow": true
+   },
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Steel_lever": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Brass_pin": {
+    "material": "brass"
+   }
+  },
+  "parts": {
+   "lever": {
+    "layers": [
+     "Steel_lever"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.004,
+     0.465,
+     0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "pin": {
+    "layers": [
+     "Brass_pin"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel_tank",
+   "roughness": 0.2,
+   "metallic": 0.2,
+   "shapes": [
+    {
+     "name": "tank",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.192,
+      0
+     ],
+     "profile": [
+      [
+       0.064,
+       -0.192
+      ],
+      [
+       0.074,
+       -0.186
+      ],
+      [
+       0.076,
+       -0.17
+      ],
+      [
+       0.076,
+       0.118
+      ],
+      [
+       0.072,
+       0.142
+      ],
+      [
+       0.06,
+       0.162
+      ],
+      [
+       0.04,
+       0.176
+      ],
+      [
+       0.021,
+       0.183
+      ]
+     ],
+     "color": "#c8141b",
+     "blend": 0
+    },
+    {
+     "preset": "torus",
+     "name": "seam",
+     "at": [
+      0.0,
+      0.045,
+      0.0
+     ],
+     "major": 0.0772,
+     "minor": 0.0018,
+     "axis": "y",
+     "color": "#a80f16",
+     "mode": "sub"
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.381,
+      0
+     ],
+     "size": [
+      0.044,
+      0.022,
+      0.044
+     ],
+     "color": "#c8141b",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "band",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.172,
+      0
+     ],
+     "size": [
+      0.1564,
+      0.019,
+      0.1564
+     ],
+     "color": "#1d1e21",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "bore",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.172,
+      0
+     ],
+     "size": [
+      0.151,
+      0.05,
+      0.151
+     ],
+     "color": "#1d1e21",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "strap_clip",
+     "brush": "cube",
+     "at": [
+      -0.082,
+      0.172,
+      0.0
+     ],
+     "size": [
+      0.018,
+      0.026,
+      0.026
+     ],
+     "color": "#1d1e21",
+     "round": 0.444,
+     "blend": 0
+    },
+    {
+     "name": "hose",
+     "points": [
+      [
+       -0.04,
+       0.424,
+       0.0,
+       0.0112
+      ],
+      [
+       -0.075,
+       0.418,
+       0.0,
+       0.0112
+      ],
+      [
+       -0.097,
+       0.38,
+       0.0,
+       0.0112
+      ],
+      [
+       -0.099,
+       0.3,
+       0.0,
+       0.0112
+      ],
+      [
+       -0.093,
+       0.215,
+       0.0,
+       0.0112
+      ],
+      [
+       -0.092,
+       0.175,
+       0.0,
+       0.0112
+      ]
+     ],
+     "curvature": 1,
+     "spline_behavior": "smooth",
+     "color": "#1d1e21",
+     "blend": 0
+    },
+    {
+     "name": "nozzle",
+     "brush": "cylinder",
+     "at": [
+      -0.092,
+      0.12,
+      0
+     ],
+     "size": [
+      0.0244,
+      0.1,
+      0.0244
+     ],
+     "color": "#1d1e21",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "nozzle_tip",
+     "brush": "cylinder",
+     "at": [
+      -0.092,
+      0.072,
+      0
+     ],
+     "size": [
+      0.029,
+      0.022,
+      0.029
+     ],
+     "color": "#2c2e31",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "tip_hole",
+     "brush": "cylinder",
+     "at": [
+      -0.092,
+      0.062,
+      0
+     ],
+     "size": [
+      0.016,
+      0.012,
+      0.016
+     ],
+     "color": "#000000",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.28,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.397,
+      0
+     ],
+     "size": [
+      0.048,
+      0.016,
+      0.048
+     ],
+     "color": "#8e9399",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "block",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.422,
+      0.0
+     ],
+     "size": [
+      0.042,
+      0.04,
+      0.036
+     ],
+     "color": "#c4c8cc",
+     "round": 0.444,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.446,
+      0
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "color": "#8e9399",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "outlet",
+     "brush": "cylinder",
+     "at": [
+      -0.03,
+      0.424,
+      0
+     ],
+     "size": [
+      0.025,
+      0.026,
+      0.025
+     ],
+     "color": "#c4c8cc",
+     "round": 0.15,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "preset": "torus",
+     "name": "nut",
+     "at": [
+      -0.04,
+      0.424,
+      0.0
+     ],
+     "major": 0.0125,
+     "minor": 0.0022,
+     "axis": "x",
+     "color": "#8e9399"
+    },
+    {
+     "name": "gauge",
+     "brush": "cylinder",
+     "at": [
+      0.002,
+      0.418,
+      0.024
+     ],
+     "size": [
+      0.041,
+      0.016,
+      0.041
+     ],
+     "color": "#c4c8cc",
+     "round": 0.25,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "face",
+     "brush": "cylinder",
+     "at": [
+      0.002,
+      0.418,
+      0.033
+     ],
+     "size": [
+      0.0316,
+      0.003,
+      0.0316
+     ],
+     "color": "#eceae2",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "zone",
+     "brush": "cylinder",
+     "at": [
+      0.002,
+      0.418,
+      0.0338
+     ],
+     "size": [
+      0.022,
+      0.0022,
+      0.022
+     ],
+     "color": "#4a9a55",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "cover",
+     "brush": "cube",
+     "at": [
+      0.002,
+      0.406,
+      0.034
+     ],
+     "size": [
+      0.03,
+      0.02,
+      0.004
+     ],
+     "color": "#eceae2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "needle",
+     "brush": "cube",
+     "at": [
+      0.006,
+      0.423,
+      0.0352
+     ],
+     "size": [
+      0.0028,
+      0.014,
+      0.0022
+     ],
+     "color": "#b1262c",
+     "round": 0,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -40
+     ]
+    },
+    {
+     "name": "ferrule",
+     "brush": "cylinder",
+     "at": [
+      -0.092,
+      0.173,
+      0
+     ],
+     "size": [
+      0.027,
+      0.022,
+      0.027
+     ],
+     "color": "#c4c8cc",
+     "round": 0.25,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_lever",
+   "roughness": 0.4,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "yoke",
+     "brush": "cube",
+     "at": [
+      0.004,
+      0.458,
+      0.0
+     ],
+     "size": [
+      0.03,
+      0.024,
+      0.022
+     ],
+     "color": "#1d1e21",
+     "round": 0.455,
+     "blend": 0
+    },
+    {
+     "name": "carry",
+     "brush": "cube",
+     "at": [
+      0.04,
+      0.436,
+      0.0
+     ],
+     "size": [
+      0.072,
+      0.011,
+      0.021
+     ],
+     "color": "#1d1e21",
+     "round": 0.909,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "name": "carry_tip",
+     "brush": "cube",
+     "at": [
+      0.085,
+      0.424,
+      0.0
+     ],
+     "size": [
+      0.036,
+      0.01,
+      0.021
+     ],
+     "color": "#1d1e21",
+     "round": 0.96,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -30
+     ]
+    },
+    {
+     "name": "squeeze",
+     "brush": "cube",
+     "at": [
+      0.03,
+      0.475,
+      0.0
+     ],
+     "size": [
+      0.064,
+      0.01,
+      0.02
+     ],
+     "color": "#2c2e31",
+     "round": 0.96,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      14
+     ]
+    },
+    {
+     "name": "squeeze_tip",
+     "brush": "cube",
+     "at": [
+      0.075,
+      0.4885,
+      0.0
+     ],
+     "size": [
+      0.04,
+      0.01,
+      0.02
+     ],
+     "color": "#2c2e31",
+     "round": 0.96,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      22
+     ]
+    },
+    {
+     "name": "tail",
+     "brush": "cube",
+     "at": [
+      -0.014,
+      0.466,
+      0.0
+     ],
+     "size": [
+      0.022,
+      0.012,
+      0.018
+     ],
+     "color": "#1d1e21",
+     "round": 0.667,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -18
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass_pin",
+   "roughness": 0.3,
+   "metallic": 1,
+   "shapes": [
+    {
+     "preset": "torus",
+     "name": "ring",
+     "at": [
+      -0.006,
+      0.457,
+      0.025
+     ],
+     "major": 0.0115,
+     "minor": 0.0028,
+     "axis": "z",
+     "color": "#d9b13b"
+    },
+    {
+     "name": "shaft",
+     "brush": "cylinder",
+     "from": [
+      0.004,
+      0.459,
+      0.022
+     ],
+     "to": [
+      0.004,
+      0.459,
+      -0.012
+     ],
+     "radius": 0.0028,
+     "color": "#d9b13b",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

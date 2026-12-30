@@ -226,9 +226,7 @@ def wardrobe():
         cx, cy, h = sx * (dw / 2 + .002), (y0 + y1) / 2, y1 - y0
         wood = [rbox("leaf", [cx, cy, zf + .002], [dw, h, .03], OAK, .004),
                 box("panel", [cx, cy, zf + .019], [dw - .13, h - .15, .02], OAK2, mode="sub"),
-                rbox("field", [cx, cy, zf + .002], [dw - .15, h - .17, .024], OAK3, .004)]
-        for i, (x, hh, yy) in enumerate(((-.06, .5, .25), (.05, .7, -.15))):
-            wood.append(rbox(f"grain{i}", [cx + sx * x, cy + yy, zf + .0135], [.012, hh, .004], "#b27d52", .002))
+                rbox("field", [cx, cy, zf + .002], [dw - .15, h - .17, .024], "#ad7750", .004)]
         hx = sx * .045
         metal = handle("h", hx, cy - .12, zf + .016, .16, "#6b6660", vert=True, r=.009)
         layers += [L(f"Wood_door_{n}", wood, .55), L(f"Metal_door_{n}", metal, .35, .8)]
@@ -289,15 +287,15 @@ def bathroom_sink():
 # ------------------------------------------------------------------ ceiling fan
 def ceiling_fan():
     NI, NI2, BL, BL2, SHADE = "#cfc9be", "#a9a297", "#c4b6a4", "#b4a592", "#fff6dc"
-    H = .56
+    H = .6
     body = [lathe("canopy", [0, H, 0], [[0, -.085], [.05, -.084], [.078, -.06], [.088, -.02], [.082, -.001], [0, 0]], NI),
             cyl("canopy_ring", [0, H - .014, 0], .092, .018, NI2, round=.4),
             cyl("rod", [0, H - .13, 0], .018, .13, NI, round=0),
-            lathe("motor", [0, 0, 0], [[0, .222], [.09, .223], [.105, .245], [.158, .27], [.17, .29], [.17, .318], [.15, .335], [.075, .36], [.045, .385], [.03, .39], [0, .391]], NI),
-            cyl("belt", [0, .303, 0], .175, .014, NI2, round=.3),
-            lathe("neck", [0, 0, 0], [[0, .175], [.085, .176], [.075, .195], [.075, .215], [.095, .23], [0, .231]], NI2),
-            cyl("collar", [0, .172, 0], .15, .018, NI, round=.4),
-            cyl("finial", [0, .056, 0], .02, .028, NI, round=.6)]
+            lathe("motor", [0, 0, 0], [[0, 0.252], [.09, 0.253], [.105, 0.275], [.158, 0.3], [.17, 0.32], [.17, 0.348], [.15, 0.365], [.075, 0.39], [.045, 0.415], [.03, 0.42], [0, 0.421]], NI),
+            cyl("belt", [0, 0.333, 0], 0.205, .014, NI2, round=.3),
+            lathe("neck", [0, 0, 0], [[0, 0.205], [.085, 0.206], [.075, 0.225], [.075, 0.245], [.095, 0.26], [0, 0.261]], NI2),
+            cyl("collar", [0, 0.202, 0], .15, .018, NI, round=.4),
+            cyl("finial", [0, .052, 0], .022, .03, NI, round=.6)]
     blades = []
     iron = []
     for i in range(5):
@@ -305,17 +303,17 @@ def ceiling_fan():
         def turned(n, kids): return grp(n, kids, rotate=[0, a, 0])
         blades.append(turned(f"b{i}", [grp("pitch", [grp("flat", [box("plank", [.45, 0, 0], [.4, .016, .13], BL, cone=0),
                                                                     cyl("end", [.648, 0, 0], .0665, .016, BL),
-                                                                    box("root", [.258, 0, 0], [.03, .016, .1], BL2)])], at=[0, .275, 0], rotate=[10, 0, 0])]))
+                                                                    box("root", [.258, 0, 0], [.03, .016, .1], BL2)])], at=[0, .305, 0], rotate=[10, 0, 0])]))
         iron.append(turned(f"i{i}", [grp("p", [rbox("arm", [.19, -.012, 0], [.11, .014, .036], NI, .005),
                                               rbox("plate", [.265, -.012, 0], [.07, .012, .095], NI, .005),
-                                              grp("screws", [cyl("s", [.275, -.02, .03], .009, .008, NI2, mirror="z")])], at=[0, .278, 0], rotate=[10, 0, 0])]))
-    light = [lathe("bowl", [0, 0, 0], [[0, .063], [.06, .067], [.11, .085], [.128, .11], [.128, .14], [.15, .155], [.14, .172], [0, .1721]], SHADE)]
-    chain = [rod("chain", [.085, .185, .085], [.085, .012, .085], .0045, NI2),
-             grp("beads", [ball("bead", [.085, .1, .085], .012, NI)], repeat=lin(1, 7, 1, 0, .022, 0)),
-             lathe("pull", [.085, 0, .085], [[0, 0], [.012, .002], [.014, .014], [.006, .034], [0, .036]], NI)]
+                                              grp("screws", [cyl("s", [.275, -.02, .03], .009, .008, NI2, mirror="z")])], at=[0, .308, 0], rotate=[10, 0, 0])]))
+    light = [lathe("bowl", [0, .03, 0], [[0, .028], [.07, .033], [.128, .058], [.157, .095], [.152, .13], [.172, .154], [.162, .172], [0, .1721]], SHADE)]
+    chain = [rod("chain", [.1, .215, .1], [.1, .012, .1], .0045, NI2),
+             grp("beads", [ball("bead", [.1, .11, .1], .012, NI)], repeat=lin(1, 8, 1, 0, .022, 0)),
+             lathe("pull", [.1, 0, .1], [[0, 0], [.012, .002], [.014, .014], [.006, .034], [0, .036]], NI)]
     t = tags("ceiling_fan", ["fan", "ceiling light fan"], {"Steel": "stainless_steel", "Wood_blades": "plywood", "Steel_blades": "stainless_steel", "Lamp": "lamp"},
              mount="ceiling", hollow=["Steel", "Steel_blades"],
-             parts={"blades": {"layers": ["Wood_blades", "Steel_blades"], "joint": "spin", "pivot": [0, .28, 0], "axis": [0, 1, 0]}})
+             parts={"blades": {"layers": ["Wood_blades", "Steel_blades"], "joint": "spin", "pivot": [0, .31, 0], "axis": [0, 1, 0]}})
     write(HH / "ceiling_fan", "Ceiling fan: canopy and downrod, brushed-nickel motor housing, five pale wooden blades on screwed blade irons, a frosted bowl light with finial and a beaded pull chain. The blades spin.",
           t, [L("Steel", body + chain, .3, .8), L("Wood_blades", blades, .5), L("Steel_blades", iron, .3, .8), L("Lamp", light, .3)])
 
@@ -453,9 +451,6 @@ def ironing_board():
         return [rbox(n + "flat", [.16 + grow / 2, y, 0], [.78 + grow, t, W + 2 * grow], c, min(t / 2, .016)),
                 grp(n + "nose", [nose, box("keep", [-.68, y, 0], r4([1.0, .2, 1]), c, mode="intersect")])]
     cover = oval("c", 0, Y - .02, .04, COVER) + oval("p", .006, Y - .03, .012, PIPE)
-    flecks = [(-.55, .02), (-.46, -.07), (-.4, .08), (-.31, -.02), (-.22, .1), (-.18, -.1), (-.08, .03), (0, -.08), (.05, .11), (.12, -.01), (.2, -.11), (.24, .07), (.33, -.05), (.4, .1), (.46, .0), (.5, -.1), (-.5, -.02), (-.13, -.03)]
-    for i, (x, z) in enumerate(flecks):
-        cover.append(ball(f"fleck{i}", [x, Y - .0005, z], [.022, .0026, .016], "#cdd0d2"))
     tray = [rbox("tray", [.1, Y - .048, 0], [.82, .022, W - .09], MET2, .006)]
     rest = [rod(f"r{i}", [.45, Y - .045, z], [.74, Y - .032, z], .011, MET, round=1) for i, z in enumerate((-.1, .1))]
     rest += [rod("end", [.74, Y - .032, -.11], [.74, Y - .032, .11], .012, MET, round=1),
@@ -474,7 +469,7 @@ def ironing_board():
     legs += [rod("axle", [.035, .65, -.13], [.035, .65, .13], .012, MET2),
              rbox("lock", [-.04, Y - .066, 0], [.16, .022, .2], MET2, .006)]
     t = tags("ironing_board", ["iron board", "ironing table"], {"Cloth": "cotton", "Steel": "steel", "Rubber": "rubber"}, hollow=["Steel"])
-    write(HH / "ironing_board", "Ironing board: rounded-nose padded cover with a piping edge and flecks over a steel tray, wire iron rest at the square end, crossed tube legs with splayed feet and black caps.",
+    write(HH / "ironing_board", "Ironing board: rounded-nose padded cover with a piping edge over a steel tray, wire iron rest at the square end, crossed tube legs with splayed feet and black caps.",
           t, [L("Cloth", cover, .95), L("Steel", tray + rest + legs, .35, .75), L("Rubber", caps, .8)])
 
 
@@ -599,7 +594,7 @@ def small(n, pts, c, radius, **k):
 
 # ------------------------------------------------------------------ standing fan
 def standing_fan():
-    WH, WH2, BL, GRY = "#e9eaea", "#cfd2d4", "#dadde0", "#a9aeb3"
+    WH, WH2, BL, GRY = "#eef0f0", "#cfd2d4", "#c3d6e8", "#a9aeb3"
     HY, R = 1.12, .265
     stand = [lathe("base", [0, 0, 0], [[0, 0], [.215, .0001], [.232, .012], [.232, .034], [.215, .047], [.08, .058], [.04, .075], [0, .076]], WH),
              cyl("pole_low", [0, .34, 0], .023, .56, WH, round=0), cyl("foot_collar", [0, .09, 0], .034, .06, WH2, round=.3),
@@ -623,7 +618,7 @@ def standing_fan():
             at = lambda r, z: [r * math.cos(a), HY + r * math.sin(a), z]
             out += [rod(f"{nm}{i}a", at(.05, z_hub), at(.17, z_mid), .0062, c, round=0), rod(f"{nm}{i}b", at(.17, z_mid), at(R, z_rim), .0062, c, round=.5)]
         return out
-    cage += wires("f", 28, .042, .078, .092, WH) + wires("b", 20, .012, -.038, -.027, WH2, .5)
+    cage += wires("f", 24, .042, .078, .092, WH) + wires("b", 12, .012, -.038, -.027, WH2, .5)
     blades = [cyl("hub", [0, HY, .025], .048, .05, BL, axis="z", round=.3)]
     for i in range(3):
         blades.append(grp(f"blade{i}", [grp("pitch", [cyl("b", [0, 0, 0], .5, 1, BL)], at=[0, 0, 0])], at=[0, HY, .025], rotate=[0, 0, 120 * i]))

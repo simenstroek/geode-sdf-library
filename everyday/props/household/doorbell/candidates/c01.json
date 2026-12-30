@@ -1,0 +1,343 @@
+{
+ "about": "White wall doorbell: rounded two-step plate, a round push button in a collar, two cross-head screws.",
+ "tags": {
+  "schema": 1,
+  "is": "doorbell",
+  "aka": [
+   "door bell",
+   "bell button",
+   "buzzer"
+  ],
+  "mount": "wall",
+  "setting": [
+   "home",
+   "street"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_button": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "parts": {
+   "button": {
+    "layers": [
+     "Plastic_button"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0,
+     0.062,
+     0.0175
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "back",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.065,
+      0.005
+     ],
+     "size": [
+      0.064,
+      0.01,
+      0.13
+     ],
+     "color": "#ecebe6",
+     "round": 0.4,
+     "blend": 0,
+     "bevel": 0.281,
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "front",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.065,
+      0.0115
+     ],
+     "size": [
+      0.058,
+      0.009,
+      0.124
+     ],
+     "color": "#ecebe6",
+     "round": 0.778,
+     "blend": 0,
+     "bevel": 0.31,
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "preset": "torus",
+     "name": "collar",
+     "at": [
+      0.0,
+      0.062,
+      0.0165
+     ],
+     "major": 0.0208,
+     "minor": 0.0036,
+     "axis": "z",
+     "color": "#ecebe6"
+    },
+    {
+     "name": "seat",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.062,
+      0.017
+     ],
+     "size": [
+      0.036,
+      0.012,
+      0.036
+     ],
+     "color": "#d9d8d2",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "sink",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.108,
+      0.016
+     ],
+     "size": [
+      0.0124,
+      0.006,
+      0.0124
+     ],
+     "color": "#d9d8d2",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "sink2",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.022,
+      0.016
+     ],
+     "size": [
+      0.0124,
+      0.006,
+      0.0124
+     ],
+     "color": "#d9d8d2",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_button",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "push",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.062,
+      0.0175
+     ],
+     "size": [
+      0.0316,
+      0.013,
+      0.0316
+     ],
+     "color": "#f6f5f0",
+     "round": 0.32,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.35,
+   "metallic": 1,
+   "shapes": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      0.108,
+      0.0145
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      20
+     ],
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0098,
+        0.004,
+        0.0098
+       ],
+       "color": "#8d8f90",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0022
+       ],
+       "size": [
+        0.0075,
+        0.0013,
+        0.002
+       ],
+       "color": "#4a4c4e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slot2",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0022
+       ],
+       "size": [
+        0.0013,
+        0.0075,
+        0.002
+       ],
+       "color": "#4a4c4e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      0.022,
+      0.0145
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -35
+     ],
+     "children": [
+      {
+       "name": "head",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0098,
+        0.004,
+        0.0098
+       ],
+       "color": "#8d8f90",
+       "round": 0.4,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0022
+       ],
+       "size": [
+        0.0075,
+        0.0013,
+        0.002
+       ],
+       "color": "#4a4c4e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slot2",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0.0022
+       ],
+       "size": [
+        0.0013,
+        0.0075,
+        0.002
+       ],
+       "color": "#4a4c4e",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

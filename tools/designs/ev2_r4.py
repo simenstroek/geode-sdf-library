@@ -67,7 +67,7 @@ def kimono():
         for i, (nx, ny, px, py, bl) in enumerate((
                 (1, .16, .575, 1.20, .045),      # outer edge, nearly upright
                 (.45, -1, .53, .835, .095),      # lower edge with its rounded outer corner
-                (-1, -.10, .245, .86, .07))):    # inner edge
+                (-1, -.04, .205, .90, .07))):    # inner edge
             k.append(plane(f"c{i}", (s*nx, ny, 0), (s*px, py, 0), PEACH, 4, blend=bl))
         k.append(box("slot", [s*.222, .80, 0], [.042, .62, .2], PEACH, mode="sub", round=1, blend=.008))
         return grp(f"sleeve{s}", k, blend=.012)
@@ -128,9 +128,9 @@ def pecans():
         for s, sn in ((1, "a"), (-1, "b")):
             k += [ball(sn+"lobe", [0, .08, s*.58], [3.50, 1.40, 1.02], c, rotate=[0, s*3, 0], blend=.06),
                   ball(sn+"end", [0, -.10, s*.66], [3.75, .90, .62], c, rotate=[0, -s*2, 0], blend=.10),
-                  ball(sn+"furrow", [.02, .70, s*.93], [2.9, .46, .20], d, rotate=[0, s*7, 0], mode="sub", blend=.09)]
+                  ball(sn+"furrow", [.02, .66, s*.90], [4.3, .34, .16], d, rotate=[0, s*5, 0], mode="sub", blend=.08)]
         k += [ball("core", [0, -.24, 0], [3.2, .70, 1.5], d, blend=.08),
-              ball("groove", [0, .78, 0], [4.2, 1.30, .34], d, mode="sub", blend=.06),
+              ball("groove", [0, .80, 0], [5.2, 1.45, .40], d, mode="sub", blend=.06),
               box("flat", [0, -1.45, 0], [6, 2, 4], c, mode="sub", blend=.10)]
         return grp(f"nut{i}", k, at=rv(at), rotate=rv(rot))
     nuts = []
@@ -230,7 +230,7 @@ def moss_rock():
              B("back", [-.02, .60, -.34], [.70, .56, .44]), B("back_low", [.24, .38, -.44], [.30, .52, .30], -14),
              B("drip_a", [-.30, .48, .34], [.22, .50, .38], 14), B("drip_b", [-.14, .58, .40], [.30, .34, .36]), B("drip_c", [.10, .50, .42], [.15, .46, .34], -8),
              B("drip_d", [.38, .56, .28], [.34, .26, .36], -30), B("drip_e", [.50, .40, .12], [.24, .36, .34], -16), B("drip_f", [-.52, .48, .06], [.26, .34, .46], 22),
-             B("drip_g", [-.50, .10, .28], [.34, .30, .34]), B("lip_a", [.0, .66, .36], [.26, .16, .3], 20), B("lip_b", [.24, .62, .33], [.2, .16, .3], -35), B("lip_c", [-.42, .57, .26], [.22, .2, .3], 40)]
+             B("drip_g", [-.50, .10, .28], [.34, .30, .34])]
     coat = grp("blanket", [grp("skin", rock(.026, MO)), grp("where", where, mode="intersect", blend=.018), floor(MO)])
     def cushion(n, p, s, c=MO, ry=0): return ball(n, p, s, c, rotate=[0, ry, 0], blend=.03)
     puffs = [cushion("p0", [-.30, .745, .10], [.34, .15, .30], MO2), cushion("p1", [.02, .775, -.04], [.40, .14, .36]), cushion("p2", [.24, .66, .14], [.28, .15, .26], MO2),
@@ -240,9 +240,9 @@ def moss_rock():
     foot = []
     for i, (x, y, z, sx, sy, c) in enumerate(((.42, .03, 1, .28, .11, MO), (.26, .02, 1, .16, .08, MO3), (-.42, .04, 1, .34, .13, MO), (-.24, .02, 1, .18, .08, MO2), (.06, .015, 1, .22, .06, MO3), (.20, .03, -1, .4, .12, MO), (-.30, .03, -1, .3, .1, MO3))):
         p = on([(x, y+.01, z)], .02)[0]
-        foot.append(ball(f"q{i}", [p[0], y, p[2]], [sx, sy, .16], c, blend=.02))
+        foot.append(ball(f"q{i}", [p[0], y*.5, p[2]-(.015 if z > 0 else -.015)], [sx, sy*.85, .15], c, blend=.035))
     def tone(n, c, spots, rise):
-        return grp(n, [grp("spots", [ball(f"s{i}", p, s_, c) for i, (p, s_) in enumerate(spots)]), grp("skin", inflate(rock(), rise, c), mode="intersect", blend=.012)])
+        return grp(n, [grp("spots", [ball(f"s{i}_{j}", [round(p[0]+dx*s_[0], 3), round(p[1]+dy*s_[1], 3), round(p[2]+dz*s_[2], 3)], [round(v*k, 3) for v in s_], c) for i, (p, s_) in enumerate(spots) for j, (dx, dy, dz, k) in enumerate(((0, 0, 0, .8), (.45, -.2, .1, .5), (-.4, .15, -.15, .55), (.1, -.45, .3, .4), (-.3, -.35, .2, .35)))]), grp("skin", inflate(rock(), rise, c), mode="intersect", blend=.012)])
     puffs += [tone("light", MO2, (((-.26, .80, .12), [.40, .30, .34]), ((.16, .76, -.10), [.30, .26, .30]), ((.38, .62, .24), [.22, .22, .24]), ((-.40, .60, -.24), [.26, .26, .26])), .034),
               tone("shade", MO3, (((.04, .70, .36), [.34, .22, .26]), ((-.52, .56, .08), [.24, .26, .3]), ((.22, .66, -.36), [.34, .26, .3])), .031)]
     moss = grp("Cover", [coat, *puffs, *foot, floor(MO)])

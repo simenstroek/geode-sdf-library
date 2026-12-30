@@ -91,19 +91,17 @@ def table_knife():
     prof = [[0, 0], [.0075, .0015], [.0108, .006], [.0113, .012], [.0095, .024], [.0072, .045], [.0068, .065], [.0078, .09], [.0083, .104], [.0058, .112]]
     handle = grp("Handle", [lathe("turned", [-.0575, 0, 0], [[r, h - .056] for r, h in prof], STEEL, rotate=[0, 0, -90]),
                             rbox("faces", [-.055, 0, 0], [.14, T, .04], STEEL, .004, mode="intersect")], at=[0, T / 2, 0])
-    seam = grp("Seam", [cyl("collar", [.001, T / 2, .0003], .0062, .0035, STEEL_D, axis="x", round=.4)])
     # blade: straight spine, round nose, a belly that swells towards the tip
     bt = .0036
     BL = "#d7dadd"
     blade = grp("Blade", [
-        grp("outline", [box("strip", [.0655, 0, .002], [.063, bt, .02], BL),
+        grp("outline", [box("strip", [.0595, 0, .002], [.075, bt, .02], BL),
                         cyl("belly", [.060, 0, -.0925], .1045, bt * 3, BL, mode="intersect")]),
         cyl("nose", [.0968, 0, -.0011], .0069, bt, BL),
-        rbox("neck", [.019, 0, .0006], [.042, .0062, .0118], BL, .0029),
-        cyl("heel", [.0372, 0, .0012], .0074, bt, BL)], at=[0, T / 2, 0])
-    write(KIT / "table_knife", "Table knife lying flat: a teardrop handle pressed flat, a collar, and a thin blade with a round nose and a swelling belly.",
+        rbox("neck", [.0125, 0, -.0016], [.036, .006, .0118], BL, .0028)], at=[0, T / 2, 0])
+    write(KIT / "table_knife", "Table knife lying flat: a teardrop handle pressed flat, a narrow neck and a thin blade with a round nose and a swelling belly.",
           tags("knife", ["table knife", "butter knife", "cutlery", "dinner knife"], {"Steel": "stainless_steel"}, mount="held", setting=["home", "kitchen"]),
-          [L("Steel", [handle, seam, blade], .28, 1)])
+          [L("Steel", [handle, blade], .28, 1)])
 
 
 # ------------------------------------------------------------------ teapot
@@ -214,7 +212,7 @@ def water_cooler():
            torus("neck_ring", [0, .985, 0], .036, .006, BD),
            lathe("inside", [0, 1.155, 0], [[.028, -.20], [.064, -.153], [.129, -.104], [.129, .148], [.11, .178], [.05, .186]], B, mode="sub")]
     write(KIT / "water_cooler", "Floor water dispenser: white cabinet with a tap alcove, two red taps, blue drip tray, door line and back vents, and a ribbed blue bottle upside down on top.",
-          tags("water_cooler", ["water dispenser", "cooler", "office water"], {"Plastic": "plastic", "Plastic_taps": "plastic", "Plastic_tray": "plastic", "Plastic_jug": "plastic"},
+          tags("water_cooler", ["water dispenser", "office water cooler"], {"Plastic": "plastic", "Plastic_taps": "plastic", "Plastic_tray": "plastic", "Plastic_jug": "plastic"},
                mount="ground", setting=["office", "school"], hollow=["Plastic", "Plastic_jug"], parts={"jug": loose("Plastic_jug")},
                sockets={"water": {"for": "water", "at": [0, 1.25, 0], "size": .24}}),
           [L("Plastic", cab, .38), L("Plastic_taps", taps, .35), L("Plastic_tray", tray, .35), {**L("Plastic_jug", jug, .08), "transparency": .55, "ior": 1.3}])
@@ -240,19 +238,17 @@ def whisk():
 
 # ------------------------------------------------------------------ bath mat
 def bath_mat():
-    G, GL, GD = "#b5b3b2", "#bdbbba", "#adabaa"
+    G, GL, GD = "#b5b3b2", "#bbb9b8", "#afadac"
     W, D = .72, .48
     base = [rrect("hem", [0, .007, 0], W, D, .014, .055, GD, e=.006),
             rrect("pile", [0, .0125, 0], W - .032, D - .032, .019, .045, G, e=.009)]
-    def marble(n, c, blobs, h):
-        kids = [cyl(f"b{i}", [x, .0, z], 1, .1, c) for i, (x, z, a, b, t) in enumerate(blobs)]
-        kids = [{**k, "size": [a, .1, b], "rotate": [0, t, 0]} for k, (x, z, a, b, t) in zip(kids, blobs)]
-        return grp(n, [*kids, rrect("skin", [0, h - .005, 0], W - .085, D - .085, .01, .03, c, mode="intersect")])
-    pale = marble("Pale", GL, [(-.20, -.08, .17, .11, 25), (-.11, -.02, .12, .14, -30), (.02, .09, .22, .10, 12), (.21, -.07, .15, .17, 40), (.26, .02, .12, .09, -10), (-.25, .12, .10, .08, 0), (.0, -.13, .13, .06, -18)], .0229)
-    dark = marble("Dark", GD, [(-.27, -.01, .08, .15, 20), (-.03, -.07, .15, .08, 35), (.13, .03, .09, .14, -35), (.17, .14, .16, .06, 8), (-.14, .13, .12, .07, -25)], .0233)
-    write(HOU / "bath_mat", "Soft grey bath mat: rounded hem, thick pile with calm paler and darker clouds.",
+    step = (D - .1) / 7
+    for i in range(7):      # soft lengthwise rolls of pile
+        z = -(D - .1) / 2 + step * (i + .5)
+        base.append(ball(f"roll{i}", [0, .0195, z], [W - .09, .017, step * 1.12], GL if i % 2 else G, blend=.008))
+    write(HOU / "bath_mat", "Soft grey bath mat: rounded hem, thick pile in soft lengthwise rolls.",
           tags("bath_mat", ["bathmat", "bathroom rug", "shower mat"], {"Cloth": "cotton"}, mount="ground", setting=["bath", "home"]),
-          [L("Cloth", [*base, pale, dark], .97)])
+          [L("Cloth", base, .97)])
 
 
 # ------------------------------------------------------------------ bathroom scale
@@ -314,7 +310,7 @@ def candle():
            ball("pool", [0, .128, 0], [.05, .006, .05], WX2),
            fine("wick", [spl("thread", [(0, .127, 0, .0022), (.0004, .140, 0, .0020), (.0035, .149, .001, .0019)], "#2b2622")], 6)]
     write(HOU / "candle", "Ivory pillar candle with a melted hollow and a bent black wick on a shallow stoneware dish; unlit.",
-          tags("candle", ["wax candle", "pillar candle", "candlestick"], {"Wax": "wax", "Ceramic": {"material": "stoneware", "finish": ["glazed"]}},
+          tags("candle", ["wax candle", "pillar candle"], {"Wax": "wax", "Ceramic": {"material": "stoneware", "finish": ["glazed"]}},
                setting=["home", "church"], sockets={"flame": {"for": "fire", "at": [.0035, .150, .001], "size": .02}}),
           [L("Ceramic", dish, .25), L("Wax", wax, .45)])
 
@@ -330,7 +326,7 @@ def comb():
     teeth = [tooth("fine", -.0462, .0019, 24, .0033), tooth("coarse", .042, .0030, 15, .0056),
              rrect("end_l", [-.0915, 0, .0015], .011, .040, T, .0045, K, e=.0022), rrect("end_r", [.0915, 0, .0015], .011, .040, T, .0045, K, e=.0022)]
     write(HOU / "comb", "Black pocket comb lying flat: curved spine, fine teeth on one half, coarse on the other, thick end guards.",
-          tags("comb", ["hair comb", "hairbrush", "barber comb"], {"Plastic": "plastic"}, mount="held", setting=["home", "bath"]),
+          tags("comb", ["hair comb", "pocket comb", "barber comb"], {"Plastic": "plastic"}, mount="held", setting=["home", "bath"]),
           [L("Plastic", [grp("Comb", [*spine, *teeth], at=[0, T / 2, 0])], .3)])
 
 
@@ -393,12 +389,12 @@ def dustpan():
             rrect("tab", [0, .0985, -.160], .03, .042, .011, .0145, B, e=.004),
             cyl("hang", [0, .0985, -.168], .0062, .04, BD, mode="sub")]
     br = []
-    for i in range(7):
-        z = -.048 + i * .016
-        for j in range(3):
-            x = (j - 1) * .0115
-            c = ("#8d9299", "#7c8188", "#9ba0a6")[(i + j) % 3]
-            br.append(rod(f"tuft{i}_{j}", [x * .9, .060, z], [x * 1.9 + (.002 if (i + j) % 2 else -.002), .0105, z * 1.16 + .002 * (j - 1)], .0074, c, round=.3))
+    for i in range(10):
+        z = -.050 + i * .0111
+        for j in range(4):
+            x = (j - 1.5) * .0092
+            c = ("#8d9299", "#7c8188", "#9ba0a6")[(i + 2 * j) % 3]
+            br.append(rod(f"tuft{i}_{j}", [x * .9, .060, z], [x * 1.8 + (.002 if (i + j) % 2 else -.002), .0105, z * 1.16 + .0015 * (j - 1.5)], .0052, c, round=.2))
     place = lambda n, k: [grp(n, k, at=[.012, 0, .002], rotate=[0, -38, 0])]
     write(HOU / "dustpan", "Blue dustpan with sloping side walls, ridged floor and grey rubber lip, with a hand brush lying in it, handle over the back.",
           tags("dustpan", ["dustpan and brush", "dust pan", "hand brush"], {"Plastic": "plastic", "Rubber": "rubber", "Plastic_brush": "plastic", "Plastic_bristles": "plastic"},

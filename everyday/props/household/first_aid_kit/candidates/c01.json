@@ -1,0 +1,389 @@
+{
+ "about": "White first aid box with rounded corners, a lid with a seam and lip, a green heart on top, a snap latch in front and hinges behind.",
+ "tags": {
+  "schema": 1,
+  "is": "first_aid_kit",
+  "aka": [
+   "first aid box",
+   "medical kit",
+   "medkit",
+   "plasters"
+  ],
+  "mount": "surface",
+  "setting": [
+   "home",
+   "hospital",
+   "school",
+   "camp"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_lid": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_latch": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.065,
+     -0.092
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   },
+   "latch": {
+    "layers": [
+     "Plastic_latch"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0,
+     0.082,
+     0.096
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "on": "lid"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tub",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0325,
+      0.0
+     ],
+     "size": [
+      0.262,
+      0.065,
+      0.18
+     ],
+     "color": "#eceeee",
+     "round": 0.215,
+     "blend": 0,
+     "bevel": 0.311
+    },
+    {
+     "name": "cavity",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.055,
+      0.0
+     ],
+     "size": [
+      0.244,
+      0.07,
+      0.162
+     ],
+     "color": "#d8dbdc",
+     "round": 0,
+     "blend": 0,
+     "bevel": 0.272,
+     "mode": "sub"
+    },
+    {
+     "name": "strike",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.051,
+      0.092
+     ],
+     "size": [
+      0.036,
+      0.016,
+      0.008
+     ],
+     "color": "#d8dbdc",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "knuckle",
+     "brush": "cube",
+     "at": [
+      0.07,
+      0.06,
+      -0.092
+     ],
+     "size": [
+      0.04,
+      0.014,
+      0.012
+     ],
+     "color": "#d8dbdc",
+     "round": 0.667,
+     "blend": 0
+    },
+    {
+     "name": "knuckle2",
+     "brush": "cube",
+     "at": [
+      -0.07,
+      0.06,
+      -0.092
+     ],
+     "size": [
+      0.04,
+      0.014,
+      0.012
+     ],
+     "color": "#d8dbdc",
+     "round": 0.667,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cover",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0805,
+      0.0
+     ],
+     "size": [
+      0.272,
+      0.031,
+      0.19
+     ],
+     "color": "#eceeee",
+     "round": 0.516,
+     "blend": 0,
+     "bevel": 0.347
+    },
+    {
+     "name": "cavity",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.06,
+      0.0
+     ],
+     "size": [
+      0.244,
+      0.03,
+      0.162
+     ],
+     "color": "#d8dbdc",
+     "round": 0,
+     "blend": 0,
+     "bevel": 0.272,
+     "mode": "sub"
+    },
+    {
+     "name": "lip",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0665,
+      0.0
+     ],
+     "size": [
+      0.2735,
+      0.005,
+      0.1915
+     ],
+     "color": "#d8dbdc",
+     "round": 0.8,
+     "blend": 0,
+     "bevel": 0.355
+    },
+    {
+     "name": "lip_in",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0665,
+      0.0
+     ],
+     "size": [
+      0.258,
+      0.01,
+      0.176
+     ],
+     "color": "#d8dbdc",
+     "round": 0,
+     "blend": 0,
+     "bevel": 0.318,
+     "mode": "sub"
+    },
+    {
+     "name": "Heart",
+     "at": [
+      0,
+      0.0962,
+      0.008
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "lobe_l",
+       "brush": "cylinder",
+       "at": [
+        -0.0166,
+        0,
+        -0.0166
+       ],
+       "size": [
+        0.047,
+        0.003,
+        0.047
+       ],
+       "color": "#35a264",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "lobe_r",
+       "brush": "cylinder",
+       "at": [
+        0.0166,
+        0,
+        -0.0166
+       ],
+       "size": [
+        0.047,
+        0.003,
+        0.047
+       ],
+       "color": "#35a264",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "point",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.047,
+        0.003,
+        0.047
+       ],
+       "color": "#35a264",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        45,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_latch",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.066,
+      0.0985
+     ],
+     "size": [
+      0.038,
+      0.034,
+      0.009
+     ],
+     "color": "#eceeee",
+     "round": 0.667,
+     "blend": 0
+    },
+    {
+     "name": "tab",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.05,
+      0.1012
+     ],
+     "size": [
+      0.028,
+      0.01,
+      0.008
+     ],
+     "color": "#eceeee",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "groove",
+     "brush": "cube",
+     "at": [
+      0,
+      0.072,
+      0.104
+     ],
+     "size": [
+      0.04,
+      0.0022,
+      0.004
+     ],
+     "color": "#a9aeb1",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "hasp",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.083,
+      0.097
+     ],
+     "size": [
+      0.03,
+      0.008,
+      0.006
+     ],
+     "color": "#d8dbdc",
+     "round": 0.667,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
