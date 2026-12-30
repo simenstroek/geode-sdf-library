@@ -1,0 +1,114 @@
+{
+ "id": "construction_crane",
+ "name": "Construction crane",
+ "culture": "everyday",
+ "category": "props/industry",
+ "brief": "Construction crane.",
+ "layers": [
+  "Steel_base",
+  "Steel_mast",
+  "Steel_jib",
+  "Steel_cable",
+  "Concrete",
+  "Enamel_cab",
+  "Glass",
+  "Steel_hook"
+ ],
+ "dims_m": [
+  29.522,
+  25.556,
+  6.609
+ ],
+ "candidate": "c01",
+ "made": "2026-12-30",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "construction_crane",
+  "aka": [
+   "tower crane",
+   "crane"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel_base": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_mast": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_jib": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_cable": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Concrete": {
+    "material": "concrete"
+   },
+   "Enamel_cab": {
+    "material": "enamel",
+    "hollow": true
+   },
+   "Glass": {
+    "material": "clear_glass"
+   },
+   "Steel_hook": {
+    "material": "steel",
+    "hollow": true
+   }
+  },
+  "parts": {
+   "jib": {
+    "layers": [
+     "Steel_jib",
+     "Steel_cable",
+     "Concrete",
+     "Enamel_cab",
+     "Glass"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     18.0,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "hook": {
+    "layers": [
+     "Steel_hook"
+    ],
+    "joint": "slide",
+    "pivot": [
+     13.5,
+     9.3,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "on": "jib"
+   }
+  }
+ }
+}

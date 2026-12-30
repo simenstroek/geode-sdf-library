@@ -60,30 +60,30 @@ def dinosaur_costume():
     hands = [ball("hand", [.338, .455, .065], [.11, .12, .11], C, blend=.02, **m_)]
     claws = [spl(f"claw{i}", [(.338+x, .425, .100, .018), (.338+x*1.3, .375, .132, .010)], W, .004, **m_) for i, x in enumerate((-.030, 0, .030))]
     # head: skull behind, long upper jaw, lower jaw dropped; the mouth is a wedge seen from the side
-    UP, LO = [(1.150, .02, .140), (1.142, .16, .108), (1.132, .28, .086)], [(.900, .02, .102), (.872, .13, .082), (.862, .23, .062)]
-    head = [ball("skull", [0, 1.085, -.04], [.36, .36, .34], C), spl("upper", [(0, y, z, r) for y, z, r in UP], C, .05),
-            spl("lower", [(0, y, z, r) for y, z, r in LO], C, .03), ball("cheek", [.11, 1.00, -.04], [.15, .25, .20], C, blend=.05, **m_),
-            ball("brow", [.092, 1.262, .08], [.13, .11, .12], C, blend=.03, **m_), ball("neck", [0, .90, -.02], [.25, .15, .22], C, blend=.05)]
-    wedge = {**poly("mouth", [(.03, 1.0), (.50, .896), (.50, 1.114)], -.3, .3, "#9c3b36"), "mode": "sub", "blend": .01, "rotate": [0, -90, 0]}
-    mouth = [wedge, ball("face_hole", [0, 1.0, .02], [.22, .20, .22], IN, mode="sub")]
+    UP, LO = [(1.180, .02, .140), (1.180, .16, .105), (1.172, .29, .085)], [(.915, .02, .105), (.882, .15, .084), (.878, .27, .064)]
+    head = [ball("skull", [0, 1.11, -.04], [.36, .36, .34], C), spl("upper", [(0, y, z, r) for y, z, r in UP], C, .05),
+            spl("lower", [(0, y, z, r) for y, z, r in LO], C, .03), spl("lower_side", [(.052, y, z, r*.85) for y, z, r in LO], C, .03, **m_), spl("upper_side", [(.040, y, z, r*.85) for y, z, r in UP], C, .03, **m_), ball("cheek", [.11, 1.00, -.04], [.15, .25, .20], C, blend=.05, **m_),
+            ball("brow", [.092, 1.29, .08], [.13, .11, .12], C, blend=.03, **m_), ball("neck", [0, .90, -.02], [.25, .15, .22], C, blend=.05)]
+    wedge = {**poly("mouth", [(.02, 1.005), (.50, .895), (.50, 1.165)], -.3, .3, "#9c3b36"), "mode": "sub", "blend": .01, "rotate": [0, -90, 0]}
+    mouth = [wedge, ball("face_hole", [0, 1.01, .02], [.22, .20, .22], IN, mode="sub")]
     teeth = []
-    for up_, J, zs in ((1, UP, ((.14, .070), (.21, .060), (.28, .050), (.34, .018))), (0, LO, ((.14, .050), (.20, .040), (.265, .018)))):
+    for up_, J, zs in ((1, UP, ((.19, .098), (.27, .082), (.35, .028))), (0, LO, ((.19, .085), (.27, .072), (.325, .022)))):
         for i, (z, x) in enumerate(zs):
             zz = [q[1] for q in J]; y = float(np.interp(z, zz, [q[0] for q in J])); r = float(np.interp(z, zz, [q[2] for q in J]))
-            r = max(r if z <= zz[-1] else math.sqrt(max(0, r*r-(z-zz[-1])**2)), x+.005)
+            r = max(r if z <= zz[-1] else math.sqrt(max(0, r*r-(z-zz[-1])**2)), x+.005, .05)
             h = math.sqrt(r*r-x*x)
             if up_:
-                e = max(y-h, 1.0+(z-.03)*.243); a, b = e+.016, e-.034
+                e = max(y-h, 1.005+(z-.02)*.333); a, b = e+.016, e-.046
             else:
-                e = min(y+h, 1.0-(z-.03)*.221); a, b = e-.016, e+.030
-            teeth.append(spl(f"tooth{up_}_{i}", [(x, a, z, .019), (x, b, z, .010)], W, **m_))
-    eyes = [ball("white", [.100, 1.262, .122], .062, W, **m_), ball("iris", [.104, 1.262, .150], .032, "#2a1c10", **m_)]
-    nostrils = [ball("nostril", [.038, 1.205, .325], [.030, .022, .030], IN, **m_)]
+                e = min(y+h, 1.005-(z-.02)*.229); a, b = e-.016, e+.042
+            teeth.append(spl(f"tooth{up_}_{i}", [(x, a, z, .021), (x, b, z, .010)], W, **m_))
+    eyes = [ball("white", [.100, 1.292, .122], .062, W, **m_), ball("iris", [.104, 1.292, .150], .032, "#2a1c10", **m_)]
+    nostrils = [ball("nostril", [.038, 1.240, .335], [.030, .022, .030], IN, **m_)]
     belly = over_("belly", trunk, [disc("where", [0, .66, .2], .25, .40, .4, L_)], .010, L_, .006, cuts=[grp("plates", [bx(f"l{i}", -.2, .2, y, y+.009, -.3, .4, L_) for i, y in enumerate((.56, .65, .74))], mode="sub", blend=.006)])
     tail = [spl("tail", [(0, .56, -.14, .105), (.03, .30, -.29, .085), (.14, .13, -.43, .066), (.33, .065, -.46, .046), (.50, .085, -.36, .020)], C, .04)]
     def spike(n, p, ang, h=.085, r=.034):
         return lathe(n, list(p), [[r, -.02], [r*.55, h*.55], [.008, h]], SP, rotate=[ang, 0, 0])
-    spikes = [spike("s0", (0, 1.262, -.04), 0), spike("s1", (0, 1.215, -.140), -40), spike("s2", (0, 1.085, -.200), -88), spike("s3", (0, .80, -.160), -80, .075), spike("s4", (0, .66, -.200), -90, .075),
+    spikes = [spike("s0", (0, 1.288, -.04), 0), spike("s1", (0, 1.240, -.140), -40), spike("s2", (0, 1.11, -.200), -88), spike("s3", (0, .80, -.160), -80, .075), spike("s4", (0, .66, -.200), -90, .075),
               spike("s5", (.015, .415, -.285), -55, .07, .03), spike("s6", (.085, .255, -.385), -35, .062, .028), spike("s7", (.23, .145, -.47), -20, .055, .025)]
     suit = [grp("suit", [*trunk, *legs, *arms, *feet, *hands, *head, *tail, *mouth], blend=.02), belly, *teeth, *eyes, *nostrils, *toes, *claws, *spikes, *cuffs]
     return "Child's dinosaur costume 1.35 m: onesie whose hood is a toothed dinosaur head, pale plated belly, clawed hands and feet, spikes and tail", [cloth("Fur", "fur", suit)], PARTY
@@ -360,7 +360,8 @@ def firefighter_uniform():
     trousers = Lg.done([*knees, *pk, lb("tape", 1.45, 2.15, YE, .09), lb("tape_s", 1.68, 1.92, SI, .13)], [], hem=1.0)
     T = Top(C, S=7.6, hw=2.12, ww=1.98, cw=2.18, d=1.18, r=(.76, .54), end=1.5, out=3.15, wall_=.17)
     y_ = 1.0
-    tape = [T.band("tape", .75, 1.55, YE, .10), T.band("tape_s", 1.02, 1.28, SI, .14), T.band("chest", 4.15, 4.85, YE, .09), T.band("chest_s", 4.38, 4.62, SI, .13)]
+    both = lambda n, rows, c, g: T.patch(n, [box(f"b{i}", [0, (p_+q_)/2, 0], [18, q_-p_, 9], c) for i, (p_, q_) in enumerate(rows)], c, g)
+    tape = [both("tape", ((.75, 1.55), (4.15, 4.85)), YE, .095), both("tape_s", ((1.02, 1.28), (4.38, 4.62)), SI, .135)]
     arms_ = list(T.sleeves)
     for i, (n, a, b, c, g) in enumerate((("sl", 2.2, 2.9, YE, .08), ("sl_s", 2.43, 2.67, SI, .12))):
         tape.append(over_(n, arms_, [box(f"b{sg}", [sg*3.3, (a+b)/2, 0], [2.6, b-a, 6], c) for sg in (1, -1)], g, c, .02))

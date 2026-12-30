@@ -1,0 +1,309 @@
+{
+ "about": "Steak knife: serrated pointed blade and a shaped steel handle",
+ "tags": {
+  "schema": 1,
+  "is": "steak_knife",
+  "mount": "surface",
+  "layers": {
+   "Steel": {
+    "material": "stainless_steel"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "blade",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "flat",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        90,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          -0.054,
+          0.0025,
+          -0.0075
+         ],
+         "size": [
+          0.132,
+          0.022,
+          0.003
+         ],
+         "color": "#c9cdd1",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge0",
+         "brush": "cube",
+         "at": [
+          -0.00962,
+          0.46978,
+          -0.0075
+         ],
+         "size": [
+          0.96,
+          0.96,
+          0.96
+         ],
+         "color": "#c9cdd1",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          82.1709
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge3",
+         "brush": "cube",
+         "at": [
+          -0.03067,
+          -0.46695,
+          -0.0075
+         ],
+         "size": [
+          0.96,
+          0.96,
+          0.96
+         ],
+         "color": "#c9cdd1",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -90.7957
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge5",
+         "brush": "cube",
+         "at": [
+          -0.02726,
+          -0.46106,
+          -0.0075
+         ],
+         "size": [
+          0.96,
+          0.96,
+          0.96
+         ],
+         "color": "#c9cdd1",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -80.0738
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge6",
+         "brush": "cube",
+         "at": [
+          0.11395,
+          0.42936,
+          -0.0075
+         ],
+         "size": [
+          0.96,
+          0.96,
+          0.96
+         ],
+         "color": "#c9cdd1",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          62.5256
+         ],
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "tooth",
+       "brush": "cylinder",
+       "at": [
+        -0.0558,
+        0.0075,
+        0.017
+       ],
+       "size": [
+        0.0084,
+        0.02,
+        0.0084
+       ],
+       "color": "#c9cdd1",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         13,
+         1,
+         1
+        ],
+        "steps": [
+         0.0072,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "collar",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "c",
+       "points": [
+        [
+         0.06,
+         0.085,
+         0.02,
+         0.125
+        ],
+        [
+         0.22,
+         0.085,
+         0.01,
+         0.085
+        ],
+        [
+         0.36,
+         0.085,
+         0.0,
+         0.085
+        ]
+       ],
+       "color": "#a4a9ae",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0.21,
+        0.085,
+        0.0
+       ],
+       "size": [
+        0.34,
+        0.15,
+        0.6
+       ],
+       "color": "#a4a9ae",
+       "round": 0,
+       "blend": 0.03,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "grip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "g",
+       "points": [
+        [
+         0.3,
+         0.085,
+         0.0,
+         0.082
+        ],
+        [
+         0.65,
+         0.085,
+         -0.02,
+         0.115
+        ],
+        [
+         0.95,
+         0.085,
+         0.0,
+         0.088
+        ],
+        [
+         1.16,
+         0.085,
+         0.03,
+         0.122
+        ]
+       ],
+       "color": "#c9cdd1",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "flat",
+       "brush": "cube",
+       "at": [
+        0.8,
+        0.085,
+        0.0
+       ],
+       "size": [
+        1.2,
+        0.17,
+        0.6
+       ],
+       "color": "#c9cdd1",
+       "round": 0,
+       "blend": 0.04,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

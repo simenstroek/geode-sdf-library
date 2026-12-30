@@ -1,0 +1,363 @@
+{
+ "about": "Hot dog costume 1.45 m: a tall sausage with a face opening between two bun halves, a mustard zigzag down the front and brown sleeves",
+ "tags": {
+  "schema": 1,
+  "is": "hot_dog_costume",
+  "mount": "ground",
+  "layers": {
+   "Foam": {
+    "material": "foam",
+    "hollow": true
+   },
+   "Cloth": {
+    "material": "cotton",
+    "hollow": true
+   }
+  },
+  "setting": [
+   "home",
+   "shop"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Foam",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "sausage",
+       "points": [
+        [
+         0.0,
+         0.135,
+         0.05,
+         0.135
+        ],
+        [
+         0.0,
+         0.45,
+         0.075,
+         0.145
+        ],
+        [
+         0.0,
+         1.0,
+         0.075,
+         0.145
+        ],
+        [
+         0.0,
+         1.31,
+         0.05,
+         0.135
+        ]
+       ],
+       "color": "#c4532f",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "face",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.155,
+        0.22
+       ],
+       "size": [
+        0.165,
+        0.215,
+        0.3
+       ],
+       "color": "#3a1a12",
+       "round": 0,
+       "blend": 0.015,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "bun",
+     "points": [
+      [
+       0.155,
+       0.3,
+       0.0,
+       0.105
+      ],
+      [
+       0.19,
+       0.5,
+       0.005,
+       0.135
+      ],
+      [
+       0.195,
+       0.95,
+       0.005,
+       0.135
+      ],
+      [
+       0.16,
+       1.16,
+       0.0,
+       0.1
+      ]
+     ],
+     "color": "#d8963f",
+     "blend": 0,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "crumb",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "where",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "where",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.725,
+          0.2325
+         ],
+         "size": [
+          0.64,
+          1.25,
+          0.335
+         ],
+         "color": "#f0cf85",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "skin",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.012,
+       "children": [
+        {
+         "name": "bun",
+         "points": [
+          [
+           0.155,
+           0.3,
+           0.0,
+           0.113
+          ],
+          [
+           0.19,
+           0.5,
+           0.005,
+           0.143
+          ],
+          [
+           0.195,
+           0.95,
+           0.005,
+           0.143
+          ],
+          [
+           0.16,
+           1.16,
+           0.0,
+           0.108
+          ]
+         ],
+         "color": "#f0cf85",
+         "blend": 0,
+         "curvature": 1,
+         "mirror": "x"
+        }
+       ],
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "mustard",
+     "points": [
+      [
+       -0.062,
+       0.29,
+       0.222,
+       0.026
+      ],
+      [
+       0.062,
+       0.39,
+       0.222,
+       0.026
+      ],
+      [
+       -0.062,
+       0.49,
+       0.222,
+       0.026
+      ],
+      [
+       0.062,
+       0.59,
+       0.222,
+       0.026
+      ],
+      [
+       -0.062,
+       0.69,
+       0.222,
+       0.026
+      ],
+      [
+       0.062,
+       0.79,
+       0.222,
+       0.026
+      ],
+      [
+       -0.062,
+       0.89,
+       0.222,
+       0.026
+      ],
+      [
+       0.062,
+       0.99,
+       0.222,
+       0.026
+      ]
+     ],
+     "color": "#f3c318",
+     "blend": 0.004,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Cloth",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "sleeve",
+     "points": [
+      [
+       0.22,
+       0.93,
+       -0.04,
+       0.065
+      ],
+      [
+       0.33,
+       0.74,
+       -0.02,
+       0.055
+      ],
+      [
+       0.385,
+       0.5,
+       0.0,
+       0.05
+      ]
+     ],
+     "color": "#6b3a2c",
+     "blend": 0.02,
+     "curvature": 1,
+     "mirror": "x"
+    },
+    {
+     "name": "cuff",
+     "at": [
+      0.386,
+      0.5,
+      0.0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.04278,
+         -0.01576
+        ],
+        [
+         0.05131,
+         -0.01131
+        ],
+        [
+         0.056,
+         0.0
+        ],
+        [
+         0.05131,
+         0.01131
+        ],
+        [
+         0.04278,
+         0.01576
+        ]
+       ],
+       "color": "#502b21",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04864,
+        0.064,
+        0.04864
+       ],
+       "color": "#502b21",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -70,7 +70,7 @@ def scaffolding():
     S1, S2, W_ = "#a9aeb2", "#8b9095", "#c9a56e"
     X, Z, H, r = .65, 1.2, 3.4, .03
     tubes = [rod("post", [X, .02, Z], [X, H, Z], .034, S1, mirror="xz"), box("foot", [X, .012, Z], [.18, .025, .18], S2, mirror="xz"),
-             cyl("collar", [X, .25, Z], .048, .06, S2, mirror="xz", repeat=lin(1, 7, 1, 0, .5, 0)), cyl("cap", [X, H, Z], .042, .05, S2, mirror="xz")]
+             cyl("collar", [X, 1.75, Z], .048, .06, S2, mirror="xz", repeat=lin(1, 7, 1, 0, .5, 0)), cyl("cap", [X, H, Z], .042, .05, S2, mirror="xz")]
     for y in (.25, 2.25, 2.82, H-.08):
         tubes += [rod("long", [X, y, -Z], [X, y, Z], r, S1, mirror="x"), rod("cross", [-X, y, Z], [X, y, Z], r, S1, mirror="z")]
     tubes += [rod("brace1", [X, .25, -Z], [X, 2.2, Z], .024, S1, mirror="x"), rod("brace2", [X, .25, Z], [X, 2.2, -Z], .024, S1, mirror="x"),
@@ -80,8 +80,8 @@ def scaffolding():
     ladder = [beam("rail", (x, .02, zf+.3), (x, 2.33, zf-.03), .045, .06, S2, .008) for x in (-.38, .02)]
     ladder += [rod(f"rung{i}", [-.38, .28+i*.26, zf+.3-.33*(.26+i*.26)/2.31], [.02, .28+i*.26, zf+.3-.33*(.26+i*.26)/2.31], .02, S2) for i in range(8)]
     ladder += [rod("hook", [x, 2.29, zf-.02], [x, 2.29, Z-.01], .022, S2) for x in (-.38, .02)]
-    deck = [box("boards", [0, 2.3, 0], [2*X-.05, .06, 2*Z+.02], W_, round=.008), box("gap", [0, 2.33, 0], [.018, .03, 2*Z+.1], W_, mode="sub", repeat=None) ]
-    deck[1] = grp("gaps", [box("gap", [x, 2.33, 0], [.016, .03, 2.6], W_) for x in (-.31, 0, .31)], mode="sub")
+    deck = [box("boards", [0, 2.3, 0], [2*X-.05, .06, 2*Z+.02], W_, round=.008),
+            grp("gaps", [box("gap", [x, 2.33, 0], [.016, .03, 2.6], W_) for x in (-.31, 0, .31)], mode="sub")]
     toe = [box("toe_side", [X-.01, 2.33, 0], [.035, .15, 2*Z], S2, mirror="x"), box("toe_end", [0, 2.33, Z-.01], [2*X, .15, .035], S2, mirror="z")]
     return "Scaffold tower: four tube posts on base plates, braces, a plank deck with toe boards, guard rails and a ladder", [
         layer("Steel", "steel", tubes+ladder+toe, hollow=True), layer("Wood", "lumber", deck)]
@@ -102,11 +102,11 @@ def jersey_barrier():
 @piece("portable_toilet")
 def portable_toilet():
     # 1.12 x 1.15 m, 2.35 m high; door to +z, vent pipe at the back
-    G, G2, WH, D = "#a3a8ac", "#8c9196", "#e8e8e4", "#4b4e52"
+    G, G2, WH, D = "#b6bbbf", "#9ba0a5", "#e8e8e4", "#4b4e52"
     walls = [box("shell", [0, 1.1, 0], [1.1, 1.96, 1.12], G, round=.05), box("room", [0, 1.1, 0], [1.0, 1.9, 1.02], G, mode="sub"),
              box("doorway", [.02, 1.06, .56], [.74, 1.82, .2], G, mode="sub"),
              grp("side_panel", [box("p", [.55, y, 0], [.05, .72, .82], G, round=.02) for y in (.62, 1.5)], mode="sub", mirror="x"),
-             box("side_rib", [.53, .62, -.2], [.04, .52, .09], G, round=.012, repeat=lin(1, 1, 3, 0, 0, .2), mirror="x"),
+             box("side_rib", [.53, .62, 0], [.04, .52, .09], G, round=.012, repeat=lin(1, 1, 3, 0, 0, .2), mirror="x"),
              box("back_panel", [0, 1.12, -.56], [.78, 1.55, .05], G, mode="sub", round=.02),
              box("corner", [.525, 1.1, .535], [.09, 1.98, .09], G2, round=.025, mirror="xz"),
              box("vent_slot", [-.26, 1.99, .565], [.3, .025, .04], D, repeat=lin(1, 2, 1, 0, -.05, 0))]
@@ -115,13 +115,12 @@ def portable_toilet():
             box("panel", [.02, .62, .562], [.44, .5, .025], G, round=.012), box("panel2", [.02, 1.33, .562], [.44, .76, .025], G, round=.012),
             box("frame_l", [-.3, 1.06, .572], [.035, 1.74, .025], WH), box("frame_r", [.34, 1.06, .572], [.035, 1.74, .025], WH)]
     handle = [box("plate", [.3, 1.12, .59], [.08, .15, .03], D, round=.012), box("grip", [.27, 1.12, .61], [.1, .03, .03], D, round=.01),
-              box("hinge", [-.34, 1.06, .582], [.035, .12, .025], D, repeat=lin(1, 3, 1, 0, .6, 0), at_=None) ]
-    handle[2] = grp("hinges", [box("h", [-.335, y, .578], [.035, .12, .025], D) for y in (.4, 1.06, 1.72)])
+              grp("hinges", [box("h", [-.335, y, .578], [.035, .12, .025], D) for y in (.4, 1.06, 1.72)])]
     base = [box("skid", [0, .08, 0], [1.16, .12, 1.18], G2, round=.025), box("fork", [.3, .03, 0], [.2, .07, 1.2], G2, mirror="x"),
             box("block", [.54, .09, .54], [.14, .18, .14], G2, round=.02, mirror="xz")]
     roof = [box("eave", [0, 2.1, 0], [1.18, .1, 1.2], WH, round=.03),
             grp("dome", [cyl("arc", [0, 1.42, 0], .92, 1.12, WH, axis="z"), box("clip", [0, 2.24, 0], [1.1, .2, 1.14], WH, mode="intersect", blend=.03)]),
-            box("rib", [0, 2.335, .2], [.8, .03, .09], WH, round=.012, repeat=lin(1, 1, 3, 0, 0, -.22))]
+            box("rib", [0, 2.335, 0], [.8, .03, .09], WH, round=.012, repeat=lin(1, 1, 3, 0, 0, -.22))]
     pipe = [cyl("pipe", [-.34, 2.35, -.36], .055, .4, D), cyl("pipe_cap", [-.34, 2.56, -.36], .07, .05, D, round=.2)]
     return "Portable toilet cabin: grey moulded walls, arched door with handle, white curved roof, vent pipe, skid foot", [
         layer("Plastic", "plastic", walls+base, hollow=True), layer("Plastic_door", "plastic", door, hollow=True),
@@ -160,11 +159,10 @@ def construction_crane():
         steel.append(rod(f"c{i}", [x-p/2, y0, -z0], [x-p/2, y0, z0], .09, Y))
     steel += [box("counter_jib", [-4.2, 19.0, 0], [8.0, .28, 1.7], Y, round=.05),
               rod("rail", [-8.1, 19.9, .8], [-1.2, 19.9, .8], .09, Y, mirror="z"),
-              rod("stanchion", [-8.1, 19.0, .8], [-8.1, 19.9, .8], .09, Y, mirror="z", repeat=lin(5, 1, 1, 1.7, 0, 0))]
+              rod("stanchion", [-4.7, 19.0, .8], [-4.7, 19.9, .8], .09, Y, mirror="z", repeat=lin(5, 1, 1, 1.7, 0, 0))]
     cables = [rod("stay_long", [0, 24, 0], [14.0, y1, 0], .11, K), rod("stay_short", [0, 24, 0], [7.0, y1, 0], .11, K),
               rod("stay_back", [0, 24, 0], [-7.6, 19.1, .65], .11, K, mirror="z")]
-    weights = [box("block", [-7.4, 18.2, 0], [1.1, 1.5, 1.5], "#a9a79f", round=.06), box("slot", [-7.4, 18.2, 0], [.14, 2, 1.7], "#a9a79f", mode="sub", repeat=None)]
-    weights = weights[:1] + [box("groove", [-7.4, 18.2, .75], [.12, 1.6, .16], "#a9a79f", mode="sub")]
+    weights = [box("block", [-7.4, 18.2, 0], [1.1, 1.5, 1.5], "#a9a79f", round=.06), box("groove", [-7.4, 18.2, .75], [.12, 1.6, .16], "#a9a79f", mode="sub")]
     motor = [box("winch", [-6.0, 19.55, 0], [1.8, .9, 1.3], G, round=.12), box("winch_cab", [-7.5, 19.5, 0], [1.0, .8, 1.2], G, round=.06)]
     cab = [box("cab", [1.35, 17.15, .95], [1.5, 1.8, 1.4], WH, round=.18), box("glass_cut_f", [1.6, 17.3, 1.66], [.85, 1.15, .2], WH, mode="sub"),
            box("glass_cut_s", [2.12, 17.3, .95], [.2, 1.15, 1.05], WH, mode="sub"), box("cab_floor", [1.0, 16.2, .8], [1.9, .2, 1.3], Y),
@@ -179,7 +177,7 @@ def construction_crane():
         layer("Steel_jib", "steel", steel, hollow=True, finish="painted"), layer("Steel_cable", "steel", cables+trolley+motor, hollow=True),
         layer("Concrete", "concrete", weights), layer("Enamel_cab", "enamel", cab, hollow=True), layer("Glass", "clear_glass", glass),
         layer("Steel_hook", "steel", hook, hollow=True)], {
-        "parts": {"jib": part(["Steel_jib", "Steel_cable", "Concrete", "Enamel_cab", "Glass", "Steel_hook"], "hinge", [0, 18, 0], [0, 1, 0]), "hook": part(["Steel_hook"], "slide", [hx, 9.3, 0], [0, 1, 0], on="jib")}}
+        "parts": {"jib": part(["Steel_jib", "Steel_cable", "Concrete", "Enamel_cab", "Glass"], "hinge", [0, 18, 0], [0, 1, 0]), "hook": part(["Steel_hook"], "slide", [hx, 9.3, 0], [0, 1, 0], on="jib")}}
 
 
 @piece("dump_truck")
@@ -187,16 +185,16 @@ def dump_truck():
     # three-axle tipper 8.3 m long, 2.55 m wide, 3.3 m high; cab to +z
     R, BED_IN, CH = .56, "#8a6a4a", "#3c3e42"
     w_layers, parts = wheels([(1.05, 2.75), (-1.05, 2.75), (1.03, -1.55), (-1.03, -1.55), (1.03, -2.95), (-1.03, -2.95)], R, .42, "#8f897c")
-    frame = [box("rail", [.45, .95, -.2], [.16, .3, 7.6], CH, mirror="x"), box("cross", [0, .95, -.5], [.9, .2, .25], CH, repeat=lin(1, 1, 3, 0, 0, -1.5)),
+    frame = [box("rail", [.45, .95, -.2], [.16, .3, 7.6], CH, mirror="x"), box("cross", [0, .95, -2.0], [.9, .2, .25], CH, repeat=lin(1, 1, 3, 0, 0, -1.5)),
              rod("axle", [-1.0, R, 2.75], [1.0, R, 2.75], .09, CH), rod("axle2", [-1.0, R, -1.55], [1.0, R, -1.55], .11, CH), rod("axle3", [-1.0, R, -2.95], [1.0, R, -2.95], .11, CH),
              box("spring", [.45, .7, -2.25], [.18, .25, 1.9], CH, mirror="x"), box("spring_f", [.45, .7, 2.75], [.18, .25, .8], CH, mirror="x"),
              box("step", [1.12, .62, 2.0], [.3, .07, .55], CH, mirror="x"), box("step_hang", [1.05, .85, 2.0], [.08, .5, .4], CH, mirror="x"),
              box("bumper", [0, .9, 3.98], [2.52, .52, .34], CH, round=.09),
              box("slot", [0, .85, 4.15], [1.0, .16, .1], CH, mode="sub"),
-             grp("fender", [cyl("o", [1.02, R, 2.75], .74, .5, CH, axis="x"), cyl("i", [1.02, R, 2.75], .63, 1, CH, axis="x", mode="sub"), box("cut", [1.02, .2, 2.75], [1, .9, 2], CH, mode="sub")], mirror="x"),
+             grp("fender", [cyl("o", [1.02, R, 2.75], .74, .5, CH, axis="x"), cyl("i", [1.02, R, 2.75], .63, 1, CH, axis="x", mode="sub"), box("cut", [1.02, 0, 2.75], [1, 1.34, 2], CH, mode="sub")], mirror="x"),
              box("mudflap", [1.03, .75, -3.66], [.42, .65, .06], CH, mirror="x"), box("tail", [0, 1.0, -3.98], [2.3, .24, .12], CH, round=.03),
              box("cab_mount", [0, 1.12, 2.8], [1.6, .2, 1.4], CH)]
-    tank = [cyl("tank", [.98, .86, .5], .33, 1.0, "#a7abae", axis="z", round=.05), box("strap", [.98, .86, .2], [.69, .69, .06], "#7a7e82", round=.3, repeat=lin(1, 1, 2, 0, 0, .6)),
+    tank = [cyl("tank", [.98, .86, .5], .33, 1.0, "#a7abae", axis="z", round=.05), box("strap", [.98, .86, .5], [.69, .69, .06], "#7a7e82", round=.3, repeat=lin(1, 1, 2, 0, 0, .6)),
             box("tank_hang", [.62, .95, .5], [.3, .15, .8], "#7a7e82"), box("battery", [-.95, .85, .5], [.55, .55, .9], "#7a7e82", round=.08)]
     body = prism("cab", [(1.95, 1.15), (3.95, 1.15), (3.95, 2.1), (3.72, 3.05), (1.95, 3.05)], -1.23, 1.23, YEL, soft=.1)
     cab = [body,
@@ -206,7 +204,7 @@ def dump_truck():
            grp("door_gap", [box("l", [1.23, 1.85, z], [.05, 1.9, .025], YEL) for z in (2.5, 3.6)], mode="sub", mirror="x"),
            box("grille_recess", [0, 1.63, 3.96], [1.8, .6, .1], YEL, mode="sub"),
            box("roof_rib", [.4, 3.06, 2.7], [.18, .06, 1.2], YEL, round=.025, mirror="x")]
-    trim = [box("grille_back", [0, 1.63, 3.89], [1.82, .62, .05], CH), box("slat", [0, 1.46, 3.93], [1.72, .07, .05], CH, repeat=lin(1, 3, 1, 0, .17, 0)),
+    trim = [box("grille_back", [0, 1.63, 3.89], [1.82, .62, .05], CH), box("slat", [0, 1.63, 3.93], [1.72, .07, .05], CH, repeat=lin(1, 3, 1, 0, .17, 0)),
             box("visor", [0, 3.0, 3.76], [2.3, .12, .3], CH, round=.04),
             box("handle", [1.25, 2.0, 2.7], [.05, .08, .24], CH, mirror="x"),
             rod("mirror_arm", [1.2, 2.3, 3.72], [1.45, 2.4, 3.88], .045, CH, mirror="x"), box("mirror", [1.47, 2.45, 3.9], [.14, .55, .24], CH, round=.05, mirror="x"),
@@ -217,7 +215,7 @@ def dump_truck():
     zb0, zb1 = -4.15, 1.72
     bed = [prism("tub", [(zb0+.45, 1.3), (zb1, 1.3), (zb1, 2.95), (zb0, 2.75), (zb0, 1.75)], -1.28, 1.28, YEL, soft=.03),
            prism("hollow", [(zb0+.55, 1.42), (zb1-.12, 1.42), (zb1-.12, 3.6), (zb0+.09, 3.6), (zb0+.09, 1.82)], -1.17, 1.17, BED_IN, mode="sub"),
-           box("rib", [1.29, 2.05, -3.15], [.08, 1.15, .14], YEL, round=.025, repeat=lin(1, 1, 5, 0, 0, 1.1), mirror="x"),
+           box("rib", [1.29, 2.05, -.95], [.08, 1.15, .14], YEL, round=.025, repeat=lin(1, 1, 5, 0, 0, 1.1), mirror="x"),
            beam("top_rim", (1.24, 2.73, zb0), (1.24, 2.93, zb1), .15, .14, YEL, .03, mirror="x"),
            box("bottom_rim", [1.25, 1.37, -.98], [.12, .14, 5.3], YEL_D, round=.02, mirror="x"),
            box("shield", [0, 3.24, 1.92], [2.5, .1, .85], YEL, round=.025),
@@ -241,11 +239,11 @@ def front_loader():
                box("tower", [.45, 1.6, .5], [.22, 1.3, .7], YEL, round=.07, mirror="x"), box("tower_x", [0, 1.45, .35], [.9, .4, .35], YEL, round=.05)]
     hood = [prism("hood", [(-3.55, 1.2), (-1.55, 1.2), (-1.55, 2.45), (-3.0, 2.45), (-3.55, 2.05)], -.82, .82, YEL, soft=.14),
             box("weight", [0, 1.15, -3.55], [1.9, .8, .5], YEL, round=.18), box("deck", [0, 1.55, -.95], [1.9, .25, 1.5], YEL, round=.05),
-            grp("fender", [cyl("o", [1.05, R, -2.1], 1.08, .68, YEL, axis="x"), cyl("i", [1.05, R, -2.1], .96, 1, YEL, axis="x", mode="sub"), box("cut", [1.05, .7, -2.1], [1, 1.8, 3], YEL, mode="sub")], mirror="x")]
+            grp("fender", [cyl("o", [1.05, R, -2.1], 1.08, .68, YEL, axis="x"), cyl("i", [1.05, R, -2.1], .96, 1, YEL, axis="x", mode="sub"), box("cut", [1.05, .3, -2.1], [1, 2.6, 3], YEL, mode="sub")], mirror="x")]
     louvre = [box("louvre", [.83, 1.95, -2.9], [.05, .7, .07], CH, repeat=lin(1, 1, 5, 0, 0, .17), mirror="x"), box("rad", [0, 1.85, -3.56], [1.2, .7, .05], CH),
               cyl("exhaust", [.5, 2.85, -2.0], .11, 1.0, CH), cyl("exhaust_tip", [.5, 3.36, -2.06], .11, .2, CH, rotate=[-35, 0, 0]),
               box("ladder_rail", [1.02, 1.05, -.62], [.07, 1.05, .07], CH), box("ladder_rail2", [1.02, 1.05, -1.12], [.07, 1.05, .07], CH),
-              box("rung", [1.02, .58, -.87], [.14, .07, .55], CH, repeat=lin(1, 3, 1, 0, .38, 0)), box("ladder_hang", [.85, 1.45, -.87], [.4, .08, .6], CH)]
+              box("rung", [1.02, .96, -.87], [.14, .07, .55], CH, repeat=lin(1, 3, 1, 0, .38, 0)), box("ladder_hang", [.85, 1.45, -.87], [.4, .08, .6], CH)]
     cabf = [box("cab_floor", [0, 1.75, -.85], [1.6, .2, 1.45], CH, round=.04),
             prism("frame", [(-1.57, 1.8), (-.15, 1.8), (-.28, 3.38), (-1.5, 3.38)], -.76, .76, CH, soft=.05),
             prism("win_side", [(-1.45, 1.98), (-.3, 1.98), (-.39, 3.24), (-1.39, 3.24)], -1, 1, CH, mode="sub"),
@@ -265,14 +263,13 @@ def front_loader():
     outline = [(2.62, .12), (3.05, 0), (4.1, 0), (4.1, .1), (3.45, .98), (3.1, 1.22), (2.62, 1.22)]
     bucket = [prism("bucket", outline, -1.45, 1.45, BK, soft=.04),
               prism("scoop", [(2.74, .2), (3.1, .1), (4.6, .1), (4.6, 1.6), (3.14, 1.1), (2.74, 1.1)], -1.37, 1.37, "#80603a", soft=.12, mode="sub"),
-              prism("tooth", [(4.02, 0), (4.34, 0), (4.34, .03), (4.02, .11)], -.07, .07, "#77787a", repeat=lin(7, 1, 1, .45, 0, 0))]
-    bucket[2] = grp("teeth", [prism(f"tooth{i}", [(4.02, 0), (4.34, 0), (4.34, .035), (4.02, .11)], -1.35+i*.45-.07, -1.35+i*.45+.07, "#8a7a62") for i in range(7)])
+              grp("teeth", [prism(f"tooth{i}", [(4.02, 0), (4.34, 0), (4.34, .035), (4.02, .11)], -1.35+i*.45-.07, -1.35+i*.45+.07, "#8a7a62") for i in range(7)])]
     parts["boom"] = part(["Steel_boom"], "hinge", [0, 2.0, .45], [1, 0, 0])
     parts["bucket"] = part(["Steel_bucket"], "hinge", [0, .62, 2.85], [1, 0, 0], on="boom")
     return "Wheel loader: four lugged tyres, engine hood and counterweight, glazed cab with yellow roof, lift arms and a wide empty toothed bucket", [
         layer("Steel_frame", "steel", chassis, hollow=True, finish="painted"), layer("Steel_body", "steel", hood+roof, hollow=True, finish="painted"),
         layer("Steel_dark", "steel", louvre+cabf, hollow=True, finish="painted"), layer("Glass", "clear_glass", glass),
-        layer("Steel_boom", "steel", boom, hollow=True, finish="painted"), layer("Steel_bucket", "steel", bucket, hollow=True)] + w_layers, {"parts": parts, "aka": []} if False else {"parts": parts}
+        layer("Steel_boom", "steel", boom, hollow=True, finish="painted"), layer("Steel_bucket", "steel", bucket, hollow=True)] + w_layers, {"parts": parts}
 
 
 @piece("bobcat_loader")
@@ -295,8 +292,8 @@ def bobcat_loader():
             box("roof", [0, 2.06, -.22], [1.16, .12, 1.12], CH, round=.04),
             box("seat", [0, 1.1, -.38], [.42, .1, .4], CH, round=.04), box("seat_back", [0, 1.4, -.58], [.42, .55, .1], CH, round=.04), box("seat_post", [0, .98, -.4], [.2, .25, .2], CH),
             box("lever", [.25, 1.15, -.1], [.04, .5, .04], CH, mirror="x"),
-            box("mesh_v", [.53, 1.47, -.45], [.025, .9, .025], CH, repeat=lin(1, 1, 5, 0, 0, .17), mirror="x"),
-            box("mesh_h", [.53, 1.25, -.21], [.025, .025, 1.02], CH, repeat=lin(1, 3, 1, 0, .22, 0), mirror="x"),
+            box("mesh_v", [.53, 1.47, -.11], [.025, .9, .025], CH, repeat=lin(1, 1, 5, 0, 0, .17), mirror="x"),
+            box("mesh_h", [.53, 1.47, -.21], [.025, .025, 1.02], CH, repeat=lin(1, 3, 1, 0, .22, 0), mirror="x"),
             beam("door_bar", (0, 1.0, .49), (0, 1.95, .32), .03, .03, CH, .005),
             box("door_rail", [0, 1.22, .45], [1.0, .035, .035], CH),
             box("grille", [0, .98, -1.46], [.8, .48, .05], CH), box("lamp_case", [.42, 1.99, .34], [.2, .14, .12], CH, round=.03, mirror="x")]
@@ -316,19 +313,19 @@ def bobcat_loader():
 
 @piece("steel_beam")
 def steel_beam():
-    # I beam 3 m long, 32 cm high, 17 cm flanges; runs along z, the cross section faces front
-    C, C2 = "#857068", "#72564a"
-    flanges = [box("flange", [0, y, 0], [.17, .038, 3.0], C, round=.005) for y in (.019, .301)]
-    web = [box("web", [0, .16, 0], [.032, .252, 3.0], C2),
-           box("fillet", [.018, .04, 0], [.022, .022, 3.0], C2, rotate=[0, 0, 45], mirror="x"), box("fillet_t", [.018, .28, 0], [.022, .022, 3.0], C2, rotate=[0, 0, 45], mirror="x")]
+    # I beam 1.8 m long, 32 cm high, 17 cm flanges; runs along z, the cross section faces front
+    C, C2 = "#9d857a", "#86685a"
+    flanges = [box("flange", [0, y, 0], [.2, .038, 1.8], C, round=.005) for y in (.019, .301)]
+    web = [box("web", [0, .16, 0], [.032, .252, 1.8], C2),
+           box("fillet", [.018, .04, 0], [.022, .022, 1.8], C2, rotate=[0, 0, 45], mirror="x"), box("fillet_t", [.018, .28, 0], [.022, .022, 1.8], C2, rotate=[0, 0, 45], mirror="x")]
     return "Steel girder of I section, rusty mill finish", [layer("Steel", "steel", flanges, rough=.6), layer("Steel_web", "steel", web, rough=.7)]
 
 
 @piece("rebar_bundle")
 def rebar_bundle():
-    # 19 ribbed bars 2 m long, 36 mm thick, hex packed, two wire ties; bars run along z
+    # 19 ribbed bars 1.5 m long, 50 mm thick, hex packed, two wire ties; bars run along z
     C, C2, T = "#6f7278", "#85888e", "#7a523a"
-    r, d = .022, .043
+    r, d = .028, .055
     bars, ribs = [], []
     k = 0
     rows = [3, 4, 5, 4, 3]
@@ -337,12 +334,13 @@ def rebar_bundle():
         for i in range(n):
             x = (i-(n-1)/2)*d; off = ((k*7) % 5-2)*.016; k += 1
             col = C if k % 3 else C2
-            bars.append(rod(f"bar{k}", [x, y, -.95+off], [x, y, .95+off], r*.9, col))
-            ribs.append(cyl(f"rib{k}", [x, y, off], r*1.06, .016, col, axis="z", repeat=lin(1, 1, 24, 0, 0, .075)))
-            ribs[-1] = grp(f"ribs{k}", [cyl("rib", [x, y, off-.8625], r*1.08, .018, col, axis="z")], repeat=lin(1, 1, 24, 0, 0, .075))
+            bars.append(rod(f"bar{k}", [x, y, -.72+off], [x, y, .72+off], r*.9, col))
+            ribs.append(cyl(f"rib{k}", [x, y, 0], r*1.09, .02, col, axis="z"))
+    bars.append(grp("ribs", ribs, repeat=lin(1, 1, 11, 0, 0, .12)))
+    ribs = []
     cy = r+.004+2*d*.87
-    ties = [torus(f"tie{i}", [0, cy, z], .108, .011, T, axis="z") for i, z in enumerate((-.52, .52))]
-    ties += [box("twist", [.0, cy+.113, z], [.022, .045, .022], T, rotate=[0, 0, 30]) for z in (-.52, .52)]
+    ties = [torus(f"tie{i}", [0, cy, z], .138, .013, T, axis="z") for i, z in enumerate((-.4, .4))]
+    ties += [box("twist", [.0, cy+.143, z], [.022, .045, .022], T, rotate=[0, 0, 30]) for z in (-.4, .4)]
     return "Bundle of ribbed reinforcing bars bound with two rusty wire ties", [layer("Steel", "steel", bars+ribs), layer("Iron", "iron", ties)]
 
 
@@ -358,8 +356,8 @@ def concrete_block():
 def pallet_shapes(w, d, c, c2):
     """w across x (deck boards run along z), d along z; 14.4 cm high."""
     n = 7; bw = w/8.6; step = (w-bw)/(n-1)
-    top = [box("board", [-w/2+bw/2, .133, 0], [bw, .022, d], c, round=.003, repeat=lin(n, 1, 1, step, 0, 0))]
-    cross = [box("stringer", [0, .111, -d/2+.05], [w, .024, .1], c2, round=.003, repeat=lin(1, 1, 3, 0, 0, d/2-.05))]
+    top = [box("board", [0, .133, 0], [bw, .022, d], c, round=.003, repeat=lin(n, 1, 1, step, 0, 0))]
+    cross = [box("stringer", [0, .111, 0], [w, .024, .1], c2, round=.003, repeat=lin(1, 1, 3, 0, 0, d/2-.05))]
     blocks = [box("blk", [x, .061, z], [.14, .078, .1], c2, round=.004) for x in (-w/2+.07, 0, w/2-.07) for z in (-d/2+.05, 0, d/2-.05)]
     bottom = [box("foot", [x, .012, 0], [.14, .024, d], c, round=.003) for x in (-w/2+.07, 0, w/2-.07)]
     return top+cross+blocks+bottom
@@ -374,41 +372,39 @@ def pallet():
 @piece("stack_of_bricks")
 def stack_of_bricks():
     # bricks 22 x 11 x 7 cm, ten courses of 5 x 10 turned crosswise each course, on a pallet
-    A, B = "#c0704d", "#ad5f42"
+    A, B = "#d98a66", "#c87755"
     wood = pallet_shapes(1.18, 1.16, "#c6a270", "#b08c5a")
     odd, even = [], []
     y0 = .144
     for k in range(10):
         y = y0+.035+k*.0695
         if k % 2:
-            even.append(box(f"c{k}", [-.443, y, -.496], [.214, .07, .103], B, round=.006, repeat=lin(5, 1, 10, .2215, 0, .11)))
+            even.append(box(f"c{k}", [0, y, 0], [.209, .068, .098], B, round=.007, repeat=lin(5, 1, 10, .2215, 0, .11)))
         else:
-            odd.append(box(f"c{k}", [-.496, y, -.443], [.103, .07, .214], A, round=.006, repeat=lin(10, 1, 5, .11, 0, .2215)))
-    core = [box("core", [0, y0+.34, 0], [1.06, .68, 1.06], "#9a5238")]
-    top = [box("loose", [-.2, y0+.73, .1], [.214, .07, .103], A, round=.006, rotate=[0, 12, 0]), box("loose2", [.25, y0+.73, -.2], [.103, .07, .214], A, round=.006, rotate=[0, -8, 0])]
-    return "Cube of red bricks stacked in crossed courses on a wooden pallet", [layer("Brick", "brick", odd+core+top), layer("Brick_shade", "brick", even), layer("Wood", "lumber", wood)]
+            odd.append(box(f"c{k}", [0, y, 0], [.098, .068, .209], A, round=.007, repeat=lin(10, 1, 5, .11, 0, .2215)))
+    core = [box("core", [0, y0+.34, 0], [1.06, .68, 1.06], "#a85e44")]
+    return "Cube of red bricks stacked in crossed courses on a wooden pallet", [layer("Brick", "brick", odd+core), layer("Brick_shade", "brick", even), layer("Wood", "lumber", wood)]
 
 
 @piece("stack_of_lumber")
 def stack_of_lumber():
-    # 5 x 4 squared timbers 10 x 10 cm, 2.4 m long, two steel bands, on two bearers
+    # 5 x 4 squared timbers 10 x 10 cm, 1.8 m long, two steel bands, on two bearers
     A, B, D = "#d9b77e", "#cba66c", "#a98755"
     one, two = [], []
     for j in range(4):
         for i in range(5):
             x, y = (i-2)*.11, .08+.05+j*.101
             off = (((i*3+j*5) % 7)-3)*.012
-            (one if (i+j) % 2 else two).append(box(f"t{i}_{j}", [x, y, off], [.105, .101, 2.4], A if (i+j) % 2 else B, round=.007))
-    rings = [box("heart", [(i-2)*.11, .13+j*.101, 0], [.035, .035, 2.56], D, round=.012, mode="sub") for i in range(0) for j in range(0)]
-    band = [grp("band", [box("o", [0, .2815, z], [.565, .416, .05], "#8e9397", round=.006), box("i", [0, .2815, z], [.545, .398, .2], "#8e9397", mode="sub")]) for z in (-.8, .8)]
-    bearers = [box("bearer", [0, .042, z], [.62, .084, .1], D, round=.006) for z in (-.85, .85)]
-    return "Stack of squared timber bound with two steel straps, on two bearers", [layer("Wood", "lumber", one+rings), layer("Wood_shade", "lumber", two+bearers), layer("Steel", "steel", band)]
+            (one if (i+j) % 2 else two).append(box(f"t{i}_{j}", [x, y, off], [.105, .101, 1.8], A if (i+j) % 2 else B, round=.007))
+    band = [grp("band", [box("o", [0, .2815, z], [.565, .416, .05], "#8e9397", round=.006), box("i", [0, .2815, z], [.545, .398, .2], "#8e9397", mode="sub")]) for z in (-.56, .56)]
+    bearers = [box("bearer", [0, .042, z], [.62, .084, .1], D, round=.006) for z in (-.62, .62)]
+    return "Stack of squared timber bound with two steel straps, on two bearers", [layer("Wood", "lumber", one), layer("Wood_shade", "lumber", two+bearers), layer("Steel", "steel", band)]
 
 
 @piece("roof_tiles_stack")
 def roof_tiles_stack():
     # ten nested clay pantiles, each 36 x 42 cm with two crests
-    A, B = "#c4774f", "#ad6240"
+    A, B = "#dc9670", "#c98059"
     a, s, t = .06, .032, .031
     R = (a*a+s*s)/(2*s)
     def tile(k, c):
@@ -428,12 +424,12 @@ def roof_tiles_stack():
 @piece("shipping_container")
 def shipping_container():
     # 20 foot box: 2.44 wide, 2.59 high, 6.06 long; doors face front (+z)
-    A, F, BAR = "#58708a", "#47596e", "#9aa0a6"
+    A, F, BAR = "#6c87a2", "#586c84", "#b0b5ba"
     X, H, Z = 1.22, 2.59, 3.03
     walls = [box("body", [0, H/2+.02, 0], [2.38, H-.14, 5.96], A), box("room", [0, H/2+.02, 0], [2.26, H-.28, 5.86], A, mode="sub"),
-             box("flute", [1.2, H/2+.02, -2.68], [.08, H-.36, .14], A, mode="sub", repeat=lin(1, 1, 20, 0, 0, .282), mirror="x"),
-             box("end_flute", [-.82, H/2+.02, -2.99], [.16, H-.36, .08], A, mode="sub", repeat=lin(6, 1, 1, .328, 0, 0)),
-             box("roof_rib", [0, H-.055, -2.6], [2.16, .035, .2], A, round=.01, repeat=lin(1, 1, 13, 0, 0, .433))]
+             box("flute", [1.2, H/2+.02, 0], [.08, H-.36, .14], A, mode="sub", repeat=lin(1, 1, 20, 0, 0, .282), mirror="x"),
+             box("end_flute", [0, H/2+.02, -2.99], [.16, H-.36, .08], A, mode="sub", repeat=lin(6, 1, 1, .328, 0, 0)),
+             box("roof_rib", [0, H-.055, 0], [2.16, .035, .2], A, round=.01, repeat=lin(1, 1, 13, 0, 0, .433))]
     frame = [box("post", [X-.07, H/2, Z-.07], [.14, H, .14], F, mirror="xz", round=.01), box("sill", [X-.05, .11, 0], [.1, .19, 5.9], F, mirror="x"),
              box("top_rail", [X-.05, H-.08, 0], [.1, .12, 5.9], F, mirror="x"), box("end_sill", [0, .11, Z-.06], [2.3, .2, .11], F, mirror="z"),
              box("header", [0, H-.1, Z-.06], [2.3, .16, .11], F, mirror="z"),
@@ -443,7 +439,7 @@ def shipping_container():
     def door(s):
         x = s*.548
         leaf = [box("leaf", [x, H/2+.01, Z-.05], [1.082, H-.36, .045], A, round=.005),
-                box("press", [x, .66, Z-.02], [.9, .34, .04], A, mode="sub", round=.012, repeat=lin(1, 4, 1, 0, .46, 0))]
+                box("press", [x, 1.35, Z-.02], [.9, .34, .04], A, mode="sub", round=.012, repeat=lin(1, 4, 1, 0, .46, 0))]
         bars = [rod("bar", [x+d, .14, Z+.0], [x+d, H-.14, Z+.0], .022, BAR) for d in (-.27, .2)]
         bars += [box("keeper", [x+d, y, Z-.012], [.1, .07, .06], BAR) for d in (-.27, .2) for y in (.3, 1.2, H-.3)]
         bars += [box("lever", [x+d+s*-.13, 1.05, Z+.02], [.28, .045, .03], BAR, round=.008) for d in (-.27, .2)]
