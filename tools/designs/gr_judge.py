@@ -139,17 +139,14 @@ def crumpled():
 
 @piece("tutu")
 def tutu():
-    # ballet skirt 76 cm across: three thin sheets of tulle, pleated, each a little shorter and steeper than the one above; satin band
+    # ballet skirt 76 cm across: three rings of stiff flat pleats that lap over one another, each ring steeper than the one above; satin band
     out = []
-    for i, (r, y, c) in enumerate(((.380, .165, "#f7cfe0"), (.350, .110, "#f3bcd3"), (.305, .062, "#eda9c6"))):
-        n = 20; yo = .292-.006*i; a = math.degrees(math.atan2(yo-y, r-.115)); l = math.hypot(yo-y, r-.115); m = (r+.115)/2; ym = (yo+y)/2
-        sheet = lathe("sheet", [0, 0, 0], [[r-.012, y-.0045], [r, y], [.120, yo], [.105, yo+.0045]], c)
-        under = lathe("under", [0, 0, 0], [[r-.030, y-.012], [.100, yo-.0085]], c, mode="sub")
-        pleat = grp("pleats", [grp("tilt", [box("p", [0, 0, 0], [.0130, .0120, l*.97], c, rotate=[0, 0, 0])], rotate=[a, 0, 0])], at=[0, ym-.0005, 0], repeat=rad(n, m))
-        wave = grp("wave", [cyl("w", [0, 0, 0], .0290, .06, c)], at=[0, y, 0], repeat=rad(n, r+.0170), mode="sub", rotate=[0, 180/n, 0])
-        out.append(grp(f"tulle{i}", [sheet, under, pleat, wave], rotate=[0, 3.1*i, 0]))
-    band = [ring("band", .270, .318, .128, .112, "#c94f86", round=.2)]
-    return "Ballet tutu: three pleated sheets of tulle under a satin band", [layer("Cloth", "cloth", out), layer("Silk_band", "silk", band, rough=.45)], {"setting": ["theatre"]}
+    for i, (r1, y1, c) in enumerate(((.380, .150, "#f8d3e3"), (.340, .075, "#f3bcd3"), (.285, .020, "#eba6c4"))):
+        r0, y0, n = .118, .300-.004*i, 22; H, L_ = y0-y1, math.hypot(r1-r0, y0-y1); tilt = math.degrees(math.atan2(r1-r0, H)); w0, w1 = math.pi*r0/n*1.25, math.pi*r1/n*1.22
+        panel = grp("panel", [grp("yaw", [poly("tulle", [(-w1, -L_/2), (w1, -L_/2), (w0, L_/2), (-w0, L_/2)], -.0038, .0038, c)], rotate=[0, 11, 0])], rotate=[-tilt, 0, 0])
+        out.append(grp(f"ring{i}", [grp("pleats", [panel], at=[0, (y0+y1)/2, 0], repeat=rad(n, (r0+r1)/2))], rotate=[0, 5.5*i, 0]))
+    band = [ring("band", .285, .335, .134, .116, "#c94f86", round=.2)]
+    return "Ballet tutu: three rings of flat tulle pleats under a satin band", [layer("Cloth", "cloth", out), layer("Silk_band", "silk", band, rough=.45)], {"setting": ["theatre"]}
 
 
 run(__file__)

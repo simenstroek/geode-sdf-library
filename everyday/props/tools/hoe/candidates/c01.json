@@ -1,0 +1,353 @@
+{
+ "about": "Hoe 1.45 m: long shaft, swan neck, broad blade",
+ "tags": {
+  "schema": 1,
+  "is": "hoe",
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Iron": {
+    "material": "iron"
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "shaft",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.021,
+      0
+     ],
+     "profile": [
+      [
+       0.0165,
+       -0.52
+      ],
+      [
+       0.0175,
+       0.6
+      ],
+      [
+       0.02,
+       0.7
+      ],
+      [
+       0.017,
+       0.72
+      ]
+     ],
+     "color": "#d9b07a",
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -90
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "socket",
+     "brush": "lathe",
+     "at": [
+      -0.53,
+      0.021,
+      0
+     ],
+     "profile": [
+      [
+       0.012,
+       -0.065
+      ],
+      [
+       0.021,
+       0.035
+      ],
+      [
+       0.021,
+       0.06
+      ]
+     ],
+     "color": "#55595f",
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "neck",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "n",
+       "points": [
+        [
+         -5.7,
+         0.21,
+         0.0,
+         0.13
+        ],
+        [
+         -6.6,
+         0.26,
+         0.0,
+         0.115
+        ],
+        [
+         -6.95,
+         0.75,
+         0.0,
+         0.11
+        ],
+        [
+         -6.655,
+         1.24,
+         0.0,
+         0.048
+        ]
+       ],
+       "color": "#55595f",
+       "blend": 0,
+       "curvature": 1
+      }
+     ]
+    },
+    {
+     "name": "blade",
+     "at": [
+      -0.668,
+      0.172,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      180,
+      90,
+      0
+     ],
+     "children": [
+      {
+       "name": "plate",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.011,
+          0.0
+         ],
+         "size": [
+          0.21,
+          0.102,
+          0.014
+         ],
+         "color": "#6f757c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -0.31715,
+          -0.06981,
+          0.0
+         ],
+         "size": [
+          0.84,
+          0.84,
+          0.84
+         ],
+         "color": "#6f757c",
+         "round": 0,
+         "blend": 0.006,
+         "rotate": [
+          0,
+          0,
+          -168.9063
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge3",
+         "brush": "cube",
+         "at": [
+          0.31715,
+          -0.06981,
+          0.0
+         ],
+         "size": [
+          0.84,
+          0.84,
+          0.84
+         ],
+         "color": "#6f757c",
+         "round": 0,
+         "blend": 0.006,
+         "rotate": [
+          0,
+          0,
+          -11.0937
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "edge",
+     "at": [
+      -0.668,
+      0.172,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      180,
+      90,
+      0
+     ],
+     "children": [
+      {
+       "name": "e",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.053,
+          0.0
+         ],
+         "size": [
+          0.21,
+          0.026,
+          0.01
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -0.30724,
+          0.04144,
+          0.0
+         ],
+         "size": [
+          0.84,
+          0.84,
+          0.84
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0.002,
+         "rotate": [
+          0,
+          0,
+          167.0054
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge3",
+         "brush": "cube",
+         "at": [
+          0.30724,
+          0.04144,
+          0.0
+         ],
+         "size": [
+          0.84,
+          0.84,
+          0.84
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0.002,
+         "rotate": [
+          0,
+          0,
+          12.9946
+         ],
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "bevel",
+       "brush": "cube",
+       "at": [
+        0,
+        -0.066,
+        0.0085
+       ],
+       "size": [
+        0.3,
+        0.03,
+        0.012
+       ],
+       "color": "#b9bec4",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        -18,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

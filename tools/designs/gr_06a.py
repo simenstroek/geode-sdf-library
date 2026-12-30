@@ -92,13 +92,13 @@ def date_palm():
     for i in range(34):
         a = GA*i; e = -.25+1.6*i/33; d = flat(a)*math.cos(e)+UP*math.sin(e)
         base = top+d*.62+UP*.1
-        if i % 2 == 0: t.wood.append(line(f"stalk{i}", [top+d*.15, base], "#8f8a3e"))
+        if i % 2 == 0: t.wood.append(line(f"stalk{i}", [(*(top+d*.15), .07), (*base, .05)], "#8f8a3e"))
         else: base = top+d*.32+UP*.12
         t.leaf("frond", "meadow", base, d, 1.55-.012*i)
     fruit = []
     for i in range(6):
         d = flat(math.tau*i/6+.3); end = top+d*.95-UP*.55
-        fruit.append(line(f"stalk{i}", [(*(top+d*.25-UP*.15), .05), (*(top+d*.82-UP*.02), .045), (*end, .04)], "#d9a12e"))
+        fruit.append(line(f"bunch_stalk{i}", [(*(top+d*.25-UP*.15), .05), (*(top+d*.82-UP*.02), .045), (*end, .04)], "#d9a12e"))
         c = end-UP*.28; fruit.append(ball(f"core{i}", P(*c), [.26, .56, .26], "#b96f1c"))
         for k in range(14):
             y = .24-.48*(k+.5)/14; a = GA*k; rr = .13*math.sqrt(max(1-(y/.28)**2, .2))
@@ -111,8 +111,8 @@ def birch_tree():
     # 9 m: two slender white stems from one foot, drooping twigs
     W, W2, K = "#e8e3d6", "#d9d3c4", "#3f3833"
     t = Tree(6, W, W2, K)
-    t.trunk([(0, -.1, 0, .30), (.02, .3, 0, .19), (.14, 2.2, .02, .15), (.08, 4.4, -.03, .12), (.2, 6.4, .02, .08), (.12, 8.5, 0, .03)])
-    second = [(-.05, .05, 0, .15), (-.38, 1.4, .05, .12), (-.62, 3.4, .02, .095), (-1.0, 5.2, .1, .06), (-1.15, 6.6, .05, .03)]
+    t.trunk([(0, -.1, 0, .30), (.02, .3, 0, .19), (.14, 2.2, .02, .15), (.08, 4.4, -.03, .12), (.2, 6.4, .02, .08), (.12, 8.5, 0, .045)])
+    second = [(-.05, .05, 0, .15), (-.38, 1.4, .05, .12), (-.62, 3.4, .02, .095), (-1.0, 5.2, .1, .06), (-1.15, 6.6, .05, .045)]
     t.wood.append(line("stem2", second, W2, .04))
     stems = [t.stem, curve(second, 24)]; t.limbs += stems
     for n, st in enumerate(stems):
@@ -120,10 +120,10 @@ def birch_tree():
             q = st[int(5+i*(len(st)*.55)/13)+i % 3]; d = flat(GA*i+n*1.5); r = float(q[3])
             t.wood.append(ball(f"scar{n}_{i}", P(*(q[:3]+d*r*.72)), [max(r*1.15, .08), .07+.04*(i % 2), max(r*1.15, .08)], K))
     for h, a, o, u in ((3.6, 1.2, 1.2, 1.3), (4.3, 3.9, 1.3, 1.2), (5.0, 5.6, 1.2, 1.2), (5.7, 2.6, 1.1, 1.2), (6.5, .3, .9, 1.1), (7.2, 4.4, .7, 1.0)):
-        t.limb(h, a, o, u, .07, 0, .08)
+        t.limb(h, a, o, u, .11, 0, .08)
     M = V(-.1, 5.8, 0)
     for i, p in enumerate(sphere(30, (-.15, 6.0, 0), (1.9, 2.7, 1.9), -.85, 2)):
-        l = twig(t, p+V(t.r.uniform(-.2, .2), t.r.uniform(-.2, .2), t.r.uniform(-.2, .2)), .045, .022, .9, .16); o = unit(l[-1][:3]-M)
+        l = twig(t, p+V(t.r.uniform(-.2, .2), t.r.uniform(-.2, .2), t.r.uniform(-.2, .2)), .07, .045, .9, .16); o = unit(l[-1][:3]-M)
         t.leaf("oaktwig", "meadow", l[-1][:3], unit(V(o[0], 0, o[2]))-UP*.5, .8); t.leaf("oaktwig", "meadow", l[-5][:3], o+UP*.2, .72)
         if i % 2: t.leaf("curtain", "meadow", l[-2][:3], unit(V(o[0], 0, o[2])), .55)
     t.leaf("oaktwig", "meadow", t.stem[-1][:3], UP, .8)

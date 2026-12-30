@@ -1,0 +1,796 @@
+{
+ "about": "Spirit level 60 cm: yellow box beam, three vials, black end caps",
+ "tags": {
+  "schema": 1,
+  "is": "level",
+  "aka": [
+   "spirit level"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Aluminium": {
+    "material": "aluminium",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Plastic_vial": {
+    "material": "plastic"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Aluminium",
+   "roughness": 0.35,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "beam",
+     "brush": "cube",
+     "at": [
+      0,
+      0.031,
+      0
+     ],
+     "size": [
+      0.59,
+      0.058,
+      0.026
+     ],
+     "color": "#e8b62c",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "window",
+     "brush": "cube",
+     "at": [
+      0,
+      0.055,
+      0
+     ],
+     "size": [
+      0.074,
+      0.034,
+      0.05
+     ],
+     "color": "#e8b62c",
+     "round": 0.2,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "port",
+     "brush": "cylinder",
+     "at": [
+      0.175,
+      0.031,
+      0
+     ],
+     "size": [
+      0.038,
+      0.05,
+      0.038
+     ],
+     "color": "#e8b62c",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "port2",
+     "brush": "cylinder",
+     "at": [
+      -0.175,
+      0.031,
+      0
+     ],
+     "size": [
+      0.038,
+      0.05,
+      0.038
+     ],
+     "color": "#e8b62c",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "hang",
+     "brush": "cylinder",
+     "at": [
+      -0.255,
+      0.031,
+      0
+     ],
+     "size": [
+      0.018,
+      0.05,
+      0.018
+     ],
+     "color": "#e8b62c",
+     "round": 0,
+     "blend": 0,
+     "axis": "z",
+     "mode": "sub"
+    },
+    {
+     "name": "web",
+     "brush": "cube",
+     "at": [
+      0.087,
+      0.03,
+      0.0145
+     ],
+     "size": [
+      0.07,
+      0.022,
+      0.011
+     ],
+     "color": "#e8b62c",
+     "round": 0.4,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    },
+    {
+     "name": "web_b",
+     "brush": "cube",
+     "at": [
+      0.087,
+      0.03,
+      -0.0145
+     ],
+     "size": [
+      0.07,
+      0.022,
+      0.011
+     ],
+     "color": "#e8b62c",
+     "round": 0.4,
+     "blend": 0,
+     "mode": "sub",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "brush": "cube",
+     "at": [
+      -0.296,
+      0.031,
+      0
+     ],
+     "size": [
+      0.014,
+      0.062,
+      0.029
+     ],
+     "color": "#3c3d40",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "cap2",
+     "brush": "cube",
+     "at": [
+      0.296,
+      0.031,
+      0
+     ],
+     "size": [
+      0.014,
+      0.062,
+      0.029
+     ],
+     "color": "#3c3d40",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "rim",
+     "at": [
+      0.175,
+      0.031,
+      0.0125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02052,
+         -0.00295
+        ],
+        [
+         0.02212,
+         -0.00212
+        ],
+        [
+         0.023,
+         0.0
+        ],
+        [
+         0.02212,
+         0.00212
+        ],
+        [
+         0.02052,
+         0.00295
+        ]
+       ],
+       "color": "#3c3d40",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.03412,
+        0.012,
+        0.03412
+       ],
+       "color": "#3c3d40",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "rim2",
+     "at": [
+      0.175,
+      0.031,
+      -0.0125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02052,
+         -0.00295
+        ],
+        [
+         0.02212,
+         -0.00212
+        ],
+        [
+         0.023,
+         0.0
+        ],
+        [
+         0.02212,
+         0.00212
+        ],
+        [
+         0.02052,
+         0.00295
+        ]
+       ],
+       "color": "#3c3d40",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.03412,
+        0.012,
+        0.03412
+       ],
+       "color": "#3c3d40",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "rim3",
+     "at": [
+      -0.175,
+      0.031,
+      0.0125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02052,
+         -0.00295
+        ],
+        [
+         0.02212,
+         -0.00212
+        ],
+        [
+         0.023,
+         0.0
+        ],
+        [
+         0.02212,
+         0.00212
+        ],
+        [
+         0.02052,
+         0.00295
+        ]
+       ],
+       "color": "#3c3d40",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.03412,
+        0.012,
+        0.03412
+       ],
+       "color": "#3c3d40",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "rim4",
+     "at": [
+      -0.175,
+      0.031,
+      -0.0125
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.02052,
+         -0.00295
+        ],
+        [
+         0.02212,
+         -0.00212
+        ],
+        [
+         0.023,
+         0.0
+        ],
+        [
+         0.02212,
+         0.00212
+        ],
+        [
+         0.02052,
+         0.00295
+        ]
+       ],
+       "color": "#3c3d40",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.03412,
+        0.012,
+        0.03412
+       ],
+       "color": "#3c3d40",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "seat",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0395,
+      0
+     ],
+     "size": [
+      0.074,
+      0.005,
+      0.022
+     ],
+     "color": "#3c3d40",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hold",
+     "brush": "cube",
+     "at": [
+      0.175,
+      0.05,
+      0
+     ],
+     "size": [
+      0.02,
+      0.006,
+      0.02
+     ],
+     "color": "#3c3d40",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hold2",
+     "brush": "cube",
+     "at": [
+      0.175,
+      0.012,
+      0
+     ],
+     "size": [
+      0.02,
+      0.006,
+      0.02
+     ],
+     "color": "#3c3d40",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hold3",
+     "brush": "cube",
+     "at": [
+      -0.19399999999999998,
+      0.031,
+      0
+     ],
+     "size": [
+      0.006,
+      0.02,
+      0.02
+     ],
+     "color": "#3c3d40",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "hold4",
+     "brush": "cube",
+     "at": [
+      -0.156,
+      0.031,
+      0
+     ],
+     "size": [
+      0.006,
+      0.02,
+      0.02
+     ],
+     "color": "#3c3d40",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "sole",
+     "brush": "cube",
+     "at": [
+      0,
+      0.0025,
+      0
+     ],
+     "size": [
+      0.58,
+      0.005,
+      0.022
+     ],
+     "color": "#8f959c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_vial",
+   "roughness": 0.1,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "vial",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "size": [
+      0.018,
+      0.076,
+      0.018
+     ],
+     "color": "#a8d94a",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "vial2",
+     "brush": "cylinder",
+     "at": [
+      0.175,
+      0.031,
+      0
+     ],
+     "size": [
+      0.017,
+      0.04,
+      0.017
+     ],
+     "color": "#a8d94a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "vial3",
+     "brush": "cylinder",
+     "at": [
+      -0.175,
+      0.031,
+      0
+     ],
+     "size": [
+      0.017,
+      0.04,
+      0.017
+     ],
+     "color": "#a8d94a",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    },
+    {
+     "name": "bubble",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.057,
+      0
+     ],
+     "size": [
+      0.02,
+      0.006,
+      0.012
+     ],
+     "color": "#eef8d0",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "mark",
+     "at": [
+      -0.014,
+      0.05,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.00941,
+         -0.00118
+        ],
+        [
+         0.01005,
+         -0.00085
+        ],
+        [
+         0.0104,
+         0.0
+        ],
+        [
+         0.01005,
+         0.00085
+        ],
+        [
+         0.00941,
+         0.00118
+        ]
+       ],
+       "color": "#3c3d40",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.016048,
+        0.0048,
+        0.016048
+       ],
+       "color": "#3c3d40",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      0,
+      0,
+      -90
+     ]
+    },
+    {
+     "name": "mark2",
+     "at": [
+      0.014,
+      0.05,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.00941,
+         -0.00118
+        ],
+        [
+         0.01005,
+         -0.00085
+        ],
+        [
+         0.0104,
+         0.0
+        ],
+        [
+         0.01005,
+         0.00085
+        ],
+        [
+         0.00941,
+         0.00118
+        ]
+       ],
+       "color": "#3c3d40",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.016048,
+        0.0048,
+        0.016048
+       ],
+       "color": "#3c3d40",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      0,
+      0,
+      -90
+     ]
+    }
+   ]
+  }
+ ]
+}

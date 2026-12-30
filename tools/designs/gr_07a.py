@@ -464,10 +464,7 @@ def hook_hand():
     for i in range(1, 7):
         u = i/6; way.append((.060*u*u*(3-2*u), .175+.075*u, .012))
     way += [(.006+.056*cs(a), .250+.058*sn(a), .012-.0095*max(0, a-60)/150) for a in range(15, 211, 15)]
-    hook = []
-    for i, (p, q) in enumerate(zip(way, way[1:])):
-        r = (p[2]+q[2])/2; l = math.dist(p[:2], q[:2]); e = [(q[j]-p[j])/l*r*.9 for j in (0, 1)]   # round ends sit inside a rod's length: reach past both
-        hook.append(rod(f"h{i}", (p[0]-e[0], p[1]-e[1], 0), (q[0]+e[0], q[1]+e[1], 0), r, H, round_=1))
+    hook = [fine("hook", [spl("h", [[x, y, 0, r] for x, y, r in way], H)], 10)]
     hook.append(ball("foot", [0, .150, 0], [.032, .018, .032], H))
     return "Hook hand 31 cm: hollow brass wrist cup with rolled mouth and a polished steel hook", [layer("Brass", "brass", brass, hollow=True), layer("Steel", "steel", hook, rough=.25)], {"mount": "surface"}
 

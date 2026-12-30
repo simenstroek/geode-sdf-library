@@ -1,0 +1,315 @@
+{
+ "about": "Try square 30 cm: thick stock, thin ruled blade, rivets",
+ "tags": {
+  "schema": 1,
+  "is": "carpenter_square",
+  "mount": "surface",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Stainless": {
+    "material": "stainless_steel"
+   },
+   "Iron": {
+    "material": "iron"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.45,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "a",
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "stock",
+       "brush": "cube",
+       "at": [
+        -0.13,
+        -0.075,
+        0
+       ],
+       "size": [
+        0.04,
+        0.2,
+        0.02
+       ],
+       "color": "#8f959c",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "recess",
+       "brush": "cube",
+       "at": [
+        -0.13,
+        -0.095,
+        0.011
+       ],
+       "size": [
+        0.018,
+        0.135,
+        0.006
+       ],
+       "color": "#8f959c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        -0.13,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.03,
+        0.0052
+       ],
+       "color": "#8f959c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stainless",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "b",
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        0.01,
+        0.012,
+        0
+       ],
+       "size": [
+        0.3,
+        0.03,
+        0.005
+       ],
+       "color": "#b9bec4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "ticks",
+       "at": [
+        0.025,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         25,
+         1,
+         1
+        ],
+        "steps": [
+         0.01,
+         0,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "t",
+         "brush": "cube",
+         "at": [
+          0,
+          0.0245,
+          0.0026
+         ],
+         "size": [
+          0.0016,
+          0.008,
+          0.002
+         ],
+         "color": "#55595f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "ticks5",
+       "at": [
+        0.03,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.05,
+         0,
+         0
+        ]
+       },
+       "mode": "sub",
+       "children": [
+        {
+         "name": "t",
+         "brush": "cube",
+         "at": [
+          0,
+          0.022,
+          0.0026
+         ],
+         "size": [
+          0.0022,
+          0.014,
+          0.002
+         ],
+         "color": "#55595f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "hang",
+       "brush": "cylinder",
+       "at": [
+        0.146,
+        0.012,
+        0
+       ],
+       "size": [
+        0.011,
+        0.05,
+        0.011
+       ],
+       "color": "#b9bec4",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "r",
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "r",
+       "brush": "cylinder",
+       "at": [
+        -0.142,
+        0.012,
+        0
+       ],
+       "size": [
+        0.009,
+        0.022,
+        0.009
+       ],
+       "color": "#55595f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "r2",
+       "brush": "cylinder",
+       "at": [
+        -0.13,
+        0.012,
+        0
+       ],
+       "size": [
+        0.009,
+        0.022,
+        0.009
+       ],
+       "color": "#55595f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "r3",
+       "brush": "cylinder",
+       "at": [
+        -0.118,
+        0.012,
+        0
+       ],
+       "size": [
+        0.009,
+        0.022,
+        0.009
+       ],
+       "color": "#55595f",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

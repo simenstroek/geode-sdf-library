@@ -99,8 +99,16 @@ def write(i, cand="c01"):
     (d / "candidates").mkdir(exist_ok=True)
     (d / "candidates" / f"{cand}.json").write_text(json.dumps(clean({"about": about, "tags": tags, "layers": [{k: v for k, v in l.items() if k != "_tag"} for l in layers]}), indent=1, default=float), encoding="utf-8")
     return d
+def top_view(d, cand):
+    from render import GEODE
+    sdf, out = d / "build" / f"{cand}.sdf", d / "img" / f"{cand}_top.png"
+    if not sdf.exists(): return None
+    if not out.exists() or out.stat().st_mtime < sdf.stat().st_mtime:
+        try: subprocess.run([str(GEODE), "--preview", str(sdf), str(out), "--size", "400", "--view", "top", "--zoom", "0.9", "--color"], capture_output=True, timeout=40, check=True)
+        except Exception: return None
+    return out
 def look(out, items, cand="c01", S=300, cols=2):
-    """Per thing: its picture, then the render from iso, front, side and back."""
+    """Per thing: its picture, then the render from iso, front, side and back (from above instead of back when it lies flat)."""
     from PIL import Image, ImageDraw
     sheet = Image.new("RGB", (cols*(5*S+10), (len(items)+cols-1)//cols*(S+18)), (10, 12, 16)); dr = ImageDraw.Draw(sheet)
     for k, d in enumerate(items):
@@ -110,7 +118,9 @@ def look(out, items, cand="c01", S=300, cols=2):
         if ref.exists(): sheet.paste(Image.open(ref).resize((S, S)), (x, y+18))
         if im.exists():
             im = Image.open(im).convert("RGB"); w = im.width//4
-            for j, p in enumerate((0, 1, 2, 3)): sheet.paste(im.crop((p*w, 0, (p+1)*w, im.height)).resize((S, S), Image.LANCZOS), (x+(j+1)*S, y+18))
+            flat = top_view(d, cand) if st.get("dims") and st["dims"][1] < .3*max(st["dims"]) else None   # what lies flat shows itself from above
+            if flat: sheet.paste(Image.open(flat).convert("RGB").resize((S, S), Image.LANCZOS), (x+4*S, y+18))
+            for j, p in enumerate((0, 1, 2) if flat else (0, 1, 2, 3)): sheet.paste(im.crop((p*w, 0, (p+1)*w, im.height)).resize((S, S), Image.LANCZOS), (x+(j+1)*S, y+18))
     out.parent.mkdir(parents=True, exist_ok=True); sheet.save(out); return out
 def gentle():
     """Below normal priority for this process and the Geodes it starts: people use this computer."""

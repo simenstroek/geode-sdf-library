@@ -1,0 +1,375 @@
+{
+ "about": "Bench chisel 30 cm: bevelled blade, bolster, turned handle with hoop",
+ "tags": {
+  "schema": 1,
+  "is": "chisel",
+  "mount": "surface",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Wood": {
+    "material": "lumber"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "s",
+     "at": [
+      0,
+      0.019,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "b",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "blade",
+         "brush": "cube",
+         "at": [
+          -0.082,
+          0,
+          0
+         ],
+         "size": [
+          0.135,
+          0.033,
+          0.0085
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "side",
+         "brush": "cube",
+         "at": [
+          -0.082,
+          0.0165,
+          0.0056
+         ],
+         "size": [
+          0.2,
+          0.009,
+          0.006
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          -35,
+          0,
+          0
+         ]
+        },
+        {
+         "name": "side2",
+         "brush": "cube",
+         "at": [
+          -0.082,
+          -0.0165,
+          0.0056
+         ],
+         "size": [
+          0.2,
+          0.009,
+          0.006
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          35,
+          0,
+          0
+         ]
+        },
+        {
+         "name": "grind",
+         "brush": "cube",
+         "at": [
+          -0.146,
+          0,
+          0.0062
+         ],
+         "size": [
+          0.032,
+          0.05,
+          0.008
+         ],
+         "color": "#b9bec4",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          -24,
+          0
+         ]
+        }
+       ]
+      },
+      {
+       "name": "neck",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0095,
+         -0.02
+        ],
+        [
+         0.0062,
+         -0.006
+        ],
+        [
+         0.0062,
+         0.006
+        ],
+        [
+         0.0125,
+         0.014
+        ],
+        [
+         0.014,
+         0.022
+        ]
+       ],
+       "color": "#8f959c",
+       "blend": 0.004,
+       "rotate": [
+        0,
+        0,
+        -90
+       ]
+      },
+      {
+       "name": "shoulder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.004,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          -0.017,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.018,
+          0.018,
+          0.0085
+         ],
+         "color": "#8f959c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge0",
+         "brush": "cube",
+         "at": [
+          -0.03956,
+          0.09452,
+          0.0
+         ],
+         "size": [
+          0.208,
+          0.208,
+          0.208
+         ],
+         "color": "#8f959c",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          102.5288
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          -0.03956,
+          -0.09452,
+          0.0
+         ],
+         "size": [
+          0.208,
+          0.208,
+          0.208
+         ],
+         "color": "#8f959c",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -102.5288
+         ],
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "ferrule",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.015,
+         0.02
+        ],
+        [
+         0.015,
+         0.034
+        ]
+       ],
+       "color": "#b9bec4",
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ]
+      },
+      {
+       "name": "hoop",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0175,
+         0.132
+        ],
+        [
+         0.0175,
+         0.146
+        ]
+       ],
+       "color": "#b9bec4",
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "w",
+     "at": [
+      0,
+      0.019,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      -90,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "handle",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0135,
+         0.024
+        ],
+        [
+         0.015,
+         0.032
+        ],
+        [
+         0.0145,
+         0.05
+        ],
+        [
+         0.0185,
+         0.1
+        ],
+        [
+         0.0188,
+         0.125
+        ],
+        [
+         0.016,
+         0.137
+        ],
+        [
+         0.015,
+         0.15
+        ],
+        [
+         0.012,
+         0.156
+        ]
+       ],
+       "color": "#c08d55",
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
