@@ -22,6 +22,11 @@ def brooch():
             q.append(spl(f"side{k}{m}", [p(.012, m*.0158, .0009), p(.0115, m*.0115, .001), p(.0085, m*.0085, .001)], S2))
         q.append(spl(f"stem{k}", [p(.008, 0, .0015), p(.019, 0, .0011), p(.0265, 0, .0009)], S2))
         tip.append((p(.0285, 0, 0), k))
+        for m in (1, -1):
+            q.append(spl(f"point{k}{m}", [p(.0225, 0, .0009), p(.0255, m*.0042, .0011), p(.030, m*.0008, .0008)], S1))
+            q.append(spl(f"outer{k}{m}", [p(.0215, m*.0078, .001), p(.0205, m*.0128, .001), p(.0165, m*.0155, .0009), p(.0145, m*.0122, .0007)], S1))
+        def d(r, s_, rr): return [(r*.7071-s_*.7071)*cs(90*k)-(r*.7071+s_*.7071)*sn(90*k), cy+(r*.7071-s_*.7071)*sn(90*k)+(r*.7071+s_*.7071)*cs(90*k), z, rr]
+        q.append(spl(f"corner{k}", [d(.009, 0, .0014), d(.016, 0, .0011), d(.0215, 0, .0012)], S2))
     body = [fine("scrolls", q, 30),
             cyl("disc", [0, cy, z], .0105, .0026, S2, axis="z", round=.3),
             torus("bezel", [0, cy, z+.0017], .0064, .0013, S1, axis="z"), torus("outer", [0, cy, z+.0005], .0102, .001, S1, axis="z")]
@@ -35,18 +40,17 @@ def brooch():
 @piece("cufflinks")
 def cufflinks():
     # a pair, each face 18 x 13 mm, post and toggle bar behind, standing on the lower edge
-    A, B = "#d9dde1", "#aeb4ba"
+    A, B = "#eef1f4", "#b9bfc5"
     def one(n, x, z, a):
-        face = grp("face", [bx("plate", -.009, .009, 0, .013, 0, .0045, A, round=.55),
-                            grp("lip", [bx("o", -.0074, .0074, .0016, .0114, .004, .008, B, round=.5), bx("i", -.0064, .0064, .0026, .0104, .0, .01, B, mode="sub", round=.5)], mode="sub"),
-                            ball("dome", [0, .0065, .0034], [.0128, .0092, .0034], A)])
+        face = grp("face", [bx("plate", -.009, .009, 0, .013, 0, .0032, B, round=.6),
+                            bx("dome", -.0077, .0077, .0013, .0117, .0008, .0058, A, round=.85, blend=.0004)])
         back = [rod("post", [0, .0065, .001], [0, .0065, -.0105], .0019, B),
                 ball("boss", [0, .0065, -.0002], [.007, .006, .003], B),
                 rod("bar", [-.0075, .0065, -.0112], [.0075, .0065, -.0112], .0023, A, round_=1),
                 torus("band", [.0043, .0065, -.0112], .0019, .0007, B, axis="x"), torus("band2", [-.0043, .0065, -.0112], .0019, .0007, B, axis="x"),
                 cyl("pin", [0, .0065, -.0105], .0012, .0062, B)]
         return grp(n, [face, *back], at=[x, 0, z], rotate=[0, a, 0])
-    return "Cufflinks, a pair: cushion-shaped silver faces with a domed middle, post and swivel bar", [layer("Silver", "silver", [fine("pair", [one("l", -.0096, .002, -28), one("r", .0096, -.001, -28)], 20)], rough=.22)], {"mount": "surface"}
+    return "Cufflinks, a pair: cushion-shaped silver faces with a domed middle, post and swivel bar", [layer("Silver", "silver", [fine("pair", [one("l", -.00948, .00201, 12), one("r", .00948, -.00201, 12)], 20)], rough=.22)], {"mount": "surface"}
 
 
 @piece("tie_clip")
@@ -60,7 +64,10 @@ def tie_clip():
            rod("pad", [-.023, .0035, .0006], [-.011, .0035, .0001], .0012, B, round_=1),
            rod("lever", [.0265, .0035, -.005], [.015, .0035, -.0085], .0011, B, round_=1)]
     line = [bx("groove", -.0268, .0245, .0032, .0038, .0039, .006, A, mode="sub")]
-    return "Tie clip 6 cm: flat bar, folded end, sprung toothed arm behind", [layer("Silver", "silver", [grp("front", [bar, *line]), bend, *arm], rough=.3)], {"mount": "surface"}
+    top = grp("front", [bar, *line], at=[0, .0062, 0])
+    hinge = grp("fold", [bx("loop", .023, .0315, .0004, .0132, -.0052, .0042, A, round=.7), bx("eye", .019, .0282, .0034, .0098, -.02, .02, A, mode="sub", round=.3)])
+    low = grp("under", arm, at=[0, -.0021, .0008])
+    return "Tie clip 6 cm: flat bar, folded end, sprung toothed arm under it", [layer("Silver", "silver", [grp("clip", [top, hinge, low], rotate=[0, 32, 0])], rough=.3)], {"mount": "surface"}
 
 
 def band_loop(n, ry, rz, cy, w, th, c, **k):
@@ -72,7 +79,7 @@ def band_loop(n, ry, rz, cy, w, th, c, **k):
 @piece("digital_watch")
 def digital_watch():
     # case 38 x 40 x 11 mm on a closed strap, standing on the strap
-    C, D, L_, K = "#56606e", "#2c323b", "#b9c7ae", "#c3c8cd"
+    C, D, L_, K = "#6f7b8c", "#3b424d", "#c6d4ba", "#d0d5da"
     cy, ry, rz = .0340, .0322, .026
     def on(t, grow=0): return [(cy+(ry+grow)*math.sin(t)), (rz+grow)*math.cos(t)]   # y, z
     strap = [band_loop("strap", ry, rz, cy, .021, .0036, C)]
@@ -151,33 +158,33 @@ def nose_ring():
 def hair_tie():
     # scrunchie 10 cm across, lying flat: gathered satin round an elastic
     C, C2 = "#a98bd2", "#9b7cc6"
-    R = .033
-    q = [torus("core", [0, .0145, 0], R, .0105, C2)]
+    R = .035
+    q = [torus("core", [0, .0145, 0], R, .0085, C2)]
     u = random.Random(4)
-    n = 17
+    n = 19
     for i in range(n):
-        a = i*360/n+u.uniform(-4, 4); r = R+u.uniform(-.0015, .0025)
-        q.append(ball(f"puff{i}", [r*cs(a), .0145+u.uniform(-.0012, .0012), r*sn(a)], [u.uniform(.030, .037), u.uniform(.025, .029), u.uniform(.0125, .015)], C if i % 2 else C2,
-                      rotate=[0, -a+u.uniform(-12, 12), 0], blend=.0025))
-    q.append(cyl("hole", [0, .0145, 0], .0185, .06, C2, mode="sub", round=0, blend=.004))
+        a = i*360/n+u.uniform(-4, 4); r = R+u.uniform(-.003, .0045)
+        q.append(ball(f"puff{i}", [r*cs(a), .0145+u.uniform(-.0012, .0012), r*sn(a)], [u.uniform(.025, .034), u.uniform(.019, .029), u.uniform(.010, .0135)], C if i % 2 else C2,
+                      rotate=[u.uniform(-18, 18), -a+u.uniform(-22, 22), u.uniform(-14, 14)], blend=.0022))
+    q.append(cyl("hole", [0, .0145, 0], .0225, .06, C2, mode="sub", round=0, blend=.004))
     return "Scrunchie 10 cm: soft gathered satin ring in lilac", [layer("Silk", "silk", q, rough=.55)], {"mount": "surface"}
 
 
 @piece("hairnet")
 def hairnet():
     # 19 x 21 cm cap of nylon net, elastic rim, front lifted as if on a head
-    C, B = "#8d7564", "#54402f"
-    rx, rz, h, th = .095, .105, .115, .0026
+    C, B = "#b89e88", "#5e4a3a"
+    rx, rz, h, th = .095, .105, .115, .0024
     def slats(n, axis, count, step):
         out = []
         for i in range(count):
             v = (i-(count-1)/2)*step
-            if axis == "x": out.append(bx(f"{n}{i}", v-.0014, v+.0014, -.02, .2, -.2, .2, C))
-            elif axis == "z": out.append(bx(f"{n}{i}", -.2, .2, -.02, .2, v-.0014, v+.0014, C))
+            if axis == "x": out.append(bx(f"{n}{i}", v-.0012, v+.0012, -.02, .2, -.2, .2, C))
+            elif axis == "z": out.append(bx(f"{n}{i}", -.2, .2, -.02, .2, v-.0012, v+.0012, C))
         return out
     net = grp("net", [ball("o", [0, 0, 0], [2*rx, 2*h, 2*rz], C), ball("i", [0, 0, 0], [2*(rx-th), 2*(h-th), 2*(rz-th)], C, mode="sub"),
                       bx("under", -.2, .2, -.3, 0, -.2, .2, C, mode="sub"),
-                      grp("mesh", slats("sx", "x", 11, .018)+slats("sz", "z", 13, .018)+[bx(f"sy{i}", -.2, .2, y-.0014, y+.0014, -.2, .2, C) for i, y in enumerate((.022, .044, .065, .084, .099, .110))], mode="intersect")])
+                      grp("mesh", slats("sx", "x", 11, .0152)+slats("sz", "z", 13, .0145)+[bx(f"sy{i}", -.2, .2, y-.0012, y+.0012, -.2, .2, C) for i, y in enumerate((.018, .035, .052, .068, .083, .096, .106))], mode="intersect")])
     rim = grp("elastic", [S("cylinder", "o", [0, .003, 0], [2*rx+.002, .008, 2*rz+.002], B), S("cylinder", "i", [0, .003, 0], [2*rx-.009, .05, 2*rz-.009], B, mode="sub")])
     lift = rz*sn(14)+.0012
     return "Hairnet: dome of open nylon net gathered on an elastic rim", [
@@ -215,17 +222,17 @@ def hair_bow():
 @piece("hair_extensions")
 def hair_extensions():
     # three clip-in wefts of wavy hair, 50 cm long, hanging flat on the wall
-    C = ["#7a5034", "#8f6240", "#6a432b"]
+    C = ["#946544", "#ad7c52", "#835638"]
     q = []
     u = random.Random(11)
-    xs = [-.052, -.038, -.022, -.007, .007, .022, .038, .052]
-    for i, x in enumerate(xs):
-        ph = u.uniform(-.25, .25)
+    for i in range(9):
+        x = -.048+i*.012
+        ph = u.uniform(-.22, .22); front = i % 2
         pts = []
-        for k, (y, w, r) in enumerate(((.495, 0, .009), (.42, .004, .012), (.34, .017, .0135), (.26, -.012, .014), (.18, .017, .0135), (.10, -.014, .011), (.035, .010, .0065), (.006, .022, .0032))):
-            spread = 1+.22*(1-y/.5)
-            pts.append([x*spread+w*math.cos(ph)+(u.uniform(-.004, .004) if k > 1 else 0), y+(u.uniform(-.012, .03) if k >= 6 else 0), .0145+(i % 3)*.004+.006*math.sin(y*38+ph), r])
-        q.append(spl(f"lock{i}", pts, C[i % 3], blend=.003))
+        for k, (y, w, r) in enumerate(((.495, 0, .010), (.43, .002, .0145), (.35, .014, .018), (.27, -.012, .020), (.19, .016, .0205), (.11, -.016, .018), (.055, -.004, .012), (.014, -.040, .0035))):
+            spread = .95+.42*(1-y/.5)
+            pts.append([x*spread+w*math.cos(ph), y+(u.uniform(-.006, .045) if k >= 6 else 0), .020+front*.012+.009*math.sin(y*40+ph+i*.3)*(1 if k else 0), r])
+        q.append(spl(f"lock{i}", pts, C[i % 3], blend=.004))
     weft = [bx(f"weft{i}", x-.019, x+.019, .484, .508, .004, .028, "#5a3823", round=.4) for i, x in enumerate((-.042, 0, .042))]
     clips = [grp(f"clip{i}", [bx("bar", x-.0145, x+.0145, .489, .500, .0265, .032, "#cfd3d8", round=.5), bx("slot", x-.01, x+.01, .4928, .4962, .03, .04, "#cfd3d8", mode="sub")]) for i, x in enumerate((-.042, 0, .042))]
     return "Hair extensions 50 cm: three wefts of wavy brown locks with silver clips", [layer("Hair", "hair", q+weft, rough=.55), layer("Steel", "steel", clips)], {"mount": "wall"}
@@ -234,7 +241,7 @@ def hair_extensions():
 @piece("fake_beard")
 def fake_beard():
     # strap-on beard 19 cm wide, 21 cm high, curved round the face, elastic round the back of the head
-    C, D, L_ = "#7b4d2c", "#69401f", "#8b5b35"
+    C, D, L_ = "#96633c", "#855431", "#a87448"
     q = []
     for m in (1, -1):
         def P_(x, y, z, r): return [m*x, y, z, r]
@@ -245,6 +252,11 @@ def fake_beard():
               spl(f"tache{m}", [P_(.002, .128, .056, .012), P_(.022, .128, .056, .012), P_(.044, .116, .048, .0085), P_(.060, .113, .037, .005), P_(.069, .123, .027, .0025)], L_, blend=.003)]
     q.append(ball("chin", [0, .075, .030], [.085, .056, .050], C, blend=.014))
     q.append(ball("lips", [0, .110, .056], [.040, .019, .030], D, mode="sub", blend=.004))
+    part_ = []
+    for m in (1, -1):
+        part_ += [spl(f"parting{m}{i}", [[m*a, b_, c_, r] for a, b_, c_, r in pts], D, mode="sub", blend=.004) for i, pts in enumerate((
+            ((.066, .112, .038, .001), (.047, .078, .067, .0022), (.037, .048, .056, .001)), ((.030, .093, .064, .001), (.020, .066, .0745, .0022), (.012, .036, .06, .001))))]
+    q += part_
     band = [fine("band", [spl("elastic", [[x, y, z, .0024] for x, y, z in ((.085, .197, -.022), (.083, .215, -.060), (.058, .228, -.108), (0, .234, -.128), (-.058, .228, -.108), (-.083, .215, -.060), (-.085, .197, -.022))], "#8d8880")], 10)]
     return "Fake beard: bushy brown locks with a curled moustache, sideburns and an elastic band", [layer("Hair", "hair", q, rough=.75), layer("Rubber", "rubber", band)], {"mount": "surface", "sockets": {"worn": head_(0, .16, -.05, .17)}}
 
@@ -331,8 +343,8 @@ def heart(n, cx, cy, z0, z1, grow, c, **k):
     low = tip-grow*1.45
     q = [cyl("lobeR", [cx+d, cy+.007, (z0+z1)/2], R2, z1-z0, c, axis="z"), cyl("lobeL", [cx-d, cy+.007, (z0+z1)/2], R2, z1-z0, c, axis="z"),
          poly("point", [(cx, cy+low), (cx+ox, cy+oy), (cx+d, cy+.007), (cx, cy+.009), (cx-d, cy+.007), (cx-ox, cy+oy)][:], z0, z1, c)]
-    q[2] = grp("point", [poly("r", [(cx, cy+low), (cx+ox, cy+oy), (cx+d, cy+.007), (cx, cy+.007)], z0, z1, c),
-                         poly("l", [(cx, cy+low), (cx, cy+.007), (cx-d, cy+.007), (cx-ox, cy+oy)], z0, z1, c)])
+    q[2] = grp("point", [poly("r", [(cx-.0006, cy+low+.0006), (cx, cy+low), (cx+ox, cy+oy), (cx+d, cy+.007), (cx-.0006, cy+.007)], z0, z1, c),
+                         poly("l", [(cx, cy+low), (cx+.0006, cy+low+.0006), (cx+.0006, cy+.007), (cx-d, cy+.007), (cx-ox, cy+oy)], z0, z1, c)])
     return grp(n, q, **k)
 
 
@@ -353,7 +365,7 @@ def heart_sunglasses():
 @piece("fake_mustache_glasses")
 def fake_mustache_glasses():
     # disguise 15 cm wide: thick black frames, bushy brows, big nose, moustache
-    K, B, SK, GL = "#2b2b30", "#1d1b1c", "#e2a189", "#dcecf2"
+    K, B, SK, GL = "#46464f", "#3b3436", "#e2a189", "#dcecf2"
     cx, cy, z = .037, .070, .064
     frames, lens, hair = [], [], []
     for m in (1, -1):

@@ -1,0 +1,282 @@
+{
+ "about": "Blush compact: round case with a pressed pink cake, hinged mirror lid standing open",
+ "tags": {
+  "schema": 1,
+  "is": "blush",
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Clay_powder": {
+    "material": "clay"
+   },
+   "Plastic_lid": {
+    "material": "plastic"
+   },
+   "Mirror_glass_lid": {
+    "material": "mirror_glass"
+   }
+  },
+  "setting": [
+   "home",
+   "bedroom"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid",
+     "Mirror_glass_lid"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.016,
+     -0.035
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.031000000000000003,
+       0
+      ],
+      [
+       0.035,
+       0.003
+      ],
+      [
+       0.035,
+       0.014
+      ],
+      [
+       0.0335,
+       0.016
+      ]
+     ],
+     "color": "#484851",
+     "blend": 0
+    },
+    {
+     "name": "well",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.016,
+      0
+     ],
+     "size": [
+      0.05900000000000001,
+      0.01,
+      0.05900000000000001
+     ],
+     "color": "#606069",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "catch",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.007,
+      0.03475
+     ],
+     "size": [
+      0.018,
+      0.006,
+      0.0035
+     ],
+     "color": "#606069",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "hinge",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.014,
+      -0.035
+     ],
+     "size": [
+      0.007,
+      0.024,
+      0.007
+     ],
+     "color": "#606069",
+     "round": 0,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  },
+  {
+   "name": "Clay_powder",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cake",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.028800000000000003,
+       0.0105
+      ],
+      [
+       0.028800000000000003,
+       0.013600000000000001
+      ],
+      [
+       0.023000000000000003,
+       0.0148
+      ],
+      [
+       0.006,
+       0.0154
+      ]
+     ],
+     "color": "#e8858a",
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "at": [
+      0,
+      0.016,
+      -0.035
+     ],
+     "blend": 0,
+     "rotate": [
+      -108,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "disc",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0.035
+       ],
+       "profile": [
+        [
+         0.034,
+         0
+        ],
+        [
+         0.035,
+         0.002
+        ],
+        [
+         0.035,
+         0.006
+        ],
+        [
+         0.031000000000000003,
+         0.0085
+        ]
+       ],
+       "color": "#484851",
+       "blend": 0
+      },
+      {
+       "name": "recess",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0.035
+       ],
+       "size": [
+        0.05900000000000001,
+        0.006,
+        0.05900000000000001
+       ],
+       "color": "#606069",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mirror_glass_lid",
+   "roughness": 0.05,
+   "metallic": 0.9,
+   "shapes": [
+    {
+     "name": "mirror",
+     "at": [
+      0,
+      0.016,
+      -0.035
+     ],
+     "blend": 0,
+     "rotate": [
+      -108,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "glass",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0022,
+        0.035
+       ],
+       "size": [
+        0.05940000000000001,
+        0.0022,
+        0.05940000000000001
+       ],
+       "color": "#e3eaee",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

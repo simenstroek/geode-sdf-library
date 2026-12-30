@@ -1,0 +1,137 @@
+{
+ "id": "robot_arm",
+ "name": "Robot arm",
+ "culture": "everyday",
+ "category": "props/industry",
+ "brief": "Robot arm.",
+ "layers": [
+  "Steel_base",
+  "Steel_turret",
+  "Steel_lower",
+  "Steel_upper",
+  "Steel_hand",
+  "Rubber"
+ ],
+ "dims_m": [
+  1.053,
+  1.594,
+  0.683
+ ],
+ "candidate": "c01",
+ "made": "2026-12-30",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "robot_arm",
+  "aka": [
+   "robotic arm"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel_base": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_turret": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_lower": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_upper": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_hand": {
+    "material": "steel"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "parts": {
+   "turret": {
+    "layers": [
+     "Steel_turret"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "lower_arm": {
+    "layers": [
+     "Steel_lower",
+     "Rubber"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.46,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "turret"
+   },
+   "upper_arm": {
+    "layers": [
+     "Steel_upper"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.235,
+     1.17,
+     0.0
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "lower_arm"
+   },
+   "hand": {
+    "layers": [
+     "Steel_hand"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.27,
+     1.44,
+     -0.04
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "upper_arm"
+   }
+  }
+ }
+}

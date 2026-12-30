@@ -1,0 +1,537 @@
+{
+ "about": "Propane bottle: welded shell, foot ring with air holes, open collar round the brass valve",
+ "tags": {
+  "schema": 1,
+  "is": "propane_tank",
+  "aka": [
+   "gas tank"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Brass": {
+    "material": "brass"
+   },
+   "Steel_knob": {
+    "material": "steel"
+   }
+  },
+  "parts": {
+   "knob": {
+    "layers": [
+     "Steel_knob"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.456,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.07,
+       0.04
+      ],
+      [
+       0.12,
+       0.052
+      ],
+      [
+       0.147,
+       0.08
+      ],
+      [
+       0.155,
+       0.11
+      ],
+      [
+       0.155,
+       0.27
+      ],
+      [
+       0.146,
+       0.325
+      ],
+      [
+       0.11,
+       0.357
+      ],
+      [
+       0.05,
+       0.372
+      ],
+      [
+       0.004,
+       0.375
+      ]
+     ],
+     "color": "#dcdbd3",
+     "blend": 0
+    },
+    {
+     "name": "seam",
+     "at": [
+      0.0,
+      0.19,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.15487,
+         -0.00492
+        ],
+        [
+         0.15754,
+         -0.00354
+        ],
+        [
+         0.159,
+         0.0
+        ],
+        [
+         0.15754,
+         0.00354
+        ],
+        [
+         0.15487,
+         0.00492
+        ]
+       ],
+       "color": "#b9b6aa",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.2982,
+        0.02,
+        0.2982
+       ],
+       "color": "#b9b6aa",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "foot",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.031,
+          0
+         ],
+         "size": [
+          0.22,
+          0.062,
+          0.22
+         ],
+         "color": "#dcdbd3",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.031,
+          0
+         ],
+         "size": [
+          0.196,
+          0.262,
+          0.196
+         ],
+         "color": "#dcdbd3",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "holes",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "radial": 8,
+        "radius": 0.104,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "h",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.022,
+          0
+         ],
+         "size": [
+          0.038,
+          0.06,
+          0.038
+         ],
+         "color": "#dcdbd3",
+         "round": 0.004,
+         "blend": 0,
+         "axis": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "collar",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "outer",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.40700000000000003,
+          0
+         ],
+         "size": [
+          0.2,
+          0.11000000000000004,
+          0.2
+         ],
+         "color": "#dcdbd3",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "bore",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.40700000000000003,
+          0
+         ],
+         "size": [
+          0.176,
+          0.31000000000000005,
+          0.176
+         ],
+         "color": "#dcdbd3",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "front",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.4375,
+        0.09
+       ],
+       "size": [
+        0.104,
+        0.125,
+        0.1
+       ],
+       "color": "#dcdbd3",
+       "round": 0.02,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slotl",
+       "brush": "cube",
+       "at": [
+        -0.095,
+        0.4275,
+        0.0
+       ],
+       "size": [
+        0.09,
+        0.035,
+        0.056
+       ],
+       "color": "#dcdbd3",
+       "round": 0.015,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "slotr",
+       "brush": "cube",
+       "at": [
+        0.095,
+        0.4275,
+        0.0
+       ],
+       "size": [
+        0.09,
+        0.035,
+        0.056
+       ],
+       "color": "#dcdbd3",
+       "round": 0.015,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "back",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.4075,
+        -0.095
+       ],
+       "size": [
+        0.08,
+        0.045,
+        0.09
+       ],
+       "color": "#dcdbd3",
+       "round": 0.018,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.378,
+      0
+     ],
+     "size": [
+      0.068,
+      0.022,
+      0.068
+     ],
+     "color": "#b8934f",
+     "round": 0.004,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.41,
+      0
+     ],
+     "size": [
+      0.04,
+      0.056,
+      0.04
+     ],
+     "color": "#b8934f",
+     "round": 0.005,
+     "blend": 0
+    },
+    {
+     "name": "side",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.405,
+      0.024
+     ],
+     "size": [
+      0.028,
+      0.05,
+      0.028
+     ],
+     "color": "#b8934f",
+     "round": 0.003,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "nut",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.405,
+      0.046
+     ],
+     "size": [
+      0.036,
+      0.012,
+      0.036
+     ],
+     "color": "#b8934f",
+     "round": 0.002,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.443,
+      0
+     ],
+     "size": [
+      0.016,
+      0.02,
+      0.016
+     ],
+     "color": "#b8934f",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_knob",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.456,
+      0
+     ],
+     "size": [
+      0.062,
+      0.014,
+      0.062
+     ],
+     "color": "#a9adb0",
+     "round": 0.006,
+     "blend": 0
+    },
+    {
+     "name": "grips",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 6,
+      "radius": 0.033,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "g",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.456,
+        0
+       ],
+       "size": [
+        0.014,
+        0.016,
+        0.014
+       ],
+       "color": "#a9adb0",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

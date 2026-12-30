@@ -13,8 +13,8 @@ def yaw(n, a, kids, **k):
 @piece("hand_mirror")
 def hand_mirror():
     # hand mirror 32 cm: oval glass 15 x 19 cm, turned silver handle; stands on its handle tip, glass to +z
-    S1, S2 = "#c9c4ba", "#a9a399"
-    cy = .222
+    S1, S2 = "#d9d5cc", "#bab4aa"
+    cy = .262
     def oval(n, w, h, d, c, z=0, **k):
         return S("cylinder", n, [0, cy, z], [w, d, h], c, axis="z", **k) if False else grp(n, [cyl("c", [0, 0, 0], .5, 1, c, axis="z", round=0)], at=[0, cy, z], size=1, **k)
     def disc(n, w, h, d, c, z=0, **k):
@@ -27,15 +27,16 @@ def hand_mirror():
         a = math.radians(k*10)
         bead.append(ball(f"b{k}", [.0738*math.cos(a), cy+.0938*math.sin(a), .0095], .0085, S2))
     crest = [ball(f"crest{i}", [x, y, 0], [d, d, .014], S1, blend=.003) for i, (x, y, d) in enumerate([(0, cy+.102, .024), (.018, cy+.099, .016), (-.018, cy+.099, .016), (0, cy-.101, .030), (.022, cy-.097, .018), (-.022, cy-.097, .018)])]
-    handle = grp("handle", [lathe("grip", [0, 0, 0], [[.004, 0], [.012, .006], [.008, .015], [.017, .030], [.019, .048], [.011, .085], [.0095, .100], [.016, .112], [.009, .122]], S1)], blend=.004)
+    scroll = [ball(f"scroll{i}", [x, y, 0], [d, d, .015], S1, blend=.004, mirror="x") for i, (x, y, d) in enumerate([(.018, .155, .018), (.028, .166, .014), (.012, .040, .012)])]
+    handle = grp("handle", [lathe("grip", [0, 0, 0], [[.005, 0], [.013, .007], [.008, .017], [.018, .034], [.021, .058], [.0115, .112], [.010, .136], [.019, .150], [.010, .164]], S1)], blend=.004)
     glass = [disc("glass", .137, .177, .006, "#dfe7ea", z=.0065)]
-    return "Silver hand mirror 32 cm: oval glass in a beaded frame, turned handle", [layer("Silver", "silver", [handle, frame, *crest, *bead], rough=.3), layer("Glass", "mirror_glass", glass)], {"mount": "held"}
+    return "Silver hand mirror 32 cm: oval glass in a beaded frame, turned handle", [layer("Silver", "silver", [handle, frame, *scroll, *crest, *bead], rough=.3), layer("Glass", "mirror_glass", glass)], {"mount": "held"}
 
 
 @piece("stained_glass_lamp")
 def stained_glass_lamp():
     # table lamp 49 cm, shade 33 cm across
-    BR, BR2, CREAM, PINK, GREEN, LEAD = "#7d6236", "#5e4a2a", "#f3dca2", "#d9695a", "#6f9a58", "#4a3d2b"
+    BR, BR2, CREAM, PINK, GREEN, LEAD = "#7d6236", "#5e4a2a", "#ffeab4", "#d9695a", "#6f9a58", "#4a3d2b"
     Y = .285
     base = [lathe("foot", [0, 0, 0], [[.092, 0], [.094, .010], [.080, .018], [.074, .024], [.045, .040], [.022, .055], [.016, .080], [.024, .130], [.028, .165], [.014, .225], [.012, .250], [.022, .262], [.012, .275], [.010, .38]], BR),
             *[yaw(f"rib{k}", k*30, [rod("r", [0, .019, .083], [0, .058, .022], .006, BR, round_=1)], blend=.004) for k in range(12)],
@@ -120,7 +121,7 @@ def throw_pillow():
 @piece("curtains_striped")
 def curtains_striped():
     # one curtain 1.25 x 1.65 m on a 1.55 m wooden pole, hung on a wall
-    NAVY, WHITE, WOOD = "#3f4a6b", "#ebe6da", "#a6754a"
+    NAVY, WHITE, WOOD = "#7084bd", "#f2eee3", "#a6754a"
     W, A, Z, top = 1.26, .042, .095, 1.66
     def zz(x, amp): return Z+amp*math.cos(2*math.pi*(x+W/2)/(W/7)+math.pi)
     navy, white = [], []
@@ -129,11 +130,9 @@ def curtains_striped():
         x0, x1 = -W/2+W*i/N, -W/2+W*(i+1)/N
         stripe = int((i+2.5)//5) % 2   # white on the front crests
         col, out = (WHITE, white) if stripe else (NAVY, navy)
-        # the folds open a little towards the hem
-        for j, (y0, y1, amp, sx) in enumerate(((.02, .56, A*1.12, 1.02), (.55, 1.12, A, 1.0), (1.11, top, A*.86, .99))):
-            a, b = (x0*sx, zz(x0, amp)), (x1*sx, zz(x1, amp))
-            ang = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0]))
-            out.append(box(f"s{i}_{j}", P((a[0]+b[0])/2, (y0+y1)/2, (a[1]+b[1])/2), P(math.dist(a, b)+.006, y1-y0, .024), col, rotate=[0, round(-ang, 3), 0], round=.004))
+        a, b = (x0, zz(x0, A)), (x1, zz(x1, A))
+        ang = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0]))
+        out.append(box(f"s{i}", P((a[0]+b[0])/2, (.02+top)/2, (a[1]+b[1])/2), P(math.dist(a, b)+.007, top-.02, .026), col, rotate=[0, round(-ang, 3), 0], round=.004))
     ry = 1.585
     pole = [rod("pole", [-.74, ry, Z], [.74, ry, Z], .019, WOOD), ball("end", [.757, ry, Z], .066, WOOD, mirror="x"), cyl("collar", [.722, ry, Z], .027, .02, WOOD, axis="x", mirror="x"),
             rod("arm", [.69, ry, 0], [.69, ry, Z], .014, WOOD, mirror="x"), cyl("plate", [.69, ry, .006], .032, .012, WOOD, axis="z", mirror="x")]
@@ -171,8 +170,8 @@ def venetian_blind():
 @piece("table_runner")
 def table_runner():
     # linen runner 1.6 m x 36 cm lying on a table with a few soft folds, fringe at both ends
-    CREAM, BROWN, TAUPE = "#e6dcc6", "#9a7a5e", "#b8a58c"
-    def yy(x): return .008+.022*math.exp(-((x+.36)/.085)**2)+.014*math.exp(-((x-.18)/.07)**2)+.018*math.exp(-((x-.55)/.075)**2)
+    CREAM, BROWN, TAUPE = "#f6eeda", "#b28d6c", "#d3c0a4"
+    def yy(x): return .008+.009*math.exp(-((x+.36)/.085)**2)+.014*math.exp(-((x-.18)/.07)**2)+.011*math.exp(-((x-.55)/.075)**2)
     bands = [(-.180, -.135, CREAM), (-.135, -.105, BROWN), (-.105, -.075, CREAM), (-.075, -.058, TAUPE), (-.058, .058, TAUPE), (.058, .075, CREAM), (.075, .105, BROWN), (.105, .135, CREAM), (.135, .180, CREAM)]
     bands = [(-.180, -.130, CREAM), (-.130, -.095, BROWN), (-.095, -.070, CREAM), (-.070, .070, TAUPE), (.070, .095, CREAM), (.095, .130, BROWN), (.130, .180, CREAM)]
     by = {CREAM: [], BROWN: [], TAUPE: []}
@@ -195,7 +194,7 @@ def table_runner():
 @piece("placemat")
 def placemat():
     # round jute placemat 38 cm: one coiled rope shown as rings
-    A, B = "#cfa873", "#bd945f"
+    A, B = "#e8c690", "#d3ab74"
     ra, rb = [cyl("heart", [0, .008, 0], .016, .016, A, round=.5)], []
     for i in range(1, 11):
         (ra if i % 2 == 0 else rb).append(torus(f"coil{i}", [0, .0095, 0], .008+i*.0178, .0095, A if i % 2 == 0 else B))
@@ -206,24 +205,27 @@ def placemat():
 @piece("napkin_ring")
 def napkin_ring():
     # rolled napkin 27 cm long, 6 cm thick, in a steel ring 4 cm wide; lies along x
-    N1, N2, SV = "#eeebe4", "#dbd6cc", "#a8a196"
+    N1, N2, SV = "#fbf9f4", "#ebe7de", "#c4bdb1"
     y = .037
     roll = grp("roll", [lathe("body", [0, 0, 0], [[.028, -.135], [.033, -.125], [.033, -.075], [.028, -.020], [.028, .020], [.033, .075], [.034, .125], [.029, .135]], N1, rotate=[0, 0, -90]),
                         torus("swirl_a", [.136, 0, 0], .019, .0028, N1, axis="x", mode="sub"), torus("swirl_b", [-.136, 0, 0], .019, .0028, N1, axis="x", mode="sub"),
                         cyl("core_a", [.137, .003, .002], .007, .02, N1, axis="x", mode="sub"), cyl("core_b", [-.137, .003, .002], .007, .02, N1, axis="x", mode="sub")], at=[0, y, 0])
     flap = [bx("flap", .030, .128, y+.012, y+.020, -.001, .033, N2, rotate=[0, 0, 0], round=.004), bx("flap_b", -.128, -.030, y+.012, y+.020, -.001, .033, N2, round=.004)]
     flap = [grp(f"fl{i}", [lathe("o", [0, 0, 0], [[.0345, a], [.0345, b]], N2, rotate=[0, 0, -90]), bx("sector", -.2, .2, 0, .06, .006, .06, N2, mode="intersect")], at=[0, y, 0], rotate=[-18, 0, 0]) for i, (a, b) in enumerate(((.045, .126), (-.126, -.045)))]
+    def spiral(n, x): return fine(n, [spl("s", [[x, (rr*math.sin(t))+y, rr*math.cos(t), .0018] for t, rr in ((i*math.pi/3, .006+.0017*i) for i in range(13))], "#c9c4ba")], 10)
+    ends = [spiral("sp_a", .1355), spiral("sp_b", -.1355)]
+    tip = [grp("corner", [poly("c", [(.085, 0), (.150, 0), (.150, .030)], .012, .019, N2, soft=.003)], at=[0, y+.006, .012], rotate=[-20, 0, 0])]
     band = grp("band", [cyl("o", [0, 0, 0], .0372, .042, SV, axis="x", round=.1), cyl("i", [0, 0, 0], .0295, .08, SV, axis="x", mode="sub")], at=[0, y, 0])
     rims = [torus(f"rim{s}", [s*.019, y, 0], .0362, .0032, SV, axis="x") for s in (-1, 1)]
-    return "Rolled white napkin in a brushed steel napkin ring", [layer("Linen", "linen", [roll, *flap], hollow=True), layer("Steel", "stainless_steel", [band, *rims])], {"mount": "surface", "setting": ["kitchen"], "is": "napkin_ring"}
+    return "Rolled white napkin in a brushed steel napkin ring", [layer("Linen", "linen", [roll, *flap, *ends, *tip], hollow=True), layer("Steel", "stainless_steel", [band, *rims])], {"mount": "surface", "setting": ["kitchen"], "is": "napkin_ring"}
 
 
 @piece("coaster")
 def coaster():
     # coasters 10 cm: slate, two cork in a stack, a second slate leaning on them
-    CORK, CORK2, SL = "#c89464", "#b57f52", "#565a5e"
+    CORK, CORK2, SL = "#dcab7a", "#c89465", "#6a6f75"
     def disc(n, at, c, **k): return cyl(n, at, .050, .0095, c, round=.15, **k)
-    slate = [disc("base", [-.018, .0048, 0], SL), grp("lean", [disc("d", [0, 0, 0], SL)], at=[.060, .0185, .012], rotate=[0, 0, 17])]
+    slate = [disc("base", [-.018, .0048, 0], SL), grp("lean", [disc("d", [0, 0, 0], SL)], at=[.052, .0200, .014], rotate=[0, 0, -17])]
     cork = [disc("c1", [-.018, .0143, 0], CORK), disc("c2", [-.020, .0238, -.002], CORK2)]
     return "Round coasters: two of cork and one of slate stacked, a slate one leaning against them", [layer("Stone", "stone", slate), layer("Cork", "cork", cork)], {"mount": "surface", "setting": ["home"]}
 
@@ -231,7 +233,7 @@ def coaster():
 @piece("centerpiece")
 def centerpiece():
     # wooden bowl 36 cm across with pine cones and wooden balls
-    OAK, OAK2, C1, C2, C3 = "#9a653a", "#7e4f2c", "#6e4a31", "#8a3f33", "#cdb18a"
+    OAK, OAK2, C1, C2, C3 = "#b67c4b", "#96633a", "#8e6342", "#ab5040", "#e3c9a0"
     bowl = shell("bowl", [[.095, 0], [.105, .008], [.150, .032], [.176, .070], [.182, .105]], .016, OAK, floor=.022, inside=OAK2)
     lip = torus("lip", [0, .105, 0], .174, .0085, OAK)
     def cone_(n, at, r, h, c, tilt=(0, 0, 0)):
@@ -240,12 +242,12 @@ def centerpiece():
         for i, (fy, fr) in enumerate(rows):
             for j in range(7):
                 kids.append(yaw(f"s{i}_{j}", j*360/7+i*26, [grp("t", [ball("sc", [0, 0, 0], [r*.56, r*.24, r*.50], c)], at=[0, h*fy, r*fr], rotate=[-32, 0, 0])]))
-        return grp(n, kids, at=P(*at), rotate=list(tilt))
+        return grp(n, kids, at=P(at[0], at[1]+.022, at[2]), rotate=list(tilt))
     brown = [cone_("big", [-.040, .040, -.050], .060, .150, C1, (-8, 0, 8)), cone_("mid", [.020, .045, .005], .044, .100, C1, (10, 20, -10)), cone_("back", [-.105, .045, .000], .040, .080, C1, (0, 0, 30))]
     red = [cone_("red1", [-.010, .042, .085], .040, .066, C2, (20, 0, 50)), cone_("red2", [.108, .060, -.010], .042, .080, C2, (0, 0, -20)), cone_("red3", [-.108, .058, .052], .034, .062, C2, (15, 0, 25))]
     pale = [cone_("pale1", [.075, .048, -.078], .050, .100, C3, (-15, 0, -12)), cone_("pale2", [.070, .048, .072], .046, .078, C3, (30, 0, -15))]
-    balls = [ball("b1", [-.075, .075, .080], .056, "#b28354"), ball("b2", [.010, .060, -.100], .065, "#b28354"), ball("b3", [-.030, .085, .035], .048, "#6f5a46")]
-    fill = [lathe("fill", [0, 0, 0], [[.085, .020], [.130, .045], [.110, .060], [.040, .066]], OAK2)]
+    balls = [ball("b1", [-.075, .097, .080], .056, "#b28354"), ball("b2", [.010, .086, -.100], .065, "#b28354"), ball("b3", [-.030, .106, .035], .048, "#6f5a46")]
+    fill = [lathe("fill", [0, 0, 0], [[.085, .020], [.140, .055], [.120, .080], [.040, .088]], OAK2)]
     return "Turned wooden bowl filled with pine cones and wooden balls", [layer("Wood", "oak", [bowl, lip, *fill]), layer("Wood_cones", "lumber", brown, rough=.85), layer("Wood_red", "lumber", red, rough=.85),
         layer("Wood_pale", "lumber", pale, rough=.85), layer("Wood_balls", "lumber", balls, rough=.5)], {"mount": "surface", "setting": ["home"]}
 
@@ -253,7 +255,7 @@ def centerpiece():
 @piece("music_stand")
 def music_stand():
     # folding music stand 1.28 m, desk 50 x 33 cm, empty
-    K, K2 = "#35363a", "#55575c"
+    K, K2 = "#55585f", "#7b7f87"
     legs = []
     for k in range(3):
         legs.append(yaw(f"leg{k}", k*120+60, [rod("l", [0, .275, .012], [0, .012, .300], .0095, K), ball("foot", [0, .013, .302], .026, K2), rod("stay", [0, .130, .010], [0, .145, .165], .0075, K)]))
@@ -274,7 +276,7 @@ def music_stand():
 def bird_figurine():
     # porcelain songbird 16 cm from beak to tail, 13 cm high; head to +z
     # side view (z, y): head centre (.040, .092) r .030; body centre (.012, .052) half .052 x .044; tail tip (-.082, .104); beak tip (.084, .088)
-    BLUE, PALE, WHITE, ORANGE, DARK = "#7fa8c9", "#6b93b8", "#f0ece2", "#e19a5c", "#1c1c20"
+    BLUE, PALE, WHITE, ORANGE, DARK = "#a6cae6", "#628fbb", "#f0ece2", "#e19a5c", "#1c1c20"
     def form(c, g=0):
         return grp("form", [ball("body", [0, .052, .012], [.084+2*g, .086+2*g, .104+2*g], c), ball("head", [0, .091, .040], [.058+2*g, .058+2*g, .060+2*g], c, blend=.022),
                             ball("rump", [0, .060, -.022], [.050+2*g, .046+2*g, .060+2*g], c, blend=.025),
@@ -287,9 +289,8 @@ def bird_figurine():
     tailfl = grp("fan", [spl("t", [[0, .075, -.050, .011], [0, .100, -.084, .0085]], BLUE), spl("tl", [[.006, .072, -.048, .009], [.017, .093, -.080, .0075]], BLUE, mirror="x")])
     blue = [split(BLUE, True), tailfl]
     white = [split(WHITE, False)]
-    wing = grp("wing", [form(PALE, .0028), grp("mask", [ball("w1", [0, .060, .004], [.2, .044, .066], PALE), spl("wt", [[0, .056, -.010, .014], [0, .068, -.046, .005]], PALE, blend=.01),
-                                                       rod("x", [-.1, .068, -.046], [.1, .068, -.046], .004, PALE, blend=.006)], mode="intersect"),
-                         rod("f1", [-.1, .058, .006], [.1, .066, -.040], .0022, PALE, mode="sub", blend=.001), rod("f2", [-.1, .045, .002], [.1, .058, -.040], .0022, PALE, mode="sub", blend=.001)])
+    wing = grp("wing", [form(PALE, .0036), grp("mask", [ball("w1", [0, .058, .014], [.2, .040, .048], PALE), ball("wt", [0, .068, -.028], [.2, .022, .066], PALE, rotate=[22, 0, 0], blend=.008)], mode="intersect"),
+                         *[rod(f"f{i}", [-.1, a, .000-i*.004], [.1, b, -.058], .0020, PALE, mode="sub", blend=.0008) for i, (a, b) in enumerate(((.070, .077), (.058, .070), (.045, .061)))]])
     beak = [lathe("beak", [0, .090, .066], [[.0115, 0], [.0065, .010], [.0018, .020]], ORANGE, rotate=[94, 0, 0])]
     eyes = [ball("eye", [.0238, .100, .056], [.010, .012, .012], DARK, mirror="x")]
     toes = [grp("foot", [ball("pad", [0, .006, 0], [.014, .012, .016], ORANGE), rod("t0", [0, .005, 0], [0, .005, .018], .0048, ORANGE, round_=1), rod("t1", [0, .005, 0], [.010, .005, .014], .0045, ORANGE, round_=1),
@@ -303,35 +304,46 @@ def bird_figurine():
 def porcelain_doll():
     # sitting doll 37 cm: porcelain head (the human head at .48), bell dress spread out, lace bonnet, boots forward
     SKIN, LIP, DARK, HAIR, DRESS, TRIM, BOOT, IRIS, BROW = "#f4ddcb", "#d98880", "#8a5a4a", "#a5683a", "#efe7d3", "#cfb785", "#8a5b3c", "#4f7089", "#8a5a38"
-    K = .48; HY = .232
+    K = .57; HY = .222
     def loc(n, kids): return grp(n, kids, at=[0, HY, .0], size=K)
-    face = loc("head", head(SKIN, lip=LIP, dark=DARK))
-    eyes = loc("eyes", [ball("iris", [.0322, .1135, .0915], [.0118, .0118, .0050], IRIS, mirror="x"), ball("pupil", [.0322, .1135, .0938], [.0052, .0052, .0022], "#1d1a1a", mirror="x"),
-                        rod("brow", [.0150, .1330, .0975], [.0460, .1350, .0880], .0022, BROW, round_=1, mirror="x")])
+    # a child's face from the human head: no adult hollows or neck muscles, full cheeks, small nose, big eyes
+    drop = ("hollow", "temple", "strap", "throat", "cheekbone", "bridge", "wing", "lids", "chin", "upper_lip", "bow", "lower_lip", "mouth_line", "under_lip")
+    skin = [q for q in head(SKIN, lip=LIP, dark=DARK, open_eyes=False) if q["name"] not in drop]
+    X = dict(mirror="x")
+    at_ = [q["name"] for q in skin].index("back")+1   # the long adult jaw is cut short before the neck joins
+    skin[at_:at_] = [bx("short", -.1, .1, -.1, .026, -.005, .2, SKIN, mode="sub", round=.018, blend=.014)]
+    skin += [ball("upper_lip", [.0062, .0555, .0975], [.020, .0085, .013], LIP, blend=.003, rotate=[0, 18, -12], **X), ball("lower_lip", [0, .0475, .0968], [.024, .0105, .013], LIP, blend=.003),
+             ball("mouth_line", [0, .0515, .1040], [.024, .0022, .012], DARK, mode="sub", blend=.001)]
+    skin += [ball("chin", [0, .034, .080], [.040, .024, .032], SKIN, blend=.014), ball("jaw", [.031, .050, .054], [.056, .048, .056], SKIN, blend=.022, **X),
+             ball("cheek", [.034, .072, .068], [.056, .054, .050], SKIN, blend=.028, **X), spl("bridge", [[0, .120, .090, .008], [0, .100, .097, .0078], [0, .087, .103, .0085]], SKIN, blend=.012),
+             ball("lids", [.0325, .1120, .0795], [.038, .034, .030], SKIN, blend=.006, **X)]
+    skin += [grp(f"open{k}", [almond("cut", [0, 0, 0], .0092, .0158, .034, SKIN)], at=[k*.0325, .1115, .100], rotate=[0, k*8, 90], mode="sub", blend=.001) for k in (1, -1)]
+    face = loc("head", skin)
+    eyes = loc("eyes", [ball("white", [.0322, .1115, .0795], [.031, .029, .027], "#f8f6f1", **X), ball("iris", [.0318, .1115, .0925], [.0158, .0158, .0050], IRIS, **X), ball("pupil", [.0318, .1115, .0947], [.0072, .0072, .0024], "#1d1a1a", **X),
+                        ball("spark", [.0345, .1145, .0955], [.0034, .0034, .002], "#ffffff", **X), rod("brow", [.0150, .1365, .0975], [.0470, .1370, .0860], .0022, BROW, round_=1, **X)])
     # hair: cap over the skull, fringe, ringlets to the shoulders
-    cap = grp("cap", [ball("c", [0, .148, -.014], [.172, .178, .204], HAIR), ball("face_open", [0, .085, .095], [.142, .180, .140], HAIR, mode="sub", blend=.006), bx("low", -.2, .2, -.1, .055, -.2, .2, HAIR, mode="sub", round=.02)])
-    fringe = [ball(f"fr{i}", [x, y, z], [.036, .026, .024], HAIR, blend=.008) for i, (x, y, z) in enumerate([(0, .186, .071), (.028, .182, .068), (-.028, .182, .068), (.052, .167, .055), (-.052, .167, .055)])]
+    cap = grp("cap", [ball("c", [0, .148, -.014], [.172, .178, .204], HAIR), ball("face_open", [0, .085, .108], [.140, .172, .140], HAIR, mode="sub", blend=.006), bx("low", -.2, .2, -.1, .055, -.2, .2, HAIR, mode="sub", round=.02)])
+    fringe = [ball(f"lock{i}", [x, y, z], [.048, .040, .024], HAIR, blend=.014) for i, (x, y, z) in enumerate([(0, .166, .092), (.028, .163, .086), (-.028, .163, .086), (.052, .148, .068), (-.052, .148, .068)])]
     curls = []
     for i, (x, y, z, d) in enumerate([(.076, .100, .020, .040), (.082, .064, .018, .044), (.090, .028, .012, .046), (.080, -.002, .020, .040), (.066, .045, -.045, .056), (.060, .008, -.050, .052), (.022, .030, -.072, .060), (.022, -.004, -.066, .050)]):
         curls.append(ball(f"curl{i}", [x, y, z], [d, d*.9, d], HAIR, blend=.004, mirror="x"))
     hair = loc("hair", [cap, *fringe, *curls])
     # bonnet: crown set back on the head and a frill round the face
-    crown = grp("crown", [ball("c", [0, .178, -.030], [.196, .160, .178], DRESS), ball("in", [0, .158, -.004], [.170, .168, .190], DRESS, mode="sub"), bx("front", -.2, .2, -.1, .4, .030, .3, DRESS, mode="sub")])
+    crown = grp("crown", [ball("c", [0, .178, -.030], [.196, .160, .178], DRESS), ball("in", [0, .158, -.004], [.170, .168, .190], DRESS, mode="sub"), bx("front", -.2, .2, -.1, .4, .045, .3, DRESS, mode="sub")])
     frill = []
     for i in range(17):
         a = math.radians(-20+i*13.75)
-        frill.append(ball(f"fr{i}", [.094*math.cos(a), .125+.090*math.sin(a), .028-.004*math.sin(a)], [.034, .034, .024], DRESS, blend=.004))
+        frill.append(ball(f"fr{i}", [.098*math.cos(a), .122+.098*math.sin(a), .046-.006*math.sin(a)], [.042, .042, .026], DRESS, blend=.004))
     bonnet = loc("bonnet", [crown, *frill])
-    ribbon = loc("band", [ball(f"r{i}", [.080*math.cos(math.radians(a)), .130+.084*math.sin(math.radians(a)), .030], [.020, .020, .020], TRIM, blend=.008) for i, a in enumerate(range(20, 161, 10))])
     # dress
     skirt = [lathe("skirt", [0, 0, 0], [[.140, 0], [.146, .010], [.112, .028], [.076, .062], [.052, .105], [.038, .130]], DRESS)]
     skirt = grp("skirt", skirt+[yaw(f"fold{k}", k*30+15, [rod("g", [0, .110, .068], [0, .016, .160], .012, DRESS, round_=1)], mode="sub", blend=.014) for k in range(12)])
     hem = [ball(f"h{k}", [.140*math.sin(math.radians(k*15)), .011, .140*math.cos(math.radians(k*15))], [.038, .022, .038], DRESS, blend=.003) for k in range(24)]
     trim = [torus("hemline", [0, .026, 0], .1155, .0040, TRIM), torus("waist", [0, .122, 0], .041, .0062, TRIM)]
-    bodice = [lathe("bodice", [0, 0, 0], [[.038, .118], [.043, .150], [.050, .182], [.045, .200], [.022, .216]], DRESS),
-              spl("arm", [[.040, .192, 0, .021], [.064, .160, .006, .022], [.074, .130, .022, .015], [.076, .108, .044, .010]], DRESS, blend=.006, mirror="x"),
+    bodice = [lathe("bodice", [0, 0, 0], [[.038, .118], [.043, .150], [.050, .182], [.045, .202], [.030, .216], [.022, .230]], DRESS),
+              spl("arm", [[.040, .192, 0, .022], [.068, .162, .006, .030], [.075, .130, .022, .019], [.076, .108, .044, .010]], DRESS, blend=.006, mirror="x"),
               ball("puff", [.050, .185, 0], [.046, .050, .046], DRESS, blend=.008, mirror="x"), torus("cuff", [.0765, .108, .046], .010, .0048, DRESS, mirror="x")]
-    collar = [ball(f"col{i}", [.028*math.sin(math.radians(a)), .212-.012*max(0, math.cos(math.radians(a))), .028*math.cos(math.radians(a))], [.024, .012, .024], DRESS, blend=.003) for i, a in enumerate(range(0, 360, 36))]
+    collar = [ball(f"col{i}", [.028*math.sin(math.radians(a)), .226-.012*max(0, math.cos(math.radians(a))), .028*math.cos(math.radians(a))], [.024, .012, .024], DRESS, blend=.003) for i, a in enumerate(range(0, 360, 36))]
     buttons = [ball(f"btn{i}", [0, y, z], .009, TRIM) for i, (y, z) in enumerate([(.190, .048), (.168, .048), (.146, .043)])]
     hands = [grp("hand", [ball("palm", [.077, .093, .054], [.018, .028, .016], SKIN), *[rod(f"f{j}", [.072+j*.005, .088, .056], [.071+j*.0055, .068, .066], .0033, SKIN, round_=1, blend=.002) for j in range(3)],
                           rod("thumb", [.070, .095, .058], [.062, .082, .068], .0038, SKIN, round_=1, blend=.002)], mirror="x")]
@@ -340,8 +352,8 @@ def porcelain_doll():
     stock = [rod("stocking", [.028, .03, .04], [.040, .027, .125], .015, DRESS, mirror="x")]
     return "Sitting porcelain doll: calm face, auburn ringlets, frilled bonnet, cream dress with trim, brown boots", [
         layer("Porcelain", "porcelain", [face, *hands], hollow=True, rough=.35), layer("Porcelain_eyes", "porcelain", [eyes], rough=.2), layer("Hair", "hair", [hair], rough=.6),
-        layer("Cotton", "cotton", [skirt, *hem, *bodice, *collar, bonnet, *stock], hollow=True), layer("Silk_trim", "silk", [*trim, *buttons, ribbon], rough=.6), layer("Leather", "leather", boots)], {
-        "mount": "surface", "depicts": "girl", "head": {"takes": "head", "at": [0, round(HY+.135*K, 3), -.006], "size": .066}}
+        layer("Cotton", "cotton", [skirt, *hem, *bodice, *collar, bonnet, *stock], hollow=True), layer("Silk_trim", "silk", [*trim, *buttons], rough=.6), layer("Leather", "leather", boots)], {
+        "mount": "surface", "depicts": "girl", "sockets": {"head": {"takes": "head", "at": [0, round(HY+.135*K, 3), -.006], "size": .074}}}
 
 
 @piece("nesting_bowls")
@@ -351,12 +363,15 @@ def nesting_bowls():
     layers, parts, y = [], {}, 0
     for i, (R_, H, lift, c) in enumerate(((.150, .120, 0, CLAY), (.124, .098, .058, CLAY2), (.107, .085, .099, CLAY), (.091, .072, .136, CREAM))):
         w = .0095
-        prof = [[R_*.50, 0], [R_*.56, .006], [R_*.82, H*.28], [R_*.95, H*.62], [R_*.97, H]]
+        prof = [[R_*.50, 0], [R_*.57, .007], [R_*.70, H*.14], [R_*.81, H*.27], [R_*.89, H*.42], [R_*.945, H*.60], [R_*.965, H*.80], [R_*.97, H]]
         body = shell("bowl", prof, w, c, at=[0, lift, 0], floor=.012, inside=CREAM)
-        band = shell("band", [[R_*.955, H*.66], [R_*.985, H*.70], [R_, H]], .012, CREAM if i == 3 else BAND, at=[0, lift, 0], floor=-1)
+        h0 = .66 if i == 0 else .80
+        band = shell("band", [[R_*.962, H*h0], [R_*.99, H*(h0+.04)], [R_, H]], .012, CREAM if i == 3 else BAND, at=[0, lift, 0], floor=-1)
         lip = torus("lip", [0, lift+H, 0], R_*.97-.001, .0065, CREAM if i >= 2 else BAND)
+        under = [cyl("foot", [0, (y+.010+lift+.006)/2, 0], R_*.45, lift+.006-y-.010, CLAY2)] if i else []
+        y = lift
         n = f"Ceramic_{i+1}"
-        layers.append(layer(n, "ceramic", [body, band, lip], finish="glazed", rough=.3))
+        layers.append(layer(n, "ceramic", [body, band, lip, *under], finish="glazed", rough=.3))
         if i: parts[f"bowl_{i+1}"] = part([n], "loose")
     return "Four stoneware bowls nested: cream glaze inside, a pale band under each rim", layers, {"mount": "surface", "setting": ["kitchen"], "parts": parts}
 
