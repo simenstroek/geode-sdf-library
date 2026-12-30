@@ -28,6 +28,7 @@ def cobra():
     lines = patches("ventral", front_, [box(f"v{i}", [0, y, 1.05], [.82, .045, 1.25], "#b59a68") for i, y in enumerate((1.12, 1.74, 2.34, 2.66, 2.96, 3.26, 3.54, 3.80))], "#b59a68", .026, blend=0)
     # hood: dark rim and the two dark spots on the front
     rim = patches("edge", hood+[neck], [B("e", (sg*1.12, y, .2), (.55, h, 1.1), dk) for sg in (1, -1) for y, h in ((3.62, 1.05), (2.80, .70))], dk, .030, blend=.02)
+    hoodc = patches("hood_pale", hood, [B("h", (sg*.58, 3.20, .5), (.80, 1.70, .9), "#b29460") for sg in (1, -1)], "#b29460", .022, blend=.05)
     dots = patches("dots", hood, [B("d", (sg*.66, 3.42, .5), (.30, .52, .8), dk) for sg in (1, -1)]+[B("d2", (sg*.62, 2.72, .5), (.22, .30, .9), dk) for sg in (1, -1)], dk, .045, blend=0)
     # cross bands along the coil
     cur = curve([list(p) for p in coil], 24); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(cur[:, :3], axis=0), axis=1))]
@@ -51,13 +52,13 @@ def cobra():
         E += [B(f"ring{sg}", p-n*.035, .25, "#c8962e"), B(f"eye{sg}", p+n*.028, .18, "#0e0a08"), B(f"glint{sg}", p+n2*.10+A([0, .045, .02]), .055, "#f6f6f0")]
     tongue = [T("tongue", [(0, 4.28, 1.35, .055), (0, 4.20, 1.68, .05), (0, 3.98, 1.86, .048)], "#8a2f3a"),
               T("fork", [(0, 3.99, 1.855, .048), (.10, 3.76, 1.95, .030)], "#8a2f3a", mirror="x")]
-    make("cobra", [("Meat", "meat", meat(core, .10), .6), ("Skin", "skin", [grp("coat", [*core, under, cd, cb, hd, rim, bel, bands, lines, dots, *mouth, *nost]), *tongue], .42), ("Eyes", "obsidian", E, .1)],
+    make("cobra", [("Meat", "meat", meat(core, .10), .6), ("Skin", "skin", [grp("coat", [*core, under, cd, cb, hd, rim, hoodc, bel, bands, lines, dots, *mouth, *nost]), *tongue], .42), ("Eyes", "obsidian", E, .1)],
          ["snake", "king cobra", "hooded snake", "serpent"], "Cobra reared up from its coils with the hood spread: brown with tan and dark cross bands, pale banded throat and belly, two dark hood spots, forked tongue.",
          k=.1, head=((0, 4.66, .75), .76), hollow=("Skin",), setting=("desert", "forest"), ground=True)
 
 # ------------------------------------------------------------------ cockatoo (design in decimetres: k = .1)
 def cockatoo():
-    w, w2, w3, yl, yp, bk, ft, wood, wd = "#f6f4ea", "#e6e2d2", "#d2cdbc", "#ffe24a", "#f8e688", "#565a60", "#6c7179", "#8a5f3c", "#6c482c"
+    w, w2, w3, yl, yp, bk, ft, wood, wd = "#f8f6ee", "#dcd8c6", "#c3beac", "#ffe655", "#f8e688", "#565a60", "#6c7179", "#8a5f3c", "#6c482c"
     core = [B("body", (0, 2.42, -.04), (1.22, 2.05, 1.18), w, rotate=[27, 0, 0]), B("chest", (0, 2.70, .24), (1.10, 1.30, 1.00), w, .25),
             B("rump", (0, 1.75, -.46), (.78, 1.00, .66), w, .30), T("neck", [(0, 3.00, .22, .50), (0, 3.50, .46, .46)], w, .22)]
     head = [B("head", (0, 3.66, .52), (1.04, 1.02, 1.10), w, .16), B("cheek", (0, 3.44, .72), (.84, .66, .72), w, .14)]
@@ -72,7 +73,7 @@ def cockatoo():
              ((0, 4.06, .26), (0, 4.66, -.10), (0, 5.08, -.32), (0, 5.42, -.28)),
              ((0, 3.96, .10), (0, 4.38, -.34), (0, 4.66, -.68), (0, 4.98, -.78))]
     for i, p in enumerate(paths):
-        sx = (0, .24, -.24, .16, -.16)[i]
+        sx = (0, .42, -.42, .26, -.26)[i]
         crest.append(T(f"crest{i}", [(p[0][0], p[0][1]-.1, p[0][2], .23), (p[1][0]+sx*.6, p[1][1], p[1][2], .20), (p[2][0]+sx, p[2][1], p[2][2], .14), (p[3][0]+sx*1.3, p[3][1], p[3][2], .050)], yl, .02))
     crest += [T("fore", [(0, 3.95, .80, .28), (0, 4.24, .72, .18), (0, 4.46, .76, .06)], w, .10), T("fore2", [(0, 3.98, .52, .30), (0, 4.30, .30, .18), (0, 4.46, .14, .06)], w, .12)]
     crest.append(T("crest_base", [(0, 3.98, .92, .22), (0, 4.34, .56, .27), (0, 4.20, .10, .15)], yl, .06))
@@ -82,8 +83,8 @@ def cockatoo():
     wings = []
     for sg in (1, -1):
         n = "r" if sg > 0 else "l"; X_ = lambda x, y, z: (sg*x, y, z)
-        wings += [F(n+"_shoulder", X_(.44, 3.16, .28), X_(.66, 1.92, -.30), .92, .26, w, nrm=(sg, .1, .25), long=1.05),
-                  F(n+"_cov", X_(.50, 2.70, -.06), X_(.62, 1.56, -.66), .66, .20, w2, nrm=(sg, 0, .1)),
+        wings += [F(n+"_shoulder", X_(.50, 3.18, .26), X_(.74, 1.90, -.32), .96, .28, "#eae7da", nrm=(sg, .1, .25), long=1.05),
+                  F(n+"_cov", X_(.56, 2.70, -.08), X_(.68, 1.54, -.70), .66, .20, w2, nrm=(sg, 0, .1)),
                   F(n+"_sec", X_(.50, 2.20, -.22), X_(.46, 1.10, -.94), .46, .15, w, nrm=(sg, .1, -.15)),
                   F(n+"_pri", X_(.45, 2.05, -.50), X_(.20, .66, -1.20), .34, .13, w2, nrm=(sg, .1, -.3)),
                   F(n+"_pri2", X_(.38, 1.95, -.60), X_(.10, .84, -1.30), .26, .12, w3, nrm=(sg*.7, .2, -.7))]
@@ -108,7 +109,7 @@ def cockatoo():
 
 # ------------------------------------------------------------------ condor (design in decimetres: k = .1)
 def condor():
-    bk, bk2, bk3, gy, wh, pk, pkd, iv, leg, claw = "#38353a", "#4a464c", "#66605f", "#857b72", "#e6e0d2", "#d98873", "#b96a58", "#e0cc9a", "#c2a89c", "#2a2420"
+    bk, bk2, bk3, gy, wh, pk, pkd, iv, leg, claw = "#343137", "#55515a", "#767076", "#978d84", "#efe9da", "#ee9c86", "#c87464", "#e0cc9a", "#c2a89c", "#2a2420"
     core = [B("body", (0, 5.9, -.35), (4.0, 4.3, 6.8), bk, rotate=[-40, 0, 0]), B("chest", (0, 6.9, 1.05), (3.5, 4.0, 3.2), bk, 1.0),
             B("back", (0, 7.4, -.1), (3.3, 2.6, 3.8), bk, 1.0), B("belly", (0, 5.0, -.4), (3.0, 2.6, 3.6), bk, .9)]
     neck = [T("neck", [(0, 8.1, 1.45, 1.00), (0, 9.0, 2.20, .68), (0, 9.6, 2.60, .62), (0, 10.15, 2.95, .66)], pk, .25)]
@@ -127,12 +128,12 @@ def condor():
     for i in range(14):
         a = 2*math.pi*i/14+.22; s, c = math.sin(a), math.cos(a)
         y0, z0 = 8.55-c*.35, 1.75+c*.15
-        ruff.append(T(f"ruff{i}", [(s*.70, y0+.25, z0+c*.70, .46), (s*1.55, y0+.05-.15*(i % 2), z0+c*1.45-.15, .30), (s*2.15, y0-.50-.25*(i % 2), z0+c*1.90-.45, .06)], bk2 if i % 2 else bk, .12))
+        ruff.append(T(f"ruff{i}", [(s*.70, y0+.25, z0+c*.70, .46), (s*1.65, y0+.10-.15*(i % 2), z0+c*1.55-.15, .34), (s*2.35, y0-.40-.30*(i % 2), z0+c*2.05-.45, .06)], bk2 if i % 2 else bk, .12))
     ruff.append(B("collar", (0, 8.25, 1.6), (2.5, 1.6, 2.2), bk2, .5))
     wings = []
     for sg in (1, -1):
         n = "r" if sg > 0 else "l"; P_ = lambda x, y, z: (sg*x, y, z); o = (sg, .15, .05)
-        wings += [F(n+"_shoulder", P_(1.55, 8.3, .9), P_(2.05, 5.9, -1.5), 2.7, .85, bk2, nrm=o, long=1.12),
+        wings += [F(n+"_shoulder", P_(1.62, 8.3, .9), P_(2.18, 5.9, -1.5), 2.7, .85, bk2, nrm=o, long=1.12),
                   F(n+"_cov", P_(1.85, 7.3, -.3), P_(2.05, 4.9, -2.9), 2.2, .50, gy, nrm=o),
                   F(n+"_band", P_(1.85, 6.5, -.9), P_(1.95, 4.25, -3.3), 1.75, .42, wh, nrm=o),
                   F(n+"_cov2", P_(2.02, 7.2, -.55), P_(2.22, 5.5, -2.5), 1.7, .34, bk3, nrm=o)]
@@ -202,7 +203,7 @@ def pheasant():
         for i, (tx, tz) in enumerate(((-.48, .62), (0, .88), (.48, .62), (-.08, -.46))):
             legs.append(T(f"{n}_toe{i}", [(x, .16, z+.06, .125), (x+tx*.6, .13, z+.06+tz*.6, .105), (x+tx, .08, z+.06+tz, .065), (x+tx*1.15, .035, z+.06+tz*1.15, .035)], leg, .03))
         legs.append(T(n+"_spur", [(x, .66, z-.14, .07), (x, .72, z-.40, .035)], "#8c7c66", .02))
-    thigh = [T("thigh", [(.42, 2.55, .00, .48), (.45, 1.90, -.02, .27), (.45, 1.55, -.06, .17)], "#8a5a2e", .2, mirror="x")]
+    thigh = [T("thigh", [(.38, 2.55, .00, .40), (.45, 1.90, -.02, .23), (.45, 1.55, -.06, .16)], "#a4531f", .2, mirror="x")]
     make("pheasant", [("Meat", "poultry", meat(core, .14), .6), ("Feather", "feather", [grp("coat", [*core, *neck, *head, breast, flank, mantle, rumpc, *spots, green, nblue, ringw, face_, *ear, *thigh, *wings, *tail_fur, *tc, bars])], .6),
                       ("Skin", "skin", legs, .55), ("Horn", "horn", beak, .4), ("Eyes", "obsidian", E, .1)],
          ["ring necked pheasant", "game bird"], "Cock pheasant standing: dark green head with red face patches, white neck ring, maroon breast, gold flanks with dark spots, folded tan wings and a very long barred tail.",

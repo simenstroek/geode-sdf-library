@@ -27,16 +27,16 @@ def frame(n, w, h, mull=True):
 def church():
     b = Bag()
     cuts, trims, bars, panes = [], [], [], []
-    def window(n, at, turn, w, h, rep=None, mirror=None, mull=True):
+    def window(n, at, turn, w, h, rep=None, mirror=None, mull=True, centre=(0, 0, 0)):
         k = dict(rotate=[0, turn, 0])
         t, br, p = frame(n, w, h, mull)
         for bag, kids in ((cuts, [pointed("hole", w, h, .7, DK)]), (trims, t), (bars, br), (panes, p)):
             if not kids: continue
             g = grp(f"{n}", kids, at=list(at), **k)
             if rep or mirror:
-                g = grp(f"{n}_set", [g], **({"repeat": rep} if rep else {}), **({"mirror": mirror} if mirror else {}))
+                g = grp(f"{n}_set", [g], at=list(centre), **({"repeat": rep} if rep else {}), **({"mirror": mirror} if mirror else {}))
             bag.append(g)
-    window("side", (5.2, 2.3, -6.8), 90, 1.15, 2.1, rep=lin(1, 1, 4, 0, 0, 3.0), mirror="x")
+    window("side", (5.2, 2.3, 0), 90, 1.15, 2.1, rep=lin(1, 1, 4, 0, 0, 3.0), mirror="x", centre=(0, 0, -2.3))
     window("front", (3.85, 2.3, 6.0), 0, 1.0, 2.0, mirror="x")
     window("back", (2.4, 2.3, -9.0), 180, 1.3, 2.4, mirror="x")
     window("apse", (0, 7.0, -9.0), 180, 1.1, 1.4)
@@ -47,7 +47,7 @@ def church():
     window("tower_s", (2.5, 2.3, 7.7), 90, .8, 1.7, mirror="x")
     # belfry louvres
     lv = [box("slat", [0, 0, 0], [1.56, .1, .28], WD2, rotate=[35, 0, 0])]
-    for n, at, turn, mr in (("lf", (0, 13.0, 9.2), 0, None), ("lb", (0, 13.0, 4.6), 180, None), ("ls", (2.3, 13.0, 6.9), 90, "x")):
+    for n, at, turn, mr in (("lf", (0, 13.95, 9.2), 0, None), ("lb", (0, 13.95, 4.6), 180, None), ("ls", (2.3, 13.95, 6.9), 90, "x")):
         g = grp(n, [grp("s", [*lv], repeat=lin(1, 6, 1, 0, .48, 0))], at=list(at), rotate=[0, turn, 0])
         bars.append(grp(n+"_set", [g], mirror=mr) if mr else g)
     # ---- walls: nave with gables, tower, porch
@@ -79,13 +79,13 @@ def church():
         # local u: down the slope from the ridge
         cx, cy = math.cos(t)*L/2+math.sin(t)*th*.4, eave+rise-math.sin(t)*L/2+math.cos(t)*th*.4
         g = grp(n, [box("slab", [0, 0, 0], [L, th, z1-z0], SL),
-                    box("course", [-L/2+L/(courses+1), th/2, 0], [.07, .09, z1-z0+.2], SL2, mode="seam", blend=.05, repeat=lin(courses, 1, 1, L/(courses+1), 0, 0))],
+                    box("course", [0, th/2, 0], [.07, .09, z1-z0+.2], SL2, mode="seam", blend=.05, repeat=lin(courses, 1, 1, L/(courses+1), 0, 0))],
                 at=[cx, cy, (z0+z1)/2], rotate=[0, 0, -deg])
         return grp(n+"_pair", [g], mirror="x")
     b.add("Slate", roof("nave_roof", 5.2, 7.0, 4.2, -9.45, 6.0, .55, 9), roof("porch_roof", 1.8, 3.9, 1.9, 9.3, 11.35, .35, 3, .24),
           box("ridge", [0, 11.42, -1.72], [.4, .26, 15.5], SL2, round=.3), box("porch_ridge", [0, 6.0, 10.35], [.3, .2, 2.0], SL2, round=.3))
     b.add("Slate", box("spire_skirt", [0, 17.15, 6.9], [6.2, 1.1, 6.2], SL, cone=.2), box("spire", [0, 21.0, 6.9], [5.1, 7.4, 5.1], SL, cone=.95),
-          box("spire_course", [0, 18.4, 6.9], [6, .06, 6], SL2, mode="seam", blend=.05, repeat=lin(1, 8, 1, 0, .7, 0)))
+          box("spire_course", [0, 21.0, 6.9], [6, .06, 6], SL2, mode="seam", blend=.05, repeat=lin(1, 8, 1, 0, .7, 0)))
     b.add("Brass", box("cross_post", [0, 25.2, 6.9], [.22, 1.7, .22], BR, round=.2), box("cross_arm", [0, 25.45, 6.9], [1.0, .22, .2], BR, round=.2), ball("cross_ball", [0, 24.55, 6.9], .55, BR),
           cyl("cross_foot", [0, 24.3, 6.9], .2, .4, BR))
     b.add("Lumber", *bars)
@@ -104,7 +104,7 @@ def church():
 
 # ---------------------------------------------------------------- bridge
 def bridge():
-    S1, S2, S3, DECK, DJ, IR, IR2 = "#cdb894", "#b7a17e", "#9c886a", "#c3b293", "#8e7f66", "#66737e", "#4d5862"
+    S1, S2, S3, DECK, DJ, IR, IR2 = "#d6c29d", "#b7a17e", "#8f7b5e", "#c9b898", "#8a7a60", "#7b8a96", "#5f6c77"
     b = Bag()
     def circ(a, ye, ym):
         s = ym-ye; R = (a*a+s*s)/(2*s); return R, ym-R
@@ -117,19 +117,19 @@ def bridge():
     # ---- deck: stone slab following a gentle arc, flat on the abutments, with paving joints
     b.add("Limestone_deck", grp("deck", [arcband("span", Rd, yd, .55, 0, 6.5, DECK, 8.85),
                                         box("end", [10.35, 3.4, 0], [3.1, .6, 6.5], DECK, mirror="x"),
-                                        box("joint", [-11.2, 4.4, 0], [.06, 2.6, 7], DJ, mode="seam", blend=.05, repeat=lin(29, 1, 1, .8, 0, 0)),
-                                        box("joint_z", [0, 4.4, -2.1], [25, 2.6, .06], DJ, mode="seam", blend=.05, repeat=lin(1, 1, 4, 0, 0, 1.4))]))
+                                        box("joint", [0, 4.4, 0], [.06, 2.6, 7], DJ, mode="seam", blend=.09, repeat=lin(29, 1, 1, .8, 0, 0)),
+                                        box("joint_z", [0, 4.4, 0], [25, 2.6, .06], DJ, mode="seam", blend=.09, repeat=lin(1, 1, 4, 0, 0, 1.4))]))
     # ---- abutments and pillars
     ab = grp("abutment", [box("body", [10.45, 1.6, 0], [3.1, 3.2, 7.0], S1),
                           box("top", [10.45, 3.12, 0], [3.3, .26, 7.2], S2),
                           box("base", [10.45, .35, 0], [3.4, .7, 7.3], S3),
-                          box("bed", [10.45, 1.2, 0], [3.6, .05, 7.6], S3, mode="seam", blend=.045, repeat=lin(1, 4, 1, 0, .48, 0)),
-                          box("head", [9.6, 1.45, 0], [.05, .48, 7.6], S3, mode="seam", blend=.045, repeat=lin(3, 1, 1, .9, 0, 0))])
+                          box("bed", [10.45, 1.6, 0], [3.6, .05, 7.6], S3, mode="seam", blend=.08, repeat=lin(1, 4, 1, 0, .48, 0)),
+                          box("head", [10.45, 1.45, 0], [.05, .48, 7.6], S3, mode="seam", blend=.08, repeat=lin(3, 1, 1, .9, 0, 0))])
     b.add("Limestone", grp("abutments", [ab], mirror="x"))
     pil = grp("pillar", [box("base", [0, .45, 0], [1.75, .9, 1.75], S3), box("shaft", [0, 3.0, 0], [1.4, 5.8, 1.4], S1),
                          box("collar", [0, 3.55, 0], [1.6, .26, 1.6], S2), box("neck", [0, 5.85, 0], [1.58, .2, 1.58], S2),
                          box("cap", [0, 6.1, 0], [1.8, .32, 1.8], "#d9c7a5", round=.1), box("crown", [0, 6.42, 0], [1.4, .36, 1.4], "#d9c7a5", cone=.45),
-                         box("bed", [0, 1.45, 0], [1.6, .05, 1.6], S3, mode="seam", blend=.045, repeat=lin(1, 9, 1, 0, .48, 0))],
+                         box("bed", [0, 3.0, 0], [1.6, .05, 1.6], S3, mode="seam", blend=.08, repeat=lin(1, 9, 1, 0, .48, 0))],
               at=[11.05, 0, 3.75])
     b.add("Limestone", grp("pillars", [pil], mirror="xz"))
     # ---- steelwork, one side built and mirrored in z
@@ -139,7 +139,7 @@ def bridge():
         kids += [grp("diag", [grp("d", [box("bar", [0, 0, 0], [w*.85, 4.2, .18], c, rotate=[0, 0, lean])], at=[x0+step/2, 0, 0], repeat=lin(count-1, 1, 1, step, 0, 0))], at=[0, 0, z])]
         return kids
     def lattice(n, x0, step, count, lo, hi, z, c, w, mid):
-        kids = [box("post", [x0, 4.0, z], [w, 9, .2], c, repeat=lin(count, 1, 1, step, 0, 0))]
+        kids = [box("post", [0, 4.0, z], [w, 9, .2], c, repeat=lin(count, 1, 1, step, 0, 0))]
         for i in range(count-1):
             x = x0+step*(i+.5)
             yl = lo[1]+math.sqrt(lo[0]**2-x*x); yh = hi[1]+math.sqrt(hi[0]**2-x*x)
@@ -164,8 +164,9 @@ def bridge():
         ties.append(box(f"joist{i}", [x, yd+math.sqrt((Rd-.62)**2-x*x), 0], [.26, .3, 6.7], IR))
     b.add("Steel", *ties)
     mats = {"Limestone": "limestone", "Limestone_deck": "limestone", "Steel": "steel"}
-    tg = tags("bridge", ["arch bridge", "river bridge", "steel bridge", "crossing"], mats, setting=("town", "river"))
-    write(AR+"bridge", "c01", "Arched bridge: a gently humped stone deck on two steel lattice arches, bowed truss railings on both sides, stone abutments and four capped stone pillars.", tg, b.layers())
+    tg = tags("bridge", ["arch bridge", "river bridge", "steel bridge", "crossing"], mats, setting=("town",))
+    layers = [{**l, "shapes": [grp(l["name"]+"_all", l["shapes"], size=.98)]} for l in b.layers()]
+    write(AR+"bridge", "c01", "Arched bridge: a gently humped stone deck on two steel lattice arches, bowed truss railings on both sides, stone abutments and four capped stone pillars.", tg, layers)
 
 ALL = [church, bridge]
 if __name__ == "__main__":
