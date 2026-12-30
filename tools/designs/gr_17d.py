@@ -389,7 +389,7 @@ def pit_bull():
     st = patches("brindle", core, stripes, dk, .012, blend=0, only=["body_b", "body_h"])
     white = patches("white", core+cl+head, [B("bib", (0, 4.15, 3.2), (1.9, 3.3, 3.0), wh), B("under", (0, 2.9, 2.0), (1.3, 1.2, 2.2), wh),
                     B("muzzle", Q(0, -.56, 1.10), (1.30*s, .78*s, .80*s), wh), T("blaze", [(*Q(0, -.14, 1.10), .21*s), (*Q(0, .30, .74), .13*s), (*Q(0, .80, .15), .08*s)], wh)],
-                    wh, .028, blend=.05, only=["body_c", "body_p", "body_d", "body_n", "leg_f", "head_"])
+                    wh, .03, blend=.45, only=["body_b", "body_c", "body_p", "body_d", "body_n", "leg_f", "head_"])
     return done("Pit bull standing: muscular brown dog with faint brindle bands, a broad flat head, square short muzzle, ears folded at half height, deep chest, white blaze, chest and toes.",
                 .50/6, core+head, [*core, *cl, *head, ears, *tail, st, white, *paws], Q(0, .25, 0), 2.2, skin=nose+mouth, eyes=eyes)
 
