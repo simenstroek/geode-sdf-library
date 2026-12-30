@@ -144,7 +144,7 @@ def moss_rock():
         return grp(n, [grp("coat", rock(g, c)), grp("where", [ball(f"w{i}", P(*p), P(*s), c, rotate=P(*q)) for i, (p, s, q) in enumerate(blobs)], mode="intersect")])
     moss = [area("cap", [((-.12, .86, -.04), (1.05, .52, .85), (0, 10, 8)), ((.22, .72, .22), (.56, .44, .6), (20, 0, -30)), ((-.52, .66, .1), (.4, .5, .42), (0, 0, 35)),
                          ((.1, .55, .46), (.2, .48, .34), (0, 0, 12)), ((.48, .53, .2), (.42, .3, .5), (0, 0, -20)), ((-.3, .7, -.35), (.46, .36, .34), (0, 30, 20)), ((.3, .66, -.3), (.5, .3, .36), (0, -30, -25))], MOSS, .036),
-            area("foot", [((.62, .03, .36), (.55, .2, .5), (0, 30, 0)), ((-.42, .02, .44), (.62, .18, .34), (0, -20, 0)), ((-.2, .25, -.52), (.6, .55, .4), (0, 0, 25))], "#4d6c1c", .038),
+            area("foot", [((.62, .03, .36), (.55, .2, .5), (0, 30, 0)), ((-.4, .02, .40), (.66, .22, .40), (0, -20, 0)), ((-.2, .25, -.52), (.6, .55, .4), (0, 0, 25))], "#4d6c1c", .038),
             area("light", [((-.2, .93, .06), (.6, .24, .44), (0, -25, 6)), ((.28, .76, .3), (.3, .22, .3), (0, 0, -30)), ((-.5, .72, .2), (.22, .2, .22), (0, 0, 0))], "#83a32c", .048)]
     rnd = random.Random(3)
     for i, p in enumerate([(-.3, .86, .12), (.02, .9, -.1), (-.08, .86, .2), (.18, .82, .08), (-.46, .74, -.02), (-.3, .84, -.2), (.34, .66, .28), (.13, .6, .45), (.5, .56, .25), (.6, .08, .40), (-.4, .07, .40)]):
@@ -203,7 +203,7 @@ def puddle():
     for i, (x, z, d, fx, fz) in enumerate(((-.90, -.14, .14, -.66, .0), (-.72, -.36, .08, -.55, -.12), (.86, -.30, .15, .62, -.22), (.66, -.50, .075, .45, -.36), (.90, .10, .06, .7, .14))):
         kids.append(ball(f"drop{i}", P(x, .012, z), P(d*1.2, .05, d), BASE))
         kids.append(ball(f"drop_gl{i}", P(x-d*.18, .034, z-d*.1), P(d*.4, .012, d*.2), HI))
-        kids.append(rod(f"film{i}", (x, -.0022, z), (fx*.6, -.0022, fz*.6), .0045, BASE))
+        kids.append(rod(f"film{i}", (x, 0, z), (fx*.6, 0, fz*.6), .0045, BASE))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], BASE, mode="sub"))
     save("puddle", "Flat blue puddle with a wavy outline of bays and lobes, a rounded rim, three ripple rings, glints and a few drops.",
          [L("Clear_glass", [grp("Water", [grp("all", kids)], size=.89)], .08, .1)])
@@ -334,7 +334,7 @@ def thorn_branch():
 
 def ivy_leaf(n, at, normal, down, s, c, vein):
     """Ivy leaf of height about s: three pointed lobes, hanging tip along `down`, its face to `normal`; local y is up to the stalk."""
-    th = .017
+    th = .022
     def lobe(nm, pts): return poly(nm, [(x*s, y*s) for x, y in pts], -th/2, th/2, c)
     kids = [lobe("tip", [(-.22, -.08), (0, -.64), (.22, -.08), (.10, .22), (-.10, .22)]),
             lobe("right", [(.0, -.14), (.60, -.12), (.26, .16), (.14, .36), (0, .24)]),
@@ -533,8 +533,8 @@ def blow_torch():
     plastic = [cyl("cap", [.0485, .230, 0], .0105, .007, BLK, axis="x", round=.3), cyl("base_ring", [0, .0045, 0], .0548, .009, BLK, round=.4),
                cyl("seal", [0, .1975, 0], .0215, .005, BLK, round=.3)]
     save("blow_torch", "Gas blow torch: blue bottle with domed shoulder and foot rim, brass valve with toothed hand wheel, bent pipe and burner tube with air holes; unlit.",
-         [L("Painted_steel", can, .3, .3), L("Label", label, .5), L("Brass", brass, .3, .9), L("Steel", steel, .35, .9), L("Plastic", plastic, .5)],
-         sockets={"flame": {"for": "fire", "at": P(*q(.094)), "dir": P(*d), "size": .026}})
+         [L(nm, [grp("g", [grp("all", sh)], size=.96)], ro, me) for nm, sh, ro, me in (("Painted_steel", can, .3, .3), ("Label", label, .5, 0), ("Brass", brass, .3, .9), ("Steel", steel, .35, .9), ("Plastic", plastic, .5, 0))],
+         sockets={"flame": {"for": "fire", "at": P(*mul(q(.094), .96)), "dir": P(*d), "size": .025}})
 
 
 def S_hex(n, at, r, h, c):

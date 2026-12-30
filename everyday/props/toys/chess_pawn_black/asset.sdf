@@ -20,9 +20,9 @@
 			"resolution": 6,
 			"shapes": [
 				{
-					"name": "turned",
+					"name": "pawn",
 					"hidden": false,
-					"type": "shape",
+					"type": "group",
 					"position": [
 						0.0,
 						0.0,
@@ -39,25 +39,18 @@
 						1.0
 					],
 					"color": [
-						0.25882352941176473,
-						0.1568627450980392,
-						0.10196078431372549
+						0.8,
+						0.8,
+						0.8
 					],
 					"mode": "add",
 					"chamfer": false,
 					"blend": 0,
 					"blend_strength": 0.0,
+					"tint": false,
 					"mirror_x": false,
 					"mirror_y": false,
 					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "lathe",
-					"bevel": 0.0,
-					"round": 0.0,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
 					"repeat_mode": "linear",
 					"linear_repeats": [
 						1,
@@ -72,118 +65,654 @@
 					"radial_repeats": 1,
 					"radius": 1.5,
 					"repeat_axis": "x",
-					"profile": [
-						[
-							0,
-							0
-						],
-						[
-							0.014,
-							0.0001
-						],
-						[
-							0.014,
-							0.0045
-						],
-						[
-							0.0133,
-							0.0075
-						],
-						[
-							0.011200000000000002,
-							0.009
-						],
-						[
-							0.01176,
-							0.0115
-						],
-						[
-							0.010920000000000001,
-							0.014
-						],
-						[
-							0.008,
-							0.0175
-						],
-						[
-							0.0058,
-							0.024
-						],
-						[
-							0.005,
-							0.03
-						],
-						[
-							0.0082,
-							0.0315
-						],
-						[
-							0.0086,
-							0.033
-						],
-						[
-							0.0058,
-							0.0345
-						],
-						[
-							0,
-							0.035
-						]
+					"children": [
+						{
+							"name": "plinth",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.01423,
+									0.00077
+								],
+								[
+									0.01507,
+									0.00115
+								],
+								[
+									0.0153,
+									0.00168
+								],
+								[
+									0.0153,
+									0.00413
+								],
+								[
+									0.01492,
+									0.00474
+								],
+								[
+									0.01392,
+									0.00513
+								]
+							]
+						},
+						{
+							"name": "swell",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.01224,
+									0.00474
+								],
+								[
+									0.01308,
+									0.00528
+								],
+								[
+									0.01431,
+									0.00597
+								],
+								[
+									0.01492,
+									0.00688
+								],
+								[
+									0.01492,
+									0.00765
+								],
+								[
+									0.01438,
+									0.00872
+								],
+								[
+									0.01331,
+									0.00972
+								],
+								[
+									0.01193,
+									0.01056
+								],
+								[
+									0.01102,
+									0.01125
+								],
+								[
+									0.01071,
+									0.01163
+								]
+							]
+						},
+						{
+							"name": "bead",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.01071,
+									0.01132
+								],
+								[
+									0.01186,
+									0.01186
+								],
+								[
+									0.01224,
+									0.01255
+								],
+								[
+									0.01224,
+									0.01316
+								],
+								[
+									0.0117,
+									0.01385
+								],
+								[
+									0.01056,
+									0.01423
+								]
+							]
+						},
+						{
+							"name": "shoulder",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.01102,
+									0.01392
+								],
+								[
+									0.0104,
+									0.01469
+								],
+								[
+									0.00964,
+									0.01561
+								],
+								[
+									0.00842,
+									0.01622
+								]
+							]
+						},
+						{
+							"name": "stem",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.00979,
+									0.01499
+								],
+								[
+									0.00895,
+									0.01629
+								],
+								[
+									0.00821,
+									0.01758
+								],
+								[
+									0.00757,
+									0.01887
+								],
+								[
+									0.00702,
+									0.02016
+								],
+								[
+									0.00657,
+									0.02145
+								],
+								[
+									0.00621,
+									0.02274
+								],
+								[
+									0.00593,
+									0.02403
+								],
+								[
+									0.00572,
+									0.02533
+								],
+								[
+									0.00559,
+									0.02662
+								],
+								[
+									0.00553,
+									0.02791
+								],
+								[
+									0.00551,
+									0.0292
+								]
+							]
+						},
+						{
+							"name": "collar",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0298,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.00808,
+									-0.0015
+								],
+								[
+									0.00959,
+									-0.00108
+								],
+								[
+									0.0101,
+									-0.00036
+								],
+								[
+									0.0101,
+									0.00036
+								],
+								[
+									0.00959,
+									0.00108
+								],
+								[
+									0.00808,
+									0.0015
+								]
+							]
+						},
+						{
+							"name": "neck",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.0322,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								1.0,
+								1.0,
+								1.0
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "lathe",
+							"bevel": 0.0,
+							"round": 0.0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x",
+							"profile": [
+								[
+									0.00526,
+									-0.0011
+								],
+								[
+									0.00625,
+									-0.00079
+								],
+								[
+									0.00658,
+									-0.00026
+								],
+								[
+									0.00658,
+									0.00026
+								],
+								[
+									0.00625,
+									0.00079
+								],
+								[
+									0.00526,
+									0.0011
+								]
+							]
+						},
+						{
+							"name": "head",
+							"hidden": false,
+							"type": "shape",
+							"position": [
+								0.0,
+								0.042,
+								0.0
+							],
+							"rotation": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"scale": [
+								0.018,
+								0.018,
+								0.018
+							],
+							"color": [
+								0.2901960784313726,
+								0.16470588235294117,
+								0.10588235294117647
+							],
+							"mode": "add",
+							"chamfer": false,
+							"blend": 0,
+							"blend_strength": 0.0,
+							"mirror_x": false,
+							"mirror_y": false,
+							"mirror_z": false,
+							"mirror_blend": 0,
+							"brush": "sphere",
+							"bevel": 0.0,
+							"round": 0,
+							"thickness": 1,
+							"cone": 0,
+							"star": 0,
+							"points": 6,
+							"repeat_mode": "linear",
+							"linear_repeats": [
+								1,
+								1,
+								1
+							],
+							"steps": [
+								1.5,
+								1.5,
+								1.5
+							],
+							"radial_repeats": 1,
+							"radius": 1.5,
+							"repeat_axis": "x"
+						}
 					]
-				},
-				{
-					"name": "head",
-					"hidden": false,
-					"type": "shape",
-					"position": [
-						0.0,
-						0.0405,
-						0.0
-					],
-					"rotation": [
-						0.0,
-						0.0,
-						0.0
-					],
-					"scale": [
-						0.0165,
-						0.0165,
-						0.0165
-					],
-					"color": [
-						0.25882352941176473,
-						0.1568627450980392,
-						0.10196078431372549
-					],
-					"mode": "add",
-					"chamfer": false,
-					"blend": 0,
-					"blend_strength": 0.0,
-					"mirror_x": false,
-					"mirror_y": false,
-					"mirror_z": false,
-					"mirror_blend": 0,
-					"brush": "sphere",
-					"bevel": 0.0,
-					"round": 0,
-					"thickness": 1,
-					"cone": 0,
-					"star": 0,
-					"points": 6,
-					"repeat_mode": "linear",
-					"linear_repeats": [
-						1,
-						1,
-						1
-					],
-					"steps": [
-						1.5,
-						1.5,
-						1.5
-					],
-					"radial_repeats": 1,
-					"radius": 1.5,
-					"repeat_axis": "x"
 				}
 			]
 		},
@@ -196,7 +725,7 @@
 					"type": "shape",
 					"position": [
 						0.0,
-						0.0006,
+						0.0008,
 						0.0
 					],
 					"rotation": [
@@ -205,14 +734,14 @@
 						0.0
 					],
 					"scale": [
-						0.02604,
-						0.0014,
-						0.02604
+						0.02816,
+						0.0016,
+						0.02816
 					],
 					"color": [
-						0.24705882352941178,
-						0.4196078431372549,
-						0.2901960784313726
+						0.1843137254901961,
+						0.37254901960784315,
+						0.2549019607843137
 					],
 					"mode": "add",
 					"chamfer": false,
@@ -267,7 +796,7 @@
 				1.0,
 				1.0
 			],
-			"roughness": 0.35,
+			"roughness": 0.32,
 			"metallic": 0,
 			"emissive": 0,
 			"ior": 1,

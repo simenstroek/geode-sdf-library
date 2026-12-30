@@ -254,8 +254,8 @@ def spl(n, pts, c, **k):
 def sandbag():
     J, JD, SEAM, CORD = "#bd9b68", "#a5834f", "#94764a", "#d9c08c"
     body = grp("sack", [
-        box("body", [-.090, .082, 0], [.470, .170, .380], J, round=.75),
-        ball("belly", [-.140, .085, .012], [.350, .188, .405], J, blend=.045),
+        box("body", [-.090, .092, 0], [.470, .192, .380], J, round=.8),
+        ball("belly", [-.140, .095, .012], [.360, .220, .405], J, blend=.045),
         ball("shoulder", [.070, .083, 0], [.270, .160, .320], J, blend=.05),
         box("end_flap", [-.335, .055, 0], [.080, .060, .370], J, round=.35, blend=.050),
         grp("ears", [spl("ear", [(-.32, .055, .150, .040), (-.355, .042, .176, .022), (-.378, .034, .200, .009)], J, blend=.03)], mirror="z"),
@@ -268,7 +268,7 @@ def sandbag():
     ])
     mouth = grp("mouth", [
         lathe("flare", [0, 0, 0], [[.030, .232], [.033, .262], [.048, .300], [.070, .338], [.082, .358], [.078, .366]], J),
-        cyl("open", [0, .365, 0], .058, .070, JD, mode="sub", round=.6),
+        cyl("open", [0, .365, 0], .048, .050, JD, mode="sub", round=.6),
         grp("pleats", [cyl("pleat", [0, .320, .080], .013, .140, JD, round=1)], mode="sub", repeat=rad(8, 0), blend=.010),
     ], at=[0, .082, 0], rotate=[0, 0, -90])
     cord = grp("tie", [
@@ -431,14 +431,13 @@ def beanbag():
         ball("back", [0, .500, -.150], [.760, .660, .600], G, blend=.14),
         ball("peak", [0, .680, -.250], [.440, .300, .330], G, blend=.10),
         ball("dent", [0, .690, .175], [.620, .420, .600], GD, mode="sub", blend=.09, rotate=[20, 0, 0]),
-        grp("folds", [spl("fold_l", [(-.30, .620, -.035, .048), (-.18, .545, .070, .034), (-.07, .495, .170, .016)], GD, blend=.05),
-                      spl("fold_m", [(-.04, .720, -.185, .050), (.00, .590, -.030, .034), (.02, .500, .110, .016)], GD, blend=.05),
-                      spl("fold_r", [(.28, .620, -.050, .046), (.18, .545, .055, .033), (.09, .490, .150, .016)], GD, blend=.05)]),
+        grp("folds", [ball("crease", [x, y, z], [.042, .085, .340], GD, rotate=[rx, ry, 0]) for x, y, z, rx, ry in
+                      ((-.180, .600, .060, 25, 38), (0, .575, -.010, 30, 0), (.180, .600, .060, 25, -38))], mode="sub", blend=.045),
         grp("gores", [box("cut", [0, .45, .55], [.010, 1.3, .9], GS, mode="add")] + [], mode="seam", blend=.010),
         box("floor", [0, -.20, 0], [1.6, .40, 1.6], G, mode="sub"),
     ])
     gores = bag["children"][6]
-    gores["children"] = [grp(f"g{a}", [box("cut", [0, .45, .42], [.008, 1.3, .70], GS)], rotate=[0, a, 0]) for a in (0, 62, 124, 180, 236, 298)]
+    gores["children"] = [grp(f"g{a}", [box("cut", [0, .45, .42], [.008, 1.3, .70], GS)], rotate=[0, a, 0]) for a in (0, 66, 118, 180, 242, 294)]
     tab = grp("handle", [tube("strap", [(-.070, .780, -.285), (-.050, .860, -.300), (.050, .860, -.300), (.070, .780, -.285)], .020, GS, bend=.05)])
     write("beanbag", "Squashy green beanbag chair: a fat round base, a raised back, a deep seat dent with gathered folds, sewn panel seams and a carry strap on top.",
           [L("Cloth", [bag, tab], rough=.85)])

@@ -1,0 +1,349 @@
+{
+ "about": "Steel wood screw standing on its sharp tip: slanting thread turns, a smooth neck and a countersunk head with a cross slot; real size, 6 cm.",
+ "tags": {
+  "schema": 1,
+  "is": "screw",
+  "aka": [
+   "wood screw",
+   "screws"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "workshop"
+  ],
+  "scale": 5
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "life",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.93,
+     "children": [
+      {
+       "name": "screw",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "tip",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0002,
+           0
+          ],
+          [
+           0.0027,
+           0.006
+          ],
+          [
+           0.0052,
+           0.013
+          ]
+         ],
+         "color": "#c3ccd5",
+         "blend": 0
+        },
+        {
+         "name": "core",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.029,
+          0
+         ],
+         "size": [
+          0.0106,
+          0.034,
+          0.0106
+         ],
+         "color": "#c3ccd5",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "thread_tip",
+         "at": [
+          0,
+          0.0085,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "turn",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.002576,
+             -0.0012320000000000002
+            ],
+            [
+             0.00504,
+             -0.0002
+            ],
+            [
+             0.00504,
+             0.0004
+            ],
+            [
+             0.002576,
+             0.001008
+            ]
+           ],
+           "color": "#c3ccd5",
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            7
+           ]
+          }
+         ]
+        },
+        {
+         "name": "thread_low",
+         "at": [
+          0,
+          0.0138,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "turn",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.00368,
+             -0.0017600000000000003
+            ],
+            [
+             0.0072,
+             -0.0002
+            ],
+            [
+             0.0072,
+             0.0004
+            ],
+            [
+             0.00368,
+             0.00144
+            ]
+           ],
+           "color": "#c3ccd5",
+           "blend": 0,
+           "rotate": [
+            0,
+            0,
+            7
+           ]
+          }
+         ]
+        },
+        {
+         "name": "threads",
+         "at": [
+          0,
+          0.0269,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "thread",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "blend": 0,
+           "children": [
+            {
+             "name": "turn",
+             "brush": "lathe",
+             "at": [
+              0,
+              0,
+              0
+             ],
+             "profile": [
+              [
+               0.0046,
+               -0.0022
+              ],
+              [
+               0.009,
+               -0.0002
+              ],
+              [
+               0.009,
+               0.0004
+              ],
+              [
+               0.0046,
+               0.0018
+              ]
+             ],
+             "color": "#c3ccd5",
+             "blend": 0,
+             "rotate": [
+              0,
+              0,
+              7
+             ]
+            }
+           ]
+          }
+         ],
+         "repeat": {
+          "linear": [
+           1,
+           4,
+           1
+          ],
+          "steps": [
+           0,
+           0.0053,
+           0
+          ]
+         }
+        },
+        {
+         "name": "neck",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.0058,
+           0.043
+          ],
+          [
+           0.006,
+           0.0465
+          ],
+          [
+           0.0122,
+           0.0558
+          ],
+          [
+           0.0124,
+           0.058
+          ],
+          [
+           0.0118,
+           0.0595
+          ],
+          [
+           0.0108,
+           0.06
+          ]
+         ],
+         "color": "#c3ccd5",
+         "blend": 0
+        },
+        {
+         "name": "slot_a",
+         "brush": "cube",
+         "at": [
+          0,
+          0.06,
+          0
+         ],
+         "size": [
+          0.0164,
+          0.0076,
+          0.0028
+         ],
+         "color": "#4d565f",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "slot_b",
+         "brush": "cube",
+         "at": [
+          0,
+          0.06,
+          0
+         ],
+         "size": [
+          0.0028,
+          0.0076,
+          0.0164
+         ],
+         "color": "#4d565f",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        },
+        {
+         "name": "socket",
+         "brush": "cube",
+         "at": [
+          0,
+          0.06,
+          0
+         ],
+         "size": [
+          0.005,
+          0.008,
+          0.005
+         ],
+         "color": "#4d565f",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub",
+         "rotate": [
+          0,
+          45,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

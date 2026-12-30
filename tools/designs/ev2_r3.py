@@ -99,12 +99,11 @@ def kimono():
     neck = [poly("vee", [(-.072, 1.50), (.072, 1.50), (.0, 1.33)], .0, .3, IN, mode="sub"), cyl("neck_hole", [0, 1.46, -.005], .070, .16, IN, mode="sub")]
     inner = body(-.018, IN, "hollow") | {"mode": "sub"}
     main = grp("robe", [body(0, PEACH), inner, *neck, box("front_edge", [.075, .46, .13], [.006, .92, .06], ROSE, mode="seam", blend=.007), ground])
-    SL = dict(at=[.385, .985, 0], size=[.285, .80, .115], rot=[0, 0, 17])
+    SL = dict(at=[.380, .995, 0], size=[.29, .81, .115], rot=[0, 0, 15])
     def sleeve(g, c, n):
         bag = box("bag", SL["at"], [SL["size"][0]+2*g, SL["size"][1]+2*g, SL["size"][2]+2*g], c, rotate=SL["rot"], round=.55, cone=.22)
-        sh = spline("shoulder", [(.12, 1.385, 0, .058+g), (.20, 1.365, 0, .062+g), (.29, 1.30, 0, .056+g)], c, blend=.05)
-        return grp(n, [bag, sh])
-    mouth = lambda: box("mouth", [.515, .985, 0], [.075, .34, .055], IN, rotate=[0, 0, 17], mode="sub", round=.5)
+        return grp(n, [bag])
+    mouth = lambda: box("mouth", [.515, .985, 0], [.075, .34, .055], IN, rotate=[0, 0, 15], mode="sub", round=.5)
     sleeves = grp("sleeves", [grp("sleeve", [sleeve(0, PEACH, "s"), mouth()])], mirror="x")
     def dyed(n, c, spots, rise):
         return grp(n, [patch_("p", [body(0, c)], spots, c, rise), inner, box("fe", [.075, .46, .13], [.006, .92, .06], ROSE, mode="seam", blend=.007), ground])
@@ -158,7 +157,7 @@ def ballet_shoes():
         return grp(n, out)
     top = [(.027*math.sin(a), .094+.004*math.cos(a), -.072+.030*math.cos(a)) for a in np.linspace(0, 2*math.pi, 17)]
     band = strip("ankle", top, .003, .016, RIB, up=(0, 1, 0)) if False else grp("ankle", [cyl("o", [0, 0, 0], 1, .017, RIB, round=.3) | {"size": [.058, .017, .064]}, cyl("i", [0, 0, 0], 1, .05, LIN, mode="sub") | {"size": [.049, .05, .055]}], at=[0, .083, -.074], rotate=[-8, 0, 0])
-    straps = [ribbon("cross_a", (.029, .029, -.010), (.002, .072, -.022), (-.023, .082, -.058)), ribbon("cross_b", (-.029, .029, -.010), (-.002, .080, -.022), (.023, .082, -.058)),
+    straps = [ribbon("cross_a", (.029, .029, -.010), (.002, .072, -.022), (-.018, .083, -.048)), ribbon("cross_b", (-.029, .029, -.010), (-.002, .080, -.022), (.018, .083, -.048)),
               ribbon("back", (0, .046, -.111), (0, .064, -.110), (0, .082, -.103), .014, (0, 0, -1))]
     Z, Y = .047, .0365
     def cord(n, pts): return grp(n, [rod(f"c{i}", a, b, .0016, DEEP, 1) for i, (a, b) in enumerate(zip(pts, pts[1:]))])

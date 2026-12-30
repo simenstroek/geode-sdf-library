@@ -1,0 +1,383 @@
+{
+ "about": "Empty chess board: a stepped and mitred frame, a pale inlaid line, 64 squares of 52 mm in two woods, a light one at each player's right.",
+ "tags": {
+  "schema": 1,
+  "is": "chess_board",
+  "aka": [
+   "chessboard",
+   "checkerboard",
+   "checkers board",
+   "draughts board"
+  ],
+  "mount": "surface",
+  "setting": [
+   "home"
+  ],
+  "layers": {
+   "Frame": {
+    "material": "wood"
+   },
+   "Inlay": {
+    "material": "wood"
+   },
+   "Dark_wood": {
+    "material": "wood"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Frame",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "frame",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0035,
+        0
+       ],
+       "size": [
+        0.488,
+        0.007,
+        0.488
+       ],
+       "color": "#4d2814",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "step",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0095,
+        0
+       ],
+       "size": [
+        0.476,
+        0.006,
+        0.476
+       ],
+       "color": "#6b3a1e",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "top",
+       "brush": "cube",
+       "at": [
+        0,
+        0.017,
+        0
+       ],
+       "size": [
+        0.466,
+        0.01,
+        0.466
+       ],
+       "color": "#4d2814",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "well",
+       "brush": "cube",
+       "at": [
+        0,
+        0.022,
+        0
+       ],
+       "size": [
+        0.4232,
+        0.008,
+        0.4232
+       ],
+       "color": "#4d2814",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "mitres",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0222,
+        0
+       ],
+       "size": [
+        0.0012,
+        0.003,
+        0.66
+       ],
+       "color": "#341a0c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ]
+      },
+      {
+       "name": "mitres2",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0222,
+        0
+       ],
+       "size": [
+        0.66,
+        0.003,
+        0.0012
+       ],
+       "color": "#341a0c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "rotate": [
+        0,
+        45,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Inlay",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "line",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0,
+        0.0188,
+        0
+       ],
+       "size": [
+        0.4236,
+        0.0068,
+        0.4236
+       ],
+       "color": "#d9ad66",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0,
+        0.019,
+        0
+       ],
+       "size": [
+        0.4166,
+        0.02,
+        0.4166
+       ],
+       "color": "#d9ad66",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "light0",
+     "at": [
+      0.026,
+      0.019,
+      0.026
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       4
+      ],
+      "steps": [
+       0.104,
+       0,
+       0.104
+      ]
+     },
+     "children": [
+      {
+       "name": "square",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.052,
+        0.0068,
+        0.052
+       ],
+       "color": "#e6c28a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "light1",
+     "at": [
+      -0.026,
+      0.019,
+      -0.026
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       4
+      ],
+      "steps": [
+       0.104,
+       0,
+       0.104
+      ]
+     },
+     "children": [
+      {
+       "name": "square",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.052,
+        0.0068,
+        0.052
+       ],
+       "color": "#e6c28a",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dark_wood",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "dark0",
+     "at": [
+      0.026,
+      0.019,
+      -0.026
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       4
+      ],
+      "steps": [
+       0.104,
+       0,
+       0.104
+      ]
+     },
+     "children": [
+      {
+       "name": "square",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.052,
+        0.0068,
+        0.052
+       ],
+       "color": "#6e3b1f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "dark1",
+     "at": [
+      -0.026,
+      0.019,
+      0.026
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       4,
+       1,
+       4
+      ],
+      "steps": [
+       0.104,
+       0,
+       0.104
+      ]
+     },
+     "children": [
+      {
+       "name": "square",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.052,
+        0.0068,
+        0.052
+       ],
+       "color": "#6e3b1f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
