@@ -30,7 +30,7 @@ def garlic_press():
     low = [spl("grip", [[hx+.015, .013, .020, .0095], [.012, .012, .016, .0065], [.052, .011, .022, .0085], [.092, .011, .026, .0095]], ST, blend=.004),
            strap("tongue", [-.088, hy, .004], [hx-.012, hy, .014], .012, .022, ST)]
     plunger = [disc("ram", (hx, hy), .0172, -.020, -.008, SL, round=.15), disc("stem", (hx, hy), .007, -.027, -.018, ST)]
-    up_ = [spl("grip", [[-.082, .016, -.008, .008], [-.045, .020, -.032, .0095], [.010, .014, -.030, .0068], [.092, .011, -.048, .0095]], ST, blend=.004),
+    up_ = [strap("web", [-.056, .021, -.012], [-.046, .020, -.032], .016, .012, ST), spl("grip", [[-.082, .016, -.008, .008], [-.045, .020, -.032, .0095], [.010, .014, -.030, .0068], [.092, .011, -.048, .0095]], ST, blend=.004),
            *plunger]
     pin = [cyl("pin", [-.084, hy, .001], .0062, .033, SD, round=.2), cyl("cap", [-.084, hy+.017, .001], .0038, .004, SL, round=.5)]
     return ("Garlic press 18 cm lying on its side: perforated hopper, plunger, two swelling grips on a rivet hinge",
@@ -67,7 +67,7 @@ def pizza_cutter():
     fork = [grp("fork", [strap("arm", [wx, y+.0048, 0], [-.022, y+.0048, 0], .014, .0036, ST), strap("armb", [wx, y-.0048, 0], [-.022, y-.0048, 0], .014, .0036, ST),
                          box("yoke", [-.024, y, 0], [.014, .014, .018], ST, round=.3), cyl("rivet", [wx, y, 0], .0065, .0145, SD, round=.3),
                          cyl("boss", [wx, y+.007, 0], .0035, .003, SL, round=.5)])]
-    guard = [box("guard", [-.014, y, 0], [.008, .024, .046], ST, round=.35), strap("wing", [-.014, y, .020], [-.022, y, .034], .012, .006, ST, mirror="z")]
+    guard = [box("guard", [-.014, y+.001, 0], [.0065, .028, .052], ST, round=.35), strap("wing", [-.014, y, .020], [-.024, y, .040], .018, .0065, ST, mirror="z")]
     grip = [lathe("grip", [0, y, 0], [[.0095, -.012], [.012, -.008], [.0122, .050], [.0135, .086], [.0135, .096], [.009, .100]], ST, axis="x"),
             cyl("collar", [-.009, y, 0], .0128, .005, SD, axis="x", round=.3),
             grp("groove", [torus("g", [0, y, 0], .0134, .0012, SD, axis="x")], at=[.075, 0, 0]),
@@ -81,7 +81,7 @@ def pizza_cutter():
 def measuring_spoons():
     # four spoons fanned from one ring: bowls 52, 43, 34, 27 mm, about 17 x 12 cm together
     ring_at = (.060, .014, -.045)
-    out = [torus("ring", [ring_at[0]+.009, ring_at[1], ring_at[2]-.007], .015, .0026, SD)]
+    out = [torus("ring", [ring_at[0]+.010, ring_at[1], ring_at[2]-.008], .017, .0033, SD)]
     for i, (d, x, z) in enumerate([(.056, -.070, -.012), (.046, -.028, .036), (.036, .022, .045), (.029, .068, .034)]):
         r = d/2; h = r*.78
         bowl = shell(f"bowl{i}", [[r*.42, 0], [r*.72, h*.16], [r*.92, h*.5], [r, h]], .0028, ST, at=(x, 0, z), inside=SL)
@@ -99,8 +99,8 @@ def sieve():
     R, H = .09, .082
     prof = [[.022, 0], [.050, .008], [.072, .027], [.085, .052], [.089, H]]
     bowl = grp("mesh", [shell("bowl", prof, .0042, "#8c9298", inside="#a2a7ac"),
-                        grp("weave", [box("wx", [-.077, H/2, 0], [.0022, H*3, .3], "#6f757b", repeat=lin(12, 1, 1, .014, 0, 0)),
-                                      box("wz", [0, H/2, -.077], [.3, H*3, .0022], "#6f757b", repeat=lin(1, 1, 12, 0, 0, .014))], mode="seam", blend=.0012)])
+                        grp("weave", [box("wx", [-.077, H/2, 0], [.0036, H*3, .3], "#6f757b", repeat=lin(12, 1, 1, .014, 0, 0)),
+                                      box("wz", [0, H/2, -.077], [.3, H*3, .0036], "#6f757b", repeat=lin(1, 1, 12, 0, 0, .014))], mode="seam", blend=.0022)])
     frame = [torus("rim", [0, H, 0], R, .0048, SL), torus("band", [0, .030, 0], .0735, .0022, ST),
              bent("handle", [(.089, H, -.012), (.135, H, -.012), (.160, H+.002, -.019), (.268, H+.002, -.019), (.278, H+.002, 0), (.268, H+.002, .019), (.160, H+.002, .019), (.135, H, .012), (.089, H, .012)], .0042, SL, f=.014),
              bent("hook", [(-.088, H, -.016), (-.116, H, -.011), (-.116, H, .011), (-.088, H, .016)], .0036, SL, f=.01)]
@@ -109,20 +109,20 @@ def sieve():
 
 @piece("salad_spinner")
 def salad_spinner():
-    # clear bowl 26 cm, slotted white basket, clear lid with a white drive disc and crank: 22 cm high
+    # low clear bowl 26 cm, the slotted white basket standing above its rim, open spoked lid with a drive disc and crank: 24 cm high
     W, CL = "#f1f2ee", "#d5e6ea"
-    bowl = [shell("bowl", [[.092, 0], [.104, .006], [.118, .050], [.128, .140]], .0045, CL), torus("lipb", [0, .139, 0], .128, .0042, CL)]
-    basket = [grp("basket", [shell("tub", [[.076, .014], [.090, .022], [.104, .070], [.112, .136]], .0045, W),
-                             box("slot", [0, .076, 0], [.011, .074, .3], W, mode="sub", round=.9, repeat=rad(12, 0))]),
-              torus("top", [0, .134, 0], .109, .0045, W)]
-    lid = [grp("lid", [lathe("skirt", [0, 0, 0], [[.131, .141], [.131, .152], [.112, .165], [.075, .172]], CL), lathe("under", [0, 0, 0], [[.122, .130], [.122, .149], [.108, .159], [.072, .166]], CL, mode="sub"),
-                       cyl("open", [0, .17, 0], .066, .05, CL, mode="sub")])]
-    drive = [cyl("plate", [0, .172, 0], .074, .016, W, round=.35), cyl("hub", [0, .186, 0], .030, .014, W, round=.4)]
-    crank = [strap("arm", [0, .196, 0], [.084, .196, .024], .026, .012, W), cyl("boss", [0, .194, 0], .017, .014, W, round=.4),
-             cyl("stem", [.084, .210, .024], .011, .03, W), lathe("knob", [.084, .222, .024], [[.016, 0], [.024, .005], [.024, .014], [.016, .019]], W)]
-    return ("Salad spinner: clear bowl, slotted basket, lid with a crank and knob; empty",
-            [layer("Clear_glass", "clear_glass", bowl), layer("Plastic_basket", "plastic", basket), layer("Clear_glass_lid", "clear_glass", lid), layer("Plastic_lid", "plastic", drive), layer("Plastic_crank", "plastic", crank)],
-            {**KIT, "parts": {"lid": part(["Clear_glass_lid", "Plastic_lid"], "loose"), "basket": part(["Plastic_basket"], "spin", [0, .075, 0], [0, 1, 0]), "crank": part(["Plastic_crank"], "spin", [0, .19, 0], [0, 1, 0], on="lid")}})
+    bowl = [shell("bowl", [[.092, 0], [.106, .007], [.120, .040], [.128, .082]], .0045, CL), torus("lipb", [0, .082, 0], .127, .0048, CL)]
+    basket = [grp("basket", [shell("tub", [[.072, .012], [.092, .022], [.108, .070], [.115, .140]], .0045, W),
+                             *[box(f"slot{i}", [0, .083, 0], [.012, .090, .3], W, mode="sub", round=.9, rotate=[0, 15*i, 0]) for i in range(12)]]),
+              torus("top", [0, .140, 0], .114, .0058, W), cyl("pivot", [0, .010, 0], .014, .014, W, round=.3)]
+    lid = [torus("hoop", [0, .149, 0], .114, .0058, W), cyl("centre", [0, .157, 0], .066, .022, W, round=.35),
+           *[box(f"spoke{i}", [0, .152, 0], [.228, .010, .017], W, rotate=[0, 30+60*i, 0], round=.4) for i in range(3)]]
+    drive = [cyl("hub", [0, .172, 0], .032, .016, W, round=.4)]
+    crank = [strap("arm", [0, .183, 0], [.084, .183, .024], .026, .012, W), cyl("boss", [0, .182, 0], .017, .014, W, round=.4),
+             cyl("stem", [.084, .198, .024], .011, .03, W), lathe("knob", [.084, .210, .024], [[.016, 0], [.024, .005], [.024, .014], [.016, .019]], W)]
+    return ("Salad spinner: clear bowl, slotted basket, spoked lid with a crank and knob; empty",
+            [layer("Clear_glass", "clear_glass", bowl), layer("Plastic_basket", "plastic", basket), layer("Plastic_lid", "plastic", [*lid, *drive]), layer("Plastic_crank", "plastic", crank)],
+            {**KIT, "parts": {"lid": part(["Plastic_lid"], "loose"), "basket": part(["Plastic_basket"], "spin", [0, .075, 0], [0, 1, 0]), "crank": part(["Plastic_crank"], "spin", [0, .18, 0], [0, 1, 0], on="lid")}})
 
 
 @piece("juicer")
@@ -137,7 +137,7 @@ def juicer():
     collar = [shell("cup", [[.080, .192], [.089, .205], [.092, .262]], .005, CL, floor=.008), torus("lip", [0, .262, 0], .091, .0048, CL)]
     spout = [grp("spout", [box("trough", [0, .196, .100], [.032, .016, .050], ST, rotate=[22, 0, 0], round=.25), box("groove", [0, .204, .108], [.018, .014, .066], SD, rotate=[22, 0, 0], mode="sub")], rotate=[0, -28, 0])]
     cone = [grp("reamer", [lathe("dome", [0, 0, 0], [[.050, .244], [.046, .262], [.036, .285], [.022, .302], [.006, .312]], SL),
-                           box("flute", [0, .29, .047], [.0075, .1, .022], SD, mode="sub", round=.8, rotate=[-33, 0, 0], repeat=rad(14, 0))]),
+                           *[rod(f"flute{i}", [.051*cs(30*i), .252, .051*sn(30*i)], [.014*cs(30*i), .314, .014*sn(30*i)], .0052, SD, mode="sub") for i in range(12)]]),
             cyl("plate", [0, .244, 0], .070, .008, ST, round=.3), cyl("post", [0, .22, 0], .016, .05, ST), ball("tip", [0, .311, 0], .013, SL)]
     return ("Electric citrus juicer 32 cm: steel motor base, clear juice collar, ribbed reamer cone and a spout; empty",
             [steel([base]), layer("Plastic", "plastic", [*soles, *black]), layer("Clear_glass_cup", "clear_glass", collar), steel(spout, "Stainless_steel_spout"), steel(cone, "Stainless_steel_reamer")],
@@ -153,7 +153,7 @@ def ice_cream_scoop():
     sweeper = grp("sweep", [torus("arc", [0, 0, 0], .027, .0022, SD, axis="x"), box("half", [0, .03, 0], [.02, .06, .08], SD, mode="sub")], at=[bx_, h-.001, 0])
     y = .016
     neck = [rod("neck", [bx_-r+.004, y+.004, 0], [.005, y, 0], .0065, ST), ball("knuckle", [.008, y, 0], .019, ST), cyl("pin", [.008, y+.008, 0], .005, .007, SL, round=.4)]
-    arms = [spl("arm", [[.008, y, .004, .0058], [-.020, y, .013, .0052], [-.065, y, .023, .0055], [-.108, y, .027, .0062]], ST, mirror="z"),
+    arms = [spl("arm", [[.008, y, .004, .005], [-.020, y, .014, .0042], [-.065, y, .025, .0045], [-.108, y, .028, .0052]], ST, mirror="z"),
             spl("inner", [[.004, y, .002, .0035], [-.040, y, .007, .0035], [-.096, y, .019, .0035]], SD, mirror="z"),
             rod("end", [-.108, y, -.027], [-.108, y, .027], .0058, ST, round_=1), rod("spring", [-.092, y, -.022], [-.092, y, .022], .0032, SD)]
     return ("Ice cream scoop 22 cm: round bowl with a sweeper blade, neck with a pivot, sprung two-arm grip",
@@ -164,24 +164,13 @@ def ice_cream_scoop():
 @piece("cookie_cutter")
 def cookie_cutter():
     # star 10 cm across, 3 cm tall strip with a rolled top edge, open both ways
-    def pts(R, r): return [((R if i % 2 == 0 else r)*math.cos(math.radians(90+36*i)), (R if i % 2 == 0 else r)*math.sin(math.radians(90+36*i))) for i in range(10)]
-    def offset(p, w):   # inward by w (negative: outward)
-        lines = []
-        for a, b in zip(p, p[1:]+p[:1]):
-            d = (b[0]-a[0], b[1]-a[1]); l = math.hypot(*d); n = (-d[1]/l, d[0]/l); lines.append(((a[0]+n[0]*w, a[1]+n[1]*w), d))
-        out = []
-        for i in range(len(p)):
-            (a, d), (b, e) = lines[i-1], lines[i]; t = ((b[0]-a[0])*e[1]-(b[1]-a[1])*e[0])/(d[0]*e[1]-d[1]*e[0]); out.append((a[0]+d[0]*t, a[1]+d[1]*t))
-        return out
-    def star(n, p, z0, z1, col, **k):
-        kids = [poly(f"ray{i}", [p[(2*i-1) % 10], p[2*i], p[(2*i+1) % 10]], z0, z1, col) for i in range(5)]
-        inner = [p[i] for i in (1, 3, 5, 7, 9)]
-        kids.append(poly("core", [(x*1.02, y*1.02) for x, y in inner], z0, z1, col))
-        return grp(n, kids, **k)
-    base = pts(.052, .025)
-    wall = grp("wall", [star("out", base, 0, .030, ST), star("in", offset(base, .0021), -.01, .045, SD, mode="sub")], rotate=[-90, 0, 0])
-    lip = grp("lip", [star("out", offset(base, -.0011), .027, .031, SL), star("in", offset(base, .0028), .02, .04, SL, mode="sub")], rotate=[-90, 0, 0])
-    return "Star cookie cutter 10 cm: a bent steel strip with a rolled top edge", [steel([G("c", [wall, lip], (0, 0, .005))])], KIT
+    p = [((.051 if i % 2 == 0 else .025)*cs(90+36*i), (.051 if i % 2 == 0 else .025)*sn(90+36*i)) for i in range(10)]
+    out = []
+    for i, (a, b) in enumerate(zip(p, p[1:]+p[:1])):
+        A, B = (a[0], -a[1]), (b[0], -b[1])   # (x, z)
+        out += [box(f"side{i}", [(A[0]+B[0])/2, .015, (A[1]+B[1])/2], [math.dist(A, B), .030, .0024], ST, rotate=[0, -math.degrees(math.atan2(B[1]-A[1], B[0]-A[0])), 0]),
+                cyl(f"fold{i}", [A[0], .015, A[1]], .0018, .030, ST), rod(f"roll{i}", [A[0], .030, A[1]], [B[0], .030, B[1]], .0021, SL, round_=1)]
+    return "Star cookie cutter 10 cm: a bent steel strip with a rolled top edge", [steel([G("c", out, (0, 0, .005))])], KIT
 
 
 @piece("cookie_sheet")
@@ -197,9 +186,9 @@ def cookie_sheet():
 def muffin_tin():
     # 36 x 27 cm, twelve cups 6.8 cm across and 3.4 cm deep, raised outer rim
     A, D = "#a7abaf", "#8b9095"; H = .036; s = .082
-    cups = grp("cups", [shell("cup", [[.025, 0], [.028, .004], [.0375, H-.002]], .0033, D, floor=.004)], at=[-1.5*s, 0, -s])
+    cups = grp("cups", [shell("cup", [[.025, 0], [.028, .004], [.0375, H-.002]], .0033, D, floor=.004)], at=[0, 0, 0])
     cups["repeat"] = lin(4, 1, 3, s, 0, s)
-    holes = grp("holes", [cyl("h", [0, H, 0], .0345, .03, D, mode="add")], at=[-1.5*s, 0, -s])
+    holes = grp("holes", [cyl("h", [0, H, 0], .0345, .03, D, mode="add")], at=[0, 0, 0])
     holes["repeat"] = lin(4, 1, 3, s, 0, s); holes["mode"] = "sub"
     plate = grp("plate", [rrect("p", .360, .272, H-.006, H, .020, A), holes])
     rim = grp("rim", [rrect("o", .366, .278, H-.008, H+.005, .023, A), rrect("i", .348, .260, 0, .1, .015, A, mode="sub")])
@@ -217,9 +206,10 @@ def cake_pan():
 def pie_dish():
     # glass dish 28 cm, 5 cm deep, ribbed wall and scalloped rim
     CL, C2 = "#cbe2e6", "#e2f0f2"
-    dish = grp("dish", [shell("d", [[.098, 0], [.106, .006], [.130, .044]], .0058, CL, floor=.007),
-                        box("rib", [0, .026, .1345], [.009, .03, .02], CL, mode="sub", round=.9, rotate=[30, 0, 0], repeat=rad(30, 0))])
-    rim = [torus("lip", [0, .044, 0], .1315, .0048, C2), ball("scallop", [0, .044, .1345], [.022, .011, .016], C2, repeat=rad(30, 0))]
+    at = lambda r, y, a: [r*cs(a), y, r*sn(a)]
+    dish = grp("dish", [shell("d", [[.098, 0], [.106, .006], [.130, .044]], .0064, CL, floor=.007),
+                        *[rod(f"rib{i}", at(.1105, .004, 15*i), at(.1345, .041, 15*i), .0052, CL, mode="sub") for i in range(24)]])
+    rim = [torus("lip", [0, .044, 0], .131, .0042, C2), *[ball(f"wave{i}", at(.132, .0442, 15*i+7.5), [.026, .0088, .026], C2) for i in range(24)]]
     rimg = grp("rimg", [*rim, cyl("bore", [0, .044, 0], .1255, .05, C2, mode="sub")])
     return "Glass pie dish 29 cm with a ribbed wall and scalloped rim; empty", [layer("Clear_glass", "clear_glass", [dish, rimg])], KIT
 
@@ -244,7 +234,6 @@ def saucepan():
     body = [pan, torus("lip", [0, .112, 0], .0865, .0038, SL), torus("base", [0, .014, 0], .0862, .0014, SD),
             box("plate", [.087, .092, 0], [.008, .028, .034], ST, round=.3), ball("rivet", [.092, .092, .009], .008, SL, mirror="z"),
             spl("handle", [[.088, .092, 0, .0085], [.125, .112, 0, .007], [.170, .130, 0, .0085], [.232, .146, 0, .0105]], ST, blend=.003)]
-    end = grp("eye", [box("h", [.228, .146, 0], [.014, .05, .008], BK)])
     body = [*body[:-1], grp("h", [body[-1], cyl("hole", [.226, .146, 0], .0045, .06, SD, mode="sub")])]
     lid = [lathe("lid", [0, 0, 0], [[.089, .114], [.089, .119], [.070, .127], [.035, .133], [.004, .135]], SL), torus("ridge", [0, .1205, 0], .080, .0022, ST),
            bent("grip", [(-.030, .130, 0), (-.026, .157, 0), (.026, .157, 0), (.030, .130, 0)], .0055, ST, f=.016),
@@ -258,10 +247,10 @@ def saucepan():
 def pressure_cooker():
     # 24 cm pot, 26 cm high with the lid: two-part black handle to the right, helper handle left, weight valve
     pot = [shell("pot", [[.100, 0], [.110, .012], [.112, .150]], .005, ST, floor=.01, inside=SD), torus("lip", [0, .149, 0], .113, .0045, SL), torus("base", [0, .022, 0], .1112, .0015, SD)]
-    low = [box("long", [.170, .139, 0], [.135, .016, .036], BK, round=.45), box("root", [.114, .137, 0], [.030, .026, .056], BK, round=.3),
+    low = [box("long", [.160, .145, 0], [.115, .020, .038], BK, round=.45), box("root", [.114, .140, 0], [.030, .030, .060], BK, round=.3), box("join", [.180, .154, 0], [.070, .012, .030], BK, round=.3),
            grp("helper", [box("h", [-.135, .137, 0], [.052, .018, .086], BK, round=.45), box("gap", [-.138, .137, 0], [.022, .05, .048], BK, round=.5, mode="sub")])]
     lid = [lathe("lid", [0, 0, 0], [[.117, .152], [.117, .164], [.098, .174], [.060, .183], [.006, .188]], SL), torus("edge", [0, .158, 0], .1165, .0042, ST)]
-    top = [box("long", [.162, .171, 0], [.150, .020, .034], BK, round=.45), box("root", [.092, .174, 0], [.050, .024, .050], BK, round=.35), box("tail", [.236, .167, 0], [.03, .017, .032], BK, round=.5),
+    top = [box("long", [.155, .165, 0], [.135, .023, .036], BK, round=.45), box("root", [.092, .170, 0], [.050, .028, .052], BK, round=.35), box("tail", [.214, .156, 0], [.026, .024, .032], BK, round=.5),
            cyl("vfoot", [0, .190, 0], .019, .008, BK, round=.3), cyl("vstem", [0, .202, 0], .008, .024, BK), lathe("weight", [0, .208, 0], [[.011, 0], [.018, .006], [.018, .018], [.011, .023]], BK),
            cyl("safety", [-.052, .184, .032], .013, .018, BK, round=.3)]
     red = [cyl("pin", [.094, .188, 0], .008, .010, "#b5473a", round=.4)]
@@ -279,16 +268,15 @@ def police_badge():
     W = [(0, .0012), (.003, .0075), (.008, .0150), (.014, .0218), (.021, .0272), (.029, .0311), (.037, .0330), (.047, .0334)]
     def top(x):   # gently waved: raised middle, shallow dips, soft shoulder points
         t = abs(x)/.036
-        return .0805+.0048*max(0, 1-(t/.55)**2)+.0050*max(0, (t-.55)/.45)**1.6
+        return .0815+.0038*max(0, 1-(t/.55)**2)+.0018*max(0, (t-.55)/.45)**1.4
     def shield(n, f, z0, z1, c, **k):
         s = lambda pts: [(x*f, CY+(y-CY)*f) for x, y in pts]
-        low = [poly(f"low{i}", s([(-a, y0), (a, y0), (b, y1+.0002), (-b, y1+.0002)]), z0, z1, c) for i, ((y0, a), (y1, b)) in enumerate(zip(W, W[1:]))]
-        xs = [-.037+.074*i/20 for i in range(21)]
-        cols = [poly(f"col{i}", s([(a, .046), (b+.0001, .046), (b+.0001, top(b)), (a, top(a))]), z0, z1, c) for i, (a, b) in enumerate(zip(xs, xs[1:]))]
-        R = .042; cuts = [disc(f"waist{sg}", (sg*(.0305+R)*f, CY+(.062-CY)*f), R*f, z0-.003, z1+.003, c, mode="sub") for sg in (1, -1)]
+        low = [poly(f"low{i}", s([(-a, y0), (a, y0), (b, y1+.0008), (-b, y1+.0008)]), z0, z1, c) for i, ((y0, a), (y1, b)) in enumerate(zip(W, W[1:]))]
+        xs = [-.0352+.0704*i/20 for i in range(21)]
+        cols = [poly(f"col{i}", s([(a, .046), (b+.0009, .046), (b+.0009, top(b)), (a, top(a))]), z0, z1, c) for i, (a, b) in enumerate(zip(xs, xs[1:]))]
+        R = .075; cuts = [disc(f"waist{sg}", (sg*(.0322+R)*f, CY+(.062-CY)*f), R*f, z0-.003, z1+.003, c, mode="sub") for sg in (1, -1)]
         return grp(n, [*low, grp("upper", [*cols, *cuts])], **k)
-    plate = grp("shield", [shield("plate", 1.0, -.0045, .0025, S1), shield("field", .87, .0004, .02, S2, mode="sub")])
-    back = shield("floor", .9, -.0035, .0006, S2)
+    plate = grp("shield", [shield("plate", 1.0, -.0045, .0025, S1), shield("field", .87, .0006, .02, S2, mode="sub")])
     oy = .0445
     def ray(i):
         R, r, B = .0168, .0062, .05
@@ -304,13 +292,13 @@ def police_badge():
         band = grp(n, [disc("o", (0, cy), R+.0046, 0, .0028, S3), disc("i", (0, cy), R-.0046, -.01, .02, S3, mode="sub"),
                        box("keep", [0, centre_y, .001], [2*half, .035, .02], S3, mode="intersect")])
         ex = half; ey = cy+up_*math.sqrt(R*R-half*half)
-        tail = grp(n+"_tails", [box("tail", [ex+.0024, ey-up_*.0034, .0009], [.0085, .0072, .0018], S1, rotate=[0, 0, -up_*a]),
-                                box("notch", [ex+.0075, ey-up_*.0048, .001], [.0042, .0042, .02], S1, rotate=[0, 0, 45-up_*a], mode="sub")], mirror="x")
+        tail = grp(n+"_tails", [box("tail", [ex+.0032, ey-up_*.0052, .001], [.0105, .0082, .0022], S1, rotate=[0, 0, -up_*a]),
+                                box("notch", [ex+.0094, ey-up_*.0068, .001], [.005, .005, .02], S1, rotate=[0, 0, 45-up_*a], mode="sub")], mirror="x")
         return [tail, band]
     bands = [*ribbon("upper", .0712, .050, .0215, 1), *ribbon("lower", .0183, .040, .0170, -1)]
     pin = [box("clasp", [0, .050, -.0055], [.030, .009, .004], S2, round=.4)]
     return ("Police badge 8.6 cm: silver shield with a raised rim, ridged five pointed star in a ring, two curved blank ribbons",
-            [layer("Steel", "steel", [plate, back, *star, *bands, *pin], rough=.3, metal=.7)], {"mount": "surface", "aka": ["badge", "sheriff badge"]})
+            [layer("Steel", "steel", [plate, *star, *bands, *pin], rough=.3, metal=.7)], {"mount": "surface", "aka": ["badge", "sheriff badge"]})
 
 
 run(__file__)
