@@ -71,10 +71,10 @@ def colosseum():
         kids += [bx("cornice", -h, h, y, y+1.1, -2.8, .5, CR) for y in (10.0, 20.4)]
         inner.append(turn(f"ring{i}", kids, x, 0, z, ry))
         if i % 2 == 0 and 135 <= t % 360 <= 320: inner.append(turn("spoke", [bx("spoke_wall", -1, 1, 0, 9.5, -.5, 10.5, C2)], x, 0, z, ry))
-    for k in range(5):
-        f = k/4; hh = 26-f*22
-        for i, (x, z, ry, L, t) in enumerate(ellipse(75.5-f*29, 59.5-f*29, 22)):
-            seats.append(turn(f"seat{k}_{i}", [bx("step", -L/2-.8, L/2+.8, 0, hh, -3.6, 3.6, SEAT if k % 2 else SEAT2)], x, 0, z, ry))
+    for k in range(3):
+        f = k/2; hh = 26-f*20.5
+        for i, (x, z, ry, L, t) in enumerate(ellipse(72-f*22, 56-f*22, 28)):
+            seats.append(turn(f"seat{k}_{i}", [bx("step", -L/2-.5, L/2+.5, 0, hh, -7.4, 7.4, SEAT if k % 2 else SEAT2)], x, 0, z, ry))
     for i, (x, z, ry, L, t) in enumerate(ellipse(60, 44, 24)):   # radial walls of the fallen seating
         if i % 2: seats.append(turn("radial", [bx("radial_wall", -1, 1, 0, 14.5, -13, 16, "#bda27e")], x, 0, z, ry))
     for k in range(-6, 7):

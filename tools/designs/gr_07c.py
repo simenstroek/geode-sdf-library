@@ -144,28 +144,28 @@ def screw(n, at, yaw, pitch, c):
     """4.4 cm countersunk wood screw along x, head at -x."""
     return grp(n, [lathe("head", [-.0205, 0, 0], [[.0048, -.0018], [.0046, -.0008], [.0019, .0026]], c, rotate=[0, 0, -90]),
                    cylx("shank", -.019, .016, .0017, c), lathe("tip", [.019, 0, 0], [[.0021, -.0035], [.0004, .0035]], c, rotate=[0, 0, -90]),
-                   grp("th", [cylx("r", 0, .0012, .0027, c)], at=[-.008, 0, 0], repeat=lin(7, 1, 1, .0035, 0, 0)),
+                   grp("th", [cylx("r", 0, .0012, .0027, c)], at=[-.008, 0, 0], repeat=lin(6, 1, 1, .0040, 0, 0)),
                    bx("slot", -.026, -.0213, -.0007, .0007, -.0036, .0036, c, mode="sub")], at=P(*at), rotate=[0, round(yaw, 1), round(pitch, 1)])
 
 
 @piece("screw_box")
 def screw_box():
-    # 12 x 8 x 4 cm carton of thin card, lid standing open at the back with its tuck flap, a heap of wood screws inside
+    # 10 x 7 x 4 cm carton of thin card, lid standing open at the back with its tuck flap, a heap of wood screws inside
     T = .0022
-    box_ = [grp("tray", [bx("o", -.060, .060, 0, .038, -.040, .040, "#e9e6df"), bx("i", -.060+T, .060-T, T, .06, -.040+T, .040-T, "#e9e6df", mode="sub")])]
-    liner = [bx("floor", -.0582, .0582, T-.0004, T+.0006, -.0382, .0382, CARD)]
-    lid = [grp("lid", [bx("plate", -.060, .060, 0, .0025, 0, .080, "#e9e6df"),
-                       bx("tuck", -.050, .050, -.016, .0012, .0775, .080, "#e9e6df"),
-                       bx("ear", -.060, -.0575, -.016, .0012, .006, .070, "#e9e6df", mirror="x")], at=[0, .0375, -.0392], rotate=[-104, 0, 0])]
-    lin_ = [grp("lidin", [bx("p", -.057, .057, -.0006, .0004, .004, .076, CARD)], at=[0, .0375, -.0392], rotate=[-104, 0, 0])]
+    box_ = [grp("tray", [bx("o", -.041, .041, 0, .038, -.035, .035, "#e9e6df"), bx("i", -.050+T, .050-T, T, .06, -.035+T, .035-T, "#e9e6df", mode="sub")])]
+    liner = [bx("floor", -.0482, .0482, T-.0004, T+.0006, -.0332, .0332, CARD)]
+    lid = [grp("lid", [bx("plate", -.041, .041, 0, .0025, 0, .070, "#e9e6df"),
+                       bx("tuck", -.041, .041, -.016, .0012, .0675, .070, "#e9e6df"),
+                       bx("ear", -.050, -.0475, -.016, .0012, .006, .070, "#e9e6df", mirror="x")], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
+    lin_ = [grp("lidin", [bx("p", -.047, .047, -.0006, .0004, .004, .066, CARD)], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
     rnd = random.Random(5); screws = []
-    for k, (n, y) in enumerate(((9, .0072), (8, .0122), (6, .0170))):
+    for k, (n, y) in enumerate(((7, .0072), (6, .0120), (4, .0166))):
         for i in range(n):
-            screws.append(screw("sc", (-.022 + .044*((i*5) % n)/(n-1) + rnd.uniform(-.005, .005), y, -.021 + .042*i/(n-1) + rnd.uniform(-.003, .003)),
-                                rnd.uniform(-30, 30) + (180 if rnd.random() < .5 else 0), rnd.uniform(-5, 5), ("#a08a58", "#8d7a50", "#b29c68")[i % 3]))
-    return "Box of screws 12 cm: open carton with its lid standing, a heap of brass wood screws", [
+            screws.append(screw("sc", (-.017 + .034*((i*5) % n)/(n-1) + rnd.uniform(-.004, .004), y, -.019 + .038*i/(n-1) + rnd.uniform(-.003, .003)),
+                                rnd.uniform(-28, 28) + (180 if rnd.random() < .5 else 0), rnd.uniform(-5, 5), ("#a08a58", "#8d7a50", "#b29c68")[i % 3]))
+    return "Box of screws 10 cm: open carton with its lid standing, a heap of brass wood screws", [
         layer("Cardboard", "cardboard", box_), layer("Cardboard_shade", "cardboard", liner + lin_), layer("Cardboard_lid", "cardboard", lid), layer("Brass", "brass", screws)], {
-        "mount": "surface", "parts": {"lid": part(["Cardboard_lid"], "hinge", [0, .0375, -.0392], [1, 0, 0])}}
+        "mount": "surface", "parts": {"lid": part(["Cardboard_lid"], "hinge", [0, .0375, -.0342], [1, 0, 0])}}
 
 
 def hexagon(n, x, h, flats, c, **k):
@@ -180,9 +180,8 @@ def bolt(n, at, yaw):
     """M10 hex bolt 7.2 cm: head at +x resting on a flat, threaded half to -x. Origin under the middle."""
     r, F, L_, hh = .0052, .0170, .056, .0085
     tilt = math.degrees(math.atan2(F/2-r, L_+hh/2))
-    body = [cylx("shank", -L_/2, L_/2+.001, r, CH), cylx("washer", L_/2-.0012, L_/2+.0006, F/2*.92, CH), hexagon("head", L_/2+hh/2, hh, F, CH),
-            grp("thread", [ring("g", -.0007, .0007, r+.002, r-.0011, CH)], at=[-L_/2+.004, 0, 0], rotate=[0, 0, -90], mode="sub") ]
-    body += [grp("th", [grp("g", [cylx("o", -.0007, .0007, r+.002, CH), cylx("i", -.002, .002, r-.0011, CH, mode="sub")])], at=[-L_/2+.007, 0, 0], repeat=lin(10, 1, 1, .0029, 0, 0), mode="sub")]
+    body = [cylx("shank", -L_/2, L_/2+.001, r, CH), cylx("washer", L_/2-.0012, L_/2+.0006, F/2*.92, CH), hexagon("head", L_/2+hh/2, hh, F, CH)]
+    body += [grp("th", [grp("g", [cylx("o", -.0007, .0007, r+.002, CH), cylx("i", -.002, .002, r-.0011, CH, mode="sub")])], at=[-.0128, 0, 0], repeat=lin(9, 1, 1, .0029, 0, 0), mode="sub")]
     return grp(n, [grp("t", body, at=[0, (r+F/2)/2, 0], rotate=[0, 0, round(tilt, 2)])], at=P(*at), rotate=[0, yaw, 0])
 
 
@@ -439,7 +438,7 @@ def toolbelt():
     belt = [oval("belt", A, B, .150, .215, .008, L2), oval("edge", A+.0018, B+.0018, .156, .160, .006, L3), oval("edge2", A+.0018, B+.0018, .205, .209, .006, L3)]
     def pouch(n, w, h, d, y, c, wall=.0055, scoop=False):
         def sack(nm, t, top, col):   # narrower at the foot than at the mouth
-            return grp(nm, [poly("p", [(-w/2*.74+t, y+t), (w/2*.74-t, y+t), (w/2-t, top), (-w/2+t, top)], -d/2+t, d/2-t, col, soft=.012)])
+            return grp(nm, [poly("p", [(-w/2*.86+t, y+t), (w/2*.86-t, y+t), (w/2-t, top), (-w/2+t, top)], -d/2+t, d/2-t, col, soft=.012)])
         hollow = sack("i", wall, y+h+.04, c); hollow["mode"] = "sub"
         g = [grp("sack", [sack("o", 0, y+h, c), hollow] + ([cyl("scoop", [0, y+h+w*.55, d/2], w*.66, d*.8, c, axis="z", mode="sub")] if scoop else []))]
         if not scoop: g += [bx("hem", -w/2*.985, w/2*.985, y+h-.010, y+h-.001, d/2-.003, d/2+.002, L3, round=.4)]
@@ -449,9 +448,9 @@ def toolbelt():
         yaw = math.degrees(math.atan2(math.sin(a)/A, math.cos(a)/B))
         return grp(n, kids, at=P(x, 0, z), rotate=[0, round(yaw, 2), 0])
     def set_(s):
-        return [on("big", s*45, [grp("g", [pouch("p", .100, .155, .056, .020, L1), pouch("q", .084, .095, .034, .004, L3, scoop=True)], at=[0, 0, .022]),
+        return [on("big", s*45, [grp("g", [pouch("p", .122, .150, .056, .024, L1), grp("f", [pouch("q", .100, .100, .034, .010, L3, scoop=True)], at=[0, 0, .040])], at=[0, 0, .022]),
                                  bx("strap", -.032, .032, .130, .212, -.006, .014, L2, round=.3)]),
-                on("small", s*80, [grp("g", [pouch("p", .078, .120, .044, .045, L2), pouch("q", .060, .066, .024, .035, L1, scoop=True)], at=[0, 0, .018]),
+                on("small", s*80, [grp("g", [pouch("p", .086, .120, .044, .048, L2), grp("f", [pouch("q", .070, .074, .026, .038, L1, scoop=True)], at=[0, 0, .031])], at=[0, 0, .018]),
                                    bx("strap", -.024, .024, .130, .212, -.006, .012, L1, round=.3)])]
     pouches = set_(1) + set_(-1)
     buckle = [on("front", 0, [bx("plate", -.036, .036, .160, .206, -.002, .007, BRS, round=.3), bx("slot", -.022, .022, .175, .191, .0, .02, BRS, mode="sub", round=.3),
@@ -468,17 +467,17 @@ def tunnel():
     W, V1, V2, CAP, IN = "#b3a998", "#c6bcaa", "#ab9f8c", "#cfc6b4", "#4a443e"
     GR, GR2 = "#7b8d4a", "#8b9a55"
     def notch(c):   # what is taken out of the hill in front of each portal, splayed
-        return [grp(f"notch{s}", [poly("p", [(-7.2, -8.8), (7.2, -8.8), (3.25, -5.95), (-3.25, -5.95)] if s > 0 else [(-3.25, 5.95), (3.25, 5.95), (7.2, 8.8), (-7.2, 8.8)], 0, 14, c)],
+        return [grp(f"notch{s}", [poly("p", [(-10.5, -8.8), (10.5, -8.8), (3.25, -5.95), (-3.25, -5.95)] if s > 0 else [(-3.25, 5.95), (3.25, 5.95), (10.5, 8.8), (-10.5, 8.8)], 0, 14, c)],
                     rotate=[-90, 0, 0], mode="sub") for s in (-1, 1)]
     cut = lambda c: [arch_cut("way", A+.15, SP, -12, 12, IN, mode="sub"), *notch(c), bx("under", -14, 14, -12, 0, -14, 14, c, mode="sub")]
-    green = [ball("mass", [0, -.4, 0], [14.2, 18.4, 14.6], GR), ball("endf", [0, 3.3, 3.8], [11.4, 10.0, 6.8], GR, blend=.7), ball("endb", [0, 3.3, -3.8], [11.4, 10.0, 6.8], GR, blend=.7),
+    green = [ball("mass", [0, -.4, 0], [14.2, 18.4, 14.6], GR), ball("endf", [0, 3.6, 3.9], [12.2, 11.0, 7.2], GR, blend=.7), ball("endb", [0, 3.6, -3.9], [12.2, 11.0, 7.2], GR, blend=.7),
              ball("knoll", [-2.6, 6.6, -1.0], [6.4, 5.0, 7.0], GR2, blend=.9), ball("knoll2", [3.2, 5.6, 1.4], [5.6, 4.6, 5.6], GR2, blend=.9)]
     hill = grp("hill", green + facets(41, (0, -.4, 0), (7.2, 9.4, 7.4), 34, (GR, GR2), lo=.08, depth=(.91, 1.0)) + cut(GR))
     rocks = [crag("top", 9, (.6, 8.0, -.8), (2.8, 2.1, 3.0), 12), crag("top2", 21, (-2.2, 7.3, 2.2), (2.0, 1.6, 2.2), 9), crag("top3", 23, (2.7, 6.9, -3.0), (2.0, 1.6, 2.1), 9)]
     k = 0
     for x in (-1, 1):
         for z in (-1, 1):
-            rocks += [crag(f"a{k}", 30+k, (x*4.3, 4.5-.3*(k % 2), z*4.9), (1.35, 1.8, 1.3), 9), crag(f"b{k}", 40+k, (x*5.6, 2.2, z*4.2), (1.5, 2.3, 1.7), 9)]; k += 1
+            rocks += [crag(f"a{k}", 30+k, (x*4.25, 5.2-.3*(k % 2), z*5.15), (1.35, 1.8, 1.25), 9), crag(f"b{k}", 40+k, (x*5.6, 2.2, z*4.2), (1.5, 2.3, 1.7), 9)]; k += 1
         rocks.append(crag(f"side{x}", 50+x, (x*6.2, 1.3, x*.6), (1.6, 3.0, 2.7), 11))
     for g in rocks: g["blend"] = .1
     rocky = grp("rocks", rocks + cut(ROCKS[0]))
