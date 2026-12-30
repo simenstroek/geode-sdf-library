@@ -1,0 +1,118 @@
+{
+ "about": "Coir doormat: soft pad, dark border stripe, backing",
+ "tags": {
+  "schema": 1,
+  "is": "doormat",
+  "aka": [
+   "welcome mat"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Rubber": {
+    "material": "rubber"
+   },
+   "Straw": {
+    "material": "straw"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Rubber",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "backing",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.004,
+      0.0
+     ],
+     "size": [
+      0.744,
+      0.008,
+      0.444
+     ],
+     "color": "#55463a",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Straw",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pad",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.013,
+      0.0
+     ],
+     "size": [
+      0.75,
+      0.018,
+      0.45
+     ],
+     "color": "#bd8d55",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "stripe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.01875,
+        0.0
+       ],
+       "size": [
+        0.67,
+        0.0075,
+        0.37
+       ],
+       "color": "#8f6538",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.05,
+        0.0
+       ],
+       "size": [
+        0.61,
+        0.1,
+        0.31
+       ],
+       "color": "#8f6538",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

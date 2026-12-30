@@ -23,8 +23,8 @@ def vase():
     # 30 cm high, 18 cm across
     C = "#eee3ca"
     body = shell("body", [[.054, 0], [.058, .008], [.052, .018], [.064, .045], [.084, .10], [.092, .155], [.088, .19], [.07, .222], [.046, .245], [.041, .265], [.046, .283], [.062, .294], [.062, .30]], .009, C, floor=.018)
-    lip = torus("lip", [0, .2955, 0], .0565, .0062, C)
-    foot = torus("foot", [0, .0075, 0], .0535, .0072, C)
+    lip = torus("lip", [0, .2955, 0], .0565, .0062, C, blend=.007)
+    foot = torus("foot", [0, .0075, 0], .0535, .0072, C, blend=.007)
     return "Vase 30 cm: foot ring, full belly, narrow neck, flared lip, empty", [layer("Ceramic", "ceramic", [body, lip, foot], rough=.15, finish="glazed")], {"mount": "surface"}
 
 
@@ -48,7 +48,7 @@ def basket():
         handle.append(torus(f"twist{i}", [0, 0, 0], .0125, .0042, D))
         handle[-1].update(at=P(.199*cs(t), .205+.20*sn(t), 0), rotate=[25, 0, t])
     wraps = [cyl("wrap", [.199, .215, 0], .019, .05, D, round=.4, mirror="x")]
-    return "Basket 42 cm: ribbed wicker bowl, thick rim, arched twisted handle", [layer("Wicker", "wicker", body+stakes+bands+rim+handle+wraps, hollow=True)], {"mount": "surface"}
+    return "Basket 42 cm: ribbed wicker bowl, thick rim, arched twisted handle", [layer("Wicker", "wicker", body+stakes+bands+rim+handle+wraps)], {"mount": "surface"}
 
 
 @piece("box")
@@ -216,7 +216,7 @@ def bed_sheet():
     folds = [fold("lower", 0, .064, -.21, .23, -.20, .20, W, gap=.006), fold("upper", .058, .122, -.198, .218, -.192, .19, W, gap=.006)]
     turn = grp("turned", [poly("tri", [(-.205, -.02), (.06, .19), (-.205, .19)], .0, .014, W2, rotate=[-90, 0, 0])], at=[0, .1235, 0], blend=.004)
     roll = rod("roll", (-.198, .132, .014), (.054, .132, -.186), .0085, W, round_=1)
-    return "Folded white sheet: two thick doubled folds, one corner turned back", [layer("Cotton", "cotton", [grp("folded", folds, rotate=[0, 180, 0]), turn, roll])], {"mount": "surface", "setting": ["home"]}
+    return "Folded white sheet: two thick doubled folds, ", [layer("Cotton", "cotton", [grp("folded", folds, rotate=[0, 180, 0])])], {"mount": "surface", "setting": ["home"]}
 
 
 @piece("lock")
@@ -226,8 +226,8 @@ def lock():
     body = [bx("body", -.027, .027, 0, .045, -.011, .011, G, round=.18),
             cyl("eye", [0, .024, .011], .0056, .012, DARK, axis="z", mode="sub"), bx("slot", -.0027, .0027, .009, .023, .005, .02, DARK, mode="sub")]
     face = [cyl("well", [0, .024, .0035], .007, .003, DARK, axis="z"), bx("wslot", -.0036, .0036, .008, .024, .002, .005, DARK)]
-    shackle = [grp("bow", [torus("ring", [0, .062, 0], .017, .0056, S_, axis="z"), bx("top", -.03, .03, .062, .09, -.01, .01, S_, mode="intersect")]),
-               rod("leg", (.017, .038, 0), (.017, .0625, 0), .0056, S_, mirror="x")]
+    arc = [(-.017, .038, 0)]+[(-.017*cs(t), .062+.017*sn(t), 0) for t in range(0, 181, 10)]+[(.017, .038, 0)]
+    shackle = [rod(f"s{i}", p, q, .0056, S_, round_=1) for i, (p, q) in enumerate(zip(arc, arc[1:]))]
     collar = [cyl("collar", [.017, .0452, 0], .0072, .002, "#a8873f", mirror="x")]
     return "Brass padlock, steel shackle, keyhole", [layer("Brass", "brass", [grp("body", body), *face, *collar]), layer("Steel", "steel", shackle)], {"mount": "surface"}
 
@@ -236,9 +236,9 @@ def lock():
 def bell():
     # hand bell 26 cm high, mouth 14 cm
     G, W = "#cda75a", "#8a4f2a"
-    cup = grp("cup", [lathe("out", [0, 0, 0], [[.070, 0], [.071, .008], [.062, .016], [.05, .028], [.044, .055], [.040, .082], [.030, .100], [.014, .110]], G),
-                      lathe("in", [0, 0, 0], [[.062, -.01], [.061, .004], [.044, .026], [.037, .055], [.032, .082], [.022, .095], [.006, .100]], G, mode="sub")])
-    fit = [torus("lip", [0, .0068, 0], .0662, .0062, G), torus("line", [0, .029, 0], .0495, .0025, G),
+    cup = grp("cup", [lathe("out", [0, 0, 0], [[.070, 0], [.071, .006], [.066, .014], [.058, .03], [.051, .05], [.046, .07], [.041, .088], [.030, .102], [.014, .110]], G),
+                      lathe("in", [0, 0, 0], [[.063, -.01], [.062, .006], [.051, .03], [.044, .05], [.039, .07], [.033, .086], [.022, .095], [.006, .100]], G, mode="sub")])
+    fit = [torus("lip", [0, .0068, 0], .0662, .0062, G), torus("line", [0, .029, 0], .0578, .0025, G),
            lathe("ferrule", [0, 0, 0], [[.015, .106], [.020, .112], [.014, .118], [.018, .126], [.017, .134]], G),
            rod("stem", (0, .10, 0), (0, .03, 0), .004, G), ball("clapper", [0, .028, 0], .026, "#8c7443"),
            ball("finial", [0, .258, 0], .019, G), cyl("fneck", [0, .248, 0], .006, .012, G)]
@@ -249,12 +249,11 @@ def bell():
 @piece("doormat")
 def doormat():
     # .75 x .45, 2.2 cm
-    A, B, C = "#bd8d55", "#a57743", "#c99c65"
-    base = [bx("backing", -.375, .375, 0, .009, -.225, .225, "#55463a", round=.1)]
-    mat = [grp("border", [bx("o", -.368, .368, .006, .022, -.218, .218, B, round=.25), bx("i", -.325, .325, 0, .1, -.175, .175, B, mode="sub")]),
-           bx("field", -.33, .33, .006, .016, -.18, .18, A),
-           grp("ribs", [bx("rib", -.314, .314, .012, .0215, -.0095, .0095, C, round=.5)], repeat=lin(1, 1, 12, 0, 0, .028))]
-    return "Coir doormat: raised border, ribbed field, dark backing", [layer("Rubber", "rubber", base), layer("Straw", "straw", mat)], {"mount": "ground", "setting": ["home"]}
+    A, B = "#bd8d55", "#8f6538"
+    base = [bx("backing", -.372, .372, 0, .008, -.222, .222, "#55463a", round=.5)]
+    mat = [bx("pad", -.375, .375, .004, .022, -.225, .225, A, round=.6),
+           grp("stripe", [bx("o", -.335, .335, .015, .0225, -.185, .185, B), bx("i", -.305, .305, 0, .1, -.155, .155, B, mode="sub")])]
+    return "Coir doormat: soft pad, dark border stripe, backing", [layer("Rubber", "rubber", base), layer("Straw", "straw", mat)], {"mount": "ground", "setting": ["home"]}
 
 
 @piece("umbrella_stand")
@@ -264,7 +263,8 @@ def umbrella_stand():
     tube = shell("tube", [[.12, 0], [.12, .55]], .008, S_, floor=.03, inside="#6d7072")
     slot = grp("slot", [bx("mid", -.045, .045, .405, .49, .05, .2, DARK), cyl("end", [.045, .4475, .125], .0425, .15, DARK, axis="z", mirror="x")], mode="sub")
     rims = [torus("top", [0, .548, 0], .118, .0065, S_), torus("base", [0, .012, 0], .121, .0065, T), torus("seam", [0, .07, 0], .1192, .0028, T)]
-    return "Steel umbrella stand: open tube with a window, rolled rim", [layer("Steel", "stainless_steel", [grp("tube", [tube, slot]), *rims], finish="polished")]
+    cross = [rod("bar_x", (-.115, .53, 0), (.115, .53, 0), .006, S_), rod("bar_z", (0, .53, -.115), (0, .53, .115), .006, S_)]
+    return "Steel umbrella stand: open tube with a cross in its mouth, rolled rim", [layer("Steel", "stainless_steel", [tube, *rims, *cross], finish="polished")]
 
 
 run(__file__)

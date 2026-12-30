@@ -1,0 +1,582 @@
+{
+ "about": "Cupboard: two panelled doors, cornice, feet, two shelves inside",
+ "tags": {
+  "schema": 1,
+  "is": "cupboard",
+  "aka": [
+   "cabinet"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Wood_door_left": {
+    "material": "lumber"
+   },
+   "Brass_door_left": {
+    "material": "brass"
+   },
+   "Wood_door_right": {
+    "material": "lumber"
+   },
+   "Brass_door_right": {
+    "material": "brass"
+   }
+  },
+  "parts": {
+   "door_left": {
+    "layers": [
+     "Wood_door_left",
+     "Brass_door_left"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.427,
+     0.9,
+     0.245
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "door_right": {
+    "layers": [
+     "Wood_door_right",
+     "Brass_door_right"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.427,
+     0.9,
+     0.245
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "case",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.915,
+        -0.0025
+       ],
+       "size": [
+        0.94,
+        1.63,
+        0.455
+       ],
+       "color": "#b98a55",
+       "round": 0.008,
+       "blend": 0
+      },
+      {
+       "name": "open",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.915,
+        0.045
+       ],
+       "size": [
+        0.86,
+        1.53,
+        0.51
+       ],
+       "color": "#3a3430",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "panel",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "x",
+       "children": [
+        {
+         "name": "p",
+         "brush": "cube",
+         "at": [
+          0.489,
+          0.915,
+          -0.0025
+         ],
+         "size": [
+          0.062,
+          1.47,
+          0.335
+         ],
+         "color": "#b98a55",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      0.455,
+      0.865,
+      0.215
+     ],
+     "size": [
+      0.06,
+      1.73,
+      0.06
+     ],
+     "color": "#9c7040",
+     "round": 0.1,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "leg_b",
+     "brush": "cube",
+     "at": [
+      0.455,
+      0.865,
+      -0.21
+     ],
+     "size": [
+      0.06,
+      1.73,
+      0.06
+     ],
+     "color": "#9c7040",
+     "round": 0.1,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "shelf1",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.6325,
+      -0.01
+     ],
+     "size": [
+      0.88,
+      0.025,
+      0.4
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "shelf2",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.1625,
+      -0.01
+     ],
+     "size": [
+      0.88,
+      0.025,
+      0.4
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "apron",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.126,
+      0.219
+     ],
+     "size": [
+      0.86,
+      0.052,
+      0.038
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "frieze",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.704,
+      0.219
+     ],
+     "size": [
+      0.86,
+      0.052,
+      0.038
+     ],
+     "color": "#9c7040",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "cornice",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.7475,
+      0.0075
+     ],
+     "size": [
+      1.02,
+      0.035,
+      0.525
+     ],
+     "color": "#c89b66",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.775,
+      0.005
+     ],
+     "size": [
+      1.0,
+      0.03,
+      0.506
+     ],
+     "color": "#b98a55",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_door_left",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "leaf",
+     "brush": "cube",
+     "at": [
+      -0.215,
+      0.915,
+      0.2295
+     ],
+     "size": [
+      0.424,
+      1.52,
+      0.035
+     ],
+     "color": "#c89b66",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "fields",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "f0",
+       "brush": "cube",
+       "at": [
+        -0.215,
+        0.525,
+        0.266
+       ],
+       "size": [
+        0.284,
+        0.59,
+        0.068
+       ],
+       "color": "#9c7040",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "f1",
+       "brush": "cube",
+       "at": [
+        -0.215,
+        1.265,
+        0.266
+       ],
+       "size": [
+        0.284,
+        0.67,
+        0.068
+       ],
+       "color": "#9c7040",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "raised0",
+     "brush": "cube",
+     "at": [
+      -0.215,
+      0.525,
+      0.2335
+     ],
+     "size": [
+      0.234,
+      0.54,
+      0.017
+     ],
+     "color": "#b98a55",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "raised1",
+     "brush": "cube",
+     "at": [
+      -0.215,
+      1.265,
+      0.2335
+     ],
+     "size": [
+      0.234,
+      0.62,
+      0.017
+     ],
+     "color": "#b98a55",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Brass_door_left",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "from": [
+      -0.038,
+      0.87,
+      0.24
+     ],
+     "to": [
+      -0.038,
+      0.87,
+      0.266
+     ],
+     "radius": 0.011,
+     "color": "#c4a056",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "knob",
+     "brush": "sphere",
+     "at": [
+      -0.038,
+      0.87,
+      0.272
+     ],
+     "size": [
+      0.038,
+      0.038,
+      0.038
+     ],
+     "color": "#c4a056",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_door_right",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "leaf",
+     "brush": "cube",
+     "at": [
+      0.215,
+      0.915,
+      0.2295
+     ],
+     "size": [
+      0.424,
+      1.52,
+      0.035
+     ],
+     "color": "#c89b66",
+     "round": 0.05,
+     "blend": 0
+    },
+    {
+     "name": "fields",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "children": [
+      {
+       "name": "f0",
+       "brush": "cube",
+       "at": [
+        0.215,
+        0.525,
+        0.266
+       ],
+       "size": [
+        0.284,
+        0.59,
+        0.068
+       ],
+       "color": "#9c7040",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "f1",
+       "brush": "cube",
+       "at": [
+        0.215,
+        1.265,
+        0.266
+       ],
+       "size": [
+        0.284,
+        0.67,
+        0.068
+       ],
+       "color": "#9c7040",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "raised0",
+     "brush": "cube",
+     "at": [
+      0.215,
+      0.525,
+      0.2335
+     ],
+     "size": [
+      0.234,
+      0.54,
+      0.017
+     ],
+     "color": "#b98a55",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "raised1",
+     "brush": "cube",
+     "at": [
+      0.215,
+      1.265,
+      0.2335
+     ],
+     "size": [
+      0.234,
+      0.62,
+      0.017
+     ],
+     "color": "#b98a55",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Brass_door_right",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "from": [
+      0.038,
+      0.87,
+      0.24
+     ],
+     "to": [
+      0.038,
+      0.87,
+      0.266
+     ],
+     "radius": 0.011,
+     "color": "#c4a056",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "knob",
+     "brush": "sphere",
+     "at": [
+      0.038,
+      0.87,
+      0.272
+     ],
+     "size": [
+      0.038,
+      0.038,
+      0.038
+     ],
+     "color": "#c4a056",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

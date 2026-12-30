@@ -1,0 +1,232 @@
+{
+ "about": "Sewing needle 7 cm lying flat, thread through its eye",
+ "tags": {
+  "schema": 1,
+  "is": "needle",
+  "mount": "surface",
+  "layers": {
+   "Steel": {
+    "material": "steel"
+   },
+   "Cotton": {
+    "material": "cotton"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "yaw",
+     "at": [
+      0,
+      0.0019,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      40,
+      0
+     ],
+     "children": [
+      {
+       "name": "lay",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -90
+       ],
+       "children": [
+        {
+         "name": "needle",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "children": [
+          {
+           "name": "shaft",
+           "brush": "lathe",
+           "at": [
+            0,
+            0,
+            0
+           ],
+           "profile": [
+            [
+             0.0005,
+             -0.035
+            ],
+            [
+             0.0011,
+             -0.014
+            ],
+            [
+             0.00125,
+             0.014
+            ],
+            [
+             0.0019,
+             0.02
+            ],
+            [
+             0.0019,
+             0.032
+            ],
+            [
+             0.0009,
+             0.035
+            ]
+           ],
+           "color": "#c4c9ce",
+           "blend": 0
+          },
+          {
+           "name": "eye",
+           "brush": "cube",
+           "at": [
+            0.0,
+            0.0265,
+            0.0
+           ],
+           "size": [
+            0.02,
+            0.011,
+            0.0018
+           ],
+           "color": "#c4c9ce",
+           "round": 0.0006,
+           "blend": 0,
+           "mode": "sub"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cotton",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "thread",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.05,
+     "children": [
+      {
+       "name": "a",
+       "points": [
+        [
+         0.406,
+         0.038,
+         -0.34,
+         0.014
+        ],
+        [
+         0.346,
+         0.092,
+         -0.44,
+         0.014
+        ],
+        [
+         0.086,
+         0.016,
+         -0.48,
+         0.014
+        ],
+        [
+         -0.274,
+         0.016,
+         -0.26,
+         0.014
+        ]
+       ],
+       "color": "#c3a67a",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "b",
+       "points": [
+        [
+         0.406,
+         0.038,
+         -0.34,
+         0.014
+        ],
+        [
+         0.526,
+         0.02,
+         -0.2,
+         0.014
+        ],
+        [
+         0.486,
+         0.016,
+         0.02,
+         0.014
+        ],
+        [
+         0.286,
+         0.016,
+         0.22,
+         0.014
+        ]
+       ],
+       "color": "#c3a67a",
+       "blend": 0,
+       "curvature": 1
+      },
+      {
+       "name": "c",
+       "points": [
+        [
+         0.286,
+         0.016,
+         0.22,
+         0.014
+        ],
+        [
+         0.166,
+         0.016,
+         0.42,
+         0.014
+        ],
+        [
+         0.326,
+         0.016,
+         0.6,
+         0.014
+        ]
+       ],
+       "color": "#c3a67a",
+       "blend": 0,
+       "curvature": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
