@@ -1,0 +1,439 @@
+{
+ "about": "Two-seat sofa in grey-brown weave: track arms with a welt seam, two plump seat cushions, two soft back cushions, two loose scatter cushions, short tapered dark legs.",
+ "tags": {
+  "schema": 1,
+  "is": "sofa",
+  "aka": [
+   "couch",
+   "settee",
+   "loveseat"
+  ],
+  "mount": "ground",
+  "setting": [
+   "home"
+  ],
+  "layers": {
+   "Cloth": {
+    "material": "cloth",
+    "hollow": true
+   },
+   "Cloth_cushion": {
+    "material": "cloth"
+   },
+   "Wood": {
+    "material": "lumber"
+   }
+  },
+  "parts": {
+   "cushion": {
+    "layers": [
+     "Cloth_cushion"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Cloth",
+   "roughness": 0.96,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.245,
+      0.0
+     ],
+     "size": [
+      2.05,
+      0.23,
+      0.9
+     ],
+     "color": "#aba297",
+     "round": 0.261,
+     "blend": 0
+    },
+    {
+     "name": "arm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "a",
+       "brush": "cube",
+       "at": [
+        0.965,
+        0.405,
+        0.005
+       ],
+       "size": [
+        0.17,
+        0.55,
+        0.91
+       ],
+       "color": "#aba297",
+       "round": 0.529,
+       "blend": 0
+      },
+      {
+       "name": "welt",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0.006,
+       "mode": "seam",
+       "children": [
+        {
+         "name": "w",
+         "brush": "cube",
+         "at": [
+          0.9650000000000001,
+          0.64,
+          0
+         ],
+         "size": [
+          0.19,
+          0.006,
+          0.9400000000000001
+         ],
+         "color": "#90877c",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "back",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.47,
+      -0.36
+     ],
+     "size": [
+      2.04,
+      0.66,
+      0.2
+     ],
+     "color": "#aba297",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "seat",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "c",
+       "brush": "cube",
+       "at": [
+        0.44,
+        0.43,
+        0.1
+       ],
+       "size": [
+        0.876,
+        0.17,
+        0.69
+       ],
+       "color": "#a39a8f",
+       "round": 0.706,
+       "blend": 0
+      },
+      {
+       "name": "crown",
+       "brush": "sphere",
+       "at": [
+        0.44,
+        0.475,
+        0.12
+       ],
+       "size": [
+        0.8,
+        0.1,
+        0.58
+       ],
+       "color": "#a39a8f",
+       "round": 0,
+       "blend": 0.07
+      }
+     ]
+    },
+    {
+     "name": "backs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "c",
+       "at": [
+        0.44,
+        0.7,
+        -0.21
+       ],
+       "blend": 0,
+       "rotate": [
+        -10,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "core",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.872,
+          0.43,
+          0.17
+         ],
+         "color": "#a39a8f",
+         "round": 0.941,
+         "blend": 0
+        },
+        {
+         "name": "puff",
+         "brush": "sphere",
+         "at": [
+          0,
+          -0.005,
+          0.025
+         ],
+         "size": [
+          0.8,
+          0.37,
+          0.17
+         ],
+         "color": "#a39a8f",
+         "round": 0,
+         "blend": 0.08
+        },
+        {
+         "name": "sag",
+         "brush": "sphere",
+         "at": [
+          0.05,
+          -0.23,
+          0.15
+         ],
+         "size": [
+          0.3,
+          0.1,
+          0.09
+         ],
+         "color": "#a39a8f",
+         "round": 0,
+         "blend": 0.06,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cloth_cushion",
+   "roughness": 0.96,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "left",
+     "at": [
+      -0.6,
+      0.7,
+      -0.075
+     ],
+     "blend": 0,
+     "rotate": [
+      -16,
+      14,
+      7
+     ],
+     "children": [
+      {
+       "name": "core",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "size": [
+        0.4092,
+        0.372,
+        0.07
+       ],
+       "color": "#bab1a4",
+       "round": 0.971,
+       "blend": 0
+      },
+      {
+       "name": "puff",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.43119999999999997,
+        0.392,
+        0.17
+       ],
+       "color": "#bab1a4",
+       "round": 0,
+       "blend": 0.05
+      }
+     ]
+    },
+    {
+     "name": "right",
+     "at": [
+      0.63,
+      0.7,
+      -0.075
+     ],
+     "blend": 0,
+     "rotate": [
+      -16,
+      -12,
+      -5
+     ],
+     "children": [
+      {
+       "name": "core",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "size": [
+        0.4092,
+        0.372,
+        0.07
+       ],
+       "color": "#bab1a4",
+       "round": 0.971,
+       "blend": 0
+      },
+      {
+       "name": "puff",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.43119999999999997,
+        0.392,
+        0.17
+       ],
+       "color": "#bab1a4",
+       "round": 0,
+       "blend": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "legf",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "l",
+       "brush": "cylinder",
+       "from": [
+        0.96,
+        0.14,
+        0.37
+       ],
+       "to": [
+        0.975,
+        0.014,
+        0.385
+       ],
+       "radius": 0.034,
+       "color": "#3f2a1e",
+       "round": 0.2,
+       "blend": 0,
+       "cone": 0.4
+      }
+     ]
+    },
+    {
+     "name": "legb",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "l",
+       "brush": "cylinder",
+       "from": [
+        0.96,
+        0.14,
+        -0.37
+       ],
+       "to": [
+        0.975,
+        0.014,
+        -0.385
+       ],
+       "radius": 0.034,
+       "color": "#3f2a1e",
+       "round": 0.2,
+       "blend": 0,
+       "cone": 0.4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,430 @@
+{
+ "about": "Grey steel safe: framed door with two barrel hinges, a black combination dial with tick ring and silver knob, a key lock above, four stub feet. The door swings and the dial turns.",
+ "tags": {
+  "schema": 1,
+  "is": "safe",
+  "aka": [
+   "strongbox",
+   "vault",
+   "money safe",
+   "lockbox"
+  ],
+  "mount": "ground",
+  "setting": [
+   "home"
+  ],
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Feet": {
+    "material": "plastic"
+   },
+   "Steel_door": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Steel_dial": {
+    "material": "steel"
+   }
+  },
+  "parts": {
+   "door": {
+    "layers": [
+     "Steel_door"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.208,
+     0.365,
+     0.236
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "dial": {
+    "layers": [
+     "Steel_dial"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.01,
+     0.365,
+     0.259
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "door"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.42,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.365,
+      0.0
+     ],
+     "size": [
+      0.48,
+      0.66,
+      0.44
+     ],
+     "color": "#a6abb1",
+     "round": 0.055,
+     "blend": 0
+    },
+    {
+     "name": "recess",
+     "brush": "cube",
+     "at": [
+      0,
+      0.365,
+      0.22
+     ],
+     "size": [
+      0.41,
+      0.5900000000000001,
+      0.024
+     ],
+     "color": "#70757b",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Feet",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "feet",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cylinder",
+       "at": [
+        0.19,
+        0.02,
+        0.16999999999999998
+       ],
+       "size": [
+        0.05,
+        0.04,
+        0.05
+       ],
+       "color": "#1d1f22",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_door",
+   "roughness": 0.4,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "door",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.365,
+      0.214
+     ],
+     "size": [
+      0.402,
+      0.582,
+      0.03
+     ],
+     "color": "#b4b9be",
+     "round": 0.4,
+     "blend": 0
+    },
+    {
+     "name": "hinges",
+     "at": [
+      0.208,
+      0.365,
+      0.236
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       2,
+       1
+      ],
+      "steps": [
+       0,
+       0.36,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "knuckle",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.036,
+        0.085,
+        0.036
+       ],
+       "color": "#c7cbcf",
+       "round": 0.25,
+       "blend": 0
+      },
+      {
+       "name": "gap",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.05,
+        0.006,
+        0.05
+       ],
+       "color": "#3a3d41",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "leaf",
+       "brush": "cube",
+       "at": [
+        -0.022,
+        0.0,
+        -0.008
+       ],
+       "size": [
+        0.05,
+        0.06,
+        0.014
+       ],
+       "color": "#c7cbcf",
+       "round": 0.571,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "lock_ring",
+     "brush": "cylinder",
+     "at": [
+      -0.01,
+      0.535,
+      0.23099999999999998
+     ],
+     "size": [
+      0.052,
+      0.012,
+      0.052
+     ],
+     "color": "#c7cbcf",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "lock_face",
+     "brush": "cylinder",
+     "at": [
+      -0.01,
+      0.535,
+      0.239
+     ],
+     "size": [
+      0.032,
+      0.008,
+      0.032
+     ],
+     "color": "#9ea4aa",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "slot",
+     "brush": "cube",
+     "at": [
+      -0.01,
+      0.535,
+      0.244
+     ],
+     "size": [
+      0.005,
+      0.02,
+      0.008
+     ],
+     "color": "#1d1f22",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Steel_dial",
+   "roughness": 0.3,
+   "metallic": 0.75,
+   "shapes": [
+    {
+     "name": "base",
+     "brush": "cylinder",
+     "at": [
+      -0.01,
+      0.365,
+      0.23299999999999998
+     ],
+     "size": [
+      0.176,
+      0.014,
+      0.176
+     ],
+     "color": "#c7cbcf",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "face",
+     "brush": "cylinder",
+     "at": [
+      -0.01,
+      0.365,
+      0.24899999999999997
+     ],
+     "size": [
+      0.144,
+      0.024,
+      0.144
+     ],
+     "color": "#1d1f22",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "ticks",
+     "at": [
+      -0.01,
+      0.365,
+      0.26149999999999995
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 24,
+      "radius": 0,
+      "axis": "z"
+     },
+     "children": [
+      {
+       "name": "tick",
+       "brush": "cube",
+       "at": [
+        0,
+        0.06,
+        0
+       ],
+       "size": [
+        0.004,
+        0.016,
+        0.004
+       ],
+       "color": "#e8e8e8",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      -0.01,
+      0.365,
+      0.27299999999999996
+     ],
+     "size": [
+      0.084,
+      0.028,
+      0.084
+     ],
+     "color": "#c7cbcf",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      -0.01,
+      0.365,
+      0.291
+     ],
+     "size": [
+      0.044,
+      0.012,
+      0.044
+     ],
+     "color": "#dfe2e5",
+     "round": 0.5,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "grip",
+     "brush": "cube",
+     "at": [
+      -0.01,
+      0.365,
+      0.293
+     ],
+     "size": [
+      0.008,
+      0.046,
+      0.012
+     ],
+     "color": "#9ea4aa",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
