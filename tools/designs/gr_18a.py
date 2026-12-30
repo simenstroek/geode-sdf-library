@@ -173,6 +173,7 @@ def teacup(h, x, y, z, s, c, rim, saucer=True):
 # ---------------- shops ----------------
 
 def plinth_(h, w, d, c, hh=.55, layer="Brick_base", mat="brick", **k):
+    """Base course a little proud of the walls, from the ground up to hh; put it in the cut list of doors."""
     return body(h, layer, mat, w+.16, d+.16, 0, hh, c, **k)
 
 

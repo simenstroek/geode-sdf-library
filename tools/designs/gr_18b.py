@@ -250,11 +250,11 @@ def book_cafe():
     teacup(h, 2.45, top+.04, .5, .82, "#f6f0e4", "#c9a451")
     # pavement: a-board, two tables and stools
     ax = -3.9
-    h.put("Wood_aboard", "lumber", *[box("frame", [ax, .53, d/2+1.0+s*.2], [.85, 1.12, .08], TR, rotate=[s*19, 0, 0], round=.2) for s in (-1, 1)])
-    h.put("Stone_slate", "stone", box("slate", [ax, .56, d/2+1.245], [.66, .82, .05], "#35403c", rotate=[19, 0, 0]))
+    h.put("Wood_aboard", "lumber", *[box("frame", [ax, .53, d/2+.36+s*.2], [.85, 1.12, .08], TR, rotate=[s*19, 0, 0], round=.2) for s in (-1, 1)])
+    h.put("Stone_slate", "stone", box("slate", [ax, .56, d/2+.605], [.66, .82, .05], "#35403c", rotate=[19, 0, 0]))
     for tx in (1.9, 3.6):
-        h.put("Wood_table", "lumber", cyl("top", [tx, .74, d/2+1.05], .45, .08, "#d8b483", round=.3), rod("leg", (tx, 0, d/2+1.05), (tx, .73, d/2+1.05), .07, BD), cyl("foot", [tx, .04, d/2+1.05], .28, .08, BD))
-    for sx, sz in ((1.15, 1.35), (2.75, 1.55), (4.4, 1.15)):
+        h.put("Wood_table", "lumber", cyl("top", [tx, .74, d/2+.48], .45, .08, "#d8b483", round=.3), rod("leg", (tx, 0, d/2+.48), (tx, .73, d/2+.48), .07, BD), cyl("foot", [tx, .04, d/2+.48], .28, .08, BD))
+    for sx, sz in ((1.2, .29), (2.75, .29), (4.35, .29)):
         h.put("Wood_stool", "lumber", cyl("seat", [sx, .47, d/2+sz], .24, .09, TR, round=.3), *[rod("leg", (sx+a*.17, 0, d/2+sz+b*.17), (sx+a*.11, .45, d/2+sz+b*.11), .045, BD) for a in (-1, 1) for b in (-1, 1)])
     return h.done("Book cafe 9.6 m: brown brick corner shop with paned windows and a green striped awning, a great open book and coffee cup on the roof, pavement tables and a chalk board")
 
@@ -583,7 +583,7 @@ def pet_shop():
     statue(h, lab_statue(), "dog", (-1.45, base, -.1), 14)
     statue(h, cat_statue(), "cat", (1.7, base, .1), -16)
     for x in (-3.9, 3.9): planter(h, x, d/2+.4, .85, "#b96d26")
-    return h.done("Pet shop 10 m: cream and orange corner shop with a paw sign, a seated golden dog and grey cat statue on the roof", depicts=["dog", "cat"])
+    return h.done("Pet shop 10 m: cream and orange corner shop with a paw sign, a seated golden dog and grey cat statue on the roof", depicts="dog")
 
 
 @piece("veterinary_clinic")

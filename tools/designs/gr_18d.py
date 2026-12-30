@@ -386,7 +386,7 @@ def farm():
     for x in (bx0-3, bx0+3):
         for z in (bz-2.6, bz+2.6): h.put("Wood_trim", "lumber", bx("corner", x-.09, x+.09, 0, 3.4, z-.09, z+.09, TR))
     h.put("Soil", "soil", bx("yard", 4.4, 8.4, 0, .08, -2.2, -.6, "#8f7a5c"))
-    return h.done("Farm: red farmhouse with wrap porch, dormer and brick chimney, and a red barn with a barn roof beside it", setting=["farm", "countryside"])
+    return h.done("Farm: red farmhouse with wrap porch, dormer and brick chimney, and a red barn with a barn roof beside it", setting=["farm"])
 
 
 @piece("silo")
@@ -419,7 +419,7 @@ def silo():
                                        at=P(-3.6*sn(55), .95, 3.6*cs(55)), rotate=[24, -55, 0]))
     h.put("Wood_chute", "lumber", box("leg", P(-4.0*sn(55), .34, 4.0*cs(55)), [.7, .7, .3], WD, rotate=[0, -55, 0]))
     door(h, dict(g=h.L["Concrete"][2][0], x0=-3, x1=3, z0=-3, z1=2.99, c=C), "f", 0, .25, 1.2, 2.2, "#8b8f92", tc=C2, r=.1)
-    return h.done("Silo 18 m: tall concrete tower with steel hoops, ribbed metal dome, ladder and feed chute", setting=["farm", "countryside"])
+    return h.done("Silo 18 m: tall concrete tower with steel hoops, ribbed metal dome, ladder and feed chute", setting=["farm"])
 
 
 def fence(h, p, q, c, hh=1.0, n=None, rails=(.3, .6, .9), r=.07, layer="Wood_fence", post=True):
@@ -576,7 +576,7 @@ def rabbit_hutch():
     for i in range(1, 6):
         t = i/6
         h.put("Wood_ramp", "lumber", box("cleat", [.34, p[1]+(q[1]-p[1])*t+.026, p[2]+(q[2]-p[2])*t+.012], [.29, .024, .03], W2, rotate=[round(ang, 2), 0, 0]))
-    return h.done("Rabbit hutch 1.4 m: boarded cabinet on legs, two netted doors, sloped roof and a cleated ramp, straw bed", setting=["farm", "garden"])
+    return h.done("Rabbit hutch 1.4 m: boarded cabinet on legs, two netted doors, sloped roof and a cleated ramp, straw bed", setting=["farm"])
 
 
 @piece("dog_kennel")
@@ -612,7 +612,7 @@ def dog_kennel():
     for x, z in ((-1.15, 1.02), (.0, 1.02), (1.22, 1.02), (1.22, .05), (1.22, -.92), (-.05, -.92), (-1.15, .15)):
         h.put("Steel_fence", "steel", cyl("post", [x, .39, z], .034, .78, M), ball("cap", [x, .79, z], .085, M))
     h.parts["gate"] = part(["Steel_gate"], "hinge", [.035, .4, 1.02], [0, 1, 0])
-    return h.done("Dog kennel with run 2.5 m: plank house with arched door and pitched roof, netted steel fence with a gate, straw floor; empty", setting=["garden", "farm"])
+    return h.done("Dog kennel with run 2.5 m: plank house with arched door and pitched roof, netted steel fence with a gate, straw floor; empty", setting=["farm"])
 
 
 @piece("goat_pen")
@@ -641,7 +641,7 @@ def goat_pen():
 @piece("farm_gate")
 def farm_gate():
     # timber field gate 3.4 m between two posts, rail fence stubs, 1.45 m high
-    W1, W2, W3, IR = "#946540", "#7c5232", "#a5744c", "#4b4a4c"
+    W1, W2, W3, IR = "#b98a5c", "#a0744c", "#c69a6a", "#55545a"
     h = H()
     for s in (1, -1):
         h.put("Wood_post", "lumber", bx("post", s*1.83-.1, s*1.83+.1, 0, 1.45, -.1, .1, W2, round=.08), box("cap", [s*1.83, 1.47, 0], [.23, .08, .23], W2, round=.3),
@@ -656,7 +656,7 @@ def farm_gate():
           *[ball("bolt", [x, y, .062], .045, IR) for x, y in ((-1.63, .24), (-1.63, 1.2), (0, .76), (1.63, .24), (1.63, 1.2))])
     h.put("Iron", "iron", *[cyl("pin", [-1.73, y, .03], .03, .1, IR) for y in (.3, 1.14)], *[bx("plate", -1.76, -1.72, y-.04, y+.04, 0, .05, IR) for y in (.3, 1.14)])
     h.parts["gate"] = part(["Wood_gate", "Iron_gate"], "hinge", [-1.72, .7, .03], [0, 1, 0])
-    return h.done("Farm gate 5.7 m: braced timber field gate on iron hinges between stout posts, rail fence at both sides", setting=["farm", "countryside"])
+    return h.done("Farm gate 5.7 m: braced timber field gate on iron hinges between stout posts, rail fence at both sides", setting=["farm"])
 
 
 @piece("hay_roll")
@@ -672,7 +672,7 @@ def hay_roll():
             pts.append((s*.625, Y+r*math.sin(a), r*math.cos(a)))
         kids.append(grp("spiral", [rod("turn", p, q, .024, C2, round_=1) for p, q in zip(pts, pts[1:])], mode="sub"))
     bands = [grp("band", [cyl("o", [x, Y, 0], R+.012, .09, N, axis="x"), cyl("i", [x, Y, 0], R-.04, .3, N, axis="x", mode="sub")]) for x in (-.33, 0, .33)]
-    return "Hay roll 1.5 m: smooth round bale with a spiral on each end and three net bands", [layer("Straw", "straw", [grp("bale", kids)]), layer("Rope", "rope", bands)], {"setting": ["farm", "countryside"]}
+    return "Hay roll 1.5 m: smooth round bale with a spiral on each end and three net bands", [layer("Straw", "straw", [grp("bale", kids)]), layer("Rope", "rope", bands)], {"setting": ["farm"]}
 
 
 @piece("corn_stalk")
@@ -688,8 +688,8 @@ def corn_stalk():
         kids = []
         for i, (a, b) in enumerate(zip(p, p[1:])):
             ang = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0])); d = math.dist(a, b)
-            if i < 3: kids.append(box("blade", P((a[0]+b[0])/2, (a[1]+b[1])/2, 0), P(d+.035, .024, w*(.55, 1.0, .9)[i]), c, rotate=[0, 0, round(ang, 2)], round=.5))
-            else: kids.append(grp("tip", [S("prism", "tip", [0, d/2, 0], P(w*.9, d+.02, .024), c, rotate=[0, 90, 0])], at=P(a[0], a[1], 0), rotate=[0, 0, round(ang-90, 2)]))
+            if i < 3: kids.append(box("blade", P((a[0]+b[0])/2, (a[1]+b[1])/2, 0), P(d+.035, .024, w*(.9, 1.45, 1.25)[i]), c, rotate=[0, 0, round(ang, 2)], round=.5))
+            else: kids.append(grp("tip", [S("prism", "tip", [0, d/2-.012, 0], P(w*1.2, d+.02, .03), c, rotate=[0, 90, 0])], at=P(a[0], a[1], 0), rotate=[0, 0, round(ang-90, 2)]))
         kids.append(rod("midrib", (0, p[0][1], 0), (p[1][0], p[1][1]+.008, 0), .016, c, round_=1))
         leaves.append(grp("leaf", kids, rotate=[0, az, 0]))
     for y, az, l, u, w, c in ((.28, 10, .78, .8, .13, G2), (.42, 190, .82, .9, .14, G), (.66, 100, .85, 1.0, .14, GL), (.82, 285, .8, 1.0, .13, G), (1.05, 35, .82, 1.1, .14, G2),
