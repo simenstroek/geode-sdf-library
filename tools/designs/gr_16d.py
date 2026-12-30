@@ -35,6 +35,8 @@ class Bird:
     def wing(s, n, a, b, w, c, th=.20, x=None, out=.07, long=1.10, lift=.2):
         "flat wing step from pixel a to pixel b, w pixels wide, lying on the flank"
         xa = x[0] if x else s.surf(*a); xb = x[1] if x else s.surf(*b)
+        lift_ = max(0, s.surf((a[0]+b[0])/2, (a[1]+b[1])/2)-(xa+xb)/2)      # the flank bulges between the ends
+        xa += lift_; xb += lift_*.7
         for sg, m in ((1, "r"), (-1, "l")):
             pa = s.p(*a, x=sg*(xa+out)); pb = s.p(*b, x=sg*(xb+out*.6))
             s.coat.append(F(f"{m}_{n}", pa, pb, w/100, th*1.12, c, nrm=(sg, lift, 0), long=long))
@@ -48,8 +50,13 @@ class Bird:
     def mk(s, n, c, pts, w, rise=.014, both=True):
         "stripe or spot lying on whatever is outermost: points in pixels, half width in pixels (one or per point)"
         H = Hide(s.core+s.coat+s.over)
+        w = [max(q, 6) for q in (w if isinstance(w, list) else [w]*len(pts))]
+        if len(pts) == 3:       # two more points, so that it follows the skin
+            mid = lambda a, b: tuple((p+q)/2 for p, q in zip(a, b))
+            pts = [pts[0], mid(pts[0], pts[1]), pts[1], mid(pts[1], pts[2]), pts[2]]
+            w = [w[0], (w[0]+w[1])/2, w[1], (w[1]+w[2])/2, w[2]]
         for sg in ((1, -1) if both else (1,)):
-            s.marks.append(mark(f"mk_{n}{sg}", H, side(sg), [((500-px)/100, (s.gy-py)/100) for px, py in pts], [max(q, 4)/100 for q in w] if isinstance(w, list) else max(w, 4)/100, c, rise))
+            s.marks.append(mark(f"mk_{n}{sg}", H, side(sg), [((500-px)/100, (s.gy-py)/100) for px, py in pts], [q/100 for q in w], c, rise))
     def dots(s, n, c, pts, r, ry=None, sink=.5):
         "small oval spots lying on the skin, pts in pixels"
         H = Hide(s.core+s.coat+s.over)
@@ -101,7 +108,7 @@ class Bird:
 # ------------------------------------------------------------------ swallow: barn swallow, 18 cm with the forked tail
 @G.piece("swallow")
 def swallow():
-    blue, blue2, dk, cr, rust, leg = "#2c447c", "#26345c", "#2a2632", "#efd8b2", "#b4561f", "#5c4c4e"
+    blue, blue2, dk, cr, rust, leg = "#3c5ca4", "#334a80", "#3a3444", "#efd8b2", "#b4561f", "#5c4c4e"
     b = Bird(820)
     b.base(blue, (322, 272, 220, 188), (400, 535, 470, 262, 36), (322, 495, 255), (322, 390, 195), (555, 645, 300, 140, 30))
     b.patch("belly", cr, [(345, 615, 470, 255, 34), (590, 668, 250, 110, 28)], .014)
@@ -234,7 +241,7 @@ def magpie():
     b.wing("sec", (440, 465), (665, 570), 84, "#141c34", th=.19)
     b.wing("pri", (520, 520), (690, 590), 50, teal, th=.16, x=(.95, .3))
     b.tail("tail", (570, 575), (955, 733), 80, teal, th=.19, long=1.08)
-    b.tail("tail_s", (560, 605), (880, 728), 62, "#141c2c", th=.17, xa=10, xb=14)
+    b.tail("tail_s", (560, 605), (880, 728), 62, "#141c2c", th=.17, xa=6, xb=8)
     b.wing("shoulder", (345, 362), (515, 440), 70, wh, th=.20, out=.17)
     b.mk("tip", wh, [(468, 500), (495, 510)], [6, 9], .03)
     b.mk("step", "#2c6a9c", [(420, 440), (520, 480), (640, 560)], [1, 7, 1], .02)
@@ -253,7 +260,7 @@ def jay():
     b.base(pale, (318, 285, 252, 218), (392, 536, 505, 316, 34), (318, 505, 295), (318, 395, 235), (570, 640, 250, 150, 30))
     b.patch("face", wh, [(270, 300, 190, 190, 0), (270, 420, 210, 150, 0)], .014, head=True)
     b.patch("back", grey, [(510, 420, 400, 190, -40)], .022)
-    b.patch("cap", dk, [(385, 228, 150, 92, -18), (428, 275, 62, 120, 0)], .030, head=True, body=False)
+    b.patch("cap", dk, [(398, 230, 140, 80, -28), (428, 274, 48, 104, 25)], .030, head=True, body=False)
     b.patch("eyeline", dk, [(328, 230, 120, 40, 12)], .036, head=True, body=False)
     b.patch("crownw", wh, [(266, 205, 130, 80, 10)], .042, head=True, body=False)
     b.wing("cov", (420, 390), (610, 535), 170, grey, th=.24)
@@ -303,8 +310,7 @@ def cuckoo():
     b = Bird(808)
     b.base(g, (312, 265, 232, 184), (400, 522, 540, 300, 38), (322, 478, 280), (318, 352, 200), (585, 648, 270, 140, 25))
     b.patch("belly", wh, [(378, 608, 430, 245, 30), (590, 685, 240, 90, 18)], .016)
-    for i, (x0, x1, y) in enumerate(((240, 400, 512), (240, 440, 552), (262, 500, 592), (300, 545, 630), (345, 575, 668))):
-        b.mk(f"bar{i}", "#45454e", [(x0, y-10), ((x0+x1)/2, y+10), (x1, y)], [3, 8, 3], .012)
+    b.patch("bars", "#4a4a54", [(330, 515, 250, 15, -6), (345, 553, 290, 15, -8), (370, 592, 310, 15, -10), (400, 630, 300, 15, -12), (430, 667, 260, 15, -14)], .028)
     b.wing("cov", (432, 392), (640, 558), 178, g2, th=.25)
     b.wing("sec", (500, 510), (750, 632), 94, g3, th=.20)
     b.wing("pri", (600, 580), (850, 695), 56, "#44404c", th=.17, x=(1.0, .26))
@@ -323,7 +329,7 @@ def cuckoo():
 # ------------------------------------------------------------------ starling: 21 cm, pointed yellow beak, short tail
 @G.piece("starling")
 def starling():
-    dk, green, purple, br, edge, leg, yl = "#1c2c32", "#1d5c48", "#56386e", "#4a3a32", "#c2a678", "#a4605a", "#f2c22c"
+    dk, green, purple, br, edge, leg, yl = "#2a3e46", "#2a7c60", "#70488e", "#5e4a3e", "#c2a678", "#a4605a", "#f2c22c"
     b = Bird(830)
     b.base(dk, (334, 236, 232, 188), (452, 505, 540, 292, 42), (362, 455, 265), (345, 345, 205), (605, 630, 250, 128, 32))
     b.patch("back", green, [(500, 370, 360, 170, -42), (330, 175, 250, 75, 0)], .014, head=True)
@@ -356,7 +362,7 @@ def wren():
     b.patch("throat", cr, [(268, 385, 160, 140, -20)], .026, head=True)
     b.wing("cov", (440, 418), (630, 505), 150, br2, th=.25)
     b.wing("sec", (505, 488), (740, 540), 78, br3, th=.20, x=(1.3, .7))
-    b.tail("tail", (610, 420), (782, 196), 92, br2, th=.22)
+    b.tail("tail", (610, 420), (782, 196), 100, br2, th=.45)
     for i, (px, py) in enumerate(((660, 355), (695, 308), (730, 262), (760, 222))):
         b.mk(f"tbar{i}", dk, [(px-28, py-16), (px, py), (px+22, py+14)], [2, 7, 2], .02)
     b.mk("brow", cr, [(252, 250), (300, 232), (370, 226), (430, 245)], [4, 11, 11, 3], .022)
@@ -438,7 +444,7 @@ def lark():
     b.wing("sec", (452, 492), (712, 595), 92, br2, th=.19)
     b.wing("pri", (560, 550), (750, 608), 50, br3, th=.16, x=(1.0, .28))
     b.tail("tail", (640, 620), (892, 708), 90, "#9c7e52", th=.18)
-    b.tail("tail_s", (630, 640), (840, 710), 56, cr, th=.16, xa=16, xb=24)
+    b.tail("tail_s", (630, 640), (840, 710), 56, cr, th=.16, xa=10, xb=13)
     for i, q in enumerate((((385, 420), (440, 440), (480, 470)), ((420, 470), (500, 490), (560, 520)), ((470, 505), (560, 540), (640, 570)), ((440, 390), (510, 415), (560, 455)))):
         b.mk(f"st{i}", dk, list(q), [2, 9, 2], .022)
     b.mk("edge", "#dcc498", [(430, 505), (530, 520), (610, 500)], [2, 6, 2], .024)
@@ -454,15 +460,14 @@ def lark():
 # ------------------------------------------------------------------ falcon: peregrine, 42 cm, upright
 @G.piece("falcon")
 def falcon():
-    slate, slate2, slate3, cr, dk, yl, wh = "#4c5260", "#3e434f", "#32353f", "#eadfc8", "#2a2830", "#f2bc1c", "#f0ebe0"
+    slate, slate2, slate3, cr, dk, yl, wh = "#687080", "#565d6c", "#464a57", "#eadfc8", "#2a2830", "#f2bc1c", "#f0ebe0"
     b = Bird(848)
     b.base(slate, (320, 205, 218, 205), (405, 485, 580, 345, 60), (335, 420, 315), (332, 300, 250), (540, 640, 330, 190, 48))
-    b.patch("breast", cr, [(322, 470, 235, 520, 24), (300, 355, 240, 200, 0)], .016)
+    b.patch("breast", cr, [(322, 450, 520, 270, 60), (300, 350, 240, 210, 0)], .016)
     b.patch("face", wh, [(262, 275, 185, 135, -20), (370, 222, 80, 100, 0)], .026, head=True)
     b.patch("moust", dk, [(322, 225, 66, 130, -12)], .034, head=True, body=False)
     b.patch("hood", dk, [(300, 135, 260, 100, -5)], .040, head=True, body=False)
-    for i, y in enumerate((495, 535, 575, 615)):
-        b.mk(f"bar{i}", "#4a4038", [(235, y-22), (320, y+6), (430, y-14)], [3, 7, 3], .012)
+    b.patch("bars", "#4a4038", [(340, 500, 260, 15, -8), (350, 540, 290, 15, -10), (370, 580, 290, 15, -12), (390, 620, 270, 15, -14), (415, 660, 250, 15, -16)], .026)
     b.dots("streak", "#5a4a3c", [(262, 370), (300, 390), (335, 372), (275, 420), (315, 440), (355, 415), (250, 455)], 7, ry=15, sink=.5)
     b.wing("cov", (435, 305), (620, 540), 215, slate, th=.34, out=.06)
     b.wing("sec", (500, 470), (710, 665), 125, slate2, th=.28)
@@ -478,10 +483,6 @@ def falcon():
     b.beak("lower", [(250, 214, 17), (218, 216, 9)], yl)
     b.eye((305, 173), 22, ring=yl, ringw=1.4)
     b.legs(yl, (430, 680), [(318, 815), (452, 846)], r=21, toe=85, x=82, thighc=cr, tr=68)
-    for sg in (1, -1):
-        for i, y in enumerate((655, 690, 722)):
-            pass
-    b.mk("leg1", "#4a4038", [(345, 640), (385, 660), (420, 645)], [3, 6, 3], .012)
     return b.done(.42, "Peregrine falcon standing upright: slate blue back and hood, black moustache, cream barred breast, hooked beak with yellow cere and strong yellow feet.", ["peregrine falcon", "bird of prey", "hawk"], "falcon")
 
 
