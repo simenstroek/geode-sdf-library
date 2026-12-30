@@ -309,7 +309,7 @@ def towel_rack():
     post = [cyl("flange", [.27, .045, .007], .045, .014, S_, axis="z", round=.3, mirror="x"), cyl("step", [.27, .045, .018], .031, .014, SD, axis="z", round=.3, mirror="x"),
             lathe("neck", [.27, .045, .012], [[.024, 0], [.015, .022], [.014, .050], [.018, .066]], S_, rotate=[90, 0, 0], mirror="x"),
             ball("hub", [.27, .045, .082], .044, S_, mirror="x")]
-    bar = [cyl("bar", [0, .045, .082], .012, .60, S_, axis="x"), lathe("finial", [.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, -90]),
+    bar = [cyl("bar", [0, .045, .082], .015, .60, S_, axis="x"), lathe("finial", [.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, -90]),
            lathe("finial2", [-.296, .045, .082], [[.016, 0], [.020, .008], [.012, .016], [.017, .028], [.004, .038]], SD, rotate=[0, 0, 90]), cyl("collar", [.235, .045, .082], .016, .012, SD, axis="x", round=.3, mirror="x")]
     return "Towel rail: chrome bar with turned ends between two round wall mounts, empty", [layer("Stainless_steel", "stainless_steel", [*post, *bar], rough=.2, metal=.85)], {"is": "towel_rack", "mount": "wall", "setting": ["bath", "home"]}
 
@@ -320,9 +320,8 @@ def stack():
     C, C2, CD = "#e4d9c6", "#ece3d2", "#c8bba3"
     def towel(n, w, d, h, x, y, z, ry, c):
         # two soft layers, rolled round at the left end; a woven band near the right one
-        body = [bx("lo", -w/2+h*.3, w/2, 0, h*.53, -d/2, d/2, c, round=.8), bx("hi", -w/2+h*.3, w/2-.006, h*.47, h, -d/2, d/2-.005, c, round=.8, blend=.004),
+        body = [bx("lo", -w/2+h*.3, w/2, 0, h*.54, -d/2, d/2, c, round=.55), bx("hi", -w/2+h*.3, w/2-.006, h*.46, h, -d/2, d/2-.008, c, round=.55, blend=.012),
                 cyl("nose", [-w/2+h*.5, h*.5, 0], h*.5, d, c, axis="z", round=.3, blend=.006),
-                grp("eye", [cyl("e", [-w/2+h*.55, h*.5, d/2], h*.13, .02, CD, axis="z")], mode="sub", blend=.008),
                 grp("lines", [bx("a", w*.22, w*.232, -.1, .3, -d, d, CD), bx("z", w*.33, w*.342, -.1, .3, -d, d, CD)], mode="seam", blend=.006)]
         return grp(n, body, at=[x, y, z], rotate=[0, ry, 0])
     t = [towel("big1", .42, .30, .085, 0, 0, 0, 0, C), towel("big2", .41, .29, .085, -.005, .083, 0, 2, C2), towel("hand", .27, .22, .068, -.035, .165, .01, -3, C)]
