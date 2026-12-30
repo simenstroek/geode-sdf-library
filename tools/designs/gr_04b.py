@@ -20,7 +20,7 @@ def loft(n, y0, s0, y1, s1, c, **k):
         if np.linalg.norm(v) < 1e-12: continue
         v = v/np.linalg.norm(v)
         if np.dot(v, p-m) < 0: v = -v
-        u = np.cross(v, (0, 1, 0) if abs(v[1]) < .9 else (1, 0, 0)); u /= np.linalg.norm(u)
+        u = np.cross(v, (0, 0, 1) if abs(v[2]) < .9 else (0, 1, 0)); u /= np.linalg.norm(u)   # u stays flat: euler() breaks when u is along z
         ctr = m - v*np.dot(m-p, v) - v*B/2
         kids.append(box(f"f{i}", P(*ctr), P(B, B, B), c, rotate=euler(np.column_stack([u, np.cross(v, u), v])), mode="intersect"))
     return grp(n, kids, **k)
@@ -85,7 +85,7 @@ def heart_z(x, y):
 @piece("love_potion")
 def love_potion():
     # heart-shaped bottle 17 cm high, 12 cm wide
-    G, Au, Pk, Rope = "#d9559a", "#d5ac5e", "#f27fae", "#b08a55"
+    G, Au, Pk, Rope = "#d9559a", "#d5ac5e", "#ff9fc6", "#b08a55"
     body = grp("bottle", [heart_shape("outer", 0, G), cyl("neck", [0, .122, 0], .0165, .056, G, blend=.008, round=.1),
                           cyl("foot", [0, .005, 0], .022, .010, G, blend=.008, round=.3), torus("lip", [0, .147, 0], .0175, .0048, G),
                           heart_shape("hollow", -.0034, G, mode="sub"), cyl("bore", [0, .125, 0], .0125, .07, G, mode="sub"),
@@ -336,6 +336,7 @@ def cutlass():
     St, Br, G, G2 = "#cfd4d9", "#b9924a", "#6b3b26", "#3f2216"
     # y, edge x, back x, thickness
     st = [(.165, .022, -.018, .013), (.30, .023, -.022, .012), (.43, .017, -.033, .012), (.55, .004, -.052, .011), (.63, -.012, -.074, .010), (.69, -.033, -.096, .009), (.74, -.056, -.096, .0085), (.78, -.080, -.108, .007), (.825, -.122, -.126, .003)]
+    st = [(y, (e+b)/2+(e-b)*f/2, (e+b)/2-(e-b)*f/2, t) for (y, e, b, t), f in zip(st, (1.15, 1.2, 1.3, 1.4, 1.5, 1.55, 1.6, 1.45, 1))]   # broad, as pictured
     sec = lambda e, b, t: [(e, 0), (e-(e-b)*.45, t/2), (b, t*.42), (b, -t*.42), (e-(e-b)*.45, -t/2)]
     blade = [stack("blade", [(y, sec(e, b, t)) for y, e, b, t in st], St)]
     fuller = [tube("fuller", [(-.008, .20, .0085), (-.014, .34, .0082), (-.027, .46, .0082), (-.048, .57, .008)], .004, St, mode="sub")]

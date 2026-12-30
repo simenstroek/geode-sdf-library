@@ -1,6 +1,7 @@
 #!/bin/bash
 # grow_land.sh "message" id ... : promote judged things of _brief/GROW.md, commit, merge origin/main, push
 set -e; cd "$(dirname "$0")/../.."; msg="$1"; shift
+until mkdir _scratch/landing 2>/dev/null; do sleep 3; done; trap "rmdir _scratch/landing" EXIT   # one landing at a time
 python tools/grow.py land "$@"
 python tools/tags.py test | tail -1
 git add tools _brief vocab.json everyday/types.json food/types.json vehicles/types.json

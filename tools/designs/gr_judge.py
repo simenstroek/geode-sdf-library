@@ -71,7 +71,9 @@ def teeth():
 HEART = "#cf2430"
 def heart_shapes():
     """Two leaning eggs that cross at the tip: 46 cm wide, 42 high, 21 deep, thickest in the middle."""
-    return [ball("lobe", [.0640, .2470, 0], [.2450, .3900, .2100], HEART, rotate=[0, 0, -38], mirror="x"), spl("tip", [[0, .200, 0, .075], [0, .095, 0, .050], [0, .022, 0, .021]], HEART, blend=.045)]
+    # the outline of two circles and the wedge that touches both, swollen by an ellipsoid
+    plan = [cyl("lobe_r", [.100, .290, 0], .115, .3, HEART, axis="z"), cyl("lobe_l", [-.100, .290, 0], .115, .3, HEART, axis="z", blend=.006), poly("wedge", [(0, .010), (.1845, .212), (.100, .300), (-.100, .300), (-.1845, .212)], -.15, .15, HEART)]
+    return [grp("heart", [*plan, ball("swell", [0, .225, 0], [.640, .660, .225], HEART, mode="intersect", blend=.050)])]
 
 
 @piece("heart_red_solid")
@@ -82,7 +84,7 @@ def heart():
 @piece("broken_heart")
 def broken():
     # a jagged gap from the notch down, closing above the tip where the halves still touch
-    z = [(.006, .46), (-.030, .345), (.028, .275), (-.024, .205), (.020, .145), (-.006, .085)]
+    z = [(.006, .46), (-.030, .345), (.028, .275), (-.024, .205), (.020, .145), (-.004, .095)]
     gap = [grp(f"gap{i}", [box("cut", [0, 0, 0], [.017-.0018*i, math.dist(a, b)+.012, .5], "#8e1620")], at=[(a[0]+b[0])/2, (a[1]+b[1])/2, 0], rotate=[0, 0, round(-math.degrees(math.atan2(b[0]-a[0], b[1]-a[1])), 2)]) for i, (a, b) in enumerate(zip(z, z[1:]))]
     return "Broken heart: a puffy heart split by a jagged gap", [layer("Plastic", "plastic", [*heart_shapes(), grp("crack", gap, mode="sub")], rough=.25, hollow=True)], {}
 
