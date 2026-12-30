@@ -27,7 +27,7 @@ def done(about, core, coat, at, size, k=1.0, meat="meat", eyes=(), horn=(), skin
     ls = [(meat.capitalize(), meat, flesh, .6), (name, mat, list(coat), .85), ("Skin", "skin", list(skin), .5), ("Horn", "horn", list(horn), .42), ("Eyes", "obsidian", list(eyes), .12), *extra]
     ls = [(n, m, sh if m == "obsidian" else lift(sh, g), ro) for n, m, sh, ro in ls if sh]
     lo, hi = zip(*[bounds(l[2]) for l in ls]); lo, hi = np.min(lo, 0), np.max(hi, 0)
-    off = A([-(lo[0]+hi[0])/2, 0, -(lo[2]+hi[2])/2])
+    off = A([-(lo[0]+hi[0])/2, -lo[1], -(lo[2]+hi[2])/2])
     out = []
     for n, m, sh, ro in ls:
         d = {"name": n, "roughness": ro, "metallic": 0, "shapes": [grp(n, [grp(n+"_m", sh, at=R(off))], size=round(k, 5))], "_tag": {"material": m}}
@@ -73,20 +73,20 @@ def draft_horse():
                 spl(f"h_cannon{n}", [(sx*.28, .74, hz-.11, .090), (sx*.28, .64, hz-.11, .095), (sx*.28, .44, hz-.05, .078), (sx*.28, .22, hz+.03, .084)], K, .01)]
         for m, x, z in (("f", sx*.27, fz+.02), ("h", sx*.28, hz+.03)):
             hoofs.append(lathe(f"hoof_{m}{n}", [x, 0, z+.03], [[.135, 0], [.128, .04], [.112, .11]], H))
-            bell = [lathe("bell", [0, 0, 0], [[.160, .065], [.158, .10], [.130, .19], [.100, .31], [.082, .43]], W)]
-            for i, a in enumerate((35, -35, 130, -130)):
+            bell = [lathe("bell", [0, 0, 0], [[.170, .082], [.160, .11], [.112, .20], [.088, .31], [.078, .44]], W)]
+            for i, a in enumerate((40, -40, 135, -135)):
                 s_, c_ = sn(a), cs(a)
-                bell.append(spl(f"lock{i}", [(s_*.045, .38, c_*.045, .055), (s_*.095, .22, c_*.095, .066), (s_*.155, .065, c_*.155, .022)], W, .035))
+                bell.append(spl(f"lock{i}", [(s_*.040, .36, c_*.040, .052), (s_*.100, .17, c_*.100, .070), (s_*.190, .075, c_*.190, .018)], W, .035))
             feet.append(grp(f"feather_{m}{n}", bell, at=R((x, 0, z))))
     mane = [spl("mane_ridge", [(0, 2.34, 1.22, .060), (0, 2.22, .93, .085), (0, 1.98, .64, .085), (0, 1.77, .44, .040)], K, .04)]
-    for i, (y, z) in enumerate(((2.25, 1.10), (2.14, .95), (2.02, .80), (1.90, .66), (1.77, .52))):
-        mane.append(spl(f"mane{i}", [(.02, y+.05, z, .070), (.15, y-.07, z-.06, .085), (.22-i*.004, y-.28, z-.11, .060), (.25, y-.44, z-.16, .015)], K, .035))
+    for i, (y, z) in enumerate(((2.23, 1.06), (2.01, .78), (1.78, .52))):
+        mane.append(spl(f"mane{i}", [(.02, y+.03, z, .105), (.16, y-.14, z-.10, .130), (.23, y-.42, z-.18, .018)], K, .075))
     mane.append(spl("forelock", [(0, 2.36, 1.22, .060), (.03, 2.33, 1.40, .055), (.08, 2.14, 1.47, .014)], K, .02))
-    tail = [spl("tail", [(0, 1.62, -.96, .085), (0, 1.48, -1.17, .12), (0, 1.02, -1.25, .15), (0, .62, -1.22, .035)], K, .02)]
+    tail = [spl("tail", [(0, 1.62, -.96, .085), (0, 1.20, -1.25, .15), (0, .62, -1.22, .035)], K, .02)]
     h = horse_head(C, "#dc9e90", W)
     hd = h.place((0, 2.19, 1.21), (50, 0, 0), .78)
     return done("Draught horse, Clydesdale: tall heavy bay with arched neck, deep chest and round hindquarters, long Roman-nosed head with a white blaze, black mane, tail and lower legs above white feathered feet.",
-                core, [*core, *legs, *low, *feet, *hd["coat"], *mane, *tail], (0, 2.30, 1.38), .34, eyes=hd["eyes"], horn=[*hoofs, *hd["horn"]], thick=.08, g=.72,
+                core, [*core, *legs, *low, *feet, *hd["coat"], *mane, *tail], (0, 2.30, 1.38), .34, eyes=hd["eyes"], horn=[*hoofs, *hd["horn"]], thick=.08, g=.64,
                 aka=["clydesdale", "shire horse", "plough horse", "heavy horse"])
 
 
@@ -108,9 +108,9 @@ def highland():
             for i, d in enumerate((-.043, .043)):
                 hoofs.append(spl(f"hoof_{m}{n}{i}", [(sx*(.23+d), .14, z, .058), (sx*(.23+d*1.2), .052, z+.035, .062)], H, .008))
     locks = []
-    for i, (z, y1, c) in enumerate(((.34, .36, D), (.0, .33, LT), (-.34, .37, D))):
-        locks.append(spl(f"skirt{i}", [(.20, .74, z+.03, .105), (.29, .56, z, .085), (.28, y1, z-.07, .014)], c, .045, **MX))
-    locks.append(spl("bib", [(.10, .80, .66, .11), (.12, .56, .72, .08), (.10, .34, .68, .014)], D, .05, **MX))
+    for i, (z, y1, c) in enumerate(((.36, .34, D), (.02, .31, C), (-.34, .35, D))):
+        locks.append(spl(f"skirt{i}", [(.20, .78, z+.04, .150), (.30, .57, z-.01, .125), (.30, y1+.07, z-.09, .070), (.27, y1-.02, z-.17, .012)], c, .09, **MX))
+    locks.append(spl("bib", [(.09, .82, .64, .14), (.12, .58, .73, .11), (.11, .42, .72, .055), (.09, .33, .66, .012)], D, .08, **MX))
     head = [ball("skull", [0, 1.12, .98], [.42, .34, .32], C, blend=.07),
             spl("face", [(0, 1.14, 1.02, .165), (0, .98, 1.11, .130), (0, .88, 1.15, .120)], C, .06),
             ball("jaw", [.085, .94, 1.01], [.19, .28, .22], C, blend=.06, **MX),
@@ -136,18 +136,18 @@ def silkie():
     # measured on the picture (645 px = 36 cm; 1 unit = 100 px): legs to belly 1.0, body cushion 2.8 deep and 3.6 long, head 1.25 across
     # under a crest 1.6 wide, neck rising 65 deg, tail cushion up to 4.6
     W, SH, DK, BL, LOBE = "#fbf8f1", "#f0ece2", "#50566a", "#3a3c48", "#5f93b4"
-    core = [B("body", (0, 2.45, -.05), (2.75, 2.75, 3.35), W), B("chest", (0, 2.95, .80), (2.15, 2.40, 1.95), W, .55),
-            T("neck", [(0, 3.20, .95, .92), (0, 4.30, 1.30, .66), (0, 5.05, 1.45, .55)], W, .5),
-            T("tail", [(0, 2.85, -.90, 1.20), (0, 3.70, -1.55, .80), (0, 4.35, -1.95, .34)], W, .55)]
-    plumes = [T("plume_side", [(.35, 3.25, -1.25, .55), (.62, 3.80, -1.90, .30), (.70, 3.95, -2.28, .07)], SH, .2, **MX),
-              T("plume_top", [(0, 3.75, -1.45, .45), (0, 4.55, -1.80, .25), (0, 4.90, -2.25, .06)], W, .2)]
-    hc = A([0, 5.12, 1.50])
+    core = [B("body", (0, 2.45, -.05), (3.0, 2.8, 3.4), W), B("chest", (0, 2.95, .80), (2.15, 2.40, 1.95), W, .55),
+            T("neck", [(0, 3.20, .95, 1.02), (0, 3.90, 1.25, .84), (0, 4.45, 1.45, .62)], W, .55),
+            T("tail", [(0, 2.80, -.85, 1.25), (0, 3.50, -1.50, .98), (0, 3.95, -1.85, .66)], W, .6)]
+    plumes = [B("plume_side", (.45, 3.60, -2.05), (.80, .90, .90), W, .22, **MX), B("plume_top", (0, 4.35, -1.82), (.95, .90, .90), W, .25),
+              B("plume_end", (0, 3.75, -2.35), (.80, .85, .80), SH, .22)]
+    hc = A([0, 4.55, 1.55])
     head = [B("head", hc, (1.20, 1.16, 1.22), W, .2)]
-    crest = [B("crest", (0, 5.92, 1.35), (1.55, 1.12, 1.50), W, .08)]
-    for i, (x, y, z, d) in enumerate(((0, 6.34, 1.40, .66), (.45, 6.20, 1.55, .58), (.62, 5.90, 1.25, .56), (.36, 6.14, .90, .58), (0, 5.90, .72, .56), (.34, 5.78, 1.92, .50), (0, 6.02, 2.0, .50))):
+    crest = [B("crest", (0, 5.35, 1.40), (1.74, 1.28, 1.68), W, .08)]
+    for i, (x, y, z, d) in enumerate(((0, 5.77, 1.45, .66), (.45, 5.63, 1.60, .58), (.62, 5.33, 1.30, .56), (.36, 5.57, .95, .58), (0, 5.33, .77, .56), (.34, 5.21, 1.97, .50), (0, 5.45, 2.05, .50))):
         crest.append(B(f"tuft{i}", (x, y, z), d, W, .09, **(MX if x else {})))
-    face = patches("darkface", head, [B("f", (0, 5.08, 2.12), (1.30, .74, .80), DK)], DK, .02, blend=0)
-    lobes = [B("lobe", (.555, 4.90, 1.72), (.20, .34, .30), LOBE, .03, **MX)]
+    face = patches("darkface", head, [B("f", (0, 4.51, 2.17), (1.30, .74, .80), DK)], DK, .02, blend=0)
+    lobes = [B("lobe", (.555, 4.33, 1.77), (.20, .34, .30), LOBE, .03, **MX)]
     wings = [grp("wing", [B("plate", (1.22, 2.85, .0), (.55, 1.45, 2.05), SH, rotate=[-12, 0, 0]),
                           T("tip", [(1.22, 2.80, -.55, .34), (1.10, 2.75, -1.20, .24), (.90, 2.90, -1.72, .06)], SH, .15)], blend=.07, **MX),
              T("wing_line", [(1.50, 2.75, .50, .055), (1.54, 2.45, -.20, .055), (1.34, 2.50, -.95, .03)], "#d8d3c8", .03, mode="sub", **MX)]
@@ -157,9 +157,9 @@ def silkie():
     toes = [T("ankle", [(.76, .75, .36, .15), (.77, .16, .42, .14)], DK, .02, **MX)]
     for j, (x, z) in enumerate(((.42, 1.14), (.79, 1.30), (1.17, 1.10), (.55, -.28), (.90, -.22))):
         toes.append(T(f"toe{j}", [(.77, .17, .42, .130), ((x+.77)/2, .17, (z+.42)/2, .105), (x, .075, z, .072)], DK, .03, **MX))
-    beak = [T("beak", [(0, 5.10, 2.02, .200), (0, 5.02, 2.36, .105), (0, 4.88, 2.52, .030)], BL, .02)]
+    beak = [T("beak", [(0, 4.53, 2.07, .220), (0, 4.44, 2.46, .140), (0, 4.30, 2.62, .075)], BL, .02)]
     eyes = e.eye(head, hc, 44, 6, .125, "#120a08", sink=.3, rim="#2c2c34")
-    comb = [B("comb", (0, 5.40, 2.02), (.36, .22, .28), "#5a4458", .05)]
+    comb = [B("comb", (0, 4.83, 2.07), (.36, .22, .28), "#5a4458", .05)]
     return done("White silkie chicken: a round soft cushion of white plumage running up into the tail, a pompom crest, dark face with a small beak and blue ear lobes, short wings, fluffy trousers and dark five-toed feet.",
                 core+head, [*core, *plumes, *head, *crest, *wings, *trousers, face], hc+[0, .5, 0], 1.3, k=.056, meat="poultry", mat="feather", name="Feather", eyes=eyes,
                 horn=[*beak, *toes], extra=[("Skin_comb", "skin", [*comb, *lobes], .5)], thick=.25, aka=["silkie", "fluffy chicken"], g=.8)
@@ -180,28 +180,29 @@ def piglet():
     disc = [grp("disc", [B("end", (0, 3.25, 3.55), (1.08, .92, .80), P), box("flat", [0, 3.25, 4.30], [2, 2, 1.0], P, mode="sub", blend=.06)], blend=.08),
             B("nostril", (.22, 3.27, 3.83), (.22, .30, .28), "#4a241e", .03, mode="sub", **MX)]
     mouth = [T("mouthline", [(0, 2.92, 3.42, .045), (.36, 2.98, 3.14, .045), (.66, 3.17, 2.72, .03)], "#4a2a20", .02, mode="sub", **MX)]
-    ears = e.pointed_ear((.68, 4.68, 1.80), [-6, 22, -24], 1.45, 1.20, C, "#d99c8c", blend=.12)
+    ears = grp("head_ear", [T("shell", [(0, -.2, 0, .55), (0, .35, 0, .52), (0, .80, 0, .30), (0, 1.02, 0, .12)], C),
+                          T("cup", [(0, .10, .50, .28), (0, .42, .42, .28), (0, .76, .24, .09)], "#d99c8c", .04, mode="sub")], at=[.74, 4.62, 1.80], rotate=[-4, 20, -30], blend=.14, mirror="x")
     legs, hoofs = [], []
     for sx, n in ((1, "l"), (-1, "r")):
         dz = .22*sx
-        legs += [T(f"leg_f{n}", [(sx*.62, 2.85, .70, .52), (sx*.68, 1.45, .82+dz*.6, .27), (sx*.68, .35, .88+dz, .22)], C, .25),
-                 T(f"leg_h{n}", [(sx*.62, 3.0, -1.35, .68), (sx*.72, 1.50, -1.70-dz*.6, .29), (sx*.70, .35, -1.50-dz, .22)], C, .3)]
+        legs += [T(f"leg_f{n}", [(sx*.62, 2.85, .70, .52), (sx*.68, 1.60, .82+dz*.6, .30), (sx*.68, .75, .88+dz, .24)], C, .25),
+                 T(f"leg_h{n}", [(sx*.62, 3.0, -1.35, .68), (sx*.72, 1.65, -1.70-dz*.6, .32), (sx*.70, .75, -1.50-dz, .24)], C, .3)]
         for m, z in (("f", .90+dz), ("h", -1.48-dz)):
-            hoofs += [T(f"hoof_{m}{n}{i}", [(sx*(.69+d), .38, z, .17), (sx*(.69+d*1.4), .13, z+.14, .17)], HF, .02) for i, d in enumerate((-.11, .11))]
+            hoofs += [T(f"hoof_{m}{n}{i}", [(sx*(.69+d), .76, z, .19), (sx*(.69+d*1.4), .53, z+.14, .18)], HF, .02) for i, d in enumerate((-.11, .11))]
     tail = [T("tail", [(0, 3.75, -2.35, .18), (0, 3.30, -2.85, .10), (0, 2.65, -2.90, .09)], C, .08), T("tuft", [(0, 2.80, -2.90, .11), (0, 2.45, -2.90, .17), (0, 2.10, -2.88, .03)], D, .04)]
     under = [*body, *legs]
     F = Hide(body)
     def over(x, z): return A([x, 8., z]), A([0, -1., 0])
-    stripes = [mark("stripe_back", F, over, [(0, 1.0), (0, .25), (0, -.55), (0, -1.35), (0, -2.0)], [0, .15, .17, .15, 0], CR, .025)]
+    stripes = [mark("stripe_back", F, over, [(0, 1.0), (0, .25), (0, -.55), (0, -1.35), (0, -2.1)], [.04, .13, .14, .13, .04], CR, .025)]
     for sg, n in ((1, "l"), (-1, "r")):
-        stripes.append(mark(f"stripe_hi{n}", F, side(sg), [(1.05, 4.00), (.35, 4.10), (-.45, 4.02), (-1.20, 4.08), (-2.0, 3.80)], [0, .14, .17, .14, 0], CR, .025))
-        stripes.append(mark(f"stripe_mid{n}", F, side(sg), [(1.00, 3.30), (.30, 3.34), (-.50, 3.22), (-1.25, 3.34), (-2.05, 3.15)], [0, .15, .18, .15, 0], CR, .025))
+        for k, y in (("hi", 4.02), ("mid", 3.30)):
+            zs = (1.05, .60, .15, -.30, -.75, -1.20, -1.65, -2.05)
+            stripes.append(mark(f"stripe_{k}{n}", F, side(sg), [(z, y+.05*sn(i*80)-(.2 if i == 7 else 0)) for i, z in enumerate(zs)], [.05, .14, .16, .16, .16, .16, .13, .04], CR, .025))
     belly = patches("pale", under, [B("b", (0, 1.95, -.4), (3.4, 1.35, 3.6), "#d8b886"), B("c", (0, 3.0, 1.7), (1.4, 1.6, 1.0), "#d8b886")], "#d8b886", .018, blend=.1, only=("barrel", "neck"))
     face = patches("chin", head, [B("m", (0, 2.95, 2.9), (2.0, .95, 1.7), "#d8b886"), B("ck", (.95, 3.30, 2.35), (.8, .7, 1.1), "#d8b886", mirror="x")], "#d8b886", .018, blend=.1, only=("head_cheek", "head_jaw"))
-    bridge = patches("nosebridge", head, [B("n", (0, 4.0, 3.2), (.9, .9, 1.1), D)], D, .022, blend=0, only=("head_muzzle",))
     eyes = e.eye(head, hc, 42, 6, .22, "#2c180c", pupil="#0a0604", rim="#4a2e1c", sink=.45)
     return done("Striped wild boar piglet standing: big head with a short snout and pink disc, upright ears, round brown body on thin legs with five long cream stripes along back and flanks.",
-                body, [*body, *legs, *head, *disc, *mouth, ears, *tail, belly, face, bridge, *stripes], hc+[0, .6, 0], 2.25, k=.063, meat="pork", eyes=eyes, horn=hoofs, thick=.22, g=.75,
+                body, [*body, *legs, *head, *disc, *mouth, ears, *tail, belly, face, *stripes], hc+[0, .6, 0], 2.25, k=.063, meat="pork", eyes=eyes, horn=hoofs, thick=.22, g=.75,
                 setting=("forest",))
 
 

@@ -1,8 +1,11 @@
 """Sheet 18 rows 1-2: shops and restaurants. Front +z, metres, true size (shops 9 to 14 m wide). Shared shop helpers on top."""
-import pathlib, sys, math
+import pathlib, sys, math, contextlib
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
 from gr_03a import H, turned, quad
+OUT.clear()   # gr_03a's houses are not ours to build
+if __name__ != "__main__":
+    def piece(i): return lambda f: f   # imported for the helpers: register no pieces
 
 GLASS, DARK, BRASS = "#5f7f95", "#3c3a3a", "#c9a451"
 
@@ -124,6 +127,24 @@ def plate(n, x, y, z, r, c, t=.18):
 
 # ---------------- roof models ----------------
 
+@contextlib.contextmanager
+def enlarged(h, f, p):
+    """Whatever is put into h inside this block is made f times as large about the point p (roof models)."""
+    n = {k: len(v[2]) for k, v in h.L.items()}
+    yield
+    def size(q, top):
+        o = dict(q); at = lambda v: P(*[(p[i]+f*(v[i]-p[i]) if top else f*v[i]) for i in range(3)])
+        for k in ("at", "from", "to"):
+            if k in o: o[k] = at(o[k])
+        if "points" in o: o["points"] = [at(v)+[round(v[3]*f, 4)] for v in o["points"]]
+        if "size" in o: o["size"] = P(*[v*f for v in o["size"]])
+        if "profile" in o: o["profile"] = [P(a*f, b*f) for a, b in o["profile"]]
+        for k in ("radius", "blend"):
+            if o.get(k): o[k] = round(o[k]*f, 4)
+        if "children" in o: o["children"] = [size(c, False) for c in o["children"]]
+        return o
+    for k, v in h.L.items(): v[2][n.get(k, 0):] = [size(q, True) for q in v[2][n.get(k, 0):]]
+
 def burger(h, x, y, z, s, tag=""):
     """Hamburger of radius s standing on y."""
     BUN, BUN2, MEAT, CHEESE, LEAF = "#e0a04e", "#d28f3f", "#7a432a", "#f4c33c", "#77ad45"
@@ -170,7 +191,7 @@ def coffee_shop():
     for f in ("fl", "fr"): pane(h, Ws, F[f], 0, .9, .9, 1.75, BD, bars=1)
     sides(h, Ws, F, BD, d, y=.75, w=3.6, aw=(BD, WH), bars=3, head=.72)
     back(h, Ws, F["b"], TRIM, BD)
-    teacup(h, -.1, 3.93, .3, 1.55, WH, "#d8c8a8")
+    teacup(h, -.15, 3.93, .2, 2.05, WH, "#d8c8a8")
     for x in (-1.3, 1.3): h.put("Brick_base", "brick", bx("planter", x-.3, x+.3, 0, .5, 4.3, 4.8, BR, round=.15)); h.put("Leaf", "leaf", ball("bush", [x, .68, 4.55], [.58, .5, .48], "#6d9a48"))
     return h.done("Coffee shop 9.6 m: cream walls on a brick plinth, chamfered corners, brown striped awnings, a great cup and saucer on the flat roof")
 
@@ -196,12 +217,14 @@ def pizzeria():
     h.put("Pork_sign", "pork", *[plate("pep", a, 4.15+b, 4.49, .15, RED, .08) for a, b in ((0, 0), (-.45, .2), (.42, .28), (-.3, -.4), (.35, -.35), (.05, .5))])
     # the slice stands tip down, leaning back
     def tilted(n, kids): return grp(n, kids, at=[0, 4.05, .5], rotate=[-16, 0, 0])
+    big = enlarged(h, 1.25, (0, 4.05, .5)); big.__enter__()
     h.put("Cheese", "cheese", tilted("slice", [quad("wedge", [(0, 0), (1.75, 3.1), (-1.75, 3.1)], -.2, .2, CH),
                                                *[rod("drip", (a, b, .06), (a, b-l, .06), .17, CH, round_=1) for a, b, l in ((-.55, 1.15, .5), (.85, 1.6, .65), (-1.2, 2.3, .45))]]))
     h.put("Bread", "bread", tilted("edge", [spl("crust", [[-1.82, 3.05, 0, .3], [-.9, 3.38, 0, .38], [.9, 3.38, 0, .38], [1.82, 3.05, 0, .3]], CRUST, blend=.05)]))
     h.put("Pork", "pork", tilted("top", [plate("pep", a, b, .23, r, "#c9392c", .1) for a, b, r in ((-.6, 2.55, .36), (.65, 2.35, .4), (-.05, 1.55, .34), (.02, .7, .22), (.5, 2.95, .2))]))
     h.put("Herb", "herb", tilted("basil", [ball("leaf", [a, b, .22], [.4, .24, .12], "#4d8a3c") for a, b in ((.05, 2.55), (.55, 1.65), (-.55, 1.8), (-1.0, 2.9))]))
     h.put("Steel_vent", "steel", rod("prop", (0, 4.0, -.9), (0, 5.8, -.2), .09, "#8a8f94"))
+    big.__exit__(None, None, None)
     return h.done("Pizzeria 10 m: brick base and piers, red and white awnings, green door hood, round pizza sign and a giant slice on the roof")
 
 
@@ -220,7 +243,7 @@ def burger_restaurant():
     for f in ("fl", "fr"): band(h, F[f], .8, 3.5, .3, RED, "Enamel_pilaster", "enamel")
     sides(h, Ws, F, TRIM, d, y=.95, w=4.2, hh=1.75, aw=(YE, OR, 1.0, .55, 9), bars=3)
     back(h, Ws, F["b"], RED, TRIM)
-    burger(h, 0, 4.02, .2, 1.85)
+    burger(h, 0, 4.02, .1, 2.55)
     h.put("Steel_vent", "steel", rod("post", (0, 3.0, 4.6), (0, 3.35, 4.75), .09, "#8a8f94"))
     burger(h, 0, 3.05, 4.95, .62, "_sign")
     return h.done("Burger restaurant 11 m: cream and red tiles, yellow and orange awnings, a giant hamburger on the roof and a small one over the door")
@@ -252,6 +275,7 @@ def diner():
     h.put("Enamel_sign", "enamel", bx("board", .9, 3.7, 3.75, 4.55, 3.45, 3.75, RED, round=.5), bx("face", 1.1, 3.5, 3.93, 4.37, 3.7, 3.8, WH, round=.4))
     # fries, burger, milkshake
     y = 3.72
+    big = enlarged(h, 1.6, (0, y, 0)); big.__enter__()
     h.put("Cardboard", "cardboard", grp("carton", [bx("box", -.75, .75, 0, 1.6, -.45, .45, RED, cone=-.0),
                                                    bx("mouth", -.65, .65, .25, 2, -.35, .35, RED, mode="sub"),
                                                    cyl("dip", [0, 1.75, 0], .5, 2, RED, axis="z", mode="sub")], at=[-3.3, y, -.2]))
@@ -261,6 +285,7 @@ def diner():
     h.put("Clear_glass_shake", "ceramic", lathe("shake", [2.6, y, -.4], [[.45, 0], [.48, .08], [.16, .2], [.2, .45], [.55, .8], [.75, 2.3]], "#f0a9b4"), torus("lip", [2.6, y+2.3, -.4], .73, .07, "#f7c9d0"))
     h.put("Foam", "foam", lathe("swirl", [2.6, y, -.4], [[.72, 2.28], [.76, 2.45], [.5, 2.62], [.58, 2.75], [.28, 2.92], [.32, 3.02], [.03, 3.3]], WH))
     h.put("Plastic_straw", "plastic", bent("straw", [(2.75, y+2.3, -.4), (3.2, y+3.6, -.4), (3.6, y+3.7, -.4)], .085, RED, f=.2))
+    big.__exit__(None, None, None)
     return h.done("Diner 14 m: rounded stainless car with red stripes, ribbon windows, entrance porch, fries, burger and milkshake on the roof")
 
 
@@ -302,12 +327,14 @@ def sushi_restaurant():
                                                  box("flesh", [0, .98, 0], [2.7, .45, 1.3], "#ee7b45", round=.9)], x, 4.53, z, ry))
         h.put("Fish_stripe", "fish", turned("stripes", [rod("s", (a-.2, 1.415, -.4), (a+.2, 1.415, .4), .06, "#f8c9a8", round_=1) for a in (-.85, -.4, .65, 1.05)], x, 4.53, z, ry))
         h.put("Herb", "herb", turned("nori", [grp("band", [box("o", [.1, .8, 0], [.6, 1.45, 1.48], "#263f2e", round=.3), box("i", [.1, .6, 0], [1, 1.25, 1.2], "#263f2e", mode="sub")])], x, 4.53, z, ry))
+    big = enlarged(h, 1.22, (0, 4.53, 0)); big.__enter__()
     nigiri(-1.7, -.9, 18)
     for x, z, r, hh in ((2.0, -1.1, 1.05, 1.5), (.7, 1.5, .9, 1.0)):
         h.put("Herb", "herb", grp("maki", [cyl("o", [x, 4.53+hh/2, z], r, hh, "#2b4a35", round=.1), cyl("i", [x, 4.53+hh, z], r*.84, .3, "#2b4a35", mode="sub")]))
         h.put("Rice", "rice", cyl("rice", [x, 4.53+hh-.14, z], r*.85, .24, WH, round=.2))
         h.put("Fish", "fish", cyl("fill", [x, 4.53+hh, z], r*.4, .14, "#ee7b45", round=.3))
         h.put("Vegetable", "vegetable", ball("c", [x-r*.12, 4.53+hh+.07, z], [r*.3, .16, r*.3], "#8db54a"))
+    big.__exit__(None, None, None)
     return h.done("Sushi restaurant 10 m: timber frame and plaster, lattice windows, striped hood, tiled roof with a wooden deck bearing nigiri and rolls")
 
 
@@ -357,10 +384,10 @@ def bar():
     # the hat on the roof
     def tip(n, kids): return grp(n, kids, at=[0, 7.93, 2.3], rotate=[9, 0, 6])
     h.put("Wood", "lumber", bx("stand", -.6, .6, 6.4, 8.0, 1.7, 2.9, W2))
-    h.put("Leather", "leather", tip("hat", [lathe("brim", [0, 0, 0], [[1.6, 0], [2.15, .14], [2.3, .42], [2.18, .44], [1.6, .2]], "#8a5a33"),
+    h.put("Leather", "leather", tip("hat", [lathe("brim", [0, 0, 0], [[1.6, 0], [2.15, .14], [2.3, .42], [2.18, .46], [1.6, .47]], "#8a5a33"),
                                            grp("top", [lathe("crown", [0, 0, 0], [[1.2, .05], [1.12, .7], [1.0, 1.35], [.7, 1.65], [.1, 1.72]], "#8a5a33"),
                                                        spl("dent", [[0, 1.9, -1.2, .28], [0, 1.72, 0, .36], [0, 1.9, 1.2, .28]], "#7a4e2c") | {"mode": "sub", "blend": .25}]),
-                                           lathe("inner", [0, 0, 0], [[1.6, 0], [1.62, .22]], "#8a5a33")]))
+                                           lathe("inner", [0, 0, 0], [[1.6, 0], [1.62, .3]], "#8a5a33")]))
     h.put("Leather_band", "leather", tip("band", [ring("band", .28, .56, 1.21, 1.0, "#4a2f1e"), plate("buckle", 0, .42, 1.2, .14, "#4a2f1e", .12)]))
     return h.done("Old west saloon 11 m: two storeys of boards, false front, porch with posts and rails, batwing doors, a great cowboy hat on the roof")
 
@@ -387,11 +414,13 @@ def tea_house_modern():
     h.put("Wood_roof_top", "lumber", bx("deck", -4.4, 4.4, 4.13, 4.35, -3.4, 3.4, "#4d654f"), grp("lip", [bx("o", -4.55, 4.55, 4.2, 4.55, -3.55, 3.55, GR2), bx("i", -4.25, 4.25, 4, 5, -3.25, 3.25, GR2, mode="sub")]))
     # kettle
     k, y = 1.9, 4.34
+    big = enlarged(h, 1.22, (0, y, 0)); big.__enter__()
     h.put("Copper", "copper", lathe("kettle", [k, y, -.3], [[1.0, 0], [1.35, .2], [1.55, .75], [1.45, 1.35], [1.05, 1.8], [.6, 1.98]], BR),
           lathe("lid", [k, y, -.3], [[.66, 1.93], [.62, 2.08], [.2, 2.25]], "#96502f"), ball("knob", [k, y+2.35, -.3], .34, "#6e4a30"),
           spl("spout", [[k-1.2, y+.7, -.3, .34], [k-1.9, y+1.0, -.3, .24], [k-2.25, y+1.75, -.3, .15]], BR, blend=.15))
     h.put("Iron", "iron", bent("handle", [(k-1.05, y+1.6, -.3), (k-1.0, y+3.0, -.3), (k+1.0, y+3.0, -.3), (k+1.05, y+1.6, -.3)], .11, "#4c3628", f=.7, seg=5))
     teacup(h, -2.3, 4.33, .8, .9, "#f1eee4", "#8aa878", saucer=False)
+    big.__exit__(None, None, None)
     # potted plant and a bench
     h.put("Terracotta", "terracotta", lathe("pot", [4.45, .3, 4.15], [[.3, 0], [.46, .6], [.52, .62], [.52, .72]], "#b4643e"))
     h.put("Wood_plant", "lumber", spl("trunk", [[4.45, .9, 4.15, .1], [4.3, 1.4, 4.15, .08], [4.55, 1.95, 4.15, .06]], WD, blend=0))
@@ -416,6 +445,7 @@ def clothing_store():
     h.put("Plastic_sign", "plastic", on("sign", F["f"], [bent("tri", [(-.9, 3.4, .3), (0, 3.95, .3), (.9, 3.4, .3), (-.9, 3.4, .3)], .1, "#9a7cc0", f=.12),
                                                      bent("hook", [(0, 3.9, .3), (0, 4.15, .3), (.2, 4.3, .3), (.05, 4.48, .3), (-.17, 4.36, .3)], .065, "#9a7cc0", f=.12)]))
     # big wooden hanger leaning on a foot, and the dress on its own hanger
+    big = enlarged(h, 1.18, (0, 3.92, 0)); big.__enter__()
     h.put("Wood_hanger", "lumber", spl("arm", [[-3.9, 4.45, .2, .2], [-2.9, 5.2, .2, .27], [-2.1, 5.75, .2, .28], [-1.3, 5.2, .2, .27], [-.3, 4.45, .2, .2]], WD),
           rod("bar", (-3.85, 4.45, .2), (-.35, 4.45, .2), .14, WD, round_=1), rod("foot", (-2.1, 3.9, .2), (-2.1, 4.5, .2), .14, WD))
     h.put("Steel_hook", "steel", bent("hook", [(-2.1, 5.9, .2), (-2.1, 6.5, .2), (-1.7, 6.75, .2), (-1.9, 7.2, .2), (-2.4, 7.0, .2)], .12, "#8d9196", f=.3))
@@ -426,6 +456,7 @@ def clothing_store():
           ring("belt", 5.62, 5.85, .52, .2, PINK2) | {"at": [x, 0, -.2]},
           *[ball("sleeve", [x+s*.66, 6.65, -.2], [.55, .45, .55], "#e9769b") for s in (-1, 1)])
     h.put("Steel_hook", "steel", bent("top", [(x-.4, 6.9, -.2), (x, 7.2, -.2), (x+.4, 6.9, -.2)], .085, "#8d9196", f=.1), bent("hook2", [(x, 7.2, -.2), (x, 7.55, -.2), (x+.25, 7.75, -.2), (x+.05, 7.95, -.2), (x-.2, 7.8, -.2)], .08, "#8d9196", f=.15))
+    big.__exit__(None, None, None)
     return h.done("Clothing store 9 m: cream walls with rounded corners, tall display windows, pink parapet, a great hanger and a pink dress on the roof")
 
 
@@ -452,9 +483,11 @@ def shoe_store():
                                                                         ball("mouth", [-1.2, 1.9, 0], [1.25, .75, .95], c) | {"mode": "sub"}], )]))
         h.put("Cotton", "cotton", t("laces", [rod("lace", (a, b, -.42), (a+.14, b+.04, .42), .085, WH, round_=1) for a, b in ((-.3, 1.62), (.08, 1.4), (.46, 1.17), (.82, .98))] +
                                              [torus("collar", [-1.2, 1.7, 0], .5, .11, WH)] + [rod("stripe", (-1.7, .65, s*.66), (.6, .75, s*.66), .09, WH, round_=1) for s in (-1, 1)]))
-    shoe(-.7, 1.1, -12, RED); shoe(.7, -1.5, 8, NAVY, .5)
+    big = enlarged(h, 1.3, (0, 3.8, 0)); big.__enter__()
+    shoe(-.7, 1.1, -14, RED); shoe(.7, -1.5, 16, NAVY, .7)
     h.put("Stone_stand", "stone", bx("block", -.4, 1.6, 3.8, 4.8, -2.1, -.9, ST))
     for x in (-1.6, .0): h.put("Stone_stand", "stone", bx("foot", x-.4, x+.4, 3.8, 4.3, .6, 1.5, ST))
+    big.__exit__(None, None, None)
     # shoe badge over the door
     h.put("Wood_sign", "lumber", plate("badge", 0, 3.85, 4.3, .72, "#59607a", .3))
     h.put("Plastic_sign", "plastic", bx("sole", -.52, .52, 3.56, 3.72, 4.4, 4.55, WH, round=.5), quad("up", [(-.48, 3.7), (.5, 3.7), (.15, 3.95), (-.12, 4.18), (-.48, 4.16)], 4.4, 4.52, "#e8dfd0"))
@@ -480,14 +513,17 @@ def music_store():
     h.put("Iron", "iron", ball("head", [-.22, 3.55, 4.6], [.42, .32, .18], CH2), ball("head2", [.34, 3.7, 4.6], [.42, .32, .18], CH2),
           rod("stem", (-.05, 3.55, 4.6), (-.05, 4.3, 4.6), .065, CH2), rod("stem2", (.5, 3.7, 4.6), (.5, 4.45, 4.6), .065, CH2), rod("beam", (-.08, 4.28, 4.6), (.53, 4.45, 4.6), .1, CH2))
     # acoustic guitar leaning to the right
+    big = enlarged(h, 1.18, (-.8, 4.1, .2)); big.__enter__()
     def g(n, kids): return grp(n, kids, at=[-1.5, 5.85, .2], rotate=[0, 0, -52])
     h.put("Wood_guitar", "lumber", g("body", [grp("b", [plate("lower", 0, 0, 0, 1.65, WOOD, .7), plate("upper", 0, 1.9, 0, 1.2, WOOD, .7), plate("waist", 0, 1.15, 0, .95, WOOD, .7),
-                                                     plate("hole", 0, 1.1, .5, .5, WOOD, .6) | {"mode": "sub"}])]))
+                                                     plate("hole", 0, 1.1, .5, .5, WOOD, .6) | {"mode": "sub"},
+        *[plate("pinch", a*1.55, 1.3, 0, .72, WOOD, 1.2) | {"mode": "sub", "blend": .12} for a in (-1, 1)]])]))
     h.put("Wood_neck", "lumber", g("neck", [bx("neck", -.2, .2, 2.7, 5.6, 0, .42, NECK), bx("head", -.34, .34, 5.5, 6.6, 0, .34, NECK, round=.3), bx("board", -.17, .17, 1.65, 2.9, .3, .46, NECK),
-                                            plate("rose", 0, 1.1, .12, .48, "#3b2417", .1), bx("bridge", -.6, .6, -.62, -.34, .3, .5, NECK, round=.3)]))
+                                            plate("rose", 0, 1.1, .22, .52, "#3b2417", .14), bx("bridge", -.6, .6, -.62, -.34, .3, .5, NECK, round=.3)]))
     h.put("Steel_string", "steel", g("strings", [rod("s", (x, -.48, .52), (x*.75, 5.9, .48), .03, "#e8e6df") for x in (-.12, 0, .12)] +
                                                  [cyl("peg", [s*.45, y, .17], .1, .3, "#c9ccd0", axis="x") for s in (-1, 1) for y in (5.75, 6.05, 6.35)]))
     h.put("Stone_lamp", "stone", bx("cradle", -2.6, -.4, 4.1, 4.65, -.4, .7, CH3, round=.2))
+    big.__exit__(None, None, None)
     return h.done("Music store 10 m: charcoal brick with tall windows, gold note badge over the door, an acoustic guitar leaning on the roof")
 
 
@@ -516,7 +552,8 @@ def video_game_store():
             *[cyl("stick", P(a*.32*s, -.18*s, .3*s), .17*s, .2*s, "#3d3b4a", axis="z", round=.3) for a in (-1, 1)]]))
         h.put("Enamel_buttons"+tag, "enamel", g("btns", [cyl("b", P((.9+a)*s, (.15+b)*s, .28*s), .12*s, .14*s, c, axis="z", round=.3) for a, b, c in ((0, .26, "#e4b93f"), (.26, 0, "#d5504a"), (0, -.26, "#4f9fd8"), (-.26, 0, "#63b063"))]))
     pad("sign", 0, 3.85, 4.95, .52, "_sign")
-    pad("roof", 2.35, 5.45, .5, 1.25, "", -12)
+    big = enlarged(h, 1.18, (0, 4.0, 0)); big.__enter__()
+    pad("roof", 2.35, 5.45, .5, 1.3, "", -12)
     h.put("Steel_stand", "steel", rod("post", (2.35, 4.0, .35), (2.35, 5.3, .35), .14, "#8d9196"))
     # arcade cabinet
     ax = -2.3
@@ -529,6 +566,7 @@ def video_game_store():
     h.put("Plastic", "plastic", box("marquee", [ax, 7.6, .62], [1.75, .4, .1], "#f4d35e", round=.3), *[box("flank", P(ax+s*1.07, 5.6, -.2), P(.08, 1.3, .7), "#e079b0", rotate=[18, 0, 0]) for s in (-1, 1)])
     h.put("Plastic_keys", "plastic", rod("stick", (ax-.5, 5.8, .8), (ax-.5, 6.2, .8), .07, "#3d3b4a"), ball("knob", [ax-.5, 6.24, .8], .28, "#d5504a"),
           *[cyl("btn", [ax+a, 5.87, b], .13, .16, c, round=.4) for a, b, c in ((.15, .8, "#d5504a"), (.45, .7, "#e4b93f"), (.75, .8, "#4f9fd8"))])
+    big.__exit__(None, None, None)
     return h.done("Video game store 10 m: purple front with a raised entrance bay, an arcade cabinet and a great gamepad on the roof")
 
 
@@ -548,6 +586,7 @@ def electronics_store():
     back(h, Ws, F["b"], BL2, GY, y=.1)
     h.put("Plastic_sign", "plastic", bx("set", -1.2, 1.2, 3.15, 4.65, 4.4, 4.75, BK, round=.3))
     h.put("Glass_screen", "clear_glass", bx("screen", -.95, .95, 3.38, 4.42, 4.72, 4.8, "#79c2ee"))
+    big = enlarged(h, 1.15, (0, 4.2, 0)); big.__enter__()
     h.put("Plastic", "plastic", grp("tv", [bx("case", -2.7, 2.7, 0, 3.15, -.18, .18, BK, round=.12), bx("face", -2.52, 2.52, .2, 2.97, .1, .4, BK, mode="sub")], at=[-1.6, 4.85, -.6]),
           bx("neck", -1.85, -1.35, 4.2, 5.0, -.75, -.5, BK), bx("foot", -2.7, -.5, 4.18, 4.4, -1.2, .1, BK, round=.3))
     h.put("Glass_screen", "clear_glass", bx("tvscreen", -4.14, .94, 5.03, 7.84, -.58, -.47, SCR), quad("glint", [(-3.8, 5.3), (-3.2, 5.3), (-1.4, 7.6), (-2.0, 7.6)], -.5, -.455, "#8792a0"))
@@ -556,6 +595,7 @@ def electronics_store():
     h.put("Plastic_plug", "plastic", lathe("plug", [x, 5.0, 0], [[.25, 0], [.4, .25], [.85, .55], [.85, 1.55], [.75, 1.7]], BK), lathe("grip", [x, 5.0, 0], [[.3, -.35], [.3, .15]], "#4a4e57"),
           spl("cable", [[x, 4.75, 0, .2], [x+.2, 4.35, .7, .17], [x-.9, 4.36, 1.5, .17], [x-2.4, 4.36, .9, .17], [x-4.2, 4.35, -.4, .17]], BK))
     h.put("Steel_pin", "steel", *[bx("prong", x+s*.36-.14, x+s*.36+.14, 6.65, 7.6, -.14, .14, "#c6cbd1", round=.3) for s in (-1, 1)])
+    big.__exit__(None, None, None)
     return h.done("Electronics store 13 m: white metal panels, wide windows, deep blue fascia, a huge television and a mains plug on the roof")
 
 
@@ -577,6 +617,7 @@ def hardware_store():
     h.put("Wood_sign", "lumber", plate("badge", 0, 4.2, 4.45, .9, "#d96a3c", .3), plate("inner", 0, 4.2, 4.62, .68, "#efe0bd", .1))
     h.put("Iron", "iron", rod("saw_grip", (-.35, 3.95, 4.68), (.3, 4.45, 4.68), .1, "#5a4030", round_=1), box("saw_head", [.3, 4.45, 4.7], [.5, .24, .14], "#55595e", rotate=[0, 0, -52], round=.2))
     # crossed hammer and wrench, upright in an X
+    big = enlarged(h, 1.3, (0, 3.9, -.3)); big.__enter__()
     h.put("Concrete_roof", "concrete", bx("block", -2.2, 2.2, 3.9, 4.6, -1.0, .2, "#a8abb0", round=.1))
     def lean(n, deg, z, kids): return grp(n, kids, at=[0, 6.1, z], rotate=[0, 0, deg])
     h.put("Wood_handle", "lumber", lean("grip", 40, .05, [spl("handle", [[0, -2.3, 0, .36], [0, -1.0, 0, .25], [0, .5, 0, .23], [0, 2.0, 0, .27]], WD)]))
@@ -585,6 +626,7 @@ def hardware_store():
     h.put("Steel_wrench", "steel", lean("wrench", -40, -.6, [bx("shaft", -.27, .27, -1.9, 1.9, -.18, .18, ST, round=.5),
         grp("jaw", [plate("o", 0, 2.25, 0, .85, ST, .42), bx("slot", -.32, .32, 2.2, 3.4, -.5, .5, ST, mode="sub")]),
         grp("eye", [plate("o", 0, -2.1, 0, .65, ST, .42), plate("i", 0, -2.1, 0, .3, ST, .8) | {"mode": "sub"}])]))
+    big.__exit__(None, None, None)
     return h.done("Hardware store 11 m: cream boards on a blue brick dado, red parapet with raised front, giant crossed hammer and wrench on the roof")
 
 
@@ -614,7 +656,7 @@ def furniture_store():
         h.put("Leather_cushion", "leather", t("cushions", [bx("c", -hw+.32+cw*i+.02, -hw+.32+cw*(i+1)-.02, .95, 1.38, -.5, 1.0, OR2, round=.6) for i in range(n)] +
                                                           [bx("b", -hw+.32+cw*i+.03, -hw+.32+cw*(i+1)-.03, 1.33, 2.4, -.55, -.12, OR2, round=.7) for i in range(n)]))
         h.put("Wood_leg", "lumber", t("legs", [lathe("leg", [sx*(hw-.1), 0, sz*.7], [[.1, 0], [.2, .4]], WD) for sx in (-1, 1) for sz in (-1, 1)]))
-    seat(-3.6, .5, 2.6, 1, 14); seat(1.7, -.2, 5.0, 3, -6)
+    with enlarged(h, 1.2, (0, 4.15, 0)): seat(-3.4, .4, 2.6, 1, 14); seat(1.7, -.3, 5.0, 3, -6)
     return h.done("Furniture store 13 m: tan boards with a deep cornice, broad windows, canopied entrance, a leather armchair and sofa on the roof")
 
 
@@ -640,7 +682,7 @@ def gift_shop():
         h.put("Cloth_ribbon"+tag, "silk", t("ribbon", [bx("a", -.25*s, .25*s, 0, 2.62*s, -1.47*s, 1.47*s, RED), bx("b", -1.475*s, 1.475*s, 0, 2.625*s, -.25*s, .25*s, RED)] +
             [grp("loop", [torus("ring", [0, 0, 0], .5*s, .17*s, RED, axis="z")], at=P(a*.55*s, 2.98*s, 0), rotate=[0, 0, a*22]) for a in (-1, 1)] +
             [ball("knot", [0, 2.72*s, 0], P(.55*s, .42*s, .55*s), RED)]))
-    present(0, 3.98, -.1, 1.15, 12, "")
+    present(0, 3.98, -.1, 1.4, 12, "")
     present(0, 3.3, 4.45, .34, 0, "_sign")
     return h.done("Gift shop 9 m: pink walls with cut corners, red and white awnings, a huge wrapped present with a bow on the roof and a small one over the door")
 
@@ -666,6 +708,7 @@ def antique_shop():
     h.put("Wood_sign", "lumber", plate("rim", 0, 3.6, 4.07, .7, WD3, .34))
     h.put("Brass_clock", "brass", plate("gold", 0, 3.6, 4.22, .52, GOLD, .12), ball("boss", [0, 3.6, 4.3], [.3, .3, .2], "#b98d3a"), *[ball("dot", [.38*math.cos(i*math.pi/4), 3.6+.38*math.sin(i*math.pi/4), 4.3], .14, "#8a6730") for i in range(8)])
     # longcase clock
+    big = enlarged(h, 1.2, (0, 3.94, 0)); big.__enter__()
     x, y = -1.8, 3.94
     h.put("Wood_clock", "lumber", bx("foot", x-.85, x+.85, y, y+.7, -.6, .5, WD2, round=.08), bx("trunk", x-.6, x+.6, y+.6, y+2.6, -.45, .35, WD3), bx("waist", x-.34, x+.34, y+.95, y+2.3, .3, .7, WD3, mode="sub"),
           bx("hood", x-.82, x+.82, y+2.55, y+3.9, -.55, .45, WD3, round=.06), cyl("crown", [x, y+3.85, -.05], .55, .9, WD2, axis="z"), bx("ledge", x-.9, x+.9, y+2.5, y+2.68, -.62, .55, WD2), ball("finial", [x, y+4.55, -.05], .3, WD2))
@@ -677,6 +720,7 @@ def antique_shop():
     h.put("Brass_lamp", "brass", lathe("base", [x, y, .2], [[.75, 0], [.78, .15], [.3, .35], [.18, .6], [.52, 1.05], [.45, 1.5], [.14, 1.85], [.11, 2.6]], "#a5743c"), ball("top", [x, y+3.95, .2], .26, GOLD), rod("pin", (x, y+2.5, .2), (x, y+3.9, .2), .07, GOLD))
     h.put("Cloth_shade", "linen", shell("shade", [[1.35, 0], [1.05, .75], [.65, 1.55]], .1, SH, at=(x, y+2.25, .2), floor=-1), torus("hem", [x, y+2.29, .2], 1.34, .07, "#c49a5c"), torus("lip", [x, y+3.77, .2], .66, .07, "#c49a5c"))
     h.put("Wood_clock", "lumber", *[rod("spoke", (x-.66, y+3.75, .2), (x+.66, y+3.75, .2), .05, WD2)])
+    big.__exit__(None, None, None)
     return h.done("Antique shop 10 m: dark wood with two bay windows and dentil cornice, a longcase clock and a brass lamp on the roof")
 
 
