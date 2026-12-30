@@ -16,7 +16,7 @@ def front(n, pts, d, c, soft=.008, **k):
 def cotton_swabs():
     # clear tray 9 x 6 x 2.2 cm, swabs 7.5 cm lying along x, four layers heaped above the rim
     G, WOOD, W = "#c9dde6", "#d2ab74", "#f7f5ef"
-    tray = [bx("tray", -.045, .045, 0, .022, -.030, .030, G, round=.25), bx("in", -.0425, .0425, .0025, .05, -.0275, .0275, G, round=.2, mode="sub")]
+    tray = [bx("tray", -.045, .045, 0, .0145, -.030, .030, G, round=.25), bx("in", -.0425, .0425, .0025, .05, -.0275, .0275, G, round=.2, mode="sub")]
     sticks, tips = [], []
     for row, (y, n) in enumerate(((.0055, 8), (.0113, 8), (.0171, 8), (.0229, 8), (.0285, 6))):
         z0 = 0
@@ -248,9 +248,9 @@ def scrub_brush():
 @piece("broom_and_dustpan")
 def broom_and_dustpan():
     # broom 1.2 m standing on its bristles, handle leaning right; dustpan 30 cm on the floor beside it
-    G, D, BR, PAN = "#b9bfc4", "#6f767d", "#8b9299", "#8fa9b8"
+    G, D, BR, PAN = "#dde1e4", "#aeb6bd", "#7f8890", "#bcd0da"
     bx0 = -.17
-    bristles = [grp("tufts", [grp("t", [lathe("t", [0, 0, 0], [[.0145, 0], [.0105, .13]], BR)], at=[bx0, .001, 0])], repeat=lin(13, 1, 3, .0238, 0, .026))]
+    bristles = [rod(f"t{i}{j}", [bx0+.0235*(i-6), .135, .024*(j-1)], [bx0+.033*(i-6)-.012, .0125, .036*(j-1)], .0125, BR, round_=.3) for i in range(13) for j in range(3)]
     head = [bx("clamp", bx0-.165, bx0+.165, .120, .162, -.045, .045, D, round=.35),
             grp("neck", [poly("p", [(-.11, .155), (.11, .155), (.025, .235), (-.025, .235)], -.025, .025, D, soft=.012)], at=[bx0, 0, 0])]
     a, b = (bx0, .215, 0), (bx0+.33, 1.22, 0)
@@ -265,6 +265,8 @@ def broom_and_dustpan():
     cx = (x0+x1)/2
     ph = [spl("arm", [[cx, .080, -.105, .019], [cx+.01, .15, -.145, .016], [cx+.02, .24, -.175, .017]], D, blend=.008),
           torus("eye", [cx+.023, .272, -.186], .027, .012, D, axis="z")]
+    dust = lambda n, k: grp(n, k, at=[cx, 0, 0], rotate=[0, -22, 0])
+    pan = [dust("pan", [grp("shift", pan, at=[-cx, 0, 0])])]; ph = [dust("pan_grip", [grp("shift", ph, at=[-cx, 0, 0])])]
     return "Broom and dustpan: broom with flat bristle head and long leaning handle, a dustpan with an upright grip beside it", [layer("Plastic_bristles", "plastic", bristles, rough=.6),
         layer("Plastic_head", "plastic", head), layer("Steel", "steel", stick[:1], finish="painted"), layer("Plastic_grip", "plastic", stick[1:]),
         layer("Plastic_pan", "plastic", pan), layer("Plastic_pan_grip", "plastic", ph)], T(FLOOR, aka=["dustpan and brush", "broom"])
@@ -272,7 +274,7 @@ def broom_and_dustpan():
 @piece("mop_and_bucket")
 def mop_and_bucket():
     # bucket 32 cm across, 30 cm high with wringer; string mop 1.25 m leaning on its rim
-    BK, DK, M, C, C2 = "#8fb0c4", "#5d7d92", "#b9bfc4", "#e9e4d6", "#d6cfbd"
+    BK, DK, M, C, C2 = "#bcd6e4", "#87a9bd", "#dde1e4", "#f2eee2", "#e0d9c8"
     X = .075
     tub = [shell("tub", [[.118, 0], [.128, .010], [.158, .290]], .010, BK, at=(X, 0, 0)), torus("rim", [X, .290, 0], .157, .0095, BK), torus("band", [X, .235, 0], .150, .0065, BK)]
     wr = [grp("wringer", [lathe("cone", [0, 0, 0], [[.075, .215], [.149, .298]], DK), lathe("in", [0, 0, 0], [[.062, .214], [.140, .300], [.150, .312]], DK, mode="sub"),
