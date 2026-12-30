@@ -199,12 +199,12 @@ def dog_beagle():
     tip = patches("tip", tail, [B("t", tailp[-1][:3], 1.1, wh)], wh, .012, blend=0)
     eyes = eye(head, hc, 30, 8, .17, "#5a3216", sink=.55)
     mouth = [mouthline(head, [(3.98, 4.27), (3.6, 4.14), (3.15, 4.2)]), T("philtrum", [(0, 4.45, 4.02, .035), (0, 4.24, 3.97, .035)], "#2a1a14")]
-    make("dog_beagle", core+head, [*core, *cl, *head, *ears, *tail, black, white, tip, *paws], (hc+[0, .68, 0], 1.55),
+    make("dog_beagle", core+head, [*core, *cl, *head, *ears, *tail, black, white, tip, *paws], (hc+[0, .52, 0], 1.55),
          "Beagle standing: tan head and long hanging ears, white blaze, muzzle, chest, legs and tail tip, black saddle, tail held up.",
          aka=["beagle", "hound", "puppy dog"], skin=[*nose, *mouth], eyes=eyes, setting=("home",), thick=.2, K=.09, is_="dog")
 
 def dog_collie():
-    tan, dk, wh, md = "#c4762e", "#6a4024", "#f4efe3", "#92592a"
+    tan, dk, wh, md = "#dc9242", "#6e482c", "#f8f4ea", "#aa6a30"
     core = [B("body_chest", (0, 4.6, 1.5), (2.6, 3.3, 3.2), tan), T("body_barrel", [(0, 4.55, 1.4, 1.40), (0, 4.6, -.6, 1.20), (0, 4.6, -2.4, 1.22)], tan, .6), B("body_hip", (0, 4.6, -2.6), (2.5, 2.7, 2.6), tan, .4),
             T("body_neck", [(0, 5.3, 2.3, 1.15), (0, 6.6, 3.3, .72)], tan, .55)]
     hc = A([0, 7.05, 3.55])
@@ -214,7 +214,7 @@ def dog_collie():
     tailp = [(0, 4.9, -3.4, .50), (0, 3.5, -4.35, .80), (0, 2.25, -4.8, .62), (0, 1.75, -5.55, .20)]
     tail = [T("tail", tailp, tan, .4)]
     # the long coat: a few broad soft masses
-    ruff = [B("body_ruff", (0, 4.95, 2.45), (2.75, 3.1, 2.1), wh, .35), B("body_bib", (0, 3.75, 2.6), (1.9, 2.1, 1.5), wh, .35),
+    ruff = [B("body_ruff", (0, 4.95, 2.4), (3.25, 3.25, 2.3), wh, .35), B("body_bib", (0, 3.75, 2.6), (1.9, 2.1, 1.5), wh, .35),
             M("body_mane", (.55, 6.55, 3.05), (1.05, 4.35, 2.1), .95, 1.45, wh, .28, long=1.2, mirror="x")]
     fringe = [M("leg_frf", (.80, 3.5, 1.55), (.90, 1.5, 1.45), .40, .75, wh, .15, mirror="x"), M("body_skirt", (.85, 4.1, -2.75), (.95, 2.45, -3.35), .75, 1.3, tan, .3, mirror="x"),
               B("body_under", (0, 3.45, .1), (2.0, 1.3, 3.6), tan, .4)]
@@ -229,8 +229,8 @@ def dog_collie():
     white = patches("white", core+cl+head+ruff, [B("collar", (0, 5.55, 2.55), (4, 2.5, 1.9), wh, rotate=[38, 0, 0]), B("chest", (0, 4.0, 2.9), (2.3, 3.6, 2.0), wh), box("socks", [0, 1.05, 0], [5, 2.3, 10], wh, round=.3),
                     B("blaze_m", (0, 6.6, 5.2), (1.0, .95, 1.3), wh), T("blaze", [(0, 7.1, 4.85, .22), (0, 7.75, 4.2, .12), (0, 8.0, 3.6, .08)], wh), B("chin", (0, 6.1, 4.6), (.8, .5, 1.4), wh)],
                     wh, .028, blend=.06, only=["body_c", "body_n", "leg", "head_"])
-    cream = patches("cream", core+cl, [B("thigh", (.9, 3.0, -3.2), (1.6, 2.2, 1.6), "#dd9c52", mirror="x"), B("flank", (.9, 3.7, -.2), (1.6, 1.3, 3.6), "#dd9c52", mirror="x")], "#dd9c52", .016, blend=.2, only=["body_b", "body_h", "leg_t", "leg_h"])
-    tip = patches("tip", tail, [B("t", (0, 1.6, -5.5), 1.9, wh)], wh, .012, blend=0)
+    cream = patches("cream", core+cl, [B("thigh", (.9, 3.0, -3.2), (1.6, 2.2, 1.6), "#f0c080", mirror="x"), B("flank", (.9, 3.6, -.2), (1.8, 1.7, 3.8), "#f0c080", mirror="x")], "#f0c080", .016, blend=.2, only=["body_b", "body_h", "leg_t", "leg_h"])
+    tip = patches("tip", tail, [B("t", (0, 1.6, -5.5), 2.7, wh)], wh, .012, blend=0)
     nose = [B("nose", (0, 6.75, 5.76), (.44, .36, .30), "#1d1715", .03)]
     inner = [B("maw", (0, 6.34, 4.55), (.55, .42, 1.15), "#5a2424")]
     tongue = [M("tongue", (0, 6.26, 4.6), (0, 5.95, 5.42), .42, .17, "#e07a82", long=1.2)]
@@ -241,7 +241,7 @@ def dog_collie():
          aka=["collie", "rough collie", "sheepdog"], skin=[*nose, *mouth, *inner, *tongue], eyes=eyes, setting=("home", "farm"), thick=.25, K=.096, is_="dog")
 
 def dog_dachshund():
-    br, dk, tan, ear = "#59301c", "#241814", "#b4662a", "#4a281a"
+    br, dk, tan, ear = "#85462a", "#3a2a26", "#d98a3c", "#6a3822"
     core = [B("body_chest", (0, 1.85, 1.35), (1.75, 2.0, 2.2), br), T("body_barrel", [(0, 1.85, 1.3, .90), (0, 1.8, -.4, .76), (0, 1.9, -2.3, .80)], br, .45), B("body_hip", (0, 1.95, -2.4), (1.65, 1.6, 1.7), br, .3),
             T("body_neck", [(0, 2.3, 1.85, .64), (0, 3.45, 2.5, .42)], br, .4)]
     hc = A([0, 3.75, 2.65])
@@ -257,7 +257,7 @@ def dog_dachshund():
     nose = [B("nose", (0, 3.50, 4.36), (.38, .30, .30), "#171210", .03)]
     eyes = eye(head, hc, 33, 9, .165, "#3c2010", sink=.55)
     mouth = [mouthline(head, [(4.3, 3.28), (3.7, 3.27), (3.15, 3.36)])]
-    make("dog_dachshund", core+head, [*core, *cl, *head, *ears, *tail, black, tans, *paws], (hc+[0, .55, 0], 1.22),
+    make("dog_dachshund", core+head, [*core, *cl, *head, *ears, *tail, black, tans, *paws], (hc+[0, .42, 0], 1.22),
          "Dachshund standing: very long low body on short legs, long muzzle, long hanging ears, black and tan coat, thin tail.",
          aka=["dachshund", "sausage dog", "wiener dog"], skin=[*nose, *mouth], eyes=eyes, setting=("home",), thick=.16, K=.083, is_="dog")
 
@@ -279,7 +279,7 @@ def dog_husky():
     black = patches("back", core+head, [B("saddle", (0, 5.9, -.5), (3.0, 2.0, 4.6), dk), B("nape", (0, 7.0, 2.0), (2.6, 3.2, 1.9), dk), B("cap", (0, 7.95, 3.15), (2.4, 1.5, 2.6), dk)], dk, .012, blend=.15, only=["body_b", "body_h", "body_n", "body_c", "head_sk", "head_ch"])
     white = patches("white", core+head+tail+[t for t in tufts if t["name"].startswith("body")], [B("chest", (0, 4.1, 2.9), (2.3, 3.1, 1.9), wh), B("belly", (0, 3.15, -.1), (2.2, 1.2, 5.2), wh), B("bib", (0, 5.5, 3.2), (1.5, 1.8, 1.3), wh),
                     B("muzzle", (0, 6.45, 4.3), (1.6, 1.3, 2.0), wh), B("cheek", (.62, 6.6, 3.8), (1.15, 1.05, 1.3), wh, mirror="x"), B("brow", (.40, 7.50, 3.95), (.42, .30, .6), wh, mirror="x", rotate=[0, 0, 20]),
-                    T("blaze", [(0, 6.9, 4.45, .26), (0, 7.45, 4.0, .12), (0, 7.8, 3.7, .08)], wh), B("plume", (0, 7.6, -2.2), (2.6, 2.3, 2.5), wh)],
+                    T("blaze", [(0, 6.9, 4.45, .26), (0, 7.45, 4.0, .12), (0, 7.8, 3.7, .08)], wh), B("plume", (0, 7.75, -2.45), (2.8, 2.7, 3.3), wh)],
                     wh, .028, blend=.04, only=["body", "head_", "tail"])
     nose = [B("nose", (0, 6.74, 5.02), (.50, .38, .32), "#1d1715", .03)]
     inner = [B("maw", (0, 6.24, 3.95), (.60, .40, 1.0), "#5a2424")]
@@ -363,7 +363,7 @@ def meerkat():
     nose = [B("nose", (0, 7.18, 2.06), (.36, .28, .28), "#2a1b14", .03)]
     eyes = eye(head, hc, 29, 9, .23, "#1a100a", pupil="#050302", rim="#140c08", sink=.45, rs=.9)
     mouth = [T("mouth", [(0, 7.06, 2.05, .03), (0, 6.93, 1.85, .03)], "#4a2e20"), mouthline(head, [(1.82, 6.93), (1.45, 6.86), (1.1, 6.95)], r=.03, c="#4a2e20")]
-    make("meerkat", core+head, [*core, *limbs, *head, *ears, *tail, bib, patch_, back, ttip], (hc+[0, .65, 0], 1.85),
+    make("meerkat", core+head, [*core, *limbs, *head, *ears, *tail, bib, patch_, back, ttip], (hc+[0, .50, 0], 1.85),
          "Meerkat standing upright on its hind legs: slim sandy body with a pale belly, small head with dark eye patches and dark ears, front paws hanging down, striped back and a thin dark-tipped tail on the ground.",
          aka=["suricate", "mongoose"], skin=[*nose, *mouth], horn=claws, eyes=eyes, setting=("desert",), thick=.15, K=.041)
 
@@ -436,15 +436,15 @@ def chimpanzee():
     def line(n, pts, r, c, mir=None):
         q, nn = Hf.hits([front(x, y) for x, y in pts]); return T(n, [(*(a+b*r*.2), r) for a, b in zip(q, nn)], c, mirror=mir)
     mouth = [line("mouth", ((-.66, 7.68), (-.33, 7.54), (0, 7.50), (.33, 7.54), (.66, 7.68)), .06, "#6a3a30"), line("nostril", ((.09, 8.14), (.25, 8.20)), .085, "#4a2a22", "x")]
-    make("chimpanzee", core+head, [*core, *limbs, *head], (hc+[0, 1.15, 0], 2.7),
+    make("chimpanzee", core+head, [*core, *limbs, *head], (hc+[0, .8, 0], 2.7),
          "Chimpanzee walking on its knuckles: black fur, long strong arms, short bent legs, pale bare face with a heavy brow and broad muzzle, and big round ears.",
          aka=["chimp", "ape", "monkey"], skin=[*fc, *ears, *hands, *mouth], eyes=eyes, setting=("forest",), thick=.25, K=.1)
 
 # ------------------------------------------------------------------ manatee
 def manatee():
-    g, lt, dk, mt = "#a9b0b3", "#c2c6c4", "#4a5054", "#c4c6c0"
+    g, lt, dk, mt = "#bfc5c6", "#d6d8d4", "#4a5054", "#cfd2ce"
     core = [T("body_trunk", [(0, 4.3, 4.0, 1.40), (0, 4.45, 2.2, 2.25), (0, 4.15, -.6, 2.45), (0, 2.8, -3.2, 1.50), (0, 1.35, -5.0, .70)], g, 0), B("body_head", (0, 4.20, 5.2), (3.0, 2.85, 2.8), g, .45)]
-    muzzle = [B("head_muzzle", (0, 3.60, 6.2), (2.35, 1.80, 1.65), g, .45), B("head_lip", (.55, 3.05, 6.55), (1.20, 1.0, 1.15), g, .18, mirror="x"), B("head_jaw", (0, 2.75, 5.95), (1.4, .8, 1.3), g, .25)]
+    muzzle = [B("head_muzzle", (0, 3.65, 6.3), (2.75, 2.05, 1.75), g, .45), B("head_lip", (.66, 3.02, 6.68), (1.42, 1.15, 1.25), g, .18, mirror="x"), B("head_jaw", (0, 2.75, 5.95), (1.4, .8, 1.3), g, .25)]
     tail = [B("tail", (0, .80, -6.3), (4.3, .80, 3.0), g, .55, rotate=[-18, 0, 0])]
     flip = [T("flipper", [(1.65, 3.4, 2.7, .85), (2.55, 2.1, 2.85, .62), (2.75, 1.0, 3.3, .66)], g, .3, mirror="x"),
             M("flipper_end", (2.7, 1.35, 3.05), (2.95, .15, 4.3), .72, 1.75, g, .25, long=1.35, mirror="x", nrm=(1, 0, 0))]
