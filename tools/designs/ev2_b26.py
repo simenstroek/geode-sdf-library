@@ -173,7 +173,7 @@ def boiled_egg():
 # ------------------------------------------------------------------ churros
 def churros():
     rnd = random.Random(4)
-    DO, DO2, DO3 = "#f4a645", "#e89436", "#ffbc5e"
+    DO, DO2, DO3 = "#f79a38", "#ee8a2e", "#ffb250"
     def stick(n, a, b, c, r=1.7):
         v = [q-p for p, q in zip(a, b)]; l = math.sqrt(sum(q*q for q in v)); u = [q/l for q in v]
         rx, rz = math.degrees(math.asin(max(-1, min(1, u[2])))), math.degrees(math.atan2(-u[0], u[1]))
@@ -210,7 +210,7 @@ def curry():
     chunks = []
     MEAT = ["#e09a2a", "#cf821c", "#eaa936"]
     for i, (x, z, a) in enumerate([(-5.8, 2.6, 20), (-2.9, 4.6, -35), (-.6, 6.6, 10), (-4.6, -.6, 60), (-1.9, 1.6, -5), (-7.5, -.3, 30), (.8, 4.0, 45), (-2.6, 7.2, 70)]):
-        chunks.append(box(f"chunk{i}", [x, 3.55, z], [3.0, 2.2, 2.4], MEAT[i % 3], round=.75, rotate=[rnd.randint(-15, 15), a, rnd.randint(-15, 15)]))
+        chunks.append(box(f"chunk{i}", [x, 3.55, z], [3.5, 2.6, 2.8], MEAT[i % 3], round=.75, rotate=[rnd.randint(-15, 15), a, rnd.randint(-15, 15)]))
     veg = []
     for i, (x, z) in enumerate([(-6.4, -3.9), (-3.0, -3.0), (-7.0, 1.9), (-3.9, 2.4), (-.9, 4.5), (-4.6, -5.8)]):
         veg.append(box(f"carrot{i}", [x, 3.55, z], [1.5, 1.2, 1.4], "#e2580f", round=.55, rotate=[rnd.randint(-20, 20), rnd.randint(0, 90), rnd.randint(-20, 20)]))
@@ -234,7 +234,7 @@ def curry():
             y = top_y(x, z)
             if y is None or y < 3.6 or x*x + z*z > (R-1.3)**2: continue
             k += 1
-            grains.append(E(f"grain{k}", [x, y-.05, z], [1.05, .6, .55], RI if k % 4 else RI2, rot=[rnd.randint(-30, 30), rnd.randint(0, 180), rnd.randint(-30, 30)]))
+            grains.append(E(f"grain{k}", [x, y-.05, z], [1.25, .72, .66], RI if k % 4 else RI2, rot=[rnd.randint(-30, 30), rnd.randint(0, 180), rnd.randint(-30, 30)]))
     leaf = []
     ly = 7.05
     for i, a in enumerate((-70, 0, 70, 140, 215)):
@@ -395,10 +395,12 @@ def fish_and_chips():
     fillet = [grp("fillet", fish, at=[1.2, 4.3, 2.4], rotate=[0, 33, 0], size=1.08)]
     # lemon wedge lying on its rind side, cut face up and forward
     def wedge():
-        half = lambda nm, r, t, c, **k: grp(nm, [cyl("disc", [0, 0, 0], r, t, c, axis="z", round=.15), box("half", [0, r, 0], [2*r+1, 2*r, t+1], c, mode="sub")], **k)
-        kids = [half("rind", 4.2, 3.4, "#f8d21e"), half("pith", 3.75, 3.7, "#fcf6d4"), half("pulp", 3.25, 3.9, "#f8e260")]
-        rays = grp("rays", [box("ray", [x*1.7, -y*1.7, 1.95], [.22, 3.2, .3], "#fcf6d4", rotate=[0, 0, math.degrees(math.atan2(x, y))]) for x, y in [(sin(rd(a)), cos(rd(a))) for a in (-55, -18, 18, 55)]])
-        return grp("lemon", kids + [rays], at=[7.8, 3.7, 7.6], rotate=[-48, 14, 0])
+        # half a lens, cut face up: rind, then pith and pulp standing a hair proud of it
+        def cap(n, w, d, depth, lift, c):
+            return grp(n, [E("e", [0, 0, 0], [w, depth, d], c), box("top", [0, 5 + lift, 0], [12, 10, 12], c, mode="sub")])
+        kids = [cap("rind", 8.8, 6.2, 7.0, 0, "#f8d21e"), cap("pith", 8.0, 5.4, 6.6, .12, "#fcf6d4"), cap("pulp", 7.0, 4.5, 6.2, .26, "#f8e260")]
+        kids.append(grp("rays", [C(f"ray{k}", [0, .22, 0], [x*3.0, .22, z*1.9], .15, "#fcf6d4", 1) for k, (x, z) in enumerate([(cos(rd(a)), sin(rd(a))) for a in (15, 65, 115, 165, 215, 325)])]))
+        return grp("lemon", kids, at=[7.6, 3.9, 7.4], rotate=[30, 24, 0])
     write("fish_and_chips", "Fish and chips: a long golden battered fillet over a heap of thick chips on a sheet of white paper on a plate, with a wedge of lemon.",
           tags("fish_and_chips", ["fish and fries", "fried fish", "chippy tea"], {"Ceramic": "ceramic", "Paper": "paper", "Vegetable": "vegetable", "Fish": "fish", "Fruit": "fruit"}),
           [cm("Ceramic", [plate(15.5, "#e8e0d2", "#b98a58")], .3), cm("Paper", paper, .8), cm("Vegetable", chips, .6), cm("Fish", fillet, .6), cm("Fruit", [wedge()], .35)])
@@ -426,6 +428,8 @@ def fried_chicken():
     skin(.2, 3.0, 0, 5.6, 4.4, 4.4, 16, .7, 1.2, "g")
     for k, (x, y, z) in enumerate([(-1.8, 3.4, .5), (-3.2, 3.0, -.6), (-3.8, 1.9, 1.0), (-2.2, 2.0, -1.3), (-4.6, 2.3, .4)]):
         crust.append(E(f"s{k}", [x, y, z], [.9, .55, .8], C2, rot=[0, k*50, 20], blend=.3))
+    for k, (x, y, z, a, b, c, rz, ry) in enumerate([(1.6, 6.0, 1.6, 3.8, 1.1, 2.6, 22, 30), (4.4, 6.5, -1.2, 3.4, 1.0, 2.8, -12, -20), (2.0, 4.2, 3.2, 3.6, 2.6, 1.0, 30, 10), (5.6, 4.4, 2.0, 2.8, 2.4, 1.1, -25, 60), (3.0, 4.8, -3.2, 3.4, 2.4, 1.0, 15, -15), (7.0, 4.6, -.8, 1.1, 3.0, 2.8, 20, 0)]):
+        crust.append(E(f"flap{k}", [x, y, z], [a, b, c], C2 if k % 2 else C1, rot=[0, ry, rz], blend=.35))
     write("fried_chicken", "Fried chicken drumstick in a craggy golden batter crust, thick meaty end tapering to the knuckle of the bone.",
           tags("fried_chicken", ["chicken leg", "drumstick", "chicken drumstick"], {"Meat": "poultry"}),
           [cm("Meat", [grp("leg", core + crust, rotate=[0, 62, 0])], .55)])
@@ -451,13 +455,14 @@ def guacamole():
         kids += [E(f"fleck{k}", [x*s/6, .27, z*s/6], [.55, .14, .45], "#d8922a") for k, (x, z) in enumerate([(-.8, -1.4), (.9, -.6), (-.1, .9)])]
         return grp(n, kids, at=at, rotate=[tilt, yaw, roll])
     chips = []
-    for i in range(12):
-        a = i*30 + rnd.uniform(-7, 7)
-        r = 8.6 + rnd.uniform(-.4, .5)
-        # apex points outward, the chip resting on the rim
-        chips.append(chip(f"ring{i}", [sin(rd(a))*r, 1.25 + (i % 2)*.45, cos(rd(a))*r], a, -7 + rnd.uniform(-3, 3), rnd.uniform(-6, 6), c=CHIP if i % 3 else CHIP2))
-    for i, a in enumerate((15, 75, 135, 200, 265, 320)):
-        chips.append(chip(f"up{i}", [sin(rd(a))*7.6, 2.2, cos(rd(a))*7.6], a+25, -16, 8, 5.8))
+    for i in range(14):
+        a = i*360/14 + rnd.uniform(-5, 5)
+        r = 8.4 + rnd.uniform(-.3, .5)
+        # apex points outward, neighbours overlapping
+        chips.append(chip(f"ring{i}", [sin(rd(a))*r, 1.25 + (i % 2)*.45, cos(rd(a))*r], a, -7 + rnd.uniform(-3, 3), rnd.uniform(-6, 6), 7.6, CHIP if i % 3 else CHIP2))
+    for i in range(10):
+        a = i*36 + 13 + rnd.uniform(-7, 7)
+        chips.append(chip(f"up{i}", [sin(rd(a))*7.7, 2.45 + (i % 2)*.3, cos(rd(a))*7.7], a + rnd.uniform(-22, 22), -15, rnd.uniform(-9, 9), 6.6, CHIP2 if i % 3 == 0 else CHIP))
     chips.append(chip("dipper", [4.4, 9.6, -2.6], 125, -48, 0, 7.6))
     chips.append(chip("dipper2", [-3.4, 8.4, -4.0], 215, -62, 0, 5.4, CHIP2))
     write("guacamole", "Guacamole: a cream bowl of chunky green avocado dip with bits of tomato, on a plate ringed with triangular corn tortilla chips, two of them stuck in the dip.",
@@ -489,12 +494,12 @@ def ham():
     for i, pts in enumerate([[(3.8, -2.6), (1.0, -.4), (.6, 2.4)], [(.8, -.2), (-2.6, -.6), (-3.6, 1.6)], [(2.6, 1.8), (1.0, 4.0)]]):
         for k in range(len(pts)-1):
             face.append(C(f"marble{i}{k}", [-6.05, *pts[k]], [-6.05, *pts[k+1]], .16, FAT, 1))
-    body = [grp("joint", [meat] + face, at=[1.6, 6.2, -1.6], rotate=[0, 36, 0])]
+    body = [grp("joint", [meat] + face, at=[1.8, 6.2, -2.8], rotate=[0, 74, 0])]
     def slice_(n, at, rot, w, h):
         return grp(n, [E("crust", [0, 0, 0], [w, 2.6, h], GLAZE2), box("flat", [0, 0, 0], [w+1, 1.15, h+1], GLAZE2, mode="intersect", round=.3),
                        grp("fat", [E("o", [0, .55, 0], [w-.8, .5, h-.8], FAT)]), grp("pk", [E("o", [0, .66, 0], [w-1.9, .5, h-1.9], PINK)]),
                        C("m1", [-2.6, .92, -.8], [.2, .92, .5], .14, FAT, 1), C("m2", [.2, .92, .5], [2.4, .92, -.6], .14, FAT, 1)], at=at, rotate=rot)
-    body.append(slice_("slice", [-5.2, 1.6, 7.0], [2, 22, 0], 11.5, 8.6))
+    body.append(slice_("slice", [-3.4, 1.55, 7.8], [0, 14, 0], 11.5, 8.6))
     platter = grp("platter", [grp("dish", [box("o", [0, .9, 0], [36.0, 1.8, 24.0], "#f3efe8", bevel=.85, round=.25),
                                            box("well", [0, 2.0, 0], [33.0, 1.8, 21.2], "#f3efe8", bevel=.85, round=.25, mode="sub")])], at=[-.6, 0, 1.6], rotate=[0, 22, 0])
     write("ham", "Glazed ham on a white oval platter: a dark amber joint scored in diamonds, cut to show pink marbled meat rimmed with fat, one slice lying in front.",
@@ -539,34 +544,195 @@ def hummus():
 def kebab():
     rnd = random.Random(19)
     WOOD = "#e8b878"
-    Y = 2.3
-    stick = [C("skewer", [-14.0, Y, 0], [15.6, Y, 0], .34, WOOD, .4),
+    Y = 2.7
+    stick = [C("skewer", [-15.6, Y, 0], [16.6, Y, 0], .38, WOOD, .4),
              lathe("point", [0, 0, 0], [[.3, 0], [.02, 2.2]], WOOD)]
-    stick[1] = grp("point", [lathe("tip", [0, 0, 0], [[.34, -1.1], [.05, 1.2]], WOOD)], at=[-15.0, Y, 0], rotate=[0, 0, 90])
+    stick[1] = grp("point", [lathe("tip", [0, 0, 0], [[.38, -1.1], [.05, 1.2]], WOOD)], at=[-16.6, Y, 0], rotate=[0, 0, 90])
     meat, pep, onion = [], [], []
     def cube(n, x, roll):
-        kids = [box("lump", [0, 0, 0], [3.9, 4.0, 4.0], "#a8561e", round=.45)]
-        for k, (dx, dy, dz, c) in enumerate([(.4, 1.55, .5, "#d27a2c"), (-.7, 1.5, -.8, "#6e3010"), (.6, -.4, 1.6, "#d27a2c"), (-.5, .7, 1.55, "#6e3010"), (-.4, -.6, -1.6, "#d27a2c"), (.7, .6, -1.55, "#6e3010"), (.3, -1.55, .3, "#6e3010")]):
-            flat = [2.0, 2.0, 2.0]; ax = max(range(3), key=lambda q: abs((dx, dy, dz)[q])); flat[ax] = .9; flat[(ax+1) % 3] = 1.3
+        col = ["#a8561e", "#8e441a", "#bc7028"][int(abs(x)*1.7 + (x > 0)) % 3]
+        kids = [box("lump", [0, 0, 0], [4.2, 4.6, 4.6], col, round=.42),
+                grp("char", [box("skin", [0, 0, 0], [4.26, 4.66, 4.66], "#62290c", round=.42),
+                             grp("bars", [box("bar", [dx, 0, 0], [.28, 7, 7], "#62290c", rotate=[24, 0, 14]) for dx in (-1.0, .9)], mode="intersect")])]
+        for k, (dx, dy, dz, c) in enumerate([(.4, 1.8, .5, "#d27a2c"), (-.7, 1.75, -.9, "#6e3010"), (.6, -.4, 1.9, "#d27a2c"), (-.5, .8, 1.85, "#6e3010"), (-.4, -.6, -1.9, "#d27a2c"), (.7, .6, -1.85, "#6e3010"), (.3, -1.8, .3, "#6e3010")]):
+            flat = [1.6, 1.6, 1.6]; ax = max(range(3), key=lambda q: abs((dx, dy, dz)[q])); flat[ax] = .9; flat[(ax+1) % 3] = 1.3
             kids.append(E(f"sear{k}", [dx, dy, dz], flat, c, rot=[0, 0, 0], blend=.3))
         return grp(n, kids, at=[x, Y, 0], rotate=[roll, rnd.randint(-6, 6), rnd.randint(-5, 5)])
     for i, (x, r) in enumerate([(-8.2, 8), (-2.9, -14), (.5, 18), (8.2, 4), (11.0, -10)]):
-        if i < 5: meat.append(cube(f"meat{i}", [-8.0, -2.7, 1.2, 7.3, 11.0][i], r))
-    for i, (x, r) in enumerate([(-5.4, 12), (9.15, -8)]):
-        pep.append(grp(f"pepper{i}", [box("slab", [0, 0, 0], [1.15, 4.6, 4.5], "#e02c14", round=.55), E("bulge", [0, .2, 0], [1.6, 3.6, 3.4], "#ea3a1a", blend=.5)], at=[x, Y, 0], rotate=[r, i*8-4, 7]))
-    for i, (x, r) in enumerate([(-.75, -6), (3.45, 10)]):
-        kids = [cyl("disc", [0, 0, 0], 2.3, 1.35, "#8a3a86", axis="x", round=.6)]
+        if i < 5: meat.append(cube(f"meat{i}", [-11.0, -5.6, 0, 5.6, 11.0][i], r))
+    for i, (x, r) in enumerate([(-8.3, 12), (8.3, -8)]):
+        pep.append(grp(f"pepper{i}", [box("slab", [0, 0, 0], [1.3, 5.2, 5.1], "#ff3a18", round=.55), E("bulge", [0, .2, 0], [1.7, 4.2, 4.0], "#ff4c22", blend=.5)], at=[x, Y, 0], rotate=[r, i*8-4, 7]))
+    for i, (x, r) in enumerate([(-2.8, -6), (2.8, 10)]):
+        kids = [cyl("disc", [0, 0, 0], 2.55, 1.6, "#8a3a86", axis="x", round=.6)]
         kids += [torus(f"ring{k}", [s*.55, 0, 0], rr, .22, "#f0dcee", axis="x") for k, (s, rr) in enumerate([(-1, 1.5), (1, 1.5), (-1, .7), (1, .7)])]
-        kids += [torus("band", [0, 0, 0], 2.1, .25, "#f0dcee", axis="x")]
+        kids += [torus("band", [0, 0, 0], 2.35, .25, "#f0dcee", axis="x")]
         onion.append(grp(f"onion{i}", kids, at=[x, Y, 0], rotate=[r, 0, -6]))
-    yaw = 68
+    yaw = 92
     turn = lambda n, k: grp(n, k, rotate=[0, yaw, 0])
     write("kebab", "Shish kebab: seared cubes of meat, red pepper and red onion threaded on a pointed wooden skewer.",
           tags("kebab", ["shish kebab", "skewer", "kabob", "souvlaki"], {"Meat": "meat", "Vegetable_pepper": "vegetable", "Vegetable_onion": "vegetable", "Wood": "bamboo"}, setting=("kitchen", "home")),
           [cm("Meat", [turn("cubes", meat)], .5), cm("Vegetable_pepper", [turn("peppers", pep)], .3), cm("Vegetable_onion", [turn("onions", onion)], .35), cm("Wood", [turn("stick", stick)], .6)])
 
 
-ALL = {f.__name__: f for f in (arepa, baked_potato, boiled_egg, churros, curry, dumplings, empanada, enchiladas, falafel, fish_and_chips, fried_chicken, guacamole, ham, hummus, kebab)}
+# ------------------------------------------------------------------ mashed potatoes
+def mashed_potatoes():
+    rnd = random.Random(23)
+    M, M2, M3 = "#fdf0b8", "#fff6cc", "#f6e4a2"
+    mound = [lathe("base", [0, 0, 0], [[8.6, .55], [8.9, 1.5], [7.6, 3.0], [5.6, 4.1], [2.5, 4.6], [0, 4.7]], M)]
+    # soft folds round the foot and the shoulder, left by the spoon
+    for i in range(11):
+        a = i*360/11 + rnd.uniform(-8, 8)
+        for k, (r0, y0, r1, y1, th) in enumerate([(8.0, 1.5, 6.9, 3.0, 1.15), (6.2, 3.6, 4.9, 4.7, 1.0)]):
+            a0 = a + k*17
+            pt = lambda r, y, d, t: (sin(rd(a0+d))*r, y, cos(rd(a0+d))*r, t)
+            mound.append(spl(f"fold{i}_{k}", [pt(r0, y0 - .5, -24, .35), pt((r0+r1)/2 + .3, (y0+y1)/2, 0, th), pt(r1, y1, 26, .28)], [M2, M, M3][(i+k) % 3], blend=.45))
+    mound.append(E("well", [.2, 6.2, .3], [8.2, 3.6, 7.6], M3, mode="sub", blend=.7))
+    mound += [spl("crest", [(-5.2, 4.3, -1.2, .5), (-4.4, 5.6, -3.4, 1.0), (-1.6, 5.2, -4.9, .4)], M2, blend=.6),
+              spl("peak", [(-2.8, 4.8, -3.6, .9), (-2.2, 6.4, -3.6, .45), (-1.4, 6.9, -3.2, .2)], M2, blend=.5)]
+    melt = [E("pool", [.3, 4.35, .4], [6.4, .75, 5.8], "#ffd95a", blend=0), E("run", [2.6, 4.35, 2.3], [2.6, .65, 2.0], "#ffd95a", blend=.5)]
+    butter = [box("pat", [.2, 5.35, .1], [3.5, 1.45, 3.2], "#fff27c", round=.35, rotate=[3, 24, -3])]
+    write("mashed_potatoes", "Mashed potatoes: a soft swirled cream mound on a plate, a hollow on top with melted butter and a square pat of butter in it.",
+          tags("mashed_potatoes", ["mash", "mashed potato", "potato puree"], {"Ceramic": "ceramic", "Food": "vegetable", "Butter_melt": "butter", "Butter": "butter"}),
+          [cm("Ceramic", [plate(12.0, "#e8e3d8", "#c4ae8a")], .3), cm("Food", mound, .65), cm("Butter_melt", melt, .15), cm("Butter", butter, .35)])
+
+
+# ------------------------------------------------------------------ paella
+def paella():
+    rnd = random.Random(25)
+    IRON, RED = "#34353a", "#b4261c"
+    R = 17.0
+    pan = [grp("pan", [lathe("outer", [0, 0, 0], [[R*.84, 0], [R*.9, .5], [R, 4.6]], IRON), lathe("inner", [0, 0, 0], [[R*.82, .7], [R*.88, 1.2], [R-.55, 4.6], [R-.4, 6]], "#45464c", mode="sub")]),
+           torus("lip", [0, 4.55, 0], R-.3, .38, IRON)]
+    handles = [spl("handle", [(16.6, 3.6, -5.2, .55), (20.0, 4.5, -4.2, .6), (20.9, 4.7, 0, .6), (20.0, 4.5, 4.2, .6), (16.6, 3.6, 5.2, .55)], RED),
+               cyl("boss_a", [16.8, 3.6, -5.2], .9, 1.2, RED, axis="x", round=.4), cyl("boss_b", [16.8, 3.6, 5.2], .9, 1.2, RED, axis="x", round=.4)]
+    handles = [grp("handles", [grp("one", handles), grp("two", handles, rotate=[0, 180, 0])], rotate=[0, 28, 0])]
+    Y1, Y2, Y3 = "#f6b614", "#ffcc2a", "#e89c0c"
+    rice = [lathe("bed", [0, 0, 0], [[R*.83, .6], [R*.9, 1.6], [R*.93, 2.7], [R*.6, 3.2], [0, 3.35]], Y1)]
+    k = 0
+    for gx in range(-13, 14):
+        for gz in range(-13, 14):
+            x, z = gx*1.15 + (gz % 2)*.57 + rnd.uniform(-.35, .35), gz*1.15 + rnd.uniform(-.35, .35)
+            d = math.hypot(x, z)
+            if d > 15.3: continue
+            k += 1
+            if k % 4 == 3: continue
+            y = 3.3 - .6*(d/15.3)**2
+            rice.append(E(f"grain{k}", [x, y, z], [1.1, .7, .65], [Y1, Y2, Y2, Y3][rnd.randrange(4)], rot=[rnd.randint(-15, 15), rnd.randint(0, 180), rnd.randint(-15, 15)]))
+    shells, flesh = [], []
+    def mussel(i, x, z, yaw):
+        # two long pointed valves opened in a V, the pointed hinge toward +x
+        def valve(nm, rot, dy):
+            v = grp(nm, [E("out", [-4.2, 0, 0], [9.4, 2.6, 4.6], "#232a36"), E("tip", [-1.6, 0, 0], [3.8, 1.5, 2.2], "#232a36", blend=1.0),
+                         E("hollow", [-4.5, .8, 0], [8.2, 2.2, 3.7], "#5a6478", mode="sub"), box("half", [-4.5, 5.2, 0], [14, 10, 8], "#5a6478", mode="sub")], at=[0, dy, 0])
+            return grp(nm + "_hinge", [v], rotate=rot)
+        shells.append(grp(f"mussel{i}", [grp("pair", [valve("low", [0, 0, -4], 0), valve("lid", [-62, 0, -26], 0)])], at=[x, 4.5, z], rotate=[0, yaw, 0]))
+        flesh.append(grp(f"inside{i}", [E("body", [-4.6, -.15, 0], [5.0, 1.6, 2.6], "#f08a2c"), E("lip", [-5.6, .35, .2], [2.4, 1.0, 1.6], "#ffb04a", blend=.3)], at=[x, 4.5, z], rotate=[0, yaw, 0]))
+    for i, (cx, cz, yaw) in enumerate([(-8.6, -4.0, -24), (5.4, -8.6, 215), (-8.4, 6.4, 24), (10.0, 2.2, 168)]):
+        mussel(i, cx + 4.5*cos(rd(yaw)), cz - 4.5*sin(rd(yaw)), yaw)
+    def shrimp(n, at, yaw, f=1.0):
+        pts = [(-3.0, 0, 1.4, .55), (-2.4, .1, -1.6, .95), (.4, .25, -2.7, 1.3), (2.8, .25, -1.0, 1.6), (2.9, .2, 1.7, 1.45)]
+        col = "#f8784a"
+        body = [spl("body", pts, col), E("head", [2.6, .2, 2.3], [2.8, 2.4, 2.8], col, blend=.6)]
+        body += [torus(f"seg{i}", [x, y, z], r*1.0, .15, "#ffc4a0", axis="x") for i, (x, y, z, r) in enumerate([(-2.0, .15, -2.1, 1.0), (1.6, .25, -2.2, 1.45)])]
+        body[-2] = grp("s0", [torus("t", [0, 0, 0], 1.0, .16, "#ffc4a0", axis="x")], at=[-1.5, .15, -2.2], rotate=[0, 35, 0])
+        body[-1] = grp("s1", [torus("t", [0, 0, 0], 1.45, .16, "#ffc4a0", axis="x")], at=[1.7, .25, -2.2], rotate=[0, -40, 0])
+        body += [E(f"tail{s}", [-3.1 + s*.55, 0, 2.3], [.9, .45, 2.2], "#e8441e", rot=[0, s*28, 0], blend=.2) for s in (-1, 1)]
+        return grp(n, [grp("b", body, size=f)], at=at, rotate=[0, yaw, 0])
+    prawns = [shrimp("big", [1.8, 4.5, 6.4], 25, 1.25), shrimp("back", [-.6, 4.3, -8.6], 160, 1.0), shrimp("side", [3.8, 4.2, -2.4], -70, .85)]
+    pep, peas = [], []
+    for i, (x, z) in enumerate(scatter(rnd, 13, 12.5, 12.5, 4.2)):
+        pep.append(box(f"pep{i}", [x, 3.65, z], [2.3, .9, 1.1], ["#d8341a", "#e8481e"][i % 2], round=.5, rotate=[rnd.randint(-10, 10), rnd.randint(0, 180), rnd.randint(-10, 10)]))
+    for i, (x, z) in enumerate(scatter(rnd, 16, 13, 13, 3.0)):
+        peas.append(E(f"pea{i}", [x, 3.55, z], [1.05, 1.0, 1.05], ["#6c9c24", "#84b030"][i % 2]))
+    write("paella", "Paella in a wide black pan with two red handles: saffron yellow rice with mussels in their shells, curled prawns, red pepper and peas.",
+          tags("paella", ["seafood paella", "spanish rice", "paella pan"], {"Iron": "steel", "Iron_handles": "steel", "Rice": "rice", "Shell": "shell", "Fish": "fish", "Vegetable": "vegetable"}),
+          [cm("Iron", pan, .4, .5), L("Iron_handles", [grp("h_cm", handles, size=.01)], .35, .3), cm("Rice", rice, .7), cm("Shell", shells, .25), cm("Fish", flesh + prawns, .35), cm("Vegetable", pep + peas, .45)])
+
+
+# ------------------------------------------------------------------ ramen
+def ramen():
+    rnd = random.Random(27)
+    R, H = 11.0, 10.0
+    W, W2 = "#ede8de", "#d8d0c0"
+    dish = [grp("shell", [lathe("foot", [0, 0, 0], [[4.6, 0], [4.9, 1.0], [4.4, 1.2]], W2),
+                          lathe("outer", [0, 0, 0], [[4.2, .8], [7.4, 2.4], [9.7, 5.0], [10.75, 7.8], [R, H]], W),
+                          lathe("inner", [0, 0, 0], [[3.4, 2.0], [6.8, 3.3], [9.0, 5.6], [10.1, 8.0], [R-.45, H+1]], "#e6dfd0", mode="sub")]),
+            torus("lip", [0, H, 0], R-.25, .34, W2)]
+    N, N2, N3 = "#f4cc6a", "#ffdc80", "#eab850"
+    noodles = [lathe("nest", [0, 0, 0], [[6.0, 3.0], [8.9, 5.8], [9.6, 7.3], [6.0, 7.9], [0, 8.1]], "#d29a3a")]
+    for i in range(22):
+        z = -7.5 + 15.0*((i*7) % 22)/21 + rnd.uniform(-.4, .4)
+        x0 = math.sqrt(max(1, 86 - z*z))*.95
+        ph = rnd.uniform(0, 6)
+        pts = [(-x0 + 2*x0*k/4, 8.0 + .55*sin(ph + k*1.9) + .5*(1 - (z/9.5)**2), z + 1.1*sin(ph + k*1.6), .3) for k in range(5)]
+        noodles.append(grp(f"n{i}", [spl("noodle", pts, [N, N2, N, N3][i % 4])], rotate=[0, (-22, 14, 4)[i % 3], 0]))
+    pork, fat = [], []
+    def chashu(n, at, rot, w):
+        pork.append(grp(n, [cyl("rind", [0, 0, 0], w, 1.0, "#8c4a20", round=.5), cyl("meat", [0, .12, 0], w-.45, 1.0, "#d8917a", round=.3)], at=at, rotate=rot))
+        fat.append(grp(n + "_f", [spl("swirl", [(-w*.55, .58, .5, .2), (-.2, .62, w*.55, .24), (w*.55, .6, .1, .2), (.3, .6, -w*.4, .14)], "#f8e0cc"), E("eye", [-.6, .58, -.5], [1.8, .24, 1.3], "#b86a50"), E("streak", [.9, .62, .8], [2.4, .2, .5], "#f8e0cc", rot=[0, 40, 0])], at=at, rotate=rot))
+    chashu("slice_back", [-4.6, 9.1, -1.2], [12, 0, -8], 3.5)
+    chashu("slice_front", [-4.7, 9.6, 2.6], [20, 0, -12], 3.7)
+    def egg_half():
+        white = grp("white", [E("egg", [0, 0, 0], [5.2, 3.6, 6.4], "#fdf6e4"), box("cut", [0, 5, 0], [9, 10, 10], "#fdf6e4", mode="sub"),
+                              E("cup", [0, 0, .2], [2.9, 1.6, 3.1], "#ffa814", mode="sub")])
+        yolk = grp("yolk", [E("y", [0, -.15, .2], [2.95, .8, 3.15], "#ffa814"), E("soft", [0, .2, .2], [1.6, .35, 1.8], "#ff8408")])
+        return grp("egg_half", [white, yolk], at=[5.2, 10.1, 1.4], rotate=[30, -22, 10])
+    nori = [box("sheet_a", [.6, 11.6, -6.6], [5.4, 8.6, .45], "#34502a", rotate=[-16, 14, -7], round=.15),
+            box("sheet_b", [5.0, 11.0, -5.4], [5.2, 8.0, .45], "#446234", rotate=[-18, -20, 9], round=.15)]
+    herbs = [E("heart", [.4, 9.3, .6], [1.6, 1.0, 1.6], "#4a8a24")]
+    for i in range(11):
+        a = i*33 + 10
+        d = 1.5 + (i % 3)*.35
+        herbs.append(E(f"leaf{i}", [.4 + sin(rd(a))*d, 9.25 + (i % 2)*.45, .6 + cos(rd(a))*d], [.85, .35, 2.3], ["#4f9428", "#66aa30", "#3c7a1e"][i % 3], rot=[-14, a, 0]))
+    write("ramen", "Ramen bowl: wavy noodles with two rolled pork slices, half a soft egg, two sheets of nori and a sprig of greens; the game fills in the broth.",
+          tags("ramen", ["noodle soup", "ramen bowl", "noodles"], {"Ceramic": "ceramic", "Food_noodles": "food", "Meat": "pork", "Meat_fat": "pork", "Food_egg": "food", "Vegetable_nori": "seaweed", "Herb": "herb"},
+               sockets={"broth": {"for": "stew", "at": [0, .078, 0], "size": .19}}),
+          [cm("Ceramic", dish, .3), cm("Food_noodles", noodles, .45), cm("Meat", pork, .5), cm("Meat_fat", fat, .45), cm("Food_egg", [egg_half()], .35), cm("Vegetable_nori", nori, .6), cm("Herb", herbs, .6)])
+
+
+# ------------------------------------------------------------------ sausages
+def sausages():
+    rnd = random.Random(29)
+    SK, DARK, HI = "#c25e22", "#6e2a0a", "#c4662a"
+    links = []
+    for i, (cx, cz, lift) in enumerate([(-4.9, -1.6, 0), (.2, .1, .05), (5.2, 1.9, 0)]):
+        def body(nm, col, grow=0.0):
+            r = 1.95 + grow
+            return grp(nm, [spl("s", [(-6.8, 0, -.7, r*.95), (-3.4, 0, .25, r), (0, 0, .7, r), (3.4, 0, .25, r), (6.8, 0, -.7, r*.95)], col)])
+        marks = grp("marks", [body("skin", DARK, .025), grp("bars", [box("bar", [x, 1.6, 0], [.55, 3.0, 8.0], DARK, rotate=[0, 36, 0]) for x in (-4.6, -2.0, .6, 3.2, 5.6)], mode="intersect")])
+        knots = [E(f"knot{s}", [s*8.55, -.1, -1.05], [.9, .9, .9], "#7a3410", blend=.45) for s in (-1, 1)]
+        shine = E("warm", [0, 1.45, 1.2], [9.0, 1.2, 1.4], HI, blend=.2) if False else None
+        links.append(grp(f"sausage{i}", [body("casing", [SK, "#cc6a28", "#b8581e"][i])] + knots + [marks], at=[cx, 2.55 + lift, cz], rotate=[0, 70, 0]))
+    links = [grp("row", links, size=.89, at=[0, .28, 0])]
+    write("sausages", "Three plump grilled sausages with dark griddle stripes lying side by side on a plate.",
+          tags("sausages", ["sausage", "bangers", "bratwurst", "hot sausages"], {"Ceramic": "ceramic", "Meat": "pork"}),
+          [cm("Ceramic", [plate(11.6, "#eae4d6", "#c49862")], .3), cm("Meat", links, .28)])
+
+
+# ------------------------------------------------------------------ scrambled eggs
+def scrambled_eggs():
+    rnd = random.Random(33)
+    Y = ["#ffd844", "#ffdc50", "#ffd440", "#ffe260"]
+    curds = [E("bed", [0, 1.6, 0], [14.6, 2.2, 11.8], Y[0])]
+    def height(x, z): return 1.2 + 3.6*max(0, 1 - (x/8.6)**2 - (z/7.0)**2)
+    for i, (x, z) in enumerate(scatter(rnd, 40, 7.6, 6.1, 1.85)):
+        y = height(x, z)
+        c = Y[rnd.randrange(4)]
+        a, b = rnd.uniform(2.4, 3.6), rnd.uniform(1.8, 2.7)
+        kids = [E("a", [0, 0, 0], [a, rnd.uniform(1.5, 2.2), b], c)]
+        for k in range(3):
+            kids.append(E(f"b{k}", [rnd.uniform(-1.1, 1.1), rnd.uniform(-.1, .65), rnd.uniform(-.9, .9)], [rnd.uniform(1.1, 1.9), rnd.uniform(.9, 1.4), rnd.uniform(1.0, 1.7)], c, blend=.35))
+        curds.append(grp(f"curd{i}", kids, at=[x, max(1.9, y-.1), z], rotate=[rnd.randint(-18, 18), rnd.randint(0, 180), rnd.randint(-18, 18)], blend=.3))
+    herbs = []
+    for i, (x, z) in enumerate([(-1.0, -.6), (-.1, -1.2), (.3, .3), (1.3, -.5), (-1.7, .7), (2.8, 1.3), (-3.2, -1.8), (.8, 2.4), (-.3, -2.8)]):
+        y = height(x, z) + .7
+        herbs.append(grp(f"sprig{i}", [E("l", [0, 0, 0], [1.2, .5, .7], ["#3f8a22", "#5aa030"][i % 2]), E("m", [.3, 0, .4], [.6, .45, .9], "#4a9426", blend=.15)], at=[x, y, z], rotate=[rnd.randint(-15, 15), rnd.randint(0, 180), 0]))
+    write("scrambled_eggs", "Scrambled eggs: a soft heap of yellow curds with chopped parsley on a white plate.",
+          tags("scrambled_eggs", ["eggs", "scramble", "breakfast eggs"], {"Ceramic": "ceramic", "Food": "food", "Herb": "herb"}),
+          [cm("Ceramic", [plate(12.2, "#f7f5f0", None)], .3), cm("Food", curds, .45), cm("Herb", herbs, .6)])
+
+
+ALL = {f.__name__: f for f in (arepa, baked_potato, boiled_egg, churros, curry, dumplings, empanada, enchiladas, falafel, fish_and_chips, fried_chicken, guacamole, ham, hummus, kebab, mashed_potatoes, paella, ramen, sausages, scrambled_eggs)}
 
 if __name__ == "__main__":
     for n in (sys.argv[1:] or ALL):

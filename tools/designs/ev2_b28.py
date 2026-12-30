@@ -52,19 +52,15 @@ def plate(R, color="#f3efe6", line=None):
 
 def lemon(n, R, t):
     """Lemon slice, faces toward +-z, centred on the origin."""
-    wheel = [cyl("rind", [0, 0, 0], R, t, "#f2c41c", axis="z", round=.25),
-             cyl("pith_cut", [0, 0, 0], R*.86, t+1, "#fff6c4", axis="z", mode="sub")]
-    inner = [cyl("pith", [0, 0, 0], R*.87, t*.86, "#fff6c4", axis="z"),
-             grp("segments", [grp("seg", [cyl("s", [0, 0, 0], R*.77, t*1.06, "#ffe566", axis="z"),
-                                          box("a", [0, 0, 0], [3*R, 3*R, t*2], "#ffe566", mode="intersect", rotate=[0, 0, 0])], at=[0, 0, 0])]),
-             ]
-    segs = []
+    rind = [cyl("rind", [0, 0, 0], R, t, "#f6c81c", axis="z", round=.25), cyl("pith_cut", [0, 0, 0], R*.87, t+1, "#fff6c4", axis="z", mode="sub")]
+    out = [grp("rindg", rind), cyl("pith", [0, 0, 0], R*.88, t*.86, "#fff6c4", axis="z"),
+           cyl("pulp", [0, 0, 0], R*.77, t*1.02, "#ffdc3a", axis="z")]
     for i in range(8):
-        a = math.radians(i*45 + 22)
-        u = (math.cos(a), math.sin(a))
-        segs.append(tube(f"j{i}", [u[0]*R*.18, u[1]*R*.18, 0], [u[0]*R*.62, u[1]*R*.62, 0], t*.0 + R*.135, "#ffd83a"))
-    flesh = [grp("pulp", segs), box("slab", [0, 0, 0], [3*R, 3*R, t*1.02], "#ffd83a", mode="intersect")]
-    return grp(n, [grp("rindg", wheel), cyl("pith", [0, 0, 0], R*.87, t*.86, "#fff6c4", axis="z"), grp("flesh", flesh)])
+        a = math.radians(i*45)
+        out.append(tube(f"m{i}a", [0, 0, t*.5], [R*.78*math.cos(a), R*.78*math.sin(a), t*.5], R*.045, "#fff6c4"))
+        out.append(tube(f"m{i}b", [0, 0, -t*.5], [R*.78*math.cos(a), R*.78*math.sin(a), -t*.5], R*.045, "#fff6c4"))
+    out.append(cyl("core", [0, 0, 0], R*.13, t*1.14, "#fff6c4", axis="z"))
+    return grp(n, out)
 
 
 # ------------------------------------------------------------------ pomegranate
@@ -75,7 +71,7 @@ def pomegranate():
         for i in range(6):
             a = math.radians(i*60 + 10)
             u = (math.cos(a), math.sin(a))
-            kids.append(tube(f"point{i}", [u[0]*.72*s, .5*s, u[1]*.72*s], [u[0]*1.45*s, 2.15*s, u[1]*1.45*s], .46*s, TAN if i % 2 else "#d8a056", cone=.85))
+            kids.append(spl(f"point{i}", [(u[0]*.62*s, .45*s, u[1]*.62*s, .5*s), (u[0]*.95*s, 1.35*s, u[1]*.95*s, .3*s), (u[0]*1.4*s, 2.1*s, u[1]*1.4*s, .08*s)], TAN if i % 2 else "#d8a056", blend=.15))
         kids.append(cyl("throat", [0, 1.05*s, 0], .68*s, .9*s, BR, mode="sub"))
         kids.append(cyl("floor", [0, .7*s, 0], .75*s, .3*s, BR))
         return turned(n, kids, rot, at)
@@ -97,9 +93,9 @@ def pomegranate():
             a = 2*math.pi*(i + .3*(ring_r > 2))/n + ring_r
             deg = math.degrees(a) % 360
             if ring_r > 1 and min(abs((deg - m + 180) % 360 - 180) for m in (95, 215, 335)) < 9*2.4/ring_r: continue
-            d = .80 if ring_r < 2.6 else .72
+            d = .92 if ring_r < 2.6 else .80
             seeds.append(ball(f"seed{k}", [ring_r*math.cos(a) + rnd.uniform(-.08, .08), ring_r*math.sin(a) + rnd.uniform(-.08, .08), rnd.uniform(.02, .2)],
-                              [d, d*1.08, .7], rnd.choice([RED, DARK, "#b8172e", "#d42a3c"])))
+                              [d, d*1.1, .85], rnd.choice([RED, DARK, "#b8172e", "#d42a3c"])))
             k += 1
     def place(n, kids): return turned(n, kids, [-28, -20, 0], [3.1, 3.4, 1.7])
     fruit = w + [place("half", half), place("half_crown", [crown("c2", [.4, R*.93, -1.6], [-24, 0, -18], .8)])]
@@ -114,46 +110,42 @@ def pomegranate():
 def star_fruit():
     Y, Y2, EDGE, FL, FL2 = "#f8c81a", "#ffd92e", "#b9c22c", "#ffe566", "#fff2a6"
     L_ = 11.6
-    ribs = []
+    def starp(n, r, h, c, st, **k):
+        return S("polygon", n, [0, 0, 0], [2*r, h, 2*r], c, points=5, star=st, **k)
+    whole = [ball("core", [0, 0, 0], [10.8, 3.6, 3.6], Y)]
     for i, a in enumerate((8, 80, 152, 224, 296)):
-        u = math.radians(a)
-        ribs.append(turned(f"rib{i}", [ball("fin", [0, 1.45, 0], [L_, 3.4, 1.75], Y if i % 2 else Y2, blend=0),
-                                       spl("edge", [(-4.9, 2.1, 0, .14), (-2.6, 2.95, 0, .24), (.8, 3.1, 0, .26), (4.3, 2.4, 0, .15)], EDGE, blend=.3)], [a, 0, 0]))
-    whole = [ball("core", [0, 0, 0], [10.6, 3.2, 3.2], Y)] + [{**r, "blend": .45} for r in ribs]
-    whole += [ball("stem", [-5.55, 0, 0], [.75, .9, .9], "#7c6a24", blend=.2), ball("tip", [5.6, 0, 0], [.7, .7, .7], "#a2a82a", blend=.3)]
-    body = turned("whole", whole, [0, 24, 2], [-1.5, 3.05, -1.3])
-    def star(c, r, w, z0=0, z1=1):
-        kids = []
-        for i in range(5):
-            a = math.radians(90 + i*72)
-            kids.append(tube(f"arm{i}", [0, 0, 0], [r*math.cos(a), r*math.sin(a), 0], w, c, cone=.72, blend=.25))
-            kids.append(ball(f"tip{i}", [r*.93*math.cos(a), r*.93*math.sin(a), 0], w*.66, c, blend=.3))
-        return kids
+        whole.append(turned(f"rib{i}", [ball("fin", [0, 1.8, 0], [11.6, 4.6, 1.9], Y if i % 2 else Y2),
+                                        spl("edge", [(-4.6, 2.85, 0, .2), (-2.4, 3.9, 0, .38), (.6, 4.14, 0, .4), (4.1, 3.3, 0, .2)], EDGE, blend=.2)], [a, 0, 0], blend=.3))
+    whole += [ball("stem", [-5.6, 0, 0], [.8, .9, .9], "#7c6a24", blend=.3), ball("tip", [5.7, 0, 0], [.7, .7, .7], "#a2a82a", blend=.3)]
+    body = turned("whole", [turned("roll", whole, [16, 0, 0])], [0, 28, 3], [-1.7, 3.4, -1.6])
     thick = 1.15
-    slab = lambda c, t=thick: box("slab", [0, 0, 0], [14, 14, t], c, mode="intersect", round=.0)
-    slice_ = [grp("skin", star(Y, 3.9, 1.55) + [slab(Y)]),
-              grp("flesh", star(FL, 3.45, 1.18) + [slab(FL, thick + .14)]),
-              cyl("centre", [0, 0, 0], .85, thick + .22, FL2, axis="z", round=.3)]
+    def arms(c, k, t):
+        out = [cyl("hub", [0, 0, 0], 1.9*k, t, c, axis="z")]
+        for i in range(5):
+            out.append(turned(f"arm{i}", [ball("a", [2.0*k, 0, 0], [4.3*k, 2.05*k, 6], c)], [0, 0, 90 + i*72], blend=.35))
+        out.append(box("slab", [0, 0, 0], [14, 14, t], c, mode="intersect"))
+        return out
+    slice_ = [grp("skin", arms(Y, 1.0, thick)), grp("flesh", arms(FL, .84, thick + .18)),
+              cyl("centre", [0, 0, 0], .85, thick + .26, FL2, axis="z", round=.3)]
     for i in range(5):
         a = math.radians(90 + i*72)
-        slice_.append(tube(f"vein{i}", [0, 0, thick/2 + .03], [2.5*math.cos(a), 2.5*math.sin(a), thick/2 + .03], .16, FL2, cone=.6))
+        slice_.append(tube(f"vein{i}", [0, 0, thick/2 + .06], [1.9*math.cos(a), 1.9*math.sin(a), thick/2 + .06], .1, FL2))
         b = a + math.radians(36)
-        slice_.append(turned(f"pip{i}", [ball("p", [1.05, 0, 0], [.85, .28, .2], "#b08a20")], [0, 0, math.degrees(b)], [0, 0, thick/2 + .08]))
-    sl = turned("slice", slice_, [-16, -8, 3], [3.3, 3.3, 2.2])
+        slice_.append(turned(f"pip{i}", [ball("p", [1.0, 0, 0], [.85, .3, .2], "#b08a20")], [0, 0, math.degrees(b)], [0, 0, thick/2 + .09]))
+    sl = turned("slice", slice_, [-20, -10, 0], [3.3, 3.2, 2.4])
     emit("star_fruit", "A whole ribbed yellow star fruit with a star-shaped slice leaning against it.",
-         "star_fruit", ["starfruit", "carambola", "star fruit slice"], {"Fruit": "fruit"}, [cm("Fruit", [body, sl], .35)])
+         "star_fruit", ["starfruit", "carambola", "star fruit slice"], {"Fruit": "fruit"}, [cm("Fruit", [body, sl], .35, k=.9)])
 
 
 # ------------------------------------------------------------------ sweet potato
 def sweet_potato():
-    SK, SK2, EYE, END = "#c0603e", "#d27a50", "#8a3c28", "#d8ad7a"
+    SK, SK2, EYE, END = "#c46448", "#d27a50", "#8a3c28", "#d8ad7a"
     body = [lathe("root", [0, 0, 0], [[.45, -9.3], [1.15, -8.4], [2.3, -6.6], [3.55, -3.8], [3.95, -.6], [3.9, 2.0], [3.35, 5.0], [2.2, 7.4], [1.1, 8.7], [.55, 9.5]], SK),
-            ball("belly", [.45, -1.2, .1], [7.6, 9.5, 7.6], SK, blend=1.6),
+            ball("belly", [.75, -1.6, .1], [7.6, 9.5, 7.6], SK, blend=1.6),
             ball("hip", [-.35, 3.4, -.15], [6.8, 7.0, 6.8], SK, blend=1.6)]
     parts = [grp("body", body)]
     skin = lambda c: [lathe("root", [0, 0, 0], [[.55, -9.35], [1.25, -8.4], [2.42, -6.6], [3.67, -3.8], [4.07, -.6], [4.02, 2.0], [3.47, 5.0], [2.32, 7.4], [1.2, 8.7], [.6, 9.55]], c),
-                      ball("belly", [.45, -1.2, .1], [7.84, 9.74, 7.84], c, blend=1.6), ball("hip", [-.35, 3.4, -.15], [7.04, 7.24, 7.04], c, blend=1.6)]
-    parts.append(clip("light", [ball("a", [-2.5, -2, 3], [4, 8, 3.4], SK2), ball("b", [2.8, 3.5, 2.4], [3.4, 5.5, 4], SK2, blend=.8)], skin(SK2)))
+                      ball("belly", [.75, -1.6, .1], [7.84, 9.74, 7.84], c, blend=1.6), ball("hip", [-.35, 3.4, -.15], [7.04, 7.24, 7.04], c, blend=1.6)]
     eyes = []
     rnd = random.Random(5)
     for i, (y, a) in enumerate([(-5.8, 20), (-3.6, 75), (-1.5, -5), (.2, 55), (1.9, 100), (3.2, 15), (5.3, 70), (-2.6, 160), (2.4, 215), (-4.4, 280), (4.4, 300), (.8, 140)]):
@@ -180,21 +172,21 @@ def tiramisu():
         for s in (1, -1):
             for i in range(4):
                 x = -3.1 + i*2.08 + rnd.uniform(-.15, .15)
-                sponge.append(ball(f"f{li}{s}{i}", [x, y + rnd.uniform(-.05, .15), s*(D/2 - .45)], [2.3, 1.35 + rnd.uniform(-.15, .2), 1.15], (SP2, SP)[(i + li) % 2], blend=.15))
+                sponge.append(ball(f"f{li}{s}{i}", [x, y + rnd.uniform(-.1, .3), s*(D/2 - .3)], [2.3, 1.7 + rnd.uniform(-.2, .3), 1.15], (SP2, SP)[(i + li) % 2], blend=.15))
             for i in range(3):
                 z = -2.4 + i*2.4 + rnd.uniform(-.15, .15)
-                sponge.append(ball(f"s{li}{s}{i}", [s*(W/2 - .45), y + rnd.uniform(-.05, .15), z], [1.15, 1.35 + rnd.uniform(-.15, .2), 2.4], (SP2, SP)[(i + li) % 2], blend=.15))
+                sponge.append(ball(f"s{li}{s}{i}", [s*(W/2 - .3), y + rnd.uniform(-.1, .3), z], [1.15, 1.7 + rnd.uniform(-.2, .3), 2.4], (SP2, SP)[(i + li) % 2], blend=.15))
     soak = [box(f"soak{li}", [0, y - .45, 0], [W + .34, .22, D + .34], SP3, round=.3) for li, y in enumerate((1.25, 3.45))]
     cocoa = [box("dust", [0, 5.8, 0], [W + .1, .62, D + .1], CO, round=.35)]
     for i in range(14):
-        cocoa.append(ball(f"mound{i}", [rnd.uniform(-3.2, 3.2), 5.9, rnd.uniform(-2.7, 2.7)], [rnd.uniform(2, 3), rnd.uniform(.55, .75), rnd.uniform(1.8, 2.6)], CO if i % 3 else CO2, blend=.35))
+        cocoa.append(ball(f"mound{i}", [rnd.uniform(-3.2, 3.2), 5.9, rnd.uniform(-2.7, 2.7)], [rnd.uniform(2, 3), rnd.uniform(.75, 1.0), rnd.uniform(1.8, 2.6)], CO if i % 3 else CO2, blend=.35))
     spots = [ball(f"d{i}", [x, .5, z], [d, .14, d*.8], CO2) for i, (x, z, d) in enumerate(
         [(5.0, 2.6, 1.0), (5.7, 1.0, .5), (4.2, 4.6, .6), (2.3, 4.9, .9), (-.6, 5.0, .45), (-3.8, 4.4, .55), (-5.3, 2.2, .4), (5.2, -2.2, .7), (3.4, 5.4, .35), (6.2, 2.9, .35), (1.0, 5.8, .35), (-5.5, -1.5, .45)])]
     spots.append(ball("edge", [3.0, .5, 3.3], [3.8, .14, 1.8], CO2))
     spot = lambda kids: turned("piece", kids, [0, -30, 0])
     emit("tiramisu", "A square of tiramisu with layers of soaked sponge fingers and cream under a cocoa top, on a white plate dusted with cocoa.",
          "tiramisu", ["tiramisu slice", "italian dessert", "coffee cake dessert"], {"Ceramic": "porcelain", "Cream": "food", "Sponge": "bread", "Cocoa": "chocolate"},
-         [cm("Ceramic", plate(8.4, "#f2eee6"), .3), cm("Cream", [spot(cream)], .6), cm("Sponge", [spot(sponge + soak)], .85), cm("Cocoa", [spot(cocoa)] + spots, .95)])
+         [cm("Ceramic", plate(8.4, "#f2eee6"), .3, k=.95), cm("Cream", [spot(cream)], .6, k=.95), cm("Sponge", [spot(sponge + soak)], .85, k=.95), cm("Cocoa", [spot(cocoa)] + spots, .95, k=.95)])
 
 
 # ------------------------------------------------------------------ turnip
@@ -204,19 +196,20 @@ def turnip():
         return [ball("b", [0, 0, 0], [11.4 + g, 9.8 + g, 11.0 + g], c), ball("top", [0, 1.6, 0], [8.4 + g, 7.6 + g, 8.2 + g], c, blend=1.2),
                 ball("low", [0, -3.3, 0], [5.4 + g, 4.2 + g, 5.4 + g], c, blend=1.6)]
     bulb = [grp("body", body(W))]
-    bulb.append(clip("purple", [box("cap", [0, 6.4, 0], [16, 10, 16], P), ball("drip1", [-3, 1.4, 4.6], [4.2, 3.6, 4], P), ball("drip2", [3.4, .9, 3.8], [3.4, 4.4, 4], P), ball("drip3", [1.0, 1.0, -5], [5, 3.4, 4], P)], body(P, .14)))
-    bulb.append(clip("blush", [ball("b1", [-2.2, 2.6, 4.4], [2.6, 2.0, 3], P2), ball("b2", [3.6, 3.4, 2.4], [3, 1.6, 3], P2)], body(P2, .2)))
+    lil = "#c08ab4"
+    bulb.append(clip("lilac", [turned("c", [box("cap", [0, 5.6, 0], [20, 11, 20], lil)], [17, 0, 3])], body(lil, .08)))
+    bulb.append(clip("purple", [turned("c", [box("cap", [0, 6.6, 0], [20, 10, 20], P)], [7, 0, 10])], body(P, .16)))
     bulb.append(ball("scar", [0, 4.85, 0], [3.6, 1.2, 3.6], "#9a8a50", blend=.5))
     tilt = turned("bulb", bulb, [0, 0, -18], [0, 5.3, 0])
-    root = spl("taproot", [(-1.3, 1.6, .3, 1.05), (-4.6, .75, 1.4, .6), (-7.8, .42, 1.2, .34), (-11.2, .3, 2.4, .22)], ROOT_, blend=.7)
-    hairs = [spl(f"hair{i}", p, "#dcc894") for i, p in enumerate([[(-6.2, .55, 1.3, .17), (-7.0, .25, 2.6, .12)], [(-8.4, .4, 1.3, .16), (-9.6, .2, .2, .11)], [(-4.6, .75, 1.4, .18), (-5.3, .22, .1, .11)]])]
+    root = spl("taproot", [(-1.3, 1.6, .3, 1.2), (-4.4, .75, 1.5, .65), (-6.8, .42, .5, .38), (-9.4, .3, 1.6, .25), (-11.0, .28, 3.4, .16)], ROOT_, blend=.7)
+    hairs = [spl(f"hair{i}", p, "#dcc894") for i, p in enumerate([[(-5.8, .55, 1.0, .17), (-6.6, .25, 2.4, .12)], [(-8.2, .38, 1.0, .16), (-9.2, .2, -.4, .11)], [(-4.6, .75, 1.4, .18), (-5.3, .22, .1, .11)]])]
     stalks, leaves = [], []
     top = (1.45, 9.7, 0)
     def leaf(n, at, rot, s):
         kids = [ball("blade", [0, 1.2*s, 0], [2.2*s, 3.6*s, .55], LF)]
         for i, (x, y, w, h, a) in enumerate([(-1.05, .7, 1.6, 1.25, 30), (1.05, .8, 1.6, 1.25, -30), (-1.2, 2.0, 1.7, 1.3, 40), (1.2, 2.1, 1.7, 1.3, -40), (0, 3.0, 1.6, 1.7, 0)]):
             kids.append(turned(f"lobe{i}", [ball("l", [0, 0, 0], [w*s, h*s, .5], LF2 if i % 2 else LF, blend=0)], [(-1)**i*10, 0, a], [x*s, y*s, 0]))
-        kids.append(tube("rib", [0, -.8*s, .2], [0, 3.1*s, .2], .17*s, ST2, cone=.5))
+        kids.append(tube("rib", [0, -.8*s, .2], [0, 2.3*s, .2], .17*s, ST2, cone=.5))
         return turned(n, kids, rot, at)
     for i, (mid, end, rot, s) in enumerate([((.9, 12.4, .2), (-.8, 14.4, .4), (0, 10, 24), 1.05), ((2.8, 12.6, .4), (3.1, 15.2, .9), (6, -10, -6), 1.2),
                                             ((3.6, 11.4, -.3), (6.4, 13.0, -.4), (-4, 0, -52), 1.1), ((2.0, 11.8, -1.4), (2.0, 13.8, -2.8), (-26, 0, 4), .95)]):
@@ -229,18 +222,18 @@ def turnip():
 
 # ------------------------------------------------------------------ baguette
 def baguette():
-    C, C2, LT, DK, CRUMB = "#d98e36", "#e8a94e", "#f4cc7e", "#a85c1c", "#f6d695"
-    prof = [[.6, -30], [2.2, -29.4], [3.2, -27.6], [3.65, -23], [3.8, -10], [3.9, 2], [3.75, 16], [3.55, 24], [3.05, 28], [2.0, 29.8], [.6, 30.4]]
-    skin = lambda c, g=0: turned("sk", [lathe("loaf", [0, 0, 0], [[r + g, h] for r, h in prof], c)], [0, 0, -90], [0, 3.6, 0])
-    loaf = [turned("loaf", [lathe("loaf", [0, 0, 0], prof, C)], [0, 0, -90], [0, 3.6, 0]), box("sole", [0, -5, 0], [80, 10, 20], DK, mode="sub")]
-    loaf.append(clip("top_gold", [box("t", [0, 9.4, 0], [56, 6, 5.4], C2, round=.6), ball("g1", [-12, 6, 3], [14, 3, 3], C2), ball("g2", [14, 6, -3], [12, 3, 3], C2)], [skin(C2, .07)]))
+    C, C2, LT, DK, CRUMB = "#e49c42", "#f0b65a", "#fad88c", "#b0641e", "#fbe0a2"
+    prof = [[.8, -30], [3.0, -29.3], [4.3, -27.2], [4.9, -22.5], [5.1, -10], [5.25, 2], [5.05, 16], [4.8, 24], [4.1, 28], [2.7, 29.8], [.8, 30.4]]
+    skin = lambda c, g=0: turned("sk", [lathe("loaf", [0, 0, 0], [[r + g, h] for r, h in prof], c)], [0, 0, -90], [0, 4.8, 0])
+    loaf = [turned("loaf", [lathe("loaf", [0, 0, 0], prof, C)], [0, 0, -90], [0, 4.8, 0]), box("sole", [0, -5, 0], [80, 10, 20], DK, mode="sub")]
+    loaf.append(clip("top_gold", [box("t", [0, 12.2, 0], [56, 7, 7], C2, round=.6)], [skin(C2, .07)]))
     slashes, ears = [], []
     for i, x in enumerate((-19.5, -6.5, 6.5, 19.5)):
         # a bite out of the crust, running aslant along the top
-        slashes.append(turned(f"cut{i}", [ball("bite", [0, 0, 0], [13.6, 2.3, 2.9], CRUMB)], [0, 17, 0], [x, 7.75, 0]) | {"mode": "sub"})
-        ears.append(spl(f"ear{i}", [(x - 6.4, 6.6, 1.55, .25), (x - 2.6, 7.6, -.35, .62), (x + 2.4, 7.55, -1.75, .6), (x + 6.4, 6.6, -2.0, .22)], C2, blend=.55))
-        ears.append(spl(f"crust{i}", [(x - 5.0, 7.15, .9, .16), (x - 1.8, 7.95, -.55, .3), (x + 2.2, 7.9, -1.85, .28), (x + 5.0, 7.1, -2.2, .14)], DK, blend=.25))
-        ears.append(turned(f"crumb{i}", [ball("c", [0, 0, 0], [8.0, .55, 1.3], LT)], [0, 17, 0], [x + .2, 6.68, .15]))
+        slashes.append(turned(f"cut{i}", [ball("bite", [0, 0, 0], [14.4, 3.6, 5.2], CRUMB)], [0, 22, 0], [x, 10.3, 0]) | {"mode": "sub"})
+        ears.append(spl(f"ear{i}", [(x - 6.8, 8.7, 2.8, .35), (x - 2.6, 9.9, -.1, 1.15), (x + 2.4, 9.9, -2.5, 1.1), (x + 6.8, 8.7, -3.2, .3)], C2, blend=.8))
+        ears.append(spl(f"crust{i}", [(x - 5.6, 9.4, 1.6, .25), (x - 1.9, 10.65, -.6, .5), (x + 2.2, 10.6, -2.7, .46), (x + 5.6, 9.3, -3.4, .2)], DK, blend=.3))
+        ears.append(turned(f"crumb{i}", [ball("c", [0, 0, 0], [10.0, 1.0, 2.8], LT)], [0, 22, 0], [x + .2, 8.3, .4]))
     w = [turned("bag", loaf[:2] + [loaf[2]] + slashes + ears, [0, 30, 0])]
     emit("baguette", "A long golden French baguette with four slanted scores opening to pale crumb under crisp ears.",
          "baguette", ["french bread", "french stick", "stick of bread"], {"Bread": "bread"}, [cm("Bread", w, .7)])
@@ -248,28 +241,29 @@ def baguette():
 
 # ------------------------------------------------------------------ bread
 def bread():
-    C, C2, LT, DK, FL, CRUMB = "#b9692a", "#d08a3c", "#e9b766", "#8a4516", "#f3e3c4", "#e3a85a"
+    C, C2, LT, DK, FL, CRUMB = "#c87a32", "#dc9a48", "#f0c272", "#94501c", "#ecd4ac", "#ecb868"
     def body(c, g=0):
         return [ball("dome", [0, 4.6, 0], [30 + g, 17 + g, 22 + g], c), ball("a", [-5, 4.4, .6], [21 + g, 15.4 + g, 21 + g], c, blend=2.5),
                 ball("b", [6, 4.2, -.5], [19 + g, 15.2 + g, 20.4 + g], c, blend=2.5), box("floor", [0, -10, 0], [60, 20, 60], c, mode="sub")]
     loaf = [grp("body", body(C))]
-    loaf.append(clip("gold", [ball("t", [0, 14, 0], [20, 7, 13], C2), ball("t2", [-9, 8, 7], [8, 6, 7], C2)], body(C2, .14)))
+    loaf.append(clip("gold", [ball("t", [0, 14, 0], [20, 7, 13], C2)], body(C2, .14)))
     # flour: arcs on the right shoulder, a soft dusting on the left
     arcs = []
-    for i, R in enumerate((4.2, 6.0, 7.8, 9.6)):
-        arcs.append(grp(f"arc{i}", [cyl("o", [0, 0, 0], R + .3, 30, FL), cyl("i", [0, 0, 0], R - .1, 32, FL, mode="sub"),
+    for i, R in enumerate((4.4, 6.4, 8.4, 10.4)):
+        arcs.append(grp(f"arc{i}", [cyl("o", [0, 0, 0], R + .35, 30, FL), cyl("i", [0, 0, 0], R - .2, 32, FL, mode="sub"),
                                     box("half", [-6, 0, 0], [12, 34, 26], FL, mode="intersect")], at=[15.5, 8, 2.5]))
-    loaf.append(clip("flour_arcs", arcs, body(FL, .22)))
-    loaf.append(clip("flour_left", [ball("p1", [-12, 7.5, 6], [6, 4, 5], "#dcb47c"), ball("p2", [-10, 11.5, -5], [5, 3, 4], "#dcb47c"), ball("p3", [-13.6, 5, 2], [3, 5, 4], "#dcb47c")], body("#dcb47c", .18)))
-    cut = turned("score", [ball("bite", [0, 0, 0], [30, 5.6, 7.4], CRUMB)], [-14, 20, 0], [-.5, 13.6, .7]) | {"mode": "sub"}
-    ear = spl("ear", [(-13.2, 9.2, 3.4, .45), (-8, 12.7, -.2, 1.25), (-1, 14.0, -2.6, 1.45), (7, 12.7, -5.0, 1.15), (12.0, 10.0, -5.6, .4)], C2, blend=1.0)
-    lip = spl("lip", [(-11.0, 10.4, 2.0, .3), (-6, 12.9, -.3, .65), (0, 13.9, -2.2, .72), (6, 12.9, -3.9, .55), (10.4, 10.9, -4.4, .25)], DK, blend=.5)
+    arcs.append(box("upper", [8, 14.2, 3], [18, 11, 18], FL, mode="intersect"))
+    loaf.append(clip("dusted", [ball("d", [11, 10.5, 4], [13, 9, 14], "#d99c58")], body("#d99c58", .16)))
+    loaf.append(clip("flour_arcs", [grp("a", arcs)], body(FL, .22)))
+    cut = turned("score", [ball("bite", [0, 0, 0], [30, 7.4, 9.6], CRUMB)], [-20, 20, 0], [-.5, 13.4, 1.4]) | {"mode": "sub"}
+    ear = spl("ear", [(-13.2, 9.2, 3.4, .45), (-8, 12.8, -.4, 1.5), (-1, 14.1, -2.8, 1.8), (7, 12.8, -5.2, 1.35), (12.0, 10.0, -5.6, .4)], C2, blend=1.0)
+    lip = spl("lip", [(-11.0, 10.4, 2.0, .3), (-6, 13.1, -.5, .7), (0, 14.1, -2.4, .8), (6, 13.1, -4.1, .6), (10.4, 10.9, -4.4, .25)], DK, blend=.5)
     crumbs = []
     rnd = random.Random(2)
     for i in range(12):
         x = -10 + i*1.8
         crumbs.append(ball(f"crag{i}", [x, 11.6 - (x/10)**2*1.9 + rnd.uniform(-.2, .3), .8 - x*.22 + rnd.uniform(-1.1, 1.1)],
-                           [rnd.uniform(3, 4.2), rnd.uniform(1.0, 1.7), rnd.uniform(2, 3)], rnd.choice([LT, CRUMB, "#d89646"]), blend=.55, rotate=[0, 20, rnd.uniform(-14, 14)]))
+                           [rnd.uniform(3, 4.4), rnd.uniform(1.5, 2.3), rnd.uniform(2.2, 3.4)], rnd.choice([LT, CRUMB, "#d89646"]), blend=.55, rotate=[0, 20, rnd.uniform(-14, 14)]))
     w = [turned("boule", loaf + [cut, grp("crags", crumbs), ear, lip], [0, 28, 0])]
     emit("bread", "A round crusty sourdough loaf, scored open along the top with a raised ear and rings of flour on one side.",
          "bread", ["loaf of bread", "loaf", "sourdough", "boule"], {"Bread": "bread"}, [cm("Bread", w, .8)])
@@ -277,11 +271,10 @@ def bread():
 
 # ------------------------------------------------------------------ butter
 def butter():
-    D, BU, BU2 = "#eef0ee", "#ffe78a", "#fff0ac"
-    dish = [box("slab", [0, 1.15, 0], [18.6, 2.3, 11.0], D, round=.55),
-            box("foot", [0, .35, 0], [16.6, .7, 9.0], D, round=.2),
-            box("well", [0, 2.45, 0], [16.2, 2.4, 8.6], D, round=.7, mode="sub"),
-            grp("lip", [box("o", [0, 2.05, 0], [19.0, .5, 11.4], D, round=.6), box("i", [0, 2.05, 0], [17.3, 2, 9.7], D, round=.55, mode="sub")])]
+    D, BU, BU2 = "#f2f4f2", "#fff09e", "#fff6bc"
+    dish = [box("slab", [0, 1.15, 0], [18.6, 2.3, 11.0], D, round=.2, bevel=.6),
+            box("well", [0, 2.45, 0], [16.2, 2.4, 8.6], D, round=.4, bevel=.6, mode="sub"),
+            grp("lip", [box("o", [0, 2.05, 0], [19.2, .6, 11.6], D, round=.2, bevel=.6), box("i", [0, 2.05, 0], [17.2, 2, 9.6], D, bevel=.6, mode="sub")])]
     stick = [box("block", [0, 3.55, 0], [11.6, 4.6, 5.6], BU, round=.13),
              box("top", [.1, 5.45, 0], [11.3, .9, 5.35], BU2, round=.4, blend=.3),
              ball("soft", [3.0, 5.65, .8], [4.0, .5, 2.4], BU2, blend=.3),
@@ -317,7 +310,7 @@ def cheese_slice():
              grp("holes", holes, mode="sub")]
     w = [turned("t", [moved("m", wedge, [-R/2 - .2, 0, 0])], [0, 14, 0])]
     emit("cheese_slice", "A wedge of holey Swiss cheese standing on its base, with a darker rind at the back.",
-         "cheese_slice", ["swiss cheese", "cheese wedge", "slice of cheese", "cheese"], {"Cheese": "cheese"}, [cm("Cheese", w, .5, k=1.0)])
+         "cheese_slice", ["swiss cheese", "cheese wedge", "slice of cheese", "cheese"], {"Cheese": "cheese"}, [cm("Cheese", w, .5, k=.87)])
 
 
 # ------------------------------------------------------------------ cheese wheel
@@ -329,7 +322,7 @@ def cheese_wheel():
         return [box("a", [12, 7, 12], [24, 30, 24], c)]
     def cutter(c, inset=0):
         kids = []
-        for i, (ang, s) in enumerate(((-31, 1), (31, -1))):
+        for i, (ang, s) in enumerate(((31, 1), (-31, -1))):
             kids.append(turned(f"h{i}", [box("h", [0, 0, s*15], [60, 40, 30], c)], [0, ang, 0], [0, 7, 0]) | ({} if i == 0 else {"mode": "intersect"}))
         kids.append(box("front", [20, 7, 0], [40, 40, 60], c, mode="intersect"))
         return grp("cut", kids)
@@ -362,14 +355,11 @@ def cheese_wheel():
 # ------------------------------------------------------------------ maple syrup
 def maple_syrup():
     SY, SY2, GL, CK = "#a8480c", "#c9691a", "#dfe9ea", "#cf9e54"
-    body = [grp("belly", [ball("e", [0, 6.2, 0], [11.2, 13.4, 7.0], SY),
-                          box("floor", [0, -5, 0], [20, 10, 20], SY, mode="sub"),
-                          box("top", [0, 16.2, 0], [20, 10, 20], SY, mode="sub")]),
-            cyl("foot", [0, .55, 0], 3.2, 1.1, SY2, round=.35, blend=.4),
-            ball("glint", [0, 1.0, 0], [8.0, 1.0, 5.6], SY2, blend=.3),
-            lathe("shoulder", [0, 12.4, 0], [[2.7, -1.6], [2.0, -.3], [1.75, .9]], SY, blend=.7),
+    body = [grp("belly", [lathe("flask", [0, 0, 0], [[3.3, 0], [4.3, .5], [5.2, 2.6], [5.6, 5.4], [5.2, 8.0], [4.1, 10.2], [2.6, 11.8], [1.8, 13.0], [1.65, 13.8]], SY),
+                          ball("flat", [0, 6.5, 0], [17, 30, 7.2], SY, mode="intersect")]),
+            clip("ring_low", [box("band", [0, 1.55, 0], [20, .3, 20], SY2)], [lathe("flask", [0, 0, 0], [[3.34, 0], [4.34, .5], [5.24, 2.6], [5.64, 5.4]], SY2), ball("flat", [0, 6.5, 0], [17.1, 30.1, 7.28], SY2, mode="intersect")]),
             lathe("neck", [0, 14.6, 0], [[1.75, -1.5], [1.65, .0], [1.65, 1.9]], GL),
-            cyl("fill", [0, 13.6, 0], 1.82, .7, SY2, round=.4),
+            cyl("fill", [0, 13.6, 0], 1.8, .45, SY2, round=.4),
             cyl("lip", [0, 16.5, 0], 2.05, .65, GL, round=.7),
             torus("handle", [2.45, 14.2, 0], 1.45, .42, GL)]
     cork = [lathe("cork", [0, 17.8, 0], [[1.7, -1.3], [1.95, -.8], [2.1, .9], [1.95, 1.15]], CK),
@@ -410,7 +400,7 @@ def peanut_butter():
              torus("bead", [0, 2.0, 0], 4.36, .14, PB, axis="y")]
     paste = [cyl("top", [0, 10.9, 0], 3.55, 1.6, PB, round=.2)]
     paste += [torus("ridge", [0, 11.7, 0], 2.25, .55, PB2, axis="y", blend=.4),
-              spl("swirl", [(2.3, 11.8, .2, .65), (0, 11.95, 1.7, .75), (-1.55, 12.15, 0, .75), (0, 12.4, -1.05, .7), (.8, 12.65, 0, .6), (0, 13.0, .2, .45), (-.7, 13.55, .1, .12)], PB2, blend=.45),
+              spl("swirl", [(2.5, 11.9, .2, .75), (0, 12.1, 2.0, .95), (-1.8, 12.4, 0, .95), (0, 12.8, -1.2, .9), (1.0, 13.2, 0, .75), (0, 13.7, .3, .55), (-.9, 14.5, .1, .12)], PB2, blend=.5),
               spl("fold", [(1.8, 11.75, -1.3, .25), (.2, 11.9, -2.3, .3), (-1.9, 11.75, -1.2, .2)], PB3, blend=.3)]
     emit("peanut_butter", "An open glass jar full of peanut butter, the paste whipped into a swirl above the threaded mouth.",
          "peanut_butter", ["jar of peanut butter", "peanut butter jar", "pb"], {"Clear_glass": "clear_glass", "Food": "food"},
@@ -419,34 +409,34 @@ def peanut_butter():
 
 # ------------------------------------------------------------------ milk glass
 def milk_glass():
-    GL, GL2, MK, MK2 = "#d9e8ee", "#f4fbfd", "#f6f4ea", "#fffdf4"
+    GL, GL2, MK, MK2 = "#d9e8ee", "#f4fbfd", "#ffffff", "#ffffff"
     def outer(c): return lathe("wall", [0, 0, 0], [[3.05, 0], [3.3, .3], [3.55, 3.0], [4.05, 9.0], [4.45, 13.0]], c)
     def bore(c, **k): return lathe("inside", [0, 0, 0], [[2.6, 1.3], [3.0, 1.75], [3.28, 3.4], [3.78, 9.0], [4.2, 13.6]], c, mode="sub", **k)
     glass = [grp("glass", [outer(GL), bore(GL2)]),
              grp("milky", [outer(MK), lathe("skin_fat", [0, 0, 0], [[3.02, 1.7], [3.62, 3.0], [4.04, 8.0], [4.2, 10.6]], MK), bore(MK2),
-                           box("fill", [0, 6.1, 0], [12, 9.2, 12], MK, mode="intersect")]),
+                           box("fill", [0, 6.4, 0], [12, 10.2, 12], MK, mode="intersect")]),
              torus("lip", [0, 13.0, 0], 4.32, .15, "#f4fbfd", axis="y")]
     emit("milk_glass", "A tapered drinking glass with a thick base, tinted milk white up to the fill line.",
          "milk_glass", ["glass of milk", "milk", "milk in a glass"], {"Clear_glass": "clear_glass"},
-         [cm("Clear_glass", glass, .08, .05)], sockets={"milk": {"for": "milk", "at": [0, 10.7, 0], "size": 7.8}})
+         [cm("Clear_glass", glass, .08, .05)], sockets={"milk": {"for": "milk", "at": [0, 11.4, 0], "size": 7.9}})
 
 
 # ------------------------------------------------------------------ olive oil
 def olive_oil():
-    OIL, OIL2, DEEP, GL, CK = "#a89408", "#d2bc14", "#7c6c08", "#d6e2d4", "#c8955a"
+    OIL, OIL2, DEEP, GL, CK = "#b49e0a", "#d8c41c", "#9c8808", "#d6e2d4", "#c8955a"
     def body(c):
         return [box("sq", [0, 10.4, 0], [8.2, 20.8, 8.2], c, round=.13),
                 lathe("shoulder", [0, 0, 0], [[4.6, -.1], [5.6, 1.0], [5.6, 14.4], [5.0, 16.2], [3.9, 17.8], [2.4, 19.0], [1.7, 19.6]], c, mode="intersect")]
     glass = [grp("body", body(OIL)),
              box("foot", [0, 1.0, 0], [8.35, 1.4, 8.35], OIL2, round=.25),
-             grp("panels", [box("p", [0, 8.4, 4.1], [4.9, 11.2, .24], DEEP, round=.3)], repeat=rad(4, 0, "y")),
+             grp("panels", [box("p", [0, 8.4, 4.08], [4.6, 11.2, .14], DEEP, round=.3)], repeat=rad(4, 0, "y")),
              grp("glints", [box("g", [-1.5, 8.4, 4.2], [.55, 10.4, .2], OIL2, round=.6)], repeat=rad(4, 0, "y")),
              lathe("neck", [0, 21.4, 0], [[2.2, -2.6], [1.65, -1.6], [1.55, .5], [1.6, 2.8]], GL),
              cyl("fill", [0, 19.4, 0], 1.98, .5, OIL2, round=.4),
              cyl("collar", [0, 23.4, 0], 1.95, .4, "#eef4ea", round=.6),
              cyl("lip", [0, 24.3, 0], 2.05, .7, "#eef4ea", round=.55)]
     cork = [lathe("cork", [0, 25.8, 0], [[1.5, -1.6], [1.68, -1.0], [1.95, 1.25], [1.8, 1.45]], CK),
-            clip("grain", [ball("a", [1.6, 26.2, .8], 1.0, "#a8733c"), ball("b", [-.8, 25.4, 1.6], .8, "#a8733c"), ball("c", [.2, 27.2, -.5], 1.0, "#a8733c"), ball("d", [-1.6, 26.6, -.4], .8, "#a8733c")],
+            clip("grain", [ball("a", [1.6, 26.2, .8], .7, "#a8733c"), ball("b", [-.8, 25.4, 1.6], .6, "#a8733c"), ball("c", [.2, 27.2, -.5], .7, "#a8733c"), ball("d", [-1.6, 26.6, -.4], .8, "#a8733c")],
                  [lathe("s", [0, 25.8, 0], [[1.56, -1.6], [1.74, -1.0], [2.01, 1.25], [1.86, 1.52]], "#a8733c")])]
     emit("olive_oil", "A square glass bottle of golden green olive oil with sloping shoulders, a long clear neck and a cork.",
          "olive_oil", ["bottle of olive oil", "cooking oil", "oil bottle"], {"Clear_glass": "clear_glass", "Cork": "cork"},
@@ -478,26 +468,27 @@ def soy_sauce():
 def salt_pile():
     W, W2, W3 = "#f7f7f5", "#ffffff", "#e6e8ea"
     rnd = random.Random(12)
-    heap = [lathe("mound", [0, 0, 0], [[5.3, 0], [4.9, .35], [3.5, 1.35], [1.9, 2.75], [.85, 3.6], [.25, 3.95]], W),
-            ball("lump1", [-1.4, .8, .7], [5.0, 2.6, 4.4], W, blend=.8),
-            ball("lump2", [1.8, .5, -.8], [4.6, 2.0, 4.0], W, blend=.8),
-            ball("lump3", [.2, 2.8, .1], [2.0, 1.8, 2.0], W, blend=.7),
-            cyl("skirt", [0, .1, 0], 5.2, .2, W, round=.3)]
-    def surf(r): return max(.15, float(__import__("numpy").interp(r, [0, .85, 1.9, 3.5, 4.9, 5.4], [3.95, 3.6, 2.8, 1.4, .4, .12])))
-    for i in range(90):
-        r = 5.4*math.sqrt((i + .5)/90); a = i*2.39996 + rnd.uniform(-.3, .3)
-        d = rnd.uniform(.28, .56)
-        heap.append(box(f"g{i}", [r*math.cos(a), surf(r) - .02, r*math.sin(a)], [d, d*.85, d], (W, W2, W2, W3)[i % 4], round=.25,
+    heap = [lathe("mound", [0, 0, 0], [[5.0, 0], [4.6, .35], [3.3, 1.35], [1.8, 2.7], [.8, 3.55], [.25, 3.85]], W),
+            ball("lump1", [-1.4, .8, .7], [5.0, 2.6, 4.4], W, blend=.8), ball("lump2", [1.8, .5, -.8], [4.6, 2.0, 4.0], W, blend=.8),
+            ball("lump3", [.2, 2.8, .1], [2.0, 1.8, 2.0], W, blend=.7)]
+    for i, (x, z, a, b) in enumerate([(3.6, 1.8, 3.6, 2.8), (-3.9, .4, 3.4, 4.0), (.4, 3.9, 4.2, 2.8), (-1.8, -3.5, 4.0, 3.0), (2.8, -3.0, 3.0, 2.8), (-3.0, 2.9, 2.6, 2.6)]):
+        heap.append(ball(f"toe{i}", [x, 0, z], [a, .7, b], W, blend=.5))
+    def surf(r): return max(.12, float(__import__("numpy").interp(r, [0, .8, 1.8, 3.3, 4.6, 5.4], [3.85, 3.55, 2.7, 1.4, .45, .15])))
+    for i in range(170):
+        r = 5.5*math.sqrt((i + .5)/170); a = i*2.39996 + rnd.uniform(-.3, .3)
+        d = rnd.uniform(.3, .58)
+        heap.append(box(f"g{i}", [r*math.cos(a), surf(r) - .02, r*math.sin(a)], [d, d*.85, d], (W, W2, W2, W3)[i % 4], round=.6, blend=.08,
                         rotate=[rnd.uniform(-45, 45), rnd.uniform(0, 90), rnd.uniform(-45, 45)]))
+    # strays: little runs of grains leading out from the foot, each touching the next
+    for i, a in enumerate((.2, .9, 1.7, 2.3, 3.0, 3.9, 4.6, 5.5)):
+        r = 5.2
+        for j in range(2 + i % 2):
+            d = .62 - j*.12
+            heap.append(box(f"s{i}_{j}", [r*math.cos(a + j*.05), d*.34, r*math.sin(a + j*.05)], [d, d*.75, d], (W, W2)[j % 2], round=.7, rotate=[0, rnd.uniform(0, 90), 0]))
+            r += d*.8
     heap.append(box("floor", [0, -2, 0], [30, 4, 30], W, mode="sub"))
-    # strays around the foot, each joined to the heap by a film of fines
-    for i in range(20):
-        a = i*math.tau/20 + rnd.uniform(-.12, .12); r = rnd.uniform(5.8, 6.9)
-        x, z = r*math.cos(a), r*math.sin(a); d = rnd.uniform(.3, .65)
-        heap.append(box(f"stray{i}", [x, d*.36, z], [d, d*.75, d], (W, W2, W3)[i % 3], round=.4, rotate=[0, rnd.uniform(0, 90), 0]))
-        heap.append(tube(f"film{i}", [x*.72, .04, z*.72], [x, .04, z], .07, W3))
     emit("salt_pile", "A small cone-shaped heap of coarse white salt with stray grains around its foot.",
-         "salt", ["salt pile", "pile of salt", "heap of salt"], {"Food": "food"}, [cm("Food", heap, .8, k=1.0)])
+         "salt_pile", ["salt", "salt pile", "pile of salt", "heap of salt"], {"Food": "food"}, [cm("Food", heap, .8, k=1.0)])
 
 
 # ------------------------------------------------------------------ sugar bowl
@@ -516,28 +507,29 @@ def sugar_bowl():
              turned("paddle", [ball("p", [0, 0, 0], [1.15, 2.5, .6], ST)], [0, 0, -34], [4.9, 11.5, -.9])]
     emit("sugar_bowl", "A round cream stoneware sugar bowl with two loop handles, a knobbed lid and a silver spoon poking out.",
          "sugar_bowl", ["sugar pot", "sugar", "sugar basin"], {"Ceramic": "stoneware", "Ceramic_lid": "stoneware", "Steel": "stainless_steel"},
-         [cm("Ceramic", body, .3), cm("Ceramic_lid", lid, .3), cm("Steel", spoon, .2, .9)], hollow=("Ceramic",), contents="sugar",
+         [cm("Ceramic", body, .3), cm("Ceramic_lid", lid, .3), cm("Steel", spoon, .2, .9)], hollow=("Ceramic",), contents=["sugar"],
          parts={"lid": {"layers": ["Ceramic_lid"], "joint": "loose"}, "spoon": {"layers": ["Steel"], "joint": "loose"}})
 
 
 # ------------------------------------------------------------------ tea
 def tea():
     C, C2, LINE, TEA, TEA2 = "#efe7d6", "#f8f2e4", "#c49a62", "#a84a12", "#8a380c"
-    saucer = plate(7.6, C, LINE)
+    saucer = plate(8.0, C, LINE)
     def outer(c): return lathe("wall", [0, 0, 0], [[2.3, .45], [2.55, 1.0], [2.4, 1.3], [3.55, 2.1], [4.25, 3.4], [4.55, 5.0], [4.65, 6.9]], c)
     def bore(c): return lathe("inside", [0, 0, 0], [[1.6, 1.7], [2.9, 2.3], [3.8, 3.5], [4.12, 5.0], [4.25, 7.4]], c, mode="sub")
+    stain = lathe("stain", [0, 0, 0], [[1.58, 1.66], [2.84, 2.3], [3.73, 3.5], [4.04, 5.0], [4.17, 7.4]], TEA, mode="sub")
     cup = [grp("cup", [outer(C), bore(C2)]),
-           grp("stain", [outer(TEA), bore(TEA), box("below", [0, 0, 0], [14, 11.4, 14], TEA, mode="intersect")]),
+           grp("tea_stain", [lathe("skin", [0, 0, 0], [[1.7, 1.55], [3.0, 2.3], [3.9, 3.5], [4.22, 5.0], [4.34, 6.45]], TEA), stain]),
            torus("lip", [0, 6.9, 0], 4.45, .17, LINE, axis="y"),
            spl("handle", [(4.3, 5.9, 0, .46), (6.1, 6.0, 0, .48), (6.5, 4.4, 0, .46), (5.4, 3.0, 0, .42), (3.9, 2.7, 0, .48)], C, blend=.35)]
-    slice_ = turned("lemon", [lemon("slice", 2.5, .75)], [-52, -18, 0], [-3.5, 2.45, 4.6])
+    slice_ = turned("lemon", [lemon("slice", 2.5, .75)], [-62, -18, 0], [-3.1, 2.3, 4.2])
     th = "#f4eee0"
     string = [spl("string", [(-1.8, 3.0, -.6, .12), (-3.6, 6.3, -1.6, .12), (-4.75, 7.15, -2.1, .12), (-5.3, 5.6, -2.3, .12), (-5.7, 3.6, -2.4, .12)], th)]
     tag = [turned("tag", [box("card", [0, -1.0, 0], [2.0, 2.3, .26], "#e9d8a8", round=.12), box("band", [0, -1.15, 0], [1.3, 1.1, .32], "#b8602c")], [0, -35, -6], [-5.72, 3.75, -2.4])]
     emit("tea", "A cream cup on a saucer with a lemon slice; a tea bag string hangs over the rim to a blank paper tag.",
          "tea", ["cup of tea", "teacup", "hot tea", "tea cup"], {"Ceramic": "porcelain", "Fruit": "fruit", "Cotton": "cotton", "Paper": "paper"},
          [cm("Ceramic", saucer + cup, .25), cm("Fruit", [slice_], .45), cm("Cotton", string, .9), cm("Paper", tag, .8)],
-         sockets={"drink": {"for": "water", "at": [0, 5.7, 0], "size": 8.2}, "steam": {"for": "steam", "at": [0, 7.2, 0], "size": 5.0}})
+         sockets={"drink": {"for": "water", "at": [0, 6.3, 0], "size": 8.4}, "steam": {"for": "steam", "at": [0, 7.2, 0], "size": 5.0}})
 
 
 # ------------------------------------------------------------------ water glass
@@ -548,8 +540,9 @@ def water_glass():
              torus("lip", [0, 13.4, 0], 4.27, .15, "#f4fbfd", axis="y"),
              grp("base", [outer(LO), box("low", [0, 0, 0], [12, 3.0, 12], LO, mode="intersect")]),
              torus("water_line", [0, 10.6, 0], 3.98, .1, "#eef8fc", axis="y")]
-    cubes = [((-1.0, 3.3, .7), 3.0, (8, 20, 4)), ((1.3, 4.6, -1.0), 2.9, (-12, 50, 14)), ((.6, 6.4, 1.2), 2.9, (18, -15, -10)),
-             ((-1.4, 7.4, -.8), 2.9, (-8, 35, 22)), ((.9, 9.0, -.9), 2.8, (22, 10, -16)), ((-1.0, 10.2, 1.0), 2.9, (-20, 28, 8))]
+    cubes = [((-1.0, 3.3, .7), 3.0, (8, 20, 4)), ((1.3, 4.8, -1.0), 2.9, (-12, 50, 14)), ((.6, 6.8, 1.2), 3.0, (18, -15, -10)),
+             ((-1.4, 8.0, -.8), 3.0, (-8, 35, 22)), ((1.4, 9.8, -1.2), 3.0, (22, 10, -16)), ((-1.3, 11.0, 1.1), 3.1, (-20, 28, 8)),
+             ((.4, 11.8, -1.6), 2.7, (30, 45, 12)), ((-1.8, 11.5, -1.2), 2.4, (10, 60, -25))]
     ice = []
     for i, (p, d, r) in enumerate(cubes):
         ice.append(box(f"ice{i}", list(p), [d, d*.92, d], (ICE, ICE2)[i % 2], round=.28, rotate=list(r)))
