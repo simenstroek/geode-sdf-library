@@ -43,15 +43,14 @@ def wetsuit():
     # full wetsuit 1.5 m, one skin: navy with turquoise shoulders, sleeves and shins, orange piping, zip down the back
     C, A, O = "#263553", "#17a2a8", "#f5872c"
     T = body_top(C, 14.4, [(8.6, 1.86, 1.08, -.05), (10.6, 1.50, .82, 0), (12.7, 1.82, .84, .02), (13.65, 1.68, .70, -.04)], cw=1.82, d=.80, r=(.48, .30), end=8.4, out=2.9, wall_=.11)
-    L_ = Legs(C, THIN, hip=.93)
+    L_ = Legs(C, [q for q in THIN if q[0] != 6.8], hip=.93)
     base = [*T.torso, *T.sleeves, *L_.hip, *L_.legs, *L_.seat]
     F = Cloth(base)
     yoke = over_("yoke", T.base, [poly("v", [(0, 12.3), (5, 14.0), (5, 17), (-5, 17), (-5, 14.0)], -4, 4, A)], .03, A, .02)
     shins = over_("shins", L_.legs, [box("h", [0, .9, 0], [9, 2.6, 9], A)], .035, A, .02)
     pads = [ball(f"pad{sg}", [sg*1.0, 3.75, .40], [.78, 1.35, .42], "#55657f", blend=0) for sg in (1, -1)]
     pipe = [F.line(f"pipe{sg}", Cloth.fr, [(sg*.55, 14.1), (sg*1.35, 13.0), (sg*1.12, 11.0), (sg*1.05, 9.6), (sg*1.35, 8.0)], .08, O, .02, .01, 2) for sg in (1, -1)]
-    seam = [F.line("zip", Cloth.bk, [(0, 14.3), (0, 12.5), (0, 10.5), (0, 9.3)], .09, O, .03, .01, 2),
-            F.line("chest", Cloth.fr, [(-1.15, 12.6), (0, 11.9), (1.15, 12.6)], .075, O, .02, .01, 2)]
+    seam = [F.line("zip", Cloth.bk, [(0, 14.3), (0, 12.5), (0, 10.5), (0, 9.3)], .09, O, .03, .01, 2)]
     pull = box("pull", [0, 13.2, float(F.at(Cloth.bk, [(0, 13.2)])[0][0, 2])-.12], [.16, .7, .12], O, round=.4)
     rim, neck = T.neck(.60, 14.05, 14.3)
     collar = spl("collar", [(x, y+.14, z, .20) for x, y, z in [*rim, rim[0]]], A, .02)
@@ -68,9 +67,9 @@ def rash_guard():
     regs = [poly("r", [(.42, 7.8), (1.55, 4.7), (6, 4.7), (6, 7.8)], -4, 4, N), poly("l", [(-6, 4.7), (-1.55, 4.7), (-.42, 7.8), (-6, 7.8)], -4, 4, N),
             box("armr", [3.9, 2.3, 0], [4.2, 4.9, 9], N), box("arml", [-3.9, 2.3, 0], [4.2, 4.9, 9], N)]
     rag = over_("raglan", T.base, regs, .03, N, .02)
-    seams = [T.F.line(f"rag{sg}{n}", v, [(sg*.52, 6.85), (sg*.95, 5.85), (sg*1.52, 4.6)], .075, O, .045, .01, 2) for sg in (1, -1) for v, n in ((T.fr, "f"), (T.bk, "b"))]
+    seams = [T.F.line(f"rag{sg}{n}", v, [(sg*.55, 6.68), (sg*.95, 5.85), (sg*1.52, 4.6)], .075, O, .045, .01, 2) for sg in (1, -1) for v, n in ((T.fr, "f"), (T.bk, "b"))]
     seams += [T.F.line(f"side{sg}{n}", v, [(sg*1.2, 4.2), (sg*.98, 2.4), (sg*1.15, .2)], .065, O, .02, .01, 2) for sg in (1, -1) for v, n in ((T.fr, "f"), (T.bk, "b"))]
-    rim, neck = T.neck(.66, 6.6, 6.85)
+    rim, neck = T.neck(.66, 6.35, 6.6)
     col = [spl("mock", [(x, y+.1, z, .19) for x, y, z in [*rim, rim[0]]], N, .03)]
     body = T.done([rag, *seams, T.band("hem", 0, .3, N, .035)], [], col, neck)
     return "Rash guard 70 cm: close fitting swim top, turquoise with navy raglan sleeves, coral flat seams and a low mock collar", cloth("Synthetic", "synthetic", [*body, grp("cuffs", [*T.cuffs(O, .25, .03), *T.ends(shade(N, .7))])]), WARM
@@ -96,11 +95,11 @@ def boxer_shorts():
     # boxers 44 cm: loose legs, cream with red stripes, gathered red waistband, buttoned fly
     C, R_ = "#f6ecd8", "#d5453f"
     hip, legs, F, done = shorty(C)
-    stripes = over_("stripes", [*hip, *legs], [box("s", [0, 2.0, 0], [.2, 3.9, 9], R_, repeat=lin(7, 1, 1, .66, 0, 0))], .02, R_, .008)
+    stripes = [F.line(f"s{n}{x}", v, [(x, y) for y in (3.75, 2.6, 1.5, .15)], .085, R_, -.02, .01, 2) for v, n, xs in ((Cloth.fr, "f", (-1.65, -1.0, -.5, .5, 1.0, 1.65)), (Cloth.bk, "b", (-1.65, -1.0, -.4, .4, 1.0, 1.65)), (Cloth.rt, "r", (-.55, .35)), (Cloth.lt, "l", (-.55, .35))) for x in xs]
     band = ribbed("waistband", hip, 3.82, 4.45, R_, .09, 15)
     plk = over_("placket", hip, [box("p", [0, 2.95, 2], [.5, 1.75, 4], C)], .07, C, .02)
     bt = [ball(f"b{i}", [0, y, float(Cloth(bigger(hip, .07)).at(Cloth.fr, [(0, y)])[0][0, 2])+.04], [.24, .24, .14], R_) for i, y in enumerate((3.4, 2.65))]
-    return "Boxer shorts 44 cm: loose wide legs, cream with bold red stripes, gathered red waistband and a buttoned fly", cloth("Cotton", "cotton", [done([stripes, band, plk]), *bt]), WARM
+    return "Boxer shorts 44 cm: loose wide legs, cream with bold red stripes, gathered red waistband and a buttoned fly", cloth("Cotton", "cotton", [done([*stripes, band, plk]), *bt]), WARM
 
 
 @piece("bra")
@@ -184,42 +183,40 @@ def pajama_pants():
 
 def star(n, T, v, x, y, r, c):
     o, e = T.F.frame(v, (x, y), .015)
-    return grp(n, [grp(f"ray{i}", [ball("r", [0, r*.55, 0], [r*.55, r*1.25, r*.5], c)], rotate=[0, 0, 72*i]) for i in range(5)]+[ball("m", [0, 0, 0], [r, r, r*.5], c)], at=o, rotate=e)
+    return grp(n, [grp(f"ray{i}", [rod("a", [0, 0, 0], [0, r*.5, 0], r*.24, c, round_=1), rod("b", [0, r*.4, 0], [0, r*1.05, 0], r*.09, c, round_=1)], blend=r*.2, rotate=[0, 0, 72*i]) for i in range(5)]+[ball("m", [0, 0, 0], [r, r, r*.35], c)], at=o, rotate=e)
 
 
 @piece("christmas_sweater")
 def christmas_sweater():
-    # knitted jumper 72 cm: red, a broad cream band with green trees front and back, green stripes, white stars, ribbed edges
+    # knitted jumper 72 cm: red, a broad cream band with green trees front and back, a green stripe, white stars, ribbed edges
     C, K, G = "#c8323a", "#f4ead6", "#1f7a4a"
     T = Top(C, S=6.6, hw=1.88, ww=1.82, cw=1.98, d=.84, r=(.60, .38), end=.9, wall_=.13)
     band = over_("snow", T.base, [box("b", [0, 3.15, 0], [12, 2.0, 9], K)], .035, K, .02)
-    stripes = over_("stripes", T.base, [box(f"s{i}", [0, y, 0], [12, .28, 9], G) for i, y in enumerate((1.65, 4.65))], .045, G, .02)
     trees = []
     for x in (-1.05, 0, 1.05):
         trees += [poly(f"t{x}", [(x-.44, 2.55), (x+.44, 2.55), (x, 3.45)], -4, 4, G), poly(f"u{x}", [(x-.33, 3.15), (x+.33, 3.15), (x, 3.98)], -4, 4, G), box(f"k{x}", [x, 2.4, 0], [.2, .34, 8], G)]
-    tr = over_("trees", T.torso, trees, .08, G, .02)
-    stars = [star(f"star{n}{i}", T, v, x, 5.35, .24, K) for v, n in ((T.fr, "f"), (T.bk, "b")) for i, x in enumerate((-1.0, 0, 1.0)) if not (n == "f" and x == 0)]
-    hem = ribbed("hem_rib", T.torso, 0, .62, G, .06, 19, .21)
+    tr = over_("trees", T.torso[:3], trees, .08, G, .02)
+    stars = [star(f"star{n}{i}", T, v, x, 5.35, .24, K) for v, n in ((T.fr, "f"), (T.bk, "b")) for i, x in enumerate((-1.0, 0, 1.0)) if x]
+    green = over_("stripes_hem", T.torso[:3], [box(f"s{i}", [0, y, 0], [12, h, 9], G) for i, (y, h) in enumerate(((.3, .6), (1.65, .28)))], .06, G, .02)
     rim, neck = T.neck(.74, 6.15)
     col = [spl("roll", [(*p, .17) for p in [*rim, rim[0]]], G, .02)]
-    body = T.done([band, stripes, tr, *stars, hem, *T.seams()], [], col, neck)
-    return "Christmas sweater 72 cm: red knit with a cream band of green fir trees, green stripes, white stars and ribbed green edges", cloth("Wool", "wool", [*body, grp("cuffs", [*T.cuffs(G, .55, .05), *T.ends(shade(C, .65))])]), WARM
+    body = T.done([band, green, tr, *stars, *T.seams()], [], col, neck)
+    return "Christmas sweater 72 cm: red knit with a cream band of green fir trees, a green stripe, white stars and ribbed green edges", cloth("Wool", "wool", [*body, grp("cuffs", [*T.cuffs(G, .55, .05), *T.ends(shade(C, .65))])]), WARM
 
 
 @piece("football_jersey")
 def football_jersey():
-    # jersey 74 cm: royal blue, wide shoulders, short sleeves with two white bands, white V collar, white shoulder yoke, a gold star
+    # jersey 74 cm: royal blue, wide shoulders, short sleeves with two white bands, white V collar, a gold star
     C, K, G = "#2458c4", "#f8f6ee", "#ffc83a"
     T = Top(C, S=6.8, hw=1.95, ww=1.90, cw=2.15, d=.84, slv="short", end=4.1, r=(.66, .5), wall_=.11)
     rim, neck = T.neck(.70, 6.5)
     v_ = vee_cut(T, 5.35, .62)
-    trim = [T.F.line(f"v{sg}", T.fr, [(sg*.02, 5.22), (sg*.37, 5.9), (sg*.74, 6.65)], .15, K, .02, .01, 2) for sg in (1, -1)]
+    trim = [T.F.line(f"v{sg}", T.fr, [(sg*.02, 5.22), (sg*.37, 5.9), (sg*.74, 6.65)], .11, K, -.025, .01, 2) for sg in (1, -1)]
     back = spl("neck_back", [(*p, .13) for p in rim[len(rim)//2:]], K, .02)
-    yoke = [T.F.line(f"yoke{sg}{n}", v, [(sg*.65, 6.75), (sg*1.35, 5.8), (sg*2.0, 5.55)], .1, K, .03, .01, 2) for sg in (1, -1) for v, n in ((T.fr, "f"), (T.bk, "b"))]
     emblem = star("emblem", T, T.fr, 0, 3.6, .65, G)
-    body = T.done([*trim, *yoke, emblem], [], neck=neck, vee=[v_])
+    body = T.done([*trim, emblem], [], neck=neck, vee=[v_])
     cf = grp("cuffs", [*T.cuffs(K, .42, .03), *T.cuffs(C, .25, .05), *T.ends(shade(C, .65))])
-    return "Football jersey 74 cm: royal blue with white V collar, white yoke piping, banded short sleeves and a gold star", cloth("Synthetic", "synthetic", [*body, back, cf]), WARM
+    return "Football jersey 74 cm: royal blue with white V collar, banded short sleeves and a gold star", cloth("Synthetic", "synthetic", [*body, back, cf]), WARM
 
 
 def jacket_top(C, S, hem, d_hem, **k):
@@ -231,13 +228,13 @@ def tracksuit():
     # tracksuit 1.45 m as worn: zipped jacket with a stand collar over slim trousers, white stripes down arms and legs
     C, K, D = "#8b3fc0", "#f8f6ee", "#5c2784"
     L_ = Legs(C, [(8.2, .98, -.03, .96), (6.6, 1.08, .02, .86), (4.6, 1.16, .08, .70), (2.6, 1.24, .05, .62), (1.3, 1.28, .06, .52), (.5, 1.28, .06, .42), (-.5, 1.28, .06, .42)])
-    pants = L_.done([ribbed("ankles", L_.legs, 0, .7, D, .05, 17), *[side_line(L_, sg, K, .14, 8.6, .8) for sg in (1, -1)]])
+    pants = L_.done([*[S("cylinder", f"ankle{sg}", [sg*1.28, .35, .06], [.96, .7, .96], D) for sg in (1, -1)], *[side_line(L_, sg, K, .14, 8.6, .8) for sg in (1, -1)]])
     T = jacket_top(C, 14.2, 8.6, 1.30, r=(.60, .36))
     rim, neck = T.neck(.66, 13.7, 14.1)
     col = [spl("stand", [(x, y+.22, z, .24) for x, y, z in [*rim, rim[0]]], D, .03)]
     z = [T.F.line("zip", T.fr, [(0, 8.7), (0, 10.5), (0, 12.3), (0, 13.7)], .085, K, .025, .01, 2)]
     arms = [along_sleeve(T, q, K, .13) for q in "LR"]
-    body = T.done([*z, ribbed("hem", T.torso, 8.6, 9.3, D, .06, 19, .21), *T.seams()], [], col, neck, hem=[cut_at(C, 8.6)])
+    body = T.done([*z, over_("hem", T.torso[:3], [box("h", [0, 8.95, 0], [9, .7, 9], D)], .07, D, .02), *T.seams()], [], col, neck, hem=[cut_at(C, 8.6)])
     cf = grp("cuffs", [*T.cuffs(D, .45, .045), *T.ends(shade(C, .65))])
     return "Tracksuit 1.45 m: purple zip jacket with stand collar and ribbed hem over slim trousers, white stripes down sleeves and legs", cloth("Synthetic", "synthetic", [pants, *body, *arms, cf]), WARM
 
@@ -247,7 +244,7 @@ def suit():
     # business suit 1.45 m as worn: navy jacket with notched lapels and two buttons, white shirt, red tie, creased trousers
     C, L2, D, BT, R_ = "#31497a", "#46619a", "#1f2f52", "#1a2238", "#c8323a"
     L_ = Legs(C, [(8.2, .92, -.03, .96), (6.6, 1.00, .02, .82), (4.6, 1.08, .06, .64), (2.6, 1.14, .05, .58), (.8, 1.22, .06, .52), (-.6, 1.24, .06, .52)], hip=.93)
-    crease = [L_.F.line(f"crease{n}{sg}", v, [(sg*x, y) for x, y in ((.98, 7.4), (1.08, 4.6), (1.16, 2.6), (1.23, .2))], .07, L2, .0, .01, 2) for sg in (1, -1) for v, n in ((Cloth.fr, "f"), (Cloth.bk, "b"))]
+    crease = [L_.F.line(f"crease{n}{sg}", v, [(sg*x, y) for x, y in ((.98, 7.4), (1.08, 4.6), (1.16, 2.6), (1.23, .2))], .07, L2, .0, .01, 2) for sg in (1, -1) for v, n in ((Cloth.fr, "f"),)]
     pants = L_.done(crease)
     S_ = 14.2
     T = jacket_top(C, S_, 7.8, 1.34, r=(.58, .36))
@@ -262,7 +259,7 @@ def suit():
         for i, u in enumerate((.91, .945)):
             p, n = t.on(u, 75 if q == "L" else -75, .0); bt.append(ball(f"cb{q}{i}", [float(v) for v in p], [.16, .16, .16], BT))
     shirt = grp("shirt", [grp("where", [box("w", [0, 12.4, 2.02], [1.7, 3.4, 4], W_)]), {**grp("skin", bigger(T.torso, -.04, W_)), "mode": "intersect", "blend": .02},
-                          {**grp("in", bigger(T.torso, -.2, W_)), "mode": "sub"}, T.neck(.55, 13.95)[1](W_)])
+                          box("behind", [0, 12, -2.6], [6, 8, 6], W_, mode="sub"), T.neck(.55, 13.95)[1](W_)])
     F = Cloth(bigger(T.torso, -.04))
     z = lambda x, y: float(F.at(Cloth.fr, [(x, y)])[0][0, 2])
     collar = [grp(f"collar{sg}", [spl("point", [(sg*.62, 14.2, z(.55, 13.9)-.12, .12), (sg*.4, 13.9, z(.4, 13.8)+.06, .16), (sg*.3, 13.4, z(.3, 13.4)+.1, .07)], W_, .02)]) for sg in (1, -1)]
@@ -281,8 +278,7 @@ def bow_tie():
         pts = [(.6, 2.0), (6.1, .05), (6.1, 6.35), (.6, 4.4)]
         w = poly("sheet", pts if sg > 0 else [(-x, y) for x, y in reversed(pts)], -.2, 1.5, C, soft=.55)
         folds_ = [spl(f"fold{i}", [(sg*.9, 3.2+d*.45, 1.62, .34), (sg*3.0, 3.2+d*1.0, 1.66, .34), (sg*5.0, 3.2+d*1.35, 1.75, .12)], D, .5, mode="sub") for i, d in enumerate((1, -1))]
-        pinch = ball("dent", [sg*6.7, 3.2, 1.0], [2.0, 2.4, 3.0], D, mode="sub", blend=.6)
-        wings.append(grp(f"wing{sg}", [*w["children"], *folds_, pinch]))
+        wings.append(grp(f"wing{sg}", [*w["children"], ball("dome", [0, 3.2, .65], [13.4, 10.5, 3.0], C, mode="intersect", blend=.5), *folds_]))
     knot = grp("knot", [box("wrap", [0, 3.2, .75], [2.3, 3.0, 2.3], C, round=.55), *[spl(f"crease{i}", [(x, 4.9, 1.95, .16), (x*.7, 3.2, 2.0, .16), (x, 1.5, 1.95, .16)], D, .2, mode="sub") for i, x in enumerate((-.45, .45))]])
     band = grp("band", [S("cylinder", "o", [0, 3.2, -2.7], [11.2, 1.9, 7.0], D), S("cylinder", "i", [0, 3.2, -2.7], [10.3, 4, 6.1], D, mode="sub")])
     clasp = grp("clasp", [box("frame", [0, 3.2, -6.15], [1.6, 2.5, .7], "#cdd2d8", round=.3), box("hole", [0, 3.2, -6.15], [.7, 1.5, 2], "#cdd2d8", mode="sub")])
