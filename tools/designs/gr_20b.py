@@ -402,7 +402,7 @@ def strawberry_basket():
     half = lambda n, s, z, c: grp(n, [lathe("b", [0, 0, 0], prof(s), c), bx("cut", -.03, .03, -.01, .05, -.03, z, c, mode="intersect")])
     hp = [half("skin", 0, -.0008, R_), half("pale", .0022, .0004, F), half("red", .0065, .0012, FL), grp("core", [ball("c", [0, .028, .0006], [.007, .022, .0018], "#f8d8cc")])]
     hw = lambda n, g: grp(n, g, at=[.060, .0185, .064], rotate=[-66, -25, -28])
-    hcal = [leaf(f"hsep{i}", [0, .042, -.006], .018, .0085, "#4c8a2c", yaw=a, pitch=8, dome=.0022, t=.0042) for i, a in enumerate((-90, -40, 30, 90, 180))]
+    hcal = [leaf(f"hsep{i}", [0, .042, -.006], .018, .0085, "#4c8a2c", yaw=a, pitch=8, dome=.0022, t=.0042) for i, a in enumerate((-90, -30, 40, 180))]
     return "Punnet of strawberries with half a berry", [
         layer("Wood", "pine", [body, liner, rim]),
         layer("Fruit", "fruit", [b[0] for b in berries]+[hw("half", hp)], rough=.35),
@@ -481,7 +481,7 @@ def fennel():
                         ball("sheath_l", [-.027, .043, .006], [.058, .086, .060], B2, blend=.0005), ball("sheath_r", [.028, .046, .000], [.056, .090, .058], B2, blend=.0005),
                         lathe("neck", [0, 0, 0], [[.030, .06], [.020, .105]], BU, blend=.012), cyl("foot", [0, .006, 0], .022, .012, "#d8cfa8", round=.3, blend=.004)] +
                [grp(f"vein{i}", [torus("t", [0, 0, 0], .046, .0014, LN, axis="x")], at=[x, .048, 0], rotate=[0, 0, 0]) for i, x in enumerate(())])
-    veins = [bent(f"vein{i}", [(x*.45, .010, .023), (x, .030, z), (x*1.02, .055, z+.001), (x*.62, .088, z*.72)], .0014, LN, f=.015) for i, (x, z) in enumerate(((-.030, .0295), (-.012, .0300), (.008, .0305), (.028, .0285)))]
+    veins = [bent(f"vein{i}", [(x*.45, .010, .0245), (x, .030, z+.0022), (x*1.02, .055, z+.0032), (x*.62, .088, z*.78)], .0014, LN, f=.015) for i, (x, z) in enumerate(((-.030, .0295), (-.012, .0300), (.008, .0305), (.028, .0285)))]
     stalks, tufts = [], []
     for i, (bx_, tx, ty, tz) in enumerate(((-.022, -.050, .165, .002), (-.006, -.014, .185, -.012), (.012, .022, .175, -.004), (.024, .050, .150, .006))):
         stalks.append(rod(f"stalk{i}", [bx_, .080, 0], [tx, ty, tz], .0095 if i % 3 else .0085, ST, round_=.15))
