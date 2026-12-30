@@ -50,7 +50,7 @@ def puffin():
     make("puffin", [("Meat", "poultry", meat(core, .08), .6), ("Feather", "feather", [grp("coat", [*core, belly, face, *wings, *tail, *marks])], .7),
                     ("Horn", "horn", [grp("beak", [*bill_, base, tips, lines]), grp("feet", feet)], .4), ("Eyes", "obsidian", E, .1)],
          ["atlantic puffin", "sea parrot"], "Atlantic puffin standing: black back and crown, white belly and face, deep triangular orange, grey and yellow bill, orange webbed feet.",
-         k=.094, head=((0, 2.62, .5), .98), hollow=("Feather",), setting=("harbour",), ground=True)
+         k=.094, head=((0, 2.68, .5), .98), hollow=("Feather",), setting=("harbour",), ground=True)
 
 # ------------------------------------------------------------------ quail (dm)
 def quail():
@@ -138,7 +138,7 @@ def toucan():
     make("toucan", [("Meat", "poultry", meat(core, .09), .6), ("Feather", "feather", [grp("coat", [*core, bib, skin_, *thigh, *wings, *tail, *vent])], .7),
                     ("Horn", "horn", [grp("beak", [*bill, ytop, under, tipred, tipblk, basel, gape]), grp("feet", feet)], .35), ("Wood", "wood", perch, .85), ("Eyes", "obsidian", E, .1)],
          ["toco toucan", "tropical bird"], "Toco toucan on a branch: black body, cream throat and chest, very large orange and yellow beak with a red and black tip, blue eye ring and feet, red under the tail.",
-         k=.094, head=((0, 4.70, .50), 1.12), hollow=("Feather",), setting=("forest",), ground=True)
+         k=.094, head=((0, 4.79, .50), 1.12), hollow=("Feather",), setting=("forest",), ground=True)
 
 # ------------------------------------------------------------------ woodpecker (dm)
 def woodpecker():
@@ -232,7 +232,7 @@ def vulture():
     make("vulture", [("Meat", "poultry", meat(core+neck+head, .12), .6), ("Feather", "feather", [grp("coat", [*core, *thighs, *wings, *tail, *ruff])], .8),
                      ("Skin", "skin", [grp("bare", [*neck, *head, *brow, *mouth]), grp("legs", legs)], .55), ("Horn", "horn", [*beak, *claws], .4), ("Eyes", "obsidian", E, .1)],
          ["buzzard", "griffon vulture"], "Vulture standing hunched: bare pink head and neck, pale feather ruff, broad folded brown wings, hooked grey beak and strong pale legs.",
-         k=.1, head=((0, 8.62, 2.30), 1.12), hollow=("Feather",), setting=("desert",), ground=True)
+         k=.1, head=((0, 8.67, 2.30), 1.12), hollow=("Feather",), setting=("desert",), ground=True)
 
 # ------------------------------------------------------------------ sea urchin (cm)
 def sea_urchin():
@@ -271,10 +271,10 @@ def snail_shell():
     mouth = [B("mouth", (0, .86, -2.45), (1.36, 1.52, 1.30), "#6a4228", mode="sub", blend=.06)]
     core = whorls+mouth
     H = Hide(whorls)
-    def line(name, f, w, col, rise, u0=0, u1=1, n=34):
-        us = np.linspace(u0, u1, n)
-        return mark(name, H, side(1), [at(u, out_(u)*f) for u in us], [w*(.25+.75*u) for u in us], col, rise)
-    bands = [line("suture", 1.0, .060, dk, .030, 0, .93), line("band", .72, .15, br, .018), line("light", .88, .050, cr, .024, .1)]
+    def line(name, f, w, col, rise, u0=0, u1=1, n=30):
+        us = np.linspace(u0, u1, n); rr = [max(.012, w*(.3+.7*u)) for u in us]
+        return lay(name, H, side(1), [at(u, out_(u)*f) for u in us], rr, [rise-r for r in rr], col)
+    bands = [line("suture", .97, .075, dk, .022, 0, .86, 24), line("band", .74, .085, br, .012, .25, 1, 22), line("light", .88, .050, cr, .016, .2, .92, 18)]
     rays = lambda nm, angs, w, col: [box(f"{nm}{i}", [0, cy+2.25*math.sin(math.radians(a)), cz+2.25*math.cos(math.radians(a))], [9, w, 2.7], col, rotate=[14-a, 0, 0]) for i, a in enumerate(angs)]
     warm = patches("warm", whorls, rays("w", (18, 52, 92, 140, 196, 262, 318), .30, "#b07a44"), "#b07a44", .008, blend=0)
     fine = patches("fine", whorls, rays("f", (4, 33, 70, 112, 168, 232, 290, 342), .060, cr), cr, .012, blend=0)
@@ -283,6 +283,202 @@ def snail_shell():
     make("snail_shell", [("Shell", "shell", [grp("coat", [*core, warm, seam_, fine, *bands, *lip])], .35), ("Skin", "skin", under, .6)],
          ["shell", "snail"], "Garden snail shell lying on its side: a plump spiral of brown, tan and cream bands with a dark seam winding to the tip and a pale lipped mouth.",
          k=.0092, hollow=("Shell",), setting=("forest",), ground=True)
+
+def P_(sg): return lambda x, y, z, *r: (sg*x, y, z, *r)
+def eye_at(coat, centre, az, el, r, rim, iris="#171010", sg=1, sink=.02):
+    H = Hide(coat); P, N = H.hits([look(centre, az*sg, el)(0, 0)]); p, n = P[0], N[0]; q = p-n*r*sink
+    return [B(f"rim{sg}", q-n*r*.55, r*2.7, rim), B(f"eye{sg}", q, r*2, iris), B(f"glint{sg}", q+n*r*.92+A([0, r*.4, 0]), r*.6, "#f6f6f0")]
+
+# ------------------------------------------------------------------ aardvark (dm)
+def aardvark():
+    g, gd, gl, pk, pkd, claw = "#c2a690", "#8b705e", "#d0baa4", "#d9958c", "#b56f6c", "#e4d6c0"
+    body = [B("hips", (0, 4.75, -2.0), (4.0, 4.4, 4.8), g), B("mid", (0, 4.55, -.2), (3.8, 4.0, 5.2), g, .8), B("chest", (0, 4.05, 1.6), (3.3, 3.3, 3.4), g, .8),
+            T("neck", [(0, 4.3, 2.3, 1.45), (0, 4.05, 4.0, .98)], g, .5)]
+    head = [B("skull", (0, 4.0, 4.35), (1.85, 1.90, 2.30), g, .35, rotate=[25, 0, 0]), T("snout", [(0, 3.85, 4.8, .78), (0, 3.05, 6.05, .48), (0, 2.45, 6.95, .42)], g, .3)]
+    tail = [T("tail", [(0, 5.0, -3.6, 1.30), (0, 3.4, -5.4, .70), (0, 2.0, -6.7, .40), (0, 1.75, -7.9, .13)], g, .5)]
+    legs, claws = [], []
+    for sg, dz in ((1, .35), (-1, -.35)):
+        P = P_(sg); n = "r" if sg > 0 else "l"
+        legs += [B(n+"_sho", (sg*1.15, 3.7, 1.7), (1.6, 2.6, 2.1), g, .4), T(n+"_fore", [P(1.20, 3.4, 1.8, .85), P(1.35, 1.9, 1.75+dz*.5, .58), P(1.38, .50, 2.15+dz, .46)], g, .25),
+                 B(n+"_thigh", (sg*1.35, 4.0, -2.2), (1.9, 3.4, 2.8), g, .4, rotate=[-18, 0, 0]), T(n+"_shin", [P(1.45, 3.1, -1.7-dz*.3, .85), P(1.50, 1.45, -2.65-dz*.5, .50), P(1.50, .45, -2.15-dz, .42)], g, .25)]
+        for m, z in (("f", 2.15+dz), ("h", -2.15-dz)):
+            x = 1.38 if m == "f" else 1.50
+            legs.append(B(f"{n}{m}_paw", (sg*x, .40, z+.20), (1.00, .75, 1.15), gd, .15))
+            for j, dx in enumerate((-.34, 0, .34)):
+                legs.append(T(f"{n}{m}_toe{j}", [P(x+dx*.7, .36, z+.40, .22), P(x+dx, .24, z+.95-abs(dx)*.3, .16)], gd, .05))
+                claws.append(T(f"{n}{m}_claw{j}", [P(x+dx, .25, z+.92-abs(dx)*.3, .13), P(x+dx*1.15, .09, z+1.30-abs(dx)*.3, .04)], claw, .01))
+    ears, inner = [], []
+    for sg in (1, -1):
+        base, tip = (sg*.55, 4.60, 4.05), (sg*1.60, 7.75, 3.50); nr = (-sg*.75, .1, 1)
+        ears += [T(f"earroot{sg}", [(sg*.50, 4.45, 4.0, .48), (sg*.75, 5.25, 3.93, .40)], g, .25),
+                 F(f"ear{sg}", (sg*.62, 4.85, 3.98), tip, 1.48, .44, g, nrm=nr, long=1.08, blend=.1)]
+        inner.append(B(f"in{sg}", (sg*1.17, 6.42, 3.98), (.86, 2.35, .52), pk, rotate=[-9, -sg*36, -sg*18]))
+    core = body+head+tail
+    earin = patches("earin", ears, inner, pk, .012, blend=0)
+    nose = [B("nose", (0, 2.33, 7.18), (.98, .90, .55), pk, .06, rotate=[35, 0, 0]), B("nostril", (.19, 2.33, 7.47), (.19, .27, .30), "#6c3434", .03, mode="sub", mirror="x")]
+    pinks = patches("muzzle", head, [B("p", (0, 2.35, 6.9), (1.4, 1.4, 1.3), pk)], "#c99488", .006, blend=0)
+    belly = patches("legdark", legs, [box("low", [0, .3, 0], [9, 2.4, 14], gd)], gd, .010, only=["r_fore", "l_fore", "r_shin", "l_shin"], blend=0)
+    back = patches("back", body, [B("u", (0, 7.0, -1.2), (2.8, 1.9, 6.4), gl)], "#cbb29c", .012, blend=0)
+    H = Hide(head)
+    mouth = [groove("mouth", H, side(sg), [(6.75, 2.12), (5.90, 2.55), (5.00, 3.25)], .075, "#5c4038", .07) for sg in (1, -1)]
+    E = eye_at(head, (0, 4.25, 4.55), 72, 8, .19, "#b69884")+eye_at(head, (0, 4.25, 4.55), 72, 8, .19, "#b69884", sg=-1)
+    make("aardvark", [("Meat", "meat", meat(core, .15), .6), ("Skin", "skin", [grp("coat", [*core, back, pinks, *legs, belly, *ears, earin, *nose, *mouth])], .7),
+                      ("Horn", "horn", claws, .4), ("Eyes", "obsidian", E, .1)],
+         ["ant bear", "earth pig"], "Aardvark standing: arched tan-grey back, long snout with a pink pig nose, tall upright ears pink inside, thick tapering tail and clawed feet.",
+         k=.105, head=((0, 4.75, 4.3), 1.85), hollow=("Skin",), setting=("desert", "forest"), ground=True)
+
+# ------------------------------------------------------------------ armadillo (dm)
+def armadillo():
+    sh, sh2, shl, line_, skin, skd, pk, claw = "#a6978b", "#b0a295", "#c2b5a6", "#8e7f75", "#c6a092", "#9e7a70", "#d8a496", "#e6dac4"
+    dome = [B("dome", (0, 2.00, -.35), (2.90, 3.00, 4.30), sh), box("flat", [0, -.05, -.35], [6, 2.5, 7], sh, mode="sub", round=.0)]
+    bands = patches("bands", dome, [slab(f"b{i}", -1, 5, -1.22+.235*i, -1.22+.235*i+.175, shl) for i in range(9)], shl, .045, blend=0)
+    grooves = patches("lines", dome, [slab(f"g{i}", -1, 5, -1.27+.235*i, -1.27+.235*i+.035, line_) for i in range(10)], line_, .055, blend=0)
+    ends = patches("ends", dome, [slab("front", -1, 5, 1.02, 3, sh2), slab("rear", -1, 5, -3.5, -1.36, sh2)], sh2, .030, blend=0)
+    hem = patches("hem", dome, [box("h", [0, 1.28, -.35], [6, .28, 7], sh2)], shl, .065, blend=0)
+    scute = []
+    H0 = Hide(dome)
+    for sg in (1, -1):
+        for i, (z, y) in enumerate(((1.22, 1.60), (1.48, 1.95), (1.25, 2.30), (1.47, 2.62), (1.22, 2.95), (-1.55, 1.60), (-1.90, 1.90), (-1.57, 2.25), (-1.95, 2.55), (-1.55, 2.90), (-2.22, 2.10))):
+            scute.append(spot(f"sc{sg}{i}", H0, side(sg), (z, y), (.17, .17), "#baad9f", .050))
+    under = [B("belly", (0, 1.50, -.35), (2.20, 1.65, 3.70), skin)]
+    head = [T("neck", [(0, 1.75, 1.20, .72), (0, 2.00, 2.00, .50)], skin, .25), B("skull", (0, 2.02, 2.15), (1.10, 1.02, 1.35), skin, .2, rotate=[22, 0, 0]),
+            T("snout", [(0, 1.92, 2.45, .42), (0, 1.48, 3.20, .21), (0, 1.30, 3.62, .17)], skin, .15)]
+    capm = patches("cap", head, [B("c", (0, 2.55, 2.35), (.86, .50, 1.45), sh, rotate=[28, 0, 0])], sh, .020, blend=0)
+    nose = [B("nose", (0, 1.29, 3.68), (.40, .36, .26), pk, .05), B("nostril", (.08, 1.30, 3.83), (.08, .09, .10), "#5a302c", .01, mode="sub", mirror="x")]
+    ears, earin = [], []
+    for sg in (1, -1):
+        nr = (-sg*.35, 0, 1)
+        ears.append(F(f"ear{sg}", (sg*.28, 2.35, 1.90), (sg*.72, 3.62, 1.72), .58, .22, skd, nrm=nr, long=1.08, blend=.06))
+        earin.append(B(f"in{sg}", (sg*.55, 3.08, 1.92), (.34, .92, .26), pk, rotate=[-7, -sg*18, -sg*24]))
+    inner = patches("earin", ears, earin, pk, .010, blend=0)
+    tail = [T("tail", [(0, 1.75, -2.20, .60), (0, 1.00, -3.25, .33), (0, .62, -4.20, .17), (0, .55, -5.00, .07)], sh2, .1)]
+    rings = patches("rings", tail, [slab(f"t{i}", -1, 4, -2.75-.30*i, -2.75-.30*i+.09, line_) for i in range(7)], line_, .022, blend=0)
+    legs, claws = [], []
+    for sg, dz in ((1, .20), (-1, -.20)):
+        P = P_(sg); n = "r" if sg > 0 else "l"
+        for m, z0, top in (("f", .95, .48), ("h", -1.45, .60)):
+            z = z0+(dz if m == "f" else -dz)
+            legs += [T(f"{n}{m}_leg", [P(.72, 1.55, z0, top), P(.92, .72, z+.02, .33), P(.94, .24, z+.18, .25)], skin, .12)]
+            for j, dx in enumerate((-.22, .02, .26)):
+                legs.append(T(f"{n}{m}_toe{j}", [P(.94+dx*.6, .22, z+.20, .17), P(.94+dx, .14, z+.62-abs(dx)*.4, .11)], skd, .03))
+                claws.append(T(f"{n}{m}_claw{j}", [P(.94+dx, .14, z+.60-abs(dx)*.4, .09), P(.94+dx*1.15, .05, z+.88-abs(dx)*.4, .02)], claw, .01))
+    H = Hide(head)
+    mouth = [groove("mouth", H, side(sg), [(3.45, 1.20), (2.95, 1.40), (2.40, 1.65)], .040, "#6c423c", .04) for sg in (1, -1)]
+    E = eye_at(head, (0, 2.08, 2.35), 66, 6, .11, "#8a665c")+eye_at(head, (0, 2.08, 2.35), 66, 6, .11, "#8a665c", sg=-1)
+    core = under+head
+    make("armadillo", [("Meat", "meat", meat(core+tail, .10), .6), ("Shell", "horn", [grp("plates", [*dome, ends, grooves, bands, hem, *scute])], .55),
+                       ("Skin", "skin", [grp("coat", [*core, capm, *ears, inner, *nose, *mouth, *legs]), grp("tail", [*tail, rings])], .65), ("Horn", "horn", claws, .4), ("Eyes", "obsidian", E, .1)],
+         ["nine banded armadillo"], "Armadillo standing: domed grey-tan shell with nine narrow bands across the middle, pointed snout, upright pink-lined ears, short clawed legs and a long ringed tail.",
+         k=.078, head=((0, 2.50, 2.15), 1.08), hollow=("Skin",), setting=("desert",), ground=True)
+
+# ------------------------------------------------------------------ baboon (dm)
+def baboon():
+    fur, fur2, mane, dk, face, faced, red, hand, ear = "#97815a", "#7c6846", "#b4a078", "#5d4d36", "#7a6260", "#4e3d3c", "#a8463e", "#54463e", "#8a6a62"
+    body = [B("chest", (0, 5.20, 1.05), (2.90, 3.10, 3.40), fur, rotate=[-12, 0, 0]), T("back", [(0, 5.45, .80, 1.28), (0, 4.95, -.70, .98), (0, 5.00, -1.90, 1.05)], fur, .5),
+            B("rump", (0, 5.00, -1.95), (2.15, 2.30, 2.20), fur, .5)]
+    ruff = [B("mane", (0, 6.10, 1.90), (2.85, 2.90, 2.20), mane, .5, rotate=[-20, 0, 0]), T("neck", [(0, 5.6, 1.6, 1.10), (0, 6.6, 2.6, .80)], mane, .4)]
+    for sg in (1, -1):
+        ruff += [T(f"cheek{sg}{i}", [(sg*.55, y, 2.85, .48), (sg*x, y-.45, 2.30, .28), (sg*(x+.18), y-.95, 1.70, .06)], mane, .15) for i, (x, y) in enumerate(((1.30, 7.10), (1.45, 6.45), (1.15, 5.80)))]
+    head = [B("skull", (0, 6.85, 2.95), (1.90, 1.75, 1.75), mane, .25), B("crown", (0, 7.30, 2.80), (1.70, 1.05, 1.60), fur, .2)]
+    muzzle = [T("muzzle", [(0, 6.68, 3.50, .50), (0, 6.02, 4.28, .42)], face, .18), B("cheeks", (0, 6.20, 3.82), (1.02, .95, 1.05), face, .2),
+              B("tip", (0, 5.95, 4.40), (.90, .62, .60), faced, .14), B("jaw", (0, 5.72, 3.85), (.78, .50, 1.05), faced, .15),
+              B("brow", (0, 7.12, 3.68), (1.32, .34, .52), face, .14)]
+    nostril = [B("nostril", (.17, 6.06, 4.69), (.16, .14, .24), "#1c1010", .02, mode="sub", mirror="x")]
+    mask = patches("mask", head, [B("m", (0, 6.80, 3.85), (1.35, 1.10, .80), face)], face, .012, blend=0)
+    reds = patches("eyered", head+muzzle[-1:], [B("r", (.34, 6.90, 3.85), (.60, .42, .70), red, mirror="x")], red, .022, blend=0)
+    ridge = patches("ridge", muzzle, [B("n", (0, 6.70, 4.0), (.26, .9, 1.5), faced, rotate=[40, 0, 0])], faced, .014, blend=0)
+    legs, hands = [], []
+    for sg, dz in ((1, .35), (-1, -.35)):
+        P = P_(sg); n = "r" if sg > 0 else "l"
+        legs += [B(n+"_sho", (sg*1.10, 5.05, 1.35), (1.45, 2.60, 1.85), fur, .35), T(n+"_upper", [P(1.20, 4.9, 1.45, .68), P(1.30, 2.95, 1.22+dz*.4, .45)], fur, .25),
+                 T(n+"_fore", [P(1.30, 3.05, 1.22+dz*.4, .45), P(1.32, 1.90, 1.40+dz*.6, .40), P(1.34, .55, 1.82+dz, .28)], fur2, .2),
+                 B(n+"_thigh", (sg*.98, 4.25, -1.55-dz*.2), (1.25, 2.60, 1.75), fur, .35, rotate=[-32, 0, 0]),
+                 T(n+"_shin", [P(1.14, 3.35, -.95-dz*.4, .58), P(1.20, 2.10, -1.80-dz*.7, .36), P(1.20, 1.25, -2.30-dz*.8, .28)], fur, .2),
+                 T(n+"_foot", [P(1.20, 1.30, -2.30-dz*.8, .27), P(1.20, .48, -1.95-dz, .24)], fur2, .1)]
+        for m, x, z in (("h", 1.34, 1.82+dz), ("f", 1.20, -1.95-dz)):
+            hands.append(B(f"{n}{m}_palm", (sg*x, .34, z+.22), (.72, .48, .90), hand, .1))
+            for j, dx in enumerate((-.28, -.09, .10, .29)):
+                hands.append(T(f"{n}{m}_fing{j}", [P(x+dx*.8, .34, z+.40, .16), P(x+dx*1.2, .28, z+.82-abs(dx)*.3, .13), P(x+dx*1.35, .11, z+1.08-abs(dx)*.4, .085)], hand, .03))
+            hands.append(T(f"{n}{m}_thumb", [P(x-.22, .30, z+.05, .17), P(x-.62, .12, z+.40, .10)], hand, .04))
+    ears = []
+    for sg in (1, -1):
+        ears += [B(f"ear{sg}", (sg*1.06, 7.05, 2.80), (.40, .72, .55), ear, .08, rotate=[0, sg*30, -sg*18]),
+                 B(f"earin{sg}", (sg*1.18, 7.05, 2.96), (.28, .46, .36), "#5c403c", .06, mode="sub", rotate=[0, sg*30, -sg*18])]
+    tail = [T("tail", [(0, 5.55, -2.70, .46), (0, 6.75, -3.45, .33), (0, 6.35, -4.35, .29)], fur, .25), T("tail2", [(0, 6.35, -4.35, .29), (0, 4.60, -4.75, .23), (0, 3.05, -4.55, .27)], fur, .1),
+            B("tuft", (0, 2.90, -4.50), (.55, 1.00, .55), fur2, .2)]
+    belly = patches("belly", body, [B("b", (0, 3.6, .5), (2.4, 1.6, 5.0), mane)], "#aa956e", .010, blend=0)
+    H = Hide(head+muzzle)
+    mouth = [groove("mouth", H, front, [(-.42, 5.92), (-.22, 5.78), (0, 5.75), (.22, 5.78), (.42, 5.92)], .045, "#24141a", .05)]
+    mouth += [groove(f"mouthside{sg}", H, side(sg), [(4.55, 5.80), (4.05, 5.90), (3.55, 6.10)], .040, "#24141a", .04) for sg in (1, -1)]
+    E = []
+    for sg in (1, -1):
+        P, N = H.hits([front(sg*.30, 6.88)]); p = P[0]
+        E += [B(f"rim{sg}", p+A((0, 0, -.06)), (.36, .27, .22), "#3a2420"), B(f"eye{sg}", p+A((0, -.005, .01)), .21, "#b0661c"), B(f"pupil{sg}", p+A((0, -.005, .09)), .11, "#140a08"), B(f"glint{sg}", p+A((.03, .045, .135)), .055, "#f6f6f0")]
+    core = body+ruff+head+muzzle
+    make("baboon", [("Meat", "meat", meat(body+head, .14), .6), ("Fur", "fur", [grp("coat", [*body, belly, *ruff, *head, mask, reds, *legs, *tail])], .85),
+                    ("Skin", "skin", [grp("face", [*muzzle, ridge, *nostril, *mouth]), grp("ears", ears), grp("hands", hands)], .6), ("Eyes", "obsidian", E, .1)],
+         ["monkey", "olive baboon", "ape"], "Olive baboon standing on all fours: heavy shoulders and pale mane, long bare dog-like muzzle, close amber eyes under a brow ridge, and a tail that arches up and hangs.",
+         k=.103, head=((0, 7.30, 2.95), 1.85), hollow=("Fur",), setting=("forest",), ground=True)
+
+# ------------------------------------------------------------------ bison (dm)
+def bison():
+    br, br2, gold, dk, dk2, nose, horn_, hoof = "#8c6444", "#936944", "#c18f55", "#50382a", "#684a34", "#3a3234", "#b9ad98", "#2e2824"
+    rear = [T("barrel", [(0, 11.0, 2.0, 4.1), (0, 10.7, -2.0, 3.45), (0, 11.0, -5.8, 3.25)], br, .5), B("hips", (0, 11.0, -6.3), (6.0, 6.8, 6.2), br, 1.2)]
+    front_ = [B("hump", (0, 13.3, 2.8), (7.2, 9.4, 8.6), br2, 1.6, rotate=[8, 0, 0]), B("fore", (0, 10.6, 4.3), (8.0, 8.2, 7.4), br2, 1.5), T("slope", [(0, 15.4, 1.6, 2.3), (0, 12.9, -3.6, 1.6)], br2, 1.2),
+              T("neck", [(0, 12.0, 4.5, 3.6), (0, 11.0, 8.4, 2.5)], dk2, 1.0)]
+    head = [B("skull", (0, 11.2, 9.6), (4.5, 4.7, 4.3), dk, .8, rotate=[15, 0, 0]), T("face", [(0, 11.0, 10.1, 1.95), (0, 8.2, 11.8, 1.30)], dk, .6),
+            B("jaw", (0, 8.8, 10.3), (3.0, 3.0, 3.0), dk, .7)]
+    muzzle = [B("muzzle", (0, 7.7, 11.95), (2.75, 2.05, 2.25), nose, .35), B("lip", (0, 6.95, 11.55), (2.2, 1.0, 1.9), "#2a2022", .3),
+              B("nostril", (.72, 8.05, 13.02), (.55, .60, .60), "#100a0a", .08, mode="sub", mirror="x")]
+    mop = [B("mop", (0, 13.0, 9.7), (4.3, 2.8, 3.6), dk, .6)]
+    for i, (x, y, z) in enumerate(((0, 14.3, 10.0), (1.3, 14.0, 9.6), (-1.3, 14.0, 9.6), (.7, 14.2, 8.8), (-.7, 14.2, 8.8), (.6, 13.3, 11.3), (-.6, 13.3, 11.3))):
+        mop.append(B(f"curl{i}", (x, y, z), (1.6, 1.3, 1.6), dk if i % 2 else dk2, .3))
+    beard = []
+    for i, (x, y, z, l) in enumerate(((0, 8.2, 10.2, 4.8), (.9, 8.6, 9.6, 3.6), (-.9, 8.6, 9.6, 3.6), (.45, 8.6, 8.9, 4.2), (-.45, 8.6, 8.9, 4.2), (0, 8.8, 7.9, 4.6), (1.4, 9.2, 8.3, 3.0), (-1.4, 9.2, 8.3, 3.0))):
+        beard.append(T(f"beard{i}", [(x, y, z, 1.05), (x*1.1, y-l*.55, z-.15, .65), (x*1.15, y-l, z-.5, .10)], dk if i % 3 else dk2, .3))
+    chest = [T(f"chest{i}", [(x, y, z, 1.6), (x*1.05, y-2.0, z+.1, .9), (x*1.08, y-3.3, z-.2, .15)], dk2, .4) for i, (x, y, z) in enumerate(((1.6, 9.0, 6.6), (-1.6, 9.0, 6.6), (0, 8.6, 6.0)))]
+    goldp = patches("cape", front_+rear[:1], [B("g", (0, 16.0, 1.6), (9.5, 7.6, 10.5), gold, rotate=[10, 0, 0])]+[B(f"lobe{i}", (x, y, z), (2.6, 2.1, 1.7), gold, mirror="x") for i, (x, y, z) in enumerate(((3.9, 12.6, 4.4), (3.9, 12.3, 2.5), (3.7, 13.2, .4), (3.0, 13.4, -1.6)))], gold, .06, blend=0)
+    mid = patches("cape_edge", front_+rear[:1], [B("g", (0, 15.6, 1.0), (10.5, 9.4, 12.8), "#7c5532", rotate=[10, 0, 0])], "#a2763f", .03, blend=0)
+    dkfront = patches("dkfront", front_, [B("d", (0, 7.4, 6.6), (11, 6.6, 7.0), dk2)], dk2, .08, blend=0)
+    legs, chaps, hooves = [], [], []
+    for sg, dz in ((1, .6), (-1, -.6)):
+        P = P_(sg); n = "r" if sg > 0 else "l"
+        legs += [T(n+"_fore", [P(2.6, 9.6, 4.6, 2.1), P(2.7, 5.4, 4.7+dz*.4, 1.20), P(2.7, 2.6, 4.9+dz*.7, .80), P(2.7, 1.2, 5.2+dz, .80)], dk, .6),
+                 B(n+"_thigh", (sg*2.35, 9.6, -6.4), (3.0, 5.8, 4.4), br, 1.0, rotate=[-14, 0, 0]),
+                 T(n+"_hind", [P(2.55, 8.2, -5.8-dz*.3, 1.60), P(2.65, 5.0, -6.9-dz*.6, .90), P(2.65, 3.6, -7.3-dz*.7, .78)], br, .6),
+                 T(n+"_cannon", [P(2.65, 3.8, -7.3-dz*.7, .78), P(2.65, 1.2, -6.7-dz, .68)], dk2, .2)]
+        chaps += [B(n+"_chap", (sg*2.5, 6.9, 4.75+dz*.3), (2.4, 4.4, 2.6), dk2, 1.2)]
+        chaps += [T(f"{n}_chaptuft{i}", [P(2.7+x, 6.0, 4.8+dz*.3+z, .65), P(2.7+x*1.15, 3.9, 4.8+dz*.5+z*1.15, .10)], dk2 if i % 2 else dk, .5) for i, (x, z) in enumerate(((1.0, .3), (0, 1.15), (0, -1.1), (-.8, .5)))]
+        for m, z in (("f", 5.2+dz), ("h", -6.7-dz)):
+            x = 2.7 if m == "f" else 2.65
+            hooves.append(grp(f"{n}{m}_hoof", [lathe("h", [0, .66, 0], [[1.02, -.66], [.98, -.40], [.74, .66]], hoof), box("cleft", [0, -.3, 1.0], [.14, 1.4, 1.1], hoof, mode="sub")], at=[sg*x, 0, z+.15]))
+    horns = []
+    for sg in (1, -1):
+        P = P_(sg)
+        horns.append(T(f"horn{sg}", [P(1.75, 12.6, 9.6, .70), P(3.35, 12.9, 9.55, .57), P(3.95, 14.3, 9.7, .36), P(3.45, 15.75, 10.0, .07)], horn_, .02))
+    ears = [F("ear", (2.0, 11.6, 9.0), (3.75, 11.15, 8.7), 1.35, .55, dk, nrm=(.1, .3, 1), blend=.2, mirror="x")]
+    tail = [T("tail", [(0, 13.0, -8.9, .62), (0, 11.0, -9.85, .40), (0, 8.2, -9.85, .30)], br, .3), T("tuft", [(0, 8.5, -9.85, .34), (0, 7.2, -9.85, .72), (0, 5.6, -9.75, .10)], dk, .15)]
+    F_ = Hide(rear+front_)
+    def tuft(n, v, pts, r, col):
+        P, N = F_.hits([v(*q) for q in pts])
+        return T(n, [(*(P[0]-N[0]*r*.6), r*.8), (*(P[1]-N[1]*r*.35), r), (*(P[2]+N[2]*.12), .10)], col, .2)
+    shag_ = []
+    for sg in (1, -1):
+        for i, (z, y, l) in enumerate(((5.6, 13.6, 2.4), (3.8, 12.4, 2.5), (1.8, 12.4, 2.4), (-.2, 13.6, 2.2), (4.4, 15.2, 2.2), (1.6, 14.8, 2.3), (3.2, 16.8, 2.0), (4.8, 10.4, 2.2))):
+            col = br2 if y < 11 else "#a4774a" if (y < 13.8 or z < 0) else gold
+            shag_.append(tuft(f"shag{sg}{i}", side(sg), [(z, y), (z-l*.4, y-l*.4), (z-l*.8, y-l*.9)], .62, col))
+    for i, (x, z) in enumerate(((0, 4.4), (1.3, 2.6), (-1.3, 2.6), (0, .8))):
+        shag_.append(tuft(f"crest{i}", over, [(x, z), (x, z-1.1), (x, z-2.2)], .75, gold))
+    H = Hide(head)
+    mouth = [groove("mouth", Hide(muzzle[:2]), front, [(-1.0, 7.35), (-.5, 7.12), (0, 7.08), (.5, 7.12), (1.0, 7.35)], .10, "#120c0c", .10)]
+    E = []
+    for sg in (1, -1):
+        E += eye_at(head, (0, 11.1, 9.9), 58, 0, .34, "#6a4e3c", "#140c0a", sg=sg, sink=.0)
+    core = rear+front_+head
+    make("bison", [("Meat", "beef", meat(core, .4), .6), ("Fur", "fur", [grp("coat", [*rear, *front_, mid, goldp, dkfront, *shag_, *chest, *head, *mop, *beard, *legs, *chaps, *ears, *tail])], .9),
+                   ("Skin", "skin", [grp("nose", [*muzzle, *mouth])], .5), ("Horn", "horn", [*horns, *hooves], .4), ("Eyes", "obsidian", E, .1)],
+         ["buffalo", "american bison"], "American bison standing: huge shaggy shoulder hump and lowered dark head with beard and curved horns, smooth brown hindquarters and a tufted tail.",
+         k=.118, head=((0, 13.6, 9.7), 4.4), hollow=("Fur",), setting=("farm", "forest"), ground=True)
 
 if __name__ == "__main__":
     for t in (sys.argv[1:] or [n for n in ("puffin", "quail", "toucan", "woodpecker", "vulture", "sea_urchin", "snail_shell", "aardvark", "armadillo", "baboon", "bison") if n in globals()]):
