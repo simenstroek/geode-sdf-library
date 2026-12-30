@@ -1,0 +1,394 @@
+{
+ "about": "Panelled door with brass lever handle and hinges, in its frame",
+ "tags": {
+  "schema": 1,
+  "is": "door",
+  "mount": "opening",
+  "layers": {
+   "Wood_frame": {
+    "material": "lumber",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Wood": {
+    "material": "lumber",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Brass": {
+    "material": "brass"
+   },
+   "Brass_hinges": {
+    "material": "brass"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "cut": {
+   "shape": "rect",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    1.0,
+    2.1
+   ]
+  },
+  "parts": {
+   "door": {
+    "layers": [
+     "Wood",
+     "Brass"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.45,
+     0.0,
+     0.03
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood_frame",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "jamb",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.05,
+        0.0
+       ],
+       "size": [
+        1.0,
+        2.1,
+        0.12
+       ],
+       "color": "#cbc0a8",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.9775,
+        0.0
+       ],
+       "size": [
+        0.904,
+        2.155,
+        0.4
+       ],
+       "color": "#cbc0a8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "casing",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "z",
+     "children": [
+      {
+       "name": "o",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.07,
+        0.06
+       ],
+       "size": [
+        1.08,
+        2.14,
+        0.03
+       ],
+       "color": "#cbc0a8",
+       "round": 0.02,
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.985,
+        0.0
+       ],
+       "size": [
+        0.94,
+        2.17,
+        0.4
+       ],
+       "color": "#cbc0a8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "leaf",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slab",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.028,
+        0.0
+       ],
+       "size": [
+        0.894,
+        2.04,
+        0.045
+       ],
+       "color": "#d9cfbb",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "sink",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.52,
+        0.0445
+       ],
+       "size": [
+        0.62,
+        0.56,
+        0.071
+       ],
+       "color": "#cbc0a8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "z"
+      },
+      {
+       "name": "field",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.52,
+        0.01275
+       ],
+       "size": [
+        0.51,
+        0.45,
+        0.0135
+       ],
+       "color": "#d9cfbb",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "sink",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.45,
+        0.0445
+       ],
+       "size": [
+        0.62,
+        0.82,
+        0.071
+       ],
+       "color": "#cbc0a8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "mirror": "z"
+      },
+      {
+       "name": "field",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.45,
+        0.01275
+       ],
+       "size": [
+        0.51,
+        0.71,
+        0.0135
+       ],
+       "color": "#d9cfbb",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      -0.38,
+      1.0,
+      0.026
+     ],
+     "size": [
+      0.05,
+      0.2,
+      0.012
+     ],
+     "color": "#b8954f",
+     "round": 0.4,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "from": [
+      -0.38,
+      1.03,
+      0.025
+     ],
+     "to": [
+      -0.38,
+      1.03,
+      0.075
+     ],
+     "radius": 0.012,
+     "color": "#b8954f",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "lever",
+     "brush": "cylinder",
+     "from": [
+      -0.38,
+      1.03,
+      0.072
+     ],
+     "to": [
+      -0.27,
+      1.03,
+      0.072
+     ],
+     "radius": 0.012,
+     "color": "#b8954f",
+     "round": 1,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Brass_hinges",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "hinge",
+     "brush": "cylinder",
+     "at": [
+      0.45,
+      0.25,
+      0.03
+     ],
+     "size": [
+      0.024,
+      0.1,
+      0.024
+     ],
+     "color": "#b8954f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "hinge",
+     "brush": "cylinder",
+     "at": [
+      0.45,
+      1.05,
+      0.03
+     ],
+     "size": [
+      0.024,
+      0.1,
+      0.024
+     ],
+     "color": "#b8954f",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "hinge",
+     "brush": "cylinder",
+     "at": [
+      0.45,
+      1.82,
+      0.03
+     ],
+     "size": [
+      0.024,
+      0.1,
+      0.024
+     ],
+     "color": "#b8954f",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
