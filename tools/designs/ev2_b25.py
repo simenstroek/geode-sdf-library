@@ -95,17 +95,17 @@ def tennis_ball():
         t = 2 * math.pi * i / 20
         v = (a*cos(t) + b*cos(3*t), 2*math.sqrt(a*b)*sin(2*t), a*sin(t) - b*sin(3*t))
         l = math.sqrt(sum(q*q for q in v))
-        pts.append([v[0]/l*(R+.0006), R + v[1]/l*(R+.0006), v[2]/l*(R+.0006), .0016])
-    FELT, LINE = "#c9e033", "#eef0dc"
-    body = [ball("ball", [0, R, 0], 2*R, FELT), spl("channel", pts, LINE, mode="sub")]
-    layer = fine("Ball", body, 10)
+        pts.append([v[0]/l*(R-.0007), v[1]/l*(R-.0007), v[2]/l*(R-.0007), .0014])
+    FELT, LINE = "#d6ee36", "#f6f7ea"
+    body = [ball("ball", [0, 0, 0], 2*R, FELT), spl("seam", pts, LINE)]
+    layer = fine("Ball", body, 10, at=[0, R+.0002, 0], rotate=[20, 25, 40])
     layers = [L("Felt", [layer], .95)]
-    return "Tennis ball: yellow-green felt with the one curved white seam running round it as a shallow channel.", tags("tennis_ball", ["ball", "tennis"], {"Felt": "felt"}), layers
+    return "Tennis ball: yellow-green felt with the one curved white seam running round it.", tags("tennis_ball", ["ball", "tennis"], {"Felt": "felt"}), layers
 
 
 # ------------------------------------------------------------------ trophy
 def trophy():
-    G, GD, W, W2 = "#e0b445", "#c99a2e", "#4a2018", "#5e2a1e"
+    G, GD, W, W2 = "#f7cd55", "#dba936", "#4a2018", "#5e2a1e"
     wood = [rbox("foot", [0, .014, 0], [.158, .028, .128], W, .004),
             rbox("block", [0, .062, 0], [.132, .072, .104], W2, .003),
             rbox("cap", [0, .102, 0], [.144, .012, .116], W, .004)]
@@ -116,11 +116,11 @@ def trophy():
     stem = [lathe("stem", [0, .17, 0], [[.062, -.063], [.064, -.055], [.052, -.049], [.028, -.040], [.015, -.015], [.014, .010], [.026, .022], [.014, .032], [.013, .045], [.022, .055], [.040, .068]], G),
             torus("foot_ring", [0, .11, 0], .060, .005, GD), torus("knot_ring", [0, .192, 0], .024, .004, GD),
             torus("band", [0, .366, 0], .0815, .0028, GD), torus("lip", [0, .3995, 0], .0875, .0038, G)]
-    handle = [spl("arm", [[.076, .378, 0, .0058], [.113, .398, 0, .0058], [.140, .37, 0, .006], [.118, .305, 0, .006], [.066, .258, 0, .0055]], G),
-              torus("curl", [.112, .405, 0], .009, .0042, G, axis="z"),
-              torus("curl_low", [.072, .246, 0], .009, .0038, G, axis="z")]
+    handle = [spl("arm", [[x, y, 0, r] for x, y, r in ((.074, .371, .0058), (.096, .377, .0055), (.103, .398, .0055), (.126, .403, .0058), (.141, .377, .0062),
+                                                        (.124, .318, .0062), (.088, .270, .0058), (.070, .250, .0055), (.080, .240, .005), (.090, .249, .0045))], G),
+              torus("scroll", [.097, .387, 0], .0075, .0038, G, axis="z")]
     layers = [L("Wood", wood, .35), L("Brass", plaque, .35, .8),
-              L("Gold", [bowl, inside] + stem + [fine("Handles", handle, 4, mirror="x")], .22, .9)]
+              L("Gold", [bowl, inside] + stem + [fine("Handles", handle, 4, mirror="x")], .25, .75)]
     return "Trophy cup: gilt two-handled cup, open and empty, on a knopped stem and a dark wood plinth with a blank brass plate.", tags("trophy", ["trophy cup", "cup", "award", "prize"], {"Wood": {"material": "mahogany", "finish": ["lacquered"]}, "Brass": "brass", "Gold": {"material": "brass", "finish": ["gilded"]}}, setting=("home", "school")), layers
 
 
@@ -141,23 +141,25 @@ def spinning_top():
     body += [lathe("tip", [0, .006, 0], [[0, -.006], [.0028, -.0045], [.0052, .0052]], RED),
              lathe("neck", [0, .0675, 0], [[.0145, -.0055], [.012, -.001], [.0095, .0022], [.0095, .0055]], RED),
              torus("collar", [0, .0715, 0], .0092, .0016, "#8e241d")]
-    knob = [lathe("peg", [0, .089, 0], [[.0055, -.017], [.006, -.008], [.0075, .004], [.0098, .012], [.0092, .0165], [.006, .019], [0, .020]], WD)]
+    knob = [lathe("peg", [0, .089, 0], [[.0055, -.017], [.0062, -.009], [.0082, .005], [.0092, .011], [.008, .0154], [.005, .0176], [0, .0182]], WD)]
     layers = [L("Wood", body, .3), L("Wood_peg", knob, .35)]
     return "Wooden spinning top upright on its red point: turned body in tan, red and green rings, red neck and a plain wooden peg.", tags("spinning_top", ["top", "toy top", "wooden top", "spinner"], {"Wood": painted("lumber"), "Wood_peg": "lumber"}), layers
 
 
 # ------------------------------------------------------------------ dumbbell
 def dumbbell():
-    BK, CH = "#2c2e32", "#c3c6c9"
+    BK, CH = "#404349", "#d6d9dc"
     R = .0815; y = R*.866
+    def hexa(n, x, t, d, c, **k): return S("polygon", n, [x, 0, 0], [d, t, d], c, points=6, axis="x", **k)
     def head(sx):
         n = "l" if sx < 0 else "r"
-        x = sx*.122
-        return [S("polygon", n+"_hex", [x, y, 0], [2*R, .092, 2*R], BK, points=6, axis="x", round=.14),
-                S("polygon", n+"_face", [sx*.169, y, 0], [1.45*R, .006, 1.45*R], "#34363a", points=6, axis="x", round=.3)]
+        cap = lambda nm, turn: grp(nm, [hexa("cap", .023+.011, .022, 2*R, BK, cone=.22)], rotate=[0, turn, 0])
+        return [grp(n+"_head", [hexa("mid", 0, .05, 2*R, BK, round=.02), cap("out", 0), cap("in", 180), hexa("out_face", .046, .004, 1.5*R, "#45484e"), hexa("in_face", -.046, .004, 1.5*R, "#45484e")],
+                    at=[sx*.122, y, 0])]
     bar = [cyl("shaft", [0, y, 0], .0165, .17, CH, axis="x"),
-           cyl("grip", [0, y, 0], .019, .09, "#a9adb1", axis="x", round=.15),
-           torus("knurl", [0, y, 0], .019, .0012, "#8d9196", axis="x", mode="sub", repeat=lin(9, 1, 1, .0092, 0, 0)),
+           cyl("grip", [0, y, 0], .0185, .07, "#b9bdc1", axis="x", round=.15),
+           ell("swell", [0, y, 0], [.1, .042, .042], "#b9bdc1"),
+           torus("knurl", [0, y, 0], .0208, .0012, "#8d9196", axis="x", mode="sub", repeat=lin(5, 1, 1, .012, 0, 0)),
            cyl("collar", [.073, y, 0], .024, .012, CH, axis="x", round=.25, mirror="x")]
     layers = [L("Rubber", head(-1) + head(1), .75), L("Steel", bar, .25, .9)]
     return "Hex dumbbell: two black rubber-coated six-sided heads lying on a flat, chrome handle with a ribbed grip and collars.", tags("dumbbell", ["weight", "hand weight", "gym weight"], {"Rubber": "rubber", "Steel": "steel"}, mount="ground", setting=("home",)), layers
@@ -202,7 +204,7 @@ def playing_cards():
 
 # ------------------------------------------------------------------ punching bag
 def punching_bag():
-    BK, BK2, ST = "#26272a", "#1c1d20", "#b9bec3"
+    BK, BK2, ST = "#3a3b40", "#292a2e", "#cfd4d8"
     r, y1 = .175, 1.06
     leather = [lathe("bag", [0, .53, 0], [[0, -.53], [.12, -.525], [.162, -.505], [.174, -.47], [.176, -.2], [.176, .46], [.170, .505], [.150, .525], [0, .53]], BK),
                torus("seam_low", [0, .095, 0], .176, .004, BK2, mode="sub"),
@@ -220,16 +222,10 @@ def punching_bag():
                                          cyl("rivet_b", [0, .97, r+.008], .009, .006, ST, axis="z")], rotate=[0, a, 0]))
         steel.append(torus(f"dee{i}", [ux*(r-.006), 1.095, uz*(r-.006)], .022, .006, ST, axis="x" if False else "z") )
         a0 = (ux*(r-.006), 1.11, uz*(r-.006)); a1 = (0, top, 0)
-        v = [q-p for p, q in zip(a0, a1)]; ln = math.sqrt(sum(q*q for q in v)); n = 11
+        v = [q-p for p, q in zip(a0, a1)]; ln = math.sqrt(sum(q*q for q in v)); n = 12
         tilt = math.degrees(math.atan2(math.hypot(v[0], v[2]), v[1])); step = ln/n
-        links = []
-        for j in range(n):
-            yy = (j+.5)*step
-            links.append(grp(f"link{j}", [torus("o", [0, 0, 0], .0125, .0055, ST, axis="z" if j % 2 else "x")], at=r5([0, yy, 0])))
-            links[-1]["children"][0]["stretch"] = 1
-            links[-1]["children"][0].pop("stretch")
-            links.append(cyl(f"core{j}", [0, yy, 0], .0042, step*.75, ST))
-        steel.append(grp(f"chain{i}", links, at=r5(a0), rotate=r5([-tilt, a, 0]) if False else r5([-tilt, a, 0])))
+        links = [torus(f"link{j}", [0, (j+.5)*step, 0], .021, .0055, ST, axis="z" if j % 2 else "x") for j in range(n)]
+        steel.append(grp(f"chain{i}", links, at=r5(a0), rotate=r5([-tilt, a, 0])))
     steel += [torus("top_ring", [0, top+.022, 0], .030, .0085, ST, axis="z"),
               cyl("swivel", [0, top+.062, 0], .015, .028, ST, round=.3),
               torus("hang_ring", [0, top+.096, 0], .026, .0085, ST, axis="x")]

@@ -251,15 +251,16 @@ def toothpaste():
         return grp("body", [poly("side", side, -4, 4, c), grp("plan", [poly("top", [(x, -z) for x, z in topv], -4, 6, c)], rotate=[-90, 0, 0], mode="intersect"),
                             grp("round", [ball("a", [-1.5, 2.1, 0], [30, 4.6+2*g, 6.6+2*g], c)], mode="intersect", blend=.5)])
     def tube_(g=0, c=WH):
-        return grp("body", [ball("belly", [-2.0, 2.25, 0], [8.0+2*g, 4.3+2*g, 4.6+2*g], c),
-                            cyl("neck", [-3.5, 2.25, 0], 2.15+g, 3.0+2*g, c, axis="x"),
-                            box("mid", [1.5, 2.12, 0], [6.0+2*g, 2.5+2*g, 4.9+2*g], c, round=.95, blend=1.6),
-                            box("flat", [5.0, 2.0, 0], [5.6+2*g, 1.15+2*g, 5.3+2*g], c, round=.8, blend=1.8),
-                            box("tail", [7.6, 1.95, 0], [2.6+2*g, .55+2*g, 5.6+2*g], c, round=.3, blend=1.0)], blend=1.0)
-    body = [tube_(), box("crimp", [9.0, 1.95, 0], [1.5, .42, 5.7], WH, round=.15, bevel=.1),
-            box("teeth", [9.2, 2.2, 0], [1.1, .1, .14], WH2, mode="sub", repeat=lin(1, 1, 11, 0, 0, .5))]
-    band = [skin("band", [tube_()], [box("zone", [-.9, 2.2, 0], [6.6, 8, 9], BL), ball("swoop", [2.4, 4.0, 1.2], [3.4, 6, 7], BL)], BL, .06),
-            skin("stripe", [tube_()], [box("s", [-4.0, 2.2, 0], [.45, 8, 9], BL2)], BL2, .09)]
+        ang = math.degrees(math.atan2(.35-2.25, 14.0))
+        turn = grp("lay", [grp("x", [lathe("skin", [0, 0, 0], [[2.05+g, -.3], [2.3+g, .5], [2.35+g, 4.0], [2.55+g, 8.0], [2.85+g, 12.0], [2.9+g, 14.4]], c)], rotate=[0, 0, -90])],
+                   at=[-5.0, 2.25, 0], rotate=[0, 0, round(ang, 3)])
+        top = plane("top", (.285, 1, 0), (-4.0, 4.65+g, 0), c, 60, blend=.9)
+        low = plane("low", (.10, -1, 0), (2.0, 0.0-g, 0), c, 60, blend=.5)
+        return grp("body", [turn, top, low, box("end", [9.2+g-20, 0, 0], [40, 30, 30], c, mode="intersect")])
+    body = [tube_(), box("crimp", [9.0, .66, 0], [1.6, .40, 5.8], WH, round=.2, bevel=.15),
+            box("teeth", [9.3, .88, 0], [1.1, .12, .14], WH2, mode="sub", repeat=lin(1, 1, 11, 0, 0, .5))]
+    band = [skin("band", [tube_()], [box("zone", [-1.6, 2.2, 0], [5.6, 8, 9], BL), ball("swoop", [1.2, 3.2, .6], [3.6, 7, 7.4], BL)], BL, .05),
+            skin("stripe", [tube_()], [box("s", [-4.3, 2.2, 0], [.3, 8, 9], BL2)], BL2, .09)]
     cap = [along_x("cap", -7.6, [[1.25, -1.3], [1.55, -1.1], [1.62, 1.2], [1.3, 1.35]], WH, y=2.25),
            grp("ribs", [box("rib", [0, 0, 0], [1.7, .16, .2], WH2)], at=[-7.6, 2.25, 0], repeat=rad(22, 1.6, "x")),
            cyl("top_dip", [-9.0, 2.25, 0], .9, .4, WH2, axis="x", mode="sub"),
@@ -274,18 +275,18 @@ def toothpaste():
 # ================================================================ trash bag
 @piece(PR)
 def trash_bag():
-    BK, BK2, BK3 = "#2b2d33", "#202227", "#3a3d45"
+    BK, BK2, BK3 = "#3b3e47", "#767d8b", "#4a4e59"
     body = [ball("belly", [0, 19, 0], [50, 44, 46], BK), ball("sag_a", [-11, 12, 5], [30, 26, 28], BK, blend=6), ball("sag_b", [12, 11, -3], [31, 24, 30], BK, blend=6),
             ball("sag_c", [3, 10, 10], [28, 22, 24], BK, blend=6), ball("shoulder", [1, 34, 0], [31, 28, 29], BK, blend=7),
             lathe("neck", [0, 49, 0], [[11, -7], [6.5, -2], [3.4, 2.5], [3.0, 4.5], [3.5, 6]], BK, blend=4)]
     R_ = random.Random(6)
     folds = []
-    for i in range(13):
-        a = math.radians(i*360/13 + R_.uniform(-8, 8)); s, c = math.sin(a), math.cos(a)
-        ln = R_.uniform(14, 24)
-        folds.append(spl(f"fold{i}", [(2.6*s, 53, 2.6*c, .5), (9.5*s, 45, 9.5*c, R_.uniform(1.1, 1.7)), (17*s, 48-ln, 17*c, .5)], BK2, mode="sub", blend=1.6))
+    for i in range(17):
+        a = math.radians(i*360/17 + R_.uniform(-8, 8)); s, c = math.sin(a), math.cos(a)
+        ln = R_.uniform(15, 29)
+        folds.append(spl(f"fold{i}", [(2.6*s, 53, 2.6*c, .5), (9.5*s, 45, 9.5*c, R_.uniform(1.3, 2.3)), (17*s, 48-ln, 17*c, .5)], BK2, mode="sub", blend=1.6))
     for i, (p, q) in enumerate((((-22, 4, 11), (-8, 11, 22)), ((9, 3, 20), (21, 13, 12)), ((-6, 5, 22), (4, 16, 23)), ((23, 6, -8), (16, 20, -17)), ((-18, 6, -16), (-9, 19, -20)))):
-        folds.append(rod(f"crease{i}", p, q, .7, BK2, mode="sub", blend=2.0))
+        folds.append(rod(f"crease{i}", p, q, .7, BK2, mode="sub", blend=2.4))
     skirt = [ball(f"ear{i}", [22*math.sin(a), 1.6, 20*math.cos(a)], [13, 3.6, 7], BK3, rotate=[0, math.degrees(a)-90, 0], blend=4) for i, a in enumerate((.9, 2.3, 4.0, 5.3))]
     knot = [ball("knot", [0, 56, 0], [8.4, 5.2, 8], BK, blend=1)]
     for i, (a, tilt, ln) in enumerate(((0, 34, 11), (52, 55, 9), (105, 28, 12), (160, 50, 10), (215, 32, 11.5), (270, 60, 8.5), (320, 24, 12.5))):
@@ -302,20 +303,24 @@ def trash_bag():
 # ================================================================ tweezers
 @piece(PR)
 def tweezers():
-    ST, ST2, ST3 = "#b9bec6", "#8f959e", "#d4d8de"
+    ST, ST2, ST3 = "#d3d7dd", "#a7adb6", "#e6e9ed"
     y = .55
     def arm(s):
-        pts = [(5.0, .16), (2.6, .42), (-1.0, .92), (-3.6, 1.05), (-5.0, .72)]
-        widths = [.95, 1.0, .92, .62, .42]
+        ctl = np.array([(5.0, .16, .95), (2.6, .42, 1.0), (-1.0, .92, .92), (-3.6, 1.04, .60), (-5.1, .68, .42)], float)
+        pts = []
+        for i in range(len(ctl)-1):
+            q = [ctl[max(i-1, 0)], ctl[i], ctl[i+1], ctl[min(i+2, len(ctl)-1)]]
+            for t in (0, .25, .5, .75):
+                pts.append(.5*((2*q[1]) + (-q[0]+q[2])*t + (2*q[0]-5*q[1]+4*q[2]-q[3])*t*t + (-q[0]+3*q[1]-3*q[2]+q[3])*t**3))
+        pts.append(ctl[-1])
         k = []
-        for i, ((x0, z0), (x1, z1)) in enumerate(zip(pts, pts[1:])):
+        for i, ((x0, z0, w0), (x1, z1, w1)) in enumerate(zip(pts, pts[1:])):
             dx, dz = x1-x0, z1-z0; l = math.hypot(dx, dz)
-            k.append(box(f"a{i}", [(x0+x1)/2, y, s*(z0+z1)/2], [l+.12, (widths[i]+widths[i+1])/2, .26], ST if i else ST3, rotate=[0, s*math.degrees(math.atan2(-dz, dx)), 0], round=.35))
-        k.append(box("tip", [-5.12, y, s*.66], [.36, .42, .2], ST3, round=.2))
+            k.append(box(f"a{i}", [(x0+x1)/2, y, s*(z0+z1)/2], [l+.06, (w0+w1)/2, .26], ST, rotate=[0, s*math.degrees(math.atan2(-dz, dx)), 0], round=.15))
         for j in range(7):
             x = .9-j*.34; z = .42+(.92-.42)*(2.6-x)/3.6
-            k.append(box(f"ridge{j}", [x, y, s*(z+.14)], [.14, .9, .12], ST2, rotate=[0, s*-8, 0], round=.4))
-        return k
+            k.append(box(f"ridge{j}", [x, y, s*(z+.13)], [.15, .86, .12], ST2, rotate=[0, s*-8, 0], round=.4))
+        return [grp("arm", k, blend=.05)]
     joint = [box("heel", [5.15, y, 0], [1.1, .98, .66], ST, bevel=.9, round=.35)]
     tg = T("tweezers", ["tweezer", "pincers"], {"Steel": "stainless_steel"}, "surface", ["bath", "laboratory"])
     return "Steel tweezers lying: two sprung arms joined at a rounded heel, bowing apart and closing toward flat angled tips, with ridged finger grips.", tg, \
@@ -325,7 +330,7 @@ def tweezers():
 # ================================================================ wall clock
 @piece(PR)
 def wall_clock():
-    AL, AL2, WH, INK, RD = "#c3c7cc", "#9da2a9", "#f5f5f2", "#3b3e45", "#c8402f"
+    AL, AL2, WH, INK, RD = "#c3c7cc", "#9da2a9", "#ffffff", "#3b3e45", "#c8402f"
     R, y = 16.0, 16.0
     def turn(n, prof, c): return grp(n, [lathe("t", [0, 0, 0], prof, c)], at=[0, y, 0], rotate=[90, 0, 0])
     rim = [turn("case", [[15.3, 0], [15.9, .6], [16.0, 3.0], [15.6, 4.2], [14.9, 4.5]], AL), cyl("well", [0, y, 4.4], 14.3, 4.0, AL2, axis="z", mode="sub")]
@@ -345,12 +350,12 @@ def wall_clock():
 # ================================================================ axe
 @piece(TO)
 def axe():
-    WD, WD2, IR, IR2, ED = "#c99258", "#a9743f", "#6f747b", "#565a61", "#c9ced4"
+    WD, WD2, IR, IR2, ED = "#e0a866", "#bd8448", "#868c94", "#6a6f77", "#dfe3e8"
     y = 2.0
-    handle = [grp("flat", [grp("h", [spl("grip", [(-36, 0, -1.0, 2.05), (-32, 0, -.2, 1.55), (-20, 0, 1.3, 1.45), (-4, 0, -.6, 1.62), (12, 0, -1.0, 1.75), (26, 0, -.1, 1.9), (33.6, 0, .2, 1.85)], WD),
-                                  cyl("butt", [-36.3, 0, -1.1], 2.05, 1.6, WD, axis="x", round=.5),
-                                  spl("grain", [(-30, 1.55, -.3, .22), (-8, 1.7, -.2, .22), (16, 1.9, -.9, .22)], WD2, mode="sub", blend=.3)])], at=[0, y, 0]),
-              box("end", [34.0, y, .2], [.7, 2.6, 2.8], WD2, round=.5)]
+    handle = [grp("flat", [grp("h", [spl("grip", [(-33, 0, -2.6, 2.3), (-28.5, 0, -.8, 1.75), (-17, 0, 1.9, 1.7), (-3, 0, -.2, 1.85), (10, 0, -1.3, 2.0), (21, 0, -.4, 2.2), (29.0, 0, .2, 2.1)], WD),
+                                  cyl("butt", [-33.2, 0, -2.8], 2.3, 1.8, WD, axis="x", round=.5),
+                                  spl("grain", [(-27, 1.7, -.4, .22), (-7, 1.95, .4, .22), (15, 2.15, -1.0, .22)], WD2, mode="sub", blend=.3)])], at=[0, y, 0]),
+              box("end", [29.4, y, .2], [.7, 3.0, 3.2], WD2, round=.5)]
     # head in plan view (x, z): eye round the handle, blade flaring to +z with a curved edge
     def plan(n, pts, c, hy): return grp(n, [poly("p", [(x, -z) for x, z in pts], -hy, hy, c)], rotate=[-90, 0, 0])
     head_pts = lambda: [plan("eye", [(25.4, -3.9), (31.8, -3.9), (31.8, 2.6), (25.4, 2.6)], IR, 2.4),
@@ -358,15 +363,15 @@ def axe():
                         plan("blade", [(23.6, 6.8), (33.2, 6.8), (36.0, 12.6), (20.4, 12.6)], IR, 2.4)]
     def wedge(n, c): return [plane("up", (0, 1, .165), (0, 2.35, 3.0), c, 80), plane("down", (0, -1, .165), (0, -2.35, 3.0), c, 80),
                              cyl("curve", [28.2, 0, -.8], 14.6, 9, c, mode="intersect")]
-    head = [grp("head", [grp("outline", head_pts()), *wedge("w", IR), box("poll", [28.6, 0, -3.9], [6.8, 4.4, 1.0], IR2, round=.3),
-                         grp("edge_zone", [cyl("o", [28.2, 0, -.8], 16, 9, ED), cyl("i", [28.2, 0, -.8], 12.1, 12, ED, mode="sub")], mode="paint")], at=[0, y, 0])]
-    edge = grp("edge", [grp("marks", [grp("band", [cyl("o", [28.2, 0, -.8], 16, 9, ED), cyl("i", [28.2, 0, -.8], 12.2, 12, ED, mode="sub")])]),
-                        grp("skin", [grp("outline", inflate(head_pts(), .05, ED)), *wedge("w", ED)], mode="intersect")], at=[0, y, 0])
-    head[0]["children"] = head[0]["children"][:-1]
+    head = [grp("head", [grp("outline", head_pts()), *wedge("w", IR), box("poll", [28.6, 0, -3.9], [6.8, 4.4, 1.0], IR2, round=.3)])]
+    edge = grp("edge", [grp("band", [cyl("o", [28.2, 0, -.8], 16, 9, ED), cyl("i", [28.2, 0, -.8], 12.2, 12, ED, mode="sub")]),
+                        grp("skin", [grp("outline", inflate(head_pts(), .05, ED)), *wedge("w", ED)], mode="intersect")])
+    # the head, half as large again about its eye
+    head = [grp("big", [grp("back", head+[edge], at=[-28.6, 0, 0])], at=[24.0, y, 0], size=1.4)]
     tg = T("axe", ["hatchet", "wood axe", "chopping axe"], {"Iron": "steel", "Wood": "lumber"}, "surface", ["forest", "camp", "workshop"])
     tg["layers"] = {"Steel": {"material": "steel"}, "Wood": {"material": "lumber", "finish": ["varnished"]}}
     return "Felling axe lying flat: a curved ash handle with a swelling butt, and a dark steel head whose flaring blade thins to a bright curved edge.", tg, \
-        [lay("Steel", head+[edge], .35, .85), lay("Wood", handle, .5)]
+        [lay("Steel", head, .35, .85), lay("Wood", handle, .5)]
 
 
 # ================================================================ binder

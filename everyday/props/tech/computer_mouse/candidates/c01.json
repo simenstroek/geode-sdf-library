@@ -1,0 +1,441 @@
+{
+ "about": "Black wired computer mouse: smooth waisted shell with split buttons, ridged scroll wheel, two thumb buttons and a short cable.",
+ "tags": {
+  "schema": 1,
+  "is": "computer_mouse",
+  "aka": [
+   "mouse",
+   "pc mouse",
+   "wired mouse"
+  ],
+  "mount": "surface",
+  "setting": [
+   "office",
+   "home"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Rubber_wheel": {
+    "material": "rubber"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "parts": {
+   "wheel": {
+    "layers": [
+     "Rubber_wheel"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.0285,
+     -0.029
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.4,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "body",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "main",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.2,
+          0.2
+         ],
+         "size": [
+          6.3,
+          7.2,
+          11.6
+         ],
+         "color": "#585c65",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "hump",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.2,
+          1.6
+         ],
+         "size": [
+          6.7,
+          8.0,
+          7.8
+         ],
+         "color": "#585c65",
+         "round": 0,
+         "blend": 1.6
+        },
+        {
+         "name": "nose",
+         "brush": "sphere",
+         "at": [
+          0,
+          0.2,
+          -3.4
+         ],
+         "size": [
+          5.5,
+          5.0,
+          4.8
+         ],
+         "color": "#585c65",
+         "round": 0,
+         "blend": 1.5
+        },
+        {
+         "name": "waist",
+         "brush": "sphere",
+         "at": [
+          4.6,
+          2.0,
+          -0.5
+         ],
+         "size": [
+          3.0,
+          3.6,
+          6.5
+         ],
+         "color": "#585c65",
+         "round": 0,
+         "blend": 1.2,
+         "mode": "sub",
+         "mirror": "x"
+        },
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0,
+          5.2,
+          0
+         ],
+         "size": [
+          20,
+          10,
+          24
+         ],
+         "color": "#17181b",
+         "round": 0.04,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "split",
+         "brush": "cube",
+         "at": [
+          0,
+          3.5,
+          -3.6
+         ],
+         "size": [
+          0.16,
+          3.5,
+          5.4
+         ],
+         "color": "#17181b",
+         "round": 0,
+         "blend": 0.2,
+         "mode": "seam"
+        },
+        {
+         "name": "across",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0.2,
+         "mode": "seam",
+         "children": [
+          {
+           "name": "arc",
+           "brush": "cylinder",
+           "at": [
+            0,
+            0,
+            -6.6
+           ],
+           "size": [
+            14.0,
+            10,
+            14.0
+           ],
+           "color": "#17181b",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        },
+        {
+         "name": "waistline",
+         "brush": "cube",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          14,
+          2.4,
+          22
+         ],
+         "color": "#17181b",
+         "round": 0,
+         "blend": 0.18,
+         "mode": "seam"
+        },
+        {
+         "name": "slot",
+         "brush": "cube",
+         "at": [
+          0,
+          3.5,
+          -2.9
+         ],
+         "size": [
+          0.95,
+          2.6,
+          2.5
+         ],
+         "color": "#17181b",
+         "round": 0.4,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "button_a",
+       "brush": "sphere",
+       "at": [
+        -2.58,
+        2.0,
+        -1.2
+       ],
+       "size": [
+        0.7,
+        0.8,
+        2.0
+       ],
+       "color": "#6a6e76",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        -5,
+        0
+       ]
+      },
+      {
+       "name": "button_b",
+       "brush": "sphere",
+       "at": [
+        -2.72,
+        2.0,
+        0.9
+       ],
+       "size": [
+        0.7,
+        0.8,
+        1.9
+       ],
+       "color": "#6a6e76",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber_wheel",
+   "roughness": 0.8,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "wheel",
+       "at": [
+        0,
+        2.85,
+        -2.9
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "tyre",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          2.1,
+          0.72,
+          2.1
+         ],
+         "color": "#6a6e76",
+         "round": 0.45,
+         "blend": 0,
+         "axis": "x"
+        },
+        {
+         "name": "grip",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "blend": 0,
+         "repeat": {
+          "radial": 16,
+          "radius": 0,
+          "axis": "x"
+         },
+         "mode": "sub",
+         "children": [
+          {
+           "name": "g",
+           "brush": "cube",
+           "at": [
+            0,
+            1.05,
+            0
+           ],
+           "size": [
+            0.8,
+            0.16,
+            0.14
+           ],
+           "color": "#17181b",
+           "round": 0,
+           "blend": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "axle",
+       "brush": "cylinder",
+       "at": [
+        0,
+        2.6,
+        -2.9
+       ],
+       "size": [
+        0.5,
+        1.2,
+        0.5
+       ],
+       "color": "#17181b",
+       "round": 0,
+       "blend": 0,
+       "axis": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cm",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.01,
+     "children": [
+      {
+       "name": "cable",
+       "points": [
+        [
+         0.0,
+         1.5,
+         -5.4,
+         0.32
+        ],
+        [
+         0.0,
+         1.1,
+         -6.6,
+         0.32
+        ],
+        [
+         -0.4,
+         0.4,
+         -7.4,
+         0.32
+        ],
+        [
+         -1.4,
+         0.4,
+         -8.0,
+         0.32
+        ]
+       ],
+       "curvature": 1,
+       "spline_behavior": "smooth",
+       "color": "#17181b",
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
