@@ -12,20 +12,19 @@ def clip(n, shapes, x0, x1, y0, y1, z0, z1, c, **k): return grp(n, [*shapes, sla
 @piece("iron")
 def iron():
     # steam iron 28 cm, standing on its heel, soleplate to +z
-    W, B, St, D = "#ecebe6", "#6d88a0", "#b9bec2", "#4a5056"
+    W, B, St, D = "#f4f3ee", "#94b2cc", "#d6dadd", "#4a5056"
     out = [(-.05, 0), (.05, 0), (.062, .03), (.063, .09), (.056, .15), (.042, .21), (.022, .26), (.006, .28), (-.006, .28), (-.022, .26), (-.042, .21), (-.056, .15), (-.063, .09), (-.062, .03)]
     holes = [cyl(f"h{i}", [x, y, .056], .0055, .008, D, axis="z", mode="sub", mirror="x") for i, (x, y) in enumerate(((.040, .045), (.043, .075), (.041, .105), (.036, .135), (.029, .165), (.021, .195), (.011, .225), (.024, .045), (.026, .075)))]
     plate = [grp("plate", [poly("p", out, .038, .056, St), *holes])]
     inner = [(x*.93, .005+y*.95) for x, y in out]
-    def body(n, y0, y1, c):
-        g = [poly("p", inner, -.075, .040, c), box("back", [0, .24, -.11], [.3, .34, .12], c, rotate=[38, 0, 0], mode="sub"),
-             box("grip", [0, .112, -.036], [.3, .10, .034], D, round=.9, rotate=[14, 0, 0], mode="sub"), slab("band", -.1, .1, y0, y1, -.2, .1, c, mode="intersect")]
+    def body(n, y0, y1, c, w=1):
+        g = [poly("p", [(x*w, y) for x, y in inner], -.095, .040, c), box("back", [0, .24, -.13], [.3, .34, .12], c, rotate=[38, 0, 0], mode="sub"),
+             box("grip", [0, .118, -.042], [.3, .12, .052], D, round=.9, rotate=[14, 0, 0], mode="sub"), slab("band", -.1, .1, y0, y1, -.2, .1, c, mode="intersect")]
         return grp(n, g)
     foot = [body("foot", -.01, .048, W), clip("rim", [poly("p", [(x*.97, .002+y*.98) for x, y in out], .022, .040, W)], -.1, .1, 0, .3, 0, .1, W),
             box("window", [0, .024, .040], [.05, .014, .004], "#9aa3a8")]
-    dial = [cyl("dial", [0, .185, -.022], .019, .018, W, axis="z", round=.3)]
     cord = [rod("relief", [.03, .03, -.06], [.07, .02, -.08], .012, D, round_=1), spl("cord", [[.065, .022, -.078, .008], [.11, .008, -.09, .008], [.15, .008, -.06, .008], [.17, .008, -.02, .008]], D)]
-    return "Steam iron 28 cm standing on its heel: pointed steel soleplate with steam holes, shell with handle opening, cord", [layer("Steel", "steel", plate), layer("Plastic", "plastic", foot+dial), layer("Plastic_shell", "plastic", [body("shell", .048, .4, B)]), layer("Rubber", "rubber", cord)], {"setting": ["home"]}
+    return "Steam iron 28 cm standing on its heel: pointed steel soleplate with steam holes, shell with handle opening, cord", [layer("Steel", "steel", plate), layer("Plastic", "plastic", foot), layer("Plastic_shell", "plastic", [body("shell", .048, .4, W), body("side", .056, .2, B, 1.06)]), layer("Rubber", "rubber", cord)], {"setting": ["home"]}
 
 
 @piece("chandelier")
@@ -81,7 +80,7 @@ def statue():
     # white marble bust on a turned socle, 56 cm
     M = "#ebe7de"
     socle = lathe("socle", [0, 0, 0], [[.105, 0], [.11, .012], [.108, .03], [.08, .04], [.058, .075], [.066, .10], [.092, .11], [.095, .128], [.075, .135]], M)
-    chest = grp("chest", [ball("c", [0, .235, 0], [.30, .24, .17], M), spl("sh", [[-.145, .235, -.01, .045], [-.07, .295, -.01, .05], [0, .31, -.01, .055], [.07, .295, -.01, .05], [.145, .235, -.01, .045]], M, .04),
+    chest = grp("chest", [ball("c", [0, .235, 0], [.29, .23, .15], M), spl("sh", [[-.145, .235, -.01, .045], [-.07, .295, -.01, .05], [0, .31, -.01, .055], [.07, .295, -.01, .05], [.145, .235, -.01, .045]], M, .04),
                           slab("low", -.3, .3, .13, .5, -.2, .2, M, mode="intersect", blend=.01), cyl("curve", [.21, .12, 0], .09, .5, M, axis="z", mode="sub", blend=.01, mirror="x")], blend=.02)
     neck = spl("neck", [[0, .29, -.005, .052], [0, .35, .0, .043], [0, .40, .005, .046]], M, .03)
     head = grp("head", [ball("skull", [0, .452, -.008], [.142, .16, .16], M), ball("face", [0, .425, .022], [.114, .15, .12], M, blend=.025), ball("chin", [0, .368, .058], [.05, .036, .042], M, blend=.022),
@@ -94,7 +93,9 @@ def statue():
         for i in range(n):
             a = a0+(a1-a0)*(i+.5)/n
             q = [.072*cs(el_)*sn(a), .455+.082*sn(el_), -.008+.080*cs(el_)*cs(a)]
-            curls.append(ball(f"curl{ring_}_{i}", q, .036, M, blend=.004))
+            j = math.sin(i*2.4+ring_*1.7)
+            q = [q[0]+.005*j, q[1]+.006*math.sin(i*4.1+ring_), q[2]]
+            curls.append(ball(f"curl{ring_}_{i}", q, .037+.008*j, M, blend=.012))
     for i, x in enumerate((-.045, -.022, 0, .022, .045)):
         curls.append(ball(f"fr{i}", [x, .502-abs(x)*.25, .058-abs(x)*.35], .030, M, blend=.004))
     return "White marble bust of a young man with curled hair on a turned socle", [layer("Marble", "marble", [socle, chest, neck, head, grp("hair", curls, blend=.006)], rough=.35)], {"is": "statue", "depicts": "man", "setting": ["garden", "home"], "sockets": {"head": {"takes": "head", "at": [0, .46, -.008], "size": .15}}}
@@ -149,7 +150,7 @@ def hat():
     two = lambda n, prof, c: [lathe(f"{n}{i}", [0, 0, z], prof, c, blend=.02 if i else 0) for i, z in enumerate((-.013, .013))]
     crown = [[.103, .008], [.101, .05], [.092, .10], [.078, .128], [.045, .14]]
     hole = lambda: cut("hole", two("h", [[.091, -.02], [.089, .05], [.078, .10], [.05, .115]], In))
-    brim = [shell(f"brim{i}", [[.145, 0], [.163, .007], [.172, .022]], .009, C, at=(0, 0, z), floor=.009) for i, z in enumerate((-.013, .013))]
+    brim = [shell("brim", [[.158, 0], [.176, .007], [.184, .022]], .009, C, floor=.009)]
     felt = grp("hat", [grp("crown", two("c", crown, C)), ball("crease", [0, .158, -.005], [.05, .062, .15], C, mode="sub", blend=.014), ball("pinch", [.082, .13, .085], [.06, .10, .09], C, mode="sub", blend=.022, mirror="x"),
                        *brim, hole()])
     band = [grp("band", [grp("b", two("b", [[.1065, .012], [.104, .048]], Bd)), hole()]), box("knot", [.104, .03, -.02], [.012, .034, .024], Bd, round=.3), box("tail", [.104, .03, -.043], [.008, .03, .028], Bd, round=.3)]
@@ -159,21 +160,20 @@ def hat():
 @piece("shoe")
 def shoe():
     # one man's lace-up shoe, 29 cm, toe to +z
-    C, In, So, Lc = "#94552f", "#6a3d24", "#4a3224", "#3f281b"
-    up_ = grp("upper", [ball("heel", [0, .062, -.085], [.096, .10, .115], C), spl("mid", [[0, .060, -.07, .048], [0, .052, .0, .048], [0, .040, .06, .048], [0, .036, .095, .046]], C, .02),
-                        ball("toe", [0, .042, .092], [.108, .058, .10], C, blend=.02),
+    C, In, So, Lc = "#a9633a", "#6a3d24", "#4a3224", "#3f281b"
+    up_ = grp("upper", [ball("heel", [0, .066, -.085], [.096, .104, .115], C), spl("mid", [[0, .064, -.07, .046], [0, .060, -.025, .043], [0, .046, .025, .040]], C, .02),
+                        ball("vamp", [0, .042, .045], [.102, .062, .13], C, blend=.02), ball("toe", [0, .037, .095], [.108, .048, .10], C, blend=.02),
                         slab("floor", -.2, .2, .024, .3, -.3, .3, C, mode="intersect"),
-                        ball("open", [0, .125, -.078], [.064, .11, .096], In, mode="sub", blend=.004),
+        ball("open", [0, .125, -.078], [.064, .11, .096], In, mode="sub", blend=.004),
                         cut("inside", [ball("i", [0, .062, -.08], [.078, .066, .092], In)]),
                         grp("capline", [slab("l", -.1, .1, 0, .2, .068, .072, Lc)], mode="seam", blend=.004),
                         grp("counter", [slab("l", -.1, .1, 0, .09, -.075, -.072, Lc)], mode="seam", blend=.003)], blend=.015)
     rim = [bent("collar", [(.0, .097, -.028), (.026, .100, -.045), (.033, .103, -.078), (.022, .104, -.112), (0, .104, -.124), (-.022, .104, -.112), (-.033, .103, -.078), (-.026, .100, -.045), (0, .097, -.028)], .0045, In, f=.015, seg=2)]
-    tongue = [spl("tongue", [[0, .085, .0, .022], [0, .100, -.028, .018], [0, .108, -.04, .013]], C, .006)]
-    flaps = [spl("flap", [[.028, .088, .025, .008], [.022, .100, -.01, .008], [.028, .100, -.038, .008]], C, mirror="x")]
-    laces = []
-    for i, (y, z) in enumerate(((.090, .030), (.099, .012), (.106, -.006), (.110, -.022))):
-        laces.append(bent(f"lace{i}", [(-.024, y-.006, z), (-.01, y+.004, z), (.01, y+.004, z), (.024, y-.006, z)], .0036, Lc, f=.008, seg=2))
-    laces += [spl("bow", [[0, .113, -.022, .0036], [.02, .120, -.012, .0036], [.038, .105, -.012, .0036]], Lc, mirror="x"), spl("end", [[.004, .112, -.022, .0036], [.018, .112, .008, .0036], [.034, .092, .018, .0036]], Lc, mirror="x")]
+    tongue = [spl("tongue", [[0, .064, .03, .016], [0, .092, -.012, .014], [0, .106, -.04, .012]], C, .006)]
+    flaps = [spl("flap", [[.030, .066, .03, .008], [.025, .092, -.008, .009], [.028, .100, -.04, .009]], C, mirror="x")]
+    laces = [bent(f"lace{i}", [(-.026, y-.008, z), (-.012, y, z), (.012, y, z), (.026, y-.008, z)], .0028, Lc, f=.008, seg=2) for i, (y, z) in enumerate(((.089, .018), (.093, .004), (.101, -.010), (.108, -.024)))]
+    for i, pts in enumerate(([(0, .108, -.024), (.020, .118, -.022), (.034, .108, -.014), (.004, .108, -.024)], [(0, .108, -.024), (.014, .108, -.004), (.030, .094, .004)])):
+        laces += [bent(f"bow{i}{sg}", [(sg*x, y, z) for x, y, z in pts], .0028, Lc, f=.008, seg=2) for sg in (1, -1)]
     def foot(n, y0, y1, g, c): return clip(n, [ball("h", [0, (y0+y1)/2, -.085], [.098+g, .3, .12+g], c), box("m", [0, (y0+y1)/2, 0], [.084+g, .1, .16], c), ball("b", [0, (y0+y1)/2, .072], [.112+g, .3, .15+g], c)], -.1, .1, y0, y1, -.3, .3, c)
     sole = [foot("welt", .017, .029, .006, So), clip("fore", [foot("f", 0, .02, .002, So)], -.1, .1, 0, .02, -.02, .2, So), clip("heelb", [foot("h", 0, .02, .004, So)], -.1, .1, 0, .02, -.2, -.055, So)]
     return "Brown leather lace-up shoe: toe cap, laced flaps and tongue, open collar, welted sole with heel", [layer("Leather", "leather", [up_, *tongue, *flaps, *rim], rough=.45), layer("Leather_sole", "leather", sole+laces)], {"mount": "surface", "setting": ["home", "shop"]}
@@ -203,7 +203,7 @@ def shirt():
     sl = [[.185, .63, 0, .062], [.262, .50, 0, .052], [.305, .31, 0, .042], [.325, .14, .01, .036]]
     body = lambda n, g, c: upper(n, c, R+g, a, 0, y1, sh, sl, 0)
     neck = lambda: cyl("neck", [0, .75, .008], .062, .2, B, mode="sub", round=0)
-    hem = [cyl("tail", [.2, -.035, 0], .09, .5, C, axis="z", mode="sub", mirror="x"), slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub")]
+    hem = [grp("tail", [slab("low", -.25, .25, -.1, .09, -.2, .2, C), cyl("arc", [0, .34, 0], .34, .6, C, axis="z", mode="sub")], mode="sub"), slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub")]
     hollow = lambda: cut("hollow", [upper("h", "#cdd2d8", R, a, 0, y1, sh, sl, t)])
     cloth = grp("cloth", [body("b", 0, C), grp("yoke", [slab("l", -.19, .19, .565, .568, -.2, 0, B)], mode="seam", blend=.004), grp("armhole", [rod("l", [.155, .66, .09], [.175, .48, .09], .003, B)], mode="seam", blend=.004, mirror="xz"), hollow(), neck(), *hem])
     placket = grp("placket", [body("p", .004, F), slab("k", -.017, .017, .002, .655, 0, .2, F, mode="intersect"), hollow(), neck()])
@@ -217,7 +217,7 @@ def shirt():
 @piece("coat")
 def coat():
     # long wool coat 1.03 m, a friendly green
-    C, L, S_, B = "#4f7a6a", "#5b8977", "#35574a", "#3a2a20"
+    C, L, S_, B = "#4f7a6a", "#6d9d89", "#35574a", "#3a2a20"
     R, a, t = .10, .13, .016; y1, sh = .91, .965
     sl = [[.205, .91, 0, .078], [.285, .74, 0, .064], [.320, .52, 0, .054], [.335, .31, .01, .048]]
     body = lambda n, g, c: upper(n, c, R+g, a, 0, y1, sh, sl, 0)
@@ -245,13 +245,13 @@ def coat():
 @piece("pants")
 def pants():
     # trousers 1.0 m
-    C, D, L, Br = "#444b5a", "#2b303a", "#4d5567", "#b08a4a"
+    C, D, L, Br = "#566079", "#353c4f", "#626c86", "#b08a4a"
     t = .012
     def body(n, c, g=0, inner=False):
         r = lambda v: v-t if inner else v+g
         lo = -.05 if inner else -.02
-        leg = spl("leg", [[.082, .90, 0, r(.083)], [.093, .72, 0, r(.072)], [.108, .42, 0, r(.056)], [.122, lo, 0, r(.052)]], c, .012, mirror="x")
-        hips = slab("hips", -r(.10), r(.10), .80, 1.06, -r(.078), r(.078), c)
+        leg = spl("leg", [[.09, .90, 0, r(.086)], [.108, .72, 0, r(.078)], [.13, .42, 0, r(.064)], [.148, lo, 0, r(.058)]], c, .012, mirror="x")
+        hips = slab("hips", -r(.12), r(.12), .80, 1.06, -r(.08), r(.08), c, round=.55)
         return grp(n, [leg, hips, ball("seat", [.06, .84, -.015], [r(.06)*2, r(.08)*2, r(.072)*2], c, blend=.02, mirror="x")], blend=.012)
     ends = [slab("top", -1, 1, 1.0, 2, -1, 1, C, mode="sub"), slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub")]
     hollow = lambda: cut("hollow", [body("h", D, inner=True)])
@@ -270,14 +270,14 @@ def pants():
 def skirt():
     # knee-length pleated skirt 58 cm
     C, D, L = "#3c4d7c", "#2a3658", "#47598c"
-    n = 16
-    pleats = [spl(f"pl{k}", [[*at_(.125, a, .56), .008], [*at_(.17, a, .42), .022], [*at_(.255, a, -.02), .036]], C, .004) for k, a in ((k, k*360/n+360/n/2) for k in range(n))]
-    folds = [spl(f"cr{k}", [[*at_(.150, a, .56), .004], [*at_(.215, a, .40), .010], [*at_(.31, a, -.02), .022]], D, .012, mode="sub") for k, a in ((k, k*360/n) for k in range(n))]
-    cloth = grp("cloth", [lathe("flare", [0, 0, 0], [[.262, -.02], [.19, .30], [.14, .50], [.135, .58]], C), *pleats, *folds,
-                          lathe("in", [0, 0, 0], [[.243, -.05], [.243, -.02], [.172, .30], [.126, .50], [.123, .62]], D, mode="sub"),
+    n = 14
+    folds = [spl(f"cr{k}", [[*at_(.150, a, .55), .005], [*at_(.214, a, .36), .009], [*at_(.288, a, -.02), .019]], C, .004, mode="sub") for k, a in ((k, k*360/n) for k in range(n))]
+    lips = [spl(f"pl{k}", [[*at_(.138, a, .53), .005], [*at_(.19, a, .34), .009], [*at_(.265, a, -.02), .016]], L, .012) for k, a in ((k, k*360/n+9) for k in range(n))]
+    cloth = grp("cloth", [lathe("flare", [0, 0, 0], [[.275, -.02], [.205, .30], [.148, .50], [.138, .58]], C), *lips, *folds,
+                          lathe("in", [0, 0, 0], [[.243, -.05], [.243, -.02], [.176, .30], [.126, .50], [.123, .62]], D, mode="sub"),
                           slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub"), slab("top", -1, 1, .56, 1, -1, 1, C, mode="sub")])
-    band = grp("band", [lathe("o", [0, 0, 0], [[.144, .522], [.140, .565]], L), lathe("i", [0, 0, 0], [[.128, .50], [.123, .60]], D, mode="sub")])
-    return "Navy pleated skirt, knee length: waistband and sixteen deep pleats, hollow", [layer("Wool", "wool", [cloth, band], hollow=True)], {"setting": ["home", "shop"]}
+    band = grp("band", [lathe("o", [0, 0, 0], [[.147, .522], [.142, .565]], L), lathe("i", [0, 0, 0], [[.128, .50], [.123, .60]], D, mode="sub")])
+    return "Navy pleated skirt, knee length: waistband and fourteen deep pleats, hollow", [layer("Wool", "wool", [cloth, band], hollow=True)], {"setting": ["home", "shop"]}
 
 
 @piece("belt")
@@ -305,10 +305,10 @@ def bag():
                         slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub"),
                         cut("hollow", [slab("s", -.162, .162, .016, .5, -.024, .024, S_), ball("b", [0, .165, 0], [.30, .26, .105], S_, blend=.03)]),
                         grp("gusset", [rod("l", [.17, .02, .035], [.162, .41, .035], .003, S_)], mode="seam", blend=.005, mirror="xz")])
-    hem = grp("hem", [slab("o", -.179, .179, .362, .403, -.040, .040, L), slab("i", -.166, .166, .2, .6, -.027, .027, S_, mode="sub")])
+    hem = grp("hem", [slab("o", -.1775, .1775, .362, .403, -.037, .037, L), slab("i", -.166, .166, .2, .6, -.027, .027, S_, mode="sub")])
     handles = []
     for i, z in enumerate((.042, -.042)):
-        for dx in (-.007, .007):
+        for dx in (-.0045, .0045):
             handles.append(bent(f"h{i}{dx}", [(-.085-dx, .30, z), (-.08-dx, .42, z), (-.045-dx*.6, .63+dx, z*.5), (.045+dx*.6, .63+dx, z*.5), (.08+dx, .42, z), (.085+dx, .30, z)], .0085, L, f=.07, seg=4))
     stitch = [slab(f"st{i}", x-.018, x+.018, .30, .40, .034 if i == 0 else -.044, .044 if i == 0 else -.034, L, mirror="x") for i, x in enumerate((.085, .085))]
     return "Canvas tote bag: open soft body with a top hem, seams and two long handles", [layer("Canvas", "canvas", [body, hem, *handles, *stitch], hollow=True)], {"setting": ["home", "shop"]}

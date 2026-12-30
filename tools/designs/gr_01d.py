@@ -13,28 +13,25 @@ def string():
     # ball of twine 9 cm across, loose tail
     C, D = "#c3a67a", "#b09266"
     R, mid = .043, [0, .046, 0]
-    wind = []
-    for f, (rot, col, ds) in enumerate((([28, 0, 32], C, (-.033, -.025, -.017, -.009, -.001, .007, .015, .023, .031)), ([-55, 0, -18], D, (-.036, -.028, .027, .035)), ([75, 30, 60], C, (-.035, .036)))):
-        wind.append(grp(f"fam{f}", [torus(f"w{f}_{i}", [0, d, 0], math.sqrt(R*R-d*d), .0022, col) for i, d in enumerate(ds)], at=mid, rotate=rot))
+    wind = [grp("wraps", [torus("w", [0, 0, 0], R, .0022, C, rotate=[65, 0, 0])], at=mid, repeat=rad(14, 0))]
     body = grp("ball", [ball("core", mid, .086, D)] + wind + [cyl("hole", [0, .095, 0], .013, .05, "#8a6f4a", mode="sub", round=.3)])
-    lip = torus("lip", [0, .086, 0], .015, .0032, C)
     tail = fine("tail", [spl("a", [[.022, .026, .026, .0022], [.05, .006, .035, .0022], [.062, .0025, .018, .0022], [.056, .0025, -.006, .0022]], C),
                          spl("b", [[.056, .0025, -.006, .0022], [.052, .0025, -.022, .0022], [.066, .0025, -.04, .002]], C)], 10)
-    return "Ball of twine 9 cm: crossing windings, hole on top, loose tail", [layer("Rope", "rope", [body, lip, tail])], {"mount": "surface"}
+    return "Ball of twine 9 cm: crossing windings, hole on top, loose tail", [layer("Rope", "rope", [body, tail])], {"mount": "surface"}
 
 
 @piece("needle")
 def needle():
     # darning needle 7 cm lying, with a thread through the eye
     S_ = "#c4c9ce"
-    nd = grp("needle", [lathe("shaft", [0, 0, 0], [[.0001, -.035], [.0011, -.014], [.00125, .020], [.0019, .029], [.0019, .032], [.0009, .035]], S_),
-                        bx("eye", -.00065, .00065, .022, .031, -.01, .01, S_, mode="sub", round=.0006)])
-    needle_ = grp("lay", [nd], at=[0, .0019, 0], rotate=[0, 40, -90])
+    nd = grp("needle", [lathe("shaft", [0, 0, 0], [[.0001, -.035], [.0011, -.014], [.00125, .014], [.0019, .020], [.0019, .032], [.0009, .035]], S_),
+                        bx("eye", -.01, .01, .021, .032, -.0009, .0009, S_, mode="sub", round=.0006)])
+    needle_ = grp("yaw", [grp("lay", [nd], rotate=[0, 0, -90])], at=[0, .0019, 0], rotate=[0, 40, 0])
     u = (math.cos(math.radians(40)), -math.sin(math.radians(40)))
     ex, ez = .0265*u[0], .0265*u[1]
     def pt(x, y, z): return [x, y, z, .0007]
     T = "#c3a67a"
-    thread = fine("thread", [spl("a", [pt(ex, .0019, ez), pt(ex-.004, .001, ez-.008), pt(ex-.016, .0008, ez-.007), pt(ex-.034, .0008, ez+.004)], T),
+    thread = fine("thread", [spl("a", [pt(ex, .0019, ez), pt(ex-.003, .0046, ez-.005), pt(ex-.016, .0008, ez-.007), pt(ex-.034, .0008, ez+.004)], T),
                              spl("b", [pt(ex, .0019, ez), pt(ex+.006, .001, ez+.007), pt(ex+.004, .0008, ez+.018), pt(ex-.006, .0008, ez+.028)], T),
                              spl("c", [pt(ex-.006, .0008, ez+.028), pt(ex-.012, .0008, ez+.038), pt(ex-.004, .0008, ez+.047)], T)], 20)
     return "Sewing needle 7 cm lying flat, thread through its eye", [layer("Steel", "steel", [needle_]), layer("Cotton", "cotton", [thread])], {"mount": "surface"}
@@ -43,7 +40,7 @@ def needle():
 @piece("marker")
 def marker():
     # felt marker 14 cm, cap posted on the back end
-    B, D, N = "#5a6786", "#434d68", "#33363f"
+    B, D, N = "#61646a", "#4a4d53", "#34363a"
     body = along_x("body", [lathe("barrel", [0, 0, 0], [[.0075, -.062], [.0085, -.06], [.0085, -.047], [.0072, -.046], [.0072, -.044], [.0098, -.0425], [.0098, .030], [.0104, .031], [.0104, .036], [.0095, .037], [.0095, .046]], B),
                             lathe("neck", [0, 0, 0], [[.0035, -.07], [.0048, -.069], [.0058, -.061]], D)], at=[0, .012, 0])
     nib = along_x("nib", [lathe("tip", [0, 0, 0], [[.0007, -.078], [.0025, -.075], [.0032, -.069]], N)], at=[0, .012, 0])
@@ -75,19 +72,19 @@ def phone():
     side = [(-.08, .022), (.085, .022), (.085, .045), (.022, .118), (-.066, .118)]
     body = grp("body", [grp("shape", [grp("turn", [poly("wedge", side, -.085, .085, B)], rotate=[0, -90, 0]), bx("soft", -.085, .085, -.02, .135, -.085, .09, B, round=.028, mode="intersect")]), bx("base", -.098, .098, .006, .03, -.09, .095, B, round=.012),
                         box("foot", [.08, .005, .075], [.022, .01, .022], D, round=.003, mirror="x"), box("foot2", [.08, .005, -.07], [.022, .01, .022], D, round=.003, mirror="x")])
-    prongs = grp("cradle", [bx("post", .040, .064, .11, .142, -.04, -.006, B, round=.005), bx("horn", .040, .064, .132, .156, -.048, -.036, B, round=.004), bx("horn2", .040, .064, .132, .156, -.010, .002, B, round=.004)], mirror="x")
+    prongs = grp("cradle", [bx("post", .040, .064, .11, .169, -.04, -.006, B, round=.005), bx("horn", .040, .064, .160, .182, -.048, -.036, B, round=.004), bx("horn2", .040, .064, .160, .182, -.010, .002, B, round=.004)], mirror="x")
     a = 49
     def on_face(n, kids, lift): return grp(n, kids, at=[0, .0815+lift*math.cos(math.radians(a)), .0535+lift*math.sin(math.radians(a))], rotate=[a, 0, 0])
     holes = [cyl(f"h{i}", [.031*cs(60+i*30), 0, .031*sn(60+i*30)], .0074, .03, D, mode="sub") for i in range(10)]
     plate = on_face("plate", [cyl("disc", [0, 0, 0], .045, .006, W)], .002)
     dial = on_face("dial", [cyl("wheel", [0, 0, 0], .046, .007, D, round=.15), *holes, cyl("hub", [0, .004, 0], .0165, .006, D)], .0075)
-    card = on_face("card", [cyl("face", [0, 0, 0], .013, .004, W), bx("stop", .029, .05, -.004, .004, .022, .028, W)], .0125)
-    Y = .166
+    card = on_face("card", [cyl("face", [0, 0, 0], .013, .004, W), bx("stop", .029, .05, -.006, .002, .022, .028, W)], .0145)
+    Y = .156
     hand = [fine("bar", [spl("a", [[-.096, Y+.004, -.022, .013], [-.05, Y+.024, -.022, .011], [0, Y+.028, -.022, .011]], B), spl("b", [[0, Y+.028, -.022, .011], [.05, Y+.024, -.022, .011], [.096, Y+.004, -.022, .013]], B)], 10),
             grp("cups", [lathe("cup", [0, 0, 0], [[.028, -.022], [.031, -.018], [.029, -.008], [.018, .012], [.012, .022]], B), cyl("lip", [0, -.024, 0], .024, .008, D, round=.2)], at=[.098, Y-.006, -.022], rotate=[0, 0, 14], blend=0),
             grp("cups2", [lathe("cup", [0, 0, 0], [[.028, -.022], [.031, -.018], [.029, -.008], [.018, .012], [.012, .022]], B), cyl("lip", [0, -.024, 0], .024, .008, D, round=.2)], at=[-.098, Y-.006, -.022], rotate=[0, 0, -14])]
     # coiled cord: discs threaded along a path from the left cup to the back of the base
-    path = [(-.108, .142, -.022), (-.135, .11, -.01), (-.142, .06, .01), (-.135, .018, .03), (-.112, .011, .02), (-.092, .016, -.01)]
+    path = [(-.108, .132, -.022), (-.135, .11, -.01), (-.142, .06, .01), (-.135, .018, .03), (-.112, .011, .02), (-.092, .016, -.01)]
     coil, core, k = [], [], 0
     for p, q in zip(path, path[1:]):
         d = [q[j]-p[j] for j in range(3)]; l = math.hypot(*d); t = [v/l for v in d]
@@ -177,12 +174,15 @@ def flag():
     R, W = "#cf3a35", "#b98a55"
     pole = [rod("pole", [0, 0, 0], [0, 1.0, 0], .013, W), ball("knob", [0, 1.015, 0], .042, "#c9a24a"), cyl("collar", [0, .995, 0], .017, .014, "#c9a24a"), cyl("ferrule", [0, .012, 0], .016, .024, "#c9a24a")]
     cloth = [cyl("sleeve", [0, .775, 0], .019, .40, "#b42f2b", round=.1)]
-    N, Lx = 11, .62
-    def wz(u): return .05*u*math.sin(u*math.pi*2.6)+.012*math.sin(u*math.pi)
-    for i in range(N):
-        u, v = i/N, (i+1)/N
-        x0, x1, z0, z1 = .01+u*Lx, .01+v*Lx, wz(u), wz(v); m = (u+v)/2
-        cloth.append(box(f"c{i}", [(x0+x1)/2, .775-.05*m*m+.022*math.sin(m*math.pi*2.2)*m, (z0+z1)/2], [math.hypot(x1-x0, z1-z0)+.002, .40, .012], R, rotate=[0, round(math.degrees(math.atan2(-(z1-z0), x1-x0)), 2), 0], blend=.018))
+    # three tangent arcs of one radius make a smooth S wave
+    a, sag, t = .105, .03, .006
+    R0 = (a*a+sag*sag)/(2*sag)
+    wave = []
+    for i, side in enumerate((1, -1, 1)):
+        x = .012+a*(2*i+1); zc = -side*(R0-sag)
+        wave.append(grp(f"arc{i}", [cyl("o", [x, .775, zc], R0+t, .40, R), cyl("i", [x, .775, zc], R0-t, .5, R, mode="sub"),
+                                    bx("keep", x-a-.002, x+a+.002, .5, 1.1, *((0, .2) if side > 0 else (-.2, 0)), R, mode="intersect")]))
+    cloth.append(grp("wave", wave+[cyl("dip", [.22, 1.385, 0], .43, .3, R, axis="z", mode="sub"), cyl("dip2", [.55, .14, 0], .45, .3, R, axis="z", mode="sub")]))
     gold = pole[1:]
     return "Red flag flying from a short wooden pole with a brass knob", [layer("Wood", "lumber", pole[:1]), layer("Brass", "brass", gold), layer("Cloth", "cloth", cloth)], {"mount": "held"}
 
@@ -212,11 +212,11 @@ def shield():
                           grp("seams", [bx(f"s{i}", x-.0025, x+.0025, 0, .82, -.03, .03, D) for i, x in enumerate((-.29, -.193, -.097, 0, .097, .193, .29))], mode="seam", blend=.006)])
     rim = grp("rim", [cyl("out", [0, Y, 0], .405, .052, I, axis="z", round=.15), cyl("bore", [0, Y, 0], .355, .08, I, axis="z", mode="sub")])
     def riv(n, r, count, z, size, off=0): return [ball(f"{n}{i}", [r*cs(off+i*360/count), Y+r*sn(off+i*360/count), z], size, I2) for i in range(count)]
-    boss = [cyl("flange", [0, Y, .019], .098, .014, I, axis="z", round=.25), ball("dome", [0, Y, .024], [.135, .135, .09], I2)]
+    boss = [cyl("flange", [0, Y, .019], .132, .014, I, axis="z", round=.25), ball("dome", [0, Y, .024], [.182, .182, .09], I2)]
     back = [bx("batten", -.26, .26, Y+.15, Y+.20, -.034, -.012, D, round=.005), bx("batten2", -.26, .26, Y-.20, Y-.15, -.034, -.012, D, round=.005),
             bx("pad", -.09, .09, Y-.09, Y+.09, -.022, -.012, D, round=.003)]
     grip = [bx("bar", -.13, .13, Y-.018, Y+.018, -.082, -.056, I, round=.01), bx("leg", .108, .134, Y-.018, Y+.018, -.07, -.012, I, round=.006, mirror="x")]
-    return "Round wooden shield 80 cm: planks, riveted iron rim and boss, grip and battens behind", [layer("Wood", "lumber", [disc]+back), layer("Iron", "iron", [rim]+boss+grip+riv("r", .38, 12, .026, .024, 15)+riv("b", .08, 8, .027, .016))], {"mount": "held"}
+    return "Round wooden shield 80 cm: planks, riveted iron rim and boss, grip and battens behind", [layer("Wood", "lumber", [disc]+back), layer("Iron", "iron", [rim]+boss+grip+riv("r", .38, 12, .026, .024, 15)+riv("b", .108, 8, .027, .016))], {"mount": "held"}
 
 
 @piece("bow_and_arrow")
@@ -275,18 +275,18 @@ def coin():
                         grp("reeds", [cyl("r", [1.31, .18, 0], .045, .5, G)], mode="sub", repeat=rad(48, 0))])
     def relief(n, pts, top): return poly(n, pts, .28, top, G2)
     face = [cyl("skull", [.08, .345, -.19], .39, .13, G2), relief("face", [(-.29, -.20), (.14, -.20), (.14, .46), (-.24, .44), (-.33, .22)], .41),
-            relief("nose", [(-.32, -.02), (-.32, .24), (-.52, -.01)], .41),
+            relief("nose", [(-.31, -.02), (-.31, .22), (-.46, .0)], .41),
             relief("lip", [(-.30, -.12), (-.30, .0), (-.40, -.09)], .41),
             relief("chin", [(-.29, -.14), (-.31, -.30), (-.20, -.34), (.06, -.19)], .41),
             relief("neck", [(-.10, -.64), (.28, -.64), (.26, -.10), (-.08, -.24)], .41),
-            relief("bust", [(-.44, -.80), (.52, -.80), (.28, -.56), (-.14, -.58)], .41)]
-    face[0] = cyl("skull", [.08, .20, .345], .38, .13, G2, axis="z")
+            relief("bust", [(-.26, -.76), (.42, -.76), (.28, -.56), (-.12, -.58)], .41)]
+    face[0] = cyl("skull", [.09, .18, .345], .41, .13, G2, axis="z")
     lines = [cyl("eye", [-.19, .15, .41], .05, .08, "#a8842c", axis="z", mode="sub"),
-             bent("hairline", [(-.27, .38, .41), (-.04, .30, .41), (.02, .08, .41), (.12, -.06, .41), (.34, -.10, .41)], .028, "#a8842c", f=.1, mode="sub"),
-             bent("lock", [(-.06, .47, .41), (.20, .38, .41), (.30, .18, .41), (.28, .02, .41)], .022, "#a8842c", f=.1, mode="sub")]
+             bent("hairline", [(-.24, .42, .41), (-.04, .34, .41), (-.01, .16, .41), (.14, .02, .41), (.20, -.20, .41)], .028, "#a8842c", f=.1, mode="sub"),
+             torus("ear", [.09, .12, .41], .065, .022, "#c99f3c", axis="z")]
     head = grp("head", face+lines, rotate=[-90, 0, 0])
     dots = [ball(f"d{i}", [.92*cs(a), .32, .92*sn(a)], [.11, .1, .11], G2) for i, a in enumerate(list(range(-50, 71, 15))+list(range(110, 231, 15)))]
-    rev = [torus("rring", [0, .05, 0], .55, .07, G2)]
+    rev = [torus("rring", [0, .08, 0], .55, .07, G2)]
     return "Gold coin: reeded edge, raised rim, head in profile", [layer("Gold", "gold", [grp("coin", up([disc, head, *dots, *rev], .01))])], {"mount": "surface", "depicts": "person", "setting": ["home"]}
 
 
