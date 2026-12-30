@@ -16,7 +16,7 @@ def turn(p, rot):
 def add(a, b): return P(*[p+q for p, q in zip(a, b)])
 
 
-def leaf(n, base, L, W, c, pitch=0, yaw=0, roll=0, dome=None, t=.004, teeth=0, rib=None, notch=.055):
+def leaf(n, base, L, W, c, pitch=0, yaw=0, roll=0, dome=None, t=.0046, teeth=0, rib=None, notch=.055):
     """Curved pointed leaf from its base along +z (after yaw), arched up; pitch<0 lifts the tip."""
     d = L*.14 if dome is None else dome; a, h = W/2, L/2
     R = (h*h+d*d)/(2*d); Rc = (a*a+h*h)/(2*a)
@@ -205,7 +205,7 @@ def lobes(n, base, size, c, pitch, yaw, roll=0, curl=.16, teeth=2, fan=58, round
     """Leaf in three lobes from one point, each notched at the tip end."""
     kids = []
     for i, (a, f) in enumerate(((0, 1.0), (-fan, .82), (fan, .82))):
-        L = size*f; kids.append(leaf(f"lobe{i}", [0, i*.0003, 0], L, L*round_, c, yaw=a, pitch=-6 if i else 0, dome=L*curl, teeth=teeth, t=.0042, notch=notch))
+        L = size*f; kids.append(leaf(f"lobe{i}", [0, i*.0003, 0], L, L*round_, c, yaw=a, pitch=-6 if i else 0, dome=L*curl, teeth=teeth, t=.0046, notch=notch))
     return grp(n, kids, at=P(*base), rotate=[pitch, yaw, roll])
 
 

@@ -362,8 +362,8 @@ def peking_duck():
         at, rot = P(x, .019+lift, z), [0, yaw, 32]
         oval = lambda nm, dz, w, t, l, c, **k: ball(nm, [0, 0, dz], [w*s, t, l*s], c, **k)
         meat.append(grp(f"m{n}", [oval("cut", .002, .032, .012, .07, MT)], at=at, rotate=rot))
-        fat.append(grp(f"f{n}", [oval("band", -.002, .034, .0125, .074, FAT), oval("in", .011, .036, .03, .07, FAT, mode="sub")], at=at, rotate=rot))
-        skin.append(grp(f"k{n}", [oval("rind", -.005, .037, .0145, .08, SK), oval("in", .011, .04, .03, .074, SK, mode="sub")], at=at, rotate=rot))
+        fat.append(grp(f"f{n}", [oval("band", -.002, .034, .0125, .074, FAT), oval("in", .019, .036, .03, .07, FAT, mode="sub")], at=at, rotate=rot))
+        skin.append(grp(f"k{n}", [oval("rind", -.005, .037, .0145, .08, SK), oval("in", .022, .042, .03, .072, SK, mode="sub")], at=at, rotate=rot))
     for i in range(7):   # the front row, fallen against each other
         t = i/6; slice_(i, -.098 + t*.118, .022 + t*.042, -8 - t*30, .002*math.sin(math.pi*t), .92 + .12*math.sin(math.pi*t))
     # the rest of the breast behind, scored into thick slices
