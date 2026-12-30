@@ -1,0 +1,863 @@
+{
+ "about": "Bait bucket: white pail with ribs, lid with a small hatch, wire handle with a roller grip",
+ "tags": {
+  "schema": 1,
+  "is": "bait_bucket",
+  "mount": "ground",
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_lid": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_hatch": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel"
+   },
+   "Plastic_grip": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "harbour"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Plastic_lid",
+     "Plastic_hatch"
+    ],
+    "joint": "loose"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pail",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.122,
+         0
+        ],
+        [
+         0.13,
+         0.01
+        ],
+        [
+         0.15,
+         0.292
+        ]
+       ],
+       "color": "#eceeec",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.12314184397163119,
+         0.012
+        ],
+        [
+         0.143,
+         0.299
+        ]
+       ],
+       "color": "#eceeec",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "band1",
+     "at": [
+      0.0,
+      0.258,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.15004,
+         -0.00591
+        ],
+        [
+         0.15324,
+         -0.00424
+        ],
+        [
+         0.155,
+         0.0
+        ],
+        [
+         0.15324,
+         0.00424
+        ],
+        [
+         0.15004,
+         0.00591
+        ]
+       ],
+       "color": "#eceeec",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.28624,
+        0.024,
+        0.28624
+       ],
+       "color": "#eceeec",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "band2",
+     "at": [
+      0.0,
+      0.288,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.15213,
+         -0.0064
+        ],
+        [
+         0.1556,
+         -0.0046
+        ],
+        [
+         0.1575,
+         0.0
+        ],
+        [
+         0.1556,
+         0.0046
+        ],
+        [
+         0.15213,
+         0.0064
+        ]
+       ],
+       "color": "#eceeec",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.28926,
+        0.026,
+        0.28926
+       ],
+       "color": "#eceeec",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0.151,
+      0.235,
+      0
+     ],
+     "size": [
+      0.032,
+      0.016,
+      0.032
+     ],
+     "color": "#eceeec",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_lid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.155,
+       0.29
+      ],
+      [
+       0.16,
+       0.3
+      ],
+      [
+       0.156,
+       0.316
+      ],
+      [
+       0.138,
+       0.318
+      ],
+      [
+       0.13,
+       0.33
+      ],
+      [
+       0.05,
+       0.334
+      ]
+     ],
+     "color": "#dfe3e2",
+     "blend": 0
+    },
+    {
+     "name": "hatch_hole",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.336,
+      0.0475
+     ],
+     "size": [
+      0.124,
+      0.048,
+      0.095
+     ],
+     "color": "#dfe3e2",
+     "round": 0.3,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_hatch",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flap",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.3135,
+      0.0475
+     ],
+     "size": [
+      0.11,
+      0.011,
+      0.079
+     ],
+     "color": "#8fa0a8",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "tab",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.321,
+      0.076
+     ],
+     "size": [
+      0.044,
+      0.01,
+      0.016
+     ],
+     "color": "#8fa0a8",
+     "round": 0.4,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "bail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bail0",
+       "brush": "cylinder",
+       "from": [
+        -0.158,
+        0.235,
+        0.0
+       ],
+       "to": [
+        -0.16528,
+        0.2194,
+        0.0312
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail1",
+       "brush": "cylinder",
+       "from": [
+        -0.16528,
+        0.2194,
+        0.0312
+       ],
+       "to": [
+        -0.16681,
+        0.21136,
+        0.04598
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail2",
+       "brush": "cylinder",
+       "from": [
+        -0.16681,
+        0.21136,
+        0.04598
+       ],
+       "to": [
+        -0.16467,
+        0.20166,
+        0.06153
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail3",
+       "brush": "cylinder",
+       "from": [
+        -0.16467,
+        0.20166,
+        0.06153
+       ],
+       "to": [
+        -0.15886,
+        0.19028,
+        0.07783
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail4",
+       "brush": "cylinder",
+       "from": [
+        -0.15886,
+        0.19028,
+        0.07783
+       ],
+       "to": [
+        -0.14939,
+        0.17724,
+        0.0949
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail5",
+       "brush": "cylinder",
+       "from": [
+        -0.14939,
+        0.17724,
+        0.0949
+       ],
+       "to": [
+        -0.13761,
+        0.16276,
+        0.1131
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail6",
+       "brush": "cylinder",
+       "from": [
+        -0.13761,
+        0.16276,
+        0.1131
+       ],
+       "to": [
+        -0.12471,
+        0.15017,
+        0.12907
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail7",
+       "brush": "cylinder",
+       "from": [
+        -0.12471,
+        0.15017,
+        0.12907
+       ],
+       "to": [
+        -0.10861,
+        0.14016,
+        0.1421
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail8",
+       "brush": "cylinder",
+       "from": [
+        -0.10861,
+        0.14016,
+        0.1421
+       ],
+       "to": [
+        -0.08931,
+        0.13273,
+        0.15218
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail9",
+       "brush": "cylinder",
+       "from": [
+        -0.08931,
+        0.13273,
+        0.15218
+       ],
+       "to": [
+        -0.06682,
+        0.12788,
+        0.15931
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail10",
+       "brush": "cylinder",
+       "from": [
+        -0.06682,
+        0.12788,
+        0.15931
+       ],
+       "to": [
+        -0.04818,
+        0.12512,
+        0.16369
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail11",
+       "brush": "cylinder",
+       "from": [
+        -0.04818,
+        0.12512,
+        0.16369
+       ],
+       "to": [
+        -0.02409,
+        0.12245,
+        0.16793
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail12",
+       "brush": "cylinder",
+       "from": [
+        -0.02409,
+        0.12245,
+        0.16793
+       ],
+       "to": [
+        0.0,
+        0.12156,
+        0.16934
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail13",
+       "brush": "cylinder",
+       "from": [
+        0.0,
+        0.12156,
+        0.16934
+       ],
+       "to": [
+        0.02409,
+        0.12245,
+        0.16793
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail14",
+       "brush": "cylinder",
+       "from": [
+        0.02409,
+        0.12245,
+        0.16793
+       ],
+       "to": [
+        0.04818,
+        0.12512,
+        0.16369
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail15",
+       "brush": "cylinder",
+       "from": [
+        0.04818,
+        0.12512,
+        0.16369
+       ],
+       "to": [
+        0.06682,
+        0.12788,
+        0.15931
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail16",
+       "brush": "cylinder",
+       "from": [
+        0.06682,
+        0.12788,
+        0.15931
+       ],
+       "to": [
+        0.08931,
+        0.13273,
+        0.15218
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail17",
+       "brush": "cylinder",
+       "from": [
+        0.08931,
+        0.13273,
+        0.15218
+       ],
+       "to": [
+        0.10861,
+        0.14016,
+        0.1421
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail18",
+       "brush": "cylinder",
+       "from": [
+        0.10861,
+        0.14016,
+        0.1421
+       ],
+       "to": [
+        0.12471,
+        0.15017,
+        0.12907
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail19",
+       "brush": "cylinder",
+       "from": [
+        0.12471,
+        0.15017,
+        0.12907
+       ],
+       "to": [
+        0.13761,
+        0.16276,
+        0.1131
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail20",
+       "brush": "cylinder",
+       "from": [
+        0.13761,
+        0.16276,
+        0.1131
+       ],
+       "to": [
+        0.14939,
+        0.17724,
+        0.0949
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail21",
+       "brush": "cylinder",
+       "from": [
+        0.14939,
+        0.17724,
+        0.0949
+       ],
+       "to": [
+        0.15886,
+        0.19028,
+        0.07783
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail22",
+       "brush": "cylinder",
+       "from": [
+        0.15886,
+        0.19028,
+        0.07783
+       ],
+       "to": [
+        0.16467,
+        0.20166,
+        0.06153
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail23",
+       "brush": "cylinder",
+       "from": [
+        0.16467,
+        0.20166,
+        0.06153
+       ],
+       "to": [
+        0.16681,
+        0.21136,
+        0.04598
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail24",
+       "brush": "cylinder",
+       "from": [
+        0.16681,
+        0.21136,
+        0.04598
+       ],
+       "to": [
+        0.16528,
+        0.2194,
+        0.0312
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail25",
+       "brush": "cylinder",
+       "from": [
+        0.16528,
+        0.2194,
+        0.0312
+       ],
+       "to": [
+        0.158,
+        0.235,
+        0.0
+       ],
+       "radius": 0.0036,
+       "color": "#a7adb2",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_grip",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "grip",
+     "brush": "cylinder",
+     "from": [
+      -0.055,
+      0.1195,
+      0.175
+     ],
+     "to": [
+      0.055,
+      0.1195,
+      0.175
+     ],
+     "radius": 0.0115,
+     "color": "#eceeec",
+     "round": 0.6,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
