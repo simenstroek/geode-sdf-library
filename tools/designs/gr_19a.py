@@ -91,7 +91,7 @@ def hand_mixer():
     body = [grp("motor", [spl("hull", [[-.085, 0, 0, .037], [-.035, .004, 0, .047], [.05, -.004, 0, .042], [.11, -.014, 0, .03]], C),
                           bx("belly", -.14, .16, -.043, .08, -.07, .07, C, round=.15, mode="intersect", blend=.012)]),
             arch("grip", [[-.04, .032, 0], [-.012, .093, 0], [.07, .082, 0], [.098, .0, 0]], .0165, C, blend=.012)]
-    trim = [bx("stripe", -.075, .09, -.022, -.012, -.047, .047, G, round=.5),
+    trim = [grp("stripe", [spl("skin", [[-.085, 0, 0, .0385], [-.035, .004, 0, .0485], [.05, -.004, 0, .0435], [.11, -.014, 0, .0315]], G), bx("slab", -.08, .1, -.022, -.012, -.07, .07, G, mode="intersect")]),
             bx("vent", -.098, -.07, .004, .011, -.045, .045, DK, repeat=lin(ny=2, sy=.012))]
     keys = [ball("turbo", [-.045, .052, 0], [.034, .02, .026], DK), ball("eject", [-.01, .097, 0], [.03, .016, .024], DK),
             cyl("cord", [.135, -.016, 0], .009, .04, DK, axis="x", round=.4)]
@@ -117,7 +117,7 @@ def toaster_oven():
             grp("vents", [bx("vent", .225, .3, .19, .2, -.11, -.02, DK, repeat=lin(ny=4, nz=2, sy=.022, sz=.13))], mode="sub", mirror="x")]
     face = [bx("plate", .12, .228, .048, .285, .156, .166, S2, round=.1)]
     rails = [bx("rail", -.217, -.208, y, y+.008, -.13, .15, ST) for y in (.11, .18)] + [bx("railr", .099, .108, y, y+.008, -.13, .15, ST) for y in (.11, .18)]
-    rack = [rod("wire", [-.205, .118, -.13], [-.205, .118, .14], .0035, CHR, repeat=lin(nx=12, sx=.0274)),
+    rack = [grp("wires", [rod(f"wire{i}", [-.205+.0274*i, .118, -.13], [-.205+.0274*i, .118, .14], .0035, CHR) for i in range(12)]),
             rod("front", [-.214, .118, .135], [.105, .118, .135], .0045, CHR), rod("back", [-.214, .118, -.125], [.105, .118, -.125], .0045, CHR),
             rod("elem", [-.217, .072, -.07], [.108, .072, -.07], .006, "#77797c"), rod("elem2", [-.217, .072, .07], [.108, .072, .07], .006, "#77797c"),
             rod("elem3", [-.217, .255, 0], [.108, .255, 0], .006, "#77797c")]
@@ -141,16 +141,16 @@ def popcorn_machine():
     base = [bx("base", -.22, .22, .025, .12, -.17, .17, R, round=.08), bx("deck", -.205, .205, .115, .135, -.155, .155, ST),
             cyl("foot", [.18, .015, .13], .024, .03, BLK, mirror="xz")]
     posts = [bx("post", .188, .212, .12, .57, .138, .162, ST, mirror="xz")]
-    lips = [bx("lip", -.19, .19, .12, .21, .142, .154, ST), bx("lipb", -.19, .19, .12, .16, -.154, -.142, ST)]
+    lips = [bx("siderail", .19, .21, .12, .17, -.15, .15, ST, mirror="x"), bx("hinge", -.214, -.19, .25, .3, .158, .17, ST, repeat=lin(ny=2, sy=.22)), bx("lip", -.19, .19, .12, .21, .142, .154, ST), bx("lipb", -.19, .19, .12, .16, -.154, -.142, ST)]
     plate = [bx("plate", -.11, .11, .052, .095, .166, .176, W, round=.3)]
-    glass = [bx("side", .196, .204, .13, .56, -.14, .14, GL, mirror="x"), bx("rear", -.19, .19, .13, .56, -.154, -.146, "#d8e4e6")]
+    glass = [bx("rear", -.19, .19, .13, .56, -.154, -.146, "#d8e4e6")]
     head = [bx("band", -.225, .225, .555, .635, -.175, .175, R, round=.06),
             grp("canopy", [poly("front", [(-.245, .63), (.245, .63), (.19, .735), (-.19, .735)], -.19, .19, R),
                            grp("side", [poly("s", [(-.19, .63), (.19, .63), (.135, .735), (-.135, .735)], -.3, .3, R)], rotate=[0, 90, 0], mode="intersect")]),
             bx("cap", -.195, .195, .73, .742, -.14, .14, R, round=.3)]
     th = math.degrees(math.atan2(.055, .105))
-    stripes = [grp("front", [bx("s", -.154, -.128, -.048, .048, -.004, .006, CR, repeat=lin(nx=6, sx=.0564))], at=[0, .683, .162], rotate=[-th, 0, 0]),
-               grp("side", [bx("s", -.004, .006, -.048, .048, -.098, -.072, CR, repeat=lin(nz=4, sz=.0567))], at=[.218, .683, 0], rotate=[0, 0, th], mirror="x")]
+    stripes = [grp("front", [bx("s", -.013, .013, -.048, .048, -.004, .006, CR, repeat=lin(nx=6, sx=.0564))], at=[0, .683, .162], rotate=[-th, 0, 0]),
+               grp("side", [bx("s", -.004, .006, -.048, .048, -.013, .013, CR, repeat=lin(nz=4, sz=.0567))], at=[.218, .683, 0], rotate=[0, 0, th], mirror="x")]
     knobs = [cyl("knob", [-.035, .596, .18], .016, .02, BLK, axis="z", round=.3), cyl("knob2", [.035, .596, .18], .016, .02, BLK, axis="z", round=.3)]
     kettle = [shell("pot", [[.06, .34], [.075, .35], [.082, .44], [.09, .448]], .008, ST, at=(-.01, 0, 0), floor=.012),
               lathe("lid", [-.01, 0, 0], [[.084, .444], [.075, .455], [.02, .466]], ST), cyl("stem", [-.01, .515, 0], .011, .11, ST), cyl("boss", [-.01, .558, 0], .026, .016, ST),
@@ -160,7 +160,7 @@ def popcorn_machine():
         layer("Steel_body", "steel", base[:1]+head, rough=.3, hollow=True, finish="painted"), layer("Stainless_steel", "stainless_steel", base[1:2]+posts+lips),
         layer("Plastic", "plastic", base[2:]+knobs+grip), layer("Plastic_stripes", "plastic", stripes+plate), layer("Clear_glass", "clear_glass", glass, rough=.1),
         layer("Stainless_steel_kettle", "stainless_steel", kettle, hollow=True)], {
-        "mount": "surface", "setting": ["cinema", "fairground"], "parts": {"kettle": part(["Stainless_steel_kettle"], "hinge", [-.01, .43, 0], [1, 0, 0])}}
+        "mount": "surface", "setting": ["theatre", "festival"], "parts": {"kettle": part(["Stainless_steel_kettle"], "hinge", [-.01, .43, 0], [1, 0, 0])}}
 
 
 @piece("coffee_grinder")
@@ -178,7 +178,7 @@ def coffee_grinder():
     return "Coffee grinder 41 cm: tapered steel body, ground-coffee bin in a front bay, dial, empty glass hopper with black lid", [
         layer("Stainless_steel", "stainless_steel", body+ring_+dial[:1], hollow=True), layer("Plastic", "plastic", black+dial[1:]), layer("Plastic_bin", "plastic", bin_, rough=.15),
         layer("Clear_glass", "clear_glass", hopper, rough=.1), layer("Plastic_lid", "plastic", lid)], {
-        "mount": "surface", "setting": ["kitchen", "cafe"], "parts": {"lid": part(["Plastic_lid"], "loose"), "bin": part(["Plastic_bin"], "slide", [0, .08, .06], [0, 0, 1])}}
+        "mount": "surface", "setting": ["kitchen", "shop"], "parts": {"lid": part(["Plastic_lid"], "loose"), "bin": part(["Plastic_bin"], "slide", [0, .08, .06], [0, 0, 1])}}
 
 
 @piece("french_press")
@@ -200,7 +200,7 @@ def french_press():
     return "French press 26 cm: glass beaker in a chrome frame on four legs, black loop handle, domed lid with plunger knob", [
         layer("Clear_glass", "clear_glass", glass, rough=.05), layer("Stainless_steel", "stainless_steel", frame+legs+spout, rough=.2), layer("Plastic", "plastic", handle),
         layer("Stainless_steel_plunger", "stainless_steel", lid, rough=.2), layer("Plastic_knob", "plastic", knob)], {
-        "mount": "surface", "setting": ["kitchen", "cafe"], "parts": {"plunger": part(["Stainless_steel_plunger", "Plastic_knob"], "slide", [0, .2, 0], [0, 1, 0])},
+        "mount": "surface", "setting": ["kitchen", "shop"], "parts": {"plunger": part(["Stainless_steel_plunger", "Plastic_knob"], "slide", [0, .2, 0], [0, 1, 0])},
         "sockets": {"drink": {"for": "water", "at": [0, .13, 0], "size": .085}}}
 
 
@@ -211,8 +211,8 @@ def espresso_machine():
     body = [grp("tower", [bx("back", -.14, .14, .02, .385, -.15, -.02, S1, round=.1), bx("head", -.145, .145, .25, .39, -.12, .13, S1, round=.12)]),
             grp("tray", [bx("base", -.145, .145, .018, .078, -.05, .165, S1, round=.15), bx("well", -.122, .122, .064, .1, -.02, .148, DK, mode="sub")]),
             bx("cheek", -.145, -.126, .03, .28, -.1, -.01, S1, round=.3, mirror="x"),
-            grp("ridges", [bx("ridge", -.11, -.098, .385, .398, -.11, .09, S2, round=.5, repeat=lin(nx=7, sx=.035))])]
-    grate = [bx("bar", -.124, .124, .066, .076, -.018, -.004, S2, repeat=lin(nz=7, sz=.0255))]
+            grp("ridges", [bx("ridge", -.006, .006, .385, .398, -.11, .09, S2, round=.5, repeat=lin(nx=7, sx=.035))])]
+    grate = [bx("bar", -.124, .124, .066, .076, .058, .072, S2, repeat=lin(nz=7, sz=.0255))]
     tank = [bx("tank", -.135, .135, .09, .37, -.175, -.14, G, round=.15)]
     gauge = [cyl("face", [0, .32, .135], .029, .012, "#f1efe6", axis="z")]
     chrome = [torus("bezel", [0, .32, .14], .032, .006, CHR, axis="z"),
@@ -228,7 +228,7 @@ def espresso_machine():
     return "Espresso machine 40 cm: steel tower and head, gauge and buttons, group head with black-handled portafilter, steam wand, slotted drip tray", [
         layer("Stainless_steel", "stainless_steel", body, hollow=True), layer("Stainless_steel_grate", "stainless_steel", grate), layer("Plastic_tank", "plastic", tank, rough=.15),
         layer("Enamel", "enamel", gauge), layer("Stainless_steel_chrome", "stainless_steel", chrome+end, rough=.15), layer("Plastic", "plastic", black)], {
-        "mount": "surface", "setting": ["kitchen", "cafe"]}
+        "mount": "surface", "setting": ["kitchen", "shop"]}
 
 
 def frustum(n, x, z, y0, y1, w0, d0, w1, d1, c, **k):
@@ -240,7 +240,7 @@ def frustum(n, x, z, y0, y1, w0, d0, w1, d1, c, **k):
 @piece("ice_cube_tray")
 def ice_cube_tray():
     # 29 x 4.2 x 13 cm, two rows of five tapered cells
-    B = "#3f8ed0"
+    B = "#4a9be0"
     xs = [-.108+.054*i for i in range(5)]; zs = [-.028, .028]
     cells = [bx("flange", -.145, .145, .033, .042, -.065, .065, B, round=.6)]
     cells += [frustum(f"cell{i}{j}", x, z, 0, .037, .043, .045, .054, .056, B) for i, x in enumerate(xs) for j, z in enumerate(zs)]
@@ -299,7 +299,7 @@ def paper_towel():
               rod("arm", [.072, .012, -.02], [.072, .26, -.02], .005, M, 1)]
     roll = [grp("roll", [cyl("paper", [0, .156, 0], .062, .272, P_, round=.04), cyl("bore", [0, .16, 0], .022, .4, P_, mode="sub"),
                          bx("edge", .03, .075, .02, .3, .0615, .09, P_, mode="sub")]),
-            bx("sheet", .056, .067, .022, .29, -.035, .012, P_, round=.3)]
+            bx("sheet", .0, .092, .022, .29, -.064, -.057, P_, round=.3)]
     core = [ring("core", .022, .292, .024, .016, CORE)]
     return "Paper towel 34 cm: full roll with a loose end on a brushed steel holder", [
         layer("Stainless_steel", "stainless_steel", holder, rough=.4), layer("Paper", "paper", roll), layer("Cardboard", "cardboard", core)], {
@@ -309,7 +309,7 @@ def paper_towel():
 @piece("trivet")
 def trivet():
     # cast iron trivet 20 cm across, 3.4 cm high
-    C = "#4c4844"; y = .027
+    C = "#645e57"; y = .027
     def turn(pts, a):
         return [[x*cs(a) + z*sn(a), y, -x*sn(a) + z*cs(a)] for x, z in pts]
     s = [torus("rim", [0, y, 0], .094, .0065, C), torus("hub", [0, y, 0], .019, .0048, C)]
@@ -334,7 +334,7 @@ def cooling_rack():
     for i, z in enumerate((-.135, .135)):
         for j, x in enumerate((-.155, .155)):
             s.append(bent(f"leg{i}{j}", [[x-.028, y, z], [x-.016, .0042, z], [x+.016, .0042, z], [x+.028, y, z]], .0042, CHR, f=.008))
-    return "Cooling rack 40 cm: chrome wire grid on short bent feet", [layer("Stainless_steel", "stainless_steel", s, rough=.2)], {"mount": "surface", "setting": ["kitchen", "bakery"]}
+    return "Cooling rack 40 cm: chrome wire grid on short bent feet", [layer("Stainless_steel", "stainless_steel", s, rough=.2)], {"mount": "surface", "setting": ["kitchen"]}
 
 
 run(__file__)

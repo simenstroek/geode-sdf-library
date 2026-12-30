@@ -28,30 +28,28 @@ def opera_house():
     CR, TR, RD, BL, BL2 = "#e3d3ae", "#f0e4c6", "#8e4a3c", "#7d98a6", "#90a9b5"
     h = H()
     plan = [(-7, 12), (7, 12), (14.5, 7), (14.5, -11), (-14.5, -11), (-14.5, 7)]
-    bays = [4, 3, 5, 7, 5, 3]
+    bays = [3, 2, 4, 5, 4, 2]
     for i, (p, q) in enumerate(zip(plan, plan[1:]+plan[:1])):
         L = math.dist(p, q); ry = round(math.degrees(math.atan2(-(q[1]-p[1]), q[0]-p[0])), 3)
-        mx, mz = (p[0]+q[0])/2, (p[1]+q[1])/2; n = bays[i]; w = (L-1.0)/n; a = min(w*.31, 1.05)
-        wall = [bx("wall", -L/2-.05, L/2+.05, 0, 12.6, -.9, 0, CR)]
-        trim, fill = [], []
+        mx, mz = (p[0]+q[0])/2, (p[1]+q[1])/2; n = bays[i]; w = (L-1.0)/n; A = min(w*.31, 1.2)
+        wall, trim = [], []
         for k in range(n):
-            u = -L/2+.5+w*(k+.5)
+            u = -L/2+.5+w*(k+.5); l, r = (-L/2-.05 if k == 0 else u-w/2-.01), (L/2+.05 if k == n-1 else u+w/2+.01)
+            cell = [bx("wall", l, r, 0, 12.6, -.9, 0, CR)]
             for y0, sp in ((1.2, 4.3), (7.4, 10.2)):
-                wall.append(grp("arch", arched(a, 0, sp, y0, -.55, .4, RD), at=[u, 0, 0], mode="sub"))
-                fill.append(grp("fill", arched(a+.05, 0, sp, y0, -.62, -.42, RD), at=[u, 0, 0]))
-                trim.append(grp("surround", [*arched(a+.28, 0, sp, sp-.3, -.08, .2, TR), *[dict(q_, mode="sub") for q_ in arched(a, 0, sp, sp-1, -.5, .5, TR)]], at=[u, 0, 0]))
-                trim.append(bx("key", u-.2, u+.2, sp+a-.05, sp+a+.55, -.05, .3, TR))
-                trim.append(bx("sill", u-a-.3, u+a+.3, y0-.22, y0+.04, -.3, .3, TR))
+                cell += [bx("door", u-A, u+A, y0, sp, -.55, .4, RD, mode="sub"), cyl("head", [u, sp, -.07], A, .96, RD, axis="z", mode="sub")]
+                trim.append(grp("hood", [cyl("o", [0, 0, 0], A+.3, .36, TR, axis="z"), cyl("i", [0, 0, 0], A, 1, TR, axis="z", mode="sub"), bx("low", -A-1, A+1, -A-1, -.05, -1, 1, TR, mode="sub")], at=P(u, sp, .02)))
+                trim += [bx("key", u-.22, u+.22, sp+A-.05, sp+A+.6, -.05, .3, TR), bx("sill", u-A-.3, u+A+.3, y0-.25, y0+.04, -.3, .3, TR)]
+            wall.append(grp("bay", cell))
         for k in range(n+1):
             u = -L/2+.5+w*k
             for y0, y1 in ((1.0, 6.0), (7.0, 11.8)):
-                trim += [cyl("column", [u, (y0+y1)/2, .12], .27, y1-y0, TR), bx("base", u-.4, u+.4, y0, y0+.35, -.1, .46, TR), bx("cap", u-.4, u+.4, y1-.35, y1, -.1, .46, TR)]
+                trim += [cyl("column", [u, (y0+y1)/2, .12], .3, y1-y0, TR), bx("cap", u-.45, u+.45, y1-.4, y1, -.1, .48, TR)]
         for y0, y1, out in ((0, 1.0, .35), (6.0, 7.0, .5), (11.8, 12.6, .6)):
             trim.append(bx("band", -L/2-.2, L/2+.2, y0, y1, -.3, out+.003*i, TR))
         trim.append(bx("parapet", -L/2-.05, L/2+.05, 12.6, 13.5+.004*i, -.6, .05, CR))
-        h.put("Stone", "stone", turned("facet", [grp("facet", wall)], mx, 0, mz, ry))
+        h.put("Stone", "stone", turned("facet", wall, mx, 0, mz, ry))
         h.put("Stone_trim", "stone", turned("trim", trim, mx, 0, mz, ry))
-        h.put("Wood_door", "lumber", turned("fill", fill, mx, 0, mz, ry))
     for x, z in plan:
         h.put("Stone_trim", "stone", cyl("pier", [x, 6.8, z], .55, 13.6, TR), ball("finial", [x, 14.0, z], 1.0, TR), lathe("tip", [x, 14.3, z], [[.25, 0], [.3, .25], [.04, .8]], TR))
     h.put("Steel_roof", "steel", quad("deck", [(x*.97, z*.97) for x, z in plan], -.2, .2, BL, rotate=[90, 0, 0], at=[0, 12.6, 0]))
@@ -75,7 +73,7 @@ def opera_house():
               *[bx("acroterion", sd*8.1-.45, sd*8.1+.45, 17.5, 18.5, z-.45, z+.45, TR) for sd in (1, -1)])
         h.put("Wood_door", "lumber", cyl("glass", [0, 19.2, z+.34*k], .8, .12, RD, axis="z"))
     steps(h, "Stone_base", "stone", 0, 12.3, 13, 1.2, 4, "#c9bb9b", run=.45)
-    return h.done("Opera house 31 m: two storeys of arches with columns round a bowed front, barrel-roofed stage block with pediment", setting=["city"])
+    return h.done("Opera house 31 m: two storeys of arches with columns round a bowed front, barrel-roofed stage block with pediment", setting=["town"])
 
 
 @piece("planetarium")
@@ -91,7 +89,7 @@ def planetarium():
     figs = [[(-40, 20), (-22, 35), (-30, 55), (-5, 62)], [(10, 18), (28, 30), (48, 24), (55, 47), (30, 52)], [(75, 20), (92, 42), (115, 30), (135, 52)],
             [(160, 22), (185, 45), (210, 30), (200, 60)], [(235, 18), (255, 40), (282, 28), (295, 55)], [(-10, 40), (8, 46), (20, 68)]]
     for f in figs:
-        for a, e in f: h.put("Brass_star", "brass", ball("star", on(a, e), .5 if (a+e) % 2 else .34, GD))
+        for a, e in f: h.put("Brass_star", "brass", ball("star", on(a, e), .75 if (a+e) % 2 else .48, GD))
         for p, q in zip(f, f[1:]):
             m = ((p[0]+q[0])/2, (p[1]+q[1])/2)
             h.put("Brass_star", "brass", rod("link", on(*p), on(*m, 1.005), .06, "#a9c3e6"), rod("link", on(*m, 1.005), on(*q), .06, "#a9c3e6"))
@@ -125,7 +123,7 @@ def planetarium():
         h.put("Metal_frame", "aluminium", rod("mullion", (5.0*sn(a), 1.3, cz+5.0*cs(a)), (5.0*sn(a), 4.7, cz+5.0*cs(a)), .11, "#dfe4e8"))
     for x in (-5.6, 5.6):
         h.put("Metal_frame", "aluminium", ball("sconce", [x, 4.0, -1+math.sqrt(8.6**2-x*x)+.15], [.45, 1.0, .45], "#dfe4e8"))
-    return h.done("Planetarium 28 m: round drum with a starry blue dome, two flat-roofed wings, curved glazed front and tall glass entrance", setting=["city"])
+    return h.done("Planetarium 28 m: round drum with a starry blue dome, two flat-roofed wings, curved glazed front and tall glass entrance", setting=["town"])
 
 
 def elephant(h, x, y, z):
@@ -139,9 +137,9 @@ def elephant(h, x, y, z):
              spl("tail", [[-1.2, 1.5, 0, .1], [-1.38, 1.05, 0, .07], [-1.36, .7, 0, .1]], C, blend=.08)]
     for s in (1, -1):
         body.append(ball("ear", [.62, 1.72, s*.52], [.72, 1.12, .2], C, rotate=[0, -s*28, 0], blend=.1))
-    h.put("Stone_elephant", "stone", grp("elephant", body, at=P(x, y, z)))
-    h.put("Stone_ivory", "stone", grp("tusks", [spl("tusk", [[1.28, 1.5, .22, .09], [1.62, 1.22, .28, .07], [1.9, 1.38, .3, .04]], "#efe7d2", mirror="z")], at=P(x, y, z)),
-          grp("eyes", [ball("eye", [1.37, 1.95, .27], .14, "#2e2a28", mirror="z")], at=P(x, y, z)))
+    h.put("Stone_elephant", "stone", grp("elephant", body, at=P(x, y, z), rotate=[0, -24, 0]))
+    h.put("Stone_ivory", "stone", grp("tusks", [spl("tusk", [[1.28, 1.5, .22, .09], [1.62, 1.22, .28, .07], [1.9, 1.38, .3, .04]], "#efe7d2", mirror="z")], at=P(x, y, z), rotate=[0, -24, 0]),
+          grp("eyes", [ball("eye", [1.37, 1.95, .27], .14, "#2e2a28", mirror="z")], at=P(x, y, z), rotate=[0, -24, 0]))
 
 
 def giraffe(h, x, y, z):
@@ -157,12 +155,25 @@ def giraffe(h, x, y, z):
             spl("tail", [[.72, 1.75, 0, .08], [.95, 1.3, 0, .05], [.95, .9, 0, .09]], C, blend=.05)]
     for s in (1, -1):
         head += [ball("ear", [-.78, 3.68, s*.25], [.14, .14, .34], C, rotate=[s*-25, 0, 0], blend=.04), rod("horn", (-.9, 3.65, s*.09), (-.86, 3.98, s*.12), .055, C, round_=1)]
-    h.put("Stone_giraffe", "stone", grp("giraffe", form(0)+[grp("head", head, blend=.08)], at=P(x, y, z)))
+    h.put("Stone_giraffe", "stone", grp("giraffe", form(0)+[grp("head", head, blend=.08)], at=P(x, y, z), rotate=[0, 24, 0]))
     spots = [(.55, 1.8, .3), (.15, 1.95, .28), (.3, 1.45, .33), (-.15, 1.6, .33), (.65, 1.45, .26), (-.35, 2.0, .26), (-.45, 2.3, .2), (-.6, 2.62, .17), (-.68, 2.95, .15), (-.8, 3.2, .14), (-.25, 1.4, .25), (.45, 2.0, .12),
              (-.3, 1.05, .22), (.6, 1.05, .22)]
     balls = [ball("spot", [p, q, s*r], .27 if i < 12 else .2, B) for i, (p, q, r) in enumerate(spots) for s in (1, -1)]
-    h.put("Stone_patch", "stone", grp("patches", form(.018)+[grp("cut", balls, mode="intersect")], at=P(x, y, z)))
-    h.put("Stone_patch", "stone", grp("tips", [ball("tip", [-.86, 3.99, .12], .15, B, mirror="z"), ball("eye", [-1.03, 3.6, .16], .09, "#2e2a28", mirror="z"), ball("tuft", [.95, .88, 0], [.18, .34, .18], B)], at=P(x, y, z)))
+    h.put("Stone_patch", "stone", grp("patches", form(.018)+[grp("cut", balls, mode="intersect")], at=P(x, y, z), rotate=[0, 24, 0]))
+    h.put("Stone_patch", "stone", grp("tips", [ball("tip", [-.86, 3.99, .12], .15, B, mirror="z"), ball("eye", [-1.03, 3.6, .16], .09, "#2e2a28", mirror="z"), ball("tuft", [.95, .88, 0], [.18, .34, .18], B)], at=P(x, y, z), rotate=[0, 24, 0]))
+
+
+def scaled(q, k, top=True):
+    """The same shapes k times as large about their group's own place."""
+    out = dict(q)
+    for key in ("at", "size", "from", "to"):
+        if key in out and not (top and key == "at"): out[key] = P(*[v*k for v in out[key]])
+    for key in ("radius", "blend"):
+        if isinstance(out.get(key), (int, float)): out[key] = out[key]*k
+    if isinstance(out.get("points"), list): out["points"] = [P(*[v*k for v in pt]) for pt in out["points"]]
+    if "profile" in out: out["profile"] = [P(*[v*k for v in pt]) for pt in out["profile"]]
+    if "children" in out: out["children"] = [scaled(c, k, False) for c in out["children"]]
+    return out
 
 
 @piece("zoo_entrance")
@@ -177,7 +188,7 @@ def zoo_entrance():
         h.put("Stone", "stone", g)
         h.put("Stone_trim", "stone", bx("cap", X-1.65, X+1.65, 3.75, 4.15, -.9, .9, TR), bx("lip", X-1.55, X+1.55, 3.55, 3.77, -.8, .8, TR),
               *[bx("foot", X+d-.4, X+d+.4, 0, .4, -.82, .82, TR) for d in (-1.1, 1.1)],
-              grp("surround", [*arched(.98, 0, 1.95, 1.95, -.8, .8, TR), *[dict(q, mode="sub") for q in arched(.72, 0, 1.95, 1.0, -1.2, 1.2, TR)]], at=[X, 0, 0]))
+              grp("surround", [*arched(.98, 0, 1.95, 1.95, -.8, .8, TR), *[dict(q, mode="sub") for q in arched(.72, 0, 1.95, .7, -1.2, 1.2, TR)]], at=[X, 0, 0]))
         h.put("Steel", "steel", rod("post", (s*2.72, 0, 0), (s*2.72, 4.6, 0), .13, "#3f6446"), ball("knob", [s*2.72, 4.65, 0], .34, "#3f6446"), finish="painted")
     cy = 3.0
     def arc(n, ro, ri, t, c): return grp(n, [cyl("o", [0, cy, 0], ro, t, c, axis="z"), cyl("i", [0, cy, 0], ri, t+1, c, axis="z", mode="sub"), bx("keep", -5, 5, 4.05, 9, -1, 1, c, mode="intersect")])
@@ -195,7 +206,10 @@ def zoo_entrance():
     h.put("Wood_crest", "lumber", *crest, finish="painted")
     elephant(h, -4.45, 4.14, 0)
     giraffe(h, 4.6, 4.14, 0)
-    return h.done("Zoo entrance 11.6 m: two stone piers with arched side ways, green arch with paw reliefs, carved elephant and giraffe on top", setting=["city"])
+    for name, (m, kw, sh) in h.L.items():
+        if name in ("Stone_elephant", "Stone_ivory"): sh[:] = [scaled(q, 1.3) for q in sh]
+        if name in ("Stone_giraffe", "Stone_patch"): sh[:] = [scaled(q, 1.2) for q in sh]
+    return h.done("Zoo entrance 11.6 m: two stone piers with arched side ways, green arch with paw reliefs, carved elephant and giraffe on top", setting=["town"])
 
 
 @piece("orphanage_house")
@@ -302,7 +316,7 @@ def amusement_arcade():
     for s in (-1, 1):
         for i, (y, z, c) in enumerate(((8.2, -.8, YL), (7.0, -1.2, RD), (5.8, -.7, BL))):
             h.put("Wood_art", "lumber", box("art", [cx+s*1.36, y, z], [.1, .7, .7], c, rotate=[45 if i != 1 else 20, 0, 0]), finish="painted")
-    return h.done("Amusement arcade 12 m: purple hall with a sign band, poster windows, glass doors, giant joystick and game cabinet on the roof", setting=["city"])
+    return h.done("Amusement arcade 12 m: purple hall with a sign band, poster windows, glass doors, giant joystick and game cabinet on the roof", setting=["town"])
 
 
 # ---------------- farm ----------------
@@ -605,7 +619,7 @@ def dog_kennel():
         l = math.dist(p, q); at = lambda u, v: (p[0]+(q[0]-p[0])*u/l, v, p[1]+(q[1]-p[1])*u/l)
         e = .06 if gate else 0
         h.put(layer, "steel", *[rod("upright", at(u, .03 if gate else 0), at(u, .73), .025, M, round_=.3) for u in (e, l-e)],
-              rod("top", at(e, .71), at(l-e, .71), .022, M), rod("bottom", at(e, .1), at(l-e, .1), .02, M), *mesh(e, l-e, .1, .71, .2, at, .011, M))
+              rod("top", at(e, .71), at(l-e, .71), .022, M), rod("bottom", at(e, .1), at(l-e, .1), .02, M), *mesh(e, l-e, .1, .71, .25, at, .016, M))
     panel("Steel_fence", (-1.15, 1.02), (.0, 1.02)); panel("Steel_fence", (-1.15, 1.02), (-1.15, .15))
     panel("Steel_gate", (.0, 1.02), (1.22, 1.02), gate=True)
     panel("Steel_fence", (1.22, 1.02), (1.22, .05)); panel("Steel_fence", (1.22, .05), (1.22, -.92)); panel("Steel_fence", (1.22, -.92), (-.05, -.92))
@@ -689,7 +703,7 @@ def corn_stalk():
         for i, (a, b) in enumerate(zip(p, p[1:])):
             ang = math.degrees(math.atan2(b[1]-a[1], b[0]-a[0])); d = math.dist(a, b)
             if i < 3: kids.append(box("blade", P((a[0]+b[0])/2, (a[1]+b[1])/2, 0), P(d+.035, .024, w*(.9, 1.45, 1.25)[i]), c, rotate=[0, 0, round(ang, 2)], round=.5))
-            else: kids.append(grp("tip", [S("prism", "tip", [0, d/2-.012, 0], P(w*1.2, d+.02, .03), c, rotate=[0, 90, 0])], at=P(a[0], a[1], 0), rotate=[0, 0, round(ang-90, 2)]))
+            else: kids.append(grp("tip", [S("prism", "tip", [0, d*.42-.012, 0], P(w*1.2, d*.85+.02, .034), c, rotate=[0, 90, 0])], at=P(a[0], a[1], 0), rotate=[0, 0, round(ang-90, 2)]))
         kids.append(rod("midrib", (0, p[0][1], 0), (p[1][0], p[1][1]+.008, 0), .016, c, round_=1))
         leaves.append(grp("leaf", kids, rotate=[0, az, 0]))
     for y, az, l, u, w, c in ((.28, 10, .78, .8, .13, G2), (.42, 190, .82, .9, .14, G), (.66, 100, .85, 1.0, .14, GL), (.82, 285, .8, 1.0, .13, G), (1.05, 35, .82, 1.1, .14, G2),

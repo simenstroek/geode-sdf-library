@@ -128,10 +128,10 @@ def tv_station():
     flat(h, -10, 10, -7, 7, 10.4, GY, WH, "#ecebe6", layer_="Concrete", mat="concrete", ph=.5)
     belt(h, -10, 10, -7, 7, 0, .7, GY, layer_="Concrete_base", mat="concrete")
     for u in (-6.4, 6.4):
-        curtain(h, (W,), F["f"], u, 6.0, 6.2, 3.5, 6, 3, WH)
-        curtain(h, (W,), F["f"], u, 1.0 if u > 0 else 4.0, 6.2, 3.4 if u > 0 else 1.4, 6, 2 if u > 0 else 1, WH)
+        curtain(h, (W,), F["f"], u, 6.0 if u > 0 else 4.2, 6.2, 3.5 if u > 0 else 5.3, 5, 2 if u > 0 else 3, WH)
+    curtain(h, (W,), F["f"], 6.4, 1.0, 6.2, 3.4, 5, 2, WH)
     for f in "lr":
-        for y in (1.2, 6.0): curtain(h, (W,), F[f], 0, y, 11.6, 3.4, 9, 2, WH)
+        win(h, (W,), F[f], 0, 1.2, 11.6, 3.4, WH, ny=2, sy=4.8, bars=6, rows=2, f=.18, sill=False, trim="Aluminium_trim", tmat="aluminium")
     curtain(h, (W,), F["b"], 0, 6.0, 17, 3.0, 11, 2, WH)
     win(h, (W,), F["b"], 2.5, 1.5, 1.8, 1.8, WH, nx=4, sx=2.6, trim="Aluminium_trim", tmat="aluminium")
     door(h, (W,), F["b"], -6.5, .1, 1.2, 2.3, DK, WH, name="backdoor", glazed=False, trim="Aluminium_trim", tmat="aluminium")
@@ -141,7 +141,7 @@ def tv_station():
     for y, t in ((.35, .7), (3.9, .5), (7.4, .35), (11.2, .5)):
         h.put("Concrete_tower", "concrete", ring("band", y-t/2, y+t/2, r+.1, r-.35, WH, at=[0, 0, tz]))
     h.put("Concrete_tower", "concrete", lathe("cap", [0, 11.35, tz], [[r+.2, 0], [r+.2, .2], [r*.6, .55], [.05, .7]], WH))
-    h.put("Aluminium_trim", "aluminium", grp("fins", [bx("fin", -.08, .08, .5, 11.2, r-.2, r+.02, MET)], at=[0, 0, tz], repeat=rad(16, 0)))
+    h.put("Aluminium_trim", "aluminium", grp("fins", [bx("fin", -.08, .08, .5, 11.2, r-.2, r+.02, MET)], at=[0, 0, tz], repeat=rad(10, 0)))
     double(h, (W,), F["f"], -5.6, .1, 1.1, 2.6, DK, MET, trim="Aluminium_trim", tmat="aluminium")
     h.put("Concrete_porch", "concrete", bx("hood", -8.0, -3.2, 2.9, 3.35, 6.9, 9.0, WH, round=.1), bx("post", -7.85, -7.55, 0, 3.0, 8.55, 8.85, WH), bx("post2", -3.65, -3.35, 0, 3.0, 8.55, 8.85, WH))
     # roof: big dish on a lattice mast
@@ -165,21 +165,18 @@ def tv_station():
                                                       bx("finder", -1.75, -1.0, 1.3, 2.0, -1.9, -.6, "#6a717a", round=.2), bx("h1", -.14, .14, 1.8, 2.5, -1.2, -.9, DK), bx("h2", -.14, .14, 1.8, 2.5, .7, 1.0, DK),
                                                       bx("handle", -.17, .17, 2.3, 2.62, -1.3, 1.15, DK, round=.4), cyl("mic", [0, 2.75, 1.3], .26, 1.8, "#5a5f66", axis="z", round=.5)], cx, y+2.85, cz, 40))
     h.put("Glass_lens", "clear_glass", turned("lens", [cyl("l", [0, 1.0, 2.62], .55, .12, "#3f7fa8", axis="z")], cx, y+2.85, cz, 40))
-    return done(h, "TV station 20 m: glass wings, round glazed stair tower, entrance porch; satellite dishes and a studio camera on the roof", setting=["city"])
+    return done(h, "TV station 20 m: glass wings, round glazed stair tower, entrance porch; satellite dishes and a studio camera on the roof", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- corner blocks
 
 def arches(h, Ws, F, u, w, hh, n, sx, tc, y=.7, hood=None):
-    win(h, Ws, F, u, y, w, hh, tc, nx=n, sx=sx, arch=True, bars=3, rows=1, f=.14)
-    h.put("Stone_arch", "stone", on("arch", F, [arr("arches", [grp("a", [cyl("o", [u, y+hh-w/2, 0], w/2+.32, .28, tc, axis="z", round=0), cyl("i", [u, y+hh-w/2, 0], w/2+.02, 1, tc, axis="z", mode="sub", round=0),
-                                                                          bx("low", u-w, u+w, y-2, y+hh-w/2, -1, 1, tc, mode="sub")])], n, sx)]))
-    if hood: h.put("Canvas", "canvas", on("hood", F, [arr("hoods", [grp("h", [cyl("o", [u, y+hh-w/2-.1, .05], w/2+.12, .9, hood, axis="z", round=.05), bx("low", u-w, u+w, y-3, y+hh-w/2-.1, -1, 2, hood, mode="sub"),
-                                                                              cyl("in", [u, y+hh-w/2-.35, .05], w/2+.05, 2, hood, axis="z", mode="sub", round=0), bx("back", u-w, u+w, y, y+hh+1, -1.5, 0, hood, mode="sub")])], n, sx)]))
+    win(h, Ws, F, u, y, w, hh, tc, nx=n, sx=sx, arch=True, bars=3, f=.22, sill=False)
+    if hood: h.put("Canvas", "canvas", on("hood", F, [arr("hoods", [bx("top", u-w/2-.15, u+w/2+.15, y+hh-w/2-.15, y+hh-w/2+.25, -.1, 1.0, hood, round=.15)], n, sx)]))
 
 
-def pilasters(h, F, us, y0, y1, c, w=.45, out=.16, layer_="Stone_pilaster"):
-    for u in us: h.put(layer_, "stone", on("pil", F, [bx("p", u-w/2, u+w/2, y0, y1, -.1, out, c)]))
+def pilasters(h, F, n, L, y0, y1, c, w=.45, out=.16, layer_="Stone_pilaster"):
+    h.put(layer_, "stone", on("pil", F, [arr("p", [bx("p", -w/2, w/2, y0, y1, -.1, out, c)], n+1, (L-w-.2)/n)]))
 
 
 @piece("newspaper_office")
@@ -195,13 +192,12 @@ def newspaper_office():
     for F, n, L in ((fr, 3, 12.4), (lf, 3, 14), (rt, 2, 9.4), (bk, 4, 17)):
         sx = L/n
         arches(h, Ws, F, 0, 2.6, 3.3, n, sx, TR)
-        win(h, Ws, F, -.65, 5.6, 1.05, 2.2, FR, nx=n, sx=sx, ny=2, sy=3.1, bars=1, rows=2, f=.09, trim="Wood_frame", tmat="lumber")
-        win(h, Ws, F, .65, 5.6, 1.05, 2.2, FR, nx=n, sx=sx, ny=2, sy=3.1, bars=1, rows=2, f=.09, trim="Wood_frame", tmat="lumber")
-        pilasters(h, F, [-L/2+.3+i*(L-.6)/n for i in range(n+1)], .5, 11.8, ST2, .5)
+        win(h, Ws, F, 0, 5.6, 2.3, 2.2, FR, nx=n, sx=sx, ny=2, sy=3.1, bars=2, rows=2, f=.11, trim="Wood_frame", tmat="lumber")
+        pilasters(h, F, n, L, .5, 11.8, ST2, .5)
     double(h, Ws, ch, 0, .15, 1.15, 2.9, FR, TR)
     h.put("Canvas", "canvas", on("hood", ch, [grp("h", [cyl("o", [0, 3.15, .1], 1.55, 1.1, "#8a6a50", axis="z"), bx("low", -3, 3, 0, 3.15, -1, 2, "#8a6a50", mode="sub"), cyl("in", [0, 2.9, .1], 1.45, 3, "#8a6a50", axis="z", mode="sub"), bx("bk", -3, 3, 2, 6, -2, 0, "#8a6a50", mode="sub")])]))
-    for u in (-.65, .65): win(h, Ws, ch, u, 5.6, 1.05, 2.2, FR, ny=2, sy=3.1, bars=1, rows=2, f=.09, trim="Wood_frame", tmat="lumber")
-    pilasters(h, ch, (-2.6, 2.6), .5, 11.8, ST2, .5)
+    win(h, Ws, ch, 0, 5.6, 2.3, 2.2, FR, ny=2, sy=3.1, bars=2, rows=2, f=.11, trim="Wood_frame", tmat="lumber")
+    pilasters(h, ch, 1, 6.0, .5, 11.8, ST2, .5)
     h.put("Stone_crest", "stone", on("crest", ch, [bx("base", -1.8, 1.8, 13.3, 14.1, -.5, .2, TR, round=.1), cyl("arc", [0, 14.05, -.15], .8, .6, TR, axis="z"), cyl("boss", [0, 13.8, .2], .4, .2, BASE, axis="z")]))
     # the folded newspaper: thick sheets leaning back, with plain blocks and bars
     PAP, INK = "#f0ede2", "#7c7a76"
@@ -218,7 +214,7 @@ def newspaper_office():
     h.put("Paper", "paper", turned("roll", [cyl("roll", [0, 2.6, -.2], 1.25, 3.3, PAP, axis="x"), cyl("core", [0, 2.6, -.2], .35, 3.7, "#b59a74", axis="x"),
                                             bx("web", -1.55, 1.55, .9, 2.7, .84, 1.04, PAP, round=.3), bx("web2", -1.55, 1.55, .8, 1.02, .9, 2.0, PAP, round=.3),
                                             bx("tail", -1.55, 1.55, 0, 1.0, 1.82, 2.02, PAP, round=.3)], 3.6, 12.6, -2.0, -30))
-    return done(h, "Newspaper office 17 m: stone corner block with arched ground windows and a cut entrance corner, a folded newspaper and a press roll on the roof", setting=["city"])
+    return done(h, "Newspaper office 17 m: stone corner block with arched ground windows and a cut entrance corner, a folded newspaper and a press roll on the roof", setting=["town", "street"])
 
 
 @piece("department_store")
@@ -234,23 +230,22 @@ def department_store():
     for F, n, L in ((fr, 4, 18.0), (lf, 4, 18.0), (rt, 3, 12.0), (bk, 5, 23.0)):
         sx = L/n
         arches(h, Ws, F, 0, 3.2, 3.7, n, sx, TR, y=.85, hood=AW if F != bk else None)
-        for u in (-.72, .72):
-            win(h, Ws, F, u, 6.5, 1.15, 2.3, FR, nx=n, sx=sx, ny=4, sy=3.0, bars=1, rows=2, f=.09, sill=False, trim="Wood_frame", tmat="lumber")
-            win(h, Ws, F, u, 19.3, 1.15, 1.7, FR, nx=n, sx=sx, bars=1, f=.09, trim="Wood_frame", tmat="lumber")
-        pilasters(h, F, [-L/2+.35+i*(L-.7)/n for i in range(n+1)], .5, 21.6, ST2, .65, .25)
+        win(h, Ws, F, 0, 6.5, 2.6, 2.3, FR, nx=n, sx=sx, ny=4, sy=3.0, bars=2, f=.12, sill=False, trim="Wood_frame", tmat="lumber")
+        win(h, Ws, F, 0, 19.3, 2.6, 1.7, FR, nx=n, sx=sx, bars=2, f=.12, sill=False, trim="Wood_frame", tmat="lumber")
+        pilasters(h, F, n, L, .5, 21.6, ST2, .65, .25)
         h.put("Stone_sill", "stone", on("sills", F, [arr("sills", [bx("s", -1.45, 1.45, 6.2, 6.5, -.1, .24, TR)], n, sx, 4, 3.0)]))
     double(h, Ws, ch, 0, .15, 1.3, 3.0, FR, TR)
     h.put("Canvas", "canvas", on("hood", ch, [bx("top", -2.4, 2.4, 3.35, 3.75, -.1, 1.7, AW, round=.15), bx("val", -2.4, 2.4, 2.95, 3.4, 1.5, 1.7, AW, round=.1)]))
-    for u in (-.72, .72): win(h, Ws, ch, u, 6.5, 1.15, 2.3, FR, ny=4, sy=3.0, bars=1, rows=2, f=.09, trim="Wood_frame", tmat="lumber")
+    win(h, Ws, ch, 0, 6.5, 2.6, 2.3, FR, ny=4, sy=3.0, bars=2, f=.12, trim="Wood_frame", tmat="lumber")
     win(h, Ws, ch, 0, 19.3, 2.3, 1.7, FR, bars=3, trim="Wood_frame", tmat="lumber")
-    pilasters(h, ch, (-3.2, 3.2), .5, 21.6, ST2, .65, .25)
+    pilasters(h, ch, 1, 7.4, .5, 21.6, ST2, .65, .25)
     h.put("Stone_crest", "stone", on("crest", ch, [bx("base", -2.5, 2.5, 23.2, 24.2, -.6, .25, TR, round=.1), cyl("arc", [0, 24.1, -.2], 1.1, .7, TR, axis="z"), cyl("boss", [0, 23.9, .25], .55, .25, BASE, axis="z"),
                                                    ball("k", [-2.2, 24.35, -.2], .6, TR), ball("k2", [2.2, 24.35, -.2], .6, TR)]))
     for x, z in ((-8, -4), (7, -4.5)):
         body(h, "Stone_penthouse", "stone", x-2, x+2, z-1.8, z+1.8, 22.3, 25.0, ST)
         belt(h, x-2, x+2, z-1.8, z+1.8, 24.9, 25.3, TR, .2)
         h.put("Concrete_roof", "concrete", bx("lid", x-1.9, x+1.9, 25.0, 25.2, z-1.7, z+1.7, "#c2b59f"))
-    return done(h, "Department store 24 m: six storey stone block with arched shop windows under brown hoods, rows of tall windows, cut entrance corner with a crest", setting=["city"])
+    return done(h, "Department store 24 m: six storey stone block with arched shop windows under brown hoods, rows of tall windows, cut entrance corner with a crest", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- shopping mall
@@ -301,7 +296,7 @@ def shopping_mall():
         h.parts[nm] = part([f"Glass_{nm}", f"Steel_{nm}"], "hinge", [sg*1.5, .3, zz], [0, 1, 0])
     h.put("Steel_frame", "steel", *[bx("jamb", x-.14, x+.14, .25, 4.0, z+6.3, z+6.65, MET) for x in (-1.68, 1.68)], bx("head", -1.8, 1.8, 3.3, 3.9, z+6.25, z+6.65, MET))
     h.put("Concrete_roofbox", "concrete", bx("plant", 14, 20, 12.5, 14.8, -9, -4, WH, round=.1), bx("plant2", 15, 18, 14.7, 15.6, -8, -5, GY, round=.1))
-    return done(h, "Shopping mall 48 m: two glazed three storey wings, a glass barrel vault and round glass front over a curved entrance", setting=["city"])
+    return done(h, "Shopping mall 48 m: two glazed three storey wings, a glass barrel vault and round glass front over a curved entrance", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- convenience store
@@ -343,7 +338,7 @@ def convenience_store():
     h.put("Vegetable", "vegetable", turned("veg", [box("bed", [0, .9, 0], [4.3, 1.3, 2.7], "#6ea843", round=.5),
                                                    *[spl("leaf", [[-1.4+a*.2, 1.5, -.2+b*.3, .35], [-1.6+a*.5, 2.4, -.2+b*.5, .4], [-1.8+a*.8, 3.1, -.2+b*.7, .12]], col, blend=.1) for a, b, col in ((-1, -1, "#5e9a3b"), (.2, .2, "#78b446"), (1, -.6, "#69a640"), (-.6, 1, "#8bbf52"))],
                                                    ball("onion", [-.9, 1.95, .8], .85, "#d9b06a"), ball("tom", [1.6, 1.85, .6], .9, "#d9523c"), ball("cab", [.3, 1.75, -.5], 1.1, "#8fbc58")], -.5, y, -.4, 12))
-    return done(h, "Convenience store 11 m: white corner shop with rainbow fascia stripes, glazed double doors, bins, and a red shopping basket of bread and greens on the roof", setting=["city"])
+    return done(h, "Convenience store 11 m: white corner shop with rainbow fascia stripes, glazed double doors, bins, and a red shopping basket of bread and greens on the roof", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- warehouse
@@ -389,7 +384,7 @@ def warehouse():
               bx("top", x-s/2-.05, x+s/2+.05, y+s*.8-.18, y+s*.8, z-s/2-.05, z+s/2+.05, "#8d6737", round=.1))
     for x, z in ((-13.3, 9.9), (-11.7, 10.0), (3.9, 9.9), (5.5, 10.1), (12.9, 9.9), (14.4, 10.0)): crate(x, 0, z, 1.5, CR1 if int(x*3) % 2 else CR2)
     for x in (-12.6, 4.6, 13.6): crate(x, 1.18, 9.95, 1.4, CR2)
-    return done(h, "Warehouse 30 m: ribbed steel shed, low gable roof with seams and skylights, rolling loading doors, stacks of crates", setting=["city", "industrial"])
+    return done(h, "Warehouse 30 m: ribbed steel shed, low gable roof with seams and skylights, rolling loading doors, stacks of crates", setting=["factory", "street"])
 
 
 # ---------------------------------------------------------------- parking garage
@@ -403,11 +398,11 @@ def parking_garage():
     h.put("Concrete_deck", "concrete", bx("ground", -20, 20, 0, .25, -14, 14, ASPH))
     for k in range(1, 5):
         y = 3.0*k
-        deck = [bx("slab", -20, 20, y-.4, y, -14, 14, CO2)]
+        deck = [bx("slab", -20, 20, y-.35, y, -14, 14, CO2)]
         # the ramp well in the middle
         deck.append(bx("well", -7.6, 7.6, y-1, y+1, -4.3, 4.3, CO2, mode="sub"))
         h.put("Concrete_deck", "concrete", grp("deck", deck))
-        h.put("Concrete_rail", "concrete", grp("rail", [bx("o", -20.3, 20.3, y-.5, y+.95, -14.3, 14.3, CO, round=.06), bx("i", -19.95, 19.95, y-2, y+3, -13.95, 13.95, CO, mode="sub")]))
+        h.put("Concrete_rail", "concrete", grp("rail", [bx("o", -20.3, 20.3, y-.4, y+.7, -14.3, 14.3, CO, round=.06), bx("i", -19.95, 19.95, y-2, y+3, -13.95, 13.95, CO, mode="sub")]))
         h.put("Concrete_rail", "concrete", bx("guard", -7.8, 7.8, y-.1, y+.8, 4.3, 4.6, CO), bx("guard2", -7.8, 7.8, y-.1, y+.8, -4.6, -4.3, CO))
     ang = math.degrees(math.atan(3.0/15.2)); L = math.hypot(15.2, 3.0)
     for k in range(4):
@@ -441,7 +436,7 @@ def parking_garage():
         h.put("Concrete_line", "concrete", grp("bays", [bx("line", -.13, .13, 11.9, 12.06, z-2.4, z+2.4, LN)], repeat=lin(11 if z > 0 else 3, 1, 1, 3.2, 0, 0), at=[0 if z > 0 else 9, 0, 0]))
     h.put("Concrete_line", "concrete", bx("lane", -17, 17, 11.9, 12.05, 6.4, 6.65, LN), bx("lane2", -17, 17, 11.9, 12.05, -6.65, -6.4, LN))
     h.put("Steel_barrier", "steel", bx("post", -12.3, -11.7, 0, 1.2, 14.2, 14.8, "#e0b13c"), bx("arm", -11.8, -5.2, .9, 1.15, 14.35, 14.6, "#d9534a"), bx("post2", -.3, .3, 0, 1.6, 14.2, 14.8, "#8d949a"))
-    return done(h, "Parking garage 40 m: four open concrete decks on columns, parapet bands, a ramp up the middle, stair towers, bay lines on the roof deck", setting=["city"])
+    return done(h, "Parking garage 40 m: four open concrete decks on columns, parapet bands, a ramp up the middle, stair towers, bay lines on the roof deck", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- train station
@@ -495,7 +490,7 @@ def train_station():
     h.put("Iron_post", "cast_iron", grp("posts", [cyl("p", [0, 2.6, 3.6], .2, 3.5, "#43525e"), cyl("foot", [0, 1.05, 3.6], .34, .35, "#43525e"), rod("knee", (0, 3.4, 3.6), (0, 4.4, 2.6), .12, "#43525e")], repeat=lin(7, 1, 1, 4.7, 0, 0)))
     for x in (-11, 11):
         h.put("Wood_bench", "lumber", bx("seat", x-1.2, x+1.2, 1.3, 1.45, .7, 1.4, "#96673f"), bx("rest", x-1.2, x+1.2, 1.6, 2.1, .55, .72, "#96673f"), *[bx("leg", x+s-.1, x+s+.1, .85, 1.65, .6, 1.3, "#4a4f57") for s in (-1, 1)])
-    return done(h, "Train station 46 m: ochre hall with a domed clock tower, two gabled wings with arched windows, a platform canopy on iron posts beside one track", setting=["city", "town"])
+    return done(h, "Train station 46 m: ochre hall with a domed clock tower, two gabled wings with arched windows, a platform canopy on iron posts beside one track", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- bus station
@@ -537,7 +532,7 @@ def bus_station():
     for x in (0, 6.5, 12.5):
         h.put("Wood_bench", "lumber", bx("seat", x-1.3, x+1.3, .65, .8, 2.4, 3.1, "#96673f"), bx("rest", x-1.3, x+1.3, .95, 1.5, 2.3, 2.48, "#96673f"), *[bx("leg", x+s-.1, x+s+.1, .15, 1.0, 2.35, 3.0, "#4a4f57") for s in (-1.1, 1.1)])
     h.put("Iron_bin", "cast_iron", *[cyl("bin", [x, .7, 4.4], .34, 1.05, "#5b6066", round=.2) for x in (3.2, 15.2)])
-    return done(h, "Bus station 34 m: two storey waiting hall with rows of windows, a long curved teal canopy on posts over benches, a porch at the end", setting=["city"])
+    return done(h, "Bus station 34 m: two storey waiting hall with rows of windows, a long curved teal canopy on posts over benches, a porch at the end", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- ferry terminal
@@ -591,7 +586,7 @@ def ferry_terminal():
     h.put("Copper_cover", "copper", box("ridge", P(gx, (y0_+y1_)/2+3.88, (z0_+z1_)/2), P(.35, .25, L+.7), TEAL2, rotate=[round(a, 2), 0, 0]))
     h.put("Wood_float", "lumber", bx("float", gx-2.8, gx+2.8, 0, .7, 14.8, 18.0, "#9a7a55", round=.1))
     h.put("Iron_bollard", "cast_iron", grp("b", [cyl("p", [0, 2.0, 4.6], .28, .65, "#3f4348"), cyl("h", [0, 2.35, 4.6], .4, .22, "#3f4348")], at=[-4, 0, 0], repeat=lin(4, 1, 1, 6.2, 0, 0)))
-    return done(h, "Ferry terminal 34 m: open iron hall on a stone quay under a teal metal roof, ticket office, ship sign, covered gangway down to a float", setting=["coast", "city"])
+    return done(h, "Ferry terminal 34 m: open iron hall on a stone quay under a teal metal roof, ticket office, ship sign, covered gangway down to a float", setting=["harbour"])
 
 
 # ---------------------------------------------------------------- control tower
@@ -626,7 +621,7 @@ def airport_control_tower():
     h.put("Concrete_annex", "concrete", bx("lid", 1.1, 6.1, 3.7, 3.95, .6, 4.9, CR2))
     door(h, (W,), F["f"], .4, .15, 1.3, 2.4, DK, MET, trim="Steel_frame", tmat="steel")
     win(h, (W,), F["r"], 0, 1.3, 1.6, 1.3, FR, trim="Steel_frame", tmat="steel")
-    return done(h, "Airport control tower 39 m: tapered concrete shaft with slit windows, two glazed decks with leaning windows, radar dome and antennas", setting=["airport"])
+    return done(h, "Airport control tower 39 m: tapered concrete shaft with slit windows, two glazed decks with leaning windows, radar dome and antennas", setting=["road"])
 
 
 # ---------------------------------------------------------------- heliport
@@ -672,7 +667,7 @@ def heliport():
     for i in range(4):
         r0, r1 = .62-i*.1, .52-i*.1
         h.put("Cloth_windsock", "canvas", grp("seg", [lathe("s", [0, 0, 0], [[r0, 0], [r1, .8]], ("#e2632f", "#f2efe6")[i % 2])], at=[-11.3+i*.78, 10.3-i*.06, 6.5], rotate=[0, 0, -94]))
-    return done(h, "Heliport 26 m: white rescue base with blue band and garage doors, a raised round landing pad with yellow circle, edge lamps and safety net, windsock", setting=["city", "airport"])
+    return done(h, "Heliport 26 m: white rescue base with blue band and garage doors, a raised round landing pad with yellow circle, edge lamps and safety net, windsock", setting=["street"])
 
 
 # ---------------------------------------------------------------- casino
@@ -688,11 +683,11 @@ def casino():
     flat(h, -11, 11, -7.5, 7.5, 10.7, "#c9a45e", GO, CR, ph=.55, layer_="Plaster", mat="plaster")
     k = dict(arch=True, trim="Wood_frame", tmat="lumber")
     for u in (-6.9, 6.9):
-        win(h, (W,), F["f"], u, 6.1, 1.5, 3.2, FR, nx=3, sx=2.5, bars=2, rows=3, gc="#c77fa8", **k)
-        win(h, (W,), F["f"], u, 1.1, 1.5, 3.2, FR, nx=3, sx=2.5, bars=2, rows=2, **k)
+        win(h, (W,), F["f"], u, 6.1, 1.5, 3.2, FR, nx=3, sx=2.5, bars=2, gc="#c77fa8", **k)
+        win(h, (W,), F["f"], u, 1.1, 1.5, 3.2, FR, nx=3, sx=2.5, bars=2, sill=False, **k)
     for f, n, sx in (("l", 4, 3.3), ("r", 4, 3.3), ("b", 7, 2.9)):
-        win(h, (W,), F[f], 0, 6.1, 1.5, 3.2, FR, nx=n, sx=sx, bars=2, rows=3, gc="#c77fa8", **k)
-        win(h, (W,), F[f], 0, 1.1, 1.5, 3.2, FR, nx=n, sx=sx, bars=2, rows=2, **k)
+        win(h, (W,), F[f], 0, 6.1, 1.5, 3.2, FR, nx=n, sx=sx, bars=2, gc="#c77fa8", **k)
+        win(h, (W,), F[f], 0, 1.1, 1.5, 3.2, FR, nx=n, sx=sx, bars=2, sill=False, **k)
         h.put("Wood_column", "lumber", on("cols", F[f], [arr("c", [cyl("c", [0, 5.4, .1], .28, 9.6, CR)], n+1, sx)]))
     h.put("Wood_column", "lumber", on("cols", F["f"], [grp("l", [arr("c", [cyl("c", [-6.9, 5.4, .1], .28, 9.6, CR)], 4, 2.5)]), grp("r", [arr("c", [cyl("c", [6.9, 5.4, .1], .28, 9.6, CR)], 4, 2.5)])]))
     # entrance bay
@@ -708,7 +703,7 @@ def casino():
     canopy = [grp("half", [lathe("dome", [0, 0, 0], [[3.6, 0], [3.0, .8], [1.8, 1.4], [.1, 1.7]], CR), bx("back", -5, 5, -1, 3, -5, 0, CR, mode="sub")], at=[0, 3.8, 8.6])]
     h.put("Canvas", "canvas", *canopy)
     for a in (-72, -36, 0, 36, 72):
-        h.put("Canvas_stripe", "canvas", bent("stripe", [(r*sn(a), 3.8+y, 8.6+r*cs(a)) for r, y in ((3.55, .05), (3.0, .86), (1.8, 1.46), (.2, 1.72))], .22, RD, f=.5))
+        h.put("Canvas_stripe", "canvas", *[rod("stripe", (r*sn(a), 3.8+y, 8.6+r*cs(a)), (q*sn(a), 3.8+z, 8.6+q*cs(a)), .2, RD, round_=1) for (r, y), (q, z) in (((3.55, .05), (2.6, 1.08)), ((2.6, 1.08), (.2, 1.74)))])
     h.put("Canvas_stripe", "canvas", grp("rim", [torus("t", [0, 0, 0], 3.55, .2, RD), bx("back", -5, 5, -1, 1, -5, 0, RD, mode="sub")], at=[0, 3.82, 8.6]))
     h.put("Wood_column", "lumber", *[cyl("post", [x, 1.95, 11.2], .18, 3.9, GO2) for x in (-2.4, 2.4)])
     # roof: die, two cards, wheel
@@ -732,7 +727,7 @@ def casino():
     h.put("Enamel_red", "enamel", grp("seg", [bx("s", -.3, .3, -.1, .12, 2.15, 3.15, RD)], at=[wx, y+1.1, wz], repeat=rad(12, 0)))
     h.put("Enamel_black", "enamel", grp("turn", [grp("seg", [bx("s", -.3, .3, -.1, .11, 2.15, 3.15, "#37363c")], repeat=rad(12, 0))], at=[wx, y+1.1, wz], rotate=[0, 15, 0]))
     h.put("Brass_spindle", "brass", lathe("pin", [wx, y+1.45, wz], [[.5, 0], [.2, .3], [.16, 1.1], [.32, 1.35], [.05, 1.7]], BRASS), rod("h1", (wx-1.1, y+2.45, wz), (wx+1.1, y+2.45, wz), .14, BRASS), rod("h2", (wx, y+2.45, wz-1.1), (wx, y+2.45, wz+1.1), .14, BRASS))
-    return done(h, "Casino 22 m: gilded two storey house with arched coloured windows and columns, fan gable and striped canopy; a die, two cards and a roulette wheel on the roof", setting=["city"])
+    return done(h, "Casino 22 m: gilded two storey house with arched coloured windows and columns, fan gable and striped canopy; a die, two cards and a roulette wheel on the roof", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- nightclub
@@ -775,7 +770,7 @@ def nightclub():
         else: kids += [spl("flag", [[.65, 4.2, 0, .24], [1.55, 3.45, 0, .3], [1.6, 2.45, 0, .14]], col)]
         h.put(lay, "plastic", turned("note", [grp("n", kids)], x, y, z, 0))
     note(-5.0, .3, BL, False, "Plastic_note_blue"); note(3.3, .3, PK, True, "Plastic_note_pink")
-    return done(h, "Nightclub 16 m: dark purple box with neon bands, double doors between two blue fins, picture panels; a cocktail glass with straws and music notes on the roof", setting=["city"], contents=None) if False else done(h, "Nightclub 16 m: dark purple box with neon bands, double doors between two blue fins, picture panels; a cocktail glass with straws and music notes on the roof", setting=["city"])
+    return done(h, "Nightclub 16 m: dark purple box with neon bands, double doors between two blue fins, picture panels; a cocktail glass with straws and music notes on the roof", setting=["town", "street"], contents=None) if False else done(h, "Nightclub 16 m: dark purple box with neon bands, double doors between two blue fins, picture panels; a cocktail glass with straws and music notes on the roof", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- bowling alley
@@ -816,7 +811,7 @@ def bowling_alley():
     P2 = lambda pr, s: [P(a*s, b*s) for a, b in pr]
     put_pin(-5.2, -1.2, 1.05, 7); put_pin(3.4, -2.0, 1.1, -8); put_pin(7.6, 3.0, .6, -14)
     h.put("Plastic_ball", "plastic", grp("ball", [ball("b", [0, 0, 0], 4.3, NV), ball("h1", [-.35, .95, 1.93], .55, NV, mode="sub"), ball("h2", [.45, 1.05, 1.85], .55, NV, mode="sub"), ball("h3", [.1, .15, 2.15], .6, NV, mode="sub")], at=[-.8, y+2.0, 1.2]))
-    return done(h, "Bowling alley 24 m: cream hall with a glazed round corner under a red canopy, red roof trim; two great pins, a small one and a bowling ball on the roof", setting=["city"])
+    return done(h, "Bowling alley 24 m: cream hall with a glazed round corner under a red canopy, red roof trim; two great pins, a small one and a bowling ball on the roof", setting=["town", "street"])
 
 
 # ---------------------------------------------------------------- old movie theater
@@ -869,7 +864,7 @@ def movie_theater_old():
     h.put("Steel_reel", "steel", cyl("hub", [0, ry_, rz], .8, 1.5, "#80868b", axis="z"), cyl("pin", [0, ry_, rz+.8], .32, .4, "#c3c7ca", axis="z"), *[bx("stand", x-.2, x+.2, 10.0, 11.0, rz-.4, rz+.4, "#55595e") for x in (-1.3, 1.3)])
     h.put("Plastic_film", "plastic", cyl("film", [0, ry_, rz], 1.6, .8, "#45434a", axis="z"))
     return done(h, "Old movie theater 14 m: brick picture house with a fluted cream front, marquee with plain boards and bulbs, upright sign, ticket booth between the doors, a great film reel on the roof",
-                setting=["city", "town"], aka=["old cinema", "picture house"])
+                setting=["town", "street"], aka=["old cinema", "picture house"])
 
 
 run(__file__)
