@@ -191,17 +191,20 @@ def armchair():
     cloth = [rbox("base", [0, .285, .02], [.66, .17, .66], TEAL, .045),
              rbox("seat", [0, .41, .07], [.6, .12, .6], TEAL, .035),
              grp("seat_piping", [box("p", [0, .372, .07], [1, .008, .9], TEAL2)], mode="seam", blend=.008),
-             grp("arm", [grp("a", [rbox("slab", [0, .39, .01], [.105, .38, .72], TEAL, .045),
-                                   rod("top", [0, .575, .318], [0, .645, -.3], .053, TEAL, round=1, blend=.07)], at=[.342, 0, 0], rotate=[0, 0, -5])], mirror="x"),
+             grp("arm", [grp("a", [grp("body", [rbox("slab", [0, .43, .01], [.105, .46, .72], TEAL, .045),
+                                                 box("slope", [0, .114, -.058], [.4, 1.0, 1.4], TEAL, mode="intersect", rotate=[7.4, 0, 0])]),
+                                   rod("top", [0, .556, .315], [0, .638, -.315], .05, TEAL, round=1, blend=.025)], at=[.342, 0, 0], rotate=[0, 0, -5])], mirror="x"),
              grp("back", [rbox("slab", [0, .25, 0], [.62, .55, .15], TEAL, .068),
                           ball("swell", [0, .27, .045], [.56, .46, .1], TEAL, blend=.05),
-                          grp("dimple", [ball("d", [.115, .37, .098], [.075, .075, .04], TEAL2, mode="sub", blend=.012)], mirror="x"),
-                          grp("button", [ball("b", [.115, .37, .078], [.036, .036, .024], TEAL2)], mirror="x")],
+                          ball("dimple0", [0, .36, .108], [.05, .05, .03], TEAL2, mode="sub", blend=.02),
+                          grp("dimple", [ball("d", [.17, .36, .092], [.05, .05, .03], TEAL2, mode="sub", blend=.02)], mirror="x"),
+                          ball("button0", [0, .36, .094], [.022, .022, .014], TEAL2),
+                          grp("button", [ball("b", [.17, .36, .078], [.022, .022, .014], TEAL2)], mirror="x")],
                  at=[0, .33, -.27], rotate=[-11, 0, 0])]
     wood = [grp("legf", [rod("l", [.27, .21, .27], [.315, .012, .325], .03, WOOD, cone=.45, round=.2)], mirror="x"),
             grp("legb", [rod("l", [.27, .21, -.25], [.315, .012, -.35], .03, WOOD, cone=.45, round=.2)], mirror="x")]
     t = tags("armchair", [], {"Cloth": "cloth", "Wood": "lumber"}, setting=["home"], hollow=["Cloth"])
-    write(FUR / "armchair", "c01", "Mid-century armchair: teal upholstery, thick loose seat cushion with a piping seam, reclined back with two buttons, flaring rolled arms, four splayed tapered wooden legs.",
+    write(FUR / "armchair", "c01", "Mid-century armchair: teal upholstery, thick loose seat cushion with a piping seam, reclined back with a row of three buttons, flaring rolled arms, four splayed tapered wooden legs.",
           t, [L("Cloth", cloth, .95), L("Wood", wood, .55)])
 
 
@@ -309,9 +312,9 @@ def bookshelf():
     upright(L0, R0, y[2])
     e = upright(L0, .06, y[1]); lean(e + .06, y[1], 19, .25, .05); upright(.27, R0, y[1])
     upright(L0, -.2, y[0]); lean(.03, y[0], -24, .24, .05); upright(.17, R0, y[0])
-    t = tags("bookshelf", ["bookcase"], {"Wood": "lumber", "Paper": "paper"}, setting=["home", "library"])
-    write(FUR / "bookshelf", "c01", "Open bookshelf with a back, plinth and five shelves, filled with upright, leaning and stacked hardbacks (their own Paper layer).",
-          t, [L("Wood", wood, .55), L("Paper", books, .7)])
+    t = tags("bookshelf", ["bookcase"], {"Wood": "lumber"}, setting=["home", "library"])
+    write(FUR / "bookshelf", "c01", "Open bookshelf with a back, plinth and five empty shelves; books are assets of their own.",
+          t, [L("Wood", wood, .55)])
 
 
 # ------------------------------------------------------------------ bunk bed

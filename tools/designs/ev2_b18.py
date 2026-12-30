@@ -260,7 +260,7 @@ def handle(n, x, y, z, w, c, vert=False, r=.01):
 # ------------------------------------------------------------------ bathroom sink
 def bathroom_sink():
     W_, W2, HOLE = "#fbfcfc", "#eef1f2", "#4b4f52"
-    top, D, W = .793, .5, .66
+    top, D, W = .783, .5, .66
     def plan(n, y0, y1, w, d, rc, c, z=0, **k):
         return rrect(n, [0, (y0 + y1) / 2, z], w, y1 - y0, d, rc, c, **k)
     china = [plan("foot_base", 0, .045, .27, .23, .05, W_, z=-.04), plan("foot_step", .04, .1, .235, .2, .055, W_, z=-.04),
@@ -269,7 +269,7 @@ def bathroom_sink():
              plan("rim_low", .725, .745, W - .035, D - .028, .1, W2, z=-.002),
              plan("rim", .743, top, W, D, .09, W_),
              grp("back_ledge", [rbox("l", [0, top + .012, -D / 2 + .065], [W - .012, .05, .12], W_, .022)]),
-             ball("bowl", [0, top + .03, .05], [.52, .26, .31], W2, mode="sub"),
+             ball("bowl", [0, top + .022, .05], [.5, .19, .3], W2, mode="sub"),
              cyl("overflow", [0, top - .045, -.096], .016, .08, HOLE, axis="z", mode="sub")]
     chrome = [cyl("drain", [0, .712, .05], .03, .012, CHROME, round=.3), cyl("drain_hole", [0, .718, .05], .012, .006, HOLE)]
     y = top + .035
@@ -335,17 +335,19 @@ def clothes_iron():
                        grp("point", [cyl("l", [R - a, ys, z], R, depth, c, axis="z"),
                                      cyl("r", [a - R, ys, z], R, depth, c, axis="z", mode="intersect"),
                                      box("up", [0, ys + .25, z], [.5, .5, depth + .02], c, mode="intersect")])], **k)
-    plate = [outline("sole", .07, .004, .115, .31, .038, .012, PLATE)]
-    for i, (x, y) in enumerate([(.048, .045), (.051, .07), (.052, .095), (.05, .12), (.046, .145), (.04, .17), (.033, .195), (.025, .218), (.016, .24), (.006, .258),
-                                (.032, .06), (.035, .09), (.033, .12), (.028, .15), (.019, .18)]):
+    plate = [outline("sole", .07, .064, .115, .31, .038, .012, PLATE),
+             box("low_mid", [0, .05, .038], [.09, .032, .012], PLATE), cyl("corner", [.045, .059, .038], .025, .012, PLATE, axis="z", mirror="x")]
+    for i, (x, y) in enumerate([(.048, .058), (.051, .075), (.052, .095), (.05, .12), (.046, .145), (.04, .17), (.033, .195), (.025, .218), (.016, .24), (.006, .258),
+                                (.032, .065), (.035, .09), (.033, .12), (.028, .15), (.019, .18)]):
         plate.append(cyl(f"h{i}", [x, y, .044], .0047, .008, HOLE, axis="z", mode="sub", mirror="x"))
     plate += [cyl("h_tip", [0, .278, .044], .0047, .008, HOLE, axis="z", mode="sub"),
-              box("groove", [0, .085, .045], [.004, .1, .006], HOLE, mode="sub")]
+              box("groove", [0, .1, .045], [.004, .09, .006], HOLE, mode="sub")]
     body = [outline("skirt", .067, .004, .112, .303, .017, .032, WH),
             grp("shell", [outline("s", .062, .004, .105, .292, -.04, .1, WH),
                           cyl("curve", [0, .07, .2045], .3145, .3, WH, axis="x", mode="intersect"),
                           *[dict(x, color=WH) for x in lens()]]),
-            rbox("heel", [0, .028, -.048], [.128, .052, .12], WH, .022),
+            rbox("heel", [0, .031, -.035], [.142, .058, .158], WH, .022),
+            rbox("label", [0, .026, .044], [.07, .018, .006], GR, .003),
             grp("window", [box("w", [0, .12, -.052], [.3, .09, .05], GR), cyl("top", [0, .165, -.052], .025, .3, GR, axis="x"), cyl("bot", [0, .075, -.052], .025, .3, GR, axis="x")], mode="sub")]
     grip = [grp("cheek", [box("c", [0, .128, -.045], [.135, .14, .075], GR, round=.6), box("w", [0, .12, -.052], [.3, .1, .052], GR, mode="sub", round=.9),
                           outline("clip", .0645, .004, .105, .298, -.042, .1, GR, mode="intersect"),
