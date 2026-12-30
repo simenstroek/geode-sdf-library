@@ -13,5 +13,7 @@ P
 git commit -qm "$msg
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
-git fetch -q; git merge-base --is-ancestor origin/main HEAD || git merge -q --no-edit origin/main
-git push -q origin HEAD:main; git status -sb | head -1; git log --oneline -1
+for try in 1 2 3 4; do   # another machine may push in between
+  git fetch -q; git merge-base --is-ancestor origin/main HEAD || git merge -q --no-edit origin/main
+  if git push -q origin HEAD:main; then break; fi
+done; git status -sb | head -1; git log --oneline -1

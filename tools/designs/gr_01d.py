@@ -24,7 +24,7 @@ def string():
 def needle():
     # darning needle 7 cm lying, with a thread through the eye
     S_ = "#c4c9ce"
-    nd = grp("needle", [lathe("shaft", [0, 0, 0], [[.0001, -.035], [.0011, -.014], [.00125, .014], [.0019, .020], [.0019, .032], [.0009, .035]], S_),
+    nd = grp("needle", [lathe("shaft", [0, 0, 0], [[.0005, -.035], [.0011, -.014], [.00125, .014], [.0019, .020], [.0019, .032], [.0009, .035]], S_),
                         bx("eye", -.01, .01, .021, .032, -.0009, .0009, S_, mode="sub", round=.0006)])
     needle_ = grp("yaw", [grp("lay", [nd], rotate=[0, 0, -90])], at=[0, .0019, 0], rotate=[0, 40, 0])
     u = (math.cos(math.radians(40)), -math.sin(math.radians(40)))

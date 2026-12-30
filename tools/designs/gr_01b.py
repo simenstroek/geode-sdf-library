@@ -216,7 +216,7 @@ def bed_sheet():
     folds = [fold("lower", 0, .064, -.21, .23, -.20, .20, W, gap=.006), fold("upper", .058, .122, -.198, .218, -.192, .19, W, gap=.006)]
     turn = grp("turned", [poly("tri", [(-.205, -.02), (.06, .19), (-.205, .19)], .0, .014, W2, rotate=[-90, 0, 0])], at=[0, .1235, 0], blend=.004)
     roll = rod("roll", (-.198, .132, .014), (.054, .132, -.186), .0085, W, round_=1)
-    return "Folded white sheet: two thick doubled folds, one corner turned back", [layer("Cotton", "cotton", [grp("folded", folds, rotate=[0, 180, 0]), turn, roll])], {"mount": "surface", "setting": ["home"]}
+    return "Folded white sheet: two thick doubled folds, ", [layer("Cotton", "cotton", [grp("folded", folds, rotate=[0, 180, 0])])], {"mount": "surface", "setting": ["home"]}
 
 
 @piece("lock")
@@ -264,7 +264,7 @@ def umbrella_stand():
     slot = grp("slot", [bx("mid", -.045, .045, .405, .49, .05, .2, DARK), cyl("end", [.045, .4475, .125], .0425, .15, DARK, axis="z", mirror="x")], mode="sub")
     rims = [torus("top", [0, .548, 0], .118, .0065, S_), torus("base", [0, .012, 0], .121, .0065, T), torus("seam", [0, .07, 0], .1192, .0028, T)]
     cross = [rod("bar_x", (-.115, .53, 0), (.115, .53, 0), .006, S_), rod("bar_z", (0, .53, -.115), (0, .53, .115), .006, S_)]
-    return "Steel umbrella stand: open tube with a window, rolled rim", [layer("Steel", "stainless_steel", [grp("tube", [tube, slot]), *rims, *cross], finish="polished")]
+    return "Steel umbrella stand: open tube with a cross in its mouth, rolled rim", [layer("Steel", "stainless_steel", [tube, *rims, *cross], finish="polished")]
 
 
 run(__file__)
