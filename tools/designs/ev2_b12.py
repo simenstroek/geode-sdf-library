@@ -40,12 +40,12 @@ def hairbrush():
                         ball("throat", [0, .012, .010], [.040, .020, .060], P, blend=.022),
                         ball("neck", [0, .012, .040], [.024, .018, .075], P, blend=.016),
                         ball("grip", [0, .012, .092], [.038, .022, .086], P, blend=.022)])
-    body["children"][0]["size"] = [.090, .024, .122]
+    body["children"][0]["size"] = [.100, .024, .132]
     pl = [body, cyl("hang_hole", [0, .012, .114], .0065, .08, P2, mode="sub"),
-          grp("lip", [S("cylinder", "o", [0, 0, 0], [.076, .006, .106], P2), S("cylinder", "i", [0, 0, 0], [.068, .02, .098], P2, mode="sub")], at=[0, .024, hz])]
-    pad = [S("cylinder", "pad", [0, .0255, hz], [.070, .011, .100], RU, round=.8)]
-    shafts = grp("pins", [rod("pin", (0, .027, 0), (0, .047, 0), .0023, BR), ball("tip", [0, .0475, 0], .0066, W)], repeat=lin(6, 1, 9, .0112, 0, .0108))
-    stag = grp("field", [grp("a", [shafts], at=[0, 0, 0]), inter("clip", [S("cylinder", "e", [0, .04, 0], [.064, .06, .093], W)])], at=[0, 0, hz])
+          grp("lip", [S("cylinder", "o", [0, 0, 0], [.086, .006, .116], P2), S("cylinder", "i", [0, 0, 0], [.078, .02, .108], P2, mode="sub")], at=[0, .024, hz])]
+    pad = [S("cylinder", "pad", [0, .0255, hz], [.080, .011, .110], RU, round=.8)]
+    shafts = grp("pins", [rod("pin", (0, .027, 0), (0, .047, 0), .0023, BR), ball("tip", [0, .0475, 0], .0066, W)], repeat=lin(7, 1, 10, .0110, 0, .0108))
+    stag = grp("field", [grp("a", [shafts], at=[0, 0, 0]), inter("clip", [S("cylinder", "e", [0, .04, 0], [.076, .06, .105], W)])], at=[0, 0, hz])
     tags = T("hairbrush", ["hair brush", "brush"], {"Plastic": "plastic", "Rubber": "rubber", "Plastic_bristles": "plastic"}, "surface", ["home", "bath"])
     save(PR+"hairbrush", "Pink paddle hairbrush lying bristles up: an oval head with a raised lip, a dark rubber cushion, rows of bristles with white balls on the tips, a waisted handle with a hanging hole.",
          tags, [L("Plastic", pl, .35), L("Rubber", pad, .7), L("Plastic_bristles", [stag], .4)])
@@ -55,11 +55,11 @@ def hairbrush():
 @piece
 def hanger():
     W, W2, ST = "#d9a566", "#b9824a", "#c5cbd1"
-    arm = grp("arm", [spl("shoulder", [(0, 1.52, 0, .17), (.75, 1.20, 0, .15), (1.45, .80, 0, .14), (2.05, .52, 0, .125)], W)], size=.1, mirror="x")
-    wood = [arm, box("neck", [0, .148, 0], [.052, .034, .030], W, round=.7, blend=.012),
-            rod("bar", (-.198, .052, 0), (.198, .052, 0), .0068, W2),
-            ball("tip", [.205, .0515, 0], [.030, .026, .028], W, blend=.008, mirror="x"),
-            cyl("notch", [.160, .0885, 0], .0068, .08, W2, axis="z", mode="sub", mirror="x"),
+    arm = grp("arm", [grp("curve", [spl("shoulder", [(0, 1.50, 0, .19), (.75, 1.19, 0, .18), (1.45, .82, 0, .18), (2.06, .56, 0, .15)], W)], size=.1),
+                      inter("flat", [box("slab", [.10, .11, 0], [.30, .20, .0165], W, round=.3)])], mirror="x")
+    wood = [arm, box("neck", [0, .148, 0], [.050, .036, .0165], W, round=.4),
+            rod("bar", (-.198, .052, 0), (.198, .052, 0), .0065, W2),
+            cyl("notch", [.162, .0915, 0], .0075, .08, W2, axis="z", mode="sub", mirror="x"),
             box("joint_line", [0, .15, 0], [.0022, .08, .08], W2, mode="sub")]
     hook = [cyl("ferrule", [0, .172, 0], .0085, .016, ST, round=.3),
             grp("wire", [spl("hook", [(0, 1.68, 0, .042), (0, 2.02, 0, .042), (.10, 2.22, 0, .042), (.30, 2.36, 0, .042), (.22, 2.56, 0, .042), (-.02, 2.60, 0, .042), (-.22, 2.46, 0, .042), (-.24, 2.34, 0, .048)], ST)], size=.1)]
@@ -322,8 +322,9 @@ def cleaver():
 @piece
 def funnel():
     O, O2 = "#f28a1e", "#d8700f"
-    outer = lathe("outer", [0, .090, 0], [[.0095, -.090], [.0112, -.040], [.0125, -.012], [.0160, -.001], [.0715, .074], [.0725, .080]], O)
-    inner = lathe("inner", [0, .090, 0], [[.0062, -.100], [.0075, -.040], [.0088, -.012], [.0120, -.002], [.0675, .074], [.0685, .095]], O)
+    def cone_(y0, r0, y1, r1, n): return [[r0+(r1-r0)*i/n, y0+(y1-y0)*i/n] for i in range(n+1)]
+    outer = lathe("outer", [0, .090, 0], [[.0095, -.090], [.0110, -.045], [.0124, -.008], [.0130, -.0035]]+cone_(.001, .0165, .074, .0715, 8)+[[.0725, .080]], O)
+    inner = lathe("inner", [0, .090, 0], [[.0062, -.100], [.0075, -.045], [.0088, -.008], [.0094, -.003]]+cone_(.002, .0128, .074, .0675, 8)+[[.0685, .095]], O)
     inner["mode"] = "sub"
     pl = [outer, ring("lip", [0, .1705, 0], .0775, .0680, .0075, O, rnd=.8),
           grp("tab", [box("plate", [.089, .1700, 0], [.028, .0065, .028], O, round=.3), cyl("end", [.102, .1700, 0], .0140, .0065, O, round=.4),
@@ -359,19 +360,21 @@ def napkin():
         a = math.atan2(p1[1]-p0[1], p1[0]-p0[0]); nx, ny = math.sin(a), -math.cos(a)
         if (nx > 0) != right: nx, ny = -nx, -ny
         return inter(n, [box("k", [(p0[0]+p1[0])/2+nx*.2, (p0[1]+p1[1])/2+ny*.2, 0], [.8, .4, .4], c, rotate=[0, 0, math.degrees(a)])])
-    A = (apex[0]+.002, apex[1]+.004)
-    e1, e2 = (-.040, .018), (.030, .018)
-    flap_r = grp("flap_right", [*tent(.0075, RD3), side_of("edge", e1, A, True, RD3), inter("low", [box("k", [0, .12, 0], [.5, .202, .5], RD3)])])
-    flap_l = grp("flap_left", [*tent(.0038, RD2), side_of("edge", e2, (A[0]-.020, A[1]), False, RD2), inter("low", [box("k", [0, .12, 0], [.5, .202, .5], RD2)])])
-    base = [box("pad1", [0, .0065, 0], [.262, .013, .178], RD2, round=.45), box("pad2", [-.003, .0170, -.002], [.250, .010, .168], RD, round=.45)]
+    def curved(n, centre, r, c, outside=False):
+        k = cyl("k", [centre[0], centre[1], 0], r, .5, c, axis="z")
+        return grp(n, [k], mode="sub") if outside else inter(n, [k])
+    def low(c): return inter("low", [box("k", [0, .12, 0], [.5, .200, .5], c)])
+    creases = [rod(f"crease{i}", (apex[0]+.001, apex[1]-.030, z0*.20), (x1, .024, z0), .0046, RD2, mode="sub", blend=.010) for i, (x1, z0) in enumerate([(.050, .060), (-.070, -.052), (.040, -.066)])]
+    # the two front flaps: each ends in a curved fold
+    flap_r = grp("flap_right", [*tent(.0070, RD3), curved("edge", (.150, .010), .178, RD3), low(RD3)])
+    flap_l = grp("flap_left", [*tent(.0036, RD2), curved("edge", (-.165, .000), .150, RD2), low(RD2)])
+    base = [box("pad1", [0, .0065, 0], [.262, .013, .178], RD2, round=.75), box("pad2", [-.004, .0170, -.002], [.248, .011, .166], RD, round=.8)]
+    roll = [rod("roll", (-.112, .030, .050), (-.030, .030, .083), .0115, RD3, round=.9)]
     def stripe(n, y, h, c, d): return grp(n, [box("band", [0, y, 0], [.4, h, .4], c), grp("skin", tent(d, c), mode="intersect")])
-    cloth = [*base, grp("tent", tent(), blend=0), flap_l, flap_r, stripe("stripe_lo", .038, .0065, WH, .0086), stripe("stripe_hi", .051, .0065, WH, .0086),
-             box("hem", [0, .0175, .0815], [.232, .0108, .0060], WH, round=.4), box("hem_side", [.121, .0175, -.002], [.0060, .0108, .156], WH, round=.4, mirror="x")]
-    a = math.atan2(A[1]-e1[1], A[0]-e1[0])
-    gold = [grp("band", [grp("skin", tent(.0094, GO)), inter("strip", [box("k", [(e1[0]+A[0])/2+math.sin(a)*.006, (e1[1]+A[1])/2-math.cos(a)*.006, .05], [.4, .012, .11], GO, rotate=[0, 0, math.degrees(a)])]),
-                          inter("low", [box("k", [0, .12, .05], [.5, .200, .11], GO)])])]
+    cloth = [*base, grp("tent", [*tent(), *creases]), flap_l, flap_r, *roll, stripe("stripe_lo", .050, .0060, WH, .0080), stripe("stripe_hi", .062, .0060, WH, .0080)]
+    gold = [grp("band", [grp("skin", tent(.0090, GO)), curved("out", (.150, .010), .178, GO), curved("in", (.150, .010), .167, GO, outside=True), low(GO)])]
     tags = T("napkin", ["serviette", "cloth napkin"], {"Cloth": "cloth", "Brass": "brass"}, "surface", ["kitchen"])
-    save(KI+"napkin", "Red cloth napkin folded into a peak on a folded base: two overlapping front flaps with clean fold edges, a golden band along the outer flap, two white stripes and a white hem.",
+    save(KI+"napkin", "Red cloth napkin folded into a peak on a folded base: two overlapping front flaps with curved fold edges, a golden band along the outer flap, creases, a rolled corner and two white stripes.",
          tags, [L("Cloth", cloth, .9), L("Brass", gold, .3, .85)])
 
 
@@ -517,7 +520,7 @@ def euler_to(d, roll=0):
 def blade(n, at, d, length, width, thick, c, **k):
     """Pointed leaf: two cylinders cut each other into a lens, from `at` towards d."""
     a, b = width/2, length/2; Rr = (a*a+b*b)/(2*a)
-    return grp(n, [grp("lens", [cyl("l", [Rr-a, b, 0], Rr, thick, c, axis="z"), inter("r", [cyl("c", [a-Rr, b, 0], Rr, thick*3, c, axis="z")])])], at=R(at), rotate=euler_to(d), **k)
+    return grp(n, [grp("lens", [cyl("l", [Rr-a, b, 0], Rr, thick, c, axis="z"), inter("r", [cyl("c", [a-Rr, b, 0], Rr, thick*3, c, axis="z")]), inter("tip", [box("k", [0, b*.965, 0], [width*2, b*1.93, thick*3], c)])])], at=R(at), rotate=euler_to(d), **k)
 @piece
 def bamboo():
     rnd = random.Random(11)
@@ -546,7 +549,7 @@ def bamboo():
             for q, (side, up, ln) in enumerate([(-.95, .10, .30), (-.35, -.55, .34), (.30, .55, .32), (.90, -.20, .36), (.05, .02, .38)]):
                 if q == 4 and j % 2: continue
                 d = (ox*.75+(-oz)*side*.75, up*.8+rnd.uniform(-.12, .12), oz*.75+ox*side*.75)
-                leaf.append(blade(f"leaf{i}_{k}_{q}", [tip[c_]-unit(d)[c_]*.035 for c_ in range(3)], d, ln*1.3*rnd.uniform(.9, 1.15), .085, .022, ["#4f9a2c", "#64ac33", "#3f8426"][(q+j) % 3]))
+                leaf.append(blade(f"leaf{i}_{k}_{q}", [tip[c_]-unit(d)[c_]*.035 for c_ in range(3)], d, ln*1.5*rnd.uniform(.9, 1.15), .076, .024, ["#4f9a2c", "#64ac33", "#3f8426"][(q+j) % 3]))
     soil = [lathe("mound", [0, .045, 0], [[.55, -.045], [.46, -.010], [.28, .025], [0, .045]], "#8a5a34")]
     for i, (x, z, h) in enumerate([(.02, -.10, .28), (-.30, .20, .18)]):
         cane.append(lathe(f"shoot{i}", [x, .02+h/2, z], [[.038, -h/2], [.040, -h/6], [.024, h/4], [0, h/2]], "#b59a58"))

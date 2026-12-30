@@ -147,7 +147,7 @@ def moss_rock():
             area("foot", [((.62, .03, .36), (.55, .2, .5), (0, 30, 0)), ((-.42, .02, .44), (.62, .18, .34), (0, -20, 0)), ((-.2, .25, -.52), (.6, .55, .4), (0, 0, 25))], "#4d6c1c", .038),
             area("light", [((-.2, .93, .06), (.6, .24, .44), (0, -25, 6)), ((.28, .76, .3), (.3, .22, .3), (0, 0, -30)), ((-.5, .72, .2), (.22, .2, .22), (0, 0, 0))], "#83a32c", .048)]
     rnd = random.Random(3)
-    for i, p in enumerate([(-.3, .86, .12), (.02, .9, -.1), (-.08, .86, .2), (.18, .82, .08), (-.46, .74, -.02), (-.3, .84, -.2), (.34, .66, .28), (.13, .6, .45), (.5, .56, .25), (.6, .08, .46), (-.42, .07, .5)]):
+    for i, p in enumerate([(-.3, .86, .12), (.02, .9, -.1), (-.08, .86, .2), (.18, .82, .08), (-.46, .74, -.02), (-.3, .84, -.2), (.34, .66, .28), (.13, .6, .45), (.5, .56, .25), (.6, .08, .40), (-.4, .07, .40)]):
         moss.append(ball(f"tuft{i}", P(*p), P(rnd.uniform(.16, .24), rnd.uniform(.05, .075), rnd.uniform(.14, .2)), MOSS, blend=.03))
     moss.append(box("floor", [0, -.5, 0], [3, 1, 3], MOSS, mode="sub"))
     save("moss_rock", "Grey boulder of three faceted masses with a thick ragged cap of moss hugging its top and creeping up from the foot.",
@@ -203,7 +203,7 @@ def puddle():
     for i, (x, z, d, fx, fz) in enumerate(((-.90, -.14, .14, -.66, .0), (-.72, -.36, .08, -.55, -.12), (.86, -.30, .15, .62, -.22), (.66, -.50, .075, .45, -.36), (.90, .10, .06, .7, .14))):
         kids.append(ball(f"drop{i}", P(x, .012, z), P(d*1.2, .05, d), BASE))
         kids.append(ball(f"drop_gl{i}", P(x-d*.18, .034, z-d*.1), P(d*.4, .012, d*.2), HI))
-        kids.append(rod(f"film{i}", (x, -.0025, z), (fx, -.0025, fz), .0045, BASE))
+        kids.append(rod(f"film{i}", (x, -.0022, z), (fx*.6, -.0022, fz*.6), .0045, BASE))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], BASE, mode="sub"))
     save("puddle", "Flat blue puddle with a wavy outline of bays and lobes, a rounded rim, three ripple rings, glints and a few drops.",
          [L("Clear_glass", [grp("Water", [grp("all", kids)], size=.89)], .08, .1)])
@@ -223,7 +223,7 @@ def sand_pile():
         kids.append(rod(f"tie{i}", (x, .004, z), (x*.55, .004, z*.55), .0045, DARK))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], SAND, mode="sub"))
     save("sand_pile", "Smooth pointed heap of sand with slumped shoulders, a smaller heap beside it and a thin ragged spread at the foot.",
-         [L("Sand", [grp("Heap", kids)], .95)])
+         [L("Sand", [grp("Heap", [grp("all", kids)], size=.93)], .95)])
 
 
 @piece
@@ -246,11 +246,11 @@ def seeds():
         for j in range(m):
             a = 2*math.pi*(j+rnd.uniform(-.3, .3))/m+r*60; x = r+rnd.uniform(-.003, .003)
             seed(x*math.cos(a), x*math.sin(a), max(.0028, prof(x)+.0015+rnd.uniform(-.0012, .0015)), rnd.choice(kinds))
-    for x, z, k in ((.084, .018, "tan"), (-.080, -.024, "pale"), (.036, .078, "sun"), (-.052, .062, "brown"), (.060, -.060, "flat"), (-.086, .016, "tan")):
+    for x, z, k in ((.074, .016, "tan"), (-.071, -.022, "pale"), (.032, .069, "sun"), (-.046, .056, "brown"), (.052, -.052, "flat"), (-.076, .014, "tan")):
         seed(x, z, .0028, k)
     kids.append(box("floor", [0, -.05, 0], [.4, .1, .4], "#8a6a40", mode="sub"))
     save("seeds", "A real-size double handful of mixed seeds (tan grains, pale pumpkin, striped sunflower) in a low heap with a few strays.",
-         [L("Plant", [grp("Heap", kids)], .7)])
+         [L("Plant", [grp("Heap", [grp("all", kids)], size=.31)], .7)])
 
 
 @piece
@@ -270,7 +270,7 @@ def snow_pile():
         kids.append(rod(f"tie{i}", (x, .006, z), (x*.55, .006, z*.55), .006, B))
     kids.append(box("floor", [0, -.5, 0], [3, 1, 3], B, mode="sub"))
     save("snow_pile", "Soft heap of snow with a rounded summit and slumped lumps on its sides, a thin ragged foot and a few clods.",
-         [L("Snow", [grp("Heap", kids)], .7)])
+         [L("Snow", [grp("Heap", [grp("all", kids)], size=.93)], .7)])
 
 
 @piece
@@ -296,7 +296,7 @@ def spider_web():
             silk += [rod(f"ring{k}_{i}a", pa, mid, .0052, SILK, rd=.8), rod(f"ring{k}_{i}b", mid, pb, .0052, SILK, rd=.8)]
     silk.append(cyl("hub", [cx, cy, 0], .032, .014, SILK, axis="z", round=.6))
     save("spider_web", "Orb web of fourteen spokes and seven sagging rings stretched between two forked twigs standing on the ground.",
-         [L("Wood", wood, .85), L("Silk", silk, .5)])
+         [L("Wood", [grp("Sticks", [grp("all", wood)], size=.94)], .85), L("Silk", [grp("Web", [grp("all", silk)], size=.94)], .5)])
 
 
 @piece
@@ -340,7 +340,7 @@ def ivy_leaf(n, at, normal, down, s, c, vein):
             lobe("right", [(.0, -.14), (.60, -.12), (.26, .16), (.14, .36), (0, .24)]),
             lobe("left", [(.0, -.14), (-.60, -.12), (-.26, .16), (-.14, .36), (0, .24)])]
     for i, (x, y) in enumerate(((0, -.56), (.50, -.11), (-.50, -.11))):
-        kids.append(rod(f"vein{i}", (0, .16*s, th/2), (x*s*.92, y*s*.92, th/2), .0058, vein))
+        kids.append(rod(f"vein{i}", (0, .16*s, th/2), (x*s*.84, y*s*.84, th/2), .0058, vein))
     return grp(n, kids, at=P(*at), rotate=facing(normal, mul(down, -1)))
 
 
