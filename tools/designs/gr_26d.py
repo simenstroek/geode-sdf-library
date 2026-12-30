@@ -50,7 +50,7 @@ class Dog:
              T("philtrum", [(*P(0, ym+r1*.3, zt+r1*.96), .018*S), (*P(0, ym-r1*.34, zt+r1*.90), .018*S)], "#2a1a14")]
         if open_:
             m = m[1:]+[B("maw", P(0, ym-r1*.78, zt-ml*.45), (r1*1.5*S, .28*S, max(ml*.85, .30)*S), "#5a2424"),
-                       M("tongue", P(0, ym-r1*.75-.07, zt-.22), P(0, ym-r1*.75-.24, zt+r1*.35), r1*1.3*S, .085*S, "#e8737f", long=1.2)]
+                       M("tongue", P(0, ym-r1*.75-.07, zt-.22), P(0, ym-r1*.75-.20, zt+r1*.18), r1*1.3*S, .095*S, "#e8737f", long=1.2)]
         if ml < .35 and not open_:
             F = Hide(h)
             def on(x, y):
@@ -304,12 +304,14 @@ def yorkie():
     # 23 cm, tiny: tan head and legs, steel-grey silky body coat, V-shaped pricked ears, short muzzle with long beard
     tan, st, tl = "#d29a58", "#7c808a", "#dfa862"
     d = Dog(tan, H=2.3, L=2.8, D=1.12, W=1.0, belly=1.05, lr=.16, pw=.42, hc=(3.0, .14), S=1.24, ml=.22, r0=.27, r1=.16, neck=(.40, .03))
-    ears = d.prick(tan, "#a8705a", l=.66, w=.56, at=(.33, .33, -.06), rot=(-3, 12, -24))
+    ears = d.prick(tan, "#a8705a", l=.56, w=.56, at=(.33, .33, -.06), rot=(-3, 12, -24))
     body = d.paint("steel", d.core, [B("s", (0, 2.15, -.35), (2.2, 1.7, 3.0), st)], st, only=["body_ch", "body_ba", "body_h"], blend=0, rise=.02)
-    fur = [d.fringe("body_lk", (.34, 1.30, .75), (.36, 1.15, -1.0), .44, 1.15, st, .14, mir=True),
+    fur = [d.fringe("body_lk", (.36, 1.12, .75), (.38, .98, -1.05), .50, 1.25, st, .14, mir=True),
            T("body_lt_bib", [(0, 2.05, .80, .28), (0, 1.55, 1.05, .40), (0, .95, .95, .22)], tl, .18),
            d.fringe("leg_lk_f", (.36, 1.1, .80), (.36, .30, .86), .34, .40, tl, .08, mir=True), d.fringe("leg_lk_h", (.40, 1.2, -1.0), (.40, .34, -1.15), .36, .48, tl, .08, mir=True)]
-    beard = [B("head_st", d.P(.10, -.34, .44), (d.S*.36, d.S*.34, d.S*.36), tl, .1*d.S, mirror="x")]
+    beard = [B("head_st", d.P(.12, -.34, .43), (d.S*.40, d.S*.38, d.S*.38), tl, .1*d.S, mirror="x"),
+             M("head_side", d.P(.34, -.02, .10), d.P(.50, -.62, .06), d.S*.26, d.S*.44, tl, .1*d.S, long=1.2, mirror="x"),
+             M("head_chin", d.P(.06, -.34, .34), d.P(.10, -.80, .24), d.S*.30, d.S*.32, tl, .1*d.S, long=1.2, mirror="x")]
     top = [B("head_top", d.P(0, .36, .14), (d.S*.46, d.S*.32, d.S*.50), tl, .1)]
     tail = d.tail([(0, .1, .20), (.75, -.40, .17), (1.35, -.35, .06)], st)
     face = d.paint("face", d.hd, [B("muz", d.P(0, -.25, .62), (d.S*.62, d.S*.42, d.S*.55), "#b87a3a")], "#b87a3a", blend=0)
@@ -326,9 +328,9 @@ def pomeranian():
     fur = [B("body_lk_bib", (0, 1.55, .95), (1.75, 1.55, 1.25), og, .25), B("body_lk_side", (.55, 1.75, .25), (1.25, 1.55, 1.5), og, .18, mirror="x"),
            B("body_lk_hip", (.45, 1.45, -.75), (1.15, 1.45, 1.25), og, .15, mirror="x"), B("head_lk", d.P(.45, -.30, -.12), d.S*.62, og, .12, mirror="x")]
     for i, (a, b) in enumerate((((.55, -.34, -.10), (.93, -.62, -.12)), ((.48, -.10, -.14), (.86, -.14, -.20)))):
-        fur.append(T(f"head_lk{i}", [(*d.P(*a), .24), (*d.P(*b), .07)], og, .12, mirror="x"))
+        fur.append(T(f"head_lk{i}", [(*d.P(*a), .25), (*(d.P(*a)*.3+d.P(*b)*.7), .15)], og, .2, mirror="x"))
     for i, (x, y, z, x1, y1, z1) in enumerate(((.25, 1.35, 1.35, .30, .66, 1.62), (.72, 1.45, .95, .98, .85, 1.15), (.90, 1.75, .25, 1.36, 1.30, .20), (.80, 1.40, -.70, 1.10, .80, -.95), (.40, 2.1, -1.15, .55, 1.75, -1.75), (.35, 1.2, -1.0, .45, .70, -1.40))):
-        fur.append(T(f"body_lk{i}", [(x, y, z, .34), (x1, y1, z1, .09)], og, .16, mirror="x"))
+        fur.append(T(f"body_lk{i}", [(x, y, z, .38), (x*.25+x1*.75, y*.25+y1*.75, z*.25+z1*.75, .20)], og, .3, mirror="x"))
     tail = [T("tail", [(0, 2.3, -1.15, .34), (0, 3.35, -1.55, .66), (0, 3.80, -.70, .62), (0, 3.25, -.05, .24)], pl, .25)]
     pale = d.paint("cream", d.core+d.hd+ruff+fur, [T("bib", [(0, 2.6, 1.45, .20), (0, 1.8, 1.75, .62), (0, .95, 1.45, .40)], cr), B("muz", d.P(0, -.28, .55), (d.S*.62, d.S*.45, d.S*.6), pl),
                     B("brow", d.P(.21, .25, .42), d.S*.16, pl, mirror="x")], cr, only=["body_ru", "body_lk_b", "head_m", "head_j"], blend=.15, rise=.022)

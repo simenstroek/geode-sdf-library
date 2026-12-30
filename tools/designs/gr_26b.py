@@ -65,7 +65,7 @@ def dingo():
     white = patches("white", [*b.coat[:8], *neck], [patch("bib", (0, 1.25, 1.02), (.60, .95, .50), rotate=[-25, 0, 0]), patch("throat", (0, 1.73, 1.08), (.34, .55, .26), rotate=[35, 0, 0]), patch("belly", (0, .93, .0), (.55, .22, 1.4))],
                     W, .010, blend=.06, only=(*TRUNK, "neck", "chestfur", "fl_point", "fr_point"))
     return done("Dingo standing: lean ginger wild dog with tall pointed ears, cream muzzle, throat, chest and paws, long legs and a bushy tail with a pale tip.",
-                b.core[:1], [*b.coat, *neck, *hd["coat"], *tail, white], (0, 2.22, 1.12), .42, k=1/3, eyes=hd["eyes"], horn=b.horn, thick=.10, g=.68, setting=("desert",))
+                b.core[:1], [*b.coat, *neck, *hd["coat"], *tail, white], (0, 2.22, 1.12), .42, k=1/3, eyes=hd["eyes"], horn=b.horn, thick=.10, g=.56, setting=("desert",))
 
 
 # ====================================================================== hyrax
@@ -87,13 +87,12 @@ def hyrax():
     h.coat.append(ab("nose", [0, -.035, .955], [.15, .10, .09], "#2a1c18", blend=.015))
     h.line("split", [(0, -.07), (0, -.15), (0, -.20)], .010, F, view=lambda x, y: (A([x, y, 3.]), A([0, 0, -1.])), deep=.012, mirror=None)
     h.line("mouth", [(.93, -.18), (.78, -.19), (.64, -.16)], .014, F, deep=.012)
-    h.eye((.14, .06, .50), 48, .085, .072, 4, sink=.08, iris="#1a0c06", el=5)
+    h.eye((.14, .06, .50), 48, .072, .062, 4, sink=.08, iris="#1a0c06", el=5)
     h.ear((.24, .24, .16), (-5, 25, -35), .20, .24, c=D, inner="#4a362a", kind="round")
     hd, _ = put(h, (0, 1.04, .64), 10, .84)
-    back = patches("back", core+neck, [patch("b", (0, 1.34, -.35), (.55, .50, 1.5))], D, .006, blend=.2)
     under = patches("under", core+neck+limbs, [patch("u", (0, .24, .1), (1.0, .55, 1.6)), patch("bib", (0, .60, .82), (.56, .60, .40))], LT, .011, blend=.1)
     return done("Rock hyrax crouching: round compact brown furry animal with a blunt face, small round ears, big dark eyes, whiskers, pale belly and short legs with dark toes.",
-                core[:1], [*core, *neck, *limbs, *toes, *hd["coat"], back, under], (0, 1.30, .98), .50, k=.215, eyes=hd["eyes"], thick=.10, g=.72, setting=("desert",))
+                core[:1], [*core, *neck, *limbs, *toes, *hd["coat"], under], (0, 1.30, .98), .50, k=.215, eyes=hd["eyes"], thick=.10, g=.72, setting=("desert",))
 
 
 # ====================================================================== wild boar
@@ -279,20 +278,20 @@ def alpaca():
     b = body(H=.90, L=.90, belly=.47, r=.235, t=.082, c=C, hoof=dict(r=.042, h=.045, horn=K, cloven=True), step=.10, chest=1.04)
     fleece = [spl("neck", [(0, .78, .34, .19), (0, 1.02, .43, .135), (0, 1.33, .46, .110)], C, .06)]
     for i, (x, y, z, d) in enumerate(((.10, .80, .24, .32), (.10, .80, -.12, .34), (.09, .79, -.34, .32), (0, .84, .05, .34), (.11, .64, -.28, .26), (.10, .62, .22, .26))):
-        fleece.append(ab(f"lobe{i}", [x, y, z], [d, d*.92, d*1.05], C, blend=.10, **(MX if x else {})))
+        fleece.append(ab(f"lobe{i}", [x, y, z], [d, d*.92, d*1.05], C, blend=.055, **(MX if x else {})))
     for n, j in b.J.items():
         x, z = j["foot"][0], j["foot"][2]
         p = j["wri"] if n[0] == "f" else j["hock"]
         fleece.append(spl(f"{n}_fleece", [(x, .48, p[2], .078), (x, .30, p[2], .064), (x, .13, z-.04, .056), (x, .085, z-.02, .046)], C, .03))
     h = Head(F)
     h.mass(spl("topline", [(0, .08, .14, .215), (0, .06, .40, .19), (0, -.04, .70, .125), (0, -.07, .86, .100)], F), ab("cheek", [.09, -.08, .30], [.22, .32, .40], F, blend=.08, **MX),
-           spl("jaw", [(0, -.16, .30, .12), (0, -.17, .76, .070)], F, .07), ab("topknot", [0, .27, .20], [.40, .30, .36], C, blend=.04), ab("fringe", [.09, .27, .34], [.21, .18, .22], C, blend=.025, **MX),
+           spl("jaw", [(0, -.16, .30, .12), (0, -.17, .76, .070)], F, .07), ab("topknot", [0, .31, .22], [.50, .40, .44], C, blend=.04), ab("fringe", [.11, .28, .40], [.26, .23, .26], C, blend=.025, **MX),
            ab("nape", [0, .02, .08], [.40, .44, .30], C, blend=.08))
-    h.coat.append(ab("nose", [0, -.035, .955], [.11, .07, .07], "#4a342c", blend=.012))
+    h.coat.append(ab("nose", [0, -.030, .960], [.15, .095, .09], "#4a342c", blend=.012))
     h.line("split", [(0, -.06), (0, -.12), (0, -.17)], .009, K, view=lambda x, y: (A([x, y, 3.]), A([0, 0, -1.])), deep=.01, mirror=None)
     h.line("mouth", [(.93, -.155), (.82, -.17), (.70, -.14)], .012, K, deep=.011)
     h.eye((.12, .05, .44), 56, .065, .050, -4, sink=.08, iris="#1c100a", el=4)
-    h.ear((.14, .28, .10), (-6, 12, -16), .46, .18, c=F, inner="#d8b4a0")
+    h.ear((.18, .34, .08), (-6, 12, -24), .36, .18, c=F, inner="#d8b4a0")
     hd, P = put(h, (0, 1.37, .40), 14, .41)
     tail = [spl("tail", [(0, .86, -.43, .070), (0, .70, -.52, .045)], C, .03)]
     return done("Alpaca standing: cream woolly camelid with a long upright fleecy neck, small face with a woolly topknot, short spear-shaped ears and fluffy legs.",
