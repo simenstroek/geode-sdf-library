@@ -653,10 +653,11 @@ def abandoned_house():
     F["g"]["children"].append(bx("room", .35, 3.3, .6, 4.5, .25, 2.3, WW, mode="sub"))
     gf = gable(h, 1.82, .9, 3.3, 1.72, 4.7, 2.0, "z", SH, ("Wood_siding", "lumber", WW), barge=W2, n=5, vo=.3, ov=.35)
     for k in [c for c in h.L["Stone_roof"][2]][:1]:
-        k["children"] += [bx("hole", a, b, p, q, m, n, "#2f2a25", mode="sub") for a, b, p, q, m, n in ((-2.7, -1.5, .7, 2.6, .5, 1.6), (-1.3, -.8, .7, 2.6, .9, 1.35), (2.1, 3.0, 1.0, 2.9, .4, 1.1))]
-    for x, u, w in ((-3.0, 2.4, 1.1), (-.6, 1.9, .8), (.9, .9, .6), (-2.0, .5, .7)):
-        h.put("Moss", "moss", box("patch", [x, 4.7+2.7*(1-u/2.5)+.2, -.2+u], [w, .09, .45], "#6c705a", rotate=[47.2, 0, 0], round=.8))
+        k["children"] += [bx("hole", a, b, p, q, m, n, "#2f2a25", mode="sub") for a, b, p, q, m, n in ((-2.0, -.9, .8, 2.3, -2.7, -1.5), (-1.3, -.6, 1.4, 2.6, -1.6, -1.0), (-1.1, -.3, .5, 1.6, -.5, -.05))]
+    for x, u, w in ((-2.9, 2.2, .9), (-2.45, 2.4, .5), (-.5, 1.0, .5), (-.2, 1.2, .35)):
+        h.put("Moss", "moss", box("patch", [x, 4.7+2.7*(1-u/2.5)+.2, -.2+u], [w, .06, .34], "#77755c", rotate=[47.2, x*9, 0], round=1))
     attic(h, 1.82, 5.1, 2.55, 0, .6, .75, WD, glass=False)
+    g["children"] += [bx("attic_dark", u0, u1, .5, 2.6, w0, w1, "#2f2a25", mode="sub") for u0, u1, w0, w1 in ((-2.1, -.8, -2.75, -1.45), (-1.35, -.55, -1.65, -.95))]
     h.put("Wood", "lumber", rod("rafter", (-2.4, 6.3, .9), (-1.85, 5.6, 1.75), .07, "#54473a"))
     chimney(h, -1.5, -.6, 6.0, 8.4, "#94685a")
     for x, y, gl in ((-2.4, 1.3, False), (-2.4, 3.1, True), (-.9, 3.1, False)):

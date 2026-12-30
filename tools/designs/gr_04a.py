@@ -24,7 +24,7 @@ def plaque():
     base = [outline("slab", .004, 0, .017, D)]
     rim = [grp("rim", [outline("outer", 0, .004, .029, M), outline("inner", .018, -.05, .08, M, mode="sub")], blend=0),
            grp("step", [outline("o", .026, .016, .022, M), outline("i", .033, -.05, .08, M, mode="sub")])]
-    field = [bx("field", -.165, .165, -.085, .085, .015, .02, F, round=.05)]
+    field = [outline("field", .036, .015, .02, F)]
     scroll = [fine(f"sc{sx}{sy}", [spl("s", [[sx*x, sy*y, .02, r] for x, y, r in ((.005, .110, .0055), (.035, .130, .0065), (.072, .122, .006), (.082, .106, .0052), (.066, .100, .005), (.060, .113, .0045))], M)], 10) for sx in (1, -1) for sy in (1, -1)]
     leaf = [ball(f"bud{s}", [0, s*.122, .018], [.022, .034, .014], M) for s in (1, -1)]
     screws = [ball("screw", [.145, y, .0205], [.012, .012, .007], "#c29a4e", mirror="x") for y in (.062, -.062)]
@@ -67,7 +67,7 @@ def garland():
     for k, x in enumerate((-.34, -.085, .175, .42)): cluster(f"c{k}", x, sy(x)-.012, .092)
     for s in (1, -1): cluster(f"e{s}", s*.56, sy(.52)-.285, .028)
     low = sy(.52)-.285-.058
-    lift = lambda l: [grp("g", l, at=[0, -low, 0])]
+    lift = lambda l: [grp("g", l, at=[0, -low, .02])]
     return "Autumn garland 1.2 m: sagging branch, maple leaves in three colours, red berries, hanging ends", [layer("Leaf", "leaf", lift(leaves)), layer("Wood", "bark", lift(stem)), layer("Fruit", "fruit", lift(berries))], {"mount": "wall"}
 
 
@@ -89,12 +89,12 @@ def wreath():
     cones = []
     for k, deg in enumerate((128, 48, 222, 318)):
         a = math.radians(deg)
-        g = [lathe("core", [0, 0, 0], [[.008, -.045], [.022, -.025], [.02, .01], [.005, .045]], "#4f3421")]
+        g = [lathe("core", [0, 0, 0], [[.008, -.045], [.022, -.025], [.02, .01], [.005, .045]], "#35231a")]
         for row, (y, r, n) in enumerate(((-.034, .021, 5), (-.018, .027, 6), (-.001, .027, 6), (.016, .022, 5), (.031, .014, 4))):
             for j in range(n):
                 t = (j+.5*(row % 2))/n*6.2832
-                g.append(ball(f"s{row}_{j}", [(r+.003)*math.cos(t), y, (r+.003)*math.sin(t)], [.022, .0095, .017], "#9a6c40" if row % 2 else "#a87a4a", rotate=[0, round(-math.degrees(t)), 32]))
-        g.append(ball("tip", [0, .043, 0], [.014, .018, .014], "#83592f"))
+                g.append(ball(f"s{row}_{j}", [(r+.003)*math.cos(t), y, (r+.003)*math.sin(t)], [.022, .0095, .017], "#4e3222" if row % 2 else "#5e3e28", rotate=[0, round(-math.degrees(t)), 32]))
+        g.append(ball("tip", [0, .043, 0], [.014, .018, .014], "#5e3e28"))
         cones.append(grp(f"cone{k}", g, at=P(*at(a, R, .08)), rotate=[0, 0, deg + (0 if k % 2 else 180)]))
     greens, red = [], []
     for k, deg in enumerate((262, 285, 20, 165, 80)):
@@ -189,7 +189,7 @@ def wrapping_paper():
              grp("curl", [xr("o", -L, L, .016, .14, .016, A), xr("i", -L-.01, L+.01, .016, .14, .009, A, mode="sub"), bx("cut", -L-.01, L+.01, .014, .05, .08, .14, A, mode="sub")])]
     for i in range(8):
         x = -.305 + i*.087
-        for j, deg in enumerate((-45, 30, 105, 180)):
+        for j, deg in enumerate((-45, 30, 105, 180, 255)):
             t = math.radians(deg+25*(i % 2))
             paper.append(grp(f"p{i}_{j}", [tube("t", x-.028, x+.028, R+.0013, R-.004, COL[(i+j) % 4]),
                                            box("w", [x, R+R*math.cos(t), cz+R*math.sin(t)], [.07, .045, .042], COL[(i+j) % 4], rotate=[deg+25*(i % 2), 0, 0], mode="intersect")]))
@@ -263,17 +263,12 @@ def sewing_basket():
     strap = [bx("strap", -.016, .016, -.02, .004, .208, .222, "#9a6a3c", round=.2)]
     ends, thread = [], []
     for i, (x, z, c) in enumerate(((-.10, .045, "#8a6aa0"), (-.045, .06, "#4f93a0"), (-.085, -.035, "#c9685c"), (-.02, -.02, "#e0b04c"), (.035, .05, "#6f9a5a"))):
-        ends += [cyl(f"a{i}", [x, .05, z], .026, .012, Rm), grp(f"b{i}", [cyl("e", [0, 0, 0], .026, .012, Rm, round=.2), cyl("h", [0, 0, 0], .009, .05, Rm, mode="sub")], at=[x, .122, z])]
-        thread.append(cyl(f"t{i}", [x, .086, z], .022, .064, c))
-    soft = [ball("cushion", [.07, .085, -.04], [.085, .09, .085], "#d98a8a"), bx("pad", .02, .13, .04, .075, -.07, .07, "#e8dcc2", round=.6)]
-    K = "#dce6e0"
-    cloth = [grp("cloth", [bx("top", .055, .14, .126, .134, .03, .112, K, round=.4), bx("fall", .055, .14, .035, .133, .106, .113, K, round=.4),
-                           xr("roll", .058, .137, .129, .108, .006, K, round_=1),
-                           rod("fold1", [.078, .126, .112], [.070, .058, .1125], .0045, K, round_=1), rod("fold2", [.11, .126, .112], [.118, .06, .1125], .0045, K, round_=1),
-                           bx("hem", -.0, .20, 0, .06, .08, .14, K, rotate=[0, 0, 20], mode="sub")], blend=.006), bx("under", .07, .13, .07, .128, .02, .07, K, round=.4)]
+        ends += [cyl(f"a{i}", [x, .048, z], .026, .012, Rm), grp(f"b{i}", [cyl("e", [0, 0, 0], .026, .012, Rm, round=.2), cyl("h", [0, 0, 0], .009, .05, Rm, mode="sub")], at=[x, .103, z])]
+        thread.append(cyl(f"t{i}", [x, .076, z], .022, .048, c))
+    soft = [ball("cushion", [.07, .072, -.04], [.085, .074, .085], "#d98a8a"), bx("pad", .02, .13, .04, .065, -.07, .07, "#e8dcc2", round=.6)]
     lining = [bx("lining", -.132, .132, -.004, .004, .028, .19, "#dccaa6", round=.3), bx("pocket", -.10, .10, -.008, .0, .045, .10, "#c9b189", round=.3)]
-    return "Sewing basket 33 cm: wicker with rope-thick rim and ribs, hinged lid stands open, thread reels, pincushion and a cloth", [layer("Wicker", "wicker", body), layer("Wicker_lid", "wicker", hinge(lid)), layer("Leather_lid", "leather", hinge(strap)),
-        layer("Wood", "lumber", ends), layer("Cotton", "cotton", thread+soft+cloth), layer("Cloth_lid", "cloth", hinge(lining))], {"mount": "surface", "parts": {"lid": part(["Wicker_lid", "Leather_lid", "Cloth_lid"], "hinge", [0, .126, -.097], [1, 0, 0])}}
+    return "Sewing basket 33 cm: wicker with rope-thick rim and ribs, hinged lid stands open, thread reels, pincushion", [layer("Wicker", "wicker", body), layer("Wicker_lid", "wicker", hinge(lid)), layer("Leather_lid", "leather", hinge(strap)),
+        layer("Wood", "lumber", ends), layer("Cotton", "cotton", thread+soft), layer("Cloth_lid", "cloth", hinge(lining))], {"mount": "surface", "parts": {"lid": part(["Wicker_lid", "Leather_lid", "Cloth_lid"], "hinge", [0, .126, -.097], [1, 0, 0])}}
 
 
 @piece("spool_of_thread")
@@ -299,12 +294,12 @@ def pincushion():
     # 10 cm: eight soft segments of one stuffed cushion in a gathered cup, seven pins
     A, B = "#e9dcc0", "#c97f62"
     cup = [grp("cup", [lathe("c", [0, 0, 0], [[.030, 0], [.043, .004], [.050, .015], [.048, .027], [.043, .029]], B)] +
-               [rod(f"g{i}", [.038*math.cos(i*math.pi/8), -.004, .038*math.sin(i*math.pi/8)], [.054*math.cos(i*math.pi/8), .017, .054*math.sin(i*math.pi/8)], .0028, B, round_=1, mode="sub", blend=.004) for i in range(16)]),
+               [rod(f"g{i}", [.038*math.cos(i*math.pi/8), -.004, .038*math.sin(i*math.pi/8)], [.054*math.cos(i*math.pi/8), .017, .054*math.sin(i*math.pi/8)], .0018, B, round_=1, mode="sub", blend=.005) for i in range(16)]),
            torus("welt", [0, .028, 0], .044, .0036, B)]
-    lobes = [ball("core", [0, .032, 0], [.07, .046, .07], A)]
+    lobes = [ball("core", [0, .033, 0], [.082, .048, .082], A)]
     for i in range(8):
         a = i*math.pi/4
-        lobes.append(ball(f"l{i}", [.021*math.cos(a), .037, .021*math.sin(a)], [.050, .045, .027], A, rotate=[0, -i*45, 0], blend=.0025))
+        lobes.append(ball(f"l{i}", [.021*math.cos(a), .037, .021*math.sin(a)], [.050, .045, .036], A, rotate=[0, -i*45, 0], blend=.0025))
     lobes += [ball("dimple", [0, .068, 0], [.022, .016, .022], A, mode="sub", blend=.006)]
     dots = []
     for i in range(8):
@@ -338,7 +333,7 @@ def pins():
         head = [o[k]+d[k]*.040 for k in range(3)]
         back = min(.040, (.034-.001)/dy)
         end = [o[k]-d[k]*back for k in range(3)]
-        steel.append(rod(f"s{i}", end, head, .001, "#c3c8ce", round_=1))
+        steel.append(rod(f"s{i}", end, head, .00088, "#c3c8ce", round_=1))
         heads.append(ball(f"h{i}", P(*head), .0086, cols[i % 6]))
     return "Bunch of sewing pins with coloured heads stuck through a cork", [layer("Cork", "cork", core), layer("Steel", "steel", steel), layer("Plastic", "plastic", heads)], {"mount": "surface"}
 
@@ -349,15 +344,15 @@ def knitting():
     Y, Y2, W = "#c9b394", "#bba384", "#c48a4e"
     c, R = [0, .058, 0], .054
     yarn = [ball("core", c, 2*R, Y2)]
-    for g, (rot, offs, rr, col) in enumerate((((0, 0, 8), (-.036, -.027, -.018, .022, .031, .040), R, Y), ((72, 0, -35), (-.020, -.010, .000, .010, .020), R+.0012, "#cfbb9d"), ((15, 40, 62), (-.012, -.003, .006, .015, .024), R+.0024, Y))):
+    for g, (rot, offs, rr, col) in enumerate(((( -55, 0, 80), (-.038, -.028, -.018, .018, .028, .038), R-.0006, "#cfbb9d"), ((0, 0, 8), (-.036, -.027, -.018, .022, .031, .040), R, Y), ((72, 0, -35), (-.020, -.010, .000, .010, .020), R+.0012, "#cfbb9d"), ((15, 40, 62), (-.012, -.003, .006, .015, .024), R+.0024, Y))):
         rings = []
         for i, d in enumerate(offs):
             rad_ = math.sqrt(rr*rr-d*d)
             rings.append(torus(f"r{i}", [0, d, 0], rad_-.0012, .0042, col))
         yarn.append(grp(f"wrap{g}", rings, at=c, rotate=list(rot)))
-    tail = [spl("tail", [[.02, .012, .040, .0036], [.045, .0038, .062, .0036], [.075, .0038, .045, .0036], [.10, .0038, .062, .0036], [.12, .0038, .048, .0036]], Y)]
+    tail = [fine("tail", [spl("t", [[.02, .012, .040, .0040], [.045, .0042, .062, .0042], [.075, .0042, .045, .0042], [.10, .0042, .062, .0040], [.12, .0042, .048, .0036]], Y)], 10)]
     wood = []
-    for i, (mid, deg) in enumerate((([-.012, .074, .057], 43), ([.012, .060, .054], 33))):
+    for i, (mid, deg) in enumerate((([-.012, .074, .045], 43), ([.012, .060, .043], 33))):
         dx, dy = math.cos(math.radians(deg)), math.sin(math.radians(deg))
         down = (mid[1]-.0045)/dy
         tip = [mid[0]-dx*down, .0045, mid[2]]; knob = [mid[0]+dx*(.29-down), mid[1]+dy*(.29-down), mid[2]-.012]
@@ -393,11 +388,12 @@ def thimble():
 def potion():
     # round potion flask 18 cm with a cork; empty, the potion is a socket
     G = "#bfe0e6"
-    flask = [shell("flask", [[.030, 0], [.040, .003], [.052, .017], [.057, .042], [.053, .068], [.041, .087], [.024, .098], [.019, .108], [.019, .142]], .0035, G, floor=.006),
+    globe = [[.057*cs(a), .0503+.057*sn(a)] for a in (-62, -48, -32, -16, 0, 16, 32, 48, 60, 70)]
+    flask = [shell("flask", globe+[[.019, .112], [.019, .142]], .0035, G, floor=.006),
              torus("lip", [0, .143, 0], .0195, .0042, G), torus("collar", [0, .128, 0], .019, .003, G)]
     cork = [lathe("cork", [0, 0, 0], [[.0142, .128], [.0162, .146], [.0195, .1465], [.0225, .172], [.0215, .175]], "#b98652"),
             ]
-    return "Potion flask 18 cm: round clear glass, long neck with lip, cork stopper", [layer("Clear_glass", "clear_glass", flask), layer("Cork", "cork", cork)], {"mount": "surface", "sockets": {"drink": {"for": "potion", "at": [0, .062, 0], "size": .102}}, "parts": {"cork": part(["Cork"], "loose")}}
+    return "Potion flask 18 cm: round clear glass, long neck with lip, cork stopper", [layer("Clear_glass", "clear_glass", flask), layer("Cork", "cork", cork)], {"mount": "surface", "sockets": {"drink": {"for": "potion", "at": [0, .062, 0], "size": .104}}, "parts": {"cork": part(["Cork"], "loose")}}
 
 
 run(__file__)

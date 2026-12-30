@@ -29,10 +29,10 @@ def knife():
     # chef's knife 34 cm lying flat: tip to -x, edge to +z. Spine 7.6 mm thick, edge 2.4 mm, tip 3 mm (a little thicker than real)
     St, K, Y = "#d3d7da", "#262626", .0105
     outline = plan("plan", [(-.170, -.011), (-.135, -.0195), (-.085, -.022), (.045, -.022), (.045, .029), (.005, .028), (-.045, .024), (-.095, .014), (-.140, .001)], -.1, .1, St)
-    section = side("section", [(-.030, Y-.0038), (.004, Y-.0031), (.032, Y-.0009), (.032, Y+.0009), (.004, Y+.0031), (-.030, Y+.0038)], .25, St, mode="intersect")
-    taper = poly("taper", [(-.172, Y-.0012), (-.02, Y-.0040), (.05, Y-.0042), (.05, Y+.0042), (-.02, Y+.0040), (-.172, Y+.0012)], -.1, .1, St, mode="intersect")
+    section = side("section", [(-.030, Y-.0060), (.004, Y-.0051), (.032, Y-.0029), (.032, Y+.0029), (.004, Y+.0051), (-.030, Y+.0060)], .25, St, mode="intersect")
+    taper = poly("taper", [(-.172, Y-.0032), (-.02, Y-.0059), (.05, Y-.0062), (.05, Y+.0062), (-.02, Y+.0059), (-.172, Y+.0032)], -.1, .1, St, mode="intersect")
     for q in (section,): q["blend"] = 0
-    blade = grp("blade", [outline, section, taper])
+    blade = fine("blade", [outline, section, taper], 10)
     # bolster: a swelling collar with a finger guard running down to the heel
     bolster = grp("bolster", [spl("b", [[.040, Y, .012, .0085], [.052, Y, .001, .0125], [.064, Y, .000, .0140]], St, blend=.004),
                               box("finger", [.043, Y, .010], [.012, .0095, .038], St, round=.4, blend=.006),
@@ -50,13 +50,13 @@ def knife():
 @piece("shoe")
 def shoe():
     # one man's lace-up 29 cm, toe to +z: 8 mm welted sole, stacked heel 25 mm, 10 cm high at the collar
-    L, D, S_, T = "#9a5a32", "#3c2417", "#5a3822", "#6b3c20"
+    L, D, S_, T = "#ab683c", "#432a1b", "#684229", "#7a4626"
     def outline(n, g, c):
         return grp(n, [cyl("heel", [0, .1, -.103], .5, .4, c), ] if False else [
             S("cylinder", "heel", [0, .1, -.102], [.078+2*g, .4, .086+2*g], c), S("cylinder", "ball", [0, .1, .036], [.104+2*g, .4, .120+2*g], c, blend=.012),
             S("cylinder", "toe", [.000, .1, .089], [.090+2*g, .4, .112+2*g], c, blend=.012), plan("waist", [(-.033-g, -.10), (.033+g, -.10), (.050+g, .03), (-.050-g, .03)], -.1, .3, c, blend=.012)], mode="intersect")
     def under(n, lift, c):
-        return side(n, [(-.25, -.06), (.152, -.06), (-.060, .032+lift), (-.25, .032+lift)], .2, c, mode="sub")
+        return side(n, [(-.25, -.06), (-.06+(.092+lift)/.4333, -.06), (-.060, .032+lift), (-.25, .032+lift)], .2, c, mode="sub")
     # upper: a round last, trimmed by the side line (low toe box, rising instep) and the sole outline
     last = grp("last", [ball("toe", [0, .012, .099], [.096, .082, .094], L), spl("vamp", [[0, .012, .085, .046], [0, .022, .030, .060], [0, .045, -.035, .056]], L, blend=.02),
                         ball("counter", [0, .063, -.097], [.080, .094, .096], L, blend=.022)])
@@ -71,21 +71,22 @@ def shoe():
              box("facing_end", [0, .09, .022], [.044, .08, .0018], T, mode="seam", blend=.0018),
              box("tongue", [0, .11, -.014], [.010, .06, .064], T, mode="sub", blend=.002),
              box("counter_seam", [0, .06, -.078], [.2, .10, .0016], T, mode="seam", blend=.001, rotate=[-22, 0, 0])]
-    upper = grp("upper", [last, line, outline("trim", 0, L), *cuts, *seams])
+    upper = grp("upper", [last, line, {**outline("trim", 0, L), "blend": .009}, *cuts, *seams])
     top = lambda z: .100-(z+.038)*.4545
     collar_y = lambda z: .0985 if z > -.06 else .096
-    collar = spl("collar", [[.0295*math.sin(a), collar_y(-.089+.043*math.cos(a))-.0045*abs(math.sin(a))-.001, -.089+.043*math.cos(a), .0052] for a in (math.radians(q) for q in range(20, 341, 40))], T, blend=.002)
+    collar = fine("collar", [spl("c", [[.0295*math.sin(a), collar_y(-.089+.043*math.cos(a))-.0045*abs(math.sin(a))-.001, -.089+.043*math.cos(a), .0038] for a in (math.radians(q) for q in range(20, 341, 40))], T)], 6)
     lining = S("cylinder", "insole", [0, .050, -.089], [.064, .014, .092], D)
     laces = []
-    for i, z in enumerate((-.032, -.019, -.006, .007)):
+    for i, z in enumerate((-.031, -.018, -.005, .008)):
         y = top(z)+.0002
-        laces.append(spl(f"lace{i}", [[-.019, y-.004, z, .0024], [0, y+.0012, z+.002, .0024], [.019, y-.004, z, .0024]], D))
-    by = top(-.034)+.002
-    laces += [spl("bow", [[0, by, -.034, .0024], [.020, by+.006, -.044, .0024], [.030, by-.006, -.028, .0024], [0, by, -.033, .0024]], D, mirror="x"),
-              spl("end", [[0, by, -.033, .0024], [.022, by-.004, -.018, .0024], [.036, by-.017, -.004, .0022]], D, mirror="x"), ball("knot", [0, by+.001, -.034], [.011, .009, .010], D)]
+        laces.append(spl(f"lace{i}", [[-.019, y-.004, z, .0018], [0, y+.0006, z+.002, .0018], [.019, y-.004, z, .0018]], D))
+    by = top(-.034)+.001
+    laces += [spl("bow", [[0, by, -.034, .0018], [.018, by+.002, -.043, .0018], [.027, by-.008, -.030, .0018], [.001, by, -.033, .0018]], D, mirror="x"),
+              spl("end", [[0, by, -.033, .0018], [.020, by-.005, -.018, .0018], [.031, by-.017, -.006, .0018]], D, mirror="x"), ball("knot", [0, by+.001, -.034], [.009, .007, .008], D)]
+    laces = [fine("thin", laces, 6)]
     welt = grp("welt", [grp("top", [under("a", .0015, S_), bx("front", -.2, .2, -.06, .0075, -.2, .2, S_)]),
                         outline("trim", .0032, S_), under("below", -.0065, S_),
-                        side("spring", [(.095, -.01), (.17, -.01), (.17, .008), (.095, -.0002)], .2, S_, mode="sub")])
+                        bx("ground", -.2, .2, 0, .2, -.3, .3, S_, mode="intersect")])
     welt["children"][0]["children"][0].pop("mode")
     welt["children"][0]["children"][0]["name"] = "slope"
     heel = grp("heel", [bx("block", -.06, .06, 0, .0265, -.16, -.062, D), outline("trim", .0030, D), box("lift", [0, .013, -.1], [.2, .0018, .2], D, mode="seam", blend=.0015)])
@@ -96,7 +97,7 @@ def shoe():
 @piece("skirt")
 def skirt():
     # knee-length skirt 58 cm: oval waist 34 x 23 cm, hem 54 x 40 cm, 18 knife pleats lapping one way
-    W, W2, B = "#2f3f6b", "#2b3a63", "#27355a"
+    W, W2, B = "#3b4f85", "#33457a", "#2c3a62"
     N, H = 16, .552
     def at(t, f, out):
         a, b = .166+(.262-.166)*f**.85, .112+(.192-.112)*f**.85
@@ -105,9 +106,9 @@ def skirt():
     step = 2*math.pi/N
     for i in range(N):
         t0, t1 = i*step, (i+1.34)*step
-        for j, (f0, f1) in enumerate(((0, .5), (.5, 1))):
-            (A, _), (C, _) = at(t0, f0, -.006), at(t1, f0, .006+.022*f0)
-            (Bt, _), (Dt, _) = at(t0, f1, -.006), at(t1, f1, .006+.022*f1)
+        for j, (f0, f1) in enumerate(((0, 1),)):
+            (A, _), (C, _) = at(t0, f0, -.008), at(t1, f0, .008+.028*f0)
+            (Bt, _), (Dt, _) = at(t0, f1, -.008), at(t1, f1, .008+.028*f1)
             mid = (A+Bt+C+Dt)/4; ux = unit((C-A)+(Dt-Bt)); uy = unit((A+C)-(Bt+Dt)); uy = unit(uy-ux*np.dot(ux, uy)); uz = np.cross(ux, uy)
             q = [(float(np.dot(p-mid, ux)), float(np.dot(p-mid, uy))) for p in (Bt, Dt, C, A)]
             q = [(x, y-(.004 if k < 2 else -.004)) for k, (x, y) in enumerate(q)]
@@ -133,7 +134,7 @@ def iron():
     rest = grp("rest", [bx("b", -.047, .047, 0, .042, -.100, .030, W), boat(W, -.006, mode="intersect", blend=.010), ball("soft", [0, .0, -.02], [.110, .17, .19], W, mode="intersect", blend=.008)])
     shell_ = grp("white", [body, rest], blend=.014)
     handle = spl("handle", [[0, .214, -.004, .022], [0, .178, -.066, .021], [0, .100, -.094, .020], [0, .030, -.082, .025]], B)
-    cheeks = grp("flank", [boat(B, -.0025), side("band", [(-.060, .044), (.006, .044), (.018, .150), (.006, .235), (-.016, .200), (-.042, .130)], .2, B, mode="intersect", blend=.004),
+    cheeks = grp("flank", [boat(B, -.0025), side("band", [(-.070, .058), (-.022, .058), (-.002, .150), (-.002, .222), (-.020, .208), (-.050, .130)], .2, B, mode="intersect", blend=.004),
                            ball("grip_hollow", [0, .100, -.060], [.20, .130, .062], B, mode="sub", blend=.006)])
     dial = grp("dial", [cyl("knob", [0, 0, 0], .021, .018, D, axis="z", round=.3), bx("mark", -.003, .003, .006, .019, -.012, -.006, W)], at=[0, .156, -.032], rotate=[28, 0, 0])
     button = ball("button", [0, .236, -.006], [.022, .030, .018], D)
@@ -174,40 +175,38 @@ def phone():
         layer("Steel", "stainless_steel", [grp("hubg", hub, **face)]), layer("Plastic_hand", "plastic", [hand], rough=.2)], {"mount": "surface", "is": "telephone", "parts": {"receiver": part(["Plastic_hand"], "loose")}}
 
 
-def band(n, pts, widths, c, t=.0032, notch=False):
+def band(n, pts, widths, c, t=.0032):
     """Flat ribbon along points: one thin plate per step, upright, its width the mean of the step's ends."""
     out = []
     for i, (a, b) in enumerate(zip(pts, pts[1:])):
-        a, b = np.array(a), np.array(b); d = b-a; l = float(np.linalg.norm(d)); up = (0, 1, 0) if not notch else (-d[1], d[0], 0)
+        a, b = np.array(a), np.array(b); d = b-a; l = float(np.linalg.norm(d)); up = (0, 1, 0)
         out.append(box(f"{n}{i}", P(*((a+b)/2)), P(l+.0022, (widths[i]+widths[i+1])/2, t), c, rotate=basis(d, up)))
-    if notch:
-        a, b = np.array(pts[-2]), np.array(pts[-1]); d = unit(b-a); w = widths[-1]
-        out.append(box("vee", P(*(b+d*.004)), P(w*.56, w*.56, .03), c, rotate=basis(d+unit((-d[1], d[0], 0)), (-d[1], d[0], 0)), mode="sub"))
     return grp(n, out)
 
 
 @piece("ribbon")
 def ribbon():
-    # satin bow 18 cm wide, 14 cm high, band 3 mm thick: two turned-over loops, wrapped knot, two waving tails with V ends
-    R, R2, D = "#d22d33", "#c5262d", "#a81d25"; Y = .098
-    loops = []
+    # satin bow 19 cm wide, 16 cm high, band 3 mm thick: two turned-over loops, wrapped knot, two waving tails with V ends
+    R, R2, D = "#d22d33", "#c5262d", "#a81d25"; Y = .100
+    def trim(pts, c, mode="intersect"):
+        area = sum(u[0]*v[1]-v[0]*u[1] for u, v in zip(pts, pts[1:]+pts[:1]))
+        return poly("cut", pts if area > 0 else pts[::-1], -.1, .1, c, mode=mode)
+    bows = []
     for s in (-1, 1):
-        pts, w = [], []
-        for i in range(35):
-            t = i/34; e = math.sin(math.pi*t)**.62 if 0 < t < 1 else 0
-            front = math.sin(2*math.pi*t)
-            pts.append((s*(.004+.084*e), Y+.026*e-.010*front, .026*front))
-            w.append(.018+.047*math.sin(math.pi*t)**.9)
-        loops.append(band(f"loop{'l' if s < 0 else 'r'}", pts, w, R))
-        tail, tw = [], []
-        for i in range(15):
-            t = i/14
-            tail.append((s*(.004+.062*t+.006*math.sin(2*math.pi*t)), Y-.004-(Y-.022)*t, .004+.001*s+.011*math.sin(2.4*math.pi*t)))
-            tw.append(.018+.020*min(t*1.6, 1))
-        loops.append(band(f"tail{'l' if s < 0 else 'r'}", tail, tw, R2, notch=True))
+        for tag, t0, lo, hi in (("front", 0, -.034, .030), ("back", .5, -.020, .048)):
+            pts = []
+            for i in range(17):
+                t = t0+i/32; e = abs(math.sin(math.pi*t))**.62
+                pts.append((s*(.004+.084*e), Y, .026*math.sin(2*math.pi*t)))
+            out = [(0, -.011), (.060, lo), (.075, lo+.002), (.086, lo+.009), (.093, lo+.022), (.094, (lo+hi)/2), (.091, hi-.018), (.084, hi-.007), (.073, hi), (.058, hi), (0, .011)]
+            bows.append(grp(f"{tag}{s}", [band(f"{tag}{s}b", pts, [.11]*17, R if tag == "front" else D), trim([(s*x, Y+y) for x, y in out], R if tag == "front" else D)]))
+        d = (s*.062, .018-(Y-.004)); l = math.hypot(*d)
+        sway = [(l*i/12, 0, .004+.001*s+.010*math.sin(2.4*math.pi*i/12)) for i in range(13)]
+        bows.append(grp(f"tail{s}", [band(f"tail{s}b", sway, [.05]*13, R2), trim([(0, -.009), (l-.006, -.020), (l+.004, -.020), (l+.004, .020), (l-.006, .020), (0, .009)], R2),
+                                     trim([(l-.022, 0), (l+.012, -.022), (l+.012, .022)], D, "sub")], at=[s*.004, Y-.004, 0], rotate=[0, 0, math.degrees(math.atan2(d[1], d[0]))]))
     knot = grp("knot", [box("k", [0, Y, .004], [.025, .030, .022], R, round=.75), box("fold", [.0058, Y, .017], [.0022, .045, .007], D, mode="sub", blend=.003, mirror="x"),
                         box("pinch_t", [0, Y+.0165, .010], [.04, .004, .02], D, mode="sub", blend=.004)])
-    return "Red satin bow 18 cm: flat band loops that turn over, folded knot, two waving tails cut in a V", [layer("Cloth", "silk", loops+[knot], rough=.35)], {"mount": "surface"}
+    return "Red satin bow 19 cm: flat band loops that turn over, folded knot, two waving tails cut in a V", [layer("Cloth", "silk", bows+[knot], rough=.35)], {"mount": "surface"}
 
 
 @piece("shell")
@@ -229,7 +228,7 @@ def shell_():
     s = [grp("spiral", tubes, size=.1), ball("apex", [.126, 0, 0], [.020, .012, .012], K, blend=.006)]
     i = 0
     q = .08
-    while q < 3.2:
+    while q < 2.6:
         p, r, a = whorl(q); radial = np.array([0, math.cos(a), math.sin(a)])
         d = unit(radial*.78+np.array([.62, 0, 0])); base = p+d*r*.82; tip = p+d*r*1.42
         s.append(fine(f"knob{i}", [spl("s", [P(*base, r*.34), P(*((base+tip)/2), r*.19), P(*tip, max(r*.09, .0019))], K)], 8)); s[-1]["blend"] = .010*G**-q
@@ -299,7 +298,7 @@ def doll():
     skin = grp("skin", body+[grp("headg", headsh)], blend=.008)
     eyes = [ball("eye", [.027, HY-.003, .0585], [.015, .019, .010], "#2e1d14", mirror="x")]
     paint = [ball("cheek", [.042, HY-.025, .0508], [.022, .015, .008], "#e59a8d", rotate=[0, 36, 0], mirror="x"),
-             bent("mouth", [(-.016, HY-.031, .0560), (-.007, HY-.037, .0573), (.007, HY-.037, .0573), (.016, HY-.031, .0560)], .0024, "#b8504a", f=.006)]
+             bent("mouth", [(-.016, HY-.031, .0590), (-.007, HY-.037, .0605), (.007, HY-.037, .0605), (.016, HY-.031, .0590)], .0024, "#b8504a", f=.006)]
     skirt_ = grp("skirt", [lathe("cone", [0, 0, -.004], [[.108, .016], [.112, .028], [.086, .060], [.052, .108], [.040, .122]], DR),
                            grp("folds", [rod("f", [0, .118, .050], [0, .010, .124], .007, FOLD)], at=[0, 0, -.004], mode="sub", blend=.008, repeat=rad(11, 0)),
                            spl("lap", [[-.050, .031, .070, .030], [-.030, .040, .000, .032]], DR, .014), spl("lap_r", [[.050, .031, .070, .030], [.030, .040, .000, .032]], DR, .014)])
@@ -321,7 +320,7 @@ def doll():
     for s in (-1, 1):
         tails.append(grp(f"tail{s}", [spl("t", [[s*.060, HY-.004, -.006, .016], [s*.088, HY-.030, -.004, .025], [s*.104, HY-.064, .000, .028]], HAIR),
                                       *[spl(f"cut{i}", [[s*(.078+dx*.3), HY-.014, z, .0026], [s*(.094+dx), HY-.040, z*1.25, .0028], [s*(.104+dx*1.5), HY-.098, z*1.1, .0028]], HAIR2, mode="sub", blend=.002)
-                                        for i, (dx, z) in enumerate(((-.012, .024), (.004, .025), (.018, .017)))]]))
+                                        for i, (dx, z) in enumerate(((-.010, .025), (.007, .025)))]]))
     ties = [grp("ties", [grp("t", [torus("tie", [0, 0, 0], .0185, .0055, "#c4504c")], at=[.072, HY-.014, -.006], rotate=[0, 0, 48])], mirror="x")]
     return "Sitting cloth doll: soft stuffed body, brown yarn hair with fringe and bunches, rose dress with white collar, brown shoes", [
         layer("Cotton_skin", "cotton", [skin]+paint, rough=.85), layer("Cloth", "cotton", [skirt_]+torso, hollow=True), layer("Cloth_white", "cotton", collar+socks),
@@ -367,7 +366,7 @@ def angry():
 
 def heart_form(c):
     """Lobes of 23 cm depth running down to a point, one soft form: thickest in the middle."""
-    half = lambda s: spl(f"half{s}", [[s*.112, .292, 0, .108], [s*.100, .200, 0, .090], [s*.052, .100, 0, .050], [s*.002, .030, 0, .011]], c, .030)
+    half = lambda s: spl(f"half{s}", [[s*.112, .292, 0, .108], [s*.098, .205, 0, .094], [s*.056, .118, 0, .064], [s*.008, .045, 0, .022]], c, .030)
     return grp("form", [half(-1), half(1), ball("belly", [0, .205, 0], [.31, .25, .228], c, blend=.055),
                         S("sphere", "cleft", [0, .425, 0], [.055, .13, .40], c, mode="sub", blend=.030)])
 
