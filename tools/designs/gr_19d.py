@@ -6,10 +6,17 @@ from grow_kit import *
 RED, BLUE, GREEN, YELLOW, PINK, ORANGE, PURPLE, TEAL, WHITE = "#d6433f", "#4a7fd0", "#46a868", "#f0c53c", "#e88aa8", "#ee8a3c", "#9a78c8", "#4fb6bd", "#f2efe8"
 
 
+def rrect(n, x0, x1, y0, y1, z0, z1, r, c, soft=0, **k):
+    """Plate with rounded corners seen from the front."""
+    ko = [bx("wide", x0, x1, y0+r, y1-r, z0, z1, c, round=soft), bx("tall", x0+r, x1-r, y0, y1, z0, z1, c, round=soft)]
+    ko += [cyl(f"corner{i}", [x, y, (z0+z1)/2], r, z1-z0, c, axis="z", round=soft) for i, (x, y) in enumerate([(x0+r, y0+r), (x1-r, y0+r), (x0+r, y1-r), (x1-r, y1-r)])]
+    return grp(n, ko, **k)
+
+
 @piece("video_game_console")
 def video_game_console():
     # slim upright console 30 cm high on a foot, a 16 cm pad standing before it on its grips
-    A, B, L, K = "#33363c", "#42464e", "#8d929b", "#1d1f23"
+    A, B, L, K = "#4b4f58", "#626873", "#a2a7b0", "#2b2e34"
     tower = [bx("half_l", -.105, -.074, .012, .312, -.12, .11, A, round=.12), bx("half_r", -.064, -.02, .012, .30, -.12, .11, B, round=.1),
              bx("spine", -.076, -.062, .016, .292, -.108, .098, K),
              bx("slot", -.052, -.046, .10, .22, .106, .13, K, mode="sub"), bx("button", -.095, -.083, .09, .115, .106, .114, L, round=.3),
@@ -32,14 +39,11 @@ def video_game_console():
 @piece("handheld_game_console")
 def handheld_game_console():
     # handheld 24 x 10 cm, 2 cm thick, standing on its lower edge
-    D, G, K, S_ = "#2b2d32", "#6d727b", "#17191c", "#39485c"
+    D, G, K, S_ = "#3a3d44", "#848a94", "#24262b", "#46597a"
     mid = [bx("tablet", -.076, .076, .004, .100, -.009, .006, D, round=.08), bx("recess", -.068, .068, .012, .092, .003, .02, D, mode="sub")]
     screen = [bx("screen", -.069, .069, .011, .093, -.001, .0045, S_)]
-    def wing(n, s):
-        g = [grp("shape", [bx("outer", -.043, .043, 0, .104, -.011, .009, G, round=.55), bx("cut", -.06, 0 if s > 0 else -.0, -.01, .12, -.03, .03, G, mode="sub") if False else bx("flat", -.043, .012, .002, .102, -.011, .009, G, round=.12)])]
-        return g
-    grips = [grp("wing_l", [bx("round_end", -.122, -.082, .002, .102, -.011, .009, G, round=.6), bx("flat_end", -.102, -.0765, .002, .102, -.011, .009, G, round=.1)]),
-             grp("wing_r", [bx("round_end", .082, .122, .002, .102, -.011, .009, G, round=.6), bx("flat_end", .0765, .102, .002, .102, -.011, .009, G, round=.1)])]
+    grips = [grp("wing_"+n, [rrect("shape", x0, x1, .002, .102, -.011, .009, .022, G), bx("flat", fx0, fx1, .002, .102, -.011, .009, G)])
+             for n, x0, x1, fx0, fx1 in (("l", -.123, -.0765, -.096, -.0765), ("r", .0765, .123, .0765, .096))]
     keys = [cyl("stick_base", [-.098, .075, .010], .012, .006, K, axis="z"), cyl("stick", [-.098, .075, .016], .0095, .008, D, axis="z", round=.4),
             cyl("stick_base_r", [.098, .040, .010], .012, .006, K, axis="z"), cyl("stick_r", [.098, .040, .016], .0095, .008, D, axis="z", round=.4)]
     keys += [cyl(f"d{i}", [-.098+dx, .040+dy, .011], .0055, .007, K, axis="z", round=.3) for i, (dx, dy) in enumerate([(0, .012), (.012, 0), (0, -.012), (-.012, 0)])]
@@ -53,9 +57,9 @@ def handheld_game_console():
 @piece("vr_headset")
 def vr_headset():
     # headset visor 19 x 10 cm, strap loop to the back, two hand controllers beside it
-    W, K, D, G = "#e9e8e6", "#1c1e22", "#33363c", "#9aa0a8"
-    visor = [bx("shell", -.095, .095, .02, .118, -.005, .06, W, round=.45), bx("face_seat", -.075, .075, .03, .108, -.04, .02, K, mode="sub", round=.3)]
-    front = [bx("plate", -.09, .09, .026, .112, .05, .072, K, round=.6)]
+    W, K, D, G = "#eeede9", "#2a2d33", "#4a4e57", "#a9afb8"
+    visor = [rrect("shell", -.095, .095, .022, .118, -.005, .058, .03, W, soft=.15), bx("face_seat", -.072, .072, .036, .104, -.04, .016, K, mode="sub", round=.3)]
+    front = [rrect("plate", -.09, .09, .027, .113, .046, .068, .028, K, soft=.2), ball("bulge", [0, .07, .06], [.15, .072, .03], K)]
     cushion = [grp("gasket", [bx("outer", -.088, .088, .026, .114, -.025, .006, D, round=.45), bx("inner", -.068, .068, .04, .1, -.05, .02, D, mode="sub", round=.3)])]
     band = [grp("loop", [bx("outer", -.108, .108, .058, .084, -.19, .02, D, round=.45), bx("inner", -.097, .097, .03, .12, -.178, .009, D, mode="sub", round=.45), bx("front_off", -.085, .085, .03, .12, -.03, .08, D, mode="sub")]),
             bent("top", [[0, .112, .02], [0, .165, -.03], [0, .165, -.12], [0, .075, -.183]], .009, D, f=.06, seg=4),
@@ -63,11 +67,11 @@ def vr_headset():
             bx("back_pad", -.045, .045, .048, .094, -.196, -.172, K, round=.6),
             cyl("pivot", [.1, .07, -.012], .019, .016, G, axis="x", round=.2, mirror="x")]
     def controller(n, s):
-        return [torus(n+"_ring", [s*.142, .066, .058], .038, .007, D, axis="z"),
-                rod(n+"_neck", [s*.142, .042, .06], [s*.142, .024, .075], .012, D, round_=1),
-                rod(n+"_handle", [s*.142, .028, .068], [s*.158, .017, .15], .017, K, round_=1),
-                cyl(n+"_face", [s*.138, .044, .075], .014, .012, K, round=.3), cyl(n+"_stick", [s*.138, .054, .075], .0055, .012, G, round=.3),
-                rod(n+"_link", [s*.108, .066, .05], [s*.092, .066, .04], .007, D)]
+        return [torus(n+"_ring", [s*.15, .045, .085], .034, .0065, D, axis="z"),
+                rod(n+"_neck", [s*.15, .02, .087], [s*.15, .018, .1], .012, D, round_=1),
+                rod(n+"_handle", [s*.15, .018, .094], [s*.162, .017, .165], .017, K, round_=1),
+                cyl(n+"_face", [s*.152, .03, .105], .014, .012, K, round=.3), cyl(n+"_stick", [s*.152, .04, .105], .0055, .012, G, round=.3),
+                rod(n+"_link", [s*.128, .058, .082], [s*.09, .058, .04], .0065, D)]
     return "VR headset: white visor with black front, head strap with top band, two ring hand controllers", [
         layer("Plastic", "plastic", visor+front+band+controller("left", -1)+controller("right", 1), hollow=True), layer("Foam", "foam", cushion, rough=.9)], {"mount": "surface", "setting": ["home"]}
 
@@ -96,7 +100,7 @@ def heart_balloon():
     def heart(n, grow, depth, c):
         return grp(n, [cyl("lobe", [q, q, 0], L/2+grow, depth, c, axis="z", mirror="x"),
                        box("point", [0, 0, 0], [L+2*grow, L+2*grow, depth], c, rotate=[0, 0, 45])])
-    puff = grp("puff", [heart("outline", 0, .2, C), ball("pillow", [0, .02, 0], [.56, .54, .145], C, mode="intersect", blend=.04)], at=[0, cy, 0])
+    puff = grp("puff", [heart("outline", 0, .2, C), ball("pillow", [0, .02, 0], [.51, .49, .21], C, mode="intersect", blend=.07)], at=[0, cy, 0])
     rim = grp("rim", [heart("weld", .012, .011, D)], at=[0, cy, 0])
     creases = [box(f"crimp{i}", [s*(q+(L/2+.012)*math.cos(a)), cy+q+(L/2+.012)*math.sin(a), 0], [.03, .006, .05], D, mode="sub", rotate=[0, 0, s*math.degrees(a)] if s > 0 else [0, 0, 180-math.degrees(a)])
                for i, (s, a) in enumerate((s, math.radians(d)) for s in (1, -1) for d in (-15, 15, 45, 75, 105))]
@@ -118,13 +122,12 @@ def animal_balloon():
         return spl(n, [[*a, r*.42], [*m1, r], [*m2, r*1.02], [*b, r*.6]], c)
     O, Y, C_, T, U = "#f39b30", "#f4c32e", "#f0764f", "#3fb0bc", "#9a74c6"
     head, neck, hip = (-.036, .196, 0), (-.014, .128, 0), (.078, .146, 0)
-    dog = [seg("snout", head, (-.138, .186, 0), .035, Y), ball("nose_knot", [-.142, .185, 0], .019, Y)]
+    dog = [seg("snout", head, (-.138, .186, 0), .035, Y), ball("nose_knot", [-.15, .185, 0], .022, Y)]
     for s, t in ((1, "r"), (-1, "l")):
-        dog += [seg("ear_"+t, head, (-.042+.02*s, .305, .036*s), .034, O), seg("front_"+t, neck, (-.07, .032, .046*s), .035, C_),
-                seg("back_"+t, hip, (.118, .033, .045*s), .034, T)]
+        dog += [seg("ear_"+t, head, (-.036+.03*s, .305, .036*s), .033, O), seg("front_"+t, (neck[0]+.016*s, neck[1], .008*s), (-.052+.036*s, .034-.002*s, .046*s), .031, C_),
+                seg("back_"+t, (hip[0]+.014*s, hip[1], .008*s), (.112+.032*s, .035-.002*s, .045*s), .03, T)]
     dog += [seg("neck", head, neck, .031, PINK), seg("body", neck, hip, .031, U), seg("tail", hip, (.116, .238, 0), .029, U),
             seg("tip", (.114, .232, 0), (.128, .29, 0), .0085, U)]
-    dog += [ball("twist_"+str(i), list(p), .026, c) for i, (p, c) in enumerate([(head, PINK), (neck, PINK), (hip, U)])]
     return "Twisted balloon dog with coloured sausage segments", [layer("Latex", "latex", dog, rough=.16, hollow=True)], {"mount": "surface", "setting": ["home"], "depicts": "dog"}
 
 
@@ -155,22 +158,22 @@ def party_popper():
     bands = [cyl(f"band{i}", [0, .0165*i+.00825, 0], R, .0165, c) for i, c in enumerate(cols)]
     bands += [cyl("lip", [0, .132, 0], R+.0022, .007, RED, round=.3), cyl("end", [0, .003, 0], R+.0022, .008, RED, round=.3),
               cyl("bore", [0, .13, 0], R-.004, .05, "#7a3a3a", mode="sub")]
-    a = math.radians(48); ux, uy = math.sin(a), math.cos(a); base = (-.075, .02, 0)
+    a = math.radians(48); ux, uy = math.sin(a), math.cos(a); base = (-.07, .07, 0)
     tube = grp("tube", bands, at=list(base), rotate=[0, 0, -48])
-    at = lambda s: (base[0]+ux*s, base[1]+uy*s, 0)
-    mouth = at(.112); pull = at(.0)
-    string = bent("pull", [pull, (-.105, .004, .0), (-.135, .004, .018), (-.14, .004, -.016), (-.108, .004, -.014), (pull[0], pull[1]-.004, 0)], .0028, "#e8e4da", f=.015)
-    paths = [([mouth, (.04, .15, .012), (.075, .16, .022), (.10, .125, .03), (.09, .08, .028), (.11, .045, .036), (.10, .004, .04)], PINK),
-             ([mouth, (.03, .175, -.008), (.055, .205, -.012), (.095, .198, -.02), (.125, .155, -.02), (.118, .11, -.03), (.145, .075, -.035)], BLUE),
-             ([mouth, (.055, .125, -.004), (.085, .11, .004), (.125, .10, -.004), (.14, .06, .006), (.165, .035, -.004), (.17, .004, .004)], YELLOW),
-             ([mouth, (.01, .17, .02), (.025, .215, .026), (.06, .235, .018)], GREEN)]
-    streams, bits = [], []
+    mouth = (base[0]+ux*.118, base[1]+uy*.118, 0)
+    string = bent("pull", [base, (-.092, .05, 0), (-.128, .034, 0), (-.142, .006, 0), (-.118, .004, 0), (-.088, .026, 0), (base[0]+.002, base[1]-.008, 0)], .0032, "#e8e4da", f=.02)
     pal = [RED, GREEN, YELLOW, BLUE, PINK, ORANGE, PURPLE, TEAL]
-    for k, (p, c) in enumerate(paths):
-        streams.append(bent(f"streamer{k}", p, .0032, c, f=.02))
-        for i, q in enumerate(p[1:]):
-            x, y, z = q; y = max(y, .004)
-            bits.append(box(f"confetti{k}_{i}", [x+.006*(-1)**i, y+.004, z], [.014, .004, .011], pal[(k*3+i) % 8], rotate=[35+40*i, 50*k+30*i, 20*(i+k)]))
+    streams, bits = [], []
+    for k, (deg, ln, z) in enumerate([(100, .11, .03), (74, .13, -.025), (52, .15, .015), (30, .12, -.03), (10, .12, .02), (48, .09, .045), (85, .08, -.04)]):
+        t = math.radians(deg); dx, dy = math.sin(t), math.cos(t)
+        pts = []
+        for i in range(9):
+            u = i/8; w = .011*math.sin(u*math.pi*3)
+            pts.append((mouth[0]+dx*ln*u-dy*w, mouth[1]+dy*ln*u+dx*w, z*u))
+        streams += [rod(f"streamer{k}_{i}", p, q, .0031, pal[k % 8], round_=1) for i, (p, q) in enumerate(zip(pts, pts[1:]))]
+        for j, i in enumerate((4, 6, 8)):
+            x, y, zz = pts[i]
+            bits.append(box(f"confetti{k}_{j}", [x+.005*(-1)**(j+k), y+.004, zz], [.016, .005, .013], pal[(k*3+j+1) % 8], rotate=[35+40*j, 50*k+30*j, 20*(j+k)]))
     return "Party popper: striped paper tube with a pull loop, curled streamers and confetti bursting from it", [
         layer("Cardboard", "cardboard", [tube], rough=.45, hollow=True), layer("Paper", "paper", streams+bits), layer("Cotton", "cotton", [string])], {"mount": "surface", "setting": ["home"]}
 
@@ -227,14 +230,11 @@ def goodie_bag():
     A, B, C_, D_, TW = "#8ecbd0", "#eda3bd", "#f1d378", "#b7a2d8", "#d8b98c"
     body = [bx("body", -.11, .11, 0, .26, -.05, .05, A, round=.03), bx("inside", -.105, .105, .006, .3, -.045, .045, A, mode="sub"),
             bx("fold", -.14, .14, .11, .116, -.006, .006, A, mode="sub", mirror="x") if False else bx("fold", .106, .13, .0, .3, -.004, .004, A, mode="sub", mirror="x")]
-    def patch(n, pts, c, z0, z1): return grp(n, [poly("shape", pts, z0, z1, c), bx("keep", -.108, .108, .003, .257, -.06, .06, c, mode="intersect")])
+    def patch(n, x, y, w, h, c, z): return grp(n, [ball("oval", [x, y, z], [w, h, .4 if False else w], c), bx("face", -.108, .108, .003, .257, z-.0032 if z > 0 else z-.002, z+.002 if z > 0 else z+.0032, c, mode="intersect")])
     patches = []
-    for s, z0, z1 in (("f", .046, .0512), ("b", -.0512, -.046)):
-        patches += [patch("pink"+s, [(-.11, .13), (.02, .26), (-.06, .26), (-.11, .22)], B, z0, z1),
-                    patch("pink2"+s, [(.03, .13), (.11, .17), (.11, .26), (.05, .25)], B, z0, z1),
-                    patch("yellow"+s, [(.0, .0), (.11, .0), (.11, .12), (.05, .09)], C_, z0, z1),
-                    patch("yellow2"+s, [(-.07, .10), (-.01, .08), (.04, .15), (-.03, .19)], C_, z0, z1),
-                    patch("lilac"+s, [(-.11, .0), (-.04, .0), (-.02, .05), (-.11, .09)], D_, z0, z1)]
+    for s, z in (("f", .049), ("b", -.049)):
+        patches += [patch("pink"+s, -.055, .205, .12, .12, B, z), patch("yellow"+s, .05, .07, .13, .12, C_, z), patch("lilac"+s, -.065, .05, .1, .1, D_, z),
+                    patch("pink2"+s, .07, .185, .085, .085, B, z), patch("yellow2"+s, -.01, .132, .075, .075, C_, z)]
     handles = [bent("handle"+s, [[-.047, .235, z], [-.047, .31, z], [-.025, .345, z], [.025, .345, z], [.047, .31, z], [.047, .235, z]], .0042, TW, f=.03) for s, z in (("_f", .044), ("_b", -.044))]
     tissue = [bx("fill", -.107, .107, .215, .232, -.047, .047, WHITE)]
     for i, (x, z, w, h, rz, ry, c) in enumerate([(-.065, .012, .048, .10, 24, -15, D_), (-.03, -.02, .05, .12, 8, 10, B), (.0, .018, .046, .085, -6, 0, B),
@@ -348,7 +348,7 @@ def greeting_card():
 @piece("karaoke_machine")
 def karaoke_machine():
     # speaker box 36 x 22 x 14 cm, microphone lying on top, 29 cm
-    K, D, M, S_, G = "#24262b", "#383b42", "#aeb3ba", "#c9cdd2", "#6c717a"
+    K, D, M, S_, G = "#3d4048", "#565b65", "#b8bdc4", "#d3d7dc", "#828791"
     case = [bx("case", -.18, .18, .008, .225, -.07, .07, K, round=.22), bx("speaker_bay", -.158, .158, .028, .142, .056, .09, K, mode="sub", round=.12),
             bx("feet", .11, .145, 0, .014, -.055, .055, D, round=.2, mirror="x")]
     bay = [bx("baffle", -.158, .158, .028, .142, .05, .058, D)]

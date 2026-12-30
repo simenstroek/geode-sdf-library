@@ -132,9 +132,9 @@ def wooden_block_tower_game():
             off = (i-1)*.0251; push = .006 if (L, i) in ((5, 2), (10, 0), (15, 1)) else 0
             sx, sz = (.0249, .075) if L % 2 == 0 else (.075, .0249)
             x, z = (off, push) if L % 2 == 0 else (push, off)
-            blocks.append(box(f"b{L}_{i}", [x, .015*L+.0075, z], [sx, .0151, sz], ("#e8c590" if L % 2 == 0 else "#cf9f66"), round=.0017))
-    loose = [grp("l1", [box("b", [0, .0075, 0], [.025, .015, .075], C[1], round=.0012)], at=[.052, 0, .028], rotate=[0, 28, 0]),
-             grp("l2", [box("b", [0, .0075, 0], [.025, .015, .075], C[0], round=.0012)], at=[.075, 0, .004], rotate=[0, -20, 0])]
+            blocks.append(box(f"b{L}_{i}", [x, .015*L+.0075, z], [sx, .0151, sz], ("#e8c590" if L % 2 == 0 else "#cf9f66"), round=.14))
+    loose = [grp("l1", [box("b", [0, .0075, 0], [.025, .015, .075], C[1], round=.14)], at=[.052, 0, .028], rotate=[0, 28, 0]),
+             grp("l2", [box("b", [0, .0075, 0], [.025, .015, .075], C[0], round=.14)], at=[.075, 0, .004], rotate=[0, -20, 0])]
     return "Tower of wooden blocks, several pulled out, two lying at its foot", [layer("Wood", "lumber", blocks+loose)], {"mount": "surface"}
 
 
@@ -158,8 +158,8 @@ def bingo_card():
 def tic_tac_toe():
     # wooden board 25 cm with grooves, rings and crosses
     B, P_ = "#e5c696", "#a86c3f"
-    board = [bx("board", -.125, .125, 0, .022, -.125, .125, B, round=.006)]
-    lines = [bx("gx", -.111, .111, .018, .0226, -.041, -.036, "#9a6b42", mirror="z"), bx("gz", -.041, -.036, .018, .0229, -.111, .111, "#9a6b42", mirror="x")]
+    board = [bx("board", -.125, .125, 0, .022, -.125, .125, B, round=.25)]
+    lines = [bx("gx", -.111, .111, .018, .0240, .036, .041, "#9a6b42", mirror="z"), bx("gz", .036, .041, .018, .0243, -.111, .111, "#9a6b42", mirror="x")]
     g = .077
     men = [torus(f"o{i}", [x, .0275, z], .022, .0065, P_) for i, (x, z) in enumerate([(-g, -g), (0, 0), (g, g)])]
     for i, (x, z) in enumerate([(g, -g), (-g, 0), (0, g)][:3]):
@@ -199,8 +199,8 @@ def foosball_table():
 def air_hockey_table():
     # table-top .80 x .44, 12 cm high
     W, DK = "#a8663a", "#2c2c2e"
-    body = [bx("cab", -.40, .40, .022, .110, -.22, .22, W, round=.012), bx("well", -.375, .375, .094, .2, -.195, .195, W, mode="sub")]
-    corner = [grp("corner", [box("c", [0, .066, 0], [.085, .098, .085], DK, round=.028)], at=[.366, 0, .186], mirror="xz"),
+    body = [bx("cab", -.40, .40, .022, .110, -.22, .22, W, round=.15), bx("well", -.375, .375, .094, .2, -.195, .195, W, mode="sub")]
+    corner = [grp("corner", [box("c", [0, .066, 0], [.085, .098, .085], DK, round=.6)], at=[.366, 0, .186], mirror="xz"),
               grp("foot", [cyl("f", [0, .014, 0], .026, .028, DK, round=.2)], at=[.355, 0, .175], mirror="xz"),
               grp("goal", [box("g", [.402, .075, 0], [.022, .046, .17], DK, round=.008), box("slot", [.415, .075, 0], [.02, .016, .12], DK, mode="sub")], mirror="x")]
     face = [bx("surface", -.377, .377, .085, .097, -.197, .197, "#eef0ee")]
@@ -270,7 +270,7 @@ def claw_machine():
              bx("chute_floor", -.35, -.05, .41, .43, .24, .40, SIL),
              grp("feet", [cyl("f", [0, .03, 0], .045, .06, BLACK)], at=[.35, 0, .32], mirror="xz")]
     joy = [cyl("j", [.19, .735, .42], .014, .09, SIL), ball("knob", [.19, .79, .42], .055, RD), bx("shelf", .04, .36, .66, .705, .37, .47, SIL, round=.012), cyl("btn", [.09, .71, .425], .028, .03, "#e7b83e", round=.2)]
-    crane = [bx("rail", -.40, .40, 1.47, 1.51, -.05, -.01, SIL, round=.004), bx("trolley", .02, .16, 1.43, 1.515, -.085, .025, "#6f757c", round=.012), bx("hang", -.40, -.37, 1.47, 1.55, -.05, -.01, SIL, mirror="x"),
+    crane = [bx("rail", -.40, .40, 1.47, 1.51, -.05, -.01, SIL, round=.004), bx("trolley", .02, .16, 1.43, 1.515, -.085, .025, "#6f757c", round=.012), bx("hang", .37, .40, 1.47, 1.55, -.05, -.01, SIL, mirror="x"),
              rod("cable", [.09, 1.44, -.03], [.09, 1.25, -.03], .011, "#5b6066"), lathe("hub", [.09, 1.19, -.03], [[.028, 0], [.05, .015], [.05, .055], [.022, .085]], SIL)]
     for i in range(3):
         a = math.radians(i*120+30); ux, uz = math.cos(a), math.sin(a)
