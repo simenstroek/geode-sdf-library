@@ -193,15 +193,15 @@ def banana_plant():
         start = V(0, base, 0)+(d*math.cos(e0r)+UP*math.sin(e0r))*pet
         Rr = long/b; c = 2*Rr*math.sin(b/2); cy = -Rr*math.cos(b/2); sag = Rr+cy
         arc = lambda u, up=0.: (c/2+(Rr+up)*math.sin((u-.5)*b), cy+(Rr+up)*math.cos((u-.5)*b))
-        outline = grp("outline", [ball("oval", [c*.50, 0, 0], [c*1.01, 6, wide], col),
-                                  ball("oval2", [c*.66, 0, 0], [c*.70, 6, wide*.93], col, blend=.05)], mode="intersect")
-        kids = [cyl("outer", [c/2, cy, 0], Rr+.034, wide+.2, col, axis="z"), cyl("inner", [c/2, cy, 0], Rr-.034, wide+.4, col, axis="z", mode="sub"),
+        outline = grp("outline", [ball("oval", [c*.50, 0, 0], [c*.985, 6, wide], col),
+                                  ball("oval2", [c*.64, 0, 0], [c*.68, 6, wide*.93], col, blend=.05)], mode="intersect")
+        kids = [cyl("outer", [c/2, cy, 0], Rr+.042, wide+.2, col, axis="z"), cyl("inner", [c/2, cy, 0], Rr-.042, wide+.4, col, axis="z", mode="sub"),
                 box("above", [c/2, 2+min(0, sag)-.12, 0], [c+.4, 4, wide+.3], col, mode="intersect"), outline]
-        for j, (u, sd) in enumerate(((.36, 1), (.60, -1), (.74, 1))[:3]):
+        for j, (u, sd) in enumerate(((.36, 1), (.60, -1), (.74, 1))[:0 if i in (5, 6, 7, 8) else 3]):
             u += .05*((i % 3)-1); x, y = arc(u)
-            kids.append(box(f"tear{j}", [x+.07, y, sd*wide*.38], [.028, .5, wide*.50], col, mode="sub", rotate=[0, sd*32, 0]))
+            kids.append(box(f"tear{j}", [x+.07, y, sd*wide*.38], [.034, .5, wide*.46], col, mode="sub", rotate=[0, sd*32, 0]))
         rb = spl("midrib", [(*arc(u, .030), 0, r) for u, r in ((0, .040), (.3, .030), (.62, .022), (.96, .012))], rib, .012)
-        rb["points"] = [[*arc(u, .022), 0, r] for u, r in ((0, .042), (.3, .033), (.62, .024), (.95, .012))]
+        rb["points"] = [[*arc(u, .022), 0, r] for u, r in ((0, .042), (.3, .033), (.62, .026), (.97, .028))]
         tilt = e0-bend/2
         leaves.append(grp(f"leaf{i}", [grp("blade", [grp("roll", [grp("turn", [grp("shell", kids), rb], rotate=[0, 0, -bend/2])], rotate=[44*math.cos(math.radians(az))*(1-e0/160), 0, 0])], rotate=[0, 0, e0])], at=R(start), rotate=[0, az, 0]))
         mid = V(0, base, 0)+(d*math.cos(e0r)*.45+UP*math.sin(e0r)*.62)*pet
@@ -294,10 +294,10 @@ def fern():
     def one(i, az, out, up, drop, c):
         "an arched blade (ring) with a pointed outline, sawn into leaflets by one repeated cut on each side"
         a_, b_ = V(0, 2.2, 0), V(out, 2.2+up-drop, 0); ch = b_-a_; cl = np.linalg.norm(ch); tilt = math.degrees(math.atan2(ch[1], ch[0]))
-        sag = min(cl*.42, up*.80+drop*.20); Rr = (cl*cl/4+sag*sag)/(2*sag); cy = sag-Rr; w = g.uniform(.95, 1.15); n = 11; dx = cl*.92/n
-        outline = grp("outline", [ball("oval", [cl*.53, 0, 0], [cl*1.08, 9, w], c), ball("point", [cl*.34, 0, 0], [cl*1.45, 9, w*1.05], c, mode="intersect")])
-        saw = grp("saw", [grp("cut", [box("v", [0, 0, w*.50], [dx*.36, 6, w*.80], c, rotate=[0, 36, 0])], mirror="z")], at=[cl*.11, 0, 0], mode="sub", repeat=lin(n, 1, 1, dx, 0, 0))
-        shell = grp("shell", [cyl("outer", [cl/2, cy, 0], Rr+.065, w+.3, c, axis="z"), cyl("inner", [cl/2, cy, 0], Rr-.065, w+.6, c, axis="z", mode="sub"),
+        sag = min(cl*.42, up*.80+drop*.20); Rr = (cl*cl/4+sag*sag)/(2*sag); cy = sag-Rr; w = g.uniform(1.15, 1.35); n = 9; dx = cl*.76/n
+        outline = grp("outline", [ball("lens_a", [cl*.5, 0, w*.5], [cl*1.17, 9, 2*w], c), ball("lens_b", [cl*.5, 0, -w*.5], [cl*1.17, 9, 2*w], c, mode="intersect")], mode="intersect")
+        saw = grp("saw", [grp("cut", [box("v", [0, 0, w*.50], [dx*.36, 6, w*.80], c, rotate=[0, 30, 0])], mirror="z")], at=[cl*.62, 0, 0], mode="sub", repeat=lin(n, 1, 1, dx, 0, 0))
+        shell = grp("shell", [cyl("outer", [cl/2, cy, 0], Rr+.08, w+.3, c, axis="z"), cyl("inner", [cl/2, cy, 0], Rr-.08, w+.6, c, axis="z", mode="sub"),
                               box("above", [cl/2, 3-.25, 0], [cl+.5, 6, w+.4], c, mode="intersect"), outline, saw])
         arc = lambda u: (cl/2+(Rr+.05)*math.sin((u-.5)*2*math.asin(min(1, cl/2/Rr))), cy+(Rr+.05)*math.cos((u-.5)*2*math.asin(min(1, cl/2/Rr))), 0)
         rb = T("rib", [(*arc(u), r) for u, r in ((0, .085), (.36, .062), (.70, .045), (.97, .025))], "#79a83e", .02)

@@ -1,0 +1,118 @@
+{
+ "id": "speedboat",
+ "name": "Speedboat",
+ "culture": "vehicles",
+ "category": "props/vehicles",
+ "brief": "Speedboat.",
+ "layers": [
+  "Plastic",
+  "Cloth_seats",
+  "Plastic_dash",
+  "Clear_glass",
+  "Aluminium",
+  "Plastic_wheel",
+  "Plastic_motor",
+  "Aluminium_prop"
+ ],
+ "dims_m": [
+  3.208,
+  2.941,
+  8.02
+ ],
+ "candidate": "c01",
+ "made": "2026-12-30",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "speedboat",
+  "aka": [
+   "motorboat",
+   "boat",
+   "powerboat",
+   "motor boat"
+  ],
+  "mount": "water",
+  "setting": [
+   "harbour"
+  ],
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Cloth_seats": {
+    "material": "cloth"
+   },
+   "Plastic_dash": {
+    "material": "plastic"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Aluminium": {
+    "material": "aluminium"
+   },
+   "Plastic_wheel": {
+    "material": "plastic"
+   },
+   "Plastic_motor": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Aluminium_prop": {
+    "material": "aluminium"
+   }
+  },
+  "parts": {
+   "steering_wheel": {
+    "layers": [
+     "Plastic_wheel"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.46,
+     1.17,
+     -0.55
+    ],
+    "axis": [
+     0,
+     -0.342,
+     0.94
+    ]
+   },
+   "motor": {
+    "layers": [
+     "Plastic_motor"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.98,
+     -3.55
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "propeller": {
+    "layers": [
+     "Aluminium_prop"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.27,
+     -4.03
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "on": "motor"
+   }
+  }
+ }
+}

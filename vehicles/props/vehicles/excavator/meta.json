@@ -1,0 +1,155 @@
+{
+ "id": "excavator",
+ "name": "Excavator",
+ "culture": "vehicles",
+ "category": "props/vehicles",
+ "brief": "Excavator.",
+ "layers": [
+  "Steel_tracks",
+  "Steel_carriage",
+  "Steel",
+  "Steel_deck",
+  "Clear_glass",
+  "Plastic_lamps",
+  "Steel_boom",
+  "Steel_stick",
+  "Steel_bucket"
+ ],
+ "dims_m": [
+  2.895,
+  5.001,
+  8.292
+ ],
+ "candidate": "c01",
+ "made": "2026-12-30",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "excavator",
+  "aka": [
+   "digger",
+   "backhoe",
+   "construction machine",
+   "crawler excavator"
+  ],
+  "mount": "ground",
+  "setting": [
+   "road",
+   "factory"
+  ],
+  "layers": {
+   "Steel_tracks": {
+    "material": "steel"
+   },
+   "Steel_carriage": {
+    "material": "steel"
+   },
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ],
+    "hollow": true
+   },
+   "Steel_deck": {
+    "material": "steel"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Plastic_lamps": {
+    "material": "plastic"
+   },
+   "Steel_boom": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_stick": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_bucket": {
+    "material": "steel"
+   }
+  },
+  "style": [
+   "industrial"
+  ],
+  "parts": {
+   "turret": {
+    "layers": [
+     "Steel",
+     "Steel_deck",
+     "Clear_glass",
+     "Plastic_lamps"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     1.05,
+     -0.1
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "boom": {
+    "layers": [
+     "Steel_boom"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.02,
+     1.55,
+     0.55
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "on": "turret"
+   },
+   "stick": {
+    "layers": [
+     "Steel_stick"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.02,
+     3.75,
+     4.3
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "on": "boom"
+   },
+   "bucket": {
+    "layers": [
+     "Steel_bucket"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.02,
+     1.1,
+     4.95
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "on": "stick"
+   }
+  }
+ }
+}

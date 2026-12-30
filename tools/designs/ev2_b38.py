@@ -383,6 +383,256 @@ def speedboat():
           "propeller": part(["Aluminium_prop"], "spin", [0, .27, Z - .31], [0, 0, 1], on="motor")}, setting=("harbour",), mount="water")
 
 
+# ------------------------------------------------------------------ jet ski
+def jet_ski():
+    red, red2, blk, blk2, gr, gr2, sil, wh = "#d2201f", "#a81618", "#202226", "#34373c", "#8f969d", "#646a72", "#cfd4d8", "#eef0f0"
+    low = Hull(1.62, .61, .60, .66, .60, 2.3, .41, .09, stern=-1.40)
+    black = grp("hull", [low.body("keel", blk), low.top(blk2)])
+    strake = low.rail("bumper", blk2, .05, .06, .022)
+    def deckbody(n, c, grow=0, y1=.62):
+        return grp(n, [*plan(c, 1.56, .585, grow, y=.55), box("stern", [0, .55, -.0], [2, 3, 2.74 + 2 * grow], c, mode="intersect", round=0),
+                       ball("crown", [0, .30, .05], [1.30 + 2 * grow, .72 + 2 * grow, 3.55], c, mode="intersect"), box("under", [0, .39 + 2, 0], [2, 4, 5], c, mode="intersect", round=0)])
+    wells = [rbox("well", [.46, .70, -.62], [.30, .50, 1.25], blk2, .10, mode="sub", mirror="x")]
+    # the long engine hump under the seat and the pointed front cowl with its dash tower
+    hump = grp("hump", [ball("spine", [0, .50, -.50], [.56, .46, 1.95], red), ball("tail", [0, .50, -1.02], [.52, .40, .80], red, blend=.08)])
+    cowl = grp("cowl", [ball("nose", [0, .54, .55], [.82, .42, 1.62], red), ball("tower", [0, .70, .30], [.54, .50, .86], red, blend=.10),
+                        rbox("edge", [.20, .72, .72], [.10, .06, .80], red, .03, rotate=[14, 9, 0], mirror="x", blend=.05)])
+    vents = [rbox("vent", [.31, .68, .62], [.06, .07, .46], blk, .03, rotate=[13, 12, -30], mirror="x"),
+             rbox("flash", [.325, .625, .55], [.035, .035, .60], sil, .015, rotate=[9, 12, -30], mirror="x"),
+             ball("hood_dark", [0, .735, .86], [.30, .14, .62], blk2, rotate=[14, 0, 0]),
+             rbox("side_stripe", [.525, .47, .28], [.04, .045, 1.0], sil, .018, rotate=[-2, 6.5, 0], mirror="x"),
+             grp("eyes", [rbox("lamp", [.14, .555, 1.265], [.16, .055, .07], sil, .02, rotate=[0, 26, 0])], mirror="x"),
+             rbox("intake", [.56, .50, -1.0], [.06, .07, .36], blk, .025, mirror="x")]
+    red_ = [grp("deck", [deckbody("shell", red), *wells]), grp("body", [hump, cowl, *[dict(w) for w in wells]]), *vents]
+    screen = [rbox("screen", [0, .99, .50], [.38, .22, .035], blk, .015, rotate=[-48, 0, 0]), ball("screen_base", [0, .89, .50], [.40, .16, .34], blk)]
+    seat = [ball("rider", [0, .76, -.36], [.42, .26, .95], gr), rbox("front_pad", [0, .80, -.16], [.34, .20, .44], gr, .09, rotate=[-12, 0, 0]),
+            rbox("pillion", [0, .86, -.86], [.38, .24, .52], gr, .11), rbox("back_lip", [0, .93, -1.08], [.34, .18, .16], sil, .075, rotate=[-22, 0, 0]),
+            rbox("seam", [0, .93, -.55], [.6, .25, .03], gr2, .01, mode="seam", blend=.02), rbox("base", [0, .68, -.62], [.46, .12, 1.25], blk2, .05),
+            rod("grab", (-.19, .72, -1.30), (.19, .72, -1.30), .03, blk, round=1), rod("grab_leg", (.19, .72, -1.30), (.19, .65, -1.12), .028, blk, mirror="x")]
+    mats_ = [rbox("mat", [.46, .46, -.66], [.24, .035, 1.0], blk, .012, mirror="x"), rbox("boarding", [0, .60, -1.29], [.62, .035, .22], blk, .012),
+             cyl("nozzle", [0, .24, -1.44], .11, .18, gr2, axis="z", round=.15), cyl("nozzle_bore", [0, .24, -1.56], .065, .1, blk, axis="z", mode="sub"),
+             rbox("sponson", [.42, .22, -1.02], [.09, .07, .75], blk2, .03, mirror="x")]
+    bars = [cyl("column", [0, .99, .24], .055, .26, blk, rotate=[-25, 0, 0]), rbox("pad", [0, 1.11, .18], [.24, .09, .16], blk2, .04, rotate=[-20, 0, 0]),
+            rod("bar", (0, 1.11, .19), (.36, 1.13, .09), .03, blk2, mirror="x"), rod("grip", (.24, 1.122, .123), (.40, 1.132, .079), .045, blk, round=.6, mirror="x"),
+            rod("stalk", (.14, 1.12, .17), (.26, 1.22, .24), .018, blk, mirror="x"), rbox("mirror", [.28, 1.22, .24], [.12, .07, .05], blk, .025, mirror="x")]
+    layers = [L("Plastic_hull", [black, strake], .35), L("Plastic", red_, .2, .1), L("Leather_seat", seat, .65), L("Plastic_screen", screen, .15),
+              L("Rubber", mats_, .85), L("Plastic_bars", bars, .4)]
+    make("jet_ski", "Personal watercraft: black pointed hull with a bumper rail and flat stern, red sculpted deck with footwells and silver flashes, grey two-up seat, grab handle, jet nozzle and handlebars.",
+         ["water scooter", "personal watercraft", "waverunner", "water bike"], {"Plastic_hull": {"material": "plastic", "hollow": True}, "Plastic": {"material": "plastic", "hollow": True},
+          "Leather_seat": "leather", "Plastic_screen": "plastic", "Rubber": "rubber", "Plastic_bars": "plastic"}, layers,
+         {"handlebars": part(["Plastic_bars"], "spin", [0, .92, .27], [0, .906, -.423])}, setting=("harbour",), mount="water")
+
+
+# ------------------------------------------------------------------ golf cart
+def golf_cart():
+    wh, wh2, cr, cr2, dk, dk2, gr, al = "#f1f1ec", "#d8d9d4", "#e9e0c8", "#d6cbac", "#25272a", "#3a3d41", "#6c7075", "#c4c8cc"
+    R, FA, RA = .23, .80, -.72
+    arch = lambda z, c: cyl("arch", [0, R, z], R + .05, 3, c, axis="x", mode="sub")
+    # front cowl: rounded nose sloping up to the dash
+    front = grp("cowl", [span("shell", 1.04, .28, .94, .30, 1.20, wh, .17), cut_line("hood", (1.20, .70), (.52, .95), wh), arch(FA, dk),
+                         box("front_round", [0, .6, -.05], [1.55, 2, 2.55], wh, mode="intersect", round=.0)])
+    fenders = grp("fender_f", [cyl("o", [.50, R, FA], R + .115, .20, wh, axis="x", round=.25), cyl("i", [.50, R, FA], R + .045, .4, dk, axis="x", mode="sub"),
+                               box("low", [.50, R - .42, FA], [.4, 1.0, 1.0], dk, mode="sub")], mirror="x")
+    rear = grp("rear", [span("shell", 1.14, .30, .76, -1.12, -.30, wh, .14), arch(RA, dk), cyl("flare", [0, R, RA], R + .11, 3, dk2, axis="x", mode="seam", blend=.02),
+                        rbox("locker", [.575, .53, -.42], [.03, .24, .16], wh2, .02, mode="seam", blend=.012, mirror="x")])
+    floor = [span("deck", .98, .26, .34, -.45, .55, dk, .025), rbox("rocker", [.52, .28, .05], [.09, .10, .90], wh, .035, mirror="x"),
+             rbox("mat", [0, .345, .1], [.86, .02, .62], dk2, .008), span("kick", .96, .28, .88, .28, .36, dk2, .03)]
+    bumpers = [rbox("bumper_f", [0, .31, 1.18], [1.02, .15, .14], dk, .06), rbox("bumper_r", [0, .34, -1.13], [1.12, .13, .10], dk, .045)]
+    lamps = [grp("head", [rbox("bezel", [.33, .66, 1.175], [.23, .13, .09], dk, .04), rbox("lamp", [.33, .66, 1.205], [.17, .085, .05], "#e9f1f4", .025)], mirror="x"),
+             rbox("tail", [.47, .62, -1.125], [.09, .12, .03], "#b8322a", .012, mirror="x")]
+    badge = [rbox("panel_line", [0, .80, .88], [.55, .5, .46], wh2, .08, mode="seam", blend=.012)]
+    front["children"] += badge
+    dash = [rbox("dash", [0, .94, .48], [.98, .16, .24], dk, .06), rod("column", (.28, .84, .44), (.28, 1.06, .24), .028, dk2),
+            rbox("cup", [-.3, .985, .46], [.14, .06, .14], dk2, .025)]
+    steer = [grp("ring", [cyl("rim", [0, 0, 0], .165, .034, dk, round=.8), cyl("hole", [0, 0, 0], .125, .1, dk, mode="sub"), box("spoke", [0, 0, 0], [.27, .022, .035], dk),
+                          box("spoke2", [0, 0, .07], [.035, .022, .14], dk), cyl("boss", [0, .006, 0], .045, .04, dk2, round=.4)], at=[.28, 1.075, .225], rotate=[-48, 0, 0])]
+    # bench seat and a rear-facing seat behind it
+    seats = [rbox("cushion", [0, .80, -.40], [1.02, .14, .46], cr, .065), rbox("cushion_line", [0, .84, -.40], [.02, .1, .5], cr2, .005, mode="seam", blend=.014),
+             grp("backrest", [rbox("pad", [.25, 0, 0], [.47, .27, .13], cr, .06, mirror="x")], at=[0, 1.14, -.65], rotate=[-10, 0, 0]),
+             rbox("rear_cushion", [0, .87, -1.02], [.94, .11, .34], cr, .05)]
+    bases = [rbox("base", [0, .655, -.42], [1.04, .20, .40], wh, .04), rbox("rear_base", [0, .775, -1.0], [.80, .10, .28], dk2, .03)]
+    irons = [rod("back_post", (.52, .70, -.62), (.53, 1.22, -.73), .025, dk, mirror="x"),
+             rod("arm", (.54, 1.02, -.68), (.54, 1.0, -.40), .022, dk, mirror="x"), rod("arm_post", (.54, 1.0, -.40), (.53, .72, -.34), .022, dk, mirror="x"),
+             rod("rack_a", (.50, .70, -1.08), (.50, 1.12, -1.20), .022, dk, mirror="x"), rod("rack_b", (.50, 1.12, -1.20), (.50, 1.12, -.72), .022, dk, mirror="x"),
+             rod("rack_c", (-.50, 1.12, -1.20), (.50, 1.12, -1.20), .022, dk), rod("foot", (-.45, .44, -1.22), (.45, .44, -1.22), .028, dk),
+             rod("foot_leg", (.45, .44, -1.22), (.45, .60, -1.08), .024, dk, mirror="x")]
+    roof = [rbox("canopy", [0, 1.83, -.18], [1.26, .085, 1.72], cr, .04), rbox("crown", [0, 1.872, -.18], [1.10, .06, 1.52], cr, .03),
+            rbox("trim", [0, 1.792, -.18], [1.20, .035, 1.64], dk2, .012)]
+    posts = [rod("front_low", (.51, .88, .60), (.55, 1.34, .46), .027, dk, mirror="x"), rod("front_high", (.55, 1.34, .46), (.55, 1.80, .30), .027, dk, mirror="x"),
+             rod("rear_post", (.53, 1.20, -.72), (.55, 1.80, -.80), .027, dk, mirror="x"), rod("cross", (-.55, 1.34, .46), (.55, 1.34, .46), .02, dk)]
+    tilt = -math.degrees(math.atan2(.16, .46))
+    screen = [rbox("glass_low", [0, 1.14, .53], [1.07, .40, .022], "#56666e", .008, rotate=[-17, 0, 0]),
+              rbox("glass_high", [0, 1.57, .385], [1.07, .44, .022], "#64757d", .008, rotate=[round(tilt, 2), 0, 0])]
+    wl, wp, wm = wheels([(.51, R, FA), (-.51, R, FA), (.53, R, RA), (-.53, R, RA)], R, .19, "#dfe2e4", "#8e9296", holes=5, rr=.57)
+    axles = [rod("axle_f", (-.5, R, FA), (.5, R, FA), .045, dk), rod("axle_r", (-.52, R, RA), (.52, R, RA), .055, dk),
+             rbox("sub_f", [0, .30, .80], [.4, .14, .2], dk, .03), rbox("sub_r", [0, .29, -.72], [.5, .14, .3], dk, .03)]
+    layers = [L("Plastic", [front, fenders, rear, floor[1], *bases], .3, .1), L("Plastic_trim", [floor[0], floor[2], floor[3], *bumpers, *dash, roof[2]], .6),
+              L("Steel", [*irons, *posts, *axles], .4, .5), L("Plastic_lamps", lamps, .2), L("Leather_seats", seats, .7), L("Plastic_roof", roof[:2], .35),
+              L("Clear_glass", screen, .08, .1), L("Plastic_wheel", steer, .5), *wl]
+    mats = {"Plastic": {"material": "plastic", "hollow": True}, "Plastic_trim": "plastic", "Steel": PAINT("steel"), "Plastic_lamps": "plastic", "Leather_seats": "leather",
+            "Plastic_roof": "plastic", "Clear_glass": "clear_glass", "Plastic_wheel": "plastic", **wm}
+    make("golf_cart", "Electric golf cart: white rounded cowl and rear body, open floor, cream two-seat bench with a rear-facing seat, steering wheel, two-part windscreen and a cream canopy on four posts.",
+         ["golf buggy", "buggy", "club car", "electric cart"], mats, layers,
+         {**wp, "steering_wheel": part(["Plastic_wheel"], "spin", [.28, 1.075, .225], [0, .669, -.743])}, setting=("garden", "road"))
+
+
+# ------------------------------------------------------------------ excavator
+def beam(n, a, b, ha, hb, w, c, ov=0, **k):
+    "box girder in the side view from a to b (z, y), height ha at a and hb at b, width w"
+    (z1, y1), (z2, y2) = a, b; dz, dy = z2 - z1, y2 - y1; l = math.hypot(dz, dy)
+    big, small = (ha, hb) if ha >= hb else (hb, ha)
+    if ha < hb: z1, y1, z2, y2, dz, dy = z2, y2, z1, y1, -dz, -dy
+    ang = math.degrees(math.atan2(dz, dy))          # local +Y from the thick end to the thin end
+    kids = [box("girder", [0, 0, 0], [w, l + ov, big], c, cone=round(1 - small / big, 3), round=.06)]
+    return grp(n, kids, at=[k.pop("x", 0), round((y1 + y2) / 2, 4), round((z1 + z2) / 2, 4)], rotate=[round(ang, 3), 0, 0], **k)
+
+
+def excavator():
+    ye, ye2, dk, dk2, st, stl, gl, rub = "#e8ac14", "#c8900c", "#24262a", "#3b3e42", "#5d564e", "#c3c7ca", "#2c3c42", "#332f2b"
+    TX, ZF, ZR, RT = 1.05, 1.55, -1.55, .46
+    # crawler tracks: a stadium belt with grouser bars, sprocket, idler and rollers
+    def stadium(n, r, w, c, **k):
+        return grp(n, [box("mid", [0, 0, 0], [w, 2 * r, ZF - ZR], c), cyl("f", [0, 0, ZF], r, w, c, axis="x"), cyl("a", [0, 0, ZR], r, w, c, axis="x")], **k)
+    belt = grp("belt", [stadium("outer", RT, .50, rub), stadium("inner", RT - .09, .9, dk, mode="sub")], at=[TX, RT + .03, 0])
+    n = 13; p = (ZF - ZR) / n
+    pads = [box("pad_top", [TX, 2 * RT + .03, 0], [.52, .06, .13], dk2, repeat=lin(1, 1, n, 0, 0, p), round=.15),
+            box("pad_low", [TX, .03, 0], [.52, .06, .13], dk2, repeat=lin(1, 1, n, 0, 0, p), round=.15)]
+    for z, s, nm in ((ZF, 1, "f"), (ZR, -1, "a")):
+        for i in range(1, 6):
+            a = math.radians(i * 30)
+            pads.append(box(f"pad_{nm}{i}", [TX, RT + .03 + RT * math.cos(a), z + s * RT * math.sin(a)], [.52, .06, .13], dk2, rotate=[s * i * 30, 0, 0], round=.15))
+    gear = []
+    for z, nm in ((ZF, "idler"), (ZR, "sprocket")):
+        gear += [cyl(nm, [TX, RT + .03, z], RT - .07, .26, st, axis="x", round=.1), cyl(nm + "_dish", [TX + .17, RT + .03, z], .25, .12, dk, axis="x", mode="sub"),
+                 cyl(nm + "_hub", [TX + .1, RT + .03, z], .13, .12, st, axis="x", round=.3),
+                 grp(nm + "_bolts", [ball("bolt", [0, 0, 0], .06, dk2)], at=[TX + .11, RT + .03, z], repeat=rad(8, .30, "x"))]
+    gear += [cyl("roller", [TX, .25, 0], .15, .28, st, axis="x", round=.2, repeat=lin(1, 1, 4, 0, 0, .55)), rbox("frame", [TX - .02, .45, 0], [.30, .30, 2.7], dk, .06),
+             cyl("carrier", [TX, .80, 0], .08, .26, st, axis="x", round=.2, repeat=lin(1, 1, 2, 0, 0, 1.0))]
+    under = [grp("Track", [belt, *pads, *gear], mirror="x"), rbox("car_body", [0, .55, 0], [1.7, .40, 1.5], dk, .1), cyl("swing_ring", [0, .90, -.1], .82, .34, dk2, round=.08)]
+    # upper works: deck, engine house with a round counterweight, cab on the left (+x), tank on the right
+    deck = rbox("deck", [0, 1.14, -.20], [2.60, .20, 3.0], dk2, .05)
+    house = grp("house", [span("shell", 2.60, 1.20, 2.12, -2.35, -.55, ye, .22), cyl("tail_round", [0, 1.6, .35], 2.75, 3, ye, mode="intersect", round=.05),
+                          span("weight_line", 2.7, 1.2, 2.15, -3.0, -1.72, ye2, .01, mode="seam", blend=.025),
+                          rbox("grille", [1.30, 1.66, -1.25], [.08, .50, .62], dk, .03, mode="sub"),
+                          rbox("slat", [1.265, 1.66, -1.25], [.04, .05, .58], ye2, .012, repeat=lin(1, 4, 1, 0, .12, 0)),
+                          rbox("hatch", [-1.30, 1.62, -1.2], [.1, .6, .8], ye2, .04, mode="seam", blend=.02)])
+    side = [rbox("tank", [-.82, 1.55, .35], [.92, .72, 1.20], ye, .12), rbox("tank_lid", [-.82, 1.93, .1], [.22, .06, .22], dk2, .025),
+            rbox("box", [.55, 1.42, -.45], [1.45, .42, .5], ye, .08), rbox("hood", [-.25, 2.18, -1.35], [1.5, .14, 1.2], ye, .06),
+            rbox("cooler", [.45, 2.22, -1.75], [.7, .12, .5], dk2, .04), cyl("exhaust", [-.75, 2.42, -1.65], .085, .5, dk2, round=.12),
+            rod("handrail", (-1.26, 2.20, -.35), (-1.26, 2.20, .85), .025, dk), rod("post", (-1.26, 1.88, -.30), (-1.26, 2.20, -.35), .025, dk),
+            rod("post2", (-1.26, 1.88, .80), (-1.26, 2.20, .85), .025, dk)]
+    CX, C0, C1 = .80, -.40, 1.22
+    cab = grp("cab", [span("shell", .98, 1.22, 2.90, C0, C1, ye, .14, cx=CX), cut_line("front_top", (1.23, 2.30), (1.05, 2.92), ye),
+                      span("win_side", 1.2, 1.90, 2.68, .42, 1.02, dk, .09, cx=CX, mode="sub"), span("win_side2", 1.2, 1.90, 2.68, -.26, .30, dk, .09, cx=CX, mode="sub"),
+                      span("win_front", .80, 1.55, 2.68, .7, 1.6, dk, .09, cx=CX, mode="sub"), span("win_rear", .76, 1.95, 2.68, -.7, -.1, dk, .06, cx=CX, mode="sub")])
+    cabx = [span("roof", 1.02, 2.86, 2.95, C0 - .02, C1 - .15, dk2, .04, cx=CX), rbox("beacon", [CX + .3, 2.99, -.2], [.13, .12, .13], "#f08a1c", .05),
+            rbox("handle", [1.305, 1.72, .36], [.03, .26, .05], dk, .012)]
+    # the glass sits just inside the openings
+    glass = [span("g_side", .91, 1.86, 2.72, -.30, 1.06, gl, .04, cx=CX), span("g_front", .84, 1.52, 2.70, .60, 1.17, gl, .03, cx=CX), span("g_rear", .78, 1.92, 2.70, C0 + .03, 0, gl, .03, cx=CX)]
+    glass = [grp("panes", [*glass, cut_line("front_top", (1.18, 2.28), (1.00, 2.90), gl)])]
+    seat = [rbox("seat", [CX, 1.75, .2], [.5, .16, .45], dk, .06)]
+    lamps = [rbox("lamp", [-.82, 1.80, .955], [.2, .12, .06], "#e8eef0", .025), rbox("tail", [1.0, 1.55, -2.20], [.22, .14, .1], "#b8322a", .03, mirror="x")]
+    # front linkage in the middle, slightly right of the cab
+    BX = -.02
+    foot, knee, tip = (.55, 1.55), (2.35, 4.45), (4.30, 3.75)
+    boom = [beam("boom_low", foot, knee, .46, .70, .36, ye, .25, x=BX), beam("boom_high", knee, tip, .68, .34, .36, ye, .2, x=BX),
+            cyl("knee", [BX, knee[1] - .03, knee[0]], .33, .36, ye, axis="x", round=.15),
+            cyl("pin_foot", [BX, foot[1], foot[0]], .14, .50, dk2, axis="x", round=.15), cyl("pin_tip", [BX, tip[1], tip[0]], .12, .50, dk2, axis="x", round=.15),
+            grp("lift_ram", [rod("barrel", (.26, 1.30, 1.10), (.26, 2.35, 1.72), .085, ye2), rod("chrome", (.26, 2.30, 1.69), (.26, 3.22, 2.23), .052, stl),
+                             cyl("eye", [.26, 3.25, 2.25], .085, .1, dk2, axis="x", round=.2)], mirror="x"),
+            cyl("ram_pin", [BX, 3.25, 2.25], .06, .62, dk2, axis="x"), cyl("ram_foot", [BX, 1.30, 1.10], .07, .62, dk2, axis="x"),
+            rod("stick_barrel", (BX, 4.72, 2.35), (BX, 4.62, 3.45), .085, ye2), rod("stick_chrome", (BX, 4.63, 3.35), (BX, 4.42, 4.34), .05, stl),
+            rbox("lug", [BX, 4.62, 2.40], [.2, .3, .3], ye, .08)]
+    s0, s1, heel = (4.30, 3.75), (4.95, 1.10), (4.12, 4.45)
+    stick = [beam("stick", s0, s1, .46, .24, .28, ye, .2, x=BX), beam("horn", s0, heel, .42, .2, .28, ye, .15, x=BX),
+             cyl("pin", [BX, s0[1], s0[0]], .09, .56, stl, axis="x", round=.2), cyl("pin_low", [BX, s1[1], s1[0]], .11, .42, dk2, axis="x", round=.15),
+             cyl("heel_pin", [BX, 4.42, 4.34], .08, .34, dk2, axis="x", round=.2),
+             rod("barrel", (BX + 0, 3.95, 4.78), (BX, 2.75, 5.08), .075, ye2), rod("chrome", (BX, 2.80, 5.07), (BX, 1.75, 5.30), .045, stl),
+             beam("ram_ear", (4.45, 3.65), (4.80, 3.97), .22, .14, .22, ye, .1, x=BX),
+             grp("link", [rod("a", (.19, 1.75, 5.30), (.19, 1.42, 4.93), .045, dk2), rod("b", (.19, 1.75, 5.30), (.19, .98, 5.36), .045, dk2)], at=[BX, 0, 0]),
+             grp("link2", [rod("a", (-.19, 1.75, 5.30), (-.19, 1.42, 4.93), .045, dk2), rod("b", (-.19, 1.75, 5.30), (-.19, .98, 5.36), .045, dk2)], at=[BX, 0, 0]),
+             cyl("link_pin", [BX, 1.75, 5.30], .055, .48, dk2, axis="x")]
+    # bucket: a curved shell open toward the machine, side plates, lip and teeth
+    BZ, BY = 4.98, .70
+    def scoop(n, r, w, c, **k):
+        return grp(n, [cyl("belly", [0, 0, 0], r, w, c, axis="x"), box("keep", [0, -.5, .0], [w + .2, 1.0, 2.0], c, mode="intersect")], **k)
+    bucket = [grp("shell", [cyl("belly", [0, 0, .05], .64, 1.0, st, axis="x", round=.04), cyl("hollow", [0, .03, -.02], .56, .86, dk2, axis="x", mode="sub"),
+                            cut_line("mouth", (-.75, -.22), (.18, .66), dk2), cut_line("floor", (-.75, -.36), (.30, -.66), st, above=False),
+                            cut_line("crown", (.10, .66), (.72, .12), st), box("rib", [0, 0, .46], [1.2, .09, .5], dk2, mode="seam", blend=.03)], at=[BX, BY, BZ]),
+              rbox("ear", [BX + .2, 1.14, 5.20], [.07, .42, .46], st, .03), rbox("ear2", [BX - .2, 1.14, 5.20], [.07, .42, .46], st, .03),
+              cyl("ear_pin", [BX, s1[1], s1[0]], .065, .52, dk2, axis="x"), cyl("ear_pin2", [BX, .98, 5.36], .055, .52, dk2, axis="x"),
+              grp("cheeks", [rbox("plate", [.50, 0, 0], [.05, .10, .66], dk2, .02, rotate=[-22, 0, 0], mirror="x")], at=[BX, .36, 4.72]),
+              rbox("lip", [BX, .20, 4.50], [1.02, .08, .24], dk2, .025, rotate=[-22, 0, 0]),
+              box("tooth", [BX, .135, 4.32], [.10, .22, .085], stl, cone=.8, rotate=[-112, 0, 0], repeat=lin(1, 1, 1))]
+    bucket[-1] = grp("teeth", [box("tooth", [0, 0, 0], [.11, .26, .09], stl, cone=.75, rotate=[-108, 0, 0])], at=[BX, .14, 4.30], repeat=lin(4, 1, 1, .28, 0, 0))
+    layers = [L("Rubber_tracks", [under[0]], .7, .3), L("Steel_carriage", under[1:], .5, .5), L("Steel", [house, *side, cab, *cabx], .4, .25),
+              L("Steel_deck", [deck, *seat], .55, .4), L("Clear_glass", glass, .08, .1), L("Plastic_lamps", lamps, .25),
+              L("Steel_boom", boom, .4, .25), L("Steel_stick", stick, .4, .25), L("Steel_bucket", bucket, .55, .6)]
+    mats = {"Rubber_tracks": "steel", "Steel_carriage": "steel", "Steel": PAINT("steel", hollow=True), "Steel_deck": "steel", "Clear_glass": "clear_glass",
+            "Plastic_lamps": "plastic", "Steel_boom": PAINT("steel"), "Steel_stick": PAINT("steel"), "Steel_bucket": "steel"}
+    mats["Steel_tracks"] = mats.pop("Rubber_tracks"); layers[0]["name"] = "Steel_tracks"
+    upper = ["Steel", "Steel_deck", "Clear_glass", "Plastic_lamps"]
+    make("excavator", "Crawler excavator: two tracks with grouser bars and drive wheels, turning yellow upper works with a glazed cab, engine house and counterweight, two-part boom, stick, hydraulic rams and a toothed bucket.",
+         ["digger", "backhoe", "construction machine", "crawler excavator"], mats, layers,
+         {"turret": part(upper, "spin", [0, 1.05, -.1], [0, 1, 0]),
+          "boom": part(["Steel_boom"], "hinge", [BX, foot[1], foot[0]], [1, 0, 0], on="turret"),
+          "stick": part(["Steel_stick"], "hinge", [BX, s0[1], s0[0]], [1, 0, 0], on="boom"),
+          "bucket": part(["Steel_bucket"], "hinge", [BX, s1[1], s1[0]], [1, 0, 0], on="stick")}, setting=("road", "factory"), style=["industrial"])
+
+
+# ------------------------------------------------------------------ tank toy
+def tank_toy():
+    gn, gn2, gn3, dk, tr, wh = "#76814a", "#66703f", "#545d34", "#26261f", "#4a4a3c", "#d8d8c8"
+    ZF, ZR, X = .098, -.100, .058
+    # hull between the tracks, sloped glacis and tail
+    hull = grp("hull", [span("tub", .092, .022, .066, -.118, .118, gn, .004), cut_line("glacis", (.125, .044), (.070, .070), gn),
+                        cut_line("nose", (.085, .016), (.125, .044), gn, above=False), cut_line("tail", (-.125, .048), (-.095, .070), gn),
+                        cut_line("tail_low", (-.122, .046), (-.088, .018), gn, above=False)])
+    top = [span("sponson", .146, .056, .070, -.112, .082, gn, .004), span("engine", .096, .068, .076, -.108, -.050, gn, .004),
+           box("louvre", [0, .0765, -.079], [.074, .004, .006], dk, mode="sub", repeat=lin(1, 1, 5, 0, 0, .010)),
+           rbox("fender", [X, .0705, -.012], [.040, .006, .232], gn2, .002, mirror="x"), rbox("flap_f", [X, .064, .110], [.040, .005, .030], gn2, .002, rotate=[30, 0, 0], mirror="x"),
+           rbox("flap_r", [X, .064, -.132], [.040, .005, .024], gn2, .002, rotate=[-30, 0, 0], mirror="x"),
+           rbox("locker", [X + .002, .079, -.070], [.030, .014, .060], gn, .003, mirror="x"), rbox("locker2", [X + .002, .078, .015], [.028, .012, .034], gn, .003, mirror="x"),
+           rod("tool", (.052, .076, .036), (.052, .076, .092), .0026, dk), cyl("hatch", [-.026, .066, .082], .013, .010, gn2, round=.15),
+           rbox("visor", [.022, .062, .093], [.022, .008, .012], gn3, .002, rotate=[24, 0, 0]),
+           cyl("lamp", [.046, .066, .096], .0065, .010, gn2, axis="z", round=.3, mirror="x"), cyl("glass", [.046, .066, .1015], .0042, .003, wh, axis="z", mirror="x"),
+           cyl("exhaust", [.030, .056, -.122], .007, .018, dk, axis="z", round=.2, mirror="x"), cyl("ring", [0, .072, -.002], .050, .008, gn2, round=.1)]
+    def stadium(n, r, w, c, **k):
+        return grp(n, [box("mid", [0, 0, (ZF + ZR) / 2], [w, 2 * r, ZF - ZR], c), cyl("f", [0, 0, ZF], r, w, c, axis="x"), cyl("a", [0, 0, ZR], r, w, c, axis="x")], **k)
+    belt = grp("belt", [stadium("outer", .026, .034, tr), stadium("inner", .019, .06, dk, mode="sub")], at=[X, .030, 0])
+    n = 17; p = (ZF - ZR) / n
+    links = [box("link_top", [X, .0565, (ZF + ZR) / 2], [.036, .004, .007], dk, repeat=lin(1, 1, n, 0, 0, p)),
+             box("link_low", [X, .0035, (ZF + ZR) / 2], [.036, .006, .007], dk, repeat=lin(1, 1, n, 0, 0, p))]
+    for z, s, nm in ((ZF, 1, "f"), (ZR, -1, "a")):
+        for i in range(1, 6):
+            a = math.radians(i * 30)
+            links.append(box(f"link_{nm}{i}", [X, .030 + .0262 * math.cos(a), z + s * .0262 * math.sin(a)], [.036, .0045, .007], dk, rotate=[s * i * 30, 0, 0]))
+    def disc(nm, z, y, r, **k):
+        return grp(nm, [cyl("tyre", [0, 0, 0], r, .026, gn3, axis="x", round=.15), cyl("dish", [.014, 0, 0], r * .68, .008, gn2, axis="x", mode="sub"),
+                        cyl("hub", [.011, 0, 0], r * .34, .008, gn, axis="x", round=.3)], at=[X, y, z], **k)
+    road = [disc("road", -.001, .0235, .0180, repeat=lin(1, 1, 5, 0, 0, .0365)), disc("sprocket", ZR, .031, .0190), disc("idler", ZF, .031, .0190),
+            cyl("return", [X, .048, 0], .006, .022, gn3, axis="x", repeat=lin(1, 1, 3, 0, 0, .055)), rbox("skirt_beam", [X - .014, .034, 0], [.016, .020, .19], dk, .003)]
+    tracks = grp("tracks", [belt, *links, *road], mirror="x")
+    # turret: rounded casting with a flat roof, bustle, cupola and hatch
+    Y = .074
+    turret = [grp("casting", [ball("dome", [0, Y + .008, .002], [.112, .088, .128], gn), box("flat", [0, Y + .019, 0], [.2, .038, .2], gn, mode="intersect", round=.0)]),
+              rbox("bustle", [0, Y + .021, -.058], [.074, .030, .048], gn, .008), rbox("bin", [0, Y + .019, -.087], [.066, .022, .016], gn2, .004),
+              cyl("cupola", [.022, Y + .042, -.014], .018, .014, gn, round=.15), cyl("lid", [.022, Y + .050, -.014], .013, .006, gn2, round=.3),
+              box("slit", [.022, Y + .043, -.014], [.004, .004, .04], dk, repeat=rad(8, .0, "y")),
+              cyl("lid2", [-.024, Y + .039, -.008], .012, .007, gn2, round=.3), ball("vent", [0, Y + .038, -.040], [.016, .012, .016], gn2),
+              rod("aerial_base", (-.030, Y + .03, -.055), (-.030, Y + .05, -.055), .004, gn3), rod("aerial", (-.030, Y + .045, -.055), (-.030, Y + .120, -.055), .0016, dk),
+              rbox("cheek", [.052, Y + .019, -.010], [.008, .016, .030], gn2, .002, mirror="x")]
+    GY, GZ = Y + .018, .052
+    gun = [rbox("mantlet", [0, GY, GZ + .010], [.042, .028, .022], gn2, .008), cyl("sleeve", [0, GY, GZ + .032], .0095, .030, gn, axis="z", round=.2),
+           cyl("barrel", [0, GY, GZ + .085], .0058, .100, gn, axis="z"), cyl("brake", [0, GY, GZ + .137], .0085, .020, gn2, axis="z", round=.2),
+           cyl("bore", [0, GY, GZ + .148], .0038, .012, dk, axis="z", mode="sub"), cyl("coax", [.014, GY + .004, GZ + .024], .0024, .012, dk, axis="z")]
+    layers = [L("Plastic", [hull, *top], .55), L("Plastic_tracks", [tracks], .65), L("Plastic_turret", turret, .55), L("Plastic_gun", gun, .55)]
+    make("tank_toy", "Toy battle tank in olive plastic: sloped hull, fenders with lockers, two linked tracks on road wheels, rounded turning turret with cupola and aerial, long gun with a muzzle brake.",
+         ["tank", "army tank", "toy tank", "war tank"], {"Plastic": {"material": "plastic", "hollow": True}, "Plastic_tracks": "plastic", "Plastic_turret": {"material": "plastic", "hollow": True}, "Plastic_gun": "plastic"}, layers,
+         {"turret": part(["Plastic_turret"], "spin", [0, Y, -.002], [0, 1, 0]), "gun": part(["Plastic_gun"], "hinge", [0, GY, GZ], [1, 0, 0], on="turret")},
+         setting=("playground", "home"), style=["military"])
+
+
 ORDER = "camper_van canoe excavator golf_cart jet_ski raft rowboat speedboat tank_toy".split()
 
 if __name__ == "__main__":
