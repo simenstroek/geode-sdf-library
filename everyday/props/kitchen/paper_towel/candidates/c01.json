@@ -1,0 +1,271 @@
+{
+ "about": "Paper towel 34 cm: full roll with a loose end on a brushed steel holder",
+ "tags": {
+  "schema": 1,
+  "is": "paper_towel",
+  "aka": [
+   "paper towels"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Stainless_steel": {
+    "material": "stainless_steel"
+   },
+   "Paper": {
+    "material": "paper"
+   },
+   "Cardboard": {
+    "material": "cardboard"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ],
+  "parts": {
+   "roll": {
+    "layers": [
+     "Paper",
+     "Cardboard"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.156,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stainless_steel",
+   "roughness": 0.4,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "foot",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.086,
+       0
+      ],
+      [
+       0.087,
+       0.012
+      ],
+      [
+       0.078,
+       0.02
+      ]
+     ],
+     "color": "#b3aca2",
+     "blend": 0
+    },
+    {
+     "name": "post",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.17,
+      0
+     ],
+     "size": [
+      0.024,
+      0.32,
+      0.024
+     ],
+     "color": "#b3aca2",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.325,
+      0
+     ],
+     "size": [
+      0.034,
+      0.03,
+      0.034
+     ],
+     "color": "#b3aca2",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "arm",
+     "brush": "cylinder",
+     "from": [
+      0.072,
+      0.012,
+      -0.02
+     ],
+     "to": [
+      0.072,
+      0.26,
+      -0.02
+     ],
+     "radius": 0.005,
+     "color": "#b3aca2",
+     "round": 1,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Paper",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "roll",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "paper",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.156,
+        0
+       ],
+       "size": [
+        0.124,
+        0.272,
+        0.124
+       ],
+       "color": "#f3f2ee",
+       "round": 0.04,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.16,
+        0
+       ],
+       "size": [
+        0.044,
+        0.4,
+        0.044
+       ],
+       "color": "#f3f2ee",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "edge",
+       "brush": "cube",
+       "at": [
+        0.0525,
+        0.16,
+        0.07575
+       ],
+       "size": [
+        0.045,
+        0.28,
+        0.0285
+       ],
+       "color": "#f3f2ee",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "sheet",
+     "brush": "cube",
+     "at": [
+      0.046,
+      0.156,
+      -0.0605
+     ],
+     "size": [
+      0.092,
+      0.268,
+      0.007
+     ],
+     "color": "#f3f2ee",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cardboard",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "core",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.157,
+        0
+       ],
+       "size": [
+        0.048,
+        0.26999999999999996,
+        0.048
+       ],
+       "color": "#b79a74",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.157,
+        0
+       ],
+       "size": [
+        0.032,
+        0.47,
+        0.032
+       ],
+       "color": "#b79a74",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
