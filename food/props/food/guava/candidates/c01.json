@@ -1,0 +1,530 @@
+{
+ "about": "Guava: a whole green pear-shaped fruit and a quarter with pink flesh and seeds",
+ "tags": {
+  "schema": 1,
+  "is": "guava",
+  "mount": "surface",
+  "layers": {
+   "Fruit": {
+    "material": "fruit"
+   },
+   "Bark": {
+    "material": "bark"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Fruit",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "lathe",
+     "at": [
+      -0.022,
+      0,
+      -0.012
+     ],
+     "profile": [
+      [
+       0.012,
+       0
+      ],
+      [
+       0.028,
+       0.005
+      ],
+      [
+       0.037,
+       0.02
+      ],
+      [
+       0.0385,
+       0.034
+      ],
+      [
+       0.034,
+       0.048
+      ],
+      [
+       0.026,
+       0.063
+      ],
+      [
+       0.02,
+       0.075
+      ],
+      [
+       0.013,
+       0.084
+      ],
+      [
+       0.004,
+       0.088
+      ]
+     ],
+     "color": "#a5bf45",
+     "blend": 0
+    },
+    {
+     "name": "wedge",
+     "at": [
+      0.03,
+      0.0285,
+      0.027
+     ],
+     "blend": 0,
+     "rotate": [
+      -24,
+      -18,
+      8
+     ],
+     "children": [
+      {
+       "name": "skin",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "e",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.058,
+          0.06
+         ],
+         "color": "#a5bf45",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "cut",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.0245,
+          -0.025
+         ],
+         "size": [
+          0.12,
+          0.049,
+          0.05
+         ],
+         "color": "#a5bf45",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "pale",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          0.0,
+          -0.0017
+         ],
+         "size": [
+          0.0756,
+          0.0046,
+          0.0536
+         ],
+         "color": "#eee6b0",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "low",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.0234,
+          -0.0017
+         ],
+         "size": [
+          0.1156,
+          0.0468,
+          0.0446
+         ],
+         "color": "#eee6b0",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "flesh",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          0.0,
+          -0.0014
+         ],
+         "size": [
+          0.069,
+          0.0052,
+          0.047
+         ],
+         "color": "#f08a86",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "low",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02175,
+          -0.0014
+         ],
+         "size": [
+          0.109,
+          0.0435,
+          0.0452
+         ],
+         "color": "#f08a86",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "topface",
+       "brush": "cube",
+       "at": [
+        0.0,
+        -0.0007,
+        -0.0102
+       ],
+       "size": [
+        0.069,
+        0.0026,
+        0.0216
+       ],
+       "color": "#f49c94",
+       "round": 0.001,
+       "blend": 0
+      },
+      {
+       "name": "core",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0.0,
+          -0.001,
+          -0.0011
+         ],
+         "size": [
+          0.048,
+          0.0058,
+          0.025
+         ],
+         "color": "#f6aaa0",
+         "round": 0,
+         "blend": 0,
+         "axis": "z"
+        },
+        {
+         "name": "low",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.01725,
+          -0.0011
+         ],
+         "size": [
+          0.088,
+          0.0325,
+          0.0458
+         ],
+         "color": "#f6aaa0",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        }
+       ]
+      },
+      {
+       "name": "seed0",
+       "brush": "sphere",
+       "at": [
+        0.01844,
+        -0.0038,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -76.0
+       ]
+      },
+      {
+       "name": "seed1",
+       "brush": "sphere",
+       "at": [
+        0.01497,
+        -0.00735,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -52.0
+       ]
+      },
+      {
+       "name": "seed2",
+       "brush": "sphere",
+       "at": [
+        0.00892,
+        -0.00989,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -28.0
+       ]
+      },
+      {
+       "name": "seed3",
+       "brush": "sphere",
+       "at": [
+        0.0,
+        -0.011,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "name": "seed4",
+       "brush": "sphere",
+       "at": [
+        -0.00892,
+        -0.00989,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        28.0
+       ]
+      },
+      {
+       "name": "seed5",
+       "brush": "sphere",
+       "at": [
+        -0.01497,
+        -0.00735,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        52.0
+       ]
+      },
+      {
+       "name": "seed6",
+       "brush": "sphere",
+       "at": [
+        -0.01844,
+        -0.0038,
+        0.0018
+       ],
+       "size": [
+        0.0032,
+        0.0048,
+        0.0022
+       ],
+       "color": "#f6dfa8",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        76.0
+       ]
+      },
+      {
+       "name": "nub",
+       "brush": "sphere",
+       "at": [
+        0.039,
+        -0.001,
+        -0.002
+       ],
+       "size": [
+        0.006,
+        0.006,
+        0.006
+       ],
+       "color": "#5f5220",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bark",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stem",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "size": 0.1,
+     "children": [
+      {
+       "name": "s",
+       "points": [
+        [
+         -0.22,
+         0.86,
+         -0.12,
+         0.026
+        ],
+        [
+         -0.21,
+         0.95,
+         -0.12,
+         0.022
+        ],
+        [
+         -0.18,
+         1.01,
+         -0.12,
+         0.022
+        ]
+       ],
+       "color": "#8a6a36",
+       "blend": 0,
+       "curvature": 1
+      }
+     ]
+    },
+    {
+     "name": "eye",
+     "brush": "sphere",
+     "at": [
+      -0.022,
+      0.002,
+      -0.012
+     ],
+     "size": [
+      0.007,
+      0.007,
+      0.007
+     ],
+     "color": "#6b5a24",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

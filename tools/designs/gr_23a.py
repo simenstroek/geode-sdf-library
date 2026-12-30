@@ -207,7 +207,7 @@ def muscle_car():
             arches=((1.52, R, .43), (-1.38, R, .43)), side_win=([(.45, 1.06), (.02, 1.25), (-.62, 1.26), (-.66, 1.06)], [(-.76, 1.06), (-.76, 1.25), (-1.3, 1.08), (-1.3, 1.06)]),
             screens=(((.76, .97), (.14, 1.31), 1.40), ((-.95, 1.26), (-1.72, 1.06), 1.2)))
     s.cuts = [xz("grille", 0, .67, 2.50, 1.76, .24, .2, BLK, .03, mode="sub"), xz("vent", 0, .40, 2.47, 1.0, .09, .14, BLK, .02, mode="sub")]
-    stripes = [s.skin("stripes", BLK, [grp("two", [region(.14, .42, .84, 1.6, -2.6, 2.7, BLK, .005)], mirror="x")], .007),
+    stripes = [s.skin("stripes", BLK, [grp("two", [region(.14, .42, .84, 1.6, -2.6, 2.7, BLK, .005)], mirror="x")], .007, win=True),
                s.skin("rocker", BLK, [region(-1.2, 1.2, .40, .46, -.98, 1.1, BLK, .005)], .007)]
     lamps = [grp("eyes", [cyl("a", [.76, .67, 2.40], .085, .09, LENS, axis="z", round=.3), cyl("b", [.55, .67, 2.40], .085, .09, LENS, axis="z", round=.3)], mirror="x"),
              s.skin("tail", RED, [pair(.3, .85, .70, .86, -2.8, -2.3, RED, .02)], .008)]
@@ -257,9 +257,9 @@ def pickup_truck():
               seam([(-2.45, .7), (-2.45, 1.28), (-2.8, 1.28), (-2.8, .7)], C)]
     trim = [s.skin("flares", DK, [cyl("a", [0, R, 1.75], .62, 3, DK, axis="x"), cyl("b", [0, R, -1.62], .62, 3, DK, axis="x")], .03),
             xz("slat", 0, .93, 2.64, 1.12, .055, .05, "#4a4e54", .02, repeat=lin(1, 3, 1, 0, .12, 0)), xz("emblem", 0, .93, 2.68, .2, .1, .04, CHR, .04),
-            xz("bumper_f", 0, .62, 2.62, 1.86, .26, .22, DK, .09), xz("skid", 0, .53, 2.72, .9, .1, .08, CHR, .03), xz("bumper_r", 0, .62, -2.70, 1.9, .18, .2, DK, .06),
+            xz("bumper_f", 0, .63, 2.56, 1.86, .26, .26, DK, .09), xz("skid", 0, .54, 2.66, .9, .1, .1, CHR, .03), xz("bumper_r", 0, .62, -2.70, 1.9, .18, .2, DK, .06),
             grp("step", [xz("s", .99, .45, .08, .17, .07, 2.0, BLK, .03), rod("arm", (.6, .48, .7), (.95, .45, .7), .03, DK), rod("arm2", (.6, .48, -.6), (.95, .45, -.6), .03, DK)], mirror="x"),
-            grp("bedrail", [xz("r", .92, 1.33, -1.76, .09, .05, 1.66, DK, .02)], mirror="x"), chassis(.55, .36, .9, -2.4, 2.3)] + mirrors(DK, 1.02, 1.42, .98)
+            grp("bedrail", [xz("r", .92, 1.33, -1.76, .09, .05, 1.66, DK, .02)], mirror="x"), chassis(.55, .36, .9, -2.4, 2.5)] + mirrors(DK, 1.02, 1.42, .98)
     lamps = [s.skin("head", LENS, [pair(.62, 1.1, .94, 1.12, 2.4, 2.9, LENS, .05)], .012), s.skin("tail", RED, [pair(.80, 1.1, .90, 1.25, -2.9, -2.56, RED, .03)], .012)]
     door = [(1.14, .6), (1.12, 1.36), (.60, 1.80), (-.06, 1.81), (-.06, .6)]
     return ("Blue double-cab pickup truck 5.35 m: high bonnet, broad black grille, open load bed with tailgate, big arches, side steps; front doors open",
@@ -277,7 +277,7 @@ def minivan():
             screens=(((1.76, 1.03), (.66, 1.66), 1.52), ((-1.98, 1.63), (-2.40, 1.24), 1.35)))
     s.cuts = [seam([(.04, .38), (.04, 1.68), (-1.18, 1.68), (-1.18, .38)], C), grp("rail", [xz("r", .98, 1.07, -1.72, .07, .035, 1.0, BLK, .012)], mirror="x", mode="sub"),
               xz("grille", 0, .73, 2.60, .80, .14, .18, BLK, .06, mode="sub"), xz("air", 0, .42, 2.60, 1.1, .12, .18, BLK, .05, mode="sub")]
-    trim = [xz("bar", 0, .73, 2.50, .76, .03, .06, CHR, .012), xz("emblem", 0, .76, 2.53, .14, .1, .05, CHR, .04), chassis(.62, .2, .8, -2.2, 2.2),
+    trim = [s.skin("mouth", BLK, [region(-.40, .40, .66, .80, 2.2, 2.9, BLK, .06), region(-.55, .55, .36, .48, 2.2, 2.9, BLK, .05)], .008), xz("bar", 0, .73, 2.53, .72, .03, .06, CHR, .012), xz("emblem", 0, .76, 2.54, .14, .1, .05, CHR, .04), chassis(.62, .2, .8, -2.2, 2.2),
             grp("rails", [bent("rail", [(.64, 1.69, .1), (.64, 1.82, -.2), (.64, 1.81, -1.55), (.64, 1.67, -1.85)], .026, DK, f=.12)], mirror="x"),
             s.skin("sill", "#8d8370", [region(-1.2, 1.2, 0, .40, -1.05, 1.15, DK, .01)], .012)] + mirrors(C, 1.01, 1.17, 1.33)
     lamps = [s.skin("head", LENS, [grp("pair", [xz("l", .68, .82, 2.32, .28, .15, .75, LENS, .07, rotate=[0, 30, 0])], mirror="x")], .012),
@@ -297,9 +297,9 @@ def hatchback():
             arches=((1.22, R, .375), (-1.20, R, .375)), side_win=([(.82, 1.06), (.22, 1.39), (-.25, 1.42), (-.25, 1.06)], [(-.38, 1.06), (-.38, 1.42), (-1.10, 1.39), (-1.34, 1.08)]),
             screens=(((1.15, .94), (.32, 1.45), 1.30), ((-1.36, 1.42), (-1.80, 1.12), 1.05)))
     s.cuts = [xz("mouth", 0, .46, 1.95, .86, .20, .16, BLK, .09, mode="sub"), xz("slot", 0, .71, 1.95, .36, .06, .16, BLK, .025, mode="sub"), seam([(-.31, .4), (-.31, 1.48), (-1.2, 1.43), (-1.0, .8), (-.82, .4)], C)]
-    trim = [xz("lip", 0, .46, 1.82, .82, .03, .05, DK, .012), xz("emblem", 0, .72, 1.91, .12, .09, .04, CHR, .04), chassis(.52, .2, .7, -1.6, 1.6),
-            xz("spoiler", 0, 1.475, -1.33, 1.05, .05, .24, C, .02), rod("antenna", (0, 1.5, -.95), (0, 1.74, -1.14), .02, DK, round_=1)] + mirrors(C, .88, 1.08, .80)
-    lamps = [s.skin("head", LENS, [grp("pair", [ball("l", [.58, .73, 1.76], [.28, .19, .50], LENS)], mirror="x")], .012),
+    trim = [s.skin("mouth", BLK, [region(-.40, .40, .37, .55, 1.6, 2.3, BLK, .085), region(-.20, .20, .66, .72, 1.6, 2.3, BLK, .025)], .008), xz("emblem", 0, .75, 1.87, .12, .09, .05, CHR, .04), chassis(.52, .2, .7, -1.6, 1.6),
+            xz("spoiler", 0, 1.45, -1.35, 1.05, .05, .24, C, .02), rod("antenna", (0, 1.5, -.95), (0, 1.74, -1.14), .02, DK, round_=1)] + mirrors(C, .88, 1.08, .80)
+    lamps = [s.skin("head", LENS, [grp("pair", [xz("l", .56, .735, 1.74, .26, .12, .55, LENS, .06, rotate=[0, 30, 0])], mirror="x")], .012),
              s.skin("tail", RED, [pair(.56, 1.0, .88, 1.16, -2.2, -1.66, RED, .08)], .012)]
     door = [(.92, .40), (.90, 1.04), (.24, 1.46), (-.31, 1.48), (-.31, .40)]
     return ("Yellow small hatchback 3.8 m: short sloping bonnet with big oval headlamps, tall rounded cabin, steep tailgate with a lip spoiler; front doors open",
@@ -343,7 +343,7 @@ def smart_car():
         band.append(box(f"b{i}", P(0, (a[1]+b[1])/2, (a[0]+b[0])/2), P(2.2, .11, math.hypot(dz, dy)+.08), G, rotate=[round(-math.degrees(math.atan2(dy, dz)), 2), 0, 0]))
     s.cuts = [xz("mouth", 0, .53, 1.40, .62, .10, .16, BLK, .045, mode="sub"), xz("air", 0, .36, 1.40, .8, .09, .16, BLK, .04, mode="sub")]
     trim = [s.skin("cell", G, band, .008), s.skin("roof", BLK, [region(-.8, .8, 1.505, 1.9, -.95, .25, BLK, .02)], .01),
-            s.skin("bumpers", G, [region(-1, 1, 0, .34, -1.6, 1.6, G, .01)], .012), chassis(.45, .2, .7, -1.1, 1.1),
+            s.skin("bumpers", G, [region(-1, 1, 0, .40, -1.6, 1.6, G, .01)], .012), s.skin("mouth", BLK, [region(-.30, .30, .49, .59, 1.0, 1.7, BLK, .045)], .008), chassis(.45, .2, .7, -1.1, 1.1),
             rod("antenna", (.3, 1.53, -.75), (.3, 1.78, -.9), .016, DK, round_=1)] + mirrors(C, .83, 1.10, .62)
     lamps = [s.skin("head", LENS, [grp("pair", [ball("l", [.52, .77, 1.19], [.23, .24, .46], LENS)], mirror="x")], .014),
              s.skin("tail", RED, [pair(.55, 1.0, .78, 1.08, -1.6, -1.18, RED, .1)], .012)]
@@ -362,7 +362,7 @@ def electric_car():
             arches=((1.40, R, .425), (-1.38, R, .425)), side_win=([(1.10, 1.10), (.36, 1.43), (-.25, 1.47), (-.25, 1.10)], [(-.38, 1.10), (-.38, 1.47), (-1.05, 1.42), (-1.55, 1.17), (-1.45, 1.12)]),
             screens=(((1.48, .96), (.45, 1.49), 1.40), ((-1.40, 1.40), (-1.95, 1.17), 1.05)))
     s.cuts = [xz("air", 0, .38, 2.18, 1.1, .11, .2, BLK, .05, mode="sub"), seam([(-.31, .4), (-.31, 1.52), (-1.1, 1.46), (-1.2, .9), (-.95, .4)], C)]
-    trim = [s.skin("roof", BLK, [region(-.9, .9, 1.485, 1.9, -1.3, .28, BLK, .03)], .01), s.skin("sill", DK, [region(-1.1, 1.1, 0, .33, -2.4, 2.4, DK, .01)], .012),
+    trim = [s.skin("mouth", BLK, [region(-.52, .52, .34, .45, 1.8, 2.5, BLK, .05)], .014), s.skin("roof", BLK, [region(-.9, .9, 1.485, 1.9, -1.3, .28, BLK, .03)], .01), s.skin("sill", DK, [region(-1.1, 1.1, 0, .33, -2.4, 2.4, DK, .01)], .012),
             xz("spoiler", 0, 1.415, -1.36, 1.0, .05, .26, BLK, .02), chassis(.58, .2, .8, -1.8, 1.8),
             s.skin("strip", "#dff6f8", [region(-.45, .45, .735, .765, 1.6, 2.4, LENS, .005)], .008)] + mirrors(C, .96, 1.12, 1.06)
     lamps = [s.skin("head", LENS, [grp("pair", [xz("l", .62, .74, 1.96, .46, .085, .5, LENS, .035, rotate=[0, 26, 0])], mirror="x")], .012),
@@ -382,9 +382,9 @@ def rally_car():
             arches=((1.38, R, .41), (-1.30, R, .41)), side_win=([(.68, 1.10), (.24, 1.36), (-.22, 1.38), (-.22, 1.10)], [(-.35, 1.10), (-.35, 1.38), (-1.14, 1.35), (-1.42, 1.11)]),
             screens=(((1.04, .98), (.36, 1.42), 1.36), ((-1.40, 1.36), (-1.84, 1.09), 1.1)))
     s.cuts = [xz("grille", 0, .72, 2.24, .76, .13, .16, BLK, .03, mode="sub"), xz("air", 0, .42, 2.24, 1.2, .22, .2, BLK, .05, mode="sub")]
-    livery = [s.skin("flank", B, [grp("pair", [box("a", P(.9, .62, -.62), [.5, 1.3, .30], B, rotate=[-32, 0, 0]), box("b", P(.9, .62, -1.08), [.5, 1.3, .16], B, rotate=[-32, 0, 0]), xz("c", .9, .48, .35, .5, .14, 1.7, B, .01)], mirror="x")], .006),
+    livery = [s.skin("flank", B, [grp("pair", [box("a", P(.9, .62, -.62), [.5, 1.3, .30], B, rotate=[-32, 0, 0]), box("b", P(.9, .62, -1.08), [.5, 1.3, .16], B, rotate=[-32, 0, 0]), xz("c", .9, .48, .35, .5, .14, 1.7, B, .01)], mirror="x")], .006, win=True),
               s.skin("hood", B, [grp("pair", [xz("h", .56, 1.0, 1.55, .17, .4, 1.5, B, .01, rotate=[0, 8, 0])], mirror="x")], .006),
-              s.skin("flash", B, [region(.05, .45, 1.40, 1.7, -1.3, .25, B, .02)], .007)]
+              s.skin("flash", B, [region(.05, .45, 1.40, 1.7, -1.3, .25, B, .02)], .007, win=True)]
     trim = [s.skin("flares", C, [cyl("a", [0, R, 1.38], .50, 3, C, axis="x"), cyl("b", [0, R, -1.30], .50, 3, C, axis="x")], .035),
             xz("hood_scoop", 0, .985, 1.40, .44, .09, .50, C, .04), xz("mouth", 0, 1.0, 1.66, .34, .045, .06, BLK, .015), xz("roof_scoop", 0, 1.50, .02, .34, .09, .40, C, .04), xz("roof_mouth", 0, 1.505, .23, .24, .045, .05, BLK, .015),
             grp("wing", [xz("stay", .50, 1.50, -1.48, .06, .28, .14, BLK, .02), xz("plate", .78, 1.66, -1.56, .04, .22, .36, BLK, .012)], mirror="x"), xz("blade", 0, 1.66, -1.56, 1.56, .05, .30, BLK, .02),
@@ -409,11 +409,11 @@ def stock_car():
     s.cuts = [xz("grille", 0, .42, 2.56, .70, .09, .16, BLK, .04, mode="sub"), grp("air", [xz("a", .62, .27, 2.54, .42, .13, .18, BLK, .05)], mirror="x", mode="sub"), xz("mid", 0, .25, 2.56, .66, .14, .18, BLK, .04, mode="sub"),
               seam([(.9, .25), (.7, .98), (-.6, 1.02), (-.75, .25)], C)]
     trim = [grp("spoiler", [xz("blade", 0, 1.085, -2.40, 1.82, .17, .05, BLK, .015, rotate=[-20, 0, 0])]), grp("end", [xz("e", .90, 1.05, -2.34, .05, .13, .22, BLK, .012)], mirror="x"),
-            xz("splitter", 0, .14, 2.34, 1.72, .05, .36, BLK, .02), grp("skirt", [xz("k", .95, .17, .02, .10, .12, 2.1, C, .03)], mirror="x"),
+            s.skin("band", "#eef0ee", [region(-1.2, 1.2, .50, .56, -2.6, 2.7, LENS, .005)], .006, win=True), xz("splitter", 0, .14, 2.34, 1.72, .05, .36, BLK, .02), grp("skirt", [xz("k", .95, .17, .02, .10, .12, 2.1, C, .03)], mirror="x"),
             chassis(.6, .18, .7, -2.1, 2.1), rod("post", (0, .95, .99), (0, 1.29, .24), .012, DK),
             grp("net", [rod("v", (.855, 1.02, .40), (.73, 1.24, .12), .014, BLK), rod("v2", (.87, 1.0, .05), (.74, 1.25, -.10), .014, BLK), rod("v3", (.87, 1.0, -.35), (.74, 1.25, -.42), .014, BLK), rod("h", (.83, 1.09, .42), (.83, 1.09, -.54), .014, BLK), rod("h2", (.785, 1.17, .22), (.785, 1.17, -.54), .014, BLK)]),
             grp("pipes", [cyl("p", [.96, .24, -.55], .05, .3, CHR, axis="z")], mirror="x")]
-    lamps = [s.skin("head", "#cfd6d8", [grp("pair", [ball("l", [.66, .58, 2.22], [.42, .26, .46], LENS)], mirror="x")], .007), s.skin("tail", RED, [pair(.34, .88, .70, .86, -2.8, -2.3, RED, .05)], .007)]
+    lamps = [s.skin("head", "#cfd6d8", [grp("pair", [xz("l", .66, .60, 2.22, .34, .10, .55, LENS, .048, rotate=[0, 34, 0])], mirror="x")], .007), s.skin("tail", RED, [pair(.34, .88, .70, .86, -2.8, -2.3, RED, .05)], .007)]
     return ("Green stock car 5 m: low smooth racing body with skirts near the ground, painted-on lamp stickers, window net, blade spoiler, black racing wheels; no opening doors",
             *closed(s, 1.0, None, R, .3, [(.85, 1.50, R, .3), (.85, -1.42, R, .3)], trim, lamps, rim="#3a3235"))
 
@@ -475,9 +475,8 @@ def old_timer_car():
     black = [fender(1.22, R, K, .56, .86, -.85, .80), fender(-1.08, R, K, .58, .86, -.62, .88, "rear_fender"),
              grp("board", [xz("b", .74, .45, .02, .30, .05, 1.42, K, .015), box("sweep", P(.71, .63, .78), [.26, .05, .52], K, rotate=[44, 0, 0], round=.3)], mirror="x"),
              chassis(.40, .44, .70, -1.5, 1.45), rod("axle_f", (-.75, R, 1.22), (.75, R, 1.22), .035, K), rod("axle_r", (-.75, R, -1.08), (.75, R, -1.08), .035, K),
-             rod("column", (.28, .9, .44), (.28, 1.38, .10), .022, K), torus("wheel", [.28, 1.39, .09], .17, .022, K), box("spoke", P(.28, 1.39, .09), [.34, .014, .03], K),
+             rod("column", (.28, .9, .44), (.28, 1.38, .10), .022, K), torus("wheel", [.28, 1.39, .09], .17, .022, K, rotate=[-35, 0, 0]), box("spoke", P(.28, 1.39, .09), [.34, .022, .035], K, rotate=[-35, 0, 0]),
              rod("crank", (0, .60, 1.40), (0, .55, 1.62), .022, K), rod("crank2", (0, .55, 1.62), (-.14, .55, 1.62), .022, K)]
-    black[-5]["rotate"] = [-35, 0, 0]
     brass = [grp("rad", [side("p", [(1.40, .62), (1.40, 1.20), (1.35, 1.28), (1.28, 1.28), (1.28, .62)], BR, 0, .025), bx("w", -.29, .29, 0, 2, 1.2, 1.5, BR, mode="intersect", round=0), xz("core", 0, .93, 1.43, .44, .50, .12, "#2b2418", .04, mode="sub")]),
              xz("bars", 0, .93, 1.355, .016, .50, .02, "#8a7230", .005, repeat=lin(8, 1, 1, .055, 0, 0)), cyl("cap", [0, 1.32, 1.34], .05, .09, BR, round=.4), ball("knob", [0, 1.39, 1.34], .075, BR),
              grp("screen", [rod("post", (.66, 1.14, .50), (.66, 1.95, .42), .027, BR), rod("arm", (.66, 1.55, .46), (.55, 1.12, .66), .016, BR)], mirror="x"),
@@ -541,7 +540,7 @@ def dragster():
     hull = grp("hull", hullk + [xz("cockpit", 0, 1.0, -.42, .46, .62, .70, K, .15, mode="sub"), seam([(1.2, .2), (1.2, .9), (1.19, .9), (1.19, .2)], C)])
     body = [hull, grp("cage", [bent("hoop", [(.26, .66, -.86), (.20, 1.26, -.92), (-.20, 1.26, -.92), (-.26, .66, -.86)], .035, C, f=.12), bent("front", [(.25, .66, -.05), (.17, 1.0, -.20), (-.17, 1.0, -.20), (-.25, .66, -.05)], .03, C, f=.1),
                               grp("bars", [rod("b", (.17, 1.0, -.20), (.18, 1.25, -.90), .028, C)], mirror="x")]),
-            xz("wing_f", 0, .15, 3.45, 1.50, .05, .34, C, .02), grp("end_f", [xz("e", .76, .20, 3.45, .04, .17, .42, C, .012)], mirror="x"),
+            xz("wing_f", 0, .19, 3.44, 1.50, .07, .34, C, .02), grp("end_f", [xz("e", .76, .20, 3.45, .04, .17, .42, C, .012)], mirror="x"),
             xz("wing_r", 0, 2.02, -2.78, 1.75, .07, .66, C, .03, rotate=[9, 0, 0]), grp("end_r", [xz("e", .89, 1.99, -2.78, .05, .34, .76, C, .015)], mirror="x")]
     engine = [xz("block", 0, .80, -1.48, .46, .40, .68, "#868b91", .05), grp("heads", [box("h", P(.24, 1.0, -1.48), [.22, .18, .64], CHR, rotate=[0, 0, -36], round=.3)], mirror="x"),
               xz("blower", 0, 1.16, -1.48, .36, .22, .52, "#b0b6bc", .08), grp("ribs", [xz("rb", 0, 1.16, -1.66, .41, .24, .04, CHR, .012)], repeat=lin(1, 1, 5, 0, 0, .09)), xz("hat", 0, 1.35, -1.44, .34, .17, .36, "#3a3d42", .08), xz("mouth", 0, 1.36, -1.25, .26, .09, .05, K, .02),
@@ -593,7 +592,7 @@ def feather_boa():
     pts = [(-.27, -.36), (-.04, -.43), (.22, -.39), (.34, -.25), (.24, -.11), (.02, -.07), (-.21, -.02), (-.34, .13), (-.26, .30), (-.03, .37), (.20, .35), (.36, .29)]
     q = curve([(x, 0, z) for x, z in pts], 30)
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; total = d[-1]
-    at = lambda u: np.array([np.interp(u, d, q[:, 0]), .072, np.interp(u, d, q[:, 2])])
+    at = lambda u: np.array([np.interp(u, d, q[:, 0]), .082, np.interp(u, d, q[:, 2])])
     V_, PI, OR, TE, YL = "#7256c8", "#da3a8e", "#f2922a", "#2a9fb4", "#f8c03a"
     cols = [V_, PI, YL, TE, V_, PI, OR, TE, OR, PI, TE]
     rings = int(total/.058); groups = [[] for _ in cols]
@@ -607,11 +606,11 @@ def feather_boa():
             ph = math.radians(j*60+(30 if i % 2 else 0)+12*math.sin(i*2.3))
             r = math.cos(ph)*n+math.sin(ph)*up_
             L = 1.0+.14*math.sin(i*3.1+j*1.7)
-            a1 = r*1.0+t*.75; a1 /= np.linalg.norm(a1); a2 = r*.50+t*1.0; a2 /= np.linalg.norm(a2)
-            b0 = p+r*.018; b1 = b0+a1*.048*L; b2 = b1+a2*.048*L
+            a1 = r*1.0+t*.55; a1 /= np.linalg.norm(a1); a2 = r*.45+t*1.0; a2 /= np.linalg.norm(a2)
+            b0 = p+r*.018; b1 = b0+a1*.040*L; b2 = b1+a2*.044*L
             c = cols[k] if j % 3 else hexa(cols[k], 1.12)
-            groups[k].append(box(f"a{i}_{j}", P(*((b0+b1)/2)), P(.052, .052*L, .022), c, cone=.32, rotate=frame(t, a1), blend=.006))
-            groups[k].append(box(f"b{i}_{j}", P(*((b1+b2)/2-a2*.005)), P(.035, .06*L, .017), c, cone=.94, rotate=frame(t, a2), blend=.006))
+            groups[k].append(box(f"a{i}_{j}", P(*((b0+b1)/2)), P(.050, .044*L, .022), c, cone=.32, rotate=frame(t, a1), blend=.006))
+            groups[k].append(box(f"b{i}_{j}", P(*((b1+b2)/2-a2*.005)), P(.033, .055*L, .017), c, cone=.94, rotate=frame(t, a2), blend=.006))
     # the first ring of the far end points back so both ends close
     core = []
     m = 36
