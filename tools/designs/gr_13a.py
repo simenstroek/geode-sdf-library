@@ -243,16 +243,11 @@ def wastebasket():
     M, D, R = "#8b9096", "#767b81", "#b4b9bf"
     r = lambda y: .100+(y/.30)*.030
     floor = cyl("floor", [0, .007, 0], r(.007)-.002, .006, D)
-    N, turn, ys = 24, 15, (.020, .089, .158, .227, .297)
     wires = []
-    for i in range(N):
-        for s in (1, -1):
-            pts = []
-            for k, y in enumerate(ys):
-                a = i*360/N + s*turn*(k-2); rr = r(y)-.003
-                pts.append([rr*cs(a), y, rr*sn(a)])
-            wires.append(bent(f"w{i}_{s}", pts, .0032, M, f=.001, seg=1))
-    mesh = grp("mesh", [floor]+wires)
+    for s in (1, -1):
+        pts = [[(r(y)-.003)*cs(s*24*(k-1)), y, (r(y)-.003)*sn(s*24*(k-1))] for k, y in enumerate((.020, .158, .297))]
+        wires += [rod(f"w{s}_{k}", a, b, .0034, M, round_=1) for k, (a, b) in enumerate(zip(pts, pts[1:]))]
+    mesh = grp("mesh", [floor, grp("wires", wires, repeat=rad(24, 0))])
     bands = [torus("rim", [0, .299, 0], r(.30)-.001, .0065, R), lathe("foot", [0, 0, 0], [[r(0)+.001, 0], [r(.028)+.0015, .028]], R),
              ]
     foot = [grp("base", [bands[1], lathe("in", [0, 0, 0], [[r(0)-.006, .008], [r(.04)-.006, .04]], D, mode="sub")])]

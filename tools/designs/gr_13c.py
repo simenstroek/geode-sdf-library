@@ -3,9 +3,12 @@ import math, pathlib, sys
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
 
-def leaf(n, base, a, b, th, c, tilt, yaw, roll=0, rib=None):
+def leaf(n, base, a, b, th, c, tilt, yaw, roll=0, rib=None, sharp=False):
     """Broad pointed leaf: base point, half width a, half length b, tipped tilt from upright towards yaw."""
-    kids = [almond("blade", [0, b, 0], a, b, th, c, round=.3)]
+    kids = [almond("blade", [0, b, 0], a, b, th, c)]
+    if sharp:
+        L = 2*b
+        kids = [poly("blade", [(0, 0), (.8*a, .16*L), (a, .36*L), (.66*a, .66*L), (0, L), (-.66*a, .66*L), (-a, .36*L), (-.8*a, .16*L)], -th/2, th/2, c)]
     if rib: kids.append(rod("rib", [0, 0, th*.45], [0, b*1.55, th*.45], th*.3, rib, round_=1))
     return grp(n, [grp("turn", kids, rotate=[0, roll, 0])], at=P(*base), rotate=[tilt, yaw, 0])
 def disc(n, x, y, w, h, z0, z1, c, **k):
@@ -91,7 +94,7 @@ def potted_plant():
         for i in range(m):
             q = off+i*360/m; x, z = r*sn(q), r*cs(q)
             stems.append(rod(f"s{k}_{i}", [x*.15, .15, z*.15], [x, y, z], .0046, ST, round_=1))
-            leaves.append(leaf(f"l{k}_{i}", [x, y, z], a, b, .008, G1 if (i+k) % 2 else G2, tilt+(i % 2)*10, q, roll=(i % 3-1)*20, rib="#82bb5a"))
+            leaves.append(leaf(f"l{k}_{i}", [x, y, z], a*.92, b*1.08, .008, G1 if (i+k) % 2 else G2, tilt+(i % 2)*10, q, roll=(i % 3-1)*20, rib="#82bb5a", sharp=True))
     return "Pothos-like plant in a terracotta pot with saucer", [layer("Terracotta", "terracotta", pot), layer("Soil", "soil", soil), layer("Leaf", "leaf", stems+leaves, rough=.55)], {"is": "potted_plant", "setting": ["home"]}
 
 @piece("hanging_plant")
@@ -114,13 +117,13 @@ def hanging_plant():
     for k, (m, off, y, r, tilt) in enumerate([(9, 0, y0+.16, .085, 95), (7, 20, y0+.19, .060, 60), (5, 0, y0+.215, .030, 40), (1, 0, y0+.23, 0, 5)]):
         for i in range(m):
             q = off+i*360/m; x, z = r*sn(q), r*cs(q)
-            leaves += [rod(f"s{k}_{i}", [0, y0+.13, 0], [x, y, z], .0046, ST), leaf(f"l{k}_{i}", [x, y, z], .027, .052, .009, G1 if (i+k) % 2 else G2, tilt+(i % 2)*14, q, roll=(i % 3-1)*25)]
+            leaves += [rod(f"s{k}_{i}", [0, y0+.13, 0], [x, y, z], .0046, ST), leaf(f"l{k}_{i}", [x, y, z], .027, .052, .009, G1 if (i+k) % 2 else G2, tilt+(i % 2)*14, q, roll=(i % 3-1)*25, sharp=True)]
     for v, (q, end, out) in enumerate([(100, .02, .19), (-95, .06, .20), (70, .20, .155), (-55, .14, .16), (180, .10, .17)]):
         u = lambda r, y, d=0: (r*sn(q+d), y, r*cs(q+d))
         pts = [u(.05, y0+.155), u(.125, y0+.165), u(out*.86, y0+.06), u(out*.8, (y0+end)/2, 9), u(out, end, -5)]
         leaves.append(bent(f"vine{v}", pts, .0045, ST, f=.04))
         for j, p in enumerate([pts[2], pts[3], pts[4]]+[tuple((pts[2][t]+pts[3][t])/2 for t in range(3)), tuple((pts[3][t]+pts[4][t])/2 for t in range(3))]):
-            leaves.append(leaf(f"v{v}_{j}", p, .017, .033, .009, G2 if j % 2 else G1, 120 if j % 2 else 100, q+(65 if j % 2 else -65)))
+            leaves.append(leaf(f"v{v}_{j}", p, .017, .033, .009, G2 if j % 2 else G1, 120 if j % 2 else 100, q+(65 if j % 2 else -65), sharp=True))
     return "Trailing plant in a cream pot in a knotted rope hanger", [layer("Ceramic", "ceramic", pot, finish="glazed"), layer("Soil", "soil", soil), layer("Rope", "rope", cords), layer("Leaf", "leaf", leaves, rough=.55)], {"mount": "ceiling", "setting": ["home"]}
 
 @piece("terrarium")
@@ -199,13 +202,13 @@ def artificial_flowers():
              ("d", (.0, .235, .075), .060, "#eff0dc", "#dfe3bc"), ("e", (-.02, .255, -.085), .060, "#b8c0e0", "#d4d6ea")]
     fl, stems = [], []
     for n, o, r, c, c2 in heads:
-        dark = "#8f98c0" if int(c[5:], 16) > int(c[1:3], 16) else "#b9bf8c"
+        dark = "#8f98c0" if int(c[5:], 16) > int(c[1:3], 16) else "#d0d4ac"
         fl.append(ball(f"{n}core", list(o), 1.75*r, dark))
         N = 20
         for i in range(N):
             uy = 1-1.65*(i+.5)/N; q = i*137.508; tilt = math.degrees(math.acos(uy)); h = math.sqrt(1-uy*uy)
             p = [o[0]+r*.96*h*sn(q), o[1]+r*.96*uy, o[2]+r*.96*h*cs(q)]; col = c2 if i % 3 else c
-            fl.append(grp(f"{n}{i}", [grp("petals", [ball("p", [.0095, 0, 0], [.019, .009, .0165], col)], repeat=rad(4, 0)), ball("eye", [0, .004, 0], [.007, .006, .007], dark)],
+            fl.append(grp(f"{n}{i}", [grp("petals", [ball("p", [.0095, 0, 0], [.019, .009, .0165], col)], repeat=rad(4, 0))],
                           at=P(*p), rotate=[round(tilt, 2), round(q % 360, 2), 0]))
         stems.append(rod(f"st{n}", [o[0]*.2, .13, o[2]*.2], list(o), .0055, G))
     for i, (yaw, tilt, y, rr) in enumerate([(75, 95, .185, .065), (-80, 100, .18, .065), (30, 110, .18, .06), (-35, 105, .185, .06), (130, 80, .19, .06), (-135, 75, .19, .06), (180, 90, .19, .06), (105, 60, .20, .07), (-108, 62, .20, .07)]):
