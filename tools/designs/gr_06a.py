@@ -243,7 +243,7 @@ def bole(t, trunk, buttresses, reach):
 def hollow_tree():
     # 5 m: dead old tree, great twisted trunk with a hole facing front
     t = Tree(41, "#a88a6a", "#93775a", "#4a382a")
-    bole(t, [(0, -.1, 0, .9), (0, .3, 0, .66), (.04, 1.1, 0, .55), (-.02, 1.9, 0, .48), (0, 2.5, 0, .42)], 7, .45)
+    bole(t, [(0, -.1, 0, .9), (0, .3, 0, .66), (.04, 1.1, 0, .55), (-.02, 1.9, 0, .48), (0, 2.5, 0, .42), (.02, 3.3, -.1, .2)], 7, .45)
     for k in range(6):  # cords twisting up the trunk
         a0 = math.tau*k/6+.55; p = []
         for j in range(5):
@@ -251,7 +251,7 @@ def hollow_tree():
             if .6 < y < 1.9 and abs((a+math.pi) % math.tau-math.pi) < .75: a = .8 if (a+math.pi) % math.tau > math.pi else -.8
             p.append((*(q[:3]+flat(a)*q[3]*.86), q[3]*(.27-.05*u)))
         t.wood.append(line(f"cord{k}", p, t.c[(k+1) % 2], .09))
-    for p0, d, long, r in (((-.15, 2.1, 0), (-1, .75, .15), 1.1, .25), ((.15, 2.2, 0), (1, .9, -.1), 1.05, .24), ((0, 2.35, -.05), (.15, 1, -.25), 1.1, .25), ((.05, 1.95, .1), (.7, .25, .8), .8, .14)):
+    for p0, d, long, r in (((-.15, 2.1, 0), (-1, .75, .15), 1.1, .25), ((.15, 2.2, 0), (1, .9, -.1), 1.05, .24), ((0, 2.35, -.05), (.15, 1, -.25), 1.1, .25)):
         fork(t, V(*p0), V(*d), long, r, 3 if r > .2 else 2, .028)
     DK = "#2a1d15"
     t.wood.append(ball("hollow", [0, 1.22, .55], [.46, .98, .85], DK, mode="sub", blend=.04))
@@ -346,7 +346,7 @@ def tall_grass():
         d = flat(GA*i+1); b = d*.05; h = q.uniform(.85, 1.0); o = .12+.22*q.random()
         m = b+d*o*.35+UP*h*.62; e = b+d*o*.85+UP*h*.93; tip = e+d*o*.28+UP*h*.1
         seeds += [line(f"stem{i}", [(*b, .0065), (*m, .0055), (*e, .005)], "#b9a060"), line(f"plume{i}", [(*e, .007), (*((e+tip)/2), .017), (*tip, .005)], "#d2b878")]
-    return "Tall grass 1 m: clump of arching blades with feathery seed heads", [layer("Grass", "grass", g+mound("#6c7a32", .34)), layer("Straw", "straw", seeds)], {"setting": ["meadow"]}
+    return "Tall grass 1 m: clump of arching blades with feathery seed heads", [layer("Grass", "grass", g+mound("#6c7a32", .34)), layer("Straw", "straw", seeds)], {"setting": ["farm", "forest"]}
 
 
 @piece("reeds")
@@ -360,32 +360,26 @@ def reeds():
         stems.append(rod(f"stem{i}", P(*b), P(*(e+d*.06)), .008, "#8a9446"))
         heads.append(rod(f"head{i}", P(*(e-d*.23)), P(*e), .027, ("#7d4a24", "#8e5a2e")[i % 2], round_=.9))
         stems.append(line(f"spike{i}", [(*(e+d*.04), .008), (*(e+d*.16), .005)], "#b59a58"))
-    return "Reeds with cattails 1.6 m: long narrow leaves, seven brown seed heads", [layer("Grass", "grass", g+stems+mound("#5c6a30", .46)), layer("Herb", "herb", heads)], {"setting": ["swamp"]}
+    return "Reeds with cattails 1.6 m: long narrow leaves, seven brown seed heads", [layer("Grass", "grass", g+stems+mound("#5c6a30", .46)), layer("Herb", "herb", heads)], {"setting": ["forest", "garden"]}
 
 
 @piece("aloe_vera")
 def aloe_vera():
-    # 65 cm across, 50 cm high: thick channelled leaves with teeth
-    cols = ("#5f9a4c", "#6ca856", "#538c46")
-    leaves = []
-    rows = [(7, .32, .36, .040, 0.0), (6, .2, .45, .036, .45), (4, .1, .49, .030, .2), (2, .035, .40, .024, 1.3)]
-    n = 0
-    for count, out, h, r, a0 in rows:
+    # 70 cm across, 50 cm high: broad flat pointed leaves, teeth on both edges
+    cols = ("#6aa653", "#7ab361", "#5c9a4d")
+    out = []; n = 0
+    for count, long, wide, pitch, a0 in ((6, .33, .09, 28, 0.0), (5, .36, .082, 50, .5), (4, .38, .07, 68, .2), (2, .3, .052, 84, 1.3)):
         for i in range(count):
-            d = flat(a0+math.tau*i/count); s = np.cross(UP, d); inward = unit(-d*h+UP*out)
-            p = [d*.025+UP*.03, d*(out*.55+.02)+UP*h*.38, d*out*1.0+UP*h*.72, d*out*1.13+UP*h]
-            rr = [r*1.15, r, r*.6, .005]
-            leaf = line("leaf", [(*p[k], rr[k]) for k in range(4)], cols[n % 3])
-            groove = line("channel", [(*(p[k]+inward*rr[k]*1.35), rr[k]*.85) for k in (1, 2, 3)], "#83b866"); groove["mode"] = "sub"; groove["blend"] = .006
+            tail = long*.3; mid = (long-tail)/2; half = (long+tail)/2; R_ = (half**2+(wide/2)**2)/wide
+            blade = lens("blade", (0, -tail), (0, long), wide, .024, cols[n % 3])
             teeth = []
-            c = curve([(*p[k], rr[k]) for k in range(4)], 9)
-            for j in (6, 11, 16, 21):
-                q, w = c[j][:3], float(c[j][3])
-                for side in (1, -1):
-                    a = q+s*side*w*.6+inward*w*.35; teeth.append(rod(f"tooth{j}_{side}", P(*a), P(*(a+s*side*(w*.4+.014)+UP*.009)), .0038, "#d6dc9a"))
-            leaves.append(grp(f"leaf{n}", [leaf, groove]+teeth)); n += 1
-    leaves.append(ball("heart", [0, .035, 0], [.11, .07, .11], cols[2], blend=.01))
-    return "Aloe vera 50 cm: rosette of thick channelled leaves with pale teeth", [layer("Herb", "herb", leaves)], {"setting": ["desert", "home"]}
+            for j, f in enumerate((.2, .36, .52, .68, .82)):
+                z = long*f; x = math.sqrt(R_**2-(z-mid)**2)-(R_-wide/2)
+                for side in (1, -1): teeth.append(rod(f"tooth{j}_{side}", P(side*(x-.006), 0, z), P(side*(x+.012), 0, z+.012), .0042, "#dde2a8"))
+            out.append(grp(f"leaf{n}", [blade, rod("tip", [0, 0, long*.55], [0, 0, long*.99], .0085, cols[n % 3], round_=1)]+teeth, at=[0, .035, 0], rotate=[-pitch, round(math.degrees(a0+math.tau*i/count), 1), 0])); n += 1
+    out.append(ball("heart", [0, .02, 0], [.12, .09, .12], cols[2], blend=.01))
+    out.append(bx("under", -.6, .6, -.4, 0, -.6, .6, cols[2], mode="sub"))
+    return "Aloe vera 50 cm: rosette of broad pointed leaves with pale teeth", [layer("Herb", "herb", out)], {"setting": ["desert", "home"]}
 
 
 @piece("succulent")
@@ -415,8 +409,8 @@ def prickly_pear():
         """tilt: lean of the pad's long axis in its own plane (degrees), yaw: which way its face looks."""
         cz, sz_, cy, sy = cs(tilt), sn(tilt), cs(yaw), sn(yaw)
         ax = lambda u, v, d: V(base[0]+(u*cz-v*sz_)*cy+d*sy, base[1]+u*sz_+v*cz, base[2]-(u*cz-v*sz_)*sy+d*cy)
-        pads.append(grp(n, [ball("blade", [0, h*.54, 0], [w, h*1.06, th], (G, G2)[len(pads) % 2]), ball("neck", [0, h*.2, 0], [w*.5, h*.45, th*.85], (G, G2)[len(pads) % 2], blend=.03)],
-                        at=P(*base), rotate=[0, yaw, tilt]))
+        pads.append(grp(n, [grp("lean", [ball("blade", [0, h*.54, 0], [w, h*1.06, th], (G, G2)[len(pads) % 2]), ball("neck", [0, h*.2, 0], [w*.5, h*.45, th*.85], (G, G2)[len(pads) % 2], blend=.03)], rotate=[0, 0, tilt])],
+                        at=P(*base), rotate=[0, yaw, 0]))
         for u, v in ((0, .78), (-.25, .62), (.25, .62), (0, .48), (-.27, .34), (.27, .34), (0, .2)):
             half = th/2*math.sqrt(max(1-(u/.5)**2-((v-.54)/.53)**2, .15))
             spines.append(rod(f"{n}s{len(spines)}", P(*ax(u*w, v*h, -half-.022)), P(*ax(u*w, v*h, half+.022)), .0048, S_))
@@ -425,14 +419,14 @@ def prickly_pear():
             spines.append(rod(f"{n}e{a}", P(*ax(u, v, 0)), P(*ax(u*1.13, h*.54+(v-h*.54)*1.13, 0)), .0048, S_))
         return lambda u, v: ax(u*w, v*h, 0)
     a = pad("p0", (0, -.03, 0), 0, 5, .34, .44, .11)
-    b = pad("p1", a(-.3, .83), 38, -15, .25, .34, .08)
-    c = pad("p2", a(.28, .86), -28, 25, .27, .37, .085)
+    b = pad("p1", a(-.3, .83), 38, -35, .25, .34, .08)
+    c = pad("p2", a(.28, .86), -28, 40, .27, .37, .085)
     d = pad("p3", b(-.12, .93), 6, 40, .14, .2, .055)
-    pad("p4", b(-.43, .62), 68, -30, .12, .17, .05)
+    pad("p4", b(-.43, .62), 68, -60, .12, .17, .05)
     e = pad("p5", c(.0, .95), -6, -25, .16, .23, .06)
-    pad("p6", c(.42, .7), -62, 35, .17, .22, .06)
+    pad("p6", c(.42, .7), -62, 65, .17, .22, .06)
     pad("p7", e(.3, .85), -45, 15, .1, .14, .045)
-    g = pad("p8", a(.45, .4), -70, -35, .16, .22, .065)
+    g = pad("p8", a(.45, .4), -70, -55, .16, .22, .065)
     fruit = [ball(f"fig{i}", P(*p), [.075, .1, .075], "#b8456a") for i, p in enumerate((d(.0, 1.02), e(-.3, .9)))]
     cut = bx("under", -1, 1, -.3, 0, -1, 1, G, mode="sub")
     return "Prickly pear cactus 1 m: flat oval pads branching, spine tufts, two red figs", [layer("Herb", "herb", pads+[cut], rough=.6), layer("Horn", "horn", spines), layer("Fruit", "fruit", fruit)], {"setting": ["desert"]}
@@ -451,7 +445,7 @@ def barrel_cactus():
         for k, t_ in enumerate((-30, 2, 34, 64)):
             t_ = t_+4*(i % 2); o = d0*cs(t_)*.277+UP*(.235+sn(t_)*.285); nz = unit(d0*cs(t_)/.28+UP*sn(t_)/.29); up_ = np.cross(nz, side)
             if up_[1] < 0: up_ = -up_
-            for j, (sx, sy) in enumerate(((1, .25), (-1, -.25))):
+            for j, (sx, sy) in enumerate(((.8, .75), (-.8, .75))):
                 d = unit(nz*.75+side*sx*.7+up_*sy*.6)
                 one.append(rod(f"s{i}_{k}_{j}", P(*(o-nz*.012)), P(*(o-nz*.012+d*.075)), .0055, S_))
         spines.append(grp(f"rib_spines{i}", one))
@@ -466,27 +460,28 @@ def lens(n, a, b, wide, th, c):
     m = (a+b)/2; d = (b-a)/l; s = V(d[2], 0, -d[0])
     return grp(n, [cyl("one", P(*(m+s*off)), R_, th, c), cyl("two", P(*(m-s*off)), R_, th, c, mode="intersect")])
 
-def maple(n, c, size, th=.009):
+def maple(n, c, size, th=.012):
     s = size/.15; q = lambda x, z: (x*s, z*s)
     return [lens("mid", q(0, -.035), q(0, .085), .052*s, th, c),
             lens("l", q(.01, -.022), q(-.075, .042), .042*s, th, c), lens("r", q(-.01, -.022), q(.075, .042), .042*s, th, c),
             lens("bl", q(.012, -.014), q(-.055, -.038), .028*s, th, c), lens("br", q(-.012, -.014), q(.055, -.038), .028*s, th, c),
-            rod("stalk", [0, 0, -.02*s], [.008*s, 0, -.075*s], .0042, "#8a4a22")]
+            rod("stalk", [0, 0, -.02*s], [.008*s, 0, -.075*s], .0052, "#8a4a22")]
 
 @piece("autumn_leaves")
 def autumn_leaves():
     # heap 75 cm across, 15 cm high
     cols = ("#d9552b", "#e8a524", "#c23a2e", "#e87a22", "#f0bd34", "#b8622a")
     q = random.Random(17); W, H = .29, .11
-    out = [ball("heap", [0, 0, 0], [2*W, 2*H, 2*W*.85], "#a85f2a"), bx("under", -.6, .6, -.3, 0, -.6, .6, "#a85f2a", mode="sub")]
+    out = [ball("heap", [0, 0, 0], [2*W, 2*H, 2*W*.85], "#a85f2a")]
     n = 40
     for i in range(n):
         u = math.sqrt((i+.5)/n); a = GA*i; x, z = math.sin(a)*u*W*1.08, math.cos(a)*u*W*.9
-        rho = min(math.hypot(x/W, z/(W*.85)), .96); y = max(H*math.sqrt(1-rho*rho), .006)+q.uniform(0, .012)
+        rho = min(math.hypot(x/W, z/(W*.85)), .96); y = max(H*math.sqrt(1-rho*rho), .006)+q.uniform(-.002, .009)
         nrm = unit(V(x/W**2, max(y, .02)/H**2, z/(W*.85)**2))
         rx = math.degrees(math.asin(max(-1, min(1, nrm[2]))))*.85+q.uniform(-12, 12); rz = -math.degrees(math.asin(max(-1, min(1, nrm[0]))))*.85+q.uniform(-12, 12)
         out.append(grp(f"leaf{i}", [grp("turn", maple("m", cols[(i*5+i//7) % 6], .14*q.uniform(.85, 1.15)), rotate=[0, round(q.uniform(0, 360)), 0])], at=P(x, y, z), rotate=[round(rx, 1), 0, round(rz, 1)]))
-    return "Heap of autumn maple leaves 75 cm across, red, orange and yellow", [layer("Leaf", "leaf", out)], {"setting": ["forest", "park"]}
+    out.append(bx("under", -.6, .6, -.3, 0, -.6, .6, "#a85f2a", mode="sub"))
+    return "Heap of autumn maple leaves 75 cm across, red, orange and yellow", [layer("Leaf", "leaf", out)], {"setting": ["forest", "garden"]}
 
 
 @piece("oak_leaf")
@@ -521,7 +516,7 @@ def bird_nest_eggs():
     q = random.Random(2); sticks = [bowl]
     R_ = lambda y: float(np.interp(y, [0, .012, .038, .062, .085], [.055, .078, .1, .103, .09]))
     for i in range(52):
-        y = .006+.072*((i*.618) % 1); a0 = GA*i; span = q.uniform(1.1, 1.9); dy = q.uniform(.018, .042)*(1 if i % 2 else -1); pts = []
+        y = .006+.072*((i*.618) % 1); a0 = GA*i; span = q.uniform(.7, 1.1); dy = q.uniform(.018, .042)*(1 if i % 2 else -1); pts = []
         for k in (0, .5, 1):
             a = a0+span*k; h = min(max(y+dy*(k-.5), .006), .084); r = R_(h)+(.012 if k != .5 else -.002)+q.uniform(-.004, .004)
             pts.append((math.sin(a)*r, h, math.cos(a)*r, .0028))
