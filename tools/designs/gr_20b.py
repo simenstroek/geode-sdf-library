@@ -398,11 +398,11 @@ def strawberry_basket():
     for i, (x, y, z, rx, ry, rz) in enumerate(((-.030, .057, .028, 8, 0, 22), (.026, .055, .030, 16, 30, -20), (-.032, .058, -.022, -16, 50, 20), (.031, .058, -.024, -14, 10, -24), (.000, .077, -.004, -6, 20, 5), (.001, .050, .020, 30, 70, 4), (.0, .048, -.032, -20, 0, 0))):
         berries.append(berry(f"berry{i}", [x, y, z], [rx, ry, rz]))
     # half a berry, cut face up and towards the front
-    prof = lambda s: [[.0025, s], [.011-s*.7, .008+s*.5], [.019-s, .022], [.0205-s, .032], [.016-s, .040-s*.5], [.006, .043-s*.3]]
+    prof = lambda s: [[.0025, s], [.011-s*.7, .008+s*.5], [.019-s, .022], [.0205-s, .032], [.016-s, .040-s*.5], [.006-s*.6, .043-s*.8]]
     half = lambda n, s, z, c: grp(n, [lathe("b", [0, 0, 0], prof(s), c), bx("cut", -.03, .03, -.01, .05, -.03, z, c, mode="intersect")])
-    hp = [half("skin", 0, -.0008, R_), half("pale", .0022, .0004, F), half("red", .0065, .0012, FL), grp("core", [ball("c", [0, .028, .0006], [.007, .022, .0018], "#f8d8cc")])]
+    hp = [half("skin", 0, -.0008, R_), half("pale", .0022, .0008, F), half("red", .0065, .0024, FL), grp("core", [ball("c", [0, .028, .0022], [.007, .022, .0022], "#f8d8cc")])]
     hw = lambda n, g: grp(n, g, at=[.060, .0185, .064], rotate=[-66, -25, -28])
-    hcal = [leaf(f"hsep{i}", [0, .042, -.006], .018, .0085, "#4c8a2c", yaw=a, pitch=8, dome=.0022, t=.0042) for i, a in enumerate((-90, -30, 40, 180))]
+    hcal = [rod(f"hsep{i}", [0, .042, -.003], [.014*math.sin(a), .046+.004*(i % 2), -.003-.014*abs(math.cos(a))], .0026, "#4c8a2c", round_=1) for i, a in enumerate(map(math.radians, (-90, -40, 0, 40, 90)))]
     return "Punnet of strawberries with half a berry", [
         layer("Wood", "pine", [body, liner, rim]),
         layer("Fruit", "fruit", [b[0] for b in berries]+[hw("half", hp)], rough=.35),
@@ -450,8 +450,8 @@ def cassava():
     p2 = [[.035, 0], [.038, .03], [.036, .09], [.028, .15], [.016, .175], [.012, .195], [.014, .205]]
     b, bp = root("b", p2, [(.04, 25), (.08, -20), (.11, 45), (.14, 0)], [.028, .065, .105, .148])
     face = [cyl("rim", [0, -.0008, 0], .0345, .004, RIM, round=.1), cyl("white", [0, -.0018, 0], .0305, .0045, WH, round=.1), cyl("core", [0, -.0036, 0], .0045, .003, "#d8c9a8", round=.2)]
-    wa = lambda n, g: grp(n, [grp("lie", g, rotate=[0, 0, -90])], at=[-.130, .036, .040], rotate=[0, 46, 0])
-    wb = lambda n, g: grp(n, [grp("lie", g, rotate=[0, 0, -90])], at=[-.050, .038, .060], rotate=[0, 46, 0])
+    wa = lambda n, g: grp(n, [grp("lie", g, rotate=[0, 0, -90])], at=[-.070, .036, .120], rotate=[0, 70, 0])
+    wb = lambda n, g: grp(n, [grp("lie", g, rotate=[0, 0, -90])], at=[-.011, .038, .163], rotate=[0, 70, 0])
     nib = [cyl("end", [0, -.001, 0], .019, .006, RIM, round=.3)]
     return "Two cassava roots, one cut showing the white inside", [
         layer("Vegetable", "vegetable", [wa("a", a), wb("b", b)], rough=.85), layer("Vegetable_patches", "vegetable", [wa("ap", ap), wb("bp", bp)], rough=.85),
