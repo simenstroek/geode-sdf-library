@@ -31,7 +31,7 @@ def staple_gun():
     knob = [cyl("stem", [-.072, .112, 0], .0055, .016, ST), cyl("knob", [-.072, .122, 0], .013, .010, ST, round=.3)]
     lever = [fine("lever", [spl("l", [[-.050, .090, 0, .0080], [-.018, .116, 0, .0075], [.022, .134, 0, .0070], [.066, .156, 0, .0080]], CH)], 10),
              pl("root", [(-.060, .076), (-.040, .080), (-.028, .118), (-.046, .118)], .018, CH, soft=.004, blend=.004)]
-    lever = [grp("flat_lever", lever), rod("end", [.040, .1435, -.008], [.040, .1435, .008], .0045, CH, round_=1)]
+    lever = [grp("flat_lever", lever)]
     return "Staple gun 18 cm: chromed nose and rail, bowed back with grip window, lever on a front pivot, tension knob", [
         layer("Steel", "steel", body + knob, rough=.3, metal=.7), layer("Steel_dark", "steel", trim), layer("Steel_lever", "steel", lever, rough=.3, metal=.7)], {
         "mount": "surface", "parts": {"lever": part(["Steel_lever"], "hinge", [-.050, .085, 0], [0, 0, 1])}}
@@ -156,10 +156,10 @@ def screw_box():
     liner = [bx("floor", -.0482, .0482, T-.0004, T+.0006, -.0332, .0332, CARD)]
     lid = [grp("lid", [bx("plate", -.050, .050, 0, .0025, 0, .070, "#e9e6df"),
                        bx("tuck", -.041, .041, -.016, .0012, .0675, .070, "#e9e6df"),
-                       bx("ear", -.050, -.0475, -.016, .0012, .006, .070, "#e9e6df", mirror="x")], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
+                       bx("ear", .0475, .050, -.016, .0012, .006, .070, "#e9e6df", mirror="x")], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
     lin_ = [grp("lidin", [bx("p", -.047, .047, -.0006, .0004, .004, .066, CARD)], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
     rnd = random.Random(5); screws = []
-    for k, (n, y) in enumerate(((7, .0072), (6, .0120), (4, .0166))):
+    for k, (n, y) in enumerate(((4, .0072), (5, .0120), (3, .0166))):
         for i in range(n):
             screws.append(screw("sc", (-.017 + .034*((i*5) % n)/(n-1) + rnd.uniform(-.004, .004), y, -.019 + .038*i/(n-1) + rnd.uniform(-.003, .003)),
                                 rnd.uniform(-28, 28) + (180 if rnd.random() < .5 else 0), rnd.uniform(-5, 5), ("#a08a58", "#8d7a50", "#b29c68")[i % 3]))
@@ -196,22 +196,19 @@ def nut(n, at, yaw):
 @piece("nuts_and_bolts")
 def nuts_and_bolts():
     # two M10 bolts 7 cm lying side by side and three nuts in front
-    nx, nz = sn(38)*.0083, cs(38)*.0083
-    shapes = [bolt("b1", (-nx, 0, -.010-nz), 38), bolt("b2", (nx, 0, -.010+nz), 38), nut("n1", (-.0128, 0, .0180), 8), nut("n2", (.0042, 0, .0144), -14), nut("n3", (.0205, 0, .0105), 12)]
+    nx, nz = sn(38)*.0097, cs(38)*.0097
+    shapes = [bolt("b1", (-nx, 0, -.010-nz), 38), bolt("b2", (nx, 0, -.010+nz), 38), nut("n1", (-.0005, 0, .0204), 38), nut("n2", (.0138, 0, .0092), 38), nut("n3", (.0275, 0, -.0016), 38)]
     return "Nuts and bolts: two hex bolts with threads and three nuts, zinc steel", [layer("Steel", "steel", shapes, rough=.35, metal=.6)], {"mount": "surface"}
 
 
 @piece("washer")
 def washer():
-    # five flat washers 3 cm across, 2.5 mm thick: three flat, two leaning on their neighbours
+    # five flat washers 3 cm across, 2.5 mm thick: three flat, one lying on the others
     T = .0028; D = .030
     def w(n, x, z, y=T/2, rz=0, rx=0):
         return grp(n, [cyl("o", [0, 0, 0], D/2, T, CH, round=.25), cyl("i", [0, 0, 0], .0078, .02, CH, mode="sub")], at=P(x, y, z), rotate=[rx, 0, rz])
-    a = math.degrees(math.asin(T/(D*.8)))
-    shapes = [w("w1", -.024, .002), w("w2", .000, .019), w("w3", .025, .002),
-              w("w4", -.006, -.012, T*.95, a), w("w5", .012, -.022, T*1.75, 0, -4)]
-    shapes[4] = w("w5", .010, -.026, T*.95, -a)
-    return "Metal washers: five flat steel rings, two lying over their neighbours", [layer("Steel", "steel", shapes, rough=.35, metal=.6)], {"mount": "surface"}
+    shapes = [w("w1", -.024, .002), w("w2", .000, .0195), w("w3", .025, .002), w("w4", .000, -.0155), w("w5", .000, .003, T*1.45)]
+    return "Metal washers: five flat steel rings, one lying on the others", [layer("Steel", "steel", shapes, rough=.35, metal=.6)], {"mount": "surface"}
 
 
 @piece("hinge")
@@ -242,7 +239,7 @@ def hinge():
 def hook():
     # wall coat hook 11 cm: flat tongue plate with a round top and two screws, J arm curving out and up to a ball
     C = "#8d9095"
-    plate = [bx("plate", -.0105, .0105, .040, .102, 0, .0055, C), cyl("top", [0, .102, .00275], .0125, .0055, C, axis="z"),
+    plate = [pl("plate", [(-.0066, .046), (.0066, .046), (.0122, .104), (-.0122, .104)], .0055, C, t=.00275), cyl("top", [0, .102, .00275], .0125, .0055, C, axis="z"),
              fine("arm", [spl("a", [[0, .052, .004, .0068], [0, .024, .006, .0060], [0, .0065, .022, .0056], [0, .012, .043, .0052], [0, .040, .050, .0050]], C)], 10),
              ball("end", [0, .046, .0505], .017, C, blend=.002)]
     screws = [grp("screw", [cyl("h", [0, y, .0058], .0055, .0030, "#4e5054", axis="z", round=.45),
@@ -389,7 +386,7 @@ def paint_tray():
     rows = []
     for k in range(-3, 4):
         d = k*.027
-        g = dict(ribs[0]); g["at"] = P(0, .0253+T*.9 - d*math.sin(math.radians(a)), -.0725+d*math.cos(math.radians(a))); rows.append(g)
+        g = dict(ribs[0]); g["at"] = P(0, .0221+T*.9 - d*math.sin(math.radians(a)), -.0725+d*math.cos(math.radians(a))); rows.append(g)
     feet = [grp("foot", [pl("f", [(-.01, 0), (.01, 0), (.014, .044), (-.014, .044)], .016, C, soft=.003)], at=[.110, 0, -.162], mirror="x")]
     return "Paint tray 36 cm: deep well, ribbed ramp, rim and two feet", [layer("Plastic", "plastic", tray + rows + feet, hollow=True)], {"mount": "surface"}
 
@@ -472,12 +469,12 @@ def tunnel():
     cut = lambda c: [arch_cut("way", A+.15, SP, -12, 12, IN, mode="sub"), *notch(c), bx("under", -14, 14, -12, 0, -14, 14, c, mode="sub")]
     green = [ball("mass", [0, -.4, 0], [14.2, 18.4, 14.6], GR), ball("endf", [0, 3.6, 3.9], [12.2, 11.0, 7.2], GR, blend=.7), ball("endb", [0, 3.6, -3.9], [12.2, 11.0, 7.2], GR, blend=.7),
              ball("knoll", [-2.6, 6.6, -1.0], [6.4, 5.0, 7.0], GR2, blend=.9), ball("knoll2", [3.2, 5.6, 1.4], [5.6, 4.6, 5.6], GR2, blend=.9)]
-    hill = grp("hill", green + facets(41, (0, -.4, 0), (7.2, 9.4, 7.4), 34, (GR, GR2), lo=.08, depth=(.91, 1.0)) + cut(GR))
-    rocks = [crag("top", 9, (.6, 8.0, -.8), (2.8, 2.1, 3.0), 12), crag("top2", 21, (-2.2, 7.3, 2.2), (2.0, 1.6, 2.2), 9), crag("top3", 23, (2.7, 6.9, -3.0), (2.0, 1.6, 2.1), 9)]
+    hill = grp("hill", [grp("core", green[:1] + facets(41, (0, -.4, 0), (7.2, 9.4, 7.4), 34, (GR, GR2), lo=.08, depth=(.91, 1.0)), blend=.5)] + [grp(f"m{i}", [b] + facets(60+i, tuple(b["at"]), tuple(q/2 for q in b["size"]), 16, (GR, GR2), lo=-.1, depth=(.9, 1.0)), blend=b["blend"]) for i, b in enumerate(green[1:])] + cut(GR))
+    rocks = [crag("top", 9, (.6, 8.0, -.8), (2.8, 2.1, 3.0), 14, depth=(.76, .90)), crag("top2", 21, (-2.2, 7.3, 2.2), (2.0, 1.6, 2.2), 11, depth=(.76, .90)), crag("top3", 23, (2.7, 6.9, -3.0), (2.0, 1.6, 2.1), 11, depth=(.76, .90))]
     k = 0
     for x in (-1, 1):
         for z in (-1, 1):
-            rocks += [crag(f"a{k}", 30+k, (x*4.25, 5.2-.3*(k % 2), z*5.15), (1.35, 1.8, 1.25), 9), crag(f"b{k}", 40+k, (x*5.6, 2.2, z*4.2), (1.5, 2.3, 1.7), 9)]; k += 1
+            rocks += [crag(f"a{k}", 30+k, (x*4.25, 5.2-.3*(k % 2), z*5.15), (1.35, 1.8, 1.25), 11, depth=(.76, .90)), crag(f"b{k}", 40+k, (x*5.6, 2.2, z*4.2), (1.5, 2.3, 1.7), 11, depth=(.76, .90))]; k += 1
         rocks.append(crag(f"side{x}", 50+x, (x*6.2, 1.3, x*.6), (1.6, 3.0, 2.7), 11))
     for g in rocks: g["blend"] = .1
     rocky = grp("rocks", rocks + cut(ROCKS[0]))

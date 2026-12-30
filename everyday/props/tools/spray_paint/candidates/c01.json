@@ -1,0 +1,381 @@
+{
+ "about": "Spray paint can 24 cm: bare metal can with domed top and red spray button",
+ "tags": {
+  "schema": 1,
+  "is": "spray_paint",
+  "mount": "surface",
+  "layers": {
+   "Aluminium": {
+    "material": "aluminium",
+    "hollow": true
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "button": {
+    "layers": [
+     "Plastic"
+    ],
+    "joint": "slide",
+    "pivot": [
+     0.0,
+     0.22,
+     0.0
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Aluminium",
+   "roughness": 0.3,
+   "metallic": 0.75,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.098,
+      0
+     ],
+     "size": [
+      0.066,
+      0.184,
+      0.066
+     ],
+     "color": "#c6cbd1",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "foot",
+     "at": [
+      0.0,
+      0.006,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03256,
+         -0.00315
+        ],
+        [
+         0.03426,
+         -0.00226
+        ],
+        [
+         0.0352,
+         0.0
+        ],
+        [
+         0.03426,
+         0.00226
+        ],
+        [
+         0.03256,
+         0.00315
+        ]
+       ],
+       "color": "#a4a9af",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.057728,
+        0.0128,
+        0.057728
+       ],
+       "color": "#a4a9af",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "seam",
+     "at": [
+      0.0,
+      0.188,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03256,
+         -0.00315
+        ],
+        [
+         0.03426,
+         -0.00226
+        ],
+        [
+         0.0352,
+         0.0
+        ],
+        [
+         0.03426,
+         0.00226
+        ],
+        [
+         0.03256,
+         0.00315
+        ]
+       ],
+       "color": "#a4a9af",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.057728,
+        0.0128,
+        0.057728
+       ],
+       "color": "#a4a9af",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "base",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.006,
+      0
+     ],
+     "size": [
+      0.060000000000000005,
+      0.012,
+      0.060000000000000005
+     ],
+     "color": "#a4a9af",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "dome",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.189,
+      0
+     ],
+     "profile": [
+      [
+       0.031,
+       0
+      ],
+      [
+       0.027000000000000003,
+       0.008
+      ],
+      [
+       0.02,
+       0.016
+      ],
+      [
+       0.0145,
+       0.019
+      ]
+     ],
+     "color": "#c6cbd1",
+     "blend": 0
+    },
+    {
+     "name": "cup",
+     "at": [
+      0.0,
+      0.208,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.01306,
+         -0.00315
+        ],
+        [
+         0.01476,
+         -0.00226
+        ],
+        [
+         0.0157,
+         0.0
+        ],
+        [
+         0.01476,
+         0.00226
+        ],
+        [
+         0.01306,
+         0.00315
+        ]
+       ],
+       "color": "#a4a9af",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.018728,
+        0.0128,
+        0.018728
+       ],
+       "color": "#a4a9af",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.208,
+      0
+     ],
+     "size": [
+      0.02,
+      0.006,
+      0.02
+     ],
+     "color": "#a4a9af",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.214,
+      0
+     ],
+     "size": [
+      0.009,
+      0.012,
+      0.009
+     ],
+     "color": "#c4463a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "head",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.217,
+      0
+     ],
+     "profile": [
+      [
+       0.0125,
+       0
+      ],
+      [
+       0.0125,
+       0.004
+      ],
+      [
+       0.0105,
+       0.02
+      ],
+      [
+       0.009,
+       0.023
+      ]
+     ],
+     "color": "#c4463a",
+     "blend": 0
+    },
+    {
+     "name": "jet",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.231,
+      0.0105
+     ],
+     "size": [
+      0.0044,
+      0.006,
+      0.0044
+     ],
+     "color": "#7d2720",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

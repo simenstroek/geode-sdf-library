@@ -1,0 +1,236 @@
+{
+ "about": "Wood glue 18 cm: cream oval squeeze bottle, yellow label, pointed twist cap",
+ "tags": {
+  "schema": 1,
+  "is": "wood_glue",
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Paper": {
+    "material": "paper"
+   },
+   "Plastic_cap": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "cap": {
+    "layers": [
+     "Plastic_cap"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.14,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.057,
+      0
+     ],
+     "size": [
+      0.068,
+      0.114,
+      0.044
+     ],
+     "color": "#efe3bd",
+     "round": 0.16,
+     "blend": 0
+    },
+    {
+     "name": "shoulder",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.108,
+      0
+     ],
+     "size": [
+      0.068,
+      0.04,
+      0.044
+     ],
+     "color": "#efe3bd",
+     "round": 0,
+     "blend": 0.006
+    },
+    {
+     "name": "neck",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.13,
+      0
+     ],
+     "size": [
+      0.027,
+      0.014,
+      0.027
+     ],
+     "color": "#efe3bd",
+     "round": 0,
+     "blend": 0.004
+    }
+   ]
+  },
+  {
+   "name": "Paper",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lab",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.06,
+        0
+       ],
+       "size": [
+        0.0694,
+        0.072,
+        0.045399999999999996
+       ],
+       "color": "#e6bb45",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "keep",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.06,
+        0.02
+       ],
+       "size": [
+        0.052,
+        0.08,
+        0.04
+       ],
+       "color": "#e6bb45",
+       "round": 0.2,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_cap",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.142,
+      0
+     ],
+     "size": [
+      0.033,
+      0.013,
+      0.033
+     ],
+     "color": "#e6bb45",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "ribs",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "radial": 20,
+      "radius": 0.0166,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "r",
+       "brush": "cube",
+       "at": [
+        0,
+        0.142,
+        0
+       ],
+       "size": [
+        0.0022,
+        0.011,
+        0.0026
+       ],
+       "color": "#e6bb45",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "tip",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.148,
+      0
+     ],
+     "profile": [
+      [
+       0.011,
+       0
+      ],
+      [
+       0.009,
+       0.007
+      ],
+      [
+       0.0045,
+       0.024
+      ],
+      [
+       0.0026,
+       0.029
+      ]
+     ],
+     "color": "#e6bb45",
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
