@@ -25,7 +25,7 @@ def px(x, y, s=.00215, x0=150, y0=252):
 def face(colour, about, features):
     """Thick domed coin 45 cm with a face sunk into both sides' front."""
     R, cy = .23, .23
-    disc = lathe("disc", [0, cy, 0], [[.12, -.064], [.175, -.058], [.21, -.044], [.227, -.022], [.23, 0], [.227, .022], [.21, .044], [.175, .058], [.12, .064]], colour, rotate=[90, 0, 0])
+    disc = cyl("disc", [0, cy, 0], R, .128, colour, axis="z", round=.8)
     return sign(about, [grp("face", [disc, *features])], depicts="face")
 def eyes(y=.285): return ball("eye", [.072, y, .062], [.05, .078, .032], B, mode="sub", mirror="x")
 def line(n, pts, r=.014): return spl(n, [[x, y, .06, r] for x, y in pts], B, mode="sub")
@@ -74,8 +74,11 @@ def star():
             ex, ey = tip[0]-inner[0], tip[1]-inner[1]; nx, ny = ey, -ex
             if nx*(inner[0]-at(a, 0, 0)[0]) + ny*(inner[1]-cy) < 0: nx, ny = -nx, -ny
             planes.append(((nx, ny, 0), (tip[0], tip[1], 0)))
-        # inner end: overlap into the middle, past the centre
-        planes.append(((-math.sin(math.radians(a)), -math.cos(math.radians(a)), 0), at(a+180, .03, 0)))
+        # inner sides: the lines from the centre to the two inner corners
+        for s in (-1, 1):
+            ix, iy = math.sin(math.radians(a+36*s)), math.cos(math.radians(a+36*s)); nx, ny = iy, -ix
+            if nx*math.sin(math.radians(a)) + ny*math.cos(math.radians(a)) > 0: nx, ny = -nx, -ny
+            planes.append(((nx, ny, 0), (0, cy, 0)))
         arms.append(solid(f"arm{i}", planes, C, .002, (0, cy, 0)))
     return sign("Gold star 48 cm with ridged points, standing on two of them", arms, "gold")
 
@@ -87,14 +90,14 @@ def lightning():
     def part_(n, pts): return poly(n, pts, -D/2, D/2, C)
     out = [part_("upper", q((90, 165), (138, 163), (165, 127), (200, 52), (130, 52))),
            part_("lower", q((103, 252), (212, 127), (165, 127), (138, 163))),
-           part_("glue", q((112, 163), (165, 134), (165, 118), (108, 150)))]
+           part_("glue", q((100, 160), (140, 172), (182, 133), (162, 92), (118, 122)))]
     return sign("Yellow lightning flash 48 cm", [slab("flash", out, C)])
 
 
 @piece("speech_bubble")
 def speech():
     C = "#f6f6f4"
-    tail = poly("tail", [(-.19, 0), (-.04, .13), (-.15, .19)], -D/2, D/2, C)
+    tail = poly("tail", [(-.19, 0), (-.01, .15), (-.16, .23)], -D/2, D/2, C)
     oval = S("cylinder", "oval", [.01, .275, 0], [.50, D, .37], C, rotate=[90, 0, 0])
     return sign("White speech bubble 46 cm with a tail to stand on", [slab("bubble", [oval, tail], C, t=.11, soft=.04)])
 
@@ -102,7 +105,7 @@ def speech():
 @piece("thought_bubble")
 def thought():
     C = "#f6f6f4"
-    lumps = [cir(f"l{i}", x, y, r, C) for i, (x, y, r) in enumerate([(-.15, .30, .083), (-.085, .375, .082), (.03, .40, .095), (.135, .365, .082), (.175, .29, .08), (.11, .225, .08), (0, .215, .085), (-.095, .225, .075), (0, .30, .14)])]
+    lumps = [cir(f"l{i}", x, y, r, C) for i, (x, y, r) in enumerate([(-.15, .30, .083), (-.085, .375, .082), (.03, .40, .095), (.135, .365, .082), (.175, .29, .08), (.11, .225, .08), (0, .215, .085), (-.095, .225, .075), (0, .30, .14)])] + [S("cylinder", "middle", [.01, .305, 0], [.40, D, .25], C, rotate=[90, 0, 0])]
     drops = [slab("drop1", [cir("d", -.13, .112, .044, C)], C, t=.075, soft=.03), slab("drop2", [cir("d", -.185, .041, .030, C)], C, t=.055, soft=.022)]
     return sign("White thought cloud 47 cm with two little bubbles under it", [slab("cloud", lumps, C, t=.11, soft=.04), *drops])
 
@@ -145,10 +148,7 @@ def cone():
 def torus_():
     C = "#1fa3ac"
     R, t = .16, .065
-    prof = [P(R+t*math.cos(math.radians(a)), t*math.sin(math.radians(a))) for a in (-90, -65, -35, 0, 35, 65, 90)]
-    inner = [P(R-t*math.cos(math.radians(a)), t*math.sin(math.radians(a))) for a in (-90, -65, -35, 0, 35, 65, 90)]
-    inner = [[inner[0][0]+.0, -t-.02]] + inner + [[inner[-1][0], t+.02]]
-    ring_ = grp("torus", [lathe("outer", [0, 0, 0], prof, C), lathe("bore", [0, 0, 0], inner, C, mode="sub")], at=[0, R+t, 0], rotate=[90, 0, 0])
+    ring_ = spl("torus", [[R*math.cos(math.radians(a)), R+t+R*math.sin(math.radians(a)), 0, t] for a in range(-120, 301, 30)], C)
     return "Teal ring 45 cm, round all through, standing on edge", [layer("Plastic", "plastic", [ring_], rough=.2)], {}
 
 

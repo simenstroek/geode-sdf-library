@@ -34,7 +34,7 @@ def femur():
     C = "#e8dcc0"
     bone = [spl("shaft", [[-.16, .042, .004, .026], [-.07, .034, -.004, .019], [.05, .034, -.004, .019], [.15, .045, .002, .028]], C, blend=.015),
             ball("flare", [.152, .045, 0], [.075, .062, .055], C, blend=.025), ball("trochanter", [.176, .040, -.030], [.06, .05, .06], C, blend=.015),
-            rod("neck", [.158, .048, 0], [.198, .050, .058], .019, C, round_=1, blend=.018), ball("head", [.206, .050, .072], .066, C, blend=.004),
+            rod("neck", [.158, .048, 0], [.198, .082, .046], .02, C, round_=1, blend=.018), ball("head", [.208, .096, .056], .066, C, blend=.004),
             ball("flare2", [-.170, .043, 0], [.07, .06, .078], C, blend=.025),
             grp("condyles", [ball("a", [-.200, .040, .027], [.068, .08, .048], C), ball("b", [-.200, .040, -.027], [.068, .08, .048], C)], blend=.012)]
     return "Femur 46 cm: shaft, ball head on a neck, two knuckles at the knee end", [layer("Bone", "bone", bone)], {}
@@ -53,7 +53,9 @@ def finger(n, a, b, r, deep=.018):
 
 @piece("footprint")
 def footprint():
-    heel = [press("heel", -.008, .10, .11, .12), press("ball", .004, .275, .16, .13), press("m1", .020, .160, .072, .11), press("m2", .034, .205, .082, .11), press("m3", .030, .245, .11, .10)]
+    sole = [press("heel", -.008, .10, .11, .12), press("ball", .004, .275, .16, .13), press("m1", .016, .155, .08, .12), press("m2", .03, .20, .09, .12), press("m3", .026, .24, .115, .11)]
+    for q in sole: del q["mode"]; q["blend"] = .03
+    heel = [grp("sole", sole, mode="sub", blend=.004)]
     toes = [press("t1", -.048, .385, .068, .078)] + [press(f"t{i+2}", x, y, d, d*1.15) for i, (x, y, d) in enumerate([(.012, .398, .044), (.052, .385, .038), (.086, .364, .034), (.114, .337, .031)])]
     return sign("Footprint pressed into an upright clay tablet 47 cm", [tablet("tablet", heel+toes)], "terracotta", depicts="footprint")
 
@@ -163,7 +165,7 @@ def heart_outline(c):
     tx, ty = l*math.cos(a), l*math.sin(a)
     a0 = math.atan2(ty-cy, tx-lx); a1 = math.acos(-lx/r)
     arc = [(lx+r*math.cos(a0+(a1-a0)*i/14), cy+r*math.sin(a0+(a1-a0)*i/14)) for i in range(15)]
-    half = [(0, -.004), *arc, (-.035, cy)]
+    half = [(0, -.004), *arc, (-.09, cy-.02)]
     return [poly("right", half, -D/2, D/2, c), poly("left", [(-x, y) for x, y in half[::-1]], -D/2, D/2, c)]
 def puffy(n, outline, c):
     return grp(n, [grp("outline", outline), ball("puff", [0, .25, 0], [.62, .74, .14], c, mode="intersect", blend=.04)])
@@ -187,7 +189,7 @@ def broken_heart():
 def face(colour, about, features):
     """Thick domed coin 45 cm with a face sunk into both sides' front."""
     R, cy = .23, .23
-    disc = lathe("disc", [0, cy, 0], [[.12, -.064], [.175, -.058], [.21, -.044], [.227, -.022], [.23, 0], [.227, .022], [.21, .044], [.175, .058], [.12, .064]], colour, rotate=[90, 0, 0])
+    disc = cyl("disc", [0, cy, 0], R, .128, colour, axis="z", round=.8)
     return sign(about, [grp("face", [disc, *features])], depicts="face")
 B = "#6b3a1c"
 def eyes(y=.285): return ball("eye", [.072, y, .062], [.05, .078, .032], B, mode="sub", mirror="x")
