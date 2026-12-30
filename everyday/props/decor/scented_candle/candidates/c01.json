@@ -1,0 +1,230 @@
+{
+ "about": "Scented candle in a frosted glass jar, unlit, the wooden lid leaning beside it",
+ "tags": {
+  "schema": 1,
+  "is": "scented_candle",
+  "mount": "surface",
+  "layers": {
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Wax": {
+    "material": "wax"
+   },
+   "Cotton": {
+    "material": "cotton"
+   },
+   "Wood_lid": {
+    "material": "lumber"
+   }
+  },
+  "parts": {
+   "lid": {
+    "layers": [
+     "Wood_lid"
+    ],
+    "joint": "loose"
+   }
+  },
+  "sockets": {
+   "flame": {
+    "for": "fire",
+    "at": [
+     0.0,
+     0.085,
+     0.0
+    ],
+    "size": 0.012
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Clear_glass",
+   "roughness": 0.4,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "jar",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.037,
+         0
+        ],
+        [
+         0.04,
+         0.004
+        ],
+        [
+         0.04,
+         0.1
+        ]
+       ],
+       "color": "#dfe4e2",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.0365,
+         0.012
+        ],
+        [
+         0.0365,
+         0.10350000000000001
+        ]
+       ],
+       "color": "#dfe4e2",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wax",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wax",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.0415,
+      0
+     ],
+     "size": [
+      0.0744,
+      0.061,
+      0.0744
+     ],
+     "color": "#f2e8cf",
+     "round": 0.0015,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cotton",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wick",
+     "brush": "cylinder",
+     "from": [
+      0.0,
+      0.068,
+      0.0
+     ],
+     "to": [
+      0.001,
+      0.083,
+      0.0
+     ],
+     "radius": 0.0013,
+     "color": "#3a332c",
+     "round": 0.001,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_lid",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      198,
+      0
+     ],
+     "children": [
+      {
+       "name": "disc",
+       "at": [
+        0.0584,
+        0.0432,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -75
+       ],
+       "children": [
+        {
+         "name": "plate",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.085,
+          0.014,
+          0.085
+         ],
+         "color": "#ddb683",
+         "round": 0.003,
+         "blend": 0
+        },
+        {
+         "name": "plug",
+         "brush": "cylinder",
+         "at": [
+          0,
+          -0.008,
+          0
+         ],
+         "size": [
+          0.068,
+          0.006,
+          0.068
+         ],
+         "color": "#a67b4a",
+         "round": 0.001,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
