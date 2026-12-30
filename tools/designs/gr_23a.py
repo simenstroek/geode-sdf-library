@@ -191,8 +191,8 @@ def sports_car():
               xz("tailcut", 0, .62, -2.32, 1.5, .24, .2, BLK, .05, mode="sub"),
               seam([(2.0, .5), (.95, .78), (.95, .9), (2.0, .62)], C) if False else grp("hoodline", [xz("h", .45, .9, 1.55, .012, .9, 1.0, BLK, .004)], mirror="x", mode="seam", blend=.01)]
     lamps = [s.skin("head", LENS, [grp("pair", [xz("l", .66, .62, 1.76, .17, .4, .52, LENS, .08, rotate=[0, 24, 0])], mirror="x")], .008),
-             s.skin("tail", RED, [pair(.45, .86, .76, .88, -2.6, -2.0, RED, .05)], .008)]
-    trim = [xz("splitter", 0, .14, 2.02, 1.55, .05, .42, BLK, .02), xz("diffuser", 0, .24, -2.12, 1.4, .13, .2, BLK, .03),
+             s.skin("tail", "#f04038", [pair(.45, .80, .77, .86, -2.6, -2.0, RED, .04)], .012)]
+    trim = [s.skin("tailpanel", BLK, [region(-.9, .9, .72, .91, -2.6, -2.05, BLK, .03)], .004), xz("splitter", 0, .14, 2.02, 1.55, .05, .42, BLK, .02), xz("diffuser", 0, .24, -2.12, 1.4, .13, .2, BLK, .03),
             grp("skirt", [xz("k", .93, .19, .05, .08, .09, 1.75, BLK, .02)], mirror="x"), chassis(.62, .16, .55, -1.9, 1.9),
             grp("pipes", [cyl("p", [.28, .36, -2.22], .07, .16, CHR, axis="z")], mirror="x")] + mirrors(C, .93, .95, .72)
     door = [(.82, .3), (.82, .92), (.1, 1.13), (-.52, 1.15), (-.44, .3)]

@@ -446,16 +446,16 @@ def tank():
              cyl("hatch", [.5, 1.70, 1.45], .30, .08, D, round=.2), cyl("hatch2", [-.5, 1.70, 1.45], .30, .08, D, round=.2),
              xz("engine", 0, 1.69, -2.3, 1.6, .06, 1.0, D, .01), xz("slot", 0, 1.73, -2.3, 1.5, .05, .08, K, .01, repeat=lin(1, 1, 4, 0, 0, .2)),
              lbox("lamp_box", 1.2, 1.55, 2.6, .22, .18, .18, G, .04), cyl("ring", [0, 1.70, -.15], 1.02, .12, D)]
-    tur = [grp("shell", [xz("t", 0, 2.10, -.25, 2.05, .74, 2.35, G, .34), xz("flat", 0, 1.9, -.25, 3, .4, 3, G, .02, mode="sub") if False else bx("low", -2, 2, 1.74, 3, -3, 3, G, mode="intersect")]),
+    tur = [grp("shell", [xz("t", 0, 2.18, -.25, 2.10, .92, 2.20, G, .44), xz("flat", 0, 1.9, -.25, 3, .4, 3, G, .02, mode="sub") if False else bx("low", -2, 2, 1.74, 3, -3, 3, G, mode="intersect")]),
            xz("bustle", 0, 2.14, -1.45, 1.6, .48, .85, G, .12),
            cyl("mantlet", [0, 2.08, .96], .30, .42, D, axis="x", round=.25), rod("gun", (0, 2.08, .9), (0, 2.08, 4.25), .11, G), rod("gun_base", (0, 2.08, .9), (0, 2.08, 1.9), .17, G, .3),
            cyl("muzzle", [0, 2.08, 4.28], .17, .34, D, axis="z", round=.2), cyl("bore", [0, 2.08, 4.45], .08, .4, K, axis="z", mode="sub"),
-           cyl("cupola", [-.45, 2.52, -.5], .34, .20, G, round=.2), cyl("cupola_lid", [-.45, 2.65, -.5], .24, .09, D, round=.3), cyl("hatch3", [.45, 2.49, -.3], .28, .09, D, round=.3),
-           lbox("sight", .46, 2.55, .35, .24, .18, .3, D, .04), rod("antenna", (.7, 2.3, -1.6), (.7, 3.75, -1.6), .04, K, round_=1), cyl("ant_foot", [.7, 2.40, -1.6], .09, .2, D)]
+           cyl("cupola", [-.45, 2.68, -.5], .34, .22, G, round=.2), cyl("cupola_lid", [-.45, 2.82, -.5], .24, .09, D, round=.3), cyl("hatch3", [.45, 2.65, -.3], .28, .09, D, round=.3),
+           lbox("sight", .46, 2.68, .3, .24, .18, .3, D, .04), rod("antenna", (.7, 2.3, -1.6), (.7, 3.75, -1.6), .04, K, round_=1), cyl("ant_foot", [.7, 2.40, -1.6], .09, .2, D)]
     lm = [grp("eye", [cyl("l", [1.2, 1.55, 2.69], .06, .04, LENS, axis="z")], mirror="x")]
     tr = layer("Steel_tracks", "steel", [track(1.32), track(-1.32)], rough=.55, metal=.5)
     return ("Olive battle tank 8 m: two tracks with five road wheels a side, long sloped front plate, rounded turret with long gun, hatches, stowage bins and antenna; turret turns",
-            [steel(hullb), steel(tur, "Steel_turret"), tr, lamps_(lm), *ls], {"parts": {**parts, "turret": part(["Steel_turret"], "spin", [0, 1.74, -.15], [0, 1, 0])}, "setting": ["military"]})
+            [steel(hullb), steel(tur, "Steel_turret"), tr, lamps_(lm), *ls], {"parts": {**parts, "turret": part(["Steel_turret"], "spin", [0, 1.74, -.15], [0, 1, 0])}, "setting": ["battlefield"], "style": ["military"]})
 
 
 # ================================================================== humvee
@@ -485,7 +485,7 @@ def humvee():
     w, wp = road([(.95, F, R, .34), (.95, B, R, .34)], kind="star", rim=G, rr=.55, metal="steel")
     return done("Sand-coloured military four-wheel drive 4.7 m: very wide and low, slotted grille, flat bonnet, upright split windscreen, sloped back, roof ring with a machine gun; front doors open",
                 [steel([body, *extra]), steel(gun, "Steel_gun", hollow=False), glass_([sg, bw[1], d2[1]]), trim(tr), lamps_(lm), *dl, *w],
-                {**wp, **dp, "gun": part(["Steel_gun"], "spin", [0, 1.95, -.35], [0, 1, 0])}, style="military")
+                {**wp, **dp, "gun": part(["Steel_gun"], "spin", [0, 1.95, -.35], [0, 1, 0])}, style=["military"])
 
 
 # ================================================================== armored car
@@ -510,7 +510,7 @@ def armored_car():
     w, wp = road([(1.17, z, R, .42) for z in Z], kind="star", rim=G, rr=.55, metal="steel")
     return done("Camouflaged armoured car 6.3 m: angular boat-shaped hull on six big wheels, leaning side plates, hatches and a small round turret with a gun; turret turns",
                 [steel([sh(0, G), *extra]), steel([camo_d], "Steel_dark"), steel([camo_t], "Steel_tan"), steel(tur, "Steel_turret"), trim(tr), lamps_(lm), *w],
-                {**wp, "turret": part(["Steel_turret"], "spin", [0, 2.0, -.55], [0, 1, 0])}, style="military")
+                {**wp, "turret": part(["Steel_turret"], "spin", [0, 2.0, -.55], [0, 1, 0])}, style=["military"])
 
 
 # ================================================================== fire engine with ladder
@@ -577,7 +577,7 @@ def street_sweeper():
                   box("gap3", [x, 0, z], [1.3, .24, .035], "#4a4c48", mode="sub", rotate=[0, 90, 0]), box("gap4", [x, 0, z], [1.3, .24, .035], "#4a4c48", mode="sub", rotate=[0, 135, 0]),
                   cyl("core", [x, .18, z], .24, .22, "#3a3c40", round=.2)], rough=.8))
         parts[f"brush_{t}"] = part([f"Plastic_brush_{t}"], "spin", [x, .2, z], [0, 1, 0])
-    tr = [chassis(.6, .45, 1.2, -2.3, 2.0), xz("bumper", 0, .62, 2.36, 2.0, .2, .2, G, .06), xz("bumper_r", 0, .9, -2.6, 2.0, .22, .12, G, .03),
+    tr = [chassis(.6, .45, 1.2, -2.3, 2.0), xz("bumper", 0, .62, 2.36, 2.0, .2, .2, G, .06), xz("bumper_r", 0, 1.2, -2.50, 1.9, .22, .24, G, .03), rod("axle_f", (-.9, R, F), (.9, R, F), .08, DK), rod("axle_r", (-.9, R, B), (.9, R, B), .09, DK), rod("strut", (0, R, B), (0, 1.0, B), .12, DK),
           rod("arm", (.55, .7, 2.0), (.90, .28, 2.62), .07, G, mirror="x"), lbox("box", .86, .80, -.25, .44, .6, .85, G, .08), rod("pipe", (.75, .35, -.8), (.75, 1.3, -.8), .14, G, .2),
           xz("grille", 0, .92, 2.37, .8, .22, .06, DK, .02), grp("mirror", [rod("s", (1.0, 2.2, 2.1), (1.24, 2.2, 2.35), .03, DK), xz("m", 1.26, 1.9, 2.36, .09, .55, .16, DK, .04), rod("s2", (1.26, 2.2, 2.35), (1.26, 2.0, 2.36), .03, DK)], mirror="x")]
     lm = [lbox("head", .74, 1.08, 2.37, .28, .18, .08, LENS, .05), lbox("beacon", .65, 2.72, 1.6, .16, .18, .16, AMB, .06), lbox("beacon2", .75, 2.97, -1.6, .16, .16, .16, AMB, .06), lbox("tail", .88, 1.3, -2.61, .14, .3, .06, RED)]
@@ -614,7 +614,7 @@ def horse_carriage():
     p2 = {f"wheel_{i+3}": {**v, "layers": [n[:-1]+str(i+3) for n in v["layers"]]} for i, v in enumerate(p2.values())}
     return ("Open horse carriage, 3.9 m with its two shafts: black body with a dashboard, leather seats, folded-up hood on iron bows, thin spoked wheels, no horse",
             [layer("Lumber_body", "lumber", [tub, *front, *mud], finish="painted", hollow=True), layer("Leather", "leather", seat), layer("Canvas_hood", "canvas", hood, hollow=True),
-             layer("Wood", "lumber", wood), layer("Iron", "iron", irons+iron), *w1, *w2], {"parts": {**p1, **p2}, "setting": ["road"], "style": "victorian"})
+             layer("Wood", "lumber", wood), layer("Iron", "iron", irons+iron), *w1, *w2], {"parts": {**p1, **p2}, "setting": ["road"], "style": ["ornate"]})
 
 
 # ================================================================== stagecoach
@@ -644,7 +644,7 @@ def stagecoach():
     p2 = {f"wheel_{i+3}": {**v, "layers": [n[:-1]+str(i+3) for n in v["layers"]]} for i, v in enumerate(p2.values())}
     return ("Red western stagecoach with its pole: rounded coach body with windows and doors slung on leather braces, driver's bench and footboard, railed roof with luggage, rear boot, big spoked wheels, no horses",
             [layer("Lumber_body", "lumber", [body, *roof[:1], roof[1], roof[3]], finish="painted", hollow=True), layer("Lumber_gold", "lumber", gold, finish="painted"),
-             layer("Wood", "lumber", wood+[roof[2], luggage[0]]), layer("Leather", "leather", braces+[roof[4], luggage[1]]), layer("Iron", "iron", rail), *w, *w2], {"parts": {**p, **p2}, "setting": ["road"], "style": "western"})
+             layer("Wood", "lumber", wood+[roof[2], luggage[0]]), layer("Leather", "leather", braces+[roof[4], luggage[1]]), layer("Iron", "iron", rail), *w, *w2], {"parts": {**p, **p2}, "setting": ["road"], "style": ["rustic"]})
 
 
 # ================================================================== covered wagon
@@ -667,7 +667,7 @@ def covered_wagon():
     w2 = [{**l, "name": l["name"].replace("wheel_1", "wheel_3").replace("wheel_2", "wheel_4")} for l in w2]
     p2 = {f"wheel_{i+3}": {**v, "layers": [n[:-1]+str(i+3) for n in v["layers"]]} for i, v in enumerate(p2.values())}
     return ("Pioneer covered wagon with its tongue: plank box with stakes, white canvas tilt on five hoops open at both ends, driver's bench and footboard, spoked wheels, empty, no oxen",
-            [layer("Wood", "lumber", [boxb, *rim, *seat, *run_], hollow=True), layer("Canvas_tilt", "canvas", canvas), *w, *w2], {"parts": {**p, **p2}, "setting": ["road"], "style": "western"})
+            [layer("Wood", "lumber", [boxb, *rim, *seat, *run_], hollow=True), layer("Canvas_tilt", "canvas", canvas), *w, *w2], {"parts": {**p, **p2}, "setting": ["road"], "style": ["rustic"]})
 
 
 # ================================================================== rickshaw

@@ -4,6 +4,8 @@ sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
 from gr_23a import side, plan, tumble, slab, clamp, wheels, Car, closed, hexa, mirrors, DK, BLK, CHR, GLS, RED, AMB, LENS
 OUT.clear()
+import gr_23a
+gr_23a.BIG = 22.0      # its cutting planes are 9 m boxes, too short for long vehicles: they clip both ends
 
 
 def B(x0, x1, y0, y1, z0, z1, c, r=.03, n="b", **k):
@@ -68,7 +70,7 @@ def demolition_derby_car():
     wins = s.windows(DK, mode="sub")
     shell_ = grp("body", [s.low(), grp("cab", [s.top(), inner, wins]), B(-.8, .8, .72, 1.3, -1.35, .75, DK, .08, mode="sub")] + s.arch() + s.cuts)
     def patch(n, c, x0, x1, y0, y1, z0, z1):
-        return grp(n, [grp("skin", [s.low(.006, c)] + s.arch() + dents), B(x0, x1, y0, y1, z0, z1, c, .12, mode="intersect")])
+        return grp(n, [grp("skin", [s.low(.006, c), B(-.8, .8, .72, 1.3, -1.35, .75, c, .08, mode="sub")] + s.arch() + dents), B(x0, x1, y0, y1, z0, z1, c, .12, mode="intersect")])
     patches = [patch("r1", RUST, .6, 1.2, .3, .78, -.28, .38), patch("r2", RUST, -1.2, -.6, .6, 1.2, .9, 1.6), patch("r3", RUST, -.1, .75, .85, 1.2, 1.25, 2.0),
                patch("r4", RUST, .6, 1.2, .72, 1.2, -2.6, -1.85), patch("p1", PRIM, .6, 1.2, .4, 1.2, -1.02, -.38), patch("p2", PRIM, -1.2, -.6, .4, 1.2, -1.02, .6),
                patch("p3", PRIM, -.75, .25, .9, 1.2, -2.5, -1.85), patch("r5", RUST, -1.2, -.45, .3, .62, 2.0, 2.7)]
@@ -95,8 +97,7 @@ def flying_car():
             [(2.38, .62), (2.0, .82), (1.2, .92), (-1.9, .92), (-2.36, .80)], cab=[(.95, .92), (.0, 1.42), (-.55, 1.45), (-1.45, 1.05), (-1.45, .9)], roofw=(1.0, .80, 1.45, .55), soft=.09, csoft=.08,
             arches=(), side_win=([(.52, 1.09), (.02, 1.35), (-.42, 1.37), (-.42, 1.09)], [(-.52, 1.09), (-.52, 1.36), (-1.0, 1.15), (-1.0, 1.09)]),
             screens=(((.86, .97), (.04, 1.41), 1.26), ((-.72, 1.39), (-1.32, 1.12), .9)))
-    s.cuts = [B(-.66, .66, .56, .70, 2.28, 2.6, BLK, .03, mode="sub"), grp("belt", [B(-1.2, 1.2, .71, .725, -2.6, 2.7, BLK, .004)], mode="seam", blend=.016),
-              grp("lines", [B(x-.006, x+.006, .9, 1.3, .95, 2.4, BLK, .003) for x in (-.38, .38)], mode="seam", blend=.012)]
+    s.cuts = [B(-.66, .66, .56, .70, 2.28, 2.6, BLK, .03, mode="sub"), grp("lines", [B(x-.006, x+.006, .9, 1.3, .95, 2.4, BLK, .003) for x in (-.38, .38)], mode="seam", blend=.012)]
     body = s.body()
     belly = s.skin("belly", C2, [B(-1.2, 1.2, 0, .66, -2.6, 2.7, C2, .02)], .007)
     pods = [M(B(.80, 1.22, .34, .56, .45, 1.25, C, .09), B(.86, 1.16, .39, .52, 1.2, 1.33, CHR, .03), n="pods")]
@@ -144,8 +145,8 @@ def dune_buggy():
                M if False else box("head", [.28, 1.36, -.57], [.26, .2, .14], "#4a4d52", rotate=[-12, 0, 0], round=.7), n="seats"),
              torus("steer", [.28, 1.08, .24], .16, .024, K, axis="z", rotate=[-22, 0, 0]) if False else grp("wheel_s", [torus("rim", [0, 0, 0], .16, .026, K, axis="z"), B(-.15, .15, -.015, .015, -.015, .015, K, .005)], at=[.28, 1.08, .2], rotate=[-20, 0, 0]),
              rod("column", (.28, 1.08, .2), (.28, .92, .48), .025, K)]
-    lamp = [M(ball("l", [.31, .99, 1.46], [.19, .19, .16], LENS), n="eyes"), M(B(.36, .54, .86, .94, -1.74, -1.64, RED, .02), n="tails")]
-    rims = [M(cyl("h", P(.31, .99, 1.40), .12, .14, K, axis="z", round=.3), rod("st", (.31, .9, 1.36), (.31, .99, 1.4), .04, K), n="cans")]
+    lamp = [M(cyl("l", P(.31, .99, 1.475), .085, .03, LENS, axis="z", round=.3), n="eyes"), M(B(.36, .54, .86, .94, -1.74, -1.64, RED, .02), n="tails")]
+    rims = [M(cyl("h", P(.31, .99, 1.40), .12, .13, K, axis="z", round=.3), rod("st", (.31, .9, 1.36), (.31, .99, 1.4), .04, K), n="cans")]
     wl, wp = wheels([(.86, 1.22, .42, .32), (.90, -1.20, .48, .40)], rim="#aeb3b9", kind="star", rr=.55)
     ls = [paint([nose, sides, rear, fend], hollow=True), layer("Steel_cage", "steel", cage), trim(floor+rims), layer("Leather", "leather", seats), lamps(lamp)]
     return "Orange dune buggy 3.5 m: open tube roll cage, two bucket seats, round headlamps on a short nose, exposed fat wheels, rear engine", *done(ls, wl, wp)
@@ -209,7 +210,7 @@ def golf_buggy():
 @piece("hearse")
 def hearse():
     # 6.2 x 2.0 x 1.8 m: black, very long flat bonnet, long high rear roof in dull vinyl, landau bars, big chrome grille
-    C, V = "#22242a", "#55575d"; R = .38
+    C, V = "#2e313a", "#5a5c63"; R = .38
     s = Car(C, [(3.08, .45), (3.10, .98), (2.98, 1.06), (1.25, 1.14), (-3.05, 1.14), (-3.12, .9), (-3.05, .42), (2.9, .34)],
             [(3.11, .92), (2.9, .98), (-2.9, .98), (-3.13, .93)], cab=[(1.45, 1.05), (.72, 1.68), (.2, 1.80), (-2.90, 1.83), (-3.06, 1.14), (-3.06, 1.0)], roofw=(1.12, .93, 1.82, .76), soft=.055, csoft=.09,
             arches=((2.05, R, .47), (-1.85, R, .47)), side_win=([(1.04, 1.21), (.62, 1.58), (.16, 1.62), (.16, 1.21)], [(.03, 1.21), (.03, 1.62), (-.72, 1.63), (-.72, 1.21)]),
@@ -302,7 +303,6 @@ def double_decker_bus():
 # ================================================================== tour bus
 @piece("tour_bus")
 def tour_bus():
-    import gr_23a; gr_23a.BIG = 22.0      # its outline planes are 9 m for cars
     # 12.2 x 2.55 x 3.65 m: white coach, tall raked screen, one long black window band, blue swoosh at the back, drooping horn mirrors
     W, BL, K = "#f0f2f4", "#2463b8", "#232529"; R = .52
     prof = [(5.95, .45), (6.06, 1.35), (5.72, 3.15), (5.25, 3.52), (-5.85, 3.55), (-6.05, 3.30), (-6.05, .45)]
@@ -327,7 +327,6 @@ def tour_bus():
     wl, wp = wheels([(1.07, 4.1, R, .32), (1.02, -3.3, R, .48)], rim="#c9ced3", kind="alloy", rr=.6)
     ls = [paint([grp("body", [body(0, W), lines])]+stripe+roof+horn_(1)[:1]+horn_(-1)[:1]), glass(band+screen+[rear[1]]), rubber(pillars+rim+[rear[0]]), trim(low+horn_(1)[1:]+horn_(-1)[1:]), lamps(lamp),
           glass([B(-1.30, -1.22, .68, 2.9, 4.70, 5.32, "#3d4f5c", .02)], "Clear_glass_door")]
-    gr_23a.BIG = 9.0
     return "White tour coach 12 m: tall raked windscreen, long black window band, blue swoosh stripes at the rear, mirrors hanging like horns from the front corners", *done(ls, wl, {**wp, "door": part(["Clear_glass_door"], "slide", [-1.26, 1.8, 5.0], [0, 0, -1])})
 
 
