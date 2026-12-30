@@ -15,10 +15,10 @@ def money_bag():
         sack.append(rod(f"crease{k}", [.036*sn(a), .222, .036*cs(a)], [(.085+.012*(k % 3))*sn(a+9), .125-.012*(k % 2), (.085+.012*(k % 3))*cs(a+9)], .006, "#b59b70", round_=1, mode="sub", blend=.012))
     mouth = [lathe("flare", [0, 0, 0], [[.031, .225], [.036, .245], [.056, .272], [.072, .297]], C),
              lathe("hollow", [0, 0, 0], [[.018, .24], [.044, .272], [.064, .299], [.07, .32]], D, mode="sub")]
-    for k in range(7):
-        a = k*360/7+15
-        mouth.append(ball(f"dip{k}", [.072*sn(a), .305, .072*cs(a)], [.042, .042, .042], C, mode="sub", blend=.006))
-        b = a+360/14
+    for k in range(5):
+        a = k*72+15
+        mouth.append(ball(f"dip{k}", [.074*sn(a), .312, .074*cs(a)], [.050, .040, .050], C, mode="sub", blend=.012))
+        b = a+36
         mouth.append(rod(f"fold{k}", [.035*sn(b), .235, .035*cs(b)], [.078*sn(b), .31, .078*cs(b)], .006, "#b59b70", round_=1, mode="sub", blend=.008))
     cord = [torus("turn1", [0, .223, 0], .0355, .0055, R_), torus("turn2", [0, .234, 0], .0345, .0052, R_),
             ball("knot", [.012, .228, .039], .019, R_), bent("end1", [[.012, .228, .040], [.034, .215, .058], [.042, .165, .086]], .0045, R_, f=.02),
@@ -83,7 +83,7 @@ def earring():
 @piece("treasure_chest")
 def treasure_chest():
     # chest .66 wide, .40 deep, about .58 high with the lid open
-    W, D, I, G = "#8f5e37", "#5e3b22", "#4f5357", "#e3ad3c"
+    W, D, I, G = "#a36f43", "#6c462a", "#63686d", "#e8b542"
     body = [grp("box", [bx("shell", -.30, .30, .012, .25, -.18, .18, W, round=.02),
                         grp("planks", [bx("line", -.4, .4, .086, .092, -.25, .25, D), bx("line2", -.4, .4, .166, .172, -.25, .25, D)], mode="seam", blend=.005),
                         bx("inside", -.272, .272, .04, .4, -.152, .152, D, mode="sub")])]
@@ -123,7 +123,7 @@ def treasure_chest():
 @piece("barrel")
 def barrel():
     # wine barrel .90 high, .68 across the belly
-    W, D, I, H = "#a9713f", "#6e4526", "#5d6166", "#b98550"
+    W, D, I, H = "#bd8550", "#80552f", "#71767c", "#cc9a62"
     prof = [[.268, 0], [.297, .11], [.320, .24], [.332, .36], [.336, .45], [.332, .54], [.320, .66], [.297, .79], [.268, .90]]
     def rad_at(y):
         for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
@@ -146,7 +146,7 @@ def barrel():
 @piece("crate")
 def crate():
     # plank crate 60 cm
-    W, F, D = "#b98e58", "#c79c63", "#765232"
+    W, F, D = "#aa8250", "#d2a870", "#765232"
     core = [grp("core", [bx("c", -.275, .275, .02, .565, -.275, .275, W),
                          grp("planks", [bx("l", -.4, .4, y-.003, y+.003, -.4, .4, D) for y in (.166, .292, .418)], mode="seam", blend=.006),
                          grp("toplines", [bx("l", -.4, .4, .5, .7, z-.003, z+.003, D) for z in (-.135, -.045, .045, .135)], mode="seam", blend=.006)])]
@@ -160,7 +160,7 @@ def crate():
     for y in (.047, .539):
         nails += [ball(f"nf{int(y*100)}{j}", [x, y, .297], .014, "#4a4c50", mirror="xz") for j, x in enumerate((.252, .282))]
         nails += [ball(f"ns{int(y*100)}{j}", [.297, y, z], .014, "#4a4c50", mirror="xz") for j, z in enumerate((.262,))]
-    return "Crate: recessed plank panels, proud frame, braced sides, framed lid", [layer("Wood", "pine", core+fr+lid, hollow=True), layer("Iron", "iron", nails)], {"setting": ["warehouse"]}
+    return "Crate: recessed plank panels, proud frame, braced sides, framed lid", [layer("Wood", "pine", core+fr+lid, hollow=True), layer("Iron", "iron", nails)], {"setting": ["factory"]}
 
 
 @piece("brick_wall")
@@ -183,57 +183,56 @@ def brick_wall():
 @piece("stone")
 def stone():
     # smooth grey field stone 22 cm
-    C = "#8e8d87"
-    s = [ball("a", [-.012, .058, 0], [.19, .125, .15], C), ball("b", [.045, .056, .005], [.13, .115, .13], C, blend=.035), ball("c", [-.065, .045, .012], [.095, .08, .11], C, blend=.035),
-         box("cut_top", [.05, .175, 0], [.3, .11, .3], C, rotate=[0, 0, -13], mode="sub", blend=.03), box("cut_front", [.03, .1, .128], [.3, .25, .1], C, rotate=[-18, 14, 0], mode="sub", blend=.03),
+    C = "#a3a29b"
+    s = [ball("a", [-.012, .058, 0], [.19, .125, .15], C), ball("b", [.045, .056, .005], [.13, .115, .13], C, blend=.035), ball("c", [-.052, .050, .006], [.12, .095, .13], C, blend=.045),
+         box("cut_top", [.05, .165, 0], [.3, .11, .3], C, rotate=[0, 0, -16], mode="sub", blend=.02), box("cut_front", [.03, .1, .115], [.3, .25, .1], C, rotate=[-24, 18, 0], mode="sub", blend=.018),
          bx("flat", -.2, .2, -.1, .004, -.2, .2, C, mode="sub", blend=.012)]
-    return "Stone: one smooth grey stone with two worn faces", [layer("Stone", "stone", s)], {"setting": ["nature"]}
+    return "Stone: one smooth grey stone with two worn faces", [layer("Stone", "stone", s)], {"setting": ["mountain"]}
 
 
 @piece("stick")
 def stick():
-    # dry stick .80 m lying on the ground, two stubs, cut ends
-    C, D, E = "#85654a", "#5e4532", "#c9a476"
-    main = spl("main", [[-.42, .030, .012, .031], [-.14, .029, -.012, .027], [.12, .028, .008, .025], [.42, .030, -.008, .022]], C)
-    s1 = spl("fork", [[.04, .028, .004, .020], [.14, .033, -.075, .015], [.19, .034, -.17, .012]], C, blend=.012)
-    s2 = spl("stub", [[.14, .028, .006, .018], [.20, .030, .065, .014], [.27, .031, .098, .012]], C, blend=.01)
+    # dry stick .80 m lying on the ground, two forks, cut ends
+    C, D, E = "#9c7a5c", "#73563f", "#d6b485"
+    main = spl("main", [[-.42, .043, .014, .044], [-.14, .040, -.016, .038], [.12, .037, .010, .035], [.42, .040, -.010, .031]], C)
+    s1 = spl("fork", [[.02, .037, .006, .030], [.15, .055, -.085, .022], [.20, .060, -.21, .017]], C, blend=.015)
+    s2 = spl("stub", [[.13, .037, .006, .026], [.21, .045, .085, .020], [.30, .046, .120, .017]], C, blend=.012)
     wood = [main, s1, s2,
-            bx("end_l", -.6, -.398, -.1, .2, -.2, .2, E, mode="sub"), bx("end_r", .400, .6, -.1, .2, -.06, .06, E, mode="sub"),
-            box("end_f", [.203, .03, -.225], [.14, .14, .09], E, rotate=[0, -26, 0], mode="sub"),
-            box("end_s", [.305, .03, .112], [.08, .14, .12], E, rotate=[0, -30, 0], mode="sub"),
-            rod("groove", [-.33, .058, .010], [-.10, .058, -.010], .004, D, round_=1, mode="sub", blend=.004),
-            rod("groove2", [.20, .054, .004], [.36, .053, -.006], .0035, D, round_=1, mode="sub", blend=.004),
-            ball("knot", [-.19, .045, .006], [.04, .026, .034], D, blend=.012)]
-    return "Stick: crooked dry branch with two side stubs and cut ends", [layer("Wood", "log", wood)], {"setting": ["nature"]}
+            bx("end_l", -.6, -.395, -.1, .3, -.3, .3, E, mode="sub"), bx("end_r", .398, .6, -.1, .3, -.06, .06, E, mode="sub"),
+            box("end_f", [.215, .06, -.265], [.16, .16, .11], E, rotate=[0, -20, 0], mode="sub"),
+            box("end_s", [.335, .046, .134], [.08, .16, .14], E, rotate=[0, -24, 0], mode="sub"),
+            rod("groove", [-.33, .085, .012], [-.10, .080, -.014], .005, D, round_=1, mode="sub", blend=.006),
+            rod("groove2", [.20, .073, .004], [.36, .072, -.007], .0045, D, round_=1, mode="sub", blend=.006),
+            rod("groove3", [-.30, .050, .055], [-.02, .048, .034], .0045, D, round_=1, mode="sub", blend=.006),
+            ball("knot", [-.19, .068, .008], [.055, .036, .045], D, blend=.015)]
+    return "Stick: crooked dry branch with two forks and cut ends", [layer("Wood", "log", wood)], {"setting": ["forest"]}
 
 
 @piece("shell")
 def shell_():
-    # conch 25 cm lying on its back, spire to the right, opening to the front
-    C, O, K, Pk, Pd = "#ead9bf", "#d9a071", "#f1e2c8", "#eeb7a4", "#d98b7d"
-    s = [ball("body", [0, 0, 0], [.125, .108, .098], C),
-         ball("shoulder", [.022, .002, 0], [.080, .112, .100], C, blend=.015),
-         spl("canal", [[-.030, -.004, 0, .036], [-.078, -.012, .004, .022], [-.128, -.004, .010, .007]], C, blend=.018)]
-    whorls = [(.058, .078, .040), (.082, .056, .032), (.102, .038, .025), (.118, .024, .019)]
-    for k, (u, d, w) in enumerate(whorls):
-        s.append(ball(f"whorl{k}", [u, 0, 0], [w, d, d], C, blend=.004))
-        s.append(ball(f"band{k}", [u-w*.18, 0, 0], [w*.36, d*1.025, d*1.025], O))
-    s.append(rod("tip", [.122, 0, 0], [.146, 0, 0], .008, C, cone=.85, blend=.003))
-    for n, u, r0, r1, num, r, a0 in (("k0", .030, .040, .074, 8, .015, 20), ("k1", .060, .028, .050, 7, .009, 5), ("k2", .083, .020, .036, 6, .0065, 30), ("k3", .102, .012, .025, 5, .0048, 0)):
+    # conch 27 cm lying on its back, spire up to the right, the long mouth to the front
+    C, O, K, Pk, Pd = "#ecdcc0", "#e0ad7c", "#f3e6cf", "#efb4a0", "#d48477"
+    turn = [0, 0, -90]  # lathe height runs along +x
+    body = lathe("body", [0, 0, 0], [[.005, -.140], [.013, -.112], [.021, -.082], [.040, -.052], [.058, -.016], [.064, .014], [.058, .034], [.040, .046], [.012, .052]], C, rotate=turn)
+    spire = lathe("spire", [0, 0, 0], [[.044, .032], [.043, .050], [.031, .054], [.032, .069], [.022, .072], [.022, .085], [.013, .088], [.013, .099], [.007, .106], [.001, .134]], C, rotate=turn, blend=.004)
+    s = [body, spire]
+    for u, r in ((.051, .040), (.070, .029), (.086, .020), (.100, .012)):
+        s.append(lathe(f"seam{int(u*1000)}", [0, 0, 0], [[r, u-.006], [r+.0035, u-.002], [r, u+.002]], O, rotate=turn, blend=.002))
+    for n, u, r0, r1, du, num, r, a0 in (("k0", .022, .052, .082, .016, 8, .015, 10), ("k1", .050, .034, .050, .012, 7, .0085, 30), ("k2", .069, .024, .036, .010, 6, .0062, 5), ("k3", .086, .016, .025, .008, 5, .0046, 25)):
         for i in range(num):
             a = a0+i*360/num
-            if n == "k0" and -55 < ((a-90+180) % 360)-180 < 55: continue
-            s.append(rod(f"{n}_{i}", [u, r0*cs(a), r0*sn(a)], [u+.012, r1*cs(a), r1*sn(a)], r, K, cone=.72, blend=.006, round_=.3))
-    s.append(grp("stripes", [ball("skin", [0, 0, 0], [.1268, .1098, .0998], O), bx("slab", -.0040, .0040, -.2, .2, -.2, .2, O, mode="intersect", repeat=lin(4, 1, 1, .019, 0, 0))]))
-    s.append(box("lip", [-.020, -.018, .026], [.135, .086, .022], K, rotate=[0, 0, 10], round=1, blend=.014))
-    s.append(ball("lip_wing", [.012, -.040, .030], [.085, .062, .022], K, blend=.014))
-    for i, (x, y) in enumerate(((-.062, -.052), (-.035, -.062), (-.006, -.070), (.024, -.068))):
-        s.append(ball(f"scallop{i}", [x, y+.006, .030], [.030, .026, .016], K, blend=.006))
-    s.append(box("mouth_rim", [-.022, -.014, .052], [.116, .062, .016], Pk, rotate=[0, 0, 14], round=1, blend=.004))
-    s.append(box("mouth", [-.022, -.013, .064], [.098, .046, .072], Pk, rotate=[0, 0, 16], round=1, mode="sub", blend=.005))
-    s.append(box("throat", [-.004, -.006, .040], [.062, .022, .060], Pd, rotate=[0, 0, 22], round=1, mode="sub", blend=.008))
-    lift = .078
-    return "Conch: stepped knobbed spire, banded body, flared lip round a pink mouth", [layer("Shell", "shell", [grp("conch", s, at=[0, lift, -.008], rotate=[-16, 0, 14])])], {"mount": "surface", "setting": ["beach"]}
+            if n == "k0" and 40 < a % 360 < 140: continue
+            s.append(fine(f"{n}_{i}", [spl("s", [[u, r0*cs(a), r0*sn(a), r*.95], [u+du*.6, (r0+r1)*.5*cs(a), (r0+r1)*.5*sn(a), r*.55], [u+du, (r1-.002)*cs(a), (r1-.002)*sn(a), .0012]], K)], 8))
+            s[-1]["blend"] = .006
+    s.append(grp("stripes", [lathe("skin", [0, 0, 0], [[.022, -.082], [.041, -.052], [.059, -.016], [.065, .014], [.059, .034]], O, rotate=turn),
+                             bx("slab", -.0026, .0026, -.2, .2, -.2, .2, O, mode="intersect", repeat=lin(4, 1, 1, .024, 0, 0))]))
+    s.append(ball("lip", [-.022, -.022, .030], [.158, .098, .046], K, rotate=[0, 0, 13], blend=.010))
+    s.append(ball("lip_wing", [.020, -.042, .030], [.080, .068, .028], K, blend=.012))
+    for i, (x, y) in enumerate(((-.070, -.062), (-.046, -.073), (-.020, -.077), (.008, -.078), (.034, -.072))):
+        s.append(ball(f"scallop{i}", [x, y+.004, .032], [.026, .022, .018], K, blend=.006))
+    s.append(ball("mouth", [-.024, -.020, .066], [.136, .060, .076], Pk, rotate=[0, 0, 15], mode="sub", blend=.006))
+    s.append(ball("throat", [-.008, -.008, .040], [.092, .028, .060], Pd, rotate=[0, 0, 24], mode="sub", blend=.008))
+    return "Conch: stepped knobbed spire, banded body, flared lip round a long pink mouth", [layer("Shell", "shell", [grp("conch", s, at=[0, .085, -.008], rotate=[-14, -8, 22])])], {"mount": "surface", "setting": ["harbour"]}
 
 
 @piece("skull")
@@ -242,7 +241,7 @@ def skull():
     C, J, D, T = "#e6dabc", "#ded0ae", "#66533d", "#f1e9d2"
     head = [ball("vault", [0, .142, -.022], [.136, .146, .170], C),
             ball("parietal", [0, .146, -.040], [.147, .128, .128], C, blend=.02),
-            ball("forehead", [0, .148, .022], [.114, .112, .112], C, blend=.022),
+            ball("forehead", [0, .153, .018], [.120, .118, .118], C, blend=.035),
             ball("face", [0, .091, .048], [.082, .082, .068], C, blend=.014),
             ball("brow", [.028, .137, .064], [.056, .020, .032], C, blend=.012, mirror="x"),
             ball("glabella", [0, .134, .066], [.030, .022, .030], C, blend=.012),
@@ -268,13 +267,13 @@ def skull():
         jaw.append(ball(f"condyle_{s}", [sx*.0545, .090, -.012], [.016, .013, .013], C, blend=.007))
     jaw += [ball("chin", [0, .013, .072], [.038, .026, .018], C, blend=.009),
             grp("gum", [cyl("o", [0, .0265, .044], .0315, .019, C, round=.2), cyl("i", [0, .03, .044], .022, .06, J, mode="sub"), bx("front", -.06, .06, 0, .06, .040, .1, C, mode="intersect")], blend=.006)]
-    dark = [cyl("mouth_dark", [0, .047, .044], .0270, .022, D, round=.1)]
+    dark = [rod(f"mastoid_{n}", [sx*.052, .097, -.028], [sx*.050, .070, -.022], .010, C, cone=.6, round_=.8, blend=.008) for n, sx in (("r", 1), ("l", -1))]
     teeth = []
     for i in range(-5, 6):
         a = i*13.2; w = .0074 if abs(i) > 1 else .0080; h = .0125 if abs(i) < 3 else .0105
         for n, r, y0, y1 in (("u", .0322, .0468, .0468+h+.001), ("l", .0312, .0456-h, .0456)):
-            teeth.append(box(f"{n}{i+5}", [r*sn(a), (y0+y1)/2, .044+r*cs(a)], [w*.94, y1-y0, .0072], T, round=.35, rotate=[0, round(a, 2), 0]))
-    return "Human skull: braincase, brow, sockets, cheek arches, nose hole, hinged jaw with teeth", [layer("Bone", "bone", head+jaw+dark+teeth, rough=.6)], {"mount": "surface", "setting": ["crypt"], "head": {"takes": "head", "at": [0, .14, 0], "size": .146}}
+            teeth.append(box(f"{n}{i+5}", [r*sn(a), (y0+y1)/2, .044+r*cs(a)], [w*.94, y1-y0, .0072], T, round=.55, rotate=[0, round(a, 2), 0]))
+    return "Human skull: braincase, brow, sockets, cheek arches, nose hole, hinged jaw with teeth", [layer("Bone", "bone", head+jaw+dark+teeth, rough=.6)], {"mount": "surface", "setting": ["tomb"], "sockets": {"head": {"takes": "head", "at": [0, .14, 0], "size": .146}}}
 
 
 @piece("cage")
@@ -332,7 +331,7 @@ def trap():
 @piece("cross")
 def cross():
     # plain wooden cross 1.2 m, lapped joint
-    W, A, D = "#8a5f3d", "#976a45", "#684429"
+    W, A, D = "#9c6f49", "#ab7c54", "#724c2f"
     post = grp("post", [bx("p", -.055, .055, 0, 1.20, -.032, .032, W, round=.1),
                         grp("grain", [bx("g1", -.022, -.018, .05, .62, .026, .05, D), bx("g2", .016, .020, .30, .74, .026, .05, D), bx("g3", -.004, 0, .94, 1.15, .026, .05, D)], mode="seam", blend=.004)])
     arm = grp("arm", [bx("a", -.36, .36, .765, .875, -.040, .040, A, round=.1),
@@ -350,7 +349,7 @@ def ticket():
         ink = [bx("long", -.060, .060, .0012, .0024, .0255, .0275, R_, mirror="z"), bx("end", .059, .061, .0012, .0024, -.026, .026, R_, mirror="x"),
                bx("stub", .031, .0326, .0012, .0024, -.026, .026, R_)]
         return grp(n, card+ink, at=P(at[0], y, at[1]), rotate=[0, turn, 0])
-    return "Two tickets: notched paper stubs with a ruled red border, one over the other", [layer("Paper", "paper", [one("under", C1, 0, (.012, -.022), 20), one("over", C2, .0017, (-.008, .018), -6)])], {"mount": "surface", "setting": ["fair"]}
+    return "Two tickets: notched paper stubs with a ruled red border, one over the other", [layer("Paper", "paper", [one("under", C1, 0, (.012, -.022), 20), one("over", C2, .0017, (-.008, .018), -6)])], {"mount": "surface", "setting": ["festival"]}
 
 
 run(__file__)

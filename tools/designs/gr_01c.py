@@ -69,7 +69,7 @@ def picture():
            el("far", .0175, "#a5a75c", [(-.14, .17, .50, .15), (.18, .17, .48, .17)]),
            el("mid", .019, "#7e8c40", [(-.22, .11, .46, .17), (.24, .12, .44, .17)]),
            el("near", .0205, "#b0913f", [(.0, .03, .80, .16)]),
-           spl("path", [[.10, .055, .017, .006], [-.02, .095, .017, .006], [.07, .13, .016, .005], [.02, .17, .015, .004]], "#d9c48e"),
+           clip("path", [spl("p", [[.10, .055, .019, .008], [-.02, .095, .019, .007], [.07, .13, .019, .006], [.02, .17, .018, .005]], "#d9c48e")], -.295, .295, .055, .505, .004, .0215, "#d9c48e"),
            el("trees", .024, "#4f5c2a", [(-.21, .25, .10, .12), (-.17, .22, .09, .09), (-.24, .20, .08, .10), (.20, .23, .11, .13), (.25, .20, .10, .10), (.15, .19, .07, .07)]),
            slab("t1", -.213, -.204, .12, .22, .012, .023, "#4a3320"), slab("t2", .202, .212, .12, .20, .012, .023, "#4a3320")]
     return "Framed landscape painting: stepped wooden frame, sky, hills, trees and path in shallow relief", [layer("Wood", "lumber", frame, finish="varnished"), layer("Canvas", "canvas", art)], {"mount": "wall", "depicts": "landscape", "setting": ["home"]}
@@ -80,9 +80,9 @@ def statue():
     # white marble bust on a turned socle, 56 cm
     M = "#ebe7de"
     socle = lathe("socle", [0, 0, 0], [[.105, 0], [.11, .012], [.108, .03], [.08, .04], [.058, .075], [.066, .10], [.092, .11], [.095, .128], [.075, .135]], M)
-    chest = grp("chest", [ball("c", [0, .235, 0], [.29, .23, .15], M), spl("sh", [[-.145, .235, -.01, .045], [-.07, .295, -.01, .05], [0, .31, -.01, .055], [.07, .295, -.01, .05], [.145, .235, -.01, .045]], M, .04),
-                          slab("low", -.3, .3, .13, .5, -.2, .2, M, mode="intersect", blend=.01), cyl("curve", [.21, .12, 0], .09, .5, M, axis="z", mode="sub", blend=.01, mirror="x")], blend=.02)
-    neck = spl("neck", [[0, .29, -.005, .052], [0, .35, .0, .043], [0, .40, .005, .046]], M, .03)
+    chest = grp("chest", [ball("c", [0, .23, 0], [.20, .22, .13], M), spl("sh", [[-.09, .23, -.008, .028], [-.05, .28, -.008, .035], [0, .295, -.008, .042], [.05, .28, -.008, .035], [.09, .23, -.008, .028]], M, .04),
+                          slab("low", -.3, .3, .13, .5, -.2, .2, M, mode="intersect", blend=.01), cyl("curve", [.13, .12, 0], .075, .5, M, axis="z", mode="sub", blend=.006, mirror="x")], blend=.02)
+    neck = spl("neck", [[0, .27, -.005, .045], [0, .35, .0, .038], [0, .40, .005, .042]], M, .03)
     head = grp("head", [ball("skull", [0, .452, -.008], [.142, .16, .16], M), ball("face", [0, .425, .022], [.114, .15, .12], M, blend=.025), ball("chin", [0, .368, .058], [.05, .036, .042], M, blend=.022),
                         spl("nose", [[0, .448, .077, .008], [0, .425, .089, .009], [0, .410, .094, .012]], M, .008), rod("brow", [.010, .452, .074], [.046, .455, .060], .009, M, round_=1, blend=.012, mirror="x"),
                         ball("socket", [.027, .436, .083], [.036, .022, .022], M, mode="sub", blend=.008, mirror="x"), ball("eye", [.026, .435, .068], [.028, .017, .02], M, blend=.003, mirror="x"),
@@ -182,7 +182,8 @@ def shoe():
 def upper(n, c, R, a, y0, y1, sh, sleeve, t=0):
     """Invisible body of a shirt or coat, shrunk by t: flat torso, sloping shoulders, two sleeves. t > 0 runs past the hem, neck and cuffs."""
     lo = y0-(.1 if t else 0)
-    torso = [slab("mid", -a, a, lo, y1, -(R-t), R-t, c), spl("side", [[a, lo, 0, R-t], [a, y1*.55, 0, R*.93-t], [a*1.06, y1-.02, 0, R*.92-t]], c, .01, mirror="x"),
+    col = lambda n, x, **k: spl(n, [[x, lo, 0, R-t], [x, y1*.55, 0, R*.93-t], [x*1.06, y1-.05, 0, R*.90-t]], c, .04, **k)
+    torso = [col("mid", 0), col("half", a*.5, mirror="x"), col("side", a, mirror="x"),
              spl("shoulder", [[0, sh, 0, R*.72-t], [a*.7, sh-.02, 0, R*.75-t], [a*1.3, y1-.015, 0, R*.7-t]], c, .04, mirror="x")]
     pts = [[x, y, z, r-t] for x, y, z, r in sleeve]
     if t: e, f = pts[-1], pts[-2]; pts = pts[:-1]+[[e[0]+(e[0]-f[0])*.3, e[1]+(e[1]-f[1])*.3, e[2], e[3]]]
@@ -199,16 +200,16 @@ def cuffs(n, c, sleeve, h, t):
 def shirt():
     # white button shirt 76 cm
     C, F, B = "#eef0f2", "#e2e6ea", "#aab4c0"
-    R, a, t = .085, .12, .012; y1, sh = .63, .675
-    sl = [[.185, .63, 0, .062], [.262, .50, 0, .052], [.305, .31, 0, .042], [.325, .14, .01, .036]]
+    R, a, t = .085, .12, .012; y1, sh = .63, .65
+    sl = [[.185, .595, 0, .060], [.262, .50, 0, .052], [.305, .31, 0, .042], [.325, .14, .01, .036]]
     body = lambda n, g, c: upper(n, c, R+g, a, 0, y1, sh, sl, 0)
     neck = lambda: cyl("neck", [0, .75, .008], .062, .2, B, mode="sub", round=0)
     hem = [grp("tail", [slab("low", -.25, .25, -.1, .09, -.2, .2, C), cyl("arc", [0, .34, 0], .34, .6, C, axis="z", mode="sub")], mode="sub"), slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub")]
     hollow = lambda: cut("hollow", [upper("h", "#cdd2d8", R, a, 0, y1, sh, sl, t)])
     cloth = grp("cloth", [body("b", 0, C), grp("yoke", [slab("l", -.19, .19, .565, .568, -.2, 0, B)], mode="seam", blend=.004), grp("armhole", [rod("l", [.155, .66, .09], [.175, .48, .09], .003, B)], mode="seam", blend=.004, mirror="xz"), hollow(), neck(), *hem])
     placket = grp("placket", [body("p", .004, F), slab("k", -.017, .017, .002, .655, 0, .2, F, mode="intersect"), hollow(), neck()])
-    stand = grp("stand", [cyl("o", [0, .70, .008], .074, .05, C, round=.1), cyl("i", [0, .70, .008], .062, .2, B, mode="sub", round=0), slab("v", -.02, .02, .66, .8, .04, .2, C, mode="sub")])
-    collar = [poly("flap_r", [(.004, .70), (.052, .622), (.098, .668), (.062, .712)], .080, .094, C), poly("flap_l", [(-.052, .622), (-.004, .70), (-.062, .712), (-.098, .668)], .080, .094, C)]
+    stand = grp("stand", [cyl("o", [0, .714, .008], .074, .07, C, round=.1), cyl("i", [0, .72, .008], .062, .2, B, mode="sub", round=0), slab("v", -.02, .02, .66, .8, .04, .2, C, mode="sub")])
+    collar = [grp("flaps", [poly("flap_r", [(.004, .015), (.052, -.063), (.098, -.017), (.062, .027)], -.007, .007, C), poly("flap_l", [(-.052, -.063), (-.004, .015), (-.062, .027), (-.098, -.017)], -.007, .007, C)], at=[0, .692, .087], rotate=[-20, 0, 0])]
     pocket = [grp("pk", [body("p", .0035, F), slab("k", .055, .135, .41, .50, 0, .2, F, mode="intersect"), hollow()])]
     btn = [cyl(f"btn{i}", [0, .09+i*.105, R+.006], .0085, .007, B, axis="z") for i in range(6)]
     return "White button shirt on an invisible body: pointed collar, placket with buttons, chest pocket, long sleeves with cuffs, curved hem", [layer("Cotton", "cotton", [cloth, placket, stand, *collar, *pocket, cuffs("cuff", F, sl, .05, t), *btn], hollow=True)], {"setting": ["home", "shop"]}
@@ -218,8 +219,8 @@ def shirt():
 def coat():
     # long wool coat 1.03 m, a friendly green
     C, L, S_, B = "#4f7a6a", "#6d9d89", "#35574a", "#3a2a20"
-    R, a, t = .10, .13, .016; y1, sh = .91, .965
-    sl = [[.205, .91, 0, .078], [.285, .74, 0, .064], [.320, .52, 0, .054], [.335, .31, .01, .048]]
+    R, a, t = .10, .13, .016; y1, sh = .91, .93
+    sl = [[.205, .865, 0, .074], [.285, .74, 0, .064], [.320, .52, 0, .054], [.335, .31, .01, .048]]
     body = lambda n, g, c: upper(n, c, R+g, a, 0, y1, sh, sl, 0)
     neck = lambda: cyl("neck", [0, 1.06, .012], .068, .26, S_, mode="sub", round=0)
     vee = lambda: [poly("vee", [(-.004, .66), (.004, .66), (.07, 1.1), (-.07, 1.1)], .03, .3, S_, mode="sub")]
@@ -236,7 +237,7 @@ def coat():
             tri = [(s*x, y) for x, y in tri]
             if s < 0: tri = tri[::-1]
             lapel.append(poly(f"{n}{s}", tri, R-.004, R+.014, L))
-    collar = grp("stand", [cyl("o", [0, .985, .0], .084, .05, L, round=.2), cyl("i", [0, .99, .012], .068, .2, S_, mode="sub", round=0), slab("v", -.05, .05, .9, 1.1, .035, .2, L, mode="sub")])
+    collar = grp("stand", [cyl("o", [0, .995, .0], .084, .085, L, round=.2), cyl("i", [0, 1.0, .012], .068, .2, S_, mode="sub", round=0), slab("v", -.05, .05, .9, 1.1, .035, .2, L, mode="sub")])
     flaps = [grp(f"flap", [body("p", .009, L), slab("k", .055, .165, .365, .41, 0, .3, L, mode="intersect"), hollow()], mirror="x")]
     btn = [cyl(f"btn{i}", [-.016, y, R+.006], .016, .012, B, axis="z", round=.3) for i, y in enumerate((.61, .49, .37))]+[cyl("sbtn", [.372, .36, .018], .009, .014, B, axis="x", mirror="x")]
     return "Long green wool coat on an invisible body: notched lapels and collar, three buttons, flap pockets, back seam and vent", [layer("Wool", "wool", [cloth, *lapel, collar, *flaps, cuffs("cuff", C, sl, .05, t), *btn], hollow=True)], {"setting": ["home", "shop"]}
@@ -251,7 +252,7 @@ def pants():
         r = lambda v: v-t if inner else v+g
         lo = -.05 if inner else -.02
         leg = spl("leg", [[.09, .90, 0, r(.086)], [.108, .72, 0, r(.078)], [.13, .42, 0, r(.064)], [.148, lo, 0, r(.058)]], c, .012, mirror="x")
-        hips = slab("hips", -r(.12), r(.12), .80, 1.06, -r(.08), r(.08), c, round=.55)
+        hips = slab("hips", -r(.12), r(.12), .835, 1.06, -r(.08), r(.08), c, round=.55, blend=.035)
         return grp(n, [leg, hips, ball("seat", [.06, .84, -.015], [r(.06)*2, r(.08)*2, r(.072)*2], c, blend=.02, mirror="x")], blend=.012)
     ends = [slab("top", -1, 1, 1.0, 2, -1, 1, C, mode="sub"), slab("floor", -1, 1, -1, 0, -1, 1, C, mode="sub")]
     hollow = lambda: cut("hollow", [body("h", D, inner=True)])
@@ -335,11 +336,11 @@ def rope():
             f = i/36; r = R+(nx[0]-R)*f; a = 45+f*360
             coil.append((ox+(nx[2]-ox)*f+r*sn(a), y+(nx[1]-y)*f, oz+(nx[3]-oz)*f+r*cs(a)))
     lay("coil", coil)
-    tail = [coil[0], (.185, .019, .11), (.225, .019, .15), (.235, .019, .19), (.215, .019, .225), (.175, .019, .245), (.14, .019, .252)]
+    tail = [coil[0], (.105, .019, .195), (.06, .019, .235), (0, .019, .255), (-.055, .019, .25)]
     lay("tail", tail)
-    shapes.append(cyl("whip", [.135, .019, .253], .022, .02, "#8a6a42", axis="x", round=.3))
+    shapes.append(cyl("whip", [-.06, .019, .25], .022, .02, "#8a6a42", axis="x", round=.3))
     for i, dz in enumerate((-.022, -.008, .008, .022)):
-        shapes.append(rod(f"fray{i}", (.13, .018, .253), (.085, .008, .253+dz), .0065, H, round_=1))
+        shapes.append(rod(f"fray{i}", (-.065, .018, .25), (-.11, .008, .245+dz), .0065, H, round_=1))
     return "Coil of thick twisted rope with a loose frayed end", [layer("Rope", "rope", shapes)], {"setting": ["workshop", "harbour"]}
 
 

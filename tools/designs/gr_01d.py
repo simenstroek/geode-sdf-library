@@ -10,14 +10,18 @@ def along_x(n, kids, at=(0, 0, 0)):
 
 @piece("string")
 def string():
-    # ball of twine 9 cm across, loose tail
-    C, D = "#c3a67a", "#b09266"
-    R, mid = .043, [0, .046, 0]
-    wind = [grp("wraps", [torus("w", [0, 0, 0], R, .0022, C, rotate=[65, 0, 0])], at=mid, repeat=rad(14, 0))]
-    body = grp("ball", [ball("core", mid, .086, D)] + wind + [cyl("hole", [0, .095, 0], .013, .05, "#8a6f4a", mode="sub", round=.3)])
-    tail = fine("tail", [spl("a", [[.022, .026, .026, .0022], [.05, .006, .035, .0022], [.062, .0025, .018, .0022], [.056, .0025, -.006, .0022]], C),
-                         spl("b", [[.056, .0025, -.006, .0022], [.052, .0025, -.022, .0022], [.066, .0025, -.04, .002]], C)], 10)
-    return "Ball of twine 9 cm: crossing windings, hole on top, loose tail", [layer("Rope", "rope", [body, tail])], {"mount": "surface"}
+    # ball of twine 9 cm: dense parallel winding, a few last turns across it, loose end
+    C, C2, R = "#cda970", "#b48f58", .043
+    def turns(n, r, count, t, rot, span, c):
+        kids = []
+        for i in range(count):
+            h = -span+2*span*i/(count-1); kids.append(torus(f"{n}{i}", [0, h, 0], math.sqrt(r*r-h*h), t, c))
+        return grp(n, kids, at=[0, R, 0], rotate=rot)
+    ball_ = [ball("core", [0, R, 0], 2*R, C2), turns("wound", R-.0006, 15, .0030, [0, 0, 38], .0385, C), turns("over", R+.0012, 5, .0026, [35, 20, -48], .0105, C),
+             cyl("mouth", [0, 2*R, 0], .010, .030, C2, mode="sub", round=.3)]
+    tail = fine("tail", [spl("end", [[.026, .020, .036, .0024], [.040, .004, .050, .0024], [.056, .0026, .046, .0024], [.072, .0026, .056, .0022]], C)], 10)
+    return "Ball of twine 9 cm: one dense winding, five last turns across, hole in the top, loose end", [layer("Rope", "rope", [grp("ball", ball_), tail])], {"mount": "surface"}
+
 
 
 @piece("needle")
@@ -268,26 +272,15 @@ def laser():
 
 @piece("coin")
 def coin():
-    # gold coin 26 mm lying, head in relief (built 100 times larger)
-    G, G2 = "#e0b64c", "#eccb6a"
-    disc = grp("disc", [cyl("blank", [0, .18, 0], 1.3, .36, G, round=.1), cyl("field", [0, .38, 0], 1.10, .14, "#c99f3c", mode="sub"),
-                        cyl("back", [0, -.02, 0], 1.10, .12, "#c99f3c", mode="sub"),
-                        grp("reeds", [cyl("r", [1.31, .18, 0], .045, .5, G)], mode="sub", repeat=rad(48, 0))])
-    def relief(n, pts, top): return poly(n, pts, .28, top, G2)
-    face = [cyl("skull", [.08, .345, -.19], .39, .13, G2), relief("face", [(-.29, -.20), (.14, -.20), (.14, .46), (-.24, .44), (-.33, .22)], .41),
-            relief("nose", [(-.31, -.02), (-.31, .22), (-.46, .0)], .41),
-            relief("lip", [(-.30, -.12), (-.30, .0), (-.40, -.09)], .41),
-            relief("chin", [(-.29, -.14), (-.31, -.30), (-.20, -.34), (.06, -.19)], .41),
-            relief("neck", [(-.10, -.64), (.28, -.64), (.26, -.10), (-.08, -.24)], .41),
-            relief("bust", [(-.26, -.76), (.42, -.76), (.28, -.56), (-.12, -.58)], .41)]
-    face[0] = cyl("skull", [.09, .18, .345], .41, .13, G2, axis="z")
-    lines = [cyl("eye", [-.19, .15, .41], .05, .08, "#a8842c", axis="z", mode="sub"),
-             bent("hairline", [(-.24, .42, .41), (-.04, .34, .41), (-.01, .16, .41), (.14, .02, .41), (.20, -.20, .41)], .028, "#a8842c", f=.1, mode="sub"),
-             torus("ear", [.09, .12, .41], .065, .022, "#c99f3c", axis="z")]
-    head = grp("head", face+lines, rotate=[-90, 0, 0])
-    dots = [ball(f"d{i}", [.92*cs(a), .32, .92*sn(a)], [.11, .1, .11], G2) for i, a in enumerate(list(range(-50, 71, 15))+list(range(110, 231, 15)))]
-    rev = [torus("rring", [0, .08, 0], .55, .07, G2)]
-    return "Gold coin: reeded edge, raised rim, head in profile", [layer("Gold", "gold", [grp("coin", up([disc, head, *dots, *rev], .01))])], {"mount": "surface", "depicts": "person", "setting": ["home"]}
+    # 27 mm across, a little thicker than real so the rim holds
+    G, G2, R = "#d8ab3a", "#b98a24", .0135
+    disc = [cyl("disc", [0, .0017, 0], R, .0034, G, round=.12), grp("reeds", [box("cut", [0, 0, 0], [.0007, .02, .0007], G2)], at=[0, .0017, 0], repeat=rad(48, R), mode="sub"),
+            cyl("field", [0, .0034, 0], R*.84, .0010, G2, mode="sub"), cyl("field_low", [0, 0, 0], R*.84, .0010, G2, mode="sub")]
+    star = lambda n, y: grp(n, [grp("ray", [box("r", [0, 0, 0], [.0036, .0010, .0036], G, rotate=[0, 45, 0])], at=[0, 0, 0], repeat=rad(5, .0030)), cyl("mid", [0, 0, 0], .0030, .0010, G)], at=[0, y, 0])
+    ray = lambda n, y: grp(n, [grp("point", [poly("tip", [(-.0021, 0), (.0021, 0), (0, .0072)], -.0005, .0005, G)], rotate=[-90, 0, 72*i]) for i in range(5)], at=[0, y, 0])
+    beads = [grp(f"beads{i}", [ball("bead", [0, 0, 0], [.0011, .0008, .0011], G)], at=[0, y, 0], repeat=rad(24, R*.74)) for i, y in enumerate((.0030, .0004))]
+    return "Gold coin 27 mm: raised rim, reeded edge, star in a ring of beads on both faces", [layer("Gold", "gold", [*disc, ray("star", .0032), ray("star_low", .0002), *beads])], {"mount": "surface"}
+
 
 
 @piece("money")
