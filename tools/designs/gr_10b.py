@@ -126,7 +126,7 @@ def short_ends(T):
         out = []
         for q, t in T.TU.items():
             e, d, rr = t.at(1)[:3], t.dir(1), float(t.at(1)[3])
-            out.append(rod("open"+q, e-d*.12, e+d*(rr+.2), rr+(.19 if t.len < 1 else .11), c, mode="sub", blend=.02))
+            out.append(rod("open"+q, e-d*.12, e+d*(rr+.2), rr+(.19 if t.len < 2.2 and e[1] > 7 else .11), c, mode="sub", blend=.02))
         return out
     return cut
 
@@ -417,10 +417,10 @@ def fur_coat():
     for sg in (1, -1):
         for i in range(7):
             u = i/6*(len(pts)-1); k = min(int(u), len(pts)-2); x, y, dz, w = [pts[k][m]+(pts[k+1][m]-pts[k][m])*(u-k) for m in range(4)]
-            collar.append(ball(f"edge{sg}{i}", [sg*(x+w*.62), y-.12, z(sg*x, y)+dz-.02], [.36, .68, .34], L_, rotate=[0, 0, sg*48], blend=.05))
+            collar.append(ball(f"edge{sg}{i}", [sg*(x+w*.62), y-.12, z(sg*x, y)+dz-.02], [.42, .7, .38], L_, rotate=[0, 0, sg*48], blend=.16))
     for q, t in T.TU.items():
         for i in range(6):
-            p, n = t.on(.96, 60*i+20, .24); collar.append(ball(f"cf{q}{i}", [float(v) for v in p+n*.08-t.dir(.96)*.2], [.3, .66, .3], L_, rotate=euler(basis_y(t.dir(.96))), blend=.04))
+            p, n = t.on(.96, 60*i+20, .24); collar.append(ball(f"cf{q}{i}", [float(v) for v in p-n*.12], [.48, .48, .48], L_, blend=.16))
     front = [T.line("front", [(0, y0), (0, 2.4), (0, .2)], "#5a3a22", .16)]
     body = T.done([grp("tufts", tufts, blend=.03), *front], [], vee=[vee_cut(T, y0, .65, "#5a3a22")], neck=T.neck(.66, 7.6)[1], inside="#5a3a22")
     bt = [T.button(f"b{i}", .25, y, "#4a2c18", .2, .42) for i, y in enumerate((4.2, 3.0))]
@@ -471,4 +471,12 @@ def winter_jacket():
     return "Puffer winter jacket 1 m with hood up: fat padded tubes between seams on body and sleeves, roomy hood with a fur rim, two big patch pockets with flaps, snaps and knit cuffs", [layer("Synthetic", "synthetic", U("Jacket", [body, collar, hood, *zip_, *pk, *cuffs]), hollow=True), layer("Fur_hood", "fur", U("Fur", fur)), metal("Steel_snaps", "steel", bt)], WARM
 
 
+def shrink(i, f):   # drawn at grown-up size; a baby's clothes are this much smaller
+    made = OUT[i]
+    def small():
+        about, layers, *more = made()
+        for l in layers: l["shapes"] = [grp("size", l["shapes"], size=f)]
+        return (about, layers, *more)
+    OUT[i] = small
+shrink("onesie", .60); shrink("baby_clothes", .62)
 run(__file__)

@@ -67,7 +67,7 @@ def suspension_bridge():
     xs = [-30.5, -27, -23.5, -19.8, -16, -12.8, -9.6, -6.4, -3.2, 0, 3.2, 6.4, 9.6, 12.8, 16, 19.8, 23.5, 27, 30.5]
     for z in (-Z, Z):
         cab += [rr("cable", (a, cable(a), z), (b, cable(b), z), .3, CB) for a, b in zip(xs, xs[1:])]
-        cab += [rr("hanger", (x, 4.8, z), (x, cable(x), z), .11, CB) for x in [i*1.6 for i in range(-17, 18)] if abs(abs(x)-TX) > .9]
+        cab += [rr("hanger", (x, 4.8, z), (x, cable(x), z), .17, CB) for x in [i*1.6 for i in range(-17, 18)] if abs(abs(x)-TX) > .9]
     for sx in (-TX, TX):
         for z in (-Z-.1, Z+.1):
             steel.append(bx("leg", sx-.6, sx+.6, 1.8, TOP+.1, z-.5, z+.5, ST, round=.1))
@@ -77,8 +77,12 @@ def suspension_bridge():
         steel += [rr("brace", (sx, 14.1, s*Z), (sx, TOP-1.6, -s*Z), .2, ST) for s in (-1, 1)]
         masonry(stone, sx-2.0, sx+2.0, 0, 2.0, -Z-1.6, Z+1.6, course=.66, block=2.0)
     for sx in (-1, 1):
-        masonry(stone, min(sx*29, sx*32), max(sx*29, sx*32), 0, 6.0, -Z-1.1, Z+1.1, course=.85, block=1.8)
-        stone.append(bx("cap", min(sx*28.8, sx*32.2), max(sx*28.8, sx*32.2), 5.95, 6.5, -Z-1.3, Z+1.3, "#c2b9a9", round=.1))
+        a, b = sorted((sx*29, sx*32))
+        masonry(stone, a, b, 0, 4.6, -Z-1.1, Z+1.1, course=.75, block=1.8)
+        for z in (-Z, Z):
+            stone.append(bx("block", a, b, 4.5, 6.2, z-.7, z+.7, STONE2, round=.08))
+            stone.append(bx("cap", a-.2, b+.2, 6.15, 6.6, z-.85, z+.85, "#c2b9a9", round=.1))
+        deck.append(bx("approach", a-.1, b, 4.55, 5.0, -Z+.6, Z-.6, AS))
     deck.append(bx("road", -29.2, 29.2, 4.55, 5.0, -Z+.45, Z-.45, AS))
     deck += [bx("line", -29, 29, 4.95, 5.04, -.09, .09, "#d9d3c0")]
     for z in (-Z+.3, Z-.3):
@@ -192,7 +196,7 @@ def boulders(seed, spots, size, squash=.8):
     for i, (x, y, z, *k) in enumerate(spots):
         d = size*(k[0] if k else 1)
         dim = P(d*rnd.uniform(.85, 1.2), d*rnd.uniform(.7, 1.0)*squash/.8, d*rnd.uniform(.8, 1.15))
-        out.append(box("rock", P(x, max(y, dim[1]*.3), z), dim, ROCKS[i % 3], rotate=[rnd.randint(-32, 32), rnd.randint(-45, 45), rnd.randint(-32, 32)], round=.12, blend=.08))
+        out.append(box("rock", P(x, max(y, max(dim)*.7), z), dim, ROCKS[i % 3], rotate=[rnd.randint(-32, 32), rnd.randint(-45, 45), rnd.randint(-32, 32)], round=.12, blend=.08))
     return out
 
 
@@ -273,7 +277,7 @@ def tunnel():
     cap = crag("turf", 21, (0, .14, 0), (6.9, 8.6, 7.4), 56, depth=(.82, .97))
     grass = [grp("cap", [cap, bx("keep", -9, 9, 7.0, 12, -4.3, 4.3, "#7d8f4a", mode="intersect")])]
     for q in [cap["children"][0]]+cap["children"][1:]: q["color"] = "#7d8f4a"
-    grass += [ball("tuft", [s*6.2, .15, z], [1.6, .6, 2.2], "#7d8f4a") for s in (-1, 1) for z in (-2.2, 2.4)]
+    grass += [ball("tuft", [s*6.2, .31, z], [1.6, .6, 2.2], "#7d8f4a") for s in (-1, 1) for z in (-2.2, 2.4)]
     return "Rail tunnel through a rocky hill: dressed stone portals with voussoir arches, pilasters and coping at both ends, lined bore, track", [
         layer("Stone", "stone", [hill]), layer("Stone_portal", "stone", stone+lining), layer("Gravel", "gravel", gravel), layer("Oak_sleepers", "oak", sl), layer("Iron", "iron", rails), layer("Grass", "grass", grass)]
 
@@ -421,10 +425,10 @@ def bands(x0, x1, z0, z1, y, hh, step, w, deep=.7):
 def nuclear_power_plant():
     # compact model-sized plant 100 x 70 m: two hyperboloid cooling towers 52 m, domed reactor 36 m, turbine halls
     concrete, pale, legs, ground, grass, steel = [], [], [], [], [], []
-    ground.append(bx("slab", -50, 50, 0, 1.2, -35, 35, "#a9a59b", round=.05))
-    grass += [bx("lawn", x0, x1, 1.1, 1.45, z0, z1, "#8a9560", round=.1) for x0, x1, z0, z1 in ((-48, -40, 16, 33), (-37, -6, 24, 33), (30, 48, 20, 33), (40, 48, -33, -18))]
+    ground.append(bx("slab", -60, 60, 0, 1.2, -39, 39, "#a9a59b", round=.05))
+    grass += [bx("lawn", x0, x1, 1.1, 1.45, z0, z1, "#8a9560", round=.1) for x0, x1, z0, z1 in ((-57, -40, 16, 36), (-34, 2, 28, 36), (38, 57, 20, 36), (48, 57, -36, -18))]
     prof = [[17.5, 5.5], [14.2, 14], [11.6, 25], [10.4, 36], [10.6, 43], [11.8, 52]]
-    for cx, cz, k in ((-30, -10, 1.0), (-1, -17, 1.08)):
+    for cx, cz, k in ((-38, -14, 1.0), (3, -16, 1.08)):
         out = [[r, 1.2+(h-1.2)*k] for r, h in prof]
         inner = [[out[0][0]-1.3, out[0][1]-1]] + [[r-1.3, h] for r, h in out[1:-1]] + [[out[-1][0]-1.3, out[-1][1]+1]]
         pale.append(grp("tower", [lathe("shell", [0, 0, 0], out, CC3), lathe("bore", [0, 0, 0], inner, "#77736b", mode="sub")], at=[cx, 0, cz]))
@@ -452,6 +456,10 @@ def nuclear_power_plant():
         steel += [bx("unit", x, x+2.6, top, top+1.8, z0+2.5, z0+5, "#9aa2a8", round=.2) for x in (x0+2.5, x0+7.0)]
     steel += [rr("pipe", (x0, 4.5, z), (x1, 4.5, z), .7, "#9aa2a8") for x0, x1, z in ((20, 24, 12), (8, 27, 4))]
     steel += [rr("drop", (x, 4.5, z), (x, 1.0, z), .7, "#9aa2a8") for x, z in ((24, 12), (27, 4), (8, 4))]
+    move = lambda v: [grp("block", v, at=[8, 0, 0])]
+    towers = lambda v: [q for q in v if q["name"] in ("tower", "lip", "foot")]
+    rest = lambda v: [q for q in v if q["name"] not in ("tower", "lip", "foot")]
+    concrete, pale, steel = towers(concrete)+move(rest(concrete)), towers(pale)+move(rest(pale)), move(steel)
     return "Nuclear power station: two hollow cooling towers on slanted legs, domed reactor drum, tanks, turbine halls with windows, pipes", [
         layer("Concrete", "concrete", concrete+legs), layer("Concrete_pale", "concrete", pale), layer("Concrete_ground", "concrete", ground), layer("Grass", "grass", grass), layer("Steel", "steel", steel, finish="painted")]
 
@@ -702,11 +710,11 @@ def eiffel_tower():
             d = hw(y)-1.0
             return (u, y, d) if k == 0 else (d, y, u)
         span = 62.5-25+1.5
-        pts = [(span*cs(t), 3+45*sn(t)) for t in range(0, 91, 10)]
+        pts = [(span*cs(t), 3+37*sn(t)) for t in range(0, 91, 10)]
         iron += [rr("arch", at(*p), at(*q), 1.25, C) for p, q in zip(pts, pts[1:])]
-        top = [(span*.86*cs(t), 3+50.5*sn(t)) for t in range(36, 91, 9)]
+        top = [(span*.86*cs(t), 3+43*sn(t)) for t in range(36, 91, 9)]
         iron += [rr("arch2", at(*p), at(*q), .8, C) for p, q in zip(top, top[1:])]
-        iron += [rr("spandrel", at(u, 3+45*math.sqrt(max(0, 1-(u/span)**2))), at(u, 52), .7, C) for u in (0, 6.5, 13, 19.5, 26)]
+        iron += [rr("spandrel", at(u, 3+37*math.sqrt(max(0, 1-(u/span)**2))), at(u, 52), .7, C) for u in (0, 6.5, 13, 19.5, 26)]
     def rails(y, half, hh, r, every):
         n = round(half/every)
         for k in (0, 1):
@@ -812,15 +820,21 @@ def statue_of_liberty():
     ped2.append(sq(45.9, H0, 7.0, G2, "statue_base"))
     # the robe: (height over the heel, left edge, right edge, back, front) seen from the front, cross sections elliptic
     T = [(0, -6.0, 6.0, -5.8, 4.4), (3, -5.2, 5.4, -5.0, 3.9), (8, -4.7, 5.0, -4.3, 3.6), (13, -4.6, 5.1, -3.9, 3.8), (17, -4.9, 5.0, -3.6, 3.5), (20, -4.6, 4.5, -3.4, 3.0),
-         (23, -4.5, 4.2, -3.5, 2.9), (26, -4.7, 4.1, -3.5, 3.0), (27.6, -4.3, 3.8, -3.1, 2.6), (28.6, -3.2, 2.9, -2.7, 2.0), (29.4, -1.5, 1.4, -1.9, 1.3)]
+         (23, -4.5, 4.2, -3.5, 2.9), (26, -4.7, 4.1, -3.5, 3.0), (27.6, -4.3, 3.8, -3.1, 2.6), (28.4, -3.5, 3.1, -2.8, 2.1), (29.0, -2.4, 2.2, -2.3, 1.7), (29.6, -1.2, 1.1, -1.6, 1.0)]
     def surf(h, th, out=0.0):
-        xl, xr, zb, zf = table(T, h); a, d = (xr-xl)/2+out, (zf-zb)/2+out
-        return ((xl+xr)/2+a*sn(th), H0+h, (zf+zb)/2+d*cs(th))
+        xl, xr, zb, zf = table(T, h); d = (zf-zb)/2; off = max(0, (xr-xl)/2-d)
+        return ((xl+xr)/2+off*max(-1, min(1, 1.8*sn(th)))+(d+out)*sn(th), H0+h, (zf+zb)/2+(d+out)*cs(th))
+    # the body is one smooth mass: two swelling columns side by side, each following the front and side outline
     robe = []
-    N = 34
-    for i in range(N):
-        h = .4+i*(29.2-.4)/(N-1); xl, xr, zb, zf = table(T, h)
-        robe.append(S("cylinder", "slice", P((xl+xr)/2, H0+h, (zf+zb)/2), P(xr-xl, 1.3, zf-zb), G))
+    for s_ in (-1, 1):
+        pts = []
+        for h in (0, 3.5, 8, 13, 17, 21, 25, 27, 28.2):
+            xl, xr, zb, zf = table(T, h); d = (zf-zb)/2
+            if h > 26: d = min(d, {27: 2.0, 28.2: .9}[h])
+            off = max(0, (xr-xl)/2-d)
+            if h > 26: off = min(off, {27: 2.1, 28.2: 1.9}[h])
+            pts.append([*P((xl+xr)/2+s_*off, H0+h, (zf+zb)/2), round(d, 3)])
+        robe.append(spl("body", pts, G, blend=1.1))
     def line(n, path, r, c, out, mode=None, blend=.3, seg=4):
         """A fold following the cloth: path of (height, angle) knots."""
         def at(t):

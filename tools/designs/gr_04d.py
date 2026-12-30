@@ -237,9 +237,9 @@ def gold_coins_pouch():
     # the money bag, 31 cm, with gold in its mouth and coins stacked at its foot
     about, layers, tags = money_bag()
     rnd = random.Random(3)
-    coins = [ball("fill", [0, .262, 0], [.074, .028, .074], GOD)]
+    coins = [ball("fill", [0, .272, 0], [.09, .03, .09], GOD)]
     for i, (x, y, z, rx, rz) in enumerate(((0, .292, .004, 8, 4), (0, .283, .033, 34, 0), (.029, .282, .016, 20, -30), (.029, .281, -.018, -18, -30), (0, .283, -.033, -34, 3), (-.029, .281, -.017, -18, 30), (-.028, .282, .017, 22, 28))):
-        coins.append(cyl(f"m{i}", [x, y, z], .021, .008, GO2 if i % 2 else GO, round=.2, rotate=[rx, 0, rz]))
+        coins.append(cyl(f"m{i}", [x, y + .011, z], .022, .008, GO2 if i % 2 else GO, round=.2, rotate=[rx, 0, rz]))
     for i, (x, z, n) in enumerate(((.098, .096, 6), (.152, .072, 4), (.146, .130, 2))):
         coins += [coin_flat(f"s{i}_{k}", x+rnd.uniform(-.004, .004), .0045+k*.0088, z+rnd.uniform(-.004, .004), rnd) for k in range(n)]
     for i, (x, z) in enumerate(((-.118, .07), (-.075, .115), (.035, .128), (.145, .013))):
@@ -381,7 +381,7 @@ def ship_anchor():
         tip, base = (k*.475, .52), (k*.40, .27)
         ux, uy = (tip[0]-base[0]), (tip[1]-base[1]); L = math.hypot(ux, uy)
         ang = math.degrees(math.atan2(-ux, uy))
-        arms.append(grp(f"palm_{s}", [grp("face", [poly("fl", [(-.028, 0), (.028, 0), (.105, .045), (0, .25), (-.105, .045)] if False else [(-.095, .04), (0, 0), (.095, .04), (0, .22)], -.014, .014, I, soft=.008)], rotate=[0, k*60, 0])],
+        arms.append(grp(f"palm_{s}", [grp("face", [poly("fl", [(-.028, 0), (.028, 0), (.105, .045), (0, .25), (-.105, .045)] if False else [(-.11, .045), (0, 0), (.11, .045), (0, .22)], -.014, .014, I, soft=.008)], rotate=[0, k*35, 0])],
                         at=[base[0], base[1], 0], rotate=[0, 0, round(ang, 2)], blend=.012))
     top = [cyl("boss", [0, .93, 0], .06, .12, Id, round=.2), torus("eye", [0, 1.07, 0], .032, .018, Id, axis="x"), torus("ring", [0, 1.165, 0], .10, .022, I, axis="z")]
     stock = [cyl("stock", [0, .93, 0], .032, .86, I, axis="z", round=.2), ball("end", [0, .93, .43], .095, Id), ball("end2", [0, .93, -.43], .095, Id), cyl("collar", [0, .93, 0], .045, .2, Id, axis="z", round=.2)]
