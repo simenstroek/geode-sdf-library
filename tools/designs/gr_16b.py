@@ -286,12 +286,12 @@ def baby_giraffe():   # calf standing, 1.9 m
     spots = []
     def tile(n, p, nn, d):
         spots.append(box(n, R(p), [d*rng.uniform(.92, 1.02), d*rng.uniform(.92, 1.02), d], br, round=.5, rotate=R(frame(nn, (0, 1, 0)))))
-    for i, (p, n) in enumerate(surface(core, rays, lambda p: .33 if p[1] > 4.0 else .47, taken, lambda p: p[1] > 2.75 and np.linalg.norm(p-hc) > .55, rng)): tile(f"s{i}", p, n, .29 if p[1] > 4.0 else .41)
+    for i, (p, n) in enumerate(surface(core, rays, lambda p: .33 if p[1] > 4.0 else .47, taken, lambda p: p[1] > 2.75 and np.linalg.norm(p-hc) > .55, rng)): tile(f"s{i}", p, n, .34 if p[1] > 4.0 else .49)
     lr = []
     for y in np.linspace(1.3, 2.9, 14):
         for z in np.linspace(-1.8, 1.0, 22): lr += [sray(1)(z, y), sray(-1)(z, y)]
         for x in np.linspace(-.7, .7, 9): lr.append(fray(x, y))
-    for i, (p, n) in enumerate(surface(limbs, lr, lambda p: .28 if p[1] > 2.0 else .22, taken, lambda p: p[1] > 1.5, rng)): tile(f"l{i}", p, n, .23 if p[1] > 2.0 else .17)
+    for i, (p, n) in enumerate(surface(limbs, lr, lambda p: .28 if p[1] > 2.0 else .22, taken, lambda p: p[1] > 1.5, rng)): tile(f"l{i}", p, n, .28 if p[1] > 2.0 else .21)
     dots = patches("spots", core+limbs, spots, br, .022, blend=0)
     face = patches("face", head, [B("f", (0, 6.2, 2.0), (.62, .8, .9), "#b8743c"), B("c", (.40, 5.8, 1.7), (.4, .45, .5), "#b8743c", mirror="x")], "#b8743c", .012, blend=.05)
     eyes = eye(head, hc, 52, 8, .11, "#22140c", rim="#f2e6cc", sink=.45)
@@ -482,7 +482,7 @@ def baby_dragon():   # small friendly dragon sitting, 45 cm
     for i, (a, b) in enumerate(((tips[0], tips[1]), (tips[1], tips[2]))):
         m = ((a[0]+b[0])/2, (a[1]+b[1])/2); du, dv = b[0]-a[0], b[1]-a[1]; l = (du*du+dv*dv)**.5; nu, nv = dv/l, -du/l
         if nu*(m[0]-W[0])+nv*(m[1]-W[1]) < 0: nu, nv = -nu, -nv
-        web.append(B(f"sc{i}", (m[0]+nu*l*.22, m[1]+nv*l*.22, 0), (l*.78, l*.78, .6), memb, mode="sub"))
+        web.append(B(f"sc{i}", (m[0]+nu*l*.30, m[1]+nv*l*.30, 0), (l*.80, l*.80, .6), memb, mode="sub"))
     bones = [T("arm", [(0, 0, 0, .25), (.30, .95, 0, .18), (*W, 0, .17)], g, .05), *[T(f"fg{i}", [(*W, 0, .12), (W[0]*.45+t[0]*.55, W[1]*.45+t[1]*.55+(.28 if i == 0 else .15), 0, .09), (*t, 0, .085)], g, .03) for i, t in enumerate(tips)],
              T("thumb", [(*W, 0, .11), (W[0]-.1, W[1]+.45, 0, .025)], horn_c, .02)]
     wings = [grp("wing", [grp("w", [*web, *bones], at=[.4, 2.3, -1.05], rotate=[0, 68, 6])], mirror="x")]
