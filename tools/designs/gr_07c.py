@@ -152,9 +152,9 @@ def screw(n, at, yaw, pitch, c):
 def screw_box():
     # 10 x 7 x 4 cm carton of thin card, lid standing open at the back with its tuck flap, a heap of wood screws inside
     T = .0022
-    box_ = [grp("tray", [bx("o", -.041, .041, 0, .038, -.035, .035, "#e9e6df"), bx("i", -.050+T, .050-T, T, .06, -.035+T, .035-T, "#e9e6df", mode="sub")])]
+    box_ = [grp("tray", [bx("o", -.050, .050, 0, .038, -.035, .035, "#e9e6df"), bx("i", -.050+T, .050-T, T, .06, -.035+T, .035-T, "#e9e6df", mode="sub")])]
     liner = [bx("floor", -.0482, .0482, T-.0004, T+.0006, -.0332, .0332, CARD)]
-    lid = [grp("lid", [bx("plate", -.041, .041, 0, .0025, 0, .070, "#e9e6df"),
+    lid = [grp("lid", [bx("plate", -.050, .050, 0, .0025, 0, .070, "#e9e6df"),
                        bx("tuck", -.041, .041, -.016, .0012, .0675, .070, "#e9e6df"),
                        bx("ear", -.050, -.0475, -.016, .0012, .006, .070, "#e9e6df", mirror="x")], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
     lin_ = [grp("lidin", [bx("p", -.047, .047, -.0006, .0004, .004, .066, CARD)], at=[0, .0375, -.0342], rotate=[-104, 0, 0])]
