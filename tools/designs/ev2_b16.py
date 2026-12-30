@@ -42,7 +42,7 @@ def plate(R, color="#f3efe6", line="#c9a266"):
 # ------------------------------------------------------------------ fruitcake
 def fruitcake():
     rnd = random.Random(3)
-    CRUST, TOP, CRUMB = "#9a4e1e", "#853c16", "#e3a94c"
+    CRUST, TOP, CRUMB = "#9a4e1e", "#853c16", "#ffb04a"
     W, H = 8.4, 8.0  # cross section
     def section(n, x, t, c, inset=0):
         """Slab of loaf cross-section (in the y z plane), thickness t along x, foot at y 0."""
@@ -53,7 +53,7 @@ def fruitcake():
     # face slab with the pale crumb, standing a hair proud of the cut end
     loaf.append(grp("cut_face", section("crumb", LEN/2 - .1, .34, CRUMB, .5)))
     loaf.append(grp("top_skin", section("skin", 0, LEN - 1.2, TOP, -.05) + [box("under", [0, H - 7.3, 0], [LEN+2, 10, 14], TOP, mode="sub")]))
-    bread = [grp("loaf", loaf, at=[-2.4, .5, -2.8], rotate=[0, -28, 0])]
+    bread = [grp("loaf", loaf, at=[-2.2, .5, -2.8], rotate=[0, -46, 0])]
     # the slice lying flat in front
     def slab(n, t, c, inset):
         return [box(n + "_b", [0, t/2, inset/2 + 1.1], [8.2 - 2*inset, t, 5.6 - inset], c, round=.06),
@@ -75,7 +75,7 @@ def fruitcake():
     face_ = [bit(f"face{i}", [LEN/2 - .02, y, z], rnd.uniform(.6, 1.0), COL[(i*5 + 1) % 6])
              for i, (y, z) in enumerate([(1.2, -2.6), (1.6, .9), (2.9, -.9), (3.2, 2.5), (4.5, .4), (4.8, -2.4), (5.9, 1.6), (6.4, -.6), (2.1, -0.0), (3.9, -3.0)])]
     front = [bit(f"side{i}", [x, y, W/2 - .05], .75, COL[(i*3) % 6]) for i, (x, y) in enumerate([(-3.8, 2.2), (-1.2, 4.3), (1.4, 1.6), (3.4, 3.9), (-.2, 2.7)])]
-    fruit = [grp("on_loaf", top + face_ + front, at=[-2.4, .5, -2.8], rotate=[0, -28, 0])]
+    fruit = [grp("on_loaf", top + face_ + front, at=[-2.2, .5, -2.8], rotate=[0, -46, 0])]
     fruit.append(grp("on_slice", [bit(f"s{i}", [x, 1.66, z], d, c) for i, (x, z, d, c) in enumerate(
         [(-2.4, -1.4, .9, COL[0]), (-.6, -2.4, .7, COL[3]), (1.6, -1.6, 1.0, COL[2]), (.1, -.2, .8, COL[1]), (-2.4, 1.8, .9, COL[3]), (2.6, .9, .9, COL[0]), (.8, 2.7, 1.0, COL[4]), (1.0, .8, .7, COL[1]), (-1.4, -.4, .7, COL[1]), (2.7, -2.4, .7, COL[3]), (-.7, .9, .6, COL[3])])], at=sl_at, rotate=[0, sl_rot, 0]))
     write(FOOD/"fruitcake", "c02", "Fruitcake loaf with a domed brown crust on a plate, the end cut to a golden crumb, one slice lying in front, candied cherries, angelica and peel set into top and faces.",
@@ -216,7 +216,7 @@ def peas():
 # ------------------------------------------------------------------ pecans
 def pecans():
     rnd = random.Random(9)
-    C = ["#c47434", "#d0803c", "#b8682c", "#ca7a36"]
+    C = ["#da8a42", "#e6984c", "#cc7c38", "#e09046"]
     DARK = "#6e3210"
     nuts = []
     def nut(i, at, yaw, pitch=0, roll=0):
@@ -229,6 +229,11 @@ def pecans():
             # one wavy furrow down each half
             for j, (x, dz, a) in enumerate([(-.9, .03, 14), (.05, -.06, -15), (1.0, .03, 13)]):
                 kids.append(S("sphere", f"f{int(s > 0)}{j}", [x, .68 - (.07 if j != 1 else 0), s*(.52 + dz)], [1.45, .62, .27], DARK, mode="sub", rotate=[0, a*s, 0]))
+        kids.append(S("sphere", "crease", [0, .72, 0], [3.6, 1.0, .34], DARK, mode="sub"))
+        for s in (-1, 1):
+            # a second, lower furrow along the outer flank
+            for j, (x, a) in enumerate([(-.75, -11), (.8, 12)]):
+                kids.append(S("sphere", f"w{int(s > 0)}{j}", [x, .28, s*1.02], [1.9, .24, .24], DARK, mode="sub", rotate=[0, a*s, 0]))
         nuts.append(grp(f"nut{i}", kids, at=at, rotate=[roll, yaw, pitch]))
     ring1 = [(-4.3, -.6, 75), (-3.1, 2.3, 35), (.1, 3.5, 96), (3.2, 2.3, -38), (4.4, -.6, -80), (2.6, -3.0, 28), (-.4, -3.4, -6), (-3.1, -2.8, -44), (-1.2, .2, 60), (1.5, .1, -62)]
     for i, (x, z, a) in enumerate(ring1):
@@ -257,7 +262,7 @@ def peppermint():
 def pepperoni():
     rnd = random.Random(13)
     WOOD, DW = "#d9a263", "#bd8648"
-    RED, RIM, FAT, DARK, SKIN = "#de5230", "#b4321a", "#ffb272", "#9c2a18", "#b8371f"
+    RED, RIM, FAT, DARK, SKIN = "#ee603a", "#c23a20", "#ffc080", "#9c2a18", "#b8371f"
     BH = 1.4
     board = [grp("board", [box("plank", [-1.3, BH/2, 0], [21, BH, 13], WOOD, round=.12),
                            box("handle", [10.2, BH/2, 0], [5.4, BH, 3.6], WOOD, round=.12, blend=.6),
@@ -265,17 +270,17 @@ def pepperoni():
                            cyl("hole", [12.9, BH/2, 0], .7, 4, DW, mode="sub"),
                            box("grain1", [-1.3, BH, -3.1], [19.4, .12, .14], DW, mode="sub"), box("grain2", [-3, BH, 1.4], [14, .12, .12], DW, mode="sub"),
                            box("grain3", [1.5, BH, 4.6], [13, .12, .12], DW, mode="sub")])]
-    def slice_(n, at, rot=(0, 0, 0), r=3.1, seed=0):
+    def slice_(n, at, rot=(0, 0, 0), r=3.4, seed=0):
         g = random.Random(seed)
         kids = [cyl("rind", [0, 0, 0], r, .46, RIM, round=.3), cyl("meat", [0, .04, 0], r - .24, .50, RED)]
         a = g.uniform(0, 360)
-        for j in range(11):
-            a += 137.5; d = (r - .65)*math.sqrt((j + .6)/11)
+        for j in range(14):
+            a += 137.5; d = (r - .65)*math.sqrt((j + .6)/14)
             kids.append(cyl(f"fat{j}", [round(d*math.cos(math.radians(a)), 3), .06, round(d*math.sin(math.radians(a)), 3)], g.uniform(.22, .44), .49, FAT if j % 4 else DARK))
         return grp(n, kids, at=at, rotate=list(rot))
     meat = []
     y = BH + .22
-    for i in range(7):
+    for i in range(10):
         meat.append(slice_(f"stack{i}", [1.3 + rnd.uniform(-.25, .25), y + i*.46, -1.2 + rnd.uniform(-.25, .25)], (0, rnd.randint(0, 90), 0), seed=i + 3))
     meat.append(slice_("lying1", [-1.7, BH + .24, 2.8], (0, 20, 0), seed=21))
     meat.append(slice_("lying2", [3.6, BH + .32, 3.0], (0, 70, -3), seed=33))
@@ -303,14 +308,14 @@ def pistachios():
                  S("sphere", "tip", [.55, 0, 0], [1.5, 1.0, 1.05], c, blend=.25),
                  S("sphere", "cavity", [0, .08, 0], [1.98, 1.15, 1.24], IN, mode="sub"),
                  # the split: a lens-shaped opening along the top and round the pointed end
-                 S("sphere", "split", [.35, .72, 0], [2.6, 1.2, .72], IN, mode="sub")]
+                 S("sphere", "split", [.35, .72, 0], [2.6, 1.25, .86], IN, mode="sub")]
         kids = [grp("shell", shell), S("sphere", "nut", [.05, .02, 0], [2.02, 1.18, 1.14], NUT if i % 2 else NUT2),
                 S("sphere", "nut_skin", [-.35, .42, .12], [.62, .34, .4], SKIN, rotate=[0, 25, 10])]
         out.append(grp(f"p{i}", kids, at=at, rotate=rot))
     for i, (x, z, a) in enumerate([(-3.0, -.4, 165), (-2.2, 1.6, 215), (-.2, 2.1, 262), (1.9, 1.5, 320), (3.0, -.3, 10), (2.0, -2.0, 45), (-.1, -1.85, 92), (-2.1, -2.0, 128), (-.9, -.2, 200), (1.1, -.1, 340)]):
-        roll = rnd.randint(-10, 35)
+        roll = rnd.randint(-8, 10)
         shelled(i, [x, .72, z], [roll, -a, 0])
-    for i, (x, y, z, a, r, p) in enumerate([(-1.7, 1.6, -.7, 140, 30, 10), (.1, 1.7, .9, 255, 25, -8), (1.5, 1.6, -.9, 30, 20, 12), (-.2, 2.35, -.5, 190, 35, 6)]):
+    for i, (x, y, z, a, r, p) in enumerate([(-1.7, 1.6, -.7, 140, 8, 10), (.1, 1.7, .9, 255, 6, -8), (1.5, 1.6, -.9, 30, -6, 12), (-.2, 2.35, -.5, 190, 8, 6)]):
         shelled(10 + i, [x, y, z], [r, -a, p])
     out.append(grp("loose_nut", [S("sphere", "kernel", [0, 0, 0], [1.9, 1.0, 1.05], NUT2), S("sphere", "skin1", [-.3, .2, .1], [1.2, .72, .92], SKIN), S("sphere", "green", [.1, .3, 0], [1.25, .52, .7], NUT)], at=[1.1, .5, 3.05], rotate=[0, 22, 0]))
     shelled(14, [-.6, .72, 3.2], [20, 100, 0])
@@ -322,7 +327,7 @@ def pistachios():
 # ------------------------------------------------------------------ sprouts
 def sprouts():
     rnd = random.Random(21)
-    CORE, L1, L2, L3, STEM = "#c4e06e", "#8cbc3a", "#a2cc4a", "#78a832", "#e0e6a4"
+    CORE, L1, L2, L3, STEM = "#d4ee80", "#a0d048", "#b8e05a", "#8cbc3e", "#eef2b4"
     out = []
     def sprout(i, at, d, rot):
         r = d/2
@@ -381,15 +386,13 @@ def taffy():
         sweets.append(grp(f"candy{i}", body, at=at, rotate=rot))
         ends = []
         for s in (-1, 1):
-            # a flat fan of twisted paper: a cone pressed thin, its edge nibbled, three pleats on it
-            fan = [grp("cone", [lathe("c", [0, 0, 0], [[.28, -.8], [.55, -.35], [1.25, .55], [1.0, .8], [.4, .95]], PAPER)], rotate=[0, 0, -90*s]),
-                   box("press", [0, 0, 0], [3, .36, 4], PAPER, round=.5, mode="intersect", rotate=[32*s, 0, 0])]
-            for j, z in enumerate((-.85, -.28, .28, .85)):
-                fan.append(cyl(f"nib{j}", [s*.98, 0, z], .25, 3, PAPER, mode="sub"))
-            e = [S("sphere", "knot", [s*1.82, 0, 0], [.55, .62, .66], PAPER2), grp("fan", fan, at=[s*2.6, 0, 0])]
-            for j, a in enumerate((-30, 0, 30)):
+            # a flat fan of twisted paper: flattened lobes spreading from the knot
+            fan = []
+            for j, a in enumerate((-36, -18, 0, 18, 36)):
                 t = math.radians(a)
-                e.append(S("sphere", f"pleat{j}", [s*(2.0 + math.cos(t)*.55), .05, math.sin(t)*.6], [1.25, .42, .2], PAPER2 if j != 1 else PAPER, rotate=[0, -a*s, 0], blend=.08))
+                l = 1.75 - .12*(j % 2)
+                fan.append(S("sphere", f"lobe{j}", [s*math.cos(t)*l*.5, .06*(j % 2), math.sin(t)*l*.62], [l, .34 + .12*(j % 2), .62], PAPER if j % 2 == 0 else PAPER2, rotate=[0, -a*s, 0], blend=.16))
+            e = [S("sphere", "knot", [s*1.82, 0, 0], [.55, .62, .66], PAPER2), grp("fan", fan, at=[s*1.9, 0, 0], rotate=[30*s, 0, 0], blend=.1)]
             ends.append(grp(f"end{int(s > 0)}", e))
         paper.append(grp(f"wrap{i}", ends, at=at, rotate=rot))
     candy(0, [-2.5, .95, -1.7], [0, 28, 0], "blue")
@@ -424,7 +427,7 @@ def bonnet():
     puffs = []
     for k in range(20):
         a = math.radians(k*18 + 3)
-        puffs.append(S("sphere", f"p{k}", [round(9.55*math.cos(a), 3), round(Y + .35 + 9.4*math.sin(a), 3), -1.7 - (k % 3)*.3], [2.0 + (k % 2)*.5, 2.0 + (k % 2)*.5, 3.0], C if k % 2 else C2, blend=.5))
+        puffs.append(S("sphere", f"p{k}", [round(9.55*math.cos(a), 3), round(Y + .35 + 9.4*math.sin(a), 3), -1.7 - (k % 3)*.3], [2.0 + (k % 2)*.5, 2.0 + (k % 2)*.5, 3.0], C if k % 2 else C2, blend=1.0))
     creases = []
     for k in range(15):
         a = math.radians(k*24 + 18)
@@ -443,16 +446,16 @@ def bonnet():
     def shell_(n, grow, c, z0, z1, r0, r1, t):
         return grp(n, [grp("turn", [lathe("o", [0, (z0 + z1)/2, 0], [[r0, (z0 - z1)/2], [(r0 + r1)/2 + .15, 0], [r1, (z1 - z0)/2]], c),
                                     lathe("i", [0, (z0 + z1)/2, 0], [[r0 - t, (z0 - z1)/2 - .3], [(r0 + r1)/2 + .15 - t, 0], [r1 - t, (z1 - z0)/2 + .3]], c, mode="sub")], rotate=[90, 0, 0])], at=[0, Y + .25, 0])
-    brim = grp("brim", [shell_("sheet", 0, C, .2, 7.0, 10.3, 12.7, .65),
+    brim = grp("brim", [shell_("sheet", 0, C, .2, 8.4, 10.3, 12.9, .65),
                         # the face edge dips toward the chin
                         box("foot", [0, Y - 13.3, 4], [30, 11, 12], C, mode="sub"),
-                        box("jaw", [0, Y - 9.6, 9.2], [30, 7, 10], C, mode="sub", rotate=[-40, 0, 0])])
+                        box("jaw", [0, Y - 10.6, 8.6], [30, 9, 16], C, mode="sub", rotate=[-40, 0, 0])])
     edge = []
     for k in range(25):
-        a = math.radians(-27 + k*(234/24))
-        x, y = 12.35*math.cos(a), 12.35*math.sin(a)
-        edge.append(ball(f"s{k}", r2([x, Y + .25 + y, 6.85]), [2.1, 2.1, .6], C, blend=.25))
-    stitch = shell_("stitch", 0, TR, 5.0, 5.55, 12.0, 12.2, .5)
+        a = math.radians(-20 + k*(220/24))
+        x, y = 12.55*math.cos(a), 12.55*math.sin(a)
+        edge.append(ball(f"s{k}", r2([x, Y + .25 + y, 8.25]), [2.1, 2.1, .6], C, blend=.25))
+    stitch = shell_("stitch", 0, TR, 6.3, 6.85, 12.18, 12.38, .5)
     stitch["children"].append(box("foot", [0, -13.3 + -.25, 4], [30, 11, 12], TR, mode="sub"))
     # frill at the nape
     frill = []
@@ -469,12 +472,12 @@ def bonnet():
         ties.append(spl(f"loop{int(s > 0)}", [(0, 2.2, 7.5, .42), (s*2.2, 3.6, 8.0, .38), (s*4.2, 2.7, 8.2, .38), (s*2.6, 1.3, 8.0, .38), (0, 1.9, 7.6, .42)], R))
         ties.append(spl(f"tail{int(s > 0)}", [(0, 1.9, 7.8, .45), (s*1.5, .75, 9.2, .45), (s*2.7 + (s > 0)*.6, .45, 11.3 + (s > 0)*1.2, .5)], R))
     ties.append(ball("knot", [0, 2.1, 7.6], [1.6, 1.7, 1.5], TR))
-    cloth = [crown[0], band, brim, grp("scallops", edge), stitch, grp("frill", frill), casing, grp("ties", ties)]
-    at = [0, round(Y*.01 + .001, 4), -.02]
+    cloth = [crown[0], band, brim, grp("scallops", edge), stitch, grp("frill", frill + [S("sphere", "inside", [0, Y + .3, -3.8], [18.8, 18.2, 13.2], IN, mode="sub")]), casing, grp("ties", ties)]
+    at = [0, round(Y*.01 + .007, 4), -.02]
     write(ROOT/"everyday/props/clothing/bonnet", "c01", "Cream cotton bonnet: a gathered puffed crown, a band, a deep flaring brim with a scalloped edge, a frill at the nape and two ribbons tied in a bow.",
           tags("bonnet", ["baby bonnet", "sun bonnet", "hat", "cap"], {"Cloth": "cotton"}, setting=("home",),
                sockets={"worn": {"fits": "head", "at": at, "size": .178}}),
-          [cm("Cloth", cloth, .9)])
+          [cm("Cloth", [grp("lift", cloth, at=[0, .7, 0])], .9)])
 
 
 ALL = {f.__name__: f for f in [fruitcake, fudge, ginger, gumdrops, peas, pecans, peppermint, pepperoni, pistachios, sprouts, sugar_cubes, taffy, bonnet]}

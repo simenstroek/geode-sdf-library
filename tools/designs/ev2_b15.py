@@ -68,14 +68,14 @@ def confetti():
         for k in range(num):
             a = k*2.39996+level; d = rr*math.sqrt((k+.5)/num)
             piece(d*math.cos(a), d*math.sin(a), .0016+level*.0027+rng.uniform(-.0003, .0003), i); i += 1
-    for k in range(13):
-        a = k*2*math.pi/13+rng.uniform(-.15, .15); d = .040; end = rng.uniform(.076, .100)
-        while d < end:
-            d += .0085; a2 = a+rng.uniform(-.06, .06)
-            piece(d*math.cos(a2), d*math.sin(a2), .0016+(i % 2)*.0012, i, -math.degrees(a2)); i += 1
-    for k, (px, pz, py) in enumerate([q for q in placed[150:] if math.hypot(q[0], q[1]) > .056][::3]):
-        a = math.atan2(pz, px)+(1 if k % 2 else -1)*rng.uniform(1.1, 1.9)
-        piece(px+.0080*math.cos(a), pz+.0080*math.sin(a), .0016+((k+1) % 3)*.0007, k, -math.degrees(a))
+    loose = [q for q in placed if math.hypot(q[0], q[1]) > .036]
+    tries = 0
+    while len(loose) and i < 262 and tries < 20000:
+        tries += 1
+        px, pz, _ = loose[rng.randrange(len(loose))]
+        a = math.atan2(pz, px)+rng.uniform(-1.7, 1.7); x, z = px+.0092*math.cos(a), pz+.0092*math.sin(a)
+        if math.hypot(x/1.08, z) > .097 or any(math.hypot(x-q[0], z-q[1]) < .0088 for q in placed): continue
+        piece(x, z, .0016+(i % 2)*.0011, i, -math.degrees(a)); loose.append((x, z, 0)); i += 1
     write("confetti", "A soft heap of bright paper confetti, rounds and short strips, thinning out into loose pieces that lap one another.",
           [L("Paper", kids, rough=.7)])
 
@@ -112,11 +112,11 @@ def fishing_rod():
     A, B = (-.90, .045, 0), (.92, .70, 0)
     P = lambda t, dy=0, dz=0: [A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t+dy, dz]
     BL, BL2, CK, CKD, ST, DK = "#3d434b", "#20242a", "#d6a468", "#a9784a", "#c3cad1", "#2a2d31"
-    carbon = [rod("butt", P(.0), P(.30), .0155, BL2), rod("s1", P(.29), P(.52), .0130, BL), rod("s2", P(.51), P(.76), .0102, BL), rod("s3", P(.75), P(1.006), .0074, BL),
+    carbon = [rod("butt", P(.0), P(.30), .018, BL2), rod("s1", P(.29), P(.52), .0152, BL), rod("s2", P(.51), P(.76), .012, BL), rod("s3", P(.75), P(1.006), .0086, BL),
               rod("seat", P(.175), P(.265), .023, DK, round=.2)]
-    cork = [rod("grip", P(.022), P(.165), .028, CK, round=.25), rod("fore", P(.272), P(.345), .025, CK, round=.35),
-            *[rod(f"joint{i}", P(t), P(t+.004), .0284, CKD) for i, t in enumerate((.055, .130))]]
-    steel = [rod("cap", P(0), P(.026), .029, DK, round=.4), rod("hood_a", P(.170), P(.190), .027, ST, round=.3), rod("hood_b", P(.247), P(.267), .027, ST, round=.3),
+    cork = [rod("grip", P(.022), P(.165), .031, CK, round=.25), rod("fore", P(.272), P(.345), .028, CK, round=.35),
+            *[rod(f"joint{i}", P(t), P(t+.004), .0314, CKD) for i, t in enumerate((.055, .130))]]
+    steel = [rod("cap", P(0), P(.026), .032, DK, round=.4), rod("hood_a", P(.170), P(.190), .027, ST, round=.3), rod("hood_b", P(.247), P(.267), .027, ST, round=.3),
              rod("check", P(.345), P(.358), .017, ST, round=.3)]
     # guides: a wrap, a leg and a ring under the blank
     guides = []
@@ -240,7 +240,7 @@ def kazoo():
     Y = .0110
     def body(n, x0, x1, h, w, c, rnd, cone=0, **k):
         return box(n, [(x0+x1)/2, Y, 0], [h, x1-x0, w], c, rotate=[0, 0, -90], round=rnd, cone=cone, **k)
-    red = [body("shell", -.060, .060, .0220, .0290, RD, .32, cone=.62),
+    red = [body("shell", -.060, .060, .0220, .0290, RD, .55, cone=.85),
            body("mouth", -.075, -.020, .0156, .0222, RD2, .5, mode="sub"),
            box("vent", [.062, Y, 0], [.030, .0055, .0090], RD2, round=.8, mode="sub"),
            box("moulding", [.010, Y, 0], [.13, .0016, .05], RD2, mode="seam", blend=.0012),
@@ -340,8 +340,9 @@ def almonds():
     prof = [[.22, -1.20], [.52, -1.05], [.70, -.68], [.74, -.22], [.63, .30], [.42, .72], [.22, 1.04], [.08, 1.27], [.02, 1.40]]
     def nut(i, at, yaw, tilt=0, roll=0):
         c = C[i % 3]
-        n = grp("n", [lathe("form", [0, 0, 0], prof, c), ball("flat", [0, 0, 0], [3.4, 4.6, .96], c, mode="intersect"),
-                      box("line", [.20, 0, 0], [.035, 1.75, 2], DK, mode="seam", blend=.045, mirror="x")])
+        n = grp("n", [ball("kernel", [0, -.12, 0], [1.52, 2.36, .98], c),
+                      lathe("point", [0, 0, 0], [[.44, .35], [.34, .72], [.19, 1.08], [.07, 1.32], [.02, 1.38]], c, blend=.3),
+                      box("line", [.22, -.1, 0], [.035, 1.7, 2], DK, mode="seam", blend=.045, mirror="x")])
         return grp(f"almond{i}", [grp("t", [grp("lie", [n], rotate=[90, 0, 0])], rotate=[roll, 0, tilt])], at=at, rotate=[0, yaw, 0])
     spots = [(-2.9, .46, -1.0, 20, 0, 4), (-.9, .46, -1.9, -40, 0, -5), (1.2, .46, -1.6, 15, 0, 6), (3.2, .46, -.6, -65, 0, 0), (-3.0, .46, 1.0, -25, 0, -6),
              (-.8, .46, .2, 75, 0, 0), (1.3, .46, .3, -15, 0, 5), (-1.6, .46, 2.0, 35, 0, 0), (.6, .46, 2.1, -50, 0, -4), (2.8, .46, 1.3, 30, 0, 5),
@@ -377,30 +378,30 @@ def applesauce():
 def asparagus():
     G, G2, PALE, TIP, PUR, RAF = "#86a83c", "#9bb94a", "#d8dfa0", "#6f8f33", "#77605a", "#c9a063"
     rng = random.Random(5)
-    spears = [(.56, -1.68, -.3), (.55, -.56, .4), (.56, .56, -.1), (.55, 1.68, .2), (1.48, -1.12, .7), (1.50, 0, -.6), (1.48, 1.12, .9), (2.40, -.50, .1)]
+    spears = [(.67, -1.98, -.3), (.66, -.66, .4), (.67, .66, -.1), (.66, 1.98, .2), (1.76, -1.32, .7), (1.78, 0, -.6), (1.76, 1.32, .9), (2.86, -.62, .1)]
     kids = []
     for i, (y, z, dx) in enumerate(spears):
         c = G if i % 3 else G2; x0, x1 = -10.3+dx*.8, 7.6+dx
         yaw = rng.uniform(-.25, .25)
-        stalk = [rod("stalk", [x0, 0, 0], [x1, 0, yaw], .54, c, round=.2),
-                 rod("foot", [x0-.03, 0, -.002], [x0+1.5, 0, .02], .552, "#bcc978", round=.15),
-                 cyl("cut", [x0-.06, 0, 0], .43, .05, PALE, axis="x")]
-        bud = [lathe("bud", [0, 0, 0], [[.53, -.3], [.78, .7], [.76, 1.6], [.54, 2.5], [.26, 3.2], [.05, 3.55]], TIP)]
+        stalk = [rod("stalk", [x0, 0, 0], [x1, 0, yaw], .65, c, round=.2),
+                 rod("foot", [x0-.03, 0, -.002], [x0+1.5, 0, .02], .663, "#bcc978", round=.15),
+                 cyl("cut", [x0-.06, 0, 0], .52, .05, PALE, axis="x")]
+        bud = [lathe("bud", [0, 0, 0], [[.64, -.3], [.92, .8], [.86, 1.9], [.58, 3.0], [.26, 3.8], [.05, 4.2]], TIP)]
         for k in range(8):
-            a = k*137.5+i*40; h = .15+k*.40; rr = .66-max(0, h-1.0)*.22
-            bud.append(grp(f"b{k}", [ball("bract", [rr, 0, 0], [.42, 1.30, .72], PUR if k % 2 else "#a9c35a", rotate=[0, 0, 4])], at=[0, round(h, 2), 0], rotate=[0, round(a % 360, 1), 0]))
+            a = k*137.5+i*40; h = .15+k*.46; rr = .78-max(0, h-1.0)*.22
+            bud.append(grp(f"b{k}", [ball("bract", [rr, 0, 0], [.50, 1.60, .86], PUR if k % 2 else "#a9c35a", rotate=[0, 0, 4])], at=[0, round(h, 2), 0], rotate=[0, round(a % 360, 1), 0]))
         stalk.append(grp("tip", [grp("turn", bud, rotate=[0, 0, -90])], at=R([x1, 0, yaw])))
         for k, xx in enumerate((x1-2.2, x1-5.0)):
             stalk.append(ball(f"scale{k}", [xx+i*.31 % 1.3, .30 if k else .22, .40 if (i+k) % 2 else -.40], [1.25, .34, .42], PUR))
         kids.append(grp(f"spear{i}", stalk, at=[0, y, z]))
-    loop = [(-2.34, .60), (-1.75, 1.85), (-.85, 2.85), (-.30, 3.10), (.45, 2.6), (1.15, 2.1), (2.05, 1.3), (2.34, .55), (1.6, .10), (0, .10), (-1.6, .10), (-2.34, .60)]
+    loop = [(z*1.18, y*1.17) for z, y in [(-2.34, .60), (-1.75, 1.85), (-.85, 2.85), (-.30, 3.10), (.45, 2.6), (1.15, 2.1), (2.05, 1.3), (2.34, .55), (1.6, .10), (0, .10), (-1.6, .10), (-2.34, .60)]]
     tie = [spl(f"wrap{j}", [[x, y, z, .17] for z, y in loop], RAF) for j, x in enumerate((-2.6, -2.2))]
-    top = [-2.4, 3.2, -.3]
+    top = [-2.4, 3.75, -.35]
     tie += [ball("knot", top, [.75, .55, .65], RAF)]
     for sx, dz in ((-1, -.9), (1, .9)):
-        tie.append(spl("bow", [top+[.17], [-2.4+sx*1.4, 3.85, -.3+dz*.6, .17], [-2.4+sx*2.2, 3.35, -.3+dz, .17], [-2.4+sx*1.2, 3.0, -.3+dz*.5, .17], top+[.17]], RAF))
-    tie += [spl("tail_a", [top+[.17], [-3.0, 2.9, 1.1, .17], [-3.5, 1.9, 2.2, .16], [-4.0, .7, 2.75, .15]], RAF),
-            spl("tail_b", [top+[.17], [-1.7, 3.0, 1.0, .17], [-1.2, 1.9, 2.25, .16], [-1.1, .5, 2.75, .15]], RAF)]
+        tie.append(spl("bow", [top+[.17], [-2.4+sx*1.4, 4.4, -.35+dz*.6, .17], [-2.4+sx*2.2, 3.9, -.35+dz, .17], [-2.4+sx*1.2, 3.55, -.35+dz*.5, .17], top+[.17]], RAF))
+    tie += [spl("tail_a", [top+[.17], [-3.0, 3.4, 1.3, .17], [-3.5, 2.3, 2.6, .16], [-4.0, .8, 3.25, .15]], RAF),
+            spl("tail_b", [top+[.17], [-1.7, 3.5, 1.2, .17], [-1.2, 2.3, 2.65, .16], [-1.1, .6, 3.25, .15]], RAF)]
     write("asparagus", "A bunch of green asparagus lying on its side: pale cut ends, little purple scales, closed pointed buds, tied with raffia in a bow.",
           [L("Vegetable", [sized("bunch", .01, kids)], rough=.55), L("Raffia", [sized("tie", .01, tie)], rough=.9)])
 
@@ -439,7 +440,7 @@ def caramel():
     def end(sx):
         return grp(f"end{sx}", [grp("fan", [lathe("flare", [0, 0, 0], [[.20, 0], [.26, .2], [.55, .5], [.95, .95], [.90, 1.05]], PAP),
                                               ball("flat", [0, .3, 0], [4, 5, .62], PAP, mode="intersect"),
-                                              grp("folds", [box("fold", [0, 0, 0], [.07, .6, 1.2], PAP2, round=.4)], at=[0, .9, 0], mode="sub", repeat=lin(3, 1, 1, .45, 0, 0))],
+                                              box("crease", [.3, .9, 0], [.06, .9, 1.2], PAP2, mode="seam", blend=.07, rotate=[0, 0, -24], mirror="x")],
                                      rotate=[0, 0, -90*sx])], at=[.95*sx, 0, 0])
     wrap = [box("sleeve", [0, 0, 0], [1.95, 1.50, 1.82], PAP, round=.4), box("seam", [0, .6, .3], [2.2, .6, .09], PAP2, mode="seam", blend=.07),
             end(1), end(-1), cyl("twist", [0, 0, 0], .2, 2.45, PAP2, axis="x", round=.4)]
@@ -451,7 +452,7 @@ def caramel():
 def chestnut():
     BR, BR2, PALE, TUFT = "#6b2a14", "#4a1c0e", "#c49a68", "#a88a5c"
     prof = [[.80, 0], [1.45, .16], [1.86, .62], [1.93, 1.25], [1.72, 1.90], [1.22, 2.50], [.62, 2.90], [.24, 3.12], [.08, 3.30]]
-    flat = lambda c, g=0: ball("flat", [0, 1.55, .04], [4.3+g, 6.6+g, 2.9+g], c, mode="intersect")
+    flat = lambda c, g=0: ball("flat", [0, 1.55, .04], [4.4+g, 6.8+g, 2.95+g], c, mode="intersect", blend=.45)
     nut = grp("nut", [lathe("shell", [0, 0, 0], prof, BR), flat(BR),
                       grp("streaks", [box("line", [0, 1.9, 0], [.035, 1.9, 4], BR2)], mode="seam", blend=.03),
                       grp("streak_b", [box("line", [.62, 1.7, 0], [.035, 1.8, 4], BR2, rotate=[0, 0, 13], mirror="x")], mode="seam", blend=.03)])
@@ -500,8 +501,7 @@ def crackers():
                        grp("holes", [cyl("h", [0, 0, 0], .17, 1.2, HOLE)], mode="sub", repeat=lin(3, 1, 3, 1.45, 0, 1.45))])
     stack = [grp(f"st{i}", [cracker("c")], at=[x, .25+i*.47, z], rotate=[0, a, 0]) for i, (x, z, a) in
              enumerate([(0, 0, 2), (.12, -.08, -5), (-.1, .06, 4), (.06, .1, -2), (-.06, -.1, 7), (.04, 0, -4)])]
-    ang = 40; t = math.radians(ang); Y0 = .5*W*math.sin(t)+.21*math.cos(t); Z0 = 2.75+2.55/math.tan(t)-.35
-    lean = grp("lean", [cracker("c")], at=R([.35, Y0-.03, Z0]), rotate=[ang, 0, 0])
+    lean = grp("lean", [cracker("c")], at=[.35, 1.95, 3.95], rotate=[40, 0, 0])
     write("crackers", "A stack of square golden crackers with scalloped edges and nine docking holes, one leaning against it.",
           [L("Bread", [sized("pile", .01, stack+[lean])], rough=.75)])
 
@@ -511,8 +511,8 @@ def cranberries():
     rng = random.Random(4)
     C = ["#b3121f", "#c41b25", "#9d0e1c", "#cc2a2a"]
     spots = [(-2.9, .8, -.6), (-1.3, .8, -1.9), (.5, .8, -2.0), (2.2, .8, -1.2), (-1.5, .8, -.2), (.2, .8, -.4), (1.8, .8, .4), (-2.5, .8, 1.1), (-.8, .8, 1.3),
-             (.8, .8, 1.4), (3.2, .8, .0), (-1.9, 1.95, -.9), (-.3, 1.95, -1.2), (1.2, 1.95, -.6), (-1.5, 1.95, .5), (.2, 1.95, .5), (1.7, 1.9, .8),
-             (-.7, 3.0, -.3), (.8, 2.95, -.1), (2.8, .8, 2.2), (-3.6, .8, .5)]
+             (.8, .8, 1.4), (3.0, .8, -.2), (-1.9, 1.95, -.9), (-.3, 1.95, -1.2), (1.2, 1.95, -.6), (-1.5, 1.95, .5), (.2, 1.95, .5), (1.7, 1.9, .8),
+             (-.7, 3.0, -.3), (.8, 2.95, -.1), (2.1, .8, 1.6), (-3.4, .8, .5)]
     kids = []
     for i, (x, y, z) in enumerate(spots):
         c = C[i % 4]
@@ -523,25 +523,24 @@ def cranberries():
                  ball("eye", [0, .84, 0], [.2, .14, .2], "#4a1a10")]
         kids.append(grp(f"berry{i}", [grp("t", berry, rotate=[round(pitch, 1), 0, 0])], at=[x, y+.08, z], rotate=[0, round(yaw, 1), 0]))
     write("cranberries", "A small heap of glossy oval cranberries, each with the dried crown in a dimple at its end.",
-          [L("Fruit", [sized("heap", .0102, kids)], rough=.14)])
+          [L("Fruit", [sized("heap", .011, kids)], rough=.14)])
 
 # ------------------------------------------------------------------ flour sack
 @type_
 def flour_sack():
     CL, CL2, TW, WH, WH2, FL = "#e2d2ad", "#c9b68d", "#a98550", "#c89a3c", "#a87c2a", "#f7f3ea"
-    flat = lambda: ball("flat", [0, 19, 0], [48, 104, 23], CL, mode="intersect")
+    flat = lambda: ball("flat", [0, 19, 0], [48, 104, 24], CL, mode="intersect", blend=4.0)
     sack = [grp("body", [lathe("cloth", [0, 0, 0], [[11.5, 0], [14.4, .9], [15.6, 3.5], [15.4, 10], [14.2, 21], [13.0, 29], [11.0, 34], [7.6, 37], [4.6, 39.2], [3.8, 40.2]], CL), flat()]),
-            grp("ears", [ball("ear", [12.2, 2.3, 4.0], [8, 4.6, 7], CL, blend=2.2, mirror="xz")]),
+            grp("ears", [ball("ear", [11.6, 1.8, 4.0], [9, 3.6, 8], CL, blend=3.5, mirror="xz")]),
             spl("fold_a", [[-3.2, 38.6, 5.0, .5], [-6.5, 34.5, 8.2, .8], [-9.2, 28, 9.6, .25]], CL, 1.3),
             spl("fold_b", [[2.6, 38.6, 5.2, .5], [4.2, 34, 9.2, .7], [3.6, 29, 10.9, .2]], CL, 1.3),
             spl("fold_c", [[3.6, 38.4, -4.8, .5], [6.6, 33, -8.8, .9], [7.4, 24, -10.6, .25]], CL, 1.4),
             spl("crease", [[-13.8, 5.0, 8.0, .25], [-8, 3.4, 11.6, .7], [-1, 4.4, 12.6, .2]], CL2, .7, mode="sub"),
             cyl("neck", [0, 40.4, 0], 3.4, 2.4, CL, round=.2),
-            grp("ruffle", [lathe("flare", [0, 0, 0], [[3.3, 40.8], [4.2, 42.4], [6.4, 45.0], [8.0, 47.0], [7.6, 47.6]], CL),
-                           lathe("mouth", [0, 0, 0], [[1.0, 42.0], [3.2, 43.5], [5.6, 45.8], [7.4, 48.4]], CL2, mode="sub"),
-                           grp("scallop", [ball("n", [8.2, 0, 0], [4.6, 3.6, 3.4], CL2)], at=[0, 47.8, 0], mode="sub", blend=.7, repeat=rad(7, 0, "y")),
-                           grp("folds", [ball("rib", [4.9, 0, 0], [2.2, 6.0, 1.6], CL, rotate=[0, 0, -36], blend=.8)], at=[0, 43.6, 0], repeat=rad(7, 0, "y")),
-                           ball("oval", [0, 44, 0], [18, 14, 12.5], CL, mode="intersect")])]
+            grp("ruffle", [lathe("flare", [0, 0, 0], [[3.3, 40.8], [3.9, 42.4], [6.0, 45.4], [8.0, 48.2]], CL),
+                           lathe("mouth", [0, 0, 0], [[1.0, 47.0], [3.6, 47.8], [7.4, 49.4]], CL2, mode="sub"),
+                           grp("pleat", [spl("p", [[3.0, -8.6, 0, .55], [5.6, -4.6, 0, 1.05], [8.0, -.9, 0, .7]], CL, .5)], at=[0, 49.0, 0], repeat=rad(11, 0, "y")),
+                           ball("oval", [0, 45, 0], [22, 18, 13.0], CL, mode="intersect", blend=1.0)])]
     grains = [rod("stalk", [0, 12.5, 11.9], [0, 27, 11.9], .42, WH2, round=.5), ball("grain_top", [0, 28.1, 11.8], [1.7, 3.6, 1.2], WH)]
     for k in range(4):
         y = 18.6+k*2.5

@@ -113,7 +113,7 @@ def jade():
                 ball("t", [-.022, .126, -.004], P(.112+g, .096+g, .098+g), c, blend=.04)]
     kids = stone(0, "#3c9a58")
     rnd = random.Random(31)
-    for j, (c, g, m, lo, hi) in enumerate((("#56b472", .0008, 8, .04, .08), ("#2b7c44", .0012, 7, .035, .07))):
+    for j, (c, g, m, lo, hi) in enumerate((("#4cab68", .0008, 8, .05, .09), ("#368f52", .0012, 7, .04, .08))):
         where = []
         for i in range(m):
             yy = rnd.uniform(-.6, .9); a = i*2.4+j; q = math.sqrt(1-yy*yy)
@@ -122,7 +122,7 @@ def jade():
         kids.append(grp(f"mottle{j}", stone(g, c)+[grp("where", where, mode="intersect")]))
     for i, (at, size, rot) in enumerate((((.01, .14, .05), (.11, .0032, .08), (0, 20, 34)), ((-.035, .12, .06), (.06, .0028, .07), (0, -10, -48)),
                                          ((.05, .10, .055), (.05, .0026, .07), (0, 30, 62)), ((-.01, .14, -.055), (.12, .003, .08), (0, 0, -28)), ((.0, .165, .0), (.10, .10, .0026), (0, 55, 0)))):
-        kids.append(grp(f"vein{i}", stone(.0018, "#a6dcae")+[box("slab", P(*at), P(*size), "#a6dcae", rotate=P(*rot), mode="intersect")]))
+        kids.append(grp(f"vein{i}", stone(.0018, "#72bd86")+[box("slab", P(*at), P(*size), "#72bd86", rotate=P(*rot), mode="intersect")]))
     W, W2 = "#7a4526", "#935a32"
     wood = [lathe("foot", [0, .014, 0], [[.085, -.014], [.093, -.006], [.082, .004], [.074, .014]], W),
             cyl("waist", [0, .033, 0], .066, .014, W2, round=.3),
@@ -157,9 +157,10 @@ def moss_rock():
          [L("Stone", [grp("Rock", [grp("all", stone)], size=.97)], .9), L("Moss", [grp("Cover", [grp("all", moss)], size=.97)], .95)])
 
 
-def blob(n, lobes, y, h, c, blend=.06, bays=(), rd=.45, grow=0, **k):
-    kids = [cyl(f"lobe{i}", [x, y+h/2, z], r4(r+grow), h, c, round=rd, blend=blend if i else 0) for i, (x, z, r) in enumerate(lobes)]
-    kids += [cyl(f"bay{i}", [x, y+h/2, z], r4(max(.01, r-grow)), h*4, c, mode="sub", blend=blend*.8) for i, (x, z, r) in enumerate(bays)]
+def blob(n, lobes, y, h, c, blend=.06, bays=(), rd=0, grow=0, **k):
+    kids = [cyl(f"lobe{i}", [x, y, z], r4(r+grow), 1.0, c, blend=blend if i else 0) for i, (x, z, r) in enumerate(lobes)]
+    kids += [cyl(f"bay{i}", [x, y, z], r4(max(.01, r-grow)), 1.4, c, mode="sub", blend=blend*.8) for i, (x, z, r) in enumerate(bays)]
+    kids.append(box("slice", [0, y+h/2, 0], [6, h, 6], c, mode="intersect"))
     return grp(n, kids, **k)
 
 
@@ -269,8 +270,8 @@ def snow_pile():
     kids = [m("main", (-.04, 0, -.04), .66, .66), m("right", (.34, 0, .08), .46, .40, blend=.08), m("left", (-.40, 0, .12), .40, .33, blend=.07),
             m("front", (.02, 0, .36), .36, .26, blend=.07), m("back", (.10, 0, -.38), .40, .34, blend=.07)]
     for i, (p, s) in enumerate((((-.16, .42, .16), (.34, .22, .3)), ((.14, .36, .22), (.30, .2, .28)), ((.12, .46, -.12), (.26, .24, .26)), ((-.3, .24, .3), (.3, .18, .26)),
-                                ((.46, .2, .24), (.28, .18, .24)), ((-.36, .3, -.18), (.3, .22, .28)), ((.3, .24, -.3), (.3, .2, .26)), ((-.05, .6, -.03), (.2, .16, .2)))):
-        kids.append(ball(f"lump{i}", P(*p), P(s[0]*1.08, s[1]*.72, s[2]*1.08), W, blend=.09))
+                                ((.46, .2, .24), (.28, .18, .24)), ((-.36, .3, -.18), (.3, .22, .28)), ((.3, .24, -.3), (.3, .2, .26)))):
+        kids.append(ball(f"lump{i}", P(p[0]*.86, p[1]*.9, p[2]*.86), P(s[0]*1.08, s[1]*.72, s[2]*1.08), W, blend=.11))
     kids.append(blob("skirt", [(0, 0, .70), (.46, .2, .32), (-.52, .06, .30), (.1, .52, .24), (-.3, -.48, .24), (.42, -.40, .22), (.80, .06, .12), (-.82, -.12, .11), (-.42, .50, .14)], 0, .05, B, .05, rd=.7))
     for i, (x, z, d) in enumerate(((.84, .24, .12), (-.74, .38, .14), (.52, -.54, .11), (.36, .66, .10), (-.80, -.27, .08), (-.15, .75, .07))):
         kids.append(ball(f"clod{i}", P(x, d*.25, z), P(d*1.2, d*.75, d), W))
@@ -321,7 +322,7 @@ def thorn_branch():
         d = unit(d); tip = add(base, mul(d, l))
         if tip[1] < .008: tip[1] = .008
         u = [tip[j]-base[j] for j in range(3)]; ln = math.sqrt(sum(x*x for x in u))
-        wood.append(cyl(n, P(*add(base, mul(u, .5))), r, ln, THORN, cone=.96, rotate=along(u)))
+        wood.append(lathe(n, P(*add(base, mul(u, .5))), [[r4(r), r4(-ln/2)], [r4(r*.5), r4(-ln*.1)], [r4(r*.22), r4(ln*.22)], [.007, r4(ln/2)]], THORN, rotate=along(u)))
         wood.append(ball(n+"_root", P(*add(base, mul(d, .022))), [r*2.1]*3, "#a5744a"))
     path = main
     k = 0
@@ -331,13 +332,13 @@ def thorn_branch():
             p = [a[j]+(b[j]-a[j])*f for j in range(3)]
             q = [u[j]*math.cos(math.radians(ang))+v[j]*math.sin(math.radians(ang)) for j in range(3)]
             if q[1] < -.35: q = [q[0], -.1, q[2]]
-            thorn(f"thorn{k}", p, add(q, mul(t, rnd.uniform(.2, .55))), rnd.uniform(.13, .18), .022); k += 1
+            thorn(f"thorn{k}", p, add(q, mul(t, rnd.uniform(.2, .55))), rnd.uniform(.18, .23), .030); k += 1
     for i, tw in enumerate(twigs):
-        thorn(f"tip{i}", tw[2], [tw[2][j]-tw[1][j] for j in range(3)], .09, .012)
-        thorn(f"mid{i}", tw[1], [(-1)**i, .8, .4], .09, .015)
+        thorn(f"tip{i}", tw[2], [tw[2][j]-tw[1][j] for j in range(3)], .12, .019)
+        thorn(f"mid{i}", tw[1], [(-1)**i, .8, .4], .13, .022)
     wood.append(box("floor", [0, -.5, 0], [3, 1, 3], DARK, mode="sub"))
     save("thorn_branch", "Crooked brown branch with a sawn end, three side twigs and long pale thorns standing out all round.",
-         [L("Wood", [grp("Branch", wood)], .85)])
+         [L("Wood", [grp("Branch", [grp("all", wood)], size=.97)], .85)])
 
 
 def ivy_leaf(n, at, normal, down, s, c, vein):
@@ -377,6 +378,7 @@ def vine():
     leaf = []
     greens = ["#3f7a2a", "#4a8a2e", "#356b26", "#579634"]
     n = 0
+    here, NUDGE = {}, {11, 27}
     def at_path(pts, f):
         i = min(len(pts)-2, int(f*(len(pts)-1))); g = f*(len(pts)-1)-i
         return [pts[i][j]+(pts[i+1][j]-pts[i][j])*g for j in range(3)]
@@ -392,7 +394,8 @@ def vine():
             down = unit(add([0, -1, 0], mul(side, sg*.6), mul(o, .25)))
             normal = unit(add(o, [0, rnd.uniform(.25, .7), 0], mul(side, sg*.25)))
             c = rnd.choice(["#78b038", "#8cc044"]) if young else rnd.choice(greens)
-            if n == 11: s *= .93; q = add(q, mul(o, -.012))      # this one left a one-cell sliver for the validator
+            if n in NUDGE: s *= .93; q = add(q, mul(o, -.012))      # these left one-cell slivers for the validator
+            here[n] = q
             d2 = sum(a_*b_ for a_, b_ in zip(down, normal)); down = unit([down[j]-d2*normal[j] for j in range(3)])
             stalk = add(q, mul(down, -.19*s))
             stems.append(rod(f"stalk{n}", p[:3], stalk, .010, "#76803a", rd=.8))
@@ -403,6 +406,7 @@ def vine():
         p = at_path(p1, f); a = math.atan2(p[2], p[0])+sg*.8; o = [math.cos(a), 0, math.sin(a)]
         q1 = add(p[:3], mul(o, .10), [0, .02, 0]); q2 = add(p[:3], mul(o, .16), [0, -.03, 0]); q3 = add(p[:3], mul(o, .13), [0, -.06, 0])
         stems.append(spl(f"tendril{i}", [(*p[:3], .011), (*q1, .01), (*q2, .01), (*q3, .01)], "#8ca044"))
+    if "--where" in sys.argv: print(min(here, key=lambda i: math.dist(here[i], (-.2, .90, .10))))
     save("vine", "Ivy twining up a wooden post in two stems, with three-lobed veined leaves, curling tendrils and young light growth on top.",
          [L("Wood", wood, .85), L("Vine", stems, .75), L("Leaf", leaf, .6), L("Soil", soil, .95)])
 
@@ -559,7 +563,7 @@ def cement_bag():
         zy = [(z+g, y) for z, y in side]+[(-z-g, y) for z, y in side[::-1]]
         return [grp("profile", [grp("turned", [poly("side", zy, -.215, .215, c)], rotate=[0, 90, 0])]),
                 grp("outline", [box("wide", [0, .30, 0], [.392+2*g, .6, .3], c),
-                                cyl("waist_r", [.97+g*.5, .25, 0], .785, .4, c, axis="z", mode="sub"), cyl("waist_l", [-.97-g*.5, .25, 0], .785, .4, c, axis="z", mode="sub")], mode="intersect")]
+                                cyl("waist_r", [.975+g*.5, .25, 0], .785, .4, c, axis="z", mode="sub"), cyl("waist_l", [-.975-g*.5, .25, 0], .785, .4, c, axis="z", mode="sub")], mode="intersect")]
     paper = [grp("sack", body(0, PAP)),
              rrect("top_hem", .398, .040, .004, -.014, .014, PAP3, at=(0, .578, 0)),
              rrect("foot_fold", .356, .016, .004, -.057, .057, PAP2, at=(0, .008, 0))]
@@ -614,4 +618,4 @@ def poly_y(n, pts, y0, y1, c):
     return grp(n, [g], rotate=[90, 0, 0])
 
 
-for n in (sys.argv[1:] or OUT): OUT[n]()
+for n in ([a for a in sys.argv[1:] if not a.startswith("--")] or OUT): OUT[n]()
