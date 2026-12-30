@@ -8,7 +8,7 @@ def leaf(n, base, a, b, th, c, tilt, yaw, roll=0, rib=None, sharp=False):
     kids = [almond("blade", [0, b, 0], a, b, th, c)]
     if sharp:
         L = 2*b
-        kids = [poly("blade", [(0, 0), (.8*a, .16*L), (a, .36*L), (.66*a, .66*L), (0, L), (-.66*a, .66*L), (-a, .36*L), (-.8*a, .16*L)], -th/2, th/2, c)]
+        kids = [poly("blade", [(-.14*a, -.008), (.14*a, -.008), (.8*a, .16*L), (a, .36*L), (.66*a, .66*L), (.14*a, .97*L), (-.14*a, .97*L), (-.66*a, .66*L), (-a, .36*L), (-.8*a, .16*L)], -th/2, th/2, c)]
     if rib: kids.append(rod("rib", [0, 0, th*.45], [0, b*1.55, th*.45], th*.3, rib, round_=1))
     return grp(n, [grp("turn", kids, rotate=[0, roll, 0])], at=P(*base), rotate=[tilt, yaw, 0])
 def disc(n, x, y, w, h, z0, z1, c, **k):

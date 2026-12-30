@@ -62,7 +62,7 @@ def land(*names):
     def one(i):
         d = where(i); q = subprocess.run([sys.executable, str(ROOT / "tools/lib.py"), "promote", str(d.relative_to(ROOT)).replace("\\", "/"), "c01"], capture_output=True, text=True, cwd=ROOT); return i, q.returncode, (q.stdout+q.stderr).strip()
     from grow_kit import gentle; gentle()
-    with ThreadPoolExecutor(2) as ex: res = list(ex.map(one, names))
+    with ThreadPoolExecutor(4 if (__import__("os").cpu_count() or 1) >= 16 else 2) as ex: res = list(ex.map(one, names))
     for i, bad, msg in res:
         if bad: print("NOT PROMOTED", i, msg[-300:])
     good = [i for i, bad, _ in res if not bad]
