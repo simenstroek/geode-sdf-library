@@ -200,27 +200,26 @@ def pot_roast():
 @piece("brisket")
 def brisket():
     # plate 31 cm; the joint 17 x 10 x 7.5 cm with its cut face to the front left, three slices fanned before it
-    BK, BK2, PINK, ROSE, CRUMB = "#56291b", "#8a3c1c", "#d8707a", "#a9544a", "#7a3a20"
+    BK, BK2, PINK, ROSE, CRUMB = "#63301d", "#8e4220", "#d8707a", "#a9544a", "#7a3a20"
     r = random.Random(31)
     def lx(n, x0, x1, y0, y1, z0, z1, c, round_): return bx(n, x0, x1, y0, y1, z0, z1, c, round=round_)
-    crust = [lx("joint", -.082, .092, -.012, .080, -.050, .050, BK, .66)]
+    crust = [lx("joint", -.082, .092, -.012, .076, -.050, .050, BK, .95), E("swell", [.010, .034, 0], [.150, .092, .108], BK, blend=.012)]
     for i in range(16):
-        x = -.062+.140*(i % 8)/7+r.uniform(-.006, .006); z = (-.022, .022)[i//8]+r.uniform(-.008, .008)
-        crust.append(E(f"lump{i}", [x, .064+r.uniform(-.003, .004), z], [.036, .028, .038], (BK, BK2, "#341a14")[i % 3], blend=.007))
-    crust.append(grp("score", [box(f"g{i}", P(-.035+.036*i, .080, 0), [.0055, .020, .13], "#2a140e", rotate=[0, -18, 0]) for i in range(4)], mode="seam", blend=.004))
+        x = -.022+.098*(i % 8)/7+r.uniform(-.006, .006); z = (-.022, .022)[i//8]+r.uniform(-.008, .008)
+        crust.append(E(f"lump{i}", [x, .064+r.uniform(-.003, .004), z], [.030, .030, .032], (BK, BK2, "#3c1d14")[i % 3], blend=.004))
     crust.append(bx("cut", -.2, -.052, -.05, .2, -.1, .1, BK, mode="sub"))
     crust.append(bx("floor", -.2, .2, -.1, 0, -.1, .1, BK, mode="sub"))
-    ring_ = [lx("pink", -.0530, -.0480, .008, .067, -.037, .037, PINK, .6)]
-    core = [lx("rose", -.0540, -.0490, .018, .056, -.026, .026, ROSE, .6),
-            E("fat", [-.0542, .046, .006], [.0016, .007, .044], "#e9b7a8", rot=[14, 0, 0]), E("fat2", [-.0542, .028, -.008], [.0016, .005, .036], "#d98f88", rot=[-8, 0, 0])]
-    g = lambda n, k: grp(n, k, at=[.030, .007, -.038], rotate=[0, 62, 0])
+    ring_ = [lx("pink", -.0530, -.0440, .010, .064, -.035, .035, PINK, .9)]
+    core = [lx("rose", -.0538, -.0480, .020, .053, -.025, .025, ROSE, .9),
+            E("fat", [-.0537, .043, .005], [.0022, .006, .034], "#e9b7a8", rot=[14, 0, 0]), E("fat2", [-.0537, .029, -.006], [.0022, .005, .028], "#d98f88", rot=[-8, 0, 0])]
+    g = lambda n, k: grp(n, k, at=[.030, .007, -.038], rotate=[0, 76, 0])
     crust, ring_, core = [g("j", crust)], [g("jr", ring_)], [g("jc", core)]
-    for i, (x, z, a, y, L) in enumerate(((-.050, .004, 40, .0135, .100), (-.030, .038, 36, .0190, .108), (-.006, .070, 30, .0150, .100))):
+    for i, (x, z, a, y, L) in enumerate(((-.058, -.004, 42, .0135, .100), (-.038, .036, 34, .0185, .108), (-.010, .074, 26, .0150, .104))):
         def ov(n, l, w, h, yy, c, rr=.9): return box(n, P(0, yy, 0), P(l, h, w), c, round=rr)
         wob = lambda n, l, w, h, yy, c: grp(n, [ov("a", l, w, h, yy, c, 1), E("b", [-l*.17, yy, .003], [l*.55, h, w*1.08], c, blend=.008), E("d", [l*.22, yy, -.003], [l*.46, h, w*1.02], c, blend=.008)])
         pose = dict(at=P(x, y, z), rotate=[6, a, 0])
         crust.append(grp(f"s{i}", [wob("o", L, .050, .012, 0, BK)], **pose))
-        ring_.append(grp(f"p{i}", [wob("o", L-.014, .037, .004, .0048, PINK)], **pose))
+        ring_.append(grp(f"p{i}", [wob("o", L-.018, .034, .004, .0048, PINK)], **pose))
         core.append(grp(f"c{i}", [wob("o", L-.034, .022, .0034, .0060, "#c0666a" if i != 1 else ROSE), E("fat", [.006, .0078, -.002], [L*.5, .0016, .0045], "#e9b7a8", rot=[0, -5, 0])], **pose))
     crumbs = [box(f"cr{i}", P(x, .0095, z), [s, s*.8, s], CRUMB, rotate=[0, a, 0], round=.4) for i, (x, z, s, a) in enumerate(((.078, .050, .009, 20), (.092, .036, .006, 50), (.070, .066, .006, 5), (.088, .058, .005, 35), (.060, .060, .0045, 70)))]
     return "Smoked brisket: a joint with dark bark and a pink smoke ring, three slices fanned before it, on a plate", [
@@ -317,8 +316,8 @@ def cereal_bowl():
 def fruit_tart():
     # tart 11 cm across with a fluted crust 3 cm high on a 17 cm plate
     CR, CD = "#dca452", "#c4853a"
-    crust = [lathe("shellb", [0, .007, 0], [[.043, 0], [.047, .004], [.056, .030]], CR)]
-    flutes = [cyl(f"fl{i}", P(.0574*cs(i*15), .024, .0574*sn(i*15)), .0044, .05, CD, mode="sub") for i in range(24)]
+    crust = [lathe("shellb", [0, .007, 0], [[.049, 0], [.053, .004], [.0565, .030]], CR)]
+    flutes = [cyl(f"fl{i}", P(.0578*cs(i*18), .024, .0578*sn(i*18)), .0064, .05, CD) for i in range(20)]
     crust += [grp("flutes", flutes, mode="sub", blend=.002), torus("edge", [0, .036, 0], .0520, .0032, CR), cyl("well", [0, .041, 0], .050, .016, CD, mode="sub", round=0)]
     custard = [cyl("custard", [0, .032, 0], .0505, .006, "#f3cf55", round=.3), E("mound", [0, .033, 0], [.088, .018, .088], "#f3cf55")]
     orange, pith, kiwi, kpale, seeds, blue, red, rpale, green = [], [], [], [], [], [], [], [], []

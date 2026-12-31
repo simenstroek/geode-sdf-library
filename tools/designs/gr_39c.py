@@ -15,7 +15,7 @@ def E(n, at, size, c, **k): return ball(n, P(*at), P(*size), c, **k)
 @piece("pineapple_rings")
 def pineapple_rings():
     # plate 18 cm; three rings 9 cm across, 3 cm core hole, 1.3 cm thick, overlapping
-    Y, L, D = "#ffe45c", "#fff3a6", "#f5cd3c"
+    Y, L, D = "#fff06c", "#fff9bc", "#ffdc48"
     def ring_(n, x, y, z, a, tilt=0, roll=0, c=Y):
         R, ri, h = .045, .016, .013
         k = [cyl("disc", [0, 0, 0], R, h, c, round=.35), cyl("hole", [0, 0, 0], ri, .05, D, mode="sub", blend=.0025, round=0)]
@@ -25,7 +25,7 @@ def pineapple_rings():
         rays = [rod(f"ray{i}", P((ri+.004)*cs(q), h/2-.0006, (ri+.004)*sn(q)), P((R-.007-(i % 3)*.003)*cs(q), h/2-.0006, (R-.007-(i % 3)*.003)*sn(q)), .0011, L, round_=1) for i, q in enumerate(range(5, 365, 20))]
         core = torus("core", [0, h/2-.0012, 0], ri+.0045, .0016, L)
         return at_(n, [grp(n + "_d", k), core, *rays], x, y, z, a, tilt=tilt, roll=roll)
-    rings = [ring_("back", .0, .0137, -.03, 10, c="#ffdd50"), ring_("left", -.034, .0137, .022, 50, c="#ffe154"), ring_("front", .027, .024, .016, -10, tilt=3, roll=12)]
+    rings = [ring_("back", .0, .0137, -.03, 10, c="#ffea60"), ring_("left", -.034, .0137, .022, 50, c="#ffed64"), ring_("front", .027, .024, .016, -10, tilt=3, roll=12)]
     return "Three pineapple rings with notched edges overlapping on a plate", [glazed(plate(.092)), layer("Fruit", "fruit", rings, rough=.35)], KITCHEN
 
 
@@ -55,7 +55,17 @@ def rutabaga():
     C, V, T, R_ = "#efd596", "#a2628f", "#b39a5e", "#d8bb7a"
     prof = [[.004, -.085], [.012, -.07], [.022, -.06], [.043, -.048], [.06, -.026], [.066, .0], [.063, .026], [.05, .047], [.032, .058], [.024, .066], [.021, .074]]
     body = lathe("root", [0, 0, 0], prof, C)
-    skin = grp("purple", [lathe("o", [0, 0, 0], [[r+.0007, h] for r, h in prof], V), grp("keep", [ball("main", [.012, .085, .018], .17, V), *[ball(f"edge{i}", P(x, y, z), d, V, blend=.008) for i, (x, y, z, d) in enumerate([(.045, -.004, .03, .05), (-.048, .012, .032, .034), (.0, -.008, .056, .03), (.052, .006, -.03, .036), (-.03, .002, -.05, .04), (-.062, .022, -.004, .028)])]], mode="intersect", blend=.001)])
+    def cut_at(q):   # height where the purple ends, on the root at angle q
+        for j in range(400):
+            h = -.08+j*.0004
+            r = next((a[0]+(b[0]-a[0])*(h-a[1])/(b[1]-a[1]) for a, b in zip(prof, prof[1:]) if a[1] <= h <= b[1]), None)
+            if r and math.dist((r*cs(q), h, r*sn(q)), (.012, .085, .018)) < .085: return r, h
+        return .06, .0
+    edge = []
+    for i, q in enumerate(range(0, 360, 24)):
+        r, h = cut_at(q)
+        edge.append(ball(f"edge{i}", P(r*cs(q), h+(.003, -.004, -.001, -.007, .002)[i % 5], r*sn(q)), (.02, .026, .016, .03, .018)[i % 5], V, blend=.007))
+    skin = grp("purple", [lathe("o", [0, 0, 0], [[r+.0007, h] for r, h in prof], V), grp("keep", [ball("main", [.012, .085, .018], .17, V), *edge], mode="intersect", blend=.001)])
     crown = [torus(f"scar{i}", [0, y, 0], r, .0038, c) for i, (y, r, c) in enumerate([(.062, .025, T), (.068, .022, "#c9b274"), (.074, .019, T)])]
     crown += [cyl("top", [0, .075, 0], .019, .008, "#c9b274", round=.4)]
     crown += [rod(f"stub{i}", [x, .074, z], [x*1.5, .085, z*1.5], .0045, "#a9a45c" if i % 2 else T, round_=1) for i, (x, z) in enumerate([(.0, .0), (.009, .006), (-.008, .005), (.002, -.01)])]
@@ -72,34 +82,34 @@ def bok_choy():
     # 24 cm long, lying: fat white spoon stems wrapped together at the base, broad cupped dark leaves
     W, W2, W3, V = "#eef2d6", "#dde9b8", "#c3d98f", "#c8dc98"
     def leaf(n, L, Wd, c, base, yaw, pitch, roll):
-        R, t = .11, .0046
-        def y_(u, w=0): return R - math.sqrt(R*R - (L*u - L/2)**2 - w*w) + t*.5
+        R, t = .105, .0064
+        def y_(u, w=0): return R - math.sqrt(R*R - (L*u - L/2)**2 - w*w) + t*.95
         blade = grp("blade", [ball("o", [L/2, R, 0], 2*R, c), ball("i", [L/2, R, 0], 2*(R-t), c, mode="sub"),
-                              ball("keep", [L/2, .03, 0], [L, .11, Wd], c, mode="intersect", blend=.001),
-                              *[ball(f"wave{i}", P(L*u, .02, s*Wd*.57), [L*.16, .07, Wd*.16], c, mode="sub", blend=.006) for i, (u, s) in enumerate([(.4, 1), (.7, -1), (.82, 1), (.28, -1)])]])
-        rib = fine("rib", [spl("r", [[-.02, y_(.04)-.002, 0, .0065], [L*.22, y_(.22)+.0012, 0, .0042], [L*.52, y_(.52)+.0006, 0, .0025], [L*.82, y_(.82), 0, .0014]], V)], 10)
+                              ball("keep", [L/2, .03, 0], [L, .11, Wd], c, mode="intersect", blend=.0028),
+                              *[ball(f"wave{i}", P(L*u, .02, s*Wd*.57), [L*.16, .07, Wd*.16], c, mode="sub", blend=.006) for i, (u, s) in enumerate([(.42, 1), (.68, -1), (.82, 1), (.3, -1), (.62, 1), (.88, -1)])]])
+        rib = fine("rib", [spl("r", [[-.01, y_(.04)-.002, 0, .009], [L*.22, y_(.22)+.0012, 0, .0058], [L*.52, y_(.52)+.0006, 0, .0032], [L*.82, y_(.82), 0, .0014]], V)], 10)
         veins = [bent(f"v{i}", [(L*u, y_(u)+.0003, 0), (L*(u+.1), y_(u+.1, Wd*.17)+.0003, s*Wd*.17), (L*(u+.22), y_(u+.22, Wd*.3)+.0002, s*Wd*.3)], .0012, V, f=.01, seg=2) for i, (u, s) in enumerate([(.24, 1), (.3, -1), (.46, 1), (.52, -1)])]
         return grp(n, [blade, rib, *veins], at=P(*base), rotate=[roll, yaw, pitch])
-    def stem(n, pts, c): return fine(n, [spl(n, pts, c, blend=.001)], 10)
-    stems = [stem("s_front", [[.006, .024, .008, .019], [.05, .024, .024, .017], [.092, .031, .03, .009], [.125, .04, .034, .0045]], W),
-             stem("s_back", [[.006, .026, -.008, .019], [.05, .028, -.022, .016], [.092, .038, -.028, .009], [.125, .048, -.032, .0045]], W2),
-             stem("s_top", [[.006, .032, .0, .018], [.05, .042, .002, .015], [.09, .054, .0, .0085], [.125, .066, -.002, .0045]], W2),
-             stem("s_mid", [[.006, .022, .0, .02], [.05, .024, .002, .017], [.1, .027, .004, .009], [.13, .03, .006, .0045]], W3),
-             stem("s_low", [[.006, .019, .012, .016], [.04, .016, .032, .012], [.08, .018, .05, .007], [.105, .022, .06, .0045]], W3)]
+    def stem(n, pts, c): return spl(n, pts, c, blend=.0025)
+    stems = [stem("s_front", [[.008, .025, .008, .022], [.045, .026, .024, .02], [.082, .033, .03, .012], [.115, .042, .033, .006]], W),
+             stem("s_back", [[.008, .028, -.008, .022], [.045, .03, -.022, .019], [.082, .042, -.028, .012], [.115, .056, -.03, .006]], W2),
+             stem("s_top", [[.008, .034, .0, .02], [.045, .046, .002, .018], [.08, .06, .0, .011], [.11, .076, -.002, .006]], W2),
+             stem("s_mid", [[.008, .022, .0, .023], [.048, .026, .004, .021], [.09, .03, .006, .012], [.12, .034, .008, .006]], W3),
+             stem("s_low", [[.008, .02, .012, .019], [.038, .018, .03, .015], [.072, .02, .046, .009], [.095, .024, .056, .005]], W3)]
     butt = [ball("belly", [.022, .026, .0], [.05, .042, .05], W), cyl("butt", [-.002, .025, .0], .0145, .012, "#e3dbb4", axis="x", round=.4), cyl("scar", [-.0085, .025, 0], .0095, .003, "#cfc490", axis="x", round=.3)]
-    leaves = [leaf("l_back", .125, .082, "#3d7c30", (.11, .04, -.03), 24, 30, 30),
-              leaf("l_top", .145, .09, "#579a38", (.11, .06, -.002), 4, 36, 10),
-              leaf("l_front", .12, .078, "#478a32", (.11, .033, .032), -26, 18, -26),
-              leaf("l_mid", .13, .072, "#66a83e", (.112, .03, .006), -2, 10, -4),
-              leaf("l_low", .095, .056, "#3d7c30", (.09, .016, .052), -36, 4, -10)]
+    leaves = [leaf("l_back", .135, .105, "#3d7c30", (.088, .046, -.028), 22, 30, 34),
+              leaf("l_top", .15, .112, "#579a38", (.086, .064, -.002), 4, 40, 12),
+              leaf("l_front", .128, .1, "#478a32", (.088, .034, .028), -22, 18, -30),
+              leaf("l_mid", .14, .094, "#66a83e", (.092, .034, .006), -3, 16, -6),
+              leaf("l_low", .1, .07, "#3d7c30", (.074, .016, .048), -32, 5, -12)]
     g = lambda n, s: grp(n, [grp(n + "_o", s, at=[-.11, 0, 0])], rotate=[0, 30, 0])
-    return "Bok choy lying: white spoon stems wrapped together, broad cupped dark leaves", [layer("Vegetable", "vegetable", [g("stems", stems + butt)], rough=.45), layer("Leaf", "leaf", [g("leaves", leaves)], rough=.55)], KITCHEN
+    return "Bok choy lying: white spoon stems wrapped together, broad cupped dark leaves", [layer("Vegetable", "vegetable", [g("stems", [fine("bunch", stems, 10), *butt])], rough=.45), layer("Leaf", "leaf", [g("leaves", leaves)], rough=.55)], KITCHEN
 
 
 @piece("endive")
 def endive():
     # two heads 16 cm long, 5.5 cm thick, lying side by side: tight pointed buds of pale leaves, yellow tips
-    W, W2, Y, Y2, B = "#fcfbea", "#f1efd2", "#f2ea78", "#e0e66a", "#d9c79a"
+    W, W2, Y, Y2, B = "#fdfcee", "#f3f2d8", "#f4ec70", "#e3ea74", "#d9c79a"
     prof = [[.015, 0], [.022, .008], [.028, .035], [.027, .06], [.022, .09], [.0155, .115], [.009, .14], [.004, .158]]
     def grow(g): return [[max(r+g, .0025), h + (g if i == len(prof)-1 else 0)] for i, (r, h) in enumerate(prof)]
     def head(n, x, z, yaw, seed):
@@ -107,11 +117,15 @@ def endive():
         for i, (q, g, reach, c) in enumerate([(90, .002, .163, W), (200, .0028, .14, W), (-20, .0036, .148, W), (145, .0044, .112, W2), (38, .0052, .122, W), (-95, .0033, .132, W2)]):
             q += seed
             def blade(nm, g_, col, extra=()):
-                return grp(nm, [lathe("o", [0, 0, 0], grow(g_), col), lathe("h", [0, 0, 0], [[max(r-.004, .001), h] for r, h in prof[:-1]], col, mode="sub"),
+                return grp(nm, [lathe("o", [0, 0, 0], grow(g_), col), lathe("h", [0, 0, 0], [[max(r-.006, .001), h] for r, h in prof[:-1]], col, mode="sub"),
                                 ball("keep", P(.03*cs(q), reach*.34, .03*sn(q)), [.052, reach*1.34, .052], col, mode="intersect", blend=.0008), *extra])
             k.append(blade(f"leaf{i}", g, c))
-            k.append(blade(f"tip{i}", g+.0005, Y if i % 2 else Y2, [ball("above", P(.014*cs(q), reach+.012, .014*sn(q)), .1+(i % 3)*.008, Y, mode="intersect")]))
+            k.append(blade(f"tip{i}", g+.0004, Y if i % 2 else Y2, [ball("above", P(0, .172, 0), .2+(i % 3)*.008, Y, mode="intersect", blend=.001),
+                                                          ball("narrow", P(.028*cs(q), reach*.33, .028*sn(q)), [.043, reach*1.22, .043], Y, mode="sub", blend=.001)]))
         k.append(lathe("point", [0, 0, 0], [[.012, .132], [.0075, .15], [.0035, .161]], Y))
+        for i, q in enumerate((30, 110, 200, 290)):
+            q += seed
+            k.append(grp(f"flare{i}", [ball("f", [0, 0, 0], [.0052, .03, .011], Y if i % 2 else Y2)], at=P(.0085*cs(q), .147+(i % 2)*.006, .0085*sn(q)), rotate=[round(9*sn(q), 2), 0, round(-9*cs(q), 2)]))
         lay = grp(n + "_lay", [grp(n + "_axis", k, rotate=[0, 0, -90])], at=[-.08, 0, 0])
         return grp(n, [lay], at=[x, .031, z], rotate=[0, yaw, 0])
     heads = [head("back", -.014, -.028, 34, 0), head("front", .022, .03, 30, 24)]
@@ -205,6 +219,9 @@ def pickled_onions():
         x, z = polar(r, q); R = rnd.uniform(.0125, .0165) if r > .008 else .018
         rings.append(at_(f"ring{i}", [torus("r", [0, 0, 0], R, .0022, cols[i % 4])], x, y, z, rnd.uniform(0, 360), tilt=tilt+rnd.uniform(-4, 14), roll=rnd.uniform(-14, 14)))
         if i % 2 == 0: rings.append(at_(f"in{i}", [torus("r", [0, 0, 0], R*.55, .0019, cols[(i+2) % 4])], x, y-.0006, z, rnd.uniform(0, 360), tilt=tilt, roll=rnd.uniform(-10, 10)))
+    for i, q in enumerate(range(12, 360, 45)):
+        x, z = polar(.026, q)
+        rings.append(at_(f"low{i}", [torus("r", [0, 0, 0], .014, .0022, cols[(i+1) % 4])], x, .0455, z, q, tilt=rnd.uniform(-6, 8)))
     for i in range(10):
         q = i*36+14; r = .036 if i % 2 else .024
         pts = [(r*cs(q+d*9)+.002*cs(q)*d*d, (.052 if r < .03 else .042)+.003*(1-d*d), r*sn(q+d*9)) for d in (-1.3, 0, 1.3)]
@@ -221,19 +238,19 @@ def stone_bowl(c="#d9d0bc", lip="#a9885f", inside=None, R=.072, H=.06):
 def sauerkraut():
     # stoneware bowl 14.5 cm heaped with pale shreds
     rnd = random.Random(11)
-    cols = ["#fbeeb0", "#f4e298", "#fff5cc"]
-    heap = [lathe("bed", [0, 0, 0], [[.035, .0095], [.055, .024], [.0645, .048], [.05, .059], [.027, .069], [.006, .074]], "#ead78a")]
+    cols = ["#fdf0b4", "#f2de8e", "#fff6cf"]
+    heap = [lathe("bed", [0, 0, 0], [[.035, .0095], [.055, .024], [.0645, .048], [.05, .057], [.027, .066], [.006, .071]], "#ebd586")]
     def top(r): return .084 - .03*(r/.06)**2
     for i in range(38):
-        r = .047*math.sqrt((i+.5)/38); q = i*137.5
-        x, z = polar(r, q); a = rnd.uniform(0, 360); L = rnd.uniform(.022, .03); bend = rnd.choice((-1, 1))
+        r = .044*math.sqrt((i+.5)/38); q = i*137.5
+        x, z = polar(r, q); a = q+90+rnd.uniform(-70, 70); L = rnd.uniform(.028, .038); bend = rnd.choice((-1, 1))
         pts = []
-        for j, (f, g) in enumerate([(-1, 0), (-.4, .009), (.25, -.004), (1, .007)]):
+        for j, (f, g) in enumerate([(-1, -.004), (-.5, .009), (0, -.006), (.5, .009), (1, -.003)]):
             px, pz = x+L*f*cs(a)-g*bend*sn(a), z+L*f*sn(a)+g*bend*cs(a)
             d = math.hypot(px, pz)
-            if d > .062: px, pz = px*.062/d, pz*.062/d
-            pts.append((px, top(min(d, .062))+rnd.uniform(-.0045, .0045)-(.003 if j in (0, 3) else 0), pz))
-        heap.append(bent(f"shred{i}", pts, .0023, cols[i % 3], f=.009, seg=2))
+            if d > .0625: px, pz = px*.0625/d, pz*.0625/d
+            pts.append((px, top(min(d, .0625))+rnd.uniform(-.005, .005)-(.004 if j in (0, 4) else 0), pz))
+        heap.append(bent(f"shred{i}", pts, .0028, cols[i % 3], f=.008, seg=2))
     return "Sauerkraut: a heap of pale shredded cabbage in a stoneware bowl", [glazed(stone_bowl()), layer("Vegetable", "vegetable", heap, rough=.35)], KITCHEN
 
 
@@ -241,7 +258,7 @@ def sauerkraut():
 @piece("tempeh")
 def tempeh():
     # plate 20 cm: block 10 x 4.5 x 5.5 cm and two cut slices, beans showing on every face
-    M, B, B2, S_ = "#d8a252", "#f6dc9c", "#eecb80", "#ecce8c"
+    M, B, B2, S_ = "#dcae62", "#f4d99a", "#ebc87e", "#ecce8e"
     rnd = random.Random(5)
     def beans(n, w, h, d, faces):
         out = []
@@ -250,18 +267,18 @@ def tempeh():
             nu, nv = max(2, round(u/.0135)), max(1, round(v/.0115))
             for i in range(nu):
                 for j in range(nv):
-                    a = -u/2+u*(i+.5+(.25 if j % 2 else -.25)*.8)/nu + rnd.uniform(-.001, .001); b = -v/2+v*(j+.5)/nv+rnd.uniform(-.001, .001)
-                    su, sv, st = rnd.uniform(.0105, .0145), rnd.uniform(.0085, .0105), .002
-                    col = B if (i+j) % 3 else B2; turn = rnd.uniform(-65, 65)
-                    if f == "top": out.append(E(f"{n}t{i}_{j}", (a, h/2-.0005, b), (su, st, sv), col, rotate=[0, turn, 0]))
-                    elif f in ("front", "back"): out.append(E(f"{n}{f[0]}{i}_{j}", (a, b, (d/2-.0005)*(1 if f == "front" else -1)), (su, sv, st), col, rotate=[0, 0, turn]))
-                    else: out.append(E(f"{n}{f[0]}{i}_{j}", ((w/2-.0005)*(1 if f == "right" else -1), b, a), (st, sv, su), col, rotate=[turn, 0, 0]))
+                    a = (-u/2+u*(i+.5+(.25 if j % 2 else -.25)*.8)/nu + rnd.uniform(-.001, .001))*.82; b = (-v/2+v*(j+.5)/nv+rnd.uniform(-.001, .001))*(.8 if nv > 1 else .3)
+                    su, sv, st = rnd.uniform(.012, .0155), min(rnd.uniform(.0095, .012), v*.7), .003
+                    col = B if (i+j) % 3 else B2; turn = rnd.uniform(-65, 65) * (1 if v > .02 else .12)
+                    if f == "top": out.append(E(f"{n}t{i}_{j}", (a, h/2-.0011, b), (su, st, sv), col, rotate=[0, turn, 0]))
+                    elif f in ("front", "back"): out.append(E(f"{n}{f[0]}{i}_{j}", (a, b, (d/2-.0011)*(1 if f == "front" else -1)), (su, sv, st), col, rotate=[0, 0, turn]))
+                    else: out.append(E(f"{n}{f[0]}{i}_{j}", ((w/2-.0011)*(1 if f == "right" else -1), b, a), (st, sv, su), col, rotate=[turn, 0, 0]))
         return out
     def cake(n, w, h, d, faces, x, y, z, a, roll=0, tilt=0, c=M):
-        return at_(n, [box("core", [0, 0, 0], [w, h, d], c, round=.12), *beans(n, w, h, d, faces)], x, y, z, a, roll=roll, tilt=tilt)
-    block = cake("block", .096, .044, .052, ("top", "front", "right", "left", "back"), -.024, .029, -.026, 30)
-    s1 = cake("slice1", .088, .032, .013, ("front", "top", "right", "left"), .0, .0225, .016, 30, tilt=-22, c=S_)
-    s2 = cake("slice2", .086, .013, .032, ("top", "front", "right", "left"), .018, .0135, .043, 30, c=M)
+        return at_(n, [box("core", [0, 0, 0], [w, h, d], c, round=.02), *beans(n, w, h, d, faces)], x, y, z, a, roll=roll, tilt=tilt)
+    block = cake("block", .094, .044, .05, ("top", "front", "right", "left", "back"), -.028, .029, -.033, 30)
+    s1 = cake("slice1", .076, .031, .013, ("front", "top", "right", "left"), .0, .022, .015, 30, tilt=-20, c=S_)
+    s2 = cake("slice2", .078, .013, .03, ("top", "front", "right", "left"), .02, .0135, .047, 30, c=M)
     return "Block of tempeh with two slices cut off, the soybeans showing, on a plate", [glazed(plate(.102)), layer("Vegetable", "vegetable", [block, s1, s2], rough=.7)], KITCHEN
 
 
@@ -340,19 +357,19 @@ def pho():
     broth = lathe("soup", [0, 0, 0], [[.038, .014], [.062, .028], [.078, .048], [.0862, y]], Br)
     noodles = []
     rnd = random.Random(2)
-    for i in range(24):
-        r = .024+(i % 5)*.012+rnd.uniform(-.003, .003); q0 = i*83
+    for i in range(23):
+        r = .02+(i % 5)*.0125+rnd.uniform(-.003, .003); q0 = i*83
         cx, cz = .012*cs(i*137), .012*sn(i*137)
         pts = []
         for j in range(5):
             q = q0+j*30; rr = r+(j % 2)*.006; x, z = cx+rr*cs(q), cz+rr*sn(q); d = math.hypot(x, z)
             if d > .078: x, z = x*.078/d, z*.078/d
-            pts.append((x, y+.0005+(i % 3)*.0016+(.0018 if j % 2 else 0), z))
-        noodles.append(bent(f"noodle{i}", pts, .0029, "#fffbea" if i % 3 else "#fdf3d4", f=.02, seg=2))
+            pts.append((x, y+.0012+(i % 3)*.0018+(.0018 if j % 2 else 0), z))
+        noodles.append(bent(f"noodle{i}", pts, .0033, "#fffcef" if i % 3 else "#fdf3d4", f=.02, seg=2))
     beef = []
     for i, (x, yy, z, a, tilt) in enumerate([(-.022, .0825, .018, -34, 8), (.0, .0838, .024, -6, 6), (.022, .083, .018, 22, 9)]):
-        sl = [E("a", (0, 0, 0), (.033, .0052, .05), "#8f5a48"), E("b", (.004, 0, .014), (.03, .0052, .024), "#8f5a48", blend=.006), E("c", (-.003, -.0002, -.015), (.026, .005, .024), "#8f5a48", blend=.006),
-              E("pink", (.001, .0016, .002), (.019, .003, .03), "#b97868"), rod("fat", [-.004, .0032, -.016], [.005, .0032, .014], .0011, "#e3c9b6", round_=1)]
+        sl = [E("a", (0, 0, 0), (.033, .0052, .05), "#a86e5c"), E("b", (.004, 0, .014), (.03, .0052, .024), "#a86e5c", blend=.006), E("c", (-.003, -.0002, -.015), (.026, .005, .024), "#a86e5c", blend=.006),
+              E("pink", (.001, .0016, .002), (.019, .003, .03), "#cf9484"), rod("fat", [-.004, .0032, -.016], [.005, .0032, .014], .0011, "#e3c9b6", round_=1)]
         beef.append(at_(f"beef{i}", [grp("cut", sl, size=.85)], x, yy, z, a, tilt=tilt))
     sprouts = []
     for i, p in enumerate([[(.004, .081, -.012), (.022, .086, .004), (.034, .083, .024)], [(-.016, .08, -.016), (.008, .087, -.004), (.016, .087, .018)], [(.02, .08, -.022), (.012, .086, .002), (-.008, .086, .012)], [(.038, .079, -.006), (.02, .085, -.006), (.002, .085, .012)]]):
@@ -375,7 +392,7 @@ def pho():
 @piece("egg_tart")
 def egg_tart():
     # plate 13 cm; tart 7.6 cm across, 3.6 high: ridged flaky case, glossy custard with brown spots
-    P1, P2, P3, C, Br, Br2 = "#dd9c3e", "#edb65a", "#c47c28", "#ffd23c", "#a4480f", "#d9801a"
+    P1, P2, P3, C, Br, Br2 = "#eaae50", "#f8c870", "#d28c34", "#ffe052", "#a4480f", "#d9801a"
     y0 = .007
     case = [lathe("cup", [0, 0, 0], [[.0255, 0], [.028, .003], [.033, .018], [.0368, .031]], P1),
             lathe("hole", [0, 0, 0], [[.022, .007], [.029, .022], [.0325, .045]], P2, mode="sub")]
