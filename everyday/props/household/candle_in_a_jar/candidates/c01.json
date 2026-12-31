@@ -1,0 +1,290 @@
+{
+ "about": "Candle in a glass: thick-bottomed clear jar, cream wax with a shallow pool, unlit wick",
+ "tags": {
+  "schema": 1,
+  "is": "candle_in_a_jar",
+  "mount": "surface",
+  "layers": {
+   "Clear_glass": {
+    "material": "clear_glass",
+    "hollow": true
+   },
+   "Wax": {
+    "material": "wax"
+   },
+   "Cotton_wick": {
+    "material": "cotton"
+   }
+  },
+  "sockets": {
+   "flame": {
+    "for": "fire",
+    "at": [
+     0.0022,
+     0.089,
+     0
+    ],
+    "size": 0.012
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "jar",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.035,
+         0
+        ],
+        [
+         0.039,
+         0.002
+        ],
+        [
+         0.0405,
+         0.008
+        ],
+        [
+         0.0425,
+         0.097
+        ],
+        [
+         0.043,
+         0.1
+        ]
+       ],
+       "color": "#dfe9ea",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.037744943820224724,
+         0.01
+        ],
+        [
+         0.039700000000000006,
+         0.097
+        ],
+        [
+         0.0402,
+         0.1028
+        ]
+       ],
+       "color": "#dfe9ea",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wax",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wax",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.035,
+       0.0095
+      ],
+      [
+       0.0385,
+       0.014
+      ],
+      [
+       0.0398,
+       0.075
+      ],
+      [
+       0.0385,
+       0.0775
+      ]
+     ],
+     "color": "#f3e6c4",
+     "blend": 0
+    },
+    {
+     "name": "pool",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.0795,
+      0
+     ],
+     "size": [
+      0.066,
+      0.006,
+      0.066
+     ],
+     "color": "#ead9b0",
+     "round": 0.6,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Cotton_wick",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wick",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "wick0",
+       "brush": "cylinder",
+       "from": [
+        0.0,
+        0.072,
+        0.0
+       ],
+       "to": [
+        0.0,
+        0.08,
+        0.0
+       ],
+       "radius": 0.0013,
+       "color": "#3a322c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "wick1",
+       "brush": "cylinder",
+       "from": [
+        0.0,
+        0.08,
+        0.0
+       ],
+       "to": [
+        7e-05,
+        0.08146,
+        0.0
+       ],
+       "radius": 0.0013,
+       "color": "#3a322c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "wick2",
+       "brush": "cylinder",
+       "from": [
+        7e-05,
+        0.08146,
+        0.0
+       ],
+       "to": [
+        0.00026,
+        0.08285,
+        0.0
+       ],
+       "radius": 0.0013,
+       "color": "#3a322c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "wick3",
+       "brush": "cylinder",
+       "from": [
+        0.00026,
+        0.08285,
+        0.0
+       ],
+       "to": [
+        0.00059,
+        0.08416,
+        0.0
+       ],
+       "radius": 0.0013,
+       "color": "#3a322c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "wick4",
+       "brush": "cylinder",
+       "from": [
+        0.00059,
+        0.08416,
+        0.0
+       ],
+       "to": [
+        0.00106,
+        0.0854,
+        0.0
+       ],
+       "radius": 0.0013,
+       "color": "#3a322c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "wick5",
+       "brush": "cylinder",
+       "from": [
+        0.00106,
+        0.0854,
+        0.0
+       ],
+       "to": [
+        0.0022,
+        0.088,
+        0.0
+       ],
+       "radius": 0.0013,
+       "color": "#3a322c",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
