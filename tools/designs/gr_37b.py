@@ -339,8 +339,8 @@ def cat_tree():
     plush = [bx("base", -.32, .32, 0, .055, -.27, .27, C, round=.022), bx("deck", -.29, .29, .39, .445, -.22, .22, C, round=.022)]
     rope = [post("p1", -.22, .15, .05, .40), post("p2", .22, .15, .05, .40), post("p3", -.22, -.15, .05, .40), post("p4", .0, -.15, .05, .40),
             post("p5", -.20, -.06, .44, .93), post("p6", .08, -.08, .74, 1.31)]
-    den = [bx("box", -.05, .29, .44, .76, -.19, .15, C, round=.03), bx("hollow", -.022, .262, .468, .732, -.162, .122, C2, mode="sub"),
-           grp("door", [cyl("top", [.075, .61, .15], .052, .12, C2, axis="z"), bx("low", .023, .127, .50, .61, .09, .21, C2)], at=[.12, 0, 0], mirror="x", mode="sub")]
+    den = [bx("box", -.05, .29, .44, .76, -.19, .15, C, round=.03), bx("hollow", -.022, .262, .468, .732, -.162, .122, "#6f604e", mode="sub"),
+           grp("door", [cyl("top", [.075, .61, .15], .052, .12, "#6f604e", axis="z"), bx("low", .023, .127, .50, .61, .09, .21, "#6f604e")], at=[.12, 0, 0], mirror="x", mode="sub")]
     hem = [grp(f"hem{i}", [cyl("o", [0, .61, .148], .066, .018, C2, axis="z", round=.4), bx("low", -.066, .066, .485, .61, .139, .157, C2, round=.006),
                            cyl("i", [0, .61, .148], .052, .1, C2, axis="z", mode="sub"), bx("il", -.052, .052, .50, .61, .1, .2, C2, mode="sub")], at=[x, 0, 0]) for i, x in enumerate((.045, .195))]
     perch = [cyl("disc", [-.21, .945, -.06], .16, .045, C, round=.4),
@@ -403,7 +403,7 @@ def lawn_chair():
 def wheat():
     # 1.5 m square of soil, wheat 90 cm high. Only upright round shapes repeat (cheap, and flipped copies look the same);
     # eight such grids, each shifted, turned and tipped a little, make the stand
-    G, G2, S1 = "#e9bc55", "#f6d478", "#d9ab50"
+    G, G2, S1 = "#f4c658", "#ffe08a", "#e6b654"
     straw = []
     grids = ((0, 0, .66, 8, 3.5, 1), (.145, .145, .60, -6, -3, 2), (.145, 0, .70, 3, 1, -4), (0, .145, .55, -9, -1.5, 4),
              (.07, .075, .63, 14, 2.5, -3), (-.072, .07, .73, -13, -3.5, -1.5), (.075, -.07, .57, -3, 1, 3.5), (-.07, -.075, .68, 6, -2, -2.5))
@@ -411,7 +411,7 @@ def wheat():
         def many(q): q["repeat"] = lin(5, 1, 5, .27, 0, .27); return q
         top = .045+h
         kids = [many(cyl("stalk", [0, .045+h/2, 0], .0085, h, S1))]
-        kids += [many(ball(f"grain{k}", [0, top+y, 0], [w, t, w], G2 if (i+k) % 2 else G)) for k, (y, w, t) in enumerate(((.022, .046, .058), (.062, .043, .054), (.100, .030, .048)))]
+        kids += [many(ball(f"grain{k}", [0, top+y, 0], [w, t, w], G2 if (i+k) % 2 else G)) for k, (y, w, t) in enumerate(((.022, .058, .060), (.063, .053, .056), (.102, .036, .050)))]
         kids += [many(cyl("awn1", [.012, top+.160, 0], .0078, .09, G2, round=.6)), many(cyl("awn2", [-.013, top+.150, .008], .0078, .075, G2, round=.6))]
         straw.append(grp(f"grid{i}", kids, at=[ox*.8, 0, oz*.8], rotate=[tx, turn, tz]))
     straw.append(bx("mat", -.69, .69, .07, .10, -.69, .69, "#c59a4c", round=.015))
@@ -426,13 +426,13 @@ def wheat():
 @piece("schnitzel")
 def schnitzel():
     # plate 27 cm, a crumbed cutlet 19 x 13 cm, 17 mm thick, ragged wavy edge, lemon wedge and parsley
-    C, L_, D = "#d48a26", "#eaaa42", "#b96f1c"
+    C, L_, D = "#e89c2e", "#fbc256", "#d08422"
     r = random.Random(8)
     cx, cz = -.008, .016
     lobes = [(cx, cz, .150, .098, 0, 0)]
     for i in range(17):
         q = i*360/17+r.uniform(-6, 6); k = r.uniform(.80, 1.12)
-        lobes.append((cx+.068*k*cs(q), cz+.043*k*sn(q), r.uniform(.036, .056), r.uniform(.030, .044), -q+r.uniform(-25, 25), .003 if i in (3, 4, 11) else 0))
+        lobes.append((cx+.068*k*cs(q), cz+.043*k*sn(q), r.uniform(.036, .056), r.uniform(.030, .044), -q+r.uniform(-25, 25), .0011 if i in (3, 4, 11) else 0))
     def shape(n, grow, y0, y1, c, rnd, **k):
         return grp(n, [EC(f"o{i}", [x, (y0+y1)/2+up_, z], [w+grow, y1-y0, d+grow], c, rotate=[0, a, 0], round=rnd, blend=.004 if i else 0) for i, (x, z, w, d, a, up_) in enumerate(lobes)], **k)
     meat = [shape("body", 0, .0072, .0222, C, .006)]
@@ -440,7 +440,7 @@ def schnitzel():
     for j, (ang, step, w, h, d, c, y) in enumerate(((17, .0165, .0078, .0042, .0062, L_, .0218), (41, .0185, .0052, .0040, .0050, L_, .0226), (64, .0175, .0095, .0048, .0070, C, .0210),
                                                     (103, .0205, .0060, .0040, .0078, C, .0222), (131, .0215, .0068, .0042, .0055, D, .0218), (158, .0235, .0050, .0038, .0046, D, .0224))):
         n = int(.21/step) | 1
-        lump = {"name": "lump", "brush": "cube", "at": P(cx+r.uniform(-.004, .004), y, cz+r.uniform(-.004, .004)), "size": [w, h, d], "color": c, "round": .0012, "blend": 0,
+        lump = {"name": "lump", "brush": "cube", "at": P(cx+r.uniform(-.004, .004), y, cz+r.uniform(-.004, .004)), "size": [w, h*1.25, d], "color": c, "round": .0012, "blend": 0,
                 "rotate": [0, ang, 0], "repeat": lin(n, 1, n, step, 0, step*.87)}
         crumbs.append(grp(f"crumbs{j}", [lump, shape("keep", .005, .012, .0285, c, .002, mode="intersect")]))
     def lemon():

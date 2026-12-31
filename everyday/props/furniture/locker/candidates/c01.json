@@ -1,0 +1,716 @@
+{
+ "about": "Locker: two tall steel doors with vent slots, handles and label plates, on short legs",
+ "tags": {
+  "schema": 1,
+  "is": "locker",
+  "aka": [
+   "lockers"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel_door_l": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Stainless_l": {
+    "material": "stainless_steel"
+   },
+   "Steel_door_r": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Stainless_r": {
+    "material": "stainless_steel"
+   }
+  },
+  "setting": [
+   "school"
+  ],
+  "parts": {
+   "door_l": {
+    "layers": [
+     "Steel_door_l",
+     "Stainless_l"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     -0.355,
+     0.96,
+     0.2
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "door_r": {
+    "layers": [
+     "Steel_door_r",
+     "Stainless_r"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.355,
+     0.96,
+     0.2
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "shell",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.96,
+      -0.01
+     ],
+     "size": [
+      0.76,
+      1.68,
+      0.42
+     ],
+     "color": "#a4a89d",
+     "round": 0.008,
+     "blend": 0
+    },
+    {
+     "name": "in_l",
+     "brush": "cube",
+     "at": [
+      -0.1835,
+      0.96,
+      0.0475
+     ],
+     "size": [
+      0.343,
+      1.63,
+      0.505
+     ],
+     "color": "#868b81",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "in_r",
+     "brush": "cube",
+     "at": [
+      0.1835,
+      0.96,
+      0.0475
+     ],
+     "size": [
+      0.343,
+      1.63,
+      0.505
+     ],
+     "color": "#868b81",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "leg",
+     "brush": "cube",
+     "at": [
+      0.3575,
+      0.065,
+      0.1775
+     ],
+     "size": [
+      0.045,
+      0.13,
+      0.045
+     ],
+     "color": "#a4a89d",
+     "round": 0.004,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "leg_b",
+     "brush": "cube",
+     "at": [
+      0.3575,
+      0.065,
+      -0.1975
+     ],
+     "size": [
+      0.045,
+      0.13,
+      0.045
+     ],
+     "color": "#a4a89d",
+     "round": 0.004,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "shelf",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.4575,
+      -0.02
+     ],
+     "size": [
+      0.72,
+      0.015,
+      0.38
+     ],
+     "color": "#868b81",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_door_l",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "slab",
+     "brush": "cube",
+     "at": [
+      -0.184,
+      0.96,
+      0.2
+     ],
+     "size": [
+      0.336,
+      1.624,
+      0.024
+     ],
+     "color": "#a4a89d",
+     "round": 0.005,
+     "blend": 0
+    },
+    {
+     "name": "vents",
+     "at": [
+      0,
+      1.55,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        -0.184,
+        0.0,
+        0.225
+       ],
+       "size": [
+        0.17,
+        0.026,
+        0.05
+       ],
+       "color": "#868b81",
+       "round": 0.005,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "vents_low",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        -0.184,
+        0.0,
+        0.225
+       ],
+       "size": [
+        0.17,
+        0.026,
+        0.05
+       ],
+       "color": "#868b81",
+       "round": 0.005,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "louvres",
+     "at": [
+      0,
+      1.553,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "lip",
+       "brush": "cube",
+       "at": [
+        -0.184,
+        0.006,
+        0.205
+       ],
+       "size": [
+        0.17,
+        0.012,
+        0.018
+       ],
+       "color": "#c6c9c2",
+       "round": 0.004,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "louvres_low",
+     "at": [
+      0,
+      0.343,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "lip",
+       "brush": "cube",
+       "at": [
+        -0.184,
+        0.006,
+        0.205
+       ],
+       "size": [
+        0.17,
+        0.012,
+        0.018
+       ],
+       "color": "#c6c9c2",
+       "round": 0.004,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stainless_l",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      -0.06,
+      1.005,
+      0.215
+     ],
+     "size": [
+      0.044,
+      0.15,
+      0.014
+     ],
+     "color": "#c6c9c2",
+     "round": 0.006,
+     "blend": 0
+    },
+    {
+     "name": "cup",
+     "brush": "cube",
+     "at": [
+      -0.06,
+      1.005,
+      0.232
+     ],
+     "size": [
+      0.024,
+      0.09,
+      0.036
+     ],
+     "color": "#c6c9c2",
+     "round": 0.004,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "latch",
+     "brush": "cube",
+     "at": [
+      -0.06,
+      1.005,
+      0.221
+     ],
+     "size": [
+      0.012,
+      0.06,
+      0.022
+     ],
+     "color": "#c6c9c2",
+     "round": 0.004,
+     "blend": 0
+    },
+    {
+     "name": "tag",
+     "brush": "cube",
+     "at": [
+      -0.184,
+      1.71,
+      0.213
+     ],
+     "size": [
+      0.09,
+      0.04,
+      0.01
+     ],
+     "color": "#c6c9c2",
+     "round": 0.003,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_door_r",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "slab",
+     "brush": "cube",
+     "at": [
+      0.184,
+      0.96,
+      0.2
+     ],
+     "size": [
+      0.336,
+      1.624,
+      0.024
+     ],
+     "color": "#a4a89d",
+     "round": 0.005,
+     "blend": 0
+    },
+    {
+     "name": "vents",
+     "at": [
+      0,
+      1.55,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0.184,
+        0.0,
+        0.225
+       ],
+       "size": [
+        0.17,
+        0.026,
+        0.05
+       ],
+       "color": "#868b81",
+       "round": 0.005,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "vents_low",
+     "at": [
+      0,
+      0.34,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "slot",
+       "brush": "cube",
+       "at": [
+        0.184,
+        0.0,
+        0.225
+       ],
+       "size": [
+        0.17,
+        0.026,
+        0.05
+       ],
+       "color": "#868b81",
+       "round": 0.005,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "louvres",
+     "at": [
+      0,
+      1.553,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "lip",
+       "brush": "cube",
+       "at": [
+        0.184,
+        0.006,
+        0.205
+       ],
+       "size": [
+        0.17,
+        0.012,
+        0.018
+       ],
+       "color": "#c6c9c2",
+       "round": 0.004,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "louvres_low",
+     "at": [
+      0,
+      0.343,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       5,
+       1
+      ],
+      "steps": [
+       0,
+       0.05,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "lip",
+       "brush": "cube",
+       "at": [
+        0.184,
+        0.006,
+        0.205
+       ],
+       "size": [
+        0.17,
+        0.012,
+        0.018
+       ],
+       "color": "#c6c9c2",
+       "round": 0.004,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stainless_r",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      0.06,
+      1.005,
+      0.215
+     ],
+     "size": [
+      0.044,
+      0.15,
+      0.014
+     ],
+     "color": "#c6c9c2",
+     "round": 0.006,
+     "blend": 0
+    },
+    {
+     "name": "cup",
+     "brush": "cube",
+     "at": [
+      0.06,
+      1.005,
+      0.232
+     ],
+     "size": [
+      0.024,
+      0.09,
+      0.036
+     ],
+     "color": "#c6c9c2",
+     "round": 0.004,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "latch",
+     "brush": "cube",
+     "at": [
+      0.06,
+      1.005,
+      0.221
+     ],
+     "size": [
+      0.012,
+      0.06,
+      0.022
+     ],
+     "color": "#c6c9c2",
+     "round": 0.004,
+     "blend": 0
+    },
+    {
+     "name": "tag",
+     "brush": "cube",
+     "at": [
+      0.184,
+      1.71,
+      0.213
+     ],
+     "size": [
+      0.09,
+      0.04,
+      0.01
+     ],
+     "color": "#c6c9c2",
+     "round": 0.003,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

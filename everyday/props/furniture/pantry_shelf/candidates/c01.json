@@ -1,0 +1,1022 @@
+{
+ "about": "Pantry shelf: chrome wire shelving, four posts and four shelves, empty",
+ "tags": {
+  "schema": 1,
+  "is": "pantry_shelf",
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "plated"
+    ]
+   }
+  },
+  "setting": [
+   "kitchen",
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "post",
+     "brush": "cylinder",
+     "from": [
+      0.44,
+      0.02,
+      0.18
+     ],
+     "to": [
+      0.44,
+      1.8,
+      0.18
+     ],
+     "radius": 0.016,
+     "color": "#b9bdc0",
+     "round": 0,
+     "blend": 0,
+     "mirror": "xz"
+    },
+    {
+     "name": "foot",
+     "brush": "cylinder",
+     "at": [
+      0.44,
+      0.012,
+      0.18
+     ],
+     "size": [
+      0.044,
+      0.024,
+      0.044
+     ],
+     "color": "#4c4e50",
+     "round": 0.2,
+     "blend": 0,
+     "mirror": "xz"
+    },
+    {
+     "name": "cap",
+     "brush": "sphere",
+     "at": [
+      0.44,
+      1.8,
+      0.18
+     ],
+     "size": [
+      0.038,
+      0.038,
+      0.038
+     ],
+     "color": "#b9bdc0",
+     "round": 0,
+     "blend": 0,
+     "mirror": "xz"
+    },
+    {
+     "name": "notches",
+     "at": [
+      0.44,
+      0.92,
+      0.18
+     ],
+     "blend": 0,
+     "mirror": "xz",
+     "repeat": {
+      "linear": [
+       1,
+       17,
+       1
+      ],
+      "steps": [
+       0,
+       0.1,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "n",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.038,
+        0.012,
+        0.038
+       ],
+       "color": "#94999d",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "shelf0",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "front",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        0.17,
+        0.185
+       ],
+       "to": [
+        0.44,
+        0.17,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "front_low",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        0.12,
+        0.185
+       ],
+       "to": [
+        0.44,
+        0.12,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "end",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        0.17,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        0.17,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "end_low",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        0.12,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        0.12,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "wires",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         19,
+         1,
+         1
+        ],
+        "steps": [
+         0.044,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "wire",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          0.172,
+          -0.185
+         ],
+         "to": [
+          0.0,
+          0.172,
+          0.185
+         ],
+         "radius": 0.009,
+         "color": "#94999d",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "mid",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        0.158,
+        0.0
+       ],
+       "to": [
+        0.44,
+        0.158,
+        0.0
+       ],
+       "radius": 0.009,
+       "color": "#94999d",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "zig",
+       "at": [
+        0,
+        0.17,
+        0.185
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.086,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "a",
+         "brush": "cylinder",
+         "from": [
+          -0.043,
+          -0.05,
+          0.0
+         ],
+         "to": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "b",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "to": [
+          0.043,
+          -0.05,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "sleeve",
+       "brush": "cylinder",
+       "at": [
+        0.44,
+        0.14500000000000002,
+        0.18
+       ],
+       "size": [
+        0.05,
+        0.075,
+        0.05
+       ],
+       "color": "#94999d",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "xz"
+      }
+     ]
+    },
+    {
+     "name": "shelf1",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "front",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        0.68,
+        0.185
+       ],
+       "to": [
+        0.44,
+        0.68,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "front_low",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        0.63,
+        0.185
+       ],
+       "to": [
+        0.44,
+        0.63,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "end",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        0.68,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        0.68,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "end_low",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        0.63,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        0.63,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "wires",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         19,
+         1,
+         1
+        ],
+        "steps": [
+         0.044,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "wire",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          0.682,
+          -0.185
+         ],
+         "to": [
+          0.0,
+          0.682,
+          0.185
+         ],
+         "radius": 0.009,
+         "color": "#94999d",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "mid",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        0.668,
+        0.0
+       ],
+       "to": [
+        0.44,
+        0.668,
+        0.0
+       ],
+       "radius": 0.009,
+       "color": "#94999d",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "zig",
+       "at": [
+        0,
+        0.68,
+        0.185
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.086,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "a",
+         "brush": "cylinder",
+         "from": [
+          -0.043,
+          -0.05,
+          0.0
+         ],
+         "to": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "b",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "to": [
+          0.043,
+          -0.05,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "sleeve",
+       "brush": "cylinder",
+       "at": [
+        0.44,
+        0.655,
+        0.18
+       ],
+       "size": [
+        0.05,
+        0.075,
+        0.05
+       ],
+       "color": "#94999d",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "xz"
+      }
+     ]
+    },
+    {
+     "name": "shelf2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "front",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        1.19,
+        0.185
+       ],
+       "to": [
+        0.44,
+        1.19,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "front_low",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        1.14,
+        0.185
+       ],
+       "to": [
+        0.44,
+        1.14,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "end",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        1.19,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        1.19,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "end_low",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        1.14,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        1.14,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "wires",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         19,
+         1,
+         1
+        ],
+        "steps": [
+         0.044,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "wire",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          1.192,
+          -0.185
+         ],
+         "to": [
+          0.0,
+          1.192,
+          0.185
+         ],
+         "radius": 0.009,
+         "color": "#94999d",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "mid",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        1.178,
+        0.0
+       ],
+       "to": [
+        0.44,
+        1.178,
+        0.0
+       ],
+       "radius": 0.009,
+       "color": "#94999d",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "zig",
+       "at": [
+        0,
+        1.19,
+        0.185
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.086,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "a",
+         "brush": "cylinder",
+         "from": [
+          -0.043,
+          -0.05,
+          0.0
+         ],
+         "to": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "b",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "to": [
+          0.043,
+          -0.05,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "sleeve",
+       "brush": "cylinder",
+       "at": [
+        0.44,
+        1.165,
+        0.18
+       ],
+       "size": [
+        0.05,
+        0.075,
+        0.05
+       ],
+       "color": "#94999d",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "xz"
+      }
+     ]
+    },
+    {
+     "name": "shelf3",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "front",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        1.71,
+        0.185
+       ],
+       "to": [
+        0.44,
+        1.71,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "front_low",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        1.66,
+        0.185
+       ],
+       "to": [
+        0.44,
+        1.66,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "z"
+      },
+      {
+       "name": "end",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        1.71,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        1.71,
+        0.185
+       ],
+       "radius": 0.01,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "end_low",
+       "brush": "cylinder",
+       "from": [
+        0.44,
+        1.66,
+        -0.185
+       ],
+       "to": [
+        0.44,
+        1.66,
+        0.185
+       ],
+       "radius": 0.009,
+       "color": "#b9bdc0",
+       "round": 0,
+       "blend": 0,
+       "mirror": "x"
+      },
+      {
+       "name": "wires",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         19,
+         1,
+         1
+        ],
+        "steps": [
+         0.044,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "wire",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          1.712,
+          -0.185
+         ],
+         "to": [
+          0.0,
+          1.712,
+          0.185
+         ],
+         "radius": 0.009,
+         "color": "#94999d",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "mid",
+       "brush": "cylinder",
+       "from": [
+        -0.44,
+        1.698,
+        0.0
+       ],
+       "to": [
+        0.44,
+        1.698,
+        0.0
+       ],
+       "radius": 0.009,
+       "color": "#94999d",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "zig",
+       "at": [
+        0,
+        1.71,
+        0.185
+       ],
+       "blend": 0,
+       "mirror": "z",
+       "repeat": {
+        "linear": [
+         10,
+         1,
+         1
+        ],
+        "steps": [
+         0.086,
+         0,
+         0
+        ]
+       },
+       "children": [
+        {
+         "name": "a",
+         "brush": "cylinder",
+         "from": [
+          -0.043,
+          -0.05,
+          0.0
+         ],
+         "to": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "b",
+         "brush": "cylinder",
+         "from": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "to": [
+          0.043,
+          -0.05,
+          0.0
+         ],
+         "radius": 0.009,
+         "color": "#b9bdc0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "sleeve",
+       "brush": "cylinder",
+       "at": [
+        0.44,
+        1.685,
+        0.18
+       ],
+       "size": [
+        0.05,
+        0.075,
+        0.05
+       ],
+       "color": "#94999d",
+       "round": 0.15,
+       "blend": 0,
+       "mirror": "xz"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

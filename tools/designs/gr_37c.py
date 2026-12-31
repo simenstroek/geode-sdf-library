@@ -113,7 +113,7 @@ def patio():
 def massage():
     # 1.85 m long plus face cradle, 70 cm wide, 72 cm high
     PAD, W, M = "#f0e0bc", "#c99a64", "#8f9296"
-    top = [grp("half", [bx("pad", .004, .92, .61, .735, -.35, .35, PAD, round=.035),
+    top = [grp("half", [bx("pad", .004, .92, .61, .735, -.35, .35, PAD, round=.45),
                        grp("piping", [bx("g", -.1, 1.0, .655, .662, -.4, .4, PAD)], mode="seam", blend=.006)], mirror="x")]
     cradle = [grp("horseshoe", [torus("ring", [-1.075, .665, 0], .095, .045, PAD),
                                bx("gap", -1.30, -1.14, .55, .78, -.045, .045, PAD, mode="sub", blend=.03)])]
@@ -149,9 +149,9 @@ def barber():
     metal.append(grp("step", [bx("plate", -.24, .24, .095, .125, .43, .63, CHROME, round=.012),
                               bx("slot", -.19, .19, .10, .2, .455, .47, CHROME, mode="sub", repeat=lin(1, 1, 4, 0, 0, .042))]))
     metal += [rod("head_post", [.08, 1.13, -.30], [.08, 1.24, -.33], .013, CHROME, mirror="x")]
-    seat = [bx("seat", -.27, .27, .42, .56, -.24, .27, L, round=.05),
+    seat = [bx("seat", -.27, .27, .42, .56, -.24, .27, L, round=.4),
             grp("ribs", [bx("g", -.004, .004, .545, .6, -.2, .3, L, repeat=lin(7, 1, 1, .065, 0, 0))], mode="seam", blend=.008)]
-    back = grp("back", [bx("panel", -.26, .26, 0, .64, -.06, .06, L, round=.05),
+    back = grp("back", [bx("panel", -.26, .26, 0, .64, -.06, .06, L, round=.45),
                         grp("ribs", [bx("g", -.004, .004, .07, .575, .045, .09, L, repeat=lin(7, 1, 1, .065, 0, 0))], mode="seam", blend=.01)],
                at=[0, .53, -.19], rotate=[-13, 0, 0])
     headr = [cyl("roll", [0, 1.265, -.335], .062, .28, L2, axis="x", round=.6)]
@@ -255,7 +255,7 @@ def piano_bench():
             grp("apron", [bx("o", -.36, .36, .35, .43, -.17, .17, W, round=.008), bx("i", -.335, .335, .3, .5, -.145, .145, W, mode="sub")]),
             bx("deck", -.35, .35, .41, .435, -.16, .16, W)]
     knob = [cyl("knob", [.375, .39, 0], .038, .035, W, axis="x", round=.35, mirror="x"), cyl("hubk", [.398, .39, 0], .018, .02, "#8d704d", axis="x", mirror="x")]
-    cush = [bx("cushion", -.38, .38, .43, .52, -.19, .19, C, round=.04)]
+    cush = [bx("cushion", -.38, .38, .43, .52, -.19, .19, C, round=.45)]
     cush += [ball(f"dent{i}", P(x, .545, z), [.055, .075, .055], C, mode="sub", blend=.025) for i, (x, z) in enumerate([(x, z) for z in (-.06, .065) for x in (-.21, -.07, .07, .21)])]
     cush += [ball(f"btn{i}", P(x, .512, z), [.03, .02, .03], "#b3a286") for i, (x, z) in enumerate([(x, z) for z in (-.06, .065) for x in (-.21, -.07, .07, .21)])]
     return "Piano bench: long buttoned cushion on a wooden frame with four tapered legs and a height knob on each side", [
@@ -266,7 +266,7 @@ def piano_bench():
 def headboard():
     # 1.62 m wide, 1.30 m high: buttoned upholstered panel with a humped top on two wooden legs
     C, W = "#d9ceba", "#bfa67f"
-    k = [bx("slab", -.80, .80, .56, 1.15, -.055, .045, C, round=.04),
+    k = [bx("slab", -.80, .80, .56, 1.15, -.055, .045, C, round=.3),
          S("cylinder", "hump", [0, 1.13, -.005], [1.16, .10, .32], C, axis="z", round=.15, blend=.06)]
     pts = [(x*.19, .68+.135*j) for j in range(4) for x in ([-3, -1, 1, 3] if j % 2 else [-2, 0, 2])]
     pts = [(x, y) for x, y in pts]
@@ -392,19 +392,19 @@ def childs_chair():
 def lotus():
     # 55 cm high: open flower of three rings of spoon petals round a seed head, a closed bud, a raised wavy leaf, a floating leaf, root
     PINK, PALE = "#f7a8c4", "#fccfdd"
-    def spoon(L, W, D, c, t=.010):
-        a, b = L/2, W/2; R = (a*a+b*b)/(2*b)
+    def spoon(L, W, D, c, t=.013):
+        a, b = L*.52, W/2; R = (a*a+b*b)/(2*b)
         k = [ball("out", P(L*.51, 0, 0), P(L*1.05, 2*D, W*1.04), c),
              ball("in", P(L*.51, t*.25, 0), P(L*1.05-2.2*t, 2*D-2*t, W*1.04-2*t), c, mode="sub"),
              bx("lid", -L*.1, L*1.1, .006, D*1.2, -W, W, c, mode="sub"),
-             grp("point", [cyl("a", P(a, 0, R-b), R, 4*D, c), cyl("b", P(a, 0, b-R), R, 4*D, c, mode="intersect")], mode="intersect"),
-             ball("tip", P(L*.975, -.001, 0), P(L*.11, t*1.3, t*1.6), c, blend=t)]
+             grp("point", [cyl("a", P(a, 0, R-b), R, 4*D, c), cyl("b", P(a, 0, b-R), R, 4*D, c, mode="intersect"), bx("end", -L, L*.95, -3*D, 3*D, -W, W, c, mode="intersect")], mode="intersect"),
+             ball("tip", P(L*.915, -.0045, 0), P(L*.12, t*1.3, t*1.4), c, blend=t)]
         return [grp("spoon", k)]
     cx, cy, cz = .08, .42, 0.0
     k = [lathe("receptacle", [0, -.012, 0], [[.012, 0], [.020, .012], [.037, .058], [.035, .066]], "#e9c63a")]
     k += [ball(f"seed{i}", P(.02*cs(q)*(i > 0), .054, .02*sn(q)*(i > 0)), [.012, .008, .012], "#a88c18") for i, q in enumerate([0]+[51.4*j for j in range(7)])]
     for i in range(16):
-        q = 22.5*i; k += [rod(f"fil{i}", P(.02*cs(q), .008, .02*sn(q)), P(.05*cs(q), .052, .05*sn(q)), .0046, "#f7d94a", round_=1), ball(f"anther{i}", P(.05*cs(q), .054, .05*sn(q)), .015, "#f0b315")]
+        q = 22.5*i; k += [rod(f"fil{i}", P(.02*cs(q), .008, .02*sn(q)), P(.05*cs(q), .052, .05*sn(q)), .006, "#f7d94a", round_=1), ball(f"anther{i}", P(.05*cs(q), .054, .05*sn(q)), .015, "#f0b315")]
     k += whorl("in", 6, 68, .040, .000, lambda i: spoon(.108, .060, .024, PALE), a0=10)
     k += whorl("mid", 7, 42, .034, -.006, lambda i: spoon(.138, .068, .028, PINK), a0=32)
     k += whorl("out", 8, 12, .022, -.012, lambda i: spoon(.160, .070, .028, PINK), a0=12)
@@ -425,7 +425,7 @@ def lotus():
     lv = [grp("raised", dish_, at=[-.095, .185, .085], rotate=[24, 0, 8]),
           pad("floating", .11, (.175, 0, .14), -60, c="#6ca23a")]
     st.append(stem("lstem", [(-.01, .012, .02), (-.07, .10, .05), (-.095, .192, .085)], .009))
-    st += [stem("root", [(-.03, .012, -.02), (-.01, .012, .02), (.05, .012, -.01)], .015, "#7d6c3c"),
+    st += [ball("knot", [-.005, .012, 0], [.11, .03, .075], "#7d6c3c", blend=.01), stem("root", [(-.03, .012, -.02), (-.01, .012, .02), (.05, .012, -.01)], .017, "#7d6c3c"),
            stem("root2", [(.05, .012, -.01), (.09, .011, .07), (.12, .008, .12)], .009, "#7d6c3c")]
     return "Lotus: three rings of cupped pink petals round a yellow seed head, a closed bud, a raised wavy leaf, a floating leaf and root", [
         layer("Flower", "flower", fl, rough=.5), layer("Herb", "herb", st), layer("Leaf", "leaf", lv, rough=.5)], \
