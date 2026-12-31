@@ -84,7 +84,7 @@ VIOL = [[(0, .25), (.025, .62), (.09, .91), (.19, 1.0), (.29, .95), (.355, .86)]
         [(.635, .76), (.70, .80), (.80, .83), (.89, .76), (.955, .55), (1.0, .2)]]
 BASS = [[(0, .34), (.035, .70), (.11, .93), (.19, 1.0), (.28, .96), (.36, .84)],
         [(.36, .88), (.40, .65), (.47, .57), (.55, .58), (.615, .80)],
-        [(.615, .72), (.69, .72), (.78, .62), (.87, .46), (.95, .29), (1.0, .17)]]
+        [(.615, .74), (.70, .75), (.79, .68), (.88, .55), (.95, .40), (1.0, .2)]]
 
 def scroll(y, z, R, c, dk):
     return grp("scroll", [cyl("disc", [0, y, z], R, R*1.25, c, axis="x", round=.3),
@@ -95,8 +95,8 @@ def bowed(sec, y0, L, W, d, total, side, top, dk, pin, gears):
     """Body, neck, pegbox and scroll, f-holes, fingerboard, tailpiece, bridge and four strings."""
     u = L/.41; byb = y0+L*.43; top_y = y0+L
     nut = top_y+L*.40; sy = total-L*.043
-    wood = [hollow_body(sec, L, W, y0, d, .008*u, side, top, arch=0 if gears else .014*u, m=1 if gears else 3)]
-    fx, fz = W*.50, d+.008*u
+    wood = [hollow_body(sec, L, W, y0, d, .008*u, side, top, arch=0 if gears else .014*u, m=2 if gears else 3)]
+    fx, fz = W*.50, d+(.001 if gears else .008*u)
     for s in (-1, 1):
         wood.append(fhole(f"fhole{s}", [(s*fx*.72, y0+L*.54), (s*fx*.93, y0+L*.50), (s*fx*.96, y0+L*.43), (s*fx*1.12, y0+L*.37), (s*fx*1.36, y0+L*.36)], fz, .0048*u) | {"mode": "sub"})
     wn = .034*u
