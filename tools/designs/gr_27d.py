@@ -178,12 +178,13 @@ def bee(n, at, rotate, legs=True, lite=False):
     g = lambda m, s: grp(m, s, at=R(at), rotate=list(rotate))
     y = [E("thorax", (0, .2, 1.2), (5.2, 5, 4.8), FUZ), E("s1", (0, 0, -2.2), (5, 4.7, 2.6), YEL), E("s3", (0, -.2, -5.6), (5.7, 5.3, 2.4), YEL), E("s5", (0, -.6, -8.6), (4.2, 3.9, 2.2), YEL)]
     k = [E("s2", (0, -.1, -3.9), (5.6, 5.2, 2.3), BLK_), E("s4", (0, -.4, -7.2), (5.1, 4.8, 2.1), BLK_), E("sting", (0, -.9, -9.7), (2.6, 2.4, 2.6), BLK_), E("waist", (0, 0, -.9), (2.6, 2.6, 2.4), BLK_), E("head", (0, 0, 4.6), (4.2, 3.8, 3.2), BLK_)]
-    k += leg("feel", [(.8, 1.4, 5.4), (2.4, 3.2, 7.2), (3.6, 2.2, 9)], .32, BLK_, mirror="x")
+    k += leg("feel", [(.8, 1.4, 5.4), (2.4, 3.2, 7.2), (3.6, 2.2, 9)], .55, BLK_, mirror="x")
     if legs:
-        for i, (z0, z1) in enumerate(((2.8, 4.8), (1.4, 1.0), (.2, -3.2))): k += leg(f"leg{i}", [(1.5, -1.5, z0), (3.9, -1.3, z1), (4.6, -4.3, z1+.4)], .42, BLK_, mirror="x")
-    w = [E("wing", (3.6, 3.1, -3.2), (3.8, .55, 10), WNG, rotate=[-6, -33, 12], mirror="x")]
+        for i, (z0, z1) in enumerate(((2.8, 4.8), (1.4, 1.0), (.2, -3.2))): k += leg(f"leg{i}", [(1.1, -1.0, z0), (3.9, -1.3, z1), (4.6, -4.3, z1+.4)], .55, BLK_, mirror="x")
+    w = [grp("wing", [E("oval", (0, 0, 0), (3.4, 6, 10), WNG), box("slab", [0, 0, 0], [6, 1.3 if lite else 1.0, 14], WNG, mode="intersect")], at=[2.6, 2.7, -3.8], rotate=[-6, -24, 12], mirror="x")]
     e = [E("eye", (1.55, .5, 5.2), (1.7, 2.6, 2), "#140e0a", mirror="x")]
     if lite:
+        w = [grp("wing", [E("oval", (0, 0, 0), (2.4, 5, 8), "#a39c8c"), box("slab", [0, 0, 0], [5, 1.2, 12], "#a39c8c", mode="intersect")], at=[2.3, 2.6, -3.2], rotate=[-6, -30, 14], mirror="x")]
         y = [y[0], y[1], y[2]]; y[2] = E("s3", (0, -.2, -5.8), (5.7, 5.3, 2.8), YEL)
         k = [E("s2", (0, -.1, -3.9), (5.6, 5.2, 2.3), BLK_), E("s4", (0, -.5, -8), (4.6, 4.4, 3), BLK_), E("head", (0, 0, 4.4), (4.4, 4, 3.6), BLK_)]
     return g(n+"y", y), g(n+"k", k), g(n+"w", w), g(n+"e", e)
@@ -205,7 +206,7 @@ def beehive():
         y = 40+j*rowh
         for i in range(-5, 6):
             x = i*p+(p/2 if j % 2 else 0)
-            if (x/(W/2-4))**2+((y-40)/(H/2-4))**2 > 1: continue
+            if (x/(W/2-5.6))**2+((y-40)/(H/2-5.6))**2 > 1: continue
             cells.append(grp(f"c{k}", [S("polygon", "hex", [0, 0, 0], [2*rc, 5, 2*rc], deep, points=6, rotate=[90, 0, 0])], at=[x, y, 6], mode="sub")); k += 1
     back = [{**c, "name": c["name"]+"b", "at": [c["at"][0], c["at"][1], -6]} for c in cells]
     nib = [T("nib", [(0, 75, 0, 4.2), (1, 80, 0, 2.6), (0, 84, 0, 1.6)], lite)]
@@ -215,15 +216,15 @@ def beehive():
 @piece("swarm_of_bees")
 def swarm():
     # clustered swarm 8 cm across, 5 cm high: every bee sits on the hidden mass of the cluster
-    core = [E("heap", (0, 9, 0), (52, 36, 44), "#6a4a22"), box("ground", [0, -20, 0], [90, 40, 90], "#5a4020", mode="sub")]
+    core = [E("heap", (0, 9, 0), (40, 30, 34), "#4a3218"), box("ground", [0, -20, 0], [90, 40, 90], "#5a4020", mode="sub")]
     F = Hide(core[:1]); bs = []; rng = np.random.default_rng(11)
-    ring_ = [(a, el) for el, n, a0 in ((6, 9, 0), (38, 6, 20), (66, 3, 5)) for a in (a0+360*i/n for i in range(n))]
+    ring_ = [(a, el) for el, n, a0 in ((4, 11, 0), (30, 9, 17), (56, 6, 4), (82, 2, 40)) for a in (a0+360*i/n for i in range(n))]
     for i, (az, el) in enumerate(ring_):
         a, e = math.radians(az), math.radians(el); d = A([math.cos(e)*math.sin(a), math.sin(e), math.cos(e)*math.cos(a)])
         P_, N = F.hits([(A([0, 9, 0])+d*80, -d)]); p, nn = P_[0], N[0]
         down = unit(A([0, -1, 0])+nn*nn[1]) if abs(nn[1]) < .93 else unit(A([math.sin(a), 0, math.cos(a)]))
         yaw = math.radians(rng.uniform(-45, 45)); h = down*math.cos(yaw)+np.cross(nn, down)*math.sin(yaw); h = unit(h-nn*(h@nn))
-        Mx = np.column_stack([np.cross(nn, h), nn, h]); at = p+nn*2.6
+        Mx = np.column_stack([np.cross(nn, h), nn, h]); at = p+nn*3.2
         if at[1] < 4.6: at[1] = 4.6
         bs.append(bee(f"b{i}", at, euler(Mx), lite=True))
     return "Swarm of honey bees clustered in a heap, striped bodies and clear wings crowding over one another.", stage([("Felt_heap", "felt", core, {}), *bee_layers(bs)[:3]])
@@ -369,7 +370,7 @@ def ant():
             ar = sum(p[0]*r_[1]-r_[0]*p[1] for p, r_ in zip(tri, tri[1:]+tri[:1]))
             lf.append(poly(f"tooth{i}_{j}", tri if ar > 0 else tri[::-1], -.28, .28, green))
     vs = [rod("mid", (-.6, -1.2, 0), (.6, 12, 0), .34, vein, round_=1)]+[rod(f"v{i}{s}", (.1+.09*y, y, 0), (s*3.8+.1*y, y+2.6, 0), .2, vein, round_=1) for i, y in enumerate((2.2, 4.6, 7.0)) for s in (1, -1)]
-    place = lambda n_, s: [grp(n_, [grp("plane", s, rotate=[0, -90, 0])], at=[0, 9.6, 8.6], rotate=[-6, 0, 0])]
+    place = lambda n_, s: [grp(n_, [grp("plane", s, rotate=[0, -65, 0])], at=[0, 9.6, 8.6], rotate=[-6, 0, 0])]
     eyes = [E("eye", (2.0, 7.0, 6.2), (1.3, 1.5, 1.5), "#110c0a", mirror="x")]
     return "Leafcutter ant: red-brown ant with a large head and dark tail end, six jointed legs, elbowed feelers, carrying a toothed green leaf piece high in its jaws.", stage([
         ("Horn_red", "horn", head+thorax+legs+feel, {}), ("Horn_dark", "horn", gaster+jaw, dict(rough=.3)), ("Leaf", "leaf", place("leaf", lf)+[T("petiole", [(0, 5.1, 8.8, .32), (0, 7.4, 9.2, .3), (0, 9.6, 8.6, .3)], green)], {}), ("Leaf_veins", "leaf", place("veins", vs), {}), ("Obsidian_eyes", "obsidian", eyes, {})])
@@ -492,7 +493,7 @@ def capuchin():
         limbs += [T(f"leg_thigh{sx}", [(sx*.55, 1.05, -.95, .52), (sx*.95, 1.3, -.3+dz*.3, .42), (sx*1.04, 1.5, .25+dz, .24)], blk, .15), T(f"leg_shin{sx}", [(sx*1.04, 1.5, .25+dz, .26), (sx*1.0, .9, -.15+dz, .22), (*an, .15)], blk, .1)]
         hands += ahand(f"foot{sx}", (sx*.9, .2, -.4+dz), (sx*.25, -.08, 1), (0, 1, 0), .38, .95, hand_, curl=.03, thumb=-sx)
     tail = [T("tail", [(0, .8, -1.6, .27), (.55, .35, -2.15, .24), (1.55, .24, -1.95, .22), (2.25, .22, -1.05, .2), (2.3, .22, -.05, .19), (1.85, .22, .42, .18), (1.45, .24, .2, .17), (1.55, .28, -.15, .16)], blk, .15)]
-    bib = patches("bib", core+[x for x in limbs if x["name"].startswith("leg_arm")], [E("a", (0, 2.45, .85), (1.5, 1.55, 1.1), cream), E("b", (.6, 2.3, .2), (1.0, 1.0, 1.2), cream, mirror="x"), E("n", (0, 2.95, .55), (1.3, .8, 1.3), cream)], cream, .025, blend=.25, only=["body_chest", "body_neck", "body_torso", "leg_arm"])
+    bib = patches("bib", core+[x for x in limbs if x["name"].startswith("leg_arm")], [E("a", (0, 2.45, .85), (1.5, 1.55, 1.1), cream), E("b", (.6, 2.3, .2), (1.0, 1.0, 1.2), cream, mirror="x"), E("n", (0, 2.85, .65), (1.4, 1.1, 1.4), cream)], cream, .065, blend=.35, only=["body_chest", "body_neck", "body_torso", "leg_arm"])
     cap = patches("cap", skull, [E("top", (0, 3.98, .42), (1.45, .9, 1.7), blk), E("peak", (0, 3.75, 1.08), (.45, .55, .7), blk)], blk, .012, blend=.04, only=["head_skull"])
     mask = [B("mask", (0, 3.2, 1.06), (.86, .9, .48), pink), B("muzzle", (0, 2.92, 1.22), (.6, .48, .42), pink, .15), B("socket", (.19, 3.33, 1.33), (.28, .22, .2), pink, .05, mode="sub", mirror="x"),
             T("brow", [(-.34, 3.47, 1.22, .07), (-.16, 3.52, 1.3, .08), (0, 3.45, 1.29, .065), (.16, 3.52, 1.3, .08), (.34, 3.47, 1.22, .07)], pink, .06)]
@@ -512,7 +513,7 @@ def mandrill():
             T("body_neck", [(0, 4.8, 1.6, 1.15), (0, 5.6, 2.45, .9)], fur, .5)]
     hc = A([0, 5.85, 2.75])
     skull = [B("head_skull", hc, (1.85, 1.8, 1.75), fur, .3), T("head_crest", [(0, 6.3, 2.95, .55), (0, 7.0, 2.6, .36), (0, 7.3, 2.0, .12)], dk, .3), B("head_cheek", (.6, 5.55, 2.95), (1.0, 1.15, 1.1), fur, .25, mirror="x")]
-    mane = [T("mane", [(0, 6.6, 2.1, .45), (0, 5.9, 1.5, 1.0), (0, 5.3, .7, 1.05)], dk, .5)]
+    mane = [T("mane", [(0, 6.6, 1.95, .4), (0, 5.9, 1.5, 1.0), (0, 5.3, .7, 1.05)], dk, .5)]
     limbs, hands = [], []
     for sx, dz in ((1, .3), (-1, -.3)):
         wr = (sx*1.2, .62, 1.75+dz)
@@ -529,8 +530,8 @@ def mandrill():
         ridges.append(T(f"furrow{i}", [(.5, 5.93-i*.3, 3.66+i*.0, .045), (.56, 5.5-i*.22, 4.2+i*.04, .05), (.49, 5.0-i*.12, 4.68-i*.1, .045)], "#2f4f86", mirror="x") if i == 0 else T("furrow1", [(.2, 6.05, 3.7, .04), (.21, 5.62, 4.35, .045), (.2, 5.15, 4.88, .04)], "#2f4f86", mirror="x"))
     nose = [T("nose_ridge", [(0, 6.22, 3.55, .13), (0, 5.72, 4.3, .17), (0, 5.12, 4.82, .24)], red, .06), B("nose_tip", (0, 4.98, 4.86), (.72, .55, .42), red, .15),
             B("nostril", (.15, 4.98, 5.07), (.14, .17, .1), "#57141c", mirror="x"), T("lips", [(-.36, 4.55, 4.4, .08), (0, 4.52, 4.76, .09), (.36, 4.55, 4.4, .08)], red)]
-    brow = [T("brow", [(-.7, 6.22, 3.35, .15), (-.36, 6.36, 3.55, .2), (0, 6.22, 3.55, .14), (.36, 6.36, 3.55, .2), (.7, 6.22, 3.35, .15)], face, .1)]
-    eyes = [B("eye", (.34, 6.11, 3.6), (.27, .23, .2), "#c07818", mirror="x"), B("pupil", (.345, 6.11, 3.69), (.13, .13, .07), "#0c0806", mirror="x"), B("glint", (.38, 6.15, 3.72), (.05, .05, .04), "#ffffff", mirror="x")]
+    brow = [T("brow", [(-.7, 6.45, 3.25, .12), (-.38, 6.6, 3.45, .15), (0, 6.45, 3.5, .11), (.38, 6.6, 3.45, .15), (.7, 6.45, 3.25, .12)], face, .1)]
+    eyes = [B("eye", (.37, 6.36, 3.56), (.29, .25, .2), "#c07818", mirror="x"), B("pupil", (.375, 6.36, 3.65), (.14, .14, .07), "#0c0806", mirror="x"), B("glint", (.41, 6.4, 3.68), (.055, .055, .04), "#ffffff", mirror="x")]
     ears = [grp("ear", [B("shell", (0, 0, 0), (.24, .5, .42), face), B("cup", (.1, 0, .06), (.18, .32, .28), "#8a6468", mode="sub")], at=[.98, 6.25, 2.6], rotate=[0, -18, -18], mirror="x")]
     beard = [T("beard", [(0, 4.5, 3.55, .34), (0, 4.0, 3.3, .42), (0, 3.5, 3.0, .15)], yel, .1), T("whisk", [(.4, 5.4, 3.5, .2), (.82, 5.0, 3.35, .34), (.55, 4.35, 3.45, .22), (.15, 4.05, 3.6, .16)], pale, .1, mirror="x")]
     bib = patches("bib", core, [E("a", (0, 3.9, 2.5), (1.7, 2.4, 1.6), pale)], pale, .018, blend=0, only=["body_chest", "body_neck"])
