@@ -114,7 +114,7 @@ def diving_helmet():
         if bars:
             kids += [rod("v", [R*.36, -R, dist+.024], [R*.36, R, dist+.024], .0055, B, mirror="x"), rod("h", [-R, R*.36, dist+.024], [R, R*.36, dist+.024], .0055, B),
                      rod("h2", [-R, -R*.36, dist+.024], [R, -R*.36, dist+.024], .0055, B)]
-        kids += [ball(f"b{i}", [(R+.008)*math.cos(a), (R+.008)*math.sin(a), dist+.024], .011, D) for i, a in enumerate(math.radians(q) for q in (45, 135, 225, 315))]
+        kids += [ball(f"b{i}", [(R+.008)*math.cos(a), (R+.008)*math.sin(a), dist+.021], .012, D) for i, a in enumerate(math.radians(q) for q in (45, 135, 225, 315))]
         return grp(n, kids, at=[0, Y, 0], rotate=[-pitch, yaw, 0])
     def glass(n, yaw, pitch, R, dist): return grp(n, [cyl("g", [0, 0, dist+.006], R, .006, G, axis="z")], at=[0, Y, 0], rotate=[-pitch, yaw, 0])
     ports = [("front", 0, 0, .070, .158, True), ("left", 72, 4, .050, .160, True), ("right", -72, 4, .050, .160, True), ("crown", 0, 86, .052, .160, True)]
@@ -136,7 +136,7 @@ def diving_helmet():
     fit = [port(n, a, p, R, d, b) for n, a, p, R, d, b in ports]
     return "Old brass and copper diving helmet: hollow dome on a bolted breastplate, barred round windows in front, sides and crown, air valves", [
         layer("Copper", "copper", [dome, neck], hollow=True), layer("Brass", "brass", [plate, *band, *bolts, *strap, *valves, *fit], hollow=True),
-        layer("Clear_glass", "clear_glass", [glass(n, a, p, R, d) for n, a, p, R, d, _ in ports])], {"mount": "surface", "setting": ["ship", "museum"], "worn": {"fits": "head", "at": [0, .10, 0], "size": .23}}
+        layer("Clear_glass", "clear_glass", [glass(n, a, p, R, d) for n, a, p, R, d, _ in ports])], {"mount": "surface", "setting": ["ship", "harbour"], "sockets": {"worn": {"fits": "head", "at": [0, .10, 0], "size": .23}}}
 
 
 @piece("sandals")
@@ -153,15 +153,14 @@ def sandals():
         y = at_(flat, z)-.012
         return grp(n, [S("cylinder", "o", [0, y, z], [2*rx, w, 2*h], c, rotate=[90, 0, 0]), S("cylinder", "i", [0, y, z], [2*rx-.012, .2, 2*h-.012], c, rotate=[90, 0, 0], mode="sub"),
                        bx("up", -.1, .1, y+.004, .3, z-.05, z+.05, c, mode="intersect")])
-    straps = [strap("toes", .058, .057, .066, .033), strap("instep", -.002, .053, .083, .030)]
-    # the heel: two uprights and the band behind
-    heel = [rod("post", [.040, .027, -.083], [.035, .095, -.088], .0065, D, round_=1, mirror="x"),
-            fine("back", [spl("b", [[-.035, .092, -.088, .008], [-.028, .088, -.128, .008], [0, .086, -.140, .008], [.028, .088, -.128, .008], [.035, .092, -.088, .008]], D)], 8),
-            fine("ankle", [spl("a", [[-.035, .092, -.088, .0065], [-.022, .108, -.062, .0065], [0, .114, -.052, .0065], [.022, .108, -.062, .0065], [.035, .092, -.088, .0065]], D)], 8)]
+    straps = [strap("toes", .060, .058, .060, .048), strap("instep", -.004, .054, .075, .040)]
+    # the heel: a broad band round the back on two side tabs
+    band = grp("ankle", [S("cylinder", "o", [0, .085, -.092], [.092, .030, .100], D, round=.15), S("cylinder", "i", [0, .085, -.092], [.078, .1, .086], D, mode="sub")])
+    heel = [band, bx("tab", .034, .046, .024, .080, -.100, -.066, D, round=.4, mirror="x")]
     def buckle(n, x, y, z, a):
         return grp(n, [bx("o", -.012, .012, -.004, .004, -.014, .014, S_, round=.3), bx("i", -.0065, .0065, -.02, .02, -.0085, .0085, S_, mode="sub"),
                        rod("pin", [-.012, .002, 0], [.008, .003, 0], .0022, S_)], at=[x, y, z], rotate=[0, 0, a])
-    buckles = [buckle("b1", .027, at_(flat, .058)-.012+.059, .058, -36), buckle("b2", .026, at_(flat, -.002)-.012+.074, -.002, -40)]
+    buckles = [buckle("b1", .028, at_(flat, .060)-.012+.053, .060, -36), buckle("b2", .027, at_(flat, -.004)-.012+.066, -.004, -40)]
     return "Brown leather sandal: contoured cork footbed, treaded sole, two straps with steel buckles, heel and ankle strap", [
         layer("Cork", "cork", [bed]), layer("Rubber", "rubber", [under]), layer("Leather", "leather", straps+heel, rough=.5), layer("Steel", "steel", buckles)], dict(WORN)
 
@@ -169,7 +168,7 @@ def sandals():
 @piece("flip_flops")
 def flip_flops():
     # one rubber flip-flop 27.5 cm, 2 cm sole, Y strap with a toe post
-    C, D, T = "#3d3f43", "#2b2d30", "#55585e"
+    C, D, T = "#666a72", "#4c4f55", "#84888f"
     o = dict(L=.275, wh=.040, wb=.053, tw=.043, tl=.055)
     top = [(-.16, .022), (-.04, .021), (.06, .017), (.11, .018), (.16, .026)]
     gr = [(-.16, .0), (.08, .0), (.16, .009)]
@@ -188,11 +187,11 @@ def slippers():
     W, K, S_, I = "#c3a283", "#eadcc3", "#c9a98a", "#e2d0b2"
     o = dict(L=.280, wh=.046, wb=.056, tw=.050, tl=.055)
     foot = [(-.16, .026), (.09, .024), (.16, .028)]
-    top = [(-.16, .034), (-.04, .040), (-.015, .092), (.04, .090), (.09, .072), (.125, .058), (.142, .040)]
+    top = [(-.16, .034), (-.04, .042), (-.005, .092), (.055, .088), (.142, .042)]
     cut = [S("cylinder", "mouth", [0, .075, -.03], [.092, .13, .10], W, axis="z", mode="sub", blend=.006) if False else
            ball("room", [0, .026, -.012], [.086, .11, .15], W, mode="sub", blend=.005), bx("floor", -.2, .2, -.05, .029, -.2, .2, W, blend=0)]
     cut.pop()
-    up_ = last("upper", o, top, foot, W, cuts=cut, soft=.014)
+    up_ = last("upper", o, top, foot, W, cuts=cut, soft=.022)
     cuff = fine("cuff", [spl("c", [[-.049, .032, -.050, .012], [-.043, .070, -.016, .016], [-.024, .088, -.002, .017], [0, .093, .001, .0175],
                                     [.024, .088, -.002, .017], [.043, .070, -.016, .016], [.049, .032, -.050, .012]], K)], 8)
     base = sole("sole", o, foot, [(-.16, 0), (.09, 0), (.16, .008)], S_, g=.004, soft=.006)
@@ -255,7 +254,7 @@ def dress_shoes():
 @piece("ballet_slippers")
 def ballet_slippers():
     # one pink satin pointe shoe 26 cm with a flat blunt toe, drawstring bow and two ribbons lying loose
-    P_, D, S_, I = "#eeb9b4", "#d99a98", "#c99a7c", "#f3d9cc"
+    P_, D, S_, I = "#ffd3cc", "#eeaaa8", "#dab294", "#fbe6da"
     o = dict(L=.255, wh=.033, wb=.041, tw=.029, tl=.03, form="square")
     foot = [(-.15, .006), (.15, .006)]
     top = [(-.15, .060), (-.125, .070), (-.07, .050), (.0, .046), (.035, .056), (.085, .056), (.130, .048)]
@@ -274,7 +273,7 @@ def ballet_slippers():
             out.append(spl(f"e{i}", [[x, yy, z+dx, .0036] for x, yy, z in pts], P_, .004))
         return fine(n, out, 8)
     # ribbons: from the sides of the heel part, over the instep, and trailing on the floor
-    rib = [band("strap", [(-.028, .040, -.052), (-.016, .072, -.050), (.012, .078, -.052), (.029, .042, -.056)]),
+    rib = [band("strap", [(-.028, .040, -.052), (-.016, .060, -.050), (.012, .064, -.052), (.029, .042, -.056)]),
            band("tail_r", [(.030, .030, -.058), (.062, .008, -.050), (.088, .004, -.010), (.078, .004, .035)]),
            band("tail_l", [(-.028, .030, -.058), (-.060, .008, -.070), (-.092, .004, -.045), (-.095, .004, .000)])]
     return "Pink satin ballet pointe shoe: blunt toe box, bound opening with a drawstring bow, ribbons trailing", [
@@ -322,17 +321,17 @@ def clown_shoes():
     def part_(n, z0, z1, c, extra=()):
         cuts = mouth(mz, mx, ml, fl, I)+[bx("span", -.3, .3, -.1, .4, z0, z1, c, mode="intersect", blend=.002)]
         return last(n, o, top, foot, c, extra=extra, cuts=cuts, soft=.016)
-    shaft = lambda c: S("cylinder", "shaft", [0, .135, -.14], [.118, .12, .142], c, round=.15, blend=.02)
+    shaft = lambda c: S("cylinder", "shaft", [0, .155, -.14], [.118, .15, .142], c, round=.3, blend=.02)
     blue = part_("ankle", -.190, -.035, B_, [shaft(B_)])
     yellow = part_("front", -.038, .10, Y_)
     heel = part_("heel_red", -.3, -.187, R_, [shaft(R_)])
     toe = grp("toe", [ball("bulb", [0, .088, .132], [.200, .150, .196], R_), bx("floor", -.2, .2, .040, .3, -.2, .3, R_, mode="intersect", blend=.006)])
-    tongue = box("tongue", [0, .188, -.066], [.056, .085, .018], R_, rotate=[-18, 0, 0], round=.8)
-    rim = ring_("rim", mz, mx+.004, ml+.004, lambda z: .192, .0075, Y_)
+    tongue = box("tongue", [0, .205, -.072], [.056, .095, .018], R_, rotate=[-18, 0, 0], round=.8)
+    rim = ring_("rim", mz, mx+.004, ml+.004, lambda z: .230, .0085, Y_)
     base = sole("sole", o, foot, [(-.25, 0), (-.07, 0), (-.069, .012), (.02, .012), (.021, 0), (.15, 0), (.25, .014)], K, g=.011, soft=.008,
                 kids=[box("welt", [0, .030, 0], [.4, .004, .6], K, mode="seam", blend=.003)])
-    pts = [(y(z)+.004, z) for z in (-.066, -.04, -.012, .016)]
-    lc = laces(pts, .030, Y_, r=.0058, rise=.008, cross=True)+[bow(pts[0][0]+.012, -.068, Y_, .0055, 1.7)]
+    pts = [(.215, -.067), (.190, -.064)]+[(y(z)+.004, z) for z in (-.04, -.012, .016)]
+    lc = laces(pts, .030, Y_, r=.0058, rise=.008, cross=True)+[bow(pts[0][0]+.008, -.064, Y_, .0055, 1.7)]
     return "Giant clown shoe: round red bulb toe, yellow front, blue ankle with red heel, fat black sole, big yellow laces", [
         layer("Leather_red", "leather", [toe, heel, tongue, insole(mz, mx, ml, fl, R_)], rough=.3), layer("Leather_yellow", "leather", [yellow, rim], rough=.35),
         layer("Leather_blue", "leather", [blue], rough=.35), layer("Rubber", "rubber", [base]), layer("Cotton_laces", "cotton", lc)], dict(WORN)
@@ -382,7 +381,7 @@ def cowboy_boots():
 @piece("rain_boots")
 def rain_boots():
     # one rubber rain boot: 29 cm long, 34 cm high, smooth round foot, straight shaft, strap with buckle, pull tab
-    C, D, I, E, M = "#43566b", "#31404f", "#a9afb5", "#2c3742", "#c3c8cd"
+    C, D, I, E, M = "#5d7893", "#465d74", "#c3c9cf", "#3f4f5e", "#c3c8cd"
     o = dict(L=.290, wh=.047, wb=.058, tw=.050, tl=.055)
     foot = [(-.17, .034), (-.03, .032), (.04, .022), (.11, .022), (.17, .030)]
     top = [(-.17, .11), (-.12, .13), (-.05, .14), (-.01, .128), (.04, .098), (.10, .082), (.135, .066), (.15, .05)]
@@ -400,7 +399,7 @@ def rain_boots():
     tab = grp("tab", [bx("t", -.016, .016, .30, .370, Z-.074, Z-.060, D, round=.4), bx("e", -.007, .007, .343, .360, Z-.1, Z, D, mode="sub")])
     base = sole("sole", o, foot, [(-.17, 0), (.09, 0), (.17, .010)], E, g=.0065, kids=[lugs("tread", -.12, .12, 0, .024, E, .009, .007)])
     return "Navy rubber rain boot: tall open shaft, strap with a buckle, pull tab, thick treaded sole", [
-        layer("Rubber", "rubber", [up_, fox, tab], rough=.3), layer("Rubber_trim", "rubber", [*trim, *strap, base], rough=.55), layer("Cotton", "cotton", [liner, insole(Z, .038, .038, .040, I)]),
+        layer("Rubber", "rubber", [up_, fox, tab], rough=.3), layer("Rubber_trim", "rubber", [*trim, *strap, base], rough=.55), layer("Cotton", "cotton", [liner, insole(Z, .037, .037, .044, I)]),
         layer("Steel", "steel", buckle)], dict(WORN)
 
 
@@ -418,7 +417,7 @@ def hiking_boots():
     o = dict(L=.295, wh=.048, wb=.060, tw=.052, tl=.055)
     foot = [(-.17, .050), (-.04, .048), (.04, .038), (.11, .038), (.17, .048)]
     top = [(-.17, .13), (-.13, .15), (-.05, .15), (-.02, .138), (.04, .105), (.095, .090), (.13, .080), (.155, .062)]
-    Z, a, b, H = -.078, .051, .060, .185
+    Z, a, b, H = -.078, .051, .060, .205
     y = lambda z: at_(top, z)
     cuts = [box("toecap", [0, .08, .085], [.3, .10, .0025], D, mode="seam", blend=.002, rotate=[18, 0, 0]),
             box("quarter", [0, .08, -.020], [.3, .14, .0025], D, mode="seam", blend=.002, rotate=[35, 0, 0]),
@@ -427,15 +426,15 @@ def hiking_boots():
     rand = grp("rand", [outline("o", o, .003, K), solid("s", [(-.2, .085), (-.12, .085), (-.09, .055), (.07, .052), (.11, .070), (.2, .070)], foot, K, mode="intersect"),
                         outline("in", o, -.008, K, mode="sub")])
     collar = fine("collar", [spl("c", [[(a-.003)*math.sin(t), H+.001-.010*max(0, math.cos(t))**4, Z+(b-.004)*math.cos(t), .0095] for t in (i*math.pi/4 for i in range(9))], K)], 8)
-    tongue = box("tongue", [0, .158, Z+b-.008], [.048, .075, .014], D, rotate=[-12, 0, 0], round=.7)
+    tongue = box("tongue", [0, .170, Z+b-.008], [.048, .090, .014], D, rotate=[-12, 0, 0], round=.7)
     zf = front_z(Z, a, b, .022)
-    pts = [(y(z)+.002, z) for z in (.062, .040, .018, -.004)]+[(.150, zf+.002), (.172, zf-.001)]
+    pts = [(y(z)+.002, z) for z in (.062, .040, .018, -.004)]+[(.150, zf+.002), (.172, zf), (.192, zf-.001)]
     hooks = eyelets(pts, .022, M, .010)
-    lc = laces(pts, .022, S_, r=.0034, rise=.005, cross=True)+[bow(.178, front_z(Z, a, b, 0)+.004, S_, .0032, 1.2)]
+    lc = laces(pts, .022, S_, r=.0034, rise=.005, cross=True)+[bow(.198, front_z(Z, a, b, 0)+.004, S_, .0032, 1.2)]
     base = sole("sole", o, foot, [(-.17, .004), (-.14, 0), (.08, 0), (.17, .020)], K, g=.0075,
                 kids=[box("mid", [0, .030, 0], [.3, .0028, .4], K, mode="seam", blend=.0025), lugs("tread", -.125, .13, 0, .030, K, .013, .013)])
     mid = grp("midsole", [outline("o", o, .0095, S_), solid("s", [(z, v-.004) for z, v in foot], [(z, v-.018) for z, v in foot], S_, mode="intersect", blend=.003)])
-    loop = torus("loop", [0, .186, Z-b+.004], .012, .0038, Rd, axis="x")
+    loop = torus("loop", [0, .206, Z-b+.004], .012, .0038, Rd, axis="x")
     return "Brown hiking boot: padded collar, dark rubber rand, metal lace hooks, thick sole with deep lugs", [
         layer("Leather", "leather", [up_, tongue, insole(Z, .037, .044, .056, I)]), layer("Rubber", "rubber", [rand, base, collar]), layer("Rubber_midsole", "rubber", [mid]),
         layer("Steel", "steel", hooks), layer("Cotton_laces", "cotton", lc), layer("Cloth", "cloth", [loop])], dict(WORN)
@@ -452,19 +451,20 @@ def snow_boots():
     # foot: rubber shell, the quilted shaft above it
     hole = [tube("in", Z, a-.012, b-.013, .046, .5, D, mode="sub", blend=.003)]
     low = last("foot", o, top, foot, K, cuts=hole, soft=.016)
-    quilt = [tube(f"q{i}", Z, a+.002*(i % 2)-.001+.002*i, b+.001*i, y0, y0+.037, G, round=.45, blend=.006) for i, y0 in enumerate((.092, .122, .152, .182, .212))]
-    front = ball("instep", [0, .108, -.012], [.090, .066, .095], G, blend=.012)
-    shaft = grp("shaft", quilt+[front, *[tube("in", Z, a-.012, b-.013, .06, .5, D, mode="sub")], bx("low", -.2, .2, .098, .5, -.2, .2, G, mode="intersect", blend=.004)])
-    cuff = [fine("cuff", [spl("c", [[(a-.003)*math.sin(t), y, Z+(b-.003)*math.cos(t), .019] for t in (i*math.pi/4 for i in range(9))], F)], 8) for y in (.262,)]
-    pts = [(y_, front_z(Z, a, b, .026)-.001) for y_ in (.168, .198, .228)]
-    lc = laces([(.128, front_z(Z, a, b, .02)+.009), (.152, pts[0][1]+.002), *[(p[0]+.008, p[1]+.003) for p in pts]], .024, K, r=.0035, rise=.004, cross=True)
+    quilt = [tube("q", Z, a+.002, b+.002, .092, .258, G, round=.12),
+             *[box(f"s{i}", [0, y, Z], [.3, .004, .3], D, mode="seam", blend=.006) for i, y in enumerate((.138, .174, .214))]]
+    front = ball("instep", [0, .112, -.018], [.094, .074, .100], G, blend=.03)
+    shaft = grp("shaft", quilt+[front, tube("in", Z, a-.012, b-.013, .06, .5, D, mode="sub"), bx("low", -.2, .2, .098, .5, -.2, .2, G, mode="intersect", blend=.004)])
+    cuff = [fine("cuff", [spl("c", [[(a-.003)*math.sin(t), y, Z+(b-.003)*math.cos(t), .019] for t in (i*math.pi/4 for i in range(9))], F)], 8) for y in (.258, .276)]
+    pts = [(y_, front_z(Z, a, b+.006, .026)) for y_ in (.158, .194, .230)]
+    lc = laces([(.128, pts[0][1]+.008), *pts], .024, K, r=.0035, rise=.004, cross=True)
     def strap(n, y): return grp(n, [tube("o", Z, a+.0055, b+.0065, y, y+.014, K, round=.3), tube("i", Z, a-.008, b-.009, .0, .5, K, mode="sub")])
-    buckles = [bx(f"b{i}", a-.002, a+.011, y-.003, y+.017, Z-.004, Z+.020, M, round=.3) for i, y in enumerate((.138, .200))]
+    buckles = [bx(f"b{i}", a-.001, a+.011, y-.003, y+.017, Z-.004, Z+.020, M, round=.3) for i, y in enumerate((.154, .214))]
     base = sole("sole", o, foot, [(-.17, .004), (-.13, 0), (.08, 0), (.17, .022)], S_, g=.006, soft=.004)
     tread = grp("tread", [outline("o", o, .0075, K), solid("s", [(-.17, .016), (.08, .012), (.17, .030)], [(-.17, .004), (-.13, 0), (.08, 0), (.17, .022)], K, mode="intersect"),
                           lugs("lugs", -.12, .13, 0, .028, K, .011, .008)])
     return "Grey snow boot: rubber foot, quilted shaft with a fleece cuff, laces and buckled straps, ridged sole", [
-        layer("Rubber", "rubber", [low, tread], rough=.6), layer("Cloth", "cloth", [shaft], rough=.7, hollow=True), layer("Rubber_straps", "rubber", [strap("s1", .138), strap("s2", .200)]),
+        layer("Rubber", "rubber", [low, tread], rough=.6), layer("Cloth", "cloth", [shaft], rough=.7, hollow=True), layer("Rubber_straps", "rubber", [strap("s1", .150), strap("s2", .212)]),
         layer("Wool", "wool", cuff), layer("Rubber_sole", "rubber", [base]), layer("Cotton_laces", "cotton", lc), layer("Steel", "steel", buckles), layer("Wool_lining", "wool", [insole(Z, .044, .050, .046, F)])], dict(WORN)
 
 
@@ -498,7 +498,7 @@ def combat_boots():
 @piece("platform_shoes")
 def platform_shoes():
     # one black platform lace-up 27 cm: 5 cm front, 9 cm block heel, ridged edge
-    L_, D, K, I = "#4a474f", "#2f2d33", "#38353c", "#86705f"
+    L_, D, K, I = "#6a6772", "#48454e", "#55525b", "#9a8474"
     o = dict(L=.275, wh=.044, wb=.056, tw=.050, tl=.052)
     foot = [(-.16, .100), (-.06, .096), (.03, .058), (.11, .056), (.16, .064)]
     top = [(-.16, .150), (-.14, .162), (-.10, .156), (-.06, .152), (-.04, .166), (.035, .120), (.09, .106), (.12, .100), (.145, .082)]
@@ -513,7 +513,7 @@ def platform_shoes():
     pts = [(y(z)+.001, z) for z in (-.032, -.014, .004, .022)]
     lc = laces(pts, .018, D, r=.003, rise=.003)+[bow(pts[0][0]+.001, pts[0][1]-.006, D, .0028, 1.15)]
     rim = ring_("rim", mz, mx+.0015, ml+.0015, lambda z: y(z)-.004, .0045, D)
-    base = sole("sole", o, foot, [(-.16, 0), (-.052, 0), (-.050, .030), (.0, .0), (.10, 0), (.16, .012)], K, g=.0075, soft=.006,
+    base = sole("sole", o, foot, [(-.16, 0), (-.062, 0), (-.052, .040), (-.015, .036), (.025, 0), (.10, 0), (.16, .012)], K, g=.0075, soft=.006,
                 kids=[box("welt", [0, .0, 0], [.3, .004, .42], K, mode="seam", blend=.0025, at_=None) if False else
                       grp("welt", [solid("w", [(z, v-.009) for z, v in foot], [(z, v-.013) for z, v in foot], K)], mode="sub"),
                       lugs("tread", -.12, .13, 0, .025, K, .012, .014)])
