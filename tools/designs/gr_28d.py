@@ -112,12 +112,13 @@ def diving_helmet():
         ring_o = grp("frame", [cyl("o", [0, 0, dist], R+.016, .045, B, axis="z", round=.15), cyl("i", [0, 0, dist], R-.004, .1, B, axis="z", mode="sub")])
         kids = [ring_o, torus("lip", [0, 0, dist+.023], R+.006, .007, D, axis="z")]
         if bars:
-            kids += [rod("v", [R*.36, -R, dist+.024], [R*.36, R, dist+.024], .0055, B, mirror="x"), rod("h", [-R, R*.36, dist+.024], [R, R*.36, dist+.024], .0055, B),
-                     rod("h2", [-R, -R*.36, dist+.024], [R, -R*.36, dist+.024], .0055, B)]
+            e, z = R+.001, dist+.018
+            kids += [rod(f"v{i}", [u, -e, z], [u, e, z], .0078, B) for i, u in enumerate((R*.36, -R*.36))]
+            kids += [rod(f"h{i}", [-e, u, z], [e, u, z], .0078, B) for i, u in enumerate((R*.36, -R*.36))]
         kids += [ball(f"b{i}", [(R+.008)*math.cos(a), (R+.008)*math.sin(a), dist+.021], .012, D) for i, a in enumerate(math.radians(q) for q in (45, 135, 225, 315))]
         return grp(n, kids, at=[0, Y, 0], rotate=[-pitch, yaw, 0])
     def glass(n, yaw, pitch, R, dist): return grp(n, [cyl("g", [0, 0, dist+.006], R, .006, G, axis="z")], at=[0, Y, 0], rotate=[-pitch, yaw, 0])
-    ports = [("front", 0, 0, .070, .158, True), ("left", 72, 4, .050, .160, True), ("right", -72, 4, .050, .160, True), ("crown", 0, 86, .052, .160, True)]
+    ports = [("front", 0, 0, .070, .158, True), ("left", 90, 3, .050, .163, True), ("right", -90, 3, .050, .160, True), ("crown", 0, 86, .052, .160, True)]
     def hole(n, yaw, pitch, R, dist): return grp(n, [cyl("h", [0, 0, .17], R-.003, .12, C, axis="z")], at=[0, Y, 0], rotate=[-pitch, yaw, 0], mode="sub")
     dome = grp("dome", [ball("o", [0, Y, 0], .34, C), ball("i", [0, Y, 0], .31, C, mode="sub"), *[hole(f"{n}_hole", a, p, R, d) for n, a, p, R, d, _ in ports],
                         cyl("open", [0, .15, 0], .11, .12, C, mode="sub")])
@@ -155,7 +156,7 @@ def sandals():
                        bx("up", -.1, .1, y+.004, .3, z-.05, z+.05, c, mode="intersect")])
     straps = [strap("toes", .060, .058, .060, .048), strap("instep", -.004, .054, .075, .040)]
     # the heel: a broad band round the back on two side tabs
-    band = grp("ankle", [S("cylinder", "o", [0, .085, -.092], [.092, .030, .100], D, round=.15), S("cylinder", "i", [0, .085, -.092], [.078, .1, .086], D, mode="sub")])
+    band = grp("ankle", [S("cylinder", "o", [0, .080, -.092], [.092, .024, .100], D, round=.15), S("cylinder", "i", [0, .080, -.092], [.080, .1, .088], D, mode="sub")])
     heel = [band, bx("tab", .034, .046, .024, .080, -.100, -.066, D, round=.4, mirror="x")]
     def buckle(n, x, y, z, a):
         return grp(n, [bx("o", -.012, .012, -.004, .004, -.014, .014, S_, round=.3), bx("i", -.0065, .0065, -.02, .02, -.0085, .0085, S_, mode="sub"),
@@ -191,9 +192,11 @@ def slippers():
     cut = [S("cylinder", "mouth", [0, .075, -.03], [.092, .13, .10], W, axis="z", mode="sub", blend=.006) if False else
            ball("room", [0, .026, -.012], [.086, .11, .15], W, mode="sub", blend=.005), bx("floor", -.2, .2, -.05, .029, -.2, .2, W, blend=0)]
     cut.pop()
-    up_ = last("upper", o, top, foot, W, cuts=cut, soft=.022)
-    cuff = fine("cuff", [spl("c", [[-.049, .032, -.050, .012], [-.043, .070, -.016, .016], [-.024, .088, -.002, .017], [0, .093, .001, .0175],
-                                    [.024, .088, -.002, .017], [.043, .070, -.016, .016], [.049, .032, -.050, .012]], K)], 8)
+    up_ = grp("upper", [ball("vamp", [0, .026, .048], [.116, .134, .192], W), ball("toe", [0, .026, .082], [.106, .100, .122], W, blend=.02),
+                        outline("trim", o, 0, W, mode="intersect", blend=.012), bx("floor", -.2, .2, -.1, .026, -.2, .2, W, mode="sub"),
+                        ball("room", [0, .028, -.012], [.088, .108, .150], W, mode="sub", blend=.005), bx("back", -.2, .2, -.1, .3, -.3, -.006, W, mode="sub", blend=.006)])
+    cuff = fine("cuff", [spl("c", [[-.048, .034, -.030, .014], [-.045, .072, -.006, .019], [-.026, .092, .002, .021], [0, .098, .004, .022],
+                                    [.026, .092, .002, .021], [.045, .072, -.006, .019], [.048, .034, -.030, .014]], K)], 8)
     base = sole("sole", o, foot, [(-.16, 0), (.09, 0), (.16, .008)], S_, g=.004, soft=.006)
     bed = grp("bed", [solid("s", [(z, y+.008) for z, y in foot], foot, I), outline("t", o, -.002, I, mode="intersect", blend=.004)])
     rim = fine("heel_edge", [spl("h", [[-.047, .030, -.055, .008], [-.042, .033, -.115, .009], [0, .034, -.135, .009], [.042, .033, -.115, .009], [.047, .030, -.055, .008]], K)], 8)
@@ -254,18 +257,18 @@ def dress_shoes():
 @piece("ballet_slippers")
 def ballet_slippers():
     # one pink satin pointe shoe 26 cm with a flat blunt toe, drawstring bow and two ribbons lying loose
-    P_, D, S_, I = "#ffd3cc", "#eeaaa8", "#dab294", "#fbe6da"
-    o = dict(L=.255, wh=.033, wb=.041, tw=.029, tl=.03, form="square")
+    P_, D, S_, I = "#ffe2db", "#f4b4b0", "#dab294", "#fbe6da"
+    o = dict(L=.255, wh=.031, wb=.041, tw=.026, tl=.03, form="square")
     foot = [(-.15, .006), (.15, .006)]
-    top = [(-.15, .060), (-.125, .070), (-.07, .050), (.0, .046), (.035, .056), (.085, .056), (.130, .048)]
+    top = [(-.15, .050), (-.125, .060), (-.07, .042), (.0, .040), (.035, .054), (.085, .052), (.130, .040)]
     cuts = [ball("room", [0, .050, -.048], [.054, .085, .150], P_, mode="sub", blend=.003), bx("keep", -.2, .2, -.1, .008, -.2, .2, P_, mode="sub")]
     cuts.pop()
     cuts += [box("vamp", [0, .05, .075], [.3, .09, .002], D, mode="seam", blend=.0014, rotate=[32, 0, 0])]
     up_ = last("upper", o, top, foot, P_, cuts=cuts, soft=.010)
     base = sole("sole", o, foot, [(-.15, 0), (.15, 0)], S_, g=-.003)
     y = lambda z: at_(top, z)
-    rim = fine("binding", [spl("r", [[0, y(.026)-.001, .028, .0032], [.022, .046, .006, .0032], [.029, .044, -.05, .0032], [.024, .060, -.105, .0032], [0, .068, -.124, .0032],
-                                     [-.024, .060, -.105, .0032], [-.029, .044, -.05, .0032], [-.022, .046, .006, .0032], [0, y(.026)-.001, .028, .0032]], D)], 8)
+    rim = fine("binding", [spl("r", [[0, y(.026)-.001, .028, .0032], [.022, .046, .006, .0032], [.029, .044, -.05, .0032], [.022, .050, -.105, .0032], [0, .058, -.122, .0032],
+                                     [-.022, .050, -.105, .0032], [-.029, .044, -.05, .0032], [-.022, .046, .006, .0032], [0, y(.026)-.001, .028, .0032]], D)], 8)
     bw = bow(y(.030)+.002, .031, D, .002, .55)
     def band(n, pts, w=.006):
         out = []
@@ -273,9 +276,10 @@ def ballet_slippers():
             out.append(spl(f"e{i}", [[x, yy, z+dx, .0036] for x, yy, z in pts], P_, .004))
         return fine(n, out, 8)
     # ribbons: from the sides of the heel part, over the instep, and trailing on the floor
-    rib = [band("strap", [(-.028, .040, -.052), (-.016, .060, -.050), (.012, .064, -.052), (.029, .042, -.056)]),
-           band("tail_r", [(.030, .030, -.058), (.062, .008, -.050), (.088, .004, -.010), (.078, .004, .035)]),
-           band("tail_l", [(-.028, .030, -.058), (-.060, .008, -.070), (-.092, .004, -.045), (-.095, .004, .000)])]
+    rib = [band("strap", [(-.028, .034, -.075), (-.014, .056, -.052), (.012, .058, -.030), (.031, .034, -.012)]),
+           band("cross", [(.028, .034, -.075), (.014, .059, -.052), (-.012, .061, -.030), (-.031, .034, -.012)]),
+           band("tail_r", [(.028, .026, -.060), (.062, .008, -.050), (.088, .004, -.010), (.078, .004, .035)]),
+           band("tail_l", [(-.027, .026, -.060), (-.060, .008, -.070), (-.092, .004, -.045), (-.095, .004, .000)])]
     return "Pink satin ballet pointe shoe: blunt toe box, bound opening with a drawstring bow, ribbons trailing", [
         layer("Silk", "silk", [up_, rim, bw], rough=.4), layer("Silk_ribbon", "silk", rib, rough=.35), layer("Leather", "leather", [base, insole(-.075, .018, .035, .007, I)])], dict(WORN)
 
@@ -283,7 +287,7 @@ def ballet_slippers():
 @piece("tap_shoes")
 def tap_shoes():
     # one black lace-up tap shoe 29 cm with steel plates under toe and heel
-    L_, D, S_, I, M = "#46464d", "#2c2c31", "#b0805a", "#b87448", "#d5d8dc"
+    L_, D, S_, I, M = "#5a5a63", "#3a3a41", "#b0805a", "#b87448", "#d5d8dc"
     o = dict(L=.285, wh=.040, wb=.051, tw=.040, tl=.05)
     lift = .008
     foot = [(-.16, .050), (-.055, .046), (.03, .022), (.10, .022), (.16, .032)]
@@ -399,7 +403,7 @@ def rain_boots():
     tab = grp("tab", [bx("t", -.016, .016, .30, .370, Z-.074, Z-.060, D, round=.4), bx("e", -.007, .007, .343, .360, Z-.1, Z, D, mode="sub")])
     base = sole("sole", o, foot, [(-.17, 0), (.09, 0), (.17, .010)], E, g=.0065, kids=[lugs("tread", -.12, .12, 0, .024, E, .009, .007)])
     return "Navy rubber rain boot: tall open shaft, strap with a buckle, pull tab, thick treaded sole", [
-        layer("Rubber", "rubber", [up_, fox, tab], rough=.3), layer("Rubber_trim", "rubber", [*trim, *strap, base], rough=.55), layer("Cotton", "cotton", [liner, insole(Z, .037, .037, .044, I)]),
+        layer("Rubber", "rubber", [up_, fox, tab], rough=.3), layer("Rubber_trim", "rubber", [*trim, *strap, base], rough=.55), layer("Cotton", "cotton", [liner]),
         layer("Steel", "steel", buckle)], dict(WORN)
 
 
@@ -457,7 +461,7 @@ def snow_boots():
     shaft = grp("shaft", quilt+[front, tube("in", Z, a-.012, b-.013, .06, .5, D, mode="sub"), bx("low", -.2, .2, .098, .5, -.2, .2, G, mode="intersect", blend=.004)])
     cuff = [fine("cuff", [spl("c", [[(a-.003)*math.sin(t), y, Z+(b-.003)*math.cos(t), .019] for t in (i*math.pi/4 for i in range(9))], F)], 8) for y in (.258, .276)]
     pts = [(y_, front_z(Z, a, b+.006, .026)) for y_ in (.158, .194, .230)]
-    lc = laces([(.128, pts[0][1]+.008), *pts], .024, K, r=.0035, rise=.004, cross=True)
+    lc = laces([(.130, pts[0][1]+.016), *pts], .024, K, r=.0035, rise=.004, cross=True)
     def strap(n, y): return grp(n, [tube("o", Z, a+.0055, b+.0065, y, y+.014, K, round=.3), tube("i", Z, a-.008, b-.009, .0, .5, K, mode="sub")])
     buckles = [bx(f"b{i}", a-.001, a+.011, y-.003, y+.017, Z-.004, Z+.020, M, round=.3) for i, y in enumerate((.154, .214))]
     base = sole("sole", o, foot, [(-.17, .004), (-.13, 0), (.08, 0), (.17, .022)], S_, g=.006, soft=.004)
@@ -525,7 +529,7 @@ def platform_shoes():
 @piece("soccer_cleats")
 def soccer_cleats():
     # one football boot 29 cm: low black upper, white collar and tongue, white studs
-    L_, D, W, E, I = "#45474f", "#80848d", "#f2f3f5", "#e2e4e8", "#c9ccd0"
+    L_, D, W, E, I = "#53555e", "#8e929b", "#f2f3f5", "#e2e4e8", "#c9ccd0"
     o = dict(L=.285, wh=.039, wb=.052, tw=.042, tl=.052)
     foot = [(-.16, .032), (-.05, .029), (.03, .022), (.10, .022), (.16, .032)]
     top = [(-.16, .078), (-.135, .100), (-.10, .084), (-.06, .078), (-.025, .096), (.04, .066), (.095, .050), (.125, .044), (.148, .032)]
