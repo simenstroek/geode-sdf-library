@@ -253,7 +253,7 @@ def lute():
     dark = [fb, bx("bridge", -.075, .075, .078, .094, .003, .017, D, round=.3), bx("nut", -.037, .037, top-.003, top+.006, .008, .02, "#eee6d2"), pegs]
     st = [[(x*.062, .086, .020), (x*.056, top, .019), (x*.04, top+.002, -.02-.02*i)] for i, x in enumerate(spread(8, 1))]
     return "Lute 76 cm: pear shaped top with a fretwork rose, deep round back of staves, wide fretted neck, pegbox bent back with ten pegs, eight strings", [
-        layer("Wood", "wood", wood, finish="varnished", hollow=True), layer("Wood_dark", "wood", dark+frets, rough=.45), layer("Gut", "rope", [strings("strings", st, .0021, "#efe8d6")])]
+        layer("Wood", "wood", wood, finish="varnished", hollow=True), layer("Wood_dark", "wood", dark+frets, rough=.45), layer("Rope", "rope", [strings("strings", st, .0021, "#efe8d6")])]
 
 @piece("sitar")
 def sitar():
@@ -365,7 +365,7 @@ def harp_golden():
     return "Gilded concert harp 1.8 m: fluted column with leaf capital, slanting soundboard, swan curved neck with pins, twenty strings, footed pedestal with pedals", [
         layer("Wood", "wood", [sbox, strip_], finish="varnished", hollow=True),
         layer("Gold", "gold", [*base, *pedals, *column, *trim, *neck, *edges, *vol, pins, feet_bar], finish="gilded", hollow=True),
-        layer("Gut", "rope", [strings("strings", st, .0048, "#8f2f26")])]
+        layer("Rope", "rope", [strings("strings", st, .0048, "#8f2f26")])]
 
 def whites(x0, n, pitch, y0, y1, z0, z1, c):
     return grp("whites", [bx("key", 0, pitch*.88, y0, y1, z0, z1, c)], at=[x0+pitch*(.06+(n-1)/2), 0, 0], repeat=lin(n, 1, 1, pitch, 0, 0))

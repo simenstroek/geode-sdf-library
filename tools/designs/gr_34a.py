@@ -206,11 +206,11 @@ def teriyaki_chicken():
              (.058, .026, -44, 0), (.072, -.012, -62, 0), (.034, -.040, -56, 0), (-.002, -.058, 82, 0), (.020, -.004, -38, .010)]
     for i, (x, z, a, up_) in enumerate(spots):
         L = r.uniform(.050, .062)
-        k = [E("main", [0, .014, 0], [.028, .027, L], C), E("end", [.002, .013, L*.28], [.031, .022, .024], C, blend=.008),
+        k = [E("main", [0, .014, 0], [.028, .027, L], C), E("end", [.001, .013, L*.24], [.029, .023, .026], C, blend=.008),
              E("end2", [-.002, .015, -L*.26], [.027, .026, .024], C, blend=.008)]
-        for j in range(2):
-            k.append(box(f"score{j}", [0, .030, -L*.15+j*L*.32], [.04, .006, .0035], D, rotate=[0, 22, 0], mode="sub", blend=.004))
-        k += [E(f"char{j}", [r.uniform(-.006, .006), .0245, -L*.3+j*L*.3], [r.uniform(.014, .022), .008, r.uniform(.009, .015)], D, blend=.0015) for j in range(3)]
+        for j in range(3):
+            v = -L*.27+j*L*.27
+            k.append(E(f"stripe{j}", [0, .0232 - abs(j-1)*.0022, v], [.027, .0085, .007], D if j != 1 else "#6a2a0e", rotate=[0, 24+r.uniform(-8, 8), 0], blend=.001))
         meat.append(at_(f"p{i}", k, x, .0062+up_, z, a))
         for j in range(3):
             u, v = r.uniform(-.007, .007), r.uniform(-L*.32, L*.32)
@@ -362,9 +362,9 @@ def gyro():
     for i in range(15):
         q = i*137.5; rr = .031*math.sqrt((i+.5)/15)
         meat.append(strip(f"m{i}", [rr*cs(q), .070+r.uniform(-.008, .018)-rr*.2, rr*sn(q)-.002], [.026, .009, .017], ["#80442a", "#6a3520", "#96543a"][i % 3], [r.uniform(-30, 30), r.uniform(0, 180), r.uniform(-30, 30)]))
-    for i, (x, y, z, tx) in enumerate([(-.012, .094, -.014, 62), (.014, .090, -.022, 48), (.002, .097, .002, 75)]):
-        veg.append(torus(f"onion{i}", [x, y, z], .016, .0028, "#a93a7c", rotate=[tx - 90, 0, i*30-30]))
-        veg.append(ball(f"onionseat{i}", [x*.7, y-.015, z+.004], .012, "#f0d8e6"))
+    for i, (x, y, z, tx) in enumerate([(-.012, .087, -.014, 62), (.014, .085, -.022, 48), (.002, .088, .002, 75)]):
+        veg.append(torus(f"onion{i}", [x, y, z], .016, .0036, "#a93a7c", rotate=[tx - 90, 0, i*30-30]))
+        veg.append(ball(f"onionseat{i}", [x*.7, y-.012, z+.004], .019, "#f0d8e6"))
     for i, (x, y, z) in enumerate([(-.028, .074, .004), (.028, .076, -.008), (-.014, .072, .024), (.014, .080, -.030), (.026, .068, .018)]):
         veg.append(strip(f"leaf{i}", [x, y, z], [.026, .03, .008], ["#6da536", "#86b944"][i % 2], [r.uniform(-30, 30), r.uniform(0, 180), r.uniform(-40, 40)]))
     for i, (x, y, z) in enumerate([(-.020, .082, -.020), (.022, .086, .004)]):
@@ -424,7 +424,7 @@ def schnitzel():
     for i in range(46):
         q = r.uniform(0, 360); rr = math.sqrt((i+.5)/46)
         x, z = -.004 + rr*.064*cs(q), .018 + rr*.042*sn(q)
-        cut.append(E(f"crumb{i}", [x, .0196-rr*rr*.0022, z], [r.uniform(.008, .012), .006, r.uniform(.007, .01)], [C, L_, D][i % 3], rotate=[0, r.uniform(0, 180), 0], blend=.0022))
+        cut.append(E(f"crumb{i}", [x, .0213-rr*rr*.0024, z], [r.uniform(.009, .013), .0058, r.uniform(.008, .011)], ["#e39c33", "#f0b450", "#b8661a"][i % 3], rotate=[0, r.uniform(0, 180), 0], blend=.0022))
     for i, (x, z) in enumerate([(-.086, .010), (-.078, .036), (-.056, .052), (-.034, .070), (-.008, .072), (.022, .064), (.048, .050), (.074, .040), (.088, .018), (.076, -.006), (.050, -.024), (.022, -.044), (-.008, -.042), (-.038, -.038), (-.068, -.018)]):
         cut.append(E(f"edge{i}", [x*.95, .0118, z*.95+.0007], [r.uniform(.016, .024), .0095, r.uniform(.016, .022)], [C, D, C][i % 3], rotate=[0, r.uniform(0, 180), 0], blend=.0045))
     cut.append(bx("sole", -.14, .14, -.02, .0066, -.14, .14, D, mode="sub"))
@@ -524,7 +524,7 @@ def fondue():
     r = random.Random(61); bread, crust = [], []
     for i, (x, z, y, a) in enumerate([(.090, .100, .018, 10), (.124, .060, .018, 35), (.052, .128, .018, -25), (.096, .097, .046, 48), (.130, .016, .018, -12)]):
         bread.append(box(f"cube{i}", [x, y+.0138, z], [.029, .029, .029], "#f7e3b2", rotate=[0, a, 0], round=.45))
-        crust.append(box(f"crust{i}", [x, y+.0274, z], [.030, .007, .030], "#c9873a", rotate=[0, a, 0], round=.4))
+        crust.append(box(f"crust{i}", [x, y+.0274, z], [.030, .007, .030], "#c9873a", rotate=[0, a, 0], round=.4) if i % 2 else box(f"crust{i}", [x+.0137*sn(a), y+.0138, z+.0137*cs(a)], [.030, .030, .007], "#c9873a", rotate=[0, a, 0], round=.4))
     return "Cheese fondue: a clay caquelon on an iron stand over an unlit burner, two long forks, bread cubes on a wooden board", \
         [layer("Wood", "lumber", board, finish="varnished"), layer("Iron", "cast_iron", stand), glazed(pot), layer("Cheese", "cheese", cheese, rough=.3),
          layer("Steel", "stainless_steel", s1+s2), layer("Wood_grip", "lumber", g1+g2), layer("Bread", "bread", bread+crust, rough=.85)], \

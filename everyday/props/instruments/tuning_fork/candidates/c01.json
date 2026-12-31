@@ -1,0 +1,283 @@
+{
+ "about": "Tuning fork 12 cm on a hollow wooden sounding box",
+ "tags": {
+  "schema": 1,
+  "is": "tuning_fork",
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "pine",
+    "hollow": true
+   },
+   "Brass": {
+    "material": "brass"
+   },
+   "Steel": {
+    "material": "stainless_steel",
+    "finish": [
+     "polished"
+    ]
+   }
+  },
+  "setting": [
+   "theatre"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "box",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.026,
+      0.0
+     ],
+     "size": [
+      0.17,
+      0.052,
+      0.09
+     ],
+     "color": "#d3a468",
+     "round": 0.06,
+     "blend": 0
+    },
+    {
+     "name": "inside",
+     "brush": "cube",
+     "at": [
+      0.023,
+      0.026,
+      0.0
+     ],
+     "size": [
+      0.194,
+      0.032,
+      0.07
+     ],
+     "color": "#b98a52",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "joint_f",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.04325,
+      0.0521
+     ],
+     "size": [
+      0.18,
+      0.0015,
+      0.0158
+     ],
+     "color": "#b98a52",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "joint_b",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.04325,
+      -0.0521
+     ],
+     "size": [
+      0.18,
+      0.0015,
+      0.0158
+     ],
+     "color": "#b98a52",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Brass",
+   "roughness": 0.3,
+   "metallic": 0.8,
+   "shapes": [
+    {
+     "name": "ferrule",
+     "brush": "lathe",
+     "at": [
+      0.012,
+      0.05,
+      0
+     ],
+     "profile": [
+      [
+       0.0095,
+       0
+      ],
+      [
+       0.0085,
+       0.005
+      ],
+      [
+       0.0045,
+       0.014
+      ],
+      [
+       0.0036,
+       0.018
+      ]
+     ],
+     "color": "#c4a468",
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "at": [
+      0.012,
+      0.075,
+      0
+     ],
+     "size": [
+      0.0072,
+      0.03,
+      0.0072
+     ],
+     "color": "#c9ced4",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "root",
+     "brush": "sphere",
+     "at": [
+      0.012,
+      0.089,
+      0
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.0075
+     ],
+     "color": "#c9ced4",
+     "round": 0,
+     "blend": 0.004
+    },
+    {
+     "name": "yoke",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.002,
+     "children": [
+      {
+       "name": "out",
+       "brush": "cylinder",
+       "at": [
+        0.012,
+        0.104,
+        0
+       ],
+       "size": [
+        0.031,
+        0.0065,
+        0.031
+       ],
+       "color": "#c9ced4",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0.012,
+        0.104,
+        0
+       ],
+       "size": [
+        0.015,
+        0.02,
+        0.015
+       ],
+       "color": "#c9ced4",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "low",
+       "brush": "cube",
+       "at": [
+        0.015,
+        0.092,
+        0.0
+       ],
+       "size": [
+        0.07,
+        0.024,
+        0.02
+       ],
+       "color": "#c9ced4",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "tine_l",
+     "brush": "cube",
+     "at": [
+      0.0005,
+      0.1395,
+      0.0
+     ],
+     "size": [
+      0.008,
+      0.073,
+      0.0065
+     ],
+     "color": "#c9ced4",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "tine_r",
+     "brush": "cube",
+     "at": [
+      0.0235,
+      0.1395,
+      0.0
+     ],
+     "size": [
+      0.008,
+      0.073,
+      0.0065
+     ],
+     "color": "#c9ced4",
+     "round": 0.15,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}
