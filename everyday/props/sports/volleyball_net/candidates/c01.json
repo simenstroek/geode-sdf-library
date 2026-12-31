@@ -1,0 +1,322 @@
+{
+ "about": "Volleyball net on two steel posts: coarse square mesh, white bands, two antennae",
+ "tags": {
+  "schema": 1,
+  "is": "volleyball_net",
+  "mount": "ground",
+  "layers": {
+   "Rope": {
+    "material": "rope"
+   },
+   "Canvas": {
+    "material": "canvas"
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel",
+    "hollow": true
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Rope",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "v",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.925,
+      0.0
+     ],
+     "size": [
+      0.05,
+      0.95,
+      0.044
+     ],
+     "color": "#5b6066",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       31,
+       1,
+       1
+      ],
+      "steps": [
+       0.305,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "name": "h",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.91,
+      0.0
+     ],
+     "size": [
+      9.4,
+      0.04,
+      0.036
+     ],
+     "color": "#5b6066",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       3,
+       1
+      ],
+      "steps": [
+       0,
+       0.235,
+       0
+      ]
+     }
+    },
+    {
+     "name": "r_top",
+     "brush": "cylinder",
+     "from": [
+      4.72,
+      2.41,
+      0.0
+     ],
+     "to": [
+      5.3,
+      2.5,
+      0.0
+     ],
+     "radius": 0.017,
+     "color": "#5a5d63",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "r_mid",
+     "brush": "cylinder",
+     "from": [
+      4.72,
+      1.95,
+      0.0
+     ],
+     "to": [
+      5.3,
+      1.95,
+      0.0
+     ],
+     "radius": 0.017,
+     "color": "#5a5d63",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "r_bot",
+     "brush": "cylinder",
+     "from": [
+      4.72,
+      1.445,
+      0.0
+     ],
+     "to": [
+      5.3,
+      1.36,
+      0.0
+     ],
+     "radius": 0.017,
+     "color": "#5a5d63",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Canvas",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "top",
+     "brush": "cube",
+     "at": [
+      0.0,
+      2.4,
+      0.0
+     ],
+     "size": [
+      9.5,
+      0.1,
+      0.07
+     ],
+     "color": "#f4f0e6",
+     "round": 0.012,
+     "blend": 0
+    },
+    {
+     "name": "bot",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.445,
+      0.0
+     ],
+     "size": [
+      9.5,
+      0.07,
+      0.056
+     ],
+     "color": "#f4f0e6",
+     "round": 0.01,
+     "blend": 0
+    },
+    {
+     "name": "side",
+     "brush": "cube",
+     "at": [
+      4.725,
+      1.93,
+      0.0
+     ],
+     "size": [
+      0.09,
+      1.04,
+      0.06
+     ],
+     "color": "#f4f0e6",
+     "round": 0.01,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "antenna",
+     "brush": "cylinder",
+     "at": [
+      4.56,
+      2.31,
+      0.05
+     ],
+     "size": [
+      0.056,
+      1.82,
+      0.056
+     ],
+     "color": "#f4f0e6",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "mark",
+     "brush": "cylinder",
+     "at": [
+      4.56,
+      2.56,
+      0.05
+     ],
+     "size": [
+      0.068,
+      0.17,
+      0.068
+     ],
+     "color": "#c0392f",
+     "round": 0,
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       1,
+       3,
+       1
+      ],
+      "steps": [
+       0,
+       0.34,
+       0
+      ]
+     },
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "post",
+     "brush": "cylinder",
+     "at": [
+      5.3,
+      1.3,
+      0
+     ],
+     "size": [
+      0.17,
+      2.56,
+      0.17
+     ],
+     "color": "#a6abb0",
+     "round": 0.02,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "base",
+     "brush": "cylinder",
+     "at": [
+      5.3,
+      0.03,
+      0
+     ],
+     "size": [
+      0.4,
+      0.06,
+      0.4
+     ],
+     "color": "#5a5d63",
+     "round": 0.2,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "capk",
+     "brush": "cylinder",
+     "at": [
+      5.3,
+      2.585,
+      0
+     ],
+     "size": [
+      0.2,
+      0.05,
+      0.2
+     ],
+     "color": "#5a5d63",
+     "round": 0.3,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,784 @@
+{
+ "about": "Pommel horse: leather body, two arched pommels, two splayed steel stands",
+ "tags": {
+  "schema": 1,
+  "is": "pommel_horse",
+  "mount": "ground",
+  "layers": {
+   "Leather": {
+    "material": "leather",
+    "hollow": true
+   },
+   "Wood_pommels": {
+    "material": "lumber",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Leather",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "body",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.96,
+      0.0
+     ],
+     "size": [
+      1.6,
+      0.38,
+      0.35
+     ],
+     "color": "#c87c40",
+     "round": 0.7,
+     "blend": 0
+    },
+    {
+     "name": "belly",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.7175,
+      0.0
+     ],
+     "size": [
+      1.8,
+      0.235,
+      0.6
+     ],
+     "color": "#c87c40",
+     "round": 0,
+     "blend": 0.02,
+     "mode": "sub"
+    },
+    {
+     "name": "seam_ends",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.006,
+     "mode": "seam",
+     "mirror": "x",
+     "children": [
+      {
+       "name": "e",
+       "brush": "cube",
+       "at": [
+        0.664,
+        1.0,
+        0.0
+       ],
+       "size": [
+        0.008,
+        0.6,
+        0.6
+       ],
+       "color": "#83461d",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "welt",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.919,
+      0.0
+     ],
+     "size": [
+      1.8,
+      0.008,
+      0.6
+     ],
+     "color": "#83461d",
+     "round": 0,
+     "blend": 0.006,
+     "mode": "seam"
+    }
+   ]
+  },
+  {
+   "name": "Wood_pommels",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "pommel",
+     "at": [
+      0.22,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "arch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "arch0",
+         "brush": "cylinder",
+         "from": [
+          -0.085,
+          1.13,
+          0.0
+         ],
+         "to": [
+          -0.085,
+          1.215,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch1",
+         "brush": "cylinder",
+         "from": [
+          -0.085,
+          1.215,
+          0.0
+         ],
+         "to": [
+          -0.0822,
+          1.2402,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch2",
+         "brush": "cylinder",
+         "from": [
+          -0.0822,
+          1.2402,
+          0.0
+         ],
+         "to": [
+          -0.0738,
+          1.2598,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch3",
+         "brush": "cylinder",
+         "from": [
+          -0.0738,
+          1.2598,
+          0.0
+         ],
+         "to": [
+          -0.0598,
+          1.2738,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch4",
+         "brush": "cylinder",
+         "from": [
+          -0.0598,
+          1.2738,
+          0.0
+         ],
+         "to": [
+          -0.0402,
+          1.2822,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch5",
+         "brush": "cylinder",
+         "from": [
+          -0.0402,
+          1.2822,
+          0.0
+         ],
+         "to": [
+          -0.015,
+          1.285,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch6",
+         "brush": "cylinder",
+         "from": [
+          -0.015,
+          1.285,
+          0.0
+         ],
+         "to": [
+          0.015,
+          1.285,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch7",
+         "brush": "cylinder",
+         "from": [
+          0.015,
+          1.285,
+          0.0
+         ],
+         "to": [
+          0.0402,
+          1.2822,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch8",
+         "brush": "cylinder",
+         "from": [
+          0.0402,
+          1.2822,
+          0.0
+         ],
+         "to": [
+          0.0598,
+          1.2738,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch9",
+         "brush": "cylinder",
+         "from": [
+          0.0598,
+          1.2738,
+          0.0
+         ],
+         "to": [
+          0.0738,
+          1.2598,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch10",
+         "brush": "cylinder",
+         "from": [
+          0.0738,
+          1.2598,
+          0.0
+         ],
+         "to": [
+          0.0822,
+          1.2402,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch11",
+         "brush": "cylinder",
+         "from": [
+          0.0822,
+          1.2402,
+          0.0
+         ],
+         "to": [
+          0.085,
+          1.215,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch12",
+         "brush": "cylinder",
+         "from": [
+          0.085,
+          1.215,
+          0.0
+         ],
+         "to": [
+          0.085,
+          1.13,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "base",
+       "brush": "cylinder",
+       "at": [
+        0.085,
+        1.152,
+        0
+       ],
+       "size": [
+        0.076,
+        0.022,
+        0.076
+       ],
+       "color": "#c9c6bd",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    },
+    {
+     "name": "pommel2",
+     "at": [
+      -0.22,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "arch",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "arch0",
+         "brush": "cylinder",
+         "from": [
+          -0.085,
+          1.13,
+          0.0
+         ],
+         "to": [
+          -0.085,
+          1.215,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch1",
+         "brush": "cylinder",
+         "from": [
+          -0.085,
+          1.215,
+          0.0
+         ],
+         "to": [
+          -0.0822,
+          1.2402,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch2",
+         "brush": "cylinder",
+         "from": [
+          -0.0822,
+          1.2402,
+          0.0
+         ],
+         "to": [
+          -0.0738,
+          1.2598,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch3",
+         "brush": "cylinder",
+         "from": [
+          -0.0738,
+          1.2598,
+          0.0
+         ],
+         "to": [
+          -0.0598,
+          1.2738,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch4",
+         "brush": "cylinder",
+         "from": [
+          -0.0598,
+          1.2738,
+          0.0
+         ],
+         "to": [
+          -0.0402,
+          1.2822,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch5",
+         "brush": "cylinder",
+         "from": [
+          -0.0402,
+          1.2822,
+          0.0
+         ],
+         "to": [
+          -0.015,
+          1.285,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch6",
+         "brush": "cylinder",
+         "from": [
+          -0.015,
+          1.285,
+          0.0
+         ],
+         "to": [
+          0.015,
+          1.285,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch7",
+         "brush": "cylinder",
+         "from": [
+          0.015,
+          1.285,
+          0.0
+         ],
+         "to": [
+          0.0402,
+          1.2822,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch8",
+         "brush": "cylinder",
+         "from": [
+          0.0402,
+          1.2822,
+          0.0
+         ],
+         "to": [
+          0.0598,
+          1.2738,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch9",
+         "brush": "cylinder",
+         "from": [
+          0.0598,
+          1.2738,
+          0.0
+         ],
+         "to": [
+          0.0738,
+          1.2598,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch10",
+         "brush": "cylinder",
+         "from": [
+          0.0738,
+          1.2598,
+          0.0
+         ],
+         "to": [
+          0.0822,
+          1.2402,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch11",
+         "brush": "cylinder",
+         "from": [
+          0.0822,
+          1.2402,
+          0.0
+         ],
+         "to": [
+          0.085,
+          1.215,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "arch12",
+         "brush": "cylinder",
+         "from": [
+          0.085,
+          1.215,
+          0.0
+         ],
+         "to": [
+          0.085,
+          1.13,
+          0.0
+         ],
+         "radius": 0.026,
+         "color": "#c9c6bd",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "base",
+       "brush": "cylinder",
+       "at": [
+        0.085,
+        1.152,
+        0
+       ],
+       "size": [
+        0.076,
+        0.022,
+        0.076
+       ],
+       "color": "#c9c6bd",
+       "round": 0.3,
+       "blend": 0,
+       "mirror": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "leg",
+     "brush": "cylinder",
+     "from": [
+      0.66,
+      0.06,
+      0.0
+     ],
+     "to": [
+      0.46,
+      0.85,
+      0.0
+     ],
+     "radius": 0.04,
+     "color": "#a6abb0",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "strut",
+     "brush": "cylinder",
+     "from": [
+      0.62,
+      0.2,
+      0.0
+     ],
+     "to": [
+      0.66,
+      0.85,
+      0.0
+     ],
+     "radius": 0.03,
+     "color": "#a6abb0",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "plate",
+     "brush": "cube",
+     "at": [
+      0.56,
+      0.83,
+      0.0
+     ],
+     "size": [
+      0.36,
+      0.03,
+      0.18
+     ],
+     "color": "#a6abb0",
+     "round": 0.008,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "foot",
+     "brush": "cylinder",
+     "from": [
+      0.66,
+      0.035,
+      -0.44
+     ],
+     "to": [
+      0.66,
+      0.035,
+      0.44
+     ],
+     "radius": 0.033,
+     "color": "#a6abb0",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cap",
+     "brush": "cube",
+     "at": [
+      0.66,
+      0.035,
+      0.46
+     ],
+     "size": [
+      0.1,
+      0.07,
+      0.1
+     ],
+     "color": "#3a3c41",
+     "round": 0.012,
+     "blend": 0,
+     "mirror": "xz"
+    }
+   ]
+  }
+ ]
+}
