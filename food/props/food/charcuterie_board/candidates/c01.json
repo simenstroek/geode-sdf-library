@@ -1,0 +1,2793 @@
+{
+ "about": "Charcuterie board: salami, folded ham, cheese and a dish of olives on a round wooden board",
+ "tags": {
+  "schema": 1,
+  "is": "charcuterie_board",
+  "mount": "surface",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "finish": [
+     "varnished"
+    ]
+   },
+   "Steel": {
+    "material": "stainless_steel"
+   },
+   "Fruit": {
+    "material": "fruit"
+   },
+   "Pork": {
+    "material": "pork"
+   },
+   "Cheese": {
+    "material": "cheese"
+   }
+  },
+  "setting": [
+   "kitchen"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "board",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "round",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01,
+        0
+       ],
+       "size": [
+        0.3,
+        0.02,
+        0.3
+       ],
+       "color": "#a5662f",
+       "round": 0.18,
+       "blend": 0
+      },
+      {
+       "name": "neck",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.01,
+        -0.1625
+       ],
+       "size": [
+        0.044,
+        0.02,
+        0.065
+       ],
+       "color": "#a5662f",
+       "round": 0,
+       "blend": 0.014
+      },
+      {
+       "name": "grip",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01,
+        -0.2
+       ],
+       "size": [
+        0.056,
+        0.02,
+        0.056
+       ],
+       "color": "#a5662f",
+       "round": 0.25,
+       "blend": 0.008
+      },
+      {
+       "name": "hole",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.01,
+        -0.206
+       ],
+       "size": [
+        0.018,
+        0.06,
+        0.018
+       ],
+       "color": "#7a461f",
+       "round": 0,
+       "blend": 0.001,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.45,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "dish",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.034,
+         0.0195
+        ],
+        [
+         0.042,
+         0.026000000000000002
+        ],
+        [
+         0.046,
+         0.048
+        ]
+       ],
+       "color": "#a9adae",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03565384615384616,
+         0.0245
+        ],
+        [
+         0.037500000000000006,
+         0.026000000000000002
+        ],
+        [
+         0.0415,
+         0.0525
+        ]
+       ],
+       "color": "#a9adae",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Fruit",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "olive0",
+     "at": [
+      -0.02,
+      0.036,
+      -0.008
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      20,
+      0
+     ],
+     "children": [
+      {
+       "name": "olive0_t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        12
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.027,
+          0.021,
+          0.021
+         ],
+         "color": "#5d5a1c",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "pit",
+         "brush": "sphere",
+         "at": [
+          0.0128,
+          0,
+          0
+         ],
+         "size": [
+          0.006,
+          0.006,
+          0.006
+         ],
+         "color": "#3f3a12",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "olive1",
+     "at": [
+      0.006,
+      0.036,
+      -0.022
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      100,
+      0
+     ],
+     "children": [
+      {
+       "name": "olive1_t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -10
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.027,
+          0.021,
+          0.021
+         ],
+         "color": "#7d7a22",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "pit",
+         "brush": "sphere",
+         "at": [
+          0.0128,
+          0,
+          0
+         ],
+         "size": [
+          0.006,
+          0.006,
+          0.006
+         ],
+         "color": "#3f3a12",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "olive2",
+     "at": [
+      0.022,
+      0.037,
+      0.006
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -40,
+      0
+     ],
+     "children": [
+      {
+       "name": "olive2_t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        15
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.027,
+          0.021,
+          0.021
+         ],
+         "color": "#7d7a22",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "pit",
+         "brush": "sphere",
+         "at": [
+          0.0128,
+          0,
+          0
+         ],
+         "size": [
+          0.006,
+          0.006,
+          0.006
+         ],
+         "color": "#3f3a12",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "olive3",
+     "at": [
+      -0.004,
+      0.036,
+      0.022
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      60,
+      0
+     ],
+     "children": [
+      {
+       "name": "o",
+       "brush": "sphere",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.027,
+        0.021,
+        0.021
+       ],
+       "color": "#5d5a1c",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "pit",
+       "brush": "sphere",
+       "at": [
+        0.0128,
+        0,
+        0
+       ],
+       "size": [
+        0.006,
+        0.006,
+        0.006
+       ],
+       "color": "#3f3a12",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "olive4",
+     "at": [
+      -0.022,
+      0.037,
+      0.016
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      160,
+      0
+     ],
+     "children": [
+      {
+       "name": "olive4_t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -12
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.027,
+          0.021,
+          0.021
+         ],
+         "color": "#7d7a22",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "pit",
+         "brush": "sphere",
+         "at": [
+          0.0128,
+          0,
+          0
+         ],
+         "size": [
+          0.006,
+          0.006,
+          0.006
+         ],
+         "color": "#3f3a12",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "olive5",
+     "at": [
+      0.001,
+      0.049,
+      -0.001
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -20,
+      0
+     ],
+     "children": [
+      {
+       "name": "olive5_t",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        20
+       ],
+       "children": [
+        {
+         "name": "o",
+         "brush": "sphere",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.027,
+          0.021,
+          0.021
+         ],
+         "color": "#7d7a22",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "pit",
+         "brush": "sphere",
+         "at": [
+          0.0128,
+          0,
+          0
+         ],
+         "size": [
+          0.006,
+          0.006,
+          0.006
+         ],
+         "color": "#3f3a12",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pork",
+   "roughness": 0.55,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "salami0",
+     "at": [
+      0.06825,
+      0.024,
+      0.0758
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -48,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.068,
+        0.0042,
+        0.068
+       ],
+       "color": "#e3b9a5",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.062400000000000004,
+        0.0048,
+        0.062400000000000004
+       ],
+       "color": "#b23a34",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0136,
+        0.0024,
+        0.0068
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0102,
+        0.0024,
+        0.01428
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01428,
+        0.0024,
+        -0.00748
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00408,
+        0.0024,
+        -0.01564
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00068,
+        0.0024,
+        0.00272
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "salami1",
+     "at": [
+      0.02468,
+      0.0256,
+      0.09897
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -76,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.068,
+        0.0042,
+        0.068
+       ],
+       "color": "#e3b9a5",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.062400000000000004,
+        0.0048,
+        0.062400000000000004
+       ],
+       "color": "#b23a34",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0136,
+        0.0024,
+        0.0068
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0102,
+        0.0024,
+        0.01428
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01428,
+        0.0024,
+        -0.00748
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00408,
+        0.0024,
+        -0.01564
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00068,
+        0.0024,
+        0.00272
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "salami2",
+     "at": [
+      -0.02468,
+      0.0272,
+      0.09897
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -104,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.068,
+        0.0042,
+        0.068
+       ],
+       "color": "#e3b9a5",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.062400000000000004,
+        0.0048,
+        0.062400000000000004
+       ],
+       "color": "#b23a34",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0136,
+        0.0024,
+        0.0068
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0102,
+        0.0024,
+        0.01428
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01428,
+        0.0024,
+        -0.00748
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00408,
+        0.0024,
+        -0.01564
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00068,
+        0.0024,
+        0.00272
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "salami3",
+     "at": [
+      -0.06825,
+      0.0288,
+      0.0758
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -132,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.068,
+        0.0042,
+        0.068
+       ],
+       "color": "#e3b9a5",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.062400000000000004,
+        0.0048,
+        0.062400000000000004
+       ],
+       "color": "#b23a34",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0136,
+        0.0024,
+        0.0068
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0102,
+        0.0024,
+        0.01428
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01428,
+        0.0024,
+        -0.00748
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00408,
+        0.0024,
+        -0.01564
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00068,
+        0.0024,
+        0.00272
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "dark0",
+     "at": [
+      0.0422,
+      0.023,
+      -0.09941
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -293,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.054,
+        0.0042,
+        0.054
+       ],
+       "color": "#5f1c20",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.0484,
+        0.0048,
+        0.0484
+       ],
+       "color": "#86262a",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0108,
+        0.0024,
+        0.0054
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0081,
+        0.0024,
+        0.01134
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01134,
+        0.0024,
+        -0.00594
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00324,
+        0.0024,
+        -0.01242
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00054,
+        0.0024,
+        0.00216
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "dark1",
+     "at": [
+      0.06797,
+      0.0248,
+      -0.08393
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -309,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.054,
+        0.0042,
+        0.054
+       ],
+       "color": "#5f1c20",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.0484,
+        0.0048,
+        0.0484
+       ],
+       "color": "#86262a",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0108,
+        0.0024,
+        0.0054
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0081,
+        0.0024,
+        0.01134
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01134,
+        0.0024,
+        -0.00594
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00324,
+        0.0024,
+        -0.01242
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00054,
+        0.0024,
+        0.00216
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "dark2",
+     "at": [
+      0.08847,
+      0.0266,
+      -0.06195
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -325,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.054,
+        0.0042,
+        0.054
+       ],
+       "color": "#5f1c20",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.0484,
+        0.0048,
+        0.0484
+       ],
+       "color": "#86262a",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0108,
+        0.0024,
+        0.0054
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0081,
+        0.0024,
+        0.01134
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01134,
+        0.0024,
+        -0.00594
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00324,
+        0.0024,
+        -0.01242
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00054,
+        0.0024,
+        0.00216
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "dark3",
+     "at": [
+      0.10212,
+      0.0284,
+      -0.03516
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -341,
+      0
+     ],
+     "children": [
+      {
+       "name": "casing",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.054,
+        0.0042,
+        0.054
+       ],
+       "color": "#5f1c20",
+       "round": 0.3,
+       "blend": 0
+      },
+      {
+       "name": "meat",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0004,
+        0
+       ],
+       "size": [
+        0.0484,
+        0.0048,
+        0.0484
+       ],
+       "color": "#86262a",
+       "round": 0.2,
+       "blend": 0
+      },
+      {
+       "name": "fat0",
+       "brush": "sphere",
+       "at": [
+        0.0108,
+        0.0024,
+        0.0054
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat1",
+       "brush": "sphere",
+       "at": [
+        -0.0081,
+        0.0024,
+        0.01134
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat2",
+       "brush": "sphere",
+       "at": [
+        -0.01134,
+        0.0024,
+        -0.00594
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat3",
+       "brush": "sphere",
+       "at": [
+        0.00324,
+        0.0024,
+        -0.01242
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "fat4",
+       "brush": "sphere",
+       "at": [
+        0.00054,
+        0.0024,
+        0.00216
+       ],
+       "size": [
+        0.0055,
+        0.0018,
+        0.0046
+       ],
+       "color": "#ecc2b4",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "ham0",
+     "at": [
+      -0.09227,
+      0.0235,
+      0.04108
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      17,
+      0
+     ],
+     "children": [
+      {
+       "name": "lower",
+       "at": [
+        -0.022,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.088,
+          0.0038,
+          0.088
+         ],
+         "color": "#c4584e",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#c4584e",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03608,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0264,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "upper",
+       "at": [
+        -0.022,
+        0.0095,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.078,
+          0.0038,
+          0.078
+         ],
+         "color": "#c4584e",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#c4584e",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03198,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0234,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "fold",
+       "brush": "cylinder",
+       "at": [
+        -0.022,
+        0.0047,
+        0
+       ],
+       "size": [
+        0.0124,
+        0.05,
+        0.0124
+       ],
+       "color": "#c4584e",
+       "round": 0.8,
+       "blend": 0.004,
+       "axis": "z"
+      },
+      {
+       "name": "wave",
+       "brush": "sphere",
+       "at": [
+        -0.002,
+        0.0095,
+        -0.012
+       ],
+       "size": [
+        0.026,
+        0.008,
+        0.016
+       ],
+       "color": "#c4584e",
+       "round": 0,
+       "blend": 0.007
+      }
+     ]
+    },
+    {
+     "name": "ham1",
+     "at": [
+      -0.101,
+      0.0245,
+      0.0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      7,
+      0
+     ],
+     "children": [
+      {
+       "name": "lower",
+       "at": [
+        -0.022,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.088,
+          0.0038,
+          0.088
+         ],
+         "color": "#cd6a5c",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#cd6a5c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03608,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0264,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "upper",
+       "at": [
+        -0.022,
+        0.0095,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.078,
+          0.0038,
+          0.078
+         ],
+         "color": "#cd6a5c",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#cd6a5c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03198,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0234,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "fold",
+       "brush": "cylinder",
+       "at": [
+        -0.022,
+        0.0047,
+        0
+       ],
+       "size": [
+        0.0124,
+        0.05,
+        0.0124
+       ],
+       "color": "#cd6a5c",
+       "round": 0.8,
+       "blend": 0.004,
+       "axis": "z"
+      },
+      {
+       "name": "wave",
+       "brush": "sphere",
+       "at": [
+        -0.002,
+        0.0095,
+        -0.012
+       ],
+       "size": [
+        0.026,
+        0.008,
+        0.016
+       ],
+       "color": "#cd6a5c",
+       "round": 0,
+       "blend": 0.007
+      }
+     ]
+    },
+    {
+     "name": "ham2",
+     "at": [
+      -0.09227,
+      0.0255,
+      -0.04108
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -31,
+      0
+     ],
+     "children": [
+      {
+       "name": "lower",
+       "at": [
+        -0.022,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.088,
+          0.0038,
+          0.088
+         ],
+         "color": "#c4584e",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#c4584e",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03608,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0264,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "upper",
+       "at": [
+        -0.022,
+        0.0095,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.078,
+          0.0038,
+          0.078
+         ],
+         "color": "#c4584e",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#c4584e",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03198,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0234,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "fold",
+       "brush": "cylinder",
+       "at": [
+        -0.022,
+        0.0047,
+        0
+       ],
+       "size": [
+        0.0124,
+        0.05,
+        0.0124
+       ],
+       "color": "#c4584e",
+       "round": 0.8,
+       "blend": 0.004,
+       "axis": "z"
+      },
+      {
+       "name": "wave",
+       "brush": "sphere",
+       "at": [
+        -0.002,
+        0.0095,
+        -0.012
+       ],
+       "size": [
+        0.026,
+        0.008,
+        0.016
+       ],
+       "color": "#c4584e",
+       "round": 0,
+       "blend": 0.007
+      }
+     ]
+    },
+    {
+     "name": "ham3",
+     "at": [
+      -0.06758,
+      0.0265,
+      -0.07506
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -41,
+      0
+     ],
+     "children": [
+      {
+       "name": "lower",
+       "at": [
+        -0.022,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        1
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.088,
+          0.0038,
+          0.088
+         ],
+         "color": "#cd6a5c",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#cd6a5c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03608,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0264,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "upper",
+       "at": [
+        -0.022,
+        0.0095,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8
+       ],
+       "children": [
+        {
+         "name": "d",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.078,
+          0.0038,
+          0.078
+         ],
+         "color": "#cd6a5c",
+         "round": 0.4,
+         "blend": 0
+        },
+        {
+         "name": "h",
+         "brush": "cube",
+         "at": [
+          0.025,
+          0.0,
+          0.0
+         ],
+         "size": [
+          0.05,
+          0.02,
+          0.1
+         ],
+         "color": "#cd6a5c",
+         "round": 0,
+         "blend": 0,
+         "mode": "intersect"
+        },
+        {
+         "name": "fat",
+         "brush": "cylinder",
+         "from": [
+          0.004,
+          0.0018,
+          0.012
+         ],
+         "to": [
+          0.03198,
+          0.0018,
+          0.006
+         ],
+         "radius": 0.0012,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        },
+        {
+         "name": "fat2",
+         "brush": "cylinder",
+         "from": [
+          0.006,
+          0.0018,
+          -0.014
+         ],
+         "to": [
+          0.0234,
+          0.0018,
+          -0.011
+         ],
+         "radius": 0.001,
+         "color": "#f4d3c6",
+         "round": 1,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "fold",
+       "brush": "cylinder",
+       "at": [
+        -0.022,
+        0.0047,
+        0
+       ],
+       "size": [
+        0.0124,
+        0.05,
+        0.0124
+       ],
+       "color": "#cd6a5c",
+       "round": 0.8,
+       "blend": 0.004,
+       "axis": "z"
+      },
+      {
+       "name": "wave",
+       "brush": "sphere",
+       "at": [
+        -0.002,
+        0.0095,
+        -0.012
+       ],
+       "size": [
+        0.026,
+        0.008,
+        0.016
+       ],
+       "color": "#cd6a5c",
+       "round": 0,
+       "blend": 0.007
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cheese",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "cheese0",
+     "at": [
+      0.09577,
+      0.0196,
+      -0.0067
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      4,
+      0
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0035,
+        0.0
+       ],
+       "size": [
+        0.076,
+        0.007,
+        0.024
+       ],
+       "color": "#f9e092",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "cheese1",
+     "at": [
+      0.09482,
+      0.0218,
+      0.01502
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -9,
+      0
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0035,
+        0.0
+       ],
+       "size": [
+        0.076,
+        0.007,
+        0.024
+       ],
+       "color": "#f6d77a",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "cheese2",
+     "at": [
+      0.08901,
+      0.024,
+      0.03596
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -22,
+      0
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0035,
+        0.0
+       ],
+       "size": [
+        0.076,
+        0.007,
+        0.024
+       ],
+       "color": "#f9e092",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "cheese3",
+     "at": [
+      0.07864,
+      0.0262,
+      0.05506
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -35,
+      0
+     ],
+     "children": [
+      {
+       "name": "s",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0035,
+        0.0
+       ],
+       "size": [
+        0.076,
+        0.007,
+        0.024
+       ],
+       "color": "#f6d77a",
+       "round": 0.2,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "wedge_at",
+     "at": [
+      0.006,
+      0.0196,
+      -0.092
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -105,
+      0
+     ],
+     "children": [
+      {
+       "name": "wedge",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "round",
+         "brush": "cylinder",
+         "at": [
+          -0.041,
+          0.021,
+          0.028480993188818887
+         ],
+         "size": [
+          0.164,
+          0.042,
+          0.164
+         ],
+         "color": "#f7d367",
+         "round": 0.05,
+         "blend": 0
+        },
+        {
+         "name": "front",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.021,
+          -0.09452
+         ],
+         "size": [
+          0.492,
+          0.082,
+          0.246
+         ],
+         "color": "#f7d367",
+         "round": 0,
+         "blend": 0.0015,
+         "mode": "intersect"
+        },
+        {
+         "name": "back",
+         "brush": "cube",
+         "at": [
+          0.04444,
+          0.021,
+          0.11696
+         ],
+         "size": [
+          0.246,
+          0.082,
+          0.246
+         ],
+         "color": "#f7d367",
+         "round": 0,
+         "blend": 0.0015,
+         "rotate": [
+          0,
+          44,
+          0
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

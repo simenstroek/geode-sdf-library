@@ -99,7 +99,7 @@ def slice_of_cheese():
     return "Folded slice of cheese, its fold standing in a soft loop", [layer("Cheese", "cheese", [low, grp("fold", [loop, *top, cyl("corners", [0, .02, 0], .062, .08, C, mode="intersect", blend=.004)], blend=.001)], rough=.35)], {"mount": "surface", "setting": ["kitchen"]}
 
 
-def basil(n, x, y, z, a, s=1.0, tilt=0, c="#3f8a32"):
+def basil(n, x, y, z, a, s=1.0, tilt=0, c="#4fa63c"):
     """Broad basil leaf, pointed, cupped, with a middle vein; stem end at the origin, tip to +x."""
     k = [ball("blade", [.022*s, 0, 0], [.044*s, .006*s, .026*s], c), ball("tip", [.038*s, .001*s, 0], [.022*s, .004*s, .011*s], c, blend=.006*s),
          rod("vein", [0, .0022*s, 0], [.038*s, .0032*s, 0], .0011*s, "#7fb559", round_=1),
@@ -121,7 +121,7 @@ def mozzarella():
             bx("sit", -.08, .08, -.02, .009, -.09, .07, M, mode="sub")]
     piece_ = at_("slice", [ball("round", [0, 0, 0], [.058, .05, .016], I), bx("flat_a", -.04, .04, -.04, .04, .0058, .02, I, mode="sub", blend=.001),
                            bx("flat_b", -.04, .04, -.04, .04, -.02, -.0058, I, mode="sub", blend=.001)], -.036, .0165, .033, 25, tilt=-78)
-    leaves = [basil("leaf1", .03, .017, .032, -6, 1.2, 14), basil("leaf2", .03, .019, .032, 62, 1.05, 24), basil("leaf3", .03, .022, .032, -78, .85, 34), basil("leaf4", .03, .022, .032, 196, .65, 42),
+    leaves = [basil("leaf1", .03, .017, .032, -6, 1.25, 22), basil("leaf2", .03, .019, .032, 62, 1.1, 34), basil("leaf3", .03, .022, .032, -78, .85, 34), basil("leaf4", .03, .022, .032, 196, .65, 42),
               rod("stem", [.03, .008, .032], [.03, .022, .032], .0022, "#5c9a3c", round_=1)]
     return "Mozzarella ball on a small plate with a cut slice and basil", [layer("Ceramic", "ceramic", plate_, finish="glazed"), layer("Cheese", "cheese", [grp("mozzarella", knob), piece_], rough=.3),
         layer("Herb", "herb", leaves)], {"mount": "surface", "setting": ["kitchen"]}
@@ -333,9 +333,10 @@ def french_onion_dip():
                        bent("furrow", [(x*.78, y+.0065, z*.78) for x, y, z in swirl[1:]], .0028, D, f=.012, seg=2, mode="sub", blend=.004),
                        ball("peak", [.002, .069, .0], [.02, .016, .018], D, blend=.01)])
     def crisp(n, x, y, z, a, tilt, r=.031):
-        sh = [ball("out", [0, 0, -.029], .066, "#f2c455"), ball("in", [0, 0, -.029], .0585, "#f8d877", mode="sub"),
-              cyl("cut", [0, 0, 0], r*.94, .08, "#d9962f", axis="z", mode="intersect"),
-              *[ball(f"spot{i}", P(u*r, v*r, .0035-.012*(u*u+v*v)), [.0075, .006, .004], "#dc9f35") for i, (u, v) in enumerate([(-.3, .35), (.35, .1), (-.05, -.15), (.15, .55)])]]
+        sh = [ball("out", [0, 0, -.041], .09, "#f6cb5c"), ball("in", [0, 0, -.041], .0802, "#fadc80", mode="sub"),
+              ball("cut", [0, 0, 0], [r*1.7, r*2.05, .05], "#dea13a", mode="intersect"),
+              *[ball(f"wave{i}", P(r*.9*cs(q), r*1.06*sn(q), 0), [r*.3, r*.3, .03], "#dea13a", mode="sub", blend=.006) for i, q in enumerate((25, 100, 200))],
+              *[ball(f"blister{i}", P(u*r, v*r, .0026-.0105*(u*u+v*v)), [.016, .012, .0034], "#f9d266", rotate=[0, 0, i*50], blend=.002) for i, (u, v) in enumerate([(-.2, .35), (.25, -.05)])]]
         return at_(n, [grp("c", sh)], x, y, z, a, tilt=tilt)
     crisps = [crisp("crisp1", .004, .078, -.036, -8, -20), crisp("crisp2", .034, .072, -.016, -48, -26, .029)]
     onion = [leaflet(f"onion{i}", x, y, z, i*83, "#c9a262", .007) for i, (x, y, z) in enumerate([(.022, .066, .026), (-.032, .0645, .012), (-.008, .065, -.028), (.038, .0615, .006), (-.012, .066, .032)])]
@@ -380,7 +381,7 @@ def caesar_salad():
         cubes.append(at_(f"crouton{i}", [box("c", [0, 0, 0], [.028, .024, .026], "#d8953a", round=.3), box("face", [0, .0016, 0], [.021, .024, .019], "#eab85c", round=.3)], x, h, z, a, tilt=t, roll=t*.6))
     cheese = []
     for i, (x, z, h, a, t) in enumerate([(-.02, .03, .088, 30, 14), (.028, .012, .09, -40, -16), (.012, -.026, .088, 75, 20), (-.028, -.006, .09, -10, -12), (.03, .048, .087, 15, 10), (-.05, -.006, .088, 100, 18), (.002, .02, .087, -70, 8)]):
-        cheese.append(at_(f"shaving{i}", [bx("s", -.022, .022, -.0018, .0018, -.014, .014, "#f8ecbc", round=.6), bx("curl", .01, .028, .0, .0036, -.012, .012, "#f8ecbc", round=.6)], x, h+.01, z, a, tilt=t, roll=-t*.5))
+        cheese.append(at_(f"shaving{i}", [bx("s", -.022, .022, -.0018, .0018, -.014, .014, "#f8ecbc", round=.6), bx("curl", .01, .028, .0, .0036, -.012, .012, "#f8ecbc", round=.6)], x*1.05, h+.02+(i % 2)*.003, z*1.05, a, tilt=t, roll=-t*.5))
     return "Caesar salad: romaine leaves, croutons and shaved parmesan in a stoneware bowl", [layer("Ceramic", "ceramic", salad_bowl(), finish="glazed"), layer("Vegetable", "vegetable", [mound("#8db04a"), *leaves]),
         layer("Bread", "bread", cubes), layer("Cheese", "cheese", cheese, rough=.45)], salad_tags()
 
