@@ -52,7 +52,7 @@ def flat_leaf(n, base, yaw, pitch, L, lobes, c, t, R, roll, top):
 
 OVAL = [(.5, 0, 1.0, .58, 0)]
 TOMATO = [(.5, 0, 1.0, .46, 0), (.44, .11, .55, .30, -40), (.44, -.11, .55, .30, 40)]
-POTATO = [(.5, 0, 1.0, .60, 0)]
+POTATO = [(.5, 0, 1.0, .50, 0)]
 BEAN = [(.5, 0, 1.0, .66, 0), (.34, 0, .62, .78, 0)]
 GRAPE = [(.55, 0, .9, .52, 0), (.45, .20, .74, .38, -55), (.45, -.20, .74, .38, 55), (.20, .20, .56, .36, -115), (.20, -.20, .56, .36, 115)]
 STRAW = [(.5, 0, 1.0, .72, 0)] + [(x, s*z, .32, .17, -s*40) for x, z in ((.42, .32), (.66, .28)) for s in (1, -1)]
@@ -94,20 +94,21 @@ def wheat():
     # bed 1.6 m square, wheat 1.0 m high: 56 stalks with ears
     G, G2, S1 = "#f2cc66", "#fbdf8c", "#ecc264"
     r = random.Random(7); stalks, ears = [], []
-    for v, (a, lean, H) in enumerate(((20, .07, .86), (150, .09, .76), (250, .05, .80), (330, .11, .70))):
+    for v, (a, lean, H) in enumerate(((20, .10, .90), (250, .09, .86))):
         top = out(a, lean, H)
-        ear = [E("core", [0, .095, 0], [.082, .25, .068], G), E("side", [.028, .080, 0], [.062, .15, .060], G2, rotate=[0, 0, -20]),
-               rod("awn", [.008, .15, 0], [.055, .34, 0], .013, G2, round_=1)]
-        stalk = [rod("a", [0, .30, 0], top, .022, S1, round_=1),
+        ear = [E("core", [0, .095, 0], [.076, .24, .064], G2), E("side", [.026, .080, 0], [.056, .14, .056], G2, rotate=[0, 0, -20]),
+               rod("awn", [.008, .15, 0], [.055, .34, 0], .012, G2, round_=1)]
+        stalk = [rod("a", [0, .30, 0], top, .020, S1, round_=1),
                  grp("ear", [grp("turn", ear, rotate=[0, v*75-60, 0])], at=P(*top), rotate=[round(lean*130*-sn(a), 2), 0, round(-lean*130*cs(a), 2)])]
-        # 3 x 3 copies of each stalk
-        stalks.append(grp(f"rows{v}", [grp("stalk", stalk)], at=[[-.11, 0, -.12], [.12, 0, -.09], [-.09, 0, .12], [.14, 0, .14]][v], repeat=lin(3, 1, 3, .48, 0, .48)))
-    # the thick of the field below the ears: one block, split into stalks by grooves
-    mass = [bx("block", -.70, .70, .09, .54, -.70, .70, S1),
-            grp("front", [bx("g", -.014, .014, .15, .6, .63, .8, S1, mirror="z")], mode="sub", repeat=lin(13, 1, 1, .104, 0, 0)),
-            grp("sides", [bx("g", .63, .8, .15, .6, -.014, .014, S1, mirror="x")], mode="sub", repeat=lin(1, 1, 13, 0, 0, .104))]
+        stalks.append(grp(f"tall{v}", [grp("stalk", stalk)], at=[[-.156, 0, -.156], [.156, 0, .156]][v], repeat=lin(3, 1, 3, .416, 0, .416)))
+    # the thick of the field below the ears: one block, split into rows and grooved on its sides
+    mass = [bx("block", -.70, .70, .09, .50, -.70, .70, S1),
+            grp("rows", [bx("g", -.018, .018, .20, .6, -.8, .8, S1)], mode="sub", repeat=lin(12, 1, 1, .108, 0, 0)),
+            grp("sides", [bx("g", .63, .8, .14, .6, -.016, .016, S1, mirror="x")], mode="sub", repeat=lin(1, 1, 12, 0, 0, .108))]
     stalks.append(grp("thick", mass))
-    return "A square patch of ripe wheat on tilled soil: 36 tall golden stalks with bearded ears", \
+    ear = [rod("neck", [0, .46, 0], [0, .60, 0], .018, S1, round_=1), E("ear", [.012, .665, 0], [.064, .19, .056], G2, rotate=[0, 0, -10])]
+    stalks.append(grp("heads", [grp("head", ear)], at=[.0, 0, .0], repeat=lin(6, 1, 6, .216, 0, .216)))
+    return "A square patch of ripe wheat on tilled soil: golden stalks with bearded ears", \
         [layer("Soil", "soil", bed(1.62, .11, 6, 3)), layer("Straw", "straw", stalks, hollow=True)], NATURE
 
 
@@ -240,6 +241,7 @@ def potato():
     for i, (x, z, y, a, s) in enumerate(((-.14, .17, .065, 30, 1.0), (.02, .24, .048, -55, 1.05), (.17, .16, .062, 70, 1.0), (.25, .02, .050, 15, .85), (-.25, .05, .048, -30, .8), (-.02, .13, .095, 80, .75), (.10, -.21, .052, 0, .8))):
         pots.append(grp(f"pot{i}", [E("body", [0, 0, 0], [.135*s, .095*s, .10*s], "#d9a862"), E("end", [.028*s, .006*s, 0], [.09*s, .085*s, .085*s], "#d9a862", blend=.025),
                                     E("eye", [-.02, .047*s, .012], [.016, .010, .012], "#b8884a", mode="sub", blend=.004)], at=P(x, y, z), rotate=[0, a, 0]))
+    for g in pots: g["at"] = P(g["at"][0]*1.04, g["at"][1]+.012, g["at"][2]*1.04); g["children"] = [E("body", [0, 0, 0], [.175*s_ for s_ in (1, .70, .74)], "#d9a862"), g["children"][1], g["children"][2]]
     return "A potato plant in a mound of soil with its potatoes showing", \
         [layer("Soil", "soil", mound(.36, .09, 4, 7)), layer("Leaf", "leaf", stems+leaves, rough=.7), layer("Vegetable", "vegetable", pots, rough=.6)], NATURE
 
@@ -333,7 +335,7 @@ def beans():
         base = out(yaw, reach, y)
         stems.append(path(f"pet{i}", [out(yaw, .04, y-.07), out(yaw, reach*.6, y+.02), base], .0088, S2))
         for j, a in enumerate((0, 82, -82)):
-            leaves.append(leaf(f"t{i}_{j}", base, yaw+a, -16 if j == 0 else -6, .15*s*(1 if j == 0 else .85), BEAN, ["#5c9a30", "#6cab38"][(i+j) % 2], .022, R=1.0, roll=0 if j == 0 else (14 if a > 0 else -14)))
+            leaves.append(leaf(f"t{i}_{j}", base, yaw+a, -16 if j == 0 else -6, .185*s*(1 if j == 0 else .85), BEAN, ["#5c9a30", "#6cab38"][(i+j) % 2], .022, R=1.0, roll=0 if j == 0 else (14 if a > 0 else -14)))
     for i, (y, yaw, reach, s) in enumerate(((.42, 200, .17, 1.15), (.56, -20, .15, .95), (.84, 160, .18, 1.1), (.92, 15, .18, 1.15), (1.16, 215, .16, 1.0), (1.22, -40, .15, .95),
                                             (1.40, 140, .15, 1.0), (1.50, 25, .14, 1.0), (1.64, 190, .09, .75), (.70, 80, .13, .8))):
         tri(i, y, yaw, reach, s)
@@ -355,11 +357,13 @@ def blade(n, base, yaw, pitch, L, R, r, c, wide=0, m=4, top=.52):
         x = u*L; y = (2*top*L*x-x*x)/(2*R)
         px, py = x*cs(pitch)-y*sn(pitch), x*sn(pitch)+y*cs(pitch)
         return [base[0]+px*cs(yaw), base[1]+py, base[2]-px*sn(yaw)]
-    k = [rod(f"r{j}", at(j/m), at((j+1)/m), r*(1.0, 1.0, .85, .7, .7)[j], c, round_=1) for j in range(m)]
-    if wide:
-        for j, (u, ln, w) in enumerate(((.30, .46, 1.0), (.62, .42, .75))):
-            x = u*L; slope = pitch+math.degrees(math.atan((top*L-x)/R))
-            k.append(box(f"flat{j}", P(*at(u)), P(ln*L, r*2.1, wide*w), c, round=.8, rotate=[0, round(yaw, 2), round(slope, 2)]))
+    k = []
+    for j in range(m):
+        a, b = at(j/m), at((j+1)/m)
+        if wide and j < m-1:
+            run = math.hypot(b[0]-a[0], b[2]-a[2]); w = wide*(.7, 1.0, .85, .62, .45)[j]
+            k.append(box(f"f{j}", P(*[(a[i]+b[i])/2 for i in range(3)]), P(math.dist(a, b)+.025, r*2.1, w), c, round=.9, rotate=[0, round(yaw, 2), round(math.degrees(math.atan2(b[1]-a[1], run)), 2)]))
+        else: k.append(rod(f"r{j}", a, b, r*(1.0, 1.0, .9, .75, .7)[j], c, round_=1))
     return grp(n, k)
 
 
@@ -379,10 +383,10 @@ def cane():
             joints.append(rod(f"j{k}_{i}", at((i+1)/n-.012), at((i+1)/n+.008), .040-.0014*i, "#d9cc94", round_=.4))
         d = [(p1[j]-p0[j]) for j in range(3)]; l = math.dist(p0, p1)
         leaves.append(rod(f"spear{k}", p1, [p1[j]+d[j]/l*.22 for j in range(3)], .022, "#86a93e", round_=1))
-        for i in range(1, 6):
+        for i in range(2, 6):
             a = k*67 + i*61 + r.uniform(-15, 15)
             s = (.80, .88, .94, .98, 1.0, 1.0)[i]
-            leaves.append(blade(f"blade{k}_{i}", at(s), a, 66-i % 3*13+r.uniform(-5, 5), r.uniform(.68, .88), .66, .0135, ["#5f9133", "#74a83a", "#86b344"][i % 3], wide=.085))
+            leaves.append(blade(f"blade{k}_{i}", at(s), a, 68-i % 3*9+r.uniform(-5, 5), r.uniform(.78, .98), .50, .0125, ["#5f9133", "#74a83a", "#86b344"][i % 3], wide=.078, m=5, top=.46))
     return "A stand of sugar cane: five jointed canes with long arching leaves on a soil mound", \
         [layer("Soil", "soil", mound(.36, .09, 12, 7)), layer("Bamboo_canes", "bamboo", canes+joints, rough=.45), layer("Leaf", "leaf", leaves, rough=.6)], NATURE
 
@@ -575,7 +579,7 @@ def schnitzel():
     def edge(q):
         i = q/22.5; a = int(i) % 16; f = i-int(i)
         return ring_[a]*(1-f)+ring_[(a+1) % 16]*f
-    cut = [E("slab", [cx, .0125, cz], [.160, .0135, .108], C)]
+    cut = [E("slab", [cx, .013, cz], [.160, .015, .108], C)]
     for i in range(22):   # ragged edge lobes, some curling up
         q = i*360/22 + r.uniform(-5, 5); k = edge(q)
         x, z = cx+.078*k*cs(q), cz+.051*k*sn(q); up_ = (.004 if i % 6 == 2 else .0022 if i % 5 == 0 else 0)
@@ -584,11 +588,11 @@ def schnitzel():
         s = math.sqrt((i+.5)/80)*.97; q = i*137.5
         k = edge(q % 360)
         x, z = cx+.083*k*s*cs(q), cz+.056*k*s*sn(q)
-        y = .0192-s**4*.0035+r.uniform(-.0008, .0006)
+        y = .0208-s**4*.004+r.uniform(-.0008, .0010)
         d = r.uniform(.008, .013)
-        cut.append(E(f"crumb{i}", [x, y, z], [d, d*.52, d*r.uniform(.65, .9)], [C, L_, C, D, L_, "#c9801f"][i % 6], rotate=[r.uniform(-18, 18), r.uniform(0, 180), r.uniform(-18, 18)], blend=.0012))
-    for i in range(20):   # craters between them
-        s = math.sqrt((i+.5)/20)*.9; q = i*137.5+61
+        cut.append(E(f"crumb{i}", [x, y, z], [d, d*.66, d*r.uniform(.65, .9)], [C, L_, C, D, L_, "#c9801f"][i % 6], rotate=[r.uniform(-18, 18), r.uniform(0, 180), r.uniform(-18, 18)], blend=.0012))
+    for i in range(5):   # craters between them
+        s = math.sqrt((i+.5)/5)*.9; q = i*137.5+61
         x, z = cx+.078*s*cs(q), cz+.052*s*sn(q)
         cut.append(E(f"pit{i}", [x, .0222-s**4*.0035, z], [r.uniform(.006, .010), .0055, r.uniform(.005, .008)], D, mode="sub", blend=.0016, rotate=[0, r.uniform(0, 180), 0]))
     cut.append(bx("sole", -.14, .14, -.02, .0068, -.14, .14, D, mode="sub"))
@@ -626,7 +630,7 @@ def onigiri():
         t = np.cross(a, n); t /= np.linalg.norm(t); b = np.cross(n, t)
         q = r.uniform(0, math.pi); t2 = t*math.cos(q)+b*math.sin(q); b2 = np.cross(n, t2)
         M = np.column_stack([t2, b2, n])
-        c = np.array(p)-n*.0013
+        c = np.array(p)-n*.00175
         grains.append(E(f"grain{i}", c.tolist(), [.0088, .0052, .0044], [W, W2, "#faf9f4"][i % 3], rotate=list(euler(M)), blend=.0011))
     i = 0
     for side in (1, -1):   # faces

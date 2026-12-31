@@ -1,0 +1,190 @@
+{
+ "about": "Glow frisbee: pale green disc with a rounded rim and light rings",
+ "tags": {
+  "schema": 1,
+  "is": "frisbee_disc_glow",
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Plastic_ring": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "garden",
+   "playground"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.3,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "disc",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.127,
+       0
+      ],
+      [
+       0.135,
+       0.007
+      ],
+      [
+       0.134,
+       0.018
+      ],
+      [
+       0.124,
+       0.027
+      ],
+      [
+       0.1,
+       0.032
+      ],
+      [
+       0.06,
+       0.036
+      ],
+      [
+       0.001,
+       0.038
+      ]
+     ],
+     "color": "#b6f4c8",
+     "blend": 0
+    },
+    {
+     "name": "under",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.121,
+       -0.01
+      ],
+      [
+       0.123,
+       0.008
+      ],
+      [
+       0.114,
+       0.019
+      ],
+      [
+       0.095,
+       0.025
+      ],
+      [
+       0.001,
+       0.03
+      ]
+     ],
+     "color": "#b6f4c8",
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_ring",
+   "roughness": 0.25,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "ring",
+     "at": [
+      0.0,
+      0.0342,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.07756,
+         -0.00315
+        ],
+        [
+         0.07926,
+         -0.00226
+        ],
+        [
+         0.0802,
+         0.0
+        ],
+        [
+         0.07926,
+         0.00226
+        ],
+        [
+         0.07756,
+         0.00315
+        ]
+       ],
+       "color": "#effff0",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.147728,
+        0.0128,
+        0.147728
+       ],
+       "color": "#effff0",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "centre",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.0366,
+      0
+     ],
+     "size": [
+      0.068,
+      0.003,
+      0.068
+     ],
+     "color": "#effff0",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

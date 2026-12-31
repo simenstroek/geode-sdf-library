@@ -1,0 +1,364 @@
+{
+ "about": "Drawing toy: red frame, blank grey screen, two white knobs",
+ "tags": {
+  "schema": 1,
+  "is": "drawing_toy_with_knobs",
+  "aka": [
+   "etch a sketch"
+  ],
+  "mount": "surface",
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_screen": {
+    "material": "plastic"
+   },
+   "Plastic_knob_1": {
+    "material": "plastic"
+   },
+   "Plastic_knob_2": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "knob_1": {
+    "layers": [
+     "Plastic_knob_1"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.095,
+     0.029,
+     0.016
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   "knob_2": {
+    "layers": [
+     "Plastic_knob_2"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.095,
+     0.029,
+     0.016
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "case",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.105,
+      -0.002
+     ],
+     "size": [
+      0.25,
+      0.21,
+      0.036
+     ],
+     "color": "#cf2e2c",
+     "round": 0.12,
+     "blend": 0
+    },
+    {
+     "name": "window",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.12,
+      0.028
+     ],
+     "size": [
+      0.184,
+      0.124,
+      0.044
+     ],
+     "color": "#cf2e2c",
+     "round": 0.06,
+     "blend": 0,
+     "mode": "sub"
+    },
+    {
+     "name": "lip",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.12,
+        0.0165
+       ],
+       "size": [
+        0.198,
+        0.138,
+        0.005
+       ],
+       "color": "#cf2e2c",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.12,
+        0.025
+       ],
+       "size": [
+        0.184,
+        0.124,
+        0.05
+       ],
+       "color": "#cf2e2c",
+       "round": 0.06,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "seam",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.0015,
+     "mode": "seam",
+     "children": [
+      {
+       "name": "line",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.11,
+        -0.0025
+       ],
+       "size": [
+        0.28,
+        0.26,
+        0.003
+       ],
+       "color": "#cf2e2c",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_screen",
+   "roughness": 0.2,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "screen",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.12,
+      0.00525
+     ],
+     "size": [
+      0.19,
+      0.13,
+      0.0065
+     ],
+     "color": "#b9bdbb",
+     "round": 0.02,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_knob_1",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "skirt",
+     "brush": "cylinder",
+     "at": [
+      -0.095,
+      0.029,
+      0.018
+     ],
+     "size": [
+      0.038,
+      0.006,
+      0.038
+     ],
+     "color": "#f4f2ec",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      -0.095,
+      0.029,
+      0.027
+     ],
+     "size": [
+      0.033,
+      0.016,
+      0.033
+     ],
+     "color": "#f4f2ec",
+     "round": 0.35,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      -0.095,
+      0.029,
+      0.036
+     ],
+     "size": [
+      0.018,
+      0.004,
+      0.018
+     ],
+     "color": "#f4f2ec",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "back",
+     "brush": "cylinder",
+     "at": [
+      -0.095,
+      0.029,
+      0.014
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ],
+     "color": "#f4f2ec",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Plastic_knob_2",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "skirt",
+     "brush": "cylinder",
+     "at": [
+      0.095,
+      0.029,
+      0.018
+     ],
+     "size": [
+      0.038,
+      0.006,
+      0.038
+     ],
+     "color": "#f4f2ec",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "knob",
+     "brush": "cylinder",
+     "at": [
+      0.095,
+      0.029,
+      0.027
+     ],
+     "size": [
+      0.033,
+      0.016,
+      0.033
+     ],
+     "color": "#f4f2ec",
+     "round": 0.35,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "at": [
+      0.095,
+      0.029,
+      0.036
+     ],
+     "size": [
+      0.018,
+      0.004,
+      0.018
+     ],
+     "color": "#f4f2ec",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "back",
+     "brush": "cylinder",
+     "at": [
+      0.095,
+      0.029,
+      0.014
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ],
+     "color": "#f4f2ec",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}

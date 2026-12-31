@@ -671,11 +671,11 @@ def rhubarb_leaf(n, at, yaw, el, L, c, roll):
         x, z = W*.37*sn(a), L*.50 + L*.39*cs(a)
         if abs(a) == 180: z = L*.2
         wave = (.030 if i % 2 else -.022)*L
-        kids.append(ball(f"rim{i}", [x, h(x, z) + wave, z], [L*.33, t*.85, L*.33], c, rotate=[cs(a)*17, 0, -sn(a)*19], blend=.012))
+        kids.append(ball(f"rim{i}", [x, h(x, z) + wave, z], [L*.33, t*.85, L*.33], c, rotate=[cs(a)*17, 0, -sn(a)*19], blend=.016))
     veins = [[(0, .02), (0, .46), (0, .84)], [(0, .24), (.30, .42)], [(0, .24), (-.30, .42)], [(0, .48), (.24, .68)], [(0, .48), (-.24, .68)]]
     for i, v in enumerate(veins):
         pts = [[x*W, max(h(x*W, z*L), h(0, L*.5)*.3 - .004) + t*.22, z*L] for x, z in v]
-        kids += [rod(f"vein{i}_{j}", a, b, .0095 - .0014*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
+        kids += [rod(f"vein{i}_{j}", a, b, .0105 - .0012*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
     return rolled(n, kids, at, yaw, el, roll)
 
 
@@ -720,4 +720,13 @@ def seedling():
                 soil=soil, leaf=lf, mount="surface")
 
 
+# timing of each step, to see what a heavy piece is slow at
+import subprocess, time
+_real = subprocess.run
+def _timed(a, *x, **k):
+    t = time.time()
+    try: return _real(a, *x, **k)
+    finally:
+        with open(ROOT / "_scratch/gr35c_time.txt", "a") as f: f.write(f"{pathlib.Path(str(a[2])).parent.parent.name} {a[1]} {time.time()-t:.0f}s {time.strftime('%T')}\n")
+subprocess.run = _timed
 run(__file__)
