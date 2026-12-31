@@ -15,7 +15,8 @@ def octa(n, y0, y1, a0, a1, c, **k):
     """Eight-sided slab or frustum: apothem a0 at the foot, a1 at the top; flat faces front, back and sides."""
     q = {} if abs(a0-a1) < 1e-4 else {"cone": round(1-a1/a0, 4)}
     mid = P(0, (y0+y1)/2, 0); size = P(2*a0, y1-y0, 2*a0)
-    return grp(n, [box("a", mid, size, c, **q), box("b", mid, size, c, rotate=[0, 45, 0], mode="intersect", **q)], **k)
+    # a box's cone narrows one pair of faces only, so each of the four pairs has its own box
+    return grp(n, [box("a", mid, size, c, **q), *[box(f"b{t}", mid, size, c, rotate=[0, t, 0], mode="intersect", **q) for t in (45, 90, 135)]], **k)
 
 
 @piece("gazebo")
@@ -152,20 +153,21 @@ def garden_arch():
 
 def slab(n, x, z, kind, yaw, c, h=.06):
     """Flat flagstone with an irregular straight-broken edge, one of five outlines."""
-    pts = [[(-.24, -.06), (-.12, -.19), (.14, -.17), (.26, -.02), (.17, .16), (-.1, .19)], [(-.22, -.14), (.04, -.2), (.22, -.11), (.21, .09), (.03, .18), (-.21, .1)],
-           [(-.26, .02), (-.17, -.15), (.09, -.19), (.23, -.06), (.2, .13), (-.01, .2), (-.18, .15)], [(-.2, -.17), (.17, -.18), (.25, .03), (.08, .17), (-.23, .13)],
-           [(-.23, -.1), (.01, -.19), (.25, -.08), (.16, .15), (-.06, .17), (-.24, .07)]][kind]
-    return poly(n, pts, -h/2, h/2, c, soft=.022, at=P(x, .012+h/2, z), rotate=[90, yaw, 0])
+    pts = []
+    for i in range(10):
+        a = 2*math.pi*i/10; r = .25*[1, 1.12, .9, 1.04, 1.16, .93, 1.08, .86, 1.1, .97][(i*(1, 3, 7, 9, 1)[kind]+kind*3) % 10]
+        pts.append((r*math.cos(a)*[1.15, 1.02, 1.2, .96, 1.1][kind], r*math.sin(a)*[.9, .98, .85, 1.0, .92][kind]))
+    return poly(n, pts, -h/2, h/2, c, soft=.03, at=P(x, .012+h/2, z), rotate=[90, yaw, 0])
 
 
 @piece("stepping_stones")
 def stepping_stones():
     # 1.3 x 2.7 m: eight flagstones on a thin bed of earth
-    at = [(-.08, 1.05), (-.36, .58), (.28, .46), (-.02, .05), (-.3, -.34), (.28, -.42), (-.04, -.8), (.3, -1.14)]
+    at = [(-.14, 1.3), (-.38, .82), (.3, .68), (-.04, .24), (-.36, -.24), (.28, -.34), (-.08, -.78), (.3, -1.22)]
     stones = [slab(f"stone{i}", x, z, i % 5, i*67, ["#b7a98e", "#a99d86", "#c0b298", "#ad9f84", "#b3a793"][i % 5]) for i, (x, z) in enumerate(at)]
-    C = "#77664f"
-    bed = [rod(f"bed{i}", [a[0]*.5, -.3, a[1]], [b[0]*.5, -.3, b[1]], .38, C, round_=1) for i, (a, b) in enumerate(zip(at, at[1:]))]
-    bed = [grp("strip", bed+[bx("under", -2, 2, -1, 0, -2.5, 2.5, C, mode="sub"), bx("over", -2, 2, .02, 1, -2.5, 2.5, C, mode="sub")])]
+    C = "#8d7c62"
+    bed = [cyl(f"patch{i}", [x*.8, .015, z], .37, .03, C, round=.3, blend=.14 if i else 0) for i, (x, z) in enumerate(at)]
+    bed = [grp("strip", bed)]
     return "Stepping stones: eight flagstones of five outlines on a thin earth bed", [layer("Soil", "soil", bed), layer("Stone", "stone", stones)]
 
 
@@ -250,7 +252,6 @@ def garden_fountain():
     # 1.75 m basin, three bowls, 1.7 m high, all empty
     A, B = "#bcb6a6", "#a9a393"
     basin = [shell("basin", [[.83, 0], [.875, .03], [.875, .08], [.83, .11], [.81, .2], [.83, .26], [.875, .29], [.875, .35]], .11, A, floor=.09)]
-    basin += [bx("joint", -.005, .005, -.01, .4, .78, .95, B, mode="sub", repeat=rad(12, 0))] if False else []
     joints = [box(f"joint{i}", P(.87*sn(30*i+15), .17, .87*cs(30*i+15)), [.012, .42, .12], B, rotate=[0, 30*i+15, 0], mode="sub") for i in range(12)]
     basin = [grp("basin", basin+joints)]
     ped = [lathe("base", [0, 0, 0], [[.27, .06], [.27, .13], [.2, .17], [.13, .24], [.11, .33], [.16, .45], [.17, .52], [.1, .6], [.12, .66]], A)]
@@ -338,7 +339,6 @@ def sprinkler():
     feet = []
     for i, (x, h) in enumerate(((-.19, .09), (.18, .12))):
         feet.append(grp(f"end{i}", [bx("pad", x-.025, x+.025, 0, .024, -.092, .092, G, round=.008),
-                                     poly("cheek", [(-.075, .015), (.075, .015), (.026, h), (-.026, h)], x-.022, x+.022, G) if False else
                                      grp("cheek", [poly("p", [(-.072, .012), (.072, .012), (.028, h), (-.028, h)], -.022, .022, G, soft=.006)], at=[x, 0, 0], rotate=[0, 90, 0]),
                                      cyl("boss", [x, h-.008, 0], .031, .052, G, axis="x", round=.1)]))
     tubes = [rod(f"tube{i}", [-.19, .022, z], [.18, .022, z], .011, M) for i, z in enumerate((.066, -.066))]
@@ -419,8 +419,9 @@ def compost_bin():
     A, B, C = "#596060", "#697070", "#454b4b"
     H, a0, a1 = .82, .39, .31
     half = lambda y: a0+(a1-a0)*y/H
-    def frus(n, y0, y1, grow, c, **k):
-        return box(n, P(0, (y0+y1)/2, 0), P(2*(half(y0)+grow), y1-y0, 2*(half(y0)+grow)), c, cone=round(1-(half(y1)+grow)/(half(y0)+grow), 4), **k)
+    def frus(n, y0, y1, grow, c):
+        mid, size, t = P(0, (y0+y1)/2, 0), P(2*(half(y0)+grow), y1-y0, 2*(half(y0)+grow)), round(1-(half(y1)+grow)/(half(y0)+grow), 4)
+        return grp(n, [box("a", mid, size, c, cone=t), box("b", mid, size, c, cone=t, rotate=[0, 90, 0], mode="intersect")])
     body = [frus("core", 0, H, -.012, C), frus("base", 0, .07, .012, A), frus("rim", H-.06, H, .014, A)]
     body += [frus(f"slat{i}", y, y+.055, .006, B) for i, y in enumerate((.35, .43, .51, .59, .67))]
     body += [rod(f"corner{i}", [sx*(a0-.012), .02, sz*(a0-.012)], [sx*(a1-.012), H-.02, sz*(a1-.012)], .038, A) for i, (sx, sz) in enumerate(((1, 1), (-1, 1), (1, -1), (-1, -1)))]
@@ -431,7 +432,7 @@ def compost_bin():
         body.append(grp(f"door{g}", [box("panel", P(g*.165, .2, half(.2)), [.27, .24, .035], B, rotate=[-tilt, 0, 0], round=.012),
                                       box("pull", P(g*.165, .27, half(.27)+.018), [.13, .035, .04], C, rotate=[-tilt, 0, 0], mode="sub", round=.01),
                                       box("raise", P(g*.165, .17, half(.17)+.016), [.2, .1, .016], A, rotate=[-tilt, 0, 0], round=.006)]))
-    lid = [bx("plate", -.355, .355, H, H+.05, -.355, .355, A, round=.015), box("crown", [0, H+.06, 0], [.62, .035, .62], B, cone=.12),
+    lid = [bx("plate", -.355, .355, H, H+.05, -.355, .355, A, round=.015), grp("crown", [box("a", [0, H+.06, 0], [.62, .035, .62], B, cone=.12), box("b", [0, H+.06, 0], [.62, .035, .62], B, cone=.12, rotate=[0, 90, 0], mode="intersect")]),
            box("ridge_a", [0, H+.078, 0], [.74, .018, .045], A, rotate=[0, 45, 0], round=.006), box("ridge_b", [0, H+.078, 0], [.74, .018, .045], A, rotate=[0, -45, 0], round=.006)]
     lid += [bx(f"latch{g}", g*.2-.06, g*.2+.06, H-.035, H+.03, .335, .375, C, round=.008) for g in (-1, 1)]
     return "Compost bin 90 cm: tapered black bin with slats and corner ribs, two hatches at the foot, lid with cross ridges", \
@@ -443,7 +444,7 @@ def compost_bin():
 def flowerpot():
     # terracotta pot .3 m across, .29 high, daisies to .5 m
     T, S_ = "#c4704a", "#5c4632"
-    pot = [shell("pot", [[.1, 0], [.11, .008], [.147, .235]], .016, T, floor=.025), shell("collar", [[.152, .222], [.168, .228], [.172, .29], [.165, .296]], .022, T, floor=-1)]
+    pot = [shell("pot", [[.105, 0], [.147, .235]], .016, T, floor=.025), shell("collar", [[.152, .222], [.168, .228], [.172, .29], [.165, .296]], .022, T, floor=-1)]
     soil = [lathe("soil", [0, 0, 0], [[.128, .235], [.146, .258], [.09, .272], [.01, .278]], S_)]
     rnd = random.Random(11); stems, leaves, heads = [], [], []
     for i in range(62):
@@ -458,7 +459,7 @@ def flowerpot():
         y -= .022
         stems.append(rod(f"stem{i}", [x*.5, .265, z*.5], [x, y, z], .0042, "#5c7d36"))
         tx, tz = math.degrees(math.atan(z*4)), -math.degrees(math.atan(x*4))
-        head = [ball("petal", [.019, 0, 0], [.034, .009, .017], cols[i % 7])]
+        head = [ball("petal", [.017, 0, 0], [.036, .013, .019], cols[i % 7])]
         heads.append(grp(f"head{i}", [grp(f"p{j}", head, rotate=[0, 45*j, 0]) for j in range(8)]+[ball("eye", [0, .006, 0], [.022, .016, .022], "#f2c32c" if cols[i % 7] != "#f0b52e" else "#7a4a20")],
                           at=P(x, y, z), rotate=[round(tx+12, 1), 0, round(tz, 1)]))
     return "Terracotta flowerpot 30 cm with a collar, planted with sixteen daisies over a mound of leaves", \

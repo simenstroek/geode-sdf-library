@@ -31,7 +31,7 @@ def trough(n, path, w, t, h, c, rim=None):
     for i, (a, b) in enumerate(zip(path, path[1:])):
         a, b = A(a), A(b); L = float(np.linalg.norm(b-a))
         segs.append(grp(f"{n}_s{i}", [bx("floor", -w/2, w/2, -t, 0, -L/2-t*.6, L/2+t*.6, c, round=.15),
-                                      box("wall", P(w/2-t/2, h/2-t/2, 0), P(t, h, L+t*.55), c, mirror="x", round=.2)], at=P(*((a+b)/2)), rotate=frame_of(b-a)))
+                                      box("wall", P(w/2-t/2, h/2-t/2, 0), P(t, h, L+t*.55), c, mirror="x", round=0)], at=P(*((a+b)/2)), rotate=frame_of(b-a)))
     rails = []
     for sg, nm in ((1, "l"), (-1, "r")):
         pts = [tuple(A(p)+s*sg*(w/2-t/2)+A((0, h-t/2, 0))) for p, s in zip(path, sides(path))]
@@ -187,18 +187,24 @@ def tube_slide():
     t0 = unit(A(path[1])-A(path[0])); t1 = unit(A(path[-1])-A(path[-2]))
     def run(n, r, c, ext, **k):
         q = [tuple(A(path[0])-t0*ext)] + path + [tuple(A(path[-1])+t1*ext)] if ext else path
-        return spl(n, [(*p, r) for p in q], c, **k)
+        kids = [rod(f"{n}{i}", a, b, r, c) for i, (a, b) in enumerate(zip(q, q[1:]))]
+        return grp(n, kids + [ball(f"{n}_j{i}", P(*v), 2*r, c) for i, v in enumerate(q[1:-1])], **k)
     e1 = A(path[-1]); f1 = frame_of(t1); f0 = frame_of(t0)
     tube = grp("tube", [run("outer", .41, T, 0), run("inner", .320, K, .6, mode="sub"),
                         box("cut_in", P(*(A(path[0])-t0*.5)), [1.2, 1.2, 1.0], T, rotate=f0, mode="sub"),
                         box("cut_out", P(*(e1+t1*.5)), [1.2, 1.2, 1.0], T, rotate=f1, mode="sub"),
                         grp("scoop", [box("s", [0, .36, -.20], [1.0, .62, .62], T, round=.5)], at=P(*e1), rotate=f1, mode="sub")])
-    def collar(n, p, t, c=R_, R=.41):
-        return grp(n, [torus("t", [0, 0, 0], R, .033, c, axis="z")], at=P(*p), rotate=frame_of(t))
+    def band(n, t, c, more=()):
+        u = unit(t); x = unit(np.cross(u, (0, 1, 0)))
+        return [cyl("o", [0, 0, 0], .44, .066, c, round=.4), cyl("i", [0, 0, 0], .385, .3, c, mode="sub", round=0), *more], euler(np.column_stack([x, u, np.cross(x, u)]))
+    def collar(n, p, t, c=R_):
+        kids, turn = band(n, t, c)
+        return grp(n, kids, at=P(*p), rotate=turn)
     rings = []
     for i, k in enumerate((1, 2, 3)):
         rings.append(collar(f"joint{i}", path[k], A(path[k+1])-A(path[k-1])))
-    lipf = grp("lip", [torus("t", [0, 0, 0], .38, .04, R_, axis="z"), bx("keep", -.5, .5, -.5, .09, -.1, .1, R_, mode="intersect")], at=P(*e1), rotate=f1)
+    lip_kids = [spl("lip", [(*p, .034) for p in [(.38*math.cos(math.radians(q)), .38*math.sin(math.radians(q)), 0) for q in range(-195, 16, 30)]], R_)]
+    lipf = grp("lip", lip_kids, at=P(*e1), rotate=f1)
     p0 = A(path[0]); side = unit(np.cross((0, 1, 0), t0))
     panel = grp("panel", [bx("board", -.52, .52, -.58, .62, -.04, .04, D, round=.12), cyl("way", [0, 0, 0], .320, .3, D, axis="z", mode="sub")], at=P(*p0), rotate=frame_of((t0[0], 0, t0[2])))
     posts = []
@@ -546,12 +552,12 @@ def teacup_ride():
     # one giant cup 1.6 m across on a 2.3 m saucer, rim 1.25 m: door notch to +z, handle to +x, bench and turn wheel inside
     Cp, Tr, Sc, Se, S_ = "#ef8fa0", "#fbf3df", "#6fc4b4", "#8a5fb0", "#c9ced3"
     saucer = [grp("plate", [lathe("saucer", [0, 0, 0], [[.72, 0], [.80, .07], [1.00, .12], [1.14, .185], [1.155, .23]], Sc), lathe("dish", [0, 0, 0], [[.74, .17], [.98, .185], [1.12, .25]], Sc, mode="sub")])]
-    bowl = grp("bowl", [shell("cup", [[.46, .165], [.52, .24], [.50, .28], [.66, .38], [.78, .62], [.82, .92], [.84, 1.25]], .06, Cp, floor=.08),
+    bowl = grp("bowl", [shell("cup", [[.40, .165], [.47, .22], [.455, .29], [.62, .36], [.75, .50], [.805, .70], [.81, .98], [.85, 1.25]], .06, Cp, floor=.08),
                         bx("door", -.27, .27, .52, 1.6, .4, 1.2, Cp, mode="sub", round=.35)])
-    lip = grp("lip", [torus("t", [0, 1.25, 0], .81, .040, Tr), bx("door", -.27, .27, .9, 1.6, .4, 1.2, Tr, mode="sub")])
-    jambs = [bent("door_edge", [(-.300, 1.25, .752), (-.295, .80, .735), (-.22, .545, .70), (.22, .545, .70), (.295, .80, .735), (.300, 1.25, .752)], .034, Tr, f=.12)]
-    foot = torus("foot_ring", [0, .235, 0], .505, .032, Tr)
-    band = grp("band", [lathe("b", [0, 0, 0], [[.770, .58], [.822, .70], [.830, .78], [.80, .785]], Tr), cyl("in", [0, .68, 0], .775, .5, Tr, mode="sub", round=0), bx("door", -.33, .33, .4, 1.0, .4, 1.2, Tr, mode="sub")])
+    lip = grp("lip", [torus("t", [0, 1.25, 0], .82, .042, Tr), bx("door", -.27, .27, .9, 1.6, .4, 1.2, Tr, mode="sub")])
+    jambs = [bent("door_edge", [(-.295, 1.25, .766), (-.29, .80, .735), (-.22, .545, .70), (.22, .545, .70), (.29, .80, .735), (.295, 1.25, .766)], .034, Tr, f=.12)]
+    foot = torus("foot_ring", [0, .24, 0], .455, .032, Tr)
+    band = grp("band", [lathe("b", [0, 0, 0], [[.79, .84], [.828, .87], [.832, .94], [.80, .955]], Tr), cyl("in", [0, .9, 0], .775, .5, Tr, mode="sub", round=0), bx("door", -.33, .33, .4, 1.2, .4, 1.2, Tr, mode="sub")])
     ear = grp("ear", [torus("ring", [.92, .82, 0], .25, .065, Cp, axis="z"), cyl("keep", [0, .82, 0], .80, 1.0, Cp, mode="sub", round=0)])
     bench = grp("bench", [cyl("o", [0, .42, 0], .70, .30, Se, round=.1), cyl("in", [0, .5, 0], .44, 1.0, Se, mode="sub", round=0), bx("door", -.30, .30, .0, 1.4, .3, 1.2, Se, mode="sub")])
     spin = [cyl("post", [0, .52, 0], .055, .56, S_, round=.1), torus("turn", [0, .84, 0], .27, .032, S_),
