@@ -1,0 +1,390 @@
+{
+ "about": "Drafting table: tilted wooden board with a ledge and sliding parallel rule on a trestle frame",
+ "tags": {
+  "schema": 1,
+  "is": "drafting_table",
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Wood_board": {
+    "material": "lumber"
+   },
+   "Steel_rule": {
+    "material": "steel"
+   },
+   "Iron": {
+    "material": "iron",
+    "finish": [
+     "painted"
+    ]
+   }
+  },
+  "setting": [
+   "home"
+  ],
+  "parts": {
+   "board": {
+    "layers": [
+     "Wood_board",
+     "Steel_rule"
+    ],
+    "joint": "hinge",
+    "pivot": [
+     0.0,
+     0.895,
+     -0.02
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "side",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "foot",
+       "brush": "cube",
+       "at": [
+        0.47,
+        0.0375,
+        0.0
+       ],
+       "size": [
+        0.08,
+        0.075,
+        0.76
+       ],
+       "color": "#a9743f",
+       "round": 0.018,
+       "blend": 0
+      },
+      {
+       "name": "post",
+       "brush": "cube",
+       "at": [
+        0.47,
+        0.48,
+        -0.015
+       ],
+       "size": [
+        0.05,
+        0.84,
+        0.08
+       ],
+       "color": "#bd8a52",
+       "round": 0.008,
+       "blend": 0
+      },
+      {
+       "name": "kf",
+       "brush": "cube",
+       "at": [
+        0.47,
+        0.18,
+        0.13
+       ],
+       "size": [
+        0.04,
+        0.33941,
+        0.05
+       ],
+       "color": "#a9743f",
+       "round": 0.005,
+       "blend": 0,
+       "rotate": [
+        -45.0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "kb",
+       "brush": "cube",
+       "at": [
+        0.47,
+        0.18,
+        -0.155
+       ],
+       "size": [
+        0.04,
+        0.33242,
+        0.05
+       ],
+       "color": "#a9743f",
+       "round": 0.005,
+       "blend": 0,
+       "rotate": [
+        43.781,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "bearer",
+       "brush": "cube",
+       "at": [
+        0.47,
+        0.895,
+        -0.02
+       ],
+       "size": [
+        0.05,
+        0.07,
+        0.22
+       ],
+       "color": "#a9743f",
+       "round": 0.01,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "stretcher",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.28,
+      -0.015
+     ],
+     "size": [
+      0.94,
+      0.06,
+      0.05
+     ],
+     "color": "#bd8a52",
+     "round": 0.008,
+     "blend": 0
+    },
+    {
+     "name": "rail",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.715,
+      -0.0225
+     ],
+     "size": [
+      0.94,
+      0.07,
+      0.045
+     ],
+     "color": "#bd8a52",
+     "round": 0.008,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_board",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "board",
+     "at": [
+      0,
+      0.965,
+      -0.015
+     ],
+     "blend": 0,
+     "rotate": [
+      28,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "plank",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.0175,
+        0.0
+       ],
+       "size": [
+        1.15,
+        0.035,
+        0.82
+       ],
+       "color": "#d2a46c",
+       "round": 0.008,
+       "blend": 0
+      },
+      {
+       "name": "ledge",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.046,
+        0.3925
+       ],
+       "size": [
+        1.06,
+        0.032,
+        0.035
+       ],
+       "color": "#6e4a2c",
+       "round": 0.008,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_rule",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "tool",
+     "at": [
+      0,
+      0.965,
+      -0.015
+     ],
+     "blend": 0,
+     "rotate": [
+      28,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "rule",
+       "brush": "cube",
+       "at": [
+        -0.025,
+        0.0405,
+        0.085
+       ],
+       "size": [
+        1.05,
+        0.017,
+        0.05
+       ],
+       "color": "#c4c8cc",
+       "round": 0.004,
+       "blend": 0
+      },
+      {
+       "name": "guide",
+       "brush": "cube",
+       "at": [
+        -0.4275,
+        0.0435,
+        -0.0075
+       ],
+       "size": [
+        0.045,
+        0.023,
+        0.805
+       ],
+       "color": "#c4c8cc",
+       "round": 0.006,
+       "blend": 0
+      },
+      {
+       "name": "knob",
+       "brush": "cylinder",
+       "at": [
+        -0.427,
+        0.065,
+        0.085
+       ],
+       "size": [
+        0.06,
+        0.035,
+        0.06
+       ],
+       "color": "#33343a",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "tilt",
+     "brush": "cylinder",
+     "at": [
+      0.515,
+      0.895,
+      -0.02
+     ],
+     "size": [
+      0.09,
+      0.05,
+      0.09
+     ],
+     "color": "#33343a",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "axle",
+     "brush": "cylinder",
+     "from": [
+      -0.52,
+      0.895,
+      -0.02
+     ],
+     "to": [
+      0.52,
+      0.895,
+      -0.02
+     ],
+     "radius": 0.018,
+     "color": "#9a9ea3",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "pin",
+     "brush": "cylinder",
+     "at": [
+      -0.515,
+      0.55,
+      -0.015
+     ],
+     "size": [
+      0.06,
+      0.05,
+      0.06
+     ],
+     "color": "#33343a",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x"
+    }
+   ]
+  }
+ ]
+}

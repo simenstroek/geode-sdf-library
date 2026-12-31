@@ -20,9 +20,12 @@ class Bird(Base):
     def tube(s, n, pts, c, into=None, blend=.02):
         "(px, py, x in pixels, radius in pixels)"
         (s.horn if into is None else into).append(T(n, [(*s.p(px, py, x=x/100), r/100) for px, py, x, r in pts], c, blend))
-    def foot(s, n, x, path, c, toes, tr, web=None, claw=None):
+    def foot(s, n, x, path, c, toes, tr, web=None, claw=None, thigh=None):
         "path: (px, py, r) hip to foot; toes: (pixels forward(-)/back(+), pixels sideways) from the foot"
-        s.tube(n, [(px, py, x, r) for px, py, r in path], c)
+        (px0, py0, r0), (px1, py1, r1) = path[0], path[1]      # feathered to half way down to the joint
+        mx, my = (px0+px1)/2, (py0+py1)/2
+        s.tube(f"{n}_thigh", [(px0, py0-20, x*.8, r0), (mx, my, x, r1*1.35)], thigh or s.c, into=s.coat, blend=.08)
+        s.tube(n, [(mx, my, x, r1*1.05), *[(px, py, x, r) for px, py, r in path[1:]]], c)
         fx, fy, fr = path[-1]; g = s.gy
         for j, (dz, dx) in enumerate(toes):
             s.tube(f"{n}_t{j}", [(fx, fy, x, fr), (fx+dz*.55, g-tr*1.15, x+dx*.6, tr*1.1), (fx+dz, g-tr*.7, x+dx, tr*.7)], c)
@@ -97,8 +100,8 @@ def emu():
     b.beak("lower", [(232, 134, 13), (196, 143, 8), (172, 148, 4)], "#6c6870")
     b.eye((243, 112), 15, ring="#3a3438", iris="#8a3a14", pupil="#100a08")
     toes = [(-100, 0), (-68, 52), (-68, -52)]
-    b.foot("legr", 80, [(560, 520, 52), (606, 655, 26), (612, 760, 18), (616, 848, 21)], leg, toes, 17, claw="#4a403a")
-    b.foot("legl", -80, [(430, 520, 52), (486, 650, 26), (462, 750, 18), (448, 835, 21)], leg, toes, 17, claw="#4a403a")
+    b.foot("legr", 80, [(560, 520, 52), (606, 655, 26), (612, 760, 18), (616, 848, 21)], leg, toes, 17, claw="#4a403a", thigh=tan)
+    b.foot("legl", -80, [(430, 520, 52), (486, 650, 26), (462, 750, 18), (448, 835, 21)], leg, toes, 17, claw="#4a403a", thigh=tan)
     return b.fin(1.42, "Emu: tall flightless bird with a shaggy drooping brown body, long thin pale blue-grey neck, small dark-capped head and long bare legs.", ["emu bird", "bird"], ("farm",))
 
 
@@ -124,8 +127,8 @@ def cassowary():
     b.beak("lower", [(218, 238, 14), (182, 240, 9), (158, 240, 5)], "#4c4a54")
     b.eye((240, 192), 17, ring="#1c2830", iris="#b4701c", pupil="#100a08")
     toes = [(-105, 0), (-70, 56), (-70, -56)]
-    b.foot("legr", 85, [(590, 560, 62), (604, 665, 33), (592, 770, 24), (586, 852, 27)], leg, toes, 21, claw="#3c3430")
-    b.foot("legl", -85, [(470, 560, 62), (492, 660, 33), (465, 750, 24), (445, 832, 27)], leg, toes, 21, claw="#3c3430")
+    b.foot("legr", 85, [(590, 560, 62), (604, 665, 33), (592, 770, 24), (586, 852, 27)], leg, toes, 21, claw="#3c3430", thigh=bk)
+    b.foot("legl", -85, [(470, 560, 62), (492, 660, 33), (465, 750, 24), (445, 832, 27)], leg, toes, 21, claw="#3c3430", thigh=bk)
     return b.fin(1.46, "Cassowary: heavy black hair-feathered body, bright blue bare neck with two red wattles, turquoise face and a tall horn casque on the head.", ["cassowary bird", "bird"], ("forest",))
 
 
@@ -143,6 +146,7 @@ def roadrunner():
     b.dots("speck", cr, [(188, 262), (210, 245), (233, 258), (256, 270)], 7, sink=.4)
     b.wing("cov", (335, 455), (540, 510), 100, br, th=.2)
     b.wing("pri", (430, 505), (650, 548), 56, dk, th=.16, x=(.6, .22))
+    b.tube("tailcore", [(545, 472, 0, 34), (740, 335, 0, 17), (905, 208, 0, 11)], br, into=b.coat)
     b.tail("tail", (545, 475), (925, 195), 70, br, th=.3, long=1.08)
     b.tail("tail_s", (550, 495), (905, 245), 52, navy, th=.27, xa=6, xb=7)
     b.tail("tail_w", (555, 510), (880, 292), 40, cr, th=.25, xa=2, xb=2)
@@ -153,8 +157,8 @@ def roadrunner():
     b.beak("upper", [(135, 315, 19), (90, 316, 13), (38, 334, 6)], "#5c585c")
     b.beak("lower", [(140, 332, 11), (96, 334, 8), (55, 337, 5)], "#8c807c")
     b.eye((192, 311), 17, ring="#e8dcc0", iris="#b07c20", pupil="#100a08")
-    b.foot("legl", -48, [(385, 550, 38), (388, 650, 20), (330, 700, 14), (250, 758, 15)], leg, [(-72, 16), (-55, -26), (70, 10)], 11)
-    b.foot("legr", 48, [(490, 545, 38), (545, 610, 20), (562, 690, 15), (592, 748, 15)], leg, [(52, 20), (40, -20), (-40, 0)], 11)
+    b.foot("legl", -48, [(385, 550, 38), (388, 650, 20), (330, 700, 14), (250, 758, 15)], leg, [(-72, 16), (-55, -26), (70, 10)], 11, thigh=cr)
+    b.foot("legr", 48, [(490, 545, 38), (545, 610, 20), (562, 690, 15), (592, 748, 15)], leg, [(52, 20), (40, -20), (-40, 0)], 11, thigh=cr)
     return b.fin(.56, "Greater roadrunner running: slim streaked brown bird leaning forward, shaggy crest, long dark bill, very long raised tail, long legs in stride.", ["road runner", "bird"], ("farm",))
 
 
@@ -183,8 +187,8 @@ def partridge():
     b.beak("lower", [(212, 192, 12), (188, 196, 7), (175, 195, 4)], "#c4b4a0")
     b.eye((258, 155), 17, ring="#4a3428")
     toes = [(-92, 0), (-66, 48), (-66, -48), (44, 0)]
-    b.foot("legr", 62, [(535, 690, 36), (545, 748, 17), (522, 835, 15), (520, 848, 15)], leg, toes, 12, claw="#5a4440")
-    b.foot("legl", -62, [(440, 690, 36), (458, 735, 17), (420, 805, 15), (410, 820, 15)], leg, toes, 12, claw="#5a4440")
+    b.foot("legr", 62, [(535, 690, 36), (545, 748, 17), (522, 835, 15), (520, 848, 15)], leg, toes, 12, claw="#5a4440", thigh=wh)
+    b.foot("legl", -62, [(440, 690, 36), (458, 735, 17), (420, 805, 15), (410, 820, 15)], leg, toes, 12, claw="#5a4440", thigh=wh)
     return b.fin(.31, "Grey partridge: round plump body, orange face, soft grey breast, chestnut bars on the white flank, mottled brown wing, short rusty tail.", ["grey partridge", "bird"], ("farm",))
 
 
@@ -216,15 +220,15 @@ def grouse():
     b.beak("lower", [(192, 238, 12), (165, 243, 7), (148, 243, 4)], "#a89880")
     b.eye((232, 200), 17, ring="#e8dcc0")
     toes = [(-95, 0), (-68, 50), (-68, -50), (44, 0)]
-    b.foot("legr", 66, [(505, 690, 38), (490, 755, 18), (472, 830, 16), (465, 848, 16)], leg, toes, 13, claw="#4a3a30")
-    b.foot("legl", -66, [(420, 690, 38), (415, 735, 18), (378, 800, 16), (362, 818, 16)], leg, toes, 13, claw="#4a3a30")
+    b.foot("legr", 66, [(505, 690, 38), (490, 755, 18), (472, 830, 16), (465, 848, 16)], leg, toes, 13, claw="#4a3a30", thigh=cr)
+    b.foot("legl", -66, [(420, 690, 38), (415, 735, 18), (378, 800, 16), (362, 818, 16)], leg, toes, 13, claw="#4a3a30", thigh=cr)
     return b.fin(.43, "Ruffed grouse: plump mottled brown bird with a pointed crest, black neck patch, barred cream belly and a broad banded fan tail.", ["ruffed grouse", "bird"], ("forest",))
 
 
 # ------------------------------------------------------------------ guinea fowl: 55 cm
 @piece("guinea_fowl")
 def guinea_fowl():
-    slate, slate2, purple, face, red, horn, wh, leg = "#4a4a56", "#34343e", "#7a507c", "#a4d0ec", "#e43c2c", "#d09a78", "#f2f0ea", "#9c847c"
+    slate, slate2, purple, face, red, horn, wh, leg = "#606070", "#484856", "#8a5c8c", "#a4d0ec", "#e43c2c", "#d09a78", "#f2f0ea", "#9c847c"
     b = Bird(868)
     b.base(slate, (220, 158, 135, 120), (512, 478, 650, 440, -10), (345, 448, 290), (275, 380, 170), (690, 560, 340, 270, -38))
     b.neck([(232, 165, 42), (248, 250, 37), (270, 320, 62), (330, 400, 110)], slate, .2)
@@ -234,11 +238,12 @@ def guinea_fowl():
     b.patch("cere", red, [(165, 130, 75, 90, 0)], .042, head=True, body=False)
     b.coat.append(T("helmet", [(*b.p(214, 120), .30), (*b.p(232, 88), .18), (*b.p(248, 70), .11)], horn, .05))
     b.wing("cov", (400, 455), (750, 575), 165, slate2, th=.24)
-    b.tail("tail", (700, 590), (860, 712), 90, slate2, th=.2)
+    b.tail("tail", (700, 590), (855, 708), 100, slate2, th=.32)
+    b.tube("tailcore", [(700, 600, 0, 45), (845, 698, 0, 11)], slate2, into=b.coat)
     rows = []
     for k, (y, x0, x1) in enumerate(((310, 390, 620), (348, 360, 690), (388, 330, 750), (430, 310, 780), (474, 285, 795), (518, 280, 800), (562, 305, 805), (606, 340, 800), (648, 410, 770))):
         rows.append((x0+(k % 2)*24, y, x1, 48, 0))
-    b.grid("spot", wh, rows, 8.5, sink=.35)
+    b.grid("spot", wh, rows, 9.5, sink=.82)
     b.beak("upper", [(172, 152, 30), (146, 165, 20), (116, 200, 7)], red)
     b.beak("lower", [(178, 188, 15), (150, 196, 10), (132, 200, 5)], "#d4885c")
     b.tube("wattle_r", [(182, 185, 20, 13), (190, 232, 30, 19)], red, into=b.coat)
@@ -269,8 +274,8 @@ def dove():
     b.coat.append(B("cere", b.p(170, 171), (.26, .2, .42), "#f8ece8", .03))
     b.eye((228, 156), 16, ring="#e48c84", iris="#2a1210")
     toes = [(-90, 0), (-62, 46), (-62, -46), (46, 0)]
-    b.foot("legr", 58, [(470, 660, 38), (462, 745, 18), (428, 825, 16), (422, 838, 16)], pink, toes, 13, claw="#7a4a4a")
-    b.foot("legl", -58, [(400, 665, 38), (392, 730, 18), (350, 798, 16), (340, 812, 16)], pink, toes, 13, claw="#7a4a4a")
+    b.foot("legr", 58, [(470, 660, 38), (462, 745, 18), (428, 825, 16), (422, 838, 16)], pink, toes, 13, claw="#7a4a4a", thigh=wh)
+    b.foot("legl", -58, [(400, 665, 38), (392, 730, 18), (350, 798, 16), (340, 812, 16)], pink, toes, 13, claw="#7a4a4a", thigh=wh)
     return b.fin(.31, "White dove: slim white bird with a small round head, short pale pink bill, folded pointed wings, long tail and red-pink feet.", ["white dove", "bird"], ("garden",))
 
 
@@ -295,8 +300,8 @@ def albatross():
     b.beak("lower", [(262, 185, 17), (200, 206, 13), (138, 236, 9)], "#dc9ca4")
     b.eye((311, 124), 14, ring="#6a5450", iris="#8a5424", pupil="#140c08")
     toes = [(-112, 8), (-88, 58), (-88, -50)]
-    b.foot("legr", 75, [(545, 665, 45), (548, 730, 20), (535, 820, 17), (532, 852, 19)], leg, toes, 14, web=web)
-    b.foot("legl", -75, [(440, 665, 45), (442, 710, 20), (428, 785, 17), (422, 810, 19)], leg, toes, 14, web=web)
+    b.foot("legr", 75, [(545, 665, 45), (548, 730, 20), (535, 820, 17), (532, 852, 19)], leg, toes, 14, web=web, thigh=wh)
+    b.foot("legl", -75, [(440, 665, 45), (442, 710, 20), (428, 785, 17), (422, 810, 19)], leg, toes, 14, web=web, thigh=wh)
     return b.fin(1.1, "Albatross standing: large white seabird with long folded dark brown wings, long pink hooked bill and pink webbed feet.", ["wandering albatross", "seabird", "bird"], ("harbour",))
 
 
@@ -322,7 +327,7 @@ def cormorant():
     toes = [(-118, 8), (-92, 55), (-92, -48)]
     b.foot("legr", 68, [(525, 700, 48), (522, 775, 24), (502, 835, 20), (496, 850, 22)], leg, toes, 15, web=web)
     b.foot("legl", -68, [(455, 690, 48), (455, 745, 24), (428, 795, 20), (420, 812, 22)], leg, toes, 15, web=web)
-    return b.fin(.78, "Cormorant standing upright: dark brown-black waterbird with an S-shaped neck, long hooked bill with a yellow throat, scaled wings and webbed feet.", ["cormorant bird", "bird"], ("harbour",))
+    return b.fin(.78, "Cormorant standing upright: dark brown-black waterbird with an S-shaped neck, long hooked bill with a yellow throat, scaled wings and webbed feet.", ["cormorant bird", "bird"], ("harbour",), light=.22)
 
 
 # ------------------------------------------------------------------ tern: 35 cm
@@ -344,8 +349,8 @@ def tern():
     b.beak("lower", [(212, 310, 13), (160, 316, 8), (112, 324, 4)], "#c42c24")
     b.eye((254, 263), 16, ring="#484048")
     toes = [(-72, 4), (-54, 32), (-54, -30)]
-    b.foot("legr", 45, [(466, 590, 26), (462, 660, 14), (452, 712, 12), (450, 728, 13)], red, toes, 10, web="#d8342a")
-    b.foot("legl", -45, [(415, 585, 26), (408, 640, 14), (396, 690, 12), (392, 706, 13)], red, toes, 10, web="#d8342a")
+    b.foot("legr", 45, [(466, 590, 26), (462, 660, 14), (452, 712, 12), (450, 728, 13)], red, toes, 10, web="#d8342a", thigh=wh)
+    b.foot("legl", -45, [(415, 585, 26), (408, 640, 14), (396, 690, 12), (392, 706, 13)], red, toes, 10, web="#d8342a", thigh=wh)
     return b.fin(.36, "Tern standing: slim white seabird with a black cap, sharp red bill, long pale grey pointed wings, forked tail and short red legs.", ["tern", "seabird", "bird"], ("harbour",))
 
 
@@ -382,7 +387,8 @@ def mallard():
     b.base(grey, (298, 188, 205, 160), (485, 540, 640, 325, 2), (305, 500, 265), (318, 320, 160), (680, 580, 300, 170, 10))
     b.neck([(318, 195, 70), (330, 300, 55), (318, 390, 80), (340, 480, 125)], green, .1)
     b.patch("chest", chest, [(260, 470, 250, 300, 0)], .016)
-    b.patch("ring", wh, [(325, 340, 170, 26, -8)], .03)
+    b.patch("head", green, [(298, 190, 235, 210, 0), (318, 285, 160, 100, 90)], .024, head=True)
+    b.patch("ring", wh, [(325, 340, 190, 30, -8)], .038, head=True)
     b.patch("back", br, [(580, 420, 470, 140, -14)], .022)
     b.patch("vent", bk, [(790, 590, 160, 150, 20)], .034)
     b.wing("cov", (400, 440), (760, 525), 135, br, th=.23)
@@ -398,8 +404,8 @@ def mallard():
     b.beak("nail", [(116, 270, 11), (103, 280, 8)], "#38302a")
     b.eye((279, 164), 15, ring="#3c3020")
     toes = [(-118, 6), (-90, 55), (-90, -50)]
-    b.foot("legr", 72, [(560, 690, 36), (548, 770, 21), (540, 825, 19), (532, 850, 20)], og, toes, 14, web="#e87424")
-    b.foot("legl", -72, [(455, 690, 36), (442, 750, 21), (428, 790, 19), (418, 808, 20)], og, toes, 14, web="#e87424")
+    b.foot("legr", 72, [(560, 690, 36), (548, 770, 21), (540, 825, 19), (532, 850, 20)], og, toes, 14, web="#e87424", thigh=grey)
+    b.foot("legl", -72, [(455, 690, 36), (442, 750, 21), (428, 790, 19), (418, 808, 20)], og, toes, 14, web="#e87424", thigh=grey)
     return b.fin(.58, "Mallard drake: glossy green head, yellow bill, white neck ring, chestnut breast, pale grey body, brown back, blue wing patch and orange webbed feet.", ["mallard duck", "duck", "drake", "bird"], ("farm",))
 
 
@@ -423,8 +429,8 @@ def mandarin_duck():
     b.wing("cov", (400, 440), (620, 470), 90, teal2, th=.22)
     b.wing("flank", (420, 540), (650, 590), 160, tan, th=.2)
     for sg in (1, -1):
-        b.coat.append(F(f"sail{sg}", b.p(640, 540, x=sg*.62), b.p(645, 325, x=sg*.82), 1.15, .17, og2 if sg > 0 else og2, nrm=(sg, 0, 0), long=1.06, blend=.04))
-        b.coat.append(T(f"sail_edge{sg}", [(*b.p(668, 560, x=sg*.72), .09), (*b.p(705, 430, x=sg*.8), .085), (*b.p(645, 320, x=sg*.84), .07)], wh, .02))
+        b.coat.append(F(f"sail{sg}", b.p(635, 545, x=sg*.72), b.p(645, 290, x=sg*.98), 1.4, .2, og2 if sg > 0 else og2, nrm=(sg, 0, 0), long=1.06, blend=.04))
+        b.coat.append(T(f"sail_edge{sg}", [(*b.p(668, 560, x=sg*.72), .09), (*b.p(715, 420, x=sg*.95), .09), (*b.p(645, 288, x=sg*1.0), .07)], wh, .02))
         b.coat.append(T(f"sail_blue{sg}", [(*b.p(545, 485, x=sg*.95), .09), (*b.p(605, 540, x=sg*1.0), .1), (*b.p(625, 610, x=sg*.85), .06)], teal2, .03))
     b.mk("b1", bk, [(330, 440), (285, 510), (215, 560)], [8, 23, 8], .026)
     b.mk("w1", wh, [(318, 432), (270, 500), (200, 545)], [4, 8, 4], .05)
@@ -438,8 +444,8 @@ def mandarin_duck():
     b.beak("nail", [(122, 313, 11), (110, 323, 8)], wh)
     b.eye((250, 214), 15, ring=wh)
     toes = [(-108, 6), (-82, 50), (-82, -46)]
-    b.foot("legr", 68, [(505, 690, 34), (490, 765, 20), (478, 815, 18), (472, 838, 19)], leg, toes, 13, web="#e48830")
-    b.foot("legl", -68, [(420, 690, 34), (406, 745, 20), (388, 778, 18), (380, 796, 19)], leg, toes, 13, web="#e48830")
+    b.foot("legr", 68, [(505, 690, 34), (490, 765, 20), (478, 815, 18), (472, 838, 19)], leg, toes, 13, web="#e48830", thigh=wh)
+    b.foot("legl", -68, [(420, 690, 34), (406, 745, 20), (388, 778, 18), (380, 796, 19)], leg, toes, 13, web="#e48830", thigh=wh)
     return b.fin(.46, "Mandarin duck drake: red bill, white and orange face with a long crest, purple breast with white bars, tan flanks and two upright orange sail feathers.", ["mandarin", "duck", "bird"], ("garden",))
 
 
@@ -454,8 +460,8 @@ def rockhopper_penguin():
     b.patch("black", bk, [(450, 175, 260, 165, 0)], .012, head=True)
     b.patch("front", wh, [(380, 530, 620, 330, 82), (430, 700, 260, 250, 0)], .022)
     for sg in (1, -1):
-        b.coat.append(F(f"flip{sg}", b.p(530, 325, x=sg*1.22), b.p(640, 665, x=sg*1.78), 1.05, .2, navy, nrm=(sg, .28, 0), long=1.14, blend=.05))
-        b.coat.append(T(f"flip_root{sg}", [(*b.p(520, 330, x=sg*.9), .3), (*b.p(545, 370, x=sg*1.3), .2)], navy, .15))
+        b.coat.append(F(f"flip{sg}", b.p(520, 325, x=sg*1.42), b.p(625, 670, x=sg*2.05), 1.15, .24, "#46526e", nrm=(sg, .28, 0), long=1.14, blend=.05))
+        b.coat.append(T(f"flip_root{sg}", [(*b.p(515, 325, x=sg*.9), .34), (*b.p(535, 370, x=sg*1.5), .22)], navy, .15))
         b.coat.append(T(f"brow{sg}", [(*b.p(382, 150, x=sg*.28), .085), (*b.p(455, 112, x=sg*.72), .085), (*b.p(525, 100, x=sg*.82), .08)], yl, .02))
         for i, (ex, ey, x) in enumerate(((640, 140, 1.08), (625, 100, .98), (585, 72, .82), (575, 185, 1.02))):
             b.coat.append(T(f"tuft{sg}{i}", [(*b.p(505, 105, x=sg*.75), .085), (*b.p((505+ex)/2, ey-18, x=sg*(x*.95)), .075), (*b.p(ex, ey, x=sg*x), .045)], yl, .02))
@@ -465,7 +471,7 @@ def rockhopper_penguin():
     b.eye((418, 150), 17, ring="#e8a030", iris="#8a1c10", pupil="#140806", ringw=1.4)
     toes = [(-100, 0), (-72, 52), (-72, -44)]
     for sg in (1, -1):
-        b.foot(f"leg{sg}", sg*85, [(505, 720, 65), (495, 810, 45), (470, 852, 34)], pink, toes, 20, claw="#38303a")
+        b.foot(f"leg{sg}", sg*85, [(505, 720, 65), (495, 810, 45), (470, 852, 34)], pink, toes, 20, claw="#38303a", thigh=wh)
     return b.fin(.34, "Rockhopper penguin standing upright: black head and back, white front, red bill, red eye, spiky yellow eyebrow plumes, flippers and pink feet.", ["penguin", "rockhopper", "bird"], ("harbour",))
 
 
@@ -478,9 +484,9 @@ def dodo():
     b.neck([(335, 165, 72), (348, 265, 58), (318, 370, 75), (345, 465, 130)], grey, .25)
     b.patch("front", tan, [(290, 500, 280, 340, 0), (380, 620, 300, 160, 20)], .014)
     b.patch("face", face, [(268, 180, 190, 135, -15)], .028, head=True, body=False)
-    b.wing("cov", (450, 440), (620, 545), 170, grey2, th=.32, out=.06)
+    b.wing("cov", (440, 435), (625, 545), 185, "#b4b4b8", th=.42, out=.12)
     for i, (x0, y0, x1, y1) in enumerate(((530, 430, 610, 500), (505, 480, 625, 545), (500, 530, 600, 580))):
-        b.wing(f"tip{i}", (x0, y0), (x1, y1), 46, cream, th=.2, out=.14, long=1.14)
+        b.wing(f"tip{i}", (x0, y0), (x1+25, y1+10), 56, cream, th=.3, out=.28, long=1.14)
     for n, pts, r in (("c0", [(710, 450), (770, 340), (850, 370), (865, 440)], (.36, .34, .22, .08)), ("c1", [(720, 480), (795, 400), (850, 430), (835, 500)], (.32, .28, .2, .07)),
                       ("c2", [(700, 440), (720, 350), (770, 305), (815, 330)], (.3, .26, .19, .07))):
         x = {"c0": 0, "c1": .22, "c2": -.2}[n]
@@ -489,25 +495,23 @@ def dodo():
     b.beak("upper", [(248, 165, 48), (185, 178, 36), (135, 195, 45)], bill)
     b.beak("hook", [(135, 195, 46), (105, 235, 33), (122, 288, 9)], hook)
     b.beak("lower", [(255, 215, 26), (190, 240, 20), (142, 250, 15)], "#c49c68")
-    b.mk("gape", "#6a5034", [(290, 190), (220, 215), (150, 222)], [3, 6, 4], .02)
-    b.mk("nostril", "#4a3424", [(188, 192), (196, 178), (200, 170)], [4, 7, 4], .02)
     b.eye((299, 147), 18, ring="#f0e4c8", iris="#3a2818")
     toes = [(-115, 0), (-80, 62), (-80, -58), (52, 0)]
-    b.foot("legr", 100, [(590, 640, 80), (596, 730, 34), (568, 815, 28), (562, 843, 30)], leg, toes, 22, claw="#4a3a30")
-    b.foot("legl", -100, [(460, 640, 80), (458, 715, 34), (425, 780, 28), (415, 812, 30)], leg, toes, 22, claw="#4a3a30")
+    b.foot("legr", 100, [(590, 640, 80), (596, 730, 34), (568, 815, 28), (562, 843, 30)], leg, toes, 22, claw="#4a3a30", thigh=grey)
+    b.foot("legl", -100, [(460, 640, 80), (458, 715, 34), (425, 780, 28), (415, 812, 30)], leg, toes, 22, claw="#4a3a30", thigh=grey)
     return b.fin(.92, "Dodo: plump grey bird with a huge hooked bill in a bare tan face, stubby wings, a curly white tail tuft and sturdy yellow legs.", ["dodo bird", "bird"], ("forest",))
 
 
 # ------------------------------------------------------------------ hydrangea: bush 75 cm, seven round heads of four-petalled florets
 def toothed(n, base, yaw, el, L, c):
     """Broad pointed leaf with saw teeth and a midrib groove, its tip bent down."""
-    W = L*.66; t = .013
+    W = L*.62; t = .014
     def part(n2, z0, ln, w, rib):
         k = [lens("blade", ln, w, t, c)]
         if rib: k.append(box("rib", [0, 0, ln*.5], [.008, L, ln*.9], "#c0e08a", mode="seam", blend=.005))
         return k
     near = part("near", 0, L*.8, W, True)
-    near += [ball(f"tooth{i}", [W*f, 0, L*z], [.022, t*.9, L*.15], c, rotate=[0, 38, 0], mirror="x", blend=.003) for i, (z, f) in enumerate(((.24, .43), (.38, .49), (.52, .45), (.64, .34)))]
+    near += [ball(f"tooth{i}", [W*f, 0, L*z], [.022, t*.9, L*.15], c, rotate=[0, 38, 0], mirror="x", blend=.003) for i, (z, f) in enumerate(((.36, .47), (.58, .39)))]
     tip = [lens("tip", L*.5, W*.56, t*.95, c)]
     m = mul([0, 0, 1], L*.6)
     return rolled(n, [grp("near", near), turned("far", tip, m, [28, 0, 0])], base, yaw, el, 0)
@@ -516,13 +520,13 @@ def toothed(n, base, yaw, el, L, c):
 def mophead(n, at, R, petal, body, lean, seed):
     q = random.Random(seed)
     kids = [ball("body", [0, 0, 0], [R*1.66, R*1.5, R*1.66], body)]
-    for ring, (th, num) in enumerate(((0, 1), (33, 6), (64, 9), (95, 10), (122, 7))):
+    for ring, (th, num) in enumerate(((0, 1), (44, 5), (86, 7))):
         for j in range(num):
             a = j*360/num + ring*19 + q.uniform(-4, 4)
             nv = [sn(th)*sn(a), cs(th), sn(th)*cs(a)]
             pos = [nv[0]*R*.90, nv[1]*R*.82, nv[2]*R*.90]
-            c = petal[(j + ring) % len(petal)]; sp = q.uniform(0, 90); s_ = R*(.56 if ring else .62)
-            fl = [ball("a", [0, 0, 0], [s_, s_*.24, s_*.44], c, rotate=[0, sp, 0]), ball("b", [0, 0, 0], [s_*.44, s_*.24, s_], c, rotate=[0, sp, 0])]
+            c = petal[(j + ring) % len(petal)]; sp = q.uniform(0, 90); s_ = R*.82
+            fl = [ball("a", [0, 0, 0], [s_, s_*.24, s_*.46], c, rotate=[0, sp, 0]), ball("b", [0, 0, 0], [s_*.46, s_*.24, s_], c, rotate=[0, sp, 0])]
             kids.append(turned(f"f{ring}_{j}", fl, pos, [th, a, 0]))
     return turned(n, kids, at, lean)
 
@@ -531,34 +535,34 @@ def mophead(n, at, R, petal, body, lean, seed):
 def hydrangea():
     # life size: bush 75 cm wide, 62 cm high; mop heads 20-23 cm
     blue = (["#8eaef4", "#9cbcf8", "#80a0ec"], "#5f7cc8"); lilac = (["#b695e2", "#c4a6ea", "#a886d8"], "#8466b8")
-    heads = [(-.02, .50, -.10, .115, blue), (.21, .41, -.06, .105, lilac), (-.23, .39, -.03, .10, blue), (.01, .38, .09, .12, blue),
-             (-.20, .25, .15, .102, lilac), (.18, .24, .17, .11, lilac), (.27, .28, .00, .092, blue)]
+    heads = [(-.02, .45, -.09, .125, blue), (.19, .38, -.05, .115, lilac), (-.20, .36, -.03, .112, blue), (.01, .34, .09, .128, blue),
+             (-.18, .23, .14, .11, lilac), (.17, .22, .15, .118, lilac)]
     fl, lf = [], []
     for i, (x, y, z, r, (c, b)) in enumerate(heads):
         fl.append(mophead(f"head{i}", [x, y, z], r, c, b, [z*110, 0, -x*90], i))
         lf.append(stem(f"stem{i}", [(x*.1, .02, z*.1), (x*.5, y*.55, z*.5), (x, y-.03, z)], .010, .008, m=1))
-    for i, (yaw, r0, y, el, L) in enumerate(((0, .13, .13, 4, .19), (52, .16, .15, 10, .20), (-55, .16, .16, 8, .20), (105, .15, .24, 14, .19), (-108, .15, .22, 12, .19),
-                                             (160, .14, .20, 18, .20), (-158, .14, .26, 22, .19), (25, .07, .10, -4, .18), (-28, .08, .09, -6, .17), (205, .08, .34, 30, .19))):
+    for i, (yaw, r0, y, el, L) in enumerate(((0, .14, .14, 8, .24), (50, .18, .17, 22, .25), (-52, .18, .18, 20, .25), (105, .17, .25, 26, .24), (-108, .17, .23, 24, .24),
+                                             (160, .14, .22, 30, .24), (-158, .14, .28, 34, .23), (26, .14, .09, -2, .21))):
         base = [r0*sn(yaw), y, r0*cs(yaw)]
         lf.append(rod(f"ls{i}", [0, .02, 0], add(base, mul(way(yaw, el), .02)), .008, G2, round_=1))
         lf.append(toothed(f"leaf{i}", base, yaw, el, L, [GREEN, G2, G3][i % 3]))
     return done("Hydrangea bush: seven round heads covered in small four-petalled florets, blue and violet, over broad toothed leaves, on a patch of soil.",
-                soil=mound(.27, .05, 2, 6), leaf=lf, flower=fl)
+                soil=mound(.27, .05, 2, 3), leaf=lf, flower=fl)
 
 
 # ------------------------------------------------------------------ chrysanthemum: bush 52 cm, domed heads of long curving petals
 def mum(n, at, rot, s, seed):
     q = random.Random(seed)
-    k = [ball("base", [0, .004*s, 0], [.046*s, .034*s, .046*s], "#e89c12")]
-    rings = ((14, .056, -.006, .006, .020, "#f7b420", .0062), (12, .040, .008, .028, .046, "#fbc02a", .0062), (9, .022, .022, .044, .058, "#fdcb36", .0058), (5, .009, .032, .054, .060, "#ffd648", .0055))
+    k = [ball("base", [0, .016*s, 0], [.082*s, .064*s, .082*s], "#eca416")]
+    rings = ((11, .056, -.002, .012, .022, "#f7b420", .0098), (8, .042, .030, .028, .054, "#fcc52e", .0092), (5, .020, .048, .006, .060, "#ffd648", .0090))
     for i, (num, r, ym, rt, yt, c, th) in enumerate(rings):
         for j in range(num):
             a = i*17 + j*360/num + q.uniform(-5, 5); d = [sn(a), cs(a)]
-            r_tip = [.066, .044, .019, .004][i]
+            r_tip = [.066, .028, .006][i]
             pt = lambda rr, y: [d[0]*rr*s, y*s, d[1]*rr*s]
             mid = pt(r, ym); tip = pt(r_tip, yt + (.008 if i == 0 else 0))
-            if i < 2: k.append(rod(f"p{i}_{j}a", pt(.008, ym+.004), mid, th*s, c, round_=1))
-            k.append(rod(f"p{i}_{j}b", mid if i < 2 else pt(.008, ym), tip, th*s*.92, c, round_=1))
+            if i < 1: k.append(rod(f"p{i}_{j}a", pt(.008, ym+.004), mid, th*s, c, round_=1))
+            k.append(rod(f"p{i}_{j}b", mid if i < 1 else pt(.008, ym), tip, th*s*.92, c, round_=1))
     return turned(n, k, at, rot)
 
 
@@ -568,38 +572,50 @@ def chrysanthemum():
     heads = [((-.11, .39, -.09), (14, -20, 0), .96), ((.08, .40, -.10), (14, 15, 0), .96), ((-.20, .29, .00), (28, -50, 0), .9), ((.20, .30, -.01), (28, 48, 0), .92),
              ((.00, .33, .03), (30, 0, 0), 1.05), ((-.10, .21, .13), (44, -22, 0), .96), ((.11, .21, .13), (42, 28, 0), .96)]
     fl, lf = [], []
-    for i, (at, rot, s) in enumerate(heads):
-        fl.append(mum(f"head{i}", at, rot, s*.98, i))
+    for i, (at, rot, s) in enumerate(heads[:3]+heads[4:]):
+        at = (at[0], at[1]-.035, at[2])
+        fl.append(mum(f"head{i}", at, rot, s*1.14, i))
         lf.append(stem(f"stem{i}", [(at[0]*.15, .02, at[2]*.15), (at[0]*.6, at[1]*.6, at[2]*.6-.01), (at[0], at[1]+.004, at[2]-.004)], .007, .007, m=1))
-        for j, f in enumerate((.45, .72)):
+        for j, f in enumerate((.6,) if i in (2, 3) else ()):
             p = [at[0]*f*.95, at[1]*f, at[2]*f*.95]; yaw = math.degrees(math.atan2(at[0], at[2])) + (70 if (i+j) % 2 else -70)
             lf.append(lobed(f"sl{i}_{j}", p, yaw, 8, .10, [GREEN, G2][j]))
-    for i in range(7):
-        yaw = i*360/7 + 12; base = [.05*sn(yaw), .07 + .03*(i % 2), .05*cs(yaw)]
-        lf.append(lobed(f"low{i}", base, yaw, 4, .17, [G2, "#56943a"][i % 2]))
+    for i in range(6):
+        yaw = i*360/6 + 12; base = [.05*sn(yaw), .07 + .03*(i % 2), .05*cs(yaw)]
+        lf.append(lobed(f"low{i}", base, yaw, 8 + 16*(i % 2), .21, [G2, "#56943a"][i % 2]))
         lf.append(rod(f"ls{i}", [0, .02, 0], base, .006, G2, round_=1))
     return done("Chrysanthemum bush: seven domed golden heads of long curving petals over deeply lobed leaves, on a patch of soil.",
-                soil=mound(.19, .04, 7, 6), leaf=lf, flower=fl)
+                soil=mound(.19, .04, 7, 3), leaf=lf, flower=fl)
 
 
 # ------------------------------------------------------------------ peony: bush 70 cm, ball-shaped ruffled blooms
 def petal(n, az, r0, y, el, L, W, c, roll=0, notch=True):
     """Broad cupped petal, its edge notched into waves."""
-    d = .2*L
-    k = [ball("out", [0, 0, L/2], [W, d, L], c), ball("in", [0, d*.45, L*.52], [W*.86, d*.9, L*.86], c, mode="sub")]
-    if notch: k += [ball("n0", [0, 0, L*1.02], [W*.13, d*3, L*.2], c, mode="sub"), ball("n1", [W*.27, 0, L*.93], [W*.11, d*3, L*.16], c, mode="sub", mirror="x")]
+    d = .28*L
+    k = [ball("out", [0, 0, L/2], [W, d, L], c), ball("in", [0, d*.55, L*.52], [W*.84, d*.9, L*.84], c, mode="sub")]
+    if notch: k.append(ball("n0", [0, 0, L*1.02], [W*.2, d*3, L*.22], c, mode="sub"))
     return rolled(n, k, [r0*sn(az), y, r0*cs(az)], az, el, roll)
+
+
+def tri(n, base, yaw, el, L, c, q):
+    """Three pointed leaflets on one stalk, each a single flat blade."""
+    a = add(base, mul(way(yaw, el), L*.22))
+    k = [rod("stalk", base, add(base, mul(way(yaw, el), L*.4)), .008, G2, round_=1)]
+    for i, (dy, f) in enumerate(((0, 1), (42, .82), (-42, .82))):
+        d = way(yaw+dy, el - abs(dy)*.15)
+        k.append(ball(f"l{i}", add(a, mul(d, L*f*.48)), [L*f*.34, .019, L*f], c, rotate=[round(-(el - abs(dy)*.15), 2), yaw+dy, 40*sn(yaw)]))
+    return grp(n, k)
 
 
 def bloom(n, at, rot, s, seed):
     q = random.Random(seed)
     PALE, MID, DEEP = "#fbc0d4", "#f297b6", "#e47099"
     k = [ball("cup", [0, .020*s, 0], [.075*s, .060*s, .075*s], DEEP)]
-    for i, (num, r0, y, el, L, W, c) in enumerate(((7, .012, .000, 18, .078, .072, MID), (6, .014, .010, 48, .068, .062, PALE), (6, .022, .022, 70, .050, .046, MID), (5, .010, .028, 82, .044, .036, PALE))):
+    for i, (num, r0, y, el, L, W, c) in enumerate(((6, .012, .000, 30, .080, .088, MID), (5, .016, .012, 60, .074, .078, PALE), (4, .018, .026, 80, .062, .064, MID))):
         for j in range(num):
             az = j*360/num + i*31 + q.uniform(-8, 8)
-            k.append(petal(f"p{i}_{j}", az, r0*s, y*s, el + q.uniform(-6, 6), L*s, W*s, c, q.uniform(-14, 14), i < 3))
-    k += [ball(f"stamen{j}", [.010*s*sn(j*72), .075*s, .010*s*cs(j*72)], .012*s, "#f8c430") for j in range(5)]
+            k.append(petal(f"p{i}_{j}", az, r0*s, y*s, el + q.uniform(-6, 6), L*s, W*s, c, q.uniform(-14, 14), i == 0))
+    k.append(ball("core", [0, .048*s, 0], [.070*s, .058*s, .070*s], PALE))
+    k += [ball(f"stamen{j}", [.012*s*sn(j*120), .078*s, .012*s*cs(j*120)], .016*s, "#f8c430") for j in range(3)]
     k.append(rod("eye", [0, .03*s, 0], [0, .072*s, 0], .009*s, "#f2b030", round_=1))
     return turned(n, k, at, rot)
 
@@ -611,18 +627,18 @@ def peony():
     heads = [((-.01, .48, -.09), (16, 0, 4), 1.08), ((-.24, .34, .02), (36, -40, 0), 1.0), ((.24, .32, .03), (38, 42, 0), 1.0), ((.02, .25, .16), (48, 4, 0), 1.14)]
     fl, lf = [], []
     for i, (at, rot, s) in enumerate(heads):
-        fl.append(bloom(f"bloom{i}", at, rot, s, i))
+        fl.append(bloom(f"bloom{i}", at, rot, s*1.36, i))
         lf.append(stem(f"stem{i}", [(at[0]*.12, .02, at[2]*.12), (at[0]*.55, at[1]*.6, at[2]*.55-.01), (at[0], at[1]+.012, at[2]-.006)], .011, .010, m=1))
     bud = (.23, .50, -.08)
     lf.append(stem("bud_stem", [(.02, .02, -.02), (.13, .34, -.07), bud], .008, .007, m=1))
     fl += [ball("bud", [bud[0], bud[1]+.026, bud[2]], .064, "#ee7ca4"), ball("bud_wrap", [bud[0]+.006, bud[1]+.034, bud[2]+.008], [.048, .054, .048], "#fbb0ca")]
     lf += [spoon(f"sepal{i}", [bud[0], bud[1]-.006, bud[2]], i*120+20, 55, .052, .040, .018, GREEN) for i in range(3)]
-    for i, (yaw, y, r, el) in enumerate(((0, .09, .09, 6), (58, .14, .08, 16), (118, .20, .06, 30), (178, .14, .08, 18), (238, .20, .06, 30), (300, .13, .09, 14), (30, .24, .04, 36), (-35, .23, .04, 34))):
+    for i, (yaw, y, r, el) in enumerate(((0, .09, .09, 6), (58, .14, .08, 16), (118, .20, .06, 30), (178, .14, .08, 18), (238, .20, .06, 30), (300, .13, .09, 14))):
         base = [r*sn(yaw), y, r*cs(yaw)]
-        lf.append(rod(f"ls{i}", [0, .02, 0], base, .006, G2, round_=1))
-        lf.append(leaflets(f"leaf{i}", base, yaw, el, .21, ["#4e8c3a", "#5c9c42", "#437c34"][i % 3], q))
+        lf.append(rod(f"ls{i}", [0, .02, 0], base, .009, G2, round_=1))
+        lf.append(tri(f"leaf{i}", base, yaw, el, .22, ["#4e8c3a", "#5c9c42", "#437c34"][i % 3], q))
     return done("Peony bush: four big ball-shaped ruffled pink blooms with yellow stamens and a round closed bud, over dark green leaves of three pointed leaflets, on a patch of soil.",
-                soil=mound(.22, .045, 4, 6), leaf=lf, flower=fl)
+                soil=mound(.22, .045, 4, 3), leaf=lf, flower=fl)
 
 
 # ------------------------------------------------------------------ rhubarb: 95 cm wide, red stalks with big heart leaves
@@ -632,26 +648,25 @@ def heart_leaf(n, at, yaw, el, L, c, roll, seed):
     def h(x, z):
         u = z/L
         return .10*L*abs(x/L)*1.4 - .10*L*(x/L)**2*4 - .34*L*max(u-.45, 0)**2*1.6 + .02*L
-    half = [(.10, -.10), (.28, -.11), (.40, .04), (.46, .22), (.43, .42), (.34, .62), (.20, .80), (.08, .93)]
+    half = [(.13, -.10), (.34, -.04), (.45, .20), (.42, .44), (.29, .68), (.13, .87)]
     rim = [(x, z) for x, z in half] + [(0, .99)] + [(-x, z) for x, z in reversed(half)]
     kids = []
     def disc(nm, x, z, dx, dz, lift=0, tilt=0, roll_=0, blend=.02):
         y = h(x*W, z*L) + lift
         slope = math.degrees(math.atan2(h(x*W, z*L+.01)-h(x*W, z*L-.01), .02)); side_ = math.degrees(math.atan2(h(x*W+.01, z*L)-h(x*W-.01, z*L), .02))
         return ball(nm, P(x*W, y, z*L), P(dx*L, t, dz*L), c, rotate=[round(-slope+tilt, 2), 0, round(side_+roll_, 2)], blend=blend)
-    for i, (x, z) in enumerate(((0, .16), (.20, .15), (-.20, .15), (0, .40), (.19, .40), (-.19, .40), (0, .62), (.12, .63), (-.12, .63), (0, .82))):
-        kids.append(disc(f"mid{i}", x, z, .30, .32))
+    for i, (x, z) in enumerate(((.17, .18), (-.17, .18), (0, .34), (0, .58), (0, .80))):
+        kids.append(disc(f"mid{i}", x, z, .46 if i < 4 else .28, .38 if i < 4 else .30))
     for i, (x, z) in enumerate(rim):
         w = 1 if i % 2 else -1
-        kids.append(disc(f"rim{i}", x*.86, .05+(z-.05)*.92, .19, .19, w*.022*L, w*14, w*10*(1 if x > 0 else -1), .012))
+        kids.append(disc(f"rim{i}", x*.84, .05+(z-.05)*.91, .24, .23, w*.024*L, w*14, w*10*(1 if x > 0 else -1), .012))
     def vein(nm, pts, r0):
-        q = [[x*W, h(x*W, z*L) + t*.52, z*L] for x, z in pts]
-        return [rod(f"{nm}_{j}", a, b, r0*(1 - .18*j), "#e2a890", round_=1) for j, (a, b) in enumerate(zip(q, q[1:]))]
-    kids += vein("main", [(0, -.01), (0, .22), (0, .44), (0, .66), (0, .86)], .0125)
+        q = [[x*W, h(x*W, z*L) + t*.56, z*L] for x, z in pts]
+        return [rod(f"{nm}_{j}", a, b, r0*(1 - .18*j), "#e8b8a0", round_=1) for j, (a, b) in enumerate(zip(q, q[1:]))]
+    kids += vein("main", [(0, -.01), (0, .30), (0, .60), (0, .86)], .0125)
     for sx in (1, -1):
-        kids += vein(f"v0{sx}", [(0, .06), (sx*.18, .10), (sx*.34, .14)], .0075)
-        kids += vein(f"v1{sx}", [(0, .24), (sx*.17, .36), (sx*.32, .46)], .0072)
-        kids += vein(f"v2{sx}", [(0, .48), (sx*.11, .60), (sx*.21, .71)], .0065)
+        kids += vein(f"v1{sx}", [(0, .20), (sx*.33, .40)], .008)
+        kids += vein(f"v2{sx}", [(0, .46), (sx*.23, .68)], .007)
     return rolled(n, kids, at, yaw, el, roll)
 
 
@@ -660,20 +675,20 @@ def rhubarb():
     # life size: 95 cm wide, 65 cm high; red ribbed stalks 3.5 cm thick
     lf, stalks = [], []
     RED, RED2, RIB = "#d0324e", "#b42640", "#e4687a"
-    leaves = [(-95, .24, .34, 14, .32, -22), (95, .24, .34, 12, .33, 22), (-42, .20, .27, 38, .33, -16), (42, .19, .25, 36, .33, 16), (0, .11, .27, 50, .29, 0),
-              (-148, .18, .44, 32, .33, 0), (150, .17, .46, 30, .32, 0), (182, .07, .52, 56, .30, 0)]
+    leaves = [(-92, .24, .38, 34, .32, 30), (92, .24, .38, 32, .33, -30), (-44, .20, .29, 30, .33, 12), (44, .20, .27, 28, .33, -12), (0, .12, .24, 34, .29, 0),
+              (-146, .14, .50, 56, .33, 14), (152, .13, .52, 58, .32, -14)]
     for i, (yaw, r, h, el, L, roll) in enumerate(leaves):
         v = way(yaw, 0); base = [v[0]*r*.8, h, v[2]*r*.8]
         foot = [v[0]*.03, .015, v[2]*.03]
         mid = [v[0]*(.03 + r*.28), h*.62, v[2]*(.03 + r*.28)]
         pts = [tuple(foot), tuple(mid), tuple(add(base, [0, -.004, 0]))]
-        stalks.append(stem(f"stalk{i}", pts, .019, .012, RED if i % 2 else RED2))
+        stalks.append(stem(f"stalk{i}", pts, .019, .012, RED if i % 2 else RED2, m=1))
         off = [v[0]*.012, .001, v[2]*.012]
-        stalks.append(stem(f"rib{i}", [tuple(add(p, off)) for p in pts], .008, .005, RIB))
+        stalks.append(stem(f"rib{i}", [tuple(add(p, off)) for p in pts], .008, .005, RIB, m=1))
         lf.append(heart_leaf(f"leaf{i}", base, yaw, el, L*1.04, ["#56a03a", "#66ae44", "#4a9034"][i % 3], roll, i))
     stalks.append(ball("crown", [0, .028, 0], [.115, .058, .115], "#b84c5c"))
     return done("Rhubarb plant: thick red ribbed stalks fanning from a crown, each carrying a big heart-shaped leaf with a wavy edge and pale red veins, on a patch of soil.",
-                soil=mound(.18, .042, 33, 8), leaf=lf, extra=[("Vegetable", "vegetable", stalks)])
+                soil=mound(.18, .042, 33, 3), leaf=lf, extra=[("Vegetable", "vegetable", stalks)])
 
 
 run(__file__)

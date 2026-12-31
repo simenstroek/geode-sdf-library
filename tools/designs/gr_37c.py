@@ -391,21 +391,20 @@ def childs_chair():
 @piece("lotus")
 def lotus():
     # 55 cm high: open flower of three rings of spoon petals round a seed head, a closed bud, a raised wavy leaf, a floating leaf, root
-    PINK, PALE = "#f7a8c4", "#fccfdd"
-    def spoon(L, W, D, c, t=.013):
-        a, b = L*.52, W/2; R = (a*a+b*b)/(2*b)
-        k = [ball("out", P(L*.51, 0, 0), P(L*1.05, 2*D, W*1.04), c),
-             ball("in", P(L*.51, t*.25, 0), P(L*1.05-2.2*t, 2*D-2*t, W*1.04-2*t), c, mode="sub"),
-             bx("lid", -L*.1, L*1.1, .0, D*1.2, -W, W, c, mode="sub"),
-             grp("point", [cyl("a", P(a, 0, R-b), R, 4*D, c), cyl("b", P(a, 0, b-R), R, 4*D, c, mode="intersect"), bx("end", -L, L*.95, -3*D, 3*D, -W, W, c, mode="intersect")], mode="intersect"),
-             spl("keel", [[L*.66, -D*.80, 0, .007], [L*.83, -D*.54, 0, .0068], [L*.95, -.005, 0, .0065]], c, blend=.008)]
+    PINK, PALE = "#fbb4cd", "#fed9e6"
+    def spoon(L, W, D, c, t=.012):
+        a, b = L/2, W/2; R = (a*a+b*b)/(2*b); Rs = (a*a+D*D)/(2*D)   # a piece of a ball shell, cut to a pointed outline
+        k = [ball("out", P(a, Rs-D, 0), 2*Rs, c), ball("in", P(a, Rs-D, 0), 2*(Rs-t), c, mode="sub"),
+             bx("low", -L, 2*L, -2*D, D*.4, -W, W, c, mode="intersect"),
+             grp("point", [cyl("a", P(a, 0, R-b), R, 6*D, c), cyl("b", P(a, 0, b-R), R, 6*D, c, mode="intersect"), bx("end", -L, L*.955, -4*D, 4*D, -W, W, c, mode="intersect")], mode="intersect"),
+             ball("tip", P(L*.945, Rs-D-math.sqrt((Rs-t/2)**2-(L*.445)**2), 0), [.016, t, .011], c, blend=.012)]
         return [grp("spoon", k)]
     cx, cy, cz = .08, .42, 0.0
     k = [lathe("receptacle", [0, -.012, 0], [[.012, 0], [.020, .012], [.037, .058], [.035, .066]], "#e9c63a")]
     k += [ball(f"seed{i}", P(.02*cs(q)*(i > 0), .054, .02*sn(q)*(i > 0)), [.012, .008, .012], "#a88c18") for i, q in enumerate([0]+[51.4*j for j in range(7)])]
     for i in range(16):
         q = 22.5*i; k += [rod(f"fil{i}", P(.02*cs(q), .008, .02*sn(q)), P(.05*cs(q), .052, .05*sn(q)), .006, "#f7d94a", round_=1), ball(f"anther{i}", P(.05*cs(q), .054, .05*sn(q)), .015, "#f0b315")]
-    k += whorl("in", 6, 68, .040, .000, lambda i: spoon(.108, .060, .024, PALE), a0=10)
+    k += whorl("in", 6, 68, .040, .000, lambda i: spoon(.104, .061, .024, PALE), a0=13)
     k += whorl("mid", 7, 42, .034, -.006, lambda i: spoon(.138, .068, .028, PINK), a0=32)
     k += whorl("out", 8, 12, .022, -.012, lambda i: spoon(.160, .070, .028, PINK), a0=12)
     k += [ball("cushion", [0, -.008, 0], [.075, .032, .075], PINK)]

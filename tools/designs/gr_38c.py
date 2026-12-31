@@ -63,7 +63,7 @@ def hoopoe():
         bars.append(box(f"bar{i}", R(b.p(px, py)), [5, t/100*1.05, 2.3 if i < 2 else 1.5], wh, rotate=[-18 if i < 2 else a-4, 0, 0]))
     b.over.append(patches("bars", wing, bars, wh, .02, blend=0))
     b.over.append(patches("shoulder", wing[:2], [box("sh", R(b.p(420, 500)), [5, .62, 1.5], tan, rotate=[-12, 0, 0])], "#bd8c68", .028, blend=0))
-    b.tail("tail", (665, 720), (915, 865), 90, bk, th=.16, long=1.1)
+    b.tail("tail", (665, 720), (905, 848), 90, bk, th=.18, long=1.02)
     b.over.append(patches("tailband", b.coat[-1:], [box("tb", R(b.p(792, 800)), [5, 1.2, .34], wh, rotate=[-35, 0, 0])], wh, .03, blend=0))
     b.mk("cheek", "#b87445", [(345, 345), (375, 370), (405, 372)], [5, 9, 4], .012)
     b.beak("upper", [(312, 322, 17), (225, 335, 11), (155, 360, 7), (100, 386, 4.5)], "#6c6a70")
@@ -160,31 +160,31 @@ def baby_bird():
     b = Bird2(880)
     b.base(down, (405, 305, 300, 270), (495, 545, 370, 300, 25), (430, 530, 290), (430, 420, 220), (610, 590, 220, 170, -10))
     b.patch("back", back, [(580, 440, 330, 180, 30), (450, 190, 260, 120, 5)], .014, head=True)
-    b.patch("belly", pink, [(355, 610, 250, 250, 0, 4.4)], .028)
+    b.patch("belly", pink, [(355, 585, 260, 260, 0, 4.4)], .028)
     b.patch("face", cream, [(345, 340, 190, 150, 0)], .036, head=True, body=False)
     for sg in (1, -1):
         b.tube(f"wing{sg}", [(495, 470, 62, sg*112), (600, 520, 56, sg*142), (665, 590, 24, sg*125)], back, .05)
         b.tube(f"wtip{sg}", [(520, 535, 26, sg*135), (610, 565, 22, sg*152), (680, 610, 10, sg*125)], "#8a714f", .02)
-        b.tube(f"tuft{sg}", [(455, 185, 26, sg*30), (500, 140, 14, sg*42), (545, 130, 7, sg*52)], back, .05)
     b.tube("tail", [(640, 580, 60), (730, 540, 35), (770, 500, 14)], back, .08)
     b.mk("eyestripe", "#6e553c", [(420, 280), (460, 285), (505, 300)], [8, 14, 6], .02)
     # open bill: two wedges apart, a red throat between
     b.horn += [T("upper", [(*b.p(312, 300), .50), (*b.p(235, 262), .24), (*b.p(185, 245), .07)], beak, 0),
                T("lower", [(*b.p(318, 380), .40), (*b.p(250, 400), .20), (*b.p(205, 415), .06)], "#d8854a", 0),
-               B("gape", b.p(312, 340), (.80, .78, .72), mouth)]
+               B("gape", b.p(290, 340), (.84, .80, .86), mouth)]
     b.horn += [T("corner", [(*b.p(230, 268, x=.14), .07), (*b.p(290, 318, x=.44), .12), (*b.p(245, 395, x=.12), .07)], "#f2c45a", .03, mirror="x")]
     b.eye((390, 262), 34, ring="#c9b38c")
     # the nest
-    nest = [lathe("bowl", R(b.p(495, 650)), [[1.3, -2.2], [2.45, -1.75], [2.95, -.6], [3.05, .25], [2.75, .5]], st2),
-            lathe("hollow", R(b.p(495, 650)), [[.6, -1.05], [1.9, -.55], [2.45, .3], [2.6, .9]], st2, mode="sub")]
+    nest = [lathe("bowl", R(b.p(495, 705)), [[.9, -1.75], [1.9, -1.55], [2.6, -1.05], [2.95, -.4], [2.98, .1], [2.75, .4]], st2),
+            lathe("hollow", R(b.p(495, 705)), [[.6, -1.05], [1.9, -.55], [2.45, .2], [2.6, .8]], st2, mode="sub")]
+    nest.append(B("bedding", b.p(495, 745), (4.7, 1.7, 4.7), "#c2a26e", .1))
     rng = np.random.default_rng(4)
-    c = A(b.p(495, 650))
-    for i in range(16):
-        a0 = i*math.tau/16*3+rng.uniform(-.3, .3); y0 = [-1.7, -1.1, -.5, .05, .35][i % 5]; rr = [2.45, 2.85, 3.05, 3.05, 2.85][i % 5]
+    c = A(b.p(495, 705))
+    for i in range(22):
+        a0 = i*math.tau/16*3+rng.uniform(-.3, .3); y0 = [-1.5, -1.05, -.55, -.1, .25][i % 5]; rr = [2.15, 2.7, 2.95, 3.0, 2.85][i % 5]
         pts = []
         for j in range(4):
             a = a0+j*.55; q = rr+(.22 if j == 3 else .06)
-            pts.append((*(c+A((q*math.sin(a), y0+rng.uniform(-.2, .2)+j*.08, q*math.cos(a)))), .14 if j < 3 else .08))
+            pts.append((*(c+A((q*math.sin(a), y0+rng.uniform(-.2, .2)+j*.11, q*math.cos(a)))), .14 if j < 3 else .08))
         nest.append(T(f"twig{i}", pts, st if i % 3 else "#c2a26e", .02))
     about, out, tags = b.done2(.14, "Nestling in a twig nest: big downy head with the yellow-edged bill wide open, a bare pink round belly, small wing stubs and a short tuft of tail.", ["nestling", "chick in nest"], extra=[("Straw", "straw", nest, .9, False)])
     return about, out, tags
@@ -197,7 +197,7 @@ def crested_parakeet():
     b.base(gr, (255, 345, 215, 200), (375, 580, 410, 250, 45), (300, 520, 240), (290, 430, 200), (490, 700, 240, 130, 30))
     b.patch("breast", pg, [(270, 500, 250, 220, -20)], .014, head=True)
     b.patch("face", ye, [(215, 345, 220, 180, 25)], .028, head=True)
-    b.mk("cheek", og, [(280, 358), (290, 360), (300, 362)], [20, 33, 20], .03)
+    b.patch("cheek", og, [(290, 360, 68, 66, 0)], .045, head=True, body=False)
     for i, (tx, ty, x) in enumerate(((193, 72, 0), (240, 95, 12), (278, 140, -12), (288, 190, 16), (292, 235, -16), (210, 120, -6), (255, 150, 4))):
         base = (185+i*11 if i < 5 else 200+(i-5)*30, 285)
         b.tube(f"crest{i}", [(*base, 27, x*.4), (base[0]*.4+tx*.6-12, base[1]*.4+ty*.6, 15, x*.8), (tx, ty, 5.5, x)], ye if i % 2 == 0 else "#d8dc62", .03)
@@ -257,18 +257,18 @@ def hummingbird_at_flower():
 # ================================================================ fish
 class Fish:
     """rows: (px, top py, bottom py, half width px) from nose to tail root. bend: how far (units) the tail swings to -x."""
-    def __init__(s, gy, rows, c, bend=0, blend=.10, levels=3, b0=260, b1=880):
-        s.gy, s.rows, s.c, s.amp, s.b0, s.b1 = gy, rows, c, bend, b0, b1
+    def __init__(s, gy, rows, c, bend=0, blend=.10, levels=3, b0=260, b1=880, wide=False):
+        s.gy, s.rows, s.c, s.amp, s.b0, s.b1, s.wide = gy, rows, c, bend, b0, b1, False
         s.fins, s.over, s.teeth, s.eyes, s.cuts = [], [], [], [], []
         lv = lambda k: [0] if k == 1 else list(np.linspace(-1, 1, k))
-        wide = any(w > (bt-tp)/2*1.15 for _, tp, bt, w in rows)
         s.core = []
         for i, f in enumerate(lv(levels)):
+            s.wide = False
             for j, g in enumerate((-1, 1) if wide else (0,)):
                 pts = []
                 for px, tp, bt, w in rows:
                     h, w_ = (bt-tp)/200, w/100; r = min(h, w_)
-                    pts.append((s.bend(px)+g*(w_-r), (s.gy-(tp+bt)/2)/100+f*(h-r), (483-px)/100, r*(1 if f == 0 else .94)))
+                    pts.append((s.bend(px)+g*max(0, w_-r), (s.gy-(tp+bt)/2)/100+f*(h-r), (483-px)/100, r*(1 if f == 0 else .94)))
                 s.core.append(spl(f"body{i}{j}", pts, c, blend if (i or j) else 0))
     def bend(s, px):
         t = min(1.15, max(0, (px-s.b0)/(s.b1-s.b0))); return -s.amp*t*t
@@ -300,7 +300,7 @@ class Fish:
         P_ = np.array([-tip[0]/100, tip[1]/100/max(.35, cs_)]); Bq = np.array([-rear[0]/100, rear[1]/100])
         sh = blade(n+"_b", np.array([0., 0]), P_, Bq, t, c, bulge, sag)
         g = grp(n+"_at", [sh], at=R((x, (s.gy-root_py)/100, (483-root_px)/100)), rotate=[0, 0, -(180-splay)])
-        s.fins.append(grp(n, [g], mirror="x"))
+        s.fins.append(grp(n+"_bent", [grp(n, [g], mirror="x")], at=R((s.bend(root_px+20), 0, 0))))
     def eye(s, px, py, r, iris="#14171a", white=None, rim=None):
         P, N = s.hit(px, py); r_ = r/100; n = unit(N+A((0, 0, .15))); q = P-n*r_*.35
         k = dict(mirror="x")
@@ -323,13 +323,14 @@ class Fish:
     def spots(s, n, c, pts, r):
         "small dark or pale dots lying in the skin (pixels)"
         H = Hide(s.core)
-        P, N = H.hits([side(1)(*s.zy(*p)) for p in pts])
-        for i, (p, q) in enumerate(zip(P, N)):
-            rr = r[i % len(r)] if isinstance(r, (list, tuple)) else r
-            s.over.append(ball(f"{n}{i}", R(p-q*(rr/100*.55-.015)), R([rr*2/100]*3), c, mirror="x"))
+        for sg, m in ((1, "r"), (-1, "l")):
+            P, N = H.hits([side(sg)(*s.zy(*p)) for p in pts])
+            for i, (p, q) in enumerate(zip(P, N)):
+                rr = r[i % len(r)] if isinstance(r, (list, tuple)) else r
+                s.over.append(ball(f"{n}{m}{i}", R(p-q*(rr/100*.55-.015)), R([rr*2/100]*3), c))
     def done(s, length, about, aka, head=(150, 420, 120), span=2, setting=("harbour",), flesh=.10):
         coat = [*s.core, *s.over, *s.fins, *s.cuts]
-        layers = [("Fish", "fish", inflate(s.core, -flesh, "#d98c80"), .6, False), ("Skin", "skin", coat, .42, True), ("Eyes", "obsidian", s.eyes, .1, False)]
+        layers = [("Fish", "fish", inflate(s.core if s.wide else [s.core[len(s.core)//2]], -flesh, "#d98c80"), .6, False), ("Skin", "skin", coat, .42, True), ("Eyes", "obsidian", s.eyes, .1, False)]
         if s.teeth: layers.append(("Bone_teeth", "bone", s.teeth, .35, False))
         lo, hi = bounds(solid([*s.core, *[x for x in s.over if x["name"].startswith(("film", "lyre"))], *s.fins])); k = length/(hi[span]-lo[span])
         off = A((-(lo[0]+hi[0])/2, -lo[1], -(lo[2]+hi[2])/2))
@@ -343,7 +344,8 @@ def blade(n, A_, P_, B_, t, c, bulge=.05, sag=.06):
     def out(a, b, other):
         e = b-a; nr = np.array([-e[1], e[0]])/np.linalg.norm(e); return nr if nr@(other-(a+b)/2) < 0 else -nr
     nf = out(A_, P_, B_); inward = (m-P_)/ln
-    pts = [A_, P_, B_, A_+inward*.14*ln, B_+inward*.14*ln]+[A_+(P_-A_)*u+nf*bulge*ln*4*u*(1-u) for u in (.25, .5, .75)]
+    q_ = np.array([-inward[1], inward[0]])*t*.8
+    pts = [A_, P_+q_+inward*t*.6, P_-q_+inward*t*.6, B_, A_+inward*.14*ln, B_+inward*.14*ln]+[A_+(P_-A_)*u+nf*bulge*ln*4*u*(1-u) for u in (.25, .5, .75)]
     pts = sorted(set((round(float(q[0]), 4), round(float(q[1]), 4)) for q in pts))
     cr = lambda o, a, b: (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
     def chain(ps):
@@ -360,10 +362,10 @@ def blade(n, A_, P_, B_, t, c, bulge=.05, sag=.06):
     return grp(n, kids)
 
 # ---------------------------------------------------------------- sharks
-def shark_fins(f, c, c2, dorsal, pect, pelvic, d2, anal, up, low, t=.10, x=.55, splay=50):
+def shark_fins(f, c, c2, dorsal, pect, pelvic, d2, anal, up, low, t=.10, x=.55, splay=42):
     f.fin("dorsal", *dorsal, t, c, .08, .12)
     (rx, ry), tip, rear = pect
-    f.pair("pect", rx, ry, x, 0, (tip[0]-rx, tip[1]-ry), (rear[0]-rx, rear[1]-ry), splay, t*.85, c2, .07, .08)
+    f.pair("pect", rx, ry, x, 0, (tip[0]-rx, tip[1]-ry), (rear[0]-rx, rear[1]-ry), splay, t*.85, c2, .08, .08)
     (rx, ry), tip, rear = pelvic
     f.pair("pelv", rx, ry, x*.45, 0, (tip[0]-rx, tip[1]-ry), (rear[0]-rx, rear[1]-ry), 30, t*.65, c2)
     f.fin("dorsal2", *d2, t*.6, c); f.fin("anal", *anal, t*.6, c)
@@ -378,7 +380,7 @@ def gills(f, x0, y0, y1, c, step=19, m=5, w=4.5):
 def great_white_shark():
     # 4.5 m: heavy spindle, pointed snout, tail lobes nearly equal, white belly with a ragged line
     g, g2, wh, dk = "#8aa2b8", "#7e96ac", "#eeeee8", "#3c4a58"
-    f = Fish(690, [(68, 460, 478, 9), (110, 437, 510, 34), (165, 414, 548, 62), (240, 390, 576, 84), (340, 365, 604, 94), (440, 360, 607, 90), (540, 376, 590, 78), (640, 414, 562, 52), (730, 444, 520, 30), (805, 458, 496, 16), (840, 464, 492, 12)], g, bend=.55)
+    f = Fish(690, [(68, 460, 478, 9), (110, 437, 510, 34), (165, 414, 548, 62), (240, 390, 576, 84), (340, 365, 604, 94), (440, 360, 607, 90), (540, 376, 590, 78), (640, 414, 562, 52), (730, 444, 520, 30), (805, 458, 496, 16), (840, 464, 492, 12)], g, bend=.55, levels=2)
     f.under(wh, [(40, 470), (120, 478), (190, 498), (270, 505), (350, 535), (430, 562), (520, 545), (620, 515), (710, 505), (800, 492), (880, 480)])
     shark_fins(f, g, g2, ((432, 372), (548, 238), (570, 384)), ((410, 540), (665, 690), (505, 548)), ((655, 558), (714, 590), (708, 545)),
                ((722, 446), (757, 408), (766, 452)), ((728, 516), (763, 545), (767, 508)), ((790, 466), (940, 305), (866, 488)), ((792, 488), (894, 610), (866, 476)), t=.11, x=.66)
@@ -394,7 +396,7 @@ def great_white_shark():
 def hammerhead_shark():
     # 3.8 m: flat wide hammer with the eyes at its ends, very tall back fin
     g, g2, wh, dk = "#a6a2aa", "#96929c", "#e8e6e1", "#47444c"
-    f = Fish(690, [(130, 444, 484, 28), (190, 425, 515, 46), (260, 405, 565, 66), (340, 380, 595, 82), (440, 362, 605, 85), (540, 385, 590, 72), (630, 420, 560, 50), (720, 455, 530, 28), (790, 476, 512, 15), (830, 484, 506, 11)], g, bend=.55)
+    f = Fish(690, [(130, 444, 484, 28), (190, 425, 515, 46), (260, 405, 565, 66), (340, 380, 595, 82), (440, 362, 605, 85), (540, 385, 590, 72), (630, 420, 560, 50), (720, 455, 530, 28), (790, 476, 512, 15), (830, 484, 506, 11)], g, bend=.55, levels=2)
     f.under(wh, [(60, 488), (180, 484), (280, 500), (360, 540), (450, 565), (540, 545), (640, 530), (730, 515), (850, 500)])
     y = (690-462)/100; z = (483-135)/100
     hw = [(1.65, z-.30, .10), (1.40, z-.08, .19), (.80, z+.02, .22), (0, z+.08, .30)]
@@ -404,7 +406,7 @@ def hammerhead_shark():
     f.over.append(ham)
     f.over.append(grp("chin", [spl("chin_w", [(x*.94, y-.19, zz-.16, r*.55) for x, yy, zz, r in pts], wh)], blend=0))
     shark_fins(f, g, g2, ((448, 372), (558, 222), (580, 390)), ((462, 560), (672, 688), (535, 550)), ((648, 562), (700, 596), (695, 550)),
-               ((712, 456), (744, 420), (750, 466)), ((716, 528), (744, 562), (746, 522)), ((778, 482), (924, 318), (858, 506)), ((780, 506), (850, 630), (856, 494)), t=.11, x=.62)
+               ((712, 456), (744, 420), (750, 466)), ((702, 512), (746, 562), (752, 508)), ((778, 482), (924, 318), (858, 506)), ((780, 506), (850, 630), (856, 494)), t=.11, x=.62)
     gills(f, 392, 455, 560, dk, step=17, w=4)
     f.line("mouth", [(205, 522), (245, 512), (280, 514), (312, 528)], 7, "#5a3438", deep=.10)
     for sg in (1,):
@@ -419,7 +421,7 @@ def hammerhead_shark():
 def tiger_shark():
     # 4 m: blunt square snout, dark upright stripes on the back
     g, g2, wh, dk, st = "#a6a4a2", "#989694", "#f0efe9", "#50525a", "#60626a"
-    f = Fish(640, [(84, 440, 476, 38), (103, 430, 494, 58), (150, 413, 522, 70), (240, 375, 553, 74), (340, 350, 570, 80), (440, 338, 572, 78), (540, 358, 555, 66), (640, 385, 525, 45), (730, 412, 485, 24), (795, 430, 466, 14), (820, 434, 462, 11)], g, bend=.55)
+    f = Fish(640, [(84, 440, 476, 38), (103, 430, 494, 58), (150, 413, 522, 70), (240, 375, 553, 74), (340, 350, 570, 80), (440, 338, 572, 78), (540, 358, 555, 66), (640, 385, 525, 45), (730, 412, 485, 24), (795, 430, 466, 14), (820, 434, 462, 11)], g, bend=.55, levels=2)
     f.under(wh, [(40, 462), (130, 470), (220, 476), (300, 492), (370, 516), (450, 525), (540, 505), (640, 482), (730, 468), (870, 455)])
     bars = []
     for i, (px, top, bot, w) in enumerate(((330, 355, 420, 12), (368, 350, 440, 17), (405, 345, 455, 13), (440, 340, 472, 19), (478, 345, 450, 13), (512, 352, 482, 20), (548, 362, 470, 13),
@@ -440,7 +442,7 @@ def tiger_shark():
 def bull_shark():
     # 2.6 m: stout, short round snout, small eyes, plain grey
     g, g2, wh, dk = "#a6b0b6", "#96a0a8", "#eceae4", "#454d55"
-    f = Fish(640, [(76, 446, 472, 20), (96, 430, 500, 52), (140, 407, 530, 78), (220, 372, 562, 98), (320, 340, 580, 110), (420, 325, 580, 110), (520, 348, 560, 90), (620, 385, 530, 60), (720, 418, 492, 28), (800, 431, 466, 15), (822, 435, 462, 12)], g, bend=.5)
+    f = Fish(640, [(76, 446, 472, 20), (96, 430, 500, 52), (140, 407, 530, 78), (220, 372, 562, 98), (320, 340, 580, 110), (420, 325, 580, 110), (520, 348, 560, 90), (620, 385, 530, 60), (720, 418, 492, 28), (800, 431, 466, 15), (822, 435, 462, 12)], g, bend=.5, levels=2)
     f.under(wh, [(30, 462), (130, 470), (220, 480), (300, 502), (380, 532), (460, 535), (560, 505), (650, 490), (740, 470), (870, 455)])
     shark_fins(f, g, g2, ((420, 335), (526, 212), (550, 352)), ((398, 520), (624, 636), (486, 528)), ((630, 530), (690, 544), (680, 508)),
                ((690, 402), (727, 372), (732, 412)), ((706, 492), (738, 504), (740, 478)), ((766, 434), (912, 278), (844, 462)), ((768, 460), (850, 562), (842, 446)), t=.11, x=.75)
@@ -456,7 +458,7 @@ def bull_shark():
 def whale_shark():
     # 9.5 m: huge, flat wide head with the mouth across the front, ridges along the back, white spots in rows
     g, g2, wh, dk, sp = "#5a7896", "#516e8c", "#d3dade", "#1d2730", "#e4ecf0"
-    f = Fish(645, [(88, 465, 522, 100), (115, 450, 540, 118), (175, 418, 572, 122), (260, 377, 595, 116), (350, 342, 598, 108), (450, 336, 586, 96), (550, 356, 552, 76), (650, 376, 512, 52), (750, 400, 458, 28), (800, 410, 442, 17), (822, 414, 438, 12)], g, bend=.6, blend=.14)
+    f = Fish(645, [(88, 465, 522, 100), (115, 450, 540, 118), (175, 418, 572, 122), (260, 377, 595, 116), (350, 342, 598, 108), (450, 336, 586, 96), (550, 356, 552, 76), (650, 376, 512, 52), (750, 400, 458, 28), (800, 410, 442, 17), (822, 414, 438, 12)], g, bend=.6, blend=.14, levels=2, wide=True)
     f.under(wh, [(30, 505), (150, 516), (250, 528), (330, 552), (420, 556), (500, 540), (600, 500), (700, 470), (870, 440)])
     shark_fins(f, g, g2, ((530, 344), (628, 250), (648, 368)), ((455, 535), (690, 642), (530, 524)), ((612, 518), (670, 540), (668, 494)),
                ((704, 390), (735, 354), (738, 398)), ((708, 465), (744, 494), (742, 452)), ((766, 412), (902, 242), (846, 436)), ((768, 434), (856, 548), (846, 420)), t=.13, x=.92)
@@ -464,18 +466,18 @@ def whale_shark():
     def grid(n, px0, px1, py0, py1, dx, dy, r, shift):
         ny, nz = int((py1-py0)/dy)+1, int((px1-px0)/dx)+1
         return grp(n, [box("dot", [0, 0, 0], R([8, r*2/100, r*2.3/100]), sp, round=1)], at=R((0, (645-(py0+py1)/2-shift*dy/2)/100, (483-(px0+px1)/2-shift*dx/2)/100)), repeat=lin(1, ny, nz, 0, dy/100, dx/100))
-    f.patch("spots_side", sp, [grid("a", 290, 760, 356, 500, 50, 40, 8, 0), grid("b", 290, 760, 356, 500, 50, 40, 6, 1)], .022)
     top = [box("rod", [0, 0, 0], [.13, 3.2, .15], sp, round=1)]
-    f.patch("spots_top", sp, [grp("t", top, at=R((0, (645-300)/100, (483-280)/100)), repeat=lin(5, 1, 9, .40, 0, .40))], .030)
+    f.patch("spots", sp, [grid("a", 290, 760, 356, 500, 50, 40, 8, 0), grid("b", 290, 760, 356, 500, 50, 40, 6, 1), grp("t", top, at=R((0, (645-300)/100, (483-280)/100)), repeat=lin(5, 1, 9, .40, 0, .40))], .025)
     for i, pts in enumerate((((300, 375), (430, 362), (560, 388), (680, 420), (790, 428)), ((330, 418), (450, 408), (580, 424), (700, 436), (790, 432)), ((250, 385), (350, 350), (450, 338), (560, 362), (680, 388)))):
-        P, N = Hide(f.core).hits([side(1)(*f.zy(*p)) for p in pts])
-        f.over.append(spl(f"ridge{i}", [(*(p+q*.01), r) for p, q, r in zip(P, N, (.02, .055, .06, .055, .02))], g2, .04, mirror="x"))
+        for sg, m in ((1, "r"), (-1, "l")):
+            P, N = Hide(f.core).hits([side(sg)(*f.zy(*p)) for p in pts])
+            f.over.append(spl(f"ridge{i}{m}", [(*(p+q*.01), r) for p, q, r in zip(P, N, (.02, .055, .06, .055, .02))], g2, .04))
     for j, (px, py) in enumerate(((600, 285), (615, 315), (580, 320), (625, 345), (868, 290), (848, 325), (820, 370), (835, 495))):
-        f.over.append(B(f"findot{j}", f.p(px, py, x=.085), (.09, .11, .11), sp, mirror="x"))
+        f.over += [B(f"findot{j}{m}", f.p(px, py, x=sg*.085), (.09, .11, .11), sp) for sg, m in ((1, "r"), (-1, "l"))]
     # the mouth: a wide flat slot across the front, with a pale lower lip
     zf = (483-88)/100; ym = (645-508)/100
     f.cuts.append(ball("mouth", R((0, ym, zf+.55)), [2.55, .34, 2.3], dk, mode="sub", blend=.04))
-    f.cuts.append(spl("lip", [(1.02, ym-.20, zf-.20, .06), (.68, ym-.22, zf+.55, .085), (0, ym-.23, zf+.82, .09), (-.68, ym-.22, zf+.55, .085), (-1.02, ym-.20, zf-.20, .06)], wh, .05))
+    f.cuts.append(spl("lip", [(.98, ym-.19, zf-.42, .06), (.72, ym-.22, zf+.02, .085), (0, ym-.23, zf+.20, .10), (-.72, ym-.22, zf+.02, .085), (-.98, ym-.19, zf-.42, .06)], wh, .05))
     gills(f, 392, 430, 545, "#22303e", step=20, w=4.5)
     f.eye(283, 515, 14, rim="#a9b6c0")
     return f.done(9.5, "Whale shark swimming: huge blue-grey body with a flat wide head and a broad mouth across the front, rows of white spots, ridges along the back, white belly.", [], head=(200, 440, 200), flesh=.16)
@@ -484,7 +486,7 @@ def whale_shark():
 @piece("manta_ray")
 def manta_ray():
     # 4.5 m across: wide curved wings with up-swept pointed tips, two head lobes round a wide mouth, long thin tail
-    bk, bk2, wh, dk = "#333f55", "#2b3547", "#dfe4e8", "#171d28"
+    bk, bk2, wh, dk = "#4d6084", "#3f5070", "#eef1f4", "#171d28"
     Y = 1.0
     def wing(c, up=0, cut=0):
         r = 4.2; x0 = .25; y0 = Y-.13+r
@@ -507,7 +509,7 @@ def manta_ray():
     tail = [spl("tail", [(0, Y+.08, -1.05, .085), (0, Y+.12, -1.55, .052), (.08, Y+.26, -2.20, .040), (.20, Y+.45, -2.85, .030)], bk2, .05),
             grp("dorsal", [blade("d", (-.62, Y+.14), (-1.08, Y+.58), (-1.02, Y+.12), .045, bk2, .10, .12)])]
     # pale shoulder marks lying in the back, pale belly
-    shoulder = patches("shoulder", hump[:2], [ball("s", [.36, Y+.40, .30], [.40, .8, .78], wh, rotate=[0, 35, 0], mirror="x"), ball("s2", [.55, Y+.40, .02], [.56, .8, .26], wh, rotate=[0, -12, 0], mirror="x")], wh, .012, blend=0)
+    shoulder = patches("shoulder", hump[:2], [ball("s", [.38, Y+.40, .25], [.56, .8, 1.05], wh, rotate=[0, 35, 0], mirror="x"), ball("s2", [.68, Y+.40, -.10], [.80, .8, .40], wh, rotate=[0, -12, 0], mirror="x")], wh, .012, blend=0)
     belly = patches("belly", hump, [box("low", [0, Y-.55, 0], [6, .96, 6], wh)], wh, .010, blend=0)
     wing_belly = grp("wing_belly", [grp("w", wing(wh, up=.0), mirror="x"), grp("lowhalf", [cyl("o", R([.25, Y-.13+4.2, 0]), 4.22, 6, wh, axis="z", round=0), cyl("i", R([.25, Y-.13+4.2, 0]), 4.14, 7, wh, axis="z", mode="sub", round=0)], mode="intersect")]) if False else None
     gill = [spl(f"gill{i}", [(.16, Y-.215, .42-.17*i, .022), (.30, Y-.215, .39-.17*i, .030), (.44, Y-.185, .40-.17*i, .022)], "#8e98a4", 0, mode="sub", mirror="x") for i in range(5)]
@@ -523,7 +525,7 @@ def manta_ray():
 def rays(f, n, centre, tips, c, x, r=3.5):
     "a few ray grooves on a flat fin: from centre to each tip (pixels), on the faces x units out"
     for i, tp in enumerate(tips):
-        f.fins.append(rod(f"{n}{i}", f.p(*centre, x=x), f.p(*tp, x=x), r/100, c, round_=1, mode="sub", mirror="x"))
+        f.fins += [rod(f"{n}{i}{m}", f.p(*centre, x=sg*x), f.p(*tp, x=sg*x), r/100, c, round_=1, mode="sub") for sg, m in ((1, "r"), (-1, "l"))]
 
 @piece("clownfish")
 def clownfish():
@@ -547,7 +549,7 @@ def clownfish():
     fin3("soft_d", 598, 340, 125, 190, -28, .17, out=(8, -16))
     fin3("anal", 590, 555, 105, 180, 22, .17, out=(8, 14))
     for i, a in enumerate((-58, -20, 18, 52)):
-        f.fins.append(rod(f"ray{i}", f.p(712, 450, x=.09), f.p(712+125*math.cos(math.radians(a)), 450+105*math.sin(math.radians(a)), x=.09), .045, og2, round_=1, mode="sub", mirror="x"))
+        f.fins += [rod(f"ray{i}{sg+1}", f.p(712, 450, x=sg*.09), f.p(712+125*math.cos(math.radians(a)), 450+105*math.sin(math.radians(a)), x=sg*.09), .045, og2, round_=1, mode="sub") for sg in (1, -1)]
     f.fins.append(flat("spiny", f.p(400, 285), .15, .95, 1.55, og, rx=10, rnd=.3))
     for i, (px, py) in enumerate(((350, 232), (380, 220), (410, 222), (440, 236), (464, 255))):
         f.fins.append(rod(f"spine{i}", f.p(px+18, py+55), f.p(px, py), .075, og2, round_=1))
@@ -645,7 +647,7 @@ def trout():
                                                                   (585, 385), (610, 408), (632, 390), (660, 412), (690, 405), (725, 418), (750, 440), (770, 415), (340, 475), (420, 468), (510, 478), (600, 470), (680, 465), (300, 455))]
     f.spots("spot", dk, pts, [5, 4, 5.5])
     for j, (px, py) in enumerate(((505, 300), (525, 322), (482, 322), (548, 336), (825, 410), (850, 385), (852, 440), (850, 500), (828, 470), (868, 355), (866, 520))):
-        f.over.append(B(f"findot{j}", f.p(px, py, x=.075), (.06, .085, .085), dk, mirror="x"))
+        f.over += [B(f"findot{j}{m}", f.p(px, py, x=sg*.075), (.06, .085, .085), dk) for sg, m in ((1, "r"), (-1, "l"))]
     f.eye(165, 430, 16, white="#c8b060", rim="#6c6a48")
     return f.done(.45, "Rainbow trout: slim body with an olive back, pink side stripe and cheek, many small dark spots on back, back fin and square-cut tail, orange lower fins.", [], head=(165, 395, 110), flesh=.08)
 
