@@ -1,0 +1,899 @@
+{
+ "about": "Viking helmet: iron bowl with riveted bands, nose guard, top spike and two curved horns",
+ "tags": {
+  "schema": 1,
+  "is": "viking_helmet",
+  "mount": "surface",
+  "layers": {
+   "Iron": {
+    "material": "iron",
+    "hollow": true
+   },
+   "Iron_bands": {
+    "material": "iron",
+    "hollow": true
+   },
+   "Steel_rivets": {
+    "material": "steel"
+   },
+   "Horn": {
+    "material": "horn"
+   },
+   "Horn_tips": {
+    "material": "horn"
+   }
+  },
+  "sockets": {
+   "worn": {
+    "fits": "head",
+    "at": [
+     0.0,
+     0.07,
+     0.0
+    ],
+    "size": 0.208
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "bowl",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.042,
+        0
+       ],
+       "profile": [
+        [
+         0.112,
+         0
+        ],
+        [
+         0.111,
+         0.035
+        ],
+        [
+         0.1,
+         0.08
+        ],
+        [
+         0.074,
+         0.12
+        ],
+        [
+         0.04,
+         0.143
+        ],
+        [
+         0.006,
+         0.152
+        ]
+       ],
+       "color": "#a6aab0",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.042,
+        0
+       ],
+       "profile": [
+        [
+         0.105,
+         -0.01
+        ],
+        [
+         0.104,
+         0.035
+        ],
+        [
+         0.093,
+         0.078
+        ],
+        [
+         0.068,
+         0.114
+        ],
+        [
+         0.035,
+         0.136
+        ],
+        [
+         0.004,
+         0.143
+        ]
+       ],
+       "color": "#a6aab0",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iron_bands",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "crest",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.042,
+        0
+       ],
+       "profile": [
+        [
+         0.116,
+         0
+        ],
+        [
+         0.115,
+         0.035
+        ],
+        [
+         0.10400000000000001,
+         0.08
+        ],
+        [
+         0.078,
+         0.124
+        ],
+        [
+         0.044,
+         0.147
+        ],
+        [
+         0.01,
+         0.156
+        ]
+       ],
+       "color": "#80848b",
+       "blend": 0
+      },
+      {
+       "name": "strip",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.15,
+        0.0
+       ],
+       "size": [
+        0.028,
+        0.3,
+        0.4
+       ],
+       "color": "#80848b",
+       "round": 0,
+       "blend": 0,
+       "mode": "intersect"
+      },
+      {
+       "name": "in",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.042,
+        0
+       ],
+       "profile": [
+        [
+         0.105,
+         -0.01
+        ],
+        [
+         0.104,
+         0.035
+        ],
+        [
+         0.093,
+         0.078
+        ],
+        [
+         0.068,
+         0.114
+        ],
+        [
+         0.035,
+         0.136
+        ],
+        [
+         0.004,
+         0.143
+        ]
+       ],
+       "color": "#80848b",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "brow",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "o",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.042,
+        0
+       ],
+       "profile": [
+        [
+         0.1165,
+         0
+        ],
+        [
+         0.1155,
+         0.032
+        ]
+       ],
+       "color": "#80848b",
+       "blend": 0
+      },
+      {
+       "name": "i",
+       "brush": "lathe",
+       "at": [
+        0,
+        0.042,
+        0
+       ],
+       "profile": [
+        [
+         0.105,
+         -0.01
+        ],
+        [
+         0.104,
+         0.045
+        ]
+       ],
+       "color": "#80848b",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "nasal",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "stock",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.027,
+        0.1135
+       ],
+       "size": [
+        0.032,
+        0.054,
+        0.011
+       ],
+       "color": "#80848b",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "edge1",
+       "brush": "cube",
+       "at": [
+        -0.20167,
+        0.05865,
+        0.1135
+       ],
+       "size": [
+        0.432,
+        0.432,
+        0.432
+       ],
+       "color": "#80848b",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        171.573
+       ],
+       "mode": "intersect"
+      },
+      {
+       "name": "edge3",
+       "brush": "cube",
+       "at": [
+        0.20167,
+        0.05865,
+        0.1135
+       ],
+       "size": [
+        0.432,
+        0.432,
+        0.432
+       ],
+       "color": "#80848b",
+       "round": 0,
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        8.427
+       ],
+       "mode": "intersect"
+      }
+     ]
+    },
+    {
+     "name": "spike",
+     "brush": "lathe",
+     "at": [
+      0,
+      0.188,
+      0
+     ],
+     "profile": [
+      [
+       0.018,
+       0
+      ],
+      [
+       0.016,
+       0.01
+      ],
+      [
+       0.008,
+       0.02
+      ],
+      [
+       0.002,
+       0.058
+      ]
+     ],
+     "color": "#80848b",
+     "blend": 0
+    },
+    {
+     "name": "cup-1",
+     "brush": "cylinder",
+     "from": [
+      -0.096,
+      0.1,
+      0.0
+     ],
+     "to": [
+      -0.134,
+      0.102,
+      0.0
+     ],
+     "radius": 0.035,
+     "color": "#80848b",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "cuprim-1",
+     "brush": "cylinder",
+     "from": [
+      -0.128,
+      0.1017,
+      0.0
+     ],
+     "to": [
+      -0.14,
+      0.1024,
+      0.0
+     ],
+     "radius": 0.037,
+     "color": "#a6aab0",
+     "round": 0.25,
+     "blend": 0
+    },
+    {
+     "name": "cup1",
+     "brush": "cylinder",
+     "from": [
+      0.096,
+      0.1,
+      0.0
+     ],
+     "to": [
+      0.134,
+      0.102,
+      0.0
+     ],
+     "radius": 0.035,
+     "color": "#80848b",
+     "round": 0.15,
+     "blend": 0
+    },
+    {
+     "name": "cuprim1",
+     "brush": "cylinder",
+     "from": [
+      0.128,
+      0.1017,
+      0.0
+     ],
+     "to": [
+      0.14,
+      0.1024,
+      0.0
+     ],
+     "radius": 0.037,
+     "color": "#a6aab0",
+     "round": 0.25,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel_rivets",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "rivet0",
+     "brush": "sphere",
+     "at": [
+      0.0,
+      0.058,
+      0.1158
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet30",
+     "brush": "sphere",
+     "at": [
+      0.05789999999999999,
+      0.058,
+      0.100285741758238
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet60",
+     "brush": "sphere",
+     "at": [
+      0.10028574175823798,
+      0.058,
+      0.057900000000000014
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet120",
+     "brush": "sphere",
+     "at": [
+      0.100285741758238,
+      0.058,
+      -0.05789999999999997
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet150",
+     "brush": "sphere",
+     "at": [
+      0.05789999999999999,
+      0.058,
+      -0.100285741758238
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet180",
+     "brush": "sphere",
+     "at": [
+      1.418140993412635e-17,
+      0.058,
+      -0.1158
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet210",
+     "brush": "sphere",
+     "at": [
+      -0.057900000000000014,
+      0.058,
+      -0.10028574175823798
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet240",
+     "brush": "sphere",
+     "at": [
+      -0.10028574175823797,
+      0.058,
+      -0.05790000000000005
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet300",
+     "brush": "sphere",
+     "at": [
+      -0.10028574175823798,
+      0.058,
+      0.057900000000000014
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "rivet330",
+     "brush": "sphere",
+     "at": [
+      -0.05790000000000005,
+      0.058,
+      0.10028574175823797
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crest_rivet0-1",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.092,
+      -0.113
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crest_rivet01",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.092,
+      0.113
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crest_rivet1-1",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.129,
+      -0.1
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crest_rivet11",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.129,
+      0.1
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crest_rivet2-1",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.157,
+      -0.082
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "crest_rivet21",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.157,
+      0.082
+     ],
+     "size": [
+      0.012,
+      0.012,
+      0.012
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "nose_rivet",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.030000000000000002,
+      0.118
+     ],
+     "size": [
+      0.01,
+      0.01,
+      0.01
+     ],
+     "color": "#bfc3c9",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Horn",
+   "roughness": 0.5,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "horn-1",
+     "points": [
+      [
+       -0.092,
+       0.1,
+       0.0,
+       0.034
+      ],
+      [
+       -0.163,
+       0.105,
+       0.0,
+       0.032
+      ],
+      [
+       -0.206,
+       0.158,
+       0.0,
+       0.024
+      ],
+      [
+       -0.208,
+       0.198,
+       0.0,
+       0.017
+      ]
+     ],
+     "color": "#d8c294",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "horn1",
+     "points": [
+      [
+       0.092,
+       0.1,
+       0.0,
+       0.034
+      ],
+      [
+       0.163,
+       0.105,
+       0.0,
+       0.032
+      ],
+      [
+       0.206,
+       0.158,
+       0.0,
+       0.024
+      ],
+      [
+       0.208,
+       0.198,
+       0.0,
+       0.017
+      ]
+     ],
+     "color": "#d8c294",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Horn_tips",
+   "roughness": 0.45,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "tip-1",
+     "points": [
+      [
+       -0.207,
+       0.182,
+       0.0,
+       0.0212
+      ],
+      [
+       -0.208,
+       0.23,
+       0.0,
+       0.0135
+      ],
+      [
+       -0.186,
+       0.29,
+       0.0,
+       0.0036
+      ]
+     ],
+     "color": "#7a664a",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "tip1",
+     "points": [
+      [
+       0.207,
+       0.182,
+       0.0,
+       0.0212
+      ],
+      [
+       0.208,
+       0.23,
+       0.0,
+       0.0135
+      ],
+      [
+       0.186,
+       0.29,
+       0.0,
+       0.0036
+      ]
+     ],
+     "color": "#7a664a",
+     "blend": 0,
+     "curvature": 1
+    }
+   ]
+  }
+ ]
+}
