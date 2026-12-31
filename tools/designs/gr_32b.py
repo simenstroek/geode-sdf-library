@@ -112,14 +112,14 @@ def burger_and_fries():
     # burger 12 cm beside a heap of fries, together 23 cm
     r = random.Random(11); fries = []
     # (x, z, y of the middle, yaw, pitch)
-    heap = [(.050,.040,.005,35,0), (.066,.012,.005,-15,0), (.085,-.020,.005,50,0), (.098,.030,.005,70,0), (.072,.048,.005,5,0), (.060,-.030,.005,-35,0),
+    heap = [(.050,.040,.005,35,0), (.085,-.020,.005,50,0), (.098,.030,.005,70,0), (.072,.048,.005,5,0), (.060,-.030,.005,-35,0),
             (.102,.000,.005,20,0), (.078,.022,.014,62,8), (.058,.020,.015,15,14), (.092,-.008,.014,-30,10), (.068,-.012,.016,55,-16), (.090,.034,.014,-5,-9),
             (.052,.004,.022,40,24), (.078,.006,.024,-20,20), (.096,.014,.020,52,-18), (.066,.030,.022,72,15), (.074,-.018,.026,10,28),
             (.070,.012,.033,45,30), (.086,.002,.031,-50,-24), (.060,-.004,.032,75,35), (.080,.024,.034,22,-30), (.072,-.004,.043,-8,38), (.066,.014,.042,58,-36)]
     for i, (x, z, y, yaw, pitch) in enumerate(heap):
         L = r.uniform(.062, .082)
         fries.append(box(f"fry{i}", P(x-.003, max(y*.8, .0047 + abs(sn(pitch*.5))*L/2), z*.9), P(L, .0094, .0094), ("#f7c64a", "#f2b83c", "#e9a632")[i % 3], round=.3, rotate=[r.uniform(-8, 8), yaw, pitch*.5]))
-    return "Burger and fries: cheeseburger beside a heap of chips", cheeseburger_layers(x=-.042, z=-.006) + [layer("Vegetable_fries", "vegetable", fries)], {"mount": "surface"}
+    return "Burger and fries: cheeseburger beside a heap of chips", cheeseburger_layers(x=-.028, z=-.006) + [layer("Vegetable_fries", "vegetable", fries)], {"mount": "surface"}
 
 
 # ---------------------------------------------------------------- long rolls

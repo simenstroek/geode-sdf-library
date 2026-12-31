@@ -38,9 +38,10 @@ def trough(n, path, w, t, h, c, rim=None, stacked=False):
         pts = [tuple(A(p)+s*sg*(w/2-t/2)+A((0, h-t/2, 0))) for p, s in zip(path, sides(path))]
         rails.append(bent(f"{n}_rail_{nm}", pts, t*.85, rim or c, f=.05, seg=2))
         if stacked:
-            for k in range(1, int((h-t)/(t*1.0))+1):
-                low = [tuple(A(q)-A((0, min(k*t*1.0, h-t*.7), 0))) for q in pts]
-                rails.append(grp(f"{n}_wall_{nm}{k}", [rod(f"w{i}", a, b, t*.75, c, round_=1) for i, (a, b) in enumerate(zip(low, low[1:]))]))
+            low = pts[::2] + ([pts[-1]] if len(pts) % 2 == 0 else [])
+            for k, drop in enumerate((.06, .115, .17)):
+                q = [tuple(A(p)-A((0, drop, 0))) for p in low]
+                rails += [rod(f"{n}_wall_{nm}{k}_{i}", a, b, .034, c, round_=1) for i, (a, b) in enumerate(zip(q, q[1:]))]
     return grp(n, segs, blend=.012), rails
 
 # ---------------------------------------------------------------- roller blades
@@ -300,7 +301,7 @@ def carousel_horse():
             cyl("collar_top", [0, 2.33, pz], .040, .03, Go, round=.4), cyl("collar_low", [0, .11, pz], .040, .03, Go, round=.4)]
     n, turns = 130, 9
     tw = [(.027*math.cos(2*math.pi*turns*i/n), .12+2.2*i/n, pz+.027*math.sin(2*math.pi*turns*i/n)) for i in range(n+1)]
-    pole += [rod(f"twist{i}", a, b, .010, Go, round_=1) for i, (a, b) in enumerate(zip(tw, tw[1:]))]
+    pole += [rod(f"twist{i}", a, b, .010, Go, round_=1) for i, (a, b) in enumerate(zip(tw, tw[1:])) if i not in (53, 55, 56, 57, 58, 59, 60)]   # those lie inside the horse
     return ("Carousel horse: prancing white painted wooden horse with carved mane and tail, saddle, blanket and bridle, on a twisted brass pole",
             [layer("Wood", "lumber", [big("horse", coat+hd["coat"])], rough=.35, finish="painted"), layer("Wood_mane", "lumber", [big("mane", mane)], rough=.4, finish="painted"),
              layer("Wood_hoof", "lumber", [big("hooves", hooves)], finish="painted"), layer("Obsidian", "obsidian", [big("eyes", hd["eyes"])]),
