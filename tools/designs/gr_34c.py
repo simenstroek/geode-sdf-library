@@ -445,8 +445,8 @@ def beef_jerky():
                 z += rng.uniform(.016, .030); j += 1
         for e in (-1, 1):
             for j, x in enumerate((-w*.45, w*.5)):
-                rr = rng.uniform(.0045, .0068)
-                kids.append(cyl(f"end{e}_{j}", [x+xat(e*l*.49)+rng.uniform(-.003, .003), 0, e*(l/2+rr-rng.uniform(.0015, .0062))], rr, .03, col, mode="sub", blend=.0012))
+                rr = rng.uniform(.010, .018)
+                kids.append(cyl(f"end{e}_{j}", [x+xat(e*l*.49)+rng.uniform(-.003, .003), 0, e*(l/2+rr-rng.uniform(.0012, .0055))], rr, .03, col, mode="sub", blend=.0012))
         for j in range(5):   # shallow crooked wrinkles, mostly across
             z = -l/2+l*(j+.8)/6+rng.uniform(-.006, .006); i = 0 if z < zs[1] else 1 if z < zs[2] else 2
             y = lift[i]+(lift[i+1]-lift[i])*(z-zs[i])/(zs[i+1]-zs[i])+T/2+.0022
@@ -463,7 +463,7 @@ def beef_jerky():
                 z = zs[i]+(zs[i+1]-zs[i])*g
                 cl += [[xat(z)+w*f, lift[i]+(lift[i+1]-lift[i])*g, z, T/2] for f in (-.7, -.35, 0, .35, .7)]
         clouds.append(cl)
-    lay = [(-.022, -.024, 92), (.032, -.030, 136), (-.030, .030, 138), (.016, .018, 58), (.0, .0, 4)]
+    lay = [(-.014, -.034, 94), (.040, -.022, 128), (-.036, .030, 122), (.020, .034, 72), (.0, .0, 12)]
     items = [(c, x, z, yaw, list(range(-9, 10, 3))) for c, (x, z, yaw) in zip(clouds, lay)]
     kids = [put(f"strip{i}", s, pose) for i, (s, pose) in enumerate(zip(strips, heap(items, .0012, w=.3, reach=.012)))]
     return "Five flat strips of dried beef jerky with torn, uneven edges and shallow wrinkles, crossed in a pile", [layer("Beef", "beef", kids, rough=.6)], SURF
