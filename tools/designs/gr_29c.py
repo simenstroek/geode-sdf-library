@@ -552,7 +552,7 @@ def swarm():
         k = [S("cylinder", f"band{i}", [0, -.1, z], [dx, w, dy], BK, rotate=[90, 0, 0], round=.4) for i, (z, dx, dy, w) in enumerate(((-2.0, 4.75, 4.3, .9), (-4.1, 4.95, 4.45, 1.1)))]
         k += [E("tail", (0, -.2, -6.6), (3.5, 3.2, 2.4), BK), E("head", (0, -.1, 4.2), (3.5, 3.0, 2.6), BK)]
         for i, (z0, z1) in enumerate(((2.4, 4.4), (1.3, .7), (.3, -2.8))): k += leg(f"leg{i}", [(.6, -.4, z0), (3.3, -1.6, z1)], .72, FZ if i == 1 else BK, mirror="x")
-        w = [grp("wing", [ball("oval", [0, 0, -2.8], [2.3, .95, 7.6], WG)], at=[1.0, 1.6, 1.0], rotate=[4, -23, 9], mirror="x")]
+        w = [grp("wing", [box("oval", [0, 0, -2.8], [2.2, .95, 7.0], WG, round=1)], at=[1.0, 1.6, 1.0], rotate=[4, -23, 9], mirror="x")]
         e = [E("eye", (1.35, .25, 4.5), (1.35, 2.0, 1.7), "#120c08", mirror="x")]
         return g(n+"y", y), g(n+"k", k), g(n+"w", w), g(n+"e", e)
     rng = np.random.default_rng(7)

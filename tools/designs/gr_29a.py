@@ -73,8 +73,8 @@ class Hull:
                     continue
                 # all above the curve y = D + sh (z/h)^2: the half planes over its tangents, inside one small box
                 h = L/2; cut = [bx("stock", -s.B*.75, s.B*.75, D, D+sh*1.6+1, min(0, m*L*.6), max(0, m*L*.6), c)]
-                for j in range(6):
-                    z = m*h*j/5.4; slope = 2*sh*z/h**2
+                for j in range(4):
+                    z = m*h*j/3.3; slope = 2*sh*z/h**2
                     cut.append(half(f"t{j}", (0, D+sh*(z/h)**2, z), (0, -1, slope), L*4, 0))
                 kids.append(grp(f"sheer{i}", cut, mode="sub"))
         elif y1 is None: pass
@@ -333,7 +333,7 @@ def aircraft_carrier():
            across("f", GLASS, 47.9, -17, 5, 2.7, [2.1, 1.7, .6], x=-25.2), across("f2", GLASS, 42, -20, 4, 2.2, [1.4, 1.2, .5], x=-25)]
     holes = [grp("boats", [box("b", [0, 0, 0], [1.0, 4.5, 8], DGREY)], at=[x, 17.5, z], repeat=lin(1, 1, n, 0, 0, 14)) for x, z, n in ((19.2, -15, 8), (-19.2, -15, 8))]
     lift = [stripe(f"lift{i}", (x, z), (x, z+22), 12, "#5d636a", 26.9) for i, (x, z) in enumerate(((-22, 8), (-22, -88)))]
-    jets = [jet(i, x, 26.6, z, t) for i, (x, z, t) in enumerate(((-18, 45, 55), (-20, 68, 60), (-21, -72, 75), (-20, -92, 70), (-19, -130, 40), (10, -150, 0), (37, -52, -45), (38, -30, -45), (-4, 125, 0)))]
+    jets = [jet(i, x, 26.6, z, t) for i, (x, z, t) in enumerate(((-18, 45, 55), (-20, 68, 60), (-21, -72, 75), (-20, -92, 70), (-19, -130, 40), (10, -150, 0), (36, -55, -45), (37, -30, -45), (-4, 125, 0)))]
     mounts = [cyl("gun", [x, 25, z], 3, 4, HG) for x, z in ((27, 90), (-29, 100), (31, -135), (-31, -153))]
     p1, j1 = screw(1, 7, 4.5, -146, 4.5); p2, j2 = screw(2, -7, 4.5, -146, 4.5)
     return boat("Aircraft carrier 330 m: grey hull with red bottom, flight deck with angled runway, island with masts to starboard, parked jets",
@@ -423,9 +423,8 @@ def coast_guard_boat():
     # 27 m patrol boat, 6.6 m beam: white hull with orange slash, red bottom, long cabin, wheelhouse, lattice mast, work deck aft
     W, DECK, MET = "#efeee9", "#8f979c", "#d6d9da"
     H = Hull(27, 6.6, 3.2, bow=.42, rake=.075, full=.74, stern="transom", tw=.86, run=.2, srake=.01, lift=.35, flare=.2, bil=.25, sf=.9, soft=.35)
-    hull = [H.solid("bottom", RED, 0, 1.2), H.solid("top", W, 1.2, None), *stripes(H, 1.25, 4.2, 9.3, 35, (1.3, .35), (ORANGE, NAVY)),
+    hull = [H.solid("bottom", RED, 0, 1.2), grp("top", [H.solid("skin", W, 1.2, None), H.solid("well", DECK, 3.22, 9, g=-.2, mode="sub")]), *stripes(H, 1.25, 4.2, 9.3, 35, (1.3, .35), (ORANGE, NAVY)),
             grp("fender", [H.solid("o", DGREY, 2.7, 3.05, g=.2), H.solid("i", DGREY, 2.6, 3.2, g=-.15, mode="sub")])]
-    deck = H.solid("deck", DECK, 3.0, 3.27, g=-.18)
     def block(n, x, y0, y1, z0, z1, lf=.5, c=W):
         return grp(n, [bx("b", -x, x, y0, y1, z0, z1, c, round=.22), half("f", (0, y1, z1-(y1-y0)*lf), (0, lf, 1), 90, .15), half("l", (x, y0, 0), (1, .12, 0), 90, .15), half("r", (-x, y0, 0), (-1, .12, 0), 90, .15)])
     cabin = [block("low", 2.5, 3.1, 4.6, -5.5, 5.6, 1.1), block("wheel", 2.05, 4.5, 6.35, -3.8, 2.6, .55), bx("roof", -2.15, 2.15, 6.25, 6.5, -4.3, 2.5, W, round=.12)]
@@ -434,12 +433,12 @@ def coast_guard_boat():
             rod("pole", (0, 10.3, -2.6), (0, 12.4, -2.7), .09, MET), rod("yard", (-1.5, 9.7, -2.5), (1.5, 9.7, -2.5), .07, MET), box("radar", [0, 8.95, -2.0], [1.8, .22, .32], W, round=.1),
             rod("whip", (1.5, 9.6, -2.5), (1.5, 11.8, -2.5), .05, MET, mirror="x"), ball("dome", [0, 6.85, .5], [1.0, .8, 1.0], W), ball("dome2", [1.3, 6.65, -3.4], .6, W),
             cyl("lamp", [-1.2, 6.75, 1.8], .22, .4, DGREY)]
-    rails = [deckrail("bow", H, 5.8, 13.3, .9, .055, MET, 1.3, inset=.2), deckrail("aft", H, -13.3, -5.6, .9, .055, MET, 1.3, inset=.2), rail("tr", [(-2.6, 3.25, -13.3), (2.6, 3.25, -13.3)], .9, .055, MET, 1.3)]
+    rails = [deckrail("bow", H, 5.8, 13.3, .9, .055, MET, 1.3, inset=.1), deckrail("aft", H, -13.3, -5.6, .9, .055, MET, 1.3, inset=.1), rail("tr", [(-2.6, 3.25, -13.3), (2.6, 3.25, -13.3)], .9, .055, MET, 1.3)]
     gear = [bx("locker", -1.6, 1.6, 3.2, 3.8, -8.6, -7.0, W, round=.15), ball("raft", [1.9, 3.75, -10.5], [1.0, 1.0, 1.8], ORANGE, mirror="x"),
             torus("buoy", [2.45, 4.0, -5.2], .34, .11, ORANGE, axis="x"), torus("buoy2", [-2.45, 4.0, -5.2], .34, .11, ORANGE, axis="x"),
-            cyl("bitt", [.7, H.top(10.5)+.2, 10.5], .14, .55, DGREY, mirror="x"), bx("hatch", -.7, .7, 3.2, H.top(7.6)+.25, 6.9, 8.3, W, round=.1)]
+            cyl("bitt", [.7, 3.4, 10.5], .14, .55, DGREY, mirror="x"), bx("hatch", -.7, .7, 3.2, 3.5, 6.9, 8.3, W, round=.1)]
     return boat("Coast guard patrol boat 27 m: white hull with orange and blue slash, red bottom, cabin and wheelhouse, lattice mast, rails",
-                [steel(hull+cabin+[deck]), layer("Aluminium", "aluminium", mast+rails), steel(gear, "Steel_fittings"), glass(win)])
+                [steel(hull+cabin), layer("Aluminium", "aluminium", mast+rails), steel(gear, "Steel_fittings"), glass(win)])
 
 
 # ------------------------------------------------------------------ 10 police boat
@@ -448,9 +447,8 @@ def police_boat():
     # 14 m launch, 4.5 m beam: navy planing hull, big black rubber fender, white cabin, blue and red light bar, open cockpit aft
     BLUE, W, DECK, MET = "#22467a", "#eeeeea", "#a2a9ad", "#d5d8da"
     H = Hull(14, 4.5, 1.9, bow=.46, rake=.085, full=.82, stern="transom", tw=.9, run=.18, srake=0, lift=.15, flare=.24, bil=.45, sf=.4, soft=.3)
-    hull = [H.solid("hullb", BLUE, 0, None), *stripes(H, .55, 1.75, 1.7, 35, (.55, .22), (W, W), .035)]
+    hull = [grp("hullg", [H.solid("hullb", BLUE, 0, None), H.solid("well", DECK, 1.92, 6, g=-.14, mode="sub")]), *stripes(H, .55, 1.75, 1.7, 35, (.55, .22), (W, W), .035)]
     fender = grp("fender", [H.solid("o", BLACK, 1.62, None, g=.2), H.solid("i", BLACK, 1.4, 4, g=-.18, mode="sub"), grp("under", [bx("a", -4, 4, -1, 1.62, -9, 9, BLACK)], mode="sub")])
-    deck = H.solid("deck", DECK, 1.7, 1.96, g=-.12)
     cab = [grp("trunk", [bx("b", -1.45, 1.45, 1.85, 2.6, .4, 3.6, W, round=.25), half("f", (0, 2.6, 2.7), (0, 1, .9), 60, .2)]),
            grp("house", [bx("b", -1.6, 1.6, 1.85, 3.9, -2.9, 1.5, W, round=.28), half("f", (0, 3.9, .45), (0, .7, 1), 60, .18), half("l", (1.6, 2.6, 0), (1, .2, 0), 60, .15), half("r", (-1.6, 2.6, 0), (-1, .2, 0), 60, .15)]),
            bx("roof", -1.45, 1.45, 3.85, 4.05, -3.3, .5, W, round=.09)]
@@ -458,11 +456,11 @@ def police_boat():
     bar = [bx("base", -1.0, 1.0, 4.02, 4.16, -.55, -.15, DGREY, round=.04), bx("blue", .2, .95, 4.14, 4.42, -.52, -.18, "#2b6fe0", round=.1), bx("red", -.95, -.2, 4.14, 4.42, -.52, -.18, "#d33a31", round=.1)]
     mast = [rod("arch", (1.2, 4.0, -2.5), (.55, 4.75, -2.3), .08, W, mirror="x"), rod("top", (-.6, 4.75, -2.3), (.6, 4.75, -2.3), .09, W), ball("dome", [0, 5.0, -2.3], [.9, .5, .9], W),
             rod("whip", (.6, 4.7, -2.3), (.6, 6.6, -2.5), .045, MET, mirror="x"), rod("post", (0, 4.9, -2.3), (0, 5.9, -2.3), .055, MET), ball("lamp", [0, 5.9, -2.3], .22, W)]
-    rails = [deckrail("bow", H, 2.0, 6.8, .62, .04, MET, 1.0, inset=.18), deckrail("aft", H, -6.8, -3.2, .8, .045, MET, 1.0, inset=.2), rail("tr", [(-1.85, 1.9, -6.8), (1.85, 1.9, -6.8)], .8, .045, MET, 1.1)]
+    rails = [deckrail("bow", H, 2.0, 6.8, .62, .04, MET, 1.0, inset=.07), deckrail("aft", H, -6.8, -3.2, .8, .045, MET, 1.0, inset=.07), rail("tr", [(-1.85, 1.9, -6.8), (1.85, 1.9, -6.8)], .8, .045, MET, 1.1)]
     gear = [bx("seat", -1.6, 1.6, 1.9, 2.4, -5.9, -5.2, "#3c4249", round=.12), bx("engine", -.8, .8, 1.9, 2.25, -4.7, -3.6, W, round=.14), torus("buoy", [1.66, 2.75, -2.3], .3, .1, ORANGE, axis="x"),
             torus("buoy2", [-1.66, 2.75, -2.3], .3, .1, ORANGE, axis="x"), bx("hatch", -.5, .5, 1.9, 2.25, 4.3, 5.2, W, round=.08), cyl("bitt", [.35, 2.25, 5.9], .09, .45, DGREY, mirror="x")]
     return boat("Police launch 14 m: navy hull with white slash and black fender, white cabin with blue and red light bar, open rear deck with rails",
-                [layer("Plastic", "plastic", hull+cab+[deck], hollow=True, rough=.25), layer("Rubber", "rubber", [fender]), layer("Aluminium", "aluminium", mast+rails+gear), layer("Plastic_lights", "plastic", bar, rough=.15), glass(win)])
+                [layer("Plastic", "plastic", hull+cab, hollow=True, rough=.25), layer("Rubber", "rubber", [fender]), layer("Aluminium", "aluminium", mast+rails+gear), layer("Plastic_lights", "plastic", bar, rough=.15), glass(win)])
 
 
 # ------------------------------------------------------------------ 11 fireboat
@@ -471,8 +469,8 @@ def fireboat():
     # 30 m fire tug, 8.4 m beam: red hull and house, black fender, lattice tower with water cannon, two more cannons
     R, RD, DECK, MET = "#c6372e", "#9c2a26", "#7f878c", "#c4c9cc"
     H = Hull(30, 8.4, 3.5, bow=.36, rake=.07, full=.85, stern="round", run=.2, srake=.02, lift=.4, flare=.16, bil=.3, sf=1.2, sa=.1, soft=.5)
-    hull = [H.solid("bottom", RD, 0, 1.3), H.solid("top", R, 1.3, None)]
-    bulwark = [H.solid("deck", DECK, 3.2, 3.58, g=-.25)]
+    hull = [H.solid("bottom", RD, 0, 1.3), grp("top", [H.solid("skin", R, 1.3, None), H.solid("well", DECK, 3.45, 9, g=-.25, mode="sub")])]
+    bulwark = []
     fender = [grp("fender", [H.solid("o", BLACK, 2.7, 3.25, g=.3), H.solid("i", BLACK, 2.5, 3.5, g=-.2, mode="sub")])]
     house = [bx("low", -2.8, 2.8, 3.4, 5.9, -5.5, 6.0, R, round=.25), bx("deck2", -3.1, 3.1, 5.85, 6.1, -6, 6.3, DECK, round=.08),
              grp("wheel", [bx("b", -2.3, 2.3, 6.0, 8.4, .6, 5.6, R, round=.3), half("f", (0, 6.0, 5.2), (0, -.18, 1), 90, .15)]), bx("roof", -2.6, 2.6, 8.3, 8.6, .2, 6.2, R, round=.1),
@@ -491,9 +489,9 @@ def fireboat():
         tip = (x+d[0]*r, y+1.1+r*math.sin(math.radians(up_)), z+d[1]*r)
         return grp(n, [cyl("ped", [x, y+.35, z], .34, .9, R), ball("joint", [x, y+1.0, z], .75, R), rod("barrel", (x, y+1.05, z), tip, .22, R, round_=.3),
                        rod("nozzle", [tip[i]-(tip[i]-(x, y+1.05, z)[i])*.12 for i in range(3)], tip, .3, MET, round_=.2), torus("wheel", [x-d[0]*.5, y+1.1, z-d[1]*.5], .3, .07, MET, axis="z")])
-    cannons = [cannon("c_top", 0, 12.3, -1.2, 0, 8), cannon("c_fore", 0, H.top(10)-.2, 10.0, 15, 18), cannon("c_aft", 1.4, 6.05, -5.0, 150, 25), cannon("c_aft2", -1.4, 6.05, -5.0, -150, 25)]
-    rails = [deckrail("bow", H, 7.0, 14.5, .8, .07, BLACK, 1.5, inset=.3), deckrail("aft", H, -14.6, -7, .9, .08, R, 1.6, inset=.35), rail("up", [(2.95, 6.05, -5.8), (2.95, 6.05, .2)], .9, .06, R, 1.3), rail("up2", [(-2.95, 6.05, -5.8), (-2.95, 6.05, .2)], .9, .06, R, 1.3)]
-    gear = [bx("hose_box", -1.4, 1.4, 3.5, 4.3, -10.6, -8.8, R, round=.2), cyl("reel", [2.3, 4.2, -8], .65, 1.2, DGREY, axis="x", mirror="x"), cyl("bitt", [1.2, H.top(12)+.2, 12], .18, .7, BLACK, mirror="x"),
+    cannons = [cannon("c_top", 0, 12.3, -1.2, 0, 8), cannon("c_fore", 0, 3.45, 10.0, 15, 18), cannon("c_aft", 1.4, 6.05, -5.0, 150, 25), cannon("c_aft2", -1.4, 6.05, -5.0, -150, 25)]
+    rails = [deckrail("bow", H, 7.0, 14.5, .8, .07, BLACK, 1.5, inset=.12), deckrail("aft", H, -14.6, -7, .9, .08, R, 1.6, inset=.12), rail("up", [(2.95, 6.05, -5.8), (2.95, 6.05, .2)], .9, .06, R, 1.3), rail("up2", [(-2.95, 6.05, -5.8), (-2.95, 6.05, .2)], .9, .06, R, 1.3)]
+    gear = [bx("hose_box", -1.4, 1.4, 3.5, 4.3, -10.6, -8.8, R, round=.2), cyl("reel", [2.3, 4.2, -8], .65, 1.2, DGREY, axis="x", mirror="x"), cyl("bitt", [1.2, 3.7, 12], .18, .7, BLACK, mirror="x"),
             cyl("winch", [0, 4.0, -12.3], .5, 1.8, DGREY, axis="x"), bx("winch_base", -1.1, 1.1, 3.4, 3.8, -12.8, -11.8, DGREY), anchors(H, 3.2, 12.3, .9),
             bx("door", 2.75, 2.86, 3.55, 5.4, -3.6, -2.7, RD, mirror="x")]
     return boat("Fireboat 30 m: red hull and house with black fender, wheelhouse, lattice tower with a water cannon, more cannons fore and aft",
@@ -647,13 +645,12 @@ def galleon():
 def ocean_liner():
     # 270 m steam liner, 28 m beam: black hull, red bottom, white decks, three buff funnels with black tops, two masts
     BK, W, BUFF, DECK = "#1f2229", "#efece4", "#cf9a4a", "#b59a72"
-    H = Hull(268, 28, 19, bow=.26, rake=.012, full=.82, stern="round", run=.24, srake=.05, lift=.55, flare=.05, bil=.2, sf=3.0, sa=2.0, soft=2)
+    H = Hull(268, 28, 19, bow=.26, rake=.012, full=.82, stern="round", run=.24, srake=.05, lift=.55, flare=.05, bil=.2, soft=2)
     hull = [H.solid("bottom", RED, 0, 8), H.solid("top", BK, 8, None)]
-    kw = dict(bow=.26, rake=.012, full=.82, stern="round", run=.24, srake=.05, lift=.55, flare=.05, bil=.2, soft=2)
     gold = grp("sheerline", [H.solid("o", W, 17.2, 17.8, g=.25), H.solid("i", W, 17, 18, g=-.3, mode="sub")])
-    def teak(z0, z1, n, c=DECK):
-        return grp(n, [Hull(268, 28, 19, sf=3.0, sa=2.0, **kw).solid("a", c, 18.5, None, g=-.7), Hull(268, 28, 18.5, sf=3.0, sa=2.0, **kw).solid("b", c, 0, None, g=3, mode="sub"), bx("k", -20, 20, 0, 40, z0, z1, c, mode="intersect")])
-    decks = [teak(65, 140, "foredeck"), teak(-140, -72, "aftdeck")]
+    focsle = grp("focsle", [H.solid("f", BK, 19, 22), bx("keep", -20, 20, 0, 40, 100, 140, BK, mode="intersect")])
+    def teak(y, z0, z1, n): return grp(n, [H.solid("a", DECK, y-.4, y+.35, g=-.7), bx("k", -20, 20, 0, 40, z0, z1, DECK, mode="intersect")])
+    decks = [teak(19, 65, 100, "foredeck"), teak(22, 101, 134, "focsledeck"), teak(19, -140, -72, "aftdeck")]
     def tier(n, x, y0, y1, z0, z1, c=W): return bx(n, -x, x, y0, y1, z0, z1, c, round=min(x*.35, 3.5))
     sup = [tier("a", 13.6, 18.5, 24, -76, 68), tier("b", 12.6, 24, 28.6, -70, 60), tier("c", 11.2, 28.6, 33, -64, 52),
            tier("ra", 14.1, 23.7, 24.5, -78, 70, DECK), tier("rb", 13.2, 28.3, 29.1, -72, 62, W), tier("rc", 12.0, 32.7, 33.6, -66, 54, DECK),
@@ -673,12 +670,12 @@ def ocean_liner():
     boats = [grp(f"boats{k}", [ball("hull", [0, 0, 0], [3.8, 2.8, 10], W), bx("cover", -1.7, 1.7, .4, 1.2, -4, 4, DECK, round=.4), bx("davit", -.4, .4, -3, 0, -3.5, -2.7, W), bx("davit2", -.4, .4, -3, 0, 2.7, 3.5, W)], at=[x, 35.6, -23], repeat=lin(1, 1, 7, 0, 0, 12.5)) for k, x in enumerate((10.2, -10.2))]
     masts = [rod("foremast", (0, H.top(95)-1, 95), (0, 68, 88), 1.0, DWOOD), rod("mainmast", (0, 22, -98), (0, 64, -106), 1.0, DWOOD), rod("nest", (0, 45, 91.4), (0, 48, 91), 1.9, W),
              rod("yard", (-7, 58, 89.5), (7, 58, 89.5), .5, DWOOD), rod("wire", (0, 67.5, 88), (0, 63.5, -105.7), .35, ROPE), rod("stay", (0, 66, 88.3), (0, H.top(132), 133), .35, ROPE), rod("stay2", (0, 62, -105.3), (0, H.top(-130), -131), .35, ROPE)]
-    fit = [cyl("crane", [6, H.top(108)+2, 108], 1.2, 5, DWOOD, mirror="x"), bx("hatch", -4, 4, 19, H.top(103)+.8, 99, 106, W, round=.5), anchors(H, 17, 118, 3.8, "#44474d"),
-           deckrail("rail", H, -128, 130, 1.6, .4, W, 9, inset=.6, m=10)]
+    fit = [cyl("crane", [6, 24, 108], 1.2, 5, DWOOD, mirror="x"), bx("hatch", -4, 4, 19, 19.8, 88, 96, W, round=.5), anchors(H, 17, 118, 3.8, "#44474d"),
+           deckrail("rail", H, -128, 98, 1.6, .4, W, 9, inset=.6, m=10)]
     props = [screw(i, x, 5, -121, 4.0) for i, x in ((1, 6), (2, -6))]
     rudder = bx("rudder", -.8, .8, .3, 11, -131, -127, RED, round=.7)
     return boat("Steam ocean liner 270 m: black hull with red bottom, long white superstructure with window rows, three buff funnels with black tops, lifeboats, two masts",
-                [steel(hull+[gold]+sup+funnels+[rudder]), layer("Wood", "lumber", decks, hollow=True), steel(boats+masts+fit, "Steel_fittings", hollow=True), steel(ports, "Steel_ports", hollow=False), glass(win)]+[p for p, _ in props], parts=dict(j for _, j in props))
+                [steel(hull+[gold, focsle]+sup+funnels+[rudder]), layer("Wood", "lumber", decks, hollow=True), steel(boats+masts+fit, "Steel_fittings", hollow=True), steel(ports, "Steel_ports", hollow=False), glass(win)]+[p for p, _ in props], parts=dict(j for _, j in props))
 
 
 # ------------------------------------------------------------------ 16 sunken ship

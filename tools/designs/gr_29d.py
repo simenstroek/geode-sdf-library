@@ -437,7 +437,7 @@ def star_fighter():
 @piece("alien_ship_triangular")
 def alien_ship_triangular():
     # 13 m long, 11 m wide: flat grey arrowhead with a forked nose, long canopy, two canted fins, three skids
-    H, H2, H3, DK, RED, VI = "#7c7f8c", "#5d606e", "#989ba7", "#30323b", "#b8453c", "#35425c"
+    H, H2, H3, DK, RED, VI = "#8d909d", "#666978", "#adb0bb", "#30323b", "#c04a40", "#5f86a8"
     def half(s): return [(s*x, y, z) for x, y, z in [(0, .9, 1.6), (0, 2.3, .8), (0, .9, -5.4), (0, 2.25, -5.0), (.75, 1.15, 7.0), (.95, 1.3, 7.0), (.5, 1.3, 6.2),
                                                      (5.6, 1.1, -4.3), (5.6, 1.4, -4.3), (4.7, 1.2, -5.7), (1.8, .9, -5.2), (1.7, 2.15, -4.6), (1.5, 2.05, .2), (2.6, .95, -2.0)]]
     body = [hull("r", half(1), H), hull("l", half(-1), H)]
@@ -450,11 +450,11 @@ def alien_ship_triangular():
         body.append(hull("intake", [(s*x, y, z) for x, y, z in [(1.4, 1.7, .2), (2.3, 1.6, -.3), (1.4, 2.35, -.4), (2.2, 2.05, -.8), (1.4, 1.7, -3.4), (2.3, 1.6, -3.2), (1.5, 2.3, -3.0), (2.2, 2.0, -3.0)]], H3))
         body.append(hull("fin", [(s*a+t, y, z) for t in (-.08, .08) for a, y, z in [(2.3, 1.6, -2.6), (2.3, 1.5, -5.0), (3.2, 3.2, -4.6), (3.2, 3.2, -5.3)]], H2))
         body.append(obox("mouth", (s*1.82, 1.9, .0), (s*.5, .25, .83), .55, .3, .35, DK, mode="sub"))
-    can = [(x, y, z) for x, y, z in [(.18, 1.8, 3.6), (.75, 1.95, 1.2), (.72, 2.1, -1.6), (.25, 2.95, .8), (.28, 2.95, -.5), (.3, 1.3, 1.5), (.4, 1.6, -1.5)] for x in (x, -x)]
+    can = [(x, y, z) for x, y, z in [(.22, 1.85, 3.9), (1.0, 2.2, 1.2), (.95, 2.3, -1.9), (.36, 3.3, 1.0), (.4, 3.3, -.8), (.4, 1.3, 1.5), (.5, 1.6, -1.8)] for x in (x, -x)]
     glass = [hull("glass", can, VI, soft=.1)]
-    frame = [rod("top", (0, 2.97, .8), (0, 2.97, -.5), .08, H3), rod("a", (.26, 2.93, .8), (.2, 1.83, 3.55), .08, H3, mirror="x"), rod("b", (.27, 2.93, .8), (.76, 1.98, 1.2), .08, H3, mirror="x"),
-             rod("c", (.29, 2.93, -.5), (.73, 2.12, -1.6), .08, H3, mirror="x"), rod("d", (-.27, 2.94, .8), (.27, 2.94, .8), .08, H3), rod("e", (-.3, 2.94, -.5), (.3, 2.94, -.5), .08, H3),
-             rod("g", (.76, 1.98, 1.2), (.73, 2.12, -1.6), .09, H3, mirror="x")]
+    frame = [rod("top", (0, 3.32, 1.0), (0, 3.32, -.8), .08, H3), rod("a", (.37, 3.28, 1.0), (.24, 1.88, 3.85), .085, H3, mirror="x"), rod("b", (.37, 3.28, 1.0), (1.01, 2.22, 1.2), .085, H3, mirror="x"),
+             rod("c", (.41, 3.28, -.8), (.96, 2.32, -1.9), .085, H3, mirror="x"), rod("d", (-.36, 3.29, 1.0), (.36, 3.29, 1.0), .085, H3), rod("e", (-.4, 3.29, -.8), (.4, 3.29, -.8), .085, H3),
+             rod("g", (1.01, 2.22, 1.2), (.96, 2.32, -1.9), .1, H3, mirror="x"), rod("h", (.24, 1.88, 3.85), (1.01, 2.22, 1.2), .085, H3, mirror="x")]
     nose = [hull("chin", [(x, y, z) for x, y, z in [(.6, .95, 1.4), (.6, 1.8, 1.4), (.14, 1.25, 4.0), (.14, 1.7, 3.7)] for x in (x, -x)], DK)]
     strip = [bx("lamp", 3.0, 4.3, 1.1, 1.3, -5.45, -4.9, "#bfe0ee", mirror="x")] if False else []
     eng, socks = [], {}
@@ -618,7 +618,7 @@ def motor_home():
 @piece("steam_car")
 def steam_car():
     # 4.2 m open steam tourer of about 1905: black boiler bonnet, brass nose and lamps, varnished wood body, buttoned leather benches, spoked wheels
-    WOOD, WOOD2, BK, BRASS, LEA, LEA2, SPOKE = "#8a4f2b", "#6c3b1f", "#27282c", "#d0a447", "#5a3a2a", "#452c20", "#b9803f"
+    WOOD, WOOD2, BK, BRASS, LEA, LEA2, SPOKE = "#9a5a31", "#7a4424", "#393b43", "#d0a447", "#5a3a2a", "#452c20", "#b9803f"
     R = .48; zf, zr = 1.4, -1.25; tw = .84
     frame = [bx("rail", .36, .46, .52, .66, -1.85, 1.95, BK, mirror="x"), bx("cross", -.4, .4, .54, .64, 1.7, 1.82, BK), bx("floor", -.62, .62, .62, .72, -1.7, .6, BK),
              cyl("axf", [0, R, zf], .045, 1.6, BK, axis="x"), cyl("axr", [0, R, zr], .045, 1.6, BK, axis="x"),
