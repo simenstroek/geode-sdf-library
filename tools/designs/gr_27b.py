@@ -316,7 +316,8 @@ def on_dome(C, A, x, z):
 def plate(n, C, A, x, z, w, d, t, c, sides=6, turn=0):
     """One scute: the dome let out by t, cut to a prism standing on it."""
     at, rot = on_dome(C, A, x, z)
-    prism = grp("cut", [S("polygon", "prism", [0, 0, 0], [w, A[1]*.55, d], c, points=sides, rotate=[0, turn, 0])], at=at, mode="intersect")
+    cutter = S("polygon", "prism", [0, 0, 0], [w, A[1]*.55, d], c, points=sides, rotate=[0, turn, 0]) if sides else box("stroke", [0, 0, 0], [w, A[1]*.55, d], c, rotate=[0, turn, 0], round=.6)
+    prism = grp("cut", [cutter], at=at, mode="intersect")
     prism["rotate"] = rot
     return grp(n, [ball("skin", C, [2*(A[0]+t), 2*(A[1]+t), 2*(A[2]+t)], c), prism])
 
@@ -393,9 +394,9 @@ def box_turtle():
     a, b, c = A; blot = []
     spots = [(0, c*.70), (0, c*.36), (0, 0), (0, -c*.36), (0, -c*.70)] + [(s*a*.66, c*q) for s in (-1, 1) for q in (.52, .17, -.19, -.54)]
     for i, (x, z) in enumerate(spots):
-        for j, (dx, dz, w, d, turn) in enumerate([(0, .0, .085, .25, 8), (-.14, -.02, .065, .18, 38), (.14, -.03, .06, .16, -42)]):
+        for j, (dx, dz, w, d, turn) in enumerate([(0, .0, .11, .26, 8), (-.15, -.01, .09, .20, 38), (.15, -.02, .085, .18, -42)]):
             f = 1 if (i+j) % 2 else -1
-            blot.append(plate(f"blot{i}_{j}", C, A, x+a*dx*f, z+c*dz, a*w, c*d, b*.052, Y, turn=turn*f))
+            blot.append(plate(f"blot{i}_{j}", C, A, x+a*dx*f, z+c*dz, a*w, c*d, b*.052, Y, sides=0, turn=turn*f))
     plast = [ball("plastron", (0, .037, -.01), [.112, .03, .142], "#c99c48"), bx("seam_mid", -.0012, .0012, 0, .08, -.1, .1, "#8a6a30", mode="seam", blend=.0015)]
     head, eyes = turtle_head((0, .067, .102), .043, SK, SK2, J, hook=.02, rot=(3, 0, 0))
     spot = [ball("cheek", (.0125, .062, .100), [.007, .008, .012], Y), ball("crown", (.006, .078, .098), [.006, .004, .011], Y)]
@@ -423,7 +424,7 @@ def snapping_turtle():
             (px, py, pz), _ = on_dome(C, A, x, c*q)
             keel.append(spl(f"keel{len(keel)}", [[px, py-.006, pz+.018, .019], [px*1.02, py+h*.6, pz-.006, .013], [px*1.03, py+h, pz-.024, .005]], "#a58c5c", blend=.004))
     saw = []
-    for i in range(7):
+    for i in (0, 2, 3, 4, 6):
         q = math.radians(198+i*24); x, z = a*1.03*math.cos(q), c*1.02*math.sin(q)
         saw.append(spl(f"saw{i}", [[x*.93, .092, C[2]+z*.93, .014], [x*1.16, .09, C[2]+z*1.17, .003]], "#77633f"))
     head, eyes = turtle_head((0, .105, .218), .115, SK, SK2, J, hook=.045, rot=(2, 0, 0))

@@ -51,10 +51,10 @@ def leg(n, pts, r, c, **k):
 @piece("daddy_long_legs")
 def daddy():
     # leg span 13 cm, body 15 mm, legs 2.6 mm thick
-    br, lg, dk = "#9a7652", "#7d5c3f", "#4a3526"
-    body = [E("abdomen", (0, 27, -4.5), (10, 9, 12), br), E("front", (0, 26.5, 3), (7.5, 7, 8), br, blend=1.5),
-            E("saddle", (0, 30.5, -3.5), (5, 3, 9), "#b08f68", blend=.8), E("eyeknob", (0, 30, 3.5), (3, 3, 3), br, blend=1)]
-    for i, z in enumerate((-7.5, -4.5, -1.5)): body.append(rod(f"groove{i}", (-6, 31.6, z), (6, 31.6, z), .5, br, mode="sub"))
+    br, lg, dk = "#b8946c", "#a37f5c", "#4a3526"
+    body = [E("abdomen", (0, 27.5, -6), (13, 12, 16), br), E("front", (0, 26.5, 3.5), (9, 8.5, 10), br, blend=1.5),
+            E("saddle", (0, 32.5, -5), (6.5, 3.5, 12), "#d2b48a", blend=.8), E("eyeknob", (0, 30, 3.5), (3, 3, 3), br, blend=1)]
+    for i, z in enumerate((-7.5, -4.5, -1.5)): body.append(rod(f"groove{i}", (-7, 33.8, z-2), (7, 33.8, z-2), .6, br, mode="sub"))
     legs = []
     spec = (((3, 26, 5), (22, 44, 26), (40, 16, 44), (48, 1.6, 58)), ((3.5, 26, 2), (28, 46, 8), (52, 18, 14), (68, 1.6, 24)),
             ((3.5, 26, 0), (28, 45, -10), (52, 17, -14), (66, 1.6, -28)), ((3, 26, -2), (20, 43, -26), (36, 15, -44), (42, 1.6, -62)))
@@ -63,7 +63,7 @@ def daddy():
             q = [(sx*x, y, z+(sx*2.5 if j else 0)) for j, (x, y, z) in enumerate(p)]
             legs += leg(f"l{i}{sx}", q, (1.5, 1.3, 1.2), lg) + [ball(f"k{i}{sx}", R(q[1]), 3.4, br)]
     palps = [*leg("palp", [(1.6, 25, 6), (3, 24, 11), (2.2, 19, 13)], 1.1, br, mirror="x")]
-    eyes = [E("eye", (1.1, 31.2, 4.4), (1.8, 1.8, 1.8), "#141010", mirror="x")]
+    eyes = [E("eye", (1.4, 31, 6.4), (2.2, 2.2, 2.2), "#141010", mirror="x")]
     return "Daddy long legs: small one-piece brown body carried high on eight very long jointed legs.", stage([("Horn", "horn", body+palps+legs, {}), ("Obsidian_eyes", "obsidian", eyes, {})])
 
 
@@ -78,7 +78,7 @@ def inset(pts, d):
 @piece("blue_morpho_butterfly")
 def morpho():
     # wingspan 14 cm, wings held in a shallow V, head to +z
-    dk, blue, light, body_, wht = "#2b1c18", "#1669d6", "#3fa4ee", "#3a2a24", "#e8eef4"
+    dk, blue, light, body_, wht = "#2b1c18", "#2286f0", "#62c2ff", "#3a2a24", "#e8eef4"
     fore = [(3, -1), (38, -2), (55, 8), (66, 27), (71, 40), (64, 46), (47, 43), (24, 30), (3, 11)]
     hind = [(3, 2), (3, -13), (12, -36), (26, -47), (40, -44), (50, -27), (47, -7), (32, 1)]
     fi = [(4, 1), (37, 1), (50, 9), (60, 26), (64, 39), (48, 38), (26, 26), (4, 9)]
@@ -116,7 +116,7 @@ def luna():
         spots += [E(n+"_ring", (x, 0, z), (7.5, 2.2, 8.5), rim_), E(n+"_eye", (x, 0, z), (5.4, 2.7, 6.4), "#e3b23c"), E(n+"_core", (x+.3, 0, z-.4), (2.6, 3.2, 3.6), "#4a3a30")]
     def half(n, sh): return grp(n, [grp("tilt", sh, rotate=[0, 0, 12])], at=[0, 11, 0], mirror="x")
     body = [E("thorax", (0, 11, 4), (10, 9, 13), wht), E("head", (0, 11.5, 12), (6.5, 6, 6), wht, blend=1.5)]
-    for i, (z, w) in enumerate(((-4, 8.8), (-9, 8.6), (-14, 7.6), (-18.5, 6), (-22, 4))): body.append(E(f"seg{i}", (0, 10.5, z), (w, w*.9, 7), wht, blend=.6))
+    for i, (z, w) in enumerate(((-4, 8.8), (-9, 8.6), (-14, 7.6), (-18.5, 6), (-22, 4))): body.append(E(f"seg{i}", (0, 10.5, z), (w, w*.9, 8), wht, blend=2))
     ant = []
     for sx in (1, -1):
         ant.append(grp(f"feather{sx}", [E("leaf", (0, 0, 7.5), (7, 1.4, 15), "#a89a4c"), rod("stem", (0, .4, -1), (0, .4, 14), .8, "#7d6c34")] +
@@ -134,32 +134,32 @@ def luna():
 @piece("cocoon")
 def cocoon():
     # silk cocoon 4.6 cm long, lying
-    c, th, loose = "#ded2ba", "#f4eee0", "#cfc4ae"
+    c, th, loose = "#e8ddc6", "#f1e9d8", "#ddd3bd"
     mid = lambda g: E("egg", (0, 0, 0), (27+g, 25+g, 44+g), c)
     core = [mid(0)]
     bands = []
     for i, (rx, ry, rz, off) in enumerate(((62, 20, 0, -8), (118, -25, 0, 6), (90, 0, 0, 13), (40, 55, 0, -2), (135, -60, 0, -12), (75, -40, 30, 3), (100, 35, -20, -16), (55, -10, 60, 9), (90, 70, 10, 0))):
         m = rot((rx, ry, rz)); at = m @ A([0, 0, off])
-        bands.append(grp(f"thread{i}", [mid(.9), box("slab", R(at), [80, 80, .7], th, rotate=[rx, ry, rz], mode="intersect")]))
+        bands.append(grp(f"thread{i}", [mid(.5), box("slab", R(at), [80, 80, .55], th, rotate=[rx, ry, rz], mode="intersect")]))
     F = Hide(core); rng = np.random.default_rng(4); hairs_ = []
     for i in range(20):
         d = unit(rng.normal(size=3)); d[1] *= .5
         P_, N = F.hits([(d*60, -unit(d))]); p, n = P_[0], N[0]; t = unit(np.cross(n, rng.normal(size=3)))
-        a = p; b = p+t*4.5+n*1.8; e = p+t*9+n*rng.uniform(1.2, 3.6)
-        hairs_.append(T(f"fibre{i}", [(*(a-n*.3), .4), (*b, .35), (*e, .3)], loose))
-    up_ = lambda s: [grp("lie", s, rotate=[0, 62, 0], at=[0, 12.5, 0])]
+        a = p; b = p+t*3+n*1.1; e = p+t*6+n*rng.uniform(.8, 2.2)
+        hairs_.append(T(f"fibre{i}", [(*(a-n*.3), .3), (*b, .27), (*e, .25)], loose))
+    up_ = lambda s: [grp("lie", s, rotate=[0, 128, 0], at=[0, 12.5, 0])]
     return "Silk cocoon: a cream oval wound in crossing threads with loose fibres standing off it.", stage([("Silk", "silk", up_(core), dict(hollow=True, rough=.85)), ("Silk_threads", "silk", up_(bands+hairs_), dict(rough=.6))]), {"mount": "surface"}
 
 @piece("chrysalis")
 def chrysalis():
     # monarch chrysalis 3 cm, hanging from its black stalk
-    g, g2, gold, blk, wht = "#8fb95e", "#7ca64e", "#e2c344", "#2c261c", "#e9e5d6"
+    g, g2, gold, blk, wht = "#a3cc70", "#7ca64e", "#e2c344", "#2c261c", "#e9e5d6"
     prof = [[1.0, 0], [4.2, .9], [5.8, 3.5], [6.4, 7.5], [7.3, 12], [7.9, 17], [7.9, 20], [7.0, 22], [6.2, 24.5], [4.4, 27], [2.2, 28.6], [1.0, 29.2]]
     rad_ = lambda y: float(np.interp(y, [p[1] for p in prof], [p[0] for p in prof]))
     body = [lathe("pod", [0, 0, 0], prof, g)]
     for i, y in enumerate((23.2, 25.0, 26.7)): body.append(torus(f"ring{i}", [0, y, 0], rad_(y)+.12, .34, g, mode="sub", blend=.3))
     on = lambda y, a, lift=0: ((rad_(y)+lift)*math.sin(math.radians(a)), y, (rad_(y)+lift)*math.cos(math.radians(a)))
-    for n, pts in (("wingl", [(20.5, -75), (15, -48), (10, -15), (7.5, 12), (5, 24)]), ("wingr", [(20.5, 92), (14, 72), (10, 40), (7.5, 14)]), ("flap", [(7.8, -8), (10.5, 8), (10.2, 36), (6, 48), (2.8, 38)])):
+    for n, pts in (("wingl", [(20.5, -75), (15, -48), (10, -15), (7.5, 12), (5, 24)]), ("wingr", [(20.5, 92), (14, 72), (10, 40), (7.5, 14)])):
         body.append(T(n, [(*on(y, a, .05), .45) for y, a in pts], g, mode="sub", blend=.3))
     band = [T("band_dark", [(*on(20.6, a, -.15), .65) for a in range(-105, 106, 30)], blk)]
     golds = [E(f"bead{i}", on(19.6, a, .1), (1.3, 1.3, 1.3), gold) for i, a in enumerate(range(-96, 97, 16))]
@@ -173,7 +173,7 @@ def chrysalis():
 
 # ---------------------------------------------------------------- bees
 YEL, BLK_, FUZ, WNG = "#d8a12c", "#35261a", "#96702f", "#cfd4d6"
-def bee(n, at, rotate, legs=True):
+def bee(n, at, rotate, legs=True, lite=False):
     """honey bee 16 mm, head to +z; returns (yellow, black, wings, eyes) groups"""
     g = lambda m, s: grp(m, s, at=R(at), rotate=list(rotate))
     y = [E("thorax", (0, .2, 1.2), (5.2, 5, 4.8), FUZ), E("s1", (0, 0, -2.2), (5, 4.7, 2.6), YEL), E("s3", (0, -.2, -5.6), (5.7, 5.3, 2.4), YEL), E("s5", (0, -.6, -8.6), (4.2, 3.9, 2.2), YEL)]
@@ -183,6 +183,9 @@ def bee(n, at, rotate, legs=True):
         for i, (z0, z1) in enumerate(((2.8, 4.8), (1.4, 1.0), (.2, -3.2))): k += leg(f"leg{i}", [(1.5, -1.5, z0), (3.9, -1.3, z1), (4.6, -4.3, z1+.4)], .42, BLK_, mirror="x")
     w = [E("wing", (3.6, 3.1, -3.2), (3.8, .55, 10), WNG, rotate=[-6, -33, 12], mirror="x")]
     e = [E("eye", (1.55, .5, 5.2), (1.7, 2.6, 2), "#140e0a", mirror="x")]
+    if lite:
+        y = [y[0], y[1], y[2]]; y[2] = E("s3", (0, -.2, -5.8), (5.7, 5.3, 2.8), YEL)
+        k = [E("s2", (0, -.1, -3.9), (5.6, 5.2, 2.3), BLK_), E("s4", (0, -.5, -8), (4.6, 4.4, 3), BLK_), E("head", (0, 0, 4.4), (4.4, 4, 3.6), BLK_)]
     return g(n+"y", y), g(n+"k", k), g(n+"w", w), g(n+"e", e)
 
 def bee_layers(bees, extra=()):
@@ -192,7 +195,7 @@ def bee_layers(bees, extra=()):
 @piece("beehive")
 def beehive():
     # young wild comb 7 x 8.5 cm with 6 mm cells, two bees on its right side
-    wax, deep, lite = "#e6b85c", "#a8661c", "#d9a243"
+    wax, deep, lite = "#f2cd74", "#b87420", "#e2ae50"
     W, H = 60, 74
     slab = [E("outline", (0, 40, 0), (W, H, 34), wax), box("faces", [0, 40, 0], [70, 90, 13], wax, mode="intersect", round=.1)]
     p, rowh = 7.4, 7.4*math.sqrt(3)/2; rc = 6.3/math.sqrt(3)
@@ -202,7 +205,7 @@ def beehive():
         y = 40+j*rowh
         for i in range(-5, 6):
             x = i*p+(p/2 if j % 2 else 0)
-            if (x/(W/2-1.5))**2+((y-40)/(H/2-1.5))**2 > 1: continue
+            if (x/(W/2-4))**2+((y-40)/(H/2-4))**2 > 1: continue
             cells.append(grp(f"c{k}", [S("polygon", "hex", [0, 0, 0], [2*rc, 5, 2*rc], deep, points=6, rotate=[90, 0, 0])], at=[x, y, 6], mode="sub")); k += 1
     back = [{**c, "name": c["name"]+"b", "at": [c["at"][0], c["at"][1], -6]} for c in cells]
     nib = [T("nib", [(0, 75, 0, 4.2), (1, 80, 0, 2.6), (0, 84, 0, 1.6)], lite)]
@@ -212,9 +215,9 @@ def beehive():
 @piece("swarm_of_bees")
 def swarm():
     # clustered swarm 8 cm across, 5 cm high: every bee sits on the hidden mass of the cluster
-    core = [E("heap", (0, 9, 0), (56, 40, 46), "#5a4020"), box("ground", [0, -20, 0], [90, 40, 90], "#5a4020", mode="sub")]
+    core = [E("heap", (0, 9, 0), (52, 36, 44), "#6a4a22"), box("ground", [0, -20, 0], [90, 40, 90], "#5a4020", mode="sub")]
     F = Hide(core[:1]); bs = []; rng = np.random.default_rng(11)
-    ring_ = [(a, el) for el, n, a0 in ((4, 12, 0), (33, 9, 17), (62, 6, 4)) for a in (a0+360*i/n for i in range(n))]+[(30, 88)]
+    ring_ = [(a, el) for el, n, a0 in ((6, 9, 0), (38, 6, 20), (66, 3, 5)) for a in (a0+360*i/n for i in range(n))]
     for i, (az, el) in enumerate(ring_):
         a, e = math.radians(az), math.radians(el); d = A([math.cos(e)*math.sin(a), math.sin(e), math.cos(e)*math.cos(a)])
         P_, N = F.hits([(A([0, 9, 0])+d*80, -d)]); p, nn = P_[0], N[0]
@@ -222,15 +225,15 @@ def swarm():
         yaw = math.radians(rng.uniform(-45, 45)); h = down*math.cos(yaw)+np.cross(nn, down)*math.sin(yaw); h = unit(h-nn*(h@nn))
         Mx = np.column_stack([np.cross(nn, h), nn, h]); at = p+nn*2.6
         if at[1] < 4.6: at[1] = 4.6
-        bs.append(bee(f"b{i}", at, euler(Mx), legs=el < 20))
-    return "Swarm of honey bees clustered in a heap, striped bodies and clear wings crowding over one another.", stage([("Felt_heap", "felt", core, dict(hollow=True)), *bee_layers(bs)])
+        bs.append(bee(f"b{i}", at, euler(Mx), lite=True))
+    return "Swarm of honey bees clustered in a heap, striped bodies and clear wings crowding over one another.", stage([("Felt_heap", "felt", core, {}), *bee_layers(bs)[:3]])
 
 
 # ---------------------------------------------------------------- slug
 @piece("slug")
 def slug():
     # garden slug 11 cm
-    c, mant, sole, dk = "#7d5c3e", "#8a6846", "#b59670", "#57402c"
+    c, mant, sole, dk = "#a98260", "#b8936c", "#d6bc94", "#6e5238"
     body = [T("trunk", [(0, 7, 36, 7), (0, 9, 20, 10), (0, 8.5, 0, 9.5), (1, 7, -22, 8), (3, 4.5, -42, 5), (6, 2.6, -57, 2.4)], c, 4),
             E("mantle", (0, 13.5, 15), (17, 13, 38), mant, blend=2.5), E("head", (0, 8, 38), (13, 12, 17), c, blend=4),
             box("flat", [0, -20, 0], [80, 40, 160], c, mode="sub")]
@@ -270,8 +273,10 @@ def spiderweb():
             joints += [ball(f"k{i}{sx}", R(q[1]), 5, br2), ball(f"j{i}{sx}", R(q[2]), 3.8, cream)]
     palps = leg("palp", [(2, 95, 8), (4, 101, 9), (2.5, 104, 8)], 1.4, br2, mirror="x")
     eyes = [E("eye", (1.7, 94.5, 10.6), (2.2, 2.2, 2), "#100b08", mirror="x"), E("eye2", (3.4, 92.5, 9.6), (1.4, 1.4, 1.4), "#100b08", mirror="x")]
+    grow = lambda sh: [grp(sh[0]["name"]+"g", sh, at=[0, -80*.18, -7*.18], size=1.18)]
+    abd, ceph, legs, palps, joints, eyes, marks = grow(abd), grow(ceph), grow(legs), grow(palps), [grow(joints[::2])[0], grow(joints[1::2])[0]], grow(eyes), grow([marks])[0]
     return "Garden spider on its orb web: round web of chunky spokes and rings, the spider at the middle with a pale cross on its back and eight banded legs spread on the threads.", stage([
-        ("Silk", "silk", web, dict(rough=.4)), ("Horn", "horn", abd+ceph+legs+palps+joints[::2], {}), ("Horn_pale", "horn", [marks]+joints[1::2], {}), ("Obsidian_eyes", "obsidian", eyes, {})], wall=True), {"mount": "wall"}
+        ("Silk", "silk", web, dict(rough=.4)), ("Horn", "horn", abd+ceph+legs+palps+joints[:1], {}), ("Horn_pale", "horn", [marks]+joints[1:], {}), ("Obsidian_eyes", "obsidian", eyes, {})], wall=True), {"mount": "wall"}
 
 
 # ---------------------------------------------------------------- worm in soil
@@ -296,6 +301,10 @@ def worm():
     for i in range(44):
         a = rng.uniform(0, 2*math.pi); r = rng.uniform(40, 68) if i < 32 else rng.uniform(8, 42); d = rng.uniform(5, 11)
         ground.append(E(f"crumb{i}", (r*math.cos(a), max(d*.3, 6-.12*max(0, r-30)), r*math.sin(a)*.9), (d, d*.75, d*.9), soil2 if i % 3 == 0 else soil, rotate=[0, float(rng.uniform(0, 90)), float(rng.uniform(-20, 20))]))
+    for i in range(11):
+        a = i*2*math.pi/11+.3; d = float(rng.uniform(22, 34))
+        ground.append(E(f"lump{i}", (60*math.cos(a), 1.5, 54*math.sin(a)), (d, 7, d*.8), soil, blend=3, rotate=[0, float(-math.degrees(a)), 0]))
+    ground.append(box("flat", [0, -20, 0], [200, 40, 200], soil, mode="sub"))
     head = [E("tip", (pts[0][0]-2.2, 9.2, pts[0][2]-1.8), (5.5, 5.5, 5.5), pink)]
     wrap_ = [grp("worm", w+head)]
     return "Earthworm: a ringed pink body with a paler saddle lying in an S on a low patch of crumbly soil.", stage([("Skin", "skin", wrap_, dict(rough=.3)), ("Skin_saddle", "skin", saddle, dict(rough=.3)), ("Soil", "soil", ground, dict(rough=.95))])
@@ -310,8 +319,8 @@ def caterpillar():
     leaf = [grp("blade", leaf, rotate=[90, 0, 0])]
     veins = [rod("midrib", (0, 1.1, -52), (0, 1.1, 50), 1.3, vein, round_=1), rod("stalk", (0, 1.1, -40), (-2, 1.1, -64), 1.8, vein, round_=1)]
     for i, z in enumerate((-30, -17, -4, 9, 22, 34)):
-        x = (17, 21, 22, 21, 17, 11)[i]
-        veins.append(rod(f"v{i}", (0, 1.0, z), (x, 1.0, z+13), .7, vein, round_=1, mirror="x"))
+        x = (14, 18, 19, 18, 14, 8)[i]
+        veins.append(rod(f"v{i}", (0, 1.0, z), (x, 1.0, z+11), .7, vein, round_=1, mirror="x"))
     body = {ylw: [], blk: [], wht: []}
     n = 26; pat = (blk, ylw, wht, ylw)
     for i in range(n):
@@ -325,7 +334,7 @@ def caterpillar():
     for s in (1, -1):
         body[blk].append(T(f"fil{s}", [(hx+s*2, 10.5, hz-3, .9), (hx+s*5, 19, hz+2, .7), (hx+s*9, 21, hz+9, .65)], blk))
         body[blk].append(T(f"tail{s}", [(-5.7+s*2, 9, -28, .9), (-6+s*5, 14, -34, .65), (-6+s*7, 14.5, -39, .6)], blk))
-    yaw = lambda n_, s: [turned(n_, s, 135)]
+    yaw = lambda n_, s: [turned(n_, s, 157)]
     return "Caterpillar on a leaf: a plump monarch caterpillar banded in black, yellow and white, with black feelers, crawling along a veined green leaf.", stage([
         ("Leaf", "leaf", yaw("leaf", leaf), {}), ("Leaf_veins", "leaf", yaw("veins", veins), {}),
         ("Skin_yellow", "skin", yaw("y", body[ylw]), {}), ("Skin_black", "skin", yaw("k", body[blk]), {}), ("Skin_white", "skin", yaw("w", body[wht]), {})])
@@ -335,7 +344,7 @@ def caterpillar():
 @piece("ant_with_leaf")
 def ant():
     # leafcutter ant 16 mm with a cut leaf 14 mm held over its head
-    red, dk, lg, green, vein = "#8c3b22", "#3c261e", "#6e3020", "#4f8a30", "#8fba55"
+    red, dk, lg, green, vein = "#b0502c", "#4a3026", "#8c4028", "#6fb23e", "#b4d878"
     head = [E("head", (0, 6.6, 5.2), (4.4, 4.0, 4.0), red), E("lobe", (1.1, 7.6, 4.6), (2.6, 2.4, 2.6), red, blend=.6, mirror="x"), E("snout", (0, 5.8, 6.7), (3.0, 2.4, 2.4), red, blend=.8)]
     thorax = [T("thorax", [(0, 6.0, 3.4, .9), (0, 6.6, 1.6, 1.45), (0, 6.3, 0, 1.0), (0, 5.8, -1.4, 1.05)], red, .3), E("knot1", (0, 5.9, -2.6), (1.5, 2.1, 1.4), red, blend=.3), E("knot2", (0, 5.6, -3.9), (1.7, 2.0, 1.4), red, blend=.3),
               E("spine", (.8, 8.0, 1.6), (.7, 1.6, .7), red, blend=.4, mirror="x")]
@@ -360,17 +369,17 @@ def ant():
             ar = sum(p[0]*r_[1]-r_[0]*p[1] for p, r_ in zip(tri, tri[1:]+tri[:1]))
             lf.append(poly(f"tooth{i}_{j}", tri if ar > 0 else tri[::-1], -.28, .28, green))
     vs = [rod("mid", (-.6, -1.2, 0), (.6, 12, 0), .34, vein, round_=1)]+[rod(f"v{i}{s}", (.1+.09*y, y, 0), (s*3.8+.1*y, y+2.6, 0), .2, vein, round_=1) for i, y in enumerate((2.2, 4.6, 7.0)) for s in (1, -1)]
-    place = lambda n_, s: [grp(n_, [grp("plane", s, rotate=[0, -90, 0])], at=[0, 6.0, 8.4], rotate=[-14, 0, 0])]
+    place = lambda n_, s: [grp(n_, [grp("plane", s, rotate=[0, -90, 0])], at=[0, 9.6, 8.6], rotate=[-6, 0, 0])]
     eyes = [E("eye", (2.0, 7.0, 6.2), (1.3, 1.5, 1.5), "#110c0a", mirror="x")]
     return "Leafcutter ant: red-brown ant with a large head and dark tail end, six jointed legs, elbowed feelers, carrying a toothed green leaf piece high in its jaws.", stage([
-        ("Horn_red", "horn", head+thorax+legs+feel, {}), ("Horn_dark", "horn", gaster+jaw, dict(rough=.3)), ("Leaf", "leaf", place("leaf", lf), {}), ("Leaf_veins", "leaf", place("veins", vs), {}), ("Obsidian_eyes", "obsidian", eyes, {})])
+        ("Horn_red", "horn", head+thorax+legs+feel, {}), ("Horn_dark", "horn", gaster+jaw, dict(rough=.3)), ("Leaf", "leaf", place("leaf", lf)+[T("petiole", [(0, 5.1, 8.8, .32), (0, 7.4, 9.2, .3), (0, 9.6, 8.6, .3)], green)], {}), ("Leaf_veins", "leaf", place("veins", vs), {}), ("Obsidian_eyes", "obsidian", eyes, {})])
 
 
 # ---------------------------------------------------------------- pangolin
 @piece("pangolin")
 def pangolin():
     # 1 m long, 36 cm high; design in decimetres
-    skin_, under, s1, s2, claw = "#9c7a66", "#b4917c", "#a57f55", "#916c47", "#d8c6a4"
+    skin_, under, s1, s2, claw = "#a8866f", "#c4a18a", "#c09a6e", "#a8825a", "#e2d2b0"
     spine = [(0, 1.45, 3.3, .52), (0, 1.9, 2.4, .78), (0, 2.25, 1.2, 1.1), (0, 2.45, -.2, 1.25), (0, 2.15, -1.5, 1.12), (.15, 1.45, -2.7, .78), (.55, .78, -3.7, .58), (1.25, .45, -4.5, .42), (2.0, .3, -4.6, .24)]
     body = [T("trunk", spine, skin_, .2)]
     head = [T("snout", [(0, 1.5, 3.1, .52), (0, 1.15, 3.9, .32), (0, .95, 4.55, .17)], under, .25), E("skull", (0, 1.55, 3.3), (1.05, .95, 1.15), skin_, blend=.3)]
@@ -460,7 +469,7 @@ def gibbon():
             B("socket", (.2, 4.87, 1.24), (.3, .23, .22), face, .05, mode="sub", mirror="x")]
     eyes = [B("eye", (.2, 4.87, 1.1), (.2, .18, .14), iris, mirror="x"), B("pupil", (.2, 4.87, 1.165), (.11, .11, .05), "#0c0806", mirror="x"), B("glint", (.23, 4.9, 1.19), (.045, .045, .03), "#ffffff", mirror="x")]
     nose = [B("nostril", (.075, 4.6, 1.31), (.1, .07, .1), "#0e0a08", mirror="x"), T("mouth", [(-.22, 4.38, 1.24, .032), (0, 4.4, 1.325, .032), (.22, 4.38, 1.24, .032)], "#5b463c")]
-    frill = ring_on(skull, (0, 4.82), .55, .62, .14, ruff)
+    frill = ring_on(skull, (0, 4.82), .53, .59, .095, ruff)
     ears = [grp("ear", [B("shell", (0, 0, 0), (.22, .42, .34), face), B("cup", (.09, 0, .04), (.16, .28, .22), "#4a3c36", mode="sub")], at=[.77, 4.9, .3], rotate=[0, -20, 0], mirror="x")]
     coat = [*core, *limbs, *skull, chest]
     return done("Gibbon sitting with knees drawn up and very long arms reaching past them to the ground, tan fur, black face in a white ruff.", .1, core+skull[:1], coat, (0, 5.2, .45), 1.5,
@@ -469,7 +478,7 @@ def gibbon():
 @piece("capuchin_monkey")
 def capuchin():
     # white-faced capuchin sitting, 37 cm to the crown, long curled tail; design in decimetres
-    blk, cream, pink, hand_, iris = "#2e2622", "#ecdfbd", "#d89c82", "#5a463e", "#8a4a1c"
+    blk, cream, pink, hand_, iris = "#4a3d36", "#ecdfbd", "#d89c82", "#5a463e", "#8a4a1c"
     core = [B("body_hip", (0, .95, -.95), (1.5, 1.45, 1.7), blk), T("body_torso", [(0, 1.05, -.85, .74), (0, 1.65, -.35, .66), (0, 2.3, .1, .66)], blk, .45), B("body_chest", (0, 2.15, .18), (1.5, 1.55, 1.25), blk, .35),
             T("body_neck", [(0, 2.4, .2, .52), (0, 2.95, .5, .46)], blk, .25)]
     hc = A([0, 3.28, .62])
@@ -483,28 +492,27 @@ def capuchin():
         limbs += [T(f"leg_thigh{sx}", [(sx*.55, 1.05, -.95, .52), (sx*.95, 1.3, -.3+dz*.3, .42), (sx*1.04, 1.5, .25+dz, .24)], blk, .15), T(f"leg_shin{sx}", [(sx*1.04, 1.5, .25+dz, .26), (sx*1.0, .9, -.15+dz, .22), (*an, .15)], blk, .1)]
         hands += ahand(f"foot{sx}", (sx*.9, .2, -.4+dz), (sx*.25, -.08, 1), (0, 1, 0), .38, .95, hand_, curl=.03, thumb=-sx)
     tail = [T("tail", [(0, .8, -1.6, .27), (.55, .35, -2.15, .24), (1.55, .24, -1.95, .22), (2.25, .22, -1.05, .2), (2.3, .22, -.05, .19), (1.85, .22, .42, .18), (1.45, .24, .2, .17), (1.55, .28, -.15, .16)], blk, .15)]
-    bib = patches("bib", core, [E("a", (0, 2.45, .85), (1.5, 1.5, 1.0), cream), E("b", (.68, 2.45, .25), (.7, .9, .9), cream, mirror="x"), E("n", (0, 2.95, .55), (1.3, .7, 1.3), cream)], cream, .018, blend=.1, only=["body_chest", "body_neck", "body_torso"])
-    shoulder = [T(f"cape{sx}", [(sx*.62, 2.3, .15, .39), (sx*.78, 1.82, .3, .3)], cream, .1) for sx in (1, -1)]
-    cap = patches("cap", skull, [E("top", (0, 4.05, .4), (1.2, .85, 1.55), blk), E("peak", (0, 3.78, 1.05), (.42, .5, .7), blk)], blk, .012, blend=.04, only=["head_skull"])
+    bib = patches("bib", core+[x for x in limbs if x["name"].startswith("leg_arm")], [E("a", (0, 2.45, .85), (1.5, 1.55, 1.1), cream), E("b", (.6, 2.3, .2), (1.0, 1.0, 1.2), cream, mirror="x"), E("n", (0, 2.95, .55), (1.3, .8, 1.3), cream)], cream, .025, blend=.25, only=["body_chest", "body_neck", "body_torso", "leg_arm"])
+    cap = patches("cap", skull, [E("top", (0, 3.98, .42), (1.45, .9, 1.7), blk), E("peak", (0, 3.75, 1.08), (.45, .55, .7), blk)], blk, .012, blend=.04, only=["head_skull"])
     mask = [B("mask", (0, 3.2, 1.06), (.86, .9, .48), pink), B("muzzle", (0, 2.92, 1.22), (.6, .48, .42), pink, .15), B("socket", (.19, 3.33, 1.33), (.28, .22, .2), pink, .05, mode="sub", mirror="x"),
             T("brow", [(-.34, 3.47, 1.22, .07), (-.16, 3.52, 1.3, .08), (0, 3.45, 1.29, .065), (.16, 3.52, 1.3, .08), (.34, 3.47, 1.22, .07)], pink, .06)]
     eyes = [B("eye", (.19, 3.33, 1.21), (.21, .19, .14), iris, mirror="x"), B("pupil", (.19, 3.33, 1.275), (.115, .115, .05), "#0c0806", mirror="x"), B("glint", (.22, 3.36, 1.3), (.045, .045, .03), "#ffffff", mirror="x")]
     nose = [B("nostril", (.085, 3.03, 1.41), (.085, .07, .1), "#3a2420", mirror="x"), T("mouth", [(-.2, 2.83, 1.34, .028), (0, 2.85, 1.43, .028), (.2, 2.83, 1.34, .028)], "#7a4038")]
     ears = [grp("ear", [B("shell", (0, 0, 0), (.24, .46, .36), pink), B("cup", (.1, 0, .05), (.17, .3, .24), "#b87868", mode="sub")], at=[.7, 3.32, .48], rotate=[0, -22, 0], mirror="x")]
-    coat = [*core, *limbs, *tail, *shoulder, *skull, bib, cap]
+    coat = [*core, *limbs, *tail, *skull, bib, cap]
     return done("Capuchin monkey sitting on its haunches with its arms straight down between its knees, black body, cream face ruff, chest and shoulders, black cap, pink face, long tail curled on the ground.", .1, core+skull[:1], coat, (0, 3.6, .62), 1.4,
                 skin=[*mask, *nose, *ears, *hands], eyes=eyes, setting=("forest",), thick=.18)
 
 @piece("mandrill")
 def mandrill():
     # male mandrill on all fours, 60 cm at the shoulder; design in decimetres
-    fur, dk, pale, yel, grey = "#77603e", "#453626", "#b39358", "#d9a53e", "#8a8074"
+    fur, dk, pale, yel, grey = "#8f764c", "#564432", "#b39358", "#d9a53e", "#8a8074"
     face, red, blue, hand_, nail = "#4a3c40", "#d2303c", "#5b93d6", "#4e4046", "#2a2224"
     core = [B("body_chest", (0, 4.35, 1.0), (2.7, 3.0, 2.8), fur), T("body_barrel", [(0, 4.45, 1.0, 1.22), (0, 4.35, -.4, 1.0), (0, 4.2, -1.7, .98)], fur, .5), B("body_hip", (0, 4.15, -1.9), (2.1, 2.2, 2.2), fur, .4),
             T("body_neck", [(0, 4.8, 1.6, 1.15), (0, 5.6, 2.45, .9)], fur, .5)]
     hc = A([0, 5.85, 2.75])
     skull = [B("head_skull", hc, (1.85, 1.8, 1.75), fur, .3), T("head_crest", [(0, 6.3, 2.95, .55), (0, 7.0, 2.6, .36), (0, 7.3, 2.0, .12)], dk, .3), B("head_cheek", (.6, 5.55, 2.95), (1.0, 1.15, 1.1), fur, .25, mirror="x")]
-    mane = [T("mane", [(0, 6.7, 2.4, .5), (0, 5.9, 1.6, 1.0), (0, 5.3, .7, 1.05)], dk, .5)]
+    mane = [T("mane", [(0, 6.6, 2.1, .45), (0, 5.9, 1.5, 1.0), (0, 5.3, .7, 1.05)], dk, .5)]
     limbs, hands = [], []
     for sx, dz in ((1, .3), (-1, -.3)):
         wr = (sx*1.2, .62, 1.75+dz)
@@ -524,10 +532,13 @@ def mandrill():
     brow = [T("brow", [(-.7, 6.22, 3.35, .15), (-.36, 6.36, 3.55, .2), (0, 6.22, 3.55, .14), (.36, 6.36, 3.55, .2), (.7, 6.22, 3.35, .15)], face, .1)]
     eyes = [B("eye", (.34, 6.11, 3.6), (.27, .23, .2), "#c07818", mirror="x"), B("pupil", (.345, 6.11, 3.69), (.13, .13, .07), "#0c0806", mirror="x"), B("glint", (.38, 6.15, 3.72), (.05, .05, .04), "#ffffff", mirror="x")]
     ears = [grp("ear", [B("shell", (0, 0, 0), (.24, .5, .42), face), B("cup", (.1, 0, .06), (.18, .32, .28), "#8a6468", mode="sub")], at=[.98, 6.25, 2.6], rotate=[0, -18, -18], mirror="x")]
-    beard = [T("beard", [(0, 4.55, 3.95, .34), (0, 4.0, 3.55, .42), (0, 3.5, 3.0, .15)], yel, .1), T("whisk", [(.4, 5.4, 3.5, .2), (.82, 5.0, 3.35, .34), (.55, 4.35, 3.45, .22), (.15, 4.05, 3.6, .16)], pale, .1, mirror="x")]
+    beard = [T("beard", [(0, 4.5, 3.55, .34), (0, 4.0, 3.3, .42), (0, 3.5, 3.0, .15)], yel, .1), T("whisk", [(.4, 5.4, 3.5, .2), (.82, 5.0, 3.35, .34), (.55, 4.35, 3.45, .22), (.15, 4.05, 3.6, .16)], pale, .1, mirror="x")]
     bib = patches("bib", core, [E("a", (0, 3.9, 2.5), (1.7, 2.4, 1.6), pale)], pale, .018, blend=0, only=["body_chest", "body_neck"])
     belly = patches("belly", core, [E("b", (0, 3.0, -.2), (2.4, 1.6, 4.0), grey)], grey, .015, blend=0, only=["body_b", "body_ch", "body_h"])
     back_ = patches("back", core, [E("s", (0, 5.7, -.4), (1.9, 1.5, 4.6), dk)], dk, .022, blend=0, only=["body"])
+    piv = A([0, 6.1, 3.4]); at_ = R(piv-rot([20, 0, 0]) @ piv)
+    tip = lambda n_, sh: [grp(n_, sh, at=at_, rotate=[20, 0, 0])]
+    muzzle, ridges, nose = tip("snout", muzzle), tip("ridged", ridges), tip("nosing", nose)
     coat = [*core, *limbs, *tail, *skull, *mane, back_, bib, belly]
     return done("Mandrill standing on all fours: olive-brown coat, dark mane and crest, long muzzle with a red nose between ridged blue cheeks, yellow beard, flat hands and short upright tail.", .1, core+skull[:1], coat, (0, 6.55, 2.9), 1.85,
                 skin=[*muzzle, *ridges, *nose, *brow, *ears, *hands], eyes=eyes, extra=[("Fur_beard", "fur", beard, .85)], setting=("forest",), thick=.22)
