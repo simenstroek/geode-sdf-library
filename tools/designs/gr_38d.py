@@ -449,14 +449,14 @@ def marlin():
     f.groove("mouth", [(235, 337), (280, 343), (325, 347)], D, .8, 1.0)
     f.eye(292, 318, 34, "#d8d29a", "#3a5570")
     f.fin("dorsal", [(300, 275, 312, 262), (335, 262, 395, 180), (368, 240, 456, 76), (408, 232, 466, 162), (450, 232, 492, 194), (540, 240, 570, 214), (640, 262, 660, 238), (730, 290, 738, 270)], F, "#6a5ac0", rays=18)
-    f.fin("tail_top", [(848, 306, 880, 260), (866, 312, 926, 192), (878, 318, 972, 124)], "#2c4f8e", rays=0, t=1.4)
-    f.fin("tail_top2", [(840, 305, 862, 325), (848, 298, 888, 322), (880, 262, 897, 285), (972, 124, 940, 188)], "#2c4f8e", rays=0, t=1.4)
-    f.fin("tail_low", [(848, 328, 880, 378), (866, 322, 918, 440), (878, 318, 962, 492)], "#2c4f8e", rays=0, t=1.4)
-    f.fin("tail_low2", [(840, 330, 862, 310), (848, 336, 888, 314), (878, 376, 896, 350), (962, 492, 928, 432)], "#2c4f8e", rays=0, t=1.4)
+    f.fin("tail_top", [(848, 306, 880, 260), (866, 312, 926, 192), (878, 318, 962, 142)], "#2c4f8e", rays=0, t=1.6)
+    f.fin("tail_top2", [(840, 305, 862, 325), (848, 298, 888, 322), (880, 262, 897, 285), (962, 142, 944, 196)], "#2c4f8e", rays=0, t=1.4)
+    f.fin("tail_low", [(848, 328, 880, 378), (866, 322, 918, 440), (878, 318, 950, 476)], "#2c4f8e", rays=0, t=1.6)
+    f.fin("tail_low2", [(840, 330, 862, 310), (848, 336, 888, 314), (878, 376, 896, 350), (950, 476, 926, 430)], "#2c4f8e", rays=0, t=1.4)
     f.fin("dorsal2", [(745, 282, 765, 254), (762, 290, 782, 278)], F, rays=0)
     f.fin("anal", [(618, 398, 630, 420), (652, 395, 686, 480), (685, 385, 700, 395)], F, rays=4)
     f.fin("anal2", [(738, 368, 762, 398), (760, 355, 785, 362)], F, rays=0)
-    f.fin("pelvic", [(392, 405, 400, 425), (412, 406, 455, 460), (425, 408, 500, 496), (432, 408, 450, 420)], "#2c4f8e", rays=2, side=(410, 405), spread=5)
+    f.fin("pelvic", [(392, 405, 400, 425), (412, 406, 446, 462), (428, 408, 478, 476), (440, 408, 456, 420)], "#2c4f8e", rays=2, side=(410, 405), spread=5)
     f.fin("pectoral", [(405, 350, 440, 340), (410, 362, 505, 330), (415, 370, 568, 332), (418, 380, 470, 378)], "#2c4f8e", rays=3, side=(430, 362), spread=7)
     return f.done("Marlin 3 m: long spear bill, tall pointed back fin, blue back with pale bars, crescent tail")
 
@@ -483,7 +483,7 @@ def barracuda():
     f.eye(202, 297, 40, "#e6dfa6", "#56656f")
     jx = lambda px, py: min(max(.5, (px-48)*.013), f.side(px, py)*.9)
     bone = teeth(f, [(62, 311), (84, 314), (106, 317), (130, 322), (156, 328)], 2.0, True, jx) + teeth(f, [(66, 339), (90, 342), (116, 343), (142, 346), (170, 348)], 2.0, False, jx)
-    f.fin("tail", [(835, 275, 960, 170), (862, 295, 918, 265), (868, 310, 895, 312), (862, 328, 915, 355), (835, 348, 952, 447)], F, rays=12)
+    f.fin("tail", [(835, 275, 950, 180), (862, 295, 918, 265), (868, 310, 895, 312), (862, 328, 915, 355), (835, 348, 944, 436)], F, rays=12, t=1.3)
     f.fin("dorsal1", [(400, 240, 408, 225), (420, 238, 470, 148), (442, 238, 474, 195), (460, 238, 492, 178), (505, 240, 512, 226)], "#78848c", rays=6)
     f.fin("dorsal2", [(618, 250, 625, 240), (645, 252, 715, 164), (680, 260, 715, 225), (700, 268, 742, 252)], F, rays=6)
     f.fin("anal", [(625, 378, 632, 392), (655, 375, 720, 460), (690, 366, 715, 395), (705, 360, 744, 368)], F, rays=5)
@@ -508,7 +508,7 @@ def piranha():
     f.groove("cheek", [(232, 262), (282, 332), (286, 400), (245, 432)], "#8a4a2c", .55, .5)
     f.eye(198, 312, 52, "#e0a040", "#6a5038")
     jx = lambda px, py: min(max(1.0, (px-78)*.045), f.side(px, py)*.85)
-    bone = teeth(f, [(93, 340), (112, 343), (131, 348), (150, 358)], 3.3, True, jx, r=1.0) + teeth(f, [(90, 369), (109, 372), (128, 374), (147, 376)], 3.6, False, jx, r=1.1)
+    bone = teeth(f, [(93, 340), (112, 343), (131, 348), (150, 358)], 4.4, True, jx, r=1.35) + teeth(f, [(90, 369), (109, 372), (128, 374), (147, 376)], 5.0, False, jx, r=1.45)
     f.fin("tail", [(790, 260, 912, 122), (810, 278, 882, 215), (815, 310, 862, 310), (810, 345, 888, 400), (788, 362, 918, 474)], F, "#394246", rays=12)
     f.fin("dorsal", [(455, 130, 468, 108), (490, 130, 598, 45), (545, 150, 650, 115), (610, 190, 682, 180), (625, 205, 665, 205)], F, rays=10)
     f.fin("adipose", [(695, 245, 718, 215), (730, 255, 745, 222)], F, rays=0)
@@ -529,8 +529,10 @@ def anglerfish():
     lo = [(140, 408), (190, 435), (260, 462), (330, 480), (390, 468)]
     w = lambda px, py: f.side(px, py)*.93
     for n, q in (("lip_up", up), ("lip_low", lo)):
-        f.body.append(f.line3(n, [(w(px, py), px, py, 2.6) for px, py in q], L_))
-        px, py = q[0]; f.body.append({"name": n+"_front", "points": [P(x, f.y(py), f.z(px), 2.4) for x in (-w(px, py), 0, w(px, py))], "color": L_, "blend": 0, "curvature": .4})
+        f.cuts.append(f.line3(n, [(w(px, py), px, py, 2.6) for px, py in q], L_))
+        px, py = q[0]; f.cuts.append({"name": n+"_front", "points": [P(x, f.y(py), f.z(px), 2.4) for x in (-w(px, py), 0, w(px, py))], "color": L_, "blend": 0, "curvature": .4})
+    jaw = [(w(px, py)*.8, px, py) for px, py in ((390, 478), (290, 486), (205, 456))]
+    f.cuts.append({"name": "jawbone", "points": [P(x, f.y(py), f.z(px), 4.6) for x, px, py in [*jaw, (0, 158, 428), *[(-x, px, py) for x, px, py in jaw[::-1]]]], "color": C, "blend": 1.5, "curvature": .7})
     tx = lambda px, py: w(px, py)*.97
     bone = []
     for i, (px, py, h) in enumerate(((200, 284, 8), (222, 283, 5), (248, 292, 9), (272, 312, 6), (298, 340, 8), (325, 370, 5), (350, 402, 6))):
@@ -568,17 +570,17 @@ def blobfish():
             {"name": "nose", "points": [[0, 47, 30, 4], [0, 40, 36, 6], [0, 34, 39, 7.5]], "color": C, "blend": 6, "curvature": 1},
             sp("nosetip", [0, 33, 38], [19, 15, 15], 4),
             {"name": "mouthline", "points": [[-27, 7, 32, 1.1], [-15, 18, 39.5, 1.1], [0, 22, 42.5, 1.1], [15, 18, 39.5, 1.1], [27, 7, 32, 1.1]], "color": D, "blend": .6, "curvature": 1, "mode": "sub"},
-            ball("socket", [15, 43, 31], [12, 12, 10], E, blend=2.5, mirror="x"), ball("eyeball", [15.5, 43, 35], [8, 8, 6], "#d9d4cc", mirror="x")]
+            ball("socket", [15, 43, 29.5], [12, 12, 10], E, blend=2.5, mirror="x"), ball("eyeball", [15.5, 43, 33], [8, 8, 6], "#d9d4cc", mirror="x")]
     fins = []
     def flap(n, at, yaw, L, W, T, b=.8):
         kids = [ball("blade", [0, 0, L*.45], [W, T, L], F)]
         kids += [grp("grooves", [box(f"g{i}", [0, T/2, L*.62], [.7, 1.6, L*.55], D, rotate=[0, a, 0]) for i, a in enumerate((-16, -5, 6, 17))], mode="seam", blend=.8)]
         return grp(n, kids, at=at, rotate=[0, yaw, 0])
-    fins += [flap("fin_r", [27, 4.5, 12], 68, 30, 17, 7), flap("fin_l", [-27, 4.5, 12], -68, 30, 17, 7)]
+    fins += [flap("fin_r", [27, 4.8, 14], 66, 37, 22, 7), flap("fin_l", [-27, 4.8, 14], -66, 37, 22, 7)]
     tail = [grp("tail", [poly("fan", [(-1, -5), (14, -13), (17, 0), (14, 13), (-1, 5)], -2.2, 2.2, F, soft=1.5),
                          grp("rays", [box(f"r{i}", [9, 0, 0], [14, .7, 6], D, rotate=[0, 0, a]) for i, a in enumerate((-30, -10, 10, 30))], mode="seam", blend=.8)],
                 at=[0, 25, -45], rotate=[0, 90, 0])]
-    eyes = [ball("pupil", [15.8, 42.7, 37.6], [4.6, 4.6, 2.6], EYE, mirror="x"), ball("glint", [16.8, 43.7, 39], [1.1, 1.1, .8], WHITE, mirror="x")]
+    eyes = [ball("pupil", [15.8, 42.7, 35.4], [4.6, 4.6, 2.6], EYE, mirror="x"), ball("glint", [16.8, 43.7, 36.8], [1.1, 1.1, .8], WHITE, mirror="x")]
     s = .0033; place = {"scale": [s, s, s], "rotate": [0, -40, 0], "position": [0, 0, 0]}
     layers = [dict(layer("Fish", "fish", [grp("body", body), *fins, *tail], rough=.45), **place), dict(layer("Obsidian_eye", "obsidian", eyes), **place)]
     return "Blobfish 30 cm: sagging pink head with a drooping nose, wide frowning lips, small eyes, flopped side fins and a little fan tail", layers, \
