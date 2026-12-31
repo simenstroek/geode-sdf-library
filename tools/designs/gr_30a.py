@@ -17,12 +17,12 @@ def fire(x, y, z, size): return {"flame": {"for": "fire", "at": P(x, y, z), "siz
 def leaf(n, x, y, z, yaw, pitch, L, w, c, t=.008):
     """Flat leaf starting at (x, y, z), pointing to yaw, raised by pitch degrees."""
     d = (cs(pitch)*sn(yaw), sn(pitch), cs(pitch)*cs(yaw))
-    return ball(n, P(x+d[0]*L*.46, y+d[1]*L*.46, z+d[2]*L*.46), [w, t, L], c, rotate=[round(-pitch, 2), round(yaw, 2), 0])
+    return ball(n, P(x+d[0]*L*.46, y+d[1]*L*.46, z+d[2]*L*.46), [w, t, L*.96], c, rotate=[round(-pitch, 2), round(yaw, 2), 0])
 
 
 def flower(n, x, y0, y1, z, petal, heart, R=.032):
     stem = rod(f"{n}s", [x, y0, z], [x, y1, z], .008, "#5d8a3a")
-    pet = [ball(f"{n}p{k}", P(x+R*.62*sn(k*60), y1, z+R*.62*cs(k*60)), [R*.72, .019, R*1.08], petal, rotate=[0, k*60, 0]) for k in range(6)]
+    pet = [ball(f"{n}p{k}", P(x+R*.62*sn(k*60), y1, z+R*.62*cs(k*60)), [R*.74, .022, R*1.08], petal, rotate=[0, k*60, 0]) for k in range(6)]
     return stem, pet+[ball(f"{n}h", [x, y1+.005, z], [R*.7, R*.45, R*.7], heart)]
 
 
@@ -42,7 +42,7 @@ def window_box():
         z = (.022, -.028)[i % 2]
         for k in range(7):
             yaw = k*360/7+rnd.uniform(-20, 20)
-            leaves.append(leaf(f"l{i}_{k}", x, .200+rnd.uniform(0, .035), z, yaw, rnd.uniform(18, 62), rnd.uniform(.085, .115), .050, ("#4f8a34", "#6aa344")[k % 2], t=.017))
+            leaves.append(leaf(f"l{i}_{k}", x, .200+rnd.uniform(0, .035), z, yaw, rnd.uniform(18, 62), rnd.uniform(.085, .115), .050, ("#4f8a34", "#6aa344")[k % 2], t=.022))
     spots = [(-.31, .315, .035, "w"), (-.235, .345, -.035, "w"), (-.25, .285, .065, "p"), (-.155, .315, .060, "w"), (-.09, .350, -.020, "w"), (-.02, .300, .070, "w"),
              (.07, .375, -.045, "u"), (.13, .335, .020, "u"), (.04, .345, -.010, "u"), (.215, .330, .050, "p"), (.305, .310, .010, "p"), (.26, .355, -.050, "u"), (-.33, .28, -.045, "p")]
     for i, (x, y, z, k) in enumerate(spots):
@@ -70,11 +70,11 @@ def raised_garden_bed():
         stems.append(rod(f"st{i}", [x, .24, z], [x, .31, z], .012, G2))
         for k in range(n):
             yaw = k*360/n*1.0+rnd.uniform(-18, 18)+i*25; pitch = rnd.uniform(32, 72)
-            to.append(leaf(f"v{i}_{k}", x, .265, z, yaw, pitch, L*rnd.uniform(.8, 1.1), L*.42, G2 if i in (3, 4) else G, t=.028))
-            to.append(rod(f"rib{i}_{k}", [x, .27, z], [x+L*.6*cs(pitch)*sn(yaw), .265+L*.6*sn(pitch), z+L*.6*cs(pitch)*cs(yaw)], .009, G2 if i in (3, 4) else G, round_=1))
+            ln = L*rnd.uniform(.8, 1.1); to.append(leaf(f"v{i}_{k}", x, .265, z, yaw, pitch, ln, L*.42, G2 if i in (3, 4) else G, t=.048))
+            to.append(rod(f"rib{i}_{k}", [x, .27, z], [x+ln*.95*cs(pitch)*sn(yaw), .265+ln*.95*sn(pitch), z+ln*.95*cs(pitch)*cs(yaw)], .008, G2 if i in (3, 4) else G, round_=1))
     for i, (x, z) in enumerate(((-.24, .20), (-.03, .09), (.08, .26), (.24, .22), (-.02, .27), (.20, .03))):
         for k in range(4):
-            light.append(leaf(f"sd{i}_{k}", x, .262, z, k*90+i*20, 30, .085, .050, G2, t=.024))
+            light.append(leaf(f"sd{i}_{k}", x, .262, z, k*90+i*20, 30, .085, .050, G2, t=.032))
     red = []
     for i, (x, z) in enumerate(((-.27, .06), (-.235, .075), (-.265, .10))):
         stems.append(rod(f"rs{i}", [x, .24, z], [x, .30, z], .006, G2))

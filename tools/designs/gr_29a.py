@@ -358,7 +358,7 @@ def battleship():
         dk = Hull(256, 33, y1, bow=.38, rake=.055, full=.68, stern="round", run=.26, srake=.035, lift=.45, flare=.1, bil=.2, sf=4.5, sa=.5, soft=2)
         return grp(n, [dk.solid("a", c, y0, None, g=g), Hull(256, 33, y0, bow=.38, rake=.055, full=.68, stern="round", run=.26, srake=.035, lift=.45, flare=.1, bil=.2, sf=4.5, sa=.5, soft=2).solid("b", c, 0, None, g=4, mode="sub")])
     teak = onsheer("teak", 16.6, 17.4, -.9, DECK)
-    guns = [turret("t1", 68, 19.2, 1.0, 1, HG, DG, barbette=2.2), turret("t2", 46, 23.0, 1.0, 1, HG, DG, barbette=6), turret("t3", -62, 19.2, 1.0, -1, HG, DG, barbette=2.2)]
+    guns = [turret("t1", 72, 19.4, 1.4, 1, HG, DG, barbette=2.6), turret("t2", 47, 24.6, 1.4, 1, HG, DG, barbette=8), turret("t3", -63, 19.4, 1.4, -1, HG, DG, barbette=2.6)]
     sup = [bx("house", -11, 11, 17, 22, -44, 30, HG, round=1.2), bx("house2", -8, 8, 21.5, 26.5, -34, 24, HG, round=1.0),
            bx("p1", -6, 6, 26, 33, 6, 22, HG, round=1.2), cyl("p2", [0, 36, 13], 4.6, 8, HG), bx("p3", -7, 7, 39, 41.5, 8, 18, HG, round=.6), cyl("p4", [0, 44.5, 13], 3.6, 7, HG),
            bx("p5", -5.5, 5.5, 47, 50, 9, 17, HG, round=.6), cyl("p6", [0, 52.5, 13], 2.6, 6, HG), bx("range", -8, 8, 54.5, 57, 11.5, 14.5, DG, round=1), rod("mast", (0, 55, 13), (0, 68, 12), .9, DG),
@@ -366,6 +366,9 @@ def battleship():
            cyl("funnel2", [0, 31, -24], 3.6, 13, HG, rotate=[-8, 0, 0]), cyl("cap2", [0, 37.6, -24.9], 3.9, 2.0, DG, rotate=[-8, 0, 0]),
            rod("mainmast", (0, 26, -37), (0, 62, -39), 1.0, DG), rod("yard", (-9, 52, -38.6), (9, 52, -38.6), .6, DG), rod("yard2", (-6, 46, 13), (6, 46, 13), .6, DG),
            rod("leg", (6, 26, -32), (0, 46, -38), .7, DG, mirror="x")]
+    for q in sup:
+        if q["name"] in ("p1", "p3", "p5", "range"): q["size"] = [q["size"][0]*1.3, q["size"][1], q["size"][2]*1.25]
+        if q["name"] in ("p2", "p4", "p6", "funnel1", "funnel2", "cap1", "cap2"): q["size"] = [q["size"][0]*1.3, q["size"][1], q["size"][2]*1.3]
     second = [grp("sec", [cyl("base", [0, 0, 0], 2.3, 2.6, HG), rod("g", (0, .5, 0), (5.5, 1.0, 0), .4, DG)], at=[11.5, 22.6, z], mirror=None) for z in (-30, -17, -4, 9)]
     second += [grp("sec_s", [cyl("base", [0, 0, 0], 2.3, 2.6, HG), rod("g", (0, .5, 0), (-5.5, 1.0, 0), .4, DG)], at=[-11.5, 22.6, z]) for z in (-30, -17, -4, 9)]
     second += [ball("aa", [6.5, 27.4, z], [3, 2.4, 3], HG, mirror="x") for z in (-26, -14, 0)]
@@ -433,7 +436,7 @@ def coast_guard_boat():
             rod("pole", (0, 10.3, -2.6), (0, 12.4, -2.7), .09, MET), rod("yard", (-1.5, 9.7, -2.5), (1.5, 9.7, -2.5), .07, MET), box("radar", [0, 8.95, -2.0], [1.8, .22, .32], W, round=.1),
             rod("whip", (1.5, 9.6, -2.5), (1.5, 11.8, -2.5), .05, MET, mirror="x"), ball("dome", [0, 6.85, .5], [1.0, .8, 1.0], W), ball("dome2", [1.3, 6.65, -3.4], .6, W),
             cyl("lamp", [-1.2, 6.75, 1.8], .22, .4, DGREY)]
-    rails = [deckrail("bow", H, 5.8, 13.3, .9, .055, MET, 1.3, inset=.1), deckrail("aft", H, -13.3, -5.6, .9, .055, MET, 1.3, inset=.1), rail("tr", [(-2.6, 3.25, -13.3), (2.6, 3.25, -13.3)], .9, .055, MET, 1.3)]
+    rails = [deckrail("bow", H, 5.8, 13.3, .9, .055, MET, 1.3, inset=0), deckrail("aft", H, -13.3, -5.6, .9, .055, MET, 1.3, inset=.05), rail("tr", [(-2.6, 3.25, -13.3), (2.6, 3.25, -13.3)], .9, .055, MET, 1.3)]
     gear = [bx("locker", -1.6, 1.6, 3.2, 3.8, -8.6, -7.0, W, round=.15), ball("raft", [1.9, 3.75, -10.5], [1.0, 1.0, 1.8], ORANGE, mirror="x"),
             torus("buoy", [2.45, 4.0, -5.2], .34, .11, ORANGE, axis="x"), torus("buoy2", [-2.45, 4.0, -5.2], .34, .11, ORANGE, axis="x"),
             cyl("bitt", [.7, 3.4, 10.5], .14, .55, DGREY, mirror="x"), bx("hatch", -.7, .7, 3.2, 3.5, 6.9, 8.3, W, round=.1)]
@@ -485,10 +488,10 @@ def fireboat():
               rod("pole", (0, 12.3, -2.0), (0, 14.4, -2.0), .08, MET), rod("yard", (-1.0, 13.4, -2.0), (1.0, 13.4, -2.0), .06, MET), box("radar", [0, 9.05, 2.4], [1.9, .22, .3], WHITE, round=.1), rod("radar_post", (0, 8.5, 2.4), (0, 9.0, 2.4), .1, MET)]
     def cannon(n, x, y, z, turn, up_=12):
         d = (math.sin(math.radians(turn)), math.cos(math.radians(turn)))
-        r = 2.3
+        r = 3.0
         tip = (x+d[0]*r, y+1.1+r*math.sin(math.radians(up_)), z+d[1]*r)
-        return grp(n, [cyl("ped", [x, y+.35, z], .34, .9, R), ball("joint", [x, y+1.0, z], .75, R), rod("barrel", (x, y+1.05, z), tip, .22, R, round_=.3),
-                       rod("nozzle", [tip[i]-(tip[i]-(x, y+1.05, z)[i])*.12 for i in range(3)], tip, .3, MET, round_=.2), torus("wheel", [x-d[0]*.5, y+1.1, z-d[1]*.5], .3, .07, MET, axis="z")])
+        return grp(n, [cyl("ped", [x, y+.4, z], .42, 1.0, R), ball("joint", [x, y+1.0, z], 1.1, MET), rod("barrel", (x, y+1.05, z), tip, .34, R, round_=.3),
+                       rod("nozzle", [tip[i]-(tip[i]-(x, y+1.05, z)[i])*.12 for i in range(3)], tip, .46, MET, round_=.2), torus("wheel", [x-d[0]*.5, y+1.1, z-d[1]*.5], .3, .07, MET, axis="z")])
     cannons = [cannon("c_top", 0, 12.3, -1.2, 0, 8), cannon("c_fore", 0, 3.45, 10.0, 15, 18), cannon("c_aft", 1.4, 6.05, -5.0, 150, 25), cannon("c_aft2", -1.4, 6.05, -5.0, -150, 25)]
     rails = [deckrail("bow", H, 7.0, 14.5, .8, .07, BLACK, 1.5, inset=.12), deckrail("aft", H, -14.6, -7, .9, .08, R, 1.6, inset=.12), rail("up", [(2.95, 6.05, -5.8), (2.95, 6.05, .2)], .9, .06, R, 1.3), rail("up2", [(-2.95, 6.05, -5.8), (-2.95, 6.05, .2)], .9, .06, R, 1.3)]
     gear = [bx("hose_box", -1.4, 1.4, 3.5, 4.3, -10.6, -8.8, R, round=.2), cyl("reel", [2.3, 4.2, -8], .65, 1.2, DGREY, axis="x", mirror="x"), cyl("bitt", [1.2, 3.7, 12], .18, .7, BLACK, mirror="x"),
@@ -523,9 +526,9 @@ def gondola():
              spl("sternstem", [[0, sy(-4.6)-.22, -4.6, .09], [0, sy(-5.3), -5.3, .075], [0, 1.75, -5.5, .055], [0, 2.02, -5.38, .03]], BK)]
     ferro = [bx("blade", -.03, .03, .95, 1.95, 5.47, 5.6, MET, round=.025), grp("teeth", [bx("t", -.028, .028, -.04, .04, 5.55, 5.83, MET, round=.02)], at=[0, 1.28, 0], repeat=lin(1, 6, 1, 0, .105, 0)),
              ball("cap", [0, 1.93, 5.63], [.07, .3, .36], MET), bx("back", -.028, .028, 1.55, 1.63, 5.3, 5.5, MET), rod("foot", (0, 1.0, 5.5), (0, .85, 5.25), .045, MET)]
-    seats = [bx("seat", -.45, .45, .08, .42, -1.5, -.8, SEAT, round=.11), bx("back", -.48, .48, .3, .98, -1.75, -1.45, SEAT, round=.13),
-             bx("chair", .12, .5, .08, .36, -.2, .35, SEAT, round=.1, mirror="x"), bx("chairback", .14, .48, .25, .72, -.32, -.12, SEAT, round=.09, mirror="x")]
-    trim = [bx("floor", -.42, .42, .06, .13, -2.6, 2.6, TRIMC, round=.02), bx("thwart", -.64, .64, .44, .52, 1.55, 1.85, TRIMC, round=.03), bx("poop", -.4, .4, sy(-3.4)-.06, sy(-3.4)+.05, -3.75, -3.05, TRIMC, round=.03)]
+    seats = [bx("seat", -.36, .36, .14, .42, -1.5, -.8, SEAT, round=.11), bx("back", -.42, .42, .3, .98, -1.75, -1.45, SEAT, round=.13),
+             bx("chair", .08, .36, .13, .38, -.2, .35, SEAT, round=.09, mirror="x"), bx("chairback", .12, .42, .3, .72, -.32, -.12, SEAT, round=.08, mirror="x")]
+    trim = [bx("floor", -.33, .33, .09, .17, -1.8, 1.8, TRIMC, round=.02), bx("thwart", -.47, .47, .43, .5, 1.55, 1.85, TRIMC, round=.03), bx("poop", -.34, .34, sy(-3.4)-.06, sy(-3.4)+.05, -3.75, -3.05, TRIMC, round=.03)]
     lock = [spl("forcola", [[-.55, .5, -2.3, .07], [-.68, .85, -2.25, .055], [-.55, 1.05, -2.35, .045], [-.7, 1.17, -2.3, .03]], TRIMC)]
     oar = [rod("oar", (.35, 1.9, -2.55), (-1.45, .3, -2.1), .055, PWOOD), ball("bladeo", [-1.6, .17, -2.06], [.6, .11, .2], PWOOD, rotate=[0, 0, 42])]
     brass = [ball("horse", [0, sy(3.5)+.06, 3.5], [.14, .26, .14], GOLD), ball("horse2", [.58, .72, .9], .12, GOLD, mirror="x")]
@@ -645,33 +648,33 @@ def galleon():
 def ocean_liner():
     # 270 m steam liner, 28 m beam: black hull, red bottom, white decks, three buff funnels with black tops, two masts
     BK, W, BUFF, DECK = "#1f2229", "#efece4", "#cf9a4a", "#b59a72"
-    H = Hull(268, 28, 19, bow=.26, rake=.012, full=.82, stern="round", run=.24, srake=.05, lift=.55, flare=.05, bil=.2, soft=2)
+    H = Hull(268, 28, 19, bow=.26, rake=.012, full=.82, stern="round", run=.24, srake=.05, lift=.55, flare=.05, bil=.2, soft=0)
     hull = [H.solid("bottom", RED, 0, 8), H.solid("top", BK, 8, None)]
-    gold = grp("sheerline", [H.solid("o", W, 17.2, 17.8, g=.25), H.solid("i", W, 17, 18, g=-.3, mode="sub")])
-    focsle = grp("focsle", [H.solid("f", BK, 19, 22), bx("keep", -20, 20, 0, 40, 100, 140, BK, mode="intersect")])
-    def teak(y, z0, z1, n): return grp(n, [H.solid("a", DECK, y-.4, y+.35, g=-.7), bx("k", -20, 20, 0, 40, z0, z1, DECK, mode="intersect")])
+    H2 = Hull(268, 28, 19, bow=.26, rake=.012, full=.82, stern="round", run=.24, srake=.05, lift=.55, flare=.05, bil=.2, soft=0)
+    gold = H2.solid("sheerline", W, 17.2, 17.8, g=.25)
+    focsle = grp("focsle", [H2.solid("f", BK, 19, 22), bx("keep", -20, 20, 0, 40, 100, 140, BK, mode="intersect")])
+    def teak(y, z0, z1, n): return grp(n, [H2.solid("a", DECK, y-.4, y+.35, g=-.7), bx("k", -20, 20, 0, 40, z0, z1, DECK, mode="intersect")])
     decks = [teak(19, 65, 100, "foredeck"), teak(22, 101, 134, "focsledeck"), teak(19, -140, -72, "aftdeck")]
-    def tier(n, x, y0, y1, z0, z1, c=W): return bx(n, -x, x, y0, y1, z0, z1, c, round=min(x*.35, 3.5))
-    sup = [tier("a", 13.6, 18.5, 24, -76, 68), tier("b", 12.6, 24, 28.6, -70, 60), tier("c", 11.2, 28.6, 33, -64, 52),
-           tier("ra", 14.1, 23.7, 24.5, -78, 70, DECK), tier("rb", 13.2, 28.3, 29.1, -72, 62, W), tier("rc", 12.0, 32.7, 33.6, -66, 54, DECK),
+    def tier(n, x, y0, y1, z0, z1, c=W): return bx(n, -x, x, y0, y1, z0, z1, c, round=.3)
+    sup = [tier("a", 13.0, 18.5, 24, -76, 68), tier("b", 11.6, 24, 28.6, -70, 60), tier("c", 10.0, 28.6, 33, -64, 52),
+           tier("ra", 14.1, 23.7, 24.5, -78, 70, DECK), tier("rb", 13.2, 28.3, 29.1, -72, 62, W), tier("rc", 12.0, 32.7, 33.6, -66, 54, DECK), tier("house", 4.5, 33.3, 35.6, -58, 36),
            tier("bridge", 9, 33.3, 37, 40, 52), bx("wings", -15, 15, 33.3, 35, 46, 49, W, round=.4),
            tier("aft", 11, 18.5, 23, -112, -88), tier("aftroof", 11.6, 22.6, 23.4, -114, -86, DECK), tier("well", 10, 18.5, 22, 80, 92)]
     funnels = []
     for i, z in enumerate((28, -8, -44)):
-        funnels += [grp(f"funnel{i}", [S("cylinder", "body", [0, 9.5, 0], [9.5, 19, 12.5], BUFF), S("cylinder", "cap", [0, 21.3, 0], [9.9, 5.0, 12.9], BK),
-                                       S("cylinder", "lip", [0, 24, 0], [10.3, .9, 13.3], BK), S("cylinder", "mouth", [0, 24.5, 0], [8, 3, 11], "#050505", mode="sub"), rod("pipe", (0, 0, 6.8), (0, 24, 6.8), .6, BK)], at=[0, 32.5, z], rotate=[-9, 0, 0])]
-    win = [rows("w1", GLASS, 13.6, 21.3, -4, 32, 4.2, [.5, 2.4, 2.6]), rows("w2", GLASS, 12.6, 26.4, -5, 34, 3.6, [.5, 2.2, 2.2]), rows("w3", GLASS, 11.2, 30.8, -6, 30, 3.6, [.5, 2.0, 2.4]),
+        funnels += [grp(f"funnel{i}", [S("cylinder", "body", [0, 12, 0], [11.5, 24, 15], BUFF), S("cylinder", "cap", [0, 26.6, 0], [11.9, 6.2, 15.4], BK),
+                                       S("cylinder", "mouth", [0, 30, 0], [9.6, 3, 13], "#050505", mode="sub"), rod("pipe", (0, 0, 8), (0, 29, 8), .8, BK)], at=[0, 32.5, z], rotate=[-9, 0, 0])]
+    win = [rows("w1", GLASS, 13.0, 21.3, -4, 22, 6.0, [.5, 2.4, 3.6]), rows("w2", GLASS, 11.6, 26.4, -5, 20, 6.0, [.5, 2.2, 3.6]), rows("w3", GLASS, 10.0, 30.8, -6, 18, 6.0, [.5, 2.0, 3.8]),
            across("bf", GLASS, 35.4, 52, 7, 2.3, [1.7, 1.6, .6]), across("af", GLASS, 21.3, 68, 7, 3, [1.8, 2.0, .6])]
     ports = []
     for i, y in enumerate((11.5, 14.8)):
-        for j, (z, n) in enumerate(((-20, 24),)):
+        for j, (z, n) in enumerate(((-20, 14),)):
             x = 14*(1-H.flare*(1-y/19))
-            ports.append(rows(f"ports{i}_{j}", "#d9d4bc", x, y, z, n, 6.4, [.6, 1.1, 1.1]))
+            ports.append(rows(f"ports{i}_{j}", "#d9d4bc", x, y, z, n, 10.0, [.6, 1.6, 1.6]))
     boats = [grp(f"boats{k}", [ball("hull", [0, 0, 0], [3.8, 2.8, 10], W), bx("cover", -1.7, 1.7, .4, 1.2, -4, 4, DECK, round=.4), bx("davit", -.4, .4, -3, 0, -3.5, -2.7, W), bx("davit2", -.4, .4, -3, 0, 2.7, 3.5, W)], at=[x, 35.6, -23], repeat=lin(1, 1, 7, 0, 0, 12.5)) for k, x in enumerate((10.2, -10.2))]
     masts = [rod("foremast", (0, H.top(95)-1, 95), (0, 68, 88), 1.0, DWOOD), rod("mainmast", (0, 22, -98), (0, 64, -106), 1.0, DWOOD), rod("nest", (0, 45, 91.4), (0, 48, 91), 1.9, W),
-             rod("yard", (-7, 58, 89.5), (7, 58, 89.5), .5, DWOOD), rod("wire", (0, 67.5, 88), (0, 63.5, -105.7), .35, ROPE), rod("stay", (0, 66, 88.3), (0, H.top(132), 133), .35, ROPE), rod("stay2", (0, 62, -105.3), (0, H.top(-130), -131), .35, ROPE)]
-    fit = [cyl("crane", [6, 24, 108], 1.2, 5, DWOOD, mirror="x"), bx("hatch", -4, 4, 19, 19.8, 88, 96, W, round=.5), anchors(H, 17, 118, 3.8, "#44474d"),
-           deckrail("rail", H, -128, 98, 1.6, .4, W, 9, inset=.6, m=10)]
+             rod("yard", (-7, 58, 89.5), (7, 58, 89.5), 1.0, DWOOD), rod("wire", (0, 67.5, 88), (0, 63.5, -105.7), 1.1, ROPE), rod("stay", (0, 66, 88.3), (0, H.top(132), 133), 1.1, ROPE), rod("stay2", (0, 62, -105.3), (0, H.top(-130), -131), 1.1, ROPE)]
+    fit = [cyl("crane", [6, 24, 108], 1.2, 5, DWOOD, mirror="x"), bx("hatch", -4, 4, 19, 19.8, 88, 96, W, round=.5), anchors(H, 17, 118, 3.8, "#44474d")]
     props = [screw(i, x, 5, -121, 4.0) for i, x in ((1, 6), (2, -6))]
     rudder = bx("rudder", -.8, .8, .3, 11, -131, -127, RED, round=.7)
     return boat("Steam ocean liner 270 m: black hull with red bottom, long white superstructure with window rows, three buff funnels with black tops, lifeboats, two masts",

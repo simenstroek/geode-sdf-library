@@ -3,8 +3,8 @@ import pathlib, sys, math
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
 
-HELD = {"mount": "held", "setting": ["sport"]}
-SPORT = {"setting": ["sport"]}
+HELD = {"mount": "held", "setting": ["arena"]}
+SPORT = {"setting": ["arena"]}
 BLACK, WHITE, STEEL = "#2e3034", "#ecebe6", "#b9bec4"
 
 def cylz(n, at, rx, ry, depth, c, **k):
@@ -35,18 +35,18 @@ def wraps(y0, y1, r, c, step=.022, tilt=12):
 @piece("tennis_net")
 def tennis_net():
     # 12.8 m between posts, 1.07 m high at the posts, 0.914 m in the middle
-    G, C, N = "#2f7a53", "#f0efe9", "#3d5c4c"
+    G, C, N = "#2f8a5c", "#f4f3ee", "#4d7a63"
     X, lo = 6.4, .07
     top = lambda x: .90+.13*x/X
     step = .11
-    net = [rod(f"v{i}", [step*(i+.5), lo, 0], [step*(i+.5), top(step*(i+.5)), 0], .012, N, mirror="x") for i in range(int(X/step))]
-    net += [rod(f"h{k}", [-X, y, 0], [X, y, 0], .012, N) for k, y in enumerate([.18+.11*k for k in range(7)])]
-    net += [rod(f"h_top{k}", [(y-.90)/.13*X, y, 0], [X, y, 0], .012, N, mirror="x") for k, y in enumerate([.95])]
-    band = [rod("band", [0, top(0), 0], [X, top(X), 0], .034, C, round_=.6, mirror="x"),
+    net = [rod(f"v{i}", [step*(i+.5), lo, 0], [step*(i+.5), top(step*(i+.5)), 0], .015, N, mirror="x") for i in range(int(X/step))]
+    net += [rod(f"h{k}", [-X, y, 0], [X, y, 0], .015, N) for k, y in enumerate([.18+.11*k for k in range(7)])]
+    net += [rod(f"h_top{k}", [(y-.90)/.13*X, y, 0], [X, y, 0], .015, N, mirror="x") for k, y in enumerate([.95])]
+    band = [rod("band", [0, top(0), 0], [X, top(X), 0], .048, C, round_=.6, mirror="x"),
             bx("strap", -.03, .03, lo-.05, top(0), -.022, .022, C)]
     foot = [bx("hem", -X, X, lo-.025, lo+.025, -.018, .018, G),
-            cyl("post", [X+.05, .535, 0], .065, 1.07, G, round=.25, mirror="x"), cyl("cap", [X+.05, 1.085, 0], .078, .045, G, round=.5, mirror="x"),
-            cyl("flange", [X+.05, .025, 0], .11, .05, G, round=.3, mirror="x")]
+            cyl("post", [X+.05, .535, 0], .085, 1.07, G, round=.25, mirror="x"), cyl("cap", [X+.05, 1.085, 0], .1, .05, G, round=.5, mirror="x"),
+            cyl("flange", [X+.05, .025, 0], .14, .05, G, round=.3, mirror="x")]
     wind = [cyl("drum", [X+.135, .72, 0], .05, .09, STEEL, axis="x"), rod("axle", [X+.11, .72, 0], [X+.21, .72, 0], .02, STEEL),
             rod("crank", [X+.2, .72, 0], [X+.2, .61, .06], .018, STEEL, round_=1), rod("knob", [X+.2, .61, .05], [X+.2, .61, .13], .024, STEEL, round_=1),
             cyl("buckle", [0, .2, .024], .03, .02, STEEL, axis="z")]
@@ -57,10 +57,10 @@ def tennis_net():
 @piece("golf_ball")
 def golf_ball():
     # 43 mm, dimpled
-    R, rd, deep, C = .0214, .0042, .00075, "#f2f2ee"
+    R, rd, deep, C = .0214, .0037, .00072, "#f2f2ee"
     q = R+rd-deep
     kids = [ball("ball", [0, R, 0], 2*R, C)]
-    for i, (lat, n) in enumerate([(0, 18), (21, 17), (-21, 17), (42, 13), (-42, 13), (63, 8), (-63, 8)]):
+    for i, (lat, n) in enumerate([(0, 22), (18, 21), (-18, 21), (36, 18), (-36, 18), (54, 13), (-54, 13), (72, 7), (-72, 7)]):
         kids.append(grp(f"ring{i}", [ball("d", [q*cs(lat), q*sn(lat), 0], 2*rd, C, mode="sub")], at=[0, R, 0], repeat=rad(n, 0), mode="sub"))
     kids.append(ball("pole", [0, R+q, 0], 2*rd, C, mode="sub"))
     return "Golf ball 43 mm with rings of real dimples", [layer("Plastic", "plastic", [grp("golf", kids)])], SPORT
@@ -71,9 +71,11 @@ def golf_club():
     # driver 1.14 m, head 12.5 cm, lie 60 degrees
     H, G = "#34373d", "#26272a"
     dx = -.27
-    head = grp("head", [ball("crown", [dx, .030, -.006], [.128, .078, .112], H), ball("heel", [dx+.035, .034, .004], [.06, .058, .07], H, blend=.012),
-                        bx("sole", dx-.1, dx+.1, 0, .1, -.1, .1, H, mode="intersect", blend=.006), bx("face_cut", dx-.1, dx+.1, -.01, .1, -.1, .034, H, mode="intersect", blend=.004)])
-    face = [bx("face", dx-.043, dx+.048, .008, .056, .030, .038, "#c9ccd0", round=.6)] + [bx(f"line{i}", dx-.026, dx+.026, y-.0015, y+.0015, .036, .0395, "#8b9096") for i, y in enumerate((.019, .030, .041))]
+    def bulb(n, c, t=0, **k):
+        return grp(n, [ball("crown", [dx, .036, -.008], [.158-t, .090-t, .132-t], c), ball("heel", [dx+.042, .040, .004], [.070-t, .068-t, .084-t], c, blend=.014)], **k)
+    head = grp("head", [bulb("form", H), bx("sole", dx-.1, dx+.1, 0, .12, -.1, .1, H, mode="intersect", blend=.008), bx("face_cut", dx-.1, dx+.1, -.01, .12, -.1, .036, H, mode="intersect", blend=.005)])
+    face = [grp("face", [bulb("plate", "#d3d6da", .006), bx("slab", dx-.1, dx+.1, .006, .12, .030, .041, "#d3d6da", mode="intersect", blend=.002)])]
+    face += [bx(f"line{i}", dx-.028, dx+.028, y-.0017, y+.0017, .038, .0425, "#777d83") for i, y in enumerate((.024, .037, .050))]
     d = (cs(60), sn(60))
     at = lambda s: [dx+.042+d[0]*s, .045+d[1]*s, -.006]
     shaft = [rod("hosel", at(-.012), at(.075), .0115, "#24262a", round_=.3), rod("ferrule", at(.072), at(.095), .0095, "#e8e8e8"), rod("shaft", at(.06), at(.86), .0065, STEEL)]
@@ -85,28 +87,28 @@ def golf_club():
 @piece("golf_bag")
 def golf_bag():
     # cart bag 85 cm, clubs to 1.15 m
-    N, C, D = "#3f4a66", "#e9e3d2", "#2d3038"
-    body = shell("tube", [[.108, .06], [.118, .2], [.116, .5], [.132, .83]], .016, N, floor=.03)
-    pockets = [box("low", [0, .27, .105], [.17, .26, .09], N, round=.7), box("mid", [0, .53, .108], [.13, .17, .06], N, round=.7),
-               box("side", [.108, .36, 0], [.06, .34, .14], N, round=.7)]
-    panel = grp("panel", [lathe("skin", [0, 0, 0], [[.123, .2], [.121, .5], [.137, .79]], C), lathe("in", [0, 0, 0], [[.108, .1], [.108, .5], [.118, .9]], C, mode="sub"),
-                          box("strip", [.070, .5, .1], [.066, .9, .2], C, rotate=[0, 0, -9], mode="intersect", blend=.01)])
-    trim = [panel, box("flap", [0, .375, .146], [.135, .035, .02], C, round=.6), box("flap2", [0, .595, .134], [.10, .028, .016], C, round=.6)]
-    zips = [torus("zip", [0, .27, .148], .052, .0055, D, axis="z"), rod("pull", [.0, .325, .152], [.02, .30, .156], .006, STEEL, round_=1)]
-    black = [shell("base", [[.128, 0], [.13, .06], [.116, .10]], .02, D, floor=.05), ring("rim", .80, .855, .145, .112, D),
-             bx("div_x", -.12, .12, .79, .84, -.006, .006, D), bx("div_z", -.006, .006, .79, .84, -.12, .12, D)]
-    strap = [bent("strap", [(-.115, .80, .03), (-.19, .72, .05), (-.20, .45, .06), (-.165, .30, .05), (-.105, .24, .04)], .017, "#4a5470", f=.09),
-             bent("handle", [(-.06, .83, -.125), (-.05, .72, -.17), (.05, .72, -.17), (.06, .83, -.125)], .014, "#4a5470", f=.05),
-             ball("ring_a", [-.128, .80, .03], .03, STEEL), ball("ring_b", [-.112, .245, .04], .03, STEEL)]
+    N, C, D = "#56658c", "#f1ead8", "#383c46"
+    body = shell("tube", [[.140, .06], [.158, .2], [.150, .5], [.168, .83]], .018, N, floor=.03)
+    pockets = [box("low", [0, .27, .140], [.23, .27, .11], N, round=.7), box("mid", [0, .54, .142], [.17, .18, .07], N, round=.7),
+               box("side", [.148, .38, 0], [.075, .38, .19], N, round=.7)]
+    panel = grp("panel", [lathe("skin", [0, 0, 0], [[.165, .2], [.156, .5], [.174, .79]], C), lathe("in", [0, 0, 0], [[.14, .1], [.14, .5], [.15, .9]], C, mode="sub"),
+                          box("strip", [.040, .5, .15], [.21, .9, .3], C, rotate=[0, 0, -9], mode="intersect", blend=.012)])
+    trim = [panel, box("flap", [0, .385, .192], [.185, .045, .024], C, round=.6), box("flap2", [0, .615, .175], [.135, .035, .02], C, round=.6)]
+    zips = [torus("zip", [-.04, .29, .196], .045, .0055, D, axis="z"), rod("pull", [-.04, .338, .198], [-.015, .31, .202], .006, STEEL, round_=1)]
+    black = [shell("base", [[.165, 0], [.168, .06], [.15, .11]], .025, D, floor=.05), ring("rim", .80, .86, .182, .148, D),
+             bx("div_x", -.155, .155, .79, .845, -.008, .008, D), bx("div_z", -.008, .008, .79, .845, -.155, .155, D)]
+    strap = [bent("strap", [(-.15, .80, .03), (-.245, .72, .05), (-.255, .45, .06), (-.215, .30, .05), (-.14, .24, .04)], .022, "#46527a", f=.09),
+             bent("handle", [(-.07, .83, -.165), (-.06, .72, -.215), (.06, .72, -.215), (.07, .83, -.165)], .017, "#46527a", f=.05),
+             ball("ring_a", [-.165, .80, .03], .038, STEEL), ball("ring_b", [-.147, .245, .04], .038, STEEL)]
     shafts, heads = [], []
-    for i, (bxx, bz, tx, tz, ty, big) in enumerate([(-.05, -.04, -.12, -.05, 1.12, 1), (.01, -.06, -.02, -.09, 1.07, 0), (.05, -.03, .07, -.04, 1.05, 0),
-                                               (.06, .03, .115, .02, .98, 0), (-.05, .04, -.10, .05, .97, 0), (.0, .0, .02, .0, 1.00, 0)]):
-        shafts.append(rod(f"shaft{i}", [bxx*.6, .5, bz*.6], [tx, ty, tz], .007, STEEL))
+    for i, (bxx, bz, tx, tz, ty, big) in enumerate([(-.06, -.05, -.16, -.06, 1.13, 1), (.01, -.08, -.03, -.12, 1.08, 0), (.07, -.04, .09, -.05, 1.06, 0),
+                                               (.08, .04, .15, .03, .99, 0), (-.06, .05, -.13, .07, .98, 0), (.0, .0, .025, .02, 1.02, 0)]):
+        shafts.append(rod(f"shaft{i}", [bxx*.6, .05, bz*.6], [tx, ty, tz], .007, STEEL))
         s = -1 if tx < 0 else 1
-        if big: heads.append(ball(f"wood{i}", [tx-.025, ty+.012, tz+.01], [.11, .065, .09], "#55595f", rotate=[0, 0, 12]))
+        if big: heads.append(ball(f"wood{i}", [tx-.025, ty+.012, tz+.01], [.14, .085, .11], "#9aa0a8", rotate=[0, 0, 12]))
         else:
-            heads.append(box(f"iron{i}", [tx+s*.028, ty+.008, tz], [.078, .042, .024], "#c3c7cc", round=.7, rotate=[0, 0, s*24]))
-            heads.append(rod(f"hosel{i}", [tx, ty-.03, tz], [tx+s*.008, ty+.008, tz], .011, "#c3c7cc", round_=.5))
+            heads.append(box(f"iron{i}", [tx+s*.036, ty+.01, tz], [.10, .062, .032], "#dde0e4", round=.7, rotate=[0, 0, s*24]))
+            heads.append(rod(f"hosel{i}", [tx, ty-.03, tz], [tx+s*.01, ty+.01, tz], .013, "#dde0e4", round_=.5))
     return "Golf bag: navy tube bag with cream panel, front pockets, shoulder strap, divided top and six clubs", [
         layer("Leather", "leather", [body]+pockets, hollow=True), layer("Leather_trim", "leather", trim, hollow=True), layer("Plastic", "plastic", black+zips[:1]),
         layer("Leather_strap", "leather", strap[:2]), layer("Steel", "stainless_steel", strap[2:]+zips[1:]+shafts+heads)], SPORT
@@ -116,10 +118,10 @@ def golf_bag():
 def golf_flag_hole():
     # round piece of green 1.3 m, hole 10.8 cm, flagstick 2.13 m
     G, E, W, R = "#6f9e3f", "#8a6440", "#eeeeea", "#d8382f"
-    hole = lambda c: cyl("hole", [0, .06, 0], .054, .09, c, mode="sub")
+    hole = lambda c: cyl("hole", [0, .06, 0], .066, .09, c, mode="sub")
     turf = [cyl("turf", [0, .05, 0], .66, .04, G, round=.5), hole(G)]
     soil = [cyl("soil", [0, .018, 0], .645, .036, E, round=.3), hole(E)]
-    cup = [ring("liner", .015, .064, .062, .050, W), cyl("floor", [0, .022, 0], .058, .014, "#b9bcbc")]
+    cup = [ring("liner", .015, .074, .072, .052, W), cyl("floor", [0, .022, 0], .062, .014, "#55595a")]
     pole = [rod("pole", [0, .02, 0], [0, 2.14, 0], .012, W), rod("base", [0, .02, 0], [0, .42, 0], .016, W), ball("tip", [0, 2.14, 0], .035, W)]
     flag, n, L = [], 10, .50
     z = lambda x: .045*math.sin(x/L*2*math.pi)*(x/L)**.5
@@ -149,7 +151,7 @@ def baseball_base():
 @piece("hockey_puck")
 def hockey_puck():
     # 76 mm across, 25.4 mm thick
-    B = "#2f3033"
+    B = "#5c5f66"
     puck = grp("puck", [lathe("disc", [0, 0, 0], [[.0345, 0], [.0381, .0035], [.0381, .0219], [.0345, .0254]], B),
                         torus("lip", [0, .0254, 0], .031, .0009, B, mode="sub"),
                         ring("band", .0055, .0199, .045, .0373, B, mode="sub")])
@@ -211,7 +213,7 @@ def hockey_mask():
     tabs = [box("tab_hi", [.102, .172, .009], [.018, .045, .018], D, round=.4, mirror="x"), box("tab_lo", [.077, .082, .009], [.018, .04, .018], D, round=.4, rotate=[0, 0, -24]),
             box("tab_lo2", [-.077, .082, .009], [.018, .04, .018], D, round=.4, rotate=[0, 0, 24]), box("tab_top", [0, .277, .012], [.044, .018, .024], D, round=.4)]
     return "Goalie face mask: plain moulded white shell with eye openings and breathing holes, black strap tabs", [
-        layer("Plastic", "plastic", [shell_]), layer("Plastic_tabs", "plastic", tabs)], {"mount": "held", "setting": ["sport"], "sockets": {"worn": {"fits": "head", "at": [0, .155, 0], "size": .19}}}
+        layer("Plastic", "plastic", [shell_]), layer("Plastic_tabs", "plastic", tabs)], {"mount": "held", "setting": ["arena"], "sockets": {"worn": {"fits": "head", "at": [0, .155, 0], "size": .19}}}
 
 
 @piece("field_hockey_stick")
@@ -232,14 +234,16 @@ def field_hockey_stick():
 @piece("cricket_bat")
 def cricket_bat():
     # 96 cm: blade 56 x 10.8 cm, flat face to +z, spine behind
-    W, WD, G = "#e3c08c", "#c99d63", "#7a5233"
+    W, WD, G = "#e3c08c", "#a8733c", "#7a5233"
     # back of the blade: two flat planes meeting in a ridge
     def side(n, s):
         a = 20*s
         return box(n, [s*.2*sn(20)+0, .3, -.040+.2*cs(20)], [.6, .9, .4], W, rotate=[0, a, 0], mode="intersect", blend=.006)
     blade = grp("blade", [bx("stock", -.054, .054, 0, .61, -.040, .012, W), side("plane_r", 1), side("plane_l", -1),
+                          grp("swell_hi", [bx("k", -.1, .1, -.5, .5, 0, .3, W)], at=[0, .40, -.040], rotate=[8, 0, 0], mode="intersect", blend=.02),
+                          grp("swell_lo", [bx("k", -.1, .1, -.5, .5, 0, .3, W)], at=[0, .14, -.040], rotate=[-7, 0, 0], mode="intersect", blend=.02),
                           poly("outline", [(-.036, 0), (.036, 0), (.054, .022), (.054, .545), (.018, .60), (-.018, .60), (-.054, .545), (-.054, .022)], -.06, .03, W, soft=.01, mode="intersect", blend=.01)])
-    splice = [poly("splice", [(-.006, .43), (.006, .43), (.019, .598), (-.019, .598)], .006, .0135, WD)]
+    splice = [poly("splice", [(-.007, .41), (.007, .41), (.024, .598), (-.024, .598)], .004, .0135, WD)]
     handle = [rod("neck", [0, .56, -.006], [0, .66, -.006], .0185, BLACK, round_=.3)]
     grip = [rod("grip", [0, .645, -.006], [0, .93, -.006], .0175, G), grp("turns", wraps(.66, .915, .0172, G, step=.023, tilt=14), at=[0, 0, -.006]),
             rod("knob", [0, .93, -.006], [0, .962, -.006], .022, "#a8774a", round_=.5)]
@@ -256,7 +260,7 @@ def cricket_ball():
         return grp(n, [box("s", [rr+.0001, h, 0], [.0016, .0011, .0036], W, round=.5, rotate=[slant, 0, 0])], repeat=rad(46, 0))
     seam = [torus("ridge", [0, 0, 0], R-.0006, .0016, "#8f201f"), grp("g1", [torus("g", [0, .0052, 0], R-.0004, .0007, RED)])]
     ball_ = grp("ball", [ball("b", [0, 0, 0], 2*R, RED), torus("groove", [0, .0105, 0], math.sqrt(R*R-.0105**2), .0006, RED, mode="sub")])
-    turn = dict(at=[0, R+.001, 0], rotate=[28, 0, -40])
+    turn = dict(at=[0, R+.001, 0], rotate=[8, -20, -38])
     leather = [grp("leather", [ball_, seam[0]], **turn)]
     stitches = [grp("stitches", [row("r1", .0030, 38), row("r2", -.0030, -38), row("r3", .0075, 38), row("r4", -.0075, -38)], **turn)]
     return "Cricket ball: polished red leather with a raised seam and white stitching", [layer("Leather", "leather", leather, rough=.3, finish="polished"), layer("Cotton", "cotton", stitches)], SPORT
@@ -309,7 +313,7 @@ def shuttlecock():
 @piece("ping_pong_paddle")
 def ping_pong_paddle():
     # 26 cm: blade 15.2 x 16 cm, flared handle
-    W, WD, RED = "#dcb47c", "#9a6638", "#d93b38"
+    W, WD, RED = "#e6c38e", "#b98250", "#e24642"
     cy = .180
     keep = lambda c, y: bx("above", -.1, .1, y, .4, -.05, .05, c, mode="intersect", blend=.003)
     blade = [grp("blade", [cylz("b", [0, cy, 0], .076, .081, .008, W), keep(W, .103)]),
