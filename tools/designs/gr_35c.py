@@ -157,9 +157,9 @@ def peony_bloom(n, at, rot, s, q):
             yaw = i*360/num + ring*27 + q.uniform(-7, 7)
             if ring:
                 v = way(yaw, el)
-                k.append(ball(f"p{ring}_{i}", [r0*s*sn(yaw) + v[0]*L*s*.45, y*s + v[1]*L*s*.45, r0*s*cs(yaw) + v[2]*L*s*.45], [W*s*.82, .017*s, L*s*.92], c, rotate=[-el, yaw, 0]))
+                k.append(ball(f"p{ring}_{i}", [r0*s*sn(yaw) + v[0]*L*s*.45, y*s + v[1]*L*s*.45, r0*s*cs(yaw) + v[2]*L*s*.45], [W*s*.82, .021*s, L*s*.92], c, rotate=[-el, yaw, 0]))
                 continue
-            k.append(spoon(f"p{ring}_{i}", [r0*s*sn(yaw), y*s, r0*s*cs(yaw)], yaw, el + q.uniform(-4, 4), L*s, W*s, .022*s, c, notch=False, roll=q.uniform(-10, 10)))
+            k.append(spoon(f"p{ring}_{i}", [r0*s*sn(yaw), y*s, r0*s*cs(yaw)], yaw, el + q.uniform(-4, 4), L*s, W*s, .026*s, c, notch=False, roll=q.uniform(-10, 10)))
     k.append(ball("heart", [0, .028*s, 0], [.026*s, .052*s, .026*s], "#f2b03c"))
     return turned(n, k, at, rot)
 
@@ -169,7 +169,7 @@ def leaflets(n, base, yaw, el, L, c, q):
     end = add(base, mul(way(yaw, el), L*.3))
     k = [rod("stalk", base, end, .004, G2, round_=1)]
     for i, (dy, f) in enumerate(((0, 1), (40, .80), (-40, .80))):
-        k.append(oval(f"l{i}", add(base, mul(way(yaw, el), L*.22)), yaw+dy, el - abs(dy)*.15, L*f, L*f*.32, .010, c, rib=None))
+        k.append(oval(f"l{i}", add(base, mul(way(yaw, el), L*.22)), yaw+dy, el - abs(dy)*.15, L*f, L*f*.32, .014, c, rib=None))
     return grp(n, k)
 
 
@@ -191,7 +191,7 @@ def peony():
         y = .10 if low else .20; r = .08 if low else .05
         base = [r*sn(yaw), y, r*cs(yaw)]
         lf.append(rod(f"ls{i}", [0, .02, 0], base, .0055, G2, round_=1))
-        lf.append(leaflets(f"leaf{i}", base, yaw, 12 if low else 30, .21 if low else .19, G if low else G2, q))
+        lf.append(leaflets(f"leaf{i}", base, yaw, 12 if low else 30, .202 if low else .188, G if low else G2, q))
     return done("Peony bush: five full ruffled pink blooms with golden hearts and a bud above deeply divided pointed leaves, on a patch of soil.",
                 soil=mound(.22, .045, 4, 6), leaf=lf, flower=fl)
 

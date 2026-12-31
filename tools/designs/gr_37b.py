@@ -33,7 +33,7 @@ def cradle():
            bx("slat", .442, .458, .31, .62, -.016, .016, D, repeat=lin(1, 1, 7, 0, 0, .062))]
     wood.append(grp("end", end, mirror="x"))
     side = [bx("top", -.44, .44, .60, .645, .232, .268, W, round=.012), bx("low", -.44, .44, .30, .36, .235, .265, W, round=.008),
-            rod("slat", [0, .34, .25], [0, .61, .25], .011, D, repeat=lin(11, 1, 1, .074, 0, 0))]
+            grp("slats", [rod("slat", [0, .34, .25], [0, .61, .25], .011, D)], repeat=lin(11, 1, 1, .074, 0, 0))]
     wood.append(grp("side", side, mirror="z"))
     wood.append(bx("floor", -.44, .44, .31, .34, -.24, .24, D))
     cloth = [bx("mattress", -.428, .428, .335, .445, -.228, .228, M, round=.035), bx("piping", -.431, .431, .417, .425, -.231, .231, "#d9d0bd", round=.003)]
@@ -98,17 +98,18 @@ def mobile():
 @piece("bookend")
 def bookend():
     # one bookend 19 cm high: stepped wooden foot and upright, an iron scroll that braces it
-    W, D, I, B = "#8a5535", "#6e3f27", "#5d5349", "#b09058"
+    W, D, I, B = "#9a623f", "#7a472c", "#75685a", "#b09058"
     wood = [bx("foot", -.072, .072, 0, .016, -.062, .062, D, round=.004), bx("step", -.064, .064, .014, .030, -.055, .055, W, round=.004),
             bx("up", -.064, -.028, .028, .190, -.052, .052, W, round=.004),
             grp("panel", [bx("g", -.07, -.02, .046, .172, -.002, .002, D)], mode="seam", blend=.002, repeat=lin(1, 1, 2, 0, 0, .064))]
     brass = [bx("strip", -.030, -.024, .032, .178, .030, .048, B, round=.002)]
-    def arc(cx, cy, r0, r1, a0, a1, n, t0, t1):
-        return [[cx+(r0+(r1-r0)*i/n)*cs(a0+(a1-a0)*i/n), cy+(r0+(r1-r0)*i/n)*sn(a0+(a1-a0)*i/n), 0, t0+(t1-t0)*i/n] for i in range(n+1)]
-    low = arc(.022, .058, .007, .030, 90, -270, 8, .007, .011)
-    high = arc(.004, .132, .020, .006, -90, 240, 7, .010, .006)
-    scroll = [spl("lower", low, I), spl("stem", [low[-1], [.006, .100, 0, .0095], high[0]], I), spl("upper", high, I),
-              ball("eye", [.022, .066, 0], .016, I), rod("tie", [-.03, .132, 0], [-.012, .132, 0], .007, I), rod("tie2", [-.03, .06, 0], [-.004, .06, 0], .007, I)]
+    def arc(cx, cy, r0, r1, a0, a1, n, t0, t1):   # ten times size, for fine()
+        return [[10*(cx+(r0+(r1-r0)*i/n)*cs(a0+(a1-a0)*i/n)), 10*(cy+(r0+(r1-r0)*i/n)*sn(a0+(a1-a0)*i/n)), 0, 10*(t0+(t1-t0)*i/n)] for i in range(n+1)]
+    low = arc(.018, .062, .030, .007, 0, -450, 10, .0062, .0042)
+    high = arc(-.011, .150, .018, .006, 0, 360, 8, .0050, .0036)
+    stem = [high[0], [.19, 1.22, 0, .056], [.42, .94, 0, .062], low[0]]
+    scroll = [fine("scroll", [spl("lower", low, I), spl("stem", stem, I), spl("upper", high, I)], 10),
+              ball("eye", [.018, .056, 0], .014, I), rod("tie", [-.03, .062, 0], [-.008, .062, 0], .006, I)]
     return "Bookend: a wooden upright on a stepped foot, braced by an iron scroll", \
         [layer("Wood", "lumber", wood, finish="varnished"), layer("Iron", "cast_iron", scroll), layer("Brass", "brass", brass)], {"mount": "surface", "setting": ["home"]}
 
@@ -122,7 +123,7 @@ def magazine_rack():
              rod("tie", [-.262, .11, 0], [.262, .11, 0], .009, I)]
     wood = [cyl("grip", [0, .495, 0], .019, .26, W, axis="x", round=.3)]
     side = [rod("top", [-.255, .37, .165], [.255, .37, .165], .014, W, round_=1), rod("low", [-.255, .10, .035], [.255, .10, .035], .014, W, round_=1),
-            rod("slat", [0, .10, .035], [0, .37, .165], .0075, D, repeat=lin(12, 1, 1, .040, 0, 0)),
+            grp("slats", [rod("slat", [0, .10, .035], [0, .37, .165], .0075, D)], repeat=lin(12, 1, 1, .040, 0, 0)),
             rod("end", [.244, .10, .035], [.244, .37, .165], .012, W, mirror="x")]
     wood.append(grp("side", side, mirror="z"))
     frame.append(rod("pin", [.24, .37, .165], [.262, .28, .114], .007, I, mirror="xz"))
@@ -211,7 +212,7 @@ def locker():
              bx("latch", hx-.006, hx+.006, .975, 1.035, .210, .232, H, round=.004), bx("tag", cx-.045, cx+.045, 1.69, 1.73, .208, .218, H, round=.003)]
         lay += [layer(f"Steel_door_{n}", "steel", d, finish="painted"), layer(f"Stainless_{n}", "stainless_steel", h)]
         parts[f"door_{n}"] = part([f"Steel_door_{n}", f"Stainless_{n}"], "hinge", [s*.355, .96, .20], [0, 1, 0])
-    return "Locker: two tall steel doors with vent slots, handles and label plates, on short legs", lay, {"setting": ["school", "work"], "parts": parts}
+    return "Locker: two tall steel doors with vent slots, handles and label plates, on short legs", lay, {"setting": ["school"], "parts": parts}
 
 
 @piece("vanity_table")
@@ -288,7 +289,7 @@ def pantry():
     for i, y in enumerate((.17, .68, 1.19, 1.71)):
         shelf = [rod("front", [-.44, y, .185], [.44, y, .185], .010, S_, mirror="z"), rod("front_low", [-.44, y-.05, .185], [.44, y-.05, .185], .009, S_, mirror="z"),
                  rod("end", [.44, y, -.185], [.44, y, .185], .010, S_, mirror="x"), rod("end_low", [.44, y-.05, -.185], [.44, y-.05, .185], .009, S_, mirror="x"),
-                 rod("wire", [0, y+.002, -.185], [0, y+.002, .185], .009, D, repeat=lin(19, 1, 1, .044, 0, 0)),
+                 grp("wires", [rod("wire", [0, y+.002, -.185], [0, y+.002, .185], .009, D)], repeat=lin(19, 1, 1, .044, 0, 0)),
                  rod("mid", [-.44, y-.012, 0], [.44, y-.012, 0], .009, D),
                  grp("zig", [rod("a", [-.043, -.05, 0], [0, 0, 0], .009, S_), rod("b", [0, 0, 0], [.043, -.05, 0], .009, S_)], at=[0, y, .185], mirror="z", repeat=lin(10, 1, 1, .086, 0, 0)),
                  cyl("sleeve", [.44, y-.025, .18], .025, .075, D, mirror="xz", round=.15)]
@@ -330,7 +331,7 @@ def china():
 @piece("cat_tree")
 def cat_tree():
     # 1.42 m high on a .64 x .54 base: rope wound posts, a den with a round door, two high perches
-    C, C2, R_, R2 = "#cdbba4", "#b5a18a", "#e0cfa6", "#c9b487"
+    C, C2, R_, R2 = "#e2d2bb", "#c4b097", "#efdfb8", "#d8c597"
     def post(n, x, z, y0, y1, r=.045):
         k = int((y1-y0)/.022)
         return grp(n, [rod("core", [0, y0, 0], [0, y1, 0], r-.006, R2), cyl("turn", [0, 0, 0], r, .019, R_, round=.5, repeat=lin(1, k, 1, 0, .022, 0))] if False else
@@ -339,9 +340,9 @@ def cat_tree():
     rope = [post("p1", -.22, .15, .05, .40), post("p2", .22, .15, .05, .40), post("p3", -.22, -.15, .05, .40), post("p4", .0, -.15, .05, .40),
             post("p5", -.20, -.06, .44, .93), post("p6", .08, -.08, .74, 1.31)]
     den = [bx("box", -.05, .29, .44, .76, -.19, .15, C, round=.03), bx("hollow", -.022, .262, .468, .732, -.162, .122, C2, mode="sub"),
-           grp("door", [cyl("top", [0, .61, .15], .088, .12, C2, axis="z"), bx("low", -.088, .088, .50, .61, .09, .21, C2)], at=[.12, 0, 0], mode="sub")]
-    hem = [grp("hem", [cyl("o", [0, .61, .148], .106, .018, C2, axis="z", round=.4), bx("low", -.106, .106, .485, .61, .139, .157, C2, round=.006),
-                       cyl("i", [0, .61, .148], .088, .1, C2, axis="z", mode="sub"), bx("il", -.088, .088, .50, .61, .1, .2, C2, mode="sub")], at=[.12, 0, 0])]
+           grp("door", [cyl("top", [.075, .61, .15], .052, .12, C2, axis="z"), bx("low", .023, .127, .50, .61, .09, .21, C2)], at=[.12, 0, 0], mirror="x", mode="sub")]
+    hem = [grp(f"hem{i}", [cyl("o", [0, .61, .148], .066, .018, C2, axis="z", round=.4), bx("low", -.066, .066, .485, .61, .139, .157, C2, round=.006),
+                           cyl("i", [0, .61, .148], .052, .1, C2, axis="z", mode="sub"), bx("il", -.052, .052, .50, .61, .1, .2, C2, mode="sub")], at=[x, 0, 0]) for i, x in enumerate((.045, .195))]
     perch = [cyl("disc", [-.21, .945, -.06], .16, .045, C, round=.4),
              grp("tray", [cyl("o", [.08, 1.355, -.08], .17, .10, C, round=.45), cyl("i", [.08, 1.40, -.08], .13, .09, C2, mode="sub", round=.3),
                           bx("lip", -.05, .21, 1.375, 1.45, 0, .12, C, mode="sub", round=.02)]),
@@ -369,7 +370,7 @@ def deck_chair():
     wood += [rod("front", [-.27, b0[0], b0[1]], [.27, b0[0], b0[1]], .022, W), rod("foot_a", [-.305, a0[0]+.004, a0[1]], [.305, a0[0]+.004, a0[1]], .019, W),
              rod("foot_b", [-.27, .022, -.34], [.27, .022, -.34], .019, W), rod("foot_c", [-.34, .022, -.546], [.34, .022, -.546], .019, W)]
     pins = [rod("pin", [.23, .204, .144], [.325, .204, .144], .012, B, mirror="x"), rod("pin2", [.27, .60, -.155], [.35, .60, -.155], .012, B, mirror="x")]
-    return "Deck chair: crossed wooden frames with a prop, a slatted seat and reclining slatted back", [layer("Wood", "lumber", wood, finish="varnished"), layer("Iron", "iron", pins)], {"setting": ["garden", "beach"]}
+    return "Deck chair: crossed wooden frames with a prop, a slatted seat and reclining slatted back", [layer("Wood", "lumber", wood, finish="varnished"), layer("Iron", "iron", pins)], {"setting": ["garden"]}
 
 
 @piece("lawn_chair")
@@ -409,15 +410,15 @@ def wheat():
             mid = [bx_+(tx-bx_)*.3, .09+h*.55, bz+(tz-bz)*.3]; top = [tx, .09+h, tz]
             lx, lz = (tx-mid[0])/(top[1]-mid[1]), (tz-mid[2])/(top[1]-mid[1])
             turn = [round(math.degrees(math.atan(lz))*1.3, 2), 0, round(-math.degrees(math.atan(lx))*1.3, 2)]
-            kids += [rod(f"a{i}", [bx_, .08, bz], mid, .0085, S1, round_=1), rod(f"b{i}", mid, top, .008, S1, round_=1),
-                     grp(f"ear{i}", [lathe("e", [0, 0, 0], ear, G2 if i % 2 else G), rod("awn1", [.008, .09, 0], [.036, .215, .008], .0078, G2, round_=1),
-                                     rod("awn2", [-.006, .11, 0], [-.022, .225, -.012], .0078, G2, round_=1)], at=P(*top), rotate=turn)]
+            kids += [rod(f"a{i}", [bx_, .08, bz], top, .0085, S1, round_=1),
+                     grp(f"ear{i}", [lathe("e", [0, 0, 0], ear, G2 if i % 2 else G), rod("awn1", [.008, .09, 0], [.040, .220, .008], .0078, G2, round_=1),
+                                     rod("awn2", [-.006, .11, 0], [-.026, .228, -.012], .0078, G2, round_=1)], at=P(*top), rotate=turn)]
         return kids
     A = clump("a", [(-.02, -.02, -.085, -.04, .66), (.02, -.01, .08, -.065, .60), (0, .02, -.02, .085, .70), (.01, 0, .06, .05, .54)])
     B = clump("b", [(-.01, .01, -.075, .055, .57), (.02, .01, .085, .02, .68), (0, -.02, .0, -.08, .63), (-.01, 0, -.04, -.02, .73)])
-    straw = [grp("grid_a", A, repeat=lin(6, 1, 6, .24, 0, .24)), grp("grid_b", [grp("b", B)], repeat=lin(5, 1, 5, .24, 0, .24)),
+    straw = [grp("grid_a", A, repeat=lin(5, 1, 5, .29, 0, .29)), grp("grid_b", [grp("b", B)], repeat=lin(4, 1, 4, .29, 0, .29)),
              bx("mat", -.69, .69, .07, .10, -.69, .69, "#c59a4c", round=.015),
-             grp("tufts", [E("t", [-.04, .10, -.02], [.14, .05, .05], "#d2a752", rotate=[0, 35, 0]), E("u", [.05, .098, .045], [.12, .045, .045], "#b88e43", rotate=[0, -50, 0])], repeat=lin(9, 1, 9, .15, 0, .15))]
+             grp("tufts", [E("t", [-.04, .10, -.02], [.14, .05, .05], "#d2a752", rotate=[0, 35, 0]), E("u", [.05, .098, .045], [.12, .045, .045], "#b88e43", rotate=[0, -50, 0])], repeat=lin(5, 1, 5, .28, 0, .28))]
     soil = [bx("bed", -.75, .75, 0, .075, -.75, .75, "#7a5232", round=.018),
             grp("furrows", [bx("g", -.008, .008, .035, .2, -.8, .8, "#5f3e25")], mode="sub", repeat=lin(13, 1, 1, .11, 0, 0)),
             grp("clods", [E("c", [0, .03, .745], [.09, .045, .04], "#6b4529"), E("d", [.07, .045, .742], [.06, .035, .035], "#8a603c")], repeat=lin(8, 1, 1, .185, 0, 0), mirror="z")]
@@ -439,12 +440,12 @@ def schnitzel():
         return grp(n, [EC(f"o{i}", [x, (y0+y1)/2+up_, z], [w+grow, y1-y0, d+grow], c, rotate=[0, a, 0], round=rnd, blend=.004 if i else 0) for i, (x, z, w, d, a, up_) in enumerate(lobes)], **k)
     meat = [shape("body", 0, .0072, .0222, C, .006)]
     crumbs = []
-    for j, (ang, step, size, c, y) in enumerate(((17, .0155, .0072, L_, .0216), (64, .0185, .0088, C, .0208), (131, .0215, .0060, D, .0222))):
-        cell = [box(f"k{m}", P(r.uniform(-.005, .005), r.uniform(-.0012, .0012), r.uniform(-.005, .005)), P(size*s, size*.55*s, size*s*.8), c,
-                    rotate=[r.uniform(-25, 25), r.uniform(0, 90), r.uniform(-25, 25)], round=.0012) for m, s in enumerate((1.0, .72))]
-        n = int(.22/step)+1
-        field = grp("field", [grp("cells", cell, repeat=lin(n, 1, n, step, 0, step))], at=[cx, y, cz], rotate=[0, ang, 0])
-        crumbs.append(grp(f"crumbs{j}", [field, shape("keep", .005, .012, .0285, c, .002, mode="intersect")]))
+    for j, (ang, step, w, h, d, c, y) in enumerate(((17, .0165, .0078, .0042, .0062, L_, .0218), (41, .0185, .0052, .0040, .0050, L_, .0226), (64, .0175, .0095, .0048, .0070, C, .0210),
+                                                    (103, .0205, .0060, .0040, .0078, C, .0222), (131, .0215, .0068, .0042, .0055, D, .0218), (158, .0235, .0050, .0038, .0046, D, .0224))):
+        n = int(.21/step) | 1
+        lump = {"name": "lump", "brush": "cube", "at": P(cx+r.uniform(-.004, .004), y, cz+r.uniform(-.004, .004)), "size": [w, h, d], "color": c, "round": .0012, "blend": 0,
+                "rotate": [0, ang, 0], "repeat": lin(n, 1, n, step, 0, step*.87)}
+        crumbs.append(grp(f"crumbs{j}", [lump, shape("keep", .005, .012, .0285, c, .002, mode="intersect")]))
     def lemon():
         o = [grp("rind", [E("skin", [0, 0, 0], [.074, .054, .054], "#f2c92a"), bx("half", -.1, .1, 0, .1, -.1, .1, "#f2c92a", mode="sub", blend=.002)])]
         o += [grp("pith", [E("a", [0, .0006, 0], [.065, .045, .045], "#f8efbc"), bx("h", -.1, .1, .0016, .1, -.1, .1, "#f8efbc", mode="sub"), bx("l", -.1, .1, -.1, -.003, -.1, .1, "#f8efbc", mode="sub")]),
