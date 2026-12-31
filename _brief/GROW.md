@@ -300,7 +300,9 @@ Create an image. One square image, 2048 x 2048: a contact sheet of exactly 64 se
 
 ## 35. grow_35_farm_flowers.jpeg
 
-Picture: ready. Claim: the library's machine (4 Sonnet builders, judged by Opus), 31 Dec 2026.
+Picture: ready. Claim: open.
+
+Handed back 31 Dec 2026: done but `chrysanthemum`. See `_brief/GROW_HANDOFF.md`.
 
 ```text
 Create an image. One square image, 2048 x 2048: a contact sheet of exactly 64 separate buildings and natural things in an even grid of 8 columns and 8 rows, plain flat dark grey background (#333333). Each one is whole, alone and centred in its own cell with clear space around it, about the same size as the others, seen from the front and slightly above at a three-quarter angle. Style, the same for all: high-quality realistic 3D product render, true proportions, real materials and believable construction, clean crisp shapes with clear large, medium and small detail, soft even studio light, no cast shadows on the background. No text, letters, numbers, labels, logos or brands anywhere, no grid lines, no people unless listed, no scenery. Fresh and natural, plants with their roots cut or in a small patch of soil. The buildings and natural things, row by row from left to right: Row 1: Wheat field patch; Pumpkin patch; Cabbage patch; Tomato plant; Potato plant; Strawberry plant; Grape vine; Bean stalk. Row 2: Sugar cane; Rice plant; Feeding trough; Milk can; Milk churn; Egg basket; Chicken feeder; Water trough. Row 3: Horse jump; Plow; Seed bag; Fertilizer bag; Scythe; Rose bush; Daffodil; Iris. Row 4: Lotus; Water lily; Lily pad; Carnation; Marigold; Pansy; Petunia; Hibiscus. Row 5: Hydrangea; Peony; Chrysanthemum; Forget-me-not; Snowdrop; Bluebell; Lily of the valley; Morning glory. Row 6: Honeysuckle; Jasmine; Cherry blossom branch; Flower petals; Wilted flower; Carnivorous pitcher plant; Rhubarb; Seedling. Row 7: Flower field patch; Garden gnome house; Ear of wheat; Lighthouse keeper's house; Swimming pool with slide; Dog park; Tide pool; Beaver dam. Row 8: Four seasons tree; Stable house; Bookshop kiosk; Food court; Aqueduct ruin; Bamboo grove; Cactus garden; Mossy stump.
@@ -332,7 +334,9 @@ Create an image. One square image, 2048 x 2048: a contact sheet of exactly 64 se
 
 ## 39. grow_39_snacks_dishes.jpeg
 
-Picture: ready. Claim: the library's machine (4 Sonnet builders, judged by Opus), 31 Dec 2026.
+Picture: ready. Claim: open.
+
+Handed back 31 Dec 2026: done but `peach_cobbler rice_pudding escargot cereal_bowl bok_choy potato_wedges cheese_fries`. See `_brief/GROW_HANDOFF.md`.
 
 ```text
 Create an image. One square image, 2048 x 2048: a contact sheet of exactly 64 separate foods in an even grid of 8 columns and 8 rows, plain flat dark grey background (#333333). Each one is whole, alone and centred in its own cell with clear space around it, about the same size as the others, seen from the front and slightly above at a three-quarter angle. Style, the same for all: high-quality realistic 3D product render, true proportions, real materials and believable construction, clean crisp shapes with clear large, medium and small detail, soft even studio light, no cast shadows on the background. No text, letters, numbers, labels, logos or brands anywhere, no grid lines, no people unless listed, no scenery. Appetising, no faces, plates only where the food needs one. The foods, row by row from left to right: Row 1: Baked beans; Green bean casserole; Cranberry sauce; Gravy boat; Bowl of bread stuffing; Caviar; Escargot; Oysters on ice. Row 2: Frog legs; Tv dinner; Canned food; Crab cake; Chicken tenders; Sandwich toast ham and cheese; Peach cobbler; Rice pudding. Row 3: Bread pudding; Parfait; Hush puppies; Lobster roll; Shrimp cocktail; Pot roast; Brisket; Pulled pork sandwich. Row 4: Breakfast burrito; Cereal bowl; Fruit tart; Lemon bar; Chocolate fondue; Chocolate strawberries; Candied orange; Coconut half. Row 5: Pineapple rings; Kumquat; Rutabaga; Bok choy; Endive; Shallot; Chives; Capers. Row 6: Pickled onions; Sauerkraut; Tempeh; Edamame; Miso soup; Poke bowl; Pho; Egg tart. Row 7: Affogato; Croquette; Pretzel sticks; Sourdough loaf; Beignet; Macaroon; Potato wedges; Cheese fries. Row 8: Loaded nachos; Bean burrito; Chimichanga; Beef stroganoff; Cannelloni; Carbonara; Lasagna slice; Cabbage rolls.
@@ -340,7 +344,9 @@ Create an image. One square image, 2048 x 2048: a contact sheet of exactly 64 se
 
 ## 40. grow_40_sea_life_dinosaurs_myth.jpeg
 
-Picture: ready. Claim: the library's machine (4 Sonnet builders, judged by Opus), 31 Dec 2026.
+Picture: ready. Claim: open.
+
+Handed back 31 Dec 2026: rows 1 and 2 done but `crayfish`; rows 3 to 8 not started. See `_brief/GROW_HANDOFF.md`.
 
 ```text
 Create an image. One square image, 2048 x 2048: a contact sheet of exactly 64 separate animals in an even grid of 8 columns and 8 rows, plain flat dark grey background (#333333). Each one is whole, alone and centred in its own cell with clear space around it, about the same size as the others, seen from the front and slightly above at a three-quarter angle. Style, the same for all: high-quality realistic 3D product render, true proportions, real materials and believable construction, clean crisp shapes with clear large, medium and small detail, soft even studio light, no cast shadows on the background. No text, letters, numbers, labels, logos or brands anywhere, no grid lines, no people unless listed, no scenery. Every animal is whole and calm in its natural colours, as if resting in the air, without water. Lifelike models of extinct and storybook animals, standing calmly, whole body visible. The animals, row by row from left to right: Row 1: Sunfish; Lionfish; Seadragon; Betta fish; Guppy; Sea cucumber; Sea anemone; Sand dollar. Row 2: Squid; Giant squid; Cuttlefish; Nautilus; Hermit crab; King crab; Horseshoe crab; Crayfish. Row 3: Krill; Barnacle; Mussel; Oyster; Oyster with pearl; Scallop; Sea snail; Sea slug. Row 4: Sea turtle; Sea snake; Sea sponge; Coral reef; Brain coral; Plankton; Moray eel; School of fish. Row 5: Whale tail; Jellyfish glowing; School shark tank toy; Tyrannosaurus rex; Triceratops; Stegosaurus; Velociraptor; Brachiosaurus. Row 6: Diplodocus; Ankylosaurus; Pterodactyl; Spinosaurus; Allosaurus; Parasaurolophus; Iguanodon; Pachycephalosaurus. Row 7: Dilophosaurus; Plesiosaur; Ichthyosaur; Mosasaurus; Megalodon; Woolly mammoth; Saber-toothed tiger; Giant ground sloth. Row 8: Woolly rhinoceros; Dire wolf; Trilobite; Ammonite; Archaeopteryx; Baby dinosaur; Dinosaur egg; Dinosaur skeleton.
