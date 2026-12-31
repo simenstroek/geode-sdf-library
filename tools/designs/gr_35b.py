@@ -184,9 +184,11 @@ def pad(n, R, at, yaw, y_edge=.012, c="#6fa238", rim_c="#8a9a3a", gap=26, waves=
 def two_tone(n, L, W, T, d, base, tip, cut=.6):
     """Pointed petal with a coloured end: the tip is the same petal, a hair proud, kept beyond cut*L."""
     T, d = T*1.35, d*.9
-    base_ = [ball("b", P(L*.475, 0, 0), P(L*.95, T*1.25, W), base), rod("point", [L*.75, 0, 0], [L, 0, 0], T*.45, base, round_=1, blend=T*.6)]
-    cap = [ball("b", P(L*.475, 0, 0), P(L*.962, T*1.35, W*1.02), tip), rod("point", [L*.75, 0, 0], [L*1.008, 0, 0], T*.49, tip, round_=1, blend=T*.6),
-           ball("keep", P(L*1.05, 0, 0), P(L*(1.05-cut)*2, 8*d, W*1.5), tip, mode="intersect")]
+    def lens(l, w, th, c):
+        a, b = l/2, w/2; R = (a*a+b*b)/(2*b)
+        return [cyl("a", P(a, 0, R-b), R, th, c, round=.5), cyl("b", P(a, 0, b-R), R, th, c, mode="intersect")]
+    base_ = lens(L, W, T*1.25, base)
+    cap = lens(L*1.006, W*1.02, T*1.4, tip) + [ball("keep", P(L*1.05, 0, 0), P(L*(1.05-cut)*2, 8*d, W*1.5), tip, mode="intersect")]
     return [grp(n + "_base", base_), grp(n + "_tip", cap)]
 
 
@@ -245,14 +247,17 @@ def lily_pad():
 
 
 # ---------------------------------------------------------------- carnation, marigold, pansy, petunia, hibiscus
+def disc(L, W, th, c, neck=.0052):
+    """Round-ended petal: a disc at the end of a short claw."""
+    return [cyl("b", P(L-W/2, 0, 0), W/2, th, c, round=.6), rod("claw", [0, 0, 0], P(L-W/2, 0, 0), neck, c, round_=1)]
 def frill(L, W, c):
-    return [ball("b", P(L/2, 0, 0), P(L, .01, W), c), ball("nick", P(L*1.0, 0, 0), P(L*.22, .03, W*.2), c, mode="sub")]
+    return disc(L, W, .0095, c) + [ball("nick", P(L*1.0, 0, 0), P(L*.2, .03, W*.18), c, mode="sub")]
 def carn_head():
     A, B, C = "#ee6f95", "#f792b1", "#e45a82"
     k = [ball("heart", [0, .012, 0], [.032, .028, .032], C)]
     k += whorl("p1", 6, 12, .006, .002, lambda i: [grp("f", frill(.045, .042, A))], jit=10)
     k += whorl("p2", 5, 42, .006, .008, lambda i: [grp("f", frill(.039, .039, B))], a0=32, jit=-9)
-    k += whorl("p3", 3, 70, .004, .012, lambda i: [ball("b", [.015, 0, 0], [.03, .011, .034], A if i % 2 else C)], a0=8)
+    k += whorl("p3", 3, 70, .004, .012, lambda i: disc(.03, .028, .01, A if i % 2 else C), a0=8)
     return k
 
 
@@ -284,7 +289,7 @@ def carnation():
 def mari_head():
     A, B, C = "#f08a0c", "#fba81c", "#de6a06"
     k = [ball("heart", [0, .013, 0], [.042, .034, .042], C)]
-    def lobe(L, W, c): return [ball("b", P(L/2, 0, 0), P(L, .0115, W*1.35), c)]
+    def lobe(L, W, c): return disc(L, W*1.15, .0105, c, .005)
     k += whorl("p1", 7, 4, .010, .002, lambda i: lobe(.036, .025, A if i % 2 else C))
     k += whorl("p2", 6, 36, .008, .008, lambda i: lobe(.033, .024, B), a0=17)
     k += whorl("p3", 4, 68, .006, .013, lambda i: lobe(.029, .022, A), a0=5)
@@ -292,7 +297,7 @@ def mari_head():
 def pinnate(n, at, yaw, pitch, L):
     """Ferny leaf: a stalk with pairs of small pointed leaflets."""
     def leaflet(m, l, w, x, a, c):
-        return put(m, [ball("b", P(l*.5, 0, 0), P(l, .0065, w), c)], (x, 0, 0), a)
+        return put(m, [rod("b", [0, 0, 0], [l*.45, 0, 0], w*.34, c, round_=1), rod("t", [l*.35, 0, 0], [l, 0, 0], w*.18, c, round_=1, blend=w*.3)], (x, 0, 0), a)
     k = [rod("stalk", [0, 0, 0], [L, 0, 0], .0035, STEM, round_=1), leaflet("end", L*.36, L*.16, L*.8, 0, GREEN)]
     for j, u in enumerate((.3, .6)):
         k += [leaflet(f"l{j}_{s}", L*(.42-.05*j), L*.17, L*u, 52*s, GREEN if j % 2 else DARK) for s in (1, -1)]
@@ -359,7 +364,7 @@ def pansy():
 def petunia_head(c, deep):
     """Fluted trumpet facing +y, 6 cm across, five soft lobes."""
     fun = shell("funnel", [[.0065, -.036], [.008, -.018], [.012, -.008], [.022, .000], [.033, .005]], .0078, c, floor=.01, inside=c)
-    nicks = [ball(f"nick{i}", P(.037*cs(72*i+36), .004, .037*sn(72*i+36)), [.012, .04, .012], c, mode="sub") for i in range(5)]
+    nicks = [ball(f"nick{i}", P(.0385*cs(72*i+36), .004, .0385*sn(72*i+36)), [.012, .04, .012], c, mode="sub") for i in range(5)]
     k = [grp("bell", [fun, *nicks])]
     k += [rod(f"rib{i}", [0, -.008, 0], P(.026*cs(72*i), .002, .026*sn(72*i)), .0024, deep, round_=1) for i in range(5)]
     k += [ball("throat", [0, -.014, 0], [.019, .01, .019], "#2e0a45"), ball("eye", [0, -.008, 0], .006, "#f2df7a")]
@@ -398,8 +403,8 @@ def hib_head():
     k = [ball("heart", [0, .004, 0], [.03, .022, .03], D)]
     for i in range(5):
         a = 72*i+54
-        pt = [ball("p", [.04, .001, 0], [.082, .011, .076], R if i % 2 else R2), ball("eye", [.017, .006, 0], [.036, .008, .028], D)]
-        pt += [rod(f"v{j}", [.025, .001, 0], [.06, .001, z], .002, "#b81428", round_=1) for j, z in enumerate(())]
+        C = R if i % 2 else R2
+        pt = disc(.083, .072, .0105, C, .009) + [cyl("eye", [.018, .0035, 0], .0135, .007, D, round=.5), rod("vein", [.02, .0045, 0], [.058, .0045, 0], .0025, "#b81428", round_=1)]
         k.append(put(f"petal{i}", pt, (.004*cs(a), .001*i, -.004*sn(a)), a, 19))
     k += [stem("column", [(0, .005, 0), (0, .05, .002), (0, .092, .012)], .006, "#e8606a")]
     k += [ball(f"pollen{i}", P(.008*cs(q), .06+.008*i, .004+.008*sn(q)+.0005*i), .0095, "#f6bd1c") for i, q in enumerate(range(0, 400, 100))]
@@ -422,10 +427,10 @@ def hibiscus():
         y = .10 + .42*(i % 10)/9 + r.uniform(-.03, .03); q = i*137.5
         R = .19*(1-max(0, y-.36)*1.9) * r.uniform(.6, 1.05)
         x, z = R*cs(q), -R*sn(q)
-        lv.append(oval(f"leaf{i}", r.uniform(.13, .16), .105, .009, GREEN if i % 3 else DARK, (x*.7, y, z*.7), q, r.uniform(-8, 30), roll=r.uniform(8, 30)*(1 if z > 0 else -1)))
+        lv.append(leaf(f"leaf{i}", r.uniform(.13, .16), .098, .009, GREEN if i % 3 else DARK, (x*.7, y, z*.7), q, r.uniform(-8, 30), roll=r.uniform(8, 30)*(1 if z > 0 else -1)))
         st.append(rod(f"lstem{i}", [x*.15, y*.65, z*.15], P(x*.72, y, z*.72), .006, "#587a2c", round_=1))
     for i, (x, y, z) in enumerate([(-.11, .62, .0), (-.14, .57, -.05), (.0, .57, .05)]):
-        lv.append(oval(f"tipleaf{i}", .09, .056, .008, LIGHT, (x, y, z), 180*i+20, 40))
+        lv.append(leaf(f"tipleaf{i}", .09, .056, .008, LIGHT, (x, y, z), 180*i+20, 40))
         st.append(stem(f"tstem{i}", [(0, .1, 0), (x*.5, y*.65, z*.5), (x, y, z)], .007, "#587a2c"))
     return "Hibiscus: a leafy shrub with five broad red flowers, dark throats and long stamen columns", [
         layer("Flower", "flower", fl, rough=.55), layer("Leaf", "leaf", lv, rough=.55), layer("Wood", "log", st), mound(.17, .045)], GARDEN

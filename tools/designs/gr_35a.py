@@ -94,16 +94,21 @@ def wheat():
     # bed 1.6 m square, wheat 1.0 m high: 56 stalks with ears
     G, G2, S1 = "#f2cc66", "#fbdf8c", "#ecc264"
     r = random.Random(7); stalks, ears = [], []
-    for v, (a, lean, H) in enumerate(((20, .07, .86), (150, .09, .76), (250, .05, .80), (330, .11, .70), (95, .08, .90))):
+    for v, (a, lean, H) in enumerate(((20, .07, .86), (150, .09, .76), (250, .05, .80), (330, .11, .70))):
         top = out(a, lean, H)
-        ear = [E("core", [0, .095, 0], [.064, .23, .054], G), E("side", [.022, .085, 0], [.050, .14, .050], G2, rotate=[0, 0, -20]),
-               rod("awn", [.008, .14, 0], [.050, .32, 0], .011, G2, round_=1)]
-        stalk = [rod("a", [0, .05, 0], top, .018, S1, round_=1),
-                 grp("ear", [grp("turn", ear, rotate=[0, v*55-60, 0])], at=P(*top), rotate=[round(lean*130*-sn(a), 2), 0, round(-lean*130*cs(a), 2)])]
-        # 3 x 3 copies of each stalk, the six together one even stand
-        stalks.append(grp(f"rows{v}", [grp("stalk", stalk)], at=[[-.15, 0, -.16], [.11, 0, -.13], [-.02, 0, .01], [-.15, 0, .18], [.12, 0, .19]][v], repeat=lin(3, 1, 3, .51, 0, .52)))
-    return "A square patch of ripe wheat on tilled soil: 45 golden stalks with bearded ears", \
-        [layer("Soil", "soil", bed(1.62, .11, 6, 3)), layer("Straw", "straw", stalks)], NATURE
+        ear = [E("core", [0, .095, 0], [.082, .25, .068], G), E("side", [.028, .080, 0], [.062, .15, .060], G2, rotate=[0, 0, -20]),
+               rod("awn", [.008, .15, 0], [.055, .34, 0], .013, G2, round_=1)]
+        stalk = [rod("a", [0, .30, 0], top, .022, S1, round_=1),
+                 grp("ear", [grp("turn", ear, rotate=[0, v*75-60, 0])], at=P(*top), rotate=[round(lean*130*-sn(a), 2), 0, round(-lean*130*cs(a), 2)])]
+        # 3 x 3 copies of each stalk
+        stalks.append(grp(f"rows{v}", [grp("stalk", stalk)], at=[[-.11, 0, -.12], [.12, 0, -.09], [-.09, 0, .12], [.14, 0, .14]][v], repeat=lin(3, 1, 3, .48, 0, .48)))
+    # the thick of the field below the ears: one block, split into stalks by grooves
+    mass = [bx("block", -.70, .70, .09, .54, -.70, .70, S1),
+            grp("front", [bx("g", -.014, .014, .15, .6, .63, .8, S1, mirror="z")], mode="sub", repeat=lin(13, 1, 1, .104, 0, 0)),
+            grp("sides", [bx("g", .63, .8, .15, .6, -.014, .014, S1, mirror="x")], mode="sub", repeat=lin(1, 1, 13, 0, 0, .104))]
+    stalks.append(grp("thick", mass))
+    return "A square patch of ripe wheat on tilled soil: 36 tall golden stalks with bearded ears", \
+        [layer("Soil", "soil", bed(1.62, .11, 6, 3)), layer("Straw", "straw", stalks, hollow=True)], NATURE
 
 
 # ---------------------------------------------------------------- pumpkins
@@ -195,7 +200,7 @@ def compound(n, base, yaw, rise, reach, droop, LL, outline, cols, stem, t, sr, s
 
 
 def calyx(n, at, R, c, t):
-    return grp(n, [E(f"sep{i}", [0, 0, 0], [2.1*R, t*1.4, R*.42], c, rotate=[0, i*60+10, 0]) for i in range(3)], at=P(*at))
+    return grp(n, [E(f"sep{i}", [0, 0, 0], [1.95*R, t*1.4, R*.55], c, rotate=[0, i*60+10, 0]) for i in range(3)], at=P(*at))
 
 
 @piece("tomato_plant")
@@ -209,7 +214,7 @@ def tomato():
     for i, (y, yaw, rise, reach, droop) in enumerate(((.30, 190, .07, .25, .07), (.34, -8, .08, .24, .08), (.56, 155, .10, .28, .07), (.74, 200, .09, .27, .06),
                                                      (.82, -15, .11, .28, .08), (.95, 125, .10, .23, .05), (1.00, 40, .10, .23, .06), (1.07, 240, .09, .18, .04), (1.09, -55, .09, .17, .04))):
         base = [(.05 if y < .5 else -.02), y, .03]
-        leaves.append(compound(f"leaf{i}", base, yaw, rise, reach, droop, .17, TOMATO, G, S_, .019, .0095, 30+i, pairs=(.55,)))
+        leaves.append(compound(f"leaf{i}", base, yaw, rise, reach, droop, .17, TOMATO, G, S_, .024, .011, 30+i, pairs=(.55,)))
     fruit, cal = [], []
     for i, (x, y, z, R) in enumerate(((-.115, .66, .10, .068), (.125, .78, .07, .062), (-.045, .50, .145, .070), (.130, .46, .10, .064), (.060, .59, .075, .044), (-.13, .46, -.06, .056))):
         R *= 1.14
@@ -226,11 +231,11 @@ def potato():
     # bush 70 cm high over a soil mound with its potatoes showing
     G = ["#589a32", "#68a93a"]; S_ = "#74a03c"
     stems, leaves = [], []
-    for i, (x, z, H) in enumerate(((0, 0, .60), (-.14, .02, .47), (.14, -.01, .50))):
+    for i, (x, z, H) in enumerate(((0, 0, .60), (-.14, .02, .48), (.14, -.01, .51))):
         stems.append(bent(f"stem{i}", [[x*.2, .04, z*.2], [x*.55, H*.55, z*.55], [x, H, z]], .014, S_, f=.08))
-        leaves.append(compound(f"crown{i}", [x, H-.01, z], i*83+40, .07, .14, .02, .17, POTATO, G, S_, .012, .0085, 60+i, pairs=(.5,)))
-    for i, (y, yaw, reach) in enumerate(((.24, 185, .30), (.27, -5, .31), (.31, 62, .25), (.33, 118, .28), (.22, 238, .23), (.25, -55, .24), (.44, 160, .25), (.46, 15, .26))):
-        leaves.append(compound(f"leaf{i}", [0, y, 0], yaw, .11, reach, .07, .18, POTATO, G, S_, .012, .009, 70+i, pairs=(.55,)))
+        leaves.append(compound(f"crown{i}", [x, H-.01, z], i*83+40, .07, .14, .02, .20, POTATO, G, S_, .024, .010, 60+i, pairs=(.5,)))
+    for i, (y, yaw, reach) in enumerate(((.24, 185, .30), (.27, -5, .31), (.31, 62, .25), (.33, 118, .28), (.24, -100, .25), (.45, 205, .24))):
+        leaves.append(compound(f"leaf{i}", [0, y, 0], yaw, .11, reach, .07, .20, POTATO, G, S_, .022, .010, 70+i, pairs=(.55,)))
     pots = []
     for i, (x, z, y, a, s) in enumerate(((-.14, .17, .065, 30, 1.0), (.02, .24, .048, -55, 1.05), (.17, .16, .062, 70, 1.0), (.25, .02, .050, 15, .85), (-.25, .05, .048, -30, .8), (-.02, .13, .095, 80, .75), (.10, -.21, .052, 0, .8))):
         pots.append(grp(f"pot{i}", [E("body", [0, 0, 0], [.135*s, .095*s, .10*s], "#d9a862"), E("end", [.028*s, .006*s, 0], [.09*s, .085*s, .085*s], "#d9a862", blend=.025),
@@ -343,6 +348,21 @@ def beans():
         [layer("Soil", "soil", mound(.25, .065, 10)), layer("Wood", "lumber", pole), layer("Leaf", "leaf", stems+leaves, rough=.65), layer("Vegetable", "vegetable", pods, rough=.45)], NATURE
 
 
+def blade(n, base, yaw, pitch, L, R, r, c, wide=0, m=4, top=.52):
+    """Long arching blade: a spine of round rods, so that no tip breaks up, with flat ellipsoids over it where it is broad."""
+    R = R*L
+    def at(u):
+        x = u*L; y = (2*top*L*x-x*x)/(2*R)
+        px, py = x*cs(pitch)-y*sn(pitch), x*sn(pitch)+y*cs(pitch)
+        return [base[0]+px*cs(yaw), base[1]+py, base[2]-px*sn(yaw)]
+    k = [rod(f"r{j}", at(j/m), at((j+1)/m), r*(1.0, 1.0, .85, .7, .7)[j], c, round_=1) for j in range(m)]
+    if wide:
+        for j, (u, ln, w) in enumerate(((.30, .46, 1.0), (.62, .42, .75))):
+            x = u*L; slope = pitch+math.degrees(math.atan((top*L-x)/R))
+            k.append(box(f"flat{j}", P(*at(u)), P(ln*L, r*2.1, wide*w), c, round=.8, rotate=[0, round(yaw, 2), round(slope, 2)]))
+    return grp(n, k)
+
+
 # ---------------------------------------------------------------- sugar cane
 @piece("sugar_cane")
 def cane():
@@ -362,7 +382,7 @@ def cane():
         for i in range(1, 6):
             a = k*67 + i*61 + r.uniform(-15, 15)
             s = (.80, .88, .94, .98, 1.0, 1.0)[i]
-            leaves.append(leaf(f"blade{k}_{i}", at(s), a, 66-i % 3*13+r.uniform(-5, 5), r.uniform(.68, .88), [(.5, 0, 1.0, .082, 0)], ["#5f9133", "#74a83a", "#86b344"][i % 3], .022, R=.66, top=.52))
+            leaves.append(blade(f"blade{k}_{i}", at(s), a, 66-i % 3*13+r.uniform(-5, 5), r.uniform(.68, .88), .66, .0135, ["#5f9133", "#74a83a", "#86b344"][i % 3], wide=.085))
     return "A stand of sugar cane: five jointed canes with long arching leaves on a soil mound", \
         [layer("Soil", "soil", mound(.36, .09, 12, 7)), layer("Bamboo_canes", "bamboo", canes+joints, rough=.45), layer("Leaf", "leaf", leaves, rough=.6)], NATURE
 
@@ -377,7 +397,7 @@ def rice():
         a = i*137.5; d = .02+.085*math.sqrt(i/26)
         steep = 87-22*math.sqrt(i/26)+r.uniform(-4, 4)
         L = r.uniform(.55, .85) if i % 4 else r.uniform(.38, .5)
-        blades.append(leaf(f"blade{i}", out(a, d, .02), a, steep, L, [(.5, 0, 1.0, .050 if L > .55 else .07, 0)], ["#6f9a30", "#84ab38", "#98b640", "#5f8a2c"][i % 4], .012, R=1.0 if i % 3 else .8, top=.55, rib=False, roll=r.uniform(-25, 25)))
+        blades.append(blade(f"blade{i}", out(a, d, .02), a, steep, L, 1.0 if i % 3 else .8, .0092, ["#6f9a30", "#84ab38", "#98b640", "#5f8a2c"][i % 4], top=.55))
     G, G2 = "#d9ae45", "#ecc766"
     for k, (yaw, H, reach) in enumerate(((182, .74, .32), (-4, .72, .34), (95, .98, .14), (38, .90, .26), (215, .62, .30), (-40, .58, .28))):
         p0 = out(yaw, .03, .03); p1 = out(yaw, reach*.3, H*.82); p2 = out(yaw, reach*.68, H); p3 = out(yaw, reach, H-.06)

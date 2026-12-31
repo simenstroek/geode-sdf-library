@@ -1,4 +1,4 @@
-"""Grow sheet 35, rows 5-6: flowers and small plants. All written in metres, built ten times larger (fine) so thin splines survive."""
+"""Grow sheet 35, rows 5-6: flowers and small plants. Stems are straight capsules, leaves flat ellipsoids: no splines."""
 import math, pathlib, random, sys
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1])]
 from grow_kit import *
@@ -59,11 +59,25 @@ def strap(n, pts, w, t, c, roll=None):
 
 
 def oval(n, base, yaw, el, L, W, t, c, rib=VEIN, roll=None):
-    """Cheap broad pointed leaf: a flat oval, a narrow tip and a groove for the midrib."""
-    k = [ball("b", [0, 0, L*.43], [W, t, L*.86], c), ball("tip", [0, 0, L*.78], [W*.42, t*.95, L*.44], c, blend=t)]
+    """Broad pointed leaf: two discs' overlap, a capsule to its tip, a groove for the midrib."""
+    k = [lens("blade", L, W, t, c), rod("core", [0, 0, L*.3], [0, 0, L*.95], t*.48, c, round_=1)]
     if rib: k.append(box("rib", [0, 0, L*.45], [max(W*.04, t*.45), L, L*.74], rib, mode="seam", blend=t*.3))
-    k.append(rod("core", [0, 0, L*.6], [0, 0, L*.98], t*.45, c, round_=1))
     return rolled(n, k, base, yaw, el, 45*sn(yaw) if roll is None else roll)
+
+
+def lstrap(n, pts, w, t, c, roll=None):
+    """strap() for plants with many leaves: flat boxes, the last length pointed."""
+    kids = []
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        v = [b[j]-a[j] for j in range(3)]; l = math.dist(a, b); yaw = math.degrees(math.atan2(v[0], v[2])); el = math.degrees(math.asin(v[1]/l))
+        ro = 55*sn(yaw) if roll is None else roll
+        if i == len(pts)-2:
+            seg = [lens("tip", l*1.55, w, t, c)]; at = [a[j] - v[j]*.35 for j in range(3)]
+            kids.append(rod("core", a, [b[j] + v[j]*.12 for j in range(3)], t*.5, c, round_=1))
+        else:
+            seg = [box("s", [0, 0, 0], [w*(.75 if i == 0 else 1), t, l*1.12], c, round=.9)]; at = [(a[j]+b[j])/2 for j in range(3)]
+        kids.append(rolled(f"seg{i}", seg, at, yaw, el, ro))
+    return grp(n, kids)
 
 
 def facing(n, kids, base, turn, tilt=25, **k):
@@ -80,7 +94,7 @@ def mound(r, h, seed=1, lumps=9):
     return s
 
 
-def big(shapes): return [fine("fine", shapes, 10)]
+def big(shapes): return shapes   # no splines here, so nothing needs building larger
 
 
 def done(about, soil=None, leaf=None, flower=None, extra=(), mount="ground", **tags):
@@ -182,18 +196,21 @@ def peony():
 def mum(n, at, rot, s):
     k = [ball("base", [0, .006*s, 0], [.052*s, .038*s, .052*s], "#e59a12")]
     for i, (num, r, y, el, L, c) in enumerate([(13, .030, .008, 14, .052, "#f6b51e"), (10, .021, .022, 44, .048, "#fac127"), (7, .010, .032, 70, .038, "#fccb33")]):
-        petal = [ball("p", [0, y*s, r*s], [.0155*s, .0095*s, L*s], c, rotate=[-el, 0, 0])]
-        k += [turned(f"ring{i}_{j}", [ball("p", [0, y*s, r*s], [.0165*s, .0095*s, L*s], c if j % 2 else "#f4ac18", rotate=[-el, 0, 0])], [0, 0, 0], [0, i*13 + j*360/num, 0]) for j in range(num)]
+        for j in range(num):
+            az = i*13 + j*360/num
+            a = [sn(az)*(r - L*.34*cs(el))*s, (y - L*.34*sn(el))*s, cs(az)*(r - L*.34*cs(el))*s]
+            b = [sn(az)*(r + L*.34*cs(el))*s, (y + L*.34*sn(el))*s, cs(az)*(r + L*.34*cs(el))*s]
+            k.append(rod(f"ring{i}_{j}", a, b, .0068*s, c if j % 2 else "#f4ac18", round_=1))
     k.append(ball("heart", [0, .034*s, 0], [.022*s, .018*s, .022*s], "#e8960f"))
     return turned(n, k, at, rot)
 
 
 def lobed(n, base, yaw, el, L, c):
     """Deeply lobed chrysanthemum leaf."""
-    k = [ball("mid", [0, 0, L*.52], [L*.30, .008, L*.98], c), rod("core", [0, 0, L*.5], [0, 0, L*.98], .0035, c, round_=1)]
+    k = [lens("mid", L, L*.34, .008, c), rod("core", [0, 0, L*.3], [0, 0, L*.96], .0038, c, round_=1)]
     for i, (z, a, f) in enumerate(((.30, 50, .46), (.30, -50, .46), (.56, 42, .38), (.56, -42, .38))):
         v = way(a, 0)
-        k.append(ball(f"lobe{i}", [v[0]*L*f*.45, 0, L*z + v[2]*L*f*.45], [L*f*.42, .008, L*f], c, rotate=[0, a, 0], blend=.003))
+        k.append(rod(f"lobe{i}", [0, 0, L*z], [v[0]*L*f*.8, 0, L*z + v[2]*L*f*.8], .0058, c, round_=1))
     return turned(n, k, base, [-el, yaw, 40*sn(yaw)])
 
 
@@ -239,7 +256,7 @@ def forget_me_not():
     for i in range(10):
         yaw = i*360/10 + q.uniform(-9, 9); r = .11 if i % 2 else .085; h = .045 if i % 2 else .085
         v = [sn(yaw), cs(yaw)]
-        lf.append(strap(f"leaf{i}", [(v[0]*.008, .014, v[1]*.008), (v[0]*r*.4, h*.9, v[1]*r*.4), (v[0]*r*.9, h*1.25, v[1]*r*.9)], .024, .0060, G if i % 2 else G3))
+        lf.append(lstrap(f"leaf{i}", [(v[0]*.008, .014, v[1]*.008), (v[0]*r*.4, h*.9, v[1]*r*.4), (v[0]*r*.9, h*1.25, v[1]*r*.9)], .024, .0060, G if i % 2 else G3))
     return done("Forget-me-not tuft: sprays of small sky-blue five-petal flowers with yellow eyes on thin stems over narrow leaves, on a patch of soil.",
                 soil=mound(.085, .022, 8, 5), leaf=lf, flower=fl)
 
@@ -570,7 +587,7 @@ def wilted_flower():
     lf.append(stem("stem", main, .0068, .0048, ST))
     lf.append(ball("node", [.040, .150, 0], [.016, .013, .016], DRY2, blend=.003))
     head = [ball("hip", [0, -.004, 0], [.050, .040, .050], "#9a8c4a")]
-    head += [grp("bracts", [blade("b", [0, .002, .012], 0, -8, .034, .016, .0072, DRY, sag=.008)], repeat=rad(9, 0)),
+    head += [grp("bracts", [ball("b", [0, .001, .028], [.017, .010, .036], DRY, rotate=[10, 0, 0])], repeat=rad(9, 0)),
              ball("crown", [0, .014, 0], [.036, .022, .036], "#a89448")]
     head += [grp("tuft", [ball("t", [0, .024, .010], [.007, .018, .007], "#c0a654", rotate=[25, 0, 0])], repeat=rad(8, 0))]
     fl_head = turned("head", head, (-.092, .278, .018), [18, 0, -28])
@@ -582,7 +599,7 @@ def wilted_flower():
         base = [-.092 + r*sn(yaw), .270 - (i % 2)*.004, .018 + r*cs(yaw)]
         mid = add(base, mul(way(yaw, -38), .034))
         end = add(mid, mul(way(yaw + q.uniform(-20, 20), -76), q.uniform(.030, .052)))
-        fl.append(strap(f"petal{i}", [base, mid, end], .028, .0110, cols[i % 4], roll=0))
+        fl += [rod(f"petal{i}_a", base, mid, .0085, cols[i % 4], round_=1), rod(f"petal{i}_b", mid, end, .0072, cols[i % 4], round_=1)]
     leaves = [((.045, .262, 0), 70, .050, -55), ((.040, .175, 0), -85, .052, -78), ((.042, .140, 0), 85, .070, -70), ((.035, .090, 0), -100, .040, -50)]
     for i, (p, yaw, run_, drop) in enumerate(leaves):
         a = add(p, mul(way(yaw, 34), .030))
@@ -590,10 +607,10 @@ def wilted_flower():
         c = add(b, mul(way(yaw + 14, drop), run_))
         d = add(c, mul(way(yaw - 25, drop - 6), .034))
         lf.append(stem(f"pet{i}", [p, tuple(a), tuple(b)], .0050, .0040, DRY2))
-        lf.append(strap(f"leaf{i}", [a, b, c, d], .034 if i != 3 else .026, .0065, [DRY, "#b4a250", "#ccb864", DRY2][i], roll=68))
+        lf.append(lstrap(f"leaf{i}", [a, b, c, d], .034 if i != 3 else .026, .0065, [DRY, "#b4a250", "#ccb864", DRY2][i], roll=68))
     for i, (x, z, yaw, c) in enumerate(((-.085, .052, 40, "#d9987c"), (-.040, .066, 120, "#c98670"), (-.115, .010, -60, "#e2ab8a"))):
         fl.append(spoon(f"fallen{i}", [x, .014, z], yaw, -3, .048, .030, .011, c))
-    lf.append(strap("dropped_leaf", [(.035, .012, .020), (.080, .016, .042), (.125, .012, .040)], .030, .0046, "#d0b868", roll=0))
+    lf.append(lstrap("dropped_leaf", [(.035, .012, .020), (.080, .016, .042), (.125, .012, .040)], .030, .0046, "#d0b868", roll=0))
     return done("Wilted flower: a limp stem bent over, its head of faded petals hanging, dry drooping leaves, fallen petals and a leaf on the soil.",
                 soil=mound(.115, .016, 26, 11), leaf=lf, flower=fl)
 
@@ -634,8 +651,7 @@ def carnivorous_pitcher_plant():
         m = add(a, mul(way(yaw, el + 16), L*.50))
         e = add(m, mul(way(yaw, el - 34), L*.50))
         c = ["#8db83c", "#a4c848", "#7aa634"][i % 3]
-        lf.append(strap(f"leaf{i}", [a, add(a, mul(way(yaw, el + 26), L*.2)), m, e], .042, .0095, c, roll=42*sn(yaw)))
-        lf.append(blade(f"point{i}", add(e, mul(way(yaw, el - 34), -.030)), yaw, el - 36, .070, .026, .0085, c, roll=42*sn(yaw)))
+        lf.append(lstrap(f"leaf{i}", [a, add(a, mul(way(yaw, el + 26), L*.2)), m, e], .042, .0095, c, roll=42*sn(yaw)))
         lf.append(bent(f"midrib{i}", [a, add(a, mul(way(yaw, el + 26), L*.2), [0, .001, 0]), add(m, [0, .001, 0])], .0058, "#c2d86a", f=.03, seg=2))
         if i in (0, 4):
             tip = add(e, mul(way(yaw, el - 50), .02))
@@ -655,11 +671,11 @@ def rhubarb_leaf(n, at, yaw, el, L, c, roll):
         x, z = W*.37*sn(a), L*.50 + L*.39*cs(a)
         if abs(a) == 180: z = L*.2
         wave = (.030 if i % 2 else -.022)*L
-        kids.append(ball(f"rim{i}", [x, h(x, z) + wave, z], [L*.33, t*.85, L*.33], c, rotate=[cs(a)*17, 0, -sn(a)*19], blend=.007))
+        kids.append(ball(f"rim{i}", [x, h(x, z) + wave, z], [L*.33, t*.85, L*.33], c, rotate=[cs(a)*17, 0, -sn(a)*19], blend=.012))
     veins = [[(0, .02), (0, .46), (0, .84)], [(0, .24), (.30, .42)], [(0, .24), (-.30, .42)], [(0, .48), (.24, .68)], [(0, .48), (-.24, .68)]]
     for i, v in enumerate(veins):
-        pts = [[x*W, max(h(x*W, z*L), h(0, L*.5)*.3 - .004) + t*.40, z*L] for x, z in v]
-        kids += [rod(f"vein{i}_{j}", a, b, .0090 - .0022*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
+        pts = [[x*W, max(h(x*W, z*L), h(0, L*.5)*.3 - .004) + t*.22, z*L] for x, z in v]
+        kids += [rod(f"vein{i}_{j}", a, b, .0095 - .0014*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
     return rolled(n, kids, at, yaw, el, roll)
 
 
