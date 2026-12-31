@@ -57,10 +57,10 @@ def green_bean_casserole():
                 a = math.radians(r.choice([20, -15, 35, 5])+r.uniform(-12, 12)); l = .024
                 x = max(-.082, min(.082, x)); z = max(-.062, min(.062, z))
                 beans.append(rod(f"bean{k}_{i}_{j}", [x-l*math.cos(a), y+r.uniform(-.002, .002), z+l*math.sin(a)], [x+l*math.cos(a), y+r.uniform(-.002, .003), z-l*math.sin(a)], .0052, cols[(i+j+k) % 3], round_=1))
-    onion = [E("heap", [0, .043, 0], [.1, .022, .072], "#c98a32")]
+    onion = [E("heap", [0, .045, 0], [.1, .03, .074], "#c98a32")]
     oc = ["#d9983a", "#c47c26", "#e7ae52"]
     for i, x, z, q, r in spots(48, 1, .08, 9):
-        x *= .058; z *= .044; y = .048+.013*(1-q*q)+r.uniform(-.002, .003); a = r.uniform(0, math.pi); l = .009; dx, dz = l*math.cos(a), l*math.sin(a); b = r.uniform(-.006, .006)
+        x *= .058; z *= .044; y = .049+.018*(1-q*q)+r.uniform(-.002, .003); a = r.uniform(0, math.pi); l = .009; dx, dz = l*math.cos(a), l*math.sin(a); b = r.uniform(-.006, .006)
         m = [x-dz*b/l, y+.0025, z+dx*b/l]
         onion += [rod(f"o{i}a", [x-dx, y-.002, z-dz], m, .0021, oc[i % 3], round_=1), rod(f"o{i}b", m, [x+dx, y-.001, z+dz], .0019, oc[i % 3], round_=1)]
     return "Green bean casserole in a baking dish with crisp onions on top", [glazed([dish, *ears, basec]), layer("Vegetable", "vegetable", [bed, *beans], rough=.4), layer("Dough", "dough", onion, rough=.6)], TAGS
@@ -69,8 +69,8 @@ def green_bean_casserole():
 @piece("cranberry_sauce")
 def cranberry_sauce():
     # glass bowl 13 cm, chunky sauce with whole berries
-    G = "#dbe6e8"
-    bowl = [shell("bowl", [[.034, 0], [.039, .006], [.054, .018], [.064, .04], [.066, .062]], .0042, G, floor=.008), torus("lip", [0, .062, 0], .0648, .0028, G)]
+    G = "#b4556a"
+    bowl = [shell("bowl", [[.034, 0], [.039, .006], [.054, .018], [.064, .04], [.066, .062]], .0042, G, floor=.008), torus("lip", [0, .062, 0], .0648, .0028, "#e3c9d0")]
     sauce = lathe("sauce", [0, 0, 0], [[.031, .0075], [.05, .02], [.0605, .04], [.0618, .05], [.035, .0535], [.008, .055]], "#8e0f24")
     cols = ["#b5122c", "#c2202f", "#a00d28"]
     berries = [E(f"berry{i}", [x, .051+.011*(1-q*q)+r.uniform(-.002, .002), z], [.0145, .0125, .0145], cols[i % 3], blend=.0018) for i, x, z, q, r in spots(34, .053, .012, 4)]
@@ -80,10 +80,10 @@ def cranberry_sauce():
 @piece("gravy_boat")
 def gravy_boat():
     # boat 19 cm long on its oval saucer, spout to -x, handle to +x
-    C, G = "#e6dcc4", "#a9712f"
+    C, G = "#e6dcc4", "#a5651f"
     def hull(nm, c, g, dy):
         return grp(nm, [E("belly", [.008, .058+dy, 0], [.116+2*g, .074+2*g, .082+2*g], c),
-                        tube("spout", [[0, .056+dy, 0, .03+g], [-.045, .068+dy, 0, .022+g], [-.074, .08+dy, 0, .012+g], [-.094, .089+dy, 0, .006+g]], c)])
+                        tube("spout", [[0, .056+dy, 0, .03+g], [-.045, .068+dy, 0, .022+g], [-.068, .079+dy, 0, .013+g], [-.084, .087+dy, 0, .007+g]], c)])
     outer = hull("outer", C, 0, 0); outer["children"][1]["blend"] = .018
     cut = hull("inner", C, -.005, .0035); cut["mode"] = "sub"; cut["children"][1]["blend"] = .016
     dip = cyl("dip", [-.012, .262, 0], .183, .2, C, axis="z", mode="sub", blend=.004)
@@ -93,8 +93,8 @@ def gravy_boat():
     gravy = grp("gravy", [gin, lip_cut])
     foot = lathe("foot", [.008, 0, 0], [[.035, .006], [.033, .01], [.023, .018], [.025, .027]], C)
     foot_blend = grp("foot_g", [foot, E("join", [.008, .027, 0], [.05, .012, .04], C, blend=.008)])
-    handle = tube("handle", [[.056, .073, 0, .0062], [.088, .102, 0, .0066], [.104, .074, 0, .006], [.082, .05, 0, .0056]], C)
-    handle2 = tube("handle2", [[.082, .05, 0, .0056], [.072, .045, 0, .0054], [.056, .044, 0, .0062]], C)
+    handle = tube("handle", [[.056, .074, 0, .0062], [.082, .1, 0, .0068], [.108, .082, 0, .0064], [.088, .05, 0, .0056]], C)
+    handle2 = tube("handle2", [[.088, .05, 0, .0056], [.076, .043, 0, .0054], [.056, .045, 0, .0062]], C)
     saucer = grp("saucer", [E("disc", [0, .016, 0], [.21, .032, .13], C), bx("keep", -.2, .2, 0, .0105, -.1, .1, C, mode="intersect", blend=.002),
                             E("well", [0, .0185, 0], [.184, .024, .11], C, mode="sub", blend=.003)])
     return "Gravy boat full of gravy, standing on its oval saucer", [glazed([saucer, foot_blend, boat, handle, handle2]), layer("Stew", "vegetable", [gravy], rough=.2)], TAGS
@@ -126,31 +126,40 @@ def caviar():
     for i in range(17):
         q = i*360/17; rr = .056+r.uniform(-.003, .002)
         ice.append(box(f"cube{i}", P(rr*cs(q), .054+r.uniform(-.003, .004), rr*sn(q)), [.0165, .015, .0165], ["#e4f1f6", "#d3e8f0", "#f2f9fb"][i % 3], round=.3, rotate=[r.uniform(-25, 25), r.uniform(0, 90), r.uniform(-25, 25)]))
-    BK, B2 = "#1d211d", "#343a30"
+    BK, B2 = "#2a2e2a", "#565c4a"
     roe = [lathe("mound", [0, 0, 0], [[.046, .048], [.047, .056], [.036, .064], [.02, .069], [.005, .071]], BK)]
     D = .0056
     for k, (n, R, y) in enumerate([(30, .0445, .0575), (27, .039, .0625), (22, .032, .0665), (17, .0245, .069), (12, .017, .0708), (7, .009, .0718)]):
         roe.append(grp(f"ring{k}", [ball("egg", [0, 0, 0], D, B2 if k % 2 else BK, repeat=rad(n, R))], at=[0, y, 0], rotate=[0, k*7, 0]))
     roe.append(ball("top", [0, .0722, 0], D, B2))
     W = "#efe6d6"
-    spoon = [grp("scoop", [E("s", [0, 0, 0], [.034, .012, .022], W), E("in", [0, .006, 0], [.028, .01, .017], W, mode="sub")], at=[.01, .075, -.002], rotate=[0, 0, 14]),
+    spoon = [grp("scoop", [E("s", [0, 0, 0], [.034, .012, .022], W), E("in", [0, .007, 0], [.028, .008, .017], W, mode="sub")], at=[.01, .075, -.002], rotate=[0, 0, 14]),
              tube("handle", [[.022, .076, -.002, .0032], [.045, .09, -.006, .0036], [.068, .108, -.01, .0042], [.082, .118, -.012, .0064]], W)]
-    on = [ball(f"on{i}", P(x, .0765, z), D, BK) for i, (x, z) in enumerate([(.004, -.004), (.009, .002), (.012, -.003), (.006, .004)])]
-    return "Caviar on ice in a glass bowl with a mother of pearl spoon", [layer("Glass", "clear_glass", bowl), layer("Ice", "ice", ice), layer("Fish", "fish", roe+on, rough=.15), layer("Shell", "shell", spoon, rough=.2)], TAGS
+    on = [ball(f"on{i}", P(x, .0755+(i < 3)*.004, z), D, BK if i % 2 else B2) for i, (x, z) in enumerate([(.008, -.003), (.012, .001), (.007, .002), (.002, -.005), (.001, .002), (.006, .0055), (.012, -.006), (.017, -.001), (.015, .004), (.004, -.002), (.011, .0065), (.019, .002)])]
+    return "Caviar on ice in a glass bowl with a mother of pearl spoon", [layer("Glass", "clear_glass", bowl), layer("Ice", "ice", ice), layer("Fish", "fish", roe+on, rough=.1), layer("Shell", "shell", spoon, rough=.2)], TAGS
 
 
 def snail(i, x, z, a):
-    """Escargot shell lying with its mouth up and back, the spire coiled in front."""
-    C, D, G = "#8a7a48", "#6e522c", "#5d7a2c"
-    body = [E("whorl", [0, .009, 0], [.038, .027, .034], C),
-            E("mouthswell", [-.008, .016, -.005], [.022, .016, .022], C, blend=.005)]
-    # spiral ridge climbing the whorl to the apex
-    pts = []
-    for k in range(19):
-        t = k/18; q = -30+t*680; rr = .015*(1-t)+.0016; pts.append(([.0045+rr*cs(q), .0195+.0095*t, .004+rr*sn(q)], .0038*(1-t)+.0017))
-    coil = [rod(f"c{k}", a_[0], b_[0], a_[1], C if (k//3) % 2 else D, round_=1, blend=.0012) for k, (a_, b_) in enumerate(zip(pts, pts[1:]))]
-    mouth = [grp("mouth", [torus("rim", [0, 0, 0], .0072, .0027, "#b5884c"), cyl("butter", [0, -.002, 0], .0068, .004, G, round=.3)], at=[-.0105, .0235, -.0075], rotate=[-22, 0, 24])]
-    return at_(f"snail{i}", body+coil+mouth, x, .026, z, a)
+    """Escargot shell lying on its side: a coil that widens to a mouth full of parsley butter."""
+    C, C2, D, G = "#bf9058", "#a87742", "#4f2f17", "#6f9430"
+    def at(t):
+        q = 90+t*760; R = .0012+.0118*t**1.2
+        return [R*cs(q), .0165-.0075*t, R*sn(q)], .0034+.0054*t
+    N = 22; pts = [at(k/N) for k in range(N+1)]
+    coil = [rod(f"c{k}", a_[0], b_[0], (a_[1]+b_[1])/2, C if (k//2) % 2 else C2, round_=1, blend=0) for k, (a_, b_) in enumerate(zip(pts, pts[1:]))]
+    line = []
+    for k in range(3, N-1):
+        t = k/N
+        def g(t):
+            p, r = at(t); q = 90+t*760
+            return [p[0]-cs(q)*r*.8, p[1]+r*.68, p[2]-sn(q)*r*.8]
+        line.append(rod(f"g{k}", g(t), g(t+1/N), .00095+.0004*t, D, round_=1))
+    end, r = pts[-1]; q = math.radians(90+760)
+    tx, tz = -math.sin(q), math.cos(q)
+    m = [end[0]+tx*.0045, end[1]+.0012, end[2]+tz*.0045]
+    mouth = [grp("mouth", [torus("rim", [0, 0, 0], r*.88, .0024, "#e0bc85"), cyl("butter", [0, -.001, 0], r*.84, .004, G, round=.3)],
+                 at=P(*m), rotate=[0, round(-math.degrees(math.atan2(tz, tx)), 3), -55])]
+    return at_(f"snail{i}", coil+line+mouth, x, .027, z, a, tilt=14)
 
 @piece("escargot")
 def escargot():
@@ -161,21 +170,21 @@ def escargot():
         dish.append(grp(f"ear{s}", [rrect("h", .02, .032, .014, .029, .04, T), rrect("g", .007, .018, .006, .01, .07, T, mode="sub", blend=.002)], at=[s*.096, 0, 0]))
     pos = [(0, .002, 0), (-.044, -.022, 40), (.01, -.049, -30), (.049, -.014, 200), (-.032, .038, -10), (.033, .038, 150)]
     butter = grp("butter", [cyl("s", [0, .018, 0], .079, .022, C, round=0), *[ball(f"dimple{i}", [x, .042, z], [.047, .028, .047], C, mode="sub", blend=.006) for i, (x, z, a) in enumerate(pos)]])
-    shells = [snail(i, x, z, a*.4) for i, (x, z, a) in enumerate(pos)]
+    shells = [snail(i, x, z, a*.3) for i, (x, z, a) in enumerate(pos)]
     herbs = [leaflet(f"herb{i}", x, .0292, z, r.uniform(0, 360), "#6d9430", .0065) for i, x, z, q, r in spots(30, .074, .012, 13) if all(math.hypot(x-p[0], z-p[1]) > .024 for p in pos)]
     return "Escargot: six snail shells in garlic butter in a terracotta dish", [glazed(dish), layer("Butter", "butter", [butter], rough=.25), layer("Shell", "shell", shells, rough=.35), layer("Herb", "herb", herbs)], TAGS
 
 
 def oyster(i, a, R, y, seed):
     """Half shell, hinge toward the middle of the platter, pearly inside, plump meat."""
-    r = random.Random(seed); O, I, M = "#a8a292", "#efece0", "#bcae92"
+    r = random.Random(seed); O, I, M = "#bdb6a2", "#f4f1e6", "#c3b291"
     def form(nm, c, sx, sz, h):
         return grp(nm, [E("a", [.006, 0, 0], [.064*sx, h, .046*sz], c), E("b", [-.018, 0, 0], [.036*sx, h*.8, .026*sz], c, blend=.008)])
     out = form("out", O, 1, 1, .026)
     lobes = [E(f"l{k}", [.006+.029*cs(q), r.uniform(-.001, .001), .02*sn(q)], [r.uniform(.012, .018), .009, r.uniform(.012, .018)], O, blend=.003) for k, q in enumerate(range(-140, 160, 33))]
     sh = grp("shell", [out, *lobes, bx("top", -.06, .06, .0035, .05, -.05, .05, O, mode="sub", blend=.001), E("hollow", [.007, .0075, 0], [.053, .018, .036], I, mode="sub", blend=.003)])
     pearl = grp("pearl", [E("p", [.007, .004, 0], [.058, .017, .041], I), E("h", [.007, .0075, 0], [.0525, .018, .0355], I, mode="sub"), bx("top", -.06, .06, .0044, .05, -.05, .05, I, mode="sub")])
-    meat = [E("m", [.008, .0012, 0], [.035, .0105, .022], M), E("m2", [-.003, .0022, .003], [.02, .0095, .016], "#ddd3bc", blend=.004), E("fr", [.017, .003, -.004], [.015, .007, .012], "#8f8874", blend=.003)]
+    meat = [E("m", [.008, .0012, 0], [.04, .013, .026], M), E("m2", [-.003, .0022, .003], [.024, .012, .019], "#e6dcc4", blend=.004), E("fr", [.017, .003, -.004], [.018, .009, .016], "#807862", blend=.003)]
     x, z = polar(R, a)
     return at_(f"oy{i}", [sh, pearl], x, y, z, -a, roll=6), at_(f"meat{i}", meat, x, y, z, -a, roll=6)
 
@@ -186,7 +195,7 @@ def oysters_on_ice():
     dish = [shell("dish", [[.11, 0], [.118, .004], [.128, .018], [.13, .026]], .006, T, floor=.008), torus("lip", [0, .026, 0], .127, .0032, "#8e918e")]
     ice = [cyl("bed", [0, .0155, 0], .119, .017, "#cddfe6", round=0)]
     r = random.Random(3)
-    for i, x, z, q, _ in spots(46, .112, .012, 6):
+    for i, x, z, q, _ in spots(56, .112, .012, 6):
         ice.append(box(f"ice{i}", P(x, .025+r.uniform(-.002, .002), z), P(r.uniform(.015, .022), .012, r.uniform(.015, .022)), ["#e6f3f7", "#d2e6ee", "#f4fafb"][i % 3], round=.25, rotate=[r.uniform(-20, 20), r.uniform(0, 90), r.uniform(-20, 20)]))
     shells, meats = zip(*[oyster(i, a, .072, .042, 40+i) for i, a in enumerate((150, 210, 270, 330, 90))])
     lemon = at_("lemon", [grp("w", [cyl("rind", [0, 0, 0], .031, .022, "#f2c419", axis="z", round=.35), bx("half", -.05, .05, -.05, 0, -.05, .05, "#f2c419", mode="sub")]),
@@ -198,8 +207,8 @@ def oysters_on_ice():
 
 def leg(n, hip, knee, ankle, toe, c, d):
     def m(a, b, t, dy=0): return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t+dy, a[2]+(b[2]-a[2])*t]
-    thigh = tube("thigh", [[*hip, .0085], [*m(hip, knee, .35, .002), .0125], [*m(hip, knee, .72), .0082], [*knee, .0054]], c)
-    shin = tube("shin", [[*knee, .0058], [*m(knee, ankle, .3, .001), .0082], [*m(knee, ankle, .7), .0048], [*ankle, .0034]], c)
+    thigh = tube("thigh", [[*hip, .0085], [*m(hip, knee, .35, .002), .0155], [*m(hip, knee, .72), .0102], [*knee, .006]], c)
+    shin = tube("shin", [[*knee, .0058], [*m(knee, ankle, .3, .001), .0102], [*m(knee, ankle, .7), .0048], [*ankle, .0034]], c)
     foot = [rod("foot", ankle, toe, .0032, d, round_=1)]
     for s, e in ((-1, .006), (1, .006)):
         foot.append(rod(f"toe{s}", m(ankle, toe, .55), [toe[0]+s*e, toe[1]-.001, toe[2]-.002], .0022, d, round_=1))
@@ -208,14 +217,14 @@ def leg(n, hip, knee, ankle, toe, c, d):
 @piece("frog_legs")
 def frog_legs():
     # white plate 21 cm, two fried pairs joined at the hips
-    C, D = "#d99438", "#b06a22"
+    C, D = "#e3a447", "#bd7a2c"
     def pair(n, dx, dz, a, y):
         h = [0, 0, -.035]
         legs = [leg("l", [-.006, .002, -.032], [-.04, 0, .004], [-.008, -.002, .03], [-.03, -.004, .066], C, D),
                 leg("r", [.006, .002, -.032], [.036, .002, -.002], [.012, -.002, .034], [.022, -.004, .072], C, D)]
         hips = [E("hip", [0, .002, -.037], [.028, .02, .022], C), E("back", [0, .006, -.042], [.018, .012, .016], D, blend=.004)]
         return at_(n, hips+legs, dx, y, dz, a)
-    legs = [pair("p1", -.026, .006, -22, .022), pair("p2", .028, -.012, 14, .025)]
+    legs = [pair("p1", -.036, .008, -24, .023), pair("p2", .034, -.012, 18, .026)]
     herbs = [leaflet(f"herb{i}", x, .0082, z, r.uniform(0, 360), "#5d8a2e", .006) for i, x, z, q, r in spots(16, .072, .02, 30)]
     return "Plate of fried frog legs, two pairs", [glazed(plate(.105), "Porcelain", "porcelain"), layer("Poultry", "poultry", legs, rough=.45), layer("Herb", "herb", herbs)], TAGS
 
@@ -223,7 +232,7 @@ def frog_legs():
 @piece("tv_dinner")
 def tv_dinner():
     # foil tray 25 x 20 cm, 3.5 high, three compartments
-    A, A2 = "#c9ccd0", "#b4b8bd"
+    A, A2 = "#dde1e6", "#c6cbd1"
     tray = grp("tray", [rrect("outer", .12, .096, .022, 0, .032, A), rrect("flange", .128, .104, .028, .028, .034, A),
                         rrect("inner", .113, .089, .018, .006, .1, A, mode="sub", blend=.002)])
     walls = [rod(f"div{i}", a, b, .0032, A, round_=1) for i, (a, b) in enumerate([([0, .0315, -.092], [0, .0315, -.018]), ([0, .0315, -.018], [-.117, .0315, .03]), ([0, .0315, -.018], [.117, .0315, .03])])]
@@ -262,10 +271,10 @@ def canned_food():
     can = [grp("can", [cyl("wall", [0, H/2, 0], R, H, S_, round=0), cyl("in", [0, H/2+.006, 0], R-.0014, H, S_, mode="sub", round=0)])]
     can += [torus("rim0", [0, .0022, 0], R, .0022, D), torus("rim1", [0, H-.0018, 0], R, .002, D)]
     can += [torus(f"rib{i}", [0, .024+i*.0085, 0], R-.0002, .0016, S_) for i in range(8)]
-    red = [cyl("juice", [0, .05, 0], R-.001, .09, "#a81c10", round=0)]
+    red = [cyl("juice", [0, .052, 0], R-.001, .096, "#a81c10", round=0)]
     cols = ["#d92a18", "#e8391f", "#c42112"]
     for i, (x, z, y, a) in enumerate([(-.018, .012, .099, 20), (.012, .018, .101, -30), (.02, -.008, .1, 70), (-.002, -.018, .102, 10), (-.022, -.012, .097, -60), (.0, .001, .106, 45)]):
-        red.append(at_(f"tom{i}", [E("t", [0, 0, 0], [.028, .019, .02], cols[i % 3]), E("tip", [.01, .001, 0], [.014, .013, .013], cols[i % 3], blend=.005)], x, y, z, a, tilt=14 if i % 2 else -10, roll=8))
+        red.append(at_(f"tom{i}", [E("t", [0, .004, 0], [.03, .022, .022], cols[i % 3]), E("tip", [.01, .001, 0], [.015, .015, .015], cols[i % 3], blend=.005)], x, y+.001, z, a, tilt=14 if i % 2 else -10, roll=8))
     px, py, pz = .006, H, -R+.001
     lid = [grp("lid", [cyl("disc", [0, R, 0], R-.001, .0022, G, axis="z", round=0), torus("edge", [0, R, 0], R-.002, .0018, "#b3a272", axis="z"),
                        torus("r1", [0, R, .0012], R-.009, .0011, "#d8cb9e", axis="z"), torus("r2", [0, R, .0012], .012, .001, "#d8cb9e", axis="z")], at=P(.0, H+.0015, -R+.001), rotate=[-12, 0, 0])]
@@ -292,21 +301,21 @@ def crab_cake():
 
 def tender(n, L, seed):
     """Breaded strip along x, lumpy with sharp crumb."""
-    r = random.Random(seed); cols = ["#dd8d28", "#e9a23a", "#c9761c"]
+    r = random.Random(seed); cols = ["#e39a35", "#eaa743", "#d88c2a"]
     pts = [[-L/2, 0, .002, .008], [-L*.2, .001, -.004, .0145], [L*.18, 0, .002, .016], [L*.45, -.001, .004, .011]]
-    k = [tube("core", pts, "#d8892a")]
-    for i in range(34):
-        x = -L*.48+L*.94*((i+.5)/34); q = i*137.5 % 360; q = q if q < 200 or q > 340 else q-160
+    k = [tube("core", pts, "#e09532")]
+    for i in range(42):
+        x = -L*.48+L*.94*((i+.5)/42); q = i*137.5 % 360; q = q if q < 200 or q > 340 else q-160
         t = max(0, min(.999, (x+L/2)/(L*.95)))*3; j = int(t); a, b = pts[j], pts[j+1]; f = t-j
         rr = a[3]+(b[3]-a[3])*f; zz = a[2]+(b[2]-a[2])*f
-        s = r.uniform(.0075, .0105)
-        k.append(box(f"cr{i}", P(x, rr*.88*sn(q), zz+rr*.92*cs(q)), P(s, s*.7, s*.85), cols[i % 3], round=.12, rotate=[r.uniform(0, 90), r.uniform(0, 90), r.uniform(0, 90)], blend=.0012))
+        s = r.uniform(.0075, .01)
+        k.append(box(f"cr{i}", P(x, rr*.82*sn(q), zz+rr*.86*cs(q)), P(s, s*.7, s*.85), cols[i % 3], round=.3, rotate=[r.uniform(0, 90), r.uniform(0, 90), r.uniform(0, 90)], blend=.0024))
     return grp(n, k)
 
 @piece("chicken_tenders")
 def chicken_tenders():
     # plate 22 cm, four crumbed strips piled
-    put = [(-.028, .024, -.03, 24, 0, .1), (.036, .024, -.008, 62, 0, .09), (-.02, .025, .034, 8, 0, .085), (.008, .048, .008, 46, 13, .115)]
+    put = [(-.022, .024, -.038, 14, 0, .1), (.044, .024, .002, 80, 0, .09), (-.028, .025, .036, -10, 0, .09), (-.004, .049, .004, 50, 12, .12)]
     strips = [at_(f"t{i}", [tender("s", L, 60+i)], x, y, z, a, roll=tl) for i, (x, y, z, a, tl, L) in enumerate(put)]
     crumbs = [box(f"crumb{i}", [x, .0088, z], [.0055, .004, .0045], "#c9761c", round=.1, rotate=[0, i*40, 0]) for i, (x, z) in enumerate([(.066, .038), (.074, .022), (.05, .06), (-.075, -.022)])]
     return "Plate of crispy chicken tenders", [glazed(plate(.11, "#e6dfd2"), "Porcelain", "porcelain"), layer("Poultry", "poultry", strips+crumbs, rough=.65)], TAGS
@@ -325,7 +334,8 @@ def sandwich_toast_ham_and_cheese():
         r = random.Random(seed)
         br, ham, ch = [], [], []
         br += [tri("b0", 0, .0095, CR, 0), tri("b0i", .0012, .0083, IN, .0008), tri("b1", .0205, .0305, TO, 0), tri("b1i", .0216, .029, IN, .0008)]
-        br += [tri("toast", .0292, .0314, "#e7a544", -.004, .002), tri("toast2", .03, .0322, "#c9781f", -.017, .004)]
+        br += [tri("toast", .0292, .0316, "#e8a840", -.0045, .002)]
+        br += [E(f"spot{i}", [x, .0309, z], [w, .0022, w*.75], ["#d58a2a", "#cd8024", "#dc942f"][i % 3], blend=.0018) for i, (x, z, w) in enumerate([(-.022, .012, .024), (.012, .008, .03), (.0, -.012, .018), (.03, .018, .016), (-.004, .022, .018)])]
         ham += [tri("h", .009, .0155, HAM, .001, .002)]
         ham += [E(f"hw{i}", [x, .0128+r.uniform(-.0015, .0015), .03+r.uniform(-.001, .002)], [.03, .0058, .016], HAM, blend=.003) for i, x in enumerate((-.036, -.008, .024, .042))]
         ch += [tri("c", .0148, .0212, CH, .0015, .002)]
@@ -333,7 +343,7 @@ def sandwich_toast_ham_and_cheese():
         return br, ham, ch
     a, b = half("a", 1), half("b", 2)
     Br, Hm, Ch = [], [], []
-    for n, (h, x, y, z, ang, tl) in enumerate([(a, -.004, .0085, .012, 8, 0), (b, .004, .0405, -.008, -14, 3)]):
+    for n, (h, x, y, z, ang, tl) in enumerate([(a, -.002, .0085, .004, 14, 0), (b, .006, .0405, -.006, -16, 3)]):
         for L, shapes in zip((Br, Hm, Ch), h): L.append(at_(f"half{n}", shapes, x, y, z, ang, tilt=tl))
     return "Toasted ham and cheese sandwich cut in two triangles on a plate", [glazed(plate(.098), "Porcelain", "porcelain"), layer("Bread", "bread", Br, rough=.7), layer("Pork", "pork", Hm, rough=.5), layer("Cheese", "cheese", Ch, rough=.35)], TAGS
 
@@ -344,10 +354,10 @@ def peach_cobbler():
     C, O = "#eee8da", "#d79a55"
     pot = [shell("pot", [[.049, 0], [.054, .006], [.063, .064]], .006, C, floor=.009), torus("lip", [0, .064, 0], .061, .0042, C)]
     ribs = [rod(f"rib{i}", [.0535*cs(q), .007, .0535*sn(q)], [.0614*cs(q), .052, .0614*sn(q)], .0026, C, round_=1) for i, q in enumerate(range(0, 360, 10))]
-    foot = [torus("band", [0, .0055, 0], .0522, .0028, O)]
-    fill = [lathe("syrup", [0, 0, 0], [[.046, .008], [.056, .045], [.0565, .058], [.035, .061], [.008, .062]], "#d9702a")]
+    foot = [grp("band", [lathe("b", [0, 0, 0], [[.0498, 0], [.0548, .006], [.0572, .019]], O), lathe("h", [0, 0, 0], [[.046, .006], [.05, .03]], O, mode="sub")])]
+    fill = [lathe("syrup", [0, 0, 0], [[.046, .008], [.056, .045], [.0565, .058], [.035, .061], [.008, .062]], "#dd7a30")]
     def peach(n, x, y, z, a, tl):
-        sl = [grp("s", [cyl("m", [0, 0, 0], .022, .015, "#f7a81c", round=.85), cyl("cut", [0, 0, -.017], .019, .05, "#f7a81c", mode="sub", blend=.003)])]
+        sl = [grp("s", [E("m", [0, 0, 0], [.038, .019, .025], "#f9ac1e"), E("cut", [0, -.001, -.02], [.038, .04, .022], "#f9ac1e", mode="sub", blend=.004)])]
         return at_(n, sl, x, y, z, a, tilt=tl)
     fruit = [peach(f"peach{i}", x, y, z, a, tl) for i, (x, y, z, a, tl) in enumerate([(-.026, .065, .018, 30, 8), (.008, .067, .032, -15, -6), (.03, .065, .004, -100, 10), (.004, .068, -.004, 20, -12), (-.016, .065, -.03, 150, 8), (-.036, .063, -.008, 80, -8), (.022, .064, -.03, 200, 10)])]
     biscuit = []
@@ -360,11 +370,11 @@ def peach_cobbler():
 @piece("rice_pudding")
 def rice_pudding():
     # glass tumbler 9 cm across, 6.5 high, filled, cinnamon on top
-    G, C = "#dbe6e8", "#f1e8cf"
+    G, C = "#e6e2d0", "#f1e8cf"
     glass = [shell("glass", [[.039, 0], [.042, .004], [.047, .064]], .0035, G, floor=.008), torus("lip", [0, .064, 0], .0455, .0022, G)]
     body = [lathe("pud", [0, 0, 0], [[.037, .0075], [.0425, .052], [.042, .057], [.026, .065], [.006, .069]], C)]
-    for i, x, z, q, r in spots(58, .037, .008, 17):
-        body.append(at_(f"rice{i}", [E("r", [0, 0, 0], [.0105, .0065, .007], ["#f6efda", "#eee3c4", "#faf5e6"][i % 3], blend=.0016)], x, .0575+.0125*(1-q*q)+r.uniform(-.001, .001), z, r.uniform(0, 180), tilt=r.uniform(-20, 20)))
+    for i, x, z, q, r in spots(70, .0375, .006, 17):
+        body.append(at_(f"rice{i}", [E("r", [0, 0, 0], [.0092, .0055, .0062], ["#f6efda", "#f2e9ce", "#faf5e6"][i % 3], blend=.003)], x, .0575+.0125*(1-q*q)+r.uniform(-.001, .001), z, r.uniform(0, 180), tilt=r.uniform(-20, 20)))
     cin = []
     for i, x, z, q, r in spots(26, .022, .007, 33):
         y = .0575+.0125*(1-(math.hypot(x, z)/.037)**2)+.0031
