@@ -1,0 +1,474 @@
+{
+ "about": "Golf hole: a round of putting green with the cup, white flagstick and waving red flag",
+ "tags": {
+  "schema": 1,
+  "is": "golf_flag_hole",
+  "mount": "ground",
+  "layers": {
+   "Grass": {
+    "material": "grass"
+   },
+   "Soil": {
+    "material": "soil"
+   },
+   "Plastic": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Cloth": {
+    "material": "cloth"
+   }
+  },
+  "setting": [
+   "arena"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Grass",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "turf",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "size": [
+      1.32,
+      0.04,
+      1.32
+     ],
+     "color": "#6f9e3f",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.06,
+      0
+     ],
+     "size": [
+      0.132,
+      0.09,
+      0.132
+     ],
+     "color": "#6f9e3f",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Soil",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "soil",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.018,
+      0
+     ],
+     "size": [
+      1.29,
+      0.036,
+      1.29
+     ],
+     "color": "#8a6440",
+     "round": 0.3,
+     "blend": 0
+    },
+    {
+     "name": "hole",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.06,
+      0
+     ],
+     "size": [
+      0.132,
+      0.09,
+      0.132
+     ],
+     "color": "#8a6440",
+     "round": 0,
+     "blend": 0,
+     "mode": "sub"
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "liner",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0445,
+        0
+       ],
+       "size": [
+        0.144,
+        0.059,
+        0.144
+       ],
+       "color": "#eeeeea",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0445,
+        0
+       ],
+       "size": [
+        0.104,
+        0.259,
+        0.104
+       ],
+       "color": "#eeeeea",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "floor",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.022,
+      0
+     ],
+     "size": [
+      0.124,
+      0.014,
+      0.124
+     ],
+     "color": "#55595a",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "pole",
+     "brush": "cylinder",
+     "from": [
+      0.0,
+      0.02,
+      0.0
+     ],
+     "to": [
+      0.0,
+      2.14,
+      0.0
+     ],
+     "radius": 0.012,
+     "color": "#eeeeea",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "base",
+     "brush": "cylinder",
+     "from": [
+      0.0,
+      0.02,
+      0.0
+     ],
+     "to": [
+      0.0,
+      0.42,
+      0.0
+     ],
+     "radius": 0.016,
+     "color": "#eeeeea",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tip",
+     "brush": "sphere",
+     "at": [
+      0,
+      2.14,
+      0
+     ],
+     "size": [
+      0.035,
+      0.035,
+      0.035
+     ],
+     "color": "#eeeeea",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Cloth",
+   "roughness": 0.9,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "f0",
+     "brush": "cube",
+     "at": [
+      0.033,
+      1.9399125,
+      0.004182165387677075
+     ],
+     "size": [
+      0.05869479292116239,
+      0.3365,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      -9.5,
+      -0.2
+     ]
+    },
+    {
+     "name": "f1",
+     "brush": "cube",
+     "at": [
+      0.08300000000000002,
+      1.9392125,
+      0.013751986981637522
+     ],
+     "size": [
+      0.05914789690288756,
+      0.3295,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      -12.16,
+      -0.6
+     ]
+    },
+    {
+     "name": "f2",
+     "brush": "cube",
+     "at": [
+      0.133,
+      1.9378125,
+      0.02129041151129599
+     ],
+     "size": [
+      0.058184691067329826,
+      0.3225,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      -4.92,
+      -1.0
+     ]
+    },
+    {
+     "name": "f3",
+     "brush": "cube",
+     "at": [
+      0.183,
+      1.9357125,
+      0.020084920692689696
+     ],
+     "size": [
+      0.05844856689453662,
+      0.3155,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      7.65,
+      -1.4
+     ]
+    },
+    {
+     "name": "f4",
+     "brush": "cube",
+     "at": [
+      0.233,
+      1.9329125,
+      0.008364330775354156
+     ],
+     "size": [
+      0.060724264976177195,
+      0.3085,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      18.5,
+      -1.8
+     ]
+    },
+    {
+     "name": "f5",
+     "brush": "cube",
+     "at": [
+      0.28300000000000003,
+      1.9294125,
+      -0.010244171219737827
+     ],
+     "size": [
+      0.062034916266403325,
+      0.3015,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      22.28,
+      -2.2
+     ]
+    },
+    {
+     "name": "f6",
+     "brush": "cube",
+     "at": [
+      0.33299999999999996,
+      1.9252125,
+      -0.02814766804831327
+     ],
+     "size": [
+      0.06029398698826455,
+      0.29450000000000004,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      17.03,
+      -2.6
+     ]
+    },
+    {
+     "name": "f7",
+     "brush": "cube",
+     "at": [
+      0.383,
+      1.9203124999999999,
+      -0.03704314001649634
+     ],
+     "size": [
+      0.05806108499909782,
+      0.28750000000000003,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      2.83,
+      -3.0
+     ]
+    },
+    {
+     "name": "f8",
+     "brush": "cube",
+     "at": [
+      0.43300000000000005,
+      1.9147125,
+      -0.03168613935095213
+     ],
+     "size": [
+      0.05970955763461185,
+      0.2805,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      -14.77,
+      -3.4
+     ]
+    },
+    {
+     "name": "f9",
+     "brush": "cube",
+     "at": [
+      0.483,
+      1.9084124999999998,
+      -0.012546496163031235
+     ],
+     "size": [
+      0.06394334870094771,
+      0.2735,
+      0.022
+     ],
+     "color": "#d8382f",
+     "round": 0.2,
+     "blend": 0,
+     "rotate": [
+      0,
+      -26.65,
+      -3.8
+     ]
+    }
+   ]
+  }
+ ]
+}
