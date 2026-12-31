@@ -11,19 +11,19 @@ def uneven_bars():
     X, ZH, ZL = 1.2, -.7, .7
     frame, caps, cables, wood = [], [], [], []
     for z, h, n in ((ZH, 2.5, "hi"), (ZL, 1.7, "lo")):
-        wood.append(rod(f"bar_{n}", [-X, h, z], [X, h, z], .024, W))
-        frame += [rod(f"post_{n}", [X, .03, z], [X, h*.62, z], .038, G, mirror="x"),
-                  rod(f"inner_{n}", [X, h*.6, z], [X, h-.02, z], .028, G, mirror="x"),
-                  cyl(f"collar_{n}", [X, h*.62, z], .046, .07, D, round=.15, mirror="x"),
-                  box(f"head_{n}", [X, h, z], [.09, .085, .09], G, round=.25, mirror="x")]
-        cables += [rod(f"cable_{n}", [X, h-.02, z], [1.92, .02, z+(.2 if z > 0 else -.2)], .02, D, round_=1, mirror="x"),
-                   cyl(f"anchor_{n}", [1.92, .015, z+(.2 if z > 0 else -.2)], .07, .03, D, round=.2, mirror="x")]
-    frame += [rod("floor_side", [X, .04, -.98], [X, .04, .98], .04, G, mirror="x"),
-              rod("floor_back", [-X, .04, ZH], [X, .04, ZH], .035, G),
-              rod("tie", [X, .92, ZH], [X, .92, ZL], .025, G, mirror="x")]
+        wood.append(rod(f"bar_{n}", [-X, h, z], [X, h, z], .028, W))
+        frame += [rod(f"post_{n}", [X, .03, z], [X, h*.62, z], .046, G, mirror="x"),
+                  rod(f"inner_{n}", [X, h*.6, z], [X, h-.02, z], .034, G, mirror="x"),
+                  cyl(f"collar_{n}", [X, h*.62, z], .056, .08, D, round=.15, mirror="x"),
+                  box(f"head_{n}", [X, h, z], [.11, .1, .11], G, round=.25, mirror="x")]
+        cables += [rod(f"cable_{n}", [X, h-.02, z], [1.78, .02, z+(.2 if z > 0 else -.2)], .022, D, round_=1, mirror="x"),
+                   cyl(f"anchor_{n}", [1.78, .015, z+(.2 if z > 0 else -.2)], .07, .03, D, round=.2, mirror="x")]
+    frame += [rod("floor_side", [X, .04, -.98], [X, .04, .98], .048, G, mirror="x"),
+              rod("floor_back", [-X, .04, ZH], [X, .04, ZH], .042, G),
+              rod("tie", [X, .92, ZH], [X, .92, ZL], .03, G, mirror="x")]
     caps += [box("foot", [X, .03, .98], [.12, .06, .12], D, round=.2, mirror="xz")]
     return "Uneven bars: two wooden rails at 2.5 and 1.7 m on steel uprights, floor frame and four guy cables", [
-        layer("Steel", "steel", frame, hollow=True), layer("Steel_cable", "steel", cables), layer("Rubber", "rubber", caps), layer("Wood", "lumber", wood, finish="varnished")], {"setting": ["gym"]}
+        layer("Steel", "steel", frame, hollow=True), layer("Steel_cable", "steel", cables), layer("Rubber", "rubber", caps), layer("Wood", "lumber", wood, finish="varnished")], {"setting": ["school"]}
 
 
 @piece("vaulting_box")
@@ -48,7 +48,7 @@ def vaulting_box():
     top = H0+5*H-.008
     leather = [box("pad", [0, top+.068, 0], [1.19, .15, .48], "#9a4f2e", round=.4),
                box("welt", [0, top+.022, 0], [1.205, .022, .495], "#7c3d24", round=.3)]
-    return "Vaulting box: five stacked wooden tiers with hand slots, padded leather top", [layer("Wood", "lumber", wood, hollow=True, finish="varnished"), layer("Leather_top", "leather", leather)], {"setting": ["gym"]}
+    return "Vaulting box: five stacked wooden tiers with hand slots, padded leather top", [layer("Wood", "lumber", wood, hollow=True, finish="varnished"), layer("Leather_top", "leather", leather)], {"setting": ["school"]}
 
 
 @piece("climbing_wall")
@@ -74,13 +74,13 @@ def climbing_wall():
         at = [s*(W2/2)*math.cos(math.radians(yaw)), 0, (W2/2)*math.sin(math.radians(yaw))-.05]
         rot = [0, s*yaw, 0]
         panels.append(grp(f"panel{s}", [box("sheet", [0, Y0+1.3, 0], [W2+.012, 2.6, T], GREY, round=.04),
-                                         box("bolthole", [-.3, Y0+.2, T/2], [.035, .035, .03], "#8b8c88", round=1, mode="sub", repeat=lin(4, 6, 1, .2, .46, 0))], at=at, rotate=rot))
+                                         box("bolthole", [0, Y0+1.3, T/2], [.035, .035, .03], "#8b8c88", round=1, mode="sub", repeat=lin(4, 6, 1, .2, .46, 0))], at=at, rotate=rot))
         per = {k: [] for k in holds}
         for j, (x, y, f, col, turn) in enumerate(spots[s]):
             kids = forms[f]("h", hex_[col])
             if f == 3:
                 kids = [grp("tip", kids, rotate=[90, 0, 0])]
-            per[col].append(grp(f"hold{j}", kids, at=[x, y+.05, T/2-.004], rotate=[0, 0, turn]))
+            per[col].append(grp(f"hold{j}", up(kids, 1.15), at=[x, y+.05, T/2-.004], rotate=[0, 0, turn]))
         for k, v in per.items():
             holds[k].append(grp(f"side{s}", v, at=at, rotate=rot))
     mat = [box("mat", [0, Y0/2, .12], [2.3, Y0, 1.55], MAT, round=.25), box("stitch", [0, Y0, .12], [2.14, .02, 1.39], MAT, round=.1, mode="sub"),
@@ -90,7 +90,7 @@ def climbing_wall():
              rod("brace", [-.66, .85, -.39], [.66, .85, -.39], .035, "#a8763f")]
     return "Climbing wall: two grey panels angled to each other with coloured bolt-on holds, propped on a crash mat", [
         layer("Plywood", "plywood", panels, hollow=True, finish="painted"), layer("Wood", "lumber", props), layer("Foam", "foam", mat)] + [
-        layer(f"Plastic_{k}", "plastic", v) for k, v in holds.items()], {"setting": ["gym"]}
+        layer(f"Plastic_{k}", "plastic", v) for k, v in holds.items()], {"setting": ["school"]}
 
 
 @piece("climbing_rope")
@@ -100,7 +100,7 @@ def climbing_rope():
     r, a = .0125, .29
     lanes = [(.000, 0), (.024, 0), (.048, 0), (.036, .022), (.012, .022), (.024, .043)]
     def half(x): return .42+.58*min(1, (abs(x)/(a*.75)))**1.6
-    pts, n = [], 16
+    pts, n = [], 15
     for k, (dz, y) in enumerate(lanes):
         for i in range(n):
             f = i/n; t = 2*math.pi*f
@@ -118,7 +118,7 @@ def climbing_rope():
         t = 2*math.pi*i/8
         wrap.append([-.062+.124*i/(turns*8), .034+.043*math.sin(t), .072*math.cos(t), r])
     wrap = [[wrap[0][0]-.05, .012, wrap[0][2]+.03, r]]+wrap+[[.11, .014, .09, r]]
-    return "Climbing rope: a long coil of thick rope bound round its middle", [layer("Rope", "rope", coil+[spl("wrap", wrap, C2)])], {"setting": ["gym"]}
+    return "Climbing rope: a long coil of thick rope bound round its middle", [layer("Rope", "rope", coil+[spl("wrap", wrap, C2)])], {"setting": ["school"]}
 
 
 @piece("carabiner")
@@ -150,7 +150,7 @@ def javelin():
     head = [turned("head", [[.0128, 1.0], [.0118, 1.1], [.0045, 1.29], [.002, 1.3]], "#8f959d")]
     grip = [turned("cord", [[.0185, -.09], [.021, -.08], [.021, .08], [.0185, .09]], "#9a6a3e"),
             grp("turns", [box(f"g{i}", [-.066+i*.022, y, 0], [.005, .06, .06], "#7a5030") for i in range(7)], mode="seam", blend=.0025)]
-    return "Javelin: long tapered metal spear with a steel point and a cord grip", [layer("Aluminium", "aluminium", shaft, hollow=True), layer("Steel", "steel", head), layer("Rope_grip", "rope", grip)], {"mount": "held", "setting": ["stadium"]}
+    return "Javelin: long tapered metal spear with a steel point and a cord grip", [layer("Aluminium", "aluminium", shaft, hollow=True), layer("Steel", "steel", head), layer("Rope_grip", "rope", grip)], {"mount": "held", "setting": ["arena"]}
 
 
 @piece("discus")
@@ -161,21 +161,21 @@ def discus():
     rim = [grp("rim", [lathe("band", [0, 0, 0], [[.096, .007], [.108, .016], [.11, .0225], [.108, .029], [.096, .038]], "#bfc3c8"),
                        cyl("bore", [0, .022, 0], .089, .06, "#bfc3c8", mode="sub")])]
     plate = [grp("plate", [cyl("disc", [0, .0225, 0], .033, .045, "#c9cdd2", round=.06), torus("dimple", [0, .045, 0], .009, .0022, "#8f949b", mode="sub")])]
-    return "Discus: varnished wooden faces, steel rim and centre plates", [layer("Wood", "lumber", wood, finish="varnished"), layer("Steel_rim", "steel", rim, hollow=False), layer("Steel_plate", "steel", plate)], {"mount": "held", "setting": ["stadium"]}
+    return "Discus: varnished wooden faces, steel rim and centre plates", [layer("Wood", "lumber", wood, finish="varnished"), layer("Steel_rim", "steel", rim, hollow=False), layer("Steel_plate", "steel", plate)], {"mount": "held", "setting": ["arena"]}
 
 
 @piece("shot_put")
 def shot_put():
     # 12 cm iron shot resting on a small steel ring
-    ball_ = [ball("shot", [0, .063, 0], .12, "#8b8b8a")]
+    ball_ = [ball("shot", [0, .063, 0], .12, "#a9a9a8")]
     base = [torus("ring", [0, .009, 0], .04, .009, "#6f7072")]
-    return "Shot put: solid iron ball on its ring", [layer("Iron", "iron", ball_, rough=.42, metal=.7), layer("Steel", "steel", base)], {"mount": "held", "setting": ["stadium"]}
+    return "Shot put: solid iron ball on its ring", [layer("Iron", "iron", ball_, rough=.42, metal=.7), layer("Steel", "steel", base)], {"mount": "held", "setting": ["arena"]}
 
 
 @piece("hurdle")
 def hurdle():
     # athletics hurdle 1.07 m high, 1.2 m wide, feet .7 m long pointing back
-    G, D, W, K = "#a9adb2", "#35373b", "#ecece6", "#2b2c30"
+    G, D, W, K = "#a9adb2", "#35373b", "#ecece6", "#404249"
     X = .56
     tube = [box("foot", [X, .025, -.33], [.045, .035, .7], G, round=.15, mirror="x"),
             box("cross", [0, .025, 0], [2*X+.045, .035, .045], G, round=.15),
@@ -184,34 +184,34 @@ def hurdle():
             box("clamp", [X, .61, 0], [.058, .05, .058], D, round=.3, mirror="x")]
     caps = [box("cap", [X, .025, -.68], [.055, .045, .05], D, round=.3, mirror="x")]
     Y = 1.032
-    def seg(n, x0, x1, c, t=.026, h=.07): return bx(n, x0, x1, Y-h/2, Y+h/2, -t/2, t/2, c)
+    def seg(n, x0, x1, c, t=.026, h=.07): return bx(n, x0, x1, Y-h/2, Y+h/2, .022-t/2, .022+t/2, c)
     white = [seg("mid", -.385, .385, W), seg("end_l", -.6, -.505, W), seg("end_r", .505, .6, W)]
     black = [seg("band_l", -.505, -.385, K, .029, .072), seg("band_r", .385, .505, K, .029, .072)]
     return "Hurdle: steel U base, telescopic uprights, white top board with two black bands", [layer("Steel", "steel", tube, hollow=True), layer("Rubber", "rubber", caps),
-        layer("Wood", "lumber", white, finish="painted"), layer("Wood_band", "lumber", black, finish="painted")], {"setting": ["stadium"]}
+        layer("Wood", "lumber", white, finish="painted"), layer("Wood_band", "lumber", black, finish="painted")], {"setting": ["arena"]}
 
 
 @piece("starting_blocks")
 def starting_blocks():
     # sprint starting blocks: .9 m rail along x with ratchet teeth, two foot wedges facing +x
-    A, A2, R_ = "#b7bcc2", "#9a9fa6", "#4a4b4d"
+    A, A2, R_ = "#b7bcc2", "#9a9fa6", "#64666a"
     rail = [box("web", [.02, .009, 0], [.86, .018, .075], A, round=.1),
             box("wall", [.04, .026, .03], [.66, .045, .012], A, round=.15, mirror="z"),
-            box("tooth", [-.27, .04, 0], [.016, .022, .062], A2, round=.2, repeat=lin(17, 1, 1, .04, 0, 0)),
+            box("tooth", [.05, .04, 0], [.016, .022, .062], A2, round=.2, repeat=lin(17, 1, 1, .04, 0, 0)),
             grp("end_plates", [box("p0", [-.43, .007, 0], [.1, .014, .2], A, round=.08), box("p1", [.45, .007, 0], [.09, .014, .12], A, round=.08),
                                cyl("hole0", [-.45, .007, .07], .012, .05, A, mode="sub"), cyl("hole1", [-.45, .007, -.07], .012, .05, A, mode="sub"),
                                cyl("hole2", [.47, .007, 0], .012, .05, A, mode="sub")])]
     metal, pads = [], []
     for i, (x, s) in enumerate(((-.29, 1), (-.02, -1))):
         z0, z1 = (.045, .155) if s > 0 else (-.155, -.045)
-        metal.append(grp(f"wedge{i}", [poly("cheek", [(x-.02, .012), (x+.15, .012), (x+.155, .04), (x+.03, .178), (x-.0, .178)], z0, z1, A),
-                                        cyl("eye", [x+.01, .075, (z0+z1)/2], .024, .2, A, axis="z", mode="sub")]))
-        metal += [cyl(f"axle{i}", [x+.06, .032, s*.035], .012, .1, A2, axis="z"), cyl(f"knob{i}", [x+.01, .15, s*.158], .016, .014, A2, axis="z", round=.3)]
-        ang = math.degrees(math.atan2(.138, -.125))
+        metal.append(grp(f"wedge{i}", [poly("cheek", [(x-.03, .012), (x+.175, .012), (x+.182, .045), (x+.03, .212), (x-.008, .212)], z0, z1, A),
+                                        cyl("eye", [x+.005, .085, (z0+z1)/2], .028, .24, A, axis="z", mode="sub")]))
+        metal += [cyl(f"axle{i}", [x+.06, .032, s*.035], .012, .1, A2, axis="z"), cyl(f"knob{i}", [x+.005, .18, s*.158], .019, .016, A2, axis="z", round=.3)]
+        ang = math.degrees(math.atan2(.167, -.152))
         ux, uy = cs(ang), sn(ang)
-        cx, cy = (x+.155+x+.03)/2, (.04+.178)/2
-        pads.append(box(f"pad{i}", [cx+uy*.008, cy-ux*.008+.004, (z0+z1)/2], [.21, .022, .122], R_, round=.3, rotate=[0, 0, ang]))
-    return "Starting blocks: toothed rail with two angled rubber foot pads", [layer("Aluminium", "aluminium", rail+metal, rough=.4), layer("Rubber", "rubber", pads)], {"setting": ["stadium"]}
+        cx, cy = (x+.182+x+.03)/2, (.045+.212)/2
+        pads.append(box(f"pad{i}", [cx+uy*.008, cy-ux*.008, (z0+z1)/2], [.245, .024, .125], R_, round=.3, rotate=[0, 0, ang]))
+    return "Starting blocks: toothed rail with two angled rubber foot pads", [layer("Aluminium", "aluminium", rail+metal, rough=.4), layer("Rubber", "rubber", pads)], {"setting": ["arena"]}
 
 
 @piece("finish_line")
@@ -232,15 +232,15 @@ def finish_line():
         dy = .0325 if i % 2 else -.0325
         black.append(box(f"k{i}", [cx-sn(a)*dy, cy+cs(a)*dy, 0], [L, .065, .022], K, rotate=[0, 0, a]))
     sleeve = [cyl("sleeve", [X, Y, 0], .038, .15, W, round=.1, mirror="x")]
-    return "Finish line: a checkered tape stretched between two weighted posts", [layer("Steel", "steel", posts, hollow=True), layer("Cloth_tape", "cloth", white+sleeve), layer("Cloth_check", "cloth", black)], {"setting": ["stadium"]}
+    return "Finish line: a checkered tape stretched between two weighted posts", [layer("Steel", "steel", posts, hollow=True), layer("Cloth_tape", "cloth", white+sleeve), layer("Cloth_check", "cloth", black)], {"setting": ["arena"]}
 
 
 @piece("relay_baton")
 def relay_baton():
     # relay baton 29 cm long, 4 cm thick, thin open tube
     C = "#c5cad0"
-    tube = grp("tube", [cyl("skin", [0, 0, 0], .02, .29, C, axis="x", round=.06), cyl("bore", [0, 0, 0], .0165, .32, "#85898f", axis="x", mode="sub")], at=[0, .02, 0], rotate=[0, 35, 0])
-    return "Relay baton: a smooth open aluminium tube", [layer("Aluminium", "aluminium", [tube], rough=.32)], {"mount": "held", "setting": ["stadium"]}
+    tube = grp("tube", [cyl("skin", [0, 0, 0], .02, .29, C, axis="x", round=.06), cyl("bore", [0, 0, 0], .0165, .32, "#85898f", axis="x", mode="sub")], at=[0, .02, 0], rotate=[0, 55, 0])
+    return "Relay baton: a smooth open aluminium tube", [layer("Aluminium", "aluminium", [tube], rough=.32)], {"mount": "held", "setting": ["arena"]}
 
 
 @piece("stopwatch")
@@ -282,12 +282,12 @@ def whistle():
                         cyl("chamber", u(.8, 1.45, 0), .0112, .0176, IN, axis="z", mode="sub"),
                         box("slot", u(-.25, 2.95, 0), u(.95, 1.5, 1.36), IN, mode="sub"),
                         box("windway", u(-2.6, 2.3, 0), u(3.0, .28, 1.36), IN, mode="sub"),
-                        box("lip", u(-3.0, 2.78, 0), u(.8, .2, .7), IN, round=.5, mode="sub"),
+                        box("lip", u(-3.0, 2.76, 0), u(.35, .12, .8), IN, round=1, mode="sub"),
                         torus("rim_f", u(.8, 1.45, 1.13), .0105, .0007, IN, axis="z", mode="sub")])
     lug = [box("lug", u(1.95, 2.55, 0), u(.6, .55, .7), C, round=.35, rotate=[0, 0, -45])]
     ring_ = [torus("ring", u(2.55, 2.75, 0), .0075, .001, "#a9adb3", axis="z")]
-    return "Whistle: polished steel referee whistle with a ring", [layer("Stainless_steel", "stainless_steel", [fine("w", [body]+lug, 10)], rough=.22, metal=.85),
-        layer("Steel_ring", "steel", [fine("r", ring_, 10)])], {"mount": "held"}
+    return "Whistle: polished steel referee whistle with a ring", [layer("Stainless_steel", "stainless_steel", [grp("yaw", [fine("w", [body]+lug, 10)], rotate=[0, 62, 0])], rough=.22, metal=.85),
+        layer("Steel_ring", "steel", [grp("yaw", [fine("r", ring_, 10)], rotate=[0, 62, 0])])], {"mount": "held"}
 
 
 @piece("podium")
@@ -305,7 +305,7 @@ def podium():
         trim += [ball(f"{n}_r{i}{j}", [x, y, .296], .014, TRIM) for i, x in enumerate((x0+.016, x1-.016)) for j, y in enumerate((.075, top-.02))]
         tops.append(bx(f"{n}_top", x0-.012 if n != "third" else x0, x1+.012 if n != "second" else x1, top-.002, h, -.315, .315, W, round=.12))
     return "Winners' podium: three steps with wooden tops, the middle one highest", [layer("Plywood", "plywood", body, hollow=True, finish="painted"),
-        layer("Aluminium", "aluminium", trim), layer("Wood", "lumber", base+tops, finish="varnished")], {"setting": ["stadium"]}
+        layer("Aluminium", "aluminium", trim), layer("Wood", "lumber", base+tops, finish="varnished")], {"setting": ["arena"]}
 
 
 @piece("archery_target")
@@ -330,7 +330,7 @@ def archery_target():
             rod("peg_l", W_(-.33, -.575, -.11), W_(-.33, -.575, .11), .022, W2),
             rod("peg_r", W_(.33, -.575, -.11), W_(.33, -.575, .11), .022, W2),
             box("head", apex, [.19, .13, .09], W2, round=.3, rotate=[tilt, 0, 0])]
-    return "Archery target: straw boss with coloured rings on a three legged wooden stand", [layer("Straw", "straw", boss), layer("Wood", "lumber", wood)]+rings, {"setting": ["outdoors"]}
+    return "Archery target: straw boss with coloured rings on a three legged wooden stand", [layer("Straw", "straw", boss), layer("Wood", "lumber", wood)]+rings, {"setting": ["camp"]}
 
 
 run(__file__)

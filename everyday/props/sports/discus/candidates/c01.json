@@ -1,0 +1,375 @@
+{
+ "about": "Discus: varnished wooden faces, steel rim and centre plates",
+ "tags": {
+  "schema": 1,
+  "is": "discus",
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "finish": [
+     "varnished"
+    ]
+   },
+   "Steel_rim": {
+    "material": "steel"
+   },
+   "Steel_plate": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "arena"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wood",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "lens",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03,
+         0.001
+        ],
+        [
+         0.06,
+         0.004
+        ],
+        [
+         0.092,
+         0.0095
+        ],
+        [
+         0.092,
+         0.0355
+        ],
+        [
+         0.06,
+         0.041
+        ],
+        [
+         0.03,
+         0.044
+        ]
+       ],
+       "color": "#8a4f2c",
+       "blend": 0
+      },
+      {
+       "name": "r1",
+       "at": [
+        0.0,
+        0.0432,
+        0.0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.05228,
+           -0.00158
+          ],
+          [
+           0.05313,
+           -0.00113
+          ],
+          [
+           0.0536,
+           0.0
+          ],
+          [
+           0.05313,
+           0.00113
+          ],
+          [
+           0.05228,
+           0.00158
+          ]
+         ],
+         "color": "#6d3c20",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.100864,
+          0.0064,
+          0.100864
+         ],
+         "color": "#6d3c20",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      },
+      {
+       "name": "r2",
+       "at": [
+        0.0,
+        0.0402,
+        0.0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.06828,
+           -0.00158
+          ],
+          [
+           0.06913,
+           -0.00113
+          ],
+          [
+           0.0696,
+           0.0
+          ],
+          [
+           0.06913,
+           0.00113
+          ],
+          [
+           0.06828,
+           0.00158
+          ]
+         ],
+         "color": "#6d3c20",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.132864,
+          0.0064,
+          0.132864
+         ],
+         "color": "#6d3c20",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_rim",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "rim",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "band",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.096,
+         0.007
+        ],
+        [
+         0.108,
+         0.016
+        ],
+        [
+         0.11,
+         0.0225
+        ],
+        [
+         0.108,
+         0.029
+        ],
+        [
+         0.096,
+         0.038
+        ]
+       ],
+       "color": "#bfc3c8",
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.022,
+        0
+       ],
+       "size": [
+        0.178,
+        0.06,
+        0.178
+       ],
+       "color": "#bfc3c8",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_plate",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "plate",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "disc",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.0225,
+        0
+       ],
+       "size": [
+        0.066,
+        0.045,
+        0.066
+       ],
+       "color": "#c9cdd2",
+       "round": 0.06,
+       "blend": 0
+      },
+      {
+       "name": "dimple",
+       "at": [
+        0.0,
+        0.045,
+        0.0
+       ],
+       "blend": 0,
+       "mode": "sub",
+       "children": [
+        {
+         "name": "out",
+         "brush": "lathe",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "profile": [
+          [
+           0.00938,
+           -0.00217
+          ],
+          [
+           0.01056,
+           -0.00156
+          ],
+          [
+           0.0112,
+           0.0
+          ],
+          [
+           0.01056,
+           0.00156
+          ],
+          [
+           0.00938,
+           0.00217
+          ]
+         ],
+         "color": "#8f949b",
+         "blend": 0
+        },
+        {
+         "name": "in",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "size": [
+          0.013687999999999999,
+          0.0088,
+          0.013687999999999999
+         ],
+         "color": "#8f949b",
+         "round": 0,
+         "blend": 0,
+         "mode": "sub"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "about": "Relay baton: a smooth open aluminium tube",
+ "tags": {
+  "schema": 1,
+  "is": "relay_baton",
+  "mount": "held",
+  "layers": {
+   "Aluminium": {
+    "material": "aluminium"
+   }
+  },
+  "setting": [
+   "arena"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Aluminium",
+   "roughness": 0.32,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "tube",
+     "at": [
+      0,
+      0.02,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      55,
+      0
+     ],
+     "children": [
+      {
+       "name": "skin",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04,
+        0.29,
+        0.04
+       ],
+       "color": "#c5cad0",
+       "round": 0.06,
+       "blend": 0,
+       "axis": "x"
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.033,
+        0.32,
+        0.033
+       ],
+       "color": "#85898f",
+       "round": 0,
+       "blend": 0,
+       "axis": "x",
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
