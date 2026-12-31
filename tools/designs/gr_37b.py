@@ -103,11 +103,11 @@ def bookend():
             bx("up", -.064, -.028, .028, .190, -.052, .052, W, round=.004),
             grp("panel", [bx("g", -.07, -.02, .046, .172, -.002, .002, D)], mode="seam", blend=.002, repeat=lin(1, 1, 2, 0, 0, .064))]
     brass = [bx("strip", -.030, -.024, .032, .178, .030, .048, B, round=.002)]
-    def arc(cx, cy, r0, r1, a0, a1, n, t0, t1):   # ten times size, for fine()
-        return [[10*(cx+(r0+(r1-r0)*i/n)*cs(a0+(a1-a0)*i/n)), 10*(cy+(r0+(r1-r0)*i/n)*sn(a0+(a1-a0)*i/n)), 0, 10*(t0+(t1-t0)*i/n)] for i in range(n+1)]
+    def arc(cx, cy, r0, r1, a0, a1, n, t0, t1):
+        return [[cx+(r0+(r1-r0)*i/n)*cs(a0+(a1-a0)*i/n), cy+(r0+(r1-r0)*i/n)*sn(a0+(a1-a0)*i/n), 0, t0+(t1-t0)*i/n] for i in range(n+1)]
     low = arc(.018, .062, .030, .007, 0, -450, 10, .0062, .0042)
     high = arc(-.011, .150, .018, .006, 0, 360, 8, .0050, .0036)
-    stem = [high[0], [.19, 1.22, 0, .056], [.42, .94, 0, .062], low[0]]
+    stem = [high[0], [.019, .122, 0, .0056], [.042, .094, 0, .0062], low[0]]
     scroll = [fine("scroll", [spl("lower", low, I), spl("stem", stem, I), spl("upper", high, I)], 10),
               ball("eye", [.018, .056, 0], .014, I), rod("tie", [-.03, .062, 0], [-.008, .062, 0], .006, I)]
     return "Bookend: a wooden upright on a stepped foot, braced by an iron scroll", \
@@ -401,29 +401,26 @@ def lawn_chair():
 
 @piece("wheat_field_patch")
 def wheat():
-    # 1.5 m square of soil, wheat 90 cm high: two leaning clumps set in two grids half a step apart
+    # 1.5 m square of soil, wheat 90 cm high. Only upright round shapes repeat (cheap, and flipped copies look the same);
+    # eight such grids, each shifted, turned and tipped a little, make the stand
     G, G2, S1 = "#e9bc55", "#f6d478", "#d9ab50"
-    ear = [[.006, 0], [.023, .012], [.013, .027], [.026, .042], [.014, .058], [.025, .073], [.013, .089], [.021, .103], [.010, .116], [.015, .127], [.004, .145]]
-    def clump(n, stalks):
-        kids = []
-        for i, (bx_, bz, tx, tz, h) in enumerate(stalks):
-            mid = [bx_+(tx-bx_)*.3, .09+h*.55, bz+(tz-bz)*.3]; top = [tx, .09+h, tz]
-            lx, lz = (tx-mid[0])/(top[1]-mid[1]), (tz-mid[2])/(top[1]-mid[1])
-            turn = [round(math.degrees(math.atan(lz))*1.3, 2), 0, round(-math.degrees(math.atan(lx))*1.3, 2)]
-            kids += [rod(f"a{i}", [bx_, .08, bz], top, .0085, S1, round_=1),
-                     grp(f"ear{i}", [lathe("e", [0, 0, 0], ear, G2 if i % 2 else G), rod("awn1", [.008, .09, 0], [.040, .220, .008], .0078, G2, round_=1),
-                                     rod("awn2", [-.006, .11, 0], [-.026, .228, -.012], .0078, G2, round_=1)], at=P(*top), rotate=turn)]
-        return kids
-    A = clump("a", [(-.02, -.02, -.085, -.04, .66), (.02, -.01, .08, -.065, .60), (0, .02, -.02, .085, .70), (.01, 0, .06, .05, .54)])
-    B = clump("b", [(-.01, .01, -.075, .055, .57), (.02, .01, .085, .02, .68), (0, -.02, .0, -.08, .63), (-.01, 0, -.04, -.02, .73)])
-    straw = [grp("grid_a", A, repeat=lin(5, 1, 5, .29, 0, .29)), grp("grid_b", [grp("b", B)], repeat=lin(4, 1, 4, .29, 0, .29)),
-             bx("mat", -.69, .69, .07, .10, -.69, .69, "#c59a4c", round=.015),
-             grp("tufts", [E("t", [-.04, .10, -.02], [.14, .05, .05], "#d2a752", rotate=[0, 35, 0]), E("u", [.05, .098, .045], [.12, .045, .045], "#b88e43", rotate=[0, -50, 0])], repeat=lin(5, 1, 5, .28, 0, .28))]
+    straw = []
+    grids = ((0, 0, .66, 8, 3.5, 1), (.145, .145, .60, -6, -3, 2), (.145, 0, .70, 3, 1, -4), (0, .145, .55, -9, -1.5, 4),
+             (.07, .075, .63, 14, 2.5, -3), (-.072, .07, .73, -13, -3.5, -1.5), (.075, -.07, .57, -3, 1, 3.5), (-.07, -.075, .68, 6, -2, -2.5))
+    for i, (ox, oz, h, turn, tx, tz) in enumerate(grids):
+        def many(q): q["repeat"] = lin(5, 1, 5, .27, 0, .27); return q
+        top = .045+h
+        kids = [many(cyl("stalk", [0, .045+h/2, 0], .0085, h, S1))]
+        kids += [many(ball(f"grain{k}", [0, top+y, 0], [w, t, w], G2 if (i+k) % 2 else G)) for k, (y, w, t) in enumerate(((.022, .046, .058), (.062, .043, .054), (.100, .030, .048)))]
+        kids += [many(cyl("awn1", [.012, top+.160, 0], .0078, .09, G2, round=.6)), many(cyl("awn2", [-.013, top+.150, .008], .0078, .075, G2, round=.6))]
+        straw.append(grp(f"grid{i}", kids, at=[ox*.8, 0, oz*.8], rotate=[tx, turn, tz]))
+    straw.append(bx("mat", -.69, .69, .07, .10, -.69, .69, "#c59a4c", round=.015))
+    straw.append(grp("tufts", [E("t", [-.04, .10, -.02], [.14, .05, .05], "#d2a752", rotate=[0, 35, 0]), E("u", [.05, .098, .045], [.12, .045, .045], "#b88e43", rotate=[0, -50, 0])], repeat=lin(5, 1, 5, .28, 0, .28)))
     soil = [bx("bed", -.75, .75, 0, .075, -.75, .75, "#7a5232", round=.018),
             grp("furrows", [bx("g", -.008, .008, .035, .2, -.8, .8, "#5f3e25")], mode="sub", repeat=lin(13, 1, 1, .11, 0, 0)),
             grp("clods", [E("c", [0, .03, .745], [.09, .045, .04], "#6b4529"), E("d", [.07, .045, .742], [.06, .035, .035], "#8a603c")], repeat=lin(8, 1, 1, .185, 0, 0), mirror="z")]
     return "A square patch of ripe wheat: a dense stand of bearded ears on a bed of soil", \
-        [layer("Soil", "soil", soil), layer("Straw", "straw", straw, hollow=True)], {"setting": ["farm", "field"]}
+        [layer("Soil", "soil", soil), layer("Straw", "straw", straw, hollow=True)], {"setting": ["farm"]}
 
 
 @piece("schnitzel")
@@ -459,7 +456,7 @@ def schnitzel():
         pars.append(leaf(f"top{i}", [.000, .0262+i*.0006, .020], a, 6, .028*s, [(.5, 0, 1.0, .66, 0)], ["#5ea83a", "#4f9a30"][i % 2], .003, R=1.0, up=True))
     return "Schnitzel: a golden crumbed cutlet with a ragged wavy edge, a lemon wedge and parsley on a plate", \
         [layer("Ceramic", "ceramic", plate(.135), finish="glazed"), layer("Pork", "pork", [grp("meat", meat+crumbs)], rough=.7), layer("Fruit", "fruit", lem, rough=.35), layer("Herb", "herb", pars)], \
-        {"mount": "surface", "setting": ["kitchen", "dining"]}
+        {"mount": "surface", "setting": ["kitchen"]}
 
 
 run(__file__)

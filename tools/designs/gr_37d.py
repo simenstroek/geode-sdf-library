@@ -135,27 +135,29 @@ def label_maker():
 
 @piece("staple_remover")
 def staple_remover():
-    # claw staple remover 6 cm long, 5.6 cm high, 3 cm wide, standing open in profile
-    S_, SD, BK = "#b7b5ae", "#8f8d87", "#34363b"
-    H = .050
+    # claw staple remover 5.5 cm long, 5 cm high, 3 cm wide, standing open in profile
+    S_, SD, BK = "#dcd9d0", "#bab7ae", "#3d4046"
+    H, base = .050, .002
     m = lambda pts: [(x, H-y) for x, y in pts][::-1]
-    arm = [(-.012, .035), (.028, .017), (.031, .031), (-.012, .049)]
-    fang = [(-.0255, .028), (-.017, .038), (-.008, .048), (-.024, .047)]
-    def jaw(n, f, z, c):
-        return grp(n, [poly("arm", f(arm), z-.0015, z+.0015, c, soft=.0008), poly("fang", f(fang), z-.0015, z+.0015, c, soft=.0006)])
-    same = lambda p: p
-    up_ = [jaw("u_front", same, .0105, S_), jaw("u_back", same, -.0105, S_), poly("web", [(-.014, .045), (.030, .027), (.031, .031), (-.012, .049)], -.012, .012, S_, soft=.0006)]
-    low = [jaw("l_front", m, .0073, SD), jaw("l_back", m, -.0073, SD), poly("web", m([(-.014, .045), (.030, .027), (.031, .031), (-.012, .049)]), -.0088, .0088, SD, soft=.0006)]
-    pin = [cyl("pin", [.0215, .025, 0], .0028, .027, SD, axis="z", round=.2), cyl("head", [.0215, .025, .0135], .0046, .003, S_, axis="z", round=.3, mirror="z")]
-    pad_u = [poly("pad", [(-.013, .047), (.026, .0305), (.028, .035), (-.011, .0535)], -.0135, .0135, BK, soft=.002),
-             box("r2", [-.0038, .0508, 0], [.0022, .004, .027], BK, rotate=[0, 0, -22], round=.0008), box("r3", [.0014, .0486, 0], [.0022, .004, .027], BK, rotate=[0, 0, -22], round=.0008)]
-    pad_l = [poly("pad", m([(-.013, .047), (.026, .0305), (.028, .035), (-.011, .0535)]), -.0135, .0135, BK, soft=.002),
-             poly("heel", [(-.012, -.0035), (.008, -.0035), (.014, .006), (-.012, .004)], -.0135, .0135, BK, soft=.0015)]
-    base = .0035
-    g = lambda s: [grp("lift", s, at=[0, base, 0])]
-    return ("Claw staple remover: two hinged steel jaws with pointed fangs and black thumb pads",
+    arm = [(-.0155, .0405), (.022, .0225), (.026, .0305), (-.0115, .0485)]
+    web = [(-.010, .0455), (.020, .031), (.022, .0325), (-.009, .0475)]
+    def claw(n, z, low, c):
+        pts = [(-.0125, .045, .0036), (-.0235, .0435, .0028), (-.0245, .0360, .0019), (-.0215, .0285, .0006)]
+        return fine(n, [spl("c", [(x, H-y if low else y, z, q) for x, y, q in pts], c)], 10)
+    def lever(low, w, c):
+        f = m if low else (lambda q: q)
+        return [poly(f"arm{k}", f(arm), z-.0016, z+.0016, c, soft=.001) for k, z in enumerate((w, -w))] + [claw("claw0", w, low, c), claw("claw1", -w, low, c), poly("web", f(web), -w, w, c, soft=.0004),
+                cyl("eye", [.022, .025, w], .0078, .0032, c, axis="z", round=.2), cyl("eye2", [.022, .025, -w], .0078, .0032, c, axis="z", round=.2)]
+    up_, low = lever(False, .0110, S_), lever(True, .0077, SD)
+    pin = [cyl("pin", [.022, .025, 0], .0022, .027, SD, axis="z"), cyl("head", [.022, .025, .0132], .0040, .0032, SD, axis="z", round=.3, mirror="z")]
+    pad = [(-.008, .0450), (.017, .0330), (.019, .0385), (-.006, .0505)]
+    pad_u = [poly("pad", pad, -.0135, .0135, BK, soft=.0018)] + [box(f"rib{k}", [-.0064+k*.0036, .0501-k*.0017, 0], [.0022, .0036, .027], BK, rotate=[0, 0, -26], round=.0007) for k in range(3)]
+    pad_l = [poly("pad", m(pad), -.0135, .0135, BK, soft=.0018), poly("heel", [(-.010, -.002), (.010, -.002), (.008, .006), (-.008, .002)], -.0135, .0135, BK, soft=.0015),
+             poly("tail", [(.010, .0085), (.022, -.002), (.028, -.002), (.017, .013)], -.010, .010, BK, soft=.0018)]
+    g = lambda q: [grp("lift", q, at=[0, base, 0])]
+    return ("Claw staple remover: two hinged steel jaws with curved pointed fangs and black thumb pads",
             [layer("Steel", "steel", g(low+pin)), layer("Steel_jaw", "steel", g(up_)), layer("Plastic", "plastic", g(pad_l)), layer("Plastic_jaw", "plastic", g(pad_u))],
-            {"mount": "surface", "setting": ["office"], "parts": {"jaw": part(["Steel_jaw", "Plastic_jaw"], "hinge", [.0215, .025+base, 0], [0, 0, 1])}})
+            {"mount": "surface", "setting": ["office"], "parts": {"jaw": part(["Steel_jaw", "Plastic_jaw"], "hinge", [.022, .025+base, 0], [0, 0, 1])}})
 
 
 @piece("paper_lantern_string")
@@ -182,7 +184,7 @@ def paper_lantern_string():
 @piece("bike_lock")
 def bike_lock():
     # U lock 17 cm wide, 29 cm high, standing on its crossbar
-    BK, SH, SI, DK = "#43464d", "#616873", "#c6cbd1", "#1d1f22"
+    BK, SH, SI, DK = "#50545c", "#747d8a", "#c6cbd1", "#1d1f22"
     y = .024
     bar = [cyl("sleeve", [-.022, y, 0], .023, .136, BK, axis="x", round=.12), cyl("end_boss", [-.062, y, 0], .0245, .040, BK, axis="x", round=.15),
            cyl("boss_r", [.062, .030, 0], .019, .040, BK, round=.2)]
@@ -228,7 +230,7 @@ def luggage_tag():
 @piece("lightning_in_a_jar")
 def lightning_in_a_jar():
     # preserving jar 9 cm wide, 17 cm high; a solid bolt stands inside
-    GL, BOLT, LID, LD = "#bcd6e6", "#c4a4ff", "#8f9398", "#6e7278"
+    GL, BOLT, LID, LD = "#bcd6e6", "#e0ccff", "#8f9398", "#6e7278"
     glass = [grp("open", [shell("jar", [[.040, 0], [.046, .007], [.047, .108], [.043, .122], [.035, .134], [.035, .152]], .0035, GL, floor=.006),
                           grp("turned", [bx("window", -.036, .036, .014, .116, 0, .1, GL, mode="sub", round=.012)], rotate=[0, 28, 0], mode="sub")]),
              torus("lip", [0, .138, 0], .0355, .0022, GL)]
@@ -240,9 +242,9 @@ def lightning_in_a_jar():
     br = [[(-.010, .112, .003), (-.022, .100, .006), (-.020, .086, .004), (-.032, .072, .008)], [(-.022, .100, .006), (-.034, .100, 0)],
           [(.008, .096, .006), (.022, .088, .002), (.024, .072, .006), (.033, .063, 0)], [(.022, .088, .002), (.033, .093, -.004)],
           [(-.004, .068, 0), (-.018, .052, -.006), (-.016, .036, -.002), (-.028, .022, -.004)], [(.012, .052, -.003), (.024, .036, .002), (.022, .022, 0)]]
-    bolt = [rod(f"m{i}", a, b, .0036 if i < 5 else .003, BOLT, round_=1) for i, (a, b) in enumerate(zip(main, main[1:]))]
+    bolt = [rod(f"m{i}", a, b, .0042 if i < 5 else .0034, BOLT, round_=1) for i, (a, b) in enumerate(zip(main, main[1:]))]
     for j, path in enumerate(br):
-        bolt += [rod(f"b{j}_{i}", a, b, .0021, BOLT, round_=1) for i, (a, b) in enumerate(zip(path, path[1:]))]
+        bolt += [rod(f"b{j}_{i}", a, b, .0025, BOLT, round_=1) for i, (a, b) in enumerate(zip(path, path[1:]))]
     bolt.append(cyl("strike", [0, .0068, 0], .016, .003, "#d8c8ff", round=.4))
     return ("Lightning kept in a jar: a clear preserving jar with a screw lid and a branching violet bolt standing inside",
             [layer("Glass", "clear_glass", glass, hollow=True), layer("Crystal", "crystal", [grp("facing", bolt, rotate=[0, 28, 0])]), layer("Steel_lid", "steel", lid, hollow=True)],
@@ -320,7 +322,7 @@ def pull_cord_light():
 @piece("safety_cone_set")
 def safety_cone_set():
     # three small training cones 46 cm high on square feet, feet edge to edge
-    OR, OD = "#ee6a2c", "#c9521c"
+    OR, OD = "#ff7b36", "#e05f22"
     def cone(n, x, z, yaw=0):
         return grp(n, [grp("foot", [bx("plate", -.132, .132, 0, .030, -.132, .132, OR, round=.012), bx("chamfer", -.104, .104, .024, .038, -.104, .104, OR, round=.006)]),
                        lathe("collar", [0, 0, 0], [[.098, .03], [.092, .048]], OD),

@@ -1,0 +1,185 @@
+{
+ "about": "Door stop: dark rubber wedge with grooved top on a wooden sole",
+ "tags": {
+  "schema": 1,
+  "is": "door_stop",
+  "aka": [
+   "doorstop"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Rubber": {
+    "material": "rubber"
+   }
+  },
+  "setting": [
+   "home"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "sole",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.004,
+      -0.003
+     ],
+     "size": [
+      0.066,
+      0.008,
+      0.134
+     ],
+     "color": "#a9774a",
+     "round": 0.003,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Rubber",
+   "roughness": 0.85,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "w",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -90,
+      0
+     ],
+     "children": [
+      {
+       "name": "wedge",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.006,
+          0.0235,
+          0.0
+         ],
+         "size": [
+          0.136,
+          0.033,
+          0.054
+         ],
+         "color": "#45474b",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          -0.05471,
+          -0.26396,
+          0.0
+         ],
+         "size": [
+          0.592,
+          0.592,
+          0.592
+         ],
+         "color": "#45474b",
+         "round": 0,
+         "blend": 0.0025,
+         "rotate": [
+          0,
+          0,
+          -101.8356
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "lip",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0065,
+      0.071
+     ],
+     "size": [
+      0.054,
+      0.01,
+      0.014
+     ],
+     "color": "#45474b",
+     "round": 0.002,
+     "blend": 0
+    },
+    {
+     "name": "grooves",
+     "at": [
+      0,
+      0.026350000000000002,
+      0.004
+     ],
+     "blend": 0,
+     "rotate": [
+      11.836,
+      0,
+      0
+     ],
+     "mode": "sub",
+     "children": [
+      {
+       "name": "g",
+       "brush": "cube",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.0035,
+        0.006,
+        0.084
+       ],
+       "color": "#2b2d30",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         4,
+         1,
+         1
+        ],
+        "steps": [
+         0.01,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
