@@ -420,11 +420,11 @@ def meringue():
 @piece("beef_jerky")
 def beef_jerky():
     # flat dried strips about 15 x 3.5 cm, 6 mm thick, torn wavy edges, slightly warped, crossed
-    rng = random.Random(31); T = .0060
+    rng = random.Random(34); T = .0060
     cols = ["#62211a", "#8d3521", "#75291a"]; dark = "#47150f"
     strips, clouds = [], []
     for k in range(5):
-        l = rng.uniform(.140, .162); w = rng.uniform(.0175, .0195)
+        l = rng.uniform(.140, .162); w = rng.uniform(.0150, .0168)
         zs = [-l/2, -l*.18, l*.18, l/2]
         lift = [.0022, 0, .0004, rng.uniform(.0014, .0026)]
         bow = [rng.uniform(-.003, .003), 0, 0, rng.uniform(-.003, .003)]
@@ -438,20 +438,20 @@ def beef_jerky():
             return bow[i]+(bow[i+1]-bow[i])*f
         kids = [*parts]
         for side in (-1, 1):   # torn edges: shallow and deep bites of different sizes
-            z = -l/2+rng.uniform(.004, .014); j = 0
-            while z < l/2:
-                rr = rng.uniform(.004, .013); depth = rng.uniform(.0008, .0042)
+            z = -l/2+rng.uniform(.015, .022); j = 0
+            while z < l/2-.015:
+                rr = rng.uniform(.009, .022); depth = rng.uniform(.0006, .0034)
                 kids.append(cyl(f"bite{side}_{j}", [xat(z)+side*(w+rr-depth), 0, z], rr, .03, col, mode="sub", blend=.0012))
-                z += rng.uniform(.012, .026); j += 1
+                z += rng.uniform(.016, .030); j += 1
         for e in (-1, 1):
-            for j, x in enumerate((-w*.75, w*.05, w*.8)):
-                rr = rng.uniform(.005, .009)
-                kids.append(cyl(f"end{e}_{j}", [x+xat(e*l*.49)+rng.uniform(-.003, .003), 0, e*(l/2+rr-rng.uniform(.0015, .008))], rr, .03, col, mode="sub", blend=.0012))
-        for j in range(6):   # shallow crooked wrinkles, mostly across
-            z = -l/2+l*(j+.8)/7+rng.uniform(-.006, .006); i = 0 if z < zs[1] else 1 if z < zs[2] else 2
-            y = lift[i]+(lift[i+1]-lift[i])*(z-zs[i])/(zs[i+1]-zs[i])+T/2+.0006
+            for j, x in enumerate((-w*.45, w*.5)):
+                rr = rng.uniform(.0045, .0068)
+                kids.append(cyl(f"end{e}_{j}", [x+xat(e*l*.49)+rng.uniform(-.003, .003), 0, e*(l/2+rr-rng.uniform(.0015, .0062))], rr, .03, col, mode="sub", blend=.0012))
+        for j in range(5):   # shallow crooked wrinkles, mostly across
+            z = -l/2+l*(j+.8)/6+rng.uniform(-.006, .006); i = 0 if z < zs[1] else 1 if z < zs[2] else 2
+            y = lift[i]+(lift[i+1]-lift[i])*(z-zs[i])/(zs[i+1]-zs[i])+T/2+.0022
             x = xat(z)+rng.uniform(-.008, .008); a = rng.uniform(-45, 45); q = rng.uniform(.005, .010)
-            kids.append(bent(f"wrinkle{j}", [(x-q*cs(a), y, z-q*sn(a)), (x+rng.uniform(-.002, .002), y, z+rng.uniform(-.004, .004)), (x+q*cs(a), y, z+q*sn(a))], .0016, dark, f=.002, seg=1, mode="sub", blend=.0022))
+            kids.append(bent(f"wrinkle{j}", [(x-q*cs(a), y, z-q*sn(a)), (x+rng.uniform(-.002, .002), y, z+rng.uniform(-.004, .004)), (x+q*cs(a), y, z+q*sn(a))], .0032, "#561c14", f=.002, seg=1, mode="sub", blend=.004))
         for j in range(4):
             z = rng.uniform(-l*.35, l*.35); i = 0 if z < zs[1] else 1 if z < zs[2] else 2
             y = lift[i]+(lift[i+1]-lift[i])*(z-zs[i])/(zs[i+1]-zs[i])
@@ -463,9 +463,9 @@ def beef_jerky():
                 z = zs[i]+(zs[i+1]-zs[i])*g
                 cl += [[xat(z)+w*f, lift[i]+(lift[i+1]-lift[i])*g, z, T/2] for f in (-.7, -.35, 0, .35, .7)]
         clouds.append(cl)
-    lay = [(-.008, -.040, 82), (.004, .038, 98), (-.028, .006, 146), (.030, -.004, 118), (.0, .0, 38)]
+    lay = [(-.022, -.024, 92), (.032, -.030, 136), (-.030, .030, 138), (.016, .018, 58), (.0, .0, 4)]
     items = [(c, x, z, yaw, list(range(-9, 10, 3))) for c, (x, z, yaw) in zip(clouds, lay)]
-    kids = [put(f"strip{i}", s, pose) for i, (s, pose) in enumerate(zip(strips, heap(items, .0012, w=.05, reach=.022)))]
+    kids = [put(f"strip{i}", s, pose) for i, (s, pose) in enumerate(zip(strips, heap(items, .0012, w=.3, reach=.012)))]
     return "Five flat strips of dried beef jerky with torn, uneven edges and shallow wrinkles, crossed in a pile", [layer("Beef", "beef", kids, rough=.6)], SURF
 
 

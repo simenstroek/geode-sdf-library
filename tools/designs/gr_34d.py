@@ -27,8 +27,8 @@ def baklava():
     dough = [bx(f"bl{i}", -.040+j, .040-j*.5, .0055+.0042*i, .0100+.0042*i, -.040+j*.4, .040-j, c, round=.3) for i, (j, c) in enumerate(((0, "#c88a38"), (.0012, "#e8b260"), (.0002, "#c9862f")))]
     top = []
     for i, j in enumerate((0, .0016, .0003, .0018, .0006)):
-        top.append(bx(f"t{i}", -.041+j, .041-j*.6, .029+.0042*i, .0336+.0042*i, -.041+j*.5, .041-j, ("#dc9c3c", "#f6cc74")[i % 2], round=.3))
-    top.append(bx("crust", -.0412, .0412, .0485, .056, -.0412, .0412, "#eeae40", round=.45))
+        top.append(bx(f"t{i}", -.041+j, .041-j*.6, .029+.0042*i, .0336+.0042*i, -.041+j*.5, .041-j, ("#e6a844", "#fbd680")[i % 2], round=.3))
+    top.append(bx("crust", -.0412, .0412, .0485, .056, -.0412, .0412, "#f7bc4c", round=.45))
     cut = []
     for k, a in enumerate((45, -45)):
         for i in (-1, 0, 1):
@@ -46,7 +46,7 @@ def baklava():
     crumbs = []
     for i in range(22):
         a = i*2.4; q = .0145*math.sqrt((i+.5)/22)
-        crumbs.append(ball(f"c{i}", [q*math.cos(a), .0535+(.0025 if i < 8 else 0), q*math.sin(a)], [.0055, .0042, .0048], ("#8fa53a", "#aab84a", "#6f8430")[i % 3]))
+        crumbs.append(ball(f"c{i}", [q*math.cos(a), .0563+(.0025 if i < 8 else 0), q*math.sin(a)], [.0055, .0042, .0048], ("#8fa53a", "#aab84a", "#6f8430")[i % 3]))
     turn = [0, 28, 0]
     return "Baklava 8 cm: flaky pastry layers, pistachio filling, diamond-scored golden top with chopped pistachios, on a plate", [
         layer("Ceramic", "ceramic", [plate("plate", .09)], finish="glazed"),
@@ -70,7 +70,7 @@ def cannolo(n, at, yaw):
         cream.append(ball(f"tip{s}", [s*.081, .001, 0], [.018, .012, .012], "#fbf7ea", blend=.002))
     for i in range(26):
         x = -.045+.0036*i; a = math.sin(i*2.4)*.75; q = .0233 if abs(x) < .05 else .0216
-        sugar.append(ball(f"fleck{i}", [x, q*math.cos(a), q*math.sin(a)], [.0042, .0022, .0036], "#f6efe0"))
+        sugar.append(ball(f"fleck{i}", [x, q*math.cos(a), q*math.sin(a)], [.0026, .0016, .0024], "#f2e2c4"))
     pose = dict(at=P(*at), rotate=[0, yaw, 0])
     return grp(n+"s", shellp, **pose), grp(n+"c", cream, **pose), grp(n+"d", sugar, **pose)
 
@@ -91,7 +91,7 @@ def banana_split():
     dish = [E("o", [0, .066, 0], [.31, .13, .148], W), bx("cut", -.2, .2, .010, .054, -.1, .1, W, mode="intersect", round=0),
             E("i", [0, .068, 0], [.288, .108, .130], "#e6e3da", mode="sub"),
             cyl("foot", [0, .0065, 0], .5, .013, W) | {"size": [.17, .013, .080], "round": .2}]
-    ears = [grp(f"ear{s}", [E("o", [s*.148, .0505, 0], [.052, .011, .075], W), E("i", [s*.127, .052, 0], [.040, .05, .060], W, mode="sub")]) for s in (-1, 1)]
+    ears = [grp(f"ear{s}", [E("o", [s*.146, .0505, 0], [.036, .010, .062], W), E("i", [s*.128, .052, 0], [.030, .05, .050], W, mode="sub")]) for s in (-1, 1)]
     banana = []
     for s in (1, -1):
         pts = [[-.124, .064, s*.024, .0075], [-.085, .050, s*.047, .016], [0, .044, s*.055, .0175], [.085, .050, s*.047, .016], [.127, .067, s*.024, .006]]
@@ -193,10 +193,10 @@ def scoop(n, x, y, z, R, c, dk, k=0):
     g = [ball("ball", [x, y, z], 2*R, c)]
     for i in range(10):
         a = i*TAU/10+k
-        g.append(ball(f"f{i}", [x+.76*R*math.cos(a), y-.45*R-.0015*(i % 2), z+.76*R*math.sin(a)], [.55*R, .38*R, .55*R], c, blend=.003))
+        g.append(ball(f"f{i}", [x+.79*R*math.cos(a), y-.45*R-.0015*(i % 2), z+.79*R*math.sin(a)], [.55*R, .38*R, .55*R], c, blend=.003))
     for i, (az, el) in enumerate(((40, 35), (100, 55), (150, 20), (75, 12), (20, 60), (250, 40), (300, 25), (190, 50), (60, 40), (120, 8))):
         az += 37*k
-        g.append(ball(f"d{i}", [x+.82*R*cs(el)*cs(az), y+.82*R*sn(el), z+.82*R*cs(el)*sn(az)], .46*R, c, blend=.0025))
+        g.append(ball(f"d{i}", [x+.86*R*cs(el)*cs(az), y+.86*R*sn(el), z+.86*R*cs(el)*sn(az)], .42*R, c, blend=.0045))
     return grp(n, g)
 
 @piece("sorbet")
@@ -214,14 +214,14 @@ def frozen_yogurt():
     # paper cup 9.6 cm across, 7 cm high; yogurt swirl to 13 cm
     K, Wh, Y = "#d6b286", "#f3efe6", "#faf5e6"
     cup = [shell("cup", [[.034, 0], [.046, .068]], .003, K, floor=.005, inside=Wh), torus("rim", [0, .068, 0], .046, .0028, Wh)]
-    yog = [lathe("fill", [0, 0, 0], [[.033, .006], [.0425, .062], [.030, .070], [.012, .075]], Y), swirl("s", .073, .047, .025, .0135, Y, turns=2.3)]
-    yog.append(tube("tip", [[0, .112, 0, .007], [.001, .126, 0, .004], [.008, .132, 0, .002]], Y, blend=.002))
+    yog = [lathe("fill", [0, 0, 0], [[.033, .006], [.0425, .062], [.032, .072], [.014, .090], [.004, .112]], Y), swirl("s", .075, .056, .029, .0155, Y, turns=2.4)]
+    yog.append(tube("tip", [[0, .124, 0, .007], [.001, .140, 0, .004], [.009, .147, 0, .002]], Y, blend=.002))
     red, blue = [], []
     for i, az in enumerate((25, 112, 170, 318)):
-        berry = [lathe("b", [0, -.019, 0], [[.002, 0], [.009, .006], [.0155, .020], [.0145, .031], [.008, .037]], "#dd3430"),
-                 E("face", [0, .002, .0125], [.020, .028, .008], "#f8907c"), E("heart", [0, .004, .0162], [.007, .016, .003], "#fbe0d0")]
-        x, z = .031*cs(az), .031*sn(az)
-        red.append(grp(f"straw{i}", [grp("h", berry)], at=P(x, .083, z), rotate=[-20, round(90-az), 0]))
+        berry = [lathe("b", [0, -.015, 0], [[.0015, 0], [.0070, .005], [.0118, .016], [.0112, .025], [.0062, .030]], "#dd3430"),
+                 E("face", [0, .002, .0093], [.013, .022, .007], "#f58474")]
+        x, z = .034*cs(az), .034*sn(az)
+        red.append(grp(f"straw{i}", [grp("h", berry)], at=P(x, .079, z), rotate=[-28, round(90-az), 0]))
     for i, (az, q, y) in enumerate(((60, .035, .075), (84, .033, .078), (140, .036, .075), (0, .035, .075), (232, .033, .076), (280, .034, .075))):
         x, z = q*cs(az), q*sn(az)
         blue.append(grp(f"blue{i}", [ball("b", [x, y, z], .0170, "#43579a"), ball("crown", [x*1.06, y+.0078, z*1.06], .0058, "#1c2347", mode="sub", blend=.001)]))
