@@ -1,0 +1,7502 @@
+{
+ "about": "Flower field patch 2 m square: earth block, turf with tufts, 49 flowers of three forms in four colours",
+ "tags": {
+  "schema": 1,
+  "is": "flower_field_patch",
+  "aka": [
+   "meadow",
+   "flower field"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Soil": {
+    "material": "soil"
+   },
+   "Grass": {
+    "material": "grass"
+   },
+   "Herb_stems": {
+    "material": "herb"
+   },
+   "Flower_white": {
+    "material": "flower"
+   },
+   "Flower_yellow": {
+    "material": "flower"
+   },
+   "Flower_pink": {
+    "material": "flower"
+   },
+   "Flower_purple": {
+    "material": "flower"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Soil",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "soil",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.1,
+      0.0
+     ],
+     "size": [
+      2.0,
+      0.2,
+      2.0
+     ],
+     "color": "#8a5f42",
+     "round": 0.02,
+     "blend": 0
+    },
+    {
+     "name": "cracks",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "mode": "seam",
+     "children": [
+      {
+       "name": "v",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.1,
+        1.0025
+       ],
+       "size": [
+        0.024,
+        0.14,
+        0.035
+       ],
+       "color": "#6d4a34",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.38,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "cracks_s",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "mode": "seam",
+     "children": [
+      {
+       "name": "v",
+       "brush": "cube",
+       "at": [
+        1.0025,
+        0.1,
+        0.0
+       ],
+       "size": [
+        0.035,
+        0.14,
+        0.024
+       ],
+       "color": "#6d4a34",
+       "round": 0,
+       "blend": 0,
+       "repeat": {
+        "linear": [
+         1,
+         1,
+         5
+        ],
+        "steps": [
+         0,
+         0,
+         0.38
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Grass",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "turf",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.22,
+      0.0
+     ],
+     "size": [
+      2.02,
+      0.08,
+      2.02
+     ],
+     "color": "#6f9a3a",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.87762,
+      0.24,
+      -0.89492
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      58.58410257358684,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11435,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.85641,
+      0.24,
+      -0.62843
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      5.219903229723613,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14045,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.90625,
+      0.24,
+      -0.37664
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      6.286988121715704,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11544,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.86755,
+      0.24,
+      -0.09231
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      11.142176503468104,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12339,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.84726,
+      0.24,
+      0.16477
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      51.93926537557488,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1338,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.81237,
+      0.24,
+      0.31966
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      77.26216131438116,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12738,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.89557,
+      0.24,
+      0.57178
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      27.763364169174093,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15897,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.89193,
+      0.24,
+      0.86316
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      57.502212203356564,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.13234,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.61023,
+      0.24,
+      -0.90372
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      5.36410529696094,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12236,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.59696,
+      0.24,
+      -0.62224
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      28.273245333911238,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14513,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.61968,
+      0.24,
+      -0.39002
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      71.4941533370242,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15194,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.64059,
+      0.24,
+      -0.11756
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      47.26768534303063,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16251,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.59206,
+      0.24,
+      0.09879
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      88.21573627433239,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11708,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.62319,
+      0.24,
+      0.39071
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      13.678608119445428,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.13934,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.66108,
+      0.24,
+      0.62682
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      68.81137795915318,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14438,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.57745,
+      0.24,
+      0.83637
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      62.57658296462934,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14566,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.36201,
+      0.24,
+      -0.86438
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      75.59710024612872,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16668,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.37259,
+      0.24,
+      -0.59858
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      5.4602484837497745,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15209,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.35529,
+      0.24,
+      -0.32069
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      73.97323079487434,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12708,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.38142,
+      0.24,
+      -0.10813
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      2.0306635250029714,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1377,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.4032,
+      0.24,
+      0.08171
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      5.3058977398179366,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15609,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.40707,
+      0.24,
+      0.33976
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      35.18547328199044,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16229,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.41194,
+      0.24,
+      0.60492
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      49.44959182296336,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.163,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.33807,
+      0.24,
+      0.8914
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      25.05789580625074,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.13492,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.13912,
+      0.24,
+      -0.82158
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      86.19580835675922,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11906,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.15738,
+      0.24,
+      -0.6418
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      21.000247531277502,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1391,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.11609,
+      0.24,
+      -0.39373
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0.3684243046557534,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.13514,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.13807,
+      0.24,
+      -0.11837
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      85.77881329725858,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15143,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.12345,
+      0.24,
+      0.13176
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      60.858007420455124,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11324,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.08505,
+      0.24,
+      0.393
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      78.7061865721029,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15787,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.13576,
+      0.24,
+      0.5999
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      9.318338433929185,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14806,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      -0.16878,
+      0.24,
+      0.81173
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      18.7886866901548,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11974,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.10401,
+      0.24,
+      -0.90474
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      0.020995371122096707,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11908,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.08015,
+      0.24,
+      -0.62864
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      2.2950797999531125,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16246,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.13141,
+      0.24,
+      -0.40514
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      22.703198090136954,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.13084,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.10642,
+      0.24,
+      -0.16272
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      76.40432338361535,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16959,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.1166,
+      0.24,
+      0.11838
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      7.729619540054903,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11613,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.10426,
+      0.24,
+      0.34148
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      74.59698403094045,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11969,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.07231,
+      0.24,
+      0.6551
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      47.543165553791226,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1188,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.12432,
+      0.24,
+      0.8077
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      47.52984968444758,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16871,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.40133,
+      0.24,
+      -0.84038
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      23.500367750642575,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.132,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.3317,
+      0.24,
+      -0.58781
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      47.93331577435911,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15674,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.34797,
+      0.24,
+      -0.3977
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      73.03601220962355,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1691,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.40026,
+      0.24,
+      -0.09439
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      73.64996489928359,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15439,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.33767,
+      0.24,
+      0.12176
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      32.000628901946236,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11174,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.31779,
+      0.24,
+      0.34294
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      23.32569269409809,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15155,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.41065,
+      0.24,
+      0.60472
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      84.3319081148618,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16928,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.4105,
+      0.24,
+      0.84146
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      19.841609069661374,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12361,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.57967,
+      0.24,
+      -0.88956
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      56.16597576940364,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16402,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.64404,
+      0.24,
+      -0.61705
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      58.768023855690814,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15798,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.56848,
+      0.24,
+      -0.35394
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      81.87994237965506,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15694,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.63501,
+      0.24,
+      -0.1272
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      16.06695465038162,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15735,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.59325,
+      0.24,
+      0.15008
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      87.44915600839425,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.13375,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.60014,
+      0.24,
+      0.40968
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      65.23187990707937,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1202,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.5727,
+      0.24,
+      0.57512
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      81.43668861599154,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.15839,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.57462,
+      0.24,
+      0.88765
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      88.22753491023275,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14944,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.84004,
+      0.24,
+      -0.85513
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      11.788546680850535,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.11085,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.90209,
+      0.24,
+      -0.60003
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      47.392294238915,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16602,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.84838,
+      0.24,
+      -0.33283
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      74.3539726633699,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12266,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.83018,
+      0.24,
+      -0.1457
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      21.648545330250112,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14519,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.83094,
+      0.24,
+      0.1119
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      11.796630885313501,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.1646,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.84038,
+      0.24,
+      0.36082
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      52.5013894837665,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.16426,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.84706,
+      0.24,
+      0.65177
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      45.148404700820834,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.14191,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tuft",
+     "at": [
+      0.85735,
+      0.24,
+      0.80687
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      39.6112421146449,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cylinder",
+       "from": [
+        0.02,
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.09,
+        0.12099,
+        0.0
+       ],
+       "radius": 0.014,
+       "color": "#7fac42",
+       "round": 1,
+       "blend": 0,
+       "repeat": {
+        "radial": 4,
+        "radius": 0,
+        "axis": "y"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Herb_stems",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.89937,
+      0.22,
+      -0.77213
+     ],
+     "to": [
+      -0.89937,
+      0.38413,
+      -0.75713
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.89012,
+      0.22,
+      -0.52083
+     ],
+     "to": [
+      -0.89012,
+      0.4343,
+      -0.50583
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.81035,
+      0.22,
+      -0.32024
+     ],
+     "to": [
+      -0.81035,
+      0.39877,
+      -0.30524
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.7784,
+      0.22,
+      0.056
+     ],
+     "to": [
+      -0.7784,
+      0.42205,
+      0.071
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.81467,
+      0.22,
+      0.25649
+     ],
+     "to": [
+      -0.81467,
+      0.49181,
+      0.27149
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.86759,
+      0.22,
+      0.5216
+     ],
+     "to": [
+      -0.86759,
+      0.41833,
+      0.5366
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.8615,
+      0.22,
+      0.7317
+     ],
+     "to": [
+      -0.8615,
+      0.45373,
+      0.7467
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.51542,
+      0.22,
+      -0.79436
+     ],
+     "to": [
+      -0.51542,
+      0.38002,
+      -0.77936
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.4776,
+      0.22,
+      -0.56628
+     ],
+     "to": [
+      -0.4776,
+      0.42822,
+      -0.55128
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.5475,
+      0.22,
+      -0.30574
+     ],
+     "to": [
+      -0.5475,
+      0.3874,
+      -0.29074
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.57592,
+      0.22,
+      -0.01661
+     ],
+     "to": [
+      -0.57592,
+      0.45844,
+      -0.00161
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.54804,
+      0.22,
+      0.19029
+     ],
+     "to": [
+      -0.54804,
+      0.49791,
+      0.20529
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.58751,
+      0.22,
+      0.45633
+     ],
+     "to": [
+      -0.58751,
+      0.46906,
+      0.47133
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.49407,
+      0.22,
+      0.82816
+     ],
+     "to": [
+      -0.49407,
+      0.49244,
+      0.84316
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.2687,
+      0.22,
+      -0.78793
+     ],
+     "to": [
+      -0.2687,
+      0.37252,
+      -0.77293
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.21675,
+      0.22,
+      -0.58697
+     ],
+     "to": [
+      -0.21675,
+      0.36236,
+      -0.57197
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.223,
+      0.22,
+      -0.34934
+     ],
+     "to": [
+      -0.223,
+      0.48079,
+      -0.33434
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.29316,
+      0.22,
+      0.05647
+     ],
+     "to": [
+      -0.29316,
+      0.44704,
+      0.07147
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.34249,
+      0.22,
+      0.20583
+     ],
+     "to": [
+      -0.34249,
+      0.36705,
+      0.22083
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.27503,
+      0.22,
+      0.48294
+     ],
+     "to": [
+      -0.27503,
+      0.4224,
+      0.49794
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.20088,
+      0.22,
+      0.72591
+     ],
+     "to": [
+      -0.20088,
+      0.36258,
+      0.74091
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.01847,
+      0.22,
+      -0.79467
+     ],
+     "to": [
+      -0.01847,
+      0.45101,
+      -0.77967
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.06525,
+      0.22,
+      -0.58075
+     ],
+     "to": [
+      0.06525,
+      0.39013,
+      -0.56575
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.02308,
+      0.22,
+      -0.25824
+     ],
+     "to": [
+      0.02308,
+      0.41666,
+      -0.24324
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.08772,
+      0.22,
+      0.01007
+     ],
+     "to": [
+      -0.08772,
+      0.48318,
+      0.02507
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.0446,
+      0.22,
+      0.31929
+     ],
+     "to": [
+      0.0446,
+      0.45388,
+      0.33429
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      -0.08276,
+      0.22,
+      0.47966
+     ],
+     "to": [
+      -0.08276,
+      0.39767,
+      0.49466
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.06562,
+      0.22,
+      0.80753
+     ],
+     "to": [
+      0.06562,
+      0.39422,
+      0.82253
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.23365,
+      0.22,
+      -0.88658
+     ],
+     "to": [
+      0.23365,
+      0.39905,
+      -0.87158
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.19454,
+      0.22,
+      -0.49927
+     ],
+     "to": [
+      0.19454,
+      0.38014,
+      -0.48427
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.28075,
+      0.22,
+      -0.34648
+     ],
+     "to": [
+      0.28075,
+      0.49407,
+      -0.33148
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.32065,
+      0.22,
+      -0.02768
+     ],
+     "to": [
+      0.32065,
+      0.40566,
+      -0.01268
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.28292,
+      0.22,
+      0.18701
+     ],
+     "to": [
+      0.28292,
+      0.47694,
+      0.20201
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.20229,
+      0.22,
+      0.5338
+     ],
+     "to": [
+      0.20229,
+      0.43061,
+      0.5488
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.32285,
+      0.22,
+      0.82926
+     ],
+     "to": [
+      0.32285,
+      0.45707,
+      0.84426
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.55194,
+      0.22,
+      -0.74648
+     ],
+     "to": [
+      0.55194,
+      0.41273,
+      -0.73148
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.5502,
+      0.22,
+      -0.52109
+     ],
+     "to": [
+      0.5502,
+      0.4285,
+      -0.50609
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.5992,
+      0.22,
+      -0.21634
+     ],
+     "to": [
+      0.5992,
+      0.37287,
+      -0.20134
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.57948,
+      0.22,
+      0.04538
+     ],
+     "to": [
+      0.57948,
+      0.39287,
+      0.06038
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.52365,
+      0.22,
+      0.31529
+     ],
+     "to": [
+      0.52365,
+      0.37074,
+      0.33029
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.55284,
+      0.22,
+      0.4624
+     ],
+     "to": [
+      0.55284,
+      0.38064,
+      0.4774
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.54938,
+      0.22,
+      0.74135
+     ],
+     "to": [
+      0.54938,
+      0.42754,
+      0.75635
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.83075,
+      0.22,
+      -0.79189
+     ],
+     "to": [
+      0.83075,
+      0.40072,
+      -0.77689
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.73896,
+      0.22,
+      -0.48701
+     ],
+     "to": [
+      0.73896,
+      0.3879,
+      -0.47201
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.79344,
+      0.22,
+      -0.22882
+     ],
+     "to": [
+      0.79344,
+      0.49554,
+      -0.21382
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.86665,
+      0.22,
+      0.05889
+     ],
+     "to": [
+      0.86665,
+      0.37045,
+      0.07389
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.87244,
+      0.22,
+      0.20122
+     ],
+     "to": [
+      0.87244,
+      0.47483,
+      0.21622
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.75702,
+      0.22,
+      0.59363
+     ],
+     "to": [
+      0.75702,
+      0.42806,
+      0.60863
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "stem",
+     "brush": "cylinder",
+     "from": [
+      0.82905,
+      0.22,
+      0.78487
+     ],
+     "to": [
+      0.82905,
+      0.46181,
+      0.79987
+     ],
+     "radius": 0.012,
+     "color": "#5f8a34",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Flower_white",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flower",
+     "at": [
+      -0.4776,
+      0.42822,
+      -0.55128
+     ],
+     "blend": 0,
+     "rotate": [
+      14.583456958094066,
+      0,
+      -1.3695636400472218
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.20088,
+      0.36258,
+      0.74091
+     ],
+     "blend": 0,
+     "rotate": [
+      20.227758583397943,
+      0,
+      -5.086409608327919
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.02308,
+      0.41666,
+      -0.24324
+     ],
+     "blend": 0,
+     "rotate": [
+      27.710110909269872,
+      0,
+      6.739766766103891
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.06562,
+      0.39422,
+      0.82253
+     ],
+     "blend": 0,
+     "rotate": [
+      15.485853714535702,
+      0,
+      -6.3408422468499985
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.23365,
+      0.39905,
+      -0.87158
+     ],
+     "blend": 0,
+     "rotate": [
+      15.970870316593127,
+      0,
+      5.524761528514404
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.32065,
+      0.40566,
+      -0.01268
+     ],
+     "blend": 0,
+     "rotate": [
+      14.391410384676048,
+      0,
+      4.483115467236514
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.55194,
+      0.41273,
+      -0.73148
+     ],
+     "blend": 0,
+     "rotate": [
+      20.936435943934953,
+      0,
+      2.555342170423369
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.5502,
+      0.4285,
+      -0.50609
+     ],
+     "blend": 0,
+     "rotate": [
+      19.311176395141786,
+      0,
+      -8.5977693277202
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.52365,
+      0.37074,
+      0.33029
+     ],
+     "blend": 0,
+     "rotate": [
+      24.271521693080363,
+      0,
+      2.3394803155649946
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f4efe2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Flower_yellow",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flower",
+     "at": [
+      -0.89937,
+      0.38413,
+      -0.75713
+     ],
+     "blend": 0,
+     "rotate": [
+      21.90561982693592,
+      0,
+      -7.593267775107082
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.81467,
+      0.49181,
+      0.27149
+     ],
+     "blend": 0,
+     "rotate": [
+      26.764547414721704,
+      0,
+      7.855098835120653
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.58751,
+      0.46906,
+      0.47133
+     ],
+     "blend": 0,
+     "rotate": [
+      24.09242476577229,
+      0,
+      6.39554536674234
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.223,
+      0.48079,
+      -0.33434
+     ],
+     "blend": 0,
+     "rotate": [
+      12.184741299051257,
+      0,
+      9.886117808977382
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.29316,
+      0.44704,
+      0.07147
+     ],
+     "blend": 0,
+     "rotate": [
+      20.43064042443475,
+      0,
+      -5.231276610772921
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.08772,
+      0.48318,
+      0.02507
+     ],
+     "blend": 0,
+     "rotate": [
+      14.611944324422012,
+      0,
+      -8.310302545841386
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.19454,
+      0.38014,
+      -0.48427
+     ],
+     "blend": 0,
+     "rotate": [
+      18.30365824967553,
+      0,
+      -4.007078810893812
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.28292,
+      0.47694,
+      0.20201
+     ],
+     "blend": 0,
+     "rotate": [
+      23.741633975631387,
+      0,
+      6.244378314247882
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.20229,
+      0.43061,
+      0.5488
+     ],
+     "blend": 0,
+     "rotate": [
+      25.222545944031683,
+      0,
+      1.6812303361247753
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.5992,
+      0.37287,
+      -0.20134
+     ],
+     "blend": 0,
+     "rotate": [
+      23.9316465540872,
+      0,
+      -0.5228314917991277
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.55284,
+      0.38064,
+      0.4774
+     ],
+     "blend": 0,
+     "rotate": [
+      22.42454978742805,
+      0,
+      3.85773648387449
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.79344,
+      0.49554,
+      -0.21382
+     ],
+     "blend": 0,
+     "rotate": [
+      27.9034713826963,
+      0,
+      -2.263033060753761
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.86665,
+      0.37045,
+      0.07389
+     ],
+     "blend": 0,
+     "rotate": [
+      14.267850845752498,
+      0,
+      0.4813142510963928
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.82905,
+      0.46181,
+      0.79987
+     ],
+     "blend": 0,
+     "rotate": [
+      17.503362342847126,
+      0,
+      -3.6784390925006054
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#f2c230",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#d9822b",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Flower_pink",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flower",
+     "at": [
+      -0.89012,
+      0.4343,
+      -0.50583
+     ],
+     "blend": 0,
+     "rotate": [
+      24.548359605847608,
+      0,
+      -7.877811657901434
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.81035,
+      0.39877,
+      -0.30524
+     ],
+     "blend": 0,
+     "rotate": [
+      20.12342386867713,
+      0,
+      1.2345877331295245
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.86759,
+      0.41833,
+      0.5366
+     ],
+     "blend": 0,
+     "rotate": [
+      19.073889412400696,
+      0,
+      -8.549078006870234
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.8615,
+      0.45373,
+      0.7467
+     ],
+     "blend": 0,
+     "rotate": [
+      26.35242292606027,
+      0,
+      -6.911067524626158
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.5475,
+      0.3874,
+      -0.29074
+     ],
+     "blend": 0,
+     "rotate": [
+      13.475104418057303,
+      0,
+      -2.6809497148569044
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.49407,
+      0.49244,
+      0.84316
+     ],
+     "blend": 0,
+     "rotate": [
+      14.389887158465251,
+      0,
+      8.383430170235428
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.2687,
+      0.37252,
+      -0.77293
+     ],
+     "blend": 0,
+     "rotate": [
+      24.79340084650583,
+      0,
+      -6.333119358820165
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.34249,
+      0.36705,
+      0.22083
+     ],
+     "blend": 0,
+     "rotate": [
+      26.91595021629243,
+      0,
+      2.5734219409533416
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.01847,
+      0.45101,
+      -0.77967
+     ],
+     "blend": 0,
+     "rotate": [
+      20.73450003082918,
+      0,
+      7.77451938287706
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.06525,
+      0.39013,
+      -0.56575
+     ],
+     "blend": 0,
+     "rotate": [
+      17.483274006679594,
+      0,
+      6.645730865288989
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.0446,
+      0.45388,
+      0.33429
+     ],
+     "blend": 0,
+     "rotate": [
+      21.58045461681043,
+      0,
+      3.8537103374389545
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.08276,
+      0.39767,
+      0.49466
+     ],
+     "blend": 0,
+     "rotate": [
+      16.211889071958225,
+      0,
+      9.235730667252266
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.28075,
+      0.49407,
+      -0.33148
+     ],
+     "blend": 0,
+     "rotate": [
+      22.520698773002763,
+      0,
+      4.31986880064623
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.32285,
+      0.45707,
+      0.84426
+     ],
+     "blend": 0,
+     "rotate": [
+      13.361467245955529,
+      0,
+      -9.162757972912015
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.57948,
+      0.39287,
+      0.06038
+     ],
+     "blend": 0,
+     "rotate": [
+      15.69177803275926,
+      0,
+      2.998645600041014
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.54938,
+      0.42754,
+      0.75635
+     ],
+     "blend": 0,
+     "rotate": [
+      16.30036425262797,
+      0,
+      3.4400315731047186
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#e2728f",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Flower_purple",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "flower",
+     "at": [
+      -0.7784,
+      0.42205,
+      0.071
+     ],
+     "blend": 0,
+     "rotate": [
+      23.083696040771667,
+      0,
+      -0.9530841547018056
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.51542,
+      0.38002,
+      -0.77936
+     ],
+     "blend": 0,
+     "rotate": [
+      27.480716522662142,
+      0,
+      -5.608243383961606
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.57592,
+      0.45844,
+      -0.00161
+     ],
+     "blend": 0,
+     "rotate": [
+      17.30396622627185,
+      0,
+      2.478541477837279
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.54804,
+      0.49791,
+      0.20529
+     ],
+     "blend": 0,
+     "rotate": [
+      27.547135338353186,
+      0,
+      -7.904408114543369
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.21675,
+      0.36236,
+      -0.57197
+     ],
+     "blend": 0,
+     "rotate": [
+      24.826057465142235,
+      0,
+      -8.325149475309638
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      -0.27503,
+      0.4224,
+      0.49794
+     ],
+     "blend": 0,
+     "rotate": [
+      16.328357857108237,
+      0,
+      6.07357889684485
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.83075,
+      0.40072,
+      -0.77689
+     ],
+     "blend": 0,
+     "rotate": [
+      19.43460565398903,
+      0,
+      -0.6732169140622375
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 7,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.042,
+          0,
+          0
+         ],
+         "size": [
+          0.072,
+          0.044,
+          0.046
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.05,
+        0.045,
+        0.05
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.73896,
+      0.3879,
+      -0.47201
+     ],
+     "blend": 0,
+     "rotate": [
+      26.98006945525946,
+      0,
+      -9.649910883666744
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.87244,
+      0.47483,
+      0.21622
+     ],
+     "blend": 0,
+     "rotate": [
+      26.189794553837487,
+      0,
+      4.066740775881488
+     ],
+     "children": [
+      {
+       "name": "petals",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 5,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.033,
+          0.012,
+          0
+         ],
+         "size": [
+          0.066,
+          0.044,
+          0.066
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.012,
+        0
+       ],
+       "size": [
+        0.042,
+        0.042,
+        0.042
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "flower",
+     "at": [
+      0.75702,
+      0.42806,
+      0.60863
+     ],
+     "blend": 0,
+     "rotate": [
+      14.545044303368385,
+      0,
+      8.999191446855082
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 9,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.04,
+          0,
+          0
+         ],
+         "size": [
+          0.08,
+          0.038,
+          0.034
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "repeat": {
+        "radial": 6,
+        "radius": 0,
+        "axis": "y"
+       },
+       "children": [
+        {
+         "name": "petal",
+         "brush": "sphere",
+         "at": [
+          0.022,
+          0.018,
+          0
+         ],
+         "size": [
+          0.052,
+          0.038,
+          0.034
+         ],
+         "color": "#9a7cd0",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "name": "eye",
+       "brush": "sphere",
+       "at": [
+        0,
+        0.024,
+        0
+       ],
+       "size": [
+        0.044,
+        0.044,
+        0.044
+       ],
+       "color": "#f2c230",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

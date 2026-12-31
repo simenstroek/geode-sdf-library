@@ -19,11 +19,10 @@ def head(n, shapes, at, tilt=0, yaw=0):
     return at_(n, shapes, *at, a=yaw, tilt=tilt)
 def petal(L, W, T, d, c, point=False, notch=False):
     """Cupped petal along +x from 0: hollow side up, T thick in the middle, its rim d*.4 higher than its middle."""
-    k = [ball("b", P(L/2, 0, 0), P(L*(1.18 if point else 1), 2*d, W*(1.12 if point else 1)), c),
+    l = L*(.95 if point else 1)
+    k = [ball("b", P(l/2, 0, 0), P(l, 2*d, W), c),
          ball("cup", P(L/2, -d+T+1.5*d, 0), P(L*1.2, 3*d, W*1.2), c, mode="sub", blend=T*.35)]
-    if point:
-        a, b = L/2, W/2; R = (a*a+b*b)/(2*b)
-        k += [cyl(f"lens{s}", P(L/2, 0, s*(R-b)), R, 6*d, c, mode="intersect", blend=T*.3) for s in (1, -1)]
+    if point: k.append(rod("point", P(L*.76, -d*.3, 0), [L, 0, 0], max(T*.5, .0038), c, round_=1, blend=T*.6))
     if notch:
         k += [ball(f"nick{i}", P(L*1.01, 0, W*q), P(L*.2, 6*d, W*.13), c, mode="sub") for i, q in enumerate((-.2, .06, .3))]
     return k
@@ -32,8 +31,13 @@ def whorl(n, count, pitch, r0, y, make, a0=0.0, jit=0):
 def leaf(n, L, W, t, c, at, yaw, pitch, rib=LIGHT, roll=0):
     """Pointed oval leaf with a raised midrib."""
     a, b = L/2, W/2; R = (a*a+b*b)/(2*b)
-    k = [cyl("a", P(a, 0, R-b), R, t, c, round=.6), cyl("b", P(a, 0, b-R), R, t, c, mode="intersect", blend=t*.3),
+    k = [cyl("a", P(a, 0, R-b), R, t, c, round=.6), cyl("b", P(a, 0, b-R), R, t, c, mode="intersect"),
          rod("rib", [0, t*.4, 0], P(L*.86, t*.4, 0), t*.26, rib, round_=1)]
+    if roll: k = [grp("roll", k, rotate=[roll, 0, 0])]
+    return put(n, k, at, yaw, pitch)
+def oval(n, L, W, t, c, at, yaw, pitch, rib=LIGHT, roll=0):
+    k = [ball("a", P(L*.46, 0, 0), P(L*.92, t, W), c), rod("point", [L*.7, 0, 0], [L, 0, 0], t*.45, c, round_=1)]
+    if rib: k.append(rod("rib", [0, t*.4, 0], P(L*.82, t*.4, 0), t*.26, rib, round_=1))
     if roll: k = [grp("roll", k, rotate=[roll, 0, 0])]
     return put(n, k, at, yaw, pitch)
 def blade(n, pts, w, t, c, yaw, at=(0, 0, 0)):
@@ -97,11 +101,13 @@ def rose_bush():
         layer("Flower", "flower", blooms, rough=.6), layer("Leaf", "leaf", leaves, rough=.6), layer("Wood", "log", wood), mound(.19, .05)], GARDEN
 
 
+def tepal(L, W, c):
+    return [grp("t", [ball("a", P(L*.46, 0, 0), P(L*.92, .009, W), c), rod("point", [L*.6, 0, 0], [L, 0, 0], .0042, c, round_=1, blend=.006)])]
 def daff_head():
     Y, G = "#f7dc3a", "#f2a20c"
     k = [ball("eye", [0, .002, 0], .02, "#d9b41c")]
-    k += whorl("out", 3, 12, .006, 0, lambda i: petal(.052, .038, .006, .008, Y, point=True), a0=30)
-    k += whorl("in", 3, 20, .006, .004, lambda i: petal(.048, .032, .006, .008, "#fbe659", point=True), a0=90)
+    k += whorl("out", 3, 12, .006, 0, lambda i: tepal(.062, .044, Y), a0=30)
+    k += whorl("in", 3, 20, .006, .004, lambda i: tepal(.058, .039, "#fbe659"), a0=90)
     cup = shell("trumpet", [[.011, 0], [.014, .012], [.015, .028], [.02, .038], [.025, .043]], .0048, G, floor=.006, inside="#e88c06")
     frill = [torus("lip", [0, .042, 0], .0232, .0032, G)] + [ball(f"ruf{i}", P(.0235*cs(45*i), .044, .0235*sn(45*i)), .0085, "#f7b01c") for i in range(8)]
     k += [cup, *frill, rod("pistil", [0, .006, 0], [0, .03, 0], .003, "#f6e27a", round_=1)]
@@ -138,7 +144,7 @@ def iris_head():
         k.append(put(f"f{i}", inner, (0, 0, 0), a))
     for i, a in enumerate((90, -30, 210)):
         k.append(put(f"s{i}", [put("a", petal(.06, .046, .007, .012, L), (.004, .006, 0), 0, 62), put("b", petal(.052, .055, .007, .014, L if i else V), (.033, .050, 0), 0, 112)], (0, 0, 0), a))
-    return k
+    return [grp("big", k, size=1.45)]
 
 
 @piece("iris")
@@ -164,9 +170,11 @@ def iris():
 def pad(n, R, at, yaw, y_edge=.012, c="#6fa238", rim_c="#8a9a3a", gap=26, waves=11, cup=0.0):
     """Round leaf with a wedge notch, a low raised rim and veins from the middle; lies on y = at[1]."""
     t = R*.07
-    prof = [[R*.97, 0], [R, t*.6+cup], [R*.95, t+cup], [R*.89, t*.75+cup*.85], [R*.55, t*.55+cup*.3], [.004, t*.7]]
-    body = lathe("leaf", [0, 0, 0], prof if not cup else [[R*.25, 0], [R*.7, cup*.3], [R, cup], [R*.95, cup+t], [R*.68, cup*.3+t], [R*.25, t*.9], [.004, t*.8]], c)
-    k = [body]
+    if not cup:
+        body = [lathe("leaf", [0, 0, 0], [[R*.96, 0], [R*.99, t*.45], [R*.93, t*.75], [.004, t*.85]], c), torus("rim", [0, t*.72, 0], R*.945, t*.42, rim_c)]
+    else:
+        body = [shell("leaf", [[R*.25, 0], [R*.7, cup*.4], [R*.93, cup*.82], [R, cup+t]], t, c, floor=t*.8), torus("rim", [0, cup+t*.85, 0], R*.965, t*.42, rim_c)]
+    k = list(body)
     k += [ball(f"wave{i}", P(R*1.06*cs(q), t/2+cup, R*1.06*sn(q)), P(R*.2, R*.6, R*.2), c, mode="sub", blend=R*.05) for i, q in enumerate(360*(j+.5)/waves for j in range(waves)) if 25 < q < 335]
     k += [rod(f"vein{i}", [0, t*.82, 0], P(R*.84*cs(q), t*.7+cup*.82, R*.84*sn(q)), R*.014, "#9cc653", round_=1) for i, q in enumerate(range(30, 340, 30))] if not cup else \
          [bent(f"vein{i}", [(0, t*.85, 0), (R*.45*cs(q), t+cup*.14, R*.45*sn(q)), (R*.9*cs(q), t*.9+cup*.82, R*.9*sn(q))], R*.016, "#9cc653", f=R*.2, seg=3) for i, q in enumerate(range(30, 340, 36))]
@@ -175,6 +183,7 @@ def pad(n, R, at, yaw, y_edge=.012, c="#6fa238", rim_c="#8a9a3a", gap=26, waves=
     return grp(n, k, at=P(*at), rotate=[0, yaw, 0])
 def two_tone(n, L, W, T, d, base, tip, cut=.6):
     """Pointed petal with a coloured end: the tip is the same petal, a hair proud, kept beyond cut*L."""
+    T, d = T*1.35, d*.9
     cap = petal(L*1.012, W*1.03, T*1.3, d*1.03, tip, point=True)
     cap += [ball("keep", P(L*1.05, 0, 0), P(L*(1.05-cut)*2, 8*d, W*1.5), tip, mode="intersect", blend=T*.6)]
     return [grp(n + "_base", petal(L, W, T, d, base, point=True)), grp(n + "_tip", cap)]
@@ -216,8 +225,8 @@ def water_lily():
     W = "#f8f6ee"
     k = [ball("cushion", [0, .006, 0], [.06, .03, .06], "#e9e4c8")]
     k += whorl("p1", 10, 8, .016, .006, lambda i: petal(.108, .045, .007, .012, W, point=True), jit=4)
-    k += whorl("p2", 9, 34, .018, .012, lambda i: petal(.092, .042, .007, .013, "#fffdf6", point=True), a0=20)
-    k += whorl("p3", 7, 62, .020, .016, lambda i: petal(.072, .035, .007, .012, W, point=True), a0=6)
+    k += whorl("p2", 9, 34, .018, .012, lambda i: petal(.092, .042, .0085, .013, "#fffdf6", point=True), a0=20)
+    k += whorl("p3", 7, 62, .016, .013, lambda i: petal(.072, .035, .009, .012, W, point=True), a0=6)
     k += [rod(f"stamen{i}", P(.008*cs(q), .016, .008*sn(q)), P((.022+.008*(i % 2))*cs(q), .064-.008*(i % 2), (.022+.008*(i % 2))*sn(q)), .004, "#f7cf1c" if i % 2 else "#f2b90c", round_=1) for i, q in enumerate(range(0, 360, 24))]
     fl = [at_("bloom", k, .045, .014, .01)]
     lv = [pad("left", .125, (-.095, 0, .035), 195), pad("back", .105, (.085, 0, -.065), 35, c="#5b9334")]
@@ -235,54 +244,56 @@ def lily_pad():
 
 
 # ---------------------------------------------------------------- carnation, marigold, pansy, petunia, hibiscus
+def frill(L, W, c):
+    return [ball("b", P(L/2, 0, 0), P(L, .01, W), c), ball("nick", P(L*1.0, 0, 0), P(L*.22, .03, W*.2), c, mode="sub")]
 def carn_head():
     A, B, C = "#ee6f95", "#f792b1", "#e45a82"
-    k = [ball("heart", [0, .012, 0], [.032, .026, .032], C)]
-    k += whorl("p1", 9, 10, .006, .002, lambda i: petal(.043, .032, .005, .007, A, notch=True), jit=10)
-    k += whorl("p2", 8, 34, .006, .006, lambda i: petal(.038, .031, .005, .007, B, notch=True), a0=21, jit=-9)
-    k += whorl("p3", 7, 58, .005, .010, lambda i: petal(.031, .026, .005, .006, A if i % 2 else C, notch=True), a0=8)
-    k += whorl("p4", 4, 80, .003, .013, lambda i: petal(.024, .022, .005, .005, B, notch=True), a0=40)
+    k = [ball("heart", [0, .012, 0], [.032, .028, .032], C)]
+    k += whorl("p1", 7, 10, .006, .002, lambda i: [grp("f", frill(.045, .038, A))], jit=10)
+    k += whorl("p2", 6, 37, .006, .007, lambda i: [grp("f", frill(.04, .035, B))], a0=26, jit=-9)
+    k += whorl("p3", 5, 64, .005, .012, lambda i: [grp("f", frill(.032, .029, A if i % 2 else C))], a0=8)
     return k
 
 
 @piece("carnation")
 def carnation():
     # 45 cm: five ruffled pink blooms on jointed stems with long calyx tubes, buds, narrow blue-green leaves
-    BG, BG2 = "#5f8f7c", "#487563"
+    BG, BG2 = "#79ad98", "#5e9380"
     fl, st, lv = [], [], []
     for i, (x, y, z, tl, yw) in enumerate([(.02, .42, -.02, 30, 0), (-.14, .31, .04, 50, -35), (.16, .34, .01, 48, 35), (.02, .235, .11, 62, 5), (-.07, .37, -.09, 35, 215)]):
-        fl.append(head(f"bloom{i}", carn_head(), (x, y, z), tl, yw))
+        fl.append(head(f"bloom{i}", [grp("big", carn_head(), size=1.35)], (x, y, z), tl, yw))
         st.append(head(f"calyx{i}", [lathe("t", [0, -.040, 0], [[.0065, 0], [.011, .012], [.012, .030], [.017, .045]], "#6d9c76")], (x, y, z), tl, yw))
         dx, dz = sn(yw)*sn(tl)*.032, cs(yw)*sn(tl)*.032
-        st.append(stem(f"stem{i}", [(x*.15, .02, z*.15), (x*.5, y*.5, z*.5), (x-dx, y-.036*cs(tl), z-dz)], .0052, BG))
+        st.append(stem(f"stem{i}", [(x*.15, .02, z*.15), (x*.5, y*.5, z*.5), (x-dx, y-.036*cs(tl), z-dz)], .0043, BG))
         st.append(ball(f"node{i}", P(x*.5, y*.5, z*.5), .016, BG2))
         for s in (1, -1):
-            lv.append(leaf(f"nl{i}_{s}", .085, .014, .006, BG, (x*.5, y*.5, z*.5), -90*s + i*40, 48, rib=BG))
+            lv.append(oval(f"nl{i}_{s}", .085, .018, .0085, BG, (x*.5, y*.5, z*.5), -90*s + i*40, 48, rib=None))
     for i, (x, y, z) in enumerate([(.11, .42, -.03), (-.13, .39, .0), (.11, .25, .07), (-.035, .33, .04)]):
-        st.append(stem(f"bstem{i}", [(x*.2, .02, z*.2), (x*.6, y*.6, z*.6), (x, y, z)], .0045, BG))
+        st.append(stem(f"bstem{i}", [(x*.2, .02, z*.2), (x*.6, y*.6, z*.6), (x, y, z)], .004, BG))
         st.append(lathe(f"bt{i}", [x, y-.006, z], [[.005, 0], [.012, .014], [.011, .032], [.005, .043]], "#6d9c76"))
         if i < 3: fl.append(lathe(f"tip{i}", [x, y+.03, z], [[.006, 0], [.011, .012], [.008, .024], [.003, .028]], "#ee6f95"))
     r = random.Random(2)
-    for i in range(30):
+    for i in range(15):
         q = i*137.5; out = r.uniform(.07, .17); h = r.uniform(.07, .2)
-        lv.append(blade(f"leaf{i}", [(.008, .012), (out*.3, h*.72), (out*.7, h), (out, h*r.uniform(.72, 1.12))], .015, .006, BG if i % 3 else BG2, q))
+        lv.append(blade(f"leaf{i}", [(.008, .012), (out*.3, h*.72), (out*.7, h), (out, h*r.uniform(.72, 1.12))], .02, .0078, BG if i % 3 else BG2, q))
     return "Carnations: five fringed pink blooms in long green calyces, buds, narrow blue-green leaves, a heap of earth", [
         layer("Flower", "flower", fl, rough=.6), layer("Herb", "herb", st), layer("Leaf", "leaf", lv, rough=.7), mound(.12, .035)], GARDEN
 
 
 def mari_head():
-    A, B, C = "#f08a0c", "#f9a61a", "#de6f06"
-    k = [ball("heart", [0, .013, 0], [.044, .034, .044], C)]
-    k += whorl("p1", 11, 2, .010, .002, lambda i: petal(.036, .027, .006, .008, A))
-    k += whorl("p2", 9, 27, .008, .007, lambda i: petal(.033, .027, .006, .008, B), a0=17)
-    k += whorl("p3", 8, 50, .006, .012, lambda i: petal(.029, .025, .006, .008, A), a0=5)
-    k += whorl("p4", 5, 74, .004, .016, lambda i: petal(.024, .022, .006, .007, B), a0=30)
+    A, B, C = "#f08a0c", "#fba81c", "#de6a06"
+    k = [ball("heart", [0, .013, 0], [.042, .034, .042], C)]
+    def lobe(L, W, c): return [ball("b", P(L/2, 0, 0), P(L, .0105, W*1.18), c)]
+    k += whorl("p1", 8, 4, .010, .002, lambda i: lobe(.036, .025, A if i % 2 else C))
+    k += whorl("p2", 7, 32, .008, .008, lambda i: lobe(.033, .024, B), a0=17)
+    k += whorl("p3", 5, 58, .006, .013, lambda i: lobe(.029, .022, A), a0=5)
+    k += whorl("p4", 3, 78, .004, .017, lambda i: lobe(.023, .02, B), a0=30)
     return k
 def pinnate(n, at, yaw, pitch, L):
     """Ferny leaf: a stalk with pairs of small pointed leaflets."""
-    k = [rod("stalk", [0, 0, 0], [L, 0, 0], .0035, STEM, round_=1), leaf("end", L*.3, L*.11, .006, GREEN, (L*.93, 0, 0), 0, 0)]
-    for j, u in enumerate((.3, .52, .74)):
-        k += [leaf(f"l{j}_{s}", L*(.32-.03*j), L*.11, .006, GREEN if j % 2 else DARK, (L*u, 0, 0), 52*s, 0) for s in (1, -1)]
+    k = [rod("stalk", [0, 0, 0], [L, 0, 0], .0035, STEM, round_=1), oval("end", L*.3, L*.11, .006, GREEN, (L*.93, 0, 0), 0, 0, rib=None)]
+    for j, u in enumerate((.36, .66)):
+        k += [oval(f"l{j}_{s}", L*(.36-.04*j), L*.14, .006, GREEN if j % 2 else DARK, (L*u, 0, 0), 52*s, 0, rib=None) for s in (1, -1)]
     return put(n, k, at, yaw, pitch)
 
 
@@ -299,7 +310,7 @@ def marigold():
         st.append(lathe(f"bt{i}", [x, y-.005, z], [[.005, 0], [.014, .014], [.012, .034]], STEM))
         fl.append(lathe(f"tip{i}", [x, y+.026, z], [[.011, 0], [.012, .012], [.005, .022]], "#f9a61a"))
     r = random.Random(6)
-    for i in range(20):
+    for i in range(11):
         q = i*137.5 + 20; y = .035 + .11*(i % 4)/3
         out = .05 if i % 4 < 2 else .025
         lv.append(pinnate(f"fern{i}", (out*.3*cs(q), y, -out*.3*sn(q)), q, r.uniform(2, 30), r.uniform(.11, .16)))
@@ -311,7 +322,7 @@ def marigold():
 def pansy_head(top, side, low, blotch=True):
     """Flat face toward +y; the flower's upper side is toward -z. 7 cm across."""
     def lobe(n, x, z, w, l, y, c, turn=0):
-        return ball(n, P(x, y, z), P(w, .010, l), c, rotate=[0, turn, 0])
+        return ball(n, P(x, y, z), P(w, .012, l), c, rotate=[0, turn, 0])
     k = [lobe("t1", -.012, -.019, .037, .039, -.003, top, 18), lobe("t2", .013, -.017, .037, .039, -.001, top, -18),
          lobe("s1", -.020, .002, .037, .034, .002, side), lobe("s2", .020, .002, .037, .034, .003, side),
          grp("lip", [lobe("low", 0, .018, .048, .036, .0055, low), ball("nick", [0, .0055, .039], [.009, .03, .008], low, mode="sub", blend=.002)])]
@@ -345,10 +356,10 @@ def pansy():
 
 def petunia_head(c, deep):
     """Fluted trumpet facing +y, 6 cm across, five soft lobes."""
-    fun = shell("funnel", [[.0065, -.036], [.008, -.018], [.012, -.008], [.022, .000], [.033, .005]], .0042, c, floor=.008, inside=c)
-    nicks = [ball(f"nick{i}", P(.037*cs(72*i+36), .004, .037*sn(72*i+36)), [.016, .04, .016], c, mode="sub", blend=.006) for i in range(5)]
+    fun = shell("funnel", [[.0065, -.036], [.008, -.018], [.012, -.008], [.022, .000], [.033, .005]], .0078, c, floor=.01, inside=c)
+    nicks = [ball(f"nick{i}", P(.037*cs(72*i+36), .004, .037*sn(72*i+36)), [.014, .04, .014], c, mode="sub") for i in range(5)]
     k = [grp("bell", [fun, *nicks])]
-    k += [rod(f"rib{i}", [0, -.008, 0], P(.027*cs(72*i), .0032, .027*sn(72*i)), .0017, deep, round_=1) for i in range(5)]
+    k += [rod(f"rib{i}", [0, -.008, 0], P(.026*cs(72*i), .002, .026*sn(72*i)), .0024, deep, round_=1) for i in range(5)]
     k += [ball("throat", [0, -.014, 0], [.019, .01, .019], "#2e0a45"), ball("eye", [0, -.008, 0], .006, "#f2df7a")]
     return k
 
@@ -381,16 +392,15 @@ def petunia():
 
 
 def hib_head():
-    R, R2, D = "#e73436", "#f04a44", "#8e0c22"
+    R, R2, D = "#e73436", "#f4524a", "#8e0c22"
     k = [ball("heart", [0, .004, 0], [.03, .022, .03], D)]
     for i in range(5):
         a = 72*i+54
-        pt = [grp("p", petal(.082, .078, .007, .014, R if i % 2 else R2)+[ball("nick", [.086, .006, .004], [.014, .05, .012], R, mode="sub", blend=.006)]),
-              grp("eye", petal(.038, .034, .007, .0105, D), at=[-.001, .0016, 0])]
-        pt += [rod(f"v{j}", [.022, -.003, 0], [.062, -.001, z], .0014, "#c41c2c", round_=1) for j, z in enumerate((-.017, 0, .017))]
-        k.append(put(f"petal{i}", pt, (.004*cs(a), .001*i, -.004*sn(a)), a, 17))
+        pt = [ball("p", [.04, .001, 0], [.082, .011, .076], R if i % 2 else R2), ball("eye", [.017, .006, 0], [.036, .008, .028], D)]
+        pt += [rod(f"v{j}", [.025, .001, 0], [.06, .001, z], .002, "#b81428", round_=1) for j, z in enumerate((0,))]
+        k.append(put(f"petal{i}", pt, (.004*cs(a), .001*i, -.004*sn(a)), a, 19))
     k += [stem("column", [(0, .005, 0), (0, .05, .002), (0, .092, .012)], .006, "#e8606a")]
-    k += [ball(f"pollen{i}", P(.008*cs(q), .058+.0045*i, .004+.008*sn(q)+.0005*i), .0095, "#f6bd1c") for i, q in enumerate(range(0, 1000, 100))]
+    k += [ball(f"pollen{i}", P(.008*cs(q), .058+.0045*i, .004+.008*sn(q)+.0005*i), .0095, "#f6bd1c") for i, q in enumerate(range(0, 700, 100))]
     k += [ball(f"stigma{i}", P(.008*cs(q), .097, .013+.008*sn(q)), .0095, "#c0102a") for i, q in enumerate(range(0, 360, 72))]
     return k
 
@@ -406,14 +416,14 @@ def hibiscus():
         st.append(stem(f"stem{i}", [(x*.1, .02, z*.1), (x*.4, y*.55, z*.35), (x-dx, y-.014, z-dz)], .0105, "#6a6a30"))
         st.append(head(f"calyx{i}", [lathe("t", [0, -.03, 0], [[.008, 0], [.017, .012], [.022, .028]], DARK)], (x, y, z), tl, yw))
     r = random.Random(21)
-    for i in range(64):
-        y = .10 + .42*(i % 16)/15 + r.uniform(-.03, .03); q = i*137.5
+    for i in range(30):
+        y = .10 + .42*(i % 10)/9 + r.uniform(-.03, .03); q = i*137.5
         R = .19*(1-max(0, y-.36)*1.9) * r.uniform(.6, 1.05)
         x, z = R*cs(q), -R*sn(q)
-        lv.append(leaf(f"leaf{i}", r.uniform(.1, .125), .072, .009, GREEN if i % 3 else DARK, (x*.7, y, z*.7), q, r.uniform(-8, 30), roll=r.uniform(8, 30)*(1 if z > 0 else -1)))
+        lv.append(oval(f"leaf{i}", r.uniform(.12, .145), .09, .009, GREEN if i % 3 else DARK, (x*.7, y, z*.7), q, r.uniform(-8, 30), roll=r.uniform(8, 30)*(1 if z > 0 else -1)))
         st.append(rod(f"lstem{i}", [x*.15, y*.65, z*.15], P(x*.72, y, z*.72), .006, "#587a2c", round_=1))
     for i, (x, y, z) in enumerate([(-.11, .62, .0), (-.14, .57, -.05), (.0, .57, .05)]):
-        lv.append(leaf(f"tipleaf{i}", .09, .056, .008, LIGHT, (x, y, z), 180*i+20, 40))
+        lv.append(oval(f"tipleaf{i}", .09, .056, .008, LIGHT, (x, y, z), 180*i+20, 40))
         st.append(stem(f"tstem{i}", [(0, .1, 0), (x*.5, y*.65, z*.5), (x, y, z)], .007, "#587a2c"))
     return "Hibiscus: a leafy shrub with five broad red flowers, dark throats and long stamen columns", [
         layer("Flower", "flower", fl, rough=.55), layer("Leaf", "leaf", lv, rough=.55), layer("Wood", "log", st), mound(.17, .045)], GARDEN
@@ -468,7 +478,7 @@ def horse_jump():
             blooms.append(grp(f"fl{s}_{i}", [ball(f"p{j}", P(.022*cs(72*j), 0, .022*sn(72*j)), [.038, .024, .038], "#ee7fa4" if i % 3 else "#f8c7d6") for j in range(5)] + [ball("eye", [0, .01, 0], .026, "#f4c526")], at=P(x, y, z), rotate=[30, 0, 0]))
     return "Show jump: two white wings with wooden slats and little flags, three red and white poles in cups, flower boxes at their feet", [
         layer("Lumber", "lumber", wing + poles_w, finish="painted"), layer("Lumber_red", "lumber", poles_r, finish="painted"), layer("Wood", "lumber", slats[:] + boxes),
-        layer("Cloth", "cloth", flags), layer("Soil", "soil", soil), layer("Leaf", "leaf", leaves), layer("Flower", "flower", blooms)], {"setting": ["farm", "sport"]}
+        layer("Cloth", "cloth", flags), layer("Soil", "soil", soil), layer("Leaf", "leaf", leaves), layer("Flower", "flower", blooms)], {"setting": ["farm"]}
 
 
 # ---------------------------------------------------------------- plow
@@ -522,17 +532,17 @@ def seed_bag():
     cord = [torus("tie", [0, .405, 0], .176, .009, CORD), ball("knot", [.085, .405, .157], [.038, .03, .03], CORD),
             bent("end1", [(.085, .405, .165), (.10, .34, .185), (.096, .25, .213)], .008, CORD, f=.04), bent("end2", [(.088, .41, .162), (.135, .37, .162), (.155, .29, .17)], .008, CORD, f=.04),
             ball("tassel1", [.096, .245, .213], [.022, .032, .022], CORD), ball("tassel2", [.155, .285, .17], [.022, .032, .022], CORD)]
-    heap = [lathe("heap", [0, 0, 0], [[.148, .43], [.148, .478], [.11, .51], [.05, .528], [.004, .533]], G2)]
+    heap = [lathe("heap", [0, 0, 0], [[.148, .43], [.148, .505], [.11, .552], [.05, .578], [.004, .585]], G2)]
     r = random.Random(3)
     for i in range(110):
         d = .148*math.sqrt((i+.5)/110); q = i*137.5
-        y = .537 - d*d*2.6
+        y = .589 - d*d*3.6
         heap.append(ball(f"seed{i}", P(d*cs(q), y, d*sn(q)), [.027, .014, .018], G if i % 3 else "#e8c272", rotate=[r.uniform(-20, 20), r.uniform(0, 180), r.uniform(-20, 20)]))
     for i, (x, z) in enumerate([(.19, .17), (.215, .185), (.235, .165), (.22, .21), (.255, .19), (.19, .205), (.27, .165), (.245, .22), (.28, .205), (.205, .235), (.17, .19), (.305, .18)]):
         heap.append(ball(f"spill{i}", [x, .007, z], [.034, .016, .025], G if i % 3 else G2, rotate=[0, 47*i, 0]))
     heap.append(ball("spill_up", [.228, .018, .188], [.032, .016, .024], G, rotate=[10, 20, 12]))
     return "Seed bag: open jute sack with a rolled top and tied cord, heaped with golden grain, a few seeds spilled at its foot", [
-        layer("Canvas", "canvas", body + roll, rough=.95, hollow=True), layer("Rope", "rope", cord), layer("Rice_seed", "rice", heap, rough=.6)], {"setting": ["farm", "garden"], "contents": ["seed"]}
+        layer("Canvas", "canvas", body + roll, rough=.95, hollow=True), layer("Rope", "rope", cord), layer("Rice_seed", "rice", heap, rough=.6)], {"setting": ["farm", "garden"]}
 
 
 @piece("fertilizer_bag")
@@ -555,22 +565,22 @@ def fertilizer_bag():
         y = .210 + .026*i
         panel += [bx(f"sl{i}", -.121, -.114, y-.008, y+.008, .097, .104, S_), bx(f"sr{i}", .114, .121, y-.008, y+.008, .097, .104, S_)]
     return "Fertilizer bag: closed pillow-shaped paper sack with a folded stitched top and a blank sewn panel", [
-        layer("Paper", "paper", body + top), layer("Paper_panel", "paper", panel), layer("Cotton", "cotton", stitch)], {"setting": ["farm", "garden"], "contents": ["fertilizer"]}
+        layer("Paper", "paper", body + top), layer("Paper_panel", "paper", panel), layer("Cotton", "cotton", stitch)], {"setting": ["farm", "garden"]}
 
 
 @piece("scythe")
 def scythe():
     # snath 1.65 m, blade 0.85 m: S-bent wooden shaft, two grips, long crescent blade set at its top
     WOOD, DW, ST, IR = "#a36a38", "#86522a", "#b9bdc2", "#6f7276"
-    snath = [spl("snath", [[-.02, .03, 0, .030], [.10, .30, 0, .026], [.27, .62, 0, .027], [.36, .95, 0, .027], [.45, 1.25, 0, .027], [.55, 1.45, 0, .029]], WOOD),
+    snath = [spl("snath", [[-.02, .03, 0, .030], [.17, .27, 0, .026], [.28, .60, 0, .027], [.31, .95, 0, .027], [.42, 1.26, 0, .027], [.55, 1.45, 0, .029]], WOOD),
              ball("butt", [-.022, .030, 0], [.066, .066, .066], DW)]
     grips = []
-    for i, (x, y, dx, dz) in enumerate([(.285, .66, -.05, .17), (.115, .33, -.04, .16)]):
+    for i, (x, y, dx, dz) in enumerate([(.29, .66, -.05, .17), (.19, .33, -.04, .16)]):
         grips += [rod(f"grip{i}", [x, y, 0], [x+dx, y+.02, dz], .021, DW, round_=1), ball(f"end{i}", [x+dx, y+.02, dz], .052, DW), torus(f"ferrule{i}", [x, y, 0], .03, .008, IR)]
     collar = [rod("collar", [.515, 1.385, 0], [.565, 1.485, 0], .042, IR), rod("ring", [.51, 1.375, 0], [.522, 1.40, 0], .047, "#55585c")]
     # crescent: tang at the collar (x .55), the point far to the left and low
     R = .80; cx, cy = .06, .74
-    edge = horn("blade", [cx, cy, 0], R, .125, .012, 53, 116, .018, ST)
+    edge = horn("blade", [cx, cy, 0], R, .155, .012, 53, 116, .018, ST)
     spine = horn("spine", [cx, cy, 0], R+.004, .026, .012, 53, 114, .030, IR)
     tang = [rod("tang", [.545, 1.45, 0], P(cx+(R-.055)*cs(55), cy+(R-.055)*sn(55), 0), .022, IR, round_=1)]
     return "Scythe: bent wooden snath with two grips, a long curved steel blade with a stiffening back at its top", [
@@ -579,12 +589,12 @@ def scythe():
 
 # ---------------------------------------------------------------- repair: lemon meringue pie
 def swirl(n, s, hand):
-    """One curl of meringue along +y: a fat foot drawn up and hooked over, its thin end toasted."""
-    pts = [[0, -.004, 0, .0165*s], [.001, .012*s, 0, .0105*s], [.008*s, .021*s, .003*s*hand, .0052*s], [.019*s, .0215*s, .010*s*hand, .0019*s]]
-    W, T = "#fdf8ea", "#d9963f"
-    mid = [(pts[2][i]+pts[3][i])/2 for i in range(4)]
-    toast = [[*pts[2][:3], pts[2][3]*1.05], [mid[0], mid[1]+.0006*s, mid[2], mid[3]*1.14], [*pts[3][:3], pts[3][3]*1.2]]
-    return [fine("curl", [spl("c", pts, W)], 10), fine("toast", [spl("t", toast, T, blend=.0012)], 10)]
+    """One curl of meringue along +y: a broad foot drawn up and hooked over, its thin end toasted."""
+    pts = [[0, -.008*s, 0, .019*s], [.001, .009*s, 0, .0115*s], [.008*s, .0175*s, .003*s*hand, .0052*s], [.020*s, .0175*s, .011*s*hand, .0016*s]]
+    W, T = "#fdf8ea", "#d9a152"
+    mid = [pts[2][i]*.8+pts[3][i]*.2 for i in range(4)]
+    toast = [[mid[0], mid[1]+.0004*s, mid[2], mid[3]*1.04], [*pts[3][:3], pts[3][3]*1.15]]
+    return [fine("curl", [spl("c", pts, W)], 10), fine("toast", [spl("t", toast, T, blend=.01)], 10)]
 
 
 @piece("lemon_meringue_pie")
@@ -593,15 +603,15 @@ def lemon_meringue_pie():
     W = "#fdf8ea"
     mnd = [lathe("mound", [0, 0, 0], [[.088, .038], [.096, .046], [.084, .060], [.058, .073], [.03, .081], [.003, .084]], W)]
     def ringof(n, count, R, y, lean, s, a0, hand, turn):
-        return around(n, count, R, y, lambda i: [grp("lean", [grp("spin", swirl("s", s*(1 if i % 2 else .9), hand), rotate=[0, turn, 0])], rotate=[0, 0, -lean])], a0=a0)
-    mnd.append(grp("crown", swirl("s", 1.3, 1), at=[0, .080, 0], rotate=[0, 30, 0]))
-    mnd += ringof("a", 5, .030, .077, 18, 1.12, 10, 1, -80)
-    mnd += ringof("b", 9, .056, .065, 36, 1.12, 0, -1, 80)
-    mnd += ringof("c", 14, .078, .050, 52, 1.0, 13, 1, -80)
+        return [grp(f"{n}{i}", [grp("lean", [grp("spin", swirl("s", s*(1 if i % 2 else .9), hand), rotate=[0, turn, 0], blend=.003)], rotate=[0, 0, -lean], blend=.009)], at=P(R*cs(q), y, R*sn(q)), rotate=[0, -q, 0], blend=.009) for i, q in enumerate(a0+360*j/count for j in range(count))]
+    mnd.append(grp("crown", swirl("s", 1.4, 1), at=[0, .080, 0], rotate=[0, 30, 0], blend=.009))
+    mnd += ringof("a", 5, .030, .077, 20, 1.3, 10, 1, -80)
+    mnd += ringof("b", 9, .056, .065, 40, 1.3, 0, -1, -95)
+    mnd += ringof("c", 14, .078, .050, 60, 1.12, 13, 1, -80)
     dmat = "clear_glass"
     return "Lemon meringue pie: a domed mound of soft curled meringue with toasted tips over yellow curd in a glass dish", [
         layer("Glass", dmat, dish("#dfe4dc")), layer("Bread", "bread", [rim()], rough=.6), layer("Fruit_filling", "fruit", [filling("#f2c531", .046)], rough=.3),
-        layer("Sugar_meringue", "sugar", [grp("meringue", mnd, blend=.0045)], rough=.6)], dict(KIT)
+        layer("Sugar_meringue", "sugar", [grp("meringue", mnd, blend=.008)], rough=.6)], dict(KIT)
 
 
 run(__file__)
