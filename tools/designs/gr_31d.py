@@ -96,11 +96,11 @@ def trellis():
     for i, st in enumerate(stems):
         vine.append(spl(f"stem{i}", [[*p, .016-.006*j/len(st)] for j, p in enumerate(st)], "#6a5a32"))
         for a, b in zip(st, st[1:]):
-            for t in (.15, .5, .82):
+            for t in (.1, .3, .5, .7, .9):
                 x, y, z = (a[q]+(b[q]-a[q])*t for q in range(3))
                 if y < .08: y = .1
                 side = 1 if k % 2 else -1
-                leaves.append(leaf(f"leaf{k}", x+side*.045, y+.01*((k % 3)-1), z+.008, .085+.012*(k % 3), k)); k += 1
+                leaves.append(leaf(f"leaf{k}", x+side*.045, y+.01*((k % 3)-1), z+.008, .1+.014*(k % 3), k)); k += 1
                 if k % 3 == 0: leaves.append(leaf(f"tip{k}", x-side*.04, y+.05, z+.004, .07, k+1))
     return "Trellis 1.85 m: two posts, diagonal lattice of chunky laths, ivy on three stems", [layer("Wood", "lumber", frame), layer("Leaf", "leaf", vine+leaves[:78])]
 
@@ -140,7 +140,7 @@ def garden_arch():
             z = (Z+.035 if i % 3 else rnd.uniform(-.2, .2)) if i % 4 != 3 else -Z-.02
             if i % 3 == 0 and not .28 < t < .72: z = Z+.035
             if i % 3 == 0 and .28 < t < .72: o = .055
-            leaves.append(leaf(f"leaf{i}", x+ox*o*(1 if i % 2 else .5), max(y+oy*o*.7, .07), z, .11, i))
+            leaves.append(leaf(f"leaf{i}", x+ox*o*(1 if i % 2 else .5), max(y+oy*o*.7, .07), z, .13, i))
     pink = ["#e59aa6", "#f0b9bd", "#d97f92"]
     for i in range(20):
         t = .1+.8*i/19; x, y, ox, oy = on(t)
@@ -150,23 +150,23 @@ def garden_arch():
     return "Garden arch 2.2 m: two arched frames, side lattice, climbing roses with pink blooms", [layer("Wood", "lumber", s), layer("Leaf", "leaf", vine+leaves), layer("Flower", "flower", flowers)]
 
 
-def slab(n, x, z, kind, yaw, c, y=.02, h=.05):
-    """Flat irregular flagstone, one of five outlines."""
-    shapes = [[(0, 0, .2), (.11, .04, .14), (-.12, -.03, .13), (.02, -.11, .12)], [(-.08, 0, .17), (.09, .02, .17), (0, .08, .13)], [(0, 0, .19), (.1, -.09, .11), (-.09, .1, .12), (-.1, -.07, .12)],
-              [(.06, .03, .18), (-.1, -.02, .15), (.01, -.09, .13), (-.03, .09, .1)], [(0, .02, .21), (-.13, .06, .1), (.13, -.05, .11)]][kind]
-    return grp(n, [cyl(f"c{i}", [px, 0, pz], r, h, c, round=.35, blend=.025 if i else 0) for i, (px, pz, r) in enumerate(shapes)], at=P(x, y+h/2, z), rotate=[0, yaw, 0])
+def slab(n, x, z, kind, yaw, c, h=.06):
+    """Flat flagstone with an irregular straight-broken edge, one of five outlines."""
+    pts = [[(-.24, -.06), (-.12, -.19), (.14, -.17), (.26, -.02), (.17, .16), (-.1, .19)], [(-.22, -.14), (.04, -.2), (.22, -.11), (.21, .09), (.03, .18), (-.21, .1)],
+           [(-.26, .02), (-.17, -.15), (.09, -.19), (.23, -.06), (.2, .13), (-.01, .2), (-.18, .15)], [(-.2, -.17), (.17, -.18), (.25, .03), (.08, .17), (-.23, .13)],
+           [(-.23, -.1), (.01, -.19), (.25, -.08), (.16, .15), (-.06, .17), (-.24, .07)]][kind]
+    return poly(n, pts, -h/2, h/2, c, soft=.022, at=P(x, .012+h/2, z), rotate=[90, yaw, 0])
 
 
 @piece("stepping_stones")
 def stepping_stones():
-    # 1.4 x 2.6 m: eight flagstones on a thin bed of earth
-    at = [(-.05, 1.05), (-.42, .58), (.36, .46), (.02, .08), (-.34, -.3), (.34, -.4), (-.02, -.75), (.38, -1.1)]
+    # 1.3 x 2.7 m: eight flagstones on a thin bed of earth
+    at = [(-.08, 1.05), (-.36, .58), (.28, .46), (-.02, .05), (-.3, -.34), (.28, -.42), (-.04, -.8), (.3, -1.14)]
     stones = [slab(f"stone{i}", x, z, i % 5, i*67, ["#b7a98e", "#a99d86", "#c0b298", "#ad9f84", "#b3a793"][i % 5]) for i, (x, z) in enumerate(at)]
-    bed = []
-    for i, (a, b) in enumerate(zip(at, at[1:])):
-        bed.append(rod(f"bed{i}", [a[0], -.02, a[1]], [b[0], -.02, b[1]], .09, "#6f5c46"))
-    bed = [grp("strip", bed+[cyl(f"patch{i}", [x, .011, z], .25, .022, "#6f5c46") for i, (x, z) in enumerate(at)]+[bx("flat", -2, 2, -.2, 0, -2, 2, "#6f5c46", mode="sub")])]
-    return "Stepping stones: eight flagstones of five shapes on a thin earth bed", [layer("Soil", "soil", bed), layer("Stone", "stone", stones)]
+    C = "#77664f"
+    bed = [rod(f"bed{i}", [a[0]*.5, -.3, a[1]], [b[0]*.5, -.3, b[1]], .38, C, round_=1) for i, (a, b) in enumerate(zip(at, at[1:]))]
+    bed = [grp("strip", bed+[bx("under", -2, 2, -1, 0, -2.5, 2.5, C, mode="sub"), bx("over", -2, 2, .02, 1, -2.5, 2.5, C, mode="sub")])]
+    return "Stepping stones: eight flagstones of five outlines on a thin earth bed", [layer("Soil", "soil", bed), layer("Stone", "stone", stones)]
 
 
 @piece("garden_path")
@@ -191,16 +191,16 @@ def garden_path():
 
 
 def rock(n, x, y, z, kind, yaw, s=1.0):
-    """Boulder of five kinds: a rounded block with a second lump grown into it."""
-    a, b = [((.4, .2, .28), (.22, .18, .22)), ((.32, .22, .3), (.26, .14, .2)), ((.46, .16, .26), (.18, .2, .2)), ((.28, .2, .26), (.2, .16, .24)), ((.36, .24, .24), (.24, .14, .26))][kind]
-    lump = [(.1, .02, .03), (-.09, -.02, .04), (.12, .0, -.03), (-.07, .03, -.02), (.08, -.03, .05)][kind]
-    return grp(n, [box("block", [0, 0, 0], P(*[q*s for q in a]), ST[kind], round=.07*s), ball("lump", P(*[q*s for q in lump]), P(*[q*s for q in b]), ST[kind], blend=.05*s),
-                   box("facet", P(0, a[1]*s*.93, 0), P(1*s, a[1]*s, 1*s), ST[kind], rotate=[6-3*kind, 0, 3*kind-6], mode="sub", blend=.015)], at=P(x, y, z), rotate=[0, yaw, 0])
+    """Rounded boulder of five kinds: two or three ovals grown into each other."""
+    a, b = [((.42, .25, .3), (.24, .2, .24)), ((.34, .27, .31), (.27, .17, .21)), ((.47, .21, .28), (.2, .22, .2)), ((.31, .24, .28), (.22, .19, .25)), ((.38, .29, .26), (.25, .17, .27))][kind]
+    lump = [(.11, .025, .035), (-.1, -.02, .045), (.13, .0, -.035), (-.08, .035, -.025), (.09, -.025, .05)][kind]
+    mid = box("core", [0, -.01*s, 0], P(a[0]*.74*s, a[1]*.72*s, a[2]*.74*s), ST[kind], round=.07*s, blend=.05*s)
+    return grp(n, [ball("body", [0, 0, 0], P(*[q*s for q in a]), ST[kind]), mid, ball("lump", P(*[q*s for q in lump]), P(*[q*s for q in b]), ST[kind], blend=.035*s)], at=P(x, y, z), rotate=[0, yaw, 0])
 def tuft(n, x, y, z, h, seed, c="#7da043", k=9):
     rnd = random.Random(seed); out = []
     for i in range(k):
         a = 2*math.pi*i/k+rnd.uniform(-.3, .3); l = rnd.uniform(.08, .2); t = h*rnd.uniform(.65, 1)
-        out.append(spl(f"{n}{i}", [[x, y, z, .022], [x+l*.35*math.cos(a), y+t*.62, z+l*.35*math.sin(a), .018], [x+l*math.cos(a), y+t, z+l*math.sin(a), .009]], [c, "#94b24f", "#688c38"][i % 3]))
+        out.append(spl(f"{n}{i}", [[x, y, z, .022], [x+l*.35*math.cos(a), y+t*.62, z+l*.35*math.sin(a), .018], [x+l*math.cos(a), y+t, z+l*math.sin(a), .014]], [c, "#94b24f", "#688c38"][i % 3]))
     return out
 
 
@@ -316,7 +316,7 @@ def lawn_flamingo():
     for i, pts in enumerate((((-.24, .452), (-.14, .502), (-.01, .522)), ((-.19, .488), (-.08, .548), (.04, .56)), ((-.1, .565), (-.02, .602), (.07, .586)))):
         for g in (1, -1):
             zz = [.052, .108, .098] if i < 2 else [.082, .092, .07]
-            body.append(spl(f"feather{i}{g}", [[x, y, g*z, .009] for (x, y), z in zip(pts, zz)], PD, mode="sub", blend=.008))
+            body.append(spl(f"feather{i}{g}", [[x, y, g*z, .007] for (x, y), z in zip(pts, zz)], PD, mode="sub", blend=.008))
     bill = [spl("bill", [[.222, .866, 0, .026], [.256, .852, 0, .021], [.272, .824, 0, .018]], Y),
             spl("tip", [[.268, .834, 0, .019], [.281, .803, 0, .013], [.274, .767, 0, .0055]], K),
             ball("eye", [.203, .882, .03], .017, K, mirror="z")]
@@ -416,7 +416,7 @@ def rain_barrel():
 @piece("compost_bin")
 def compost_bin():
     # .8 m square at the foot, .9 high
-    A, B, C = "#3c4040", "#4a4f4f", "#2e3131"
+    A, B, C = "#596060", "#697070", "#454b4b"
     H, a0, a1 = .82, .39, .31
     half = lambda y: a0+(a1-a0)*y/H
     def frus(n, y0, y1, grow, c, **k):
@@ -450,12 +450,13 @@ def flowerpot():
         a = i*2.39996; rr = .17*math.sqrt((i+.5)/62); y = .325+.075*(1-(rr/.17)**2)+rnd.uniform(-.015, .025)
         x, z = rr*math.cos(a), rr*math.sin(a)
         leaves.append(ball(f"leaf{i}", P(x, y, z), [.04, .018, .085], LF[i % 3], rotate=[rnd.uniform(5, 40), round(90-math.degrees(a), 1), rnd.uniform(-25, 25)]))
-        if i % 3 == 0: stems.append(spl(f"sprig{i}", [[x*.3, .26, z*.3, .006], [x, y, z, .005]], "#5c7d36"))
+        stems.append(rod(f"sprig{i}", [x*.45, .265, z*.45], [x, y, z], .0035, "#5c7d36"))
     cols = ["#e2557c", "#f2efe6", "#ef8a2c", "#d8423c", "#f0b52e", "#f2efe6", "#e2557c"]
     spots = [(0, .535, .02), (-.075, .52, .055), (.08, .515, .045), (-.13, .48, .02), (.145, .465, .01), (-.03, .47, .15), (.075, .45, .14), (-.115, .435, .115), (.14, .42, .09),
              (-.02, .53, -.08), (.09, .5, -.085), (-.1, .49, -.085), (.01, .46, -.155), (-.17, .41, -.03), (.17, .4, -.04), (.02, .405, .175)]
     for i, (x, y, z) in enumerate(spots):
-        stems.append(spl(f"stem{i}", [[x*.25, .26, z*.25, .0065], [x*.75, (y+.27)/2+.03, z*.75, .0055], [x, y, z, .005]], "#5c7d36"))
+        y -= .022
+        stems.append(rod(f"stem{i}", [x*.5, .265, z*.5], [x, y, z], .0042, "#5c7d36"))
         tx, tz = math.degrees(math.atan(z*4)), -math.degrees(math.atan(x*4))
         head = [ball("petal", [.019, 0, 0], [.034, .009, .017], cols[i % 7])]
         heads.append(grp(f"head{i}", [grp(f"p{j}", head, rotate=[0, 45*j, 0]) for j in range(8)]+[ball("eye", [0, .006, 0], [.022, .016, .022], "#f2c32c" if cols[i % 7] != "#f0b52e" else "#7a4a20")],

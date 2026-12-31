@@ -31,18 +31,18 @@ def trough(n, path, w, t, h, c, rim=None):
     for i, (a, b) in enumerate(zip(path, path[1:])):
         a, b = A(a), A(b); L = float(np.linalg.norm(b-a))
         segs.append(grp(f"{n}_s{i}", [bx("floor", -w/2, w/2, -t, 0, -L/2-t*.6, L/2+t*.6, c, round=.15),
-                                      box("wall", P(w/2-t/2, h/2-t/2, 0), P(t, h, L+t*1.2), c, mirror="x")], at=P(*((a+b)/2)), rotate=frame_of(b-a)))
+                                      box("wall", P(w/2-t/2, h/2-t/2, 0), P(t, h, L+t*.55), c, mirror="x", round=.2)], at=P(*((a+b)/2)), rotate=frame_of(b-a)))
     rails = []
     for sg, nm in ((1, "l"), (-1, "r")):
         pts = [tuple(A(p)+s*sg*(w/2-t/2)+A((0, h-t/2, 0))) for p, s in zip(path, sides(path))]
         rails.append(bent(f"{n}_rail_{nm}", pts, t*.85, rim or c, f=.05, seg=2))
-    return grp(n, segs), rails
+    return grp(n, segs, blend=.012), rails
 
 # ---------------------------------------------------------------- roller blades
 @piece("roller_blades")
 def roller_blades():
     # one inline skate 30 cm long, 27 cm high, four 74 mm wheels; toe to +z
-    G, K, B, W, S_ = "#a6adb6", "#2c2f35", "#2f7fc4", "#e4e6e2", "#c3c7cc"
+    G, K, B, W, S_ = "#c9d0d8", "#454b55", "#3a93dc", "#e4e6e2", "#c3c7cc"
     def boot(n, d, c, extra=()):
         return grp(n, [spl("foot", [(0, .140, -.090, .050+d), (0, .132, -.025, .046+d), (0, .124, .045, .046+d), (0, .120, .105, .035+d)], c),
                        spl("cuff", [(0, .140, -.078, .050+d), (0, .205, -.070, .046+d), (0, .262, -.064, .048+d)], c, .02),
@@ -78,7 +78,7 @@ def roller_blades():
     return ("Inline skate 30 cm: hollow moulded boot with tongue, laces, cuff and instep straps with buckles, frame with four wheels and a heel brake",
             [layer("Plastic", "plastic", [shellg], hollow=True), layer("Plastic_trim", "plastic", [cap, cuffs, liner, insteps, tongue, lace_tongue, sole], hollow=True),
              layer("Plastic_accent", "plastic", [heel, swoosh, *laces], hollow=True), layer("Aluminium", "aluminium", [*plates, *buckles, arm]), layer("Rubber", "rubber", [brake]), *layers],
-            {"parts": parts, "setting": ["home", "park"]})
+            {"parts": parts, "setting": ["home", "playground"]})
 
 # ---------------------------------------------------------------- swim cap
 @piece("swim_cap")
@@ -93,7 +93,7 @@ def swim_cap():
     seam = dome("seam", .0014, D, [bx("keep", -.0022, .0022, 0, .3, -.2, .2, D, mode="intersect")])
     return ("Swim cap: thin stretched silicone dome with a rolled rim and a centre seam, empty",
             [layer("Rubber", "rubber", [dome("cap", 0, C), rim, seam], rough=.35, hollow=True)],
-            {"mount": "surface", "setting": ["home", "sport"], "worn": {"fits": "head", "at": [0, round(lift, 3), 0], "size": .175}})
+            {"mount": "surface", "setting": ["home", "bath"], "sockets": {"worn": {"fits": "head", "at": [0, round(lift, 3), 0], "size": .175}}})
 
 # ---------------------------------------------------------------- playground
 @piece("playground")
@@ -105,11 +105,11 @@ def playground():
     deck = [bx("deck", -.62, .62, H-.09, H, -.62, .62, W, round=.05),
             grp("boards", [bx("gap", -.006, .006, H-.012, H+.05, -.7, .7, D, repeat=lin(6, 1, 1, .2, 0, 0))], at=[-.5, 0, 0])]
     deck = [grp("floor", [deck[0], bx("g", -.006, .006, H-.015, H+.05, -.7, .7, D, mode="sub", repeat=lin(5, 1, 1, .2, 0, 0))])]
-    deck[0]["children"][1]["at"] = [-.4, H+.0175, 0]
+    deck[0]["children"][1]["at"] = [0, H+.0175, 0]
     rails = [bx("back_top", -.57, .57, H+.72, H+.80, -.60, -.54, W, round=.2), bx("back_low", -.57, .57, H+.14, H+.20, -.595, -.545, W),
              bx("back_bar", -.025, .025, H, H+.75, -.59, -.55, W, repeat=lin(5, 1, 1, .19, 0, 0))]
-    rails[2] = grp("back_bars", [bx("bar", -.025, .025, H, H+.75, -.59, -.55, W)], at=[-.38, 0, 0], repeat=lin(5, 1, 1, .19, 0, 0))
-    rails += [bx("left_top", -.60, -.54, H+.72, H+.80, -.57, .57, W, round=.2), grp("left_bars", [bx("bar", -.59, -.55, H, H+.75, -.025, .025, W)], at=[0, 0, -.38], repeat=lin(5, 1, 1, 0, 0, .19))]
+    rails[2] = grp("back_bars", [bx("bar", -.025, .025, H, H+.75, -.59, -.55, W)], at=[0, 0, 0], repeat=lin(5, 1, 1, .19, 0, 0))
+    rails += [bx("left_top", -.60, -.54, H+.72, H+.80, -.57, .57, W, round=.2), grp("left_bars", [bx("bar", -.59, -.55, H, H+.75, -.025, .025, W)], at=[0, 0, 0], repeat=lin(5, 1, 1, 0, 0, .19))]
     # front guard with an arched opening above the slide
     guard = grp("guard", [bx("board", -.55, .55, H, H+.78, .545, .60, R_, round=.1), bx("way", -.29, .29, H-.1, H+.50, .4, .7, R_, mode="sub"), cyl("arch", [0, H+.50, .57], .29, .3, R_, axis="z", mode="sub")])
     beams = [bx("plate_x", -.62, .62, 2.34, 2.42, .52, .62, D, mirror="z"), bx("plate_z", .52, .62, 2.34, 2.42, -.62, .62, D, mirror="x")]
@@ -136,7 +136,7 @@ def playground():
     return ("Playground tower: deck with plank floor and railings under a gable roof, arched way to a trough slide, stairs with handrails",
             [layer("Wood", "lumber", posts+deck+rails+beams+gable+steps+strings+[hand[1]], rough=.75), layer("Wood_painted", "lumber", [guard, *roof], finish="painted"),
              layer("Plastic_slide", "plastic", [floor, *rr, *feet]), layer("Steel", "steel", [hand[0], *hand[2:]], finish="painted", hollow=True)],
-            {"setting": ["park"]})
+            {"setting": ["playground"]})
 
 # ---------------------------------------------------------------- spiral slide
 @piece("spiral_slide")
@@ -145,7 +145,7 @@ def spiral_slide():
     C, Sl, D, G = "#2f7d9c", "#f2b33d", "#205a73", "#c9ced2"
     H = 1.9; R = .66; ax, az = R, .25
     path = []
-    n = 30
+    n = 40
     for i in range(n+1):
         phi = math.radians(450*i/n); u = i/n
         y = H-.02-(H-.42)*u
@@ -155,7 +155,7 @@ def spiral_slide():
     floor, rr = trough("helix", path, .54, .04, .22, Sl)
     pole = [cyl("pole", [ax, 1.45, az], .075, 2.9, D, round=.1), ball("cap", [ax, 2.90, az], .19, C), lathe("base", [ax, 0, az], [[.22, 0], [.20, .04], [.09, .08]], D)]
     arms = []
-    for k in (3, 9, 15, 21, 27):
+    for k in (4, 12, 20, 28, 36):
         p = path[1+k]
         arms.append(rod(f"arm{k}", [ax, p[1]-.07, az], [p[0], p[1]-.04, p[2]], .033, D, round_=1))
     arms.append(bx("exit_foot", end[0]+.30, end[0]+.46, 0, .32, end[2]-.20, end[2]+.20, D, round=.2))
@@ -163,8 +163,8 @@ def spiral_slide():
     posts = [rod(f"post{i}", [x, 0, z], [x, H+.92, z], .042, D, round_=1) for i, (x, z) in enumerate(((-.51, -.02), (.30, -.02), (-.51, -.76), (.30, -.76)))]
     rails = [rod("top_b", [-.51, H+.82, -.76], [.30, H+.82, -.76], .034, C), rod("low_b", [-.51, H+.14, -.76], [.30, H+.14, -.76], .025, C),
              rod("top_r", [.30, H+.82, -.76], [.30, H+.82, -.02], .034, C), rod("low_r", [.30, H+.14, -.76], [.30, H+.14, -.02], .025, C),
-             grp("bars_b", [rod("b", [-.35, H, -.76], [-.35, H+.82, -.76], .020, G)], repeat=lin(4, 1, 1, .17, 0, 0)),
-             grp("bars_r", [rod("b", [.30, H, -.60], [.30, H+.82, -.60], .020, G)], repeat=lin(3, 1, 1, 0, 0, .20)),
+             grp("bars_b", [rod("b", [-.105, H, -.76], [-.105, H+.82, -.76], .020, G)], repeat=lin(4, 1, 1, .17, 0, 0)),
+             grp("bars_r", [rod("b", [.30, H, -.39], [.30, H+.82, -.39], .020, G)], repeat=lin(3, 1, 1, 0, 0, .20)),
              bent("hoop", [(-.51, H+.9, -.02), (-.51, H+1.12, -.02), (.30, H+1.12, -.02), (.30, H+.9, -.02)], .034, C, f=.18)]
     stair = [rod("stringer", [-.55, H-.04, -.66], [-1.45, .02, -.66], .040, D, round_=1), rod("stringer2", [-.55, H-.04, -.14], [-1.45, .02, -.14], .040, D, round_=1),
              rod("hand", [-.51, H+.82, -.74], [-1.43, .88, -.68], .030, C, round_=1), rod("hand2", [-.51, H+.82, -.04], [-1.43, .88, -.12], .030, C, round_=1),
@@ -175,7 +175,7 @@ def spiral_slide():
         stair.append(bx(f"tread{i}", x-.09, x+.09, y-.02, y+.025, -.66, -.14, G, round=.2))
     return ("Spiral slide: railed deck with a stepped ladder, a helical open trough of one and a quarter turns round a centre pole, flat run-out",
             [layer("Plastic_slide", "plastic", [floor, *rr]), layer("Steel", "steel", pole+arms+deck+posts+rails+stair, finish="painted", hollow=True)],
-            {"setting": ["park"]})
+            {"setting": ["playground"]})
 
 # ---------------------------------------------------------------- tube slide
 @piece("tube_slide")
@@ -183,24 +183,24 @@ def tube_slide():
     # hollow tube 76 cm across from a panel 1.5 m up to a scooped mouth near the ground, about 3 m long
     T, R_, D, K = "#e8553f", "#f4c04a", "#3d6f9e", "#8c2f22"
     pts = [(-1.20, 1.55, -.55), (-.90, 1.55, -.43), (-.20, 1.10, -.18), (.55, .64, .10), (.90, .56, .26), (1.22, .56, .42)]
-    path = smooth(pts, 3)
+    path = pts
     t0 = unit(A(path[1])-A(path[0])); t1 = unit(A(path[-1])-A(path[-2]))
     def run(n, r, c, ext, **k):
-        q = [tuple(A(path[0])-t0*ext)] + path[1:-1] + [tuple(A(path[-1])+t1*ext)]
-        return bent(n, q, r, c, f=.06, seg=2, **k)
+        q = [tuple(A(path[0])-t0*ext)] + path + [tuple(A(path[-1])+t1*ext)] if ext else path
+        return spl(n, [(*p, r) for p in q], c, **k)
     e1 = A(path[-1]); f1 = frame_of(t1); f0 = frame_of(t0)
-    tube = grp("tube", [run("outer", .40, T, 0), run("inner", .355, K, .6, mode="sub"),
+    tube = grp("tube", [run("outer", .41, T, 0), run("inner", .320, K, .6, mode="sub"),
                         box("cut_in", P(*(A(path[0])-t0*.5)), [1.2, 1.2, 1.0], T, rotate=f0, mode="sub"),
                         box("cut_out", P(*(e1+t1*.5)), [1.2, 1.2, 1.0], T, rotate=f1, mode="sub"),
                         grp("scoop", [box("s", [0, .36, -.20], [1.0, .62, .62], T, round=.5)], at=P(*e1), rotate=f1, mode="sub")])
-    def collar(n, p, t, c=R_, R=.40):
+    def collar(n, p, t, c=R_, R=.41):
         return grp(n, [torus("t", [0, 0, 0], R, .033, c, axis="z")], at=P(*p), rotate=frame_of(t))
     rings = []
-    for i, k in enumerate((3, 6, 9)):
+    for i, k in enumerate((1, 2, 3)):
         rings.append(collar(f"joint{i}", path[k], A(path[k+1])-A(path[k-1])))
-    lipf = grp("lip", [torus("t", [0, 0, 0], .378, .034, R_, axis="z"), bx("keep", -.5, .5, -.5, .09, -.1, .1, R_, mode="intersect")], at=P(*e1), rotate=f1)
+    lipf = grp("lip", [torus("t", [0, 0, 0], .38, .04, R_, axis="z"), bx("keep", -.5, .5, -.5, .09, -.1, .1, R_, mode="intersect")], at=P(*e1), rotate=f1)
     p0 = A(path[0]); side = unit(np.cross((0, 1, 0), t0))
-    panel = grp("panel", [bx("board", -.52, .52, -.58, .62, -.04, .04, D, round=.12), cyl("way", [0, 0, 0], .355, .3, D, axis="z", mode="sub")], at=P(*p0), rotate=frame_of((t0[0], 0, t0[2])))
+    panel = grp("panel", [bx("board", -.52, .52, -.58, .62, -.04, .04, D, round=.12), cyl("way", [0, 0, 0], .320, .3, D, axis="z", mode="sub")], at=P(*p0), rotate=frame_of((t0[0], 0, t0[2])))
     posts = []
     for s, nm in ((1, "a"), (-1, "b")):
         q = p0+side*.55*s
@@ -210,7 +210,7 @@ def tube_slide():
     foot = [box("foot", P(m[0], .10, m[2]), [.26, .20, .50], D, round=.2, rotate=[0, round(math.degrees(math.atan2(t1[0], t1[2])), 2), 0])]
     return ("Tube slide: hollow tube in ringed sections from a holed entry panel between two posts to a scooped mouth on a foot",
             [layer("Plastic", "plastic", [tube], hollow=True), layer("Plastic_trim", "plastic", [*rings, collar("entry", p0+t0*.05, t0), lipf], hollow=True),
-             layer("Steel", "steel", [panel, *posts, *foot], finish="painted", hollow=True)], {"setting": ["park"]})
+             layer("Steel", "steel", [panel, *posts, *foot], finish="painted", hollow=True)], {"setting": ["playground"]})
 
 # ---------------------------------------------------------------- horses of the rides
 def gallop(c, mane_c, hoof_c, mz, front, hind, neck_top=(.615, .275), head_tilt=44):
@@ -245,7 +245,7 @@ def saddle_on(n, d, c, z0, z1, y0, q=.3):
 @piece("seesaw_spring_horse")
 def spring_horse():
     # spring rider: seat 49 cm, ears about 80 cm, on one coil spring and a bolted plate
-    C, M, Hf, Mz, Sd, St, Sp = "#e0a455", "#74401f", "#4a2c1c", "#c98d5c", "#c4473a", "#9aa0a6", "#53595f"
+    C, M, Hf, Mz, Sd, St, Sp = "#ecb768", "#7d4522", "#4a2c1c", "#c98d5c", "#c4473a", "#9aa0a6", "#53595f"
     front = [((.285, .185), (.235, .325), (.150, .310), (.100, .318), 30), ((.280, .165), (.205, .285), (.125, .245), (.080, .245), 45)]
     hind = [((.285, -.125), (.250, -.320), (.165, -.375), (.118, -.415), 30), ((.280, -.140), (.230, -.330), (.150, -.405), (.105, -.450), 45)]
     coat, hd, mane, hooves = gallop(C, M, Hf, Mz, front, hind)
@@ -264,7 +264,7 @@ def spring_horse():
             [layer("Plastic", "plastic", coat+hd["coat"], rough=.45), layer("Plastic_mane", "plastic", mane, rough=.5), layer("Obsidian", "obsidian", hd["eyes"]),
              layer("Plastic_hoof", "plastic", hooves), layer("Leather", "leather", seat+strap, hollow=True), layer("Steel_bar", "steel", bars, finish="painted", hollow=True),
              layer("Rubber", "rubber", grips), layer("Steel_spring", "steel", coil+top), layer("Steel", "steel", plate, finish="painted")],
-            {"setting": ["park"], "depicts": "horse", "parts": {"rider": part(horse_layers+["Steel_spring"], "ball", [0, .05, 0])}})
+            {"setting": ["playground"], "depicts": "horse", "parts": {"rider": part(horse_layers+["Steel_spring"], "ball", [0, .05, 0])}})
 
 @piece("carousel_horse")
 def carousel_horse():
@@ -288,21 +288,21 @@ def carousel_horse():
     pole = [rod("pole", [0, .03, pz], [0, 2.40, pz], .024, Go), ball("finial", [0, 2.43, pz], .10, Go), lathe("base", [0, 0, pz], [[.17, 0], [.17, .025], [.07, .055], [.035, .085]], Go),
             cyl("collar_top", [0, 2.33, pz], .040, .03, Go, round=.4), cyl("collar_low", [0, .11, pz], .040, .03, Go, round=.4)]
     n, turns = 130, 9
-    tw = [(.022*math.cos(2*math.pi*turns*i/n), .12+2.2*i/n, pz+.022*math.sin(2*math.pi*turns*i/n)) for i in range(n+1)]
+    tw = [(.027*math.cos(2*math.pi*turns*i/n), .12+2.2*i/n, pz+.027*math.sin(2*math.pi*turns*i/n)) for i in range(n+1)]
     pole += [rod(f"twist{i}", a, b, .010, Go, round_=1) for i, (a, b) in enumerate(zip(tw, tw[1:]))]
     return ("Carousel horse: prancing white painted wooden horse with carved mane and tail, saddle, blanket and bridle, on a twisted brass pole",
             [layer("Wood", "lumber", [big("horse", coat+hd["coat"])], rough=.35, finish="painted"), layer("Wood_mane", "lumber", [big("mane", mane)], rough=.4, finish="painted"),
              layer("Wood_hoof", "lumber", [big("hooves", hooves)], finish="painted"), layer("Obsidian", "obsidian", [big("eyes", hd["eyes"])]),
              layer("Wood_blanket", "lumber", [big("blanket", blanket)], finish="painted", hollow=True), layer("Wood_trim", "lumber", [big("trim", trim+bridle)], finish="painted", hollow=True),
              layer("Leather", "leather", [big("saddle", seat)], hollow=True), layer("Brass_studs", "brass", [big("studs", studs)]), layer("Brass", "brass", pole, hollow=True)],
-            {"setting": ["park"], "depicts": "horse"})
+            {"setting": ["playground"], "depicts": "horse"})
 
 # ---------------------------------------------------------------- splash pad
 @piece("splash_pad")
 def splash_pad():
     # dry splash pad 4.6 m across: raised segmented kerb, painted floor in rings, eight ring jets and a centre fountain head
     Kb, F1, F2, St, Y = "#ded8cc", "#55b4d4", "#8ad3e4", "#b9c0c6", "#f2bd45"
-    kerb = grp("kerb", [lathe("o", [0, 0, 0], [[2.30, 0], [2.30, .14], [2.25, .19], [2.07, .19], [2.02, .15], [2.02, 0]], Kb), cyl("i", [0, .1, 0], 2.02, .6, Kb, mode="sub", round=0),
+    kerb = grp("kerb", [lathe("o", [0, 0, 0], [[2.30, 0], [2.30, .14], [2.25, .19]], Kb), cyl("i", [0, .1, 0], 2.02, .6, Kb, mode="sub", round=0),
                         grp("joints", [box(f"j{i}", [0, .19, 0], [.018, .05, 4.9], "#a8a296", rotate=[0, i*22.5+11, 0]) for i in range(8)], mode="seam", blend=.012)])
     floor = [cyl("floor", [0, .025, 0], 2.05, .05, F1, round=0)]
     inlay = [ring("ring_out", .02, .058, 1.72, 1.56, F2), ring("ring_in", .02, .058, .92, .76, F2), cyl("middle", [0, .035, 0], .42, .05, F2, round=.1)]
@@ -316,7 +316,7 @@ def splash_pad():
     sockets["jet_top"] = {"for": "water", "at": [0, .47, 0], "size": .10}
     return ("Splash pad, dry: round segmented kerb, blue floor with inlaid rings, eight domed jets and a centre spray head",
             [layer("Concrete", "concrete", [kerb]), layer("Rubber", "rubber", floor+inlay, rough=.6), layer("Steel", "stainless_steel", jets+mid), layer("Plastic", "plastic", nubs)],
-            {"setting": ["park"], "sockets": sockets})
+            {"setting": ["playground"], "sockets": sockets})
 
 # ---------------------------------------------------------------- swings
 def a_frame(c, c2, half=1.45, top=2.34, spread=.78, r=.050):
@@ -344,7 +344,7 @@ def swing_set():
         layers += [layer(f"Steel_chain_{i+1}", "steel", ch), layer(f"Plastic_seat_{i+1}", "plastic", seat)]
         parts[f"swing_{i+1}"] = part([f"Steel_chain_{i+1}", f"Plastic_seat_{i+1}"], "hinge", [x, 2.34, 0], [1, 0, 0])
     return ("Swing set 2.4 m: two tube A-frames and a beam, one belt swing and one toddler bucket seat on chains",
-            [layer("Steel", "steel", tubes+feet, finish="painted", hollow=True), *layers], {"setting": ["park", "home"], "parts": parts})
+            [layer("Steel", "steel", tubes+feet, finish="painted", hollow=True), *layers], {"setting": ["playground", "home"], "parts": parts})
 
 @piece("tire_swing")
 def tire_swing():
@@ -365,7 +365,7 @@ def tire_swing():
             eyes.append(torus(f"anchor_{nm}{zz}", [s*.205, y+.13, q*.215], .030, .014, St, axis="z"))
     return ("Tyre swing: painted A-frame, a flat car tyre hung level on four ropes",
             [layer("Steel", "steel", tubes+feet, finish="painted", hollow=True), layer("Rubber", "rubber", [tyre], hollow=True), layer("Rope", "rope", ropes), layer("Steel_eyes", "steel", eyes)],
-            {"setting": ["park", "home"], "parts": {"swing": part(["Rubber", "Rope", "Steel_eyes"], "ball", [0, 2.3, 0])}})
+            {"setting": ["playground", "home"], "parts": {"swing": part(["Rubber", "Rope", "Steel_eyes"], "ball", [0, 2.3, 0])}})
 
 @piece("climbing_frame_rope")
 def rope_frame():
@@ -387,7 +387,7 @@ def rope_frame():
             ropes.append(rod(f"spoke{k}_{i}", (0, top*u+.02, 0), pt(i, u), .019, Ro, round_=1))
     anchors = [lathe(f"anchor{i}", [pt(i, 0)[0], 0, pt(i, 0)[2]], [[.085, 0], [.075, .045], [.03, .09]], An) for i in range(8)]
     return ("Rope climbing pyramid: steel mast, eight guy ropes to ground anchors tied by six rings of rope with knot joints and inner spokes",
-            [layer("Steel", "steel", mast+anchors, hollow=True), layer("Rope", "rope", ropes), layer("Plastic", "plastic", knots)], {"setting": ["park"]})
+            [layer("Steel", "steel", mast+anchors, hollow=True), layer("Rope", "rope", ropes), layer("Plastic", "plastic", knots)], {"setting": ["playground"]})
 
 @piece("tree_swing")
 def tree_swing():
@@ -418,7 +418,7 @@ def tree_swing():
         ropes += [rod(f"rope{i}", [x, 3.06, 0], [x, .56, 0], .022, Ro), torus(f"wrap{i}", [x, 3.065 if i == 0 else 3.078, .002], .105, .024, Ro, axis="x"), ball(f"knot{i}", [x, .515, 0], .085, Ro)]
     return ("Tree swing: an old tree with flared roots and a level bough, a plank seat hung from it on two knotted ropes",
             [layer("Bark", "bark", wood), layer("Rope", "rope", ropes), layer("Wood", "lumber", seat)],
-            {"setting": ["park", "forest"], "sockets": {"leaves": {"leafy": "oaktwig", "land": "forest", "places": places}},
+            {"setting": ["garden", "forest"], "sockets": {"leaves": {"leafy": "oaktwig", "land": "forest", "places": places}},
              "parts": {"swing": part(["Rope", "Wood"], "hinge", [.37, 3.06, 0], [1, 0, 0])}})
 
 # ---------------------------------------------------------------- playhouse
@@ -463,7 +463,7 @@ def kids_house():
     barge = [rod("barge_l", [-ex+.02, ey+.01, .70], [0, ridge+.015, .70], .030, D, mirror="z"), rod("barge_r", [ex-.02, ey+.01, .70], [0, ridge+.015, .70], .030, D, mirror="z")]
     return ("Wooden playhouse: plank walls with an open doorway and framed open windows, trussed gable, overlapping roof boards; empty inside",
             [layer("Wood", "lumber", [walls], rough=.75, hollow=True), layer("Wood_trim", "lumber", corner+truss+barge), layer("Wood_frame", "lumber", frames, finish="painted"),
-             layer("Wood_roof", "lumber", roof, finish="painted")], {"setting": ["home", "park"]})
+             layer("Wood_roof", "lumber", roof, finish="painted")], {"setting": ["home", "playground"]})
 
 # ---------------------------------------------------------------- rides
 def wheel(i, x, y, z, r, parts, layers, hub="#c9ced3"):
@@ -506,7 +506,7 @@ def coaster_car():
     return ("Roller coaster car: red hull with a sloping nose, two rows of two high-backed seats with lap bars, wheeled chassis",
             [layer("Plastic", "plastic", [body], rough=.25, hollow=True), layer("Plastic_stripe", "plastic", [stripe], hollow=True), layer("Leather", "leather", seats),
              layer("Steel", "steel", bars+rims, hollow=True), layer("Steel_chassis", "steel", chassis, finish="painted", hollow=True), layer("Clear_glass", "clear_glass", lamps), *layers],
-            {"setting": ["park"], "parts": parts})
+            {"setting": ["playground"], "parts": parts})
 
 @piece("bumper_car")
 def bumper_car():
@@ -519,7 +519,7 @@ def bumper_car():
     def hull(n, d, c, extra=()):
         return grp(n, [oval("skirt", .96+2*d, 1.56+2*d, .22, .46+d, c, rnd=.5),
                        ball("nose", [0, .40, .26], [.90+2*d, .46+2*d, 1.02+2*d], c, blend=.08),
-                       spl("shoulder", [(.32, .42, .20, .13+d), (.34, .56, -.28, .13+d), (.27, .66, -.62, .12+d)], c, .10, mirror="x"),
+                       spl("shoulder", [(.32, .42, .20, .13+d), (.34, .56, -.28, .13+d), (.27, .66, -.62, .12+d)], c, .16, mirror="x"),
                        spl("tail", [(-.20, .60, -.66, .15+d), (.20, .60, -.66, .15+d)], c, .14),
                        bx("flat", -1, 1, 0, .24, -2, 2, c, mode="sub"),
                        bx("cockpit", -.34, .34, .36, 1.3, -.57, .10, K, mode="sub", round=.45, blend=.03), *extra])
@@ -539,22 +539,20 @@ def bumper_car():
     return ("Bumper car: fat oval rubber ring, glossy blue shell with a white nose stripe, open two-seat cockpit with steering wheel, headlights and a tall contact pole",
             [layer("Plastic", "plastic", [body], rough=.2, hollow=True), layer("Plastic_stripe", "plastic", [stripe], rough=.2, hollow=True), layer("Rubber", "rubber", [bumper], hollow=True),
              layer("Rubber_wheel", "rubber", wheel_), layer("Leather", "leather", seats), layer("Steel", "steel", [column, *pole, *rims], hollow=True), layer("Steel_pan", "steel", pan, finish="painted", hollow=True), layer("Clear_glass", "clear_glass", lamps)],
-            {"setting": ["park"]})
+            {"setting": ["playground"]})
 
 @piece("teacup_ride")
 def teacup_ride():
     # one giant cup 1.6 m across on a 2.3 m saucer, rim 1.25 m: door notch to +z, handle to +x, bench and turn wheel inside
     Cp, Tr, Sc, Se, S_ = "#ef8fa0", "#fbf3df", "#6fc4b4", "#8a5fb0", "#c9ced3"
-    saucer = [lathe("saucer", [0, 0, 0], [[.72, 0], [.78, .06], [1.00, .11], [1.14, .17], [1.155, .21], [1.10, .21], [.98, .165], [.72, .12]], Sc)]
-    bowl = grp("bowl", [shell("cup", [[.46, .17], [.52, .24], [.50, .28], [.66, .38], [.78, .62], [.82, .92], [.84, 1.25]], .06, Cp, floor=.08),
+    saucer = [grp("plate", [lathe("saucer", [0, 0, 0], [[.72, 0], [.80, .07], [1.00, .12], [1.14, .185], [1.155, .23]], Sc), lathe("dish", [0, 0, 0], [[.74, .17], [.98, .185], [1.12, .25]], Sc, mode="sub")])]
+    bowl = grp("bowl", [shell("cup", [[.46, .165], [.52, .24], [.50, .28], [.66, .38], [.78, .62], [.82, .92], [.84, 1.25]], .06, Cp, floor=.08),
                         bx("door", -.27, .27, .52, 1.6, .4, 1.2, Cp, mode="sub", round=.35)])
     lip = grp("lip", [torus("t", [0, 1.25, 0], .81, .040, Tr), bx("door", -.27, .27, .9, 1.6, .4, 1.2, Tr, mode="sub")])
     jambs = [bent("door_edge", [(-.300, 1.25, .752), (-.295, .80, .735), (-.22, .545, .70), (.22, .545, .70), (.295, .80, .735), (.300, 1.25, .752)], .034, Tr, f=.12)]
     foot = torus("foot_ring", [0, .235, 0], .505, .032, Tr)
-    band = grp("band", [lathe("b", [0, 0, 0], [[.770, .58], [.822, .70], [.830, .78], [.80, .78]], Tr), cyl("in", [0, .68, 0], .775, .5, Tr, mode="sub", round=0), bx("door", -.33, .33, .4, 1.0, .4, 1.2, Tr, mode="sub")])
+    band = grp("band", [lathe("b", [0, 0, 0], [[.770, .58], [.822, .70], [.830, .78], [.80, .785]], Tr), cyl("in", [0, .68, 0], .775, .5, Tr, mode="sub", round=0), bx("door", -.33, .33, .4, 1.0, .4, 1.2, Tr, mode="sub")])
     ear = grp("ear", [torus("ring", [.92, .82, 0], .25, .065, Cp, axis="z"), cyl("keep", [0, .82, 0], .80, 1.0, Cp, mode="sub", round=0)])
-    bench = grp("bench", [lathe("b", [0, 0, 0], [[.64, .24], [.66, .55], [.72, .58], [.72, .24]], Se), cyl("in", [0, .5, 0], .42, 1.0, Se, mode="sub", round=0),
-                          cyl("trim", [0, .9, 0], .76, .6, Se, mode="intersect", round=0), bx("door", -.30, .30, .0, 1.4, .3, 1.2, Se, mode="sub")])
     bench = grp("bench", [cyl("o", [0, .42, 0], .70, .30, Se, round=.1), cyl("in", [0, .5, 0], .44, 1.0, Se, mode="sub", round=0), bx("door", -.30, .30, .0, 1.4, .3, 1.2, Se, mode="sub")])
     spin = [cyl("post", [0, .52, 0], .055, .56, S_, round=.1), torus("turn", [0, .84, 0], .27, .032, S_),
             rod("sp1", [-.27, .84, 0], [.27, .84, 0], .022, S_), rod("sp2", [0, .84, -.27], [0, .84, .27], .022, S_), ball("hub", [0, .84, 0], .12, S_)]
@@ -562,6 +560,6 @@ def teacup_ride():
     return ("Teacup ride: a giant pink cup with a door notch, rim, band and handle on a saucer, a ring bench and a turning wheel inside",
             [layer("Plastic", "plastic", [bowl, ear], rough=.25, hollow=True), layer("Plastic_trim", "plastic", [lip, *jambs, foot, band], hollow=True), layer("Plastic_seat", "plastic", [bench], hollow=True),
              layer("Steel", "steel", spin, hollow=True), layer("Plastic_saucer", "plastic", saucer, rough=.25, hollow=True)],
-            {"setting": ["park"], "parts": {"cup": part(cup_layers, "spin", [0, .2, 0], [0, 1, 0])}})
+            {"setting": ["playground"], "parts": {"cup": part(cup_layers, "spin", [0, .2, 0], [0, 1, 0])}})
 
 run(__file__)

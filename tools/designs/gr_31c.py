@@ -96,21 +96,24 @@ def pirate_ride():
 @piece("log_flume")
 def log_flume():
     # log boat 3.2 m on a short dry flume trough 4.7 m
-    W, D, E, K, C, S_ = "#ab7245", "#734a2c", "#e6c794", "#35373b", "#9fb3b8", "#4d525a"
+    W, D, E, K, C, S_ = "#b47c4c", "#734a2c", "#e6c794", "#35373b", "#9fb3b8", "#4d525a"
     log = [cyl("log", [0, .95, 0], .64, 3.0, W, axis="x", round=.12),
            bx("cockpit", -.98, .82, .9, 2, -.5, .5, D, mode="sub", round=.2, blend=.05),
            *[bx(f"g{a}", -1.6, 1.6, .95+.64*cs(a)-.025, .95+.64*cs(a)+.025, .64*sn(a)-.025, .64*sn(a)+.025, D, mode="sub") for a in (-125, -90, -58, 58, 90, 125, 180)],
            *[cyl(f"band{x}", [x, .95, 0], .665, .07, D, axis="x") for x in (-1.25,)]]
     log[-1] = grp("band", [cyl("o", [-1.22, .95, 0], .675, .1, D, axis="x"), cyl("i", [-1.22, .95, 0], .6, .2, D, axis="x", mode="sub")])
-    nose = [ring("rim", -.05, .05, .6, .53, D, at=[1.51, .95, 0], rotate=[0, 0, 90]), cyl("face", [1.5, .95, 0], .55, .06, E, axis="x"),
-            ring("year", -.04, .04, .32, .25, "#b8925f", at=[1.535, .95, 0], rotate=[0, 0, 90])]
+    A = 48; q_ = (1.12, 1.22)
+    log.append(bx("slant", q_[0]+cs(A)*1.0-1.0, q_[0]+cs(A)*1.0+1.0, q_[1]+sn(A)*1.0-2, q_[1]+sn(A)*1.0+2, -1, 1, D, rotate=[0, 0, A], mode="sub"))
+    nose = [grp("face", [cyl("c", [.3, .95, 0], .575, 2.6, E, axis="x"), box("slab", P(q_[0]-cs(A)*.01, q_[1]-sn(A)*.01, 0), [.07, 2.4, 1.6], E, rotate=[0, 0, A], mode="intersect")]),
+            grp("year", [cyl("o", [.3, .95, 0], .34, 2.6, "#b8925f", axis="x"), cyl("i", [.3, .95, 0], .27, 3, "#b8925f", axis="x", mode="sub"),
+                         box("slab", P(q_[0]+cs(A)*.02, q_[1]+sn(A)*.02, 0), [.05, 2.4, 1.6], "#b8925f", rotate=[0, 0, A], mode="intersect")])]
     tail = [cyl("tface", [-1.5, .95, 0], .46, .06, E, axis="x")]
-    bumper = [bent("bumper", [(1.0, .62, .66), (1.62, .62, .52), (1.72, .62, 0), (1.62, .62, -.52), (1.0, .62, -.66)], .11, K, f=.3),
+    bumper = [bent("bumper", [(.8, .72, .66), (1.55, .7, .55), (1.68, .7, 0), (1.55, .7, -.55), (.8, .72, -.66)], .11, K, f=.3),
               *[cyl(f"wheel{x}{z}", [x, .3, z*.5], .19, .16, K, axis="z", round=.3) for x in (-.9, .9) for z in (1, -1)],
               bx("chassis", -1.2, 1.2, .3, .5, -.46, .46, K, round=.05)]
     seats = []
     for x in (-.72, .12):
-        seats += [bx(f"back{x}", x, x+.22, .9, 1.82, -.36, .36, S_, round=.1, rotate=None), bx(f"pan{x}", x+.1, x+.55, .82, 1.02, -.36, .36, S_, round=.07)]
+        seats += [bx(f"back{x}", x, x+.24, .9, 1.68, -.42, .42, S_, round=.12), bx(f"pan{x}", x+.1, x+.55, .82, 1.04, -.42, .42, S_, round=.08)]
     trough = [bx("floor", -2.35, 2.35, 0, .12, -.95, .95, C), bx("wall", -2.35, 2.35, 0, .3, .83, .97, C, round=.03, mirror="z"),
               bx("lip", -2.35, 2.35, .26, .35, .8, 1.02, "#c4d2d4", round=.02, mirror="z"),
               bx("rib", -.09, .09, 0, .28, .92, 1.05, "#7e9298", mirror="z", repeat=lin(4, 1, 1, 1.4, 0, 0))]
@@ -139,7 +142,7 @@ def ferris_cabin():
     door = [grp("door", [barrel("o", -.012, C), barrel("i", .085, D, mode="sub"), door_box("keep", -.008, mode="intersect"), *windows()[1:3], bx("split", -.008, .008, 0, 3, 0, 2, D, mode="sub")]),
             bx("handle", -.14, -.09, 1.1, 1.45, 1.06, 1.16, D, round=.02)]
     dglass = [grp("dg", [barrel("o", .03, G), barrel("i", .065, G, mode="sub"), door_box("keep", -.008, mode="intersect")])]
-    seats = [bx("floor", -.72, .72, .17, .34, -.68, .68, B), bx("bench", .42, .76, .3, .8, -.62, .62, B, round=.08, mirror="x"), bx("backrest", .7, .9, .6, 1.3, -.62, .62, B, round=.06, mirror="x")]
+    seats = [bx("floor", -.6, .6, .3, .42, -.56, .56, B), bx("bench", .4, .72, .38, .82, -.56, .56, B, round=.08, mirror="x"), bx("backrest", .68, .86, .7, 1.3, -.56, .56, B, round=.06, mirror="x")]
     hang = [bx("roofplate", -.75, .75, 2.4, 2.6, -.6, .6, C, round=.08), bx("box", -.5, .5, 2.55, 2.74, -.4, .4, S_, round=.05),
             rod("arm", [-.28, 2.7, 0], [0, 3.14, 0], .07, S_, mirror="x"), rod("mast", [0, 2.7, 0], [0, 3.14, 0], .08, S_),
             cyl("axle", [0, 3.16, 0], .065, 3.0, S_, axis="x"), cyl("clamp", [0, 3.16, 0], .13, .62, S_, axis="x", round=.2), cyl("end", [1.5, 3.16, 0], .11, .1, D, axis="x", mirror="x")]
@@ -347,7 +350,7 @@ def circus_ring():
         cream.append(grp(f"c{i}", [bx("c", -.5, .5, .76, .83, 5.99, 6.51, C, round=.02)], rotate=[0, a, 0]))
         red.append(grp(f"j{i}", [bx("j", -.05, .05, .05, .66, 6.42, 6.5, D)], rotate=[0, i*36, 0]))
     floor = [cyl("floor", [0, .08, 0], 6.05, .16, SD, round=0),
-             *[ball(f"patch{i}", [x, .15, z], [d, .06, d*.7], "#e3c48c") for i, (x, z, d) in enumerate(((-2.5, 1.5, 2.4), (1.8, -2.2, 2.0), (2.7, 1.9, 1.6), (-.8, -.5, 1.8)))]]
+             *[ball(f"patch{i}", [x, .15, z], [d, .06, d*.7], "#dcb983") for i, (x, z, d) in enumerate(((-2.5, 1.5, 2.4), (1.8, -2.2, 2.0), (2.7, 1.9, 1.6), (-.8, -.5, 1.8)))]]
     return "Circus ring 13 m: red curb with cream panels and a wide top, sawdust floor", [
         layer("Wood", "lumber", red, finish="painted", hollow=True), layer("Wood_panel", "lumber", cream, finish="painted", hollow=True), layer("Sand", "sand", floor, hollow=True)]
 
@@ -398,17 +401,19 @@ def hedge():
     import random
     q = random.Random(4)
     mass = [bx("core", -1.16, 1.16, .02, 1.14, -.29, .29, G, round=.1)]
-    def lobe(n, at, size): return ball(n, at, size, G if q.random() < .65 else G2, blend=.11)
+    def lobe(n, at, size): return ball(n, at, size, G if q.random() < .65 else G2, blend=.095)
     j_ = lambda v=.05: q.uniform(-v, v)
-    for i in range(5):
-        x = -.9+i*.45
-        for j in range(3):
+    for i in range(7):
+        x = -.96+i*.32
+        for j in range(4):
             for s_ in (1, -1):
-                mass.append(lobe(f"f{i}{j}{s_}", [x+j_(.08)+(j % 2)*.1-.05, .22+j*.37+j_(), s_*.22], [.5, .42, .23+j_(.03)]))
-        mass.append(lobe(f"t{i}", [x+j_(.08), 1.05, j_(.06)], [.52, .24+j_(.04), .6]))
-    for j in range(3):
-        for s_ in (1, -1):
-            mass.append(lobe(f"e{j}{s_}", [s_*1.1, .22+j*.37+j_(), j_()], [.23, .44, .56]))
+                mass.append(lobe(f"f{i}{j}{s_}", [x+j_()+(j % 2)*.1-.05, .18+j*.27+j_(.04), s_*(.25+j_(.015))], [.35, .3, .2]))
+        for k in (-1, 1):
+            mass.append(lobe(f"t{i}{k}", [x+j_(), 1.1+j_(.02), k*.14+j_(.03)], [.36, .2, .34]))
+    for j in range(4):
+        for k in (-1, 1):
+            for s_ in (1, -1):
+                mass.append(lobe(f"e{j}{k}{s_}", [s_*(1.13+j_(.015)), .18+j*.27+j_(.04), k*.14+j_(.03)], [.2, .32, .34]))
     mass.append(bx("ground", -2, 2, -1, 0, -1, 1, G, mode="sub"))
     return "Clipped hedge 2.4 m: dense rectangular green block with a gently lumpy surface", [layer("Leaf", "leaf", [grp("h", mass)], hollow=True, rough=.9)], {"setting": ["garden"]}
 
