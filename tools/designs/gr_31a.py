@@ -91,14 +91,14 @@ def bunny_slippers():
 @piece("glass_slipper")
 def glass_slipper():
     # one glass high heel 24 cm long, 15 cm high: thin walls, stiletto heel, a little glass bow
-    C, C2 = "#d9edf6", "#eef8fc"
+    C, C2 = "#e9f7fd", "#f6fcff"
     o = dict(L=.232, wh=.032, wb=.043, tw=.024, tl=.052, form="point")
     foot = [(-.13, .094), (-.085, .090), (-.035, .060), (.02, .018), (.05, .011), (.13, .012)]
     top = [(-.13, .142), (-.105, .143), (-.075, .120), (-.035, .086), (.005, .056), (.035, .047), (.065, .045), (.095, .037), (.13, .025)]
     def body(n, oo, t, soft_, **k): return grp(n, [solid("line", t, foot, C), outline("trim", oo, 0, C, mode="intersect", blend=soft_)], **k)
-    oin = dict(o, L=o["L"]-.008, wh=.028, wb=.039, tw=.020, tl=.048)
+    oin = dict(o, L=o["L"]-.014, wh=.028, wb=.039, tw=.020, tl=.048)
     inner = body("inner", oin, [(z, v-.0042) for z, v in top], .010, mode="sub")
-    opening = grp("opening", [S("cylinder", "m", [0, .2, -.040], [.056, .4, .150], C),
+    opening = grp("opening", [S("cylinder", "m", [0, .2, -.031], [.056, .4, .136], C),
                               bx("above", -.1, .1, .02, .3, -.2, .2, C, mode="intersect")], mode="sub", blend=.003)
     up_ = grp("upper", [body("outer", o, top, .014), inner, opening])
     gr = [(-.13, .085), (-.085, .081), (-.035, .050), (.02, .006), (.045, .0), (.09, .0), (.13, .006)]
@@ -205,9 +205,9 @@ def plastic_bag():
                  [(-.059, .008), (.061, .008), (.078, .09), (.055, .30), (.012, .42), (-.012, .42), (-.051, .30), (-.074, .10)], C, s=.018)
     inner["mode"] = "sub"
     u = grp("dip", [S("cylinder", "c", [0, .50, 0], [.196, .4, .34], C, axis="z") if False else ball("c", [0, .50, 0], [.20, .34, .5], C)], mode="sub", blend=.008)
-    folds_ = [box(f"crease{i}", [x, y, z], [.008, l, .020], D, rotate=[rx, 0, a], mode="sub", blend=.024, round=.6) for i, (x, y, z, a, l, rx) in enumerate(
-        ((-.11, .20, .086, 14, .18, -3), (-.045, .11, .093, -28, .12, -2), (.085, .24, .078, -12, .16, -12), (.13, .10, .092, 34, .09, -2)))]
-    back = [box("bcrease", [x, .18, -.090], [.008, .18, .020], D, rotate=[4, 0, a], mode="sub", blend=.024, round=.6) for x, a in ((-.07, -12), (.08, 18))]
+    folds_ = [grp("creases", [box(f"crease{i}", [x, y, .08], [.0025, l, .06], D, rotate=[-4, 0, a]) for i, (x, y, a, l) in enumerate(
+        ((-.105, .17, 7, .26), (-.062, .09, -22, .13), (.092, .20, -6, .24), (.128, .07, 30, .09)))], mode="seam", blend=.006)]
+    back = []
     gusset = [grp("gusset", [bx("line", .12, .2, -.1, .42, -.002, .002, D)], mode="seam", blend=.010, mirror="x")]
     bag = grp("bag", [outer, inner, u, *folds_, *back, *gusset])
     return "Thin white plastic carrier bag: open and empty, gathered sides, two loop handles", [layer("Plastic", "plastic", [bag], rough=.22)], {"setting": ["shop", "home"], "mount": "surface"}
@@ -319,9 +319,9 @@ def laundry_bag():
         return grp(n, [lathe("l", [-.042, 0, 0], prof, C), lathe("r", [.042, 0, 0], prof, C, blend=.03)])
     inner = sack("inner", .007, .009); inner["mode"] = "sub"
     top_cut = bx("open", -.11, .11, .50, .7, -.022, .022, D, mode="sub", blend=.006)
-    folds_ = grp("folds", [box(f"f{i}", [x, .425, z*1.07], [.008, .11, .010], D, rotate=[tx, 0, a], round=.6) for i, (x, z, tx, a) in enumerate(
-        ((-.07, .060, -22, -26), (-.022, .060, -26, -8), (.030, .061, -26, 10), (.078, .056, -22, 28), (-.05, -.060, 24, -18), (.05, -.060, 24, 18)))], mode="sub", blend=.026)
-    frill = grp("frill", [cyl("n", [.0, .545, 0], .019, .05, D, axis="z", repeat=lin(5, 1, 1, .048, 0, 0))] if False else [box("n", [x, .548, 0], [.022, .030, .3], D, rotate=[0, 0, 45]) for x in (-.084, -.042, 0, .042, .084)], mode="sub", blend=.008)
+    folds_ = grp("folds", [box(f"f{i}", [x, .41, z], [.0035, .13, .05], D, rotate=[tx, 0, a]) for i, (x, z, tx, a) in enumerate(
+        ((-.075, .075, -22, -24), (-.025, .075, -26, -8), (.028, .077, -26, 9), (.078, .072, -22, 26), (-.05, -.075, 24, -18), (.05, -.075, 24, 18)))], mode="seam", blend=.009)
+    frill = grp("frill", [cyl("n", [.0, .545, 0], .019, .05, D, axis="z", repeat=lin(5, 1, 1, .048, 0, 0))] if False else [box("n", [x, .548, 0], [.016, .016, .3], D, rotate=[0, 0, 45]) for x in (-.084, -.042, 0, .042, .084)], mode="sub", blend=.008)
     body = grp("body", [sack("outer", 0, 0), inner, top_cut, folds_, frill, bx("seam", -.3, .3, .035, .0385, -.3, .3, D, mode="seam", blend=.004)])
     cord = [fine("tie", [spl("t", [[-.090, .480, 0, .0065], [-.060, .478, .040, .0065], [0, .478, .046, .0065], [.060, .478, .040, .0065], [.090, .480, 0, .0065],
                                    [.060, .478, -.040, .0065], [0, .478, -.046, .0065], [-.060, .478, -.040, .0065], [-.090, .480, 0, .0065]], K)], 4),
@@ -336,21 +336,18 @@ def laundry_bag():
 @piece("fur_hat")
 def fur_hat():
     # ushanka 27 cm wide, 26 cm high with the ear flaps hanging
-    F, F2, C, K = "#8d6a4b", "#a98765", "#6d5140", "#3a2c23"
+    F, F2, C, K = "#a9876a", "#c8a886", "#86654f", "#4a382d"
     crown = grp("crown", [lathe("dome", [0, 0, 0], [[.110, .128], [.114, .165], [.107, .208], [.085, .240], [.048, .257], [.004, .261]], C),
                           grp("head", [hollow_head("h", .118, K, r=.096)], at=[0, .118, 0], mode="sub"),
                           bx("s1", -.0018, .0018, .15, .3, -.2, .2, K, mode="seam", blend=.003), bx("s2", -.2, .2, .15, .3, -.0018, .0018, K, mode="seam", blend=.003)])
-    def band(n, y0, y1, ro, ri, c, cut, **k):
-        return grp(n, [cyl("o", [0, (y0+y1)/2, 0], ro, y1-y0, c, round=.3), cyl("i", [0, (y0+y1)/2, 0], ri, .5, c, mode="sub"), *cut], **k)
-    front = band("brow", .140, .222, .134, .108, F2, [side("front", [(.052, .10), (.20, .10), (.20, .30), (.075, .30), (.052, .20)], .112, F2, mode="intersect", blend=.022)])
+    def head_cut(): return cyl("bore", [0, .05, 0], .104, .30, F, mode="sub", blend=.006)
+    front = grp("brow", [ball(f"b{i}", [.118*sn(a), .180-.010*(a/60)**2, .108*cs(a)], [.074, .086, .056], F2, rotate=[0, a, 0], blend=.028) for i, a in enumerate((-58, -38, -19, 0, 19, 38, 58))]+[head_cut()])
     def flap(s):
-        keep = side("shape", [(-.066, .045), (-.040, .012), (.004, .012), (.036, .050), (.062, .170), (.045, .192), (-.075, .192), (-.088, .150)], .2, F, mode="intersect", blend=.02)
-        half = bx("half", .045 if s > 0 else -.2, .2 if s > 0 else -.045, -.1, .3, -.2, .2, F, mode="intersect", blend=.012)
-        return band(f"ear{s}", 0, .192, .130, .104, F, [keep, half])
-    rollup = [band(f"roll{s}", .142, .200, .146, .120, F2, [side("shape", [(-.050, .10), (.040, .10), (.040, .30), (-.050, .30)], .2, F2, mode="intersect", blend=.025),
-                   bx("half", .07 if s > 0 else -.2, .2 if s > 0 else -.07, -.1, .3, -.2, .2, F2, mode="intersect", blend=.014)]) for s in (1, -1)]
-    back = band("nape", .100, .175, .130, .105, F, [bx("back", -.105, .105, -.1, .3, -.2, -.055, F, mode="intersect", blend=.025)])
-    ties = [rod("tie", [.114, .032, -.012], [.120, .004, -.006], .0045, K, mirror="x"), ball("bead", [.120, .0065, -.006], .013, K, mirror="x")]
+        return grp(f"ear{s}", [ball("root", [s*.106, .150, -.012], [.056, .11, .150], F), ball("mid", [s*.116, .100, -.006], [.052, .12, .120], F, blend=.04),
+                               ball("tip", [s*.112, .048, .004], [.044, .090, .082], F, blend=.04), head_cut()])
+    rollup = [grp(f"roll{s}", [ball(f"r{i}", [s*x, y, z], d, F2, blend=.024) for i, (x, y, z, d) in enumerate(((.130, .158, .030, .050), (.138, .172, .000, .060), (.133, .166, -.032, .052)))]+[head_cut()]) for s in (1, -1)]
+    back = grp("nape", [ball(f"n{i}", [.112*sn(a), .135, .112*cs(a)], [.076, .085, .046], F, rotate=[0, a, 0], blend=.03) for i, a in enumerate((125, 153, 180, 207, 235))]+[head_cut()])
+    ties = [rod("tie", [.116, .032, .004], [.122, .004, .010], .0045, K, mirror="x"), ball("bead", [.122, .0065, .010], .013, K, mirror="x")]
     return "Brown fur hat with ear flaps: round stitched crown, thick turned-up brow piece, side flaps with ties", [
         layer("Leather", "leather", [crown], rough=.75, hollow=True), layer("Fur", "fur", [flap(1), flap(-1), back], rough=.95, hollow=True), layer("Fur_trim", "fur", [front, *rollup], rough=.95, hollow=True),
         layer("Leather_tie", "leather", ties)], {"setting": ["home"], "mount": "surface", "sockets": {"worn": {"fits": "head", "at": [0, .13, 0], "size": .19}}}
@@ -368,7 +365,7 @@ def police_hat():
                           grp("seams", [box("s", [0, .13, 0], [.0022, .09, .30], N2, rotate=[0, a, 0]) for a in (22.5, 67.5, 112.5, 157.5)], mode="seam", blend=.0025),
                           bx("welt", -.2, .2, .0885, .0915, -.2, .2, N2, mode="seam", blend=.0025)])
     tip = [grp("tipped", [grp("back", [crown], at=[0, -.06, 0])], at=[0, .064, 0], rotate=[-6, 0, 0])]
-    peak = [grp("tilt", [cap_peak("p", K, .100, .086, .196, 0, Rc=.20, t=.008, clear=.0975)], at=[0, .030, .004], rotate=[12, 0, 0])]
+    peak = [grp("tilt", [cap_peak("p", K, .100, .086, .196, 0, Rc=.20, t=.008, clear=.0975)], at=[0, .044, .004], rotate=[12, 0, 0])]
     arc = lambda r, y, a0, a1, m: [(r*sn(a), y, r*cs(a), .0052) for a in [a0+(a1-a0)*i/m for i in range(m+1)]]
     cord = [T("strap", arc(.1035, .031, -78, 78, 8), K)]
     buttons = [ball("button", [.103*sn(80), .031, .103*cs(80)], .018, M, mirror="x")]

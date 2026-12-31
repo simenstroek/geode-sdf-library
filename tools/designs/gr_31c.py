@@ -95,15 +95,15 @@ def pirate_ride():
 
 @piece("log_flume")
 def log_flume():
-    # log boat 3.2 m on a short dry flume trough 5.6 m
-    W, D, E, K, C, S_ = "#8c5a36", "#5f3c25", "#d9b886", "#35373b", "#9fb3b8", "#46494f"
+    # log boat 3.2 m on a short dry flume trough 4.7 m
+    W, D, E, K, C, S_ = "#ab7245", "#734a2c", "#e6c794", "#35373b", "#9fb3b8", "#4d525a"
     log = [cyl("log", [0, .95, 0], .64, 3.0, W, axis="x", round=.12),
-           bx("cockpit", -.95, .75, .9, 2, -.46, .46, D, mode="sub", round=.2, blend=.05),
+           bx("cockpit", -.98, .82, .9, 2, -.5, .5, D, mode="sub", round=.2, blend=.05),
            *[bx(f"g{a}", -1.6, 1.6, .95+.64*cs(a)-.025, .95+.64*cs(a)+.025, .64*sn(a)-.025, .64*sn(a)+.025, D, mode="sub") for a in (-125, -90, -58, 58, 90, 125, 180)],
            *[cyl(f"band{x}", [x, .95, 0], .665, .07, D, axis="x") for x in (-1.25,)]]
     log[-1] = grp("band", [cyl("o", [-1.22, .95, 0], .675, .1, D, axis="x"), cyl("i", [-1.22, .95, 0], .6, .2, D, axis="x", mode="sub")])
-    nose = [ring("rim", -.05, .05, .5, .44, D, at=[1.51, .95, 0], rotate=[0, 0, 90]), cyl("face", [1.5, .95, 0], .46, .06, E, axis="x"),
-            ring("year", -.04, .04, .25, .2, "#b8925f", at=[1.535, .95, 0], rotate=[0, 0, 90])]
+    nose = [ring("rim", -.05, .05, .6, .53, D, at=[1.51, .95, 0], rotate=[0, 0, 90]), cyl("face", [1.5, .95, 0], .55, .06, E, axis="x"),
+            ring("year", -.04, .04, .32, .25, "#b8925f", at=[1.535, .95, 0], rotate=[0, 0, 90])]
     tail = [cyl("tface", [-1.5, .95, 0], .46, .06, E, axis="x")]
     bumper = [bent("bumper", [(1.0, .62, .66), (1.62, .62, .52), (1.72, .62, 0), (1.62, .62, -.52), (1.0, .62, -.66)], .11, K, f=.3),
               *[cyl(f"wheel{x}{z}", [x, .3, z*.5], .19, .16, K, axis="z", round=.3) for x in (-.9, .9) for z in (1, -1)],
@@ -111,13 +111,13 @@ def log_flume():
     seats = []
     for x in (-.72, .12):
         seats += [bx(f"back{x}", x, x+.22, .9, 1.82, -.36, .36, S_, round=.1, rotate=None), bx(f"pan{x}", x+.1, x+.55, .82, 1.02, -.36, .36, S_, round=.07)]
-    trough = [bx("floor", -2.8, 2.8, 0, .12, -.95, .95, C), bx("wall", -2.8, 2.8, 0, .42, .83, .97, C, round=.03, mirror="z"),
-              bx("lip", -2.8, 2.8, .38, .47, .8, 1.02, "#c4d2d4", round=.02, mirror="z"),
-              bx("rib", -.09, .09, 0, .4, .92, 1.05, "#7e9298", mirror="z", repeat=lin(5, 1, 1, 1.3, 0, 0))]
+    trough = [bx("floor", -2.35, 2.35, 0, .12, -.95, .95, C), bx("wall", -2.35, 2.35, 0, .3, .83, .97, C, round=.03, mirror="z"),
+              bx("lip", -2.35, 2.35, .26, .35, .8, 1.02, "#c4d2d4", round=.02, mirror="z"),
+              bx("rib", -.09, .09, 0, .28, .92, 1.05, "#7e9298", mirror="z", repeat=lin(4, 1, 1, 1.4, 0, 0))]
     return "Log flume: hollow log boat with two seats and rubber bumper, resting in a short dry chute", [
         layer("Wood", "log", log+nose+tail, hollow=True), layer("Rubber", "rubber", bumper), layer("Plastic", "plastic", seats, hollow=True),
         layer("Concrete", "concrete", trough, hollow=True, finish="painted")], {
-        "sockets": {"water_front": {"for": "water", "at": [2.3, .2, 0], "size": 1.6}, "water_back": {"for": "water", "at": [-2.3, .2, 0], "size": 1.6}}}
+        "sockets": {"water_front": {"for": "water", "at": [2.0, .2, 0], "size": 1.6}, "water_back": {"for": "water", "at": [-2.0, .2, 0], "size": 1.6}}}
 
 
 @piece("ferris_wheel_cabin")
@@ -125,7 +125,7 @@ def ferris_cabin():
     # gondola 2.4 m wide, 2.45 m body, hung from the wheel's axle tube at 3.1 m
     C, D, G, S_, B = "#cbbd9f", "#8d806a", "#5f7480", "#8c8f93", "#8a4a38"
     def barrel(n, d, c, **k):
-        return grp(n, [bx("b", -1.18+d, 1.18-d, .12+d, 2.5-d, -1.08+d, 1.08-d, c, round=.3), ball("e", [0, 1.38, 0], [2.64-2*d, 3.7-2*d, 2.56-2*d], c, mode="intersect", blend=.04)], **k)
+        return grp(n, [bx("b", -1.18+d, 1.18-d, .12+d, 2.5-d, -1.08+d, 1.08-d, c, round=.3), ball("e", [0, 1.36, 0], [2.6-2*d, 3.25-2*d, 2.46-2*d], c, mode="intersect", blend=.04)], **k)
     def windows():
         return [bx("wf", -.72-.19, -.72+.19, .85, 2.15, -2, 2, D, mode="sub", round=.08, repeat=None), bx("wf2", -.45+.0, -.06, .5, 2.15, -2, 2, D, mode="sub", round=.08),
                 bx("wf3", .06, .45, .5, 2.15, -2, 2, D, mode="sub", round=.08), bx("wf4", .53, .91, .85, 2.15, -2, 2, D, mode="sub", round=.08),
@@ -137,9 +137,9 @@ def ferris_cabin():
         body.append(grp(f"belt{y}", [barrel("o", -.03, D), barrel("i", .05, D, mode="sub"), bx("cut", -2, 2, y-.05, y+.05, -2, 2, D, mode="intersect"), door_box("dw", .012, mode="sub")]))
     glass = [grp("glassg", [barrel("o", .035, G), barrel("i", .07, G, mode="sub"), door_box("dw", .012, mode="sub")])]
     door = [grp("door", [barrel("o", -.012, C), barrel("i", .085, D, mode="sub"), door_box("keep", -.008, mode="intersect"), *windows()[1:3], bx("split", -.008, .008, 0, 3, 0, 2, D, mode="sub")]),
-            bx("handle", -.14, -.09, 1.1, 1.45, 1.22, 1.32, D, round=.02), bx("rail", -.52, .52, .36, .48, 1.0, 1.25, D, round=.02)]
+            bx("handle", -.14, -.09, 1.1, 1.45, 1.06, 1.16, D, round=.02)]
     dglass = [grp("dg", [barrel("o", .03, G), barrel("i", .065, G, mode="sub"), door_box("keep", -.008, mode="intersect")])]
-    seats = [bx("floor", -1.0, 1.0, .16, .3, -.85, .85, B), bx("bench", .62, 1.04, .25, .78, -.8, .8, B, round=.08, mirror="x"), bx("backrest", .92, 1.08, .6, 1.3, -.75, .75, B, round=.06, mirror="x")]
+    seats = [bx("floor", -.72, .72, .17, .34, -.68, .68, B), bx("bench", .42, .76, .3, .8, -.62, .62, B, round=.08, mirror="x"), bx("backrest", .7, .9, .6, 1.3, -.62, .62, B, round=.06, mirror="x")]
     hang = [bx("roofplate", -.75, .75, 2.4, 2.6, -.6, .6, C, round=.08), bx("box", -.5, .5, 2.55, 2.74, -.4, .4, S_, round=.05),
             rod("arm", [-.28, 2.7, 0], [0, 3.14, 0], .07, S_, mirror="x"), rod("mast", [0, 2.7, 0], [0, 3.14, 0], .08, S_),
             cyl("axle", [0, 3.16, 0], .065, 3.0, S_, axis="x"), cyl("clamp", [0, 3.16, 0], .13, .62, S_, axis="x", round=.2), cyl("end", [1.5, 3.16, 0], .11, .1, D, axis="x", mirror="x")]
@@ -160,6 +160,8 @@ def game_stand():
             bx("top_beam", -1.5, 1.5, 2.2, 2.34, .56, .7, D), bx("tie", 1.38, 1.46, 2.2, 2.32, -.7, .65, D, mirror="x"),
             bx("front", -1.42, 1.42, 0, .98, .5, .62, L_), bx("counter", -1.52, 1.52, .96, 1.06, .34, .86, "#c59565", round=.02),
             bx("cheek", 1.36, 1.47, 0, .98, .1, .6, W, mirror="x"), bx("shelf", -1.4, 1.4, 1.62, 1.68, -.7, -.45, D)]
+    wood += [grp("backside", [bx("b", -1.47, 1.47, 0, 2.35, -.79, -.73, W), bx("g", -.012, .012, -.1, 2.5, -.82, -.77, D, mode="sub", repeat=lin(12, 1, 1, .24, 0, 0))]),
+             *[grp(f"sideout{s}", [bx("b", *sorted((s*1.45, s*1.5)), 0, 2.3, -.75, .2, W), bx("g", *sorted((s*1.48, s*1.54)), -.1, 2.5, -.287, -.263, D, mode="sub", repeat=lin(1, 1, 4, 0, 0, .23))]) for s in (1, -1)]]
     stripes_f = [bx(f"fs{i}", -1.43+i*.26, -1.43+i*.26+.26, .06, .9, .61, .645, CR) for i in range(1, 11, 2)]
     roof_c, roof_t, val_c, val_t = [], [], [], []
     n, w = 11, 3.2/11
@@ -241,10 +243,10 @@ def popcorn_stand():
     case = [bx("post", .29, .33, 1.07, 1.7, .22, .26, S_, mirror="xz"), bx("sill", -.33, .33, 1.08, 1.12, .22, .26, S_, mirror="z"), bx("sill_s", .29, .33, 1.08, 1.12, -.25, .25, S_, mirror="x"),
             rod("hanger", [0, 1.7, -.02], [0, 1.54, -.02], .016, S_), lathe("kettle", [0, 1.46, -.02], [[.06, -.07], [.095, -.03], [.1, .08]], S_), torus("krim", [0, 1.54, -.02], .1, .013, S_)]
     glass = [bx("back", -.31, .31, 1.09, 1.69, -.245, -.23, G)]
-    heap = [grp("heap", [bx("bed", -.27, .27, 1.09, 1.17, -.21, .21, C, round=.03),
-                         *[ball(f"k{i}", [x, y, z], d, C, blend=.015) for i, (x, y, z, d) in enumerate((
-                             (-.2, 1.17, .14, .11), (-.09, 1.2, .15, .1), (.02, 1.18, .16, .11), (.13, 1.19, .14, .1), (.21, 1.17, .12, .11), (-.16, 1.22, .03, .13), (-.02, 1.24, .05, .14),
-                             (.12, 1.23, .02, .13), (.2, 1.2, -.08, .12), (-.21, 1.18, -.09, .12), (-.08, 1.21, -.1, .13), (.06, 1.2, -.12, .12)))]])]
+    import random
+    q = random.Random(7)
+    kern = [ball(f"k{i}_{j}", [-.23+i*.077+q.uniform(-.02, .02), 1.17+.06*sn(20+i*23)+q.uniform(-.012, .018), -.16+j*.08+q.uniform(-.02, .02)], q.uniform(.075, .095), C if (i+j) % 3 else "#f7ecc4", blend=.006) for i in range(7) for j in range(5)]
+    heap = [grp("heap", [bx("bed", -.27, .27, 1.09, 1.18, -.2, .2, C, round=.03), *kern])]
     hood = [bx(f"s{i}", -.33+i*.11, -.33+i*.11+.055, 1.7, 1.8, .285, .302, CR, round=.006) for i in range(6)]
     hood += [bx(f"e{i}", .365, .382, 1.7, 1.8, -.22+i*.11, -.165+i*.11, CR, round=.006) for i in range(4)]
     hood += [ball("finial", [0, 1.93, 0], .08, CR)]
@@ -272,7 +274,7 @@ def circus_cannon():
     sleeve = barrel("y", [lathe("s", [0, 0, 0], [[cone_r(.12)+.015, .12], [cone_r(1.45)+.015, 1.45]], Y), cyl("in", [0, .8, 0], .34, 2.5, K, mode="sub", round=0),
                           *[grp(f"cut{i}", [poly("tri", [(-.19, 1.5), (0, .3), (.19, 1.5)], 0, .7, R)], rotate=[0, i*60, 0], mode="sub") for i in range(6)]])
     breech = barrel("g", [lathe("breech", [0, 0, 0], [[.12, -1.02], [.3, -.95], [.36, -.8], [.37, -.45], [.38, .12]], S_), torus("band1", [0, -.45, 0], .355, .045, S_), torus("band2", [0, .1, 0], .375, .045, S_),
-                          torus("muzzle", [0, 1.6, 0], .42, .085, S_), torus("band3", [0, 1.4, 0], .44, .03, S_), ball("cascabel", [0, -1.08, 0], .24, S_)])
+                          ring("muzzle", 1.52, 1.69, .52, .34, S_, round=.3), ring("band3", 1.37, 1.44, .475, .4, S_), ball("cascabel", [0, -1.08, 0], .24, S_)])
     br = (piv[0]-.62*sn(62), piv[1]-.62*cs(62))
     fuse = [spl("fuse", [[br[0]-.1, br[1]+.3, 0, .03], [br[0]-.15, br[1]+.52, 0, .028], [br[0]-.32, br[1]+.58, .02, .028], [br[0]-.4, br[1]+.45, .04, .028]], "#d8c49a")]
     carriage = [grp("cheek", [rod("trail", [-1.75, .14, .3], [-.05, .92, .34], .11, W, round_=1), bx("block", -.4, .3, .7, 1.2, .29, .44, W, round=.06)], mirror="z"),
@@ -347,7 +349,7 @@ def circus_ring():
     floor = [cyl("floor", [0, .08, 0], 6.05, .16, SD, round=0),
              *[ball(f"patch{i}", [x, .15, z], [d, .06, d*.7], "#e3c48c") for i, (x, z, d) in enumerate(((-2.5, 1.5, 2.4), (1.8, -2.2, 2.0), (2.7, 1.9, 1.6), (-.8, -.5, 1.8)))]]
     return "Circus ring 13 m: red curb with cream panels and a wide top, sawdust floor", [
-        layer("Wood", "lumber", red, finish="painted", hollow=True), layer("Wood_panel", "lumber", cream, finish="painted", hollow=True), layer("Sand", "sand", floor, hollow=True)], {"setting": ["circus"]}
+        layer("Wood", "lumber", red, finish="painted", hollow=True), layer("Wood_panel", "lumber", cream, finish="painted", hollow=True), layer("Sand", "sand", floor, hollow=True)]
 
 
 @piece("animal_cage_wagon")
@@ -363,13 +365,14 @@ def cage_wagon():
     for s in (1, -1):
         z = s*.84
         crest += [grp(f"arch{s}", [cyl("d", [0, 2.45, z], .62, .08, R, axis="z"), bx("keep", -.7, .7, 2.58, 3.3, z-.1, z+.1, R, mode="intersect")]),
-                  grp(f"side_arch{s}", [cyl("d", [s*1.2, 2.5, z], .28, .08, R, axis="z"), bx("keep", -1.7, 1.7, 2.58, 3.3, z-.1, z+.1, R, mode="intersect")])]
+                  *[grp(f"side_arch{s}{e}", [cyl("d", [e*1.2, 2.5, z], .34, .08, R, axis="z"), bx("keep", -1.7, 1.7, 2.58, 3.3, z-.1, z+.1, R, mode="intersect")]) for e in (1, -1)]]
         gold += [torus("frame", [0, 2.45, z], .62, .05, G, axis="z") if False else spl(f"arc{s}", [[-.68, 2.62, z, .065], [-.4, 2.92, z, .06], [0, 3.09, z, .07], [.4, 2.92, z, .06], [.68, 2.62, z, .065]], G),
                  ball(f"top{s}", [0, 3.12, z], .2, G), ball(f"rose{s}", [0, 2.8, z+s*.04], [.26, .26, .1], G)]
         for e in (1, -1):
             gold += [torus(f"curl{s}{e}", [e*.82, 2.72, z], .12, .045, G, axis="z"), torus(f"curl2{s}{e}", [e*1.55, 2.72, z], .11, .045, G, axis="z"),
                      ball(f"tip{s}{e}", [e*1.22, 2.8, z], .14, G), spl(f"swag{s}{e}", [[e*1.5, 1.0, s*.88, .04], [e*1.1, .9, s*.89, .05], [e*.7, 1.0, s*.89, .035]], G),
                      torus(f"corner{s}{e}", [e*1.36, 2.18, s*.77], .12, .035, G, axis="z")]
+        gold += [spl(f"end{s}", [[s*1.64, 2.6, -.8, .055], [s*1.64, 2.8, -.4, .05], [s*1.64, 2.92, 0, .065], [s*1.64, 2.8, .4, .05], [s*1.64, 2.6, .8, .055]], G), ball(f"endtop{s}", [s*1.64, 2.95, 0], .17, G)]
         gold += [ball(f"medal{s}", [0, .94, s*.87], [.38, .24, .1], G)]
     bars = [rod(f"f{i}", [-1.3+i*.2, 1.08, .73], [-1.3+i*.2, 2.3, .73], .028, S_) for i in range(14)]
     bars += [rod(f"b{i}", [-1.3+i*.2, 1.08, -.73], [-1.3+i*.2, 2.3, -.73], .028, S_) for i in range(14)]
@@ -394,20 +397,18 @@ def hedge():
     G, G2 = "#62853c", "#739844"
     import random
     q = random.Random(4)
-    mass = [bx("core", -1.14, 1.14, .02, 1.12, -.27, .27, G, round=.14)]
-    def lobe(n, at, size): return ball(n, at, size, G if q.random() < .6 else G2, blend=.07)
-    for i in range(8):
-        x = -.98+i*.28
-        for j in range(4):
-            y = .17+j*.28
-            for s in (1, -1):
-                mass.append(lobe(f"f{i}{j}{s}", [x+(j % 2)*.09-.045+q.uniform(-.03, .03), y+q.uniform(-.03, .03), s*.235], [.3, .3, .17]))
-        for k in (-1, 1):
-            mass.append(lobe(f"t{i}{k}", [x+k*.05+q.uniform(-.03, .03), 1.08, k*.14+q.uniform(-.02, .02)], [.3, .19, .3]))
-    for j in range(4):
-        for k in (-1, 1):
-            for s in (1, -1):
-                mass.append(lobe(f"e{j}{k}{s}", [s*1.11, .17+j*.28+q.uniform(-.03, .03), k*.14], [.17, .3, .3]))
+    mass = [bx("core", -1.16, 1.16, .02, 1.14, -.29, .29, G, round=.1)]
+    def lobe(n, at, size): return ball(n, at, size, G if q.random() < .65 else G2, blend=.11)
+    j_ = lambda v=.05: q.uniform(-v, v)
+    for i in range(5):
+        x = -.9+i*.45
+        for j in range(3):
+            for s_ in (1, -1):
+                mass.append(lobe(f"f{i}{j}{s_}", [x+j_(.08)+(j % 2)*.1-.05, .22+j*.37+j_(), s_*.22], [.5, .42, .23+j_(.03)]))
+        mass.append(lobe(f"t{i}", [x+j_(.08), 1.05, j_(.06)], [.52, .24+j_(.04), .6]))
+    for j in range(3):
+        for s_ in (1, -1):
+            mass.append(lobe(f"e{j}{s_}", [s_*1.1, .22+j*.37+j_(), j_()], [.23, .44, .56]))
     mass.append(bx("ground", -2, 2, -1, 0, -1, 1, G, mode="sub"))
     return "Clipped hedge 2.4 m: dense rectangular green block with a gently lumpy surface", [layer("Leaf", "leaf", [grp("h", mass)], hollow=True, rough=.9)], {"setting": ["garden"]}
 
