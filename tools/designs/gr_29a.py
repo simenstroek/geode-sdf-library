@@ -67,10 +67,16 @@ class Hull:
         L, D = s.L, s.D; top = D+max(s.sf, s.sa) if y1 is None else y1
         kids = [bx("stock", -s.B*.6, s.B*.6, y0, top, -L*.56, L*.56, c)] + s.planes(g)
         if y1 is None and cut_sheer:
-            for i, (sh, z0, z1) in enumerate(((s.sf, 0, L), (s.sa, -L, 0))):
-                if sh:
-                    R = (L/2)**2/(2*sh); Ry = D+R
-                    kids.append(grp(f"sheer{i}", [cyl("c", [0, Ry, 0], R, s.B*3, c, axis="x"), bx("half", -s.B*2, s.B*2, D-1, Ry, z0, z1, c, mode="intersect")], mode="sub"))
+            for i, (sh, m) in enumerate(((s.sf, 1), (s.sa, -1))):
+                if not sh:
+                    if s.sf or s.sa: kids.append(bx(f"flat{i}", -s.B*.75, s.B*.75, D, D+max(s.sf, s.sa)+1, min(0, m*L*.6), max(0, m*L*.6), c, mode="sub"))
+                    continue
+                # all above the curve y = D + sh (z/h)^2: the half planes over its tangents, inside one small box
+                h = L/2; cut = [bx("stock", -s.B*.75, s.B*.75, D, D+sh*1.6+1, min(0, m*L*.6), max(0, m*L*.6), c)]
+                for j in range(6):
+                    z = m*h*j/5.4; slope = 2*sh*z/h**2
+                    cut.append(half(f"t{j}", (0, D+sh*(z/h)**2, z), (0, -1, slope), L*4, 0))
+                kids.append(grp(f"sheer{i}", cut, mode="sub"))
         elif y1 is None: pass
         for q in kids[1:]:
             if "children" not in q: q["color"] = c
@@ -123,7 +129,7 @@ def screw(i, x, y, z, R):
 def anchors(hu, y, z, s, c=BLACK):
     x = hu.width(z)*(1-hu.flare*(1-y/hu.D))
     return grp("anchors", [ball("a", [sx*x, y, z], [s*.5, s*1.3, s], c) for sx in (1, -1)])
-def boat(about, layers, setting=("harbour", "sea"), parts=None, mount="water"):
+def boat(about, layers, setting=("harbour",), parts=None, mount="water"):
     t = {"mount": mount, "setting": list(setting)}
     if parts: t["parts"] = parts
     return about, layers, t
@@ -148,14 +154,14 @@ def fishing_boat():
                           bx("roof", -1.4, 1.4, deck+2.42, deck+2.6, .9, 3.9, TRIM, round=.07), bx("door", .7, 1.47, deck+.05, deck+1.0, .6, 1.3, DWOOD, round=.03)])
     panes = [across("front", GLASS, deck+1.9, 3.6, 3, .72, [.56, .6, .08]), rows("side", GLASS, 1.2, deck+1.9, 2.35, 3, .72, [.08, .6, .52]), rows("port", GLASS, 1.45, deck+.62, 2.7, 3, .6, [.08, .32, .32])]
     mast = grp("mast", [rod("main", (0, deck, -.3), (0, 10.2, -.3), .13, MET), rod("yard", (-1.0, 8.4, -.3), (1.0, 8.4, -.3), .07, MET), rod("yard2", (-.7, 9.4, -.3), (.7, 9.4, -.3), .06, MET),
-                        rod("aerial", (-.8, 8.4, -.3), (-.8, 10.0, -.3), .045, MET), rod("boom", (0, deck+1.3, -.5), (0, 8.0, -5.6), .11, MET), rod("lift", (0, 9.6, -.3), (0, 8.0, -5.6), .035, MET),
-                        rod("fore", (0, 10.0, -.3), (0, H.top(7.7), 7.6), .035, ROPE), rod("back", (0, 8.0, -5.6), (0, H.top(-7.6)-.1, -7.4), .035, ROPE),
-                        rod("stay", (0, 9.4, -.3), (H.width(-1.5)-.1, H.top(-1.5), -1.5), .035, ROPE, mirror="x"),
+                        rod("aerial", (-.8, 8.4, -.3), (-.8, 10.0, -.3), .07, MET), rod("boom", (0, deck+1.3, -.5), (0, 8.0, -5.6), .11, MET), rod("lift", (0, 9.6, -.3), (0, 8.0, -5.6), .075, MET),
+                        rod("fore", (0, 10.0, -.3), (0, H.top(7.7), 7.6), .075, ROPE), rod("back", (0, 8.0, -5.6), (0, H.top(-7.6)-.1, -7.4), .075, ROPE),
+                        rod("stay", (0, 9.4, -.3), (H.width(-1.5)-.1, H.top(-1.5), -1.5), .075, ROPE, mirror="x"),
                         rod("radar", (0, deck+2.5, 2.4), (0, deck+3.0, 2.4), .09, MET), box("scanner", [0, deck+3.05, 2.4], [1.3, .16, .24], MET, round=.07), ball("dome", [.7, deck+2.72, 1.4], .4, WHITE)])
     gear = grp("gear", [bx("winch_base", -.8, .8, deck, deck+.35, -2.0, -1.2, DGREY, round=.05), cyl("drum", [0, deck+.55, -1.6], .34, 1.3, DGREY, axis="x"),
                         bx("hatch", -.9, .9, deck, deck+.3, -4.4, -2.9, TRIM, round=.05), bx("tank", -.5, .9, deck+.25, deck+1.0, -4.1, -3.1, "#56707c", round=.14),
-                        cyl("bollard", [.5, H.top(6.2)-.2, 6.2], .1, .5, DGREY, mirror="x")])
-    rails = deckrail("rail", H, -7.9, -2.0, .5, .045, DWOOD, 1.2)
+                        cyl("bollard", [.5, deck+.2, 5.6], .1, .5, DGREY, mirror="x")])
+    rails = deckrail("rail", H, -7.9, -2.0, .5, .06, DWOOD, 1.2)
     tyres = grp("tyres", [torus(f"t{i}{k}", [sx*(H.width(z)*(1-.22*(1-y/2.3))+.13), y, z], .3, .12, "#2b2b2f", axis="x") for i, (z, y) in enumerate(((-4.6, 1.55), (-1.6, 1.5), (1.4, 1.55), (4.2, 1.8))) for k, sx in enumerate((1, -1))])
     lay = [layer("Wood", "lumber", [bottom, topsides, bands, planks, keel, house, rails], finish="painted"), steel([mast, gear], hollow=False), glass(panes), layer("Rubber", "rubber", [tyres])]
     return boat("Fishing trawler 16 m: cream wooden hull with brown bottom, wheelhouse, mast and boom, working deck, tyre fenders", lay)
@@ -175,11 +181,11 @@ def catamaran():
                         bx("post", -.72, -.64, 1.9, 2.6, .5, 2.2, GLASS, mode="sub"), bx("post2", .64, .72, 1.9, 2.6, .5, 2.2, GLASS, mode="sub")]),
            rows("ports", GLASS, 3.14, 1.08, .2, 3, 1.25, [.1, .2, .8])]
     fwd = [rod("beam", (-2.5, 1.45, 4.9), (2.5, 1.45, 4.9), .13, MET), bx("net", -2.0, 2.0, 1.34, 1.42, 1.7, 4.9, NET), rod("spine", (0, 1.45, 1.7), (0, 1.45, 5.9), .09, MET),
-           rail("pulpit", [(2.6, 1.6, 3.6), (2.45, 1.75, 5.4), (2.45, 1.78, 5.85)], .6, .04, MET, 1.0), rail("pulpit2", [(-2.6, 1.6, 3.6), (-2.45, 1.75, 5.4), (-2.45, 1.78, 5.85)], .6, .04, MET, 1.0),
-           rail("push", [(2.9, 1.55, -5.6), (2.9, 1.55, -3.4)], .7, .04, MET, 1.1), rail("push2", [(-2.9, 1.55, -5.6), (-2.9, 1.55, -3.4)], .7, .04, MET, 1.1),
+           rail("pulpit", [(2.6, 1.6, 3.6), (2.45, 1.75, 5.4), (2.45, 1.78, 5.85)], .6, .055, MET, 1.0), rail("pulpit2", [(-2.6, 1.6, 3.6), (-2.45, 1.75, 5.4), (-2.45, 1.78, 5.85)], .6, .055, MET, 1.0),
+           rail("push", [(2.9, 1.55, -5.6), (2.9, 1.55, -3.4)], .7, .055, MET, 1.1), rail("push2", [(-2.9, 1.55, -5.6), (-2.9, 1.55, -3.4)], .7, .055, MET, 1.1),
            bx("seat", -1.8, 1.8, 1.55, 2.0, -4.6, -3.9, "#8d949a", round=.1)]
-    mast = [rod("mast", (0, 2.6, .2), (0, 17.0, -.1), .13, MET), rod("boom", (0, 3.9, .15), (0, 3.9, -4.8), .11, MET), rod("forestay", (0, 15.3, 0), (0, 1.5, 5.85), .035, ROPE),
-            rod("shroud", (0, 14.0, 0), (2.9, 1.5, -.8), .035, ROPE, mirror="x"), rod("sheet", (0, 3.9, -4.6), (0, 2.85, -3.7), .045, ROPE)]
+    mast = [rod("mast", (0, 2.6, .2), (0, 17.0, -.1), .13, MET), rod("boom", (0, 3.9, .15), (0, 3.9, -4.8), .11, MET), rod("forestay", (0, 15.3, 0), (0, 1.5, 5.85), .075, ROPE),
+            rod("shroud", (0, 14.0, 0), (2.9, 1.5, -.8), .075, ROPE, mirror="x"), rod("sheet", (0, 3.9, -4.6), (0, 2.85, -3.7), .045, ROPE)]
     sails = [foresail("main", [(.12, 4.0), (-4.7, 4.0), (-4.3, 6.6), (-.12, 16.7)], .45, .08, W), foresail("jib", [(5.75, 1.75), (.9, 2.95), (.1, 14.9)], .5, .08, W)]
     seams = [rod(f"batten{i}", (.25, y, -.1), (.3, y-.1, z), .05, "#c9c7bd") for i, (y, z) in enumerate(((7.0, -3.9), (10.0, -2.8)))]
     return boat("Sailing catamaran 12 m: two white hulls with blue bottoms, saloon on the bridge deck, trampoline, tall mast with mainsail and jib",
@@ -523,10 +529,10 @@ def gondola():
              bx("chair", .12, .5, .08, .36, -.2, .35, SEAT, round=.1, mirror="x"), bx("chairback", .14, .48, .25, .72, -.32, -.12, SEAT, round=.09, mirror="x")]
     trim = [bx("floor", -.42, .42, .06, .13, -2.6, 2.6, TRIMC, round=.02), bx("thwart", -.64, .64, .44, .52, 1.55, 1.85, TRIMC, round=.03), bx("poop", -.4, .4, sy(-3.4)-.06, sy(-3.4)+.05, -3.75, -3.05, TRIMC, round=.03)]
     lock = [spl("forcola", [[-.55, .5, -2.3, .07], [-.68, .85, -2.25, .055], [-.55, 1.05, -2.35, .045], [-.7, 1.17, -2.3, .03]], TRIMC)]
-    oar = [rod("oar", (.35, 1.9, -2.55), (-1.45, .3, -2.1), .032, PWOOD), ball("bladeo", [-1.6, .17, -2.06], [.55, .07, .16], PWOOD, rotate=[0, 0, 42])]
+    oar = [rod("oar", (.35, 1.9, -2.55), (-1.45, .3, -2.1), .055, PWOOD), ball("bladeo", [-1.6, .17, -2.06], [.6, .11, .2], PWOOD, rotate=[0, 0, 42])]
     brass = [ball("horse", [0, sy(3.5)+.06, 3.5], [.14, .26, .14], GOLD), ball("horse2", [.58, .72, .9], .12, GOLD, mirror="x")]
     return boat("Venetian gondola 11 m: black rocked hull with decked ends, steel comb on the bow, curled stern, red seats, oar in its rowlock",
-                [layer("Wood", "lumber", [hull, *decks, *stems], finish="varnished"), layer("Wood_trim", "lumber", trim+lock+oar), layer("Cloth", "velvet", seats), layer("Steel", "steel", ferro, rough=.25, metal=.6), layer("Brass", "brass", brass)], setting=("harbour", "river", "city"))
+                [layer("Wood", "lumber", [hull, *decks, *stems], finish="varnished"), layer("Wood_trim", "lumber", trim+lock+oar), layer("Cloth", "velvet", seats), layer("Steel", "steel", ferro, rough=.25, metal=.6), layer("Brass", "brass", brass)], setting=("harbour", "town"))
 
 
 # ------------------------------------------------------------------ 13 viking ship
@@ -562,8 +568,8 @@ def viking_ship():
             spl("horn", [[.2, 6.0, 11.3, .11], [.3, 6.45, 10.9, .08], [.34, 6.5, 10.4, .05]], DK, mirror="x"), ball("eye", [.3, 5.96, 11.6], .16, "#e0c070", mirror="x")]
     bench = [grp("thwarts", [box("t", [0, 0, 0], [3.6, .14, .4], O2)], at=[0, 1.12, -.9], repeat=lin(1, 1, 8, 0, 0, 1.55)), grp("legs", [box("l", [0, 0, 0], [.25, .34, .25], DK)], at=[0, .97, -.9], repeat=lin(1, 1, 8, 0, 0, 1.55))]
     mast = [rod("mast", (0, .8, .6), (0, 12.6, .6), .2, DK), rod("yard", (-4.6, 11.2, .95), (4.6, 11.2, .95), .14, DK), rod("boomyard", (-4.2, 4.6, 1.0), (4.2, 4.6, 1.0), .08, DK),
-            rod("fore", (0, 12.3, .65), (0, 4.6, 10.9), .05, ROPE), rod("aft", (0, 12.3, .55), (0, 5.3, -10.6), .05, ROPE), rod("brace", (4.4, 4.6, 1.0), (1.9, sheer(-3.5), -3.5), .045, ROPE, mirror="x"),
-            rod("shroud", (0, 11.8, .6), (2.25, sheer(-.8), -.6), .05, ROPE, mirror="x")]
+            rod("fore", (0, 12.3, .65), (0, 4.6, 10.9), .11, ROPE), rod("aft", (0, 12.3, .55), (0, 5.3, -10.6), .11, ROPE), rod("brace", (4.4, 4.6, 1.0), (1.9, sheer(-3.5), -3.5), .1, ROPE, mirror="x"),
+            rod("shroud", (0, 11.8, .6), (2.25, sheer(-.8), -.6), .11, ROPE, mirror="x")]
     flag = [tri("vane", [(.55, 12.1), (.55, 12.75), (-1.2, 12.5)], .05, "#b03a30")]
     def cloth(n, x0, x1, c, t):
         s = squaresail(n, .95, 4.6, 11.15, 7.9, 8.8, 1.3, t, c)
@@ -583,10 +589,10 @@ def viking_ship():
     for i, z in enumerate((-4.9, -3.5, -2.1, -.7, .7, 2.1, 3.5, 4.9)):
         for k, sx in enumerate((1, -1)):
             x = half_w(z)-.1; y = sheer(z)-.55
-            oars += [rod(f"oar{i}_{k}", (sx*x, y, z), (sx*(x+2.4), .2, z-.7), .07, PWOOD), ball(f"blade{i}_{k}", [sx*(x+2.55), .14, z-.74], [.75, .13, .34], PWOOD, rotate=[0, sx*16, -sx*26])]
+            oars += [rod(f"oar{i}_{k}", (sx*x, y, z), (sx*(x+2.4), .2, z-.7), .11, PWOOD), ball(f"blade{i}_{k}", [sx*(x+2.55), .14, z-.74], [.8, .2, .38], PWOOD, rotate=[0, sx*16, -sx*26])]
     keel = [tri("keel", [(-8.6, .2), (-5, 0), (5, 0), (8.6, .2), (8.6, .6), (-8.6, .6)], .12, DK)]
     return boat("Viking longship 23 m: clinker hull rising to a dragon head and a curled tail, striped square sail, rows of round shields and oars",
-                [layer("Wood", "oak", [hull, *strakes, deck, *stem, *head, *bench, *keel]), layer("Wood_spars", "pine", mast+oars+shields), layer("Cloth", "linen", sail+reds+flag), layer("Iron", "iron", boss)], setting=("sea", "harbour", "village"))
+                [layer("Wood", "oak", [hull, *strakes, deck, *stem, *head, *bench, *keel]), layer("Wood_spars", "pine", mast+oars+shields), layer("Cloth", "linen", sail+reds+flag), layer("Iron", "iron", boss)], setting=("harbour", "village"))
 
 
 # ------------------------------------------------------------------ 14 galleon
@@ -594,7 +600,7 @@ GAL = dict(bow=.34, rake=.07, full=.86, stern="transom", tw=.62, run=.3, srake=.
 @piece("galleon")
 def galleon():
     # 45 m over the bowsprit, hull 37 x 10.4 m: high stern castle, forecastle, three masts of square sails, jibs, gunports
-    O, O2, DK, GOLD = "#8a5a33", "#6e4527", "#48301e", "#c49a4c"
+    O, O2, DK, GOLD = "#a46e40", "#8b5a33", "#5a3b24", "#d0a854"
     H = Hull(36, 10.4, 6.2, sf=1.2, sa=1.3, **GAL)
     wall = lambda n, hu, c, y0, y1, fl: grp(n, [hu.solid("o", c, y0, y1), hu.solid("i", c, fl, 30, g=-.35, mode="sub")])
     hull = [wall("main", H, O, 0, None, 4.6), H.solid("deck", PWOOD, 4.35, 4.65, g=-.3), H.solid("floor", DK, .5, .8, g=-.3)]
@@ -625,15 +631,15 @@ def galleon():
                                  ("m_course", -1.5, 11.0, 18.8, 13.0, 11.0), ("m_top", -1.5, 20.0, 26.6, 10.6, 7.6), ("m_tg", -1.5, 27.6, 31.6, 6.8, 4.8),
                                  ("z_course", -11, 13.2, 18.6, 7.6, 6.2), ("z_top", -11, 19.4, 23.6, 5.8, 4.2)):
         zz = z+.55
-        sails.append(squaresail(n, zz, y0, y1, w0, w1, w0*.13, .18, SAIL))
-        spars += [rod(f"yard_{n}", (-w1/2-.4, y1+.1, zz), (w1/2+.4, y1+.1, zz), .17, DK), rod(f"foot_{n}", (-w0/2, y0, zz), (w0/2, y0, zz), .08, ROPE)]
+        sails.append(squaresail(n, zz, y0, y1, w0*1.18, w1*1.18, w0*.16, .18, SAIL))
+        spars += [rod(f"yard_{n}", (-w1*.59-.4, y1+.1, zz), (w1*.59+.4, y1+.1, zz), .17, DK), rod(f"foot_{n}", (-w0*.59, y0, zz), (w0*.59, y0, zz), .16, ROPE)]
     sails += [foresail("jib", [(24.2, 12.9), (13.0, 10.6), (10.0, 24.0)], .8, .18, SAIL), foresail("jib2", [(20.0, 10.8), (12.0, 9.4), (10.0, 18.5)], .6, .18, SAIL)]
-    ropes = [rod("s_fore", (0, 26.5, 9.5), (0, 13.0, 25.0), .09, ROPE), rod("s_main", (0, 32.5, -1.5), (0, 26.5, 9.5), .09, ROPE), rod("s_miz", (0, 24.5, -11), (0, 32.5, -1.5), .09, ROPE), rod("s_aft", (0, 24.5, -11), (0, 11.5, -18), .09, ROPE)]
+    ropes = [rod("s_fore", (0, 26.5, 9.5), (0, 13.0, 25.0), .17, ROPE), rod("s_main", (0, 32.5, -1.5), (0, 26.5, 9.5), .17, ROPE), rod("s_miz", (0, 24.5, -11), (0, 32.5, -1.5), .17, ROPE), rod("s_aft", (0, 24.5, -11), (0, 11.5, -18), .17, ROPE)]
     for i, (z, y) in enumerate(((9.5, 16.4), (-1.5, 19.2), (-11, 18.0))):
-        ropes += [rod(f"shroud{i}_{j}", (0, y, z), (H.width(z+dz)-.15, H.top(z+dz) if z > -5 else 9.0, z+dz), .09, ROPE, mirror="x") for j, dz in enumerate((-.6, -2.2))]
+        ropes += [rod(f"shroud{i}_{j}", (0, y, z), (H.width(z+dz)-.15, H.top(z+dz) if z > -5 else 9.0, z+dz), .17, ROPE, mirror="x") for j, dz in enumerate((-.6, -2.2))]
     flags = [tri("pennant", [(-1.45, 32.2), (-1.45, 33.4), (-4.4, 32.7)], .08, "#b03a30"), tri("pennant2", [(-11, 24.2), (-11, 25.2), (-13.4, 24.6)], .08, "#b03a30")]
     return boat("Spanish galleon 45 m: wooden hull with gunports and wales, high stern castle with galleries, three masts of set square sails, jibs on the bowsprit",
-                [layer("Wood", "oak", hull+wales+castles+decks+rails+stern+beak+rudder+keel), layer("Wood_spars", "pine", spars+ropes), layer("Cloth", "canvas", sails+flags), layer("Brass", "brass", ports, rough=.6, metal=.3), glass(win)], setting=("sea", "harbour"))
+                [layer("Wood", "oak", hull+wales+castles+decks+rails+stern+beak+rudder+keel), layer("Wood_spars", "pine", spars+ropes), layer("Cloth", "canvas", sails+flags), layer("Brass", "brass", ports, rough=.6, metal=.3), glass(win)], setting=("harbour",))
 
 
 # ------------------------------------------------------------------ 15 ocean liner
@@ -679,7 +685,7 @@ def ocean_liner():
 @piece("sunken_ship")
 def sunken_ship():
     # 30 m wooden wreck lying on the sea bed: mossy lower planks, broken side with bare ribs, snapped masts, torn yards
-    O, MOSS, DK, PL = "#75654a", "#59664a", "#45372a", "#8d7a58"
+    O, MOSS, DK, PL = "#9a8663", "#76855c", "#65513c", "#b49e74"
     kw = dict(bow=.34, rake=.08, full=.84, stern="transom", tw=.66, run=.28, srake=.02, lift=.35, flare=.26, bil=.45, soft=.6)
     H = Hull(27, 8.0, 4.6, sf=1.0, sa=.5, **kw)
     def holes(n):
@@ -712,12 +718,12 @@ def sunken_ship():
         pts = [(x0, y+.15), (x1, y+.15), (x1-.6, y-2.2), (x1-1.6, y-.8), (x1-2.6, y-2.9), (0, y-1.0), (x0+2.2, y-2.0), (x0+1.2, y-.6), (x0+.3, y-2.4)]
         rags += [grp(n, [poly("top", [(x0, y-.55), (x1, y-.55), (x1, y+.15), (x0, y+.15)], -.08, .08, "#b9ae90"),
                          *[poly(f"tat{i}", [(a, y-.4-d), (a+.55, y-.45), (a-.45, y-.45)], -.08, .08, "#b9ae90") for i, (a, d) in enumerate(((x0+.7, 1.9), (x0+2.0, 1.0), (x1-2.4, 2.3), (x1-.8, 1.4)))]], at=[0, 0, z], rotate=[0, 0, tilt])]
-    ropes = [rod("r1", (.9, 13.6, -2.5), (.5, 6.2, 17.6), .07, ROPE), rod("r2", (.9, 13.6, -2.8), (.3, 8.6, -12.8), .07, ROPE), rod("r3", (.8, 10.2, -2.6), (-3.7, 4.6, -3.8), .07, ROPE), rod("r4", (.8, 10.2, -2.6), (3.75, 4.6, -4.4), .07, ROPE)]
+    ropes = [rod("r1", (.9, 13.6, -2.5), (.5, 6.2, 17.6), .15, ROPE), rod("r2", (.9, 13.6, -2.8), (.3, 8.6, -12.8), .15, ROPE), rod("r3", (.8, 10.2, -2.6), (-3.7, 4.6, -3.8), .15, ROPE), rod("r4", (.8, 10.2, -2.6), (3.75, 4.6, -4.4), .15, ROPE)]
     rails = [rail("r", [(3.0, 8.85, -13.3), (-3.0, 8.85, -13.3)], .7, .1, DK, 1.2)]
     beak = [spl("beak", [[0, 3.4, 11.8, .5], [0, 4.2, 14.2, .24], [0, 5.2, 15.4, .14]], DK)]
     return boat("Sunken ship 30 m: broken wooden wreck with mossy hull, holes and bare ribs, leaning masts, torn sail rags, fallen spar",
                 [layer("Wood", "oak", [lower, upper, *wales, *ribs, deck, *castles, *cdecks, *rings, *beak, *rails], condition=["broken", "mossy"]), layer("Wood_spars", "pine", mast+ropes, condition="broken"), layer("Cloth", "canvas", rags, condition="torn")],
-                setting=("sea",), mount="ground")
+                setting=("ruins",), mount="ground")
 
 
 run(__file__)

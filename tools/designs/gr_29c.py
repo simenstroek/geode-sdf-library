@@ -32,10 +32,12 @@ def side(n, pts, t, c, x=0, soft=None, **k):
 def plan(n, pts, y, t, c, soft=None, **k):
     """Flat plate seen from above: convex corners (x, z) counter-clockwise (x right, z up the page), thickness t at height y."""
     return grp(n, [poly("p", pts, -t/2, t/2, c, soft=t*.4 if soft is None else soft, rotate=[90, 0, 0])], at=[0, y, 0], **k)
-def wing(n, y, t, c, le, root, tip, half, sweep=0, x0=0, dih=0, **k):
+def wing(n, y, t, c, le, root, tip, half, sweep=0, x0=0, dih=0, round_tip=0, **k):
     """Both halves: root leading edge at z=le, chords root and tip, the tip swept back by sweep."""
-    w = half-x0
-    g = grp(n, [plan("half", [(0, le-root), (w, le-sweep-tip), (w, le-sweep), (0, le)], 0, t, c)], at=[x0, y, 0], rotate=[0, 0, dih])
+    w = half-x0; q = round_tip
+    pts = [(0, le-root), (w, le-sweep-tip), (w, le-sweep), (0, le)]
+    if q: pts = [(0, le-root), (w-q, le-sweep-tip), (w-q*.3, le-sweep-tip+tip*.1), (w, le-sweep-tip+tip*.3), (w, le-sweep-tip*.3), (w-q*.3, le-sweep-tip*.1), (w-q, le-sweep), (0, le)]
+    g = grp(n, [plan("half", pts, 0, t, c)], at=[x0, y, 0], rotate=[0, 0, dih])
     return grp(n+"2", [g], mirror="x", **k)
 def band(n, y, t, c, le, root, tip, half, a, b, sweep=0, dih=0, x0=0, grow=.02):
     """A stripe across both wing halves from x=a to x=b, lying on the wing made by wing() with the same numbers."""
@@ -129,7 +131,7 @@ def triplane():
     pit = [cyl("pit", [0, 2.0, -.25], .3, .5, "#4a3a28", mode="sub")]
     wings = []
     for n, y, half, le, ch in (("low", 1.02, 2.85, 1.15, 1.0), ("mid", 1.86, 3.1, 1.1, 1.0), ("top", 2.72, 3.6, 1.35, 1.1)):
-        wings.append(wing(n, y, .11, CL, le, ch, ch*.82, half, sweep=.04))
+        wings.append(wing(n, y, .11, CL, le, ch, ch*.82, half, sweep=.04, round_tip=.4))
         wings.append(grp(n+"_ribs", [bx(f"r{i}", x-.035, x+.035, y+.02, y+.075, le-ch*.86, le-.08, RIB, round=1) for i, x in enumerate(np.arange(.55, half-.2, .42).tolist())], mirror="x"))
     fin = [side("rudder", [(-3.25, 1.3), (-2.7, 1.55), (-2.5, 2.1), (-2.8, 2.42), (-3.15, 2.42), (-3.35, 2.1)], .09, CL),
            plan("tailplane", [(-1.35, -3.0), (1.35, -3.0), (.95, -2.45), (0, -1.9), (-.95, -2.45)], 1.55, .09, CL)]
@@ -164,7 +166,7 @@ def ultralight():
                             rod("axle", [0, .75, .1], [.95, .28, -.05], .06, TUBE), rod("axle2", [0, .72, -.35], [.95, .28, -.05], .05, TUBE),
                             rod("cabin", [.33, .86, 1.55], [.05, 2.3, .8], .045, TUBE)], mirror="x"),
              rod("nose_leg", [0, .65, 2.0], [0, .2, 2.12], .055, TUBE)]
-    wings = [wing("wing", 2.34, .15, W, 1.15, 1.35, 1.3, 4.7), grp("tips", [bx("t", 4.55, 4.75, 2.28, 2.4, -.14, 1.13, "#d6dade", round=1)], mirror="x")]
+    wings = [wing("wing", 2.34, .15, W, 1.15, 1.35, 1.3, 4.7, round_tip=.55), grp("tips", [bx("t", 4.35, 4.44, 2.3, 2.43, -.12, 1.11, "#d6dade", round=1)], mirror="x")]
     tail = [side("fin", [(-3.25, 1.4), (-2.65, 1.45), (-3.0, 2.55), (-3.35, 2.55)], .1, W), wing("tailplane", 1.5, .1, W, -2.45, .75, .55, 1.45, sweep=.14)]
     engine = [bx("block", -.22, .22, 1.62, 2.0, -.45, .15, "#6d7076", round=.3), cyl("head", [0, 1.82, -.15], .1, .66, DK, axis="x", round=.4),
               cyl("shaft", [0, 1.8, -.55], .07, .4, STEEL, axis="z"), bx("mount", -.07, .07, 1.9, 2.3, -.2, .1, TUBE), bx("tank", -.19, .19, 1.05, 1.5, .15, .5, "#b98a46", round=.6),
@@ -436,9 +438,9 @@ def ornithopter():
     skids = [grp("skid", [bent("s", [(.75, .07, -.5), (.75, .07, 2.3), (.75, .3, 2.75)], .07, WD2, f=.3), rod("a", [.3, 1.0, 1.15], [.75, .08, 1.5], .05, WD), rod("b", [.28, 1.05, .1], [.75, .08, -.1], .05, WD)], mirror="x")]
     def leaf(n, root, L_, chord, yaw, roll):
         """One wing lying outward along +x from its root, turned back by yaw and lifted by roll."""
-        cloth = [ball("web", [L_*.56, 0, 0], [L_*.9, .09, chord], CL)]
-        ribs = [rod("spar", [0, 0, .02], [L_*.99, 0, 0], .05, WD2, round_=1)] + [
-            rod(f"r{i}", [L_*a, .01, 0], [L_*b, .01, s*chord*.42], .033, WD, round_=1) for i, (a, b, s) in enumerate(((.22, .42, 1), (.45, .66, 1), (.68, .86, 1), (.22, .42, -1), (.45, .66, -1), (.68, .86, -1)))]
+        cloth = [ball("web", [L_*.56, 0, 0], [L_*.9, .115, chord], CL)]
+        ribs = [rod("spar", [0, 0, .02], [L_*.99, 0, 0], .065, WD2, round_=1)] + [
+            rod(f"r{i}", [L_*a, .01, 0], [L_*b, .01, s*chord*.36], .05, WD, round_=1) for i, (a, b, s) in enumerate(((.22, .42, 1), (.45, .66, 1), (.68, .86, 1), (.22, .42, -1), (.45, .66, -1), (.68, .86, -1)))]
         at = dict(at=P(*root), rotate=[0, yaw, roll])
         return grp(n, cloth, **at), grp(n+"r", ribs, **at)
     cloth, wood, parts = [], [], {}
@@ -470,7 +472,8 @@ def airplane_seat():
                          bx("seam", -.3, .3, .31, .316, .05, .09, BL, mode="sub"),
                          grp("head", [bx("h", -.2, .2, .48, .67, -.06, .08, BL, round=.65), bx("wingsL", .15, .215, .5, .65, -.02, .11, BL, round=.8, blend=.03, mirror="x")])], at=[0, .50, -.16], rotate=[-9, 0, 0])]
     cover = [grp("cover", [bx("cloth", -.11, .11, .50, .652, .04, .093, W, round=.3)], at=[0, .50, -.16], rotate=[-9, 0, 0])]
-    shell_ = [grp("back_shell", [bx("s", -.235, .235, .02, .655, -.11, -.04, SH, round=.5)], at=[0, .50, -.16], rotate=[-9, 0, 0]),
+    shell_ = [grp("back_shell", [bx("s", -.235, .235, .02, .655, -.115, -.035, SH, round=.65), bx("tray", -.19, .19, .27, .50, -.128, -.1, "#a4abb3", round=.25), bx("latch", -.03, .03, .49, .535, -.135, -.1, DK, round=.4),
+                                bx("pocket", -.19, .19, .08, .2, -.132, -.1, "#8a9098", round=.3)], at=[0, .50, -.16], rotate=[-9, 0, 0]),
               grp("arms", [bx("pad", .235, .295, .66, .715, -.17, .24, "#8a9098", round=.75), bx("post", .235, .285, .38, .68, -.18, -.08, SH, round=.5),
                            side("side", [(-.2, .34), (.24, .38), (.19, .47), (-.16, .56)], .05, SH, x=.26, soft=.02)], mirror="x"),
               bx("pan", -.24, .24, .37, .44, -.17, .31, SH, round=.3)]
@@ -478,7 +481,7 @@ def airplane_seat():
                           rod("brace", [.22, .35, -.06], [.225, .1, .24], .016, STEEL), bx("rail", .20, .265, 0, .045, -.29, .33, STEEL, round=.35)], mirror="x"),
             rod("cross", [-.22, .13, .255], [.22, .13, .255], .018, STEEL), rod("cross2", [-.22, .3, -.16], [.22, .3, -.16], .018, STEEL)]
     return "Airplane seat: blue padded seat and tall back with a headrest and white head cover, grey armrests and shell, metal legs on floor rails", [
-        layer("Cloth_seat", "cloth", cush), layer("Cotton_cover", "cotton", cover), layer("Plastic", "plastic", shell_), layer("Aluminium", "aluminium", legs)], {"setting": ["vehicle"]}
+        layer("Cloth_seat", "cloth", cush), layer("Cotton_cover", "cotton", cover), layer("Plastic", "plastic", shell_), layer("Aluminium", "aluminium", legs)]
 
 
 @piece("airplane_wing")
@@ -512,7 +515,7 @@ def cockpit():
     W, IN, PAN, D, LINE = "#eceef0", "#8b9199", "#4b5058", "#2f3338", "#b4bac1"
     def skin(d, c): return [body("top", [(-1.6, 1.95, 1.9+d), (-.2, 1.95, 1.86+d), (.9, 1.7, 1.55+d), (1.9, 1.35, 1.0+d), (2.6, 1.2, .55+d)], c)]
     cut = lambda: [bx("back", -3, 3, -1, 6, -6, -1.6, IN, mode="sub"), bx("ground", -3, 3, -2, .06, -6, 6, IN, mode="sub")]
-    wins = [(-.8, -.07, 2.45, 3.0, .2, 3.0), (.07, .8, 2.45, 3.0, .2, 3.0), (-3, -.93, 2.38, 2.95, .25, .95), (.93, 3, 2.38, 2.95, .25, .95), (-3, -1.2, 2.34, 2.84, -.4, .12), (1.2, 3, 2.34, 2.84, -.4, .12)]
+    wins = [(-.92, -.06, 2.28, 3.08, .3, 3.0), (.06, .92, 2.28, 3.08, .3, 3.0), (-3, -1.03, 2.27, 3.02, .28, 1.3), (1.03, 3, 2.27, 3.02, .28, 1.3), (-3, -1.2, 2.3, 2.95, -.45, .18), (1.2, 3, 2.3, 2.95, -.45, .18)]
     holes = lambda g: grp("holes", [bx(f"h{i}", w[0]-g, w[1]+g, w[2]-g, w[3]+g, w[4]-g, w[5]+g, D) for i, w in enumerate(wins)], mode="sub")
     wall = grp("wall", [*skin(0, W), grp("hollow", skin(-.14, IN), mode="sub"), holes(0), *cut()])
     lines = [grp("radome_line", [*skin(.012, LINE), grp("h", skin(-.1, LINE), mode="sub"), bx("slice", -3, 3, -1, 5, 1.8, 1.86, LINE, mode="intersect"), *cut()]),
@@ -523,7 +526,7 @@ def cockpit():
     panel = [box("board", [0, 1.78, .92], [2.0, .72, .18], PAN, rotate=[-12, 0, 0], round=.25), bx("shroud", -1.05, 1.05, 2.08, 2.2, .72, 1.12, D, round=.5),
              bx("foot", -1.2, 1.2, .85, 1.45, .92, 1.15, PAN, round=.2), bx("pedestal", -.27, .27, .85, 1.45, -.35, .95, PAN, round=.3),
              grp("levers", [rod("l", [.08, 1.4, .2], [.08, 1.7, .08], .04, STEEL), ball("k", [.08, 1.73, .07], [.11, .11, .11], D)], mirror="x"),
-             bx("overhead", -.5, .5, 3.3, 3.5, -.6, .3, PAN, round=.2), rod("hang", [0, 3.4, -.2], [0, 3.85, -.2], .08, PAN)]
+             bx("overhead", -.5, .5, 3.3, 3.5, -.6, .3, PAN, round=.2), rod("hang", [0, 3.4, -.2], [0, 3.7, -.2], .08, PAN)]
     dials = [grp("screen", [box(f"s{i}", [x, 1.82, .835], [.34, .3, .04], "#7fb4c4", rotate=[-12, 0, 0], round=.15) for i, x in enumerate((-.75, -.33, .33, .75))]),
              grp("knobs", [cyl("k", [x, 1.54, .77], .05, .08, "#d9dcd8", axis="z", round=.3) for x in (-.12, 0, .12)]),
              grp("switches", [bx("s", x-.07, x+.07, 3.27, 3.33, z-.07, z+.07, "#d9dcd8", round=.4) for x in (-.25, 0, .25) for z in (-.35, .05)])]
@@ -534,26 +537,26 @@ def cockpit():
                           rod("neck", [.58, 1.95, -.88], [.58, 2.12, -.92], .05, D)], mirror="x")]
     L = [layer("Aluminium", "aluminium", [wall, *lines], finish="painted", hollow=True), layer("Clear_glass", "clear_glass", glass),
          layer("Plastic", "plastic", [*floor, *panel, *yokes], hollow=True), layer("Glass_screens", "clear_glass", dials), layer("Cloth_seats", "cloth", seats)]
-    return "Cockpit: the nose section of an airliner with its windows, open at the back to the flight deck with two seats, two yokes, a panel with four screens and levers", L, {"setting": ["vehicle"]}
+    return "Cockpit: the nose section of an airliner with its windows, open at the back to the flight deck with two seats, two yokes, a panel with four screens and levers", L
 
 
 # ------------------------------------------------------------------ the swarm of bees
 @piece("swarm_of_bees")
 def swarm():
     # clustered swarm 5 cm across, 3 cm high; bees 13 mm, built in mm
-    YE, BK, FZ, WG, DC = "#d9992c", "#33241a", "#a86f26", "#c9bda2", "#2a1c10"
+    YE, BK, FZ, WG, DC = "#d9992c", "#33241a", "#a86f26", "#a8987a", "#2a1c10"
     def bee(n, at, Mx):
         g = lambda m, s: grp(m, s, at=R(at), rotate=list(euler(Mx)))
         abd = lambda d, c: ball("abd", [0, -.1, -3.6], [4.7+2*d, 4.2+2*d, 7.6+2*d], c)
         y = [E("thorax", (0, .3, 1.4), (4.2, 4.0, 3.9), FZ), abd(0, YE)]
-        k = [grp("stripes", [abd(.13, BK), grp("cut", [box(f"c{i}", [0, 0, z], [9, 9, w], BK) for i, (z, w) in enumerate(((-1.9, .8), (-3.9, 1.0), (-6.4, 2.2)))], mode="intersect")]),
-             E("head", (0, -.1, 4.2), (3.5, 3.0, 2.6), BK)]
-        for i, (z0, z1) in enumerate(((2.4, 4.4), (1.3, .7), (.3, -2.8))): k += leg(f"leg{i}", [(1.0, -.6, z0), (3.6, -1.8, z1)], .42, FZ if i == 1 else BK, mirror="x")
-        w = [grp("wing", [ball("oval", [0, 0, -3.4], [2.7, .55, 8.6], WG)], at=[1.0, 2.0, 1.0], rotate=[4, -23, 9], mirror="x")]
+        k = [S("cylinder", f"band{i}", [0, -.1, z], [dx, w, dy], BK, rotate=[90, 0, 0], round=.4) for i, (z, dx, dy, w) in enumerate(((-2.0, 4.75, 4.3, .9), (-4.1, 4.95, 4.45, 1.1)))]
+        k += [E("tail", (0, -.2, -6.6), (3.5, 3.2, 2.4), BK), E("head", (0, -.1, 4.2), (3.5, 3.0, 2.6), BK)]
+        for i, (z0, z1) in enumerate(((2.4, 4.4), (1.3, .7), (.3, -2.8))): k += leg(f"leg{i}", [(.6, -.4, z0), (3.3, -1.6, z1)], .72, FZ if i == 1 else BK, mirror="x")
+        w = [grp("wing", [ball("oval", [0, 0, -2.8], [2.3, .95, 7.6], WG)], at=[1.0, 1.6, 1.0], rotate=[4, -23, 9], mirror="x")]
         e = [E("eye", (1.35, .25, 4.5), (1.35, 2.0, 1.7), "#120c08", mirror="x")]
         return g(n+"y", y), g(n+"k", k), g(n+"w", w), g(n+"e", e)
     rng = np.random.default_rng(7)
-    core = [E("heap", (0, 2.5, 0), (25, 20, 24), DC), box("ground", [0, -20, 0], [90, 40, 90], DC, mode="sub")]
+    core = [E("heap", (0, 6, 0), (24, 17.5, 24), DC)]
     bees = []
     # rings: count, start angle, radius from the middle, height, how far the back leans outward (from straight up)
     for n, a0, rad_, h, lean in ((11, 0, 16.5, 4.4, 47), (8, 20, 11.0, 10.4, 34), (4, 5, 5.6, 14.3, 20), (1, 0, 0, 16.4, 0)):
