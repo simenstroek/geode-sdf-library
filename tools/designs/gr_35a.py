@@ -51,7 +51,7 @@ def flat_leaf(n, base, yaw, pitch, L, lobes, c, t, R, roll, top):
     return grp(n, [grp("tip", k, rotate=[roll, 0, pitch])], at=P(*base), rotate=[0, round(yaw, 2), 0])
 
 OVAL = [(.5, 0, 1.0, .58, 0)]
-TOMATO = [(.5, 0, 1.0, .44, 0), (.42, .14, .55, .26, -46), (.42, -.14, .55, .26, 46)]
+TOMATO = [(.5, 0, 1.0, .46, 0), (.44, .11, .55, .30, -40), (.44, -.11, .55, .30, 40)]
 POTATO = [(.5, 0, 1.0, .60, 0)]
 BEAN = [(.5, 0, 1.0, .66, 0), (.34, 0, .62, .78, 0)]
 GRAPE = [(.55, 0, .9, .52, 0), (.45, .20, .74, .38, -55), (.45, -.20, .74, .38, 55), (.20, .20, .56, .36, -115), (.20, -.20, .56, .36, 115)]
@@ -94,15 +94,15 @@ def wheat():
     # bed 1.6 m square, wheat 1.0 m high: 56 stalks with ears
     G, G2, S1 = "#f2cc66", "#fbdf8c", "#ecc264"
     r = random.Random(7); stalks, ears = [], []
-    for v, (a, lean, H) in enumerate(((20, .07, .86), (150, .09, .76), (250, .05, .80), (330, .11, .70), (95, .08, .90), (200, .06, .73))):
+    for v, (a, lean, H) in enumerate(((20, .07, .86), (150, .09, .76), (250, .05, .80), (330, .11, .70), (95, .08, .90))):
         top = out(a, lean, H)
-        ear = [E("core", [0, .095, 0], [.064, .23, .054], G), E("side", [.020, .070, 0], [.046, .13, .046], G2, rotate=[0, 0, -20]), E("side2", [-.018, .130, 0], [.042, .12, .042], G2, rotate=[0, 0, 18]),
+        ear = [E("core", [0, .095, 0], [.064, .23, .054], G), E("side", [.022, .085, 0], [.050, .14, .050], G2, rotate=[0, 0, -20]),
                rod("awn", [.008, .14, 0], [.050, .32, 0], .011, G2, round_=1)]
         stalk = [rod("a", [0, .05, 0], top, .018, S1, round_=1),
                  grp("ear", [grp("turn", ear, rotate=[0, v*55-60, 0])], at=P(*top), rotate=[round(lean*130*-sn(a), 2), 0, round(-lean*130*cs(a), 2)])]
         # 3 x 3 copies of each stalk, the six together one even stand
-        stalks.append(grp(f"rows{v}", [grp("stalk", stalk)], at=[-.17+(v % 3)*.17, 0, -.13+(v//3)*.26+(v % 2)*.04], repeat=lin(3, 1, 3, .51, 0, .52)))
-    return "A square patch of ripe wheat on tilled soil: 54 golden stalks with bearded ears", \
+        stalks.append(grp(f"rows{v}", [grp("stalk", stalk)], at=[[-.15, 0, -.16], [.11, 0, -.13], [-.02, 0, .01], [-.15, 0, .18], [.12, 0, .19]][v], repeat=lin(3, 1, 3, .51, 0, .52)))
+    return "A square patch of ripe wheat on tilled soil: 45 golden stalks with bearded ears", \
         [layer("Soil", "soil", bed(1.62, .11, 6, 3)), layer("Straw", "straw", stalks)], NATURE
 
 
@@ -226,10 +226,10 @@ def potato():
     # bush 70 cm high over a soil mound with its potatoes showing
     G = ["#589a32", "#68a93a"]; S_ = "#74a03c"
     stems, leaves = [], []
-    for i, (x, z, H) in enumerate(((0, 0, .60), (-.14, .02, .47), (.14, -.01, .50), (-.02, -.13, .52))):
+    for i, (x, z, H) in enumerate(((0, 0, .60), (-.14, .02, .47), (.14, -.01, .50))):
         stems.append(bent(f"stem{i}", [[x*.2, .04, z*.2], [x*.55, H*.55, z*.55], [x, H, z]], .014, S_, f=.08))
         leaves.append(compound(f"crown{i}", [x, H-.01, z], i*83+40, .07, .14, .02, .17, POTATO, G, S_, .012, .0085, 60+i, pairs=(.5,)))
-    for i, (y, yaw, reach) in enumerate(((.24, 185, .30), (.27, -5, .31), (.31, 62, .25), (.33, 118, .28), (.22, 238, .23), (.25, -55, .24), (.44, 160, .25), (.46, 15, .26), (.43, 270, .21))):
+    for i, (y, yaw, reach) in enumerate(((.24, 185, .30), (.27, -5, .31), (.31, 62, .25), (.33, 118, .28), (.22, 238, .23), (.25, -55, .24), (.44, 160, .25), (.46, 15, .26))):
         leaves.append(compound(f"leaf{i}", [0, y, 0], yaw, .11, reach, .07, .18, POTATO, G, S_, .012, .009, 70+i, pairs=(.55,)))
     pots = []
     for i, (x, z, y, a, s) in enumerate(((-.14, .17, .065, 30, 1.0), (.02, .24, .048, -55, 1.05), (.17, .16, .062, 70, 1.0), (.25, .02, .050, 15, .85), (-.25, .05, .048, -30, .8), (-.02, .13, .095, 80, .75), (.10, -.21, .052, 0, .8))):
@@ -328,7 +328,7 @@ def beans():
         base = out(yaw, reach, y)
         stems.append(path(f"pet{i}", [out(yaw, .04, y-.07), out(yaw, reach*.6, y+.02), base], .0088, S2))
         for j, a in enumerate((0, 82, -82)):
-            leaves.append(leaf(f"t{i}_{j}", base, yaw+a, -16 if j == 0 else -6, .15*s*(1 if j == 0 else .85), BEAN, ["#5c9a30", "#6cab38"][(i+j) % 2], .0165, R=1.0, roll=0 if j == 0 else (14 if a > 0 else -14)))
+            leaves.append(leaf(f"t{i}_{j}", base, yaw+a, -16 if j == 0 else -6, .15*s*(1 if j == 0 else .85), BEAN, ["#5c9a30", "#6cab38"][(i+j) % 2], .022, R=1.0, roll=0 if j == 0 else (14 if a > 0 else -14)))
     for i, (y, yaw, reach, s) in enumerate(((.42, 200, .17, 1.15), (.56, -20, .15, .95), (.84, 160, .18, 1.1), (.92, 15, .18, 1.15), (1.16, 215, .16, 1.0), (1.22, -40, .15, .95),
                                             (1.40, 140, .15, 1.0), (1.50, 25, .14, 1.0), (1.64, 190, .09, .75), (.70, 80, .13, .8))):
         tri(i, y, yaw, reach, s)

@@ -54,7 +54,7 @@ def strap(n, pts, w, t, c, roll=None):
         ro = 55*sn(yaw) if roll is None else roll
         ln = l*(1.2 if i == 0 else 1.5)
         kids.append(rolled(f"seg{i}", [ball("s", [0, 0, 0], P(w*(.75 if i == 0 else .7 if i == len(pts)-2 else 1), t, ln), c)], mid, yaw, el, ro, blend=t*.9))
-    kids.append(rod("core", mid, [b[j] + (b[j]-a[j])*.18 for j in range(3)], t*.45, c, round_=1))
+    kids.append(rod("core", mid, [b[j] + (b[j]-a[j])*.21 for j in range(3)], t*.5, c, round_=1))
     return grp(n, kids)
 
 
@@ -582,7 +582,7 @@ def wilted_flower():
         base = [-.092 + r*sn(yaw), .270 - (i % 2)*.004, .018 + r*cs(yaw)]
         mid = add(base, mul(way(yaw, -38), .034))
         end = add(mid, mul(way(yaw + q.uniform(-20, 20), -76), q.uniform(.030, .052)))
-        fl.append(strap(f"petal{i}", [base, mid, end], .027, .0090, cols[i % 4], roll=0))
+        fl.append(strap(f"petal{i}", [base, mid, end], .028, .0110, cols[i % 4], roll=0))
     leaves = [((.045, .262, 0), 70, .050, -55), ((.040, .175, 0), -85, .052, -78), ((.042, .140, 0), 85, .070, -70), ((.035, .090, 0), -100, .040, -50)]
     for i, (p, yaw, run_, drop) in enumerate(leaves):
         a = add(p, mul(way(yaw, 34), .030))
@@ -659,7 +659,7 @@ def rhubarb_leaf(n, at, yaw, el, L, c, roll):
     veins = [[(0, .02), (0, .46), (0, .84)], [(0, .24), (.30, .42)], [(0, .24), (-.30, .42)], [(0, .48), (.24, .68)], [(0, .48), (-.24, .68)]]
     for i, v in enumerate(veins):
         pts = [[x*W, max(h(x*W, z*L), h(0, L*.5)*.3 - .004) + t*.40, z*L] for x, z in v]
-        kids += [rod(f"vein{i}_{j}", a, b, .0058 - .0014*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
+        kids += [rod(f"vein{i}_{j}", a, b, .0090 - .0022*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
     return rolled(n, kids, at, yaw, el, roll)
 
 
