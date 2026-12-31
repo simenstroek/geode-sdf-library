@@ -148,7 +148,7 @@ def snail(i, x, z, a):
     N = 22; pts = [at(k/N) for k in range(N+1)]
     coil = [rod(f"c{k}", a_[0], b_[0], (a_[1]+b_[1])/2, C if (k//2) % 2 else C2, round_=1, blend=0) for k, (a_, b_) in enumerate(zip(pts, pts[1:]))]
     line = []
-    for k in range(3, N-1):
+    for k in range(3, N-4):
         t = k/N
         def g(t):
             p, r = at(t); q = 90+t*760
@@ -156,9 +156,9 @@ def snail(i, x, z, a):
         line.append(rod(f"g{k}", g(t), g(t+1/N), .0012+.0005*t, D, round_=1))
     end, r = pts[-1]; q = math.radians(90+760)
     tx, tz = -math.sin(q), math.cos(q)
-    m = [end[0]+tx*.0055, end[1]+.0035, end[2]+tz*.0055]
-    mouth = [grp("mouth", [torus("rim", [0, 0, 0], r*.88, .0024, "#e0bc85"), cyl("butter", [0, -.001, 0], r*.84, .004, G, round=.3)],
-                 at=P(*m), rotate=[0, round(-math.degrees(math.atan2(tz, tx)), 3), -36])]
+    m = [end[0]+tx*.0105, end[1]+.0085, end[2]+tz*.0105]
+    mouth = [grp("mouth", [torus("rim", [0, 0, 0], r*.9, .0028, "#ecd3a4"), cyl("butter", [0, -.0012, 0], r*.86, .005, "#4f7a1c", round=.3)],
+                 at=P(*m), rotate=[0, round(-math.degrees(math.atan2(tz, tx)), 3), -28])]
     return at_(f"snail{i}", coil+line+mouth, x, .027, z, a, tilt=12)
 
 @piece("escargot")
@@ -185,9 +185,9 @@ def oyster(i, a, R, y, seed):
     lobes = [E(f"l{k}", [.006+.029*cs(q), r.uniform(-.001, .001), .02*sn(q)], [r.uniform(.012, .018), .009, r.uniform(.012, .018)], O, blend=.003) for k, q in enumerate(range(-140, 160, 33))]
     sh = grp("shell", [out, *lobes, bx("top", -.06, .06, .0035, .05, -.05, .05, O, mode="sub", blend=.001), E("hollow", [.007, .0075, 0], [.053, .018, .036], I, mode="sub", blend=.003)])
     pearl = grp("pearl", [E("p", [.007, .004, 0], [.058, .017, .041], I), E("h", [.007, .0075, 0], [.0525, .018, .0355], I, mode="sub"), bx("top", -.06, .06, .0044, .05, -.05, .05, I, mode="sub")])
-    meat = [E("m", [.008, .0012, 0], [.044, .0135, .03], M), E("m2", [-.003, .0022, .003], [.026, .0145, .019], "#e9dfc6", blend=.004), E("fr", [.019, .003, -.005], [.019, .0105, .016], "#7d745c", blend=.003), *[E(f"frill{k}", [.008+.019*cs(q), .004, .0125*sn(q)], [.01, .007, .008], "#8c8268", blend=.003) for k, q in enumerate((40, 90, 140, 200, 250))]]
+    meat = [E("m", [.008, .0012, 0], [.044, .0135, .03], M), E("m2", [-.003, .0022, .003], [.03, .0145, .021], "#e9dfc6", blend=.011), E("fr", [.019, .003, -.005], [.019, .0105, .016], "#7d745c", blend=.003), *[E(f"frill{k}", [.008+.019*cs(q), .004, .0125*sn(q)], [.01, .007, .008], "#8c8268", blend=.003) for k, q in enumerate((40, 90, 140, 200, 250))]]
     x, z = polar(R, a)
-    return at_(f"oy{i}", [sh, pearl], x, y, z, -a, roll=6), at_(f"meat{i}", meat, x, y, z, -a, roll=6)
+    return at_(f"oy{i}", [sh, pearl], x, y, z, -a, roll=6), at_(f"meat{i}", [grp("up", meat, at=[0, .0022, 0])], x, y, z, -a, roll=6)
 
 @piece("oysters_on_ice")
 def oysters_on_ice():
