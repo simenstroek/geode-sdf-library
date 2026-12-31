@@ -142,7 +142,7 @@ def pumpkins():
                                           (-.40, -.50, 115, .24, .27), (.00, -.62, 90, .22, .25), (.48, -.52, 50, .17, .26), (.68, -.18, 5, .13, .23), (.68, .24, -15, .08, .20),
                                           (-.30, .50, 255, .08, .18), (-.20, -.56, 130, .12, .19), (.62, .40, -40, .12, .18))):
         base = [x, h+H, z]
-        leaves.append(leaf(f"leaf{i}", base, a, r.uniform(-4, 14), L, PUMP, G if i % 2 else G2, .019, R=.95, roll=r.uniform(-8, 8), top=.45))
+        leaves.append(leaf(f"leaf{i}", base, a, r.uniform(-4, 14), L*.85, PUMP, G if i % 2 else G2, .019, R=.95, roll=r.uniform(-8, 8), top=.45))
         vines.append(rod(f"petiole{i}", [x*.92, h, z*.92], [x, h+H-.004, z], .012, V, round_=1))
     return "A pumpkin patch: three ribbed pumpkins on a soil bed with a trailing vine and lobed leaves", \
         [layer("Soil", "soil", bed(1.68, h, 5, 5)), layer("Vegetable", "vegetable", ps, hollow=True, rough=.55), layer("Vegetable_stems", "vegetable", stems), layer("Leaf", "leaf", leaves+vines, rough=.65)], NATURE

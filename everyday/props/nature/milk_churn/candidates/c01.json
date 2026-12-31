@@ -1,0 +1,1169 @@
+{
+ "about": "A wooden barrel churn with iron hoops, a crank on its lid and a carrying bail with a wooden grip",
+ "tags": {
+  "schema": 1,
+  "is": "milk_churn",
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "hollow": true
+   },
+   "Iron": {
+    "material": "iron"
+   },
+   "Wood_lid": {
+    "material": "lumber"
+   },
+   "Iron_crank": {
+    "material": "iron"
+   },
+   "Wood_knob": {
+    "material": "lumber"
+   }
+  },
+  "setting": [
+   "farm",
+   "garden"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Wood_lid"
+    ],
+    "joint": "loose",
+    "pivot": [
+     0.0,
+     0.6,
+     0.0
+    ]
+   },
+   "crank": {
+    "layers": [
+     "Iron_crank",
+     "Wood_knob"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.757,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "on": "lid"
+   }
+  },
+  "sockets": {
+   "milk": {
+    "for": "milk",
+    "at": [
+     0,
+     0.42,
+     0
+    ],
+    "size": 0.26
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "barrel",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.17,
+         0
+        ],
+        [
+         0.198,
+         0.11
+        ],
+        [
+         0.207,
+         0.23
+        ],
+        [
+         0.2,
+         0.35
+        ],
+        [
+         0.172,
+         0.45
+        ],
+        [
+         0.14,
+         0.5
+        ],
+        [
+         0.134,
+         0.6
+        ]
+       ],
+       "color": "#a5713f",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.15690909090909091,
+         0.035
+        ],
+        [
+         0.17600000000000002,
+         0.11
+        ],
+        [
+         0.185,
+         0.23
+        ],
+        [
+         0.17800000000000002,
+         0.35
+        ],
+        [
+         0.15,
+         0.45
+        ],
+        [
+         0.11800000000000002,
+         0.5
+        ],
+        [
+         0.11200000000000002,
+         0.622
+        ]
+       ],
+       "color": "#7a4f2a",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "staves",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.006,
+     "mode": "seam",
+     "repeat": {
+      "radial": 18,
+      "radius": 0,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "line",
+       "brush": "cube",
+       "at": [
+        0.19,
+        0.255,
+        0.0
+       ],
+       "size": [
+        0.14,
+        0.61,
+        0.004
+       ],
+       "color": "#a5713f",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "grip",
+     "brush": "cylinder",
+     "from": [
+      -0.1,
+      0.215,
+      0.245
+     ],
+     "to": [
+      0.1,
+      0.215,
+      0.245
+     ],
+     "radius": 0.03,
+     "color": "#a5713f",
+     "round": 0.35,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "h1",
+     "at": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.18226,
+         -0.0128
+        ],
+        [
+         0.18919,
+         -0.00919
+        ],
+        [
+         0.193,
+         0.0
+        ],
+        [
+         0.18919,
+         0.00919
+        ],
+        [
+         0.18226,
+         0.0128
+        ]
+       ],
+       "color": "#5d6166",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.33452,
+        0.052,
+        0.33452
+       ],
+       "color": "#5d6166",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "h2",
+     "at": [
+      0.0,
+      0.135,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.20391,
+         -0.01083
+        ],
+        [
+         0.20978,
+         -0.00778
+        ],
+        [
+         0.213,
+         0.0
+        ],
+        [
+         0.20978,
+         0.00778
+        ],
+        [
+         0.20391,
+         0.01083
+        ]
+       ],
+       "color": "#5d6166",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.38244,
+        0.044,
+        0.38244
+       ],
+       "color": "#5d6166",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "h3",
+     "at": [
+      0.0,
+      0.395,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.19308,
+         -0.01182
+        ],
+        [
+         0.19949,
+         -0.00849
+        ],
+        [
+         0.203,
+         0.0
+        ],
+        [
+         0.19949,
+         0.00849
+        ],
+        [
+         0.19308,
+         0.01182
+        ]
+       ],
+       "color": "#5d6166",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.35848,
+        0.048,
+        0.35848
+       ],
+       "color": "#5d6166",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "band",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.5449999999999999,
+        0
+       ],
+       "size": [
+        0.292,
+        0.05999999999999994,
+        0.292
+       ],
+       "color": "#5d6166",
+       "round": 0,
+       "blend": 0
+      },
+      {
+       "name": "bore",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0.5449999999999999,
+        0
+       ],
+       "size": [
+        0.26,
+        0.25999999999999995,
+        0.26
+       ],
+       "color": "#5d6166",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "rivet",
+     "brush": "cylinder",
+     "at": [
+      0.147,
+      0.545,
+      0
+     ],
+     "size": [
+      0.018,
+      0.012,
+      0.018
+     ],
+     "color": "#8b9095",
+     "round": 0.4,
+     "blend": 0,
+     "axis": "x",
+     "repeat": {
+      "radial": 8,
+      "radius": 0,
+      "axis": "y"
+     }
+    },
+    {
+     "name": "ear",
+     "brush": "cylinder",
+     "at": [
+      0.152,
+      0.545,
+      0
+     ],
+     "size": [
+      0.044,
+      0.02,
+      0.044
+     ],
+     "color": "#5d6166",
+     "round": 0.3,
+     "blend": 0,
+     "axis": "x",
+     "mirror": "x"
+    },
+    {
+     "name": "bail",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bail0",
+       "brush": "cylinder",
+       "from": [
+        -0.16,
+        0.545,
+        0.0
+       ],
+       "to": [
+        -0.199,
+        0.5216,
+        0.0156
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail1",
+       "brush": "cylinder",
+       "from": [
+        -0.199,
+        0.5216,
+        0.0156
+       ],
+       "to": [
+        -0.21456,
+        0.50974,
+        0.02388
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail2",
+       "brush": "cylinder",
+       "from": [
+        -0.21456,
+        0.50974,
+        0.02388
+       ],
+       "to": [
+        -0.22523,
+        0.49575,
+        0.03431
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail3",
+       "brush": "cylinder",
+       "from": [
+        -0.22523,
+        0.49575,
+        0.03431
+       ],
+       "to": [
+        -0.23101,
+        0.47964,
+        0.0469
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail4",
+       "brush": "cylinder",
+       "from": [
+        -0.23101,
+        0.47964,
+        0.0469
+       ],
+       "to": [
+        -0.23191,
+        0.46141,
+        0.06164
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail5",
+       "brush": "cylinder",
+       "from": [
+        -0.23191,
+        0.46141,
+        0.06164
+       ],
+       "to": [
+        -0.21809,
+        0.28859,
+        0.20336
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail6",
+       "brush": "cylinder",
+       "from": [
+        -0.21809,
+        0.28859,
+        0.20336
+       ],
+       "to": [
+        -0.21366,
+        0.27121,
+        0.21734
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail7",
+       "brush": "cylinder",
+       "from": [
+        -0.21366,
+        0.27121,
+        0.21734
+       ],
+       "to": [
+        -0.20345,
+        0.25764,
+        0.22766
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail8",
+       "brush": "cylinder",
+       "from": [
+        -0.20345,
+        0.25764,
+        0.22766
+       ],
+       "to": [
+        -0.18746,
+        0.2479,
+        0.23431
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail9",
+       "brush": "cylinder",
+       "from": [
+        -0.18746,
+        0.2479,
+        0.23431
+       ],
+       "to": [
+        -0.1657,
+        0.24197,
+        0.23729
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail10",
+       "brush": "cylinder",
+       "from": [
+        -0.1657,
+        0.24197,
+        0.23729
+       ],
+       "to": [
+        0.0,
+        0.215,
+        0.245
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "bail2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "bail20",
+       "brush": "cylinder",
+       "from": [
+        0.16,
+        0.545,
+        0.0
+       ],
+       "to": [
+        0.199,
+        0.5216,
+        0.0156
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail21",
+       "brush": "cylinder",
+       "from": [
+        0.199,
+        0.5216,
+        0.0156
+       ],
+       "to": [
+        0.21456,
+        0.50974,
+        0.02388
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail22",
+       "brush": "cylinder",
+       "from": [
+        0.21456,
+        0.50974,
+        0.02388
+       ],
+       "to": [
+        0.22523,
+        0.49575,
+        0.03431
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail23",
+       "brush": "cylinder",
+       "from": [
+        0.22523,
+        0.49575,
+        0.03431
+       ],
+       "to": [
+        0.23101,
+        0.47964,
+        0.0469
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail24",
+       "brush": "cylinder",
+       "from": [
+        0.23101,
+        0.47964,
+        0.0469
+       ],
+       "to": [
+        0.23191,
+        0.46141,
+        0.06164
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail25",
+       "brush": "cylinder",
+       "from": [
+        0.23191,
+        0.46141,
+        0.06164
+       ],
+       "to": [
+        0.21809,
+        0.28859,
+        0.20336
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail26",
+       "brush": "cylinder",
+       "from": [
+        0.21809,
+        0.28859,
+        0.20336
+       ],
+       "to": [
+        0.21366,
+        0.27121,
+        0.21734
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail27",
+       "brush": "cylinder",
+       "from": [
+        0.21366,
+        0.27121,
+        0.21734
+       ],
+       "to": [
+        0.20345,
+        0.25764,
+        0.22766
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail28",
+       "brush": "cylinder",
+       "from": [
+        0.20345,
+        0.25764,
+        0.22766
+       ],
+       "to": [
+        0.18746,
+        0.2479,
+        0.23431
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail29",
+       "brush": "cylinder",
+       "from": [
+        0.18746,
+        0.2479,
+        0.23431
+       ],
+       "to": [
+        0.1657,
+        0.24197,
+        0.23729
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "bail210",
+       "brush": "cylinder",
+       "from": [
+        0.1657,
+        0.24197,
+        0.23729
+       ],
+       "to": [
+        0.0,
+        0.215,
+        0.245
+       ],
+       "radius": 0.0095,
+       "color": "#5d6166",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "cap",
+     "brush": "cylinder",
+     "from": [
+      0.092,
+      0.215,
+      0.245
+     ],
+     "to": [
+      0.108,
+      0.215,
+      0.245
+     ],
+     "radius": 0.022,
+     "color": "#5d6166",
+     "round": 0.3,
+     "blend": 0,
+     "mirror": "x"
+    }
+   ]
+  },
+  {
+   "name": "Wood_lid",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.118,
+       0.58
+      ],
+      [
+       0.118,
+       0.6
+      ],
+      [
+       0.15,
+       0.603
+      ],
+      [
+       0.15,
+       0.628
+      ],
+      [
+       0.14,
+       0.636
+      ]
+     ],
+     "color": "#a5713f",
+     "blend": 0
+    },
+    {
+     "name": "edge",
+     "at": [
+      0.0,
+      0.632,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.12656,
+         -0.00886
+        ],
+        [
+         0.13136,
+         -0.00636
+        ],
+        [
+         0.134,
+         0.0
+        ],
+        [
+         0.13136,
+         0.00636
+        ],
+        [
+         0.12656,
+         0.00886
+        ]
+       ],
+       "color": "#7a4f2a",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.23236,
+        0.036,
+        0.23236
+       ],
+       "color": "#7a4f2a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.645,
+      0
+     ],
+     "size": [
+      0.084,
+      0.024,
+      0.084
+     ],
+     "color": "#5d6166",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Iron_crank",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "shaft",
+     "brush": "cylinder",
+     "from": [
+      0.0,
+      0.64,
+      0.0
+     ],
+     "to": [
+      0.0,
+      0.765,
+      0.0
+     ],
+     "radius": 0.014,
+     "color": "#5d6166",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm",
+     "brush": "cylinder",
+     "from": [
+      -0.012,
+      0.757,
+      0.0
+     ],
+     "to": [
+      0.155,
+      0.757,
+      0.0
+     ],
+     "radius": 0.013,
+     "color": "#5d6166",
+     "round": 0.6,
+     "blend": 0
+    },
+    {
+     "name": "pin",
+     "brush": "cylinder",
+     "from": [
+      0.15,
+      0.75,
+      0.0
+     ],
+     "to": [
+      0.15,
+      0.8,
+      0.0
+     ],
+     "radius": 0.011,
+     "color": "#5d6166",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Wood_knob",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "knob",
+     "brush": "lathe",
+     "at": [
+      0.15,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.014,
+       0.79
+      ],
+      [
+       0.024,
+       0.805
+      ],
+      [
+       0.02,
+       0.83
+      ],
+      [
+       0.03,
+       0.855
+      ],
+      [
+       0.022,
+       0.88
+      ],
+      [
+       0.002,
+       0.888
+      ]
+     ],
+     "color": "#7a4f2a",
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

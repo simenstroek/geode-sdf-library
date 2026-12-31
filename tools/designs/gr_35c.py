@@ -134,7 +134,7 @@ def hydrangea():
     heads = [(-.04, .46, -.11, blue), (.20, .39, -.07, lilac), (-.22, .38, -.04, blue), (.02, .33, .09, blue), (-.18, .23, .15, lilac), (.17, .22, .16, lilac)]
     fl, lf = [], []
     for i, (x, y, z, (c, b)) in enumerate(heads):
-        fl.append(mophead(f"head{i}", [x, y, z], .108, c, b, [z*90, 0, -x*80], q))
+        fl.append(mophead(f"head{i}", [x, y, z], .124, c, b, [z*90, 0, -x*80], q))
         lf.append(stem(f"stem{i}", [(x*.1, .02, z*.1), (x*.5, y*.55, z*.5), (x, y-.03, z)], .010, .007, m=1))
     for i in range(8):
         ring = i % 3; a = i*TAU/8*1.0 + ring*.1
@@ -142,7 +142,7 @@ def hydrangea():
         r0, y, el, L = [(.20, .11, 4, .21), (.14, .20, 20, .20), (.08, .16, 34, .22)][ring]
         base = [r0*sn(yaw), y, r0*cs(yaw)]
         lf.append(rod(f"ls{i}", [0, .02, 0], add(base, mul(way(yaw, el), .015)), .007, G2, round_=1))
-        lf.append(oval(f"leaf{i}", base, yaw, el - 6, L*1.08, L*.74, .014, [G, G2, G3][ring], rib=None))
+        lf.append(oval(f"leaf{i}", base, yaw, el - 6, L*1.22, L*.82, .016, [G, G2, G3][ring], rib=None))
     return done("Hydrangea bush: eight round mop heads of small four-petalled florets, blue and lilac, over broad veined leaves, on a patch of soil.",
                 soil=mound(.27, .05, 2, 6), leaf=lf, flower=fl)
 
@@ -180,7 +180,7 @@ def peony():
     heads = [((-.03, .52, -.10), (14, 0, 4), 1.08), ((-.25, .37, .02), (38, -35, 0), 1.0), ((.24, .34, .03), (40, 38, 0), 1.0), ((.02, .27, .17), (52, 4, 0), 1.12), ((.17, .46, -.12), (20, 30, -12), .8)]
     fl, lf = [], []
     for i, (at, rot, s) in enumerate(heads):
-        fl.append(peony_bloom(f"bloom{i}", at, rot, s, q))
+        fl.append(peony_bloom(f"bloom{i}", at, rot, s*1.42, q))
         lf.append(stem(f"stem{i}", [(at[0]*.12, .02, at[2]*.12), (at[0]*.55, at[1]*.6, at[2]*.55-.01), (at[0], at[1]+.008, at[2]-.008)], .010, .009, m=1))
     bud = (.27, .55, -.04)
     lf.append(stem("bud_stem", [(.02, .02, -.02), (.16, .36, -.06), bud], .008, .006, m=1))
@@ -226,7 +226,7 @@ def chrysanthemum():
              ((.00, .31, .01), (30, 0, 0), 1.15), ((-.09, .22, .11), (48, -22, 0), 1.05), ((.11, .22, .11), (46, 28, 0), 1.0)]
     fl, lf = [], []
     for i, (at, rot, s) in enumerate(heads):
-        fl.append(mum(f"head{i}", at, rot, s))
+        fl.append(mum(f"head{i}", at, rot, s*1.34))
         lf.append(stem(f"stem{i}", [(at[0]*.15, .02, at[2]*.15), (at[0]*.6, at[1]*.6, at[2]*.6-.01), (at[0], at[1]+.004, at[2]-.004)], .007, .006, m=1))
     for i, p in enumerate(((-.25, .24, .03), (.25, .23, .02), (.15, .39, -.05), (-.02, .43, -.07), (.20, .16, .10))):
         lf.append(stem(f"bstem{i}", [(p[0]*.2, .06, p[2]*.2), (p[0]*.7, p[1]*.75, p[2]*.7), p], .005, .004, m=1))
@@ -611,7 +611,7 @@ def wilted_flower():
         c = add(b, mul(way(yaw + 14, drop), run_))
         d = add(c, mul(way(yaw - 25, drop - 6), .034))
         lf.append(stem(f"pet{i}", [p, tuple(a), tuple(b)], .0050, .0040, DRY2))
-        lf.append(lstrap(f"leaf{i}", [a, b, c, d], .034 if i != 3 else .026, .0065, [DRY, "#b4a250", "#ccb864", DRY2][i], roll=68))
+        lf.append(strap(f"leaf{i}", [a, b, c, d], .034 if i != 3 else .026, .0065, [DRY, "#b4a250", "#ccb864", DRY2][i], roll=68))
     for i, (x, z, yaw, c) in enumerate(((-.085, .052, 40, "#d9987c"), (-.040, .066, 120, "#c98670"), (-.115, .010, -60, "#e2ab8a"))):
         fl.append(spoon(f"fallen{i}", [x, .014, z], yaw, -3, .048, .030, .011, c))
     lf.append(lstrap("dropped_leaf", [(.035, .012, .020), (.080, .016, .042), (.125, .012, .040)], .030, .0046, "#d0b868", roll=0))
@@ -677,7 +677,7 @@ def rhubarb_leaf(n, at, yaw, el, L, c, roll):
         kids.append(ball(f"rim{i}", [x, h(x, z) + wave, z], [L*.33, t*.85, L*.33], c, rotate=[cs(a)*17, 0, -sn(a)*19], blend=.016))
     veins = [[(0, .02), (0, .46), (0, .84)], [(0, .24), (.30, .42)], [(0, .24), (-.30, .42)], [(0, .48), (.24, .68)], [(0, .48), (-.24, .68)]]
     for i, v in enumerate(veins):
-        pts = [[x*W, max(h(x*W, z*L), h(0, L*.5)*.3 - .004) + t*.22, z*L] for x, z in v]
+        pts = [[x*W, max(h(x*W, z*L), h(0, L*.5)*.3 - .004) + t*.38, z*L] for x, z in v]
         kids += [rod(f"vein{i}_{j}", a, b, .0105 - .0012*j, "#c4dc84", round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))]
     return rolled(n, kids, at, yaw, el, roll)
 
@@ -723,13 +723,4 @@ def seedling():
                 soil=soil, leaf=lf, mount="surface")
 
 
-# timing of each step, to see what a heavy piece is slow at
-import subprocess, time
-_real = subprocess.run
-def _timed(a, *x, **k):
-    t = time.time()
-    try: return _real(a, *x, **k)
-    finally:
-        with open(ROOT / "_scratch/gr35c_time.txt", "a") as f: f.write(f"{pathlib.Path(str(a[2])).parent.parent.name} {a[1]} {time.time()-t:.0f}s {time.strftime('%T')}\n")
-subprocess.run = _timed
 run(__file__)

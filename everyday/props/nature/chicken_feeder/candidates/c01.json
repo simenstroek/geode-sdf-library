@@ -1,0 +1,775 @@
+{
+ "about": "A galvanised chicken feeder: a hopper with a domed lid and hanging ring over a round tray",
+ "tags": {
+  "schema": 1,
+  "is": "chicken_feeder",
+  "mount": "ground",
+  "layers": {
+   "Steel": {
+    "material": "steel",
+    "hollow": true
+   },
+   "Steel_lid": {
+    "material": "steel",
+    "hollow": true
+   }
+  },
+  "setting": [
+   "farm",
+   "garden"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Steel_lid"
+    ],
+    "joint": "loose",
+    "pivot": [
+     0.0,
+     0.33,
+     0.0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Steel",
+   "roughness": 0.45,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "tray",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "body",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.205,
+         0
+        ],
+        [
+         0.215,
+         0.008
+        ],
+        [
+         0.23,
+         0.068
+        ]
+       ],
+       "color": "#aab3b8",
+       "blend": 0
+      },
+      {
+       "name": "hollow",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.2065,
+         0.014
+        ],
+        [
+         0.22,
+         0.078
+        ]
+       ],
+       "color": "#8a949b",
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "lip",
+     "at": [
+      0.0,
+      0.068,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.22856,
+         -0.00886
+        ],
+        [
+         0.23336,
+         -0.00636
+        ],
+        [
+         0.236,
+         0.0
+        ],
+        [
+         0.23336,
+         0.00636
+        ],
+        [
+         0.22856,
+         0.00886
+        ]
+       ],
+       "color": "#bfc7cb",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.43636,
+        0.036,
+        0.43636
+       ],
+       "color": "#bfc7cb",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "base",
+     "at": [
+      0.0,
+      0.01,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.21239,
+         -0.00788
+        ],
+        [
+         0.21666,
+         -0.00566
+        ],
+        [
+         0.219,
+         0.0
+        ],
+        [
+         0.21666,
+         0.00566
+        ],
+        [
+         0.21239,
+         0.00788
+        ]
+       ],
+       "color": "#8a949b",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.40632,
+        0.032,
+        0.40632
+       ],
+       "color": "#8a949b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "spoke",
+     "brush": "cylinder",
+     "from": [
+      0.13,
+      0.06,
+      0.0
+     ],
+     "to": [
+      0.224,
+      0.066,
+      0.0
+     ],
+     "radius": 0.0065,
+     "color": "#bfc7cb",
+     "round": 1,
+     "blend": 0,
+     "repeat": {
+      "radial": 14,
+      "radius": 0,
+      "axis": "y"
+     }
+    },
+    {
+     "name": "guard",
+     "at": [
+      0.0,
+      0.06,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.16113,
+         -0.0064
+        ],
+        [
+         0.1646,
+         -0.0046
+        ],
+        [
+         0.1665,
+         0.0
+        ],
+        [
+         0.1646,
+         0.0046
+        ],
+        [
+         0.16113,
+         0.0064
+        ]
+       ],
+       "color": "#bfc7cb",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.30726000000000003,
+        0.026,
+        0.30726000000000003
+       ],
+       "color": "#bfc7cb",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "skirt",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.14,
+       0.012
+      ],
+      [
+       0.14,
+       0.05
+      ],
+      [
+       0.128,
+       0.07
+      ],
+      [
+       0.126,
+       0.085
+      ]
+     ],
+     "color": "#aab3b8",
+     "blend": 0
+    },
+    {
+     "name": "drum",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.13,
+       0.08
+      ],
+      [
+       0.112,
+       0.3
+      ],
+      [
+       0.112,
+       0.318
+      ]
+     ],
+     "color": "#aab3b8",
+     "blend": 0
+    },
+    {
+     "name": "seam1",
+     "at": [
+      0.0,
+      0.085,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.13139,
+         -0.00788
+        ],
+        [
+         0.13566,
+         -0.00566
+        ],
+        [
+         0.138,
+         0.0
+        ],
+        [
+         0.13566,
+         0.00566
+        ],
+        [
+         0.13139,
+         0.00788
+        ]
+       ],
+       "color": "#8a949b",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.24432,
+        0.032,
+        0.24432
+       ],
+       "color": "#8a949b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "seam2",
+     "at": [
+      0.0,
+      0.262,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.11704,
+         -0.00591
+        ],
+        [
+         0.12024,
+         -0.00424
+        ],
+        [
+         0.122,
+         0.0
+        ],
+        [
+         0.12024,
+         0.00424
+        ],
+        [
+         0.11704,
+         0.00591
+        ]
+       ],
+       "color": "#8a949b",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.22024000000000002,
+        0.024,
+        0.22024000000000002
+       ],
+       "color": "#8a949b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "seam3",
+     "at": [
+      0.0,
+      0.312,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.11422,
+         -0.00689
+        ],
+        [
+         0.11795,
+         -0.00495
+        ],
+        [
+         0.12,
+         0.0
+        ],
+        [
+         0.11795,
+         0.00495
+        ],
+        [
+         0.11422,
+         0.00689
+        ]
+       ],
+       "color": "#8a949b",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.21228,
+        0.028,
+        0.21228
+       ],
+       "color": "#8a949b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "openings",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mode": "sub",
+     "repeat": {
+      "radial": 7,
+      "radius": 0,
+      "axis": "y"
+     },
+     "children": [
+      {
+       "name": "gap",
+       "brush": "cube",
+       "at": [
+        0.135,
+        0.033,
+        0.0
+       ],
+       "size": [
+        0.07,
+        0.03,
+        0.052
+       ],
+       "color": "#4d5358",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Steel_lid",
+   "roughness": 0.45,
+   "metallic": 0.6,
+   "shapes": [
+    {
+     "name": "lid",
+     "brush": "lathe",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "profile": [
+      [
+       0.122,
+       0.314
+      ],
+      [
+       0.122,
+       0.336
+      ],
+      [
+       0.085,
+       0.358
+      ],
+      [
+       0.035,
+       0.388
+      ],
+      [
+       0.03,
+       0.4
+      ],
+      [
+       0.002,
+       0.404
+      ]
+     ],
+     "color": "#aab3b8",
+     "blend": 0
+    },
+    {
+     "name": "edge",
+     "at": [
+      0.0,
+      0.32,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.12213,
+         -0.0064
+        ],
+        [
+         0.1256,
+         -0.0046
+        ],
+        [
+         0.1275,
+         0.0
+        ],
+        [
+         0.1256,
+         0.0046
+        ],
+        [
+         0.12213,
+         0.0064
+        ]
+       ],
+       "color": "#bfc7cb",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.22926,
+        0.026,
+        0.22926
+       ],
+       "color": "#bfc7cb",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "ring",
+     "at": [
+      0.0,
+      0.437,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03418,
+         -0.0067
+        ],
+        [
+         0.03781,
+         -0.00481
+        ],
+        [
+         0.0398,
+         0.0
+        ],
+        [
+         0.03781,
+         0.00481
+        ],
+        [
+         0.03418,
+         0.0067
+        ]
+       ],
+       "color": "#8a949b",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.052672000000000004,
+        0.0272,
+        0.052672000000000004
+       ],
+       "color": "#8a949b",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ],
+     "rotate": [
+      90,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "eye",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.402,
+      0
+     ],
+     "size": [
+      0.03,
+      0.016,
+      0.03
+     ],
+     "color": "#8a949b",
+     "round": 0.3,
+     "blend": 0
+    }
+   ]
+  }
+ ]
+}

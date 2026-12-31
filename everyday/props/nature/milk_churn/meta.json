@@ -1,0 +1,91 @@
+{
+ "id": "milk_churn",
+ "name": "Milk churn",
+ "culture": "everyday",
+ "category": "props/nature",
+ "brief": "Milk churn.",
+ "layers": [
+  "Wood",
+  "Iron",
+  "Wood_lid",
+  "Iron_crank",
+  "Wood_knob"
+ ],
+ "dims_m": [
+  0.55,
+  0.943,
+  0.577
+ ],
+ "candidate": "c01",
+ "made": "2026-12-31",
+ "human_checked": false,
+ "tags": {
+  "schema": 1,
+  "is": "milk_churn",
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber",
+    "hollow": true
+   },
+   "Iron": {
+    "material": "iron"
+   },
+   "Wood_lid": {
+    "material": "lumber"
+   },
+   "Iron_crank": {
+    "material": "iron"
+   },
+   "Wood_knob": {
+    "material": "lumber"
+   }
+  },
+  "setting": [
+   "farm",
+   "garden"
+  ],
+  "parts": {
+   "lid": {
+    "layers": [
+     "Wood_lid"
+    ],
+    "joint": "loose",
+    "pivot": [
+     0.0,
+     0.6,
+     0.0
+    ]
+   },
+   "crank": {
+    "layers": [
+     "Iron_crank",
+     "Wood_knob"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.0,
+     0.757,
+     0.0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "on": "lid"
+   }
+  },
+  "sockets": {
+   "milk": {
+    "for": "milk",
+    "at": [
+     0,
+     0.42,
+     0
+    ],
+    "size": 0.26
+   }
+  }
+ }
+}

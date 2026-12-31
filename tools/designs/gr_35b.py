@@ -364,11 +364,10 @@ def pansy():
 
 def petunia_head(c, deep):
     """Fluted trumpet facing +y, 6 cm across, five soft lobes."""
-    fun = shell("funnel", [[.0065, -.036], [.008, -.018], [.012, -.008], [.022, .000], [.033, .005]], .0098, c, floor=.01, inside=c)
-    nicks = [ball(f"nick{i}", P(.0385*cs(72*i+36), .004, .0385*sn(72*i+36)), [.012, .04, .012], c, mode="sub") for i in range(5)]
-    k = [grp("bell", [fun, *nicks])]
+    fun = shell("funnel", [[.0065, -.036], [.008, -.018], [.012, -.008], [.022, .000], [.032, .0042], [.0335, .0085]], .0098, c, floor=.01, inside=c)
+    k = [fun] + [cyl(f"lobe{i}", P(.026*cs(72*i+36), .0052, .026*sn(72*i+36)), .0135, .0065, c, round=.7) for i in range(5)]
     k += [rod(f"rib{i}", [0, -.008, 0], P(.024*cs(72*i), .0015, .024*sn(72*i)), .0026, deep, round_=1) for i in (0, 2, 3)]
-    k += [ball("throat", [0, -.014, 0], [.019, .01, .019], "#2e0a45"), ball("eye", [0, -.008, 0], .006, "#f2df7a")]
+    k += [ball("throat", [0, -.0095, 0], [.021, .009, .021], "#2e0a45"), ball("eye", [0, -.008, 0], .006, "#f2df7a")]
     return k
 
 
