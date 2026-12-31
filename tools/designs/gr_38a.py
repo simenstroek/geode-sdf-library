@@ -11,6 +11,21 @@ from he04 import inflate
 from beasts import look
 
 
+def lite(x, g=.78):
+    "the render is dim: every colour a step lighter"
+    if isinstance(x, list): return [lite(q, g) for q in x]
+    if not isinstance(x, dict): return x
+    y = {k: lite(v, g) if isinstance(v, (list, dict)) else v for k, v in x.items()}
+    if "color" in y: y["color"] = "#"+"".join(f"{round(255*(int(y['color'][i:i+2], 16)/255)**g):02x}" for i in (1, 3, 5))
+    return y
+
+
+def recolour(x, c):
+    y = {**x, "color": c}
+    if "children" in y: y["children"] = [recolour(q, c) for q in y["children"]]
+    return y
+
+
 class Bird:
     def __init__(s, gy, off=250):
         s.gy, s.off = gy, off
@@ -31,7 +46,7 @@ class Bird:
 
     def paint(s, n, skin, cutters, c, rise=.02, to=None):
         "the skin, `rise` proud, in colour c where the cutters pass through it"
-        cut = [{**x, "color": c, "blend": x.get("blend", 0) if i else 0} for i, x in enumerate(cutters)]
+        cut = [{**recolour(x, c), "blend": x.get("blend", 0) if i else 0} for i, x in enumerate(cutters)]
         g = grp(n, [grp("cut_"+n, cut), grp("skin_"+n, inflate(skin, rise, c), mode="intersect")])
         (s.feather if to is None else to).append(g)
 
@@ -64,7 +79,7 @@ class Bird:
         z = -(s.off-(px0+px1)/2)/100
         out = []
         for n, m, sh, ro, hol in (("Feather", "feather", s.feather, .75, True), ("Horn", "horn", s.horn, .45, False), ("Eyes", "obsidian", s.eyes, .1, False)):
-            if sh: out.append(layer(n, m, [grp(n, [grp("m", sh, at=P(0, 0, z))], size=round(H, 6))], rough=ro, hollow=hol))
+            if sh: out.append(layer(n, m, [grp(n, [grp("m", sh if n == "Eyes" else lite(sh), at=P(0, 0, z))], size=round(H, 6))], rough=ro, hollow=hol))
         return out
 
     def tags(s, H, px0, px1, hx, hy, hw, setting=("forest",)):
@@ -104,7 +119,7 @@ def wader(b, hip, ankle, foot, x, r, c, toe=62, lift=False, n="leg"):
     for sg, h, a, f in zip((1, -1), hip, ankle, foot):
         X = sg*x
         H, K, E = b.p(*h, X*.8/100), b.p(*a, X/100), b.p(f[0], f[1], X/100)
-        E = (E[0], max(E[1], r*.01), E[2])
+        E = (E[0], r*.0082, E[2])
         up = tuple(np.array(H)*1+(np.array(H)-np.array(K))*.45)
         b.horn += [rod(f"{n}a{sg}", up, K, r*1.05/100, c, round_=1), rod(f"{n}b{sg}", K, E, r*.9/100, c, round_=1),
                    B(f"{n}k{sg}", K, (r*.026, r*.036, r*.030), c, r*.006)]
@@ -173,14 +188,14 @@ def buzzard():
 @piece("golden_eagle")
 def golden_eagle():
     # golden eagle standing, 72 cm high
-    c, dk, gold_, cov, rust = "#6e4628", "#43291a", "#b57f3e", "#8a5c36", "#5c3a22"
+    c, dk, gold_, cov, rust = "#8a5a32", "#54331f", "#d09a4c", "#b07c48", "#754a2a"
     b = Bird(466)
-    raptor(b, c, "#8c5c30", dk, c, dk, (160, 88, 128, 98), [(212, 195, 66), (178, 112, 44)], (232, 255, 265, 172, 52), (180, 210, 135),
+    raptor(b, c, "#a8723a", dk, c, dk, (160, 88, 128, 98), [(212, 195, 66), (178, 112, 44)], (232, 255, 265, 172, 52), (180, 210, 135),
            (305, 335, 150, 100, 30), None, None, None, 6, 1.18, "#e09a24")
     b.paint("nape", [b.body[2]], [b.E("np", gold_, 235, 135, 110, 190, 30, w=600)], gold_, .02)
     b.wing(c, 302, 268, 255, 130, 40, 58, 52)
     b.paint("shoulder", b.wings, [b.E("sh", cov, 258, 215, 150, 70, 32, w=600)], cov, .02)
-    for j, (x0, y0, col) in enumerate(((250, 255, "#8a5c36"), (285, 290, "#5c3a22"))):
+    for j, (x0, y0, col) in enumerate(((250, 255, "#c08c52"), (285, 290, "#754a2a"))):
         b.paint(f"cov{j}", b.wings, [b.E(f"f{j}{i}", col, x0+i*29, y0+i*17, 38, 17, -30, w=600) for i in range(4)], col, .034+j*.005)
     b.paint("sec", b.wings, [b.side("s", [(280, 318), (400, 335), (420, 400), (335, 375)])], dk, .05)
     b.blade("prim", (330, 310), (455, 395), 52, 24, dk, 60, 18)
@@ -213,11 +228,10 @@ def barn_owl():
     wh, gold_, grey, rim, pink = "#f5f0e4", "#dba45e", "#8d8b92", "#a9692f", "#b9978c"
     b = Bird(465)
     b.body = [b.E("body", wh, 222, 270, 250, 150, 62, w=138), b.E("chest", wh, 185, 235, 135, 135, 0, w=138, blend=.3),
-              b.neck([(200, 210, 62), (180, 150, 55)], wh, .28), b.E("rear", wh, 290, 340, 130, 80, 42, blend=.25)]
+              b.neck([(200, 210, 68), (182, 150, 64)], wh, .3), b.E("rear", wh, 290, 340, 130, 80, 42, blend=.25)]
     b.feather += b.body
-    b.paint("bib", b.body, [b.E("bi", "#f0d6a8", 185, 205, 150, 75, 0, w=600)], "#f0d6a8", .012)
     b.paint("back", b.body, [b.side("bk", [(228, 150), (420, 330), (390, 390), (250, 240)])], gold_, .022)
-    b.wing(gold_, 292, 295, 240, 108, 55, 52, 44)
+    b.wing(gold_, 292, 295, 240, 108, 55, 47, 42)
     b.paint("grey", b.wings, [b.E("g1", grey, 252, 225, 90, 40, 45, w=600), b.E("g2", grey, 288, 262, 40, 30, 50, w=600), b.E("g3", grey, 268, 280, 34, 26, 50, w=600),
                              b.E("g4", grey, 312, 295, 44, 28, 55, w=600), b.E("g5", grey, 292, 320, 34, 24, 55, w=600), b.E("g6", grey, 332, 334, 40, 26, 55, w=600)], grey, .025)
     b.paint("edge", b.wings, [b.side("e", [(214, 225), (232, 225), (330, 395), (305, 400)])], wh, .035)
@@ -229,15 +243,15 @@ def barn_owl():
             px, py = (300+85*t, 335+85*t) if k == 0 else (322+66*t, 320+78*t)
             b.spots(f"bar{k}{i}", [b.feather[-2+k-0]] if False else [x for x in b.feather if x["name"] == f"prim{k}"], [(px, py)], 14, 70, "#77737a", .008, ang=45)
     b.mid("tail", (290, 350), (415, 402), 80, 24, "#e8dcc6")
-    hd = [B("skull", (0, 0, 0), (1.48, 1.45, 1.20), gold_), B("back", (0, -.10, -.15), (1.30, 1.30, 1.00), gold_, .2),
+    hd = [B("skull", (0, 0, 0), (1.56, 1.50, 1.20), gold_), B("back", (0, -.10, -.15), (1.30, 1.30, 1.00), gold_, .2),
           box("flat", [0, 0, 1.52], [3, 3, 2], gold_, mode="sub", blend=.14)]
-    disc = [(.29, .14, .72, .86, 24), (-.29, .14, .72, .86, -24), (0, -.14, .66, .82, 0), (0, -.45, .30, .46, 0)]
-    face = [on_face(b, hd, "rim", [(x, y, w+.10, h+.10, t) for x, y, w, h, t in disc], rim, .025), on_face(b, hd, "disc", disc, "#fbf8f0", .048),
-            T("ridge", [(0, .30, .555, .045), (0, -.05, .59, .075), (0, -.24, .58, .08)], "#ecd9c0", .08)]
-    E = [B("socket", (.27, .06, .55), (.25, .22, .14), "#c08a60", mirror="x"), B("eye", (.27, .05, .575), .18, "#150e0c", mirror="x"),
-         B("glint", (.30, .09, .665), .05, "#f6f6f0", mirror="x")]
+    disc = [(.33, .12, .86, 1.06, 24), (-.33, .12, .86, 1.06, -24), (0, -.14, .92, 1.00, 0), (0, -.52, .40, .52, 0)]
+    face = [on_face(b, hd, "rim", [(x, y, w+.13, h+.13, t) for x, y, w, h, t in disc], rim, .025), on_face(b, hd, "disc", disc, "#fbf8f0", .048),
+            T("ridge", [(0, .12, .57, .025), (0, -.22, .585, .05)], "#f0e2cc", .08)]
+    E = [B("socket", (.29, .07, .55), (.31, .28, .14), "#c08a60", mirror="x"), B("eye", (.29, .06, .575), .23, "#150e0c", mirror="x"),
+         B("glint", (.33, .11, .69), .06, "#f6f6f0", mirror="x")]
     b.feather.append(b.head(180, 122, [*hd, *face], yaw=18))
-    b.horn.append(b.head(180, 122, owl_beak(hd, -.29, .60, 1.05, "#d8bfa0"), yaw=18, n="bill"))
+    b.horn.append(b.head(180, 122, owl_beak(hd, -.29, .59, .85, "#d8bfa0"), yaw=18, n="bill"))
     b.eyes.append(b.head(180, 122, E, yaw=18, n="eyes"))
     for sg, (a, k, f) in zip((1, -1), (((200, 350), (178, 405), (170, 445)), ((258, 362), (240, 415), (232, 458)))):
         b.feather.append(T(f"leg{sg}", [(*b.p(*a, sg*.34), .33), (*b.p(*k, sg*.36), .17), (*b.p(f[0]+2, 440, sg*.36), .12)], wh, .1))
@@ -267,7 +281,7 @@ def snowy_owl():
         for i, x in enumerate(range(x0+(r_ % 2)*13, x1, 34)):
             bars += [(x, y+(3 if i % 2 else 0))]
     b.spots("bar", b.body, bars, 22, 7, bar, .02, ang=12)
-    b.wing(wh, 318, 305, 240, 128, 48, 72, 46)
+    b.wing(wh, 308, 305, 232, 124, 52, 66, 44)
     ws = [(292, 225), (320, 240), (278, 250), (308, 268), (340, 270), (295, 295), (328, 300), (360, 303), (315, 325), (348, 332), (380, 340), (338, 355), (372, 368), (398, 372)]
     b.paint("wspot", b.wings, [b.E(f"ws{i}", bar, x, y, 17, 9, -35, w=700) for i, (x, y) in enumerate(ws)], bar, .022)
     b.blade("prim", (340, 340), (432, 428), 52, 26, "#e9e8e4", 62, 18)
@@ -280,10 +294,10 @@ def snowy_owl():
     crown = on_top = grp("crown", [grp("cut_cr", [B(f"c{i}", (x, 1.0, z), (.09, 2.0, .09), "#6a615a") for i, (x, z) in enumerate(((0, .30), (.22, .18), (-.22, .18), (.11, 0), (-.11, 0), (.36, -.02), (-.36, -.02), (0, -.2), (.25, -.2), (-.25, -.2)))]),
                                    grp("skin_cr", inflate(hd, .016, "#6a615a"), mode="intersect")])
     disc = on_face(b, hd, "disc", [(.34, .02, .66, .62, 0), (-.34, .02, .66, .62, 0)], "#fbfaf7", .022)
-    lids = on_face(b, hd, "lids", [(.34, .14, .42, .24, 12), (-.34, .14, .42, .24, -12)], "#3c3430", .038)
+    lids = on_face(b, hd, "lids", [(.34, .23, .36, .07, 6), (-.34, .23, .36, .07, -6)], "#8a827c", .032)
     E = []
     for sg in (1, -1):
-        E += [B(f"eye{sg}", (sg*.33, .07, .54), (.29, .23, .20), yl), B(f"pupil{sg}", (sg*.325, .07, .625), (.135, .135, .07), "#120c08"), B(f"glint{sg}", (sg*.31, .11, .66), .045, "#f8f8f4")]
+        E += [B(f"eye{sg}", (sg*.33, .07, .62), (.31, .25, .18), yl), B(f"pupil{sg}", (sg*.325, .07, .70), (.14, .14, .07), "#120c08"), B(f"glint{sg}", (sg*.30, .11, .735), .045, "#f8f8f4")]
     b.feather.append(b.head(hx := 190, 135, [*hd, crown, disc, lids], yaw=15))
     b.horn.append(b.head(190, 135, owl_beak(hd, -.22, .70, 1.15, "#3d3836"), yaw=15, n="bill"))
     b.eyes.append(b.head(190, 135, E, yaw=15, n="eyes"))
@@ -297,7 +311,7 @@ def snowy_owl():
             b.horn.append(T(f"claw{sg}{j}", [(X+dx, .13, z+.18, .045), (X+dx*1.15, .11, z+.29, .035), (X+dx*1.2, .02, z+.31, .016)], "#38302c", .01))
     H = .55/4.3
     return ("Snowy owl standing: white all over with dark bars and spots, round head without tufts, yellow eyes, black bill and thickly feathered feet.",
-            b.layers(H, 92, 430), b.tags(H, 92, 430, 190, 105, 170, ("arctic",)))
+            b.layers(H, 92, 430), b.tags(H, 92, 430, 190, 105, 170, ("mountain",)))
 
 
 @piece("horned_owl")
@@ -313,7 +327,7 @@ def horned_owl():
     b.paint("mottle", b.body, [b.E(f"m{i}", dk, x, y, w_, h, 70, w=600) for i, (x, y, w_, h) in enumerate(((122, 240, 46, 18), (158, 250, 52, 20), (205, 245, 56, 22), (240, 252, 44, 20), (140, 275, 36, 14), (222, 278, 40, 16), (182, 224, 34, 15)))], dk, .03)
     b.paint("bib", b.body, [b.E("bi", cr, 185, 205, 70, 130, 90, w=600), b.E("bi2", cr, 172, 250, 110, 34, 85, w=600)], cr, .042)
     b.paint("back", b.body, [b.side("bk", [(238, 165), (400, 340), (380, 400), (268, 250)])], br, .032)
-    b.wing(br, 312, 305, 245, 122, 52, 72, 46)
+    b.wing(br, 305, 305, 240, 120, 55, 66, 44)
     ws = [(272, 232), (298, 258), (270, 272), (325, 285), (296, 300), (350, 318), (318, 332), (368, 355), (340, 362), (300, 345)]
     b.paint("wdk", b.wings, [b.E(f"wd{i}", dk, x, y, 34, 17, -40, w=700) for i, (x, y) in enumerate(ws)], dk, .022)
     b.paint("wpale", b.wings, [b.E(f"wp{i}", pale, x+9, y+11, 16, 9, -30, w=700) for i, (x, y) in enumerate(ws)], pale, .032)
@@ -325,13 +339,13 @@ def horned_owl():
     hd = round_owl(b, br, br, 12, 172, 148, 186, 140)
     rim = on_face(b, hd, "rim", [(.36, -.02, .76, .76, 0), (-.36, -.02, .76, .76, 0)], dk, .018)
     disc = on_face(b, hd, "disc", [(.34, -.02, .64, .66, 0), (-.34, -.02, .64, .66, 0)], tan, .030)
-    brow = on_face(b, hd, "brow", [(.28, .27, .60, .15, 30), (-.28, .27, .60, .15, -30)], cr, .042)
+    brow = on_face(b, hd, "brow", [(.30, .28, .56, .11, 30), (-.30, .28, .56, .11, -30)], "#cdb48c", .042)
     fore = on_face(b, hd, "fore", [(0, .46, .34, .52, 0)], "#6a5240", .036)
     chin = on_face(b, hd, "chin", [(.20, -.42, .46, .24, -12), (-.20, -.42, .46, .24, 12)], cr, .050)
     E = []
     for sg in (1, -1):
-        E += [B(f"ring{sg}", (sg*.34, .04, .53), (.34, .32, .14), "#2c1e16"), B(f"eye{sg}", (sg*.34, .04, .57), (.27, .26, .16), yl),
-              B(f"pupil{sg}", (sg*.335, .04, .645), (.14, .14, .05), "#120c08"), B(f"glint{sg}", (sg*.32, .08, .67), .045, "#f8f8f4")]
+        E += [B(f"ring{sg}", (sg*.34, .04, .60), (.38, .36, .12), "#2c1e16"), B(f"eye{sg}", (sg*.34, .04, .64), (.31, .30, .14), yl),
+              B(f"pupil{sg}", (sg*.335, .04, .705), (.15, .15, .05), "#120c08"), B(f"glint{sg}", (sg*.31, .085, .73), .05, "#f8f8f4")]
     tufts = [T("tuft", [(.46, .42, .18, .17), (.68, .76, .08, .09), (.82, .98, .0, .025)], dk, .06, mirror="x"),
              T("tuftin", [(.45, .48, .28, .07), (.64, .76, .17, .045), (.74, .90, .09, .02)], tan, .02, mirror="x")]
     b.feather.append(b.head(186, 142, [*hd, rim, disc, brow, fore, chin, *tufts], yaw=12))
@@ -382,7 +396,7 @@ def stork():
     wader(b, ((248, 305), (274, 310)), ((244, 378), (272, 382)), ((236, 445), (262, 462)), 30, 7.2, red, toe=56)
     H = 1.05/4.3
     return ("White stork standing on long red legs: long neck, long pointed red bill, white body with black flight feathers.",
-            b.layers(H, 85, 420), b.tags(H, 85, 420, 180, 60, 50, ("farm", "lake")))
+            b.layers(H, 85, 420), b.tags(H, 85, 420, 180, 60, 50, ("farm", "village")))
 
 
 @piece("heron")
@@ -396,7 +410,7 @@ def heron():
     b.feather += b.body
     for i, (x, y) in enumerate(((195, 222), (207, 245), (222, 262))):
         b.feather.append(T(f"ruff{i}", [(*b.p(x+16, y-36), .13), (*b.p(x+2, y+2), .07), (*b.p(x+6, y+26), .028)], wh, .1))
-    b.paint("throat", [b.body[3]], [b.E(f"d{i}", dk, x, y, 9, 16, 0, w=600) for i, (x, y) in enumerate(((180, 138), (175, 158), (173, 178), (178, 198)))], dk, .016)
+    b.paint("throat", [b.body[3]], [b.E(f"d{i}", dk, x, y, 30, 12, 70, w=9) for i, (x, y) in enumerate(((180, 138), (175, 158), (173, 178), (178, 198)))], dk, .03)
     b.wing(grey, 318, 268, 210, 98, 38, 39, 36)
     b.paint("flight", b.wings, [b.side("fl", [(255, 282), (300, 295), (420, 365), (395, 400), (300, 340)])], blue, .022)
     b.paint("shoulder", b.wings, [b.E("sh", dk, 252, 232, 26, 46, 20, w=600)], dk, .034)
@@ -411,7 +425,7 @@ def heron():
     wader(b, ((268, 320), (296, 330)), ((266, 378), (303, 384)), ((250, 448), (293, 462)), 27, 6.8, leg, toe=62)
     H = .95/4.3
     return ("Grey heron standing: long S-shaped neck, yellow dagger bill, black stripe and plume on a white head, blue grey wings, long legs.",
-            b.layers(H, 75, 418), b.tags(H, 75, 418, 204, 62, 44, ("lake",)))
+            b.layers(H, 75, 418), b.tags(H, 75, 418, 204, 62, 44, ("garden",)))
 
 
 @piece("egret")
@@ -423,7 +437,7 @@ def egret():
               b.E("rear", wh, 362, 318, 100, 52, 36, blend=.2)]
     b.body.append(b.neck([(284, 252, 30), (223, 207, 17), (207, 163, 14), (231, 116, 14), (222, 82, 14), (195, 64, 18)], wh, .09))
     b.feather += b.body
-    for i, (x, y) in enumerate(((240, 232), (256, 250))):
+    for i, (x, y) in enumerate(((232, 232), (247, 254))):
         b.feather.append(T(f"ruff{i}", [(*b.p(x+14, y-20), .11), (*b.p(x, y+4), .05), (*b.p(x+2, y+22), .022)], wh, .1))
     b.wing(wh2, 338, 272, 190, 86, 40, 32, 30)
     b.blade("prim", (350, 290), (400, 358), 42, 16, wh, 26, 8)
@@ -436,20 +450,20 @@ def egret():
     wader(b, ((298, 325), (318, 332)), ((292, 378), (308, 384)), ((268, 448), (300, 462)), 22, 5.8, leg, toe=58)
     H = .92/4.35
     return ("Great egret standing: slender all white bird with a long S-shaped neck, yellow dagger bill and long black legs.",
-            b.layers(H, 75, 402), b.tags(H, 75, 402, 192, 52, 36, ("lake",)))
+            b.layers(H, 75, 402), b.tags(H, 75, 402, 192, 52, 36, ("garden",)))
 
 
 @piece("crane_bird")
 def crane_bird():
     # grey crowned crane 1.05 m: black cap, white cheek, golden crown, white wing with gold
-    grey, dk, wh, gold_, maroon, bk, red = "#8d96a8", "#4c5468", "#f4f2ec", "#e2b45c", "#7c362c", "#25232a", "#c4332a"
+    grey, dk, wh, gold_, maroon, bk, red = "#9aa3b4", "#667086", "#f4f2ec", "#e2b45c", "#7c362c", "#25232a", "#c4332a"
     b = Bird(468)
     b.body = [b.E("body", dk, 285, 262, 225, 122, 24, w=108), b.E("chest", grey, 232, 242, 110, 100, 0, w=88, blend=.25),
               b.E("rear", dk, 345, 305, 110, 62, 32, blend=.2)]
     neck = b.neck([(236, 245, 36), (182, 195, 21), (168, 148, 17), (166, 108, 18)], grey, .15)
     b.body.append(neck); b.feather += b.body
-    for i, (x, y) in enumerate(((180, 235), (196, 262), (220, 280))):
-        b.feather.append(T(f"hackle{i}", [(*b.p(x+12, y-48), .15), (*b.p(x, y), .065), (*b.p(x+10, y+28), .022)], grey, .1))
+    for i, (x, y) in enumerate(((180, 236), (196, 262))):
+        b.feather.append(T(f"hackle{i}", [(*b.p(x+10, y-26), .085), (*b.p(x-3, y+4), .045), (*b.p(x+2, y+26), .02)], grey, .1))
     b.wing(dk, 305, 260, 215, 100, 24, 40, 38)
     b.paint("white", b.wings, [b.side("w", [(232, 208), (250, 204), (345, 245), (385, 330), (290, 300), (245, 250)])], wh, .024)
     b.paint("gold", b.wings, [b.side("g", [(335, 243), (368, 252), (400, 330), (345, 322)])], gold_, .036)
@@ -472,7 +486,7 @@ def crane_bird():
     wader(b, ((258, 318), (286, 322)), ((254, 376), (291, 380)), ((238, 446), (282, 462)), 26, 6.8, "#57545a", toe=55)
     H = 1.05/4.45
     return ("Grey crowned crane standing: golden crown, black cap, white cheek and red wattle, grey neck, slate body with white and gold wing patches and drooping tail plumes.",
-            b.layers(H, 108, 415), b.tags(H, 108, 415, 165, 90, 50, ("lake",)))
+            b.layers(H, 108, 415), b.tags(H, 108, 415, 165, 90, 50, ("garden",)))
 
 
 @piece("ibis")
@@ -495,7 +509,7 @@ def ibis():
     wader(b, ((268, 315), (310, 320)), ((270, 352), (314, 358)), ((250, 432), (303, 456)), 25, 7.6, leg, toe=62)
     H = .60/4.15
     return ("Scarlet ibis standing: bright red all over with black wing tips, long thin bill curved down, long pink legs.",
-            b.layers(H, 62, 444), b.tags(H, 62, 444, 188, 68, 56, ("lake", "swamp")))
+            b.layers(H, 62, 444), b.tags(H, 62, 444, 188, 68, 56, ("forest", "garden")))
 
 
 @piece("spoonbill")
@@ -525,7 +539,7 @@ def spoonbill():
     wader(b, ((275, 315), (308, 320)), ((272, 365), (312, 370)), ((252, 432), (305, 458)), 26, 7.4, leg, toe=62)
     H = .80/4.2
     return ("Roseate spoonbill standing: long flat bill with a spoon shaped end, white neck, pink wings with a deep rose band, long legs.",
-            b.layers(H, 62, 432), b.tags(H, 62, 432, 184, 62, 52, ("lake", "swamp")))
+            b.layers(H, 62, 432), b.tags(H, 62, 432, 184, 62, 52, ("forest", "garden")))
 
 
 # ------------------------------------------------------------------ flamingo flock
@@ -541,7 +555,7 @@ def flamingo(i, pose):
     pts, (hx, hy), pitch = necks[pose]
     b.body.append(b.neck(pts, pink, .08)); b.feather += b.body
     b.wing(pale, 340, 196, 190, 88, 12, 36, 34)
-    b.paint("cov", b.wings, [b.E(f"c{k}", deep, 318+k*22, 188+k*9, 62, 9, -24, w=600) for k in range(3)], deep, .02)
+    b.paint("cov", b.wings, [b.E(f"c{k}", deep, 318+k*22, 188+k*9, 62, 9, -24, w=600) for k in range(2)], deep, .012)
     b.blade("prim", (370, 205), (428, 262), 34, 16, deep, 24, 8)
     b.blade("prim2", (350, 215), (408, 250), 34, 18, pink, 30, 12)
     hd = [B("skull", (0, 0, 0), (.36, .40, .50), pink), B("fore", (0, -.02, .12), (.28, .30, .34), pink, .08)]
@@ -564,16 +578,16 @@ def flamingo(i, pose):
 def flamingo_flock():
     # four flamingos about 1.25 m high on a low patch of sand
     H = .285
-    spots_ = (("S", (.62, .50), 62, 1.0), ("feed", (-1.55, .55), 40, .95), ("tall", (-.45, -1.0), 70, 1.04), ("curl", (1.75, -.75), 115, .9))
+    spots_ = (("S", (-.25, .75), -40, 1.0), ("feed", (-1.7, 1.15), -65, .95), ("tall", (.35, -.75), -30, 1.04), ("curl", (1.65, -.85), 130, .9))
     feather, horn_, eyes_ = [], [], []
     for i, (pose, (x, z), turn, k) in enumerate(spots_):
         b = flamingo(i, pose)
         for src, dst, n in ((b.feather, feather, "f"), (b.horn, horn_, "h"), (b.eyes, eyes_, "e")):
             dst.append(grp(f"{n}{i}", src, at=P(x, .10, z), rotate=[0, turn, 0], size=k))
-    sand = [grp("ground", [ball("g0", [.1, -.02, -.1], [4.9, .34, 3.5], "#c9ad82"), ball("g1", [-1.6, -.02, .9], [2.4, .30, 2.2], "#c9ad82", blend=.2), ball("g2", [1.7, -.02, -.6], [2.4, .30, 2.2], "#c9ad82", blend=.2),
+    sand = [grp("ground", [ball("g0", [0, -.02, .05], [4.6, .34, 3.2], "#c9ad82"), ball("g1", [-1.7, -.02, 1.1], [2.4, .30, 2.2], "#c9ad82", blend=.2), ball("g2", [1.7, -.02, -.6], [2.4, .30, 2.2], "#c9ad82", blend=.2),
                            box("cut", [0, -1, 0], [12, 2, 12], "#c9ad82", mode="sub")])]
-    out = [layer(n, m, [grp(n, sh, size=H)], rough=r, hollow=h) for n, m, sh, r, h in (("Feather", "feather", feather, .75, True), ("Horn", "horn", horn_, .45, False), ("Eyes", "obsidian", eyes_, .1, False), ("Sand", "sand", sand, .9, False))]
-    return ("Flock of four flamingos in different poses on low sand: two on one leg, one feeding with its head down, one standing tall.", out, {"setting": ["lake", "zoo"]})
+    out = [layer(n, m, [grp(n, sh if n in ("Eyes", "Sand") else lite(sh, .85), size=H)], rough=r, hollow=h) for n, m, sh, r, h in (("Feather", "feather", feather, .75, True), ("Horn", "horn", horn_, .45, False), ("Eyes", "obsidian", eyes_, .1, False), ("Sand", "sand", sand, .9, False))]
+    return ("Flock of four flamingos in different poses on low sand: two on one leg, one feeding with its head down, one standing tall.", out, {"setting": ["garden"]})
 
 
 # ------------------------------------------------------------------ parrots
@@ -625,7 +639,7 @@ def macaw():
     b.mid("tail", (285, 340), (440, 450), 52, 24, red)
     b.mid("tail2", (280, 355), (415, 453), 36, 22, blue2)
     b.blade("tail3", (300, 335), (448, 398), 20, 16, red, 14, 16)
-    face = [face_patch(hd, "face", [(.42, .06, .56, .56), (.34, -.18, .42, .44)], wh, .016),
+    face = [face_patch(hd, "face", [(.38, .08, .70, .66), (.30, -.20, .56, .52)], wh, .024),
             face_patch(hd, "orange", [(-.02, -.30, .44, .50)], "#f6861e", .010)]
     e = [B("ring", (.45, .15, .30), .17, "#d8c088", mirror="x"), B("eye", (.485, .15, .31), .13, "#20160f", mirror="x"), B("glint", (.548, .18, .33), .04, "#f8f8f4", mirror="x")]
     e = eyeset(hd, 58, 14, .068, "#1c140e", pupil=None, ring_="#e8c860", sink=.35, ringw=1.45)
@@ -634,7 +648,7 @@ def macaw():
     parrot_feet(b, ((150, 178, 385), (235, 258, 395)), 40, 11, 52, "#77706e", "#322c2c", thigh=red)
     H = .55/4.3
     return ("Scarlet macaw standing: red head and body, white bare face, big pale hooked beak, yellow and blue wings and a long red and blue tail.",
-            b.layers(H, 55, 452), b.tags(H, 55, 452, 140, 86, 100, ("jungle", "home")))
+            b.layers(H, 55, 452), b.tags(H, 55, 452, 140, 86, 100, ("forest", "home")))
 
 
 @piece("cockatiel")
@@ -671,7 +685,6 @@ def lovebird():
     b = Bird(448)
     head = (164, 150, 150, 138)
     hd = parrot(b, green, green, (222, 285, 235, 150, 50), (190, 250, 140), [(200, 235, 66), (168, 170, 62)], head, None)
-    b.paint("bib", b.body, [b.E("bi", "#f7b078", 160, 228, 130, 100, 0, w=600)], "#f2a86c", .014)
     b.paint("belly", b.body, [b.E("be", "#94cc3c", 200, 330, 180, 100, 40, w=600)], "#98cc40", .008)
     b.wing("#5aa434", 292, 298, 215, 104, 42, 52, 36)
     b.paint("cov", b.wings, [b.E(f"c{i}", dk, 262+i*26, 278+i*19, 40, 16, -35, w=600) for i in range(4)], dk, .022)
@@ -679,7 +692,7 @@ def lovebird():
     b.blade("prim", (320, 335), (420, 386), 34, 16, "#3c6a30", 40, 10)
     b.mid("tail", (310, 345), (440, 428), 46, 20, teal)
     b.mid("tail2", (300, 360), (405, 420), 56, 22, "#57a838")
-    face = [face_patch(hd, "peach", [(.30, -.30, .96, .80), (.55, .05, .60, .80)], peach, .016), face_patch(hd, "rose", [(.62, .36, .66, .52)], rose, .028)]
+    face = [face_patch(hd, "peach", [(.30, -.34, 1.00, .96), (.55, .05, .60, .80), (.20, -.62, .80, .60)], peach, .016), face_patch(hd, "rose", [(.62, .36, .66, .52)], rose, .028)]
     e = eyeset(hd, 55, 14, .085, "#140e0c", pupil=None, ring_="#f4efe6", sink=.4, ringw=1.4)
     bill = parrot_bill(.68, .86, "#efc88c", "#cfa46c", "#a98456")
     put_head(b, head, hd, bill, e, 16, face)
@@ -692,13 +705,13 @@ def lovebird():
 @piece("african_grey_parrot")
 def african_grey():
     # african grey parrot 28 cm: grey, white face, black beak, short red tail
-    grey, pale, mid_, dk, red, leg = "#9da0a6", "#c9cbcf", "#85888f", "#565860", "#d8262a", "#8d8988"
+    grey, pale, mid_, dk, red, leg = "#9da0a6", "#c9cbcf", "#8e9198", "#565860", "#d8262a", "#8d8988"
     b = Bird(450)
     head = (148, 135, 140, 128)
     hd = parrot(b, grey, "#adb0b6", (222, 290, 250, 150, 52), (188, 248, 140), [(200, 230, 68), (155, 155, 58)], head, None)
     b.paint("belly", b.body, [b.E("be", pale, 215, 360, 180, 110, 35, w=600)], pale, .012)
-    for j, (y, x0) in enumerate(((200, 120), (226, 138), (252, 128))):
-        b.paint(f"scal{j}", b.body, [b.E(f"s{j}{i}", mid_, x0+i*36, y+i*4, 30, 9, 10-(i % 2)*25, w=600) for i in range(4)], mid_, .016+j*.002)
+    for j, (y, x0, col) in enumerate(((190, 118, "#8a8d94"), (232, 126, "#a6a9af"), (274, 140, "#8a8d94"))):
+        b.paint(f"scal{j}", b.body, [b.E(f"s{j}{i}", col, x0+i*27+(j % 2)*12, y+i*5, 32, 30, 0, w=600) for i in range(5)], col, .010+j*.004)
     b.wing(mid_, 295, 300, 225, 112, 45, 52, 38)
     b.paint("cov", b.wings, [b.E("co", grey, 265, 255, 140, 75, 35, w=600)]+[b.E(f"c{i}", grey, 250+i*28, 275+i*19, 30, 32, 0, w=600) for i in range(4)], grey, .022)
     b.paint("sec", b.wings, [b.side("s", [(285, 325), (360, 325), (430, 390), (370, 385)])], "#6c6f78", .034)
@@ -712,7 +725,7 @@ def african_grey():
     parrot_feet(b, ((158, 185, 388), (238, 262, 400)), 40, 11, 50, leg, "#34302f", thigh=pale)
     H = .28/4.0
     return ("African grey parrot standing: grey body with scalloped breast, white face, pale eyes, black hooked beak and a short red tail.",
-            b.layers(H, 58, 450), b.tags(H, 58, 450, 148, 110, 115, ("home", "jungle")))
+            b.layers(H, 58, 450), b.tags(H, 58, 450, 148, 110, 115, ("home", "forest")))
 
 
 run(__file__)

@@ -396,9 +396,9 @@ def lotus():
         a, b = L*.52, W/2; R = (a*a+b*b)/(2*b)
         k = [ball("out", P(L*.51, 0, 0), P(L*1.05, 2*D, W*1.04), c),
              ball("in", P(L*.51, t*.25, 0), P(L*1.05-2.2*t, 2*D-2*t, W*1.04-2*t), c, mode="sub"),
-             bx("lid", -L*.1, L*1.1, .006, D*1.2, -W, W, c, mode="sub"),
+             bx("lid", -L*.1, L*1.1, .0, D*1.2, -W, W, c, mode="sub"),
              grp("point", [cyl("a", P(a, 0, R-b), R, 4*D, c), cyl("b", P(a, 0, b-R), R, 4*D, c, mode="intersect"), bx("end", -L, L*.95, -3*D, 3*D, -W, W, c, mode="intersect")], mode="intersect"),
-             ball("tip", P(L*.915, -.0045, 0), P(L*.12, t*1.3, t*1.4), c, blend=t)]
+             spl("keel", [[L*.66, -D*.80, 0, .007], [L*.83, -D*.54, 0, .0068], [L*.95, -.005, 0, .0065]], c, blend=.008)]
         return [grp("spoon", k)]
     cx, cy, cz = .08, .42, 0.0
     k = [lathe("receptacle", [0, -.012, 0], [[.012, 0], [.020, .012], [.037, .058], [.035, .066]], "#e9c63a")]
