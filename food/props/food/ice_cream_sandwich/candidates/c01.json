@@ -1,0 +1,299 @@
+{
+ "about": "Ice cream sandwich: vanilla ice cream between two chocolate wafers with rows of holes",
+ "tags": {
+  "schema": 1,
+  "is": "ice_cream_sandwich",
+  "mount": "surface",
+  "layers": {
+   "Dough": {
+    "material": "bread"
+   },
+   "Food": {
+    "material": "food"
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Dough",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "wafers",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -24,
+      0
+     ],
+     "children": [
+      {
+       "name": "low",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "slab",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.00425,
+          0.0
+         ],
+         "size": [
+          0.13,
+          0.0085,
+          0.064
+         ],
+         "color": "#7a4428",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.0085,
+          0
+         ],
+         "size": [
+          0.0056,
+          0.0055,
+          0.0056
+         ],
+         "color": "#3a1c0f",
+         "round": 0.3,
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           8,
+           1,
+           4
+          ],
+          "steps": [
+           0.0145,
+           0,
+           0.0145
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "name": "high",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "slab",
+         "brush": "cube",
+         "at": [
+          0.0,
+          0.02975,
+          0.0
+         ],
+         "size": [
+          0.13,
+          0.0085,
+          0.064
+         ],
+         "color": "#7a4428",
+         "round": 0.1,
+         "blend": 0
+        },
+        {
+         "name": "hole",
+         "brush": "cylinder",
+         "at": [
+          0,
+          0.034,
+          0
+         ],
+         "size": [
+          0.0056,
+          0.0055,
+          0.0056
+         ],
+         "color": "#3a1c0f",
+         "round": 0.3,
+         "blend": 0,
+         "mode": "sub",
+         "repeat": {
+          "linear": [
+           8,
+           1,
+           4
+          ],
+          "steps": [
+           0.0145,
+           0,
+           0.0145
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Food",
+   "roughness": 0.6,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "filling",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -24,
+      0
+     ],
+     "children": [
+      {
+       "name": "cream",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.017,
+        0.0
+       ],
+       "size": [
+        0.125,
+        0.019,
+        0.059
+       ],
+       "color": "#faf1d6",
+       "round": 0.45,
+       "blend": 0
+      },
+      {
+       "name": "lump0",
+       "brush": "sphere",
+       "at": [
+        -0.04,
+        0.019,
+        0.028
+       ],
+       "size": [
+        0.02,
+        0.013,
+        0.006
+       ],
+       "color": "#faf1d6",
+       "round": 0,
+       "blend": 0.004
+      },
+      {
+       "name": "lump1",
+       "brush": "sphere",
+       "at": [
+        0.012,
+        0.015,
+        0.0285
+       ],
+       "size": [
+        0.026,
+        0.013,
+        0.006
+       ],
+       "color": "#faf1d6",
+       "round": 0,
+       "blend": 0.004
+      },
+      {
+       "name": "lump2",
+       "brush": "sphere",
+       "at": [
+        0.046,
+        0.02,
+        0.0275
+       ],
+       "size": [
+        0.018,
+        0.013,
+        0.006
+       ],
+       "color": "#faf1d6",
+       "round": 0,
+       "blend": 0.004
+      },
+      {
+       "name": "lump3",
+       "brush": "sphere",
+       "at": [
+        0.0612,
+        0.017,
+        0.006
+       ],
+       "size": [
+        0.006,
+        0.013,
+        0.016
+       ],
+       "color": "#faf1d6",
+       "round": 0,
+       "blend": 0.004
+      },
+      {
+       "name": "lump4",
+       "brush": "sphere",
+       "at": [
+        -0.0612,
+        0.016,
+        -0.008
+       ],
+       "size": [
+        0.006,
+        0.013,
+        0.018
+       ],
+       "color": "#faf1d6",
+       "round": 0,
+       "blend": 0.004
+      },
+      {
+       "name": "lump5",
+       "brush": "sphere",
+       "at": [
+        -0.008,
+        0.02,
+        -0.028
+       ],
+       "size": [
+        0.022,
+        0.013,
+        0.006
+       ],
+       "color": "#faf1d6",
+       "round": 0,
+       "blend": 0.004
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
