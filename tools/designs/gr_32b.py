@@ -23,7 +23,7 @@ def patty(n, y, R=.054, h=.017, c="#6b3a22", seed=1):
     kids = [cyl("disc", [0, y+h/2, 0], R*.95, h, c, round=.7)]
     for i in range(11):
         a = i*math.tau/11 + r.uniform(-.1, .1)
-        kids.append(E(f"lump{i}", [(R-.009)*math.cos(a), y+h/2+r.uniform(-.0015, .0015), (R-.009)*math.sin(a)], [.022, h*r.uniform(.8, .95), .022], c, blend=.005))
+        kids.append(E(f"lump{i}", [(R-.0118)*math.cos(a), y+h/2+r.uniform(-.0015, .0015), (R-.0118)*math.sin(a)], [.022, h*r.uniform(.8, .95), .022], c, blend=.005))
     return grp(n, kids)
 def lettuce(n, y, R=.06, c="#7fb537", waves=8, seed=2, amp=.0068):
     r = random.Random(seed)
@@ -118,12 +118,12 @@ def burger_and_fries():
             (.070,.012,.033,45,30), (.086,.002,.031,-50,-24), (.060,-.004,.032,75,35), (.080,.024,.034,22,-30), (.072,-.004,.043,-8,38), (.066,.014,.042,58,-36)]
     for i, (x, z, y, yaw, pitch) in enumerate(heap):
         L = r.uniform(.062, .082)
-        fries.append(box(f"fry{i}", P(x, max(y, .0047 + abs(sn(pitch))*L/2), z), P(L, .0094, .0094), ("#f7c64a", "#f2b83c", "#e9a632")[i % 3], round=.3, rotate=[r.uniform(-8, 8), yaw, pitch]))
+        fries.append(box(f"fry{i}", P(x-.003, max(y*.8, .0047 + abs(sn(pitch*.5))*L/2), z*.9), P(L, .0094, .0094), ("#f7c64a", "#f2b83c", "#e9a632")[i % 3], round=.3, rotate=[r.uniform(-8, 8), yaw, pitch*.5]))
     return "Burger and fries: cheeseburger beside a heap of chips", cheeseburger_layers(x=-.042, z=-.006) + [layer("Vegetable_fries", "vegetable", fries)], {"mount": "surface"}
 
 
 # ---------------------------------------------------------------- long rolls
-def roll(n, L, R, c, top, squash=0.012, cut=0.0, scores=(), face="#f2ddac"):
+def roll(n, L, R, c, top, squash=0.012, cut=0.0, scores=(), face="#f2ddac", end=None):
     """Half a long roll along x with its flat face on y = 0. top: dome upward, else downward."""
     h = L/2 - R*.75
     pts = [[-h, -squash, 0, R*.80], [-h*.5, -squash, 0, R], [h*.5, -squash, 0, R], [h, -squash, 0, R*.80]]
@@ -131,8 +131,11 @@ def roll(n, L, R, c, top, squash=0.012, cut=0.0, scores=(), face="#f2ddac"):
     crumb = [tube("loaf_in", [[p[0], p[1], p[2], p[3]-.0045] for p in pts], face), bx("thin", -L, L, -.0012, .004, -.1, .1, face, mode="intersect")]
     kids = [grp("crust", half), grp("crumb", crumb)]
     for i, x in enumerate(scores):
-        y = R - squash - .0033
-        kids.append(tube(f"score{i}", [[x-.020, y-.0062, -.020, .0022], [x-.006, y-.0004, -.007, .0042], [x+.008, y, .006, .0042], [x+.020, y-.0055, .019, .0022]], "#f0cd86"))
+        y = R - squash + .0012
+        kids.append(tube(f"score{i}", [[x-.024, y-.010, -.028, .002], [x-.008, y-.001, -.009, .0048], [x+.008, y-.001, .009, .0048], [x+.024, y-.010, .028, .002]], "#f7dfa6", mode="sub", blend=.002))
+    if end is not None:
+        kids = [grp("trimmed", kids + [bx("trim", end, L, -.2, .2, -.1, .1, c, mode="intersect", blend=.003)]),
+                grp("cut_face", [tube("in", [[p_[0], p_[1], p_[2], p_[3]-.0055] for p_ in pts], face), bx("slab", end-.0012, end+.004, .003, .2, -.1, .1, face, mode="intersect")])]
     if not top: kids = [grp("flip", kids, rotate=[180, 0, 0])]
     return grp(n, kids)
 def frill(n, L, y, z, c, num=13, side=1, seed=3, w=.028):
@@ -150,8 +153,8 @@ def fold(n, at, c, w=.052, d=.040, rot=(0, 0, 0), t=.0048):
 def sub_sandwich():
     # 26 cm long, 10 cm wide, 10 cm high
     L = .26
-    bread = [grp("heel", [roll("r", L, .041, "#d9984a", top=False, squash=.015)], at=[0, .026, 0]),
-             grp("lid", [roll("r", L*.98, .043, "#d99040", top=True, squash=.003, scores=(-.062, 0, .062))], at=[0, .059, -.010], rotate=[-10, 0, 0])]
+    bread = [grp("heel", [roll("r", L, .041, "#d9984a", top=False, squash=.015, end=-.114)], at=[0, .026, 0]),
+             grp("lid", [roll("r", L*.98, .043, "#d99040", top=True, squash=.003, scores=(-.062, 0, .062), end=-.108)], at=[0, .059, -.010], rotate=[-10, 0, 0])]
     fill = [cyl("core", [0, .034, 0], .022, L*.74, "#e58f8a", axis="x", round=.8)]
     leaf = [frill("front", .215, .031, .034, "#86bd3c"), frill("back", .215, .031, .032, "#86bd3c", side=-1, seed=8)]
     ham, ch, tom = [], [], []
@@ -220,8 +223,9 @@ def meatball_sub():
     bread = [split_roll(L, .040, "#dc9d4c"),
              grp("back", [roll("r", L*.95, .030, "#d18c38", top=True, squash=.006, scores=(-.045, .045))], at=[0, .045, -.034], rotate=[-52, 0, 0])]
     sauce = [tube("bed", [[-.095, .038, .004, .011], [-.04, .042, .004, .017], [.04, .042, .004, .017], [.095, .038, .004, .011]], "#b8331d")]
-    for i, (x, d) in enumerate(((-.075, .006), (-.040, .000), (-.004, .009), (.034, .001), (.072, .007))):
-        sauce.append(E(f"run{i}", [x, .040-d*.6, .031], [.030, .020+d, .016], "#b8331d", blend=.008))
+    sauce.append(tube("lip", [[-.092, .048, .022, .005], [-.045, .052, .0275, .0075], [.045, .052, .0275, .0075], [.092, .048, .022, .005]], "#b8331d"))
+    for i, (x, d) in enumerate(((-.066, .010), (-.022, .004), (.016, .013), (.058, .006))):
+        sauce.append(E(f"run{i}", [x, .047-d*.4, .0335], [.018, .012+d, .010], "#b8331d", rot=[-22, 0, 0], blend=.006))
     meat, ch = [], []
     for i, x in enumerate((-.072, -.024, .024, .072)):
         meat.append(E(f"ball{i}", [x, .064, .006], [.047, .045, .047], ("#8a4524", "#7c3c20")[i % 2]))
@@ -259,9 +263,11 @@ def popsicle_stick():
         g = .00025*(i % 2)
         kids = [bx("slab", -.050, .034, .001+g, .025-g, -.028+g, .028-g, c, round=.45),
                 cyl("nose", [.034, .013, 0], .028-g, .024-2*g, c, round=.45, blend=.004),
+                cyl("flute_a", [.008, .0282, -.0125], .0058, .088, c, axis="x", round=.5, mode="sub", blend=.002),
+                cyl("flute_b", [.008, .0282, .0125], .0058, .088, c, axis="x", round=.5, mode="sub", blend=.002),
                 bx("band", xs[i], xs[i+1], -.02, .05, -.05, .05, c, mode="intersect")]
         bands.append(grp(f"band{i}", kids))
-    ice = [grp("ice", bands + [cyl(f"flute{i}", [.008, .0285, z], .0058, .088, "#f3d8d0", axis="x", round=.5, mode="sub", blend=.002) for i, z in enumerate((-.0125, .0125))])]
+    ice = [grp("ice", bands)]
     W = "#dfb57a"
     stick = [bx("stick", -.108, -.035, .009, .016, -.0075, .0075, W, round=.25), cyl("tip", [-.108, .0125, 0], .0075, .007, W, round=.25)]
     return "Rainbow ice pop with two flutes on a flat wooden stick", [layer("Ice", "ice", ice, rough=.45), layer("Wood", "lumber", stick)], {"mount": "surface"}
@@ -392,7 +398,7 @@ def tuna_sandwich():
     def leaf(k, r):
         kids = [filling("sheet", S_, .0132, .0172, "#79ad34", .002, -.001)]
         for i in range(13):
-            x = -.064+.0107*i
+            x = -.060+.010*i
             kids.append(E(f"w{i}", [x, .0165+(.0022 if i % 2 else -.0012), .001 if i % 2 else .003], [.019, .0052, .013], "#79ad34", rot=[0, 0, 18 if i % 4 < 2 else -18], blend=.005))
         return kids
     return "Tuna sandwich on brown bread with lettuce, cut in two triangles", [layer("Bread", "bread", bread), layer("Fish", "fish", pair(fish, 13)), layer("Leaf", "vegetable", pair(leaf, 5))], {"mount": "surface"}

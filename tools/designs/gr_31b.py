@@ -25,17 +25,22 @@ def sides(path):
         t = A(path[min(i+1, len(path)-1)])-A(path[max(i-1, 0)])
         out.append(unit(np.cross((0, 1, 0), t)))
     return out
-def trough(n, path, w, t, h, c, rim=None):
+def trough(n, path, w, t, h, c, rim=None, stacked=False):
     """Open slide trough along a path of floor points: floor, two walls and a round rail on each wall."""
     segs = []
     for i, (a, b) in enumerate(zip(path, path[1:])):
         a, b = A(a), A(b); L = float(np.linalg.norm(b-a))
-        segs.append(grp(f"{n}_s{i}", [bx("floor", -w/2, w/2, -t, 0, -L/2-t*.6, L/2+t*.6, c, round=.15),
-                                      box("wall", P(w/2-t/2, h/2-t/2, 0), P(t, h, L+t*.55), c, mirror="x", round=0)], at=P(*((a+b)/2)), rotate=frame_of(b-a)))
+        kids = [bx("floor", -w/2, w/2, -t, 0, -L/2-t*.6, L/2+t*.6, c, round=.15)]
+        if not stacked: kids.append(box("wall", P(w/2-t/2, h/2-t/2, 0), P(t, h, L+t*.55), c, mirror="x", round=0))
+        segs.append(grp(f"{n}_s{i}", kids, at=P(*((a+b)/2)), rotate=frame_of(b-a)))
     rails = []
     for sg, nm in ((1, "l"), (-1, "r")):
         pts = [tuple(A(p)+s*sg*(w/2-t/2)+A((0, h-t/2, 0))) for p, s in zip(path, sides(path))]
         rails.append(bent(f"{n}_rail_{nm}", pts, t*.85, rim or c, f=.05, seg=2))
+        if stacked:
+            for k in range(1, int((h-t)/(t*1.0))+1):
+                low = [tuple(A(q)-A((0, min(k*t*1.0, h-t*.7), 0))) for q in pts]
+                rails.append(grp(f"{n}_wall_{nm}{k}", [rod(f"w{i}", a, b, t*.75, c, round_=1) for i, (a, b) in enumerate(zip(low, low[1:]))]))
     return grp(n, segs, blend=.012), rails
 
 # ---------------------------------------------------------------- roller blades
@@ -152,7 +157,7 @@ def spiral_slide():
         path.append((ax-R*math.cos(phi), y, az+R*math.sin(phi)))
     end = path[-1]
     path = [(0, H-.015, .0)] + path + [(end[0]+.25, .34, end[2]), (end[0]+.55, .34, end[2])]
-    floor, rr = trough("helix", path, .54, .04, .22, Sl)
+    floor, rr = trough("helix", path, .54, .04, .22, Sl, stacked=True)
     pole = [cyl("pole", [ax, 1.45, az], .075, 2.9, D, round=.1), ball("cap", [ax, 2.90, az], .19, C), lathe("base", [ax, 0, az], [[.22, 0], [.20, .04], [.09, .08]], D)]
     arms = []
     for k in (4, 12, 20, 28, 36):
@@ -559,7 +564,7 @@ def teacup_ride():
     foot = torus("foot_ring", [0, .24, 0], .455, .032, Tr)
     band = grp("band", [lathe("b", [0, 0, 0], [[.79, .84], [.828, .87], [.832, .94], [.80, .955]], Tr), cyl("in", [0, .9, 0], .775, .5, Tr, mode="sub", round=0), bx("door", -.33, .33, .4, 1.2, .4, 1.2, Tr, mode="sub")])
     ear = grp("ear", [torus("ring", [.92, .82, 0], .25, .065, Cp, axis="z"), cyl("keep", [0, .82, 0], .80, 1.0, Cp, mode="sub", round=0)])
-    bench = grp("bench", [cyl("o", [0, .42, 0], .70, .30, Se, round=.1), cyl("in", [0, .5, 0], .44, 1.0, Se, mode="sub", round=0), bx("door", -.30, .30, .0, 1.4, .3, 1.2, Se, mode="sub")])
+    bench = grp("bench", [lathe("o", [0, 0, 0], [[.38, .24], [.56, .34], [.68, .46], [.70, .56]], Se), cyl("in", [0, .5, 0], .36, 1.0, Se, mode="sub", round=0), bx("door", -.30, .30, .0, 1.4, .3, 1.2, Se, mode="sub")])
     spin = [cyl("post", [0, .52, 0], .055, .56, S_, round=.1), torus("turn", [0, .84, 0], .27, .032, S_),
             rod("sp1", [-.27, .84, 0], [.27, .84, 0], .022, S_), rod("sp2", [0, .84, -.27], [0, .84, .27], .022, S_), ball("hub", [0, .84, 0], .12, S_)]
     cup_layers = ["Plastic", "Plastic_trim", "Plastic_seat", "Steel"]

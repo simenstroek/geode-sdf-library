@@ -19,7 +19,7 @@ def candy_corn():
             return grp(nm, [poly("o", [(x, y-.013) for x, y in out], -th, th, c, soft=.0022), bx("cut", -.02, .02, y0-.013, y1-.013, -.02, .02, c, mode="intersect", blend=.0005)])
         k = [band("tip", -.002, .0087, W, .0047), band("mid", .0085, .0181, O, .005), band("base", .0179, .028, Y, .0048)]
         return turn(n, [turn("lay", k, [0, 0, 0], tilt=90)], [x, y, z], yaw=yaw)
-    ks = [kernel("a", -.0165, .0075, -78), kernel("b", -.0085, -.018, 192), kernel("c", .001, -.001, 174), kernel("d", .0122, .0065, 162)]
+    ks = [kernel("a", -.0165, .0075, -78), kernel("b", -.0085, -.018, 192), kernel("c", .001, -.001, 174), kernel("d", .0103, .0065, 165)]
     return "Four candy corns, white tip, orange middle, yellow base, lying together", [sugar(ks, .3)], T
 
 
