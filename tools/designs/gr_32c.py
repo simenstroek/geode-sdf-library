@@ -14,29 +14,27 @@ def mat(rx, ry):
     return Y @ X
 
 
-def heap(items, sink=.002, start=None):
-    """items: (cloud [[x,y,z,r]...] in the piece's frame, x, z, yaw, [tilts]). Each is let fall where it lies lowest.
-    Returns [(at, rotate)]. A piece that would touch no other is pulled toward the middle. start: spheres already there."""
-    there = np.array(start, float).reshape(-1, 4) if start else np.zeros((0, 4)); out = []
+def heap(items, sink=.002, w=.3, reach=.06, squash=.8):
+    """items: (cloud [[x,y,z,r]...] in the piece's frame, x, z, yaw, [tilts]). Each is let fall at many places in an oval of
+    half width reach and takes the one where it lies lowest and nearest the middle (w: how much nearness counts; more = a
+    taller heap), always touching a piece already there. Returns [(at, rotate)]."""
+    there = np.zeros((0, 4)); out = []
     for k, (cloud, x, z, yaw, tilts) in enumerate(items):
-        c = np.array(cloud, float)
-        for step in range(30):
-            f = 1-step*.05; best = None
-            for t in tilts:
-                p = c[:, :3] @ mat(t, yaw).T; r = c[:, 3]
-                floor = float((r-p[:, 1]).max()); y = floor; touch = False
+        c = np.array(cloud, float); best = None
+        places = [(0, 0)] if not k else [(x, z), *[(reach*math.sqrt((i+.5)/90)*math.cos(i*2.4+k), reach*squash*math.sqrt((i+.5)/90)*math.sin(i*2.4+k)) for i in range(90)]]
+        for t in tilts:
+            p = c[:, :3] @ mat(t, yaw).T; r = c[:, 3]; floor = float((r-p[:, 1]).max())
+            for px, pz in places:
+                y = floor; touch = not len(there)
                 if len(there):
-                    q = p[:, None, :]+np.array([x*f, 0, z*f]); h2 = (q[..., 0]-there[None, :, 0])**2+(q[..., 2]-there[None, :, 2])**2
-                    s = r[:, None]+there[None, :, 3]; m = h2 < s*s
+                    h2 = (p[:, None, 0]+px-there[None, :, 0])**2+(p[:, None, 2]+pz-there[None, :, 2])**2; s = r[:, None]+there[None, :, 3]; m = h2 < s*s
                     if m.any():
-                        need = np.where(m, there[None, :, 1]+np.sqrt(np.maximum(s*s-h2, 0))-p[:, None, 1], -1e9).max()
-                        if need-sink > floor: y = float(need)-sink; touch = True
-                        else: touch = bool(need > floor-sink*.3)
-                score = y+float(p[:, 1].mean())
-                if best is None or score < best[0]: best = (score, y, t, p, r, touch)
-            if best[5] or not len(there): break
-        _, y, t, p, r, _ = best
-        at = [x*f, y, z*f]; out.append((at, [t, yaw, 0]))
+                        need = float(np.where(m, there[None, :, 1]+np.sqrt(np.maximum(s*s-h2, 0))-p[:, None, 1], -1e9).max())
+                        y = max(floor, need-sink); touch = need > floor+sink*.2
+                if not touch: continue
+                score = y+float(p[:, 1].mean())+w*math.hypot(px, pz/squash)
+                if best is None or score < best[0]: best = (score, [px, y, pz], t, p, r)
+        _, at, t, p, r = best; out.append((at, [t, yaw, 0]))
         there = np.vstack([there, np.column_stack([p+at, r])])
     return out
 
@@ -55,10 +53,10 @@ def onion_rings():
     rng = random.Random(4); R, t = .032, .0092
     cloud = [[R*math.cos(a), 0, R*math.sin(a), t] for a in np.linspace(0, 2*math.pi, 28)[:-1]]
     pl = [(-.042, -.022), (.04, -.026), (.0, .012), (-.04, .03), (.043, .028), (.004, -.012)]
-    items = [(cloud, x, z, rng.uniform(0, 360), [-34, -26, -18, -10, 0, 10, 18, 26, 34]) for x, z in pl]
+    items = [(cloud, x, z, rng.uniform(0, 360), [0] if i < 3 else [-30, -22, 22, 30]) for i, (x, z) in enumerate(pl)]
     kids = []
-    for i, pose in enumerate(heap(items, .003)):
-        C = ["#d98b2c", "#e09632", "#cf8026"][i % 3]; k = R*(1+rng.uniform(-.07, .08))
+    for i, pose in enumerate(heap(items, .003, w=.22, reach=.062)):
+        C = ["#e79a32", "#efa63c", "#dd8c2a"][i % 3]; k = R*(1+rng.uniform(-.07, .08))
         ring_ = torus("ring", [0, 0, 0], k, t, C)
         lumps = [ball("crumb", [0, t*.72, 0], .0062, C, repeat=rad(13, k*1.04), blend=.002), ball("crumb_out", [0, .001, 0], .0062, C, repeat=rad(15, k+t*.78), blend=.002), ball("crumb_in", [0, t*.5, 0], .005, C, repeat=rad(9, k-t*.6), blend=.002)]
         kids.append(put(f"onion_ring{i}", [ring_, *lumps], pose))
@@ -72,15 +70,15 @@ def curly_fries():
     specs = []
     for i in range(15):
         turns = rng.choice([1.5, 2.5, 2.5, 3, 3.5]); R = rng.uniform(.0135, .017); pitch = rng.uniform(.0125, .016)
-        n = int(turns*8)
-        pts = [(R*math.cos(2*math.pi*j/8), R*math.sin(2*math.pi*j/8), pitch*(j/8-turns/2)) for j in range(n+1)]
+        n = int(turns*10)
+        pts = [(R*math.cos(2*math.pi*j/10), R*math.sin(2*math.pi*j/10), pitch*(j/10-turns/2)) for j in range(n+1)]
         specs.append(pts)
     pl = spots(15, .062, .045, rng)
     items = [([[*p, tube] for p in pts]+[[*((np.array(a)+b)/2), tube] for a, b in zip(pts, pts[1:])], x, z, rng.uniform(-80, 80)+(90 if i % 3 else 0), [-20, -10, 0, 10, 20]) for i, (pts, (x, z)) in enumerate(zip(specs, pl))]
     kids = []
-    for i, (pts, pose) in enumerate(zip(specs, heap(items, .0025))):
+    for i, (pts, pose) in enumerate(zip(specs, heap(items, .0025, w=.32, reach=.07))):
         C = ["#e49a2e", "#eeaa3a", "#d98a24"][i % 3]
-        kids.append(put(f"fry{i}", [rod(f"c{j}", a, b, tube, C, round_=1) for j, (a, b) in enumerate(zip(pts, pts[1:]))], pose))
+        kids.append(put(f"fry{i}", [rod(f"c{j}", a, b, tube, C, round_=1, blend=.0016) for j, (a, b) in enumerate(zip(pts, pts[1:]))], pose))
     return "A heap of spiral-cut curly fries", [layer("Vegetable", "vegetable", kids, rough=.65)], SURF
 
 
@@ -93,8 +91,8 @@ def tater_tots():
     yaws = [70, 100, 40, 20, -60, 80, 95, 60, -40, 35, 90, 60]
     items = [(cloud, x, z, y, [-20, -10, 0, 10, 20]) for (x, z), y in zip(pl, yaws)]
     kids = []
-    for i, pose in enumerate(heap(items, .0035)):
-        C = ["#da9632", "#e4a53f", "#cf8a2a"][i % 3]
+    for i, pose in enumerate(heap(items, .0035, w=.5, reach=.065)):
+        C = ["#e7a63a", "#f0b449", "#dd9a32"][i % 3]
         body = [cyl("body", [0, 0, 0], r, L, C, axis="z", round=.35)]
         for j in range(3):
             z = -.012+.012*j
@@ -115,7 +113,7 @@ def sweet_potato_fries():
         yaw = (62 if i % 2 else -55)+rng.uniform(-28, 28)
         items.append((cloud, x, z, yaw, list(range(-24, 25, 4))))
     kids = []
-    for i, (l, pose) in enumerate(zip(lens, heap(items, .0012))):
+    for i, (l, pose) in enumerate(zip(lens, heap(items, .0012, w=.11, reach=.04))):
         C = ["#e2671b", "#ee7a22", "#d65a17"][i % 3]
         kids.append(put(f"fry{i}", [bx("stick", -w/2, w/2, -w/2, w/2, -l/2, l/2, C, round=.3), bx("crisp_end", -w*.52, w*.52, -w*.52, w*.52, l/2-.006, l/2+.0008, "#98400f", round=.35),
                                     bx("crisp_tail", -w*.4, w*.4, -w*.4, w*.4, -l/2-.002, -l/2+.004, "#a84a12", round=.4)], pose))
@@ -131,9 +129,9 @@ def potato_salad():
     fill = [lathe("cream", [0, 0, 0], [[.04, .012], [.076, .032], [.0835, .056], [.076, .068], [.052, .078], [.022, .084], [.002, .085]], C)]
     def top(r): return float(np.interp(r, [0, .022, .052, .076], [.085, .084, .078, .068]))
     for i, (x, z) in enumerate(spots(34, .070, .070, rng)):
-        r = math.hypot(x, z); s = rng.uniform(.017, .024)
+        r = math.hypot(x, z); s = rng.uniform(.016, .025)
         col = ["#f3e7a8", "#f5edc4", "#eeda8c"][i % 3]
-        fill.append(box(f"chunk{i}", P(x, top(r)-.002, z), P(s, s*.75, s*.9), col, round=.45, blend=.0035, rotate=[round(rng.uniform(-30, 30)), round(rng.uniform(0, 90)), round(rng.uniform(-30, 30))]))
+        fill.append(box(f"chunk{i}", P(x, top(r)-.002, z), P(s, s*.75, s*.9), col, round=.7, blend=.0065, rotate=[round(rng.uniform(-30, 30)), round(rng.uniform(0, 90)), round(rng.uniform(-30, 30))]))
     herbs, red = [], []
     for i, (x, z) in enumerate(spots(17, .060, .060, rng)):
         x, z = x*math.cos(1.1)-z*math.sin(1.1), x*math.sin(1.1)+z*math.cos(1.1); y = top(math.hypot(x, z))+.0058
@@ -147,7 +145,7 @@ def potato_salad():
 @piece("potato_chips")
 def potato_chips():
     # ridged chips about 6.5 x 5 cm, 5 mm thick at the ridges; heap 17 cm
-    rng = random.Random(8); r = .0028; xs = [-.028+.0051*j for j in range(12)]
+    rng = random.Random(8); r = .0029; xs = [-.028+.0051*j for j in range(12)]
     def shape(bend, k):
         rows = []
         for j, x in enumerate(xs):
@@ -158,11 +156,11 @@ def potato_chips():
     pl = spots(17, .058, .042, rng)
     items = [([[x, y, z, r] for x, y, h in s for z in np.linspace(-h+r, h-r, 9)], px, pz, rng.uniform(-60, 60), list(range(-20, 21, 5))) for s, (px, pz) in zip(specs, pl)]
     kids = []
-    for i, (s, pose) in enumerate(zip(specs, heap(items, .0016))):
+    for i, (s, pose) in enumerate(zip(specs, heap(items, .0016, w=.28, reach=.062))):
         C = ["#f0cc62", "#f5d674", "#e9c052"][i % 3]
         rows = []
         for j, (x, y, h) in enumerate(s):
-            rows.append(rod(f"ridge{j}", [x, y, -h+r], [x, y, h-r], r, "#d9a640" if j in (0, 11) else C, round_=1, blend=.0014))
+            rows.append(rod(f"ridge{j}", [x, y, -h+r], [x, y, h-r], r, "#d9a640" if j in (0, 11) else C, round_=1, blend=.0024))
         kids.append(put(f"chip{i}", rows, pose))
     return "A heap of ridged potato chips", [layer("Vegetable", "vegetable", kids, rough=.6)], SURF
 
@@ -214,7 +212,7 @@ def mozzarella_sticks():
     cheese = grp("pull", [ball("face_a", [0, 0, -.0105], [.019, .019, .009], W), ball("face_b", [0, 0, .0185], [.019, .019, .009], W),
                           rod("string", [-.002, .001, -.011], [-.001, -.003, .019], .0042, W, round_=1, blend=.006), rod("string2", [.005, -.002, -.011], [.004, -.006, .019], .0026, W, round_=1, blend=.004)],
                  at=[.036, r+.001, .030], rotate=[0, 68, 0])
-    tip = ball("cheese_end", P(*(np.array(poses[3][0])+mat(*poses[3][1][:2]) @ [0, 0, L/2-.001])), .018, W)
+    tip = ball("cheese_end", P(*(np.array(poses[3][0])+mat(*poses[3][1][:2]) @ [0, 0, L/2-.002])), .0165, W)
     cup = shell("cup", [[.025, 0], [.029, .004], [.035, .032]], .0038, "#d8cbb8", at=[.052, 0, -.028], floor=.006)
     sauce = [cyl("sauce", [.052, .0155, -.028], .0297, .022, "#b02b18"), ball("swirl", [.052, .026, -.028], [.040, .006, .040], "#bd3520", blend=.003)]
     return "Breaded mozzarella sticks, one pulled apart into a cheese string, with a cup of tomato sauce", [layer("Bread", "bread", sticks+[pull], rough=.8), layer("Cheese", "cheese", [cheese, tip], rough=.45),
@@ -227,17 +225,17 @@ def popcorn_bucket():
     rng = random.Random(6); W, S1 = "#f1e5cc", "#d8ab73"
     prof = [[.064, 0], [.066, .004], [.089, .165]]
     body = shell("cup", prof, .0035, W, floor=.008)
-    stripes = grp("stripes", [lathe("skin", [0, 0, 0], [[.0668, .008], [.0892, .158]], S1), lathe("core", [0, 0, 0], [[.0650, .004], [.0874, .162]], S1, mode="sub"),
+    stripes = grp("stripes", [lathe("skin", [0, 0, 0], [[.0675, .008], [.0891, .158]], S1), lathe("core", [0, 0, 0], [[.0650, .004], [.0874, .162]], S1, mode="sub"),
                               box("wedges", [0, .083, 0], [.027, .19, .03], S1, mode="intersect", repeat=rad(9, .078))])
     lip = torus("rim", [0, .165, 0], .0885, .0042, "#fbf4e4")
     foot = torus("foot", [0, .0035, 0], .0645, .0035, "#fbf4e4")
     corn = [lathe("packed", [0, 0, 0], [[.070, .10], [.0845, .160], [.066, .176], [.040, .196], [.002, .205]], "#e9cf80")]
     def kernel(n, at, i):
-        col = ["#fbefc6", "#fdf5d8", "#f4dd92", "#fbefc6"][i % 4]; s = rng.uniform(.0165, .0205)
+        col = ["#fbefc6", "#fdf5d8", "#f4dd92", "#fbefc6"][i % 4]; s = rng.uniform(.017, .023)
         M = mat(rng.uniform(-60, 60), rng.uniform(0, 360))
         kids = [ball("puff0", [0, 0, 0], s, col)]
         for j, v in enumerate([(1, .25, 0), (-.6, .5, .8), (-.4, -.1, -1), (.1, 1, -.1)]):
-            v = M @ (np.array(v, float)/np.linalg.norm(v))*s*.46
+            v = M @ (np.array(v, float)/np.linalg.norm(v))*s*.55
             kids.append(ball(f"puff{j+1}", P(*v), s*rng.uniform(.62, .78), col, blend=.0012))
         return grp(n, kids, at=P(*at))
     pts = []
@@ -262,11 +260,12 @@ def cheese_puffs():
     pl = spots(13, .045, .034, rng)
     items = [(samples(s), x, z, (60 if i % 2 else -45)+rng.uniform(-35, 35), list(range(-24, 25, 6))) for i, (s, (x, z)) in enumerate(zip(specs, pl))]
     kids = []
-    for i, (s, pose) in enumerate(zip(specs, heap(items, .0025))):
+    for i, (s, pose) in enumerate(zip(specs, heap(items, .0025, w=.36, reach=.062))):
         C = ["#f5950f", "#ffa51e", "#ee8708"][i % 3]
         body = [spl("puff", s, C)]
-        for j, q in enumerate(samples(s)[1::2]):
-            a = j*2.3+i; body.append(ball(f"lump{j}", P(q[0]+math.cos(a)*q[3]*.72, math.sin(a)*q[3]*.72, q[2]), .0072, C, blend=.0025))
+        for j, q in enumerate(samples(s)[1:-1]):
+            for m in (0, 1):
+                a = j*2.3+i+m*2.9; body.append(ball(f"lump{j}_{m}", P(q[0]+math.cos(a)*q[3]*.85, math.sin(a)*q[3]*.85, q[2]+m*.003), .0068, C, blend=.0018))
         kids.append(put(f"cheese_puff{i}", body, pose))
     return "A heap of crooked orange cheese puffs", [layer("Cheese", "cheese", kids, rough=.85)], SURF
 
@@ -296,7 +295,7 @@ def trail_mix():
     items = [(cl, x+rng.uniform(-.003, .003), z+rng.uniform(-.003, .003), rng.uniform(0, 360), [-25, -12, 0, 12, 25]) for (sh, cl), (x, z) in zip(specs, pl)]
     # the outer ones first, the middle ones on top of them
     mid = items[:30]; rest = items[30:]; seq = rest+mid; sq = specs[30:]+specs[:30]
-    kids = [put(f"{i}", sh, pose) for i, ((sh, cl), pose) in enumerate(zip(sq, heap(seq, .0022)))]
+    kids = [put(f"{i}", sh, pose) for i, ((sh, cl), pose) in enumerate(zip(sq, heap(seq, .0022, w=.3, reach=.075)))]
     return "A heap of trail mix: peanuts, almonds, cashews, raisins and pumpkin seeds", [layer("Vegetable", "vegetable", kids, rough=.5)], SURF
 
 
@@ -314,8 +313,8 @@ def beef_jerky():
         cl = [[sh+u, 0, zz, t] for zz, a, b, sh in [tuple(np.array(p)+(np.array(q)-p)*f) for p, q in zip(np.array(s), np.array(s)[1:]) for f in np.linspace(0, 1, 7)] for u in np.linspace(b+t, a-t, 6)]
         items.append((cl, x, z, yaw, list(range(-12, 13, 2))))
     kids = []
-    for i, (s, pose) in enumerate(zip(specs, heap(items, .0012))):
-        C = ["#6f2418", "#7d2c1c", "#621c16"][i % 3]; D = "#4a120e"
+    for i, (s, pose) in enumerate(zip(specs, heap(items, .0012, w=.04, reach=.035))):
+        C = ["#84301f", "#943a24", "#74251b"][i % 3]; D = "#4a120e"
         body = []
         for j, (p, q) in enumerate(zip(s, s[1:])):
             # one trapezoid piece per stretch, drawn in the outline plane and laid flat
@@ -324,8 +323,8 @@ def beef_jerky():
         for k in range(3):
             x = -.009+.009*k+rng.uniform(-.002, .002); l = (s[-1][0]-s[0][0])*rng.uniform(.28, .4); z = rng.uniform(-.025, .025)
             body.append(rod(f"grain{k}", [x, t+.0008, z-l/2], [x+rng.uniform(-.006, .006), t+.0008, z+l/2], .0017, D, round_=1, mode="sub", blend=.0015))
-        for k in range(5):
-            body.append(ball(f"knot{k}", P(rng.uniform(-.011, .011), t*.6, rng.uniform(-.05, .05)), [.008, .0035, .014], "#8a3522" if k % 2 else C, blend=.002))
+        for k in range(9):
+            body.append(ball(f"knot{k}", P(rng.uniform(-.011, .011), t*.6, rng.uniform(-.05, .05)), [.008, .0035, .014], "#a8492c" if k % 2 else C, blend=.002))
         kids.append(put(f"strip{i}", body, pose))
     return "Crossed strips of dried beef jerky with torn edges and grain", [layer("Beef", "beef", kids, rough=.55)], SURF
 
@@ -339,7 +338,7 @@ def sunflower_seeds():
     order = pl[20:]+pl[:20]
     items = [(cloud, x, z, rng.uniform(0, 360), [-16, -8, 0, 8, 16]) for x, z in order]
     kids = []
-    for i, pose in enumerate(heap(items, .0012)):
+    for i, pose in enumerate(heap(items, .0012, w=.14, reach=.05)):
         sh = [ball("husk", [0, 0, -.0018], [.0095, .0056, .0135], W), ball("point", [0, 0, .0036], [.0052, .0038, .0108], W, blend=.0028),
               ball("back", [0, .0009, -.0014], [.0078, .0050, .0134], D), ball("back_point", [0, .0006, .0038], [.0032, .0036, .0094], D, blend=.0022),
               rod("stripe", [0, .0034, -.0062], [0, .0025, .0058], .00048, W, round_=1, mirror="x") ]
@@ -356,13 +355,12 @@ def roasted_chestnuts():
     inner = [[r*.9, .0015+h*.9] for r, h in prof]
     shells, kernels, scars = [], [], []
     def nut(n, at, yaw, tilt, i, split):
-        C = ["#5f2a16", "#6d321a", "#532312"][i % 3]
+        C = ["#7a3418", "#883e1c", "#6a2c14"][i % 3]
         body = [lathe("husk", [0, -.016, 0], prof, C), lathe("tuft", [0, -.016, 0], [[.0026, .0315], [.0014, .0365]], "#a98252")]
         k = [lathe("meat", [0, -.016, 0], inner, K)]
         if split:
-            body.append(box("slit", [0, .006, .020], [.046, .0095, .022], C, mode="sub", round=1, rotate=[0, 0, 32]))
-            body.append(grp("lip", [box("edge", [0, .0122, .0138], [.030, .0025, .006], "#8a4a22", round=1)], rotate=[0, 0, 32]))
-            k += [ball(f"crack{j}", P((j-2)*.0052, .006+(j-2)*.0033, .0128-abs(j-2)*.001), .0064, ["#e8b85a", "#c98f38"][j % 2], blend=.001) for j in range(5)]
+            body.append(box("slit", [0, .006, .020], [.044, .0125, .024], C, mode="sub", round=1, rotate=[0, 0, 42]))
+            k += [ball(f"crack{j}", P((j-3)*.0036+(j % 2)*.001, (j-3)*.0032-(j % 2)*.001+.006, .0122-abs(j-3)*.0009), .0062, ["#eec064", "#c98f38"][j % 2], blend=.0012) for j in range(7)]
         base = [ball("scar", [0, -.0152, 0], [.0232, .0028, .0232], "#c9a06a")]
         for store, sh, nm in ((shells, body, "s"), (kernels, k, "k"), (scars, base, "b")):
             store.append(grp(f"{nm}{i}", sh, at=P(*at), rotate=[tilt, yaw, 0]))
@@ -389,11 +387,11 @@ def pork_rinds():
     pl = spots(13, .046, .036, rng)
     items = [(samples(s), x, z, rng.uniform(0, 360), list(range(-32, 33, 8))) for s, (x, z) in zip(specs, pl)]
     kids = []
-    for i, (s, pose) in enumerate(zip(specs, heap(items, .0035))):
-        C = ["#ecbd6c", "#f2c97c", "#e3ad58"][i % 3]
+    for i, (s, pose) in enumerate(zip(specs, heap(items, .0035, w=.4, reach=.065))):
+        C = ["#f3c675", "#f8d288", "#eab560"][i % 3]
         body = [spl("curl", s, C)]
         for j, q in enumerate(samples(s)):
-            a = j*2.6+i; body.append(ball(f"blister{j}", P(q[0]+math.cos(a)*q[3]*.45, q[1]+abs(math.sin(a))*q[3]*.7, q[2]+math.sin(a*1.7)*q[3]*.4), q[3]*.95, C, blend=.0022))
+            a = j*2.6+i; body.append(ball(f"blister{j}", P(q[0]+math.cos(a)*q[3]*.72, q[1]+abs(math.sin(a))*q[3]*.72, q[2]+math.sin(a*1.7)*q[3]*.35), q[3]*.92, C, blend=.0016))
         kids.append(put(f"rind{i}", body, pose))
     return "A heap of curled, puffy pork rinds", [layer("Pork", "pork", kids, rough=.7)], SURF
 
