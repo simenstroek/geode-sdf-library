@@ -1,0 +1,3232 @@
+{
+ "about": "Playground tower: deck with plank floor and railings under a gable roof, arched way to a trough slide, stairs with handrails",
+ "tags": {
+  "schema": 1,
+  "is": "playground",
+  "aka": [
+   "play set",
+   "jungle gym"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Wood_painted": {
+    "material": "lumber",
+    "finish": [
+     "painted"
+    ]
+   },
+   "Plastic_slide": {
+    "material": "plastic"
+   },
+   "Steel": {
+    "material": "steel",
+    "hollow": true,
+    "finish": [
+     "painted"
+    ]
+   }
+  },
+  "setting": [
+   "playground"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.75,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "post",
+     "brush": "cube",
+     "at": [
+      0.57,
+      1.21,
+      0.57
+     ],
+     "size": [
+      0.1,
+      2.42,
+      0.1
+     ],
+     "color": "#9a6a3c",
+     "round": 0.12,
+     "blend": 0,
+     "mirror": "xz"
+    },
+    {
+     "name": "floor",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "deck",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.155,
+        0.0
+       ],
+       "size": [
+        1.24,
+        0.09,
+        1.24
+       ],
+       "color": "#c08a52",
+       "round": 0.05,
+       "blend": 0
+      },
+      {
+       "name": "g",
+       "brush": "cube",
+       "at": [
+        0,
+        1.2175,
+        0
+       ],
+       "size": [
+        0.012,
+        0.065,
+        1.4
+       ],
+       "color": "#9a6a3c",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub",
+       "repeat": {
+        "linear": [
+         5,
+         1,
+         1
+        ],
+        "steps": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "back_top",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.96,
+      -0.57
+     ],
+     "size": [
+      1.14,
+      0.08,
+      0.06
+     ],
+     "color": "#c08a52",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "back_low",
+     "brush": "cube",
+     "at": [
+      0.0,
+      1.37,
+      -0.57
+     ],
+     "size": [
+      1.14,
+      0.06,
+      0.05
+     ],
+     "color": "#c08a52",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "back_bars",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0.19,
+       0,
+       0
+      ]
+     },
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.575,
+        -0.57
+       ],
+       "size": [
+        0.05,
+        0.75,
+        0.04
+       ],
+       "color": "#c08a52",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "left_top",
+     "brush": "cube",
+     "at": [
+      -0.57,
+      1.96,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.08,
+      1.14
+     ],
+     "color": "#c08a52",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "left_bars",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "repeat": {
+      "linear": [
+       5,
+       1,
+       1
+      ],
+      "steps": [
+       0,
+       0,
+       0.19
+      ]
+     },
+     "children": [
+      {
+       "name": "bar",
+       "brush": "cube",
+       "at": [
+        -0.57,
+        1.575,
+        0.0
+       ],
+       "size": [
+        0.04,
+        0.75,
+        0.05
+       ],
+       "color": "#c08a52",
+       "round": 0,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "plate_x",
+     "brush": "cube",
+     "at": [
+      0.0,
+      2.38,
+      0.57
+     ],
+     "size": [
+      1.24,
+      0.08,
+      0.1
+     ],
+     "color": "#9a6a3c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "plate_z",
+     "brush": "cube",
+     "at": [
+      0.57,
+      2.38,
+      0.0
+     ],
+     "size": [
+      0.1,
+      0.08,
+      1.24
+     ],
+     "color": "#9a6a3c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "x"
+    },
+    {
+     "name": "gable",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "z",
+     "children": [
+      {
+       "name": "tri",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "children": [
+        {
+         "name": "stock",
+         "brush": "cube",
+         "at": [
+          0.0,
+          2.69,
+          0.565
+         ],
+         "size": [
+          1.28,
+          0.58,
+          0.05
+         ],
+         "color": "#c08a52",
+         "round": 0,
+         "blend": 0
+        },
+        {
+         "name": "edge1",
+         "brush": "cube",
+         "at": [
+          -7.68451,
+          -6.14256,
+          0.565
+         ],
+         "size": [
+          23.84,
+          23.84,
+          23.84
+         ],
+         "color": "#c08a52",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -132.1844
+         ],
+         "mode": "intersect"
+        },
+        {
+         "name": "edge2",
+         "brush": "cube",
+         "at": [
+          7.68451,
+          -6.14256,
+          0.565
+         ],
+         "size": [
+          23.84,
+          23.84,
+          23.84
+         ],
+         "color": "#c08a52",
+         "round": 0,
+         "blend": 0,
+         "rotate": [
+          0,
+          0,
+          -47.8156
+         ],
+         "mode": "intersect"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "step0",
+     "brush": "cube",
+     "at": [
+      0.72,
+      0.975,
+      0.0
+     ],
+     "size": [
+      0.24,
+      0.05,
+      0.8
+     ],
+     "color": "#c08a52",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "step1",
+     "brush": "cube",
+     "at": [
+      0.9,
+      0.775,
+      0.0
+     ],
+     "size": [
+      0.24,
+      0.05,
+      0.8
+     ],
+     "color": "#c08a52",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "step2",
+     "brush": "cube",
+     "at": [
+      1.08,
+      0.575,
+      0.0
+     ],
+     "size": [
+      0.24,
+      0.05,
+      0.8
+     ],
+     "color": "#c08a52",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "step3",
+     "brush": "cube",
+     "at": [
+      1.26,
+      0.375,
+      0.0
+     ],
+     "size": [
+      0.24,
+      0.05,
+      0.8
+     ],
+     "color": "#c08a52",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "step4",
+     "brush": "cube",
+     "at": [
+      1.44,
+      0.175,
+      0.0
+     ],
+     "size": [
+      0.24,
+      0.05,
+      0.8
+     ],
+     "color": "#c08a52",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "stringer",
+     "brush": "cylinder",
+     "from": [
+      0.58,
+      1.13,
+      0.4
+     ],
+     "to": [
+      1.56,
+      0.02,
+      0.4
+     ],
+     "radius": 0.045,
+     "color": "#9a6a3c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "foot_board",
+     "brush": "cube",
+     "at": [
+      1.56,
+      0.025,
+      0.0
+     ],
+     "size": [
+      0.2,
+      0.05,
+      0.88
+     ],
+     "color": "#9a6a3c",
+     "round": 0.1,
+     "blend": 0
+    },
+    {
+     "name": "newel",
+     "brush": "cylinder",
+     "from": [
+      1.55,
+      0.0,
+      0.42
+     ],
+     "to": [
+      1.56,
+      0.82,
+      0.42
+     ],
+     "radius": 0.035,
+     "color": "#9a6a3c",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  },
+  {
+   "name": "Wood_painted",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "guard",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "board",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.59,
+        0.5725
+       ],
+       "size": [
+        1.1,
+        0.78,
+        0.055
+       ],
+       "color": "#3f8f7a",
+       "round": 0.1,
+       "blend": 0
+      },
+      {
+       "name": "way",
+       "brush": "cube",
+       "at": [
+        0.0,
+        1.4,
+        0.55
+       ],
+       "size": [
+        0.58,
+        0.6,
+        0.3
+       ],
+       "color": "#3f8f7a",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      },
+      {
+       "name": "arch",
+       "brush": "cylinder",
+       "at": [
+        0,
+        1.7,
+        0.57
+       ],
+       "size": [
+        0.58,
+        0.3,
+        0.58
+       ],
+       "color": "#3f8f7a",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "shingle10",
+     "brush": "cube",
+     "at": [
+      0.665,
+      2.46325,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle11",
+     "brush": "cube",
+     "at": [
+      0.475,
+      2.62575,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle12",
+     "brush": "cube",
+     "at": [
+      0.285,
+      2.78825,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle13",
+     "brush": "cube",
+     "at": [
+      0.095,
+      2.95075,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      -34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle-10",
+     "brush": "cube",
+     "at": [
+      -0.665,
+      2.46335,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle-11",
+     "brush": "cube",
+     "at": [
+      -0.475,
+      2.62585,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle-12",
+     "brush": "cube",
+     "at": [
+      -0.285,
+      2.78835,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      34.7321066997092
+     ]
+    },
+    {
+     "name": "shingle-13",
+     "brush": "cube",
+     "at": [
+      -0.095,
+      2.95085,
+      0.0
+     ],
+     "size": [
+      0.308,
+      0.045,
+      1.46
+     ],
+     "color": "#3f8f7a",
+     "round": 0.15,
+     "blend": 0,
+     "rotate": [
+      0,
+      0,
+      34.7321066997092
+     ]
+    },
+    {
+     "name": "cap",
+     "brush": "cube",
+     "at": [
+      0.0,
+      3.02,
+      0.0
+     ],
+     "size": [
+      0.14,
+      0.07,
+      1.48
+     ],
+     "color": "#9a6a3c",
+     "round": 0.5,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_slide",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "slide",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0.012,
+     "children": [
+      {
+       "name": "slide_s0",
+       "at": [
+        0.0,
+        1.19259,
+        0.61241
+       ],
+       "blend": 0,
+       "rotate": [
+        4.2485,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.11299
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.08699
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s1",
+       "at": [
+        0.0,
+        1.18778,
+        0.67722
+       ],
+       "blend": 0,
+       "rotate": [
+        4.2485,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.11299
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.08699
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s2",
+       "at": [
+        0.0,
+        1.16269,
+        0.75481
+       ],
+       "blend": 0,
+       "rotate": [
+        26.6589,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.14912
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.12312
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s3",
+       "at": [
+        0.0,
+        1.08241,
+        0.86556
+       ],
+       "blend": 0,
+       "rotate": [
+        41.3003,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.22252
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.19652
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s4",
+       "at": [
+        0.0,
+        0.94694,
+        1.00944
+       ],
+       "blend": 0,
+       "rotate": [
+        44.8302,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.26891
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.24291
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s5",
+       "at": [
+        0.0,
+        0.79454,
+        1.16889
+       ],
+       "blend": 0,
+       "rotate": [
+        42.5814,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.26832
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.24232
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s6",
+       "at": [
+        0.0,
+        0.65278,
+        1.33519
+       ],
+       "blend": 0,
+       "rotate": [
+        38.278,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.26503
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.23903
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s7",
+       "at": [
+        0.0,
+        0.52167,
+        1.50833
+       ],
+       "blend": 0,
+       "rotate": [
+        35.9915,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.26543
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.23943
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s8",
+       "at": [
+        0.0,
+        0.40889,
+        1.67315
+       ],
+       "blend": 0,
+       "rotate": [
+        32.4623,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.23017
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.20417
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s9",
+       "at": [
+        0.0,
+        0.33333,
+        1.80741
+       ],
+       "blend": 0,
+       "rotate": [
+        24.9156,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.1746
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.1486
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s10",
+       "at": [
+        0.0,
+        0.295,
+        1.91111
+       ],
+       "blend": 0,
+       "rotate": [
+        14.144,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.14349
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.11749
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s11",
+       "at": [
+        0.0,
+        0.27667,
+        2.0037
+       ],
+       "blend": 0,
+       "rotate": [
+        8.1943,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.14155
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.11555
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s12",
+       "at": [
+        0.0,
+        0.26667,
+        2.1
+       ],
+       "blend": 0,
+       "rotate": [
+        3.8141,
+        0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.14822
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.12222
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s13",
+       "at": [
+        0.0,
+        0.265,
+        2.2
+       ],
+       "blend": 0,
+       "rotate": [
+        -1.9092,
+        -0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.14806
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.12206
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      },
+      {
+       "name": "slide_s14",
+       "at": [
+        0.0,
+        0.26833,
+        2.3
+       ],
+       "blend": 0,
+       "rotate": [
+        -1.9092,
+        -0.0,
+        0.0
+       ],
+       "children": [
+        {
+         "name": "floor",
+         "brush": "cube",
+         "at": [
+          0.0,
+          -0.02,
+          0.0
+         ],
+         "size": [
+          0.56,
+          0.04,
+          0.14806
+         ],
+         "color": "#e2643c",
+         "round": 0.15,
+         "blend": 0
+        },
+        {
+         "name": "wall",
+         "brush": "cube",
+         "at": [
+          0.26,
+          0.065,
+          0.0
+         ],
+         "size": [
+          0.04,
+          0.17,
+          0.12206
+         ],
+         "color": "#e2643c",
+         "round": 0.2,
+         "blend": 0,
+         "mirror": "x"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "slide_rail_l",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slide_rail_l0",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.345,
+        0.58
+       ],
+       "to": [
+        0.26,
+        1.3425,
+        0.6137
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l1",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.3425,
+        0.6137
+       ],
+       "to": [
+        0.26,
+        1.34019,
+        0.64481
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l2",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.34019,
+        0.64481
+       ],
+       "to": [
+        0.26,
+        1.33787,
+        0.67593
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l3",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.33787,
+        0.67593
+       ],
+       "to": [
+        0.26,
+        1.33768,
+        0.67852
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l4",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.33768,
+        0.67852
+       ],
+       "to": [
+        0.26,
+        1.3305,
+        0.7127
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l5",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.3305,
+        0.7127
+       ],
+       "to": [
+        0.26,
+        1.31359,
+        0.75301
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l6",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.31359,
+        0.75301
+       ],
+       "to": [
+        0.26,
+        1.31178,
+        0.75662
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l7",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.31178,
+        0.75662
+       ],
+       "to": [
+        0.26,
+        1.28719,
+        0.79855
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l8",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.28719,
+        0.79855
+       ],
+       "to": [
+        0.26,
+        1.257,
+        0.83756
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l9",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.257,
+        0.83756
+       ],
+       "to": [
+        0.26,
+        1.20782,
+        0.89355
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l10",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.20782,
+        0.89355
+       ],
+       "to": [
+        0.26,
+        1.17425,
+        0.93059
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l11",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.17425,
+        0.93059
+       ],
+       "to": [
+        0.26,
+        1.13956,
+        0.96657
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l12",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.13956,
+        0.96657
+       ],
+       "to": [
+        0.26,
+        1.05432,
+        1.05232
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l13",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.05432,
+        1.05232
+       ],
+       "to": [
+        0.26,
+        1.01943,
+        1.08812
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l14",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        1.01943,
+        1.08812
+       ],
+       "to": [
+        0.26,
+        0.98524,
+        1.12459
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l15",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.98524,
+        1.12459
+       ],
+       "to": [
+        0.26,
+        0.90383,
+        1.21318
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l16",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.90383,
+        1.21318
+       ],
+       "to": [
+        0.26,
+        0.87071,
+        1.25061
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l17",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.87071,
+        1.25061
+       ],
+       "to": [
+        0.26,
+        0.83903,
+        1.28925
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l18",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.83903,
+        1.28925
+       ],
+       "to": [
+        0.26,
+        0.76653,
+        1.38112
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l19",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.76653,
+        1.38112
+       ],
+       "to": [
+        0.26,
+        0.73595,
+        1.42067
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l20",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.73595,
+        1.42067
+       ],
+       "to": [
+        0.26,
+        0.70617,
+        1.46083
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l21",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.70617,
+        1.46083
+       ],
+       "to": [
+        0.26,
+        0.63716,
+        1.55584
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l22",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.63716,
+        1.55584
+       ],
+       "to": [
+        0.26,
+        0.60841,
+        1.59673
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l23",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.60841,
+        1.59673
+       ],
+       "to": [
+        0.26,
+        0.58094,
+        1.63848
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l24",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.58094,
+        1.63848
+       ],
+       "to": [
+        0.26,
+        0.53684,
+        1.70781
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l25",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.53684,
+        1.70781
+       ],
+       "to": [
+        0.26,
+        0.51144,
+        1.75079
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l26",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.51144,
+        1.75079
+       ],
+       "to": [
+        0.26,
+        0.48894,
+        1.79535
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l27",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.48894,
+        1.79535
+       ],
+       "to": [
+        0.26,
+        0.47773,
+        1.81947
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l28",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.47773,
+        1.81947
+       ],
+       "to": [
+        0.26,
+        0.45913,
+        1.86459
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l29",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.45913,
+        1.86459
+       ],
+       "to": [
+        0.26,
+        0.44547,
+        1.90926
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l30",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.44547,
+        1.90926
+       ],
+       "to": [
+        0.26,
+        0.44453,
+        1.91296
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l31",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.44453,
+        1.91296
+       ],
+       "to": [
+        0.26,
+        0.43453,
+        1.95741
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l32",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.43453,
+        1.95741
+       ],
+       "to": [
+        0.26,
+        0.42693,
+        2.00185
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l33",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.42693,
+        2.00185
+       ],
+       "to": [
+        0.26,
+        0.4264,
+        2.00556
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l34",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.4264,
+        2.00556
+       ],
+       "to": [
+        0.26,
+        0.4208,
+        2.05089
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l35",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.4208,
+        2.05089
+       ],
+       "to": [
+        0.26,
+        0.4168,
+        2.098
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l36",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.4168,
+        2.098
+       ],
+       "to": [
+        0.26,
+        0.41653,
+        2.102
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l37",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.41653,
+        2.102
+       ],
+       "to": [
+        0.26,
+        0.41453,
+        2.15
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l38",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.41453,
+        2.15
+       ],
+       "to": [
+        0.26,
+        0.41493,
+        2.198
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l39",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.41493,
+        2.198
+       ],
+       "to": [
+        0.26,
+        0.41507,
+        2.202
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l40",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.41507,
+        2.202
+       ],
+       "to": [
+        0.26,
+        0.41667,
+        2.25
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l41",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.41667,
+        2.25
+       ],
+       "to": [
+        0.26,
+        0.41827,
+        2.298
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_l42",
+       "brush": "cylinder",
+       "from": [
+        0.26,
+        0.41827,
+        2.298
+       ],
+       "to": [
+        0.26,
+        0.42,
+        2.35
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "slide_rail_r",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "slide_rail_r0",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.345,
+        0.58
+       ],
+       "to": [
+        -0.26,
+        1.3425,
+        0.6137
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r1",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.3425,
+        0.6137
+       ],
+       "to": [
+        -0.26,
+        1.34019,
+        0.64481
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r2",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.34019,
+        0.64481
+       ],
+       "to": [
+        -0.26,
+        1.33787,
+        0.67593
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r3",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.33787,
+        0.67593
+       ],
+       "to": [
+        -0.26,
+        1.33768,
+        0.67852
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r4",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.33768,
+        0.67852
+       ],
+       "to": [
+        -0.26,
+        1.3305,
+        0.7127
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r5",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.3305,
+        0.7127
+       ],
+       "to": [
+        -0.26,
+        1.31359,
+        0.75301
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r6",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.31359,
+        0.75301
+       ],
+       "to": [
+        -0.26,
+        1.31178,
+        0.75662
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r7",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.31178,
+        0.75662
+       ],
+       "to": [
+        -0.26,
+        1.28719,
+        0.79855
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r8",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.28719,
+        0.79855
+       ],
+       "to": [
+        -0.26,
+        1.257,
+        0.83756
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r9",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.257,
+        0.83756
+       ],
+       "to": [
+        -0.26,
+        1.20782,
+        0.89355
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r10",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.20782,
+        0.89355
+       ],
+       "to": [
+        -0.26,
+        1.17425,
+        0.93059
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r11",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.17425,
+        0.93059
+       ],
+       "to": [
+        -0.26,
+        1.13956,
+        0.96657
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r12",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.13956,
+        0.96657
+       ],
+       "to": [
+        -0.26,
+        1.05432,
+        1.05232
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r13",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.05432,
+        1.05232
+       ],
+       "to": [
+        -0.26,
+        1.01943,
+        1.08812
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r14",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        1.01943,
+        1.08812
+       ],
+       "to": [
+        -0.26,
+        0.98524,
+        1.12459
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r15",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.98524,
+        1.12459
+       ],
+       "to": [
+        -0.26,
+        0.90383,
+        1.21318
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r16",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.90383,
+        1.21318
+       ],
+       "to": [
+        -0.26,
+        0.87071,
+        1.25061
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r17",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.87071,
+        1.25061
+       ],
+       "to": [
+        -0.26,
+        0.83903,
+        1.28925
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r18",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.83903,
+        1.28925
+       ],
+       "to": [
+        -0.26,
+        0.76653,
+        1.38112
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r19",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.76653,
+        1.38112
+       ],
+       "to": [
+        -0.26,
+        0.73595,
+        1.42067
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r20",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.73595,
+        1.42067
+       ],
+       "to": [
+        -0.26,
+        0.70617,
+        1.46083
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r21",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.70617,
+        1.46083
+       ],
+       "to": [
+        -0.26,
+        0.63716,
+        1.55584
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r22",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.63716,
+        1.55584
+       ],
+       "to": [
+        -0.26,
+        0.60841,
+        1.59673
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r23",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.60841,
+        1.59673
+       ],
+       "to": [
+        -0.26,
+        0.58094,
+        1.63848
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r24",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.58094,
+        1.63848
+       ],
+       "to": [
+        -0.26,
+        0.53684,
+        1.70781
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r25",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.53684,
+        1.70781
+       ],
+       "to": [
+        -0.26,
+        0.51144,
+        1.75079
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r26",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.51144,
+        1.75079
+       ],
+       "to": [
+        -0.26,
+        0.48894,
+        1.79535
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r27",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.48894,
+        1.79535
+       ],
+       "to": [
+        -0.26,
+        0.47773,
+        1.81947
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r28",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.47773,
+        1.81947
+       ],
+       "to": [
+        -0.26,
+        0.45913,
+        1.86459
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r29",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.45913,
+        1.86459
+       ],
+       "to": [
+        -0.26,
+        0.44547,
+        1.90926
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r30",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.44547,
+        1.90926
+       ],
+       "to": [
+        -0.26,
+        0.44453,
+        1.91296
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r31",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.44453,
+        1.91296
+       ],
+       "to": [
+        -0.26,
+        0.43453,
+        1.95741
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r32",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.43453,
+        1.95741
+       ],
+       "to": [
+        -0.26,
+        0.42693,
+        2.00185
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r33",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.42693,
+        2.00185
+       ],
+       "to": [
+        -0.26,
+        0.4264,
+        2.00556
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r34",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.4264,
+        2.00556
+       ],
+       "to": [
+        -0.26,
+        0.4208,
+        2.05089
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r35",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.4208,
+        2.05089
+       ],
+       "to": [
+        -0.26,
+        0.4168,
+        2.098
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r36",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.4168,
+        2.098
+       ],
+       "to": [
+        -0.26,
+        0.41653,
+        2.102
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r37",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.41653,
+        2.102
+       ],
+       "to": [
+        -0.26,
+        0.41453,
+        2.15
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r38",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.41453,
+        2.15
+       ],
+       "to": [
+        -0.26,
+        0.41493,
+        2.198
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r39",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.41493,
+        2.198
+       ],
+       "to": [
+        -0.26,
+        0.41507,
+        2.202
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r40",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.41507,
+        2.202
+       ],
+       "to": [
+        -0.26,
+        0.41667,
+        2.25
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r41",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.41667,
+        2.25
+       ],
+       "to": [
+        -0.26,
+        0.41827,
+        2.298
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "slide_rail_r42",
+       "brush": "cylinder",
+       "from": [
+        -0.26,
+        0.41827,
+        2.298
+       ],
+       "to": [
+        -0.26,
+        0.42,
+        2.35
+       ],
+       "radius": 0.034,
+       "color": "#e2643c",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    },
+    {
+     "name": "foot",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.125,
+      2.18
+     ],
+     "size": [
+      0.44,
+      0.25,
+      0.12
+     ],
+     "color": "#e2643c",
+     "round": 0.2,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "hand",
+     "brush": "cylinder",
+     "from": [
+      0.57,
+      1.98,
+      0.57
+     ],
+     "to": [
+      1.56,
+      0.8,
+      0.42
+     ],
+     "radius": 0.03,
+     "color": "#f0c14b",
+     "round": 1,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "baluster1",
+     "brush": "cylinder",
+     "from": [
+      0.815,
+      0.85505,
+      0.41
+     ],
+     "to": [
+      0.815,
+      1.68798,
+      0.53325
+     ],
+     "radius": 0.022,
+     "color": "#f0c14b",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "baluster2",
+     "brush": "cylinder",
+     "from": [
+      1.06,
+      0.5684,
+      0.41
+     ],
+     "to": [
+      1.06,
+      1.39596,
+      0.4965
+     ],
+     "radius": 0.022,
+     "color": "#f0c14b",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    },
+    {
+     "name": "baluster3",
+     "brush": "cylinder",
+     "from": [
+      1.305,
+      0.28175,
+      0.41
+     ],
+     "to": [
+      1.305,
+      1.10394,
+      0.45975
+     ],
+     "radius": 0.022,
+     "color": "#f0c14b",
+     "round": 0,
+     "blend": 0,
+     "mirror": "z"
+    }
+   ]
+  }
+ ]
+}
