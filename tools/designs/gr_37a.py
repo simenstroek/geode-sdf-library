@@ -351,15 +351,15 @@ def mattress():
 def sleeping_bag():
     # 2.15 x .82 x .14, along z, head at -z: rounded hood end, puffed cross channels, one corner of the top folded back, zip
     C, CD, IN, Z_ = "#8f8778", "#716a5e", "#c9c1b0", "#3f3d39"
-    pad = [bx("pad", -.38, .38, 0, .07, -.72, 1.07, C, round=.9), cyl("head_end", [0, .035, -.68], .40, .07, C, round=.6, blend=.04)]
-    chan = [ball("puff", [0, .062, z], [.77, .105, .215], C, blend=.035) for z in (-.20, .0, .20, .40, .60, .80)] + [bx("toe", -.36, .36, .02, .115, .86, 1.055, C, round=.85, blend=.012)]
-    chest = [bx("chest", -.37, .37, .03, .105, -.56, -.28, IN, round=.8)]
-    hood = [bent("hood_rim", [(-.34, .072, -.50), (-.355, .075, -.78), (-.24, .078, -.98), (0, .08, -1.045), (.24, .078, -.98), (.355, .075, -.78), (.34, .072, -.50)], .055, C, f=.14),
-            ball("hood_pad", [0, .055, -.80], [.56, .075, .34], IN, blend=.02)]
+    pad = [bx("pad", -.43, .43, 0, .07, -.72, 1.07, C, round=.9), cyl("head_end", [0, .035, -.68], .455, .07, C, round=.6, blend=.04)]
+    chan = [ball("puff", [0, .062, z], [.87, .105, .215], C, blend=.035) for z in (-.20, .0, .20, .40, .60, .80)] + [bx("toe", -.41, .41, .02, .115, .86, 1.055, C, round=.85, blend=.012)]
+    chest = [bx("chest", -.42, .42, .03, .105, -.56, -.28, IN, round=.8)]
+    hood = [bent("hood_rim", [(-.385, .072, -.50), (-.40, .075, -.78), (-.27, .078, -.99), (0, .08, -1.045), (.27, .078, -.99), (.40, .075, -.78), (.385, .072, -.50)], .055, C, f=.14),
+            ball("hood_pad", [0, .055, -.80], [.64, .075, .36], IN, blend=.02)]
     flap = [poly("flap", [(-.30, .30), (.37, .24), (.37, .66)], .0, .045, IN, soft=.015, rotate=[90, 0, 0])]
-    flap = [grp("flap", [poly("tri", [(-.33, -.55), (.385, -.62), (.385, -.12)], -.022, .022, IN, soft=.018)], at=[0, .115, 0], rotate=[90, 0, 0]),
-            rod("fold_edge", [-.32, .122, -.548], [.375, .122, -.125], .022, IN, round_=1)]
-    zipper = [bent("zip", [(.384, .055, -.55), (.39, .045, .92), (.31, .045, 1.066), (-.31, .045, 1.066)], .012, Z_, f=.1)]
+    flap = [grp("flap", [poly("tri", [(-.37, -.55), (.435, -.62), (.435, -.12)], -.022, .022, IN, soft=.018)], at=[0, .115, 0], rotate=[90, 0, 0]),
+            rod("fold_edge", [-.36, .122, -.548], [.424, .122, -.125], .022, IN, round_=1)]
+    zipper = [bent("zip", [(.434, .055, -.55), (.44, .045, .92), (.35, .045, 1.066), (-.35, .045, 1.066)], .012, Z_, f=.1)]
     return "Sleeping bag laid flat: hooded rounded head, padded cross channels, corner folded back to show the lining, side zip", [
         layer("Cloth", "cloth", pad+chan+hood[:1], hollow=True), layer("Cotton_lining", "cotton", chest+hood[1:]+flap, hollow=True), layer("Plastic_zip", "plastic", zipper)], {"setting": ["camp"]}
 
