@@ -6,7 +6,7 @@ from gr_28d import at_, solid, outline, lugs, WORN
 OUT.clear()
 
 GARDEN = dict(setting=["home", "garden"])
-FAIR = dict(setting=["fair", "park"])
+FAIR = dict(setting=["festival", "playground"])
 TAU = 2*math.pi
 
 
@@ -21,18 +21,18 @@ def leaf(n, x, y, z, yaw, pitch, L, w, c, t=.008):
 
 
 def flower(n, x, y0, y1, z, petal, heart, R=.032):
-    stem = rod(f"{n}s", [x, y0, z], [x, y1, z], .005, "#5d8a3a")
-    pet = [ball(f"{n}p{k}", P(x+R*.62*sn(k*60), y1, z+R*.62*cs(k*60)), [R*.66, .011, R], petal, rotate=[0, k*60, 0]) for k in range(6)]
+    stem = rod(f"{n}s", [x, y0, z], [x, y1, z], .008, "#5d8a3a")
+    pet = [ball(f"{n}p{k}", P(x+R*.62*sn(k*60), y1, z+R*.62*cs(k*60)), [R*.72, .019, R*1.08], petal, rotate=[0, k*60, 0]) for k in range(6)]
     return stem, pet+[ball(f"{n}h", [x, y1+.005, z], [R*.7, R*.45, R*.7], heart)]
 
 
 @piece("window_box")
 def window_box():
     # window box 80 x 26 cm, box 22 cm high, flowers to about 44 cm
-    A, D = "#b4733f", "#96592f"
+    A, D = "#c6844c", "#a96a3a"
     body = [bx("body", -.375, .375, .030, .205, -.11, .11, A, round=.01), bx("cavity", -.350, .350, .06, .3, -.085, .085, D, mode="sub"),
-            box("slats_z", [-.30, .115, .11], [.006, .15, .012], D, mode="sub", repeat=lin(9, 1, 1, .075), mirror="z"),
-            box("slats_x", [.375, .115, -.04], [.012, .15, .006], D, mode="sub", repeat=lin(1, 1, 2, 0, 0, .08), mirror="x")]
+            box("slats_z", [0, .115, .11], [.006, .15, .012], D, mode="sub", repeat=lin(9, 1, 1, .075), mirror="z"),
+            box("slats_x", [.375, .115, 0], [.012, .15, .006], D, mode="sub", repeat=lin(1, 1, 2, 0, 0, .08), mirror="x")]
     trim = [grp("rim", [bx("o", -.40, .40, .190, .225, -.13, .13, A, round=.12), bx("i", -.350, .350, .1, .3, -.085, .085, D, mode="sub")]),
             bx("base", -.395, .395, .018, .050, -.125, .125, D, round=.12), bx("foot", .30, .385, 0, .025, -.122, -.07, D, mirror="xz"), bx("foot_front", .30, .385, 0, .025, .07, .122, D, mirror="x")]
     soil = [bx("soil", -.352, .352, .055, .200, -.087, .087, "#4a3426")]
@@ -42,7 +42,7 @@ def window_box():
         z = (.022, -.028)[i % 2]
         for k in range(7):
             yaw = k*360/7+rnd.uniform(-20, 20)
-            leaves.append(leaf(f"l{i}_{k}", x, .200+rnd.uniform(0, .035), z, yaw, rnd.uniform(18, 62), rnd.uniform(.085, .115), .048, ("#4f8a34", "#6aa344")[k % 2]))
+            leaves.append(leaf(f"l{i}_{k}", x, .200+rnd.uniform(0, .035), z, yaw, rnd.uniform(18, 62), rnd.uniform(.085, .115), .050, ("#4f8a34", "#6aa344")[k % 2], t=.017))
     spots = [(-.31, .315, .035, "w"), (-.235, .345, -.035, "w"), (-.25, .285, .065, "p"), (-.155, .315, .060, "w"), (-.09, .350, -.020, "w"), (-.02, .300, .070, "w"),
              (.07, .375, -.045, "u"), (.13, .335, .020, "u"), (.04, .345, -.010, "u"), (.215, .330, .050, "p"), (.305, .310, .010, "p"), (.26, .355, -.050, "u"), (-.33, .28, -.045, "p")]
     for i, (x, y, z, k) in enumerate(spots):
@@ -57,7 +57,7 @@ def window_box():
 @piece("raised_garden_bed")
 def raised_garden_bed():
     # raised bed 1.3 x .85 m, planks .30 high, young vegetables to .52
-    A, D, G, G2 = "#c99c66", "#b0804f", "#4f8c35", "#74ab47"
+    A, D, G, G2 = "#d6ab74", "#bd8e5a", "#5fa23e", "#8cc456"
     walls = []
     for k in range(3):
         y0 = .012+k*.098; y1 = y0+.092
@@ -70,14 +70,15 @@ def raised_garden_bed():
         stems.append(rod(f"st{i}", [x, .24, z], [x, .31, z], .012, G2))
         for k in range(n):
             yaw = k*360/n*1.0+rnd.uniform(-18, 18)+i*25; pitch = rnd.uniform(32, 72)
-            to.append(leaf(f"v{i}_{k}", x, .265, z, yaw, pitch, L*rnd.uniform(.8, 1.1), L*.46, G2 if i in (3, 4) else G, t=.014))
+            to.append(leaf(f"v{i}_{k}", x, .265, z, yaw, pitch, L*rnd.uniform(.8, 1.1), L*.42, G2 if i in (3, 4) else G, t=.028))
+            to.append(rod(f"rib{i}_{k}", [x, .27, z], [x+L*.6*cs(pitch)*sn(yaw), .265+L*.6*sn(pitch), z+L*.6*cs(pitch)*cs(yaw)], .009, G2 if i in (3, 4) else G, round_=1))
     for i, (x, z) in enumerate(((-.24, .20), (-.03, .09), (.08, .26), (.24, .22), (-.02, .27), (.20, .03))):
         for k in range(4):
-            light.append(leaf(f"sd{i}_{k}", x, .262, z, k*90+i*20, 30, .085, .048, G2, t=.013))
+            light.append(leaf(f"sd{i}_{k}", x, .262, z, k*90+i*20, 30, .085, .050, G2, t=.024))
     red = []
     for i, (x, z) in enumerate(((-.27, .06), (-.235, .075), (-.265, .10))):
         stems.append(rod(f"rs{i}", [x, .24, z], [x, .30, z], .006, G2))
-        red += [ball(f"r{i}_{k}", P(x+.018*sn(k*72), .302, z+.018*cs(k*72)), [.022, .012, .032], "#d8542c", rotate=[0, k*72, 0]) for k in range(5)]
+        red += [ball(f"r{i}_{k}", P(x+.018*sn(k*72), .302, z+.018*cs(k*72)), [.026, .022, .036], "#d8542c", rotate=[0, k*72, 0]) for k in range(5)]
     return "Raised garden bed 1.3 m: three plank courses, corner posts, soil and young vegetables", [
         layer("Wood", "lumber", walls+posts), layer("Soil", "soil", soil, rough=.95), layer("Leaf", "leaf", big+stems), layer("Leaf_light", "leaf", light), layer("Flower", "flower", red)], dict(GARDEN)
 
@@ -139,9 +140,9 @@ def chiminea():
     belly = [[.13, .18], [.25, .24], [.305, .34], [.315, .43], [.295, .54], [.22, .65], [.135, .72], [.11, .78], [.098, .95], [.105, 1.085]]
     cut = [[.10, .215], [.22, .265], [.27, .35], [.28, .43], [.26, .53], [.19, .62], [.10, .70], [.075, .78], [.065, .95], [.07, 1.2]]
     mouth_ = lambda n, r, z0, z1, c, **k: cyl(n, [0, .43, (z0+z1)/2], r, z1-z0, c, axis="z", **k)
-    body = grp("body", [lathe("out", [0, 0, 0], belly, C), grp("collar", [mouth_("o", .205, .12, .325, C)], blend=.02), lathe("in", [0, 0, 0], cut, "#6b3e2a", mode="sub"),
-                        mouth_("open", .165, 0, .5, "#6b3e2a", mode="sub", blend=.006)])
-    trim = [torus("mouth_rim", [0, .43, .322], .187, .027, L_, axis="z"), torus("lip", [0, 1.095, 0], .100, .026, L_), torus("neck_band", [0, .765, 0], .115, .018, D),
+    body = grp("body", [lathe("out", [0, 0, 0], belly, C), grp("collar", [mouth_("o", .200, .12, .296, C)], blend=.02), lathe("in", [0, 0, 0], cut, "#6b3e2a", mode="sub"),
+                        mouth_("open", .163, 0, .5, "#6b3e2a", mode="sub", blend=.006)])
+    trim = [torus("mouth_rim", [0, .43, .292], .183, .025, L_, axis="z"), torus("lip", [0, 1.095, 0], .100, .026, L_), torus("neck_band", [0, .765, 0], .115, .018, D),
             grp("waist_band", [torus("t", [0, .43, 0], .312, .016, D), bx("gap", -.2, .2, .2, .7, .1, .5, D, mode="sub")])]
     legs = []
     for k, a in enumerate((60, 180, 300)):
@@ -177,7 +178,7 @@ def brick_barbecue():
     steel = [bx("panel", -.355, .355, .74, .86, .255, .30, S_, round=.1), bx("tray", -.345, .345, .80, .83, -.175, .26, K)]
     for k, y in enumerate((.93, 1.16)):
         steel += [bx(f"g_side{k}", .315, .345, y-.012, y+.012, -.175, .26, K, mirror="x"), rod(f"g_front{k}", [-.34, y, .255], [.34, y, .255], .014, S_),
-                  cyl(f"g_bar{k}", [-.285, y, .04], .009, .43, S_, axis="z", repeat=lin(12, 1, 1, .052))]
+                  cyl(f"g_bar{k}", [0, y, .04], .009, .43, S_, axis="z", repeat=lin(12, 1, 1, .052))]
     knobs = [grp(f"knob{i}", [cyl("base", [x, .80, .305], .034, .012, S_, axis="z"), cyl("cap", [x, .80, .325], .025, .03, K, axis="z", round=.15), bx("grip", x-.006, x+.006, .778, .822, .335, .355, K)]) for i, x in enumerate((-.24, -.08, .08, .24))]
     steel += [bx("shelf_l", -.82, -.47, .93, .965, -.20, .22, S_, round=.15), rod("br_l1", [-.47, .78, .12], [-.66, .93, .12], .014, S_), rod("br_l2", [-.47, .78, -.12], [-.66, .93, -.12], .014, S_),
               bx("frame_r", .47, .82, .90, .93, -.20, .22, S_, round=.15), rod("br_r1", [.47, .76, .12], [.66, .91, .12], .014, S_), rod("br_r2", [.47, .76, -.12], [.66, .91, -.12], .014, S_)]
@@ -197,7 +198,7 @@ def hot_tub():
     foot = [ring("kick", 0, .07, .96, .88, "#5b4a3c"), cyl("floor", [0, .08, 0], .95, .08, D)]
     bands = [ring("band_lo", .17, .225, 1.028, .98, S_), ring("band_hi", .70, .755, 1.028, .98, S_)]
     shellp = [[.90, .12], [.90, .86], [1.00, .86], [1.06, .885], [1.062, .945], [1.02, .975], [.90, .975], [.85, .95], [.82, .80], [.78, .56], [.56, .53], [.53, .34], [.50, .22], [.001, .22]]
-    acrylic = [grp("liner", [lathe("o", [0, 0, 0], [[.905, .12], [.905, .86], [1.00, .862], [1.06, .885], [1.062, .945], [1.02, .975], [.90, .975]], W),
+    acrylic = [grp("liner", [lathe("o", [0, 0, 0], [[.905, .12], [.905, .86], [1.00, .862], [1.06, .885], [1.062, .945], [1.02, .975], [.90, .976]], W),
                              lathe("i", [0, 0, 0], [[.001, .20], [.52, .22], [.56, .50], [.60, .54], [.76, .57], [.82, .84], [.87, .95], [.89, 1.05]], W, mode="sub")])]
     jets = [cyl(f"jet{i}", P(.775*sn(a), .71, .775*cs(a)), .045, .08, S_, axis="z", rotate=[0, a, 0]) if False else ball(f"jet{i}", P(.79*sn(a), .70, .79*cs(a)), [.085, .085, .085], S_) for i, a in enumerate((60, 120, 180, 240, 300, 0))]
     pads = [ball(f"pad{i}", P(.955*sn(a), .975, .955*cs(a)), [.26, .09, .10], "#8c949c", rotate=[0, a, 0]) for i, a in enumerate((150, 210, 285))]
@@ -239,7 +240,7 @@ def above_ground_pool():
 @piece("skeeball_machine")
 def skeeball_machine():
     # alley bowler 2.8 m long, .92 wide, 2.15 high; player end at +z, target board at the back
-    A, D, Y_, BR, K, RD = "#9a5433", "#7a3f26", "#e8b83a", "#e0c08a", "#33302f", "#8e2a2a"
+    A, D, Y_, BR, K, RD = "#ad6540", "#8c4c30", "#e8b83a", "#e0c08a", "#33302f", "#8e2a2a"
     lane = [(-.45, .80), (.20, .74), (1.36, .66)]
     deck = [side3("lane", [(-.45, .60), (1.36, .48), (1.36, .66), (.20, .74), (-.45, .80)], -.34, .34, BR)]
     hop = [side3("hop", [(-.56, .72), (-.14, .775), (-.56, .90)], -.33, .33, "#c99c66")]
@@ -262,7 +263,7 @@ def skeeball_machine():
     dark = grp("dark", [bx("well", -.34, .34, -L/2+.04, L/2-.04, -.12, -.09, K)], at=list(c0), rotate=[tilt_, 0, 0])
     head = [bx("head", -.47, .47, 1.84, 2.16, -1.42, -1.02, A, round=.06)]
     face = [bx("frame", -.43, .43, 1.88, 2.12, -1.03, -1.005, Y_, round=.1), bx("screen", -.25, .25, 1.93, 2.07, -1.02, -.990, RD), bx("win", .30, .38, 1.95, 2.05, -1.02, -.990, "#f2ead8", mirror="x")]
-    knobs = [ball("button", [.39, .99, .85], [.09, .05, .12], K, mirror="x")]
+    knobs = [ball("button", [.39, .872, .85], [.09, .05, .12], K, mirror="x")]
     return "Skee ball machine: long rising lane with yellow rails, ball hop, tilted target board with holes and rings, blank score head, ball return", [
         layer("Wood", "lumber", walls+cab+legs+head+[board]), layer("Wood_lane", "lumber", deck+hop, rough=.4), layer("Paint_yellow", "plastic", rails+[face[0]]),
         layer("Plastic_rings", "plastic", [rg]), layer("Plastic_dark", "plastic", ret+[dark]+knobs), layer("Plastic_screen", "plastic", face[1:])], dict(FAIR)
@@ -302,7 +303,7 @@ def bumper_boat():
                             bx("under", -.5, .5, 0, .30, -.5, 1.2, W, mode="sub")]),
             bx("coaming", .29, .40, .28, .50, -.50, .24, W, round=.5, mirror="x"), bx("stern", -.40, .40, .28, .52, -.62, -.47, W, round=.4)]
     seat = [bx("cushion", -.30, .30, .18, .37, -.42, -.10, K, round=.3), bx("back", -.30, .30, .33, .76, -.54, -.39, K, round=.35),
-            grp("ribs", [box("g", [-.15, .58, -.385], [.012, .30, .02], "#1c1d20", repeat=lin(3, 1, 1, .15))])]
+            grp("ribs", [box("g", [0, .58, -.385], [.012, .30, .02], "#1c1d20", repeat=lin(3, 1, 1, .15))])]
     badge = [ball("badge", [0, .50, .745], [.09, .05, .05], "#c8392f")]
     wheel = grp("wheel", [torus("rim", [0, 0, 0], .13, .022, K, axis="z"), rod("s1", [-.12, 0, 0], [.12, 0, 0], .014, K), rod("s2", [0, -.12, 0], [0, 0, 0], .014, K), cyl("hub", [0, 0, 0], .035, .05, G, axis="z")], at=[0, .66, .17], rotate=[30, 0, 0])
     column = [rod("column", [0, .46, .32], [0, .66, .17], .025, G)]
@@ -333,9 +334,9 @@ def tunnel_of_love_boat():
     posts = [rod(f"post{i}", [.50, .45, z], [.50, 1.84, z], .022, S_, mirror="x") for i, z in enumerate((.28, -.74))]
     posts += [rod("rail_t", [.50, 1.84, -.82], [.50, 1.84, .36], .02, S_, mirror="x")]
     roof = [grp("canopy", [cyl("o", [0, 1.39, -.23], .74, 1.26, CR, axis="z"), cyl("i", [0, 1.36, -.23], .72, 1.5, CR, axis="z", mode="sub"), bx("keep", -.62, .62, 1.84, 2.4, -1.2, .8, CR, mode="intersect", blend=.01)])]
-    scal = [grp("val_side", [bx("b", .585, .615, 1.77, 1.86, -.86, .40, CR), cyl("s", [.60, 1.775, -.77], .075, .03, CR, axis="x", repeat=lin(1, 1, 8, 0, 0, .154))], mirror="x")]
+    scal = [grp("val_side", [bx("b", .585, .615, 1.77, 1.86, -.86, .40, CR), cyl("s", [.60, 1.775, -.23], .075, .03, CR, axis="x", repeat=lin(1, 1, 8, 0, 0, .154))], mirror="x")]
     for z in (.385, -.845):
-        scal.append(grp(f"val_end{int(z*100)}", [bx("b", -.60, .60, 1.79, 1.87, z-.014, z+.014, CR), cyl("s", [-.525, 1.795, z], .075, .028, CR, axis="z", repeat=lin(8, 1, 1, .15))]))
+        scal.append(grp(f"val_end{int(z*100)}", [bx("b", -.60, .60, 1.79, 1.87, z-.014, z+.014, CR), cyl("s", [0, 1.795, z], .075, .028, CR, axis="z", repeat=lin(8, 1, 1, .15))]))
     return "Swan boat for a tunnel of love: white swan hull with raised neck and head, feathered sides and tail, bench, scalloped canopy on four posts", [
         layer("Plastic", "plastic", [body, *seats, *wings, *tail, *neck], finish="polished"), layer("Plastic_beak", "plastic", beak), layer("Plastic_black", "plastic", mask),
         layer("Steel", "steel", posts), layer("Canvas", "canvas", roof+scal)], dict(FAIR, mount="water")
@@ -344,7 +345,7 @@ def tunnel_of_love_boat():
 @piece("haunted_ride_car")
 def haunted_ride_car():
     # ghost train car 2.0 long, 1.2 wide, 2.15 high; lamps and front at +z
-    K, D, B_, G, SE = "#4a4650", "#37343c", "#9a7a48", "#b89a5c", "#6e2e33"
+    K, D, B_, G, SE = "#75707c", "#5d5864", "#b0905a", "#cdae6c", "#8c3c42"
     tub = grp("tub", [bx("o", -.55, .55, .34, 1.02, -.95, .95, K, round=.02), bx("i", -.48, .48, .44, 1.4, -.86, .86, D, mode="sub"),
                       bx("door_cut", .40, .7, .62, 1.3, -.22, .26, D, mode="sub", mirror="x"),
                       *[bx(f"panel{i}", .535, .7, .44, .90, z-.20, z+.20, D, mode="sub", round=.05) for i, z in enumerate((-.60,))],
@@ -365,16 +366,16 @@ def haunted_ride_car():
     posts += [rod("top_rail", [.52, 1.80, -.92], [.52, 1.80, .92], .035, K, mirror="x"), rod("end_rail", [-.52, 1.80, .90], [.52, 1.80, .90], .035, K, mirror="z")]
     roof = [grp("roof", [cyl("o", [0, 1.21, 0], .90, 2.14, D, axis="z"), cyl("i", [0, 1.16, 0], .88, 2.4, D, axis="z", mode="sub"), bx("keep", -.66, .66, 1.82, 2.4, -1.2, 1.2, D, mode="intersect", blend=.01)])]
     ribs = [grp(f"rib{i}", [cyl("o", [0, 1.215, z], .915, .06, B_, axis="z"), cyl("i", [0, 1.16, z], .88, .3, B_, axis="z", mode="sub"), bx("keep", -.67, .67, 1.815, 2.4, -1.2, 1.2, B_, mode="intersect")]) for i, z in enumerate((-1.04, 0, 1.04))]
-    lace = [grp("lace_side", [bx("b", .585, .62, 1.74, 1.85, -1.05, 1.05, K), cyl("s", [.60, 1.745, -.945], .09, .035, K, axis="x", repeat=lin(1, 1, 11, 0, 0, .189)),
-                              cyl("hole", [.60, 1.745, -.945], .035, .2, K, axis="x", mode="sub", repeat=lin(1, 1, 11, 0, 0, .189))], mirror="x")]
+    lace = [grp("lace_side", [bx("b", .585, .62, 1.74, 1.85, -1.05, 1.05, K), cyl("s", [.60, 1.745, 0], .09, .035, K, axis="x", repeat=lin(1, 1, 11, 0, 0, .189)),
+                              cyl("hole", [.60, 1.745, 0], .035, .2, K, axis="x", mode="sub", repeat=lin(1, 1, 11, 0, 0, .189))], mirror="x")]
     for z in (1.01, -1.01):
-        lace.append(grp(f"lace_end{int(z > 0)}", [bx("b", -.60, .60, 1.80, 1.87, z-.018, z+.018, K), cyl("s", [-.525, 1.80, z], .08, .035, K, axis="z", repeat=lin(8, 1, 1, .15))]))
+        lace.append(grp(f"lace_end{int(z > 0)}", [bx("b", -.60, .60, 1.80, 1.87, z-.018, z+.018, K), cyl("s", [0, 1.80, z], .08, .035, K, axis="z", repeat=lin(8, 1, 1, .15))]))
     seats = [bx("bench_b", -.48, .48, .42, .70, -.86, -.50, SE, round=.3), bx("back_b", -.48, .48, .66, 1.18, -.90, -.74, SE, round=.35),
              bx("bench_f", -.48, .48, .42, .70, .08, .42, SE, round=.3), bx("back_f", -.48, .48, .66, 1.18, -.02, .14, SE, round=.35)]
     wheels, parts = [], {}
     for name, x, z, r in (("wheel_1", -.62, .62, .24), ("wheel_2", .62, .62, .24), ("wheel_3", -.62, -.62, .24), ("wheel_4", .62, -.62, .24)):
-        w = grp(name, [torus("tyre", [0, 0, 0], r-.035, .038, "#5a5048", axis="x"), cyl("hub", [0, 0, 0], .065, .11, B_, axis="x", round=.2),
-                       *[rod(f"sp{k}", [0, 0, 0], [0, (r-.05)*cs(k*45), (r-.05)*sn(k*45)], .018, "#5a5048") for k in range(8)]], at=[x, r, z])
+        w = grp(name, [torus("tyre", [0, 0, 0], r-.035, .038, "#7a6e62", axis="x"), cyl("hub", [0, 0, 0], .065, .11, B_, axis="x", round=.2),
+                       *[rod(f"sp{k}", [0, 0, 0], [0, (r-.05)*cs(k*45), (r-.05)*sn(k*45)], .018, "#7a6e62") for k in range(8)]], at=[x, r, z])
         wheels.append(layer(f"Iron_{name}", "iron", [w], rough=.5)); parts[name] = part([f"Iron_{name}"], "spin", [x, r, z], [1, 0, 0])
     return "Ghost train car: dark panelled tub with brass trim and two dead lamps, red benches, posts and an arched roof with scalloped lace, four spoked wheels", [
         layer("Wood", "lumber", [tub]+roof, hollow=True), layer("Iron", "iron", chassis+posts+lace, rough=.5), layer("Brass", "brass", trim+ribs, rough=.45), layer("Clear_glass", "clear_glass", lamps),
@@ -404,19 +405,19 @@ def sandcastle_big():
     def wall(n, x0, x1, z0, z1, h):
         kids = [bx("w", x0, x1, .06, h, z0, z1, C)]
         if x1-x0 > z1-z0:
-            kids.append(box("notch", [x0+.06, h, (z0+z1)/2], [.04, .08, .2], C, mode="sub", repeat=lin(max(1, int((x1-x0-.06)/.09)), 1, 1, .09)))
+            kids.append(box("notch", [(x0+x1)/2, h, (z0+z1)/2], [.04, .08, .2], C, mode="sub", repeat=lin(max(1, int((x1-x0-.06)/.09)), 1, 1, .09)))
         else:
-            kids.append(box("notch", [(x0+x1)/2, h, z0+.06], [.2, .08, .04], C, mode="sub", repeat=lin(1, 1, max(1, int((z1-z0-.06)/.09)), 0, 0, .09)))
+            kids.append(box("notch", [(x0+x1)/2, h, (z0+z1)/2], [.2, .08, .04], C, mode="sub", repeat=lin(1, 1, max(1, int((z1-z0-.06)/.09)), 0, 0, .09)))
         return grp(n, kids)
     walls = [wall("w_l", -.44, -.36, -.30, .30, .32), wall("w_r", .36, .44, -.30, .30, .32), wall("w_b", -.40, .40, -.34, -.26, .34), wall("w_fl", -.40, -.20, .26, .34, .30), wall("w_fr", .20, .40, .26, .34, .30),
              grp("gate", [bx("w", -.12, .12, .06, .36, .28, .38, C), bx("door", -.058, .058, .05, .18, .30, .5, D, mode="sub"), cyl("arch", [0, .18, .40], .058, .20, D, axis="z", mode="sub"),
-                          box("notch", [-.06, .36, .33], [.04, .07, .2], C, mode="sub", repeat=lin(2, 1, 1, .12))])]
+                          box("notch", [0, .36, .33], [.04, .07, .2], C, mode="sub", repeat=lin(2, 1, 1, .12))])]
     flags, poles = [], []
     for i, (x, z, y) in enumerate(((0, -.10, 1.17), (-.27, -.20, .99), (.27, -.20, .99))):
         poles.append(rod(f"pole{i}", [x, y-.04, z], [x, y+.14, z], .010, "#8a6a45"))
         flags.append(poly(f"flag{i}", [(x+.005, y+.055), (x+.125, y+.095), (x+.005, y+.142)], z-.009, z+.009, RD))
     return "Big sandcastle: smooth packed sand mound, curtain walls with battlements, gate, round towers, tall keep, pointed turrets with little red flags", [
-        layer("Sand", "sand", [grp("mound", base), *walls, *parts_], rough=.95), layer("Wood", "lumber", poles), layer("Cloth", "cloth", flags)], {"setting": ["beach"]}
+        layer("Sand", "sand", [grp("mound", base), *walls, *parts_], rough=.95), layer("Wood", "lumber", poles), layer("Cloth", "cloth", flags)], {"setting": ["playground"]}
 
 
 @piece("turnstile")
@@ -436,13 +437,13 @@ def turnstile():
         arms += [rod(f"arm{k}", list(hub), e, .028, S_), ball(f"tip{k}", e, .068, S2)]
     return "Tripod turnstile in brushed stainless steel: rounded end pillar, cabinet, top housing with card reader, three turning arms", [
         layer("Stainless_steel", "stainless_steel", post+boss), layer("Stainless_steel_arms", "stainless_steel", arms), layer("Plastic", "plastic", screen)], {
-        "setting": ["station", "park"], "parts": {"arms": part(["Stainless_steel_arms"], "spin", hub, [-.4, -.55, .73])}}
+        "setting": ["street"], "parts": {"arms": part(["Stainless_steel_arms"], "spin", hub, [-.4, -.55, .73])}}
 
 
 @piece("weather_vane")
 def weather_vane():
     # rooster weather vane 1.25 m high, arrow 1.0 m long; flat silhouette facing +z
-    C, C2 = "#8f7f68", "#776753"
+    C, C2 = "#b3a48c", "#978670"
     pole = [rod("pole", [0, 0, 0], [0, .72, 0], .017, C2), cyl("foot", [0, .02, 0], .07, .04, C2, round=.2),
             *[ball(f"knop{i}", [0, y, 0], [d, d*.8, d], C) for i, (y, d) in enumerate(((.13, .065), (.36, .085), (.46, .05), (.64, .055)))]]
     dirs = [rod("arm_x", [-.34, .36, 0], [.34, .36, 0], .012, C2), rod("arm_z", [0, .36, -.34], [0, .36, .34], .012, C2)]
@@ -452,7 +453,7 @@ def weather_vane():
     arrow = [rod("shaft", [-.45, y, 0], [.45, y, 0], .014, C2), poly("head", [(.42, y-.055), (.56, y), (.42, y+.055)], -.012, .012, C),
              grp("fletch", [poly("top", [(-.52, y+.062), (-.40, y+.062), (-.32, y+.005), (-.44, y+.005)], -.011, .011, C),
                             poly("bot", [(-.44, y-.005), (-.32, y-.005), (-.40, y-.062), (-.52, y-.062)], -.011, .011, C),
-                            box("cut", [-.44, y, 0], [.012, .2, .1], C, rotate=[0, 0, 40], mode="sub", repeat=lin(2, 1, 1, .045))]),
+                            box("cut", [-.42, y, 0], [.012, .2, .1], C, rotate=[0, 0, 40], mode="sub", repeat=lin(2, 1, 1, .045))]),
              cyl("sleeve", [0, y, 0], .028, .07, C)]
     T = .040
     def disc(n, x, yy, w, h, rz=0, t=T, c=C): return ball(n, [x, yy, 0], [w, h, t], c, rotate=[0, 0, rz], blend=.012)
@@ -491,7 +492,7 @@ def windsock():
               rod("stay_hi", [0, 2.86, 0], top, .014, S_), rod("stay_lo", [0, 2.48, 0], bot, .014, S_), rod("stay_z", [0, 2.70, 0], [at[0], at[1], .232], .012, S_, mirror="z")]
     return "Windsock on a steel pole: tapering open sock in orange and white bands on a mouth ring that swivels", [
         layer("Steel", "steel", pole), layer("Steel_ring", "steel", swivel), layer("Cloth_orange", "cloth", orange, hollow=True), layer("Cloth_white", "cloth", white, hollow=True)], {
-        "setting": ["airport", "farm"], "parts": {"sock": part(["Steel_ring", "Cloth_orange", "Cloth_white"], "spin", [0, 2.7, 0], [0, 1, 0])}}
+        "setting": ["road", "farm"], "parts": {"sock": part(["Steel_ring", "Cloth_orange", "Cloth_white"], "spin", [0, 2.7, 0], [0, 1, 0])}}
 
 
 def band(n, pts, across, w, t, c, k=4):
@@ -507,7 +508,7 @@ def band(n, pts, across, w, t, c, k=4):
 @piece("sandals")
 def sandals():
     # one leather sandal 28 cm: cork footbed on a thin treaded sole, two arched buckled straps, a heel strap
-    K, E, D, S_ = "#c4955f", "#3b2c22", "#8a4f2a", "#c9cbcd"
+    K, E, D, S_ = "#cfa06a", "#4a382c", "#a0603a", "#d4d6d8"
     o = dict(L=.275, wh=.042, wb=.054, tw=.045, tl=.05)
     flat = [(-.16, .034), (-.05, .032), (.04, .028), (.10, .028), (.16, .033)]
     gr = [(-.16, .0), (.09, .0), (.16, .010)]
@@ -518,11 +519,11 @@ def sandals():
         y = .026
         return grp(n, [S("cylinder", "o", [0, y, z], [2*rx, w, 2*h], D, axis="z", round=.04), S("cylinder", "i", [0, y, z], [2*rx-.010, .2, 2*h-.010], D, axis="z", mode="sub"),
                        bx("up", -.1, .1, .027, .3, z-.05, z+.05, D, mode="intersect")])
-    straps = [arch("toes", .060, .040, .057, .054), arch("instep", -.006, .042, .052, .066)]
+    straps = [arch("toes", .060, .046, .057, .054), arch("instep", -.006, .048, .052, .066)]
     def buckle(n, z, rx, h, a):
         x, y = rx*sn(a), .026+h*cs(a)
         tx, ty = rx*cs(a), -h*sn(a); ang = math.degrees(math.atan2(ty, tx))
-        frame = grp(n, [bx("o", -.011, .011, -.0035, .0035, -.015, .015, S_, round=.3), bx("i", -.0055, .0055, -.02, .02, -.0085, .0085, S_, mode="sub"), rod("pin", [-.011, .002, 0], [.007, .003, 0], .0022, S_)],
+        frame = grp(n, [bx("o", -.009, .009, -.003, .003, -.014, .014, S_, round=.3), bx("i", -.0045, .0045, -.02, .02, -.008, .008, S_, mode="sub"), rod("pin", [-.011, .002, 0], [.007, .003, 0], .0022, S_)],
                     at=[x*1.015, y+.001, z], rotate=[0, 0, round(ang, 2)])
         tab = box(n+"_tab", [x*1.0+tx/math.hypot(tx, ty)*.014, y+ty/math.hypot(tx, ty)*.014, z], [.022, .006, .019], D, rotate=[0, 0, round(ang, 2)], round=.3)
         return frame, tab
@@ -538,13 +539,14 @@ def sandals():
 @piece("ballet_slippers")
 def ballet_slippers():
     # one satin pointe shoe 25 cm: slim, flat-ended toe box, low vamp, two ribbons; +z is the toe
-    P_, D, S_, I = "#f8d3cd", "#eeb5b0", "#cfa582", "#f6ddd0"
-    prof = [[.008, -.125], [.024, -.119], [.031, -.100], [.031, -.070], [.028, -.020], [.031, .035], [.032, .065], [.029, .095], [.0235, .116], [.021, .125]]
+    P_, D, S_, I = "#ffdcd6", "#f4bab6", "#cfa582", "#fbe6da"
+    prof = [[.006, -.127], [.019, -.121], [.028, -.106], [.0315, -.080], [.0285, -.025], [.031, .030], [.0315, .058], [.028, .088], [.022, .112], [.0185, .125]]
     form = lambda n, pr, c, **k: lathe(n, [0, .030, 0], pr, c, axis="z", **k)
     body = grp("shoe", [form("o", prof, P_), bx("sole_cut", -.1, .1, -.1, .007, -.2, .2, P_, mode="sub", blend=.006), bx("toe_end", -.1, .1, -.1, .2, .122, .3, P_, mode="sub", blend=.006),
                         form("in", [[.004, -.119], [.020, -.112], [.027, -.095], [.027, -.070], [.024, -.020], [.026, .030], [.020, .070]], I, mode="sub"),
-                        ball("mouth", [0, .066, -.040], [.049, .062, .160], I, mode="sub", blend=.004)])
-    rim_pts = [(0, .044, .036), (.017, .049, .020), (.0235, .050, -.020), (.0245, .052, -.070), (.020, .056, -.105), (0, .058, -.118), (-.020, .056, -.105), (-.0245, .052, -.070), (-.0235, .050, -.020), (-.017, .049, .020), (0, .044, .036)]
+                        ball("mouth", [0, .066, -.040], [.049, .062, .160], I, mode="sub", blend=.004),
+                        ball("waist", [0, .072, -.040], [.20, .056, .130], P_, mode="sub", blend=.008)])
+    rim_pts = [(0, .045, .036), (.017, .050, .018), (.0255, .044, -.030), (.0255, .046, -.060), (.022, .054, -.100), (0, .058, -.119), (-.022, .054, -.100), (-.0255, .046, -.060), (-.0255, .044, -.030), (-.017, .050, .018), (0, .045, .036)]
     rim = fine("binding", [spl("r", [[x, y, z, .0028] for x, y, z in rim_pts], D)], 10)
     tie = fine("tie", [spl("l", [[0, .047, .040, .0022], [.010, .051, .048, .0022], [.018, .052, .040, .0022], [.003, .048, .038, .0022]], D), spl("r", [[0, .047, .040, .0022], [-.010, .051, .048, .0022], [-.018, .052, .040, .0022], [-.003, .048, .038, .0022]], D),
                        spl("e1", [[0, .047, .040, .0022], [.006, .056, .054, .0022], [.012, .058, .068, .0022]], D), spl("e2", [[0, .047, .040, .0022], [-.006, .056, .054, .0022], [-.012, .058, .068, .0022]], D)], 10)

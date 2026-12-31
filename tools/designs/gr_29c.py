@@ -518,7 +518,7 @@ def cockpit():
     wins = [(-.92, -.06, 2.28, 3.08, .3, 3.0), (.06, .92, 2.28, 3.08, .3, 3.0), (-3, -1.03, 2.27, 3.02, .28, 1.3), (1.03, 3, 2.27, 3.02, .28, 1.3), (-3, -1.2, 2.3, 2.95, -.45, .18), (1.2, 3, 2.3, 2.95, -.45, .18)]
     holes = lambda g: grp("holes", [bx(f"h{i}", w[0]-g, w[1]+g, w[2]-g, w[3]+g, w[4]-g, w[5]+g, D) for i, w in enumerate(wins)], mode="sub")
     wall = grp("wall", [*skin(0, W), grp("hollow", skin(-.14, IN), mode="sub"), holes(0), *cut()])
-    lines = [grp("radome_line", [*skin(.012, LINE), grp("h", skin(-.1, LINE), mode="sub"), bx("slice", -3, 3, -1, 5, 1.8, 1.86, LINE, mode="intersect"), *cut()]),
+    lines = [grp("radome_line", [*skin(.012, LINE), grp("h", skin(-.1, LINE), mode="sub"), bx("slice", -3, 3, -1, 5, 2.16, 2.22, LINE, mode="intersect"), *cut()]),
              grp("frame_line", [*skin(.012, LINE), grp("h", skin(-.1, LINE), mode="sub"), bx("slice", -3, 3, -1, 5, -.75, -.69, LINE, mode="intersect")]),
              grp("rim", [*skin(.02, LINE), grp("h", skin(-.16, LINE), mode="sub"), bx("slice", -3, 3, -1, 5, -1.6, -1.46, LINE, mode="intersect")])]
     glass = [grp("panes", [*skin(-.03, GLASS), grp("h", skin(-.09, GLASS), mode="sub"), grp("clip", [bx(f"c{i}", w[0]-.02, w[1]+.02, w[2]-.02, w[3]+.02, w[4]-.02, w[5]+.02, GLASS) for i, w in enumerate(wins)], mode="intersect")])]
@@ -552,7 +552,7 @@ def swarm():
         k = [S("cylinder", f"band{i}", [0, -.1, z], [dx, w, dy], BK, rotate=[90, 0, 0], round=.4) for i, (z, dx, dy, w) in enumerate(((-2.0, 4.75, 4.3, .9), (-4.1, 4.95, 4.45, 1.1)))]
         k += [E("tail", (0, -.2, -6.6), (3.5, 3.2, 2.4), BK), E("head", (0, -.1, 4.2), (3.5, 3.0, 2.6), BK)]
         for i, (z0, z1) in enumerate(((2.4, 4.4), (1.3, .7), (.3, -2.8))): k += leg(f"leg{i}", [(.6, -.4, z0), (3.3, -1.6, z1)], .72, FZ if i == 1 else BK, mirror="x")
-        w = [grp("wing", [box("oval", [0, 0, -2.8], [2.2, .95, 7.0], WG, round=1)], at=[1.0, 1.6, 1.0], rotate=[4, -23, 9], mirror="x")]
+        w = [grp("wing", [S("cylinder", "oval", [0, 0, -2.8], [2.7, .95, 7.2], WG, round=.6)], at=[1.0, 1.6, 1.0], rotate=[4, -23, 9], mirror="x")]
         e = [E("eye", (1.35, .25, 4.5), (1.35, 2.0, 1.7), "#120c08", mirror="x")]
         return g(n+"y", y), g(n+"k", k), g(n+"w", w), g(n+"e", e)
     rng = np.random.default_rng(7)
