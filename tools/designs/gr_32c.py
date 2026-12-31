@@ -212,7 +212,7 @@ def mozzarella_sticks():
     cheese = grp("pull", [ball("face_a", [0, 0, -.0105], [.019, .019, .009], W), ball("face_b", [0, 0, .0185], [.019, .019, .009], W),
                           rod("string", [-.002, .001, -.011], [-.001, -.003, .019], .0042, W, round_=1, blend=.006), rod("string2", [.005, -.002, -.011], [.004, -.006, .019], .0026, W, round_=1, blend=.004)],
                  at=[.036, r+.001, .030], rotate=[0, 68, 0])
-    tip = ball("cheese_end", P(*(np.array(poses[3][0])+mat(*poses[3][1][:2]) @ [0, 0, L/2-.002])), .0165, W)
+    tip = grp("cheese_end", [cyl("face", [0, 0, 0], .0098, .005, W, axis="z", round=.6)], at=P(*(np.array(poses[3][0])+mat(*poses[3][1][:2]) @ [0, 0, L/2-.0008])), rotate=[round(q, 2) for q in poses[3][1]])
     cup = shell("cup", [[.025, 0], [.029, .004], [.035, .032]], .0038, "#d8cbb8", at=[.052, 0, -.028], floor=.006)
     sauce = [cyl("sauce", [.052, .0155, -.028], .0297, .022, "#b02b18"), ball("swirl", [.052, .026, -.028], [.040, .006, .040], "#bd3520", blend=.003)]
     return "Breaded mozzarella sticks, one pulled apart into a cheese string, with a cup of tomato sauce", [layer("Bread", "bread", sticks+[pull], rough=.8), layer("Cheese", "cheese", [cheese, tip], rough=.45),
@@ -223,9 +223,9 @@ def mozzarella_sticks():
 def popcorn_bucket():
     # bucket 17 cm high, 18 cm across at the rim; popcorn mounded to 23 cm
     rng = random.Random(6); W, S1 = "#f1e5cc", "#d8ab73"
-    prof = [[.064, 0], [.066, .004], [.089, .165]]
+    prof = [[.0655, 0], [.089, .165]]
     body = shell("cup", prof, .0035, W, floor=.008)
-    stripes = grp("stripes", [lathe("skin", [0, 0, 0], [[.0675, .008], [.0891, .158]], S1), lathe("core", [0, 0, 0], [[.0650, .004], [.0874, .162]], S1, mode="sub"),
+    stripes = grp("stripes", [lathe("skin", [0, 0, 0], [[.0675, .008], [.0889, .158]], S1), lathe("core", [0, 0, 0], [[.0645, .004], [.0871, .162]], S1, mode="sub"),
                               box("wedges", [0, .083, 0], [.027, .19, .03], S1, mode="intersect", repeat=rad(9, .078))])
     lip = torus("rim", [0, .165, 0], .0885, .0042, "#fbf4e4")
     foot = torus("foot", [0, .0035, 0], .0645, .0035, "#fbf4e4")
@@ -252,7 +252,7 @@ def cheese_puffs():
     # crooked puffs 6 to 8 cm long, 1.8 cm thick; heap 15 cm
     rng = random.Random(12); specs = []
     for i in range(13):
-        l = rng.uniform(.058, .078); b = rng.uniform(.008, .017)*rng.choice([-1, 1]); r = rng.uniform(.0088, .0102)
+        l = rng.uniform(.058, .078); b = rng.uniform(.004, .011)*rng.choice([-1, 1]); r = rng.uniform(.0088, .0102)
         specs.append([(0, 0, -l/2, r*.85), (b*.8, 0, -l/6, r*1.05), (b*.8, 0, l/6, r), (0, 0, l/2, r*.9)])
     def samples(s):
         q = np.array(s, float)
@@ -301,32 +301,28 @@ def trail_mix():
 
 @piece("beef_jerky")
 def beef_jerky():
-    # strips about 14 x 3.5 cm, 7 mm thick, crossed; 17 cm over all
-    rng = random.Random(10); t = .0034
-    def outline(l, w):
-        zs = np.linspace(-l/2, l/2, 5)
-        return [(z, w/2*rng.uniform(.72, 1.08), -w/2*rng.uniform(.72, 1.08), rng.uniform(-.0035, .0035)) for z in zs]
-    specs = [outline(rng.uniform(.12, .15), rng.uniform(.032, .040)) for _ in range(6)]
-    lay = [(-.012, -.030, 78), (.006, .030, 104), (-.010, .004, 70), (.004, -.010, 112), (.006, .012, 86), (.0, -.002, 36)]
+    # strips about 14 x 3.3 cm, 7 mm thick, crossed; 17 cm over all
+    rng = random.Random(21); r = .0036
+    specs = []
+    for _ in range(5):
+        l = rng.uniform(.125, .15); wave = [rng.uniform(-.0035, .0035) for _ in range(5)]; lift = [rng.uniform(0, .0012) for _ in range(5)]
+        cords = []
+        for j in range(6):
+            e0, e1 = rng.uniform(0, .010), rng.uniform(0, .010)
+            zs = [-l/2+e0, -l/4, rng.uniform(-.008, .008), l/4, l/2-e1]
+            cords.append([(-.0125+.005*j+wave[i]+rng.uniform(-.0009, .0009), lift[i]+rng.uniform(-.0004, .0006), z) for i, z in enumerate(zs)])
+        specs.append(cords)
+    lay = [(-.016, -.028, 80), (.010, .026, 101), (-.008, .006, 62), (.012, -.006, 118), (.0, .0, 32)]
     items = []
-    for s, (x, z, yaw) in zip(specs, lay):
-        cl = [[sh+u, 0, zz, t] for zz, a, b, sh in [tuple(np.array(p)+(np.array(q)-p)*f) for p, q in zip(np.array(s), np.array(s)[1:]) for f in np.linspace(0, 1, 7)] for u in np.linspace(b+t, a-t, 6)]
-        items.append((cl, x, z, yaw, list(range(-12, 13, 2))))
+    for cords, (x, z, yaw) in zip(specs, lay):
+        cl = [[*(np.array(a)+(np.array(b)-a)*f), r] for c in cords for a, b in zip(np.array(c), np.array(c)[1:]) for f in np.linspace(0, 1, 7)]
+        items.append((cl, x, z, yaw, list(range(-12, 13, 3))))
     kids = []
-    for i, (s, pose) in enumerate(zip(specs, heap(items, .0012, w=.04, reach=.035))):
-        C = ["#84301f", "#943a24", "#74251b"][i % 3]; D = "#4a120e"
-        body = []
-        for j, (p, q) in enumerate(zip(s, s[1:])):
-            # one trapezoid piece per stretch, drawn in the outline plane and laid flat
-            pts = [(p[3]+p[2], -p[0]+.001), (p[3]+p[1], -p[0]+.001), (q[3]+q[1], -q[0]-.001), (q[3]+q[2], -q[0]-.001)]
-            body.append(grp(f"seg{j}", [poly("p", [pts[3], pts[2], pts[1], pts[0]], -t, t, C, soft=.0015)], rotate=[-90, 0, 0], blend=.0015))
-        for k in range(3):
-            x = -.009+.009*k+rng.uniform(-.002, .002); l = (s[-1][0]-s[0][0])*rng.uniform(.28, .4); z = rng.uniform(-.025, .025)
-            body.append(rod(f"grain{k}", [x, t+.0008, z-l/2], [x+rng.uniform(-.006, .006), t+.0008, z+l/2], .0017, D, round_=1, mode="sub", blend=.0015))
-        for k in range(9):
-            body.append(ball(f"knot{k}", P(rng.uniform(-.011, .011), t*.6, rng.uniform(-.05, .05)), [.008, .0035, .014], "#a8492c" if k % 2 else C, blend=.002))
+    for i, (cords, pose) in enumerate(zip(specs, heap(items, .0016, w=.04, reach=.03))):
+        cols = ["#83301f", "#963d26", "#6e2218"]
+        body = [rod(f"cord{j}_{n}", a, b, r, cols[(j*2+i+(n > 1)*(j % 2)) % 3], round_=1, blend=.0026) for j, c in enumerate(cords) for n, (a, b) in enumerate(zip(c, c[1:]))]
         kids.append(put(f"strip{i}", body, pose))
-    return "Crossed strips of dried beef jerky with torn edges and grain", [layer("Beef", "beef", kids, rough=.55)], SURF
+    return "Crossed strips of dried beef jerky with ragged ends and a ridged grain", [layer("Beef", "beef", kids, rough=.45)], SURF
 
 
 @piece("sunflower_seeds")
@@ -350,7 +346,7 @@ def sunflower_seeds():
 @piece("roasted_chestnuts")
 def roasted_chestnuts():
     # nuts 3.6 cm across, 3.2 cm high, heap 11 cm
-    rng = random.Random(16); K = "#dba64a"
+    rng = random.Random(16); K = "#c98f3c"
     prof = [[.0115, 0], [.0172, .005], [.019, .012], [.0165, .022], [.0095, .0295], [.0022, .033]]
     inner = [[r*.9, .0015+h*.9] for r, h in prof]
     shells, kernels, scars = [], [], []
@@ -359,8 +355,12 @@ def roasted_chestnuts():
         body = [lathe("husk", [0, -.016, 0], prof, C), lathe("tuft", [0, -.016, 0], [[.0026, .0315], [.0014, .0365]], "#a98252")]
         k = [lathe("meat", [0, -.016, 0], inner, K)]
         if split:
-            body.append(box("slit", [0, .006, .020], [.044, .0125, .024], C, mode="sub", round=1, rotate=[0, 0, 42]))
-            k += [ball(f"crack{j}", P((j-3)*.0036+(j % 2)*.001, (j-3)*.0032-(j % 2)*.001+.006, .0122-abs(j-3)*.0009), .0062, ["#eec064", "#c98f38"][j % 2], blend=.0012) for j in range(7)]
+            body.append(box("slit", [0, .006, .020], [.040, .0092, .024], C, mode="sub", round=.7, rotate=[0, 0, 42]))
+            for j in range(9):
+                u = (j-4)*.0028; x = u*cs(42)+(j % 2-.5)*.0022*-sn(42); y = .006+u*sn(42)+(j % 2-.5)*.0022*cs(42)
+                rr = float(np.interp(y+.016, [h*.9+.0015 for _, h in prof], [r*.9 for r, _ in prof]))
+                z = math.sqrt(max(rr*rr-x*x, 1e-6))-.0009
+                k.append(ball(f"crack{j}", P(x, y, z), .0048, ["#e3ac52", "#b9812f", "#cf9540"][j % 3], blend=.0007))
         base = [ball("scar", [0, -.0152, 0], [.0232, .0028, .0232], "#c9a06a")]
         for store, sh, nm in ((shells, body, "s"), (kernels, k, "k"), (scars, base, "b")):
             store.append(grp(f"{nm}{i}", sh, at=P(*at), rotate=[tilt, yaw, 0]))

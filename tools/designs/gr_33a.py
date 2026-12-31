@@ -98,7 +98,7 @@ def bowed(sec, y0, L, W, d, total, side, top, dk, pin, gears):
     wood = [hollow_body(sec, L, W, y0, d, .008*u, side, top, arch=0 if gears else .014*u, m=2 if gears else 3)]
     fx, fz = W*.50, d+(.001 if gears else .008*u)
     for s in (-1, 1):
-        wood.append(fhole(f"fhole{s}", [(s*fx*.72, y0+L*.54), (s*fx*.93, y0+L*.50), (s*fx*.96, y0+L*.43), (s*fx*1.12, y0+L*.37), (s*fx*1.36, y0+L*.36)], fz, .0048*u) | {"mode": "sub"})
+        wood.append(fhole(f"fhole{s}", [(s*fx*.72, y0+L*.54), (s*fx*.93, y0+L*.50), (s*fx*.96, y0+L*.43), (s*fx*1.12, y0+L*.37), (s*fx*1.36, y0+L*.36)], fz, (.0085 if gears else .0068)*u) | {"mode": "sub"})
     wn = .034*u
     wood += [rod("neck", (0, top_y-.02*u, d*.55), (0, nut, d+.012*u), .016*u, side),
              strip("neck_slab", [(top_y-.035*u, -wn*.55, wn*.55), (nut, -wn*.42, wn*.42)], d*.5, d+.02*u, side),
@@ -285,10 +285,10 @@ def sitar():
     for i, (s, y) in enumerate(((1, 1.14), (-1, 1.16), (1, 1.19))):
         pegs += [rod(f"main{i}", (0, y, .015), (s*.092, y, .015), .0085, D), ball(f"mknob{i}", [s*.10, y, .015], [.028, .034, .034], D)]
     bridge = [bx("bridge", -.045, .045, .125, .150, .046, .09, I, round=.2), bx("tail", -.022, .022, .018, .05, .044, .064, I, round=.3)]
-    st = [[(x*.03, .035, .066), (x*.05, .14, .094), (x*.05, 1.108, .092), (x*.03, 1.135+.008*i, .045)] for i, x in enumerate(spread(5, 1))]
+    st = [[(x*.04, .035, .066), (x*.066, .14, .094), (x*.066, 1.108, .092), (x*.03, 1.135+.008*i, .045)] for i, x in enumerate(spread(5, 1))]
     return "Sitar 1.22 m: gourd body with flower inlays, wide neck with arched metal frets, small second gourd behind the top, eight side pegs and three main pegs, five strings", [
         layer("Wood", "wood", [gourd, face, *neck, *top_gourd, *pegs], finish="varnished", hollow=True), layer("Bone", "bone", [rim, *inlay, *bridge], rough=.4),
-        layer("Steel", "steel", [strings("strings", st, .0022, "#dfe3e8"), grp("frets", frets)])]
+        layer("Steel", "steel", [strings("strings", st, .0016, "#dfe3e8"), grp("frets", frets)])]
 
 @piece("bass_guitar")
 def bass_guitar():
@@ -379,7 +379,7 @@ def blacks(x0, n, pitch, y0, y1, z0, z1, c):
 @piece("grand_piano")
 def grand_piano():
     # baby grand 1.50 m wide, 2.0 m long, rim top at 1.00 m, lid propped open
-    BK, BK2, GOLD, IV = "#38373e", "#4c4b53", "#c9a04c", "#f2eee2"
+    BK, BK2, GOLD, IV = "#4a4952", "#63626c", "#c9a04c", "#f2eee2"
     Z0 = .70   # front of the case (behind the keys)
     plan = curve([(0, .75), (.30, .75), (.55, .72), (.80, .55), (1.00, .36), (1.22, .27), (1.45, .245), (1.62, .17), (1.70, .06)], 2)
     def plate(n, m, y0, y1, c, d0=None, d1=None, **k):
@@ -444,7 +444,7 @@ def electric_keyboard():
 @piece("bow_compound")
 def bow_compound():
     # compound bow 95 cm, standing in the x-y plane; the string side at +x, the grip curving to -x
-    OL, OL2, BK, ST = "#8a6f48", "#6e5636", "#2b2a2c", "#b0322a"
+    OL, OL2, BK, ST = "#b8955e", "#96754a", "#3c3b40", "#b0322a"
     def half(n, s):
         def p(x, y): return (x, .475+s*y, 0)
         outer = [(-.115, 0), (-.075, .05), (-.075, .12), (-.115, .19), (-.125, .25), (-.09, .30)]
@@ -480,8 +480,8 @@ def fencing_foil():
     pommel = [lathe("pommel", [0, 0, 0], [[.013, 0], [.020, .006], [.020, .035], [.014, .05]], SV2), cyl("cap", [0, .052, 0], .015, .012, SV, round=.3)]
     grip = [lathe("grip", [0, 0, 0], [[.015, .055], [.019, .08], [.017, .13], [.020, .185], [.018, .20]], RD),
             grp("wraps", [torus("w", [0, .128, 0], .019, .0022, RD)], mode="seam", blend=.0025, repeat=lin(1, 8, 1, 0, .015, 0))]
-    bell = grp("bell", [lathe("cup", [0, 0, 0], [[.066, .205], [.064, .222], [.052, .244], [.032, .257], [.008, .262]], SV),
-                        lathe("in", [0, 0, 0], [[.060, .19], [.058, .221], [.047, .239], [.029, .250], [.008, .254]], SV2, mode="sub")])
+    bell = grp("bell", [lathe("cup", [0, 0, 0], [[.078, .205], [.075, .225], [.061, .251], [.038, .266], [.008, .272]], SV),
+                        lathe("in", [0, 0, 0], [[.072, .19], [.069, .224], [.056, .246], [.035, .259], [.008, .264]], SV2, mode="sub")])
     blade = [cyl("pad", [0, .212, 0], .030, .012, SV2, round=.3), cyl("tang", [0, .235, 0], .010, .08, SV), rod("collar", (0, .258, 0), (0, .30, 0), .0095, SV2),
              box("blade", [0, .69, 0], [.0125, .80, .0105], SV, cone=.12), ball("button", [0, 1.094, 0], [.016, .018, .016], SV2)]
     return "Fencing foil 1.1 m: slim square blade with a button tip, round bell guard, red wrapped grip and pommel", [
@@ -495,35 +495,37 @@ def fencing_mask():
     def egg(n, g, c, **k): return ball(n, [0, cy, cz], [.222+2*g, .262+2*g, .250+2*g], c, **k)
     wires = grp("wires", [bx("v", -.0022, .0022, cy-.16, cy+.16, cz-.2, cz+.2, MS, repeat=lin(17, 1, 1, .0142, 0, 0)),
                           bx("h", -.13, .13, cy-.0022, cy+.0022, cz-.2, cz+.2, MS, repeat=lin(1, 19, 1, 0, .0145, 0))], mode="intersect")
-    mesh = grp("mesh", [egg("o", 0, MS), egg("i", -.0055, MS, mode="sub"), wires, bx("front", -.2, .2, .105, .5, -.028, .2, MS, mode="intersect")])
-    crown = grp("crown", [egg("o", 0, BK), egg("i", -.0055, BK, mode="sub"), bx("back", -.2, .2, .245, .5, -.2, -.022, BK, mode="intersect")])
+    mesh = grp("mesh", [egg("o", 0, MS), egg("i", -.0055, MS, mode="sub"), wires, bx("front", -.2, .2, .085, .5, -.028, .2, MS, mode="intersect")])
+    crown = grp("crown", [egg("o", 0, "#55585f"), egg("i", -.0055, "#3a3c42", mode="sub"), bx("back", -.2, .2, .245, .5, -.2, -.022, BK, mode="intersect")])
     rim = grp("rim", [egg("o", .006, BK), egg("i", -.008, BK, mode="sub"), bx("slab", -.2, .2, .09, .5, -.036, -.012, BK, mode="intersect")])
-    chin = grp("chin_rim", [egg("o", .005, BK), egg("i", -.008, BK, mode="sub"), bx("slab", -.2, .2, .098, .116, -.036, .2, BK, mode="intersect")])
-    sides = grp("side", [egg("o", .001, W), egg("i", -.010, W2, mode="sub"), bx("zone", -.2, .2, .06, .235, -.2, -.03, W, mode="intersect")])
-    bib = grp("bib", [lathe("o", [0, 0, .012], [[.092, 0], [.112, .018], [.112, .075], [.103, .132]], W), lathe("i", [0, 0, .012], [[.080, -.02], [.099, .018], [.099, .08], [.090, .15]], W2, mode="sub"),
-                      bx("low_back", -.2, .2, -.05, .06, -.2, -.02, W2, mode="sub"),
-                      grp("stitch", [torus("s", [0, .045, .012], .114, .0032, W2)], mode="seam", blend=.003)], blend=.004)
+    chin = grp("chin_rim", [egg("o", .005, BK), egg("i", -.008, BK, mode="sub"), bx("slab", -.2, .2, .082, .100, -.036, .2, BK, mode="intersect")])
+    sides = grp("side", [egg("o", .001, W), egg("i", -.010, W2, mode="sub"), bx("zone", -.2, .2, .09, .235, -.2, -.03, W, mode="intersect")])
+    def pod(n, g, c, **k): return ball(n, [0, .125, .002], [.238+2*g, .200+2*g, .262+2*g], c, **k)
+    bib = grp("bib", [pod("o", 0, W), grp("under", [pod("i", -.012, W2), bx("low", -.2, .2, -.1, .09, -.2, .2, W2, mode="intersect")], mode="sub"), egg("face", -.004, W2, mode="sub"),
+                      bx("top", -.2, .2, .133, .5, -.2, .2, W, mode="sub"), bx("neck_hole", -.075, .075, -.1, .2, -.2, .035, W2, mode="sub"),
+                      grp("stitch", [bx("s", -.2, .2, .082, .087, -.2, .2, W2)], mode="seam", blend=.004)])
     brass = [ball("rivet_%d" % i, [s*.108, y, -.028], [.014, .014, .014], "#b9bcc2") for i, (s, y) in enumerate(((1, .19), (-1, .19), (1, .24), (-1, .24)))]
     strap = [grp("strap", [egg("o", .004, BK), egg("i", -.01, BK, mode="sub"), bx("band", -.015, .015, .15, .5, -.2, -.02, BK, mode="intersect")]),
              grp("band", [egg("o", .003, BK), egg("i", -.01, BK, mode="sub"), bx("slab", -.2, .2, .215, .24, -.2, -.02, BK, mode="intersect")])]
     return "Fencing mask 34 cm: rounded wire mesh face with a black rim, white padded bib, white side flaps and back straps", [
         layer("Steel", "steel", [mesh, crown]+brass, rough=.4, metal=.7), layer("Leather", "leather", [rim, chin]+strap), layer("Canvas", "canvas", [bib, sides])], {
-        "mount": "surface", "worn": {"fits": "head", "at": [0, .14, -.02], "size": .19}}
+        "mount": "surface", "sockets": {"worn": {"fits": "head", "at": [0, .14, -.02], "size": .19}}}
 
 @piece("karate_belt")
 def karate_belt():
     # tied black belt lying as a loop, 52 cm across; band 4.5 cm high, 1 cm thick
-    C, C2, W = "#2a2a2e", "#37373d", "#efece4"
-    loop = grp("loop", [S("cylinder", "o", [0, .024, 0], [.46, .046, .32], C, round=.15), S("cylinder", "i", [0, .024, 0], [.438, .2, .298], C, mode="sub"),
-                        grp("stitch", [bx("line", -.3, .3, .0225, .0255, -.2, .2, C2)], mode="seam", blend=.002)])
+    C, C2, W = "#3c3c45", "#4d4d57", "#efece4"
+    loop = grp("loop", [S("cylinder", "o", [0, .025, 0], [.46, .048, .32], C, round=.15), S("cylinder", "i", [0, .025, 0], [.420, .2, .280], C, mode="sub"),
+                        grp("stitch", [bx("line", -.3, .3, .0225, .0275, -.2, .2, C2)], mode="seam", blend=.004)])
     knot = grp("knot", [bx("core", -.036, .036, .004, .052, .138, .186, C, round=.45),
                         box("cross", [0, .031, .180], [.085, .024, .022], C2, rotate=[0, 0, 32], round=.45),
                         box("under", [-.004, .026, .178], [.09, .020, .018], C, rotate=[0, 0, -28], round=.45),
                         box("loop_l", [-.036, .026, .162], [.026, .048, .042], C, rotate=[0, 25, 0], round=.45), box("loop_r", [.036, .026, .162], [.026, .048, .042], C, rotate=[0, -25, 0], round=.45)])
+    knot = grp("knot_big", [grp("knot_shift", [knot], at=[0, -.028, -.165])], at=[0, .040, .172], size=1.6)
     def tail(n, x1, z1, stripe):
         x0, z0 = 0, .172; ln = math.hypot(x1-x0, z1-z0); a = math.degrees(math.atan2(x1-x0, z1-z0))
-        k = [bx("t", -.0225, .0225, 0, .012, 0, ln, C, round=.3)]
-        return grp(n, k, at=[x0, 0, z0], rotate=[0, round(a, 3), 0]), grp(n+"_bar", [bx("bar", -.0235, .0235, -.0005, .0135, ln-.075, ln-.03, W, round=.15)], at=[x0, 0, z0], rotate=[0, round(a, 3), 0])
+        k = [bx("t", -.027, .027, 0, .014, 0, ln, C, round=.3)]
+        return grp(n, k, at=[x0, 0, z0], rotate=[0, round(a, 3), 0]), grp(n+"_bar", [bx("bar", -.028, .028, -.0005, .0155, ln-.075, ln-.03, W, round=.15)], at=[x0, 0, z0], rotate=[0, round(a, 3), 0])
     tl, bl = tail("tail_l", -.19, .295, True); tr, _ = tail("tail_r", .17, .315, False)
     drop = [rod("drop_l", (-.012, .03, .182), (-.055, .007, .215), .010, C), rod("drop_r", (.012, .03, .182), (.052, .007, .22), .010, C)]
     return "Black karate belt laid as a loop, tied in a flat knot at the front, two tails with a white grade bar", [
@@ -562,6 +564,6 @@ def skate_park():
     top = [bx("ledge_top", -.68, .48, .37, .42, -.68, .08, WOOD, round=.02), rod("ledge_edge", (-.68, .41, .08), (.48, .41, .08), .028, ST)]
     return "Skate park on one concrete slab: quarter pipe with deck and coping, a bank ramp with deck and guard rails, a low ledge box and a grind rail", [
         layer("Concrete", "concrete", slab), layer("Lumber", "lumber", [body_l, bank, *funbox], finish="painted", hollow=True),
-        layer("Plywood", "plywood", [skin_l, deck_l, *skin_r, top[0]]), layer("Steel", "steel", [cope_l, *lip, *rails, top[1]], finish="painted", hollow=True)], {"setting": ["park", "street"]}
+        layer("Plywood", "plywood", [skin_l, deck_l, *skin_r, top[0]]), layer("Steel", "steel", [cope_l, *lip, *rails, top[1]], finish="painted", hollow=True)], {"setting": ["street"]}
 
 run(__file__)
