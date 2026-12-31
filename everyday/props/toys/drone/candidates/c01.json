@@ -1,0 +1,1086 @@
+{
+ "about": "Grey quadcopter drone: rounded hull, four arms with motors and two-blade rotors, landing skids, camera underneath",
+ "tags": {
+  "schema": 1,
+  "is": "drone",
+  "aka": [
+   "quadcopter"
+  ],
+  "mount": "ground",
+  "layers": {
+   "Plastic": {
+    "material": "plastic",
+    "hollow": true
+   },
+   "Plastic_motors": {
+    "material": "plastic"
+   },
+   "Plastic_red": {
+    "material": "plastic"
+   },
+   "Plastic_skid": {
+    "material": "plastic"
+   },
+   "Plastic_camera": {
+    "material": "plastic"
+   },
+   "Clear_glass": {
+    "material": "clear_glass"
+   },
+   "Plastic_prop_1": {
+    "material": "plastic"
+   },
+   "Plastic_prop_2": {
+    "material": "plastic"
+   },
+   "Plastic_prop_3": {
+    "material": "plastic"
+   },
+   "Plastic_prop_4": {
+    "material": "plastic"
+   }
+  },
+  "parts": {
+   "prop_1": {
+    "layers": [
+     "Plastic_prop_1"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.125,
+     0.161,
+     0.115
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "prop_2": {
+    "layers": [
+     "Plastic_prop_2"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.125,
+     0.161,
+     0.115
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "prop_3": {
+    "layers": [
+     "Plastic_prop_3"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.125,
+     0.161,
+     -0.115
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   },
+   "prop_4": {
+    "layers": [
+     "Plastic_prop_4"
+    ],
+    "joint": "spin",
+    "pivot": [
+     -0.125,
+     0.161,
+     -0.115
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "hull",
+     "points": [
+      [
+       0.0,
+       0.115,
+       -0.055,
+       0.034
+      ],
+      [
+       0.0,
+       0.119,
+       0.0,
+       0.045
+      ],
+      [
+       0.0,
+       0.115,
+       0.06,
+       0.028
+      ]
+     ],
+     "color": "#8d9298",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "waist",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.1125,
+      0.0
+     ],
+     "size": [
+      0.09,
+      0.045,
+      0.1
+     ],
+     "color": "#8d9298",
+     "round": 0.6,
+     "blend": 0.02
+    },
+    {
+     "name": "arm1",
+     "points": [
+      [
+       0.025,
+       0.115,
+       0.025,
+       0.022
+      ],
+      [
+       0.08,
+       0.119,
+       0.075,
+       0.014
+      ],
+      [
+       0.125,
+       0.119,
+       0.115,
+       0.013
+      ]
+     ],
+     "color": "#8d9298",
+     "blend": 0.02,
+     "curvature": 1
+    },
+    {
+     "name": "arm2",
+     "points": [
+      [
+       -0.025,
+       0.115,
+       0.025,
+       0.022
+      ],
+      [
+       -0.08,
+       0.119,
+       0.075,
+       0.014
+      ],
+      [
+       -0.125,
+       0.119,
+       0.115,
+       0.013
+      ]
+     ],
+     "color": "#8d9298",
+     "blend": 0.02,
+     "curvature": 1
+    },
+    {
+     "name": "arm3",
+     "points": [
+      [
+       0.025,
+       0.115,
+       -0.025,
+       0.022
+      ],
+      [
+       0.08,
+       0.119,
+       -0.075,
+       0.014
+      ],
+      [
+       0.125,
+       0.119,
+       -0.115,
+       0.013
+      ]
+     ],
+     "color": "#8d9298",
+     "blend": 0.02,
+     "curvature": 1
+    },
+    {
+     "name": "arm4",
+     "points": [
+      [
+       -0.025,
+       0.115,
+       -0.025,
+       0.022
+      ],
+      [
+       -0.08,
+       0.119,
+       -0.075,
+       0.014
+      ],
+      [
+       -0.125,
+       0.119,
+       -0.115,
+       0.013
+      ]
+     ],
+     "color": "#8d9298",
+     "blend": 0.02,
+     "curvature": 1
+    }
+   ]
+  },
+  {
+   "name": "Plastic_motors",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "motor1",
+     "brush": "cylinder",
+     "at": [
+      0.125,
+      0.127,
+      0.115
+     ],
+     "size": [
+      0.038,
+      0.036,
+      0.038
+     ],
+     "color": "#4a4d53",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "spindle1",
+     "brush": "cylinder",
+     "at": [
+      0.125,
+      0.151,
+      0.115
+     ],
+     "size": [
+      0.01,
+      0.016,
+      0.01
+     ],
+     "color": "#4a4d53",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "motor2",
+     "brush": "cylinder",
+     "at": [
+      -0.125,
+      0.127,
+      0.115
+     ],
+     "size": [
+      0.038,
+      0.036,
+      0.038
+     ],
+     "color": "#4a4d53",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "spindle2",
+     "brush": "cylinder",
+     "at": [
+      -0.125,
+      0.151,
+      0.115
+     ],
+     "size": [
+      0.01,
+      0.016,
+      0.01
+     ],
+     "color": "#4a4d53",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "motor3",
+     "brush": "cylinder",
+     "at": [
+      0.125,
+      0.127,
+      -0.115
+     ],
+     "size": [
+      0.038,
+      0.036,
+      0.038
+     ],
+     "color": "#4a4d53",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "spindle3",
+     "brush": "cylinder",
+     "at": [
+      0.125,
+      0.151,
+      -0.115
+     ],
+     "size": [
+      0.01,
+      0.016,
+      0.01
+     ],
+     "color": "#4a4d53",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "motor4",
+     "brush": "cylinder",
+     "at": [
+      -0.125,
+      0.127,
+      -0.115
+     ],
+     "size": [
+      0.038,
+      0.036,
+      0.038
+     ],
+     "color": "#4a4d53",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "spindle4",
+     "brush": "cylinder",
+     "at": [
+      -0.125,
+      0.151,
+      -0.115
+     ],
+     "size": [
+      0.01,
+      0.016,
+      0.01
+     ],
+     "color": "#4a4d53",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_red",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "led1",
+     "brush": "sphere",
+     "at": [
+      0.12,
+      0.10700000000000001,
+      0.1104
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "color": "#c4342c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "led2",
+     "brush": "sphere",
+     "at": [
+      -0.12,
+      0.10700000000000001,
+      0.1104
+     ],
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "color": "#c4342c",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_skid",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "skid",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "mirror": "x",
+     "children": [
+      {
+       "name": "skid0",
+       "brush": "cylinder",
+       "from": [
+        0.03,
+        0.1,
+        0.045
+       ],
+       "to": [
+        0.06463,
+        0.02767,
+        0.06808
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid1",
+       "brush": "cylinder",
+       "from": [
+        0.06463,
+        0.02767,
+        0.06808
+       ],
+       "to": [
+        0.06916,
+        0.01819,
+        0.06955
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid2",
+       "brush": "cylinder",
+       "from": [
+        0.06916,
+        0.01819,
+        0.06955
+       ],
+       "to": [
+        0.07241,
+        0.01142,
+        0.06702
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid3",
+       "brush": "cylinder",
+       "from": [
+        0.07241,
+        0.01142,
+        0.06702
+       ],
+       "to": [
+        0.07435,
+        0.00735,
+        0.06051
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid4",
+       "brush": "cylinder",
+       "from": [
+        0.07435,
+        0.00735,
+        0.06051
+       ],
+       "to": [
+        0.075,
+        0.006,
+        0.05
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid5",
+       "brush": "cylinder",
+       "from": [
+        0.075,
+        0.006,
+        0.05
+       ],
+       "to": [
+        0.075,
+        0.006,
+        -0.05
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid6",
+       "brush": "cylinder",
+       "from": [
+        0.075,
+        0.006,
+        -0.05
+       ],
+       "to": [
+        0.07435,
+        0.00735,
+        -0.06051
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid7",
+       "brush": "cylinder",
+       "from": [
+        0.07435,
+        0.00735,
+        -0.06051
+       ],
+       "to": [
+        0.07241,
+        0.01142,
+        -0.06702
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid8",
+       "brush": "cylinder",
+       "from": [
+        0.07241,
+        0.01142,
+        -0.06702
+       ],
+       "to": [
+        0.06916,
+        0.01819,
+        -0.06955
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid9",
+       "brush": "cylinder",
+       "from": [
+        0.06916,
+        0.01819,
+        -0.06955
+       ],
+       "to": [
+        0.06463,
+        0.02767,
+        -0.06808
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      },
+      {
+       "name": "skid10",
+       "brush": "cylinder",
+       "from": [
+        0.06463,
+        0.02767,
+        -0.06808
+       ],
+       "to": [
+        0.03,
+        0.1,
+        -0.045
+       ],
+       "radius": 0.0065,
+       "color": "#4a4d53",
+       "round": 1,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_camera",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "yoke",
+     "brush": "cube",
+     "at": [
+      0.0,
+      0.0775,
+      0.045
+     ],
+     "size": [
+      0.024,
+      0.035,
+      0.02
+     ],
+     "color": "#4a4d53",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "head",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.05500000000000001,
+      0.052
+     ],
+     "size": [
+      0.05,
+      0.044,
+      0.046
+     ],
+     "color": "#4a4d53",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "barrel",
+     "brush": "cylinder",
+     "at": [
+      0,
+      0.05500000000000001,
+      0.078
+     ],
+     "size": [
+      0.03,
+      0.018,
+      0.03
+     ],
+     "color": "#232428",
+     "round": 0.2,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  },
+  {
+   "name": "Clear_glass",
+   "roughness": 0.08,
+   "metallic": 0.1,
+   "shapes": [
+    {
+     "name": "lens",
+     "brush": "sphere",
+     "at": [
+      0,
+      0.05500000000000001,
+      0.087
+     ],
+     "size": [
+      0.018,
+      0.018,
+      0.008
+     ],
+     "color": "#33465a",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic_prop_1",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "prop",
+     "at": [
+      0.125,
+      0.161,
+      0.115
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      25,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        -0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        -9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.013,
+        0.018
+       ],
+       "color": "#232428",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_prop_2",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "prop",
+     "at": [
+      -0.125,
+      0.161,
+      0.115
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -35,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        -0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        -9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.013,
+        0.018
+       ],
+       "color": "#232428",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_prop_3",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "prop",
+     "at": [
+      0.125,
+      0.161,
+      -0.115
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      -35,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        -0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        -9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.013,
+        0.018
+       ],
+       "color": "#232428",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Plastic_prop_4",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "prop",
+     "at": [
+      -0.125,
+      0.161,
+      -0.115
+     ],
+     "blend": 0,
+     "rotate": [
+      0,
+      25,
+      0
+     ],
+     "children": [
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "blade",
+       "brush": "cube",
+       "at": [
+        -0.043,
+        0,
+        0
+       ],
+       "size": [
+        0.08,
+        0.006,
+        0.019
+       ],
+       "color": "#232428",
+       "round": 0.6,
+       "blend": 0,
+       "rotate": [
+        -9,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "boss",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.018,
+        0.013,
+        0.018
+       ],
+       "color": "#232428",
+       "round": 0.3,
+       "blend": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

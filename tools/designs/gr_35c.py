@@ -115,13 +115,13 @@ def stem(n, pts, r0, r1, c=G2, m=2):
 # ------------------------------------------------------------------ hydrangea
 def mophead(n, at, R, c, body, lean, q):
     kids = [ball("body", [0, 0, 0], [R*1.62, R*1.42, R*1.62], body)]
-    N = 14
+    N = 10
     for i in range(N):
         ny = 1 - (i + .5)/N*1.5; rr = math.sqrt(max(0, 1-ny*ny)); a = i*2.39996
         nv = [rr*math.sin(a), ny, rr*math.cos(a)]
-        p = [nv[0]*R*.88, nv[1]*R*.76, nv[2]*R*.88]
+        p = [nv[0]*R*.83, nv[1]*R*.72, nv[2]*R*.83]
         tilt = math.degrees(math.acos(ny)); sp = q.uniform(0, 90); col = c[i % len(c)]
-        cross = [ball("a", [0, 0, 0], [R*.96, R*.18, R*.48], col, rotate=[0, sp, 0]), ball("b", [0, 0, 0], [R*.48, R*.18, R*.96], col, rotate=[0, sp, 0])]
+        cross = [ball("a", [0, 0, 0], [R*1.14, R*.22, R*.60], col, rotate=[0, sp, 0]), ball("b", [0, 0, 0], [R*.60, R*.22, R*1.14], col, rotate=[0, sp, 0])]
         kids.append(turned(f"floret{i}", cross, p, [tilt, math.degrees(a), 0]))
     return turned(n, kids, at, lean)
 
@@ -135,9 +135,9 @@ def hydrangea():
     fl, lf = [], []
     for i, (x, y, z, (c, b)) in enumerate(heads):
         fl.append(mophead(f"head{i}", [x, y, z], .108, c, b, [z*90, 0, -x*80], q))
-        lf.append(stem(f"stem{i}", [(x*.1, .02, z*.1), (x*.5, y*.55, z*.5), (x, y-.03, z)], .010, .007))
-    for i in range(9):
-        ring = i % 3; a = i*TAU/9*1.0 + ring*.1
+        lf.append(stem(f"stem{i}", [(x*.1, .02, z*.1), (x*.5, y*.55, z*.5), (x, y-.03, z)], .010, .007, m=1))
+    for i in range(8):
+        ring = i % 3; a = i*TAU/8*1.0 + ring*.1
         yaw = math.degrees(a) + q.uniform(-8, 8)
         r0, y, el, L = [(.20, .11, 4, .21), (.14, .20, 20, .20), (.08, .16, 34, .22)][ring]
         base = [r0*sn(yaw), y, r0*cs(yaw)]
@@ -155,6 +155,10 @@ def peony_bloom(n, at, rot, s, q):
                                                       (3, .008, .014, 72, .048, .064, MID)]):
         for i in range(num):
             yaw = i*360/num + ring*27 + q.uniform(-7, 7)
+            if ring:
+                v = way(yaw, el)
+                k.append(ball(f"p{ring}_{i}", [r0*s*sn(yaw) + v[0]*L*s*.45, y*s + v[1]*L*s*.45, r0*s*cs(yaw) + v[2]*L*s*.45], [W*s*.82, .017*s, L*s*.92], c, rotate=[-el, yaw, 0]))
+                continue
             k.append(spoon(f"p{ring}_{i}", [r0*s*sn(yaw), y*s, r0*s*cs(yaw)], yaw, el + q.uniform(-4, 4), L*s, W*s, .022*s, c, notch=False, roll=q.uniform(-10, 10)))
     k.append(ball("heart", [0, .028*s, 0], [.026*s, .052*s, .026*s], "#f2b03c"))
     return turned(n, k, at, rot)
@@ -177,13 +181,13 @@ def peony():
     fl, lf = [], []
     for i, (at, rot, s) in enumerate(heads):
         fl.append(peony_bloom(f"bloom{i}", at, rot, s, q))
-        lf.append(stem(f"stem{i}", [(at[0]*.12, .02, at[2]*.12), (at[0]*.55, at[1]*.6, at[2]*.55-.01), (at[0], at[1]+.008, at[2]-.008)], .010, .009))
+        lf.append(stem(f"stem{i}", [(at[0]*.12, .02, at[2]*.12), (at[0]*.55, at[1]*.6, at[2]*.55-.01), (at[0], at[1]+.008, at[2]-.008)], .010, .009, m=1))
     bud = (.27, .55, -.04)
-    lf.append(stem("bud_stem", [(.02, .02, -.02), (.16, .36, -.06), bud], .008, .006))
+    lf.append(stem("bud_stem", [(.02, .02, -.02), (.16, .36, -.06), bud], .008, .006, m=1))
     fl += [ball("bud", [bud[0], bud[1]+.022, bud[2]], [.05, .056, .05], "#ee80a8")]
     lf += [spoon(f"sepal{i}", [bud[0], bud[1]-.006, bud[2]], i*120+20, 62, .048, .034, .016, G) for i in range(3)]
-    for i in range(7):
-        yaw = i*360/7 + (i % 2)*9; low = i % 2
+    for i in range(6):
+        yaw = i*360/6 + (i % 2)*9; low = i % 2
         y = .10 if low else .20; r = .08 if low else .05
         base = [r*sn(yaw), y, r*cs(yaw)]
         lf.append(rod(f"ls{i}", [0, .02, 0], base, .0055, G2, round_=1))
@@ -195,12 +199,12 @@ def peony():
 # ------------------------------------------------------------------ chrysanthemum
 def mum(n, at, rot, s):
     k = [ball("base", [0, .006*s, 0], [.052*s, .038*s, .052*s], "#e59a12")]
-    for i, (num, r, y, el, L, c) in enumerate([(13, .030, .008, 14, .052, "#f6b51e"), (10, .021, .022, 44, .048, "#fac127"), (7, .010, .032, 70, .038, "#fccb33")]):
+    for i, (num, r, y, el, L, c) in enumerate([(11, .030, .008, 14, .052, "#f6b51e"), (8, .021, .022, 44, .048, "#fac127"), (5, .010, .032, 70, .040, "#fccb33")]):
         for j in range(num):
             az = i*13 + j*360/num
             a = [sn(az)*(r - L*.34*cs(el))*s, (y - L*.34*sn(el))*s, cs(az)*(r - L*.34*cs(el))*s]
             b = [sn(az)*(r + L*.34*cs(el))*s, (y + L*.34*sn(el))*s, cs(az)*(r + L*.34*cs(el))*s]
-            k.append(rod(f"ring{i}_{j}", a, b, .0068*s, c if j % 2 else "#f4ac18", round_=1))
+            k.append(rod(f"ring{i}_{j}", a, b, .0085*s, c if j % 2 else "#f4ac18", round_=1))
     k.append(ball("heart", [0, .034*s, 0], [.022*s, .018*s, .022*s], "#e8960f"))
     return turned(n, k, at, rot)
 
@@ -223,12 +227,12 @@ def chrysanthemum():
     fl, lf = [], []
     for i, (at, rot, s) in enumerate(heads):
         fl.append(mum(f"head{i}", at, rot, s))
-        lf.append(stem(f"stem{i}", [(at[0]*.15, .02, at[2]*.15), (at[0]*.6, at[1]*.6, at[2]*.6-.01), (at[0], at[1]+.004, at[2]-.004)], .007, .006))
+        lf.append(stem(f"stem{i}", [(at[0]*.15, .02, at[2]*.15), (at[0]*.6, at[1]*.6, at[2]*.6-.01), (at[0], at[1]+.004, at[2]-.004)], .007, .006, m=1))
     for i, p in enumerate(((-.25, .24, .03), (.25, .23, .02), (.15, .39, -.05), (-.02, .43, -.07), (.20, .16, .10))):
-        lf.append(stem(f"bstem{i}", [(p[0]*.2, .06, p[2]*.2), (p[0]*.7, p[1]*.75, p[2]*.7), p], .005, .004))
+        lf.append(stem(f"bstem{i}", [(p[0]*.2, .06, p[2]*.2), (p[0]*.7, p[1]*.75, p[2]*.7), p], .005, .004, m=1))
         fl.append(ball(f"bud{i}", p, [.030, .028, .030], "#f2ae1c"))
         fl.append(ball(f"budtip{i}", [p[0], p[1]+.012, p[2]], [.016, .014, .016], "#fccb33"))
-    for i in range(14):
+    for i in range(10):
         yaw = i*137.5; y = .05 + .055*(i % 3); r = .07 - .012*(i % 3)
         base = [r*sn(yaw), y, r*cs(yaw)]
         lf.append(rod(f"ls{i}", [0, .012, 0], base, .006, G2, round_=1))
@@ -587,7 +591,7 @@ def wilted_flower():
     lf.append(stem("stem", main, .0068, .0048, ST))
     lf.append(ball("node", [.040, .150, 0], [.016, .013, .016], DRY2, blend=.003))
     head = [ball("hip", [0, -.004, 0], [.050, .040, .050], "#9a8c4a")]
-    head += [grp("bracts", [ball("b", [0, .001, .028], [.017, .010, .036], DRY, rotate=[10, 0, 0])], repeat=rad(9, 0)),
+    head += [grp("bracts", [ball("b", [0, .001, .028], [.017, .010, .036], DRY, rotate=[10, 0, 0])], repeat=rad(7, 0)),
              ball("crown", [0, .014, 0], [.036, .022, .036], "#a89448")]
     head += [grp("tuft", [ball("t", [0, .024, .010], [.007, .018, .007], "#c0a654", rotate=[25, 0, 0])], repeat=rad(8, 0))]
     fl_head = turned("head", head, (-.092, .278, .018), [18, 0, -28])
@@ -626,7 +630,7 @@ def pitcher(n, at, yaw, s, q):
     k.append(turned("mouth", lip, [0, .168*s, 0], [14, 0, 0]))
     k.append(stem("neck", [(0, .150*s, -.022*s), (0, .188*s, -.034*s), (0, .205*s, -.022*s)], .0075*s, .0058*s, RED, m=2))
     k.append(oval("lid", [0, .202*s, -.032*s], 0, 20, .070*s, .052*s, .009*s, "#b4603c", rib="#8c2628", roll=0))
-    k += [grp("wing", [stem("w", [(0, .022*s, .034*s), (0, .050*s, .042*s), (0, .112*s, .022*s), (0, .165*s, .031*s)], .0046*s, .0042*s, RED, m=2)], at=[sx, 0, 0]) for sx in (-.008*s, .008*s)]
+    k += [grp("wing", [stem("w", [(0, .022*s, .034*s), (0, .050*s, .042*s), (0, .112*s, .022*s), (0, .165*s, .031*s)], .0046*s, .0042*s, RED, m=1)], at=[sx, 0, 0]) for sx in (-.008*s, .008*s)]
     return turned(n, k, at, [0, yaw, 0])
 
 
@@ -645,14 +649,13 @@ def carnivorous_pitcher_plant():
         back = add(p, mul(way(yaw, 0), -.033*s), [0, .160*s, 0])
         root = (.004, .200 + .016*i, -.008)
         over = add(mul(add(root, back), .5), [0, .085, 0])
-        lf.append(stem(f"tendril{i}", [root, tuple(over), tuple(add(back, [0, .020, 0])), tuple(back), tuple(add(p, mul(way(yaw, 0), -.022*s), [0, .085*s, 0]))], .0058, .0048, "#96963c"))
+        lf.append(stem(f"tendril{i}", [root, tuple(over), tuple(add(back, [0, .020, 0])), tuple(back), tuple(add(p, mul(way(yaw, 0), -.022*s), [0, .085*s, 0]))], .0058, .0048, "#96963c", m=1))
     for i, (yaw, el, L, y) in enumerate(((-78, 16, .210, .300), (-38, 2, .185, .290), (6, -6, .170, .295), (52, 4, .200, .300), (96, 20, .205, .310), (-128, 30, .180, .310), (150, 28, .180, .305), (-20, 52, .140, .315), (60, 56, .130, .315), (190, 62, .120, .315))):
         a = [0, y, -.005]
         m = add(a, mul(way(yaw, el + 16), L*.50))
         e = add(m, mul(way(yaw, el - 34), L*.50))
         c = ["#8db83c", "#a4c848", "#7aa634"][i % 3]
-        lf.append(lstrap(f"leaf{i}", [a, add(a, mul(way(yaw, el + 26), L*.2)), m, e], .042, .0095, c, roll=42*sn(yaw)))
-        lf.append(bent(f"midrib{i}", [a, add(a, mul(way(yaw, el + 26), L*.2), [0, .001, 0]), add(m, [0, .001, 0])], .0058, "#c2d86a", f=.03, seg=2))
+        lf.append(lstrap(f"leaf{i}", [a, add(a, mul(way(yaw, el + 26), L*.2)), m, e], .046, .0115, c, roll=42*sn(yaw)))
         if i in (0, 4):
             tip = add(e, mul(way(yaw, el - 50), .02))
             lf.append(stem(f"curl{i}", [tuple(add(e, mul(way(yaw, el - 34), -.012))), tuple(tip), tuple(add(tip, mul(way(yaw, 30), .020)))], .0052, .0042, "#a0503c"))

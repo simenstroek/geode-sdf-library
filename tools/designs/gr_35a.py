@@ -362,8 +362,9 @@ def blade(n, base, yaw, pitch, L, R, r, c, wide=0, m=4, top=.52):
         a, b = at(j/m), at((j+1)/m)
         if wide and j < m-1:
             run = math.hypot(b[0]-a[0], b[2]-a[2]); w = wide*(.7, 1.0, .85, .62, .45)[j]
-            k.append(box(f"f{j}", P(*[(a[i]+b[i])/2 for i in range(3)]), P(math.dist(a, b)+.025, r*2.1, w), c, round=.9, rotate=[0, round(yaw, 2), round(math.degrees(math.atan2(b[1]-a[1], run)), 2)]))
-        else: k.append(rod(f"r{j}", a, b, r*(1.0, 1.0, .9, .75, .7)[j], c, round_=1))
+            flat = box("flat", [0, 0, 0], P(math.dist(a, b)+.025, r*2.1, w), c, round=.9, rotate=[0, 0, round(math.degrees(math.atan2(b[1]-a[1], run)), 2)])
+            k.append(grp(f"f{j}", [flat], at=P(*[(a[i]+b[i])/2 for i in range(3)]), rotate=[0, round(yaw, 2), 0]))
+        else: k.append(rod(f"r{j}", a, b, r*(1.0, 1.0, 1.0, .95, .95)[j], c, round_=1))
     return grp(n, k)
 
 
@@ -386,7 +387,7 @@ def cane():
         for i in range(2, 6):
             a = k*67 + i*61 + r.uniform(-15, 15)
             s = (.80, .88, .94, .98, 1.0, 1.0)[i]
-            leaves.append(blade(f"blade{k}_{i}", at(s), a, 68-i % 3*9+r.uniform(-5, 5), r.uniform(.78, .98), .50, .0125, ["#5f9133", "#74a83a", "#86b344"][i % 3], wide=.078, m=5, top=.46))
+            leaves.append(blade(f"blade{k}_{i}", at(s), a, 68-i % 3*9+r.uniform(-5, 5), r.uniform(.78, .98), .50, .0145, ["#5f9133", "#74a83a", "#86b344"][i % 3], wide=.078, m=5, top=.46))
     return "A stand of sugar cane: five jointed canes with long arching leaves on a soil mound", \
         [layer("Soil", "soil", mound(.36, .09, 12, 7)), layer("Bamboo_canes", "bamboo", canes+joints, rough=.45), layer("Leaf", "leaf", leaves, rough=.6)], NATURE
 
