@@ -1,0 +1,404 @@
+{
+ "about": "Tripod turnstile in brushed stainless steel: rounded end pillar, cabinet, top housing with card reader, three turning arms",
+ "tags": {
+  "schema": 1,
+  "is": "turnstile",
+  "mount": "ground",
+  "layers": {
+   "Stainless_steel": {
+    "material": "stainless_steel"
+   },
+   "Stainless_steel_arms": {
+    "material": "stainless_steel"
+   },
+   "Plastic": {
+    "material": "plastic"
+   }
+  },
+  "setting": [
+   "street"
+  ],
+  "parts": {
+   "arms": {
+    "layers": [
+     "Stainless_steel_arms"
+    ],
+    "joint": "spin",
+    "pivot": [
+     0.2,
+     0.84,
+     0.21
+    ],
+    "axis": [
+     -0.4,
+     -0.55,
+     0.73
+    ]
+   }
+  }
+ },
+ "layers": [
+  {
+   "name": "Stainless_steel",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "pillar",
+     "brush": "cube",
+     "at": [
+      -0.43,
+      0.5,
+      0.0
+     ],
+     "size": [
+      0.18,
+      0.96,
+      0.4
+     ],
+     "color": "#c9ced3",
+     "round": 0.5,
+     "blend": 0
+    },
+    {
+     "name": "cab",
+     "brush": "cube",
+     "at": [
+      0.42,
+      0.47,
+      0.0
+     ],
+     "size": [
+      0.16,
+      0.9,
+      0.34
+     ],
+     "color": "#c9ced3",
+     "round": 0.08,
+     "blend": 0
+    },
+    {
+     "name": "beam",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "b",
+       "brush": "cube",
+       "at": [
+        0.0,
+        0.975,
+        0.0
+       ],
+       "size": [
+        1.04,
+        0.15,
+        0.32
+       ],
+       "color": "#c9ced3",
+       "round": 0.12,
+       "blend": 0
+      },
+      {
+       "name": "joint",
+       "brush": "cube",
+       "at": [
+        0,
+        0.945,
+        0
+       ],
+       "size": [
+        1.4,
+        0.008,
+        0.5
+       ],
+       "color": "#aeb4ba",
+       "round": 0,
+       "blend": 0.006,
+       "mode": "seam"
+      }
+     ]
+    },
+    {
+     "name": "foot_l",
+     "brush": "cube",
+     "at": [
+      -0.43,
+      0.0175,
+      0.0
+     ],
+     "size": [
+      0.21,
+      0.035,
+      0.43
+     ],
+     "color": "#aeb4ba",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "foot_r",
+     "brush": "cube",
+     "at": [
+      0.42,
+      0.0175,
+      0.0
+     ],
+     "size": [
+      0.19,
+      0.035,
+      0.37
+     ],
+     "color": "#aeb4ba",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "panel",
+     "brush": "cube",
+     "at": [
+      0.42,
+      0.41,
+      0.174
+     ],
+     "size": [
+      0.12,
+      0.58,
+      0.012
+     ],
+     "color": "#aeb4ba",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "lock",
+     "brush": "cylinder",
+     "at": [
+      0.42,
+      0.55,
+      0.182
+     ],
+     "size": [
+      0.036,
+      0.012,
+      0.036
+     ],
+     "color": "#33363b",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    },
+    {
+     "name": "boss",
+     "brush": "cylinder",
+     "from": [
+      0.2,
+      0.91,
+      0.12
+     ],
+     "to": [
+      0.2,
+      0.84,
+      0.21
+     ],
+     "radius": 0.06,
+     "color": "#aeb4ba",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Stainless_steel_arms",
+   "roughness": 0.3,
+   "metallic": 0.5,
+   "shapes": [
+    {
+     "name": "hub",
+     "brush": "sphere",
+     "at": [
+      0.2,
+      0.84,
+      0.21
+     ],
+     "size": [
+      0.135,
+      0.135,
+      0.135
+     ],
+     "color": "#aeb4ba",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm0",
+     "brush": "cylinder",
+     "from": [
+      0.2,
+      0.84,
+      0.21
+     ],
+     "to": [
+      -0.27762,
+      0.84,
+      0.25776
+     ],
+     "radius": 0.028,
+     "color": "#c9ced3",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tip0",
+     "brush": "sphere",
+     "at": [
+      -0.2776178513007948,
+      0.84,
+      0.25776178513007947
+     ],
+     "size": [
+      0.068,
+      0.068,
+      0.068
+     ],
+     "color": "#aeb4ba",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm1",
+     "brush": "cylinder",
+     "from": [
+      0.2,
+      0.84,
+      0.21
+     ],
+     "to": [
+      0.09207,
+      0.37394,
+      0.24925
+     ],
+     "radius": 0.028,
+     "color": "#c9ced3",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tip1",
+     "brush": "sphere",
+     "at": [
+      0.09207056868708761,
+      0.3739410920578783,
+      0.24924706593196813
+     ],
+     "size": [
+      0.068,
+      0.068,
+      0.068
+     ],
+     "color": "#aeb4ba",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "arm2",
+     "brush": "cylinder",
+     "from": [
+      0.2,
+      0.84,
+      0.21
+     ],
+     "to": [
+      0.44591,
+      0.44654,
+      0.33296
+     ],
+     "radius": 0.028,
+     "color": "#c9ced3",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tip2",
+     "brush": "sphere",
+     "at": [
+      0.44591144939770877,
+      0.4465416809636659,
+      0.33295572469885437
+     ],
+     "size": [
+      0.068,
+      0.068,
+      0.068
+     ],
+     "color": "#aeb4ba",
+     "round": 0,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Plastic",
+   "roughness": 0.35,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "reader",
+     "brush": "cube",
+     "at": [
+      -0.425,
+      1.055,
+      0.0
+     ],
+     "size": [
+      0.13,
+      0.02,
+      0.18
+     ],
+     "color": "#33363b",
+     "round": 0.2,
+     "blend": 0
+    },
+    {
+     "name": "lamp",
+     "brush": "cube",
+     "at": [
+      -0.425,
+      1.066,
+      0.0
+     ],
+     "size": [
+      0.06,
+      0.012,
+      0.08
+     ],
+     "color": "#6fbf7a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "eye",
+     "brush": "cylinder",
+     "at": [
+      0.02,
+      0.975,
+      0.162
+     ],
+     "size": [
+      0.044,
+      0.012,
+      0.044
+     ],
+     "color": "#33363b",
+     "round": 0,
+     "blend": 0,
+     "axis": "z"
+    }
+   ]
+  }
+ ]
+}
