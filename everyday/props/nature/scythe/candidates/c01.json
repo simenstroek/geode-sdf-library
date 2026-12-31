@@ -1,0 +1,586 @@
+{
+ "about": "Scythe: bent wooden snath with two grips, a long curved steel blade with a stiffening back at its top",
+ "tags": {
+  "schema": 1,
+  "is": "scythe",
+  "mount": "held",
+  "layers": {
+   "Wood": {
+    "material": "lumber"
+   },
+   "Iron": {
+    "material": "iron"
+   },
+   "Steel": {
+    "material": "steel"
+   }
+  },
+  "setting": [
+   "farm"
+  ]
+ },
+ "layers": [
+  {
+   "name": "Wood",
+   "roughness": 0.7,
+   "metallic": 0,
+   "shapes": [
+    {
+     "name": "snath",
+     "points": [
+      [
+       -0.02,
+       0.03,
+       0.0,
+       0.03
+      ],
+      [
+       0.17,
+       0.27,
+       0.0,
+       0.026
+      ],
+      [
+       0.28,
+       0.6,
+       0.0,
+       0.027
+      ],
+      [
+       0.31,
+       0.95,
+       0.0,
+       0.027
+      ],
+      [
+       0.42,
+       1.26,
+       0.0,
+       0.027
+      ],
+      [
+       0.55,
+       1.45,
+       0.0,
+       0.029
+      ]
+     ],
+     "color": "#a36a38",
+     "blend": 0,
+     "curvature": 1
+    },
+    {
+     "name": "butt",
+     "brush": "sphere",
+     "at": [
+      -0.022,
+      0.03,
+      0
+     ],
+     "size": [
+      0.066,
+      0.066,
+      0.066
+     ],
+     "color": "#86522a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "grip0",
+     "brush": "cylinder",
+     "from": [
+      0.29,
+      0.66,
+      0.0
+     ],
+     "to": [
+      0.24,
+      0.68,
+      0.17
+     ],
+     "radius": 0.021,
+     "color": "#86522a",
+     "round": 1,
+     "blend": 0
+    },
+    {
+     "name": "end0",
+     "brush": "sphere",
+     "at": [
+      0.24,
+      0.68,
+      0.17
+     ],
+     "size": [
+      0.052,
+      0.052,
+      0.052
+     ],
+     "color": "#86522a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "ferrule0",
+     "at": [
+      0.29,
+      0.66,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03139,
+         -0.00788
+        ],
+        [
+         0.03566,
+         -0.00566
+        ],
+        [
+         0.038,
+         0.0
+        ],
+        [
+         0.03566,
+         0.00566
+        ],
+        [
+         0.03139,
+         0.00788
+        ]
+       ],
+       "color": "#6f7276",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04432,
+        0.032,
+        0.04432
+       ],
+       "color": "#6f7276",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    },
+    {
+     "name": "grip1",
+     "brush": "cylinder",
+     "from": [
+      0.19,
+      0.33,
+      0.0
+     ],
+     "to": [
+      0.15,
+      0.35,
+      0.16
+     ],
+     "radius": 0.021,
+     "color": "#86522a",
+     "round": 1,
+     "blend": 0
+    },
+    {
+     "name": "end1",
+     "brush": "sphere",
+     "at": [
+      0.15,
+      0.35000000000000003,
+      0.16
+     ],
+     "size": [
+      0.052,
+      0.052,
+      0.052
+     ],
+     "color": "#86522a",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "ferrule1",
+     "at": [
+      0.19,
+      0.33,
+      0.0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "out",
+       "brush": "lathe",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "profile": [
+        [
+         0.03139,
+         -0.00788
+        ],
+        [
+         0.03566,
+         -0.00566
+        ],
+        [
+         0.038,
+         0.0
+        ],
+        [
+         0.03566,
+         0.00566
+        ],
+        [
+         0.03139,
+         0.00788
+        ]
+       ],
+       "color": "#6f7276",
+       "blend": 0
+      },
+      {
+       "name": "in",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.04432,
+        0.032,
+        0.04432
+       ],
+       "color": "#6f7276",
+       "round": 0,
+       "blend": 0,
+       "mode": "sub"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Iron",
+   "roughness": 0.55,
+   "metallic": 0.4,
+   "shapes": [
+    {
+     "name": "collar",
+     "brush": "cylinder",
+     "from": [
+      0.515,
+      1.385,
+      0.0
+     ],
+     "to": [
+      0.565,
+      1.485,
+      0.0
+     ],
+     "radius": 0.042,
+     "color": "#6f7276",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "ring",
+     "brush": "cylinder",
+     "from": [
+      0.51,
+      1.375,
+      0.0
+     ],
+     "to": [
+      0.522,
+      1.4,
+      0.0
+     ],
+     "radius": 0.047,
+     "color": "#55585c",
+     "round": 0,
+     "blend": 0
+    },
+    {
+     "name": "tang",
+     "brush": "cylinder",
+     "from": [
+      0.545,
+      1.45,
+      0.0
+     ],
+     "to": [
+      0.48731,
+      1.35027,
+      0.0
+     ],
+     "radius": 0.022,
+     "color": "#6f7276",
+     "round": 1,
+     "blend": 0
+    }
+   ]
+  },
+  {
+   "name": "Steel",
+   "roughness": 0.4,
+   "metallic": 0.3,
+   "shapes": [
+    {
+     "name": "blade",
+     "at": [
+      0.06,
+      0.74,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        1.6,
+        0.018,
+        1.6
+       ],
+       "color": "#b9bdc2",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        -0.13621248552509344,
+        0.013115770583832244,
+        0
+       ],
+       "size": [
+        1.433,
+        1.018,
+        1.433
+       ],
+       "color": "#b9bdc2",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "from",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        53
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          1.6,
+          0
+         ],
+         "size": [
+          3.2,
+          3.2,
+          1.018
+         ],
+         "color": "#b9bdc2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "to",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -64
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          1.6,
+          0
+         ],
+         "size": [
+          3.2,
+          3.2,
+          1.018
+         ],
+         "color": "#b9bdc2",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "spine",
+     "at": [
+      0.06,
+      0.74,
+      0
+     ],
+     "blend": 0,
+     "children": [
+      {
+       "name": "outer",
+       "brush": "cylinder",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        1.608,
+        0.03,
+        1.608
+       ],
+       "color": "#6f7276",
+       "round": 0,
+       "blend": 0,
+       "axis": "z"
+      },
+      {
+       "name": "inner",
+       "brush": "cylinder",
+       "at": [
+        -0.013703403520404616,
+        0.0015613056159002098,
+        0
+       ],
+       "size": [
+        1.57,
+        1.03,
+        1.57
+       ],
+       "color": "#6f7276",
+       "round": 0,
+       "blend": 0,
+       "axis": "z",
+       "mode": "sub"
+      },
+      {
+       "name": "from",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        53
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          1.608,
+          0
+         ],
+         "size": [
+          3.216,
+          3.216,
+          1.03
+         ],
+         "color": "#6f7276",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      },
+      {
+       "name": "to",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "blend": 0,
+       "rotate": [
+        0,
+        0,
+        -66
+       ],
+       "mode": "intersect",
+       "children": [
+        {
+         "name": "half",
+         "brush": "cube",
+         "at": [
+          0,
+          1.608,
+          0
+         ],
+         "size": [
+          3.216,
+          3.216,
+          1.03
+         ],
+         "color": "#6f7276",
+         "round": 0,
+         "blend": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
